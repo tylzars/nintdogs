@@ -9,6 +9,16 @@ src/main/cp15_init.s:
     .text       start:0x02000a14 end:0x02000afc
 
 // provisional: file name and boundaries
+libs/NitroSDK/ctrdg/src/code_02000b48.c:
+    complete
+    .text       start:0x02000b48 end:0x02000e4c
+
+// provisional: file name and boundaries
+libs/NitroSDK/ctrdg/src/cartridge_init_and_removal_handling.c:
+    complete
+    .text       start:0x02000eac end:0x02000ee8
+
+// provisional: file name and boundaries
 libs/msl/src/microphone_result_store_callback.c:
     complete
     .text       start:0x02001c44 end:0x02001c54
