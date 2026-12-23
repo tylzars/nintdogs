@@ -664,6 +664,71 @@ libs/NitroSDK/rtc/src/code_0206da94.c:
     .text       start:0x0206da94 end:0x0206dc00
 
 // provisional: file name and boundaries
+libs/NitroSDK/wbt/src/code_0206dc00.c:
+    complete
+    .text       start:0x0206dc00 end:0x0206e994
+
+// provisional: file name and boundaries
+libs/NitroSDK/wbt/src/multiboot_parent_state_machine.c:
+    complete
+    .text       start:0x0206eb90 end:0x0206ed14
+
+// provisional: file name and boundaries
+libs/NitroSDK/wbt/src/code_0206ed14.c:
+    complete
+    .text       start:0x0206ed14 end:0x0206ee38
+
+// provisional: file name and boundaries
+libs/NitroSDK/wbt/src/code_0206ee38.c:
+    complete
+    .text       start:0x0206ee38 end:0x0206ef44
+
+// provisional: file name and boundaries
+libs/NitroSDK/wbt/src/code_0206f5a4.c:
+    complete
+    .text       start:0x0206f5a4 end:0x0206f5f4
+
+// provisional: file name and boundaries
+libs/NitroSDK/wbt/src/code_0206f5f4.c:
+    complete
+    .text       start:0x0206f5f4 end:0x0206f68c
+
+// provisional: file name and boundaries
+libs/NitroSDK/wbt/src/code_0206f68c.c:
+    complete
+    .text       start:0x0206f68c end:0x0206f6c4
+
+// provisional: file name and boundaries
+libs/NitroSDK/wbt/src/code_0206fc80.c:
+    complete
+    .text       start:0x0206fc80 end:0x0206fd48
+
+// provisional: file name and boundaries
+libs/NitroSDK/wbt/src/code_0206fd48.c:
+    complete
+    .text       start:0x0206fd48 end:0x0206ff0c
+
+// provisional: file name and boundaries
+libs/NitroSDK/wbt/src/code_0206ff7c.c:
+    complete
+    .text       start:0x0206ff7c end:0x0206fff8
+
+// provisional: file name and boundaries
+libs/NitroSDK/wbt/src/code_02070018.c:
+    complete
+    .text       start:0x02070018 end:0x02070054
+
+// provisional: file name and boundaries
+libs/NitroSDK/wbt/src/code_02070074.c:
+    complete
+    .text       start:0x02070074 end:0x0207010c
+
+// provisional: file name and boundaries
+libs/NitroSDK/wbt/src/code_02070178.c:
+    complete
+    .text       start:0x02070178 end:0x020701a0
+
+// provisional: file name and boundaries
 libs/NitroSystem/snd/src/code_020701bc.c:
     complete
     .text       start:0x020701bc end:0x02070380

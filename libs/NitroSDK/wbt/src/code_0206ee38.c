@@ -1,0 +1,43 @@
+#include "code_0206ee38.h"
+#include "code_0206dc00.h"
+
+s16 func_02070144(void);
+extern u32 gLastSentBlockId;
+extern s32 gLastSentChunkIndex;
+extern s32 gPrevSentChunkIndex;
+WBTBlockInfoList *func_02070064(void);
+
+s32 PickSendChunkIndex(u32 a, s32 b) {
+    s32 j;
+    WBTBlockInfoList *n;
+    s32 s;
+
+    n = func_02070064();
+    if (a < 1000) {
+        return b;
+    }
+    while (n != 0) {
+        if (n->mUnk_00 == a) {
+            if (a == gLastSentBlockId) {
+                j = 0;
+                while (b == gPrevSentChunkIndex || b == gLastSentChunkIndex) {
+                    b++;
+                    s = func_02070144();
+                    if (b > (n->mUnk_04 + s - 1) / func_02070144() - 1) {
+                        b = 0;
+                    }
+                    j++;
+                    if (j > 2) {
+                        break;
+                    }
+                }
+            }
+            gLastSentBlockId = a;
+            gLastSentChunkIndex = gPrevSentChunkIndex;
+            gPrevSentChunkIndex = b;
+            return b;
+        }
+        n = n->mUnk_28;
+    }
+    return -1;
+}
