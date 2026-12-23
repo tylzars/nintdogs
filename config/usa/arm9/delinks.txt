@@ -137,6 +137,56 @@ libs/NitroSDK/wm/src/code_020649cc.c:
     .text       start:0x020649cc end:0x02065134
 
 // provisional: file name and boundaries
+libs/NitroSDK/card/src/card_locks_init_and_backup_identify.c:
+    complete
+    .text       start:0x02065174 end:0x02065194
+
+// provisional: file name and boundaries
+libs/NitroSDK/card/src/code_02065278.c:
+    complete
+    .text       start:0x02065278 end:0x020652a4
+
+// provisional: file name and boundaries
+libs/NitroSDK/card/src/code_020653c8.c:
+    complete
+    .text       start:0x020653c8 end:0x0206546c
+
+// provisional: file name and boundaries
+libs/NitroSDK/card/src/code_0206546c.c:
+    complete
+    .text       start:0x0206546c end:0x02065508
+
+// provisional: file name and boundaries
+libs/NitroSDK/card/src/code_02065eb0.c:
+    complete
+    .text       start:0x02065eb0 end:0x02065fb0
+
+// provisional: file name and boundaries
+libs/NitroSDK/card/src/card_rom_read_and_dma.c:
+    complete
+    .text       start:0x02066178 end:0x020661d0
+
+// provisional: file name and boundaries
+libs/NitroSDK/card/src/code_020661d0.c:
+    complete
+    .text       start:0x020661d0 end:0x02066270
+
+// provisional: file name and boundaries
+libs/NitroSDK/card/src/card_request_thread_and_cache.c:
+    complete
+    .text       start:0x020662f0 end:0x02066388
+
+// provisional: file name and boundaries
+libs/NitroSDK/card/src/card_removal_handling.c:
+    complete
+    .text       start:0x020664c4 end:0x02066568
+
+// provisional: file name and boundaries
+libs/NitroSDK/card/src/code_02066588.c:
+    complete
+    .text       start:0x02066588 end:0x0206662c
+
+// provisional: file name and boundaries
 libs/NitroSDK/fx/src/identity_and_copy_matrices.s:
     .text       start:0x020667d8 end:0x020667fc
 

@@ -1,0 +1,61 @@
+#pragma once
+
+#include "types.h"
+#include "thread_creation_and_scheduling.h"
+
+typedef struct CardCommandArg {
+    /* 00 */ s32 mResult;
+    /* 04 */ s32 mType;
+    /* 08 */ u8 mUnk_08[4];
+    /* 0c */ u8 *mUnk_0c;
+    /* 10 */ u8 *mUnk_10;
+    /* 14 */ s32 mLength;
+    /* 18 */ u32 mTotalSize;
+    /* 1c */ u32 mSectSize;
+    /* 20 */ u32 mPageSize;
+    /* 24 */ u32 mAddrWidth;
+    /* 28 */ u32 mUnk_28;
+    /* 2c */ u32 mUnk_2c;
+    /* 30 */ u32 mUnk_30;
+    /* 34 */ u32 mUnk_34;
+    /* 38 */ u32 mUnk_38;
+    /* 3c */ u32 mUnk_3c;
+} CardCommandArg;
+
+typedef struct CARDiCommon {
+    /* 000 */ CardCommandArg *mCmd;
+    /* 004 */ s32 mCommand;
+    /* 008 */ volatile s32 mLockOwner;
+    /* 00c */ volatile s32 mLockRef;
+    /* 010 */ u16 mLockQueue;
+    /* 012 */ u8 mUnk_012[2];
+    /* 014 */ u32 mLockTarget;
+    /* 018 */ u32 mSrc;
+    /* 01c */ u8 *mDst;
+    /* 020 */ u32 mLen;
+    /* 024 */ u32 mDma;
+    /* 028 */ u32 mReqType;
+    /* 02c */ u32 mReqRetry;
+    /* 030 */ u32 mReqMode;
+    /* 034 */ void (*mCallback)(void *a);
+    /* 038 */ void *mCallbackArg;
+    /* 03c */ void (*mTaskFunc)(void *a);
+    /* 040 */ OSThread mThread;
+    /* 0d4 */ OSThread *mCurTh;
+    /* 0d8 */ s32 mPriority;
+    /* 0dc */ u16 mBusyQ;
+    /* 0de */ u8 mUnk_0de[2];
+    /* 0e0 */ vu32 mFlag;
+    /* 0e4 */ u8 mUnk_0e4[0x1c];
+    /* 100 */ u8 mBackupCachePageBuf[0x100];
+} CARDiCommon;
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+void UnlockResource(u32 lockId, u32 target);
+
+#ifdef __cplusplus
+}
+#endif
