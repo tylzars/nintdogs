@@ -38,3 +38,12 @@ typedef struct Vec4 {
     /* 8 */ s32 z;
     /* c */ s32 wComponent;
 } Vec4;
+
+// 1.0 in 12-bit fixed point.
+#define FIXED12_UNIT 0x1000
+
+// A 15-bit colour (five bits per channel): every channel at maximum, and the mask of the colour bits.
+#define COLOR15_WHITE 0x7fff
+
+// The fraction bits of a 12-bit fixed-point number.
+#define FIXED12_FRACTION_MASK 0xfff
