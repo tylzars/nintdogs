@@ -1,0 +1,16 @@
+#include "code_020c514c.h"
+#include "sound_command_requests.h"
+
+// Sets local variable varNo of the player.
+void SND_SetPlayerLocalVariable(int playerNo, int varNo, int var) {
+    PushCommand_impl(0xa, playerNo, varNo, var, 0);
+}
+
+void SND_SetPlayerGlobalVariable(u32 a, u32 b) {
+    PushCommand_impl(11, a, b, 0, 0);
+}
+
+// Sets the volume of the tracks in trackBitMask (a 2-byte value at offset 0xa).
+void SND_SetTrackVolume(int playerNo, u32 trackBitMask, int volume) {
+    SNDi_SetTrackParam(playerNo, trackBitMask, 0xa, volume, 2);
+}

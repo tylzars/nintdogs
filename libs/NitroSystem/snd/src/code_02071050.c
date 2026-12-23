@@ -1,0 +1,90 @@
+#include "code_02071050.h"
+#include "code_020703a4.h"
+
+void NNS_SndUnlockChannel(u32 channels);
+void SND_StartTimer(u32 chBitMask, u32 capBitMask, u32 alarmBitMask, u32 flags);
+void func_02002228(PMSleepCallbackInfo *a0);
+void func_02002240(PMSleepCallbackInfo *a0);
+extern NNSSndStrmChannel sStrmChannel[16];
+void SND_SetChannelVolume(u32 chBitMask, int volume, int shift);
+u16 SND_CalcChannelVolume(s32 dB);
+BOOL SND_FlushCommand(u32 flags);
+s32 SND_GetCurrentCommandTag(void);
+void func_02002210(PMSleepCallbackInfo *a0);
+void func_020021f8(PMSleepCallbackInfo *a0);
+void SND_StopTimer(u32 chBitMask, u32 capBitMask, u32 alarmBitMask, u32 flags);
+void SND_WaitForCommandProc(u32 tag);
+extern NNSFndList sStrmList;
+void NNS_SndFreeAlarm(s32 alarm);
+void NNS_FndRemoveListObject(NNSFndList *list, void *object);
+extern NNSSndPlayer sPlayer[32];
+
+// Unlocks the channels of the stream.
+void NNS_SndStrmFreeChannel(NNSSndStrm *stream) {
+    if (stream->mChBitMask == 0) {
+        return;
+    }
+    NNS_SndUnlockChannel(stream->mChBitMask);
+    stream->mChBitMask = 0;
+    stream->mNumChannels = 0;
+}
+
+// Starts the timers of the stream and, on the first start, adds its sleep callbacks.
+void NNS_SndStrmStart(NNSSndStrm *stream) {
+    SND_StartTimer(stream->mChBitMask, 0, 1 << stream->mAlarmNo, 0);
+    if (stream->mStartFlag) {
+        return;
+    }
+    func_02002240(&stream->mPreSleepInfo);
+    func_02002228(&stream->mPostSleepInfo);
+    stream->mStartFlag = 1;
+}
+
+// Stops the stream when it is set up.
+void NNS_SndStrmStop(NNSSndStrm *stream) {
+    if (stream->mActiveFlag) {
+        ForceStopStrm(stream);
+    }
+}
+
+// Sets NNSSndStrm.mVolume and the volume of every channel of the stream, added to the volume of the channel.
+void NNS_SndStrmSetVolume(NNSSndStrm *stream, s32 volume) {
+    u32 channel;
+    s32 channelIndex;
+    s32 level;
+
+    stream->mVolume = volume;
+    for (channelIndex = 0; channelIndex < stream->mNumChannels; channelIndex++) {
+        channel = stream->mChannelNo[channelIndex];
+        level = SND_CalcChannelVolume(stream->mVolume + sStrmChannel[channel].mVolume);
+        SND_SetChannelVolume(1 << channel, level & 0xff, level >> 8);
+    }
+}
+
+// Stops the timers and the sleep callbacks of a started stream, waits for the sound commands, and shuts it down.
+void ForceStopStrm(NNSSndStrm *stream) {
+    u32 tag;
+
+    if (stream->mStartFlag) {
+        SND_StopTimer(stream->mChBitMask, 0, 1 << stream->mAlarmNo, 0);
+        func_02002210(&stream->mPreSleepInfo);
+        func_020021f8(&stream->mPostSleepInfo);
+        stream->mStartFlag = 0;
+        tag = SND_GetCurrentCommandTag();
+        SND_FlushCommand(1);
+        SND_WaitForCommandProc(tag);
+    }
+    ShutdownStrm(stream);
+}
+
+// Frees the alarm of the stream, removes it from the stream list and marks it not set up.
+void ShutdownStrm(NNSSndStrm *stream) {
+    NNS_SndFreeAlarm(stream->mAlarmNo);
+    NNS_FndRemoveListObject(&sStrmList, stream);
+    stream->mActiveFlag = 0;
+}
+
+// Sets NNSSndPlayer.mPlayableSeqCount.
+void NNS_SndPlayerSetPlayableSeqCount(s32 index, s32 seqCount) {
+    sPlayer[index].mPlayableSeqCount = (u16) seqCount;
+}

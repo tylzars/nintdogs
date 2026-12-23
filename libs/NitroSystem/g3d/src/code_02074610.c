@@ -1,0 +1,26 @@
+#include "code_02074610.h"
+#include "model_draw_state.h"
+
+extern NNSG3dAnmObjInitFunc NNS_G3dAnmObjInitFuncArray[10];
+extern u32 NNS_G3dAnmFmtNum;
+
+// Starts an animation object for the animation and selects the init function of its format.
+void NNS_G3dAnmObjInit(NNSG3dAnmObj *anmObj, void *resAnm, const NNSG3dResMdl *resMdl, void *resTex) {
+    const NNSG3dResAnmHeader *animHeader;
+    u32 funcIndex;
+
+    anmObj->mFrame = 0;
+    anmObj->mResAnm = resAnm;
+    anmObj->mNext = 0;
+    anmObj->mPriority = MODEL_ANIM_PRIORITY_INITIAL;
+    anmObj->mRatio = FIXED12_UNIT;
+    anmObj->mResTex = resTex;
+    animHeader = resAnm;
+    for (funcIndex = 0; funcIndex < NNS_G3dAnmFmtNum; funcIndex++) {
+        if (animHeader->mCategory0 == NNS_G3dAnmObjInitFuncArray[funcIndex].mCategory0 &&
+            animHeader->mCategory1 == NNS_G3dAnmObjInitFuncArray[funcIndex].mCategory1) {
+            NNS_G3dAnmObjInitFuncArray[funcIndex].mFunc(anmObj, resAnm, resMdl);
+            return;
+        }
+    }
+}

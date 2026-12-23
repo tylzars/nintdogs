@@ -1,0 +1,10 @@
+#include "code_02074888.h"
+#include "code_02074848.h"
+
+extern NNSG3dGlb NNS_G3dGlb;
+
+// Sets the direction of a light.
+void NNS_G3dGlbLightVector(u32 lightId, s32 vectorX, s32 vectorY, s32 vectorZ) {
+    NNS_G3dGlb.mLightVec[lightId] = ((vectorX >> 3) & 0x3ff) | (((vectorY >> 3) & 0x3ff) << 10) |
+                                    (((vectorZ >> 3) & 0x3ff) << 20) | (lightId << 30);
+}

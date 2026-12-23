@@ -1,0 +1,46 @@
+#include "code_02064280.h"
+#include "console_type_detection.h"
+#include "code_02063de0.h"
+
+void DC_InvalidateRange(void *startAddr, u32 nBytes);
+WMArm9Buf *func_02063dd0(void);
+s32 WMi_CheckInitialized(void);
+void OS_GetMacAddress(void *macAddress);
+
+u16 GetLinkLevel(void) {
+    WMArm9Buf *work = func_02063dd0();
+    u16 state;
+
+    if (WMi_CheckInitialized() != 0) {
+        return 0;
+    }
+    DC_InvalidateRange(work->mStatusArea, 2);
+    state = work->mStatusArea->mState;
+    switch (state) {
+        case 9:
+            DC_InvalidateRange(&work->mStatusArea->mConnectedChildren, 2);
+            if (work->mStatusArea->mConnectedChildren == 0) {
+                return 0;
+            }
+        case 10:
+        case 11:
+            DC_InvalidateRange(&work->mStatusArea->mLinkLevel, 2);
+            return work->mStatusArea->mLinkLevel;
+        default:
+            return 0;
+    }
+}
+
+u16 WM_GetDispersionBeaconPeriod(void) {
+    u8 address[6];
+    s32 index;
+    u16 sum;
+
+    OS_GetMacAddress(address);
+    for (index = 0, sum = 0; index < 6; index++) {
+        sum = sum + address[index];
+    }
+    sum = sum + SYSTEM_WORK_PTR->mVblankCount;
+    sum = sum * 7;
+    return sum % 20 + 200;
+}

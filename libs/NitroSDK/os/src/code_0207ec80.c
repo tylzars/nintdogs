@@ -1,0 +1,21 @@
+#include "code_0207ec80.h"
+
+OSIrqMask OS_DisableIrqMask(OSIrqMask intr);
+extern OSIrqCallbackInfo OSi_IrqCallbackInfo[8];
+extern u32 OSi_IrqThreadQueue;
+extern u16 OSi_IrqCallbackInfoIndex[8];
+
+void OSi_IrqCallback(int index) {
+    void (*callback)(u32);
+    u32 irqMask;
+    irqMask = 1 << OSi_IrqCallbackInfoIndex[index];
+    callback = OSi_IrqCallbackInfo[index].mFunc;
+    OSi_IrqCallbackInfo[index].mFunc = 0;
+    if (callback != 0) {
+        callback(OSi_IrqCallbackInfo[index].mArg);
+    }
+    IRQ_CHECK_FLAGS |= irqMask;
+    if (OSi_IrqCallbackInfo[index].mEnable == 0) {
+        OS_DisableIrqMask(irqMask);
+    }
+}

@@ -1,0 +1,8 @@
+#include "scan_text_random.h"
+
+extern u32 gRandValue;
+
+u32 rand(void) {
+    gRandValue = gRandValue * 0x41c64e6d + 0x3039;
+    return (gRandValue >> 16) & 0x7fff;
+}

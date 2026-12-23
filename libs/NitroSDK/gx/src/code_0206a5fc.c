@@ -1,0 +1,27 @@
+#include "code_0206a5fc.h"
+#include "code_0206c768.h"
+#include "dma_copy_fill_wait_6.h"
+
+extern u32 GXi_DmaId;
+void func_0206cbf8(u32 a0, void *a1, u32 a2);
+
+// Zeroes the edge color table (16 bytes at 0x4000330) and the fog table (96 bytes at 0x4000360), by DMA when
+// GXi_DmaId is not -1 and by CPU otherwise, then writes 0 to the shininess command 32 times.
+void G3X_InitTable(void) {
+    volatile u32 zero0;
+    volatile u32 zero1;
+    s32 writeIndex;
+
+    if (GXi_DmaId != -1) {
+        MI_DmaFill32Async(GXi_DmaId, (void *) 0x4000330, 0, 0x10, 0, 0);
+        MI_DmaFill32(GXi_DmaId, (void *) 0x4000360, 0, 0x60);
+    } else {
+        zero0 = 0;
+        func_0206cbf8(zero0, (void *) 0x4000330, 0x10);
+        zero1 = 0;
+        func_0206cbf8(zero1, (void *) 0x4000360, 0x60);
+    }
+    for (writeIndex = 0; writeIndex < 32; writeIndex++) {
+        *(vu32 *) 0x40004d0 = 0;
+    }
+}

@@ -1,0 +1,29 @@
+#pragma once
+
+#include "types.h"
+
+typedef struct Unk02085d14 {
+    /* 00 */ u8 mUnk_00[4];
+    /* 04 */ u16 mUnk_04;
+    /* 06 */ u8 mUnk_06[2];
+    /* 08 */ u32 mUnk_08;
+    /* 0c */ u32 mUnk_0c;
+    /* 10 */ u32 mUnk_10;
+    /* 14 */ u32 mUnk_14;
+    /* 18 */ u32 mUnk_18 : 3;
+    /* 18 */ u32 mUnk_18_3 : 29;
+} Unk02085d14;
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+void *GetLayoutEntry(Unk02085d14 *a, s32 b);
+u32 GetLayoutObjDataSize(Unk02085d14 *a);
+void *GetLayoutObjData(Unk02085d14 *a);
+void *GetLayoutEntryFirstRecord(Unk02085d14 *a, s32 b);
+u16 GetLayoutEntryRecordCount(Unk02085d14 *a, s32 b);
+
+#ifdef __cplusplus
+}
+#endif

@@ -1,0 +1,64 @@
+#include "code_0206da94.h"
+#include "code_02063de0.h"
+#include "fifo_callback_and_command_translation.h"
+
+s32 PXI_SendWordByFifo(s32 fifotag, u32 data, BOOL err);
+void RtcCommonCallback(u32 tag, u32 data, BOOL err);
+BOOL PXI_IsCallbackReady(s32 fifotag, s32 proc);
+void func_0206d090(void);
+extern u16 gRtcInitialized;
+extern RTCWork rtcWork;
+u32 OS_RestoreInterrupts(u32 a);
+u32 OS_DisableInterrupts(void);
+
+BOOL SendReadDateTimeCommand(void) {
+    return RtcSendPxiCommand(0x10);
+}
+
+// Sends the command that writes status register 2.
+BOOL RTCi_WriteRawStatus2Async(void) {
+    return RtcSendPxiCommand(0x27);
+}
+
+// Sends command number command on tag 5; TRUE when the FIFO took the word.
+BOOL RtcSendPxiCommand(u32 command) {
+    return PXI_SendWordByFifo(5, (command << 8) & 0x7f00, 0) >= 0;
+}
+
+void RTC_Init(void) {
+    if (gRtcInitialized != 0) {
+        return;
+    }
+    gRtcInitialized = 1;
+    rtcWork.mLock = 0;
+    rtcWork.mCallback = 0;
+    rtcWork.mInterrupt = 0;
+    rtcWork.mBuffer[0] = 0;
+    rtcWork.mBuffer[1] = 0;
+    func_0206d090();
+    while (PXI_IsCallbackReady(5, 1) == 0) {
+    }
+    PXI_SetFifoRecvCallback(5, RtcCommonCallback);
+}
+
+s32 GetDateAndTimeAsync(void *date, void *time, RTCCallback callback, void *callbackArg) {
+    u32 enabled;
+
+    enabled = OS_DisableInterrupts();
+    if (rtcWork.mLock != 0) {
+        OS_RestoreInterrupts(enabled);
+        return RTC_RESULT_BUSY;
+    }
+    rtcWork.mLock = 1;
+    OS_RestoreInterrupts(enabled);
+    rtcWork.mSequence = 2;
+    rtcWork.mIndex = 0;
+    rtcWork.mBuffer[0] = date;
+    rtcWork.mBuffer[1] = time;
+    rtcWork.mCallback = callback;
+    rtcWork.mCallbackArg = callbackArg;
+    if (SendReadDateTimeCommand() != 0) {
+        return RTC_RESULT_SUCCESS;
+    }
+    return RTC_RESULT_SEND_ERROR;
+}

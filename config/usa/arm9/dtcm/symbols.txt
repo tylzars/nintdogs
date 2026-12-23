@@ -1,4 +1,4 @@
-data_027c0000 kind:data(any) addr:0x027c0000
+OSi_IrqThreadQueue kind:data(any) addr:0x027c0000
 data_027c0004 kind:data(any) addr:0x027c0004
 data_027c005c kind:data(any) addr:0x027c005c
 data_027c00dc kind:data(any) addr:0x027c00dc

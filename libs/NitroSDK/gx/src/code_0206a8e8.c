@@ -1,0 +1,11 @@
+#include "code_0206a8e8.h"
+#include "registers.h"
+
+void GXi_NopClearFifo128_(void *dest);
+
+// Writes 128 zero words to the geometry FIFO, then waits for the geometry engine.
+void G3X_ClearFifo(void) {
+    GXi_NopClearFifo128_(&reg_G3X_GXFIFO);
+    while (reg_G3X_GXSTAT & 0x8000000) {
+    }
+}
