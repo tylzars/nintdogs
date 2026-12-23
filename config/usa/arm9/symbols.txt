@@ -44,9 +44,9 @@ TP_CalcCalibrateParam kind:function(arm,size=0x270) addr:0x0200129c
 SendTouchCommand3 kind:function(arm,size=0xbc) addr:0x0200150c
 func_020015c8 kind:function(arm,size=0x20) addr:0x020015c8
 func_020015e8 kind:function(arm,size=0x60) addr:0x020015e8
-func_02001648 kind:function(arm,size=0xa0) addr:0x02001648
+TP_RequestSamplingAsync kind:function(arm,size=0xa0) addr:0x02001648
 TP_SetCalibrateParam kind:function(arm,size=0x148) addr:0x020016e8
-func_02001830 kind:function(arm,size=0xac) addr:0x02001830
+TP_GetUserInfo kind:function(arm,size=0xac) addr:0x02001830
 TP_Init kind:function(arm,size=0x90) addr:0x020018dc
 TPi_TpCallback kind:function(arm,size=0x2c0) addr:0x0200196c
 func_02001c2c kind:function(arm,size=0x18) addr:0x02001c2c
@@ -88,7 +88,7 @@ func_020029ec kind:function(arm,size=0x3c) addr:0x020029ec
 PMi_ReadRegisterAsync kind:function(arm,size=0x78) addr:0x02002a28
 PM_SendUtilityCommandAsync kind:function(arm,size=0x74) addr:0x02002aa0
 PMi_SendSleepStart kind:function(arm,size=0xb8) addr:0x02002b14
-func_02002bcc kind:function(arm,size=0xec) addr:0x02002bcc
+PMi_CommonCallback kind:function(arm,size=0xec) addr:0x02002bcc
 InitPower kind:function(arm,size=0xc4) addr:0x02002cb8
 PMi_CallCallbackAndUnlock kind:function(arm,size=0x54) addr:0x02002d7c
 PMi_DummyCallback kind:function(arm,size=0x8) addr:0x02002dd0
@@ -10460,14 +10460,14 @@ gTouchPanelState kind:bss addr:0x0214cca4
 data_0214ccbc kind:bss addr:0x0214ccbc
 micInitialized kind:bss addr:0x0214ccdc
 micWork kind:bss addr:0x0214cce0
-data_0214ccfc kind:bss addr:0x0214ccfc
+gPowerInitialized kind:bss addr:0x0214ccfc
 PMi_SyncFlag kind:bss addr:0x0214cd00
 PMi_SleepEndFlag kind:bss addr:0x0214cd04
 data_0214cd08 kind:bss addr:0x0214cd08
 PMi_LCDCount kind:bss addr:0x0214cd0c
 data_0214cd10 kind:bss addr:0x0214cd10
 PMi_Work kind:bss addr:0x0214cd14
-data_0214cd24 kind:bss addr:0x0214cd24
+gPowerMutex kind:bss addr:0x0214cd24
 PMi_RegisterBuffer kind:bss addr:0x0214cd38
 data_0214cd3c kind:bss addr:0x0214cd3c
 data_0214cd58 kind:bss addr:0x0214cd58

@@ -24,9 +24,19 @@ libs/NitroSDK/tp/src/touch_panel_calibration_and_sampling.c:
     .text       start:0x02001140 end:0x020015c8
 
 // provisional: file name and boundaries
+libs/NitroSDK/spi/src/touch_panel_sampling.c:
+    complete
+    .text       start:0x02001648 end:0x020016e8
+
+// provisional: file name and boundaries
 libs/NitroSDK/tp/src/code_020016e8.c:
     complete
     .text       start:0x020016e8 end:0x02001830
+
+// provisional: file name and boundaries
+libs/NitroSDK/spi/src/code_02001830.c:
+    complete
+    .text       start:0x02001830 end:0x020018dc
 
 // provisional: file name and boundaries
 libs/NitroSDK/tp/src/touch_panel_init_and_replies.c:
@@ -112,6 +122,16 @@ libs/NitroSDK/pm/src/code_0200296c.c:
 libs/NitroSDK/pm/src/code_02002a28.c:
     complete
     .text       start:0x02002a28 end:0x02002bcc
+
+// provisional: file name and boundaries
+libs/NitroSDK/spi/src/power_reply_callback_and_init.c:
+    complete
+    .text       start:0x02002bcc end:0x02002cb8
+
+// provisional: file name and boundaries
+libs/NitroSDK/spi/src/code_02002cb8.c:
+    complete
+    .text       start:0x02002cb8 end:0x02002d7c
 
 // provisional: file name and boundaries
 libs/NitroSDK/pm/src/power_request_lock_and_callback.c:
