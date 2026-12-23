@@ -1,0 +1,28 @@
+#include "code_02002694.h"
+
+u32 func_020029ec(u16 a0, u16 *a1);
+s32 PXI_SendWordByFifo(s32 fifotag, u32 data, BOOL err);
+
+// Reads register 0 and stores bit 0x8 through top and bit 0x4 through bottom as 0 or 1. Returns the read result.
+u32 PM_GetBackLight(u32 *top, u32 *bottom) {
+    u16 registerValue;
+    u32 result;
+
+    result = func_020029ec(0, &registerValue);
+    if (result != 0) {
+        return result;
+    }
+    if (top != 0) {
+        *top = (registerValue & 8) != 0 ? 1 : 0;
+    }
+    if (bottom != 0) {
+        *bottom = (registerValue & 4) != 0 ? 1 : 0;
+    }
+    return result;
+}
+
+// Sends one word on tag 8, retrying until the FIFO accepts it.
+void PMi_SendPxiData(u32 data) {
+    while (PXI_SendWordByFifo(8, data, 0) != 0) {
+    }
+}

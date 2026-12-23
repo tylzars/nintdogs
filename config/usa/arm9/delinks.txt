@@ -74,6 +74,51 @@ libs/NitroSDK/mic/src/code_0200216c.c:
     .text       start:0x0200216c end:0x020021f8
 
 // provisional: file name and boundaries
+libs/NitroSDK/pm/src/power_management_commands.c:
+    complete
+    .text       start:0x02002258 end:0x0200231c
+
+// provisional: file name and boundaries
+libs/NitroSDK/pm/src/code_0200231c.c:
+    complete
+    .text       start:0x0200231c end:0x0200245c
+
+// provisional: file name and boundaries
+libs/NitroSDK/pm/src/code_02002694.c:
+    complete
+    .text       start:0x02002694 end:0x0200273c
+
+// provisional: file name and boundaries
+libs/NitroSDK/pm/src/code_0200273c.c:
+    complete
+    .text       start:0x0200273c end:0x02002754
+
+// provisional: file name and boundaries
+libs/NitroSDK/pm/src/code_02002754.c:
+    complete
+    .text       start:0x02002754 end:0x020027c0
+
+// provisional: file name and boundaries
+libs/NitroSDK/pm/src/code_020027fc.c:
+    complete
+    .text       start:0x020027fc end:0x02002930
+
+// provisional: file name and boundaries
+libs/NitroSDK/pm/src/code_0200296c.c:
+    complete
+    .text       start:0x0200296c end:0x020029ec
+
+// provisional: file name and boundaries
+libs/NitroSDK/pm/src/code_02002a28.c:
+    complete
+    .text       start:0x02002a28 end:0x02002bcc
+
+// provisional: file name and boundaries
+libs/NitroSDK/pm/src/power_request_lock_and_callback.c:
+    complete
+    .text       start:0x02002d7c end:0x02002e40
+
+// provisional: file name and boundaries
 libs/msl/src/integer_multiply_and_divide.s:
     .text       start:0x0205dd48 end:0x0205e340
 
