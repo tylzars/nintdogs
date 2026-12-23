@@ -984,6 +984,11 @@ libs/NitroSystem/fnd/src/archive_memory_load.c:
     .text       start:0x0207e2b0 end:0x0207e2f4
 
 // provisional: file name and boundaries
+libs/NitroSDK/dgt/src/keyed_message_digest.c:
+    complete
+    .text       start:0x0207e398 end:0x0207e524
+
+// provisional: file name and boundaries
 libs/NitroSDK/os/src/interrupt_callbacks_and_enable_mask.c:
     complete
     .text       start:0x0207ec50 end:0x0207ec60
