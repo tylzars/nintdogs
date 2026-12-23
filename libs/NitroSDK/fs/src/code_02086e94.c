@@ -1,0 +1,27 @@
+#include "code_02086e94.h"
+
+void func_02087034(SyncReadParam *a0, void *a1, u32 a2);
+
+s32 SetFileDirectory(FSFile *file) {
+    FSArchive *arc;
+    FileCommandData *arg;
+    struct {
+        u32 mUnk_00;
+        u16 mUnk_04;
+        u16 mUnk_06;
+    } dirInfo;
+    SyncReadParam readParam;
+
+    arc = file->mArc;
+    arg = &file->mArg;
+    readParam.mArc = arc;
+    readParam.mPos = arc->mFnt + arg->h.mOwnId * 8;
+    func_02087034(&readParam, &dirInfo, 8);
+    file->mProp = *arg;
+    if (arg->h.mIndex == 0 && arg->h.mPos == 0) {
+        file->mProp.h.mIndex = dirInfo.mUnk_04;
+        file->mProp.h.mPos = arc->mFnt + dirInfo.mUnk_00;
+    }
+    file->mPosition = dirInfo.mUnk_06 & 0xfff;
+    return 0;
+}

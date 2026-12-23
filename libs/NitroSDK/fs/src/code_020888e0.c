@@ -1,0 +1,44 @@
+#include "code_020888e0.h"
+#include "console_type_detection.h"
+
+void func_0208022c(const void *a0, u32 a1);
+extern OverlayDigest SDK_OVERLAY_DIGEST_END;
+void func_02080ca4(void);
+s32 FSi_GetOverlayBinarySize(FSOverlayInfo *info);
+extern OverlayDigest gOverlayDigests[];
+void MI_CpuFill8(void *dstp, u32 data, u32 size);
+u32 FSi_CompareDigest(const OverlayDigest *expected, const u8 *data, u32 size);
+void func_02000914(u8 *a);
+
+void FS_StartOverlay(FSOverlayInfo *info) {
+    s32 binarySize;
+    u32 isValid;
+    void (**initFunc)(void);
+    void (**initEnd)(void);
+
+    binarySize = FSi_GetOverlayBinarySize(info);
+    if (SYSTEM_WORK_PTR->mWmBootBuf.mBootType == 2) {
+        isValid = 0;
+        if (info->mCompressedSizeAndFlags.bytes[3] & 2) {
+            if (info->mId < (&SDK_OVERLAY_DIGEST_END - gOverlayDigests)) {
+                isValid = FSi_CompareDigest(&gOverlayDigests[info->mId], info->mRamAddress, binarySize);
+            }
+        }
+        if (isValid == 0) {
+            MI_CpuFill8(info->mRamAddress, 0, binarySize);
+            func_02080ca4();
+            return;
+        }
+    }
+    if (info->mCompressedSizeAndFlags.bytes[3] & 1) {
+        func_02000914(info->mRamAddress + binarySize);
+    }
+    func_0208022c(info->mRamAddress, info->mRamSize);
+    initFunc = info->mSinitInit;
+    initEnd = info->mSinitInitEnd;
+    for (; initFunc < initEnd; initFunc++) {
+        if (*initFunc != 0) {
+            (*initFunc)();
+        }
+    }
+}

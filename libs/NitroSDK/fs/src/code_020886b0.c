@@ -1,0 +1,11 @@
+#include "code_020886b0.h"
+
+void func_02065d54(u32 a0, u32 a1, u8 *a2, u32 a3, void (*a4)(void *), void *a5, s32 a6);
+void func_020886fc(void *a0);
+extern u32 fsi_default_dma_no;
+
+// Archive read callback that reads from the card in the background.
+FSResult FSi_ReadRomCallback(FSArchive *archive, void *dst, u32 src, u32 len) {
+    func_02065d54(fsi_default_dma_no, src, dst, len, func_020886fc, archive, 1);
+    return ARCHIVE_RESULT_RUNNING_IN_BACKGROUND;
+}

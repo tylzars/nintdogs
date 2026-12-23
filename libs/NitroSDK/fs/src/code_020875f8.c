@@ -1,0 +1,23 @@
+#include "code_020875f8.h"
+
+s32 ReadMemCallback(FSArchive *archive, void *dst, u32 pos, u32 size);
+s32 WriteMemCallback(FSArchive *archive, const void *src, u32 pos, u32 size);
+
+u32 LoadArchive(FSArchive *arc, u8 *base, u32 fat, u32 fatSize, u32 fnt, u32 fntSize, FS_ARCHIVE_READ_FUNC read,
+                FS_ARCHIVE_WRITE_FUNC i) {
+    arc->mBase = base;
+    arc->mFatSize = fatSize;
+    arc->mFatBak = fat;
+    arc->mFat = arc->mFatBak;
+    arc->mFntSize = fntSize;
+    arc->mFntBak = fnt;
+    arc->mFnt = arc->mFntBak;
+    read = read ? read : ReadMemCallback;
+    i = i ? i : WriteMemCallback;
+    arc->mRead = read;
+    arc->mWrite = i;
+    arc->mTable = arc->mRead;
+    arc->mLoadMem = 0;
+    arc->mFlag |= 2;
+    return 1;
+}
