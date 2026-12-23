@@ -859,6 +859,21 @@ libs/NitroSystem/snd/src/sound_fader_init.c:
     .text       start:0x02073868 end:0x02073888
 
 // provisional: file name and boundaries
+libs/NitroSystem/g2d/src/cell_data_unpack.c:
+    complete
+    .text       start:0x02073888 end:0x02073968
+
+// provisional: file name and boundaries
+libs/NitroSystem/g2d/src/graphic_resource_unpack.c:
+    complete
+    .text       start:0x020739d8 end:0x020739e8
+
+// provisional: file name and boundaries
+libs/NitroSystem/g2d/src/screen_data_unpack.c:
+    complete
+    .text       start:0x02073a38 end:0x02073acc
+
+// provisional: file name and boundaries
 libs/NitroSystem/g3d/src/code_02073dc4.c:
     complete
     .text       start:0x02073dc4 end:0x020741cc
