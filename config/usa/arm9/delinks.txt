@@ -19,6 +19,26 @@ libs/NitroSDK/ctrdg/src/cartridge_init_and_removal_handling.c:
     .text       start:0x02000eac end:0x02000ee8
 
 // provisional: file name and boundaries
+libs/NitroSDK/tp/src/touch_panel_calibration_and_sampling.c:
+    complete
+    .text       start:0x02001140 end:0x020015c8
+
+// provisional: file name and boundaries
+libs/NitroSDK/tp/src/code_020016e8.c:
+    complete
+    .text       start:0x020016e8 end:0x02001830
+
+// provisional: file name and boundaries
+libs/NitroSDK/tp/src/touch_panel_init_and_replies.c:
+    complete
+    .text       start:0x020018dc end:0x0200196c
+
+// provisional: file name and boundaries
+libs/NitroSDK/tp/src/code_0200196c.c:
+    complete
+    .text       start:0x0200196c end:0x02001c2c
+
+// provisional: file name and boundaries
 libs/msl/src/microphone_result_store_callback.c:
     complete
     .text       start:0x02001c44 end:0x02001c54
