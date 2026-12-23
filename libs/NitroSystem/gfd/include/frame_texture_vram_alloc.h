@@ -1,0 +1,37 @@
+#pragma once
+
+#include "types.h"
+
+// End of a region at reset: 128 KB, or 64 KB when mBHalfSize is set.
+#define FRM_TEX_REGION_FULL_END 0x20000
+
+#define FRM_TEX_REGION_HALF_END 0x10000
+
+// Values of NNSGfdFrmTexRegionState.mIndex of the two regions listed in tex4x4SearchArray_, the ones
+// NNS_GfdAllocFrmTexVram uses when is4x4comp is set; each is paired with a half-size region (palRegion) whose mHead
+// NNS_GfdAllocFrmTexVram advances by half the size.
+#define FRM_TEX_REGION_4X4_FIRST 0
+
+#define FRM_TEX_REGION_4X4_SECOND 3
+
+// One texture VRAM region of the frame manager.
+typedef struct NNSGfdFrmTexRegionState {
+    /* 00 */ u32 mHead;
+    /* 04 */ u32 mTail;
+    /* 08 */ u32 mBActive;
+    /* 0c */ u32 mBHalfSize;
+    /* 10 */ u16 mIndex;
+    /* 12 */ u16 mPad16;
+    /* 14 */ u32 mBaseAddress;
+} NNSGfdFrmTexRegionState;
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+u32 NNS_GfdAllocFrmTexVram(u32 szByte, u32 is4x4comp, u32 opt);
+void NNS_GfdResetFrmTexVramState(void);
+
+#ifdef __cplusplus
+}
+#endif

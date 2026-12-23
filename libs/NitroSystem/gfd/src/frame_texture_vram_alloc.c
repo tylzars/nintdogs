@@ -1,0 +1,99 @@
+#include "frame_texture_vram_alloc.h"
+
+extern NNSGfdFrmTexRegionState vramRegions_[5];
+extern u16 frmExVramMan_;
+extern NNSGfdFrmTexRegionState *tex4x4SearchArray_[2];
+extern NNSGfdFrmTexRegionState *texNrmSearchArray_[5];
+
+void NNS_GfdResetFrmTexVramState(void) {
+    u32 numBanks;
+    s32 regionIndex;
+    NNSGfdFrmTexRegionState *region;
+
+    numBanks = frmExVramMan_;
+    region = vramRegions_;
+    if (numBanks > 1) {
+        numBanks++;
+    }
+    for (regionIndex = 0; regionIndex < 5; regionIndex++) {
+        if (regionIndex < (s32) numBanks) {
+            region->mBActive = 1;
+        } else {
+            region->mBActive = 0;
+        }
+        if (region->mBHalfSize != 0) {
+            region->mHead = 0;
+            region->mTail = FRM_TEX_REGION_HALF_END;
+        } else {
+            region->mHead = 0;
+            region->mTail = FRM_TEX_REGION_FULL_END;
+        }
+        region++;
+    }
+}
+
+u32 NNS_GfdAllocFrmTexVram(u32 szByte, u32 is4x4comp, u32 opt) {
+    u32 addr;
+    u32 size;
+    u32 found;
+    s32 regionIndex;
+    volatile NNSGfdFrmTexRegionState *region;
+    NNSGfdFrmTexRegionState *palRegion;
+    u32 halfSize;
+
+    if (szByte == 0) {
+        size = 0x10;
+    } else {
+        size = (szByte + 0xf) & ~0xf;
+    }
+    if (size >= 0x7fff0) {
+        return 0;
+    }
+    if (is4x4comp != 0) {
+        halfSize = size >> 1;
+        for (regionIndex = 0; regionIndex < 2; regionIndex++) {
+            region = tex4x4SearchArray_[regionIndex];
+            if (region->mBActive != 0 && region->mTail - region->mHead >= size) {
+                switch (region->mIndex) {
+                    case FRM_TEX_REGION_4X4_FIRST:
+                        palRegion = &vramRegions_[1];
+                        break;
+                    case FRM_TEX_REGION_4X4_SECOND:
+                        palRegion = &vramRegions_[2];
+                        break;
+                    default:
+                        palRegion = 0;
+                        break;
+                }
+                if (palRegion->mBActive != 0 && palRegion->mTail - palRegion->mHead >= halfSize) {
+                    found = 1;
+                    addr = region->mHead;
+                    region->mHead = addr + size;
+                    palRegion->mHead += halfSize;
+                    addr += region->mBaseAddress;
+                    goto done;
+                }
+            }
+        }
+        found = 0;
+    } else {
+        s32 normRegionIndex;
+        volatile NNSGfdFrmTexRegionState *normRegion;
+
+        for (normRegionIndex = 0; normRegionIndex < 5; normRegionIndex++) {
+            normRegion = texNrmSearchArray_[normRegionIndex];
+            if (normRegion->mBActive != 0 && normRegion->mTail - normRegion->mHead >= size) {
+                normRegion->mTail -= size;
+                found = 1;
+                addr = normRegion->mTail + normRegion->mBaseAddress;
+                goto done;
+            }
+        }
+        found = 0;
+    }
+done:
+    if (found != 0) {
+        return ((addr >> 3) & 0xffff) | ((size >> 4) << 16) | (is4x4comp << 31);
+    }
+    return 0;
+}

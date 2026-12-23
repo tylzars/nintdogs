@@ -1059,6 +1059,11 @@ libs/NitroSystem/g3d/src/code_0207a970.c:
     .text       start:0x0207a970 end:0x0207a9f8
 
 // provisional: file name and boundaries
+libs/NitroSystem/gfd/src/code_0207a9f8.c:
+    complete
+    .text       start:0x0207a9f8 end:0x0207aa7c
+
+// provisional: file name and boundaries
 libs/msl/src/texture_matrix_calc_variants.c:
     complete
     .text       start:0x0207abec end:0x0207ac30
@@ -1084,9 +1089,49 @@ libs/NitroSystem/g3d/src/code_0207c040.c:
     .text       start:0x0207c040 end:0x0207c080
 
 // provisional: file name and boundaries
+libs/NitroSystem/gfd/src/frame_texture_vram_alloc.c:
+    complete
+    .text       start:0x0207c5b4 end:0x0207c7c8
+
+// provisional: file name and boundaries
+libs/NitroSystem/gfd/src/code_0207c870.c:
+    complete
+    .text       start:0x0207c870 end:0x0207c8c4
+
+// provisional: file name and boundaries
 libs/NitroSystem/g3d/src/texture_vram_key_and_range_save.c:
     complete
     .text       start:0x0207c8c4 end:0x0207c8fc
+
+// provisional: file name and boundaries
+libs/NitroSystem/gfd/src/frame_palette_vram_alloc.c:
+    complete
+    .text       start:0x0207c904 end:0x0207ca44
+
+// provisional: file name and boundaries
+libs/NitroSystem/gfd/src/vram_transfer_queue.c:
+    complete
+    .text       start:0x0207ca98 end:0x0207cbe8
+
+// provisional: file name and boundaries
+libs/NitroSystem/gfd/src/code_0207cbe8.c:
+    complete
+    .text       start:0x0207cbe8 end:0x0207cc08
+
+// provisional: file name and boundaries
+libs/NitroSystem/gfd/src/code_0207cc08.c:
+    complete
+    .text       start:0x0207cc08 end:0x0207cc4c
+
+// provisional: file name and boundaries
+libs/NitroSystem/gfd/src/code_0207cc4c.c:
+    complete
+    .text       start:0x0207cc4c end:0x0207cc68
+
+// provisional: file name and boundaries
+libs/NitroSystem/gfd/src/code_0207cf7c.c:
+    complete
+    .text       start:0x0207cf7c end:0x0207cfd4
 
 // provisional: file name and boundaries
 libs/NitroSystem/fnd/src/linked_list_ops.c:
