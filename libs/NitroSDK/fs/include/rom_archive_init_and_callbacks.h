@@ -4,6 +4,8 @@
 #include "console_type_detection.h"
 #include "sound_archive_open_and_lookup.h"
 
+#define FS_MODE_NO_TABLES 2
+
 #define ARCHIVE_RESULT_UNSUPPORTED 4
 
 typedef struct OverlayTableImage {

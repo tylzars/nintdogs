@@ -3,6 +3,9 @@
 #include "types.h"
 #include "code_020701bc.h"
 
+#define STRM_STATUS_SETUP 0
+#define STRM_STATUS_INTERRUPT 1
+
 typedef void (*NNSSndStrmCallback)(s32 status, s32 numChannels, void *buffer[], u32 len, u32 format, void *arg);
 
 // A stream. mActiveFlag is set while it is set up, mStartFlag while its timers run.

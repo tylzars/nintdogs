@@ -2,6 +2,16 @@
 
 #include "registers.h"
 
+#define THREAD_STATE_PARKED 0
+#define THREAD_STATE_RUNNABLE 1
+#define THREAD_STATE_FINISHED 2
+#define MEM_REGION_MAIN_RAM 0
+#define MEM_REGION_MAIN_RAM_EXTRA 2
+#define MEM_REGION_ITCM 3
+#define MEM_REGION_DTCM 4
+#define MEM_REGION_SHARED 5
+#define MEM_REGION_WRAM 6
+
 typedef struct TickReading {
     /* 00 */ u16 mCounter;
     /* 04 */ u64 mOverflowCount;

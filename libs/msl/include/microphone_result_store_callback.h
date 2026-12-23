@@ -2,6 +2,20 @@
 
 #include "types.h"
 
+#define RAISE_HANDLER_IGNORE ((RaiseHandlerFunc) 1)
+#define FORMAT_MAX_LENGTH 0x1fd
+#define FORMAT_SPEC_INVALID 0xff
+#define FORMAT_FLOAT_DEFAULT_PRECISION 6
+#define FORMAT_HEX_FLOAT_DEFAULT_PRECISION 0xd
+#define FORMAT_POINTER_DIGITS 8
+#define SCAN_SPEC_INVALID 0xff
+#define FORMAT_WIDE_MAX_LENGTH 0x1fd
+#define FORMAT_WIDE_SPEC_INVALID 0xffff
+#define FORMAT_WIDE_FLOAT_DEFAULT_PRECISION 6
+#define FORMAT_WIDE_POINTER_DIGITS 8
+#define va_start(ap, parm) ((ap) = (va_list) (((unsigned) &(parm) & ~3) + 4))
+#define offsetof(type, member) ((size_t) & ((type *) 0)->member)
+
 typedef struct MICWork {
     /* 00 */ vu32 mLock;
     /* 04 */ void (*mCallback)(u32, u32);

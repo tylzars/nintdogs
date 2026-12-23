@@ -2,6 +2,20 @@
 
 #include "types.h"
 
+#define RES (mgr->mRenderStateEmitter->mResource->mEmitterSettings)
+#define __LO(x) *(int *) &x
+#define SWAP_BYTES(x, y, sz)                                                                                           \
+    do {                                                                                                               \
+        size_t k = (sz);                                                                                               \
+        char *sy = (y);                                                                                                \
+        char *sx = (x);                                                                                                \
+        for (; k != 0; k--) {                                                                                          \
+            char t = *sx;                                                                                              \
+            *sx++ = *sy;                                                                                               \
+            *sy++ = t;                                                                                                 \
+        }                                                                                                              \
+    } while (0)
+
 typedef struct Unk02085d14 {
     /* 00 */ u8 mUnk_00[4];
     /* 04 */ u16 mUnk_04;

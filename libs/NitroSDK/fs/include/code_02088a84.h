@@ -4,6 +4,12 @@
 #include "rom_archive_init_and_callbacks.h"
 #include "overlay_load_start_and_unload.h"
 
+#define ARCHIVE_SYNC_COMMANDS_MASK 0x1fc
+#define ARCHIVE_NAME_SINGLE_CHAR_MAX 0xff
+#define ARCHIVE_NAME_DOUBLE_CHAR_MAX 0xff00
+#define FILE_DIR_ID_MASK 0xfff
+#define DIR_ID_LOW12_MASK 0xfff
+
 #ifdef __cplusplus
 extern "C" {
 #endif

@@ -3,6 +3,19 @@
 #include "types.h"
 #include "code_020703a4.h"
 
+#define BIG_NUMBER_STRUCT_ALLOCATED 1
+#define BIG_NUMBER_WORDS_FIXED 2
+#define BIG_NUMBER_FREED 0x8000
+#define BIG_NUMBER_POOL_ALLOCATED 1
+#define BIG_NUMBER_POOL_ABORT 0x4000
+#define ARCHIVE_SIGNATURE 0x4352414e
+#define ARCHIVE_BYTE_ORDER 0xfffe
+#define ARCHIVE_VERSION 0x100
+#define ARCHIVE_BLOCK_FAT 0x46415442
+#define ARCHIVE_BLOCK_FNT 0x464e5442
+#define ARCHIVE_BLOCK_IMAGE 0x46494d47
+#define ARCHIVE_BLOCK_HEADER_SIZE 8
+
 #define OFFSET_PTR(T, base, offset) ((T *) ((u8 *) (base) + (offset)))
 
 #ifdef __cplusplus

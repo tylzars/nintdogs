@@ -3,6 +3,8 @@
 #include "registers.h"
 #include "code_0207ec80.h"
 
+#define DTCM_STACKS_END OFFSET_PTR(u8, &OSi_IrqThreadQueue, 0x3f80)
+
 #ifdef __cplusplus
 extern "C" {
 #endif

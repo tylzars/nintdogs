@@ -3,6 +3,9 @@
 #include "types.h"
 #include "code_02066d64.h"
 
+#define CROSS64(a, d, b, c) ((fx64) (a) * (d) - (fx64) (b) * (c))
+#define ROUND12(x) ((fx32) (((x) + (fx64) 0x800) >> 12))
+
 // CROSS2_Q12_ROUNDED with the cast on the last operand of the second product instead of the first, and a cast to s32.
 #define CROSS2_Q12_ROUNDED_S64LAST(leftFirst, rightFirst, leftSecond, rightSecond)                                \
     ((s32) (((s64) (leftFirst) * (rightFirst) - (leftSecond) * (s64) (rightSecond) + 0x800) >> 12))

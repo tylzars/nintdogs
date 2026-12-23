@@ -2,6 +2,11 @@
 
 #include "registers.h"
 
+#define SPL_UNSET_PLANE 0x80000000
+#define SPL_COLOR_CHANNEL_MASK 0x1f
+#define SPL_ALPHA_MAX 0x1f
+#define SPL_TIME_SCALE_END 0xffff
+
 // ParticleTextureParam.mFormat values the code tells apart: the four-color palette format loads its palette at half the
 // address step, and the block-compressed format is allocated in the special texture memory.
 enum {

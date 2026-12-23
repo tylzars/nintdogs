@@ -3,6 +3,8 @@
 #include "types.h"
 #include "code_020879f4.h"
 
+#define ARCHIVE_SYNC_COMMAND_BITS_MASK 0x1fc
+
 #ifdef __cplusplus
 extern "C" {
 #endif

@@ -2,6 +2,20 @@
 
 #include "registers.h"
 
+#define MI_DMA_BASE 0x4000000
+#define MI_DMA_CNT(n) (*(vu32 *) (MI_DMA_BASE + ((n) * 3 + 2) * 4 + 0xb0))
+#define MI_DMA_FILL(n) (*(vu32 *) (MI_DMA_BASE + (n) * 4 + 0xe0))
+#define MI_DMA_ENABLE 0x80000000
+#define MI_DMA_IF_ENABLE 0x40000000
+#define MI_DMA_32BIT 0x04000000
+#define MI_DMA_SRC_FIXED 0x01000000
+#define MI_DMA0_DUMMY_CNT 0x81400001
+#define MI_DMA_START_CARD 0x28000000
+#define MI_DMA_REPEAT 0x02000000
+#define MI_DMA_AUTO_MODES_ALL 0xffffffff
+#define DMA_BASE 0x040000b0
+#define GXFIFO_ADDR 0x04000400
+
 #define reg_GX_VRAMCNT_WRAM (*(vu8 *) 0x04000247)
 
 #ifdef __cplusplus

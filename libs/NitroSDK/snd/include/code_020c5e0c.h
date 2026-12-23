@@ -3,6 +3,9 @@
 #include "types.h"
 #include "code_020723ec.h"
 
+#define KEY_SPLIT_ENTRY_COUNT 8
+#define SOUND_COMMAND_ID_PASS_WORK_POINTER 0x1d
+
 // A simple instrument: mWave, then the pair mSecondPair and the halfword mLastHalfword, copied unchanged.
 typedef struct InstSimple {
     /* 00 */ UnsignedHalfwordPair mWave;

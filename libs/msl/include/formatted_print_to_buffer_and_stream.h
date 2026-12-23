@@ -1,5 +1,7 @@
 #pragma once
 
+#define XB ((unsigned char *) &x)
+
 typedef unsigned long size_t;
 
 #ifdef __cplusplus

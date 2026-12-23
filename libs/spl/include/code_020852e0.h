@@ -3,6 +3,12 @@
 #include "types.h"
 #include "fixed_vector_math_4.h"
 
+#define PARTICLE_UPDATE_CYCLE_BIT_FIRST 0x80
+#define PARTICLE_UPDATE_CYCLE_BIT_SECOND 0x40
+#define PARTICLE_UPDATE_CYCLE_ALL 0
+#define PARTICLE_UPDATE_CYCLE_FIRST 1
+#define PARTICLE_UPDATE_CYCLE_SECOND 2
+
 // A particle, linked through mNext and mPrev, with its offset, velocity, angle, life and age.
 typedef struct ParticleInstance {
     /* 00 */ struct ParticleInstance *mNext;

@@ -2,6 +2,8 @@
 
 #include "types.h"
 
+#define SOUND_SEQ_TYPE_NONE 0
+
 // A list header: the first and last element, the number of elements and the offset of the links in an element.
 typedef struct NNSFndList {
     /* 00 */ void *mHead;

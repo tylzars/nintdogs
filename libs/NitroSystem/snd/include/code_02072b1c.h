@@ -5,6 +5,11 @@
 #include "code_02070f98.h"
 #include "code_020723ec.h"
 
+#define SOUND_OUTPUT_EFFECT_NONE 0
+#define SOUND_OUTPUT_EFFECT_SURROUND 1
+#define SOUND_OUTPUT_EFFECT_HEADPHONE 2
+#define SOUND_OUTPUT_EFFECT_MONO 3
+
 // Sequence file: the headers of the file and of the block, the offset of the data and the data.
 typedef struct NNSSndSeqData {
     /* 00 */ u8 mUnk_00[0x18];

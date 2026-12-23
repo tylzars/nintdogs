@@ -2,6 +2,8 @@
 
 #include "registers.h"
 
+#define GX_DISPCNT_KEEP_MASK 0xfff0fff0
+
 typedef struct VramBankMasks {
     /* 00 */ u16 mLcdc;
     /* 02 */ u16 mBg;
