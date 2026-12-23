@@ -1413,14 +1413,39 @@ libs/NitroSDK/os/src/hash_digest_and_scan_match.c:
     .text       start:0x02080ed4 end:0x02080f80
 
 // provisional: file name and boundaries
+libs/spl/src/code_020827fc.c:
+    complete
+    .text       start:0x020827fc end:0x020828e8
+
+// provisional: file name and boundaries
 libs/msl/src/particle_system.c:
     complete
     .text       start:0x02083c40 end:0x02083c80
 
 // provisional: file name and boundaries
+libs/spl/src/code_02083c80.c:
+    complete
+    .text       start:0x02083c80 end:0x02083d2c
+
+// provisional: file name and boundaries
+libs/spl/src/code_020852e0.c:
+    complete
+    .text       start:0x020852e0 end:0x0208532c
+
+// provisional: file name and boundaries
+libs/spl/src/code_02085618.c:
+    complete
+    .text       start:0x02085618 end:0x020856a8
+
+// provisional: file name and boundaries
 libs/msl/src/code_02085a64.c:
     complete
     .text       start:0x02085a64 end:0x02085a98
+
+// provisional: file name and boundaries
+libs/spl/src/code_02085b94.c:
+    complete
+    .text       start:0x02085b94 end:0x02085c58
 
 // provisional: file name and boundaries
 libs/msl/src/code_02085d14.c:
