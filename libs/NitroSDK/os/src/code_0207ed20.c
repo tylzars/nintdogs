@@ -1,4 +1,5 @@
 #include "code_0207ed20.h"
+#include "registers.h"
 
 extern OSIrqCallbackInfo OSi_IrqCallbackInfo[8];
 

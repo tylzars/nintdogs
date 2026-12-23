@@ -1,7 +1,6 @@
 #include "frame_texture_vram_alloc.h"
 
 extern NNSGfdFrmTexRegionState vramRegions_[5];
-extern u16 frmExVramMan_;
 extern NNSGfdFrmTexRegionState *tex4x4SearchArray_[2];
 extern NNSGfdFrmTexRegionState *texNrmSearchArray_[5];
 

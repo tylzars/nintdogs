@@ -1,10 +1,10 @@
 #pragma once
 
-#include "registers.h"
+#include "types.h"
 #include "code_0207ec80.h"
 
+extern Unk027c0000 OSi_IrqThreadQueue;
 #define DTCM_STACKS_END OFFSET_PTR(u8, &OSi_IrqThreadQueue, 0x3f80)
-
 #ifdef __cplusplus
 extern "C" {
 #endif

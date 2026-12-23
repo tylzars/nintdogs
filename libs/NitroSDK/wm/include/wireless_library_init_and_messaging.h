@@ -19,7 +19,6 @@ typedef struct PortRecvCallback {
     /* 22 */ u8 mUnk_22[2];
     /* 24 */ u8 mSsid[0x18];
 } PortRecvCallback;
-
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -30,3 +29,4 @@ void ReceiveWirelessFifo(u32 tag, WirelessMessage *message, s32 error);
 #ifdef __cplusplus
 }
 #endif
+extern u16 wmInitialized;

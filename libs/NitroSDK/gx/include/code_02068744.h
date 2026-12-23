@@ -1,9 +1,8 @@
 #pragma once
 
-#include "registers.h"
+#include "types.h"
 
 #define GX_DISPCNT_KEEP_MASK 0xfff0fff0
-
 typedef struct VramBankMasks {
     /* 00 */ u16 mLcdc;
     /* 02 */ u16 mBg;
@@ -19,7 +18,6 @@ typedef struct VramBankMasks {
     /* 16 */ u16 mSubBgExtPltt;
     /* 18 */ u16 mSubObjExtPltt;
 } VramBankMasks;
-
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -37,3 +35,6 @@ void GX_InitGXState(void);
 #ifdef __cplusplus
 }
 #endif
+extern u16 gDispOn;
+extern u16 gSavedDispMode;
+extern u16 gVramLockId;

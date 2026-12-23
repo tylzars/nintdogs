@@ -5,7 +5,6 @@
 
 #define SOUND_CAPTURE_CHANNEL_BITS 0xa
 #define SOUND_CAPTURE_UNIT_BITS 0x3
-
 typedef void (*NNSSndCaptureCallback)(void *bufferL, void *bufferR, u32 len, u32 format, void *arg);
 
 typedef struct CaptureParam {
@@ -28,7 +27,6 @@ typedef struct CaptureParam {
     /* 4c */ u32 mFadeOutFlag;
     /* 50 */ s32 mVolume;
 } CaptureParam;
-
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -38,3 +36,4 @@ void InitCaptureState(void);
 #ifdef __cplusplus
 }
 #endif
+extern s32 sCaptureClearedWord;

@@ -3,7 +3,6 @@
 
 void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);
 extern PortRecvCallback gWirelessPortEvent;
-extern u16 wmInitialized;
 void func_02080ca4(void);
 void MIi_CpuCopy16(const void *srcp, void *destp, s32 size);
 void DC_StoreRange(const void *startAddr, u32 nBytes);

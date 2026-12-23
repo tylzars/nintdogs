@@ -1,14 +1,12 @@
 #include "code_02068744.h"
+#include "registers.h"
 
 extern VramBankMasks gVramBankMasks;
 void MI_DmaFill32(u32 dmaNo, void *dest, u32 data, u32 size);
-extern u16 gVramLockId;
 s32 OS_GetLockID(void);
 void func_02080ca4(void);
 void func_0206cbf8(u32 a0, void *a1, u32 a2);
 extern u32 GXi_DmaId;
-extern u16 gDispOn;
-extern u16 gSavedDispMode;
 
 void GX_InitGXState(void) {
     gVramBankMasks.mLcdc = 0;
