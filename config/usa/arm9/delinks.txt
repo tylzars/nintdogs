@@ -1091,6 +1091,23 @@ libs/NitroSDK/os/src/reentrant_thread_mutex.c:
     .text       start:0x02080020 end:0x02080180
 
 // provisional: file name and boundaries
+libs/NitroSDK/dc/src/cache_flush_and_invalidate.s:
+    .text       start:0x02080180 end:0x020801ac
+
+// provisional: file name and boundaries
+libs/NitroSDK/dc/src/asm_020801f4.s:
+    .text       start:0x020801f4 end:0x0208022c
+
+// provisional: file name and boundaries
+libs/NitroSDK/dc/src/asm_0208025c.s:
+    .text       start:0x0208025c end:0x02080284
+
+// provisional: file name and boundaries
+libs/NitroSDK/dc/src/system_startup_init_calls.c:
+    complete
+    .text       start:0x02080284 end:0x020802d0
+
+// provisional: file name and boundaries
 libs/NitroSDK/os/src/memory_arena_bounds_and_init.c:
     complete
     .text       start:0x020802d0 end:0x020802f8
