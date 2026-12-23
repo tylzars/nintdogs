@@ -1,0 +1,13 @@
+#pragma once
+
+#include "types.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+void MicCommonCallback(u32 tag, u32 data, u32 err);
+
+#ifdef __cplusplus
+}
+#endif
