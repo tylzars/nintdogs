@@ -8,6 +8,7 @@
 #include "code_02067ef8.h"
 #include "code_020a54c0.h"
 #include "code_020a7924.h"
+#include "code_020b300c.h"
 #include "code_020b23f4.h"
 #include "code_020b7674.h"
 #include "code_020b81d8.h"
@@ -15,6 +16,29 @@
 #include "code_020bafac.h"
 #include "itcm/code_01ff8058.h"
 #include "scan_text_random.h"
+
+static inline s32 func_020ba16c_inline(Vec3 *a0) {
+    if ((s64) a0->x * a0->x + (s64) a0->y * a0->y + (s64) a0->z * a0->z >= data_02124d24) {
+        return func_02006a20(a0, a0);
+    }
+    return 0;
+}
+
+void func_020ba16c(struct Unk020ba16c *a0, struct Unk020ba16cB *a1, struct Unk020b31c4 *a2, s32 a3, s32 a4, s32 a5) {
+    a0->mUnk_00 = a1->mUnk_00 + (s32) (((s64) a3 * (a2->mUnk_00.mUnk_00 - a1->mUnk_00) + 0x800) >> 12);
+    a0->mUnk_04 = a1->mUnk_04 + (s32) (((s64) a3 * (a2->mUnk_00.mUnk_04 - a1->mUnk_04) + 0x800) >> 12);
+    a0->mUnk_08 = a1->mUnk_08 + (s32) (((s64) a3 * (a2->mUnk_00.mUnk_08 - a1->mUnk_08) + 0x800) >> 12);
+    a0->mUnk_0c = a1->mUnk_0c + (s32) (((s64) a4 * (a2->mUnk_00.mUnk_0c.mUnk_00 - a1->mUnk_0c) + 0x800) >> 12);
+    a0->mUnk_10 = a1->mUnk_10 + (s32) (((s64) a4 * (a2->mUnk_00.mUnk_0c.mUnk_04 - a1->mUnk_10) + 0x800) >> 12);
+    a0->mUnk_14 = a1->mUnk_14 + (s32) (((s64) a4 * (a2->mUnk_00.mUnk_0c.mUnk_08 - a1->mUnk_14) + 0x800) >> 12);
+    a0->mUnk_18.mUnk_00 = a1->mUnk_18 + (s32) (((s64) a4 * (a2->mUnk_00.mUnk_18.mUnk_00 - a1->mUnk_18) + 0x800) >> 12);
+    a0->mUnk_18.mUnk_04 = a1->mUnk_1c + (s32) (((s64) a4 * (a2->mUnk_00.mUnk_18.mUnk_04 - a1->mUnk_1c) + 0x800) >> 12);
+    a0->mUnk_18.mUnk_08 = a1->mUnk_20 + (s32) (((s64) a4 * (a2->mUnk_00.mUnk_18.mUnk_08 - a1->mUnk_20) + 0x800) >> 12);
+    if (func_020ba16c_inline((Vec3 *) &a0->mUnk_18) == 0) {
+        a0->mUnk_18 = a2->mUnk_00.mUnk_18;
+    }
+    a0->mUnk_24 = func_020b8384(a1->mUnk_24, a2->mUnk_00.mUnk_24, a5, 23);
+}
 
 s32 func_020ba164(void *a0, s32 a1) {
     return a1;

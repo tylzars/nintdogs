@@ -2,10 +2,15 @@
 #include "code_020073e4.h"
 #include "code_020080c8.h"
 #include "code_0200cb28.h"
+#include "code_02006724.h"
 #include "code_02033bf4.h"
+#include "code_020681f8.h"
+#include "code_020b23f4.h"
+#include "code_020b300c.h"
 #include "code_020a54c0.h"
 #include "code_020a7924.h"
 #include "code_020bafac.h"
+#include "itcm/code_01ff8058.h"
 #include "itcm/code_01ffd8f8.h"
 
 void func_020b96fc(struct Unk020b89fc *a0, struct Unk0206ab00 *a1) {
@@ -128,4 +133,34 @@ s32 func_020b9480(s32 a0) {
         default:
             return 0;
     }
+}
+
+// non-matching: sched: ldr r1, [sp] then r2, [sp, #4] vs ldr r1, [sp, #4] then r2, [sp] at +0x7c
+void func_020b9384(struct Unk020b31c4 *a0, void *a1) {
+    Vec3 b0;
+    s32 v1;
+    s32 v2;
+    s32 v3;
+
+    if (func_020b2970() != 0) {
+        data_0213eedc = -1;
+    }
+    if (data_0213eedc == -1) {
+        data_0213eedc = 10;
+    } else if (data_0213eedc == 0) {
+        data_0213eedc = -2;
+    } else {
+        data_0213eedc = data_0213eedc - 1;
+    }
+    if (data_0213eedc <= 0) {
+        return;
+    }
+    VEC_Subtract((Vec3 *) &a0->mUnk_00.mUnk_0c, (Vec3 *) a0, &b0);
+    v2 = b0.y;
+    v3 = b0.x;
+    if ((s64) v2 * v2 + (s64) v3 * v3 + (s64) b0.z * b0.z >= data_02124d24) {
+        func_02006a20(&b0, &b0);
+    }
+    v1 = data_0213eedc;
+    func_01ff832c(v1 > 5 ? -((10 - v1) << 11) : -(v1 << 11), &b0, (Vec3 *) a0, a1);
 }

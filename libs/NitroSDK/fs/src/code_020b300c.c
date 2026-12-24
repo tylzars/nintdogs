@@ -176,6 +176,44 @@ void func_020b382c(struct Unk020b31c4 *a0, struct Unk0206ab00 *a1, s32 a2, s32 a
     a0->mUnk_00.mUnk_24 = (s32) (((s64) v14 * 0x1680000 + 0x80000) >> 20);
 }
 
+static inline void func_020b3708_inline(Vec3 *a0) {
+    if ((s64) a0->x * a0->x + (s64) a0->y * a0->y + (s64) a0->z * a0->z >= data_02124d24) {
+        func_02006a20(a0, a0);
+    }
+}
+
+void func_020b3708(struct Unk020b31c4 *a0, struct Unk020b35b4 *a1) {
+    Vec3 b0;
+    Vec3 b12;
+    struct Unk020285d8B b24;
+    s32 v1;
+    s32 v2;
+
+    if (!a1) {
+        return;
+    }
+    b24 = a1->mUnk_bc;
+    v1 = a1->mUnk_e8;
+    v2 = a1->mUnk_e4;
+    b0.x = a1->mUnk_e0;
+    b0.y = v2;
+    b0.z = v1;
+    b12.x = 0;
+    b12.y = 0x1000;
+    b12.z = 0;
+    if (b0.y > 0) {
+        b0.y = b0.y / 2;
+        func_020b3708_inline(&b0);
+    }
+    func_01ff832c(data_0213ecdc, &b0, (Vec3 *) &b24, (Vec3 *) a0);
+    func_01ff832c(data_0213ecd8, &b12, (Vec3 *) a0, (Vec3 *) a0);
+    func_01ff832c(data_0213ecd4, &b0, (Vec3 *) &b24, (Vec3 *) &a0->mUnk_00.mUnk_0c);
+    a0->mUnk_00.mUnk_18.mUnk_00 = 0;
+    a0->mUnk_00.mUnk_18.mUnk_04 = 0x1000;
+    a0->mUnk_00.mUnk_18.mUnk_08 = 0;
+    a0->mUnk_00.mUnk_24 = data_0213ecd0;
+}
+
 // non-matching: frame: 6 words differ (first +0x4)
 void func_020b35b4(struct Unk020b31c4 *a0, struct Unk020b35b4 *a1) {
     s32 v1;

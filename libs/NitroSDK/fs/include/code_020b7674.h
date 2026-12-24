@@ -61,6 +61,7 @@ struct Unk020b7f2cE {
 
 void func_020b7674(struct Unk020b7674Z *a0, struct Unk020b7674Y *a1, struct Unk020b7674X *a2, void *a3, void *a4);
 void func_020b777c(void *a0, void *a1, s32 *a2, struct Unk020b777cB *a3, u16 *a4);
+void func_020b78d4(Vec3 *a0, Vec3 *a1, Vec3 *a2, Vec3 *a3, s32 a4, Vec3 *a5);
 void func_020b780c(struct Unk020b2d2c *a0, struct Unk020b780c *a1, s32 a2, s32 a3, s32 a4);
 s32 func_020b7ad4(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4);
 void func_020b7bc8(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);

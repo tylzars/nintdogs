@@ -9,6 +9,7 @@
 #include "code_0200d7d0.h"
 #include "code_0201ca60.h"
 #include "code_02026bfc.h"
+#include "code_02027884.h"
 #include "code_02029144.h"
 #include "code_02033bf4.h"
 #include "code_02044898.h"
@@ -18,6 +19,7 @@
 #include "code_0208b948.h"
 #include "code_020a60fc.h"
 #include "code_020a7924.h"
+#include "code_020a85bc.h"
 #include "code_020ab418.h"
 #include "code_020aedfc.h"
 #include "code_020af390.h"
@@ -25,6 +27,36 @@
 #include "itcm/code_01ffd8f8.h"
 #include "main/code_020344e8.h"
 #include "main/code_020dbb00.h"
+
+static inline s32 func_020b1ddc_inline(Vec3 *a0, Vec3 *a1, s32 a2, Vec3 *a3) {
+    s32 v1;
+    s32 v2;
+    s32 v3;
+    s32 v4;
+    s32 v5;
+    s32 v6;
+
+    v1 = a1->y - a0->y;
+    if (v1 < a2 && v1 > -a2) {
+        v2 = a1->x - a0->x;
+        if (v2 < a2 && v2 > -a2) {
+            v3 = a1->z - a0->z;
+            if (v3 < a2 && v3 > -a2) {
+                v4 = (s32) (((s64) v3 * v3 + 0x800) >> 12) +
+                     ((s32) (((s64) v2 * v2 + 0x800) >> 12) + (s32) (((s64) v1 * v1 + 0x800) >> 12));
+                if (v4 != 0 && v4 < (s32) (((s64) a2 * a2 + 0x800) >> 12)) {
+                    v5 = FX_Sqrt(v4);
+                    v6 = func_02067ca0(a2 - v5, v5);
+                    a3->x += (s32) (((s64) v2 * v6 + 0x800) >> 12);
+                    a3->y += (s32) (((s64) v1 * v6 + 0x800) >> 12);
+                    a3->z += (s32) (((s64) v3 * v6 + 0x800) >> 12);
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
 
 void func_020b2360(struct Unk021249c8 *a0, s32 a1) {
     void *v1;
@@ -100,6 +132,42 @@ s32 func_020b2188(struct Unk020275e0B *a0, s32 a1, struct Unk020b2188 *a2, s32 a
     if (v7 < v1 && (s32) (((s64) v6 * v6 + 0x800) >> 12) +
                            ((s32) (((s64) v4 * v4 + 0x800) >> 12) + (s32) (((s64) v2 * v2 + 0x800) >> 12)) <
                        (s32) (((s64) v1 * v1 + 0x800) >> 12)) {
+        return 1;
+    }
+    return 0;
+}
+
+s32 func_020b1f88(void *a0, void *a1, s32 a2, void *a3) {
+    Vec3 b0;
+    Vec3 b12;
+    Vec3 b24;
+    s32 v1;
+    s32 v2;
+
+    func_020275e0(a0, (struct Unk020275e0B *) &b24);
+    func_02027608(a0, (struct Unk02027608X *) &b12);
+    VEC_Add(&b24, &b12, &b0);
+    b0.x >>= 1;
+    b0.y >>= 1;
+    b0.z >>= 1;
+    v1 = func_02028120(a0);
+    v2 = func_02028120(a0);
+    return func_020b1ddc_inline(&b0, a1, a2 + ((v1 << 1) + (v2 >> 2)), a3);
+}
+
+s32 func_020b1ddc(void *a0, void *a1, s32 a2, void *a3) {
+    Vec3 b0;
+
+    func_02027630(a0, (struct Unk02027630X *) &b0);
+    return func_020b1ddc_inline(&b0, a1, a2 + func_020274f0(a0), a3);
+}
+
+s32 func_020b1db4(struct Unk0215a054 *a0, s32 a1, struct Unk020a85bcY *a2) {
+    s32 v1;
+
+    v1 = a0->mUnk_00.mUnk_00.mUnk_00.mUnk_04;
+    if (v1 < a1) {
+        a2->mUnk_04 += a1 - v1;
         return 1;
     }
     return 0;
