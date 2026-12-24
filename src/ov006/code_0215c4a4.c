@@ -251,13 +251,15 @@ void func_ov006_0215f7d8(void) {
         {
             struct DogManager *v15 = gDogManager;
             if (!v15->mUnk_9c) {
-                v15->mUnk_9c = func_0208129c(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0x61, (Vec3 *) &v15->mUnk_80);
+                v15->mUnk_9c =
+                    SPLManager_CreateEmitter(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0x61, (Vec3 *) &v15->mUnk_80);
             }
         }
         {
             struct DogManager *v15 = gDogManager;
             if (!v15->mUnk_a0) {
-                v15->mUnk_a0 = func_0208129c(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0x64, (Vec3 *) &v15->mUnk_8c);
+                v15->mUnk_a0 =
+                    SPLManager_CreateEmitter(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0x64, (Vec3 *) &v15->mUnk_8c);
             }
         }
         func_02081208(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0x62, func_ov006_02160088);

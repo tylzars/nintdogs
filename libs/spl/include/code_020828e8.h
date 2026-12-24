@@ -9,5 +9,5 @@ struct Unk0215a070;
 extern s32 (*data_0213ce38[])();
 extern void (*data_0213ce40[])(s32, s32, MtxFx43 *);
 
-void func_020828e8(struct Unk0215a070 *a0, ParticleInstance *a1);
-s32 func_02082b78(struct Unk0215a070 *a0, ParticleInstance *a1);
+void SPLDraw_Child_Polygon(struct Unk0215a070 *mgr, ParticleInstance *ptcl);
+s32 SPLDraw_Polygon(struct Unk0215a070 *mgr, ParticleInstance *ptcl);

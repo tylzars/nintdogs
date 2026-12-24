@@ -14,23 +14,23 @@
 #include "code_02085b94.h"
 #include "sin_cos_table.h"
 
-static inline u32 func_02084164_inline(void) {
+static inline u32 AdvanceEmitRandom(void) {
     return gSplRandomState = gSplRandomState * 0x5eedf715 + 0x1b0cb173;
 }
 
-static inline s32 func_02084164_inline2(s32 v1) {
-    return (s32) (v1 * (func_02084164_inline() >> 0x17) - (v1 << 8)) >> 8;
+static inline s32 AdvanceSignedEmitRandom(s32 range) {
+    return (s32) (range * (AdvanceEmitRandom() >> 0x17) - (range << 8)) >> 8;
 }
 
-static inline s32 func_02084164_inline3(void) {
-    return ((s32) (0x1000 * (func_02084164_inline() >> 0x17) - 0x100000) >> 9) + 0x800;
+static inline s32 AdvanceUnitEmitRandom(void) {
+    return ((s32) (0x1000 * (AdvanceEmitRandom() >> 0x17) - 0x100000) >> 9) + 0x800;
 }
 
-static inline s32 func_02084164_inline4(s32 v1, s32 v2) {
-    return MUL_FIXED12_ROUNDED_S64(v1, v2);
+static inline s32 EmitFX_Mul(s32 value, s32 factor) {
+    return MUL_FIXED12_ROUNDED_S64(value, factor);
 }
 
-void func_02084164(struct Unk02081174 *a0, struct Unk02085b48Y *a1) {
+void SPLEmitter_EmitParticles(struct Unk02081174 *a0, struct ParticleList *a1) {
     struct ParticleResource *v1 = a0->mUnk_18;
     ParticleResourceHeader *v2 = v1->mHeader;
     s32 v3;
@@ -46,7 +46,7 @@ void func_02084164(struct Unk02081174 *a0, struct Unk02085b48Y *a1) {
     v4 = v3 >> 0xc;
     v8 = v2->mFlags.mEmitShape;
     if (v8 == 2 || v8 == 3 || (u32) (v8 - 5) <= 4) {
-        func_02085000(a0);
+        SPLEmitter_ComputeOrthogonalAxes(a0);
     }
     v6 = 0;
     if (v4 <= 0) {
@@ -54,12 +54,12 @@ void func_02084164(struct Unk02081174 *a0, struct Unk02085b48Y *a1) {
     }
     v5 = 0;
     do {
-        struct ParticleInstance *v9 = func_02085b04(a1);
+        struct ParticleInstance *v9 = SPLList_PopFront(a1);
 
         if (v9 == NULL) {
             return;
         }
-        func_02085b48(&a0->mUnk_08, v9);
+        SPLList_PushFront(&a0->mUnk_08, v9);
         switch (v2->mFlags.mEmitShape) {
             case 0:
                 v9->mEmitterPosition.x = v9->mEmitterPosition.y = v9->mEmitterPosition.z = 0;
@@ -77,7 +77,7 @@ void func_02084164(struct Unk02081174 *a0, struct Unk02085b48Y *a1) {
                 v13.x = MUL_FIXED12_ROUNDED_S64(v13.x, a0->mUnk_44);
                 v13.y = MUL_FIXED12_ROUNDED_S64(v13.y, a0->mUnk_44);
                 v13.z = 0;
-                func_02084ea0(&v9->mEmitterPosition, &v13, a0);
+                SPLUtil_TiltCoordinates(&v9->mEmitterPosition, &v13, a0);
                 break;
             }
             case 3: {
@@ -85,30 +85,30 @@ void func_02084164(struct Unk02081174 *a0, struct Unk02085b48Y *a1) {
                 s32 v14 = v5 / v4;
 
                 v5 += 0x10000;
-                v13.x = func_02084164_inline4(data_02124e64[(v14 >> 4) * 2], a0->mUnk_44);
-                v13.y = func_02084164_inline4(data_02124e64[(v14 >> 4) * 2 + 1], a0->mUnk_44);
+                v13.x = EmitFX_Mul(data_02124e64[(v14 >> 4) * 2], a0->mUnk_44);
+                v13.y = EmitFX_Mul(data_02124e64[(v14 >> 4) * 2 + 1], a0->mUnk_44);
                 v13.z = 0;
-                func_02084ea0(&v9->mEmitterPosition, &v13, a0);
+                SPLUtil_TiltCoordinates(&v9->mEmitterPosition, &v13, a0);
                 break;
             }
             case 4:
                 SPLRandom_VecFx32(&v9->mEmitterPosition);
                 v9->mEmitterPosition.x = MUL_FIXED12_ROUNDED_S64(
-                    MUL_FIXED12_ROUNDED_S64(v9->mEmitterPosition.x, a0->mUnk_44), func_02084164_inline2(0x1000));
+                    MUL_FIXED12_ROUNDED_S64(v9->mEmitterPosition.x, a0->mUnk_44), AdvanceSignedEmitRandom(0x1000));
                 v9->mEmitterPosition.y = MUL_FIXED12_ROUNDED_S64(
-                    MUL_FIXED12_ROUNDED_S64(v9->mEmitterPosition.y, a0->mUnk_44), func_02084164_inline2(0x1000));
+                    MUL_FIXED12_ROUNDED_S64(v9->mEmitterPosition.y, a0->mUnk_44), AdvanceSignedEmitRandom(0x1000));
                 v9->mEmitterPosition.z = MUL_FIXED12_ROUNDED_S64(
-                    MUL_FIXED12_ROUNDED_S64(v9->mEmitterPosition.z, a0->mUnk_44), func_02084164_inline2(0x1000));
+                    MUL_FIXED12_ROUNDED_S64(v9->mEmitterPosition.z, a0->mUnk_44), AdvanceSignedEmitRandom(0x1000));
                 break;
             case 5: {
                 Vec3 v13;
 
                 SPLRandom_VecFx32_XY(&v13);
-                v13.x =
-                    MUL_FIXED12_ROUNDED_S64(MUL_FIXED12_ROUNDED_S64(v13.x, a0->mUnk_44), func_02084164_inline2(0x1000));
-                v13.y =
-                    MUL_FIXED12_ROUNDED_S64(MUL_FIXED12_ROUNDED_S64(v13.y, a0->mUnk_44), func_02084164_inline2(0x1000));
-                func_02084ea0(&v9->mEmitterPosition, &v13, a0);
+                v13.x = MUL_FIXED12_ROUNDED_S64(MUL_FIXED12_ROUNDED_S64(v13.x, a0->mUnk_44),
+                                                AdvanceSignedEmitRandom(0x1000));
+                v13.y = MUL_FIXED12_ROUNDED_S64(MUL_FIXED12_ROUNDED_S64(v13.y, a0->mUnk_44),
+                                                AdvanceSignedEmitRandom(0x1000));
+                SPLUtil_TiltCoordinates(&v9->mEmitterPosition, &v13, a0);
                 break;
             }
             case 8: {
@@ -145,11 +145,11 @@ void func_02084164(struct Unk02081174 *a0, struct Unk02085b48Y *a1) {
                     v9->mEmitterPosition.z = -v9->mEmitterPosition.z;
                 }
                 v9->mEmitterPosition.x = MUL_FIXED12_ROUNDED_S64(
-                    MUL_FIXED12_ROUNDED_S64(v9->mEmitterPosition.x, a0->mUnk_44), func_02084164_inline3());
+                    MUL_FIXED12_ROUNDED_S64(v9->mEmitterPosition.x, a0->mUnk_44), AdvanceUnitEmitRandom());
                 v9->mEmitterPosition.y = MUL_FIXED12_ROUNDED_S64(
-                    MUL_FIXED12_ROUNDED_S64(v9->mEmitterPosition.y, a0->mUnk_44), func_02084164_inline3());
+                    MUL_FIXED12_ROUNDED_S64(v9->mEmitterPosition.y, a0->mUnk_44), AdvanceUnitEmitRandom());
                 v9->mEmitterPosition.z = MUL_FIXED12_ROUNDED_S64(
-                    MUL_FIXED12_ROUNDED_S64(v9->mEmitterPosition.z, a0->mUnk_44), func_02084164_inline3());
+                    MUL_FIXED12_ROUNDED_S64(v9->mEmitterPosition.z, a0->mUnk_44), AdvanceUnitEmitRandom());
                 break;
             }
             case 6: {
@@ -158,8 +158,8 @@ void func_02084164(struct Unk02081174 *a0, struct Unk02085b48Y *a1) {
                 SPLRandom_VecFx32_XY(&v9->mVelocity);
                 v13.x = MUL_FIXED12_ROUNDED_S64(v9->mVelocity.x, a0->mUnk_44);
                 v13.y = MUL_FIXED12_ROUNDED_S64(v9->mVelocity.y, a0->mUnk_44);
-                v13.z = (s32) (a0->mUnk_48 * (func_02084164_inline() >> 0x17) - (a0->mUnk_48 << 8)) >> 8;
-                func_02084ea0(&v9->mEmitterPosition, &v13, a0);
+                v13.z = (s32) (a0->mUnk_48 * (AdvanceEmitRandom() >> 0x17) - (a0->mUnk_48 << 8)) >> 8;
+                SPLUtil_TiltCoordinates(&v9->mEmitterPosition, &v13, a0);
                 break;
             }
             case 7: {
@@ -167,20 +167,20 @@ void func_02084164(struct Unk02081174 *a0, struct Unk02085b48Y *a1) {
 
                 SPLRandom_VecFx32_XY(&v9->mVelocity);
                 v13.x = MUL_FIXED12_ROUNDED_S64(MUL_FIXED12_ROUNDED_S64(v9->mVelocity.x, a0->mUnk_44),
-                                                func_02084164_inline2(0x1000));
+                                                AdvanceSignedEmitRandom(0x1000));
                 v13.y = MUL_FIXED12_ROUNDED_S64(MUL_FIXED12_ROUNDED_S64(v9->mVelocity.y, a0->mUnk_44),
-                                                func_02084164_inline2(0x1000));
-                v13.z = (s32) (a0->mUnk_48 * (func_02084164_inline() >> 0x17) - (a0->mUnk_48 << 8)) >> 8;
-                func_02084ea0(&v9->mEmitterPosition, &v13, a0);
+                                                AdvanceSignedEmitRandom(0x1000));
+                v13.z = (s32) (a0->mUnk_48 * (AdvanceEmitRandom() >> 0x17) - (a0->mUnk_48 << 8)) >> 8;
+                SPLUtil_TiltCoordinates(&v9->mEmitterPosition, &v13, a0);
                 break;
             }
         }
-        v10 = a0->mUnk_4c *
-                  (0xff + v2->mSpeedRandom - ((s32) (v2->mSpeedRandom * (func_02084164_inline() >> 0x18)) >> 7)) >>
-              8;
-        v11 = a0->mUnk_50 *
-                  (0xff + v2->mSpeedRandom - ((s32) (v2->mSpeedRandom * (func_02084164_inline() >> 0x18)) >> 7)) >>
-              8;
+        v10 =
+            a0->mUnk_4c * (0xff + v2->mSpeedRandom - ((s32) (v2->mSpeedRandom * (AdvanceEmitRandom() >> 0x18)) >> 7)) >>
+            8;
+        v11 =
+            a0->mUnk_50 * (0xff + v2->mSpeedRandom - ((s32) (v2->mSpeedRandom * (AdvanceEmitRandom() >> 0x18)) >> 7)) >>
+            8;
         {
             Vec3 v12;
 
@@ -204,12 +204,12 @@ void func_02084164(struct Unk02081174 *a0, struct Unk02085b48Y *a1) {
             v9->mVelocity.z = MUL_FIXED12_ROUNDED_S64(v12.z, v10) + MUL_FIXED12_ROUNDED_S64(a0->mUnk_3c.z, v11);
         }
         v9->mOffset = a0->mUnk_20;
-        v9->mSize = a0->mUnk_54 *
-                        (0xff + v2->mSizeRandom - ((s32) (v2->mSizeRandom * (func_02084164_inline() >> 0x18)) >> 7)) >>
-                    8;
+        v9->mSize =
+            a0->mUnk_54 * (0xff + v2->mSizeRandom - ((s32) (v2->mSizeRandom * (AdvanceEmitRandom() >> 0x18)) >> 7)) >>
+            8;
         v9->mScale = 0x1000;
         if (v2->mFlags.mHasColorAnim && v1->mColorAnim->mRandomColor) {
-            u32 v14 = (func_02084164_inline() >> 0x14) % 3;
+            u32 v14 = (AdvanceEmitRandom() >> 0x14) % 3;
             u16 v13[3];
 
             v13[0] = v1->mColorAnim->mStartColor;
@@ -222,22 +222,22 @@ void func_02084164(struct Unk02081174 *a0, struct Unk02085b48Y *a1) {
         v9->mBaseAlpha = a0->mUnk_5d;
         v9->mAnimAlpha = 31;
         if (v2->mFlags.mRandomAngle) {
-            v9->mAngle = func_02084164_inline();
+            v9->mAngle = AdvanceEmitRandom();
         } else {
             v9->mAngle = 0;
         }
         if (v2->mFlags.mRandomAngleSpeed) {
-            v9->mAngleSpeed = ((v2->mAngleSpeedMax - v2->mAngleSpeedMin) * (func_02084164_inline() >> 0x14) +
+            v9->mAngleSpeed = ((v2->mAngleSpeedMax - v2->mAngleSpeedMin) * (AdvanceEmitRandom() >> 0x14) +
                                (v2->mAngleSpeedMin << 0xc)) >>
                               0xc;
         } else {
             v9->mAngleSpeed = 0;
         }
-        v9->mLife = (a0->mUnk_58 * (0xff - ((s32) (v2->mLifeRandom * (func_02084164_inline() >> 0x18)) >> 8)) >> 8) + 1;
+        v9->mLife = (a0->mUnk_58 * (0xff - ((s32) (v2->mLifeRandom * (AdvanceEmitRandom() >> 0x18)) >> 8)) >> 8) + 1;
         v9->mAge = 0;
         if (v2->mFlags.mHasTextureAnim && v1->mTextureAnim->mRandomTexture) {
             ParticleTextureAnim *v13;
-            u32 v14 = func_02084164_inline() >> 0x14;
+            u32 v14 = AdvanceEmitRandom() >> 0x14;
 
             v13 = v1->mTextureAnim;
             v9->mTextureIndex = v13->mTextureIndices[v14 % v13->mFrameCount];
@@ -250,7 +250,7 @@ void func_02084164(struct Unk02081174 *a0, struct Unk02085b48Y *a1) {
         v9->mFirstTimeScale = 0xffff / v9->mLife;
         v9->mSecondTimeOffset = 0;
         if (v2->mFlags.mRandomSecondTimeOffset) {
-            v9->mSecondTimeOffset = func_02084164_inline() >> 0x18;
+            v9->mSecondTimeOffset = AdvanceEmitRandom() >> 0x18;
         }
         v6++;
     } while (v6 < v4);

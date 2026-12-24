@@ -3967,7 +3967,7 @@ void func_02009688(struct DogObject *a0) {
                     func_02009688_inline(v1, &a0->mUnk_348[1]);
                     break;
                 case 5:
-                    func_02081b5c(v1, &a0->mUnk_2c4, &a0->mUnk_348[1]);
+                    SPLUtil_SetCylinderEmitterDir(v1, &a0->mUnk_2c4, &a0->mUnk_348[1]);
                     a0->mUnk_8fc[i]->mUnk_44 = (s16) func_02028120(a0);
                     break;
             }
@@ -4190,7 +4190,7 @@ s32 func_02009434(void *a0, s32 a1, s32 a2, s32 a3, s32 a4, s16 a5, Vec3 *a6, Ve
     if (i == -1) {
         return -1;
     }
-    v2 = func_0208129c(data_0215a070 ? data_0215a070->mUnk_00 : 0, a1, &v1->mPos);
+    v2 = SPLManager_CreateEmitter(data_0215a070 ? data_0215a070->mUnk_00 : 0, a1, &v1->mPos);
     v1->mUnk_8fc[i] = v2;
     v1->mUnk_81c[i] = a1;
     v1->mUnk_82a[i] = a2;
@@ -4237,10 +4237,10 @@ void func_020092e4(void *a0, s32 a1) {
         return;
     }
     if (v1->mUnk_83f[a1] != 0) {
-        for (v2 = v3->mUnk_08.mUnk_00; v2; v2 = v2->mNext) {
+        for (v2 = v3->mUnk_08.mFront; v2; v2 = v2->mNext) {
             v2->mAge = v2->mLife;
         }
-        for (v2 = v3->mUnk_10.mUnk_00; v2; v2 = v2->mNext) {
+        for (v2 = v3->mUnk_10.mFront; v2; v2 = v2->mNext) {
             v2->mAge = v2->mLife;
         }
     }

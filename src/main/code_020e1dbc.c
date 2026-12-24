@@ -71,9 +71,9 @@ void func_020e2924(void) {
     func_020e2924_inline(&b0, MUL_FIXED12_ROUNDED(v7, v8), (s32) ((((s64) v4 << 0x10) + 0x800) >> 12) + 0x16000,
                          MUL_FIXED12_ROUNDED(v7, v9));
     v5 = func_020e2924_inline2();
-    func_0208129c(v5, 0xc, (Vec3 *) (&b0));
-    func_0208129c(v5, 0xb, (Vec3 *) (&b0));
-    func_0208129c(v5, 0xd, (Vec3 *) (&b0));
+    SPLManager_CreateEmitter(v5, 0xc, (Vec3 *) (&b0));
+    SPLManager_CreateEmitter(v5, 0xb, (Vec3 *) (&b0));
+    SPLManager_CreateEmitter(v5, 0xd, (Vec3 *) (&b0));
     func_0208f0e4(1, &b0);
 }
 

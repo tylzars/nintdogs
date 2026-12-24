@@ -15,100 +15,100 @@
 #include "code_020852e0.h"
 #include "code_020827fc.h"
 
-void func_02081da4(struct Unk0215a070 *a0) {
+void SPLManager_DrawParticles(struct Unk0215a070 *mgr) {
     struct Unk02081174 *v1;
     ParticleResourceHeader *v2;
     void (*v3)();
     ParticleInstance *v5;
     void (*v6)();
 
-    v1 = a0->mUnk_34;
+    v1 = mgr->mRenderStateEmitter;
     v2 = v1->mUnk_18->mHeader;
     v3 = 0;
-    SPLUtil_SetTexture(&a0->mUnk_20[v2->mTextureIndex]);
+    SPLUtil_SetTexture(&mgr->mTextures[v2->mTextureIndex]);
     switch (v2->mFlags.mDrawKind) {
         case 2:
-            v3 = (void (*)()) func_02082b78;
+            v3 = (void (*)()) SPLDraw_Polygon;
             break;
         case 0:
-            v3 = func_02083954;
+            v3 = SPLDraw_Billboard;
             break;
         case 1:
-            v3 = func_02083238;
+            v3 = SPLDraw_DirectionalBillboard;
             break;
     }
-    v6 = v2->mFlags.mHasTextureAnim ? (void (*)()) SPLUtil_SetTexture : (void (*)()) func_020827f8;
-    v5 = v1->mUnk_08.mUnk_00;
+    v6 = v2->mFlags.mHasTextureAnim ? (void (*)()) SPLUtil_SetTexture : (void (*)()) SPLUtil_SetTextureNop;
+    v5 = v1->mUnk_08.mFront;
     if (v5 == 0) {
         return;
     }
     do {
-        v6(&a0->mUnk_20[v5->mTextureIndex]);
-        v3(a0, v5);
+        v6(&mgr->mTextures[v5->mTextureIndex]);
+        v3(mgr, v5);
         v5 = v5->mNext;
     } while (v5 != 0);
 }
 
-void func_02081ce0(struct Unk0215a070 *a0) {
+void SPLManager_DrawChildParticles(struct Unk0215a070 *mgr) {
     struct Unk02081174 *v1;
     struct ParticleResource *v3;
     s32 v4;
     ParticleInstance *v5;
     void (*v2)();
 
-    v1 = a0->mUnk_34;
+    v1 = mgr->mRenderStateEmitter;
     v2 = 0;
     v3 = v1->mUnk_18;
     if (!v3->mHeader->mFlags.mHasChildAnim) {
         return;
     }
-    SPLUtil_SetTexture(&a0->mUnk_20[v3->mChildAnim->mTextureIndex]);
+    SPLUtil_SetTexture(&mgr->mTextures[v3->mChildAnim->mTextureIndex]);
     v4 = v3->mChildAnim->mDrawKind;
     switch (v4) {
         default:
             if (v4 == 2) {
-                v2 = func_020828e8;
+                v2 = SPLDraw_Child_Polygon;
             }
             break;
         case 0:
-            v2 = func_02083668;
+            v2 = SPLDraw_Child_Billboard;
             break;
         case 1:
-            v2 = func_02082e08;
+            v2 = SPLDraw_Child_DirectionalBillboard;
             break;
     }
-    v5 = v1->mUnk_10.mUnk_00;
+    v5 = v1->mUnk_10.mFront;
     if (!v5) {
         return;
     }
     do {
-        v2(a0, v5);
+        v2(mgr, v5);
         v5 = v5->mNext;
     } while (v5);
 }
 
-void func_02081c64(struct Unk0215a070 *a0) {
+void SPLManager_DoDraw(struct Unk0215a070 *mgr) {
     ParticleResourceHeader *v1;
 
-    v1 = a0->mUnk_34->mUnk_18->mHeader;
+    v1 = mgr->mRenderStateEmitter->mUnk_18->mHeader;
     if (v1->mFlags.mChildrenFirst) {
-        func_02081ce0(a0);
+        SPLManager_DrawChildParticles(mgr);
         if (!v1->mFlags.mHideParticles) {
-            func_02081da4(a0);
+            SPLManager_DrawParticles(mgr);
         }
     } else {
         if (!v1->mFlags.mHideParticles) {
-            func_02081da4(a0);
+            SPLManager_DrawParticles(mgr);
         }
-        func_02081ce0(a0);
+        SPLManager_DrawChildParticles(mgr);
     }
 }
 
-void func_02081c58(struct Unk02081174 *a0, struct Unk02085b48Y *a1) {
-    func_02084164(a0, a1);
+void func_02081c58(struct Unk02081174 *a0, struct ParticleList *a1) {
+    SPLEmitter_EmitParticles(a0, a1);
 }
 
-void func_02081b5c(struct Unk02081174 *a0, Vec3 *a1, Vec3 *a2) {
+void SPLUtil_SetCylinderEmitterDir(struct Unk02081174 *emtr, Vec3 *pointA, Vec3 *pointB) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -116,31 +116,31 @@ void func_02081b5c(struct Unk02081174 *a0, Vec3 *a1, Vec3 *a2) {
     Vec3 *v5;
     Vec3 b0;
 
-    if ((u32) (a0->mUnk_18->mHeader->mFlags.mEmitShape - 6) > 1) {
+    if ((u32) (emtr->mUnk_18->mHeader->mFlags.mEmitShape - 6) > 1) {
         return;
     }
-    v1 = a2->x + a1->x;
-    a0->mUnk_20.x = v1 / 2;
-    v2 = a2->y + a1->y;
-    a0->mUnk_20.y = v2 / 2;
-    v3 = a2->z + a1->z;
-    a0->mUnk_20.z = v3 / 2;
-    v4 = VEC_Distance(a1, a2);
-    a0->mUnk_48 = v4 / 2;
+    v1 = pointB->x + pointA->x;
+    emtr->mUnk_20.x = v1 / 2;
+    v2 = pointB->y + pointA->y;
+    emtr->mUnk_20.y = v2 / 2;
+    v3 = pointB->z + pointA->z;
+    emtr->mUnk_20.z = v3 / 2;
+    v4 = VEC_Distance(pointA, pointB);
+    emtr->mUnk_48 = v4 / 2;
     v5 = &b0;
-    b0.x = a2->x - a1->x;
-    b0.y = a2->y - a1->y;
-    b0.z = a2->z - a1->z;
+    b0.x = pointB->x - pointA->x;
+    b0.y = pointB->y - pointA->y;
+    b0.z = pointB->z - pointA->z;
     VEC_Normalize(v5, v5);
-    a0->mUnk_3c.x = b0.x;
-    a0->mUnk_3c.y = b0.y;
-    a0->mUnk_3c.z = b0.z;
+    emtr->mUnk_3c.x = b0.x;
+    emtr->mUnk_3c.y = b0.y;
+    emtr->mUnk_3c.z = b0.z;
 }
 
-s32 func_02081b24(s32 a0, s32 a1) {
-    return (data_0213cd70(a0, a1, 0) & 0xffff) << 3;
+s32 SPLUtil_AllocTextureVRAM(s32 size, s32 is4x4) {
+    return (data_0213cd70(size, is4x4, 0) & 0xffff) << 3;
 }
 
-s32 func_02081aec(s32 a0, s32 a1) {
-    return (data_0213cd78(a0, a1, 0) & 0xffff) << 3;
+s32 SPLUtil_AllocPaletteVRAM(s32 size, s32 is4Pltt) {
+    return (data_0213cd78(size, is4Pltt, 0) & 0xffff) << 3;
 }

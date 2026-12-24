@@ -56,7 +56,7 @@ void func_02081e6c(struct Unk0215a070 *a0, struct Unk02081174 *a1, s32 a2) {
     v5 = v2->mEmitFrameCount;
     if ((v5 == 0 || a1->mUnk_38 < v5) && a1->mUnk_38 % a1->mUnk_5c == 0) {
         if (a1->mUnk_1c_0 == 0 && a1->mUnk_1c_1 == 0 && a1->mUnk_1c_4 != 0) {
-            func_02084164(a1, &a0->mUnk_14);
+            SPLEmitter_EmitParticles(a1, &a0->mUnk_14);
         }
     }
     if (b36.mHasScaleAnim != 0) {
@@ -67,23 +67,23 @@ void func_02081e6c(struct Unk0215a070 *a0, struct Unk02081174 *a1, s32 a2) {
     if (b36.mHasColorAnim != 0) {
         v9 = v1->mColorAnim;
         if (v9->mRandomColor == 0) {
-            b40[v4].mUnk_00 = func_0208546c;
+            b40[v4].mUnk_00 = SPLAnim_Color;
             b40[v4++].mUnk_04 = v9->mTimeIndex;
         }
     }
     if (b36.mHasAlphaAnim != 0) {
-        b40[v4].mUnk_00 = func_02085390;
+        b40[v4].mUnk_00 = SPLAnim_Alpha;
         b40[v4++].mUnk_04 = v1->mAlphaAnim->mTimeIndex;
     }
     if (b36.mHasTextureAnim != 0) {
         v12 = v1->mTextureAnim;
         if (v12->mRandomTexture == 0) {
-            b40[v4].mUnk_00 = func_0208532c;
+            b40[v4].mUnk_00 = SPLAnim_Texture;
             b40[v4].mUnk_04 = v12->mTimeIndex;
             v4++;
         }
     }
-    v13 = a1->mUnk_08.mUnk_00;
+    v13 = a1->mUnk_08.mFront;
     if (v13) {
         v16 = b36.mFollowEmitter;
         v17 = b36.mHasChildAnim;
@@ -119,21 +119,21 @@ void func_02081e6c(struct Unk0215a070 *a0, struct Unk02081174 *a1, s32 a2) {
                 v28 = v3->mStartLifeRate << 0xc;
                 v29 = (v13->mAge << 0xc) - (MUL_FIXED12_ROUNDED(v27, v28) >> 8);
                 if (v29 >= 0 && (v29 >> 0xc) % v3->mInterval == 0) {
-                    func_02083e9c(v13, a1, &a0->mUnk_14);
+                    SPLEmitter_EmitChildren(v13, a1, &a0->mUnk_14);
                 }
             }
             if (a1->mUnk_18->mHeader->mFlags.mFixedPolygonId) {
-                v13->mPolygonId = a0->mUnk_2e_2;
+                v13->mPolygonId = a0->mPolygonIDFix;
             } else {
-                v13->mPolygonId = a0->mUnk_2d_4;
-                a0->mUnk_2d_4++;
-                if (a0->mUnk_2d_4 > a0->mUnk_2c_6) {
-                    a0->mUnk_2d_4 = a0->mUnk_2c_0;
+                v13->mPolygonId = a0->mPolygonIDCurrent;
+                a0->mPolygonIDCurrent++;
+                if (a0->mPolygonIDCurrent > a0->mPolygonIDMax) {
+                    a0->mPolygonIDCurrent = a0->mPolygonIDMin;
                 }
             }
             v13->mAge = v13->mAge + 1;
             if (v13->mAge > v13->mLife) {
-                func_02085b48(&a0->mUnk_14, func_02085a98(&a1->mUnk_08, v13));
+                SPLList_PushFront(&a0->mUnk_14, SPLList_Erase(&a1->mUnk_08, v13));
             }
             v13 = v20;
         } while (v13);
@@ -146,11 +146,11 @@ void func_02081e6c(struct Unk0215a070 *a0, struct Unk02081174 *a1, s32 a2) {
             v34++;
         }
         if (v3->mHasAlphaAnim != 0) {
-            b72[v34].mUnk_00 = func_02085288;
+            b72[v34].mUnk_00 = SPLAnim_ChildAlpha;
             b72[v34].mUnk_04 = 0;
             v34++;
         }
-        v36 = a1->mUnk_10.mUnk_00;
+        v36 = a1->mUnk_10.mFront;
         if (v3->mUseBehaviors == 0) {
             v6 = 0;
         }
@@ -182,17 +182,17 @@ void func_02081e6c(struct Unk0215a070 *a0, struct Unk02081174 *a1, s32 a2) {
                 v36->mEmitterPosition.y = v36->mEmitterPosition.y + (v36->mVelocity.y + a1->mUnk_2c.y);
                 v36->mEmitterPosition.z = v36->mEmitterPosition.z + (v36->mVelocity.z + a1->mUnk_2c.z);
                 if (a1->mUnk_18->mHeader->mFlags.mFixedChildPolygonId) {
-                    v36->mPolygonId = a0->mUnk_2e_2;
+                    v36->mPolygonId = a0->mPolygonIDFix;
                 } else {
-                    v36->mPolygonId = a0->mUnk_2d_4;
-                    a0->mUnk_2d_4++;
-                    if (a0->mUnk_2d_4 > a0->mUnk_2c_6) {
-                        a0->mUnk_2d_4 = a0->mUnk_2c_0;
+                    v36->mPolygonId = a0->mPolygonIDCurrent;
+                    a0->mPolygonIDCurrent++;
+                    if (a0->mPolygonIDCurrent > a0->mPolygonIDMax) {
+                        a0->mPolygonIDCurrent = a0->mPolygonIDMin;
                     }
                 }
                 v36->mAge = v36->mAge + 1;
                 if (v36->mAge > v36->mLife) {
-                    func_02085b48(&a0->mUnk_14, func_02085a98(&a1->mUnk_10, v36));
+                    SPLList_PushFront(&a0->mUnk_14, SPLList_Erase(&a1->mUnk_10, v36));
                 }
                 v36 = v40;
             } while (v36);

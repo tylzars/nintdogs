@@ -15865,10 +15865,10 @@ void func_02022a80(void) {
 
     for (i = 0; i < 9; i++) {
         if (gDogManager->mUnk_73e0[i]) {
-            for (v1 = gDogManager->mUnk_73e0[i]->mUnk_08.mUnk_00; v1; v1 = v1->mNext) {
+            for (v1 = gDogManager->mUnk_73e0[i]->mUnk_08.mFront; v1; v1 = v1->mNext) {
                 v1->mAge = v1->mLife;
             }
-            for (v1 = gDogManager->mUnk_73e0[i]->mUnk_10.mUnk_00; v1; v1 = v1->mNext) {
+            for (v1 = gDogManager->mUnk_73e0[i]->mUnk_10.mFront; v1; v1 = v1->mNext) {
                 v1->mAge = v1->mLife;
             }
             gDogManager->mUnk_73e0[i]->mUnk_1c = (gDogManager->mUnk_73e0[i]->mUnk_1c & ~1) | 1;
@@ -15985,7 +15985,7 @@ void func_02022438(struct DogObject *a0) {
     func_01ff832c(gDogManager->mUnk_73dc, &b92, &b12, &b12);
     for (i = 0; i < 9; i++) {
         v2 = gDogManager;
-        v2->mUnk_73e0[i] = func_0208129c(data_0215a070 ? data_0215a070->mUnk_00 : 0, b48.mUnk_00[i], &b0);
+        v2->mUnk_73e0[i] = SPLManager_CreateEmitter(data_0215a070 ? data_0215a070->mUnk_00 : 0, b48.mUnk_00[i], &b0);
         if (gDogManager->mUnk_73e0[i]) {
             gDogManager->mUnk_73e0[i]->mUnk_54 = (s16) a0->mSaveData->mUnk_08;
             if (i == 2) {
@@ -16015,7 +16015,7 @@ static inline void func_02022124_inline2(struct Unk02111fc4 *a0, s32 a1, s32 a2,
 
     v3 = func_02022124_inline(a0);
     v4 = gDogManager;
-    v4->mUnk_73e0[a1] = func_0208129c(v3, a2, a3);
+    v4->mUnk_73e0[a1] = SPLManager_CreateEmitter(v3, a2, a3);
     if (gDogManager->mUnk_73e0[a1] != 0) {
         v1 = func_020a5fcc();
         v2 = FX_Div(v1->mUnk_00.mUnk_6c, func_020a5fcc()->mUnk_00.mUnk_6e);
@@ -16031,7 +16031,7 @@ static inline void func_02022124_inline3(struct Unk02111fc4 *a0, s32 a1, const u
 
     v4 = gDogManager;
     v3 = func_02022124_inline(a0);
-    v4->mUnk_73e0[a1] = func_0208129c(v3, (s16) a2[a1], &a3[a4[a1]]);
+    v4->mUnk_73e0[a1] = SPLManager_CreateEmitter(v3, (s16) a2[a1], &a3[a4[a1]]);
     if (gDogManager->mUnk_73e0[a1] != 0) {
         v1 = func_020a5fcc();
         v2 = FX_Div(v1->mUnk_00.mUnk_6c, func_020a5fcc()->mUnk_00.mUnk_6e);

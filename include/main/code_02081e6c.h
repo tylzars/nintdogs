@@ -9,7 +9,7 @@ struct Unk02081174;
 struct Unk02081e6c_113;
 struct ParticleInstance;
 struct ParticleResource;
-struct Unk02085b48Y;
+struct ParticleList;
 
 struct Unk02081e6c_113 {
     /* 0 */ void (*mUnk_00)(struct ParticleInstance *, struct ParticleResource *, s32);

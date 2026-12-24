@@ -618,7 +618,7 @@ void func_ov005_02161530(struct Unk02081174 *a0, s32 a1) {
     if ((s32) rand() < 0x5998) {
         return;
     }
-    v2 = a0->mUnk_08.mUnk_00;
+    v2 = a0->mUnk_08.mFront;
     if (!v2) {
         return;
     }
@@ -729,7 +729,7 @@ void func_ov005_02161220(struct Unk02081174 *a0) {
     b12.z = b12.z + (s32) ((((s64) v5 << 0xb) + 0x800) >> 12);
     v6 = func_02028120(v1);
     b24.z = b24.z + (s32) ((((s64) v6 << 0xb) + 0x800) >> 12);
-    func_02081b5c(a0, &b12, &b24);
+    SPLUtil_SetCylinderEmitterDir(a0, &b12, &b24);
     v7 = func_02028120(v1);
     v8 = data_ov005_02165ce8[func_02028108(v1)];
     a0->mUnk_44 = ((s64) v8 * v7 + 0x800) >> 12;
@@ -770,7 +770,7 @@ void func_ov005_0216107c(struct Unk02081174 *a0) {
     b12.z = b12.z + (s32) ((((s64) v7 << 0xb) + 0x800) >> 12);
     v8 = func_02028120(v1);
     b24.z = b24.z + (s32) ((((s64) v8 << 0xb) + 0x800) >> 12);
-    func_02081b5c(a0, &b12, &b24);
+    SPLUtil_SetCylinderEmitterDir(a0, &b12, &b24);
     v9 = func_02028120(v1);
     v10 = data_ov005_02165ce8[func_02028108(v1)];
     a0->mUnk_44 = ((s64) v10 * v9 + 0x800) >> 12;
@@ -811,7 +811,7 @@ void func_ov005_02160ecc(struct Unk02081174 *a0) {
     b12.z = b12.z + (s32) ((((s64) v7 << 0xb) + 0x800) >> 12);
     v8 = func_02028120(v1);
     b24.z = b24.z + (s32) ((((s64) v8 << 0xb) + 0x800) >> 12);
-    func_02081b5c(a0, &b12, &b24);
+    SPLUtil_SetCylinderEmitterDir(a0, &b12, &b24);
     v9 = func_02028120(v1);
     v10 = data_ov005_02165ce8[func_02028108(v1)];
     a0->mUnk_44 = ((s64) v10 * v9 + 0x800) >> 12;

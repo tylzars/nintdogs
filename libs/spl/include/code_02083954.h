@@ -5,4 +5,4 @@
 
 struct Unk0215a070;
 
-void func_02083954(struct Unk0215a070 *a0, ParticleInstance *a1);
+void SPLDraw_Billboard(struct Unk0215a070 *mgr, ParticleInstance *a1);

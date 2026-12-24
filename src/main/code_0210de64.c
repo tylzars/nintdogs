@@ -29,7 +29,7 @@ static inline void func_0210de64_inline(struct ItemObject *a0, s32 a1, void (*a2
     struct Unk0215a070 *v2;
 
     v1 = a0->mWork;
-    func_02081174(data_0215a070 ? data_0215a070->mUnk_00 : 0, v1->mUnk_1c);
+    SPLManager_DeleteEmitter(data_0215a070 ? data_0215a070->mUnk_00 : 0, v1->mUnk_1c);
     v1->mUnk_1c = 0;
     data_0215a064.mUnk_00 = a0->mMotion.mPos;
     data_0215a060 = v1->mUnk_0c >> 5;

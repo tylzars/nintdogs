@@ -18,7 +18,7 @@ void func_ov005_02160e24(struct Unk02081174 *a0) {
     v1 = func_01ffdb08(data_ov005_02165fa0->mUnk_00);
     func_ov005_02161dec(v1, 0, &b0);
     func_ov005_02161dec(v1, 1, &b12);
-    func_02081b5c(a0, &b0, &b12);
+    SPLUtil_SetCylinderEmitterDir(a0, &b0, &b12);
     v2 = func_02028120(v1);
     a0->mUnk_44 = ((s64) v2 * 0xa66 + 0x800) >> 12;
     a0->mUnk_54 = data_ov005_02165fa0->mUnk_08;

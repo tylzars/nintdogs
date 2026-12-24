@@ -5,6 +5,6 @@
 
 struct Unk0215a070;
 
-void func_02082e08(struct Unk0215a070 *a0, ParticleInstance *a1);
-void func_02083238(struct Unk0215a070 *a0, ParticleInstance *a1);
-void func_02083668(struct Unk0215a070 *a0, ParticleInstance *a1);
+void SPLDraw_Child_DirectionalBillboard(struct Unk0215a070 *mgr, ParticleInstance *ptcl);
+void SPLDraw_DirectionalBillboard(struct Unk0215a070 *mgr, ParticleInstance *ptcl);
+void SPLDraw_Child_Billboard(struct Unk0215a070 *mgr, ParticleInstance *ptcl);

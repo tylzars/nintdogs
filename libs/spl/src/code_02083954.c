@@ -10,7 +10,7 @@
 #include "background_pointer_getters.h"
 #include "sin_cos_table.h"
 
-void func_02083954(struct Unk0215a070 *a0, ParticleInstance *v1) {
+void SPLDraw_Billboard(struct Unk0215a070 *mgr, ParticleInstance *ptcl) {
     Vec3 v2;
     MtxFx43 v3;
     s32 v4;
@@ -23,34 +23,34 @@ void func_02083954(struct Unk0215a070 *a0, ParticleInstance *v1) {
     s32 v11;
     MtxFx43 *v12;
 
-    v11 = a0->mUnk_34->mUnk_18->mHeader->mBaseScale;
-    v12 = a0->mUnk_38;
-    v4 = (v1->mBaseAlpha * (v1->mAnimAlpha + 1)) >> 5;
-    reg_G3_POLYGON_ATTR = (v1->mPolygonId << 24) | (a0->mUnk_30 | 0xc0) | (v4 << 16);
+    v11 = mgr->mRenderStateEmitter->mUnk_18->mHeader->mBaseScale;
+    v12 = mgr->mRenderStateViewMatrix;
+    v4 = (ptcl->mBaseAlpha * (ptcl->mAnimAlpha + 1)) >> 5;
+    reg_G3_POLYGON_ATTR = (ptcl->mPolygonId << 24) | (mgr->mUnk_30 | 0xc0) | (v4 << 16);
     reg_G3_POLYGON_ATTR;
     if (v4 == 0) {
         return;
     }
-    v6 = v1->mSize;
+    v6 = ptcl->mSize;
     v5 = MUL_FIXED12_ROUNDED(v6, v11);
-    switch (a0->mUnk_34->mUnk_18->mHeader->mDrawParams.mScaleMode) {
+    switch (mgr->mRenderStateEmitter->mUnk_18->mHeader->mDrawParams.mScaleMode) {
         case 0:
-            v5 = MUL_FIXED12_ROUNDED(v5, v1->mScale);
-            v6 = MUL_FIXED12_ROUNDED(v6, v1->mScale);
+            v5 = MUL_FIXED12_ROUNDED(v5, ptcl->mScale);
+            v6 = MUL_FIXED12_ROUNDED(v6, ptcl->mScale);
             break;
         case 1:
-            v5 = MUL_FIXED12_ROUNDED(v5, v1->mScale);
+            v5 = MUL_FIXED12_ROUNDED(v5, ptcl->mScale);
             break;
         case 2:
-            v6 = MUL_FIXED12_ROUNDED(v6, v1->mScale);
+            v6 = MUL_FIXED12_ROUNDED(v6, ptcl->mScale);
             break;
     }
-    v2.x = v1->mEmitterPosition.x + v1->mOffset.x;
-    v2.y = v1->mEmitterPosition.y + v1->mOffset.y;
-    v2.z = v1->mEmitterPosition.z + v1->mOffset.z;
+    v2.x = ptcl->mEmitterPosition.x + ptcl->mOffset.x;
+    v2.y = ptcl->mEmitterPosition.y + ptcl->mOffset.y;
+    v2.z = ptcl->mEmitterPosition.z + ptcl->mOffset.z;
     MTX_MultVec43(&v2, v12, &v2);
-    v7 = data_02124e64[(v1->mAngle >> 4) * 2];
-    v8 = data_02124e64[(v1->mAngle >> 4) * 2 + 1];
+    v7 = data_02124e64[(ptcl->mAngle >> 4) * 2];
+    v8 = data_02124e64[(ptcl->mAngle >> 4) * 2 + 1];
     v3.mRows[0].x = MUL_FIXED12_ROUNDED(v8, v5);
     v3.mRows[1].x = MUL_FIXED12_ROUNDED(-v7, v6);
     v3.mRows[2].x = 0;
@@ -65,10 +65,10 @@ void func_02083954(struct Unk0215a070 *a0, ParticleInstance *v1) {
     v3.mRows[3].z = v2.z;
     reg_G3_MTX_IDENTITY = 0;
     G3_MultMtx43(&v3);
-    v9 = v1->mColor;
-    v10 = a0->mUnk_34->mUnk_5a;
+    v9 = ptcl->mColor;
+    v10 = mgr->mRenderStateEmitter->mUnk_5a;
     reg_G3_COLOR = (u16) ((((v9 & 0x1f) * (v10 & 0x1f)) >> 5) | ((((v9 & 0x3e0) * (v10 & 0x3e0)) >> 15) << 5) |
                           ((((v9 & 0x7c00) * (v10 & 0x7c00)) >> 25) << 10));
-    func_02083de4((u8) a0->mUnk_34->mUnk_18->mHeader->mDrawParams.mTexCoordUShift,
-                  (u8) a0->mUnk_34->mUnk_18->mHeader->mDrawParams.mTexCoordVShift);
+    SPLUtil_DrawXYPlane((u8) mgr->mRenderStateEmitter->mUnk_18->mHeader->mDrawParams.mTexCoordUShift,
+                        (u8) mgr->mRenderStateEmitter->mUnk_18->mHeader->mDrawParams.mTexCoordVShift);
 }

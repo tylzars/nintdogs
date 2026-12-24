@@ -169,7 +169,7 @@ void func_ov005_02165430(struct ItemObject *a0) {
         return;
     }
     for (v4 = 0; v4 < 4; v4++) {
-        func_02081174(data_0215a070 ? data_0215a070->mUnk_00 : 0, (&v1->mUnk_08)[v4]);
+        SPLManager_DeleteEmitter(data_0215a070 ? data_0215a070->mUnk_00 : 0, (&v1->mUnk_08)[v4]);
         (&v1->mUnk_08)[v4] = 0;
     }
 }
@@ -264,7 +264,7 @@ void func_ov005_021650cc(struct ItemObject *a0) {
         if (v10 != 0) {
             v7 = v10->mUnk_00;
         }
-        v1->mUnk_08 = func_0208129c(v7, 0x57, v9);
+        v1->mUnk_08 = SPLManager_CreateEmitter(v7, 0x57, v9);
         v11 = v1->mUnk_08;
         v11->mUnk_1c |= 2;
         v1->mUnk_08->mUnk_6c = func_ov005_02165ab0;
@@ -273,7 +273,7 @@ void func_ov005_021650cc(struct ItemObject *a0) {
         v12 = (Vec3 *) &b0;
         v13 = data_0215a070;
         v14 = v13 != 0 ? v13->mUnk_00 : 0;
-        v1->mUnk_0c = func_0208129c(v14, 0x37, v12);
+        v1->mUnk_0c = SPLManager_CreateEmitter(v14, 0x37, v12);
         v15 = v1->mUnk_0c;
         v15->mUnk_1c |= 2;
         v1->mUnk_0c->mUnk_6c = func_ov005_02165944;
@@ -282,7 +282,7 @@ void func_ov005_021650cc(struct ItemObject *a0) {
         v16 = (Vec3 *) &b0;
         v17 = data_0215a070;
         v18 = v17 != 0 ? v17->mUnk_00 : 0;
-        v1->mUnk_10 = func_0208129c(v18, 0x6f, v16);
+        v1->mUnk_10 = SPLManager_CreateEmitter(v18, 0x6f, v16);
         v19 = v1->mUnk_10;
         v19->mUnk_1c |= 2;
         v1->mUnk_10->mUnk_6c = func_ov005_02165764;
@@ -291,7 +291,7 @@ void func_ov005_021650cc(struct ItemObject *a0) {
         v20 = (Vec3 *) &b0;
         v21 = data_0215a070;
         v22 = v21 != 0 ? v21->mUnk_00 : 0;
-        v1->mUnk_14 = func_0208129c(v22, 0x70, v20);
+        v1->mUnk_14 = SPLManager_CreateEmitter(v22, 0x70, v20);
         v23 = v1->mUnk_14;
         v23->mUnk_1c |= 2;
         v1->mUnk_14->mUnk_6c = func_ov005_02165578;

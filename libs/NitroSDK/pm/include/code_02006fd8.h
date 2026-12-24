@@ -1307,7 +1307,7 @@ struct Unk0200faecZ {
 };
 
 struct Unk02081174;
-struct Unk02085b48Y;
+struct ParticleList;
 struct Unk02111fc4;
 struct Unk021444acB;
 struct Unk0215a070;
@@ -1315,16 +1315,16 @@ struct ParticleInstance;
 struct ParticleResource;
 struct ParticleTexture;
 
-struct Unk02085b48Y {
-    /* 0 */ void *mUnk_00;
-    /* 4 */ s32 mUnk_04;
+struct ParticleList {
+    /* 0 */ void *mFront;
+    /* 4 */ s32 mCount;
 };
 
 struct Unk02081174 {
     /* 00 */ struct Unk02081174 *mUnk_00;
     /* 04 */ struct Unk02081174 *mUnk_04;
-    /* 08 */ struct Unk02085b48Y mUnk_08;
-    /* 10 */ struct Unk02085b48Y mUnk_10;
+    /* 08 */ struct ParticleList mUnk_08;
+    /* 10 */ struct ParticleList mUnk_10;
     /* 18 */ struct ParticleResource *mUnk_18;
     union {
         /* 1c */ s32 mUnk_1c;
@@ -1361,7 +1361,7 @@ struct Unk02081174 {
 
 struct Unk021444acB {
     /* 0 */ void *(*mUnk_00)(u32);
-    /* 4 */ struct Unk02085b48Y mUnk_04;
+    /* 4 */ struct ParticleList mUnk_04;
 };
 
 struct Unk02111fc4 {
@@ -1373,22 +1373,22 @@ struct Unk02111fc4 {
 
 struct Unk0215a070 {
     /* 00 */ struct Unk021444acB mUnk_00;
-    /* 0c */ struct Unk02085b48Y mUnk_0c;
-    /* 14 */ struct Unk02085b48Y mUnk_14;
-    /* 1c */ struct ParticleResource *mUnk_1c;
-    /* 20 */ struct ParticleTexture *mUnk_20;
-    /* 24 */ u16 mUnk_24;
-    /* 26 */ u16 mUnk_26;
-    /* 28 */ u16 mUnk_28;
-    /* 2a */ u16 mUnk_2a;
-    /* 2c */ u32 mUnk_2c_0 : 6;
-    /* 2c */ u32 mUnk_2c_6 : 6;
-    /* 2d */ u32 mUnk_2d_4 : 6;
-    /* 2e */ u32 mUnk_2e_2 : 6;
+    /* 0c */ struct ParticleList mUnk_0c;
+    /* 14 */ struct ParticleList mUnk_14;
+    /* 1c */ struct ParticleResource *mResources;
+    /* 20 */ struct ParticleTexture *mTextures;
+    /* 24 */ u16 mResCount;
+    /* 26 */ u16 mTexCount;
+    /* 28 */ u16 mMaxEmitters;
+    /* 2a */ u16 mMaxParticles;
+    /* 2c */ u32 mPolygonIDMin : 6;
+    /* 2c */ u32 mPolygonIDMax : 6;
+    /* 2d */ u32 mPolygonIDCurrent : 6;
+    /* 2e */ u32 mPolygonIDFix : 6;
     /* 2f */ u32 mUnk_2f_0 : 8;
     /* 30 */ s32 mUnk_30;
-    /* 34 */ struct Unk02081174 *mUnk_34;
-    /* 38 */ MtxFx43 *mUnk_38;
+    /* 34 */ struct Unk02081174 *mRenderStateEmitter;
+    /* 38 */ MtxFx43 *mRenderStateViewMatrix;
 };
 
 extern void (*data_021384f8[])(struct Unk02081174 *);

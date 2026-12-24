@@ -162,7 +162,7 @@ void func_0210edfc(struct ItemObject *a0, s32 a1, s32 a2) {
         return;
     }
     v5 = v3 ? v3->mUnk_00 : 0;
-    func_02081174(v5, v2);
+    SPLManager_DeleteEmitter(v5, v2);
     v1->mUnk_1c = 0;
 }
 
@@ -263,7 +263,7 @@ void func_0210eb1c(struct ItemObject *a0) {
     } else {
         v6 = 0;
     }
-    func_02081174(v6, v3);
+    SPLManager_DeleteEmitter(v6, v3);
     v4 = 0;
     v2->mUnk_1c = 0;
     data_0215a064.mUnk_00 = a0->mMotion.mPos;
@@ -395,7 +395,7 @@ void func_0210e4ac(struct ItemObject *a0) {
     }
     v3 = &((struct ItemObject *) func_0210e99c_inline(0))->mMotion.mPos;
     if (v2->mUnk_1c != 0) {
-        func_02081174(data_0215a070 ? data_0215a070->mUnk_00 : 0, v2->mUnk_1c);
+        SPLManager_DeleteEmitter(data_0215a070 ? data_0215a070->mUnk_00 : 0, v2->mUnk_1c);
         v2->mUnk_1c = 0;
     }
     {
@@ -409,7 +409,7 @@ void func_0210e4ac(struct ItemObject *a0) {
         b1 = data_02159e94->mUnk_1c->mUnk_00.mUnk_48;
         func_01ff832c(0x4cd, &b1, v3, &a0->mMotion.mPos);
         a0->mMotion.mPos.y += 0xee2;
-        v2->mUnk_1c = func_0208129c(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0xe, &a0->mMotion.mPos);
+        v2->mUnk_1c = SPLManager_CreateEmitter(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0xe, &a0->mMotion.mPos);
         if (v2->mUnk_1c == 0) {
             return;
         }

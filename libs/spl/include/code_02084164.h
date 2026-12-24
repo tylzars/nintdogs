@@ -4,6 +4,6 @@
 #include "code_02080f80.h"
 
 struct Unk02081174;
-struct Unk02085b48Y;
+struct ParticleList;
 
-void func_02084164(struct Unk02081174 *a0, struct Unk02085b48Y *a1);
+void SPLEmitter_EmitParticles(struct Unk02081174 *a0, struct ParticleList *a1);

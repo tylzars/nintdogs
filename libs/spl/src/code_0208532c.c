@@ -1,29 +1,29 @@
 #include "code_0208532c.h"
 
-void func_02085390(ParticleInstance *v1, ParticleResource *v2, s32 v3) {
+void SPLAnim_Alpha(ParticleInstance *ptcl, ParticleResource *res, s32 lifeRate) {
     ParticleAlphaAnim *v4;
     s32 v5;
     s32 v6;
     s32 v7;
 
-    v4 = v2->mAlphaAnim;
+    v4 = res->mAlphaAnim;
     v6 = v4->mMidStartRate;
     v7 = v4->mMidEndRate;
-    if (v3 < v6) {
-        v5 = v4->mStartAlpha + (v3 * (v4->mMidAlpha - v4->mStartAlpha)) / v6;
-    } else if (v3 < v7) {
+    if (lifeRate < v6) {
+        v5 = v4->mStartAlpha + (lifeRate * (v4->mMidAlpha - v4->mStartAlpha)) / v6;
+    } else if (lifeRate < v7) {
         v5 = v4->mMidAlpha;
     } else {
-        v5 = v4->mEndAlpha + ((v3 - 0xff) * (v4->mEndAlpha - v4->mMidAlpha)) / (0xff - v7);
+        v5 = v4->mEndAlpha + ((lifeRate - 0xff) * (v4->mEndAlpha - v4->mMidAlpha)) / (0xff - v7);
     }
-    v1->mAnimAlpha =
+    ptcl->mAnimAlpha =
         (v5 * (0xff - ((v4->mAlphaRandom *
                         (s32) ((u32) (gSplRandomState = gSplRandomState * 0x5eedf715 + 0x1b0cb173) >> 24)) >>
                        8))) >>
         8;
 }
 
-void func_0208532c(ParticleInstance *v1, ParticleResource *v2, s32 v3) {
+void SPLAnim_Texture(ParticleInstance *v1, ParticleResource *v2, s32 v3) {
     ParticleTextureAnim *v4;
     s32 v5;
     s32 v6;

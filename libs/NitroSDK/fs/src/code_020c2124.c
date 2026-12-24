@@ -72,7 +72,7 @@ static inline void func_020c2648_inline(s32 a0, Vec3 *a1) {
     struct Unk02111fc4 *v1;
 
     v1 = data_0215a070;
-    func_0208129c(v1 ? v1->mUnk_00 : 0, a0, a1);
+    SPLManager_CreateEmitter(v1 ? v1->mUnk_00 : 0, a0, a1);
 }
 
 void func_020c2648(struct ItemObject *a0) {

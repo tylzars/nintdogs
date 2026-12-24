@@ -7,7 +7,7 @@
 #include "vector_by_matrix_multiply.h"
 #include "sin_cos_table.h"
 
-void func_0208599c(struct Unk0208599c *a0, ParticleInstance *a1, Vec3 *a2) {
+void SPLBehavior_ApplyRandom(struct Unk0208599c *a0, ParticleInstance *a1, Vec3 *a2) {
     u32 v1;
     s32 v2;
     u32 v3;
@@ -32,13 +32,13 @@ void func_0208599c(struct Unk0208599c *a0, ParticleInstance *a1, Vec3 *a2) {
     a2->z = a2->z + ((s32) (v6 * (v5 >> 0x17) - (v6 << 8)) >> 8);
 }
 
-void func_02085918(struct Unk02085918 *a0, ParticleInstance *a1, Vec3 *a2) {
+void SPLBehavior_ApplyMagnet(struct Unk02085918 *a0, ParticleInstance *a1, Vec3 *a2) {
     a2->x = a2->x + (a0->mUnk_0c * (a0->mUnk_00 - a1->mEmitterPosition.x - a1->mVelocity.x) >> 0xc);
     a2->y = a2->y + (a0->mUnk_0c * (a0->mUnk_04 - a1->mEmitterPosition.y - a1->mVelocity.y) >> 0xc);
     a2->z = a2->z + (a0->mUnk_0c * (a0->mUnk_08 - a1->mEmitterPosition.z - a1->mVelocity.z) >> 0xc);
 }
 
-void func_02085840(struct Unk02085840 *a0, ParticleInstance *a1) {
+void SPLBehavior_ApplySpin(struct Unk02085840 *a0, ParticleInstance *a1) {
     s32 v1;
     const s16 *v2;
     s32 v3;
@@ -71,7 +71,7 @@ void func_02085840(struct Unk02085840 *a0, ParticleInstance *a1) {
     MTX_MultVec33(v8, &b0, v8);
 }
 
-void func_0208573c(struct Unk0208573c *a0, ParticleInstance *a1) {
+void SPLBehavior_ApplyCollisionPlane(struct Unk0208573c *a0, ParticleInstance *a1) {
     s32 v9;
     s32 v8;
     s32 v7;
@@ -117,7 +117,7 @@ void func_0208573c(struct Unk0208573c *a0, ParticleInstance *a1) {
     }
 }
 
-void func_020856a8(struct Unk020856a8 *a0, ParticleInstance *a1) {
+void SPLBehavior_ApplyConvergence(struct Unk020856a8 *a0, ParticleInstance *a1) {
     s32 v1;
     s32 v2;
     s32 v3;

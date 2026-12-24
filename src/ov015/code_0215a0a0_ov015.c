@@ -334,7 +334,7 @@ void func_ov015_0215a144(void) {
         v13->y = 0;
         v13->z = 0;
         func_02081130(v6);
-        v7 = func_0208129c(v6, data_ov015_0215ab80, &b2);
+        v7 = SPLManager_CreateEmitter(v6, data_ov015_0215ab80, &b2);
         if (v7 != 0) {
             func_02081118(v6, v7);
         }

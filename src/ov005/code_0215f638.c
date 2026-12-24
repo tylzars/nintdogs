@@ -69,7 +69,7 @@ void func_ov005_0215ffbc(struct Unk02081174 *a0) {
     func_01ff832c(((s64) v4 * 0xe66 + 0x800) >> 12, &b84.mUnk_00, &b0, &b12);
     v5 = func_02028120(v1);
     func_01ff832c(((s64) v5 * -0xe66 + 0x800) >> 12, &b84.mUnk_00, &b0, &b24);
-    func_02081b5c(a0, &b12, &b24);
+    SPLUtil_SetCylinderEmitterDir(a0, &b12, &b24);
     v6 = func_02028120(v1);
     a0->mUnk_44 = ((s64) v6 * 0xe66 + 0x800) >> 12;
     a0->mUnk_54 = (s16) func_02028120(v1);
@@ -99,7 +99,7 @@ void func_ov005_0215fe98(struct Unk02081174 *a0) {
     func_01ff832c(((s64) v4 * 0xc00 + 0x800) >> 12, &b84.mUnk_00, &b0, &b12);
     v5 = func_02028120(v1);
     func_01ff832c(((s64) v5 * -0xc00 + 0x800) >> 12, &b84.mUnk_00, &b0, &b24);
-    func_02081b5c(a0, &b12, &b24);
+    SPLUtil_SetCylinderEmitterDir(a0, &b12, &b24);
     a0->mUnk_44 = (s16) func_02028120(v1);
     a0->mUnk_54 = (s16) func_02028120(v1);
 }
@@ -108,7 +108,7 @@ static inline struct Unk02081174 *func_ov005_0215f950_inline(s32 a0, Vec3 *a1) {
     struct Unk02111fc4 *v1;
 
     v1 = data_0215a070;
-    return func_0208129c(v1 ? v1->mUnk_00 : 0, a0, a1);
+    return SPLManager_CreateEmitter(v1 ? v1->mUnk_00 : 0, a0, a1);
 }
 
 void func_ov005_0215f950(s32 a0) {
@@ -197,7 +197,7 @@ void func_ov005_0215f7cc(void) {
         if (v3 != 0) {
             v4 = data_0215a070;
             v5 = v4 != 0 ? v4->mUnk_00 : 0;
-            func_02081174(v5, v3);
+            SPLManager_DeleteEmitter(v5, v3);
             (&data_ov005_02165fa0->mUnk_0c)[v1] = v2;
         }
         v1++;
@@ -209,7 +209,7 @@ void func_ov005_0215f7cc(void) {
         if (v8 != 0) {
             v9 = data_0215a070;
             v10 = v9 != 0 ? v9->mUnk_00 : 0;
-            func_02081174(v10, v8);
+            SPLManager_DeleteEmitter(v10, v8);
             (&data_ov005_02165fa0->mUnk_38)[v6] = v7;
         }
         v6++;
@@ -218,14 +218,14 @@ void func_ov005_0215f7cc(void) {
     if (v11 != 0) {
         v12 = data_0215a070;
         v13 = v12 != 0 ? v12->mUnk_00 : 0;
-        func_02081174(v13, v11);
+        SPLManager_DeleteEmitter(v13, v11);
         data_ov005_02165fa0->mUnk_48 = 0;
     }
     v14 = data_ov005_02165fa0->mUnk_4c;
     if (v14 != 0) {
         v15 = data_0215a070;
         v16 = v15 != 0 ? v15->mUnk_00 : 0;
-        func_02081174(v16, v14);
+        SPLManager_DeleteEmitter(v16, v14);
         data_ov005_02165fa0->mUnk_4c = 0;
     }
     v17 = data_ov005_02165fa0->mUnk_50;
@@ -234,7 +234,7 @@ void func_ov005_0215f7cc(void) {
     }
     v18 = data_0215a070;
     v19 = v18 != 0 ? v18->mUnk_00 : 0;
-    func_02081174(v19, v17);
+    SPLManager_DeleteEmitter(v19, v17);
     data_ov005_02165fa0->mUnk_50 = 0;
 }
 

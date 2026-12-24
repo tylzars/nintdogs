@@ -119,7 +119,7 @@ void func_ov005_021649e0(struct Unkov005_021649e0 *a0, s32 a1, s32 a2) {
         return;
     }
     v5 = v3 ? v3->mUnk_00 : 0;
-    func_02081174(v5, v2);
+    SPLManager_DeleteEmitter(v5, v2);
     v1->mUnk_20 = 0;
 }
 
@@ -172,7 +172,7 @@ void func_ov005_0216483c(struct ItemObject *a0) {
             v9->x = 0;
             v9->y = 0;
             v9->z = 0;
-            v2->mUnk_20 = func_0208129c(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0x29, (Vec3 *) &b0);
+            v2->mUnk_20 = SPLManager_CreateEmitter(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0x29, (Vec3 *) &b0);
             v2->mUnk_20->mUnk_1c |= 2;
             v2->mUnk_1c = 0;
             return;

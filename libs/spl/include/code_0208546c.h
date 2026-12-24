@@ -4,4 +4,4 @@
 
 #include "code_020852e0.h"
 
-void func_0208546c(ParticleInstance *a0, ParticleResource *a1, s32 a2);
+void SPLAnim_Color(ParticleInstance *ptcl, ParticleResource *res, s32 lifeRate);
