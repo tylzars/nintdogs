@@ -6825,17 +6825,17 @@ data_0213c84c kind:data(any) addr:0x0213c84c
 data_0213c86c kind:data(any) addr:0x0213c86c
 data_0213c8c4 kind:data(any) addr:0x0213c8c4
 data_0213c938 kind:data(any) addr:0x0213c938
-@480 kind:data(any) addr:0x0213c9c0 local
-@481 kind:data(any) addr:0x0213c9c4 local
-data_0213c9c8 kind:data(any) addr:0x0213c9c8
-data_0213c9d0 kind:data(any) addr:0x0213c9d0
-data_0213c9d8 kind:data(any) addr:0x0213c9d8
-data_0213c9dc kind:data(any) addr:0x0213c9dc
-data_0213c9e0 kind:data(any) addr:0x0213c9e0
-data_0213c9e8 kind:data(any) addr:0x0213c9e8
-data_0213c9f0 kind:data(any) addr:0x0213c9f0
-data_0213c9f4 kind:data(any) addr:0x0213c9f4
-data_0213c9f8 kind:data(any) addr:0x0213c9f8
+@764 kind:data(any) addr:0x0213c9c0 local
+@765 kind:data(any) addr:0x0213c9c4 local
+@1028 kind:data(any) addr:0x0213c9c8 local
+@1029 kind:data(any) addr:0x0213c9d0 local
+@1030 kind:data(any) addr:0x0213c9d8 local
+@1031 kind:data(any) addr:0x0213c9dc local
+@1032 kind:data(any) addr:0x0213c9e0 local
+@1033 kind:data(any) addr:0x0213c9e8 local
+@1034 kind:data(any) addr:0x0213c9f0 local
+@1035 kind:data(any) addr:0x0213c9f4 local
+@1193 kind:data(any) addr:0x0213c9f8 local
 gRandValue kind:data(any) addr:0x0213ca00
 @372 kind:data(any) addr:0x0213ca04 local
 @373 kind:data(any) addr:0x0213ca34 local

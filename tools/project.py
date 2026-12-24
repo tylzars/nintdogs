@@ -74,7 +74,6 @@ DECOMP_ME_COMPILER = DECOMP_ME_IDS.get(MWCC_VERSION)  # None: no decomp.me id (D
 # installed version (folders under tools/mwccarm/).
 PATH_COMPILERS = {
     "libs/": "1.2/base",
-    "libs/msl/src/code_0206033c.c": "1.2/b56",
     # Game code in library folders and library code in src/, told apart by its byte stores (docs/compiler.md).
     "libs/NitroSDK/pm/": "1.2/sp2p3",
     "libs/NitroSDK/fs/": "1.2/sp2p3",
@@ -122,9 +121,6 @@ PATH_ADD_FLAGS = {
     "libs/msl/src/code_0205eb60.c": ["-avoid_byte all"],
     "libs/msl/src/code_0205ece8.c": ["-avoid_byte all"],
     "libs/msl/src/code_0205ee34.c": ["-avoid_byte all"],
-    "libs/msl/src/code_0205f76c.c": ["-avoid_byte all"],
-    "libs/msl/src/code_02060124.c": ["-avoid_byte all"],
-    "libs/msl/src/code_0206033c.c": ["-avoid_byte all"],
     "libs/msl/src/code_020637b4.c": ["-avoid_byte all"],
     "libs/msl/src/code_020609e8.c": ["-avoid_byte all"],
     "libs/msl/src/code_020611e0.c": ["-avoid_byte all"],
