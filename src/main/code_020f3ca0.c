@@ -25,8 +25,6 @@
 
 u16 data_02144ce0[4] = {0x17, 0x18, 0xffff, 0};
 u16 data_02144ce8[6] = {0x19, 0x1a, 0x1b, 0x1c, 0x1d, 0xffff};
-struct Unk020f4084 data_02144cf4 = {{1, 2, 3, 4, 5, 6, 7, 8, 9}};
-struct Unk020f4084B data_02144d08 = {{0xd, 0xe, 0xf, 0x10, 0x11, 0x12, 0x13, 0x14, 0x15, 0x16}};
 
 s32 func_020f4818(void) {
     struct Unk0215a028 *v1;
@@ -208,15 +206,13 @@ struct Unk020edc34 *func_020f4084(u32 a0) {
     s32 v29;
     s32 v30;
     s32 v31;
-    struct Unk020f4084 b0;
-    struct Unk020f4084B b18;
+    u16 b0[9] = {1, 2, 3, 4, 5, 6, 7, 8, 9};
+    u16 b18[10] = {0xd, 0xe, 0xf, 0x10, 0x11, 0x12, 0x13, 0x14, 0x15, 0x16};
 
-    b0 = data_02144cf4;
-    b18 = data_02144d08;
     v15 = 1;
     v16 = 0;
     do {
-        func_02102c14(3, b0.mUnk_00[v16], v15);
+        func_02102c14(3, b0[v16], v15);
         v16++;
     } while (v16 < 9);
     func_02102c14(3, 0xb, 1);
@@ -226,16 +222,16 @@ struct Unk020edc34 *func_020f4084(u32 a0) {
     v19 = 0;
     if (v18 > 0) {
         do {
-            func_02103240(3, b0.mUnk_00[v19], func_02103268(3, b18.mUnk_00[a0 / v15 % 10]));
+            func_02103240(3, b0[v19], func_02103268(3, b18[a0 / v15 % 10]));
             v15 *= 0xa;
             v19++;
         } while (v19 < v18);
     }
     v24 = v18;
     if (v18 < 9) {
-        v25 = b18.mUnk_00[0];
+        v25 = b18[0];
         do {
-            func_02103240(3, b0.mUnk_00[v24], func_02103268(3, v25));
+            func_02103240(3, b0[v24], func_02103268(3, v25));
             v24++;
         } while (v24 < 9);
     }
@@ -245,7 +241,7 @@ struct Unk020edc34 *func_020f4084(u32 a0) {
     v27 = v18;
     if (v18 < 9) {
         do {
-            func_02102c14(3, b0.mUnk_00[v27], 0);
+            func_02102c14(3, b0[v27], 0);
             v27++;
         } while (v27 < 9);
     }
@@ -254,10 +250,10 @@ struct Unk020edc34 *func_020f4084(u32 a0) {
         func_02102c14(3, 0xb, 0);
     }
     v29 = func_0210306c(3, 9);
-    v30 = v29 - func_0210306c(3, b0.mUnk_00[v18 - 1]);
+    v30 = v29 - func_0210306c(3, b0[v18 - 1]);
     v31 = 0;
     do {
-        func_02102df4(3, b0.mUnk_00[v31], (s16) v30, 0);
+        func_02102df4(3, b0[v31], (s16) v30, 0);
         v31++;
     } while (v31 < 9);
     func_02102df4(3, 0xb, (s16) v30, 0);

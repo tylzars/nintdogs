@@ -13,8 +13,6 @@ struct Unk01ff8e40_109 {
     /* 4 */ s32 pad_04[24];
 };
 
-extern Vec3 data_021399f4;
-extern Vec3 data_02139a00;
 extern struct Unk01ff8e40_109 data_0213aa24[];
 extern struct Unk01ff8e40_109 data_0213aa28[];
 

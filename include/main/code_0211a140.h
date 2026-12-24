@@ -22,11 +22,8 @@ struct Unk02131b24;
 struct Unk02131b48;
 struct Unk02131b49;
 struct Unk0214a3d0;
-struct Unk0214b300;
 struct Unk0214b300B;
-struct Unk0214b30c;
 struct Unk0214b30cB;
-struct Unk0214b318;
 struct Unk0214b318B;
 struct Unk02159e2c;
 struct Unk0215a07c;
@@ -49,7 +46,6 @@ struct Unk0211a4d0V {
 
 struct Unk0211a4d0W {
     /* 0 */ struct Unk0214b318B mUnk_00;
-    /* c */ s32 pad_0c[1];
 };
 
 struct Unk0214b30cB {
@@ -103,26 +99,11 @@ struct Unk02131b49 {
     /* 1 */ u8 pad_01[0x7];
 };
 
-struct Unk0214b300 {
-    /* 0 */ struct Unk0214b300B mUnk_00;
-};
-
-struct Unk0214b30c {
-    /* 0 */ struct Unk0214b30cB mUnk_00;
-};
-
-struct Unk0214b318 {
-    /* 0 */ struct Unk0214b318B mUnk_00;
-};
-
 extern const struct Unk02131814 data_02131814[];
 extern s32 data_02131ad8;
 extern const struct Unk02131b24 data_02131b24[];
 extern struct Unk02131b48 data_02131b48[];
 extern struct Unk02131b49 data_02131b49[];
-extern struct Unk0214b300 data_0214b300;
-extern struct Unk0214b30c data_0214b30c;
-extern struct Unk0214b318 data_0214b318;
 extern struct Unk0215a07c *data_0215a07c;
 
 void func_0211a140(s32 a0, struct Unk020c4238 *a1);

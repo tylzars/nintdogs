@@ -12,8 +12,6 @@ struct Unk01ff9b1cZ {
     /* 0c */ u8 pad_0c[0x58];
 };
 
-extern Vec3 data_021399d0;
-extern Vec3 data_021399e8;
 extern struct Unk01ff9b1cZ data_0213aa64[];
 
 void func_01ff9600(s32 a0, MtxFx43 *a1, s32 a2);

@@ -12,10 +12,6 @@ struct Unk02102d24W;
 struct Unk02123cfc_108;
 struct Unk0214cf5cB;
 
-struct Unk0213db1c {
-    /* 0 */ u16 mUnk_00[8];
-};
-
 struct Unk0209e17cC {
     /* 0 */ u8 *mUnk_00;
     /* 4 */ u8 *mUnk_04;
@@ -106,7 +102,6 @@ extern const struct Unk0209e17cC data_0212bf18;
 extern const struct Unk0209e17cC data_0212bf24;
 extern const struct Unk0209e17cB data_0212bf30[];
 extern struct Unk0209ff1cY data_0213db0c;
-extern struct Unk0213db1c data_0213db1c;
 extern u8 data_0213db2c[];
 extern u8 data_0213db40[];
 extern u8 data_0213db54[];

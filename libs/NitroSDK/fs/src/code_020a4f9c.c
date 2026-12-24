@@ -20,7 +20,6 @@
 #include "screen_data_unpack.h"
 
 u16 data_0213e5f8[4] = {0xc, 0, 6, 0};
-struct Unk0209ff1cW data_0213e600 = {{0x12, {0}, 0x4d, 0x95}};
 u8 data_0213e644[20] = "/friendList.bnbl";
 u8 data_0213e658[20] = "/friendList.bncl";
 u8 data_0213e66c[20] = "/friendList.bnll";
@@ -75,7 +74,6 @@ void func_020a4fbc(struct Unk0209ff1cX *a0) {
     s32 v25;
     s32 v26;
     u16 b24[4];
-    struct Unk0209ff1cW b32;
 
     v1 = &a0->mUnk_1d18;
     func_020ff1b4(0x43);
@@ -117,11 +115,14 @@ void func_020a4fbc(struct Unk0209ff1cX *a0) {
     v14 = *(const u16 *) &data_0213e5f8[0];
     v15 = *(const u16 *) &data_0213e5f8[1];
     v16 = *(const u16 *) &data_0213e5f8[2];
-    b32 = data_0213e600;
-    b24[0] = v14;
-    b24[1] = v15;
-    b24[2] = v16;
-    func_0209ff1c(a0, (s32(*)()) func_020a5334, &b32, b24, 3, 6, 0x28, a0->mUnk_68, *v1);
+    {
+        struct Unk0209ff1cW b32 = {{0x12, {0}, 0x4d, 0x95}};
+
+        b24[0] = v14;
+        b24[1] = v15;
+        b24[2] = v16;
+        func_0209ff1c(a0, (s32(*)()) func_020a5334, &b32, b24, 3, 6, 0x28, a0->mUnk_68, *v1);
+    }
     v7 = 0;
     a0->mUnk_74 = -0x80;
     v18 = 0;

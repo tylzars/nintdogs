@@ -28,7 +28,6 @@ struct Unk020a4fbcY {
 };
 
 extern u16 data_0213e5f8[];
-extern struct Unk0209ff1cW data_0213e600;
 extern u8 data_0213e644[];
 extern u8 data_0213e658[];
 extern u8 data_0213e66c[];

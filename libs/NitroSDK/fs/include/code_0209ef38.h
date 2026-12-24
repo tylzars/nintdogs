@@ -87,9 +87,7 @@ struct Unk0209f998 {
     /* 4 */ s32 mUnk_04;
 };
 
-extern struct Unk0209f304T data_0213de60;
 extern s16 data_0213de68[];
-extern struct Unk0209f304T data_0213de70;
 extern u8 data_0213deac[];
 extern u8 data_0213decc[];
 extern u8 data_0213deec[];

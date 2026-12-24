@@ -32,8 +32,6 @@
 #include "screen_data_unpack.h"
 #include "registers.h"
 
-struct Unk0214bbac data_0214bbac = {{0xf, 0x10, 0x11, 0x12, 0x13, 0x14}};
-struct Unk0214bbac data_0214bbb4 = {{0, 1, 2, 3, 4, 5}};
 u8 data_0214bbf0[20] = "/friendInfo.bnbl";
 u8 data_0214bc04[20] = "/friendInfo.bncl";
 u8 data_0214bc18[28] = "/fs_friendInfo_obj.nce.bncd";
@@ -60,8 +58,6 @@ void func_02122d54(struct Unk021229f8 *a0) {
     struct Unk020cb9f8 *v38;
     struct Unk021229f8 *v46;
     struct Unk021229f8 *v47;
-    struct Unk0214bbac b60;
-    struct Unk0214bbac b66;
     struct Unk020c6c18Z b72;
     struct Unk02122d54B *b84[3] = {0};
     u16 b96[14];
@@ -82,44 +78,47 @@ void func_02122d54(struct Unk021229f8 *a0) {
     func_021032f0(2, v9);
     func_020f2774();
     v11 = 0;
-    b60 = data_0214bbac;
-    b66 = data_0214bbb4;
-    for (v17 = 0; v17 < 3; v17++) {
-        if (v3->mUnk_68[v17].mUnk_00 != 0xffff) {
-            b84[v11++] = &v3->mUnk_68[v17];
+    {
+        struct Unk0214bbac b60 = {{0xf, 0x10, 0x11, 0x12, 0x13, 0x14}};
+        struct Unk0214bbac b66 = {{0, 1, 2, 3, 4, 5}};
+
+        for (v17 = 0; v17 < 3; v17++) {
+            if (v3->mUnk_68[v17].mUnk_00 != 0xffff) {
+                b84[v11++] = &v3->mUnk_68[v17];
+            }
         }
-    }
-    for (v17 = 0; v17 < 6; v17++) {
-        func_020f2314(0, v7, v6, b60.mUnk_00[v17], 0);
-        func_020f1d00(0, b60.mUnk_00[v17]);
-        switch (b60.mUnk_00[v17] - 0xf) {
-            case 0:
-            case 1:
-            case 2:
-                v36 = b84[v17];
-                if (v36 != 0) {
-                    func_020f1ba4(0, v8, b60.mUnk_00[v17], b66.mUnk_00[v17], v36->mUnk_04);
-                }
-                break;
-            case 3:
-                func_020f1ba4(0, v8, b60.mUnk_00[v17], b66.mUnk_00[v17], v2->mUnk_0c);
-                break;
-            case 4:
-                MIi_CpuCopy16(v2->mUnk_22, b96, 0x1a);
-                b96[13] = 0xa;
-                MIi_CpuCopy16(v2->mUnk_3c, b124, 0x1a);
-                v37 = b124[0];
-                b124[13] = 0;
-                if (v37 == 0) {
-                    b96[13] = 0;
-                }
-                func_020f1ba4(0, v8, b60.mUnk_00[v17], b66.mUnk_00[v17], b96);
-                break;
-            case 5:
-                v38 = data_02159e30->mUnk_30;
-                func_020f1ba4(0, v8, b60.mUnk_00[v17], b66.mUnk_00[v17],
-                              func_020cbbe8(v38, func_020ce888(v2->mUnk_08) + 0x2f45, 0));
-                break;
+        for (v17 = 0; v17 < 6; v17++) {
+            func_020f2314(0, v7, v6, b60.mUnk_00[v17], 0);
+            func_020f1d00(0, b60.mUnk_00[v17]);
+            switch (b60.mUnk_00[v17] - 0xf) {
+                case 0:
+                case 1:
+                case 2:
+                    v36 = b84[v17];
+                    if (v36 != 0) {
+                        func_020f1ba4(0, v8, b60.mUnk_00[v17], b66.mUnk_00[v17], v36->mUnk_04);
+                    }
+                    break;
+                case 3:
+                    func_020f1ba4(0, v8, b60.mUnk_00[v17], b66.mUnk_00[v17], v2->mUnk_0c);
+                    break;
+                case 4:
+                    MIi_CpuCopy16(v2->mUnk_22, b96, 0x1a);
+                    b96[13] = 0xa;
+                    MIi_CpuCopy16(v2->mUnk_3c, b124, 0x1a);
+                    v37 = b124[0];
+                    b124[13] = 0;
+                    if (v37 == 0) {
+                        b96[13] = 0;
+                    }
+                    func_020f1ba4(0, v8, b60.mUnk_00[v17], b66.mUnk_00[v17], b96);
+                    break;
+                case 5:
+                    v38 = data_02159e30->mUnk_30;
+                    func_020f1ba4(0, v8, b60.mUnk_00[v17], b66.mUnk_00[v17],
+                                  func_020cbbe8(v38, func_020ce888(v2->mUnk_08) + 0x2f45, 0));
+                    break;
+            }
         }
     }
     func_020ff5e8(2, 5, 0xa, (NNSG2dBinaryFileHeader *) b72.mUnk_00, (Unk02085d14 *) b72.mUnk_04, b72.mUnk_08, 0, 0);

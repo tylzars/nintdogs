@@ -283,19 +283,18 @@ static inline u8 func_0203dfa0_inline(struct Unk02025bfc *a0, s16 a1) {
 }
 
 void func_0203dfa0(struct Unk02025bfc *a0, s32 a1) {
-    struct Unk02139a3c b0;
+    s8 b0[2] = {1, 3};
     struct Unk02025bfcB *v10;
     s32 v8;
     s32 v11;
     s32 v9;
     s8 *v14;
 
-    b0 = data_02139a3c;
     if ((a1 << 1) + 1 != a0->mUnk_9e8->mUnk_72) {
         return;
     }
     a0->mUnk_d2 = 1;
-    if (func_0203dfa0_inline(a0, a1 + 5) < b0.mUnk_00[a1]) {
+    if (func_0203dfa0_inline(a0, a1 + 5) < b0[a1]) {
         return;
     }
     a0->mUnk_d2 = 1;

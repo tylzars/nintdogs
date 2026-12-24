@@ -253,32 +253,34 @@ void func_ov015_0215a144(void) {
     MtxFx43 b3;
     MtxFx43 b4;
     Vec3 b0;
-    Vec3 b1;
 
     func_020ca618(data_ov015_0215ab8c->mUnk_00);
     v8 = func_020ca604(data_ov015_0215ab88);
     G3i_LookAt_(&v8->mUnk_30, &v8->mUnk_54, &v8->mUnk_3c, 1, &b5);
     func_02111f1c((u8 *) &b5);
     v1 = func_020ca604(data_ov015_0215ab88);
-    b1 = data_ov015_0215ab5c;
-    v3 = 0;
-    v2 = 0;
-    if ((u16) (data_0214d5fc.mUnk_02 & 0x20) != 0) {
-        v2 = -0x100;
+    {
+        Vec3 b1 = {0, 0x1000, 0};
+
+        v3 = 0;
+        v2 = 0;
+        if ((u16) (data_0214d5fc.mUnk_02 & 0x20) != 0) {
+            v2 = -0x100;
+        }
+        if ((u16) (data_0214d5fc.mUnk_02 & 0x10) != 0) {
+            v2 = 0x100;
+        }
+        if ((u16) (data_0214d5fc.mUnk_02 & 0x40) != 0) {
+            v3 = 0x100;
+        }
+        if ((u16) (data_0214d5fc.mUnk_02 & 0x80) != 0) {
+            v3 = -0x100;
+        }
+        MTX_RotAxis43(&b3, &v1->mUnk_60, data_02124e64->mUnk_00[(u16) v3 >> 4 << 1],
+                      data_02124e64->mUnk_00[((u16) v3 >> 4 << 1) + 1]);
+        MTX_RotAxis43(&b4, &b1, data_02124e64->mUnk_00[(u16) v2 >> 4 << 1],
+                      data_02124e64->mUnk_00[((u16) v2 >> 4 << 1) + 1]);
     }
-    if ((u16) (data_0214d5fc.mUnk_02 & 0x10) != 0) {
-        v2 = 0x100;
-    }
-    if ((u16) (data_0214d5fc.mUnk_02 & 0x40) != 0) {
-        v3 = 0x100;
-    }
-    if ((u16) (data_0214d5fc.mUnk_02 & 0x80) != 0) {
-        v3 = -0x100;
-    }
-    MTX_RotAxis43(&b3, &v1->mUnk_60, data_02124e64->mUnk_00[(u16) v3 >> 4 << 1],
-                  data_02124e64->mUnk_00[((u16) v3 >> 4 << 1) + 1]);
-    MTX_RotAxis43(&b4, &b1, data_02124e64->mUnk_00[(u16) v2 >> 4 << 1],
-                  data_02124e64->mUnk_00[((u16) v2 >> 4 << 1) + 1]);
     func_01ff8058(&v1->mUnk_60, &b4, &v1->mUnk_60);
     func_01ff8058(&v1->mUnk_54, &b3, &v1->mUnk_54);
     VEC_Normalize(&v1->mUnk_60, &v1->mUnk_60);

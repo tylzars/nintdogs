@@ -126,7 +126,6 @@ struct Unkov009_0215a930 {
     /* 40 */ struct Unk0207837c mUnk_40;
 };
 
-extern Vec3 data_ov009_0215ad20;
 extern u8 data_ov009_0215ad2c[];
 extern u8 data_ov009_0215ad3c[];
 extern u8 data_ov009_0215ad4c[];

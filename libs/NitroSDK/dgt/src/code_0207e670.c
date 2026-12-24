@@ -6,7 +6,6 @@
 #include "code_0207f59c.h"
 #include "code_02065194.h"
 
-struct Unk0207e670V data_0213ce14 = {{0x5a827999, 0x6ed9eba1, -1894007588, -899497514}};
 s32 data_02153e00;
 
 void func_0207ec40(void) {
@@ -126,7 +125,7 @@ s32 func_0207e970(DGTHash2Context *a0, const u8 *a1, u32 a2) {
 }
 
 void func_0207e670(DGTHash2Context *a0) {
-    s32 v1;
+    s32 v1 = data_02153e00;
     s32 v3;
     s32 v4;
     s32 v5;
@@ -152,11 +151,9 @@ void func_0207e670(DGTHash2Context *a0) {
     s32 v33;
     s32 v34;
     s32 v35;
-    struct Unk0207e670W b8;
+    struct Unk0207e670W b8 = {{0x5a827999, 0x6ed9eba1, -1894007588, -899497514}};
     s32 b24[81];
 
-    v1 = data_02153e00;
-    b8.mUnk_00 = data_0213ce14.mUnk_00;
     v2 = (s32 *) a0->mMessageBlock;
     if (v1 != 0) {
         v3 = v2[6];

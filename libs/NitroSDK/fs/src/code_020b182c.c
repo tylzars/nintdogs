@@ -237,15 +237,17 @@ static inline s32 func_020b1ad0_inline(Vec3 *a0) {
 static inline s32 func_020b1ad0_inline2(Vec3 *a0, struct Unk020ab798 *a1) {
     s32 v1;
     s32 v2;
-    struct Unk0213ebfc b0;
 
     v1 = VEC_DotProduct(a0, (Vec3 *) (&a1->mUnk_b0));
     if (v1 < 0x19a) {
         return 0;
     }
-    b0 = data_0213ebfc;
-    v2 = v1 < 0x4cd ? 0 : v1 < 0x800 ? 1 : 2;
-    return b0.mUnk_00[func_020a6990(a1->mUnk_94)][v2];
+    {
+        s32 b0[5][3] = {{0, 1, 1}, {0, 1, 2}, {1, 2, 2}, {1, 2, 3}, {3, 3, 4}};
+
+        v2 = v1 < 0x4cd ? 0 : v1 < 0x800 ? 1 : 2;
+        return b0[func_020a6990(a1->mUnk_94)][v2];
+    }
 }
 
 void func_020b1ad0(struct Unk0200cf88 *a0, struct Unk020ab798 *a1) {

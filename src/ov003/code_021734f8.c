@@ -71,7 +71,6 @@ s32 func_ov003_021734f8(struct Unk0200cf88 *a0, s32 a1, s32 a2, s32 a3, s32 a4, 
     s32 v12;
     s16 i;
     s32 b24[2];
-    struct Unkov003_021987e8 b32;
     Vec3 b40;
     Vec3 b52;
     Vec3 b64;
@@ -109,53 +108,56 @@ s32 func_ov003_021734f8(struct Unk0200cf88 *a0, s32 a1, s32 a2, s32 a3, s32 a4, 
             a0->mUnk_490.mUnk_00.mUnk_00.mUnk_08 = MUL_FIXED12_ROUNDED_S64(a0->mUnk_490.mUnk_00.mUnk_00.mUnk_08, 0xf80);
             a0->mUnk_490.mUnk_00.mUnk_00.mUnk_04 += a0->mUnk_25c;
             VEC_Add((Vec3 *) &a0->mUnk_384[0xc], (Vec3 *) &a0->mUnk_490, (Vec3 *) &a0->mUnk_384[0xc]);
-            b32 = data_ov003_021987e8;
-            b76[0] = &b40;
-            b76[1] = (Vec3 *) &a0->mUnk_384[0xc];
-            b76[2] = (Vec3 *) &a0->mUnk_2a0;
-            b88[0] = *b76[1];
-            b88[1] = *b76[2];
-            if (a0->mUnk_46c < 0x1000) {
-                a0->mUnk_46c += 0x100;
-                if (a0->mUnk_46c > 0x1000) {
-                    a0->mUnk_46c = 0x1000;
-                }
-            }
-            a0->mUnk_464 += MUL_FIXED12_ROUNDED_S64(a0->mUnk_46c, (a0->mUnk_484 - a0->mUnk_464));
-            b24[0] = a0->mUnk_464;
-            b24[1] = MUL_FIXED12_ROUNDED_S64(func_02028120((struct Unk02027b28 *) a0), 0x4cbc);
-            for (i = 1; i < 3; i++) {
-                Vec3 *v8 = b76[i];
-                Vec3 *v7 = b76[i - 1];
+            {
+                s32 b32[2] = {0x800, 0x1000};
 
-                VEC_Subtract(v8, v7, &b64);
-                v9 = func_ov003_021734f8_inline4(b64.z) +
-                     (MUL_FIXED12_ROUNDED_S64(b64.x, b64.x) + func_ov003_021734f8_inline4(b64.y));
-                if (v9 != 0) {
-                    v9 = func_02067ca0(b24[i - 1], FX_Sqrt(v9));
-                    b64.x = MUL_FIXED12_ROUNDED_S64(b64.x, v9);
-                    b64.y = MUL_FIXED12_ROUNDED_S64(b64.y, v9);
-                    b64.z = MUL_FIXED12_ROUNDED_S64(b64.z, v9);
-                    VEC_Add(v7, &b64, v8);
+                b76[0] = &b40;
+                b76[1] = (Vec3 *) &a0->mUnk_384[0xc];
+                b76[2] = (Vec3 *) &a0->mUnk_2a0;
+                b88[0] = *b76[1];
+                b88[1] = *b76[2];
+                if (a0->mUnk_46c < 0x1000) {
+                    a0->mUnk_46c += 0x100;
+                    if (a0->mUnk_46c > 0x1000) {
+                        a0->mUnk_46c = 0x1000;
+                    }
                 }
-            }
-            VEC_Subtract((Vec3 *) &a0->mUnk_384[0xc], &b88[0], &b64);
-            b64.x = MUL_FIXED12_ROUNDED_S64(b64.x, b32.mUnk_00[0]);
-            b64.y = MUL_FIXED12_ROUNDED_S64(b64.y, b32.mUnk_00[0]);
-            b64.z = MUL_FIXED12_ROUNDED_S64(b64.z, b32.mUnk_00[0]);
-            VEC_Add((Vec3 *) &a0->mUnk_490, &b64, (Vec3 *) &a0->mUnk_490);
-            VEC_Subtract((Vec3 *) &a0->mUnk_2a0, &b88[1], &b64);
-            b64.x = MUL_FIXED12_ROUNDED_S64(b64.x, b32.mUnk_00[1]);
-            b64.y = MUL_FIXED12_ROUNDED_S64(b64.y, b32.mUnk_00[1]);
-            b64.z = MUL_FIXED12_ROUNDED_S64(b64.z, b32.mUnk_00[1]);
-            VEC_Add((Vec3 *) &a0->mUnk_260, &b64, (Vec3 *) &a0->mUnk_260);
-            v9 = MUL_FIXED12_ROUNDED_S64(func_02028120((struct Unk02027b28 *) a0), 0x280a);
-            if ((a0->mUnk_260.mUnk_00.mUnk_00.mUnk_00 > 0 ? a0->mUnk_260.mUnk_00.mUnk_00.mUnk_00
-                                                          : -a0->mUnk_260.mUnk_00.mUnk_00.mUnk_00) +
-                    (a0->mUnk_260.mUnk_00.mUnk_00.mUnk_08 > 0 ? a0->mUnk_260.mUnk_00.mUnk_00.mUnk_08
-                                                              : -a0->mUnk_260.mUnk_00.mUnk_00.mUnk_08) >
-                v9) {
-                v3 = 1;
+                a0->mUnk_464 += MUL_FIXED12_ROUNDED_S64(a0->mUnk_46c, (a0->mUnk_484 - a0->mUnk_464));
+                b24[0] = a0->mUnk_464;
+                b24[1] = MUL_FIXED12_ROUNDED_S64(func_02028120((struct Unk02027b28 *) a0), 0x4cbc);
+                for (i = 1; i < 3; i++) {
+                    Vec3 *v8 = b76[i];
+                    Vec3 *v7 = b76[i - 1];
+
+                    VEC_Subtract(v8, v7, &b64);
+                    v9 = func_ov003_021734f8_inline4(b64.z) +
+                         (MUL_FIXED12_ROUNDED_S64(b64.x, b64.x) + func_ov003_021734f8_inline4(b64.y));
+                    if (v9 != 0) {
+                        v9 = func_02067ca0(b24[i - 1], FX_Sqrt(v9));
+                        b64.x = MUL_FIXED12_ROUNDED_S64(b64.x, v9);
+                        b64.y = MUL_FIXED12_ROUNDED_S64(b64.y, v9);
+                        b64.z = MUL_FIXED12_ROUNDED_S64(b64.z, v9);
+                        VEC_Add(v7, &b64, v8);
+                    }
+                }
+                VEC_Subtract((Vec3 *) &a0->mUnk_384[0xc], &b88[0], &b64);
+                b64.x = MUL_FIXED12_ROUNDED_S64(b64.x, b32[0]);
+                b64.y = MUL_FIXED12_ROUNDED_S64(b64.y, b32[0]);
+                b64.z = MUL_FIXED12_ROUNDED_S64(b64.z, b32[0]);
+                VEC_Add((Vec3 *) &a0->mUnk_490, &b64, (Vec3 *) &a0->mUnk_490);
+                VEC_Subtract((Vec3 *) &a0->mUnk_2a0, &b88[1], &b64);
+                b64.x = MUL_FIXED12_ROUNDED_S64(b64.x, b32[1]);
+                b64.y = MUL_FIXED12_ROUNDED_S64(b64.y, b32[1]);
+                b64.z = MUL_FIXED12_ROUNDED_S64(b64.z, b32[1]);
+                VEC_Add((Vec3 *) &a0->mUnk_260, &b64, (Vec3 *) &a0->mUnk_260);
+                v9 = MUL_FIXED12_ROUNDED_S64(func_02028120((struct Unk02027b28 *) a0), 0x280a);
+                if ((a0->mUnk_260.mUnk_00.mUnk_00.mUnk_00 > 0 ? a0->mUnk_260.mUnk_00.mUnk_00.mUnk_00
+                                                              : -a0->mUnk_260.mUnk_00.mUnk_00.mUnk_00) +
+                        (a0->mUnk_260.mUnk_00.mUnk_00.mUnk_08 > 0 ? a0->mUnk_260.mUnk_00.mUnk_00.mUnk_08
+                                                                  : -a0->mUnk_260.mUnk_00.mUnk_00.mUnk_08) >
+                    v9) {
+                    v3 = 1;
+                }
             }
         } else {
             VEC_Subtract(&b40, (Vec3 *) a0->mUnk_2e8, &b112);

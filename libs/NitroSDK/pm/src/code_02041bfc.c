@@ -28,8 +28,6 @@
 #include "ov004/code_0216c0c4.h"
 #include "ov006/code_0215f7d8.h"
 
-struct Unk02139a64 data_02139a64 = {{3, 0x3c, 0xe10}};
-
 static inline struct Unk02027f7c *func_020426ec_inline2(s32 a0) {
     if (a0 < 0 || a0 >= 3) {
         return 0;
@@ -172,14 +170,16 @@ void func_02042324(void) {
     struct Unk02027f7c *v5;
     struct Unk021249c8 *v6;
     struct Unk020c7c48W *v7;
-    struct Unk02139a64 b0;
 
     func_02043418();
-    b0 = data_02139a64;
-    for (v8 = 0; v8 < 3; v8++) {
-        (&data_0214da84->mUnk_38)[v8]++;
-        if ((&data_0214da84->mUnk_38)[v8] >= b0.mUnk_00[v8]) {
-            (&data_0214da84->mUnk_38)[v8] = 0;
+    {
+        u16 b0[3] = {3, 0x3c, 0xe10};
+
+        for (v8 = 0; v8 < 3; v8++) {
+            (&data_0214da84->mUnk_38)[v8]++;
+            if ((&data_0214da84->mUnk_38)[v8] >= b0[v8]) {
+                (&data_0214da84->mUnk_38)[v8] = 0;
+            }
         }
     }
     func_02042a40();

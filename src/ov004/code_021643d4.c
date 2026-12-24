@@ -181,7 +181,6 @@ void func_ov004_02164850(struct Unk0200cf88 *a0, s32 a1) {
     s16 v7;
     struct Unk020138fcB *v8;
     s32 v9;
-    struct Unkov004_02164850Z b20;
 
     a0->mUnk_484 = 0;
     a0->mUnk_2a0.mUnk_00.mUnk_00 -= a0->mUnk_484;
@@ -193,7 +192,8 @@ void func_ov004_02164850(struct Unk0200cf88 *a0, s32 a1) {
     }
     func_ov004_02168094(a0);
     if (a0->mUnk_fc == 0x1e) {
-        b20 = data_ov004_0216e308;
+        struct Unkov004_02164850Z b20 = {{{0x548, -0x63d, 0xc00}, {0x548, -0x63d, -0xc00}, {0x1000, 0, 0}}};
+
         v2 = func_02028120((struct Unk02027b28 *) a0);
         v6 = MUL_FIXED12_ROUNDED_S64(v2, 0x133);
         a0->mUnk_464 = func_02009434(a0, 0x2e, 2, 1, 4, 0, &b20.mUnk_00[a1], 0, 0);

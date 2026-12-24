@@ -30,7 +30,6 @@ struct Unk0210ed0cB;
 struct Unk0210ed0cD;
 struct Unk021249c8;
 struct Unk0212c170;
-struct Unk0213e71c;
 struct Unk0215a070;
 struct Unk027c0bbc;
 
@@ -273,10 +272,6 @@ struct Unk0212c170 {
     /* 0 */ s16 mUnk_00[4];
 };
 
-struct Unk0213e71c {
-    /* 0 */ s32 (*mUnk_00[117])();
-};
-
 struct Unk027c0bbc {
     /* 0 */ u8 mUnk_00;
     /* 1 */ u8 mUnk_01;
@@ -285,7 +280,6 @@ struct Unk027c0bbc {
 
 extern const s16 data_0212c05c[];
 extern const struct Unk0212c170 data_0212c170[];
-extern struct Unk0213e71c data_0213e71c;
 extern struct Unk027c0bbc data_027c0bbc;
 
 s32 func_020a6d78(s32 a0);

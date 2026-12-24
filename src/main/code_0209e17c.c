@@ -60,7 +60,6 @@ const struct Unk0209e17cB data_0212bf30[5] = {{data_0213dc54, data_0213dbcc, dat
                                               {data_0213dbf4, data_0213db40, data_0213db54},
                                               {data_0213dc3c, data_0213db7c, data_0213dba4}};
 struct Unk0209ff1cY data_0213db0c = {0x2c, {0}, 0x4c, 0x8a};
-struct Unk0213db1c data_0213db1c = {{0x1b, 0x14, 0xa, 0xf, 5, 0x20, 0, 0x25}};
 u8 data_0213ddd4[20] = "/ht_shop_00.bnbl";
 u8 data_0213dde8[20] = "/ht_shop_00.bncl";
 u8 data_0213ddfc[20] = "/ht_shop_00.bnll";
@@ -113,8 +112,6 @@ void func_0209e17c(struct Unk0209ff1cX *a0) {
     s32 v49;
     s32 v50;
     struct Unk0209f304_108 *v51;
-    struct Unk0213db1c b40;
-    struct Unk0209ff1cW b56;
 
     v1 = func_020ce8c4();
     v2 = (struct Unk0209e17c *) &a0->mUnk_8c[3610];
@@ -266,10 +263,14 @@ void func_0209e17c(struct Unk0209ff1cX *a0) {
     if (v23 == 6 || v23 == 0x18 || v23 == 0x1a) {
         v2->mUnk_0c = 0;
     }
-    b40 = data_0213db1c;
-    v31 = &b56;
-    v31->mUnk_00 = data_0213db0c;
-    func_0209ff1c(a0, (s32(*)())(func_0209ea14), v31, b40.mUnk_00, 8, 5, 0x30, a0->mUnk_928, v2->mUnk_0c);
+    {
+        u16 b40[8] = {0x1b, 0x14, 0xa, 0xf, 5, 0x20, 0, 0x25};
+        struct Unk0209ff1cW b56;
+
+        v31 = &b56;
+        v31->mUnk_00 = data_0213db0c;
+        func_0209ff1c(a0, (s32(*)())(func_0209ea14), v31, b40, 8, 5, 0x30, a0->mUnk_928, v2->mUnk_0c);
+    }
     v32 = v2->mUnk_00;
     if (v32 == 1) {
         if (v2->mUnk_14 == 0) {

@@ -63,8 +63,6 @@ void func_01ff9b1c(s32 a0, MtxFx43 *a1) {
     MtxFx33 b48;
     MtxFx43 b84;
     Vec3 b132;
-    Vec3 b144;
-    Vec3 b156;
 
     v1 = (struct Unk0203ec80J *) data_027c0b64;
     v2 = a1->mRows[3].z;
@@ -199,18 +197,21 @@ void func_01ff9b1c(s32 a0, MtxFx43 *a1) {
     a1->mRows[3].y = v4;
     a1->mRows[3].z = v2;
     MI_Copy48B(a1, &v1->mUnk_4fc);
-    b144 = data_021399e8;
-    b156 = data_021399d0;
-    b132 = data_0213aa64[v1->mUnk_9e8->mUnk_00].mUnk_00;
-    func_01ff810c(a1, &v1->mUnk_1e0, &b84);
-    v49 = b84.mRows[3].z;
-    v50 = b84.mRows[3].y;
-    v1->mUnk_2dc.x = b84.mRows[3].x;
-    v1->mUnk_2dc.y = v50;
-    v1->mUnk_2dc.z = v49;
-    func_01ff8058(&b132, &b84, &v1->mUnk_2e8);
-    func_01ff8058(&b144, &b84, &v1->mUnk_36c);
-    func_01ff8058(&b156, &b84, &v1->mUnk_378);
+    {
+        Vec3 b144 = {0x1194, -500, 0};
+        Vec3 b156 = {0, 1000, 0};
+
+        b132 = data_0213aa64[v1->mUnk_9e8->mUnk_00].mUnk_00;
+        func_01ff810c(a1, &v1->mUnk_1e0, &b84);
+        v49 = b84.mRows[3].z;
+        v50 = b84.mRows[3].y;
+        v1->mUnk_2dc.x = b84.mRows[3].x;
+        v1->mUnk_2dc.y = v50;
+        v1->mUnk_2dc.z = v49;
+        func_01ff8058(&b132, &b84, &v1->mUnk_2e8);
+        func_01ff8058(&b144, &b84, &v1->mUnk_36c);
+        func_01ff8058(&b156, &b84, &v1->mUnk_378);
+    }
 }
 
 static inline s32 func_01ff9600_inline(s32 a0, s32 a1) {

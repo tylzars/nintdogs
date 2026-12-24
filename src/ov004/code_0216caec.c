@@ -79,31 +79,6 @@ void func_ov004_0216caec(struct Unkov004_0216d678 *a0) {
     s32 j;
     s32 i;
     Vec3 b24;
-    Vec3 b36;
-    Vec3 b48;
-    Vec3 b60;
-    Vec3 b72;
-    Vec3 b84;
-    Vec3 b96;
-    Vec3 b108;
-    Vec3 b120;
-    Vec3 b132;
-    Vec3 b144;
-    Vec3 b156;
-    Vec3 b168;
-    Vec3 b180;
-    Vec3 b192;
-    Vec3 b204;
-    Vec3 b216;
-    Vec3 b228;
-    Vec3 b240;
-    Vec3 b252;
-    Vec3 b264[4];
-    s32 b312[4];
-    s32 b328[4];
-    Vec3 b344;
-    Vec3 b356;
-    Vec3 b368;
 
     v1 = func_ov004_0216c5a8(a0->mUnk_dc);
     v2 = func_02044980(0);
@@ -120,8 +95,9 @@ void func_ov004_0216caec(struct Unkov004_0216d678 *a0) {
     func_02115084((struct Unk02115084Y *) &b24, v1, v3);
     func_020bd04c(a0->mUnk_88, 8, &b24);
     if (a0->mUnk_a4 == 1) {
-        b36 = data_ov004_0216e3a0;
-        b48 = data_ov004_0216e3ac;
+        Vec3 b36 = {0, 0, 0x1000};
+        Vec3 b48 = {0, 0, 0x1000};
+
         func_020dc4bc((struct Unk020dc4bc *) v2, &a0->mUnk_a8, (u8 *) &b36, &b48);
         if ((data_02159e94->mUnk_84 & 1) == 0 || func_ov004_0216c5e0() == 0) {
             a0->mUnk_a4 = 0;
@@ -139,6 +115,20 @@ void func_ov004_0216caec(struct Unkov004_0216d678 *a0) {
         }
         a0->mUnk_a8.mUnk_00 += (v5 - a0->mUnk_a8.mUnk_00) / 10;
         if (func_ov004_0216c5e0() != 0) {
+            Vec3 b60;
+            Vec3 b72;
+            Vec3 b84;
+            Vec3 b96;
+            Vec3 b108;
+            Vec3 b120;
+            Vec3 b132;
+            Vec3 b144;
+            Vec3 b156;
+            Vec3 b168;
+            Vec3 b180;
+            Vec3 b192;
+            Vec3 b204;
+
             b60 = *(Vec3 *) &data_02159e94->mUnk_1c->mUnk_30;
             b72 = *(Vec3 *) &data_02159e94->mUnk_1c->mUnk_48;
             func_ov004_0216caec_inline7(&b84);
@@ -180,6 +170,8 @@ void func_ov004_0216caec(struct Unkov004_0216d678 *a0) {
         }
         if (a0->mUnk_e0 == 0 && func_ov004_0216c5e0() != 0 &&
             func_020dc3d4((struct Unk020dc3d4 *) v2, &a0->mUnk_a8, 0xccd) != 0) {
+            Vec3 b216;
+
             func_020c9bf0(func_020a5fcc(), &a0->mUnk_a8, (struct Unk02089c24 *) &b216);
             func_0208f0e4(5, (struct Unk020e2924Z *) &b216);
             a0->mUnk_a4 = 1;
@@ -202,9 +194,22 @@ void func_ov004_0216caec(struct Unkov004_0216d678 *a0) {
         func_ov004_0216caec_inline4(&a0->mUnk_b4);
     }
     VEC_CrossProduct(&a0->mUnk_cc, &a0->mUnk_b4, &a0->mUnk_c0);
-    func_01ff832c(0x1000, &a0->mUnk_cc, (Vec3 *) &a0->mUnk_a8, &b228);
-    func_020bd04c(a0->mUnk_88, 0, &b228);
+    {
+        Vec3 b228;
+
+        func_01ff832c(0x1000, &a0->mUnk_cc, (Vec3 *) &a0->mUnk_a8, &b228);
+        func_020bd04c(a0->mUnk_88, 0, &b228);
+    }
     if (v1 != 0) {
+        Vec3 b240;
+        Vec3 b252;
+        Vec3 b264[4];
+        s32 b312[4];
+        s32 b328[4];
+        Vec3 b344;
+        Vec3 b356;
+        Vec3 b368;
+
         v6 = (s32) (((s64) func_02028120((struct Unk02027b28 *) v1) * 0x99a + 0x800) >> 12);
         v7 = data_02159e94->mUnk_94;
         v8 = data_02159e94->mUnk_98;

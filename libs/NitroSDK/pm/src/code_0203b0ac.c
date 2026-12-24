@@ -99,7 +99,6 @@ s8 data_021357d4[1264] = {
     0xb,  1,    1,    3,    1,    1,    3,    1,    3,    1,
 };
 s32 (*data_02138444[3])() = {(s32(*)()) func_02007efc, (s32(*)()) func_02007e70, (s32(*)()) func_02007de4};
-struct Unk02139bd0 data_02139bd0 = {{-2, -1, -2, -2, -2, -2, -2, -2, -2}};
 
 s32 func_0203b920(struct Unk02027f7c *a0) {
     return (u16) (a0->mUnk_f0 - 0xc);
@@ -320,18 +319,20 @@ void func_0203b0dc(struct Unk02040ea8 *a0) {
     s16 v3;
     struct Unk02027f7c *v4;
     struct Unk02027f7cB *v5;
-    struct Unk02139bd0 b0;
 
     v4 = (struct Unk02027f7c *) a0;
     v5 = v4->mUnk_9e8;
     v1 = v5->mUnk_18[7] >> 9;
-    b0 = data_02139bd0;
-    if (data_02135274[data_021357d4[a0->mUnk_ea]].mUnk_00 < 0 ||
-        !(v5->mUnk_18[3] >= 0x2710 ? 1 : v5->mUnk_18[4] >= 0x2710)) {
-        func_0203b474_inline7(v4, 0, data_02135274[data_021357d4[a0->mUnk_ea]].mUnk_00);
+    {
+        struct Unk02139bd0 b0 = {{-2, -1, -2, -2, -2, -2, -2, -2, -2}};
+
+        if (data_02135274[data_021357d4[a0->mUnk_ea]].mUnk_00 < 0 ||
+            !(v5->mUnk_18[3] >= 0x2710 ? 1 : v5->mUnk_18[4] >= 0x2710)) {
+            func_0203b474_inline7(v4, 0, data_02135274[data_021357d4[a0->mUnk_ea]].mUnk_00);
+        }
+        func_0203b474_inline7(v4, 1, data_02135274[data_021357d4[a0->mUnk_ea]].mUnk_02);
+        func_0203b474_inline7(v4, 5, b0.mUnk_00[a0->mUnk_8d]);
     }
-    func_0203b474_inline7(v4, 1, data_02135274[data_021357d4[a0->mUnk_ea]].mUnk_02);
-    func_0203b474_inline7(v4, 5, b0.mUnk_00[a0->mUnk_8d]);
     func_02041a2c(a0);
     if (a0->mUnk_112 != 0) {
         a0->mUnk_112--;

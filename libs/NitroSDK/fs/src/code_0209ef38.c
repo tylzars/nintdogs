@@ -29,9 +29,7 @@
 #include "main/code_02103240.h"
 #include "screen_data_unpack.h"
 
-struct Unk0209f304T data_0213de60 = {{0, 1, 2}};
 s16 data_0213de68[4] = {0, 0x58, 0xb0, 0};
-struct Unk0209f304T data_0213de70 = {{9, 0xa, 0xb}};
 u8 data_0213deac[32] = "/ht_shopDogColorSelect_00.bnbl";
 u8 data_0213decc[32] = "/ht_shopDogColorSelect_00.bncl";
 u8 data_0213deec[28] = "/ht_shop_obj_00.nce.bncd";
@@ -202,8 +200,6 @@ void func_0209f304(struct Unk0209f304Y *a0) {
     s32 v24;
     s32 v15;
     s32 v25;
-    struct Unk0209f304T b28;
-    struct Unk0209f304T b34;
 
     v1 = &a0->mUnk_1cc0;
     v2 = (struct Unk0209f304X *) func_020ff59c(v1->mUnk_08, v1->mUnk_0a);
@@ -222,26 +218,32 @@ void func_0209f304(struct Unk0209f304Y *a0) {
     data_02159eb4->mUnk_c838 = 1;
     data_02159eb4->mUnk_c83c = 1;
     func_020ed59c(2, 1, 8);
-    b28 = data_0213de60;
-    func_020f2774();
-    for (v10 = 0; v10 < 3; v10++) {
-        v14 = b28.mUnk_00[v10];
-        func_020f2314(0, v5, v4, v14, 0);
-        func_020f1d00(0, v14);
+    {
+        struct Unk0209f304T b28 = {{0, 1, 2}};
+
+        func_020f2774();
+        for (v10 = 0; v10 < 3; v10++) {
+            v14 = b28.mUnk_00[v10];
+            func_020f2314(0, v5, v4, v14, 0);
+            func_020f1d00(0, v14);
+        }
     }
     func_020f1ba4(0, v7, 0, 0, func_020ed624(2, 1, v2->mUnk_06, 0));
     func_020f1ba4(0, v7, 1, 1, func_020ed624(2, 1, v2->mUnk_06, (struct Unk020ed624Y *) 1));
     func_020f1ba4(0, v7, 2, 2, func_020ed624(2, 1, 0x238e, 0));
-    b34 = data_0213de70;
-    for (v15 = 0, v18 = 0xc, v19 = 0xd; v15 < 3; v15++, v18 += 2, v19 += 2) {
-        v22 = func_01ffdb08((s16) v15);
-        if (v22 != 0) {
-            v23 = func_020449ac(func_020276f8(v22));
-            v24 = b34.mUnk_00[v15];
-            func_020ff5e8(2, v24, func_02102cd0(2, v24), v23->mUnk_88, v23->mUnk_8c, v23->mUnk_90, 1, 1);
-            v25 = func_020280f0(v22) == 0 ? 1 : 0;
-            func_02102c14(2, (u16) v18, v25);
-            func_02102c14(2, (u16) v19, v25 == 0 ? 1 : 0);
+    {
+        struct Unk0209f304T b34 = {{9, 0xa, 0xb}};
+
+        for (v15 = 0, v18 = 0xc, v19 = 0xd; v15 < 3; v15++, v18 += 2, v19 += 2) {
+            v22 = func_01ffdb08((s16) v15);
+            if (v22 != 0) {
+                v23 = func_020449ac(func_020276f8(v22));
+                v24 = b34.mUnk_00[v15];
+                func_020ff5e8(2, v24, func_02102cd0(2, v24), v23->mUnk_88, v23->mUnk_8c, v23->mUnk_90, 1, 1);
+                v25 = func_020280f0(v22) == 0 ? 1 : 0;
+                func_02102c14(2, (u16) v18, v25);
+                func_02102c14(2, (u16) v19, v25 == 0 ? 1 : 0);
+            }
         }
     }
     func_02102c14(2, 6, 0);

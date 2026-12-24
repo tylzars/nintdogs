@@ -17,7 +17,6 @@ struct Unk02139a78 {
     /* 0 */ s16 mUnk_00[5];
 };
 
-extern struct Unk02139a6c data_02139a6c;
 extern struct Unk02139a78 data_02139a78;
 extern u16 data_02139ac0[];
 extern u16 data_02139ba8[];

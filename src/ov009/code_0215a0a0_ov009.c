@@ -359,7 +359,6 @@ void func_ov009_0215a14c(void) {
     Vec3 *v4;
     s32 i;
     Vec3 b16;
-    Vec3 b28;
 
     func_ov009_0215a360((struct Unkov009_0215a360 *) &data_ov009_0215ad80->mUnk_08);
     func_ov009_0215abc0((struct Unkov009_0215a360 *) &data_ov009_0215ad80->mUnk_08);
@@ -382,8 +381,11 @@ void func_ov009_0215a14c(void) {
         data_ov009_0215ad80->mUnk_e8->mUnk_00 = 0;
     }
     func_ov009_0215a14c_inline3(&b16);
-    b28 = data_ov009_0215ad20;
-    func_020748c0((struct Unk020748c0Y *) &b28);
+    {
+        Vec3 b28 = {0x1000, 0x1000, 0x1000};
+
+        func_020748c0((struct Unk020748c0Y *) &b28);
+    }
     func_020748e8((struct Unk020748e8Y *) &b16);
     func_02074910();
     func_020772c0((NNSG3dRenderObj *) data_ov009_0215ad80->mUnk_7c);

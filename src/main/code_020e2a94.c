@@ -370,7 +370,6 @@ void func_020e2ba4(struct Unk020e2ba4 *a0) {
     struct Unk0215a070 *v4;
     s32 v6;
     s32 v7;
-    struct Unk021444acB b0;
 
     v1 = a0->mUnk_04;
     if (v1 <= 0) {
@@ -410,7 +409,8 @@ void func_020e2ba4(struct Unk020e2ba4 *a0) {
             func_020dc5cc(data_02159e74->mUnk_34->mUnk_04);
             v2 = data_02159e74->mUnk_34->mUnk_04;
             if (v2 >= 1 && v2 <= 3) {
-                b0 = data_021444ac.mUnk_00;
+                Vec3 b0 = {0, 0xc000, 0};
+
                 v3 = data_0215a070;
                 v4 = v3 ? v3->mUnk_00.mUnk_00 : 0;
                 func_0208129c(v4, 5, (struct Unk0208129c *) &b0);

@@ -30,7 +30,6 @@
 #include "registers.h"
 
 u16 data_0213e4dc[4] = {0x16, 9, 0xf, 0};
-struct Unk0209ff1cW data_0213e4e4 = {{0, {0}, 0x4d, 0x95}};
 u8 data_0213e528[16] = "/trickList.bnbl";
 u8 data_0213e538[16] = "/trickList.bncl";
 u8 data_0213e548[16] = "/trickList.bnll";
@@ -160,7 +159,6 @@ void func_020a42e4(struct Unk020a42e4X *a0) {
     s32 v19;
     s32 (*v20)();
     u16 b20[4];
-    struct Unk0209ff1cW b28;
 
     v1 = a0->mUnk_1d10;
     func_020ff1b4(0x42);
@@ -213,11 +211,14 @@ void func_020a42e4(struct Unk020a42e4X *a0) {
     v15 = *(const u16 *) &data_0213e4dc[0];
     v16 = *(const u16 *) &data_0213e4dc[1];
     v17 = *(const u16 *) &data_0213e4dc[2];
-    b28 = data_0213e4e4;
-    b20[0] = v15;
-    b20[1] = v16;
-    b20[2] = v17;
-    func_0209ff1c((struct Unk0209ff1cX *) a0, (s32(*)()) func_020a4680, &b28, b20, 3, 6, 0x28, a0->mUnk_88, v1[1]);
+    {
+        struct Unk0209ff1cW b28 = {{0, {0}, 0x4d, 0x95}};
+
+        b20[0] = v15;
+        b20[1] = v16;
+        b20[2] = v17;
+        func_0209ff1c((struct Unk0209ff1cX *) a0, (s32(*)()) func_020a4680, &b28, b20, 3, 6, 0x28, a0->mUnk_88, v1[1]);
+    }
     if (func_020449c4((s16) v1[0]) != 0) {
         v18 = 0;
         v19 = 0;

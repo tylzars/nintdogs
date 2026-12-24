@@ -166,7 +166,6 @@ struct Unkov015_0215aba8 {
 extern u8 data_ov015_0215ab28[];
 extern Vec3s16 data_ov015_0215ab40;
 extern Vec3s16 data_ov015_0215ab48;
-extern Vec3 data_ov015_0215ab5c;
 extern s32 data_ov015_0215ab80;
 extern struct Unkov015_0215ab50 data_ov015_0215ab50;
 extern struct Unkov015_0215a8b8_109 data_ov015_0215ab68;

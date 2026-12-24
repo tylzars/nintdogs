@@ -5,7 +5,6 @@
 
 struct Unk02085ce8;
 struct Unk0209dc18;
-struct Unk0209ff1cW;
 struct Unk020a42e4X;
 struct Unk020a4680Z;
 struct Unk020a4704Y;
@@ -44,7 +43,6 @@ struct Unk020a4704Y {
 };
 
 extern u16 data_0213e4dc[];
-extern struct Unk0209ff1cW data_0213e4e4;
 extern u8 data_0213e528[];
 extern u8 data_0213e538[];
 extern u8 data_0213e548[];

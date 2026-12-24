@@ -129,8 +129,6 @@ const struct Unk0212be60 data_0212be60[5] = {{data_0213d474, data_0213d39c, data
                                               data_0213d83c, data_0213d858, data_0213d874},
                                              {data_0213d444, data_0213d3fc, data_0213d45c, data_0213d778, data_0213d33c,
                                               data_0213d890, data_0213d8ac, data_0213d8c8}};
-struct Unk0213d2e0 data_0213d2e0 = {
-    {{0x23be, 0x23c8}, {0x23bf, 0x23c9}, {0x23c0, 0x23ca}, {0x23c1, 0x23cb}, {0x23c2, 0x23cc}}};
 u8 data_0213db08[4] = "";
 
 void func_0209be50(struct Unk0209ba74 *a0) {
@@ -171,8 +169,6 @@ void func_0209be50(struct Unk0209ba74 *a0) {
     s32 v43;
     s32 v44;
     s32 v45;
-    struct Unk0213d2e0 b32;
-    u16 b52[12];
 
     v1 = &a0->mUnk_1cc0;
     v2 = v1->mUnk_08;
@@ -292,7 +288,9 @@ void func_0209be50(struct Unk0209ba74 *a0) {
     func_020f1ba4(0, v14, a0->mUnk_28[0].mUnk_00, a0->mUnk_28[0].mUnk_02,
                   func_020ed624(2, v21, v8->mUnk_00.mUnk_06, 0));
     if (v1->mUnk_00 == 4) {
-        b32 = data_0213d2e0;
+        struct Unk0213d2e0 b32 = {
+            {{0x23be, 0x23c8}, {0x23bf, 0x23c9}, {0x23c0, 0x23ca}, {0x23c1, 0x23cb}, {0x23c2, 0x23cc}}};
+
         v29 = func_01ffdb08(*v5);
         v30 = func_02027554(v29);
         v31 = v5;
@@ -304,9 +302,13 @@ void func_0209be50(struct Unk0209ba74 *a0) {
     }
     func_020f1ba4(0, v14, a0->mUnk_28[1].mUnk_00, a0->mUnk_28[1].mUnk_02, v32);
     v6 = func_0209b034(v8, a0->mUnk_1cc0.mUnk_00);
-    func_0209ac14(b52, 0xc, v6 * a0->mUnk_04);
-    func_020f1d00(0, a0->mUnk_28[2].mUnk_00);
-    func_020f1a44(0, data_02159eb4->mUnk_232c, a0->mUnk_28[2].mUnk_00, a0->mUnk_28[2].mUnk_02, b52, 7);
+    {
+        u16 b52[12];
+
+        func_0209ac14(b52, 0xc, v6 * a0->mUnk_04);
+        func_020f1d00(0, a0->mUnk_28[2].mUnk_00);
+        func_020f1a44(0, data_02159eb4->mUnk_232c, a0->mUnk_28[2].mUnk_00, a0->mUnk_28[2].mUnk_02, b52, 7);
+    }
     v33 = v1->mUnk_00;
     switch (v33) {
         case 2:

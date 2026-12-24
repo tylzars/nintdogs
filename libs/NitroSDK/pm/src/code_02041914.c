@@ -8,7 +8,6 @@
 #include "code_0203b0ac.h"
 #include "main/code_020d21e4.h"
 
-struct Unk02139a6c data_02139a6c = {{0x1388, 0x9c4, 0x1d4c, 0x1388, 0x2710}};
 u16 data_02139ac0[6] = {0x1388, 0xfa0, 0xbb8, 0x7d0, 0x3e8, 0};
 u16 data_02139ba8[10] = {0x7d0, 0x7d0, 0x1770, 0x1770, 0x1770, 0x7d0, 0x7d0, 0x1770, 0x1770, 0};
 u16 data_02139c34[10] = {0x7d0, 0x7d0, 0x1770, 0x1770, 0x1770, 0x7d0, 0x7d0, 0x1770, 0x1770, 0};
@@ -18,9 +17,8 @@ s32 func_02041be4(struct Unk02027b28 *a0) {
 }
 
 static inline s32 func_02041a2c_inline(s32 a0) {
-    struct Unk02139a6c b0;
+    struct Unk02139a6c b0 = {{0x1388, 0x9c4, 0x1d4c, 0x1388, 0x2710}};
 
-    b0 = data_02139a6c;
     return b0.mUnk_00[a0];
 }
 

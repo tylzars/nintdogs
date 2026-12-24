@@ -14,7 +14,6 @@
 #include "itcm/code_01ff8058.h"
 #include "main/code_020208f4.h"
 
-Vec3 data_02139ad8 = {0, -262144, -16384};
 Vec3 data_02139ae4 = {0, 0xe66, 0x1800};
 Vec3 data_02139af0 = {0, 0x1800, 0x1800};
 struct Unk02139c20 data_02139c20 = {{0x1f, 0x1c, 0x1d, 0x1e, 0x1b, 0x20, 0x21, 0x22, 0x23}};
@@ -351,9 +350,8 @@ void func_02022900(Vec3 *a0, Vec3 *a1) {
 
 void func_0202285c(struct Unk02027f7c *a0, Vec3 *a1, Vec3 *a2) {
     Vec3 b0;
-    Vec3 b12;
+    Vec3 b12 = {0, -262144, -16384};
 
-    b12 = data_02139ad8;
     func_02022900(a1, &b12);
     b0.x = NNS_G3dGlb.mUnk_50;
     b0.y = NNS_G3dGlb.mUnk_5c;

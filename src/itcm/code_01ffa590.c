@@ -72,14 +72,6 @@ void func_01ffa590(s32 a0, MtxFx43 *a1) {
     Vec3 b68;
     Vec3 b80;
     Vec3 b92;
-    Vec3 b104;
-    MtxFx43 b116;
-    Vec3 b164;
-    Vec3 b176;
-    Vec3 b188;
-    Vec3 b200;
-    Vec3 b212;
-    Vec3 b224;
 
     v1 = (struct Unk0203ec80J *) data_027c0b64;
     MI_Copy48B(a1, &b8);
@@ -200,73 +192,83 @@ void func_01ffa590(s32 a0, MtxFx43 *a1) {
     a1->mRows[3].y = v33;
     a1->mRows[3].z = v32;
     MI_Copy48B(a1, &v1->mUnk_49c);
-    b104 = data_021399dc;
-    func_01ff810c(a1, &v1->mUnk_1e0, &b116);
-    v34 = -b116.mRows[1].z;
-    v35 = -b116.mRows[1].y;
-    v1->mUnk_7f0.x = -b116.mRows[1].x;
-    v1->mUnk_7f0.y = v35;
-    v1->mUnk_7f0.z = v34;
-    v36 = -b116.mRows[2].z;
-    v37 = -b116.mRows[2].y;
-    v1->mUnk_7fc.x = -b116.mRows[2].x;
-    v1->mUnk_7fc.y = v37;
-    v1->mUnk_7fc.z = v36;
-    v38 = b116.mRows[3].z;
-    v39 = b116.mRows[3].y;
-    v1->mUnk_2c4.x = b116.mRows[3].x;
-    v1->mUnk_2c4.y = v39;
-    v1->mUnk_2c4.z = v38;
-    func_01ff8058(&b104, &b116, &v1->mUnk_384);
-    v40 = v1->mUnk_95;
-    switch (v40) {
-        case 0:
-        case 4:
-        case 5:
-        case 6:
-            v51 = b116.mRows[0].y;
-            v52 = b116.mRows[0].z;
-            v53 = b116.mRows[1].x;
-            v54 = b116.mRows[1].y;
-            v55 = b116.mRows[1].z;
-            b164.x = b116.mRows[0].x;
-            b164.y = v51;
-            b164.z = v52;
-            b176.x = v53;
-            b176.y = v54;
-            b176.z = v55;
-            func_01ff832c(0xfffff7fe, &b176, &b164, &v1->mUnk_7cc);
-            break;
-        case 1:
-            v41 = b116.mRows[0].y;
-            v42 = b116.mRows[0].z;
-            v43 = b116.mRows[2].x;
-            v44 = b116.mRows[2].y;
-            v45 = b116.mRows[2].z;
-            b188.x = b116.mRows[0].x;
-            b188.y = v41;
-            b188.z = v42;
-            b200.x = v43;
-            b200.y = v44;
-            b200.z = v45;
-            func_01ff832c(0xffffdff8, &b200, &b188, &v1->mUnk_7e4);
-            return;
-        case 2:
-            v46 = b116.mRows[0].y;
-            v47 = b116.mRows[0].z;
-            v48 = b116.mRows[2].x;
-            v49 = b116.mRows[2].y;
-            v50 = b116.mRows[2].z;
-            b212.x = b116.mRows[0].x;
-            b212.y = v46;
-            b212.z = v47;
-            b224.x = v48;
-            b224.y = v49;
-            b224.z = v50;
-            func_01ff832c(0x2008, &b224, &b212, &v1->mUnk_7e4);
-            return;
-        case 3:
-        default:
-            return;
+    {
+        Vec3 b104 = {-100, -600, 0};
+        MtxFx43 b116;
+        Vec3 b164;
+        Vec3 b176;
+        Vec3 b188;
+        Vec3 b200;
+        Vec3 b212;
+        Vec3 b224;
+
+        func_01ff810c(a1, &v1->mUnk_1e0, &b116);
+        v34 = -b116.mRows[1].z;
+        v35 = -b116.mRows[1].y;
+        v1->mUnk_7f0.x = -b116.mRows[1].x;
+        v1->mUnk_7f0.y = v35;
+        v1->mUnk_7f0.z = v34;
+        v36 = -b116.mRows[2].z;
+        v37 = -b116.mRows[2].y;
+        v1->mUnk_7fc.x = -b116.mRows[2].x;
+        v1->mUnk_7fc.y = v37;
+        v1->mUnk_7fc.z = v36;
+        v38 = b116.mRows[3].z;
+        v39 = b116.mRows[3].y;
+        v1->mUnk_2c4.x = b116.mRows[3].x;
+        v1->mUnk_2c4.y = v39;
+        v1->mUnk_2c4.z = v38;
+        func_01ff8058(&b104, &b116, &v1->mUnk_384);
+        v40 = v1->mUnk_95;
+        switch (v40) {
+            case 0:
+            case 4:
+            case 5:
+            case 6:
+                v51 = b116.mRows[0].y;
+                v52 = b116.mRows[0].z;
+                v53 = b116.mRows[1].x;
+                v54 = b116.mRows[1].y;
+                v55 = b116.mRows[1].z;
+                b164.x = b116.mRows[0].x;
+                b164.y = v51;
+                b164.z = v52;
+                b176.x = v53;
+                b176.y = v54;
+                b176.z = v55;
+                func_01ff832c(0xfffff7fe, &b176, &b164, &v1->mUnk_7cc);
+                break;
+            case 1:
+                v41 = b116.mRows[0].y;
+                v42 = b116.mRows[0].z;
+                v43 = b116.mRows[2].x;
+                v44 = b116.mRows[2].y;
+                v45 = b116.mRows[2].z;
+                b188.x = b116.mRows[0].x;
+                b188.y = v41;
+                b188.z = v42;
+                b200.x = v43;
+                b200.y = v44;
+                b200.z = v45;
+                func_01ff832c(0xffffdff8, &b200, &b188, &v1->mUnk_7e4);
+                return;
+            case 2:
+                v46 = b116.mRows[0].y;
+                v47 = b116.mRows[0].z;
+                v48 = b116.mRows[2].x;
+                v49 = b116.mRows[2].y;
+                v50 = b116.mRows[2].z;
+                b212.x = b116.mRows[0].x;
+                b212.y = v46;
+                b212.z = v47;
+                b224.x = v48;
+                b224.y = v49;
+                b224.z = v50;
+                func_01ff832c(0x2008, &b224, &b212, &v1->mUnk_7e4);
+                return;
+            case 3:
+            default:
+                return;
+        }
     }
 }

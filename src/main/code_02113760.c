@@ -44,10 +44,6 @@
 #include "vram_transfer_queue.h"
 #include "registers.h"
 
-struct Unk02113938W data_0214a0b0 = {{8, 9, 0xa, 0xb, 0xc, 0xd, 0xe, 0xf, 0x15, 0x16, 0x17, 0x18, 0x19}};
-struct Unk02113938X data_0214a0e4 = {{0x30, 0x32, 0x34, 0x35, 0x37, 0x39, 0x3b, 0x3c, 0x31, 0x33, 0x36, 0x38, 0x3a,
-                                      0x3d, 0x3f, 0x41, 0x42, 0x44, 0x46, 0x48, 0x49, 0x3e, 0x40, 0x43, 0x45, 0x47,
-                                      0x4a, 0x4c, 0x4e, 0x4f, 0x51, 0x53, 0x55, 0x56, 0x4b, 0x4d, 0x50, 0x52, 0x54}};
 u8 data_0214a180[16] = "%s:piano.bnbl";
 u8 data_0214a190[16] = "%s:piano.bncl";
 u8 data_0214a1a0[20] = "%s:piano.nce.bncd";
@@ -258,8 +254,6 @@ void func_02113938(struct Unk021249c8 *a0) {
     s32 v14;
     s32 v16;
     s32 v17;
-    struct Unk02113938X b52;
-    struct Unk02113938W b0;
 
     func_02044980(a0->mUnk_8c.mUnk_10);
     v1 = a0->mUnk_214;
@@ -420,20 +414,25 @@ void func_02113938(struct Unk021249c8 *a0) {
     if (v10 == -1) {
         return;
     }
-    b52 = data_0214a0e4;
-    b0 = data_0214a0b0;
-    v15 = 0xd;
-    v14 = data_0214d5fc.mUnk_02;
-    if ((u16) (v14 & 0x80) != 0 || (u16) (v14 & 2) != 0) {
-        v15 -= 0xd;
+    {
+        s32 b52[39] = {0x30, 0x32, 0x34, 0x35, 0x37, 0x39, 0x3b, 0x3c, 0x31, 0x33, 0x36, 0x38, 0x3a,
+                       0x3d, 0x3f, 0x41, 0x42, 0x44, 0x46, 0x48, 0x49, 0x3e, 0x40, 0x43, 0x45, 0x47,
+                       0x4a, 0x4c, 0x4e, 0x4f, 0x51, 0x53, 0x55, 0x56, 0x4b, 0x4d, 0x50, 0x52, 0x54};
+        s32 b0[13] = {8, 9, 0xa, 0xb, 0xc, 0xd, 0xe, 0xf, 0x15, 0x16, 0x17, 0x18, 0x19};
+
+        v15 = 0xd;
+        v14 = data_0214d5fc.mUnk_02;
+        if ((u16) (v14 & 0x80) != 0 || (u16) (v14 & 2) != 0) {
+            v15 -= 0xd;
+        }
+        if ((u16) (v14 & 0x40) != 0 || (u16) (v14 & 0x400) != 0) {
+            v15 += 0xd;
+        }
+        func_0208b5c4((struct Unk0208ad24 *) &a0->mUnk_190, b52[v10 + v15]);
+        v1->mUnk_38[b0[v10]].mUnk_00 = 0;
+        v1->mUnk_04 = v8;
+        a0->mUnk_8c.mUnk_1c = 0x1f40000;
     }
-    if ((u16) (v14 & 0x40) != 0 || (u16) (v14 & 0x400) != 0) {
-        v15 += 0xd;
-    }
-    func_0208b5c4((struct Unk0208ad24 *) &a0->mUnk_190, b52.mUnk_00[v10 + v15]);
-    v1->mUnk_38[b0.mUnk_00[v10]].mUnk_00 = 0;
-    v1->mUnk_04 = v8;
-    a0->mUnk_8c.mUnk_1c = 0x1f40000;
 }
 
 void func_02113840(struct Unk021249c8 *a0) {

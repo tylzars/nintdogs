@@ -22,8 +22,6 @@
 #include "thread_creation_and_scheduling.h"
 #include "tick_counter_and_alarm_init.h"
 
-struct Unk0213d1b0 data_0213d1b0 = {{0x32, 0x3c, 0x46, 0x50, 0x5a}};
-struct Unk0213d1bc data_0213d1bc = {{{0, 0, 0}, {0xa, 5, 0}, {0x19, 0xa, 5}}};
 s32 data_02154f0c;
 OSMessageQueue data_02154f2c;
 OSMessageQueue data_02154f40;
@@ -53,23 +51,20 @@ static inline u16 func_0209a3ac_inline(s32 a0) {
 }
 
 void func_0209a3ac(s32 a0) {
-    struct Unk021482b8 *v1;
+    struct Unk021482b8 *v1 = data_021482b8;
     s32 v19;
     s32 v18;
     s32 v20;
-    struct Unk0213d1b0 b0;
-    struct Unk0213d1bc b10;
+    s16 b0[5] = {0x32, 0x3c, 0x46, 0x50, 0x5a};
+    s16 b10[3][3] = {{0, 0, 0}, {0xa, 5, 0}, {0x19, 0xa, 5}};
 
-    v1 = data_021482b8;
-    b0 = data_0213d1b0;
-    b10 = data_0213d1bc;
     data_021555ec = OS_GetTick();
     if (data_021482b8[0].mUnk_00.mUnk_04 == -1) {
         return;
     }
     do {
         if ((v1->mUnk_00.mUnk_14 & 0x3f) != 0) {
-            v1->mUnk_00.mUnk_16 = b0.mUnk_00[func_0209a3ac_inline(5)];
+            v1->mUnk_00.mUnk_16 = b0[func_0209a3ac_inline(5)];
             v18 = v1->mUnk_00.mUnk_14;
             if ((v18 & 0x38) != 0) {
                 v19 = 0;
@@ -81,7 +76,7 @@ void func_0209a3ac(s32 a0) {
                 } else if ((v18 & 8) != 0) {
                     v19 = 0;
                 }
-                if (b10.mUnk_00[v20][v19] <= func_0209a3ac_inline(0x64)) {
+                if (b10[v20][v19] <= func_0209a3ac_inline(0x64)) {
                     v1->mUnk_00.mUnk_16 = 0;
                 }
             }

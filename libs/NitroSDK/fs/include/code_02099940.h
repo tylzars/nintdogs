@@ -6,22 +6,12 @@
 #include "thread_creation_and_scheduling.h"
 
 struct Unk0209a128;
-struct Unk0213d1b0;
-struct Unk0213d1bc;
 struct Unk020cd6bc;
 struct Unk020cf098;
 struct Unk020cf4e4;
 struct Unk020d0010;
 struct Unk020d0298;
 struct Unk021482b8;
-
-struct Unk0213d1b0 {
-    /* 0 */ s16 mUnk_00[5];
-};
-
-struct Unk0213d1bc {
-    /* 0 */ s16 mUnk_00[3][3];
-};
 
 struct Unk0209a128 {
     /* 000 */ u16 mUnk_00;
@@ -110,8 +100,6 @@ struct Unk020cf4e4 {
     /* 3 */ s8 mUnk_03;
 };
 
-extern struct Unk0213d1b0 data_0213d1b0;
-extern struct Unk0213d1bc data_0213d1bc;
 extern struct Unk021482b8 data_021482b8[];
 extern OSMessage data_02154f08[];
 extern s32 data_02154f0c;

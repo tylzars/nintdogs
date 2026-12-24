@@ -93,7 +93,6 @@ extern u8 data_ov006_02163fbc[];
 extern s32 data_ov006_02163fd4;
 extern u8 data_ov006_02163fd8[];
 extern void *data_ov006_02163ff0;
-extern struct Unkov006_021627e8Z data_ov006_02163ff8;
 extern u8 data_ov006_0216400c[];
 extern struct Unkov006_02164264 *data_ov006_02164264;
 

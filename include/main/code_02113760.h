@@ -21,8 +21,6 @@ struct Unk02113840X;
 struct Unk02113840Y;
 struct Unk02113840Z;
 struct Unk021249c8;
-struct Unk02113938W;
-struct Unk02113938X;
 struct Unk0213eaa8B;
 struct Unk0214a200;
 
@@ -69,20 +67,10 @@ struct Unk02113840Z {
     /* c */ void *mUnk_0c;
 };
 
-struct Unk02113938W {
-    /* 0 */ s32 mUnk_00[13];
-};
-
-struct Unk02113938X {
-    /* 0 */ s32 mUnk_00[39];
-};
-
 struct Unk0214a200 {
     /* 0 */ struct Unk0213eaa8B mUnk_00;
 };
 
-extern struct Unk02113938W data_0214a0b0;
-extern struct Unk02113938X data_0214a0e4;
 extern u8 data_0214a180[];
 extern u8 data_0214a190[];
 extern u8 data_0214a1a0[];

@@ -209,8 +209,6 @@ void func_ov006_0215d798(void *a0) {
     Vec3 b20;
     Vec3 b32;
     Vec3 b44;
-    struct Unkov006_0215d798Z b56;
-    struct Unkov006_0215d798Z b80;
 
     v2 = func_02036188(a0);
     v1 = 0;
@@ -225,14 +223,16 @@ void func_ov006_0215d798(void *a0) {
             v9 = ((s16 *) data_02124e64)[v8];
             v10 = ((s16 *) data_02124e64)[v8 + 1];
             if (v7->mUnk_00 == 2) {
-                b56 = data_ov006_02163e6c;
+                s32 b56[6] = {0xa000, 0xa000, 0xa800, 0xa800, 0xb000, 0xb000};
+
                 v3 = 0x110000;
-                v12 = b56.mUnk_00[v0->mUnk_148 - 0x11];
+                v12 = b56[v0->mUnk_148 - 0x11];
                 v4 = (s32) (((s64) v12 * v12 + 0x800) >> 12);
             } else {
-                b80 = data_ov006_02163e54;
+                s32 b80[6] = {0x4000, 0x4000, 0x5000, 0x6000, 0x7000, 0x8000};
+
                 v3 = 0xa9000;
-                v12 = b80.mUnk_00[v0->mUnk_148 - 0x11];
+                v12 = b80[v0->mUnk_148 - 0x11];
                 v4 = (s32) (((s64) v12 * v12 + 0x800) >> 12);
             }
             v16 = v0->mUnk_2a0.mUnk_00.mUnk_00 - v7->mUnk_08.mUnk_00.mUnk_00.mUnk_00;

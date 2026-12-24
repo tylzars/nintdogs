@@ -12,23 +12,20 @@
 #include "main/code_020ff1b4.h"
 #include "main/code_02102570.h"
 
-struct Unk0209cfb4Z data_0213daac = {{{7, 0, 0}, {8, 1, 1}, {9, 2, 2}, {0xa, 3, 6}, {0xb, 4, 7}}};
-
 void func_0209cfb4(struct Unk0209ba74 *a0, Unk02085d14 *a1, struct Unk020f240cT *a2) {
     s32 v3;
     s32 v2;
     s32 v4;
     s32 v6;
-    struct Unk0209cfb4Z b4;
+    struct Unk0209cfb4Y b4[5] = {{7, 0, 0}, {8, 1, 1}, {9, 2, 2}, {0xa, 3, 6}, {0xb, 4, 7}};
 
-    b4 = data_0213daac;
     v2 = 0;
     v3 = 0;
     v4 = 0;
     do {
-        v6 = b4.mUnk_00[v2].mUnk_04;
-        a0->mUnk_28[v6].mUnk_00 = b4.mUnk_00[v2].mUnk_00;
-        a0->mUnk_28[v6].mUnk_02 = b4.mUnk_00[v2].mUnk_02;
+        v6 = b4[v2].mUnk_04;
+        a0->mUnk_28[v6].mUnk_00 = b4[v2].mUnk_00;
+        a0->mUnk_28[v6].mUnk_02 = b4[v2].mUnk_02;
         func_020f2314(v3, a1, a2, a0->mUnk_28[v6].mUnk_00, v3);
         func_020f1d00(v4, a0->mUnk_28[v6].mUnk_00);
         v2++;

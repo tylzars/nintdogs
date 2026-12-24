@@ -4,8 +4,6 @@
 #include "fixed_vector_math_4.h"
 #include "main/code_02081e6c.h"
 
-Vec3s16 data_0213ce48 = {0, 0x1000, 0};
-
 void func_02085288(struct Unk02085288 *a0, s32 a1, s32 a2) {
     s32 v1;
 
@@ -22,10 +20,9 @@ static inline void func_02085000_inline(const Vec3s16 *a0, const Vec3s16 *a1, Ve
 void func_02085000(struct Unk02081e6c_112 *a0) {
     s32 v1;
     s32 v2;
-    Vec3s16 b0;
+    Vec3s16 b0 = {0, 0x1000, 0};
     Vec3s16 b6;
 
-    b0 = data_0213ce48;
     v1 = (u32) (a0->mUnk_18->mUnk_00->mUnk_00 << 0x18) >> 0x1e;
     switch (v1) {
         case 2:

@@ -32,10 +32,6 @@
 #include "main/code_0211fa88.h"
 #include "screen_data_unpack.h"
 
-struct Unk0214b68c data_0214b68c = {{0xff, 0xff, 0xff}};
-struct Unk0214b690 data_0214b690 = {{0, 1, 2, 3, 4, 5, 6}};
-struct Unk0214b690 data_0214b698 = {{0x10, 0x11, 0x12, 0x13, 0x14, 0x15, 0x3a}};
-struct Unk0214b6a0 data_0214b6a0 = {{{0, 0}, {2, 0x3c}, {1, 0x3d}, {3, 0x3e}}};
 u8 data_0214b70c[16] = "/ownerInfo.bnbl";
 u8 data_0214b71c[16] = "/ownerInfo.bncl";
 u8 data_0214b72c[28] = "/fs_ownerInfo_obj.nce.bncd";
@@ -92,10 +88,6 @@ void func_0211f270(struct Unk0211fa88 *a0) {
     s32 v77;
     s32 v78;
     s32 v79;
-    struct Unk0214b68c b72;
-    struct Unk0214b690 b75;
-    struct Unk0214b690 b82;
-    struct Unk0214b6a0 b89;
     u16 b98[14];
     u16 b126[15];
 
@@ -115,64 +107,66 @@ void func_0211f270(struct Unk0211fa88 *a0) {
     func_0210334c(2, v4);
     func_021032f0(2, v6);
     func_020f2774();
-    b72 = data_0214b68c;
     v10 = 0;
-    b75 = data_0214b698;
-    b82 = data_0214b690;
-    for (v25 = 0; v25 < 3; v25++) {
-        if (func_01ffdb08((s16) v25) != 0) {
-            b72.mUnk_00[v10] = v25;
-            v10++;
+    {
+        u8 b72[3] = {0xff, 0xff, 0xff};
+        u8 b75[7] = {0x10, 0x11, 0x12, 0x13, 0x14, 0x15, 0x3a};
+        u8 b82[7] = {0, 1, 2, 3, 4, 5, 6};
+
+        for (v25 = 0; v25 < 3; v25++) {
+            if (func_01ffdb08((s16) v25) != 0) {
+                b72[v10] = v25;
+                v10++;
+            }
         }
-    }
-    v28 = 0xa;
-    v32 = 0;
-    v33 = 0;
-    v34 = 0;
-    v35 = 0;
-    v36 = 0;
-    v37 = 0;
-    v38 = 0;
-    v39 = 0;
-    v40 = 0;
-    for (v27 = 0; v27 < 7; v27++) {
-        v41 = 0;
-        func_020f2314(v41, v4, v3, b75.mUnk_00[v27], v41);
-        func_020f1d00(v40, b75.mUnk_00[v27]);
-        v42 = b75.mUnk_00[v27];
-        switch (v42) {
-            case 0x10:
-            case 0x11:
-            case 0x12:
-                v43 = ((s8 *) b72.mUnk_00)[v27];
-                if (v43 != -1) {
-                    func_020f1ba4(v38, v5, b75.mUnk_00[v27], b82.mUnk_00[v27],
-                                  func_020280e4((struct Unk020280e4 *) func_01ffdb08(v43)));
-                }
-                break;
-            case 0x13:
-                func_020f1ba4(v37, v5, v42, b82.mUnk_00[v27], a0->mUnk_12c);
-                break;
-            case 0x14:
-                MIi_CpuCopy16(a0->mUnk_142, b98, 0x1a);
-                b98[13] = v28;
-                MIi_CpuCopy16(a0->mUnk_15c, b126, 0x1a);
-                v44 = b126[0];
-                b126[13] = 0;
-                if (v44 == 0) {
-                    b98[13] = 0;
-                }
-                func_020f1ba4(v36, v5, b75.mUnk_00[v27], b82.mUnk_00[v27], b98);
-                break;
-            case 0x15:
-                v45 = data_02159e30->mUnk_30;
-                func_020f1ba4(v35, v5, b75.mUnk_00[v27], b82.mUnk_00[v27],
-                              func_020cbbe8(v45, func_020ce888(a0->mUnk_128) + 0x2f45, v34));
-                break;
-            case 0x3a:
-                func_020f1ba4(v33, v5, b75.mUnk_00[v27], b82.mUnk_00[v27],
-                              func_020cbbe8(data_02159e30->mUnk_30, 0x2f78, v32));
-                break;
+        v28 = 0xa;
+        v32 = 0;
+        v33 = 0;
+        v34 = 0;
+        v35 = 0;
+        v36 = 0;
+        v37 = 0;
+        v38 = 0;
+        v39 = 0;
+        v40 = 0;
+        for (v27 = 0; v27 < 7; v27++) {
+            v41 = 0;
+            func_020f2314(v41, v4, v3, b75[v27], v41);
+            func_020f1d00(v40, b75[v27]);
+            v42 = b75[v27];
+            switch (v42) {
+                case 0x10:
+                case 0x11:
+                case 0x12:
+                    v43 = ((s8 *) b72)[v27];
+                    if (v43 != -1) {
+                        func_020f1ba4(v38, v5, b75[v27], b82[v27],
+                                      func_020280e4((struct Unk020280e4 *) func_01ffdb08(v43)));
+                    }
+                    break;
+                case 0x13:
+                    func_020f1ba4(v37, v5, v42, b82[v27], a0->mUnk_12c);
+                    break;
+                case 0x14:
+                    MIi_CpuCopy16(a0->mUnk_142, b98, 0x1a);
+                    b98[13] = v28;
+                    MIi_CpuCopy16(a0->mUnk_15c, b126, 0x1a);
+                    v44 = b126[0];
+                    b126[13] = 0;
+                    if (v44 == 0) {
+                        b98[13] = 0;
+                    }
+                    func_020f1ba4(v36, v5, b75[v27], b82[v27], b98);
+                    break;
+                case 0x15:
+                    v45 = data_02159e30->mUnk_30;
+                    func_020f1ba4(v35, v5, b75[v27], b82[v27],
+                                  func_020cbbe8(v45, func_020ce888(a0->mUnk_128) + 0x2f45, v34));
+                    break;
+                case 0x3a:
+                    func_020f1ba4(v33, v5, b75[v27], b82[v27], func_020cbbe8(data_02159e30->mUnk_30, 0x2f78, v32));
+                    break;
+            }
         }
     }
     func_020ff5e8(2, 7, 0xa, (NNSG2dBinaryFileHeader *) a0->mUnk_17c.mUnk_00, (Unk02085d14 *) a0->mUnk_17c.mUnk_04,
@@ -191,14 +185,17 @@ void func_0211f270(struct Unk0211fa88 *a0) {
     func_020ecdcc(&a0->mUnk_90, 2, 0x2d, 0x16, 2, a0->mUnk_17a, 1, 0);
     func_020ecdcc(&a0->mUnk_b8, 2, 0x2d, 0x19, 2, a0->mUnk_17b, 1, 0);
     func_020ecdcc(&a0->mUnk_e0, 2, 0x21, 0x1b, 5, a0->mUnk_128, 1, 0);
-    b89 = data_0214b6a0;
-    v61 = 0;
-    do {
-        v63 = func_0210303c(2, b89.mUnk_00[v61][1]);
-        v65 = v63 - func_0210303c(2, b89.mUnk_00[v61][0]) << 0xc;
-        a0->mUnk_108[v61] = v65;
-        v61++;
-    } while (v61 < 4);
+    {
+        u8 b89[4][2] = {{0, 0}, {2, 0x3c}, {1, 0x3d}, {3, 0x3e}};
+
+        v61 = 0;
+        do {
+            v63 = func_0210303c(2, b89[v61][1]);
+            v65 = v63 - func_0210303c(2, b89[v61][0]) << 0xc;
+            a0->mUnk_108[v61] = v65;
+            v61++;
+        } while (v61 < 4);
+    }
     v66 = func_0210306c(2, 0x41);
     a0->mUnk_118 = v66 - func_0210306c(2, 7) << 0xc;
     v67 = func_0210303c(2, 0x41);

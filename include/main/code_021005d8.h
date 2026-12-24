@@ -20,10 +20,6 @@ struct Unk021005d8D {
     /* 00 */ u16 mUnk_00[13];
 };
 
-extern struct Unk021005d8B data_02145714;
-extern struct Unk0209ff1cW data_0214571c;
-extern struct Unk021005d8C data_0214572c;
-extern struct Unk021005d8D data_02145740;
 extern u8 data_021457c8[];
 extern u8 data_021457e4[];
 extern u8 data_02145800[];

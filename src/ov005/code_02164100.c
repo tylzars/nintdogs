@@ -245,7 +245,6 @@ void func_ov005_021646c8(struct Unk020b2748 *a0) {
     s32 v4;
     Vec3 b8;
     Vec3 b20;
-    struct Unkov005_021646c8Y b32;
 
     v1 = (struct Unkov005_02164100B *) a0->mUnk_214;
     func_02044980(a0->mUnk_9c);
@@ -255,16 +254,19 @@ void func_ov005_021646c8(struct Unk020b2748 *a0) {
     v4 = VEC_Distance(&b8, &b20);
     v4 -= func_ov005_0216483c_inline(data_ov005_02165f38, func_02028120(v2));
     func_020b2748(a0, v4);
-    b32.mUnk_00 = data_ov005_02165f50.mUnk_00;
-    func_020a7fdc(a0, &a0->mUnk_c8);
-    b32.mUnk_00.mUnk_00 = 0x1000;
-    b32.mUnk_00.mUnk_04 = 0;
-    b32.mUnk_00.mUnk_08 = 0;
-    func_020c2be8(&a0->mUnk_c8, &b32, 0xc000);
-    b32.mUnk_00.mUnk_00 = 0;
-    b32.mUnk_00.mUnk_04 = 0;
-    b32.mUnk_00.mUnk_08 = 0x1000;
-    func_020c2be8(&a0->mUnk_c8, &b32, 0x8000);
+    {
+        struct Unkov005_02165f50B b32 = {0x1000, 0, 0};
+
+        func_020a7fdc(a0, &a0->mUnk_c8);
+        b32.mUnk_00 = 0x1000;
+        b32.mUnk_04 = 0;
+        b32.mUnk_08 = 0;
+        func_020c2be8(&a0->mUnk_c8, &b32, 0xc000);
+        b32.mUnk_00 = 0;
+        b32.mUnk_04 = 0;
+        b32.mUnk_08 = 0x1000;
+        func_020c2be8(&a0->mUnk_c8, &b32, 0x8000);
+    }
     v1->mUnk_1c = 0;
     func_ov005_021646c8_inline(a0, v1->mUnk_1c);
 }

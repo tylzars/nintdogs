@@ -8,7 +8,6 @@ struct Unk0207d42cB;
 struct Unk020dc008;
 struct Unk020e2ba4;
 struct Unk020d9b88;
-struct Unk021444ac;
 struct Unk021444acB;
 struct Unk02159e9cB;
 
@@ -20,11 +19,6 @@ struct Unk020e2ba4 {
     /* c */ s32 mUnk_0c;
 };
 
-struct Unk021444ac {
-    /* 0 */ struct Unk021444acB mUnk_00;
-};
-
-extern struct Unk021444ac data_021444ac;
 extern u8 data_021444b8[];
 extern u8 data_021444c0[];
 extern u8 data_021444d4[];

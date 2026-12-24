@@ -10,7 +10,6 @@ struct Unk02139c20 {
     /* 00 */ s16 mUnk_00[9];
 };
 
-extern Vec3 data_02139ad8;
 extern Vec3 data_02139ae4;
 extern Vec3 data_02139af0;
 extern struct Unk02139c20 data_02139c20;

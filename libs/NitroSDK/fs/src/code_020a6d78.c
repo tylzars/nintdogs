@@ -14,13 +14,36 @@
 #include "code_0208a664.h"
 #include "code_020a54c0.h"
 #include "code_020a60fc.h"
+#include "code_020aa73c.h"
+#include "code_020ad4c8.h"
+#include "code_020af390.h"
+#include "code_020c27d0.h"
+#include "code_020c4038.h"
 #include "itcm/code_01ffde40.h"
 #include "main/code_0208ad24.h"
 #include "main/code_020c7e18.h"
 #include "main/code_020c8af0.h"
 #include "main/code_020c9720.h"
 #include "main/code_020ca3a8.h"
+#include "main/code_0210c014.h"
+#include "main/code_0210d5dc.h"
+#include "main/code_0210f74c.h"
+#include "main/code_0211078c.h"
+#include "main/code_021112e8.h"
+#include "main/code_02111e28.h"
 #include "main/code_02112af0.h"
+#include "main/code_02113760.h"
+#include "main/code_021143e8.h"
+#include "main/code_02116be0.h"
+#include "main/code_02117310.h"
+#include "main/code_02117fdc.h"
+#include "main/code_02118a30.h"
+#include "main/code_021194f0.h"
+#include "main/code_0211c2b4.h"
+#include "main/code_021247cc.h"
+#include "ov005/code_02163474.h"
+#include "ov005/code_02164100.h"
+#include "ov005/code_02164d60.h"
 
 const s16 data_0212c05c[138] = {
     0,      0x5000, 0,      0,      0,      0,      0,      0, 0, 0x1000, 0x5000, 0, 0, 0x1000, 0,      0x5000,
@@ -624,7 +647,6 @@ void func_020a6df8(s16 a0) {
     s32 v15;
     s32 v18;
     struct Unk021249c8 *v19;
-    struct Unk0213e71c b0;
 
     switch (data_021555f8->mUnk_22) {
         case 0x45:
@@ -651,9 +673,128 @@ void func_020a6df8(s16 a0) {
     }
     v8 = v6->mUnk_22;
     v9 = v6->mUnk_28;
-    b0 = data_0213e71c;
-    v12 = v8 - 0x4f;
-    v13 = b0.mUnk_00[v8];
+    {
+        s32 (*b0[117])() = {(s32(*)()) func_021145d4,
+                            (s32(*)()) func_021136a0,
+                            (s32(*)()) func_02114534,
+                            (s32(*)()) func_0211c790,
+                            (s32(*)()) func_02119904,
+                            (s32(*)()) func_02119890,
+                            (s32(*)()) func_0211981c,
+                            (s32(*)()) func_021197a8,
+                            (s32(*)()) func_02119734,
+                            (s32(*)()) func_02119ad4,
+                            (s32(*)()) func_02119a60,
+                            (s32(*)()) func_021199ec,
+                            (s32(*)()) func_02119978,
+                            (s32(*)()) func_021196c0,
+                            (s32(*)()) func_0211964c,
+                            (s32(*)()) func_021195d8,
+                            (s32(*)()) func_02119564,
+                            (s32(*)()) func_021194f0,
+                            (s32(*)()) func_0211947c,
+                            (s32(*)()) func_02119408,
+                            (s32(*)()) func_02119394,
+                            (s32(*)()) func_02119320,
+                            (s32(*)()) func_021192ac,
+                            (s32(*)()) func_02119238,
+                            (s32(*)()) func_021191c4,
+                            (s32(*)()) func_02119150,
+                            (s32(*)()) func_021190dc,
+                            (s32(*)()) func_02119068,
+                            (s32(*)()) func_02118ff4,
+                            (s32(*)()) func_020c4394,
+                            (s32(*)()) func_020c4320,
+                            (s32(*)()) func_020c42ac,
+                            (s32(*)()) func_020c4238,
+                            (s32(*)()) func_020ade6c,
+                            (s32(*)()) func_020adde4,
+                            (s32(*)()) func_020add5c,
+                            (s32(*)()) func_020adcd4,
+                            (s32(*)()) func_020adc4c,
+                            (s32(*)()) func_020adbc4,
+                            (s32(*)()) func_020adb3c,
+                            (s32(*)()) func_020adab4,
+                            (s32(*)()) func_020ada2c,
+                            (s32(*)()) func_020ad9a4,
+                            (s32(*)()) func_020ad91c,
+                            (s32(*)()) func_020ad894,
+                            (s32(*)()) func_020ad80c,
+                            (s32(*)()) func_020ad784,
+                            (s32(*)()) func_020ad6fc,
+                            (s32(*)()) func_020aaa80,
+                            (s32(*)()) func_0210dd34,
+                            (s32(*)()) func_02111844,
+                            (s32(*)()) func_02118ea4,
+                            (s32(*)()) func_02118e7c,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            (s32(*)()) func_02111e28,
+                            (s32(*)()) func_02111dac,
+                            0,
+                            0,
+                            (s32(*)()) func_ov005_021654c0,
+                            (s32(*)()) func_ov005_021654b0,
+                            (s32(*)()) func_0210fe80,
+                            (s32(*)()) func_0210fe70,
+                            (s32(*)()) func_0210fe60,
+                            (s32(*)()) func_02110950,
+                            (s32(*)()) func_02110940,
+                            0,
+                            (s32(*)()) func_02117fdc,
+                            (s32(*)()) func_02117fac,
+                            (s32(*)()) func_02117f7c,
+                            (s32(*)()) func_02117f4c,
+                            (s32(*)()) func_02117f1c,
+                            (s32(*)()) func_0210c79c,
+                            0,
+                            (s32(*)()) func_020c4abc,
+                            (s32(*)()) func_020af390,
+                            (s32(*)()) func_02113e44,
+                            (s32(*)()) func_021172dc,
+                            (s32(*)()) func_021172a8,
+                            (s32(*)()) func_02117274,
+                            (s32(*)()) func_02117240,
+                            (s32(*)()) func_0211720c,
+                            (s32(*)()) func_021171d8,
+                            (s32(*)()) func_021171a4,
+                            (s32(*)()) func_02117170,
+                            (s32(*)()) func_0211713c,
+                            (s32(*)()) func_02117108,
+                            (s32(*)()) func_021170d4,
+                            (s32(*)()) func_021170a0,
+                            (s32(*)()) func_0211706c,
+                            (s32(*)()) func_02117038,
+                            (s32(*)()) func_02117004,
+                            (s32(*)()) func_02116fd0,
+                            (s32(*)()) func_02116f9c,
+                            (s32(*)()) func_02116f68,
+                            (s32(*)()) func_02116f34,
+                            (s32(*)()) func_02116f00,
+                            (s32(*)()) func_02116ecc,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            (s32(*)()) func_021131a4,
+                            (s32(*)()) func_02113194,
+                            (s32(*)()) func_02113184,
+                            (s32(*)()) func_ov005_02164024,
+                            (s32(*)()) func_ov005_02164a3c,
+                            (s32(*)()) func_020c2a4c,
+                            (s32(*)()) func_020c2a3c,
+                            (s32(*)()) func_02124c80,
+                            (s32(*)()) func_02124bf0,
+                            (s32(*)()) func_02124b60};
+
+        v12 = v8 - 0x4f;
+        v13 = b0[v8];
+    }
     switch (v12) {
         case 0:
         case 1:
