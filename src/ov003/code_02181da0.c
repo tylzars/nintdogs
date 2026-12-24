@@ -39,35 +39,35 @@ void func_ov003_02182a2c(struct Unk0200cf88 *a0) {
     func_ov003_02182bf8(a0, 1, 0x1f, func_0203535c((struct Unk02025bfc *) a0), 0);
 }
 
-void func_ov003_02182a20(s32 a0) {
+void func_ov003_02182a20(struct Unk0200cf88 *a0) {
     func_ov003_02180990(a0);
 }
 
-void func_ov003_02182a14(s32 a0) {
+void func_ov003_02182a14(struct Unk0200cf88 *a0) {
     func_ov003_0218079c(a0);
 }
 
-void func_ov003_02182a08(s32 a0) {
+void func_ov003_02182a08(struct Unk0200cf88 *a0) {
     func_ov003_021805a8(a0);
 }
 
-void func_ov003_021829fc(s32 a0) {
+void func_ov003_021829fc(struct Unk0200cf88 *a0) {
     func_ov003_0218012c(a0);
 }
 
-void func_ov003_021829f0(s32 a0) {
+void func_ov003_021829f0(struct Unk0200cf88 *a0) {
     func_ov003_0218012c(a0);
 }
 
-void func_ov003_021829e4(s32 a0) {
+void func_ov003_021829e4(struct Unk0200cf88 *a0) {
     func_ov003_0218012c(a0);
 }
 
-void func_ov003_021829d8(s32 a0) {
+void func_ov003_021829d8(struct Unk0200cf88 *a0) {
     func_ov003_0218012c(a0);
 }
 
-void func_ov003_021829cc(s32 a0) {
+void func_ov003_021829cc(struct Unk0200cf88 *a0) {
     func_ov003_0218012c(a0);
 }
 

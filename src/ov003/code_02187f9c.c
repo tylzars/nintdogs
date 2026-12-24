@@ -147,7 +147,7 @@ void func_ov003_021888c0(struct Unk0200cf88 *a0) {
     func_ov003_021888ec(a0, 1, 0x1f);
 }
 
-void func_ov003_021888b4(s32 a0) {
+void func_ov003_021888b4(struct Unk0200cf88 *a0) {
     func_ov003_0218012c(a0);
 }
 
@@ -358,7 +358,7 @@ void func_ov003_02188440(struct Unk0200cf88 *a0) {
     func_ov003_0218846c(a0, 1, 0x1f);
 }
 
-void func_ov003_02188434(s32 a0) {
+void func_ov003_02188434(struct Unk0200cf88 *a0) {
     func_ov003_0218012c(a0);
 }
 

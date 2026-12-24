@@ -17,7 +17,7 @@ void func_ov003_02182dec(struct Unk0200cf88 *a0);
 void func_ov003_02182e78(struct Unk0200cf88 *a0);
 void func_ov003_02182f04(struct Unk0200cf88 *a0);
 void func_ov003_02182f90(struct Unk0200cf88 *a0);
-void func_ov003_0218301c(s32 a0);
+void func_ov003_0218301c(struct Unk0200cf88 *a0);
 void func_ov003_02183028(struct Unk0200cf88 *a0);
 void func_ov003_021830b4(struct Unk0200cf88 *a0);
 void func_ov003_02183140(struct Unk0200cf88 *a0);

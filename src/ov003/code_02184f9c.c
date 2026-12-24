@@ -33,7 +33,7 @@ void func_ov003_02185978(struct Unk02027b28 *a0) {
     func_ov003_02185a20(a0, 1, 0x11, 1, 0x17, 1, 0, 0x16, 0x1ac, 0x1ae);
 }
 
-void func_ov003_0218596c(s32 a0) {
+void func_ov003_0218596c(struct Unk0200cf88 *a0) {
     func_ov003_0218012c(a0);
 }
 
@@ -69,7 +69,7 @@ void func_ov003_021856c0(struct Unk02027b28 *a0) {
     func_ov003_02185a20(a0, 1, 0x11, 2, 0xf, 1, 1, 0x16, 0x1ad, 0x1af);
 }
 
-void func_ov003_021856b4(s32 a0) {
+void func_ov003_021856b4(struct Unk0200cf88 *a0) {
     func_ov003_0218012c(a0);
 }
 

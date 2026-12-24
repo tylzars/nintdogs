@@ -240,7 +240,7 @@ void func_ov003_02183028(struct Unk0200cf88 *a0) {
     func_0203e5e8(a0, 0x3a8);
 }
 
-void func_ov003_0218301c(s32 a0) {
+void func_ov003_0218301c(struct Unk0200cf88 *a0) {
     func_ov003_0218012c(a0);
 }
 

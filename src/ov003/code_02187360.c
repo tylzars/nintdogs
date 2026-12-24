@@ -27,7 +27,7 @@
 #include "ov003/code_02189794.h"
 #include "registers.h"
 
-void func_ov003_02187f90(s32 a0) {
+void func_ov003_02187f90(struct Unk0200cf88 *a0) {
     func_ov003_0218012c(a0);
 }
 
@@ -355,7 +355,7 @@ void func_ov003_02187540(struct Unk0200cf88 *a0, s32 a1, s32 a2, s32 a3) {
     func_ov003_0218758c(a0, 1, 0x1f, v1);
 }
 
-void func_ov003_02187534(s32 a0) {
+void func_ov003_02187534(struct Unk0200cf88 *a0) {
     func_ov003_0218012c(a0);
 }
 
@@ -413,7 +413,7 @@ void func_ov003_021873ec(struct Unk0200cf88 *a0) {
     func_ov003_0218758c(a0, 1, 0x1f, func_02035264((struct Unk02035264Y *) a0, 1));
 }
 
-void func_ov003_021873e0(s32 a0) {
+void func_ov003_021873e0(struct Unk0200cf88 *a0) {
     func_ov003_0218012c(a0);
 }
 

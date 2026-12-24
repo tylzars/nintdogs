@@ -215,11 +215,11 @@ void func_ov003_02186124(struct Unk0200cf88 *a0) {
     func_ov003_0218758c(a0, 0, 0x1ff, v1);
 }
 
-void func_ov003_02186118(s32 a0) {
+void func_ov003_02186118(struct Unk0200cf88 *a0) {
     func_ov003_0218079c(a0);
 }
 
-void func_ov003_0218610c(s32 a0) {
+void func_ov003_0218610c(struct Unk0200cf88 *a0) {
     func_ov003_0218012c(a0);
 }
 
@@ -279,11 +279,11 @@ void func_ov003_02185f5c(struct Unk0200cf88 *a0) {
     func_ov003_0218758c(a0, 0, 0x1ff, v1);
 }
 
-void func_ov003_02185f50(s32 a0) {
+void func_ov003_02185f50(struct Unk0200cf88 *a0) {
     func_ov003_021805a8(a0);
 }
 
-void func_ov003_02185f44(s32 a0) {
+void func_ov003_02185f44(struct Unk0200cf88 *a0) {
     func_ov003_0218012c(a0);
 }
 
