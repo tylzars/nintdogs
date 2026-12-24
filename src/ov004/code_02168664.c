@@ -357,7 +357,7 @@ void func_ov004_02168664(struct Unk02027aac *a0) {
     v1 = a0->mUnk_fc;
     v2 = func_0202f9b4((struct Unk0200cf88 *) a0);
     if (v1 < 0x78) {
-        func_0204dd00(a0, v2, 0, 0, 0);
+        func_0204dd00((struct Unk0200cf88 *) a0, v2, 0, 0, 0);
         return;
     }
     if (v1 < 0x87) {
