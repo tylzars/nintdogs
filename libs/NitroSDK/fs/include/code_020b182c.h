@@ -6,7 +6,6 @@
 #include "code_020aa218.h"
 
 struct Unk0200cf88;
-struct Unk020275e0B;
 struct Unk020ab798;
 struct Unk020ab798B;
 struct Unk020b182c;

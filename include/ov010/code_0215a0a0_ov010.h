@@ -3,12 +3,7 @@
 #include "types.h"
 #include "code_02093754.h"
 
-struct Unkov010_0215b7a4Z;
 struct Unkov010_0215ba80;
-
-struct Unkov010_0215b7a4Z {
-    /* 0 */ s32 pad_00[79];
-};
 
 struct Unkov010_0215ba80 {
     /* 0000 */ s32 mUnk_00[1];

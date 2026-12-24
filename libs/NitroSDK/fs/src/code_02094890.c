@@ -33,18 +33,6 @@
 #include "code_0207d6f4.h"
 #include "sin_cos_table.h"
 
-struct Unk02096518 {
-    struct Unk02154664B *mUnk_00;
-};
-
-struct Unk0209582c {
-    s32 mUnk_00;
-};
-
-struct Unk020958c8 {
-    struct Unk02154664B *mUnk_00;
-};
-
 #pragma explicit_zero_data off
 
 u32 data_0213d16c = 1;

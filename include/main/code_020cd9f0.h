@@ -5,7 +5,6 @@
 #include "code_02099c68.h"
 
 struct Unk0209a128;
-struct Unk020ce154;
 struct Unk020ce154B;
 struct Unk020ce72c;
 struct Unk020c8d14;
@@ -41,11 +40,6 @@ struct Unk020ce72c {
 struct Unk020ce154B {
     /* 0 */ s16 mUnk_00;
     /* 2 */ u8 pad_02[0x6];
-};
-
-struct Unk020ce154 {
-    /* 0 */ u8 pad_00[0x4];
-    /* 4 */ struct Unk020ce154B mUnk_04[0x8];
 };
 
 struct Unk020cdee8 {

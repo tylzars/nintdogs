@@ -70,8 +70,6 @@ void func_02094c80(struct Unk02154664B **a0);
 s32 func_02094c90(struct Unk02154664B **a0, u32 a1);
 void func_02094d24(void *a0, u32 a1);
 
-struct Unk02094bb8;
-
 extern s32 data_0213d170;
 extern s32 data_0213d17c;
 extern s32 data_02154670[];
@@ -79,8 +77,6 @@ extern struct Unk02094bb8 data_021546a4[];
 extern s32 data_027c00dc[];
 extern s32 data_027c03e0[];
 extern s32 data_027c05e0[];
-
-struct Unk02094bb8;
 
 extern s32 data_02154614;
 extern s16 *data_02154618;
@@ -152,9 +148,6 @@ extern MICAutoParam data_02154a14;
 extern struct Unk02154a30 data_02154a30;
 
 extern s32 data_027c07e0[32];
-struct Unk02154664B;
-struct Unk02094bb8;
-struct Unk021545d8;
 void func_02094d24(void *a0, u32 a1);
 s32 func_02094c90(struct Unk02154664B **a0, u32 a1);
 void func_02094c80(struct Unk02154664B **a0);

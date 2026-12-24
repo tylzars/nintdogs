@@ -10,18 +10,11 @@ struct Unk02102c34X;
 struct Unk0210334cW;
 struct Unk02103718Z;
 struct Unk02103848;
-struct Unk02103848Y;
 
 struct Unk0210334cW {
     /* 0 */ s32 pad_00[1];
     /* 4 */ s32 mUnk_04;
     /* 8 */ s32 pad_08[1];
-};
-
-struct Unk02103848Y {
-    /* 0 */ s32 pad_00[1];
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
 };
 
 struct Unk02103718Z {

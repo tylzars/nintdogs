@@ -10,19 +10,10 @@ void func_ov005_02164c20(struct Unk020b2748 *a0);
 void func_ov005_02164b18(struct Unk021249c8 *a0);
 
 struct Unk02081174;
-struct Unk021249c8;
-struct Unk020b2748;
-struct Unk021249c8;
-struct Unkov005_02164d60Z;
 struct Unkov005_02165080;
 struct Unkov005_021650cc;
 struct Unkov005_021652cc;
 struct Unkov005_02165308Z;
-
-struct Unkov005_02164d60Z {
-    /* 0 */ Vec3 mUnk_00;
-    /* c */ s32 pad_0c[3];
-};
 
 struct Unkov005_02165080 {
     /* 000 */ u8 pad_00[0x24];

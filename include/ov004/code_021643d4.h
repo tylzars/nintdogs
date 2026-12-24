@@ -53,12 +53,7 @@ void func_ov004_021672f8(struct Unk0200cf88 *a0);
 void func_ov004_02167318(struct Unk0200cf88 *a0);
 void func_ov004_02167338(struct Unk0200cf88 *a0);
 
-struct Unkov004_02167384Z;
 struct Unkov004_0216786cZ;
-
-struct Unkov004_02167384Z {
-    /* 0 */ Vec3 mUnk_00;
-};
 
 struct Unkov004_0216786cZ {
     /* 0 */ Vec3 mUnk_00;

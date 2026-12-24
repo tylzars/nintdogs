@@ -76,7 +76,6 @@ void func_020d91bc(s32 a0);
 
 #include "main/code_020e11cc.h"
 
-struct Unk0207d42cB;
 struct Unk020d927c;
 struct Unk020d92fc;
 struct Unk020d9440;
@@ -220,8 +219,6 @@ void func_020da54c(void);
 void func_020da558(void);
 
 struct Unk0200562c;
-struct Unk0207d42cB;
-struct Unk02159e84;
 
 struct Unk020dac24Z {
     /* 0 */ u16 mUnk_00;
@@ -237,15 +234,12 @@ extern char data_02144468[];
 
 void func_020dac24(s32 *a0);
 
-struct Unk02159e84;
-struct Unk0207d42cB;
 void func_020dafd8(struct Unk02159e84 *a0);
 struct Unk0200562c *func_020daf08(struct Unk0207d42cB **a0);
 struct Unk02159e84 *func_020dae68(struct Unk0207d42cB **a0, s32 *a1);
 
 struct Unk020db208Z;
 struct Unk02159e88B;
-struct Unk02159e84;
 
 struct Unk020db208Z {
     /* 0 */ s16 mUnk_00;

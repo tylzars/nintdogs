@@ -5,13 +5,7 @@
 
 struct Unk02097a2c;
 struct Unk020992dcV;
-struct Unk02099544Z;
 struct Unk021545d8;
-
-struct Unk02099544Z {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-};
 
 extern u32 data_0213d1a8;
 extern s8 *data_02154e20;

@@ -32,13 +32,11 @@ void func_020c6858(struct Unk020cf098 **a0, u8 (**a1)[0x13c], s32 *a2, s32 a3);
 
 #include "main/code_020c665c.h"
 
-struct Unk0207d42cB;
 struct Unk02081174;
 struct Unk020bad7c;
 struct Unk020c7c48W;
 struct Unk020ff1b4Y;
 struct Unk02130fb0;
-struct Unk02140fe8;
 
 struct Unk02130fb0 {
     /* 00 */ s32 mUnk_00;

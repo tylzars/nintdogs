@@ -54,7 +54,6 @@ s32 func_020ff8a0(s32 a0);
 #include "code_02005e68.h"
 #include "code_020033f8.h"
 
-struct Unk020ffcb4;
 struct Unk020ffcb4C;
 struct Unk021482b8B;
 
@@ -101,7 +100,6 @@ struct Unk021005b0 {
     /* 28 */ s32 mUnk_28;
 };
 
-struct Unk020ffcb4;
 struct Unk021005d8B;
 struct Unk021005d8C;
 struct Unk021005d8D;

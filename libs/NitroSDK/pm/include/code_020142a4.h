@@ -67,13 +67,6 @@ void func_02014b14(struct Unk0200cf88 *a0, s32 a1);
 void func_02014ba0(struct Unk0200cf88 *a0, s32 a1);
 void func_02014da4(struct Unk0200cf88 *a0, s32 a1);
 
-struct Unk020353bcB;
-
-struct Unk020353bcB {
-    /* 00 */ u8 pad_00[0x18];
-    /* 18 */ s16 mUnk_18;
-};
-
 void func_02015c04(struct Unk0200cf88 *a0);
 void func_02015d00(struct Unk0200cf88 *a0);
 void func_02015dfc(struct Unk0200cf88 *a0);
@@ -196,7 +189,6 @@ struct Unk020dc250;
 struct Unk020dc574Y;
 struct Unk020ed2fcZ;
 struct Unk020f107cY;
-struct Unk020fd6e4Y;
 struct Unk020f107cZ;
 struct Unk020cb9f8;
 struct Unk02145f98B;
@@ -271,11 +263,6 @@ struct Unk02102340Z {
     /* 04 */ NNSG2dBinaryFileHeader *mUnk_04;
     /* 08 */ s32 pad_08[2];
     /* 10 */ struct Unk02073888B *mUnk_10;
-};
-
-struct Unk0201ca60B {
-    /* 00 */ u8 pad_00[0x1c];
-    /* 1c */ void (*mUnk_1c)(void *);
 };
 
 struct Unk020ed688Z {
@@ -466,8 +453,6 @@ void func_0201e2b0(struct Unk0200cf88 *a0);
 void func_0201e2e8(struct Unk0200cf88 *a0);
 void func_0201e320(struct Unk0200cf88 *a0);
 
-struct Unk020cf098;
-
 void func_0201e354(struct Unk0200cf88 *a0);
 void func_0201e38c(struct Unk0200cf88 *a0);
 void func_0201e3c4(void *a0);
@@ -528,8 +513,6 @@ void func_0201ef68(struct Unk0200cf88 *a0);
 void func_0201ef94(struct Unk0200cf88 *a0);
 void func_0201efc0(struct Unk0200cf88 *a0);
 void func_0201efec(struct Unk0200cf88 *a0);
-
-struct Unk020cf098;
 
 void func_0201f014(struct Unk0200cf88 *a0);
 void func_0201f040(struct Unk0200cf88 *a0);

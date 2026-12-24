@@ -8,7 +8,6 @@
 #include "code_020033f8.h"
 
 struct RectTable;
-struct Unk020fe530W;
 struct Unk020fe530Y;
 struct Unk020fd7f4;
 struct Unk020fec8c;
@@ -21,11 +20,6 @@ struct Unk020fe530Y {
     /* 04 */ struct RectTable *mUnk_04;
     /* 08 */ s32 pad_08[7];
     /* 24 */ s32 mUnk_24;
-};
-
-struct Unk020fe530W {
-    /* 0000 */ s32 pad_00[2245];
-    /* 2314 */ struct Unk020fe530Y mUnk_2314;
 };
 
 struct Unk020fec8c {

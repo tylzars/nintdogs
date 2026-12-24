@@ -18,6 +18,5 @@ extern char data_0213ef68[];
 
 void func_020bbab0(struct Unk020b89fc *a0);
 void func_020bbd00(struct Unk020b89fc *a0);
-struct Unk020b89fc;
 void func_020bbd00(struct Unk020b89fc *a0);
 void func_020bbab0(struct Unk020b89fc *a0);

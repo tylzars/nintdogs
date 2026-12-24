@@ -35,15 +35,12 @@ void func_02006fd8(TPData *a0, s32 a1);
 
 struct Unk0213b3e0;
 struct Unk020138fcB;
-struct Unk02007344;
 struct Unk02008028X;
 struct Unk02008bc4Z;
-struct Unk020275ccZ;
 struct Unk0200cf88;
 struct Unk02027b28B;
 struct Unk020cf098;
 struct Unk0206ab00;
-struct Unk0207d42cB;
 struct Unk02086528;
 struct NNSSndSeqPlayer;
 struct Unk0208a2b4;
@@ -176,10 +173,6 @@ struct Unk02008bc4Z {
     /* 8 */ s32 mUnk_08;
 };
 
-struct Unk020275ccZ {
-    /* 0 */ s32 pad_00[3];
-};
-
 struct Unk021510a4B {
     /* 0 */ s32 mUnk_00;
     /* 4 */ s32 mUnk_04;
@@ -263,13 +256,11 @@ void func_02007d78(struct Unk0214d758 *a0);
 
 extern s32 (*data_02138450[])();
 
-struct Unk020138fcB;
 struct Unk020090bcB;
 struct Unk021384bc;
 struct Unk021384bcB;
 struct Unk021384d4;
 struct Unk021384ec;
-struct Unkov003_0218927c;
 
 struct Unk021384bcB {
     /* 0 */ s32 mUnk_00;
@@ -294,10 +285,6 @@ struct Unk021384ec {
     /* 0 */ struct Unk021384bcB mUnk_00;
 };
 
-struct Unkov003_0218927c {
-    /* 0 */ u8 mUnk_00[0xc];
-};
-
 extern struct Unk021384bc data_021384bc;
 extern struct Unk021384d4 data_021384d4;
 extern struct Unk021384ec data_021384ec;
@@ -308,8 +295,6 @@ extern s32 (*data_021384a4[])();
 extern s32 (*data_021384b0[])();
 extern s32 (*data_021384f8[])();
 
-struct Unk020138fcB;
-struct Unk020090bcB;
 struct Unkov004_0216ae44;
 
 struct Unkov004_0216ae44 {
@@ -353,9 +338,7 @@ struct Unkov004_0216ae44 {
 struct Unk02008d74C;
 struct Unk0203b934_108;
 struct Unk020b8774B;
-struct Unk0206ab00;
 struct Unk02081174;
-struct Unk020138fcB;
 struct Unk02081b5cW;
 struct Unk020ce1d4;
 struct Unk020dcb40;
@@ -546,10 +529,7 @@ struct Unk0200ccc4Z;
 struct Unk0200cfc8V;
 struct Unk0200cfc8X;
 struct Unk0200cfc8Z;
-struct Unk02037130B;
 struct Unk02040e48;
-struct Unk0206ab00;
-struct Unk020b8774B;
 struct Unk020b89fc;
 struct Unk020bb12c;
 struct Unk020c4238;
@@ -581,11 +561,6 @@ struct Unk0200cfc8Z {
     /* 0 */ s16 mUnk_00;
     /* 2 */ s16 mUnk_02;
     /* 4 */ u8 pad_04[0x20];
-};
-
-struct Unk02037130B {
-    /* 00 */ u8 pad_00[0x18];
-    /* 18 */ s16 mUnk_18;
 };
 
 struct Unk02040e48 {
@@ -782,46 +757,32 @@ extern struct Unk02159e78B *data_02159e78;
 #include "code_020742bc.h"
 #include "model_set_and_texture_getters.h"
 
-struct Unk020138fcB;
 struct Unk0200c0d8;
 struct Unk0200c0ec;
 struct Unk0200c360;
 struct Unk0200c488;
-struct Unk0200c564Z;
 struct Unk02039708Z;
 struct Unk020dc250;
 struct Unk020208f4E;
 struct Unk020208f4F;
 struct Unk020208f4G;
 struct Unk020208f4H;
-struct Unk0208a2b4;
-struct Unk0203535cB;
 struct Unk02041bfc;
 struct Unk0204386cB;
 struct Unk0204386cC;
-struct Unk0206ab00;
-struct NNSSndSeqPlayer;
-struct Unk020737fc;
 struct Unk02074364B;
-struct Unk02081174;
 struct Unk02082690Z;
 struct Unk02083e9cC;
 struct Unk02083e9cD;
 struct Unk0208ad24;
-struct Unk020c8068B;
-struct Unk020c93d4;
 struct Unk020ca530;
 struct Unk020d9938C;
 struct Unk0210efa4B;
 struct Unk021249c8;
 struct Unk0214da7c;
-struct Unk0200cfc8Z;
-struct Unk0200cfc8X;
 struct Unk0214da84;
 struct Unk02159e7cB;
 struct Unkov003_02177c58;
-struct Unkov003_02186e50;
-struct Unkov003_02186e50B;
 struct Unk0203e1d4;
 struct Unk020c7c48W;
 
@@ -848,10 +809,6 @@ struct Unk0200c488 {
     /* 2 */ s16 mUnk_02;
 };
 
-struct Unk0200c564Z {
-    /* 0 */ s32 mUnk_00[3];
-};
-
 struct Unkov003_02177c58 {
     /* 00 */ u8 pad_00[0x2];
     /* 02 */ u16 mUnk_02;
@@ -869,14 +826,6 @@ struct Unkov003_02177c58 {
     /* 1a */ u16 mUnk_1a;
     /* 1c */ u16 mUnk_1c;
     /* 1e */ u16 mUnk_1e;
-};
-
-struct Unkov003_02186e50 {
-    /* 0 */ u8 pad_00[0x1];
-};
-
-struct Unkov003_02186e50B {
-    /* 0 */ u8 pad_00[0x1];
 };
 
 struct Unk0200cf88 {
@@ -1104,11 +1053,6 @@ struct Unk020208f4H {
     /* 5a */ u16 mUnk_5a;
 };
 
-struct Unk0203535cB {
-    /* 00 */ u8 pad_00[0x18];
-    /* 18 */ s16 mUnk_18;
-};
-
 struct Unk02041bfc {
     /* 00 */ s16 mUnk_00;
     /* 02 */ s16 mUnk_02;
@@ -1134,13 +1078,6 @@ struct Unk0204386cB {
 
 struct Unk0204386cC {
     /* 0 */ u8 mUnk_00[20][0x40];
-};
-
-struct Unk020737fc {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ s32 mUnk_0c;
 };
 
 struct Unk02074364B {
@@ -1220,10 +1157,6 @@ struct Unk0208ad24 {
     /* 40 */ s32 mUnk_40[1];
 };
 
-struct Unk020c8068B {
-    /* 0 */ u8 mUnk_00[0xc];
-};
-
 struct Unk020c93d4 {
     /* 00 */ u8 mUnk_00;
     /* 01 */ u8 mUnk_01;
@@ -1280,8 +1213,6 @@ struct Unk020d9938C {
     /* 10 */ s16 mUnk_10;
     /* 12 */ u8 pad_12[0x2];
 };
-
-struct Unk020c95fcV;
 
 struct Unk020ca148 {
     /* 0 */ struct Unk020c95fcV *mUnk_00;
@@ -1600,69 +1531,18 @@ struct Unk02159e7cB {
 
 extern struct Unk02159e7cB *data_02159e7c;
 
-struct Unk020138fcB;
 struct Unk0200e1b4;
-struct Unk0202f6e8;
 struct Unk02036164B;
-struct Unk0206ab00;
-struct Unk0208a56cZ;
 struct Unk020aba98B;
-struct Unkov003_02191cf4Z;
-struct Unkov003_0219299cY;
-struct Unkov003_0219299cZ;
-struct Unkov003_02196f4c;
 
 struct Unk0200e1b4 {
     /* 00 */ u8 pad_00[0xfc];
     /* fc */ u16 mUnk_fc;
 };
 
-struct Unkov003_0219299cZ {
-    /* 0 */ s32 pad_00[3];
-};
-
-struct Unkov003_0219299cY {
-    /* 0 */ struct Unkov003_0219299cZ mUnk_00;
-};
-
-struct Unkov003_02196f4c {
-    /* 0 */ u8 pad_00[0x4];
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ u8 pad_08[0x4];
-};
-
-struct Unk0202f6e8 {
-    /* 000 */ u8 pad_00[0xa3];
-    /* 0a3 */ u8 mUnk_a3;
-    /* 0a4 */ u8 pad_a4[0x1];
-    /* 0a5 */ u8 mUnk_a5;
-    /* 0a6 */ u8 pad_a6[0x2];
-    /* 0a8 */ u8 mUnk_a8;
-    /* 0a9 */ u8 pad_a9[0x41];
-    /* 0ea */ u16 mUnk_ea;
-    /* 0ec */ u8 pad_ec[0x4];
-    /* 0f0 */ s16 mUnk_f0;
-    /* 0f2 */ u8 pad_f2[0x20];
-    /* 112 */ u16 mUnk_112;
-};
-
-struct Unkov003_02191cf4Z {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-};
-
 struct Unk02036164B {
     /* 0 */ u8 pad_00[0x8];
     /* 8 */ Vec3 mUnk_08;
-};
-
-struct Unk0208a56cZ {
-    /* 00 */ s32 mUnk_00[2];
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u8 pad_0a[0x8];
-    /* 12 */ s16 mUnk_12[12];
-    /* 2a */ u16 mUnk_2a;
 };
 
 struct Unk020aba98B {
@@ -1672,7 +1552,6 @@ struct Unk020aba98B {
 
 struct Unk0200eb88;
 struct Unk020351a0;
-struct Unk0206ab00;
 
 struct Unk0200eb88 {
     /* 000 */ u8 pad_00[0xa0];
@@ -1695,42 +1574,18 @@ struct Unk020351a0 {
 };
 
 struct Unk0200faecZ;
-struct Unk0206ab00;
 
 struct Unk0200faecZ {
     /* 0 */ u8 pad_00[0x8];
     /* 8 */ Vec3 mUnk_08;
 };
 
-struct Unk02039708Z;
-
-struct Unk0207d42cB;
-struct Unk02081174;
-struct Unk020814a8;
-struct Unk020814a8B;
 struct Unk02085b48Y;
 struct Unk02111fc4;
 struct Unk021444acB;
 struct Unk0215a070;
 struct ParticleResource;
 struct ParticleTexture;
-
-struct Unk020814a8 {
-    /* 0 */ struct Unk020814a8B *mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ u8 pad_0c[0x8];
-};
-
-struct Unk020814a8B {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ u8 pad_14[0xc];
-    /* 20 */ u8 mUnk_20[0x4];
-};
 
 struct Unk02085b48Y {
     /* 0 */ struct Unk02081174 *mUnk_00;
@@ -1768,5 +1623,3 @@ struct Unk0215a070 {
 extern s32 (*data_021384f8[])();
 extern s32 (*data_02138504[])();
 extern struct Unk02111fc4 *data_0215a070;
-
-struct Unk020138fcB;

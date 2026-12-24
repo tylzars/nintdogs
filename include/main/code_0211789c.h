@@ -7,7 +7,6 @@
 
 struct Unk021249c8;
 struct Unk0207d42cB;
-struct Unk021249c8;
 struct Unk021178b0;
 struct Unk02117c60Z;
 void func_02117fac(struct Unk021249c8 *a0, struct Unk0207d42cB **a1);

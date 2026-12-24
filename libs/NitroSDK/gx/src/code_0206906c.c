@@ -2,7 +2,6 @@
 #include "code_02068744.h"
 #include "registers.h"
 
-
 void *G2_GetBG0ScrPtr(void) {
     u32 control;
     u32 offset;

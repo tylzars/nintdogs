@@ -7,29 +7,9 @@ struct Unk020bd758;
 struct Unk020bd8fc;
 struct Unk020bd9bc;
 struct Unk020bfff4;
-struct Unkov007_0215a540Y;
 struct Unkov007_0215a7d8Y;
 struct Unkov007_0215bf84;
 struct Unkov007_0215e7e0;
-
-struct Unkov007_0215a540Y {
-    /* 00 */ s32 pad_00[1];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ void *mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ void *mUnk_10;
-    /* 14 */ s32 pad_14[1];
-    /* 18 */ s32 (*mUnk_18)();
-    /* 1c */ s32 pad_1c[3];
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ u16 mUnk_30;
-    /* 32 */ u16 mUnk_32;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s16 mUnk_38;
-    /* 3a */ u8 pad_3a[0xe];
-    /* 48 */ s32 mUnk_48;
-};
 
 struct Unkov007_0215bf84 {
     /* 00 */ u16 *mUnk_00;

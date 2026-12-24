@@ -10,7 +10,6 @@ struct Unk02073888B;
 struct Unk020cb9f8;
 struct Unk020ecc60;
 struct Unk020ecf08Z;
-struct Unk020ecffc;
 struct Unk020ff1b4Y;
 struct Unk0215a028;
 struct Unk02145f98B;
@@ -18,13 +17,6 @@ struct Unk02145f98B;
 struct Unk020ecf08Z {
     /* 0 */ u16 mUnk_00[1];
     /* 2 */ u16 mUnk_02[1];
-};
-
-struct Unk020ecffc {
-    /* 00 */ u16 mUnk_00[1];
-    /* 02 */ u8 pad_02[0x6];
-    /* 08 */ u16 mUnk_08[4];
-    /* 10 */ u16 mUnk_10[1];
 };
 
 void func_020ece5c(s32 a0, struct Unk020ecc60 *a1, s32 a2, s32 a3);

@@ -6,26 +6,12 @@
 
 struct Unk0206ab00;
 struct Unk020a9734Z;
-struct Unk020a99c0;
-struct Unk020a99c0B;
 struct Unk020a99c0Z;
 struct Unk020dc250;
 
 struct Unk020a9734Z {
     /* 0 */ Vec3 mUnk_00;
     /* c */ s32 pad_0c[1];
-};
-
-struct Unk020a99c0 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-};
-
-struct Unk020a99c0B {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
 };
 
 struct Unk020a99c0Z {

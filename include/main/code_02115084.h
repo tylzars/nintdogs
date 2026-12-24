@@ -3,33 +3,12 @@
 #include "types.h"
 
 struct Unk0200cf88;
-struct Unk02115084U;
-struct Unk02115084V;
 struct Unk02115084W;
 struct Unk02115084X;
-struct Unk02115084_108;
 struct Unk02115084_110;
 struct Unk021153a0;
 struct Unk021249c8;
 struct Unk0215a078B;
-
-struct Unk02115084U {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-};
-
-struct Unk02115084V {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-};
 
 struct Unk02115084X {
     /* 0 */ s16 mUnk_00;
@@ -45,19 +24,6 @@ struct Unk02115084W {
     /* 8e */ u8 pad_8e[0x2];
     /* 90 */ char *mUnk_90[3];
     /* 9c */ char *mUnk_9c[3];
-};
-
-struct Unk02115084_108 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 pad_24[4];
 };
 
 struct Unk02115084_110 {

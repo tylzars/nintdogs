@@ -4,14 +4,6 @@
 
 struct Unk020c4238;
 struct Unkov011_0215ad94;
-struct Unkov011_0215ad94Y;
-
-struct Unkov011_0215ad94Y {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ s32 pad_0c[24];
-};
 
 extern s32 data_ov011_0215b3c0;
 

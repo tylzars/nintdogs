@@ -150,7 +150,6 @@ void func_0209e178(void);
 
 #include "screen_data_unpack.h"
 
-struct Unk0209ff1cZ;
 struct Unk02102d24W;
 struct Unk02123cfc_108;
 struct Unk0214cf5cB;
@@ -166,10 +165,6 @@ struct Unk0209e17cB {
     /* 0 */ char *mUnk_00;
     /* 4 */ char *mUnk_04;
     /* 8 */ char *mUnk_08;
-};
-
-struct Unk0209ff1cZ {
-    /* 0 */ u8 pad_00[0x2];
 };
 
 struct Unk02102d24W {

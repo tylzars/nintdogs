@@ -3,18 +3,8 @@
 #include "types.h"
 
 struct RectTable;
-struct Unk020fd6e4Y;
-struct Unk020fd6e4Z;
 struct Unk020fd7f4;
 struct Unk0215a020;
-
-struct Unk020fd6e4Z {
-    /* 0 */ u16 mUnk_00[32];
-};
-
-struct Unk020fd6e4Y {
-    /* 0 */ struct Unk020fd6e4Z mUnk_00[1];
-};
 
 struct Unk0215a020 {
     /* 0 */ u16 *mUnk_00;

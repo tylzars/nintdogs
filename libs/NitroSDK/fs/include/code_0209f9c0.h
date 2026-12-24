@@ -12,5 +12,4 @@ struct Unk0209f9c0Z {
 };
 
 void func_0209f9c0(struct Unk0209f9c0Z *a0);
-struct Unk0209f9c0Z;
 void func_0209f9c0(struct Unk0209f9c0Z *a0);

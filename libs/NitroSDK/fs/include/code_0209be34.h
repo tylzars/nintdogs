@@ -127,7 +127,6 @@ void func_0209be4c(void);
 void func_0209be50(struct Unk0209ba74 *a0);
 
 struct Unk0209c42cX;
-struct Unk0209ba74;
 
 struct Unk0209c42cX {
     /* 0 */ u16 mUnk_00;
@@ -140,9 +139,7 @@ void func_0209c42c(struct Unk0209ba74 *a0);
 
 #include "code_02085d14.h"
 
-struct Unk0209ba74;
 struct Unk0209cfb4Y;
-struct Unk020f240cT;
 
 struct Unk0209cfb4Y {
     /* 0 */ u16 mUnk_00;

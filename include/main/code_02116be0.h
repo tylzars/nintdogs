@@ -15,7 +15,6 @@ struct Unk0207d42cB;
 struct Unk02115e58;
 struct Unk02117310;
 struct Unk02116be0;
-struct Unk02117310D;
 struct Unkov006_02162ef8C;
 
 struct Unk02117310 {
@@ -32,12 +31,6 @@ struct Unk02117310 {
     /* 20c */ s32 (*mUnk_20c)();
     /* 210 */ u8 pad_210[0x4];
     /* 214 */ struct Unk02116be0 *mUnk_214;
-};
-
-struct Unk02117310D {
-    /* 0 */ u8 pad_00[0x8];
-    /* 8 */ u8 mUnk_08[0x2];
-    /* a */ u16 mUnk_0a;
 };
 
 extern const u16 data_021317bc[][4];

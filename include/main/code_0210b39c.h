@@ -14,7 +14,6 @@ struct Unk0210b9e8X;
 struct Unk0210c360B;
 struct Unk0210c360C;
 struct Unk0210c360D;
-struct Unk021249c8;
 
 struct Unk0210b9e8X {
     /* 0 */ s32 mUnk_00[11];
@@ -64,8 +63,6 @@ void func_0210b9e8(struct Unk021249c8 *a0);
 void func_0210bcb8(struct Unk021249c8 *a0);
 void func_0210bd2c(struct Unk021249c8 *a0);
 
-struct Unk0206ab00;
-struct Unk021249c8;
 struct Unk020a85bc;
 struct Unk020ab798;
 struct Unk020ab798B;
@@ -73,8 +70,6 @@ struct Unk020b114c;
 struct Unk020b114cB;
 struct Unk020c3b60;
 struct Unk0210c360;
-struct Unk021249c8;
-struct Unk0210b9e8X;
 
 extern const u8 data_02131664[];
 

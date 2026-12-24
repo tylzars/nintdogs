@@ -7,8 +7,6 @@ struct Unk020138fcB;
 struct Unkov005_02160eccW;
 struct Unk02081174;
 struct Unkov005_02161530B;
-struct Unkov005_02161768S;
-struct Unkov005_02161768W;
 
 struct Unkov005_02160eccW {
     /* 0 */ Vec3 mUnk_00;
@@ -27,16 +25,6 @@ struct Unkov005_02161530B {
     /* 20 */ u8 pad_20[0xc];
     /* 2c */ u16 mUnk_2c;
     /* 2e */ u16 mUnk_2e;
-};
-
-struct Unkov005_02161768S {
-    /* 0 */ Vec3 mUnk_00;
-    /* c */ s32 pad_0c[3];
-};
-
-struct Unkov005_02161768W {
-    /* 0 */ Vec3 mUnk_00;
-    /* c */ s32 pad_0c[3];
 };
 
 extern const s32 data_ov005_02165ce8[];

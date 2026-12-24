@@ -110,8 +110,6 @@ s32 func_020c01fc(void (*a0)(), void *a1);
 #include "code_0206dc00.h"
 #include "code_0206f6c4.h"
 
-struct Unk020bde30;
-struct Unk020bfff4;
 struct Unk020c0278;
 struct Unk020c02d0;
 struct Unk020c0410;
@@ -119,8 +117,6 @@ struct Unk020c046c;
 struct Unk020c0514;
 struct Unk020c056c;
 struct Unk020c1028B;
-struct Unk02155680;
-struct Unk021556e0;
 struct Unk02156ec0;
 
 struct Unk020c02d0 {
@@ -196,12 +192,6 @@ struct Unk02155680 *func_020c0828(void);
 ParentParameter *func_020c0834(void);
 void func_020c0840(void);
 void func_020c0898(void);
-struct Unk02155680;
-struct Unk021556e0;
-struct Unk020c056c;
-struct Unk020c0514;
-struct Unk020c046c;
-struct Unk020c0410;
 void func_020c0840(void);
 struct Unk02155680 *func_020c0828(void);
 struct Unk021556e0 *func_020c081c(void);

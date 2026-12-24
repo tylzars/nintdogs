@@ -21,7 +21,6 @@ void func_020ef7b8(struct Unk020efe44 *a0);
 
 #include "code_0209d0ac.h"
 
-struct Unk020efe44;
 struct Unk020f05e0;
 struct Unk02107b64;
 struct Unk02107f2c;
@@ -106,9 +105,7 @@ struct Unk020f0cb4X;
 struct Unk020f0cb4Y;
 struct Unk020f0cb4Z;
 struct Unk020f107cX;
-struct Unk020ff1b4Y;
 struct Unk02159eb8;
-struct Unk02145f98B;
 
 struct Unk020f0cb4Z {
     /* 0 */ s32 mUnk_00;

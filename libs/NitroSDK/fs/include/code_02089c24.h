@@ -44,7 +44,6 @@ s32 func_02089c5c(Vec3 *a0);
 s32 func_02089c24(Vec3 *a0);
 
 struct NNSSndSeqPlayer;
-struct Unk0208ad24;
 struct Unk02154300;
 
 struct Unk02154300 *func_0208c130(void);

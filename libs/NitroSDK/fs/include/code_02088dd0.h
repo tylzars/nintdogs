@@ -4,25 +4,11 @@
 #include "code_020703a4.h"
 #include "main/code_020208f4.h"
 
-struct Unk02071e38;
-struct Unk0207d1a0;
 struct Unk020992dcB;
 struct Unk020ca3a8;
 struct Unk02154228;
 struct NNSSndSeqPlayer;
 struct Unk0215422c;
-
-struct Unk0207d1a0 {
-    /* 0 */ struct Unk020ca3a8 *mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ u16 mUnk_08;
-    /* a */ u16 mUnk_0a;
-};
-
-struct Unk02071e38 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ struct Unk0207d1a0 mUnk_04;
-};
 
 struct Unk020992dcB {
     /* 0 */ s16 mUnk_00;
@@ -81,8 +67,6 @@ s32 func_02088ecc(void);
 struct Unk02097a2c;
 struct Unk020992dcV;
 struct Unk020992dcW;
-struct Unk02154228;
-struct Unk0215422c;
 struct Unk02154300;
 struct Unk0215433c;
 struct Unk02154350;
@@ -173,8 +157,6 @@ extern NNSSndArc data_02154270;
 
 void func_02089a4c(struct Unk0207d42cB **a0);
 
-struct Unk02089ccc;
-struct Unk0208a2b4;
 struct Unk0208a664B;
 struct Unk0208a824B;
 struct Unk0208a824C;
@@ -212,12 +194,8 @@ extern const struct Unk021293b0 data_021293b0[];
 #include "data_0212941c.h"
 #include "code_02070c3c.h"
 
-struct Unk0208ad24;
-
 extern u16 data_0213ce94;
 
-struct NNSSndSeqPlayer;
-struct Unk0208ad24;
 struct Unk0208bad4D;
 struct Unk0208c298;
 
@@ -236,8 +214,6 @@ struct Unk0208bad4D {
     /* 4 */ s32 mUnk_04;
     /* 8 */ struct Unk0208c298 mUnk_08[];
 };
-
-struct Unk0208ad24;
 
 struct Unk0208bad4U;
 struct Unk0208bad4V;

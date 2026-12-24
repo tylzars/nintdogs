@@ -26,11 +26,7 @@ struct Unk021249c8;
 
 struct Unk021249c8 *func_020dcbf0(void *a0, s32 a1);
 
-struct Unk0203b934_108;
-
 void func_020dd924(struct Unk0203b934_108 *a0);
-
-struct Unk0203b934_108;
 
 extern s16 data_02159e90;
 

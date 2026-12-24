@@ -84,13 +84,8 @@ void func_0208e718(s32 a0);
 void func_0208e7a4(s32 a0);
 
 struct Unk020e2924Z;
-struct Unk0215433c;
 
 extern u16 data_02154460;
-
-struct NNSSndSeqPlayer;
-struct Unk0215433c;
-struct Unk02154350;
 
 extern struct NNSSndSeqPlayer *data_02154464;
 extern struct NNSSndSeqPlayer *data_02154468[];

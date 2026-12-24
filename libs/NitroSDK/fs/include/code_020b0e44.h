@@ -9,8 +9,6 @@
 
 struct Unk020a85bc;
 struct Unk020ab798;
-struct Unk020b103cW;
-struct Unk020b103cX;
 struct Unk020b114c;
 struct Unk020b114cB;
 struct Unk020b114cC;
@@ -24,17 +22,6 @@ struct Unk020b1428B;
 struct Unk020b1428Z;
 struct Unk020c3b60;
 struct Unk021249c8;
-
-struct Unk020b103cW {
-    /* 0 */ Vec3 mUnk_00;
-};
-
-struct Unk020b103cX {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ s32 pad_0c[1];
-};
 
 struct Unk020b114cZ {
     /* 0 */ struct Unk020b114cC mUnk_00;

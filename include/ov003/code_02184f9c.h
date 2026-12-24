@@ -5,12 +5,6 @@
 #include "code_02007de4.h"
 
 struct Unk0200cf88;
-struct Unkov003_02185208Z;
-
-struct Unkov003_02185208Z {
-    /* 0 */ Vec3 mUnk_00;
-    /* c */ s32 pad_0c[3];
-};
 
 void func_ov003_02184f9c(struct Unk0200cf88 *a0, s32 a1);
 void func_ov003_021851a8(struct Unk0200cf88 *a0, s32 a1, s32 a2);

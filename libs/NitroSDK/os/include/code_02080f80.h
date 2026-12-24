@@ -6,7 +6,6 @@
 #include "fixed_vector_math_4.h"
 
 struct Unk02080fe4Y;
-struct Unk02080fe4Z;
 struct Unk02081174;
 struct Unk02081c64;
 struct Unk02081da4;
@@ -45,14 +44,6 @@ struct Unk02080fe4Y {
     /* 4 */ u8 mUnk_04;
     /* 5 */ u8 pad_05[0x7];
     /* c */ u8 mUnk_0c[0xc];
-};
-
-struct Unk02080fe4Z {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 *mUnk_04;
-    /* 08 */ void *mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ void *mUnk_10;
 };
 
 struct Unk02081c64 {

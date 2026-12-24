@@ -48,7 +48,6 @@ void func_02101844(struct Unk021018d0Y *a0);
 struct Unk0215a028;
 struct Unk020ff1b4Y;
 struct Unk020fbf44B;
-struct Unk021018d0Y;
 struct Unk02101df8;
 struct Unk02145f98B;
 

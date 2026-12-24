@@ -27,7 +27,6 @@ s32 func_02090d30(struct Unk0200cf88 *a0);
 #include "data_02129424.h"
 #include "data_0212941c.h"
 
-struct Unk0200cf88;
 struct NNSSndSeqPlayer;
 struct Unk02091784;
 struct Unk02091f0cZ;

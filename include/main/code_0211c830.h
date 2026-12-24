@@ -24,8 +24,6 @@ extern const s32 data_021318a0[];
 
 void func_0211d2d8(void);
 
-struct Unk0215a080;
-
 void func_0211d8f4(s32 a0, s32 a1, s32 *a2, s32 *a3);
 struct Unk0215a080 **func_0211da1c(void);
 

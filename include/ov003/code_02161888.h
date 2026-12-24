@@ -3,7 +3,6 @@
 #include "types.h"
 
 struct Unk0200cf88;
-struct Unk0200cf88;
 
 void func_ov003_02161888(struct Unk0200cf88 *a0);
 void func_ov003_02161948(struct Unk0200cf88 *a0);

@@ -138,15 +138,3 @@ void func_02097004(s16 *a0, s32 a1, struct Unk021549e4 *a2) {
     }
     a2->mUnk_08 = v1;
 }
-
-struct Unk02096518 {
-    struct Unk02154664B *mUnk_00;
-};
-
-struct Unk0209582c {
-    s32 mUnk_00;
-};
-
-struct Unk020958c8 {
-    struct Unk02154664B *mUnk_00;
-};

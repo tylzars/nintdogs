@@ -10,7 +10,6 @@ void func_020ae7b8(struct Unk020aef68 *a0);
 
 #include "code_020aa218.h"
 
-struct Unk020aef68;
 struct Unk020b2188;
 
 struct Unk020b2188 {

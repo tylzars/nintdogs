@@ -5,7 +5,6 @@
 #include "code_02007de4.h"
 
 struct Unk0200cf88;
-struct Unkov003_0218927c;
 struct Unkov003_021987f0;
 struct Unkov003_021987fc;
 

@@ -72,7 +72,6 @@ void func_0211e344(struct Unk0211fa88 *a0);
 void func_0211f268(void);
 void func_0211f26c(void);
 
-struct Unk0211fa88;
 struct Unk02145f98B;
 
 extern const u8 data_02131990[];

@@ -9,11 +9,6 @@
 #include "code_02071050.h"
 
 struct Unk0207353cZ;
-struct Unk020737fc;
-struct Unk0207e154;
-struct Unk0207e154B;
-struct Unk0207e2b0;
-struct Unk02087880;
 struct Unk02087e90;
 struct Unk02087f84;
 struct Unk021508e8;
@@ -21,31 +16,6 @@ struct Unk021508e8;
 struct Unk0207353cZ {
     /* 0 */ s32 pad_00[2];
     /* 8 */ struct Unk021508e8 *mUnk_08;
-};
-
-struct Unk0207e154B {
-    /* 0 */ u8 pad_00[0x1];
-};
-
-struct Unk0207e154 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ struct Unk0207e154B mUnk_08;
-    /* 9 */ u8 pad_09[0x3];
-    /* c */ u8 mUnk_0c[0x4];
-};
-
-struct Unk0207e2b0 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ u16 mUnk_04;
-    /* 6 */ u16 mUnk_06;
-    /* 8 */ u8 pad_08[0x4];
-    /* c */ u16 mUnk_0c;
-    /* e */ u16 mUnk_0e;
-};
-
-struct Unk02087880 {
-    /* 0 */ u8 pad_00[0x1];
 };
 
 struct Unk02087e90 {
