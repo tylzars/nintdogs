@@ -42,7 +42,7 @@ void func_020f1758(s32 a0, struct Unk02085ce8 *a1, s32 a2, s32 a3, s32 a4, s32 a
     b34.mUnk_00_c = v1->mUnk_02_c;
     b34.mUnk_00_e = v1->mUnk_02_e;
     func_020f2254(a0, func_020f21e4(a0, a2), v1->mUnk_06_8);
-    func_020f2a18(a0, v2, a2, b32, b34, v1->mUnk_04, v1->mUnk_05, a6, v1->mUnk_06, -1, -1, 0);
+    func_020f2a18(a0, v2, a2, b32, b34, v1->mUnk_04, v1->mUnk_05, (u16 *) a6, v1->mUnk_06, -1, -1, 0);
 }
 
 // non-matching: size, frame: push with fp, mov fp, sp and mov sp, r5 vs no frame pointer; 12 bytes larger
@@ -61,7 +61,7 @@ void func_020f15d0(s32 a0, struct Unk02085ce8 *a1, s32 a2, s32 a3, s32 a4, s32 a
     b34.mUnk_00_c = v1->mUnk_02_c;
     b34.mUnk_00_e = v1->mUnk_02_e;
     func_020f2254(a0, func_020f21e4(a0, a2), v1->mUnk_06_8);
-    func_020f2a18(a0, v2, a2, b32, b34, v1->mUnk_04, v1->mUnk_05, a7, v1->mUnk_06, -1, a4, 0);
+    func_020f2a18(a0, v2, a2, b32, b34, v1->mUnk_04, v1->mUnk_05, (u16 *) a7, v1->mUnk_06, -1, a4, 0);
 }
 
 // non-matching: size, frame: 24 bytes larger (0x2dc vs 0x2c4); 134 words differ (first +0x4)

@@ -5,10 +5,12 @@
 #include "code_020073e4.h"
 #include "code_0201ca60.h"
 #include "code_0206cbc4.h"
+#include "code_02085c58.h"
 #include "code_02085d14.h"
 #include "code_02085e88.h"
 #include "code_020861e0.h"
 #include "code_0209be34.h"
+#include "main/code_020cba04.h"
 #include "main/code_020d21e4.h"
 #include "main/code_020f0cb4.h"
 #include "main/code_020f240c.h"
@@ -183,8 +185,41 @@ void func_020f2038(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     *(s32 *) ((u8 *) v2 + 0x38) = 1;
 }
 
+s32 func_020f1f90(s32 a0, s32 a1, struct Unk020fdfd4 *a2, u16 a3, u16 a4, u16 a5, u16 a6, u16 a7, u16 a8, u16 a9) {
+    s32 v1;
+    s32 v2;
+    struct Unk020f1e64 *v3;
+    struct Unk020f1f90 *v4;
+
+    v1 = -1;
+    v2 = 0;
+    v3 = &data_02159eb8->mUnk_04;
+    do {
+        if (v3->mUnk_04 == 0) {
+            v3->mUnk_04 = 1;
+            v1 = v2;
+            v3->mUnk_0c = a5;
+            v3->mUnk_0e = a6;
+            v3->mUnk_14 = (a5 * a6) << 5;
+            v3->mUnk_18.mUnk_00 = a1;
+            v4 = &v3->mUnk_18;
+            v4->mUnk_08 = a3;
+            v4->mUnk_0a = a4;
+            v4->mUnk_04 = (u16 *) a2;
+            v4->mUnk_1e = a8;
+            v4->mUnk_1c = a7;
+            v4->mUnk_24 = a9;
+            func_020f1e64(a0, v3);
+            break;
+        }
+        v2++;
+        v3++;
+    } while (v2 < 0x18);
+    return v1;
+}
+
 // non-matching: size, frame: 12 bytes smaller (0x120 vs 0x12c); 37 words differ (first +0xc)
-void func_020f1e64(s32 a0, struct Unk020f1e64Y *a1) {
+void func_020f1e64(s32 a0, struct Unk020f1e64 *a1) {
     s32 v18;
     s32 v17;
     s32 v16;
@@ -204,7 +239,7 @@ void func_020f1e64(s32 a0, struct Unk020f1e64Y *a1) {
     s32 v2;
     struct Unk020f1e64Z *v1;
 
-    v1 = &a1->mUnk_18;
+    v1 = (struct Unk020f1e64Z *) &a1->mUnk_18;
     v2 = v1->mUnk_1e;
     v3 = v1;
     v4 = a1->mUnk_0e;
@@ -238,8 +273,9 @@ void func_020f1e64(s32 a0, struct Unk020f1e64Y *a1) {
         v18 = v3->mUnk_24 << 5;
         v17 += v18 / 2 << 1;
     }
-    a1->mUnk_10 = (struct Unk02007344 *) v17;
-    func_02086528((struct Unk02086528 *) v3->mUnk_0c, a1->mUnk_10, (u16) (v5 << 3), (u16) (v6 << 3), 0, 0);
+    a1->mUnk_10 = (u8 *) v17;
+    func_02086528((struct Unk02086528 *) v3->mUnk_0c, (struct Unk02007344 *) a1->mUnk_10, (u16) (v5 << 3),
+                  (u16) (v6 << 3), 0, 0);
     v3->mUnk_20 = 1;
 }
 
@@ -317,4 +353,64 @@ void func_020f1d00(s32 a0, s32 a1) {
         return;
     }
     func_020f2664(v1, 0);
+}
+
+// non-matching: size, frame: push with fp, mov fp, sp and mov sp, rN around struct arguments vs no frame pointer; 12
+// bytes larger
+void func_020f1ba4(s32 a0, struct Unk02085ce8 *a1, s32 a2, s32 a3, void *a4) {
+    struct Unk02085ce8B *v1;
+    struct Unk020f240cX b32;
+    struct Unk020f240cX b34;
+    struct Unk020f1e64 *v2;
+
+    v1 = func_02085ce8(a1, a3);
+    b32.mUnk_00 = 0;
+    b34.mUnk_00 = 0;
+    b32.mUnk_00_c = v1->mUnk_00_c;
+    b32.mUnk_00_e = v1->mUnk_00_e;
+    v2 = &data_02159eb8->mUnk_04;
+    b34.mUnk_00_c = v1->mUnk_02_c;
+    b34.mUnk_00_e = v1->mUnk_02_e;
+    func_020f2254(a0, func_020f21e4(a0, a2), v1->mUnk_06_8);
+    func_020f2a18(a0, v2, a2, b32, b34, v1->mUnk_04, v1->mUnk_05, a4, v1->mUnk_06, -1, -1, 0);
+}
+
+// non-matching: size, frame: push with fp, mov fp, sp and mov sp, rN around struct arguments vs no frame pointer; 12
+// bytes larger
+void func_020f1a44(s32 a0, struct Unk02085ce8 *a1, s32 a2, s32 a3, void *a4, s32 a5) {
+    struct Unk02085ce8B *v1;
+    struct Unk020f240cX b32;
+    struct Unk020f240cX b34;
+    struct Unk020f1e64 *v2;
+
+    v1 = func_02085ce8(a1, a3);
+    b32.mUnk_00 = 0;
+    b34.mUnk_00 = 0;
+    b32.mUnk_00_c = v1->mUnk_00_c;
+    b32.mUnk_00_e = v1->mUnk_00_e;
+    v2 = &data_02159eb8->mUnk_04;
+    b34.mUnk_00_c = v1->mUnk_02_c;
+    b34.mUnk_00_e = v1->mUnk_02_e;
+    func_020f2254(a0, func_020f21e4(a0, a2), v1->mUnk_06_8);
+    func_020f2a18(a0, v2, a2, b32, b34, v1->mUnk_04, v1->mUnk_05, a4, v1->mUnk_06, -1, a5, 0);
+}
+
+// non-matching: size, frame: push with fp, mov fp, sp and mov sp, rN around struct arguments vs no frame pointer; 12
+// bytes larger
+void func_020f18dc(s32 a0, struct Unk02085ce8 *a1, s32 a2, s32 a3, struct Unk020cb9f8 *a4, s32 a5, u16 *a6, s32 a7) {
+    struct Unk02085ce8B *v1;
+    struct Unk020f240cX b32;
+    struct Unk020f240cX b34;
+    struct Unk020f1e64 *v2;
+
+    v1 = func_02085ce8(a1, a3);
+    b32.mUnk_00 = 0;
+    b34.mUnk_00 = 0;
+    b32.mUnk_00_c = v1->mUnk_00_c;
+    b32.mUnk_00_e = v1->mUnk_00_e;
+    v2 = &data_02159eb8->mUnk_04;
+    b34.mUnk_00_c = v1->mUnk_02_c;
+    b34.mUnk_00_e = v1->mUnk_02_e;
+    func_020f2254(a0, func_020f21e4(a0, a2), v1->mUnk_06_8);
+    func_020f2a18(a0, v2, a2, b32, b34, v1->mUnk_04, v1->mUnk_05, func_020cbbe8(a4, a5, a6), v1->mUnk_06, -1, -1, a7);
 }

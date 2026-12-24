@@ -370,7 +370,7 @@ struct Unk020f3414 {
     /* 008 */ s32 mUnk_08;
     /* 00c */ s32 mUnk_0c;
     /* 010 */ s32 pad_10[1];
-    /* 014 */ struct Unk020edc34 *mUnk_14;
+    /* 014 */ s32 mUnk_14;
     /* 018 */ s32 mUnk_18;
     /* 01c */ s32 mUnk_1c;
     /* 020 */ s32 pad_20[10];
