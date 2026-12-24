@@ -77,7 +77,7 @@ void func_02028fd4(void *a0, s32 a1, s32 a2) {
     v1->mUnk_a5 = a2;
 }
 
-void func_02028ec4(struct Unk02028ec4 *a0, s32 a1, s32 a2) {
+void func_02028ec4(struct Unk0200cf88 *a0, s32 a1, s32 a2) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -113,7 +113,7 @@ void func_02028ec4(struct Unk02028ec4 *a0, s32 a1, s32 a2) {
         return;
     }
     a0->mUnk_a8 = 0;
-    a0->mUnk_112 = 0;
+    a0->mUnk_100.mUnk_12 = 0;
     a0->mUnk_f0 = a1;
     a0->mUnk_a5 = a2;
 }

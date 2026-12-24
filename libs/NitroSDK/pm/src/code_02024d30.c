@@ -96,7 +96,7 @@ s32 func_02024e30(struct Unk0200e790 *a0, s32 a1, s32 a2) {
     return 0;
 }
 
-s32 func_02024d30(struct Unk02024d30Z *a0, s32 a1, s32 a2, s32 a3) {
+s32 func_02024d30(struct Unk0200cf88 *a0, s32 a1, s32 a2, s32 a3) {
     if (func_02024f08_inline((struct Unk02025bfc *) a0, a1)) {
         if (func_02024e30_inline((struct Unk02025bfc *) a0, a2)) {
             func_02024fe0_inline((struct Unk0200e890 *) a0, a3);

@@ -162,13 +162,13 @@ void func_ov003_0217bda0(struct Unk0200cf88 *a0, s32 a1, s32 a2) {
         v9 = func_ov003_0217b5e4_inline(3);
         switch (v9) {
             case 0:
-                func_02028ec4((struct Unk02028ec4 *) a0, 0x3e, 2);
+                func_02028ec4(a0, 0x3e, 2);
                 break;
             case 1:
-                func_02028ec4((struct Unk02028ec4 *) a0, 0x3f, 2);
+                func_02028ec4(a0, 0x3f, 2);
                 break;
             case 2:
-                func_02028ec4((struct Unk02028ec4 *) a0, 0x40, 2);
+                func_02028ec4(a0, 0x40, 2);
                 break;
         }
     }

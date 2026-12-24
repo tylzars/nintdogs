@@ -144,7 +144,8 @@ struct Unkov003_02177c58 {
     /* 08 */ u16 mUnk_08;
     /* 0a */ u8 pad_0a[0x8];
     /* 12 */ u16 mUnk_12;
-    /* 14 */ u8 pad_14[0x6];
+    /* 14 */ u8 pad_14[0x4];
+    /* 18 */ u16 mUnk_18;
     /* 1a */ u16 mUnk_1a;
     /* 1c */ u16 mUnk_1c;
     /* 1e */ u16 mUnk_1e;

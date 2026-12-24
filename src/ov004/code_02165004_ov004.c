@@ -141,7 +141,7 @@ void func_ov004_02165840(struct Unk0200cf88 *a0) {
             v8 = 0;
         } else {
             func_020427d4(a0->mUnk_88);
-            func_02028ec4((struct Unk02028ec4 *) a0, 0x53, 1);
+            func_02028ec4(a0, 0x53, 1);
             func_0203e5e8(a0, 0x47b);
             v8 = 1;
         }

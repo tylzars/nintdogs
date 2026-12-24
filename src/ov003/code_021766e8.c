@@ -123,10 +123,10 @@ void func_ov003_02176e10(struct Unk0200cf88 *a0, s32 a1) {
             }
             if (a0->mUnk_46c == 5) {
                 v3 = func_02028114(a0);
-                func_02024d30((struct Unk02024d30Z *) a0, 8, 0x1a, (s32) (((s64) v3 * 0x13e + 0x800) >> 12));
+                func_02024d30(a0, 8, 0x1a, (s32) (((s64) v3 * 0x13e + 0x800) >> 12));
             } else {
                 v4 = func_02028114(a0);
-                func_02024d30((struct Unk02024d30Z *) a0, 8, 0x1a, -(s32) (((s64) v4 * 0x13e + 0x800) >> 12));
+                func_02024d30(a0, 8, 0x1a, -(s32) (((s64) v4 * 0x13e + 0x800) >> 12));
             }
             if (func_0203535c((struct Unk02025bfc *) a0) != 0) {
                 func_0203e5ac((struct Unk0202644c *) a0, 0, 0x17f);

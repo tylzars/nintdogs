@@ -150,10 +150,10 @@ s32 func_0204cfa8(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1) {
                 }
                 if (a0->mUnk_46c == 4) {
                     v5 = func_02028114(a0);
-                    func_02024d30((struct Unk02024d30Z *) a0, 8, 0x1a, (s32) (((s64) v5 * 0x13e + 0x800) >> 12));
+                    func_02024d30(a0, 8, 0x1a, (s32) (((s64) v5 * 0x13e + 0x800) >> 12));
                 } else {
                     v6 = func_02028114(a0);
-                    func_02024d30((struct Unk02024d30Z *) a0, 8, 0x1a, -(s32) (((s64) v6 * 0x13e + 0x800) >> 12));
+                    func_02024d30(a0, 8, 0x1a, -(s32) (((s64) v6 * 0x13e + 0x800) >> 12));
                 }
                 if (func_0203535c((struct Unk02025bfc *) a0) != 0) {
                     func_0204d40c((struct Unk0202644c *) a0);

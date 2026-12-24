@@ -9,7 +9,6 @@ struct Unk021249c8;
 struct Unk0200cf88;
 struct Unk02025bfc;
 struct Unk0202644c;
-struct Unk02028ec4;
 struct Unk02029144;
 struct Unk02027f7c;
 struct Unk0203e1d4;
@@ -147,7 +146,7 @@ extern struct Unk0213aa4c data_0213aa4c[];
 extern struct Unk0213aa4c data_0213aa58[];
 
 void func_0203de80(struct Unk02029144 *a0);
-void func_0203df68(struct Unk02028ec4 *a0, s32 a1);
+void func_0203df68(struct Unk0200cf88 *a0, s32 a1);
 void func_0203dfa0(struct Unk02025bfc *a0, s32 a1);
 void func_0203e138(struct Unk0203e1d4 *a0, s32 a1);
 void func_0203e1d4(struct Unk0203e1d4 *a0);

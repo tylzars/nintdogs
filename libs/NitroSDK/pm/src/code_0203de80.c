@@ -340,7 +340,7 @@ void func_0203dfa0(struct Unk02025bfc *a0, s32 a1) {
     }
 }
 
-void func_0203df68(struct Unk02028ec4 *a0, s32 a1) {
+void func_0203df68(struct Unk0200cf88 *a0, s32 a1) {
     if (a1 < 0) {
         return;
     }
@@ -349,8 +349,8 @@ void func_0203df68(struct Unk02028ec4 *a0, s32 a1) {
     }
     a0->mUnk_a3 = 1;
     a0->mUnk_f8 = a1;
-    a0->mUnk_118 = 0xb4;
-    a0->mUnk_11e = 0;
+    a0->mUnk_100.mUnk_18 = 0xb4;
+    a0->mUnk_100.mUnk_1e = 0;
 }
 
 static inline struct Unk02027f7c *func_0203de80_inline2(struct Unk02027f7c *a0) {

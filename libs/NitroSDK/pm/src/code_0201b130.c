@@ -27,11 +27,11 @@ void func_0201bc54(struct Unk0200cf88 *a0, s32 a1) {
         func_0202507c((struct Unk02025bfc *) a0, 0x2a, 0x3c, (s32) (((s64) v2 * 0x64 + 0x800) >> 12));
     }
     v3 = func_02028114(a0);
-    if (func_02024d30((struct Unk02024d30Z *) a0, 6, 0x1c, a1 * (s32) (((s64) v3 * 0x5d + 0x800) >> 12)) != 0) {
+    if (func_02024d30(a0, 6, 0x1c, a1 * (s32) (((s64) v3 * 0x5d + 0x800) >> 12)) != 0) {
         return;
     }
     v4 = func_02028114(a0);
-    func_02024d30((struct Unk02024d30Z *) a0, 0x2b, 0x42, a1 * (s32) (((s64) v4 * -0x1a5 + 0x800) >> 12));
+    func_02024d30(a0, 0x2b, 0x42, a1 * (s32) (((s64) v4 * -0x1a5 + 0x800) >> 12));
 }
 
 void func_0201ba30(struct Unk0200cf88 *a0) {
@@ -51,9 +51,9 @@ void func_0201ba30(struct Unk0200cf88 *a0) {
         func_0202507c((struct Unk02025bfc *) a0, 0x2a, 0x3c, (s32) (((s64) v2 * 0x64 + 0x800) >> 12));
     }
     v3 = func_02028114(a0);
-    if (func_02024d30((struct Unk02024d30Z *) a0, 6, 0x1c, -(s32) (((s64) v3 * 0x5d + 0x800) >> 12)) == 0) {
+    if (func_02024d30(a0, 6, 0x1c, -(s32) (((s64) v3 * 0x5d + 0x800) >> 12)) == 0) {
         v4 = func_02028114(a0);
-        func_02024d30((struct Unk02024d30Z *) a0, 0x2b, 0x42, -(s32) (((s64) v4 * -0x1a5 + 0x800) >> 12));
+        func_02024d30(a0, 0x2b, 0x42, -(s32) (((s64) v4 * -0x1a5 + 0x800) >> 12));
     }
     if (func_02026fd0(a0) != 0) {
         data_02139a24.mUnk_10(a0);
@@ -108,9 +108,9 @@ void func_0201b814(struct Unk0200cf88 *a0) {
         func_0202507c((struct Unk02025bfc *) a0, 0x2a, 0x3c, (s32) (((s64) v2 * 0x64 + 0x800) >> 12));
     }
     v3 = func_02028114(a0);
-    if (func_02024d30((struct Unk02024d30Z *) a0, 6, 0x1c, (s32) (((s64) v3 * 0x5d + 0x800) >> 12)) == 0) {
+    if (func_02024d30(a0, 6, 0x1c, (s32) (((s64) v3 * 0x5d + 0x800) >> 12)) == 0) {
         v4 = func_02028114(a0);
-        func_02024d30((struct Unk02024d30Z *) a0, 0x2b, 0x42, (s32) (((s64) v4 * -0x1a5 + 0x800) >> 12));
+        func_02024d30(a0, 0x2b, 0x42, (s32) (((s64) v4 * -0x1a5 + 0x800) >> 12));
     }
     if (func_02026fd0(a0) != 0) {
         data_02139a24.mUnk_14(a0);
