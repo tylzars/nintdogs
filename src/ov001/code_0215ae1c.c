@@ -183,8 +183,8 @@ static inline void *func_ov001_0215ae1c_inline(struct Unk0207d42cB **a0, char *a
     u8 b0[10];
     char b1[64];
 
-    func_0205ece8(b0, 0x40, "Sub/");
-    func_0205ece8(b1, 0x40, "TrainingBook/%s%s", b0, a1);
+    snprintf(b0, 0x40, "Sub/");
+    snprintf(b1, 0x40, "TrainingBook/%s%s", b0, a1);
     return func_020c79a0(a0, b1);
 }
 
@@ -192,8 +192,8 @@ static inline void *func_ov001_0215ae1c_inline2(struct Unk0207d42cB **a0, char *
     u8 b0[10];
     char b1[64];
 
-    func_0205ece8(b0, 0x40, a2);
-    func_0205ece8(b1, 0x40, "TrainingBook/%s%s", b0, a1);
+    snprintf(b0, 0x40, a2);
+    snprintf(b1, 0x40, "TrainingBook/%s%s", b0, a1);
     return func_020c79a0(a0, b1);
 }
 
@@ -298,15 +298,15 @@ void func_ov001_0215ae1c(struct Unk0207d42cB **a0, s32 a1) {
             if ((data_ov001_0215c540->mUnk_c1a4 + data_ov001_0215c244[data_ov001_0215c540->mUnk_00][i])[j] == 0) {
                 struct Unkov001_0215c2e8 b116 = {{"disc_", "agility_", "contest_", "trick_", "care_", "net_"}};
 
-                func_0205ece8(b52, 0x40, "%s%02d_%02d_LZ.bin", b116.mUnk_00[data_ov001_0215c540->mUnk_00],
-                              data_ov001_0215c244[data_ov001_0215c540->mUnk_00][i] + 1, j + 1);
+                snprintf(b52, 0x40, "%s%02d_%02d_LZ.bin", b116.mUnk_00[data_ov001_0215c540->mUnk_00],
+                         data_ov001_0215c244[data_ov001_0215c540->mUnk_00][i] + 1, j + 1);
                 NNS_FndRecordStateForFrmHeap((NNSFndHeapHandle) data_ov001_0215c540->mUnk_c1e0, 0x4e544248);
                 UncompressToHalfwords(
                     func_ov001_0215ae1c_inline2(data_ov001_0215c540->mUnk_c1e0, b52, "Main/"),
                     (data_ov001_0215c540->mUnk_c16c + data_ov001_0215c244[data_ov001_0215c540->mUnk_00][i])[j]);
                 NNS_FndFreeByStateToFrmHeap((NNSFndHeapHandle) data_ov001_0215c540->mUnk_c1e0, 0x4e544248);
-                func_0205ece8(b52, 0x40, "%s%02d_%02d.ntfp", b116.mUnk_00[data_ov001_0215c540->mUnk_00],
-                              data_ov001_0215c244[data_ov001_0215c540->mUnk_00][i] + 1, j + 1);
+                snprintf(b52, 0x40, "%s%02d_%02d.ntfp", b116.mUnk_00[data_ov001_0215c540->mUnk_00],
+                         data_ov001_0215c244[data_ov001_0215c540->mUnk_00][i] + 1, j + 1);
                 (data_ov001_0215c540->mUnk_c1a4 + data_ov001_0215c244[data_ov001_0215c540->mUnk_00][i])[j] =
                     func_ov001_0215ae1c_inline2(data_ov001_0215c540->mUnk_c1e0, b52, "Main/");
             }

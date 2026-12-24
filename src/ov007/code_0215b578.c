@@ -275,7 +275,7 @@ s32 func_ov007_0215c7d4(void) {
     enum { func_ov007_0215c7d4_enum } v1;
 
     v1 = (s32) data_ov007_0215e7fc->mUnk_12e;
-    return func_0205ebd4((u8 *) func_020c081c() + 4, (void *) v1, 6) != 0;
+    return memcmp((u8 *) func_020c081c() + 4, (void *) v1, 6) != 0;
 }
 
 void func_ov007_0215c7b8(void) {

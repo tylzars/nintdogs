@@ -2,8 +2,8 @@
 #include "code_0205eb60.h"
 
 char data_0213c7f4[4] = "%T";
-CharConversionFunctions data_0213c800 = {(int (*)(u16 *, const char *, u32)) func_0205eb98,
-                                         (int (*)(char *, u16)) func_0205eb60};
+CharConversionFunctions data_0213c800 = {(int (*)(u16 *, const char *, u32)) MbtowcSingleByte,
+                                         (int (*)(char *, u16)) WctombSingleByte};
 char data_0213c7f8[8] = "AM|PM";
 char data_0213c808[12] = "%m/%d/%y";
 CharConversion gCharConversion = {data_0213c84c, &data_0213c83c, &data_0213c800};

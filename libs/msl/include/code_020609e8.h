@@ -3,5 +3,5 @@
 #include "types.h"
 #include "code_0205ee34.h"
 
-char *func_020609e8(s64 a0, char *a1, Unk0205ee34 a2);
-char *func_02060e2c(s32 a0, char *a1, Unk0205ee34 a2);
+char *FormatInt64(s64 value, char *end, FmtSpec spec);
+char *FormatInt32(s32 value, char *end, FmtSpec spec);

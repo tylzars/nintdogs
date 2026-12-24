@@ -269,7 +269,7 @@ void func_ov007_0215d368(void) {
                 func_020cecdc();
             }
             if (func_ov007_0215cc8c() != 0) {
-                if (func_0205ebd4(data_ov007_0215e8d0->mUnk_74f2, (u8 *) func_020c081c() + 4, 6) == 0) {
+                if (memcmp(data_ov007_0215e8d0->mUnk_74f2, (u8 *) func_020c081c() + 4, 6) == 0) {
                     func_ov007_0215d548(2);
                 }
                 if (func_ov007_0215cc10() != 0) {

@@ -109,16 +109,16 @@ s32 func_0211dae4(void *a0, s32 a1) {
             if (v11 != 0 && data_0214b59c[v5][v7] != 0) {
                 if (v5 == 2 && data_02131880[v7] != 0) {
                     if (func_02112af0(1) == 1) {
-                        func_0205ece8(b72, 0x40, "/Field/%s1.nsbmd", data_0214b59c[v5][v7]);
+                        snprintf(b72, 0x40, "/Field/%s1.nsbmd", data_0214b59c[v5][v7]);
                     } else {
-                        func_0205ece8(b72, 0x40, "/Field/%s2.nsbmd", data_0214b59c[v5][v7]);
+                        snprintf(b72, 0x40, "/Field/%s2.nsbmd", data_0214b59c[v5][v7]);
                     }
                 } else {
-                    func_0205ece8(b72, 0x40, "/Field/%s.nsbmd", data_0214b59c[v5][v7]);
+                    snprintf(b72, 0x40, "/Field/%s.nsbmd", data_0214b59c[v5][v7]);
                 }
                 b136[v5][v7] = func_020ca3a8(a0, func_020c7020(a0, b72));
                 if (data_021318ac[v5][v7] != 0) {
-                    func_0205ece8(b72, 0x40, "/Field/%s.nsbma", data_0214b59c[v5][v7]);
+                    snprintf(b72, 0x40, "/Field/%s.nsbma", data_0214b59c[v5][v7]);
                     b232[v5][v7] = func_020c6f9c(a0, b72);
                 }
             } else {

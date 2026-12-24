@@ -10,5 +10,5 @@ extern s32 data_0214da90;
 extern s32 data_0214da94;
 extern void (*data_0214da98[])(void);
 
-void func_0205e3e8();
-void func_0205e51c(s32 a0);
+void ExitTail();
+void exit(s32 status);

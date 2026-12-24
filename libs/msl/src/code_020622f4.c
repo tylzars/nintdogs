@@ -4,15 +4,15 @@
 
 #pragma dont_reuse_strings off
 
-static inline s32 func_020623d8_inline(double a0) {
-    switch (__HI(a0) & DOUBLE_EXPONENT_MASK) {
+static inline s32 DigitsFpclassifyd(double value) {
+    switch (__HI(value) & DOUBLE_EXPONENT_MASK) {
         case DOUBLE_EXPONENT_MASK:
-            if ((__HI(a0) & DOUBLE_HIGH_MANTISSA_MASK) != 0 || __LO(a0) != 0) {
+            if ((__HI(value) & DOUBLE_HIGH_MANTISSA_MASK) != 0 || __LO(value) != 0) {
                 return FP_NAN;
             }
             return FP_INFINITE;
         case 0:
-            if ((__HI(a0) & DOUBLE_HIGH_MANTISSA_MASK) != 0 || __LO(a0) != 0) {
+            if ((__HI(value) & DOUBLE_HIGH_MANTISSA_MASK) != 0 || __LO(value) != 0) {
                 return FP_SUBNORMAL;
             }
             return FP_ZERO;
@@ -20,227 +20,227 @@ static inline s32 func_020623d8_inline(double a0) {
     return FP_NORMAL;
 }
 
-static inline s32 func_02062808_inline(double a0) {
-    u32 *p;
+static inline s32 CountMantissaLowZeroBits(double value) {
+    u32 *words;
 
-    p = (u32 *) &a0;
-    if (p[0] != 0) {
-        return func_02063674(p[0]);
+    words = (u32 *) &value;
+    if (words[0] != 0) {
+        return CountLowZeroBits(words[0]);
     }
-    return func_02063674(p[1] | 0x100000) + 32;
+    return CountLowZeroBits(words[1] | 0x100000) + 32;
 }
 
-void func_02062b50(struct Unk02063494Z *param_1, s32 a1) {
-    struct Unk02063494Z b0;
-    struct Unk02063494Z b38;
+void DigitsPowerOfTwo(struct DecimalDigits *out, s32 exponent) {
+    struct DecimalDigits b0;
+    struct DecimalDigits b38;
 
-    switch (a1) {
+    switch (exponent) {
         case -0x40:
-            func_02062f30(param_1, "542101086242752217003726400434970855712890625", -0x14);
+            DigitsFromString(out, "542101086242752217003726400434970855712890625", -0x14);
             return;
         case -0x35:
-            func_02062f30(param_1, "11102230246251565404236316680908203125", -0x10);
+            DigitsFromString(out, "11102230246251565404236316680908203125", -0x10);
             return;
         case -0x20:
-            func_02062f30(param_1, "23283064365386962890625", -0xa);
+            DigitsFromString(out, "23283064365386962890625", -0xa);
             return;
         case -0x10:
-            func_02062f30(param_1, "152587890625", -5);
+            DigitsFromString(out, "152587890625", -5);
             return;
         case -8:
-            func_02062f30(param_1, "390625", -3);
+            DigitsFromString(out, "390625", -3);
             return;
         case -7:
-            func_02062f30(param_1, "78125", -3);
+            DigitsFromString(out, "78125", -3);
             return;
         case -6:
-            func_02062f30(param_1, "15625", -2);
+            DigitsFromString(out, "15625", -2);
             return;
         case -5:
-            func_02062f30(param_1, "3125", -2);
+            DigitsFromString(out, "3125", -2);
             return;
         case -4:
-            func_02062f30(param_1, "625", -2);
+            DigitsFromString(out, "625", -2);
             return;
         case -3:
-            func_02062f30(param_1, "125", -1);
+            DigitsFromString(out, "125", -1);
             return;
         case -2:
-            func_02062f30(param_1, "25", -1);
+            DigitsFromString(out, "25", -1);
             return;
         case -1:
-            func_02062f30(param_1, "5", -1);
+            DigitsFromString(out, "5", -1);
             return;
         case 0:
-            func_02062f30(param_1, "1", 0);
+            DigitsFromString(out, "1", 0);
             return;
         case 1:
-            func_02062f30(param_1, "2", 0);
+            DigitsFromString(out, "2", 0);
             return;
         case 2:
-            func_02062f30(param_1, "4", 0);
+            DigitsFromString(out, "4", 0);
             return;
         case 3:
-            func_02062f30(param_1, "8", 0);
+            DigitsFromString(out, "8", 0);
             return;
         case 4:
-            func_02062f30(param_1, "16", 1);
+            DigitsFromString(out, "16", 1);
             return;
         case 5:
-            func_02062f30(param_1, "32", 1);
+            DigitsFromString(out, "32", 1);
             return;
         case 6:
-            func_02062f30(param_1, "64", 1);
+            DigitsFromString(out, "64", 1);
             return;
         case 7:
-            func_02062f30(param_1, "128", 2);
+            DigitsFromString(out, "128", 2);
             return;
         case 8:
-            func_02062f30(param_1, "256", 2);
+            DigitsFromString(out, "256", 2);
             return;
         default:
-            func_02062b50(&b0, (s32) (a1 + ((u32) (a1 & 0x80000000) >> 31)) >> 1);
-            func_0206306c(param_1, &b0, &b0);
-            if (a1 & 1) {
-                b38 = *param_1;
-                if (a1 > 0) {
-                    func_02062f30(&b0, "2", 0);
+            DigitsPowerOfTwo(&b0, (s32) (exponent + ((u32) (exponent & 0x80000000) >> 31)) >> 1);
+            DigitsMultiply(out, &b0, &b0);
+            if (exponent & 1) {
+                b38 = *out;
+                if (exponent > 0) {
+                    DigitsFromString(&b0, "2", 0);
                 } else {
-                    func_02062f30(&b0, "5", -1);
+                    DigitsFromString(&b0, "5", -1);
                 }
-                func_0206306c(param_1, &b38, &b0);
+                DigitsMultiply(out, &b38, &b0);
             }
             return;
     }
 }
 
-void func_02062808(struct Unk02063494Z *a0, double a1) {
+void DoubleToDigits(struct DecimalDigits *out, double x) {
     u8 v1;
     s32 e;
     double v3;
     s32 v2;
-    struct Unk02063494Z b1;
-    struct Unk02063494Z b2;
+    struct DecimalDigits b1;
+    struct DecimalDigits b2;
 
-    v1 = (__HI(a1) & 0x80000000) != 0;
-    if (a1 == 0.0) {
-        a0->mUnk_00 = v1;
-        a0->mUnk_02 = 0;
-        a0->mUnk_04 = 1;
-        a0->mUnk_05[0] = 0;
+    v1 = (__HI(x) & 0x80000000) != 0;
+    if (x == 0.0) {
+        out->mSign = v1;
+        out->mExponent = 0;
+        out->mDigitCount = 1;
+        out->mDigits[0] = 0;
         return;
     }
-    if (func_020623d8_inline(a1) <= FP_INFINITE) {
-        a0->mUnk_00 = v1;
-        a0->mUnk_02 = 0;
-        a0->mUnk_04 = 1;
-        a0->mUnk_05[0] = func_020623d8_inline(a1) == FP_NAN ? 'N' : 'I';
+    if (DigitsFpclassifyd(x) <= FP_INFINITE) {
+        out->mSign = v1;
+        out->mExponent = 0;
+        out->mDigitCount = 1;
+        out->mDigits[0] = DigitsFpclassifyd(x) == FP_NAN ? 'N' : 'I';
         return;
     }
     if (v1) {
-        a1 = _dsub(0.0, a1);
+        x = _dsub(0.0, x);
     }
-    v3 = func_02062318(a1, &e);
-    v2 = 53 - func_02062808_inline(v3);
-    func_02062b50(&b2, e - v2);
-    func_020632e8(&b1, _ll_ufrom_d(func_020623d8(v3, v2)));
-    func_0206306c(a0, &b1, &b2);
-    a0->mUnk_00 = v1;
+    v3 = frexp(x, &e);
+    v2 = 53 - CountMantissaLowZeroBits(v3);
+    DigitsPowerOfTwo(&b2, e - v2);
+    DigitsFromU64(&b1, _ll_ufrom_d(ldexp(v3, v2)));
+    DigitsMultiply(out, &b1, &b2);
+    out->mSign = v1;
 }
 
-void func_020626bc(struct Unk020622f4A *a0, double a1, struct Unk02063494Z *a2) {
+void ComputeDoubleDigits(struct DigitFormat *format, double value, struct DecimalDigits *decimal) {
     s32 v1;
     s32 i;
 
-    v1 = a0->mUnk_02;
-    func_02062808(a2, a1);
-    if (a2->mUnk_05[0] > 9) {
+    v1 = format->mDigitCount;
+    DoubleToDigits(decimal, value);
+    if (decimal->mDigits[0] > 9) {
         return;
     }
     if (v1 > 0x20) {
         v1 = 0x20;
     }
-    func_02063494(a2, v1);
-    while (a2->mUnk_04 < v1) {
-        a2->mUnk_05[a2->mUnk_04++] = 0;
+    DigitsRoundTo(decimal, v1);
+    while (decimal->mDigitCount < v1) {
+        decimal->mDigits[decimal->mDigitCount++] = 0;
     }
-    a2->mUnk_02 -= a2->mUnk_04 - 1;
-    for (i = 0; i < a2->mUnk_04; i++) {
-        a2->mUnk_05[i] += '0';
+    decimal->mExponent -= decimal->mDigitCount - 1;
+    for (i = 0; i < decimal->mDigitCount; i++) {
+        decimal->mDigits[i] += '0';
     }
 }
 
-double func_020623d8(double a0, s32 a1) {
+double ldexp(double value, s32 exponentDelta) {
     s32 h;
     s32 l;
     s32 k;
 
-    if (func_020623d8_inline(a0) <= FP_INFINITE || a0 == 0.0) {
-        return a0;
+    if (DigitsFpclassifyd(value) <= FP_INFINITE || value == 0.0) {
+        return value;
     }
-    h = __HI(a0);
-    l = __LO(a0);
+    h = __HI(value);
+    l = __LO(value);
     k = (h & DOUBLE_EXPONENT_MASK) >> 20;
     if (k == 0) {
         if ((l | (h & 0x7fffffff)) == 0) {
-            return a0;
+            return value;
         }
-        a0 = _dmul(*(double *) &a0, 18014398509481984.0);
-        h = __HI(a0);
+        value = _dmul(*(double *) &value, 18014398509481984.0);
+        h = __HI(value);
         k = ((h & DOUBLE_EXPONENT_MASK) >> 20) - 54;
-        if (a1 < -50000) {
-            return _dmul(1.0e-300, a0);
+        if (exponentDelta < -50000) {
+            return _dmul(1.0e-300, value);
         }
     }
     if (k == 0x7ff) {
-        return _dadd(a0, a0);
+        return _dadd(value, value);
     }
-    k += a1;
+    k += exponentDelta;
     if (k > 0x7fe) {
-        return _dmul(1.0e+300, copysign(1.0e+300, a0));
+        return _dmul(1.0e+300, copysign(1.0e+300, value));
     }
     if (k > 0) {
-        __HI(a0) = (h & 0x800fffff) | (k << 20);
-        return a0;
+        __HI(value) = (h & 0x800fffff) | (k << 20);
+        return value;
     }
     if (k <= -54) {
-        if (a1 > 50000) {
-            return _dmul(1.0e+300, copysign(1.0e+300, a0));
+        if (exponentDelta > 50000) {
+            return _dmul(1.0e+300, copysign(1.0e+300, value));
         }
-        return _dmul(1.0e-300, copysign(1.0e-300, a0));
+        return _dmul(1.0e-300, copysign(1.0e-300, value));
     }
     k += 54;
-    __HI(a0) = (h & 0x800fffff) | (k << 20);
-    return _dmul(5.55111512312578270212e-17, a0);
+    __HI(value) = (h & 0x800fffff) | (k << 20);
+    return _dmul(5.55111512312578270212e-17, value);
 }
 
-double func_02062318(double a0, s32 *a1) {
+double frexp(double value, s32 *exponentOut) {
     s32 h;
     s32 v;
     s32 l;
 
-    h = __HI(a0);
+    h = __HI(value);
     v = h & 0x7fffffff;
-    l = __LO(a0);
-    *a1 = 0;
+    l = __LO(value);
+    *exponentOut = 0;
     if (v >= DOUBLE_EXPONENT_MASK || (v | l) == 0) {
-        return a0;
+        return value;
     }
     if (v < 0x00100000) {
-        a0 = _dmul(a0, 18014398509481984.0);
-        h = __HI(a0);
+        value = _dmul(value, 18014398509481984.0);
+        h = __HI(value);
         v = h & 0x7fffffff;
-        *a1 = -54;
+        *exponentOut = -54;
     }
-    *a1 += (v >> 20) - 1022;
+    *exponentOut += (v >> 20) - 1022;
     h = (h & 0x800fffff) | 0x3fe00000;
-    __HI(a0) = h;
-    return a0;
+    __HI(value) = h;
+    return value;
 }
 
-double func_020622f4(double a0) {
-    u32 *p = (u32 *) &a0;
+double fabs(double value) {
+    u32 *p = (u32 *) &value;
 
     p[1] &= 0x7fffffff;
-    return a0;
+    return value;
 }

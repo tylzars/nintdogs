@@ -125,9 +125,9 @@ struct Unk02102d24W *func_020ff788(s32 a0, s32 a1, s32 a2, char *a3, s32 a4, s32
     char b144[68];
 
     v1 = 0;
-    func_0205ece8(b16, 0x40, "/%s.bncl");
-    func_0205ece8(b80, 0x40, "/%s.nce.bncd", a3);
-    func_0205ece8(b144, 0x40, "/%s.nclr", a3);
+    snprintf(b16, 0x40, "/%s.bncl");
+    snprintf(b80, 0x40, "/%s.nce.bncd", a3);
+    snprintf(b144, 0x40, "/%s.nclr", a3);
     v2 = func_020ff0dc(a0, b16);
     v3 = func_020ff0dc(a0, b80);
     v4 = func_020ff0dc(a0, b144);
@@ -338,7 +338,7 @@ void func_020ff2b4(void) {
 }
 
 void func_020ff29c(char *a0, s32 a1, char *a2) {
-    func_0205ece8(a0, a1, "/2D/%s.narc", a2);
+    snprintf(a0, a1, "/2D/%s.narc", a2);
 }
 
 void *func_020ff1b4(s32 a0) {
@@ -354,7 +354,7 @@ void *func_020ff1b4(s32 a0) {
     v1 = data_02146044;
     for (v2 = 0; v2 < 0x49; v2++, v1++) {
         if (a0 == v1->mUnk_00) {
-            func_0205ece8(b0, 0x40, "/2D/%s.narc", v1->mUnk_04);
+            snprintf(b0, 0x40, "/2D/%s.narc", v1->mUnk_04);
             break;
         }
     }

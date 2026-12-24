@@ -61,7 +61,7 @@ void func_02091aa8(struct Unk02091784 *a0, s32 a1) {
 
     v1 = &data_02154578;
     InitFile(&b0);
-    func_0205ece8(b68, 0x80, "/Audio/%s.mbox", data_0213cf14[a1]);
+    snprintf(b68, 0x80, "/Audio/%s.mbox", data_0213cf14[a1]);
     if (FS_OpenFile(&b0, b68) == 0) {
         return;
     }

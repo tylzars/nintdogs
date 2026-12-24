@@ -2,5 +2,5 @@
 
 #include "types.h"
 
-int func_0205ed18(char *a0, u32 a1, const char *a2, u8 *a3);
-int func_0205ece8(void *a0, u32 a1, const void *a2, ...);
+int vsnprintf(char *buffer, u32 size, const char *format, u8 *args);
+int snprintf(void *buf, u32 size, const void *fmt, ...);

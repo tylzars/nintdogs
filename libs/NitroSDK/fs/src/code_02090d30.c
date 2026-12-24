@@ -44,7 +44,7 @@ s32 func_02091694(s32 a0) {
     char b68[0x80];
 
     InitFile(&b0);
-    func_0205ece8(b68, 0x80, "/Audio/%s.mbox", data_0213cf14[a0]);
+    snprintf(b68, 0x80, "/Audio/%s.mbox", data_0213cf14[a0]);
     return FS_OpenFile(&b0, b68) != 0 ? b0.mProp.w.mUnk_08 - b0.mProp.w.mUnk_04 : 0;
 }
 

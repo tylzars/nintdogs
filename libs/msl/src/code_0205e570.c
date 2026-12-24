@@ -3,15 +3,15 @@
 #include "code_02061db0.h"
 #include "code_020638d0.h"
 
-union Unk0205e340A func_0205e708(union Unk0205e340A a0, union Unk0205e340A a1, s32 a2) {
+union Unk0205e340A FloatTrapDispatch(union Unk0205e340A firstPair, union Unk0205e340A secondPair, s32 statusFlags) {
     struct Unk0214dfb8 *v1;
     union Unk0205e340A (*v2)(union Unk0205e340A, union Unk0205e340A, s32);
 
     v1 = GetFloatTrapTable();
-    if ((a2 & 0xc00000) == 0) {
-        a2 |= FloatStatusClearXor(0, 0) & 0xc00000;
+    if ((statusFlags & 0xc00000) == 0) {
+        statusFlags |= FloatStatusClearXor(0, 0) & 0xc00000;
     }
-    switch ((u32) (a2 & 0x7c000000)) {
+    switch ((u32) (statusFlags & 0x7c000000)) {
         case 0x40000000:
             v2 = v1->mUnk_14;
             break;
@@ -32,23 +32,23 @@ union Unk0205e340A func_0205e708(union Unk0205e340A a0, union Unk0205e340A a1, s
             break;
     }
     if (v2 == 0) {
-        func_02061db0(2);
+        raise(2);
     }
-    return v2(a0, a1, a2);
+    return v2(firstPair, secondPair, statusFlags);
 }
 
 float FloatTrapWordToWord(float a0, s32 a1) {
     union Unk0205e340A v1;
 
     v1.mUnk_00 = a0;
-    return func_0205e708(v1, v1, a1).mUnk_00;
+    return FloatTrapDispatch(v1, v1, a1).mUnk_00;
 }
 
 double FloatTrapPairToPair(double a0, s32 a1) {
     union Unk0205e340A v1;
 
     v1.mUnk_00d = a0;
-    return func_0205e708(v1, v1, a1).mUnk_00d;
+    return FloatTrapDispatch(v1, v1, a1).mUnk_00d;
 }
 
 float FloatTrapWordWordToWord(float a0, float a1, s32 a2) {
@@ -57,7 +57,7 @@ float FloatTrapWordWordToWord(float a0, float a1, s32 a2) {
 
     v1.mUnk_00 = a0;
     v2.mUnk_00 = a1;
-    return func_0205e708(v1, v2, a2).mUnk_00;
+    return FloatTrapDispatch(v1, v2, a2).mUnk_00;
 }
 
 double FloatTrapPairPairToPair(double a0, double a1, s32 a2) {
@@ -66,7 +66,7 @@ double FloatTrapPairPairToPair(double a0, double a1, s32 a2) {
 
     v1.mUnk_00d = a0;
     v2.mUnk_00d = a1;
-    return func_0205e708(v1, v2, a2).mUnk_00d;
+    return FloatTrapDispatch(v1, v2, a2).mUnk_00d;
 }
 
 float FloatTrapPairPairToWord(double a0, double a1, s32 a2) {
@@ -75,5 +75,5 @@ float FloatTrapPairPairToWord(double a0, double a1, s32 a2) {
 
     v1.mUnk_00d = a0;
     v2.mUnk_00d = a1;
-    return func_0205e708(v1, v2, a2).mUnk_00;
+    return FloatTrapDispatch(v1, v2, a2).mUnk_00;
 }

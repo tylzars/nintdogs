@@ -2,12 +2,13 @@
 
 #include "types.h"
 
-struct Unk02063494Z;
+struct DecimalDigits;
 
-void func_02062f30(struct Unk02063494Z *a0, const char *a1, s16 a2);
-void func_0206306c(struct Unk02063494Z *a0, const struct Unk02063494Z *a1, const struct Unk02063494Z *a2);
-void func_020632e8(struct Unk02063494Z *a0, u64 a1);
-void func_02063494(struct Unk02063494Z *a0, s32 a1);
-void func_02063520(struct Unk02063494Z *a0, s32 a1);
-s32 func_020635f8(const struct Unk02063494Z *a0, s32 a1);
-s32 func_02063674(u32 a0);
+void DigitsFromString(struct DecimalDigits *out, const char *str, s16 exponent);
+void DigitsMultiply(struct DecimalDigits *out, const struct DecimalDigits *firstFactor,
+                    const struct DecimalDigits *secondFactor);
+void DigitsFromU64(struct DecimalDigits *out, u64 value);
+void DigitsRoundTo(struct DecimalDigits *out, s32 digitCount);
+void DigitsIncrement(struct DecimalDigits *out, s32 digitCount);
+s32 DigitsRoundCompare(const struct DecimalDigits *record, s32 digitCount);
+s32 CountLowZeroBits(u32 x);

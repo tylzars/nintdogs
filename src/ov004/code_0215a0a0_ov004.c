@@ -161,7 +161,7 @@ void func_ov004_02161a8c(void *a0) {
             func_020ce118(&b192);
         }
         for (i = 0; i < 4; i++) {
-            func_0205ece8(b8, 0x40, "TakeWalk/Map2D/block_map%s.NSCR", b72.mUnk_00[i][b192.mUnk_00[i]]);
+            snprintf(b8, 0x40, "TakeWalk/Map2D/block_map%s.NSCR", b72.mUnk_00[i][b192.mUnk_00[i]]);
             data_ov004_0216e3c0->mUnk_33e8[i] = func_020c79a0(data_ov004_0216e3c0->mUnk_36bc, b8);
         }
     }

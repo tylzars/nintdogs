@@ -13,63 +13,63 @@ void *memcpy(void *a0, const void *a1, u32 a2) {
     return a0;
 }
 
-char *func_0205ec24(const char *a0, s32 a1, s32 a2) {
+char *memchr(const char *source, s32 value, s32 total) {
     s32 v1;
     s32 v2;
 
-    v1 = a1 & 0xff;
-    if (a2 == 0) {
+    v1 = value & 0xff;
+    if (total == 0) {
         goto done;
     }
     do {
-        v2 = *(s32 *) a0;
-        a0++;
+        v2 = *(s32 *) source;
+        source++;
         if ((v2 & 0xff) == v1) {
-            return (char *) (a0 - 1);
+            return (char *) (source - 1);
         }
-        a2--;
-    } while (a2 != 0);
+        total--;
+    } while (total != 0);
 done:
     return 0;
 }
 
-s32 func_0205ebd4(void *a0, void *a1, s32 a2) {
+s32 memcmp(void *left, void *right, s32 count) {
     u8 *v1;
     u8 *v2;
 
-    v1 = a0;
-    v2 = a1;
-    if (a2 != 0) {
+    v1 = left;
+    v2 = right;
+    if (count != 0) {
         do {
             if (*v1++ != *v2++) {
                 return v1[-1] < v2[-1] ? -1 : 1;
             }
-        } while (--a2 != 0);
+        } while (--count != 0);
     }
     return 0;
 }
 
-s32 func_0205eb98(u16 *a0, s32 *a1, s32 a2) {
-    if (!a1) {
+s32 MbtowcSingleByte(u16 *dest, s32 *source, s32 limit) {
+    if (!source) {
         return 0;
     }
-    if (a2 == 0) {
+    if (limit == 0) {
         return -1;
     }
-    if (a0) {
-        *a0 = *a1 & 0xff;
+    if (dest) {
+        *dest = *source & 0xff;
     }
-    if (!(*a1 & 0xff)) {
+    if (!(*source & 0xff)) {
         return 0;
     } else {
         return 1;
     }
 }
 
-s32 func_0205eb60(char *a0, s32 a1) {
-    if (!a0) {
+s32 WctombSingleByte(char *dst, s32 wideChar) {
+    if (!dst) {
         return 0;
     }
-    *a0 = a1;
+    *dst = wideChar;
     return 1;
 }

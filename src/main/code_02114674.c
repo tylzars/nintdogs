@@ -196,7 +196,7 @@ void func_0211493c(void) {
                                           (NNSiFndArchiveHeader *) (v3->mUnk_44 + 0x60));
                     FS_CloseFile(&v3->mUnk_00);
                     func_0208022c(v3->mUnk_4c, 0x27c0);
-                    func_0205ece8(b8, 0x40, data_0214a230, data_0214a224[v1], v3->mUnk_48);
+                    snprintf(b8, 0x40, data_0214a230, data_0214a224[v1], v3->mUnk_48);
                     v3 = ArchiveFileGetAddress(b8);
                     if (v3 == 0) {
                         return;
@@ -206,7 +206,7 @@ void func_0211493c(void) {
                 }
                 v4 = &data_0215a074->mUnk_12c[v1];
                 v5 = &data_0215a074->mUnk_150[v1];
-                func_0205ece8(b72, 0x40, data_0214a23c, data_0214a224[v1], v4->mUnk_00);
+                snprintf(b72, 0x40, data_0214a23c, data_0214a224[v1], v4->mUnk_00);
                 v4->mUnk_04 = ArchiveFileGetAddress(b72);
                 v4->mUnk_08 = func_020ca23c((s32 *) v5->mUnk_08, v4->mUnk_04);
                 func_020ca368(v4->mUnk_08);
@@ -245,7 +245,7 @@ void func_0211493c(void) {
             v9 = &v8->mUnk_30[v2];
             v7 = &data_02132514[v8->mUnk_184[v2].mUnk_00];
             v9->mUnk_48 = (s32) v7->mUnk_90[v8->mUnk_184[v2].mUnk_03];
-            func_0205ece8(b136, 0x40, data_0214a248, v9->mUnk_48);
+            snprintf(b136, 0x40, data_0214a248, v9->mUnk_48);
             if (FS_OpenFile(&v9->mUnk_00, b136)) {
                 func_02087e80(v9, v9->mUnk_44 + 0x60, v9->mUnk_00.mProp.w.mUnk_08 - v9->mUnk_00.mProp.w.mUnk_04);
             }

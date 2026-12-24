@@ -169,17 +169,17 @@ void func_ov006_0216341c(s32 *a0) {
 
     data_ov006_02164264 = func_020038a8(a0, 0x188);
     v1 = func_020c78f4(a0, data_ov006_02164024, "/AgilityObj/map.narc");
-    func_0205ece8(b0, 0x40, "%s:ag_map.bncl", data_ov006_02164024);
+    snprintf(b0, 0x40, "%s:ag_map.bncl", data_ov006_02164024);
     data_ov006_02164264->mUnk_158 = ArchiveFileGetAddress(b0);
-    func_0205ece8(b0, 0x40, "%s:ag_map_obj.nce.bncd", data_ov006_02164024);
+    snprintf(b0, 0x40, "%s:ag_map_obj.nce.bncd", data_ov006_02164024);
     data_ov006_02164264->mUnk_15c = ArchiveFileGetAddress(b0);
-    func_0205ece8(b0, 0x40, "%s:ag_map_obj.NCLR", data_ov006_02164024);
+    snprintf(b0, 0x40, "%s:ag_map_obj.NCLR", data_ov006_02164024);
     data_ov006_02164264->mUnk_160 = ArchiveFileGetAddress(b0);
-    func_0205ece8(b0, 0x40, "%s:ag_map_bg.NCGR", data_ov006_02164024);
+    snprintf(b0, 0x40, "%s:ag_map_bg.NCGR", data_ov006_02164024);
     data_ov006_02164264->mUnk_164 = ArchiveFileGetAddress(b0);
-    func_0205ece8(b0, 0x40, "%s:ag_map_bg.NCLR", data_ov006_02164024);
+    snprintf(b0, 0x40, "%s:ag_map_bg.NCLR", data_ov006_02164024);
     data_ov006_02164264->mUnk_168 = ArchiveFileGetAddress(b0);
-    func_0205ece8(b0, 0x40, "%s:ag_map_bg.NSCR", data_ov006_02164024);
+    snprintf(b0, 0x40, "%s:ag_map_bg.NSCR", data_ov006_02164024);
     data_ov006_02164264->mUnk_16c = ArchiveFileGetAddress(b0);
     ArchiveUnload(v1);
     v2 = data_ov006_02164264;

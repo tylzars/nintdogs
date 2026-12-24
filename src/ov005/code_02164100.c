@@ -97,7 +97,7 @@ void func_ov005_02164a3c(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     v1->mUnk_1c = 0;
     func_020782bc(a0->mModelObject.mModel->mUnk_04.mResMdl, 1, 0x1f0000);
     func_020ca944(&a0->mModelObject, a1, 1);
-    func_0205ece8(b0, 0x40, data_ov005_02165f5c, a0->mArcName);
+    snprintf(b0, 0x40, data_ov005_02165f5c, a0->mArcName);
     func_ov005_02164a3c_inline(a0->mModelObject.mNsbtaAnims, GetFileEntryByIndex(ArchiveFileGetAddress(b0), 0));
 }
 

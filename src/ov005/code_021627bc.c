@@ -221,9 +221,9 @@ struct Unkov005_02165fa4 *func_ov005_02162d60(s32 *a0) {
     } while (v4 < 6);
     func_ov005_021616d0(a0);
     v7 = func_020c78f4(a0, "EBI", "/Item/bath_steam.narc");
-    func_0205ece8(b0, 0x40, "%s:bath_steam.nsbmd", "EBI");
+    snprintf(b0, 0x40, "%s:bath_steam.nsbmd", "EBI");
     data_ov005_02165fa4->mUnk_7c = func_020ca3a8(a0, ArchiveFileGetAddress(b0));
-    func_0205ece8(b0, 0x40, "%s:bath_steam.nsbta", "EBI");
+    snprintf(b0, 0x40, "%s:bath_steam.nsbta", "EBI");
     data_ov005_02165fa4->mUnk_80 = GetFileEntryByIndex(ArchiveFileGetAddress(b0), 0);
     ArchiveUnload(v7);
     data_ov005_02165fa4->mUnk_84 = func_020caa6c(a0, 0x88, data_ov005_02165fa4->mUnk_7c);

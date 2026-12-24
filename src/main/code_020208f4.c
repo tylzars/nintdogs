@@ -18244,7 +18244,7 @@ void func_01ffb34c(void *a0) {
                     if (v30 == 0x267) {
                         v45->mUnk_c2[j] = 3;
                     } else if (v28->mUnk_06) {
-                        func_0205ece8(v10, 0x80, "%s.nsbca", v28->mUnk_00);
+                        snprintf(v10, 0x80, "%s.nsbca", v28->mUnk_00);
                         v45->mUnk_17c[j] = func_020c6ea0((char *) v10);
                         v45->mUnk_c2[j] = 2;
                     } else {

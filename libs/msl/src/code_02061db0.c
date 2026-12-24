@@ -10,23 +10,23 @@ void (*data_0214df94[7])(s32);
 
 void (*data_0214df94[7])(s32);
 
-char *func_02062130(char *a0, const char *a1) {
+char *strcpy(char *dst, const char *src) {
     u8 *v1;
     u8 *v2;
     u32 v3;
     u32 v4;
 
-    v2 = (u8 *) a1;
-    v1 = (u8 *) a0;
+    v2 = (u8 *) src;
+    v1 = (u8 *) dst;
     v4 = (u32) v2 & 3;
     if (((u32) v1 & 3) == v4) {
         if (v4 != 0) {
             if ((*v1 = *v2) == 0) {
-                return a0;
+                return dst;
             }
             for (v4 = 3 - v4; v4 != 0; v4--) {
                 if ((*++v1 = *++v2) == 0) {
-                    return a0;
+                    return dst;
                 }
             }
             v1++;
@@ -44,35 +44,35 @@ char *func_02062130(char *a0, const char *a1) {
         }
     }
     if ((*v1 = *v2) == 0) {
-        return a0;
+        return dst;
     }
     while ((*++v1 = *++v2) != 0) {
     }
-    return a0;
+    return dst;
 }
 
-char *func_02062088(void *a0, const void *a1, u32 a2) {
+char *strncpy(void *dst, const void *src, u32 count) {
     u8 *v1;
     const u8 *v2;
 
-    v2 = (const u8 *) a1;
-    v1 = (u8 *) a0;
-    if (a2 != 0) {
+    v2 = (const u8 *) src;
+    v1 = (u8 *) dst;
+    if (count != 0) {
         do {
             if ((*v1++ = *v2++) == 0) {
-                while (--a2 != 0) {
+                while (--count != 0) {
                     *v1++ = 0;
                 }
                 break;
             }
-        } while (--a2 != 0);
+        } while (--count != 0);
     }
-    return a0;
+    return dst;
 }
 
-s32 func_02061f3c(const char *a0, const char *a1) {
-    const u8 *v1 = (const u8 *) a0;
-    const u8 *v2 = (const u8 *) a1;
+s32 strcmp(const char *left, const char *right) {
+    const u8 *v1 = (const u8 *) left;
+    const u8 *v2 = (const u8 *) right;
     u32 v3;
     u32 v4;
     u32 v5;
@@ -136,9 +136,9 @@ l2:
     return 0;
 }
 
-char *func_02061f00(const char *a0, s32 a1) {
-    const u8 *v2 = (const u8 *) a0;
-    u32 v3 = (u8) a1;
+char *strchr(const char *string, s32 chr) {
+    const u8 *v2 = (const u8 *) string;
+    u32 v3 = (u8) chr;
     u32 v1;
 
     for (v1 = *v2++; v1 != 0; v1 = *v2++) {
@@ -149,47 +149,47 @@ char *func_02061f00(const char *a0, s32 a1) {
     return (char *) (v3 != 0 ? 0 : v2 - 1);
 }
 
-static inline u32 func_02061db0_inline(void) {
+static inline u32 GetRaiseThreadId(void) {
     return gThreadSystem.mCurrent->mId;
 }
 
-static inline void func_02061db0_inline2(s32 a0) {
-    if (OS_TryLockMutex(&data_0214dbe0[a0]) == 0) {
-        data_0214db98[a0] = gThreadSystem.mCurrent->mId;
-        data_0214dbbc[a0] = 1;
-    } else if (data_0214db98[a0] == func_02061db0_inline()) {
-        data_0214dbbc[a0]++;
+static inline void LockRaiseMutex(s32 lockIndex) {
+    if (OS_TryLockMutex(&data_0214dbe0[lockIndex]) == 0) {
+        data_0214db98[lockIndex] = gThreadSystem.mCurrent->mId;
+        data_0214dbbc[lockIndex] = 1;
+    } else if (data_0214db98[lockIndex] == GetRaiseThreadId()) {
+        data_0214dbbc[lockIndex]++;
     } else {
-        LockMutex(&data_0214dbe0[a0]);
-        data_0214db98[a0] = gThreadSystem.mCurrent->mId;
-        data_0214dbbc[a0] = 1;
+        LockMutex(&data_0214dbe0[lockIndex]);
+        data_0214db98[lockIndex] = gThreadSystem.mCurrent->mId;
+        data_0214dbbc[lockIndex] = 1;
     }
 }
 
-static inline void func_02061db0_inline3(s32 a0) {
-    if (--data_0214dbbc[a0] == 0) {
-        UnlockMutex(&data_0214dbe0[a0]);
+static inline void UnlockRaiseMutex(s32 lockIndex) {
+    if (--data_0214dbbc[lockIndex] == 0) {
+        UnlockMutex(&data_0214dbe0[lockIndex]);
     }
 }
 
-s32 func_02061db0(s32 a0) {
+s32 raise(s32 signalNumber) {
     void (*f)(s32);
 
-    if (a0 < 1 || a0 > 7) {
+    if (signalNumber < 1 || signalNumber > 7) {
         return -1;
     }
-    func_02061db0_inline2(7);
-    f = data_0214df94[a0 - 1];
+    LockRaiseMutex(7);
+    f = data_0214df94[signalNumber - 1];
     if (f != (void (*)(s32)) 1) {
-        data_0214df94[a0 - 1] = 0;
+        data_0214df94[signalNumber - 1] = 0;
     }
-    func_02061db0_inline3(7);
-    if (f == (void (*)(s32)) 1 || (f == 0 && a0 == 1)) {
+    UnlockRaiseMutex(7);
+    if (f == (void (*)(s32)) 1 || (f == 0 && signalNumber == 1)) {
         return 0;
     }
     if (f == 0) {
-        func_0205e51c(0);
+        exit(0);
     }
-    f(a0);
+    f(signalNumber);
     return 0;
 }

@@ -34,9 +34,9 @@ void func_020cbea0(struct Unk0207d42cB **a0, s32 a1) {
     v2 = (s32) data_02143b9c[a1];
     v3 = func_020cbea0_enum;
     if (v3 != 0) {
-        func_0205ece8(b4, sizeof(b4), "/Message/%s/%s", v3, v2);
+        snprintf(b4, sizeof(b4), "/Message/%s/%s", v3, v2);
     } else {
-        func_0205ece8(b4, sizeof(b4), "/Message/%s", v2);
+        snprintf(b4, sizeof(b4), "/Message/%s", v2);
     }
     func_020cbc38(v1, func_020c79a0(a0, b4));
     data_02159e30->mUnk_04[a1] = v1;
@@ -63,9 +63,9 @@ void func_020cbdac(void *a0) {
     v5 = (s32) data_02143b9c[0];
     v3 = func_020cbdac_enum;
     if (v3 != 0) {
-        func_0205ece8(b4, sizeof(b4), "/Message/%s/%s", v3, v5);
+        snprintf(b4, sizeof(b4), "/Message/%s/%s", v3, v5);
     } else {
-        func_0205ece8(b4, sizeof(b4), "/Message/%s", v5);
+        snprintf(b4, sizeof(b4), "/Message/%s", v5);
     }
     func_020cbc38(v4, func_020c79a0(a0, b4));
     data_02159e30->mUnk_04[0] = v4;

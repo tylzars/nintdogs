@@ -117,9 +117,9 @@ void func_020c77e0(void *a0, s32 a1) {
     v1 = (s32) data_02140d64[a1];
     v2 = K0;
     if (v2 != 0) {
-        func_0205ece8(b4, 0x40, "/Scene/%s_%s", v2, v1);
+        snprintf(b4, 0x40, "/Scene/%s_%s", v2, v1);
     } else {
-        func_0205ece8(b4, 0x40, "/Scene/%s", v1);
+        snprintf(b4, 0x40, "/Scene/%s", v1);
     }
     v3 = data_02140d40[a1];
     v4 = 0;
@@ -141,7 +141,7 @@ void func_020c77e0(void *a0, s32 a1) {
 void *func_020c7790(char *a0) {
     char b4[64];
 
-    func_0205ece8(b4, 0x40, "%s:%s", data_02140d40[data_02158ac8.mUnk_00->mUnk_08], a0);
+    snprintf(b4, 0x40, "%s:%s", data_02140d40[data_02158ac8.mUnk_00->mUnk_08], a0);
     return ArchiveFileGetAddress(b4);
 }
 
@@ -234,9 +234,9 @@ void *func_020c74f0(struct Unk0207d42cB **a0, s32 a1) {
     if (v2 != 0) {
         v3 = K0;
         if (v3 != 0) {
-            func_0205ece8(b4, 0x40, "/Field/%s_%s.nsbmd", v3, v2);
+            snprintf(b4, 0x40, "/Field/%s_%s.nsbmd", v3, v2);
         } else {
-            func_0205ece8(b4, 0x40, "/Field/%s.nsbmd", v2);
+            snprintf(b4, 0x40, "/Field/%s.nsbmd", v2);
         }
         if (FS_OpenFile(&b68, b4) != 0) {
             v4 = (b68.mProp.w.mUnk_08 - b68.mProp.w.mUnk_04);
@@ -259,7 +259,7 @@ NNSG3dResFileHeader *func_020c744c(struct Unk0207d42cB **a0, s32 a1) {
     InitFile(&b64.mUnk_00);
     v3 = &data_02130fb0[a1];
     if (v3->mUnk_08 != 0) {
-        func_0205ece8(b0, 0x40, "/Field/%s.nsbmd", v3->mUnk_08);
+        snprintf(b0, 0x40, "/Field/%s.nsbmd", v3->mUnk_08);
         if (FS_OpenFile(&b64.mUnk_00, b0) != 0) {
             v2 = (b64.mUnk_00.mProp.w.mUnk_08 - b64.mUnk_00.mProp.w.mUnk_04);
             v1 = func_020038a8((s32 *) a0, v2);
@@ -312,7 +312,7 @@ void *func_020c72e8(struct Unk0207d42cB **a0, s32 a1) {
     v1 = &data_02130fb0[a1];
     v2 = 0;
     if (v1->mUnk_19 != 0) {
-        func_0205ece8(b0, 0x40, "/Field/%s.nsbma", v1->mUnk_04);
+        snprintf(b0, 0x40, "/Field/%s.nsbma", v1->mUnk_04);
         InitFile(&b64);
         if (FS_OpenFile(&b64, b0) != 0) {
             v3 = (b64.mProp.w.mUnk_08 - b64.mProp.w.mUnk_04);
@@ -326,16 +326,16 @@ void *func_020c72e8(struct Unk0207d42cB **a0, s32 a1) {
 }
 
 void func_020c729c(u8 *a0, s32 a1, s32 a2, s32 a3) {
-    func_0205ece8(a0, a1, "%s", data_02130384[a2].mUnk_00);
+    snprintf(a0, a1, "%s", data_02130384[a2].mUnk_00);
     a0[4] = a0[4] + a3;
 }
 
 void func_020c722c(char *a0, s32 a1, s32 a2, s32 a3) {
     u8 b0[16];
 
-    func_0205ece8(b0, 0x10, "%s", data_02130384[a2].mUnk_00);
+    snprintf(b0, 0x10, "%s", data_02130384[a2].mUnk_00);
     b0[4] = b0[4] + a3;
-    func_0205ece8(a0, a1, "/DogArc/%s.narc", b0);
+    snprintf(a0, a1, "/DogArc/%s.narc", b0);
 }
 
 void *func_020c7184(struct Unk0207d42cB **a0, s32 a1) {
@@ -345,7 +345,7 @@ void *func_020c7184(struct Unk0207d42cB **a0, s32 a1) {
     char b0[128];
     FSFile b128;
 
-    func_0205ece8(b0, 0x80, "/Dog/Anm/Load/%s.nsbca", data_0212c9dc[a1].mUnk_00);
+    snprintf(b0, 0x80, "/Dog/Anm/Load/%s.nsbca", data_0212c9dc[a1].mUnk_00);
     v1 = 0;
     InitFile(&b128);
     if (FS_OpenFile(&b128, b0) != 0) {
@@ -458,7 +458,7 @@ void func_020c6edc(s32 *a0) {
 void *func_020c6ea0(char *a0) {
     char b0[68];
 
-    func_0205ece8(b0, 0x40, "DKP:%s", a0);
+    snprintf(b0, 0x40, "DKP:%s", a0);
     return GetFileEntryByIndex(ArchiveFileGetAddress(b0), 0);
 }
 
@@ -519,7 +519,7 @@ s32 func_020c6c18(NNSFndHeapHandle a0, s32 a1, struct Unk02123cfc_108 *a2) {
 
     v1 = data_02140d88[a1];
     v2 = "FCE";
-    func_0205ece8(b4, 0x40, "/OwnerIcon/%s.narc", v1);
+    snprintf(b4, 0x40, "/OwnerIcon/%s.narc", v1);
     v3 = 0;
     a2->mUnk_00 = 0;
     a2->mUnk_04 = 0;
@@ -536,11 +536,11 @@ s32 func_020c6c18(NNSFndHeapHandle a0, s32 a1, struct Unk02123cfc_108 *a2) {
         }
         FS_CloseFile(&b68);
     }
-    func_0205ece8(b4, 0x40, "%s:%s.bncl", v2, v1);
+    snprintf(b4, 0x40, "%s:%s.bncl", v2, v1);
     a2->mUnk_00 = ArchiveFileGetAddress(b4);
-    func_0205ece8(b4, 0x40, "%s:fs_%s.nce.bncd", v2, v1);
+    snprintf(b4, 0x40, "%s:fs_%s.nce.bncd", v2, v1);
     a2->mUnk_04 = ArchiveFileGetAddress(b4);
-    func_0205ece8(b4, 0x40, "%s:fs_%s.NCLR", v2, v1);
+    snprintf(b4, 0x40, "%s:fs_%s.NCLR", v2, v1);
     a2->mUnk_08 = func_02006b68(ArchiveFileGetAddress(b4));
     return ArchiveUnload(v3);
 }
@@ -556,9 +556,9 @@ void func_020c6a7c(NNSFndHeapHandle a0, s32 a1, s32 a2, struct Unk02123cfc_108 *
     struct Unk020c7020Z b76;
 
     v1 = "NDI";
-    func_0205ece8(b4, 6, "%s", data_02130384[a1].mUnk_00);
+    snprintf(b4, 6, "%s", data_02130384[a1].mUnk_00);
     b4[4] = b4[4] + a2;
-    func_0205ece8(b10, 0x40, "/DogIconArc/%s.narc", b4);
+    snprintf(b10, 0x40, "/DogIconArc/%s.narc", b4);
     v2 = 0;
     a3->mUnk_00 = 0;
     a3->mUnk_04 = 0;
@@ -575,11 +575,11 @@ void func_020c6a7c(NNSFndHeapHandle a0, s32 a1, s32 a2, struct Unk02123cfc_108 *
         }
         FS_CloseFile(&b76.mUnk_00);
     }
-    func_0205ece8(b10, 0x40, "%s:%s.bncl", v1, b4);
+    snprintf(b10, 0x40, "%s:%s.bncl", v1, b4);
     a3->mUnk_00 = ArchiveFileGetAddress(b10);
-    func_0205ece8(b10, 0x40, "%s:%s.nce.bncd", v1, b4);
+    snprintf(b10, 0x40, "%s:%s.nce.bncd", v1, b4);
     a3->mUnk_04 = ArchiveFileGetAddress(b10);
-    func_0205ece8(b10, 0x40, "%s:%s.NCLR", v1, b4);
+    snprintf(b10, 0x40, "%s:%s.NCLR", v1, b4);
     a3->mUnk_08 = func_02006b68(ArchiveFileGetAddress(b10));
     ArchiveUnload(v2);
 }
@@ -592,7 +592,7 @@ struct Unk020cf098 *func_020c69a0(s32 *a0, s32 a1) {
     FSFile b68;
 
     v2 = &data_02131354[(s16) a1];
-    func_0205ece8(b4, 0x40, "/NPC/npcdog_%d_%d.dog", v2->mUnk_00, v2->mUnk_02);
+    snprintf(b4, 0x40, "/NPC/npcdog_%d_%d.dog", v2->mUnk_00, v2->mUnk_02);
     v3 = 0;
     InitFile(&b68);
     if (FS_OpenFile(&b68, b4) != 0) {
@@ -618,7 +618,7 @@ void func_020c6858(struct Unk020cf098 **a0, u8 (**a1)[0x13c], s32 *a2, s32 a3) {
     const struct Unk020c6858Z *v1;
 
     v1 = &data_02131330[(s16) a3];
-    func_0205ece8(b0, 0x40, "/NPC/kenneldog_%d_2.dog", a3);
+    snprintf(b0, 0x40, "/NPC/kenneldog_%d_2.dog", a3);
     v2 = 0;
     InitFile(&b64);
     if (FS_OpenFile(&b64, b0) != 0) {
@@ -631,7 +631,7 @@ void func_020c6858(struct Unk020cf098 **a0, u8 (**a1)[0x13c], s32 *a2, s32 a3) {
     v2->mUnk_66 = v1->mUnk_04;
     func_020d01e0(v2);
     *a0 = v2;
-    func_0205ece8(b0, 0x40, "/NPC/kenneldog_%d.sci", a3);
+    snprintf(b0, 0x40, "/NPC/kenneldog_%d.sci", a3);
     v4 = 0;
     InitFile(&b132);
     if (FS_OpenFile(&b132, b0) != 0) {

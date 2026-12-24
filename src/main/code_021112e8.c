@@ -73,7 +73,7 @@ void func_02111844(struct ItemObject *a0, s32 *a1) {
             b0.mUnk_04 = 0;
             b0.mUnk_08 = 0;
             b0.mUnk_0c = 0;
-            func_0205ece8(&b0, 0x10, v6);
+            snprintf(&b0, 0x10, v6);
             v1->mUnk_04[v2] = NNS_G3dGetResDictIdxByName(v3, (u32 *) &b0);
             func_020ca7d8(&a0->mModelObject, (s16) v1->mUnk_04[v2], (s32(*)()) func_02110abc);
             v2++;

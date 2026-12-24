@@ -53,7 +53,7 @@ s32 ArchiveLoadFromMemory(void *archive, char *name, NNSiFndArchiveHeader *heade
     v9->mUnk_54 = v1;
     v8 = (u8 *) (v3 + 1);
     v9->mUnk_58 = v8;
-    if (RegisterArchiveName(&v9->mUnk_00, name, func_02062294(name)) == 0) {
+    if (RegisterArchiveName(&v9->mUnk_00, name, strlen(name)) == 0) {
         return 0;
     }
     if (LoadArchive(&v9->mUnk_00, v8, (u8 *) v1 + 0xc - v8, v1->mUnk_04 - 0xc, (u8 *) (v2 + 1) - v8, v2->mUnk_04 - 8, 0,

@@ -62,7 +62,7 @@ void *func_020ff0dc(s32 a0, char *a1) {
     } else if (data_0215a028->mUnk_00) {
         for (v3 = 0; v3 < 10; v3++) {
             if ((void *) (&data_0215a028->mUnk_08)[v3].mUnk_00 == (void *) a0) {
-                func_0205ece8(b0, 0x40, "%s:%s", data_021456a4[v3], a1);
+                snprintf(b0, 0x40, "%s:%s", data_021456a4[v3], a1);
                 v2 = ArchiveFileGetAddress(b0);
                 if (v2) {
                     return v2;

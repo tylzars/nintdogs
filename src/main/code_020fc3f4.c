@@ -63,17 +63,17 @@ s32 func_020fc3f4(struct Unk020fc3f4 *a0, struct Unk0207d42cB **a1, s32 a2) {
     a0->mUnk_00 = a2;
     v1 = data_02159eb4->mUnk_1113c.mUnk_00;
     if (data_02145210[v1].mUnk_00 != 0) {
-        func_0205ece8(b0, 0x40, "clock3D_a%02d", data_02145210[v1].mUnk_04);
+        snprintf(b0, 0x40, "clock3D_a%02d", data_02145210[v1].mUnk_04);
     } else {
-        func_0205ece8(b0, 0x40, "clock3D_d%02d", data_02145210[v1].mUnk_04);
+        snprintf(b0, 0x40, "clock3D_d%02d", data_02145210[v1].mUnk_04);
     }
     func_020ff29c(b64, 0x40, b0);
     v2 = func_020c78f4(a1, "ogC", b64);
-    func_0205ece8(b128, 0x40, "ogC:%s.bncl", b0);
+    snprintf(b128, 0x40, "ogC:%s.bncl", b0);
     a0->mUnk_04 = ArchiveFileGetAddress(b128);
-    func_0205ece8(b128, 0x40, "ogC:%s.nce.bncd", b0);
+    snprintf(b128, 0x40, "ogC:%s.nce.bncd", b0);
     a0->mUnk_08 = ArchiveFileGetAddress(b128);
-    func_0205ece8(b128, 0x40, "ogC:%s.NCLR", b0);
+    snprintf(b128, 0x40, "ogC:%s.NCLR", b0);
     a0->mUnk_0c = ArchiveFileGetAddress(b128);
     return ArchiveUnload(v2);
 }

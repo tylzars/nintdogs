@@ -58,7 +58,7 @@ void func_020c82a0(void) {
         v4 = &data_02158ad4[v1];
         v3 = &data_0212c9dc[v1];
         if (v3->mUnk_06 == 0) {
-            func_0205ece8(b0, 0x80, "/Dog/Anm/Load/%s.nsbca", v3->mUnk_00);
+            snprintf(b0, 0x80, "/Dog/Anm/Load/%s.nsbca", v3->mUnk_00);
             ConvertPathToFileID(v4, b0);
         }
         v1++;
@@ -217,13 +217,13 @@ s32 func_020c7e18(struct Unk020c7c48W *a0) {
     FS_CloseFile(&a0->mUnk_04);
     ArchiveLoadFromMemory(a0->mUnk_84, data_0214101c, v2);
     func_020c729c(b4, 0x10, a0->mUnk_7a, a0->mUnk_7c);
-    func_0205ece8(b20, 0x40, "%s:%s.nsbmd", data_0214101c, b4);
+    snprintf(b20, 0x40, "%s:%s.nsbmd", data_0214101c, b4);
     func_020ca1f8(&a0->mUnk_98, ArchiveFileGetAddress(b20));
-    func_0205ece8(b20, 0x40, "%s:%s.bncl", data_0214101c, b4);
+    snprintf(b20, 0x40, "%s:%s.bncl", data_0214101c, b4);
     a0->mUnk_88 = ArchiveFileGetAddress(b20);
-    func_0205ece8(b20, 0x40, "%s:%s.nce.bncd", data_0214101c, b4);
+    snprintf(b20, 0x40, "%s:%s.nce.bncd", data_0214101c, b4);
     a0->mUnk_8c = ArchiveFileGetAddress(b20);
-    func_0205ece8(b20, 0x40, "%s:%s.NCLR", data_0214101c, b4);
+    snprintf(b20, 0x40, "%s:%s.NCLR", data_0214101c, b4);
     a0->mUnk_90 = func_02006b68(ArchiveFileGetAddress(b20));
     ArchiveUnload(a0->mUnk_84);
     a0->mUnk_84 = 0;

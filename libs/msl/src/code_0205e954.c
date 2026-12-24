@@ -5,27 +5,27 @@
 #include "print_memory_multibyte_write.h"
 #include "stream_write_and_wide_string_conversion.h"
 
-s32 func_0205ea7c(char *a0, u16 *a1, u32 a2) {
+s32 wcstombs(char *dest, u16 *source, u32 limit) {
     u32 v1;
     s32 v2;
     char b0[4];
     char *v3;
 
     v1 = 0;
-    if (!a0 || !a1) {
+    if (!dest || !source) {
         return 0;
     }
     v3 = b0;
-    while (v1 <= a2) {
-        if (*a1 == 0) {
-            a0[v1] = 0;
+    while (v1 <= limit) {
+        if (*source == 0) {
+            dest[v1] = 0;
             break;
         }
-        v2 = wctomb(v3, *a1++);
-        if (v1 + v2 > a2) {
+        v2 = wctomb(v3, *source++);
+        if (v1 + v2 > limit) {
             break;
         }
-        func_02062088(a0 + v1, v3, v2);
+        strncpy(dest + v1, v3, v2);
         v1 += v2;
     }
     return v1;
@@ -62,4 +62,4 @@ s32 fflush(FILE *a0) {
     return 0;
 }
 
-void func_0205e954(u8 *a0, u32 *a1) {}
+void ConvertNewlinesNop(u8 *buffer, u32 *remaining) {}

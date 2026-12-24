@@ -39,9 +39,9 @@ void func_0211800c(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     a0->mWork = func_020038a8(a1, 0x1c);
     v1 = (struct Unk02117e08 *) a0->mWork;
     if (v1 != 0) {
-        func_0205ece8(b0, 0x40, "%s:handle_a.nsbca", a0->mArcName);
+        snprintf(b0, 0x40, "%s:handle_a.nsbca", a0->mArcName);
         v1->mUnk_14 = GetFileEntryByIndex(ArchiveFileGetAddress(b0), 0);
-        func_0205ece8(b0, 0x40, "%s:drum_a.nsbca", a0->mArcName);
+        snprintf(b0, 0x40, "%s:drum_a.nsbca", a0->mArcName);
         v1->mUnk_18 = GetFileEntryByIndex(ArchiveFileGetAddress(b0), 0);
         func_020ca9b8(&a0->mModelObject, a1, 3);
         func_020ca7f0(

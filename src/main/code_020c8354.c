@@ -111,7 +111,7 @@ void func_020c85d0(struct Unk02159e0c *a0) {
             for (v30 = 0; v30 < a0->mUnk_34; v30++) {
                 v5 = &a0->mUnk_168[v30];
                 if (v5->mUnk_04 != 0) {
-                    func_0205ece8(b0, 0x40, "%s:%s.nsbmd", data_02141080[(u16) v5->mUnk_00], v5->mUnk_04);
+                    snprintf(b0, 0x40, "%s:%s.nsbmd", data_02141080[(u16) v5->mUnk_00], v5->mUnk_04);
                     v5->mUnk_08 = ArchiveFileGetAddress(b0);
                     v5->mUnk_0c = func_020ca23c(a0->mUnk_28, v5->mUnk_08);
                     func_020ca368(v5->mUnk_0c);
@@ -208,9 +208,9 @@ void func_020c85b4(struct Unk02159e0c *a0) {
 
 static inline void func_020c83b8_inline(char *a0, u8 *a1, s32 a2, const char *a3) {
     if (a1 != 0 && a2 != 0) {
-        func_0205ece8(a0, 0x40, "/Item/%s_%s.narc", a1, a3);
+        snprintf(a0, 0x40, "/Item/%s_%s.narc", a1, a3);
     } else {
-        func_0205ece8(a0, 0x40, "/Item/%s.narc", a3);
+        snprintf(a0, 0x40, "/Item/%s.narc", a3);
     }
 }
 
@@ -238,7 +238,7 @@ s32 func_020c83b8(struct Unk02159e0c *a0, u16 a1, s32 a2, s32 a3) {
     v5 = v4->mUnk_00;
     v6 = -1;
     for (v3 = 0; v3 < v1; v3++) {
-        if (func_02061f3c(a0->mUnk_38[v3].mUnk_44, v5) == 0) {
+        if (strcmp(a0->mUnk_38[v3].mUnk_44, v5) == 0) {
             v6 = v3;
             break;
         }

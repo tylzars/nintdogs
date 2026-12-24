@@ -11,4 +11,4 @@ extern struct Unk0214dfb8 data_0214dfb8;
 
 s32 *GetFloatStatus(void);
 struct Unk0214dfb8 *GetFloatTrapTable(void);
-void func_020638e8(s32 a0);
+void ExitViaSwi(s32 a0);

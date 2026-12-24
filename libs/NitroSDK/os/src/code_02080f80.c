@@ -420,7 +420,7 @@ s32 func_02080fe4(s32 a0, u8 *a1, void *a2, s32 a3, void *a4) {
     s32 v9;
     struct Unk02080fe4Y b0;
 
-    if (func_0205ebd4(a1 + 0x44, data_0212930c, 4) != 0) {
+    if (memcmp(a1 + 0x44, data_0212930c, 4) != 0) {
         return 3;
     }
     v4 = a1 + 0x50;
@@ -431,7 +431,7 @@ s32 func_02080fe4(s32 a0, u8 *a1, void *a2, s32 a3, void *a4) {
     MI_CpuCopy8(&b0, a2, 0x18);
     if ((a0 & 0xff000000) == 0) {
         for (v9 = 0; v9 < 0x21; v9++) {
-            if (func_0205ebd4(&a0, v4, 3) == 0) {
+            if (memcmp(&a0, v4, 3) == 0) {
                 return 0;
             }
             v4 += 3;
@@ -439,7 +439,7 @@ s32 func_02080fe4(s32 a0, u8 *a1, void *a2, s32 a3, void *a4) {
     } else {
         v6 = v4 + 0x63;
         for (v9 = 0; v9 < 2; v9++) {
-            if (func_0205ebd4(&a0, v6, 4) == 0) {
+            if (memcmp(&a0, v6, 4) == 0) {
                 return 0;
             }
             v6 += 4;

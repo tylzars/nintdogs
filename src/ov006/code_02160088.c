@@ -85,9 +85,9 @@ void func_ov006_02160774(struct Unkov006_02160774_109 *a0, s32 *a1, struct Unkov
     if (!v1) {
         return;
     }
-    func_0205ece8(b0, 0x40, "%s:Ag_Hurdle_a.nsbmd", data_ov006_02163eb8);
+    snprintf(b0, 0x40, "%s:Ag_Hurdle_a.nsbmd", data_ov006_02163eb8);
     v2 = func_020ca3a8(a1, ArchiveFileGetAddress(b0));
-    func_0205ece8(b0, 0x40, "%s:Ag_Bar_a.nsbmd", data_ov006_02163eb8);
+    snprintf(b0, 0x40, "%s:Ag_Bar_a.nsbmd", data_ov006_02163eb8);
     v3 = func_020ca3a8(a1, ArchiveFileGetAddress(b0));
     v1->mUnk_28 = func_020caa6c(a1, 0x88, v2);
     v1->mUnk_2c = func_020caa6c(a1, 0x88, v3);

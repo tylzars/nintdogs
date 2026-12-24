@@ -1,6 +1,6 @@
 #include "code_0205e884.h"
 
-void func_0205e954(u8 *a0, u32 *a1);
+void ConvertNewlinesNop(u8 *a0, u32 *a1);
 
 int FileFlushBuffer(FILE *stream, u32 *writtenOut) {
     int pending;
@@ -10,7 +10,7 @@ int FileFlushBuffer(FILE *stream, u32 *writtenOut) {
     if (pending != 0) {
         stream->mBufferRemaining = pending;
         if (stream->mNoNewlineConversion == 0) {
-            func_0205e954(stream->mBuffer, &stream->mBufferRemaining);
+            ConvertNewlinesNop(stream->mBuffer, &stream->mBufferRemaining);
         }
         result = stream->mWriteFunc(stream->mWriteFuncFirstArg, stream->mBuffer, &stream->mBufferRemaining,
                                     stream->mWriteFuncLastArg);

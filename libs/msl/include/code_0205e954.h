@@ -3,6 +3,6 @@
 #include "types.h"
 #include "stream_write_and_wide_string_conversion.h"
 
-void func_0205e954(u8 *a0, u32 *a1);
+void ConvertNewlinesNop(u8 *buffer, u32 *remaining);
 s32 fflush(FILE *a0);
-s32 func_0205ea7c(char *a0, u16 *a1, u32 a2);
+s32 wcstombs(char *dest, u16 *source, u32 limit);

@@ -2,7 +2,7 @@
 
 struct Unk0214dfb0B *data_0214dfb0;
 
-void func_02063840(void) {
+void RunGlobalDestructors(void) {
     struct Unk0214dfb0B *v1;
 
     v1 = data_0214dfb0;
@@ -16,15 +16,15 @@ void func_02063840(void) {
     } while (v1);
 }
 
-s32 func_020637b4(s32 a0, u8 *a1, u32 *a2) {
+s32 SwiReadBytes(s32 fileHandle, u8 *buffer, u32 *countPtr) {
     u32 v2;
     u32 v1;
 
-    v1 = *a2;
+    v1 = *countPtr;
     for (v2 = 0; v2 < v1; v2++) {
-        a1[v2] = SwiReadByte();
-        if (a1[v2] == 0xd || a1[v2] == 0xa) {
-            *a2 = v2 + 1;
+        buffer[v2] = SwiReadByte();
+        if (buffer[v2] == 0xd || buffer[v2] == 0xa) {
+            *countPtr = v2 + 1;
             break;
         }
     }

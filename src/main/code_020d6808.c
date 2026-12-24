@@ -386,19 +386,19 @@ void func_020d7d24(struct Unk0207d42cB **a0, s32 a1, s32 a2) {
                         }
                     }
                 }
-                func_0205ece8(b4, 0x40, "MapData/%s_%d_col_tool.dmp", func_020d7ef0(a2), v5);
+                snprintf(b4, 0x40, "MapData/%s_%d_col_tool.dmp", func_020d7ef0(a2), v5);
             } else {
-                func_0205ece8(b4, 0x40, "MapData/%s_tool.dmp", v4);
+                snprintf(b4, 0x40, "MapData/%s_tool.dmp", v4);
             }
             break;
         case 0x10:
-            func_0205ece8(b4, 0x40, "MapData/Brushing_col_tool.dmp");
+            snprintf(b4, 0x40, "MapData/Brushing_col_tool.dmp");
             break;
         case 0x8003:
-            func_0205ece8(b4, 0x40, "MapData/%s_tool.dmp", v1->mUnk_10);
+            snprintf(b4, 0x40, "MapData/%s_tool.dmp", v1->mUnk_10);
             break;
         default:
-            func_0205ece8(b4, 0x40, "MapData/%s_tool.dmp", v4);
+            snprintf(b4, 0x40, "MapData/%s_tool.dmp", v4);
             break;
     }
     func_0200c4d4(func_020c79a0(a0, b4));

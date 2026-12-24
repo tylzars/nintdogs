@@ -129,7 +129,7 @@ void func_020d49c8(struct Unk0209d90cW *a0) {
 }
 
 static inline NNSG2dBinaryFileHeader *func_020d467c_inline(char *a0, const char *a1) {
-    func_0205ece8(a0, 0x40, "%s:%s", data_02143cd4, a1);
+    snprintf(a0, 0x40, "%s:%s", data_02143cd4, a1);
     return ArchiveFileGetAddress(a0);
 }
 

@@ -94,9 +94,9 @@ void func_020fdfd4(struct Unk020fd7f4 *a0, s32 a1, s32 a2) {
         func_020f4e40();
     }
     v2 = (s32) data_02145340[a1];
-    func_0205ece8(b4, 0x40, "%s.bnbl", v2);
-    func_0205ece8(b68, 0x40, "%s.bncl", v2);
-    func_0205ece8(b132, 0x40, "%s.bnll", v2);
+    snprintf(b4, 0x40, "%s.bnbl", v2);
+    snprintf(b68, 0x40, "%s.bncl", v2);
+    snprintf(b132, 0x40, "%s.bnll", v2);
     v3 = func_020ff0dc(8, b132);
     v4 = func_020ff0dc(8, b4);
     v5 = func_020ff0dc(8, b68);

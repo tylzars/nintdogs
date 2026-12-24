@@ -4,7 +4,7 @@
 s32 data_0214dfb4;
 struct Unk0214dfb8 data_0214dfb8;
 
-void func_020638e8(s32 a0) {
+void ExitViaSwi(s32 a0) {
     SwiCall24(a0);
 }
 

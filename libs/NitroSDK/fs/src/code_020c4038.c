@@ -74,13 +74,13 @@ void func_020c4abc(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     v1->mUnk_00 = func_0211a1e4(0x1f);
     func_0211a140(0x1f, a0);
     func_020ca9b8(&a0->mModelObject, a1, 1);
-    func_0205ece8(b0, 0x40, "%s:Tbird.nsbca", a0->mArcName);
+    snprintf(b0, 0x40, "%s:Tbird.nsbca", a0->mArcName);
     v4 = GetFileEntryByIndex(ArchiveFileGetAddress(b0), 0);
     v2 = a0->mModelObject.mNsbcaAnims;
     func_020c95fc(v2, v4);
     func_020c4abc_inline((struct Unk020c93d4 *) &v2->mUnk_14.mUnk_00);
     func_020ca970(&a0->mModelObject, a1, 1);
-    func_0205ece8(b64, 0x40, "%s:Tbird.nsbtp", a0->mArcName);
+    snprintf(b64, 0x40, "%s:Tbird.nsbtp", a0->mArcName);
     v4 = GetFileEntryByIndex(ArchiveFileGetAddress(b64), 0);
     v3 = a0->mModelObject.mNsbtpAnims;
     func_020c93d4(v3, v4);

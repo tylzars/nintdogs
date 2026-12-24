@@ -158,7 +158,7 @@ void func_02005e68(u8 a0, u8 a1, const char *a2, ...) {
         return;
     }
     v1 = (u8 *) (((int) &a2 & ~3) + 4);
-    func_0205ed18((char *) data_0214cf60, 0x80, a2, v1);
+    vsnprintf((char *) data_0214cf60, 0x80, a2, v1);
     func_02005e68_inline2(a0, a1, data_0214cf60);
 }
 
