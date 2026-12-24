@@ -19,25 +19,24 @@
 #include "code_0209649c.h"
 #include "code_02099940.h"
 
-u8 data_0213d1a0 = 1;
 s32 data_0213d1a4 = 3;
+u8 data_0213d1a0 = 1;
 s32 data_02154628;
 s16 *data_0215462c;
 s32 data_02154630;
 s16 *data_021549d4;
-s32 data_021549d8;
 s16 *data_021549dc;
+s32 data_021549d8;
+u8 data_021549f0[16];
 s32 data_021549e0;
 struct Unk021549e4 data_021549e4;
-u8 data_021549f0[16];
 u8 data_02154a00;
-s16 *data_02154a04;
 s32 data_02154a08;
+s16 *data_02154a04;
 s32 data_02154a0c;
-s32 data_02154a10;
 MICAutoParam data_02154a14;
 struct Unk02154a30 data_02154a30;
-s16 data_02154a36[501];
+s32 data_02154a10;
 
 static inline void func_02096a6c_inline(void) {
     data_02154604 = data_0215465c;
@@ -119,7 +118,7 @@ struct Unk02154a30 *func_02097334(void) {
     if (data_02154a00 != 0) {
         if (data_0213d1a0 != 0) {
             b0 = 0;
-            MIi_CpuClear16(b0, data_02154a36, 0x10a);
+            MIi_CpuClear16(b0, data_02154a30.mUnk_06, 0x10a);
             data_02154a30.mUnk_00 = 0x85;
             data_02154a30.mUnk_02 = 0;
             data_02154a30.mUnk_04 = 0;
@@ -133,7 +132,7 @@ struct Unk02154a30 *func_02097334(void) {
         v1 = 0;
         v3 = 0;
         v4 = 0;
-        v5 = data_02154a36;
+        v5 = data_02154a30.mUnk_06;
         DC_InvalidateRange((void *) ((u32) data_02154a04 & ~0x1f), 0x20);
         while (data_02154a04 != v2 && v4 < 0x1f4) {
             v7 = *data_02154a04;

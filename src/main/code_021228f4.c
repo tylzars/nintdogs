@@ -32,6 +32,22 @@
 #include "screen_data_unpack.h"
 #include "registers.h"
 
+struct Unk02145f98B data_0214bbbc = {
+    0,
+    'Info',
+    'OpFr',
+    (s32(*)()) func_02122d54,
+    (s32(*)()) func_02122d50,
+    (s32(*)()) func_02122d4c,
+    (s32(*)()) func_021229f8,
+    (s32(*)()) func_02122948,
+    (s32(*)()) func_02122944,
+    (s32(*)()) func_02122940,
+    (s32(*)()) func_02122914,
+    (s32(*)()) func_02122910,
+    (s32(*)()) func_021228f4,
+};
+
 void func_02122d54(struct Unk021229f8 *a0) {
     struct Unk021229f8 *v1 = a0;
     struct Unk02122d54 *v2 = func_020cd9cc(a0->mUnk_1ca8);

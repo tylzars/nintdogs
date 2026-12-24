@@ -18,7 +18,7 @@ struct Unk02154a30 {
     /* 0 */ s16 mUnk_00;
     /* 2 */ s16 mUnk_02;
     /* 4 */ s16 mUnk_04;
-    /* 6 */ s16 mUnk_06[];
+    /* 6 */ s16 mUnk_06[501];
 };
 
 extern u32 data_0213d174;
@@ -43,7 +43,6 @@ extern s32 data_02154a0c;
 extern s32 data_02154a10;
 extern MICAutoParam data_02154a14;
 extern struct Unk02154a30 data_02154a30;
-extern s16 data_02154a36[];
 
 void func_02096a2c(void);
 void func_02096a6c(void);

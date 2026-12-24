@@ -62,7 +62,5 @@ struct Unk021319ac {
 };
 
 extern struct Unk021319ac data_021319ac[];
-extern u8 data_0214b6dc[];
-extern u8 data_0214b6f4[];
 
 void func_0211e344(struct Unk0211fa88 *a0);

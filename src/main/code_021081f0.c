@@ -20,11 +20,11 @@
 #include "main/code_0210759c.h"
 #include "screen_data_unpack.h"
 
-u16 data_021470cc[4] = {3, 4, 0xffff, 0};
 u16 data_021470d4[4] = {0, 1, 2, 0xffff};
+u16 data_021470cc[4] = {3, 4, 0xffff, 0};
 u16 data_02147260[6] = {2, 0xc, 0xd, 0xe, 0xf, 0xffff};
-u16 data_0214726c[6] = {0, 4, 5, 6, 7, 0xffff};
 u16 data_02147278[6] = {1, 8, 9, 0xa, 0xb, 0xffff};
+u16 data_0214726c[6] = {0, 4, 5, 6, 7, 0xffff};
 u16 data_02147284[8] = {3, 0x10, 0x11, 0x12, 0x13, 0x14, 0xffff, 0};
 
 void func_02108e44(s32 *a0) {

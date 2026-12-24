@@ -14,9 +14,6 @@
 #include "screen_data_unpack.h"
 #include "vram_transfer_queue.h"
 
-u8 data_0214b6dc[24] = "fs_ownerEdit_bg.NSCR";
-u8 data_0214b6f4[24] = "fs_ownerInfo_bg.NSCR";
-
 static inline s32 func_0211e344_inline(Unk02055a0cEntry *a0, s32 a1, u32 a2, u32 a3) {
     Unk02055a0cEntry *v4 = &a0[a1];
     u32 v0 = func_02085ca0(a0[a1].mUnk_00, v4->mUnk_04);
@@ -176,7 +173,7 @@ void func_0211e344(struct Unk0211fa88 *a0) {
                     NNSG2dBinaryBlockHeader *b;
 
                     a0->mUnk_10 = 0;
-                    if (NNS_G2dGetUnpackedScreenData(func_020ff0dc(0x13, data_0214b6dc), &b) != 0) {
+                    if (NNS_G2dGetUnpackedScreenData(func_020ff0dc(0x13, (u8 *) "fs_ownerEdit_bg.NSCR"), &b) != 0) {
                         NNS_GfdRegisterNewVramTransferTask(0x19, 0, (u8 *) b + 0xc, 0x800);
                     }
                     a0->mUnk_4c = 0;
@@ -357,7 +354,7 @@ void func_0211e344(struct Unk0211fa88 *a0) {
                     NNSG2dBinaryBlockHeader *b;
 
                     a0->mUnk_10 = 0;
-                    if (NNS_G2dGetUnpackedScreenData(func_020ff0dc(0x13, data_0214b6f4), &b) != 0) {
+                    if (NNS_G2dGetUnpackedScreenData(func_020ff0dc(0x13, (u8 *) "fs_ownerInfo_bg.NSCR"), &b) != 0) {
                         NNS_GfdRegisterNewVramTransferTask(0x19, 0, (u8 *) b + 0xc, 0x800);
                     }
                     a0->mUnk_4c = 1;

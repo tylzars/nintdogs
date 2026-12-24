@@ -19,8 +19,8 @@
 
 const struct Unkov007_0215e370 data_ov007_0215e370[4] = {
     {{0, 1, 1, 1}}, {{1, 0, 1, 1}}, {{1, 1, 0, 1}}, {{1, 1, 1, 0}}};
+u8 data_ov007_0215e5b8[32] = "NintendogsBlockData";
 char *data_ov007_0215e4d4[3] = {"eBtState_Ready", "eBtState_Run", "eBtState_Error"};
-
 char *data_ov007_0215e5a0[6] = {
     "RelayP2P_STATUS_HW_OFF", "RelayP2P_STATUS_HW_ON",   "RelayP2P_STATUS_CONNECT",
     "RelayP2P_STATUS_BUSY",   "RelayP2P_STATUS_BUSY_BT", "RelayP2P_STATUS_ERROR",

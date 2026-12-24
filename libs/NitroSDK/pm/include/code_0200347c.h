@@ -811,7 +811,9 @@ struct Unk02140fe8 {
 };
 
 struct Unk02145f98B {
-    /* 00 */ u8 pad_00[0xc];
+    /* 00 */ u32 mUnk_00;
+    /* 04 */ u32 mUnk_04;
+    /* 08 */ u32 mUnk_08;
     /* 0c */ s32 (*mUnk_0c)();
     /* 10 */ s32 (*mUnk_10)();
     /* 14 */ s32 (*mUnk_14)();
