@@ -13,8 +13,8 @@
 #include "main/code_021143e8.h"
 #include "code_020a6d78.h"
 
-void func_02115c08(s32 a0) {
-    func_0208ad24((void *) (a0 + 0x190), 0);
+void func_02115c08(struct Unk021249c8 *a0) {
+    func_0208ad24(&a0->mUnk_190, 0);
 }
 
 void func_02115b38(struct Unk021153a0 *a0, s32 a1, s32 a2) {
@@ -82,7 +82,7 @@ static inline void func_0211576c_inline3(struct Unk021153a0 *a0, struct Unk027c0
 
 // non-matching: size, frame: sub sp #48 vs #52; push with sl vs push without sl; ldr from sp at +0x1b4 vs mov r1 #2048;
 // 8 bytes larger
-void func_0211576c(s32 a0) {
+void func_0211576c(struct Unk021153a0 *a0) {
     struct Unk021153a0 *v1;
     void *v2;
     struct Unk02115084W *v3;
@@ -93,7 +93,7 @@ void func_0211576c(s32 a0) {
     struct Unk02115084X *v8;
     Vec3 b0[4];
 
-    v1 = (struct Unk021153a0 *) a0;
+    v1 = a0;
     v2 = func_01ffdb08(v1->mUnk_8c);
     if (v2 == 0) {
         return;
@@ -121,9 +121,9 @@ void func_0211576c(s32 a0) {
         func_02027644(v2, (struct Unk02027644X *) &b0[0]);
     }
     func_02027168((s32) v2, (struct Unk02027168 *) v1->mUnk_3c, v4);
-    func_0211576c_inline(&b0[1], ((Vec3 *) v1->mUnk_3c)[0].x, ((Vec3 *) v1->mUnk_3c)[0].y, ((Vec3 *) v1->mUnk_3c)[0].z);
-    func_0211576c_inline(&b0[2], ((Vec3 *) v1->mUnk_3c)[1].x, ((Vec3 *) v1->mUnk_3c)[1].y, ((Vec3 *) v1->mUnk_3c)[1].z);
-    func_0211576c_inline(&b0[3], ((Vec3 *) v1->mUnk_3c)[2].x, ((Vec3 *) v1->mUnk_3c)[2].y, ((Vec3 *) v1->mUnk_3c)[2].z);
+    func_0211576c_inline(&b0[1], v1->mUnk_3c[0].x, v1->mUnk_3c[0].y, v1->mUnk_3c[0].z);
+    func_0211576c_inline(&b0[2], v1->mUnk_3c[1].x, v1->mUnk_3c[1].y, v1->mUnk_3c[1].z);
+    func_0211576c_inline(&b0[3], v1->mUnk_3c[2].x, v1->mUnk_3c[2].y, v1->mUnk_3c[2].z);
     v7 = v3->mUnk_01;
     if (v7 == 0) {
         v1->mUnk_24 = v6;
@@ -150,7 +150,7 @@ void func_021156e0(s32 a0, s32 a1, s32 a2) {
     struct Unk021153a0 *v1;
 
     if (a0 == 0) {
-        v1 = ((struct Unk021156e0W *) func_02115050())->mUnk_154[a1].mUnk_00;
+        v1 = func_02115050()->mUnk_150[a1].mUnk_04;
         func_02115b38(v1, a2, a1);
         v1->mUnk_90 = func_02114674(a1);
         data_0215a078->mUnk_08[a1] = v1;
@@ -166,25 +166,23 @@ struct Unk0215a078B *func_021156d0(void) {
     return data_0215a078;
 }
 
-// non-matching: size, frame: 20 bytes larger (0x8c vs 0x78); 24 words differ (first +0x0)
-s32 func_02115658(s32 *a0) {
+// non-matching: size, frame: 8 bytes larger (0x80 vs 0x78); 19 words differ (first +0x0)
+struct Unk0215a078B *func_02115658(s32 *a0) {
     s16 v1;
     s32 v2;
-    s32 v3;
 
     v1 = 0;
-    *(s32 *) ((u8 *) &data_0215a078) = (s32) func_020038a8(a0, 0x14);
+    data_0215a078 = func_020038a8(a0, 0x14);
     v2 = 0;
     do {
-        *(u16 *) ((u8 *) *(s32 *) ((u8 *) &data_0215a078) + (v1 << 1)) = v2;
-        v3 = *(s32 *) ((u8 *) &data_0215a078) + (v1 << 2);
+        data_0215a078->mUnk_00[v1] = v2;
+        data_0215a078->mUnk_08[v1] = 0;
         v1++;
-        *(s32 *) ((u8 *) v3 + 8) = v2;
     } while (v1 < 3);
     func_02114e70(a0);
     func_02114684(func_021156e0);
     func_02114d44();
-    return *(s32 *) ((u8 *) &data_0215a078);
+    return data_0215a078;
 }
 
 struct Unk0215a078B **func_02115630(void) {
@@ -238,7 +236,8 @@ void func_02115548(void) {
     func_02114820();
 }
 
-// non-matching: size: predicated ldr and strh at +0x5c vs addeq, moveq, popeq before the ldr; 12 bytes smaller
+// non-matching: size: predicated ldr and strh at +0x5c vs addeq, moveq, popeq before the ldr; 12 bytes smaller (0x88 vs
+// 0x94) (0x88 vs 0x94)
 s32 func_021154b4(s32 a0, s32 a1) {
     void *v1;
     struct Unk02114698B b0;

@@ -51,8 +51,8 @@ void func_02115c1c(struct Unk02115c1c *a0) {
     struct Unk021317b4 *v8;
     struct Unk021317ac *v9;
     struct Unk021317b4 *v10;
-    u8 b8[16];
-    u8 b24[20];
+    struct Unk0206a3dc b8;
+    struct Unk0206a3dc b24;
 
     v1 = a0->mUnk_214;
     if (v1->mUnk_154 != 0) {
@@ -70,16 +70,16 @@ void func_02115c1c(struct Unk02115c1c *a0) {
     }
     v2 = data_02124e64;
     v3 = v1->mUnk_0c >> 4 << 1;
-    func_02066718((struct Unk0206a3dc *) b8, v2->mUnk_00[v3], v2->mUnk_00[v3 + 1]);
+    func_02066718(&b8, v2->mUnk_00[v3], v2->mUnk_00[v3 + 1]);
     v4 = data_02124e64;
     v5 = v1->mUnk_1c >> 4 << 1;
-    func_02066718((struct Unk0206a3dc *) b24, v4->mUnk_00[v5], v4->mUnk_00[v5 + 1]);
+    func_02066718(&b24, v4->mUnk_00[v5], v4->mUnk_00[v5 + 1]);
     v6 = &data_021317b4;
     v7 = &data_021317ac;
-    G2x_SetBGyAffine_(&reg_G2S_DB_BG2PA, (s32 *) b8, v7->mUnk_00, v7->mUnk_01, v6->mUnk_00, v6->mUnk_01);
+    G2x_SetBGyAffine_(&reg_G2S_DB_BG2PA, &b8.mUnk_00, v7->mUnk_00, v7->mUnk_01, v6->mUnk_00, v6->mUnk_01);
     v8 = &data_021317b4;
     v9 = &data_021317ac;
-    G2x_SetBGyAffine_(&reg_G2S_DB_BG3PA, (s32 *) b24, v9->mUnk_02, v9->mUnk_03, v8->mUnk_02, v8->mUnk_03);
+    G2x_SetBGyAffine_(&reg_G2S_DB_BG3PA, &b24.mUnk_00, v9->mUnk_02, v9->mUnk_03, v8->mUnk_02, v8->mUnk_03);
     v10 = &data_021317b4;
     *(volatile s32 *) 0x4001014 = (v10->mUnk_04 & 0x1ff) | (0x1ff0000 & (v10->mUnk_05 << 0x10));
 }

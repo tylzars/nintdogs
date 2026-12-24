@@ -24,7 +24,7 @@ static inline void func_0210de64_inline(struct Unk0210de0c *a0, s32 a1, s32 (*a2
     v1 = a0->mUnk_214;
     func_02081174((s32) (data_0215a070 ? data_0215a070->mUnk_00.mUnk_00 : 0), (s32) v1->mUnk_1c);
     v1->mUnk_1c = 0;
-    data_0215a064.mUnk_00 = *(struct Unk0215a064B *) &a0->mUnk_bc;
+    data_0215a064.mUnk_00 = a0->mUnk_bc;
     data_0215a060 = v1->mUnk_0c >> 5;
     v2 = data_0215a070 ? data_0215a070->mUnk_00.mUnk_00 : 0;
     func_02081208(v2, a1, a2);
@@ -71,13 +71,13 @@ static inline void func_0210de64_inline3(struct Unk0210de0c *a0, struct Unk0210e
         }
     }
     if (a0->mUnk_90 != 0 && a0->mUnk_90 != 2 && a0->mUnk_90 != 3) {
-        v2 = a0->mUnk_c0 - v3;
+        v2 = a0->mUnk_bc.y - v3;
         if (v2 < 0) {
             func_0210eb1c((struct Unk0210eb1c *) a0);
             return;
         }
         if (v2 > 0xef80) {
-            a0->mUnk_c0 = 0xef80 - v3;
+            a0->mUnk_bc.y = 0xef80 - v3;
         }
     }
     if (a0->mUnk_90 != 0 && a0->mUnk_90 != 2 && a0->mUnk_90 != 3) {
@@ -163,7 +163,7 @@ void func_0210de64(struct Unk0210de0c *a0) {
     if ((v5 > 0 ? v5 : -v5) > 0x29) {
         a0->mUnk_b8 -= v5 >> 5;
     }
-    VEC_Add((Vec3 *) &a0->mUnk_bc, (Vec3 *) &a0->mUnk_b0, (Vec3 *) &a0->mUnk_bc);
+    VEC_Add(&a0->mUnk_bc, (Vec3 *) &a0->mUnk_b0, &a0->mUnk_bc);
     if ((a0->mUnk_88 & 1) == (data_0214cd98->mUnk_28 & 1) && (u32) (0x12c0 - v1->mUnk_14) > 0x1e) {
         func_0210de64_inline3(a0, v1);
     }
@@ -171,9 +171,9 @@ void func_0210de64(struct Unk0210de0c *a0) {
     if (v2 == 0) {
         return;
     }
-    v2->mUnk_20 = ((struct Unk0215a064B *) &a0->mUnk_bc)->mUnk_00 + (*v2->mUnk_18)->mUnk_04;
-    v2->mUnk_24 = a0->mUnk_c0 + (*v2->mUnk_18)->mUnk_08;
-    v2->mUnk_28 = a0->mUnk_c4 + (*v2->mUnk_18)->mUnk_0c;
+    v2->mUnk_20 = a0->mUnk_bc.x + (*v2->mUnk_18)->mUnk_04;
+    v2->mUnk_24 = a0->mUnk_bc.y + (*v2->mUnk_18)->mUnk_08;
+    v2->mUnk_28 = a0->mUnk_bc.z + (*v2->mUnk_18)->mUnk_0c;
     a0->mUnk_ac = func_0210de64_inline4(v1->mUnk_0c, 0x333);
     func_0210de64_inline5(a0->mUnk_18c, a0->mUnk_ac);
 }

@@ -29,10 +29,10 @@
 #include "screen_data_unpack.h"
 #include "registers.h"
 
-// non-matching: regs, order: 25 words differ (first +0x14)
+// non-matching: regs, order: 23 words differ (first +0x14)
 u16 *func_0210a4f4(s32 a0, s32 a1) {
     u16 *v1;
-    s32 v2;
+    struct Unk02159e7cB *v2;
     s16 v3;
     s32 v4;
     s32 v5;
@@ -46,9 +46,9 @@ u16 *func_0210a4f4(s32 a0, s32 a1) {
     struct Unk020cb9f8 *v13;
 
     v1 = 0;
-    v2 = *(s32 *) ((u8 *) &data_02159e7c);
+    v2 = data_02159e7c;
     v3 = 0;
-    v4 = v2 + 0x20;
+    v4 = (s32) v2 + 0x20;
     v5 = -1;
     do {
         v6 = *(u16 *) v4;
@@ -64,7 +64,7 @@ u16 *func_0210a4f4(s32 a0, s32 a1) {
             v7 = 0;
             switch (a1) {
                 case 0:
-                    v7 = func_01ffdb08(*(s16 *) ((u8 *) v2 + 0xe));
+                    v7 = func_01ffdb08(v2->mUnk_0e);
                     break;
                 case 1:
                     v7 = func_01ffdb08(v5);
@@ -75,7 +75,7 @@ u16 *func_0210a4f4(s32 a0, s32 a1) {
         case 0x30005:
             v1 = 0;
             v8 = data_02159e30->mUnk_04[0];
-            v9 = func_020280f0(func_01ffdb08(*(s16 *) ((u8 *) v2 + 0xe)));
+            v9 = func_020280f0(func_01ffdb08(v2->mUnk_0e));
             switch (v9) {
                 case 0:
                     v1 = func_020cbbe8(v8, 0x546, (u16 *) a1);
@@ -89,7 +89,7 @@ u16 *func_0210a4f4(s32 a0, s32 a1) {
             v10 = 0;
             switch (a1) {
                 case 0:
-                    v10 = func_01ffdb08(*(s16 *) ((u8 *) v2 + 0xe));
+                    v10 = func_01ffdb08(v2->mUnk_0e);
                     break;
                 case 1:
                     v10 = func_01ffdb08(v5);
@@ -117,8 +117,8 @@ u16 *func_0210a4f4(s32 a0, s32 a1) {
             v1 = func_0210a7a4();
             break;
         case 0x30013:
-            func_020ecffc(data_02147958, (struct Unk020ecffc *) ((s32) data_0215a038));
-            v1 = (u16 *) ((s32) data_0215a038);
+            func_020ecffc(data_02147958, (struct Unk020ecffc *) data_0215a038);
+            v1 = (u16 *) data_0215a038;
             break;
         case 0x30000:
             if (a1 == 1) {
@@ -195,8 +195,8 @@ void func_0210a0e0(void) {
     if ((reg_GX_POWCNT & 0x8000) >> 0xf != 0) {
         func_02102bc0(0, data_02147918, 1);
         func_02102bc0(0, data_02147920, 1);
-        func_02102aec(0, (u16 *) ((s32) data_02147918), 1);
-        func_02102aec(0, (u16 *) ((s32) data_02147920), 0);
+        func_02102aec(0, data_02147918, 1);
+        func_02102aec(0, data_02147920, 0);
         v1 = 0;
         v2 = 0;
         do {
@@ -209,8 +209,8 @@ void func_0210a0e0(void) {
     }
     func_02102bc0(0, data_02147918, 0);
     func_02102bc0(0, data_02147920, 0);
-    func_02102aec(0, (u16 *) ((s32) data_02147918), 1);
-    func_02102aec(0, (u16 *) ((s32) data_02147920), 0);
+    func_02102aec(0, data_02147918, 1);
+    func_02102aec(0, data_02147920, 0);
     v3 = 0;
     v4 = 0;
     do {
@@ -228,8 +228,8 @@ void func_0210a038(void) {
 
     func_02102bc0(0, data_02147918, 1);
     func_02102bc0(0, data_02147920, 1);
-    func_02102aec(0, (u16 *) data_02147918, 1);
-    func_02102aec(0, (u16 *) data_02147920, 0);
+    func_02102aec(0, data_02147918, 1);
+    func_02102aec(0, data_02147920, 0);
     v1 = 0;
     v2 = 0;
     do {
@@ -253,8 +253,8 @@ void func_02109f60(void) {
 
     func_02102bc0(0, data_02147918, 0);
     func_02102bc0(0, data_02147920, 0);
-    func_02102aec(0, (u16 *) data_02147918, 1);
-    func_02102aec(0, (u16 *) data_02147920, 0);
+    func_02102aec(0, data_02147918, 1);
+    func_02102aec(0, data_02147920, 0);
     v1 = 0;
     v2 = 0;
     do {
@@ -364,6 +364,6 @@ void func_02109b68(struct Unk02109b68 *a0) {
     func_020ecbf8(0);
 }
 
-void func_02109b54(s32 a0) {
-    func_02107f2c((void *) (a0 + 8), 0);
+void func_02109b54(struct Unk02109b68 *a0) {
+    func_02107f2c(&a0->mUnk_08, 0);
 }

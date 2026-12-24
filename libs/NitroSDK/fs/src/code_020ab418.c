@@ -233,7 +233,7 @@ void func_020ab968(struct Unk020a7924 *a0, struct Unk0207d42cB **a1) {
 void func_020ab948(struct Unk021249c8 *a0) {
     struct Unk020ab948C *v1;
 
-    v1 = (struct Unk020ab948C *) (*a0->mUnk_214);
+    v1 = *(struct Unk020ab948C **) a0->mUnk_214;
     v1->mUnk_20 = v1->mUnk_20 | 1;
     func_020a7460(a0);
 }

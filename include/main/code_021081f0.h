@@ -56,13 +56,14 @@ struct Unk02108514 {
 struct Unk021086a4Z {
     /* 000 */ s32 mUnk_00;
     /* 004 */ s32 mUnk_04;
-    /* 008 */ u8 mUnk_08[0x28];
+    /* 008 */ struct Unk020ecc78 mUnk_08;
     /* 030 */ s32 mUnk_30;
     /* 034 */ s32 mUnk_34;
     /* 038 */ s32 mUnk_38;
     /* 03c */ s32 mUnk_3c;
-    /* 040 */ u8 mUnk_40[0x20];
-    /* 060 */ u8 mUnk_60[0xf0];
+    /* 040 */ struct Unk02107f2c mUnk_40;
+    /* 060 */ struct Unk02107f2c mUnk_60;
+    /* 080 */ u8 pad_80[0xd0];
     /* 150 */ s32 mUnk_150;
 };
 
@@ -124,8 +125,8 @@ struct Unk02108d4c {
     /* 4 */ s32 mUnk_04;
 };
 
-extern u8 data_021470cc[];
-extern u8 data_021470d4[];
+extern u16 data_021470cc[];
+extern u16 data_021470d4[];
 extern u8 data_021470fc[];
 extern u8 data_0214710c[];
 extern u8 data_0214711c[];
@@ -143,10 +144,10 @@ extern u8 data_02147208[];
 extern u8 data_0214721c[];
 extern u8 data_02147230[];
 extern u8 data_02147248[];
-extern u8 data_02147260[];
-extern u8 data_0214726c[];
-extern u8 data_02147278[];
-extern u8 data_02147284[];
+extern u16 data_02147260[];
+extern u16 data_0214726c[];
+extern u16 data_02147278[];
+extern u16 data_02147284[];
 extern u8 data_021472b4[];
 extern u8 data_021472c4[];
 extern u8 data_021472d4[];
@@ -158,8 +159,8 @@ extern u8 data_02147358[];
 
 void func_021081f0(void *a0);
 void func_021082b0(void *a0);
-void func_02108378(struct Unk02107f2c *a0, s32 a1, u8 *a2, s32 a3, s32 a4, s32 a5, s32 a6);
-void func_021083fc(struct Unk02107f2c *a0, s32 a1, u8 *a2, s32 a3, s32 a4, s32 a5, s32 a6);
+void func_02108378(struct Unk02107f2c *a0, s32 a1, u16 *a2, s32 a3, s32 a4, s32 a5, s32 a6);
+void func_021083fc(struct Unk02107f2c *a0, s32 a1, u16 *a2, s32 a3, s32 a4, s32 a5, s32 a6);
 void func_02108470(struct Unk02108470 *a0);
 void func_021084c8(struct Unk021084c8 *a0);
 void func_021084f0(void);
@@ -176,7 +177,7 @@ void func_02108984(struct Unk02108984 *a0, s32 a1);
 void func_02108a50(struct Unk02108a50 *a0);
 void func_02108a5c(void);
 void func_02108a60(void);
-void func_02108a64(s32 a0);
+void func_02108a64(struct Unk02108a98 *a0);
 void func_02108a98(struct Unk02108a98 *a0);
 void func_02108cbc(void);
 void func_02108cd4(void);

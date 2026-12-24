@@ -533,7 +533,7 @@ struct Unk02107b64 {
 
 struct Unk02107f2c {
     /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 *mUnk_04;
+    /* 04 */ u16 *mUnk_04;
     /* 08 */ u16 mUnk_08;
     /* 0a */ s16 mUnk_0a;
     /* 0c */ s16 mUnk_0c;

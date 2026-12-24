@@ -1,6 +1,8 @@
 #pragma once
 
 #include "types.h"
+
+struct Unk02106454X;
 #include "main/code_020ec1ec.h"
 
 struct Unk020ecc78;
@@ -9,7 +11,6 @@ struct Unk02104c8c;
 struct Unk02104de0;
 struct Unk02105160;
 struct Unk02105214;
-struct Unk021055c8Z;
 
 struct Unk02104c8c {
     /* 00 */ u8 pad_00[0x4];
@@ -46,20 +47,8 @@ struct Unk02105214 {
     /* 18 */ s32 mUnk_18;
 };
 
-struct Unk021055c8Z {
-    /* 0000 */ s32 mUnk_00;
-    /* 0004 */ s32 pad_04[140];
-    /* 0234 */ u8 mUnk_234[0x20];
-    /* 0254 */ u8 mUnk_254[0x20];
-    /* 0274 */ u8 mUnk_274[0x20];
-    /* 0294 */ u8 mUnk_294[0x20];
-    /* 02b4 */ u8 mUnk_2b4[0x20];
-    /* 02d4 */ u8 mUnk_2d4[0x19e4];
-    /* 1cb8 */ s16 mUnk_1cb8;
-};
-
-extern u8 data_02146358[];
-extern u8 data_02146364[];
+extern u16 data_02146358[];
+extern u16 data_02146364[];
 extern u8 data_021463b0[];
 extern u8 data_021463c4[];
 extern u8 data_021463d8[];
@@ -105,4 +94,4 @@ void func_021054c4(s32 *a0);
 void func_021054e4(void);
 s32 func_02105560(void);
 void func_02105578(s32 *a0);
-void func_021055c8(struct Unk021055c8Z *a0);
+void func_021055c8(struct Unk02106454X *a0);

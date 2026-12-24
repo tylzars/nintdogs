@@ -61,11 +61,11 @@ struct Unk020f0448Z {
     /* 94c */ s32 mUnk_94c;
 };
 
-extern u8 data_021449a0[];
-extern u8 data_021449a8[];
-extern u8 data_021449b0[];
-extern u8 data_021449b8[];
-extern u8 data_021449c0[];
+extern u16 data_021449a0[];
+extern u16 data_021449a8[];
+extern u16 data_021449b0[];
+extern u16 data_021449b8[];
+extern u16 data_021449c0[];
 extern u8 data_02144a48[];
 extern u8 data_02144a58[];
 extern u8 data_02144a68[];

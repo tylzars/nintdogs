@@ -3,42 +3,11 @@
 #include "types.h"
 
 struct Unk021100c0;
-struct Unk02110104V;
-struct Unk02110104W;
-struct Unk02110104X;
-struct Unk02110104Y;
-struct Unk02110104Z;
 struct Unk0211078c;
 struct Unk021107c8W;
 struct Unk021107c8X;
 struct Unk021107c8Y;
 struct Unk021107c8Z;
-
-struct Unk02110104V {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-};
-
-struct Unk02110104W {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-};
-
-struct Unk02110104Z {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-};
-
-struct Unk02110104X {
-    /* 0 */ struct Unk02110104Z mUnk_00;
-};
-
-struct Unk02110104Y {
-    /* 0 */ struct Unk02110104Z mUnk_00;
-};
 
 struct Unk0211078c {
     /* 000 */ u8 pad_00[0xb4];

@@ -21,7 +21,7 @@ struct Unk0215a074B;
 
 struct Unk02114698 {
     /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
+    /* 4 */ void *mUnk_04;
     /* 8 */ NNSFndHeapHandle mUnk_08;
 };
 
@@ -81,8 +81,8 @@ s32 func_021147b8(struct Unk02114698B *a0);
 void func_02114820(void);
 void func_0211493c(void);
 void func_02114d28(struct Unk02025bfc *a0);
-s32 func_02114d44(void);
+void func_02114d44(void);
 void func_02114ddc(void);
 void func_02114e70(s32 *a0);
-void *func_02115050(void);
+struct Unk0215a074B *func_02115050(void);
 s32 func_02115060(struct Unk02028108 *a0);

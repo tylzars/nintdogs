@@ -54,11 +54,11 @@ void func_0210f100(struct Unk0210f0ac *a0) {
     s32 v36;
     s32 v37;
     s32 v38;
-    struct Unk0210f100 *v39;
+    Vec3 *v39;
     s32 v40;
     s32 v41;
     s32 v42;
-    struct Unk0210f100 *v43;
+    Vec3 *v43;
     s32 v44;
     s32 v45;
     s32 v46;
@@ -201,7 +201,7 @@ void func_0210f100(struct Unk0210f0ac *a0) {
         }
         if (v1->mUnk_28.mUnk_0c.mUnk_00.mUnk_00.mUnk_00.mUnk_00 == 0) {
             v39 = &a0->mUnk_bc;
-            func_01ff832c(v1->mUnk_08, (Vec3 *) &b24, (Vec3 *) v39, (Vec3 *) v39);
+            func_01ff832c(v1->mUnk_08, (Vec3 *) &b24, v39, v39);
         }
         v40 = v1->mUnk_08;
         if (v40 < 0) {
@@ -237,7 +237,7 @@ void func_0210f100(struct Unk0210f0ac *a0) {
     if (v47 < 0x29) {
         a0->mUnk_b8 = 0;
     }
-    VEC_Add((Vec3 *) (&a0->mUnk_b0), (Vec3 *) v43, (Vec3 *) v43);
+    VEC_Add((Vec3 *) (&a0->mUnk_b0), v43, v43);
     v48 = v1->mUnk_28.mUnk_0c.mUnk_00.mUnk_00.mUnk_00.mUnk_04;
     if ((u32) (v48 - 4) <= 1) {
         v49 = v1->mUnk_08;

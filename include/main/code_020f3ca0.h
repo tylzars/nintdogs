@@ -16,8 +16,8 @@ struct Unk020f4084B {
     /* 00 */ u16 mUnk_00[10];
 };
 
-extern u8 data_02144ce0[];
-extern u8 data_02144ce8[];
+extern u16 data_02144ce0[];
+extern u16 data_02144ce8[];
 extern struct Unk020f4084 data_02144cf4;
 extern struct Unk020f4084B data_02144d08;
 

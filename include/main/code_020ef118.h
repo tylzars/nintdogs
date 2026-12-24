@@ -82,12 +82,12 @@ struct Unk021448c8 {
     /* a */ u8 pad_0a[0x2];
 };
 
-extern u8 data_02144874[];
-extern u8 data_02144878[];
-extern u8 data_0214487c[];
-extern u8 data_02144880[];
-extern u8 data_02144884[];
-extern u8 data_02144888[];
+extern u16 data_02144874[];
+extern u16 data_02144878[];
+extern u16 data_0214487c[];
+extern u16 data_02144880[];
+extern u16 data_02144884[];
+extern u16 data_02144888[];
 extern struct Unk021448c8 data_021448c8;
 extern u8 data_02144944[];
 extern u8 data_02144954[];

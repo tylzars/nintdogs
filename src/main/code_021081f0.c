@@ -114,18 +114,18 @@ void func_02108a98(struct Unk02108a98 *a0) {
     } while (v7 < 4);
 }
 
-void func_02108a64(s32 a0) {
+void func_02108a64(struct Unk02108a98 *a0) {
     s32 v3;
     s32 v2;
-    s32 v1;
+    struct Unk02107f2c *v1;
 
-    v1 = a0 + 0xa8;
+    v1 = &a0->mUnk_a8;
     v2 = 0;
     v3 = 0;
     do {
-        func_02107f2c((void *) v1, v3);
+        func_02107f2c(v1, v3);
         v2++;
-        v1 += 0x20;
+        v1++;
     } while (v2 < 4);
 }
 
@@ -241,13 +241,13 @@ void func_021086a4(struct Unk021086a4Z *a0) {
     func_0210334c(0, v4);
     func_021032f0(0, v5);
     func_020ed59c(0, 0, 5);
-    func_020ecdcc((struct Unk020ecc78 *) a0->mUnk_08, 0, 5, 0, 2, a0->mUnk_30, 0, 0xc);
+    func_020ecdcc(&a0->mUnk_08, 0, 5, 0, 2, a0->mUnk_30, 0, 0xc);
     a0->mUnk_34 = func_020f2314(1, v4, v2, 4, data_02159eb4->mUnk_483c);
     func_020f2664(a0->mUnk_34, 0);
-    func_02108378((struct Unk02107f2c *) a0->mUnk_40, 0, data_021470d4, 0, -0x40, 0, 0x10);
-    func_02108378((struct Unk02107f2c *) a0->mUnk_60, 0, data_021470cc, 4, 0, -0x40, 0x10);
-    func_02108154((struct Unk02107f2c *) a0->mUnk_40);
-    func_02108154((struct Unk02107f2c *) a0->mUnk_60);
+    func_02108378(&a0->mUnk_40, 0, data_021470d4, 0, -0x40, 0, 0x10);
+    func_02108378(&a0->mUnk_60, 0, data_021470cc, 4, 0, -0x40, 0x10);
+    func_02108154(&a0->mUnk_40);
+    func_02108154(&a0->mUnk_60);
 }
 
 void func_0210867c(void) {
@@ -322,7 +322,7 @@ void func_02108470(struct Unk02108470 *a0) {
 }
 
 // non-matching: order: 5 words differ (first +0x18)
-void func_021083fc(struct Unk02107f2c *a0, s32 a1, u8 *a2, s32 a3, s32 a4, s32 a5, s32 a6) {
+void func_021083fc(struct Unk02107f2c *a0, s32 a1, u16 *a2, s32 a3, s32 a4, s32 a5, s32 a6) {
     a0->mUnk_00 = a1;
     a0->mUnk_04 = a2;
     a0->mUnk_08 = a3;
@@ -338,7 +338,7 @@ void func_021083fc(struct Unk02107f2c *a0, s32 a1, u8 *a2, s32 a3, s32 a4, s32 a
 }
 
 // non-matching: order: 5 words differ (first +0x18)
-void func_02108378(struct Unk02107f2c *a0, s32 a1, u8 *a2, s32 a3, s32 a4, s32 a5, s32 a6) {
+void func_02108378(struct Unk02107f2c *a0, s32 a1, u16 *a2, s32 a3, s32 a4, s32 a5, s32 a6) {
     a0->mUnk_00 = a1;
     a0->mUnk_04 = a2;
     a0->mUnk_08 = a3;

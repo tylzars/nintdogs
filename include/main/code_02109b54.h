@@ -35,7 +35,7 @@ struct Unk0210a3d0 {
     /* 80 */ struct Unk020ecc78 mUnk_80;
 };
 
-extern u8 data_021475ec[];
+extern u16 data_021475ec[];
 extern u8 data_02147628[];
 extern u8 data_0214763c[];
 extern u8 data_02147650[];
@@ -72,13 +72,13 @@ extern u8 data_021478cc[];
 extern u8 data_021478e4[];
 extern u8 data_021478fc[];
 extern u8 data_02147900[];
-extern u8 data_02147918[];
-extern u8 data_02147920[];
+extern u16 data_02147918[];
+extern u16 data_02147920[];
 extern s32 data_02147958;
 extern s32 data_02147960;
 extern u8 data_0215a038[];
 
-void func_02109b54(s32 a0);
+void func_02109b54(struct Unk02109b68 *a0);
 void func_02109b68(struct Unk02109b68 *a0);
 void func_02109f60(void);
 void func_0210a01c(void);

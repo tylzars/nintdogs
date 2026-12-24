@@ -7,7 +7,7 @@ s32 func_0210e47c(struct Unk0215a054 *a0, s32 a1, s32 a2, struct Unk020b1bec *a3
     struct Unk020b1becB *v1;
     u8 b4[16];
 
-    v1 = (struct Unk020b1becB *) ((s32) b4);
+    v1 = (struct Unk020b1becB *) b4;
     v1->mUnk_00 = 0;
     v1->mUnk_04 = 0;
     v1->mUnk_08 = 0;

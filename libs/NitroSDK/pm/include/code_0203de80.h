@@ -123,7 +123,7 @@ struct Unk021153a0 {
     /* 30 */ s32 mUnk_30;
     /* 34 */ s32 mUnk_34;
     /* 38 */ s32 mUnk_38;
-    /* 3c */ u8 mUnk_3c[0x24];
+    /* 3c */ Vec3 mUnk_3c[3];
     /* 60 */ u8 pad_60[0x28];
     /* 88 */ s32 mUnk_88;
     /* 8c */ s16 mUnk_8c;

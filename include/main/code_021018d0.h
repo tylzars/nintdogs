@@ -40,9 +40,9 @@ struct Unk02102080Y {
     /* c840 */ struct Unk02102080Z mUnk_c840;
 };
 
-extern u8 data_021458e4[];
-extern u8 data_021458ec[];
-extern u8 data_021458f4[];
+extern u16 data_021458e4[];
+extern u16 data_021458ec[];
+extern u16 data_021458f4[];
 extern u8 data_02145930[];
 extern u8 data_02145948[];
 extern u8 data_02145960[];

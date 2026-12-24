@@ -27,14 +27,14 @@
 #include "tick_counter_and_alarm_init.h"
 
 void func_0210b340(struct Unk0210b7f8 *a0, struct Unk0210b7f8 *a1, struct Unk0210b580 *a2, s32 a3) {
-    u8 b0[16];
-    u8 b16[16];
-    u8 b32[16];
+    struct Unk0210b39c b0;
+    struct Unk0210b39c b16;
+    struct Unk0210b39cB b32;
 
-    func_0210b7f8((struct Unk0210b39c *) b0, a0);
-    func_0210b7f8((struct Unk0210b39c *) b16, a1);
-    func_0210b39c((struct Unk0210b39c *) b0, (struct Unk0210b39c *) b16, (struct Unk0210b39cB *) b32, a3);
-    func_0210b580((struct Unk0210b39cB *) b32, a2);
+    func_0210b7f8(&b0, a0);
+    func_0210b7f8(&b16, a1);
+    func_0210b39c(&b0, &b16, &b32, a3);
+    func_0210b580(&b32, a2);
 }
 
 void func_0210b284(struct Unk0210b284 *a0) {
