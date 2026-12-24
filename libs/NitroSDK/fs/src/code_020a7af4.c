@@ -56,7 +56,7 @@ void func_020a83c0(struct Unk021249c8 *a0) {
     v2 = func_02034ca4(v1);
     switch (v2) {
         case 3:
-            func_020a85bc((struct Unk020a85bc *) a0);
+            func_020a85bc(a0);
             return;
         case 2:
             func_020a883c(a0, &b0);
@@ -79,13 +79,13 @@ void func_020a83c0(struct Unk021249c8 *a0) {
     v3 = a0->mUnk_162;
     if (v3 > 0) {
         a0->mUnk_162 = v3 - 1;
-        v4 = a0->mUnk_170;
+        v4 = a0->mUnk_170.x;
         v5 = b0.x - v4;
         a0->mUnk_b0.mUnk_0c.x = v4 + (s32) ((((s64) v5 << 0xa) + 0x800) >> 12);
-        v6 = a0->mUnk_174;
+        v6 = a0->mUnk_170.y;
         v7 = b0.y - v6;
         a0->mUnk_b0.mUnk_0c.y = v6 + (s32) ((((s64) v7 << 0xa) + 0x800) >> 12);
-        v8 = a0->mUnk_178;
+        v8 = a0->mUnk_170.z;
         v9 = b0.z - v8;
         a0->mUnk_b0.mUnk_0c.z = v8 + (s32) ((((s64) v9 << 0xa) + 0x800) >> 12);
         return;
@@ -99,7 +99,7 @@ void func_020a83c0(struct Unk021249c8 *a0) {
     return;
 }
 
-void func_020a826c(struct Unk020a826c *a0, s32 a1, s32 a2, s32 a3) {
+void func_020a826c(struct Unk021249c8 *a0, s32 a1, s32 a2, s32 a3) {
     struct Unk0200cf88 *v1;
     s32 v2;
     s32 v3;
@@ -111,7 +111,7 @@ void func_020a826c(struct Unk020a826c *a0, s32 a1, s32 a2, s32 a3) {
     MtxFx43 b0;
     Vec3 b48;
 
-    v1 = func_01ffdb08(a0->mUnk_98);
+    v1 = func_01ffdb08(a0->mUnk_8c.mUnk_0c);
     if (v1 == 0) {
         return;
     }
@@ -132,7 +132,7 @@ void func_020a826c(struct Unk020a826c *a0, s32 a1, s32 a2, s32 a3) {
         a0->mUnk_b0.mUnk_00.z = (s32) (((s64) v8 * 0x19a + 0x800) >> 12);
         return;
     }
-    VEC_Subtract(&a0->mUnk_b0.mUnk_0c, (Vec3 *) a0->mUnk_170, (Vec3 *) (&a0->mUnk_b0));
+    VEC_Subtract(&a0->mUnk_b0.mUnk_0c, &a0->mUnk_170, (Vec3 *) (&a0->mUnk_b0));
     v5 = &a0->mUnk_b0;
     a0->mUnk_b0.mUnk_00.x = a0->mUnk_b0.mUnk_00.x << a1;
     a0->mUnk_b0.mUnk_00.y = a3 + (a0->mUnk_b0.mUnk_00.y << a2);
@@ -152,7 +152,7 @@ static inline s16 func_020a8190_inline(s32 a0) {
     return -1;
 }
 
-void func_020a8190(struct Unk020a8190 *a0, s32 a1, s32 a2, s32 a3) {
+void func_020a8190(struct Unk021249c8 *a0, s32 a1, s32 a2, s32 a3) {
     s16 v2;
     void *v3;
     s32 v4;

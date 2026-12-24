@@ -7,17 +7,15 @@
 
 struct Unk021249c8;
 struct Unk0207d42cB;
-struct Unk021178b0;
-struct Unk02117c60Z;
 void func_02117fac(struct Unk021249c8 *a0, struct Unk0207d42cB **a1);
 void func_02117f7c(struct Unk021249c8 *a0, struct Unk0207d42cB **a1);
 void func_02117f4c(struct Unk021249c8 *a0, struct Unk0207d42cB **a1);
 void func_02117f1c(struct Unk021249c8 *a0, struct Unk0207d42cB **a1);
 void func_02117f10(struct Unk021249c8 *a0);
 void func_02117eb4(struct Unk021249c8 *a0);
-void func_02117e08(struct Unk021178b0 *a0);
-void func_02117c60(struct Unk021178b0 *a0, struct Unk02117c60Z *a1);
-void func_02117af4(struct Unk021178b0 *a0);
-void func_02117908(struct Unk021178b0 *a0);
-void func_021178b0(struct Unk021178b0 *a0);
-void func_0211789c(struct Unk021178b0 *a0);
+void func_02117e08(struct Unk021249c8 *a0);
+void func_02117c60(struct Unk021249c8 *a0, MtxFx43 *a1);
+void func_02117af4(struct Unk021249c8 *a0);
+void func_02117908(struct Unk021249c8 *a0);
+void func_021178b0(struct Unk021249c8 *a0);
+void func_0211789c(struct Unk021249c8 *a0);

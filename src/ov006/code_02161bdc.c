@@ -64,11 +64,11 @@ void func_ov006_021622ec(struct Unkov006_02160774_109 *a0, s32 *a1, struct Unkov
         return;
     }
     func_0205ece8(b0, 0x40, "%s:Ag_Bar_b.nsbmd", data_ov006_02163f54);
-    v1->mUnk_c4 = (struct Unk020ca73c *) func_020caa6c(a1, 0x88, func_020ca3a8(a1, func_0207e0d0(b0)));
+    v1->mUnk_c4 = func_020caa6c(a1, 0x88, func_020ca3a8(a1, func_0207e0d0(b0)));
     func_020ca750(v1->mUnk_c4, 0x39ce);
     func_020ca78c(v1->mUnk_c4, 0x7fff);
     func_020ca73c(v1->mUnk_c4, 3);
-    func_020ca4f4(&data_ov006_02164260->mUnk_04, (struct Unk021249c8 *) v1->mUnk_c4);
+    func_020ca4f4(&data_ov006_02164260->mUnk_04, v1->mUnk_c4);
     v1->mUnk_c4->mUnk_30 = a2->mUnk_08;
     v1->mUnk_c4->mUnk_24 = a2->mUnk_14;
     v3 = a2->mUnk_04 >> 4 << 1;
@@ -93,7 +93,7 @@ void func_ov006_021622ec(struct Unkov006_02160774_109 *a0, s32 *a1, struct Unkov
         v1->mUnk_64[v2].x = 0;
         v1->mUnk_64[v2].y = 0;
         v1->mUnk_64[v2].z = 0;
-        v7 = v1->mUnk_c4->mUnk_1c->mUnk_08;
+        v7 = v1->mUnk_c4->mUnk_1c->mUnk_04.mResMdl;
         b64[0] = 0;
         b64[1] = 0;
         b64[2] = 0;

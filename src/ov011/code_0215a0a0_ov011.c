@@ -157,9 +157,9 @@ void *func_ov011_0215a8cc(struct Unk0207d42cB **a0) {
     v4 = func_020ca5d4(v3, 0);
     func_020ca4f4(v4, func_020caa6c(a0, 0x88, v1));
     v5 = func_020caa6c(a0, 0x88, v2);
-    v5->mUnk_24 = 0xaaa;
-    v5->mUnk_28 = 0xaaa;
-    v5->mUnk_2c = 0xaaa;
+    v5->mUnk_24.x = 0xaaa;
+    v5->mUnk_24.y = 0xaaa;
+    v5->mUnk_24.z = 0xaaa;
     func_020ca4f4(v4, v5);
     func_020c8050(data_ov011_0215b3c4->mUnk_04, v3);
     v6 = data_ov011_0215b3c4;

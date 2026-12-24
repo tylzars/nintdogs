@@ -122,7 +122,7 @@ void func_020b15c0(struct Unk020ab798 *a0, Vec3 *a1, s32 a2) {
     func_0208b948(&a0->mUnk_190, 2, v5 + v4);
 }
 
-void func_020b1428(struct Unk020a85bc *a0, struct Unk020b1428 *a1, s32 a2, s32 a3, s32 a4) {
+void func_020b1428(struct Unk021249c8 *a0, struct Unk020b1428 *a1, s32 a2, s32 a3, s32 a4) {
     Vec3 *v1;
     s32 v2;
     s32 v3;
@@ -233,7 +233,7 @@ void func_020b1314(struct Unk020b1314X *a0, struct Unk020b1314V *a1, s32 a2, s32
     func_0208b948(v9, 0, v8);
 }
 
-void func_020b114c(struct Unk020a85bc *a0, struct Unk020b114c *a1, struct Unk020b114cB *a2, s32 a3, s32 a4, s32 a5) {
+void func_020b114c(struct Unk021249c8 *a0, struct Unk020b114c *a1, struct Unk020b114cB *a2, s32 a3, s32 a4, s32 a5) {
     Vec3 *v1;
     s32 v2;
     s32 v3;

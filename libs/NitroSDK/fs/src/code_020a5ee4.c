@@ -76,7 +76,7 @@ void func_020a5fdc(void) {
     }
     v2 = func_020a6080_inline(0);
     if (v2) {
-        func_020a7124((struct Unk020a7124 *) v2, (u8) (v4 + 1));
+        func_020a7124(v2, (u8) (v4 + 1));
     }
 }
 

@@ -6,7 +6,7 @@
 
 struct Unk02111fc4;
 struct Unk0207d42cB;
-struct Unk020c4238;
+struct Unk021249c8;
 struct Unk020c9f94;
 struct Unk021316d8;
 struct Unk021316d8B;
@@ -33,4 +33,4 @@ extern s8 data_027c0bb8;
 extern u32 data_027c0bc0;
 extern s32 data_027c0bc4;
 
-void func_02111e28(struct Unk020c4238 *a0, struct Unk0207d42cB **a1);
+void func_02111e28(struct Unk021249c8 *a0, struct Unk0207d42cB **a1);

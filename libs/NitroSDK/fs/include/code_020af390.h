@@ -5,22 +5,10 @@
 #include "code_02007de4.h"
 #include "matrix_4x3_basic_2.h"
 
-struct Unk020aaa80;
-struct Unk020abcfc;
-struct Unk020af650;
+struct Unk021249c8;
 struct Unk020af650B;
 struct Unk020afc84X;
 struct Unk020b1becB;
-struct Unk021249c8;
-
-struct Unk020af650 {
-    /* 000 */ s32 pad_00[36];
-    /* 090 */ s16 mUnk_90;
-    /* 092 */ u8 pad_92[0x2];
-    /* 094 */ s16 mUnk_94;
-    /* 096 */ u8 pad_96[0x17e];
-    /* 214 */ struct Unk020af650B *mUnk_214;
-};
 
 struct Unk020af650B {
     /* 0 */ u8 pad_00[0xc];
@@ -52,8 +40,8 @@ extern const u8 data_0212c02c[];
 extern const u8 data_0212c03c[];
 extern const u8 data_0212c04c[];
 
-void func_020af390(struct Unk020aaa80 *a0, s32 *a1);
-void func_020af650(struct Unk020af650 *a0, Vec3 *a1);
+void func_020af390(struct Unk021249c8 *a0, s32 *a1);
+void func_020af650(struct Unk021249c8 *a0, Vec3 *a1);
 void func_020af668(s32 a0, MtxFx43 *a1);
 void func_020af678(s32 a0, MtxFx43 *a1);
 void func_020af688(s32 a0, MtxFx43 *a1);
@@ -75,5 +63,5 @@ s32 func_020afbc4(struct Unk021249c8 *a0);
 s32 func_020afbf4(struct Unk021249c8 *a0);
 s32 func_020afc24(struct Unk021249c8 *a0);
 s32 func_020afc54(struct Unk021249c8 *a0);
-s32 func_020afc84(struct Unk020abcfc *a0, s32 a1, u8 *a2, u8 *a3, s32 a4, s32 (*a5)(), s32 (*a6)(), s32 (*a7)(),
+s32 func_020afc84(struct Unk021249c8 *a0, s32 a1, void *a2, void *a3, s32 a4, s32 (*a5)(), s32 (*a6)(), s32 (*a7)(),
                   s32 (*a8)(), s32 (*a9)());

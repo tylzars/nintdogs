@@ -58,7 +58,7 @@ void func_021143d8(struct Unk020ab798 *a0, Vec3 *a1) {
     func_020b15c0(a0, a1, 0xc00);
 }
 
-void func_02114374(struct Unk020a85bc *a0, struct Unk020b1428 *a1) {
+void func_02114374(struct Unk021249c8 *a0, struct Unk020b1428 *a1) {
     s32 v1;
 
     v1 = a0->mUnk_b0.mUnk_00.y;

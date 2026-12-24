@@ -67,7 +67,7 @@ void func_ov006_02162718(struct Unkov006_02160774_109 *a0) {
 }
 
 void func_ov006_021625d0(struct Unkov006_02160774_109 *a0, s32 *a1, struct Unkov006_02160774W *a2) {
-    struct Unk020ca73c **v1;
+    struct Unk021249c8 **v1;
     s32 v4;
     char b0[64];
 
@@ -81,11 +81,11 @@ void func_ov006_021625d0(struct Unkov006_02160774_109 *a0, s32 *a1, struct Unkov
         return;
     }
     func_0205ece8(b0, 0x40, "%s:Ag_Tunnnel_a.nsbmd", data_ov006_02163fd4);
-    *v1 = (struct Unk020ca73c *) func_020caa6c(a1, 0x88, func_020ca3a8(a1, func_0207e0d0(b0)));
+    *v1 = func_020caa6c(a1, 0x88, func_020ca3a8(a1, func_0207e0d0(b0)));
     func_020ca750(*v1, 0x39ce);
     func_020ca78c(*v1, 0x7fff);
     func_020ca73c(*v1, 3);
-    func_020ca4f4(&data_ov006_02164260->mUnk_04, (struct Unk021249c8 *) (*v1));
+    func_020ca4f4(&data_ov006_02164260->mUnk_04, (*v1));
     (*v1)->mUnk_30 = a2->mUnk_08;
     (*v1)->mUnk_24 = a2->mUnk_14;
     v4 = a2->mUnk_04 >> 4 << 1;

@@ -91,7 +91,7 @@ void func_020a883c(struct Unk021249c8 *a0, Vec3 *a1) {
     }
 }
 
-void func_020a85bc(struct Unk020a85bc *a0) {
+void func_020a85bc(struct Unk021249c8 *a0) {
     void *v1;
     s32 v2;
     struct Unk0213e90c *v3;
@@ -117,7 +117,7 @@ void func_020a85bc(struct Unk020a85bc *a0) {
     MtxFx43 b152;
     struct Unk020a85bcU b200;
 
-    v1 = func_01ffdb08(a0->mUnk_98);
+    v1 = func_01ffdb08(a0->mUnk_8c.mUnk_0c);
     v2 = a0->mUnk_128;
     v3 = &data_0213e90c[func_02028108(v1)];
     func_02027658(v1, (Vec3 *) &b140);
@@ -161,7 +161,7 @@ void func_020a85bc(struct Unk020a85bc *a0) {
     v11->y = 0;
     v11->z = 0;
     v15 = v11;
-    if (func_020b0180(a0, a0->mUnk_fc, a0->mUnk_108, v15, b92) == 0) {
+    if (func_020b0180(a0, &a0->mUnk_fc, &a0->mUnk_108, v15, b92) == 0) {
         return;
     }
     func_020b114c(a0, (struct Unk020b114c *) (&b80), (struct Unk020b114cB *) b92, 0x333, 0x99a, -1);

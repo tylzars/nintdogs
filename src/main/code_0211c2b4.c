@@ -60,7 +60,7 @@ void func_0211c77c(struct Unk020ab798 *a0, Vec3 *a1) {
     func_020b15c0(a0, a1, 0xd9d);
 }
 
-void func_0211c5e4(struct Unk020a85bc *a0, struct Unk020b1428 *a1) {
+void func_0211c5e4(struct Unk021249c8 *a0, struct Unk020b1428 *a1) {
     s32 v1;
     struct Unk021555f8B *v2;
     s32 v3;

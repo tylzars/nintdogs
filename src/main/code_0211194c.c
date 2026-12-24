@@ -39,10 +39,10 @@
 #include "main/code_0211a140.h"
 #include "main/code_0211a420.h"
 
-void func_02111dac(struct Unk020c4238 *a0, struct Unk0207d42cB **a1) {
+void func_02111dac(struct Unk021249c8 *a0, struct Unk0207d42cB **a1) {
     struct Unk0210c79c *v1;
 
-    func_020a7924((struct Unk021249c8 *) a0, 0x3b);
+    func_020a7924(a0, 0x3b);
     a0->mUnk_1f4 = (s32(*)()) func_02111c54;
     a0->mUnk_1f8 = (s32(*)()) func_0211194c;
     a0->mUnk_1f0 = (s32(*)()) func_02111da8;
@@ -50,7 +50,7 @@ void func_02111dac(struct Unk020c4238 *a0, struct Unk0207d42cB **a1) {
     v1 = a0->mUnk_214;
     v1->mUnk_00 = func_0211a1e4(0x1a);
     func_0211a140(0x1a, a0);
-    a0->mUnk_a6 = 2;
+    a0->mUnk_8c.mUnk_1a = 2;
 }
 
 void func_02111da8(void) {}
@@ -124,10 +124,14 @@ void func_02111c3c(struct Unk020ab798 *a0, Vec3 *a1) {
     func_020b15c0(a0, a1, a0->mUnk_214->mUnk_00->mUnk_0c);
 }
 
-void func_02111c08(struct Unk020a85bc *a0, struct Unk020b114c *a1, struct Unk020b114cB *a2) {
+static inline struct Unk020c3b7c *func_02111dac_inline(struct Unk021249c8 *a0) {
+    return a0->mUnk_214;
+}
+
+void func_02111c08(struct Unk021249c8 *a0, struct Unk020b114c *a1, struct Unk020b114cB *a2) {
     struct Unk020c3b7cB *v1;
 
-    v1 = a0->mUnk_214->mUnk_00;
+    v1 = func_02111dac_inline(a0)->mUnk_00;
     func_020b114c(a0, a1, a2, v1->mUnk_04, v1->mUnk_10, 0);
 }
 

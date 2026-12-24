@@ -221,21 +221,21 @@ void func_ov004_0216c22c(struct Unk021249c8 *a0) {
         func_ov004_0216c22c_inline(&b0[3], a0->mUnk_3c.mRows[2].x, a0->mUnk_3c.mRows[2].y, a0->mUnk_3c.mRows[2].z);
         v5 = v7->mUnk_01;
         if (v5 == 0) {
-            a0->mUnk_24 = v4;
-            a0->mUnk_28 = v4;
-            a0->mUnk_2c = v4;
+            a0->mUnk_24.x = v4;
+            a0->mUnk_24.y = v4;
+            a0->mUnk_24.z = v4;
         } else {
             v6 = &data_02132260[v5].mUnk_00[v3];
-            a0->mUnk_24 = (s32) (((s64) v6->mUnk_00 * v4 + 0x800) >> 12);
-            a0->mUnk_28 = (s32) (((s64) v6->mUnk_02 * v4 + 0x800) >> 12);
-            a0->mUnk_2c = (s32) (((s64) v6->mUnk_04 * v4 + 0x800) >> 12);
+            a0->mUnk_24.x = (s32) (((s64) v6->mUnk_00 * v4 + 0x800) >> 12);
+            a0->mUnk_24.y = (s32) (((s64) v6->mUnk_02 * v4 + 0x800) >> 12);
+            a0->mUnk_24.z = (s32) (((s64) v6->mUnk_04 * v4 + 0x800) >> 12);
         }
         func_ov004_0216c22c_inline2(&b0[1], v7->mUnk_04[v3].mUnk_00);
         func_ov004_0216c22c_inline2(&b0[2], v7->mUnk_04[v3].mUnk_02);
         func_ov004_0216c22c_inline2(&b0[3], v7->mUnk_04[v3].mUnk_04);
-        a0->mUnk_30 = b0[0].x + (s32) (((s64) v4 * (b0[1].x + b0[2].x + b0[3].x) + 0x800) >> 12);
-        a0->mUnk_34 = b0[0].y + (s32) (((s64) v4 * (b0[1].y + b0[2].y + b0[3].y) + 0x800) >> 12);
-        a0->mUnk_38 = b0[0].z + (s32) (((s64) v4 * (b0[1].z + b0[2].z + b0[3].z) + 0x800) >> 12);
+        a0->mUnk_30.x = b0[0].x + (s32) (((s64) v4 * (b0[1].x + b0[2].x + b0[3].x) + 0x800) >> 12);
+        a0->mUnk_30.y = b0[0].y + (s32) (((s64) v4 * (b0[1].y + b0[2].y + b0[3].y) + 0x800) >> 12);
+        a0->mUnk_30.z = b0[0].z + (s32) (((s64) v4 * (b0[1].z + b0[2].z + b0[3].z) + 0x800) >> 12);
     } else {
         a0->mUnk_20 = a0->mUnk_20 | 1;
     }

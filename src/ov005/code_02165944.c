@@ -10,7 +10,7 @@
 #include "ov005/code_0215eb94.h"
 #include "ov005/code_02164b18.h"
 
-void func_ov005_02165bf0(struct Unk020b2748 *a0, void *a1) {
+void func_ov005_02165bf0(struct Unk021249c8 *a0, void *a1) {
     struct Unkov005_021639d8 *v1;
     s32 v2;
     s32 v3;
@@ -19,7 +19,9 @@ void func_ov005_02165bf0(struct Unk020b2748 *a0, void *a1) {
 
     v1 = a0->mUnk_214;
     v2 = func_02027f68(a1, 7);
-    v3 = (a0->mUnk_94 == 0x3e && func_020273e0(a1) == 0) ? 1 : a0->mUnk_94 == 0x3f && func_020273e0(a1) == 1;
+    v3 = (a0->mUnk_8c.mUnk_08 == 0x3e && func_020273e0(a1) == 0)
+             ? 1
+             : a0->mUnk_8c.mUnk_08 == 0x3f && func_020273e0(a1) == 1;
     if (v3 != 0 && v2 >= 0x2710) {
         return;
     }

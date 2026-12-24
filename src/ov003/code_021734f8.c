@@ -3555,7 +3555,7 @@ s32 func_ov003_021734f8(struct Unk0200cf88 *a0, s32 a1, s32 a2, s32 a3, s32 a4, 
 
         func_020447ac(&b52);
         if (v5->mUnk_8c.mUnk_0a == 6) {
-            func_020ab3d4((struct Unk020ab3d4 *) v5, &b40);
+            func_020ab3d4(v5, &b40);
         } else {
             b40 = data_02159e94->mUnk_9c;
         }

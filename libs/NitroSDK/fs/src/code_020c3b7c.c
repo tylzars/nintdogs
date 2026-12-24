@@ -105,7 +105,7 @@ static inline void func_020c3b7c_inline(s32 a0, Vec3 *a1) {
     func_0208129c(v1 ? v1->mUnk_00 : 0, a0, a1);
 }
 
-void func_020c3b7c(struct Unk020a85bc *a0, struct Unk020b114c *a1, struct Unk020b114cB *a2) {
+void func_020c3b7c(struct Unk021249c8 *a0, struct Unk020b114c *a1, struct Unk020b114cB *a2) {
     struct Unk020c3b7c *v1;
     s32 v2;
     Vec3 b8;
@@ -115,8 +115,8 @@ void func_020c3b7c(struct Unk020a85bc *a0, struct Unk020b114c *a1, struct Unk020
     if (a0->mUnk_b0.mUnk_00.y < data_02156f7c) {
         b8 = a0->mUnk_b0.mUnk_0c;
         b8.y = 0;
-        func_020dc1f4(a0->mUnk_94);
-        switch (a0->mUnk_94) {
+        func_020dc1f4(a0->mUnk_8c.mUnk_08);
+        switch (a0->mUnk_8c.mUnk_08) {
             case 0x1d:
                 func_020c3b7c_inline(0x51, &b8);
                 func_020c3b7c_inline(0x50, &b8);
@@ -165,7 +165,7 @@ void func_020c3b7c(struct Unk020a85bc *a0, struct Unk020b114c *a1, struct Unk020
         func_0208b8ac(&a0->mUnk_190, 6, v2 > 0 ? v2 : -v2, b20);
         func_0208b81c(&a0->mUnk_190, (s16) v1->mUnk_08, b20);
         func_020ceeac(v1->mUnk_04);
-        func_020afc54((struct Unk021249c8 *) a0);
+        func_020afc54(a0);
     } else {
         func_020b114c(a0, a1, a2, v1->mUnk_00->mUnk_04, v1->mUnk_00->mUnk_10, 0);
     }

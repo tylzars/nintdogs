@@ -79,9 +79,9 @@ void func_ov022_0215a5dc(struct Unk021249c8 *a0) {
 void func_ov022_0215a598(struct Unk021249c8 *a0) {
     s32 *v1;
 
-    a0->mUnk_38 = a0->mUnk_38 + data_ov022_0215a744;
-    v1 = &a0->mUnk_38;
-    if (a0->mUnk_38 < -0xc8000) {
+    a0->mUnk_30.z = a0->mUnk_30.z + data_ov022_0215a744;
+    v1 = &a0->mUnk_30.z;
+    if (a0->mUnk_30.z < -0xc8000) {
         *v1 = *v1 + 0x190000;
     }
     func_01ffe160(a0);
@@ -141,7 +141,7 @@ struct Unk02159e2c *func_ov022_0215a268(struct Unk0207d42cB **a0) {
     func_020ca4f4(v6, func_020caa6c(a0, 0x88, v3));
     v7 = func_020caa6c(a0, 0x88, v2);
     func_020ca4b0(v7, func_ov022_0215a5dc);
-    func_020ca944((struct Unk020ca944 *) v7, a0, 1);
+    func_020ca944(v7, a0, 1);
     v8 = v7->mUnk_78;
     func_020c93d4(v8, func_020c6f9c(a0, "/Field/RD_road_a.nsbta"));
     v8->mUnk_08 = data_ov022_0215a740;
@@ -150,7 +150,7 @@ struct Unk02159e2c *func_ov022_0215a268(struct Unk0207d42cB **a0) {
     v9 = 0;
     do {
         v11 = func_020caa6c(a0, 0x88, b8.mUnk_00[v9 & 1]);
-        v11->mUnk_38 = v9 * 0x64000;
+        v11->mUnk_30.z = v9 * 0x64000;
         func_020ca4b0(v11, func_ov022_0215a598);
         func_020ca4f4(v6, v11);
         v9 = v9 + 1;

@@ -5,14 +5,13 @@
 #include "code_02006fd8.h"
 #include "code_02007de4.h"
 
-struct Unk020a85bc;
+struct Unk021249c8;
 struct Unk020a85bcU;
 struct Unk020b114c;
 struct Unk020b114cB;
 struct Unk020b114cC;
 struct Unk020b1428;
 struct Unk020b1428B;
-struct Unk021249c8;
 struct Unk0213e90c;
 
 struct Unk020a85bcU {
@@ -53,5 +52,5 @@ struct Unk0213e90c {
 
 extern struct Unk0213e90c data_0213e90c[];
 
-void func_020a85bc(struct Unk020a85bc *a0);
+void func_020a85bc(struct Unk021249c8 *a0);
 void func_020a883c(struct Unk021249c8 *a0, Vec3 *a1);

@@ -7180,7 +7180,7 @@ data_0213ea98 kind:data(any) addr:0x0213ea98
 data_0213ea9c kind:data(any) addr:0x0213ea9c
 data_0213eaa0 kind:data(any) addr:0x0213eaa0
 data_0213eaa4 kind:data(any) addr:0x0213eaa4
-@5911 kind:data(any) addr:0x0213eaa8 local
+@5915 kind:data(any) addr:0x0213eaa8 local
 data_0213eac0 kind:data(any) addr:0x0213eac0
 data_0213ebb0 kind:data(any) addr:0x0213ebb0
 data_0213ebb4 kind:data(any) addr:0x0213ebb4
@@ -7489,8 +7489,8 @@ data_02140c10 kind:data(any) addr:0x02140c10
 data_02140c14 kind:data(any) addr:0x02140c14
 data_02140c18 kind:data(any) addr:0x02140c18
 data_02140c1c kind:data(any) addr:0x02140c1c
-@4303 kind:data(any) addr:0x02140c34 local
-@4304 kind:data(any) addr:0x02140c44 local
+@4309 kind:data(any) addr:0x02140c34 local
+@4310 kind:data(any) addr:0x02140c44 local
 data_02140c54 kind:data(any) addr:0x02140c54
 data_02140c58 kind:data(any) addr:0x02140c58
 data_02140c5c kind:data(any) addr:0x02140c5c

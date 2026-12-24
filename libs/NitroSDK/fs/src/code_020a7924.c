@@ -56,18 +56,18 @@ void func_020a7924(struct Unk021249c8 *a0, s32 a1) {
     a0->mUnk_b0.mUnk_00.z = 0;
     MTX_Identity43_((MtxFx43 *) &a0->mUnk_b0.mUnk_18);
     a0->mUnk_f8 = 0x800;
-    a0->mUnk_fc = 0;
-    a0->mUnk_100 = 0;
-    a0->mUnk_104 = 0;
+    a0->mUnk_fc.x = 0;
+    a0->mUnk_fc.y = 0;
+    a0->mUnk_fc.z = 0;
     a0->mUnk_120 = 0x800;
     a0->mUnk_124 = 0x19a;
     a0->mUnk_128 = 0x19a;
     a0->mUnk_12c = 0;
     a0->mUnk_168 = 1;
     a0->mUnk_160 = 0;
-    a0->mUnk_170 = 0;
-    a0->mUnk_174 = 0;
-    a0->mUnk_178 = 0;
+    a0->mUnk_170.x = 0;
+    a0->mUnk_170.y = 0;
+    a0->mUnk_170.z = 0;
     a0->mUnk_17c.x = 0;
     a0->mUnk_17c.y = 0;
     a0->mUnk_17c.z = 0;
@@ -95,8 +95,8 @@ void func_020a7924(struct Unk021249c8 *a0, s32 a1) {
     }
     func_020ca78c(a0, 0x7fff);
     func_020ca73c(a0, 3);
-    a0->mUnk_24 = 0x1000;
-    a0->mUnk_28 = 0x1000;
-    a0->mUnk_2c = 0x1000;
+    a0->mUnk_24.x = 0x1000;
+    a0->mUnk_24.y = 0x1000;
+    a0->mUnk_24.z = 0x1000;
     a0->mUnk_20 = a0->mUnk_20 | 1;
 }

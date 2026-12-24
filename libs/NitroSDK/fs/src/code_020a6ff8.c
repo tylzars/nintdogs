@@ -436,7 +436,7 @@ s32 func_020a7150(s32 a0) {
     }
 }
 
-s32 func_020a7124(struct Unk020a7124 *a0, s32 a1) {
+s32 func_020a7124(struct Unk021249c8 *a0, s32 a1) {
     s32 (*v1)();
 
     v1 = a0->mUnk_210;

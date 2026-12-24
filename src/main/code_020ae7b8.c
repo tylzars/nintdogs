@@ -22,8 +22,8 @@
 s32 data_0213ebb4 = 0x19a;
 s32 data_0213ebb0 = 0x19a;
 
-void func_020af02c(struct Unk020aef68 *a0) {
-    struct Unk020aef68 *v1;
+void func_020af02c(struct Unk021249c8 *a0) {
+    struct Unk021249c8 *v1;
     s16 v10;
     s16 v2;
     struct Unk020aef68B *v3;
@@ -54,7 +54,7 @@ void func_020af02c(struct Unk020aef68 *a0) {
         Vec3 *v11;
         Vec3 *v12;
         v9 = func_01ffdb08(v2);
-        if (v2 != v1->mUnk_98 && v9 != 0 && func_02034c74(v9) != 0) {
+        if (v2 != v1->mUnk_8c.mUnk_0c && v9 != 0 && func_02034c74(v9) != 0) {
             v10 = 1;
             v11 = v3->mUnk_84;
             v11++;
@@ -104,7 +104,7 @@ static inline s32 func_020aef68_inline(Vec3 *a0, Vec3 *a1) {
     return ((const Vec3 *) v1)->y <= data_0213ebb0 && VEC_Mag(v2) > data_0213ebb4;
 }
 
-void func_020aef68(struct Unk020aef68 *a0) {
+void func_020aef68(struct Unk021249c8 *a0) {
     struct Unk020aef68B *v1;
     s32 v3;
     s16 v4;
@@ -118,7 +118,7 @@ void func_020aef68(struct Unk020aef68 *a0) {
         v5 = 0;
         do {
             v6 = func_01ffdb08(v4);
-            if (v4 != a0->mUnk_98 && v6 != 0) {
+            if (v4 != a0->mUnk_8c.mUnk_0c && v6 != 0) {
                 func_0202706c(v6, 0x20);
                 v1->mUnk_10c[v4] = v5;
                 v1->mUnk_118[v4] = v5;
@@ -129,7 +129,7 @@ void func_020aef68(struct Unk020aef68 *a0) {
     v1->mUnk_108 = v3;
 }
 
-void func_020aedfc(struct Unk020aef68 *a0) {
+void func_020aedfc(struct Unk021249c8 *a0) {
     struct Unk020aef68B *v1;
     s16 v2;
     s32 v3;
@@ -195,7 +195,7 @@ void func_020aedfc(struct Unk020aef68 *a0) {
 
 s32 data_0213ebb8[11] = {0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000};
 
-void func_020ae7b8(struct Unk020aef68 *a0) {
+void func_020ae7b8(struct Unk021249c8 *a0) {
     struct Unk020aef68B *v1;
     s32 v2;
     s32 v3;
@@ -212,7 +212,7 @@ void func_020ae7b8(struct Unk020aef68 *a0) {
     Vec3 b40[11];
 
     v1 = a0->mUnk_214;
-    func_02044980(a0->mUnk_9c);
+    func_02044980(a0->mUnk_8c.mUnk_10);
     for (v8 = 1; v8 < 0xa; v8++) {
         Vec3 *v9 = &v1->mUnk_84[v8];
 
@@ -294,7 +294,7 @@ void func_020ae7b8(struct Unk020aef68 *a0) {
         if (v7 > 0x10) {
             v7 = 0x10;
         }
-        if (a0->mUnk_90 == 2) {
+        if (a0->mUnk_8c.mUnk_04 == 2) {
             v3 = MUL_FIXED12_ROUNDED_S64(data_0213ebb8[v8], v7 * 0x40);
         } else {
             v3 = MUL_FIXED12_ROUNDED_S64(data_0213ebb8[v8], v7 * 0x100);

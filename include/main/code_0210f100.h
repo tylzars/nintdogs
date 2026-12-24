@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-struct Unk0210f0ac;
+struct Unk021249c8;
 struct Unk0210f100Z;
 struct Unk0210f74cX;
 struct Unk0210f74cY;
@@ -77,4 +77,4 @@ struct Unk0210f904Z {
     /* 38 */ s32 mUnk_38;
 };
 
-void func_0210f100(struct Unk0210f0ac *a0);
+void func_0210f100(struct Unk021249c8 *a0);

@@ -63,7 +63,7 @@ void func_ov006_021610a8(struct Unkov006_02160774_109 *a0, s32 *a1, struct Unkov
     func_0205ece8(b0, 0x40, "%s:Ag_Bar_a.nsbmd", data_ov006_02163eec);
     v3 = func_020ca3a8(a1, func_0207e0d0(b0));
     v1->mUnk_00 = a2->mUnk_04;
-    v1->mUnk_54 = (struct Unk020ca73c *) func_020caa6c(a1, 0x88, v2);
+    v1->mUnk_54 = func_020caa6c(a1, 0x88, v2);
     func_020ca750(v1->mUnk_54, 0x39ce);
     func_020ca78c(v1->mUnk_54, 0x7fff);
     func_020ca73c(v1->mUnk_54, 3);
@@ -72,13 +72,13 @@ void func_ov006_021610a8(struct Unkov006_02160774_109 *a0, s32 *a1, struct Unkov
     v1->mUnk_54->mUnk_24 = *v4;
     v8 = a2->mUnk_04 >> 4 << 1;
     MTX_RotY43_(&v1->mUnk_54->mUnk_3c, data_02124e64[v8], data_02124e64[v8 + 1]);
-    func_020ca4f4(&data_ov006_02164260->mUnk_04, (struct Unk021249c8 *) v1->mUnk_54);
+    func_020ca4f4(&data_ov006_02164260->mUnk_04, v1->mUnk_54);
     for (v9 = 0; v9 < 2; v9++) {
-        v1->mUnk_58[v9] = (struct Unk020ca73c *) func_020caa6c(a1, 0x88, v3);
+        v1->mUnk_58[v9] = func_020caa6c(a1, 0x88, v3);
         func_020ca750(v1->mUnk_58[v9], 0x39ce);
         func_020ca78c(v1->mUnk_58[v9], 0x7fff);
         func_020ca73c(v1->mUnk_58[v9], 3);
-        func_020ca4f4(&data_ov006_02164260->mUnk_04, (struct Unk021249c8 *) v1->mUnk_58[v9]);
+        func_020ca4f4(&data_ov006_02164260->mUnk_04, v1->mUnk_58[v9]);
         v1->mUnk_58[v9]->mUnk_24 = a2->mUnk_14;
         v1->mUnk_58[v9]->mUnk_3c = v1->mUnk_54->mUnk_3c;
         func_ov006_02160f94(a0, v9);
@@ -122,7 +122,7 @@ void func_ov006_02160b20(struct Unkov006_02160774_109 *a0) {
     s32 v8;
     s16 v9;
     s32 v14;
-    struct Unk020ca73c *v10;
+    struct Unk021249c8 *v10;
     MtxFx43 *v19;
     s32 v20;
     s32 v21;

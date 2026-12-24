@@ -184,10 +184,10 @@ struct Unk02159e2c *func_ov019_0215ef64(void *a0) {
     v17 = func_020caa6c(a0, 0x88, data_ov019_0215f6b4);
     func_020ca4f4(v11, v17);
     v18 = func_01ff8958(0x20000, 0x10000);
-    v17->mUnk_24 = v18;
-    v17->mUnk_28 = v18;
-    v17->mUnk_2c = v18;
-    v17->mUnk_34 = -0x100;
+    v17->mUnk_24.x = v18;
+    v17->mUnk_24.y = v18;
+    v17->mUnk_24.z = v18;
+    v17->mUnk_30.y = -0x100;
     return v7;
 }
 

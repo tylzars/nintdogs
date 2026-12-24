@@ -11,7 +11,6 @@
 struct Unk0214cf5cB;
 struct Unk020fbde0;
 struct Unk021249c8;
-struct Unk020a85bc;
 struct Unk020ab798;
 struct Unk020b1428;
 struct Unk020c3b60;

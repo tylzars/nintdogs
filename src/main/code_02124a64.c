@@ -94,35 +94,35 @@ void func_02124b60(struct Unk021249c8 *a0, struct Unk0207d42cB **a1) {
 
 void func_02124b5c(void) {}
 
-void func_02124a64(struct Unk02124a64Y *a0) {
+void func_02124a64(struct Unk021249c8 *a0) {
     s32 v1;
-    struct Unk02124a64Z *v2;
+    struct Unk021249c8 *v2;
     s32 v3;
-    struct Unk02124a64Z *v4;
+    struct Unk021249c8 *v4;
     struct Unk0200cf88 *v5;
 
-    v1 = a0->mUnk_90;
+    v1 = a0->mUnk_8c.mUnk_04;
     switch (v1) {
         default:
             return;
         case 2:
-            func_020a7460((struct Unk021249c8 *) a0);
+            func_020a7460(a0);
             v2 = a0->mUnk_18c;
             v2->mUnk_20 = v2->mUnk_20 | 1;
-            func_020afbc4((struct Unk021249c8 *) a0);
+            func_020afbc4(a0);
             return;
         case 1:
             v3 = 0x1000;
-            func_020a7470((struct Unk021249c8 *) a0);
+            func_020a7470(a0);
             v4 = a0->mUnk_18c;
             v4->mUnk_20 = v4->mUnk_20 & ~1;
-            a0->mUnk_bc = func_0211c9dc();
-            a0->mUnk_c0 = data_02131acc[a0->mUnk_94 - 0x72] + 0xfffffe66;
+            a0->mUnk_b0.mUnk_0c.x = func_0211c9dc();
+            a0->mUnk_b0.mUnk_0c.y = data_02131acc[a0->mUnk_8c.mUnk_08 - 0x72] + 0xfffffe66;
             v5 = func_01ffdb08(data_02159ea8->mUnk_02);
             if (v5 != 0) {
                 v3 = func_02028114(v5);
             }
-            a0->mUnk_c4 = -(s32) (((s64) v3 * 0x6800 + 0x800) >> 12);
+            a0->mUnk_b0.mUnk_0c.z = -(s32) (((s64) v3 * 0x6800 + 0x800) >> 12);
             return;
     }
 }

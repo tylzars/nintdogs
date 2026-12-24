@@ -10,12 +10,10 @@
 #include "code_020a6ff8.h"
 
 struct Unk021249c8;
-struct Unk020a826c;
-struct Unk020a8190;
 struct Unk0207d42cB;
 void func_020a83c0(struct Unk021249c8 *a0);
-void func_020a826c(struct Unk020a826c *a0, s32 a1, s32 a2, s32 a3);
-void func_020a8190(struct Unk020a8190 *a0, s32 a1, s32 a2, s32 a3);
+void func_020a826c(struct Unk021249c8 *a0, s32 a1, s32 a2, s32 a3);
+void func_020a8190(struct Unk021249c8 *a0, s32 a1, s32 a2, s32 a3);
 void func_020a8128(struct Unk021249c8 *a0, void *a1);
 void func_020a80bc(void *a0, void *a1, s32 a2);
 void func_020a7fdc(void *a0, MtxFx43 *a1);

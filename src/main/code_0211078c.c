@@ -17,30 +17,30 @@
 #include "main/code_02110104.h"
 #include "main/code_02110960.h"
 
-void func_02110950(struct Unk020aaa80 *a0, struct Unk0207d42cB **a1) {
+void func_02110950(struct Unk021249c8 *a0, struct Unk0207d42cB **a1) {
     func_02110960(a0, a1, 0x43);
 }
 
-void func_02110940(struct Unk020aaa80 *a0, struct Unk0207d42cB **a1) {
+void func_02110940(struct Unk021249c8 *a0, struct Unk0207d42cB **a1) {
     func_02110960(a0, a1, 0x44);
 }
 
-void func_021108dc(struct Unk021108dc *a0) {
+void func_021108dc(struct Unk021249c8 *a0) {
     s32 v1;
 
-    v1 = a0->mUnk_90;
+    v1 = a0->mUnk_8c.mUnk_04;
     switch (v1) {
         case 0:
-            func_020a7460((struct Unk021249c8 *) a0);
+            func_020a7460(a0);
             return;
         case 1:
             break;
         case 2:
-            a0->mUnk_bc = 0;
-            a0->mUnk_c0 = 0;
-            a0->mUnk_c4 = 0;
-            MTX_Identity43_((MtxFx43 *) a0->mUnk_c8);
-            func_020a7470((struct Unk021249c8 *) a0);
+            a0->mUnk_b0.mUnk_0c.x = 0;
+            a0->mUnk_b0.mUnk_0c.y = 0;
+            a0->mUnk_b0.mUnk_0c.z = 0;
+            MTX_Identity43_((MtxFx43 *) &a0->mUnk_b0.mUnk_18);
+            func_020a7470(a0);
             break;
     }
 }

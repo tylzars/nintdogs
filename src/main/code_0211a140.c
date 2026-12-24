@@ -114,7 +114,7 @@ struct Unk0214a3d0 *func_0211a1e4(s32 a0) {
     return &data_0214a3d0[a0];
 }
 
-void func_0211a140(s32 a0, struct Unk020c4238 *a1) {
+void func_0211a140(s32 a0, struct Unk021249c8 *a1) {
     struct Unk0214a3d0 *v1;
     s16 v2;
     s32 v4;
@@ -126,7 +126,7 @@ void func_0211a140(s32 a0, struct Unk020c4238 *a1) {
     v2 = 0;
     a1->mUnk_128 = v1->mUnk_2c;
     a1->mUnk_124 = v1->mUnk_14;
-    a1->mUnk_ac = v1->mUnk_18;
+    a1->mUnk_8c.mUnk_20 = v1->mUnk_18;
     a1->mUnk_160 = v1->mUnk_60;
     a1->mUnk_12c = v1->mUnk_64;
     a1->mUnk_168 = v1->mUnk_68;

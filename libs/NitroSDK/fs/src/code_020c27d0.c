@@ -302,9 +302,9 @@ void func_020c2a5c(struct Unk021249c8 *a0, s32 *a1, s32 a2) {
         v1 = a0->mUnk_214;
         v1->mUnk_00 = 0;
     }
-    a0->mUnk_24 = 0x800;
-    a0->mUnk_28 = 0x800;
-    a0->mUnk_2c = 0x800;
+    a0->mUnk_24.x = 0x800;
+    a0->mUnk_24.y = 0x800;
+    a0->mUnk_24.z = 0x800;
     a0->mUnk_124 = 0x28f;
     a0->mUnk_8c.mUnk_20 = 0x4b0;
     a0->mUnk_f8 = 0x5ec;

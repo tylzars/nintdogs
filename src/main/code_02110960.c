@@ -18,43 +18,43 @@
 const u8 data_02131674[16] = "Heli_pr_a";
 const u8 data_02131684[16] = "Heli_pr_b";
 
-void func_02110960(struct Unk020aaa80 *a0, struct Unk0207d42cB **a1, s32 a2) {
+void func_02110960(struct Unk021249c8 *a0, struct Unk0207d42cB **a1, s32 a2) {
     struct Unk020aaa80C *v1;
 
-    func_020a7924((struct Unk021249c8 *) a0, (s16) a2);
+    func_020a7924(a0, (s16) a2);
     a0->mUnk_214 = func_020038a8(a1, 0x18);
     a0->mUnk_1f4 = (s32(*)()) func_021108dc;
     a0->mUnk_1f8 = (s32(*)()) func_021100c0;
     v1 = a0->mUnk_214;
-    a0->mUnk_b0 = 0;
-    a0->mUnk_b4 = 0;
-    a0->mUnk_b8 = 0;
-    a0->mUnk_bc = 0;
-    a0->mUnk_c0 = 0;
-    a0->mUnk_c4 = 0;
+    a0->mUnk_b0.mUnk_00.x = 0;
+    a0->mUnk_b0.mUnk_00.y = 0;
+    a0->mUnk_b0.mUnk_00.z = 0;
+    a0->mUnk_b0.mUnk_0c.x = 0;
+    a0->mUnk_b0.mUnk_0c.y = 0;
+    a0->mUnk_b0.mUnk_0c.z = 0;
     v1->mUnk_04 = 0;
     v1->mUnk_08 = 0;
     v1->mUnk_0c = 0;
     v1->mUnk_00 = 0;
     if (a2 == 0x43) {
-        a0->mUnk_a6 = 1;
+        a0->mUnk_8c.mUnk_1a = 1;
     }
     if (a2 == 0x44) {
-        a0->mUnk_a6 = 0;
+        a0->mUnk_8c.mUnk_1a = 0;
     }
-    v1->mUnk_10 = NNS_G3dGetResDictIdxByName(&a0->mUnk_1c->mUnk_08->mNodeInfo, (u32 *) data_02131674);
-    v1->mUnk_14 = NNS_G3dGetResDictIdxByName(&a0->mUnk_1c->mUnk_08->mNodeInfo, (u32 *) data_02131684);
+    v1->mUnk_10 = NNS_G3dGetResDictIdxByName(&a0->mUnk_1c->mUnk_04.mResMdl->mNodeInfo, (u32 *) data_02131674);
+    v1->mUnk_14 = NNS_G3dGetResDictIdxByName(&a0->mUnk_1c->mUnk_04.mResMdl->mNodeInfo, (u32 *) data_02131684);
     func_020ca7d8(a0, (s16) v1->mUnk_10, (s32(*)()) func_02110058);
     func_020ca7d8(a0, (s16) v1->mUnk_14, (s32(*)()) func_0210fff0);
     a0->mUnk_f8 = 0x14d2;
-    a0->mUnk_fc = 0x668;
-    a0->mUnk_100 = 0xe6a;
-    a0->mUnk_104 = 0x14d2;
-    a0->mUnk_ac = 0x7d0;
-    a0->mUnk_108 = 0x39a;
-    a0->mUnk_10c = 0x39a;
-    a0->mUnk_110 = 0x39a;
-    a0->mUnk_114 = 0xe6a0;
-    a0->mUnk_118 = 0x39a;
-    a0->mUnk_11c = 0x39a;
+    a0->mUnk_fc.x = 0x668;
+    a0->mUnk_fc.y = 0xe6a;
+    a0->mUnk_fc.z = 0x14d2;
+    a0->mUnk_8c.mUnk_20 = 0x7d0;
+    a0->mUnk_108[0] = 0x39a;
+    a0->mUnk_108[1] = 0x39a;
+    a0->mUnk_108[2] = 0x39a;
+    a0->mUnk_108[3] = 0xe6a0;
+    a0->mUnk_108[4] = 0x39a;
+    a0->mUnk_108[5] = 0x39a;
 }

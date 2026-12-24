@@ -19,7 +19,7 @@
 
 void func_020af38c(void) {}
 
-void func_020af294(struct Unk020aef68 *a0) {
+void func_020af294(struct Unk021249c8 *a0) {
     struct Unk020aef68B *v1;
     s16 v2;
     Vec3 b0;
@@ -27,9 +27,9 @@ void func_020af294(struct Unk020aef68 *a0) {
     Vec3 b24;
 
     v1 = a0->mUnk_214;
-    func_020a7470((struct Unk021249c8 *) a0);
+    func_020a7470(a0);
     a0->mUnk_20 |= 0x10;
-    func_02044980(a0->mUnk_9c);
+    func_02044980(a0->mUnk_8c.mUnk_10);
     func_020a80bc(a0, &b0, 0x1a000);
     b12.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
     b12.y = NNS_G3dGlb.mCameraMtx.mRows[1].x;
@@ -46,19 +46,19 @@ void func_020af294(struct Unk020aef68 *a0) {
     v1->mUnk_108 = 0;
 }
 
-void func_020af22c(struct Unk020aef68 *a0) {
+void func_020af22c(struct Unk021249c8 *a0) {
     s32 v1;
 
-    v1 = a0->mUnk_90;
+    v1 = a0->mUnk_8c.mUnk_04;
     switch (v1) {
         case 0:
-            func_020a7460((struct Unk021249c8 *) a0);
+            func_020a7460(a0);
             return;
         case 2:
             func_020af294(a0);
             return;
         case 6:
-            func_01ffdb08(a0->mUnk_98);
+            func_01ffdb08(a0->mUnk_8c.mUnk_0c);
             return;
         case 1:
         case 3:

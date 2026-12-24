@@ -80,7 +80,7 @@ void func_02111844(struct Unk021249c8 *a0, s32 *a1) {
         } while (v2 < 7);
     }
     v1->mUnk_00 = func_0211a1e4(0x21);
-    func_0211a140(0x21, (struct Unk020c4238 *) a0);
+    func_0211a140(0x21, a0);
     a0->mUnk_20 = a0->mUnk_20 | 0x10;
 }
 
@@ -131,10 +131,14 @@ void func_02111780(struct Unk020ab798 *a0, Vec3 *a1) {
     func_020b15c0(a0, a1, a0->mUnk_214->mUnk_00->mUnk_0c);
 }
 
-void func_0211174c(struct Unk020a85bc *a0, struct Unk020b114c *a1, struct Unk020b114cB *a2) {
+static inline struct Unk020c3b7c *func_0211174c_inline(struct Unk021249c8 *a0) {
+    return a0->mUnk_214;
+}
+
+void func_0211174c(struct Unk021249c8 *a0, struct Unk020b114c *a1, struct Unk020b114cB *a2) {
     struct Unk020c3b7cB *v1;
 
-    v1 = a0->mUnk_214->mUnk_00;
+    v1 = func_0211174c_inline(a0)->mUnk_00;
     func_020b114c(a0, a1, a2, v1->mUnk_04, v1->mUnk_10, 0);
 }
 

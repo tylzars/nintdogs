@@ -28,15 +28,15 @@
 #include "main/code_02110104.h"
 #include "sin_cos_table.h"
 
-void func_021100c0(struct Unk021100c0 *a0) {
+void func_021100c0(struct Unk021249c8 *a0) {
     s32 v1;
 
-    v1 = a0->mUnk_90;
+    v1 = a0->mUnk_8c.mUnk_04;
     switch (v1) {
         default:
             return;
         case 2:
-            func_020afbc4((struct Unk021249c8 *) a0);
+            func_020afbc4(a0);
             return;
         case 1:
             func_02110104(a0);
@@ -142,7 +142,7 @@ void func_0210fe08(struct Unk021249c8 *a0) {
     }
 }
 
-s32 func_0210fcf4(struct Unk0210f0ac *a0, s32 a1) {
+s32 func_0210fcf4(struct Unk021249c8 *a0, s32 a1) {
     struct Unk0210f100B *v1;
     Vec3 *v2;
     s32 v3;
@@ -160,34 +160,34 @@ s32 func_0210fcf4(struct Unk0210f0ac *a0, s32 a1) {
 
     v1 = a0->mUnk_214;
     v2 = &b24;
-    v3 = a0->mUnk_d0;
-    v4 = a0->mUnk_cc;
-    b0.x = a0->mUnk_c8;
+    v3 = a0->mUnk_b0.mUnk_18.mRows[0].z;
+    v4 = a0->mUnk_b0.mUnk_18.mRows[0].y;
+    b0.x = a0->mUnk_b0.mUnk_18.mRows[0].x;
     b0.y = v4;
     b0.z = v3;
-    v5 = a0->mUnk_e8;
-    v6 = a0->mUnk_e4;
-    b24.x = a0->mUnk_e0;
+    v5 = a0->mUnk_b0.mUnk_18.mRows[2].z;
+    v6 = a0->mUnk_b0.mUnk_18.mRows[2].y;
+    b24.x = a0->mUnk_b0.mUnk_18.mRows[2].x;
     b24.y = v6;
     b24.z = v5;
-    v7 = a0->mUnk_dc;
-    v8 = a0->mUnk_d8;
-    b12.x = a0->mUnk_d4;
+    v7 = a0->mUnk_b0.mUnk_18.mRows[1].z;
+    v8 = a0->mUnk_b0.mUnk_18.mRows[1].y;
+    b12.x = a0->mUnk_b0.mUnk_18.mRows[1].x;
     b12.y = v8;
     b12.z = v7;
     func_01ff832c(a1, &b0, v2, v2);
     v9 = &b24;
     func_02006a20(v9, v9);
     VEC_CrossProduct(&b12, &b24, &b0);
-    a0->mUnk_c8 = b0.x;
-    a0->mUnk_cc = b0.y;
-    a0->mUnk_d0 = b0.z;
-    a0->mUnk_d4 = b12.x;
-    a0->mUnk_d8 = b12.y;
-    a0->mUnk_dc = b12.z;
-    a0->mUnk_e0 = b24.x;
-    a0->mUnk_e4 = b24.y;
-    a0->mUnk_e8 = b24.z;
+    a0->mUnk_b0.mUnk_18.mRows[0].x = b0.x;
+    a0->mUnk_b0.mUnk_18.mRows[0].y = b0.y;
+    a0->mUnk_b0.mUnk_18.mRows[0].z = b0.z;
+    a0->mUnk_b0.mUnk_18.mRows[1].x = b12.x;
+    a0->mUnk_b0.mUnk_18.mRows[1].y = b12.y;
+    a0->mUnk_b0.mUnk_18.mRows[1].z = b12.z;
+    a0->mUnk_b0.mUnk_18.mRows[2].x = b24.x;
+    a0->mUnk_b0.mUnk_18.mRows[2].y = b24.y;
+    a0->mUnk_b0.mUnk_18.mRows[2].z = b24.z;
     v10 = v1->mUnk_04;
     if (v10 != 1) {
         return v10;
@@ -284,7 +284,7 @@ void func_0210f904(struct Unk0210f904Y *a0, Vec3 *a1) {
                 func_0210f74c_inline2((Vec3 *) &v1->mUnk_28, a0->mUnk_e0, a0->mUnk_e4, a0->mUnk_e8);
                 if (v40 >= 0x19a) {
                     if (v40 < 0x333) {
-                        func_020b19f8((struct Unk020b19f8 *) a0, v29, 2);
+                        func_020b19f8((struct Unk021249c8 *) a0, v29, 2);
                         v1->mUnk_04 = 0x19;
                         if ((a0->mUnk_bc.x & 1) == 0) {
                             v1->mUnk_24 = 0x4cd;
@@ -294,7 +294,7 @@ void func_0210f904(struct Unk0210f904Y *a0, Vec3 *a1) {
                         func_0208b9c8((struct Unk0208ad24 *) a0->mUnk_190, 0xa);
                         v1->mUnk_38 = 0xa;
                     } else if (v40 < 0x59a) {
-                        func_020b19f8((struct Unk020b19f8 *) a0, v29, 3);
+                        func_020b19f8((struct Unk021249c8 *) a0, v29, 3);
                         v1->mUnk_04 = 0x32;
                         if ((a0->mUnk_bc.x & 1) == 0) {
                             v1->mUnk_24 = 0x800;
@@ -304,7 +304,7 @@ void func_0210f904(struct Unk0210f904Y *a0, Vec3 *a1) {
                         func_0208b9c8((struct Unk0208ad24 *) a0->mUnk_190, 9);
                         v1->mUnk_38 = 9;
                     } else {
-                        func_020b19f8((struct Unk020b19f8 *) a0, v29, 4);
+                        func_020b19f8((struct Unk021249c8 *) a0, v29, 4);
                         v1->mUnk_04 = 0x50;
                         if ((a0->mUnk_bc.x & 1) == 0) {
                             v1->mUnk_24 = 0xccd;

@@ -45,7 +45,7 @@ void func_0210d51c(struct Unk021249c8 *a0, Vec3 *a1) {
     a0->mUnk_b0.mUnk_00.x = a0->mUnk_b0.mUnk_00.x + a1->x;
     a0->mUnk_b0.mUnk_00.z = a0->mUnk_b0.mUnk_00.z + a1->z;
     v3 = a0->mUnk_b0.mUnk_00.z;
-    v4 = a0->mUnk_24;
+    v4 = a0->mUnk_24.x;
     v5 = a0->mUnk_b0.mUnk_00.x;
     if (v3 <= 0) {
         v3 = -v3;
