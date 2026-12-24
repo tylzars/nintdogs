@@ -180,8 +180,8 @@ struct Unk020dc378 {
     /* f4 */ struct Unk021399dc mUnk_f4;
 };
 
-extern u8 data_0213a25c[];
-extern u8 data_0213a60c[];
+extern s16 data_0213a25c[][15];
+extern s16 data_0213a60c[][15];
 
 void func_02028490(struct Unk020138fc *a0, struct Unk02028490 *a1);
 void func_020285d8(struct Unk02025bfc *a0, struct Unk020285d8B *a1, struct Unk02028490 *a2);

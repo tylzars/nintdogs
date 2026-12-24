@@ -3,7 +3,10 @@
 #include "code_020080c8.h"
 #include "code_0200c0d8.h"
 #include "code_02028490.h"
+#include "code_02009688.h"
 #include "code_0202a610.h"
+#include "fixed_arctangent.h"
+#include "main/code_0202e1e0.h"
 
 s32 func_0202dff8(s32 a0, u32 a1) {
     switch (a0) {
@@ -306,6 +309,36 @@ s32 func_0202dbc4(struct Unk0202db08 *a0) {
         default:
             return 0;
     }
+}
+
+static inline s32 func_0202db08_inline(u16 *a0) {
+    s32 v1 = data_02159e94->mUnk_94;
+    s32 v2 = data_02159e94->mUnk_98;
+
+    if (v1 * v1 + v2 * v2 <= 25) {
+        return 0;
+    }
+    *a0 = FX_Atan2Idx(v1, v2);
+    return 1;
+}
+
+s32 func_0202db08(void *a0, s32 a1) {
+    struct Unk0202db08 *v3 = a0;
+    u16 v1;
+    s32 v2;
+
+    if (func_0202db08_inline(&v1)) {
+        if (func_0202dbc4(v3)) {
+            return func_0202e1e0(v3, a1, v1);
+        }
+        v2 = func_0202dff8(a1, v1);
+        if (v2 == 0) {
+            return 0;
+        }
+        v3->mUnk_ea = v2 + 0x1de + (s16) a1 * (s16) 5;
+        return 1;
+    }
+    return 0;
 }
 
 s32 func_0202daec(struct Unk0200cf88 *a0) {

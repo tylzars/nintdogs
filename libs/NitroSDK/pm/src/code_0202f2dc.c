@@ -21,8 +21,8 @@
 #include "main/code_02037130.h"
 #include "ov004/code_02169ec8.h"
 
-// non-matching: size: 20 bytes smaller (0x2e0 vs 0x2f4); 26 words differ (first +0x54)
-void func_0202fa6c(void *a0, s32 a1) {
+// non-matching: size: 16 bytes smaller (0x2e4 vs 0x2f4); 25 words differ (first +0x54)
+s32 func_0202fa6c(void *a0, s32 a1) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -50,7 +50,7 @@ void func_0202fa6c(void *a0, s32 a1) {
         v2 = 0;
     }
     if (v2 != 0) {
-        return;
+        return 1;
     }
     v3 = *(s16 *) ((u8 *) a0 + 0xf0);
     v4 = 0;
@@ -120,6 +120,10 @@ void func_0202fa6c(void *a0, s32 a1) {
             func_020306f0(a0, a1);
             return;
     }
+}
+
+struct Unk02027f7c *func_0202fa5c(void *a0) {
+    return (struct Unk02027f7c *) func_0202fa6c(a0, 0);
 }
 
 void func_0202fa18(void *a0) {
