@@ -341,7 +341,7 @@ void func_020f3414(struct Unk020f3414 *a0) {
     if (a0->mUnk_220 == 0) {
         return;
     }
-    a0->mUnk_21c = a0->mUnk_21c + 1;
+    *(s32 *) ((u8 *) a0 + 0x21c) = a0->mUnk_21c + 1;
     if (a0->mUnk_21c >= 0x3c) {
         a0->mUnk_21c = 0;
         func_020f4d30();

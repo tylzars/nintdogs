@@ -95,10 +95,19 @@ PATH_COMPILERS = {
     "src/main/code_020d0928.c": "1.2/base",
     "src/main/code_020e2a94.c": "1.2/base",
     "src/main/code_020e67e4.c": "1.2/base",
-    "src/main/code_020f0cb4.c": "1.2/base",
+    "src/main/code_020f0cb4.c": "1.2/b56",
     "src/main/code_02100dd8.c": "1.2/base",
     "src/main/code_0210a7a4.c": "1.2/base",
     "src/main/code_02124520.c": "1.2/base",
+    # Files that copy struct arguments without moving sp (docs/compiler.md).
+    "libs/msl/src/code_0205ee34.c": "1.2/b56",
+    "libs/msl/src/code_02085d7c.c": "1.2/b56",
+    "src/main/code_020d2d84.c": "1.2/b56",
+    "src/ov001/code_0215bb70.c": "1.2/b56",
+    "src/main/code_020f30a4.c": "1.2/b56",
+    "src/main/code_020cad58.c": "1.2/b56",
+    "src/main/code_020f240c.c": "1.2/b56",
+    "src/ov027/code_0215a0a0_ov027.c": "1.2/b56",
 }
 # Flags from CC_FLAGS that sources under these paths must not get.
 PATH_DROP_FLAGS = {
@@ -143,6 +152,7 @@ PATH_ADD_FLAGS = {
     "libs/msl/src/code_0205f76c.c": ["-avoid_byte all"],
     "libs/msl/src/code_02060124.c": ["-avoid_byte all"],
     "libs/msl/src/code_0206033c.c": ["-avoid_byte all"],
+    "libs/msl/src/code_020637b4.c": ["-avoid_byte all"],
     "libs/msl/src/code_020609e8.c": ["-avoid_byte all"],
     "libs/msl/src/code_020611e0.c": ["-avoid_byte all"],
     "libs/msl/src/code_02061db0.c": ["-avoid_byte all"],

@@ -4,6 +4,7 @@
 | Code | Compiler | Flags | Proof |
 | --- | --- | --- | --- |
 | Game code (`src/`, `libs/NitroSDK/pm/` but for its `power_` files, and the files tools/project.py names) | 1.2/sp2p3 | `-O4,p -inline on,noauto -avoid_byte strb` | 2078 overlay functions return, pad their frame and switch as 1.2/b56 to sp2p3 do; 3024 of 3247 byte stores are `swpb`; 1.2/b56 loses 127 functions that match |
+| Single files named in tools/project.py | 1.2/b56 | as the folder they are in | each gains matching functions and loses none; struct arguments are copied without moving `sp` |
 | NitroSDK | 1.2/base | `-O4,p -inline on,noauto` | 292 of 292 functions that tell builds apart (1.2/b56 283, 1.2/sp3 67) |
 | NitroSystem | 1.2/base | `-O4,p -inline on,noauto` | 211 of 211 (1.2/b56 179, 1.2/sp3 23) |
 | C runtime (`libs/msl/`) | 1.2/base | `-O4,p -inline on,noauto` | 45 of 47 (1.2/b56 35, 1.2/sp3 17) |

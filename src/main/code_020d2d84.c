@@ -54,8 +54,6 @@ static inline s32 func_020d2d84_inline4(void) {
     return v1;
 }
 
-// non-matching: size, frame: 12 bytes larger (0xae4 vs 0xad8); mov fp, sp at +0x8 vs no mov fp; mov sp, r5 before the
-// ldm at +0x834 vs no mov sp
 void func_020d2d84(void) {
     s32 v;
     u32 x;

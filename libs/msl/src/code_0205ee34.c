@@ -8,8 +8,6 @@
 #include "code_02061db0.h"
 #include "code_02062294.h"
 
-// non-matching: size, frame: 0x9a0 vs 0x938; strb vs rotated str; ldrsb vs ldr and #255; mov sp on struct arguments vs
-// no mov sp
 s32 func_0205ee34(void *(*a0)(void *, const char *, u32), void *a1, const char *a2, u8 *a3) {
     u32 v1;
     s32 v2;

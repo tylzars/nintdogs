@@ -14,7 +14,6 @@ void func_02063840(void) {
     } while (v1);
 }
 
-// non-matching: size: strb and ldrb vs word loads and rotated word stores; 40 bytes smaller (0x64 vs 0x8c)
 s32 func_020637b4(s32 a0, u8 *a1, u32 *a2) {
     u32 v2;
     u32 v1;

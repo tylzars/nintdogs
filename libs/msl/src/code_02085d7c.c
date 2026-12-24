@@ -12,8 +12,6 @@ struct Unk02085e3c *func_02085e3c(struct Unk02085e3cZ *a0, s32 a1) {
     return &v1[a1];
 }
 
-// non-matching: size, frame: mov fp, sp and sp moved around each struct argument copy vs sub r2, sp, #4 with sp
-// unchanged; 16 bytes larger
 s32 func_02085d7c(struct Unk02085d7c *a0, s32 a1, s32 a2) {
     s32 v2;
     struct Unk02085d7cB *v1;

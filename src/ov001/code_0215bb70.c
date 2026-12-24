@@ -28,8 +28,6 @@ static inline void func_ov001_0215bb70_inline2(struct Unk020f240cX *a0, s32 a1) 
     a0->mUnk_00 -= a1 / 2;
 }
 
-// non-matching: size, frame: 40 bytes larger (0x694 vs 0x66c); mov fp, sp at +0x8 vs no mov fp; mov sp, rN before each
-// ldm vs no mov sp
 void func_ov001_0215bb70(void) {
     struct Unk020f240cX v5;
     struct Unk020f240cX v6;
