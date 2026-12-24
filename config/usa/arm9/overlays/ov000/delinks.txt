@@ -6,4 +6,4 @@
 src/ov000/code_0215a0a0_ov000.c:
     complete
     .text       start:0x0215a0a0 end:0x0215a60c
-    .bss        start:0x0215a620 end:0x0215a628
+    .bss        start:0x0215a620 end:0x0215a640
