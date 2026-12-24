@@ -104,3 +104,4 @@ struct Unk021545d8 *func_02099890(void);
 s32 func_020998a8();
 s32 func_020998c8();
 s32 func_020998e8(void);
+void func_020998f8(void);

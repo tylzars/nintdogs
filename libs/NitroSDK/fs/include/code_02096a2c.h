@@ -37,15 +37,15 @@ struct Unk02154a14 {
 
 struct Unk02154a30 {
     /* 0 */ s16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ u16 mUnk_04;
+    /* 2 */ s16 mUnk_02;
+    /* 4 */ s16 mUnk_04;
     /* 6 */ s16 mUnk_06[1];
 };
 
 extern s32 data_0213d174;
 extern u8 data_0213d1a0;
 extern s32 data_0213d1a4;
-extern u16 data_021545f0;
+extern s16 data_021545f0;
 extern s32 data_02154628;
 extern s32 data_02154634;
 extern s32 data_02154660;
@@ -75,7 +75,7 @@ struct Unk021549e4 *func_02097278(void);
 s32 func_020972d4(void);
 void func_020972e4(s32 a0);
 struct Unk02154a30 *func_02097328(void);
-s32 func_02097334(void);
+struct Unk02154a30 *func_02097334(void);
 void func_02097508(void);
 s32 func_0209752c(void);
 void func_02097550(void);

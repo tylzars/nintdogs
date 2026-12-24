@@ -82,7 +82,7 @@ s32 func_02094f74(s32 a0, s32 *a1, s32 a2) {
             v6 = 1;
         }
     }
-    v11 = (s32) data_02154650;
+    v11 = data_02154650;
     v12 = data_02154688.mUnk_00;
     if (v12 < (u32) ((u32) (a2 * data_0213d180[v11]) / data_0213d188[v11])) {
         v13 = a2 * 0xb;
@@ -236,9 +236,8 @@ s32 func_02094e54(s32 a0, struct Unk02094e54 *a1) {
 
 // non-matching: regs, order: 6 words differ (first +0x38)
 s32 func_02094db4(s32 a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+    s16 *v1;
+    s16 *v2;
     s32 v4;
     s32 v5;
 
@@ -249,12 +248,11 @@ s32 func_02094db4(s32 a0) {
     func_02097550();
     v1 = data_0215461c;
     v2 = data_0215465c;
-    v3 = v1 - v2;
-    v4 = v3 / 2;
+    v4 = v1 - v2;
     v5 = data_021545f4;
     data_02154604 = v1;
     data_02154658 = v4;
-    return func_02094740((struct Unk02094740B **) data_02154664, a0, (s16 *) v2, v4, v5);
+    return func_02094740((struct Unk02094740B **) data_02154664, a0, v2, v4, v5);
 }
 
 s32 func_02094d9c(s32 a0) {

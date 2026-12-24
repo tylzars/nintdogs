@@ -76,7 +76,7 @@ void func_02097508(void) {
 }
 
 // non-matching: pool, regs, order: 55 words differ (first +0x48)
-s32 func_02097334(void) {
+struct Unk02154a30 *func_02097334(void) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -169,7 +169,7 @@ s32 func_02097334(void) {
     if (v17 != 0) {
         *(s32 *) ((u8 *) &data_02154a08) = v17 - 1;
     }
-    return (s32) &data_02154a30;
+    return &data_02154a30;
 }
 
 struct Unk02154a30 *func_02097328(void) {
@@ -229,7 +229,7 @@ void func_02096dd0(void) {
 
 // non-matching: regs, order: 14 words differ (first +0xc)
 void func_02096d50(void) {
-    s32 v1;
+    s16 *v1;
 
     v1 = data_0215465c;
     data_02154600 = 0;
