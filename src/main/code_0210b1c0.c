@@ -38,9 +38,8 @@
 #include "tick_counter_and_alarm_init.h"
 #include "code_02080ba4.h"
 #include "code_02080b4c.h"
-#include "code_02099940.h"
-#include "code_0209a3ac.h"
-#include "code_0209a094.h"
+#include "code_02099660.h"
+#include "code_02099c68.h"
 
 struct Unk02144f7cB data_02147998 = {(s32(*)()) func_0210b284, (s32(*)()) func_0210b280, (s32(*)()) func_0210b27c,
                                      (s32(*)()) func_0210b278, (s32(*)()) func_0210b274, (s32(*)()) func_0210b1f0,

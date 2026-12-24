@@ -13,15 +13,13 @@
 #include "code_0206cbc4.h"
 #include "code_02093e00.h"
 #include "code_020976e8.h"
-#include "code_02088ee4.h"
+#include "code_02088dd0.h"
 #include "code_02070efc.h"
 #include "code_0207d4dc.h"
-#include "code_02099940.h"
-#include "code_0209a3ac.h"
-#include "code_0209a094.h"
+#include "code_02099660.h"
+#include "code_02099c68.h"
 #include "code_020703a4.h"
 #include "code_02098c60.h"
-#include "code_02099660.h"
 #include "code_02070e7c.h"
 #include "code_02073090.h"
 #include "code_0200615c.h"
@@ -35,9 +33,10 @@
 #include "code_0207d6f4.h"
 #include "sin_cos_table.h"
 
-#pragma explicit_zero_data on
+#pragma define_section DTCM ".dtcm" abs32 RWX
+#pragma section DTCM begin
 s32 data_027c07e0[32] = {0};
-#pragma explicit_zero_data off
+#pragma section DTCM end
 
 struct Unk02154688 data_02154688;
 struct Unk02154664B *data_0215467c[3];
@@ -329,22 +328,22 @@ void func_0209649c(void) {
     NNS_SndPlayerSetVolume(&data_0215460c, 0x40);
 }
 
-s32 data_02154628;
+s32 data_02154624;
 s32 data_02154670[3];
 struct Unk02094bb8 data_0215483c[3];
 struct Unk02094bb8 data_021546a4[3];
 u32 data_02154640;
-s32 data_02154620;
 s16 *data_0215461c;
 s16 *data_02154618;
+s16 *data_0215462c;
 struct Unk02097a2c *data_02154608;
 struct NNSSndSeqPlayer *data_0215460c;
 
 s16 *data_02154604;
 s32 data_02154614;
 s32 data_02154634;
-s16 *data_0215462c;
-s32 data_02154624;
+s32 data_02154628;
+s32 data_02154620;
 s16 data_021545f4;
 s16 data_02154600;
 s16 data_021545f0;
@@ -878,9 +877,9 @@ void func_02095290(s16 *a0) {
     }
 }
 
-s32 data_0213d178 = -1;
-s32 data_0213d170 = 1;
 u32 data_0213d174 = 1;
+s32 data_0213d170 = 1;
+s32 data_0213d178 = -1;
 s32 data_0213d17c = 1;
 s32 data_0213d180[2] = {1, 3};
 u32 data_0213d188[2] = {1, 5};

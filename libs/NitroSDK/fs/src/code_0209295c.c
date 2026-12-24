@@ -8,9 +8,9 @@
 #include "main/code_020208f4.h"
 #include "code_02070798.h"
 #include "code_02070c3c.h"
-#include "code_02088ee4.h"
+#include "code_02088dd0.h"
 #include "itcm/code_01ffab98.h"
-#include "code_02089a4c.h"
+#include "code_02089c24.h"
 
 s32 func_02092ef8(struct Unk021545d8 *a0, struct Unk021545d8 *a1) {
     return func_02092a38(a0->mUnk_14, a1->mUnk_14, &a1->mUnk_08);

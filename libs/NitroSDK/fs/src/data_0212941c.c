@@ -20,8 +20,7 @@
 #include "code_02087e70.h"
 #include "code_02087f84.h"
 #include "code_02088dd0.h"
-#include "code_02088ee4.h"
-#include "code_0208e408.h"
+#include "code_0208cc84.h"
 #include "code_0208e824.h"
 #include "code_020927e0.h"
 #include "code_0209295c.h"
@@ -30,8 +29,10 @@
 #include "code_020972d4.h"
 #include "code_02094d9c.h"
 #include "itcm/code_01ffab98.h"
-#include "code_02089a4c.h"
+#include "code_02089c24.h"
 #include "sound_archive_open_and_lookup.h"
+
+const u8 data_02129414[] = "abcdef";
 
 const struct Unk02129424 data_02129424[32] = {
     {0x2e, 0xff, 0x48, 0xff, 0xa, 0x50}, {0x2f, 0xff, 0x4a, 0xff, 0xa, 0x50}, {0x30, 0xff, 0x4c, 0xff, 0xa, 0x50},

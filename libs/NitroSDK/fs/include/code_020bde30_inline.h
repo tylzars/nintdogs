@@ -4,7 +4,6 @@
 #include "code_020bd3bc.h"
 #include "code_020bde30.h"
 #include "code_020bf6c4.h"
-#include "code_020c0278.h"
 #include "code_020c089c.h"
 
 static inline u16 func_020bdc54_inline(u16 a0) {

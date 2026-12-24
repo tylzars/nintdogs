@@ -5,9 +5,8 @@
 #include "code_02002e40.h"
 #include "code_02005e68.h"
 #include "code_020033f8.h"
-#include "code_02099940.h"
-#include "code_0209a3ac.h"
-#include "code_0209a094.h"
+#include "code_02099660.h"
+#include "code_02099c68.h"
 #include "model_set_and_texture_getters.h"
 #include "sound_archive_open_and_lookup.h"
 

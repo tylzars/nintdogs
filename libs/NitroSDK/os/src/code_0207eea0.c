@@ -23,12 +23,13 @@ void (*func_0207eea0(u32 a0))(u32) {
     return 0;
 }
 
-#pragma explicit_zero_data on
+#pragma define_section DTCM ".dtcm" abs32 RWX
+#pragma section DTCM begin
 u32 OSi_IrqThreadQueue = 0;
-#pragma explicit_zero_data reset
 void (*OS_IRQTable[22])(void) = {
     func_0207ed1c, func_0207ed1c, func_0207ed1c, func_0207ec30, func_0207ec20, func_0207ec10,
     func_0207ec00, func_0207ed1c, func_0207ec70, func_0207ec60, OSi_IrqDma2,   func_0207ec40,
     func_0207ed1c, func_0207ed1c, func_0207ed1c, func_0207ed1c, func_0207ed1c, func_0207ed1c,
     func_0207ed1c, func_0207ed1c, func_0207ed1c, func_0207ed1c,
 };
+#pragma section DTCM end

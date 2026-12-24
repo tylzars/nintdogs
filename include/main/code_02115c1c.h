@@ -7,7 +7,8 @@
 #include "code_02002e40.h"
 #include "code_02005e68.h"
 #include "code_020033f8.h"
-#include "code_02089a4c.h"
+#include "code_02088dd0.h"
+#include "code_02089c24.h"
 #include "main/code_02117310.h"
 
 struct Unk020fbde0;

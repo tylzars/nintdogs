@@ -1,7 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "code_02089a4c.h"
+#include "code_02088dd0.h"
+#include "code_02089c24.h"
 
 extern const struct Unk0208a824B data_021294e4;
 extern const struct Unk0208a824B data_021294f0;

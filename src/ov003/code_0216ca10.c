@@ -4,9 +4,8 @@
 #include "code_020142a4.h"
 #include "main/code_020208f4.h"
 #include "ov003/code_0216bda8.h"
-#include "code_02099940.h"
-#include "code_0209a3ac.h"
-#include "code_0209a094.h"
+#include "code_02099660.h"
+#include "code_02099c68.h"
 
 void func_ov003_0216d68c(struct Unk0200cf88 *a0) {
     a0->mUnk_152[0] = 0;

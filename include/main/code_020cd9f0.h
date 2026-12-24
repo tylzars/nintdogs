@@ -1,9 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "code_02099940.h"
-#include "code_0209a3ac.h"
-#include "code_0209a094.h"
+#include "code_02099660.h"
+#include "code_02099c68.h"
 
 struct Unk0209a128;
 struct Unk020ce154;

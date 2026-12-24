@@ -225,7 +225,8 @@ void func_020c9180(void *a0, NNSG3dResFileHeader *a1) {
     data_02159e28->mUnk_40 = func_020ca3a8(a0, a1);
 }
 
-#pragma explicit_zero_data on
+#pragma define_section DTCM ".dtcm" abs32 RWX
+#pragma section DTCM begin
 struct Unk027c0860 data_027c0860[1] = {0};
 
-#pragma explicit_zero_data reset
+#pragma section DTCM end

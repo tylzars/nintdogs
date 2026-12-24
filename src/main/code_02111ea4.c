@@ -9,7 +9,7 @@
 #include "code_02007de4.h"
 #include "code_02077aa8.h"
 #include "code_02080f80.h"
-#include "code_0208e408.h"
+#include "code_0208cc84.h"
 #include "code_0208e824.h"
 #include "code_020a6d78.h"
 #include "code_020a6ff8.h"
@@ -371,7 +371,8 @@ s32 func_02111ea4(s32 a0) {
     return func_02081480(v1->mUnk_00);
 }
 
-#pragma explicit_zero_data on
+#pragma define_section DTCM ".dtcm" abs32 RWX
+#pragma section DTCM begin
 s8 data_027c0bb8 = 0;
 s8 data_027c0bb0 = 0;
 u8 data_027c0bb4 = 0;
@@ -379,4 +380,4 @@ struct Unk027c0bbc data_027c0bbc = {0};
 u32 data_027c0bc0 = 0;
 s32 data_027c0bc4 = 0;
 
-#pragma explicit_zero_data reset
+#pragma section DTCM end

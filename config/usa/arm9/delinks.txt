@@ -2514,34 +2514,22 @@ libs/NitroSDK/fs/src/code_02088a84.c:
 
 // provisional: file name and boundaries
 libs/NitroSDK/fs/src/code_02088dd0.c:
-    .text       start:0x02088dd0 end:0x02088ee4
-    .bss        start:0x02154224 end:0x02154270
+    .text       start:0x02088dd0 end:0x02089c24
+    .data       start:0x0213ce60 end:0x0213ce90
+    .bss        start:0x02154224 end:0x021542fc
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_02088ee4.c:
-    .text       start:0x02088ee4 end:0x02089a4c
+libs/NitroSDK/fs/src/code_02089c24.c:
+    .text       start:0x02089c24 end:0x0208cc84
+    .rodata     start:0x02129374 end:0x02129414
+    .data       start:0x0213ce90 end:0x0213ceb0
     .bss        start:0x021542fc end:0x02154330
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_02089a4c.c:
-    .text       start:0x02089a4c end:0x0208c130
-
-// provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_0208c130.c:
-    .text       start:0x0208c130 end:0x0208cc84
-
-// provisional: file name and boundaries
 libs/NitroSDK/fs/src/code_0208cc84.c:
-    .text       start:0x0208cc84 end:0x0208d820
-
-// provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_0208d820.c:
-    .text       start:0x0208d820 end:0x0208e408
-
-// provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_0208e408.c:
-    .text       start:0x0208e408 end:0x0208e824
+    .text       start:0x0208cc84 end:0x0208e824
     .rodata     start:0x0212aec4 end:0x0212bae4
+    .bss        start:0x02154330 end:0x02154460
 
 // provisional: file name and boundaries
 libs/NitroSDK/fs/src/code_0208e824.c:
@@ -2635,20 +2623,14 @@ libs/NitroSDK/fs/src/code_02098c60.c:
 
 // provisional: file name and boundaries
 libs/NitroSDK/fs/src/code_02099660.c:
-    .text       start:0x02099660 end:0x02099940
-    .bss        start:0x02154ef0 end:0x02154f08
+    .text       start:0x02099660 end:0x02099c68
+    .bss        start:0x02154ef0 end:0x021555e8
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_02099940.c:
-    .text       start:0x02099940 end:0x0209a094
-
-// provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_0209a094.c:
-    .text       start:0x0209a094 end:0x0209a3ac
-
-// provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_0209a3ac.c:
-    .text       start:0x0209a3ac end:0x0209a5a0
+libs/NitroSDK/fs/src/code_02099c68.c:
+    .text       start:0x02099c68 end:0x0209a5a0
+    .data       start:0x0213d1b0 end:0x0213d1d0
+    .bss        start:0x021555e8 end:0x021555f0
 
 // provisional: file name and boundaries
 libs/NitroSDK/fs/src/code_0209a5a0.c:
@@ -2931,11 +2913,7 @@ libs/NitroSDK/fs/src/file_archive_access.c:
 
 // provisional: file name and boundaries
 libs/NitroSDK/fs/src/code_020bf6c4.c:
-    .text       start:0x020bf6c4 end:0x020c0278
-
-// provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_020c0278.c:
-    .text       start:0x020c0278 end:0x020c089c
+    .text       start:0x020bf6c4 end:0x020c089c
     .data       start:0x02140b64 end:0x02140b9c
     .bss        start:0x021557a0 end:0x02156ea0
 
@@ -3130,6 +3108,7 @@ src/main/code_020c8af0.c:
 // provisional: file name and boundaries
 src/main/code_020c9180.c:
     .text       start:0x020c9180 end:0x020c9720
+    .bss        start:0x02159e20 end:0x02159e24
 
 // provisional: file name and boundaries
 src/main/code_020c9720.c:
@@ -3780,6 +3759,8 @@ src/main/code_02111e28.c:
 src/main/code_02111ea4.c:
     .text       start:0x02111ea4 end:0x02112af0
     .rodata     start:0x021316cc end:0x02131744
+    .data       start:0x0214a084 end:0x0214a098
+    .bss        start:0x0215a070 end:0x0215a074
 
 // provisional: file name and boundaries
 src/main/code_02112af0.c:
@@ -4001,7 +3982,7 @@ src/main/data_021294e4.c:
 
 // provisional: file name and boundaries
 libs/NitroSDK/fs/src/data_0212941c.c:
-    .rodata     start:0x0212941c end:0x021294e4
+    .rodata     start:0x02129414 end:0x021294e4
 
 // provisional: file name and boundaries
 src/main/data_02131330.c:

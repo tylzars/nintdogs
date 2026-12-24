@@ -6,8 +6,7 @@
 #include "code_02006fd8.h"
 #include "code_02007de4.h"
 #include "main/code_020208f4.h"
-#include "code_0208d820.h"
-#include "code_0208e408.h"
+#include "code_0208cc84.h"
 #include "code_0208e824.h"
 #include "code_0209b160.h"
 #include "code_0209b8b4.h"
@@ -27,9 +26,8 @@
 #include "main/code_02108cbc.h"
 #include "main/code_02108968.h"
 #include "main/code_02108470.h"
-#include "code_02099940.h"
-#include "code_0209a3ac.h"
-#include "code_0209a094.h"
+#include "code_02099660.h"
+#include "code_02099c68.h"
 
 s32 func_020e6cb4(struct Unk020e67e4 *a0) {
     s16 v1;

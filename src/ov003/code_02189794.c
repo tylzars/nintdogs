@@ -12,9 +12,8 @@
 #include "ov003/code_0218b5b8.h"
 #include "main/data_0213aa1c.h"
 #include "code_02074848.h"
-#include "code_02099940.h"
-#include "code_0209a3ac.h"
-#include "code_0209a094.h"
+#include "code_02099660.h"
+#include "code_02099c68.h"
 
 void func_ov003_0218a0f0(struct Unk0200cf88 *a0, s32 a1) {
     struct Unk020b89fc *v1;

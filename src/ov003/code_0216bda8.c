@@ -8,9 +8,8 @@
 #include "main/code_020208f4.h"
 #include "itcm/code_01ff8058.h"
 #include "code_02074848.h"
-#include "code_02099940.h"
-#include "code_0209a3ac.h"
-#include "code_0209a094.h"
+#include "code_02099660.h"
+#include "code_02099c68.h"
 #include "sin_cos_table.h"
 
 static inline u16 func_ov003_0216bda8_inline(u16 a0) {

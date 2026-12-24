@@ -188,9 +188,10 @@ void func_01ffe698(NNSG3dRS *a0, s32 a1) {
     a0->mC += v2;
 }
 
-#pragma explicit_zero_data on
+#pragma define_section DTCM ".dtcm" abs32 RWX
+#pragma section DTCM begin
 struct Unk02027418 *data_027c0b64 = 0;
-#pragma explicit_zero_data reset
 struct Unk027c0b68 data_027c0b68[1] = {
     {0x1b171012, 1, 2, {0x1000, 0, 0, 0, 0x1000, 0, 0, 0, 0x1000, 0, 0, 0}, {0x1000, 0x1000, 0x1000}},
 };
+#pragma section DTCM end

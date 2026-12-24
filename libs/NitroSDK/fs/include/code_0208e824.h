@@ -4,7 +4,8 @@
 #include "code_02070c3c.h"
 #include "data_02129424.h"
 #include "data_0212941c.h"
-#include "code_02089a4c.h"
+#include "code_02088dd0.h"
+#include "code_02089c24.h"
 
 s32 func_020907d0(s32 a0, s32 a1);
 s32 func_020906e8(s32 a0, s32 a1, s32 a2, s32 a3);

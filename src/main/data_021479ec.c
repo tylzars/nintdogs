@@ -39,9 +39,8 @@
 #include "tick_counter_and_alarm_init.h"
 #include "code_02080ba4.h"
 #include "code_02080b4c.h"
-#include "code_02099940.h"
-#include "code_0209a3ac.h"
-#include "code_0209a094.h"
+#include "code_02099660.h"
+#include "code_02099c68.h"
 
 char data_021479ec[] = "Car";
 

@@ -6,7 +6,7 @@
 #include "code_02070798.h"
 #include "code_02070bb4.h"
 #include "code_02070c3c.h"
-#include "code_02088ee4.h"
+#include "code_02088dd0.h"
 #include "code_0208e824.h"
 #include "code_02090d30.h"
 #include "code_02091bb8.h"
@@ -17,7 +17,7 @@
 #include "code_020972d4.h"
 #include "code_02094d9c.h"
 #include "itcm/code_01ffab98.h"
-#include "code_02089a4c.h"
+#include "code_02089c24.h"
 
 static inline s32 func_020920d4_inline(void) {
     if (data_02154350.mUnk_04 != 0 || data_02154350.mUnk_2c != 0) {

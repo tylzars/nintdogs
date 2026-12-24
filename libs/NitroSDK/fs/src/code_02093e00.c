@@ -355,11 +355,12 @@ s32 func_02093e00(s16 *a0, u32 a1, s32 a2, s32 a3) {
     return v3;
 }
 
-#pragma explicit_zero_data on
+#pragma define_section DTCM ".dtcm" abs32 RWX
+#pragma section DTCM begin
 struct Unk02094f74Y data_027c005c = {0};
 s32 data_027c00dc[65] = {0};
 s32 data_027c01e0[128] = {0};
 s32 data_027c03e0[128] = {0};
 s32 data_027c05e0[128] = {0};
 
-#pragma explicit_zero_data reset
+#pragma section DTCM end

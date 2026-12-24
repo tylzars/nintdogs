@@ -1,5 +1,6 @@
 #include "data_0213cf48.h"
-#include "code_02089a4c.h"
+#include "code_02088dd0.h"
+#include "code_02089c24.h"
 #include "code_02006fd8.h"
 #include "code_02007de4.h"
 #include "code_02070bb4.h"
@@ -8,9 +9,6 @@
 #include "code_02070e7c.h"
 #include "code_02070efc.h"
 #include "code_02073090.h"
-#include "code_02088dd0.h"
-#include "code_02088ee4.h"
-#include "code_0208c130.h"
 #include "code_0208cc84.h"
 #include "code_0208e824.h"
 #include "code_02090d30.h"
@@ -18,8 +16,8 @@
 #include "code_020916f4.h"
 #include "code_02098c60.h"
 #include "code_02099660.h"
+#include "code_02099c68.h"
 #include "data_0212941c.h"
-#include "code_0208e408.h"
 
 const struct Unk0208bad4D *data_0213cf48[137] = {&data_0212b68c,
                                                  &data_0212b47c,
