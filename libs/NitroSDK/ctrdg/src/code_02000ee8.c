@@ -10,11 +10,11 @@
 #include "fifo_callback_and_command_translation.h"
 #include "registers.h"
 
-s32 (*data_0214cbcc)(s32);
-
 u32 data_0214cbc4;
+
+s32 (*data_0214cbcc)(s32);
 u32 data_0214cbc8;
-CartridgeHeaderBuffer data_0214cbe0;
+CartridgeHeaderBuffer data_0214cbe0 __attribute__((aligned(32)));
 
 void InitCartridge(void) {
     if (data_0214cbc8 != 0) {

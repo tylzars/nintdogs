@@ -8,10 +8,10 @@
 #include "geometry_flush_and_node_opcodes.h"
 #include "registers.h"
 
-s32 *data_02153dc0;
-volatile u32 NNS_G3dFlagGXDmaAsync;
-
 s32 data_02153dc8;
+s32 *data_02153dc0;
+
+volatile u32 NNS_G3dFlagGXDmaAsync;
 
 void func_02077a04(s32 *a0) {
     *a0 = 0;

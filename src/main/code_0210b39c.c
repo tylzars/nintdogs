@@ -48,8 +48,6 @@
 #include "fixed_divide_and_square_root.h"
 
 const u8 data_02131664[16] = "Toy_a_neji";
-u8 data_02149fe0[20] = "%s:Toy_a_walk.nsbca";
-u8 data_02149ff4[20] = "%s:Toy_a_neji.nsbca";
 
 void func_0210c938(struct Unk020a7400 *a0) {
     s32 v1;
@@ -90,9 +88,9 @@ void func_0210c79c(struct Unk021249c8 *a0, s32 *a1) {
     a0->mUnk_214 = func_020038a8(a1, 0xb0);
     v1 = a0->mUnk_214;
     v1->mUnk_00 = (struct Unk0210c360C *) func_0211a1e4(0x20);
-    func_0205ece8(b0, 0x40, data_02149fe0, a0->mUnk_1ec);
+    func_0205ece8(b0, 0x40, "%s:Toy_a_walk.nsbca", a0->mUnk_1ec);
     v1->mUnk_a8 = GetFileEntryByIndex(func_0207e0d0(b0), 0);
-    func_0205ece8(b0, 0x40, data_02149ff4, a0->mUnk_1ec);
+    func_0205ece8(b0, 0x40, "%s:Toy_a_neji.nsbca", a0->mUnk_1ec);
     v1->mUnk_ac = GetFileEntryByIndex(func_0207e0d0(b0), 0);
     func_020ca9b8(a0, (struct Unk0207d42cB **) a1, 2);
     func_020ca7f0(

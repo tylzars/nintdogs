@@ -7,8 +7,6 @@
 #include "main/code_020fbab8.h"
 #include "ov004/code_0215a0a0_ov004.h"
 
-struct Unkov004_0216df9c data_ov004_0216df9c = {{1, 1, 0, 0, 0}};
-
 void func_ov004_0215b5a4(void) {
     struct Unkov004_0216df5cB b0 = {1, 1, 0, 0, 0};
     u32 v4;
@@ -117,7 +115,6 @@ void func_ov004_0215b44c(void) {
 
 void func_ov004_0215b240(void) {
     s32 v1;
-    struct Unkov004_0215b240Z *v2;
     s32 v3;
     struct Unkov004_0216e3c0B *v4;
     s32 v5;
@@ -132,15 +129,13 @@ void func_ov004_0215b240(void) {
     s32 v15;
     struct Unkov004_0215b5a4 *v16;
     s32 v17;
-    struct Unkov004_0215b240Z b8;
 
     v1 = 0;
-    v2 = &b8;
     v3 = 0;
     do {
         v4 = data_ov004_0216e3c0;
         if (v4->mUnk_36c4->mUnk_2270[v1] != -1) {
-            v2->mUnk_00 = data_ov004_0216df9c.mUnk_00;
+            struct Unkov004_0215b240Z b8 = {{1, 1, 0, 0, 0}};
             v5 = 0;
             if (v4->mUnk_0c != 0) {
                 v5 = 1;
@@ -154,7 +149,7 @@ void func_ov004_0215b240(void) {
                 v5 = 2;
             }
             func_020fbe04(data_ov004_0216e3c0->mUnk_33d8, (s32) data_ov004_0216e3c0->mUnk_33d4, data_02159e74->mUnk_10,
-                          v2, v3, v5);
+                          &b8, v3, v5);
         }
         v1++;
     } while (v1 < 4);
