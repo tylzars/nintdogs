@@ -63,12 +63,13 @@ void *NNS_G3dGetResDataByName(const void *dict, const u32 *name) {
 }
 
 // Dictionaries of 16 or more entries are searched through their tree.
-int NNS_G3dGetResDictIdxByName(const void *dict, const u32 *name) {
+int NNS_G3dGetResDictIdxByName(const void *dict, const void *name) {
     const NNSG3dResDict *resDict;
     const NNSG3dResDictEntryHeader *dictEntries;
     const NNSG3dResDictTreeNode *base;
     const NNSG3dResDictTreeNode *prev;
     const NNSG3dResDictTreeNode *node;
+    const u32 *nameWords;
     const u32 *entryName;
     u32 entryIndex;
     u32 nameWord0;
@@ -76,12 +77,14 @@ int NNS_G3dGetResDictIdxByName(const void *dict, const u32 *name) {
     u32 nameWord2;
     u32 nameWord3;
 
+    nameWords = name;
+
     resDict = dict;
     if (resDict->mNumEntry < NAME_TABLE_SCAN_BELOW_COUNT) {
-        nameWord0 = name[0];
-        nameWord1 = name[1];
-        nameWord2 = name[2];
-        nameWord3 = name[3];
+        nameWord0 = nameWords[0];
+        nameWord1 = nameWords[1];
+        nameWord2 = nameWords[2];
+        nameWord3 = nameWords[3];
         for (entryIndex = 0; entryIndex < resDict->mNumEntry; entryIndex++) {
             dictEntries = OFFSET_PTR(const NNSG3dResDictEntryHeader, resDict, resDict->mOfsEntry);
             entryName = DICT_ENTRY_NAME(dictEntries, entryIndex);
@@ -94,11 +97,11 @@ int NNS_G3dGetResDictIdxByName(const void *dict, const u32 *name) {
         base = resDict->mNode;
         prev = base;
         if (prev->mIdxLeft != 0) {
-            node = func_020784dc_inline(base, prev, name);
+            node = func_020784dc_inline(base, prev, nameWords);
             dictEntries = OFFSET_PTR(const NNSG3dResDictEntryHeader, resDict, resDict->mOfsEntry);
             entryName = DICT_ENTRY_NAME(dictEntries, node->mIdxEntry);
-            if (entryName[0] == name[0] && entryName[1] == name[1] && entryName[2] == name[2] &&
-                entryName[3] == name[3]) {
+            if (entryName[0] == nameWords[0] && entryName[1] == nameWords[1] && entryName[2] == nameWords[2] &&
+                entryName[3] == nameWords[3]) {
                 return node->mIdxEntry;
             }
         }

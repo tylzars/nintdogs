@@ -437,7 +437,7 @@ void func_ov006_0215f010(struct DogObject *a0) {
     s32 v12;
     s32 v13;
     Vec3 b0;
-    u8 b12[16];
+    Vec3 b12;
 
     v1 = 0;
     v2 = 0;
@@ -447,8 +447,8 @@ void func_ov006_0215f010(struct DogObject *a0) {
             v6 = func_0200c488(0xb, v2);
             if (v6 != 0) {
                 VEC_Subtract(&v6->mUnk_08, &a0->mPos, &b0);
-                VEC_Subtract(&gDogManager->mUnk_74, &a0->mPos, (Vec3 *) b12);
-                if (func_02009f28((void *) &b0, (Vec3 *) b12) != 0) {
+                VEC_Subtract(&gDogManager->mUnk_74, &a0->mPos, &b12);
+                if (func_02009f28((void *) &b0, &b12) != 0) {
                     v7 = b0.z;
                     v8 = b0.x;
                     v9 = (s64) v7 * v7;
@@ -1186,7 +1186,7 @@ void func_ov006_0215d188(struct DogObject *a0) {
     struct Unkov006_0215d188U b64;
     struct Unkov006_0215d188W b76[2];
     struct Unkov006_0215d188X b100[2];
-    u8 b124[16];
+    Vec3 b124;
 
     v1 = 0;
     v2 = func_02036188(a0);
@@ -1210,7 +1210,7 @@ void func_ov006_0215d188(struct DogObject *a0) {
         func_0203910c(a0);
         func_02037130(a0, 0x300);
         v11 = v3->mUnk_34;
-        VEC_Subtract(&a0->mPos, (Vec3 *) (&a0->mPosChange.x), (Vec3 *) b124);
+        VEC_Subtract(&a0->mPos, &a0->mPosChange, &b124);
         v12 = v5;
         v13 = data_02124e64;
         v14 = v12->mUnk_04 >> 4 << 1;
@@ -1251,7 +1251,7 @@ void func_ov006_0215d188(struct DogObject *a0) {
             b76[v20].mUnk_00.z += (v15 << 3) + v16 * b56[v20];
             b100[v20].mUnk_00.x += (v16 << 3) + v15 * b56[v20];
             b100[v20].mUnk_00.z += v16 * b56[v20] - (v15 << 3);
-            if (func_0200b4c0(&b76[(long) v20], &b100[(long) v20], &a0->mPos, b124) != 0) {
+            if (func_0200b4c0(&b76[(long) v20], &b100[(long) v20], &a0->mPos, &b124) != 0) {
                 v40 = MUL_FIXED12_ROUNDED(v15, a0->mPosChange.x) + MUL_FIXED12_ROUNDED(v16, a0->mPosChange.z);
                 v40 = v40 > 0 ? 1 : 0;
                 if (data_02159e74->mUnk_00 == 0 || (v11 == 0 && v40 != 0) || (v11 == 1 && v40 == 0)) {

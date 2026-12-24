@@ -191,7 +191,7 @@ s32 func_02050fb8(struct DogObject *a0, struct DogObject *a1) {
             v4 = func_02039708_inline(2);
             switch (v4) {
                 case 0:
-                    func_02027658(a1, (Vec3 *) (&b0));
+                    func_02027658(a1, &b0);
                     v5 = b0.x - a0->mPos.x;
                     v6 = a0->mSideAxis.x;
                     v7 = b0.z - a0->mPos.z;

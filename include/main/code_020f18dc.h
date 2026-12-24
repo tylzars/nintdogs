@@ -19,7 +19,7 @@ struct Unk020f240cY {
     /* 0 */ struct Unk02102d24W mUnk_00[1];
 };
 
-void func_020f18dc(s32 a0, struct Unk02085ce8 *a1, s32 a2, s32 a3, struct Unk020cb9f8 *a4, s32 a5, u16 *a6,
+void func_020f18dc(s32 a0, struct Unk02085ce8 *a1, s32 a2, s32 a3, struct Unk020cb9f8 *a4, s32 a5, s32 a6,
                    u16 *(*a7)(s32, s32));
 void func_020f1a44(s32 a0, struct Unk02085ce8 *a1, s32 a2, s32 a3, void *a4, s32 a5);
 void func_020f1ba4(s32 a0, struct Unk02085ce8 *a1, s32 a2, s32 a3, void *a4);

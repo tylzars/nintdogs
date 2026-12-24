@@ -53,28 +53,28 @@ struct Unk02159e68B *data_02159e68;
 
 void func_020d59e0(void) {
     void *b0;
-    u8 b4[32];
+    struct Unk02002e48 b4;
 
     func_020d5a70();
-    func_02002fc0((struct Unk02002e48 *) b4, func_020da4a0);
-    if (func_02002e60(b4, &b0) == 1) {
-        func_02002fc0((struct Unk02002e48 *) b4, func_020eacb8);
-        func_02002e60(b4, (void *) 1);
+    func_02002fc0(&b4, func_020da4a0);
+    if (func_02002e60(&b4, &b0) == 1) {
+        func_02002fc0(&b4, func_020eacb8);
+        func_02002e60(&b4, (void *) 1);
     }
     while (TRUE) {
-        func_02002fc0((struct Unk02002e48 *) b4, (s32(*)()) func_020d9d10);
-        if (func_02002e60(b4, b0) != 3) {
+        func_02002fc0(&b4, (s32(*)()) func_020d9d10);
+        if (func_02002e60(&b4, b0) != 3) {
             continue;
         }
-        func_02002fc0((struct Unk02002e48 *) b4, func_020da498);
-        func_02002e60(b4, 0);
+        func_02002fc0(&b4, func_020da498);
+        func_02002e60(&b4, 0);
     }
 }
 
 void func_020d5978(struct Unk0207d42cB **a0, void *a1, s32 a2) {
     struct Unk02159e6c *v1;
 
-    v1 = func_020038a8((s32 *) a0, 0x14);
+    v1 = func_020038a8(a0, 0x14);
     v1->mUnk_00 = 0;
     v1->mUnk_02 = 0;
     v1->mUnk_04 = 0;
@@ -233,7 +233,7 @@ void func_020d5610(struct Unk0207d42cB **a0) {
     if (PM_GetBackLight((u32 *) (&b4), 0) == 0) {
         data_0214427c = b4;
     }
-    v1 = func_020038a8((s32 *) a0, 0x24);
+    v1 = func_020038a8(a0, 0x24);
     v1->mUnk_00 = 0;
     v1->mUnk_02 = 1;
     v1->mUnk_04 = 0;

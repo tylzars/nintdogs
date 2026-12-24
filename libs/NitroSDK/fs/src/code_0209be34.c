@@ -615,7 +615,7 @@ void func_0209be50(struct Unk0209ba74 *a0) {
         v30 = func_02027554(v29);
         v31 = v5;
         v32 = func_020cbbe8(data_02159e30->mUnk_24, b32.mUnk_00[v30][func_020280f0(v29)],
-                            (u16 *) (((struct Unk0209be50 *) v31)->mUnk_02[((struct Unk0209be50 *) v31)->mUnk_00]));
+                            (((struct Unk0209be50 *) v31)->mUnk_02[((struct Unk0209be50 *) v31)->mUnk_00]));
     } else {
         v32 = func_020ed624(2, v21, v8->mUnk_06, 1);
     }
@@ -642,7 +642,7 @@ void func_0209be50(struct Unk0209ba74 *a0) {
             break;
     }
     v35 = func_020cbbe8(data_02159e30->mUnk_24, v34, 0);
-    v36 = func_020cbbe8(data_02159e30->mUnk_24, 0xca, (u16 *) 1);
+    v36 = func_020cbbe8(data_02159e30->mUnk_24, 0xca, 1);
     func_020f1ba4(0, v14, a0->mUnk_28[6].mUnk_00, a0->mUnk_28[6].mUnk_02, v35);
     func_020f1ba4(0, v14, a0->mUnk_28[7].mUnk_00, a0->mUnk_28[7].mUnk_02, v36);
     v37 = v1->mUnk_00;

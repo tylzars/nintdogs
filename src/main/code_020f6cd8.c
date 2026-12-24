@@ -48,10 +48,10 @@ u16 data_02159f08[128];
 
 u16 *func_020f75b0(s32 a0) {
     s32 v1;
-    u16 *v2;
+    s32 v2;
 
     v1 = 0x3e7;
-    v2 = (u16 *) 0x3e7;
+    v2 = 0x3e7;
     switch (a0) {
         case 0x20:
             v1 = 0x59b;
@@ -295,8 +295,7 @@ void *func_020f6d34(s32 a0, s32 a1) {
                 v2 = 0;
             }
             return func_020cbbe8(data_02159e30->mUnk_38,
-                                 ((struct Unk020c69a0Z *) data_02131354)[func_020d5df4(a1, v2)->mUnk_02].mUnk_08,
-                                 (u16 *) 1);
+                                 ((struct Unk020c69a0Z *) data_02131354)[func_020d5df4(a1, v2)->mUnk_02].mUnk_08, 1);
         case 0x30002:
             if (a1 == 0) {
                 return func_020f9b80(data_02159e7c->mUnk_0e);

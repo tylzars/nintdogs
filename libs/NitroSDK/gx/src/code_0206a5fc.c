@@ -18,9 +18,9 @@ void G3X_InitTable(void) {
         MI_DmaFill32(GXi_DmaId, (void *) &reg_G3X_FOG_TABLE_0, 0, 0x60);
     } else {
         zero0 = 0;
-        MIi_CpuClear32(zero0, (void *) &reg_G3X_EDGE_COLOR_0, 0x10);
+        MIi_CpuClear32(zero0, &reg_G3X_EDGE_COLOR_0, 0x10);
         zero1 = 0;
-        MIi_CpuClear32(zero1, (void *) &reg_G3X_FOG_TABLE_0, 0x60);
+        MIi_CpuClear32(zero1, &reg_G3X_FOG_TABLE_0, 0x60);
     }
     for (writeIndex = 0; writeIndex < 32; writeIndex++) {
         reg_G3_SHININESS = 0;

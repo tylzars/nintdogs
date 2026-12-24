@@ -34,7 +34,7 @@ void func_02111e28(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     a0->mEnterStateCallback = func_02111c54;
     a0->mUpdateStateCallback = func_0211194c;
     a0->mRemoveCallback = func_02111da8;
-    a0->mWork = func_020038a8((s32 *) a1, 4);
+    a0->mWork = func_020038a8(a1, 4);
     v1 = a0->mWork;
     v1->mUnk_00 = func_0211a1e4(0x19);
     func_0211a140(0x19, a0);

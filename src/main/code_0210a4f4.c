@@ -143,7 +143,7 @@ void func_0210af98(struct Unk0210b1a4 *a0) {
         do {
             if (v12 < 5) {
                 v12++;
-                v13 = func_020cba74(v2, v11, (u16 *) v12);
+                v13 = func_020cba74(v2, v11, v12);
             } else {
                 v12 = a0->mUnk_0a;
                 v13 = 0;
@@ -158,7 +158,7 @@ void func_0210af98(struct Unk0210b1a4 *a0) {
             switch (v9) {
                 default:
                     v9--;
-                    v10 = func_020cba74(v2, v8, (u16 *) v9);
+                    v10 = func_020cba74(v2, v8, v9);
                     break;
                 case 0:
                     v9 = a0->mUnk_0a;
@@ -406,19 +406,19 @@ u16 *func_0210a7a4(void) {
     v3 = 0;
     switch (v1) {
         case 1:
-            v3 = func_020cbbe8(v2, 0x57b, v3);
+            v3 = func_020cbbe8(v2, 0x57b, 0);
             break;
         case 2:
-            v3 = func_020cbbe8(v2, 0x57c, v3);
+            v3 = func_020cbbe8(v2, 0x57c, 0);
             break;
         case 3:
-            v3 = func_020cbbe8(v2, 0x57d, v3);
+            v3 = func_020cbbe8(v2, 0x57d, 0);
             break;
         case 4:
-            v3 = func_020cbbe8(v2, 0x57e, v3);
+            v3 = func_020cbbe8(v2, 0x57e, 0);
             break;
         case 5:
-            v3 = func_020cbbe8(v2, 0x57f, v3);
+            v3 = func_020cbbe8(v2, 0x57f, 0);
             break;
     }
     return v3;
@@ -476,10 +476,10 @@ u16 *func_0210a4f4(s32 a0, s32 a1) {
             v9 = func_020280f0(func_01ffdb08(v2->mUnk_0e));
             switch (v9) {
                 case 0:
-                    v1 = func_020cbbe8(v8, 0x546, (u16 *) a1);
+                    v1 = func_020cbbe8(v8, 0x546, a1);
                     break;
                 case 1:
-                    v1 = func_020cbbe8(v8, 0x547, (u16 *) a1);
+                    v1 = func_020cbbe8(v8, 0x547, a1);
                     break;
             }
             break;
@@ -501,13 +501,13 @@ u16 *func_0210a4f4(s32 a0, s32 a1) {
             v1 = 0;
             switch (v11) {
                 case 0:
-                    v1 = func_020cbbe8(v12, 0x579, v1);
+                    v1 = func_020cbbe8(v12, 0x579, 0);
                     break;
                 case 1:
-                    v1 = func_020cbbe8(v12, 0x57a, v1);
+                    v1 = func_020cbbe8(v12, 0x57a, 0);
                     break;
                 case 2:
-                    v1 = func_020cbbe8(v12, 0x578, v1);
+                    v1 = func_020cbbe8(v12, 0x578, 0);
                     break;
             }
             break;
@@ -524,7 +524,7 @@ u16 *func_0210a4f4(s32 a0, s32 a1) {
                 v1 = func_020cbbe8(v13,
                                    *(s32 *) ((u8 *) data_02131354 +
                                              (s16) func_020ce154(data_02159e80->mUnk_04[0])->mUnk_00 * (s16) 0xc + 8),
-                                   (u16 *) 1);
+                                   1);
             }
             break;
     }

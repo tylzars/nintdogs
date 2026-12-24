@@ -61,7 +61,7 @@ void func_0204dd00(struct DogObject *a0, void *a1, s32 a2, s32 a3, s32 a4) {
         case 1:
             func_02027658(a1, &b0);
             func_0202766c(a1, (struct Motion *) &b1);
-            func_02027680(a1, (struct Motion *) &b2);
+            func_02027680(a1, &b2);
             v1 = b0.x - a0->mPos.x;
             v2 = b0.z - a0->mPos.z;
             v3 = func_0204dd00_inline(v1, v1) + func_0204dd00_inline(v2, v2);

@@ -86,7 +86,7 @@ void func_02113e44(struct ItemObject *a0, s32 *a1) {
     func_020739e8(v1->mUnk_18, (NNSG2dPaletteData **) &v1->mUnk_28);
     func_02073978(v1->mUnk_1c, &v1->mUnk_2c);
     func_020739e8(v1->mUnk_20, (NNSG2dPaletteData **) &v1->mUnk_30);
-    NNS_G2dGetUnpackedScreenData(v1->mUnk_24, (NNSG2dBinaryBlockHeader **) &v1->mUnk_34);
+    NNS_G2dGetUnpackedScreenData(v1->mUnk_24, &v1->mUnk_34);
     v3 = 0;
     for (v2 = 0; v2 < 0x28; v2++) {
         v1->mUnk_38[v2].mVisible = 1;

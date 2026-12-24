@@ -79,8 +79,8 @@ void func_02089a4c(struct Unk0207d42cB **a0) {
     struct Unk0215422c *v4;
 
     v4 = &data_0215422c;
-    v1 = func_020038a8((s32 *) a0, 0xa0000);
-    v2 = func_020038a8((s32 *) a0, 0x1b800);
+    v1 = func_020038a8(a0, 0xa0000);
+    v2 = func_020038a8(a0, 0x1b800);
     NNS_SndInit();
     v4->mUnk_00 = NNS_SndHeapCreate(v1, 0xa0000);
     v4->mUnk_04 = NNS_SndHeapCreate(v2, 0x1b800);

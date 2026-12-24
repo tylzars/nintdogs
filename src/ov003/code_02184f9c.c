@@ -177,7 +177,7 @@ void func_ov003_02184f9c(struct DogObject *a0, s32 a1) {
         b0.x = NNS_G3dGlb.mCameraMtx.mRows[0].y;
         b0.y = v1;
         b0.z = v2;
-        VEC_Subtract((Vec3 *) (&a0->mPos.x), &a0->mTouchPoints[2] + (s16) a1, &b12);
+        VEC_Subtract(&a0->mPos, &a0->mTouchPoints[2] + (s16) a1, &b12);
         v3 = func_02028120(a0);
         b12.y = b12.y + MUL_FIXED12_ROUNDED(v3, 0x1c00);
         if (func_02009ea8(&b0, &b12) != 0) {

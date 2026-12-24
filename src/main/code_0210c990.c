@@ -190,7 +190,7 @@ void func_0210cfec(struct ItemObject *a0) {
     v4 = a0->mModelObject.mScale.x;
     if (func_020dc3d4(v1, &a0->mMotion.mPos, MUL_FIXED12_ROUNDED(v4, 0x166c)) != 0) {
         func_020afbf4(a0);
-        func_0208b9c8((struct SoundEmitter *) (&a0->mSound), 5);
+        func_0208b9c8(&a0->mSound, 5);
     }
     func_0210d178(a0);
 }
@@ -248,7 +248,7 @@ void func_0210cdb8(struct ItemObject *a0) {
             a0->mMotion.mVelocity.y = -0x802;
         }
         func_020afbc4(a0);
-        func_02044838(func_0208b948(&a0->mSound, 4, VEC_Mag((Vec3 *) (&a0->mMotion.mVelocity))));
+        func_02044838(func_0208b948(&a0->mSound, 4, VEC_Mag(&a0->mMotion.mVelocity)));
     } else {
         func_0210d178(a0);
     }
@@ -322,7 +322,7 @@ void func_0210c990(struct ItemObject *a0) {
     v6 = a0->mMotion.mVelocity.z;
     a0->mMotion.mVelocity.z = v6 - (v6 >> v2);
     a0->mMotion.mVelocity.y = a0->mMotion.mVelocity.y - 4;
-    VEC_Add(v3, (Vec3 *) &a0->mMotion.mVelocity, v3);
+    VEC_Add(v3, &a0->mMotion.mVelocity, v3);
     if ((a0->mItemIndex & 1) == (data_0214cd98->mUnk_28 & 1)) {
         v7 = a0->mModelObject.mScale.x;
         v8 = MUL_FIXED12_ROUNDED(v7, 0x166c);

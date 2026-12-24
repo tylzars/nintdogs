@@ -180,9 +180,9 @@ void func_0200303c(void) {
     n = (u32) OS_GetArenaLo(4);
     n = (u32) OS_GetArenaHi(4) - n;
     if (n == 0) {
-        data_0214cd5c.mUnk_18.mUnk_1c = 0;
+        data_0214cd5c.mUnk_34 = 0;
     } else {
-        data_0214cd5c.mUnk_18.mUnk_1c = NNS_FndCreateExpHeapEx(OS_GetArenaLo(4), n, 1);
+        data_0214cd5c.mUnk_34 = NNS_FndCreateExpHeapEx(OS_GetArenaLo(4), n, 1);
     }
     func_02002fc0(&data_0214cd5c.mUnk_18, 0);
     data_0214cd5c.mUnk_18.mUnk_00 = (s32) "MainProc";
@@ -199,7 +199,7 @@ NNSFndHeapHandle func_02002ff8(void) {
 }
 
 NNSFndHeapHandle func_02002fe8(void) {
-    return data_0214cd5c.mUnk_18.mUnk_1c;
+    return data_0214cd5c.mUnk_34;
 }
 
 void func_02002fc0(struct Unk02002e48 *a0, s32 (*a1)()) {

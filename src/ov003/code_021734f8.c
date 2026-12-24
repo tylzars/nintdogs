@@ -1123,7 +1123,7 @@ void func_ov003_02179cf4(struct DogObject *a0, s32 a1) {
                         a0->mStep = 0;
                     }
                 } else {
-                    func_02027680(v1, (struct Motion *) (&b12));
+                    func_02027680(v1, &b12);
                     v5 = MUL_FIXED12_ROUNDED(v3, 0x99c);
                     v6 = b12.x;
                     a0->mMoveTargetPos.x = MUL_FIXED12_ROUNDED(v6, v5);

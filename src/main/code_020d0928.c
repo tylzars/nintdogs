@@ -54,7 +54,7 @@ void func_020d135c(struct Unk02159e38B *a0) {
 void func_020d131c(struct Unk0207d42cB **a0) {
     struct Unk02159e38B *v1;
 
-    v1 = func_020038a8((s32 *) a0, 0x15d4);
+    v1 = func_020038a8(a0, 0x15d4);
     v1->mUnk_00 = 0;
     v1->mUnk_04 = 0;
     v1->mUnk_06 = 0;

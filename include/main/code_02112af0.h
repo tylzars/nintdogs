@@ -56,7 +56,7 @@ extern struct Unk0214a098 data_0214a098;
 
 s32 func_02112af0(s32 a0);
 void func_02112bac(u16 *a0);
-void func_02112bb8(s32 *a0, struct Motion *a1, s32 a2, s32 a3, s32 a4);
+void func_02112bb8(s32 *a0, Vec3 *a1, s32 a2, s32 a3, s32 a4);
 void func_02112cac(struct ItemObject *a0);
 void func_02112dd0(struct ItemObject *a0);
 void func_02112e44(struct ItemObject *a0);

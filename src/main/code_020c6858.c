@@ -240,7 +240,7 @@ void *func_020c74f0(struct Unk0207d42cB **a0, s32 a1) {
         }
         if (FS_OpenFile(&b68, b4) != 0) {
             v4 = (b68.mProp.w.mUnk_08 - b68.mProp.w.mUnk_04);
-            v1 = func_020038a8((s32 *) a0, v4);
+            v1 = func_020038a8(a0, v4);
             func_02087e70(&b68, v1, v4);
             FS_CloseFile(&b68);
         }
@@ -262,7 +262,7 @@ NNSG3dResFileHeader *func_020c744c(struct Unk0207d42cB **a0, s32 a1) {
         snprintf(b0, 0x40, "/Field/%s.nsbmd", v3->mUnk_08);
         if (FS_OpenFile(&b64.mUnk_00, b0) != 0) {
             v2 = (b64.mUnk_00.mProp.w.mUnk_08 - b64.mUnk_00.mProp.w.mUnk_04);
-            v1 = func_020038a8((s32 *) a0, v2);
+            v1 = func_020038a8(a0, v2);
             func_02087e70(&b64.mUnk_00, v1, v2);
             FS_CloseFile(&b64.mUnk_00);
         }
@@ -292,7 +292,7 @@ void *func_020c739c(struct Unk0207d42cB **a0, s32 a1) {
         InitFile(&b0.mUnk_00);
         if (FS_OpenFile(&b0.mUnk_00, v2) != 0) {
             v3 = (b0.mUnk_00.mProp.w.mUnk_08 - b0.mUnk_00.mProp.w.mUnk_04);
-            v4 = func_020038a8((s32 *) a0, v3);
+            v4 = func_020038a8(a0, v3);
             func_02087e70(&b0.mUnk_00, v4, v3);
             FS_CloseFile(&b0.mUnk_00);
             v1 = GetFileEntryByIndex(v4, 0);
@@ -316,7 +316,7 @@ void *func_020c72e8(struct Unk0207d42cB **a0, s32 a1) {
         InitFile(&b64);
         if (FS_OpenFile(&b64, b0) != 0) {
             v3 = (b64.mProp.w.mUnk_08 - b64.mProp.w.mUnk_04);
-            v4 = func_020038a8((s32 *) a0, v3);
+            v4 = func_020038a8(a0, v3);
             func_02087e70(&b64, v4, v3);
             FS_CloseFile(&b64);
             v2 = GetFileEntryByIndex(v4, 0);
@@ -350,7 +350,7 @@ void *func_020c7184(struct Unk0207d42cB **a0, s32 a1) {
     InitFile(&b128);
     if (FS_OpenFile(&b128, b0) != 0) {
         v2 = (b128.mProp.w.mUnk_08 - b128.mProp.w.mUnk_04);
-        v3 = func_020038a8((s32 *) a0, v2);
+        v3 = func_020038a8(a0, v2);
         func_02087e70(&b128, v3, v2);
         FS_CloseFile(&b128);
         v1 = GetFileEntryByIndex(v3, 0);
@@ -369,7 +369,7 @@ NNSG3dResFileHeader *func_020c710c(struct Unk0207d42cB **a0) {
     InitFile(&b0.mUnk_00);
     if (FS_OpenFile(&b0.mUnk_00, (char *) v3) != 0) {
         v2 = (b0.mUnk_00.mProp.w.mUnk_08 - b0.mUnk_00.mProp.w.mUnk_04);
-        v1 = func_020038a8((s32 *) a0, v2);
+        v1 = func_020038a8(a0, v2);
         func_02087e70(&b0.mUnk_00, v1, v2);
         FS_CloseFile(&b0.mUnk_00);
     }
@@ -387,7 +387,7 @@ void *func_020c7094(struct Unk0207d42cB **a0) {
     InitFile(&b0.mUnk_00);
     if (FS_OpenFile(&b0.mUnk_00, (char *) v3) != 0) {
         v2 = (b0.mUnk_00.mProp.w.mUnk_08 - b0.mUnk_00.mProp.w.mUnk_04);
-        v1 = func_020038a8((s32 *) a0, v2);
+        v1 = func_020038a8(a0, v2);
         func_02087e70(&b0.mUnk_00, v1, v2);
         FS_CloseFile(&b0.mUnk_00);
     }
@@ -403,7 +403,7 @@ NNSG3dResFileHeader *func_020c7020(struct Unk0207d42cB **a0, char *a1) {
     InitFile(&b0.mUnk_00);
     if (FS_OpenFile(&b0.mUnk_00, a1) != 0) {
         v2 = (b0.mUnk_00.mProp.w.mUnk_08 - b0.mUnk_00.mProp.w.mUnk_04);
-        v1 = func_020038a8((s32 *) a0, v2);
+        v1 = func_020038a8(a0, v2);
         func_02087e70(&b0.mUnk_00, v1, v2);
         FS_CloseFile(&b0.mUnk_00);
     }
@@ -420,7 +420,7 @@ void *func_020c6f9c(struct Unk0207d42cB **a0, char *a1) {
     InitFile(&b0.mUnk_00);
     if (FS_OpenFile(&b0.mUnk_00, a1) != 0) {
         v2 = (b0.mUnk_00.mProp.w.mUnk_08 - b0.mUnk_00.mProp.w.mUnk_04);
-        v3 = func_020038a8((s32 *) a0, v2);
+        v3 = func_020038a8(a0, v2);
         func_02087e70(&b0.mUnk_00, v3, v2);
         FS_CloseFile(&b0.mUnk_00);
         v1 = GetFileEntryByIndex(v3, 0);
@@ -482,7 +482,7 @@ NNSG3dResFileHeader *func_020c6df0(struct Unk0207d42cB **a0) {
     InitFile(&b0.mUnk_00);
     if (FS_OpenFile(&b0.mUnk_00, (char *) v3) != 0) {
         v2 = (b0.mUnk_00.mProp.w.mUnk_08 - b0.mUnk_00.mProp.w.mUnk_04);
-        v1 = func_020038a8((s32 *) a0, v2);
+        v1 = func_020038a8(a0, v2);
         func_02087e70(&b0.mUnk_00, v1, v2);
         FS_CloseFile(&b0.mUnk_00);
     }
@@ -500,7 +500,7 @@ NNSG3dResFileHeader *func_020c6d78(struct Unk0207d42cB **a0) {
     InitFile(&b0.mUnk_00);
     if (FS_OpenFile(&b0.mUnk_00, (char *) v3) != 0) {
         v2 = (b0.mUnk_00.mProp.w.mUnk_08 - b0.mUnk_00.mProp.w.mUnk_04);
-        v1 = func_020038a8((s32 *) a0, v2);
+        v1 = func_020038a8(a0, v2);
         func_02087e70(&b0.mUnk_00, v1, v2);
         FS_CloseFile(&b0.mUnk_00);
     }

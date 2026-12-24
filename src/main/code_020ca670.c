@@ -55,7 +55,7 @@ u16 *func_020cac38(s32 a0) {
 
 u16 *func_020cabcc(s32 a0, u32 a1) {
     s32 v1;
-    u16 *v2;
+    s32 v2;
     struct Unk020cb9f8 *v3;
 
     v1 = 0;
@@ -64,7 +64,7 @@ u16 *func_020cabcc(s32 a0, u32 a1) {
         v1 = 1;
     }
     if (a1 <= 2) {
-        v2 = (u16 *) a1;
+        v2 = a1;
     }
     v3 = data_02159e30->mUnk_04[0];
     return (u16 *) (v3->mUnk_08 + v3->mUnk_04[func_020cba74(v3, v1 + 0x546, v2) & 0xffff]);

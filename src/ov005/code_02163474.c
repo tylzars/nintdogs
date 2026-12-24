@@ -64,7 +64,7 @@ void func_ov005_02164024(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     a0->mEnterStateCallback = func_ov005_02163e70;
     a0->mUpdateStateCallback = func_ov005_02163980;
     a0->mRemoveCallback = func_ov005_02163fc4;
-    a0->mWork = func_020038a8((s32 *) a1, 0xc);
+    a0->mWork = func_020038a8(a1, 0xc);
     v1 = (struct Unkov005_02164024B *) a0->mWork;
     v1->mUnk_00 = -1;
     v1->mUnk_04 = 0;
@@ -225,7 +225,7 @@ void func_ov005_021639d8(struct ItemObject *a0) {
         a0->mMotion.mPos.y = ((s64) data_ov005_02165f14 * v5 + 0x800) >> 12;
     }
     if ((data_02159e94->mUnk_82.mFlags & 2) != 0) {
-        func_0208b9c8((struct SoundEmitter *) (&a0->mSound), 5);
+        func_0208b9c8(&a0->mSound, 5);
     }
     b36 = data_ov005_02165f2c;
     func_020a7fdc(a0, &a0->mMotion.mRotation);

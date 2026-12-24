@@ -83,7 +83,7 @@ s32 func_020d3bb0(struct Unk0209d90cW *a0) {
         return v5;
     }
     a0->mUnk_88 = data_02159e30->mUnk_04[v1];
-    v2 = func_020cbbe8(a0->mUnk_88, a0->mUnk_7c, (u16 *) (a0->mUnk_80));
+    v2 = func_020cbbe8(a0->mUnk_88, a0->mUnk_7c, a0->mUnk_80);
     v3 = a0->mUnk_5c;
     v4 = v3;
     b30 = 0xffff;

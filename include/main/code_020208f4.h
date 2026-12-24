@@ -494,7 +494,7 @@ void func_02027630(struct DogObject *a0, Vec3 *a1);
 void func_02027644(struct DogObject *a0, Vec3 *a1);
 void func_02027658(struct DogObject *a0, Vec3 *a1);
 void func_0202766c(struct DogObject *a0, struct Motion *a1);
-void func_02027680(struct DogObject *a0, struct Motion *a1);
+void func_02027680(struct DogObject *a0, Vec3 *a1);
 void func_02027694(struct DogObject *a0);
 void func_020276a4(struct DogObject *a0, s32 a1);
 s32 func_020276f8(struct DogObject *a0);

@@ -40,8 +40,8 @@ const u8 data_02131a9c[4] = {12, 13, 14, 15};
 
 static inline u16 *func_02123cfc_inline(s32 a0, s32 a1, s32 a2) {
     return a0 < a1    ? func_020cbbe8(data_02159e30->mUnk_04[0], a2, 0)
-           : a0 == a1 ? func_020cbbe8(data_02159e30->mUnk_04[0], a2, (u16 *) 1)
-                      : func_020cbbe8(data_02159e30->mUnk_04[0], a2, (u16 *) 2);
+           : a0 == a1 ? func_020cbbe8(data_02159e30->mUnk_04[0], a2, 1)
+                      : func_020cbbe8(data_02159e30->mUnk_04[0], a2, 2);
 }
 
 static inline void func_02123cfc_inline2(u16 *a0, u16 *a1) {

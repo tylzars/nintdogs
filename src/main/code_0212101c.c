@@ -199,7 +199,7 @@ void func_0212101c(struct Unk02120a10 *a0) {
     do {
         func_020f2314(v17, v11, v10, *v15, v17);
         func_020f1d00(v18, *v15);
-        func_020f1ba4(v19, v12, *v15, *v16, func_020cbbe8(data_02159e30->mUnk_30, 0xc9, (u16 *) v14));
+        func_020f1ba4(v19, v12, *v15, *v16, func_020cbbe8(data_02159e30->mUnk_30, 0xc9, v14));
         v15++;
         v16++;
         v14++;

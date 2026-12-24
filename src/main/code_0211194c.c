@@ -46,7 +46,7 @@ void func_02111dac(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     a0->mEnterStateCallback = func_02111c54;
     a0->mUpdateStateCallback = func_0211194c;
     a0->mRemoveCallback = func_02111da8;
-    a0->mWork = func_020038a8((s32 *) a1, 4);
+    a0->mWork = func_020038a8(a1, 4);
     v1 = a0->mWork;
     v1->mUnk_00 = func_0211a1e4(0x1a);
     func_0211a140(0x1a, a0);
@@ -168,7 +168,7 @@ void func_02111a30(struct ItemObject *a0) {
     v1 = a0->mWork;
     v2 = &a0->mMotion.mPos;
     a0->mMotion.mVelocity.y = a0->mMotion.mVelocity.y + v1->mUnk_00->mUnk_00;
-    VEC_Add(v2, (Vec3 *) (&a0->mMotion.mVelocity), v2);
+    VEC_Add(v2, &a0->mMotion.mVelocity, v2);
     func_020a7ea0(a0, v1->mUnk_00->mUnk_5c);
     v3 = a0->mMotion.mRotation.mRows[0].z;
     v4 = a0->mMotion.mRotation.mRows[0].y;

@@ -42,10 +42,8 @@ void func_02110960(struct ItemObject *a0, struct Unk0207d42cB **a1, s32 a2) {
     if (a2 == 0x44) {
         a0->mStatus.mReactionOverride = 0;
     }
-    v1->mUnk_10 =
-        NNS_G3dGetResDictIdxByName(&a0->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, (u32 *) data_02131674);
-    v1->mUnk_14 =
-        NNS_G3dGetResDictIdxByName(&a0->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, (u32 *) data_02131684);
+    v1->mUnk_10 = NNS_G3dGetResDictIdxByName(&a0->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, data_02131674);
+    v1->mUnk_14 = NNS_G3dGetResDictIdxByName(&a0->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, data_02131684);
     func_020ca7d8(&a0->mModelObject, (s16) v1->mUnk_10, func_02110058);
     func_020ca7d8(&a0->mModelObject, (s16) v1->mUnk_14, func_0210fff0);
     a0->mRadius = 0x14d2;

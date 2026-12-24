@@ -111,9 +111,9 @@ void func_02117310(struct ItemObject *a0, struct Unk0207d42cB **a1, s32 a2) {
     func_02073978(v1->mUnk_70, &v1->mUnk_8c);
     func_02073978(v1->mUnk_74, &v1->mUnk_90);
     func_020739e8(v1->mUnk_78, &v1->mUnk_94);
-    NNS_G2dGetUnpackedScreenData(v1->mUnk_7c, (NNSG2dBinaryBlockHeader **) &v1->mUnk_98);
-    NNS_G2dGetUnpackedScreenData(v1->mUnk_80, (NNSG2dBinaryBlockHeader **) &v1->mUnk_9c);
-    NNS_G2dGetUnpackedScreenData(v1->mUnk_84, (NNSG2dBinaryBlockHeader **) &v1->mUnk_a0);
+    NNS_G2dGetUnpackedScreenData(v1->mUnk_7c, &v1->mUnk_98);
+    NNS_G2dGetUnpackedScreenData(v1->mUnk_80, &v1->mUnk_9c);
+    NNS_G2dGetUnpackedScreenData(v1->mUnk_84, &v1->mUnk_a0);
     v22 = v1;
     v2 = 0;
     v3 = 0;

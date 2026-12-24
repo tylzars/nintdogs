@@ -353,19 +353,20 @@ void func_020dc03c(void) {
 
 enum func_020dc008_inline_enum { func_020dc008_inline_enum_0, func_020dc008_inline_enum_1 };
 
-void func_020dc008(struct Unk020dc008 *a0) {
+void func_020dc008(void *a0) {
+    struct Unk020dc008 *v2 = a0;
     enum func_020dc008_inline_enum v1;
-    a0->mUnk_00 = 0;
-    a0->mUnk_02 = 0;
-    a0->mUnk_04 = 0;
-    a0->mUnk_06 = 0;
-    a0->mUnk_08 = 0;
+    v2->mUnk_00 = 0;
+    v2->mUnk_02 = 0;
+    v2->mUnk_04 = 0;
+    v2->mUnk_06 = 0;
+    v2->mUnk_08 = 0;
     v1 = -1;
-    a0->mUnk_0a = v1;
-    a0->mUnk_0c = 0;
-    a0->mUnk_18 = 0;
-    a0->mUnk_10 = 0;
-    a0->mUnk_14 = 0;
+    v2->mUnk_0a = v1;
+    v2->mUnk_0c = 0;
+    v2->mUnk_18 = 0;
+    v2->mUnk_10 = 0;
+    v2->mUnk_14 = 0;
 }
 
 void *func_020dbe24(struct Unk0207d42cB **a0, s32 a1, s32 a2, void *a3) {

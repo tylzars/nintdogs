@@ -110,7 +110,7 @@ s32 func_ov004_0216908c(struct DogObject *a0, void *a1);
 
 void func_ov004_02169320(struct DogObject *a0);
 void func_ov004_021694a0(struct DogObject *a0);
-void func_ov004_021696c8(s32 a0, struct DogObject *a1);
+void func_ov004_021696c8(struct DogObject *a0, struct DogObject *a1);
 void func_ov004_02169804(struct DogObject *a0);
 void func_ov004_021698e0(struct DogObject *a0);
 void func_ov004_02169984(struct DogObject *a0);

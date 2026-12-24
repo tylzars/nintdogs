@@ -87,7 +87,7 @@ s32 func_02048fe4(struct DogObject *a0, s32 *a1, s32 a2, s32 a3, s16 a4, s32 a5)
         s32 v12;
         s32 v4;
 
-        func_02027680(v11, (struct Motion *) &v5);
+        func_02027680(v11, &v5);
         func_0202766c(v11, (struct Motion *) &v6);
         func_02027658(v11, &v7);
         func_01ff832c(0x5000, &v5, &a0->mPos, &a0->mFaceTargetPos);

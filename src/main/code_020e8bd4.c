@@ -294,7 +294,7 @@ void func_020e9204(struct Unk020e9204 *a0) {
 struct Unk020dc008 *func_020e91bc(struct Unk0207d42cB **a0) {
     struct Unk020dc008 *v1;
 
-    v1 = func_020038a8((s32 *) a0, 0x1c);
+    v1 = func_020038a8(a0, 0x1c);
     func_020dc008(v1);
     v1->mUnk_00 = 0xe;
     v1->mUnk_10 = func_020e9204;
@@ -343,7 +343,7 @@ u16 *func_020e90bc(s32 a0, s32 a1) {
         v1 = func_020cbbe8(v7,
                            *(s32 *) ((u8 *) data_02131354 +
                                      (s16) * (s16 *) ((u8 *) func_020ce154(data_02159e80->mUnk_04[0])) * (s16) 0xc + 8),
-                           (u16 *) 1);
+                           1);
     }
     return v1;
 }

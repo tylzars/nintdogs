@@ -26,7 +26,7 @@ static inline void func_ov002_0215a5ac_inline(struct Unkov002_0215a5ac *a0, NNSG
 
     a0->mUnk_00 = func_02006b68(a1)->mRawData;
     a0->mUnk_04 = func_02006b9c(a2)->mUnk_14;
-    if (NNS_G2dGetUnpackedScreenData(a3, (NNSG2dBinaryBlockHeader **) &b0) != 0) {
+    if (NNS_G2dGetUnpackedScreenData(a3, &b0) != 0) {
         a0->mUnk_08 = &b0->mUnk_0c;
     }
 }

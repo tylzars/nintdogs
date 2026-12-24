@@ -359,7 +359,7 @@ void func_020f1a44(s32 a0, struct Unk02085ce8 *a1, s32 a2, s32 a3, void *a4, s32
     func_020f2a18(a0, v2, a2, b32, b34, v1->mUnk_04, v1->mUnk_05, a4, v1->mUnk_06, -1, a5, 0);
 }
 
-void func_020f18dc(s32 a0, struct Unk02085ce8 *a1, s32 a2, s32 a3, struct Unk020cb9f8 *a4, s32 a5, u16 *a6,
+void func_020f18dc(s32 a0, struct Unk02085ce8 *a1, s32 a2, s32 a3, struct Unk020cb9f8 *a4, s32 a5, s32 a6,
                    u16 *(*a7)(s32, s32)) {
     struct Unk02085ce8B *v1;
     struct Unk020861a4Z b32;

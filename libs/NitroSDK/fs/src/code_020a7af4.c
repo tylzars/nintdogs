@@ -299,7 +299,7 @@ void func_020a7ea0(struct ItemObject *a0, s32 a1) {
 }
 
 void func_020a7e78(struct Unk0207d42cB **a0) {
-    data_021555fc = func_020038a8((s32 *) a0, 0x18);
+    data_021555fc = func_020038a8(a0, 0x18);
 }
 
 void func_020a7e64(void) {

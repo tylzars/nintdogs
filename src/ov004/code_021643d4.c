@@ -716,37 +716,37 @@ void func_ov004_02169804(struct DogObject *a0) {
     func_0203e5e8(a0, 0x4a0);
 }
 
-void func_ov004_021696c8(s32 a0, struct DogObject *a1) {
+void func_ov004_021696c8(struct DogObject *a0, struct DogObject *a1) {
     u16 v3;
 
     if (!a1) {
         return;
     }
-    func_02027658(a1, (Vec3 *) (a0 + 0x26c));
-    func_0203910c((void *) a0);
-    func_02037130((struct DogObject *) a0, 0x300);
-    if (func_0203535c((struct DogObject *) a0) == 0) {
+    func_02027658(a1, &a0->mMoveTargetPos);
+    func_0203910c(a0);
+    func_02037130(a0, 0x300);
+    if (func_0203535c(a0) == 0) {
         return;
     }
     v3 = func_02039708_inline(6);
     switch (v3) {
         case 0:
-            func_0203e5ac((struct DogObject *) a0, 1, 0x3a);
+            func_0203e5ac(a0, 1, 0x3a);
             return;
         case 1:
-            func_0203e5ac((struct DogObject *) a0, 1, 0x3b);
+            func_0203e5ac(a0, 1, 0x3b);
             return;
         case 2:
-            func_0203e5ac((struct DogObject *) a0, 1, 0x3c);
+            func_0203e5ac(a0, 1, 0x3c);
             return;
         case 3:
-            func_0203e5ac((struct DogObject *) a0, 1, 0x3d);
+            func_0203e5ac(a0, 1, 0x3d);
             return;
         case 4:
-            func_0203e5ac((struct DogObject *) a0, 1, 0x3e);
+            func_0203e5ac(a0, 1, 0x3e);
             return;
         case 5:
-            func_0203e5ac((struct DogObject *) a0, 1, 0x3f);
+            func_0203e5ac(a0, 1, 0x3f);
             return;
         default:
             return;
@@ -757,7 +757,7 @@ void func_ov004_021694a0(struct DogObject *a0) {
     struct DogObject *v1;
 
     v1 = func_0202f9b4(a0);
-    func_ov004_021696c8((s32) a0, v1);
+    func_ov004_021696c8(a0, v1);
     if (func_ov004_02169ec8(a0, v1) != 0) {
         return;
     }
@@ -1164,7 +1164,7 @@ void func_ov004_02168524(struct DogObject *a0) {
     u16 v3;
     u16 v6;
 
-    func_ov004_021696c8((s32) a0, func_0202f9b4(a0));
+    func_ov004_021696c8(a0, func_0202f9b4(a0));
     if (a0->mStateFrames <= 0xc8) {
         return;
     }

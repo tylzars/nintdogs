@@ -42,8 +42,8 @@ struct Unk02158ac4 *func_020c67e4(struct Unk0207d42cB **a0) {
     struct Unk02158ac4 *v1;
     struct Unk02158ac4 *v2;
 
-    v1 = func_020038a8((s32 *) a0, 0xe800);
-    v2 = func_020038a8((s32 *) a0, 0x14);
+    v1 = func_020038a8(a0, 0xe800);
+    v2 = func_020038a8(a0, 0x14);
     if (v2) {
         v2->mUnk_00 = -1;
         v2->mUnk_04 = -1;

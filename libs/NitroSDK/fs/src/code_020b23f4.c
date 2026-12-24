@@ -122,7 +122,7 @@ void func_020b27dc(struct ItemObject *a0) {
         return;
     }
     func_020afbf4(a0);
-    func_0208b9c8((struct SoundEmitter *) (&a0->mSound), 5);
+    func_0208b9c8(&a0->mSound, 5);
 }
 
 void func_020b2748(struct ItemObject *a0, s32 a1) {
@@ -139,7 +139,7 @@ void func_020b2748(struct ItemObject *a0, s32 a1) {
         return;
     }
     func_020afbf4(a0);
-    func_0208b9c8((struct SoundEmitter *) (&a0->mSound), 5);
+    func_0208b9c8(&a0->mSound, 5);
 }
 
 void func_020b26f0(void *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {

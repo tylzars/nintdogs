@@ -91,10 +91,10 @@ void func_ov007_0215de54(s32 *a0) {
     v9 = ArchiveFileGetAddress(b48);
     snprintf(b48, 0x40, "%s:JPRelay_d_bg.NCLR", data_ov007_0215e698);
     v10 = ArchiveFileGetAddress(b48);
-    NNS_G2dGetUnpackedScreenData(v5, (NNSG2dBinaryBlockHeader **) &b40);
+    NNS_G2dGetUnpackedScreenData(v5, &b40);
     func_02073978(v6, &b32);
     func_020739e8(v7, &b20);
-    NNS_G2dGetUnpackedScreenData(v8, (NNSG2dBinaryBlockHeader **) &b44);
+    NNS_G2dGetUnpackedScreenData(v8, &b44);
     func_02073978(v9, &b36);
     func_020739e8(v10, &b24);
     func_020739e8(v4, &b28);

@@ -74,7 +74,7 @@ void func_020a883c(struct ItemObject *a0, Vec3 *a1) {
         case 2:
             v8 = a0->mGripLength;
             v3 = &data_0213e90c[func_02028108(v1)];
-            func_02027658(v1, (Vec3 *) &b180);
+            func_02027658(v1, &b180);
             func_0202755c(v1, &b192);
             b240.x = b192.mRows[0].x;
             b240.y = b192.mRows[0].y;
@@ -120,7 +120,7 @@ void func_020a85bc(struct ItemObject *a0) {
     v1 = func_01ffdb08(a0->mStatus.mHolderIndex);
     v2 = a0->mGripLength;
     v3 = &data_0213e90c[func_02028108(v1)];
-    func_02027658(v1, (Vec3 *) &b140);
+    func_02027658(v1, &b140);
     func_0202755c(v1, &b152);
     v4 = b152.mRows[2].y;
     b200.x = b152.mRows[2].x;

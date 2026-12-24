@@ -228,7 +228,7 @@ s32 func_ov009_0215a47c(void) {
     data_ov009_0215ad80->mUnk_ec = func_020c6ea0("wink_a.nsbtp");
     NNS_G3dRenderObjInit((NNSG3dRenderObj *) data_ov009_0215ad80->mUnk_7c, v7);
     snprintf(b36, 0x10, "chest");
-    NNS_G3dGetResDictIdxByName(&v7->mNodeInfo, (u32 *) b36);
+    NNS_G3dGetResDictIdxByName(&v7->mNodeInfo, b36);
     func_ov009_0215a930(v7, 0, 0);
     func_02003908(b20, v1, 4);
     v8 = 0;

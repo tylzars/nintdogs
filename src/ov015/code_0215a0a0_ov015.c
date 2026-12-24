@@ -51,7 +51,7 @@ void func_ov015_0215aa40(NNSG3dRS *a0) {
 
     v1 = a0->mRenderObj->mResMdl;
     if (a0->mCurrentMat !=
-        NNS_G3dGetResDictIdxByName(&((NNSG3dResMat *) ((u8 *) v1 + v1->mOfsMat))->mDict, (u32 *) data_ov015_0215ab28)) {
+        NNS_G3dGetResDictIdxByName(&((NNSG3dResMat *) ((u8 *) v1 + v1->mOfsMat))->mDict, data_ov015_0215ab28)) {
         return;
     }
     v2 = (u16) (data_ov015_0215aba8.mUnk_00 | (data_ov015_0215aba8.mUnk_04 << 5) | (data_ov015_0215aba8.mUnk_08 << 0xa))

@@ -390,7 +390,7 @@ void func_020b4754(struct Unk020b8774B *a0, struct Motion *a1) {
     a0->mUnk_24 = data_0213ed3c;
 }
 
-void func_020b450c(struct Unk020b8774B *a0, struct Motion *a1, s32 a2) {
+void func_020b450c(struct Unk020b8774B *a0, Vec3 *a1, s32 a2) {
     s32 v1;
     Vec3 *v2;
     s32 v3;
@@ -416,7 +416,7 @@ void func_020b450c(struct Unk020b8774B *a0, struct Motion *a1, s32 a2) {
     Vec3 b0;
     Vec3 b12;
 
-    a0->mUnk_00 = a1->mVelocity;
+    a0->mUnk_00 = *a1;
     v1 = -a0->mUnk_00.x;
     b0.y = 0;
     b0.x = v1;
@@ -478,7 +478,7 @@ void func_020b450c(struct Unk020b8774B *a0, struct Motion *a1, s32 a2) {
     a0->mUnk_24 = v21;
 }
 
-void func_020b43d0(struct Unk020b8774B *a0, struct Motion *a1, s32 a2, s32 a3) {
+void func_020b43d0(struct Unk020b8774B *a0, Vec3 *a1, s32 a2, s32 a3) {
     s32 v1;
     Vec3 *v2;
     s32 v3;
@@ -491,7 +491,7 @@ void func_020b43d0(struct Unk020b8774B *a0, struct Motion *a1, s32 a2, s32 a3) {
     Vec3 b0;
     Vec3 b12;
 
-    a0->mUnk_00 = a1->mVelocity;
+    a0->mUnk_00 = *a1;
     v1 = -a0->mUnk_00.x;
     b0.y = 0;
     b0.x = v1;
@@ -921,7 +921,7 @@ void func_020b35b4(struct Unk020b8774B *a0, struct Unk020b35b4 *a1) {
     Vec3 b0;
     Vec3 b12;
     Vec3 b24;
-    u8 b36[16];
+    Vec3 b36;
 
     if (!a1) {
         return;
@@ -932,8 +932,8 @@ void func_020b35b4(struct Unk020b8774B *a0, struct Unk020b35b4 *a1) {
     }
     if (func_0210f094(a1) != 0) {
         b24 = a1->mUnk_bc;
-        VEC_Subtract(&b24, &a0->mUnk_0c, (Vec3 *) b36);
-        VEC_Add(&a0->mUnk_00, (Vec3 *) b36, &a0->mUnk_00);
+        VEC_Subtract(&b24, &a0->mUnk_0c, &b36);
+        VEC_Add(&a0->mUnk_00, &b36, &a0->mUnk_00);
         a0->mUnk_0c = b24;
     } else {
         v3 = &b24;
@@ -1128,7 +1128,7 @@ void func_020b2ea8(struct Unk020b8774B *a0, s32 a1) {
     s32 v9;
     s32 v10;
     s32 v11;
-    u8 b0[16];
+    Vec3 b0;
 
     v1 = func_01ffdb08(a1);
     v2 = data_0213ec58;
@@ -1138,13 +1138,13 @@ void func_020b2ea8(struct Unk020b8774B *a0, s32 a1) {
     a0->mUnk_00.z = v2;
     func_020b2a54(v1, &a0->mUnk_0c);
     func_02027658(v1, &a0->mUnk_0c);
-    func_02027680(v1, (struct Motion *) b0);
+    func_02027680(v1, &b0);
     v4 = data_0213ec50;
     v5 = func_02028120(v1);
     a0->mUnk_0c.y = MUL_FIXED12_ROUNDED(v5, v4);
     v6 = data_0213ec4c;
     v7 = func_02028120(v1);
-    func_01ff832c(MUL_FIXED12_ROUNDED(v7, v6), (Vec3 *) b0, &a0->mUnk_0c, &a0->mUnk_0c);
+    func_01ff832c(MUL_FIXED12_ROUNDED(v7, v6), &b0, &a0->mUnk_0c, &a0->mUnk_0c);
     a0->mUnk_18.x = 0;
     a0->mUnk_18.y = 0x1000;
     a0->mUnk_18.z = 0;
@@ -1291,14 +1291,14 @@ void func_020b2a54(struct DogObject *a0, Vec3 *a1) {
     s32 v2;
     s32 v3;
     s32 v4;
-    u8 b0[16];
+    Vec3 b0;
 
     func_02027658(a0, a1);
-    func_02027680(a0, (struct Motion *) b0);
+    func_02027680(a0, &b0);
     v1 = data_0213ec38;
     v2 = func_02028120(a0);
     a1->y = a1->y + MUL_FIXED12_ROUNDED(v2, v1);
     v3 = data_0213ec3c;
     v4 = func_02028120(a0);
-    func_01ff832c(MUL_FIXED12_ROUNDED(v4, v3), (Vec3 *) b0, a1, a1);
+    func_01ff832c(MUL_FIXED12_ROUNDED(v4, v3), &b0, a1, a1);
 }

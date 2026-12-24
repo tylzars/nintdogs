@@ -167,7 +167,7 @@ void func_020c1d04(struct Unk020ba16cB *a0, struct Unk020a561c *a1) {
     s32 v1;
     s32 v2;
     struct Unk020b8774B b8;
-    s32 b48[4];
+    Vec3 b48;
 
     v1 = func_020b29bc(-1);
     func_01ffdb08(v1);
@@ -180,10 +180,10 @@ void func_020c1d04(struct Unk020ba16cB *a0, struct Unk020a561c *a1) {
             break;
         case 2:
             v2 = func_020a7e48() + 0x2000;
-            b48[0] = 0;
-            b48[1] = 0x3000;
-            b48[2] = v2;
-            func_020b43d0(&b8, (struct Motion *) b48, func_020a5fcc()->mUnk_00.mUnk_70, v1);
+            b48.x = 0;
+            b48.y = 0x3000;
+            b48.z = v2;
+            func_020b43d0(&b8, &b48, func_020a5fcc()->mUnk_00.mUnk_70, v1);
             func_020ba16c(&a0->mUnk_00, &a0->mUnk_00, &b8, 0x80, 0x80, 0x40);
             break;
     }

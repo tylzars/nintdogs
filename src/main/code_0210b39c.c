@@ -78,7 +78,7 @@ void func_0210c8ec(struct ItemObject *a0) {
 
     a0->mStatus.mMoveLevel = a0->mStatus.mMoveLevel + 0xc000;
     v1 = a0->mStatus.mState == 3;
-    func_02112bb8(&a0->mStatus.mMoveLevel, &a0->mMotion, v1 << 1, 0, 0);
+    func_02112bb8(&a0->mStatus.mMoveLevel, &a0->mMotion.mVelocity, v1 << 1, 0, 0);
 }
 
 void func_0210c79c(struct ItemObject *a0, s32 *a1) {
@@ -99,7 +99,7 @@ void func_0210c79c(struct ItemObject *a0, s32 *a1) {
     func_020ca9b8(&a0->mModelObject, (struct Unk0207d42cB **) a1, 2);
     func_020ca7f0(&a0->mModelObject, 1,
                   (s16) NNS_G3dGetResDictIdxByName((void *) ((u8 *) a0->mModelObject.mModel->mUnk_04.mResMdl + 0x40),
-                                                   (u32 *) ((s32) data_02131664)));
+                                                   data_02131664));
     func_020c95fc((struct Unk020c95fcV *) a0->mModelObject.mNsbcaAnims, v1->mUnk_a8);
     func_020c95fc((struct Unk020c95fcV *) a0->mModelObject.mNsbcaAnims + 1, v1->mUnk_ac);
     v1->mUnk_a0 = (struct Unk0210c360D *) ((u8 *) a0->mModelObject.mNsbcaAnims + 0x14);
@@ -539,7 +539,7 @@ void func_0210bd2c(struct ItemObject *a0) {
     }
     v1->mUnk_1c = b24;
     func_0210bd2c_inline2(a0, v1);
-    VEC_Add((Vec3 *) &a0->mMotion.mVelocity, &b24, &b36);
+    VEC_Add(&a0->mMotion.mVelocity, &b24, &b36);
     v17 = &a0->mMotion.mPos;
     VEC_Add(v17, &b36, v17);
     func_0210c360(a0);

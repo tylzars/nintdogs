@@ -94,32 +94,32 @@ u16 *func_020ea260(s32 a0, s32 a1) {
             break;
         case 0x30014:
             v5 = &data_02159e94->mUnk_104;
-            v2 = func_020cbbe8(data_02159e30->mUnk_10, func_020ff59c(v5->mUnk_00, v5->mUnk_02)->mUnk_06, (u16 *) 1);
+            v2 = func_020cbbe8(data_02159e30->mUnk_10, func_020ff59c(v5->mUnk_00, v5->mUnk_02)->mUnk_06, 1);
             break;
         case 0x30015:
             v5 = &data_02159e94->mUnk_104;
             v6 = func_020ff59c(v5->mUnk_00, v5->mUnk_02)->mCategory;
             switch (v6) {
                 case 0:
-                    v2 = func_020cbbe8(data_02159e30->mUnk_10, 0xfa0, (u16 *) 1);
+                    v2 = func_020cbbe8(data_02159e30->mUnk_10, 0xfa0, 1);
                     break;
                 case 1:
-                    v2 = func_020cbbe8(data_02159e30->mUnk_10, 0xfa0, (u16 *) 3);
+                    v2 = func_020cbbe8(data_02159e30->mUnk_10, 0xfa0, 3);
                     break;
                 case 2:
-                    v2 = func_020cbbe8(data_02159e30->mUnk_10, 0xfa0, (u16 *) 4);
+                    v2 = func_020cbbe8(data_02159e30->mUnk_10, 0xfa0, 4);
                     break;
                 case 3:
                     v2 = func_020cbbe8(data_02159e30->mUnk_10, 0xfa0, 0);
                     break;
                 case 4:
-                    v2 = func_020cbbe8(data_02159e30->mUnk_10, 0xfa0, (u16 *) 2);
+                    v2 = func_020cbbe8(data_02159e30->mUnk_10, 0xfa0, 2);
                     break;
                 case 5:
-                    v2 = func_020cbbe8(data_02159e30->mUnk_10, 0xfa0, (u16 *) 5);
+                    v2 = func_020cbbe8(data_02159e30->mUnk_10, 0xfa0, 5);
                     break;
                 case 6:
-                    v2 = func_020cbbe8(data_02159e30->mUnk_10, 0xfa0, (u16 *) 6);
+                    v2 = func_020cbbe8(data_02159e30->mUnk_10, 0xfa0, 6);
                     break;
                 default:
                     v2 = data_021445ec;

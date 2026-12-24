@@ -755,7 +755,7 @@ void func_020dd924(struct Unk0203b934_108 *a0) {
         Vec3 b184;
 
         VEC_Subtract(&a0->mUnk_9c, &a0->mUnk_a8, &b184);
-        func_02112bb8(&a0->mUnk_50, (struct Motion *) &b184, 0, a0->mUnk_34 != -1, 0);
+        func_02112bb8(&a0->mUnk_50, &b184, 0, a0->mUnk_34 != -1, 0);
     }
     a0->mUnk_10e = -1;
     a0->mUnk_110 = -1;

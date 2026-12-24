@@ -37,7 +37,7 @@ void func_02124c80(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     a0->mEnterStateCallback = func_02124a64;
     a0->mUpdateStateCallback = func_02124a00;
     a0->mRemoveCallback = func_02124b5c;
-    a0->mWork = func_020038a8((s32 *) a1, 4);
+    a0->mWork = func_020038a8(a1, 4);
     v1 = (s32 *) a0->mWork;
     if (v1) {
         *v1 = 0;
@@ -58,7 +58,7 @@ void func_02124bf0(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     a0->mEnterStateCallback = func_02124a64;
     a0->mUpdateStateCallback = func_02124a00;
     a0->mRemoveCallback = func_02124b5c;
-    a0->mWork = func_020038a8((s32 *) a1, 4);
+    a0->mWork = func_020038a8(a1, 4);
     v1 = (s32 *) a0->mWork;
     if (v1) {
         *v1 = 0;
@@ -79,7 +79,7 @@ void func_02124b60(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     a0->mEnterStateCallback = func_02124a64;
     a0->mUpdateStateCallback = func_02124a00;
     a0->mRemoveCallback = func_02124b5c;
-    a0->mWork = func_020038a8((s32 *) a1, 4);
+    a0->mWork = func_020038a8(a1, 4);
     v1 = (s32 *) a0->mWork;
     if (v1) {
         *v1 = 0;

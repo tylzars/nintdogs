@@ -22,7 +22,6 @@ struct Unk02002e48 {
     /* 10 */ void *mUnk_10;
     /* 14 */ void *mUnk_14;
     /* 18 */ struct Unk02002e48 *mUnk_18;
-    /* 1c */ NNSFndHeapHandle mUnk_1c;
 };
 
 struct Unk02002fe8Z {
@@ -32,6 +31,7 @@ struct Unk02002fe8Z {
     /* 10 */ void *mUnk_10;
     /* 14 */ NNSFndHeapHandle mUnk_14;
     /* 18 */ struct Unk02002e48 mUnk_18;
+    /* 34 */ NNSFndHeapHandle mUnk_34;
 };
 
 struct Unk02003250Z {

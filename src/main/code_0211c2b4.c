@@ -44,7 +44,7 @@ void func_0211c790(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     a0->mEnterStateCallback = func_021143e8;
     a0->mUpdateStateCallback = func_0211c2b4;
     a0->mRemoveCallback = func_02114528;
-    a0->mWork = func_020038a8((s32 *) a1, 2);
+    a0->mWork = func_020038a8(a1, 2);
     a0->mRadius = 0x802;
     a0->mHitRadius = 0x802;
     a0->mGripLength = 0x802;
@@ -134,7 +134,7 @@ void func_0211c474(struct ItemObject *a0) {
 
     v1 = &a0->mMotion.mPos;
     a0->mMotion.mVelocity.y = a0->mMotion.mVelocity.y - 0x52;
-    VEC_Add(v1, (Vec3 *) (&a0->mMotion.mVelocity), v1);
+    VEC_Add(v1, &a0->mMotion.mVelocity, v1);
     func_020a7ea0(a0, 0x1ff8);
     v2 = a0->mMotion.mRotation.mRows[0].z;
     v3 = a0->mMotion.mRotation.mRows[0].y;

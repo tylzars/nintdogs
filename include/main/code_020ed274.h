@@ -11,7 +11,7 @@ s32 func_020ed7b8(void);
 struct Console **func_020ed790(void);
 void func_020ed688(void);
 u16 *func_020ed624(s32 a0, s32 a1, s32 a2, s32 a3);
-u16 *func_020ed5e4(s32 a0, s32 a1, s32 a2, u16 *a3);
+u16 *func_020ed5e4(s32 a0, s32 a1, s32 a2, s32 a3);
 void func_020ed59c(s32 a0, s32 a1, s32 a2);
 void func_020ed584(struct Unk02006cb4 *a0);
 struct Unk02006cb4 *func_020ed56c(struct Unk02006cb4 *a0);

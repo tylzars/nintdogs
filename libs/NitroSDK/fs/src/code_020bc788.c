@@ -70,10 +70,10 @@ void func_020bd108(struct Unk020bcfb0 *a0, struct Unk0207d42cB **a1, s32 a2, s32
     u32 v1;
 
     v1 = (a2 * 0xc);
-    a0->mUnk_04 = func_020038a8((s32 *) a1, v1);
-    a0->mUnk_10 = func_020038a8((s32 *) a1, v1);
-    a0->mUnk_08 = func_020038a8((s32 *) a1, v1);
-    a0->mUnk_0c = func_020038a8((s32 *) a1, (a2 << 2));
+    a0->mUnk_04 = func_020038a8(a1, v1);
+    a0->mUnk_10 = func_020038a8(a1, v1);
+    a0->mUnk_08 = func_020038a8(a1, v1);
+    a0->mUnk_0c = func_020038a8(a1, (a2 << 2));
     a0->mUnk_00 = a2;
     for (i = 0; i < a2; i++) {
         func_020bd108_inline(&a0->mUnk_04[i], 0, -i * a3, 0);

@@ -187,7 +187,7 @@ void func_020f7c7c(struct Unk020f8248Z *a0) {
         do {
             if (v12 < 7) {
                 v12++;
-                v13 = func_020cba74(a0->mUnk_08, v11, (u16 *) v12);
+                v13 = func_020cba74(a0->mUnk_08, v11, v12);
             } else {
                 v12 = a0->mUnk_0e;
                 v13 = 0;
@@ -202,7 +202,7 @@ void func_020f7c7c(struct Unk020f8248Z *a0) {
         do {
             if (v9 > 0) {
                 v9--;
-                v10 = func_020cba74(a0->mUnk_08, v8, (u16 *) v9);
+                v10 = func_020cba74(a0->mUnk_08, v8, v9);
             } else {
                 v9 = a0->mUnk_0e;
                 v10 = 0;
@@ -215,7 +215,7 @@ void func_020f7c7c(struct Unk020f8248Z *a0) {
     if ((u16) (gKeyState.mPressed & 1) == 0) {
         return;
     }
-    v14 = func_020cbbe8(a0->mUnk_08, a0->mUnk_0c, (u16 *) (a0->mUnk_0e));
+    v14 = func_020cbbe8(a0->mUnk_08, a0->mUnk_0c, a0->mUnk_0e);
     if (a0->mUnk_1c10 != 0) {
         (a0->mUnk_1c16)++;
         v15 = a0->mUnk_1c14 - 1;

@@ -13052,8 +13052,8 @@ void func_02027694(struct DogObject *a0) {
     a0->mUnk_b4 = 1;
 }
 
-void func_02027680(struct DogObject *a0, struct Motion *a1) {
-    a1->mVelocity = a0->mFrontAxis;
+void func_02027680(struct DogObject *a0, Vec3 *a1) {
+    *a1 = a0->mFrontAxis;
 }
 
 void func_0202766c(struct DogObject *a0, struct Motion *a1) {

@@ -81,7 +81,7 @@ void func_0212172c(struct Unk0212166c *a0) {
     const u8 *v10;
     const u8 *v11;
     s32 v12;
-    u16 *v13;
+    s32 v13;
     s32 v14;
     s32 v15;
     s32 v16;

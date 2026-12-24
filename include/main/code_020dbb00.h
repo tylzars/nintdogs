@@ -68,7 +68,7 @@ extern struct Unk02159e8cB *data_02159e8c;
 
 void func_020dbb00(void *a0);
 void *func_020dbe24(struct Unk0207d42cB **a0, s32 a1, s32 a2, void *a3);
-void func_020dc008(struct Unk020dc008 *a0);
+void func_020dc008(void *a0);
 void func_020dc03c(void);
 void func_020dc074(struct Unk0203b934_108 *a0);
 void func_020dc0fc(struct Unk0203b934_108 *a0);

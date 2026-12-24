@@ -64,7 +64,7 @@ s32 func_020e8aac(struct Unk020e8aac *a0) {
     struct Unk02159eb0B *v1;
     enum { func_020e8aac_enum } v3;
     s32 v2;
-    u8 b0[28];
+    struct Unk02002e48 b0;
     struct Unk020d9440 b28;
 
     func_020d9440(&b28);
@@ -76,20 +76,20 @@ s32 func_020e8aac(struct Unk020e8aac *a0) {
     data_02159eb0 = v1;
     if (func_020cf6d4() != 0) {
         func_020d93e0(a0->mUnk_06);
-        func_02002fc0((struct Unk02002e48 *) b0, func_020d63d4);
-        func_02002e60(b0, &b28);
+        func_02002fc0(&b0, func_020d63d4);
+        func_02002e60(&b0, &b28);
     }
     if (data_02159e10.mUnk_02 != 0) {
-        func_02002fc0((struct Unk02002e48 *) b0, func_020ec9bc);
-        func_02002e60(b0, 0);
+        func_02002fc0(&b0, func_020ec9bc);
+        func_02002e60(&b0, 0);
     }
     func_020d9380(a0->mUnk_06);
-    func_02002fc0((struct Unk02002e48 *) b0, func_020d63d4);
-    v2 = func_02002e60(b0, &b28);
+    func_02002fc0(&b0, func_020d63d4);
+    v2 = func_02002e60(&b0, &b28);
     if (v2 == 0xc) {
         func_020d9018(a0->mUnk_06, data_02159eb0);
-        func_02002fc0((struct Unk02002e48 *) b0, func_020d63d4);
-        func_02002e60(b0, &b28);
+        func_02002fc0(&b0, func_020d63d4);
+        func_02002e60(&b0, &b28);
     }
     data_02159eb0 = 0;
     return v2;

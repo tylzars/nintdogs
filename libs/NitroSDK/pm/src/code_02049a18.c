@@ -317,7 +317,7 @@ void func_02049a18(struct DogObject *a0) {
 
     v1 = func_02036258(a0);
     if (v1 != 0) {
-        func_02027680(v1, (struct Motion *) (&b0));
+        func_02027680(v1, &b0);
         func_0202766c(v1, (struct Motion *) (&b12));
         func_02027658(v1, &b24);
         func_02027608(v1, &a0->mMoveTargetPos);

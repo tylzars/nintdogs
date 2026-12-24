@@ -80,7 +80,7 @@ void *func_020ca5d4(void *a0, s32 a1) {
 struct ObjectNode *func_020ca574(struct Unk0207d42cB **a0) {
     struct ObjectNode *v1;
 
-    v1 = func_020038a8((s32 *) a0, 0x1c);
+    v1 = func_020038a8(a0, 0x1c);
     v1->mUnk_00 = 0xff;
     v1->mListFlags = 0;
     v1->mUnk_02 = 0;
@@ -159,7 +159,7 @@ void func_020ca4a8(struct ObjectNode *a0, void (*a1)()) {
 NNSFndList *func_020ca484(struct Unk0207d42cB **a0) {
     NNSFndList *v1;
 
-    v1 = func_020038a8((s32 *) a0, 0xc);
+    v1 = func_020038a8(a0, 0xc);
     NNS_FndInitList(v1, 0x10);
     return v1;
 }

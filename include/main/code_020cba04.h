@@ -27,10 +27,10 @@ extern const s16 data_02130da4[];
 extern char *data_02143b9c[];
 
 s32 func_020cba04(struct Unk020cb9f8 *a0, s32 a1, s32 a2);
-s32 func_020cba74(struct Unk020cb9f8 *a0, s32 a1, u16 *a2);
+s32 func_020cba74(struct Unk020cb9f8 *a0, s32 a1, s32 a2);
 void func_020cbaf0(struct Unk020cb9f8 *a0, s32 a1, s32 a2, void *a3, s32 a4);
 void func_020cbb18(struct Unk020cb9f8 *a0, s32 a1, s32 a2, void *a3, u32 a4, s32 a5);
-u16 *func_020cbbe8(struct Unk020cb9f8 *a0, s32 a1, u16 *a2);
+u16 *func_020cbbe8(struct Unk020cb9f8 *a0, s32 a1, s32 a2);
 u16 *func_020cbc18(struct Unk020cb9f8 *a0, s32 a1);
 void func_020cbc38(void *a0, void *a1);
 s32 func_020cbd60(void);

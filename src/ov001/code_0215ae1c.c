@@ -100,7 +100,7 @@ void func_ov001_0215bb70(void) {
     v6.mUnk_00_12 = 0;
     v6.mUnk_00_14 = 0;
     v3 = func_020cbbe8(data_02159e30->mUnk_2c,
-                       data_ov001_0215c540->mUnk_00 * 100 + 0x2af8 + data_ov001_0215c540->mUnk_0c * 5, (u16 *) 1);
+                       data_ov001_0215c540->mUnk_00 * 100 + 0x2af8 + data_ov001_0215c540->mUnk_0c * 5, 1);
     func_ov001_0215bb70_inline2(&v6, func_020cb514(data_02159e5c, v3, v2->mUnk_05));
     func_020cacf0(&b2, data_02159e5c, &v1, v5, v6, v2->mUnk_04, v2->mUnk_05, v3, 1, 0);
     NNS_GfdRegisterNewVramTransferTask(0x16, 0, data_ov001_0215c540->mUnk_34, 0x6000);
@@ -271,8 +271,8 @@ void func_ov001_0215ae1c(struct Unk0207d42cB **a0, s32 a1) {
     func_020739e8(v2, &b32);
     func_02073978(v3, &b36);
     func_02073978(v4, &b40);
-    NNS_G2dGetUnpackedScreenData(v5, (NNSG2dBinaryBlockHeader **) &b44);
-    NNS_G2dGetUnpackedScreenData(v6, (NNSG2dBinaryBlockHeader **) &b48);
+    NNS_G2dGetUnpackedScreenData(v5, &b44);
+    NNS_G2dGetUnpackedScreenData(v6, &b48);
     v9 = GetLayoutObjDataSize(data_ov001_0215c540->mUnk_c164);
     NNS_GfdRegisterNewVramTransferTask(0x23, 0, GetLayoutObjData(data_ov001_0215c540->mUnk_c164), v9);
     NNS_GfdRegisterNewVramTransferTask(0x19, 0, b44->mUnk_0c.mUnk_00, b44->mUnk_08);

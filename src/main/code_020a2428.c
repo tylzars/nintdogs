@@ -214,7 +214,7 @@ void func_020a322c(struct Unk020a2428 *a0) {
     }
     func_020ed59c(2, 1, 8);
     func_020f2774();
-    v28 = func_020cbbe8(data_02159e30->mUnk_24, 0x251d, (u16 *) 1);
+    v28 = func_020cbbe8(data_02159e30->mUnk_24, 0x251d, 1);
     func_020f2314(0, v5, v3, 0x18, 0);
     func_020f1d00(0, 0x18);
     func_020f1ba4(0, v4, 0x18, 8, v28);

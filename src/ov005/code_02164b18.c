@@ -414,7 +414,7 @@ void func_ov005_02164d60(struct ItemObject *a0) {
         a0->mMotion.mPos.y = ((s64) v11 * v12 + 0x800) >> 12;
     }
     if ((data_02159e94->mUnk_82.mFlags & 2) != 0) {
-        func_0208b9c8((struct SoundEmitter *) (&a0->mSound), 5);
+        func_0208b9c8(&a0->mSound, 5);
     }
     if (func_ov005_0215eb94(v2) != 0) {
         v13 = data_02159e94;

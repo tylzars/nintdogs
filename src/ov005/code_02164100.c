@@ -63,8 +63,8 @@ static inline void func_ov005_021646c8_inline(struct ItemObject *a0, s32 a1) {
     int v2[2];
 
     v1 = a0->mModelObject.mModel->mUnk_04.mResMdl;
-    ((int *) &v2)[0] = NNS_G3dGetResDictIdxByName((u8 *) v1 + v1->mOfsMat + 4, (u32 *) data_ov005_02165e48);
-    ((int *) &v2)[1] = NNS_G3dGetResDictIdxByName((u8 *) v1 + v1->mOfsMat + 4, (u32 *) data_ov005_02165e58);
+    ((int *) &v2)[0] = NNS_G3dGetResDictIdxByName((u8 *) v1 + v1->mOfsMat + 4, data_ov005_02165e48);
+    ((int *) &v2)[1] = NNS_G3dGetResDictIdxByName((u8 *) v1 + v1->mOfsMat + 4, data_ov005_02165e58);
     NNS_G3dMdlSetMdlAlpha(v1, ((int *) &v2)[0], a1);
     NNS_G3dMdlSetMdlAlpha(v1, ((int *) &v2)[1], a1);
 }
@@ -90,7 +90,7 @@ void func_ov005_02164a3c(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     a0->mEnterStateCallback = func_ov005_0216483c;
     a0->mUpdateStateCallback = func_ov005_021640a8;
     a0->mRemoveCallback = func_ov005_021649e0;
-    a0->mWork = func_020038a8((s32 *) a1, 0x24);
+    a0->mWork = func_020038a8(a1, 0x24);
     v1 = (struct Unkov005_0216483cB *) a0->mWork;
     v1->mUnk_00 = -1;
     v1->mUnk_20 = 0;
@@ -266,7 +266,7 @@ void func_ov005_02164100(struct ItemObject *a0) {
             data_ov005_02165f3c, func_02028120(func_01ffdb08(func_ov005_02164100_inline2(a0)->mUnk_00)));
     }
     if ((data_02159e94->mUnk_82.mFlags & 2) != 0) {
-        func_0208b9c8((struct SoundEmitter *) (&a0->mSound), 5);
+        func_0208b9c8(&a0->mSound, 5);
     }
     v10 = data_02159e94->mUnk_86;
     v11 = data_02159e94->mUnk_88 + 0x60 << 0xc;

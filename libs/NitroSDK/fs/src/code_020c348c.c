@@ -61,7 +61,7 @@ void func_020c39f8(struct ItemObject *a0) {
     v1 = a0->mWork;
     v2 = &a0->mMotion.mPos;
     a0->mMotion.mVelocity.y = a0->mMotion.mVelocity.y + v1->mUnk_00->mUnk_00;
-    VEC_Add(v2, (Vec3 *) (&a0->mMotion.mVelocity), v2);
+    VEC_Add(v2, &a0->mMotion.mVelocity, v2);
     func_020a7ea0(a0, v1->mUnk_00->mUnk_5c);
     v3 = a0->mMotion.mRotation.mRows[0].z;
     v4 = a0->mMotion.mRotation.mRows[0].y;

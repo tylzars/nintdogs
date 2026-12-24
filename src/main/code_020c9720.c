@@ -175,7 +175,7 @@ void func_020ca0b4(struct Unk0210efa4B *a0, s32 a1) {
     MtxFx43 *v1;
     s32 v2;
 
-    a0->mUnk_60 = func_020038a8((s32 *) a1, (func_020ca0b4_inline(a0)->mInfo.mNumNode * 0x30));
+    a0->mUnk_60 = func_020038a8((void *) a1, (func_020ca0b4_inline(a0)->mInfo.mNumNode * 0x30));
     for (v2 = 0; v2 < func_020ca0b4_inline(a0)->mInfo.mNumNode; v2++) {
         v1 = &a0->mUnk_60[v2];
         MTX_Identity33_(&v1->mAxes);
@@ -196,7 +196,7 @@ void func_020ca070(NNSG3dResFileHeader *a0, void *a1) {
 struct Unk020c9f94 *func_020c9ffc(struct Unk0207d42cB **a0, s32 a1) {
     struct Unk020c9f94 *v1;
 
-    v1 = func_020038a8((s32 *) a0, 0x30);
+    v1 = func_020038a8(a0, 0x30);
     func_020ca530(&v1->mUnk_00, 2);
     v1->mUnk_00.mUpdateCallback = (void (*)()) func_020c9f64;
     v1->mUnk_00.mDrawCallback = 0;
@@ -229,7 +229,7 @@ void func_020c9f64(struct Unk020c9f94 *a0) {
 void *func_020c9f38(struct Unk0207d42cB **a0) {
     struct Unk020c9f38 *v1;
 
-    v1 = func_020038a8((s32 *) a0, 0x24);
+    v1 = func_020038a8(a0, 0x24);
     func_020ca530(&v1->mUnk_00, 4);
     func_0200657c(&v1->mUnk_1c);
     return v1;
@@ -282,7 +282,7 @@ void func_020c9e1c(struct Unk020c9e1c *a0) {
 struct Unk020c9e1c *func_020c9dfc(struct Unk0207d42cB **a0) {
     struct Unk020c9e1c *v1;
 
-    v1 = func_020038a8((s32 *) a0, 0x7c);
+    v1 = func_020038a8(a0, 0x7c);
     func_020c9e1c(v1);
     return v1;
 }
@@ -464,7 +464,7 @@ static inline NNSG3dAnmObj *func_020c9720_inline(struct Unk0207d42cB **a0, NNSG3
     v1 = 0;
     if (a1->mResMdl) {
         v2 = ((a1->mResMdl->mInfo.mNumNode << 1) + 0x1c & ~3);
-        v1 = func_020038a8((s32 *) a0, v2);
+        v1 = func_020038a8(a0, v2);
         b0 = 0;
         MIi_CpuClear32(b0, v1, v2);
     }
@@ -492,7 +492,7 @@ struct Unk020c95fcV *func_020c9720(struct Unk0207d42cB **a0, s32 a1, NNSG3dRende
     NNSG3dAnmObj *v2;
     s16 v3;
 
-    v1 = func_020038a8((s32 *) a0, (a1 * 0x24));
+    v1 = func_020038a8(a0, (a1 * 0x24));
     for (v3 = 0; v3 < a1; v3++) {
         v2 = func_020c9720_inline(a0, a2);
         func_020c9720_inline2(&v1[v3], a2, v2);

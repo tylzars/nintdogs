@@ -127,7 +127,7 @@ void func_0210ee70(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     a0->mUpdateStateCallback = func_0210de0c;
     a0->mRemoveCallback = func_0210edfc;
     a0->mMoveLevelCallback = func_0210ddd0;
-    a0->mWork = func_020038a8((s32 *) a1, 0x20);
+    a0->mWork = func_020038a8(a1, 0x20);
     a0->mModelObject.mScale.x = 0x6000;
     a0->mModelObject.mScale.y = 0x6000;
     a0->mModelObject.mScale.z = 0x6000;
@@ -329,7 +329,7 @@ void func_0210e99c(struct ItemObject *a0) {
     v5 = func_0210e99c_inline(v3);
     func_0210eb1c_inline(v5)->mUnk_08 = 1;
     v1->mUnk_00 = 6;
-    func_0208b9c8((struct SoundEmitter *) (&a0->mSound), 6);
+    func_0208b9c8(&a0->mSound, 6);
 }
 
 void func_0210e8dc(struct ItemObject *a0) {
@@ -345,7 +345,7 @@ void func_0210e8dc(struct ItemObject *a0) {
     if (a0->mItemIndex == 0) {
         func_020a80bc(a0, &a0->mMotion.mPos, 0x4010);
         if (func_020dc448(v1, &a0->mMotion.mPos, 0x333) != 0) {
-            func_0208b9c8((struct SoundEmitter *) (&a0->mSound), 5);
+            func_0208b9c8(&a0->mSound, 5);
             func_020afbf4(a0);
         }
         func_0210e99c(a0);
@@ -387,7 +387,7 @@ void func_0210e4ac(struct ItemObject *a0) {
         func_020a80bc(a0, &b0, 0x4010);
         func_020dc53c(v1, &a0->mMotion.mPos, &b0);
         if (data_02159e94->mUnk_82.mFlags & 2) {
-            func_0208b9c8((struct SoundEmitter *) (&a0->mSound), 5);
+            func_0208b9c8(&a0->mSound, 5);
         }
         func_0210e99c(a0);
         a0->mStatus.mMoveLevel = 0;

@@ -294,7 +294,7 @@ void func_020e5544(struct Unk020e5544 *a0) {
 struct Unk020dc008 *func_020e5504(struct Unk0207d42cB **a0) {
     struct Unk020dc008 *v1;
 
-    v1 = func_020038a8((s32 *) a0, 0x20);
+    v1 = func_020038a8(a0, 0x20);
     func_020dc008(v1);
     v1->mUnk_00 = 0xb;
     v1->mUnk_14 = func_020e5598;

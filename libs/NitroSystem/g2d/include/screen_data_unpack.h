@@ -19,5 +19,5 @@ typedef struct NNSG2dBinaryBlockHeader {
     /* 04 */ u32 mSize;
 } NNSG2dBinaryBlockHeader;
 
-u32 NNS_G2dGetUnpackedScreenData(NNSG2dBinaryFileHeader *pNscrFile, NNSG2dBinaryBlockHeader **ppScrData);
+u32 NNS_G2dGetUnpackedScreenData(NNSG2dBinaryFileHeader *pNscrFile, void *ppScrData);
 NNSG2dBinaryBlockHeader *FindPartByTag(NNSG2dBinaryFileHeader *file, u32 tag);

@@ -189,7 +189,7 @@ void func_ov006_0216341c(s32 *a0) {
     v4 = data_ov006_02164264;
     func_020739e8(v4->mUnk_168, &v4->mUnk_178);
     v5 = data_ov006_02164264;
-    NNS_G2dGetUnpackedScreenData(v5->mUnk_16c, (NNSG2dBinaryBlockHeader **) &v5->mUnk_17c);
+    NNS_G2dGetUnpackedScreenData(v5->mUnk_16c, &v5->mUnk_17c);
     data_ov006_02164264->mUnk_00 = 0;
     data_ov006_02164264->mUnk_180 = 0;
     data_ov006_02164264->mUnk_184 = 0;

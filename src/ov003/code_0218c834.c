@@ -1657,7 +1657,7 @@ void func_ov003_021947a4(struct DogObject *a0) {
     v2 = func_020361ac(a0);
     if (v1 != 0) {
         func_02027658(v1, &b0);
-        func_02027680(v1, (struct Motion *) &b12);
+        func_02027680(v1, &b12);
         func_0203688c(a0, &b0, &b12);
     } else {
         b24.x = 0;
@@ -2629,7 +2629,7 @@ void func_ov003_02191cf4(struct DogObject *a0) {
     Vec3 b24;
     Vec3 b36;
     Vec3 b48;
-    struct Unkov003_02191cf4U b60;
+    Vec3 b60;
 
     v2 = func_020361ac(a0);
     v1 = 0;
@@ -2658,12 +2658,12 @@ void func_ov003_02191cf4(struct DogObject *a0) {
         } else {
             if (a0->mNextAnimIds[2] != 1) {
                 b48 = v2->mMotion.mVelocity;
-                VEC_Subtract(&a0->mUnk_2dc, &b12, (Vec3 *) (&b60));
-                v7 = b60.mUnk_08;
-                v8 = b60.mUnk_00;
+                VEC_Subtract(&a0->mUnk_2dc, &b12, &b60);
+                v7 = b60.z;
+                v8 = b60.x;
                 v9 = FX_Sqrt(MUL_FIXED12_ROUNDED(v8, v8) + MUL_FIXED12_ROUNDED(v7, v7));
-                v10 = func_01ff8958(b60.mUnk_00, v9);
-                v11 = func_01ff8958(b60.mUnk_08, v9);
+                v10 = func_01ff8958(b60.x, v9);
+                v11 = func_01ff8958(b60.z, v9);
                 v12 = b48.x;
                 v13 = b48.z;
                 v14 = FX_Sqrt(MUL_FIXED12_ROUNDED(v12, v10) + MUL_FIXED12_ROUNDED(v13, v11));
@@ -3659,7 +3659,7 @@ void func_ov003_0218f30c(struct DogObject *a0, s32 a1) {
     func_ov003_0218f30c_inline3(&b72, VEC_DotProduct(&b72, &b0), &b36);
     func_01ff832c(0x2008, &b12, &a0->mUnk_2c4, &a0->mLookTargetPos);
     v36 = &a0->mLookTargetPos;
-    func_01ff832c(0x300c, (Vec3 *) (s32) &b24, (Vec3 *) v36, (Vec3 *) v36);
+    func_01ff832c(0x300c, &b24, v36, v36);
     v37 = &a0->mLookTargetPos;
     VEC_Add(&b36, v37, v37);
     if (a1 != 0) {
@@ -4401,7 +4401,7 @@ void func_ov003_0218d95c(struct DogObject *a0) {
         b0.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
         b0.y = v3;
         b0.z = v4;
-        func_01ff832c(-0x1e000, (Vec3 *) (s32) &b0, v2, v2);
+        func_01ff832c(-0x1e000, &b0, v2, v2);
         func_0203910c(a0);
         func_02037130(a0, 0x312);
     }
@@ -4916,7 +4916,7 @@ void func_ov003_0218c834(struct DogObject *a0) {
     v1 = func_02036258(a0);
     if (v1) {
         func_020275cc(v1, &a0->mMoveTargetPos);
-        func_02027680(v1, (struct Motion *) &b0);
+        func_02027680(v1, &b0);
         func_01ff832c(-(func_02028120(v1) << 2), &b0, &a0->mMoveTargetPos, &a0->mMoveTargetPos);
         func_0203910c(a0);
         func_02037130(a0, 0x102);

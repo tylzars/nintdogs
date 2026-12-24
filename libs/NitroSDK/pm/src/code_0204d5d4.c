@@ -34,7 +34,7 @@ void func_0204d744(struct DogObject *a0, void *a1, s32 a2) {
         default:
             return;
         case 0:
-            func_02027658(a1, (Vec3 *) (&b0));
+            func_02027658(a1, &b0);
             func_02027644(a1, &a0->mLookTargetPos);
             v2 = a0->mPos.x;
             v3 = b0.x - v2;

@@ -110,8 +110,7 @@ void func_0211bed4(struct Unk0211bed4V *a0) {
     for (v6 = 0; v6 < 2; v6++) {
         func_020f2314(0, v3, v2, data_0213183c[v6], 0);
         func_020f1d00(0, data_0213183c[v6]);
-        func_020f1ba4(0, v4, data_0213183c[v6], data_02131840[v6],
-                      func_020cbbe8(data_02159e30->mUnk_30, 0xc9, (u16 *) v6));
+        func_020f1ba4(0, v4, data_0213183c[v6], data_02131840[v6], func_020cbbe8(data_02159e30->mUnk_30, 0xc9, v6));
     }
     data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_838 = 4;
     data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_83c = 0;

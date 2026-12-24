@@ -56,8 +56,8 @@ void func_020b89fc(struct Unk020b89fc *a0, struct Unk020a561c *a1) {
     s32 v38;
     struct Unk020b89fcV b8;
     struct Unk020b89fcX b48;
-    u8 b88[12];
-    u8 b100[12];
+    Vec3 b88;
+    Vec3 b100;
     u8 b112[12];
     u8 b124[12];
     u8 b136[12];
@@ -71,8 +71,8 @@ void func_020b89fc(struct Unk020b89fc *a0, struct Unk020a561c *a1) {
     u8 b232[12];
     u8 b244[12];
     u8 b256[12];
-    u8 b268[12];
-    u8 b280[12];
+    Vec3 b268;
+    Vec3 b280;
     u8 b292[12];
     u8 b304[12];
     u8 b316[12];
@@ -198,13 +198,13 @@ void func_020b89fc(struct Unk020b89fc *a0, struct Unk020a561c *a1) {
     v8 = a0->mUnk_34;
     switch (v8) {
         case 2:
-            func_020a7dc0(b88);
-            func_020b70e0(&b48.mUnk_00, (struct Motion *) b88, func_020a5fcc()->mUnk_00.mUnk_70);
+            func_020a7dc0(&b88);
+            func_020b70e0(&b48.mUnk_00, &b88, func_020a5fcc()->mUnk_00.mUnk_70);
             break;
         case 3:
             v11 = func_020b89fc_inline(data_02159e94->mUnk_7a);
-            func_020a7dc0(b100);
-            func_020b6a24(&b48.mUnk_00, (struct Motion *) b100, func_020a5fcc()->mUnk_00.mUnk_70, v11);
+            func_020a7dc0(&b100);
+            func_020b6a24(&b48.mUnk_00, &b100, func_020a5fcc()->mUnk_00.mUnk_70, v11);
             break;
         case 4:
             func_020a7dc0(b112);
@@ -259,13 +259,13 @@ void func_020b89fc(struct Unk020b89fc *a0, struct Unk020a561c *a1) {
             func_020b4754(&b48.mUnk_00, (struct Motion *) b256);
             break;
         case 0x11:
-            func_020a7dc0(b268);
-            func_020b450c(&b48.mUnk_00, (struct Motion *) b268, func_020a5fcc()->mUnk_00.mUnk_70);
+            func_020a7dc0(&b268);
+            func_020b450c(&b48.mUnk_00, &b268, func_020a5fcc()->mUnk_00.mUnk_70);
             break;
         case 0x12:
-            func_020a7dc0(b280);
+            func_020a7dc0(&b280);
             v12 = func_020a5fcc()->mUnk_00.mUnk_70;
-            func_020b43d0(&b48.mUnk_00, (struct Motion *) b280, v12, func_020a5d54());
+            func_020b43d0(&b48.mUnk_00, &b280, v12, func_020a5d54());
             break;
         case 0x13:
             func_020a7dc0(b292);

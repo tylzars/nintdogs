@@ -171,11 +171,9 @@ void func_ov004_02161a8c(void *a0) {
     data_ov004_0216e3c0->mUnk_33e4 = func_020c79a0(data_ov004_0216e3c0->mUnk_36bc, "TakeWalk/Map2D/block_map.NCLR");
     func_020739e8(data_ov004_0216e3c0->mUnk_33dc, &data_ov004_0216e3c0->mUnk_33fc);
     for (i = 0; i < 4; i++) {
-        NNS_G2dGetUnpackedScreenData(data_ov004_0216e3c0->mUnk_33e8[i],
-                                     (NNSG2dBinaryBlockHeader **) (&data_ov004_0216e3c0->mUnk_3408 + i));
+        NNS_G2dGetUnpackedScreenData(data_ov004_0216e3c0->mUnk_33e8[i], (&data_ov004_0216e3c0->mUnk_3408 + i));
     }
-    NNS_G2dGetUnpackedScreenData(data_ov004_0216e3c0->mUnk_33f8,
-                                 (NNSG2dBinaryBlockHeader **) &data_ov004_0216e3c0->mUnk_3418);
+    NNS_G2dGetUnpackedScreenData(data_ov004_0216e3c0->mUnk_33f8, &data_ov004_0216e3c0->mUnk_3418);
     func_02073978(data_ov004_0216e3c0->mUnk_33e0, &data_ov004_0216e3c0->mUnk_3400);
     func_020739e8(data_ov004_0216e3c0->mUnk_33e4, &data_ov004_0216e3c0->mUnk_3404);
     i = GetLayoutObjDataSize(data_ov004_0216e3c0->mUnk_33d8);

@@ -58,10 +58,10 @@ void GX_Init(void) {
         volatile u32 zeroFirst = 0;
         volatile u32 zeroSecond;
 
-        MIi_CpuClear32(zeroFirst, (void *) &reg_G2_BG0CNT, 0x60);
+        MIi_CpuClear32(zeroFirst, &reg_G2_BG0CNT, 0x60);
         reg_GX_MASTER_BRIGHT = 0;
         zeroSecond = 0;
-        MIi_CpuClear32(zeroSecond, (void *) &reg_GXS_DB_DISPCNT, 0x70);
+        MIi_CpuClear32(zeroSecond, &reg_GXS_DB_DISPCNT, 0x70);
     }
     reg_G2_BG2PA = 0x100;
     reg_G2_BG2PD = 0x100;

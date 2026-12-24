@@ -120,7 +120,7 @@ struct Console *func_020eed44(s32 a0, struct Unk0207d42cB **a1) {
     struct Console *v8;
     u16 b0;
 
-    v1 = func_020038a8((s32 *) a1, 0x1116c);
+    v1 = func_020038a8(a1, 0x1116c);
     *(u16 *) &b0 = 0;
     data_02159eb4 = v1;
     MIi_CpuClear16(*(u16 *) &b0, v1, 0x1116c);

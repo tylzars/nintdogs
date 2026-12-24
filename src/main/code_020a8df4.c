@@ -358,5 +358,5 @@ void func_020a8df4(struct ItemObject *a0) {
     a0->mHoldEaseTimer = 6;
     a0->mPrevUsedGrip = 1;
     a0->mUnk_17c = a0->mMotion.mPos;
-    func_0208b9c8((struct SoundEmitter *) &a0->mSound.mPlayerCount, 3);
+    func_0208b9c8(&a0->mSound, 3);
 }

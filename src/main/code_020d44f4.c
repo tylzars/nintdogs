@@ -173,7 +173,7 @@ void func_020d467c(void *a0) {
     v5 = &v1->mUnk_04;
     v6 = b138;
     do {
-        NNS_G2dGetUnpackedScreenData(func_020d467c_inline(v6, data_02143cf0[v4]), (NNSG2dBinaryBlockHeader **) v5);
+        NNS_G2dGetUnpackedScreenData(func_020d467c_inline(v6, data_02143cf0[v4]), v5);
         if (v4 == 4) {
             v7 = (&v1->mUnk_04)[v4];
             for (v8 = 0; v8 < (v7->mUnk_08 >> 1); v8++) {

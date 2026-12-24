@@ -51,7 +51,7 @@ void func_021136a0(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     a0->mEnterStateCallback = func_021143e8;
     a0->mUpdateStateCallback = func_02113334;
     a0->mRemoveCallback = func_02114528;
-    a0->mWork = func_020038a8((s32 *) a1, 2);
+    a0->mWork = func_020038a8(a1, 2);
     a0->mStatus.mShadowScale = 0x6a4;
     func_020a7470(a0);
     MTX_Identity43_(&a0->mMotion.mRotation);
@@ -119,7 +119,7 @@ void func_02113420(struct ItemObject *a0) {
 
     v1 = &a0->mMotion.mPos;
     a0->mMotion.mVelocity.y = a0->mMotion.mVelocity.y - 0x52;
-    VEC_Add(v1, (Vec3 *) (&a0->mMotion.mVelocity), v1);
+    VEC_Add(v1, &a0->mMotion.mVelocity, v1);
     func_020a7ea0(a0, 0x11c2);
     v2 = a0->mMotion.mRotation.mRows[0].z;
     v3 = a0->mMotion.mRotation.mRows[0].y;
@@ -358,7 +358,7 @@ void func_02112e44(struct ItemObject *a0) {
     v1 = &a0->mMotion.mPos;
     v2 = (u32 *) a0->mWork;
     a0->mMotion.mVelocity.y = a0->mMotion.mVelocity.y - 0x52;
-    VEC_Add(v1, (Vec3 *) &a0->mMotion.mVelocity, v1);
+    VEC_Add(v1, &a0->mMotion.mVelocity, v1);
     func_020a7ea0(a0, 0x470);
     v3 = a0->mMotion.mRotation.mRows[0].z;
     v4 = a0->mMotion.mRotation.mRows[0].y;
@@ -449,26 +449,26 @@ void func_02112cac(struct ItemObject *a0) {
     v7->mUnk_20.z = b0.z + v7->mUnk_18->mHeader->mPositionOffset.z;
 }
 
-static inline s32 func_02112bb8_inline(struct Motion *a1) {
+static inline s32 func_02112bb8_inline(Vec3 *a1) {
     s32 v1;
     s32 v3;
     s32 v4;
 
-    v1 = a1->mVelocity.x;
+    v1 = a1->x;
     if (v1 > 0xa000) {
         return 1;
     }
     if (v1 < -0xa000) {
         return 1;
     }
-    v3 = a1->mVelocity.y;
+    v3 = a1->y;
     if (v3 > 0xa000) {
         return 1;
     }
     if (v3 < -0xa000) {
         return 1;
     }
-    v4 = a1->mVelocity.z;
+    v4 = a1->z;
     if (v4 > 0xa000) {
         return 1;
     }
@@ -478,7 +478,7 @@ static inline s32 func_02112bb8_inline(struct Motion *a1) {
     return 0;
 }
 
-void func_02112bb8(s32 *a0, struct Motion *a1, s32 a2, s32 a3, s32 a4) {
+void func_02112bb8(s32 *a0, Vec3 *a1, s32 a2, s32 a3, s32 a4) {
     s32 v6;
     s32 v5;
     s32 v2;
@@ -486,9 +486,9 @@ void func_02112bb8(s32 *a0, struct Motion *a1, s32 a2, s32 a3, s32 a4) {
 
     v2 = func_02112bb8_inline(a1);
     if (v2 == 0) {
-        v1 = a1->mVelocity.x;
-        v5 = a1->mVelocity.y;
-        v6 = a1->mVelocity.z;
+        v1 = a1->x;
+        v5 = a1->y;
+        v6 = a1->z;
         if (v5 <= 0) {
             v5 = -v5;
         }

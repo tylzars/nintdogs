@@ -17,14 +17,15 @@ NNSG2dBinaryBlockHeader *FindPartByTag(NNSG2dBinaryFileHeader *file, u32 tag) {
     return 0;
 }
 
-u32 NNS_G2dGetUnpackedScreenData(NNSG2dBinaryFileHeader *pNscrFile, NNSG2dBinaryBlockHeader **ppScrData) {
+u32 NNS_G2dGetUnpackedScreenData(NNSG2dBinaryFileHeader *pNscrFile, void *ppScrData) {
+    NNSG2dBinaryBlockHeader **ppBlock = ppScrData;
     NNSG2dBinaryBlockHeader *part;
 
     part = FindPartByTag(pNscrFile, 0x5343524e);
     if (part != 0) {
-        *ppScrData = part + 1;
+        *ppBlock = part + 1;
         return 1;
     }
-    *ppScrData = 0;
+    *ppBlock = 0;
     return 0;
 }

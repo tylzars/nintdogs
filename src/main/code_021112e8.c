@@ -74,7 +74,7 @@ void func_02111844(struct ItemObject *a0, s32 *a1) {
             b0.mUnk_08 = 0;
             b0.mUnk_0c = 0;
             snprintf(&b0, 0x10, v6);
-            v1->mUnk_04[v2] = NNS_G3dGetResDictIdxByName(v3, (u32 *) &b0);
+            v1->mUnk_04[v2] = NNS_G3dGetResDictIdxByName(v3, &b0);
             func_020ca7d8(&a0->mModelObject, (s16) v1->mUnk_04[v2], func_02110abc);
             v2++;
         } while (v2 < 7);
@@ -217,7 +217,7 @@ void func_02111430(struct ItemObject *a0) {
     v1 = a0->mWork;
     v2 = &a0->mMotion.mPos;
     a0->mMotion.mVelocity.y = a0->mMotion.mVelocity.y + v1->mUnk_00->mUnk_00;
-    VEC_Add(v2, (Vec3 *) (&a0->mMotion.mVelocity), v2);
+    VEC_Add(v2, &a0->mMotion.mVelocity, v2);
     func_020a7ea0(a0, v1->mUnk_00->mUnk_5c);
     v3 = a0->mMotion.mRotation.mRows[0].z;
     v4 = a0->mMotion.mRotation.mRows[0].y;

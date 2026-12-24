@@ -62,9 +62,9 @@ void func_0211f270(struct Unk0211fa88 *a0) {
     s32 v10;
     s32 v27;
     s32 v28;
-    u16 *v32;
+    s32 v32;
     s32 v33;
-    u16 *v34;
+    s32 v34;
     s32 v35;
     s32 v36;
     s32 v37;
@@ -468,8 +468,7 @@ void func_0211e344(struct Unk0211fa88 *a0) {
                     struct Unkov006_02162ef8C *v9;
 
                     a0->mUnk_10 = 0;
-                    if (NNS_G2dGetUnpackedScreenData(func_020ff0dc(0x13, "fs_ownerEdit_bg.NSCR"),
-                                                     (NNSG2dBinaryBlockHeader **) &v9) != 0) {
+                    if (NNS_G2dGetUnpackedScreenData(func_020ff0dc(0x13, "fs_ownerEdit_bg.NSCR"), &v9) != 0) {
                         NNS_GfdRegisterNewVramTransferTask(0x19, 0, &v9->mUnk_0c, 0x800);
                     }
                     a0->mUnk_4c = 0;
@@ -650,8 +649,7 @@ void func_0211e344(struct Unk0211fa88 *a0) {
                     struct Unkov006_02162ef8C *v9;
 
                     a0->mUnk_10 = 0;
-                    if (NNS_G2dGetUnpackedScreenData(func_020ff0dc(0x13, "fs_ownerInfo_bg.NSCR"),
-                                                     (NNSG2dBinaryBlockHeader **) &v9) != 0) {
+                    if (NNS_G2dGetUnpackedScreenData(func_020ff0dc(0x13, "fs_ownerInfo_bg.NSCR"), &v9) != 0) {
                         NNS_GfdRegisterNewVramTransferTask(0x19, 0, &v9->mUnk_0c, 0x800);
                     }
                     a0->mUnk_4c = 1;

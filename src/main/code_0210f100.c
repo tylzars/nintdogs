@@ -236,7 +236,7 @@ void func_0210f100(struct ItemObject *a0) {
     if (v47 < 0x29) {
         a0->mMotion.mVelocity.z = 0;
     }
-    VEC_Add((Vec3 *) (&a0->mMotion), v43, v43);
+    VEC_Add(&a0->mMotion.mVelocity, v43, v43);
     v48 = v1->mUnk_38;
     if ((u32) (v48 - 4) <= 1) {
         v49 = v1->mUnk_08;

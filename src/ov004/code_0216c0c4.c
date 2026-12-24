@@ -36,7 +36,7 @@ struct Unkov004_0216e3c4B *func_ov004_0216ca44(struct Unk0207d42cB **a0) {
     if (v1) {
         return v1;
     }
-    v2 = func_020038a8((s32 *) a0, 0x48);
+    v2 = func_020038a8(a0, 0x48);
     data_ov004_0216e3c4 = v2;
     func_020c9f18(&v2->mUnk_1c);
     data_ov004_0216e3c4->mUnk_00 = 0;

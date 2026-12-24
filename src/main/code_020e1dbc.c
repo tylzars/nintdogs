@@ -37,10 +37,10 @@ struct Unk02144490 data_02144490[7] = {{0x44f, 0}, {0x450, 0}, {0x451, 0}, {0x45
 
 void func_020e2a90(void) {}
 
-static inline void func_020e2924_inline(struct Unk020e2924Z *a0, s32 a1, s32 a2, s32 a3) {
-    a0->mUnk_00 = a1;
-    a0->mUnk_04 = a2;
-    a0->mUnk_08 = a3;
+static inline void func_020e2924_inline(Vec3 *a0, s32 a1, s32 a2, s32 a3) {
+    a0->x = a1;
+    a0->y = a2;
+    a0->z = a3;
 }
 
 static inline void *func_020e2924_inline2(void) {
@@ -59,7 +59,7 @@ void func_020e2924(void) {
     s32 v8;
     s32 v9;
     void *v5;
-    struct Unk020e2924Z b0;
+    Vec3 b0;
 
     v1 = (u32) OS_GetTick() * 0x10dcd + 1;
     v2 = v1 * 0x10dcd + 1;
@@ -120,8 +120,8 @@ void func_020e2820(struct Unk020e2820 *a0) {
 struct Unk020e2820 *func_020e27d8(struct Unk0207d42cB **a0) {
     struct Unk020e2820 *v1;
 
-    v1 = func_020038a8((s32 *) a0, 0x20);
-    func_020dc008((struct Unk020dc008 *) v1);
+    v1 = func_020038a8(a0, 0x20);
+    func_020dc008(v1);
     v1->mUnk_00 = 3;
     v1->mUnk_10 = func_020e2820;
     v1->mUnk_14 = func_020e2a90;
@@ -438,7 +438,7 @@ s32 func_020e2080(struct Unk020e2080 *a0) {
 struct Unk020dc008 *func_020e2030(struct Unk0207d42cB **a0, void *a1) {
     struct Unk020dc008 *v1;
 
-    v1 = func_020038a8((s32 *) a0, 0x20);
+    v1 = func_020038a8(a0, 0x20);
     func_020dc008(v1);
     v1->mUnk_00 = 7;
     v1->mUnk_14 = func_020e221c;

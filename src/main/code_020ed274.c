@@ -119,7 +119,7 @@ u16 *func_020ed624(s32 a0, s32 a1, s32 a2, s32 a3) {
     return data_02159eb4->mTextBuffer;
 }
 
-u16 *func_020ed5e4(s32 a0, s32 a1, s32 a2, u16 *a3) {
+u16 *func_020ed5e4(s32 a0, s32 a1, s32 a2, s32 a3) {
     return func_020cbbe8(data_02159eb4->mLayers[a0].mMessages[a1], a2, a3);
 }
 
@@ -162,7 +162,7 @@ s32 func_020ed458(s32 a0, char *a1, char *a2, char *a3, char *a4) {
     v1->mPalette = func_02006b68(v2)->mRawData;
     for (v5 = 0; v5 < 4; v5++) {
         if (b4[v5] != 0) {
-            if (NNS_G2dGetUnpackedScreenData(b4[v5], (NNSG2dBinaryBlockHeader **) &b0) != 0) {
+            if (NNS_G2dGetUnpackedScreenData(b4[v5], &b0) != 0) {
                 v1->mScreenMaps[v5] = (u16 *) (b0 + 0xc);
             }
         } else {
@@ -196,7 +196,7 @@ s32 func_020ed370(s32 a0, char *a1, char *a2, char *a3, char *a4) {
     v1->mScreenMaps[2] = 0;
     v1->mScreenMaps[3] = 0;
     do {
-        if (NNS_G2dGetUnpackedScreenData(b0[v5], (NNSG2dBinaryBlockHeader **) &b8) != 0) {
+        if (NNS_G2dGetUnpackedScreenData(b0[v5], &b8) != 0) {
             b0[v5] = (NNSG2dBinaryFileHeader *) (b8 + 0xc);
         }
         v8 = (u16 *) b0[v5];
@@ -212,7 +212,7 @@ s32 func_020ed2fc(s32 a0, char *a1, s32 a2) {
     s32 b0;
 
     v1 = &func_020ed2fc_inline(2)->mBgImage;
-    if (NNS_G2dGetUnpackedScreenData(func_020ff0dc(a0, a1), (NNSG2dBinaryBlockHeader **) (&b0)) != 0) {
+    if (NNS_G2dGetUnpackedScreenData(func_020ff0dc(a0, a1), &b0) != 0) {
         v1->mScreenMaps[a2] = (u16 *) (b0 + 0xc);
     } else {
         v1->mScreenMaps[a2] = 0;
