@@ -14,16 +14,16 @@ struct Unkov007_0215a7d8Y data_ov007_0215e7e4;
 char *data_ov007_0215e410[6] = {"HW_OFF", "HW_ON", "PARENT", "CHILD", "BUSY", "ERROR"};
 
 void func_ov007_0215a7d8(struct Unk020bfff4 *a0) {
-    struct Unkov007_0215a7d8Z *v1;
+    struct Unkov007_0215e7e0 *v1;
     s32 v2;
     u16 v6;
     u8 b0[2];
-    u8 b2[2];
+    u16 b2;
 
     if (func_020bfff4(a0) == 0) {
         return;
     }
-    v1 = (struct Unkov007_0215a7d8Z *) data_ov007_0215e7e0;
+    v1 = data_ov007_0215e7e0;
     v2 = v1->mUnk_2c;
     switch (v2) {
         default:
@@ -48,7 +48,7 @@ void func_ov007_0215a7d8(struct Unk020bfff4 *a0) {
             data_ov007_0215e7e4.mUnk_00 = 3;
             data_ov007_0215e7e4.mUnk_01 = 6;
             data_ov007_0215e7e4.mUnk_02 = 0;
-            if (func_020bff2c(func_ov007_0215a540, &data_ov007_0215e7e4, (u16 *) b2) == 0) {
+            if (func_020bff2c(func_ov007_0215a540, &data_ov007_0215e7e4, &b2) == 0) {
                 return;
             }
             data_ov007_0215e7e0->mUnk_44 = func_020c081c()->mUnk_36;

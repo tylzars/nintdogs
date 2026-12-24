@@ -32,7 +32,7 @@ struct Unkov010_0215ba80 *func_ov010_0215b7a4(struct Unk0207d42cB **a0) {
     s32 v10;
     s32 v11;
     s32 v12;
-    struct Unkov010_0215b7a4Z *v6;
+    struct Unk02093bc4 *v6;
 
     v1 = func_020038a8(a0, 0xb164);
     MI_DmaFill32(3, v1->mUnk_18, 0x11111111, 0x6000);
@@ -78,7 +78,7 @@ struct Unkov010_0215ba80 *func_ov010_0215b7a4(struct Unk0207d42cB **a0) {
             func_020cf9d8(&v6[v8], v5, v8);
             v8++;
         } while (v8 < 0x14);
-        func_02094e54(v5, (struct Unk02093bc4 *) v6);
+        func_02094e54(v5, v6);
         if (v5 == 0) {
             func_02095800(v5, 0xfffff, 1);
         } else {

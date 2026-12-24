@@ -44,22 +44,21 @@ static inline void func_ov003_0217f694_inline2(struct Unk0200cf88 *a0) {
     func_ov003_02189ca8(a0, func_0202dabc(a0));
 }
 
-void func_ov003_0217f888(struct Unk0200cf88 *a0) {
+static inline void func_ov003_0217f694_inline3(struct Unk0200cf88 *a0, s32 a1) {
     func_ov003_0217f694_inline2(a0);
     func_0202f694(a0);
     if (func_0203535c((struct Unk02025bfc *) a0) == 0) {
         return;
     }
-    func_0203e5e8(a0, 0xec);
+    func_0203e5e8(a0, a1);
+}
+
+void func_ov003_0217f888(struct Unk0200cf88 *a0) {
+    func_ov003_0217f694_inline3(a0, 0xec);
 }
 
 void func_ov003_0217f694(struct Unk0200cf88 *a0) {
-    func_ov003_0217f694_inline2(a0);
-    func_0202f694(a0);
-    if (func_0203535c((struct Unk02025bfc *) a0) == 0) {
-        return;
-    }
-    func_0203e5e8(a0, 0xef);
+    func_ov003_0217f694_inline3(a0, 0xef);
 }
 
 void func_ov003_0217f5e8(struct Unk0200cf88 *a0) {
@@ -182,7 +181,7 @@ void func_ov003_0217ef7c(struct Unk0200cf88 *a0) {
     func_ov003_02181da0(a0, 3, 0xf2, ((s64) v1 * 0x1a + 0x800) >> 12);
 }
 
-void func_ov003_0217eeac(struct Unk0200cf88 *a0) {
+static inline void func_ov003_0217eddc_inline(struct Unk0200cf88 *a0) {
     s32 v1;
     s32 v2;
 
@@ -213,33 +212,10 @@ void func_ov003_0217eeac(struct Unk0200cf88 *a0) {
     }
 }
 
-void func_ov003_0217eddc(struct Unk0200cf88 *a0) {
-    s32 v1;
-    s32 v2;
+void func_ov003_0217eeac(struct Unk0200cf88 *a0) {
+    func_ov003_0217eddc_inline(a0);
+}
 
-    if (func_0203535c((struct Unk02025bfc *) a0) == 0) {
-        return;
-    }
-    v1 = data_02159e7c->mUnk_00;
-    if (v1 == 1 || v1 == 4) {
-        func_0203e5e8(a0, 0x3ab);
-        return;
-    }
-    v2 = func_020382c4(a0);
-    switch (v2) {
-        case 0:
-            func_0203e5e8(a0, 0x3ab);
-            return;
-        case 1:
-            func_0203e5e8(a0, 0x3ad);
-            return;
-        case 2:
-            func_0203e5e8(a0, 0x3ae);
-            return;
-        case 3:
-            func_0203e5e8(a0, 0x3af);
-            return;
-        default:
-            return;
-    }
+void func_ov003_0217eddc(struct Unk0200cf88 *a0) {
+    func_ov003_0217eddc_inline(a0);
 }

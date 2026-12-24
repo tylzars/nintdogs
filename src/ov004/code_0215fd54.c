@@ -63,7 +63,7 @@ static inline s32 func_ov004_0215fd54_inline6(u32 a0, u32 a1) {
 }
 
 static inline u16 func_ov004_0215fd54_inline9(s32 a0) {
-    return *(u16 *) ((u8 *) G2S_GetBG2ScrPtr() + a0);
+    return *(u16 *) (G2S_GetBG2ScrPtr() + a0);
 }
 
 void func_ov004_0215fd54(u32 a0, u32 a1) {

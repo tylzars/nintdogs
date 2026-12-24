@@ -17,12 +17,12 @@
 #include "main/code_020ca3a8.h"
 
 s16 data_ov024_0215a400;
-s32 *data_ov024_0215a404;
+void **data_ov024_0215a404;
 
 void func_ov024_0215a258(void) {
     void *v1;
     struct Unk0200562c *v2;
-    s32 *v3;
+    void **v3;
     void *v4;
     struct Unk020ca604 *v5;
     Vec3 *v6;
@@ -72,7 +72,7 @@ void func_ov024_0215a258(void) {
     VEC_Subtract(v6, v7, &v5->mUnk_48);
     v8 = &v5->mUnk_48;
     func_02006a20(v8, v8);
-    *data_ov024_0215a404 = (s32) v4;
+    *data_ov024_0215a404 = v4;
     func_020058f0();
 }
 
@@ -81,7 +81,7 @@ void func_ov024_0215a1c4(void) {
     s16 *v2;
     s32 v3;
 
-    func_020ca618((struct Unk02159e2c *) (*data_ov024_0215a404));
+    func_020ca618(*data_ov024_0215a404);
     v1 = data_0214d5fc.mUnk_00;
     if ((u16) (v1 & 1) != 0) {
         func_020c0b00();
@@ -112,7 +112,7 @@ s32 func_ov024_0215a0a0(void) {
     func_02003de8(0x1e);
     do {
         func_0200412c();
-        func_020ca618((struct Unk02159e2c *) (*data_ov024_0215a404));
+        func_020ca618(*data_ov024_0215a404);
         v2 = data_0214d5fc.mUnk_00;
         if ((u16) (v2 & 1) != 0) {
             func_020c0b00();
@@ -128,7 +128,7 @@ s32 func_ov024_0215a0a0(void) {
             v3--;
             data_ov024_0215a400 = v3;
         }
-        func_020c089c((s16 *) v3);
+        func_020c089c(v3);
         if (func_02003a00() != 0 && (u16) (data_0214d5fc.mUnk_00 & 8) != 0 && (u16) (data_0214d5fc.mUnk_02 & 4) != 0) {
             v1 = 0;
         }
