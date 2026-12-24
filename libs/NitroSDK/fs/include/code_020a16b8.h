@@ -73,19 +73,6 @@ struct Unk020a1e88Z {
     /* 6 */ u16 mUnk_06;
 };
 
-extern u8 data_0213e130[];
-extern u8 data_0213e148[];
-extern u8 data_0213e160[];
-extern u8 data_0213e178[];
-extern u8 data_0213e198[];
-extern u8 data_0213e1b4[];
-extern u8 data_0213e1d0[];
-extern u8 data_0213e1ec[];
-extern u8 data_0213e1f0[];
-extern u8 data_0213e20c[];
-extern u8 data_0213e224[];
-extern u8 data_0213e23c[];
-extern u8 data_0213e254[];
 extern struct Unk02145f98B data_0213e0fc;
 
 void func_020a16b8(struct Unk020a16b8Z *a0);

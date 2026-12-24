@@ -39,8 +39,8 @@
 #include "main/code_021049f0.h"
 
 #pragma explicit_zero_data on
-u16 data_021445e4[2] = L"";
 u16 data_021445e8[2] = L"";
+u16 data_021445e4[2] = L"";
 u16 data_021445ec[2] = L"";
 #pragma explicit_zero_data reset
 

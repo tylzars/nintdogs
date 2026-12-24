@@ -56,7 +56,6 @@ struct Unkov014_0215a4c4Z {
 };
 
 extern u16 data_ov014_0215a800[];
-extern u8 data_ov014_0215a820[];
 extern struct Unkov014_0215a4c4Z *data_ov014_0215a840;
 
 s32 func_ov014_0215a0a0(void);

@@ -485,15 +485,6 @@ struct Unk0215a07c {
     /* 24 */ struct Unk021482b8 *mUnk_24;
 };
 
-extern u8 data_0213d204[];
-extern u8 data_0213d21c[];
-extern u8 data_0213d234[];
-extern u8 data_0213d24c[];
-extern u8 data_0213d26c[];
-extern u8 data_0213d288[];
-extern u8 data_0213d2a4[];
-extern u8 data_0213d2c0[];
-extern u8 data_0213d2c4[];
 extern s32 data_021555f0;
 extern struct Unk0209d90cW *data_02159e64;
 extern struct Unk02159e74B *data_02159e74;

@@ -1,5 +1,7 @@
 #include "code_0203de80.h"
 #include "code_02006724.h"
+#include "code_02025f1c.h"
+#include "main/code_02037130.h"
 #include "code_020073e4.h"
 #include "code_020080c8.h"
 #include "code_0200c0d8.h"
@@ -25,6 +27,8 @@ u8 data_02139c0c[20] = "Tan_taste_b.nsbca";
 u8 data_02139c5c[20] = "Tan_breath_a.nsbca";
 u8 data_02139c84[24] = "Tan_breath_st_a.nsbca";
 u8 data_02139c9c[24] = "Tan_breath_st_a.nsbca";
+s32 (*data_02139cb4[6])() = {(s32(*)()) func_020266e8, (s32(*)()) func_0202674c, (s32(*)()) func_02026a9c,
+                             (s32(*)()) func_02026928, (s32(*)()) func_020268cc, (s32(*)()) func_0202686c};
 u8 *data_02139ccc[6] = {data_02139a4c, data_02139c84, data_02139c5c, data_02139c9c, data_02139bf8, data_02139c0c};
 
 static inline struct Unk02027f7c *func_0203de80_inline(s32 a0) {

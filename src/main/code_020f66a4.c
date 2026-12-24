@@ -22,16 +22,8 @@
 #include "main/code_02103240.h"
 #include "screen_data_unpack.h"
 
-u8 data_02144d50[16] = "/opening_d.bnbl";
-u8 data_02144d60[16] = "/opening_d.bncl";
-u8 data_02144d70[20] = "/opening_d.nce.bncd";
-u8 data_02144d84[16] = "/opening_d.NCLR";
-u8 data_02144d94[16] = "/opening_u.NCLR";
-u8 data_02144da4[16] = "/opening_u.NCGR";
 #pragma explicit_zero_data on
-u8 data_02144db4[4] = "";
 #pragma explicit_zero_data reset
-u8 data_02144db8[16] = "/opening_u.NSCR";
 
 void func_020f6bec(struct Unk020f6becZ *a0) {
     NNSG2dBinaryFileHeader *v1;
@@ -40,10 +32,10 @@ void func_020f6bec(struct Unk020f6becZ *a0) {
     NNSG2dBinaryFileHeader *v4;
 
     data_02159eb4->mUnk_4000.mUnk_83c = 0;
-    v1 = func_020ff0dc(0, data_02144d50);
-    v2 = func_020ff0dc(0, data_02144d60);
-    v3 = func_020ff0dc(0, data_02144d70);
-    v4 = func_020ff0dc(0, data_02144d84);
+    v1 = func_020ff0dc(0, (u8 *) "/opening_d.bnbl");
+    v2 = func_020ff0dc(0, (u8 *) "/opening_d.bncl");
+    v3 = func_020ff0dc(0, (u8 *) "/opening_d.nce.bncd");
+    v4 = func_020ff0dc(0, (u8 *) "/opening_d.NCLR");
     func_0210350c(0, v1);
     func_02103540(0, v2);
     func_0210334c(0, v3);
@@ -53,7 +45,7 @@ void func_020f6bec(struct Unk020f6becZ *a0) {
     a0->mUnk_08 = 0;
     a0->mUnk_0c = 0;
     a0->mUnk_10 = 0;
-    func_020ed458(0, data_02144d94, data_02144da4, data_02144db4, data_02144db8);
+    func_020ed458(0, (u8 *) "/opening_u.NCLR", (u8 *) "/opening_u.NCGR", (u8 *) "", (u8 *) "/opening_u.NSCR");
 }
 
 void func_020f6acc(struct Unk020f6acc *a0) {

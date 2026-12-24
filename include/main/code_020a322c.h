@@ -51,17 +51,6 @@ struct Unk020a322cW {
     /* 1cf4 */ s32 mUnk_1cf4;
 };
 
-extern u8 data_0213e3a0[];
-extern u8 data_0213e3bc[];
-extern u8 data_0213e3d8[];
-extern u8 data_0213e3f4[];
-extern u8 data_0213e418[];
-extern u8 data_0213e438[];
-extern u8 data_0213e458[];
-extern u8 data_0213e478[];
-extern u8 data_0213e47c[];
-extern u8 data_0213e49c[];
-extern u8 data_0213e4bc[];
 extern struct Unk02145f98B data_0213e26c;
 
 void func_020a322c(struct Unk020a322cW *a0);

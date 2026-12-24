@@ -24,14 +24,6 @@ struct Unk020f6becZ {
     /* 10 */ s32 mUnk_10;
 };
 
-extern u8 data_02144d50[];
-extern u8 data_02144d60[];
-extern u8 data_02144d70[];
-extern u8 data_02144d84[];
-extern u8 data_02144d94[];
-extern u8 data_02144da4[];
-extern u8 data_02144db4[];
-extern u8 data_02144db8[];
 extern struct Unk02145f98B data_02144d1c;
 
 void func_020f66a4(struct Unk020f66a4 *a0);

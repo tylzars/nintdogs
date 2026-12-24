@@ -26,21 +26,8 @@
 #include "screen_data_unpack.h"
 #include "registers.h"
 
-u8 data_0213e130[24] = "/ht_dogHotelTop_00.bnbl";
-u8 data_0213e148[24] = "/ht_dogHotelTop_00.bncl";
-u8 data_0213e160[24] = "/ht_dogHotelTop_00.bnll";
-u8 data_0213e178[32] = "/ht_dogHotelTop_obj_00.nce.bncd";
-u8 data_0213e198[28] = "/ht_dogHotelTop_obj_00.NCLR";
-u8 data_0213e1b4[28] = "/ht_dogHotelTop_bg_00.NCLR";
-u8 data_0213e1d0[28] = "/ht_dogHotelTop_bg_00.NCGR";
 #pragma explicit_zero_data on
-u8 data_0213e1ec[4] = "";
 #pragma explicit_zero_data reset
-u8 data_0213e1f0[28] = "/ht_dogHotelTop_bg_00.NSCR";
-u8 data_0213e20c[24] = "/ht_shopUp_bg_04.NCLR";
-u8 data_0213e224[24] = "/ht_shopUp_bg_04.NCGR";
-u8 data_0213e23c[24] = "/ht_shopUp_bg_04.NSCR";
-u8 data_0213e254[24] = "/ht_shopUp_bg_04.NSCR";
 
 void func_020a21bc(struct Unk020a2428 *a0) {
     s32 i;
@@ -128,21 +115,23 @@ void func_020a1e88(void) {
     u16 *w2;
 
     func_020ff1b4(0x2d);
-    v1 = func_020ff0dc(0x2d, data_0213e130);
-    v2 = func_020ff0dc(0x2d, data_0213e148);
-    v3 = func_020ff0dc(0x2d, data_0213e160);
-    v4 = func_020ff0dc(0x2d, data_0213e178);
-    v5 = func_020ff0dc(0x2d, data_0213e198);
+    v1 = func_020ff0dc(0x2d, (u8 *) "/ht_dogHotelTop_00.bnbl");
+    v2 = func_020ff0dc(0x2d, (u8 *) "/ht_dogHotelTop_00.bncl");
+    v3 = func_020ff0dc(0x2d, (u8 *) "/ht_dogHotelTop_00.bnll");
+    v4 = func_020ff0dc(0x2d, (u8 *) "/ht_dogHotelTop_obj_00.nce.bncd");
+    v5 = func_020ff0dc(0x2d, (u8 *) "/ht_dogHotelTop_obj_00.NCLR");
     func_0210350c(2, v1);
     func_02103540(2, v2);
     func_021034d8(2, v3);
     func_0210334c(2, v4);
     func_021032f0(2, v5);
-    func_020ed458(0x2d, data_0213e1b4, data_0213e1d0, data_0213e1ec, data_0213e1f0);
+    func_020ed458(0x2d, (u8 *) "/ht_dogHotelTop_bg_00.NCLR", (u8 *) "/ht_dogHotelTop_bg_00.NCGR", (u8 *) "",
+                  (u8 *) "/ht_dogHotelTop_bg_00.NSCR");
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_838 = 5;
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 1;
     func_020ff1b4(0x36);
-    func_020ed370(0x36, data_0213e20c, data_0213e224, data_0213e23c, data_0213e254);
+    func_020ed370(0x36, (u8 *) "/ht_shopUp_bg_04.NCLR", (u8 *) "/ht_shopUp_bg_04.NCGR", (u8 *) "/ht_shopUp_bg_04.NSCR",
+                  (u8 *) "/ht_shopUp_bg_04.NSCR");
     func_020ed59c(2, 1, 8);
     func_020f2774();
     v6 = func_020cbbe8(data_02159e30->mUnk_24, 0x251d, 0);

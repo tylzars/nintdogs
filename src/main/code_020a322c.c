@@ -20,19 +20,8 @@
 #include "main/code_02103240.h"
 #include "screen_data_unpack.h"
 
-u8 data_0213e3a0[28] = "/ht_dogHotelSelect_00.bnbl";
-u8 data_0213e3bc[28] = "/ht_dogHotelSelect_00.bncl";
-u8 data_0213e3d8[28] = "/ht_dogHotelSelect_00.bnll";
-u8 data_0213e3f4[36] = "/ht_dogHotelSelect_obj_00.nce.bncd";
-u8 data_0213e418[32] = "/ht_dogHotelSelect_obj_00.NCLR";
-u8 data_0213e438[32] = "/ht_dogHotelSelect_bg_00.NCLR";
-u8 data_0213e458[32] = "/ht_dogHotelSelect_bg_00.NCGR";
 #pragma explicit_zero_data on
-u8 data_0213e478[4] = "";
 #pragma explicit_zero_data reset
-u8 data_0213e47c[32] = "/ht_dogHotelSelect_bg_00.NSCR";
-u8 data_0213e49c[32] = "/ht_dogHotelSelect_bg_01.NSCR";
-u8 data_0213e4bc[32] = "/ht_dogHotelSelect_bg_02.NSCR";
 
 void func_020a322c(struct Unk020a322cW *a0) {
     s32 *v1;
@@ -73,17 +62,18 @@ void func_020a322c(struct Unk020a322cW *a0) {
     func_020ff1b4(0x2e);
     func_020ff1b4(0x36);
     func_020ff1b4(0x37);
-    v2 = func_020ff0dc(0x2e, data_0213e3a0);
-    v3 = func_020ff0dc(0x2e, data_0213e3bc);
-    v4 = func_020ff0dc(0x2e, data_0213e3d8);
-    v5 = func_020ff0dc(0x2e, data_0213e3f4);
-    v6 = func_020ff0dc(0x2e, data_0213e418);
+    v2 = func_020ff0dc(0x2e, (u8 *) "/ht_dogHotelSelect_00.bnbl");
+    v3 = func_020ff0dc(0x2e, (u8 *) "/ht_dogHotelSelect_00.bncl");
+    v4 = func_020ff0dc(0x2e, (u8 *) "/ht_dogHotelSelect_00.bnll");
+    v5 = func_020ff0dc(0x2e, (u8 *) "/ht_dogHotelSelect_obj_00.nce.bncd");
+    v6 = func_020ff0dc(0x2e, (u8 *) "/ht_dogHotelSelect_obj_00.NCLR");
     func_0210350c(2, v2);
     func_02103540(2, v3);
     func_021034d8(2, v4);
     func_0210334c(2, v5);
     func_021032f0(2, v6);
-    func_020ed458(0x2e, data_0213e438, data_0213e458, data_0213e478, data_0213e47c);
+    func_020ed458(0x2e, (u8 *) "/ht_dogHotelSelect_bg_00.NCLR", (u8 *) "/ht_dogHotelSelect_bg_00.NCGR", (u8 *) "",
+                  (u8 *) "/ht_dogHotelSelect_bg_00.NSCR");
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_838 = 5;
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 1;
     a0->mUnk_00[0].mUnk_04 = func_020d04f8();
@@ -163,7 +153,7 @@ void func_020a322c(struct Unk020a322cW *a0) {
             func_02102d24(2, 5, 2);
             func_02102d24(2, 6, 2);
             func_02102d24(2, 7, 2);
-            func_020ed2fc(0x2e, data_0213e49c, 2);
+            func_020ed2fc(0x2e, (u8 *) "/ht_dogHotelSelect_bg_01.NSCR", 2);
             break;
         case 2:
             a0->mUnk_1c = 1;
@@ -175,7 +165,7 @@ void func_020a322c(struct Unk020a322cW *a0) {
             func_02102d24(2, 5, 0);
             func_02102d24(2, 6, 0);
             func_02102d24(2, 7, 0);
-            func_020ed2fc(0x2e, data_0213e4bc, 2);
+            func_020ed2fc(0x2e, (u8 *) "/ht_dogHotelSelect_bg_02.NSCR", 2);
             break;
         case 3:
             a0->mUnk_1c = 2;

@@ -3,7 +3,7 @@
 #include "code_02071e20.h"
 #include "code_02071e10.h"
 
-extern SNDWaveArc sWaveArcHeader;
+SNDWaveArc sWaveArcHeader;
 void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);
 void *ArcGetFileAddress(u32 fileId);
 s32 ArcReadFile(u32 fileId, void *buffer, u32 size, u32 offset);

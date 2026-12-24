@@ -29,17 +29,8 @@
 #include "screen_data_unpack.h"
 #include "registers.h"
 
-u8 data_0213d204[24] = "/ht_kennelTop_00.bnbl";
-u8 data_0213d21c[24] = "/ht_kennelTop_00.bncl";
-u8 data_0213d234[24] = "/ht_kennelTop_00.bnll";
-u8 data_0213d24c[32] = "/ht_kennelTop_obj_00.nce.bncd";
-u8 data_0213d26c[28] = "/ht_kennelTop_obj_00.NCLR";
-u8 data_0213d288[28] = "/ht_kennelTop_bg_00.NCLR";
-u8 data_0213d2a4[28] = "/ht_kennelTop_bg_00.NCGR";
 #pragma explicit_zero_data on
-u8 data_0213d2c0[4] = "";
 #pragma explicit_zero_data reset
-u8 data_0213d2c4[28] = "/ht_kennelTop_bg_00.NSCR";
 s32 data_021555f0;
 
 void func_0209ba74(struct Unk0209ba74 *a0) {
@@ -251,17 +242,18 @@ void func_0209b748(void) {
     NNSG2dBinaryFileHeader *v5;
 
     func_020ff1b4(0x29);
-    v1 = func_020ff0dc(0x29, data_0213d204);
-    v2 = func_020ff0dc(0x29, data_0213d21c);
-    v3 = func_020ff0dc(0x29, data_0213d234);
-    v4 = func_020ff0dc(0x29, data_0213d24c);
-    v5 = func_020ff0dc(0x29, data_0213d26c);
+    v1 = func_020ff0dc(0x29, (u8 *) "/ht_kennelTop_00.bnbl");
+    v2 = func_020ff0dc(0x29, (u8 *) "/ht_kennelTop_00.bncl");
+    v3 = func_020ff0dc(0x29, (u8 *) "/ht_kennelTop_00.bnll");
+    v4 = func_020ff0dc(0x29, (u8 *) "/ht_kennelTop_obj_00.nce.bncd");
+    v5 = func_020ff0dc(0x29, (u8 *) "/ht_kennelTop_obj_00.NCLR");
     func_0210350c(2, v1);
     func_02103540(2, v2);
     func_021034d8(2, v3);
     func_0210334c(2, v4);
     func_021032f0(2, v5);
-    func_020ed458(0x29, data_0213d288, data_0213d2a4, data_0213d2c0, data_0213d2c4);
+    func_020ed458(0x29, (u8 *) "/ht_kennelTop_bg_00.NCLR", (u8 *) "/ht_kennelTop_bg_00.NCGR", (u8 *) "",
+                  (u8 *) "/ht_kennelTop_bg_00.NSCR");
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_838 = 5;
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 1;
     func_02102c34(2, 0, 1);

@@ -27,8 +27,7 @@
 #include "main/code_020ca3a8.h"
 #include "main/code_020cc580.h"
 
-u16 data_ov014_0215a800[16] = {0, 0x1f, 0x3e0, 0x7c00};
-u8 data_ov014_0215a820[24] = "/event.bmg";
+u16 data_ov014_0215a800[16] = {0, 0, 0x1f, 0x3e0, 0x7c00};
 struct Unkov014_0215a4c4Z *data_ov014_0215a840;
 
 void func_ov014_0215a7ec(void) {}
@@ -95,7 +94,7 @@ void func_ov014_0215a4c4(void) {
     v3 = func_020038a8(v1, 0x99c);
     v3->mUnk_00 = -1;
     v3->mUnk_04 = 0;
-    v3->mUnk_08 = func_020c7790(data_ov014_0215a820);
+    v3->mUnk_08 = func_020c7790((u8 *) "/event.bmg");
     func_020cbc38(v3->mUnk_0c, (struct Unk02081174 *) v3->mUnk_08);
     func_020cce14((struct Unk020cbf5c *) &v3->mUnk_38);
     func_020ccd00((struct Unk020cbf5c *) &v3->mUnk_38, (struct Unk020cb9f8 *) v3->mUnk_0c, 0x13f5, 1);

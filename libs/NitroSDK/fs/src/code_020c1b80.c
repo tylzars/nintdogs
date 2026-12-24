@@ -39,6 +39,7 @@
 #include "ov004/code_0215a0a0_ov004.h"
 #include "scan_text_random.h"
 
+u8 data_02156f0c[0x70];
 const struct Unk020bf57c data_0212c5c8 = {data_02156f0c, 0x70, 0x58, 0x40, 0x10000, 1, {0}, 0xc8, {0}, 0x200, 0x200};
 struct Unk02140bbc data_02140bbc = {-2, -2, -2, -2};
 

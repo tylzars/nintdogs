@@ -1,7 +1,8 @@
 #include "frame_texture_vram_alloc.h"
 
 extern NNSGfdFrmTexRegionState vramRegions_[5];
-extern NNSGfdFrmTexRegionState *tex4x4SearchArray_[2];
+NNSGfdFrmTexRegionState *tex4x4SearchArray_[2] = {&vramRegions_[FRM_TEX_REGION_4X4_FIRST],
+                                                  &vramRegions_[FRM_TEX_REGION_4X4_SECOND]};
 extern NNSGfdFrmTexRegionState *texNrmSearchArray_[5];
 
 void NNS_GfdResetFrmTexVramState(void) {

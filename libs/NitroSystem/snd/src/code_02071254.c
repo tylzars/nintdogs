@@ -20,8 +20,8 @@
 #include "sound_command_requests.h"
 #include "sound_fader.h"
 
-s32 data_02150770;
 s32 sCaptureClearedWord;
+s32 data_02150770;
 u8 data_02150778[20];
 struct Unk0215078c sCapParam;
 struct Unk02071254Z data_021507dc[8];

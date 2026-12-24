@@ -22,7 +22,6 @@ typedef struct CharConversion {
     /* 08 */ CharConversionFunctions *mFunctions;
 } CharConversion;
 
-extern char data_0213c7f0[4];
 extern char data_0213c7f4[4];
 extern char data_0213c7f8[8];
 extern CharConversionFunctions data_0213c800;
@@ -34,5 +33,6 @@ extern const char *data_0213c84c[8];
 extern char data_0213c86c[88];
 extern u16 data_0213c8c4[58];
 extern char data_0213c938[136];
+extern CharConversion gCharConversion;
 
 int wctomb(char *dst, u16 wideChar);
