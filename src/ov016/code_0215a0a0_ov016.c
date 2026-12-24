@@ -207,19 +207,18 @@ void func_ov016_0215a428(void) {
     func_ov016_0215a0a0();
 }
 
-// non-matching: regs, sched: &data_ov016_0215b260 in r1 and the pointer in r0 at +0x8 vs r0 and r3; first counter r8 vs
-// r6; second half count r6 vs r8; the add of 1 to mUnk_d04 at +0x24 vs at +0x20; same size
 void func_ov016_0215a0a0(void) {
-    s32 v2;
     s32 v1;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
     s32 v7;
+    s32 v8;
+    s32 v5;
+    s32 v2;
+    s32 v6;
+    s32 v4;
+    s32 v3;
 
-    v1 = (data_ov016_0215b260->mUnk_d08 + 1) / 2;
     v2 = (data_ov016_0215b260->mUnk_d04 + 1) / 2;
+    v1 = (data_ov016_0215b260->mUnk_d08 + 1) / 2;
     for (v3 = 0; v3 < v1; v3++) {
         for (v4 = 0; v4 < data_ov016_0215b260->mUnk_d04; v4++) {
             data_ov016_0215b260->mUnk_d0c[v3][v4] = 0;
@@ -243,30 +242,30 @@ void func_ov016_0215a0a0(void) {
             }
             if (data_ov016_0215b260->mUnk_c04[v4][v3] == 1) {
                 v5++;
+                v6 = 1;
                 if (v4 == 0) {
                     data_ov016_0215b260->mUnk_d0c[v7][v3] = v5;
                 }
-                v6 = 1;
             }
         }
     }
     for (v3 = 0; v3 < data_ov016_0215b260->mUnk_d08; v3++) {
         v5 = 0;
         v6 = 0;
-        v7 = v2 - 1;
+        v8 = v2 - 1;
         for (v4 = data_ov016_0215b260->mUnk_d04 - 1; v4 >= 0; v4--) {
             if (data_ov016_0215b260->mUnk_c04[v3][v4] == 0 && v6 != 0) {
-                data_ov016_0215b260->mUnk_d8c[v3][v7] = v5;
+                data_ov016_0215b260->mUnk_d8c[v3][v8] = v5;
                 v5 = 0;
                 v6 = 0;
-                v7--;
+                v8--;
             }
             if (data_ov016_0215b260->mUnk_c04[v3][v4] == 1) {
                 v5++;
-                if (v4 == 0) {
-                    data_ov016_0215b260->mUnk_d8c[v3][v7] = v5;
-                }
                 v6 = 1;
+                if (v4 == 0) {
+                    data_ov016_0215b260->mUnk_d8c[v3][v8] = v5;
+                }
             }
         }
     }

@@ -48,14 +48,12 @@ u8 data_0214b64c[16] = "/Field/%s.nsbma";
 u8 data_0214b65c[24] = "/Field/RD_road_a.nsbmd";
 u8 data_0214b674[24] = "/Field/RD_road_a.nsbta";
 
-// non-matching: regs: second loop outer and middle counters and the two sums hoisted from them: r6, r8, r7 vs r7, r6,
-// r8
 s32 func_0211dae4(void *a0, s32 a1) {
     struct Unk020ca3a8 *v2;
     struct Unk020ca3a8 *v15;
-    s32 v5;
-    s32 v7;
-    s32 v12;
+    long v5;
+    long v7;
+    long v12;
     s32 v11;
     struct Unk020c93d4 *v17;
     s32 v19;

@@ -55,14 +55,15 @@ static inline void func_020d18ac_inline(s32 a0, void *a1, void *a2, s32 a3, s32 
 }
 
 static inline u16 func_020d1cdc_inline(u8 *a0, u32 a1) {
-    u16 v1;
     u32 v3;
+    u16 v1;
     u32 v2;
     s32 v4;
 
     v1 = 0;
     v2 = 0;
-    v3 = a1 - 4;
+    a1 -= 4;
+    v3 = a1;
     if (v3 != 0) {
         do {
             v4 = a0[v2];
@@ -83,11 +84,14 @@ static inline s32 func_020d154c_inline(struct Unk020d1cdcZ *a0) {
     return v1;
 }
 
-static inline s32 func_020d154c_inline2(struct Unk020d1cdcZ *a0, u8 *a1, s32 a2) {
+static inline s32 func_020d154c_inline2(const struct Unk020d1cdcZ *a0, u8 *a1, u32 a2) {
     if (a0->mUnk_00 == 0x544f5458) {
         return 0;
     }
-    return a0->mUnk_04 == func_020d1cdc_inline(a1, a2);
+    if (a0->mUnk_04 != func_020d1cdc_inline(a1, a2)) {
+        return 0;
+    }
+    return 1;
 }
 
 void func_020d218c(void) {
@@ -449,32 +453,37 @@ s32 func_020d17a8(struct Unk020d154c *a0, s32 *a1, s32 a2, s32 a3) {
     return v3;
 }
 
-// non-matching: regs, order: size - 4 once before the outer loop vs in each sum; v16 on the stack vs in fp; r5 vs r4
-// for v1 (104 words differ)
 s32 func_020d154c(struct Unk020d154c *a0) {
-    u16 v1;
     s32 v3;
+    struct Unk020d1cdcZ *v21;
+    struct Unk020d1cdcZ *v30;
     s32 v4;
+    u16 v1;
     s32 v14;
     s32 v15;
     u8 *v17;
     u8 *v19;
-    struct Unk020d1cdcZ *v21;
-    s32 v23;
     s32 v16;
-    struct Unk020d1cdcZ *v30;
+    s32 v23;
+    s32 v22;
+    struct Unk020d1cdcZ *v20;
 
     v3 = 0;
     v4 = a0->mUnk_04;
     for (v1 = 0; v1 < (u32) a0->mUnk_02; v1++) {
         v14 = 0;
-        v15 = a0->mUnk_04 * v1;
         v16 = 0;
+        v15 = a0->mUnk_04 * v1;
         v17 = (u8 *) a0->mUnk_10 + v15;
         v19 = (u8 *) a0->mUnk_14 + v15;
+        v20 = (struct Unk020d1cdcZ *) (v17 + v4);
         v23 = 0;
-        v21 = (struct Unk020d1cdcZ *) (v17 + v4) - 1;
-        if (func_020d154c_inline(v21)) {
+        v22 = 0;
+        v21 = v20 - 1;
+        if (v20[-1].mUnk_00 == 0x444f473f || v20[-1].mUnk_00 == 0x544f5458) {
+            v22 = 1;
+        }
+        if (v22) {
             if (func_020d154c_inline2(v21, v17, v4)) {
                 v14 |= 1;
             } else {
