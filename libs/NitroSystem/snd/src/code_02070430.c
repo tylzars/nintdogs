@@ -51,8 +51,8 @@ NNSFndList sPrioList;
 NNSSndSeqPlayer sSeqPlayer[16];
 NNSSndPlayer sPlayer[32];
 
-void func_02002228(PMSleepCallbackInfo *a0);
-void func_02002240(PMSleepCallbackInfo *a0);
+void PM_AppendPostSleepCallback(PMSleepCallbackInfo *a0);
+void PM_PrependPreSleepCallback(PMSleepCallbackInfo *a0);
 BOOL SND_FlushCommand(u32 flags);
 s32 SND_GetCurrentCommandTag(void);
 void SND_StopTimer(u32 chBitMask, u32 capBitMask, u32 alarmBitMask, u32 flags);

@@ -1,16 +1,16 @@
 #include "code_020015c8.h"
 #include "touch_panel_calibration_and_sampling.h"
 
-s32 func_020015e8(TPData *a0) {
+s32 TP_GetCalibratedResult(TPData *result) {
     if ((gTouchPanelState.mErrorFlags & 1) != 0) {
         return 1;
     }
-    *a0 = gTouchPanelState.mRawSample;
-    TP_GetCalibratedPoint(a0, a0);
+    *result = gTouchPanelState.mRawSample;
+    TP_GetCalibratedPoint(result, result);
     return 0;
 }
 
-s32 func_020015c8(TPData *a0) {
+s32 TP_WaitCalibratedResult(TPData *result) {
     TP_WaitBusy(1);
-    return func_020015e8(a0);
+    return TP_GetCalibratedResult(result);
 }

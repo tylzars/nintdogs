@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-void *func_02001ef4(void);
+void *MIC_GetLastSamplingAddress(void);

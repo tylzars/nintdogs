@@ -621,7 +621,7 @@ s32 func_02007040(void) {
     TPData b0;
 
     TP_RequestSamplingAsync();
-    if (func_020015c8(&b0) == 0) {
+    if (TP_WaitCalibratedResult(&b0) == 0) {
         v1 = data_0214d750;
         v1->mUnk_3c = b0;
     }

@@ -48,15 +48,15 @@
 
 void NNS_SndUnlockChannel(u32 channels);
 void SND_StartTimer(u32 chBitMask, u32 capBitMask, u32 alarmBitMask, u32 flags);
-void func_02002228(PMSleepCallbackInfo *a0);
-void func_02002240(PMSleepCallbackInfo *a0);
+void PM_AppendPostSleepCallback(PMSleepCallbackInfo *a0);
+void PM_PrependPreSleepCallback(PMSleepCallbackInfo *a0);
 extern NNSSndStrmChannel sStrmChannel[16];
 void SND_SetChannelVolume(u32 chBitMask, int volume, int shift);
 u16 SND_CalcChannelVolume(s32 dB);
 BOOL SND_FlushCommand(u32 flags);
 s32 SND_GetCurrentCommandTag(void);
-void func_02002210(PMSleepCallbackInfo *a0);
-void func_020021f8(PMSleepCallbackInfo *a0);
+void PM_DeletePreSleepCallback(PMSleepCallbackInfo *a0);
+void PM_DeletePostSleepCallback(PMSleepCallbackInfo *a0);
 void SND_StopTimer(u32 chBitMask, u32 capBitMask, u32 alarmBitMask, u32 flags);
 void SND_WaitForCommandProc(u32 tag);
 extern NNSFndList sStrmList;
@@ -82,8 +82,8 @@ void NNS_SndStrmStart(NNSSndStrm *stream) {
     if (stream->mStartFlag) {
         return;
     }
-    func_02002240(&stream->mPreSleepInfo);
-    func_02002228(&stream->mPostSleepInfo);
+    PM_PrependPreSleepCallback(&stream->mPreSleepInfo);
+    PM_AppendPostSleepCallback(&stream->mPostSleepInfo);
     stream->mStartFlag = 1;
 }
 
@@ -114,8 +114,8 @@ void ForceStopStrm(NNSSndStrm *stream) {
 
     if (stream->mStartFlag) {
         SND_StopTimer(stream->mChBitMask, 0, 1 << stream->mAlarmNo, 0);
-        func_02002210(&stream->mPreSleepInfo);
-        func_020021f8(&stream->mPostSleepInfo);
+        PM_DeletePreSleepCallback(&stream->mPreSleepInfo);
+        PM_DeletePostSleepCallback(&stream->mPostSleepInfo);
         stream->mStartFlag = 0;
         tag = SND_GetCurrentCommandTag();
         SND_FlushCommand(1);

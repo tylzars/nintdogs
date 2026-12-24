@@ -129,7 +129,7 @@ struct Unk02154a30 *func_02097334(void) {
             data_02154a00--;
         }
     } else if (data_02154a0c != 0 && data_02154a10 != 0 && data_02154a08 == 0) {
-        v2 = func_02001ef4();
+        v2 = MIC_GetLastSamplingAddress();
         v1 = 0;
         v3 = 0;
         v4 = 0;

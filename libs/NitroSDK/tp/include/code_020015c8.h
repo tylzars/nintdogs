@@ -5,5 +5,5 @@
 
 extern TouchPanelState gTouchPanelState;
 
-s32 func_020015c8(TPData *a0);
-s32 func_020015e8(TPData *a0);
+s32 TP_WaitCalibratedResult(TPData *result);
+s32 TP_GetCalibratedResult(TPData *result);

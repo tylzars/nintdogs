@@ -7,7 +7,7 @@
 extern PMSleepCallbackInfo *data_0214cd08;
 extern PMSleepCallbackInfo *data_0214cd10;
 
-void func_020021f8(PMSleepCallbackInfo *a0);
-void func_02002210(PMSleepCallbackInfo *a0);
-void func_02002228(PMSleepCallbackInfo *a0);
-void func_02002240(PMSleepCallbackInfo *a0);
+void PM_DeletePostSleepCallback(PMSleepCallbackInfo *info);
+void PM_DeletePreSleepCallback(PMSleepCallbackInfo *info);
+void PM_AppendPostSleepCallback(PMSleepCallbackInfo *info);
+void PM_PrependPreSleepCallback(PMSleepCallbackInfo *info);
