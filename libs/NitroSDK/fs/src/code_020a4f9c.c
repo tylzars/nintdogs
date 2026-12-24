@@ -6,6 +6,8 @@
 #include "code_02099940.h"
 #include "code_0209be34.h"
 #include "code_0209f9c0.h"
+#include "code_020a42e4.h"
+#include "main/code_020a4964.h"
 #include "main/code_0209e17c.h"
 #include "main/code_020cd01c.h"
 #include "main/code_020ece5c.h"
@@ -20,15 +22,21 @@
 #include "screen_data_unpack.h"
 
 u16 data_0213e5f8[4] = {0xc, 0, 6, 0};
-u8 data_0213e644[20] = "/friendList.bnbl";
-u8 data_0213e658[20] = "/friendList.bncl";
-u8 data_0213e66c[20] = "/friendList.bnll";
-u8 data_0213e680[28] = "/fs_friendList_obj.nce.bncd";
-u8 data_0213e69c[24] = "/fs_friendList_obj.NCLR";
-u8 data_0213e6b4[24] = "/fs_friendList_bg.NCLR";
-u8 data_0213e6cc[24] = "/fs_friendList_bg.NCGR";
-u8 data_0213e6e4[32] = "/fs_friendList_scroll_bg.NSCR";
-u8 data_0213e704[20] = "/fs_option_bg.NSCR";
+struct Unk02145f98B data_0213e610 = {
+    0,
+    'List',
+    'Frnd',
+    (s32(*)()) func_020a4fbc,
+    (s32(*)()) func_020a4fb8,
+    (s32(*)()) func_020a4f9c,
+    (s32(*)()) func_020a4964,
+    (s32(*)()) func_020a47d0,
+    (s32(*)()) func_020a47cc,
+    (s32(*)()) func_020a47c8,
+    (s32(*)()) func_020a47bc,
+    (s32(*)()) func_020a47b8,
+    (s32(*)()) func_020a479c,
+};
 
 void func_020a5334(s32 a0, s32 a1) {
     struct Unk02085ce8 *v2 = data_02159eb4->mUnk_1dec[2].mUnk_18;
@@ -77,17 +85,18 @@ void func_020a4fbc(struct Unk0209ff1cX *a0) {
 
     v1 = &a0->mUnk_1d18;
     func_020ff1b4(0x43);
-    v2 = func_020ff0dc(0x43, data_0213e644);
-    v3 = func_020ff0dc(0x43, data_0213e658);
-    v4 = func_020ff0dc(0x43, data_0213e66c);
-    v5 = func_020ff0dc(0x43, data_0213e680);
-    v6 = func_020ff0dc(0x43, data_0213e69c);
+    v2 = func_020ff0dc(0x43, (u8 *) "/friendList.bnbl");
+    v3 = func_020ff0dc(0x43, (u8 *) "/friendList.bncl");
+    v4 = func_020ff0dc(0x43, (u8 *) "/friendList.bnll");
+    v5 = func_020ff0dc(0x43, (u8 *) "/fs_friendList_obj.nce.bncd");
+    v6 = func_020ff0dc(0x43, (u8 *) "/fs_friendList_obj.NCLR");
     func_0210350c(2, v2);
     func_02103540(2, v3);
     func_021034d8(2, v4);
     func_0210334c(2, v5);
     func_021032f0(2, v6);
-    func_020ed458(0x43, data_0213e6b4, data_0213e6cc, data_0213e6e4, data_0213e704);
+    func_020ed458(0x43, (u8 *) "/fs_friendList_bg.NCLR", (u8 *) "/fs_friendList_bg.NCGR",
+                  (u8 *) "/fs_friendList_scroll_bg.NSCR", (u8 *) "/fs_option_bg.NSCR");
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_838 = 4;
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 0;
     func_020f2774();

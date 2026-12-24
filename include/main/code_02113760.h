@@ -70,13 +70,6 @@ struct Unk0214a200 {
     /* 0 */ struct Unk0213eaa8B mUnk_00;
 };
 
-extern u8 data_0214a180[];
-extern u8 data_0214a190[];
-extern u8 data_0214a1a0[];
-extern u8 data_0214a1b4[];
-extern u8 data_0214a1c4[];
-extern u8 data_0214a1d8[];
-extern u8 data_0214a1ec[];
 extern struct Unk0214a200 data_0214a200;
 
 void func_02113760(struct Unk021249c8 *a0);

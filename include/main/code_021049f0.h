@@ -51,10 +51,6 @@ struct Unk02105214 {
 
 extern u16 data_02146358[];
 extern u16 data_02146364[];
-extern u8 data_021463b0[];
-extern u8 data_021463c4[];
-extern u8 data_021463d8[];
-extern u8 data_021463f0[];
 extern struct Unk02145f98B data_02146dec;
 extern struct Unk02145f98B data_02146e20;
 extern struct Unk02144f7cB data_02146370;

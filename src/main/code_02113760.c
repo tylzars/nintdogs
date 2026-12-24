@@ -44,13 +44,6 @@
 #include "vram_transfer_queue.h"
 #include "registers.h"
 
-u8 data_0214a180[16] = "%s:piano.bnbl";
-u8 data_0214a190[16] = "%s:piano.bncl";
-u8 data_0214a1a0[20] = "%s:piano.nce.bncd";
-u8 data_0214a1b4[16] = "%s:piano.NCLR";
-u8 data_0214a1c4[20] = "%s:bg_piano.NCGR";
-u8 data_0214a1d8[20] = "%s:bg_piano.NCLR";
-u8 data_0214a1ec[20] = "%s:bg_piano.NSCR";
 struct Unk0214a200 data_0214a200 = {{0, 0, 0, 1, 1, 0x4cd}};
 
 void func_021143d8(struct Unk020ab798 *a0, Vec3 *a1) {
@@ -183,19 +176,19 @@ void func_02113e44(struct Unk020a7924 *a0, s32 *a1) {
     a0->mUnk_204 = (s32(*)()) func_0211374c;
     a0->mUnk_214 = func_020038a8(a1, 0x2bc);
     v1 = (struct Unk02113760B *) a0->mUnk_214;
-    func_0205ece8(b0, 0x40, data_0214a180, a0->mUnk_1ec);
+    func_0205ece8(b0, 0x40, "%s:piano.bnbl", a0->mUnk_1ec);
     v1->mUnk_0c = func_0207e0d0(b0);
-    func_0205ece8(b0, 0x40, data_0214a190, a0->mUnk_1ec);
+    func_0205ece8(b0, 0x40, "%s:piano.bncl", a0->mUnk_1ec);
     v1->mUnk_10 = func_0207e0d0(b0);
-    func_0205ece8(b0, 0x40, data_0214a1a0, a0->mUnk_1ec);
+    func_0205ece8(b0, 0x40, "%s:piano.nce.bncd", a0->mUnk_1ec);
     v1->mUnk_14 = func_0207e0d0(b0);
-    func_0205ece8(b0, 0x40, data_0214a1b4, a0->mUnk_1ec);
+    func_0205ece8(b0, 0x40, "%s:piano.NCLR", a0->mUnk_1ec);
     v1->mUnk_18 = func_0207e0d0(b0);
-    func_0205ece8(b0, 0x40, data_0214a1c4, a0->mUnk_1ec);
+    func_0205ece8(b0, 0x40, "%s:bg_piano.NCGR", a0->mUnk_1ec);
     v1->mUnk_1c = func_0207e0d0(b0);
-    func_0205ece8(b0, 0x40, data_0214a1d8, a0->mUnk_1ec);
+    func_0205ece8(b0, 0x40, "%s:bg_piano.NCLR", a0->mUnk_1ec);
     v1->mUnk_20 = func_0207e0d0(b0);
-    func_0205ece8(b0, 0x40, data_0214a1ec, a0->mUnk_1ec);
+    func_0205ece8(b0, 0x40, "%s:bg_piano.NSCR", a0->mUnk_1ec);
     v1->mUnk_24 = func_0207e0d0(b0);
     func_020739e8(v1->mUnk_18, (s32 *) &v1->mUnk_28);
     func_02073978(v1->mUnk_1c, (struct Unk0214cf5cB **) &v1->mUnk_2c);

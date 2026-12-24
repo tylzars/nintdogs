@@ -36,8 +36,6 @@
 #include "code_02044898.h"
 
 const s16 data_02129378[10] = {0x78, 0x7f, 0x6e, 0x64, 0x5f, 0x64, 0x69, 0x5a, 0x5f, 0};
-u8 data_0213ce60[24] = "/Audio/sound_data.sdat";
-u8 data_0213ce78[24] = "/Audio/sound_data.sdat";
 u16 data_0213ce90 = 0xf;
 
 NNSSndArc data_02154270;
@@ -413,12 +411,12 @@ void func_02089a4c(struct Unk0207d42cB **a0) {
     NNS_SndInit();
     v4->mUnk_00 = NNS_SndHeapCreate(v1, 0xa0000);
     v4->mUnk_04 = NNS_SndHeapCreate(v2, 0x1b800);
-    ArcInit(&data_02154270, data_0213ce60, v4->mUnk_00, 0);
+    ArcInit(&data_02154270, (const u8 *) "/Audio/sound_data.sdat", v4->mUnk_00, 0);
     NNS_SndArcPlayerSetup(v4->mUnk_00);
     data_02154228 = NNS_SndHeapAlloc(v1, 0x4e38, 0, 0, 0);
     data_02154224 = NNS_SndHeapAlloc(v1, 0x4e38, 0, 0, 0);
     func_02072340(v4->mUnk_04);
-    ArcInit(&data_02154270, data_0213ce78, v4->mUnk_04, 0);
+    ArcInit(&data_02154270, (const u8 *) "/Audio/sound_data.sdat", v4->mUnk_04, 0);
     NNS_SndArcPlayerSetup(v4->mUnk_04);
     v4->mUnk_14 = NNS_SndHeapSaveState(v4->mUnk_04);
     v4->mUnk_16 = -1;

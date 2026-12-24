@@ -29,15 +29,6 @@ struct Unk020a4fbcY {
 };
 
 extern u16 data_0213e5f8[];
-extern u8 data_0213e644[];
-extern u8 data_0213e658[];
-extern u8 data_0213e66c[];
-extern u8 data_0213e680[];
-extern u8 data_0213e69c[];
-extern u8 data_0213e6b4[];
-extern u8 data_0213e6cc[];
-extern u8 data_0213e6e4[];
-extern u8 data_0213e704[];
 extern struct Unk02145f98B data_0213e610;
 
 void func_020a4f9c(struct Unk020a4f9c *a0);

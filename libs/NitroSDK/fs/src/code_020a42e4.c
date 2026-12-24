@@ -13,6 +13,7 @@
 #include "code_0209d0ac.h"
 #include "code_0209dc90.h"
 #include "code_0209f9c0.h"
+#include "code_020a3908.h"
 #include "color_blend_and_background_affine.h"
 #include "itcm/code_01ffd8f8.h"
 #include "main/code_0209e17c.h"
@@ -30,6 +31,21 @@
 #include "registers.h"
 
 u16 data_0213e4dc[4] = {0x16, 9, 0xf, 0};
+struct Unk02145f98B data_0213e4f4 = {
+    0,
+    'st--',
+    'TrcL',
+    (s32(*)()) func_020a42e4,
+    (s32(*)()) func_020a42e0,
+    (s32(*)()) func_020a42c0,
+    (s32(*)()) func_020a3e2c,
+    (s32(*)()) func_020a3dcc,
+    (s32(*)()) func_020a3dc8,
+    (s32(*)()) func_020a3db8,
+    (s32(*)()) func_020a3d8c,
+    (s32(*)()) func_020a3d6c,
+    (s32(*)()) func_020a3d38,
+};
 
 static inline void func_020a47d0_inline(vu16 *a0, s32 a1, BOOL a2) {
     u32 v1;

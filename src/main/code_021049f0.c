@@ -30,10 +30,14 @@
 
 u16 data_02146358[6] = {0, 1, 2, 3, 0xffff, 0};
 u16 data_02146364[6] = {0x10, 0xf, 0x11, 0x13, 0x12, 0xffff};
-u8 data_021463b0[20] = "/showerMode.bnbl";
-u8 data_021463c4[20] = "/showerMode.bncl";
-u8 data_021463d8[24] = "/showerMode.nce.bncd";
-u8 data_021463f0[24] = "/showerMode_obj.NCLR";
+struct Unk02144f7cB data_02146370 = {
+    (s32(*)()) func_02104de0, (s32(*)()) func_02104c8c, (s32(*)()) func_02104c88, (s32(*)()) func_02104b50,
+    (s32(*)()) func_02104ab8, (s32(*)()) func_02104aa0, (s32(*)()) func_02104a9c, (s32(*)()) func_021049f0,
+};
+struct Unk02144f7cB data_02146390 = {
+    (s32(*)()) func_02105214, (s32(*)()) func_02105160, (s32(*)()) func_0210515c, (s32(*)()) func_02104f2c,
+    (s32(*)()) func_02104f28, (s32(*)()) func_02104f10, (s32(*)()) func_02104f0c, (s32(*)()) func_02104ef4,
+};
 
 void func_021055c8(struct Unk02106454X *a0) {
     s32 v1;
@@ -222,10 +226,10 @@ void func_02105214(struct Unk02105214 *a0) {
     a0->mUnk_10 = 0;
     a0->mUnk_14 = 0;
     a0->mUnk_18 = 0x1000;
-    v1 = func_020ff0dc(0x1a, data_021463b0);
-    v2 = func_020ff0dc(0x1a, data_021463c4);
-    v3 = func_020ff0dc(0x1a, data_021463d8);
-    v4 = func_020ff0dc(0x1a, data_021463f0);
+    v1 = func_020ff0dc(0x1a, (u8 *) "/showerMode.bnbl");
+    v2 = func_020ff0dc(0x1a, (u8 *) "/showerMode.bncl");
+    v3 = func_020ff0dc(0x1a, (u8 *) "/showerMode.nce.bncd");
+    v4 = func_020ff0dc(0x1a, (u8 *) "/showerMode_obj.NCLR");
     func_0210350c(0, v1);
     func_02103540(0, v2);
     func_0210334c(0, v3);
