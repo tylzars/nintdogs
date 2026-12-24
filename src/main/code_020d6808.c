@@ -692,15 +692,15 @@ void func_020d73dc(void) {
     func_020d2aa8();
 }
 
-char data_0214433c[8] = "UNKNOWN";
 char data_02144334[8] = "ACCE   ";
 char data_0214432c[8] = "EFFECT ";
 char data_02144324[8] = "2D     ";
-char data_0214431c[8] = "ITEM   ";
 char data_02144314[8] = "3DSCENE";
+char data_0214431c[8] = "ITEM   ";
 char data_0214430c[8] = "FIELD  ";
 char data_02144304[8] = "DOG    ";
 char data_021442fc[8] = "DEBUG  ";
+char data_0214433c[8] = "UNKNOWN";
 char data_021442f4[8] = "GAMESYS";
 char *data_02144344[10] = {data_0214433c, data_021442f4, data_02144324, data_02144304, data_0214431c,
                            data_02144334, data_0214430c, data_02144314, data_021442fc, data_0214432c};

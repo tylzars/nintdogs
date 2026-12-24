@@ -41,11 +41,11 @@
 #include "registers.h"
 #include "code_020142a4.h"
 
-struct Unk02159e68B *data_02159e68;
+struct Unk02159e6c *data_02159e6c;
 
 s32 data_0214427c = 1;
 
-struct Unk02159e6c *data_02159e6c;
+struct Unk02159e68B *data_02159e68;
 
 void func_020d59e0(void) {
     void *b0;

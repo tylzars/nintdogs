@@ -46,11 +46,30 @@
 #include "main/code_02114674.h"
 #include "ov004/code_0215a0a0_ov004.h"
 
-const u8 data_02131880[8] = {1, 0, 0, 1, 1, 1, 1, 1};
-const u8 data_021318ac[3][8] = {{0, 1, 1, 0, 0, 0, 0, 0}, {1, 1, 1, 1, 1, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0}};
+const s32 data_021318a0[3] = {0x19a, 0x214, 0};
+const s32 data_02131888[3] = {0x28000, 0x50000, 0x50000};
+const s32 data_02131894[3] = {0xa0000, 0xc8000, 0};
 char *data_0214b59c[3][8] = {{"RD_S_a", "RD_S_b", "RD_S_c", "RD_S_d", "RD_S_e", NULL, NULL, NULL},
                              {"RD_M_a", "RD_M_b", "RD_M_c", "RD_M_d", "RD_M_e", NULL, NULL, NULL},
                              {"RD_L_a", "RD_L_b", "RD_L_c", "RD_L_d", "RD_L_e", "RD_L_f", "RD_L_g", "RD_L_h"}};
+const u8 data_02131880[8] = {1, 0, 0, 1, 1, 1, 1, 1};
+const u8 data_021318ac[3][8] = {{0, 1, 1, 0, 0, 0, 0, 0}, {1, 1, 1, 1, 1, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0}};
+const struct Unk0213187c data_0213187c = {{5, 3}, 1};
+const struct Unk021318c4 data_021318c4[8] = {
+    {{{0, 1, 2, 3, 4, -1, -1, -1}, {0, 1, 2, 3, 4, -1, -1, -1}}, 5, {0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff}},
+    {{{0, 1, 2, 3, -1, -1, -1, -1}, {-1, -1, -1, -1, -1, -1, -1, -1}}, 0, {0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff}},
+    {{{-1, -1, -1, -1, -1, -1, -1, -1}, {4, -1, -1, -1, -1, -1, -1, -1}},
+     1,
+     {0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff}},
+    {{{0, 1, 2, 3, 4, -1, -1, -1}, {-1, -1, -1, -1, -1, -1, -1, -1}}, 2, {0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff}},
+    {{{0, 1, 2, 3, -1, -1, -1, -1}, {-1, -1, -1, -1, -1, -1, -1, -1}}, 3, {0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff}},
+    {{{0, 1, 2, 3, -1, -1, -1, -1}, {-1, -1, -1, -1, -1, -1, -1, -1}}, 4, {0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff}},
+    {{{-1, -1, -1, -1, -1, -1, -1, -1}, {4, -1, -1, -1, -1, -1, -1, -1}},
+     6,
+     {0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff}},
+    {{{-1, -1, -1, -1, -1, -1, -1, -1}, {4, -1, -1, -1, -1, -1, -1, -1}},
+     7,
+     {0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff}}};
 
 s32 func_0211dae4(void *a0, s32 a1) {
     struct Unk020ca3a8 *v2;
@@ -261,8 +280,6 @@ void func_0211d8f4(s32 a0, s32 a1, s32 *a2, s32 *a3) {
     }
 }
 
-const s32 data_02131894[3] = {0xa0000, 0xc8000, 0};
-
 static inline s16 func_0211d2d8_inline(void) {
     struct Unk0215a080 *v1;
     s32 v2;
@@ -392,9 +409,6 @@ void func_0211d2d8(void) {
     }
 }
 
-const s32 data_02131888[3] = {0x28000, 0x50000, 0x50000};
-const s32 data_021318a0[3] = {0x19a, 0x214, 0};
-
 static inline struct Unk0215a070 *func_0211cf40_inline(void) {
     struct Unk02111fc4 *v1;
 
@@ -506,24 +520,6 @@ void func_0211cf40(void) {
     }
     data_0215a080->mUnk_3c = func_0208129c(v2, 0x71, &v21->mUnk_1c);
 }
-
-const struct Unk0213187c data_0213187c = {{5, 3}, 1};
-
-const struct Unk021318c4 data_021318c4[8] = {
-    {{{0, 1, 2, 3, 4, -1, -1, -1}, {0, 1, 2, 3, 4, -1, -1, -1}}, 5, {0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff}},
-    {{{0, 1, 2, 3, -1, -1, -1, -1}, {-1, -1, -1, -1, -1, -1, -1, -1}}, 0, {0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff}},
-    {{{-1, -1, -1, -1, -1, -1, -1, -1}, {4, -1, -1, -1, -1, -1, -1, -1}},
-     1,
-     {0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff}},
-    {{{0, 1, 2, 3, 4, -1, -1, -1}, {-1, -1, -1, -1, -1, -1, -1, -1}}, 2, {0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff}},
-    {{{0, 1, 2, 3, -1, -1, -1, -1}, {-1, -1, -1, -1, -1, -1, -1, -1}}, 3, {0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff}},
-    {{{0, 1, 2, 3, -1, -1, -1, -1}, {-1, -1, -1, -1, -1, -1, -1, -1}}, 4, {0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff}},
-    {{{-1, -1, -1, -1, -1, -1, -1, -1}, {4, -1, -1, -1, -1, -1, -1, -1}},
-     6,
-     {0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff}},
-    {{{-1, -1, -1, -1, -1, -1, -1, -1}, {4, -1, -1, -1, -1, -1, -1, -1}},
-     7,
-     {0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff}}};
 
 void func_0211ceec(void) {
     struct Unk0215a080 *v1;

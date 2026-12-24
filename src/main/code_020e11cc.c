@@ -41,8 +41,8 @@
 #include "main/data_021445f8.h"
 
 const u16 data_021315a4[4] = {0x64, 0x46, 0x32, 0x1e};
-const struct Unk02144484B data_021315ac = {data_02144658, data_0214464c, data_02144640, data_02144634, data_02144628};
 const struct Unk02144484B data_021315c0 = {data_02144694, data_02144688, data_0214467c, data_02144670, data_02144664};
+const struct Unk02144484B data_021315ac = {data_02144658, data_0214464c, data_02144640, data_02144634, data_02144628};
 const struct Unk02144484B data_021315d4 = {data_0214461c, data_02144610, data_02144604, data_021445f8, data_021446a0};
 const struct Unk02144484B *data_02144484[3] = {&data_021315c0, &data_021315ac, &data_021315d4};
 

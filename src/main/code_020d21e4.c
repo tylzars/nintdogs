@@ -56,7 +56,7 @@
 #include "reset_interrupts_halt_5.h"
 #include "main/data_02130384.h"
 
-char data_02143c60[] = "FTT";
+char data_02143c5c[] = "FTS";
 
 const struct Unk02130ea4 data_02130ea4[30] = {
     {8, func_ov008_0215a0a0},
@@ -91,18 +91,18 @@ const struct Unk02130ea4 data_02130ea4[30] = {
     {29, func_ov029_0215a0a0},
 };
 
-char data_02143c5c[] = "FTS";
 s32 data_02143c58 = -1;
+char data_02143c60[] = "FTT";
 char data_02143c7c[] = "nitro_dog_t";
 char data_02143c88[] = "nitro_dog_s";
 char data_02143c94[] = "/Font/nitro_dog_s.narc";
 char data_02143cac[] = "/Font/nitro_dog_t.narc";
-char *data_02143c64[2] = {data_02143c94, data_02143cac};
 char *data_02143c6c[2] = {data_02143c5c, data_02143c60};
 char *data_02143c74[2] = {data_02143c88, data_02143c7c};
+char *data_02143c64[2] = {data_02143c94, data_02143cac};
 
-struct Unk02085e88 *data_02159e5c;
 s32 data_02159e60;
+struct Unk02085e88 *data_02159e5c;
 
 void func_020d2d20(void) {
     struct Unk0209d90cW *v1;

@@ -62,10 +62,10 @@ struct Unk02145f98B data_0214b7e4 = {0,
                                      (s32(*)()) func_0211fdf4,
                                      (s32(*)()) func_0211fdb4};
 
-const u8 data_021319c4[4] = {0, 1, 0, 0};
 const u8 data_021319c8[4] = {2, 3, 0, 0};
-const u8 data_021319cc[8] = {0xc, 0xd, 0xe, 0xf, 0x10, 0x11, 0x12, 0x13};
+const u8 data_021319c4[4] = {0, 1, 0, 0};
 const u8 data_021319d4[8] = {4, 5, 6, 7, 8, 9, 0xa, 0xb};
+const u8 data_021319cc[8] = {0xc, 0xd, 0xe, 0xf, 0x10, 0x11, 0x12, 0x13};
 const u8 data_021319dc[8] = {2, 3, 4, 5, 6, 7, 8, 9};
 const u8 data_021319e4[20] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0xa, 0xb, 0xc, 0xd, 0xe, 0xf, 0x10, 0x11, 0x12, 0x13};
 

@@ -38,8 +38,8 @@
 
 u8 data_02142c00[8] = "Unknown";
 s32 data_02159e24;
-struct Unk02159e28 *data_02159e28;
 struct Unk02159e2c *data_02159e2c;
+struct Unk02159e28 *data_02159e28;
 
 static inline s32 func_020ca618_inline(const struct Unk02159e2c *a0) {
     return a0->mUnk_1c;

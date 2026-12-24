@@ -23,6 +23,7 @@ src/ov004/code_02163850.c:
 // provisional: file name and boundaries
 src/ov004/code_021643d4.c:
     .text       start:0x021643d4 end:0x0216ae44
+    .data       start:0x0216e2f0 end:0x0216e32c
 
 // provisional: file name and boundaries
 src/ov004/code_0216ae44.c:

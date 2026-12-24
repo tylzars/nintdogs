@@ -69,9 +69,9 @@
 #include "main/data_02145ac8.h"
 #include "main/data_021479ec.h"
 
-struct Unk0215a028 *data_0215a028;
-
 struct Unk020fbe04B *data_0215a02c;
+
+struct Unk0215a028 *data_0215a028;
 
 s32 func_020ff8a0(s32 a0) {
     s32 v1;

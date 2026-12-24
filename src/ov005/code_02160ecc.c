@@ -28,13 +28,22 @@ const Vec3 data_ov005_02165d40[22] = {{0, -532, 512}, {0, 123, 246},  {0, -492, 
                                       {0, 123, 549},  {0, -737, 274}, {0, -655, 168}, {0, -143, 295}, {0, -492, 164},
                                       {0, 0, 0},      {0, 0, 0},      {0, -492, 528}, {0, -516, 664}, {0, -573, 246},
                                       {0, -123, 369}, {0, -328, 246}};
-s32 data_ov005_02165e8c = 0xccd;
-s32 data_ov005_02165ea0 = 0x666;
-s32 data_ov005_02165ea4 = -3686;
-s32 data_ov005_02165ea8 = 0x800;
-s32 data_ov005_02165eac = 0x99a;
-s32 data_ov005_02165eb0 = -2048;
+s32 data_ov005_02165e88 = 0xb33;
 s32 data_ov005_02165eb4 = 0x800;
+s32 data_ov005_02165eb0 = -2048;
+s32 data_ov005_02165eac = 0x99a;
+s32 data_ov005_02165ea8 = 0x800;
+s32 data_ov005_02165ea4 = -3686;
+s32 data_ov005_02165ea0 = 0x666;
+s32 data_ov005_02165e9c = 0xa8f;
+s32 data_ov005_02165e84 = 0xc7b;
+s32 data_ov005_02165e94 = 0x8cd;
+s32 data_ov005_02165e90 = 0xccd;
+s32 data_ov005_02165e8c = 0xccd;
+s32 data_ov005_02165e98 = 0xc7b;
+s16 data_ov005_02165eb8[6] = {20, 20, 20, 15, 15, 10};
+const s32 data_ov005_02165ce8[22] = {0xc00, 0xa14, 0xb33, 0xc52, 0xbd7, 0xca4, 0xc7b, 0xa3d, 0xc29, 0xa14, 0xa3d,
+                                     0xdec, 0xe14, 0xcf6, 0xccd, 0,     0,     0xca4, 0xbae, 0xc52, 0xb85, 0xca4};
 
 void func_ov005_021626fc(s32 a0) {
     s16 v1;
@@ -449,17 +458,7 @@ void func_ov005_02161ae0(void *a0, Vec3 *a1, s32 *a2) {
     *a2 = ((s64) v16 * v17 + 0x800) >> 12;
 }
 
-s16 data_ov005_02165eb8[6] = {20, 20, 20, 15, 15, 10};
 struct Unkov005_02165fa4 *data_ov005_02165fa4;
-
-const s32 data_ov005_02165ce8[22] = {0xc00, 0xa14, 0xb33, 0xc52, 0xbd7, 0xca4, 0xc7b, 0xa3d, 0xc29, 0xa14, 0xa3d,
-                                     0xdec, 0xe14, 0xcf6, 0xccd, 0,     0,     0xca4, 0xbae, 0xc52, 0xb85, 0xca4};
-s32 data_ov005_02165e98 = 0xc7b;
-s32 data_ov005_02165e94 = 0x8cd;
-s32 data_ov005_02165e90 = 0xccd;
-s32 data_ov005_02165e9c = 0xa8f;
-s32 data_ov005_02165e88 = 0xb33;
-s32 data_ov005_02165e84 = 0xc7b;
 
 void func_ov005_02161768(void *a0, s32 a1, Vec3 *a2, s32 *a3) {
     s32 v5;

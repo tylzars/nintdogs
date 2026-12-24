@@ -72,8 +72,8 @@ struct Unk02004270Z *func_ov007_0215d954(struct Unk0207d42cB **a0) {
 
 u8 data_ov007_0215e684[4] = "P2P";
 u8 data_ov007_0215e688[] = "/NPC/utada.net";
-s16 data_ov007_0215e8b8;
 s16 data_ov007_0215e8bc;
+s16 data_ov007_0215e8b8;
 s32 data_ov007_0215e8c0;
 struct Unkov007_0215e8c8B *data_ov007_0215e8d0;
 s32 data_ov007_0215e8c4;

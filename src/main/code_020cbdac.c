@@ -16,11 +16,10 @@
 #include "main/code_020cc580.h"
 #include "main/code_020cce14.h"
 
+struct Unk02159e30B *data_02159e30 = NULL;
 char *data_02143b9c[14] = {"stat.bmg",    "etc.bmg",     "main.bmg",    "item.bmg",  "event.bmg",
                            "dogshow.bmg", "agility.bmg", "walking.bmg", "shop.bmg",  "net.bmg",
                            "video.bmg",   "option.bmg",  "test.bmg",    "npcdog.bmg"};
-
-struct Unk02159e30B *data_02159e30;
 
 void func_020cbea0(struct Unk0207d42cB **a0, s32 a1) {
     struct Unk020cbc38 *v1;

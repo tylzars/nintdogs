@@ -39,8 +39,8 @@
 
 u8 *data_0214101c = (u8 *) "DFC";
 
-struct Unk02158accB *data_02158acc;
 s32 data_02158ad0;
+struct Unk02158accB *data_02158acc;
 FSFileID data_02158ad4[0x267];
 
 void func_020c82a0(void) {

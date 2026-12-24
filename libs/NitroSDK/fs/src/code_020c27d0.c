@@ -37,26 +37,26 @@
 #include "scan_text_random.h"
 #include "code_02074848.h"
 
-s32 data_02140bd8 = 0x32000;
-s32 data_02140bec = 0x14000;
-s32 data_02140bf0 = 0xa000;
-s32 data_02140bf4 = -0xa000;
+s32 data_02140c0c = 0x96000;
+s32 data_02140c08 = 0x14000;
+s32 data_02140c04 = 0x1e000;
+s32 data_02140c00 = 0x14000;
 s32 data_02140bfc = 0x64000;
 
-s32 data_02140bd4 = 0x64000;
-s32 data_02140bdc = 0x8000;
-s32 data_02140be0 = 0x1e000;
-s32 data_02140be4 = 0x14000;
-s32 data_02140be8 = 0x3c000;
 s32 data_02140bf8 = 0xa0000;
-s32 data_02140c00 = 0x14000;
-s32 data_02140c04 = 0x1e000;
-s32 data_02140c08 = 0x14000;
-s32 data_02140c0c = 0x96000;
-
-s32 data_02140bcc = 0xa000;
+s32 data_02140bf4 = -0xa000;
+s32 data_02140bf0 = 0xa000;
+s32 data_02140bec = 0x14000;
+s32 data_02140be8 = 0x3c000;
+s32 data_02140be4 = 0x14000;
+s32 data_02140be0 = 0x1e000;
+s32 data_02140bdc = 0x8000;
+s32 data_02140bd8 = 0x32000;
+s32 data_02140bd4 = 0x64000;
 
 s32 data_02140bd0 = -0xa000;
+
+s32 data_02140bcc = 0xa000;
 
 s32 data_02140c10 = 0xa000;
 

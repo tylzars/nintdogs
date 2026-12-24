@@ -19,8 +19,8 @@
 #include "code_02067c84.h"
 #include "fixed_divide_and_square_root.h"
 
-s32 data_0213ebb0 = 0x19a;
 s32 data_0213ebb4 = 0x19a;
+s32 data_0213ebb0 = 0x19a;
 
 void func_020af02c(struct Unk020aef68 *a0) {
     struct Unk020aef68 *v1;

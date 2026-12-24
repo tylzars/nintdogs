@@ -46,9 +46,6 @@
 #include "main/code_0210759c.h"
 #include "main/code_02107b64.h"
 
-const u8 data_0213183c[4] = {0x14, 0x15, 0, 0};
-const u8 data_02131840[4] = {0, 1, 0, 0};
-
 struct Unk02145f98B data_0214b3e4 = {0,
                                      'stem',
                                      'OpSy',
@@ -62,6 +59,15 @@ struct Unk02145f98B data_0214b3e4 = {0,
                                      (s32(*)()) func_0211b534,
                                      (s32(*)()) func_0211b530,
                                      (s32(*)()) func_0211b514};
+const u8 data_02131868[18] = {0, 1, 4, 5, 6, 7, 2, 3, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17};
+const struct Unk0211b6c8T data_02131854[4] = {{{0, 1}}, {{4, 5}}, {{6, 7}}, {{2, 3}}};
+const struct Unk0211b6c8U data_0213184c[4] = {{0, 1}, {4, 5}, {6, 7}, {2, 3}};
+const u8 data_02131848[4] = {18, 19, 20, 21};
+const u8 data_02131844[4] = {2, 3, 2, 3};
+const u8 data_02131840[4] = {0, 1, 0, 0};
+const u8 data_0213183c[4] = {0x14, 0x15, 0, 0};
+const struct Unk0211b6c8X data_0213185c[4] = {{{12, 11, -1}}, {{13, 14, 15}}, {{17, 16, -1}}, {{10, 8, 9}}};
+const u8 data_02131838[4] = {0x12, 0x13, 0, 0};
 
 void func_0211bed4(struct Unk0211bed4V *a0) {
     s32 v6;
@@ -147,18 +153,6 @@ void func_0211bed4(struct Unk0211bed4V *a0) {
 void func_0211bed0(void) {}
 
 void func_0211becc(void) {}
-
-const u8 data_02131844[4] = {2, 3, 2, 3};
-
-const u8 data_02131848[4] = {18, 19, 20, 21};
-
-const struct Unk0211b6c8X data_0213185c[4] = {{{12, 11, -1}}, {{13, 14, 15}}, {{17, 16, -1}}, {{10, 8, 9}}};
-
-const u8 data_02131868[18] = {0, 1, 4, 5, 6, 7, 2, 3, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17};
-
-const u8 data_02131838[4] = {0x12, 0x13, 0, 0};
-const struct Unk0211b6c8U data_0213184c[4] = {{0, 1}, {4, 5}, {6, 7}, {2, 3}};
-const struct Unk0211b6c8T data_02131854[4] = {{{0, 1}}, {{4, 5}}, {{6, 7}}, {{2, 3}}};
 
 void func_0211b6c8(struct Unk0211b6c8Y *a0) {
     s32 a;

@@ -23,23 +23,16 @@
 #include "screen_data_unpack.h"
 #include "registers.h"
 
-char data_02143d1c[] = "/ht_txt_system_03.NSCR";
-
-char data_02143d68[] = "/ht_txt_system_05_07.NSCR";
-
-char data_02143d34[] = "/ht_txt_system_04.NSCR";
-
-char data_02143d04[] = "/ht_txt_system_00.NSCR";
-
-char data_02143d4c[] = "/ht_txt_system_01_02.NSCR";
-
-void *data_02143cd4 = "MSW";
-
 u8 *data_02143cd8 = (u8 *) "/MsgWin/msgwin.narc";
-
+void *data_02143cd4 = "MSW";
 char *data_02143cf0[5] = {
     data_02143d04, data_02143d4c, data_02143d1c, data_02143d34, data_02143d68,
 };
+char data_02143d04[] = "/ht_txt_system_00.NSCR";
+char data_02143d1c[] = "/ht_txt_system_03.NSCR";
+char data_02143d34[] = "/ht_txt_system_04.NSCR";
+char data_02143d4c[] = "/ht_txt_system_01_02.NSCR";
+char data_02143d68[] = "/ht_txt_system_05_07.NSCR";
 
 struct Unk0209d90cW *data_02159e64;
 

@@ -21,13 +21,13 @@
 #include "main/data_02146408.h"
 
 s32 data_0214529c = 1;
-u16 data_0215a00c;
-u16 data_0215a010;
-u16 data_0215a014;
 u16 data_0215a018;
+u16 data_0215a014;
+u16 data_0215a010;
+u16 data_0215a00c;
+s32 data_0215a024;
 struct Unk020fd7f4 *data_0215a01c;
 struct Unk0215a020 *data_0215a020;
-s32 data_0215a024;
 
 void func_020fd94c(struct Unk020fd7f4 *a0) {
     s32 v1;

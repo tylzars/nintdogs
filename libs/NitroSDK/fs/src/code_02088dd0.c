@@ -5,8 +5,8 @@
 #include "code_0208e408.h"
 #include "code_020985d0.h"
 
-struct Unk02154224B *data_02154224;
 struct Unk02154228 *data_02154228;
+struct Unk02154224B *data_02154224;
 struct Unk0215422c data_0215422c;
 
 s32 func_02088ecc(void) {

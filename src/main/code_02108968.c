@@ -46,9 +46,9 @@ struct Unk02144f7cB data_02147294 = {(s32(*)()) func_02108a98, (s32(*)()) func_0
                                      (s32(*)()) func_02108a5c, (s32(*)()) func_02108a50, (s32(*)()) func_02108984,
                                      (s32(*)()) func_02108980, (s32(*)()) func_02108968};
 
-u16 data_02147260[6] = {2, 0xc, 0xd, 0xe, 0xf, 0xffff};
 u16 data_02147278[6] = {1, 8, 9, 0xa, 0xb, 0xffff};
 u16 data_0214726c[6] = {0, 4, 5, 6, 7, 0xffff};
+u16 data_02147260[6] = {2, 0xc, 0xd, 0xe, 0xf, 0xffff};
 u16 data_02147284[8] = {3, 0x10, 0x11, 0x12, 0x13, 0x14, 0xffff, 0};
 
 void func_02108a98(struct Unk02108a98 *a0) {

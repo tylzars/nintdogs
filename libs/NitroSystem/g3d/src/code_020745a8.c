@@ -23,16 +23,14 @@
 #include "code_02074c60.h"
 #include "code_02074fd4.h"
 
-NNSG3dFuncAnm NNS_G3dFuncAnmVisNsBvaDefault = (NNSG3dFuncAnm) NNSi_G3dAnmCalcNsBva;
-NNSG3dFuncAnm data_0213cafc = (NNSG3dFuncAnm) func_02079d3c;
-
-NNSG3dFuncAnm data_0213cb00 = (NNSG3dFuncAnm) NNSi_G3dAnmCalcNsBta;
-
-NNSG3dFuncAnm data_0213cb04 = (NNSG3dFuncAnm) NNSi_G3dAnmCalcNsBtp;
-
+NNSG3dFuncAnmBlendMat data_0213cb14 = NNSi_G3dAnmBlendMat;
+NNSG3dFuncAnmBlendJnt data_0213cb10 = func_02074c60;
+NNSG3dFuncAnmBlendVis data_0213cb0c = NNSi_G3dAnmBlendVis;
 NNSG3dFuncAnm data_0213cb08 = (NNSG3dFuncAnm) NNSi_G3dAnmCalcNsBma;
-
-u32 NNS_G3dAnmFmtNum = 5;
+NNSG3dFuncAnm data_0213cb04 = (NNSG3dFuncAnm) NNSi_G3dAnmCalcNsBtp;
+NNSG3dFuncAnm data_0213cb00 = (NNSG3dFuncAnm) NNSi_G3dAnmCalcNsBta;
+NNSG3dFuncAnm data_0213cafc = (NNSG3dFuncAnm) func_02079d3c;
+NNSG3dFuncAnm NNS_G3dFuncAnmVisNsBvaDefault = (NNSG3dFuncAnm) NNSi_G3dAnmCalcNsBva;
 NNSG3dAnmObjInitFunc NNS_G3dAnmObjInitFuncArray[10] = {
     {'M', 0, 'MA', (void (*)(NNSG3dAnmObj *, void *, const NNSG3dResMdl *)) func_02079f2c},
     {'M', 0, 'TP', (void (*)(NNSG3dAnmObj *, void *, const NNSG3dResMdl *)) func_0207a86c},
@@ -40,6 +38,7 @@ NNSG3dAnmObjInitFunc NNS_G3dAnmObjInitFuncArray[10] = {
     {'V', 0, 'VA', (void (*)(NNSG3dAnmObj *, void *, const NNSG3dResMdl *)) NNSi_G3dAnmObjInitNsBva},
     {'J', 0, 'CA', (void (*)(NNSG3dAnmObj *, void *, const NNSG3dResMdl *)) func_02079dc0},
 };
+u32 NNS_G3dAnmFmtNum = 5;
 
 // Starts an animation object for the animation and selects the init function of its format.
 void NNS_G3dAnmObjInit(NNSG3dAnmObj *anmObj, void *resAnm, const NNSG3dResMdl *resMdl, void *resTex) {
@@ -61,10 +60,6 @@ void NNS_G3dAnmObjInit(NNSG3dAnmObj *anmObj, void *resAnm, const NNSG3dResMdl *r
         }
     }
 }
-
-NNSG3dFuncAnmBlendJnt data_0213cb10 = func_02074c60;
-NNSG3dFuncAnmBlendVis data_0213cb0c = NNSi_G3dAnmBlendVis;
-NNSG3dFuncAnmBlendMat data_0213cb14 = NNSi_G3dAnmBlendMat;
 
 void func_020745a8(NNSG3dRenderObj *a0, NNSG3dResMdl *a1) {
     vu32 v1 = 0;

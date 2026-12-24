@@ -5,8 +5,8 @@
 
 u8 gRequestId;
 
-s16 data_0214f57c;
 s16 data_0214f580;
+s16 data_0214f57c;
 Unk0206dc00F gBlockTransfer;
 
 void func_02070164(void) {

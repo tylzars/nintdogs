@@ -13,13 +13,13 @@
 #include "hash_digest_and_scan_match.h"
 #include "wireless_link_level_and_channels.h"
 
-u16 data_02156ea0;
 s16 data_02156ea8;
 u16 data_02156ea4;
-s32 data_02156eac;
-s32 data_02156eb0;
-s32 data_02156eb4;
+u16 data_02156ea0;
 s32 data_02156ebc;
+s32 data_02156eb0;
+s32 data_02156eac;
+s32 data_02156eb4;
 s32 data_02156eb8;
 
 s32 func_020c0e70(u8 a0) {

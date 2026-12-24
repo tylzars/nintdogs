@@ -29,14 +29,14 @@
 #include "main/code_021232d0.h"
 #include "main/code_0212356c.h"
 
-const u8 data_02131a9c[4] = {12, 13, 14, 15};
+const u8 data_02131a98[4] = {4, 5, 6, 7};
 
 const u8 data_02131a94[4] = {0, 1, 2, 3};
 const u8 data_02131a90[4] = {16, 17, 18, 19};
 const u8 data_02131a8c[4] = {20, 21, 22, 23};
 
 const u8 data_02131a88[4] = {2, 3, 4, 5};
-const u8 data_02131a98[4] = {4, 5, 6, 7};
+const u8 data_02131a9c[4] = {12, 13, 14, 15};
 
 static inline u16 *func_02123cfc_inline(s32 a0, s32 a1, s32 a2) {
     return a0 < a1    ? func_020cbbe8(data_02159e30->mUnk_04[0], a2, 0)

@@ -50,13 +50,12 @@
 #include "code_020a54c0.h"
 #include "code_020a5ee4.h"
 
+u16 data_02146e54[2] = {2, 0xffff};
+u16 data_02146e5c[2] = {1, 0xffff};
 u16 data_02146e58[2] = {0x11, 0xffff};
+u16 data_02146e60[2] = {0, 0xffff};
 u16 data_02146e64[4] = {9, 0xa, 0xffff, 0};
-u16 data_02146e6c[4] = {0x10, 0xf, 0xffff, 0};
-u16 data_02146eb0[8] = {4, 0x15, 7, 0x18, 0x1b, 0xd, 1, 0xffff};
-u16 data_02146ec0[8] = {5, 0x16, 8, 0x19, 0x1c, 0xe, 2, 0xffff};
-u16 data_02146ed0[8] = {3, 0x14, 6, 0x17, 0x1a, 0xc, 0, 0xffff};
-
+u16 *data_02146e8c[3] = {data_02146e60, data_02146e5c, data_02146e54};
 struct Unk02145f98B data_02146ee0 = {0,
                                      '@@@@',
                                      'Home',
@@ -70,6 +69,14 @@ struct Unk02145f98B data_02146ee0 = {0,
                                      (s32(*)()) func_021056b0,
                                      (s32(*)()) func_021055c8,
                                      (s32(*)()) func_02105578};
+u16 data_02146e6c[4] = {0x10, 0xf, 0xffff, 0};
+u16 data_02146eb0[8] = {4, 0x15, 7, 0x18, 0x1b, 0xd, 1, 0xffff};
+u16 data_02146ec0[8] = {5, 0x16, 8, 0x19, 0x1c, 0xe, 2, 0xffff};
+u16 data_02146e74[6] = {5, 22, 8, 25, 14, 0xffff};
+u16 *data_02146e80[3] = {data_02146e98, data_02146ea4, data_02146e74};
+u16 data_02146ed0[8] = {3, 0x14, 6, 0x17, 0x1a, 0xc, 0, 0xffff};
+u16 data_02146e98[6] = {3, 20, 6, 23, 12, 0xffff};
+u16 data_02146ea4[6] = {4, 21, 7, 24, 13, 0xffff};
 
 void func_02106454(struct Unk02106454X *a0) {
     struct Unk02106454Y *v1;
@@ -251,22 +258,6 @@ void func_02106454(struct Unk02106454X *a0) {
             return;
     }
 }
-
-u16 data_02146e54[2] = {2, 0xffff};
-
-u16 data_02146e5c[2] = {1, 0xffff};
-
-u16 data_02146e60[2] = {0, 0xffff};
-
-u16 data_02146e74[6] = {5, 22, 8, 25, 14, 0xffff};
-
-u16 *data_02146e80[3] = {data_02146e98, data_02146ea4, data_02146e74};
-
-u16 *data_02146e8c[3] = {data_02146e60, data_02146e5c, data_02146e54};
-
-u16 data_02146e98[6] = {3, 20, 6, 23, 12, 0xffff};
-
-u16 data_02146ea4[6] = {4, 21, 7, 24, 13, 0xffff};
 
 void func_021063a0(struct Unk021063a0Z *a0) {
     s32 v1;

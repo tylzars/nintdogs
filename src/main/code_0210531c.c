@@ -50,20 +50,6 @@
 #include "screen_data_unpack.h"
 #include "registers.h"
 
-struct Unk02145f98B data_02146e20 = {0,
-                                     'ap@@',
-                                     'AgiM',
-                                     (s32(*)()) func_021054c4,
-                                     (s32(*)()) func_021054b8,
-                                     (s32(*)()) func_021054b4,
-                                     (s32(*)()) func_021054b0,
-                                     (s32(*)()) func_021054a4,
-                                     (s32(*)()) func_021054a0,
-                                     (s32(*)()) func_02105438,
-                                     (s32(*)()) func_0210540c,
-                                     (s32(*)()) func_021053e0,
-                                     (s32(*)()) func_021053ac};
-
 struct Unk02145f98B data_02146dec = {0,
                                      't@@@',
                                      'Figh',
@@ -77,6 +63,20 @@ struct Unk02145f98B data_02146dec = {0,
                                      (s32(*)()) func_02105350,
                                      (s32(*)()) func_0210534c,
                                      (s32(*)()) func_0210531c};
+
+struct Unk02145f98B data_02146e20 = {0,
+                                     'ap@@',
+                                     'AgiM',
+                                     (s32(*)()) func_021054c4,
+                                     (s32(*)()) func_021054b8,
+                                     (s32(*)()) func_021054b4,
+                                     (s32(*)()) func_021054b0,
+                                     (s32(*)()) func_021054a4,
+                                     (s32(*)()) func_021054a0,
+                                     (s32(*)()) func_02105438,
+                                     (s32(*)()) func_0210540c,
+                                     (s32(*)()) func_021053e0,
+                                     (s32(*)()) func_021053ac};
 
 s32 func_02105560(void) {
     return data_02159eb4->mUnk_1000.mUnk_d80;

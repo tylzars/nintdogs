@@ -35,345 +35,383 @@
 #include "main/data_02131330.h"
 #include "main/data_02130384.h"
 
-char data_021410c0[] = "up_e";
-
-char data_021410c8[] = "up_h";
-
-char data_021410d0[] = "up_l";
-
-char data_021410d8[] = "up_a";
-
 char data_021410e0[] = "up_g";
 
 char data_021410e8[] = "up_c";
 
-char data_021410f0[] = "up_c";
-
 char data_021410f8[] = "up_b";
 
+char data_021410c0[] = "up_e";
+
+char data_021410d8[] = "up_a";
+
 char data_02141100[] = "up_n";
+
+char data_02141120[] = "up_d";
+
+char data_021410f0[] = "up_c";
+
+char data_021410d0[] = "up_l";
 
 char data_02141108[] = "up_m";
 
 char data_02141110[] = "up_c";
 
+char data_021410c8[] = "up_h";
+
 char data_02141118[] = "up_f";
-
-char data_02141120[] = "up_d";
-
-char data_02141128[] = "res_a";
-
-char data_02141130[] = "bow_h";
-
-char data_02141138[] = "eat_b";
-
-char data_02141140[] = "bow_b";
-
-char data_02141148[] = "eat_a";
-
-char data_02141150[] = "hop_f";
-
-char data_02141158[] = "upR_i";
-
-char data_02141160[] = "hop_g";
-
-char data_02141168[] = "res_a";
-
-char data_02141170[] = "hop_d";
-
-char data_02141178[] = "bow_e";
-
-char data_02141180[] = "bow_a";
-
-char data_02141188[] = "bow_b";
-
-char data_02141190[] = "bow_c";
-
-char data_02141198[] = "hop_g";
-
-char data_021411a0[] = "bow_b";
-
-char data_021411a8[] = "dig_a";
-
-char data_021411b0[] = "aom_m";
-
-char data_021411b8[] = "hop_a";
 
 char data_021411c0[] = "bow_f";
 
-char data_021411c8[] = "hop_i";
+char data_02141228[] = "run_c";
 
-char data_021411d0[] = "run_a";
-
-char data_021411d8[] = "sit_a";
-
-char data_021411e0[] = "hop_c";
-
-char data_021411e8[] = "run_d";
-
-char data_021411f0[] = "bow_d";
-
-char data_021411f8[] = "bow_a";
-
-char data_02141200[] = "upL_i";
-
-char data_02141208[] = "hop_b";
-
-char data_02141210[] = "bow_g";
+char data_021411a8[] = "dig_a";
 
 char data_02141218[] = "run_b";
 
-char data_02141220[] = "hop_h";
+char data_021411b8[] = "hop_a";
 
-char data_02141228[] = "run_c";
+char data_02141148[] = "eat_a";
 
-char data_02141230[] = "bow_b";
+char data_02141208[] = "hop_b";
+
+char data_02141130[] = "bow_h";
+
+char data_021411c8[] = "hop_i";
+
+char data_02141150[] = "hop_f";
+
+char data_021411d8[] = "sit_a";
+
+char data_02141160[] = "hop_g";
+
+char data_02141128[] = "res_a";
+
+char data_02141138[] = "eat_b";
+
+char data_02141178[] = "bow_e";
+
+char data_02141190[] = "bow_c";
+
+char data_021411e8[] = "run_d";
+
+char data_02141170[] = "hop_d";
+
+char data_021411b0[] = "aom_m";
+
+char data_02141188[] = "bow_b";
+
+char data_02141158[] = "upR_i";
+
+char data_02141210[] = "bow_g";
+
+char data_02141200[] = "upL_i";
+
+char data_021411a0[] = "bow_b";
 
 char data_02141238[] = "bow_a";
 
-char data_02141240[] = "nobi_a";
+char data_02141180[] = "bow_a";
 
-char data_02141248[] = "aomR_c";
+char data_02141140[] = "bow_b";
 
-char data_02141250[] = "jump_j";
+char data_021411f8[] = "bow_a";
 
-char data_02141258[] = "Lhop_b";
+char data_02141168[] = "res_a";
 
-char data_02141260[] = "wait_a";
+char data_02141198[] = "hop_g";
 
-char data_02141268[] = "Lsit_a";
+char data_021411e0[] = "hop_c";
 
-char data_02141270[] = "sitR_d";
+char data_02141220[] = "hop_h";
 
-char data_02141278[] = "lieR_a";
+char data_02141230[] = "bow_b";
 
-char data_02141280[] = "aomR_i";
+char data_021411d0[] = "run_a";
 
-char data_02141288[] = "hopR_g";
-
-char data_02141290[] = "Lbow_h";
-
-char data_02141298[] = "aomL_b";
-
-char data_021412a0[] = "sitR_e";
-
-char data_021412a8[] = "akub_a";
-
-char data_021412b0[] = "earM_a";
-
-char data_021412b8[] = "bite_b";
-
-char data_021412c0[] = "hopF_a";
-
-char data_021412c8[] = "aomR_a";
-
-char data_021412d0[] = "aomL_a";
-
-char data_021412d8[] = "hopL_e";
-
-char data_021412e0[] = "slip_a";
-
-char data_021412e8[] = "hopL_g";
-
-char data_021412f0[] = "sitR_b";
-
-char data_021412f8[] = "oteL_b";
-
-char data_02141300[] = "oteR_d";
-
-char data_02141308[] = "resR_c";
-
-char data_02141310[] = "oteR_a";
-
-char data_02141318[] = "wait_c";
-
-char data_02141320[] = "earL_b";
-
-char data_02141328[] = "call_a";
-
-char data_02141330[] = "earS_c";
-
-char data_02141338[] = "aomL_f";
-
-char data_02141340[] = "wait_b";
-
-char data_02141348[] = "trot_a";
-
-char data_02141350[] = "slip_b";
-
-char data_02141358[] = "oteL_c";
-
-char data_02141360[] = "slip_c";
-
-char data_02141368[] = "sitL_e";
-
-char data_02141370[] = "hopR_g";
-
-char data_02141378[] = "bite_d";
-
-char data_02141380[] = "oteR_g";
-
-char data_02141388[] = "hopR_a";
-
-char data_02141390[] = "earM_c";
-
-char data_02141398[] = "bite_c";
-
-char data_021413a0[] = "hopR_e";
-
-char data_021413a8[] = "hopB_a";
-
-char data_021413b0[] = "resR_b";
-
-char data_021413b8[] = "lieL_a";
-
-char data_021413c0[] = "oteR_b";
-
-char data_021413c8[] = "aomL_c";
-
-char data_021413d0[] = "oteL_d";
-
-char data_021413d8[] = "Lhop_f";
-
-char data_021413e0[] = "hopL_a";
-
-char data_021413e8[] = "wait_e";
-
-char data_021413f0[] = "saka_a";
-
-char data_021413f8[] = "stop_a";
-
-char data_02141400[] = "push_a";
-
-char data_02141408[] = "sitL_b";
-
-char data_02141410[] = "earL_a";
-
-char data_02141418[] = "jump_d";
-
-char data_02141420[] = "jump_e";
-
-char data_02141428[] = "hopL_g";
-
-char data_02141430[] = "jump_a";
-
-char data_02141438[] = "jump_i";
-
-char data_02141440[] = "call_c";
-
-char data_02141448[] = "earS_a";
-
-char data_02141450[] = "Lbow_f";
-
-char data_02141458[] = "Lhop_d";
-
-char data_02141460[] = "sitL_c";
-
-char data_02141468[] = "Lbow_g";
-
-char data_02141470[] = "bite_a";
-
-char data_02141478[] = "aomR_b";
-
-char data_02141480[] = "fung_a";
-
-char data_02141488[] = "sitL_f";
-
-char data_02141490[] = "pull_a";
-
-char data_02141498[] = "earL_c";
-
-char data_021414a0[] = "pooh_c";
-
-char data_021414a8[] = "aomR_H";
-
-char data_021414b0[] = "jump_g";
-
-char data_021414b8[] = "walk_a";
-
-char data_021414c0[] = "walk_b";
-
-char data_021414c8[] = "aomR_d";
-
-char data_021414d0[] = "jump_h";
-
-char data_021414d8[] = "sitL_d";
-
-char data_021414e0[] = "aomR_e";
-
-char data_021414e8[] = "resL_b";
-
-char data_021414f0[] = "aomL_L";
-
-char data_021414f8[] = "Lhop_c";
-
-char data_02141500[] = "Ldig_a";
-
-char data_02141508[] = "A_U_st";
-
-char data_02141510[] = "oteL_g";
-
-char data_02141518[] = "lieR_b";
+char data_021411f0[] = "bow_d";
 
 char data_02141520[] = "aomL_d";
 
-char data_02141528[] = "lieL_b";
+char data_021414b0[] = "jump_g";
 
-char data_02141530[] = "down_b";
+char data_02141468[] = "Lbow_g";
 
-char data_02141538[] = "resL_c";
+char data_021413f0[] = "saka_a";
 
-char data_02141540[] = "pooh_a";
+char data_02141278[] = "lieR_a";
 
-char data_02141548[] = "jump_b";
-
-char data_02141550[] = "earS_d";
-
-char data_02141558[] = "pooh_d";
-
-char data_02141560[] = "aomL_H";
-
-char data_02141568[] = "oteR_c";
-
-char data_02141570[] = "aomL_e";
-
-char data_02141578[] = "aomR_L";
-
-char data_02141580[] = "Leat_a";
-
-char data_02141588[] = "earM_d";
-
-char data_02141590[] = "aomL_i";
+char data_021413e0[] = "hopL_a";
 
 char data_02141598[] = "call_d";
 
-char data_021415a0[] = "oteL_a";
+char data_021414d0[] = "jump_h";
 
-char data_021415a8[] = "aomR_f";
+char data_021413d0[] = "oteL_d";
 
-char data_021415b0[] = "sitR_f";
+char data_02141240[] = "nobi_a";
 
-char data_021415b8[] = "aomR_k";
+char data_021413e8[] = "wait_e";
 
-char data_021415c0[] = "jump_c";
+char data_021414a0[] = "pooh_c";
 
-char data_021415c8[] = "jump_f";
+char data_021412a0[] = "sitR_e";
+
+char data_021414f8[] = "Lhop_c";
+
+char data_02141528[] = "lieL_b";
+
+char data_02141548[] = "jump_b";
+
+char data_02141250[] = "jump_j";
+
+char data_021412b0[] = "earM_a";
+
+char data_02141258[] = "Lhop_b";
+
+char data_02141398[] = "bite_c";
+
+char data_02141360[] = "slip_c";
+
+char data_02141408[] = "sitL_b";
+
+char data_021413d8[] = "Lhop_f";
+
+char data_021412c8[] = "aomR_a";
+
+char data_02141530[] = "down_b";
+
+char data_021413c0[] = "oteR_b";
+
+char data_02141448[] = "earS_a";
+
+char data_02141270[] = "sitR_d";
+
+char data_021414b8[] = "walk_a";
 
 char data_021415d0[] = "aomL_k";
 
-char data_021415d8[] = "call_b";
+char data_02141518[] = "lieR_b";
 
-char data_021415e0[] = "earS_b";
+char data_021412d8[] = "hopL_e";
+
+char data_02141378[] = "bite_d";
+
+char data_02141500[] = "Ldig_a";
+
+char data_02141570[] = "aomL_e";
+
+char data_02141510[] = "oteL_g";
+
+char data_02141488[] = "sitL_f";
+
+char data_02141268[] = "Lsit_a";
+
+char data_02141430[] = "jump_a";
 
 char data_021415e8[] = "sitR_c";
 
-char data_021415f0[] = "down_a";
+char data_02141588[] = "earM_d";
+
+char data_021412e0[] = "slip_a";
+
+char data_021413a0[] = "hopR_e";
+
+char data_02141420[] = "jump_e";
+
+char data_02141580[] = "Leat_a";
+
+char data_02141320[] = "earL_b";
+
+char data_02141590[] = "aomL_i";
+
+char data_02141380[] = "oteR_g";
+
+char data_021415a0[] = "oteL_a";
+
+char data_02141348[] = "trot_a";
+
+char data_021412f8[] = "oteL_b";
+
+char data_021412d0[] = "aomL_a";
+
+char data_021415c0[] = "jump_c";
+
+char data_02141288[] = "hopR_g";
+
+char data_021415e0[] = "earS_b";
+
+char data_02141578[] = "aomR_L";
+
+char data_021415c8[] = "jump_f";
+
+char data_021412a8[] = "akub_a";
+
+char data_02141538[] = "resL_c";
+
+char data_02141368[] = "sitL_e";
+
+char data_02141428[] = "hopL_g";
 
 char data_021415f8[] = "earM_b";
 
-char data_02141600[] = "swing_a";
+char data_021414e8[] = "resL_b";
 
-char data_02141608[] = "LhopF_a";
+char data_02141350[] = "slip_b";
+
+char data_021415f0[] = "down_a";
+
+char data_02141418[] = "jump_d";
+
+char data_021414c8[] = "aomR_d";
+
+char data_02141550[] = "earS_d";
+
+char data_021415a8[] = "aomR_f";
+
+char data_02141480[] = "fung_a";
+
+char data_02141490[] = "pull_a";
+
+char data_021414c0[] = "walk_b";
+
+char data_02141388[] = "hopR_a";
+
+char data_02141458[] = "Lhop_d";
+
+char data_02141470[] = "bite_a";
+
+char data_021414d8[] = "sitL_d";
+
+char data_02141438[] = "jump_i";
+
+char data_02141568[] = "oteR_c";
+
+char data_02141450[] = "Lbow_f";
+
+char data_02141460[] = "sitL_c";
+
+char data_02141298[] = "aomL_b";
+
+char data_021415d8[] = "call_b";
+
+char data_021413f8[] = "stop_a";
+
+char data_02141540[] = "pooh_a";
+
+char data_021414f0[] = "aomL_L";
+
+char data_02141508[] = "A_U_st";
+
+char data_02141290[] = "Lbow_h";
+
+char data_02141558[] = "pooh_d";
+
+char data_02141248[] = "aomR_c";
+
+char data_021414a8[] = "aomR_H";
+
+char data_021413b0[] = "resR_b";
+
+char data_02141560[] = "aomL_H";
+
+char data_02141340[] = "wait_b";
+
+char data_02141498[] = "earL_c";
+
+char data_02141358[] = "oteL_c";
+
+char data_021414e0[] = "aomR_e";
+
+char data_021415b8[] = "aomR_k";
+
+char data_02141478[] = "aomR_b";
+
+char data_02141338[] = "aomL_f";
+
+char data_02141328[] = "call_a";
+
+char data_021413a8[] = "hopB_a";
+
+char data_02141280[] = "aomR_i";
+
+char data_02141330[] = "earS_c";
+
+char data_02141370[] = "hopR_g";
+
+char data_02141318[] = "wait_c";
+
+char data_02141300[] = "oteR_d";
+
+char data_02141390[] = "earM_c";
+
+char data_02141400[] = "push_a";
+
+char data_021413c8[] = "aomL_c";
+
+char data_021412e8[] = "hopL_g";
+
+char data_021412b8[] = "bite_b";
+
+char data_02141260[] = "wait_a";
+
+char data_02141440[] = "call_c";
+
+char data_02141410[] = "earL_a";
+
+char data_021415b0[] = "sitR_f";
+
+char data_021412c0[] = "hopF_a";
+
+char data_021413b8[] = "lieL_a";
+
+char data_02141310[] = "oteR_a";
+
+char data_02141308[] = "resR_c";
+
+char data_021412f0[] = "sitR_b";
+
+char data_02141660[] = "LsitR_c";
+
+char data_021416f0[] = "whatL_b";
+
+char data_021416f8[] = "mouth_b";
+
+char data_02141710[] = "whatR_c";
+
+char data_02141720[] = "downR_a";
+
+char data_021416b0[] = "LhopB_a";
+
+char data_021416b8[] = "Lpooh_d";
+
+char data_021416e0[] = "whatR_b";
+
+char data_02141680[] = "downR_e";
+
+char data_02141678[] = "stand_a";
+
+char data_02141798[] = "Lslip_c";
+
+char data_021416a0[] = "LsitL_e";
+
+char data_02141690[] = "ikaku_a";
+
+char data_02141740[] = "whatL_d";
+
+char data_02141778[] = "downR_f";
+
+char data_02141668[] = "LsitL_c";
+
+char data_02141698[] = "LsitR_e";
+
+char data_02141628[] = "LoteL_b";
+
+char data_02141630[] = "lookR_a";
+
+char data_02141640[] = "mouth_b";
+
+char data_02141650[] = "LsitL_b";
 
 char data_02141610[] = "Lslip_a";
 
@@ -381,69 +419,49 @@ char data_02141618[] = "LA_U_st";
 
 char data_02141620[] = "LoteR_b";
 
-char data_02141628[] = "LoteL_b";
-
-char data_02141630[] = "lookR_a";
-
-char data_02141638[] = "LresL_c";
-
-char data_02141640[] = "mouth_b";
-
-char data_02141648[] = "LsitR_b";
-
-char data_02141650[] = "LsitL_b";
-
-char data_02141658[] = "LhopL_a";
-
-char data_02141660[] = "LsitR_c";
-
-char data_02141668[] = "LsitL_c";
-
-char data_02141670[] = "LhopR_a";
-
-char data_02141678[] = "stand_a";
-
-char data_02141680[] = "downR_e";
-
-char data_02141688[] = "LsitL_d";
-
-char data_02141690[] = "ikaku_a";
-
-char data_02141698[] = "LsitR_e";
-
-char data_021416a0[] = "LsitL_e";
-
-char data_021416a8[] = "LsitR_f";
-
-char data_021416b0[] = "LhopB_a";
-
-char data_021416b8[] = "Lpooh_d";
-
 char data_021416c0[] = "LresR_c";
+
+char data_02141600[] = "swing_a";
+
+char data_02141748[] = "ikaku_a";
+
+char data_02141608[] = "LhopF_a";
 
 char data_021416c8[] = "Ldown_a";
 
+char data_02141658[] = "LhopL_a";
+
 char data_021416d0[] = "downR_b";
+
+char data_021418c8[] = "stand_b";
 
 char data_021416d8[] = "mouth_a";
 
-char data_021416e0[] = "whatR_b";
+char data_021418d0[] = "shake_b";
 
-char data_021416e8[] = "shake_a";
+char data_021418d8[] = "lookL_a";
 
-char data_021416f0[] = "whatL_b";
+char data_021418e8[] = "Lcall_a";
 
-char data_021416f8[] = "mouth_b";
+char data_021418b0[] = "mouth_e";
+
+char data_021418b8[] = "mouth_c";
+
+char data_021418a0[] = "Lcall_b";
 
 char data_02141700[] = "downL_a";
 
 char data_02141708[] = "stand_d";
 
-char data_02141710[] = "whatR_c";
+char data_021418a8[] = "waitL_d";
+
+char data_021418c0[] = "earSR_e";
+
+char data_021418e0[] = "turnR_a";
 
 char data_02141718[] = "whatL_c";
 
-char data_02141720[] = "downR_a";
+char data_02141898[] = "waitR_d";
 
 char data_02141728[] = "LsitL_f";
 
@@ -451,11 +469,7 @@ char data_02141730[] = "whatR_d";
 
 char data_02141738[] = "downL_b";
 
-char data_02141740[] = "whatL_d";
-
-char data_02141748[] = "ikaku_a";
-
-char data_02141750[] = "poohL_b";
+char data_02141890[] = "swing_b";
 
 char data_02141758[] = "downL_e";
 
@@ -463,17 +477,17 @@ char data_02141760[] = "LsitR_d";
 
 char data_02141768[] = "sit_aLH";
 
-char data_02141770[] = "poohR_b";
+char data_02141888[] = "whatR_a";
 
-char data_02141778[] = "downR_f";
+char data_02141770[] = "poohR_b";
 
 char data_02141780[] = "downL_f";
 
 char data_02141788[] = "stepL_a";
 
-char data_02141790[] = "smell_d";
+char data_02141750[] = "poohL_b";
 
-char data_02141798[] = "Lslip_c";
+char data_02141790[] = "smell_d";
 
 char data_021417a0[] = "Lnobi_a";
 
@@ -487,17 +501,23 @@ char data_021417c0[] = "earSL_e";
 
 char data_021417c8[] = "sit_aRH";
 
+char data_021416e8[] = "shake_a";
+
 char data_021417d0[] = "earSS_c";
 
 char data_021417d8[] = "Lcall_c";
 
 char data_021417e0[] = "callL_a";
 
+char data_02141688[] = "LsitL_d";
+
 char data_021417e8[] = "swing_d";
 
 char data_021417f0[] = "callR_a";
 
 char data_021417f8[] = "pullL_a";
+
+char data_021416a8[] = "LsitR_f";
 
 char data_02141800[] = "hohuk_a";
 
@@ -513,17 +533,23 @@ char data_02141828[] = "Lcall_d";
 
 char data_02141830[] = "stepR_a";
 
+char data_02141670[] = "LhopR_a";
+
 char data_02141838[] = "swing_c";
 
 char data_02141840[] = "Lsaka_a";
 
 char data_02141848[] = "earSS_a";
 
+char data_02141638[] = "LresL_c";
+
 char data_02141850[] = "earSS_b";
 
 char data_02141858[] = "Ljump_i";
 
 char data_02141860[] = "smell_a";
+
+char data_02141648[] = "LsitR_b";
 
 char data_02141868[] = "turnL_a";
 
@@ -533,43 +559,13 @@ char data_02141878[] = "smell_b";
 
 char data_02141880[] = "whatL_a";
 
-char data_02141888[] = "whatR_a";
-
-char data_02141890[] = "swing_b";
-
-char data_02141898[] = "waitR_d";
-
-char data_021418a0[] = "Lcall_b";
-
-char data_021418a8[] = "waitL_d";
-
-char data_021418b0[] = "mouth_e";
-
-char data_021418b8[] = "mouth_c";
-
-char data_021418c0[] = "earSR_e";
-
-char data_021418c8[] = "stand_b";
-
-char data_021418d0[] = "shake_b";
-
-char data_021418d8[] = "lookL_a";
-
-char data_021418e0[] = "turnR_a";
-
-char data_021418e8[] = "Lcall_a";
-
-char data_021418f0[] = "upR_st_i";
-
-char data_021418fc[] = "upL_st_i";
-
-char data_02141908[] = "sit_st_a";
-
 char data_02141914[] = "oteRRH_f";
 
 char data_02141920[] = "oteRLH_f";
 
 char data_0214192c[] = "Lsit_aLH";
+
+char data_02141908[] = "sit_st_a";
 
 char data_02141938[] = "oteLRH_f";
 
@@ -577,11 +573,15 @@ char data_02141944[] = "res_st_a";
 
 char data_02141950[] = "LA_U_end";
 
+char data_021418f0[] = "upR_st_i";
+
 char data_0214195c[] = "hop_st_a";
 
 char data_02141968[] = "sitR_bLH";
 
 char data_02141974[] = "sitL_bRL";
+
+char data_021418fc[] = "upL_st_i";
 
 char data_02141980[] = "sitR_bLL";
 
@@ -597,17 +597,23 @@ char data_021419bc[] = "down_aLH";
 
 char data_021419c8[] = "LwhatR_b";
 
+char data_02141c44[] = "lieR_bLH";
+
 char data_021419d4[] = "LwhatL_b";
 
 char data_021419e0[] = "B_L_goro";
 
 char data_021419ec[] = "LdownR_a";
 
+char data_02141c14[] = "smellR_d";
+
 char data_021419f8[] = "LdownL_a";
 
 char data_02141a04[] = "Likaku_a";
 
 char data_02141a10[] = "LdownR_e";
+
+char data_02141be4[] = "smell_dH";
 
 char data_02141a1c[] = "LdownL_e";
 
@@ -623,17 +629,23 @@ char data_02141a58[] = "Lcall_st";
 
 char data_02141a64[] = "wait_aRA";
 
+char data_02141b84[] = "wait_aLH";
+
 char data_02141a70[] = "lieL_aRH";
 
 char data_02141a7c[] = "lieR_aLL";
 
 char data_02141a88[] = "lieL_aRL";
 
+char data_02141b54[] = "wait_aLL";
+
 char data_02141a94[] = "Lswing_a";
 
 char data_02141aa0[] = "lieL_bRH";
 
 char data_02141aac[] = "lieR_bLL";
+
+char data_02141b24[] = "Lsit_aRH";
 
 char data_02141ab8[] = "lieL_bRL";
 
@@ -653,23 +665,17 @@ char data_02141b0c[] = "wait_aLA";
 
 char data_02141b18[] = "wait_aRA";
 
-char data_02141b24[] = "Lsit_aRH";
-
 char data_02141b30[] = "LcallR_a";
 
 char data_02141b3c[] = "wait_aRH";
 
 char data_02141b48[] = "hohuk_st";
 
-char data_02141b54[] = "wait_aLL";
-
 char data_02141b60[] = "Lhohuk_a";
 
 char data_02141b6c[] = "Lhohuk_b";
 
 char data_02141b78[] = "sleepR_a";
-
-char data_02141b84[] = "wait_aLH";
 
 char data_02141b90[] = "sleepL_a";
 
@@ -685,23 +691,17 @@ char data_02141bcc[] = "sleepL_b";
 
 char data_02141bd8[] = "Lsmell_b";
 
-char data_02141be4[] = "smell_dH";
-
 char data_02141bf0[] = "smell_dM";
 
 char data_02141bfc[] = "smell_dL";
 
 char data_02141c08[] = "smellL_d";
 
-char data_02141c14[] = "smellR_d";
-
 char data_02141c20[] = "wait_aLT";
 
 char data_02141c2c[] = "standR_e";
 
 char data_02141c38[] = "standL_e";
-
-char data_02141c44[] = "lieR_bLH";
 
 char data_02141c50[] = "refuse_f";
 
@@ -710,6 +710,52 @@ char data_02141c5c[] = "Lshake_b";
 char data_02141c68[] = "B_L_kick";
 
 char data_02141c74[] = "lieR_aLH";
+
+char data_02141f14[] = "Liyaiya_a";
+
+char data_02141f20[] = "LsleepR_b";
+
+char data_02141f2c[] = "LsleepL_b";
+
+char data_02141f38[] = "aomR_st_a";
+
+char data_02141f44[] = "aomL_st_a";
+
+char data_02141f50[] = "aomR_st_b";
+
+char data_02141f5c[] = "aomL_st_b";
+
+char data_02141f68[] = "aomR_st_c";
+
+char data_02141f74[] = "aomL_st_c";
+
+char data_02141f80[] = "aomR_st_d";
+
+char data_02141f8c[] = "A_U_sit_a";
+
+char data_02141f98[] = "aomL_st_d";
+
+char data_02141fa4[] = "refuseR_a";
+
+char data_02141fb0[] = "refuseL_a";
+
+char data_02141fbc[] = "oteR_st_a";
+
+char data_02141fc8[] = "oteL_st_a";
+
+char data_02141fd4[] = "aomR_st_e";
+
+char data_02141fe0[] = "aomL_st_e";
+
+char data_02141fec[] = "oteR_st_g";
+
+char data_02141ff8[] = "oteL_st_g";
+
+char data_02142004[] = "A_U_biteL";
+
+char data_02142010[] = "B_L_waitL";
+
+char data_0214201c[] = "pooh_st_a";
 
 char data_02141c80[] = "A_U_biteR";
 
@@ -820,106 +866,6 @@ char data_02141ef0[] = "LsleepR_a";
 char data_02141efc[] = "saka_st_a";
 
 char data_02141f08[] = "LsleepL_a";
-
-char data_02141f14[] = "Liyaiya_a";
-
-char data_02141f20[] = "LsleepR_b";
-
-char data_02141f2c[] = "LsleepL_b";
-
-char data_02141f38[] = "aomR_st_a";
-
-char data_02141f44[] = "aomL_st_a";
-
-char data_02141f50[] = "aomR_st_b";
-
-char data_02141f5c[] = "aomL_st_b";
-
-char data_02141f68[] = "aomR_st_c";
-
-char data_02141f74[] = "aomL_st_c";
-
-char data_02141f80[] = "aomR_st_d";
-
-char data_02141f8c[] = "A_U_sit_a";
-
-char data_02141f98[] = "aomL_st_d";
-
-char data_02141fa4[] = "refuseR_a";
-
-char data_02141fb0[] = "refuseL_a";
-
-char data_02141fbc[] = "oteR_st_a";
-
-char data_02141fc8[] = "oteL_st_a";
-
-char data_02141fd4[] = "aomR_st_e";
-
-char data_02141fe0[] = "aomL_st_e";
-
-char data_02141fec[] = "oteR_st_g";
-
-char data_02141ff8[] = "oteL_st_g";
-
-char data_02142004[] = "A_U_biteL";
-
-char data_02142010[] = "B_L_waitL";
-
-char data_0214201c[] = "pooh_st_a";
-
-char data_02142028[] = "Lpooh_st_a";
-
-char data_02142034[] = "up_walkL_a";
-
-char data_02142040[] = "up_walkR_a";
-
-char data_0214204c[] = "LA_U_biteR";
-
-char data_02142058[] = "poohR_st_b";
-
-char data_02142064[] = "poohL_st_b";
-
-char data_02142070[] = "LoteR_st_b";
-
-char data_0214207c[] = "LoteL_st_b";
-
-char data_02142088[] = "poohR_ed_b";
-
-char data_02142094[] = "lookR_st_a";
-
-char data_021420a0[] = "lookL_st_a";
-
-char data_021420ac[] = "poohL_ed_b";
-
-char data_021420b8[] = "LrefuseU_b";
-
-char data_021420c4[] = "A_U_wait_b";
-
-char data_021420d0[] = "LrefuseD_b";
-
-char data_021420dc[] = "LrefuseL_b";
-
-char data_021420e8[] = "LrefuseR_b";
-
-char data_021420f4[] = "Lpooh_st_d";
-
-char data_02142100[] = "A_L_lie_aR";
-
-char data_0214210c[] = "LsitR_st_b";
-
-char data_02142118[] = "LsitL_st_b";
-
-char data_02142124[] = "LA_U_sit_b";
-
-char data_02142130[] = "LsitR_st_c";
-
-char data_0214213c[] = "A_U_down_b";
-
-char data_02142148[] = "LsitL_st_c";
-
-char data_02142154[] = "LsitR_st_d";
-
-char data_02142160[] = "A_L_lie_aL";
 
 char data_0214216c[] = "LsitL_st_d";
 
@@ -1067,6 +1013,134 @@ char data_021424c0[] = "stand_st_e";
 
 char data_021424cc[] = "LA_U_biteL";
 
+char data_02142028[] = "Lpooh_st_a";
+
+char data_02142034[] = "up_walkL_a";
+
+char data_02142040[] = "up_walkR_a";
+
+char data_0214204c[] = "LA_U_biteR";
+
+char data_02142058[] = "poohR_st_b";
+
+char data_02142064[] = "poohL_st_b";
+
+char data_02142070[] = "LoteR_st_b";
+
+char data_0214207c[] = "LoteL_st_b";
+
+char data_02142088[] = "poohR_ed_b";
+
+char data_02142094[] = "lookR_st_a";
+
+char data_021420a0[] = "lookL_st_a";
+
+char data_021420ac[] = "poohL_ed_b";
+
+char data_021420b8[] = "LrefuseU_b";
+
+char data_021420c4[] = "A_U_wait_b";
+
+char data_021420d0[] = "LrefuseD_b";
+
+char data_021420dc[] = "LrefuseL_b";
+
+char data_021420e8[] = "LrefuseR_b";
+
+char data_021420f4[] = "Lpooh_st_d";
+
+char data_02142100[] = "A_L_lie_aR";
+
+char data_0214210c[] = "LsitR_st_b";
+
+char data_02142118[] = "LsitL_st_b";
+
+char data_02142124[] = "LA_U_sit_b";
+
+char data_02142130[] = "LsitR_st_c";
+
+char data_0214213c[] = "A_U_down_b";
+
+char data_02142148[] = "LsitL_st_c";
+
+char data_02142154[] = "LsitR_st_d";
+
+char data_02142160[] = "A_L_lie_aL";
+
+char data_02142574[] = "LA_L_lie_bR";
+
+char data_0214258c[] = "necomaneL_c";
+
+char data_02142598[] = "LdownR_st_a";
+
+char data_021425b0[] = "LdownR_st_b";
+
+char data_021425bc[] = "LdownL_st_b";
+
+char data_021425d4[] = "LA_L_sit_bL";
+
+char data_021425e0[] = "LdownL_st_c";
+
+char data_021425f8[] = "LdownL_st_d";
+
+char data_02142604[] = "LdownR_st_e";
+
+char data_0214261c[] = "LdownR_st_f";
+
+char data_02142628[] = "LdownL_st_f";
+
+char data_02142640[] = "LA_L_lie_bL";
+
+char data_0214264c[] = "A_L_sit_end";
+
+char data_02142664[] = "oteLRH_st_e";
+
+char data_02142670[] = "LrefuseLU_e";
+
+char data_02142688[] = "LA_L_down_a";
+
+char data_02142694[] = "sleepR_st_a";
+
+char data_021426ac[] = "A_L_down_bR";
+
+char data_021426b8[] = "sleepR_st_b";
+
+char data_021426d0[] = "sleepR_st_c";
+
+char data_021426dc[] = "sleepL_st_c";
+
+char data_021426f4[] = "sleepL_st_e";
+
+char data_02142700[] = "sleepR_st_f";
+
+char data_02142718[] = "sleepL_st_f";
+
+char data_02142724[] = "Lslip_end_b";
+
+char data_0214273c[] = "sleepL_st_h";
+
+char data_02142748[] = "LA_U_wait_a";
+
+char data_02142754[] = "LA_L_down_c";
+
+char data_02142760[] = "Lstand_st_a";
+
+char data_0214276c[] = "standR_st_b";
+
+char data_02142778[] = "standL_st_b";
+
+char data_02142784[] = "standR_st_c";
+
+char data_02142790[] = "standL_st_c";
+
+char data_0214279c[] = "LA_U_down_a";
+
+char data_021427a8[] = "A_L_down_st";
+
+char data_021427b4[] = "necomaneR_a";
+
+char data_021427c0[] = "necomaneL_a";
+
 char data_021424d8[] = "oteRRH_st_f";
 
 char data_021424e4[] = "oteRLH_st_f";
@@ -1093,105 +1167,43 @@ char data_0214255c[] = "LA_L_sit_bR";
 
 char data_02142568[] = "LwhatL_st_b";
 
-char data_02142574[] = "LA_L_lie_bR";
-
 char data_02142580[] = "necomaneR_c";
-
-char data_0214258c[] = "necomaneL_c";
-
-char data_02142598[] = "LdownR_st_a";
 
 char data_021425a4[] = "LdownL_st_a";
 
-char data_021425b0[] = "LdownR_st_b";
-
-char data_021425bc[] = "LdownL_st_b";
-
 char data_021425c8[] = "LdownR_st_c";
-
-char data_021425d4[] = "LA_L_sit_bL";
-
-char data_021425e0[] = "LdownL_st_c";
 
 char data_021425ec[] = "LdownR_st_d";
 
-char data_021425f8[] = "LdownL_st_d";
-
-char data_02142604[] = "LdownR_st_e";
-
 char data_02142610[] = "LdownL_st_e";
-
-char data_0214261c[] = "LdownR_st_f";
-
-char data_02142628[] = "LdownL_st_f";
 
 char data_02142634[] = "LA_L_sit_st";
 
-char data_02142640[] = "LA_L_lie_bL";
-
-char data_0214264c[] = "A_L_sit_end";
-
 char data_02142658[] = "oteRLH_st_e";
-
-char data_02142664[] = "oteLRH_st_e";
-
-char data_02142670[] = "LrefuseLU_e";
 
 char data_0214267c[] = "LrefuseRU_e";
 
-char data_02142688[] = "LA_L_down_a";
-
-char data_02142694[] = "sleepR_st_a";
-
 char data_021426a0[] = "sleepL_st_a";
-
-char data_021426ac[] = "A_L_down_bR";
-
-char data_021426b8[] = "sleepR_st_b";
 
 char data_021426c4[] = "sleepL_st_b";
 
-char data_021426d0[] = "sleepR_st_c";
-
-char data_021426dc[] = "sleepL_st_c";
-
 char data_021426e8[] = "sleepR_st_e";
-
-char data_021426f4[] = "sleepL_st_e";
-
-char data_02142700[] = "sleepR_st_f";
 
 char data_0214270c[] = "A_L_down_bL";
 
-char data_02142718[] = "sleepL_st_f";
-
-char data_02142724[] = "Lslip_end_b";
-
 char data_02142730[] = "sleepR_st_h";
 
-char data_0214273c[] = "sleepL_st_h";
+char data_0214286c[] = "LsleepR_st_f";
 
-char data_02142748[] = "LA_U_wait_a";
+char data_0214287c[] = "LsleepL_st_f";
 
-char data_02142754[] = "LA_L_down_c";
+char data_0214288c[] = "LsleepR_st_h";
 
-char data_02142760[] = "Lstand_st_a";
+char data_0214289c[] = "LsleepL_st_h";
 
-char data_0214276c[] = "standR_st_b";
+char data_021428ac[] = "LA_L_down_bL";
 
-char data_02142778[] = "standL_st_b";
-
-char data_02142784[] = "standR_st_c";
-
-char data_02142790[] = "standL_st_c";
-
-char data_0214279c[] = "LA_U_down_a";
-
-char data_021427a8[] = "A_L_down_st";
-
-char data_021427b4[] = "necomaneR_a";
-
-char data_021427c0[] = "necomaneL_a";
+char data_021428bc[] = "LA_L_down_st";
 
 char data_021427cc[] = "A_L_down_end";
 
@@ -1213,22 +1225,6 @@ char data_0214284c[] = "LsleepL_st_c";
 
 char data_0214285c[] = "LA_L_down_bR";
 
-char data_0214286c[] = "LsleepR_st_f";
-
-char data_0214287c[] = "LsleepL_st_f";
-
-char data_0214288c[] = "LsleepR_st_h";
-
-char data_0214289c[] = "LsleepL_st_h";
-
-char data_021428ac[] = "LA_L_down_bL";
-
-char data_021428bc[] = "LA_L_down_st";
-
-char data_021428cc[] = "LA_L_down_end";
-
-char data_021428dc[] = "A_L_switch_bL";
-
 char data_021428ec[] = "LA_L_switch_c";
 
 char data_021428fc[] = "A_L_switch_dR";
@@ -1241,27 +1237,31 @@ char data_0214292c[] = "A_L_switch_dL";
 
 char data_0214293c[] = "A_L_switch_bR";
 
-char data_0214294c[] = "necomaneR_st_b";
+char data_021428cc[] = "LA_L_down_end";
+
+char data_021428dc[] = "A_L_switch_bL";
 
 char data_0214295c[] = "necomaneL_st_b";
 
 char data_0214296c[] = "LA_L_switch_bL";
 
-char data_0214297c[] = "necomaneR_st_c";
-
-char data_0214298c[] = "necomaneL_st_c";
-
 char data_0214299c[] = "LA_L_switch_aR";
 
 char data_021429ac[] = "LA_L_switch_dR";
-
-char data_021429bc[] = "LA_L_switch_aL";
 
 char data_021429cc[] = "necomaneR_st_a";
 
 char data_021429dc[] = "necomaneL_st_a";
 
+char data_0214294c[] = "necomaneR_st_b";
+
+char data_0214297c[] = "necomaneR_st_c";
+
+char data_021429bc[] = "LA_L_switch_aL";
+
 char data_021429ec[] = "LA_L_switch_bR";
+
+char data_0214298c[] = "necomaneL_st_c";
 
 char data_021429fc[] = "LA_L_switch_dL";
 

@@ -78,12 +78,12 @@ struct Unk02145f98B data_02147964 = {0,
                                      (s32(*)()) func_0210af48,
                                      (s32(*)()) func_0210af18};
 
-s32 data_02147958 = -1;
-s32 data_0214795c = -1;
 s32 data_02147960 = -1;
+s32 data_0214795c = -1;
+s32 data_02147958 = -1;
 
-s32 data_0215a030;
 s32 data_0215a034;
+s32 data_0215a030;
 
 void func_0210b1a4(struct Unk0210b1a4 *a0) {
     a0->mUnk_00 = 0;

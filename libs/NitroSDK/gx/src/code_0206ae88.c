@@ -10,12 +10,12 @@ extern u32 sBGExtPltt;
 extern u32 gBgExtPaletteLoadBase;
 extern u32 GXi_DmaId;
 void MIi_CpuCopy32(const void *srcp, void *destp, u32 size);
-u32 sBGExtPltt;
-u32 gObjExtPaletteLoadBase;
+s32 data_0214f484;
+s32 data_0214f46c;
 
+u32 gObjExtPaletteLoadBase;
 u32 sOBJExtPltt;
 u32 gBgExtPaletteLoadBaseOffset;
-u32 gBgExtPaletteLoadBase;
 
 void GX_BeginLoadBGExtPltt(void) {
     s32 bankMask = func_02069048();
@@ -117,7 +117,7 @@ void GXS_LoadBGExtPltt(const void *src, u32 offset, u32 size) {
     }
 }
 
-s32 data_0214f46c;
+u32 gBgExtPaletteLoadBase;
 
 void func_0206af6c(void) {
     s32 v1;
@@ -145,7 +145,7 @@ void GXS_LoadOBJExtPltt(const void *src, u32 offset, u32 size) {
     }
 }
 
-s32 data_0214f484;
+u32 sBGExtPltt;
 
 void func_0206ae88(void) {
     s32 v1;

@@ -29,6 +29,7 @@
 #include "ov003/code_0218c834.h"
 #include "ov004/code_0215a0a0_ov004.h"
 
+u16 data_ov004_0216e2fc[5] = {100, 5, 100, 10, 5};
 u16 data_ov004_0216e2f0[5] = {0x50, 0x64, 0xa, 0xa, 0x3c};
 
 static inline u16 func_ov004_0216a5a4_inline(s32 v8) {
@@ -2655,8 +2656,6 @@ void func_ov004_02165004(struct Unk0200cf88 *a0) {
         func_0203e5e8(a0, 0x4c5);
     }
 }
-
-u16 data_ov004_0216e2fc[5] = {100, 5, 100, 10, 5};
 
 static inline s32 func_ov004_02164ee0_inline(struct Unk0200cf88 *a0, s32 a1) {
     if (a0->mUnk_100.mUnk_12 != 0) {

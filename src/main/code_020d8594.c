@@ -84,7 +84,7 @@
 
 struct Unk02159e74B *data_02159e74;
 
-struct Unk02159e88B *data_02159e88;
+struct Unk02159e80B *data_02159e80;
 
 s32 func_020dbab8(void) {
     s32 v1;
@@ -496,12 +496,13 @@ struct Unk02159e84 *func_020dae68(struct Unk0207d42cB **a0, s32 *a1) {
     return v1;
 }
 
-u8 data_02144458[16] = "/ninlogo_d.NCLR";
 u8 data_02144448[16] = "/ninlogo_d.NCGR";
-u8 data_02144438[] = "/ninlogo.NSCR";
-u8 data_02144428[] = "/ninlogo.NCLR";
-u8 data_02144418[] = "/ninlogo.NCGR";
+u8 data_02144458[16] = "/ninlogo_d.NCLR";
 u8 data_02144468[16] = "/ninlogo_d.NSCR";
+u8 data_02144418[] = "/ninlogo.NCGR";
+u8 data_02144428[] = "/ninlogo.NCLR";
+u8 data_02144438[] = "/ninlogo.NSCR";
+s32 data_02144414 = 0x199;
 
 void func_020dac24(s32 *a0) {
     struct Unk0207d42cB **v1;
@@ -1077,7 +1078,7 @@ void func_020d9d10(void) {
     }
 }
 
-struct Unk02159e80B *data_02159e80;
+struct Unk02159e88B *data_02159e88;
 
 static inline void func_020d9cb4_inline(void) {
     s16 v2;
@@ -1502,11 +1503,9 @@ void func_020d921c(s32 a0, s32 a1) {
     func_020d9844_inline(v1);
 }
 
-struct Unk02159e78B *data_02159e78;
-
-s32 data_02144414 = 0x199;
-
 struct Unk02159e7cB *data_02159e7c;
+
+struct Unk02159e78B *data_02159e78;
 
 static inline const struct Unk02130fb0 *func_020d8594_inline(s32 i) {
     return &data_02130fb0[i];
