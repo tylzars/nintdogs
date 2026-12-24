@@ -121,7 +121,7 @@ void func_020cdfd4(s32 a0);
 void func_020ce03c(struct Unk020d5e78 *a0, s32 a1);
 struct Unk0209a128 *func_020ce084(s32 a0);
 void func_020ce0a8(void *a0);
-s32 func_020ce0e8(struct Unk02154228 *a0);
+void func_020ce0e8(struct Unk02154228 *a0);
 void func_020ce118(void *a0);
 struct Unk020ce118 *func_020ce154(s32 a0);
 void func_020ce174(void *a0);

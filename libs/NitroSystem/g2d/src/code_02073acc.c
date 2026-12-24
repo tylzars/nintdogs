@@ -1,7 +1,7 @@
 #include "code_02073acc.h"
 
 // non-matching: size, frame: 12 bytes larger (0x304 vs 0x2f8); 172 words differ (first +0x4)
-s32 func_02073acc(s32 a0, u32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
+s32 func_02073acc(s32 a0, u32 a1, void *a2, s32 a3, void *a4, s32 a5, s32 a6) {
     u32 v1;
     s32 v2;
     u16 v3;

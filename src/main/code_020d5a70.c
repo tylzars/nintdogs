@@ -1,4 +1,8 @@
 #include "main/code_020d5a70.h"
+#include "code_0207e670.h"
+#include "card_removal_handling.h"
+#include "file_archive_access.h"
+#include "code_020bf6c4.h"
 #include "code_02002e40.h"
 #include "code_0200347c.h"
 #include "code_0200412c.h"
@@ -206,6 +210,20 @@ s32 func_020d626c(void) {
     return v1;
 }
 
+void func_020d61fc(void) {
+    s16 v1;
+    s16 *v2;
+
+    for (v1 = 0; v1 < data_02159e74->mUnk_20; v1++) {
+        v2 = func_020449ac(v1);
+        if (v2 != 0) {
+            func_020c7f84(v2);
+            func_02044990((s8) v1);
+        }
+    }
+    func_02089dd0();
+}
+
 // non-matching: size: 8 bytes smaller (0x12c vs 0x134); 33 words differ (first +0x10)
 void func_020d60c8(s32 a0) {
     s32 v1;
@@ -401,6 +419,26 @@ void func_020d5cb8(void) {
 
 s32 func_020d5cb0(void) {
     return 0;
+}
+
+void func_020d5c40(void) {
+    s32 v1;
+
+    if (func_02066568() != 0) {
+        v1 = 0;
+        while (1) {
+            if (v1 == 0 && func_020bf6c4() != 0) {
+                v1 = 1;
+            }
+            if (v1 != 0 && IsMultiBootParentInactive() != 0) {
+                CARD_TerminateForPulledOut();
+            }
+            func_0207eb80(1, 1);
+        }
+    }
+    func_02007040();
+    func_020c665c();
+    func_020c66a8();
 }
 
 void func_020d5c08(void) {

@@ -58,7 +58,7 @@ struct Unk020f73ecY *func_020d5df4(s32 a0, s32 a1);
 void func_020d5e78(s32 a0, s32 a1);
 void func_020d5f94(s32 a0);
 void func_020d60c8(s32 a0);
-s32 func_020d61fc(void);
+void func_020d61fc(void);
 s32 func_020d626c(void);
 void func_020d62d8(s32 a0);
 s32 func_020d6384(void);

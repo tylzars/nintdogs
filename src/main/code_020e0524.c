@@ -174,6 +174,10 @@ void func_020e0dfc(struct Unk020e0dfc *a0) {
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
 }
 
+void func_020e0de4(void) {
+    func_020df848(data_02159e94);
+}
+
 // non-matching: order: 6 words differ (first +0x48)
 void func_020e0cd8(struct Unk0203b934_108 *a0) {
     s32 v1;

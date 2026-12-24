@@ -339,7 +339,7 @@ void func_020bf820(struct Unk020bf820 *a0) {
 }
 
 // non-matching: size: 16 bytes larger (0x16c vs 0x15c); 38 words differ (first +0x8)
-s32 func_020bf6c4(struct Unk020e4538 *a0) {
+s32 func_020bf6c4(void) {
     s32 v1;
 
     v1 = gMultiBootParentActive;

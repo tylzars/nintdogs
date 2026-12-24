@@ -1,4 +1,5 @@
 #include "main/code_020cfe78.h"
+#include "main/code_020d154c.h"
 #include "code_02009688.h"
 #include "code_020230ec.h"
 #include "code_02065134.h"
@@ -38,6 +39,24 @@ void *func_020d08b8(void) {
 
 s32 func_020d08ac(void) {
     return func_020d0cc8();
+}
+
+void func_020d087c(s32 a0, s32 a1, s32 a2) {
+    struct Unk020d154c *v1;
+
+    v1 = func_020d28d8(a0, a1);
+    if (v1->mUnk_10 != 0) {
+        func_020d19c4(v1, a2, 1);
+    }
+}
+
+void func_020d084c(s32 a0, s32 a1, s32 a2) {
+    struct Unk020d154c *v1;
+
+    v1 = func_020d28d8(a0, a1);
+    if (v1->mUnk_10 != 0) {
+        func_020d19c4(v1, a2, 0);
+    }
 }
 
 void func_020d0718(void) {

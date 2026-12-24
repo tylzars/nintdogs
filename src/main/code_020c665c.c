@@ -425,3 +425,8 @@ void func_020c6690(s32 a0) {
 void func_020c6684(void) {
     func_02096d50();
 }
+
+void func_020c665c(void) {
+    func_02006350();
+    func_0200658c();
+}

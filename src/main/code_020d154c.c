@@ -17,6 +17,15 @@
 #include "main/code_020d21e4.h"
 #include "reset_interrupts_halt_5.h"
 
+void func_020d218c(void) {
+    struct Unk020d21e4 *v1;
+
+    v1 = (struct Unk020d21e4 *) data_02159e38->mUnk_141c->mUnk_04;
+    if (((s32 *) v1)[0] == 0 && ((s32 *) v1)[1] == 0) {
+        func_020d21e4(v1);
+    }
+}
+
 // non-matching: frame, pool, regs, order: 156 words differ (first +0x0)
 void func_020d1db0(struct Unk020d154c *a0, s32 a1) {
     s32 v1;
@@ -283,6 +292,10 @@ void func_020d1bd4(s32 a0, s32 a1, s32 a2, s32 a3) {
         return;
     }
     func_020d1cdc(v10, v2, v3);
+}
+
+void func_020d1bc4(s32 a0, s32 a1, s32 a2) {
+    func_020d1bd4(a0, a1, a2, 1);
 }
 
 void func_020d1b74(s32 a0) {

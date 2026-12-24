@@ -366,7 +366,7 @@ void func_02006c64(struct Unk02006cb4 *a0, struct Unk02006c64B *a1) {
 }
 
 // non-matching: order: 1 word differs (first +0x10)
-void func_02006c04(struct Unk02006c04 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
+void func_02006c04(struct Unk02006c04 *a0, void *a1, s32 a2, void *a3, s32 a4, s32 a5) {
     s32 v1;
 
     v1 = a0->mUnk_02;

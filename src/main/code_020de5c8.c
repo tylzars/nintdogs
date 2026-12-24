@@ -1,4 +1,5 @@
 #include "main/code_020de5c8.h"
+#include "code_0208fda4.h"
 #include "code_0200347c.h"
 #include "code_02005a68.h"
 #include "code_02006724.h"
@@ -81,6 +82,10 @@ void func_020dece0(struct Unk020dece0 *a0, s32 a1, s32 a2) {
     }
 }
 
+void func_020decd0(void *a0, s32 a1) {
+    func_020dece0(a0, a1, -1);
+}
+
 void func_020decbc(void *a0, s32 a1) {
     func_020dece0(a0, 0xb, a1);
 }
@@ -95,6 +100,20 @@ s32 func_020dec84(struct Unk0203b934_108 *a0) {
         a0->mUnk_30 = 0;
     }
     return v1;
+}
+
+void func_020dec04(struct Unk0203b934_108 *a0, s32 a1) {
+    a0->mUnk_2c = a1;
+    if (a1 & 1) {
+        func_02003bd4();
+        if ((reg_GX_POWCNT & 0x8000) >> 0xf == 1) {
+            func_0208ff8c(0x28);
+        } else {
+            func_0208ff8c(0x44);
+        }
+    } else if (a1 & 2) {
+        func_02003c00(0x14);
+    }
 }
 
 // non-matching: regs, sched: 3 words differ (first +0x4c)

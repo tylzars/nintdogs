@@ -265,7 +265,7 @@ void func_020e477c(struct Unk020e4538 *a0) {
             }
             break;
         case 2:
-            if (func_020bf6c4(a0) != 0) {
+            if (func_020bf6c4() != 0) {
                 a0->mUnk_20 = 3;
             }
             return;

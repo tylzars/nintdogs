@@ -91,18 +91,18 @@ struct Unk0211cb24 {
 struct Unk02159e9cB {
     /* 00 */ s16 mUnk_00;
     /* 02 */ s16 mUnk_02;
-    /* 04 */ struct Unk0214cf5cB *mUnk_04;
+    /* 04 */ s32 mUnk_04;
     /* 08 */ struct Unk0214cf5cB *mUnk_08;
     /* 0c */ struct Unk0214cf5cB *mUnk_0c;
     /* 10 */ struct Unk0214cf5cB *mUnk_10;
     /* 14 */ struct Unk0214cf5cB *mUnk_14;
-    /* 18 */ struct Unk0214cf5cB *mUnk_18;
-    /* 1c */ struct Unk0214cf5cB *mUnk_1c;
+    /* 18 */ s32 mUnk_18;
+    /* 1c */ s32 mUnk_1c;
     /* 20 */ s32 mUnk_20;
     /* 24 */ s32 mUnk_24;
     /* 28 */ struct Unk0214cf5cB *mUnk_28;
-    /* 2c */ struct Unk0214cf5cB *mUnk_2c;
-    /* 30 */ struct Unk0214cf5cB *mUnk_30;
+    /* 2c */ s32 mUnk_2c;
+    /* 30 */ s32 mUnk_30;
     /* 34 */ s32 mUnk_34;
     /* 38 */ s32 mUnk_38;
 };

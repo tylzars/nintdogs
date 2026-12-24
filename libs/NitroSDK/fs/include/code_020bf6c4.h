@@ -76,7 +76,7 @@ extern struct Unk021556a0 data_021556a0;
 extern struct Unk021556e0 data_021556e0;
 extern s32 gMultiBootParentActive;
 
-s32 func_020bf6c4(struct Unk020e4538 *a0);
+s32 func_020bf6c4(void);
 void func_020bf820(struct Unk020bf820 *a0);
 void func_020bf854(struct Unk020bf854 *a0);
 void func_020bf888(struct Unk020bf888 *a0);

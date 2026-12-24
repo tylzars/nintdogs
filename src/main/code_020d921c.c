@@ -4,6 +4,7 @@
 #include "code_0200c0d8.h"
 #include "main/code_020d7678.h"
 #include "main/code_020d8594.h"
+#include "main/code_020e11cc.h"
 
 // non-matching: size: 4 bytes larger (0x60 vs 0x5c); 16 words differ (first +0x0)
 s32 func_020d9cb4(void) {
@@ -76,6 +77,18 @@ void func_020d9bb0(struct Unk020d9bb0X *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
         *(u16 *) ((u8 *) v2 + 0x18) = *(s16 *) ((u8 *) v2 + 0x18) + 1;
         v2++;
     } while (v3 < 4);
+}
+
+void func_020d9b88(struct Unk020d9b88 *a0, s16 a1, s32 a2, s32 a3) {
+    struct Unk020e3708B *v1;
+    struct Unk020e3708B *v2;
+
+    v1 = &a0->mUnk_18;
+    v1[a1].mUnk_00 = a1;
+    v2 = &v1[a1];
+    v2->mUnk_02 = -2;
+    v2->mUnk_04 = a2;
+    v2->mUnk_06 = a3;
 }
 
 // non-matching: size: 4 bytes smaller (0x118 vs 0x11c); 3 words differ (first +0x10)

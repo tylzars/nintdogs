@@ -320,6 +320,10 @@ void func_020ce118(void *a0) {
     v1->mUnk_6ae = v1->mUnk_6ae | 1;
 }
 
+void func_020ce0e8(struct Unk02154228 *a0) {
+    MIi_CpuCopy16(data_02159e38->mUnk_14dc->mUnk_04, a0, 0x4e38);
+}
+
 void func_020ce0a8(void *a0) {
     struct Unk020ce0a8 *v1;
 

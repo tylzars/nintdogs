@@ -111,7 +111,7 @@ struct Unk02130da4 {
 };
 
 s32 func_020cc580(struct Unk020cc580X *a0);
-s32 func_020cc778(struct Unk020cc580X *a0);
+void func_020cc778(struct Unk020cc580X *a0);
 void func_020ccc5c(struct Unk020ccc5cY *a0);
 void func_020ccd00(struct Unk020ccd00Y *a0, void *a1, s32 a2, s32 a3);
 s32 func_020ccdc8(struct Unk020cbf5c *a0);

@@ -208,6 +208,180 @@ void func_020ccc5c(struct Unk020ccc5cY *a0) {
     } while (v3 < 2);
 }
 
+void func_020cc778(struct Unk020cc580X *a0) {
+    u16 *v1;
+    u32 v2;
+    u32 v4;
+    u32 v5;
+    u32 v3;
+    s32 v6;
+    s32 v7;
+    s32 v8;
+    u16 *v9;
+    s32 v10;
+    s32 v11;
+    u32 v12;
+
+    v10 = 1;
+    v1 = a0->mUnk_38[a0->mUnk_34];
+    v2 = v1[1];
+    v4 = v1[3];
+    v3 = ((u16) (v2 >> 8) << 16) | v1[2];
+    v5 = v2 & 0xff;
+    v12 = v4 & 0xff;
+    v6 = (v4 << 16) | v1[4];
+    v7 = (v1[5] << 16) | v1[6];
+    v8 = (v1[7] << 16) | v1[8];
+
+    switch (v3) {
+        case 0:
+            a0->mUnk_00[0].mUnk_00 = 3;
+            a0->mUnk_00[0].mUnk_02 = v10;
+            a0->mUnk_1a = 0;
+            break;
+        case 1:
+            if (a0->mUnk_1a != 1) {
+                a0->mUnk_00[0].mUnk_02 = 2;
+                for (v11 = 0; v11 < a0->mUnk_58; v11++) {
+                    a0->mUnk_5a[v11] = 0;
+                }
+                a0->mUnk_58 = 0;
+            } else {
+                a0->mUnk_00[0].mUnk_00 = 7;
+                a0->mUnk_0a = a0->mUnk_0c;
+            }
+            break;
+        case 2:
+            if ((a0->mUnk_08 & 2) == 0) {
+                a0->mUnk_00[0].mUnk_00 = 4;
+                a0->mUnk_0a = v4;
+            }
+            break;
+        case 8:
+            a0->mUnk_00[0].mUnk_00 = 4;
+            a0->mUnk_0a = v4;
+            break;
+        case 3:
+            if (v12 != 0 && v12 < 11) {
+                a0->mUnk_04 = ((s16 *) &data_02130da4)[v12];
+            }
+            break;
+        case 4:
+            a0->mUnk_0c = v4;
+            break;
+        case 7:
+            switch (v4) {
+                case 0:
+                    a0->mUnk_00[0].mUnk_02 = 6;
+                    break;
+                case 1:
+                    a0->mUnk_00[0].mUnk_02 = 7;
+                    break;
+                case 2:
+                    a0->mUnk_00[0].mUnk_02 = 8;
+                    break;
+            }
+            break;
+        case 9:
+            a0->mUnk_10 = v10;
+            break;
+        case 0x60000:
+            a0->mUnk_00[0].mUnk_02 = 9;
+            a0->mUnk_1c = v4;
+            break;
+        case 0x10000:
+            a0->mUnk_00[0].mUnk_02 = 4;
+            a0->mUnk_12 = v10;
+            break;
+        case 0x10001:
+            a0->mUnk_00[0].mUnk_02 = 4;
+            a0->mUnk_12 = 2;
+            break;
+        case 0x10002:
+            a0->mUnk_00[0].mUnk_02 = 4;
+            a0->mUnk_12 = 3;
+            break;
+        case 0x10003:
+            a0->mUnk_00[0].mUnk_02 = 4;
+            a0->mUnk_12 = 4;
+            break;
+        case 0x40000:
+            a0->mUnk_08 |= 1;
+            break;
+        case 0x60001:
+            a0->mUnk_00[0].mUnk_02 = 10;
+            a0->mUnk_1c = v4;
+            break;
+        case 0x70000:
+            a0->mUnk_00[0].mUnk_00 = 5;
+            a0->mUnk_00[0].mUnk_02 = 5;
+            a0->mUnk_46 = 2;
+            a0->mUnk_48 = -1;
+            a0->mUnk_4c = v6;
+            a0->mUnk_50 = v7;
+            a0->mUnk_54 = -1;
+            break;
+        case 0x70001:
+            a0->mUnk_00[0].mUnk_00 = 5;
+            a0->mUnk_00[0].mUnk_02 = 5;
+            a0->mUnk_48 = -1;
+            a0->mUnk_46 = 3;
+            a0->mUnk_4c = v6;
+            a0->mUnk_50 = v7;
+            a0->mUnk_54 = v8;
+            break;
+        case 0x70002:
+            a0->mUnk_00[0].mUnk_00 = 5;
+            a0->mUnk_00[0].mUnk_02 = 5;
+            a0->mUnk_46 = v10;
+            a0->mUnk_48 = -1;
+            a0->mUnk_4c = v6;
+            a0->mUnk_50 = -1;
+            a0->mUnk_54 = -1;
+            break;
+        case 0xff0000:
+            a0->mUnk_14 = v12 + 1;
+            break;
+        case 0x30000:
+        case 0x30002:
+        case 0x30003:
+        case 0x30004:
+        case 0x30005:
+        case 0x30006:
+        case 0x30008:
+        case 0x30009:
+        case 0x3000b:
+        case 0x3000d:
+        case 0x3000e:
+        case 0x3000f:
+        case 0x30010:
+        case 0x30011:
+        case 0x30012:
+        case 0x30013:
+        case 0x30014:
+        case 0x30015:
+            v9 = a0->mUnk_28(v3, v12);
+            v10 = 0;
+            a0->mUnk_38[a0->mUnk_34] = (u16 *) (v5 + (u32) a0->mUnk_38[a0->mUnk_34]);
+            a0->mUnk_34++;
+            a0->mUnk_38[a0->mUnk_34] = v9;
+            break;
+    }
+    if (v10 == 0) {
+        return;
+    }
+    a0->mUnk_38[a0->mUnk_34] = (u16 *) (v5 + (u32) a0->mUnk_38[a0->mUnk_34]);
+    switch (v3) {
+        case 0:
+        case 1:
+            v9 = a0->mUnk_38[a0->mUnk_34];
+            if (*v9 == 10) {
+                a0->mUnk_38[a0->mUnk_34] = v9 + 1;
+            }
+            break;
+    }
+}
+
 // non-matching: regs, order: 110 words differ (first +0x10)
 s32 func_020cc580(struct Unk020cc580X *a0) {
     s32 v1;
