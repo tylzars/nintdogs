@@ -42,7 +42,12 @@
 #include "ov005/code_021627bc.h"
 #include "ov005/code_02163474.h"
 
+s32 data_ov005_02165f84 = 0x4cd;
+s32 data_ov005_02165f80 = 0x1c3;
+s32 data_ov005_02165f7c = 0x2800;
+s32 data_ov005_02165f78 = 0x1000;
 s32 data_ov005_02165f74 = 0x99a;
+s32 data_ov005_02165f70 = 0x333;
 
 static inline s32 func_ov005_02165764_inline(s64 a0, s64 a1) {
     return (s32) ((a0 * a1 + 0x800) >> 12);
@@ -416,9 +421,6 @@ void func_ov005_02164d60(struct Unk020b2748 *a0) {
 
 struct Unk021249c8 *data_ov005_02165fac;
 
-s32 data_ov005_02165f70 = 0x333;
-s32 data_ov005_02165f78 = 0x1000;
-
 static inline s32 func_ov005_0216483c_inline(s32 a0, s32 a1) {
     return (s32) (((s64) a0 * a1 + 0x800) >> 12);
 }
@@ -496,7 +498,3 @@ void func_ov005_02164b18(struct Unk021249c8 *a0) {
     v9[1] = v8;
     v9[2] = v8;
 }
-
-s32 data_ov005_02165f7c = 0x2800;
-s32 data_ov005_02165f80 = 0x1c3;
-s32 data_ov005_02165f84 = 0x4cd;

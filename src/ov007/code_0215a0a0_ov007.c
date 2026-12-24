@@ -15,7 +15,8 @@
 #include "code_020c089c.h"
 #include "ov007/code_0215a9cc.h"
 
-struct Unkov007_0215a7d8Y data_ov007_0215e7e4;
+struct Unkov007_0215e7e0 *data_ov007_0215e7e0 = 0;
+struct Unkov007_0215a7d8Y data_ov007_0215e7e4 = {0};
 
 char *data_ov007_0215e410[6] = {"HW_OFF", "HW_ON", "PARENT", "CHILD", "BUSY", "ERROR"};
 
@@ -288,5 +289,3 @@ u8 func_ov007_0215a0a0(u8 a0) {
     }
     return a0;
 }
-
-struct Unkov007_0215e7e0 *data_ov007_0215e7e0;

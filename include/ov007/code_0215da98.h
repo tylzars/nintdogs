@@ -40,16 +40,6 @@ struct Unkov007_0215e8d4B {
 };
 
 extern void *data_ov007_0215e698;
-extern u8 data_ov007_0215e6f0[];
-extern u8 data_ov007_0215e700[];
-extern u8 data_ov007_0215e714[];
-extern u8 data_ov007_0215e730[];
-extern u8 data_ov007_0215e748[];
-extern u8 data_ov007_0215e75c[];
-extern u8 data_ov007_0215e770[];
-extern u8 data_ov007_0215e784[];
-extern u8 data_ov007_0215e79c[];
-extern u8 data_ov007_0215e7b4[];
 extern struct Unkov007_0215e8d4B *data_ov007_0215e8d4;
 
 s32 func_ov007_0215da98(void);

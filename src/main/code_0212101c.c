@@ -52,16 +52,6 @@ const u8 data_021319fc[4] = {0x1c, 0x1d, 0, 0};
 const u8 data_02131a00[2][2][2] = {{{5, 0}, {6, 2}}, {{4, 1}, {7, 3}}};
 const u8 data_02131a08[12] = {8, 9, 0x16, 0x17, 0x18, 0x19, 0x1a, 0x1b, 0x1c, 0x1d, 0x1e, 0x1f};
 
-u8 data_0214b90c[12] = "/birth.bnbl";
-u8 data_0214b918[12] = "/birth.bncl";
-u8 data_0214b924[28] = "/fs_optionBirth.nce.bncd";
-u8 data_0214b940[12] = "/birth.bnll";
-u8 data_0214b94c[28] = "/fs_optionBirth_obj.NCLR";
-u8 data_0214b968[24] = "/fs_optionBirth_bg.NCLR";
-u8 data_0214b980[24] = "/fs_optionBirth_bg.NCGR";
-u8 data_0214b998[24] = "/fs_optionBirth_bg.NSCR";
-u8 data_0214b9b0[20] = "/fs_option_bg.NSCR";
-
 void func_02121430(struct Unk02120a10 *a0) {
     s32 v2;
     long v4;
@@ -190,11 +180,11 @@ void func_0212101c(struct Unk02120a10 *a0) {
     func_020cf170(v1->mUnk_b8);
     *v4 = -2;
     func_020ff1b4(0x15);
-    v9 = func_020ff0dc(0x15, data_0214b90c);
-    v10 = func_020ff0dc(0x15, data_0214b918);
-    v11 = func_020ff0dc(0x15, data_0214b924);
-    v12 = func_020ff0dc(0x15, data_0214b940);
-    v13 = func_020ff0dc(0x15, data_0214b94c);
+    v9 = func_020ff0dc(0x15, (u8 *) "/birth.bnbl");
+    v10 = func_020ff0dc(0x15, (u8 *) "/birth.bncl");
+    v11 = func_020ff0dc(0x15, (u8 *) "/fs_optionBirth.nce.bncd");
+    v12 = func_020ff0dc(0x15, (u8 *) "/birth.bnll");
+    v13 = func_020ff0dc(0x15, (u8 *) "/fs_optionBirth_obj.NCLR");
     func_0210350c(2, v9);
     func_02103540(2, v10);
     func_0210334c(2, v11);
@@ -222,7 +212,8 @@ void func_0212101c(struct Unk02120a10 *a0) {
     func_020f1ba4(0, v12, 0x1f, 3, func_020cbbe8(data_02159e30->mUnk_30, 0x2f77, 0));
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_838 = 4;
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 0;
-    func_020ed458(0x15, data_0214b968, data_0214b980, data_0214b998, data_0214b9b0);
+    func_020ed458(0x15, (u8 *) "/fs_optionBirth_bg.NCLR", (u8 *) "/fs_optionBirth_bg.NCGR",
+                  (u8 *) "/fs_optionBirth_bg.NSCR", (u8 *) "/fs_option_bg.NSCR");
     v20 = 0;
     v21 = 0;
     do {

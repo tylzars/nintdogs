@@ -49,10 +49,3 @@ void func_0211b2d8(struct Unk0211ae3c *a0);
 
 extern const u16 data_02131820[];
 extern const s32 data_02131828[];
-extern u8 data_0214b358[];
-extern u8 data_0214b368[];
-extern u8 data_0214b378[];
-extern u8 data_0214b390[];
-extern u8 data_0214b3a4[];
-extern u8 data_0214b3b8[];
-extern u8 data_0214b3d0[];

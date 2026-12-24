@@ -42,12 +42,12 @@
 const u8 data_ov005_02165e48[16] = "shwater_in";
 const u8 data_ov005_02165e58[16] = "shwater_out";
 s32 data_ov005_02165f38 = 0x3000;
-s32 data_ov005_02165f3c = 0x4cd;
-s32 data_ov005_02165f40 = 0xf000;
-s32 data_ov005_02165f44 = 0x5000;
-s32 data_ov005_02165f48 = 0x99a;
 s32 data_ov005_02165f4c = 0x1000;
-u8 data_ov005_02165f5c[20] = "%s:shower_a.nsbta";
+s32 data_ov005_02165f48 = 0x99a;
+s32 data_ov005_02165f44 = 0x5000;
+s32 data_ov005_02165f40 = 0xf000;
+s32 data_ov005_02165f3c = 0x4cd;
+u8 data_ov005_02165f5c[] = "%s:shower_a.nsbta";
 
 s32 data_ov005_02165fa8;
 

@@ -40,10 +40,6 @@
 #include "code_0209a3ac.h"
 #include "code_0209a094.h"
 
-u8 data_021479b8[16] = "/count_txt.bncl";
-u8 data_021479c8[20] = "/count_txt.nce.bncd";
-u8 data_021479dc[16] = "/count_txt.NCLR";
-
 struct Unk02144f7cB data_02147998 = {(s32(*)()) func_0210b284, (s32(*)()) func_0210b280, (s32(*)()) func_0210b27c,
                                      (s32(*)()) func_0210b278, (s32(*)()) func_0210b274, (s32(*)()) func_0210b1f0,
                                      (s32(*)()) func_0210b1d8, (s32(*)()) func_0210b1c0};
@@ -66,9 +62,9 @@ void func_0210b284(struct Unk0210b284 *a0) {
 
     a0->mUnk_04 = 0;
     a0->mUnk_00 = 0;
-    v1 = func_020ff0dc(0, data_021479b8);
-    v2 = func_020ff0dc(0, data_021479c8);
-    v3 = func_020ff0dc(0, data_021479dc);
+    v1 = func_020ff0dc(0, (u8 *) "/count_txt.bncl");
+    v2 = func_020ff0dc(0, (u8 *) "/count_txt.nce.bncd");
+    v3 = func_020ff0dc(0, (u8 *) "/count_txt.NCLR");
     func_0210350c(0, 0);
     func_02103540(0, v1);
     func_0210334c(0, v2);

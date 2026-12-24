@@ -20,6 +20,15 @@
 #include "main/code_02102570.h"
 #include "main/code_02102e30.h"
 
+#pragma explicit_zero_data on
+u16 data_0214641c[1] = {0};
+u16 data_0214640c[1] = {0};
+u16 data_02146410[1] = {0};
+u16 data_02146408[1] = {0};
+u16 data_02146418[1] = {0};
+u16 data_02146414[1] = {0};
+#pragma explicit_zero_data reset
+
 u16 data_02146424[2] = {0x304b};
 
 u16 data_021466c0[2] = {0x305e};
@@ -399,62 +408,39 @@ struct Unk0215a020 data_02146aec[21] = {
     {data_02146520, data_0214651c}, {data_02146518, data_02146514}, {data_02146510, data_02146500},
     {data_02146504, data_02146600}, {data_0214660c, data_021464fc}, {data_021464f8, data_021464f4},
     {data_021464f0, data_021464ec}, {data_021464e8, data_021464e4}, {data_021464e0, data_021464dc},
-    {data_021464d8, data_021464d4}, {data_021464d0, data_021464cc}, {L"", L""},
+    {data_021464d8, data_021464d4}, {data_021464d0, data_021464cc}, {data_02146418, data_02146414},
 };
 
 struct Unk0215a020 data_02146b94[23] = {
-    {data_021464bc, data_021464b8},
-    {data_0214656c, data_021464b0},
-    {data_021464ac, data_021464a8},
-    {data_021464a4, data_02146450},
-    {data_0214649c, data_02146498},
-    {data_02146494, data_02146490},
-    {data_02146484, data_02146488},
-    {data_02146508, data_02146680},
-    {data_0214647c, data_02146478},
-    {data_02146474, data_02146470},
-    {data_0214646c, data_02146468},
-    {data_021464c8, data_02146430},
-    {data_0214645c, data_021464b4},
-    {data_02146454, data_02146440},
-    {data_02146448, data_0214644c},
-    {data_0214648c, data_021466e0},
-    {data_0214643c, data_02146438},
-    {data_02146434, data_02146588},
-    {data_02146458, data_02146444},
-    {data_02146480, data_021466e8},
-    {data_02146420, data_02146464},
-    {data_0214642c, data_02146700},
-    {L"", L""},
+    {data_021464bc, data_021464b8}, {data_0214656c, data_021464b0}, {data_021464ac, data_021464a8},
+    {data_021464a4, data_02146450}, {data_0214649c, data_02146498}, {data_02146494, data_02146490},
+    {data_02146484, data_02146488}, {data_02146508, data_02146680}, {data_0214647c, data_02146478},
+    {data_02146474, data_02146470}, {data_0214646c, data_02146468}, {data_021464c8, data_02146430},
+    {data_0214645c, data_021464b4}, {data_02146454, data_02146440}, {data_02146448, data_0214644c},
+    {data_0214648c, data_021466e0}, {data_0214643c, data_02146438}, {data_02146434, data_02146588},
+    {data_02146458, data_02146444}, {data_02146480, data_021466e8}, {data_02146420, data_02146464},
+    {data_0214642c, data_02146700}, {data_02146410, data_0214640c},
 };
 
 struct Unk0215a020 data_02146c4c[52] = {
-    {data_02146424, data_02146428}, {data_02146580, data_021464c0},
-    {data_021466fc, data_021466f8}, {data_021466f4, data_021466f0},
-    {data_021466ec, data_02146574}, {data_021466e4, data_02146570},
-    {data_021466dc, data_021466d8}, {data_021466d4, data_021466d0},
-    {data_021466cc, data_021466c8}, {data_021466c4, data_021466c0},
-    {data_021466bc, data_021466b8}, {data_021466b4, data_021466b0},
-    {data_021466ac, data_021466a8}, {data_021466a4, data_021466a0},
-    {data_0214669c, data_02146698}, {data_02146694, data_02146690},
-    {data_0214668c, data_02146688}, {data_02146684, data_02146540},
-    {data_0214667c, data_02146678}, {data_02146674, data_02146670},
-    {data_0214666c, data_02146668}, {data_02146664, data_02146660},
-    {data_0214665c, data_02146658}, {data_02146654, data_02146650},
-    {data_0214664c, data_02146648}, {data_02146644, data_02146640},
-    {data_0214663c, data_02146638}, {data_02146634, data_02146630},
-    {data_0214662c, data_02146628}, {data_02146624, data_02146620},
-    {data_0214661c, data_02146618}, {data_02146614, data_02146610},
-    {data_0214650c, data_02146590}, {data_02146604, data_02146608},
-    {data_021465fc, data_021465f8}, {data_021465f4, data_021465f0},
-    {data_021465ec, data_021465e8}, {data_021465e4, data_021465e0},
-    {data_021465dc, data_021465d8}, {data_021465d4, data_021465d0},
-    {data_021465cc, data_021465c8}, {data_021465c4, data_021465c0},
-    {data_021465bc, data_021465b8}, {data_021465b4, data_021465b0},
-    {data_021465ac, data_021465a8}, {data_021465a4, data_021465a0},
-    {data_0214659c, data_02146598}, {data_021464c4, data_02146594},
-    {data_0214658c, data_02146704}, {data_02146584, data_02146460},
-    {data_0214657c, data_02146578}, {L"", L""},
+    {data_02146424, data_02146428}, {data_02146580, data_021464c0}, {data_021466fc, data_021466f8},
+    {data_021466f4, data_021466f0}, {data_021466ec, data_02146574}, {data_021466e4, data_02146570},
+    {data_021466dc, data_021466d8}, {data_021466d4, data_021466d0}, {data_021466cc, data_021466c8},
+    {data_021466c4, data_021466c0}, {data_021466bc, data_021466b8}, {data_021466b4, data_021466b0},
+    {data_021466ac, data_021466a8}, {data_021466a4, data_021466a0}, {data_0214669c, data_02146698},
+    {data_02146694, data_02146690}, {data_0214668c, data_02146688}, {data_02146684, data_02146540},
+    {data_0214667c, data_02146678}, {data_02146674, data_02146670}, {data_0214666c, data_02146668},
+    {data_02146664, data_02146660}, {data_0214665c, data_02146658}, {data_02146654, data_02146650},
+    {data_0214664c, data_02146648}, {data_02146644, data_02146640}, {data_0214663c, data_02146638},
+    {data_02146634, data_02146630}, {data_0214662c, data_02146628}, {data_02146624, data_02146620},
+    {data_0214661c, data_02146618}, {data_02146614, data_02146610}, {data_0214650c, data_02146590},
+    {data_02146604, data_02146608}, {data_021465fc, data_021465f8}, {data_021465f4, data_021465f0},
+    {data_021465ec, data_021465e8}, {data_021465e4, data_021465e0}, {data_021465dc, data_021465d8},
+    {data_021465d4, data_021465d0}, {data_021465cc, data_021465c8}, {data_021465c4, data_021465c0},
+    {data_021465bc, data_021465b8}, {data_021465b4, data_021465b0}, {data_021465ac, data_021465a8},
+    {data_021465a4, data_021465a0}, {data_0214659c, data_02146598}, {data_021464c4, data_02146594},
+    {data_0214658c, data_02146704}, {data_02146584, data_02146460}, {data_0214657c, data_02146578},
+    {data_02146408, data_0214641c},
 };
 
 u16 data_021467e8[56] = {0,      0,      0x0020, 0,      0x0031, 0x0032, 0x0033, 0x0034, 0x0035, 0x0036, 0x0037, 0x0038,

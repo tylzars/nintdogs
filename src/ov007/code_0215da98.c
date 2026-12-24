@@ -28,17 +28,6 @@
 #include "vram_transfer_queue.h"
 #include "registers.h"
 
-void *data_ov007_0215e698 = "NRL";
-u8 data_ov007_0215e6f0[16] = "2D/Relay2D.narc";
-u8 data_ov007_0215e700[20] = "%s:JPRelay_d.bncl";
-u8 data_ov007_0215e714[28] = "%s:JPRelay_d_obj.nce.bncd";
-u8 data_ov007_0215e730[24] = "%s:JPRelay_d_obj.NCLR";
-u8 data_ov007_0215e748[20] = "%s:JPRelay_u.NSCR";
-u8 data_ov007_0215e75c[20] = "%s:JPRelay_u.NCGR";
-u8 data_ov007_0215e770[20] = "%s:JPRelay_u.NCLR";
-u8 data_ov007_0215e784[24] = "%s:JPRelay_d_bg.NSCR";
-u8 data_ov007_0215e79c[24] = "%s:JPRelay_d_bg.NCGR";
-u8 data_ov007_0215e7b4[24] = "%s:JPRelay_d_bg.NCLR";
 struct Unkov007_0215e8d4B *data_ov007_0215e8d4;
 
 static inline struct Unkov007_0215de54B *func_ov007_0215de54_inline(struct Unkov007_0215de54 *a0, s32 a1) {
@@ -78,29 +67,29 @@ void func_ov007_0215de54(s32 *a0) {
     struct Unkov006_02162ef8C *b44;
     u8 b48[64];
 
-    func_020c78f4(a0, data_ov007_0215e698, data_ov007_0215e6f0);
+    func_020c78f4(a0, data_ov007_0215e698, (u8 *) "2D/Relay2D.narc");
     v1 = func_020038a8(a0, 0x68);
     data_ov007_0215e8d4 = v1;
     v1->mUnk_0c = a0;
-    func_0205ece8(b48, 0x40, data_ov007_0215e700, data_ov007_0215e698);
+    func_0205ece8(b48, 0x40, (u8 *) "%s:JPRelay_d.bncl", data_ov007_0215e698);
     v2 = func_0207e0d0((u8 *) b48);
-    func_0205ece8(b48, 0x40, data_ov007_0215e714, data_ov007_0215e698);
+    func_0205ece8(b48, 0x40, (u8 *) "%s:JPRelay_d_obj.nce.bncd", data_ov007_0215e698);
     v3 = func_0207e0d0(b48);
-    func_0205ece8(b48, 0x40, data_ov007_0215e730, data_ov007_0215e698);
+    func_0205ece8(b48, 0x40, (u8 *) "%s:JPRelay_d_obj.NCLR", data_ov007_0215e698);
     v4 = func_0207e0d0(b48);
     data_ov007_0215e8d4->mUnk_60 = v3;
     data_ov007_0215e8d4->mUnk_64 = (struct Unk020fbde0 *) v2;
-    func_0205ece8(b48, 0x40, data_ov007_0215e748, data_ov007_0215e698);
+    func_0205ece8(b48, 0x40, (u8 *) "%s:JPRelay_u.NSCR", data_ov007_0215e698);
     v5 = func_0207e0d0(b48);
-    func_0205ece8(b48, 0x40, data_ov007_0215e75c, data_ov007_0215e698);
+    func_0205ece8(b48, 0x40, (u8 *) "%s:JPRelay_u.NCGR", data_ov007_0215e698);
     v6 = func_0207e0d0(b48);
-    func_0205ece8(b48, 0x40, data_ov007_0215e770, data_ov007_0215e698);
+    func_0205ece8(b48, 0x40, (u8 *) "%s:JPRelay_u.NCLR", data_ov007_0215e698);
     v7 = func_0207e0d0(b48);
-    func_0205ece8(b48, 0x40, data_ov007_0215e784, data_ov007_0215e698);
+    func_0205ece8(b48, 0x40, (u8 *) "%s:JPRelay_d_bg.NSCR", data_ov007_0215e698);
     v8 = func_0207e0d0(b48);
-    func_0205ece8(b48, 0x40, data_ov007_0215e79c, data_ov007_0215e698);
+    func_0205ece8(b48, 0x40, (u8 *) "%s:JPRelay_d_bg.NCGR", data_ov007_0215e698);
     v9 = func_0207e0d0(b48);
-    func_0205ece8(b48, 0x40, data_ov007_0215e7b4, data_ov007_0215e698);
+    func_0205ece8(b48, 0x40, (u8 *) "%s:JPRelay_d_bg.NCLR", data_ov007_0215e698);
     v10 = func_0207e0d0((u8 *) b48);
     NNS_G2dGetUnpackedScreenData(v5, (NNSG2dBinaryBlockHeader **) &b40);
     func_02073978(v6, (struct Unk0214cf5cB **) &b32);
@@ -162,6 +151,8 @@ void func_ov007_0215de54(s32 *a0) {
     reg_G2_BLDCNT = 0;
     reg_G2S_DB_BLDCNT = 0;
 }
+
+void *data_ov007_0215e698 = "NRL";
 
 s32 func_ov007_0215da98(void) {
     struct Unkov007_0215e8d4B *v1;
@@ -267,5 +258,3 @@ s32 func_ov007_0215da98(void) {
     v27 = data_ov007_0215e8d4;
     return func_020fbe04(v27->mUnk_60, v27->mUnk_64, func_ov007_0215d6cc(), &b8, 0, 0x20);
 }
-
-char data_ov007_0215e69c[] = "NRL";

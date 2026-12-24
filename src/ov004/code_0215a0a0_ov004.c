@@ -55,15 +55,6 @@
 #include "main/code_020fbc5c.h"
 #include "code_020142a4.h"
 
-u8 data_ov004_0216e1d8[36] = "TakeWalk/Map2D/block_map_obj.bnbl";
-u8 data_ov004_0216e1fc[36] = "TakeWalk/Map2D/block_map_obj.bncl";
-u8 data_ov004_0216e220[40] = "TakeWalk/Map2D/block_map_obj.nce.bncd";
-u8 data_ov004_0216e248[36] = "TakeWalk/Map2D/block_map_obj.NCLR";
-u8 data_ov004_0216e26c[32] = "TakeWalk/Map2D/block_map%s.NSCR";
-u8 data_ov004_0216e28c[36] = "TakeWalk/Map2D/block_map_mark.NSCR";
-u8 data_ov004_0216e2b0[32] = "TakeWalk/Map2D/block_map.NCGR";
-u8 data_ov004_0216e2d0[32] = "TakeWalk/Map2D/block_map.NCLR";
-
 static inline u16 func_ov004_02161a8c_inline(u32 a0) {
     s32 v1 = data_ov004_0216e3c0->mUnk_36c0 * 0x10dcd + 1;
 
@@ -272,7 +263,7 @@ void func_ov004_02161a8c(void *a0) {
     }
 }
 
-const struct Unkov004_02161208W data_ov004_0216ddcc[4] = {{0, 0}, {0x20, 0}, {0, 0x18}, {0x20, 0x18}};
+const u8 data_ov004_0216ddd4[8] = {0, 5, 9, 9, 6, 0x12, 4, 7};
 
 static inline u16 func_ov004_021615b0_inline(s32 a0) {
     struct Unkov004_0216e3c0B *v1;
@@ -476,10 +467,11 @@ void func_ov004_02161208(void) {
     }
 }
 
-const s8 data_ov004_0216ddc4[7] = {0, 1, 1, 2, 2, 3, 3};
-const struct Unkov004_02161208V data_ov004_0216dde8 = {{0x48, 5, 10, 10, 10, 10, 5, 4}, 2, 1};
-const struct Unkov004_0216ddf4 data_ov004_0216ddf4[6] = {
-    {{4, 5, 2, 3}}, {{4, 5, 6, 3}}, {{0, 5, 6, 7}}, {{0, 1, 6, 7}}, {{0, 1, 2, 7}}, {{4, 1, 2, 3}},
+const u8 data_ov004_0216ddbc[7] = {0, 3, 5, 7, 9, 0xb, 0xd};
+const struct Unkov004_0216dddc data_ov004_0216dddc[5] = {{0, 0}, {-1, 0}, {1, 0}, {0, -1}, {0, 1}};
+const s8 data_ov004_0216de0c[6][2][2] = {
+    {{1, -1}, {-1, -1}}, {{-1, -1}, {2, 7}}, {{3, 4}, {-1, -1}},
+    {{-1, -1}, {4, 5}},  {{5, 6}, {-1, -1}}, {{-1, -1}, {0, -1}},
 };
 
 struct Unkov004_02160654 data_ov004_0216e0f0 = {
@@ -1171,7 +1163,7 @@ void func_ov004_0215f9ec(u8 a0, u8 a1) {
     }
 }
 
-const struct Unkov004_0216dddc data_ov004_0216dddc[5] = {{0, 0}, {-1, 0}, {1, 0}, {0, -1}, {0, 1}};
+const struct Unkov004_02161208V data_ov004_0216dde8 = {{0x48, 5, 10, 10, 10, 10, 5, 4}, 2, 1};
 
 static inline s32 func_ov004_0215ee0c_inline(u8 a0, u8 a1) {
     if (a0 < 0x20) {
@@ -1343,7 +1335,7 @@ void func_ov004_0215ee0c(u8 *a0, u8 *a1, u8 a2, u8 a3) {
     }
 }
 
-const u8 data_ov004_0216ddbc[8] = {0, 3, 5, 7, 9, 0xb, 0xd, 0};
+const s8 data_ov004_0216ddc4[7] = {0, 1, 1, 2, 2, 3, 3};
 
 s32 func_ov004_0215ecdc(void) {
     s32 v1;
@@ -1819,7 +1811,7 @@ void func_ov004_0215df60(void) {
     }
 }
 
-const u8 data_ov004_0216ddd4[8] = {0, 5, 9, 9, 6, 0x12, 4, 7};
+const struct Unkov004_02161208W data_ov004_0216ddcc[4] = {{0, 0}, {0x20, 0}, {0, 0x18}, {0x20, 0x18}};
 
 static inline s32 func_ov004_0215d640_inline2(s32 a0) {
     return a0 > 0 ? a0 : -a0;
@@ -3388,9 +3380,8 @@ s32 func_ov004_0215a0a0(void) {
     return (u16) data_ov004_0216e3c0->mUnk_36c4->mUnk_2314;
 }
 
-const s8 data_ov004_0216de0c[6][2][2] = {
-    {{1, -1}, {-1, -1}}, {{-1, -1}, {2, 7}}, {{3, 4}, {-1, -1}},
-    {{-1, -1}, {4, 5}},  {{5, 6}, {-1, -1}}, {{-1, -1}, {0, -1}},
+const struct Unkov004_0216ddf4 data_ov004_0216ddf4[6] = {
+    {{4, 5, 2, 3}}, {{4, 5, 6, 3}}, {{0, 5, 6, 7}}, {{0, 1, 6, 7}}, {{0, 1, 2, 7}}, {{4, 1, 2, 3}},
 };
 struct Unkov004_0215a948Z data_ov004_0216dfcc = {{0, 0, 0, 0, 1, 1, 2, 2}};
 struct Unkov004_0216e3c0B *data_ov004_0216e3c0;

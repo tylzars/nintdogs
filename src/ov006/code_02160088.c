@@ -395,8 +395,6 @@ void func_ov006_02161bdc(u8 **a0, struct Unkov006_021640e0B *a1, s32 a2, s32 a3)
 }
 
 char *data_ov006_02163f20 = "NAG";
-u8 data_ov006_02163f24[24] = "%s:Ag_Seesaw_b.nsbmd";
-u8 data_ov006_02163f3c[24] = "%s:Ag_Seesaw_a.nsbmd";
 
 void func_ov006_02161858(struct Unkov006_02160774_109 *a0, s32 *a1, struct Unkov006_02160774W *a2, s32 a3) {
     struct Unkov006_021613b4X *v1;
@@ -430,9 +428,9 @@ void func_ov006_02161858(struct Unkov006_02160774_109 *a0, s32 *a1, struct Unkov
     if (v1 == 0) {
         return;
     }
-    func_0205ece8(b0, 0x40, data_ov006_02163f24, data_ov006_02163f20);
+    func_0205ece8(b0, 0x40, (u8 *) "%s:Ag_Seesaw_b.nsbmd", data_ov006_02163f20);
     v2 = func_020ca3a8(a1, func_0207e0d0(b0));
-    func_0205ece8(b0, 0x40, data_ov006_02163f3c, data_ov006_02163f20);
+    func_0205ece8(b0, 0x40, (u8 *) "%s:Ag_Seesaw_a.nsbmd", data_ov006_02163f20);
     v3 = func_020ca3a8(a1, func_0207e0d0(b0));
     v1->mUnk_58 = (struct Unkov006_021610a8V *) func_020caa6c(a1, 0x88, v2);
     v1->mUnk_5c = (struct Unkov006_021610a8V *) func_020caa6c(a1, 0x88, v3);

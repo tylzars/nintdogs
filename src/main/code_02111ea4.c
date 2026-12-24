@@ -371,9 +371,9 @@ s32 func_02111ea4(s32 a0) {
 }
 
 #pragma explicit_zero_data on
+s8 data_027c0bb8 = 0;
 s8 data_027c0bb0 = 0;
 u8 data_027c0bb4 = 0;
-s8 data_027c0bb8 = 0;
 struct Unk027c0bbc data_027c0bbc = {0};
 u32 data_027c0bc0 = 0;
 s32 data_027c0bc4 = 0;

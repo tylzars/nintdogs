@@ -62,21 +62,11 @@ struct Unk02145f98B data_0214b9c4 = {0,
                                      (s32(*)()) func_02121608};
 
 const u8 data_02131a14[4] = {0, 1, 2, 0};
-const u8 data_02131a18[4] = {0, 1, 2, 0};
-const u8 data_02131a1c[4] = {3, 4, 5, 0};
 const u8 data_02131a20[4] = {7, 0xc, 0x11, 0};
+const u8 data_02131a1c[4] = {3, 4, 5, 0};
+const u8 data_02131a18[4] = {0, 1, 2, 0};
 const u8 data_02131a24[4][2] = {{6, 7}, {0xb, 0xc}, {0x10, 0x11}, {0, 0}};
 const u8 data_02131a2c[4][3] = {{3, 4, 5}, {8, 9, 0xa}, {0xd, 0xe, 0xf}, {0, 0, 0}};
-
-u8 data_0214b9f8[16] = "/dogReport.bnbl";
-u8 data_0214ba08[16] = "/dogReport.bncl";
-u8 data_0214ba18[28] = "/fs_dogReport_obj.nce.bncd";
-u8 data_0214ba34[16] = "/dogReport.bnll";
-u8 data_0214ba44[24] = "/fs_dogReport_obj.NCLR";
-u8 data_0214ba5c[24] = "/fs_dogReport_bg.NCLR";
-u8 data_0214ba74[24] = "/fs_dogReport_bg.NCGR";
-
-u8 data_0214ba90[24] = "/fs_dogReport_bg.NSCR";
 
 void func_0212172c(struct Unk02120a10 *a0) {
     struct Unk020cf098 *v1;
@@ -127,11 +117,11 @@ void func_0212172c(struct Unk02120a10 *a0) {
     a0->mUnk_04 = a0->mUnk_00;
     a0->mUnk_1d08 = -2;
     func_020ff1b4(0x41);
-    v2 = func_020ff0dc(0x41, data_0214b9f8);
-    v3 = func_020ff0dc(0x41, data_0214ba08);
-    v4 = func_020ff0dc(0x41, data_0214ba18);
-    v5 = func_020ff0dc(0x41, data_0214ba34);
-    v6 = func_020ff0dc(0x41, data_0214ba44);
+    v2 = func_020ff0dc(0x41, (u8 *) "/dogReport.bnbl");
+    v3 = func_020ff0dc(0x41, (u8 *) "/dogReport.bncl");
+    v4 = func_020ff0dc(0x41, (u8 *) "/fs_dogReport_obj.nce.bncd");
+    v5 = func_020ff0dc(0x41, (u8 *) "/dogReport.bnll");
+    v6 = func_020ff0dc(0x41, (u8 *) "/fs_dogReport_obj.NCLR");
     func_0210350c(2, v2);
     func_02103540(2, v3);
     func_0210334c(2, v4);
@@ -218,7 +208,8 @@ void func_0212172c(struct Unk02120a10 *a0) {
     } while (v34 < 3);
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_838 = 3;
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 0;
-    func_020ed458(0x41, data_0214ba5c, data_0214ba74, (u8 *) "", data_0214ba90);
+    func_020ed458(0x41, (u8 *) "/fs_dogReport_bg.NCLR", (u8 *) "/fs_dogReport_bg.NCGR", (u8 *) "",
+                  (u8 *) "/fs_dogReport_bg.NSCR");
 }
 
 void func_02121728(void) {}

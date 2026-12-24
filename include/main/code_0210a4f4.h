@@ -94,9 +94,6 @@ struct Unk0210b7f8 {
 
 extern struct Unk02145f98B data_02147964;
 extern s32 data_0214795c;
-extern u8 data_021479b8[];
-extern u8 data_021479c8[];
-extern u8 data_021479dc[];
 extern s32 data_0215a030;
 extern s32 data_0215a034;
 extern struct Unk02144f7cB data_02147998;

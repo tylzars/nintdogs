@@ -338,8 +338,6 @@ struct Unkov006_021640e0 {
 };
 
 extern char *data_ov006_02163f20;
-extern u8 data_ov006_02163f24[];
-extern u8 data_ov006_02163f3c[];
 extern s32 data_ov006_021640c0[];
 extern struct Unkov006_02161f1cV data_ov006_021640e0[8];
 
