@@ -252,21 +252,21 @@ void func_020f4afc(void) {
 }
 
 // non-matching: order: 37 words differ (first +0x6c)
-void func_020f49e0(s32 a0) {
+void func_020f49e0(struct Unk020f3c6c *a0) {
     struct Unk0209f304_108 *v1;
     struct Unk0209f304_108 *v2;
 
-    if (func_02107d0c((struct Unk02107b64 *) (a0 + 0x6c)) != 0) {
+    if (func_02107d0c(&a0->mUnk_6c) != 0) {
         data_02159eb4->mUnk_48bc = 1;
         return;
     }
-    if (func_02107d0c((struct Unk02107b64 *) (a0 + 0xa8)) != 0) {
+    if (func_02107d0c(&a0->mUnk_a8) != 0) {
         data_02159eb4->mUnk_48bc = 1;
         return;
     }
-    if (func_02107d0c((struct Unk02107b64 *) (a0 + 0xe4)) == 0) {
-        if (func_02107d0c((struct Unk02107b64 *) (a0 + 0x120)) == 0) {
-            if (func_02107d0c((struct Unk02107b64 *) (a0 + 0x15c)) == 0) {
+    if (func_02107d0c(&a0->mUnk_e4) == 0) {
+        if (func_02107d0c(&a0->mUnk_120) == 0) {
+            if (func_02107d0c(&a0->mUnk_15c) == 0) {
                 return;
             }
             data_02159eb4->mUnk_4858 = 0;

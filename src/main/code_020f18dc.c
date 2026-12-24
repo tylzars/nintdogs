@@ -185,7 +185,7 @@ void func_020f2038(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     *(s32 *) ((u8 *) v2 + 0x38) = 1;
 }
 
-s32 func_020f1f90(s32 a0, s32 a1, struct Unk020fdfd4 *a2, u16 a3, u16 a4, u16 a5, u16 a6, u16 a7, u16 a8, u16 a9) {
+s32 func_020f1f90(s32 a0, s32 a1, u16 *a2, u16 a3, u16 a4, u16 a5, u16 a6, u16 a7, u16 a8, u16 a9) {
     s32 v1;
     s32 v2;
     struct Unk020f1e64 *v3;
@@ -205,7 +205,7 @@ s32 func_020f1f90(s32 a0, s32 a1, struct Unk020fdfd4 *a2, u16 a3, u16 a4, u16 a5
             v4 = &v3->mUnk_18;
             v4->mUnk_08 = a3;
             v4->mUnk_0a = a4;
-            v4->mUnk_04 = (u16 *) a2;
+            v4->mUnk_04 = a2;
             v4->mUnk_1e = a8;
             v4->mUnk_1c = a7;
             v4->mUnk_24 = a9;

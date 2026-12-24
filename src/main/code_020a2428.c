@@ -321,7 +321,7 @@ void func_020a2428(struct Unk020a2428 *a0, s32 a1) {
             func_02102d24(2, 5, 0);
             func_02102d24(2, 6, 0);
             func_02102d24(2, 7, 0);
-            func_020ed2fc((struct Unk020ff1b4Y *) 0x2e, data_0213e2a0, 2);
+            func_020ed2fc(0x2e, data_0213e2a0, 2);
             func_020a3908(a0);
             return;
         case 7:
@@ -424,7 +424,7 @@ void func_020a2428(struct Unk020a2428 *a0, s32 a1) {
             if (func_02003a50() == 0) {
                 return;
             }
-            func_020ed370((struct Unk020ff1b4Y *) 0x37, data_0213e2c0, data_0213e2e0, data_0213e300, data_0213e320);
+            func_020ed370(0x37, data_0213e2c0, data_0213e2e0, data_0213e300, data_0213e320);
             func_02003db4(0xa);
             v52 = a0->mUnk_1c;
             switch (v52) {
@@ -457,7 +457,7 @@ void func_020a2428(struct Unk020a2428 *a0, s32 a1) {
             if (func_02003a50() == 0) {
                 return;
             }
-            func_020ed370((struct Unk020ff1b4Y *) 0x36, data_0213e340, data_0213e358, data_0213e370, data_0213e388);
+            func_020ed370(0x36, data_0213e340, data_0213e358, data_0213e370, data_0213e388);
             func_02003db4(0xa);
             func_020d5cb8();
             a0->mUnk_20 = 0xc;

@@ -34,14 +34,14 @@ void func_0209e17c(struct Unk0209ff1cX *a0) {
     s32 v7;
     s32 v8;
     s32 v9;
-    struct Unk020ff1b4Y *v10;
+    s32 v10;
     NNSG2dBinaryFileHeader *v11;
     void *v12;
     NNSG2dBinaryFileHeader *v13;
     void *v14;
     NNSG2dBinaryFileHeader *v15;
     u32 v16;
-    struct Unk020ff1b4Y *v17;
+    s32 v17;
     struct Unk0209e17cC *v18;
     u8 *v19;
     s32 v20;
@@ -108,46 +108,46 @@ void func_0209e17c(struct Unk0209ff1cX *a0) {
     v6 = v2->mUnk_00;
     switch (v6) {
         case 0:
-            func_020ff1b4((struct Unk020ff1b4Y *) 1);
-            func_020ff1b4((struct Unk020ff1b4Y *) 2);
-            func_020ff1b4((struct Unk020ff1b4Y *) 4);
-            func_020ff1b4((struct Unk020ff1b4Y *) 5);
-            func_020ff1b4((struct Unk020ff1b4Y *) 7);
-            func_020ff1b4((struct Unk020ff1b4Y *) 3);
+            func_020ff1b4(1);
+            func_020ff1b4(2);
+            func_020ff1b4(4);
+            func_020ff1b4(5);
+            func_020ff1b4(7);
+            func_020ff1b4(3);
             a0->mUnk_934 = 0x1d;
             break;
         case 1:
-            func_020ff1b4((struct Unk020ff1b4Y *) 1);
-            func_020ff1b4((struct Unk020ff1b4Y *) 2);
-            func_020ff1b4((struct Unk020ff1b4Y *) 4);
-            func_020ff1b4((struct Unk020ff1b4Y *) 5);
-            func_020ff1b4((struct Unk020ff1b4Y *) 7);
-            func_020ff1b4((struct Unk020ff1b4Y *) 3);
+            func_020ff1b4(1);
+            func_020ff1b4(2);
+            func_020ff1b4(4);
+            func_020ff1b4(5);
+            func_020ff1b4(7);
+            func_020ff1b4(3);
             a0->mUnk_934 = 0x1e;
             break;
         case 2:
             v7 = v2->mUnk_04;
             switch (v7) {
                 case 0:
-                    func_020ff1b4((struct Unk020ff1b4Y *) 1);
+                    func_020ff1b4(1);
                     break;
                 case 1:
-                    func_020ff1b4((struct Unk020ff1b4Y *) 2);
+                    func_020ff1b4(2);
                     break;
                 case 2:
-                    func_020ff1b4((struct Unk020ff1b4Y *) 3);
+                    func_020ff1b4(3);
                     break;
                 case 3:
-                    func_020ff1b4((struct Unk020ff1b4Y *) 4);
+                    func_020ff1b4(4);
                     break;
                 case 4:
-                    func_020ff1b4((struct Unk020ff1b4Y *) 5);
+                    func_020ff1b4(5);
                     break;
                 case 5:
-                    func_020ff1b4((struct Unk020ff1b4Y *) 6);
+                    func_020ff1b4(6);
                     break;
                 case 6:
-                    func_020ff1b4((struct Unk020ff1b4Y *) 7);
+                    func_020ff1b4(7);
                     break;
             }
             a0->mUnk_934 = 0x1f;
@@ -169,7 +169,7 @@ void func_0209e17c(struct Unk0209ff1cX *a0) {
             a0->mUnk_934 = 0x21;
             break;
     }
-    v10 = (struct Unk020ff1b4Y *) (a0->mUnk_934);
+    v10 = a0->mUnk_934;
     func_020ff1b4(v10);
     v11 = func_020ff0dc(v10, data_0213ddd4);
     v12 = func_020ff0dc(v10, data_0213dde8);
@@ -188,20 +188,20 @@ void func_0209e17c(struct Unk0209ff1cX *a0) {
     if (v16 <= 3) {
         switch (v16) {
             case 0:
-                v17 = (struct Unk020ff1b4Y *) 0x2f;
+                v17 = 0x2f;
                 v18 = (struct Unk0209e17cC *) (data_0212bf00);
                 break;
             case 2:
-                v17 = (struct Unk020ff1b4Y *) 0x33;
+                v17 = 0x33;
                 v18 = (struct Unk0209e17cC *) (data_0212bf0c);
                 break;
             case 3:
-                v17 = (struct Unk020ff1b4Y *) 0x35;
+                v17 = 0x35;
                 v18 = (struct Unk0209e17cC *) (data_0212bf18);
                 break;
             case 1:
                 v18 = (struct Unk0209e17cC *) (data_0212bf24);
-                v17 = (struct Unk020ff1b4Y *) 0x31;
+                v17 = 0x31;
                 break;
         }
         func_020ff1b4(v17);

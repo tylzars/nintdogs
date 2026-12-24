@@ -175,21 +175,21 @@ void func_02107018(struct Unk02107018Z *a0) {
 }
 
 void func_02106ff8(void) {
-    func_02102a8c(2, (s32) data_02146e6c, 2, 2);
+    func_02102a8c(2, data_02146e6c, 2, 2);
 }
 
 void func_02106fd8(void) {
-    func_02102a8c(2, (s32) data_02146e6c, 0, 0);
+    func_02102a8c(2, data_02146e6c, 0, 0);
 }
 
 void func_02106fd4(void) {}
 
 void func_02106fb8(void) {
-    func_02102bc0(2, (s32) data_02146e6c, 0);
+    func_02102bc0(2, data_02146e6c, 0);
 }
 
 void func_02106f9c(void) {
-    func_02102bc0(2, (s32) data_02146e6c, 1);
+    func_02102bc0(2, data_02146e6c, 1);
 }
 
 void func_02106f68(void) {

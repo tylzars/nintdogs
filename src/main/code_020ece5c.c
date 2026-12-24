@@ -127,7 +127,7 @@ struct Unk02006cb4 *func_020ed56c(struct Unk02006cb4 *a0) {
 }
 
 // non-matching: size: 16 bytes smaller (0x104 vs 0x114); 41 words differ (first +0x8)
-s32 func_020ed458(struct Unk020ff1b4Y *a0, u8 *a1, u8 *a2, u8 *a3, u8 *a4) {
+s32 func_020ed458(s32 a0, u8 *a1, u8 *a2, u8 *a3, u8 *a4) {
     struct Unk020ed2fcZ *v1;
     NNSG2dBinaryFileHeader *v2;
     NNSG2dBinaryFileHeader *v3;
@@ -171,7 +171,7 @@ s32 func_020ed458(struct Unk020ff1b4Y *a0, u8 *a1, u8 *a2, u8 *a3, u8 *a4) {
 }
 
 // non-matching: size: 8 bytes larger (0xf0 vs 0xe8); 32 words differ (first +0x8)
-s32 func_020ed370(struct Unk020ff1b4Y *a0, u8 *a1, u8 *a2, u8 *a3, u8 *a4) {
+s32 func_020ed370(s32 a0, u8 *a1, u8 *a2, u8 *a3, u8 *a4) {
     struct Unk020ed370Z *v1;
     NNSG2dBinaryFileHeader *v2;
     NNSG2dBinaryFileHeader *v3;
@@ -212,7 +212,7 @@ s32 func_020ed370(struct Unk020ff1b4Y *a0, u8 *a1, u8 *a2, u8 *a3, u8 *a4) {
 }
 
 // non-matching: size: 16 bytes smaller (0x64 vs 0x74); 11 words differ (first +0x8)
-s32 func_020ed2fc(struct Unk020ff1b4Y *a0, u8 *a1, s32 a2) {
+s32 func_020ed2fc(s32 a0, u8 *a1, s32 a2) {
     struct Unk020ed2fcZ *v1;
     s32 b0;
 

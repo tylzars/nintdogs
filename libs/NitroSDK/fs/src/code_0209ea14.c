@@ -99,7 +99,7 @@ struct Unk02102d24W *func_0209ea14(s32 a0, s32 a1) {
     s32 v19;
     s32 v20;
     s32 v21;
-    struct Unk020ff1b4Y *v22;
+    s32 v22;
     struct Unk0209ea14Y b36;
     struct Unk0209ea14Z b44;
 
@@ -172,25 +172,25 @@ struct Unk02102d24W *func_0209ea14(s32 a0, s32 a1) {
     v22 = 0;
     switch (v21) {
         case 0:
-            v22 = (struct Unk020ff1b4Y *) 1;
+            v22 = 1;
             break;
         case 1:
-            v22 = (struct Unk020ff1b4Y *) 2;
+            v22 = 2;
             break;
         case 2:
-            v22 = (struct Unk020ff1b4Y *) 3;
+            v22 = 3;
             break;
         case 3:
-            v22 = (struct Unk020ff1b4Y *) 4;
+            v22 = 4;
             break;
         case 4:
-            v22 = (struct Unk020ff1b4Y *) 5;
+            v22 = 5;
             break;
         case 5:
-            v22 = (struct Unk020ff1b4Y *) 6;
+            v22 = 6;
             break;
         case 6:
-            v22 = (struct Unk020ff1b4Y *) 7;
+            v22 = 7;
             break;
     }
     return func_020ff75c(v22, 2, v8, v14->mUnk_00.mUnk_08, a0 + 8);

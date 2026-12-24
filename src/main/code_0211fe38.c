@@ -120,15 +120,15 @@ void func_0212041c(struct Unk0211ffc0Y *a0) {
     a0->mUnk_10 = 0;
     func_020cf170(&a0->mUnk_74);
     a0->mUnk_1ca0 = -2;
-    func_020ff1b4((struct Unk020ff1b4Y *) 0x14);
+    func_020ff1b4(0x14);
     for (v1 = 1; v1 <= 8; v1++) {
         func_020c6c18(func_020ff0ac(), (s16) v1, &a0->mUnk_d0[v1 - 1]);
     }
-    v4 = func_020ff0dc((struct Unk020ff1b4Y *) 0x14, data_0214b818);
-    v5 = func_020ff0dc((struct Unk020ff1b4Y *) 0x14, data_0214b828);
-    v6 = func_020ff0dc((struct Unk020ff1b4Y *) 0x14, data_0214b838);
-    v7 = func_020ff0dc((struct Unk020ff1b4Y *) 0x14, data_0214b854);
-    v8 = func_020ff0dc((struct Unk020ff1b4Y *) 0x14, data_0214b864);
+    v4 = func_020ff0dc(0x14, data_0214b818);
+    v5 = func_020ff0dc(0x14, data_0214b828);
+    v6 = func_020ff0dc(0x14, data_0214b838);
+    v7 = func_020ff0dc(0x14, data_0214b854);
+    v8 = func_020ff0dc(0x14, data_0214b864);
     func_0210350c(2, v4);
     func_02103540(2, v5);
     func_0210334c(2, v6);
@@ -151,7 +151,7 @@ void func_0212041c(struct Unk0211ffc0Y *a0) {
     } while (v9 < 2);
     data_02159eb4->mUnk_c838 = 4;
     data_02159eb4->mUnk_c83c = 0;
-    func_020ed458((struct Unk020ff1b4Y *) 0x14, data_0214b87c, data_0214b894, data_0214b8ac, data_0214b8c4);
+    func_020ed458(0x14, data_0214b87c, data_0214b894, data_0214b8ac, data_0214b8c4);
     v16 = data_021319cc;
     v18 = 0;
     v19 = 0;

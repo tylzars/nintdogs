@@ -185,7 +185,7 @@ void func_0210a23c(struct Unk0210a23c *a0) {
 
 void func_0210a238(void) {}
 
-// non-matching: size, frame: 12 bytes larger (0x164 vs 0x158); 51 words differ (first +0x0)
+// non-matching: order: 13 words differ (first +0x18)
 void func_0210a0e0(void) {
     s32 v1;
     s32 v2;
@@ -193,8 +193,8 @@ void func_0210a0e0(void) {
     s32 v4;
 
     if ((reg_GX_POWCNT & 0x8000) >> 0xf != 0) {
-        func_02102bc0(0, (s32) data_02147918, 1);
-        func_02102bc0(0, (s32) data_02147920, 1);
+        func_02102bc0(0, data_02147918, 1);
+        func_02102bc0(0, data_02147920, 1);
         func_02102aec(0, (u16 *) ((s32) data_02147918), 1);
         func_02102aec(0, (u16 *) ((s32) data_02147920), 0);
         v1 = 0;
@@ -207,8 +207,8 @@ void func_0210a0e0(void) {
         func_02102c14(0, 0xd, 0);
         return;
     }
-    func_02102bc0(0, (s32) data_02147918, 0);
-    func_02102bc0(0, (s32) data_02147920, 0);
+    func_02102bc0(0, data_02147918, 0);
+    func_02102bc0(0, data_02147920, 0);
     func_02102aec(0, (u16 *) ((s32) data_02147918), 1);
     func_02102aec(0, (u16 *) ((s32) data_02147920), 0);
     v3 = 0;
@@ -226,8 +226,8 @@ void func_0210a038(void) {
     s32 v1;
     s32 v2;
 
-    func_02102bc0(0, (s32) data_02147918, 1);
-    func_02102bc0(0, (s32) data_02147920, 1);
+    func_02102bc0(0, data_02147918, 1);
+    func_02102bc0(0, data_02147920, 1);
     func_02102aec(0, (u16 *) data_02147918, 1);
     func_02102aec(0, (u16 *) data_02147920, 0);
     v1 = 0;
@@ -251,8 +251,8 @@ void func_02109f60(void) {
     s32 v1;
     s32 v2;
 
-    func_02102bc0(0, (s32) data_02147918, 0);
-    func_02102bc0(0, (s32) data_02147920, 0);
+    func_02102bc0(0, data_02147918, 0);
+    func_02102bc0(0, data_02147920, 0);
     func_02102aec(0, (u16 *) data_02147918, 1);
     func_02102aec(0, (u16 *) data_02147920, 0);
     v1 = 0;
@@ -268,7 +268,7 @@ void func_02109f60(void) {
 
 void func_02109b68(struct Unk02109b68 *a0) {
     s32 v1;
-    struct Unk020ff1b4Y *v2;
+    s32 v2;
     NNSG2dBinaryFileHeader *v3;
     s32 v4;
     NNSG2dBinaryFileHeader *v5;
@@ -284,16 +284,16 @@ void func_02109b68(struct Unk02109b68 *a0) {
     v1 = a0->mUnk_00;
     switch (v1) {
         case 2:
-            v2 = (struct Unk020ff1b4Y *) 0x46;
+            v2 = 0x46;
             break;
         case 1:
-            v2 = (struct Unk020ff1b4Y *) 0x45;
+            v2 = 0x45;
             break;
         case 0:
-            v2 = (struct Unk020ff1b4Y *) 0x44;
+            v2 = 0x44;
             break;
         case 3:
-            v2 = (struct Unk020ff1b4Y *) 0x47;
+            v2 = 0x47;
             break;
     }
     func_020ff1b4(v2);

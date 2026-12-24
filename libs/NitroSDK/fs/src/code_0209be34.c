@@ -36,7 +36,7 @@ void func_0209be50(struct Unk0209d0acX *a0) {
     s32 v6;
     s32 v7;
     struct Unk021482b8 *v8;
-    struct Unk020ff1b4Y *v9;
+    s32 v9;
     s32 v10;
     s32 v11;
     NNSG2dBinaryFileHeader *v12;
@@ -104,34 +104,33 @@ void func_0209be50(struct Unk0209d0acX *a0) {
             v6 = 0x28;
             break;
     }
-    func_020ff1b4((struct Unk020ff1b4Y *) v6);
-    v12 = func_020ff0dc((struct Unk020ff1b4Y *) v6, (u8 *) (*(s32 *) ((u8 *) v11)));
-    v13 = func_020ff0dc((struct Unk020ff1b4Y *) v6, (u8 *) (*(s32 *) ((u8 *) v11 + 4)));
-    v14 = func_020ff0dc((struct Unk020ff1b4Y *) v6, (u8 *) (*(s32 *) ((u8 *) v11 + 8)));
-    v15 = func_020ff0dc((struct Unk020ff1b4Y *) v6, (u8 *) (*(s32 *) ((u8 *) v11 + 0xc)));
-    v16 = func_020ff0dc((struct Unk020ff1b4Y *) v6, (u8 *) (*(s32 *) ((u8 *) v11 + 0x10)));
+    func_020ff1b4(v6);
+    v12 = func_020ff0dc(v6, (u8 *) (*(s32 *) ((u8 *) v11)));
+    v13 = func_020ff0dc(v6, (u8 *) (*(s32 *) ((u8 *) v11 + 4)));
+    v14 = func_020ff0dc(v6, (u8 *) (*(s32 *) ((u8 *) v11 + 8)));
+    v15 = func_020ff0dc(v6, (u8 *) (*(s32 *) ((u8 *) v11 + 0xc)));
+    v16 = func_020ff0dc(v6, (u8 *) (*(s32 *) ((u8 *) v11 + 0x10)));
     func_0210350c(2, v12);
     func_02103540(2, v13);
     func_021034d8(2, v14);
     func_0210334c(2, v15);
     func_021032f0(2, v16);
-    func_020ed458((struct Unk020ff1b4Y *) v6, (u8 *) (*(s32 *) ((u8 *) v11 + 0x14)),
-                  (u8 *) (*(s32 *) ((u8 *) v11 + 0x18)), (u8 *) ((s32) data_0213db08),
-                  (u8 *) (*(s32 *) ((u8 *) v11 + 0x1c)));
+    func_020ed458(v6, (u8 *) (*(s32 *) ((u8 *) v11 + 0x14)), (u8 *) (*(s32 *) ((u8 *) v11 + 0x18)),
+                  (u8 *) ((s32) data_0213db08), (u8 *) (*(s32 *) ((u8 *) v11 + 0x1c)));
     *(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_02159eb4) + 0xc838) = 1;
     *(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_02159eb4) + 0xc83c) = 1;
     v17 = *(s32 *) ((u8 *) v1);
     switch (v17) {
         case 0:
-            v9 = (struct Unk020ff1b4Y *) 0x30;
+            v9 = 0x30;
             v10 = (s32) data_0212bdd0;
             break;
         case 1:
-            v9 = (struct Unk020ff1b4Y *) 0x32;
+            v9 = 0x32;
             v10 = (s32) data_0212bde8;
             break;
         case 2:
-            v9 = (struct Unk020ff1b4Y *) 0x34;
+            v9 = 0x34;
             v10 = (s32) data_0212bddc;
             break;
         case 3:
@@ -139,39 +138,39 @@ void func_0209be50(struct Unk0209d0acX *a0) {
             switch (v18) {
                 case 0x1f:
                     v10 = (s32) data_0212be54;
-                    v9 = (struct Unk020ff1b4Y *) 0x48;
+                    v9 = 0x48;
                     break;
                 case 0:
-                    v9 = (struct Unk020ff1b4Y *) 0x38;
+                    v9 = 0x38;
                     v10 = (s32) data_0212bdf4;
                     break;
                 case 1:
-                    v9 = (struct Unk020ff1b4Y *) 0x39;
+                    v9 = 0x39;
                     v10 = (s32) data_0212be00;
                     break;
                 case 2:
-                    v9 = (struct Unk020ff1b4Y *) 0x3a;
+                    v9 = 0x3a;
                     v10 = (s32) data_0212be0c;
                     break;
                 case 3:
-                    v9 = (struct Unk020ff1b4Y *) 0x3b;
+                    v9 = 0x3b;
                     v10 = (s32) data_0212be18;
                     break;
                 case 4:
-                    v9 = (struct Unk020ff1b4Y *) 0x3c;
+                    v9 = 0x3c;
                     v10 = (s32) data_0212be24;
                     break;
                 case 5:
-                    v9 = (struct Unk020ff1b4Y *) 0x3d;
+                    v9 = 0x3d;
                     v10 = (s32) data_0212be30;
                     break;
                 case 6:
-                    v9 = (struct Unk020ff1b4Y *) 0x3e;
+                    v9 = 0x3e;
                     v10 = (s32) data_0212be3c;
                     break;
                 case 7:
                     v10 = (s32) data_0212be48;
-                    v9 = (struct Unk020ff1b4Y *) 0x3f;
+                    v9 = 0x3f;
                     break;
             }
             break;

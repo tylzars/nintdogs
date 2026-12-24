@@ -170,7 +170,7 @@ void func_02108fc8(struct Unk02108fc8 *a0);
 void func_02109098(struct Unk02109098 *a0);
 void func_021090ac(struct Unk021090ac *a0);
 void func_021091d4(struct Unk021091d4 *a0);
-void func_02109490(struct Unk020ff1b4Y *a0, struct Unk021090ac *a1);
+void func_02109490(s32 a0, struct Unk021090ac *a1);
 void func_02109614(void);
 void func_0210962c(void);
 void func_02109680(void);

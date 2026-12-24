@@ -99,10 +99,10 @@ void func_021098ac(struct Unk021098acZ *a0) {
     a0->mUnk_00 = 0;
     a0->mUnk_44 = 0;
     a0->mUnk_48 = 0;
-    v1 = func_020ff0dc((struct Unk020ff1b4Y *) 9, data_021475a0);
-    v2 = func_020ff0dc((struct Unk020ff1b4Y *) 9, data_021475b4);
-    v3 = func_020ff0dc((struct Unk020ff1b4Y *) 9, data_021475c8);
-    v4 = func_020ff0dc((struct Unk020ff1b4Y *) 9, data_021475dc);
+    v1 = func_020ff0dc(9, data_021475a0);
+    v2 = func_020ff0dc(9, data_021475b4);
+    v3 = func_020ff0dc(9, data_021475c8);
+    v4 = func_020ff0dc(9, data_021475dc);
     func_0210350c(0, v1);
     func_02103540(0, v2);
     func_0210334c(0, v3);
@@ -186,7 +186,7 @@ void func_02109614(void) {
 }
 
 // non-matching: order: 7 words differ (first +0x44)
-void func_02109490(struct Unk020ff1b4Y *a0, struct Unk021090ac *a1) {
+void func_02109490(s32 a0, struct Unk021090ac *a1) {
     s32 v1;
     s32 v2;
 
@@ -329,8 +329,8 @@ void func_02108fc8(struct Unk02108fc8 *a0) {
     if ((*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00->mUnk_a8 != 7) {
         return;
     }
-    func_02102bc0(0, (s32) data_02147380, 0);
-    func_02102bc0(0, (s32) data_02147370, 1);
+    func_02102bc0(0, data_02147380, 0);
+    func_02102bc0(0, data_02147370, 1);
 }
 
 void func_02108f0c(struct Unk02108f0c *a0) {
@@ -348,8 +348,8 @@ void func_02108f0c(struct Unk02108f0c *a0) {
     if ((*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00->mUnk_a8 != 7) {
         return;
     }
-    func_02102bc0(0, (s32) data_02147380, 1);
-    func_02102bc0(0, (s32) data_02147370, 0);
+    func_02102bc0(0, data_02147380, 1);
+    func_02102bc0(0, data_02147370, 0);
 }
 
 void func_02108ee0(s32 *a0) {

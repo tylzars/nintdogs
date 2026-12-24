@@ -19,7 +19,7 @@ struct Unk020f05e0C {
 };
 
 struct Unk020f05e0 {
-    /* 0000 */ struct Unk020ff1b4Y *mUnk_00;
+    /* 0000 */ s32 mUnk_00;
     /* 0004 */ u8 mUnk_04[0x48];
     /* 004c */ s32 mUnk_4c;
     /* 0050 */ u8 pad_50[0x1c];

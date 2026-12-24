@@ -183,7 +183,7 @@ void func_02108968(void) {
 }
 
 // non-matching: order: 7 words differ (first +0x10)
-void func_0210885c(struct Unk020ff1b4Y *a0, struct Unk02108514 *a1) {
+void func_0210885c(s32 a0, struct Unk02108514 *a1) {
     s32 v1;
     s32 v2;
 
@@ -357,10 +357,10 @@ void func_021082b0(void *a0) {
     struct Unk02107f2c *v1;
 
     v1 = a0;
-    if (v1->mUnk_14 != 0 && v1->mUnk_14 != (struct Unk020f3414 *) 1 && v1->mUnk_14 != (struct Unk020f3414 *) 4) {
+    if (v1->mUnk_14 != 0 && v1->mUnk_14 != 1 && v1->mUnk_14 != 4) {
         return;
     }
-    v1->mUnk_14 = (struct Unk020f3414 *) 2;
+    v1->mUnk_14 = 2;
     v1->mUnk_1c = 0;
     v1->mUnk_1e = v1->mUnk_10;
     func_02107f2c_inline2(v1);
@@ -370,10 +370,10 @@ void func_021081f0(void *a0) {
     struct Unk02107f2c *v1;
 
     v1 = a0;
-    if (v1->mUnk_14 != (struct Unk020f3414 *) 2 && v1->mUnk_14 != (struct Unk020f3414 *) 3) {
+    if (v1->mUnk_14 != 2 && v1->mUnk_14 != 3) {
         return;
     }
-    v1->mUnk_14 = (struct Unk020f3414 *) 4;
+    v1->mUnk_14 = 4;
     v1->mUnk_1c = v1->mUnk_0e;
     v1->mUnk_1e = v1->mUnk_10;
     func_02107f2c_inline2(v1);

@@ -113,13 +113,12 @@ void func_020f6a4c(s32 *a0) {
     }
 }
 
-// non-matching: size: 12 bytes larger (0x5c vs 0x50); 7 words differ (first +0x2c)
-struct Unk020f69fcZ *func_020f69fc(struct Unk020f69fcZ *a0) {
+// non-matching: size: 8 bytes larger (0x58 vs 0x50); 3 words differ (first +0x2c)
+struct Unk020f66a4 *func_020f69fc(struct Unk020f66a4 *a0) {
     u32 v1;
-    s32 *v2;
 
     v1 = 0;
-    a0->mUnk_00[0] = v1;
+    a0->mUnk_00 = v1;
     a0->mUnk_04 = v1;
     a0->mUnk_08 = v1;
     a0->mUnk_0c = v1;
@@ -132,14 +131,13 @@ struct Unk020f69fcZ *func_020f69fc(struct Unk020f69fcZ *a0) {
     a0->mUnk_34 = v1;
     a0->mUnk_38 = -1;
     do {
-        v2 = &a0->mUnk_00[v1];
+        a0->mUnk_28[v1] = -1;
         v1++;
-        *(s32 *) ((u8 *) v2 + 0x28) = -1;
     } while (v1 < 3);
     return a0;
 }
 
-void func_020f69e0(void *a0) {
+void func_020f69e0(struct Unk020f66a4 *a0) {
     func_020f69fc(a0);
     func_020f6cd8();
 }
@@ -256,7 +254,7 @@ void func_020f67d8(struct Unk020f66a4 *a0, struct Unk020cbf5c *a1) {
     func_020f9bd4(0);
 }
 
-// non-matching: size, frame: 8 bytes smaller (0x12c vs 0x134); 27 words differ (first +0x8)
+// non-matching: size, frame: 8 bytes smaller (0x12c vs 0x134); 25 words differ (first +0x8)
 void func_020f66a4(struct Unk020f66a4 *a0) {
     struct Unk0215a028 *v1;
     struct Unk020cbf5c *v2;
@@ -264,6 +262,7 @@ void func_020f66a4(struct Unk020f66a4 *a0) {
     s32 v4;
     s32 v5;
     s32 v6;
+    s32 v7;
 
     v1 = (*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00;
     v2 = &v1->mUnk_4cc8;
@@ -272,15 +271,15 @@ void func_020f66a4(struct Unk020f66a4 *a0) {
     }
     v3 = v2->mUnk_00;
     if (v3 == 3) {
-        v1 = (struct Unk0215a028 *) 0x1;
+        v7 = 1;
     }
     v4 = data_0214d624.mUnk_02;
     if (v3 != 3) {
-        v1 = 0;
+        v7 = 0;
     }
     v5 = v2->mUnk_08;
     v6 = (v4 & 2) != 0;
-    if ((v5 & 2) == 0 && v6 != 0 && !v1) {
+    if ((v5 & 2) == 0 && v6 != 0 && !v7) {
         func_020ccdc8(v2);
     }
     if (func_020cbf5c((struct Unk020cbf5cZ *) v2) != 0) {

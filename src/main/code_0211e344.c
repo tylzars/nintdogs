@@ -164,8 +164,7 @@ void func_0211e344(struct Unk0211fa88 *a0) {
                     NNSG2dBinaryBlockHeader *b;
 
                     a0->mUnk_10 = 0;
-                    if (NNS_G2dGetUnpackedScreenData(func_020ff0dc((struct Unk020ff1b4Y *) 0x13, data_0214b6dc), &b) !=
-                        0) {
+                    if (NNS_G2dGetUnpackedScreenData(func_020ff0dc(0x13, data_0214b6dc), &b) != 0) {
                         NNS_GfdRegisterNewVramTransferTask(0x19, 0, (u8 *) b + 0xc, 0x800);
                     }
                     a0->mUnk_4c = 0;
@@ -346,8 +345,7 @@ void func_0211e344(struct Unk0211fa88 *a0) {
                     NNSG2dBinaryBlockHeader *b;
 
                     a0->mUnk_10 = 0;
-                    if (NNS_G2dGetUnpackedScreenData(func_020ff0dc((struct Unk020ff1b4Y *) 0x13, data_0214b6f4), &b) !=
-                        0) {
+                    if (NNS_G2dGetUnpackedScreenData(func_020ff0dc(0x13, data_0214b6f4), &b) != 0) {
                         NNS_GfdRegisterNewVramTransferTask(0x19, 0, (u8 *) b + 0xc, 0x800);
                     }
                     a0->mUnk_4c = 1;

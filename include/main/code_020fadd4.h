@@ -1,9 +1,11 @@
 #pragma once
 
 #include "types.h"
+
 #include "main/code_020ec1ec.h"
 
 struct Unk020ecc78;
+struct Unk02144f7cB;
 struct Unk020fb220;
 struct Unk020fb42c;
 struct Unk020fb590;
@@ -45,7 +47,7 @@ struct Unk020fb66c {
     /* 144 */ struct Unk020fb770 mUnk_144;
 };
 
-extern u8 data_02144f7c[];
+extern struct Unk02144f7cB *data_02144f7c[];
 extern u8 data_02144fd4[];
 extern u8 data_02144fe8[];
 extern u8 data_02145000[];

@@ -112,7 +112,7 @@ void func_021054e4(void) {
 }
 
 void func_021054c4(s32 *a0) {
-    func_020ff1b4((struct Unk020ff1b4Y *) 0x10);
+    func_020ff1b4(0x10);
     *a0 = 0;
 }
 
@@ -214,10 +214,10 @@ void func_02105214(struct Unk02105214 *a0) {
     a0->mUnk_10 = 0;
     a0->mUnk_14 = 0;
     a0->mUnk_18 = 0x1000;
-    v1 = func_020ff0dc((struct Unk020ff1b4Y *) 0x1a, data_021463b0);
-    v2 = func_020ff0dc((struct Unk020ff1b4Y *) 0x1a, data_021463c4);
-    v3 = func_020ff0dc((struct Unk020ff1b4Y *) 0x1a, data_021463d8);
-    v4 = func_020ff0dc((struct Unk020ff1b4Y *) 0x1a, data_021463f0);
+    v1 = func_020ff0dc(0x1a, data_021463b0);
+    v2 = func_020ff0dc(0x1a, data_021463c4);
+    v3 = func_020ff0dc(0x1a, data_021463d8);
+    v4 = func_020ff0dc(0x1a, data_021463f0);
     func_0210350c(0, v1);
     func_02103540(0, v2);
     func_0210334c(0, v3);
@@ -398,7 +398,7 @@ void func_02104c8c(struct Unk02104c8c *a0) {
 
 void func_02104c88(void) {}
 
-// non-matching: size, frame: 12 bytes larger (0x144 vs 0x138); 49 words differ (first +0x0)
+// non-matching: order: 13 words differ (first +0x18)
 void func_02104b50(void) {
     s32 v1;
     s32 v2;
@@ -406,8 +406,8 @@ void func_02104b50(void) {
     s32 v4;
 
     if ((reg_GX_POWCNT & 0x8000) >> 0xf != 0) {
-        func_02102bc0(0, (s32) data_02146358, 1);
-        func_02102bc0(0, (s32) data_02146364, 1);
+        func_02102bc0(0, data_02146358, 1);
+        func_02102bc0(0, data_02146364, 1);
         func_02102aec(0, (u16 *) ((s32) data_02146358), 1);
         func_02102aec(0, (u16 *) ((s32) data_02146364), 0);
         v1 = 0;
@@ -419,8 +419,8 @@ void func_02104b50(void) {
         func_02102c14(0, 0xe, 0);
         return;
     }
-    func_02102bc0(0, (s32) data_02146358, 0);
-    func_02102bc0(0, (s32) data_02146364, 0);
+    func_02102bc0(0, data_02146358, 0);
+    func_02102bc0(0, data_02146364, 0);
     func_02102aec(0, (u16 *) ((s32) data_02146358), 1);
     func_02102aec(0, (u16 *) ((s32) data_02146364), 0);
     v3 = 0;
@@ -437,8 +437,8 @@ void func_02104ab8(void) {
     s32 v1;
     s32 v2;
 
-    func_02102bc0(0, (s32) data_02146358, 1);
-    func_02102bc0(0, (s32) data_02146364, 1);
+    func_02102bc0(0, data_02146358, 1);
+    func_02102bc0(0, data_02146364, 1);
     func_02102aec(0, (u16 *) data_02146358, 1);
     func_02102aec(0, (u16 *) data_02146364, 0);
     v1 = 0;
@@ -461,8 +461,8 @@ void func_021049f0(void) {
     s32 v1;
     s32 v2;
 
-    func_02102bc0(0, (s32) data_02146358, 0);
-    func_02102bc0(0, (s32) data_02146364, 0);
+    func_02102bc0(0, data_02146358, 0);
+    func_02102bc0(0, data_02146364, 0);
     func_02102aec(0, (u16 *) data_02146358, 1);
     func_02102aec(0, (u16 *) data_02146364, 0);
     v1 = 0;

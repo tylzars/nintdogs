@@ -67,7 +67,7 @@ struct Unk0209d90cY {
 
 struct Unk0209da34Z {
     /* 000 */ s32 pad_00[589];
-    /* 934 */ struct Unk020ff1b4Y *mUnk_934;
+    /* 934 */ s32 mUnk_934;
 };
 
 struct Unk0209dc18 {

@@ -42,7 +42,7 @@ void func_020ffcb4(struct Unk020ffcb4 *a0) {
     s32 v11;
     s32 v12;
     s32 v13;
-    struct Unk020ffcb4B *v14;
+    struct Unk02100c38 *v14;
     void *v15;
     void *v16;
     s32 v17;
@@ -140,7 +140,7 @@ void func_020ffcb4(struct Unk020ffcb4 *a0) {
                     return;
                 }
                 v8 = func_0209fe48((struct Unk0209fea8 *) a0->mUnk_2c, a0->mUnk_10);
-                if (func_02100dd8((struct Unk02100dd8 *) a0, v8) == 0) {
+                if (func_02100dd8(a0, v8) == 0) {
                     return;
                 }
                 func_02102df4(2, (u16) (v8 + data_0213165c[a0->mUnk_14]), 1, 1);
@@ -193,7 +193,7 @@ void func_020ffcb4(struct Unk020ffcb4 *a0) {
             v16 = func_020ed624(2, 0, v14->mUnk_06, 0);
             func_020f1d00(0, 0x18);
             func_020f1ba4(0, func_02103290(2), 0x18, 0xa, v16);
-            func_020ff75c((struct Unk020ff1b4Y *) 5, 2, 0x53, v14->mUnk_08, 0xb);
+            func_020ff75c(5, 2, 0x53, v14->mUnk_08, 0xb);
             a0->mUnk_08 = 0;
             a0->mUnk_28 = 4;
             return;

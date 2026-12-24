@@ -125,4 +125,4 @@ struct Unk020cf098 *func_0209a238(s32 a0);
 s32 func_0209a2c8(s32 a0);
 s32 func_0209a348(struct Unk021482b8 *a0);
 void func_0209a3ac(s32 a0);
-s32 func_0209a558(u8 *a0, s32 a1, s32 a2);
+s32 func_0209a558(void *a0, s32 a1, s32 a2);

@@ -4,7 +4,6 @@
 
 struct Unk020cbf5c;
 struct Unk020f66a4;
-struct Unk020f69fcZ;
 struct Unk020f6acc;
 struct Unk020f6becZ;
 
@@ -36,8 +35,8 @@ extern u8 data_02144db8[];
 void func_020f66a4(struct Unk020f66a4 *a0);
 void func_020f67d8(struct Unk020f66a4 *a0, struct Unk020cbf5c *a1);
 void func_020f6908(struct Unk020cbf5c *a0);
-void func_020f69e0(void *a0);
-struct Unk020f69fcZ *func_020f69fc(struct Unk020f69fcZ *a0);
+void func_020f69e0(struct Unk020f66a4 *a0);
+struct Unk020f66a4 *func_020f69fc(struct Unk020f66a4 *a0);
 void func_020f6a4c(s32 *a0);
 void func_020f6a7c(void);
 void func_020f6a80(s32 *a0);

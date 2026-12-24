@@ -53,7 +53,7 @@ struct Unk020f0cb4Y {
 };
 
 struct Unk020f0cb4X {
-    /* 0000 */ struct Unk020ff1b4Y *mUnk_00;
+    /* 0000 */ s32 mUnk_00;
     /* 0004 */ u8 mUnk_04[0x68];
     /* 006c */ u8 mUnk_6c[0x8cc];
     /* 0938 */ s32 mUnk_938;

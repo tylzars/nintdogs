@@ -22,15 +22,15 @@
 #include "thread_creation_and_scheduling.h"
 #include "tick_counter_and_alarm_init.h"
 
-// non-matching: size: 32 bytes larger (0x68 vs 0x48); 17 words differ (first +0xc)
-s32 func_0209a558(u8 *a0, s32 a1, s32 a2) {
+// non-matching: regs, order: 17 words differ (first +0x0)
+s32 func_0209a558(void *a0, s32 a1, s32 a2) {
     s32 v1;
     s32 v2;
 
     v1 = -1;
     v2 = 0;
     if (a1 > 0) {
-        while (a2 != *(s16 *) ((u8 *) a0 + (v2 << 5) + 2)) {
+        while (a2 != ((struct Unk02100c38 *) a0)[v2].mUnk_02) {
             v2++;
             if (v2 >= a1) {
                 return v1;

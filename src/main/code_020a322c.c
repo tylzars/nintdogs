@@ -63,20 +63,20 @@ void func_020a322c(struct Unk020a322cW *a0) {
     u16 b42;
 
     v1 = &a0->mUnk_1cf4;
-    func_020ff1b4((struct Unk020ff1b4Y *) 0x2e);
-    func_020ff1b4((struct Unk020ff1b4Y *) 0x36);
-    func_020ff1b4((struct Unk020ff1b4Y *) 0x37);
-    v2 = func_020ff0dc((struct Unk020ff1b4Y *) 0x2e, data_0213e3a0);
-    v3 = func_020ff0dc((struct Unk020ff1b4Y *) 0x2e, data_0213e3bc);
-    v4 = func_020ff0dc((struct Unk020ff1b4Y *) 0x2e, data_0213e3d8);
-    v5 = func_020ff0dc((struct Unk020ff1b4Y *) 0x2e, data_0213e3f4);
-    v6 = func_020ff0dc((struct Unk020ff1b4Y *) 0x2e, data_0213e418);
+    func_020ff1b4(0x2e);
+    func_020ff1b4(0x36);
+    func_020ff1b4(0x37);
+    v2 = func_020ff0dc(0x2e, data_0213e3a0);
+    v3 = func_020ff0dc(0x2e, data_0213e3bc);
+    v4 = func_020ff0dc(0x2e, data_0213e3d8);
+    v5 = func_020ff0dc(0x2e, data_0213e3f4);
+    v6 = func_020ff0dc(0x2e, data_0213e418);
     func_0210350c(2, v2);
     func_02103540(2, v3);
     func_021034d8(2, v4);
     func_0210334c(2, v5);
     func_021032f0(2, v6);
-    func_020ed458((struct Unk020ff1b4Y *) 0x2e, data_0213e438, data_0213e458, data_0213e478, data_0213e47c);
+    func_020ed458(0x2e, data_0213e438, data_0213e458, data_0213e478, data_0213e47c);
     data_02159eb4->mUnk_c838 = 5;
     data_02159eb4->mUnk_c83c = 1;
     a0->mUnk_00[0].mUnk_04 = func_020d04f8();
@@ -158,7 +158,7 @@ void func_020a322c(struct Unk020a322cW *a0) {
             func_02102d24(2, 5, 2);
             func_02102d24(2, 6, 2);
             func_02102d24(2, 7, 2);
-            func_020ed2fc((struct Unk020ff1b4Y *) 0x2e, data_0213e49c, 2);
+            func_020ed2fc(0x2e, data_0213e49c, 2);
             break;
         case 2:
             a0->mUnk_1c = 1;
@@ -170,7 +170,7 @@ void func_020a322c(struct Unk020a322cW *a0) {
             func_02102d24(2, 5, 0);
             func_02102d24(2, 6, 0);
             func_02102d24(2, 7, 0);
-            func_020ed2fc((struct Unk020ff1b4Y *) 0x2e, data_0213e4bc, 2);
+            func_020ed2fc(0x2e, data_0213e4bc, 2);
             break;
         case 3:
             a0->mUnk_1c = 2;

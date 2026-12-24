@@ -89,9 +89,10 @@ struct Unk0209ff1cX {
 };
 
 struct Unk02102d24W {
-    /* 0 */ s32 pad_00[1];
+    /* 0 */ s32 mUnk_00;
     /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 pad_08[1];
+    /* 8 */ u16 mUnk_08;
+    /* a */ u8 pad_0a[0x2];
 };
 
 struct Unk02123cfc_108 {

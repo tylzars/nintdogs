@@ -29,7 +29,7 @@ void func_020ef098(s32 *a0) {
     *a0 = 0;
     data_02159eb4->mUnk_c838 = 3;
     data_02159eb4->mUnk_c83c = 0;
-    func_020ed458((struct Unk020ff1b4Y *) 0x2b, data_02144904, data_02144918, data_0214492c, data_02144930);
+    func_020ed458(0x2b, data_02144904, data_02144918, data_0214492c, data_02144930);
     func_020f4b0c();
     func_02003d80(0x10);
 }
@@ -311,9 +311,9 @@ void func_020ee910(s32 a0) {
     *(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_02159eb4) + 0xc0) = v1;
     *(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_02159eb4) + 0x4858) = 0;
     *(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_02159eb4) + 0x1115c) = 1;
-    func_020ff1b4((struct Unk020ff1b4Y *) 0x18);
+    func_020ff1b4(0x18);
     if (*(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_02159eb4) + 0xa8) != 1) {
-        func_02102340((struct Unk020ff1b4Y *) 0x18);
+        func_02102340(0x18);
         func_020f3ca0((struct Unk020f3c6c *) (*(s32 *) ((u8 *) &data_02159eb4) + 0x5028));
     }
     func_02103614(2);

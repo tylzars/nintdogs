@@ -238,18 +238,18 @@ void func_0209b748(void) {
     void *v4;
     NNSG2dBinaryFileHeader *v5;
 
-    func_020ff1b4((struct Unk020ff1b4Y *) 0x29);
-    v1 = func_020ff0dc((struct Unk020ff1b4Y *) 0x29, data_0213d204);
-    v2 = func_020ff0dc((struct Unk020ff1b4Y *) 0x29, data_0213d21c);
-    v3 = func_020ff0dc((struct Unk020ff1b4Y *) 0x29, data_0213d234);
-    v4 = func_020ff0dc((struct Unk020ff1b4Y *) 0x29, data_0213d24c);
-    v5 = func_020ff0dc((struct Unk020ff1b4Y *) 0x29, data_0213d26c);
+    func_020ff1b4(0x29);
+    v1 = func_020ff0dc(0x29, data_0213d204);
+    v2 = func_020ff0dc(0x29, data_0213d21c);
+    v3 = func_020ff0dc(0x29, data_0213d234);
+    v4 = func_020ff0dc(0x29, data_0213d24c);
+    v5 = func_020ff0dc(0x29, data_0213d26c);
     func_0210350c(2, v1);
     func_02103540(2, v2);
     func_021034d8(2, v3);
     func_0210334c(2, v4);
     func_021032f0(2, v5);
-    func_020ed458((struct Unk020ff1b4Y *) 0x29, data_0213d288, data_0213d2a4, data_0213d2c0, data_0213d2c4);
+    func_020ed458(0x29, data_0213d288, data_0213d2a4, data_0213d2c0, data_0213d2c4);
     data_02159eb4->mUnk_c838 = 5;
     data_02159eb4->mUnk_c83c = 1;
     func_02102c34(2, 0, 1);

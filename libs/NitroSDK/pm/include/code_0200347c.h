@@ -540,7 +540,7 @@ struct Unk02107f2c {
     /* 0e */ u16 mUnk_0e;
     /* 10 */ u16 mUnk_10;
     /* 12 */ u8 pad_12[0x2];
-    /* 14 */ struct Unk020f3414 *mUnk_14;
+    /* 14 */ s32 mUnk_14;
     /* 18 */ s16 mUnk_18;
     /* 1a */ s16 mUnk_1a;
     /* 1c */ u16 mUnk_1c;
@@ -768,9 +768,9 @@ struct Unk020fc3f4 {
 };
 
 struct Unk020ff2b4 {
-    /* 0 */ struct Unk020ff1b4Y *mUnk_00;
+    /* 0 */ s32 mUnk_00;
     /* 4 */ s32 mUnk_04;
-    /* 8 */ struct Unk020ff1b4Y *mUnk_08;
+    /* 8 */ u8 *mUnk_08;
     /* c */ FSArchive *mUnk_0c;
 };
 
@@ -872,7 +872,7 @@ struct Unk0215a008 {
 };
 
 struct Unk0215a028 {
-    /* 00000 */ struct Unk0215a028 *mUnk_00;
+    /* 00000 */ s32 mUnk_00;
     /* 00004 */ void *mUnk_04;
     /* 00008 */ struct Unk020ff2b4 mUnk_08;
     /* 00018 */ u8 pad_18[0x90];

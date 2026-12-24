@@ -142,19 +142,19 @@ void func_020a42e4(struct Unk0209ff1cX *a0) {
     u8 b28[16];
 
     v1 = (s32) a0 + 0x1d10;
-    func_020ff1b4((struct Unk020ff1b4Y *) 0x42);
-    v2 = func_020ff0dc((struct Unk020ff1b4Y *) 0x42, (u8 *) ((s32) data_0213e528));
-    v3 = func_020ff0dc((struct Unk020ff1b4Y *) 0x42, (u8 *) ((s32) data_0213e538));
-    v4 = func_020ff0dc((struct Unk020ff1b4Y *) 0x42, (u8 *) ((s32) data_0213e548));
-    v5 = func_020ff0dc((struct Unk020ff1b4Y *) 0x42, (u8 *) ((s32) data_0213e558));
-    v6 = func_020ff0dc((struct Unk020ff1b4Y *) 0x42, (u8 *) ((s32) data_0213e574));
+    func_020ff1b4(0x42);
+    v2 = func_020ff0dc(0x42, (u8 *) ((s32) data_0213e528));
+    v3 = func_020ff0dc(0x42, (u8 *) ((s32) data_0213e538));
+    v4 = func_020ff0dc(0x42, (u8 *) ((s32) data_0213e548));
+    v5 = func_020ff0dc(0x42, (u8 *) ((s32) data_0213e558));
+    v6 = func_020ff0dc(0x42, (u8 *) ((s32) data_0213e574));
     func_0210350c(2, v2);
     func_02103540(2, v3);
     func_021034d8(2, v4);
     func_0210334c(2, v5);
     func_021032f0(2, v6);
-    func_020ed458((struct Unk020ff1b4Y *) 0x42, (u8 *) ((s32) data_0213e58c), (u8 *) ((s32) data_0213e5a4),
-                  (u8 *) ((s32) data_0213e5bc), (u8 *) ((s32) data_0213e5d8));
+    func_020ed458(0x42, (u8 *) ((s32) data_0213e58c), (u8 *) ((s32) data_0213e5a4), (u8 *) ((s32) data_0213e5bc),
+                  (u8 *) ((s32) data_0213e5d8));
     *(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_02159eb4) + 0xc838) = 4;
     *(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_02159eb4) + 0xc83c) = 0;
     func_02102608(1, 1);
