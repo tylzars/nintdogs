@@ -117,7 +117,7 @@ void func_ov005_0215d77c(struct Unk02027b28 *a0) {
     v4 = func_02028120(a0);
     func_01ff832c(v4 * ((0xa - v3) >> 3), &b4, &a0->mUnk_3b4, &a0->mUnk_3b4);
     v10 = data_02159e94;
-    if ((v10->mUnk_84 & 1) != 0) {
+    if ((v10->mUnk_82.mUnk_02 & 1) != 0) {
         v11 = v10->mUnk_98;
         v12 = v10->mUnk_94;
         if (v11 <= 0) {
@@ -211,7 +211,7 @@ void func_ov005_0215d444(struct Unk02027b28 *a0) {
             break;
     }
     v8 = data_02159e94;
-    if ((v8->mUnk_84 & 1) != 0) {
+    if ((v8->mUnk_82.mUnk_02 & 1) != 0) {
         v9 = v8->mUnk_98;
         v10 = v8->mUnk_94;
         if (v9 <= 0) {
@@ -247,7 +247,7 @@ void func_ov005_0215d3c0(struct Unkov005_0215d3c0 *a0, s32 a1, s32 a2, s32 a3) {
     s32 v1;
     s32 v2;
 
-    v1 = data_02159e94->mUnk_84;
+    v1 = data_02159e94->mUnk_82.mUnk_02;
     v2 = a0->mUnk_fc > 0x3c;
     if ((v1 & 1) == 0) {
         a0->mUnk_11a = a0->mUnk_11a + 1;
@@ -266,7 +266,7 @@ void func_ov005_0215d34c(struct Unk02025bfc *a0) {
     s32 v1;
 
     v1 = func_0203535c(a0);
-    if ((data_02159e94->mUnk_84 & 1) == 0) {
+    if ((data_02159e94->mUnk_82.mUnk_02 & 1) == 0) {
         a0->mUnk_11a = a0->mUnk_11a + 1;
     } else {
         a0->mUnk_11a = 0;
@@ -344,7 +344,7 @@ void func_ov005_0215ce94(struct Unkov005_0215ce94 *a0) {
     } else {
         v3 = data_02159e94;
         v4 = v3->mUnk_7a;
-        if (func_ov005_0215ce94_inline2(v4) != 0 && (v3->mUnk_84 & 1) != 0) {
+        if (func_ov005_0215ce94_inline2(v4) != 0 && (v3->mUnk_82.mUnk_02 & 1) != 0) {
             v9 = func_ov005_0215ce94_inline(v4);
             if (v9 && func_ov005_02165308(v9, &b40) != 0) {
                 func_020271a8((s32) a0, &b64, 2);
@@ -391,7 +391,7 @@ void func_ov005_0215ce94(struct Unkov005_0215ce94 *a0) {
         }
     }
     v25 = data_02159e94;
-    if ((v25->mUnk_84 & 1) != 0) {
+    if ((v25->mUnk_82.mUnk_02 & 1) != 0) {
         v26 = v25->mUnk_98;
         v27 = v25->mUnk_94;
         if (v26 <= 0) {
@@ -411,7 +411,7 @@ void func_ov005_0215ce94(struct Unkov005_0215ce94 *a0) {
             func_02027ed0(a0, 1, -0xa);
         }
     }
-    if ((data_02159e94->mUnk_84 & 1) == 0) {
+    if ((data_02159e94->mUnk_82.mUnk_02 & 1) == 0) {
         a0->mUnk_11a = a0->mUnk_11a + 1;
     } else {
         a0->mUnk_11a = 0;

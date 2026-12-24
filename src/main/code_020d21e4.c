@@ -453,8 +453,8 @@ void func_020d2394(struct Unk020d2394Z *a0, s32 *a1, s32 a2) {
 
 void func_020d21e4(struct Unk020d21e4 *a0) {
     struct Unk0214d750B *v1;
-    struct Unk020070b0 *v2;
-    struct Unk020070b0B *v3;
+    struct RTCDate *v2;
+    struct RTCTime *v3;
     s16 v4;
     s32 v5;
     u16 v6;
@@ -473,15 +473,15 @@ void func_020d21e4(struct Unk020d21e4 *a0) {
     OS_GetMacAddress(&b0);
     v1 = data_0214d750;
     v2 = &v1->mUnk_1c;
-    ((u8 *) &b8)[5] = v1->mUnk_1c.mUnk_00;
-    ((u8 *) &b8)[4] = v2->mUnk_04;
+    ((u8 *) &b8)[5] = v1->mUnk_1c.mYear;
+    ((u8 *) &b8)[4] = v2->mMonth;
     v3 = &v1->mUnk_2c;
-    ((u8 *) &b8)[3] = v2->mUnk_08;
-    ((u8 *) &b8)[2] = v1->mUnk_2c.mUnk_00;
+    ((u8 *) &b8)[3] = v2->mDay;
+    ((u8 *) &b8)[2] = v1->mUnk_2c.mHour;
     v4 = 0;
-    ((u8 *) &b8)[1] = v3->mUnk_04;
+    ((u8 *) &b8)[1] = v3->mMinute;
     v5 = b0.mUnk_05;
-    ((u8 *) &b8)[0] = v3->mUnk_08;
+    ((u8 *) &b8)[0] = v3->mSecond;
     ((u8 *) &b8)[6] = v4;
     ((u8 *) &b8)[7] = v4;
     a0->mUnk_00 = v5;

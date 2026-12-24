@@ -112,13 +112,13 @@ void func_ov006_0215b438(void *a0) {
                 v26 = v25->mUnk_20;
                 if (v10->mUnk_2c == v26) {
                     v7 = func_ov006_02161328((s16) v26);
-                    if ((data_02159e94->mUnk_84 & 1) != 0) {
+                    if ((data_02159e94->mUnk_82.mUnk_02 & 1) != 0) {
                                                 v27 = &data_0214da84->mUnk_74;
                         func_ov006_0215b438_inline(&b84, v7->mUnk_00.mUnk_18, v7->mUnk_00.mUnk_1c,
                                                    v7->mUnk_00.mUnk_20);
                         VEC_Subtract(&v27[1], &v0->mUnk_2a0, &b96);
                         if (v27[1].y > 0) {
-                            if ((data_02159e94->mUnk_84 & 2) != 0) {
+                            if ((data_02159e94->mUnk_82.mUnk_02 & 2) != 0) {
                                 v0->mUnk_468 += 0xc8;
                             } else {
                                 v0->mUnk_468 += 0xa;
@@ -176,7 +176,7 @@ void func_ov006_0215b438(void *a0) {
             data_02124e64[(v12->mUnk_04 >> 4 << 1) + 1] * 0xa + v0->mUnk_2a0.z;
         if (v2 == 0 && v3 == 0) {
             v0->mUnk_468 -= 0x14;
-            if (v0->mUnk_464 > 1 && v0->mUnk_470 == 0 && (data_02159e94->mUnk_84 & 1) != 0) {
+            if (v0->mUnk_464 > 1 && v0->mUnk_470 == 0 && (data_02159e94->mUnk_82.mUnk_02 & 1) != 0) {
                 v5 = 1;
             }
         }

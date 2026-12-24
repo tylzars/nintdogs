@@ -249,7 +249,7 @@ void func_ov003_021787d0(struct Unk02025bfc *a0) {
             func_02025d60(a0);
             return;
         case 5:
-            if ((data_02159e94->mUnk_84 & 1) != 0) {
+            if ((data_02159e94->mUnk_82.mUnk_02 & 1) != 0) {
                 a0->mUnk_464 = 0;
             } else {
                 a0->mUnk_464 = a0->mUnk_464 + 1;
@@ -262,7 +262,7 @@ void func_ov003_021787d0(struct Unk02025bfc *a0) {
             func_02025d60(a0);
             return;
         case 4:
-            if ((data_02159e94->mUnk_84 & 1) != 0) {
+            if ((data_02159e94->mUnk_82.mUnk_02 & 1) != 0) {
                 v11 = func_ov003_02178740_inline(0xc8);
                 if (v11 != 0) {
                     if (v11 == 1) {

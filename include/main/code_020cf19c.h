@@ -3,8 +3,8 @@
 #include "types.h"
 #include "code_02099940.h"
 
-struct Unk020070b0;
-struct Unk020070b0B;
+struct RTCDate;
+struct RTCTime;
 struct Unk020cd6bc;
 struct Unk020cf098;
 struct Unk020cf9d8;
@@ -34,10 +34,10 @@ void func_020cf8c8(struct Unk020d5e78B *a0, s32 a1, s32 a2);
 void func_020cf924(void *a0, s32 a1, s32 a2);
 void func_020cf980(void *a0, s32 a1, s32 a2);
 void func_020cf9d8(void *a0, s32 a1, s32 a2);
-void func_020cfa30(struct Unk020cf098 *a0, struct Unk020070b0 *a1, struct Unk020070b0B *a2);
-s32 func_020cfb38(struct Unk020cf098 *a0, struct Unk020070b0 *a1, struct Unk020070b0B *a2);
-void func_020cfb98(struct Unk020cf098 *a0, struct Unk020070b0 *a1, struct Unk020070b0B *a2);
-s32 func_020cfcd4(struct Unk020cf098 *a0, struct Unk020070b0 *a1, struct Unk020070b0B *a2);
-s32 func_020cfdc0(struct Unk020cf098 *a0, struct Unk020070b0 *a1, struct Unk020070b0B *a2);
+void func_020cfa30(struct Unk020cf098 *a0, struct RTCDate *a1, struct RTCTime *a2);
+s32 func_020cfb38(struct Unk020cf098 *a0, struct RTCDate *a1, struct RTCTime *a2);
+void func_020cfb98(struct Unk020cf098 *a0, struct RTCDate *a1, struct RTCTime *a2);
+s32 func_020cfcd4(struct Unk020cf098 *a0, struct RTCDate *a1, struct RTCTime *a2);
+s32 func_020cfdc0(struct Unk020cf098 *a0, struct RTCDate *a1, struct RTCTime *a2);
 s32 func_020cfe34(struct Unk020cf098 *a0);
 void func_020cfe48(struct Unk020cfe48 *a0, s32 a1);

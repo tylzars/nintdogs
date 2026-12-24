@@ -138,8 +138,8 @@ void func_020d1db0(struct Unk020d154c *a0, s32 a1) {
     volatile u16 b2;
     volatile u16 b4;
     struct Unk020d6808W b6;
-    struct Unk020070b0 b12;
-    struct Unk020070b0B b28;
+    struct RTCDate b12;
+    struct RTCTime b28;
     OwnerInfo b40;
 
     v1 = a0->mUnk_04;
@@ -163,12 +163,12 @@ void func_020d1db0(struct Unk020d154c *a0, s32 a1) {
             OS_GetOwnerInfo(&b40);
             func_020d1db0_inline(v5, v6);
             OS_GetMacAddress(v5->mUnk_00.mUnk_08);
-            v5->mUnk_00.mUnk_0e = b28.mUnk_08;
-            v5->mUnk_00.mUnk_0f = b28.mUnk_04;
-            v5->mUnk_00.mUnk_10 = b28.mUnk_00;
-            v5->mUnk_00.mUnk_11 = b12.mUnk_08;
-            v5->mUnk_00.mUnk_12 = b12.mUnk_04;
-            v5->mUnk_00.mUnk_13 = b12.mUnk_00;
+            v5->mUnk_00.mUnk_0e = b28.mSecond;
+            v5->mUnk_00.mUnk_0f = b28.mMinute;
+            v5->mUnk_00.mUnk_10 = b28.mHour;
+            v5->mUnk_00.mUnk_11 = b12.mDay;
+            v5->mUnk_00.mUnk_12 = b12.mMonth;
+            v5->mUnk_00.mUnk_13 = b12.mYear;
             v7 = 0;
             v5->mUnk_18 = data_021314ec;
             v8 = data_021314e0;
@@ -289,8 +289,8 @@ void func_020d1bd4(s32 a0, s32 a1, s32 a2, s32 a3) {
     struct Unk0214d750B *v4;
     struct Unk020ce118 *v5;
     struct Unk020ce674 *v6;
-    struct Unk020070b0B *v7;
-    struct Unk020070b0 *v8;
+    struct RTCTime *v7;
+    struct RTCDate *v8;
     s64 v9;
     struct Unk020d154c *v10;
     OwnerInfo b12;
@@ -308,12 +308,12 @@ void func_020d1bd4(s32 a0, s32 a1, s32 a2, s32 a3) {
         OS_GetOwnerInfo(&b12);
         func_020d1bd4_inline(v6, v9);
         OS_GetMacAddress(v6->mUnk_00.mUnk_08);
-        v6->mUnk_00.mUnk_0e = v7->mUnk_08;
-        v6->mUnk_00.mUnk_0f = v7->mUnk_04;
-        v6->mUnk_00.mUnk_10 = v4->mUnk_2c.mUnk_00;
-        v6->mUnk_00.mUnk_11 = v8->mUnk_08;
-        v6->mUnk_00.mUnk_12 = v8->mUnk_04;
-        v6->mUnk_00.mUnk_13 = v4->mUnk_1c.mUnk_00;
+        v6->mUnk_00.mUnk_0e = v7->mSecond;
+        v6->mUnk_00.mUnk_0f = v7->mMinute;
+        v6->mUnk_00.mUnk_10 = v4->mUnk_2c.mHour;
+        v6->mUnk_00.mUnk_11 = v8->mDay;
+        v6->mUnk_00.mUnk_12 = v8->mMonth;
+        v6->mUnk_00.mUnk_13 = v4->mUnk_1c.mYear;
         v5->mUnk_6ae = v5->mUnk_6ae | 1;
     }
     v10 = func_020d28d8(a0, v1);

@@ -428,8 +428,8 @@ void func_020d50a4(void) {
 }
 
 s64 func_020d5068(void) {
-    struct Unk020070b0 b0;
-    struct Unk020070b0B b16;
+    struct RTCDate b0;
+    struct RTCTime b16;
 
     func_0200718c(&b0, &b16);
     return func_020cd01c((struct Unk020cd6bc *) data_02159e68->mUnk_10, &b0, &b16);

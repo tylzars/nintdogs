@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "code_020073e4.h"
+#include "code_02005a68.h"
 
 struct Unk02008d74C;
 struct Unk02009ea8;
@@ -88,8 +89,7 @@ struct Unk0203b934_108 {
     /* 07c */ s16 mUnk_7c;
     /* 07e */ s16 mUnk_7e;
     /* 080 */ s16 mUnk_80;
-    /* 082 */ u16 mUnk_82;
-    /* 084 */ u16 mUnk_84;
+    /* 082 */ struct Unk0214d624 mUnk_82;
     union {
         struct {
             /* 086 */ s16 mUnk_86;

@@ -154,7 +154,7 @@ s32 func_020ea058(void *a0) {
     v1 = 0;
     if (data_02159e7c->mUnk_00 == 0) {
         v2 = 0;
-        if ((data_02159e94->mUnk_84 & 1) != 0) {
+        if ((data_02159e94->mUnk_82.mUnk_02 & 1) != 0) {
             v2 = 1;
         } else if ((u16) (data_0214d5fc.mUnk_02 & 0xcf3) != 0) {
             v2 = 1;
@@ -491,7 +491,7 @@ void func_020e9868(struct Unk0203b934_108 *a0) {
             }
             v4 = a0->mUnk_30;
             if (v4 >= 0x78) {
-                if ((data_02159e94->mUnk_84 & 2) != 0) {
+                if ((data_02159e94->mUnk_82.mUnk_02 & 2) != 0) {
                     v2 = 1;
                 } else if ((u16) (data_0214d5fc.mUnk_00 & 0xc0b) != 0) {
                     v2 = 1;

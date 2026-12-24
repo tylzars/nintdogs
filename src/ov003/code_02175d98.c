@@ -96,7 +96,7 @@ void func_ov003_02176358(struct Unk0200cf88 *a0) {
     }
     a0->mUnk_3b4 = b32;
     v11 = data_02159e94;
-    if ((v11->mUnk_84 & 1) != 0) {
+    if ((v11->mUnk_82.mUnk_02 & 1) != 0) {
         v12 = v11->mUnk_88;
         v4 = 0x12c;
         if (v12 > 0x14) {

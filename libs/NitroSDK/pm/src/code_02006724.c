@@ -87,66 +87,66 @@ s32 func_02007344(struct Unk02007344 *a0, s32 a1, s32 a2) {
     return v9;
 }
 
-s32 func_020072f4(struct Unk020072f4 *a0) {
+s32 func_020072f4(struct RTCDate *a0) {
     u32 v1;
     u32 v2;
 
-    if (a0->mUnk_00 >= 0x64) {
+    if (a0->mYear >= 0x64) {
         return 0;
     }
-    v1 = a0->mUnk_04;
+    v1 = a0->mMonth;
     if (v1 < 1 || v1 > 0xc) {
         return 0;
     }
-    v2 = a0->mUnk_08;
+    v2 = a0->mDay;
     if (v2 < 1 || v2 > 0x1f) {
         return 0;
     }
     return 1;
 }
 
-s32 func_020072c0(struct Unk020072c0 *a0) {
-    if (a0->mUnk_00 >= 0x18) {
+s32 func_020072c0(struct RTCTime *a0) {
+    if (a0->mHour >= 0x18) {
         return 0;
     }
-    if (a0->mUnk_04 >= 0x3c) {
+    if (a0->mMinute >= 0x3c) {
         return 0;
     }
-    return a0->mUnk_08 < 0x3c;
+    return a0->mSecond < 0x3c;
 }
 
-static inline s32 func_020071e0_inline(struct Unk020071e0B *a0) {
+static inline s32 func_020071e0_inline(struct RTCDate *a0) {
     u32 v1;
     u32 v2;
 
-    if (a0->mUnk_00 >= 0x64) {
+    if (a0->mYear >= 0x64) {
         return 0;
     }
-    v1 = a0->mUnk_04;
+    v1 = a0->mMonth;
     if (v1 < 1 || v1 > 0xc) {
         return 0;
     }
-    v2 = a0->mUnk_08;
+    v2 = a0->mDay;
     if (v2 < 1 || v2 > 0x1f) {
         return 0;
     }
     return 1;
 }
 
-static inline s32 func_020071e0_inline2(struct Unk020071e0C *a0) {
-    if (a0->mUnk_00 >= 0x18) {
+static inline s32 func_020071e0_inline2(struct RTCTime *a0) {
+    if (a0->mHour >= 0x18) {
         return 0;
     }
-    if (a0->mUnk_04 >= 0x3c) {
+    if (a0->mMinute >= 0x3c) {
         return 0;
     }
-    if (a0->mUnk_08 >= 0x3c) {
+    if (a0->mSecond >= 0x3c) {
         return 0;
     }
     return 1;
 }
 
-void func_020071e0(s32 a0, struct Unk020071e0 *a1) {
+void func_020071e0(s32 a0, struct Unk0214d750B *a1) {
     if (a0 != 0) {
         return;
     }
@@ -160,16 +160,16 @@ void func_020071e0(s32 a0, struct Unk020071e0 *a1) {
     a1->mUnk_2c = a1->mUnk_10;
 }
 
-s32 func_0200718c(struct Unk020070b0 *a0, struct Unk020070b0B *a1) {
+s32 func_0200718c(struct RTCDate *a0, struct RTCTime *a1) {
     s32 v1;
 
-    a0->mUnk_00 = 0;
-    a0->mUnk_04 = 1;
-    a0->mUnk_08 = 1;
-    a0->mUnk_0c = 0;
-    a1->mUnk_00 = 0;
-    a1->mUnk_04 = 0;
-    a1->mUnk_08 = 0;
+    a0->mYear = 0;
+    a0->mMonth = 1;
+    a0->mDay = 1;
+    a0->mWeek = 0;
+    a1->mHour = 0;
+    a1->mMinute = 0;
+    a1->mSecond = 0;
     do {
         v1 = GetDateAndTime(a0, a1);
     } while (v1 != 0);
@@ -178,7 +178,7 @@ s32 func_0200718c(struct Unk020070b0 *a0, struct Unk020070b0B *a1) {
 
 struct Unk0214d750B *func_020070b0(struct Unk0207d42cB **a0) {
     struct Unk0214d750B *v1;
-    struct Unk020070b0B *v2;
+    struct RTCTime *v2;
     TPCalibrateParam b0;
 
     v1 = func_020038a8(a0, 0x44);
@@ -189,13 +189,13 @@ struct Unk0214d750B *func_020070b0(struct Unk0207d42cB **a0) {
     SendTouchCommand3(3, 0x1e);
     TP_WaitBusy(8);
     TP_CheckError(8);
-    v1->mUnk_00.mUnk_00 = 0;
-    v1->mUnk_00.mUnk_04 = 1;
-    v1->mUnk_00.mUnk_08 = 1;
-    v1->mUnk_00.mUnk_0c = 0;
-    v1->mUnk_10.mUnk_00 = 0;
-    v1->mUnk_10.mUnk_04 = 0;
-    v1->mUnk_10.mUnk_08 = 0;
+    v1->mUnk_00.mYear = 0;
+    v1->mUnk_00.mMonth = 1;
+    v1->mUnk_00.mDay = 1;
+    v1->mUnk_00.mWeek = 0;
+    v1->mUnk_10.mHour = 0;
+    v1->mUnk_10.mMinute = 0;
+    v1->mUnk_10.mSecond = 0;
     v2 = &v1->mUnk_10;
     while (GetDateAndTime(v1, v2) != 0) {
     }

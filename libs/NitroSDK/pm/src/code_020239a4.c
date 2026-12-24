@@ -85,8 +85,8 @@ void func_02023e90(struct Unk02027f7c *a0) {
     s16 v1;
     struct Unk020208f4K *v4;
     struct Unk0214d750B *v5;
-    struct Unk020070b0 *v6;
-    struct Unk020070b0B *v7;
+    struct RTCDate *v6;
+    struct RTCTime *v7;
     s32 v8;
     struct Unk02154520 *v9;
 
@@ -100,13 +100,13 @@ void func_02023e90(struct Unk02027f7c *a0) {
     v4->mUnk_00 = v2;
     v5 = data_0214d750;
     v6 = &v5->mUnk_1c;
-    v4->mUnk_0d = v5->mUnk_1c.mUnk_00;
-    v4->mUnk_0c = v6->mUnk_04;
+    v4->mUnk_0d = v5->mUnk_1c.mYear;
+    v4->mUnk_0c = v6->mMonth;
     v7 = &v5->mUnk_2c;
-    v4->mUnk_0b = v6->mUnk_08;
-    v4->mUnk_0a = v5->mUnk_2c.mUnk_00;
-    v4->mUnk_09 = v7->mUnk_04;
-    v4->mUnk_08 = v7->mUnk_08;
+    v4->mUnk_0b = v6->mDay;
+    v4->mUnk_0a = v5->mUnk_2c.mHour;
+    v4->mUnk_09 = v7->mMinute;
+    v4->mUnk_08 = v7->mSecond;
     v4->mUnk_0e = 0;
     v4->mUnk_0f = 0;
     func_02094f1c(a0->mUnk_88, v1);
@@ -179,18 +179,18 @@ static inline s32 func_020239a4_inline4(struct Unk02027f7c *a0) {
 
 static inline void func_020239a4_inline5(struct Unk020208f4K *a0) {
     struct Unk0214d750B *v1;
-    struct Unk020070b0 *v2;
-    struct Unk020070b0B *v3;
+    struct RTCDate *v2;
+    struct RTCTime *v3;
 
     v1 = data_0214d750;
     v2 = &v1->mUnk_1c;
-    a0->mUnk_0d = v1->mUnk_1c.mUnk_00;
-    a0->mUnk_0c = v2->mUnk_04;
+    a0->mUnk_0d = v1->mUnk_1c.mYear;
+    a0->mUnk_0c = v2->mMonth;
     v3 = &v1->mUnk_2c;
-    a0->mUnk_0b = v2->mUnk_08;
-    a0->mUnk_0a = v1->mUnk_2c.mUnk_00;
-    a0->mUnk_09 = v3->mUnk_04;
-    a0->mUnk_08 = v3->mUnk_08;
+    a0->mUnk_0b = v2->mDay;
+    a0->mUnk_0a = v1->mUnk_2c.mHour;
+    a0->mUnk_09 = v3->mMinute;
+    a0->mUnk_08 = v3->mSecond;
     a0->mUnk_0e = 0;
     a0->mUnk_0f = 0;
 }

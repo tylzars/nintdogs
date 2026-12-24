@@ -329,8 +329,8 @@ s32 func_020db208(struct Unk02159e84 *a0) {
 void func_020db09c(struct Unk02159e84 *a0) {
     s16 v2;
     struct Unk020cf098 *v5;
-    struct Unk020070b0 b4;
-    struct Unk020070b0B b20;
+    struct RTCDate b4;
+    struct RTCTime b20;
 
     for (v2 = 0; v2 < 3; v2++) {
         v5 = func_020d049c(v2);

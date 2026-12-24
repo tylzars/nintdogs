@@ -42,9 +42,9 @@ void func_0211296c(void) {
     s32 v5;
 
     v1 = data_0214d750;
-    v3 = v1->mUnk_2c.mUnk_00;
+    v3 = v1->mUnk_2c.mHour;
     data_027c0bc4 = v3;
-    v4 = v1->mUnk_2c.mUnk_04;
+    v4 = v1->mUnk_2c.mMinute;
     data_027c0bc0 = v4;
     switch (data_027c0bb4) {
         default:

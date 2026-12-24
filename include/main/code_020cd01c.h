@@ -8,7 +8,7 @@
 #include "main/code_020d21e4.h"
 
 struct Unk020cd6bc;
-struct Unk020070b0B;
+struct RTCTime;
 struct Unk020cd92c;
 struct Unk020cd974;
 struct Unk020ce0a8;
@@ -158,12 +158,12 @@ struct Unk02159e38B {
 
 extern const s32 data_02130de0[];
 extern struct Unk02159e38B *data_02159e38;
-extern struct Unk020070b0B data_02159e40;
-extern struct Unk020070b0 data_02159e4c;
+extern struct RTCTime data_02159e40;
+extern struct RTCDate data_02159e4c;
 
-s64 func_020cd01c(struct Unk020cd6bc *a0, struct Unk020070b0 *a1, struct Unk020070b0B *a2);
-s32 func_020cd418(struct Unk020070b0 *a0, struct Unk020070b0 *a1);
-void func_020cd624(struct Unk020cd6bc *a0, struct Unk020070b0 *a1, struct Unk020070b0B *a2);
+s64 func_020cd01c(struct Unk020cd6bc *a0, struct RTCDate *a1, struct RTCTime *a2);
+s32 func_020cd418(struct RTCDate *a0, struct RTCDate *a1);
+void func_020cd624(struct Unk020cd6bc *a0, struct RTCDate *a1, struct RTCTime *a2);
 s32 func_020cd6bc(struct Unk020cd6bc *a0);
 void func_020cd76c(struct Unk020cf098 *a0, s32 a1, s32 a2, s32 a3, s16 a4, s16 a5);
 s32 func_020cd884(struct Unk020cd92c *a0, s32 a1, s32 a2, s32 a3, s16 a4);

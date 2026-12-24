@@ -169,7 +169,7 @@ s32 func_020ac014(struct Unk020abcfc *a0) {
     if (data_021555f8->mUnk_24 != 0) {
         return func_020afbc4((struct Unk021249c8 *) a0);
     }
-    if ((data_02159e94->mUnk_84 & 1) != 0) {
+    if ((data_02159e94->mUnk_82.mUnk_02 & 1) != 0) {
         Vec3 b0;
         Vec3 b1;
         Vec3 b2;

@@ -205,12 +205,12 @@ void func_0208a824(struct Unk0208a2b4 *a0, Vec3 *a1, s32 *a2, s32 a3) {
 
 s32 func_0208a7b8(s32 a0) {
     struct Unk0214d750B *v1;
-    struct Unk020070b0B *v2;
+    struct RTCTime *v2;
 
     v1 = data_0214d750;
     v2 = &v1->mUnk_2c;
-    return data_021293b0[a0].mUnk_00[(
-        s16) (u16) ((u32) ((v2->mUnk_08 + (v1->mUnk_2c.mUnk_00 + v2->mUnk_04)) * 0x10dcd + 1 << 0x10) >> 0x1e)];
+    return data_021293b0[a0]
+        .mUnk_00[(s16) (u16) ((u32) ((v2->mSecond + (v1->mUnk_2c.mHour + v2->mMinute)) * 0x10dcd + 1 << 0x10) >> 0x1e)];
 }
 
 void func_0208a664(void *a0, s32 a1, struct Unk0208a664B *a2) {

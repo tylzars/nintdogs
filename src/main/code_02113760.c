@@ -299,14 +299,14 @@ void func_02113938(struct Unk021249c8 *a0) {
         return;
     }
     v7 = data_02159e94;
-    if ((v7->mUnk_84 & 1) == 0) {
+    if ((v7->mUnk_82.mUnk_02 & 1) == 0) {
         return;
     }
     v8 = func_02085d7c(v1->mUnk_0c, (s16) v7->mUnk_86 + 0x80, 0x60 - (s16) v7->mUnk_88);
     if (v8 == -1) {
         return;
     }
-    if ((data_02159e94->mUnk_84 & 2) != 0) {
+    if ((data_02159e94->mUnk_82.mUnk_02 & 2) != 0) {
         v9 = v8 - 0x15;
         switch (v9) {
             case 0:

@@ -61,7 +61,7 @@ void func_020ae5b4(struct Unk020aef68 *a0) {
             v1->mUnk_84[0].x = 0;
             v1->mUnk_84[0].y = 0;
             v1->mUnk_84[0].z = 0;
-            if ((data_02159e94->mUnk_84 & 2) != 0) {
+            if ((data_02159e94->mUnk_82.mUnk_02 & 2) != 0) {
                 func_0208b9c8((struct Unk0208ad24 *) a0->mUnk_190, 5);
             }
         }

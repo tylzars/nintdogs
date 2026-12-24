@@ -155,7 +155,7 @@ void func_020aa218(struct Unk021249c8 *a0) {
     }
     func_020aa550(a0);
     func_020aa380(a0);
-    if ((data_02159e94->mUnk_84 & 1) != 0 && data_021555f8->mUnk_24 == 0) {
+    if ((data_02159e94->mUnk_82.mUnk_02 & 1) != 0 && data_021555f8->mUnk_24 == 0) {
         return;
     }
     func_020a9734(v1, b8, data_0213e9ec, data_0213e9e8, data_0213e9e4, (struct Unk0206ab00 *) b32);
@@ -253,7 +253,7 @@ s32 func_020a9f20(struct Unk021249c8 *a0) {
         func_020aa73c(a0, b12, b0);
     }
     func_020aa380(a0);
-    if ((data_02159e94->mUnk_84 & 1) == 0 || data_021555f8->mUnk_24 != 0) {
+    if ((data_02159e94->mUnk_82.mUnk_02 & 1) == 0 || data_021555f8->mUnk_24 != 0) {
         return 1;
     }
     if (func_02033eac(v3) == 0 && func_02033e94(v3) == 0) {

@@ -264,7 +264,7 @@ void func_0210cdb8(struct Unk020a7400 *a0) {
     a0->mUnk_b0.mUnk_18.mUnk_1c = b20.y;
     a0->mUnk_b0.mUnk_18.mUnk_20 = b20.z;
     v4 = data_02159e94;
-    if ((v4->mUnk_84 & 1) == 0 || data_021555f8->mUnk_24 != 0) {
+    if ((v4->mUnk_82.mUnk_02 & 1) == 0 || data_021555f8->mUnk_24 != 0) {
         b8.mUnk_00 = v4->mUnk_1c->mUnk_48;
         func_020a9734(v1, &a0->mUnk_b0.mUnk_0c, 0x40, 0x40, 0x80, &a0->mUnk_b0);
         v5 = b8.mUnk_00.x;

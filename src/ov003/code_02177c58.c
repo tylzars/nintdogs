@@ -93,7 +93,7 @@ void func_ov003_02177c58(struct Unk0200cf88 *a0, s32 a1, s32 a2, s32 a3, s32 a4,
     }
     a0->mUnk_464 = 0;
     if ((reg_GX_POWCNT & 0x8000) >> 0xf == 0 && a0->mUnk_88 == func_020a5d54() && a0->mUnk_88 == func_0204496c()) {
-        if ((data_02159e94->mUnk_84 & 1) != 0) {
+        if ((data_02159e94->mUnk_82.mUnk_02 & 1) != 0) {
             func_02027ed0(a0, 1, 5);
         } else {
             func_02027ed0(a0, 1, -0x32);
@@ -142,7 +142,7 @@ void func_ov003_02177c58(struct Unk0200cf88 *a0, s32 a1, s32 a2, s32 a3, s32 a4,
                         func_020a5a1c(0xe, a0->mUnk_88);
                         func_02039948(a0);
                     }
-                    v2 = (data_02159e94->mUnk_84 & 1) != 0;
+                    v2 = (data_02159e94->mUnk_82.mUnk_02 & 1) != 0;
                 } else if (v12->mUnk_88 < -0xa) {
                     func_0202d804(a0, 0);
                 }

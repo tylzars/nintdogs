@@ -446,7 +446,7 @@ static inline u16 func_02090988_inline(u32 *a0, s32 a1) {
 void func_02090988(void) {
     struct Unk0214d750B *v1;
     NNSSndHeap *v3;
-    struct Unk020070b0B *v2;
+    struct RTCTime *v2;
     u32 v4;
     s16 v7;
 
@@ -455,7 +455,7 @@ void func_02090988(void) {
     v2 = &v1->mUnk_2c;
     func_0208927c(0);
     func_0207306c(0x1c, v3);
-    v4 = v2->mUnk_08 + (v1->mUnk_2c.mUnk_00 + v2->mUnk_04);
+    v4 = v2->mSecond + (v1->mUnk_2c.mHour + v2->mMinute);
     NNS_SndArcPlayerStartSeqArc(&data_02154464, 0x12, 0);
     NNS_SndPlayerWriteVariable(&data_02154464, 0, (s16) func_02090988_inline(&v4, 6));
     NNS_SndPlayerWriteVariable(&data_02154464, 1, (s16) func_02090988_inline(&v4, 0xa));

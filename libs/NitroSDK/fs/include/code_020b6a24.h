@@ -4,8 +4,8 @@
 #include "code_020073e4.h"
 #include "code_020080c8.h"
 
+struct Unk02067cbcB;
 struct Unk0206ab00;
-struct Unk020b6a24;
 struct Unk020b6a24S;
 struct Unk020b6a24T;
 struct Unk020b6a24U;
@@ -20,7 +20,6 @@ struct Unk020b6a24_111;
 struct Unk020b6a24_112;
 struct Unk020b6a24_113;
 struct Unk020b6df0C;
-struct Unk020b70e0;
 struct Unk020b70e0S;
 struct Unk020b70e0T;
 struct Unk020b70e0U;
@@ -35,15 +34,6 @@ struct Unk020b70e0_110;
 struct Unk020b70e0_113;
 struct Unk020b70e0_114;
 struct Unk020b70e0_115;
-
-struct Unk020b6a24 {
-    /* 00 */ Vec3 mUnk_00;
-    /* 0c */ Vec3 mUnk_0c;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-};
 
 struct Unk020b6a24S {
     /* 0 */ s32 pad_00[3];
@@ -104,15 +94,6 @@ struct Unk020b6df0C {
     /* 00 */ u8 pad_00[0xb0];
     /* b0 */ struct Unk0206ab00 mUnk_b0;
     /* f8 */ s32 mUnk_f8;
-};
-
-struct Unk020b70e0 {
-    /* 00 */ Vec3 mUnk_00;
-    /* 0c */ Vec3 mUnk_0c;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
 };
 
 struct Unk020b70e0T {
@@ -178,7 +159,7 @@ struct Unk020b70e0_115 {
 extern s32 data_0213eeb4;
 extern s32 data_0213eebc;
 
-void func_020b6a24(struct Unk020b6a24 *a0, struct Unk0206ab00 *a1, s32 a2, s32 a3);
+void func_020b6a24(struct Unk02067cbcB *a0, struct Unk0206ab00 *a1, s32 a2, s32 a3);
 void func_020b6df0(Vec3 *a0, Vec3 *a1, Vec3 *a2, Vec3 *a3, Vec3 *a4, struct Unk020b6df0C *a5);
-void func_020b70e0(struct Unk020b70e0 *a0, struct Unk0206ab00 *a1, s32 a2);
+void func_020b70e0(struct Unk02067cbcB *a0, struct Unk0206ab00 *a1, s32 a2);
 void func_020b758c(Vec3 *a0, Vec3 *a1, Vec3 *a2, void *a3, void *a4, void *a5);

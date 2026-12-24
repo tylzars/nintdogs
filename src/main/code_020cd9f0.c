@@ -41,8 +41,8 @@ void func_020ce660(void) {}
 
 s64 func_020ce618(void) {
     struct Unk020ce674 *v1;
-    struct Unk020070b0 b0;
-    struct Unk020070b0B b16;
+    struct RTCDate b0;
+    struct RTCTime b16;
 
     v1 = &data_02159e38->mUnk_141c->mUnk_60;
     func_0200718c(&b0, &b16);
@@ -309,13 +309,13 @@ void func_020cdee8(struct Unk020cdee8 *a0, struct Unk020cdee8B *a1) {
     MIi_CpuCopy16(a1->mUnk_78, a0->mUnk_04, 0x10);
 }
 
-static inline void func_020cd9f0_inline3(u8 *a0, struct Unk020070b0 *a1, struct Unk020070b0B *a2) {
-    a0[5] = a1->mUnk_00;
-    a0[4] = a1->mUnk_04;
-    a0[3] = a1->mUnk_08;
-    a0[2] = a2->mUnk_00;
-    a0[1] = a2->mUnk_04;
-    a0[0] = a2->mUnk_08;
+static inline void func_020cd9f0_inline3(u8 *a0, struct RTCDate *a1, struct RTCTime *a2) {
+    a0[5] = a1->mYear;
+    a0[4] = a1->mMonth;
+    a0[3] = a1->mDay;
+    a0[2] = a2->mHour;
+    a0[1] = a2->mMinute;
+    a0[0] = a2->mSecond;
 }
 
 static inline void func_020cd9f0_inline(struct Unk020cf000 *a0, struct Unk020cf000 *a1) {

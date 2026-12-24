@@ -617,15 +617,15 @@ u8 *data_02139ce4[6] = {
 
 static inline void func_0203ec80_inline(struct Unk02027f7cD *a0) {
     struct Unk0214d750B *p = data_0214d750;
-    struct Unk020070b0B *v4 = &p->mUnk_2c;
-    struct Unk020070b0 *v3 = &p->mUnk_1c;
+    struct RTCTime *v4 = &p->mUnk_2c;
+    struct RTCDate *v3 = &p->mUnk_1c;
 
-    a0->mUnk_10[5] = v3->mUnk_00;
-    a0->mUnk_10[4] = v3->mUnk_04;
-    a0->mUnk_10[3] = v3->mUnk_08;
-    a0->mUnk_10[2] = v4->mUnk_00;
-    a0->mUnk_10[1] = v4->mUnk_04;
-    a0->mUnk_10[0] = v4->mUnk_08;
+    a0->mUnk_10[5] = v3->mYear;
+    a0->mUnk_10[4] = v3->mMonth;
+    a0->mUnk_10[3] = v3->mDay;
+    a0->mUnk_10[2] = v4->mHour;
+    a0->mUnk_10[1] = v4->mMinute;
+    a0->mUnk_10[0] = v4->mSecond;
     a0->mUnk_10[6] = 0;
     a0->mUnk_10[7] = 0;
 }

@@ -97,7 +97,7 @@ void func_ov006_0215dc14(void *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
                     func_ov006_0215e148(a0);
                 }
                 if (v11 != 0) {
-                    if ((data_02159e94->mUnk_84 & 2) != 0) {
+                    if ((data_02159e94->mUnk_82.mUnk_02 & 2) != 0) {
                         v0->mUnk_468 += 0xc8;
                         if (a4 != 0) {
                             func_0203e5ac(a0, 0, 0x11);
@@ -137,7 +137,7 @@ void func_ov006_0215dc14(void *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
                 if (a5 == 0) {
                     return;
                 }
-                if ((data_02159e94->mUnk_84 & 1) == 0) {
+                if ((data_02159e94->mUnk_82.mUnk_02 & 1) == 0) {
                     return;
                 }
                 func_0203e5ac(a0, 0, 0x12);
@@ -257,7 +257,7 @@ void func_ov006_0215d798(void *a0) {
                 v5 = 1;
             }
         }
-        if ((data_02159e94->mUnk_84 & 1) != 0) {
+        if ((data_02159e94->mUnk_82.mUnk_02 & 1) != 0) {
             v6 = func_02009bc0(&v0->mUnk_26c, &v0->mUnk_2a0);
             v0->mUnk_26c = data_0214da84->mUnk_74;
             func_0203910c(a0);

@@ -939,7 +939,7 @@ void func_020208f4(void) {
                         return;
                     }
                 }
-                if (data_0214da84->mUnk_0d == 1 && (data_02159e94->mUnk_84 & 2) != 0 &&
+                if (data_0214da84->mUnk_0d == 1 && (data_02159e94->mUnk_82.mUnk_02 & 2) != 0 &&
                     (-data_02159e94->mUnk_86 > 0 ? -data_02159e94->mUnk_86 : data_02159e94->mUnk_86) < 20 &&
                     func_020208f4_inline8(-0x40 - data_02159e94->mUnk_88) < 15) {
                     func_02022020(data_0214da84->mUnk_0a, data_0214da84->mUnk_20);
@@ -968,7 +968,7 @@ void func_020208f4(void) {
             v2 = func_020208f4_inline(data_0214da84->mUnk_07);
             if (v2 != NULL) {
                 if (data_0214da84->mUnk_0d == 1 && (reg_GX_POWCNT & 0x8000) >> 0xf == 0 &&
-                    (data_02159e94->mUnk_84 & 1) != 0) {
+                    (data_02159e94->mUnk_82.mUnk_02 & 1) != 0) {
                     Vec3 v19;
                     struct Unk020208f4L *v15;
 

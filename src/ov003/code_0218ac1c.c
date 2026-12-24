@@ -191,7 +191,7 @@ s32 func_ov003_0218ac1c(struct Unk0200cf88 *a0) {
         func_0203e5e8(a0, 0x35e);
         return 1;
     }
-    if ((data_02159e94->mUnk_84 & 1) != 0) {
+    if ((data_02159e94->mUnk_82.mUnk_02 & 1) != 0) {
         switch (a0->mUnk_8b) {
             case 0:
                 return func_ov003_0218b2f8((struct Unk0201f49c *) a0);

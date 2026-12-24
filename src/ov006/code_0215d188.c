@@ -66,7 +66,7 @@ void func_ov006_0215d188(struct Unk02025e64 *a0) {
         v6 = 0;
     }
     if (v6 != 0) {
-        if ((data_02159e94->mUnk_84 & 1) != 0) {
+        if ((data_02159e94->mUnk_82.mUnk_02 & 1) != 0) {
             b64.mUnk_00 = data_0214da84->mUnk_74;
             v7 = a0->mUnk_26c;
             v8 = b64.mUnk_00.x - v7;

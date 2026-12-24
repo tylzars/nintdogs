@@ -376,7 +376,7 @@ void func_0210e4ac(struct Unk0210de0c *a0) {
     if (a0->mUnk_88 == 0) {
         func_020a80bc(a0, &b0, 0x4010);
         func_020dc53c(v1, &a0->mUnk_bc, &b0);
-        if (data_02159e94->mUnk_84 & 2) {
+        if (data_02159e94->mUnk_82.mUnk_02 & 2) {
             func_0208b9c8((struct Unk0208ad24 *) (&a0->mUnk_190), 5);
         }
         func_0210e99c(a0);

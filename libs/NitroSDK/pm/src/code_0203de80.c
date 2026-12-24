@@ -48,8 +48,8 @@ void func_0203e6b8(struct Unk02027f7c *a0) {
     struct Unk02027f7cD *v6;
     struct Unk02027f7cC *v8;
     struct Unk0214d750B *v9;
-    struct Unk020070b0 *v10;
-    struct Unk020070b0B *v11;
+    struct RTCDate *v10;
+    struct RTCTime *v11;
 
     v1 = data_02159e7c->mUnk_00;
     if (v1 == 0xa) {
@@ -71,14 +71,14 @@ void func_0203e6b8(struct Unk02027f7c *a0) {
                     if (v6->mUnk_00.mUnk_00 == v4->mUnk_9e8->mUnk_640.mUnk_00 && v6->mUnk_00.mUnk_04 == v8->mUnk_04 &&
                         v6->mUnk_00.mUnk_08 == v8->mUnk_08 && v6->mUnk_00.mUnk_0a == v8->mUnk_0a) {
                         v9 = data_0214d750;
-                        v6->mUnk_10[5] = v9->mUnk_1c.mUnk_00;
+                        v6->mUnk_10[5] = v9->mUnk_1c.mYear;
                         v10 = &v9->mUnk_1c;
-                        v6->mUnk_10[4] = v10->mUnk_04;
-                        v6->mUnk_10[3] = v10->mUnk_08;
+                        v6->mUnk_10[4] = v10->mMonth;
+                        v6->mUnk_10[3] = v10->mDay;
                         v11 = &v9->mUnk_2c;
-                        v6->mUnk_10[2] = v9->mUnk_2c.mUnk_00;
-                        v6->mUnk_10[1] = v11->mUnk_04;
-                        v6->mUnk_10[0] = v11->mUnk_08;
+                        v6->mUnk_10[2] = v9->mUnk_2c.mHour;
+                        v6->mUnk_10[1] = v11->mMinute;
+                        v6->mUnk_10[0] = v11->mSecond;
                         v6->mUnk_10[6] = v3;
                         v6->mUnk_10[7] = v3;
                         v6->mUnk_0e = a0->mUnk_132[v2];

@@ -39,7 +39,7 @@ void func_020b758c(Vec3 *a0, Vec3 *a1, Vec3 *a2, void *a3, void *a4, void *a5) {
     func_020b758c_inline(a1);
 }
 
-void func_020b70e0(struct Unk020b70e0 *a0, struct Unk0206ab00 *a1, s32 a2) {
+void func_020b70e0(struct Unk02067cbcB *a0, struct Unk0206ab00 *a1, s32 a2) {
     void *v3;
     void *v4;
     s32 v14;
@@ -259,7 +259,7 @@ void func_020b6df0(Vec3 *a0, Vec3 *a1, Vec3 *a2, Vec3 *a3, Vec3 *a4, struct Unk0
     }
 }
 
-void func_020b6a24(struct Unk020b6a24 *a0, struct Unk0206ab00 *a1, s32 a2, s32 a3) {
+void func_020b6a24(struct Unk02067cbcB *a0, struct Unk0206ab00 *a1, s32 a2, s32 a3) {
     s32 v1;
     s32 v12;
     s32 v13;

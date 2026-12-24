@@ -134,7 +134,7 @@ void func_ov006_0215c720(void *a0) {
                 if (func_020dc448(data_0214da80, v11, v12) != 0) {
                     v18 = data_02159e94;
                     v3 = 1;
-                    if ((v18->mUnk_84 & 2) != 0) {
+                    if ((v18->mUnk_82.mUnk_02 & 2) != 0) {
                         v0->mUnk_468 += 0xc8;
                     } else {
                         v0->mUnk_468 += 0xa;

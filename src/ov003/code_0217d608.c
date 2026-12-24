@@ -64,7 +64,7 @@ s32 func_ov003_0217df20(struct Unk0200cf88 *a0, s32 a1, s32 a2) {
     }
     if ((reg_GX_POWCNT & 0x8000) >> 0xf == 0) {
         v1 = data_02159e94;
-        if ((v1->mUnk_84 & 1) != 0) {
+        if ((v1->mUnk_82.mUnk_02 & 1) != 0) {
             v2 = v1->mUnk_98;
             v3 = v1->mUnk_94;
             if (v2 <= 0) {

@@ -100,8 +100,8 @@ void func_020cd76c(struct Unk020cf098 *a0, s32 a1, s32 a2, s32 a3, s16 a4, s16 a
 s32 func_020cd6bc(struct Unk020cd6bc *a0) {
     s32 v1;
     s16 v2;
-    struct Unk020070b0 b0;
-    struct Unk020070b0B b16;
+    struct RTCDate b0;
+    struct RTCTime b16;
 
     v1 = 0;
     for (v2 = 0; v2 < 6; v2++) {
@@ -111,19 +111,19 @@ s32 func_020cd6bc(struct Unk020cd6bc *a0) {
         }
     }
     if (v1 != 0) {
-        b0.mUnk_00 = a0->mUnk_13;
-        b0.mUnk_04 = a0->mUnk_12;
-        b0.mUnk_08 = a0->mUnk_11;
-        b0.mUnk_0c = 0;
-        b16.mUnk_00 = a0->mUnk_10;
-        b16.mUnk_04 = a0->mUnk_0f;
-        b16.mUnk_08 = a0->mUnk_0e;
-        v1 = func_020072f4((struct Unk020072f4 *) &b0) != 0 && func_020072c0((struct Unk020072c0 *) (&b16)) != 0;
+        b0.mYear = a0->mUnk_13;
+        b0.mMonth = a0->mUnk_12;
+        b0.mDay = a0->mUnk_11;
+        b0.mWeek = 0;
+        b16.mHour = a0->mUnk_10;
+        b16.mMinute = a0->mUnk_0f;
+        b16.mSecond = a0->mUnk_0e;
+        v1 = func_020072f4(&b0) != 0 && func_020072c0(&b16) != 0;
     }
     return v1;
 }
 
-static inline void func_020cd624_inline(struct Unk020cd6bc *a0, struct Unk020070b0 *a1, struct Unk020070b0B *a2) {
+static inline void func_020cd624_inline(struct Unk020cd6bc *a0, struct RTCDate *a1, struct RTCTime *a2) {
     s64 v1;
     OwnerInfo b0;
 
@@ -132,15 +132,15 @@ static inline void func_020cd624_inline(struct Unk020cd6bc *a0, struct Unk020070
     a0->mUnk_00 = v1 & 0xffffffff;
     a0->mUnk_04 = (v1 >> 32) & 0xffffffff;
     OS_GetMacAddress(a0->mUnk_08);
-    a0->mUnk_0e = a2->mUnk_08;
-    a0->mUnk_0f = a2->mUnk_04;
-    a0->mUnk_10 = a2->mUnk_00;
-    a0->mUnk_11 = a1->mUnk_08;
-    a0->mUnk_12 = a1->mUnk_04;
-    a0->mUnk_13 = a1->mUnk_00;
+    a0->mUnk_0e = a2->mSecond;
+    a0->mUnk_0f = a2->mMinute;
+    a0->mUnk_10 = a2->mHour;
+    a0->mUnk_11 = a1->mDay;
+    a0->mUnk_12 = a1->mMonth;
+    a0->mUnk_13 = a1->mYear;
 }
 
-void func_020cd624(struct Unk020cd6bc *a0, struct Unk020070b0 *a1, struct Unk020070b0B *a2) {
+void func_020cd624(struct Unk020cd6bc *a0, struct RTCDate *a1, struct RTCTime *a2) {
     func_020cd624_inline(a0, a1, a2);
 }
 
@@ -156,14 +156,14 @@ static inline s32 func_020cd418_inline(s32 a0) {
     return v1;
 }
 
-static inline s32 func_020cd418_inline2(struct Unk020070b0 *a0) {
+static inline s32 func_020cd418_inline2(struct RTCDate *a0) {
     s32 v1;
     s32 v2;
     u32 i;
 
-    v1 = func_020cd418_inline(a0->mUnk_00) != 0 ? 1 : 0;
+    v1 = func_020cd418_inline(a0->mYear) != 0 ? 1 : 0;
     v2 = 0;
-    for (i = 1; i <= a0->mUnk_04 - 1; i++) {
+    for (i = 1; i <= a0->mMonth - 1; i++) {
         v2 += data_02130de0[i];
         if (i == 2) {
             v2 += v1;
@@ -172,18 +172,18 @@ static inline s32 func_020cd418_inline2(struct Unk020070b0 *a0) {
     return v2;
 }
 
-static inline s32 func_020cd418_inline4(struct Unk020070b0 *a0) {
+static inline s32 func_020cd418_inline4(struct RTCDate *a0) {
     s32 v2;
     u32 i;
     s32 v1;
 
-    if (func_020cd418_inline(a0->mUnk_00)) {
+    if (func_020cd418_inline(a0->mYear)) {
         v1 = 1;
     } else {
         v1 = 0;
     }
     v2 = 0;
-    for (i = 1; i <= a0->mUnk_04 - 1; i++) {
+    for (i = 1; i <= a0->mMonth - 1; i++) {
         v2 += data_02130de0[i];
         if (i == 2) {
             v2 += v1;
@@ -211,35 +211,35 @@ static inline s32 func_020cd418_inline3(u32 a0, u32 a1) {
     return v1;
 }
 
-s32 func_020cd418(struct Unk020070b0 *a0, struct Unk020070b0 *a1) {
+s32 func_020cd418(struct RTCDate *a0, struct RTCDate *a1) {
     u32 v1;
     u32 v2;
     s32 v3;
     s32 v4;
     s32 v5;
 
-    v3 = a0->mUnk_08 + func_020cd418_inline2(a0);
-    v1 = a0->mUnk_00;
-    v2 = a1->mUnk_00;
+    v3 = a0->mDay + func_020cd418_inline2(a0);
+    v1 = a0->mYear;
+    v2 = a1->mYear;
     v4 = func_020cd418_inline3(v1, v2);
-    v5 = a1->mUnk_08 + func_020cd418_inline4(a1);
+    v5 = a1->mDay + func_020cd418_inline4(a1);
     return v4 + v5 - v3;
 }
 
-static inline s32 func_020cd01c_inline(struct Unk020070b0 *a0) {
-    return a0->mUnk_08 - 1 + (a0->mUnk_00 * 0x180 + (a0->mUnk_04 - 1) * 0x20);
+static inline s32 func_020cd01c_inline(struct RTCDate *a0) {
+    return a0->mDay - 1 + (a0->mYear * 0x180 + (a0->mMonth - 1) * 0x20);
 }
 
-static inline s32 func_020cd01c_inline2(struct Unk020070b0B *a0) {
+static inline s32 func_020cd01c_inline2(struct RTCTime *a0) {
     s32 v1;
 
-    v1 = a0->mUnk_08;
-    v1 += a0->mUnk_04 * 0x3c + a0->mUnk_00 * 0xe10;
+    v1 = a0->mSecond;
+    v1 += a0->mMinute * 0x3c + a0->mHour * 0xe10;
     return v1;
 }
 
-static inline s64 func_020cd01c_inline3(struct Unk020070b0 *a0, struct Unk020070b0B *a1, struct Unk020070b0 *a2,
-                                        struct Unk020070b0B *a3) {
+static inline s64 func_020cd01c_inline3(struct RTCDate *a0, struct RTCTime *a1, struct RTCDate *a2,
+                                        struct RTCTime *a3) {
     s64 v1;
     s32 v2;
     s32 v3;
@@ -256,7 +256,7 @@ static inline s64 func_020cd01c_inline3(struct Unk020070b0 *a0, struct Unk020070
     return v1;
 }
 
-s64 func_020cd01c(struct Unk020cd6bc *a0, struct Unk020070b0 *a1, struct Unk020070b0B *a2) {
+s64 func_020cd01c(struct Unk020cd6bc *a0, struct RTCDate *a1, struct RTCTime *a2) {
     s32 v1;
     s16 i;
     s64 v2;
@@ -264,8 +264,8 @@ s64 func_020cd01c(struct Unk020cd6bc *a0, struct Unk020070b0 *a1, struct Unk0200
     s64 v4;
     s64 v5;
     u8 b0[6];
-    struct Unk020070b0 b1;
-    struct Unk020070b0B b2;
+    struct RTCDate b1;
+    struct RTCTime b2;
 
     OS_GetMacAddress(b0);
     v1 = 1;
@@ -278,12 +278,12 @@ s64 func_020cd01c(struct Unk020cd6bc *a0, struct Unk020070b0 *a1, struct Unk0200
     if (v1 != 0) {
         v2 = func_02080d64();
         v3 = (s64) a0->mUnk_04 << 32 | (u32) a0->mUnk_00;
-        b1.mUnk_00 = a0->mUnk_13;
-        b1.mUnk_04 = a0->mUnk_12;
-        b1.mUnk_08 = a0->mUnk_11;
-        b2.mUnk_00 = a0->mUnk_10;
-        b2.mUnk_04 = a0->mUnk_0f;
-        b2.mUnk_08 = a0->mUnk_0e;
+        b1.mYear = a0->mUnk_13;
+        b1.mMonth = a0->mUnk_12;
+        b1.mDay = a0->mUnk_11;
+        b2.mHour = a0->mUnk_10;
+        b2.mMinute = a0->mUnk_0f;
+        b2.mSecond = a0->mUnk_0e;
         if (v2 == v3) {
             v4 = func_020cd01c_inline3(&b1, &b2, a1, a2);
         } else {

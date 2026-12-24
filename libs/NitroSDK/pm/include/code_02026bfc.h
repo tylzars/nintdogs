@@ -25,8 +25,6 @@ struct Unk01ffe160C;
 struct Unk01ffe160D;
 struct Unk01ffe160E;
 struct Unk01ffe160F;
-struct Unk01ffe160G;
-struct Unk01ffe160H;
 struct Unk01ffe32cB;
 struct Unk01ffe32cC;
 struct Unk0200cf88;
@@ -224,28 +222,12 @@ struct Unk01ffe160B {
     /* 0 */ struct Unk01ffe160F mUnk_00[1];
 };
 
-struct Unk01ffe160G {
-    /* 00 */ u8 pad_00[0xc];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u8 pad_10[0x8];
-    /* 18 */ s32 *mUnk_18;
-    /* 1c */ u8 pad_1c[0x4];
-};
-
 struct Unk01ffe160C {
-    /* 0 */ struct Unk01ffe160G mUnk_00[1];
-};
-
-struct Unk01ffe160H {
-    /* 00 */ u8 pad_00[0xc];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u8 pad_10[0x8];
-    /* 18 */ s32 *mUnk_18;
-    /* 1c */ u8 pad_1c[0x4];
+    /* 0 */ struct Unk01ffe160F mUnk_00[1];
 };
 
 struct Unk01ffe160D {
-    /* 0 */ struct Unk01ffe160H mUnk_00[1];
+    /* 0 */ struct Unk01ffe160F mUnk_00[1];
 };
 
 struct Unk01ffe32cB {

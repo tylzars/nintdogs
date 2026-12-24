@@ -246,7 +246,7 @@ s32 func_020351a0(struct Unk020351a0 *a0) {
     return 0;
 }
 
-s32 func_02035104(struct Unk02035104 *a0) {
+s32 func_02035104(struct Unk020351a0 *a0) {
     s32 v1;
     s32 v3;
 

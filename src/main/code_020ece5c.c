@@ -102,8 +102,8 @@ void func_020ed688(void) {
     struct Unk0214d750B *v1;
     struct Unk020ed688Z *v5;
     struct Unk020ed688Y *v2;
-    struct Unk020070b0 *v3;
-    struct Unk020070b0B *v4;
+    struct RTCDate *v3;
+    struct RTCTime *v4;
 
     v6 = data_02159eb4;
     v1 = data_0214d750;
@@ -111,11 +111,11 @@ void func_020ed688(void) {
     v3 = &v1->mUnk_1c;
     v4 = &v1->mUnk_2c;
     v5 = &v2->mUnk_14;
-    v2->mUnk_00.mUnk_00[0] = v3->mUnk_00 + 2000;
-    v2->mUnk_00.mUnk_00[1] = v3->mUnk_04;
-    v2->mUnk_00.mUnk_00[2] = v3->mUnk_08;
-    v2->mUnk_00.mUnk_00[3] = v4->mUnk_00;
-    v2->mUnk_00.mUnk_00[4] = v4->mUnk_04;
+    v2->mUnk_00.mUnk_00[0] = v3->mYear + 2000;
+    v2->mUnk_00.mUnk_00[1] = v3->mMonth;
+    v2->mUnk_00.mUnk_00[2] = v3->mDay;
+    v2->mUnk_00.mUnk_00[3] = v4->mHour;
+    v2->mUnk_00.mUnk_00[4] = v4->mMinute;
     if (func_020ed688_inline(&v2->mUnk_00, v5)) {
         v2->mUnk_28 = 1;
     } else {

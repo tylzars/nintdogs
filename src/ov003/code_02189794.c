@@ -40,10 +40,10 @@
 void func_ov003_0218a0f0(struct Unk0200cf88 *a0, s32 a1) {
     struct Unk020b89fc *v1;
 
-    if ((data_02159e94->mUnk_84 & 2) != 0 && func_02044878() == 0 && func_02024130() == 0 && a1 == 0) {
+    if ((data_02159e94->mUnk_82.mUnk_02 & 2) != 0 && func_02044878() == 0 && func_02024130() == 0 && a1 == 0) {
         a0->mUnk_12a = a0->mUnk_12a + 1;
     }
-    if ((data_02159e94->mUnk_84 & 1) == 0) {
+    if ((data_02159e94->mUnk_82.mUnk_02 & 1) == 0) {
         a0->mUnk_100.mUnk_1a = a0->mUnk_100.mUnk_1a + 1;
         if (a0->mUnk_100.mUnk_1a > 0x3c) {
             a0->mUnk_12a = 0;

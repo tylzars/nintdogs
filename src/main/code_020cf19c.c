@@ -39,7 +39,7 @@ s32 func_020cfe34(struct Unk020cf098 *a0) {
     return v1;
 }
 
-s32 func_020cfdc0(struct Unk020cf098 *a0, struct Unk020070b0 *a1, struct Unk020070b0B *a2) {
+s32 func_020cfdc0(struct Unk020cf098 *a0, struct RTCDate *a1, struct RTCTime *a2) {
     s32 v1;
 
     v1 = 0;
@@ -53,7 +53,7 @@ s32 func_020cfdc0(struct Unk020cf098 *a0, struct Unk020070b0 *a1, struct Unk0200
     return v1;
 }
 
-s32 func_020cfcd4(struct Unk020cf098 *a0, struct Unk020070b0 *a1, struct Unk020070b0B *a2) {
+s32 func_020cfcd4(struct Unk020cf098 *a0, struct RTCDate *a1, struct RTCTime *a2) {
     struct Unk020cd6bc *v1;
     s32 v2;
     s16 v3;
@@ -111,7 +111,7 @@ static inline u16 func_020cfb98_inline(u32 a0, s32 a1) {
     return (u32) ((u16) (a0 * 0x10dcd + 1) * a1) >> 0x10;
 }
 
-void func_020cfb98(struct Unk020cf098 *a0, struct Unk020070b0 *a1, struct Unk020070b0B *a2) {
+void func_020cfb98(struct Unk020cf098 *a0, struct RTCDate *a1, struct RTCTime *a2) {
     struct Unk020cd6bc *v1;
     u16 v2;
     u64 v5;
@@ -137,15 +137,15 @@ void func_020cfb98(struct Unk020cf098 *a0, struct Unk020070b0 *a1, struct Unk020
     v1->mUnk_00 = v5 & 0xffffffff;
     v1->mUnk_04 = (v5 >> 32) & 0xffffffff;
     OS_GetMacAddress(v1->mUnk_08);
-    v1->mUnk_0e = a2->mUnk_08;
-    v1->mUnk_0f = a2->mUnk_04;
-    v1->mUnk_10 = a2->mUnk_00;
-    v1->mUnk_11 = a1->mUnk_08;
-    v1->mUnk_12 = a1->mUnk_04;
-    v1->mUnk_13 = a1->mUnk_00;
+    v1->mUnk_0e = a2->mSecond;
+    v1->mUnk_0f = a2->mMinute;
+    v1->mUnk_10 = a2->mHour;
+    v1->mUnk_11 = a1->mDay;
+    v1->mUnk_12 = a1->mMonth;
+    v1->mUnk_13 = a1->mYear;
 }
 
-s32 func_020cfb38(struct Unk020cf098 *a0, struct Unk020070b0 *a1, struct Unk020070b0B *a2) {
+s32 func_020cfb38(struct Unk020cf098 *a0, struct RTCDate *a1, struct RTCTime *a2) {
     s32 v2;
     struct Unk020cd6bc *v1;
 
@@ -157,7 +157,7 @@ s32 func_020cfb38(struct Unk020cf098 *a0, struct Unk020070b0 *a1, struct Unk0200
     return v2;
 }
 
-void func_020cfa30(struct Unk020cf098 *a0, struct Unk020070b0 *a1, struct Unk020070b0B *a2) {
+void func_020cfa30(struct Unk020cf098 *a0, struct RTCDate *a1, struct RTCTime *a2) {
     struct Unk020cd6bc *v1;
     s8 *v2;
     u64 v3;
@@ -182,12 +182,12 @@ void func_020cfa30(struct Unk020cf098 *a0, struct Unk020070b0 *a1, struct Unk020
     v1->mUnk_00 = v3 & 0xffffffff;
     v1->mUnk_04 = (v3 >> 32) & 0xffffffff;
     OS_GetMacAddress(v1->mUnk_08);
-    v1->mUnk_0e = a2->mUnk_08;
-    v1->mUnk_0f = a2->mUnk_04;
-    v1->mUnk_10 = a2->mUnk_00;
-    v1->mUnk_11 = a1->mUnk_08;
-    v1->mUnk_12 = a1->mUnk_04;
-    v1->mUnk_13 = a1->mUnk_00;
+    v1->mUnk_0e = a2->mSecond;
+    v1->mUnk_0f = a2->mMinute;
+    v1->mUnk_10 = a2->mHour;
+    v1->mUnk_11 = a1->mDay;
+    v1->mUnk_12 = a1->mMonth;
+    v1->mUnk_13 = a1->mYear;
 }
 
 void func_020cf9d8(void *a0, s32 a1, s32 a2) {

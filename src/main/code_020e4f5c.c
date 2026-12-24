@@ -435,7 +435,7 @@ static inline void func_020e4f5c_inline(s16 a0, s16 a1, s32 a2) {
 }
 
 static inline void func_020e4f5c_inline2(struct Unk020cd6bc *a0) {
-    func_020cd624(a0, (struct Unk020070b0 *) &data_0214d750->mUnk_1c, (struct Unk020070b0B *) &data_0214d750->mUnk_2c);
+    func_020cd624(a0, &data_0214d750->mUnk_1c, &data_0214d750->mUnk_2c);
 }
 
 void func_020e4f5c(struct Unk020e4f08 *a0) {

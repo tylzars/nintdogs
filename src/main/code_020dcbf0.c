@@ -78,7 +78,7 @@ struct Unk021249c8 *func_020dcbf0(void *a0, s32 a1) {
     v1->mUnk_7c = -1;
     v1->mUnk_7e = -1;
     v1->mUnk_80 = 0;
-    func_0200669c((struct Unk0214d624 *) &v1->mUnk_82);
+    func_0200669c(&v1->mUnk_82);
     v1->mUnk_b4 = 0;
     v1->mUnk_b6 = -1;
     v1->mUnk_b8 = 0;

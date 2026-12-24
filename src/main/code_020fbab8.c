@@ -119,16 +119,16 @@ s32 func_020fc3f4(struct Unk020fc3f4 *a0, struct Unk0207d42cB **a1, s32 a2) {
 }
 
 void func_020fc27c(s32 a0, s32 a1, s32 a2, s32 a3) {
-    struct Unk020070b0B *v5;
+    struct RTCTime *v5;
     u16 v3;
     u16 v2;
     u32 v1;
     u16 v4;
 
-    v1 = (((u32) data_0214d750->mUnk_2c.mUnk_00 % 12) << 16) / 12;
+    v1 = (((u32) data_0214d750->mUnk_2c.mHour % 12) << 16) / 12;
     v5 = &data_0214d750->mUnk_2c;
-    v3 = (((u32) v5->mUnk_08 << 16) / 60);
-    v2 = (((u32) v5->mUnk_04 << 16) / 60);
+    v3 = (((u32) v5->mSecond << 16) / 60);
+    v2 = (((u32) v5->mMinute << 16) / 60);
     v4 = v2 / 12 + v1;
     if (a1 != 0xffff) {
         func_0210309c(a0, a1, -0x20, -0x20, 0x1000, 0x1000, v4, 0x1f, 1);

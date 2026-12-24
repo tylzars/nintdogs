@@ -37,7 +37,7 @@ void func_ov006_0215f524(struct Unk0200cf88 *a0, s32 *a1, s32 a2, s32 a3) {
         v4 = (s32) (((s64) b0.x * b0.x + 0x800) >> 12) + (s32) (((s64) b0.z * b0.z + 0x800) >> 12);
         v5 = data_0214da80;
         if (func_020dc448(v5, &v1->mUnk_08, func_ov006_021601fc(v1->mUnk_30, 1)) != 0) {
-            if (data_02159e94->mUnk_84 & 2) {
+            if (data_02159e94->mUnk_82.mUnk_02 & 2) {
                 if (((struct Unk020384a0 *) a0)->mUnk_89 == func_ov006_0215f524_inline(a0, v1)) {
                     data_0214da84->mUnk_a4[v2] += 0x1f40000;
                     data_0214da84->mUnk_98 = 0;

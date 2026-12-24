@@ -361,7 +361,7 @@ void func_020b257c(struct Unk020b257c *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a
     func_020a80bc(a0, &b20, a7);
     func_020dc53c(v1, &a0->mUnk_b0.mUnk_0c, &b20);
     func_020a7fdc(a0, &a0->mUnk_b0.mUnk_18);
-    if ((data_02159e94->mUnk_84 & 1) != 0 && data_021555f8->mUnk_24 == 0) {
+    if ((data_02159e94->mUnk_82.mUnk_02 & 1) != 0 && data_021555f8->mUnk_24 == 0) {
         return;
     }
     func_020a9734(v1, &a0->mUnk_b0.mUnk_0c, a1, a2, a3, &a0->mUnk_b0);

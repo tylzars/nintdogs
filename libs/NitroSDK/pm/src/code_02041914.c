@@ -75,16 +75,16 @@ s32 func_020419ec(struct Unk020d2394Z *a0) {
     return v1;
 }
 
-static inline s32 func_02041914_inline(struct Unk020070b0B *a0, struct Unk02027f7cB *a1) {
+static inline s32 func_02041914_inline(struct RTCTime *a0, struct Unk02027f7cB *a1) {
     s32 v1;
 
     v1 = a1->mUnk_74;
-    v1 = a0->mUnk_04 - v1;
+    v1 = a0->mMinute - v1;
     return v1;
 }
 
 s32 func_02041914(struct Unk0200cf88 *a0) {
-    struct Unk020070b0B *v1;
+    struct RTCTime *v1;
     struct Unk02027f7cB *v2;
     s16 v3;
     s16 v4;
@@ -92,7 +92,7 @@ s32 func_02041914(struct Unk0200cf88 *a0) {
 
     v1 = &data_0214d750->mUnk_2c;
     v2 = a0->mUnk_9e8;
-    v3 = v1->mUnk_00 - v2->mUnk_75;
+    v3 = v1->mHour - v2->mUnk_75;
     v4 = func_02041914_inline(v1, v2);
     b0 = data_02139a78;
     if (v4 < 0) {

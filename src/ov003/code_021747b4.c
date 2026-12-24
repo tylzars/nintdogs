@@ -172,7 +172,7 @@ s32 func_ov003_021747b4(struct Unk0200cf88 *a0) {
         func_ov003_021747b4_inline(a0);
         return 1;
     }
-    if ((data_02159e94->mUnk_84 & 1) == 0) {
+    if ((data_02159e94->mUnk_82.mUnk_02 & 1) == 0) {
         func_ov003_021747b4_inline(a0);
         return 1;
     }

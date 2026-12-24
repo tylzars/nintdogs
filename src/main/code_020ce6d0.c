@@ -138,8 +138,8 @@ void func_020cedd4(s32 a0) {
     struct Unk020ce118 *v1;
     struct Unk020ce674 *v2;
     u64 v3;
-    struct Unk020070b0 b0;
-    struct Unk020070b0B b16;
+    struct RTCDate b0;
+    struct RTCTime b16;
     OwnerInfo b28;
 
     v1 = data_02159e38->mUnk_141c;
@@ -154,12 +154,12 @@ void func_020cedd4(s32 a0) {
     v2->mUnk_2c.mUnk_00 = v3 & 0xffffffff;
     v2->mUnk_2c.mUnk_04 = (v3 >> 32) & 0xffffffff;
     OS_GetMacAddress(v2->mUnk_2c.mUnk_08);
-    v2->mUnk_2c.mUnk_0e = b16.mUnk_08;
-    v2->mUnk_2c.mUnk_0f = b16.mUnk_04;
-    v2->mUnk_2c.mUnk_10 = b16.mUnk_00;
-    v2->mUnk_2c.mUnk_11 = b0.mUnk_08;
-    v2->mUnk_2c.mUnk_12 = b0.mUnk_04;
-    v2->mUnk_2c.mUnk_13 = b0.mUnk_00;
+    v2->mUnk_2c.mUnk_0e = b16.mSecond;
+    v2->mUnk_2c.mUnk_0f = b16.mMinute;
+    v2->mUnk_2c.mUnk_10 = b16.mHour;
+    v2->mUnk_2c.mUnk_11 = b0.mDay;
+    v2->mUnk_2c.mUnk_12 = b0.mMonth;
+    v2->mUnk_2c.mUnk_13 = b0.mYear;
     v1->mUnk_6ae = v1->mUnk_6ae | 1;
 }
 
@@ -167,8 +167,8 @@ s32 func_020ced34(void) {
     s32 v1;
     struct Unk020ce118 *v2;
     struct Unk020ce674 *v3;
-    struct Unk020070b0 b0;
-    struct Unk020070b0B b16;
+    struct RTCDate b0;
+    struct RTCTime b16;
 
     v1 = 0;
     v2 = data_02159e38->mUnk_141c;

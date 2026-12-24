@@ -247,7 +247,7 @@ void func_ov003_0218a244(struct Unkov003_02187774 *a0, s32 a1) {
         return;
     }
     v1 = data_02159e94;
-    if ((v1->mUnk_84 & 1) == 0) {
+    if ((v1->mUnk_82.mUnk_02 & 1) == 0) {
         return;
     }
     v2 = v1->mUnk_98;

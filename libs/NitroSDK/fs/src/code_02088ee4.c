@@ -163,7 +163,7 @@ void func_020893f8(s32 a0) {
             data_0215433c.mUnk_10 = 1;
             return;
         case 3:
-            v2 = data_0214d750->mUnk_2c.mUnk_00;
+            v2 = data_0214d750->mUnk_2c.mHour;
             func_020721a0(data_0215422c.mUnk_04, data_0215422c.mUnk_14);
             data_0215422c.mUnk_16 = -1;
             func_0208fd08(0x64);

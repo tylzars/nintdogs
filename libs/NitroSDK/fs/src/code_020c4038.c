@@ -227,7 +227,8 @@ void func_020c471c(struct Unk020a7400 *a0) {
     func_020c471c_inline(&b36, a0->mUnk_b0.mUnk_18.mUnk_18, a0->mUnk_b0.mUnk_18.mUnk_1c, a0->mUnk_b0.mUnk_18.mUnk_20);
     func_020c471c_inline2(v5, &b24, &a0->mUnk_b0.mUnk_0c);
     func_020c471c_inline2(data_02140c14, &b36, &a0->mUnk_b0.mUnk_0c);
-    if ((data_02159e94->mUnk_84 & 1) != 0 && data_021555f8->mUnk_24 == 0 && a0->mUnk_8a == 3 && func_02099660() != 0) {
+    if ((data_02159e94->mUnk_82.mUnk_02 & 1) != 0 && data_021555f8->mUnk_24 == 0 && a0->mUnk_8a == 3 &&
+        func_02099660() != 0) {
         return;
     }
     if (v1->mUnk_04) {

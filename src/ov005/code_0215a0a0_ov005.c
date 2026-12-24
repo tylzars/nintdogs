@@ -43,7 +43,7 @@ void func_ov005_0215ab98(struct Unk02027b28 *a0, u8 *a1, s32 a2) {
     Vec3 b12;
 
     v1 = data_02159e94;
-    if ((v1->mUnk_84 & 1) != 0) {
+    if ((v1->mUnk_82.mUnk_02 & 1) != 0) {
         if (func_ov005_0215ab98_inline(v1->mUnk_94) + func_ov005_0215ab98_inline(v1->mUnk_98) > 0xa) {
             func_02027ed0(a0, 5, 0x1e);
         } else {
@@ -65,14 +65,14 @@ void func_ov005_0215ab98(struct Unk02027b28 *a0, u8 *a1, s32 a2) {
     a0->mUnk_488 = a0->mUnk_488 + 1;
     v13 = a0->mUnk_11c;
     if (v13 > 0x14) {
-        if ((data_02159e94->mUnk_84 & 1) != 0) {
+        if ((data_02159e94->mUnk_82.mUnk_02 & 1) != 0) {
             func_0203e5e8((struct Unk0200cf88 *) a0, 0x43d);
             return;
         }
         func_0203e5e8((struct Unk0200cf88 *) a0, 0x440);
         return;
     }
-    if ((data_02159e94->mUnk_84 & 2) == 0 && v13 <= 1) {
+    if ((data_02159e94->mUnk_82.mUnk_02 & 2) == 0 && v13 <= 1) {
         return;
     }
     func_ov005_0215bc8c(a0, 1);
@@ -147,7 +147,7 @@ static inline s32 func_ov005_0215a8f4_inline(struct Unk02027b28 *a0, s16 a1) {
 }
 
 s32 func_ov005_0215a8f4(struct Unk02027b28 *a0, s32 a1) {
-    if ((data_02159e94->mUnk_84 & 1) == 0) {
+    if ((data_02159e94->mUnk_82.mUnk_02 & 1) == 0) {
         a0->mUnk_11a = a0->mUnk_11a + 1;
     } else {
         a0->mUnk_11a = 0;
@@ -220,7 +220,7 @@ void func_ov005_0215a408(struct Unkov005_0215a408Y *a0, s16 a1) {
         func_01ff832c(func_02067ca0(v3, FX_Sqrt(v1)), &b0, &a0->mUnk_2dc, &a0->mUnk_3c0[a1]);
     }
     func_02027ed0(a0, 5, 0xa);
-    if (!(data_02159e94->mUnk_84 & 1)) {
+    if (!(data_02159e94->mUnk_82.mUnk_02 & 1)) {
         a0->mUnk_11a++;
     } else {
         a0->mUnk_11a = 0;
@@ -301,7 +301,7 @@ void func_ov005_0215a0a0(struct Unk02027b28 *a0) {
         a0->mUnk_474 = a0->mUnk_474 + 1;
     }
     func_02027ed0(a0, 5, 0xa);
-    if ((data_02159e94->mUnk_84 & 1) == 0) {
+    if ((data_02159e94->mUnk_82.mUnk_02 & 1) == 0) {
         a0->mUnk_11a = a0->mUnk_11a + 1;
     } else {
         a0->mUnk_11a = 0;

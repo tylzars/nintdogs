@@ -173,7 +173,7 @@ s32 func_020dc448(struct Unk020dc250 *a0, void *a1, s32 a2) {
     Vec3 b0;
 
     v1 = data_02159e94;
-    if ((v1->mUnk_84 & 1) != 0) {
+    if ((v1->mUnk_82.mUnk_02 & 1) != 0) {
         b0 = v1->mUnk_9c;
         if (func_0200b890(a1, &a0->mUnk_1c->mUnk_30, &b0) < a2) {
             return 1;
@@ -187,7 +187,7 @@ s32 func_020dc3d4(struct Unk020dc250 *a0, void *a1, s32 a2) {
     Vec3 b0;
 
     v1 = data_02159e94;
-    if ((v1->mUnk_84 & 2) != 0) {
+    if ((v1->mUnk_82.mUnk_02 & 2) != 0) {
         b0 = v1->mUnk_9c;
         if (func_0200b890(a1, &a0->mUnk_1c->mUnk_30, &b0) < a2) {
             return 1;

@@ -229,7 +229,7 @@ void func_ov003_021877e0(struct Unkov003_02187774 *a0, s32 a1) {
             func_0203e5ac((struct Unk0202644c *) a0, 2, 0xd);
             a0->mUnk_468 = 0x5a;
             v2 = 0;
-        } else if ((data_02159e94->mUnk_84 & 1) == 0) {
+        } else if ((data_02159e94->mUnk_82.mUnk_02 & 1) == 0) {
             v2 = 1;
         }
     }

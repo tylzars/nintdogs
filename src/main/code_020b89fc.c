@@ -198,12 +198,12 @@ void func_020b89fc(struct Unk020b89fcY *a0, struct Unk020a561c *a1) {
     switch (v8) {
         case 2:
             func_020a7dc0(b88);
-            func_020b70e0((struct Unk020b70e0 *) &b48, (struct Unk0206ab00 *) b88, func_020a5fcc()->mUnk_70);
+            func_020b70e0((struct Unk02067cbcB *) &b48, (struct Unk0206ab00 *) b88, func_020a5fcc()->mUnk_70);
             break;
         case 3:
             v11 = func_020b89fc_inline(data_02159e94->mUnk_7a);
             func_020a7dc0(b100);
-            func_020b6a24((struct Unk020b6a24 *) (&b48), (struct Unk0206ab00 *) b100, func_020a5fcc()->mUnk_70, v11);
+            func_020b6a24((struct Unk02067cbcB *) (&b48), (struct Unk0206ab00 *) b100, func_020a5fcc()->mUnk_70, v11);
             break;
         case 4:
             func_020a7dc0(b112);

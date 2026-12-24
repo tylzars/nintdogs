@@ -7,34 +7,36 @@
 #include "main/code_020cd01c.h"
 #include "tick_counter_and_alarm_init.h"
 
-s32 func_020ccf24(struct Unk020cd6bc *a0, struct Unk020070b0 *a1, struct Unk020070b0B *a2) {
+s32 func_020ccf24(struct Unk020cd6bc *a0, struct RTCDate *a1, struct RTCTime *a2) {
     s32 v1;
     s32 v2;
     s32 v3;
-    struct Unk020070b0 *v4;
+    struct RTCDate *v4;
     s32 v9;
     s32 v5;
     s32 v6;
     s32 v7;
     s32 v8;
     s64 v10;
-    struct Unk020070b0 b0;
-    struct Unk020070b0 b16;
+    s32 v11;
+    struct RTCDate b0;
+    struct RTCDate b16;
 
     v1 = a0->mUnk_13;
-    b0.mUnk_00 = v1;
+    b0.mYear = v1;
     v2 = a0->mUnk_12;
-    b0.mUnk_04 = v2;
+    b0.mMonth = v2;
     v3 = a0->mUnk_11;
     v4 = &b0;
-    b0.mUnk_08 = v3;
+    b0.mDay = v3;
     v5 = a0->mUnk_10;
     v6 = a0->mUnk_0f;
     v7 = a0->mUnk_0e;
     v8 = v3 - 1 + (v1 * 0x180 + (v2 - 1) * 0x20);
     b16 = *v4;
     v9 = 0;
-    if (b16.mUnk_08 - 1 + (b16.mUnk_00 * 0x180 + (b16.mUnk_04 - 1) * 0x20) < v8) {
+    v11 = b16.mDay - 1 + (b16.mYear * 0x180 + (b16.mMonth - 1) * 0x20);
+    if (v11 < v8) {
         v10 = 0;
     } else {
         v10 = (func_020cd418(v4, &b16) + 1) * 0x15180 - (v7 + (v6 * 0x3c + v5 * 0xe10));

@@ -279,7 +279,7 @@ void func_ov006_0215ead0(void *a0) {
     func_0203910c(a0);
     func_02037130(a0, 0x310);
     func_02037c00(a0, v7);
-    if ((data_02159e94->mUnk_84 & 1) == 0) {
+    if ((data_02159e94->mUnk_82.mUnk_02 & 1) == 0) {
         v0->mUnk_464++;
     } else {
         v0->mUnk_464 = 0;

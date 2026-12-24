@@ -189,7 +189,7 @@ void func_ov003_021794dc(struct Unk0200cf88 *a0, s32 a1, s32 a2, s32 a3, s32 a4,
     a0->mUnk_100.mUnk_1e = 0;
     if (a0->mUnk_8e == 1) {
         a0->mUnk_93 = 0x17;
-    } else if ((data_02159e94->mUnk_84 & 1) != 0) {
+    } else if ((data_02159e94->mUnk_82.mUnk_02 & 1) != 0) {
         a0->mUnk_93 = *(s8 *) &a6;
     } else {
         a0->mUnk_93 = *(s8 *) &a7;

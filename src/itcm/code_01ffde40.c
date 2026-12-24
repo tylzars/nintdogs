@@ -143,9 +143,9 @@ void func_01ffe160(void *a0) {
     s32 v7;
     s32 v8;
     struct Unk02027418 *v1;
-    struct Unk01ffe160G *v2;
+    struct Unk01ffe160F *v2;
     struct Unk01ffe160F *v3;
-    struct Unk01ffe160H *v4;
+    struct Unk01ffe160F *v4;
     struct Unk01ffe160E *v5;
     s32 v9;
 

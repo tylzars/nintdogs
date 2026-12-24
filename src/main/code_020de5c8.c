@@ -143,7 +143,7 @@ s32 func_020deb00(void) {
     if ((reg_GX_POWCNT & 0x8000) >> 0xf == 1) {
         return v1;
     }
-    if ((data_02159e94->mUnk_84 & 2) != 0) {
+    if ((data_02159e94->mUnk_82.mUnk_02 & 2) != 0) {
         v1 = 0;
     }
     return v1;

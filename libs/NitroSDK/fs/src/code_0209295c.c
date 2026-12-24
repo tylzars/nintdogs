@@ -206,7 +206,7 @@ static inline u16 func_0209295c_inline(s32 *a0, s32 a1) {
 void func_0209295c(void) {
     s32 v1;
     s32 v2;
-    struct Unk020070b0B *v3;
+    struct RTCTime *v3;
     s16 v5;
     void *v6;
     s32 v4;
@@ -221,7 +221,7 @@ void func_0209295c(void) {
     } else if (v1 < 0x55) {
         v2 = 5;
     }
-    v4 = v3->mUnk_08 + (v3->mUnk_00 + v3->mUnk_04);
+    v4 = v3->mSecond + (v3->mHour + v3->mMinute);
     for (v5 = 0; v5 < 3; v5++) {
         v6 = func_01ffdb08(v5);
         if (v6 != 0 && func_02027530(v6)->mUnk_26 < 5) {

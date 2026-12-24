@@ -100,7 +100,7 @@ void func_ov004_0216caec(struct Unkov004_0216d678 *a0) {
         Vec3 b48 = {0, 0, 0x1000};
 
         func_020dc4bc((struct Unk020dc4bc *) v2, &a0->mUnk_a8, (u8 *) &b36, &b48);
-        if ((data_02159e94->mUnk_84 & 1) == 0 || func_ov004_0216c5e0() == 0) {
+        if ((data_02159e94->mUnk_82.mUnk_02 & 1) == 0 || func_ov004_0216c5e0() == 0) {
             a0->mUnk_a4 = 0;
         }
     } else if (a0->mUnk_a4 == 0) {

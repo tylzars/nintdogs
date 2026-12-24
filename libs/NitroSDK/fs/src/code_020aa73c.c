@@ -131,7 +131,7 @@ void func_020aaee8(s32 a0, MtxFx43 *a1) {
     }
 }
 
-void func_020aadf8(s32 a0, struct Unk020aadf8Z *a1) {
+void func_020aadf8(s32 a0, MtxFx43 *a1) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -153,12 +153,12 @@ void func_020aadf8(s32 a0, struct Unk020aadf8Z *a1) {
     func_01ff810c(b0, a1, a1);
     v5 = b48.z;
     v6 = b48.y;
-    a1->mUnk_24 = b48.x;
-    a1->mUnk_28 = v6;
-    a1->mUnk_2c = v5;
+    a1->mRows[3].x = b48.x;
+    a1->mRows[3].y = v6;
+    a1->mRows[3].z = v5;
 }
 
-void func_020aad04(s32 a0, struct Unk020aad04Z *a1) {
+void func_020aad04(s32 a0, MtxFx43 *a1) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -180,12 +180,12 @@ void func_020aad04(s32 a0, struct Unk020aad04Z *a1) {
     func_01ff810c(b0, a1, a1);
     v5 = b48.z;
     v6 = b48.y;
-    a1->mUnk_24 = b48.x;
-    a1->mUnk_28 = v6;
-    a1->mUnk_2c = v5;
+    a1->mRows[3].x = b48.x;
+    a1->mRows[3].y = v6;
+    a1->mRows[3].z = v5;
 }
 
-void func_020aac10(s32 a0, struct Unk020aac10Z *a1) {
+void func_020aac10(s32 a0, MtxFx43 *a1) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -207,9 +207,9 @@ void func_020aac10(s32 a0, struct Unk020aac10Z *a1) {
     func_01ff810c(b0, a1, a1);
     v5 = b48.z;
     v6 = b48.y;
-    a1->mUnk_24 = b48.x;
-    a1->mUnk_28 = v6;
-    a1->mUnk_2c = v5;
+    a1->mRows[3].x = b48.x;
+    a1->mRows[3].y = v6;
+    a1->mRows[3].z = v5;
 }
 
 void func_020aaa80(struct Unk020aaa80 *a0, struct Unk0207d42cB **a1) {

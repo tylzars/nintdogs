@@ -4,6 +4,7 @@
 #include "code_02005a68.h"
 #include "screen_data_unpack.h"
 #include "touch_panel_calibration_and_sampling.h"
+#include "real_time_clock_requests.h"
 
 struct Unk02003798;
 struct Unk020068b4Z;
@@ -13,13 +14,6 @@ struct Unk02006c64B;
 struct Unk02006c64C;
 struct Unk02006cb4;
 struct Unk02007040Z;
-struct Unk020070b0;
-struct Unk020070b0B;
-struct Unk020071e0;
-struct Unk020071e0B;
-struct Unk020071e0C;
-struct Unk020072c0;
-struct Unk020072f4;
 struct Unk02007344;
 struct Unk02073a6cB;
 struct Unk0207d42cB;
@@ -61,52 +55,6 @@ struct Unk02007040Z {
     /* 8 */ s32 pad_08[1];
 };
 
-struct Unk020070b0 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ s32 mUnk_0c;
-};
-
-struct Unk020070b0B {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-};
-
-struct Unk020071e0B {
-    /* 0 */ u32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ u8 pad_0c[0x4];
-};
-
-struct Unk020071e0C {
-    /* 0 */ u32 mUnk_00;
-    /* 4 */ u32 mUnk_04;
-    /* 8 */ u32 mUnk_08;
-};
-
-struct Unk020071e0 {
-    /* 00 */ struct Unk020071e0B mUnk_00;
-    /* 10 */ struct Unk020071e0C mUnk_10;
-    /* 1c */ struct Unk020071e0B mUnk_1c;
-    /* 2c */ struct Unk020071e0C mUnk_2c;
-};
-
-struct Unk020072c0 {
-    /* 0 */ u32 mUnk_00;
-    /* 4 */ u32 mUnk_04;
-    /* 8 */ u32 mUnk_08;
-};
-
-struct Unk020072f4 {
-    /* 0 */ u32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ s32 mUnk_0c;
-};
-
 struct Unk02007344 {
     /* 00 */ u8 *mUnk_00;
     /* 04 */ u16 mUnk_04;
@@ -142,10 +90,10 @@ struct Unk0214d670 {
 };
 
 struct Unk0214d750B {
-    /* 00 */ struct Unk020070b0 mUnk_00;
-    /* 10 */ struct Unk020070b0B mUnk_10;
-    /* 1c */ struct Unk020070b0 mUnk_1c;
-    /* 2c */ struct Unk020070b0B mUnk_2c;
+    /* 00 */ struct RTCDate mUnk_00;
+    /* 10 */ struct RTCTime mUnk_10;
+    /* 1c */ struct RTCDate mUnk_1c;
+    /* 2c */ struct RTCTime mUnk_2c;
     /* 38 */ s32 mUnk_38;
     /* 3c */ TPData mUnk_3c;
 };
@@ -189,8 +137,8 @@ s32 func_02006fc0(s32 a0);
 void func_02006fd8(TPData *a0, s32 a1);
 s32 func_02007040(void);
 struct Unk0214d750B *func_020070b0(struct Unk0207d42cB **a0);
-s32 func_0200718c(struct Unk020070b0 *a0, struct Unk020070b0B *a1);
-void func_020071e0(s32 a0, struct Unk020071e0 *a1);
-s32 func_020072c0(struct Unk020072c0 *a0);
-s32 func_020072f4(struct Unk020072f4 *a0);
+s32 func_0200718c(struct RTCDate *a0, struct RTCTime *a1);
+void func_020071e0(s32 a0, struct Unk0214d750B *a1);
+s32 func_020072c0(struct RTCTime *a0);
+s32 func_020072f4(struct RTCDate *a0);
 s32 func_02007344(struct Unk02007344 *a0, s32 a1, s32 a2);

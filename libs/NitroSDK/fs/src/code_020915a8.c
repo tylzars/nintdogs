@@ -233,7 +233,7 @@ void func_02091ce4(void) {
 
 s32 func_02091c0c(s32 a0) {
     s32 v1;
-    struct Unk020070b0 *v2;
+    struct RTCDate *v2;
     const struct Unk0212baec *v3;
     s32 v4;
 
@@ -242,7 +242,7 @@ s32 func_02091c0c(s32 a0) {
     if (v1 == 0x18) {
         v3 = &data_0212baec[func_0208ee68()];
     } else {
-        v4 = v2->mUnk_04;
+        v4 = v2->mMonth;
         switch (v4) {
             case 3:
             case 4:

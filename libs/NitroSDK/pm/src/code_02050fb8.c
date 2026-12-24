@@ -183,7 +183,7 @@ s32 func_020511a8(struct Unk0200cf88 *a0) {
     return 1;
 }
 
-s32 func_02050fb8(struct Unk02050fb8 *a0, struct Unk0200cf88 *a1) {
+s32 func_02050fb8(struct Unk02050cbc *a0, struct Unk0200cf88 *a1) {
     s32 v1;
     struct Unk0214da84 *v2;
     s32 v3;

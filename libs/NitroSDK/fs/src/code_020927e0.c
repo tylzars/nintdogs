@@ -14,7 +14,7 @@
 void func_020928b4(void) {
     s32 v1;
     s16 v3;
-    struct Unk020070b0B *v4;
+    struct RTCTime *v4;
     void *v6;
     s32 v5;
     struct Unk0214d750B *v2;
@@ -23,7 +23,7 @@ void func_020928b4(void) {
     v2 = data_0214d750;
     v3 = 0;
     v4 = &v2->mUnk_2c;
-    v5 = v4->mUnk_08 + (v2->mUnk_2c.mUnk_00 + v4->mUnk_04);
+    v5 = v4->mSecond + (v2->mUnk_2c.mHour + v4->mMinute);
     do {
         v6 = func_01ffdb08(v3);
         if (v6 != 0 && func_02027530(v6)->mUnk_26 < 5) {

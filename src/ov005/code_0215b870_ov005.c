@@ -45,7 +45,7 @@ void func_ov005_0215bac8(struct Unk02027b28 *a0, u8 *a1, s32 a2) {
     Vec3 b0;
     Vec3 b12;
 
-    if ((data_02159e94->mUnk_84 & 1) == 0) {
+    if ((data_02159e94->mUnk_82.mUnk_02 & 1) == 0) {
         a0->mUnk_11a = a0->mUnk_11a + 1;
     } else {
         a0->mUnk_11a = 0;
@@ -93,7 +93,7 @@ s32 func_ov005_0215b870(struct Unk02027b28 *a0) {
     s32 v14;
 
     func_020dc574((struct Unk020dc574X *) data_0214da80, (struct Unk020dc574W *) (&a0->mUnk_3b4));
-    if ((data_02159e94->mUnk_84 & 1) == 0) {
+    if ((data_02159e94->mUnk_82.mUnk_02 & 1) == 0) {
         a0->mUnk_11a = a0->mUnk_11a + 1;
     } else {
         a0->mUnk_11a = 0;

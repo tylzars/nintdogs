@@ -61,11 +61,11 @@ static inline void func_020412ec_inline8(struct Unk02027f7cB *a0, s16 a1) {
     }
 }
 
-static inline s32 func_020412ec_inline9(struct Unk020070b0B *a0, struct Unk02027f7cB *a1) {
+static inline s32 func_020412ec_inline9(struct RTCTime *a0, struct Unk02027f7cB *a1) {
     s32 v1;
 
     v1 = a1->mUnk_74;
-    v1 = a0->mUnk_04 - v1;
+    v1 = a0->mMinute - v1;
     return v1;
 }
 
@@ -94,9 +94,9 @@ void func_020412ec(struct Unk02040ea8 *a0, s64 a1) {
     s32 v4;
 
     {
-        struct Unk020070b0B *v5 = &data_0214d750->mUnk_2c;
+        struct RTCTime *v5 = &data_0214d750->mUnk_2c;
         struct Unk02027f7cB *v6 = a0->mUnk_9e8;
-        s16 v7 = v5->mUnk_00 - v6->mUnk_75;
+        s16 v7 = v5->mHour - v6->mUnk_75;
         s16 v8 = func_020412ec_inline9(v5, v6);
         struct Unk02139a78 b9 = data_02139a78;
 

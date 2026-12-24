@@ -517,8 +517,8 @@ s32 func_02112af0(s32 a0) {
     u32 v3;
 
     v1 = data_0214d750;
-    v2 = v1->mUnk_2c.mUnk_00;
-    v3 = v1->mUnk_2c.mUnk_04;
+    v2 = v1->mUnk_2c.mHour;
+    v3 = v1->mUnk_2c.mMinute;
     switch (a0) {
         case 0:
             if (v2 < 6) {
