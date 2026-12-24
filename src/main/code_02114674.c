@@ -81,7 +81,7 @@ void func_02114e70(s32 *a0) {
         struct Unk02087e90 *v2;
 
         v2 = &data_0215a074->mUnk_30[v1];
-        InitFile((FSFile *) v2);
+        InitFile(&v2->mUnk_00);
         v2->mUnk_4c = 0;
         v2->mUnk_48 = 0;
     }
@@ -121,9 +121,9 @@ void func_02114ddc(void) {
     v2 = 0;
     for (v1 = 0; v1 < 3; v1++) {
         v3 = &data_0215a074->mUnk_30[v1];
-        if (func_02114ddc_inline((FSFile *) v3)) {
-            CancelFile((FSFile *) v3);
-            func_02087edc((FSFile *) v3);
+        if (func_02114ddc_inline(&v3->mUnk_00)) {
+            CancelFile(&v3->mUnk_00);
+            func_02087edc(&v3->mUnk_00);
         }
         v5 = v3->mUnk_4c;
         if (v5 != 0) {
@@ -187,13 +187,13 @@ void func_0211493c(void) {
         switch (data_0215a074->mUnk_00) {
             case 0:
                 v3 = &data_0215a074->mUnk_30[v1];
-                if (func_0211493c_inline((FSFile *) v3)) {
-                    if (func_0211493c_inline2((FSFile *) v3)) {
+                if (func_0211493c_inline(&v3->mUnk_00)) {
+                    if (func_0211493c_inline2(&v3->mUnk_00)) {
                         return;
                     }
                     v3->mUnk_4c = (FSArchive *) v3->mUnk_44;
                     func_0207e154(v3->mUnk_4c, (u8 *) data_0214a224[v1], (NNSiFndArchiveHeader *) (v3->mUnk_44 + 0x60));
-                    FS_CloseFile((FSFile *) v3);
+                    FS_CloseFile(&v3->mUnk_00);
                     func_0208022c(v3->mUnk_4c, 0x27c0);
                     func_0205ece8(b8, 0x40, data_0214a230, data_0214a224[v1], v3->mUnk_48);
                     v3 = func_0207e0d0(b8);
@@ -245,9 +245,8 @@ void func_0211493c(void) {
             v7 = &data_02132514[v8->mUnk_184[v2].mUnk_00];
             v9->mUnk_48 = (s32) v7->mUnk_90[v8->mUnk_184[v2].mUnk_03];
             func_0205ece8(b136, 0x40, data_0214a248, v9->mUnk_48);
-            if (FS_OpenFile((FSFile *) v9, b136)) {
-                func_02087e80(v9, v9->mUnk_44 + 0x60,
-                              ((FSFile *) v9)->mProp.w.mUnk_08 - ((FSFile *) v9)->mProp.w.mUnk_04);
+            if (FS_OpenFile(&v9->mUnk_00, b136)) {
+                func_02087e80(v9, v9->mUnk_44 + 0x60, v9->mUnk_00.mProp.w.mUnk_08 - v9->mUnk_00.mProp.w.mUnk_04);
             }
             data_0215a074->mUnk_12c[v2].mUnk_00 = v7->mUnk_9c[data_0215a074->mUnk_184[v2].mUnk_03];
             v5 = data_0215a074->mUnk_150;

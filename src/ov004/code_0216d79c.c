@@ -166,14 +166,14 @@ struct Unk020aaa80 *func_ov004_0216d79c(struct Unk0207d42cB **a0, void *a1) {
     v1->mUnk_a8 = 0;
     v1->mUnk_ac = 0x6000;
     v1->mUnk_b0 = 0;
-    func_020bd108((struct Unk020bd108 *) v1->mUnk_88, a0, 9, 0x99a);
-    func_020bd080((struct Unk020bd080 *) v1->mUnk_88, (struct Unk020bd080B *) (&v1->mUnk_a8));
+    func_020bd108((struct Unk020bcfb0 *) v1->mUnk_88, a0, 9, 0x99a);
+    func_020bd080((struct Unk020bcfb0 *) v1->mUnk_88, (struct Unk020bd080B *) (&v1->mUnk_a8));
     func_020bcfc0(v1->mUnk_88, 0, &v1->mUnk_a8);
     b0.mUnk_00 = 0;
     b0.mUnk_08 = 0;
     b0.mUnk_04 = 0x5000;
     func_020bcfc0(v1->mUnk_88, 8, &b0);
-    func_020bd010((struct Unk020bd010 *) v1->mUnk_88, 2);
+    func_020bd010((struct Unk020bcfb0 *) v1->mUnk_88, 2);
     func_020ca7d8(v1,
                   (s16) NNS_G3dGetResDictIdxByName((void *) (v1->mUnk_1c->mUnk_08 + 0x40), (u32 *) data_ov004_0216de54),
                   (s32(*)()) func_ov004_0216dd10);

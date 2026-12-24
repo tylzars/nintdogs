@@ -445,7 +445,7 @@ void func_02088ee4(void) {
     func_02099630();
 }
 
-struct Unk02154224B *data_02154224;
+struct Unk02154228 *data_02154224;
 struct Unk02154228 *data_02154228;
 struct Unk0215422c data_0215422c;
 
@@ -454,7 +454,7 @@ s32 func_02088ecc(void) {
 }
 
 s32 func_02088e78(void) {
-    struct Unk02154224B *v1;
+    struct Unk02154228 *v1;
 
     v1 = data_02154224;
     if (v1->mUnk_4e30 == 0) {
@@ -466,7 +466,7 @@ s32 func_02088e78(void) {
 }
 
 s32 func_02088e24(void) {
-    struct Unk02154224B *v1;
+    struct Unk02154228 *v1;
 
     v1 = data_02154224;
     if (v1->mUnk_4e30 == 0) {

@@ -4,7 +4,6 @@
 #include "code_0209d0ac.h"
 
 struct Unk020a2428;
-struct Unk020a3c68Z;
 struct Unk020a3cacZ;
 struct Unk020d154c;
 
@@ -40,10 +39,6 @@ struct Unk020a2428 {
     /* 1c1a */ u16 mUnk_1c1a;
     /* 1c1c */ u8 pad_1c1c[0xd8];
     /* 1cf4 */ s32 mUnk_1cf4;
-};
-
-struct Unk020a3c68Z {
-    /* 0 */ s32 pad_00[4];
 };
 
 struct Unk020a3cacZ {

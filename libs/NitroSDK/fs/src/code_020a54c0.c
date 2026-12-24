@@ -386,7 +386,7 @@ void func_020a561c(struct Unk020a561c *a0) {
     v3 = a0->mUnk_84;
     switch (v3) {
         case 1:
-            func_020b89fc((struct Unk020b89fcY *) (&a0->mUnk_88), a0);
+            func_020b89fc(&a0->mUnk_88, a0);
             break;
         case 2:
             func_020b83ec(&a0->mUnk_100, a0);

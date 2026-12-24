@@ -8,7 +8,6 @@ struct Unk02071e38;
 struct Unk0207d1a0;
 struct Unk020992dcB;
 struct Unk020ca3a8;
-struct Unk02154224B;
 struct Unk02154228;
 struct NNSSndSeqPlayer;
 struct Unk0215422c;
@@ -29,11 +28,6 @@ struct Unk020992dcB {
     /* 0 */ s16 mUnk_00;
     /* 2 */ s8 mUnk_02;
     /* 3 */ u8 pad_03[0x1];
-};
-
-struct Unk02154224B {
-    /* 0000 */ u8 pad_00[0x4e30];
-    /* 4e30 */ s16 mUnk_4e30;
 };
 
 struct Unk02154228 {
@@ -70,7 +64,7 @@ struct Unk0215422c {
     /* 40 */ s32 mUnk_40;
 };
 
-extern struct Unk02154224B *data_02154224;
+extern struct Unk02154228 *data_02154224;
 extern struct Unk02154228 *data_02154228;
 extern struct Unk0215422c data_0215422c;
 
@@ -87,19 +81,11 @@ s32 func_02088ecc(void);
 struct Unk02097a2c;
 struct Unk020992dcV;
 struct Unk020992dcW;
-struct Unk020992dcX;
-struct Unk020992dcY;
 struct Unk02154228;
 struct Unk0215422c;
 struct Unk02154300;
 struct Unk0215433c;
 struct Unk02154350;
-struct Unk02154efcB;
-
-struct Unk02154efcB {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 mUnk_01[0x4];
-};
 
 struct Unk02097a2c {
     /* 0 */ u8 mUnk_00;
@@ -108,7 +94,7 @@ struct Unk02097a2c {
     /* 4 */ u16 mUnk_04;
     /* 6 */ u16 mUnk_06;
     /* 8 */ s32 mUnk_08;
-    /* c */ struct Unk02154efcB mUnk_0c;
+    /* c */ s8 mUnk_0c[5];
 };
 
 struct Unk020992dcW {
@@ -119,16 +105,6 @@ struct Unk020992dcW {
 struct Unk020992dcV {
     /* 0 */ s32 pad_00[3];
     /* c */ struct Unk020992dcW mUnk_0c;
-};
-
-struct Unk020992dcY {
-    /* 0 */ s8 mUnk_00[1];
-    /* 1 */ s8 mUnk_01[1];
-};
-
-struct Unk020992dcX {
-    /* 0 */ s32 pad_00[3];
-    /* c */ struct Unk020992dcY mUnk_0c;
 };
 
 struct Unk02154300 {
@@ -146,7 +122,7 @@ struct Unk02154300 {
     /* 2c */ u32 mUnk_2c;
 };
 
-extern struct Unk020992dcX *data_021542fc;
+extern struct Unk02097a2c *data_021542fc;
 extern struct Unk02154300 data_02154300;
 
 void func_02088ee4(void);
@@ -202,7 +178,6 @@ struct Unk0208a2b4;
 struct Unk0208a664B;
 struct Unk0208a824B;
 struct Unk0208a824C;
-struct Unk0208aa80Z;
 struct Unk021293b0;
 struct Unk0212c9dc;
 

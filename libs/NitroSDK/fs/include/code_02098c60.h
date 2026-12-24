@@ -5,10 +5,8 @@
 
 struct Unk02097a2c;
 struct Unk020992dcV;
-struct Unk020992dcX;
 struct Unk02099544Z;
 struct Unk021545d8;
-struct Unk02154e2c;
 
 struct Unk02099544Z {
     /* 0 */ u16 mUnk_00;
@@ -19,7 +17,7 @@ extern u32 data_0213d1a8;
 extern s8 *data_02154e20;
 extern struct Unk020978b8B data_02154e24;
 extern s8 *data_02154e28;
-extern struct Unk02154e2c *data_02154e2c;
+extern struct Unk02097a2c *data_02154e2c;
 extern s32 data_02154e30;
 extern s32 data_02154e34;
 extern s32 data_02154e38;
@@ -31,7 +29,7 @@ extern u32 data_02154e4c;
 extern s32 data_02154ef0;
 extern s32 data_02154ef4;
 extern s32 data_02154ef8;
-extern u8 *data_02154efc;
+extern s8 *data_02154efc;
 extern s32 data_02154f00;
 extern s32 data_02154f04;
 
@@ -39,6 +37,6 @@ void func_02098c60(u32 a0, s32 a1, s32 a2, s32 a3, s32 a4);
 void func_02098e24(void);
 void func_02099120(void);
 void func_02099164(void);
-void func_020992dc(struct Unk020992dcX *a0, struct Unk020992dcV *a1, s32 a2, s32 a3);
+void func_020992dc(struct Unk02097a2c *a0, struct Unk020992dcV *a1, s32 a2, s32 a3);
 void func_02099544(s32 a0);
 void func_02099630(void);

@@ -65,7 +65,7 @@ void func_020bd1d8(struct Unk020bd200 *a0, s32 a1) {
     func_020ba164(&a0->mUnk_08, v1);
 }
 
-void func_020bd108(struct Unk020bd108 *a0, struct Unk0207d42cB **a1, s32 a2, s32 a3) {
+void func_020bd108(struct Unk020bcfb0 *a0, struct Unk0207d42cB **a1, s32 a2, s32 a3) {
     s32 i;
     u32 v1;
 
@@ -80,11 +80,11 @@ void func_020bd108(struct Unk020bd108 *a0, struct Unk0207d42cB **a1, s32 a2, s32
         func_020bd108_inline(&a0->mUnk_08[i], 0, 0, 0);
         a0->mUnk_0c[i] = 0;
     }
-    a0->mUnk_14 = 0;
+    a0->mUnk_14B = 0;
     a0->mUnk_18 = a3;
 }
 
-void func_020bd080(struct Unk020bd080 *a0, struct Unk020bd080B *a1) {
+void func_020bd080(struct Unk020bcfb0 *a0, struct Unk020bd080B *a1) {
     s32 i;
 
     for (i = 0; i < a0->mUnk_00; i++) {
@@ -120,9 +120,9 @@ void func_020bd018(struct Unk020bcfb0 *a0, s32 a1, void *a2) {
 }
 
 void func_020bd010(void *a0, s32 a1) {
-    struct Unk020bd108 *v1 = a0;
+    struct Unk020bcfb0 *v1 = a0;
 
-    v1->mUnk_14 = a1;
+    v1->mUnk_14B = a1;
 }
 
 void func_020bcfc0(void *a0, s32 a1, void *a2) {
@@ -301,7 +301,7 @@ s32 func_020bc938(struct Unk020bcfb0 *a0, s32 a1, s32 a2) {
     return v1;
 }
 
-void func_020bc788(struct Unk020bc580 *a0) {
+void func_020bc788(struct Unk020bcfb0 *a0) {
     s32 i;
     s32 v1;
     s32 v2;

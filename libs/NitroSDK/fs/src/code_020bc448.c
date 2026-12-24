@@ -25,13 +25,14 @@
 #include "code_020ba0b0.h"
 #include "code_020ba364.h"
 #include "code_020bc788.h"
+#include "code_020a9a88.h"
 #include "code_020bd278.h"
 #include "main/code_020b89fc.h"
 #include "main/code_020c6858.h"
 #include "main/code_020c78f4.h"
 #include "registers.h"
 
-void func_020bc5e8(struct Unk020bc580 *a0) {
+void func_020bc5e8(struct Unk020bcfb0 *a0) {
     s32 i;
     s32 v1;
     s32 v2;
@@ -66,10 +67,10 @@ void func_020bc5e8(struct Unk020bc580 *a0) {
     }
 }
 
-void func_020bc580(struct Unk020bc580 *a0) {
+void func_020bc580(struct Unk020bcfb0 *a0) {
     s32 v1;
 
-    v1 = a0->mUnk_14;
+    v1 = a0->mUnk_14B;
     switch (v1) {
         case 0:
             func_020bc788(a0);

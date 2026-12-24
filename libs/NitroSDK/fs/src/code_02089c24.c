@@ -56,7 +56,7 @@
 #include "data_02129424.h"
 #include "code_020142a4.h"
 
-struct Unk020992dcX *data_021542fc;
+struct Unk02097a2c *data_021542fc;
 struct Unk02154300 data_02154300;
 
 static inline void func_0208cab8_inline(struct NNSSndSeqPlayer **a0, u32 a1, s32 a2) {
@@ -75,7 +75,7 @@ static inline void func_0208cab8_inline(struct NNSSndSeqPlayer **a0, u32 a1, s32
 s32 func_0208cab8(s32 a0, s32 a1, s32 a2) {
     const struct Unk0208bad4D *v1;
     struct Unk02154350 *v2;
-    struct Unk020992dcX *v3;
+    struct Unk02097a2c *v3;
     s16 v4;
     NNSSndSeqPlayer **v5;
 
@@ -1185,7 +1185,7 @@ void func_0208aa98(s32 a0) {
     }
 }
 
-void func_0208aa80(struct Unk0208aa80Z *a0, s32 a1, s32 a2, s32 a3) {
+void func_0208aa80(struct Unk0208a2b4 *a0, s32 a1, s32 a2, s32 a3) {
     a0->mUnk_50[a1] = a2;
     a0->mUnk_68[a1] = -0x80000001;
     a0->mUnk_74[a1] = a3;

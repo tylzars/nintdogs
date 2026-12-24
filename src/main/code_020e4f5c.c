@@ -254,7 +254,7 @@ u8 *func_020e5624(struct Unk020e4a84 *a0) {
     return a0->mUnk_74f2;
 }
 
-void func_020e55fc(struct Unk02154224B *a0, struct Unk020e4a84 *a1) {
+void func_020e55fc(struct Unk02154228 *a0, struct Unk020e4a84 *a1) {
     MIi_CpuCopy16(a1->mUnk_26b8, a0, 0x4e38);
 }
 

@@ -175,7 +175,7 @@ void *func_ov011_0215a8cc(struct Unk0207d42cB **a0) {
         if (v13 < 3 && v7 != v13) {
             v12 = 0;
         }
-        func_0208aa80((struct Unk0208aa80Z *) v9, v7, v12, v11);
+        func_0208aa80((struct Unk0208a2b4 *) v9, v7, v12, v11);
         v7++;
     } while (v7 < 3);
     func_02089e1c(&data_ov011_0215b3c4->mUnk_87c);
@@ -233,7 +233,7 @@ static inline void func_ov011_0215a184_inline(s32 a0) {
         if (data_ov011_0215b3c4->mUnk_866 < 3 && v3 != data_ov011_0215b3c4->mUnk_866) {
             v4 = 0;
         }
-        func_0208aa80((struct Unk0208aa80Z *) v1, v3, v4, a0);
+        func_0208aa80((struct Unk0208a2b4 *) v1, v3, v4, a0);
     }
 }
 

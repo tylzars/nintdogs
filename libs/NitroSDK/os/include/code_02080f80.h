@@ -17,7 +17,6 @@ struct ParticleTexture;
 struct Unk02081e6cS;
 struct Unk02081e6cT;
 struct Unk02081e6cU;
-struct Unk02081e6cV;
 struct Unk02081e6cW;
 struct Unk02081e6cX;
 struct Unk02081e6cY;
@@ -100,26 +99,6 @@ struct Unk02081e6cU {
     /* 0 */ s32 pad_00[2];
     /* 8 */ u16 mUnk_08_0 : 1;
     /* 8 */ u16 mUnk_08_1 : 15;
-};
-
-struct Unk02081e6cV {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 pad_04[3];
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ u8 pad_14[0xe];
-    /* 22 */ u16 mUnk_22;
-    /* 24 */ u8 pad_24[0x10];
-    /* 34 */ s16 mUnk_34;
-    /* 36 */ s16 mUnk_36;
-    /* 38 */ u16 mUnk_38;
-    /* 3a */ u8 pad_3a[0x2];
-    /* 3c */ u8 mUnk_3c;
-    /* 3d */ u8 mUnk_3d;
-    /* 3e */ u8 mUnk_3e;
-    /* 3f */ u8 pad_3f[0x3];
-    /* 42 */ u8 mUnk_42;
-    /* 43 */ u8 mUnk_43;
-    /* 44 */ u8 mUnk_44;
 };
 
 struct Unk02081e6cY {
@@ -220,7 +199,7 @@ struct Unk02081e6c_110 {
 };
 
 struct Unk02081e6c_111 {
-    /* 00 */ struct Unk02081e6cV *mUnk_00;
+    /* 00 */ struct Unk02082690Z *mUnk_00;
     /* 04 */ struct Unk02081e6cU *mUnk_04;
     /* 08 */ struct Unk02081e6cT *mUnk_08;
     /* 0c */ struct Unk02081e6cS *mUnk_0c;
@@ -301,25 +280,35 @@ struct Unk02082690Y {
 };
 
 struct Unk02082690Z {
-    /* 00 */ s32 pad_00[1];
+    /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 pad_10[1];
+    /* 10 */ s32 mUnk_10;
     /* 14 */ s32 mUnk_14;
     /* 18 */ s32 mUnk_18;
     /* 1c */ u16 mUnk_1c;
     /* 1e */ u16 mUnk_1e;
     /* 20 */ u16 mUnk_20;
-    /* 22 */ u8 pad_22[0x2];
+    /* 22 */ u16 mUnk_22;
     /* 24 */ s32 mUnk_24;
     /* 28 */ s32 mUnk_28;
     /* 2c */ s32 mUnk_2c;
-    /* 30 */ u8 pad_30[0xa];
+    /* 30 */ u8 pad_30[0x2];
+    /* 32 */ u16 mUnk_32;
+    /* 34 */ s16 mUnk_34;
+    /* 36 */ s16 mUnk_36;
+    /* 38 */ u16 mUnk_38;
     /* 3a */ u16 mUnk_3a;
-    /* 3c */ s32 pad_3c[1];
+    /* 3c */ u8 mUnk_3c;
+    /* 3d */ u8 mUnk_3d;
+    /* 3e */ u8 mUnk_3e;
+    /* 3f */ u8 pad_3f[0x1];
     /* 40 */ u8 mUnk_40;
     /* 41 */ u8 mUnk_41;
+    /* 42 */ u8 mUnk_42;
+    /* 43 */ u8 mUnk_43;
+    /* 44 */ u8 mUnk_44;
 };
 
 struct Unk020856a8 {

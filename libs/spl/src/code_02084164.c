@@ -31,7 +31,7 @@ static inline s32 func_02084164_inline4(s32 v1, s32 v2) {
 
 void func_02084164(struct Unk02083e9cB *a0, struct Unk02085b48Y *a1) {
     struct Unk02081e6c_111 *v1 = a0->mUnk_18;
-    struct Unk02081e6cV *v2 = v1->mUnk_00;
+    struct Unk02082690Z *v2 = v1->mUnk_00;
     s32 v3;
     s32 v6;
     s32 v4;

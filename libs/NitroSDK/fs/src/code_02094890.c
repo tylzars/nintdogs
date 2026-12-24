@@ -168,7 +168,7 @@ struct Unk02094bb8 *func_02094890(struct Unk021545d8 *a0, struct Unk02154664B *a
         v4 = v2;
         do {
             if (v4->mUnk_00 != 0 && v4->mUnk_04 != 0) {
-                v8 = func_02093b94((struct Unk02093b94 *) a0, (struct Unk02093b94B *) v4);
+                v8 = func_02093b94(a0, v4);
                 v4->mUnk_0c = v8;
                 v4->mUnk_10 = 0;
                 if (v8 >= 0x800) {

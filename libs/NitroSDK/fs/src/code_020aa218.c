@@ -1969,7 +1969,7 @@ void func_020aac10(s32 a0, MtxFx43 *a1) {
 }
 
 void func_020aaa80(struct Unk020aaa80 *a0, struct Unk0207d42cB **a1) {
-    struct Unk020aaa80C *v1;
+    struct Unk020bcfb0 *v1;
 
     func_020a7924((struct Unk020a7924 *) a0, 0x30);
     a0->mUnk_1f4 = (s32(*)()) func_020aa940;
@@ -1981,7 +1981,7 @@ void func_020aaa80(struct Unk020aaa80 *a0, struct Unk0207d42cB **a1) {
     a0->mUnk_12c = 3;
     a0->mUnk_214 = func_020038a8((s32 *) a1, 0xb0);
     v1 = a0->mUnk_214;
-    func_020bd108((struct Unk020bd108 *) v1, a1, 4, 0xb33);
+    func_020bd108(v1, a1, 4, 0xb33);
     v1->mUnk_1c = 0;
     func_020ca7d8(a0, (s16) NNS_G3dGetResDictIdxByName((void *) (a0->mUnk_1c->mUnk_08 + 0x40), (u32 *) data_0212bf7c),
                   (s32(*)()) func_020ab154);
@@ -1999,7 +1999,7 @@ void func_020aaa7c(void) {}
 
 void func_020aa940(struct Unk020aa940X *a0) {
     s32 v1;
-    struct Unk020bd080 *v2;
+    struct Unk020bcfb0 *v2;
     struct Unk0200cf88 *v3;
     Vec3 b0;
 
@@ -2087,7 +2087,7 @@ void func_020aa73c(struct Unk021249c8 *a0, u8 *a1, u8 *a2) {
     }
     func_020bcdf0(v1, 0);
     func_020bcf5c(v1);
-    func_020bc580((struct Unk020bc580 *) v1);
+    func_020bc580(v1);
     func_020bcdf0(v1, data_0213e9fc);
     func_020bd064(v1, 2, &a0->mUnk_bc);
     func_020bd030(v1, 2, &a0->mUnk_8c.mUnk_24);

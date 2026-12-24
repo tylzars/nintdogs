@@ -15,17 +15,17 @@ struct Unk020986c8 {
 };
 
 void func_02098bac(u32 a0, s32 a1, s32 a2) {
-    struct Unk02071ce4 *v1;
+    NNSSndArcBankInfo *v1;
     SNDBankData *v2;
     SNDInstData *v3;
     SNDInstData b8;
 
     func_02097a2c((struct Unk02097a2c *) a0, 2, 0, 0x1f40, 0, data_0213d1ac);
-    v1 = (struct Unk02071ce4 *) ArcGetBankInfo(a1);
+    v1 = ArcGetBankInfo(a1);
     if (!v1) {
         return;
     }
-    v2 = ArcGetFileAddress(v1->mUnk_00);
+    v2 = ArcGetFileAddress(v1->mFileId);
     if (!v2) {
         return;
     }

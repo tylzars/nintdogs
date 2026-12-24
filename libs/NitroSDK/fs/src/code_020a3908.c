@@ -402,9 +402,9 @@ struct Unk020a3cacZ *func_020a3cac(s32 a0) {
     }
 }
 
-struct Unk020a3c68Z *func_020a3c68(s32 a0, s32 a1) {
+struct Unk020a3cacZ *func_020a3c68(s32 a0, s32 a1) {
     struct Unk020a3c68Y *v1;
-    struct Unk020a3c68Z *v2;
+    struct Unk020a3cacZ *v2;
 
     v1 = (struct Unk020a3c68Y *) (&data_02159eb4->mUnk_c4);
     v2 = 0;

@@ -276,7 +276,7 @@ void func_02081380(struct Unk0215a070 *a0) {
     s32 v4;
     struct Unk02081174 *v6;
     u32 v7;
-    struct Unk02081380 *v5;
+    struct Unk02082690Z *v5;
 
     v1 = a0->mUnk_00.mUnk_04.mUnk_00;
     if (!v1) {

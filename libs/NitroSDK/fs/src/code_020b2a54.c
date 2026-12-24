@@ -1088,7 +1088,7 @@ void func_020b31c4(struct Unk020b31c4 *a0, s32 a1) {
     a0->mUnk_00.mUnk_24 = (s32) (((s64) v16 * 0x1680000 + 0x80000) >> 20);
 }
 
-void func_020b313c(struct Unk020b313c *a0) {
+void func_020b313c(struct Unk020b8774B *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -1096,17 +1096,17 @@ void func_020b313c(struct Unk020b313c *a0) {
 
     v1 = data_0213ec7c;
     v2 = data_0213edfc;
-    a0->mUnk_00 = data_0213ec48;
-    a0->mUnk_04 = v2;
-    a0->mUnk_08 = v1;
+    a0->mUnk_00.x = data_0213ec48;
+    a0->mUnk_00.y = v2;
+    a0->mUnk_00.z = v1;
     v3 = data_02155628;
     v4 = data_0213ec74;
-    a0->mUnk_0c = data_0213ec78;
-    a0->mUnk_10 = v4;
-    a0->mUnk_14 = v3;
-    a0->mUnk_18 = 0;
-    a0->mUnk_1c = 0x1000;
-    a0->mUnk_20 = 0;
+    a0->mUnk_0c.x = data_0213ec78;
+    a0->mUnk_0c.y = v4;
+    a0->mUnk_0c.z = v3;
+    a0->mUnk_18.x = 0;
+    a0->mUnk_18.y = 0x1000;
+    a0->mUnk_18.z = 0;
     a0->mUnk_24 = data_0213ec70;
 }
 

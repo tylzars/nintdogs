@@ -34,7 +34,7 @@ static inline s32 func_020b89fc_inline2(s32 a0, s32 a1, s32 a2) {
     return a0 + (s32) (((s64) a2 * (a1 - a0) + 0x800) >> 12);
 }
 
-void func_020b89fc(struct Unk020b89fcY *a0, struct Unk020a561c *a1) {
+void func_020b89fc(struct Unk020b89fc *a0, struct Unk020a561c *a1) {
     s32 v2;
     s32 v3;
     s32 v4;
@@ -86,7 +86,7 @@ void func_020b89fc(struct Unk020b89fcY *a0, struct Unk020a561c *a1) {
         v2 = a0->mUnk_28;
         switch (v2) {
             case 1:
-                func_020bb490((struct Unk020b89fc *) a0);
+                func_020bb490(a0);
                 break;
             case 2:
                 func_020c4c88(a0);
@@ -101,7 +101,7 @@ void func_020b89fc(struct Unk020b89fcY *a0, struct Unk020a561c *a1) {
                 func_020c20c8(a0);
                 break;
             case 6:
-                func_020c1fe4((struct Unk020b89fc *) a0);
+                func_020c1fe4(a0);
                 break;
             case 7:
                 func_020c1fa4(a0);
@@ -114,13 +114,13 @@ void func_020b89fc(struct Unk020b89fcY *a0, struct Unk020a561c *a1) {
     v3 = a0->mUnk_28;
     switch (v3) {
         case 1:
-            func_020bb12c((struct Unk020b89fc *) a0);
+            func_020bb12c(a0);
             break;
         case 2:
             func_020c4be4(a0);
             break;
         case 3:
-            func_020bc1c8((struct Unk020b89fc *) a0);
+            func_020bc1c8(a0);
             break;
         case 4:
             func_020c20f8(a0);
@@ -320,9 +320,9 @@ void func_020b89fc(struct Unk020b89fcY *a0, struct Unk020a561c *a1) {
     } else {
         v29 = 0x3c - v28;
         v30 = data_02134f84.mUnk_08((v29 << 0xc) / 0x3c);
-        b48.mUnk_00.mUnk_0c.x = func_020b89fc_inline2(a0->mUnk_54, b48.mUnk_00.mUnk_0c.x, v30);
-        b48.mUnk_00.mUnk_0c.y = func_020b89fc_inline2(a0->mUnk_58, b48.mUnk_00.mUnk_0c.y, v30);
-        b48.mUnk_00.mUnk_0c.z = func_020b89fc_inline2(a0->mUnk_5c, b48.mUnk_00.mUnk_0c.z, v30);
+        b48.mUnk_00.mUnk_0c.x = func_020b89fc_inline2(a0->mUnk_54.x, b48.mUnk_00.mUnk_0c.x, v30);
+        b48.mUnk_00.mUnk_0c.y = func_020b89fc_inline2(a0->mUnk_54.y, b48.mUnk_00.mUnk_0c.y, v30);
+        b48.mUnk_00.mUnk_0c.z = func_020b89fc_inline2(a0->mUnk_54.z, b48.mUnk_00.mUnk_0c.z, v30);
     }
     if (a0->mUnk_48 == 0) {
         a0->mUnk_48 = func_020b9480(a0->mUnk_34);

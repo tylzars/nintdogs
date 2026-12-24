@@ -1,4 +1,5 @@
 #include "code_02093754.h"
+#include "code_02093e00.h"
 #include "code_02067c84.h"
 #include "main/code_02092f14.h"
 
@@ -83,7 +84,7 @@ s32 func_02093bc4(struct Unk02093bc4 *a0, s16 *a1, s32 a2) {
     return v6;
 }
 
-s32 func_02093b94(struct Unk02093b94 *a0, struct Unk02093b94B *a1) {
+s32 func_02093b94(struct Unk021545d8 *a0, struct Unk021545d8 *a1) {
     s32 v1;
     s32 v2;
 

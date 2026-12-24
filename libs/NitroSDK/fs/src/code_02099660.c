@@ -35,7 +35,7 @@
 #include "sound_archive_open_and_lookup.h"
 
 s32 data_02154f00;
-u8 *data_02154efc;
+s8 *data_02154efc;
 s32 data_02154f04;
 s32 data_02154ef8;
 OSMessage data_02154f14[1];
@@ -186,7 +186,7 @@ void func_020997f0(struct Unk02097a2c *a0) {
     }
     data_02154ef4 = 1;
     data_02154ef8 = 0;
-    data_02154efc = &a0->mUnk_0c.mUnk_00;
+    data_02154efc = a0->mUnk_0c;
     data_02154ef0 = 0;
 }
 

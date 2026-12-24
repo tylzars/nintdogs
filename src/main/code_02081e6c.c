@@ -17,7 +17,7 @@
 void func_02081e6c(struct Unk02081e6cZ *a0, struct Unk02083e9cB *a1, s32 a2) {
     struct Unk02081e6cX *v20;
     struct Unk02081e6c_111 *v1;
-    struct Unk02081e6cV *v2;
+    struct Unk02082690Z *v2;
     struct Unk02081e6c_109 *v3;
     u32 v5;
     s32 v6;

@@ -267,7 +267,7 @@ void func_ov004_0216caec(struct Unkov004_0216d678 *a0) {
     func_020bcf5c((struct Unk020bcfb0 *) a0->mUnk_88);
     func_020bccdc((struct Unk020bcfb0 *) a0->mUnk_88, 0xfd7, 0x7b);
     func_020bcbb4((struct Unk020bcfb0 *) a0->mUnk_88, 0x19a, 0xccd);
-    func_020bc580((struct Unk020bc580 *) a0->mUnk_88);
+    func_020bc580((struct Unk020bcfb0 *) a0->mUnk_88);
     func_020bcdf0((struct Unk020bcfb0 *) a0->mUnk_88, 0xcd);
     func_01ffe160(a0);
 }

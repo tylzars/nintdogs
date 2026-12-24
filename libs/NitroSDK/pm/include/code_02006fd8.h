@@ -908,7 +908,7 @@ struct NNSSndSeqPlayer;
 struct Unk020737fc;
 struct Unk02074364B;
 struct Unk02081174;
-struct Unk02081380;
+struct Unk02082690Z;
 struct Unk02083e9cC;
 struct Unk02083e9cD;
 struct Unk0208ad24;
@@ -1294,7 +1294,7 @@ struct Unk02083e9cC {
 
 struct Unk02083e9cD {
     /* 0 */ s32 mUnk_00;
-    /* 4 */ struct Unk02081380 **mUnk_04;
+    /* 4 */ struct Unk02082690Z **mUnk_04;
     union {
         /* 8 */ s32 mUnk_08;
         struct {
@@ -1334,17 +1334,6 @@ struct Unk02081174 {
     /* 5c */ u8 mUnk_5c;
     /* 5d */ u8 pad_5d[0xf];
     /* 6c */ s32 (*mUnk_6c)();
-};
-
-struct Unk02081380 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u8 pad_10[0x22];
-    /* 32 */ u16 mUnk_32;
-    /* 34 */ u8 pad_34[0x4];
-    /* 38 */ u16 mUnk_38;
 };
 
 struct Unk0208ad24 {

@@ -177,7 +177,7 @@ void func_020e4a84(struct Unk020e4538 *a0) {
     u8 *v9;
     s32 v11;
     void *v8;
-    struct Unk02154224B *v6;
+    struct Unk02154228 *v6;
     s32 v4;
     struct Unk020cfe48 *v1;
     struct Unk020e4a84 *v5;

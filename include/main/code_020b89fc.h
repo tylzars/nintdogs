@@ -9,7 +9,7 @@ struct Unk020a561c;
 struct Unk020b89fcU;
 struct Unk020b89fcV;
 struct Unk020b89fcX;
-struct Unk020b89fcY;
+struct Unk020b89fc;
 struct Unk020b8774B;
 struct Unk020bc2ec;
 struct Unk020bc2ecB;
@@ -47,4 +47,4 @@ struct Unk020bc2ec {
 
 extern struct Unk020b89fcU data_02134f84;
 
-void func_020b89fc(struct Unk020b89fcY *a0, struct Unk020a561c *a1);
+void func_020b89fc(struct Unk020b89fc *a0, struct Unk020a561c *a1);
