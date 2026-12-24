@@ -15,6 +15,16 @@
 #include "fixed_arctangent.h"
 #include "fixed_divide_and_square_root.h"
 
+static inline s32 func_02038588_inline(s32 a0) {
+    if (a0 < 0xccd) {
+        return 0;
+    }
+    if (a0 <= 0x119a) {
+        return 1;
+    }
+    return 2;
+}
+
 s8 data_0213ef80[137][12] = {{0x1e, 0x1e, 0x1e, 0x1e, 0x1e, 0x1e, 0, 0, 0, 0, 0, 5},
                              {0x14, 0, 0xa, 0xa, 0, 0xa, 0, 0, 0, 0, 0, 5},
                              {0x14, 0xa, 0, 0xa, 0, 0xa, 0, 0xa, 0, 0, 0, 5},
@@ -306,7 +316,7 @@ s32 func_02038620(struct Unk02027f7c *a0, struct Unk021249c8 *a1) {
     return v1;
 }
 
-s32 func_02038588(void *a0, s32 a1) {
+s32 func_02038588(struct Unk0200cf88 *a0, s32 a1) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -314,17 +324,11 @@ s32 func_02038588(void *a0, s32 a1) {
     s32 v6;
     struct Unk02027f7c *v7;
 
-    v2 = *(s32 *) ((u8 *) data_02139ffc + (*(u16 *) ((u8 *) *(s32 *) ((u8 *) &data_02159e78) + 6) << 2));
-    v1 = *(s32 *) ((u8 *) *(s32 *) ((u8 *) a0 + 0x9e8) + 0xc);
-    if (v1 < 0xccd) {
-        v3 = 0;
-    } else if (v1 <= 0x119a) {
-        v3 = 1;
-    } else {
-        v3 = 2;
-    }
+    v2 = data_02139ffc[data_02159e78->mUnk_06];
+    v1 = a0->mUnk_9e8->mUnk_0c;
+    v3 = func_02038588_inline(v1);
     for (v5 = 5; v5 > 0; v5--) {
-        v6 = ((s16 *) ((s16) v3 * (s16) 0xc + (v2 * 0x24 + (s32) data_02135014)))[v5];
+        v6 = data_02135014[v2][(s16) v3][v5];
         if (v6 >= 0 && v6 <= a1) {
             return v5;
         }
@@ -339,7 +343,7 @@ s32 func_02038514(struct Unk02027e3c *a0, s32 a1) {
     s32 v5;
 
     v1 = a0->mUnk_9e8->mUnk_0c;
-    v2 = v1 < 0xccd ? 0 : v1 <= 0x119a ? 1 : 2;
+    v2 = func_02038588_inline(v1);
     for (v4 = 5; v4 > 0; v4--) {
         v5 = data_02135014[2][(s16) v2][v4];
         if (v5 >= 0 && v5 <= a1) {
@@ -356,7 +360,7 @@ s32 func_020384a0(struct Unk020384a0 *a0, s32 a1) {
     s32 v5;
 
     v1 = a0->mUnk_9e8->mUnk_0c;
-    v2 = v1 < 0xccd ? 0 : v1 <= 0x119a ? 1 : 2;
+    v2 = func_02038588_inline(v1);
     for (v4 = 5; v4 > 0; v4--) {
         v5 = data_02135014[3][(s16) v2][v4];
         if (v5 >= 0 && v5 <= a1) {

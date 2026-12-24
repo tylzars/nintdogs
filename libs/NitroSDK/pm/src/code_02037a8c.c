@@ -12,13 +12,6 @@
 #include "code_0203820c.h"
 #include "main/code_02037130.h"
 
-static inline struct Unk021249c8 *func_02038094_inline(s16 a0) {
-    if (a0 < 0 || data_021555f8->mUnk_20 <= a0) {
-        return 0;
-    }
-    return data_021555f8->mUnk_04[a0];
-}
-
 static inline s32 func_02038094_inline2(s32 a0) {
     if (a0 < 0xccd) {
         return 0;
@@ -27,6 +20,38 @@ static inline s32 func_02038094_inline2(s32 a0) {
         return 1;
     }
     return 2;
+}
+
+static inline s32 func_0203801c_inline(void) {
+    struct Unk0214da84 *v1;
+    s32 v2;
+
+    v1 = data_0214da84;
+    v2 = v1->mUnk_00 * 0x10dcd + 1;
+    v1->mUnk_00 = v2;
+    return v2;
+}
+
+static inline s32 func_02037fb8_inline(s32 a0) {
+    s32 v2;
+
+    v2 = func_02038094_inline2(a0);
+    switch (v2) {
+        case 0:
+            return 0x16;
+        case 1:
+        default:
+            return 0x15;
+        case 2:
+            return 0x14;
+    }
+}
+
+static inline struct Unk021249c8 *func_02038094_inline(s16 a0) {
+    if (a0 < 0 || data_021555f8->mUnk_20 <= a0) {
+        return 0;
+    }
+    return data_021555f8->mUnk_04[a0];
 }
 
 static inline s16 *func_02038094_inline3(struct Unk02027f7c *a0, s32 a1) {
@@ -91,57 +116,23 @@ s32 func_02038060(struct Unk02027f7c *a0) {
     s32 v1;
 
     v1 = a0->mUnk_9e8->mUnk_0c;
-    if (v1 < 0xccd) {
-        return 0;
-    }
-    return v1 <= 0x119a ? 1 : 2;
+    return func_02038094_inline2(v1);
 }
 
 s32 func_0203801c(void) {
-    struct Unk0214da84 *v1;
-    s32 v2;
-
-    v1 = data_0214da84;
-    v2 = v1->mUnk_00 * 0x10dcd + 1;
-    v1->mUnk_00 = v2;
-    return (s16) ((u16) ((u32) (v2 << 0x10) >> 0x1f) + 0x154);
+    return (s16) ((u16) ((u32) (func_0203801c_inline() << 0x10) >> 0x1f) + 0x154);
 }
 
 s32 func_02037fb8(struct Unk02025bfc *a0) {
-    s32 v1;
-    s32 v2;
-
-    v1 = a0->mUnk_9e8->mUnk_0c;
-    v2 = v1 < 0xccd ? 0 : v1 <= 0x119a ? 1 : 2;
-    switch (v2) {
-        case 0:
-            return 0x16;
-        case 1:
-        default:
-            return 0x15;
-        case 2:
-            return 0x14;
-    }
+    return func_02037fb8_inline(a0->mUnk_9e8->mUnk_0c);
 }
 
 s32 func_02037f70(void) {
-    struct Unk0214da84 *v1;
-    s32 v2;
-
-    v1 = data_0214da84;
-    v2 = v1->mUnk_00 * 0x10dcd + 1;
-    v1->mUnk_00 = v2;
-    return (s16) ((u16) ((u32) (v2 << 0x10) >> 0x1f) + 0x13f);
+    return (s16) ((u16) ((u32) (func_0203801c_inline() << 0x10) >> 0x1f) + 0x13f);
 }
 
 s32 func_02037f28(void) {
-    struct Unk0214da84 *v1;
-    s32 v2;
-
-    v1 = data_0214da84;
-    v2 = v1->mUnk_00 * 0x10dcd + 1;
-    v1->mUnk_00 = v2;
-    return (s16) ((u16) ((u32) (v2 << 0x10) >> 0x1f) + 0x141);
+    return (s16) ((u16) ((u32) (func_0203801c_inline() << 0x10) >> 0x1f) + 0x141);
 }
 
 void func_02037ed0(struct Unk02037ed0 *a0) {
@@ -174,21 +165,7 @@ void func_02037e18(struct Unk0200cf88 *a0, s32 a1) {
             a0->mUnk_148 = 0x13;
             return;
         case 3:
-            v1 = a0->mUnk_9e8->mUnk_0c;
-            v2 = v1 < 0xccd ? 0 : v1 <= 0x119a ? 1 : 2;
-            switch (v2) {
-                case 0:
-                    v3 = 0x16;
-                    break;
-                case 1:
-                default:
-                    v3 = 0x15;
-                    break;
-                case 2:
-                    v3 = 0x14;
-                    break;
-            }
-            a0->mUnk_148 = v3;
+            a0->mUnk_148 = func_02037fb8_inline(a0->mUnk_9e8->mUnk_0c);
             return;
     }
 }
@@ -215,21 +192,7 @@ void func_02037d34(struct Unk020138fc *a0) {
             a0->mUnk_148 = 0x13;
             return;
         case 3:
-            v2 = a0->mUnk_9e8->mUnk_0c;
-            v3 = v2 < 0xccd ? 0 : v2 <= 0x119a ? 1 : 2;
-            switch (v3) {
-                case 0:
-                    v4 = 0x16;
-                    break;
-                case 1:
-                default:
-                    v4 = 0x15;
-                    break;
-                case 2:
-                    v4 = 0x14;
-                    break;
-            }
-            a0->mUnk_148 = v4;
+            a0->mUnk_148 = func_02037fb8_inline(a0->mUnk_9e8->mUnk_0c);
             return;
         default:
             return;
@@ -241,7 +204,7 @@ static inline s16 *func_02037c80_inline(s32 a0) {
     s32 v2;
 
     v1 = data_02139ffc[data_02159e78->mUnk_06];
-    v2 = a0 < 0xccd ? 0 : a0 <= 0x119a ? 1 : 2;
+    v2 = func_02038094_inline2(a0);
     return data_02135014[v1][(s16) v2];
 }
 
@@ -252,17 +215,11 @@ void func_02037c80(struct Unk02027f7c *a0, s32 a1) {
     s16 v5;
     s32 v6;
 
-    v2 = ((s32 *) data_02139ffc)[*(u16 *) ((u8 *) *(s32 *) ((u8 *) &data_02159e78) + 6)];
-    v1 = *(s32 *) ((u8 *) *(s32 *) ((u8 *) a0 + 0x9e8) + 0xc);
-    if (v1 < 0xccd) {
-        v3 = 0;
-    } else if (v1 <= 0x119a) {
-        v3 = 1;
-    } else {
-        v3 = 2;
-    }
+    v2 = data_02139ffc[data_02159e78->mUnk_06];
+    v1 = a0->mUnk_9e8->mUnk_0c;
+    v3 = func_02038094_inline2(v1);
     for (v5 = 5; v5 > 0; v5--) {
-        v6 = ((s16 *) ((s16) v3 * (s16) 0xc + (v2 * 0x24 + (s32) data_02135014)))[v5];
+        v6 = data_02135014[v2][(s16) v3][v5];
         if (v6 >= 0 && v6 <= a1) {
             break;
         }
@@ -277,7 +234,7 @@ void func_02037c00(struct Unk02027f7c *a0, s32 a1) {
     s32 v1;
 
     v1 = a0->mUnk_9e8->mUnk_0c;
-    v2 = v1 < 0xccd ? 0 : v1 <= 0x119a ? 1 : 2;
+    v2 = func_02038094_inline2(v1);
     for (v4 = 5; v4 > 0; v4--) {
         v5 = data_02135014[3][(s16) v2][v4];
         if (v5 >= 0 && v5 <= a1) {
@@ -305,21 +262,7 @@ void func_02037b2c(struct Unk02027f7c *a0) {
             a0->mUnk_148 = 0x13;
             return;
         case 3:
-            v2 = a0->mUnk_9e8->mUnk_0c;
-            v3 = v2 < 0xccd ? 0 : v2 <= 0x119a ? 1 : 2;
-            switch (v3) {
-                case 0:
-                    v4 = 0x16;
-                    break;
-                case 1:
-                default:
-                    v4 = 0x15;
-                    break;
-                case 2:
-                    v4 = 0x14;
-                    break;
-            }
-            a0->mUnk_148 = v4;
+            a0->mUnk_148 = func_02037fb8_inline(a0->mUnk_9e8->mUnk_0c);
             return;
         default:
             return;
