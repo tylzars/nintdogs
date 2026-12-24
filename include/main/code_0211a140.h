@@ -168,7 +168,7 @@ void func_0211a4d0(s32 a0, s32 a1, s32 a2);
 void func_0211a864(void);
 void func_0211aaf8(void);
 void func_0211abf8(void);
-s32 func_0211ac18(void);
+void func_0211ac18(void);
 struct Unk0215a07c **func_0211ac34(void);
 struct Unk0215a07c *func_0211ac68(struct Unk0207d42cB **a0, struct Unk02159e2c *a1);
 s32 func_0211ad00(void);

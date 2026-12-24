@@ -66,7 +66,7 @@ struct Unk02131acc {
 extern struct Unk02131aa0 data_02131aa0;
 extern struct Unk02131acc data_02131acc;
 
-s32 func_021247cc(void *a0);
+void func_021247cc(void *a0);
 void func_021248fc(struct Unk021247cc *a0);
 void func_021249c8(struct Unk021249c8 *a0);
 void func_02124a00(struct Unk02124a00 *a0);

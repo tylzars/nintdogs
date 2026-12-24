@@ -108,6 +108,31 @@ void func_02119f80(struct Unk021249c8 *a0, s32 a1) {
     func_020b0e44(a0, a1);
 }
 
+static inline void func_02119eb4_inline(Vec3 *a0) {
+    a0->x = -a0->x;
+    a0->y = -a0->y;
+    a0->z = -a0->z;
+}
+
+// non-matching: size, frame: sub sp #36 vs #24; ldm/stm copies at +0x20 vs ldr/str; 16 bytes smaller
+void func_02119eb4(struct Unk020a7400 *a0) {
+    Vec3 b0;
+    Vec3 b1;
+    Vec3 b2;
+
+    if (a0->mUnk_94 != 9) {
+        return;
+    }
+    b0 = *(Vec3 *) &a0->mUnk_b0.mUnk_18.mUnk_00;
+    b1 = *(Vec3 *) &a0->mUnk_b0.mUnk_18.mUnk_0c;
+    b2 = *(Vec3 *) &a0->mUnk_b0.mUnk_18.mUnk_18;
+    func_02119eb4_inline(&b0);
+    func_02119eb4_inline(&b2);
+    *(Vec3 *) &a0->mUnk_b0.mUnk_18.mUnk_00 = b0;
+    *(Vec3 *) &a0->mUnk_b0.mUnk_18.mUnk_0c = b1;
+    *(Vec3 *) &a0->mUnk_b0.mUnk_18.mUnk_18 = b2;
+}
+
 void func_02119e98(struct Unk020a7400 *a0) {
     func_020b27dc(a0);
     func_02119eb4(a0);

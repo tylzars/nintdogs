@@ -15,7 +15,9 @@
 #include "main/code_020e0524.h"
 #include "main/code_02102570.h"
 #include "main/code_0211c2b4.h"
+#include "main/code_021232d0.h"
 #include "main/code_02123cfc.h"
+#include "main/code_02124520.h"
 #include "ov004/code_0215a0a0_ov004.h"
 
 void func_02124c80(struct Unk020a7924 *a0, struct Unk0207d42cB **a1) {
@@ -179,4 +181,36 @@ void func_021248fc(struct Unk021247cc *a0) {
         v5++;
         v6++;
     } while (v7 < 4);
+}
+
+void func_021247cc(void *a0) {
+    struct Unk021247cc *v1;
+    s32 i;
+    u8 *v2;
+
+    v1 = a0;
+    v2 = &data_02131a80;
+    for (i = 0; i < 3; i++) {
+        func_02102ecc(2, *v2, (s16) (v1->mUnk_10[i].mUnk_00 >> 12), (s16) (v1->mUnk_10[i].mUnk_04 >> 12));
+        v2++;
+    }
+    v2 = &data_02131ab8;
+    for (i = 0; i < 0x14; i++) {
+        if ((u32) (v1->mUnk_00 - 6) <= 2) {
+            func_02102c14(2, *v2, (struct Unk020edc34 *) 1);
+        } else {
+            func_02102c14(2, *v2, 0);
+        }
+        v2++;
+    }
+    v2 = &data_02131a8c;
+    for (i = 0; i < 4; i++) {
+        if ((u32) (v1->mUnk_00 - 6) <= 2 && v1->mUnk_8c[i] != 0) {
+            func_02102c14(2, *v2, (struct Unk020edc34 *) 1);
+        } else {
+            func_02102c14(2, *v2, 0);
+        }
+        v2++;
+    }
+    func_021248fc(v1);
 }

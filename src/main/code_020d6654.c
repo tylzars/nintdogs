@@ -58,7 +58,7 @@ s32 func_020d6654(void) {
     }
     v5 = func_0211e104();
     if (v5 != 0) {
-        func_0211ceec(v5);
+        func_0211ceec();
     }
     func_02042324();
     func_020a644c();

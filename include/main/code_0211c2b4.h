@@ -105,4 +105,4 @@ void func_0211cac0(s32 a0);
 void func_0211cb24(s32 a0);
 void func_0211cce0(s32 a0);
 void func_0211ced0(struct Unk02025bfc *a0);
-s32 func_0211ceec(s32 a0);
+void func_0211ceec(void);

@@ -79,7 +79,7 @@ void func_02119c1c(struct Unk020aff08 *a0);
 void func_02119c90(struct Unk020a7400 *a0);
 void func_02119dec(struct Unk020a7400 *a0);
 void func_02119e98(struct Unk020a7400 *a0);
-s32 func_02119eb4(struct Unk020a7400 *a0);
+void func_02119eb4(struct Unk020a7400 *a0);
 void func_02119f80(struct Unk021249c8 *a0, s32 a1);
 void func_02119f8c(struct Unk020c3b60 *a0, Vec3 *a1);
 void func_02119fa8(struct Unk020a85bc *a0, struct Unk020b114c *a1, struct Unk020b114cB *a2);

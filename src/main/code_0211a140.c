@@ -100,6 +100,10 @@ struct Unk0215a07c **func_0211ac34(void) {
     return &data_0215a07c;
 }
 
+void func_0211ac18(void) {
+    func_020c8aa0(data_0215a07c->mUnk_1c);
+}
+
 void func_0211abf8(void) {
     struct Unk0215a07c *v1;
 

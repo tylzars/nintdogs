@@ -27,8 +27,24 @@
 #include "main/code_020ca3a8.h"
 #include "main/code_020d73dc.h"
 #include "main/code_021143e8.h"
+#include "main/code_0211cf40.h"
+#include "main/code_0211d2d8.h"
 #include "main/code_0211d8f4.h"
 #include "ov004/code_0215a0a0_ov004.h"
+
+void func_0211ceec(void) {
+    struct Unk0215a080 *v1;
+
+    v1 = data_0215a080;
+    if (v1->mUnk_00 == 0) {
+        return;
+    }
+    if (v1->mUnk_08 != 0) {
+        v1->mUnk_04 += v1->mUnk_0c;
+    }
+    func_0211d2d8();
+    func_0211cf40();
+}
 
 void func_0211ced0(struct Unk02025bfc *a0) {
     func_020ca670((s32) a0, &data_0215a080->mUnk_230);
