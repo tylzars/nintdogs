@@ -96,6 +96,19 @@ void func_0206b514(void *a0, s32 a1, u32 a2) {
     MIi_CpuCopy32(a0, (struct Unk021556a0 *) (v1 + a1), a2);
 }
 
+void func_0206b4ac(void *a0, s32 a1, u32 a2) {
+    s32 v1;
+    s32 v2;
+
+    v1 = (s32) G2_GetBG2CharPtr();
+    v2 = GXi_DmaId;
+    if (v2 != -1 && a2 > 0x30) {
+        MI_DmaCopy32(v2, a0, (void *) (v1 + a1), a2);
+        return;
+    }
+    MIi_CpuCopy32(a0, (struct Unk021556a0 *) (v1 + a1), a2);
+}
+
 void func_0206b444(void *a0, s32 a1, u32 a2) {
     s32 v1;
     s32 v2;

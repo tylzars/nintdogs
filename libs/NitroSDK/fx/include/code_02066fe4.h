@@ -1,5 +1,6 @@
 #pragma once
 
 #include "types.h"
+#include "matrix_4x3_basic_2.h"
 
-s32 func_02066fe4(void *a0, void *a1);
+void func_02066fe4(const void *a0, void *a1);

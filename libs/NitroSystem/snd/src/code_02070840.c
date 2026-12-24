@@ -25,7 +25,7 @@ void func_02070840(NNSSndSeqPlayer *a0, const void *a1, u32 a2, SNDBankData *a3)
     if (v2 != 0) {
         SND_SetTrackAllocatableChannel(((struct Unk020706f4 *) a0)->mUnk_3c, 0xffff, v2);
     }
-    func_020706f4(((struct Unk020706f4 *) a0));
+    func_020706f4(a0);
     ((struct Unk020706f4 *) a0)->mUnk_30 = SND_GetCurrentCommandTag();
     ((struct Unk020706f4 *) a0)->mUnk_2c = 1;
 }

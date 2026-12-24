@@ -1,6 +1,7 @@
 #include "code_020748c0.h"
 #include "code_02008d74.h"
 #include "code_02066a6c.h"
+#include "matrix_4x3_basic_2.h"
 #include "code_0207782c.h"
 
 void func_020749f8(void) {
@@ -21,15 +22,15 @@ void func_020749f8(void) {
 void func_02074910(void) {
     s32 v1;
     s32 b0;
-    u8 b4[48];
+    MtxFx43 b4;
 
     func_0207782c(0x1610, data_02150e5c, 0x11);
     func_0207782c(0x19, &data_02150ea4, 0xc);
     func_0207782c(0x1b19, data_02150f14, 0xf);
     b0 = 2;
     func_0207782c(0x10, &b0, 1);
-    func_02066a6c(data_02150f14, b4);
-    func_0207782c(0x17, b4, 0xc);
+    func_02066a6c(data_02150f14, &b4.mAxes);
+    func_0207782c(0x17, &b4, 0xc);
     func_0207782c(NNS_G3dGlb.mUnk_7c, data_02150ed4.mUnk_04, 0xe);
     func_0207782c(0x15, 0, 0);
     func_0207782c(0x2a, data_02150f50, 1);

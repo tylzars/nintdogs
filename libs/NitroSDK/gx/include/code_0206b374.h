@@ -25,7 +25,7 @@ void MIi_CpuCopy32(const void *a0, void *a1, u32 a2);
 void func_0206b374(void *a0, s32 a1, u32 a2);
 void func_0206b3dc(void *a0, s32 a1, u32 a2);
 void func_0206b444(void *a0, s32 a1, u32 a2);
-s32 func_0206b4ac(void *a0, s32 a1, u32 a2);
+void func_0206b4ac(void *a0, s32 a1, u32 a2);
 void func_0206b514(void *a0, s32 a1, u32 a2);
 void func_0206b57c(void *a0, s32 a1, u32 a2);
 void func_0206b5e4(void *a0, s32 a1, u32 a2);

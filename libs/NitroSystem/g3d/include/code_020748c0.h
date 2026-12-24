@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "vector_by_matrix_multiply.h"
 
 struct Unk020748c0W;
 struct Unk020748c0Y;
@@ -62,7 +63,7 @@ struct Unk02150ea4 {
 extern u8 data_02150e5c[];
 extern struct Unk02150ea4 data_02150ea4;
 extern struct Unk02074910Y data_02150ed4;
-extern u8 data_02150f14[];
+extern MtxFx33 data_02150f14[];
 extern struct Unk020748e8W data_02150f38;
 extern struct Unk020748c0W data_02150f44;
 extern u8 data_02150f50[];

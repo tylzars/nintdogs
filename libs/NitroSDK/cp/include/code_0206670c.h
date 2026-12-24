@@ -11,5 +11,5 @@ struct Unk0206a3dc {
     /* c */ s32 mUnk_0c;
 };
 
-s32 func_0206670c(u8 *a0, s32 a1, s32 a2);
+void func_0206670c(struct Unk0206a3dc *a0, s32 a1, s32 a2);
 void func_02066718(struct Unk0206a3dc *a0, s32 a1, s32 a2);

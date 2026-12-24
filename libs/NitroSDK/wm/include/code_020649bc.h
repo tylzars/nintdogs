@@ -1,5 +1,6 @@
 #pragma once
 
 #include "types.h"
+#include "code_020649cc.h"
 
-void func_020649bc(s32 a0);
+s32 func_020649bc(WirelessMessageCallback a0);

@@ -9,12 +9,16 @@
 #include "code_020652a4.h"
 #include "code_02066270.h"
 #include "code_02066388.h"
+#include "code_02065eb0.h"
+#include "dma_and_halfword_copy_and_fill.h"
+#include "code_02065fb0.h"
+#include "code_02066588.h"
 #include "code_0207f3ec.h"
 #include "code_0207f59c.h"
 #include "thread_creation_and_scheduling.h"
 #include "thread_scheduler_2.h"
 
-void func_02065e7c(void) {
+void func_02065e7c(void *a0) {
     struct Unk0214f220 *v1;
 
     v1 = &gCardRomStat;
@@ -24,8 +28,67 @@ void func_02065e7c(void) {
     func_02066270();
 }
 
+void func_02065d54(u32 a0, u32 a1, u8 *a2, u32 a3, void (*a4)(void *), void *a5, s32 a6) {
+    struct Unk0214ec20 *const v1 = (struct Unk0214ec20 *) &gAccessState;
+    struct Unk0214f220 *const v2 = &gCardRomStat;
+    u32 v3;
+    u16 *v4;
+
+    CARD_CheckEnabled();
+    v3 = OS_DisableInterrupts();
+    if ((v1->mUnk_34 & 4) != 0) {
+        v4 = &v1->mUnk_d4;
+        do {
+            SleepThread(v4);
+        } while ((v1->mUnk_34 & 4) != 0);
+    }
+    v1->mUnk_34 = v1->mUnk_34 | 4;
+    OS_RestoreInterrupts(v3);
+    v1->mUnk_24 = a0;
+    v1->mUnk_18 = a1 + data_0214f200;
+    v1->mUnk_1c = (struct Unk02065eb0B *) a2;
+    v1->mUnk_20 = a3;
+    v1->mUnk_28 = (s32(*)()) a4;
+    v1->mUnk_2c = (s32) a5;
+    if (a0 <= 3) {
+        MI_StopDma(a0);
+    }
+    if (func_02065fb0((s32) v2) != 0) {
+        if (a6 != 0) {
+            return;
+        }
+        func_02065d48();
+        return;
+    }
+    if (a6 != 0) {
+        func_02065508(func_02065e7c);
+        return;
+    }
+    ((struct Unk020659e4Y *) v1)->mUnk_d0 = gThreadSystem.mUnk_08;
+    func_02065e7c(v1);
+}
+
 void func_02065d48(void) {
     func_0206520c();
+}
+
+void func_02065cc0(void) {
+    struct Unk0214ec20 *const v1 = (struct Unk0214ec20 *) &gAccessState;
+
+    if (v1->mUnk_34 != 0) {
+        return;
+    }
+    v1->mUnk_34 = 1;
+    v1->mUnk_20 = 0;
+    v1->mUnk_1c = (struct Unk02065eb0B *) v1->mUnk_20;
+    v1->mUnk_18 = (s32) v1->mUnk_1c;
+    v1->mUnk_24 = -1;
+    v1->mUnk_28 = 0;
+    v1->mUnk_2c = 0;
+    data_0214f200 = 0;
+    func_020652b4();
+    gCardRomStat.mUnk_00 = ReadCard;
+    CARD_InitPulledOutCallback();
 }
 
 void func_02065c50(struct Unk0214ec20 *a0) {
@@ -285,6 +348,24 @@ void func_020655ec(s32 a0, s32 a1, s32 a2) {
     }
     (*(struct Unk0214ec20 *) &gAccessState).mUnk_34 = (*(struct Unk0214ec20 *) &gAccessState).mUnk_34 & ~0x20;
     OS_WakeupThreadDirect((OSThread *) (*(struct Unk0214ec20 *) &gAccessState).mUnk_d0);
+}
+
+void func_02065598(void) {
+    struct Unk0214ec20 *const v1 = (struct Unk0214ec20 *) &gAccessState;
+    u32 v2;
+
+    for (;;) {
+        v2 = OS_DisableInterrupts();
+        while (1) {
+            if ((v1->mUnk_34 & 8) != 0) {
+                break;
+            }
+            v1->mUnk_d0 = &v1->mUnk_3c;
+            SleepThread(0);
+        }
+        OS_RestoreInterrupts(v2);
+        v1->mUnk_30(v1);
+    }
 }
 
 void func_02065508(void (*a0)()) {

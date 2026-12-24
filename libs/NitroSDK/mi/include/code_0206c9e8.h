@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-void MIi_FIFOCallback(u32 p);
+void MIi_FIFOCallback();

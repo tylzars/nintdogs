@@ -32,7 +32,7 @@ void func_02077928(u8 *a0, u32 a1) {
                                   (s32) &NNS_G3dFlagGXDmaAsync);
         return;
     }
-    func_0206cab0(*(s32 *) ((u8 *) &GXi_DmaId), a0, a1, (s32) func_02077a04, (s32) &NNS_G3dFlagGXDmaAsync);
+    func_0206cab0(*(s32 *) ((u8 *) &GXi_DmaId), a0, a1, func_02077a04, (s32) &NNS_G3dFlagGXDmaAsync);
 }
 
 // non-matching: size: 28 bytes larger (0x118 vs 0xfc); 32 words differ (first +0x4)

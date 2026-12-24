@@ -18,9 +18,9 @@ void func_0210309c(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a
     struct Unk0210309cZ *v2;
     struct Unk02102c34X *v3;
     struct Unk0210309cT *v4;
-    u8 b0[16];
-    u8 b16[16];
-    struct Unk0210309cS b32;
+    struct Unk0206a3dc b0;
+    struct Unk0206a3dc b16;
+    struct Unk0206a3dc b32;
 
     if (a7 < 0) {
         return;
@@ -40,10 +40,9 @@ void func_0210309c(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a
             break;
     }
     v2 = &v1->mUnk_04->mUnk_00[a7];
-    func_02066718((struct Unk0206a3dc *) b0, ((s16 *) data_02124e64)[a6 >> 4 << 1],
-                  ((s16 *) data_02124e64)[(a6 >> 4 << 1) + 1]);
-    func_0206670c(b16, a4, a5);
-    func_02066724(b0, b16, &b32);
+    func_02066718(&b0, ((s16 *) data_02124e64)[a6 >> 4 << 1], ((s16 *) data_02124e64)[(a6 >> 4 << 1) + 1]);
+    func_0206670c(&b16, a4, a5);
+    func_02066724(&b0, &b16, &b32);
     v3 = &data_02159eb4->mUnk_1dec[a0];
     v4 = GetLayoutEntryFirstRecord(v3->mUnk_0c, v3->mUnk_08->mUnk_0c[a1].mUnk_00);
     v4->mUnk_00 = (v4->mUnk_00 & 0xfe00ff00) | (a3 & 0xff) | (a2 & 0x1ff) << 0x10;
