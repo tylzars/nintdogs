@@ -6,9 +6,9 @@
 
 void func_0202ba40(struct Unk0202ba40 *a0) {
     s16 v1;
-    struct Unk0202ba40B *v2;
+    struct Unk02027f7cB *v2;
 
-    v1 = a0->mUnk_9e8->mUnk_1c - 0x7d0;
+    v1 = a0->mUnk_9e8->mUnk_18[2] - 0x7d0;
     a0->mUnk_d2 = 1;
     if (v1 < 0) {
         v1 = 0;
@@ -17,16 +17,16 @@ void func_0202ba40(struct Unk0202ba40 *a0) {
     if (v1 > 0x2710) {
         v1 = 0x2710;
     }
-    v2->mUnk_1c = v1;
+    v2->mUnk_18[2] = v1;
     a0->mUnk_ea = 0x40b;
     a0->mUnk_fa = 0;
 }
 
 void func_0202b9ec(struct Unk0202b9ec *a0) {
     s16 v1;
-    struct Unk0202b9ecB *v2;
+    struct Unk02027f7cB *v2;
 
-    v1 = a0->mUnk_9e8->mUnk_1c - 0x3e8;
+    v1 = a0->mUnk_9e8->mUnk_18[2] - 0x3e8;
     a0->mUnk_d2 = 1;
     if (v1 < 0) {
         v1 = 0;
@@ -35,7 +35,7 @@ void func_0202b9ec(struct Unk0202b9ec *a0) {
     if (v1 > 0x2710) {
         v1 = 0x2710;
     }
-    v2->mUnk_1c = v1;
+    v2->mUnk_18[2] = v1;
     a0->mUnk_ea = 0x40a;
     a0->mUnk_fa = 0;
 }

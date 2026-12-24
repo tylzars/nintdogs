@@ -16,7 +16,7 @@ struct Unk02067cbc;
 struct Unk02067cbcB;
 struct Unk0206ab00;
 struct Unk02081174;
-struct Unk02081b5c;
+struct Unk020138fcB;
 struct Unk02081b5cW;
 struct Unk020ce1d4;
 struct Unk020dcb40;
@@ -187,7 +187,7 @@ struct Unk02081b5cW {
     /* 4 */ u16 mUnk_04;
 };
 
-struct Unk02081b5c {
+struct Unk020138fcB {
     /* 00 */ u8 pad_00[0x8];
     /* 08 */ struct Unk02081174 *mUnk_08;
     /* 0c */ u8 pad_0c[0x4];

@@ -10,7 +10,7 @@
 #include "ov005/code_0215f638.h"
 #include "ov005/code_02161ae0.h"
 
-void func_ov005_02160e24(struct Unk02081b5c *a0) {
+void func_ov005_02160e24(struct Unk020138fcB *a0) {
     void *v1;
     s32 v2;
     Vec3 b0;

@@ -91,7 +91,7 @@ s32 func_ov003_02189e10(struct Unk0202644c *a0, s32 a1, s32 a2, s32 a3, u16 a4) 
     v1 = a0->mUnk_11e;
     v2 = 0;
     if (v1 > 0x3c) {
-        func_0203e5ac(a0, 3, (s16) (data_0213aa2d[*a0->mUnk_9e8].mUnk_00 + 2));
+        func_0203e5ac(a0, 3, (s16) (data_0213aa2d[a0->mUnk_9e8->mUnk_00].mUnk_00 + 2));
         a0->mUnk_97 = 4;
         v3 = a0->mUnk_156;
         switch (v3) {
@@ -129,7 +129,7 @@ s32 func_ov003_02189e10(struct Unk0202644c *a0, s32 a1, s32 a2, s32 a3, u16 a4) 
         a0->mUnk_97 = 4;
         v2 = 1;
     }
-    if (data_0213aa2d[*a0->mUnk_9e8].mUnk_00 == 3) {
+    if (data_0213aa2d[a0->mUnk_9e8->mUnk_00].mUnk_00 == 3) {
         switch (a1) {
             case 5:
             case 7:

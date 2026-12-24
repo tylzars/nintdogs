@@ -28,7 +28,7 @@ static inline struct Unk020208f4K *func_020208f4_inline2(struct Unk02027f7c *v1,
     if (i < 0 || i >= 20) {
         return NULL;
     }
-    return &((struct Unk020208f4J *) v1->mUnk_9e8)->mUnk_90[(s16) i];
+    return &v1->mUnk_9e8->mUnk_90[(s16) i];
 }
 
 static inline s32 func_020208f4_inline3(struct Unk02027f7c *v1, s32 v2, s32 v3) {
@@ -60,7 +60,7 @@ static inline s32 func_020208f4_inline4(struct Unk02027f7c *v1, struct Unk020208
     }
     v3 = (v4 >= 0x4f && v4 < 0x63) ? data_02138ed4.mUnk_13c : data_02138ed4.mUnk_00[v4];
     return v2->mUnk_02 <
-                   data_02134fa8[v3->mUnk_02 - 1][((struct Unk020208f4J *) v1->mUnk_9e8)->mUnk_13 - 1]
+                   data_02134fa8[v3->mUnk_02 - 1][v1->mUnk_9e8->mUnk_13 - 1]
                ? 1
                : 2;
 }

@@ -2,14 +2,14 @@
 #include "code_0203de80.h"
 #include "main/code_020208f4.h"
 
-static inline struct Unk02028490B *func_0203d4b0_inline(struct Unk02028ca0 *a0, s32 a1) {
+static inline struct Unk020208f4K *func_0203d4b0_inline(struct Unk02028ca0 *a0, s32 a1) {
     if (a1 < 0 || a1 >= 0x14) {
         return 0;
     }
     return &a0->mUnk_9e8->mUnk_90[(s16) a1];
 }
 
-static inline s32 func_0203d4b0_inline2(struct Unk02028ca0 *a0, struct Unk02028490B *a1) {
+static inline s32 func_0203d4b0_inline2(struct Unk02028ca0 *a0, struct Unk020208f4K *a1) {
     struct Unk02023674B *v1;
     u16 v2;
 
@@ -32,7 +32,7 @@ static inline BOOL func_0203d4b0_inline3(struct Unk02028ca0 *a0, s16 a1, u8 a2) 
 }
 
 static inline s16 func_0203d4b0_inline4(struct Unk02028ca0 *a0, u16 a1, u8 a2) {
-    struct Unk02028490B *v1;
+    struct Unk020208f4K *v1;
     s16 i;
 
     for (i = 0; i < 0x14; i++) {
@@ -45,7 +45,7 @@ static inline s16 func_0203d4b0_inline4(struct Unk02028ca0 *a0, u16 a1, u8 a2) {
 }
 
 static inline void func_0203d4b0_inline5(struct Unk02028ca0 *a0, s32 a1, s32 a2) {
-    struct Unk020399e8C *v1;
+    struct Unk02027f7cB *v1;
     s32 v2;
     s32 v3;
 
@@ -69,8 +69,8 @@ static inline void func_0203d4b0_inline5(struct Unk02028ca0 *a0, s32 a1, s32 a2)
 }
 
 void func_0203d4b0(struct Unk02028ca0 *a0, s16 a1, s32 a2) {
-    struct Unk02028490B *v1;
-    struct Unk02028490B *v2;
+    struct Unk020208f4K *v1;
+    struct Unk020208f4K *v2;
 
     v1 = func_0203d4b0_inline(a0, a1);
     if (func_0203d4b0_inline2(a0, v1) != 2) {

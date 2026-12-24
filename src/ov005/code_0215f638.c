@@ -47,7 +47,7 @@ void func_ov005_02160104(struct Unkov005_02160104 *a0) {
     a0->mUnk_44 = (s16) (s32) (((s64) v4 * 0x30a + 0x800) >> 12);
 }
 
-void func_ov005_0215ffbc(struct Unk02081b5c *a0) {
+void func_ov005_0215ffbc(struct Unk020138fcB *a0) {
     void *v1;
     s32 v2;
     s32 v3;
@@ -78,7 +78,7 @@ void func_ov005_0215ffbc(struct Unk02081b5c *a0) {
     a0->mUnk_54 = (s16) func_02028120(v1);
 }
 
-void func_ov005_0215fe98(struct Unk02081b5c *a0) {
+void func_ov005_0215fe98(struct Unk020138fcB *a0) {
     void *v1;
     s32 v2;
     s32 v3;

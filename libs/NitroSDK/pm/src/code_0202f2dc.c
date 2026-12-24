@@ -33,12 +33,12 @@ s32 func_0202fa6c(void *a0, s32 a1) {
     s32 v6;
     struct Unk02023674B *v7;
     s32 v8;
-    struct Unk0202fa6cB *v9;
+    struct Unk02027f7cB *v9;
     struct Unk0214da84 *v10;
     s32 v11;
     struct Unk0214da84 *v12;
     s32 v13;
-    struct Unk0202fa6cB *v14;
+    struct Unk02027f7cB *v14;
     struct Unk0202fa6c *v15 = a0;
 
     if (v15->mUnk_104 != 0) {
@@ -72,18 +72,18 @@ s32 func_0202fa6c(void *a0, s32 a1) {
     switch (v8) {
         default:
             v9 = v15->mUnk_9e8;
-            if (v9->mUnk_26 < 0x3e8) {
+            if (v9->mUnk_18[7] < 0x3e8) {
                 func_02031854(v15, a1);
                 return;
             }
-            if (v9->mUnk_1e == 0x2710) {
+            if (v9->mUnk_18[3] == 0x2710) {
                 func_020315a8(v15, a1);
                 return;
             }
             func_02031f6c(v15, a1);
             return;
         case 3:
-            if (v15->mUnk_9e8->mUnk_24 > data_02139bbc[v15->mUnk_8d] + 0xf0) {
+            if (v15->mUnk_9e8->mUnk_18[6] > data_02139bbc[v15->mUnk_8d] + 0xf0) {
                 v10 = data_0214da84;
                 v11 = v10->mUnk_00 * 0x10dcd + 1;
                 v10->mUnk_00 = v11;
@@ -108,7 +108,7 @@ s32 func_0202fa6c(void *a0, s32 a1) {
             return;
         case 5:
             v14 = v15->mUnk_9e8;
-            if (v14->mUnk_1c > data_02139acc[v14->mUnk_11 - 1] + 0x3e8) {
+            if (v14->mUnk_18[2] > data_02139acc[v14->mUnk_10[1] - 1] + 0x3e8) {
                 func_020300c0(v15, a1);
                 return;
             }

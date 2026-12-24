@@ -293,7 +293,7 @@ void func_0202bbd4(struct Unk0202bbd4 *a0) {
 static inline void func_0202ba94_inline(struct Unk0202ba94 *a0, u32 a1) {
     s16 v1;
 
-    v1 = a0->mUnk_9e8->mUnk_1c + 0xfffff448;
+    v1 = a0->mUnk_9e8->mUnk_18[2] + 0xfffff448;
     a0->mUnk_d2 = 1;
     if (v1 < 0) {
         v1 = 0;
@@ -301,7 +301,7 @@ static inline void func_0202ba94_inline(struct Unk0202ba94 *a0, u32 a1) {
     if (v1 > 0x2710) {
         v1 = 0x2710;
     }
-    a0->mUnk_9e8->mUnk_1c = v1;
+    a0->mUnk_9e8->mUnk_18[2] = v1;
     a0->mUnk_ea = a1;
     a0->mUnk_fa = 0;
 }

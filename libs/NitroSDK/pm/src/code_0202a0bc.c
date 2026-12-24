@@ -55,7 +55,7 @@ static inline void func_0202a0bc_inline3(struct Unk02028ca0 *a0, s32 a1, s32 a2)
 s32 func_0202a5dc(struct Unk0202a5dc *a0) {
     s32 v1;
 
-    if (a0->mUnk_9e8->mUnk_1e > 0x708) {
+    if (a0->mUnk_9e8->mUnk_18[3] > 0x708) {
         a0->mUnk_ea = 0x420;
         v1 = 1;
     } else {

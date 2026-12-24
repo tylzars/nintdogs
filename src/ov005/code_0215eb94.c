@@ -75,15 +75,15 @@ s32 func_ov005_0215eb94(struct Unk02027b28 *a0) {
     if (v1 >= 0x451 && v1 <= 0x46a) {
         if (func_ov005_0215eb94_inline3(&b0, &b12) != 0) {
             if (func_ov005_0215eb94_inline5(a0, a0->mUnk_348, &b0, &b12,
-                                            *(s32 *) (data_0213aa7c + *(u16 *) a0->mUnk_9e8 * 0x64))) {
+                                            *(s32 *) (data_0213aa7c + a0->mUnk_9e8->mUnk_00 * 0x64))) {
                 v2 = 1;
             }
             if (func_ov005_0215eb94_inline5(a0, a0->mUnk_384, &b0, &b12,
-                                            *(s32 *) (data_0213aa78 + *(u16 *) a0->mUnk_9e8 * 0x64))) {
+                                            *(s32 *) (data_0213aa78 + a0->mUnk_9e8->mUnk_00 * 0x64))) {
                 v2 = 1;
             }
             if (func_ov005_0215eb94_inline5(a0, a0->mUnk_2dc, &b0, &b12,
-                                            *(s32 *) (data_0213aa74 + *(u16 *) a0->mUnk_9e8 * 0x64))) {
+                                            *(s32 *) (data_0213aa74 + a0->mUnk_9e8->mUnk_00 * 0x64))) {
                 v2 = 1;
             }
         }

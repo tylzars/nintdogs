@@ -25,34 +25,34 @@ static inline s32 func_02041a2c_inline(s32 a0) {
 }
 
 void func_02041a2c(struct Unk02040ea8 *a0) {
-    struct Unk02041a2cB *v1;
+    struct Unk02027f7cB *v1;
 
     if (a0->mUnk_8d >= 5) {
         a0->mUnk_d2 = 1;
-        a0->mUnk_9e8->mUnk_1c = 0;
+        a0->mUnk_9e8->mUnk_18[2] = 0;
         if (data_02159e7c->mUnk_00 == 0x11 && a0->mUnk_9e8->mUnk_72 == 4) {
             a0->mUnk_d2 = 1;
-            a0->mUnk_9e8->mUnk_22 = 0;
+            a0->mUnk_9e8->mUnk_18[5] = 0;
         }
     }
     v1 = a0->mUnk_9e8;
-    if (v1->mUnk_1c > data_02139acc[v1->mUnk_11 - 1]) {
+    if (v1->mUnk_18[2] > data_02139acc[v1->mUnk_10[1] - 1]) {
         a0->mUnk_8b = 5;
         return;
     }
-    if (v1->mUnk_18 < data_02139ac0[v1->mUnk_10 - 1]) {
+    if (v1->mUnk_18[0] < data_02139ac0[v1->mUnk_10[0] - 1]) {
         a0->mUnk_8b = 4;
         return;
     }
-    if (v1->mUnk_24 > data_02139bbc[a0->mUnk_8d]) {
+    if (v1->mUnk_18[6] > data_02139bbc[a0->mUnk_8d]) {
         a0->mUnk_8b = 3;
         return;
     }
-    if (v1->mUnk_22 > data_02139c34[a0->mUnk_8d] || v1->mUnk_88 >= func_02041a2c_inline(a0->mUnk_8e)) {
+    if (v1->mUnk_18[5] > data_02139c34[a0->mUnk_8d] || v1->mUnk_88 >= func_02041a2c_inline(a0->mUnk_8e)) {
         a0->mUnk_8b = 2;
         return;
     }
-    if (v1->mUnk_1a > data_02139ba8[a0->mUnk_8d]) {
+    if (v1->mUnk_18[1] > data_02139ba8[a0->mUnk_8d]) {
         a0->mUnk_8b = 1;
     } else {
         a0->mUnk_8b = 0;

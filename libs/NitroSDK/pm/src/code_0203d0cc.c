@@ -55,7 +55,7 @@ void func_0203d0cc(struct Unk02029144 *a0) {
 
     if (a0->mUnk_8b == 3) {
         a0->mUnk_d2 = 1;
-        a0->mUnk_9e8->mUnk_1a = 0x2710;
+        a0->mUnk_9e8->mUnk_18[1] = 0x2710;
     }
     func_0203de80(a0);
     if (a0->mUnk_88 == func_020a5d54()) {

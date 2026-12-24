@@ -81,7 +81,7 @@ void func_ov005_02165ab0(struct Unk02081174 *a0) {
     a0->mUnk_14.mUnk_08 |= 2;
 }
 
-void func_ov005_02165944(struct Unk02081b5c *a0) {
+void func_ov005_02165944(struct Unk020138fcB *a0) {
     void *v1;
     Vec3 b0;
     Vec3 b12;

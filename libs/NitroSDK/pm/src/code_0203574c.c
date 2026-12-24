@@ -389,8 +389,8 @@ void func_02035780(struct Unk02035780 *a0) {
 }
 
 s32 func_0203574c(struct Unk020145e8 *a0) {
-    struct Unk0203574c *v1;
+    struct Unk02027f7cB *v1;
 
     v1 = a0->mUnk_9e8;
-    return v1->mUnk_1c > data_02139acc[v1->mUnk_11 - 1] + 0x3e8;
+    return v1->mUnk_18[2] > data_02139acc[v1->mUnk_10[1] - 1] + 0x3e8;
 }

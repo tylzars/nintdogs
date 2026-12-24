@@ -63,19 +63,19 @@ void func_0203e6b8(struct Unk02027f7c *a0) {
             do {
                 if (v6 != 0) {
                     v8 = &v4->mUnk_9e8->mUnk_640;
-                    if (v6->mUnk_00 == v4->mUnk_9e8->mUnk_640.mUnk_00 && v6->mUnk_04 == v8->mUnk_04 &&
-                        v6->mUnk_08 == v8->mUnk_08 && v6->mUnk_0a == v8->mUnk_0a) {
+                    if (v6->mUnk_00.mUnk_00 == v4->mUnk_9e8->mUnk_640.mUnk_00 && v6->mUnk_00.mUnk_04 == v8->mUnk_04 &&
+                        v6->mUnk_00.mUnk_08 == v8->mUnk_08 && v6->mUnk_00.mUnk_0a == v8->mUnk_0a) {
                         v9 = data_0214d750;
-                        v6->mUnk_15 = v9->mUnk_1c.mUnk_00;
+                        v6->mUnk_10[5] = v9->mUnk_1c.mUnk_00;
                         v10 = &v9->mUnk_1c;
-                        v6->mUnk_14 = v10->mUnk_04;
-                        v6->mUnk_13 = v10->mUnk_08;
+                        v6->mUnk_10[4] = v10->mUnk_04;
+                        v6->mUnk_10[3] = v10->mUnk_08;
                         v11 = &v9->mUnk_2c;
-                        v6->mUnk_12 = v9->mUnk_2c.mUnk_00;
-                        v6->mUnk_11 = v11->mUnk_04;
-                        v6->mUnk_10 = v11->mUnk_08;
-                        v6->mUnk_16 = v3;
-                        v6->mUnk_17 = v3;
+                        v6->mUnk_10[2] = v9->mUnk_2c.mUnk_00;
+                        v6->mUnk_10[1] = v11->mUnk_04;
+                        v6->mUnk_10[0] = v11->mUnk_08;
+                        v6->mUnk_10[6] = v3;
+                        v6->mUnk_10[7] = v3;
                         v6->mUnk_0e = a0->mUnk_132[v2];
                         a0->mUnk_d2 = 1;
                         break;
@@ -292,7 +292,7 @@ static inline u8 func_0203dfa0_inline(struct Unk02025bfc *a0, s16 a1) {
 
 void func_0203dfa0(struct Unk02025bfc *a0, s32 a1) {
     s8 b0[2] = {1, 3};
-    struct Unk02025bfcB *v10;
+    struct Unk02027f7cB *v10;
     s32 v8;
     s32 v11;
     s32 v9;

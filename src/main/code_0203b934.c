@@ -24,7 +24,7 @@ static inline BOOL func_0203b934_inline2(struct Unk02028ca0 *a0, s16 a1) {
     return FALSE;
 }
 
-static inline struct Unk02028490B *func_0203b934_inline3(struct Unk02028ca0 *a0, s32 i) {
+static inline struct Unk020208f4K *func_0203b934_inline3(struct Unk02028ca0 *a0, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
@@ -35,7 +35,7 @@ static inline u8 *func_0203b934_inline4(s32 a, s32 b) {
     return &data_02134fa8[a][b];
 }
 
-static inline s32 func_0203b934_inline5(struct Unk02028ca0 *a0, struct Unk02028490B *a1) {
+static inline s32 func_0203b934_inline5(struct Unk02028ca0 *a0, struct Unk020208f4K *a1) {
     struct Unk02023674B *v1;
     u16 v2;
 
@@ -57,7 +57,7 @@ static inline BOOL func_0203b934_inline6(struct Unk02028ca0 *a0, u16 a1) {
     s16 i;
 
     for (i = 0; i < 20; i++) {
-        struct Unk02028490B *p = func_0203b934_inline3(a0, i);
+        struct Unk020208f4K *p = func_0203b934_inline3(a0, i);
 
         if (func_0203b934_inline5(a0, p) == 2 && p->mUnk_00 == a1) {
             return TRUE;

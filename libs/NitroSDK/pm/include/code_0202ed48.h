@@ -3,7 +3,7 @@
 #include "types.h"
 
 struct Unk0202ed48;
-struct Unk0202eddc;
+struct Unk02027f7cB;
 
 struct Unk0202ed48 {
     /* 000 */ u8 pad_00[0x8b];
@@ -21,12 +21,7 @@ struct Unk0202ed48 {
     /* 0f2 */ u8 pad_f2[0x20];
     /* 112 */ u16 mUnk_112;
     /* 114 */ u8 pad_114[0x8d4];
-    /* 9e8 */ struct Unk0202eddc *mUnk_9e8;
-};
-
-struct Unk0202eddc {
-    /* 00 */ u8 pad_00[0x72];
-    /* 72 */ u8 mUnk_72;
+    /* 9e8 */ struct Unk02027f7cB *mUnk_9e8;
 };
 
 extern u16 data_02139a9c[];

@@ -5,6 +5,7 @@
 #include "code_0200c0d8.h"
 #include "code_0200d7d0.h"
 #include "code_0200e3f4.h"
+#include "code_02009688.h"
 #include "code_02022438.h"
 #include "code_02027884.h"
 #include "code_02028490.h"

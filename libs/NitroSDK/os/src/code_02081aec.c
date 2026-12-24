@@ -108,7 +108,7 @@ void func_02081c58(struct Unk02081e6c_112 *a0, struct Unk02085b48Y *a1) {
     func_02084164(a0, a1);
 }
 
-void func_02081b5c(struct Unk02081b5c *a0, Vec3 *a1, Vec3 *a2) {
+void func_02081b5c(struct Unk020138fcB *a0, Vec3 *a1, Vec3 *a2) {
     s32 v1;
     s32 v2;
     s32 v3;

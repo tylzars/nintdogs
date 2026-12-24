@@ -3,20 +3,14 @@
 #include "types.h"
 #include "code_020219c8.h"
 
-struct Unk02081b5c;
-struct Unk020090bcB;
 struct Unk020138fcB;
+struct Unk020090bcB;
 struct Unk02027b28;
 struct Unk020285d8B;
-struct Unk0202a9ccY;
+struct Unk02027f7cB;
 struct Unk0202a9ccZ;
 struct Unk02150e58;
 struct Unkov004_0216ae44;
-
-struct Unk0202a9ccY {
-    /* 0 */ s32 pad_00[3];
-    /* c */ s32 mUnk_0c;
-};
 
 struct Unk0202a9ccZ {
     /* 0 */ s32 pad_00[3];
@@ -107,18 +101,18 @@ struct Unkov004_0216ae44 {
     /* 488 */ s32 pad_488[2];
     /* 490 */ struct Unk0202a9ccZ mUnk_490;
     /* 49c */ s32 pad_49c[339];
-    /* 9e8 */ struct Unk0202a9ccY *mUnk_9e8;
+    /* 9e8 */ struct Unk02027f7cB *mUnk_9e8;
 };
 
 extern struct Unk02150e58 NNS_G3dGlb;
 
-void func_02008d74(struct Unk02081b5c *a0);
-void func_02008e00(struct Unk02081b5c *a0);
-void func_02008e8c(struct Unk02081b5c *a0);
-void func_02008f18(struct Unk02081b5c *a0);
-void func_02008fa4(struct Unk02081b5c *a0);
-void func_02009030(struct Unk02081b5c *a0);
-void func_020090bc(struct Unk02027b28 *a0, struct Unk02081b5c *a1, Vec3 *a2, struct Unk020090bcB *a3);
+void func_02008d74(struct Unk020138fcB *a0);
+void func_02008e00(struct Unk020138fcB *a0);
+void func_02008e8c(struct Unk020138fcB *a0);
+void func_02008f18(struct Unk020138fcB *a0);
+void func_02008fa4(struct Unk020138fcB *a0);
+void func_02009030(struct Unk020138fcB *a0);
+void func_020090bc(struct Unk02027b28 *a0, struct Unk020138fcB *a1, Vec3 *a2, struct Unk020090bcB *a3);
 void func_02009220(struct Unkov004_0216ae44 *a0);
 void func_0200925c(void *a0, s32 a1, s32 a2);
 void func_020092e4(void *a0, s32 a1);

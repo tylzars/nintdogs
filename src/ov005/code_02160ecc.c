@@ -267,7 +267,7 @@ void func_ov005_02161394(void) {
     data_ov005_02165fa0->mUnk_70 = 0;
 }
 
-void func_ov005_02161220(struct Unk02081b5c *a0) {
+void func_ov005_02161220(struct Unk020138fcB *a0) {
     void *v1;
     s32 v2;
     s32 v3;
@@ -304,7 +304,7 @@ void func_ov005_02161220(struct Unk02081b5c *a0) {
     a0->mUnk_54 = data_ov005_02165fa0->mUnk_08;
 }
 
-void func_ov005_0216107c(struct Unk02081b5c *a0) {
+void func_ov005_0216107c(struct Unk020138fcB *a0) {
     void *v1;
     s32 v2;
     s32 v3;
@@ -345,7 +345,7 @@ void func_ov005_0216107c(struct Unk02081b5c *a0) {
     a0->mUnk_54 = data_ov005_02165fa0->mUnk_08;
 }
 
-void func_ov005_02160ecc(struct Unk02081b5c *a0) {
+void func_ov005_02160ecc(struct Unk020138fcB *a0) {
     void *v1;
     s32 v2;
     s32 v3;

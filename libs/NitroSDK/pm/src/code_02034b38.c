@@ -21,11 +21,11 @@
 #include "ov003/code_021985b0.h"
 
 s32 func_0203571c(struct Unk0201f49c *a0) {
-    return a0->mUnk_9e8->mUnk_24 > data_02139bbc[a0->mUnk_8d] + 0x168;
+    return a0->mUnk_9e8->mUnk_18[6] > data_02139bbc[a0->mUnk_8d] + 0x168;
 }
 
 s32 func_020356ec(struct Unk0201f49c *a0) {
-    return a0->mUnk_9e8->mUnk_24 > data_02139bbc[a0->mUnk_8d] + 0xf0;
+    return a0->mUnk_9e8->mUnk_18[6] > data_02139bbc[a0->mUnk_8d] + 0xf0;
 }
 
 static inline s32 func_0203560c_inline(struct Unk0203560cB *a0) {

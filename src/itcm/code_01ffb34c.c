@@ -517,7 +517,7 @@ void func_01ffb34c(void *a0) {
                             v7[0] = 0x800;
                             break;
                         default:
-                            v15 = p->mUnk_9e8->mUnk_1a;
+                            v15 = p->mUnk_9e8->mUnk_18[1];
                             v16 = data_02139ba8[p->mUnk_8d];
                             if (v15 > v16) {
                                 v14 = p->mUnk_fe + p->mUnk_88 * 2;
@@ -1006,7 +1006,7 @@ void func_01ffb34c(void *a0) {
     p->mUnk_928.y = p->mUnk_2a0.y + p->mUnk_91c;
     p->mUnk_928.z = (p->mUnk_2d0.z + p->mUnk_2a0.z) >> 1;
     func_02009688(a0);
-    v1 = (p->mUnk_9e8->mUnk_26 >> 9) + 0xb;
+    v1 = (p->mUnk_9e8->mUnk_18[7] >> 9) + 0xb;
     func_020ca78c(a0, (u16) (v1 | v1 << 5 | v1 << 10));
     if (a0) {
         func_020ca750(a0, (u16) (data_027c0bbc.mUnk_00 | data_027c0bbc.mUnk_01 << 5 | data_027c0bbc.mUnk_02 << 10));

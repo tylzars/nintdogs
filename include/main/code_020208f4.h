@@ -3,9 +3,8 @@
 #include "types.h"
 
 struct Unk020208f4Z;
-struct Unk020208f4K;
 struct Unk0202321c;
-struct Unk0202321cB;
+struct Unk02027f7cB;
 struct Unk02023674B;
 struct Unk02138ed4;
 
@@ -35,14 +34,7 @@ struct Unk0202321c {
     /* 940 */ s32 mUnk_940;
     /* 944 */ s32 mUnk_944;
     /* 948 */ u8 pad_948[0xa0];
-    /* 9e8 */ struct Unk0202321cB *mUnk_9e8;
-};
-
-struct Unk0202321cB {
-    /* 00 */ u8 pad_00[0x13];
-    /* 13 */ u8 mUnk_13;
-    /* 14 */ u8 pad_14[0x7c];
-    /* 90 */ struct Unk020208f4K mUnk_90[20];
+    /* 9e8 */ struct Unk02027f7cB *mUnk_9e8;
 };
 
 struct Unk02023674B {
@@ -64,13 +56,6 @@ struct Unk020208f4Q {
     /* 0 */ s32 x;
     /* 4 */ s32 y;
     /* 8 */ s32 z;
-};
-
-struct Unk020208f4J {
-    /* 00 */ u8 pad_00[0x13];
-    /* 13 */ u8 mUnk_13;
-    /* 14 */ u8 pad_14[0x7c];
-    /* 90 */ struct Unk020208f4K mUnk_90[20];
 };
 
 struct Unk020208f4N {

@@ -7,17 +7,12 @@ struct Unk0200cf88;
 struct Unk02012dc8;
 struct Unk02050fb8;
 struct Unk02050fb8Z;
-struct Unk02050fb8C;
+struct Unk02027f7cB;
 struct Unk02051444;
 
 struct Unk02050fb8Z {
     /* 0 */ s32 mUnk_00;
     /* 4 */ s32 pad_04[1];
-    /* 8 */ s32 mUnk_08;
-};
-
-struct Unk02050fb8C {
-    /* 0 */ u8 pad_00[0x8];
     /* 8 */ s32 mUnk_08;
 };
 
@@ -34,7 +29,7 @@ struct Unk02051444 {
     /* 2d0 */ Vec3 mUnk_2d0;
     /* 2dc */ Vec3 mUnk_2dc;
     /* 2e8 */ u8 pad_2e8[0x700];
-    /* 9e8 */ struct Unk02050fb8C *mUnk_9e8;
+    /* 9e8 */ struct Unk02027f7cB *mUnk_9e8;
 };
 
 s32 func_02050fb8(struct Unk02050fb8 *a0, struct Unk0200cf88 *a1);

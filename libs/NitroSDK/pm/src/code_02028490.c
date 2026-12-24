@@ -333,7 +333,7 @@ s32 func_02028714(void *a0, s32 a1, s32 a2) {
             if (data_02159e7c->mUnk_00 == 3) {
                 v1->mUnk_144 = 0x14;
             } else {
-                v1->mUnk_144 = ((s16 *) data_02139a90)[v1->mUnk_9e8->mUnk_12 - 1];
+                v1->mUnk_144 = ((s16 *) data_02139a90)[v1->mUnk_9e8->mUnk_10[2] - 1];
             }
             v1->mUnk_13e = -1;
         }

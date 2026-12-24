@@ -186,7 +186,7 @@ void func_02009b0c(void *a0) {
     }
 }
 
-static inline void func_02009688_inline(struct Unk02081b5c *a0, Vec3 *a1) {
+static inline void func_02009688_inline(struct Unk020138fcB *a0, Vec3 *a1) {
     a0->mUnk_20 = a1->x + (*a0->mUnk_18)->mUnk_04;
     a0->mUnk_24 = a1->y + (*a0->mUnk_18)->mUnk_08;
     a0->mUnk_28 = a1->z + (*a0->mUnk_18)->mUnk_0c;
@@ -194,7 +194,7 @@ static inline void func_02009688_inline(struct Unk02081b5c *a0, Vec3 *a1) {
 
 void func_02009688(struct Unk02027b28 *a0) {
     s16 i;
-    struct Unk02081b5c *v1;
+    struct Unk020138fcB *v1;
     s32 v2;
     s32 v3;
     s32 v4;

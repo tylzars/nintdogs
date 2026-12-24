@@ -3,7 +3,7 @@
 #include "types.h"
 
 struct Unk020298c0;
-struct Unk020298c0B;
+struct Unk02027f7cB;
 struct Unk020298c0Z;
 
 struct Unk020298c0 {
@@ -32,12 +32,7 @@ struct Unk020298c0 {
     /* 390 */ u8 pad_390[0xd4];
     /* 464 */ s32 mUnk_464;
     /* 468 */ u8 pad_468[0x580];
-    /* 9e8 */ struct Unk020298c0B *mUnk_9e8;
-};
-
-struct Unk020298c0B {
-    /* 0 */ u8 pad_00[0x8];
-    /* 8 */ s32 mUnk_08;
+    /* 9e8 */ struct Unk02027f7cB *mUnk_9e8;
 };
 
 struct Unk020298c0Z {

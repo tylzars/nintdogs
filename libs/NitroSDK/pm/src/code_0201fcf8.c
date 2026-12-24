@@ -49,7 +49,7 @@ s32 func_02020814(struct Unk02025bfc *a0) {
 s32 func_020207bc(struct Unk02025bfc *a0) {
     s32 v1;
 
-    v1 = data_0213aa2d[*(u16 *) a0->mUnk_9e8].mUnk_00;
+    v1 = data_0213aa2d[a0->mUnk_9e8->mUnk_00].mUnk_00;
     switch (v1) {
         case 0:
             return 3;

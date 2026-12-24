@@ -8,7 +8,7 @@ struct Unk02027e3c;
 struct Unk02027f7c;
 struct Unk021249c8;
 struct Unk020384a0;
-struct Unk020384a0B;
+struct Unk02027f7cB;
 struct Unk02037130;
 struct Unkov006_0215c720;
 struct Unkov006_0215c720B;
@@ -37,12 +37,7 @@ struct Unk020384a0 {
     /* 46c */ s32 mUnk_46c;
     /* 470 */ s32 mUnk_470;
     /* 474 */ u8 pad_474[0x574];
-    /* 9e8 */ struct Unk020384a0B *mUnk_9e8;
-};
-
-struct Unk020384a0B {
-    /* 0 */ u8 pad_00[0xc];
-    /* c */ s32 mUnk_0c;
+    /* 9e8 */ struct Unk02027f7cB *mUnk_9e8;
 };
 
 extern s8 data_0213ef80[][12];
