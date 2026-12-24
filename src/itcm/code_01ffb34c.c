@@ -235,10 +235,10 @@ void func_01ffb34c(void *a0) {
     void *v31;
     s32 v32;
     s32 v33;
-    s32 v34;
+    s16 v34;
     s32 v35;
-    s32 v36;
-    s32 v37;
+    s16 v36;
+    s16 v37;
     s32 v38;
     s32 v39;
     s32 v30;

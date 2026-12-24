@@ -13,23 +13,37 @@ struct Unk02027f7c *func_01ffdb08(s32 a0) {
     return data_0214da84->mUnk_54[a0];
 }
 
-// non-matching: size, frame: 32 bytes larger (0x230 vs 0x210); 90 words differ (first +0x4)
-void func_01ffd8f8(struct Unk0203ec80J *a0, s32 a1, void *a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8) {
-    struct Unk020c95fcV *v1;
-    s32 v2;
-    s32 v3;
-    struct Unk0214da84 *v4;
-    s32 v5;
-    u32 v6;
+static inline u16 func_01ffd8f8_inline(u16 a0) {
+    s32 v1;
+
+    v1 = data_0214da84->mUnk_00 * 0x10dcd + 1;
+    data_0214da84->mUnk_00 = v1;
+    return (u32) (a0 * (u16) v1) >> 0x10;
+}
+
+static inline void func_01ffd8f8_inline2(struct Unk0203ec80J *a0, s32 a1, s32 a3, s32 a5) {
     s8 v7;
     s32 v8;
-    s32 v9;
+
+    for (v7 = 0; v7 < 2; v7++) {
+        v8 = data_02139c70[a1][v7];
+        if (v8 == -1) {
+            break;
+        }
+        func_0208aa80(&a0->mUnk_95c, v8, a3, a5 < 0);
+    }
+}
+
+// non-matching: frame, regs, order: sp #28 vs #20; a2 kept in a stack slot vs in fp; a5 loaded before the loop vs
+// inside it; 56 words differ (first +0x4)
+void func_01ffd8f8(struct Unk0203ec80J *a0, s32 a1, void *a2, s32 a3, s32 a4, s16 a5, s32 a6, s16 a7, s16 a8) {
+    struct Unk020c95fcV *v1;
+    s32 v3;
     s32 v10;
     s16 *v11;
     s16 v12;
 
     v1 = &a0->mUnk_74[(s16) a1];
-    v2 = a4;
     func_020c95fc(v1, a2);
     v1->mUnk_1c = a5 << 0xc;
     v1->mUnk_14 = a6;
@@ -40,42 +54,31 @@ void func_01ffd8f8(struct Unk0203ec80J *a0, s32 a1, void *a2, s32 a3, s32 a4, s3
         case 1:
             break;
         case 0:
-            v1->mUnk_20 = v2 << 0xc;
+            v1->mUnk_20 = a4 << 0xc;
             break;
         case 2:
             v1->mUnk_20 = (s16) v1->mUnk_18 << 0xc;
             break;
         case 3:
-            if (v2 == -1) {
-                v4 = data_0214da84;
-                v5 = v4->mUnk_00 * 0x10dcd + 1;
-                v6 = (u32) (v1->mUnk_18 * (u16) v5) >> 0x10 << 0x10;
-                v4->mUnk_00 = v5;
-                v2 = v6 >> 0x10;
+            if (a4 == -1) {
+                a4 = func_01ffd8f8_inline(v1->mUnk_18);
             }
-            v1->mUnk_20 = v2 << 0xc;
+            v1->mUnk_20 = a4 << 0xc;
             break;
         default:
             v1->mUnk_20 = a7 - 3 << 0xc;
             break;
     }
-    for (v7 = 0; v7 < 2; v7++) {
-        v8 = data_02139c70[a1][v7];
-        if (v8 == -1) {
-            break;
-        }
-        v9 = a5 < 0;
-        func_0208aa80(&a0->mUnk_95c, v8, a3, v9);
-    }
-    v10 = data_02139d94[a1][0];
-    v11 = data_02139d94[a1];
+    func_01ffd8f8_inline2(a0, a1, a3, a5);
+    v10 = ((s16(*)[6]) data_02139d94)[a1][0];
+    v11 = ((s16(*)[6]) data_02139d94)[a1];
     v12 = 0;
     if (v10 == -1) {
         return;
     }
     do {
         if (a0->mUnk_17c[data_02139a84[v10]] == 0) {
-            func_01ffd8f8(a0, v10, a2, a3, v2, a5, a6, a7, a8);
+            func_01ffd8f8(a0, v10, a2, a3, a4, a5, a6, a7, a8);
         }
         v10 = v11[v12];
         v12++;
