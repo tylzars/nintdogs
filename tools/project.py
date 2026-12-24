@@ -117,6 +117,7 @@ PATH_COMPILERS = {
     "src/main/code_020fbab8.c": "1.2/b56",
     "src/main/code_02102570.c": "1.2/b56",
     "src/main/code_02117310.c": "1.2/b56",
+    "src/main/code_0211e344.c": "1.2/b56",
     "src/ov027/code_0215a0a0_ov027.c": "1.2/b56",
 }
 # Flags from CC_FLAGS that sources under these paths must not get.

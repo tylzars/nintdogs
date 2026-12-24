@@ -393,8 +393,36 @@ void func_0208cdac(s32 a0, s32 a1) {
     func_0208cab8(a0, a1, 0x7f);
 }
 
-// non-matching: regs, sched: 4 words differ (first +0xb4): mov r2, ldr, strh, cmp, mov r2 vs mov r3, ldr, mov r2, strh,
-// cmp
+static inline s32 func_0208cc84_inline2(s32 a0, s32 a1) {
+    struct Unk02154350 *v1;
+    s32 v2;
+    s32 v3;
+    s32 v4;
+    enum { func_0208cc84_enum } v5;
+    void *v6;
+
+    v1 = &data_02154350;
+    v5 = a0;
+    v6 = v1->mUnk_00;
+    if (a1 != 0) {
+        v2 = 0;
+    }
+    v1->mUnk_0e = v5;
+    if (v6) {
+        if (v1->mUnk_1c != 0) {
+            v3 = v1->mUnk_1a;
+            v4 = v1->mUnk_18;
+            v1->mUnk_18 = 0;
+            v1->mUnk_1c = 0;
+            a1 = v3 - v4;
+        }
+        v2 = v1->mUnk_0c * a0;
+        NNS_SndPlayerMoveVolume((NNSSndSeqPlayer **) v1, v2 / 0x64, a1);
+        return 1;
+    }
+    return 0;
+}
+
 s32 func_0208cc84(void) {
     struct Unk02154350 *v1;
     s32 v2;
@@ -410,7 +438,7 @@ s32 func_0208cc84(void) {
         func_0208d540_inline(0, 0);
     } else if (v4 != 0) {
         if (func_0208cc84_inline() != 0) {
-            func_0208d540_inline(0x28, 0);
+            func_0208cc84_inline2(0x28, 0);
         }
     }
     return v4;

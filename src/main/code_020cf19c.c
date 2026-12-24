@@ -346,10 +346,20 @@ static inline s32 func_020cf588_inline(s32 a0, s32 a1) {
 
     v1 = 0;
     for (v2 = 0; v2 < 0xc8; v2++) {
-        s32 v5 = ((struct Unk020ceb98 *) ((u8 *) data_02159e38->mUnk_141c->mUnk_248 + v2 * 4))->mUnk_00;
-        s32 v6 = ((struct Unk020ceb98 *) ((u8 *) data_02159e38->mUnk_141c->mUnk_248 + v2 * 4))->mUnk_02;
-        s32 v4 = ((struct Unk020ceb98 *) ((u8 *) data_02159e38->mUnk_141c->mUnk_248 + v2 * 4))->mUnk_03;
+        struct Unk020ceb98 *v7;
+        s32 v8 = v2 * 4;
+        s32 v5;
+        s32 v6;
+        s32 v4;
 
+        if (v2 != 0) {
+            v7 = (struct Unk020ceb98 *) ((u8 *) data_02159e38->mUnk_141c->mUnk_248 + v8);
+        } else {
+            v7 = (struct Unk020ceb98 *) ((u8 *) data_02159e38->mUnk_141c->mUnk_248 + v2 * 4);
+        }
+        v5 = v7->mUnk_00;
+        v6 = v7->mUnk_02;
+        v4 = v7->mUnk_03;
         if (v4 > 0 && v6 == a0 && v5 == a1) {
             v1 = v4;
             break;
@@ -358,7 +368,6 @@ static inline s32 func_020cf588_inline(s32 a0, s32 a1) {
     return v1;
 }
 
-// non-matching: sched: mov r5, r2 after the two pointer loads vs before them; 3 words differ (first +0x14)
 s32 func_020cf588(s32 a0, s32 a1) {
     return func_020cf588_inline(a0, a1);
 }
@@ -407,8 +416,6 @@ static inline void func_020cf19c_inline(struct Unk020ceb98 *a0, s16 a1, s32 a2, 
     }
 }
 
-// non-matching: regs, sched: the zero of both inlined loops set after the pointer loads vs before them, the values of
-// the loops in other registers; 25 words differ (first +0x200)
 void func_020cf19c(void *a0, s32 a1) {
     struct Unk02131554 *v5;
     s32 v1;

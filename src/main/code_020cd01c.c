@@ -245,19 +245,17 @@ static inline s64 func_020cd01c_inline3(struct Unk020070b0 *a0, struct Unk020070
     s32 v3;
     s32 v4;
 
-    if (func_020cd01c_inline(a2) < func_020cd01c_inline(a0)) {
-        v1 = 0;
-    } else {
+    if (func_020cd01c_inline(a2) >= func_020cd01c_inline(a0)) {
         v2 = func_020cd418(a0, a2);
         v3 = func_020cd01c_inline2(a3);
         v4 = func_020cd01c_inline2(a1);
         v1 = v2 * 0x15180 + (v3 - v4);
+    } else {
+        v1 = 0;
     }
     return v1;
 }
 
-// non-matching: regs, sched: in the last seconds sum the +4 loads through r8 then r2 vs r2 then r8, the mov of 60 and
-// the +8 loads around them; 5 words differ (first +0x318)
 s64 func_020cd01c(struct Unk020cd6bc *a0, struct Unk020070b0 *a1, struct Unk020070b0B *a2) {
     s32 v1;
     s16 i;

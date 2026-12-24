@@ -40,7 +40,6 @@ static inline void func_ov004_0215d640_inline(u8 *a0, s16 *a1) {
     }
 }
 
-// non-matching: sched: ldr of mUnk_08 before the add #1 at +0x470 vs after it at +0x474
 void func_ov004_0215d640(void) {
     s32 v1;
     s32 v2;
@@ -57,11 +56,12 @@ void func_ov004_0215d640(void) {
     s32 v13;
     s32 v14;
     struct Unkov004_0215b5a4 *v15;
+    struct Unk0214d624 *v16 = &data_0214d624;
 
     v2 = -1;
     v3 = -1;
-    v1 = data_0214d624.mUnk_00;
-    v4 = data_0214d624.mUnk_01;
+    v1 = v16->mUnk_00;
+    v4 = v16->mUnk_01;
     v5 = 0;
     v6 = -1;
     for (v7 = 0; v7 < 1; v7++) {
@@ -78,25 +78,25 @@ void func_ov004_0215d640(void) {
     if (data_ov004_0216e3c0->mUnk_33b9 != 0) {
         return;
     }
-    if (data_0214d624.mUnk_02 & 1) {
+    if (v16->mUnk_02 & 1) {
         v6 = func_02085d7c(data_ov004_0216e3c0->mUnk_33d0, v1, v4);
     }
-    if ((data_0214d624.mUnk_02 & 2) && v6 == 0) {
+    if ((v16->mUnk_02 & 2) && v6 == 0) {
         func_ov004_02160f14();
         data_ov004_0216e3c0->mUnk_33b9 = 20;
         func_0208f350(2);
         return;
     }
-    if ((data_0214d624.mUnk_02 & 2) && v6 == 1) {
+    if ((v16->mUnk_02 & 2) && v6 == 1) {
         data_ov004_0216e3c0->mUnk_36c8 = 0;
         data_ov004_0216e3c0->mUnk_33b8 = 20;
         func_0208ff8c(4);
         return;
     }
-    if (data_0214d624.mUnk_02 & 1) {
+    if (v16->mUnk_02 & 1) {
         v2 = (v1 + data_ov004_0216e3c0->mUnk_36c4->mUnk_02) >> 3;
         v3 = (v4 + data_ov004_0216e3c0->mUnk_36c4->mUnk_04) >> 3;
-        if (!(data_0214d624.mUnk_02 & 2)) {
+        if (!(v16->mUnk_02 & 2)) {
             v8 = v1 & 7;
             if (v8 <= 1 && v2 == data_ov004_0216e3c0->mUnk_36c4->mUnk_00 + 1) {
                 v2 = data_ov004_0216e3c0->mUnk_36c4->mUnk_00;
@@ -116,14 +116,14 @@ void func_ov004_0215d640(void) {
     if (v2 - (data_ov004_0216e3c0->mUnk_36c4->mUnk_02 >> 3) < 2) {
         v2 = (data_ov004_0216e3c0->mUnk_36c4->mUnk_02 >> 3) + 2;
     }
-    if (data_0214d624.mUnk_02 & 2) {
+    if (v16->mUnk_02 & 2) {
         v8 = func_ov004_0215d640_inline2(v2 - data_ov004_0216e3c0->mUnk_36c4->mUnk_00);
         v9 = func_ov004_0215d640_inline2(v3 - data_ov004_0216e3c0->mUnk_36c4->mUnk_01);
         if (v8 <= 1 && v9 <= 1) {
             data_ov004_0216e3c0->mUnk_20 = 1;
         }
     }
-    if (!(data_0214d624.mUnk_02 & 1)) {
+    if (!(v16->mUnk_02 & 1)) {
         if (data_ov004_0216e3c0->mUnk_20 != 0) {
             data_ov004_0216e3c0->mUnk_12ec = 0;
         }
@@ -144,12 +144,11 @@ void func_ov004_0215d640(void) {
     if (data_ov004_0216e3c0->mUnk_12f8 > 0) {
         data_ov004_0216e3c0->mUnk_12f8--;
     }
-    if (!(data_0214d624.mUnk_02 & 1)) {
+    if (!(v16->mUnk_02 & 1)) {
         data_ov004_0216e3c0->mUnk_12f8 = 0;
     }
     if (v2 != -1 && v3 != -1 && data_ov004_0216e3c0->mUnk_20 == 0) {
-        if (((data_0214d624.mUnk_02 & 2) || data_ov004_0216e3c0->mUnk_12f4 != 0) &&
-            data_ov004_0216e3c0->mUnk_12f8 == 0) {
+        if (((v16->mUnk_02 & 2) || data_ov004_0216e3c0->mUnk_12f4 != 0) && data_ov004_0216e3c0->mUnk_12f8 == 0) {
             v10 = data_ov004_0216e3c0->mUnk_36c4->mUnk_08;
             if (v10 > 0) {
                 v13 = 0;
@@ -186,7 +185,7 @@ void func_ov004_0215d640(void) {
                 }
             }
         }
-        if ((data_0214d624.mUnk_02 & 1) && data_ov004_0216e3c0->mUnk_12f4 != 0) {
+        if ((v16->mUnk_02 & 1) && data_ov004_0216e3c0->mUnk_12f4 != 0) {
             return;
         }
         if (data_ov004_0216e3c0->mUnk_12f4 != 0) {
@@ -199,14 +198,13 @@ void func_ov004_0215d640(void) {
         }
         data_ov004_0216e3c0->mUnk_12f4 = 0;
     }
-    if (!(data_0214d624.mUnk_02 & 1) && data_ov004_0216e3c0->mUnk_12ec == 0) {
+    if (!(v16->mUnk_02 & 1) && data_ov004_0216e3c0->mUnk_12ec == 0) {
         v5 = func_ov004_02160d3c(1);
         if (v5 != 0) {
             data_ov004_0216e3c0->mUnk_12ec = 0;
         }
     }
-    if (v5 == 0 && data_ov004_0216e3c0->mUnk_20 == 0 && data_ov004_0216e3c0->mUnk_12f4 == 0 &&
-        (data_0214d624.mUnk_02 & 2)) {
+    if (v5 == 0 && data_ov004_0216e3c0->mUnk_20 == 0 && data_ov004_0216e3c0->mUnk_12f4 == 0 && (v16->mUnk_02 & 2)) {
         v8 = v1 >> 3;
         v9 = v4 >> 3;
         v10 = 0;

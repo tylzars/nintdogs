@@ -81,7 +81,6 @@ BOOL func_0200b4c0(const void *a0, const void *a1, const void *a2, const void *a
     return FALSE;
 }
 
-// non-matching: frame, regs, order: orr ip at +0x50 vs ldr sl; ldr r9 at +0x54 vs ldr r1; ldr r9 at +0x74 vs lsr r8
 BOOL func_0200b270(const void *a0, const void *a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     const Vec3 *v5 = a0;
     const Vec3 *v6 = a1;
@@ -96,18 +95,28 @@ BOOL func_0200b270(const void *a0, const void *a1, s32 a2, s32 a3, s32 a4, s32 a
     s32 v11;
     s32 v12;
     s32 v13;
+    s32 v14;
+    s32 v15;
+    s32 v16;
+    s32 v17;
 
     v7 = a4 >> 1;
     v8 = a5 >> 1;
     v9 = -a2;
+    v16 = v5->x;
     v1 = MUL_FIXED12_ROUNDED_S64(a3, v7);
+    v14 = v6->x;
     v2 = MUL_FIXED12_ROUNDED_S64(a2, v8);
+    v17 = v5->z;
+    v15 = v6->z;
     v3 = MUL_FIXED12_ROUNDED_S64(v9, v7);
     v4 = MUL_FIXED12_ROUNDED_S64(a3, v8);
-    v10 = v6->x + v1 + v2 - v5->x;
-    v12 = v6->z + v3 + v4 - v5->z;
-    v13 = v6->z - v3 - v4 - v5->z;
-    v11 = v6->x - v1 - v2 - v5->x;
+    v11 = v14 - v1 - v2 - v16;
+    v10 = v14 + v1;
+    v10 = v10 + v2 - v16;
+    v13 = v15 - v3 - v4 - v17;
+    v12 = v15 + v3;
+    v12 = v12 + v4 - v17;
     return MUL_FIXED12_ROUNDED_S64(a3, v10) + MUL_FIXED12_ROUNDED_S64(v9, v12) >= 0 &&
            MUL_FIXED12_ROUNDED_S64(a2, v10) + MUL_FIXED12_ROUNDED_S64(a3, v12) >= 0 &&
            MUL_FIXED12_ROUNDED_S64(a3, v11) + MUL_FIXED12_ROUNDED_S64(v9, v13) <= 0 &&
