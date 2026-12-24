@@ -80,7 +80,7 @@ extern u8 data_0214492c[];
 extern u8 data_02144930[];
 extern u8 data_02145f98[];
 
-struct Unkov001_0215c540 *func_020ee564(void);
+void func_020ee564(void);
 void func_020ee6cc(void);
 void func_020ee810(void);
 void func_020ee910(s32 a0);

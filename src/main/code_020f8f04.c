@@ -18,6 +18,7 @@
 #include "main/code_020fbab8.h"
 #include "main/code_020fe530.h"
 #include "main/code_02102570.h"
+#include "main/code_0210759c.h"
 #include "main/code_021081f0.h"
 
 s32 func_020f9ba8(void) {
@@ -190,6 +191,19 @@ void func_020f9800(void) {
     func_021081f0(v2->mUnk_1b8);
 }
 
+void func_020f97b8(void) {
+    struct Unk0215a028 *v1;
+    struct Unk020f3c6c *v2;
+
+    v1 = (*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00;
+    v2 = &v1->mUnk_5028;
+    if (v1->mUnk_5028.mUnk_00 == 0) {
+        return;
+    }
+    func_02108154(&v2->mUnk_198);
+    func_02108154(&v2->mUnk_1b8);
+}
+
 void func_020f9734(void) {
     struct Unk020f9734Y *v1;
     struct Unk020f9734Z *v2;
@@ -235,6 +249,19 @@ void func_020f96c0(void) {
     func_021081f0(v2->mUnk_1f8);
 }
 
+void func_020f9678(void) {
+    struct Unk0215a028 *v1;
+    struct Unk020f3c6c *v2;
+
+    v1 = (*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00;
+    v2 = &v1->mUnk_5028;
+    if (v1->mUnk_5028.mUnk_00 == 0) {
+        return;
+    }
+    func_02108154(&v2->mUnk_1d8);
+    func_02108154(&v2->mUnk_1f8);
+}
+
 void func_020f9640(s32 a0) {
     struct Unk0215a028 *v1;
     struct Unk020f3c6c *v2;
@@ -257,6 +284,24 @@ s32 func_020f9614(s32 a0) {
         v2->mUnk_04 = a0;
     }
     return a0;
+}
+
+void func_020f95d8(void) {
+    if (data_02159eb4->mUnk_a8 != 1) {
+        return;
+    }
+    func_020eea98(0x23);
+}
+
+void func_020f959c(void) {
+    if (data_02159eb4->mUnk_a8 != 2) {
+        return;
+    }
+    func_020eea98(0x24);
+}
+
+void func_020f958c(void) {
+    func_020eea98(0x25);
 }
 
 void func_020f94a4(s32 a0, s32 a1, u8 *a2) {

@@ -9,6 +9,11 @@
 #include "code_0209b160.h"
 #include "code_0209be34.h"
 #include "itcm/code_01ffd8f8.h"
+#include "main/code_020c665c.h"
+#include "main/code_020ca3a8.h"
+#include "main/code_020ce6d0.h"
+#include "main/code_020e11cc.h"
+#include "main/code_020f8f04.h"
 #include "main/code_020cba04.h"
 #include "main/code_020cc580.h"
 #include "main/code_020d5a70.h"
@@ -18,7 +23,7 @@
 #include "main/code_020f8248.h"
 #include "main/code_020faa90.h"
 
-void func_020f75b0(s32 a0) {
+u16 *func_020f75b0(s32 a0) {
     s32 v1;
     u16 *v2;
 
@@ -54,7 +59,7 @@ void func_020f75b0(s32 a0) {
             v2 = 0;
             break;
     }
-    func_020cbbe8(data_02159e30->mUnk_04[0], v1, v2);
+    return func_020cbbe8(data_02159e30->mUnk_04[0], v1, v2);
 }
 
 void *func_020f73ec(s32 a0) {
@@ -140,8 +145,7 @@ void *func_020f73ec(s32 a0) {
     return data_02159ec0;
 }
 
-// non-matching: size: 40 bytes smaller (0xd8 vs 0x100); 22 words differ (first +0x8)
-void func_020f72ec(s32 a0) {
+void *func_020f72ec(s32 a0) {
     s32 v1;
     s32 v2;
 
@@ -150,35 +154,29 @@ void func_020f72ec(s32 a0) {
     switch (v2) {
         case 1:
             if (a0 == 0) {
-                func_020f75b0(*(s32 *) ((u8 *) v1 + (func_020faabc() << 2) + 4));
-                return;
+                return func_020f75b0(*(s32 *) ((u8 *) v1 + (func_020faabc() << 2) + 4));
             }
             if (a0 == 0xa) {
-                func_020f8c70();
-                return;
+                return (void *) func_020f8c70();
             }
-            func_020f75b0(*(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_0215a008) + (a0 << 2) + 0x164));
-            return;
+            return func_020f75b0(*(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_0215a008) + (a0 << 2) + 0x164));
         case 2:
             if (a0 == 0xa) {
-                func_020f8c70();
-                return;
+                return (void *) func_020f8c70();
             }
-            func_020f75b0(*(s32 *) ((u8 *) v1 + 4));
-            return;
+            return func_020f75b0(*(s32 *) ((u8 *) v1 + 4));
         case 3:
-            func_020f8c70();
-            return;
+            return (void *) func_020f8c70();
         case 4:
-            return;
+            return data_02144dd8;
         case 0:
         default:
-            return;
+            return data_02144dec;
     }
 }
 
 // non-matching: size: 4 bytes larger (0xf8 vs 0xf4); 5 words differ (first +0x8)
-void func_020f71f8(s32 a0) {
+u16 *func_020f71f8(s32 a0) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -225,10 +223,10 @@ void func_020f71f8(s32 a0) {
             v4 = 0x57f;
             break;
     }
-    func_020cbbe8((struct Unk020cb9f8 *) (*(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_02159e30) + 4)), v4, 0);
+    return func_020cbbe8((struct Unk020cb9f8 *) (*(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_02159e30) + 4)), v4, 0);
 }
 
-void *func_020f7178(void) {
+void *func_020f7178(s32 a0) {
     struct Unk020cf098 *v1;
     struct Unk020d0010 *v2;
     s32 v3;
@@ -251,6 +249,116 @@ void *func_020f7178(void) {
     }
     func_020ecffc(v2->mUnk_04, (struct Unk020ecffc *) data_02159f08);
     return data_02159f08;
+}
+
+void *func_020f6d34(s32 a0, s32 a1) {
+    void *v1;
+    s32 v2;
+    s32 v3;
+    s16 v4;
+    s32 v5;
+    struct Unk020f6d34 *v6;
+
+    v1 = data_02144dc8;
+    switch (a0) {
+        case 0x30000:
+            if (a1 == 0) {
+                return func_020ce86c();
+            }
+            if (data_02159e74->mUnk_34->mUnk_06 != 0 && a1 == 1) {
+                v2 = 1;
+            } else {
+                v2 = 0;
+            }
+            return func_020cbbe8(data_02159e30->mUnk_38,
+                                 ((struct Unk020f6cd8B *) data_02131354)[func_020d5df4(a1, v2)->mUnk_02].mUnk_08,
+                                 (u16 *) 1);
+        case 0x30002:
+            if (a1 == 0) {
+                return func_020f9b80(data_02159e7c->mUnk_0e);
+            }
+            if (data_02159e74->mUnk_34->mUnk_06 != 0 && a1 == 1) {
+                v2 = 1;
+            } else {
+                v2 = 0;
+            }
+            return func_020cbbe8(data_02159e30->mUnk_38,
+                                 ((struct Unk020f6cd8B *) data_02131354)[func_020d5df4(a1, v2)->mUnk_02].mUnk_08, 0);
+        case 0x30003:
+            if (a1 == 0) {
+                return func_020cac38(func_020f9b30(data_02159e7c->mUnk_0e));
+            }
+            if (data_02159e74->mUnk_34->mUnk_06 != 0 && a1 == 1) {
+                v2 = 1;
+            } else {
+                v2 = 0;
+            }
+            return func_020cac38(((struct Unk020f6cd8B *) data_02131354)[func_020d5df4(a1, v2)->mUnk_02].mUnk_00);
+        case 0x30005:
+            return func_020cabcc(func_020f9b58(data_02159e7c->mUnk_0e), a1);
+        case 0x30008:
+            return func_020f73ec(a1);
+        case 0x3000d:
+            return func_020f72ec(a1);
+        case 0x3000e:
+            v3 = data_02159e7c->mUnk_06;
+            v5 = 0;
+            switch (v3) {
+                default:
+                    if (v3 == 2) {
+                        v5 = 0x578;
+                    }
+                    break;
+                case 0:
+                    v5 = 0x579;
+                    break;
+                case 1:
+                    v5 = 0x57a;
+                    break;
+            }
+            return func_020cbbe8(data_02159e30->mUnk_04[0], v5, 0);
+        case 0x3000f:
+            return func_020f71f8(a1);
+        case 0x30010:
+            if (a1 == 0) {
+                v6 = data_02159e74->mUnk_34;
+                if (v6) {
+                    v3 = v6->mUnk_0c;
+                } else {
+                    v3 = 0;
+                }
+                v4 = (s16) v3 * (s16) 0x64 / 0x3c;
+                func_020ecf08(v4, (struct Unk020ecf08Z *) data_02159ef0, 2);
+            } else {
+                if (data_02159e74->mUnk_34->mUnk_06 != 0 && a1 == 1) {
+                    v2 = 1;
+                } else {
+                    v2 = 0;
+                }
+                func_020ecf08((s16) func_020d5df4(a1, v2)->mUnk_06 * (s16) 0x64 / 0x3c,
+                              (struct Unk020ecf08Z *) data_02159ef0, 2);
+            }
+            return data_02159ef0;
+        case 0x30012:
+            if (a1 == 0) {
+                a1 = data_02159e74->mUnk_34->mUnk_04;
+            }
+            func_020ecffc(func_020e1c8c(data_02159e7c->mUnk_06, data_02159e74->mUnk_00, a1) / 100,
+                          (struct Unk020ecffc *) data_02159ed8);
+            return data_02159ed8;
+        case 0x30011:
+            func_020ecffc(data_0215a008->mUnk_160.mUnk_18, (struct Unk020ecffc *) data_02159f08);
+            return data_02159f08;
+        case 0x3000b:
+            func_020ecffc(data_02159eb4->mUnk_2f8, (struct Unk020ecffc *) data_02159f08);
+            return data_02159f08;
+        case 0x30009:
+            func_020ecffc(data_02159eb4->mUnk_2fc, (struct Unk020ecffc *) data_02159f08);
+            return data_02159f08;
+        case 0x30013:
+            return func_020f7178(a1);
+    }
+    return v1;
 }
 
 void func_020f6cd8(void) {

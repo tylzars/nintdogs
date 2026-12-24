@@ -421,7 +421,7 @@ void func_020ee6cc(void) {
 }
 
 // non-matching: size: 12 bytes smaller (0x15c vs 0x168); 46 words differ (first +0xc)
-struct Unkov001_0215c540 *func_020ee564(void) {
+void func_020ee564(void) {
     s32 v1;
     struct Unk020ee564Z *v2;
     s32 v3;
@@ -464,11 +464,11 @@ struct Unkov001_0215c540 *func_020ee564(void) {
     v11 = v10->mUnk_0c;
     v12 = v9->mUnk_1de4;
     if (v11 == 0) {
-        return v11;
+        return;
     }
     v13 = v10->mUnk_08;
     if (v13 == 0) {
-        return v11;
+        return;
     }
-    return func_020fbf44(v11, v13, v12, v9->mUnk_283c, v9->mUnk_483c >> 7);
+    func_020fbf44(v11, v13, v12, v9->mUnk_283c, v9->mUnk_483c >> 7);
 }

@@ -25,5 +25,5 @@ struct Unk02004270Z *func_ov001_0215a2d4(struct Unk0207d42cB **a0);
 void func_ov001_0215a430(void);
 s32 func_ov001_0215a434(void);
 s32 func_ov001_0215a448(void);
-struct Unkov001_0215c540 *func_ov001_0215a660(void);
+void func_ov001_0215a660(void);
 void func_ov001_0215a740(void);

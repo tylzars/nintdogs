@@ -70,6 +70,6 @@ extern struct Unkov004_0216df9c data_ov004_0216df9c;
 extern struct Unkov004_0216e0ac data_ov004_0216e0ac;
 
 s32 func_ov004_0215ad34(void);
-struct Unkov001_0215c540 *func_ov004_0215af28(void);
+void func_ov004_0215af28(void);
 void func_ov004_0215b240(void);
 s32 func_ov004_0215b44c(void);
