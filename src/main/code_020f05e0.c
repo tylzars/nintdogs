@@ -17,7 +17,7 @@
 #include "main/code_02102570.h"
 #include "main/code_02103240.h"
 
-// non-matching: order: 176 words differ (first +0x0)
+// non-matching: size: 4 bytes smaller (0x6a8 vs 0x6ac); 125 words differ (first +0x10)
 void func_020f05e0(struct Unk020f05e0 *a0) {
     s32 v1;
     s32 *v2;
@@ -100,11 +100,11 @@ void func_020f05e0(struct Unk020f05e0 *a0) {
                     if (v9 < 0) {
                         return;
                     }
-                    a0->mUnk_92c = func_0209fe74((struct Unk0209fea8 *) ((s32) a0 + 4), v9);
+                    a0->mUnk_92c = func_0209fe74((struct Unk0209fea8 *) a0->mUnk_04, v9);
                     if (a0->mUnk_92c < 0) {
                         return;
                     }
-                    v10 = func_0209fe48((struct Unk0209fea8 *) ((s32) a0 + 4), a0->mUnk_934);
+                    v10 = func_0209fe48((struct Unk0209fea8 *) a0->mUnk_04, a0->mUnk_934);
                     func_0208ff8c(0x18);
                     func_02103240(2, v10 + 0x15, func_02103268(2, 0x1b));
                     v3->mUnk_04[*v2] = a0->mUnk_4c;
@@ -117,9 +117,9 @@ void func_020f05e0(struct Unk020f05e0 *a0) {
                     return;
                 }
                 v11 = a0->mUnk_92c;
-                v12 = a0->mUnk_6c;
                 v13 = func_0209fe48((struct Unk0209fea8 *) a0->mUnk_04, a0->mUnk_930);
-                func_0208fd18(*(s16 *) ((u8 *) v12 + (v11 << 5)), *(s16 *) ((u8 *) v12 + (v11 << 5) + 2));
+                v12 = &a0->mUnk_6c[v11];
+                func_0208fd18(v12->mUnk_00, v12->mUnk_02);
                 func_02102df4(2, 0x1d, 0, (s16) (a0->mUnk_930 * 0x24));
                 func_02102c14(2, 0x1d, 1);
                 func_02103240(2, v13 + 7, func_02103268(2, 0xd));

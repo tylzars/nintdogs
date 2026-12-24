@@ -172,7 +172,7 @@ void func_020a42e4(struct Unk020a42e4X *a0) {
     func_020f2774();
     func_020f2314(0, v5, v3, 0x15, 0);
     func_020f1d00(0, 0x15);
-    func_020f18dc(0, v4, 0x15, 0, data_02159e30->mUnk_0c, 0xf6e, 0, (s32) func_020a4704);
+    func_020f18dc(0, v4, 0x15, 0, data_02159e30->mUnk_0c, 0xf6e, 0, (void (*)()) func_020a4704);
     v7 = 0;
     v8 = 0;
     do {

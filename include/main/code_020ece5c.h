@@ -10,15 +10,7 @@ struct Unk020cb9f8;
 struct Unk020ecc60;
 struct Unk020ecf08Z;
 struct Unk020ecffc;
-struct Unk020ed370W;
-struct Unk020ed370X;
-struct Unk020ed370Z;
-struct Unk020ed458X;
-struct Unk020ed5e4Y;
-struct Unk020ed5e4Z;
-struct Unk020ed624X;
 struct Unk020ed624Y;
-struct Unk020ed624Z;
 struct Unk020edc34;
 struct Unk020ff1b4Y;
 struct Unk02101df8Z;
@@ -34,54 +26,6 @@ struct Unk020ecffc {
     /* 02 */ u8 pad_02[0x6];
     /* 08 */ u16 mUnk_08[4];
     /* 10 */ u16 mUnk_10[1];
-};
-
-struct Unk020ed370Z {
-    /* 00 */ s32 mUnk_00[1];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ void *mUnk_08;
-    /* 0c */ struct Unk02073888B *mUnk_0c;
-    /* 10 */ s32 pad_10[2];
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-};
-
-struct Unk020ed370W {
-    /* 0000 */ s32 pad_00[1924];
-    /* 1e10 */ struct Unk020ed370Z mUnk_1e10;
-};
-
-struct Unk020ed370X {
-    /* 0 */ NNSG2dBinaryFileHeader *mUnk_00[1];
-    /* 4 */ NNSG2dBinaryFileHeader *mUnk_04;
-};
-
-struct Unk020ed458X {
-    /* 00 */ NNSG2dBinaryFileHeader *mUnk_00[1];
-    /* 04 */ NNSG2dBinaryFileHeader *mUnk_04;
-    /* 08 */ NNSG2dBinaryFileHeader *mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 pad_10[1];
-};
-
-struct Unk020ed5e4Z {
-    /* 0 */ struct Unk020cb9f8 *mUnk_00[165];
-};
-
-struct Unk020ed5e4Y {
-    /* 0000 */ s32 pad_00[2077];
-    /* 2074 */ struct Unk020ed5e4Z mUnk_2074[1];
-};
-
-struct Unk020ed624Z {
-    /* 0 */ struct Unk020cb9f8 *mUnk_00[165];
-};
-
-struct Unk020ed624X {
-    /* 0000 */ s32 pad_00[2077];
-    /* 2074 */ struct Unk020ed624Z mUnk_2074[15];
-    /* 4720 */ s32 pad_4720[106];
-    /* 48c8 */ struct Unk020ed624Y mUnk_48c8;
 };
 
 struct Unk02101df8Z {
@@ -138,7 +82,7 @@ s32 func_020ed370(s32 a0, u8 *a1, u8 *a2, u8 *a3, u8 *a4);
 s32 func_020ed458(s32 a0, u8 *a1, u8 *a2, u8 *a3, u8 *a4);
 struct Unk02006cb4 *func_020ed56c(struct Unk02006cb4 *a0);
 void func_020ed584(struct Unk02006cb4 *a0);
-s32 func_020ed59c(s32 a0, s32 a1, s32 a2);
+void func_020ed59c(s32 a0, s32 a1, s32 a2);
 u16 *func_020ed5e4(s32 a0, s32 a1, s32 a2, u16 *a3);
 struct Unk020ed624Y *func_020ed624(s32 a0, s32 a1, s32 a2, struct Unk020ed624Y *a3);
 void func_020ed688(void);

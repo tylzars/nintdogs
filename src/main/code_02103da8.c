@@ -263,7 +263,7 @@ void func_021041e0(struct Unk021041e0Z *a0) {
     a0->mUnk_00 = 0;
 }
 
-void func_02104164(struct Unk02104164Z *a0) {
+void func_02104164(struct Unk02104164 *a0) {
     void *v1;
 
     if (a0->mUnk_10 == 0) {
@@ -309,7 +309,7 @@ void func_02103fc8(void) {
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 1;
 }
 
-void func_02103f64(struct Unk02103f64Z *a0) {
+void func_02103f64(struct Unk02103848 *a0) {
     NNS_GfdRegisterNewVramTransferTask(0x1f, 0, a0->mUnk_0c, 0xe0);
     NNS_GfdRegisterNewVramTransferTask(data_02145a40.mUnk_08, 0, a0->mUnk_08, 0x4000);
     NNS_GfdRegisterNewVramTransferTask(data_02145a50.mUnk_08, 0, a0->mUnk_18, 0x800);

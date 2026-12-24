@@ -31,11 +31,11 @@ struct Unk020f05e0 {
     /* 093c */ s32 mUnk_93c;
     /* 0940 */ s32 mUnk_940;
     /* 0944 */ s32 mUnk_944;
-    /* 0948 */ u8 pad_948[0x4];
+    /* 0948 */ s32 mUnk_948;
     /* 094c */ s32 mUnk_94c;
     /* 0950 */ u8 pad_950[0x12c8];
-    /* 1c18 */ u16 mUnk_1c18;
-    /* 1c1a */ u16 mUnk_1c1a;
+    /* 1c18 */ s16 mUnk_1c18;
+    /* 1c1a */ s16 mUnk_1c1a;
     /* 1c1c */ u8 pad_1c1c[0xc];
     /* 1c28 */ s32 mUnk_1c28;
     /* 1c2c */ u8 pad_1c2c[0x40];

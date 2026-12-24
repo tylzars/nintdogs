@@ -3,13 +3,8 @@
 #include "types.h"
 #include "code_0200347c.h"
 
-struct Unk020efccc;
 struct Unk020efe44;
-struct Unk020f029c;
-struct Unk020f02c0Z;
-struct Unk020f039cZ;
-struct Unk020f03e4Z;
-struct Unk020f0448Z;
+struct Unk020f05e0;
 struct Unk02107b64;
 struct Unk02107f2c;
 
@@ -25,40 +20,10 @@ struct Unk020efe44 {
     /* 170 */ struct Unk02107f2c mUnk_170;
     /* 190 */ struct Unk02107f2c mUnk_190;
     /* 1b0 */ struct Unk02107f2c mUnk_1b0;
-    /* 1d0 */ s32 mUnk_1d0;
+    /* 1d0 */ void *mUnk_1d0;
     /* 1d4 */ s32 mUnk_1d4;
-};
-
-struct Unk020f029c {
-    /* 000 */ u8 pad_00[0x940];
-    /* 940 */ s32 mUnk_940;
-};
-
-struct Unk020f02c0Z {
-    /* 000 */ s32 pad_00[592];
-    /* 940 */ s32 mUnk_940;
-    /* 944 */ s32 mUnk_944;
-    /* 948 */ s32 mUnk_948;
-};
-
-struct Unk020f039cZ {
-    /* 0000 */ s32 pad_00[1798];
-    /* 1c18 */ s16 mUnk_1c18;
-    /* 1c1a */ s16 mUnk_1c1a;
-};
-
-struct Unk020f03e4Z {
-    /* 000 */ s32 pad_00[595];
-    /* 94c */ s32 mUnk_94c;
-};
-
-struct Unk020f0448Z {
-    /* 000 */ s32 pad_00[1];
-    /* 004 */ u8 mUnk_04[0x93c];
-    /* 940 */ s32 mUnk_940;
-    /* 944 */ s32 pad_944[1];
-    /* 948 */ s32 mUnk_948;
-    /* 94c */ s32 mUnk_94c;
+    /* 1d8 */ u8 pad_1d8[0x1a44];
+    /* 1c1c */ s32 mUnk_1c1c;
 };
 
 extern u16 data_021449a0[];
@@ -77,7 +42,7 @@ extern u8 data_02144af4[];
 extern u8 data_02144b50[];
 extern u8 data_02144b64[];
 
-void func_020efccc(struct Unk020efccc *a0);
+void func_020efccc(struct Unk020efe44 *a0);
 void func_020efe44(struct Unk020efe44 *a0);
 void func_020f017c(void);
 void func_020f0180(void);
@@ -91,8 +56,8 @@ void func_020f01a4(void);
 void func_020f01a8(void);
 void func_020f01e8(void);
 void func_020f0254(void);
-void func_020f029c(struct Unk020f029c *a0);
-void func_020f02c0(struct Unk020f02c0Z *a0);
-void func_020f039c(struct Unk020f039cZ *a0);
-void func_020f03e4(struct Unk020f03e4Z *a0);
-void func_020f0448(struct Unk020f0448Z *a0);
+void func_020f029c(struct Unk020f05e0 *a0);
+void func_020f02c0(struct Unk020f05e0 *a0);
+void func_020f039c(struct Unk020f05e0 *a0);
+void func_020f03e4(struct Unk020f05e0 *a0);
+void func_020f0448(struct Unk020f05e0 *a0);

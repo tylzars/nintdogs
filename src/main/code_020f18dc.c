@@ -397,7 +397,8 @@ void func_020f1a44(s32 a0, struct Unk02085ce8 *a1, s32 a2, s32 a3, void *a4, s32
 
 // non-matching: size, frame: push with fp, mov fp, sp and mov sp, rN around struct arguments vs no frame pointer; 12
 // bytes larger
-void func_020f18dc(s32 a0, struct Unk02085ce8 *a1, s32 a2, s32 a3, struct Unk020cb9f8 *a4, s32 a5, u16 *a6, s32 a7) {
+void func_020f18dc(s32 a0, struct Unk02085ce8 *a1, s32 a2, s32 a3, struct Unk020cb9f8 *a4, s32 a5, u16 *a6,
+                   void (*a7)()) {
     struct Unk02085ce8B *v1;
     struct Unk020f240cX b32;
     struct Unk020f240cX b34;

@@ -9,6 +9,7 @@
 #include "main/code_020ece5c.h"
 #include "main/code_020ed8a0.h"
 #include "main/code_020ef118.h"
+#include "main/code_020f05e0.h"
 #include "main/code_020f18dc.h"
 #include "main/code_020f48ec.h"
 #include "main/code_020f8f04.h"
@@ -23,7 +24,7 @@
 #include "registers.h"
 
 // non-matching: pool, regs, order: 42 words differ (first +0xbc)
-void func_020f0448(struct Unk020f0448Z *a0) {
+void func_020f0448(struct Unk020f05e0 *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -33,7 +34,7 @@ void func_020f0448(struct Unk020f0448Z *a0) {
     if (data_02159eb4->mUnk_ac == 3) {
         v2 = 0;
     }
-    *(volatile s32 *) 0x4001018 = 0x1ff0000 & (v2 << 0x10);
+    reg_G2S_DB_BG2OFS = 0x1ff0000 & (v2 << 0x10);
     if (a0->mUnk_948 != 0) {
         reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x704;
         reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 1;
@@ -47,7 +48,7 @@ void func_020f0448(struct Unk020f0448Z *a0) {
         case 6:
             break;
         case 7:
-            *(volatile s32 *) 0x4001000 = *(volatile s32 *) 0x4001000 & ~0xe000;
+            reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0xe000;
             return;
         case 0:
         case 1:
@@ -60,33 +61,34 @@ void func_020f0448(struct Unk020f0448Z *a0) {
     reg_G2S_DB_WINOUT = (reg_G2S_DB_WINOUT & ~0x3f) | 0x17;
     reg_G2S_DB_WIN0H = (a0->mUnk_940 + 0xff) & 0xff;
     reg_G2S_DB_WIN0V = 0x20b0;
-    *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0xe000) | 0x2000;
+    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0xe000) | 0x2000;
 }
 
-// non-matching: size: 16 bytes smaller (0x54 vs 0x64); 10 words differ (first +0x8)
-void func_020f03e4(struct Unk020f03e4Z *a0) {
+void func_020f03e4(struct Unk020f05e0 *a0) {
     s32 v1;
-    s32 v2;
 
     v1 = 0;
     if (data_02159eb4->mUnk_ac != 2) {
         return;
     }
-    v2 = a0->mUnk_94c;
-    if (v2 == 4 || v2 == 5 || v2 == 6) {
-        v1 = 1;
+    switch (a0->mUnk_94c) {
+        case 4:
+        case 5:
+        case 6:
+            v1 = 1;
+            break;
     }
     func_020ed280(2, 8, v1);
 }
 
-void func_020f039c(struct Unk020f039cZ *a0) {
+void func_020f039c(struct Unk020f05e0 *a0) {
     if (data_02159eb4->mUnk_bc != 0xb) {
         return;
     }
     func_02102080(0x14, a0->mUnk_1c18, a0->mUnk_1c1a);
 }
 
-void func_020f02c0(struct Unk020f02c0Z *a0) {
+void func_020f02c0(struct Unk020f05e0 *a0) {
     if (data_02159eb4->mUnk_bc == 0xb && func_02101ff4() == 0) {
         return;
     }
@@ -99,7 +101,7 @@ void func_020f02c0(struct Unk020f02c0Z *a0) {
     a0->mUnk_944 = func_020f1f90(0, 3, data_02159eb4->mUnk_2354, 5, 0xa, 0x16, 8, 0xe0, 0, 0xe0);
 }
 
-void func_020f029c(struct Unk020f029c *a0) {
+void func_020f029c(struct Unk020f05e0 *a0) {
     a0->mUnk_940 = 0;
     func_020ed2fc(0xb, data_02144b50, 2);
 }
@@ -192,7 +194,7 @@ void func_020efe44(struct Unk020efe44 *a0) {
 }
 
 // non-matching: size: 16 bytes smaller (0x168 vs 0x178); 31 words differ (first +0x4)
-void func_020efccc(struct Unk020efccc *a0) {
+void func_020efccc(struct Unk020efe44 *a0) {
     s16 v1;
     s16 v2;
     s32 v3;

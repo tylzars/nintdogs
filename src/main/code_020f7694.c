@@ -203,7 +203,7 @@ void func_020f7c7c(struct Unk020f7c7c *a0) {
         a0->mUnk_1c16 = 0;
     }
     func_020f2664(func_020f21e4(0, 4), 0);
-    func_020f2944(0, 4, 2, 2, 1, 3, v14, 1, (s32) func_020ed0ac);
+    func_020f2944(0, 4, 2, 2, 1, 3, v14, 1, (void (*)()) func_020ed0ac);
     if (a0->mUnk_1c10 != 0) {
         func_020f9bd4(1);
         return;
