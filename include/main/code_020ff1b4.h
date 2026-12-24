@@ -84,10 +84,10 @@ void func_020ff3ac(struct Unk0215a028 *a0, struct Unk0207d42cB **a1);
 s32 func_020ff42c(s32 a0, void *a1, u16 a2);
 void func_020ff4d4(void);
 struct Unk021482b8 *func_020ff59c(s32 a0, s32 a1);
-struct Unk02102d24W *func_020ff5e8(u16 *a0, s32 a1, s32 a2, NNSG2dBinaryFileHeader *a3, Unk02085d14 *a4,
+struct Unk02102d24W *func_020ff5e8(s32 a0, s32 a1, s32 a2, NNSG2dBinaryFileHeader *a3, Unk02085d14 *a4,
                                    struct Unk0214cf5cB *a5, s32 a6, s32 a7);
-struct Unk02102d24W *func_020ff75c(struct Unk020ff1b4Y *a0, u16 *a1, s32 a2, s32 a3, s32 a4);
-struct Unk02102d24W *func_020ff788(struct Unk020ff1b4Y *a0, u16 *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+struct Unk02102d24W *func_020ff75c(struct Unk020ff1b4Y *a0, s32 a1, s32 a2, s32 a3, s32 a4);
+struct Unk02102d24W *func_020ff788(struct Unk020ff1b4Y *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 s32 func_020ff880(s32 a0, s32 a1);
 struct Unk020ff1b4Y *func_020ff8a0(s32 a0);
 void func_020ff908(void);

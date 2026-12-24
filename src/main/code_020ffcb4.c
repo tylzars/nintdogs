@@ -193,7 +193,7 @@ void func_020ffcb4(struct Unk020ffcb4 *a0) {
             v16 = func_020ed624(2, 0, v14->mUnk_06, 0);
             func_020f1d00(0, 0x18);
             func_020f1ba4(0, func_02103290(2), 0x18, 0xa, v16);
-            func_020ff75c((struct Unk020ff1b4Y *) 5, (u16 *) 2, 0x53, v14->mUnk_08, 0xb);
+            func_020ff75c((struct Unk020ff1b4Y *) 5, 2, 0x53, v14->mUnk_08, 0xb);
             a0->mUnk_08 = 0;
             a0->mUnk_28 = 4;
             return;

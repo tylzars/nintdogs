@@ -151,7 +151,7 @@ struct Unk020edc34 *func_02102100(s32 a0) {
     void *v6;
     s32 v7;
     s32 v8;
-    s32 v9;
+    s16 v9;
     s32 v10;
 
     v1 = (*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00;

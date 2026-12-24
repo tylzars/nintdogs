@@ -54,10 +54,10 @@ void func_020ecdcc(struct Unk020ecc78 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a
     func_020ecc78(a0, a5);
 }
 
-// non-matching: regs: 22 words differ (first +0x10)
+// non-matching: regs, order: 23 words differ (first +0x10)
 s32 func_020ecc78(struct Unk020ecc78 *a0, u32 a1) {
     s32 v1;
-    s16 v2;
+    s32 v2;
     s32 v3;
     u32 v4;
     s32 v5;
@@ -81,7 +81,7 @@ s32 func_020ecc78(struct Unk020ecc78 *a0, u32 a1) {
             v8 = v6 % 0xa;
             if (a0->mUnk_24 != 0 && v3 > 0 && v6 == 0) {
                 v7 = 0;
-                v2 -= a0->mUnk_1c;
+                v2 = (s16) (v2 - a0->mUnk_1c);
             }
             func_02103240(a0->mUnk_00, (u16) (a0->mUnk_18 + v3), a0->mUnk_04[v8]);
             func_02102c14(a0->mUnk_00, (u16) (a0->mUnk_18 + v3), v7);

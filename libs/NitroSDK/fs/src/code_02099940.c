@@ -9,7 +9,13 @@
 #include "code_0207fd18.h"
 #include "code_02094890.h"
 #include "code_02096a2c.h"
+#include "code_02098c60.h"
+#include "code_0209649c.h"
+#include "code_0206cbc4.h"
+#include "code_02095290.h"
+#include "code_02093e00.h"
 #include "itcm/code_01ffd8f8.h"
+#include "main/code_020959b8.h"
 #include "main/code_020cd9f0.h"
 #include "main/code_020cf19c.h"
 #include "main/code_020cfe78.h"
@@ -264,6 +270,39 @@ void *func_02099ff0(s32 a0) {
     return v1;
 }
 
+void func_02099d3c(u8 *a0, u16 *a1) {
+    s32 v1;
+    s32 v2;
+    s32 v3;
+    s32 v4;
+    s32 v5;
+
+    v1 = a0[4];
+    v2 = a0[5] + 2000;
+    v3 = a0[3];
+    v5 = a0[2];
+    v4 = a0[1];
+    a1[0] = (v1 / 10) % 10 + 0x30;
+    a1[1] = v1 % 10 + 0x30;
+    a1[2] = 0x2f;
+    a1[3] = (v3 / 10) % 10 + 0x30;
+    a1[4] = v3 % 10 + 0x30;
+    a1[5] = 0x2f;
+    a1[6] = (v2 / 1000) % 10 + 0x30;
+    a1[7] = (v2 / 100) % 10 + 0x30;
+    a1[8] = (v2 / 10) % 10 + 0x30;
+    a1[9] = v2 % 10 + 0x30;
+    a1[10] = 0x20;
+    a1[11] = 0x20;
+    a1[12] = 0x20;
+    a1[13] = (v5 / 10) % 10 + 0x30;
+    a1[14] = v5 % 10 + 0x30;
+    a1[15] = 0x3a;
+    a1[16] = (v4 / 10) % 10 + 0x30;
+    a1[17] = v4 % 10 + 0x30;
+    a1[18] = 0;
+}
+
 // non-matching: size: 4 bytes smaller (0xd0 vs 0xd4); 13 words differ (first +0x20)
 s32 func_02099c68(void) {
     u32 v1;
@@ -295,6 +334,58 @@ s32 func_02099c68(void) {
     return 0;
 }
 
+// non-matching: regs: the and at +0x58: sl vs r9; the mov after the bl at +0x74: r9 vs sl; the loop base at +0x158: r1
+// vs r0
+void func_02099aa4(void) {
+    s32 b0;
+    u32 v1;
+    s32 v2;
+    s32 v3;
+    u32 i;
+    vu16 b4;
+
+    data_02154f04 = 1;
+    for (;;) {
+        ReceiveMessage((OSMessageQueue *) data_02154f40, (OSMessage *) (&b0), 1);
+        v2 = b0 & ~0xff000000;
+        v1 = b0 & 0xff000000;
+        v3 = func_02094814((struct Unk02094814 *) data_021545d8, data_0215465c, (struct Unk020940a0 *) &data_02154658,
+                           0, data_021545fc);
+        if (v1 == 0x10000000) {
+            if (v3 == -3 || v3 == -2) {
+                b4 = 0;
+                MIi_CpuClear16(b4, data_0215465c, data_02154658 << 1);
+            } else if (v3 == -4) {
+                for (i = 0; i < data_02154658; i++) {
+                    s32 v4 = data_0215465c[i] * 0xf;
+
+                    if (v4 > 0x7fff) {
+                        v4 = 0x7fff;
+                    } else if (v4 < -0x8000) {
+                        v4 = -0x8000;
+                    }
+                    data_0215465c[i] = v4;
+                }
+            }
+            SendMessage((OSMessageQueue *) data_02154f18, (OSMessage) 0x504c4159, 0);
+            i = 0xc00;
+        } else {
+            i = 0;
+        }
+        if (v3 == 0) {
+            v3 = func_020958c8((struct Unk020958c8X *) data_0215483c, v2, i);
+        }
+        if (v3 != -1 && v3 != 0) {
+            for (i = 0; i < 3; i++) {
+                data_0215483c[i].mUnk_80 = 0;
+                data_0215483c[i].mUnk_84 = v3;
+            }
+        }
+        func_020968e8();
+        SendMessage((OSMessageQueue *) data_02154f2c, (OSMessage) (v1 + 0x46494e), 0);
+    }
+}
+
 void func_020999e8(void) {
     if (data_02154f0c != 0) {
         return;
@@ -305,6 +396,10 @@ void func_020999e8(void) {
     CreateThread((OSThread *) data_02154f54, (void (*)()) func_02099aa4, 0, &data_021555e8, 0x600, 0x18);
     OS_WakeupThreadDirect((OSThread *) data_02154f54);
     data_02154f0c = 1;
+}
+
+s32 func_020999c8(s32 a0, s32 a1) {
+    return SendMessage((OSMessageQueue *) data_02154f40, (OSMessage) (a0 + a1), 0);
 }
 
 s32 func_02099984(void) {

@@ -165,7 +165,7 @@ struct Unk02102d24W *func_0209ea14(s32 a0, s32 a1) {
         return (struct Unk02102d24W *) v20;
     }
     if (v20 == 4) {
-        return func_020ff5e8((u16 *) 2, v3, func_02102cd0(2, v3), v6->mUnk_940[a1].mUnk_00, v6->mUnk_940[a1].mUnk_04,
+        return func_020ff5e8(2, v3, func_02102cd0(2, v3), v6->mUnk_940[a1].mUnk_00, v6->mUnk_940[a1].mUnk_04,
                              v6->mUnk_940[a1].mUnk_08, 1, 1);
     }
     v21 = v14->mUnk_00.mUnk_04;
@@ -193,5 +193,5 @@ struct Unk02102d24W *func_0209ea14(s32 a0, s32 a1) {
             v22 = (struct Unk020ff1b4Y *) 7;
             break;
     }
-    return func_020ff75c(v22, (u16 *) 2, v8, v14->mUnk_00.mUnk_08, a0 + 8);
+    return func_020ff75c(v22, 2, v8, v14->mUnk_00.mUnk_08, a0 + 8);
 }

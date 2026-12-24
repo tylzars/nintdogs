@@ -513,7 +513,7 @@ void func_0210581c(struct Unk0210581cZ *a0) {
         if (v7 != 0) {
             v8 = v6 + 6;
             v9 = func_020449ac(func_020276f8(v7));
-            func_020ff5e8((u16 *) 2, v8, func_02102cd0(2, v8), v9->mUnk_88, v9->mUnk_8c, v9->mUnk_90, 1, 1);
+            func_020ff5e8(2, v8, func_02102cd0(2, v8), v9->mUnk_88, v9->mUnk_8c, v9->mUnk_90, 1, 1);
         }
     }
 }

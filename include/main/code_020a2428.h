@@ -1,11 +1,24 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_0209e17c.h"
 
 struct Unk020a2428;
 struct Unk020a3c68Z;
 struct Unk020a3cacZ;
 struct Unk020d154c;
+
+struct Unk020a2428A {
+    /* 0 */ s32 mUnk_00;
+    /* 4 */ s32 mUnk_04;
+};
+
+struct Unk020a2428B {
+    /* 0 */ u16 mUnk_00;
+    /* 2 */ u16 mUnk_02;
+    /* 4 */ u16 mUnk_04;
+    /* 6 */ u16 mUnk_06;
+};
 
 struct Unk020a2428 {
     /* 0000 */ s32 mUnk_00;
@@ -17,7 +30,12 @@ struct Unk020a2428 {
     /* 0018 */ s32 mUnk_18;
     /* 001c */ s32 mUnk_1c;
     /* 0020 */ s32 mUnk_20;
-    /* 0024 */ u8 pad_24[0x1bf4];
+    /* 0024 */ struct Unk020a2428A mUnk_24[5];
+    /* 004c */ struct Unk020a2428B mUnk_4c[3];
+    /* 0064 */ struct Unk020a2428B mUnk_64[5];
+    /* 008c */ struct Unk02123cfc_108 mUnk_8c[3];
+    /* 00b0 */ struct Unk02123cfc_108 mUnk_b0[5];
+    /* 00ec */ u8 pad_ec[0x1b2c];
     /* 1c18 */ u16 mUnk_1c18;
     /* 1c1a */ u16 mUnk_1c1a;
     /* 1c1c */ u8 pad_1c1c[0xd8];

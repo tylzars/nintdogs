@@ -169,8 +169,7 @@ void func_0212041c(s32 a0) {
     v18 = 0;
     v19 = 0;
     do {
-        func_020ff5e8((u16 *) 2, *(u8 *) ((u8 *) v16), v18 + 6,
-                      (NNSG2dBinaryFileHeader *) (*(s32 *) ((u8 *) v17 + 0xd0)),
+        func_020ff5e8(2, *(u8 *) ((u8 *) v16), v18 + 6, (NNSG2dBinaryFileHeader *) (*(s32 *) ((u8 *) v17 + 0xd0)),
                       (Unk02085d14 *) (*(s32 *) ((u8 *) v17 + 0xd4)),
                       (struct Unk0214cf5cB *) (*(s32 *) ((u8 *) v17 + 0xd8)), v19, v19);
         v18++;

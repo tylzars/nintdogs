@@ -247,7 +247,7 @@ void func_0211f270(struct Unk0211fa88 *a0) {
         v31++;
         v27 = v46;
     } while (v46 < 7);
-    func_020ff5e8((u16 *) 2, 7, 0xa, (NNSG2dBinaryFileHeader *) (*(s32 *) ((u8 *) a0 + 0x17c)),
+    func_020ff5e8(2, 7, 0xa, (NNSG2dBinaryFileHeader *) (*(s32 *) ((u8 *) a0 + 0x17c)),
                   (Unk02085d14 *) (*(s32 *) ((u8 *) a0 + 0x180)),
                   (struct Unk0214cf5cB *) (*(s32 *) ((u8 *) a0 + 0x184)), 0, 0);
     v47 = 0;
@@ -259,8 +259,7 @@ void func_0211f270(struct Unk0211fa88 *a0) {
         if (v51 != 0) {
             v52 = func_020449ac(func_020276f8(v51));
             v53 = *(u8 *) ((u8 *) v48);
-            func_020ff5e8((u16 *) 2, v53, func_02102cd0(2, v53),
-                          (NNSG2dBinaryFileHeader *) (*(s32 *) ((u8 *) v52 + 0x88)),
+            func_020ff5e8(2, v53, func_02102cd0(2, v53), (NNSG2dBinaryFileHeader *) (*(s32 *) ((u8 *) v52 + 0x88)),
                           (Unk02085d14 *) (*(s32 *) ((u8 *) v52 + 0x8c)),
                           (struct Unk0214cf5cB *) (*(s32 *) ((u8 *) v52 + 0x90)), v50, v50);
             v48++;

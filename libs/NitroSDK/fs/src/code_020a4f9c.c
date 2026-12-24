@@ -80,11 +80,11 @@ void func_020a5334(s32 a0, s32 a1) {
     v17 = (s32) b16;
     v18 = (s32) a0 + 0xc;
     func_020f15d0(0, v2, v18, v18, 7, -8, 2, v17);
-    func_02099d3c(v3 + 0x60, (s32) b24);
+    func_02099d3c((u8 *) (v3 + 0x60), (u16 *) b24);
     func_020f1758(0, v2, (s32) a0 + 0xc, a0 + 6, 0, -2, (s32) b24);
 }
 
-// non-matching: regs, order: 32 words differ (first +0x170)
+// non-matching: regs, order: 34 words differ (first +0x170)
 void func_020a4fbc(struct Unk0209ff1cX *a0) {
     s32 *v1;
     NNSG2dBinaryFileHeader *v2;

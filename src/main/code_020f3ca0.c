@@ -42,7 +42,7 @@ u16 *func_020f4818(void) {
             if (func_020ff0c8() != 0) {
                 v6 = func_020ff8a0(func_020ff59c(0, v4)->mUnk_00.mUnk_04);
                 func_020ff1b4(v6);
-                func_020ff75c(v6, v2, 0x1b, v5, 2);
+                func_020ff75c(v6, 1, 0x1b, v5, 2);
                 func_02102d24((s32) v2, 0x1b, 2);
             }
         }

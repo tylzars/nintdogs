@@ -35,7 +35,7 @@ struct Unk020a42c0 {
     /* 90 */ s32 mUnk_90;
 };
 
-s32 func_020a3908(void *a0);
+void func_020a3908(void *a0);
 s32 func_020a3b78(struct Unk020a2428 *a0, s32 a1);
 s32 func_020a3c0c(struct Unk020a2428 *a0, s32 a1);
 struct Unk020a3c68Z *func_020a3c68(s32 a0, s32 a1);

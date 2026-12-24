@@ -256,7 +256,7 @@ void func_0209f304(struct Unk0209f304Y *a0) {
         if (v22 != 0) {
             v23 = func_020449ac(func_020276f8(v22));
             v24 = b34.mUnk_00[v15];
-            func_020ff5e8((u16 *) 2, v24, func_02102cd0(2, v24), v23->mUnk_88, v23->mUnk_8c, v23->mUnk_90, 1, 1);
+            func_020ff5e8(2, v24, func_02102cd0(2, v24), v23->mUnk_88, v23->mUnk_8c, v23->mUnk_90, 1, 1);
             v25 = (func_020280f0(v22) == 0);
             func_02102c14(2, (u16) v18, v25);
             if (v25 == 0) {

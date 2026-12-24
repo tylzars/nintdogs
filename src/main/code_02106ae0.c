@@ -90,7 +90,7 @@ void func_0210717c(void) {
         if (v2 != 0) {
             v3 = v1 + 7;
             v4 = func_020449ac(func_020276f8(v2));
-            func_020ff5e8((u16 *) 2, v3, func_02102cd0(2, v3), v4->mUnk_88, v4->mUnk_8c, v4->mUnk_90, 1, 1);
+            func_020ff5e8(2, v3, func_02102cd0(2, v3), v4->mUnk_88, v4->mUnk_8c, v4->mUnk_90, 1, 1);
         }
     }
     v5 = &(*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00->mUnk_1113c;
@@ -102,25 +102,25 @@ void func_0210717c(void) {
         func_02102c14(2, 0x11, 0);
         func_02102c14(2, 0x12, 0);
         func_02102c14(2, 0x13, 0);
-        func_020ff5e8((u16 *) 2, 0x10, v7, v5->mUnk_04, v5->mUnk_08, v6, 0, 1);
+        func_020ff5e8(2, 0x10, v7, v5->mUnk_04, v5->mUnk_08, v6, 0, 1);
         v9 = 0;
         v10 = 0;
         do {
-            func_020ff5e8((u16 *) 2, (u16) (v9 + 0x15), v8, v5->mUnk_04, v5->mUnk_08, v6, (u16) (v9 + 2), v10);
+            func_020ff5e8(2, (u16) (v9 + 0x15), v8, v5->mUnk_04, v5->mUnk_08, v6, (u16) (v9 + 2), v10);
             v9++;
         } while (v9 < 0xa);
-        func_020ff5e8((u16 *) 2, 0x2b, v8, v5->mUnk_04, v5->mUnk_08, v6, 0xd, 0);
-        func_020ff5e8((u16 *) 2, 0x26, v8, v5->mUnk_04, v5->mUnk_08, v6, 0xc, 0);
+        func_020ff5e8(2, 0x2b, v8, v5->mUnk_04, v5->mUnk_08, v6, 0xd, 0);
+        func_020ff5e8(2, 0x26, v8, v5->mUnk_04, v5->mUnk_08, v6, 0xc, 0);
         return;
     }
     v11 = func_02102cd0(2, 0x10);
     v12 = func_02102cd0(2, 0x11);
     v13 = func_02102cd0(2, 0x12);
     v14 = func_02102cd0(2, 0x13);
-    func_020ff5e8((u16 *) 2, 0x10, v11, v5->mUnk_04, v5->mUnk_08, v6, 0, 1);
-    func_020ff5e8((u16 *) 2, 0x11, v12, v5->mUnk_04, v5->mUnk_08, v6, 1, 1);
-    func_020ff5e8((u16 *) 2, 0x12, v13, v5->mUnk_04, v5->mUnk_08, v6, 2, 1);
-    func_020ff5e8((u16 *) 2, 0x13, v14, v5->mUnk_04, v5->mUnk_08, v6, 3, 1);
+    func_020ff5e8(2, 0x10, v11, v5->mUnk_04, v5->mUnk_08, v6, 0, 1);
+    func_020ff5e8(2, 0x11, v12, v5->mUnk_04, v5->mUnk_08, v6, 1, 1);
+    func_020ff5e8(2, 0x12, v13, v5->mUnk_04, v5->mUnk_08, v6, 2, 1);
+    func_020ff5e8(2, 0x13, v14, v5->mUnk_04, v5->mUnk_08, v6, 3, 1);
     func_02102c14(2, 0x10, 1);
     func_02102c14(2, 0x11, 1);
     func_02102c14(2, 0x12, 1);

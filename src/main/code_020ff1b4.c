@@ -172,7 +172,7 @@ s32 func_020ff880(s32 a0, s32 a1) {
     return v1;
 }
 
-struct Unk02102d24W *func_020ff788(struct Unk020ff1b4Y *a0, u16 *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
+struct Unk02102d24W *func_020ff788(struct Unk020ff1b4Y *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
     struct Unk02102d24W *v1;
     NNSG2dBinaryFileHeader *v2;
     void *v3;
@@ -195,12 +195,12 @@ struct Unk02102d24W *func_020ff788(struct Unk020ff1b4Y *a0, u16 *a1, s32 a2, s32
     return v1;
 }
 
-struct Unk02102d24W *func_020ff75c(struct Unk020ff1b4Y *a0, u16 *a1, s32 a2, s32 a3, s32 a4) {
+struct Unk02102d24W *func_020ff75c(struct Unk020ff1b4Y *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     return func_020ff788(a0, a1, a2, a3, a4, 0, 0);
 }
 
 // non-matching: size: 4 bytes larger (0x178 vs 0x174); 42 words differ (first +0x8)
-struct Unk02102d24W *func_020ff5e8(u16 *a0, s32 a1, s32 a2, NNSG2dBinaryFileHeader *a3, Unk02085d14 *a4,
+struct Unk02102d24W *func_020ff5e8(s32 a0, s32 a1, s32 a2, NNSG2dBinaryFileHeader *a3, Unk02085d14 *a4,
                                    struct Unk0214cf5cB *a5, s32 a6, s32 a7) {
     s32 v1;
     s32 v2;
@@ -217,7 +217,7 @@ struct Unk02102d24W *func_020ff5e8(u16 *a0, s32 a1, s32 a2, NNSG2dBinaryFileHead
     s32 v13;
     s32 v14;
 
-    v1 = (s32) a0 * 0x294 + (*(s32 *) ((u8 *) &data_02159eb4) + 0x1dec);
+    v1 = a0 * 0x294 + (*(s32 *) ((u8 *) &data_02159eb4) + 0x1dec);
     v2 = v1 + 0x48;
     v3 = 0;
     do {
@@ -259,7 +259,7 @@ struct Unk02102d24W *func_020ff5e8(u16 *a0, s32 a1, s32 a2, NNSG2dBinaryFileHead
         *(u16 *) ((u8 *) GetLayoutEntryFirstRecord((Unk02085d14 *) (*(s32 *) ((u8 *) v1 + 0xc)),
                                                    *(s32 *) ((u8 *) v14 + 4)) +
                   8);
-    return func_02102d24((s32) a0, a1, a2);
+    return func_02102d24(a0, a1, a2);
 }
 
 struct Unk021482b8 *func_020ff59c(s32 a0, s32 a1) {

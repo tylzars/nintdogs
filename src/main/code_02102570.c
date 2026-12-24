@@ -130,7 +130,7 @@ void func_02102e30(s32 a0, s32 a1, s32 a2, s32 a3) {
     v1[a1].mUnk_02 = (s16) a3;
 }
 
-struct Unk020edc34 *func_02102df4(s32 a0, s32 a1, s32 a2, s32 a3) {
+struct Unk020edc34 *func_02102df4(s32 a0, s32 a1, s16 a2, s32 a3) {
     struct Unk020edc34 *v1;
 
     v1 = (struct Unk020edc34 *) (*(s32 *) ((u8 *) &data_02159eb4) + 0x283c + (a0 << 0xb) + (a1 << 4));

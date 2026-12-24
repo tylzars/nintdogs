@@ -40,7 +40,7 @@ void func_02100c38(s32 a0, s32 a1) {
     }
     v4 = &v2->mUnk_94[v1];
     func_02101258((struct Unk02100dd8 *) v2, (struct Unk02101258Y *) b16, v4);
-    func_020ff75c((struct Unk020ff1b4Y *) 5, (u16 *) 2, b16[0], v4->mUnk_08, a0);
+    func_020ff75c((struct Unk020ff1b4Y *) 5, 2, b16[0], v4->mUnk_08, a0);
     v5 = 0;
     v6 = v4->mUnk_02;
     do {

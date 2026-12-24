@@ -146,7 +146,7 @@ void func_02123cfc(struct Unk0212375c *a0) {
             func_020c6a7c(func_020ff0ac(), v29->mUnk_00, v29->mUnk_02, &b164);
             v32 = b164.mUnk_04;
             v33 = 0;
-            func_020ff5e8(v9, *v7, v8 + 9, b164.mUnk_00, v32, b164.mUnk_08, v33, v33);
+            func_020ff5e8((s32) v9, *v7, v8 + 9, b164.mUnk_00, v32, b164.mUnk_08, v33, v33);
             v34 = a0->mUnk_0c;
             switch (v34) {
                 case 0:

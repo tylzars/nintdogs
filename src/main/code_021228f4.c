@@ -202,7 +202,7 @@ void func_02122d54(s32 a0) {
         v23++;
         v21++;
     } while (v21 < 6);
-    func_020ff5e8((u16 *) 2, 5, 0xa, (NNSG2dBinaryFileHeader *) (*(s32 *) ((u8 *) b72)),
+    func_020ff5e8(2, 5, 0xa, (NNSG2dBinaryFileHeader *) (*(s32 *) ((u8 *) b72)),
                   (Unk02085d14 *) (*(s32 *) ((u8 *) b72 + 4)), (struct Unk0214cf5cB *) (*(s32 *) ((u8 *) b72 + 8)), 0,
                   0);
     v39 = (s32) data_02131a5c;
@@ -214,8 +214,7 @@ void func_02122d54(s32 a0) {
         v44 = *(s32 *) ((u8 *) v42 + (v40 << 2));
         if (v44 != 0) {
             func_020c6a7c(func_020ff0ac(), *(u16 *) ((u8 *) v44), *(u8 *) ((u8 *) v44 + 2), v41);
-            func_020ff5e8((u16 *) 2, *(u8 *) ((u8 *) v39), v40 + 0xb,
-                          (NNSG2dBinaryFileHeader *) (*(s32 *) ((u8 *) b152)),
+            func_020ff5e8(2, *(u8 *) ((u8 *) v39), v40 + 0xb, (NNSG2dBinaryFileHeader *) (*(s32 *) ((u8 *) b152)),
                           (Unk02085d14 *) (*(s32 *) ((u8 *) b152 + 4)),
                           (struct Unk0214cf5cB *) (*(s32 *) ((u8 *) b152 + 8)), v43, v43);
         }

@@ -177,7 +177,7 @@ void func_021014a8(s32 *a0) {
             if (v3 != 0) {
                 v4 = v2 + 3;
                 v5 = func_020449ac(func_020276f8(v3));
-                func_020ff5e8((u16 *) 2, v4, func_02102cd0(2, v4), v5->mUnk_88, v5->mUnk_8c, v5->mUnk_90, 1, 1);
+                func_020ff5e8(2, v4, func_02102cd0(2, v4), v5->mUnk_88, v5->mUnk_8c, v5->mUnk_90, 1, 1);
             }
         }
     }

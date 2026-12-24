@@ -239,7 +239,7 @@ void func_020f107c(s32 a0, s32 a1) {
     b8.mUnk_04 = v6 % 0xa + 0x30;
     b8.mUnk_06 = 0;
     func_020f1a44(0, data_02159eb4->mUnk_232c, v3, v3, &b8, 7);
-    func_020ff75c(v1->mUnk_00, (u16 *) 2, v2, v5->mUnk_08, a0 + 8);
+    func_020ff75c(v1->mUnk_00, 2, v2, v5->mUnk_08, a0 + 8);
 }
 
 // non-matching: regs, order: 36 words differ (first +0x1c)

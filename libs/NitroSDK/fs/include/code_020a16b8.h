@@ -11,6 +11,7 @@ struct Unk020a1e54;
 struct Unk020a1e88X;
 struct Unk020a1e88Z;
 struct Unk020edc34;
+struct Unk020a2428;
 
 struct Unk020a16b8Z {
     /* 00 */ s32 mUnk_00;
@@ -105,3 +106,4 @@ void func_020a1e84(void);
 void func_020a1e88(void);
 void func_020a2184(void);
 void func_020a21b0(void);
+void func_020a21bc(struct Unk020a2428 *a0);

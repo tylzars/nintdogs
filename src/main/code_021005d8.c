@@ -186,8 +186,7 @@ void func_021005d8(s32 a0) {
             if (v33 != 0) {
                 v34 = func_020449ac(func_020276f8(v33));
                 v35 = *(u16 *) ((u8 *) b32 + (v30 << 1));
-                func_020ff5e8((u16 *) 2, v35, func_02102cd0(2, v35),
-                              (NNSG2dBinaryFileHeader *) (*(s32 *) ((u8 *) v34 + 0x88)),
+                func_020ff5e8(2, v35, func_02102cd0(2, v35), (NNSG2dBinaryFileHeader *) (*(s32 *) ((u8 *) v34 + 0x88)),
                               (Unk02085d14 *) (*(s32 *) ((u8 *) v34 + 0x8c)),
                               (struct Unk0214cf5cB *) (*(s32 *) ((u8 *) v34 + 0x90)), v31, v31);
                 *(u16 *) ((u8 *) a0 + (v32 << 1) + 0x954) = func_020280c8(v33);
