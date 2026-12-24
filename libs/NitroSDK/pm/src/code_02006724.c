@@ -35,6 +35,7 @@
 #include "vram_bank_assign_reset_and_disable.h"
 #include "vram_bank_display_setup.h"
 #include "vram_bank_display_setup_4.h"
+#include "main/code_020b89fc.h"
 
 const s64 data_02124d24 = 0x10;
 
@@ -48,6 +49,11 @@ u8 data_02134f78[12] = "NONE    ";
 struct Unk02003798 *data_0214d62c;
 struct Unk0214d630 data_0214d630[8];
 struct Unk0214d670 data_0214d670[7];
+
+struct Unk020b89fcU data_02134f84 = {
+    (s32(*)(s32)) func_02006fc0, (s32(*)(s32)) func_02006f44, (s32(*)()) func_02006f88,
+    (s32(*)(s32)) func_02006e3c, (s32(*)(s32)) func_02006dfc, (s32(*)(s32)) func_02006db4,
+    (s32(*)(s32)) func_02006ed8, (s32(*)(s32)) func_02006e70, (s32(*)(s32)) func_02006d24};
 
 s32 func_02007344(struct Unk02007344 *a0, s32 a1, s32 a2) {
     s32 v7;

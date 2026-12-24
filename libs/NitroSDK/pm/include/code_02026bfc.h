@@ -684,6 +684,7 @@ struct Unk021390a8 {
 struct Unk02139e4c {
     /* 0 */ u16 mUnk_00[6];
     /* c */ u16 mUnk_0c;
+    /* e */ u16 mUnk_0e[39];
 };
 
 void MI_Copy48B(const void *a0, void *a1);

@@ -51,6 +51,12 @@ s32 data_02140c04 = 0x1e000;
 s32 data_02140c08 = 0x14000;
 s32 data_02140c0c = 0x96000;
 
+s32 data_02140bcc = 0xa000;
+
+s32 data_02140bd0 = -0xa000;
+
+s32 data_02140c10 = 0xa000;
+
 static inline s32 func_020c2fec_mul(s32 a0, s32 a1) {
     return (s32) (((s64) a0 * a1 + 0x800) >> 12);
 }

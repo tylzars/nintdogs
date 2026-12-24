@@ -1,6 +1,14 @@
 #include "code_0207c208.h"
 #include "fixed_divide_and_square_root.h"
 
+s32 (*data_0213cd70)() = func_0207c544;
+
+s32 (*data_0213cd74)() = func_0207c53c;
+
+s32 (*data_0213cd78)() = func_0207c554;
+
+s32 (*data_0213cd7c)() = func_0207c54c;
+
 s32 func_0207c5ac(void) {
     return 0;
 }

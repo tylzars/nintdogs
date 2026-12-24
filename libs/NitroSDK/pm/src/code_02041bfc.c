@@ -29,6 +29,8 @@
 #include "ov006/code_0215f7d8.h"
 #include "main/data_0213aa1c.h"
 
+s32 data_02139a48 = 1;
+
 static inline struct Unk02027f7c *func_020426ec_inline2(s32 a0) {
     if (a0 < 0 || a0 >= 3) {
         return 0;

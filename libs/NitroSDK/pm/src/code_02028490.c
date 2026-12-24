@@ -20,6 +20,8 @@
 #include "main/code_020dbb00.h"
 #include "registers.h"
 
+struct Unk02139dd0 data_02139dd0 = {0, 3, 3, 3, 4, 4, 4, 5, 6, 5, 6, 5, 6, 7, 8};
+
 void func_0202911c(struct Unk02027f7c *a0, s32 a1, s32 a2) {
     a0->mUnk_a8 = 1;
     a0->mUnk_112 = 0;

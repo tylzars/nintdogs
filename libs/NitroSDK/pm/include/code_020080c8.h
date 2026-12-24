@@ -82,3 +82,7 @@ void func_02008b74(s32 a0, struct Unk020138fcB *a1);
 void func_02008bc4(struct Unk020138fcB *a0);
 void func_02008c54(struct Unk020138fcB *a0);
 void func_02008ce4(struct Unk020138fcB *a0);
+
+extern s32 (*data_021384a4[])();
+extern s32 (*data_021384b0[])();
+extern s32 (*data_021384f8[])();

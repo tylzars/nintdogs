@@ -26,6 +26,9 @@ u8 data_0214cf60[128];
 u16 data_0214cfe0[768];
 struct Unk020062a4Z data_0214d5e0;
 
+struct Unk02003fa4X data_02134f5c = {(s32(*)()) func_02005e64, (s32(*)()) func_02005e64, (s32(*)()) func_02005e64,
+                                     (s32(*)()) func_02005e64};
+
 s32 func_020066f0(u32 a0, void (*a1)()) {
     s32 v1;
     struct Unk0214d628B *v2;

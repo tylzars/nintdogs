@@ -25,7 +25,7 @@ struct Unk02034fc0Z {
 
 struct Unk02139b78 {
     /* 0 */ s16 mUnk_00;
-    /* 2 */ u8 pad_02[0x2];
+    /* 2 */ s16 mUnk_02;
 };
 
 extern struct Unk02139b78 data_02139b78[];

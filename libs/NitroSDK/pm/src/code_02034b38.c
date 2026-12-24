@@ -21,6 +21,8 @@
 #include "ov003/code_021985b0.h"
 #include "main/data_0213aa1c.h"
 
+struct Unk02139b78 data_02139b78[4] = {{0, -1}, {1, -1}, {2, -1}, {3, 4}};
+
 s32 func_0203571c(struct Unk0201f49c *a0) {
     return a0->mUnk_9e8->mUnk_18[6] > data_02139bbc[a0->mUnk_8d] + 0x168;
 }

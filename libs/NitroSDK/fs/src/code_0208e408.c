@@ -40,6 +40,8 @@ s32 data_0213ceb4 = 0x1f4;
 struct Unk0215446c data_0215446c;
 struct Unk0215449c data_0215449c;
 
+u16 data_0213ceb0 = 0xf;
+
 s32 func_0208f08c(s32 a0, s32 a1) {
     s32 v1;
 

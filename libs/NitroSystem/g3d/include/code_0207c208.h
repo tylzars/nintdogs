@@ -117,3 +117,8 @@ s32 func_0207c54c(void);
 s32 func_0207c554(void);
 s32 *func_0207c55c(s32 *a0);
 s32 func_0207c5ac(void);
+
+extern s32 (*data_0213cd70)();
+extern s32 (*data_0213cd74)();
+extern s32 (*data_0213cd78)();
+extern s32 (*data_0213cd7c)();

@@ -6,7 +6,7 @@ struct Unk0200cf88;
 struct Unk02139a24;
 
 struct Unk02139a24 {
-    /* 00 */ u8 pad_00[0x4];
+    /* 00 */ s32 (*mUnk_00)();
     /* 04 */ s32 (*mUnk_04)();
     /* 08 */ s32 (*mUnk_08)();
     /* 0c */ s32 (*mUnk_0c)();

@@ -31,6 +31,8 @@ s16 data_02155608;
 s32 data_02155614;
 s32 data_02155618;
 
+s32 data_0213eaa0 = -410;
+
 static inline s32 func_020acf4c_inline(s32 a0, s32 a1) {
     return a0 > a1 ? a1 : a0;
 }

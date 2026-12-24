@@ -222,3 +222,6 @@ void func_02028174(struct Unkov003_02187774 *a0);
 void func_02028184();
 void func_02028188();
 void func_0202818c(struct Unk0202818cW *a0);
+
+extern u8 data_02139e1e[];
+extern u8 data_02139e27[];

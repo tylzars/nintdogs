@@ -17,6 +17,8 @@ struct Unk0214d758 data_0214d758;
 
 NNSGfdVramTransferTask *data_0214d754;
 
+s32 (*data_02138450[3])() = {(s32(*)()) func_020080c8, (s32(*)()) func_02008028, (s32(*)()) func_02007f88};
+
 void func_02008028(struct Unk020138fcB *a0) {
     struct Unk02027f7c *v1;
     struct Unk02008028X b0;

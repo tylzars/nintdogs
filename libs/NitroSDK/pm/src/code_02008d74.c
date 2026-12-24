@@ -11,6 +11,10 @@
 #include "itcm/code_01ffd8f8.h"
 #include "code_02074848.h"
 
+s32 (*data_02138504[3])() = {(s32(*)()) func_02008e8c, (s32(*)()) func_02008e00, (s32(*)()) func_02008d74};
+
+s32 (*data_02138510[3])() = {(s32(*)()) func_02009030, (s32(*)()) func_02008fa4, (s32(*)()) func_02008f18};
+
 s32 func_0200962c(struct Unk02027b28 *a0, s32 a1, s32 a2) {
     s16 v1;
 

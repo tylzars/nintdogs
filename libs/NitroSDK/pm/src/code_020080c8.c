@@ -12,6 +12,12 @@ struct Unk021384bc data_021384bc = {{0x1000, -1229, 0x1000}};
 struct Unk021384d4 data_021384d4 = {{-4096, -1229, 0x1000}};
 struct Unk021384ec data_021384ec = {{0, 0x1000, 0x1000}};
 
+s32 (*data_021384a4[3])() = {(s32(*)()) func_02008904, (s32(*)()) func_020087e8, (s32(*)()) func_020086cc};
+
+s32 (*data_021384b0[3])() = {(s32(*)()) func_02008a48, (s32(*)()) func_02008a34, (s32(*)()) func_02008a20};
+
+s32 (*data_021384f8[3])() = {(s32(*)()) func_02008ce4, (s32(*)()) func_02008c54, (s32(*)()) func_02008bc4};
+
 void func_02008ce4(struct Unk020138fcB *a0) {
     struct Unk02027f7c *v1;
     struct Unk02008bc4Z *v2;
