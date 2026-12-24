@@ -168,7 +168,7 @@ void func_01ffe698(NNSG3dRS *a0, s32 a1) {
     a0->mJntAnmResult = 0;
     v27 = func_01ffe698_inline((struct Unk01ffe698I *) data_027c0b64->mUnk_1c->mUnk_5c, a0->mC[1]);
     if (v27->mUnk_08 != 0) {
-        v29 = &data_027c0b74;
+        v29 = &data_027c0b68[0].mUnk_0c;
         func_02077a28();
         reg_G3X_GXFIFO = 0x151110;
         reg_G3X_GXFIFO = 0;

@@ -13,6 +13,8 @@
 #include "code_020c0278.h"
 #include "code_020c089c.h"
 #include "tick_counter_and_alarm_init.h"
+#include "code_02080ba4.h"
+#include "code_02080b4c.h"
 
 u16 data_02155664;
 u16 data_02155668;

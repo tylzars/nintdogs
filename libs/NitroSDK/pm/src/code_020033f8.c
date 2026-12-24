@@ -26,6 +26,8 @@
 #include "model_material_set.h"
 #include "code_0206a91c.h"
 #include "tick_counter_and_alarm_init.h"
+#include "code_02080ba4.h"
+#include "code_02080b4c.h"
 #include "code_020703a4.h"
 #include "code_02071e20.h"
 #include "code_0207d24c.h"

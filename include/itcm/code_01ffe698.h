@@ -21,6 +21,5 @@ struct Unk027c0b68 {
 };
 
 extern struct Unk027c0b68 data_027c0b68[];
-extern MtxFx43 data_027c0b74;
 
 void func_01ffe698(NNSG3dRS *a0, s32 a1);

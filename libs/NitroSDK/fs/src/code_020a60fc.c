@@ -21,6 +21,8 @@
 #include "main/code_020ff908.h"
 #include "main/code_0210e4ac.h"
 #include "tick_counter_and_alarm_init.h"
+#include "code_02080ba4.h"
+#include "code_02080b4c.h"
 
 struct Unk021555f8B *data_021555f8;
 

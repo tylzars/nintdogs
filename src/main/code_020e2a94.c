@@ -31,6 +31,8 @@
 #include "main/code_020f8f04.h"
 #include "screen_data_unpack.h"
 #include "tick_counter_and_alarm_init.h"
+#include "code_02080ba4.h"
+#include "code_02080b4c.h"
 
 struct Unk02159e9cB *data_02159e9c;
 

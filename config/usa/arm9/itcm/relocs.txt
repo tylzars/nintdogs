@@ -485,5 +485,5 @@ from:0x01ffead4 kind:load to:0x02130dbc module:main
 from:0x01ffead8 kind:load to:0x02130dbd module:main
 from:0x01ffeadc kind:load to:0x02130dbe module:main
 from:0x01ffeae0 kind:load to:0x02130dbf module:main
-from:0x01ffeae4 kind:load to:0x027c0b74 module:dtcm
+from:0x01ffeae4 kind:load to:0x027c0b68 add:0xc module:dtcm
 from:0x01ffeaf0 kind:load to:0x027c0b68 module:dtcm

@@ -13,6 +13,8 @@
 #include "main/code_020cbdac.h"
 #include "main/code_020cd01c.h"
 #include "tick_counter_and_alarm_init.h"
+#include "code_02080ba4.h"
+#include "code_02080b4c.h"
 
 s32 func_020ccdc8(struct Unk020cbf5c *a0) {
     s32 v1;

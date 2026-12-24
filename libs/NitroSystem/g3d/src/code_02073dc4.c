@@ -1,5 +1,5 @@
 #include "code_02073dc4.h"
-#include "vram_load_3d_graphics.h"
+#include "code_0206bd0c.h"
 #include "linked_list_add_remove_and_walk.h"
 #include "texture_pattern_anim_lookup.h"
 

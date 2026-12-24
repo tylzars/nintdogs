@@ -33,6 +33,8 @@
 #include "code_020c348c.h"
 #include "code_020c3b7c.h"
 #include "tick_counter_and_alarm_init.h"
+#include "code_02080ba4.h"
+#include "code_02080b4c.h"
 #include "itcm/code_01ff8058.h"
 #include "main/code_020a8df4.h"
 #include "main/code_020c8af0.h"

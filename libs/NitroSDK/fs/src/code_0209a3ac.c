@@ -21,6 +21,8 @@
 #include "main/code_020cfe78.h"
 #include "thread_creation_and_scheduling.h"
 #include "tick_counter_and_alarm_init.h"
+#include "code_02080ba4.h"
+#include "code_02080b4c.h"
 #include "main/data_021479ec.h"
 
 u32 data_021555ec;

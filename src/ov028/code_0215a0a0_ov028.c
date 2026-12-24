@@ -28,6 +28,8 @@
 #include "ov028/code_0215ad58.h"
 #include "ov028/code_0215b9a4.h"
 #include "tick_counter_and_alarm_init.h"
+#include "code_02080ba4.h"
+#include "code_02080b4c.h"
 
 u8 data_ov028_0215bf80[32] = "JoyTestBlockData";
 s16 data_ov028_0215bfa0;

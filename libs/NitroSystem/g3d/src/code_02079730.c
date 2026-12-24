@@ -41,15 +41,15 @@ void func_02079b0c(NNSG3dJntAnmResult *a0) {
             v9 = (v3->mFlag & 0x100) != 0 ? -0x1000 : 0x1000;
             a0->mRot.mElements[v6] = v9;
             a0->mRot.mElements[data_02129248[v6].mUnk_00] = v7;
-            a0->mRot.mElements[data_02129249[v6].mUnk_00] = v8;
+            a0->mRot.mElements[data_02129248[v6].mUnk_01[0]] = v8;
             if ((v3->mFlag & 0x200) != 0) {
                 v8 = -v8;
             }
-            a0->mRot.mElements[data_0212924a[v6].mUnk_00] = v8;
+            a0->mRot.mElements[data_02129248[v6].mUnk_01[1]] = v8;
             if ((v3->mFlag & 0x400) != 0) {
                 v7 = -v7;
             }
-            a0->mRot.mElements[data_0212924b[v6].mUnk_00] = v7;
+            a0->mRot.mElements[data_02129248[v6].mUnk_01[2]] = v7;
         } else {
             a0->mRot.mElements[0] = v3->mRotFirst;
             a0->mRot.mElements[1] = v4[0];

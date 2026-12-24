@@ -30,6 +30,8 @@
 #include "main/code_0211e104.h"
 #include "screen_data_unpack.h"
 #include "tick_counter_and_alarm_init.h"
+#include "code_02080ba4.h"
+#include "code_02080b4c.h"
 #include "vram_transfer_queue.h"
 #include "registers.h"
 #include "main/data_02131330.h"

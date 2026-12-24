@@ -17,6 +17,8 @@
 #include "main/code_020d0928.h"
 #include "main/code_020d21e4.h"
 #include "tick_counter_and_alarm_init.h"
+#include "code_02080ba4.h"
+#include "code_02080b4c.h"
 
 void func_020d08e8(void) {
     struct Unk02159e38B *v1;

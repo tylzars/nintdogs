@@ -21,6 +21,8 @@
 #include "code_020c089c.h"
 #include "ov007/code_0215a0a0_ov007.h"
 #include "tick_counter_and_alarm_init.h"
+#include "code_02080ba4.h"
+#include "code_02080b4c.h"
 #include "wireless_library_init_and_messaging.h"
 #include "code_020645f0.h"
 #include "code_020649cc.h"

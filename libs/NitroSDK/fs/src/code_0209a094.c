@@ -21,6 +21,8 @@
 #include "main/code_020cfe78.h"
 #include "thread_creation_and_scheduling.h"
 #include "tick_counter_and_alarm_init.h"
+#include "code_02080ba4.h"
+#include "code_02080b4c.h"
 
 s32 func_0209a348(struct Unk021482b8 *a0) {
     struct Unk020cf4e4 *v3;

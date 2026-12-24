@@ -1,45 +1,18 @@
 #include "tick_counter_and_alarm_init.h"
+#include "code_02080ba4.h"
+#include "code_02080b4c.h"
 #include "code_0207ec80.h"
 
-OSIrqMask OS_DisableIrqMask(OSIrqMask intr);
-extern u32 OSi_VAlarmQueue[2];
-extern u32 OSi_PreviousVCount;
-extern u32 OSi_VFrameCount;
-extern u16 OSi_UseVAlarm;
-extern u32 OSi_AlarmQueue[2];
-extern u16 OSi_UseAlarm;
-extern volatile u64 gTickCount;
+u16 OSi_TimerReserved;
+u16 OSi_UseTick;
+u32 OSi_NeedResetTimer;
+volatile u64 gTickCount;
+
 void OS_SetIrqFunction(OSIrqMask intrBit, void (*function)(u32));
-extern u16 OSi_UseTick;
-extern u32 OSi_NeedResetTimer;
 OSIrqMask OS_EnableIrqMask(OSIrqMask intr);
 void OSi_EnterTimerCallback(s32 timerNo, void (*callback)(u32), s32 arg);
 u32 OS_DisableInterrupts(void);
 u32 OS_RestoreInterrupts(u32 a);
-extern u16 OSi_TimerReserved;
-
-void OS_InitVAlarm(void) {
-    if (OSi_UseVAlarm != 0) {
-        return;
-    }
-    OSi_UseVAlarm = 1;
-    OSi_VAlarmQueue[0] = 0;
-    OSi_VAlarmQueue[1] = 0;
-    OS_DisableIrqMask(4);
-    OSi_VFrameCount = 0;
-    OSi_PreviousVCount = 0;
-}
-
-void OS_InitAlarm(void) {
-    if (OSi_UseAlarm != 0) {
-        return;
-    }
-    OSi_UseAlarm = 1;
-    OSi_SetTimerReserved(1);
-    OSi_AlarmQueue[0] = 0;
-    OSi_AlarmQueue[1] = 0;
-    OS_DisableIrqMask(16);
-}
 
 void OS_InitTick(void) {
     if (OSi_UseTick != 0) {

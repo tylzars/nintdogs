@@ -36,6 +36,8 @@
 #include "main/code_020f83fc.h"
 #include "main/code_020f8f04.h"
 #include "tick_counter_and_alarm_init.h"
+#include "code_02080ba4.h"
+#include "code_02080b4c.h"
 #include "vram_transfer_queue.h"
 
 struct Unk02159eacB *data_02159eac;

@@ -38,6 +38,8 @@
 #include "ov006/code_021627e8.h"
 #include "ov006/code_021625d0.h"
 #include "tick_counter_and_alarm_init.h"
+#include "code_02080ba4.h"
+#include "code_02080b4c.h"
 
 #pragma explicit_zero_data on
 u16 data_021445dc[2] = {0, 0};

@@ -36,6 +36,8 @@
 #include "vram_transfer_queue.h"
 #include "registers.h"
 #include "tick_counter_and_alarm_init.h"
+#include "code_02080ba4.h"
+#include "code_02080b4c.h"
 
 static inline void func_020edfdc_inline(void) {
     if ((data_0214d624.mUnk_02 & 1) != 0) {

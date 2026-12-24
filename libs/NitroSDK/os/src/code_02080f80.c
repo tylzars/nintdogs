@@ -10,16 +10,13 @@
 #include "code_0205eb60.h"
 #include "code_020652a4.h"
 #include "code_02065508.h"
-#include "code_0206bf10.h"
-#include "code_0206c024.h"
-#include "code_0206c1f8.h"
+#include "code_0206bd0c.h"
 #include "code_02081aec.h"
 #include "code_02082690.h"
 #include "code_020856a8.h"
 #include "code_02085a64.h"
 #include "code_02085a98.h"
 #include "main/code_02081e6c.h"
-#include "vram_load_3d_graphics.h"
 #include "registers.h"
 
 const u8 data_0212930c[4] = {0xf, 0, 0, 0};

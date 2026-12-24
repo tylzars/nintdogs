@@ -22,6 +22,8 @@
 #include "main/code_020dbb00.h"
 #include "main/code_020e4f5c.h"
 #include "tick_counter_and_alarm_init.h"
+#include "code_02080ba4.h"
+#include "code_02080b4c.h"
 #include "main/data_02130fb0.h"
 #include "code_020142a4.h"
 #include "main/code_020208f4.h"

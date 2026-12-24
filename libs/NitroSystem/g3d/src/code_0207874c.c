@@ -22,9 +22,9 @@ BOOL getRotDataByIdx_(MtxFx33 *a0, const s16 *a1, const s16 *a2, u32 a3) {
         v5 = v2[2];
         v1[v3] = (v2[0] & 0x10) ? -0x1000 : 0x1000;
         v1[data_02129248[v3].mUnk_00] = v4;
-        v1[data_02129249[v3].mUnk_00] = v5;
-        v1[data_0212924a[v3].mUnk_00] = (v2[0] & 0x20) ? -v5 : v5;
-        v1[data_0212924b[v3].mUnk_00] = (v2[0] & 0x40) ? -v4 : v4;
+        v1[data_02129248[v3].mUnk_01[0]] = v5;
+        v1[data_02129248[v3].mUnk_01[1]] = (v2[0] & 0x20) ? -v5 : v5;
+        v1[data_02129248[v3].mUnk_01[2]] = (v2[0] & 0x40) ? -v4 : v4;
         return FALSE;
     } else {
         v2 = &a2[(a3 & 0x7fff) * 5];

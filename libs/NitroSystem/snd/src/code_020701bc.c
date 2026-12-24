@@ -1,20 +1,19 @@
 #include "code_020701bc.h"
+#include "code_020702d4.h"
 #include "code_02071254.h"
 
-extern u32 sCaptureLock;
-extern u32 sAlarmLock;
-extern u32 sChannelLock;
-extern PMSleepCallbackInfo sPreSleepCallback;
+s8 sCurDriverInfo;
+u32 sNnsSndInitialized;
+u32 sDriverInfoFirstFlag;
+PMSleepCallbackInfo sPostSleepCallback;
+PMSleepCallbackInfo sPreSleepCallback;
+
 void InitCaptureState(void);
-extern u32 sDriverInfoFirstFlag;
 void SND_Init(void);
-extern PMSleepCallbackInfo sPostSleepCallback;
 void func_02002228(PMSleepCallbackInfo *a0);
 void NNSi_SndPlayerInit(void);
 void func_020701b0(void);
 void func_02002240(PMSleepCallbackInfo *a0);
-extern s8 sCurDriverInfo;
-extern u32 sNnsSndInitialized;
 const SNDCommand *SND_RecvCommandReply(u32 flags);
 void func_02070984(void);
 BOOL SND_FlushCommand(u32 flags);
@@ -23,35 +22,6 @@ void func_02071404(void);
 s32 SND_GetCurrentCommandTag(void);
 void SND_StopTimer(u32 chBitMask, u32 capBitMask, u32 alarmBitMask, u32 flags);
 void SND_WaitForCommandProc(u32 tag);
-
-void NNS_SndUnlockCapture(u32 captures) {
-    sCaptureLock &= ~captures;
-}
-
-s32 NNS_SndAllocAlarm(void) {
-    s32 i;
-    u32 alarmBit;
-
-    alarmBit = 1;
-    for (i = 0; i < 8; i++) {
-        if (!(sAlarmLock & alarmBit)) {
-            sAlarmLock |= alarmBit;
-            return i;
-        }
-        alarmBit <<= 1;
-    }
-    return -1;
-}
-
-void NNS_SndFreeAlarm(s32 alarm) {
-    sAlarmLock &= ~(1 << alarm);
-}
-
-void NNSi_SndInitResourceMgr(void) {
-    sChannelLock = 0;
-    sCaptureLock = 0;
-    sAlarmLock = 0;
-}
 
 // Sets up the sound driver, the sleep callbacks and the resource, capture and player state once.
 void NNS_SndInit(void) {

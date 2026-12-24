@@ -8,11 +8,6 @@
 #include "code_0206b7ec.h"
 #include "code_0206b9f4.h"
 #include "code_0206bd0c.h"
-#include "code_0206bf10.h"
-#include "code_0206c024.h"
-#include "code_0206c1f8.h"
-#include "texture_and_clear_image_loading.h"
-#include "vram_load_3d_graphics.h"
 #include "code_0207cf7c.h"
 
 void (*const data_0212926c[36])() = {

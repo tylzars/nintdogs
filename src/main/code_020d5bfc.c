@@ -61,6 +61,8 @@
 #include "main/code_0211e104.h"
 #include "ov004/code_0215a0a0_ov004.h"
 #include "tick_counter_and_alarm_init.h"
+#include "code_02080ba4.h"
+#include "code_02080b4c.h"
 #include "vram_transfer_queue.h"
 
 void func_020d65a0(void) {

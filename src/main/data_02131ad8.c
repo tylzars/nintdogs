@@ -32,6 +32,8 @@
 #include "main/code_020ff908.h"
 #include "main/code_02118a30.h"
 #include "tick_counter_and_alarm_init.h"
+#include "code_02080ba4.h"
+#include "code_02080b4c.h"
 
 const struct Unk02131ad8 data_02131ad8 = {
     227,

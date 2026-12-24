@@ -2,6 +2,7 @@
 
 #include "registers.h"
 #include "code_020701bc.h"
+#include "code_020702d4.h"
 
 #define PM_PXI_TAG 8
 #define PM_SHARED_FRAME_COUNT ((vu32 *) 0x027ffc3c)

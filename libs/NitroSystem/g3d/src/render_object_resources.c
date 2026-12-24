@@ -1,6 +1,5 @@
 #include "render_object_resources.h"
-#include "code_0206c024.h"
-#include "code_0206c1f8.h"
+#include "code_0206bd0c.h"
 
 void NNS_G3dTexLoad(NNSG3dResTex *pTex, BOOL execBeginEnd) {
     u32 texSize;

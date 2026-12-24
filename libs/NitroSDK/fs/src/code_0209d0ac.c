@@ -42,6 +42,8 @@
 #include "code_02088ee4.h"
 #include "code_0208e408.h"
 #include "tick_counter_and_alarm_init.h"
+#include "code_02080ba4.h"
+#include "code_02080b4c.h"
 #include "code_02007de4.h"
 #include "main/code_020208f4.h"
 #include "code_02085d14.h"

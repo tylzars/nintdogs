@@ -31,6 +31,8 @@
 #include "code_020915a8.h"
 #include "sound_heap_allocation_and_levels.h"
 #include "tick_counter_and_alarm_init.h"
+#include "code_02080ba4.h"
+#include "code_02080b4c.h"
 
 const struct Unk0208bad4D data_0212b92c = {93,
                                            29,
