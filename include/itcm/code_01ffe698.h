@@ -64,9 +64,6 @@ struct Unk01ffe698 {
 
 void MTX_Copy44To43_(const MtxFx44 *a0, MtxFx43 *a1);
 extern const u8 data_02130dbc[][4];
-extern u8 data_02130dbd[];
-extern u8 data_02130dbe[];
-extern u8 data_02130dbf[];
 struct Unk027c0b68 {
     /* 00 */ u32 mUnk_00;
     /* 04 */ u32 mUnk_04;

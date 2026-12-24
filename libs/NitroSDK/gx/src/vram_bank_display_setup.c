@@ -1,8 +1,7 @@
 #include "vram_bank_display_setup.h"
 #include "vram_bank_display_setup_3.h"
-
-extern u16 gVramBankMasks[13];
+#include "code_02068744.h"
 
 u32 GX_GetSizeOfSubOBJ(void) {
-    return GX_GetSizeOfX_(gVramBankMasks[10]);
+    return GX_GetSizeOfX_(gVramBankMasks.mSubObj);
 }

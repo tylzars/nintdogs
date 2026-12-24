@@ -3,15 +3,9 @@
 #include "types.h"
 
 struct Unk0200cf88;
-struct Unk0202dabcY;
 struct Unk0202db08;
 struct Unk02027f7cB;
 struct Unk02139dd0;
-
-struct Unk0202dabcY {
-    /* 0 */ s8 mUnk_00;
-    /* 1 */ u8 pad_01[0x7];
-};
 
 struct Unk0202db08 {
     /* 000 */ u8 pad_00[0x8b];

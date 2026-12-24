@@ -229,7 +229,7 @@ static inline u16 func_0203913c_inline(s32 *a0, u16 a1) {
 }
 
 static inline u8 func_0203913c_inline2(struct Unk02027f7c *a0) {
-    return data_02139e0c[a0->mUnk_8d];
+    return data_02139e0c[0][a0->mUnk_8d];
 }
 
 s32 func_0203913c(void *a0, void *a1, s32 a2) {
@@ -333,7 +333,7 @@ void func_02038ce8(struct Unk02037130 *a0, Vec3 *a1, s32 *a2, s32 *a3, s32 *a4) 
                 a0->mUnk_248 = v20;
             }
             if (v20 > 0x80) {
-                a0->mUnk_a2 = data_0213b3e6[a0->mUnk_152].mUnk_00 << 1;
+                a0->mUnk_a2 = data_0213b3e0[a0->mUnk_152].mUnk_06 << 1;
                 a0->mUnk_a1 = 1;
             } else {
                 a0->mUnk_a2 = 0;
@@ -346,7 +346,7 @@ void func_02038ce8(struct Unk02037130 *a0, Vec3 *a1, s32 *a2, s32 *a3, s32 *a4) 
                 a0->mUnk_248 = v20;
             }
             if (v20 < -0x80) {
-                a0->mUnk_a2 = (data_0213b3e6[a0->mUnk_152].mUnk_00 << 1) + 1;
+                a0->mUnk_a2 = (data_0213b3e0[a0->mUnk_152].mUnk_06 << 1) + 1;
                 a0->mUnk_a1 = 2;
             } else {
                 a0->mUnk_a2 = 0;
@@ -374,7 +374,7 @@ void func_02038ce8(struct Unk02037130 *a0, Vec3 *a1, s32 *a2, s32 *a3, s32 *a4) 
         func_01ff832c((s32) (((s64) v12 * v13 + 0x800) >> 12), (Vec3 *) &a0->mUnk_18c, (Vec3 *) (&a0->mUnk_18c.mUnk_18),
                       (Vec3 *) (&a0->mUnk_18c.mUnk_18));
         *a2 = a0->mUnk_254 * -0x24;
-        a0->mUnk_a2 = data_0213b3e6[a0->mUnk_152].mUnk_00 << 1;
+        a0->mUnk_a2 = data_0213b3e0[a0->mUnk_152].mUnk_06 << 1;
         a0->mUnk_a1 = 3;
         return;
     }
@@ -388,6 +388,6 @@ void func_02038ce8(struct Unk02037130 *a0, Vec3 *a1, s32 *a2, s32 *a3, s32 *a4) 
     v10 = a0->mUnk_248;
     func_01ff832c((s32) (((s64) v9 * v10 + 0x800) >> 12), (Vec3 *) &a0->mUnk_18c, (Vec3 *) v8, (Vec3 *) v8);
     *a2 = a0->mUnk_254 * 0x24;
-    a0->mUnk_a2 = (data_0213b3e6[a0->mUnk_152].mUnk_00 << 1) + 1;
+    a0->mUnk_a2 = (data_0213b3e0[a0->mUnk_152].mUnk_06 << 1) + 1;
     a0->mUnk_a1 = 4;
 }

@@ -17,8 +17,6 @@
 #include "code_020915a8.h"
 #include "code_02098c60.h"
 
-struct Unk02154314 data_02154314;
-
 u16 data_0213ce94 = 0xf;
 
 const struct Unk0208bad4D data_0212b92c = {93,
@@ -522,7 +520,7 @@ void func_0208ad24(struct Unk0208ad24 *a0, Vec3 *a1) {
 
     v1 = data_0213cf48[a0->mUnk_24];
     if (a1 != 0) {
-        data_02154314.mUnk_00 = *a1;
+        data_02154300.mUnk_14 = *a1;
     }
     if (v1 != 0 && v1->mUnk_01 != 0xff) {
         v3 = data_02129424[data_0215422c.mUnk_18].mUnk_04;

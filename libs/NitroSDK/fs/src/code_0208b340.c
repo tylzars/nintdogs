@@ -33,7 +33,7 @@ s32 func_0208b8ac(struct Unk0208ad24 *a0, s32 a1, s32 a2, void *a3) {
     if (func_020969e4() == -0xb) {
         return -1;
     }
-    return func_0208f6b0(&data_02154308, a0->mUnk_0c[0], a1, a2, a3);
+    return func_0208f6b0(&data_02154300.mUnk_08, a0->mUnk_0c[0], a1, a2, a3);
 }
 
 s32 func_0208b81c(struct Unk0208ad24 *a0, s16 a1, void *a2) {
@@ -42,7 +42,7 @@ s32 func_0208b81c(struct Unk0208ad24 *a0, s16 a1, void *a2) {
 
     v1 = 0;
     if (func_020969e4() != -0xb) {
-        v2 = &data_0215430c;
+        v2 = &data_02154300.mUnk_0c;
         v1 = data_0215422c.mUnk_18 == 0x1f ? func_0208fb70(v2, a0->mUnk_0c[0], 9, a2)
                                            : func_0208fb70(v2, a0->mUnk_0c[0], 8, a2);
         NNS_SndPlayerWriteVariable(v2, 0, a1);
@@ -129,7 +129,7 @@ s32 func_0208b3dc(struct Unk0208ad24 *a0, s32 a1, s32 a2) {
     v6 = &data_02154350;
     v7 = &data_02154300;
     if (v3 != v1) {
-        v8 = data_02154354;
+        v8 = &data_02154350.mUnk_04;
         switch (v3) {
             case 0x21:
                 if (v4 == 0) {

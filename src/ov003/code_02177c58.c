@@ -230,7 +230,7 @@ void func_ov003_02177c58(struct Unk0200cf88 *a0, s32 a1, s32 a2, s32 a3, s32 a4,
                 return;
         }
     } else {
-        if (v2 != 0 && data_02139e0c[a0->mUnk_8d] > func_ov003_02177c58_inline2(0x14)) {
+        if (v2 != 0 && data_02139e0c[0][a0->mUnk_8d] > func_ov003_02177c58_inline2(0x14)) {
             v22 = a0->mUnk_8b;
             switch (v22) {
                 case 0:

@@ -12,8 +12,6 @@ struct Unk0207b2ccY {
     /* 38 */ u32 mUnk_38;
 };
 
-extern Vec3 data_02151ecc[][2];
-
 void func_0207ae28(MtxFx44 *a0, NNSG3dMatAnmResult *a1);
 void func_0207aea8(MtxFx44 *a0, NNSG3dMatAnmResult *a1);
 void func_0207af84(MtxFx44 *a0, NNSG3dMatAnmResult *a1);

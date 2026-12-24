@@ -436,7 +436,6 @@ extern u8 data_02139b38[];
 extern u8 data_02139b48[];
 extern u8 data_02139b58[];
 extern u8 *data_02139ce4[];
-extern struct Unk0203ec80K data_0213a47c[];
-extern struct Unk0203ec80K data_0213a484[];
+extern struct Unk0203ec80K data_0213a47c[25];
 
 void func_0203ec80(struct Unk0203ec80E *a0, s32 a1);

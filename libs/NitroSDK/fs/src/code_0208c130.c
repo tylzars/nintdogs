@@ -381,7 +381,7 @@ s32 func_0208cab8(s32 a0, s32 a1, s32 a2) {
             MI_CpuFill8(v3, 0, 0x9c4c);
             func_02098c60((u32) v3, (s32) data_02154228, 0x5d, 0, a1);
         } else {
-            v5 = (NNSSndSeqPlayer **) &data_02154358;
+            v5 = (NNSSndSeqPlayer **) &data_02154350.mUnk_08;
             NNS_SndArcPlayerStartSeqArc(v5, 0x30, 6);
             NNS_SndPlayerMoveVolume(v5, 0x7f, 0);
             NNS_SndPlayerMoveVolume(v5, 0x5f, 0x12c);
@@ -416,7 +416,7 @@ s32 func_0208c9ac(s32 a0) {
     struct NNSSndSeqPlayer **v2;
 
     v1 = &data_02154350;
-    v2 = &data_02154358;
+    v2 = &data_02154350.mUnk_08;
     if (v1->mUnk_40 != 0) {
         v1->mUnk_40 = 0;
         v1->mUnk_34 = -1;
@@ -450,7 +450,7 @@ void func_0208c6f8(void) {
     v1 = data_02154300.mUnk_00;
     v2 = 0;
     v3 = &data_02154350;
-    v4 = &data_02154358;
+    v4 = &data_02154350.mUnk_08;
     if (v1 != -1) {
         v2 = data_0213cf48[v1];
     }
@@ -576,7 +576,7 @@ void func_0208c550(s32 a0) {
         return;
     }
     func_02070f88(&v1->mUnk_08, 0);
-    v2 = (NNSSndSeqPlayer **) &data_02154358;
+    v2 = (NNSSndSeqPlayer **) &data_02154350.mUnk_08;
     NNS_SndArcPlayerStartSeqArc(v2, 0x30, 6);
     NNS_SndPlayerMoveVolume(v2, 0x7f, 0);
     NNS_SndPlayerMoveVolume(v2, 0x5f, 0x12c);
@@ -587,7 +587,7 @@ void func_0208c4fc(void) {
     struct NNSSndSeqPlayer **v2;
 
     v1 = &data_02154350;
-    v2 = &data_02154358;
+    v2 = &data_02154350.mUnk_08;
     if (v1->mUnk_44 == 0) {
         NNS_SndArcPlayerStartSeqArc(v2, 0x30, 7);
         v1->mUnk_40 = 0;
@@ -610,7 +610,7 @@ void func_0208c3e0(s32 a0, s32 a1) {
 
     v1 = a0;
     v2 = &data_02154350;
-    v3 = &data_02154358;
+    v3 = &data_02154350.mUnk_08;
     if (a1 != 0) {
         if (v2->mUnk_00) {
             func_02070f88(&v2->mUnk_00, 0);
@@ -761,16 +761,16 @@ void func_0208c198(struct Unk0208ad24 *a0) {
 }
 
 struct Unk02154300 *func_0208c130(void) {
-    func_02070efc(&data_02154308);
-    func_02070efc(&data_0215430c);
+    func_02070efc(&data_02154300.mUnk_08);
+    func_02070efc(&data_02154300.mUnk_0c);
     data_02154300.mUnk_00 = -1;
     data_02154300.mUnk_02 = 0;
     data_02154300.mUnk_04 = -1;
     data_02154300.mUnk_06 = -1;
     data_02154300.mUnk_10 = 0;
-    data_02154300.mUnk_14 = 0;
-    data_02154300.mUnk_18 = 0;
-    data_02154300.mUnk_1c = 0;
+    data_02154300.mUnk_14.x = 0;
+    data_02154300.mUnk_14.y = 0;
+    data_02154300.mUnk_14.z = 0;
     data_02154300.mUnk_24 = 0;
     data_02154300.mUnk_28 = 0;
     data_02154300.mUnk_2c = 0;

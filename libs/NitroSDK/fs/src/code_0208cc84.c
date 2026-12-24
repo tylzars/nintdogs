@@ -184,7 +184,7 @@ s32 func_0208d310(s32 a0) {
     s16 v3;
 
     v1 = &data_02154350;
-    v2 = data_02154354;
+    v2 = &data_02154350.mUnk_04;
     if (v1->mUnk_2c != 0 && *v2) {
         if (a0 == func_02070c84(v2)) {
             return 0;
@@ -306,7 +306,7 @@ s32 func_0208cf5c(s32 a0, s32 a1) {
 }
 
 void func_0208cf44(s32 a0) {
-    func_02070cec(data_02154354, a0);
+    func_02070cec(&data_02154350.mUnk_04, a0);
 }
 
 static inline s32 func_0208cc84_inline(void) {

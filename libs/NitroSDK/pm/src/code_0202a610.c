@@ -136,7 +136,7 @@ void func_0202a9cc(struct Unkov004_0216ae44 *a0) {
                     break;
                 default:
                     if (func_0202a9cc_inline2(a0) == 0) {
-                        v9 = data_0213b3e7[a0->mUnk_152].mUnk_00;
+                        v9 = data_0213b3e0[a0->mUnk_152].mUnk_07;
                         switch (v9) {
                             case 7:
                             case 9:
@@ -166,7 +166,7 @@ void func_0202a9cc(struct Unkov004_0216ae44 *a0) {
                 (v15 = b24.mUnk_00.x) < 0x6000 && v15 > -0xa000) {
                 a0->mUnk_ea = 0x4be;
             } else {
-                v16 = data_0213b3e7[a0->mUnk_152].mUnk_00;
+                v16 = data_0213b3e0[a0->mUnk_152].mUnk_07;
                 switch (v16) {
                     case 0:
                         if (a0->mUnk_ea == 0x4b8) {

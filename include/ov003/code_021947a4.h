@@ -20,8 +20,6 @@ struct Unkov003_021949dcY {
     /* e8 */ s32 mUnk_e8;
 };
 
-extern u8 data_02139e27[];
-
 void func_ov003_021947a4(struct Unk0200cf88 *a0);
 void func_ov003_021949ac(struct Unk0200cf88 *a0);
 void func_ov003_021949b8(struct Unk0200cf88 *a0);

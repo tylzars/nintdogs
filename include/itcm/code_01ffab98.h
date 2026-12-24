@@ -11,13 +11,7 @@ struct Unk01ffada4_108 {
     /* 4 */ s32 mUnk_04;
 };
 
-struct Unk01ffada4_109 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 pad_04[1];
-};
-
-extern struct Unk01ffada4_108 data_02139b98[];
-extern struct Unk01ffada4_109 data_02139b9c[];
+extern struct Unk01ffada4_108 data_02139b98[2];
 
 void func_01ffab98(s32 a0, MtxFx43 *a1);
 void func_01ffabc0(s32 a0, MtxFx43 *a1);

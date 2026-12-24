@@ -7,6 +7,8 @@
 #include "reentrant_thread_mutex.h"
 #include "thread_creation_and_scheduling.h"
 
+extern ThreadSystem gThreadSystem;
+
 void func_0207f6d8(void) {
     OSThread *v1;
 

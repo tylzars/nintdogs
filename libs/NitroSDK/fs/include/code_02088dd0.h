@@ -42,11 +42,15 @@ struct Unk02154228 {
     /* 4e30 */ s16 mUnk_4e30;
 };
 
+struct Unk02154234 {
+    /* 0 */ s16 mUnk_00[5];
+    /* a */ u16 mUnk_0a;
+};
+
 struct Unk0215422c {
     /* 00 */ NNSSndHeap *mUnk_00;
     /* 04 */ NNSSndHeap *mUnk_04;
-    /* 08 */ s16 mUnk_08[5];
-    /* 12 */ u8 pad_12[0x2];
+    /* 08 */ struct Unk02154234 mUnk_08;
     /* 14 */ s16 mUnk_14;
     /* 16 */ s16 mUnk_16;
     /* 18 */ u16 mUnk_18;

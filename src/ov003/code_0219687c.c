@@ -38,7 +38,7 @@ s32 func_ov003_02196c40(struct Unk0200cf88 *a0, s32 a1, s32 a2, struct Unk020356
         if ((u16) v2 <= 1) {
             return 0;
         }
-        v6 = func_ov003_02196c40_inline((u16) (6 - data_02139e0c[a0->mUnk_8d]) * 0x32);
+        v6 = func_ov003_02196c40_inline((u16) (6 - data_02139e0c[0][a0->mUnk_8d]) * 0x32);
         if (a0->mUnk_ea == 0x3f8) {
             v6++;
         }

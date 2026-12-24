@@ -144,7 +144,7 @@ void func_ov003_021937f4(struct Unk02014188 *a0) {
             func_0202749c(a0, -1);
             return;
         case 0:
-            if (func_ov003_021937f4_inline3((u16) (0x69 - data_02139e1e[a0->mUnk_8d] * 0x14)) != 0) {
+            if (func_ov003_021937f4_inline3((u16) (0x69 - data_02139e0c[2][a0->mUnk_8d] * 0x14)) != 0) {
                 return;
             }
             if (func_ov003_021937f4_inline3(5) == 0) {

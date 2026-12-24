@@ -21,7 +21,6 @@ struct Unk020fc574;
 struct Unk020fc584;
 struct Unk020ff1b4Y;
 struct Unk02145210;
-struct Unk02145214;
 struct Unkov001_0215c540;
 struct Unk02144f7cB;
 
@@ -84,13 +83,7 @@ struct Unk02145210 {
     /* 6 */ u8 pad_06[0x2];
 };
 
-struct Unk02145214 {
-    /* 0 */ s16 mUnk_00;
-    /* 2 */ u8 pad_02[0x6];
-};
-
 extern struct Unk02145210 data_02145210[];
-extern struct Unk02145214 data_02145214[];
 extern u16 data_02145394[];
 extern struct Unk02144f7cB data_021450cc;
 

@@ -3,6 +3,7 @@
 #include "types.h"
 #include "code_02070c3c.h"
 #include "data_02129424.h"
+#include "code_02088dd0.h"
 
 struct Unk02097a2c;
 struct Unk020992dcV;
@@ -11,7 +12,6 @@ struct Unk020992dcX;
 struct Unk020992dcY;
 struct Unk02154228;
 struct Unk0215422c;
-struct Unk02154234;
 struct Unk02154300;
 struct Unk0215433c;
 struct Unk02154350;
@@ -52,28 +52,21 @@ struct Unk020992dcX {
     /* c */ struct Unk020992dcY mUnk_0c;
 };
 
-struct Unk02154234 {
-    /* 0 */ s16 mUnk_00[5];
-    /* a */ u16 mUnk_0a;
-};
 struct Unk02154300 {
     /* 00 */ s16 mUnk_00;
     /* 02 */ s16 mUnk_02;
     /* 04 */ s16 mUnk_04;
     /* 06 */ s16 mUnk_06;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 pad_0c[1];
+    /* 08 */ struct NNSSndSeqPlayer *mUnk_08;
+    /* 0c */ struct NNSSndSeqPlayer *mUnk_0c;
     /* 10 */ struct Unk02097a2c *mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
+    /* 14 */ Vec3 mUnk_14;
     /* 20 */ s32 pad_20[1];
     /* 24 */ s32 mUnk_24;
     /* 28 */ s32 mUnk_28;
     /* 2c */ u32 mUnk_2c;
 };
 
-extern struct Unk02154234 data_02154234;
 extern struct Unk020992dcX *data_021542fc;
 extern struct Unk02154300 data_02154300;
 extern struct Unk0215433c data_0215433c;

@@ -147,7 +147,7 @@ void func_0211cb24(s32 a0) {
         return;
     }
     v1->mUnk_18 = a0;
-    data_0215a080->mUnk_12 = data_021318d4[a0].mUnk_00;
+    data_0215a080->mUnk_12 = data_021318c4[a0].mUnk_10;
     v3 = data_0213187c.mUnk_02;
     for (v2 = 0; v2 < 8; v2++) {
         v4 = 0;

@@ -14,7 +14,7 @@ static inline u16 func_0202b090_inline(u16 a0) {
 }
 
 static inline BOOL func_0202b090_inline2(struct Unk0202b090 *a0) {
-    s32 a = data_0213b3e7[a0->mUnk_152].mUnk_00;
+    s32 a = data_0213b3e0[a0->mUnk_152].mUnk_07;
 
     return a >= 1 && a <= 3;
 }

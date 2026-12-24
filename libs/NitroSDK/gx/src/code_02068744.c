@@ -1,7 +1,6 @@
 #include "code_02068744.h"
 #include "registers.h"
 
-extern VramBankMasks gVramBankMasks;
 void MI_DmaFill32(u32 dmaNo, void *dest, u32 data, u32 size);
 s32 OS_GetLockID(void);
 void func_02080ca4(void);

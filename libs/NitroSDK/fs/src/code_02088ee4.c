@@ -37,7 +37,7 @@ static inline void func_02089348_inline(s32 a0) {
     void *v2;
 
     v2 = data_0215422c.mUnk_00;
-    v1 = (enum func_02089348_enum)(s32) &data_02154234;
+    v1 = (enum func_02089348_enum)(s32) &data_0215422c.mUnk_08;
     ((struct Unk02154234 *) v1)->mUnk_00[a0] = NNS_SndHeapSaveState(v2);
     ((struct Unk02154234 *) v1)->mUnk_0a = a0;
 }
@@ -221,7 +221,7 @@ s32 func_0208927c(s32 a0) {
     s32 v2;
 
     v3 = &data_0215422c;
-    v1 = data_02154234.mUnk_00;
+    v1 = data_0215422c.mUnk_08.mUnk_00;
     for (; a0 >= 0; a0--) {
         if (v1[a0] != -1) {
             func_020721a0(v3->mUnk_00, v1[a0]);

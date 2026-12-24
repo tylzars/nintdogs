@@ -27,7 +27,7 @@ void func_0208fd18(s32 a0, s32 a1) {
 
     if (a0 == 0 && (v1 = data_0213cf48[a1]) && a1 != data_02154300.mUnk_00) {
         if (v1->mUnk_01 == 0x30 && func_0208c9ac(0x1e) != 0) {
-            NNS_SndArcPlayerStartSeqArc(&data_02154358, 0x30, 9);
+            NNS_SndArcPlayerStartSeqArc(&data_02154350.mUnk_08, 0x30, 9);
         }
         data_02154350.mUnk_36 = 1;
     }
@@ -173,7 +173,7 @@ s32 func_0208f8d0(s32 a0, s32 a1, s32 a2) {
                             break;
                         }
                     }
-                    a2 -= VEC_Distance(&data_02154314.mUnk_00, v4) >> 16;
+                    a2 -= VEC_Distance(&data_02154300.mUnk_14, v4) >> 16;
                     switch (data_0215422c.mUnk_18) {
                         case 8:
                             v3 = 2;

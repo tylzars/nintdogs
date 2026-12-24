@@ -2,19 +2,6 @@
 
 #include "types.h"
 
-extern u16 data_0214f452[];
-extern u16 data_0214f454[];
-extern u16 data_0214f456[];
-extern u16 data_0214f458[];
-extern u16 data_0214f45a[];
-extern u16 data_0214f45c[];
-extern u16 data_0214f45e[];
-extern u16 data_0214f460[];
-extern u16 data_0214f462[];
-extern u16 data_0214f464[];
-extern u16 data_0214f466[];
-extern u16 data_0214f468[];
-
 s32 func_02068d10(void);
 s32 func_02068d20(void);
 s32 func_02068d30(void);

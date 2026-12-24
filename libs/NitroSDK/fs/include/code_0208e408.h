@@ -45,7 +45,6 @@ extern u16 data_0213ceb0;
 extern s32 data_0213ceb4;
 extern struct Unk0215446c data_0215446c;
 extern struct Unk0215449c data_0215449c;
-extern struct NNSSndSeqPlayer *data_021544d4[];
 
 void func_0208e408(void);
 void func_0208e564(void *a0, s32 a1, s32 a2, s32 a3);

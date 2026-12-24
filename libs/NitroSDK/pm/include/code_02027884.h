@@ -186,7 +186,7 @@ struct Unk0213942c {
 extern u8 data_02139014[];
 extern struct Unk02139044 data_02139044[];
 extern struct Unk0213942c data_0213942c[];
-extern u8 data_02139e0c[];
+extern u8 data_02139e0c[6][9];
 
 s32 func_02027884(struct Unk02027884 *a0, struct Unk02027f7c *a1);
 void func_02027aac(struct Unk02027aac *a0, s32 a1, s32 a2);
@@ -222,6 +222,3 @@ void func_02028174(struct Unkov003_02187774 *a0);
 void func_02028184();
 void func_02028188();
 void func_0202818c(struct Unk0202818cW *a0);
-
-extern u8 data_02139e1e[];
-extern u8 data_02139e27[];

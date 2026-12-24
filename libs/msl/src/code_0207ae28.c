@@ -1,4 +1,5 @@
 #include "code_0207ae28.h"
+#include "code_0207b494.h"
 #include "code_02076b9c.h"
 #include "code_0207782c.h"
 #include "code_02079730.h"
@@ -114,9 +115,9 @@ void func_0207b09c(NNSG3dJntAnmResult *a0, void *a1, u8 *a2, u32 a3) {
         if ((v1 & 2) != 0) {
             v5 = a2[1];
             NNS_G3dRS->mIsScaleCacheOne[v5 >> 5] &= ~(1 << (v5 & 0x1f));
-            data_02151ecc[v5][0].x = v3[1].x;
-            data_02151ecc[v5][0].y = v3[1].y;
-            data_02151ecc[v5][0].z = v3[1].z;
+            data_02151ec0[v5].mUnk_0c.x = v3[1].x;
+            data_02151ec0[v5].mUnk_0c.y = v3[1].y;
+            data_02151ec0[v5].mUnk_0c.z = v3[1].z;
         }
     }
     if ((v1 & 1) != 0) {
@@ -125,7 +126,7 @@ void func_0207b09c(NNSG3dJntAnmResult *a0, void *a1, u8 *a2, u32 a3) {
         if (((1 << (v8 & 0x1f)) & NNS_G3dRS->mIsScaleCacheOne[v8 >> 5]) != 0) {
             a0->mFlag |= 8;
         } else {
-            a0->mScaleEx0 = data_02151ecc[v8][0];
+            a0->mScaleEx0 = data_02151ec0[v8].mUnk_0c;
         }
     }
     a0->mFlag |= 0x10;

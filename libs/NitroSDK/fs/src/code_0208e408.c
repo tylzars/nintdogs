@@ -466,8 +466,8 @@ void func_0208e408(void) {
     v2 = &data_02154330;
     v3 = &data_0215433c;
     func_02070efc(&v1->mUnk_00);
-    func_02070efc(data_02154354);
-    func_02070efc(&data_02154358);
+    func_02070efc(&data_02154350.mUnk_04);
+    func_02070efc(&data_02154350.mUnk_08);
     func_02070efc(&v3->mUnk_00);
     v1->mUnk_0c = 0x7f;
     v1->mUnk_1a = 0;

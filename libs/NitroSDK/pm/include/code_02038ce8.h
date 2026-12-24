@@ -9,7 +9,6 @@ struct Unk02024f08;
 struct Unk02037130;
 struct Unk02039708Y;
 struct Unk02039708Z;
-struct Unk0213b3e6;
 
 struct Unk02039708Y {
     /* 000 */ s32 pad_00[29];
@@ -31,13 +30,7 @@ struct Unk02039708Z {
     /* 20 */ s32 mUnk_20;
 };
 
-struct Unk0213b3e6 {
-    /* 0 */ s8 mUnk_00;
-    /* 1 */ u8 pad_01[0x7];
-};
-
 void MTX_RotY43_(MtxFx43 *a0, s32 a1, s32 a2);
-extern struct Unk0213b3e6 data_0213b3e6[];
 
 void func_02038ce8(struct Unk02037130 *a0, Vec3 *a1, s32 *a2, s32 *a3, s32 *a4);
 void func_020390b8(void *a0, s32 a1);

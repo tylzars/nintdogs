@@ -59,7 +59,7 @@ void func_0211d2d8(void) {
         }
     }
     if (data_0215a080->mUnk_14 != data_0215a080->mUnk_18) {
-        v5 = data_021318d4[data_0215a080->mUnk_18].mUnk_00;
+        v5 = data_021318c4[data_0215a080->mUnk_18].mUnk_10;
         if (data_0215a080->mUnk_12 != -1) {
             if (data_0215a080->mUnk_12 == v5) {
                 data_0215a080->mUnk_10 = (s16) data_0215a080->mUnk_10 + 1;
@@ -75,7 +75,7 @@ void func_0211d2d8(void) {
                 }
             }
         }
-        if (v5 != data_021318d4[data_0215a080->mUnk_14].mUnk_00) {
+        if (v5 != data_021318c4[data_0215a080->mUnk_14].mUnk_10) {
             data_0215a080->mUnk_12 = v5;
         }
         if (data_0215a080->mUnk_12 != -1) {

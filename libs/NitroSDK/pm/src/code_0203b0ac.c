@@ -645,7 +645,7 @@ void func_0203b474(struct Unk02027f7c *a0) {
             a0->mUnk_a5 = 0;
             a0->mUnk_a3 = 0;
             if (a0->mUnk_88 == data_0214da84->mUnk_07 && v2->mUnk_04 == 0) {
-                v3 = (s16) ((s32 *) &data_02139dd0)[data_0213b3e7[a0->mUnk_152].mUnk_00];
+                v3 = (s16) ((s32 *) &data_02139dd0)[data_0213b3e0[a0->mUnk_152].mUnk_07];
                 if (func_0203b474_inline2(a0)) {
                     a0->mUnk_a8 = 0;
                     a0->mUnk_112 = 0;

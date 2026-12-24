@@ -209,7 +209,7 @@ s32 func_ov003_021734f8(struct Unk0200cf88 *a0, s32 a1, s32 a2, s32 a3, s32 a4, 
     v4 = func_ov003_021734f8_inline3(a0, &b40);
     a0->mUnk_48c++;
     if (v3 == 0) {
-        v3 = a0->mUnk_48c > data_02139e1e[a0->mUnk_8d] * 0x12c;
+        v3 = a0->mUnk_48c > data_02139e0c[2][a0->mUnk_8d] * 0x12c;
     }
     if (a2 == 2 && a0->mUnk_468 != 0x64) {
         func_0208a3cc(&a0->mUnk_95c, 0x25, 1);

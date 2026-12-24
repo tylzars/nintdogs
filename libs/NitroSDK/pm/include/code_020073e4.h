@@ -5,6 +5,7 @@
 #include "main/code_020208f4.h"
 #include "code_0207cf7c.h"
 
+struct Unk0213b3e0;
 struct Unk020138fcB;
 struct Unk02007344;
 struct Unk02007494Z;
@@ -24,6 +25,17 @@ struct Unk0208a2b4;
 struct Unk020a7fdc;
 struct Unk0214d758;
 struct Unk021510a4B;
+
+struct Unk0213b3e0 {
+    /* 0 */ u16 mUnk_00;
+    /* 2 */ s16 mUnk_02;
+    /* 4 */ s8 mUnk_04;
+    /* 5 */ s8 mUnk_05;
+    /* 6 */ s8 mUnk_06;
+    /* 7 */ s8 mUnk_07;
+};
+
+extern struct Unk0213b3e0 data_0213b3e0[612];
 
 struct Unk02007494Z {
     /* 00 */ s32 pad_00[11];

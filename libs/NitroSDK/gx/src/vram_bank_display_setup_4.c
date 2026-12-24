@@ -1,12 +1,11 @@
 #include "vram_bank_display_setup_4.h"
 #include "hblank_interrupt_and_texture_palette_size.h"
-
-extern Unk02068b9c gVramBankMasks;
+#include "code_02068744.h"
 
 u32 GX_GetBankForSubBG(void) {
-    return gVramBankMasks.mUnk_12;
+    return gVramBankMasks.mSubBg;
 }
 
 u32 GX_GetBankForSubOBJ(void) {
-    return gVramBankMasks.mUnk_14;
+    return gVramBankMasks.mSubObj;
 }

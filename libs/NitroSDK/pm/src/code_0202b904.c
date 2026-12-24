@@ -59,7 +59,7 @@ void func_0202b904(struct Unk02027f7c *a0) {
         v3 = 0;
     }
     v4 = a0->mUnk_152;
-    v5 = data_0213b3e7[v4].mUnk_00;
+    v5 = data_0213b3e0[v4].mUnk_07;
     v6 = v3;
     switch (v5) {
         case 0:

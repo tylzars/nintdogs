@@ -18,6 +18,9 @@ typedef struct VramBankMasks {
     /* 16 */ u16 mSubBgExtPltt;
     /* 18 */ u16 mSubObjExtPltt;
 } VramBankMasks;
+
+extern VramBankMasks gVramBankMasks;
+
 void GXx_SetMasterBrightness_(vu16 *reg, s32 brightness);
 void GXS_SetGraphicsMode(u32 bgMode);
 void GX_SetGraphicsMode(u32 dispMode, u32 bgMode, u32 bg0As);

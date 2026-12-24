@@ -395,7 +395,7 @@ static inline void func_02089a4c_inline(s32 a0) {
     void *v2;
 
     v2 = data_0215422c.mUnk_00;
-    v1 = (enum func_02089a4c_enum)(s32) &data_02154234;
+    v1 = (enum func_02089a4c_enum)(s32) &data_0215422c.mUnk_08;
     ((struct Unk02154234 *) v1)->mUnk_00[a0] = NNS_SndHeapSaveState(v2);
     ((struct Unk02154234 *) v1)->mUnk_0a = a0;
 }
@@ -422,7 +422,7 @@ void func_02089a4c(struct Unk0207d42cB **a0) {
     v4->mUnk_14 = NNS_SndHeapSaveState(v4->mUnk_04);
     v4->mUnk_16 = -1;
     for (v3 = 0; v3 < 5; v3++) {
-        v4->mUnk_08[v3] = -1;
+        v4->mUnk_08.mUnk_00[v3] = -1;
     }
     v4->mUnk_18 = 0;
     v4->mUnk_1a = 0;

@@ -368,7 +368,7 @@ void func_ov003_021947a4(struct Unk0200cf88 *a0) {
             return;
         }
     }
-    v5 = *(data_02139e27 + a0->mUnk_8d) * 0x3c;
+    v5 = data_02139e0c[3][a0->mUnk_8d] * 0x3c;
     v6 = a0->mUnk_fc;
     if (v6 > v5) {
         func_0202749c((struct Unk02014188 *) a0, -1);
