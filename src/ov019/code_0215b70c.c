@@ -14,6 +14,26 @@
 #include "ov019/code_0215a0a0_ov019.h"
 #include "ov019/code_0215aa54.h"
 #include "ov019/code_0215ecf4.h"
+#include "ov019/code_0215c3a4.h"
+
+void (*data_ov019_0215f2f0[6])() = {func_ov019_0215c290, func_ov019_0215c28c, func_ov019_0215c218,
+                                    func_ov019_0215bee0, func_ov019_0215bedc, func_ov019_0215bed8};
+void (*data_ov019_0215f398[6])() = {func_ov019_0215c2d0, func_ov019_0215c2cc, func_ov019_0215c2c8,
+                                    func_ov019_0215c2c4, func_ov019_0215c2c0, func_ov019_0215c2bc};
+void (*data_ov019_0215f3cc[7])() = {func_ov019_0215bc78, func_ov019_0215bc74, func_ov019_0215bc70, func_ov019_0215bc6c,
+                                    func_ov019_0215bc68, func_ov019_0215bc64, func_ov019_0215bc60};
+void (*data_ov019_0215f3e8[7])() = {func_ov019_0215bc34, func_ov019_0215bc30, func_ov019_0215bc2c, func_ov019_0215bc28,
+                                    func_ov019_0215bc24, func_ov019_0215bc20, func_ov019_0215bc1c};
+void (*data_ov019_0215f420[7])() = {func_ov019_0215baa8, func_ov019_0215baa4, func_ov019_0215baa0, func_ov019_0215ba9c,
+                                    func_ov019_0215ba98, func_ov019_0215ba94, func_ov019_0215ba90};
+void (*data_ov019_0215f43c[7])() = {func_ov019_0215ba64, func_ov019_0215ba58, func_ov019_0215ba54, func_ov019_0215ba50,
+                                    func_ov019_0215ba4c, func_ov019_0215ba48, func_ov019_0215ba44};
+void (*data_ov019_0215f474[7])() = {func_ov019_0215b8c4, func_ov019_0215b8c0, func_ov019_0215b8bc, func_ov019_0215b8b8,
+                                    func_ov019_0215b8b4, func_ov019_0215b8b0, func_ov019_0215b8ac};
+void (*data_ov019_0215f4ac[7])() = {func_ov019_0215b880, func_ov019_0215b874, func_ov019_0215b870, func_ov019_0215b86c,
+                                    func_ov019_0215b868, func_ov019_0215b864, func_ov019_0215b860};
+void (*data_ov019_0215f528[8])() = {func_ov019_0215cb1c, func_ov019_0215ca4c, func_ov019_0215ca48, func_ov019_0215c88c,
+                                    func_ov019_0215c888, func_ov019_0215c884, func_ov019_0215c3a4, func_ov019_0215c3a0};
 
 void func_ov019_0215c3a0(void) {}
 

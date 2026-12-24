@@ -6,6 +6,8 @@
 #include "code_020737fc.h"
 #include "sound_fader.h"
 
+struct Unk021508e8 data_021508e8[4];
+
 void func_02073674(void) {
     s32 v2;
     s32 v3;
@@ -13,7 +15,7 @@ void func_02073674(void) {
     struct Unk021508e8 *v1;
     s32 v5;
 
-    v1 = &data_021508e8;
+    v1 = data_021508e8;
     v2 = 0;
     do {
         v3 = v1->mUnk_10c;

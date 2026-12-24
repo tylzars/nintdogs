@@ -31,6 +31,18 @@ struct Unkov019_0215f6bc *func_ov019_0215f240(void) {
     return (struct Unkov019_0215f6bc *) (&data_ov019_0215f6bc);
 }
 
+void (*data_ov019_0215f278[6])() = {func_ov019_0215ed30, func_ov019_0215ed2c, func_ov019_0215ed28,
+                                    func_ov019_0215ed24, func_ov019_0215ed20, func_ov019_0215ed1c};
+u8 data_ov019_0215f5f0[24] = "/Field/Test_Room.nsbmd";
+u8 data_ov019_0215f608[28] = "/Item/Model/Bwlg_b_a.nsbmd";
+u8 data_ov019_0215f624[28] = "/Item/Model/cube_a.nsbmd";
+u8 data_ov019_0215f640[28] = "/Item/Model/domino_a.nsbmd";
+u8 data_ov019_0215f65c[28] = "/Item/Model/hoop_a.nsbmd";
+u8 data_ov019_0215f678[24] = "/Shadow/Dg_shadow.nsbmd";
+struct Unk020ca3a8 *data_ov019_0215f6b4;
+struct Unkov019_0215ee18Z *data_ov019_0215f6b8;
+struct Unkov019_0215ef64U data_ov019_0215f6bc;
+
 void func_ov019_0215f23c(void) {}
 
 struct Unk02159e2c *func_ov019_0215ef64(void *a0) {

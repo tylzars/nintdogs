@@ -21,6 +21,16 @@
 #include "main/code_02103240.h"
 #include "screen_data_unpack.h"
 
+u8 data_021452a0[20] = "/soft_keyboard_jp";
+u8 data_021452b4[20] = "/soft_keyboard_jp";
+u8 data_021452c8[20] = "/soft_keyboard_us";
+u8 data_021452dc[20] = "/soft_keyboard_us";
+u8 data_021452f0[20] = "/soft_keyboard_us";
+u8 data_02145304[20] = "/soft_keyboard_euro";
+u8 data_02145318[20] = "/soft_keyboard_mark";
+u8 data_0214532c[20] = "/soft_keyboard_mark";
+u8 *data_02145340[8] = {data_021452c8, data_021452dc, data_021452f0, data_021452a0,
+                        data_021452b4, data_02145304, data_02145318, data_0214532c};
 u8 data_021453cc[8] = "%s.bnbl";
 u8 data_021453d4[8] = "%s.bncl";
 u8 data_021453dc[8] = "%s.bnll";
@@ -70,7 +80,7 @@ void func_020fdfd4(struct Unk020fd7f4 *a0, s32 a1, s32 a2) {
     if (a2 != 0) {
         func_020f4e40();
     }
-    v2 = data_02145340[a1];
+    v2 = (s32) data_02145340[a1];
     func_0205ece8(b4, 0x40, data_021453cc, v2);
     func_0205ece8(b68, 0x40, data_021453d4, v2);
     func_0205ece8(b132, 0x40, data_021453dc, v2);

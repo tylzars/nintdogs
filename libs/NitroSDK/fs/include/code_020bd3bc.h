@@ -60,11 +60,18 @@ struct Unk020be518Z {
 };
 
 struct Unk020bf57c {
-    /* 00 */ s32 pad_00[4];
+    /* 00 */ void *mUnk_00;
+    /* 04 */ u32 mUnk_04;
+    /* 08 */ u16 mUnk_08;
+    /* 0a */ u16 mUnk_0a;
+    /* 0c */ u32 mUnk_0c;
     /* 10 */ u16 mUnk_10;
-    /* 12 */ u8 pad_12[0x22];
+    /* 12 */ u8 pad_12[0x6];
+    /* 18 */ u32 mUnk_18;
+    /* 1c */ u8 pad_1c[0x18];
     /* 34 */ u16 mUnk_34;
     /* 36 */ u16 mUnk_36;
+    /* 38 */ u8 pad_38[0x8];
 };
 
 struct Unk020bfff4 {

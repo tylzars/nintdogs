@@ -158,7 +158,7 @@ struct Unkov006_02160774_109 {
     /* 2c */ struct Unkov006_02160774_108 *mUnk_2c;
 };
 
-extern s32 data_ov006_02163eb8;
+extern char *data_ov006_02163eb8;
 extern u8 data_ov006_02163ebc[];
 extern u8 data_ov006_02163ed4[];
 extern struct Unk020ca4f4 *data_ov006_02164260;

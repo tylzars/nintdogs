@@ -12,6 +12,7 @@
 
 u32 data_0214cbc4;
 u32 data_0214cbc8;
+CartridgeHeaderBuffer data_0214cbe0;
 
 void InitCartridge(void) {
     if (data_0214cbc8 != 0) {

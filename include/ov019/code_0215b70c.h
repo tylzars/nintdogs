@@ -147,15 +147,15 @@ struct Unkov019_0215c378 {
     /* 1e */ s16 mUnk_1e;
 };
 
-extern s32 (*data_ov019_0215f2f0[])();
-extern s32 (*data_ov019_0215f398[])();
-extern s32 (*data_ov019_0215f3cc[])();
-extern s32 (*data_ov019_0215f3e8[])();
-extern s32 (*data_ov019_0215f420[])();
-extern s32 (*data_ov019_0215f43c[])();
-extern s32 (*data_ov019_0215f474[])();
-extern s32 (*data_ov019_0215f4ac[])();
-extern s32 (*data_ov019_0215f528[])();
+extern void (*data_ov019_0215f2f0[])();
+extern void (*data_ov019_0215f398[])();
+extern void (*data_ov019_0215f3cc[])();
+extern void (*data_ov019_0215f3e8[])();
+extern void (*data_ov019_0215f420[])();
+extern void (*data_ov019_0215f43c[])();
+extern void (*data_ov019_0215f474[])();
+extern void (*data_ov019_0215f4ac[])();
+extern void (*data_ov019_0215f528[])();
 
 void func_ov019_0215b70c(struct Unkov019_0215ad78 *a0);
 void func_ov019_0215b838(struct Unkov019_0215b838 *a0);

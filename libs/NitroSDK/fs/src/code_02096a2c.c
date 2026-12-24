@@ -36,6 +36,7 @@ s32 data_02154a08;
 s32 data_02154a0c;
 s32 data_02154a10;
 MICAutoParam data_02154a14;
+struct Unk02154a30 data_02154a30;
 s16 data_02154a36[501];
 
 static inline void func_02096a6c_inline(void) {

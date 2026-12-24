@@ -8,7 +8,7 @@ struct Unk020d154c;
 struct Unk020edc34;
 
 s32 OS_GetLockID(void);
-extern struct Unk020edc34 *data_02143c0c;
+extern s32 data_02143c0c;
 extern void *data_02159e3c;
 
 void *func_020d0928(s32 a0);
@@ -21,7 +21,7 @@ s32 func_020d1100(s32 a0);
 s32 func_020d1124(void);
 s32 func_020d1144(void);
 s32 func_020d1164(void *a0, s32 a1, s32 a2);
-struct Unk020edc34 *func_020d128c(void);
+s32 func_020d128c(void);
 s32 func_020d129c(void);
 void func_020d12b0(struct Unk0207d42cB **a0);
 void func_020d131c(struct Unk0207d42cB **a0);

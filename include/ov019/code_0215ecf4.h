@@ -55,7 +55,7 @@ struct Unkov019_0215ef64W {
 };
 
 extern struct Unkov019_0215ef64W data_02125264;
-extern s32 (*data_ov019_0215f278[])();
+extern void (*data_ov019_0215f278[])();
 extern u8 data_ov019_0215f5f0[];
 extern u8 data_ov019_0215f608[];
 extern u8 data_ov019_0215f624[];

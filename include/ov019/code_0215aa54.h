@@ -358,13 +358,13 @@ struct Unkov019_0215f6bc {
     /* cc */ s32 mUnk_cc[1];
 };
 
-extern s32 (*data_ov019_0215f3b0[])();
-extern s32 (*data_ov019_0215f404[])();
-extern s32 (*data_ov019_0215f458[])();
-extern s32 (*data_ov019_0215f490[])();
-extern s32 (*data_ov019_0215f548[])();
-extern s32 (*data_ov019_0215f580[])();
-extern s32 (*data_ov019_0215f5b8[])();
+extern void (*data_ov019_0215f3b0[])();
+extern void (*data_ov019_0215f404[])();
+extern void (*data_ov019_0215f458[])();
+extern void (*data_ov019_0215f490[])();
+extern void (*data_ov019_0215f548[])();
+extern void (*data_ov019_0215f580[])();
+extern void (*data_ov019_0215f5b8[])();
 extern struct Unk020ca3a8 *data_ov019_0215f6a0;
 extern struct Unk020ca3a8 *data_ov019_0215f6a4;
 extern struct Unk020ca3a8 *data_ov019_0215f6a8;

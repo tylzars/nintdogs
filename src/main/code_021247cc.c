@@ -21,6 +21,7 @@
 #include "main/code_02124520.h"
 #include "ov004/code_0215a0a0_ov004.h"
 
+const struct Unk02131aa0 data_02131aa0[4] = {{{0, 1, 2}}, {{3, 4, 5}}, {{6, 7, 8}}, {{9, 10, 11}}};
 const s32 data_02131acc[3] = {0x829, 0xa3d, 0x9c3};
 
 void func_02124c80(struct Unk020a7924 *a0, struct Unk0207d42cB **a1) {
@@ -152,12 +153,12 @@ void func_021248fc(struct Unk021247cc *a0) {
     s32 v3;
     s32 v4;
     u8 *v5;
-    struct Unk02131aa0 *v1;
-    struct Unk02131aa0 *v6;
+    const struct Unk02131aa0 *v1;
+    const struct Unk02131aa0 *v6;
     s32 v7;
     s32 v8;
 
-    v1 = &data_02131aa0;
+    v1 = data_02131aa0;
     v2 = 0;
     v3 = 0;
     do {
@@ -171,7 +172,7 @@ void func_021248fc(struct Unk021247cc *a0) {
         return;
     }
     v5 = data_02131a88;
-    v6 = &data_02131aa0;
+    v6 = data_02131aa0;
     v7 = 0;
     do {
         v8 = func_020cd92c(a0->mUnk_0c, *v5)->mUnk_14;

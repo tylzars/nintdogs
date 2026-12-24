@@ -50,6 +50,7 @@ u8 data_021451d0[16] = "/dc_end.NCLR";
 u8 data_021451e0[16] = "/dc_end_4.NCGR";
 u8 data_021451f0[16] = "/dc_end_4.NSCR";
 u8 data_02145200[16] = "/dc_end_4.NSCR";
+struct Unk02145210 data_02145210[8] = {{1, 0}, {1, 1}, {1, 2}, {1, 3}, {1, 4}, {0, 0}, {0, 1}, {0, 2}};
 u8 data_02145250[16] = "clock3D_a%02d";
 u8 data_02145260[16] = "clock3D_d%02d";
 u8 data_02145270[4] = "ogC";
@@ -124,9 +125,9 @@ s32 func_020fc3f4(struct Unk020fc3f4 *a0, struct Unk0207d42cB **a1, s32 a2) {
     a0->mUnk_00 = a2;
     v1 = (*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00->mUnk_1113c.mUnk_00;
     if (data_02145210[v1].mUnk_00 != 0) {
-        func_0205ece8(b0, 0x40, data_02145250, data_02145214[v1].mUnk_00);
+        func_0205ece8(b0, 0x40, data_02145250, data_02145210[v1].mUnk_04);
     } else {
-        func_0205ece8(b0, 0x40, data_02145260, data_02145214[v1].mUnk_00);
+        func_0205ece8(b0, 0x40, data_02145260, data_02145210[v1].mUnk_04);
     }
     func_020ff29c(b64, 0x40, b0);
     v2 = (FSArchive *) func_020c78f4(a1, data_02145270, b64);

@@ -4,6 +4,7 @@
 
 s16 data_0214f57c;
 s16 data_0214f580;
+Unk0206dc00F gBlockTransfer;
 
 void func_02070164(void) {
     gRequestId = 0;
@@ -30,5 +31,5 @@ void *func_02070118(void) {
 }
 
 Unk0206dc00E *func_0207010c(void) {
-    return &data_0214f624;
+    return &gBlockTransfer.mUnk_9c;
 }

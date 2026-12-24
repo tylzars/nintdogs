@@ -799,7 +799,7 @@ struct Unk02140fe8 {
     /* 0c */ FSArchive *mUnk_0c;
     /* 10 */ FSArchive *mUnk_10;
     /* 14 */ struct Unk02140fe8 *mUnk_14;
-    /* 18 */ struct Unk02140fe8 *mUnk_18;
+    /* 18 */ u8 *mUnk_18;
 };
 
 struct Unk02145f98B {

@@ -27,6 +27,9 @@
 #include "main/code_020cba04.h"
 #include "main/code_020d21e4.h"
 
+u16 data_ov027_0215a628[16] = {0, 0, 0x1f, 0x3e0, 0x7c00};
+struct Unkov027_0215a308Y *data_ov027_0215a660;
+
 void func_ov027_0215a5fc(void) {}
 
 void *func_ov027_0215a52c(struct Unk0207d42cB **a0) {
@@ -115,15 +118,16 @@ void func_ov027_0215a308(void) {
 }
 
 void func_ov027_0215a24c(void) {
-    struct Unk020861a4Z v1;
-    struct Unk020861a4Z v2;
     u8 b28[24];
 
     func_020ca618((struct Unk02159e2c *) data_ov027_0215a660->mUnk_00);
-    v1 = *(struct Unk020861a4Z *) data_ov027_0215a600;
-    v2 = *(struct Unk020861a4Z *) data_ov027_0215a604;
-    func_020cacf0(b28, data_02159e5c, data_ov027_0215a660->mUnk_04, v1, v2, 1, 1,
-                  func_020cbbe8((struct Unk020cb9f8 *) data_02159e30->mUnk_28, 0x27d8, 0), 1, 0);
+    {
+        const struct Unk020861a4Z v1 = {0x80};
+        const struct Unk020861a4Z v2 = {0xa};
+
+        func_020cacf0(b28, data_02159e5c, data_ov027_0215a660->mUnk_04, v1, v2, 1, 1,
+                      func_020cbbe8((struct Unk020cb9f8 *) data_02159e30->mUnk_28, 0x27d8, 0), 1, 0);
+    }
 }
 
 void func_ov027_0215a204(void) {
@@ -136,8 +140,6 @@ void func_ov027_0215a204(void) {
 
 s32 func_ov027_0215a0a0(void) {
     s32 v1;
-    struct Unk020861a4Z v2;
-    struct Unk020861a4Z v3;
     u8 b28[24];
     struct Unk02007344 *v7;
 
@@ -147,10 +149,13 @@ s32 func_ov027_0215a0a0(void) {
     do {
         func_0200412c();
         func_020ca618((struct Unk02159e2c *) data_ov027_0215a660->mUnk_00);
-        v2 = *(struct Unk020861a4Z *) data_ov027_0215a620;
-        v3 = *(struct Unk020861a4Z *) data_ov027_0215a624;
-        func_020cacf0(b28, data_02159e5c, data_ov027_0215a660->mUnk_04, v2, v3, 1, 1,
-                      func_020cbbe8((struct Unk020cb9f8 *) data_02159e30->mUnk_28, 0x27d8, 0), 1, 0);
+        {
+            struct Unk020861a4Z v2 = {0x80};
+            struct Unk020861a4Z v3 = {0xa};
+
+            func_020cacf0(b28, data_02159e5c, data_ov027_0215a660->mUnk_04, v2, v3, 1, 1,
+                          func_020cbbe8((struct Unk020cb9f8 *) data_02159e30->mUnk_28, 0x27d8, 0), 1, 0);
+        }
         if (func_02003a00() != 0 && (u16) (data_0214d5fc.mUnk_00 & 8) != 0) {
             v1 = 0;
         }

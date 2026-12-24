@@ -129,8 +129,8 @@ struct Unkov019_0215ecb4 {
     /* 1e */ s16 mUnk_1e;
 };
 
-extern s32 (*data_ov019_0215f2d8[])();
-extern s32 (*data_ov019_0215f4c8[])();
+extern void (*data_ov019_0215f2d8[])();
+extern void (*data_ov019_0215f4c8[])();
 
 void func_ov019_0215e5c8(void);
 void func_ov019_0215e5cc(struct Unkov019_0215e5ccY *a0);

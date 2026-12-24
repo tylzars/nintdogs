@@ -3,6 +3,8 @@
 #include "code_02008d74.h"
 #include "code_0207a970.h"
 #include "code_0207a9f8.h"
+#include "code_0207aa7c.h"
+#include "code_0207bbf4.h"
 #include "code_0207ae28.h"
 #include "code_0207b494.h"
 #include "code_02077618.h"
@@ -21,6 +23,12 @@ NNSG3dGetJointScale data_0213cb74[3] = {
     (NNSG3dGetJointScale) NNSi_G3dGetJointScaleBasic,
     (NNSG3dGetJointScale) func_0207b09c,
     (NNSG3dGetJointScale) func_0207b494,
+};
+void (*data_0213cb80[4])(NNSG3dMatAnmResult *) = {
+    (void (*)(NNSG3dMatAnmResult *)) func_0207aa7c,
+    (void (*)(NNSG3dMatAnmResult *)) func_0207b2cc,
+    (void (*)(NNSG3dMatAnmResult *)) func_0207b804,
+    (void (*)(NNSG3dMatAnmResult *)) func_0207be8c,
 };
 NNSG3dMatAnmResult data_021510c0[64];
 

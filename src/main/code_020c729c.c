@@ -30,6 +30,9 @@
 #include "rom_archive_init_and_callbacks.h"
 #include "sound_archive_open_and_lookup.h"
 
+char *data_02140d40[9] = {"HO0", "HO1", "HO2", "HO3", "HO4", "HO5", "HO6", "HO7", "HO8"};
+char *data_02140d64[9] = {"ninview.narc",  "gametitle.narc", "contact.narc", "compe.narc",  "ogtest.narc",
+                          "eyecatch.narc", "objtest.narc",   "agility.narc", "dogshow.narc"};
 u8 data_02140f44[4] = "%s";
 u8 data_02140f48[16] = "/Field/%s.nsbma";
 u8 data_02140f58[24] = "/Field/Kennel_1.nsbca";
@@ -39,6 +42,7 @@ u8 data_02140f98[20] = "/Field/%s_%s.nsbmd";
 u8 data_02140fac[16] = "/Field/%s.nsbmd";
 u8 data_02140fbc[20] = "/System/system.ini";
 u8 data_02140fd0[24] = "/System/buildtime.txt";
+u8 data_02140fe8[16] = "nazo version";
 u8 data_02140ff8[8] = "%s:%s";
 u8 data_02141000[16] = "/Scene/%s_%s";
 u8 data_02141010[12] = "/Scene/%s";
@@ -271,7 +275,7 @@ void func_020c77e0(s32 *a0, s32 a1) {
     FSFile b68;
 
     data_02158ac8.mUnk_00->mUnk_08 = a1;
-    v1 = data_02140d64[a1];
+    v1 = (s32) data_02140d64[a1];
     v2 = K0;
     if (v2 != 0) {
         func_0205ece8(b4, 0x40, data_02141000, v2, v1);
@@ -358,14 +362,14 @@ struct Unk02140fe8 *func_020c75d0(s32 *a0) {
         v7 = func_020038a8(a0, v6);
         func_02087e70(&b68, v7, v6);
         FS_CloseFile(&b68);
-        v1->mUnk_18 = v7;
+        v1->mUnk_18 = (u8 *) v7;
         v10 = (u8 *) v7;
         while (*v10 != 0xd && *v10 != 0) {
             v10++;
         }
         *v10 = 0;
     } else {
-        v1->mUnk_18 = &data_02140fe8;
+        v1->mUnk_18 = data_02140fe8;
     }
     data_02158ac8.mUnk_00 = v1;
     return &data_02158ac8;

@@ -49,12 +49,12 @@ struct Unkov019_0215dce0 {
     /* 1e */ s16 mUnk_1e;
 };
 
-extern s32 (*data_ov019_0215f290[])();
-extern s32 (*data_ov019_0215f308[])();
-extern s32 (*data_ov019_0215f320[])();
-extern s32 (*data_ov019_0215f338[])();
-extern s32 (*data_ov019_0215f350[])();
-extern s32 (*data_ov019_0215f380[])();
+extern void (*data_ov019_0215f290[])();
+extern void (*data_ov019_0215f308[])();
+extern void (*data_ov019_0215f320[])();
+extern void (*data_ov019_0215f338[])();
+extern void (*data_ov019_0215f350[])();
+extern void (*data_ov019_0215f380[])();
 
 void func_ov019_0215d830(struct Unkov019_0215ad78 *a0, s32 *a1);
 void func_ov019_0215d9f4(struct Unkov019_0215d9f4 *a0);

@@ -28,6 +28,7 @@ u8 data_ov022_0215a760[24] = "/Field/RD_road_vr.nsbmd";
 u8 data_ov022_0215a778[24] = "/Field/RD_block_a.nsbmd";
 u8 data_ov022_0215a790[24] = "/Field/RD_block_b.nsbmd";
 u8 data_ov022_0215a7a8[24] = "/Field/RD_road_a.nsbta";
+struct Unkov022_0215a7c0B *data_ov022_0215a7c0;
 
 void func_ov022_0215a728(void) {}
 

@@ -11,6 +11,7 @@
 #include "main/code_020d154c.h"
 #include "main/code_020d21e4.h"
 
+s32 data_02143c0c = 1;
 void *data_02159e3c;
 
 static inline void func_020d135c_inline(struct Unk020d0cc8B *p) {
@@ -68,7 +69,7 @@ s32 func_020d129c(void) {
     return data_02159e38->mUnk_00;
 }
 
-struct Unk020edc34 *func_020d128c(void) {
+s32 func_020d128c(void) {
     return data_02143c0c;
 }
 

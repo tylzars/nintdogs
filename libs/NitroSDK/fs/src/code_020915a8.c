@@ -34,6 +34,7 @@
 
 const u8 data_0212941c[8] = {1, 2, 3, 4, 5, 0, 0, 0};
 const u8 data_0212bae4[8] = {0x53, 0x54, 0x57, 0x58, 0x55, 0x56, 0x55, 0x55};
+char *data_0213cf14[5] = {"musicbox_dog", "musicbox_mario", "musicbox_puppy", "musicbox_grain_rec", "musicbox_dummy"};
 u8 data_0213cf28[16] = "/Audio/%s.mbox";
 u8 data_0213cf38[16] = "/Audio/%s.mbox";
 

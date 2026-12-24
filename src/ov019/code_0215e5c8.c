@@ -11,6 +11,11 @@
 #include "ov019/code_0215aa54.h"
 #include "ov019/code_0215ecf4.h"
 
+void (*data_ov019_0215f2d8[6])() = {func_ov019_0215ecf0, func_ov019_0215ecec, func_ov019_0215ece8,
+                                    func_ov019_0215ece4, func_ov019_0215ece0, func_ov019_0215ecdc};
+void (*data_ov019_0215f4c8[8])() = {func_ov019_0215eac0, func_ov019_0215eaa8, func_ov019_0215ea34, func_ov019_0215e9e8,
+                                    func_ov019_0215e9d0, func_ov019_0215e9b8, func_ov019_0215e994, func_ov019_0215e97c};
+
 void func_ov019_0215ecf0(void) {}
 
 void func_ov019_0215ecec(void) {}

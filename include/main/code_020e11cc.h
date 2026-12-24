@@ -95,7 +95,25 @@ struct Unk02144484B {
 };
 
 extern const u16 data_021315a4[];
-extern struct Unk02144484B *data_02144484[];
+extern s32 data_021445f8[];
+extern s32 data_02144604[];
+extern s32 data_02144610[];
+extern s32 data_0214461c[];
+extern s32 data_02144628[];
+extern s32 data_02144634[];
+extern s32 data_02144640[];
+extern s32 data_0214464c[];
+extern s32 data_02144658[];
+extern s32 data_02144664[];
+extern s32 data_02144670[];
+extern s32 data_0214467c[];
+extern s32 data_02144688[];
+extern s32 data_02144694[];
+extern s32 data_021446a0[];
+extern const struct Unk02144484B data_021315ac;
+extern const struct Unk02144484B data_021315c0;
+extern const struct Unk02144484B data_021315d4;
+extern const struct Unk02144484B *data_02144484[];
 
 void func_020e11cc(void);
 void func_020e1324(void);

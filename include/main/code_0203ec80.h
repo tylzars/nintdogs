@@ -492,7 +492,9 @@ struct Unk0203ec80J {
 
 struct Unk0203ec80K {
     /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 pad_04[3];
+    /* 4 */ s32 mUnk_04;
+    /* 8 */ s32 mUnk_08;
+    /* c */ s32 mUnk_0c;
 };
 
 struct Unk0203ec80E {

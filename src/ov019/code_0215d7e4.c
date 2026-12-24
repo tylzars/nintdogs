@@ -1,5 +1,8 @@
 #include "ov019/code_0215d7e4.h"
 
+void (*data_ov019_0215f2a8[6])() = {func_ov019_0215d82c, func_ov019_0215d828, func_ov019_0215d824,
+                                    func_ov019_0215d820, func_ov019_0215d81c, func_ov019_0215d818};
+
 void func_ov019_0215d82c(void) {}
 
 void func_ov019_0215d828(void) {}

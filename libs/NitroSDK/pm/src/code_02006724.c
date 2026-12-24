@@ -21,6 +21,7 @@
 #include "code_02073968.h"
 #include "code_02073acc.h"
 #include "code_0207c208.h"
+#include "code_0206b374.h"
 #include "fixed_divide_and_square_root.h"
 #include "graphic_resource_unpack.h"
 #include "hblank_interrupt_and_texture_palette_size.h"
@@ -35,6 +36,7 @@
 #include "vram_bank_display_setup.h"
 #include "vram_bank_display_setup_4.h"
 
+void (*const data_02124d2c[4])(void *, s32, u32) = {func_0206b64c, func_0206b57c, func_0206b4ac, func_0206b3dc};
 u8 data_02134f6c[12] = "UNKNOWN ";
 u8 data_02134f78[12] = "NONE    ";
 struct Unk02003798 *data_0214d62c;
@@ -50,7 +52,7 @@ s32 func_02007344(struct Unk02007344 *a0, s32 a1, s32 a2) {
     s32 v9;
     s32 v6;
     s32 v5;
-    s32 (*v8)();
+    void (*v8)(void *, s32, u32);
 
     v1 = a1 + (a2 << 5);
     v2 = a0->mUnk_00;
@@ -62,7 +64,7 @@ s32 func_02007344(struct Unk02007344 *a0, s32 a1, s32 a2) {
     if (v5 <= 0) {
         return v6;
     }
-    v8 = data_02124d2c.mUnk_08;
+    v8 = data_02124d2c[2];
     do {
         v8(v2, v4, v6);
         v9 = a0->mUnk_06;

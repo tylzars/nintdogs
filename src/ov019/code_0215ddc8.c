@@ -6,6 +6,10 @@
 #include "itcm/code_01ff8058.h"
 #include "matrix_4x3_basic_2.h"
 #include "ov019/code_0215aa54.h"
+#include "ov019/code_0215e5c8.h"
+
+void (*data_ov019_0215f4e8[8])() = {func_ov019_0215e950, func_ov019_0215e94c, func_ov019_0215e8d4, func_ov019_0215e6d8,
+                                    func_ov019_0215e6d4, func_ov019_0215e6d0, func_ov019_0215e5cc, func_ov019_0215e5c8};
 
 static inline void func_ov019_0215ddc8_inline(Vec3 *a0, s32 a1, s32 a2, s32 a3) {
     a0->x = a1;

@@ -26,6 +26,7 @@
 #include "main/code_020ca3a8.h"
 #include "ov006/code_02161f1c.h"
 
+char *data_ov006_02163eb8 = "NAG";
 u8 data_ov006_02163ebc[24] = "%s:Ag_Hurdle_a.nsbmd";
 u8 data_ov006_02163ed4[20] = "%s:Ag_Bar_a.nsbmd";
 

@@ -9,6 +9,19 @@
 #include "ov019/code_0215aa54.h"
 #include "ov019/code_0215ecf4.h"
 
+void (*data_ov019_0215f290[6])() = {func_ov019_0215dbb8, func_ov019_0215dbb4, func_ov019_0215dbb0,
+                                    func_ov019_0215dbac, func_ov019_0215dba8, func_ov019_0215dba4};
+void (*data_ov019_0215f308[6])() = {func_ov019_0215dbf8, func_ov019_0215dbf4, func_ov019_0215dbf0,
+                                    func_ov019_0215dbec, func_ov019_0215dbe8, func_ov019_0215dbe4};
+void (*data_ov019_0215f320[6])() = {func_ov019_0215da70, func_ov019_0215da6c, func_ov019_0215da68,
+                                    func_ov019_0215da64, func_ov019_0215da60, func_ov019_0215da5c};
+void (*data_ov019_0215f338[6])() = {func_ov019_0215da30, func_ov019_0215da2c, func_ov019_0215da28,
+                                    func_ov019_0215da24, func_ov019_0215da20, func_ov019_0215da1c};
+void (*data_ov019_0215f350[6])() = {func_ov019_0215dcdc, func_ov019_0215dcd8, func_ov019_0215dcd4,
+                                    func_ov019_0215dcd0, func_ov019_0215dccc, func_ov019_0215dcc8};
+void (*data_ov019_0215f380[6])() = {func_ov019_0215dd1c, func_ov019_0215dd18, func_ov019_0215dd14,
+                                    func_ov019_0215dd10, func_ov019_0215dd0c, func_ov019_0215dd08};
+
 void func_ov019_0215dd20(struct Unkov019_0215ad78 *a0) {
     struct Unkov019_0215ad78B *v1;
     struct Unkov019_0215ad78B *v2;

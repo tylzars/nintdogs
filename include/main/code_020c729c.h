@@ -28,8 +28,8 @@ struct Unk02130fb0 {
 };
 
 extern struct Unk02130fb0 data_02130fb0[];
-extern s32 data_02140d40[];
-extern s32 data_02140d64[];
+extern char *data_02140d40[];
+extern char *data_02140d64[];
 extern u8 data_02140f44[];
 extern u8 data_02140f48[];
 extern u8 data_02140f58[];
@@ -39,7 +39,7 @@ extern u8 data_02140f98[];
 extern u8 data_02140fac[];
 extern u8 data_02140fbc[];
 extern u8 data_02140fd0[];
-extern struct Unk02140fe8 data_02140fe8;
+extern u8 data_02140fe8[];
 extern u8 data_02140ff8[];
 extern u8 data_02141000[];
 extern u8 data_02141010[];

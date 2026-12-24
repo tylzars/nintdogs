@@ -31,7 +31,8 @@ struct Unk02159ea8B {
     /* 4 */ s16 mUnk_04;
 };
 
-extern struct Unk020bf57c data_0212c5c8;
+extern const struct Unk020bf57c data_0212c5c8;
+extern u8 data_02156f0c[];
 extern struct Unk02140bbc data_02140bbc;
 extern struct Unk02159ea8B *data_02159ea8;
 

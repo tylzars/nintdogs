@@ -27,6 +27,7 @@ u16 data_0214487c[2] = {0, 0xffff};
 u16 data_02144880[2] = {3, 0xffff};
 u16 data_02144884[2] = {2, 0xffff};
 u16 data_02144888[6] = {0, 1, 2, 3, 4, 0xffff};
+struct Unk021448c8 data_021448c8[5] = {{9, 4, 0x580}, {8, 3, 0x581}, {7, 2, 0x582}, {6, 1, 0x583}, {5, 0, 0x584}};
 u8 data_02144944[16] = "/ht_map_00.bnbl";
 u8 data_02144954[16] = "/ht_map_00.bncl";
 u8 data_02144964[16] = "/ht_map_00.bnll";
@@ -229,7 +230,7 @@ void func_020ef4fc(struct Unk020efe44 *a0) {
     func_020ed59c(2, 0, 0);
     func_020f2774();
     v7 = 0;
-    v8 = &data_021448c8;
+    v8 = data_021448c8;
     v9 = 0;
     v10 = 0;
     v11 = 0;
