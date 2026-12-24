@@ -137,6 +137,10 @@ src/ov003/code_02172e74.c:
     .text       start:0x02172e74 end:0x021734f8
 
 // provisional: file name and boundaries
+src/ov003/code_021734f8.c:
+    .text       start:0x021734f8 end:0x021742f0
+
+// provisional: file name and boundaries
 src/ov003/code_021742f0.c:
     .text       start:0x021742f0 end:0x021747b4
 

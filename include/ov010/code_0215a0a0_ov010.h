@@ -13,12 +13,12 @@ struct Unkov010_0215a190B {
     /* 690 */ u16 *mUnk_690[20];
     /* 6e0 */ u16 *mUnk_6e0;
     /* 6e4 */ u16 *mUnk_6e4;
-    /* 6e8 */ u8 pad_6e8[0x50];
+    /* 6e8 */ s32 mUnk_6e8[20];
     /* 738 */ s32 mUnk_738;
     /* 73c */ s32 mUnk_73c;
     /* 740 */ s32 mUnk_740;
     /* 744 */ s32 mUnk_744;
-    /* 748 */ struct Unkov010_0215a190B *mUnk_748;
+    /* 748 */ s32 mUnk_748;
 };
 
 struct Unkov010_0215ba80 {

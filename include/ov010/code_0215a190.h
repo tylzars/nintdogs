@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-s32 func_ov010_0215a190(void);
+void func_ov010_0215a190(void);

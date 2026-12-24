@@ -42,7 +42,7 @@ s32 func_02099868(void) {
     return 1;
 }
 
-s32 func_02099860(void) {
+s32 func_02099860(s32 a0) {
     return 1;
 }
 

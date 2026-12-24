@@ -96,7 +96,7 @@ void func_020996c8(void);
 void func_020997dc(void);
 void func_020997f0(struct Unk02097a2c *a0);
 s32 func_02099844(s32 a0);
-s32 func_02099860(void);
+s32 func_02099860(s32 a0);
 s32 func_02099868(void);
 s32 func_02099870(void);
 struct Unk021545d8 *func_02099878(void);

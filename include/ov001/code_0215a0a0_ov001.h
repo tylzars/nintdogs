@@ -14,7 +14,7 @@ struct Unkov001_0215a170Z {
     /* 8 */ s32 mUnk_08;
 };
 
-extern u8 data_ov001_0215c1f0[];
+extern u8 data_ov001_0215c1f0[][14];
 extern struct Unkov001_0215c540 *data_ov001_0215c540;
 
 s32 func_ov001_0215a0a0(s32 a0);

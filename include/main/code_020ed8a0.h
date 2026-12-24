@@ -53,7 +53,7 @@ struct Unkov001_0215c540 {
     /* 0008 */ s32 mUnk_08;
     /* 000c */ s32 mUnk_0c;
     /* 0010 */ s32 mUnk_10;
-    /* 0014 */ u8 pad_14[0x4];
+    /* 0014 */ s32 mUnk_14;
     /* 0018 */ s32 mUnk_18;
     /* 001c */ s32 mUnk_1c;
     /* 0020 */ s32 mUnk_20;
@@ -91,6 +91,7 @@ struct Unkov001_0215c540 {
     /* c16c */ s32 *mUnk_c16c[14];
     /* c1a4 */ s32 mUnk_c1a4[14];
     /* c1dc */ s32 mUnk_c1dc;
+    /* c1e0 */ struct Unk0207d42cB **mUnk_c1e0;
 };
 
 void func_020ed8a0(void);
