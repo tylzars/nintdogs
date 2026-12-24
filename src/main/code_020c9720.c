@@ -372,7 +372,7 @@ struct Unk020c9990X *func_020c9990(s32 *a0) {
 
     v1 = func_020038a8(a0, 0x84);
     func_020c9e1c(v1);
-    func_020ca4b0(v1, (s32(*)()) func_020c9ad4);
+    func_020ca4b0((struct Unk021249c8 *) v1, func_020c9ad4);
     v1->mUnk_7c = 0x5000;
     v1->mUnk_80 = 0x600;
     v1->mUnk_82 = 0;

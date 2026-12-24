@@ -175,4 +175,4 @@ void func_0200669c(struct Unk0200669c *a0);
 s32 func_020066b8();
 void func_020066bc();
 s32 func_020066c0(u32 a0);
-s32 func_020066f0(u32 a0, s32 (*a1)());
+s32 func_020066f0(u32 a0, void (*a1)());

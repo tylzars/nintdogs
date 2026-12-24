@@ -42,7 +42,7 @@ s32 func_020da4a0(s32 *a0) {
         func_02003eec();
     } while (data_02159e84->mUnk_08 == 0);
     func_02003c90(0x3c);
-    func_02003aa0((s32(*)()) func_020da558, (s32(*)()) func_020da54c);
+    func_02003aa0(func_020da558, func_020da54c);
     v1 = 0;
     if (data_02159e84->mUnk_28 == 0) {
         v1 = 1;

@@ -239,7 +239,7 @@ struct Unk0200c360 *func_0200c360(struct Unk0207d42cB **a0) {
     v1->mUnk_2c.x = 0;
     v1->mUnk_2c.y = 0;
     v1->mUnk_2c.z = 0;
-    func_020ca4b0((struct Unk021249c8 *) v1, (s32(*)()) func_0200c0f4);
+    func_020ca4b0((struct Unk021249c8 *) v1, func_0200c0f4);
     return v1;
 }
 

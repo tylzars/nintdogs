@@ -356,7 +356,7 @@ void func_020c81b8(struct Unk0207d42cB **a0, s32 a1) {
         } while (v2 < v1->mUnk_00);
     }
     data_02158acc = v1;
-    func_020066f0(0xc, (s32(*)()) func_020c829c);
+    func_020066f0(0xc, func_020c829c);
 }
 
 struct Unk02158accB **func_020c81a4(void) {

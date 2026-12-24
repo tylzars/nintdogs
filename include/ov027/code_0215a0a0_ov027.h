@@ -3,12 +3,23 @@
 #include "types.h"
 
 struct Unk0207d42cB;
+struct Unkov027_0215a24c;
 struct Unkov027_0215a308W;
 struct Unkov027_0215a308X;
 struct Unkov027_0215a308Y;
 struct Unkov027_0215a308Z;
-struct Unkov027_0215a52cY;
-struct Unkov027_0215a52cZ;
+
+struct Unkov027_0215a24c {
+    /* 00 */ u16 mUnk_00;
+    /* 02 */ u8 pad_02[0x2];
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ s32 mUnk_0c;
+    /* 10 */ s32 mUnk_10;
+    /* 14 */ s32 mUnk_14;
+    /* 18 */ s32 mUnk_18;
+    /* 1c */ u8 pad_1c[0x24];
+};
 
 struct Unkov027_0215a308W {
     /* 00 */ u8 pad_00[0x2];
@@ -41,21 +52,6 @@ struct Unkov027_0215a308Z {
     /* 00 */ void *mUnk_00;
     /* 04 */ s32 pad_04[3];
     /* 10 */ s32 mUnk_10;
-};
-
-struct Unkov027_0215a52cZ {
-    /* 0 */ s32 pad_00[1];
-};
-
-struct Unkov027_0215a52cY {
-    /* 00 */ s32 pad_00[12];
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ s32 mUnk_3c;
-    /* 40 */ s32 mUnk_40;
-    /* 44 */ s32 mUnk_44;
-    /* 48 */ struct Unkov027_0215a52cZ mUnk_48;
 };
 
 extern u8 data_ov027_0215a600[];

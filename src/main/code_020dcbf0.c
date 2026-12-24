@@ -37,7 +37,7 @@ struct Unk021249c8 *func_020dcbf0(void *a0, s32 a1) {
 
     v1 = func_020038a8(a0, 0x144);
     func_020ca530((struct Unk020ca530 *) v1, 0xff);
-    func_020ca4b0((struct Unk021249c8 *) v1, (s32(*)()) func_020dd924);
+    func_020ca4b0((struct Unk021249c8 *) v1, func_020dd924);
     v1->mUnk_1c = (struct Unkov005_021639d8B *) func_020a5fcc();
     v1->mUnk_20 = 0;
     v1->mUnk_24 = 0;
@@ -487,6 +487,6 @@ struct Unk021249c8 *func_020dcbf0(void *a0, s32 a1) {
             break;
     }
     data_02159e94 = v1;
-    func_020066f0(9, (s32(*)()) func_020dfaf8);
+    func_020066f0(9, func_020dfaf8);
     return (struct Unk021249c8 *) v1;
 }

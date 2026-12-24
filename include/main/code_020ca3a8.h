@@ -16,6 +16,7 @@ struct Unk020c4238;
 struct Unk020c9518B;
 struct Unk020ca3a8;
 struct Unk020ca4b8;
+struct Unk020ca604;
 struct Unk020ca4b8B;
 struct Unk020ca4f4;
 struct Unk020ca530;
@@ -29,6 +30,26 @@ struct Unk02085e88;
 struct Unk02086374;
 struct Unk02140fe8;
 struct Unk02159e2c;
+
+struct Unk020ca604 {
+    /* 00 */ u8 pad_00[0x30];
+    /* 30 */ Vec3 mUnk_30;
+    /* 3c */ Vec3 mUnk_3c;
+    /* 48 */ Vec3 mUnk_48;
+    /* 54 */ Vec3 mUnk_54;
+    /* 60 */ Vec3 mUnk_60;
+    /* 6c */ s16 mUnk_6c;
+    /* 6e */ s16 mUnk_6e;
+};
+
+struct Unk020ca918Z {
+    /* 00 */ s32 pad_00[7];
+    /* 1c */ s32 mUnk_1c;
+    /* 20 */ u8 pad_20[0x52];
+    /* 72 */ u16 mUnk_72;
+    /* 74 */ s32 pad_74[3];
+    /* 80 */ struct Unk020c9518B *mUnk_80;
+};
 
 struct Unk020ca944 {
     /* 00 */ u8 pad_00[0x1c];
@@ -51,7 +72,7 @@ extern struct Unk02159e2c *data_02159e2c;
 struct Unk020ca3a8 *func_020ca3a8(void *a0, NNSG3dResFileHeader *a1);
 NNSFndList *func_020ca484(struct Unk0207d42cB **a0);
 void func_020ca4a8(struct Unk020a7924 *a0, void (*a1)());
-struct Unk021249c8 *func_020ca4b0(void *a0, s32 (*a1)());
+struct Unk021249c8 *func_020ca4b0(struct Unk021249c8 *a0, void (*a1)());
 void func_020ca4b8(struct Unk020ca4b8 *a0, struct Unk020ca4b8B *a1);
 void func_020ca4f4(struct Unk020ca4f4 *a0, struct Unk021249c8 *a1);
 void func_020ca530(void *a0, s32 a1);

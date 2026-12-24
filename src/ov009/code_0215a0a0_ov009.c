@@ -247,11 +247,11 @@ s32 func_ov009_0215a47c(void) {
     b16.mUnk_02 = 0;
     func_020068b4(v1, (struct Unk020068b4Z *) (&b16));
     func_020068b0(v1, 5);
-    func_020066f0(0, (s32(*)()) func_02006890);
-    func_020066f0(1, (s32(*)()) func_020067c8);
-    func_020066f0(2, (s32(*)()) func_02006724);
-    func_020066f0(3, (s32(*)()) func_ov009_0215ace4);
-    func_020066f0(4, (s32(*)()) func_ov009_0215ad10);
+    func_020066f0(0, func_02006890);
+    func_020066f0(1, func_020067c8);
+    func_020066f0(2, func_02006724);
+    func_020066f0(3, func_ov009_0215ace4);
+    func_020066f0(4, func_ov009_0215ad10);
     func_020068ac(v1, 2);
     func_020c77e0(v1, 0);
     func_02005e08((struct Unk02005e08 *) (&b52));
@@ -474,7 +474,7 @@ void func_ov009_0215a0a0(void) {
         func_02003eec();
     } while (v1 != 0);
     func_02003bd4();
-    func_02003aa0((s32(*)())(func_ov009_0215a14c), (s32(*)())(func_ov009_0215a148));
+    func_02003aa0(func_ov009_0215a14c, func_ov009_0215a148);
     reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
     func_020c7740();
     func_020c6e68();

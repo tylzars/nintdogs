@@ -240,8 +240,8 @@ void func_02003bd4(void) {
     func_02005988(&data_0214cd9c);
 }
 
-s32 func_02003aa0(s32 (*a0)(), s32 (*a1)()) {
-    s32 (*v1)();
+s32 func_02003aa0(void (*a0)(), void (*a1)()) {
+    void (*v1)();
     struct Unk02004270Z *v2;
     s64 v3;
     struct Unk02004270Z *v4;

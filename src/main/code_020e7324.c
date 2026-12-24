@@ -165,7 +165,7 @@ s32 func_020e7b6c(void) {
     } else {
         func_02003c90(0x3c);
     }
-    func_02003aa0((s32(*)()) func_020e7d7c, (s32(*)()) func_020e7d70);
+    func_02003aa0(func_020e7d7c, func_020e7d70);
     func_020d08ac();
     func_020d2c10();
     func_020c7740();

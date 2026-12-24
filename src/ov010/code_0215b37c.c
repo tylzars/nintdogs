@@ -127,10 +127,10 @@ void func_ov010_0215b598(void) {
     b16.mUnk_02 = 0;
     func_020068b4((s32 *) v1, (struct Unk020068b4Z *) (&b16));
     func_020068b0(v1, 4);
-    func_020066f0(3, (s32(*)()) func_02006890);
-    func_020066f0(1, (s32(*)()) func_020067c8);
-    func_020066f0(2, (s32(*)()) func_02006724);
-    func_020066f0(0, (s32(*)()) func_ov010_0215ba60);
+    func_020066f0(3, func_02006890);
+    func_020066f0(1, func_020067c8);
+    func_020066f0(2, func_02006724);
+    func_020066f0(0, func_ov010_0215ba60);
     func_02005e08((struct Unk02005e08 *) (&b20));
     b20.mUnk_02 = 4;
     b20.mUnk_06 = 1;

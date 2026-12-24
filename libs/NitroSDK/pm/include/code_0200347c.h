@@ -971,7 +971,7 @@ s32 func_02003a00(void);
 struct Unk020edc34 *func_02003a34(void);
 s32 func_02003a50(void);
 s32 func_02003a6c(void);
-s32 func_02003aa0(s32 (*a0)(), s32 (*a1)());
+s32 func_02003aa0(void (*a0)(), void (*a1)());
 void func_02003bd4(void);
 void func_02003c00(s32 a0);
 void func_02003c48(s32 a0);

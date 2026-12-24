@@ -437,7 +437,7 @@ void *func_020dbe24(struct Unk0207d42cB **a0, s32 a1, s32 a2, void *a3) {
             v1 = func_020ecadc(a0);
             break;
     }
-    func_020066f0(0xa, (s32(*)()) func_020dc03c);
+    func_020066f0(0xa, func_020dc03c);
     data_02159e8c = v1;
     return v1;
 }

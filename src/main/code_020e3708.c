@@ -154,7 +154,7 @@ void func_020e3c70(s32 *a0) {
     data_02159ea0->mUnk_08 = 0;
     data_02159ea0->mUnk_0c = 0;
     func_020e3d00(*(&data_02159ea0), (s32) &data_0214d750->mUnk_2c.mUnk_00, 1);
-    func_020066f0(0xd, (s32(*)())(func_020e410c));
+    func_020066f0(0xd, func_020e410c);
 }
 
 struct Unk02159ea0B **func_020e3c5c(void) {

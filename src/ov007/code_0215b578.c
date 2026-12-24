@@ -17,7 +17,7 @@
 #include "ov007/code_0215c1e8.h"
 #include "tick_counter_and_alarm_init.h"
 
-// non-matching: size: 24 bytes smaller (0x110 vs 0x128); 26 words differ (first +0x14)
+// non-matching: size: 20 bytes smaller (0x114 vs 0x128); 24 words differ (first +0x14)
 s32 func_ov007_0215c0c0(s32 a0) {
     s32 v1;
     struct Unkov007_0215e7fcB *v2;

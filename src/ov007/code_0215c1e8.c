@@ -389,7 +389,7 @@ void func_ov007_0215c54c(struct Unkov007_0215c54c *a0) {
     }
 }
 
-// non-matching: size, frame: 40 bytes smaller (0x188 vs 0x1b0); 75 words differ (first +0x8)
+// non-matching: size, frame: 8 bytes smaller (0x1a8 vs 0x1b0); 76 words differ (first +0x8)
 s32 func_ov007_0215c39c(s32 a0) {
     s32 v1;
     s32 v2;
@@ -437,7 +437,7 @@ s32 func_ov007_0215c39c(s32 a0) {
     return v2;
 }
 
-// non-matching: size, frame: 40 bytes smaller (0x18c vs 0x1b4); 75 words differ (first +0x8)
+// non-matching: size, frame: 8 bytes smaller (0x1ac vs 0x1b4); 76 words differ (first +0x8)
 s32 func_ov007_0215c1e8(s32 a0) {
     s32 v1;
     s32 v2;

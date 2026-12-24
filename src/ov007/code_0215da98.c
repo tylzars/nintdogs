@@ -57,7 +57,7 @@ void func_ov007_0215de54(s32 *a0) {
     data_ov007_0215e8d4 = v1;
     v1->mUnk_0c = a0;
     func_0205ece8(b48, 0x40, data_ov007_0215e700, data_ov007_0215e698);
-    v2 = (u8 *) func_0207e0d0((u8 *) ((s32) b48));
+    v2 = (u8 *) func_0207e0d0((u8 *) b48);
     func_0205ece8(b48, 0x40, data_ov007_0215e714);
     v3 = func_0207e0d0(b48);
     func_0205ece8(b48, 0x40, data_ov007_0215e730);
@@ -75,7 +75,7 @@ void func_ov007_0215de54(s32 *a0) {
     func_0205ece8(b48, 0x40, data_ov007_0215e79c);
     v9 = func_0207e0d0(b48);
     func_0205ece8(b48, 0x40, data_ov007_0215e7b4);
-    v10 = func_0207e0d0((u8 *) ((s32) b48));
+    v10 = func_0207e0d0((u8 *) b48);
     NNS_G2dGetUnpackedScreenData(v5, (NNSG2dBinaryBlockHeader **) &b40);
     func_02073978(v6, (struct Unk0214cf5cB **) &b32);
     func_020739e8(v7, (s32 *) &b20);

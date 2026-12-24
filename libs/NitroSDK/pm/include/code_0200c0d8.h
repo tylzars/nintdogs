@@ -955,8 +955,8 @@ struct Unk021249c8 {
     /* 008 */ struct Unk021249c8 *mUnk_08;
     /* 00c */ struct Unk021249c8 *mUnk_0c;
     /* 010 */ s32 pad_10[1];
-    /* 014 */ s32 (*mUnk_14)();
-    /* 018 */ s32 (*mUnk_18)();
+    /* 014 */ void (*mUnk_14)();
+    /* 018 */ void (*mUnk_18)();
     /* 01c */ struct Unk0210efa4B *mUnk_1c;
     /* 020 */ u16 mUnk_20;
     /* 022 */ u8 mUnk_22;

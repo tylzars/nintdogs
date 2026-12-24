@@ -496,7 +496,7 @@ void func_020a7924(struct Unk020a7924 *a0, s32 a1) {
     a0->mUnk_208 = 0;
     a0->mUnk_20c = 0;
     a0->mUnk_210 = 0;
-    func_020ca4b0((struct Unk021249c8 *) a0, (s32(*)()) func_020a74b8);
+    func_020ca4b0((struct Unk021249c8 *) a0, func_020a74b8);
     func_020ca4a8(a0, func_020a7490);
     if (a0->mUnk_1c == 0) {
         return;

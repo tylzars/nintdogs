@@ -31,11 +31,11 @@ void func_ov010_0215a0a0(void) {
         }
         func_02003fa4();
         DC_StoreAll();
-        func_0206b4ac((void *) (*(s32 *) (&data_ov010_0215ba80) + 0x18), 0, 0x6000);
+        func_0206b4ac(data_ov010_0215ba80->mUnk_18, 0, 0x6000);
         func_02003eec();
     } while (v1 != 0);
     func_02003cf0(0x3c);
-    func_02003aa0((s32(*)())(func_ov010_0215a190), (s32(*)())(func_ov010_0215a15c));
+    func_02003aa0(func_ov010_0215a190, func_ov010_0215a15c);
     func_020c92d8();
     func_02004270();
     func_020d08ac();

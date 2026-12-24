@@ -143,7 +143,7 @@ struct Unk0215a028 *func_020eed44(s32 a0, struct Unk0207d42cB **a1) {
     } else {
         func_020f3e10(&(*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00->mUnk_5028, 1);
     }
-    func_020066f0(0xe, (s32(*)()) func_020ed274);
+    func_020066f0(0xe, func_020ed274);
     v4 = v1->mUnk_a8;
     switch (v4) {
         case 1:

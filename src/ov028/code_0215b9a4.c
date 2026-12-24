@@ -45,7 +45,7 @@ void func_ov028_0215be08(s32 *a0, struct Unkov028_0215be08 *a1) {
 // non-matching: size, frame: 12 bytes smaller (0x178 vs 0x184); 13 words differ (first +0x8)
 void func_ov028_0215bc84(s32 a0) {
     struct Unkov028_0215c030 *v1;
-    struct Unkov028_0215c030 *v2;
+    s32 v2;
     s32 v3;
     s32 v4;
     struct Unkov028_0215c030 *v5;
@@ -58,8 +58,8 @@ void func_ov028_0215bc84(s32 a0) {
     v2 = v1->mUnk_28;
     if (v2) {
         v1->mUnk_28 = 0;
-        v2 = data_ov028_0215c030;
-        v2->mUnk_24 = 0;
+        v2 = (s32) data_ov028_0215c030;
+        ((struct Unkov028_0215c030 *) v2)->mUnk_24 = 0;
         data_ov028_0215c030->mUnk_26 = 0;
     }
     v3 = data_ov028_0215c030->mUnk_1c;
@@ -156,22 +156,22 @@ s32 func_ov028_0215bb5c(void) {
 // non-matching: size: 12 bytes larger (0x1c4 vs 0x1b8); 20 words differ (first +0x8)
 void func_ov028_0215b9a4(void) {
     s32 v1;
-    struct Unkov028_0215b9a4Z *v2;
+    struct Unkov028_0215c030 *v2;
     u16 v3;
     s32 v4;
     u16 v5;
     s32 v6;
     s32 v7;
     s32 v8;
-    struct Unkov028_0215b9a4Z *v9;
-    struct Unkov028_0215b9a4Z *v10;
+    struct Unkov028_0215c030 *v9;
+    struct Unkov028_0215c030 *v10;
     u16 b0;
 
     data_ov028_0215c030->mUnk_20 = 2;
     data_ov028_0215c030->mUnk_1c = 3;
     v1 = SetIndCallback((WirelessMessageCallback) func_ov028_0215b650);
     if (v1 != 0) {
-        v2 = (struct Unkov028_0215b9a4Z *) data_ov028_0215c030;
+        v2 = data_ov028_0215c030;
         v3 = v1;
         if (v2->mUnk_28 != 1) {
             v2->mUnk_28 = 1;
@@ -212,7 +212,7 @@ void func_ov028_0215b9a4(void) {
         if (v8 == 2) {
             return;
         }
-        v9 = (struct Unkov028_0215b9a4Z *) data_ov028_0215c030;
+        v9 = data_ov028_0215c030;
         if (v9->mUnk_28 == 1) {
             return;
         }
@@ -221,7 +221,7 @@ void func_ov028_0215b9a4(void) {
         data_ov028_0215c030->mUnk_26 = 0x1e;
         return;
     }
-    v10 = (struct Unkov028_0215b9a4Z *) data_ov028_0215c030;
+    v10 = data_ov028_0215c030;
     if (v10->mUnk_28 == 1) {
         return;
     }

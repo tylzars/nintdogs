@@ -519,7 +519,7 @@ struct Unk020c8b58W *func_020c8b58(void *a0) {
     v1->mUnk_270 = 0;
     v1->mUnk_26c = 0;
     v1->mUnk_274 = 0;
-    func_020066f0(7, (s32(*)()) func_020c8c80);
+    func_020066f0(7, func_020c8c80);
     data_02159e0c = (struct Unk02159e0c *) v1;
     return v1;
 }

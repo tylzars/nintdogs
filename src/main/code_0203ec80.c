@@ -213,7 +213,7 @@ void func_0203ec80(struct Unk0203ec80E *a0, s32 a1) {
     if (a1 == 0) {
         v5 = a0->mUnk_94;
         v5->mUnk_9e8 = func_0203ec80_inline3(a0->mUnk_78);
-        func_020ca4b0((struct Unk021249c8 *) v5, (s32(*)()) func_01ffb34c);
+        func_020ca4b0((struct Unk021249c8 *) v5, func_01ffb34c);
         func_020ca7d8((struct Unk020aaa80 *) v5, 2, (s32(*)()) func_01ffb034);
         func_020ca7d8((struct Unk020aaa80 *) v5, 3, (s32(*)()) func_01ffad94);
         func_020ca7d8((struct Unk020aaa80 *) v5, 4, (s32(*)()) func_01ffabf4);

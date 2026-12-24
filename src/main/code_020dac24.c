@@ -118,9 +118,9 @@ void func_020dac24(s32 *a0) {
     b0.mUnk_02 = 0;
     func_020068b4((s32 *) v1, (struct Unk020068b4Z *) (&b0));
     func_020068b0(v1, 4);
-    func_020066f0(0, (s32(*)()) func_02006890);
-    func_020066f0(1, (s32(*)()) func_020067c8);
-    func_020066f0(2, (s32(*)()) func_02006724);
+    func_020066f0(0, func_02006890);
+    func_020066f0(1, func_020067c8);
+    func_020066f0(2, func_02006724);
     func_020c77e0((s32 *) v1, 0);
     func_020cbea0(v1, 1);
     v2 = func_020daf08(v1);

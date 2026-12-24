@@ -438,5 +438,5 @@ void func_020c1b80(void *a0, void *a1, s32 a2) {
         data_02156ec0->mUnk_c0[i] = func_020038a8(a0, v1);
     }
     data_02156ec0->mUnk_3c = func_02003850(a0, 0x200, 0x20);
-    func_020066f0(0xb, (s32(*)()) func_020c1ce0);
+    func_020066f0(0xb, func_020c1ce0);
 }

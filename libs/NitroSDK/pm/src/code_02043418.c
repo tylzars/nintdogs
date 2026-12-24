@@ -81,7 +81,7 @@ struct Unk0214da84 *func_0204386c(s32 *a0) {
     func_020c6edc(a0);
     data_0214da84->mUnk_7404 = func_020c710c(v1);
     data_0214da84->mUnk_7418 = func_020c7094(v1);
-    func_020066f0(5, (s32(*)()) func_02024144);
+    func_020066f0(5, func_02024144);
     return data_0214da84;
 }
 

@@ -132,7 +132,7 @@ s32 func_020d63d4(void *a0) {
             func_0208f250(0, 0x3c);
             break;
     }
-    func_02003aa0((s32(*)()) func_020d6654, (s32(*)()) func_020d65a0);
+    func_02003aa0((void (*)()) func_020d6654, func_020d65a0);
     func_02004170(0xa);
     func_020d73dc();
     return v5;

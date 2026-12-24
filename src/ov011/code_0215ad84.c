@@ -49,7 +49,7 @@ struct Unk020c9990 *func_ov011_0215b214(s32 *a0) {
     v1->mUnk_3c = 0;
     v1->mUnk_40 = 0x2000;
     v1->mUnk_44 = 0;
-    func_020ca4b0((struct Unk021249c8 *) v1, (s32(*)()) func_ov011_0215b254);
+    func_020ca4b0((struct Unk021249c8 *) v1, func_ov011_0215b254);
     v1->mUnk_7c = 0x6000;
     return v1;
 }
@@ -210,10 +210,10 @@ void func_ov011_0215ad94(s32 a0, struct Unkov011_0215ad94 *a1, s32 a2) {
     u16 v11;
     struct Unk02124e64 *v12;
     struct Unk02124e64 *v13;
-    struct Unkov011_0215ad94Z b0;
+    Vec3 b0;
     struct Unkov011_0215ad94Y b12;
-    u8 b24[48];
-    u8 b72[48];
+    MtxFx43 b24;
+    MtxFx43 b72;
 
     v1 = a1->mUnk_2c;
     v2 = data_ov011_0215b3c4;
@@ -222,9 +222,9 @@ void func_ov011_0215ad94(s32 a0, struct Unkov011_0215ad94 *a1, s32 a2) {
     v5 = data_027c0b64;
     v6 = a1->mUnk_14;
     v7 = a1->mUnk_10;
-    b0.mUnk_00 = a1->mUnk_0c;
-    b0.mUnk_04 = v7;
-    b0.mUnk_08 = v6;
+    b0.x = a1->mUnk_0c;
+    b0.y = v7;
+    b0.z = v6;
     v8 = a1->mUnk_1c;
     v9 = a1->mUnk_18;
     b12.mUnk_08 = a1->mUnk_20;
@@ -236,11 +236,11 @@ void func_ov011_0215ad94(s32 a0, struct Unkov011_0215ad94 *a1, s32 a2) {
         v10 = (u32) (v10 << 0x10 >> 1) >> 0x10;
     }
     v12 = data_02124e64;
-    MTX_RotAxis43((MtxFx43 *) b24, (Vec3 *) (&b0), v12->mUnk_00[v10 >> 4 << 1], v12->mUnk_00[(v10 >> 4 << 1) + 1]);
+    MTX_RotAxis43(&b24, &b0, v12->mUnk_00[v10 >> 4 << 1], v12->mUnk_00[(v10 >> 4 << 1) + 1]);
     v13 = data_02124e64;
-    MTX_RotAxis43((MtxFx43 *) b72, (Vec3 *) (&b12), v13->mUnk_00[v11 >> 4 << 1], v13->mUnk_00[(v11 >> 4 << 1) + 1]);
-    func_020670dc((const MtxFx43 *) a1, (const MtxFx43 *) b72, (MtxFx43 *) a1);
-    func_020670dc((const MtxFx43 *) a1, (const MtxFx43 *) b24, (MtxFx43 *) a1);
+    MTX_RotAxis43(&b72, (Vec3 *) (&b12), v13->mUnk_00[v11 >> 4 << 1], v13->mUnk_00[(v11 >> 4 << 1) + 1]);
+    func_020670dc((const MtxFx43 *) a1, &b72, (MtxFx43 *) a1);
+    func_020670dc((const MtxFx43 *) a1, &b24, (MtxFx43 *) a1);
     a1->mUnk_24 = v4;
     a1->mUnk_28 = v3;
     a1->mUnk_2c = v1;

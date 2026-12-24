@@ -82,12 +82,12 @@ void func_ov001_0215ae1c(struct Unk0207d42cB **a0, s32 a1) {
     data_ov001_0215c540->mUnk_2c = 0;
     data_ov001_0215c540->mUnk_30 = 0;
     for (i = 0; i < 16; i++) {
-        (&data_ov001_0215c540->mUnk_c034)[i].mUnk_00 = 1;
-        (&data_ov001_0215c540->mUnk_c034)[i].mUnk_04 = 2;
-        (&data_ov001_0215c540->mUnk_c034)[i].mUnk_06 = 0;
-        (&data_ov001_0215c540->mUnk_c034)[i].mUnk_08 = 0;
-        (&data_ov001_0215c540->mUnk_c034)[i].mUnk_0a = 0;
-        (&data_ov001_0215c540->mUnk_c034)[i].mUnk_0c = 0;
+        data_ov001_0215c540->mUnk_c034[i].mUnk_00 = 1;
+        data_ov001_0215c540->mUnk_c034[i].mUnk_04 = 2;
+        data_ov001_0215c540->mUnk_c034[i].mUnk_06 = 0;
+        data_ov001_0215c540->mUnk_c034[i].mUnk_08 = 0;
+        data_ov001_0215c540->mUnk_c034[i].mUnk_0a = 0;
+        data_ov001_0215c540->mUnk_c034[i].mUnk_0c = 0;
     }
     func_ov001_0215ba74();
     data_ov001_0215c540->mUnk_c15c = func_ov001_0215ae1c_inline(data_ov001_0215c540->mUnk_c1e0, data_ov001_0215c300,

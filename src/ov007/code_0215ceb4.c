@@ -73,20 +73,20 @@ void func_ov007_0215d790(void) {
     struct Unk02004270Z *v2;
     struct Unkov007_0215e8ccB *v3;
     void *v4;
-    struct Unkov007_0215d790W *v5;
-    struct Unkov007_0215d790Y *v6;
-    struct Unkov007_0215d790Z *v7;
-    struct Unkov007_0215d790X *v8;
+    struct Unk020ca604 *v5;
+    Vec3 *v6;
+    Vec3 *v7;
+    Vec3 *v8;
     struct Unk02006cb4 *v9;
     struct Unkov007_0215d790V b0;
-    u8 b8[16];
+    struct Unk020c90bc b8;
 
     v1 = func_02002e48(func_02002e50());
     b0.mUnk_00 = 0xff;
     b0.mUnk_02 = 0;
     func_020068b4(v1, (struct Unk020068b4Z *) (&b0));
     func_020068b0(v1, 4);
-    func_020066f0(0, (s32(*)()) func_02006890);
+    func_020066f0(0, func_02006890);
     func_ov007_0215d5f8(v1);
     v2 = func_ov007_0215d954(v1);
     v3 = func_020038a8(v1, 8);
@@ -96,18 +96,18 @@ void func_ov007_0215d790(void) {
     reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
     func_020c9304(v1);
     func_020ca2ec();
-    func_020c9154((struct Unk020c90bc *) b8);
-    v4 = func_020c90bc(v1, (struct Unk020c90bc *) b8);
+    func_020c9154(&b8);
+    v4 = func_020c90bc(v1, &b8);
     v5 = func_020ca604(v4);
     v6 = &v5->mUnk_3c;
-    v5->mUnk_3c.mUnk_00 = 0;
-    v6->mUnk_04 = 0x400;
-    v6->mUnk_08 = 0;
-    v5->mUnk_30.mUnk_00 = 0;
+    v5->mUnk_3c.x = 0;
+    v6->y = 0x400;
+    v6->z = 0;
+    v5->mUnk_30.x = 0;
     v7 = &v5->mUnk_30;
-    v7->mUnk_04 = 0x3000;
-    v7->mUnk_08 = 0x7000;
-    VEC_Subtract((Vec3 *) v6, (Vec3 *) v7, (Vec3 *) (&v5->mUnk_48));
+    v7->y = 0x3000;
+    v7->z = 0x7000;
+    VEC_Subtract(v6, v7, &v5->mUnk_48);
     v8 = &v5->mUnk_48;
     func_02006a20(v8, v8);
     data_ov007_0215e8cc->mUnk_00 = v4;
@@ -411,7 +411,7 @@ void func_ov007_0215cf8c(void *a0, struct Unkov007_0215e8c8B *a1, s32 a2) {
         ((struct Unkov007_0215e7fcB *) v10)->mUnk_c0[0] = func_020038a8(a0, v4);
     } while (v2 < 2);
     data_ov007_0215e7fc->mUnk_3c = func_02003850(a0, 0x200, 0x20);
-    func_020066f0(0xb, (s32(*)()) func_ov007_0215d0ec);
+    func_020066f0(0xb, func_ov007_0215d0ec);
 }
 
 void func_ov007_0215cf78(struct Unkov007_0215e7fcB *a0) {

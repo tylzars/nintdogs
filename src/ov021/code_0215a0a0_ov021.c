@@ -55,10 +55,10 @@ void func_ov021_0215a4b4(void) {
     b16.mUnk_02 = 0;
     func_020068b4((s32 *) v1, (struct Unk020068b4Z *) (&b16));
     func_020068b0(v1, 4);
-    func_020066f0(0, (s32(*)()) func_02006890);
-    func_020066f0(1, (s32(*)()) func_020067c8);
-    func_020066f0(2, (s32(*)()) func_02006724);
-    func_020066f0(3, (s32(*)()) func_ov021_0215a6ec);
+    func_020066f0(0, func_02006890);
+    func_020066f0(1, func_020067c8);
+    func_020066f0(2, func_02006724);
+    func_020066f0(3, func_ov021_0215a6ec);
     func_020c77e0((s32 *) v1, 6);
     func_02005e08((struct Unk02005e08 *) (&b20));
     b20.mUnk_02 = 1;
@@ -190,7 +190,7 @@ void func_ov021_0215a184(void) {
 
 s32 func_ov021_0215a0a0(void) {
     s32 v1;
-    s32 v2;
+    struct Unk02006cb4 *v2;
 
     v1 = 1;
     func_ov021_0215a4b4();
@@ -202,12 +202,12 @@ s32 func_ov021_0215a0a0(void) {
             v1 = 0;
         }
         func_02003fa4();
-        v2 = *(s32 *) (*(s32 *) (&data_ov021_0215a740) + 8);
-        GX_LoadOAM((void *) (*(s32 *) (v2 + 4)), 0, *(u16 *) (v2) << 3);
+        v2 = data_ov021_0215a740->mUnk_08;
+        GX_LoadOAM(v2->mUnk_04, 0, v2->mUnk_00 << 3);
         func_02003eec();
     } while (v1 != 0);
     func_02003cf0(0x3c);
-    func_02003aa0((s32(*)())(func_ov021_0215a1b0), (s32(*)())(func_ov021_0215a184));
+    func_02003aa0((void (*)()) func_ov021_0215a1b0, func_ov021_0215a184);
     *(&data_ov021_0215a740) = 0;
     func_02004270();
     func_020c7740();

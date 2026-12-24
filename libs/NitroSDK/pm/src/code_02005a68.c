@@ -16,7 +16,7 @@
 #include "formatted_print_to_buffer_and_stream.h"
 #include "registers.h"
 
-s32 func_020066f0(u32 a0, s32 (*a1)()) {
+s32 func_020066f0(u32 a0, void (*a1)()) {
     s32 v1;
     struct Unk0214d628B *v2;
     s32 *v3;

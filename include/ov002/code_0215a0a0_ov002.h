@@ -4,18 +4,21 @@
 
 struct Unkov002_0215a300Y;
 struct Unkov002_0215a300Z;
+struct Unkov002_0215a5ac;
+
+struct Unkov002_0215a5ac {
+    /* 0 */ void *mUnk_00;
+    /* 4 */ void *mUnk_04;
+    /* 8 */ void *mUnk_08;
+};
 
 struct Unkov002_0215a300Y {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 pad_0c[3];
-    /* 18 */ struct Unkov002_0215a300Z *mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
+    /* 0c */ struct Unkov002_0215a5ac mUnk_0c;
+    /* 18 */ struct Unkov002_0215a5ac mUnk_18;
+    /* 24 */ struct Unkov002_0215a5ac mUnk_24;
 };
 
 struct Unkov002_0215a300Z {
