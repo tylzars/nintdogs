@@ -21,7 +21,7 @@ static inline s32 func_0208ad24_inline(s32 a0, s32 a1, s32 a2) {
     struct Unk0208c298 *v1;
     s32 v2;
 
-    v1 = &((struct Unk0208bad4D *) data_0213cf48[a0])->mUnk_08[a1];
+    v1 = &(data_0213cf48[a0])->mUnk_08[a1];
     v2 = v1->mUnk_04 + (a2 >> v1->mUnk_01);
     if (v2 > 0x7fff) {
         return 0x7fff;
@@ -46,7 +46,7 @@ void func_0208ad24(struct Unk0208ad24 *a0, struct Unk02089c24 *a1) {
     s32 v;
     NNSSndSeqPlayer **h;
 
-    v1 = (struct Unk0208bad4D *) data_0213cf48[a0->mUnk_24];
+    v1 = data_0213cf48[a0->mUnk_24];
     if (a1 != 0) {
         data_02154314 = a1->mUnk_00;
     }
@@ -67,14 +67,14 @@ void func_0208ad24(struct Unk0208ad24 *a0, struct Unk02089c24 *a1) {
                 if (a0->mUnk_24 >= 0x40 && a0->mUnk_24 <= 0x42) {
                     if (v8 == 4) {
                         s32 v9 = a0->mUnk_28[i];
-                        s32 v10 = func_0208b9c8((struct Unk0208b9c8Z *) a0, 6);
+                        s32 v10 = func_0208b9c8((struct Unk0208ad24 *) a0, 6);
                         if (v10 != -1) {
                             a0->mUnk_28[v10] = v9;
                             a0->mUnk_26 |= 1 << v10;
                         }
                     } else if (v8 == 5) {
                         s32 v11 = a0->mUnk_28[i];
-                        s32 v12 = func_0208b9c8((struct Unk0208b9c8Z *) a0, 7);
+                        s32 v12 = func_0208b9c8((struct Unk0208ad24 *) a0, 7);
                         if (v12 != -1) {
                             a0->mUnk_28[v12] = v11;
                             a0->mUnk_26 |= 1 << v12;
@@ -97,7 +97,7 @@ void func_0208ad24(struct Unk0208ad24 *a0, struct Unk02089c24 *a1) {
                         NNS_SndPlayerWriteVariable(h, 4, v8);
                     } else {
                         if (v8 == 0 || v8 == 3) {
-                            func_02089d38((struct Unk0208b39c *) a0, a0->mUnk_0c[0], 4);
+                            func_02089d38((struct Unk0208ad24 *) a0, a0->mUnk_0c[0], 4);
                         }
                         NNS_SndArcPlayerStartSeqArc(h, v7, v8);
                     }

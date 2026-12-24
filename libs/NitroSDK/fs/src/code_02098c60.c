@@ -1,3 +1,4 @@
+#include "code_02093754.h"
 #include "code_02098c60.h"
 #include "code_0203de80.h"
 #include "code_020652a4.h"
@@ -37,14 +38,12 @@ s32 func_020998a8(s32 a0) {
     return ((struct Unk020998a8Y *) data_0215467c)->mUnk_a8[a0].mUnk_00 + 0x64;
 }
 
-// non-matching: order: 1 word differs (first +0xc)
-struct Unk021545d8 *func_02099890(void) {
-    return data_021545d8->mUnk_14 + 4;
+u16 *func_02099890(void) {
+    return data_021545d8->mUnk_14->mUnk_04;
 }
 
-// non-matching: order: 1 word differs (first +0xc)
-struct Unk021545d8 *func_02099878(void) {
-    return data_021545d8->mUnk_14 + 0x64;
+u16 *func_02099878(void) {
+    return data_021545d8->mUnk_14->mUnk_64;
 }
 
 s32 func_02099870(void) {
@@ -175,7 +174,7 @@ void func_02099544(s32 a0) {
                 v6[v9].mUnk_00 = b0.mUnk_00;
                 v6[v9].mUnk_02 = v10;
             }
-            func_020977a0((s8 *) v4, v7, 2, (struct Unk020977a0B *) (&b0));
+            func_020977a0((s8 *) v4, v7, 2, (struct Unk020978b8B *) (&b0));
             v5 = *v3;
             v2 += 2;
             v4++;
@@ -213,7 +212,7 @@ void func_020992dc(struct Unk020992dcX *a0, struct Unk020992dcV *a1, s32 a2, s32
     }
     data_02154e24.mUnk_00 = w->mUnk_00;
     data_02154e24.mUnk_02 = w->mUnk_02;
-    func_020976e8((struct Unk020976e8 *) &data_02154e24, p[0]);
+    func_020976e8((struct Unk020978b8B *) &data_02154e24, p[0]);
     w->mUnk_00 = data_02154e24.mUnk_00;
     w->mUnk_02 = data_02154e24.mUnk_02;
     q = (s8 *) (w + 1);

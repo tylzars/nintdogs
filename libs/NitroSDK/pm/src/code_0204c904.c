@@ -320,12 +320,12 @@ void func_0204c904(struct Unk0203260c *a0, s32 a1) {
     if (v3) {
         func_02027644((struct Unk02027644Y *) v3, &a0->mUnk_26c);
         a0->mUnk_3b4 = a0->mUnk_26c;
-        func_0203910c((s32) a0);
+        func_0203910c(a0);
         v4 = func_02037130((struct Unk02037130 *) a0, 0x302);
         v1 = func_0203260c(a0);
         v2 = func_020276f8(v3);
     }
-    func_020358c8((s32) a0);
+    func_020358c8(a0);
     if (func_02028714(a0, 0, 1) != 0) {
         return;
     }

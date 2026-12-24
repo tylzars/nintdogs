@@ -368,7 +368,7 @@ void func_ov005_02164100(struct Unk020b2748 *a0) {
         a0->mUnk_c0 = ((s64) v7 * v8 + 0x800) >> 12;
     }
     if ((data_02159e94->mUnk_84 & 2) != 0) {
-        func_0208b9c8((struct Unk0208b9c8Z *) (&a0->mUnk_190), 5);
+        func_0208b9c8((struct Unk0208ad24 *) (&a0->mUnk_190), 5);
     }
     v9 = data_02159e94;
     v10 = v9->mUnk_86;
@@ -443,7 +443,7 @@ void func_ov005_02164100(struct Unk020b2748 *a0) {
     v40 = NNS_G3dGetResDictIdxByName((u8 *) v38 + (v38->mUnk_08 + 4), (u32 *) data_ov005_02165e58);
     NNS_G3dMdlSetMdlAlpha((NNSG3dResMdl *) v38, v39, v37);
     NNS_G3dMdlSetMdlAlpha((NNSG3dResMdl *) v38, v40, v37);
-    func_0208b5c4((struct Unk0208b5c4Z *) (&a0->mUnk_190), 6);
+    func_0208b5c4((struct Unk0208ad24 *) (&a0->mUnk_190), 6);
     if (v36 != 0) {
         b116.mUnk_00.x = 0;
         b116.mUnk_00.y = 0;

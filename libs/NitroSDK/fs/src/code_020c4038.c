@@ -137,7 +137,7 @@ void func_020c4938(void *a0) {
             *(s32 *) ((u8 *) *(s32 *) ((u8 *) a0 + 0x74) + 0x20) = 0x1000;
             *(s32 *) ((u8 *) v4 + 0xc) = 0x1000;
             *(s32 *) ((u8 *) v3 + 4) = 0;
-            func_0208b39c((struct Unk0208b39c *) ((s32) a0 + 0x190));
+            func_0208b39c((struct Unk0208ad24 *) ((s32) a0 + 0x190));
             return;
         case 1:
             v5 = *(s32 *) ((u8 *) a0 + 0xd0);
@@ -242,7 +242,7 @@ void func_020c471c(struct Unk020a7400 *a0) {
     v10 = a0->mUnk_7c;
     a0->mUnk_74->mUnk_20 = 0;
     v10->mUnk_0c = 0;
-    func_0208b9c8((struct Unk0208b9c8Z *) (&a0->mUnk_190), 8);
+    func_0208b9c8((struct Unk0208ad24 *) (&a0->mUnk_190), 8);
     v1->mUnk_04 = (struct Unk02112cac *) 0x1;
     func_0208b340(&a0->mUnk_190);
 }

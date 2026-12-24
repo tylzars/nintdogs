@@ -32,7 +32,7 @@ struct Unk02027f7c *func_0204bb68(struct Unk0200cf88 *a0, struct Unk02027f7c *a1
     s32 v1;
     s32 v2;
 
-    func_020358c8((s32) a0);
+    func_020358c8(a0);
     if (func_02028714(a0, 0, 1) != 0) {
         return (struct Unk02027f7c *) 1;
     }
@@ -108,7 +108,7 @@ void func_0204b9c0(struct Unk0200cf88 *a0) {
         func_02027658((struct Unk0200cf88 *) v1, (struct Unk02027658 *) b0);
         VEC_Subtract((Vec3 *) (&a0->mUnk_2a0), (Vec3 *) b0, (Vec3 *) (&a0->mUnk_26c));
         func_02027644((struct Unk02027644Y *) v1, (struct Unk02027644X *) (&a0->mUnk_3b4));
-        func_0203910c((s32) a0);
+        func_0203910c(a0);
         func_02037130((struct Unk02037130 *) a0, 0x302);
     }
     if (func_0204bb68(a0, v1, 1) != 0) {
@@ -178,7 +178,7 @@ void func_0204b710(struct Unk0204b710Y *a0) {
             a0->mUnk_270 = a0->mUnk_2a4;
             a0->mUnk_274 = a0->mUnk_2a8 - (a0->mUnk_194 + (a0->mUnk_1ac << 1));
         }
-        func_0203910c((s32) a0);
+        func_0203910c(a0);
         func_02037130((struct Unk02037130 *) a0, 0x300);
         func_02037ed0((struct Unk02037ed0 *) a0);
     }
@@ -207,7 +207,7 @@ void func_0204b568(struct Unk0200cf88 *a0) {
         func_02035fcc((struct Unk0200cf88 *) v1, (s16) a0->mUnk_88);
         func_0202706c((struct Unk0200cf88 *) v1, 0xa);
     }
-    func_020358c8((s32) a0);
+    func_020358c8(a0);
     if (func_02028714(a0, 0, 1) != 0) {
         v2 = 1;
     } else if (func_0203560c((struct Unk02027f7c *) a0, 0) != 0) {
@@ -280,7 +280,7 @@ void func_0204b3c8(struct Unk02025bfc *a0) {
             }
             break;
     }
-    func_020358c8((s32) a0);
+    func_020358c8(a0);
     if (func_02028714(a0, 0, 1) != 0) {
         v4 = 1;
     } else if (func_0203560c((struct Unk02027f7c *) a0, 0) != 0) {
@@ -313,10 +313,10 @@ void func_0204b164(struct Unk0200cf88 *a0) {
         func_02027658((struct Unk0200cf88 *) v1, (struct Unk02027658 *) b0);
         VEC_Subtract((Vec3 *) (&a0->mUnk_2a0), (Vec3 *) b0, (Vec3 *) (&a0->mUnk_26c));
         func_02027644((struct Unk02027644Y *) v1, (struct Unk02027644X *) (&a0->mUnk_3b4));
-        func_0203910c((s32) a0);
+        func_0203910c(a0);
         func_02037130((struct Unk02037130 *) a0, 0x302);
     }
-    func_020358c8((s32) a0);
+    func_020358c8(a0);
     if (func_02028714(a0, 0, 1) != 0) {
         v2 = 1;
     } else if (func_0203560c((struct Unk02027f7c *) a0, 0) != 0) {

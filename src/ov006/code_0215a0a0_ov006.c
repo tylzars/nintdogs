@@ -39,7 +39,7 @@ void func_ov006_0215a63c(void *a0) {
         v2 = (Vec3 *) &v0->mUnk_3b4;
         *v2 = *(Vec3 *) &v1->mUnk_08;
         *(Vec3 *) &v0->mUnk_26c = *v2;
-        func_0203910c((s32) a0);
+        func_0203910c(a0);
         func_02037130(a0, 0x392);
     }
     *(Vec3 *) &data_0214da84->mUnk_74 = *(Vec3 *) &v0->mUnk_2a0;

@@ -178,7 +178,7 @@ void func_ov003_0218ed04(struct Unk02014188 *a0, s32 a1, s32 a2, s32 a3, s32 a4)
         a0->mUnk_268 = a0->mUnk_268 + (b0.mUnk_08 >> 6);
     }
     func_02014188(a0, a1);
-    func_0208a418((struct Unk0208a3cc *) a0->mUnk_95c, 0x27);
+    func_0208a418((struct Unk0208a2b4 *) a0->mUnk_95c, 0x27);
     a0->mUnk_48c = a0->mUnk_48c - 1;
     if (func_ov003_02195e78((struct Unk0200cf88 *) a0) != 0) {
         return;

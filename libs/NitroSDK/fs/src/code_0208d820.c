@@ -21,7 +21,7 @@
 #include "code_0208f0e4.h"
 #include "code_0208fda4.h"
 
-struct Unk0215433c *func_0208e398(s32 a0) {
+s32 func_0208e398(s32 a0) {
     switch (a0) {
         case 0x2d:
             func_0208f250(7, 0);
@@ -37,7 +37,7 @@ struct Unk0215433c *func_0208e398(s32 a0) {
 }
 
 // non-matching: size: 4 bytes smaller (0x310 vs 0x314); 84 words differ (first +0xc)
-struct Unk0215433c *func_0208e084(s32 a0, s32 a1, s32 a2) {
+s32 func_0208e084(s32 a0, s32 a1, s32 a2) {
     struct Unk02154350 *v1;
     struct Unk02154330 *v2;
     struct Unk02154350 *v3;
@@ -157,7 +157,7 @@ struct Unk0215433c *func_0208e084(s32 a0, s32 a1, s32 a2) {
         }
     }
     data_0215433c.mUnk_10 = 1;
-    return (struct Unk0215433c *) 1;
+    return 1;
 }
 
 s32 func_0208e00c(void) {
@@ -428,18 +428,18 @@ void func_0208d984(void) {
             v4->mUnk_1c = 0;
             v6 = v7 - v8;
         }
-        v9 = (s16) v4->mUnk_0c * (s16) 0x3c;
+        v9 = v4->mUnk_0c * 0x3c;
         NNS_SndPlayerMoveVolume((NNSSndSeqPlayer **) v4, v9 / 0x64, v6);
     }
     v10 = &data_02154350;
     v11 = data_02154354;
     v10->mUnk_24 = 0x3c;
     if (*v11) {
-        v12 = (s16) v10->mUnk_22 * (s16) 0x3c;
+        v12 = v10->mUnk_22 * 0x3c;
         NNS_SndPlayerMoveVolume((NNSSndSeqPlayer **) v11, v12 / 0x64, 0x1e);
     }
     data_02154350.mUnk_10 = 0x3c;
-    data_02154350.mUnk_10c = (struct Unk0215433c *) 0x1;
+    data_02154350.mUnk_10c = 1;
 }
 
 // non-matching: size, frame: 32 bytes smaller (0x144 vs 0x164); 41 words differ (first +0x0)
@@ -490,14 +490,14 @@ void func_0208d820(void) {
             v4->mUnk_1c = 0;
             v6 = v7 - v8;
         }
-        v9 = (s16) v4->mUnk_0c * (s16) 0x64;
+        v9 = v4->mUnk_0c * 0x64;
         NNS_SndPlayerMoveVolume((NNSSndSeqPlayer **) v4, v9 / 0x64, v6);
     }
     v10 = &data_02154350;
     v11 = data_02154354;
     v10->mUnk_24 = 0x64;
     if (*v11) {
-        v12 = (s16) v10->mUnk_22 * (s16) 0x64;
+        v12 = v10->mUnk_22 * 0x64;
         NNS_SndPlayerMoveVolume((NNSSndSeqPlayer **) v11, v12 / 0x64, 0x3c);
     }
     data_02154350.mUnk_10 = 0x64;

@@ -4,7 +4,6 @@
 
 struct Unk020f3c6c;
 struct Unk020f48ecZ;
-struct Unk0215433c;
 
 void func_020f48ec(struct Unk020f48ecZ *a0);
 void func_020f49e0(struct Unk020f3c6c *a0);
@@ -19,7 +18,7 @@ void func_020f4b6c(s32 a0);
 void func_020f4bbc(void);
 void func_020f4bcc(void);
 void func_020f4bdc(void);
-struct Unk0215433c *func_020f4bec(void);
+s32 func_020f4bec(void);
 void func_020f4bfc(void);
 void func_020f4c0c(void);
 void func_020f4c1c(void);

@@ -278,7 +278,7 @@ void func_ov003_0218d95c(struct Unk0200cf88 *a0) {
         b0.y = v3;
         b0.z = v4;
         func_01ff832c(-0x1e000, (Vec3 *) (s32) &b0, (Vec3 *) v2, (Vec3 *) v2);
-        func_0203910c((s32) a0);
+        func_0203910c(a0);
         func_02037130((struct Unk02037130 *) a0, 0x312);
     }
     func_02035780((struct Unk02035780 *) a0);

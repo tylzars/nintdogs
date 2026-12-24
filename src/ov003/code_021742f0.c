@@ -84,7 +84,7 @@ void func_ov003_0217432c(struct Unk0200cf88 *a0) {
     } else {
         a0->mUnk_93 = v1;
     }
-    func_0203910c((s32) a0);
+    func_0203910c(a0);
     v2 = a0->mUnk_8b;
     v3 = func_02037130((struct Unk02037130 *) a0, 0x300);
     if (v2 != 2 && v2 != 1 && (reg_GX_POWCNT & 0x8000) >> 0xf == 0 && a0->mUnk_88 == func_020a5d54() &&

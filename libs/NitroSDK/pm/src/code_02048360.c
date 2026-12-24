@@ -278,7 +278,7 @@ void func_020485c4(struct Unk0200cf88 *a0, s32 a1) {
         v4 = 1;
     }
     a0->mUnk_97 = v4;
-    func_020358c8((s32) a0);
+    func_020358c8(a0);
     if (func_02028714(a0, 0xf, 0) != 0) {
         switch (a1) {
             case 0:
@@ -387,7 +387,7 @@ void func_02048360(struct Unk0200cf88 *a0, s32 a1, s32 a2) {
         v4 = 1;
     }
     a0->mUnk_97 = v4;
-    func_020358c8((s32) a0);
+    func_020358c8(a0);
     if (func_02028714(a0, 0xf, 0) != 0) {
         switch (a1) {
             case 0:

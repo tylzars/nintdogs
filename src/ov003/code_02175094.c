@@ -9,7 +9,7 @@
 #include "ov003/code_02175210.h"
 
 void func_ov003_021751cc(void *a0) {
-    func_020390b8((s32) a0, 0xfdc4);
+    func_020390b8(a0, 0xfdc4);
     if (func_02035450(a0, 0x1e) == 0) {
         return;
     }
@@ -17,7 +17,7 @@ void func_ov003_021751cc(void *a0) {
 }
 
 void func_ov003_0217518c(void *a0) {
-    func_020390b8((s32) a0, 0x23c);
+    func_020390b8(a0, 0x23c);
     if (func_02035450(a0, 0x1e) == 0) {
         return;
     }
@@ -25,7 +25,7 @@ void func_ov003_0217518c(void *a0) {
 }
 
 void func_ov003_02175148(void *a0) {
-    func_020390b8((s32) a0, 0xfdc4);
+    func_020390b8(a0, 0xfdc4);
     if (func_02035450(a0, 0x1e) == 0) {
         return;
     }
@@ -33,7 +33,7 @@ void func_ov003_02175148(void *a0) {
 }
 
 void func_ov003_02175108(void *a0) {
-    func_020390b8((s32) a0, 0x23c);
+    func_020390b8(a0, 0x23c);
     if (func_02035450(a0, 0x1e) == 0) {
         return;
     }
@@ -41,7 +41,7 @@ void func_ov003_02175108(void *a0) {
 }
 
 void func_ov003_021750c4(void *a0) {
-    func_020390b8((s32) a0, 0xfdc4);
+    func_020390b8(a0, 0xfdc4);
     if (func_02035450(a0, 0x1e) == 0) {
         return;
     }

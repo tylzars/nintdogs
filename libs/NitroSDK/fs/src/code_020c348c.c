@@ -360,7 +360,7 @@ void func_020c38e4(struct Unk020a7400 *a0) {
             v4 = data_02159e94;
             v5 = v4->mUnk_98;
             v6 = v4->mUnk_94;
-            func_0208b7b0((s32) (&a0->mUnk_190), (s16) v2->mUnk_08, v6 * v6 + v5 * v5);
+            func_0208b7b0(&a0->mUnk_190, (s16) v2->mUnk_08, v6 * v6 + v5 * v5);
             return;
         case 0:
         default:

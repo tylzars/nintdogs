@@ -59,7 +59,7 @@ void func_ov006_0215f524(struct Unk0200cf88 *a0, s32 *a1, s32 a2, s32 a3) {
         if (v4 >= *a1) {
             continue;
         }
-        if (a2 == 0 || func_02036114((struct Unk02036114 *) a0, (s16) (v2 + 0x2d)) != 0) {
+        if (a2 == 0 || func_02036114((struct Unk02027f7c *) a0, (s16) (v2 + 0x2d)) != 0) {
             *a1 = v4;
             func_02035fcc(a0, (s16) (v2 + 0x2d));
         }

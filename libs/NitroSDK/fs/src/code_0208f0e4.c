@@ -24,7 +24,7 @@
 void func_0208fd18(s32 a0, s32 a1) {
     struct Unk0208bad4D *v1;
 
-    if (a0 == 0 && (v1 = (*(struct Unk0213cf48 *) data_0213cf48).mUnk_00[a1]) && a1 != data_02154300.mUnk_00) {
+    if (a0 == 0 && (v1 = data_0213cf48[a1]) && a1 != data_02154300.mUnk_00) {
         if (v1->mUnk_01 == 0x30 && func_0208c9ac(0x1e) != 0) {
             NNS_SndArcPlayerStartSeqArc((NNSSndSeqPlayer **) (&data_02154358), 0x30, 9);
         }
@@ -379,7 +379,7 @@ s32 func_0208f350(s32 a0) {
 s32 func_0208f2fc(s32 a0, s32 a1, s32 a2) {
     s32 v1;
 
-    v1 = ((struct Unk0208f2fcZ *) data_02129425)[data_0215422c.mUnk_18].mUnk_00;
+    v1 = data_02129425[data_0215422c.mUnk_18].mUnk_00;
     if (v1 == 0xff) {
         return -1;
     }

@@ -84,7 +84,7 @@ struct Unkov010_0215b7a4Y *func_ov010_0215b7a4(s32 *a0) {
             v8++;
             v9++;
         } while (v8 < 0x14);
-        func_02094e54(v5, (struct Unk02094e54 *) v6);
+        func_02094e54(v5, (struct Unk02093bc4 *) v6);
         if (v5 == 0) {
             func_02095800(v5, 0xfffff, 1);
         } else {

@@ -349,8 +349,7 @@ void func_02099aa4(void) {
         ReceiveMessage((OSMessageQueue *) data_02154f40, (OSMessage *) (&b0), 1);
         v2 = b0 & ~0xff000000;
         v1 = b0 & 0xff000000;
-        v3 = func_02094814((struct Unk02094814 *) data_021545d8, data_0215465c, (struct Unk020940a0 *) &data_02154658,
-                           0, data_021545fc);
+        v3 = func_02094814(data_021545d8, data_0215465c, (struct Unk020940a0 *) &data_02154658, 0, data_021545fc);
         if (v1 == 0x10000000) {
             if (v3 == -3 || v3 == -2) {
                 b4 = 0;
@@ -373,7 +372,7 @@ void func_02099aa4(void) {
             i = 0;
         }
         if (v3 == 0) {
-            v3 = func_020958c8((struct Unk020958c8X *) data_0215483c, v2, i);
+            v3 = func_020958c8(data_0215483c, v2, i);
         }
         if (v3 != -1 && v3 != 0) {
             for (i = 0; i < 3; i++) {

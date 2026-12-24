@@ -79,7 +79,7 @@ void func_0200faec(void *a0, s32 a1) {
             }
         }
     }
-    func_0203910c((s32) a0);
+    func_0203910c(a0);
     v17 = func_02037130(a0, 0x392);
     if (func_02028714(a0, 0, 1) != 0) {
         return;

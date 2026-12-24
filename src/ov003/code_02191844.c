@@ -325,9 +325,9 @@ void func_ov003_021918f4(struct Unk0200cf88 *a0) {
     v3 = (struct Unk0203560cB *) func_020361ac((struct Unk02027f7c *) a0);
     if (v3 != 0) {
         a0->mUnk_26c = v3->mUnk_bc;
-        func_0203910c((s32) a0);
+        func_0203910c(a0);
         func_02037130((struct Unk02037130 *) a0, 0x392);
-        v2 = func_02036874((s32) a0, &a0->mUnk_26c);
+        v2 = func_02036874(a0, &a0->mUnk_26c);
         a0->mUnk_3b4 = a0->mUnk_26c;
         v1 = v3->mUnk_f8;
     }

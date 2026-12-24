@@ -26,14 +26,14 @@ void func_02097b58(s32 a0, struct Unk02154e2c *a1, u32 a2, u32 a3, s32 a4) {
     u32 v6;
     u32 v7;
     s32 v8;
-    struct Unk02097b58Y *v9;
+    struct Unk02154e50 *v9;
     s32 v10;
     struct Unk02097b58Z *v11;
     u32 v12;
-    struct Unk02097b58X *v13;
+    s16 *v13;
     u8 *v14;
-    struct Unk02097b58Y b0;
-    struct Unk02097b58X b4;
+    struct Unk02154e50 b0;
+    s16 b4[4];
 
     v1 = data_0213d1ac;
     v2 = a0 + 0xc;
@@ -61,42 +61,41 @@ void func_02097b58(s32 a0, struct Unk02154e2c *a1, u32 a2, u32 a3, s32 a4) {
         return;
     }
     v12 = a2 & ~1;
-    v13 = &b4;
+    v13 = b4;
     do {
-        func_020977a0((s8 *) v10, (u16 *) v13, 2, (struct Unk020977a0B *) v9);
+        func_020977a0((s8 *) v10, v13, 2, (struct Unk020978b8B *) v9);
         v10++;
         if (v6 >= v12) {
-            v11->mUnk_00 = b4.mUnk_00 >> 8;
+            v11->mUnk_00 = b4[0] >> 8;
             v14 = &v11->mUnk_01;
             v11++;
-            *v14 = b4.mUnk_02 >> 8;
+            *v14 = b4[1] >> 8;
         }
         v6 += 2;
     } while (v6 < v7);
 }
 
-// non-matching: regs, order: 12 words differ (first +0x34)
+// non-matching: regs, sched: 10 words differ (first +0x58)
 s32 func_02097ac0(s32 a0, s32 a1, s32 a2, u32 a3) {
     NNSSndArcBankInfo *v1;
     void *v2;
-    void *v3;
-    u8 b0[6];
-    u8 b6[10];
+    struct Unk02097ac0 *v3;
+    struct Unk02097ac0 b0;
 
     v1 = ArcGetBankInfo(a0);
     if (v1 == 0) {
         return 0;
     }
-    v2 = ArcGetFileAddress(*(s32 *) ((u8 *) v1));
+    v2 = ArcGetFileAddress(v1->mFileId);
     if (v2 == 0) {
         return 0;
     }
-    func_020c629c(v2, a1, a2, (void *) ((s32) b0));
-    v3 = (void *) ((s32) b0);
-    *(u16 *) ((u8 *) b0 + 4) = a3 >> 0x10;
-    *(u8 *) ((u8 *) v3) = 4;
-    *(u8 *) ((u8 *) b6) = a2;
-    *(u16 *) ((u8 *) b0 + 2) = a3;
+    func_020c629c(v2, a1, a2, &b0);
+    v3 = &b0;
+    b0.mUnk_04 = a3 >> 0x10;
+    v3->mUnk_00 = 4;
+    b0.mUnk_06 = a2;
+    b0.mUnk_02 = a3;
     func_020c608c(v2, a1, a2, v3);
     return 1;
 }
@@ -129,7 +128,7 @@ void func_02097a2c(struct Unk02097a2c *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a
     a0->mUnk_04 = 0xffb0ff / a3;
     a0->mUnk_06 = v1;
     a0->mUnk_08 = v2;
-    func_0208022c((const void *) a0, (u32) ((struct Unk02140fe8 *) ((v2 << 2) + 0xc)));
+    func_0208022c(a0, (v2 << 2) + 0xc);
 }
 
 // non-matching: frame, regs, order: 82 words differ (first +0x8)
@@ -241,7 +240,7 @@ s32 func_020978b8(s16 *a0, s8 *a1, u32 a2, struct Unk020978b8B *a3) {
 }
 
 // non-matching: size: 4 bytes smaller (0x114 vs 0x118); 53 words differ (first +0x8)
-s32 func_020977a0(s8 *a0, u16 *a1, s32 a2, struct Unk020977a0B *a3) {
+s32 func_020977a0(s8 *a0, s16 *a1, s32 a2, struct Unk020978b8B *a3) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -319,40 +318,39 @@ s32 func_020977a0(s8 *a0, u16 *a1, s32 a2, struct Unk020977a0B *a3) {
     return v2;
 }
 
-// non-matching: frame, regs, order: 36 words differ (first +0x14)
-void func_020976e8(struct Unk020976e8 *a0, s32 a1) {
+// non-matching: size: 4 bytes larger (0xbc vs 0xb8); 23 words differ (first +0x14)
+void func_020976e8(struct Unk020978b8B *a0, s32 a1) {
     s32 v1;
-    struct Unk020976e8 *v2;
+    struct Unk020978b8B *v2;
     s32 v3;
     s32 v4;
-    void *v5;
-    u16 *v6;
-    u8 *v7;
+    s8 *v5;
+    struct Unk020978b8B *v6;
+    s8 *v7;
     s32 v8;
     s32 v9;
-    struct Unk020976e8 *v10;
-    u8 b4[2];
-    struct Unk020976e8Z b6;
-    s16 b10;
-    u16 b14;
-    u8 b16;
+    struct Unk020978b8B *v10;
+    s8 b4[2];
+    s16 b6[2];
+    s16 b10[2];
+    struct Unk020978b8B b14;
 
     v1 = 0;
     v2 = a0;
     v3 = 0;
-    b6.mUnk_00 = a1;
-    b6.mUnk_02 = 1;
+    b6[0] = a1;
+    b6[1] = 1;
     v4 = 0x10000;
     v5 = b4;
     v6 = &b14;
-    v7 = &b16;
+    v7 = &b14.mUnk_02;
     do {
         *v7 = v3;
-        b14 = a1;
-        func_020978b8((s16 *) (&b6), v5, 2, (struct Unk020978b8B *) v6);
+        b14.mUnk_00 = a1;
+        func_020978b8(b6, v5, 2, v6);
         *v7 = v3;
-        func_020977a0(v5, (u16 *) (&b10), 2, (struct Unk020977a0B *) v6);
-        v8 = b10 - a1;
+        func_020977a0(v5, b10, 2, v6);
+        v8 = b10[0] - a1;
         if (v8 < 0) {
             v8 = -v8;
         }

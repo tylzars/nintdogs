@@ -445,7 +445,7 @@ void func_ov005_02164d60(struct Unk020b2748 *a0) {
         a0->mUnk_c0 = ((s64) v11 * v12 + 0x800) >> 12;
     }
     if ((data_02159e94->mUnk_84 & 2) != 0) {
-        func_0208b9c8((struct Unk0208b9c8Z *) (&a0->mUnk_190), 5);
+        func_0208b9c8((struct Unk0208ad24 *) (&a0->mUnk_190), 5);
     }
     if (func_ov005_0215eb94(v2) != 0) {
         v13 = data_02159e94;

@@ -329,7 +329,7 @@ void func_020b27dc(struct Unk020a7400 *a0) {
         return;
     }
     func_020afbf4((struct Unk021249c8 *) a0);
-    func_0208b9c8((struct Unk0208b9c8Z *) (&a0->mUnk_190), 5);
+    func_0208b9c8((struct Unk0208ad24 *) (&a0->mUnk_190), 5);
 }
 
 void func_020b2748(struct Unk020b2748 *a0, s32 a1) {
@@ -346,7 +346,7 @@ void func_020b2748(struct Unk020b2748 *a0, s32 a1) {
         return;
     }
     func_020afbf4((struct Unk021249c8 *) a0);
-    func_0208b9c8((struct Unk0208b9c8Z *) (&a0->mUnk_190), 5);
+    func_0208b9c8((struct Unk0208ad24 *) (&a0->mUnk_190), 5);
 }
 
 void func_020b26f0(void *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {

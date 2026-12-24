@@ -117,7 +117,7 @@ void func_020986c8(void *a0, s32 a1, s32 a2, s32 a3, u32 a4) {
         if (v9 >= v19 || (u32) (v19 - v9) < v7) {
             break;
         }
-        func_020977a0((s8 *) v12, (u16 *) b64, v15, (struct Unk020977a0B *) b60);
+        func_020977a0((s8 *) v12, (s16 *) b64, v15, (struct Unk020978b8B *) b60);
         v12++;
         *(u8 *) ((u8 *) v1 + v10 + 0xc) = *(s16 *) ((u8 *) b64) >> 8;
         v9 += 2;
@@ -131,7 +131,7 @@ void func_020986c8(void *a0, s32 a1, s32 a2, s32 a3, u32 a4) {
             v23 = 0;
             v24 = *(s8 *) ((u8 *) v1 + v10 + 0xb);
             while (v11 < v13 && v23 == 0 && (u32) (*(s32 *) ((u8 *) &data_0213d1ac) - v9) >= v7) {
-                func_020977a0((s8 *) v12, (u16 *) b64, v15, (struct Unk020977a0B *) b60);
+                func_020977a0((s8 *) v12, (s16 *) b64, v15, (struct Unk020978b8B *) b60);
                 v25 = *(s16 *) ((u8 *) b64) >> 8;
                 v12++;
                 *(u8 *) ((u8 *) v1 + v10 + 0xc) = v25;

@@ -154,7 +154,7 @@ struct Unk02027f7c *func_0204722c(struct Unk0200cf88 *a0, s32 a1) {
             a0->mUnk_3b4 = a0->mUnk_278;
         }
     }
-    func_020358c8((s32) a0);
+    func_020358c8(a0);
     if (func_02028714(a0, 0, 1) != 0) {
         return (struct Unk02027f7c *) 1;
     }

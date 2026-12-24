@@ -210,9 +210,9 @@ void func_ov004_021638e0(struct Unk0200e890 *a0) {
     v1 = a0->mUnk_464;
     switch (v1) {
         case 0:
-            func_0203910c((s32) a0);
+            func_0203910c(a0);
             v2 = func_02037130((struct Unk02037130 *) a0, 0x314);
-            if (func_02036874((s32) a0, &a0->mUnk_3b4) < 0x3000) {
+            if (func_02036874(a0, &a0->mUnk_3b4) < 0x3000) {
                 a0->mUnk_464 = 1;
                 a0->mUnk_468 = 0;
                 func_0203e5ac((struct Unk0202644c *) a0, 0, 0);
@@ -238,7 +238,7 @@ void func_ov004_021638e0(struct Unk0200e890 *a0) {
                 }
             }
             v5 = func_02028120((struct Unk02027b28 *) a0);
-            if (func_02036874((s32) a0, &a0->mUnk_3b4) < (s32) (((s64) v5 * 0x300c + 0x800) >> 12)) {
+            if (func_02036874(a0, &a0->mUnk_3b4) < (s32) (((s64) v5 * 0x300c + 0x800) >> 12)) {
                 a0->mUnk_93 = 0x10;
             } else {
                 a0->mUnk_93 = 7;

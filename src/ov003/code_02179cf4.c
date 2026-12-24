@@ -84,7 +84,7 @@ void func_ov003_0217a6a8(struct Unk02025bfc *a0) {
     switch (v1) {
         case 0x90:
             a0->mUnk_26c = data_02159e94->mUnk_1c->mUnk_30;
-            func_0203910c((s32) a0);
+            func_0203910c(a0);
             func_02037130((struct Unk02037130 *) a0, 0x300);
             if (func_0203535c(a0) != 0) {
                 func_0203e5ac((struct Unk0202644c *) a0, v2, 0x111);
@@ -323,7 +323,7 @@ void func_ov003_02179cf4(struct Unk0200cf88 *a0, s32 a1) {
                     a0->mUnk_26c.mUnk_00.mUnk_00.mUnk_04 = 0;
                     v7 = b12.z;
                     a0->mUnk_26c.mUnk_00.mUnk_00.mUnk_08 = (s32) (((s64) v7 * v5 + 0x800) >> 12);
-                    func_0203910c((s32) a0);
+                    func_0203910c(a0);
                     func_02037130((struct Unk02037130 *) a0, 0x392);
                     if (v2 > (s32) (((s64) v4 * 0x7d9 + 0x800) >> 12)) {
                         a0->mUnk_464 = 1;

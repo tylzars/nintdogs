@@ -150,7 +150,7 @@ void func_02097cdc(struct Unk02071ae4 *a0, s32 a1, s32 a2, s32 a3, u32 a4, s32 a
         do {
             v20 = 0;
             for (v21 = 0; v21 < 0xc8; v21 += 2) {
-                func_020977a0((s8 *) v16, (u16 *) b168, 2, (struct Unk020977a0B *) b164);
+                func_020977a0((s8 *) v16, (s16 *) b168, 2, (struct Unk020978b8B *) b164);
                 v22 = b168[0];
                 v16++;
                 v23 = v22 < 0 ? -v22 : v22;
@@ -256,7 +256,7 @@ void func_02097cdc(struct Unk02071ae4 *a0, s32 a1, s32 a2, s32 a3, u32 a4, s32 a
     if ((u32) * (b184) > 0) {
         v49 = b172;
         do {
-            func_020977a0((s8 *) v48, v49, 2, (struct Unk020977a0B *) b164);
+            func_020977a0((s8 *) v48, v49, 2, (struct Unk020978b8B *) b164);
             v45 += 2;
             v48++;
         } while (v45 < *(b184));
@@ -277,7 +277,7 @@ void func_02097cdc(struct Unk02071ae4 *a0, s32 a1, s32 a2, s32 a3, u32 a4, s32 a
     v62 = 0;
     while (v45 < *(&data_0213d1ac) && v47 < a4) {
         v63 = v13;
-        func_020977a0((s8 *) v48, (u16 *) b176, v53, (struct Unk020977a0B *) b164);
+        func_020977a0((s8 *) v48, (s16 *) b176, v53, (struct Unk020978b8B *) b164);
         v48++;
         if (a6 == 1) {
             *(u16 *) ((u8 *) v8 + (v50 << 1)) = b176[0];
@@ -366,7 +366,7 @@ void func_02097cdc(struct Unk02071ae4 *a0, s32 a1, s32 a2, s32 a3, u32 a4, s32 a
     v92 = 0x1f40;
     while (v13 < a4) {
         while (v45 < *(&data_0213d1ac)) {
-            func_020977a0((s8 *) v48, (u16 *) b180, 2, (struct Unk020977a0B *) b164);
+            func_020977a0((s8 *) v48, (s16 *) b180, 2, (struct Unk020978b8B *) b164);
             v48++;
             if (a6 == 1) {
                 *(u16 *) ((u8 *) v8 + (v50 << 1)) = b180[0];

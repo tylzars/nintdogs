@@ -66,7 +66,7 @@ void func_0204d744(struct Unk0202644c *a0, void *a1, s32 a2) {
                 a0->mUnk_270 = a0->mUnk_2a4;
                 a0->mUnk_274 = a0->mUnk_2a8 + (v4 << 1) - v3;
             }
-            func_0203910c((s32) a0);
+            func_0203910c(a0);
             func_02037130((struct Unk02037130 *) a0, 0x304);
             func_02037ed0((struct Unk02037ed0 *) a0);
             v7 = (s32 *) data_0214da84;
@@ -148,7 +148,7 @@ void func_0204d744(struct Unk0202644c *a0, void *a1, s32 a2) {
             break;
     }
     func_02027658(a1, (struct Unk02027658 *) (&a0->mUnk_26c));
-    func_0203910c((s32) a0);
+    func_0203910c(a0);
     func_02037130((struct Unk02037130 *) a0, 0x300);
     if (func_0203535c((struct Unk02025bfc *) a0) != 0) {
         func_0203e5ac(a0, 0, 0x13);

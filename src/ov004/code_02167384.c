@@ -198,7 +198,7 @@ s32 func_ov004_02167384(struct Unk02037ed0 *a0, s32 a1) {
     if (func_0211e104() != 0) {
         func_0211cac0(a0->mUnk_484);
     }
-    func_0203910c((s32) a0);
+    func_0203910c(a0);
     a0->mUnk_3b4 = a0->mUnk_26c;
     v1 = func_02037130((struct Unk02037130 *) a0, 0x300);
     func_02037ed0(a0);

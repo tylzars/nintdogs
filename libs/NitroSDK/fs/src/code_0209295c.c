@@ -1,4 +1,6 @@
 #include "code_0209295c.h"
+#include "code_02093754.h"
+#include "code_02093e00.h"
 #include "code_02006724.h"
 #include "code_020073e4.h"
 #include "code_020080c8.h"
@@ -10,12 +12,12 @@
 #include "code_02088ee4.h"
 #include "itcm/code_01ffd8f8.h"
 
-s32 func_02092ef8(struct Unk02092ef8 *a0, struct Unk02092ef8B *a1) {
-    return func_02092a38(a0->mUnk_14, a1->mUnk_14, a1->mUnk_08);
+s32 func_02092ef8(struct Unk021545d8 *a0, struct Unk021545d8 *a1) {
+    return func_02092a38(a0->mUnk_14, a1->mUnk_14, &a1->mUnk_08);
 }
 
-// non-matching: size, frame: 12 bytes larger (0x4cc vs 0x4c0); 158 words differ (first +0x4)
-s32 func_02092a38(struct Unk02092a38 *a0, u16 *a1) {
+// non-matching: size, frame: 16 bytes smaller (0x4b0 vs 0x4c0); 183 words differ (first +0x10)
+s32 func_02092a38(struct Unk02093bc4 *a0, struct Unk02093bc4 *a1) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -91,7 +93,7 @@ s32 func_02092a38(struct Unk02092a38 *a0, u16 *a1) {
     s32 v73;
     s32 v74;
 
-    v1 = *a1;
+    v1 = a1->mUnk_00;
     v2 = 0;
     v3 = 0;
     v4 = 2;
@@ -146,12 +148,12 @@ s32 func_02092a38(struct Unk02092a38 *a0, u16 *a1) {
                             v42 = v40 + ((u32) v40 >> 0x1f);
                             v43 = v42 >> 1;
                             v44 = a0->mUnk_c4[v16].mUnk_00[v42 >> 1] & 0xf & 0xff;
-                            v45 = *(u8 *) ((u8 *) a1 + v43 + (v18 << 2) + 0xc4) & 0xf & 0xff;
+                            v45 = a1->mUnk_c4[v18].mUnk_00[v43] & 0xf & 0xff;
                         } else {
                             v46 = v40 + ((u32) v40 >> 0x1f);
                             v43 = v46 >> 1;
                             v44 = (a0->mUnk_c4[v16].mUnk_00[v46 >> 1] >> 4) & 0xff;
-                            v45 = (*(u8 *) ((u8 *) a1 + v43 + (v18 << 2) + 0xc4) >> 4) & 0xff;
+                            v45 = (a1->mUnk_c4[v18].mUnk_00[v43] >> 4) & 0xff;
                         }
                         v47 = v44 & 0xf & 0xff;
                         v48 = v45 & 0xf;

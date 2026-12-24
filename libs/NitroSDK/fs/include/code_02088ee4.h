@@ -58,12 +58,9 @@ struct Unk020992dcX {
 };
 
 struct Unk02154234 {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ u8 pad_04[0x6];
+    /* 0 */ s16 mUnk_00[5];
     /* a */ u16 mUnk_0a;
 };
-
 struct Unk02154300 {
     /* 00 */ s16 mUnk_00;
     /* 02 */ s16 mUnk_02;
@@ -105,6 +102,6 @@ void func_02089248(void);
 s32 func_0208927c(s32 a0);
 s32 func_02089348(s32 a0);
 void func_02089388(void);
-struct Unk0215433c *func_020893f8(s32 a0);
+void func_020893f8(s32 a0);
 void func_02089640(s32 a0);
 void func_02089a24(s32 a0, void *a1);

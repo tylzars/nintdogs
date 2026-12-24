@@ -194,7 +194,7 @@ void func_020f4bfc(void) {
     func_0208e398(0x28);
 }
 
-struct Unk0215433c *func_020f4bec(void) {
+s32 func_020f4bec(void) {
     return func_0208e398(0x37);
 }
 

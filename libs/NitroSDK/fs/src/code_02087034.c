@@ -8,13 +8,13 @@
 #include "code_02087f84.h"
 
 void func_02087274(FSFile *a0, FSResult a1) {
-    s32 v1;
+    u32 v1;
 
     v1 = OS_DisableInterrupts();
-    func_020883c8(((struct Unk02087e90 *) a0));
-    ((struct Unk02087e90 *) a0)->mUnk_0c = ((struct Unk02087e90 *) a0)->mUnk_0c & ~0xf;
-    ((struct Unk02087e90 *) a0)->mUnk_14 = ((s32) a1);
-    WakeupThread((u16 *) ((struct Unk02087e90 *) a0)->mUnk_18);
+    func_020883c8((struct Unk02087e90 *) a0);
+    a0->mStat = a0->mStat & ~0xf;
+    a0->mError = a1;
+    WakeupThread(&a0->mQueue);
     OS_RestoreInterrupts(v1);
 }
 

@@ -98,7 +98,7 @@ void func_ov006_0215d188(struct Unk02025e64 *a0) {
             v10 = b64.mUnk_00.mUnk_00.mUnk_08 - v9;
             a0->mUnk_274 = v9 + (s32) ((((s64) v10 << 8) + 0x800) >> 12);
         }
-        func_0203910c((s32) a0);
+        func_0203910c(a0);
         func_02037130((struct Unk02037130 *) a0, 0x300);
         v11 = v3->mUnk_34;
         VEC_Subtract((Vec3 *) a0->mUnk_2a0, (Vec3 *) (&a0->mUnk_2b8), (Vec3 *) b124);

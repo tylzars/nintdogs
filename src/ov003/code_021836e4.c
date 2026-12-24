@@ -342,10 +342,10 @@ void func_ov003_02183b9c(struct Unk0200cf88 *a0) {
         v1 = a0->mUnk_152;
         switch (v1) {
             case 0x1e3:
-                func_020390b8((s32) a0, 0x23c);
+                func_020390b8(a0, 0x23c);
                 break;
             case 0x1e4:
-                func_020390b8((s32) a0, 0xfdc4);
+                func_020390b8(a0, 0xfdc4);
                 break;
         }
     }
@@ -414,7 +414,7 @@ void func_ov003_021839e8(struct Unk0200cf88 *a0) {
 }
 
 void func_ov003_02183994(struct Unk0200cf88 *a0) {
-    func_020390b8((s32) a0, 0x178);
+    func_020390b8(a0, 0x178);
     func_02022b6c(a0);
     if (func_0202c55c(a0, 1) != 0) {
         return;
@@ -426,7 +426,7 @@ void func_ov003_02183994(struct Unk0200cf88 *a0) {
 }
 
 void func_ov003_02183938(struct Unk0200cf88 *a0) {
-    func_020390b8((s32) a0, 0xfe88);
+    func_020390b8(a0, 0xfe88);
     func_02022b6c(a0);
     if (func_0202c55c(a0, 1) != 0) {
         return;

@@ -4,48 +4,10 @@
 #include "code_02070c3c.h"
 
 struct Unk02070c84B;
-struct Unk0208e664Z;
-struct Unk0208ea64Z;
-struct Unk0208ecc4Z;
-struct Unk0208efe4Z;
 struct Unk02129425;
 struct Unk02154350;
 struct Unk0215446c;
 struct Unk0215449c;
-
-struct Unk0208e664Z {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 pad_04[0xe];
-    /* 12 */ s16 mUnk_12[18];
-    /* 36 */ u16 mUnk_36;
-};
-
-struct Unk0208ea64Z {
-    /* 00 */ u8 pad_00[0x2];
-    /* 02 */ s16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u8 pad_06[0x6];
-    /* 0c */ s32 mUnk_0c[2];
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 pad_18[1];
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ u16 mUnk_20;
-    /* 22 */ u8 pad_22[0x2];
-    /* 24 */ s32 *mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 *mUnk_2c;
-};
-
-struct Unk0208ecc4Z {
-    /* 00 */ s32 pad_00[3];
-    /* 0c */ s32 mUnk_0c[2];
-    /* 14 */ s32 mUnk_14;
-};
-
-struct Unk0208efe4Z {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 pad_01[0x5];
-};
 
 struct Unk02129425 {
     /* 0 */ u8 mUnk_00;
@@ -57,9 +19,8 @@ struct Unk0215446c {
     /* 02 */ s16 mUnk_02;
     /* 04 */ u16 mUnk_04;
     /* 06 */ u8 pad_06[0x2];
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 pad_10[1];
+    /* 08 */ struct Unk02070c84B *mUnk_08;
+    /* 0c */ struct Unk02070c84B *mUnk_0c[2];
     /* 14 */ s32 mUnk_14;
     /* 18 */ s32 mUnk_18;
     /* 1c */ s32 mUnk_1c;
@@ -80,7 +41,8 @@ struct Unk0215449c {
     /* 1e */ u16 mUnk_1e;
     /* 20 */ s32 mUnk_20;
     /* 24 */ s32 mUnk_24;
-    /* 28 */ struct Unk02070c84B *mUnk_28[1];
+    /* 28 */ struct Unk02070c84B *mUnk_28[4];
+    /* 38 */ s32 mUnk_38;
 };
 
 extern struct Unk02129425 data_02129425[];

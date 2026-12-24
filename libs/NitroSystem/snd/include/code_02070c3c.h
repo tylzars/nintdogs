@@ -65,7 +65,7 @@ struct Unk02154350 {
     /* 100 */ s32 mUnk_100;
     /* 104 */ s32 mUnk_104;
     /* 108 */ s32 mUnk_108;
-    /* 10c */ struct Unk0215433c *mUnk_10c;
+    /* 10c */ s32 mUnk_10c;
 };
 
 s32 func_02070c3c(struct Unk02154350 *a0);

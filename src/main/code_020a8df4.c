@@ -361,5 +361,5 @@ void func_020a8df4(struct Unk020ad4c8 *a0) {
     a0->mUnk_162 = 6;
     a0->mUnk_164 = 1;
     a0->mUnk_17c = a0->mUnk_bc;
-    func_0208b9c8((struct Unk0208b9c8Z *) &a0->mUnk_190.mUnk_00, 3);
+    func_0208b9c8((struct Unk0208ad24 *) &a0->mUnk_190.mUnk_00, 3);
 }

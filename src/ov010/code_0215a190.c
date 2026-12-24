@@ -187,8 +187,8 @@ void func_ov010_0215a190(void) {
     if ((u16) (data_0214d5fc.mUnk_00 & 4) != 0) {
         func_02099860(data_ov010_0215ba80->mUnk_6000.mUnk_738);
     }
-    data_ov010_0215ba80->mUnk_6000.mUnk_6e0 = (u16 *) func_02099890();
-    data_ov010_0215ba80->mUnk_6000.mUnk_6e4 = (u16 *) func_02099878();
+    data_ov010_0215ba80->mUnk_6000.mUnk_6e0 = func_02099890();
+    data_ov010_0215ba80->mUnk_6000.mUnk_6e4 = func_02099878();
     for (i = 0; i < 20; i++) {
         data_ov010_0215ba80->mUnk_6000.mUnk_6e8[i] = func_02099870();
     }

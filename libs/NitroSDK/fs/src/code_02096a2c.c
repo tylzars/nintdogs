@@ -19,17 +19,17 @@
 #include "code_0209649c.h"
 #include "code_02099940.h"
 
-struct Unk02154a14 *func_02097654(struct Unk02154a04 *a0, s32 a1) {
+MICAutoParam *func_02097654(s16 *a0, s32 a1) {
     MIC_Init();
     InitPower();
     PM_SetAmp(1);
     PM_SetAmpGain(data_0213d1a4);
-    data_02154a14.mUnk_00 = 3;
-    data_02154a14.mUnk_04 = a0;
-    data_02154a14.mUnk_08 = a1;
-    data_02154a14.mUnk_0c = 0x105d;
-    data_02154a14.mUnk_10 = 1;
-    data_02154a14.mUnk_14 = 0;
+    data_02154a14.mType = 3;
+    data_02154a14.mBuffer = a0;
+    data_02154a14.mSize = a1;
+    data_02154a14.mRate = 0x105d;
+    data_02154a14.mLoopEnable = 1;
+    data_02154a14.mFullCallback = 0;
     data_02154a0c = 1;
     data_02154a30.mUnk_00 = 0;
     data_02154a30.mUnk_04 = 0;
@@ -42,7 +42,7 @@ s32 func_02097624(u32 a0) {
     s32 v1;
 
     v1 = 0x1ff61fe / a0;
-    data_02154a14.mUnk_0c = v1;
+    data_02154a14.mRate = v1;
     return v1;
 }
 
@@ -53,8 +53,8 @@ void func_020975ac(void) {
     if (data_02154a10 != 0) {
         return;
     }
-    MIC_StartAutoSampling((MICAutoParam *) (&data_02154a14));
-    data_02154a04 = data_02154a14.mUnk_04;
+    MIC_StartAutoSampling(&data_02154a14);
+    data_02154a04 = data_02154a14.mBuffer;
     data_02154a10 = 1;
 }
 
@@ -81,99 +81,67 @@ void func_02097508(void) {
     data_02154a00 = 0x1f;
 }
 
-// non-matching: pool, regs, order: 55 words differ (first +0x48)
+// non-matching: size: 4 bytes larger (0x1d8 vs 0x1d4); 52 words differ (first +0x8)
 struct Unk02154a30 *func_02097334(void) {
     s32 v1;
-    s32 v2;
+    s16 *v2;
     s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
+    s16 v4;
+    s16 *v5;
     s32 v7;
-    u32 v8;
     s16 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    u32 v13;
-    s32 v14;
-    s32 v15;
-    s32 v16;
-    s32 v17;
-    u8 b0[4];
+    vu16 b0;
 
-    if (*(u8 *) ((u8 *) &data_02154a00) != 0) {
-        if (*(u8 *) ((u8 *) &data_0213d1a0) != 0) {
-            *(u16 *) ((u8 *) b0) = 0;
-            MIi_CpuClear16(*(u16 *) ((u8 *) b0), (void *) ((s32) data_02154a36), 0x10a);
-            *(u8 *) ((u8 *) &data_0213d1a0) = 0;
-            *(u16 *) ((u8 *) &data_02154a30) = 0x85;
-            *(u16 *) ((u8 *) &data_02154a30 + 2) = 0;
-            *(u16 *) ((u8 *) &data_02154a30 + 4) = 0;
+    if (data_02154a00 != 0) {
+        if (data_0213d1a0 != 0) {
+            b0 = 0;
+            MIi_CpuClear16(b0, data_02154a36, 0x10a);
+            data_0213d1a0 = 0;
+            data_02154a30.mUnk_00 = 0x85;
+            data_02154a30.mUnk_02 = 0;
+            data_02154a30.mUnk_04 = 0;
         }
-        v16 = *(u8 *) ((u8 *) &data_02154a00);
-        if (v16 != 0xff) {
-            *(u8 *) ((u8 *) &data_02154a00) = v16 - 1;
+        if (data_02154a00 != 0xff) {
+            data_02154a00--;
         }
-    } else if (*(s32 *) ((u8 *) &data_02154a0c) != 0 && *(s32 *) ((u8 *) &data_02154a10) != 0 &&
-               *(s32 *) ((u8 *) &data_02154a08) == 0) {
-        v1 = 0;
+    } else if (data_02154a0c != 0 && data_02154a10 != 0 && data_02154a08 == 0) {
         v2 = func_02001ef4();
+        v1 = 0;
         v3 = 0;
         v4 = 0;
-        v5 = (s32) data_02154a36;
-        DC_InvalidateRange((void *) (*(s32 *) ((u8 *) &data_02154a04) & ~0x1f), 0x20);
-        while (TRUE) {
-            v6 = *(s32 *) ((u8 *) &data_02154a04);
-            if (v6 == v2) {
-                break;
+        v5 = data_02154a36;
+        DC_InvalidateRange((void *) ((u32) data_02154a04 & ~0x1f), 0x20);
+        while (data_02154a04 != v2 && v4 < 0x1f4) {
+            v7 = *data_02154a04;
+            *v5++ = v7;
+            data_02154a04++;
+            if (v7 < 0) {
+                v7 = -v7;
             }
-            if (v4 < 0x1f4) {
-                v7 = *(s16 *) ((u8 *) v6);
-                *(u16 *) ((u8 *) v5) = v7;
-                v5 += 2;
-                v8 = *(s32 *) ((u8 *) &data_02154a04) + 2;
-                if (v7 < 0) {
-                    v7 = -v7;
-                }
-                v9 = v7;
-                if (v1 < v9) {
-                    v1 = v9;
-                }
-                v10 = v4 + 1;
-                v11 = *(s32 *) ((u8 *) &data_02154a14 + 4);
-                v12 = *(s32 *) ((u8 *) &data_02154a14 + 8);
-                *(s32 *) ((u8 *) &data_02154a04) = v8;
-                v13 = v11 + v12;
-                if (v1 < v9) {
-                    v3 = v4;
-                }
-                v14 = v10 << 0x10;
-                if (v8 >= v13) {
-                    *(s32 *) ((u8 *) &data_02154a04) = v11;
-                }
-                v4 = v14 >> 0x10;
-                v15 = *(s32 *) ((u8 *) &data_02154a04);
-                if ((v15 & 0x1f) == 0) {
-                    DC_InvalidateRange((void *) v15, 0x20);
-                }
-                continue;
+            v9 = v7;
+            if (v1 < v9) {
+                v1 = v9;
+                v3 = v4;
             }
-            if (v6 == v2) {
-                break;
+            if ((u8 *) data_02154a04 >= (u8 *) data_02154a14.mBuffer + data_02154a14.mSize) {
+                data_02154a04 = data_02154a14.mBuffer;
             }
-            *(s32 *) ((u8 *) &data_02154a04) = v2;
-            break;
+            v4++;
+            if (((u32) data_02154a04 & 0x1f) == 0) {
+                DC_InvalidateRange(data_02154a04, 0x20);
+            }
         }
-        *(u16 *) ((u8 *) &data_02154a30 + 4) = v1;
-        *(u16 *) ((u8 *) &data_02154a30 + 2) = v3;
-        *(u16 *) ((u8 *) &data_02154a30) = v4;
+        if (data_02154a04 != v2) {
+            data_02154a04 = v2;
+        }
+        data_02154a30.mUnk_04 = v1;
+        data_02154a30.mUnk_02 = v3;
+        data_02154a30.mUnk_00 = v4;
     } else {
-        *(u16 *) ((u8 *) &data_02154a30) = 0;
+        data_02154a30.mUnk_00 = 0;
     }
-    v17 = *(s32 *) ((u8 *) &data_02154a08);
-    if (v17 != 0) {
-        *(s32 *) ((u8 *) &data_02154a08) = v17 - 1;
+    if (data_02154a08 != 0) {
+        data_02154a08--;
     }
     return &data_02154a30;
 }
@@ -297,12 +265,12 @@ void func_02097004(s16 *a0, s32 a1, struct Unk021549e4 *a2) {
     a2->mUnk_08 = v1;
 }
 
-s32 func_02096ffc(struct Unk02096ffc *a0) {
+s32 func_02096ffc(struct Unk021549e4 *a0) {
     return a0->mUnk_04;
 }
 
-s32 func_02096ff4(s32 *a0) {
-    return *a0;
+s32 func_02096ff4(struct Unk021549e4 *a0) {
+    return a0->mUnk_00;
 }
 
 void func_02096eac(struct Unk02158ac4 *a0, s32 a1) {
@@ -315,7 +283,7 @@ void func_02096eac(struct Unk02158ac4 *a0, s32 a1) {
     for (i = 0; i < 3; i++) {
         func_02094c80(&data_02154664[i]);
         func_02094c90(&data_02154664[i], 0x14);
-        data_0215467c[i] = (struct Unk0215467cB *) data_02154664[i];
+        data_0215467c[i] = data_02154664[i];
     }
     data_0215462c = NNS_FndAllocFromExpHeapEx(data_021545e0, 0x2000, 0x20);
     func_02097654(data_0215462c, 0x2000);
@@ -324,8 +292,8 @@ void func_02096eac(struct Unk02158ac4 *a0, s32 a1) {
     data_021545e8 = i;
     data_02154630 = 1;
     for (; i < 3; i++) {
-        func_02094bb8((struct Unk02094bb8 *) &data_0215483c[i]);
-        func_02094bb8((struct Unk02094bb8 *) &data_021546a4[i]);
+        func_02094bb8(&data_0215483c[i]);
+        func_02094bb8(&data_021546a4[i]);
     }
     func_02094bb4(2);
     func_0209464c(data_027c07e0, 0x20);

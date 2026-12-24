@@ -5,9 +5,11 @@
 struct Unk0200cf88;
 struct Unk02035264Y;
 
+struct Unk02039708Z;
+
 struct Unk02035264Y {
     /* 000 */ s32 pad_00[29];
-    /* 074 */ void *mUnk_74;
+    /* 074 */ struct Unk02039708Z *mUnk_74;
     /* 078 */ u8 pad_78[0x46];
     /* 0be */ s8 mUnk_be[148];
     /* 152 */ s16 mUnk_152[8];

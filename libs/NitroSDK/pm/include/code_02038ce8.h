@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "matrix_4x3_basic_2.h"
 
 struct Unk0200cf88;
 struct Unk020145e8;
@@ -8,21 +9,15 @@ struct Unk02024f08;
 struct Unk02027f7c;
 struct Unk02037130;
 struct Unk02038ce8;
-struct Unk02039708X;
 struct Unk02039708Y;
 struct Unk02039708Z;
 struct Unk02039948W;
 struct Unk02039948Y;
 struct Unk0213b3e6;
 
-struct Unk02039708X {
-    /* 0 */ s16 mUnk_00;
-    /* 2 */ u8 pad_02[0x2];
-};
-
 struct Unk02039708Y {
     /* 000 */ s32 pad_00[29];
-    /* 074 */ void *mUnk_74;
+    /* 074 */ struct Unk02039708Z *mUnk_74;
     /* 078 */ u8 pad_78[0x46];
     /* 0be */ s8 mUnk_be[138];
     /* 148 */ u16 mUnk_148;
@@ -59,8 +54,8 @@ s32 MTX_RotY43_(void *a0, s32 a1, s32 a2);
 extern struct Unk0213b3e6 data_0213b3e6[];
 
 void func_02038ce8(struct Unk02037130 *a0, struct Unk02038ce8 *a1, s32 *a2, s32 *a3, s32 *a4);
-void func_020390b8(s32 a0, s32 a1);
-void func_0203910c(s32 a0);
+void func_020390b8(void *a0, s32 a1);
+void func_0203910c(void *a0);
 void func_02039128(struct Unk02024f08 *a0);
 struct Unk02027f7c *func_0203913c(void *a0, void *a1, s32 a2);
 void func_02039294(Vec3 *a0, Vec3 *a1, Vec3 *a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
@@ -73,5 +68,5 @@ void func_02039600(struct Unk020145e8 *a0);
 void func_0203964c(struct Unk020145e8 *a0);
 void func_0203968c(void *a0);
 void func_020396cc(struct Unk020145e8 *a0);
-void func_02039708(struct Unk02039708Y *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
+void func_02039708(struct Unk02039708Y *a0, s32 a1, s32 a2, s32 a3, s16 a4, u16 a5);
 void func_02039948(struct Unk0200cf88 *a0);

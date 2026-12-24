@@ -265,25 +265,24 @@ void func_02091b4c(void) {
     }
 }
 
-// non-matching: frame: 5 words differ (first +0x4)
 void func_02091aa8(struct Unk02091784 *a0, s32 a1) {
     struct Unk02154578 *v1;
-    struct Unk02091aa8Z b0;
-    u8 b68[132];
+    FSFile b0;
+    u8 b68[0x80];
 
     v1 = &data_02154578;
-    InitFile((FSFile *) (&b0));
+    InitFile(&b0);
     func_0205ece8(b68, 0x80, data_0213cf38, data_0213cf14[a1]);
-    if (FS_OpenFile((FSFile *) (&b0), b68) == 0) {
+    if (FS_OpenFile(&b0, b68) == 0) {
         return;
     }
-    func_02087e70((FSFile *) &b0, (void *) a0, (s32) ((struct Unk02140fe8 *) (b0.mUnk_24 - b0.mUnk_20)));
+    func_02087e70(&b0, a0, b0.mProp.w.mUnk_08 - b0.mProp.w.mUnk_04);
     v1->mUnk_00 = a0;
     v1->mUnk_04 = a1;
     v1->mUnk_34 = 1;
     v1->mUnk_3c = 0;
     v1->mUnk_40 = 0;
-    FS_CloseFile((FSFile *) (&b0));
+    FS_CloseFile(&b0);
 }
 
 // non-matching: regs, sched: ldrsh at +0x1c: r5 vs r7; add r1, #12 at +0x20: r4 vs r5; add r1, #8 at +0x24 vs add r1,
@@ -420,14 +419,13 @@ void func_020916f4(void) {
     }
 }
 
-// non-matching: frame: 4 words differ (first +0x4)
 s32 func_02091694(s32 a0) {
-    struct Unk02091694Z b0;
-    u8 b68[132];
+    FSFile b0;
+    u8 b68[0x80];
 
-    InitFile((FSFile *) (&b0));
+    InitFile(&b0);
     func_0205ece8(b68, 0x80, data_0213cf28, data_0213cf14[a0]);
-    return FS_OpenFile((FSFile *) (&b0), b68) != 0 ? b0.mUnk_24 - b0.mUnk_20 : 0;
+    return FS_OpenFile(&b0, b68) != 0 ? b0.mProp.w.mUnk_08 - b0.mProp.w.mUnk_04 : 0;
 }
 
 // non-matching: regs, order: 30 words differ (first +0x8)

@@ -118,7 +118,7 @@ void func_0210de64(struct Unk0210de0c *a0) {
     } else {
         func_0210de64_inline(a0, 0x14, (s32(*)()) func_0210ec74);
         func_020c9bf0(func_020a5fcc(), &a0->mUnk_bc, (struct Unk02089c24 *) b0);
-        func_0208b908((struct Unk0208b908 *) &a0->mUnk_190, 7, b0);
+        func_0208b908((struct Unk0208ad24 *) &a0->mUnk_190, 7, b0);
         func_020afc24((struct Unk021249c8 *) a0);
         return;
     }

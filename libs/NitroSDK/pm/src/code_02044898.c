@@ -54,7 +54,7 @@ struct Unk02027f7c *func_0204527c(struct Unk0204527c *a0) {
     if (v1 != 0) {
         func_02027658(v1, (struct Unk02027658 *) b0);
         VEC_Subtract((Vec3 *) a0->mUnk_2a0, (Vec3 *) b0, (Vec3 *) a0->mUnk_26c);
-        func_0203910c((s32) a0);
+        func_0203910c(a0);
         func_02037130((struct Unk02037130 *) a0, 0x302);
     }
     func_02035780((struct Unk02035780 *) a0);

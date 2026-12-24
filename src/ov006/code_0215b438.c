@@ -282,7 +282,7 @@ void func_ov006_0215b438(void *a0) {
                 break;
             case 4:
                 *(Vec3 *) &v0->mUnk_26c = *(Vec3 *) &data_0214da84->mUnk_74;
-                func_0203910c((s32) a0);
+                func_0203910c(a0);
                 func_02037130(a0, 0x310);
                 if (v3 != 0) {
                     func_0203e5ac(a0, 0, 0);
@@ -406,7 +406,7 @@ void func_ov006_0215b438(void *a0) {
                 v0->mUnk_26c.mUnk_00.mUnk_00.mUnk_08 =
                     -*(s16 *) ((u8 *) data_02124e64 + (v12->mUnk_04 >> 4 << 2)) * 0x1e +
                     v0->mUnk_26c.mUnk_00.mUnk_00.mUnk_08;
-                func_0203910c((s32) a0);
+                func_0203910c(a0);
                 func_02037130(a0, 0x310);
                 break;
             case 8:
@@ -417,7 +417,7 @@ void func_ov006_0215b438(void *a0) {
                 v0->mUnk_26c.mUnk_00.mUnk_00.mUnk_08 =
                     -*(s16 *) ((u8 *) data_02124e64 + (v12->mUnk_04 >> 4 << 2)) * -0x1e +
                     v0->mUnk_26c.mUnk_00.mUnk_00.mUnk_08;
-                func_0203910c((s32) a0);
+                func_0203910c(a0);
                 func_02037130(a0, 0x310);
                 break;
         }

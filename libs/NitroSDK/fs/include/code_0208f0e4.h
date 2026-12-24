@@ -3,14 +3,8 @@
 #include "types.h"
 
 struct Unk02089c24;
-struct Unk0208f2fcZ;
 struct Unk020e2924Z;
 struct Unk0215433c;
-
-struct Unk0208f2fcZ {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 pad_01[0x5];
-};
 
 extern u16 data_02154460;
 

@@ -103,7 +103,7 @@ void func_020b2274(struct Unk021249c8 *a0) {
         return;
     }
     func_020afbf4(a0);
-    func_0208b9c8((struct Unk0208b9c8Z *) (&a0->mUnk_190), 6);
+    func_0208b9c8((struct Unk0208ad24 *) (&a0->mUnk_190), 6);
 }
 
 // non-matching: size: 24 bytes larger (0x104 vs 0xec); 8 words differ (first +0x28)

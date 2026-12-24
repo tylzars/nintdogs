@@ -391,7 +391,7 @@ s32 func_02041e98(s32 a0) {
         return v2;
     }
     func_0203e860((struct Unk02027f7c *) v1);
-    func_0203e6b8(v1);
+    func_0203e6b8((struct Unk02027f7c *) v1);
     if (*(u8 *) ((u8 *) v1 + 0xd2) != 0) {
         func_020d0454((void *) (a0 * 0x85c + (*(s32 *) ((u8 *) &data_0214da84) + 0x1a4)), a0);
         *(u8 *) ((u8 *) v1 + 0xd2) = 0;

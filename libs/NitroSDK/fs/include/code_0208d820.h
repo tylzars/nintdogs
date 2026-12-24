@@ -21,5 +21,5 @@ s32 func_0208deb4(s32 a0, s32 a1);
 s32 func_0208df28(s32 a0);
 s32 func_0208df98(s32 a0);
 s32 func_0208e00c(void);
-struct Unk0215433c *func_0208e084(s32 a0, s32 a1, s32 a2);
-struct Unk0215433c *func_0208e398(s32 a0);
+s32 func_0208e084(s32 a0, s32 a1, s32 a2);
+s32 func_0208e398(s32 a0);

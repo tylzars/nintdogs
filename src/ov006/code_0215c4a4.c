@@ -74,10 +74,10 @@ void func_ov006_0215c4a4(void *a0) {
         if ((data_02159e94->mUnk_84 & 1) != 0) {
             v1 = func_02009bc0((struct Unk02009bc0 *) &v0->mUnk_26c, (struct Unk020285d8B *) &v0->mUnk_2a0);
             *(Vec3 *) &v0->mUnk_26c = *(Vec3 *) &data_0214da84->mUnk_74;
-            func_0203910c((s32) a0);
+            func_0203910c(a0);
             func_02037130(a0, 0x310);
         } else {
-            func_0203910c((s32) a0);
+            func_0203910c(a0);
             v1 = func_02037130(a0, 0x310);
         }
         func_02037c00(a0, func_02027e3c(a0, 2));

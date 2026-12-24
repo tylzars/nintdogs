@@ -194,11 +194,11 @@ s32 func_020902d0(s32 a0) {
     s32 v3;
     s32 v4;
 
-    v1 = &data_0215449c.mUnk_28[0];
+    v1 = data_0215449c.mUnk_28;
     v2 = 0;
     v3 = 0;
     do {
-        if (*(s32 *) ((u8 *) &data_0215449c + (v2 << 2) + 0x28) != 0) {
+        if (data_0215449c.mUnk_28[v2] != 0) {
             NNS_SndPlayerMoveVolume((NNSSndSeqPlayer **) v1, v3, a0);
         }
         v4 = v2 + 1 << 0x10;
@@ -214,10 +214,10 @@ s32 func_0209026c(s32 a0) {
     s32 v2;
     s32 v3;
 
-    v1 = &data_0215449c.mUnk_28[0];
+    v1 = data_0215449c.mUnk_28;
     v2 = 0;
     do {
-        if (*(s32 *) ((u8 *) &data_0215449c + (v2 << 2) + 0x28) != 0) {
+        if (data_0215449c.mUnk_28[v2] != 0) {
             NNS_SndPlayerMoveVolume((NNSSndSeqPlayer **) v1, data_0215449c.mUnk_10[v2], a0);
         }
         v3 = v2 + 1 << 0x10;

@@ -45,7 +45,7 @@ void func_02046a04(struct Unk02025bfc *a0, s32 a1, s32 a2, s32 a3) {
 
     if (a0->mUnk_152 != 0x113) {
         if (func_02035424((struct Unk02012dc8 *) a0, a2) != 0) {
-            func_020390b8((s32) a0, a1);
+            func_020390b8(a0, a1);
         }
         if (func_02035450((struct Unk02012dc8 *) a0, a3) == 0) {
             return;
@@ -171,7 +171,7 @@ s32 func_020466b0(struct Unk0200cf88 *a0, s32 a1, s32 a2) {
     if (v1 && a2 != 0) {
         func_02027644((struct Unk02027644Y *) v1, (struct Unk02027644X *) (&a0->mUnk_3b4));
     }
-    func_020358c8((s32) a0);
+    func_020358c8(a0);
     if (func_02028714(a0, 0xf, 0) != 0) {
         func_0203e5e8(a0, (s16) (a1 + 0x2f9));
         return 1;

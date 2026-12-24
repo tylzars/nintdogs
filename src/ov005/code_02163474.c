@@ -247,7 +247,7 @@ void func_ov005_021639d8(struct Unk020b2748 *a0) {
         a0->mUnk_c0 = ((s64) v7 * v8 + 0x800) >> 12;
     }
     if ((data_02159e94->mUnk_84 & 2) != 0) {
-        func_0208b9c8((struct Unk0208b9c8Z *) (&a0->mUnk_190), 5);
+        func_0208b9c8((struct Unk0208ad24 *) (&a0->mUnk_190), 5);
     }
     b36.mUnk_00 = data_ov005_02165f2c.mUnk_00;
     func_020a7fdc(a0, &a0->mUnk_c8);

@@ -93,7 +93,7 @@ void func_ov003_021937f4(struct Unk02014188 *a0) {
         }
     }
     func_02014188(a0, 1);
-    func_0208a418((struct Unk0208a3cc *) a0->mUnk_95c, 0x27);
+    func_0208a418((struct Unk0208a2b4 *) a0->mUnk_95c, 0x27);
     func_02028714(a0, 0, 1);
     a0->mUnk_488 = a0->mUnk_488 + 1;
     if (data_02159e7c->mUnk_00 == 0x8003) {

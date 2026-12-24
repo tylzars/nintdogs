@@ -252,7 +252,7 @@ void func_ov006_0215ead0(void *a0) {
         v7 = func_02027e3c(a0, v5) + (v11 * 3 >> 0xf);
         func_ov006_0215f010(a0);
     }
-    func_0203910c((s32) a0);
+    func_0203910c(a0);
     func_02037130(a0, 0x310);
     func_02037c00(a0, v7);
     if ((data_02159e94->mUnk_84 & 1) == 0) {

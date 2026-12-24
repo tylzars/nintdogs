@@ -822,7 +822,7 @@ void func_0203ec80(struct Unk0203ec80E *a0, s32 a1) {
         if (data_02159e7c->mUnk_00 != 8 && data_02159e7c->mUnk_00 != 0x10 && v5->mUnk_9e8->mUnk_06 != -1) {
             func_021154b4(a0->mUnk_78, v5->mUnk_9e8->mUnk_06);
         }
-        v6 = func_02094e54(a0->mUnk_78, (struct Unk02094e54 *) &data_0214da84->mUnk_1ab8[v5->mUnk_88]);
+        v6 = func_02094e54(a0->mUnk_78, (struct Unk02093bc4 *) &data_0214da84->mUnk_1ab8[v5->mUnk_88]);
         for (s1 = 0; s1 < 0x14; s1++) {
             struct Unk0203ec80G *g = func_0203ec80_inline7(v5, s1);
 

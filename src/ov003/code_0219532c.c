@@ -292,7 +292,7 @@ void func_ov003_0219532c(struct Unk02027f7c *a0) {
     v3 = v2 == 0xa ? 1 : v2 == 1;
     v4 = v3 != 0;
     v5 = v4;
-    func_020358c8((s32) a0);
+    func_020358c8(a0);
     func_02035780((struct Unk02035780 *) a0);
     v6 = (struct Unk02036768 *) func_020361ac(a0);
     if (v6) {
@@ -301,7 +301,7 @@ void func_ov003_0219532c(struct Unk02027f7c *a0) {
         v7 = &a0->mUnk_26c;
         v7->mUnk_00 = v6->mUnk_bc;
         v8 = func_02036768(a0, v6, v7, v7, &b4);
-        func_0203910c((s32) a0);
+        func_0203910c(a0);
         func_02037130((struct Unk02037130 *) a0, 0x312);
         if (b4 == 2) {
             a0->mUnk_97 = 1;

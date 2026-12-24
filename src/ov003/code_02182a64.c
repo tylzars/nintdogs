@@ -58,7 +58,7 @@ void func_ov003_0218349c(struct Unk0200cf88 *a0) {
     s32 v3;
     s32 v4;
 
-    func_020390b8((s32) a0, 0x1a9);
+    func_020390b8(a0, 0x1a9);
     v1 = a0->mUnk_152;
     v2 = 0;
     switch (v1) {
@@ -111,7 +111,7 @@ void func_ov003_0218330c(struct Unk0200cf88 *a0) {
     s32 v3;
     s32 v4;
 
-    func_020390b8((s32) a0, 0xfe57);
+    func_020390b8(a0, 0xfe57);
     v1 = a0->mUnk_152;
     v2 = 0;
     switch (v1) {

@@ -61,7 +61,7 @@ void func_ov004_021663b0(struct Unkov004_021663b0 *a0) {
         v4 = &a0->mUnk_26c;
         v4->mUnk_00 = v3->mUnk_bc;
         a0->mUnk_3b4 = v4->mUnk_00;
-        func_0203910c((s32) a0);
+        func_0203910c(a0);
         func_02037130((struct Unk02037130 *) a0, 0x300);
     }
     if (a0->mUnk_112 != 0) {

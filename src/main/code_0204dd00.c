@@ -58,7 +58,7 @@ void func_0204dd00(struct Unk0200cf88 *a0, void *a1, s32 a2, s32 a3, s32 a4) {
     switch (a3) {
         case 0:
             a0->mUnk_26c = a0->mUnk_3b4;
-            func_0203910c((s32) a0);
+            func_0203910c(a0);
             func_02037130((struct Unk02037130 *) a0, 0x304);
             break;
         case 1:
@@ -103,12 +103,12 @@ void func_0204dd00(struct Unk0200cf88 *a0, void *a1, s32 a2, s32 a3, s32 a4) {
             break;
         case 2:
             func_02039128((struct Unk02024f08 *) a0);
-            func_0203910c((s32) a0);
+            func_0203910c(a0);
             func_02037130((struct Unk02037130 *) a0, 0x300);
             a0->mUnk_464 = 1;
             break;
     }
-    v9 = func_02036874((s32) a0, &a0->mUnk_3b4);
+    v9 = func_02036874(a0, &a0->mUnk_3b4);
     if (a0->mUnk_464) {
         v10 = func_0204dd00_inline3(a0);
         if (!a0->mUnk_a1) {

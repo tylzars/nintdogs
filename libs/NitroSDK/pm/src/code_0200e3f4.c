@@ -170,7 +170,7 @@ void func_0200ec10(struct Unk0200ec10 *a0) {
         }
         v1++;
     } while (v1 < 3);
-    func_0203910c((s32) a0);
+    func_0203910c(a0);
     func_02037130((struct Unk02037130 *) a0, 0x392);
     if (func_02028714(a0, 0, 1) != 0) {
         return;
@@ -186,7 +186,7 @@ void func_0200eb88(struct Unk0200eb88 *a0) {
     a0->mUnk_26c = 0;
     a0->mUnk_270 = 0;
     a0->mUnk_274 = 0;
-    func_0203910c((s32) a0);
+    func_0203910c(a0);
     func_02037130((struct Unk02037130 *) a0, 0x392);
     if (func_02028714(a0, 0, 1) != 0) {
         return;
@@ -227,7 +227,7 @@ void func_0200ea0c(struct Unk02035780 *a0) {
         v7->mUnk_00 = v8;
         a0->mUnk_274 = (s32) (((s64) v9 * v5 + 0x800) >> 12) - (v5 >> 1);
     }
-    func_0203910c((s32) a0);
+    func_0203910c(a0);
     v10 = func_02037130((struct Unk02037130 *) a0, 0x392);
     if (func_02028714(a0, 0, 1) != 0) {
         return;
