@@ -128,7 +128,6 @@ void func_0200d620(struct Unk02025bfc *a0) {
     func_0200da50(a0, v5, v8);
 }
 
-// non-matching: size: 8 bytes smaller (0xc8 vs 0xd0); 31 words differ (first +0x8)
 void func_0200d550(struct Unk02025bfc *a0) {
     s32 v1;
 
@@ -182,7 +181,6 @@ void func_0200d404(struct Unk02035780 *a0) {
     func_0202c9f0(a0, 0);
 }
 
-// non-matching: size: 16 bytes smaller (0x234 vs 0x244); 29 words differ (first +0x20)
 void func_0200cfc8(struct Unk0200cfc8W *a0) {
     s32 v1;
     struct Unk0200cfc8V *v2;

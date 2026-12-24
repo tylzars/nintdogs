@@ -254,7 +254,6 @@ struct Unk0214da84 *func_02021fb4(void) {
     return v1;
 }
 
-// non-matching: size: 4 bytes smaller (0x18 vs 0x1c); 4 words differ (first +0x0)
 void func_02021f98(void) {
     data_0214da84->mUnk_0b = 1;
 }

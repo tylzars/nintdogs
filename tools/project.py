@@ -74,10 +74,58 @@ DECOMP_ME_COMPILER = DECOMP_ME_IDS.get(MWCC_VERSION)  # None: no decomp.me id (D
 # installed version (folders under tools/mwccarm/).
 PATH_COMPILERS = {
     "libs/": "1.2/base",
+    # Game code in library folders and library code in src/, told apart by its byte stores (docs/compiler.md).
+    "libs/NitroSDK/pm/": "1.2/sp2p3",
+    "libs/NitroSDK/pm/src/power_": "1.2/base",
+    "libs/NitroSDK/fs/src/code_0209649c.c": "1.2/sp2p3",
+    "libs/NitroSDK/fs/src/code_02096a2c.c": "1.2/sp2p3",
+    "libs/NitroSDK/fs/src/code_020976e8.c": "1.2/sp2p3",
+    "libs/NitroSDK/fs/src/code_020985d0.c": "1.2/sp2p3",
+    "libs/NitroSDK/fs/src/code_02098c60.c": "1.2/sp2p3",
+    "libs/NitroSDK/fs/src/code_020a6d78.c": "1.2/sp2p3",
+    "libs/NitroSDK/fs/src/code_020a7924.c": "1.2/sp2p3",
+    "libs/NitroSDK/fs/src/code_020a9a88.c": "1.2/sp2p3",
+    "libs/NitroSDK/fs/src/code_020ae108.c": "1.2/sp2p3",
+    "libs/NitroSDK/fs/src/code_020bf6c4.c": "1.2/sp2p3",
+    "libs/NitroSDK/fs/src/code_020c27d0.c": "1.2/sp2p3",
+    "src/main/code_02081e6c.c": "1.2/base",
+    "src/main/code_0209c42c.c": "1.2/base",
+    "src/main/code_020c7e18.c": "1.2/base",
+    "src/main/code_020d0928.c": "1.2/base",
+    "src/main/code_020e2a94.c": "1.2/base",
+    "src/main/code_020e67e4.c": "1.2/base",
+    "src/main/code_020f0cb4.c": "1.2/base",
+    "src/main/code_02100dd8.c": "1.2/base",
+    "src/main/code_0210a7a4.c": "1.2/base",
+    "src/main/code_02124520.c": "1.2/base",
 }
 # Flags from CC_FLAGS that sources under these paths must not get.
 PATH_DROP_FLAGS = {
     "libs/": ["-avoid_byte strb"],
+    # Game code in library folders and library code in src/, told apart by its byte stores (docs/compiler.md).
+    "libs/NitroSDK/pm/": [],
+    "libs/NitroSDK/pm/src/power_": ["-avoid_byte strb"],
+    "libs/NitroSDK/fs/src/code_0209649c.c": [],
+    "libs/NitroSDK/fs/src/code_02096a2c.c": [],
+    "libs/NitroSDK/fs/src/code_020976e8.c": [],
+    "libs/NitroSDK/fs/src/code_020985d0.c": [],
+    "libs/NitroSDK/fs/src/code_02098c60.c": [],
+    "libs/NitroSDK/fs/src/code_020a6d78.c": [],
+    "libs/NitroSDK/fs/src/code_020a7924.c": [],
+    "libs/NitroSDK/fs/src/code_020a9a88.c": [],
+    "libs/NitroSDK/fs/src/code_020ae108.c": [],
+    "libs/NitroSDK/fs/src/code_020bf6c4.c": [],
+    "libs/NitroSDK/fs/src/code_020c27d0.c": [],
+    "src/main/code_02081e6c.c": ["-avoid_byte strb"],
+    "src/main/code_0209c42c.c": ["-avoid_byte strb"],
+    "src/main/code_020c7e18.c": ["-avoid_byte strb"],
+    "src/main/code_020d0928.c": ["-avoid_byte strb"],
+    "src/main/code_020e2a94.c": ["-avoid_byte strb"],
+    "src/main/code_020e67e4.c": ["-avoid_byte strb"],
+    "src/main/code_020f0cb4.c": ["-avoid_byte strb"],
+    "src/main/code_02100dd8.c": ["-avoid_byte strb"],
+    "src/main/code_0210a7a4.c": ["-avoid_byte strb"],
+    "src/main/code_02124520.c": ["-avoid_byte strb"],
 }
 # Flags added for sources under these paths. A game with Thumb code: "src/": ["-thumb"], with an empty list for an
 # ARM-only folder or file. An ARM function inside a Thumb file can be written between `#pragma thumb off` and

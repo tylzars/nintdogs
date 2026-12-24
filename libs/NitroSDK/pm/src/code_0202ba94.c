@@ -15,7 +15,6 @@
 #include "code_02054b30.h"
 #include "itcm/code_01ff8058.h"
 
-// non-matching: size: 4 bytes smaller (0x20 vs 0x24); 4 words differ (first +0x0)
 void func_0202bdcc(struct Unk02025bfc *a0) {
     a0->mUnk_93 = 0;
     a0->mUnk_12e = 0;

@@ -22,7 +22,6 @@
 #include "main/code_020ca3a8.h"
 #include "main/code_02112af0.h"
 
-// non-matching: size: 4 bytes smaller (0x74 vs 0x78); 18 words differ (first +0x30)
 void func_020a78ac(struct Unk021249c8 *a0, struct Unk021249c8 *a1) {
     struct Unk021249c8 *v1;
     struct Unk021249c8 *v2;

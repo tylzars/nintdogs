@@ -474,7 +474,6 @@ void func_02014394(struct Unk02035780 *a0) {
     data_02139a0c[a0->mUnk_8c](a0, 6);
 }
 
-// non-matching: size: 4 bytes smaller (0xec vs 0xf0); 14 words differ (first +0x28)
 void func_020142a4(struct Unkov003_02187774 *a0, s32 a1) {
     struct Unk020142a4Y *v1;
     s32 *v2;

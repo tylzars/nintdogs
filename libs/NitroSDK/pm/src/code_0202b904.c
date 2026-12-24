@@ -4,7 +4,6 @@
 #include "code_0202a610.h"
 #include "code_020681f8.h"
 
-// non-matching: size: 4 bytes smaller (0x50 vs 0x54); 9 words differ (first +0x4)
 void func_0202ba40(struct Unk0202ba40 *a0) {
     s16 v1;
     struct Unk0202ba40B *v2;
@@ -23,7 +22,6 @@ void func_0202ba40(struct Unk0202ba40 *a0) {
     a0->mUnk_fa = 0;
 }
 
-// non-matching: size: 4 bytes smaller (0x50 vs 0x54); 9 words differ (first +0x4)
 void func_0202b9ec(struct Unk0202b9ec *a0) {
     s16 v1;
     struct Unk0202b9ecB *v2;

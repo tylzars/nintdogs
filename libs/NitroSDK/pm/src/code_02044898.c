@@ -398,7 +398,6 @@ s32 func_02044958(void) {
     return data_0214da84->mUnk_08;
 }
 
-// non-matching: size: 8 bytes smaller (0x28 vs 0x30); 5 words differ (first +0x0)
 void func_02044928(s32 a0) {
     struct Unk0214da84 *v1;
 
@@ -409,7 +408,6 @@ void func_02044928(s32 a0) {
     }
 }
 
-// non-matching: size: 4 bytes smaller (0x20 vs 0x24); 3 words differ (first +0x0)
 void func_02044904(s32 a0) {
     struct Unk0214da84 *v1;
 
@@ -419,7 +417,6 @@ void func_02044904(s32 a0) {
     }
 }
 
-// non-matching: size: 12 bytes smaller (0x28 vs 0x34); 8 words differ (first +0x0)
 void func_020448d0(s32 a0) {
     struct Unk0214da84 *v1;
 
@@ -431,7 +428,6 @@ void func_020448d0(s32 a0) {
     v1->mUnk_07 = v1->mUnk_08;
 }
 
-// non-matching: size: 4 bytes smaller (0x20 vs 0x24); 3 words differ (first +0x0)
 void func_020448ac(s32 a0) {
     struct Unk0214da84 *v1;
 

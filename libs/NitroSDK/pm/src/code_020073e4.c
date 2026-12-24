@@ -102,7 +102,6 @@ void func_02007de4(struct Unk02007de4 *a0) {
     a0->mUnk_54 = (s16) func_02028120((struct Unk02027b28 *) v1);
 }
 
-// non-matching: size: 8 bytes smaller (0x64 vs 0x6c); 7 words differ (first +0x8)
 void func_02007d78(s32 a0) {
     u8 b0[1];
     u8 b1[3];
@@ -113,7 +112,6 @@ void func_02007d78(s32 a0) {
                             -8 - -(*(s16 *) ((u8 *) a0 + 6) << 3) / *(s16 *) ((u8 *) a0 + 8));
 }
 
-// non-matching: size: 8 bytes smaller (0x5c vs 0x64); 7 words differ (first +0x8)
 void func_02007d14(s32 a0) {
     u8 b0[1];
     u8 b1[3];

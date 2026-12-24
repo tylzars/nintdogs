@@ -47,14 +47,12 @@ s32 func_020066b8(s32 a0) {
     return a0;
 }
 
-// non-matching: size: 4 bytes smaller (0x18 vs 0x1c); 4 words differ (first +0x0)
 void func_0200669c(struct Unk0200669c *a0) {
     a0->mUnk_00 = 0xff;
     a0->mUnk_01 = 0xff;
     a0->mUnk_02 = 0;
 }
 
-// non-matching: size: 4 bytes smaller (0x20 vs 0x24); 7 words differ (first +0x0)
 void func_02006678(void) {
     data_0214d624.mUnk_00 = 0xff;
     data_0214d624.mUnk_01 = 0xff;

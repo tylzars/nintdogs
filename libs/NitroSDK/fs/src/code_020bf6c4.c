@@ -276,7 +276,6 @@ void func_020bfa14(s32 a0, u8 *a1) {
     data_021556a0.mUnk_0c = data_02155674;
 }
 
-// non-matching: size: 24 bytes smaller (0x54 vs 0x6c); 20 words differ (first +0x0)
 void func_020bf9a8(s32 a0) {
     s32 v1;
 

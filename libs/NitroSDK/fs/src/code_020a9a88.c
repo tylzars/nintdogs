@@ -370,7 +370,6 @@ void func_020a9ae4(struct Unk021249c8 *a0) {
     }
 }
 
-// non-matching: size: 4 bytes smaller (0x58 vs 0x5c); 3 words differ (first +0x48)
 void func_020a9a88(struct Unk020a9a88 *a0) {
     struct Unk020a9a88B *v1;
     struct Unk020a9a88B *v2;

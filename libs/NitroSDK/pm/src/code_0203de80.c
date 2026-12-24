@@ -370,7 +370,6 @@ void func_0203dfa0(struct Unk02025bfc *a0, s32 a1) {
     a0->mUnk_8d = 7;
 }
 
-// non-matching: size: 4 bytes smaller (0x34 vs 0x38); 7 words differ (first +0x10)
 void func_0203df68(struct Unk02028ec4 *a0, s32 a1) {
     if (a1 < 0) {
         return;

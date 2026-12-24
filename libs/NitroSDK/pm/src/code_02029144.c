@@ -190,7 +190,6 @@ struct Unk0202d3cc *func_02029248(struct Unk0202d3cc *a0) {
     return a0;
 }
 
-// non-matching: size: 12 bytes smaller (0xac vs 0xb8); 16 words differ (first +0x6c)
 void func_02029190(struct Unk02029144 *a0, s32 a1, s32 a2, s32 a3) {
     s32 v1;
     s32 v2;
@@ -226,7 +225,6 @@ void func_02029190(struct Unk02029144 *a0, s32 a1, s32 a2, s32 a3) {
     a0->mUnk_112 = a3;
 }
 
-// non-matching: size: 12 bytes smaller (0x40 vs 0x4c); 9 words differ (first +0x24)
 void func_02029144(struct Unk02029144 *a0) {
     if (func_02029278(a0, (s16) -a0->mUnk_f0, a0->mUnk_a5) == 0) {
         return;

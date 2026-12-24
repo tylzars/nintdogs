@@ -15,7 +15,6 @@
 #include "code_0208d820.h"
 #include "main/code_020ca3a8.h"
 
-// non-matching: size: 4 bytes smaller (0x1cc vs 0x1d0); 17 words differ (first +0x10)
 void func_0200c958(struct Unk0200cf88 *a0) {
     s32 v1;
     struct Unk0214da84 *v2;
@@ -67,7 +66,6 @@ void func_0200c958(struct Unk0200cf88 *a0) {
     func_02029248((struct Unk0202d3cc *) a0);
 }
 
-// non-matching: order: 2 words differ (first +0x74)
 void func_0200c8c4(struct Unk02025bfc *a0) {
     u8 *v1;
 

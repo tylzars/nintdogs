@@ -16,7 +16,6 @@
 #include "code_02037a8c.h"
 #include "itcm/code_01ff8058.h"
 
-// non-matching: size: 4 bytes smaller (0x30 vs 0x34); 4 words differ (first +0x14)
 void func_0201e320(struct Unk02025bfc *a0) {
     a0->mUnk_152 = 0x168;
     a0->mUnk_93 = 5;
@@ -24,7 +23,6 @@ void func_0201e320(struct Unk02025bfc *a0) {
     func_02025c4c(a0);
 }
 
-// non-matching: size: 4 bytes smaller (0x34 vs 0x38); 5 words differ (first +0x8)
 void func_0201e2e8(struct Unk02025bfc *a0) {
     a0->mUnk_152 = 0x169;
     a0->mUnk_93 = 5;
@@ -32,7 +30,6 @@ void func_0201e2e8(struct Unk02025bfc *a0) {
     func_02025c4c(a0);
 }
 
-// non-matching: size: 4 bytes smaller (0x34 vs 0x38); 5 words differ (first +0x8)
 void func_0201e2b0(struct Unk02025bfc *a0) {
     a0->mUnk_152 = 0x16b;
     a0->mUnk_93 = 5;
@@ -40,7 +37,6 @@ void func_0201e2b0(struct Unk02025bfc *a0) {
     func_02025c4c(a0);
 }
 
-// non-matching: size: 4 bytes smaller (0x30 vs 0x34); 4 words differ (first +0x14)
 void func_0201e27c(struct Unk02025bfc *a0) {
     a0->mUnk_152 = 0x16c;
     a0->mUnk_93 = 5;
@@ -48,7 +44,6 @@ void func_0201e27c(struct Unk02025bfc *a0) {
     func_02025c4c(a0);
 }
 
-// non-matching: size: 4 bytes smaller (0x34 vs 0x38); 5 words differ (first +0x8)
 void func_0201e244(struct Unk02025bfc *a0) {
     a0->mUnk_152 = 0x16d;
     a0->mUnk_97 = 4;
@@ -56,7 +51,6 @@ void func_0201e244(struct Unk02025bfc *a0) {
     func_02025c4c(a0);
 }
 
-// non-matching: size: 4 bytes smaller (0x34 vs 0x38); 5 words differ (first +0x8)
 void func_0201e20c(struct Unk02025bfc *a0) {
     a0->mUnk_152 = 0x16e;
     a0->mUnk_97 = 4;
@@ -89,7 +83,6 @@ void func_0201e170(struct Unk02025bfc *a0) {
     }
 }
 
-// non-matching: size: 8 bytes smaller (0x40 vs 0x48); 6 words differ (first +0x1c)
 void func_0201e128(struct Unk02025bfc *a0) {
     a0->mUnk_152 = 0x11;
     a0->mUnk_156 = 4;
@@ -99,7 +92,6 @@ void func_0201e128(struct Unk02025bfc *a0) {
     func_02025ba0(a0);
 }
 
-// non-matching: size: 8 bytes smaller (0x3c vs 0x44); 7 words differ (first +0x1c)
 void func_0201e0e4(struct Unk02025bfc *a0) {
     a0->mUnk_152 = 0x11;
     a0->mUnk_156 = 0x12;
@@ -109,7 +101,6 @@ void func_0201e0e4(struct Unk02025bfc *a0) {
     func_02025ba0(a0);
 }
 
-// non-matching: size: 8 bytes smaller (0x40 vs 0x48); 6 words differ (first +0x1c)
 void func_0201e09c(struct Unk02025bfc *a0) {
     a0->mUnk_152 = 0x11;
     a0->mUnk_156 = 4;
@@ -167,7 +158,6 @@ void func_0201df54(struct Unk02025bfc *a0) {
     func_02025a18(a0);
 }
 
-// non-matching: size: 8 bytes smaller (0xb8 vs 0xc0); 11 words differ (first +0x8)
 void func_0201de94(struct Unk02025bfc *a0) {
     s32 v1;
     s16 v2;
@@ -198,7 +188,6 @@ void func_0201de94(struct Unk02025bfc *a0) {
     func_0202bdcc(a0);
 }
 
-// non-matching: size: 4 bytes smaller (0x48 vs 0x4c); 6 words differ (first +0x14)
 void func_0201de48(struct Unk02025bfc *a0) {
     a0->mUnk_152 = 0x124;
     a0->mUnk_97 = 4;
@@ -304,7 +293,6 @@ void func_0201dc18(struct Unk02025bfc *a0) {
     }
 }
 
-// non-matching: size: 4 bytes smaller (0xe8 vs 0xec); 10 words differ (first +0xc)
 void func_0201db2c(struct Unk0201db2c *a0) {
     s32 v1;
 
@@ -327,7 +315,6 @@ void func_0201db2c(struct Unk0201db2c *a0) {
     a0->mUnk_268 = a0->mUnk_194 >> 3;
 }
 
-// non-matching: size: 4 bytes smaller (0xec vs 0xf0); 9 words differ (first +0x18)
 void func_0201da3c(struct Unk0201da3c *a0) {
     s32 v1;
 
@@ -350,7 +337,6 @@ void func_0201da3c(struct Unk0201da3c *a0) {
     a0->mUnk_268 = -(a0->mUnk_194 >> 3);
 }
 
-// non-matching: size: 4 bytes smaller (0x34 vs 0x38); 5 words differ (first +0x8)
 void func_0201da04(struct Unk02025bfc *a0) {
     a0->mUnk_152 = 0x179;
     a0->mUnk_97 = 4;
@@ -364,7 +350,6 @@ void func_0201d9dc(struct Unk02025bfc *a0) {
     func_02025538(a0);
 }
 
-// non-matching: size: 4 bytes smaller (0x30 vs 0x34); 4 words differ (first +0x14)
 void func_0201d9a8(struct Unk02025bfc *a0) {
     a0->mUnk_152 = 0x11;
     a0->mUnk_93 = 5;
@@ -372,7 +357,6 @@ void func_0201d9a8(struct Unk02025bfc *a0) {
     func_02025ba0(a0);
 }
 
-// non-matching: size: 4 bytes smaller (0x30 vs 0x34); 4 words differ (first +0x14)
 void func_0201d974(struct Unk02025bfc *a0) {
     a0->mUnk_152 = 0x12;
     a0->mUnk_93 = 5;
@@ -380,7 +364,6 @@ void func_0201d974(struct Unk02025bfc *a0) {
     func_02025ba0(a0);
 }
 
-// non-matching: size: 4 bytes smaller (0x30 vs 0x34); 4 words differ (first +0x14)
 void func_0201d940(struct Unk02025bfc *a0) {
     a0->mUnk_152 = 0x13;
     a0->mUnk_93 = 5;
@@ -388,7 +371,6 @@ void func_0201d940(struct Unk02025bfc *a0) {
     func_02025ba0(a0);
 }
 
-// non-matching: size: 4 bytes smaller (0x34 vs 0x38); 6 words differ (first +0x14)
 void func_0201d908(struct Unk02025bfc *a0) {
     a0->mUnk_152 = func_02037fb8(a0);
     a0->mUnk_93 = 5;
@@ -437,7 +419,6 @@ void func_0201d7d8(struct Unk02025bfc *a0) {
     func_02025538(a0);
 }
 
-// non-matching: size: 4 bytes smaller (0x4c vs 0x50); 5 words differ (first +0x14)
 void func_0201d788(struct Unk02025bfc *a0) {
     struct Unk02036164B *v1;
 
@@ -451,7 +432,6 @@ void func_0201d788(struct Unk02025bfc *a0) {
     }
 }
 
-// non-matching: size: 8 bytes smaller (0x10c vs 0x114); 7 words differ (first +0x18)
 void func_0201d674(struct Unk0201d674 *a0) {
     struct Unk0214da84 *v1;
     s32 v2;

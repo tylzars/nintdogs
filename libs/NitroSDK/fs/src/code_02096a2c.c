@@ -69,7 +69,6 @@ s32 func_0209752c(void) {
     return 1;
 }
 
-// non-matching: regs, order: 6 words differ (first +0x0)
 void func_02097508(void) {
     data_0213d1a0 = 1;
     data_02154a00 = 0x1f;
@@ -216,7 +215,6 @@ s32 func_02096ff4(s32 *a0) {
     return *a0;
 }
 
-// non-matching: regs, order: 4 words differ (first +0x24)
 void func_02096dd0(void) {
     data_02154604 = data_0215465c;
     data_02154624 = 1;

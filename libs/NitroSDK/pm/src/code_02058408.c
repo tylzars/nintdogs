@@ -8,7 +8,6 @@
 #include "code_02038ce8.h"
 #include "code_0203de80.h"
 
-// non-matching: size: 4 bytes smaller (0x38 vs 0x3c); 4 words differ (first +0x1c)
 void func_02058494(struct Unk02025bfc *a0) {
     a0->mUnk_152 = 0;
     a0->mUnk_154 = 1;

@@ -224,7 +224,6 @@ s32 func_0202f818(struct Unk0200cf88 *a0) {
     }
 }
 
-// non-matching: size: 24 bytes smaller (0x118 vs 0x130); 18 words differ (first +0x8)
 s32 func_0202f6e8(struct Unk0202f6e8 *a0) {
     s32 v1;
     struct Unk0214da84 *v2;

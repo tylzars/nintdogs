@@ -179,7 +179,6 @@ s32 func_020280c8(struct Unk020280c8 *a0) {
     return a0->mUnk_9e8->mUnk_06;
 }
 
-// non-matching: size: 4 bytes smaller (0x14 vs 0x18); 2 words differ (first +0x0)
 void func_020280b0(struct Unk020280b0 *a0, s32 a1) {
     a0->mUnk_d2 = 1;
     a0->mUnk_9e8->mUnk_06 = a1;
@@ -402,7 +401,6 @@ s32 func_02027c48(struct Unk0200cf88 *a0) {
     return *(u16 *) ((u8 *) *(s32 *) ((u8 *) a0 + 0x9e8) + 0x64e);
 }
 
-// non-matching: size: 4 bytes smaller (0x78 vs 0x7c); 4 words differ (first +0x8)
 void func_02027bcc(struct Unk02027bcc *a0, s32 a1) {
     struct Unk02027bccB *v1;
     u16 v2;

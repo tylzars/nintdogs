@@ -97,7 +97,6 @@ s32 func_02097ac0(s32 a0, s32 a1, s32 a2, u32 a3) {
     return 1;
 }
 
-// non-matching: size: 4 bytes smaller (0x90 vs 0x94); 18 words differ (first +0x4)
 void func_02097a2c(struct Unk02097a2c *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     s32 v1;
     u32 v2;

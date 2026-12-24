@@ -220,7 +220,6 @@ void func_02005690(s32 a0, void *a1) {
     *(s32 *) ((u8 *) a0 + 0xc0) = 0;
 }
 
-// non-matching: size: 8 bytes smaller (0x5c vs 0x64); 8 words differ (first +0x28)
 struct Unk0200562c *func_0200562c(struct Unk0207d42cB **a0, void *a1) {
     struct Unk0200562c *v1;
     struct Unk0200562c *v2;
@@ -306,7 +305,6 @@ void func_020054f8(struct Unk020054f8 *a0, s32 a1) {
     *a0->mUnk_74 = a1;
 }
 
-// non-matching: size: 8 bytes smaller (0x14 vs 0x1c); 4 words differ (first +0x4)
 void func_020054dc(struct Unk020054dc *a0, s32 a1, s32 a2) {
     a0->mUnk_74->mUnk_02 = a1;
     a0->mUnk_74->mUnk_03 = a2;

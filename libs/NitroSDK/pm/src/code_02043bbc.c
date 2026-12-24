@@ -89,7 +89,6 @@ s32 func_0204467c(void) {
     return data_0214da84->mUnk_13 == 3;
 }
 
-// non-matching: size: 4 bytes smaller (0x2c vs 0x30); 3 words differ (first +0x0)
 s32 func_0204464c(void) {
     struct Unk0214da84 *v1;
 
@@ -100,7 +99,6 @@ s32 func_0204464c(void) {
     return data_0214da84->mUnk_13;
 }
 
-// non-matching: size: 4 bytes smaller (0x1c vs 0x20); 3 words differ (first +0x0)
 void func_0204462c(s32 a0) {
     struct Unk0214da84 *v1;
 

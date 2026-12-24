@@ -8,7 +8,6 @@
 #include "main/code_020412ec.h"
 #include "main/code_020d4d94.h"
 
-// non-matching: size: 20 bytes smaller (0x50 vs 0x64); 18 words differ (first +0x0)
 void func_02041288(struct Unk02041288 *a0) {
     u8 *v1;
 
@@ -121,7 +120,6 @@ s32 func_020410e8(struct Unk0204103c *a0) {
     return v1;
 }
 
-// non-matching: size: 4 bytes smaller (0xa8 vs 0xac); 15 words differ (first +0x54)
 void func_0204103c(struct Unk0204103c *a0) {
     s32 v1;
     u8 *v2;
