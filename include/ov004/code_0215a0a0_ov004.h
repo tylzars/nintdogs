@@ -33,6 +33,7 @@ struct Unkov004_0215ab2cX {
     /* 0 */ u8 pad_00[0x1];
     /* 1 */ u8 mUnk_01;
     /* 2 */ u8 mUnk_02;
+    /* 3 */ u8 mUnk_03;
 };
 
 struct Unkov004_0216ddf4 {

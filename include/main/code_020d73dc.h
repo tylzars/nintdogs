@@ -203,14 +203,16 @@ struct Unkov004_0216d678 {
     /* e0 */ s32 mUnk_e0;
 };
 
+struct Unk020ca3a8;
+
 struct Unkov004_0216e3c4B {
     /* 00 */ struct Unkov004_0216d678 *mUnk_00;
     /* 04 */ struct Unkov004_0216c680 *mUnk_04;
     /* 08 */ struct Unkov004_0216d62c *mUnk_08;
     /* 0c */ struct Unkov004_0216c680B *mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
+    /* 10 */ struct Unk020ca3a8 *mUnk_10;
+    /* 14 */ struct Unk020ca3a8 *mUnk_14;
+    /* 18 */ struct Unk020ca3a8 *mUnk_18;
     /* 1c */ u8 mUnk_1c[0x24];
     /* 40 */ s32 mUnk_40;
     /* 44 */ s16 mUnk_44;

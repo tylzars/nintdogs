@@ -1,5 +1,9 @@
 #include "ov004/code_02161208.h"
+#include "code_020073e4.h"
 #include "code_020c1b80.h"
+#include "code_02027884.h"
+#include "itcm/code_01ffd8f8.h"
+#include "vram_transfer_queue.h"
 #include "main/code_020e8bd4.h"
 #include "ov004/code_0215a0a0_ov004.h"
 
@@ -177,6 +181,50 @@ s32 func_ov004_021615b0(void) {
         v18++;
     } while (v18 < 4);
     return 0x10dcd;
+}
+
+// non-matching: order: bic r0, r1, #1 at +0x1cc vs asr r0, r1, #1; add r1, r3, r0 at +0x1d0 vs add r1, r3, r0, lsl #1
+void func_ov004_02161380(void) {
+    s32 i;
+    s32 k;
+    s32 j;
+    u16 *p;
+    void *v1;
+    struct Unkov004_0215ab2cX *v2;
+    u32 x;
+    u32 y;
+    s32 v3;
+
+    data_ov004_0216e3c0->mUnk_1300 = 0;
+    for (i = 0; i < 4; i++) {
+        for (j = 0; j < 0x18; j++) {
+            for (k = 0; k < 0x20; k++) {
+                p = &(((struct Unkov004_0216e3c0D *) (&data_ov004_0216e3c0->mUnk_3408)[i])->mUnk_0c + j * 0x20)[k];
+                if (data_ov004_0216e3c0->mUnk_c1a[9][0] == *p) {
+                    data_ov004_0216e3c0->mUnk_1304[data_ov004_0216e3c0->mUnk_1300][0] =
+                        k + data_ov004_0216ddcc[i].mUnk_00;
+                    data_ov004_0216e3c0->mUnk_1304[data_ov004_0216e3c0->mUnk_1300][1] =
+                        j + data_ov004_0216ddcc[i].mUnk_01;
+                    data_ov004_0216e3c0->mUnk_1300++;
+                    *p = data_ov004_0216e3c0->mUnk_c1a[1][0];
+                }
+            }
+        }
+    }
+    for (i = 0; i < 0x1000; i++) {
+        data_ov004_0216e3c0->mUnk_1394[i] = data_ov004_0216e3c0->mUnk_1384[0];
+    }
+    v1 = func_01ffdb08(data_02159ea8->mUnk_02);
+    for (i = 0; i < 0x40; i++) {
+        v2 = func_020280d4(v1, (s16) i);
+        x = v2->mUnk_01;
+        y = v2->mUnk_02;
+        v3 = x < 0x20   ? y < 0x20 ? x + (y << 5) << 1 : (x + (y - 0x20 << 5) << 1) + 0x1000
+             : y < 0x20 ? (x - 0x20 + (y << 5) << 1) + 0x800
+                        : (x - 0x20 + (y - 0x20 << 5) << 1) + 0x1800;
+        data_ov004_0216e3c0->mUnk_1394[v3 >> 1] = data_ov004_0216e3c0->mUnk_1384[data_ov004_0216ddc4[v2->mUnk_03]];
+    }
+    NNS_GfdRegisterNewVramTransferTask(0x1b, 0, data_ov004_0216e3c0->mUnk_1394, 0x2000);
 }
 
 // non-matching: size, frame: 28 bytes larger (0x194 vs 0x178); 84 words differ (first +0x4)
