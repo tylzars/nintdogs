@@ -1,5 +1,14 @@
 #include "code_0207aa7c.h"
 #include "code_0207782c.h"
+#include "code_0207ac30.h"
+#include "code_0207ade0.h"
+#include "code_0207ae28.h"
+#include "texture_matrix_calc_variants.h"
+
+s32 (*data_0213cd10[8])() = {
+    (s32(*)()) func_0207af84, (s32(*)()) func_0207aea8, (s32(*)()) func_0207ae28,      (s32(*)()) texmtxCalc_flagRS_,
+    (s32(*)()) func_0207acf4, (s32(*)()) func_0207ac30, (s32(*)()) texmtxCalc_flagTR_, (s32(*)()) func_0207abc8,
+};
 
 void func_0207abc8(struct Unk0207abc8 *a0) {
     a0->mUnk_00 = 0x1000;

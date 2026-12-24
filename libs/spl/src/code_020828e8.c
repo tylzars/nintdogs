@@ -4,6 +4,15 @@
 #include "code_02067028.h"
 #include "code_02081aec.h"
 #include "main/code_0203ec80.h"
+#include "code_02083c80.h"
+#include "code_02083d2c.h"
+#include "particle_system.h"
+
+s32 (*data_0213ce38[2])() = {
+    (s32(*)()) func_02083de4,
+    (s32(*)()) func_02083d2c,
+};
+void (*data_0213ce40[2])(s32, s32, MtxFx43 *) = {SPLUtil_RotateY, SPLUtil_RotateXYZ};
 
 s32 func_02082b78(struct Unk02082b78 *a0, struct Unk02082b78B *a1) {
     s32 v2;

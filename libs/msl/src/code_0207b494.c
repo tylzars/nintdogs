@@ -2,6 +2,17 @@
 #include "code_02076b9c.h"
 #include "code_0206b374.h"
 #include "code_0207782c.h"
+#include "code_0207b9c4.h"
+#include "code_0207bbac.h"
+#include "code_0207bbf4.h"
+#include "vram_alloc_joint_srt.h"
+
+s32 (*data_0213cd30[8])() = {
+    (s32(*)()) func_0207bd74,          (s32(*)()) func_0207bc7c,
+    (s32(*)()) func_0207bbf4,          (s32(*)()) FillTexMtxNoResetTranslate,
+    (s32(*)()) func_0207baa8,          (s32(*)()) func_0207b9c4,
+    (s32(*)()) FillTexMtxNoResetScale, (s32(*)()) func_0207b950,
+};
 
 void func_0207b950(struct Unk0207b950 *a0) {
     a0->mUnk_00 = 0x1000;

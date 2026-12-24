@@ -201,7 +201,7 @@ void func_ov004_0216c22c(struct Unk021249c8 *a0) {
     s32 v3;
     s32 v4;
     s32 v5;
-    struct Unk02115084X *v6;
+    const struct Unk02115084X *v6;
     Vec3 b0[4];
 
     v1 = func_ov004_0216c5a8(a0->mUnk_88);

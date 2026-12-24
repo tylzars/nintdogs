@@ -1,6 +1,20 @@
 #include "code_0207bbf4.h"
 #include "code_0207782c.h"
 #include "fixed_divide_and_square_root.h"
+#include "code_0207c040.h"
+#include "code_0207c080.h"
+#include "code_0207c208.h"
+
+s32 (*data_0213cd50[8])() = {
+    (s32(*)()) func_0207c3dc,
+    (s32(*)()) func_0207c2f0,
+    (s32(*)()) func_0207c268,
+    (s32(*)()) func_0207c208,
+    (s32(*)()) func_0207c130,
+    (s32(*)()) func_0207c080,
+    (s32(*)()) FillTexMtxAfterResetScale,
+    (s32(*)()) func_0207c01c,
+};
 
 void func_0207c01c(struct Unk0207c01c *a0) {
     a0->mUnk_00 = 0x1000;

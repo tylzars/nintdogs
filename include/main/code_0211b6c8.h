@@ -56,8 +56,8 @@ struct Unk0211b6c8Y {
 extern const u8 data_02131838[];
 extern u8 data_02131844[];
 extern u8 data_02131848[];
-extern struct Unk0211b6c8U data_0213184c[];
-extern struct Unk0211b6c8T data_02131854[];
+extern const struct Unk0211b6c8U data_0213184c[];
+extern const struct Unk0211b6c8T data_02131854[];
 extern struct Unk0211b6c8X data_0213185c[];
 extern u8 data_02131868[];
 

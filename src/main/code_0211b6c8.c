@@ -16,6 +16,10 @@
 #include "main/code_02102570.h"
 #include "main/code_0210759c.h"
 
+const u8 data_02131838[4] = {0x12, 0x13, 0, 0};
+const struct Unk0211b6c8U data_0213184c[4] = {{0, 1}, {4, 5}, {6, 7}, {2, 3}};
+const struct Unk0211b6c8T data_02131854[4] = {{{0, 1}}, {{4, 5}}, {{6, 7}}, {{2, 3}}};
+
 void func_0211b6c8(struct Unk0211b6c8Y *a0) {
     s32 a;
     s32 c;

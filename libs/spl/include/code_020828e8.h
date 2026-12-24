@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "matrix_4x3_basic_2.h"
 
 struct Unk020828e8;
 struct Unk020828e8B;
@@ -26,7 +27,7 @@ struct Unk02082b78Z {
 };
 
 extern s32 (*data_0213ce38[])();
-extern s32 (*data_0213ce40[])();
+extern void (*data_0213ce40[])(s32, s32, MtxFx43 *);
 
 void func_020828e8(struct Unk020828e8 *a0, struct Unk020828e8B *a1);
 s32 func_02082b78(struct Unk02082b78 *a0, struct Unk02082b78B *a1);

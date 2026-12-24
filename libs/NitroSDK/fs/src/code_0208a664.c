@@ -29,6 +29,17 @@
 #include "main/code_0203ec80.h"
 #include "sound_heap_allocation_and_levels.h"
 
+const u8 data_0212938c[36] = {0x1d, 1,   0x1e, 2,   0x1f, 3,   0x20, 4,    0x21, 5,    0x22, 6,
+                              0x23, 7,   0x24, 8,   0x25, 9,   0x26, 0xa,  0x27, 0xb,  0x28, 0xc,
+                              0x29, 0xd, 0x2a, 0xe, 0x2b, 0xf, 0x2c, 0x10, 0x2d, 0x11, 0,    0};
+const struct Unk021293b0 data_021293b0[25] = {
+    {{0, 2, 0xa, 7}},    {{5, 2, 1, 0xc}},    {{3, 0x10, 0xf, 0xb}}, {{6, 8, 9, 4}},      {{0xa, 2, 8, 0xb}},
+    {{8, 0xf, 0x10, 0}}, {{9, 1, 0xd, 7}},    {{9, 6, 0xa, 4}},      {{2, 3, 0xa, 0x10}}, {{4, 5, 0xc, 0}},
+    {{5, 0xb, 3, 0xd}},  {{0xf, 0x10, 7, 0}}, {{0xc, 1, 0xf, 3}},    {{5, 6, 7, 9}},      {{2, 9, 0xf, 6}},
+    {{0, 1, 2, 3}},      {{0, 1, 2, 3}},      {{0x10, 8, 9, 4}},     {{0, 1, 0xa, 0xb}},  {{0, 5, 0xc, 6}},
+    {{4, 8, 0xb, 0xd}},  {{1, 5, 0xc, 6}},    {{0, 1, 2, 3}},        {{0, 1, 2, 3}},      {{0, 1, 2, 3}}};
+const u8 data_02129414[8] = "abcdef";
+
 // non-matching: regs, order: `strh r0, [r1, #6]` then `ldrsh r0, [r1, #6]` ahead of the zero stores vs `mvn r0, #0` and
 // `strh r0, [r1, #6]` behind them (9 words differ)
 void func_0208abf8(struct Unk02089ccc *a0) {
@@ -204,7 +215,7 @@ s32 func_0208a7b8(s32 a0) {
 
 void func_0208a664(void *a0, s32 a1, struct Unk0208a664B *a2) {
     struct Unk0208a2b4 *v9;
-    u8 *v2;
+    const u8 *v2;
     s16 v6;
 
     v9 = a0;

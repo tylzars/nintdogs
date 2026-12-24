@@ -36,9 +36,9 @@ struct Unk0212c9dc {
     /* c */ const struct Unk0208a824B *mUnk_0c[3];
 };
 
-extern u8 data_0212938c[];
-extern struct Unk021293b0 data_021293b0[];
-extern u8 data_02129414[];
+extern const u8 data_0212938c[];
+extern const struct Unk021293b0 data_021293b0[];
+extern const u8 data_02129414[];
 extern const struct Unk0212c9dc data_0212c9dc[];
 
 void func_0208a664(void *a0, s32 a1, struct Unk0208a664B *a2);

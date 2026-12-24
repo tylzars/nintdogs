@@ -15,6 +15,39 @@
 #include "main/code_0211c2b4.h"
 #include "tick_counter_and_alarm_init.h"
 
+const u8 data_02131880[8] = {1, 0, 0, 1, 1, 1, 1, 1};
+const u8 data_021318ac[3][8] = {{0, 1, 1, 0, 0, 0, 0, 0}, {1, 1, 1, 1, 1, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0}};
+char data_0214b50c[8] = "RD_S_b";
+char data_0214b514[8] = "RD_L_b";
+char data_0214b51c[8] = "RD_S_a";
+char data_0214b524[8] = "RD_L_h";
+char data_0214b52c[8] = "RD_L_f";
+char data_0214b534[8] = "RD_M_d";
+char data_0214b53c[8] = "RD_L_e";
+char data_0214b544[8] = "RD_L_d";
+char data_0214b54c[8] = "RD_L_g";
+char data_0214b554[8] = "RD_L_c";
+char data_0214b55c[8] = "RD_L_a";
+char data_0214b564[8] = "RD_M_e";
+char data_0214b56c[8] = "RD_S_c";
+char data_0214b574[8] = "RD_M_c";
+char data_0214b57c[8] = "RD_M_b";
+char data_0214b584[8] = "RD_M_a";
+char data_0214b58c[8] = "RD_S_e";
+char data_0214b594[8] = "RD_S_d";
+char *data_0214b59c[3][8] = {
+    {data_0214b51c, data_0214b50c, data_0214b56c, data_0214b594, data_0214b58c, NULL, NULL, NULL},
+    {data_0214b584, data_0214b57c, data_0214b574, data_0214b534, data_0214b564, NULL, NULL, NULL},
+    {data_0214b55c, data_0214b514, data_0214b554, data_0214b544, data_0214b53c, data_0214b52c, data_0214b54c,
+     data_0214b524}};
+u8 data_0214b5fc[24] = "/Field/RD_road_vr.nsbmd";
+u8 data_0214b614[20] = "/Field/%s1.nsbmd";
+u8 data_0214b628[20] = "/Field/%s2.nsbmd";
+u8 data_0214b63c[16] = "/Field/%s.nsbmd";
+u8 data_0214b64c[16] = "/Field/%s.nsbma";
+u8 data_0214b65c[24] = "/Field/RD_road_a.nsbmd";
+u8 data_0214b674[24] = "/Field/RD_road_a.nsbta";
+
 // non-matching: regs: second loop outer and middle counters and the two sums hoisted from them: r6, r8, r7 vs r7, r6,
 // r8
 s32 func_0211dae4(void *a0, s32 a1) {

@@ -283,8 +283,8 @@ struct Unk027c0bbc {
     /* 2 */ u8 mUnk_02;
 };
 
-extern s16 data_0212c05c[];
-extern struct Unk0212c170 data_0212c170[];
+extern const s16 data_0212c05c[];
+extern const struct Unk0212c170 data_0212c170[];
 extern struct Unk0213e71c data_0213e71c;
 extern struct Unk027c0bbc data_027c0bbc;
 
