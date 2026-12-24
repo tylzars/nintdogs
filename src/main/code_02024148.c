@@ -195,8 +195,8 @@ void func_02024148(void) {
                     continue;
                 }
                 v4 = func_ov006_02161328((s16) v3->mUnk_20);
-                switch (func_02009f80(&b3, (s32) &b4, v14->mUnk_91c, &v14->mUnk_934.mUnk_00, v4, v3->mUnk_18,
-                                      v3->mUnk_14, v3->mUnk_1c, v14->mUnk_ea == 0x4ec ? 1 : 0)) {
+                switch (func_02009f80(&b3, &b4, v14->mUnk_91c, &v14->mUnk_934.mUnk_00, v4, v3->mUnk_18, v3->mUnk_14,
+                                      v3->mUnk_1c, v14->mUnk_ea == 0x4ec ? 1 : 0)) {
                     case 1:
                         v14->mUnk_924 |= 0x20000000;
                         v14->mUnk_924 |= 0x40000000;
