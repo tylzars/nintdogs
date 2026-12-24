@@ -8,4 +8,4 @@ s32 func_020429fc(void);
 s32 func_02042a2c(void);
 s32 func_02042a40(void);
 s32 func_02042f1c(void);
-s32 func_02043124(void);
+void func_02043124(void);

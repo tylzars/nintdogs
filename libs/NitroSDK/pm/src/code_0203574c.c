@@ -244,7 +244,7 @@ void func_02035b44(void *a0, s32 *a1, s32 a2, s32 a3) {
             continue;
         }
         v3 = func_02009bc0((struct Unk02009bc0 *) &v2->mUnk_08, (struct Unk020285d8B *) &v1->mUnk_2a0);
-        if (v1->mUnk_8d == 1 && v1->mUnk_9e8->mUnk_1e == 10000) {
+        if (v1->mUnk_8d == 1 && v1->mUnk_9e8->mUnk_18[3] == 10000) {
             v3 -= 0x3e8000;
         } else {
             v3 -= v1->mUnk_29c;

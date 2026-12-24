@@ -60,6 +60,10 @@ struct Unk0204474c *func_0204474c(s32 a0, s32 a1) {
     return (struct Unk0204474c *) (a0 * 0x500 + (v1 + 0x64c8) + (a1 << 6));
 }
 
+void func_02044710(s16 a0, struct Unk020d62d8 *a1) {
+    MIi_CpuCopy16(a1, &data_0214da84->mUnk_1a4[a0], 0x85c);
+}
+
 s32 func_020446fc(void) {
     return data_0214da84->mUnk_04;
 }
@@ -207,6 +211,64 @@ s32 func_02044340(s32 *a0, s32 a1, s32 a2) {
     }
     v1 = 0;
     return v1;
+}
+
+static inline u16 func_02044158_inline(s32 *a0, u16 a1) {
+    s32 v1;
+
+    v1 = *a0 * 0x10dcd + 1;
+    *a0 = v1;
+    return (u16) ((u32) ((u16) v1 * a1) >> 16);
+}
+
+// non-matching: size, frame: push of r4-r8 vs r4-sl; add r1, r1, #88 per pass vs mul r8, ip, r1; 12 bytes smaller
+void func_02044158(s32 *a0, s32 a1, s32 a2, s16 *a3, u8 *a4) {
+    s16 v3;
+    s32 v4;
+    s16 v1;
+    s16 v2;
+
+    v3 = 0;
+    v4 = 0;
+    for (v1 = 0; v1 < 10; v1++) {
+        a3[v1] = 0;
+    }
+    for (v2 = 0; v2 < 5; v2++) {
+        a3[v2] = data_02135464[a2][v2].mUnk_00[a1] + func_02044158_inline(a0, data_02135464[a2][v2].mUnk_2c[a1]);
+        if (a3[v2] > v4) {
+            v4 = a3[v2];
+            v3 = v2;
+        }
+    }
+    for (v1 = 5; v1 < 9; v1++) {
+        a3[v1] = data_02134fc4[v3].mUnk_00[v1 - 5] + func_02044158_inline(a0, data_02134fc4[v3].mUnk_08[v1 - 5]);
+    }
+    switch (v3) {
+        case 0:
+            a4[1] = 1;
+            a4[0] = 0;
+            return;
+        case 1:
+            a4[1] = 0;
+            a4[0] = 0;
+            return;
+        case 2:
+            a4[1] = 0x17;
+            a4[0] = 0;
+            return;
+        case 3:
+            a4[1] = 0x16;
+            a4[0] = 0;
+            return;
+        case 4:
+            a4[1] = 0x15;
+            a4[0] = 0;
+            return;
+        default:
+            a4[1] = 0;
+            a4[0] = 0;
+            return;
+    }
 }
 
 void *func_02044148(void) {

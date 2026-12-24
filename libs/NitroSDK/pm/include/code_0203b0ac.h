@@ -101,6 +101,13 @@ struct Unk02041a2cB {
     /* 90 */ struct Unk02028490B mUnk_90[20];
 };
 
+struct Unk02135278 {
+    /* 0 */ s16 mUnk_00;
+    /* 2 */ u8 pad_02[0x6];
+};
+
+extern struct Unk02135278 data_02135278[];
+extern struct Unk02135278 data_0213527a[];
 extern u8 data_02135274[];
 extern u8 data_02135276[];
 extern s8 data_021357d4[];
@@ -113,5 +120,6 @@ void func_0203b384(struct Unk0203b384 *a0);
 void func_0203b3c4(struct Unk0203b3c4Y *a0, s32 a1, s32 a2, s32 a3);
 void func_0203b40c(struct Unk0203b40c *a0);
 void func_0203b458(struct Unk02026b58 *a0);
+void func_0203b474(struct Unk02027f7c *a0);
 void *func_0203b8e8(u32 a0, s32 a1);
 s32 func_0203b920(struct Unk02027f7c *a0);

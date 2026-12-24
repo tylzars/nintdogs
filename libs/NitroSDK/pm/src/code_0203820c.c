@@ -22,7 +22,7 @@ static inline struct Unk02027f7c *func_020387f0_inline(s32 i) {
     return data_0214da84->mUnk_54[i];
 }
 
-// non-matching: regs, order: ldr r1 at +0x40 vs ldr r0; sub r2 at +0x70 vs sub r2 at +0x58; 18 words differ
+// non-matching: regs, order: 4 bytes larger (0xbc vs 0xb8); 18 words differ
 void func_020387f0(struct Unk02037130 *a0, s32 *a1, s32 *a2, s32 *a3, s32 a4, s32 a5, s32 a6, s32 a7) {
     struct Unk02038ce8 b1;
     struct Unk02027f7c *v4;
@@ -58,7 +58,7 @@ void func_020387f0(struct Unk02037130 *a0, s32 *a1, s32 *a2, s32 *a3, s32 a4, s3
                 if (v4 == 0) {
                     continue;
                 }
-                func_02039294(&b1, &a0->mUnk_2a0, &v4->mUnk_2a0, v3, v2, v1, a6, 8);
+                func_02039294((Vec3 *) &b1.mUnk_00, (Vec3 *) &a0->mUnk_2a0, (Vec3 *) &v4->mUnk_2a0, v3, v2, v1, a6, 8);
             }
         } else if (a7 & 4) {
             for (i = 0; i < 3; i++) {
@@ -69,23 +69,23 @@ void func_020387f0(struct Unk02037130 *a0, s32 *a1, s32 *a2, s32 *a3, s32 a4, s3
                 if (v4 == 0) {
                     continue;
                 }
-                func_02039294(&b1, &a0->mUnk_2a0, &v4->mUnk_2a0, v3, v2, v1, a6, 5);
+                func_02039294((Vec3 *) &b1.mUnk_00, (Vec3 *) &a0->mUnk_2a0, (Vec3 *) &v4->mUnk_2a0, v3, v2, v1, a6, 5);
             }
         }
         if (a7 & 0x10) {
             for (i = 0; i < data_0214da7c->mUnk_20[10].mUnk_02; i++) {
                 v5 = func_0200c488(10, i);
-                func_02039294(&b1, &a0->mUnk_2a0, &v5->mUnk_08, v3, v2, v1, a6, 8);
+                func_02039294((Vec3 *) &b1.mUnk_00, (Vec3 *) &a0->mUnk_2a0, (Vec3 *) &v5->mUnk_08, v3, v2, v1, a6, 8);
             }
         } else if (a7 & 0x20) {
             for (i = 0; i < data_0214da7c->mUnk_20[10].mUnk_02; i++) {
                 v5 = func_0200c488(10, i);
-                func_02039294(&b1, &a0->mUnk_2a0, &v5->mUnk_08, v3, v2, v1, a6, 3);
+                func_02039294((Vec3 *) &b1.mUnk_00, (Vec3 *) &a0->mUnk_2a0, (Vec3 *) &v5->mUnk_08, v3, v2, v1, a6, 3);
             }
         } else if (a7 & 0x40) {
             for (i = 0; i < data_0214da7c->mUnk_20[10].mUnk_02; i++) {
                 v5 = func_0200c488(10, i);
-                func_02039294(&b1, &a0->mUnk_2a0, &v5->mUnk_08, v3, v2, v1, a6, 2);
+                func_02039294((Vec3 *) &b1.mUnk_00, (Vec3 *) &a0->mUnk_2a0, (Vec3 *) &v5->mUnk_08, v3, v2, v1, a6, 2);
             }
         }
     }

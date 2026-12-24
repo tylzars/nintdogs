@@ -8,6 +8,96 @@
 #include "code_02040e48.h"
 #include "main/code_020d4d94.h"
 
+static inline struct Unk02027f7c *func_02043124_inline(s32 a0) {
+    if (a0 < 0 || a0 >= 3) {
+        return 0;
+    }
+    return data_0214da84->mUnk_54[a0];
+}
+
+static inline s32 func_02043124_inline2(struct Unk02027f7c *a0) {
+    if (a0->mUnk_f0 >= 4 && a0->mUnk_f0 <= 8) {
+        return 1;
+    }
+    if (a0->mUnk_f0 == 0x57) {
+        return 1;
+    }
+    if (a0->mUnk_ea >= 0xf && a0->mUnk_ea <= 0x4b) {
+        return 1;
+    }
+    if (a0->mUnk_ea >= 0x119 && a0->mUnk_ea <= 0x13c) {
+        return 1;
+    }
+    return 0;
+}
+
+static inline s32 func_02043124_inline3(struct Unk02027f7c *a0) {
+    if (func_02043124_inline2(a0)) {
+        return 0;
+    }
+    if (a0->mUnk_ea >= 0x478 && a0->mUnk_ea <= 0x47e) {
+        return 0;
+    }
+    if (a0->mUnk_ea >= 0x4c7 && a0->mUnk_ea <= 0x4ca) {
+        return 0;
+    }
+    if (a0->mUnk_f0 == 0x53) {
+        return 0;
+    }
+    if (a0->mUnk_f0 == 0x54) {
+        return 0;
+    }
+    return 1;
+}
+
+static inline s32 func_02043124_inline4(void) {
+    s8 v1;
+    struct Unk02027f7c *v2;
+
+    for (v1 = 0; v1 < 3; v1++) {
+        v2 = func_02043124_inline(v1);
+        if (v2 && !func_02043124_inline3(v2)) {
+            return 0;
+        }
+    }
+    return 1;
+}
+
+static inline void func_02043124_inline5(struct Unk02027f7c *a0, s32 a1, s16 a2) {
+    a0->mUnk_d2 = 1;
+    if (a2 < 0) {
+        a2 = 0;
+    }
+    if (a2 > 0x2710) {
+        a2 = 0x2710;
+    }
+    a0->mUnk_9e8->mUnk_18[a1] = a2;
+}
+
+void func_02043124(void) {
+    s8 v1;
+    struct Unk02027f7c *v2;
+
+    if (data_02159e7c->mUnk_00 == 0) {
+        if (func_02043124_inline4()) {
+            for (v1 = 0; v1 < 3; v1++) {
+                v2 = func_02043124_inline(v1);
+                if (v2) {
+                    v2->mUnk_aa = 1;
+                    func_02043124_inline5(v2, 6, 0x2710);
+                    if (func_02043124_inline3(v2)) {
+                        v2->mUnk_a8 = 1;
+                        v2->mUnk_112 = 0;
+                        v2->mUnk_f0 = 1;
+                        v2->mUnk_a5 = 0;
+                    }
+                }
+            }
+        }
+    }
+    data_0214da84->mUnk_26 = 0;
+}
+
 // non-matching: size: 28 bytes larger (0x224 vs 0x208); 79 words differ (first +0x8)
 s32 func_02042f1c(void) {
     s32 v1;

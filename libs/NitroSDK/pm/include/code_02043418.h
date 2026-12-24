@@ -70,7 +70,7 @@ struct Unk020c8068X {
     /* c0 */ struct Unk020c8068Y mUnk_c0;
 };
 
-s32 func_02043418(void);
+void func_02043418(void);
 s32 func_020436d8(struct Unk02025bfc *a0);
 void func_02043794(void);
 void func_020437e0(void *a0);

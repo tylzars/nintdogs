@@ -70,7 +70,7 @@ struct Unk020d2394Z {
     /* 006 */ u16 mUnk_06;
     /* 008 */ u8 mUnk_08[0x4];
     /* 00c */ u8 mUnk_0c[0x30];
-    /* 03c */ u8 mUnk_3c[0x28];
+    /* 03c */ s16 mUnk_3c[0x14];
     /* 064 */ u16 mUnk_64;
     /* 066 */ u16 mUnk_66;
     /* 068 */ u16 mUnk_68;

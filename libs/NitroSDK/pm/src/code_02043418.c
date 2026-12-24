@@ -7,6 +7,9 @@
 #include "code_0200cb28.h"
 #include "code_020239a4.h"
 #include "code_02041bfc.h"
+#include "code_02009688.h"
+#include "code_0201d674.h"
+#include "registers.h"
 #include "code_02043bbc.h"
 #include "code_0206cbc4.h"
 #include "main/code_0203ec80.h"
@@ -177,4 +180,82 @@ s32 func_020436d8(struct Unk02025bfc *a0) {
         v4 = v3 + 1 << 0x10;
     }
     return v4;
+}
+
+static inline struct Unk021249c8 *func_02043418_inline(s16 a0) {
+    if (a0 < 0 || data_021555f8->mUnk_20 <= a0) {
+        return 0;
+    }
+    return data_021555f8->mUnk_04[a0];
+}
+
+static inline struct Unk02027f7c *func_02043418_inline2(s32 a0) {
+    if (a0 < 0 || a0 >= 3) {
+        return 0;
+    }
+    return data_0214da84->mUnk_54[a0];
+}
+
+static inline s32 func_02043418_inline3(struct Unk02027f7c *a0) {
+    if (func_02043418_inline(a0->mUnk_13e - 3)) {
+        return 1;
+    }
+    return a0->mUnk_94c ? 1 : 0;
+}
+
+static inline void func_02043418_inline4(s32 a0, s32 a1) {
+    data_0214da84->mUnk_04 = a0;
+    data_0214da84->mUnk_28 = a1;
+}
+
+void func_02043418(void) {
+    struct Unk021249c8 *v1;
+    struct Unk02027f7c *v2;
+    s8 v3;
+
+    data_0214da84->mUnk_04 = 0;
+    v1 = func_02043418_inline(data_02159e94->mUnk_7a);
+    if (v1) {
+        if ((reg_GX_POWCNT & 0x8000) >> 15) {
+            switch (v1->mUnk_8c.mUnk_04) {
+                case 0:
+                case 1:
+                case 2:
+                case 3:
+                default:
+                    func_02043418_inline4(0, 0);
+                    return;
+                case 4:
+                case 5:
+                case 6:
+                case 7:
+                case 8:
+                    func_02043418_inline4(2, 0);
+                    return;
+            }
+        }
+        switch (v1->mUnk_8c.mUnk_04) {
+            case 0:
+                func_02043418_inline4(0, 0);
+                return;
+            case 2:
+            case 3:
+                func_02043418_inline4(2, 0x1f4);
+                return;
+        }
+        for (v3 = 0; v3 < 3; v3++) {
+            v2 = func_02043418_inline2(v3);
+            if (v2 && func_02043418_inline3(v2)) {
+                func_02043418_inline4(2, 0xc8);
+                return;
+            }
+        }
+        if (data_0214da84->mUnk_28 == 0) {
+            return;
+        }
+        data_0214da84->mUnk_28--;
+        data_0214da84->mUnk_04 = 2;
+        return;
+    }
+    func_02043418_inline4(0, 0);
 }

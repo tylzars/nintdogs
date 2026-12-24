@@ -8,6 +8,8 @@
 #include "code_0200e3f4.h"
 #include "code_0200f0ac.h"
 #include "code_0202f2dc.h"
+#include "code_02027884.h"
+#include "fixed_divide_and_square_root.h"
 #include "code_02034b38.h"
 #include "code_020681f8.h"
 #include "code_020a54c0.h"
@@ -135,6 +137,14 @@ void func_020396cc(struct Unk020145e8 *a0) {
     func_02039708((struct Unk02039708Y *) a0, 2, 0, 0x14, 4, 0x64);
 }
 
+void func_0203968c(void *a0) {
+    struct Unk020145e8 *v1;
+
+    v1 = a0;
+    v1->mUnk_97 = 0;
+    func_02039708(a0, 2, 0xc, 0x15, 7, 0x64);
+}
+
 void func_0203964c(struct Unk020145e8 *a0) {
     a0->mUnk_97 = 1;
     func_02039708((struct Unk02039708Y *) a0, 2, 3, 0x10, 0xc, 0x64);
@@ -189,6 +199,51 @@ s32 func_020394dc(struct Unk0200cf88 *a0) {
     return 1;
 }
 
+static inline s32 func_02039294_inline(s32 a0, s32 a1) {
+    return (s32) (((s64) a0 * a1 + 0x800) >> 12);
+}
+
+static inline void func_02039294_inline2(Vec3 *a0, s32 a1, s32 a2) {
+    a0->x += a1;
+    a0->z += a2;
+}
+
+// non-matching: size: v1, v2, a4 in r8, r7, r6 vs r7, r6, r8; 4 bytes larger
+void func_02039294(Vec3 *a0, Vec3 *a1, Vec3 *a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
+    s32 v3;
+    s32 v4;
+    s32 v5;
+    s32 v1;
+    s32 v2;
+
+    v1 = a2->x - a1->x;
+    v2 = a2->z - a1->z;
+    v3 = func_02039294_inline(v1, a3) + func_02039294_inline(v2, a4);
+    if (v3 <= 0) {
+        return;
+    }
+    v4 = func_02039294_inline(v1, v1) + func_02039294_inline(v2, v2);
+    if (v4 == 0) {
+        return;
+    }
+    if (v4 >= a6) {
+        return;
+    }
+    v5 = a7 << 12;
+    if (v4 >= a7 * v5) {
+        return;
+    }
+    v4 = FX_Sqrt(v4);
+    v3 = func_02039294_inline(v5 - v4, v3);
+    v3 = func_02039294_inline(v3, a5);
+    v3 = func_01ff8958(v3 * 5, v4);
+    if (func_02039294_inline(v1, a4) + func_02039294_inline(v2, -a3) > 0) {
+        func_02039294_inline2(a0, func_02039294_inline(-a4, v3), func_02039294_inline(a3, v3));
+    } else {
+        func_02039294_inline2(a0, func_02039294_inline(a4, v3), func_02039294_inline(-a3, v3));
+    }
+}
+
 s32 func_02039268(struct Unk0200cf88 *a0) {
     s32 v1;
 
@@ -198,6 +253,48 @@ s32 func_02039268(struct Unk0200cf88 *a0) {
         return 1;
     }
     return 0;
+}
+
+static inline u16 func_0203913c_inline(s32 *a0, u16 a1) {
+    s32 v1;
+
+    v1 = *a0 * 0x10dcd + 1;
+    *a0 = v1;
+    return (u16) ((u32) ((u16) v1 * a1) >> 16);
+}
+
+// non-matching: size: movpl r1, #1 with no lsl, asr vs movpl r3, #1, lsl r3, #16, asr r5, #16; 8 bytes smaller
+struct Unk02027f7c *func_0203913c(void *a0, void *a1, s32 a2) {
+    struct Unk02027f7c *v1;
+    Vec3 *v4;
+    s16 v2;
+    s32 v3;
+
+    v1 = a0;
+    v4 = a1;
+    v2 = 0;
+    if (func_02039294_inline(v4->x - v1->mUnk_2a0.mUnk_00.mUnk_00.mUnk_00.mUnk_00,
+                             v1->mUnk_18c.mUnk_00.mUnk_00.mUnk_00) +
+            func_02039294_inline(v4->z - v1->mUnk_2a0.mUnk_00.mUnk_00.mUnk_00.mUnk_08,
+                                 v1->mUnk_18c.mUnk_00.mUnk_00.mUnk_08) >=
+        0) {
+        v2 = 1;
+    }
+    v3 = func_0203913c_inline(&data_0214da84->mUnk_00, 5) + 5 - data_02139e0c[v1->mUnk_8d];
+    switch (v3) {
+        case 0:
+            v1->mUnk_ea = 0x259;
+            v1->mUnk_8a = a2;
+            return (struct Unk02027f7c *) 1;
+        case 1:
+            v1->mUnk_ea = v2 + 0x25a;
+            v1->mUnk_8a = a2;
+            return (struct Unk02027f7c *) 1;
+        default:
+            v1->mUnk_ea = v2 + 0x25c;
+            v1->mUnk_8a = a2;
+            return (struct Unk02027f7c *) 1;
+    }
 }
 
 void func_02039128(struct Unk02024f08 *a0) {

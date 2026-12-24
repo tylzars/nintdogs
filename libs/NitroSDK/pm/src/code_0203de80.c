@@ -5,6 +5,8 @@
 #include "code_0200c0d8.h"
 #include "code_02026bfc.h"
 #include "code_02028490.h"
+#include "code_02029144.h"
+#include "code_0202f2dc.h"
 #include "code_02038ce8.h"
 #include "code_0206810c.h"
 #include "code_020681f8.h"
@@ -380,4 +382,48 @@ void func_0203df68(struct Unk02028ec4 *a0, s32 a1) {
     a0->mUnk_f8 = a1;
     a0->mUnk_118 = 0xb4;
     a0->mUnk_11e = 0;
+}
+
+static inline struct Unk02027f7c *func_0203de80_inline(s32 a0) {
+    if (a0 < 0 || a0 >= 3) {
+        return 0;
+    }
+    return data_0214da84->mUnk_54[a0];
+}
+
+static inline struct Unk02027f7c *func_0203de80_inline2(struct Unk02027f7c *a0) {
+    s16 v1;
+    struct Unk02027f7c *v2;
+
+    for (v1 = 0; v1 < 3; v1++) {
+        if (v1 != a0->mUnk_88) {
+            v2 = func_0203de80_inline(v1);
+            if (v2) {
+                return v2;
+            }
+        }
+    }
+    return 0;
+}
+
+static inline void func_0203de80_inline3(struct Unk02027f7c *a0, s16 a1) {
+    a0->mUnk_d2 = 1;
+    if (a1 < 0) {
+        a1 = 0;
+    }
+    if (a1 > 0x2710) {
+        a1 = 0x2710;
+    }
+    a0->mUnk_9e8->mUnk_18[6] = a1;
+}
+
+void func_0203de80(struct Unk02029144 *a0) {
+    struct Unk02027f7c *v1;
+
+    v1 = (struct Unk02027f7c *) a0;
+    if (func_0203de80_inline2(v1)) {
+        func_0203de80_inline3(v1, 0);
+    } else {
+        func_0203de80_inline3(v1, data_02139bbc[v1->mUnk_8d] >> 1);
+    }
 }
