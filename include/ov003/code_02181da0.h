@@ -5,9 +5,9 @@
 struct Unk0200cf88;
 
 void func_ov003_02181da0(struct Unk0200cf88 *a0, s32 a1, s32 a2, s32 a3);
-void func_ov003_02181ffc(s32 a0);
-void func_ov003_02182008(s32 a0);
-s32 func_ov003_02182014(s32 a0);
+void func_ov003_02181ffc(struct Unk0200cf88 *a0);
+void func_ov003_02182008(struct Unk0200cf88 *a0);
+void func_ov003_02182014(struct Unk0200cf88 *a0);
 void func_ov003_0218227c(struct Unk0200cf88 *a0);
 void func_ov003_021822b4(struct Unk0200cf88 *a0);
 void func_ov003_021822ec(struct Unk0200cf88 *a0);
