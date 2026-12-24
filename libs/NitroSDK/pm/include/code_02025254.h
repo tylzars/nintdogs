@@ -209,7 +209,7 @@ void func_02025a18(struct Unk02025bfc *a0);
 void func_02025a74(struct Unk02025bfc *a0);
 void func_02025ad0(struct Unk02025bfc *a0);
 void func_02025b20(struct Unk02025bfc *a0);
-s32 func_02025ba0(struct Unk02025bfc *a0);
+void func_02025ba0(struct Unk02025bfc *a0);
 void func_02025bfc(struct Unk02025bfc *a0);
 void func_02025c4c(struct Unk02025bfc *a0);
 void func_02025ca8(struct Unk02025bfc *a0);
