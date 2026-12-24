@@ -302,9 +302,9 @@ void func_020c2a5c(struct Unk021249c8 *a0, s32 *a1, s32 a2) {
         v1 = a0->mUnk_214;
         v1->mUnk_00 = 0;
     }
-    a0->mUnk_24.x = 0x800;
-    a0->mUnk_24.y = 0x800;
-    a0->mUnk_24.z = 0x800;
+    a0->mUnk_00.mUnk_24.x = 0x800;
+    a0->mUnk_00.mUnk_24.y = 0x800;
+    a0->mUnk_00.mUnk_24.z = 0x800;
     a0->mUnk_124 = 0x28f;
     a0->mUnk_8c.mUnk_20 = 0x4b0;
     a0->mUnk_f8 = 0x5ec;
@@ -331,7 +331,7 @@ void func_020c2890(struct Unk021249c8 *a0) {
     MtxFx43 b36;
 
     func_020a7460(a0);
-    a0->mUnk_18c->mUnk_20 |= 1;
+    a0->mUnk_18c->mUnk_00.mUnk_20 |= 1;
     switch (data_02159e7c->mUnk_00) {
         case 9:
             if (func_ov004_0215a758() != 0) {
@@ -383,13 +383,13 @@ void func_020c27d0(struct Unk021249c8 *a0) {
             return;
         case 1:
             func_020a7470(a0);
-            a0->mUnk_18c->mUnk_20 &= ~1;
+            a0->mUnk_18c->mUnk_00.mUnk_20 &= ~1;
             a0->mUnk_b0.mUnk_0c.x = func_0211c9dc();
             a0->mUnk_b0.mUnk_0c.y = 0x5ec;
             return;
         case 4:
             func_020a7470(a0);
-            a0->mUnk_18c->mUnk_20 &= ~1;
+            a0->mUnk_18c->mUnk_00.mUnk_20 &= ~1;
             func_020a8df4(a0);
             if (data_02159e7c->mUnk_00 == 9 && func_ov004_0215a758() != 0) {
                 return;

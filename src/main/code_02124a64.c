@@ -108,14 +108,14 @@ void func_02124a64(struct Unk021249c8 *a0) {
         case 2:
             func_020a7460(a0);
             v2 = a0->mUnk_18c;
-            v2->mUnk_20 = v2->mUnk_20 | 1;
+            v2->mUnk_00.mUnk_20 = v2->mUnk_00.mUnk_20 | 1;
             func_020afbc4(a0);
             return;
         case 1:
             v3 = 0x1000;
             func_020a7470(a0);
             v4 = a0->mUnk_18c;
-            v4->mUnk_20 = v4->mUnk_20 & ~1;
+            v4->mUnk_00.mUnk_20 = v4->mUnk_00.mUnk_20 & ~1;
             a0->mUnk_b0.mUnk_0c.x = func_0211c9dc();
             a0->mUnk_b0.mUnk_0c.y = data_02131acc[a0->mUnk_8c.mUnk_08 - 0x72] + 0xfffffe66;
             v5 = func_01ffdb08(data_02159ea8->mUnk_02);

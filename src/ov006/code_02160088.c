@@ -97,8 +97,8 @@ void func_ov006_02160774(struct Unkov006_02160774_109 *a0, s32 *a1, struct Unkov
     func_020ca750(v1->mUnk_2c, 0x39ce);
     func_020ca78c(v1->mUnk_2c, 0x7fff);
     func_020ca73c(v1->mUnk_2c, 3);
-    func_020ca4f4(&data_ov006_02164260->mUnk_04, v1->mUnk_28);
-    func_020ca4f4(&data_ov006_02164260->mUnk_04, v1->mUnk_2c);
+    func_020ca4f4(&data_ov006_02164260->mUnk_04, &v1->mUnk_28->mUnk_00);
+    func_020ca4f4(&data_ov006_02164260->mUnk_04, &v1->mUnk_2c->mUnk_00);
     v1->mUnk_28->mUnk_30 = a2->mUnk_08;
     v4 = &a2->mUnk_14;
     v1->mUnk_28->mUnk_24 = *v4;

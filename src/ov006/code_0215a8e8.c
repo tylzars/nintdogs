@@ -155,7 +155,7 @@ void func_ov006_0215a8e8(struct Unk0200cf88 *a0) {
                 if ((data_02159e94->mUnk_82.mUnk_02 & 1) == 0) {
                     a0->mUnk_468++;
                     if (a0->mUnk_468 > 100) {
-                        a0->mUnk_3b4 = data_02159e94->mUnk_1c->mUnk_30;
+                        a0->mUnk_3b4 = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
                     }
                     if (a0->mUnk_468 > 200) {
                         func_0203e5ac(a0, 1, 6);
@@ -168,7 +168,7 @@ void func_ov006_0215a8e8(struct Unk0200cf88 *a0) {
                 }
                 break;
             case 2:
-                a0->mUnk_3b4 = data_02159e94->mUnk_1c->mUnk_30;
+                a0->mUnk_3b4 = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
                 a0->mUnk_468++;
                 if (a0->mUnk_468 > 200) {
                     a0->mUnk_46c = 1;

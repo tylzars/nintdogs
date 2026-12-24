@@ -48,8 +48,8 @@ struct Unk020c8d14 data_02159e18;
 void func_020c9154(struct Unk020c90bc *a0) {
     a0->mUnk_00 = 1;
     a0->mUnk_02 = 0;
-    a0->mUnk_04 = (struct Unk021249c8 * (*) ()) func_020c9dfc;
-    a0->mUnk_08 = (struct Unk021249c8 * (*) ()) func_020c9ffc;
+    a0->mUnk_04 = (struct Unk020ca574 * (*) ()) func_020c9dfc;
+    a0->mUnk_08 = (struct Unk020ca574 * (*) ()) func_020c9ffc;
 }
 
 void *func_020c90bc(struct Unk0207d42cB **a0, struct Unk020c90bc *a1) {

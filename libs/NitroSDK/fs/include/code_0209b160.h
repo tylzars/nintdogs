@@ -1,6 +1,8 @@
 #pragma once
 
 #include "types.h"
+
+struct Unk020c4238;
 #include "graphic_resource_unpack.h"
 #include "code_02006fd8.h"
 #include "code_02007de4.h"
@@ -37,9 +39,6 @@ struct Unk020cb9f8;
 struct Unk020f6d34;
 struct Unk02107b64;
 struct Unk02107f2c;
-struct Unk0211a4d0;
-struct Unk0211a4d0B;
-struct Unk0211a864;
 struct Unk0211e344B;
 struct Unk0211e344E;
 struct Unk0211e344F;
@@ -257,32 +256,6 @@ struct Unk020f6d34 {
     /* 18 */ struct Unk020f73ecY mUnk_18[4];
 };
 
-struct Unk0211a864 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ u8 pad_24[0xc];
-};
-
-struct Unk0211a4d0B {
-    /* 0 */ struct Unk0211a864 mUnk_00;
-};
-
-struct Unk0211a4d0 {
-    /* 00 */ u8 pad_00[0x20];
-    /* 20 */ u16 mUnk_20;
-    /* 22 */ u8 pad_22[0x12];
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ u8 pad_38[0x4];
-    /* 3c */ struct Unk0211a4d0B mUnk_3c;
-};
-
 struct Unk0211e344F {
     /* 0 */ u16 mUnk_00;
     /* 2 */ u16 mUnk_02;
@@ -394,7 +367,7 @@ struct Unk02159e74B {
 };
 
 struct Unk0215a07c {
-    /* 00 */ struct Unk0211a4d0 *mUnk_00;
+    /* 00 */ struct Unk020c4238 *mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;

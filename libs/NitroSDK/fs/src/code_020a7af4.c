@@ -192,8 +192,8 @@ void func_020a8128(struct Unk021249c8 *a0, void *a1) {
     v1 = &b0;
     v2 = data_02159e94;
     v3 = &b12;
-    *v1 = v2->mUnk_1c->mUnk_48;
-    *v3 = v2->mUnk_1c->mUnk_30;
+    *v1 = v2->mUnk_1c->mUnk_00.mUnk_48;
+    *v3 = v2->mUnk_1c->mUnk_00.mUnk_30;
     func_01ff832c(0x5000, v1, v3, a1);
 }
 
@@ -208,8 +208,8 @@ void func_020a80bc(void *a0, void *a1, s32 a2) {
     v1 = &b0;
     v2 = data_02159e94;
     v3 = &b12;
-    *v1 = v2->mUnk_1c->mUnk_48;
-    *v3 = v2->mUnk_1c->mUnk_30;
+    *v1 = v2->mUnk_1c->mUnk_00.mUnk_48;
+    *v3 = v2->mUnk_1c->mUnk_00.mUnk_30;
     func_01ff832c(a2, v1, v3, a1);
 }
 
@@ -221,7 +221,7 @@ void func_020a7fdc(void *a0, MtxFx43 *a1) {
 
     func_02044980(((struct Unk021249c8 *) a0)->mUnk_8c.mUnk_10);
     v1 = &b24;
-    *v1 = data_02159e94->mUnk_1c->mUnk_48;
+    *v1 = data_02159e94->mUnk_1c->mUnk_00.mUnk_48;
     b24.x = -b24.x;
     b24.y = -b24.y;
     b24.z = -b24.z;

@@ -62,7 +62,7 @@ static inline void func_ov005_021646c8_inline(struct Unk021249c8 *a0, s32 a1) {
     NNSG3dResMdl *v1;
     int v2[2];
 
-    v1 = a0->mUnk_1c->mUnk_04.mResMdl;
+    v1 = a0->mUnk_00.mUnk_1c->mUnk_04.mResMdl;
     ((int *) &v2)[0] = NNS_G3dGetResDictIdxByName((u8 *) v1 + v1->mOfsMat + 4, (u32 *) data_ov005_02165e48);
     ((int *) &v2)[1] = NNS_G3dGetResDictIdxByName((u8 *) v1 + v1->mOfsMat + 4, (u32 *) data_ov005_02165e58);
     NNS_G3dMdlSetMdlAlpha(v1, ((int *) &v2)[0], a1);
@@ -95,10 +95,10 @@ void func_ov005_02164a3c(struct Unk021249c8 *a0, struct Unk0207d42cB **a1) {
     v1->mUnk_00 = -1;
     v1->mUnk_20 = 0;
     v1->mUnk_1c = 0;
-    func_020782bc(a0->mUnk_1c->mUnk_04.mResMdl, 1, 0x1f0000);
-    func_020ca944(a0, a1, 1);
+    func_020782bc(a0->mUnk_00.mUnk_1c->mUnk_04.mResMdl, 1, 0x1f0000);
+    func_020ca944(&a0->mUnk_00, a1, 1);
     func_0205ece8(b0, 0x40, data_ov005_02165f5c, a0->mUnk_1ec);
-    func_ov005_02164a3c_inline(a0->mUnk_78, GetFileEntryByIndex(func_0207e0d0(b0), 0));
+    func_ov005_02164a3c_inline(a0->mUnk_00.mUnk_78, GetFileEntryByIndex(func_0207e0d0(b0), 0));
 }
 
 void func_ov005_021649e0(struct Unkov005_021649e0 *a0, s32 a1, s32 a2) {
@@ -166,9 +166,9 @@ void func_ov005_0216483c(struct Unk021249c8 *a0) {
                 data_ov005_02165f3c,
                 func_02028120(func_01ffdb08(((struct Unkov005_0216483cB *) a0->mUnk_214)->mUnk_00)));
             v8 = func_ov005_0216483c_inline2(data_ov005_02165f48, func_01ffdb08(v2->mUnk_00));
-            a0->mUnk_24.x = v8;
-            a0->mUnk_24.y = v8;
-            a0->mUnk_24.z = v8;
+            a0->mUnk_00.mUnk_24.x = v8;
+            a0->mUnk_00.mUnk_24.y = v8;
+            a0->mUnk_00.mUnk_24.z = v8;
             v9 = (Vec3 *) &b0.x;
             v9->x = 0;
             v9->y = 0;
@@ -191,7 +191,7 @@ void func_ov005_021646c8(struct Unk021249c8 *a0) {
     func_02044980(a0->mUnk_8c.mUnk_10);
     v2 = func_01ffdb08(v1->mUnk_00);
     func_02027658(v2, &b20);
-    b8 = data_02159e94->mUnk_1c->mUnk_30;
+    b8 = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
     v4 = VEC_Distance(&b8, &b20);
     v4 -= func_ov005_0216483c_inline(data_ov005_02165f38, func_02028120(v2));
     func_020b2748(a0, v4);

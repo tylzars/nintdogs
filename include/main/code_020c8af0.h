@@ -10,7 +10,7 @@ struct Unk0207c8e0;
 struct Unk0207d42cB;
 struct Unk020c8d14;
 struct Unk020c90bc;
-struct Unk021249c8;
+struct Unk020ca574;
 struct Unk020c9250;
 struct Unk020c9250B;
 struct Unk020c93d4;
@@ -30,8 +30,8 @@ struct Unk0207c8e0 {
 struct Unk020c90bc {
     /* 0 */ u16 mUnk_00;
     /* 2 */ u16 mUnk_02;
-    /* 4 */ struct Unk021249c8 *(*mUnk_04)();
-    /* 8 */ struct Unk021249c8 *(*mUnk_08)();
+    /* 4 */ struct Unk020ca574 *(*mUnk_04)();
+    /* 8 */ struct Unk020ca574 *(*mUnk_08)();
 };
 
 struct Unk020c9250B {
@@ -46,7 +46,7 @@ struct Unk020c9250 {
 };
 
 struct Unk020ca6f4 {
-    /* 00 */ u8 pad_00[0x1c];
+    /* 00 */ struct Unk020ca574 mUnk_00;
     /* 1c */ s32 mUnk_1c;
     /* 20 */ s32 mUnk_20;
     /* 24 */ NNSFndList mUnk_24;

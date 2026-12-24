@@ -51,9 +51,9 @@ void func_0211c790(struct Unk021249c8 *a0, struct Unk0207d42cB **a1) {
     a0->mUnk_124 = 0x333;
     a0->mUnk_12c = 1;
     a0->mUnk_8c.mUnk_20 = 0x2bc;
-    a0->mUnk_20 = a0->mUnk_20 | 8;
-    a0->mUnk_84 = 0;
-    a0->mUnk_86 = 0;
+    a0->mUnk_00.mUnk_20 = a0->mUnk_00.mUnk_20 | 8;
+    a0->mUnk_00.mUnk_84 = 0;
+    a0->mUnk_00.mUnk_86 = 0;
 }
 
 void func_0211c77c(struct Unk020ab798 *a0, Vec3 *a1) {

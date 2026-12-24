@@ -211,7 +211,7 @@ void func_ov006_0215f7d8(void) {
         if (func_ov006_0215f7d8_inline10(v2->mUnk_ea)) {
             func_ov006_0215f7d8_inline5(&data_0214da84->mUnk_74, 0);
         } else if (v2->mUnk_ea == 0x4e9) {
-            Vec3 b52 = data_02159e94->mUnk_1c->mUnk_30;
+            Vec3 b52 = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
             VEC_Subtract(&b52, &data_0214da84->mUnk_74, &b52);
             b52.y -= 0x4000;
             func_01ff89d0(&b52);

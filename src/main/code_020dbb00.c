@@ -138,11 +138,11 @@ s32 func_020dc574(struct Unk0203b934_108 *a0, Vec3 *a1) {
 
     v1 = a0->mUnk_b8;
     if (v1 == 0) {
-        *a1 = a0->mUnk_1c->mUnk_30;
+        *a1 = a0->mUnk_1c->mUnk_00.mUnk_30;
         return 0;
     }
     if (v1 < 0x3c) {
-        *a1 = a0->mUnk_1c->mUnk_30;
+        *a1 = a0->mUnk_1c->mUnk_00.mUnk_30;
         return 1;
     }
     *a1 = a0->mUnk_9c;
@@ -153,7 +153,7 @@ void func_020dc53c(struct Unk0203b934_108 *a0, void *a1, void *a2) {
     struct Unk021555f4 *v1;
 
     v1 = a0->mUnk_1c;
-    func_0200b634(a1, &v1->mUnk_30, &a0->mUnk_9c, a2, &v1->mUnk_48);
+    func_0200b634(a1, &v1->mUnk_00.mUnk_30, &a0->mUnk_9c, a2, &v1->mUnk_00.mUnk_48);
 }
 
 void func_020dc4f0(struct Unk0203b934_108 *a0, void *a1, void *a2) {
@@ -162,11 +162,11 @@ void func_020dc4f0(struct Unk0203b934_108 *a0, void *a1, void *a2) {
     b4.x = 0;
     b4.y = 0x1000;
     b4.z = 0;
-    func_0200b634(a1, &a0->mUnk_1c->mUnk_30, &a0->mUnk_9c, a2, &b4);
+    func_0200b634(a1, &a0->mUnk_1c->mUnk_00.mUnk_30, &a0->mUnk_9c, a2, &b4);
 }
 
 void func_020dc4bc(struct Unk0203b934_108 *a0, void *a1, void *a2, void *a3) {
-    func_0200b634(a1, &a0->mUnk_1c->mUnk_30, &a0->mUnk_9c, a2, a3);
+    func_0200b634(a1, &a0->mUnk_1c->mUnk_00.mUnk_30, &a0->mUnk_9c, a2, a3);
 }
 
 s32 func_020dc448(struct Unk0203b934_108 *a0, void *a1, s32 a2) {
@@ -176,7 +176,7 @@ s32 func_020dc448(struct Unk0203b934_108 *a0, void *a1, s32 a2) {
     v1 = data_02159e94;
     if ((v1->mUnk_82.mUnk_02 & 1) != 0) {
         b0 = v1->mUnk_9c;
-        if (func_0200b890(a1, &a0->mUnk_1c->mUnk_30, &b0) < a2) {
+        if (func_0200b890(a1, &a0->mUnk_1c->mUnk_00.mUnk_30, &b0) < a2) {
             return 1;
         }
     }
@@ -190,7 +190,7 @@ s32 func_020dc3d4(struct Unk0203b934_108 *a0, void *a1, s32 a2) {
     v1 = data_02159e94;
     if ((v1->mUnk_82.mUnk_02 & 2) != 0) {
         b0 = v1->mUnk_9c;
-        if (func_0200b890(a1, &a0->mUnk_1c->mUnk_30, &b0) < a2) {
+        if (func_0200b890(a1, &a0->mUnk_1c->mUnk_00.mUnk_30, &b0) < a2) {
             return 1;
         }
     }

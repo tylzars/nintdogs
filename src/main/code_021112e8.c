@@ -66,7 +66,7 @@ void func_02111844(struct Unk021249c8 *a0, s32 *a1) {
     v1 = a0->mUnk_214;
     if (a0) {
         v2 = 0;
-        v3 = &a0->mUnk_1c->mUnk_04.mResMdl->mNodeInfo;
+        v3 = &a0->mUnk_00.mUnk_1c->mUnk_04.mResMdl->mNodeInfo;
         do {
             v6 = data_0214a068[v2];
             b0.mUnk_00 = 0;
@@ -75,13 +75,13 @@ void func_02111844(struct Unk021249c8 *a0, s32 *a1) {
             b0.mUnk_0c = 0;
             func_0205ece8(&b0, 0x10, v6);
             v1->mUnk_04[v2] = NNS_G3dGetResDictIdxByName(v3, (u32 *) &b0);
-            func_020ca7d8(a0, (s16) v1->mUnk_04[v2], (s32(*)()) func_02110abc);
+            func_020ca7d8(&a0->mUnk_00, (s16) v1->mUnk_04[v2], (s32(*)()) func_02110abc);
             v2++;
         } while (v2 < 7);
     }
     v1->mUnk_00 = func_0211a1e4(0x21);
     func_0211a140(0x21, a0);
-    a0->mUnk_20 = a0->mUnk_20 | 0x10;
+    a0->mUnk_00.mUnk_20 = a0->mUnk_00.mUnk_20 | 0x10;
 }
 
 void func_02111838(struct Unk021249c8 *a0) {

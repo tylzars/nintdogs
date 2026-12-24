@@ -288,7 +288,7 @@ struct Unk020c9f94 *func_02112180(struct Unk0207d42cB **a0, s32 a1) {
     if (v1->mUnk_24 == 0) {
         func_02112384();
     }
-    func_020ca4b0((struct Unk021249c8 *) v1, func_02112290);
+    func_020ca4b0(&v1->mUnk_00, func_02112290);
     return v1;
 }
 

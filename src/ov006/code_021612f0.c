@@ -49,7 +49,7 @@ void func_ov006_02161858(struct Unkov006_02160774_109 *a0, s32 *a1, struct Unkov
     Vec3 *v6;
     s32 v7;
     MtxFx43 *v9;
-    struct Unk021249c8 *v8;
+    struct Unk020c4238 *v8;
     s32 v10;
     s32 v11;
     s32 v12;
@@ -85,8 +85,8 @@ void func_ov006_02161858(struct Unkov006_02160774_109 *a0, s32 *a1, struct Unkov
     func_020ca750(v1->mUnk_5c, 0x39ce);
     func_020ca78c(v1->mUnk_5c, 0x7fff);
     func_020ca73c(v1->mUnk_5c, 3);
-    func_020ca4f4(&data_ov006_02164260->mUnk_04, v1->mUnk_58);
-    func_020ca4f4(&data_ov006_02164260->mUnk_04, v1->mUnk_5c);
+    func_020ca4f4(&data_ov006_02164260->mUnk_04, &v1->mUnk_58->mUnk_00);
+    func_020ca4f4(&data_ov006_02164260->mUnk_04, &v1->mUnk_5c->mUnk_00);
     v4 = &a2->mUnk_08;
     v1->mUnk_58->mUnk_30 = *v4;
     v1->mUnk_5c->mUnk_30 = *v4;
@@ -144,7 +144,7 @@ void func_ov006_02161858(struct Unkov006_02160774_109 *a0, s32 *a1, struct Unkov
 
 void func_ov006_021613b4(struct Unkov006_02160774_109 *a0) {
     struct Unkov006_021613b4X *v1;
-    struct Unk021249c8 *v3;
+    struct Unk020c4238 *v3;
     MtxFx43 *v4;
     s16 v5;
     void *v2;

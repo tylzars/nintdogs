@@ -4,7 +4,7 @@
 #include "matrix_4x3_basic_2.h"
 
 struct Unk0207d42cB;
-struct Unk020aaa80;
+struct Unkov004_0216d678;
 struct Unkov004_0216d678;
 struct Unkov004_0216dd10;
 
@@ -32,7 +32,7 @@ extern const u8 data_ov004_0216de74[];
 extern const u8 data_ov004_0216de84[];
 extern const u8 data_ov004_0216de94[];
 
-struct Unk020aaa80 *func_ov004_0216d79c(struct Unk0207d42cB **a0, void *a1);
+struct Unkov004_0216d678 *func_ov004_0216d79c(struct Unk0207d42cB **a0, void *a1);
 void func_ov004_0216da00(s32 a0, MtxFx43 *a1);
 void func_ov004_0216da10(s32 a0, MtxFx43 *a1);
 void func_ov004_0216da20(s32 a0, MtxFx43 *a1);

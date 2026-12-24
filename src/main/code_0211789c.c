@@ -134,7 +134,7 @@ void func_02117c60(struct Unk021249c8 *a0, MtxFx43 *a1) {
     b0.x >>= 2;
     b0.y >>= 2;
     b0.z >>= 2;
-    b24 = data_02159e94->mUnk_1c->mUnk_48;
+    b24 = data_02159e94->mUnk_1c->mUnk_00.mUnk_48;
     b36.x = b24.x >> 2;
     b36.y = b24.y >> 2;
     b36.z = b24.z >> 1;
@@ -188,12 +188,12 @@ void func_02117af4(struct Unk021249c8 *a0) {
     v2 = func_02044980(a0->mUnk_8c.mUnk_10);
     v1 = a0->mUnk_214;
     func_02044980(a0->mUnk_8c.mUnk_10);
-    b0 = data_02159e94->mUnk_1c->mUnk_48;
+    b0 = data_02159e94->mUnk_1c->mUnk_00.mUnk_48;
     func_02117af4_inline(&b12, NNS_G3dGlb.mCameraMtx.mRows[0].x, NNS_G3dGlb.mCameraMtx.mRows[1].x,
                          NNS_G3dGlb.mCameraMtx.mRows[2].x);
     func_02117af4_inline(&b24, NNS_G3dGlb.mCameraMtx.mRows[0].y, NNS_G3dGlb.mCameraMtx.mRows[1].y,
                          NNS_G3dGlb.mCameraMtx.mRows[2].y);
-    b36 = data_02159e94->mUnk_1c->mUnk_30;
+    b36 = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
     func_01ff832c(0x4000, &b0, &b36, &a0->mUnk_b0.mUnk_0c);
     func_01ff832c(-0x171, &b12, &a0->mUnk_b0.mUnk_0c, &a0->mUnk_b0.mUnk_0c);
     func_01ff832c(0x28f, &b24, &a0->mUnk_b0.mUnk_0c, &a0->mUnk_b0.mUnk_0c);
@@ -222,12 +222,12 @@ void func_02117908(struct Unk021249c8 *a0) {
     v2 = func_02044980(a0->mUnk_8c.mUnk_10);
     v1 = a0->mUnk_214;
     func_02044980(a0->mUnk_8c.mUnk_10);
-    b0 = data_02159e94->mUnk_1c->mUnk_48;
+    b0 = data_02159e94->mUnk_1c->mUnk_00.mUnk_48;
     func_02117af4_inline(&b12, NNS_G3dGlb.mCameraMtx.mRows[0].x, NNS_G3dGlb.mCameraMtx.mRows[1].x,
                          NNS_G3dGlb.mCameraMtx.mRows[2].x);
     func_02117af4_inline(&b24, NNS_G3dGlb.mCameraMtx.mRows[0].y, NNS_G3dGlb.mCameraMtx.mRows[1].y,
                          NNS_G3dGlb.mCameraMtx.mRows[2].y);
-    b36 = data_02159e94->mUnk_1c->mUnk_30;
+    b36 = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
     func_01ff832c(0x4000, &b0, &b36, &a0->mUnk_b0.mUnk_0c);
     func_01ff832c(-0x171, &b12, &a0->mUnk_b0.mUnk_0c, &a0->mUnk_b0.mUnk_0c);
     func_01ff832c(0x28f, &b24, &a0->mUnk_b0.mUnk_0c, &a0->mUnk_b0.mUnk_0c);

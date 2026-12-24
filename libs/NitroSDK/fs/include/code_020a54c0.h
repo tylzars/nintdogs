@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_020c9720.h"
 #include "code_02006fd8.h"
 #include "code_02007de4.h"
 #include "code_020b970c.h"
@@ -110,31 +111,7 @@ struct Unk020bad7c {
 };
 
 struct Unk021555f4 {
-    /* 000 */ u8 pad_00[0x14];
-    /* 014 */ s32 mUnk_14;
-    /* 018 */ s32 mUnk_18;
-    /* 01c */ u8 pad_1c[0x8];
-    /* 024 */ u16 mUnk_24;
-    /* 026 */ u16 mUnk_26;
-    /* 028 */ u16 mUnk_28;
-    /* 02a */ u16 mUnk_2a;
-    /* 02c */ s16 mUnk_2c;
-    /* 02e */ s16 mUnk_2e;
-    /* 030 */ Vec3 mUnk_30;
-    /* 03c */ s32 mUnk_3c;
-    /* 040 */ s32 mUnk_40;
-    /* 044 */ s32 mUnk_44;
-    /* 048 */ Vec3 mUnk_48;
-    /* 054 */ Vec3 mUnk_54;
-    /* 060 */ Vec3 mUnk_60;
-    /* 06c */ s16 mUnk_6c;
-    /* 06e */ s16 mUnk_6e;
-    /* 070 */ s32 mUnk_70;
-    /* 074 */ s32 mUnk_74;
-    /* 078 */ s32 mUnk_78;
-    /* 07c */ s32 mUnk_7c;
-    /* 080 */ u16 mUnk_80;
-    /* 082 */ u16 mUnk_82;
+    /* 000 */ struct Unk020c9990X mUnk_00;
     /* 084 */ s16 mUnk_84;
     /* 086 */ u16 mUnk_86;
     /* 088 */ struct Unk020b89fc mUnk_88;

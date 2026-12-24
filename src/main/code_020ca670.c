@@ -89,10 +89,10 @@ s32 func_020cab80(u16 *a0) {
     return v2;
 }
 
-s32 func_020caae0(struct Unk021249c8 *a0) {
-    func_020ca530(a0, 5);
-    a0->mUnk_14 = (void (*)()) func_01ffe160;
-    a0->mUnk_18 = (void (*)()) func_01ffdfe4;
+s32 func_020caae0(struct Unk020c4238 *a0) {
+    func_020ca530(&a0->mUnk_00, 5);
+    a0->mUnk_00.mUnk_14 = (void (*)()) func_01ffe160;
+    a0->mUnk_00.mUnk_18 = (void (*)()) func_01ffdfe4;
     a0->mUnk_1c = 0;
     a0->mUnk_20 = 0;
     a0->mUnk_22 = 0;
@@ -117,8 +117,8 @@ s32 func_020caae0(struct Unk021249c8 *a0) {
     return 0;
 }
 
-struct Unk021249c8 *func_020caa6c(void *a0, u32 a1, void *a2) {
-    struct Unk021249c8 *v1;
+void *func_020caa6c(void *a0, u32 a1, void *a2) {
+    struct Unk020c4238 *v1;
 
     v1 = func_020038a8(a0, a1);
     if (v1) {
@@ -134,66 +134,59 @@ struct Unk021249c8 *func_020caa6c(void *a0, u32 a1, void *a2) {
     return v1;
 }
 
-void func_020caa40(struct Unk0200cf88 *a0, s32 a1) {
+void func_020caa40(struct Unk020c4238 *a0, s32 a1) {
     a0->mUnk_20 = a0->mUnk_20 | 2;
     a0->mUnk_1c->mUnk_04.mFuncBlendJnt = (NNSG3dFuncAnmBlendJnt) func_01ffe32c;
     func_020ca0b4(a0->mUnk_1c, a1);
 }
 
-static inline struct Unk020c95fcV *func_020ca9b8_inline(struct Unk021249c8 *a0) {
+static inline struct Unk020c95fcV *func_020ca9b8_inline(struct Unk020c4238 *a0) {
     return a0->mUnk_74;
 }
 
-void func_020ca9b8(void *a0, struct Unk0207d42cB **a1, s32 a2) {
-    struct Unk021249c8 *v3;
+void func_020ca9b8(struct Unk020c4238 *a0, struct Unk0207d42cB **a1, s32 a2) {
     s16 v1;
     s32 v2;
 
-    v3 = a0;
-    v3->mUnk_6c = a2;
-    v3->mUnk_74 = func_020c9720(a1, a2, &v3->mUnk_1c->mUnk_04);
+    a0->mUnk_6c = a2;
+    a0->mUnk_74 = func_020c9720(a1, a2, &a0->mUnk_1c->mUnk_04);
     v1 = 0;
-    v3->mUnk_1c->mUnk_5c->mUnk_00 = v3->mUnk_74;
-    if (v3->mUnk_6c > 0) {
+    a0->mUnk_1c->mUnk_5c->mUnk_00 = a0->mUnk_74;
+    if (a0->mUnk_6c > 0) {
         v2 = 0;
         do {
-            func_020ca9b8_inline(v3)[v1].mUnk_00 = v2;
+            func_020ca9b8_inline(a0)[v1].mUnk_00 = v2;
             v1++;
-        } while (v1 < v3->mUnk_6c);
+        } while (v1 < a0->mUnk_6c);
     }
-    func_020ca864(a0, 0, v3->mUnk_74);
+    func_020ca864(a0, 0, a0->mUnk_74);
 }
 
-void func_020ca970(void *a0, struct Unk0207d42cB **a1, s32 a2) {
-    struct Unk021249c8 *v1;
-
-    v1 = a0;
-    v1->mUnk_70 = a2;
-    v1->mUnk_7c = func_020c94c0(a1, a2, &v1->mUnk_1c->mUnk_04, NNS_G3dGetTex(v1->mUnk_1c->mUnk_00->mUnk_08));
+void func_020ca970(struct Unk020c4238 *a0, struct Unk0207d42cB **a1, s32 a2) {
+    a0->mUnk_70 = a2;
+    a0->mUnk_7c = func_020c94c0(a1, a2, &a0->mUnk_1c->mUnk_04, NNS_G3dGetTex(a0->mUnk_1c->mUnk_00->mUnk_08));
 }
 
-void func_020ca944(struct Unk021249c8 *a0, struct Unk0207d42cB **a1, s32 a2) {
+void func_020ca944(struct Unk020c4238 *a0, struct Unk0207d42cB **a1, s32 a2) {
     a0->mUnk_6e = a2;
     a0->mUnk_78 = func_020c94ec(a1, a2, &a0->mUnk_1c->mUnk_04);
 }
 
-void func_020ca918(struct Unk021249c8 *a0, void *a1, s32 a2) {
+void func_020ca918(struct Unk020c4238 *a0, void *a1, s32 a2) {
     a0->mUnk_72 = a2;
     a0->mUnk_80 = func_020c9494(a1, a2, &a0->mUnk_1c->mUnk_04);
 }
 
-void func_020ca864(void *a0, s32 a1, struct Unk020c95fcV *a2) {
-    struct Unk021249c8 *v10;
+void func_020ca864(struct Unk020c4238 *a0, s32 a1, struct Unk020c95fcV *a2) {
     NNSG3dResMdl *v1;
     struct Unk020ca148 *v7;
     u32 v5;
     u32 v8;
     u8 b0[128];
 
-    v10 = a0;
-    v1 = v10->mUnk_1c->mUnk_04.mResMdl;
+    v1 = a0->mUnk_1c->mUnk_04.mResMdl;
     v5 = func_02077d30(b0, (u8 *) v1 + v1->mOfsSbc, a1);
-    v7 = &v10->mUnk_1c->mUnk_5c[(s16) a1];
+    v7 = &a0->mUnk_1c->mUnk_5c[(s16) a1];
     if (v7->mUnk_00 != 0) {
         a2 = v7->mUnk_00;
     }
@@ -204,29 +197,24 @@ void func_020ca864(void *a0, s32 a1, struct Unk020c95fcV *a2) {
     }
 }
 
-void func_020ca7f0(void *a0, s32 a1, s32 a2) {
-    struct Unk021249c8 *v3;
+void func_020ca7f0(struct Unk020c4238 *a0, s32 a1, s32 a2) {
     s16 v1;
     s32 v2;
 
-    v3 = a0;
     v1 = 0;
-    v3->mUnk_1c->mUnk_5c[(s16) a2].mUnk_00 = &func_020ca9b8_inline(v3)[(s16) a1];
-    if (v3->mUnk_6c > 0) {
+    a0->mUnk_1c->mUnk_5c[(s16) a2].mUnk_00 = &func_020ca9b8_inline(a0)[(s16) a1];
+    if (a0->mUnk_6c > 0) {
         v2 = 0;
         do {
-            func_020ca9b8_inline(v3)[v1].mUnk_00 = v2;
+            func_020ca9b8_inline(a0)[v1].mUnk_00 = v2;
             v1++;
-        } while (v1 < v3->mUnk_6c);
+        } while (v1 < a0->mUnk_6c);
     }
-    func_020ca864(a0, 0, v3->mUnk_74);
+    func_020ca864(a0, 0, a0->mUnk_74);
 }
 
-void func_020ca7d8(void *a0, s32 a1, s32 (*a2)()) {
-    struct Unk021249c8 *v1;
-
-    v1 = a0;
-    v1->mUnk_1c->mUnk_5c[(s16) a1].mUnk_08 = a2;
+void func_020ca7d8(struct Unk020c4238 *a0, s32 a1, s32 (*a2)()) {
+    a0->mUnk_1c->mUnk_5c[(s16) a1].mUnk_08 = a2;
 }
 
 void func_020ca7c8(struct Unk020c4238 *a0, void *a1) {
@@ -237,45 +225,36 @@ void func_020ca7b8(struct Unk020c4238 *a0, void *a1) {
     func_020c93d4(a0->mUnk_7c, a1);
 }
 
-void func_020ca7ac(struct Unk021249c8 *a0, s32 a1) {
+void func_020ca7ac(struct Unk020c4238 *a0, s32 a1) {
     a0->mUnk_23 = a1;
 }
 
-void func_020ca7a0(struct Unk021249c8 *a0, s32 a1) {
+void func_020ca7a0(struct Unk020c4238 *a0, s32 a1) {
     a0->mUnk_22 = a1;
 }
 
-void func_020ca78c(void *a0, s32 a1) {
-    struct Unk021249c8 *v1;
-
-    v1 = a0;
-    func_0207807c(v1->mUnk_1c->mUnk_04.mResMdl, a1);
+void func_020ca78c(struct Unk020c4238 *a0, s32 a1) {
+    func_0207807c(a0->mUnk_1c->mUnk_04.mResMdl, a1);
 }
 
-void func_020ca778(struct Unk021249c8 *a0, s32 a1) {
+void func_020ca778(struct Unk020c4238 *a0, s32 a1) {
     func_02078034(a0->mUnk_1c->mUnk_04.mResMdl, a1);
 }
 
-void func_020ca764(struct Unk021249c8 *a0, s32 a1) {
+void func_020ca764(struct Unk020c4238 *a0, s32 a1) {
     func_02077fec(a0->mUnk_1c->mUnk_04.mResMdl, a1);
 }
 
-void func_020ca750(void *a0, s32 a1) {
-    struct Unk021249c8 *v1;
-
-    v1 = a0;
-    func_02077fa4(v1->mUnk_1c->mUnk_04.mResMdl, a1);
+void func_020ca750(struct Unk020c4238 *a0, s32 a1) {
+    func_02077fa4(a0->mUnk_1c->mUnk_04.mResMdl, a1);
 }
 
-void func_020ca73c(void *a0, s32 a1) {
-    struct Unk021249c8 *v1;
-
-    v1 = a0;
-    func_02077f5c(v1->mUnk_1c->mUnk_04.mResMdl, a1);
+void func_020ca73c(struct Unk020c4238 *a0, s32 a1) {
+    func_02077f5c(a0->mUnk_1c->mUnk_04.mResMdl, a1);
 }
 
 void func_020ca6f4(struct Unk020ca6f4 *a0) {
-    func_020ca530(a0, 0);
+    func_020ca530(&a0->mUnk_00, 0);
     a0->mUnk_1c = 0;
     a0->mUnk_20 = 0;
     NNS_FndInitList(&a0->mUnk_24, 0x1c);
@@ -283,7 +262,7 @@ void func_020ca6f4(struct Unk020ca6f4 *a0) {
     NNS_FndInitList(&a0->mUnk_3c, 0x1c);
 }
 
-void func_020ca6c8(void *a0, struct Unk021249c8 *a1) {
+void func_020ca6c8(void *a0, struct Unk020ca574 *a1) {
     struct Unk020ca6f4 *v1;
 
     v1 = a0;
@@ -291,7 +270,7 @@ void func_020ca6c8(void *a0, struct Unk021249c8 *a1) {
     NNS_FndAppendListObject(&v1->mUnk_24, a1);
 }
 
-void func_020ca69c(void *a0, struct Unk021249c8 *a1) {
+void func_020ca69c(void *a0, struct Unk020ca574 *a1) {
     struct Unk020ca6f4 *v1;
 
     v1 = a0;

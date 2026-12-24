@@ -477,9 +477,9 @@ void func_020e11cc(void) {
     b48.x = v9;
     b48.y = v10;
     b48.z = v11;
-    v14 = (s32) (((s64) v3->mUnk_74 * func_02067ca0(v3->mUnk_6c, v3->mUnk_6e) + 0x800) >> 12);
-    v12 = (s32) (((s64) v14 * v3->mUnk_70 + 0x800) >> 12);
-    func_02067d44(-0x12000, &b48, &v3->mUnk_30, &b0);
+    v14 = (s32) (((s64) v3->mUnk_00.mUnk_74 * func_02067ca0(v3->mUnk_00.mUnk_6c, v3->mUnk_00.mUnk_6e) + 0x800) >> 12);
+    v12 = (s32) (((s64) v14 * v3->mUnk_00.mUnk_70 + 0x800) >> 12);
+    func_02067d44(-0x12000, &b48, &v3->mUnk_00.mUnk_30, &b0);
     func_02067d44(v12 * v1 * 0x14 / 0x80, &b24, &b0, &b0);
     func_02067d44(v14 * v2 * 0x14 / 0xc0, &b36, &b0, &b0);
     func_020c9bf0(v3, &b0, &b12);

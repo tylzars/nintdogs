@@ -28,7 +28,7 @@ static inline s32 func_02110104_inline(s32 a0, s32 a1) {
 static inline void func_02110104_inline2(struct Unk021249c8 *a0, s32 a1) {
     Vec3 *v1;
 
-    v1 = &a0->mUnk_24;
+    v1 = &a0->mUnk_00.mUnk_24;
     v1->x = a1;
     v1->y = a1;
     v1->z = a1;

@@ -211,7 +211,7 @@ struct Unkov005_02165fa4 *func_ov005_02162d60(s32 *a0) {
     v2 = func_020038a8(a0, 0x90);
     data_ov005_02165fa4 = v2;
     func_020c9f18(v2);
-    func_020ca4b0((struct Unk021249c8 *) data_ov005_02165fa4, func_ov005_0216231c);
+    func_020ca4b0(&data_ov005_02165fa4->mUnk_00.mUnk_00, func_ov005_0216231c);
     v4 = 0;
     data_ov005_02165fa4->mUnk_24 = -1;
     v5 = 0;
@@ -226,12 +226,12 @@ struct Unkov005_02165fa4 *func_ov005_02162d60(s32 *a0) {
     func_0205ece8(b0, 0x40, "%s:bath_steam.nsbta", "EBI");
     data_ov005_02165fa4->mUnk_80 = GetFileEntryByIndex(func_0207e0d0(b0), 0);
     ArchiveUnload(v7);
-    data_ov005_02165fa4->mUnk_84 = (struct Unkov005_0216231c *) func_020caa6c(a0, 0x88, data_ov005_02165fa4->mUnk_7c);
+    data_ov005_02165fa4->mUnk_84 = func_020caa6c(a0, 0x88, data_ov005_02165fa4->mUnk_7c);
     v9 = data_ov005_02165fa4;
-    func_020ca4f4(&v9->mUnk_00, (struct Unk021249c8 *) v9->mUnk_84);
+    func_020ca4f4(&v9->mUnk_00, &v9->mUnk_84->mUnk_00);
     func_020782bc(data_ov005_02165fa4->mUnk_84->mUnk_1c->mUnk_04.mResMdl, 1, 0x1f0000);
     func_020782bc(data_ov005_02165fa4->mUnk_84->mUnk_1c->mUnk_04.mResMdl, 1, 0x3f000000);
-    func_020ca944((struct Unk021249c8 *) data_ov005_02165fa4->mUnk_84, (struct Unk0207d42cB **) a0, 1);
+    func_020ca944(data_ov005_02165fa4->mUnk_84, (struct Unk0207d42cB **) a0, 1);
     v10 = data_ov005_02165fa4;
     v11 = v10->mUnk_84->mUnk_78;
     func_020c93d4(v11, v10->mUnk_80);

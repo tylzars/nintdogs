@@ -343,7 +343,7 @@ void func_ov003_021625f8(struct Unk0200cf88 *a0) {
         if (v1 != 0) {
             a0->mUnk_26c = v1->mUnk_08;
         }
-        a0->mUnk_3b4 = data_02159e94->mUnk_1c->mUnk_30;
+        a0->mUnk_3b4 = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
         v2 = data_0214da84;
         v3 = v2->mUnk_00 * 0x10dcd + 1;
         v2->mUnk_00 = v3;

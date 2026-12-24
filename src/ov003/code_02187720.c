@@ -42,7 +42,7 @@ void func_ov003_02187ea0(struct Unk0200cf88 *a0) {
     VEC_Subtract(v4, &a0->mUnk_2c4, v4);
     v5 = &b32;
     v6 = &a0->mUnk_3b4;
-    v5->mUnk_00 = data_02159e94->mUnk_1c->mUnk_30;
+    v5->mUnk_00 = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
     func_01ff832c(0x3000, &b20, &v5->mUnk_00, v6);
     a0->mUnk_3b4.y = a0->mUnk_3b4.y + 0xa000;
     if (VEC_DotProduct(&b20, &b8) > 0) {
@@ -75,7 +75,7 @@ void func_ov003_02187db0(struct Unk0200cf88 *a0) {
     VEC_Subtract(v4, &a0->mUnk_2c4, v4);
     v5 = &b32;
     v6 = &a0->mUnk_3b4;
-    v5->mUnk_00 = data_02159e94->mUnk_1c->mUnk_30;
+    v5->mUnk_00 = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
     func_01ff832c(0x3000, &b20, &v5->mUnk_00, v6);
     a0->mUnk_3b4.y = a0->mUnk_3b4.y + 0xa000;
     if (VEC_DotProduct(&b20, &b8) > 0) {

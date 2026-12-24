@@ -494,9 +494,9 @@ void *func_020d7678(void *a0) {
     }
     func_02112170(func_020d7678_inline(data_02159e78->mUnk_06)->mUnk_1a);
     func_020c9154(&b0);
-    b0.mUnk_04 = (struct Unk021249c8 * (*) ()) func_020a5ee4;
+    b0.mUnk_04 = (struct Unk020ca574 * (*) ()) func_020a5ee4;
     b0.mUnk_00 = 3;
-    b0.mUnk_08 = (struct Unk021249c8 * (*) ()) func_02112180;
+    b0.mUnk_08 = (struct Unk020ca574 * (*) ()) func_02112180;
     v5 = func_02003558(a0);
     v6 = func_020c90bc(v5, &b0);
     if ((data_02159e7c->mUnk_00 & 0x4000) != 0) {

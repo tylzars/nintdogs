@@ -197,9 +197,9 @@ struct Unk020c9f94 *func_020c9ffc(struct Unk0207d42cB **a0, s32 a1) {
     struct Unk020c9f94 *v1;
 
     v1 = func_020038a8((s32 *) a0, 0x30);
-    func_020ca530(v1, 2);
-    v1->mUnk_14 = (s32(*)()) func_020c9f64;
-    v1->mUnk_18 = 0;
+    func_020ca530(&v1->mUnk_00, 2);
+    v1->mUnk_00.mUnk_14 = (void (*)()) func_020c9f64;
+    v1->mUnk_00.mUnk_18 = 0;
     func_0200657c(&v1->mUnk_1c);
     v1->mUnk_24 = a1;
     v1->mUnk_28 = 0x7fff;
@@ -210,9 +210,9 @@ struct Unk020c9f94 *func_020c9ffc(struct Unk0207d42cB **a0, s32 a1) {
 }
 
 void func_020c9f94(struct Unk020c9f94 *a0, s32 a1) {
-    func_020ca530(a0, 2);
-    a0->mUnk_14 = (s32(*)()) func_020c9f64;
-    a0->mUnk_18 = 0;
+    func_020ca530(&a0->mUnk_00, 2);
+    a0->mUnk_00.mUnk_14 = (void (*)()) func_020c9f64;
+    a0->mUnk_00.mUnk_18 = 0;
     func_0200657c(&a0->mUnk_1c);
     a0->mUnk_24 = a1;
     a0->mUnk_28 = 0x7fff;
@@ -230,7 +230,7 @@ void *func_020c9f38(struct Unk0207d42cB **a0) {
     struct Unk020c9f38 *v1;
 
     v1 = func_020038a8((s32 *) a0, 0x24);
-    func_020ca530(v1, 4);
+    func_020ca530(&v1->mUnk_00, 4);
     func_0200657c(&v1->mUnk_1c);
     return v1;
 }
@@ -239,7 +239,7 @@ void func_020c9f18(void *a0) {
     struct Unk020c9f38 *v1;
 
     v1 = a0;
-    func_020ca530(v1, 4);
+    func_020ca530(&v1->mUnk_00, 4);
     func_0200657c(&v1->mUnk_1c);
 }
 
@@ -247,9 +247,9 @@ void func_020c9e1c(struct Unk020c9990X *a0) {
     Vec3 *v1;
     Vec3 *v2;
 
-    func_020ca530(a0, 1);
-    a0->mUnk_14 = (s32(*)()) func_020c9c4c;
-    a0->mUnk_18 = 0;
+    func_020ca530(&a0->mUnk_00, 1);
+    a0->mUnk_00.mUnk_14 = (void (*)()) func_020c9c4c;
+    a0->mUnk_00.mUnk_18 = 0;
     func_0200657c(&a0->mUnk_1c);
     a0->mUnk_24 = 0;
     a0->mUnk_26 = 0;
@@ -327,10 +327,10 @@ void func_020c9c4c(void *a0) {
 void func_020c9bf0(struct Unk021555f4 *a0, void *a1, Vec3 *a2) {
     Vec3 b0;
 
-    VEC_Subtract(a1, &a0->mUnk_30, &b0);
-    a2->x = VEC_DotProduct(&b0, &a0->mUnk_60);
-    a2->y = VEC_DotProduct(&b0, &a0->mUnk_54);
-    a2->z = VEC_DotProduct(&b0, &a0->mUnk_48);
+    VEC_Subtract(a1, &a0->mUnk_00.mUnk_30, &b0);
+    a2->x = VEC_DotProduct(&b0, &a0->mUnk_00.mUnk_60);
+    a2->y = VEC_DotProduct(&b0, &a0->mUnk_00.mUnk_54);
+    a2->z = VEC_DotProduct(&b0, &a0->mUnk_00.mUnk_48);
 }
 
 void func_020c9ad4(struct Unk020c9990X *a0) {
@@ -380,7 +380,7 @@ struct Unk020c9990X *func_020c9990(s32 *a0) {
 
     v1 = func_020038a8(a0, 0x84);
     func_020c9e1c(v1);
-    func_020ca4b0((struct Unk021249c8 *) v1, func_020c9ad4);
+    func_020ca4b0(&v1->mUnk_00, func_020c9ad4);
     v1->mUnk_7c = 0x5000;
     v1->mUnk_80 = 0x600;
     v1->mUnk_82 = 0;

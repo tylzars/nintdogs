@@ -16,8 +16,6 @@ struct Unk0211a4d0V;
 struct Unk0211a4d0W;
 struct Unk0211a4d0X;
 struct Unk0211a4d0Y;
-struct Unk0211a864;
-struct Unk0211a864X;
 struct Unk0211ae3c;
 struct Unk02131814;
 struct Unk02131b24;
@@ -36,7 +34,7 @@ struct Unk0214b318B {
 };
 
 struct Unk0211a4d0U {
-    /* 0 */ struct Unk0211a4d0 *mUnk_00;
+    /* 0 */ struct Unk020c4238 *mUnk_00;
     /* 4 */ u8 pad_04[0x8];
 };
 
@@ -67,10 +65,6 @@ struct Unk0214b300B {
 
 struct Unk0211a4d0Y {
     /* 0 */ struct Unk0214b300B mUnk_00;
-};
-
-struct Unk0211a864X {
-    /* 00 */ struct Unk0211a864 mUnk_00;
 };
 
 struct Unk02131814 {

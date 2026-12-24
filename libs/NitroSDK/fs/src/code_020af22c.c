@@ -28,7 +28,7 @@ void func_020af294(struct Unk021249c8 *a0) {
 
     v1 = a0->mUnk_214;
     func_020a7470(a0);
-    a0->mUnk_20 |= 0x10;
+    a0->mUnk_00.mUnk_20 |= 0x10;
     func_02044980(a0->mUnk_8c.mUnk_10);
     func_020a80bc(a0, &b0, 0x1a000);
     b12.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;

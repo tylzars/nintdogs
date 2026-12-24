@@ -198,7 +198,7 @@ void func_ov005_0215c684(struct Unk0200cf88 *a0) {
             a0->mUnk_464 = 0;
         }
     }
-    a0->mUnk_3b4 = data_02159e94->mUnk_1c->mUnk_30;
+    a0->mUnk_3b4 = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
     if (a0->mUnk_152[0] == 0x21c && func_0203535c(a0) != 0) {
         func_0203e5ac(a0, 0, 0x2f);
     }

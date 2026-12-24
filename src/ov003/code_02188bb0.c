@@ -62,7 +62,7 @@ void func_ov003_0218927c(struct Unk0200cf88 *a0, s32 a1, s32 a2, s32 a3, s32 a4)
     switch (a1) {
         default:
             if (a0->mUnk_f0 == 4) {
-                a0->mUnk_3b4 = (data_02159e94->mUnk_1c)->mUnk_30;
+                a0->mUnk_3b4 = (data_02159e94->mUnk_1c)->mUnk_00.mUnk_30;
             } else {
                 func_020dc574(data_0214da80, &a0->mUnk_3b4);
             }
@@ -77,7 +77,7 @@ void func_ov003_0218927c(struct Unk0200cf88 *a0, s32 a1, s32 a2, s32 a3, s32 a4)
                                        NNS_G3dGlb.mCameraMtx.mRows[2].x);
             func_ov003_0218927c_inline(&b12, NNS_G3dGlb.mCameraMtx.mRows[0].y, NNS_G3dGlb.mCameraMtx.mRows[1].y,
                                        NNS_G3dGlb.mCameraMtx.mRows[2].y);
-            a0->mUnk_3b4 = data_02159e94->mUnk_1c->mUnk_30;
+            a0->mUnk_3b4 = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
             func_01ff832c(v7 != 0 ? -0x5000 : 0x5000, &b0, &a0->mUnk_3b4, &a0->mUnk_3b4);
             v11 = &a0->mUnk_3b4;
             func_01ff832c(0x1000, &b12, v11, v11);

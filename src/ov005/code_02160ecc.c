@@ -101,14 +101,14 @@ void func_ov005_0216231c(void) {
     s32 v26;
     s32 v25;
     s32 v24;
-    struct Unkov005_0216231c *v27;
-    struct Unkov005_0216231cC *v28;
+    struct Unk020c4238 *v27;
+    MtxFx43 *v28;
     struct Unk021555f4 *v29;
     s32 v30;
     s64 v31;
     s32 v32;
-    struct Unkov005_0216231c *v33;
-    struct Unkov005_0216231cB *v34;
+    struct Unk020c4238 *v33;
+    Vec3 *v34;
     Vec3 b0;
     Vec3 b12;
 
@@ -175,7 +175,7 @@ void func_ov005_0216231c(void) {
         func_ov005_0215f638(0);
     }
     v18 = &b0;
-    *v18 = data_02159e94->mUnk_1c->mUnk_30;
+    *v18 = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
     v19 = NNS_G3dGlb.mCameraMtx.mRows[1].z;
     v20 = NNS_G3dGlb.mCameraMtx.mRows[2].z;
     b12.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
@@ -189,25 +189,25 @@ void func_ov005_0216231c(void) {
     v26 = NNS_G3dGlb.mCameraMtx.mRows[0].y;
     func_01ff832c(-0x2000, &b12, v18, &data_ov005_02165fa4->mUnk_84->mUnk_30);
     v27 = data_ov005_02165fa4->mUnk_84;
-    v27->mUnk_3c.mUnk_00 = v23;
+    v27->mUnk_3c.mRows[0].x = v23;
     v28 = &v27->mUnk_3c;
-    v28->mUnk_04 = v22;
-    v28->mUnk_08 = v21;
-    v28->mUnk_0c = v26;
-    v28->mUnk_10 = v25;
-    v28->mUnk_14 = v24;
-    v28->mUnk_18 = b12.x;
-    v28->mUnk_1c = b12.y;
-    v28->mUnk_20 = b12.z;
+    v28->mRows[0].y = v22;
+    v28->mRows[0].z = v21;
+    v28->mRows[1].x = v26;
+    v28->mRows[1].y = v25;
+    v28->mRows[1].z = v24;
+    v28->mRows[2].x = b12.x;
+    v28->mRows[2].y = b12.y;
+    v28->mRows[2].z = b12.z;
     v29 = func_020a5fcc();
-    v30 = func_02067ca0(v29->mUnk_6c, func_020a5fcc()->mUnk_6e);
+    v30 = func_02067ca0(v29->mUnk_00.mUnk_6c, func_020a5fcc()->mUnk_00.mUnk_6e);
     v31 = (s64) v30 * 0xd72;
     v32 = (v31 + 0x800) >> 12;
     v33 = data_ov005_02165fa4->mUnk_84;
-    v33->mUnk_24.mUnk_00 = v32;
+    v33->mUnk_24.x = v32;
     v34 = &v33->mUnk_24;
-    v34->mUnk_04 = v32;
-    v34->mUnk_08 = v32;
+    v34->y = v32;
+    v34->z = v32;
 }
 
 struct Unkov005_02165fa4 *func_ov005_02162308(void) {

@@ -986,7 +986,7 @@ void func_02118ecc(void *a0, s32 *a1, s32 a2, s32 a3, s32 a4) {
     v2 = v9->mUnk_214;
     if (a0 != 0) {
         v3 = 0;
-        v4 = &v9->mUnk_1c->mUnk_04.mResMdl->mNodeInfo;
+        v4 = &v9->mUnk_00.mUnk_1c->mUnk_04.mResMdl->mNodeInfo;
         do {
             v7 = data_0214a370[v3];
             b4[0] = 0;
@@ -1003,7 +1003,7 @@ void func_02118ecc(void *a0, s32 *a1, s32 a2, s32 a3, s32 a4) {
     v2->mUnk_1e4 = &data_0214a388[a4];
     v2->mUnk_00 = func_0211a1e4(v8);
     func_0211a140(v1, a0);
-    v9->mUnk_20 |= 0x10;
+    v9->mUnk_00.mUnk_20 |= 0x10;
 }
 
 void func_02118ea4(void *a0, s32 *a1) {

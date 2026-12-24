@@ -67,7 +67,7 @@ static inline void func_ov003_02182014_inline4(struct Unk0200cf88 *a0, s32 a1) {
 
 void func_ov003_02182014(struct Unk0200cf88 *a0) {
     func_ov003_02182014_inline3(a0);
-    a0->mUnk_3b4 = data_02159e94->mUnk_1c->mUnk_30;
+    a0->mUnk_3b4 = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
     if (a0->mUnk_a0 == 0) {
         func_02039128(a0);
         func_0203e5ac(a0, 0, 0);

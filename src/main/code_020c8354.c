@@ -159,7 +159,7 @@ void func_020c85d0(struct Unk02159e0c *a0) {
                 if (a0->mUnk_2c != 0) {
                     a0->mUnk_2c(a0, 0, i);
                 }
-                func_020ca4f4(&a0->mUnk_04, v6->mUnk_08);
+                func_020ca4f4(&a0->mUnk_04, &v6->mUnk_08->mUnk_00.mUnk_00);
             }
             if (a0->mUnk_2c != 0) {
                 a0->mUnk_2c(a0, 1, -1);
@@ -174,7 +174,7 @@ void func_020c85d0(struct Unk02159e0c *a0) {
                 if (a0->mUnk_2c != 0) {
                     a0->mUnk_2c(a0, 2, v3);
                 }
-                func_020ca4b8(&a0->mUnk_04, v6->mUnk_08);
+                func_020ca4b8(&a0->mUnk_04, &v6->mUnk_08->mUnk_00.mUnk_00);
                 v6->mUnk_08 = 0;
             }
             a0->mUnk_36 = 0;

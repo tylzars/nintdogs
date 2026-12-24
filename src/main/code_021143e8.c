@@ -55,9 +55,9 @@ void func_021145d4(struct Unk021249c8 *a0, struct Unk0207d42cB **a1) {
     a0->mUnk_120 = 0x666;
     a0->mUnk_124 = 0x333;
     a0->mUnk_12c = 1;
-    a0->mUnk_20 = a0->mUnk_20 | 8;
-    a0->mUnk_84 = 0;
-    a0->mUnk_86 = 0;
+    a0->mUnk_00.mUnk_20 = a0->mUnk_00.mUnk_20 | 8;
+    a0->mUnk_00.mUnk_84 = 0;
+    a0->mUnk_00.mUnk_86 = 0;
 }
 
 void func_02114534(struct Unk021249c8 *a0, struct Unk0207d42cB **a1) {
@@ -72,9 +72,9 @@ void func_02114534(struct Unk021249c8 *a0, struct Unk0207d42cB **a1) {
     a0->mUnk_120 = 0x666;
     a0->mUnk_124 = 0x333;
     a0->mUnk_12c = 1;
-    a0->mUnk_20 = a0->mUnk_20 | 8;
-    a0->mUnk_84 = 0;
-    a0->mUnk_86 = 0;
+    a0->mUnk_00.mUnk_20 = a0->mUnk_00.mUnk_20 | 8;
+    a0->mUnk_00.mUnk_84 = 0;
+    a0->mUnk_00.mUnk_86 = 0;
 }
 
 void func_02114528(struct Unk021249c8 *a0) {

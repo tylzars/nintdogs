@@ -21,7 +21,7 @@ void func_020a99c0(s32 a0, Vec3 *a1, Vec3 *a2, Vec3 *a3, Vec3 *a4) {
     Vec3 b0;
 
     v1 = &b0;
-    *v1 = data_02159e94->mUnk_1c->mUnk_30;
+    *v1 = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
     VEC_Subtract(a1, v1, a4);
     a4->y = 0;
     func_02006a20(a4, a4);
@@ -114,7 +114,7 @@ void func_020a9734(struct Unk0203b934_108 *a0, void *a1, s32 a2, s32 a3, s32 a4,
     Vec3 b44;
 
     v1 = &b44;
-    *v1 = data_02159e94->mUnk_1c->mUnk_30;
+    *v1 = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
     VEC_Subtract(a1, v1, &b32);
     b32.y = 0;
     v2 = &b32;

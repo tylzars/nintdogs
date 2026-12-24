@@ -3,25 +3,12 @@
 #include "types.h"
 #include "graphic_resource_unpack.h"
 
+struct Unk020d8674;
 struct Unk020c9f38;
 struct Unk0207d42cB;
-struct Unk020d8d8c;
-struct Unk020d8d8cB;
 struct Unk020d9938C;
 struct Unk02159eb0B;
 struct Unk02159e78B;
-
-struct Unk020d8d8c {
-    /* 00 */ u8 pad_00[0x1c];
-    /* 1c */ struct Unk020d8d8cB *mUnk_1c;
-    /* 20 */ u8 pad_20[0x68];
-    /* 88 */ s32 mUnk_88;
-};
-
-struct Unk020d8d8cB {
-    /* 0 */ u8 pad_00[0x4];
-    /* 4 */ s32 mUnk_04;
-};
 
 extern s32 data_02144414;
 
@@ -36,7 +23,7 @@ s32 func_020d8ba4(s32 a0, s32 a1);
 s32 func_020d8c6c(s32 a0);
 s32 func_020d8ccc(s32 a0);
 s32 func_020d8d2c(s32 a0);
-void func_020d8d8c(struct Unk020d8d8c *a0, s32 a1);
+void func_020d8d8c(struct Unk020d8674 *a0, s32 a1);
 void func_020d8dd4(struct Unk020d9938C *a0);
 s32 func_020d8e00(void);
 void func_020d8e44(void);

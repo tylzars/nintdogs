@@ -96,14 +96,14 @@ void func_0210c79c(struct Unk021249c8 *a0, s32 *a1) {
     v1->mUnk_a8 = GetFileEntryByIndex(func_0207e0d0(b0), 0);
     func_0205ece8(b0, 0x40, "%s:Toy_a_neji.nsbca", a0->mUnk_1ec);
     v1->mUnk_ac = GetFileEntryByIndex(func_0207e0d0(b0), 0);
-    func_020ca9b8(a0, (struct Unk0207d42cB **) a1, 2);
-    func_020ca7f0(a0, 1,
-                  (s16) NNS_G3dGetResDictIdxByName((void *) ((u8 *) a0->mUnk_1c->mUnk_04.mResMdl + 0x40),
+    func_020ca9b8(&a0->mUnk_00, (struct Unk0207d42cB **) a1, 2);
+    func_020ca7f0(&a0->mUnk_00, 1,
+                  (s16) NNS_G3dGetResDictIdxByName((void *) ((u8 *) a0->mUnk_00.mUnk_1c->mUnk_04.mResMdl + 0x40),
                                                    (u32 *) ((s32) data_02131664)));
-    func_020c95fc((struct Unk020c95fcV *) a0->mUnk_74, v1->mUnk_a8);
-    func_020c95fc((struct Unk020c95fcV *) a0->mUnk_74 + 1, v1->mUnk_ac);
-    v1->mUnk_a0 = (struct Unk0210c360D *) ((u8 *) a0->mUnk_74 + 0x14);
-    v1->mUnk_a4 = (struct Unk0210c360D *) ((u8 *) ((struct Unk020c95fcV *) a0->mUnk_74 + 1) + 0x14);
+    func_020c95fc((struct Unk020c95fcV *) a0->mUnk_00.mUnk_74, v1->mUnk_a8);
+    func_020c95fc((struct Unk020c95fcV *) a0->mUnk_00.mUnk_74 + 1, v1->mUnk_ac);
+    v1->mUnk_a0 = (struct Unk0210c360D *) ((u8 *) a0->mUnk_00.mUnk_74 + 0x14);
+    v1->mUnk_a4 = (struct Unk0210c360D *) ((u8 *) ((struct Unk020c95fcV *) a0->mUnk_00.mUnk_74 + 1) + 0x14);
     v1->mUnk_08 = v1->mUnk_a4->mUnk_04 << 0xc;
     func_0211a140(0x20, a0);
 }
@@ -526,7 +526,7 @@ void func_0210bd2c(struct Unk021249c8 *a0) {
     v17->z = 0;
     a0->mUnk_b0.mUnk_00.y += v1->mUnk_00->mUnk_00[0];
     if (v1->mUnk_10 != 0 && v1->mUnk_14 != 0 && (v3 = v1->mUnk_04) > 0) {
-        b48 = a0->mUnk_3c;
+        b48 = a0->mUnk_00.mUnk_3c;
         {
             s32 b96[11] = {0x52, 0xa4, 0x148, 0x1ec, 0x23e, 0x290, 0x2e2, 0x334, 0x334, 0x334, 0x334};
 

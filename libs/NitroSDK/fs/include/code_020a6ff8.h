@@ -8,13 +8,12 @@
 struct Unk02159e0c;
 struct Unk021249c8;
 struct Unk020a74b8U;
-struct Unk020a7490;
 struct Unk020a72f0;
 struct Unk0200cf88;
 void func_020a6ff8(struct Unk02159e0c *a0, s32 (*a1)());
 void func_020a78ac(struct Unk021249c8 *a0, struct Unk021249c8 *a1);
 void func_020a74b8(struct Unk020a74b8U *a0);
-void func_020a7490(struct Unk020a7490 *a0);
+void func_020a7490(struct Unk021249c8 *a0);
 void func_020a7470(struct Unk021249c8 *a0);
 void func_020a7460(struct Unk021249c8 *a0);
 s32 func_020a742c(struct Unk021249c8 *a0, s32 a1, s32 a2, s32 a3);

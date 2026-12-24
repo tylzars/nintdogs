@@ -92,7 +92,7 @@ void func_ov003_02186e50(struct Unk0200cf88 *a0, s32 a1, s32 a2) {
     func_ov003_02189b1c(a0);
     a0->mUnk_b9 = 1;
     v5 = (s16) a2;
-    b0 = data_02159e94->mUnk_1c->mUnk_48;
+    b0 = data_02159e94->mUnk_1c->mUnk_00.mUnk_48;
     func_020dc53c(data_0214da80, &a0->mUnk_3c0[v5], &a0->mUnk_2f4[v5]);
     VEC_Subtract(&a0->mUnk_3c0[v5], &a0->mUnk_2dc, &b12);
     v10 = b12.y;

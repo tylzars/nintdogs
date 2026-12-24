@@ -84,19 +84,19 @@ void func_020a7924(struct Unk021249c8 *a0, s32 a1) {
     a0->mUnk_208 = 0;
     a0->mUnk_20c = 0;
     a0->mUnk_210 = 0;
-    func_020ca4b0(a0, func_020a74b8);
-    func_020ca4a8(a0, func_020a7490);
-    if (a0->mUnk_1c == 0) {
+    func_020ca4b0(&a0->mUnk_00.mUnk_00, func_020a74b8);
+    func_020ca4a8(&a0->mUnk_00.mUnk_00, func_020a7490);
+    if (a0->mUnk_00.mUnk_1c == 0) {
         return;
     }
     if (a0) {
-        func_020ca750(a0,
+        func_020ca750(&a0->mUnk_00,
                       (u16) (data_027c0bbc.mUnk_00 | (data_027c0bbc.mUnk_01 << 5) | (data_027c0bbc.mUnk_02 << 0xa)));
     }
-    func_020ca78c(a0, 0x7fff);
-    func_020ca73c(a0, 3);
-    a0->mUnk_24.x = 0x1000;
-    a0->mUnk_24.y = 0x1000;
-    a0->mUnk_24.z = 0x1000;
-    a0->mUnk_20 = a0->mUnk_20 | 1;
+    func_020ca78c(&a0->mUnk_00, 0x7fff);
+    func_020ca73c(&a0->mUnk_00, 3);
+    a0->mUnk_00.mUnk_24.x = 0x1000;
+    a0->mUnk_00.mUnk_24.y = 0x1000;
+    a0->mUnk_00.mUnk_24.z = 0x1000;
+    a0->mUnk_00.mUnk_20 = a0->mUnk_00.mUnk_20 | 1;
 }
