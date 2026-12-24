@@ -69,7 +69,7 @@ void func_020fc584(struct Unk020fc584 *a0) {
 
 void func_020fc580(void) {}
 
-void func_020fc574(struct Unk020fc574 *a0) {
+void func_020fc574(struct Unk020fc55c *a0) {
     a0->mUnk_04 = 0;
 }
 
@@ -179,7 +179,7 @@ s32 func_020fc0ec(Unk02085d14 *a0, struct Unk02006cb4 *a1, Unk02085e80 a2, Unk02
     return v8;
 }
 
-s32 func_020fbf44(void *a0, s32 a1, void *a2, void *a3, s32 a4) {
+s32 func_020fbf44(void *a0, struct Unk020fbde0 *a1, void *a2, void *a3, s32 a4) {
     s32 v3;
     Unk02085e80 b0;
     s32 v2;
@@ -192,8 +192,8 @@ s32 func_020fbf44(void *a0, s32 a1, void *a2, void *a3, s32 a4) {
     v6 = a3;
     v1 = 0;
     if (a1 != 0) {
-        v2 = ((struct Unk020fbde0 *) a1)->mUnk_06;
-        v4 = &((struct Unk020fbde0 *) a1)->mUnk_08[v2 - 1];
+        v2 = a1->mUnk_06;
+        v4 = &a1->mUnk_08[v2 - 1];
         for (v3 = 0; v3 < v2; v3++, v4--) {
             b0 = v4->mUnk_00;
             b2 = v4->mUnk_02;
@@ -213,7 +213,7 @@ s32 func_020fbf44(void *a0, s32 a1, void *a2, void *a3, s32 a4) {
     return v1;
 }
 
-s32 func_020fbe04(Unk02085d14 *a0, s32 a1, void *a2, void *a3, s32 a4, s32 a5) {
+s32 func_020fbe04(Unk02085d14 *a0, struct Unk020fbde0 *a1, void *a2, void *a3, s32 a4, s32 a5) {
     s32 v1;
     struct Unk020fbe04B *v2;
     struct Unk020fbf44B *v3;
@@ -222,7 +222,7 @@ s32 func_020fbe04(Unk02085d14 *a0, s32 a1, void *a2, void *a3, s32 a4, s32 a5) {
 
     v1 = 0;
     if (a1 != 0) {
-        v2 = ((struct Unk020fbde0 *) a1)->mUnk_08;
+        v2 = a1->mUnk_08;
         b0 = v2[a5].mUnk_00;
         b2 = v2[a5].mUnk_02;
         v3 = a3;

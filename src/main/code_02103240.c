@@ -9,6 +9,7 @@
 #include "code_0209be34.h"
 #include "code_0209ea14.h"
 #include "main/code_020ece5c.h"
+#include "main/code_020fbab8.h"
 #include "main/code_02102570.h"
 #include "main/code_02102e30.h"
 #include "main/code_02103da8.h"
@@ -173,7 +174,7 @@ void func_02103540(s32 a0, NNSG2dBinaryFileHeader *a1) {
         v1->mUnk_22 = 0;
         return;
     }
-    v1->mUnk_08 = (struct Unk02102c34Y *) a1;
+    v1->mUnk_08 = (struct Unk020fbde0 *) a1;
     v1->mUnk_00 = 1;
     v1->mUnk_20 = v1->mUnk_08->mUnk_06;
     v1->mUnk_22 = func_02102f08(v1);
@@ -237,13 +238,13 @@ void func_0210334c(s32 a0, Unk02085d14 *a1) {
     }
     for (v2 = 0; v2 < v1->mUnk_20; v2++) {
         v3 = &data_02159eb4->mUnk_1dec[a0];
-        v4 = (u32) (((struct Unk0210334cW *) GetLayoutEntryFirstRecord(v3->mUnk_0c, v3->mUnk_08->mUnk_0c[v2].mUnk_00))
+        v4 = (u32) (((struct Unk0210334cW *) GetLayoutEntryFirstRecord(v3->mUnk_0c, v3->mUnk_08->mUnk_08[v2].mUnk_04))
                         ->mUnk_04
                     << 0x10) >>
              0x1c;
         if (v4 <= 1) {
             v5 = &data_02159eb4->mUnk_1dec[a0];
-            v6 = v5->mUnk_08->mUnk_0c[v2].mUnk_00;
+            v6 = v5->mUnk_08->mUnk_08[v2].mUnk_04;
             v7 = GetLayoutEntryRecordCount(v5->mUnk_0c, v6);
             v3 = &data_02159eb4->mUnk_1dec[a0];
             v8 = GetLayoutEntryFirstRecord(v3->mUnk_0c, v6);
@@ -288,9 +289,9 @@ struct Unk02085ce8 *func_02103290(s32 a0) {
 }
 
 s32 func_02103268(s32 a0, s32 a1) {
-    return data_02159eb4->mUnk_1dec[a0].mUnk_08->mUnk_0c[a1].mUnk_00;
+    return data_02159eb4->mUnk_1dec[a0].mUnk_08->mUnk_08[a1].mUnk_04;
 }
 
 void func_02103240(s32 a0, s32 a1, s32 a2) {
-    data_02159eb4->mUnk_1dec[a0].mUnk_08->mUnk_0c[a1].mUnk_00 = a2;
+    data_02159eb4->mUnk_1dec[a0].mUnk_08->mUnk_08[a1].mUnk_04 = a2;
 }

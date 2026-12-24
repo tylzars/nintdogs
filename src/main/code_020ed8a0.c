@@ -37,7 +37,7 @@ static inline void func_020edfdc_inline2(struct Unk0215a028 *a0) {
     struct Unk020edfdcC *v1;
     void *v2;
     void *v3;
-    s32 v4;
+    struct Unk020fbde0 *v4;
     struct Unk0215a028 *v5;
 
     v1 = &((struct Unk020edfdc *) a0->mUnk_1dec)->mUnk_7bc;
@@ -52,7 +52,7 @@ static inline void func_020edfdc_inline3(struct Unk0215a028 *a0) {
     struct Unk02104164 *v1;
     void *v2;
     void *v3;
-    s32 v4;
+    struct Unk020fbde0 *v4;
     struct Unk0215a028 *v5;
 
     v1 = &((struct Unk020edfdc *) a0->mUnk_1dec)->mUnk_528;

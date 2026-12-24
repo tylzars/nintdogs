@@ -470,7 +470,7 @@ void func_021137ec(struct Unk021249c8 *a0) {
         return;
     }
     v1 = a0->mUnk_214;
-    func_020fbf44(v1->mUnk_14, (s32) v1->mUnk_10, data_02159e74->mUnk_10, &v1->mUnk_38, 0);
+    func_020fbf44(v1->mUnk_14, v1->mUnk_10, data_02159e74->mUnk_10, &v1->mUnk_38, 0);
 }
 
 void func_02113760(struct Unk021249c8 *a0) {

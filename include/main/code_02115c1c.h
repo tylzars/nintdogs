@@ -7,6 +7,7 @@
 #include "code_020073e4.h"
 #include "code_0208b340.h"
 
+struct Unk020fbde0;
 struct Unk02085d28;
 struct RectTable;
 struct Unk020fbf44B;
@@ -46,7 +47,7 @@ struct Unk02115e04 {
 
 struct Unk02115e04B {
     /* 00 */ u8 pad_00[0x64];
-    /* 64 */ s32 mUnk_64;
+    /* 64 */ struct Unk020fbde0 *mUnk_64;
     /* 68 */ void *mUnk_68;
     /* 6c */ u8 pad_6c[0x38];
     /* a4 */ struct Unk020fbf44B mUnk_a4;

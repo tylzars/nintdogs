@@ -79,7 +79,7 @@ void func_ov007_0215de54(s32 *a0) {
     func_0205ece8(b48, 0x40, data_ov007_0215e730, data_ov007_0215e698);
     v4 = func_0207e0d0(b48);
     data_ov007_0215e8d4->mUnk_60 = v3;
-    data_ov007_0215e8d4->mUnk_64 = (s32) v2;
+    data_ov007_0215e8d4->mUnk_64 = (struct Unk020fbde0 *) v2;
     func_0205ece8(b48, 0x40, data_ov007_0215e748, data_ov007_0215e698);
     v5 = func_0207e0d0(b48);
     func_0205ece8(b48, 0x40, data_ov007_0215e75c, data_ov007_0215e698);

@@ -97,7 +97,8 @@ void func_ov001_0215ae1c(struct Unk0207d42cB **a0, s32 a1) {
     }
     func_ov001_0215ba74();
     data_ov001_0215c540->mUnk_c15c = func_ov001_0215ae1c_inline(data_ov001_0215c540->mUnk_c1e0, "training.bnbl");
-    data_ov001_0215c540->mUnk_c160 = (s32) func_ov001_0215ae1c_inline(data_ov001_0215c540->mUnk_c1e0, "training.bncl");
+    data_ov001_0215c540->mUnk_c160 =
+        (struct Unk020fbde0 *) func_ov001_0215ae1c_inline(data_ov001_0215c540->mUnk_c1e0, "training.bncl");
     data_ov001_0215c540->mUnk_c164 =
         func_ov001_0215ae1c_inline(data_ov001_0215c540->mUnk_c1e0, "training_obj.nce.bncd");
     data_ov001_0215c540->mUnk_c168 =

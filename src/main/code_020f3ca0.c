@@ -36,7 +36,7 @@ s32 func_020f4818(void) {
 
     v1 = data_02159eb4;
     v2 = 1;
-    v3 = (struct Unk020ee564 *) ((u8 *) &v1->mUnk_1dec + 0x294);
+    v3 = &((struct Unk020edfdc *) v1->mUnk_1dec)->mUnk_294;
     if (v1->mUnk_5028.mUnk_0c == 0 && (v4 = data_02159e94->mUnk_7e) >= 0) {
         if (v3->mUnk_00 != 0) {
             v2 = 0;
@@ -195,7 +195,7 @@ void func_020f434c(struct Unk020f48ecZ *a0) {
     } while (v3 < 0xa);
 }
 
-struct Unk020edc34 *func_020f4084(u32 a0) {
+struct Unk020fbf44B *func_020f4084(u32 a0) {
     s32 v16;
     s32 v18;
     u32 v15;

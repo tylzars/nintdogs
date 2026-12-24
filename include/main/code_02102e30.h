@@ -4,11 +4,6 @@
 
 struct Unk02102c34X;
 
-struct Unk02102fa4V {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 mUnk_01;
-};
-
 struct Unk0210309cT {
     /* 0 */ s32 mUnk_00;
     /* 4 */ u16 mUnk_04;

@@ -150,7 +150,7 @@ void func_02102298(s32 a0, s32 a1) {
     func_02102ecc(v2, 0x21, a0, a1);
 }
 
-struct Unk020edc34 *func_02102100(s32 a0) {
+struct Unk020fbf44B *func_02102100(s32 a0) {
     struct Unk0215a028 *v1;
     s32 v2;
     s32 v3;
@@ -164,7 +164,7 @@ struct Unk020edc34 *func_02102100(s32 a0) {
 
     v1 = data_02159eb4;
     if (!v1) {
-        return (struct Unk020edc34 *) a0;
+        return (struct Unk020fbf44B *) a0;
     }
     v2 = 0;
     v3 = 0;

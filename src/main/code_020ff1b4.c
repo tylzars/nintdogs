@@ -798,7 +798,7 @@ struct Unk02102d24W *func_020ff5e8(s32 a0, s32 a1, s32 a2, NNSG2dBinaryFileHeade
     }
     v4->mUnk_14 = v10 << 7;
     v4->mUnk_1c = a2;
-    v14 = &((struct Unk020fbde0 *) v1->mUnk_08)->mUnk_08[a1];
+    v14 = &v1->mUnk_08->mUnk_08[a1];
     data_0215a02c = v14;
     v4->mUnk_18 = ((struct Unk02102d24W *) GetLayoutEntryFirstRecord(v1->mUnk_0c, v14->mUnk_04))->mUnk_08;
     return func_02102d24(a0, a1, a2);

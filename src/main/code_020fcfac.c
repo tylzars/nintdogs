@@ -376,7 +376,6 @@ void func_020fd7f4(struct Unk020fd7f4 *a0) {
     func_02102df4(2, 0xe, a0->mUnk_882, a0->mUnk_884);
 }
 
-// non-matching: size: 16 bytes smaller (0x100 vs 0x110); 32 words differ (first +0x8)
 static inline void func_020fd6e4_inline(u16 *a0, s32 a1, s32 a2, u16 a3) {
     s32 v1;
     s32 v2;
@@ -389,6 +388,10 @@ static inline void func_020fd6e4_inline(u16 *a0, s32 a1, s32 a2, u16 a3) {
             v3++;
         }
     }
+}
+
+static inline struct Unk02102c34X *func_020fd6e4_inline2(s32 a0) {
+    return &data_02159eb4->mUnk_1dec[a0];
 }
 
 void func_020fd6e4(struct Unk020fd7f4 *a0, s32 a1, s32 a2) {
@@ -406,7 +409,7 @@ void func_020fd6e4(struct Unk020fd7f4 *a0, s32 a1, s32 a2) {
     u16 *v12;
 
     v1 = data_02159eb4;
-    v2 = (struct Unk020ed2fcZ *) ((u8 *) &((struct Unk020edfdc *) v1->mUnk_1dec)->mUnk_528 + 0x24);
+    v2 = (struct Unk020ed2fcZ *) &func_020fd6e4_inline2(2)->mUnk_24;
     v3 = func_02085e3c(v1->mUnk_1dec[2].mUnk_04, a1);
     v4 = v3->mUnk_00.mUnk_00;
     v5 = v3->mUnk_02.mUnk_00;
@@ -418,16 +421,11 @@ void func_020fd6e4(struct Unk020fd7f4 *a0, s32 a1, s32 a2) {
     v2->mUnk_00 = 1;
 }
 
-void func_020fd5f4(struct Unk020fd7f4 *a0) {
+static inline void func_020fd5f4_inline(struct Unk020fd7f4 *a0) {
     s32 v1;
     struct Unk020fc804 *v2;
     s32 v3;
-    s32 v5;
-    s32 v6;
-    s32 v7;
 
-    func_020f4e60();
-    func_020fd6e4(a0, a0->mUnk_08, 1);
     v1 = a0->mUnk_08;
     v2 = a0->mUnk_38;
     v3 = 0;
@@ -440,6 +438,16 @@ void func_020fd5f4(struct Unk020fd7f4 *a0) {
         v3++;
         v2++;
     } while (v3 < 0xa);
+}
+
+void func_020fd5f4(struct Unk020fd7f4 *a0) {
+    s32 v5;
+    s32 v6;
+    s32 v7;
+
+    func_020f4e60();
+    func_020fd6e4(a0, a0->mUnk_08, 1);
+    func_020fd5f4_inline(a0);
     v5 = a0->mUnk_874 - 1;
     if (a0->mUnk_30 < v5) {
         v7 = a0->mUnk_0c;
@@ -516,18 +524,6 @@ void func_020fcfac(struct Unk020fd7f4 *a0, s32 a1, s32 a2) {
     struct Unk020fda08 *v1;
     struct Unk020fda08 *v4;
     struct Unk020fda08 *v5;
-    s32 v6;
-    struct Unk020fc804 *v7;
-    s32 v8;
-    s32 v9;
-    struct Unk020fc804 *v10;
-    s32 v11;
-    s32 v12;
-    struct Unk020fc804 *v13;
-    s32 v14;
-    s32 v15;
-    struct Unk020fc804 *v16;
-    s32 v17;
 
     v1 = &a0->mUnk_1c5c;
     v2 = func_021027bc(2, a1, a2);
@@ -578,69 +574,25 @@ void func_020fcfac(struct Unk020fd7f4 *a0, s32 a1, s32 a2) {
         case 0x20:
             func_020f4e60();
             func_020fd6e4(a0, a0->mUnk_08, 1);
-            v6 = a0->mUnk_08;
-            v7 = a0->mUnk_38;
-            v8 = 0;
-            do {
-                if (v7->mUnk_02 == 0) {
-                    v7->mUnk_00 = v6;
-                    v7->mUnk_02 = 5;
-                    break;
-                }
-                v8++;
-                v7++;
-            } while (v8 < 0xa);
+            func_020fd5f4_inline(a0);
             func_020fd4c8(a0, data_02146c4c);
             break;
         case 0x2b:
             func_020f4e60();
             func_020fd6e4(a0, a0->mUnk_08, 1);
-            v9 = a0->mUnk_08;
-            v10 = a0->mUnk_38;
-            v11 = 0;
-            do {
-                if (v10->mUnk_02 == 0) {
-                    v10->mUnk_00 = v9;
-                    v10->mUnk_02 = 5;
-                    break;
-                }
-                v11++;
-                v10++;
-            } while (v11 < 0xa);
+            func_020fd5f4_inline(a0);
             func_020fd4c8(a0, data_02146aec);
             break;
         case 0x36:
             func_020f4e60();
             func_020fd6e4(a0, a0->mUnk_08, 1);
-            v12 = a0->mUnk_08;
-            v13 = a0->mUnk_38;
-            v14 = 0;
-            do {
-                if (v13->mUnk_02 == 0) {
-                    v13->mUnk_00 = v12;
-                    v13->mUnk_02 = 5;
-                    break;
-                }
-                v14++;
-                v13++;
-            } while (v14 < 0xa);
+            func_020fd5f4_inline(a0);
             func_020fd4c8(a0, data_02146b94);
             break;
         case 7:
             if (a0->mUnk_30 != 0) {
                 func_020fd6e4(a0, a0->mUnk_08, 1);
-                v15 = a0->mUnk_08;
-                v16 = a0->mUnk_38;
-                v17 = 0;
-                do {
-                    if (v16->mUnk_02 == 0) {
-                        v16->mUnk_00 = v15;
-                        v16->mUnk_02 = 5;
-                        break;
-                    }
-                    v17++;
-                    v16++;
-                } while (v17 < 0xa);
+                func_020fd5f4_inline(a0);
                 func_020f4e60();
                 a0->mUnk_30 = a0->mUnk_30 - 1;
                 data_02145394[a0->mUnk_30] = 0;

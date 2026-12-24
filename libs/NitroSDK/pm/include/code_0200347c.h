@@ -12,6 +12,7 @@ struct RectTable;
 struct Unk020cb9f8;
 struct Unk020ff5e8Y;
 struct Unk02102c34X;
+struct Unk020fbde0;
 struct Unk02102c34Y;
 struct Unk020cb9f8B;
 struct Unk020036c0;
@@ -402,7 +403,7 @@ struct Unk02103848 {
 struct Unk02104164 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ struct Unk0211e344B *mUnk_04;
-    /* 08 */ s32 mUnk_08;
+    /* 08 */ struct Unk020fbde0 *mUnk_08;
     /* 0c */ void *mUnk_0c;
     /* 10 */ void *mUnk_10;
     /* 14 */ void *mUnk_14;
@@ -425,7 +426,7 @@ struct Unk020edfdcB {
 struct Unk020edfdcC {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
+    /* 08 */ struct Unk020fbde0 *mUnk_08;
     /* 0c */ void *mUnk_0c;
     /* 10 */ s32 mUnk_10;
 };
@@ -894,7 +895,7 @@ struct Unk020ff5e8Y {
 struct Unk02102c34X {
     /* 00 */ s32 mUnk_00;
     /* 04 */ struct RectTable *mUnk_04;
-    /* 08 */ struct Unk02102c34Y *mUnk_08;
+    /* 08 */ struct Unk020fbde0 *mUnk_08;
     /* 0c */ Unk02085d14 *mUnk_0c;
     /* 10 */ struct Unk02073888B *mUnk_10;
     /* 14 */ void *mUnk_14;

@@ -3,6 +3,7 @@
 #include "types.h"
 #include "code_0200347c.h"
 
+struct Unk020fbde0;
 struct Unk020edc34;
 struct Unk020fbf44B;
 struct Unk02085ce8;
@@ -65,7 +66,7 @@ struct Unkov001_0215c540 {
     /* c154 */ s32 mUnk_c154;
     /* c158 */ s32 mUnk_c158;
     /* c15c */ void *mUnk_c15c;
-    /* c160 */ s32 mUnk_c160;
+    /* c160 */ struct Unk020fbde0 *mUnk_c160;
     /* c164 */ void *mUnk_c164;
     /* c168 */ struct Unk02085ce8 *mUnk_c168;
     /* c16c */ s32 *mUnk_c16c[14];

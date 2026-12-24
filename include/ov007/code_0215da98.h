@@ -4,6 +4,7 @@
 #include "code_02085d14.h"
 #include "ov004/code_0215ad34_ov004.h"
 
+struct Unk020fbde0;
 struct Unkov004_0216df5cB;
 struct Unkov007_0215da98;
 struct Unkov007_0215da98B;
@@ -35,7 +36,7 @@ struct Unkov007_0215e8d4B {
     /* 5c */ s16 mUnk_5c;
     /* 5e */ s16 mUnk_5e;
     /* 60 */ Unk02085d14 *mUnk_60;
-    /* 64 */ s32 mUnk_64;
+    /* 64 */ struct Unk020fbde0 *mUnk_64;
 };
 
 extern void *data_ov007_0215e698;

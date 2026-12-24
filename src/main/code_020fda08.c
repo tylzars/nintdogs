@@ -44,6 +44,10 @@ struct Unk02145f98B data_02145360 = {0,
                                      (s32(*)()) func_020fc55c,
                                      (s32(*)()) func_020fc540};
 
+static inline struct Unk02102c34X *func_020fdfd4_inline(s32 a0) {
+    return &data_02159eb4->mUnk_1dec[a0];
+}
+
 void func_020fdfd4(struct Unk020fd7f4 *a0, s32 a1, s32 a2) {
     struct Unk020fda08 *v1;
     s32 v2;
@@ -125,7 +129,7 @@ void func_020fdfd4(struct Unk020fd7f4 *a0, s32 a1, s32 a2) {
     }
     func_020f1da8(0, a0->mUnk_14, 0);
     func_020fe530(a0);
-    v8 = (struct Unk020ed2fcZ *) ((u8 *) &((struct Unk020edfdc *) data_02159eb4->mUnk_1dec)->mUnk_528 + 0x24);
+    v8 = (struct Unk020ed2fcZ *) &func_020fdfd4_inline(2)->mUnk_24;
     v8->mUnk_14 = a0->mUnk_64;
     v8->mUnk_00 = 1;
     switch (a1) {

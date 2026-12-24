@@ -457,7 +457,7 @@ void func_020ee6cc(void) {
 
 struct Unk020ee564C {
     /* 000 */ u8 pad_00[0x8];
-    /* 008 */ s32 mUnk_08;
+    /* 008 */ struct Unk020fbde0 *mUnk_08;
     /* 00c */ void *mUnk_0c;
     /* 010 */ u8 pad_10[0x38];
     /* 048 */ struct Unk020ee564B mUnk_48[18];
@@ -468,7 +468,7 @@ static inline void func_020ee564_inline(struct Unk0215a028 *a0, s32 a1) {
     struct Unk020ee564C *v1;
     void *v2;
     void *v3;
-    s32 v4;
+    struct Unk020fbde0 *v4;
 
     v1 = &((struct Unk020ee564C *) &a0->mUnk_1dec)[a1];
     v2 = v1->mUnk_0c;
