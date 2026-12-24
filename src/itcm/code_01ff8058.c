@@ -11,6 +11,7 @@
 #include "code_020aa218.h"
 #include "fixed_arctangent.h"
 #include "itcm/code_01ff8aa0.h"
+#include "sin_cos_table.h"
 
 void func_01ff8a30(s32 a0, MtxFx43 *a1) {
     struct Unk0203ec80J *v1;

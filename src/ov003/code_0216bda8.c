@@ -11,6 +11,7 @@
 #include "code_02099940.h"
 #include "code_0209a3ac.h"
 #include "code_0209a094.h"
+#include "sin_cos_table.h"
 
 static inline u16 func_ov003_0216bda8_inline(u16 a0) {
     struct Unk0214da84 *v1 = data_0214da84;

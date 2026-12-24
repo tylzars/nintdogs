@@ -36,11 +36,6 @@ struct Unkov022_0215a7c0B {
 
 extern s32 data_ov022_0215a740;
 extern s32 data_ov022_0215a744;
-extern u8 data_ov022_0215a748[];
-extern u8 data_ov022_0215a760[];
-extern u8 data_ov022_0215a778[];
-extern u8 data_ov022_0215a790[];
-extern u8 data_ov022_0215a7a8[];
 extern struct Unkov022_0215a7c0B *data_ov022_0215a7c0;
 
 s32 func_ov022_0215a0a0(void);

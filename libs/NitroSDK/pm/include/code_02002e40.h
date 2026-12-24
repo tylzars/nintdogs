@@ -73,11 +73,6 @@ struct Unk0214d5fc {
 s32 DC_StoreAll(void);
 extern u8 data_02000000[];
 extern const u16 data_02124d10[];
-extern u8 data_02134f20[];
-extern u8 data_02134f2c[];
-extern u8 data_02134f38[];
-extern u8 data_02134f44[];
-extern u8 data_02134f50[];
 extern struct Unk02002e48 *data_0214cd58;
 extern struct Unk02002fe8Z data_0214cd5c;
 extern struct Unk0214d5fc data_0214d5fc;

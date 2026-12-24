@@ -14,6 +14,7 @@
 #include "code_020b81d8.h"
 #include "fixed_arctangent.h"
 #include "fixed_divide_and_square_root.h"
+#include "sin_cos_table.h"
 
 void func_020b7f2c(Vec3 *a0, Vec3 *a1, Vec3 *a2, Vec3 *a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, Vec3 *a9) {
     Vec3 *v1;

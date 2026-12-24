@@ -6,3 +6,4 @@
 // provisional: file name and boundaries
 src/ov009/code_0215a0a0_ov009.c:
     .text       start:0x0215a0a0 end:0x0215ad14
+    .data       start:0x0215ad20 end:0x0215ad80

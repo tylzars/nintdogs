@@ -48,13 +48,14 @@
 #include "console_type_detection.h"
 #include "formatted_print_to_buffer_and_stream.h"
 #include "registers.h"
+#include "sin_cos_table.h"
 
-u8 data_02134f78[12] = "NONE    ";
+u8 data_02134f78[] = "NONE    ";
 struct Unk020b89fcU data_02134f84 = {
     (s32(*)(s32)) func_02006fc0, (s32(*)(s32)) func_02006f44, (s32(*)()) func_02006f88,
     (s32(*)(s32)) func_02006e3c, (s32(*)(s32)) func_02006dfc, (s32(*)(s32)) func_02006db4,
     (s32(*)(s32)) func_02006ed8, (s32(*)(s32)) func_02006e70, (s32(*)(s32)) func_02006d24};
-u8 data_02134f6c[12] = "UNKNOWN ";
+u8 data_02134f6c[] = "UNKNOWN ";
 struct Unk0214d630 data_0214d630[8];
 struct Unk02003798 *data_0214d62c;
 struct Unk0214d670 data_0214d670[7];

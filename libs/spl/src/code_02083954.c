@@ -8,6 +8,7 @@
 #include "code_02083c80.h"
 #include "code_02083d2c.h"
 #include "background_pointer_getters.h"
+#include "sin_cos_table.h"
 
 void func_02083954(struct Unk02083954 *a0, ParticleInstance *v1) {
     Vec3 v2;

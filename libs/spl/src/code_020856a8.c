@@ -5,6 +5,7 @@
 #include "code_02080f80.h"
 #include "code_02083d2c.h"
 #include "vector_by_matrix_multiply.h"
+#include "sin_cos_table.h"
 
 void func_0208599c(struct Unk0208599c *a0, struct Unk0208599cB *a1, struct Unk0208599cC *a2) {
     u32 v1;

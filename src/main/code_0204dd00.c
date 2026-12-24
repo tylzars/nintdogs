@@ -6,6 +6,7 @@
 #include "main/code_020208f4.h"
 #include "fixed_arctangent.h"
 #include "itcm/code_01ff8058.h"
+#include "sin_cos_table.h"
 
 static inline s32 func_0204dd00_inline(s32 a0, s32 a1) {
     return (s32) (((s64) a0 * a1 + 0x800) >> 12);

@@ -29,6 +29,7 @@
 #include "code_0209295c.h"
 #include "code_02093754.h"
 #include "code_0207d6f4.h"
+#include "sin_cos_table.h"
 
 #pragma explicit_zero_data on
 s32 data_027c07e0[32] = {0};

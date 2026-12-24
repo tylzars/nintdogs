@@ -12,6 +12,7 @@
 #include "code_020927e0.h"
 #include "code_02094890.h"
 #include "itcm/code_01ffab98.h"
+#include "code_02089a4c.h"
 
 static inline s32 func_020920d4_inline(void) {
     if (data_02154350.mUnk_04 != 0 || data_02154350.mUnk_2c != 0) {

@@ -32,6 +32,7 @@
 #include "code_0206810c.h"
 #include "fixed_divide_and_square_root.h"
 #include "code_020b2a54.h"
+#include "sin_cos_table.h"
 
 char *data_ov006_02163f54 = "NAG";
 u8 *data_ov006_02163f9c[8] = {(u8 *) "Bar_b1", (u8 *) "Bar_b2", (u8 *) "Bar_b3", (u8 *) "Bar_b4",

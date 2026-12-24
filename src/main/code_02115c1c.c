@@ -21,6 +21,7 @@
 #include "registers.h"
 #include "main/code_02117310.h"
 #include "main/data_021317a8.h"
+#include "sin_cos_table.h"
 
 const struct Unk021317b4 data_021317b4 = {10, 32, -90, 22, 0, 0};
 

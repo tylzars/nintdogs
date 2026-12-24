@@ -87,6 +87,7 @@
 #include "code_0205ece8.h"
 #include "code_020a60fc.h"
 #include "main/data_0212c9dc.h"
+#include "sin_cos_table.h"
 
 void func_02045354(struct Unk0200cf88 *a0) {
     struct Unk0200cf88 *v1;

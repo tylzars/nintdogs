@@ -9,11 +9,10 @@
 #include "reentrant_thread_mutex.h"
 #include "thread_creation_and_scheduling.h"
 
-u32 data_02153e70;
 OSThread data_02153f60;
-u32 data_02153ff4[200 / 4];
-
-u32 OSi_Initialized;
+SwitchThreadCallback data_02153e74;
+s32 data_02153e68;
+u32 data_02153e70;
 
 void func_0207f83c(void) {
     s32 i;
@@ -170,10 +169,10 @@ OSThread *SelectThread(void) {
     return thread;
 }
 
-s32 data_02153e68;
-SwitchThreadCallback data_02153e74;
+ThreadSystem gThreadSystem;
+u32 data_02153ff4[200 / 4];
 
-OSThread **gCurrentThreadRef;
+OSThread gIdleThread;
 
 void func_0207f4bc(void) {
     OSThread *v2;
@@ -214,7 +213,7 @@ extern ThreadSystem gThreadSystem;
 u32 OS_RestoreInterrupts(u32 a);
 u32 OS_DisableInterrupts(void);
 
-OSThread gIdleThread;
+OSThread **gCurrentThreadRef;
 
 s32 SetThreadPriority(OSThread *thread, u32 priority) {
     OSThread *entry = gThreadSystem.mList;

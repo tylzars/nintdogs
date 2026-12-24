@@ -114,7 +114,6 @@ struct Unk0214d750B {
 };
 
 extern void (*const data_02124d2c[])(void *, s32, u32);
-extern const s16 data_02124e64[];
 extern u8 data_02134f6c[];
 extern u8 data_02134f78[];
 extern struct Unk02003798 *data_0214d62c;

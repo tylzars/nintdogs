@@ -30,13 +30,12 @@
 #include "sound_heap_allocation_and_levels.h"
 #include "data_0212941c.h"
 #include "code_020142a4.h"
+#include "code_02089a4c.h"
 
 enum func_02089348_enum { func_02089348_enum_0 };
 
 struct Unk020992dcX *data_021542fc;
 struct Unk02154300 data_02154300;
-struct Unk0215433c data_0215433c;
-struct Unk02154350 data_02154350;
 
 static inline void func_02089348_inline(s32 a0) {
     enum func_02089348_enum v1;

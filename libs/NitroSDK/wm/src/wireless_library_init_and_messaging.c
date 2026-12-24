@@ -8,7 +8,7 @@
 #include "console_type_detection.h"
 
 OSMessage data_0214dfec[10];
-WirelessRequestBlock data_0214e060[10];
+WirelessRequestBlock data_0214e060[10] __attribute__((aligned(32)));
 
 s32 func_020641a8(void *a0, u16 a1) {
     s32 v1;

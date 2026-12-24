@@ -34,6 +34,7 @@
 #include "code_020aa218.h"
 #include "code_020af390.h"
 #include "main/code_020dbb00.h"
+#include "sin_cos_table.h"
 
 s32 data_0213ee4c = 0x5000;
 s32 data_0213ee48 = 0x2800;

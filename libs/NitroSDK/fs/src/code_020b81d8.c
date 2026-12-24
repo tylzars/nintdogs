@@ -23,6 +23,7 @@
 #include "itcm/code_01ff8058.h"
 #include "main/code_020c6858.h"
 #include "main/code_020c78f4.h"
+#include "sin_cos_table.h"
 
 s32 data_0213eec0 = 0x3c;
 u8 data_0213eec4[12] = "/title1.dgc";

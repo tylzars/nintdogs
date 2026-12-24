@@ -25,6 +25,7 @@
 #include "main/code_0210e4ac.h"
 #include "main/code_0210f100.h"
 #include "main/code_02110104.h"
+#include "sin_cos_table.h"
 
 void func_021100c0(struct Unk021100c0 *a0) {
     s32 v1;

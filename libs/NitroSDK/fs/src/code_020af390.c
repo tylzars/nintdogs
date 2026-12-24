@@ -27,6 +27,7 @@
 #include "main/code_020b0180.h"
 #include "main/code_020ca3a8.h"
 #include "main/code_020ca670.h"
+#include "sin_cos_table.h"
 
 const u8 data_0212c03c[16] = "joint07";
 const u8 data_0212c02c[16] = "joint03";

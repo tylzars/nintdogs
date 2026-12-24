@@ -35,6 +35,7 @@
 #include "model_set_and_texture_getters.h"
 #include "code_02073dc4.h"
 #include "texture_pattern_anim_lookup.h"
+#include "sin_cos_table.h"
 
 s16 data_02142be8 = 0x1e;
 s32 data_02142bec = 0x15c;

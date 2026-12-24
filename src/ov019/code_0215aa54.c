@@ -31,16 +31,83 @@
 #include "code_02067ef8.h"
 #include "code_02066fe4.h"
 #include "code_020748c0.h"
+#include "sin_cos_table.h"
 
 struct Unkov019_0215f6bc *func_ov019_0215f240(void) {
     return (struct Unkov019_0215f6bc *) (&data_ov019_0215f6bc);
 }
 
+void (*data_ov019_0215f398[6])() = {func_ov019_0215c2d0, func_ov019_0215c2cc, func_ov019_0215c2c8,
+                                    func_ov019_0215c2c4, func_ov019_0215c2c0, func_ov019_0215c2bc};
+void (*data_ov019_0215f2c0[6])() = {func_ov019_0215ceac, func_ov019_0215cea8, func_ov019_0215cea4,
+                                    func_ov019_0215cea0, func_ov019_0215ce9c, func_ov019_0215ce98};
+void (*data_ov019_0215f368[6])() = {func_ov019_0215ceec, func_ov019_0215cee8, func_ov019_0215cee4,
+                                    func_ov019_0215cee0, func_ov019_0215cedc, func_ov019_0215ced8};
+void (*data_ov019_0215f308[6])() = {func_ov019_0215dbf8, func_ov019_0215dbf4, func_ov019_0215dbf0,
+                                    func_ov019_0215dbec, func_ov019_0215dbe8, func_ov019_0215dbe4};
+void (*data_ov019_0215f2f0[6])() = {func_ov019_0215c290, func_ov019_0215c28c, func_ov019_0215c218,
+                                    func_ov019_0215bee0, func_ov019_0215bedc, func_ov019_0215bed8};
+void (*data_ov019_0215f338[6])() = {func_ov019_0215da30, func_ov019_0215da2c, func_ov019_0215da28,
+                                    func_ov019_0215da24, func_ov019_0215da20, func_ov019_0215da1c};
+void (*data_ov019_0215f290[6])() = {func_ov019_0215dbb8, func_ov019_0215dbb4, func_ov019_0215dbb0,
+                                    func_ov019_0215dbac, func_ov019_0215dba8, func_ov019_0215dba4};
+void (*data_ov019_0215f350[6])() = {func_ov019_0215dcdc, func_ov019_0215dcd8, func_ov019_0215dcd4,
+                                    func_ov019_0215dcd0, func_ov019_0215dccc, func_ov019_0215dcc8};
+void (*data_ov019_0215f320[6])() = {func_ov019_0215da70, func_ov019_0215da6c, func_ov019_0215da68,
+                                    func_ov019_0215da64, func_ov019_0215da60, func_ov019_0215da5c};
+void (*data_ov019_0215f380[6])() = {func_ov019_0215dd1c, func_ov019_0215dd18, func_ov019_0215dd14,
+                                    func_ov019_0215dd10, func_ov019_0215dd0c, func_ov019_0215dd08};
+void (*data_ov019_0215f2d8[6])() = {func_ov019_0215ecf0, func_ov019_0215ecec, func_ov019_0215ece8,
+                                    func_ov019_0215ece4, func_ov019_0215ece0, func_ov019_0215ecdc};
+void (*data_ov019_0215f260[6])() = {func_ov019_0215d7ec, func_ov019_0215d7e8, func_ov019_0215d7e4,
+                                    func_ov019_0215cf7c, func_ov019_0215cf78, func_ov019_0215cf74};
+void (*data_ov019_0215f2a8[6])() = {func_ov019_0215d82c, func_ov019_0215d828, func_ov019_0215d824,
+                                    func_ov019_0215d820, func_ov019_0215d81c, func_ov019_0215d818};
 void (*data_ov019_0215f278[6])() = {func_ov019_0215ed30, func_ov019_0215ed2c, func_ov019_0215ed28,
                                     func_ov019_0215ed24, func_ov019_0215ed20, func_ov019_0215ed1c};
+void (*data_ov019_0215f3b0[7])() = {func_ov019_0215b6a8, func_ov019_0215b6a4, func_ov019_0215b6a0, func_ov019_0215b69c,
+                                    func_ov019_0215b698, func_ov019_0215b694, func_ov019_0215b690};
+void (*data_ov019_0215f3cc[7])() = {func_ov019_0215bc78, func_ov019_0215bc74, func_ov019_0215bc70, func_ov019_0215bc6c,
+                                    func_ov019_0215bc68, func_ov019_0215bc64, func_ov019_0215bc60};
+void (*data_ov019_0215f3e8[7])() = {func_ov019_0215bc34, func_ov019_0215bc30, func_ov019_0215bc2c, func_ov019_0215bc28,
+                                    func_ov019_0215bc24, func_ov019_0215bc20, func_ov019_0215bc1c};
+void (*data_ov019_0215f404[7])() = {func_ov019_0215b664, func_ov019_0215b658, func_ov019_0215b654, func_ov019_0215b650,
+                                    func_ov019_0215b64c, func_ov019_0215b648, func_ov019_0215b644};
+void (*data_ov019_0215f420[7])() = {func_ov019_0215baa8, func_ov019_0215baa4, func_ov019_0215baa0, func_ov019_0215ba9c,
+                                    func_ov019_0215ba98, func_ov019_0215ba94, func_ov019_0215ba90};
+void (*data_ov019_0215f43c[7])() = {func_ov019_0215ba64, func_ov019_0215ba58, func_ov019_0215ba54, func_ov019_0215ba50,
+                                    func_ov019_0215ba4c, func_ov019_0215ba48, func_ov019_0215ba44};
+void (*data_ov019_0215f458[7])() = {func_ov019_0215b4a4, func_ov019_0215b4a0, func_ov019_0215b49c, func_ov019_0215b498,
+                                    func_ov019_0215b494, func_ov019_0215b490, func_ov019_0215b48c};
+void (*data_ov019_0215f474[7])() = {func_ov019_0215b8c4, func_ov019_0215b8c0, func_ov019_0215b8bc, func_ov019_0215b8b8,
+                                    func_ov019_0215b8b4, func_ov019_0215b8b0, func_ov019_0215b8ac};
+void (*data_ov019_0215f490[7])() = {func_ov019_0215b460, func_ov019_0215b454, func_ov019_0215b450, func_ov019_0215b44c,
+                                    func_ov019_0215b448, func_ov019_0215b444, func_ov019_0215b440};
+void (*data_ov019_0215f4ac[7])() = {func_ov019_0215b880, func_ov019_0215b874, func_ov019_0215b870, func_ov019_0215b86c,
+                                    func_ov019_0215b868, func_ov019_0215b864, func_ov019_0215b860};
+void (*data_ov019_0215f4c8[8])() = {func_ov019_0215eac0, func_ov019_0215eaa8, func_ov019_0215ea34, func_ov019_0215e9e8,
+                                    func_ov019_0215e9d0, func_ov019_0215e9b8, func_ov019_0215e994, func_ov019_0215e97c};
+void (*data_ov019_0215f4e8[8])() = {func_ov019_0215e950, func_ov019_0215e94c, func_ov019_0215e8d4, func_ov019_0215e6d8,
+                                    func_ov019_0215e6d4, func_ov019_0215e6d0, func_ov019_0215e5cc, func_ov019_0215e5c8};
+void (*data_ov019_0215f508[8])() = {func_ov019_0215cd58, func_ov019_0215cd54, func_ov019_0215cd50, func_ov019_0215cb6c,
+                                    func_ov019_0215cb68, func_ov019_0215cb64, func_ov019_0215cb4c, func_ov019_0215cb48};
+void (*data_ov019_0215f528[8])() = {func_ov019_0215cb1c, func_ov019_0215ca4c, func_ov019_0215ca48, func_ov019_0215c88c,
+                                    func_ov019_0215c888, func_ov019_0215c884, func_ov019_0215c3a4, func_ov019_0215c3a0};
+void (*data_ov019_0215f548[14])() = {func_ov019_0215ed34, func_ov019_0215eb0c, func_ov019_0215dd20, func_ov019_0215dbfc,
+                                     func_ov019_0215da74, func_ov019_0215d830, func_ov019_0215cef0, func_ov019_0215cd9c,
+                                     func_ov019_0215c2d4, func_ov019_0215bc7c, func_ov019_0215baac, func_ov019_0215b8c8,
+                                     func_ov019_0215b6ac, func_ov019_0215b4a8};
+void (*data_ov019_0215f580[14])() = {func_ov019_0215ecf4, func_ov019_0215e954, func_ov019_0215dce0, func_ov019_0215dbbc,
+                                     func_ov019_0215da34, func_ov019_0215d7f0, func_ov019_0215ceb0, func_ov019_0215cb20,
+                                     func_ov019_0215c294, func_ov019_0215bc38, func_ov019_0215ba68, func_ov019_0215b884,
+                                     func_ov019_0215b668, func_ov019_0215b464};
+void (*data_ov019_0215f5b8[14])() = {func_ov019_0215ecb4, func_ov019_0215ddc8, func_ov019_0215dca0, func_ov019_0215db7c,
+                                     func_ov019_0215d9f4, func_ov019_0215cf4c, func_ov019_0215ce70, func_ov019_0215c378,
+                                     func_ov019_0215beb0, func_ov019_0215bbf4, func_ov019_0215ba1c, func_ov019_0215b838,
+                                     func_ov019_0215b61c, func_ov019_0215b418};
 struct Unk020ca3a8 *data_ov019_0215f6b4;
-struct Unkov019_0215ee18Z *data_ov019_0215f6b8;
-struct Unkov019_0215ef64U data_ov019_0215f6bc;
+struct Unk020ca3a8 *data_ov019_0215f6a8;
+struct Unk020ca3a8 *data_ov019_0215f6a0;
 
 void func_ov019_0215f23c(void) {}
 
@@ -209,11 +276,6 @@ void func_ov019_0215ed1c(void) {}
 void func_ov019_0215ecf4(struct Unkov019_0215ecf4 *a0) {
     data_ov019_0215f278[a0->mUnk_1e](a0);
 }
-
-void (*data_ov019_0215f2d8[6])() = {func_ov019_0215ecf0, func_ov019_0215ecec, func_ov019_0215ece8,
-                                    func_ov019_0215ece4, func_ov019_0215ece0, func_ov019_0215ecdc};
-void (*data_ov019_0215f4c8[8])() = {func_ov019_0215eac0, func_ov019_0215eaa8, func_ov019_0215ea34, func_ov019_0215e9e8,
-                                    func_ov019_0215e9d0, func_ov019_0215e9b8, func_ov019_0215e994, func_ov019_0215e97c};
 
 void func_ov019_0215ecf0(void) {}
 
@@ -489,9 +551,6 @@ void func_ov019_0215e5cc(struct Unkov019_0215e5ccY *a0) {
 
 void func_ov019_0215e5c8(void) {}
 
-void (*data_ov019_0215f4e8[8])() = {func_ov019_0215e950, func_ov019_0215e94c, func_ov019_0215e8d4, func_ov019_0215e6d8,
-                                    func_ov019_0215e6d4, func_ov019_0215e6d0, func_ov019_0215e5cc, func_ov019_0215e5c8};
-
 static inline void func_ov019_0215ddc8_inline(Vec3 *a0, s32 a1, s32 a2, s32 a3) {
     a0->x = a1;
     a0->y = a2;
@@ -626,19 +685,6 @@ void func_ov019_0215ddc8(struct Unkov019_0215ad78 *a0) {
         }
     }
 }
-
-void (*data_ov019_0215f290[6])() = {func_ov019_0215dbb8, func_ov019_0215dbb4, func_ov019_0215dbb0,
-                                    func_ov019_0215dbac, func_ov019_0215dba8, func_ov019_0215dba4};
-void (*data_ov019_0215f308[6])() = {func_ov019_0215dbf8, func_ov019_0215dbf4, func_ov019_0215dbf0,
-                                    func_ov019_0215dbec, func_ov019_0215dbe8, func_ov019_0215dbe4};
-void (*data_ov019_0215f320[6])() = {func_ov019_0215da70, func_ov019_0215da6c, func_ov019_0215da68,
-                                    func_ov019_0215da64, func_ov019_0215da60, func_ov019_0215da5c};
-void (*data_ov019_0215f338[6])() = {func_ov019_0215da30, func_ov019_0215da2c, func_ov019_0215da28,
-                                    func_ov019_0215da24, func_ov019_0215da20, func_ov019_0215da1c};
-void (*data_ov019_0215f350[6])() = {func_ov019_0215dcdc, func_ov019_0215dcd8, func_ov019_0215dcd4,
-                                    func_ov019_0215dcd0, func_ov019_0215dccc, func_ov019_0215dcc8};
-void (*data_ov019_0215f380[6])() = {func_ov019_0215dd1c, func_ov019_0215dd18, func_ov019_0215dd14,
-                                    func_ov019_0215dd10, func_ov019_0215dd0c, func_ov019_0215dd08};
 
 void func_ov019_0215dd20(struct Unkov019_0215ad78 *a0) {
     struct Unkov019_0215ad78B *v1;
@@ -883,9 +929,6 @@ void func_ov019_0215d830(struct Unkov019_0215ad78 *a0, s32 *a1) {
     }
 }
 
-void (*data_ov019_0215f2a8[6])() = {func_ov019_0215d82c, func_ov019_0215d828, func_ov019_0215d824,
-                                    func_ov019_0215d820, func_ov019_0215d81c, func_ov019_0215d818};
-
 void func_ov019_0215d82c(void) {}
 
 void func_ov019_0215d828(void) {}
@@ -1073,15 +1116,6 @@ void func_ov019_0215cf7c(struct Unkov019_0215ad78 *a0) {
         }
     }
 }
-
-void (*data_ov019_0215f260[6])() = {func_ov019_0215d7ec, func_ov019_0215d7e8, func_ov019_0215d7e4,
-                                    func_ov019_0215cf7c, func_ov019_0215cf78, func_ov019_0215cf74};
-void (*data_ov019_0215f2c0[6])() = {func_ov019_0215ceac, func_ov019_0215cea8, func_ov019_0215cea4,
-                                    func_ov019_0215cea0, func_ov019_0215ce9c, func_ov019_0215ce98};
-void (*data_ov019_0215f368[6])() = {func_ov019_0215ceec, func_ov019_0215cee8, func_ov019_0215cee4,
-                                    func_ov019_0215cee0, func_ov019_0215cedc, func_ov019_0215ced8};
-void (*data_ov019_0215f508[8])() = {func_ov019_0215cd58, func_ov019_0215cd54, func_ov019_0215cd50, func_ov019_0215cb6c,
-                                    func_ov019_0215cb68, func_ov019_0215cb64, func_ov019_0215cb4c, func_ov019_0215cb48};
 
 void func_ov019_0215cf78(void) {}
 
@@ -1523,25 +1557,6 @@ void func_ov019_0215c3a4(struct Unkov019_0215b1dc *a0) {
         a0->mUnk_1e = 7;
     }
 }
-
-void (*data_ov019_0215f2f0[6])() = {func_ov019_0215c290, func_ov019_0215c28c, func_ov019_0215c218,
-                                    func_ov019_0215bee0, func_ov019_0215bedc, func_ov019_0215bed8};
-void (*data_ov019_0215f398[6])() = {func_ov019_0215c2d0, func_ov019_0215c2cc, func_ov019_0215c2c8,
-                                    func_ov019_0215c2c4, func_ov019_0215c2c0, func_ov019_0215c2bc};
-void (*data_ov019_0215f3cc[7])() = {func_ov019_0215bc78, func_ov019_0215bc74, func_ov019_0215bc70, func_ov019_0215bc6c,
-                                    func_ov019_0215bc68, func_ov019_0215bc64, func_ov019_0215bc60};
-void (*data_ov019_0215f3e8[7])() = {func_ov019_0215bc34, func_ov019_0215bc30, func_ov019_0215bc2c, func_ov019_0215bc28,
-                                    func_ov019_0215bc24, func_ov019_0215bc20, func_ov019_0215bc1c};
-void (*data_ov019_0215f420[7])() = {func_ov019_0215baa8, func_ov019_0215baa4, func_ov019_0215baa0, func_ov019_0215ba9c,
-                                    func_ov019_0215ba98, func_ov019_0215ba94, func_ov019_0215ba90};
-void (*data_ov019_0215f43c[7])() = {func_ov019_0215ba64, func_ov019_0215ba58, func_ov019_0215ba54, func_ov019_0215ba50,
-                                    func_ov019_0215ba4c, func_ov019_0215ba48, func_ov019_0215ba44};
-void (*data_ov019_0215f474[7])() = {func_ov019_0215b8c4, func_ov019_0215b8c0, func_ov019_0215b8bc, func_ov019_0215b8b8,
-                                    func_ov019_0215b8b4, func_ov019_0215b8b0, func_ov019_0215b8ac};
-void (*data_ov019_0215f4ac[7])() = {func_ov019_0215b880, func_ov019_0215b874, func_ov019_0215b870, func_ov019_0215b86c,
-                                    func_ov019_0215b868, func_ov019_0215b864, func_ov019_0215b860};
-void (*data_ov019_0215f528[8])() = {func_ov019_0215cb1c, func_ov019_0215ca4c, func_ov019_0215ca48, func_ov019_0215c88c,
-                                    func_ov019_0215c888, func_ov019_0215c884, func_ov019_0215c3a4, func_ov019_0215c3a0};
 
 void func_ov019_0215c3a0(void) {}
 
@@ -2104,27 +2119,6 @@ void func_ov019_0215b70c(struct Unkov019_0215ad78 *a0) {
     func_01ff8058(&b0, &b60, &a0->mUnk_3c);
 }
 
-void (*data_ov019_0215f3b0[7])() = {func_ov019_0215b6a8, func_ov019_0215b6a4, func_ov019_0215b6a0, func_ov019_0215b69c,
-                                    func_ov019_0215b698, func_ov019_0215b694, func_ov019_0215b690};
-void (*data_ov019_0215f404[7])() = {func_ov019_0215b664, func_ov019_0215b658, func_ov019_0215b654, func_ov019_0215b650,
-                                    func_ov019_0215b64c, func_ov019_0215b648, func_ov019_0215b644};
-void (*data_ov019_0215f458[7])() = {func_ov019_0215b4a4, func_ov019_0215b4a0, func_ov019_0215b49c, func_ov019_0215b498,
-                                    func_ov019_0215b494, func_ov019_0215b490, func_ov019_0215b48c};
-void (*data_ov019_0215f490[7])() = {func_ov019_0215b460, func_ov019_0215b454, func_ov019_0215b450, func_ov019_0215b44c,
-                                    func_ov019_0215b448, func_ov019_0215b444, func_ov019_0215b440};
-void (*data_ov019_0215f548[14])() = {func_ov019_0215ed34, func_ov019_0215eb0c, func_ov019_0215dd20, func_ov019_0215dbfc,
-                                     func_ov019_0215da74, func_ov019_0215d830, func_ov019_0215cef0, func_ov019_0215cd9c,
-                                     func_ov019_0215c2d4, func_ov019_0215bc7c, func_ov019_0215baac, func_ov019_0215b8c8,
-                                     func_ov019_0215b6ac, func_ov019_0215b4a8};
-void (*data_ov019_0215f580[14])() = {func_ov019_0215ecf4, func_ov019_0215e954, func_ov019_0215dce0, func_ov019_0215dbbc,
-                                     func_ov019_0215da34, func_ov019_0215d7f0, func_ov019_0215ceb0, func_ov019_0215cb20,
-                                     func_ov019_0215c294, func_ov019_0215bc38, func_ov019_0215ba68, func_ov019_0215b884,
-                                     func_ov019_0215b668, func_ov019_0215b464};
-void (*data_ov019_0215f5b8[14])() = {func_ov019_0215ecb4, func_ov019_0215ddc8, func_ov019_0215dca0, func_ov019_0215db7c,
-                                     func_ov019_0215d9f4, func_ov019_0215cf4c, func_ov019_0215ce70, func_ov019_0215c378,
-                                     func_ov019_0215beb0, func_ov019_0215bbf4, func_ov019_0215ba1c, func_ov019_0215b838,
-                                     func_ov019_0215b61c, func_ov019_0215b418};
-
 void func_ov019_0215b6ac(struct Unkov019_0215ad78 *a0) {
     struct Unkov019_0215ad78B *v1;
     struct Unkov019_0215ad78B *v2;
@@ -2683,8 +2677,8 @@ s32 func_ov019_0215aa54(struct Unkov019_0215aa54Y *a0, Vec3 *a1, s32 a2) {
     return 0;
 }
 
-struct Unk020ca3a8 *data_ov019_0215f6a0;
-struct Unk020ca3a8 *data_ov019_0215f6a4;
-struct Unk020ca3a8 *data_ov019_0215f6a8;
-struct Unk020ca3a8 *data_ov019_0215f6ac;
 struct Unk020ca3a8 *data_ov019_0215f6b0;
+struct Unkov019_0215ee18Z *data_ov019_0215f6b8;
+struct Unkov019_0215ef64U data_ov019_0215f6bc;
+struct Unk020ca3a8 *data_ov019_0215f6ac;
+struct Unk020ca3a8 *data_ov019_0215f6a4;

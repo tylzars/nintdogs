@@ -8,6 +8,7 @@
 #include "code_020142a4.h"
 #include "ov003/code_0216bda8.h"
 #include "code_02074848.h"
+#include "sin_cos_table.h"
 
 void func_ov003_0216315c(struct Unk0200cf88 *a0) {
     a0->mUnk_152[0] = 6;

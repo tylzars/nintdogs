@@ -28,6 +28,7 @@
 #include "main/code_020f8248.h"
 #include "main/code_020f83fc.h"
 #include "tick_counter_and_alarm_init.h"
+#include "sin_cos_table.h"
 
 struct Unk02144490 data_02144490[7] = {{0x44f, 0}, {0x450, 0}, {0x451, 0}, {0x453, 0},
                                        {0x451, 1}, {0x451, 2}, {0x451, 3}};

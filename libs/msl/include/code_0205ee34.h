@@ -13,7 +13,4 @@ typedef struct Unk0205ee34 {
     /* 0c */ s32 mUnk_0C;
 } Unk0205ee34;
 
-extern u16 data_0213c9c0[];
-extern char data_0213c9c4[];
-
 s32 func_0205ee34(void *(*a0)(void *, const char *, u32), void *a1, const char *a2, u8 *a3);

@@ -19,6 +19,7 @@
 #include "code_020c089c.h"
 #include "matrix_4x3_basic_2.h"
 #include "itcm/code_01ff8058.h"
+#include "sin_cos_table.h"
 
 void func_020bdc54(struct Unk020bfff4 *a0) {
     u8 b0[2];

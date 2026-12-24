@@ -65,11 +65,6 @@
 enum func_020042d8_inline4_enum { func_020042d8_inline4_enum_0, func_020042d8_inline4_enum_1 };
 
 const u16 data_02124d10[10] = {0x40, 0x80, 0x20, 0x10, 0x400, 2, 0x800, 1, 0x200, 0x100};
-u8 data_02134f50[12] = "PC :%08X";
-u8 data_02134f44[12] = "LR :%08X";
-u8 data_02134f38[12] = "SP :%08X";
-u8 data_02134f2c[12] = "R%02d:%08X";
-u8 data_02134f20[12] = "MainProc";
 struct Unk02002e48 *data_0214cd58;
 struct Unk02002fe8Z data_0214cd5c;
 
@@ -118,12 +113,12 @@ l40:;
     v6 = 0;
     v7 = v6;
     do {
-        func_02005e68(v7, v6 & 0xff, data_02134f2c, v6, a0->mUnk_04[v6]);
+        func_02005e68(v7, v6 & 0xff, (u8 *) "R%02d:%08X", v6, a0->mUnk_04[v6]);
         v6++;
     } while (v6 < 0xd);
-    func_02005e68(0, 0x12, data_02134f38, a0->mUnk_38);
-    func_02005e68(0, 0x13, data_02134f44, a0->mUnk_3c);
-    func_02005e68(0, 0x14, data_02134f50, a0->mUnk_40);
+    func_02005e68(0, 0x12, (u8 *) "SP :%08X", a0->mUnk_38);
+    func_02005e68(0, 0x13, (u8 *) "LR :%08X", a0->mUnk_3c);
+    func_02005e68(0, 0x14, (u8 *) "PC :%08X", a0->mUnk_40);
     DC_StoreAll();
     while (TRUE) {
         func_02005fd4();
@@ -190,7 +185,7 @@ void func_0200303c(void) {
         data_0214cd5c.mUnk_18.mUnk_1c = NNS_FndCreateExpHeapEx(OS_GetArenaLo(4), n, 1);
     }
     func_02002fc0(&data_0214cd5c.mUnk_18, 0);
-    data_0214cd5c.mUnk_18.mUnk_00 = (s32) data_02134f20;
+    data_0214cd5c.mUnk_18.mUnk_00 = (s32) "MainProc";
     func_020063bc();
 }
 

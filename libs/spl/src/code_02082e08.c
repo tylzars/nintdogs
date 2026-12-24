@@ -11,6 +11,7 @@
 #include "code_02083c80.h"
 #include "code_02083d2c.h"
 #include "vector_by_matrix_multiply.h"
+#include "sin_cos_table.h"
 
 static inline void func_02083668_inline(struct Unk02083668 *a0, ParticleInstance *a1, s32 *a2, s32 *a3, s32 a4,
                                         struct Unk02067028 *a5) {

@@ -9,6 +9,7 @@
 #include "code_02083c80.h"
 #include "code_02083d2c.h"
 #include "particle_system.h"
+#include "sin_cos_table.h"
 
 s32 (*data_0213ce38[2])() = {
     (s32(*)()) func_02083de4,

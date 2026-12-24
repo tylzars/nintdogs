@@ -20,6 +20,8 @@
 #include "thread_creation_and_scheduling.h"
 #include "thread_scheduler_2.h"
 
+s32 data_0214f200;
+
 void func_02065e7c(void *a0) {
     RomStat *v1;
 

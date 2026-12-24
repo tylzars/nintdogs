@@ -127,11 +127,6 @@ struct Unkov009_0215a930 {
     /* 40 */ struct Unk0207837c mUnk_40;
 };
 
-extern u8 data_ov009_0215ad2c[];
-extern u8 data_ov009_0215ad3c[];
-extern u8 data_ov009_0215ad4c[];
-extern u8 data_ov009_0215ad60[];
-extern u8 data_ov009_0215ad70[];
 extern struct Unkov009_0215a47cU *data_ov009_0215ad80;
 
 s32 func_ov009_0215a0a0(void);

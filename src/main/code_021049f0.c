@@ -49,6 +49,7 @@
 #include "ov006/code_02162b8c.h"
 #include "screen_data_unpack.h"
 #include "registers.h"
+#include "sin_cos_table.h"
 
 struct Unk02144f7cB data_02146390 = {
     (s32(*)()) func_02105214, (s32(*)()) func_02105160, (s32(*)()) func_0210515c, (s32(*)()) func_02104f2c,

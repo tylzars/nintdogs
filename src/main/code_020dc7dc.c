@@ -67,6 +67,7 @@
 #include "ov006/code_02162a30.h"
 #include "ov006/code_021627e8.h"
 #include "ov006/code_021625d0.h"
+#include "sin_cos_table.h"
 
 s16 data_02159e90;
 

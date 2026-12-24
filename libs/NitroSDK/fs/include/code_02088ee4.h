@@ -70,8 +70,6 @@ struct Unk02154300 {
 
 extern struct Unk020992dcX *data_021542fc;
 extern struct Unk02154300 data_02154300;
-extern struct Unk0215433c data_0215433c;
-extern struct Unk02154350 data_02154350;
 
 void func_02088ee4(void);
 void func_02088f38(void);

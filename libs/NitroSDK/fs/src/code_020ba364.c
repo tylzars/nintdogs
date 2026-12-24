@@ -13,6 +13,7 @@
 #include "code_020a7924.h"
 #include "code_020a7af4.h"
 #include "code_02067c84.h"
+#include "sin_cos_table.h"
 
 s32 func_020baef0(struct Unk020bad7c *a0, s32 a1, struct Unk0213eee8 *a2, s32 a3) {
     s32 v1;

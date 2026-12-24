@@ -24,6 +24,7 @@
 #include "code_02066d64.h"
 #include "matrix_3x3_basic_3.h"
 #include "vector_by_matrix_multiply.h"
+#include "sin_cos_table.h"
 
 s32 func_02020884(struct Unk0200cf88 *a0) {
     s32 v1;

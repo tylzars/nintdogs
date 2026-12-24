@@ -11,6 +11,7 @@
 #include "code_02084ea0.h"
 #include "code_02085a98.h"
 #include "code_02085b94.h"
+#include "sin_cos_table.h"
 
 static inline u32 func_02084164_inline(void) {
     return gSplRandomState = gSplRandomState * 0x5eedf715 + 0x1b0cb173;

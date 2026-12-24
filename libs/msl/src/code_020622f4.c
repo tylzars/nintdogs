@@ -2,27 +2,7 @@
 #include "code_02062f30.h"
 #include "s_copysign.h"
 
-u8 data_0213ca04[48] = "542101086242752217003726400434970855712890625";
-u8 data_0213ca34[40] = "11102230246251565404236316680908203125";
-u8 data_0213ca5c[24] = "23283064365386962890625";
-u8 data_0213ca74[16] = "152587890625";
-u8 data_0213ca84[8] = "390625";
-u8 data_0213ca8c[8] = "78125";
-u8 data_0213ca94[8] = "15625";
-u8 data_0213ca9c[8] = "3125";
-u8 data_0213caa4[4] = "625";
-u8 data_0213caa8[4] = "125";
-u8 data_0213caac[4] = "25";
-u8 data_0213cab0[4] = "5";
-u8 data_0213cab4[4] = "1";
-u8 data_0213cab8[4] = "2";
-u8 data_0213cabc[4] = "4";
-u8 data_0213cac0[4] = "8";
-u8 data_0213cac4[4] = "16";
-u8 data_0213cac8[4] = "32";
-u8 data_0213cacc[4] = "64";
-u8 data_0213cad0[4] = "128";
-u8 data_0213cad4[4] = "256";
+#pragma dont_reuse_strings off
 
 static inline s32 func_020623d8_inline(double a0) {
     switch (__HI(a0) & DOUBLE_EXPONENT_MASK) {
@@ -56,67 +36,67 @@ void func_02062b50(struct Unk02063494Z *param_1, s32 a1) {
 
     switch (a1) {
         case -0x40:
-            func_02062f30(param_1, data_0213ca04, -0x14);
+            func_02062f30(param_1, (u8 *) "542101086242752217003726400434970855712890625", -0x14);
             return;
         case -0x35:
-            func_02062f30(param_1, data_0213ca34, -0x10);
+            func_02062f30(param_1, (u8 *) "11102230246251565404236316680908203125", -0x10);
             return;
         case -0x20:
-            func_02062f30(param_1, data_0213ca5c, -0xa);
+            func_02062f30(param_1, (u8 *) "23283064365386962890625", -0xa);
             return;
         case -0x10:
-            func_02062f30(param_1, data_0213ca74, -5);
+            func_02062f30(param_1, (u8 *) "152587890625", -5);
             return;
         case -8:
-            func_02062f30(param_1, data_0213ca84, -3);
+            func_02062f30(param_1, (u8 *) "390625", -3);
             return;
         case -7:
-            func_02062f30(param_1, data_0213ca8c, -3);
+            func_02062f30(param_1, (u8 *) "78125", -3);
             return;
         case -6:
-            func_02062f30(param_1, data_0213ca94, -2);
+            func_02062f30(param_1, (u8 *) "15625", -2);
             return;
         case -5:
-            func_02062f30(param_1, data_0213ca9c, -2);
+            func_02062f30(param_1, (u8 *) "3125", -2);
             return;
         case -4:
-            func_02062f30(param_1, data_0213caa4, -2);
+            func_02062f30(param_1, (u8 *) "625", -2);
             return;
         case -3:
-            func_02062f30(param_1, data_0213caa8, -1);
+            func_02062f30(param_1, (u8 *) "125", -1);
             return;
         case -2:
-            func_02062f30(param_1, data_0213caac, -1);
+            func_02062f30(param_1, (u8 *) "25", -1);
             return;
         case -1:
-            func_02062f30(param_1, data_0213cab0, -1);
+            func_02062f30(param_1, (u8 *) "5", -1);
             return;
         case 0:
-            func_02062f30(param_1, data_0213cab4, 0);
+            func_02062f30(param_1, (u8 *) "1", 0);
             return;
         case 1:
-            func_02062f30(param_1, data_0213cab8, 0);
+            func_02062f30(param_1, (u8 *) "2", 0);
             return;
         case 2:
-            func_02062f30(param_1, data_0213cabc, 0);
+            func_02062f30(param_1, (u8 *) "4", 0);
             return;
         case 3:
-            func_02062f30(param_1, data_0213cac0, 0);
+            func_02062f30(param_1, (u8 *) "8", 0);
             return;
         case 4:
-            func_02062f30(param_1, data_0213cac4, 1);
+            func_02062f30(param_1, (u8 *) "16", 1);
             return;
         case 5:
-            func_02062f30(param_1, data_0213cac8, 1);
+            func_02062f30(param_1, (u8 *) "32", 1);
             return;
         case 6:
-            func_02062f30(param_1, data_0213cacc, 1);
+            func_02062f30(param_1, (u8 *) "64", 1);
             return;
         case 7:
-            func_02062f30(param_1, data_0213cad0, 2);
+            func_02062f30(param_1, (u8 *) "128", 2);
             return;
         case 8:
-            func_02062f30(param_1, data_0213cad4, 2);
+            func_02062f30(param_1, (u8 *) "256", 2);
             return;
         default:
             func_02062b50(&b0, (s32) (a1 + ((u32) (a1 & 0x80000000) >> 31)) >> 1);
@@ -124,9 +104,9 @@ void func_02062b50(struct Unk02063494Z *param_1, s32 a1) {
             if (a1 & 1) {
                 b38 = *param_1;
                 if (a1 > 0) {
-                    func_02062f30(&b0, data_0213cab8, 0);
+                    func_02062f30(&b0, (u8 *) "2", 0);
                 } else {
-                    func_02062f30(&b0, data_0213cab0, -1);
+                    func_02062f30(&b0, (u8 *) "5", -1);
                 }
                 func_0206306c(param_1, &b38, &b0);
             }

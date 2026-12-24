@@ -21,6 +21,7 @@
 #include "main/code_02115c1c.h"
 #include "main/code_02116be0.h"
 #include "main/data_021317a8.h"
+#include "sin_cos_table.h"
 
 static inline s32 func_02115ea0_inline(void) {
     return data_02159e64->mUnk_6c != 0 && data_02159e64->mUnk_74 != 0;

@@ -214,3 +214,4 @@ void func_02007f88(struct Unk020138fcB *a0);
 void func_02007efc(struct Unk020138fcB *a0);
 void func_02007e70(struct Unk020138fcB *a0);
 void func_02007de4(struct Unk020138fcB *a0);
+void func_020080c8(struct Unk020138fcB *a0);

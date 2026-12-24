@@ -31,6 +31,7 @@
 #include "main/code_020ff908.h"
 #include "main/code_02118a30.h"
 #include "tick_counter_and_alarm_init.h"
+#include "sin_cos_table.h"
 
 struct Unk0215a07c *data_0215a07c;
 

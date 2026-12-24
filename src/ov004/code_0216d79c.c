@@ -22,6 +22,7 @@
 #include "main/code_020d6808.h"
 #include "ov004/code_0216c0c4.h"
 #include "ov004/code_0216caec.h"
+#include "sin_cos_table.h"
 
 const u8 data_ov004_0216de84[16] = "joint03";
 const u8 data_ov004_0216de74[16] = "joint02";

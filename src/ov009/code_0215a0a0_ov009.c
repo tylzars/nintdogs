@@ -30,12 +30,8 @@
 #include "code_02077a28.h"
 #include "itcm/code_01ffde40.h"
 #include "registers.h"
+#include "sin_cos_table.h"
 
-u8 data_ov009_0215ad2c[16] = "/ninlogo.NCGR";
-u8 data_ov009_0215ad3c[16] = "/ninlogo.NCLR";
-u8 data_ov009_0215ad4c[20] = "/ninlogo_nsc.bin";
-u8 data_ov009_0215ad60[16] = "wink_a.nsbtp";
-u8 data_ov009_0215ad70[16] = "chest";
 struct Unkov009_0215a47cU *data_ov009_0215ad80;
 
 void func_ov009_0215ad10(void) {}
@@ -208,9 +204,9 @@ s32 func_ov009_0215a47c(void) {
     func_020055a4(&v2->mUnk_2c, 1, 0, 0, 0, 5, 1);
     func_020054f8(v2, 0xfc00);
     data_ov009_0215ad80 = func_ov009_0215ab00(v1);
-    v3 = func_020c7790(data_ov009_0215ad2c);
-    v4 = func_020c7790(data_ov009_0215ad3c);
-    v5 = func_020c7790(data_ov009_0215ad4c);
+    v3 = func_020c7790((u8 *) "/ninlogo.NCGR");
+    v4 = func_020c7790((u8 *) "/ninlogo.NCLR");
+    v5 = func_020c7790((u8 *) "/ninlogo_nsc.bin");
     data_ov009_0215ad80->mUnk_f4 = func_02006b9c(v3);
     data_ov009_0215ad80->mUnk_f8 = func_02006b68(v4);
     data_ov009_0215ad80->mUnk_fc = v5;
@@ -225,9 +221,9 @@ s32 func_ov009_0215a47c(void) {
     data_ov009_0215ad80->mUnk_dc[0] = func_020c7184(v1, v19);
     data_ov009_0215ad80->mUnk_dc[1] = func_020c7184(v1, 4);
     data_ov009_0215ad80->mUnk_dc[2] = func_020c7184(v1, 0x1e2);
-    data_ov009_0215ad80->mUnk_ec = func_020c6ea0(data_ov009_0215ad60);
+    data_ov009_0215ad80->mUnk_ec = func_020c6ea0((u8 *) "wink_a.nsbtp");
     func_020745a8((NNSG3dRenderObj *) data_ov009_0215ad80->mUnk_7c, v7);
-    func_0205ece8(b36, 0x10, data_ov009_0215ad70);
+    func_0205ece8(b36, 0x10, (u8 *) "chest");
     NNS_G3dGetResDictIdxByName(&v7->mNodeInfo, (u32 *) b36);
     func_ov009_0215a930((struct Unkov009_0215a930 *) v7, 0, 0);
     func_02003908(b20, v1, 4);

@@ -28,6 +28,7 @@
 #include "main/code_020ca670.h"
 #include "main/code_020d6808.h"
 #include "ov006/code_02162b8c.h"
+#include "sin_cos_table.h"
 
 char *data_ov006_02163fd4 = "NAG";
 

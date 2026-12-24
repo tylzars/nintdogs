@@ -12,6 +12,8 @@
 #include "ov028/code_0215a0a0_ov028.h"
 #include "ov028/code_0215ad58.h"
 
+struct Unkov028_0215c030 *data_ov028_0215c030;
+
 void func_ov028_0215be08(s32 *a0, struct Unkov028_0215be08 *a1) {
     struct Unkov028_0215c030 *v1;
     s32 v2;

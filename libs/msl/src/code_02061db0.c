@@ -4,6 +4,7 @@
 #include "reentrant_thread_mutex.h"
 #include "thread_creation_and_scheduling.h"
 #include "code_0207f3ec.h"
+#include "critical_regions.h"
 
 void (*data_0214df94[7])(s32);
 

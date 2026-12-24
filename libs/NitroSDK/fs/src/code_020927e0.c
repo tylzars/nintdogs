@@ -9,6 +9,7 @@
 #include "code_02088ee4.h"
 #include "code_020915a8.h"
 #include "itcm/code_01ffab98.h"
+#include "code_02089a4c.h"
 
 void func_020928b4(void) {
     s32 v1;

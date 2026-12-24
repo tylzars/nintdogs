@@ -62,6 +62,7 @@
 #include "main/code_020c8af0.h"
 #include "main/code_020c9180.h"
 #include "main/code_020c9720.h"
+#include "sin_cos_table.h"
 
 static inline u16 func_02014188_inline(u16 a0) {
     struct Unk0214da84 *v1 = data_0214da84;

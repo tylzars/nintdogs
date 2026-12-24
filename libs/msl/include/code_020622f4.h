@@ -17,27 +17,6 @@ struct Unk020622f4A {
     /* 02 */ s16 mUnk_02;
 };
 
-extern u8 data_0213ca04[];
-extern u8 data_0213ca34[];
-extern u8 data_0213ca5c[];
-extern u8 data_0213ca74[];
-extern u8 data_0213ca84[];
-extern u8 data_0213ca8c[];
-extern u8 data_0213ca94[];
-extern u8 data_0213ca9c[];
-extern u8 data_0213caa4[];
-extern u8 data_0213caa8[];
-extern u8 data_0213caac[];
-extern u8 data_0213cab0[];
-extern u8 data_0213cab4[];
-extern u8 data_0213cab8[];
-extern u8 data_0213cabc[];
-extern u8 data_0213cac0[];
-extern u8 data_0213cac4[];
-extern u8 data_0213cac8[];
-extern u8 data_0213cacc[];
-extern u8 data_0213cad0[];
-extern u8 data_0213cad4[];
 double _dadd(double a0, double a1);
 u64 _ll_ufrom_d(double a0);
 double _dmul(double a0, double a1);

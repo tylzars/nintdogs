@@ -35,6 +35,7 @@
 #include "main/code_020c9720.h"
 #include "main/code_020ca3a8.h"
 #include "main/code_020ca670.h"
+#include "sin_cos_table.h"
 
 u16 data_0213e718 = 6;
 

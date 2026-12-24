@@ -25,6 +25,7 @@
 #include "main/code_020ca3a8.h"
 #include "main/code_020ca670.h"
 #include "matrix_4x3_basic_2.h"
+#include "sin_cos_table.h"
 
 s32 data_0213e8fc = 0x6000;
 s32 data_0213e8f8 = 0x6000;

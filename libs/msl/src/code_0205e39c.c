@@ -8,19 +8,13 @@
 #include "reentrant_thread_mutex.h"
 #include "thread_creation_and_scheduling.h"
 #include "code_0207f3ec.h"
+#include "critical_regions.h"
 
 void (*data_0214da88)(void);
-s32 (*data_0214da8c)();
-void (*data_0214da88)(void);
-s32 (*data_0214da8c)();
-void (*data_0214da98[64])(void);
-
-s32 data_0214da90;
 s32 data_0214da94;
+s32 (*data_0214da8c)();
+s32 data_0214da90;
 void (*data_0214da98[64])(void);
-u32 data_0214db98[9];
-s32 data_0214dbbc[9];
-OSMutex data_0214dbe0[9];
 
 void func_0205e51c(s32 a0) {
     s32 (*v1)();

@@ -36,6 +36,7 @@
 #include "ov004/code_0215a0a0_ov004.h"
 #include "scan_text_random.h"
 #include "code_02074848.h"
+#include "sin_cos_table.h"
 
 s32 data_02140c0c = 0x96000;
 s32 data_02140c08 = 0x14000;

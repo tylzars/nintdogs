@@ -37,6 +37,7 @@
 #include "ov003/code_0218b5b8.h"
 #include "code_02067c84.h"
 #include "code_020aa218.h"
+#include "sin_cos_table.h"
 
 s8 data_ov003_021987e0[8] = {7, 7, 7, 7, 4, 4, 0, 0};
 

@@ -52,6 +52,7 @@
 #include "code_020bd278.h"
 #include "fixed_vector_operations.h"
 #include "code_020682a4.h"
+#include "sin_cos_table.h"
 
 const u8 data_0212bf7c[16] = "joint01";
 const u8 data_0212bf8c[16] = "joint02";

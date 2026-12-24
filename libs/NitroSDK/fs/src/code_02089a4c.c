@@ -49,7 +49,11 @@
 #include "data_02129424.h"
 #include "code_020142a4.h"
 
-u8 data_0213ce98[24] = "/Audio/PitchCent.tbl";
+struct Unk0215433c data_0215433c;
+
+struct Unk02154350 data_02154350;
+
+u8 data_0213ce98[] = "/Audio/PitchCent.tbl";
 
 static inline void func_0208bad4_inline(struct Unk0208bad4V *a0) {
     a0->mUnk_32 = 0;
@@ -658,7 +662,7 @@ const struct Unk021293b0 data_021293b0[25] = {
     {{5, 0xb, 3, 0xd}},  {{0xf, 0x10, 7, 0}}, {{0xc, 1, 0xf, 3}},    {{5, 6, 7, 9}},      {{2, 9, 0xf, 6}},
     {{0, 1, 2, 3}},      {{0, 1, 2, 3}},      {{0x10, 8, 9, 4}},     {{0, 1, 0xa, 0xb}},  {{0, 5, 0xc, 6}},
     {{4, 8, 0xb, 0xd}},  {{1, 5, 0xc, 6}},    {{0, 1, 2, 3}},        {{0, 1, 2, 3}},      {{0, 1, 2, 3}}};
-const u8 data_02129414[8] = "abcdef";
+const u8 data_02129414[] = "abcdef";
 
 void func_0208abf8(struct Unk02089ccc *a0) {
     s16 v1;

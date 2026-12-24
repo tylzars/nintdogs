@@ -25,6 +25,7 @@
 #include "code_0209b160.h"
 #include "code_0209b8b4.h"
 #include "main/code_020f8f04.h"
+#include "sin_cos_table.h"
 
 s8 data_ov006_02163e40[8] = {0, 0, 0, 1, 2, 3, 0, 0};
 Vec3 data_ov006_02163e48 = {0, 0x2000, 0};

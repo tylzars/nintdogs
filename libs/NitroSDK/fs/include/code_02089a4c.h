@@ -88,6 +88,7 @@ void func_0208abf8(struct Unk02089ccc *a0);
 
 #include "data_02129424.h"
 #include "data_0212941c.h"
+#include "code_02070c3c.h"
 
 struct Unk0208ad24;
 
@@ -191,3 +192,6 @@ extern const s32 data_02129374;
 extern u8 data_0213ce98[];
 
 s32 func_0208bad4(struct Unk0208bad4Y *a0, s32 a1);
+
+extern struct Unk0215433c data_0215433c;
+extern struct Unk02154350 data_02154350;

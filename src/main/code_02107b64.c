@@ -44,6 +44,7 @@
 #include "main/code_02106ae0.h"
 #include "main/code_021074c4.h"
 #include "screen_data_unpack.h"
+#include "sin_cos_table.h"
 
 void func_02108154(struct Unk02107f2c *a0) {
     a0->mUnk_14 = 1;

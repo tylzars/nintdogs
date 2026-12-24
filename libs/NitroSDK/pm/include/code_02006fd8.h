@@ -258,7 +258,6 @@ void func_02007c78(struct Unk0214d758 *a0, s32 a1);
 void func_02007d14(struct Unk0214d758 *a0);
 void func_02007d78(struct Unk0214d758 *a0);
 
-void func_020080c8(struct Unk020138fcB *a0);
 extern s32 (*data_02138450[])();
 
 struct Unk020138fcB;
@@ -301,8 +300,6 @@ extern struct Unk021384d4 data_021384d4;
 extern struct Unk021384ec data_021384ec;
 extern s32 (*data_021384c8[])();
 extern s32 (*data_021384e0[])();
-
-void func_020080c8(struct Unk020138fcB *a0);
 
 extern s32 (*data_021384a4[])();
 extern s32 (*data_021384b0[])();

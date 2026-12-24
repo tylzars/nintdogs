@@ -7,6 +7,7 @@
 #include "code_0200658c.h"
 #include "code_02080ca4.h"
 #include "fixed_divide_and_square_root.h"
+#include "sin_cos_table.h"
 
 s32 func_02094814(struct Unk021545d8 *a0, s16 *a1, struct Unk020940a0 *a2, s32 a3, s16 a4) {
     s32 v1;

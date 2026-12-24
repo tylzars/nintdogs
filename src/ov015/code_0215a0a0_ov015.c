@@ -30,6 +30,7 @@
 #include "main/code_020c9720.h"
 #include "main/code_020ca3a8.h"
 #include "main/code_020ca670.h"
+#include "sin_cos_table.h"
 
 const u8 data_ov015_0215ab28[16] = "VRsky_a";
 Vec3s16 data_ov015_0215ab48 = {-4096, 0, 0};

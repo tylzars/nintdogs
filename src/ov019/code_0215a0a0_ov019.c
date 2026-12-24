@@ -20,6 +20,7 @@
 #include "main/code_020ca3a8.h"
 #include "main/code_020ca670.h"
 #include "ov019/code_0215aa54.h"
+#include "sin_cos_table.h"
 
 void func_ov019_0215a0a0(struct Unkov019_0215a0a0 *a0) {
     struct Unkov019_0215a0a0Y *v1;

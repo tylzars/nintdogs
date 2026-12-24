@@ -414,5 +414,3 @@ void func_ov028_0215ad58(void) {
     }
     func_ov028_0215bc1c();
 }
-
-struct Unkov028_0215c030 *data_ov028_0215c030;

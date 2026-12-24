@@ -10,6 +10,7 @@
 #include "ov006/code_0215c4a4.h"
 #include "ov006/code_02160088.h"
 #include "code_020142a4.h"
+#include "sin_cos_table.h"
 
 static inline void func_ov006_0215b438_inline(Vec3 *a0, s32 x, s32 y, s32 z) {
     a0->x = x;

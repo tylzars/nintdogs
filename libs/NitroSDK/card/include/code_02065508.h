@@ -26,3 +26,5 @@ void func_02065cc0(void);
 void func_02065d48(void);
 void func_02065d54(u32 a0, u32 a1, u8 *a2, u32 a3, void (*a4)(void *), void *a5, s32 a6);
 void func_02065e7c(void *a0);
+
+extern s32 data_0214f200;

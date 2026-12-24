@@ -40,6 +40,7 @@
 #include "main/code_02108968.h"
 #include "main/code_02108470.h"
 #include "registers.h"
+#include "sin_cos_table.h"
 
 void func_0210625c(struct Unk02106454X *a0) {
     struct Unk0215a028 *v1;

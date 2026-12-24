@@ -10,12 +10,11 @@
 #include "fifo_callback_and_command_translation.h"
 #include "thread_creation_and_scheduling.h"
 
-CardCommandArg data_0214ea80;
+CardCommandArg data_0214ea80 __attribute__((aligned(32)));
 u8 data_0214eac0[352];
 
 struct Unk0214ec20 gAccessState;
 s32 data_0214ea60;
-s32 data_0214f200;
 
 void func_020652b4(void) {
     struct Unk0214ec20 *const v1 = &gAccessState;
@@ -36,7 +35,7 @@ void func_020652b4(void) {
     v1->mUnk_10 = 0;
     v1->mUnk_d4 = 0;
     v1->mUnk_38 = ACCESS_TASK_THREAD_PRIORITY;
-    CreateThread(&v1->mUnk_3c, func_02065598, 0, &data_0214f200, 0x400, v1->mUnk_38);
+    CreateThread(&v1->mUnk_3c, func_02065598, 0, gAccessState.mUnk_1e0 + 0x400, 0x400, v1->mUnk_38);
     OS_WakeupThreadDirect(&v1->mUnk_3c);
     PXI_SetFifoRecvCallback(CARD_PXI_TAG, func_020655ec);
     if (*(vu16 *) 0x27ffc40 == 2) {

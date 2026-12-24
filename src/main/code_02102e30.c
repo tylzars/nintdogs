@@ -10,6 +10,7 @@
 #include "main/code_020fc540.h"
 #include "main/code_020fc3f4.h"
 #include "main/code_020fbc5c.h"
+#include "sin_cos_table.h"
 
 void func_0210309c(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, u16 a6, s32 a7, s32 a8) {
     struct Unk02006cb4 *v1;

@@ -19,6 +19,7 @@
 #include "matrix_4x3_basic_2.h"
 #include "ov008/code_0215a0a0_ov008.h"
 #include "ov011/code_0215a0a0_ov011.h"
+#include "sin_cos_table.h"
 
 struct Unkov011_0215b3c4B *data_ov011_0215b3c4;
 

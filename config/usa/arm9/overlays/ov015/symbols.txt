@@ -10,7 +10,7 @@ data_ov015_0215ab28 kind:data(any) addr:0x0215ab28
 data_ov015_0215ab40 kind:data(any) addr:0x0215ab40
 data_ov015_0215ab48 kind:data(any) addr:0x0215ab48
 data_ov015_0215ab50 kind:data(any) addr:0x0215ab50
-@3808 kind:data(any) addr:0x0215ab5c local
+@3577 kind:data(any) addr:0x0215ab5c local
 data_ov015_0215ab68 kind:data(any) addr:0x0215ab68
 data_ov015_0215ab80 kind:bss addr:0x0215ab80
 data_ov015_0215ab84 kind:bss addr:0x0215ab84
