@@ -2,14 +2,26 @@
 
 #include "types.h"
 #include "code_0200347c.h"
+#include "code_02063de0.h"
+#include "thread_creation_and_scheduling.h"
 
 struct Unk0209a128;
+struct Unk0213d1b0;
+struct Unk0213d1bc;
 struct Unk020cd6bc;
 struct Unk020cf098;
 struct Unk020cf4e4;
 struct Unk020d0010;
 struct Unk020d0298;
 struct Unk021482b8;
+
+struct Unk0213d1b0 {
+    /* 0 */ s16 mUnk_00[5];
+};
+
+struct Unk0213d1bc {
+    /* 0 */ s16 mUnk_00[3][3];
+};
 
 struct Unk0209a128 {
     /* 000 */ u16 mUnk_00;
@@ -96,19 +108,19 @@ struct Unk020cf4e4 {
     /* 3 */ s8 mUnk_03;
 };
 
-extern u8 data_0213d1b0[];
-extern u8 data_0213d1bc[];
+extern struct Unk0213d1b0 data_0213d1b0;
+extern struct Unk0213d1bc data_0213d1bc;
 extern struct Unk021482b8 data_021482b8[];
-extern u8 data_02154f08[];
+extern OSMessage data_02154f08[];
 extern s32 data_02154f0c;
-extern u8 data_02154f10[];
-extern u8 data_02154f14[];
-extern u8 data_02154f18[];
-extern u8 data_02154f2c[];
-extern u8 data_02154f40[];
-extern u8 data_02154f54[];
+extern OSMessage data_02154f10[];
+extern OSMessage data_02154f14[];
+extern OSMessageQueue data_02154f18;
+extern OSMessageQueue data_02154f2c;
+extern OSMessageQueue data_02154f40;
+extern OSThread data_02154f54;
 extern s32 data_021555e8;
-extern u8 data_021555ec[];
+extern u32 data_021555ec;
 
 s32 func_02099940(void);
 s32 func_02099984(void);

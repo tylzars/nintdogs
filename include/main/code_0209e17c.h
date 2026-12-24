@@ -54,10 +54,10 @@ struct Unk0209ff1cZ {
 };
 
 struct Unk0209ff1cX {
-    /* 0000 */ struct Unk0209ff1cZ mUnk_00[2];
+    /* 0000 */ s32 (*mUnk_00)();
     /* 0004 */ struct Unk0209ff1cY mUnk_04;
     /* 0014 */ s32 mUnk_14;
-    /* 0018 */ u8 mUnk_18[0x20];
+    /* 0018 */ u16 mUnk_18[16];
     /* 0038 */ s32 mUnk_38;
     /* 003c */ s32 mUnk_3c;
     /* 0040 */ s32 mUnk_40;

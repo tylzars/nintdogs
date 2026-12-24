@@ -104,7 +104,7 @@ void func_ov007_0215b2ec(struct Unk020bfe18 *a0) {
                 v10 = func_020c0828();
                 v10->mUnk_06 = func_020bfb34();
             }
-            if (func_020c0088((s32(*)()) func_ov007_0215a9cc, &b2) != 0) {
+            if (func_020c0088(func_ov007_0215a9cc, &b2) != 0) {
                 return;
             }
             v11 = b2;
@@ -204,7 +204,7 @@ void func_ov007_0215b0f4(struct Unk020bfbe8 *a0) {
         return;
     }
     data_ov007_0215e7e0->mUnk_58 = 0x384;
-    func_020c01fc((s32(*)()) func_ov007_0215ae5c, b0);
+    func_020c01fc(func_ov007_0215ae5c, b0);
 }
 
 void func_ov007_0215ae5c(struct Unk020be218 *a0) {
@@ -358,7 +358,7 @@ void func_ov007_0215a9cc(struct Unk020bde30 *a0) {
                             v7 = func_020c0828();
                             v7->mUnk_06 = func_020bfb34();
                         }
-                        if (func_020c0088((s32(*)()) func_ov007_0215a9cc, &b6) == 0) {
+                        if (func_020c0088(func_ov007_0215a9cc, &b6) == 0) {
                             v8 = b6;
                             v9 = (struct Unkov007_0215a9ccY *) data_ov007_0215e7e0;
                             if (v9->mUnk_34 != 1) {
@@ -400,7 +400,7 @@ void func_ov007_0215a9cc(struct Unk020bde30 *a0) {
                         v14 = func_020c0828();
                         v14->mUnk_06 = func_020bfb34();
                     }
-                    if (func_020c0088((s32(*)()) func_ov007_0215a9cc, &b2) != 0) {
+                    if (func_020c0088(func_ov007_0215a9cc, &b2) != 0) {
                         return;
                     }
                     v15 = b2;
@@ -436,7 +436,7 @@ void func_ov007_0215a9cc(struct Unk020bde30 *a0) {
                         v19 = func_020c0828();
                         v19->mUnk_06 = func_020bfb34();
                     }
-                    if (func_020c0088((s32(*)()) func_ov007_0215a9cc, &b8) != 0) {
+                    if (func_020c0088(func_ov007_0215a9cc, &b8) != 0) {
                         return;
                     }
                     v20 = b8;

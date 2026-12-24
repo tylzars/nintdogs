@@ -251,7 +251,7 @@ void func_ov004_0216caec(struct Unkov004_0216d678 *a0) {
                 }
             }
             func_ov004_0216caec_inline5(&b356, 0x200);
-            func_020bd018((struct Unk020bcfb0 *) a0->mUnk_88, i, (u8 *) &b356);
+            func_020bd018((struct Unk020bcfb0 *) a0->mUnk_88, i, &b356);
         }
         if (a0->mUnk_e0 == 0 && func_ov004_0216c5e0() != 0) {
             func_0202818c((struct Unk0202818cW *) v1);

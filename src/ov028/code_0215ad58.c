@@ -319,7 +319,7 @@ void func_ov028_0215b2f4(struct Unk020bfbe8 *a0) {
     if (func_020bfbe8(a0) == 0) {
         return;
     }
-    func_020c01fc((s32(*)()) func_ov028_0215b180, b0);
+    func_020c01fc(func_ov028_0215b180, b0);
 }
 
 // non-matching: size: 16 bytes smaller (0x164 vs 0x174); 30 words differ (first +0x28)

@@ -9,6 +9,7 @@ struct Unk020a3c68Y;
 struct Unk020a3c68Z;
 struct Unk020a3cacY;
 struct Unk020a3cacZ;
+struct Unk020a3e2c;
 struct Unk020a42c0;
 struct Unk020edc34;
 
@@ -30,6 +31,17 @@ struct Unk020a3cacY {
     /* ec */ struct Unk020a3cacZ mUnk_ec[1];
 };
 
+struct Unk020a3e2c {
+    /* 0000 */ u8 pad_00[0x68];
+    /* 0068 */ s16 mUnk_68[16];
+    /* 0088 */ s32 mUnk_88;
+    /* 008c */ s32 mUnk_8c;
+    /* 0090 */ s32 mUnk_90;
+    /* 0094 */ s32 mUnk_94;
+    /* 0098 */ u8 pad_98[0x1c78];
+    /* 1d10 */ s32 mUnk_1d10;
+};
+
 struct Unk020a42c0 {
     /* 00 */ u8 pad_00[0x90];
     /* 90 */ s32 mUnk_90;
@@ -46,6 +58,6 @@ void func_020a3d8c(void);
 void func_020a3db8(void);
 void func_020a3dc8(void);
 void func_020a3dcc(struct Unk0209dc18 *a0);
-void func_020a3e2c(s32 a0);
+void func_020a3e2c(struct Unk020a3e2c *a0);
 void func_020a42c0(struct Unk020a42c0 *a0);
 void func_020a42e0(void);

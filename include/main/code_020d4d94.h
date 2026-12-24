@@ -5,7 +5,6 @@
 struct Unk0207d42cB;
 struct Unk020d4d94;
 struct Unk020d4e8c;
-struct Unk02156ec0;
 struct Unk02159e68B;
 struct Unk02159e6c;
 
@@ -78,7 +77,7 @@ void func_020d5610(struct Unk0207d42cB **a0);
 void func_020d5698(void);
 void func_020d569c(s32 *a0, s32 a1);
 void func_020d56f0(void);
-struct Unk02156ec0 *func_020d5730(void);
+void func_020d5730(void);
 void func_020d57d4(void);
 s32 func_020d57f4(struct Unk02159e6c *a0);
 void func_020d5978(struct Unk0207d42cB **a0, s32 *a1, s32 a2);

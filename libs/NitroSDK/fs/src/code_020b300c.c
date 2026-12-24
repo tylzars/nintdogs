@@ -273,7 +273,7 @@ void func_020b34c8(struct Unk020b34c8 *a0, s32 a1) {
         func_ov006_0216018c((struct Unkov006_0216018c *) b0);
         func_020b2a54(v1, (struct Unk02067cbc *) b12);
         VEC_Subtract((Vec3 *) b0, (Vec3 *) b12, (Vec3 *) b24);
-        func_020c2c3c((struct Unk0206ab00 *) b24, 0x1e000);
+        func_020c2c3c((Vec3 *) b24, 0x1e000);
         func_01ff832c(0x800, (Vec3 *) b24, (Vec3 *) b12, (Vec3 *) &a0->mUnk_0c);
     } else {
         a0->mUnk_0c = ((struct Unk020b34c8Z *) func_0200c488(0, 0))->mUnk_08;

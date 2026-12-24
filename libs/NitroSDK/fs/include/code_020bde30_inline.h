@@ -1,0 +1,82 @@
+#pragma once
+
+#include "types.h"
+#include "code_020bd3bc.h"
+#include "code_020bde30.h"
+#include "code_020bf6c4.h"
+#include "code_020c0278.h"
+
+static inline u16 func_020bdc54_inline(u16 a0) {
+    s32 v1;
+    u16 b4;
+
+    v1 = func_020bfa64();
+    if (v1 == 0x8000) {
+        return 3;
+    }
+    if (v1 == 0) {
+        return 0x15;
+    }
+    while (((1 << a0 - 1) & v1) == 0) {
+        a0++;
+        if (a0 > 16) {
+            return 0x16;
+        }
+    }
+    func_020bfa74((void (*)()) func_020be518, a0, &b4);
+    return b4;
+}
+
+static inline void func_020bdc54_inline2(void) {
+    u16 v1;
+
+    data_02155660->mUnk_3c = 0;
+    data_02155660->mUnk_3e = 0x65;
+    v1 = func_020bdc54_inline(1);
+    if (v1 == 0x16) {
+        func_020bd9bc_inline(v1, 0x1e);
+        return;
+    }
+    if (v1 == 2) {
+        return;
+    }
+    func_020bd9bc_inline(v1, 0x1e);
+}
+
+static inline void func_020bde30_inline(void) {
+    struct Unk02155680 *v1;
+    u16 b0;
+
+    data_02155660->mUnk_3c = func_020bfba4(data_02155660->mUnk_3c);
+    func_020bf9a8(data_02155660->mUnk_3c);
+    if (data_02155660->mUnk_40 == 1) {
+        v1 = func_020c0828();
+        v1->mUnk_06 = func_020bfb34();
+    }
+    if (func_020c0088(func_020bde30, &b0) != 0) {
+        return;
+    }
+    func_020bd9bc_inline(b0, 0xa);
+}
+
+static inline void func_020bde30_inline3(void) {
+    u8 b0[2];
+
+    func_020c002c(func_020bdc54, b0);
+}
+
+static inline s32 func_020bde30_inline2(void) {
+    u8 b0[4];
+
+    if (data_02155660->mUnk_40 != 0 && data_02155660->mUnk_50 <= 0) {
+        data_02155660->mUnk_48++;
+        if (data_02155660->mUnk_48 > data_02155660->mUnk_4a) {
+            data_02155660->mUnk_48 = 0;
+            data_02155660->mUnk_24 = 2;
+            data_02155660->mUnk_54 = 0;
+            func_020bde30_inline3();
+            return 1;
+        }
+    }
+    return 0;
+}

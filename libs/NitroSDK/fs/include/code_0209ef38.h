@@ -6,11 +6,8 @@
 
 struct Unk0209ef38;
 struct Unk0209f2e0;
-struct Unk0209f304S;
 struct Unk0209f304T;
-struct Unk0209f304U;
 struct Unk0209f304V;
-struct Unk0209f304W;
 struct Unk0209f304X;
 struct Unk0209f304Y;
 struct Unk0209f304Z;
@@ -35,23 +32,8 @@ struct Unk0209f2e0 {
     /* 4 */ s32 mUnk_04;
 };
 
-struct Unk0209f304S {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ u16 mUnk_04;
-};
-
 struct Unk0209f304T {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ u16 mUnk_04;
-};
-
-struct Unk0209f304U {
-    /* 0 */ u16 mUnk_00[1];
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ u16 mUnk_04;
-    /* 6 */ u8 pad_06[0x2];
+    /* 0 */ u16 mUnk_00[3];
 };
 
 struct Unk0209f304V {
@@ -59,11 +41,6 @@ struct Unk0209f304V {
     /* 88 */ NNSG2dBinaryFileHeader *mUnk_88;
     /* 8c */ Unk02085d14 *mUnk_8c;
     /* 90 */ struct Unk0214cf5cB *mUnk_90;
-};
-
-struct Unk0209f304W {
-    /* 0 */ u16 mUnk_00[1];
-    /* 2 */ u16 mUnk_02;
 };
 
 struct Unk0209f304X {
@@ -112,7 +89,7 @@ struct Unk0209f998 {
 
 extern struct Unk0209f304T data_0213de60;
 extern s16 data_0213de68[];
-extern struct Unk0209f304S data_0213de70;
+extern struct Unk0209f304T data_0213de70;
 extern u8 data_0213deac[];
 extern u8 data_0213decc[];
 extern u8 data_0213deec[];

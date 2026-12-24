@@ -442,15 +442,12 @@ void func_020d5c40(void) {
 }
 
 void func_020d5c08(void) {
-    void *v1;
-
     func_020d2d84();
     func_02089388();
-    v1 = data_02159e6c;
-    if (v1 != 0) {
-        v1 = func_020d5730();
+    if (data_02159e6c != 0) {
+        func_020d5730();
     }
-    func_020c089c(v1);
+    func_020c089c();
 }
 
 void func_020d5bfc(void) {

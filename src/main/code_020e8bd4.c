@@ -98,7 +98,7 @@ void func_020e95bc(struct Unk0203b934_108 *a0) {
                     a0->mUnk_104 = v8->mUnk_260c;
                     break;
                 default:
-                    v10 = (struct Unk020e95bcB *) (func_020c260c(v3));
+                    v10 = (struct Unk020e95bcB *) (func_020c260c((struct Unk021249c8 *) v3));
                     v11 = v10->mUnk_01;
                     a0->mUnk_104.mUnk_00 = v10->mUnk_00;
                     a0->mUnk_104.mUnk_02 = v11;
@@ -106,7 +106,7 @@ void func_020e95bc(struct Unk0203b934_108 *a0) {
             }
             a0->mUnk_102 = 2;
             func_020d2c64(2, 0xce7, 0, (s32(*)())(func_020ea260), 0);
-            func_020c2648((s32) v3);
+            func_020c2648((struct Unk021249c8 *) v3);
             func_020e0c84(a0);
             func_0208d438(0x1d, 0x7f);
             return;

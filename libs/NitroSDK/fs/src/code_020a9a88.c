@@ -33,7 +33,7 @@
 #include "main/code_020dbb00.h"
 
 void func_020aa550(struct Unk021249c8 *a0) {
-    s32 v1;
+    struct Unk020bcfb0 *v1;
     s16 v2;
     s32 v3;
     struct Unk02027f7c *v4;
@@ -41,7 +41,7 @@ void func_020aa550(struct Unk021249c8 *a0) {
     struct Unk020bcfb0 *v6;
     u8 b0[12];
 
-    v1 = (s32) a0->mUnk_214;
+    v1 = (struct Unk020bcfb0 *) a0->mUnk_214;
     func_02044980(a0->mUnk_8c.mUnk_10);
     v3 = 0;
     for (v2 = 0; v2 < 3; v2++) {
@@ -68,7 +68,7 @@ void func_020aa550(struct Unk021249c8 *a0) {
     }
     for (v2 = 0; v2 < 3; v2++) {
         v4 = func_01ffdb08(v2);
-        if (v4 && v2 != a0->mUnk_8c.mUnk_0c && func_020bc938((struct Unk020bc938 *) v1, v2, data_0213e9dc) &&
+        if (v4 && v2 != a0->mUnk_8c.mUnk_0c && func_020bc938(v1, v2, data_0213e9dc) &&
             func_020344e8((struct Unk020344e8 *) v4) && func_02034208((struct Unk02027f7c *) v4)) {
             switch (a0->mUnk_8c.mUnk_04) {
                 case 3:
@@ -173,10 +173,10 @@ void func_020aa218(struct Unk021249c8 *a0) {
     func_020a9734(v1, b8, data_0213e9ec, data_0213e9e8, data_0213e9e4, (struct Unk0206ab00 *) b32);
     if (v2->mUnk_1c == 0) {
         func_020bd018(v2, 0, b32);
-        func_020bd010((struct Unk020bd010 *) v2, 0);
+        func_020bd010(v2, 0);
     } else {
         func_020bd018(v2, 3, b32);
-        func_020bd010((struct Unk020bd010 *) v2, 1);
+        func_020bd010(v2, 1);
     }
     func_0208b948(&a0->mUnk_190, 4, VEC_Mag((Vec3 *) b32));
     func_02044838(func_020afbc4(a0));

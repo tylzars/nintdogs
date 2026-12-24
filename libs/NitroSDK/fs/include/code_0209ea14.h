@@ -3,7 +3,6 @@
 #include "types.h"
 
 struct Unk0209ea14Y;
-struct Unk0209ea14Z;
 struct Unk0209eec0Z;
 struct Unk020fd6e4;
 struct Unk020fd6e4B;
@@ -15,21 +14,6 @@ struct Unk0209ea14Y {
     /* 2 */ u16 mUnk_02;
     /* 4 */ u16 mUnk_04;
     /* 6 */ u16 mUnk_06;
-};
-
-struct Unk0209ea14Z {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u16 mUnk_0a;
-    /* 0c */ u16 mUnk_0c;
-    /* 0e */ u16 mUnk_0e;
-    /* 10 */ u16 mUnk_10;
-    /* 12 */ u16 mUnk_12;
-    /* 14 */ u16 mUnk_14;
-    /* 16 */ u16 mUnk_16;
 };
 
 struct Unk0209eec0Z {

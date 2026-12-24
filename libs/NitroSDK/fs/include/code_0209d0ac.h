@@ -4,12 +4,12 @@
 #include "code_02085d14.h"
 
 struct Unk02085ce8;
+struct Unk0209b9fcZ;
 struct Unk0209ba74;
 struct Unk0209d0acT;
 struct Unk0209d0acU;
 struct Unk0209d0acV;
 struct Unk0209d0acW;
-struct Unk0209d0acX;
 struct Unk0209d5f8;
 struct Unk0209d824Z;
 struct Unk0209d90cY;
@@ -86,13 +86,13 @@ struct Unk0209dc18 {
 
 extern u8 data_0213ddc0[];
 
-void func_0209d0ac(struct Unk0209d0acX *a0, Unk02085d14 *a1, struct Unk020f240cT *a2, struct Unk02085ce8 *a3);
+void func_0209d0ac(struct Unk0209ba74 *a0, Unk02085d14 *a1, struct Unk020f240cT *a2, struct Unk02085ce8 *a3);
 void func_0209d5f8(struct Unk0209d5f8 *a0);
 s32 func_0209d6c4(struct Unk0209ba74 *a0);
 struct Unk020ed624Y *func_0209d824(s32 a0, s32 a1);
 void func_0209d90c(struct Unk0209d90cY *a0);
 void func_0209da34(struct Unk0209da34Z *a0);
 void func_0209da90(void);
-void func_0209db9c(s32 a0);
+void func_0209db9c(struct Unk0209b9fcZ *a0);
 void func_0209dc14(void);
 void func_0209dc18(struct Unk0209dc18 *a0);

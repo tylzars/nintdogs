@@ -35,10 +35,10 @@ struct Unk020aa380Z {
 
 struct Unk020bcfb0 {
     /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
+    /* 04 */ Vec3 *mUnk_04;
+    /* 08 */ Vec3 *mUnk_08;
     /* 0c */ s32 *mUnk_0c;
-    /* 10 */ s32 mUnk_10;
+    /* 10 */ Vec3 *mUnk_10;
     /* 14 */ s32 mUnk_14;
     /* 18 */ s32 mUnk_18;
     /* 1c */ s32 mUnk_1c;

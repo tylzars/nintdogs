@@ -14,11 +14,11 @@
 #include "tick_counter_and_alarm_init.h"
 
 // non-matching: order: 12 words differ (first +0x2c)
-s32 func_020c01fc(s32 (*a0)(), void *a1) {
+s32 func_020c01fc(void (*a0)(), void *a1) {
     s32 v1;
 
     v1 = OS_DisableInterrupts();
-    if (func_020c05c8(data_02140b54, (s32(*)()) func_020649bc, a0, a1) == 0) {
+    if (func_020c05c8(data_02140b54, func_020649bc, a0, a1) == 0) {
         OS_RestoreInterrupts(v1);
         return 0;
     }
@@ -46,7 +46,7 @@ s32 func_020c0178(struct Unk020be218 *a0) {
 }
 
 // non-matching: pool, order: 24 words differ (first +0x54)
-s32 *func_020c0088(s32 (*a0)(), u16 *a1) {
+s32 func_020c0088(void (*a0)(), u16 *a1) {
     s32 v1;
     s32 v2;
 
@@ -65,7 +65,7 @@ s32 *func_020c0088(s32 (*a0)(), u16 *a1) {
             }
             data_0215567c = 1;
             OS_RestoreInterrupts(v1);
-            return (s32 *) 1;
+            return 1;
         }
         *a1 = 0x15;
         OS_RestoreInterrupts(v1);
@@ -76,17 +76,17 @@ s32 *func_020c0088(s32 (*a0)(), u16 *a1) {
     return 0;
 }
 
-s32 *func_020c0050(struct Unk020bde30 *a0) {
+s32 func_020c0050(struct Unk020bde30 *a0) {
     if (a0->mUnk_02 == 0) {
         data_0215567c = 0;
         gMultiBootParentActive = 7;
-        return (s32 *) 1;
+        return 1;
     }
     return 0;
 }
 
-s32 *func_020c002c(void (*a0)(), void *a1) {
-    return func_020c05c8(data_02140b48, WM_EndScan, (s32(*)()) a0, a1);
+s32 func_020c002c(void (*a0)(), void *a1) {
+    return func_020c05c8(data_02140b48, WM_EndScan, a0, a1);
 }
 
 s32 func_020bfff4(struct Unk020bfff4 *a0) {
@@ -139,7 +139,7 @@ s32 func_020bfe50(void (*a0)(), void *a1) {
     s32 v1;
 
     v1 = OS_DisableInterrupts();
-    if (func_020c05c8(data_02140b3c, WM_Reset, (s32(*)()) a0, a1) == 0) {
+    if (func_020c05c8(data_02140b3c, WM_Reset, a0, a1) == 0) {
         OS_RestoreInterrupts(v1);
         return 0;
     }
@@ -274,7 +274,7 @@ s32 func_020bfa64(void) {
     return data_02155668;
 }
 
-void func_020bfa14(s32 a0, u8 *a1) {
+void func_020bfa14(s32 a0, void *a1) {
     s32 v1;
 
     MIi_CpuCopy32(a1, &data_021556a0, 0x40);

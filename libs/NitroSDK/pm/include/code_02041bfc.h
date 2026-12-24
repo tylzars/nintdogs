@@ -245,7 +245,7 @@ struct Unkov006_02161328D {
 };
 
 s32 MTX_RotX43_(void *a0, s32 a1, s32 a2);
-s32 MTX_RotZ43_(u8 *a0, s32 a1, s32 a2);
+s32 MTX_RotZ43_(void *a0, s32 a1, s32 a2);
 extern u8 data_02139a64[];
 extern u8 data_0213aa1c[];
 

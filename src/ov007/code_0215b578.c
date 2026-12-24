@@ -130,7 +130,7 @@ void func_ov007_0215be24(void) {
 }
 
 // non-matching: size: 4 bytes smaller (0x80 vs 0x84); 9 words differ (first +0x8)
-s32 *func_ov007_0215bda0(void) {
+s32 func_ov007_0215bda0(void) {
     struct Unkov007_0215e7e0 *v1;
     u8 b0[4];
 
@@ -478,7 +478,7 @@ void func_ov007_0215b578(struct Unk020c046c *a0) {
                 v16 = func_020c0828();
                 v16->mUnk_06 = func_020bfb34();
             }
-            if (func_020c0088((s32(*)()) func_ov007_0215a9cc, &b2) != 0) {
+            if (func_020c0088(func_ov007_0215a9cc, &b2) != 0) {
                 return;
             }
             v17 = b2;

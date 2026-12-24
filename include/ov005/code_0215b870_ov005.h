@@ -7,13 +7,13 @@ struct Unkov005_02164960;
 struct Unkov005_02164960B;
 
 struct Unkov005_02164960 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
+    /* 0 */ Vec3 *mUnk_00;
+    /* 4 */ Vec3 *mUnk_04;
     /* 8 */ s32 *mUnk_08;
 };
 
 struct Unkov005_02164960B {
-    /* 0 */ s32 mUnk_00;
+    /* 0 */ Vec3 *mUnk_00;
     /* 4 */ s32 mUnk_04;
     /* 8 */ s32 mUnk_08;
 };

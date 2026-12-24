@@ -545,10 +545,10 @@ s32 func_02080fe4(struct Unk02080fe4Z a0) {
     return 2;
 }
 
-s32 func_02080f80(s32 a0, s32 a1, void *a2) {
+s32 func_02080f80(const void *a0, s32 a1, void *a2) {
     s32 b0;
 
-    MI_CpuCopy8((void *) (a0 + 8), &b0, 4);
+    MI_CpuCopy8((const u8 *) a0 + 8, &b0, 4);
     if (b0 != a1) {
         return 0;
     }

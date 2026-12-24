@@ -508,7 +508,7 @@ void func_020a54c0(void) {
             func_020b8708((struct Unk020b8708Z *) (&v1->mUnk_144), 4);
             return;
         case 5:
-            func_020bc328((s32 *) (&v1->mUnk_1b4), 4);
+            func_020bc328((struct Unk02155638 *) &v1->mUnk_1b4, 4);
             return;
         case 6:
             func_020bc448(v1->mUnk_1f0, 4);
@@ -517,7 +517,7 @@ void func_020a54c0(void) {
             func_020bd1d8(&v1->mUnk_21c, 4);
             return;
         case 8:
-            func_020c2d14((s32) (&v1->mUnk_27c), 4);
+            func_020c2d14(&v1->mUnk_27c, 4);
             return;
         case 9:
             func_020c1cf0(v1->mUnk_2c4, 4);

@@ -409,7 +409,7 @@ struct Unk02085b48Y {
 
 extern u8 data_0212930c[];
 
-s32 func_02080f80(s32 a0, s32 a1, void *a2);
+s32 func_02080f80(const void *a0, s32 a1, void *a2);
 s32 func_02080fe4();
 void func_02081118(s32 a0, struct Unk02081174 *a1);
 void func_02081130(struct Unk0215a070 *a0);

@@ -44,7 +44,7 @@ void func_020b9644(struct Unk020b9644Y *a0, s32 a1) {
     a0->mUnk_44 = 0;
     a0->mUnk_50 = 0x3c;
     a0->mUnk_54 = a0->mUnk_0c;
-    func_020bb8e0((struct Unk020b95e0 *) a0);
+    func_020bb8e0((struct Unk020b89fc *) a0);
 }
 
 // non-matching: size: 4 bytes larger (0x68 vs 0x64); 5 words differ (first +0x20)
@@ -57,7 +57,7 @@ void func_020b95e0(struct Unk020b95e0Y *a0) {
     a0->mUnk_44 = 0;
     a0->mUnk_50 = 0x3c;
     a0->mUnk_54 = a0->mUnk_0c;
-    func_020bb8e0((struct Unk020b95e0 *) a0);
+    func_020bb8e0((struct Unk020b89fc *) a0);
 }
 
 void func_020b95d0(struct Unk020b89fc *a0, s32 a1, s32 a2, s32 a3) {

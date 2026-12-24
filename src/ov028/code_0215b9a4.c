@@ -141,7 +141,7 @@ s32 func_ov028_0215bbac(void) {
     return func_020c0354(func_ov028_0215b684, 2, (u16 *) b0);
 }
 
-s32 *func_ov028_0215bb5c(void) {
+s32 func_ov028_0215bb5c(void) {
     struct Unkov028_0215c030 *v1;
     u8 b0[4];
 

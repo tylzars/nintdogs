@@ -121,7 +121,8 @@ struct Unk02102c34X {
     /* 1c */ s32 mUnk_1c;
     /* 20 */ u16 mUnk_20;
     /* 22 */ u16 mUnk_22;
-    /* 24 */ u8 pad_24[0x24];
+    /* 24 */ u8 pad_24[0x20];
+    /* 44 */ s32 mUnk_44;
     /* 48 */ struct Unk020ff5e8Y mUnk_48[0x12];
     /* 288 */ u8 pad_288[0xc];
 };

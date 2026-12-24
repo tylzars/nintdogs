@@ -3,7 +3,7 @@
 #include "types.h"
 
 struct Unk0209c42cX;
-struct Unk0209c42cY;
+struct Unk0209ba74;
 struct Unk0209d5f8;
 struct Unk0209d5f8B;
 
@@ -29,4 +29,4 @@ struct Unk0209d5f8 {
     /* 1cc0 */ struct Unk0209d5f8B mUnk_1cc0;
 };
 
-void func_0209c42c(struct Unk0209c42cY *a0);
+void func_0209c42c(struct Unk0209ba74 *a0);

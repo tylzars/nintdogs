@@ -323,13 +323,13 @@ void func_020aa73c(struct Unk021249c8 *a0, u8 *a1, u8 *a2) {
     if (a1 != 0 && a2 != 0) {
         func_020bcfc0(v1, 0, a1);
         func_020bcfc0(v1, 3, a2);
-        func_020bd010((struct Unk020bd010 *) v1, 2);
+        func_020bd010(v1, 2);
     } else if (a1 != 0) {
         func_020bcfc0(v1, 0, a1);
-        func_020bd010((struct Unk020bd010 *) v1, 0);
+        func_020bd010(v1, 0);
     } else if (a2 != 0) {
         func_020bcfc0(v1, 3, a2);
-        func_020bd010((struct Unk020bd010 *) v1, 1);
+        func_020bd010(v1, 1);
     }
     func_020bcf5c(v1);
     func_020bccdc(v1, data_0213e9d8, data_0213e9d4);
@@ -340,7 +340,7 @@ void func_020aa73c(struct Unk021249c8 *a0, u8 *a1, u8 *a2) {
             func_0208b948(&a0->mUnk_190, 0, VEC_Mag((Vec3 *) b0));
         }
     }
-    if (func_020bcaf0((struct Unk020bcaf0 *) v1, data_0213e9f8, func_020b1d6c(a0->mUnk_8c.mUnk_14, 0x1000)) != 0) {
+    if (func_020bcaf0(v1, data_0213e9f8, func_020b1d6c(a0->mUnk_8c.mUnk_14, 0x1000)) != 0) {
         v4 = (struct Unk020bcfb0 *) a0->mUnk_214;
         if (a0->mUnk_8c.mUnk_04 == 1) {
             func_020bd030(v4, 2, b12);

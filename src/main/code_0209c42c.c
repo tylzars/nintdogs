@@ -10,8 +10,8 @@
 #include "main/code_020ff1b4.h"
 #include "main/code_02102570.h"
 
-static inline s32 func_0209c42c_inline(struct Unk0209c42cY *a) {
-    struct Unk0209c42cZ *b = &a->mUnk_1cc0;
+static inline s32 func_0209c42c_inline(struct Unk0209ba74 *a) {
+    struct Unk0209ba74B *b = &a->mUnk_1cc0;
     s32 c = func_0209b034(func_020ff59c(b->mUnk_08, b->mUnk_0a), b->mUnk_00);
 
     if (b->mUnk_00 == 2) {
@@ -20,7 +20,7 @@ static inline s32 func_0209c42c_inline(struct Unk0209c42cY *a) {
     return a->mUnk_04 < 0x63 - a->mUnk_00 && a->mUnk_08 >= (a->mUnk_04 + 1) * c;
 }
 
-void func_0209c42c(struct Unk0209c42cY *a0) {
+void func_0209c42c(struct Unk0209ba74 *a0) {
     struct Unk021482b8 *v2;
     s32 v3;
     s32 v4;
@@ -32,12 +32,12 @@ void func_0209c42c(struct Unk0209c42cY *a0) {
     s32 j;
     s32 k;
     s32 l;
-    struct Unk0209c42cZ *v65;
+    struct Unk0209ba74B *v65;
     s32 *v66;
     struct Unk021482b8 *v67;
     s32 v72;
     struct Unk0209c42cX b8;
-    u8 b16[28];
+    u16 b16[14];
 
     v65 = &a0->mUnk_1cc0;
     v2 = func_020ff59c(v65->mUnk_08, v65->mUnk_0a);
@@ -169,12 +169,12 @@ void func_0209c42c(struct Unk0209c42cY *a0) {
         b8.mUnk_02 = n / 0xa % 0xa + 0x30;
         b8.mUnk_04 = n % 0xa + 0x30;
         b8.mUnk_06 = v57;
-        func_020f1d00(v57, a0->mUnk_34);
-        func_020f1a44(v57, data_02159eb4->mUnk_232c, a0->mUnk_34, a0->mUnk_36, &b8, 7);
+        func_020f1d00(v57, a0->mUnk_28[3].mUnk_00);
+        func_020f1a44(v57, data_02159eb4->mUnk_232c, a0->mUnk_28[3].mUnk_00, a0->mUnk_28[3].mUnk_02, &b8, 7);
         c = func_0209b034(v2, a0->mUnk_1cc0.mUnk_00);
-        func_0209ac14((struct Unk0209ac14Z *) b16, 0xc, c * a0->mUnk_04);
-        func_020f1d00(v57, a0->mUnk_30);
-        func_020f1a44(v57, data_02159eb4->mUnk_232c, a0->mUnk_30, a0->mUnk_32, b16, 7);
+        func_0209ac14(b16, 0xc, c * a0->mUnk_04);
+        func_020f1d00(v57, a0->mUnk_28[2].mUnk_00);
+        func_020f1a44(v57, data_02159eb4->mUnk_232c, a0->mUnk_28[2].mUnk_00, a0->mUnk_28[2].mUnk_02, b16, 7);
         switch (a0->mUnk_20) {
             case 0:
                 break;
