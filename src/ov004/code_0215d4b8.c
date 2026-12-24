@@ -3,7 +3,6 @@
 #include "main/code_020e8bd4.h"
 #include "ov004/code_0215a0a0_ov004.h"
 
-// non-matching: regs, order: 53 words differ (first +0x34)
 void func_ov004_0215d4b8(void) {
     struct Unkov004_0216e3c0B *v1;
     struct Unkov004_0216e3c0B *v2;
@@ -12,8 +11,6 @@ void func_ov004_0215d4b8(void) {
     struct Unkov004_0216e3c0B *v5;
     s32 v6;
     struct Unkov004_0216e3c0B *v7;
-    s32 v8;
-    s32 v9;
     s32 v10;
     s32 v11;
     struct Unkov004_0216e3c0B *v12;
@@ -32,12 +29,10 @@ void func_ov004_0215d4b8(void) {
         v6 = func_02067ca0(v3 << 0xc, 0x1e000);
         v7 = data_ov004_0216e3c0;
         v4 = 0;
-        v8 = v7->mUnk_14;
-        v9 = v7->mUnk_12;
-        v10 = v7->mUnk_18 - v8 << 0xc;
-        v11 = v7->mUnk_16 - v9 << 0xc;
-        v7->mUnk_36c4->mUnk_02 = (s32) (((s64) v6 * v11 + 0x800) >> 12) + (v9 << 0xc) + 0x800 >> 0xc;
-        data_ov004_0216e3c0->mUnk_36c4->mUnk_04 = (s32) (((s64) v6 * v10 + 0x800) >> 12) + (v8 << 0xc) + 0x800 >> 0xc;
+        v10 = (s32) (((s64) v6 * (v7->mUnk_18 - v7->mUnk_14 << 0xc) + 0x800) >> 12) + (v7->mUnk_14 << 0xc);
+        v11 = (s32) (((s64) v6 * (v7->mUnk_16 - v7->mUnk_12 << 0xc) + 0x800) >> 12) + (v7->mUnk_12 << 0xc);
+        v7->mUnk_36c4->mUnk_02 = v11 + 0x800 >> 0xc;
+        data_ov004_0216e3c0->mUnk_36c4->mUnk_04 = v10 + 0x800 >> 0xc;
     }
     if (v4 == 0) {
         return;
@@ -45,11 +40,11 @@ void func_ov004_0215d4b8(void) {
     data_ov004_0216e3c0->mUnk_20 = 0;
     v12 = data_ov004_0216e3c0;
     v13 = v12->mUnk_36c4;
-    if (v13->mUnk_08 <= 0 || v13->mUnk_00 != v12->mUnk_1c || v13->mUnk_01 != v12->mUnk_1d) {
-        v12->mUnk_00 = 0;
+    if (v13->mUnk_08 > 0 && v13->mUnk_00 == v12->mUnk_1c && v13->mUnk_01 == v12->mUnk_1d) {
+        v12->mUnk_12f0 = 0;
+        data_ov004_0216e3c0->mUnk_00 = 2;
+        data_ov004_0216e3c0->mUnk_36cc = 0;
         return;
     }
-    v12->mUnk_12f0 = 0;
-    data_ov004_0216e3c0->mUnk_00 = 2;
-    data_ov004_0216e3c0->mUnk_36cc = 0;
+    v12->mUnk_00 = 0;
 }

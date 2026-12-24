@@ -67,11 +67,18 @@ void func_020c4be4(void *a0) {
     func_020b95d0(a0, 0x12, v4->mUnk_8c.mUnk_0c, 4);
 }
 
-// non-matching: size: 4 bytes smaller (0x124 vs 0x128); 31 words differ (first +0x18)
+static inline void func_020c4abc_inline(struct Unk020c93d4 *a0) {
+    a0->mUnk_00 = 0;
+    a0->mUnk_08 = 0;
+    a0->mUnk_0c = 0;
+}
+
+// non-matching: size: strb stores of the two cleared bytes vs swpb; 4 bytes smaller (0x124 vs 0x128)
 void func_020c4abc(struct Unk020c4238 *a0, struct Unk0207d42cB **a1) {
     struct Unk0210c79c *v1;
     struct Unk020c4abc *v2;
     struct Unk020c93d4 *v3;
+    void *v4;
     u8 b0[64];
     u8 b64[64];
 
@@ -85,18 +92,16 @@ void func_020c4abc(struct Unk020c4238 *a0, struct Unk0207d42cB **a1) {
     func_0211a140(0x1f, a0);
     func_020ca9b8(a0, a1, 1);
     func_0205ece8(b0, 0x40, data_02140c34, a0->mUnk_1ec);
+    v4 = GetFileEntryByIndex(func_0207e0d0(b0), 0);
     v2 = a0->mUnk_74;
-    func_020c95fc((struct Unk020c95fcV *) v2, GetFileEntryByIndex(func_0207e0d0(b0), 0));
-    v2->mUnk_14.mUnk_00 = 0;
-    v2->mUnk_14.mUnk_08 = 0;
-    v2->mUnk_20 = 0;
+    func_020c95fc((struct Unk020c95fcV *) v2, v4);
+    func_020c4abc_inline((struct Unk020c93d4 *) &v2->mUnk_14);
     func_020ca970(a0, a1, 1);
     func_0205ece8(b64, 0x40, data_02140c44, a0->mUnk_1ec);
+    v4 = GetFileEntryByIndex(func_0207e0d0(b64), 0);
     v3 = a0->mUnk_7c;
-    func_020c93d4(v3, GetFileEntryByIndex(func_0207e0d0(b64), 0));
-    v3->mUnk_00 = 0;
-    v3->mUnk_08 = 0;
-    v3->mUnk_0c = 0;
+    func_020c93d4(v3, v4);
+    func_020c4abc_inline(v3);
 }
 
 void func_020c4ab0(struct Unk021249c8 *a0) {
@@ -190,17 +195,20 @@ void func_020c48c4(struct Unk021249c8 *a0, s32 a1) {
     func_020b0e44(a0, a1);
 }
 
-// non-matching: frame, regs, order: 16 words differ (first +0x88)
+static inline void func_020c471c_inline(Vec3 *a0, s32 a1, s32 a2, s32 a3) {
+    a0->x = a1;
+    a0->y = a2;
+    a0->z = a3;
+}
+
+static inline void func_020c471c_inline2(s32 a0, Vec3 *a1, struct Unk0215a054 *a2) {
+    func_01ff832c(-a0, a1, (Vec3 *) a2, (Vec3 *) a2);
+}
+
 void func_020c471c(struct Unk020a7400 *a0) {
     struct Unk0210d178B *v1;
     struct Unk020c38e4 *v2;
-    s32 v3;
-    s32 v4;
     s32 v5;
-    s32 v6;
-    s32 v7;
-    struct Unk0215a054 *v8;
-    struct Unk0215a054 *v9;
     struct Unk020c471cB *v10;
     Vec3 b24;
     Vec3 b36;
@@ -211,21 +219,11 @@ void func_020c471c(struct Unk020a7400 *a0) {
     func_020aff08((struct Unk020aff08 *) a0, a0->mUnk_f8, &a0->mUnk_fc, a0->mUnk_108,
                   func_020b1d6c(a0->mUnk_a0, a0->mUnk_f8), (s32(*)()) func_020c4920, 0, (s32(*)()) func_020c48ec,
                   (s32(*)()) func_020c48d0, (s32(*)()) func_020c48c4);
-    v3 = a0->mUnk_b0.mUnk_18.mUnk_14;
-    v4 = a0->mUnk_b0.mUnk_18.mUnk_10;
-    v5 = (-data_02140c18);
-    b24.x = a0->mUnk_b0.mUnk_18.mUnk_0c;
-    b24.y = v4;
-    b24.z = v3;
-    v6 = a0->mUnk_b0.mUnk_18.mUnk_20;
-    v7 = a0->mUnk_b0.mUnk_18.mUnk_1c;
-    b36.x = a0->mUnk_b0.mUnk_18.mUnk_18;
-    v8 = &a0->mUnk_b0.mUnk_0c;
-    b36.y = v7;
-    b36.z = v6;
-    func_01ff832c(v5, &b24, (Vec3 *) v8, (Vec3 *) v8);
-    v9 = &a0->mUnk_b0.mUnk_0c;
-    func_01ff832c(-data_02140c14, &b36, (Vec3 *) v9, (Vec3 *) v9);
+    v5 = data_02140c18;
+    func_020c471c_inline(&b24, a0->mUnk_b0.mUnk_18.mUnk_0c, a0->mUnk_b0.mUnk_18.mUnk_10, a0->mUnk_b0.mUnk_18.mUnk_14);
+    func_020c471c_inline(&b36, a0->mUnk_b0.mUnk_18.mUnk_18, a0->mUnk_b0.mUnk_18.mUnk_1c, a0->mUnk_b0.mUnk_18.mUnk_20);
+    func_020c471c_inline2(v5, &b24, &a0->mUnk_b0.mUnk_0c);
+    func_020c471c_inline2(data_02140c14, &b36, &a0->mUnk_b0.mUnk_0c);
     if ((data_02159e94->mUnk_84 & 1) != 0 && data_021555f8->mUnk_24 == 0 && a0->mUnk_8a == 3 && func_02099660() != 0) {
         return;
     }
