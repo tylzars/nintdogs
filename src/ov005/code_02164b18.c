@@ -1,4 +1,5 @@
 #include "ov005/code_02164b18.h"
+#include "code_020852e0.h"
 #include "code_02002e40.h"
 #include "code_02005e68.h"
 #include "code_020033f8.h"
@@ -68,28 +69,28 @@ void func_ov005_02165764(struct Unk02081174 *a0) {
     if (v2 != 0 && func_ov005_0215eb94(v2) != 0) {
         v3 = func_02027f68(v2, 7);
         func_ov005_02165308(v1, &b0);
-        a0->mUnk_20 = b0.x + (*a0->mUnk_14.mUnk_04)->mUnk_04;
-        a0->mUnk_24 = b0.y + (*a0->mUnk_14.mUnk_04)->mUnk_08;
-        a0->mUnk_28 = b0.z + (*a0->mUnk_14.mUnk_04)->mUnk_0c;
+        a0->mUnk_20.x = b0.x + a0->mUnk_18->mHeader->mPositionOffset.x;
+        a0->mUnk_20.y = b0.y + a0->mUnk_18->mHeader->mPositionOffset.y;
+        a0->mUnk_20.z = b0.z + a0->mUnk_18->mHeader->mPositionOffset.z;
         a0->mUnk_54 = (s16) func_02028120(v2);
         v4 = func_02028120(v2);
         a0->mUnk_44 = func_ov005_02165764_inline(v4, 0x400);
         v5 = func_02028120(v2);
         a0->mUnk_4c = (s16) func_ov005_02165764_inline(v5, 0x29);
         if (v3 >= 0x1770) {
-            a0->mUnk_14.mUnk_08 |= 2;
+            a0->mUnk_1c |= 2;
             return;
         }
         if (v3 >= 0x5dc) {
-            a0->mUnk_14.mUnk_08 &= ~2;
+            a0->mUnk_1c &= ~2;
             a0->mUnk_5c = (v3 - 0x5dc) * 0x23 / 0x1194 + 5;
             return;
         }
-        a0->mUnk_14.mUnk_08 &= ~2;
+        a0->mUnk_1c &= ~2;
         a0->mUnk_5c = 5;
         return;
     }
-    a0->mUnk_14.mUnk_08 |= 2;
+    a0->mUnk_1c |= 2;
 }
 
 void func_ov005_02165578(struct Unk02081174 *a0) {
@@ -105,28 +106,28 @@ void func_ov005_02165578(struct Unk02081174 *a0) {
     if (v2 != 0 && func_ov005_0215eb94(v2) != 0) {
         v3 = func_02027f68(v2, 7);
         func_ov005_02165308(v1, &b0);
-        a0->mUnk_20 = b0.x + (*a0->mUnk_14.mUnk_04)->mUnk_04;
-        a0->mUnk_24 = b0.y + (*a0->mUnk_14.mUnk_04)->mUnk_08;
-        a0->mUnk_28 = b0.z + (*a0->mUnk_14.mUnk_04)->mUnk_0c;
+        a0->mUnk_20.x = b0.x + a0->mUnk_18->mHeader->mPositionOffset.x;
+        a0->mUnk_20.y = b0.y + a0->mUnk_18->mHeader->mPositionOffset.y;
+        a0->mUnk_20.z = b0.z + a0->mUnk_18->mHeader->mPositionOffset.z;
         a0->mUnk_54 = (s16) func_02028120(v2);
         v4 = func_02028120(v2);
         a0->mUnk_44 = func_ov005_02165764_inline(v4, 0x733);
         v6 = func_02028120(v2);
         a0->mUnk_4c = (s16) func_ov005_02165764_inline(v6, 0x29);
         if (v3 >= 0x2328) {
-            a0->mUnk_14.mUnk_08 &= ~2;
+            a0->mUnk_1c &= ~2;
             a0->mUnk_5c = 1;
             return;
         }
         if (v3 >= 0x1770) {
-            a0->mUnk_14.mUnk_08 &= ~2;
+            a0->mUnk_1c &= ~2;
             a0->mUnk_5c = -((v3 - 0x1770) * 4) / 0xbb8 + 5;
             return;
         }
-        a0->mUnk_14.mUnk_08 |= 2;
+        a0->mUnk_1c |= 2;
         return;
     }
-    a0->mUnk_14.mUnk_08 |= 2;
+    a0->mUnk_1c |= 2;
 }
 
 void func_ov005_021654d0(struct Unk021249c8 *a0, s32 *a1, s32 a2) {
@@ -265,7 +266,7 @@ void func_ov005_021650cc(struct Unk021249c8 *a0) {
         }
         v1->mUnk_08 = func_0208129c(v7, 0x57, v9);
         v11 = v1->mUnk_08;
-        v11->mUnk_14.mUnk_08 |= 2;
+        v11->mUnk_1c |= 2;
         v1->mUnk_08->mUnk_6c = (s32(*)()) func_ov005_02165ab0;
     }
     if (v1->mUnk_0c == 0) {
@@ -274,7 +275,7 @@ void func_ov005_021650cc(struct Unk021249c8 *a0) {
         v14 = v13 != 0 ? v13->mUnk_00 : 0;
         v1->mUnk_0c = func_0208129c(v14, 0x37, v12);
         v15 = v1->mUnk_0c;
-        v15->mUnk_14.mUnk_08 |= 2;
+        v15->mUnk_1c |= 2;
         v1->mUnk_0c->mUnk_6c = (s32(*)()) func_ov005_02165944;
     }
     if (v1->mUnk_10 == 0) {
@@ -283,7 +284,7 @@ void func_ov005_021650cc(struct Unk021249c8 *a0) {
         v18 = v17 != 0 ? v17->mUnk_00 : 0;
         v1->mUnk_10 = func_0208129c(v18, 0x6f, v16);
         v19 = v1->mUnk_10;
-        v19->mUnk_14.mUnk_08 |= 2;
+        v19->mUnk_1c |= 2;
         v1->mUnk_10->mUnk_6c = (s32(*)()) func_ov005_02165764;
     }
     if (v1->mUnk_14 == 0) {
@@ -292,7 +293,7 @@ void func_ov005_021650cc(struct Unk021249c8 *a0) {
         v22 = v21 != 0 ? v21->mUnk_00 : 0;
         v1->mUnk_14 = func_0208129c(v22, 0x70, v20);
         v23 = v1->mUnk_14;
-        v23->mUnk_14.mUnk_08 |= 2;
+        v23->mUnk_1c |= 2;
         v1->mUnk_14->mUnk_6c = (s32(*)()) func_ov005_02165578;
     }
     if (func_02027f68(v3, 7) <= 0x2648) {

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "fixed_vector_math_4.h"
 #include "code_02093754.h"
 #include "code_02002e40.h"
 #include "code_02005e68.h"
@@ -272,7 +273,6 @@ extern s32 (*data_021384f8[])();
 
 struct Unk02008d74C;
 struct Unk020b8774B;
-struct Unk02081174;
 struct Unk02081b5cW;
 struct Unk020ce1d4;
 struct Unk020dcb40;
@@ -404,9 +404,9 @@ struct Unk02081b5cW {
 
 struct Unk020138fcB {
     /* 00 */ u8 pad_00[0x8];
-    /* 08 */ struct Unk02081174 *mUnk_08;
+    /* 08 */ struct ParticleInstance *mUnk_08;
     /* 0c */ u8 pad_0c[0x4];
-    /* 10 */ struct Unk02081174 *mUnk_10;
+    /* 10 */ struct ParticleInstance *mUnk_10;
     /* 14 */ u8 pad_14[0x4];
     /* 18 */ struct Unk02008d74C **mUnk_18;
     union {
@@ -692,9 +692,6 @@ struct Unk02041bfc;
 struct Unk0204386cB;
 struct Unk0204386cC;
 struct Unk02074364B;
-struct Unk02082690Z;
-struct Unk02083e9cC;
-struct Unk02083e9cD;
 struct Unk0208ad24;
 struct Unk020ca530;
 struct Unk020d9938C;
@@ -1016,62 +1013,6 @@ struct Unk0204386cC {
 struct Unk02074364B {
     /* 00 */ u8 pad_00[0x10];
     /* 10 */ struct Unk02074364B *mUnk_10;
-};
-
-struct Unk02083e9cC {
-    union {
-        struct {
-            /* 0 */ u16 mUnk_00;
-            /* 2 */ u16 mUnk_02;
-        };
-        /* 0 */ struct Unk02081174 *mUnk_00B;
-    };
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ struct Unk02081174 *mUnk_08;
-};
-
-struct Unk02083e9cD {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ struct Unk02082690Z **mUnk_04;
-    union {
-        /* 8 */ s32 mUnk_08;
-        struct {
-            /* 8 */ u32 mUnk_08_0 : 1;
-            /* 8 */ u32 mUnk_08_1 : 1;
-        };
-    };
-};
-
-struct Unk02081174 {
-    /* 00 */ struct Unk02081174 *mUnk_00;
-    /* 04 */ struct Unk02081174 *mUnk_04;
-    /* 08 */ struct Unk02083e9cC mUnk_08;
-    /* 14 */ struct Unk02083e9cD mUnk_14;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ u16 mUnk_2c;
-    /* 2e */ u16 mUnk_2e;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ u16 mUnk_34;
-    /* 36 */ u16 mUnk_36;
-    /* 38 */ u16 mUnk_38;
-    /* 3a */ u16 mUnk_3a;
-    /* 3c */ u16 mUnk_3c;
-    /* 3e */ u16 mUnk_3e;
-    /* 40 */ u16 mUnk_40;
-    /* 42 */ u8 mUnk_42;
-    /* 43 */ u8 mUnk_43;
-    /* 44 */ s32 mUnk_44;
-    /* 48 */ s32 pad_48[1];
-    /* 4c */ s32 mUnk_4c;
-    /* 50 */ s32 mUnk_50;
-    /* 54 */ s32 mUnk_54;
-    /* 58 */ u16 mUnk_58;
-    /* 5a */ u16 mUnk_5a;
-    /* 5c */ u8 mUnk_5c;
-    /* 5d */ u8 pad_5d[0xf];
-    /* 6c */ s32 (*mUnk_6c)();
 };
 
 struct Unk0208ad24 {
@@ -1411,13 +1352,7 @@ struct Unk0214da84 {
     /* 73d4 */ s32 mUnk_73d4;
     /* 73d8 */ s32 mUnk_73d8;
     /* 73dc */ s32 mUnk_73dc;
-    /* 73e0 */ struct Unk02081174 *mUnk_73e0;
-    /* 73e4 */ struct Unk02081174 *mUnk_73e4;
-    /* 73e8 */ u8 pad_73e8[0x8];
-    /* 73f0 */ struct Unk02081174 *mUnk_73f0;
-    /* 73f4 */ struct Unk02081174 *mUnk_73f4;
-    /* 73f8 */ struct Unk02081174 *mUnk_73f8;
-    /* 73fc */ u8 pad_73fc[0x8];
+    /* 73e0 */ struct Unk02081174 *mUnk_73e0[9];
     /* 7404 */ NNSG3dResFileHeader *mUnk_7404;
     /* 7408 */ struct Unk020ca3a8 *mUnk_7408;
     /* 740c */ struct Unk021249c8 *mUnk_740c[3];
@@ -1488,16 +1423,54 @@ struct Unk0200faecZ {
     /* 8 */ Vec3 mUnk_08;
 };
 
+struct Unk02081174;
 struct Unk02085b48Y;
 struct Unk02111fc4;
 struct Unk021444acB;
 struct Unk0215a070;
+struct ParticleInstance;
 struct ParticleResource;
 struct ParticleTexture;
 
 struct Unk02085b48Y {
-    /* 0 */ struct Unk02081174 *mUnk_00;
+    /* 0 */ void *mUnk_00;
     /* 4 */ s32 mUnk_04;
+};
+
+struct Unk02081174 {
+    /* 00 */ struct Unk02081174 *mUnk_00;
+    /* 04 */ struct Unk02081174 *mUnk_04;
+    /* 08 */ struct Unk02085b48Y mUnk_08;
+    /* 10 */ struct Unk02085b48Y mUnk_10;
+    /* 18 */ struct ParticleResource *mUnk_18;
+    union {
+        /* 1c */ s32 mUnk_1c;
+        struct {
+            /* 1c */ u32 mUnk_1c_0 : 1;
+            /* 1c */ u32 mUnk_1c_1 : 1;
+        };
+    };
+    /* 20 */ Vec3 mUnk_20;
+    /* 2c */ Vec3 mUnk_2c;
+    /* 38 */ u16 mUnk_38;
+    /* 3a */ s16 mUnk_3a;
+    /* 3c */ Vec3s16 mUnk_3c;
+    /* 42 */ u16 mUnk_42;
+    /* 44 */ s32 mUnk_44;
+    /* 48 */ s32 mUnk_48;
+    /* 4c */ s32 mUnk_4c;
+    /* 50 */ s32 mUnk_50;
+    /* 54 */ s32 mUnk_54;
+    /* 58 */ u16 mUnk_58;
+    /* 5a */ u16 mUnk_5a;
+    /* 5c */ u8 mUnk_5c;
+    /* 5d */ u8 mUnk_5d;
+    /* 5e */ u16 mUnk_5e;
+    /* 60 */ Vec3s16 mUnk_60;
+    /* 66 */ Vec3s16 mUnk_66;
+    /* 6c */ s32 (*mUnk_6c)();
+    /* 70 */ s32 mUnk_70;
+    /* 74 */ s32 mUnk_74;
 };
 
 struct Unk021444acB {

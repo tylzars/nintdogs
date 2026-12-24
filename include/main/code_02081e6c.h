@@ -2,15 +2,11 @@
 
 #include "types.h"
 
-struct Unk02083e9cB;
+struct Unk02081174;
 #include "code_02006fd8.h"
 #include "code_02007de4.h"
 
 struct Unk02081e6c_113;
-struct Unk02081e6c_114;
-struct Unk02083e9c;
-struct Unk02083e9cC;
-struct Unk02083e9cD;
 struct Unk02085288;
 struct Unk0208546c;
 struct Unk0208546cB;
@@ -21,42 +17,6 @@ struct Unk02085b48Y;
 struct Unk02081e6c_113 {
     /* 0 */ s32 (*mUnk_00)();
     /* 4 */ s32 mUnk_04;
-};
-
-struct Unk02081e6c_114 {
-    /* 0 */ u32 mUnk_00_0 : 8;
-    /* 1 */ u32 mUnk_01_0 : 1;
-    /* 1 */ u32 mUnk_01_1 : 1;
-    /* 1 */ u32 mUnk_01_2 : 1;
-    /* 1 */ u32 mUnk_01_3 : 1;
-    /* 1 */ u32 mUnk_01_4 : 3;
-    /* 1 */ u32 mUnk_01_7 : 1;
-    /* 2 */ u32 mUnk_02_0 : 1;
-    /* 2 */ u32 mUnk_02_1 : 15;
-};
-
-struct Unk02083e9c {
-    /* 00 */ struct Unk02083e9c *mUnk_00;
-    /* 04 */ u8 pad_04[0x4];
-    /* 08 */ struct Unk02083e9cC mUnk_08;
-    /* 14 */ struct Unk02083e9cD mUnk_14;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ u16 mUnk_2c;
-    /* 2e */ u16 mUnk_2e;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s16 mUnk_34;
-    /* 36 */ u16 mUnk_36;
-    /* 38 */ s16 mUnk_38;
-    /* 3a */ u16 mUnk_3a;
-    /* 3c */ u16 mUnk_3c;
-    /* 3e */ u16 mUnk_3e;
-    /* 40 */ u16 mUnk_40_0 : 5;
-    /* 40 */ u16 mUnk_40_5 : 5;
-    /* 40 */ u16 mUnk_40_10 : 6;
-    /* 42 */ u8 pad_42[0x1];
-    /* 43 */ u8 mUnk_43;
 };
 
 struct Unk02085288 {
@@ -90,4 +50,4 @@ struct Unk0208546cD {
     /* 8 */ u16 mUnk_08;
 };
 
-void func_02081e6c(struct Unk0215a070 *a0, struct Unk02083e9cB *a1, s32 a2);
+void func_02081e6c(struct Unk0215a070 *a0, struct Unk02081174 *a1, s32 a2);

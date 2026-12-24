@@ -6,9 +6,9 @@
 
 static inline void func_ov005_0215ef18_inline(struct Unk02081174 *v1, s32 a0, s32 a1, s32 a2, s32 a3) {
     if (a1 == 0) {
-        v1->mUnk_14.mUnk_08 = v1->mUnk_14.mUnk_08 | 2;
+        v1->mUnk_1c = v1->mUnk_1c | 2;
     } else {
-        v1->mUnk_14.mUnk_08 = v1->mUnk_14.mUnk_08 & ~2;
+        v1->mUnk_1c = v1->mUnk_1c & ~2;
         v1->mUnk_5c = (MUL_FIXED12_ROUNDED_S64(a1, a2) >> 0xc) + a3;
     }
     v1->mUnk_5a = data_ov005_02165fa0->mUnk_64[a0];

@@ -1,4 +1,5 @@
 #include "main/code_0210d5dc.h"
+#include "code_020852e0.h"
 #include "code_02002e40.h"
 #include "code_02005e68.h"
 #include "code_020033f8.h"
@@ -163,9 +164,9 @@ void func_0210dae0(struct Unk02081174 *a0) {
     if (!a0) {
         return;
     }
-    a0->mUnk_20 = data_0215a054.mUnk_00.x + (*a0->mUnk_14.mUnk_04)->mUnk_04;
-    a0->mUnk_24 = data_0215a054.mUnk_00.y + (*a0->mUnk_14.mUnk_04)->mUnk_08;
-    a0->mUnk_28 = data_0215a054.mUnk_00.z + (*a0->mUnk_14.mUnk_04)->mUnk_0c;
+    a0->mUnk_20.x = data_0215a054.mUnk_00.x + a0->mUnk_18->mHeader->mPositionOffset.x;
+    a0->mUnk_20.y = data_0215a054.mUnk_00.y + a0->mUnk_18->mHeader->mPositionOffset.y;
+    a0->mUnk_20.z = data_0215a054.mUnk_00.z + a0->mUnk_18->mHeader->mPositionOffset.z;
     a0->mUnk_54 = data_0215a050;
 }
 

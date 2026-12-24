@@ -15,8 +15,8 @@
 #include "code_020852e0.h"
 #include "code_020827fc.h"
 
-void func_02081da4(struct Unk02081c64 *a0) {
-    struct Unk02081da4 *v1;
+void func_02081da4(struct Unk0215a070 *a0) {
+    struct Unk02081174 *v1;
     ParticleResourceHeader *v2;
     void (*v3)();
     ParticleInstance *v5;
@@ -38,7 +38,7 @@ void func_02081da4(struct Unk02081c64 *a0) {
             break;
     }
     v6 = v2->mFlags.mHasTextureAnim ? (void (*)()) SPLUtil_SetTexture : (void (*)()) func_020827f8;
-    v5 = v1->mUnk_08;
+    v5 = v1->mUnk_08.mUnk_00;
     if (v5 == 0) {
         return;
     }
@@ -49,8 +49,8 @@ void func_02081da4(struct Unk02081c64 *a0) {
     } while (v5 != 0);
 }
 
-void func_02081ce0(struct Unk02081c64 *a0) {
-    struct Unk02081da4 *v1;
+void func_02081ce0(struct Unk0215a070 *a0) {
+    struct Unk02081174 *v1;
     struct ParticleResource *v3;
     s32 v4;
     ParticleInstance *v5;
@@ -77,7 +77,7 @@ void func_02081ce0(struct Unk02081c64 *a0) {
             v2 = func_02082e08;
             break;
     }
-    v5 = v1->mUnk_10;
+    v5 = v1->mUnk_10.mUnk_00;
     if (!v5) {
         return;
     }
@@ -87,7 +87,7 @@ void func_02081ce0(struct Unk02081c64 *a0) {
     } while (v5);
 }
 
-void func_02081c64(struct Unk02081c64 *a0) {
+void func_02081c64(struct Unk0215a070 *a0) {
     ParticleResourceHeader *v1;
 
     v1 = a0->mUnk_34->mUnk_18->mHeader;
@@ -104,7 +104,7 @@ void func_02081c64(struct Unk02081c64 *a0) {
     }
 }
 
-void func_02081c58(struct Unk02083e9cB *a0, struct Unk02085b48Y *a1) {
+void func_02081c58(struct Unk02081174 *a0, struct Unk02085b48Y *a1) {
     func_02084164(a0, a1);
 }
 

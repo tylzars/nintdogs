@@ -159,13 +159,13 @@ void func_ov005_0215f950(s32 a0) {
     data_ov005_02165fa0->mUnk_44->mUnk_6c = (s32(*)()) func_ov005_02160104;
     data_ov005_02165fa0->mUnk_48 = func_ov005_0215f950_inline(0x37, &b0);
     data_ov005_02165fa0->mUnk_48->mUnk_6c = (s32(*)()) func_ov005_0215ffbc;
-    data_ov005_02165fa0->mUnk_48->mUnk_14.mUnk_08 |= 2;
+    data_ov005_02165fa0->mUnk_48->mUnk_1c |= 2;
     data_ov005_02165fa0->mUnk_4c = func_ov005_0215f950_inline(0x38, &b0);
     data_ov005_02165fa0->mUnk_4c->mUnk_6c = (s32(*)()) func_ov005_0215fe98;
-    data_ov005_02165fa0->mUnk_4c->mUnk_14.mUnk_08 |= 2;
+    data_ov005_02165fa0->mUnk_4c->mUnk_1c |= 2;
     data_ov005_02165fa0->mUnk_50 = func_ov005_0215f950_inline(0x39, &b0);
     data_ov005_02165fa0->mUnk_50->mUnk_6c = (s32(*)()) func_ov005_0215fe98;
-    data_ov005_02165fa0->mUnk_50->mUnk_14.mUnk_08 |= 2;
+    data_ov005_02165fa0->mUnk_50->mUnk_1c |= 2;
 }
 
 void func_ov005_0215f7cc(void) {
@@ -259,7 +259,7 @@ void func_ov005_0215f6a8(s32 a0) {
     if (!v1) {
         return;
     }
-    v1->mUnk_14.mUnk_08_1 = a0 == 0;
+    v1->mUnk_1c_1 = a0 == 0;
 }
 
 void func_ov005_0215f638(s32 a0) {
@@ -267,11 +267,11 @@ void func_ov005_0215f638(s32 a0) {
 
     v1 = data_ov005_02165fa0->mUnk_4c;
     if (v1) {
-        v1->mUnk_14.mUnk_08_1 = a0 == 0;
+        v1->mUnk_1c_1 = a0 == 0;
     }
     v1 = data_ov005_02165fa0->mUnk_50;
     if (!v1) {
         return;
     }
-    v1->mUnk_14.mUnk_08_1 = a0 == 0;
+    v1->mUnk_1c_1 = a0 == 0;
 }

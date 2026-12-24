@@ -1,4 +1,5 @@
 #include "code_02084164.h"
+#include "code_020852e0.h"
 #include "code_0200615c.h"
 #include "code_02006fd8.h"
 #include "code_0200658c.h"
@@ -29,9 +30,9 @@ static inline s32 func_02084164_inline4(s32 v1, s32 v2) {
     return MUL_FIXED12_ROUNDED_S64(v1, v2);
 }
 
-void func_02084164(struct Unk02083e9cB *a0, struct Unk02085b48Y *a1) {
-    struct Unk02081e6c_111 *v1 = a0->mUnk_18;
-    struct Unk02082690Z *v2 = v1->mUnk_00;
+void func_02084164(struct Unk02081174 *a0, struct Unk02085b48Y *a1) {
+    struct ParticleResource *v1 = a0->mUnk_18;
+    ParticleResourceHeader *v2 = v1->mHeader;
     s32 v3;
     s32 v6;
     s32 v4;
@@ -40,10 +41,10 @@ void func_02084164(struct Unk02083e9cB *a0, struct Unk02085b48Y *a1) {
     s32 v5;
     s32 v8;
 
-    v3 = v2->mUnk_10 + a0->mUnk_3a;
+    v3 = v2->mEmitRate + a0->mUnk_3a;
     a0->mUnk_3a = v3 & 0xfff;
     v4 = v3 >> 0xc;
-    v8 = (u32) (v2->mUnk_00 << 0x1c) >> 0x1c;
+    v8 = v2->mFlags.mEmitShape;
     if (v8 == 2 || v8 == 3 || (u32) (v8 - 5) <= 4) {
         func_02085000(a0);
     }
@@ -53,21 +54,21 @@ void func_02084164(struct Unk02083e9cB *a0, struct Unk02085b48Y *a1) {
     }
     v5 = 0;
     do {
-        struct Unk02084164 *v9 = (struct Unk02084164 *) func_02085b04(a1);
+        struct ParticleInstance *v9 = func_02085b04(a1);
 
         if (v9 == NULL) {
             return;
         }
-        func_02085b48(&a0->mUnk_08B, (struct Unk02081174 *) v9);
-        switch ((u32) (v2->mUnk_00 << 0x1c) >> 0x1c) {
+        func_02085b48(&a0->mUnk_08, v9);
+        switch (v2->mFlags.mEmitShape) {
             case 0:
-                v9->mUnk_14.x = v9->mUnk_14.y = v9->mUnk_14.z = 0;
+                v9->mEmitterPosition.x = v9->mEmitterPosition.y = v9->mEmitterPosition.z = 0;
                 break;
             case 1:
-                SPLRandom_VecFx32(&v9->mUnk_14);
-                v9->mUnk_14.x = MUL_FIXED12_ROUNDED_S64(v9->mUnk_14.x, a0->mUnk_44);
-                v9->mUnk_14.y = MUL_FIXED12_ROUNDED_S64(v9->mUnk_14.y, a0->mUnk_44);
-                v9->mUnk_14.z = MUL_FIXED12_ROUNDED_S64(v9->mUnk_14.z, a0->mUnk_44);
+                SPLRandom_VecFx32(&v9->mEmitterPosition);
+                v9->mEmitterPosition.x = MUL_FIXED12_ROUNDED_S64(v9->mEmitterPosition.x, a0->mUnk_44);
+                v9->mEmitterPosition.y = MUL_FIXED12_ROUNDED_S64(v9->mEmitterPosition.y, a0->mUnk_44);
+                v9->mEmitterPosition.z = MUL_FIXED12_ROUNDED_S64(v9->mEmitterPosition.z, a0->mUnk_44);
                 break;
             case 2: {
                 Vec3 v13;
@@ -76,7 +77,7 @@ void func_02084164(struct Unk02083e9cB *a0, struct Unk02085b48Y *a1) {
                 v13.x = MUL_FIXED12_ROUNDED_S64(v13.x, a0->mUnk_44);
                 v13.y = MUL_FIXED12_ROUNDED_S64(v13.y, a0->mUnk_44);
                 v13.z = 0;
-                func_02084ea0(&v9->mUnk_14, &v13, a0);
+                func_02084ea0(&v9->mEmitterPosition, &v13, a0);
                 break;
             }
             case 3: {
@@ -87,17 +88,17 @@ void func_02084164(struct Unk02083e9cB *a0, struct Unk02085b48Y *a1) {
                 v13.x = func_02084164_inline4(data_02124e64[(v14 >> 4) * 2], a0->mUnk_44);
                 v13.y = func_02084164_inline4(data_02124e64[(v14 >> 4) * 2 + 1], a0->mUnk_44);
                 v13.z = 0;
-                func_02084ea0(&v9->mUnk_14, &v13, a0);
+                func_02084ea0(&v9->mEmitterPosition, &v13, a0);
                 break;
             }
             case 4:
-                SPLRandom_VecFx32(&v9->mUnk_14);
-                v9->mUnk_14.x = MUL_FIXED12_ROUNDED_S64(MUL_FIXED12_ROUNDED_S64(v9->mUnk_14.x, a0->mUnk_44),
-                                                        func_02084164_inline2(0x1000));
-                v9->mUnk_14.y = MUL_FIXED12_ROUNDED_S64(MUL_FIXED12_ROUNDED_S64(v9->mUnk_14.y, a0->mUnk_44),
-                                                        func_02084164_inline2(0x1000));
-                v9->mUnk_14.z = MUL_FIXED12_ROUNDED_S64(MUL_FIXED12_ROUNDED_S64(v9->mUnk_14.z, a0->mUnk_44),
-                                                        func_02084164_inline2(0x1000));
+                SPLRandom_VecFx32(&v9->mEmitterPosition);
+                v9->mEmitterPosition.x = MUL_FIXED12_ROUNDED_S64(
+                    MUL_FIXED12_ROUNDED_S64(v9->mEmitterPosition.x, a0->mUnk_44), func_02084164_inline2(0x1000));
+                v9->mEmitterPosition.y = MUL_FIXED12_ROUNDED_S64(
+                    MUL_FIXED12_ROUNDED_S64(v9->mEmitterPosition.y, a0->mUnk_44), func_02084164_inline2(0x1000));
+                v9->mEmitterPosition.z = MUL_FIXED12_ROUNDED_S64(
+                    MUL_FIXED12_ROUNDED_S64(v9->mEmitterPosition.z, a0->mUnk_44), func_02084164_inline2(0x1000));
                 break;
             case 5: {
                 Vec3 v13;
@@ -107,70 +108,70 @@ void func_02084164(struct Unk02083e9cB *a0, struct Unk02085b48Y *a1) {
                     MUL_FIXED12_ROUNDED_S64(MUL_FIXED12_ROUNDED_S64(v13.x, a0->mUnk_44), func_02084164_inline2(0x1000));
                 v13.y =
                     MUL_FIXED12_ROUNDED_S64(MUL_FIXED12_ROUNDED_S64(v13.y, a0->mUnk_44), func_02084164_inline2(0x1000));
-                func_02084ea0(&v9->mUnk_14, &v13, a0);
+                func_02084ea0(&v9->mEmitterPosition, &v13, a0);
                 break;
             }
             case 8: {
                 Vec3s16 v13;
                 Vec3 v14;
 
-                SPLRandom_VecFx32(&v9->mUnk_14);
+                SPLRandom_VecFx32(&v9->mEmitterPosition);
                 VEC_Fx16CrossProduct(&a0->mUnk_60, &a0->mUnk_66, &v13);
                 v14.x = v13.x;
                 v14.y = v13.y;
                 v14.z = v13.z;
-                if (VEC_DotProduct(&v14, &v9->mUnk_14) <= 0) {
-                    v9->mUnk_14.x = -v9->mUnk_14.x;
-                    v9->mUnk_14.y = -v9->mUnk_14.y;
-                    v9->mUnk_14.z = -v9->mUnk_14.z;
+                if (VEC_DotProduct(&v14, &v9->mEmitterPosition) <= 0) {
+                    v9->mEmitterPosition.x = -v9->mEmitterPosition.x;
+                    v9->mEmitterPosition.y = -v9->mEmitterPosition.y;
+                    v9->mEmitterPosition.z = -v9->mEmitterPosition.z;
                 }
-                v9->mUnk_14.x = MUL_FIXED12_ROUNDED_S64(v9->mUnk_14.x, a0->mUnk_44);
-                v9->mUnk_14.y = MUL_FIXED12_ROUNDED_S64(v9->mUnk_14.y, a0->mUnk_44);
-                v9->mUnk_14.z = MUL_FIXED12_ROUNDED_S64(v9->mUnk_14.z, a0->mUnk_44);
+                v9->mEmitterPosition.x = MUL_FIXED12_ROUNDED_S64(v9->mEmitterPosition.x, a0->mUnk_44);
+                v9->mEmitterPosition.y = MUL_FIXED12_ROUNDED_S64(v9->mEmitterPosition.y, a0->mUnk_44);
+                v9->mEmitterPosition.z = MUL_FIXED12_ROUNDED_S64(v9->mEmitterPosition.z, a0->mUnk_44);
                 break;
             }
             case 9: {
                 Vec3s16 v13;
                 Vec3 v14;
 
-                SPLRandom_VecFx32(&v9->mUnk_14);
+                SPLRandom_VecFx32(&v9->mEmitterPosition);
                 VEC_Fx16CrossProduct(&a0->mUnk_60, &a0->mUnk_66, &v13);
                 v14.x = v13.x;
                 v14.y = v13.y;
                 v14.z = v13.z;
-                if (VEC_DotProduct(&v14, &v9->mUnk_14) < 0) {
-                    v9->mUnk_14.x = -v9->mUnk_14.x;
-                    v9->mUnk_14.y = -v9->mUnk_14.y;
-                    v9->mUnk_14.z = -v9->mUnk_14.z;
+                if (VEC_DotProduct(&v14, &v9->mEmitterPosition) < 0) {
+                    v9->mEmitterPosition.x = -v9->mEmitterPosition.x;
+                    v9->mEmitterPosition.y = -v9->mEmitterPosition.y;
+                    v9->mEmitterPosition.z = -v9->mEmitterPosition.z;
                 }
-                v9->mUnk_14.x = MUL_FIXED12_ROUNDED_S64(MUL_FIXED12_ROUNDED_S64(v9->mUnk_14.x, a0->mUnk_44),
-                                                        func_02084164_inline3());
-                v9->mUnk_14.y = MUL_FIXED12_ROUNDED_S64(MUL_FIXED12_ROUNDED_S64(v9->mUnk_14.y, a0->mUnk_44),
-                                                        func_02084164_inline3());
-                v9->mUnk_14.z = MUL_FIXED12_ROUNDED_S64(MUL_FIXED12_ROUNDED_S64(v9->mUnk_14.z, a0->mUnk_44),
-                                                        func_02084164_inline3());
+                v9->mEmitterPosition.x = MUL_FIXED12_ROUNDED_S64(
+                    MUL_FIXED12_ROUNDED_S64(v9->mEmitterPosition.x, a0->mUnk_44), func_02084164_inline3());
+                v9->mEmitterPosition.y = MUL_FIXED12_ROUNDED_S64(
+                    MUL_FIXED12_ROUNDED_S64(v9->mEmitterPosition.y, a0->mUnk_44), func_02084164_inline3());
+                v9->mEmitterPosition.z = MUL_FIXED12_ROUNDED_S64(
+                    MUL_FIXED12_ROUNDED_S64(v9->mEmitterPosition.z, a0->mUnk_44), func_02084164_inline3());
                 break;
             }
             case 6: {
                 Vec3 v13;
 
-                SPLRandom_VecFx32_XY(&v9->mUnk_20);
-                v13.x = MUL_FIXED12_ROUNDED_S64(v9->mUnk_20.x, a0->mUnk_44);
-                v13.y = MUL_FIXED12_ROUNDED_S64(v9->mUnk_20.y, a0->mUnk_44);
+                SPLRandom_VecFx32_XY(&v9->mVelocity);
+                v13.x = MUL_FIXED12_ROUNDED_S64(v9->mVelocity.x, a0->mUnk_44);
+                v13.y = MUL_FIXED12_ROUNDED_S64(v9->mVelocity.y, a0->mUnk_44);
                 v13.z = (s32) (a0->mUnk_48 * (func_02084164_inline() >> 0x17) - (a0->mUnk_48 << 8)) >> 8;
-                func_02084ea0(&v9->mUnk_14, &v13, a0);
+                func_02084ea0(&v9->mEmitterPosition, &v13, a0);
                 break;
             }
             case 7: {
                 Vec3 v13;
 
-                SPLRandom_VecFx32_XY(&v9->mUnk_20);
-                v13.x = MUL_FIXED12_ROUNDED_S64(MUL_FIXED12_ROUNDED_S64(v9->mUnk_20.x, a0->mUnk_44),
+                SPLRandom_VecFx32_XY(&v9->mVelocity);
+                v13.x = MUL_FIXED12_ROUNDED_S64(MUL_FIXED12_ROUNDED_S64(v9->mVelocity.x, a0->mUnk_44),
                                                 func_02084164_inline2(0x1000));
-                v13.y = MUL_FIXED12_ROUNDED_S64(MUL_FIXED12_ROUNDED_S64(v9->mUnk_20.y, a0->mUnk_44),
+                v13.y = MUL_FIXED12_ROUNDED_S64(MUL_FIXED12_ROUNDED_S64(v9->mVelocity.y, a0->mUnk_44),
                                                 func_02084164_inline2(0x1000));
                 v13.z = (s32) (a0->mUnk_48 * (func_02084164_inline() >> 0x17) - (a0->mUnk_48 << 8)) >> 8;
-                func_02084ea0(&v9->mUnk_14, &v13, a0);
+                func_02084ea0(&v9->mEmitterPosition, &v13, a0);
                 break;
             }
         }
@@ -179,71 +180,72 @@ void func_02084164(struct Unk02083e9cB *a0, struct Unk02085b48Y *a1) {
         {
             Vec3 v12;
 
-            if ((u32) (v2->mUnk_00 << 0x1c) >> 0x1c == 6) {
+            if (v2->mFlags.mEmitShape == 6) {
                 Vec3 v13;
 
-                v13.x = MUL_FIXED12_ROUNDED_S64(v9->mUnk_20.x, a0->mUnk_60.x) +
-                        MUL_FIXED12_ROUNDED_S64(v9->mUnk_20.y, a0->mUnk_66.x);
-                v13.y = MUL_FIXED12_ROUNDED_S64(v9->mUnk_20.x, a0->mUnk_60.y) +
-                        MUL_FIXED12_ROUNDED_S64(v9->mUnk_20.y, a0->mUnk_66.y);
-                v13.z = MUL_FIXED12_ROUNDED_S64(v9->mUnk_20.x, a0->mUnk_60.z) +
-                        MUL_FIXED12_ROUNDED_S64(v9->mUnk_20.y, a0->mUnk_66.z);
+                v13.x = MUL_FIXED12_ROUNDED_S64(v9->mVelocity.x, a0->mUnk_60.x) +
+                        MUL_FIXED12_ROUNDED_S64(v9->mVelocity.y, a0->mUnk_66.x);
+                v13.y = MUL_FIXED12_ROUNDED_S64(v9->mVelocity.x, a0->mUnk_60.y) +
+                        MUL_FIXED12_ROUNDED_S64(v9->mVelocity.y, a0->mUnk_66.y);
+                v13.z = MUL_FIXED12_ROUNDED_S64(v9->mVelocity.x, a0->mUnk_60.z) +
+                        MUL_FIXED12_ROUNDED_S64(v9->mVelocity.y, a0->mUnk_66.z);
                 VEC_Normalize(&v13, &v12);
-            } else if (v9->mUnk_14.x == 0 && v9->mUnk_14.y == 0 && v9->mUnk_14.z == 0) {
+            } else if (v9->mEmitterPosition.x == 0 && v9->mEmitterPosition.y == 0 && v9->mEmitterPosition.z == 0) {
                 SPLRandom_VecFx32(&v12);
             } else {
-                VEC_Normalize(&v9->mUnk_14, &v12);
+                VEC_Normalize(&v9->mEmitterPosition, &v12);
             }
-            v9->mUnk_20.x = MUL_FIXED12_ROUNDED_S64(v12.x, v10) + MUL_FIXED12_ROUNDED_S64(a0->mUnk_3c.x, v11);
-            v9->mUnk_20.y = MUL_FIXED12_ROUNDED_S64(v12.y, v10) + MUL_FIXED12_ROUNDED_S64(a0->mUnk_3c.y, v11);
-            v9->mUnk_20.z = MUL_FIXED12_ROUNDED_S64(v12.z, v10) + MUL_FIXED12_ROUNDED_S64(a0->mUnk_3c.z, v11);
+            v9->mVelocity.x = MUL_FIXED12_ROUNDED_S64(v12.x, v10) + MUL_FIXED12_ROUNDED_S64(a0->mUnk_3c.x, v11);
+            v9->mVelocity.y = MUL_FIXED12_ROUNDED_S64(v12.y, v10) + MUL_FIXED12_ROUNDED_S64(a0->mUnk_3c.y, v11);
+            v9->mVelocity.z = MUL_FIXED12_ROUNDED_S64(v12.z, v10) + MUL_FIXED12_ROUNDED_S64(a0->mUnk_3c.z, v11);
         }
-        v9->mUnk_08 = a0->mUnk_20;
-        v9->mUnk_30 =
+        v9->mOffset = a0->mUnk_20;
+        v9->mSize =
             a0->mUnk_54 * (0xff + v2->mUnk_3c - ((s32) (v2->mUnk_3c * (func_02084164_inline() >> 0x18)) >> 7)) >> 8;
-        v9->mUnk_34 = 0x1000;
-        if ((u32) (v2->mUnk_00 << 0x16) >> 0x1f != 0 && v1->mUnk_08->mUnk_08_0 != 0) {
+        v9->mScale = 0x1000;
+        if (v2->mFlags.mHasColorAnim && v1->mColorAnim->mRandomColor) {
             u32 v14 = (func_02084164_inline() >> 0x14) % 3;
             u16 v13[3];
 
-            v13[0] = v1->mUnk_08->mUnk_00;
-            v13[1] = v2->mUnk_22;
-            v13[2] = v1->mUnk_08->mUnk_02;
-            v9->mUnk_3a = v13[v14];
+            v13[0] = v1->mColorAnim->mStartColor;
+            v13[1] = v2->mColor;
+            v13[2] = v1->mColorAnim->mEndColor;
+            v9->mColor = v13[v14];
         } else {
-            v9->mUnk_3a = v2->mUnk_22;
+            v9->mColor = v2->mColor;
         }
-        v9->mUnk_40 = (v9->mUnk_40 & ~0x1f) | (a0->mUnk_5d & 0x1f);
-        v9->mUnk_40 = (v9->mUnk_40 & ~0x3e0) | 0x3e0;
-        if ((u32) (v2->mUnk_00 << 0x12) >> 0x1f != 0) {
-            v9->mUnk_36 = func_02084164_inline();
+        v9->mBaseAlpha = a0->mUnk_5d;
+        v9->mAnimAlpha = 31;
+        if (v2->mFlags.mRandomAngle) {
+            v9->mAngle = func_02084164_inline();
         } else {
-            v9->mUnk_36 = 0;
+            v9->mAngle = 0;
         }
-        if ((u32) (v2->mUnk_00 << 0x13) >> 0x1f != 0) {
-            v9->mUnk_38 =
-                ((v2->mUnk_36 - v2->mUnk_34) * (func_02084164_inline() >> 0x14) + (v2->mUnk_34 << 0xc)) >> 0xc;
+        if (v2->mFlags.mRandomAngleSpeed) {
+            v9->mAngleSpeed = ((v2->mAngleSpeedMax - v2->mAngleSpeedMin) * (func_02084164_inline() >> 0x14) +
+                               (v2->mAngleSpeedMin << 0xc)) >>
+                              0xc;
         } else {
-            v9->mUnk_38 = 0;
+            v9->mAngleSpeed = 0;
         }
-        v9->mUnk_2c = (a0->mUnk_58 * (0xff - ((s32) (v2->mUnk_3d * (func_02084164_inline() >> 0x18)) >> 8)) >> 8) + 1;
-        v9->mUnk_2e = 0;
-        if ((u32) (v2->mUnk_00 << 0x14) >> 0x1f != 0 && v1->mUnk_10->mUnk_0a_0 != 0) {
-            struct Unk02081e6c_108 *v13;
+        v9->mLife = (a0->mUnk_58 * (0xff - ((s32) (v2->mUnk_3d * (func_02084164_inline() >> 0x18)) >> 8)) >> 8) + 1;
+        v9->mAge = 0;
+        if (v2->mFlags.mHasTextureAnim && v1->mTextureAnim->mRandomTexture) {
+            ParticleTextureAnim *v13;
             u32 v14 = func_02084164_inline() >> 0x14;
 
-            v13 = v1->mUnk_10;
-            v9->mUnk_42 = v13->mUnk_00[v14 % v13->mUnk_08_0];
-        } else if ((u32) (v2->mUnk_00 << 0x14) >> 0x1f != 0 && v1->mUnk_10->mUnk_0a_0 == 0) {
-            v9->mUnk_42 = v1->mUnk_10->mUnk_00[0];
+            v13 = v1->mTextureAnim;
+            v9->mTextureIndex = v13->mTextureIndices[v14 % v13->mFrameCount];
+        } else if (v2->mFlags.mHasTextureAnim && !v1->mTextureAnim->mRandomTexture) {
+            v9->mTextureIndex = v1->mTextureAnim->mTextureIndices[0];
         } else {
-            v9->mUnk_42 = v2->mUnk_43;
+            v9->mTextureIndex = v2->mUnk_43;
         }
-        v9->mUnk_3c = 0xffff / v1->mUnk_00->mUnk_44;
-        v9->mUnk_3e = 0xffff / v9->mUnk_2c;
-        v9->mUnk_43 = 0;
-        if ((u32) (v2->mUnk_00 << 0xb) >> 0x1f != 0) {
-            v9->mUnk_43 = func_02084164_inline() >> 0x18;
+        v9->mSecondTimeScale = 0xffff / v1->mHeader->mEmitInterval;
+        v9->mFirstTimeScale = 0xffff / v9->mLife;
+        v9->mSecondTimeOffset = 0;
+        if (v2->mFlags.mRandomSecondTimeOffset) {
+            v9->mSecondTimeOffset = func_02084164_inline() >> 0x18;
         }
         v6++;
     } while (v6 < v4);

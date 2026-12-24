@@ -1,4 +1,5 @@
 #include "main/code_0211c830.h"
+#include "code_020852e0.h"
 #include "code_02002e40.h"
 #include "code_02005e68.h"
 #include "code_020033f8.h"
@@ -447,11 +448,11 @@ void func_0211cf40(void) {
     v3->mUnk_1c.x -= (s32) (((s64) v3->mUnk_0c * 0x19a + 0x800) >> 12);
     v6 = data_0215a080;
     v7 = v6->mUnk_2c;
-    v7->mUnk_20 = v6->mUnk_1c.x + (*v7->mUnk_14.mUnk_04)->mUnk_04;
+    v7->mUnk_20.x = v6->mUnk_1c.x + v7->mUnk_18->mHeader->mPositionOffset.x;
     v8 = data_0215a080;
     v9 = v8->mUnk_3c;
     if (v9 != 0) {
-        v9->mUnk_20 = v8->mUnk_1c.x + (*v9->mUnk_14.mUnk_04)->mUnk_04;
+        v9->mUnk_20.x = v8->mUnk_1c.x + v9->mUnk_18->mHeader->mPositionOffset.x;
     }
     v10 = data_0215a080;
     if (v10->mUnk_1c.x < -0x1e000 && v10->mUnk_42 == 0) {

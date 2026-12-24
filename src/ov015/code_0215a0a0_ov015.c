@@ -336,7 +336,7 @@ void func_ov015_0215a144(void) {
         func_02081130(v6);
         v7 = func_0208129c(v6, data_ov015_0215ab80, &b2);
         if (v7 != 0) {
-            func_02081118((s32) v6, v7);
+            func_02081118(v6, v7);
         }
     }
     func_02111f58();

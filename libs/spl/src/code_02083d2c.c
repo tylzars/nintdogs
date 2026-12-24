@@ -1,4 +1,5 @@
 #include "code_02083d2c.h"
+#include "code_020852e0.h"
 #include "code_02002e40.h"
 #include "code_02005e68.h"
 #include "code_020033f8.h"
@@ -16,24 +17,24 @@ static inline u32 func_02083e9c_inline(void) {
     return gSplRandomState >> 0x17;
 }
 
-static inline s32 func_02083e9c_inline2(s32 a0, const struct Unk02081e6c_109 *a1) {
-    return a0 + ((s32) (a1->mUnk_02 * func_02083e9c_inline() - (a1->mUnk_02 << 8)) >> 8);
+static inline s32 func_02083e9c_inline2(s32 a0, const ParticleChildAnim *a1) {
+    return a0 + ((s32) (a1->mVelocityRandom * func_02083e9c_inline() - (a1->mVelocityRandom << 8)) >> 8);
 }
 
 static inline s32 func_02083e9c_inline3(s32 a0, s32 a1) {
     return a0 * (a1 + 1) >> 6;
 }
 
-void func_02083e9c(struct Unk02083e9c *a0, struct Unk02083e9cB *a1, struct Unk02085b48Y *a2) {
-    struct Unk02081174 *v12;
-    struct Unk02081e6c_109 *v2;
+void func_02083e9c(ParticleInstance *a0, struct Unk02081174 *a1, struct Unk02085b48Y *a2) {
+    ParticleInstance *v12;
+    ParticleChildAnim *v2;
     s32 v4;
     s32 v5;
     s32 v13;
 
-    v2 = a1->mUnk_18->mUnk_14;
+    v2 = a1->mUnk_18->mChildAnim;
     v4 = 0;
-    v5 = v2->mUnk_0c;
+    v5 = v2->mChildCount;
     if (v5 <= 0) {
         return;
     }
@@ -42,44 +43,44 @@ void func_02083e9c(struct Unk02083e9c *a0, struct Unk02083e9cB *a1, struct Unk02
         if (!v12) {
             return;
         }
-        func_02085b48(&a1->mUnk_10B, v12);
-        v12->mUnk_14 = a0->mUnk_14;
-        v13 = func_02067ca0(v2->mUnk_08 << 0xc, 0xff000);
-        v12->mUnk_20 = func_02083e9c_inline2(MUL_FIXED12_ROUNDED_S64(a0->mUnk_20, v13), v2);
-        v12->mUnk_24 = func_02083e9c_inline2(MUL_FIXED12_ROUNDED_S64(a0->mUnk_24, v13), v2);
-        v12->mUnk_28 = func_02083e9c_inline2(MUL_FIXED12_ROUNDED_S64(a0->mUnk_28, v13), v2);
-        v12->mUnk_08 = a0->mUnk_08;
-        v12->mUnk_30 = func_02083e9c_inline3(a0->mUnk_30 * a0->mUnk_34 >> 0xc, v2->mUnk_09);
-        v12->mUnk_34 = 0x1000;
-        if ((u32) (v2->mUnk_00 << 0x19) >> 0x1f != 0) {
-            v12->mUnk_3a = v2->mUnk_0a;
+        func_02085b48(&a1->mUnk_10, v12);
+        v12->mEmitterPosition = a0->mEmitterPosition;
+        v13 = func_02067ca0(v2->mVelocityScale << 0xc, 0xff000);
+        v12->mVelocity.x = func_02083e9c_inline2(MUL_FIXED12_ROUNDED_S64(a0->mVelocity.x, v13), v2);
+        v12->mVelocity.y = func_02083e9c_inline2(MUL_FIXED12_ROUNDED_S64(a0->mVelocity.y, v13), v2);
+        v12->mVelocity.z = func_02083e9c_inline2(MUL_FIXED12_ROUNDED_S64(a0->mVelocity.z, v13), v2);
+        v12->mOffset = a0->mOffset;
+        v12->mSize = func_02083e9c_inline3(a0->mSize * a0->mScale >> 0xc, v2->mSizeScale);
+        v12->mScale = 0x1000;
+        if (v2->mOwnColor) {
+            v12->mColor = v2->mColor;
         } else {
-            v12->mUnk_3a = a0->mUnk_3a;
+            v12->mColor = a0->mColor;
         }
-        v12->mUnk_40 = (v12->mUnk_40 & ~0x1f) | (u16) (a0->mUnk_40_0 * (a0->mUnk_40_5 + 1) >> 5) & 0x1f;
-        v12->mUnk_40 = (v12->mUnk_40 & ~0x3e0) | 0x3e0;
-        switch ((u32) (v2->mUnk_00 << 0x1b) >> 0x1e) {
+        v12->mBaseAlpha = a0->mBaseAlpha * (a0->mAnimAlpha + 1) >> 5;
+        v12->mAnimAlpha = 31;
+        switch (v2->mInheritAngle) {
             case 2:
-                v12->mUnk_36 = a0->mUnk_36;
-                v12->mUnk_38 = a0->mUnk_38;
+                v12->mAngle = a0->mAngle;
+                v12->mAngleSpeed = a0->mAngleSpeed;
                 break;
             case 0:
-                v12->mUnk_36 = 0;
-                v12->mUnk_38 = 0;
+                v12->mAngle = 0;
+                v12->mAngleSpeed = 0;
                 break;
             case 1:
-                v12->mUnk_36 = a0->mUnk_36;
-                v12->mUnk_38 = 0;
+                v12->mAngle = a0->mAngle;
+                v12->mAngleSpeed = 0;
                 break;
         }
-        v12->mUnk_2c = v2->mUnk_06;
-        v12->mUnk_2e = 0;
-        v12->mUnk_42 = v2->mUnk_0f;
-        v12->mUnk_3c = 0xffff / ((s32) ((u32) a0->mUnk_2c >> 1));
-        v12->mUnk_3e = 0xffff / a0->mUnk_2c;
+        v12->mLife = v2->mLife;
+        v12->mAge = 0;
+        v12->mTextureIndex = v2->mTextureIndex;
+        v12->mSecondTimeScale = 0xffff / ((s32) ((u32) a0->mLife >> 1));
+        v12->mFirstTimeScale = 0xffff / a0->mLife;
         v4++;
-        v12->mUnk_43 = 0;
-    } while (v4 < v2->mUnk_0c);
+        v12->mSecondTimeOffset = 0;
+    } while (v4 < v2->mChildCount);
 }
 
 static inline void func_02083de4_inline(s32 a0, s32 a1) {

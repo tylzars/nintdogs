@@ -1,4 +1,5 @@
 #include "main/code_0210de64.h"
+#include "code_020852e0.h"
 #include "code_02002e40.h"
 #include "code_02005e68.h"
 #include "code_020033f8.h"
@@ -173,9 +174,9 @@ void func_0210de64(struct Unk021249c8 *a0) {
     }
     v2 = v1->mUnk_1c;
     if (v2 != 0) {
-        v2->mUnk_20 = a0->mUnk_b0.mUnk_0c.x + (*v2->mUnk_14.mUnk_04)->mUnk_04;
-        v2->mUnk_24 = a0->mUnk_b0.mUnk_0c.y + (*v2->mUnk_14.mUnk_04)->mUnk_08;
-        v2->mUnk_28 = a0->mUnk_b0.mUnk_0c.z + (*v2->mUnk_14.mUnk_04)->mUnk_0c;
+        v2->mUnk_20.x = a0->mUnk_b0.mUnk_0c.x + v2->mUnk_18->mHeader->mPositionOffset.x;
+        v2->mUnk_20.y = a0->mUnk_b0.mUnk_0c.y + v2->mUnk_18->mHeader->mPositionOffset.y;
+        v2->mUnk_20.z = a0->mUnk_b0.mUnk_0c.z + v2->mUnk_18->mHeader->mPositionOffset.z;
     } else {
         return;
     }

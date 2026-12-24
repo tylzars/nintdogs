@@ -127,7 +127,7 @@ void func_ov005_02163ebc(struct Unk021249c8 *a0) {
     v1->mUnk_04 = func_0208129c(v8, 0x28, (Vec3 *) &b0);
     v1->mUnk_04->mUnk_6c = (s32(*)()) func_ov005_02164090;
     v12 = v1->mUnk_04;
-    v12->mUnk_14.mUnk_08 = v12->mUnk_14.mUnk_08 | 2;
+    v12->mUnk_1c = v12->mUnk_1c | 2;
 }
 
 void func_ov005_02163e70(struct Unk021249c8 *a0) {

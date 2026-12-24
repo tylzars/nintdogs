@@ -1,4 +1,5 @@
 #include "code_02007de4.h"
+#include "code_020852e0.h"
 #include "code_02006fd8.h"
 #include "main/code_020208f4.h"
 #include "ov003/code_0218c400.h"
@@ -4231,7 +4232,7 @@ s32 func_020093f8(void *a0, s32 a1, s32 a2, void *a3, s32 a4) {
 
 void func_020092e4(void *a0, s32 a1) {
     struct Unk0200cf88 *v1;
-    struct Unk02081174 *v2;
+    ParticleInstance *v2;
     struct Unk020138fcB *v3;
 
     v1 = a0;
@@ -4240,11 +4241,11 @@ void func_020092e4(void *a0, s32 a1) {
         return;
     }
     if (v1->mUnk_83f[a1] != 0) {
-        for (v2 = v3->mUnk_08; v2; v2 = v2->mUnk_00) {
-            v2->mUnk_2e = v2->mUnk_2c;
+        for (v2 = v3->mUnk_08; v2; v2 = v2->mNext) {
+            v2->mAge = v2->mLife;
         }
-        for (v2 = v3->mUnk_10; v2; v2 = v2->mUnk_00) {
-            v2->mUnk_2e = v2->mUnk_2c;
+        for (v2 = v3->mUnk_10; v2; v2 = v2->mNext) {
+            v2->mAge = v2->mLife;
         }
     }
     v3->mUnk_1c_0 = 1;

@@ -86,9 +86,18 @@ typedef struct ParticleResourceHeader {
     /* 34 */ s16 mAngleSpeedMin;
     /* 36 */ s16 mAngleSpeedMax;
     /* 38 */ u16 mAngle;
-    /* 3a */ u8 mUnk_3a[2];
-    /* 3c */ u16 mEmitFrameCount;
-    /* 3e */ u16 mLife;
+    /* 3a */ u16 mUnk_3a;
+    union {
+        /* 3c */ u16 mEmitFrameCount;
+        struct {
+            /* 3c */ u8 mUnk_3c;
+            /* 3d */ u8 mUnk_3d;
+        };
+    };
+    union {
+        /* 3e */ u16 mLife;
+        /* 3e */ u8 mUnk_3e;
+    };
     /* 40 */ u8 mSizeRandom;
     /* 41 */ u8 mLifeRandom;
     /* 42 */ u8 mSpeedRandom;

@@ -59,7 +59,7 @@ s32 func_02081974(s32 a0, s32 a1, s32 a2, s32 a3, u16 a4, u16 a5) {
     if (a1 > 0) {
         v7 = &v1->mUnk_0c;
         do {
-            func_02085b48(v7, (struct Unk02081174 *) v5);
+            func_02085b48(v7, v5);
             v6++;
             v5 += 0x78;
         } while (v6 < a1);
@@ -72,7 +72,7 @@ s32 func_02081974(s32 a0, s32 a1, s32 a2, s32 a3, u16 a4, u16 a5) {
     if (a2 > 0) {
         v12 = &v1->mUnk_14;
         do {
-            func_02085b48(v12, (struct Unk02081174 *) v10);
+            func_02085b48(v12, v10);
             v11++;
             v10 += 0x44;
         } while (v11 < a2);
@@ -276,27 +276,27 @@ void func_02081380(struct Unk0215a070 *a0) {
     s32 v4;
     struct Unk02081174 *v6;
     u32 v7;
-    struct Unk02082690Z *v5;
+    ParticleResourceHeader *v5;
 
     v1 = a0->mUnk_00.mUnk_04.mUnk_00;
     if (!v1) {
         return;
     }
     do {
-        v4 = v1->mUnk_14.mUnk_08;
-        v5 = *v1->mUnk_14.mUnk_04;
+        v4 = v1->mUnk_1c;
+        v5 = v1->mUnk_18->mHeader;
         v6 = v1->mUnk_00;
-        if ((u32) (v4 << 0x1b) >> 0x1f == 0 && v1->mUnk_38 >= v5->mUnk_32) {
-            v1->mUnk_14.mUnk_08 = v4 | 0x10;
+        if ((u32) (v4 << 0x1b) >> 0x1f == 0 && v1->mUnk_38 >= v5->mDelayFrameCount) {
+            v1->mUnk_1c = v4 | 0x10;
             v1->mUnk_38 = 0;
         }
-        if ((u32) (v1->mUnk_14.mUnk_08 << 0x1d) >> 0x1f == 0) {
-            func_02081e6c(a0, (struct Unk02083e9cB *) v1, v4);
+        if ((u32) (v1->mUnk_1c << 0x1d) >> 0x1f == 0) {
+            func_02081e6c(a0, v1, v4);
         }
-        if ((((u32) (v5->mUnk_00 << 0x11) >> 0x1f != 0 && (v7 = v5->mUnk_38) != 0 &&
-              (u32) (v1->mUnk_14.mUnk_08 << 0x1b) >> 0x1f != 0 && v1->mUnk_38 > v7) ||
-             (u32) (v1->mUnk_14.mUnk_08 << 0x1f) >> 0x1f != 0) &&
-            v1->mUnk_08.mUnk_04 == 0 && v1->mUnk_14.mUnk_00 == 0) {
+        if (((v5->mFlags.mEndAfterEmit && (v7 = v5->mAngle) != 0 && (u32) (v1->mUnk_1c << 0x1b) >> 0x1f != 0 &&
+              v1->mUnk_38 > v7) ||
+             (u32) (v1->mUnk_1c << 0x1f) >> 0x1f != 0) &&
+            v1->mUnk_08.mUnk_04 == 0 && v1->mUnk_10.mUnk_04 == 0) {
             func_02085b48(&a0->mUnk_0c, func_02085a98(&a0->mUnk_00.mUnk_04, v1));
         }
         v1 = v6;
@@ -314,8 +314,8 @@ void func_02081310(struct Unk0215a070 *a0, MtxFx43 *a1) {
     }
     do {
         a0->mUnk_34 = v1;
-        if ((u32) (v1->mUnk_14.mUnk_08 << 0x1c) >> 0x1f == 0) {
-            func_02081c64((struct Unk02081c64 *) a0);
+        if ((u32) (v1->mUnk_1c << 0x1c) >> 0x1f == 0) {
+            func_02081c64(a0);
         }
         v1 = v1->mUnk_00;
     } while (v1);
@@ -329,9 +329,9 @@ struct Unk02081174 *func_0208129c(struct Unk0215a070 *a0, s32 a1, Vec3 *a2) {
     if (a0->mUnk_0c.mUnk_00) {
         v2 = func_02085b04(&a0->mUnk_0c);
         v1 = v2;
-        func_02082690((struct Unk02082690Y *) v2, (struct Unk02082690Z **) &a0->mUnk_1c[a1], a2);
+        func_02082690(v2, &a0->mUnk_1c[a1], a2);
         func_02085b48(&a0->mUnk_00.mUnk_04, v1);
-        if ((u32) ((*v1->mUnk_14.mUnk_04)->mUnk_00 << 0x11) >> 0x1f != 0) {
+        if (v1->mUnk_18->mHeader->mFlags.mEndAfterEmit) {
             v1 = 0;
         }
     }
@@ -352,12 +352,12 @@ struct Unk02081174 *func_02081208(struct Unk0215a070 *a0, s32 a1, s32 (*a2)()) {
         v2->z = 0;
         v3 = func_02085b04(&a0->mUnk_0c);
         v1 = v3;
-        func_02082690((struct Unk02082690Y *) v3, (struct Unk02082690Z **) &a0->mUnk_1c[a1], &b0);
+        func_02082690(v3, &a0->mUnk_1c[a1], &b0);
         if (a2 != 0) {
             a2(v1);
         }
         func_02085b48(&a0->mUnk_00.mUnk_04, v1);
-        if ((u32) ((*v1->mUnk_14.mUnk_04)->mUnk_00 << 0x11) >> 0x1f != 0) {
+        if (v1->mUnk_18->mHeader->mFlags.mEndAfterEmit) {
             v1 = 0;
         }
     }
@@ -367,26 +367,26 @@ struct Unk02081174 *func_02081208(struct Unk0215a070 *a0, s32 a1, s32 (*a2)()) {
 void func_02081174(struct Unk0215a070 *a0, struct Unk02081174 *a1) {
     struct Unk0215a070 *v8 = a0;
     struct Unk02081174 *v7 = a1;
-    struct Unk02081174 *v1;
+    struct ParticleInstance *v1;
     struct Unk02085b48Y *v2;
     struct Unk02085b48Y *v3;
-    struct Unk02081174 *v4;
+    struct ParticleInstance *v4;
     struct Unk02085b48Y *v5;
     struct Unk02085b48Y *v6;
 
-    v1 = func_02085b04((struct Unk02085b48Y *) &v7->mUnk_08);
+    v1 = func_02085b04(&v7->mUnk_08);
     if (v1 != 0) {
         v2 = &v8->mUnk_14;
-        v3 = (struct Unk02085b48Y *) &v7->mUnk_08;
+        v3 = &v7->mUnk_08;
         do {
             func_02085b48(v2, v1);
             v1 = func_02085b04(v3);
         } while (v1 != 0);
     }
-    v4 = func_02085b04((struct Unk02085b48Y *) &v7->mUnk_08.mUnk_08);
+    v4 = func_02085b04(&v7->mUnk_10);
     if (v4 != 0) {
         v5 = &v8->mUnk_14;
-        v6 = (struct Unk02085b48Y *) &v7->mUnk_08.mUnk_08;
+        v6 = &v7->mUnk_10;
         do {
             func_02085b48(v5, v4);
             v4 = func_02085b04(v6);
@@ -411,8 +411,8 @@ void func_02081130(struct Unk0215a070 *a0) {
     } while (v2);
 }
 
-void func_02081118(s32 a0, struct Unk02081174 *a1) {
-    func_02081c58((struct Unk02083e9cB *) a1, &((struct Unk0215a070 *) a0)->mUnk_14);
+void func_02081118(struct Unk0215a070 *a0, struct Unk02081174 *a1) {
+    func_02081c58(a1, &a0->mUnk_14);
 }
 
 s32 func_02080fe4(s32 a0, u8 *a1, void *a2, s32 a3, void *a4) {
