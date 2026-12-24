@@ -153,7 +153,7 @@ struct Unk021249c8 *func_020dcbf0(void *a0, s32 a1) {
                     case 12:
                         v4 = func_020ff59c(0, data_02159e7c->mUnk_18);
                         v1->mUnk_26 = 5;
-                        func_020f8928(*(s16 *) ((u8 *) v4 + 4), data_02159e7c->mUnk_18);
+                        func_020f8928(v4->mUnk_00.mUnk_04, data_02159e7c->mUnk_18);
                         break;
                     case 4:
                     case 5:
@@ -163,7 +163,7 @@ struct Unk021249c8 *func_020dcbf0(void *a0, s32 a1) {
                         } else {
                             v4 = func_020ff59c(0, data_02159e7c->mUnk_18);
                             v1->mUnk_26 = 5;
-                            func_020f8928(*(s16 *) ((u8 *) v4 + 4), data_02159e7c->mUnk_18);
+                            func_020f8928(v4->mUnk_00.mUnk_04, data_02159e7c->mUnk_18);
                         }
                         break;
                     case 8:

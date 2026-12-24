@@ -332,27 +332,27 @@ void func_020dfe10(struct Unk0203b934_108 *a0) {
 
 // non-matching: regs, order: 64 words differ (first +0x78)
 void func_020dfbf0(struct Unk0203b934_108 *a0) {
-    s32 v1;
+    struct Unk0209f304_108 *v1;
     s32 v2;
 
-    v1 = *(s32 *) ((u8 *) &data_02159eb4);
-    if (*(s32 *) ((u8 *) v1 + 0x48bc) == 1) {
+    v1 = data_02159eb4;
+    if (v1->mUnk_48bc == 1) {
         func_020decd0(a0, 2);
         func_020dec04(a0, 0);
         func_020f9a28();
         return;
     }
-    v2 = *(s32 *) ((u8 *) v1 + 0x48c0);
+    v2 = v1->mUnk_48c0;
     switch (v2) {
         case 1:
             if (func_020dcaec() == 0) {
-                *(u16 *) ((u8 *) a0 + 0x2a) = 1;
+                a0->mUnk_2a = 1;
                 func_020d2c64(0, 0x44e, 0, 0, 0);
                 return;
             }
-            *(u16 *) ((u8 *) a0 + 0x2e) = 2;
-            *(u16 *) ((u8 *) a0 + 0x30) = 0;
-            *(u16 *) ((u8 *) a0 + 0x100) = 0xa;
+            a0->mUnk_2e = 2;
+            a0->mUnk_30 = 0;
+            a0->mUnk_100 = 0xa;
             func_020eea98(1);
             return;
         case 2:
@@ -366,22 +366,22 @@ void func_020dfbf0(struct Unk0203b934_108 *a0) {
         case 4:
             if (func_020c8d30() != 0) {
                 if (func_020dcaec() != 0) {
-                    *(u16 *) ((u8 *) a0 + 0x2e) = 2;
-                    *(u16 *) ((u8 *) a0 + 0x30) = 0;
-                    *(u16 *) ((u8 *) a0 + 0x100) = 6;
+                    a0->mUnk_2e = 2;
+                    a0->mUnk_30 = 0;
+                    a0->mUnk_100 = 6;
                     func_020eea98(1);
                     return;
                 }
-                *(u16 *) ((u8 *) a0 + 0x2a) = 1;
+                a0->mUnk_2a = 1;
                 func_020d2c64(0, 0x44e, 0, 0, 0);
                 return;
             }
-            *(u16 *) ((u8 *) a0 + 0x2a) = 1;
+            a0->mUnk_2a = 1;
             func_020d2c64(2, 0xc81, 0, 0, 0);
             return;
         case 5:
             if (func_020dcaec() == 0) {
-                *(u16 *) ((u8 *) a0 + 0x2a) = 1;
+                a0->mUnk_2a = 1;
                 func_020d2c64(0, 0x44e, 0, 0, 0);
                 return;
             }

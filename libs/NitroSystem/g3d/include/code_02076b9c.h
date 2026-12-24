@@ -83,7 +83,6 @@ struct Unk021510bcB {
 extern u8 data_02129104[];
 extern s32 data_0213cb68[];
 extern s32 (*data_0213cb74[])();
-extern s32 data_0213cb80[];
 extern struct Unk0213cc90 data_0213cc90;
 extern struct Unk021510bcB *NNS_G3dRS;
 extern u8 data_021510c0[];

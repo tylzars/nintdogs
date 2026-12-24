@@ -340,7 +340,7 @@ void func_020e76f8(struct Unk020e67e4 *a0) {
     s32 v3;
     s32 v4;
 
-    a0->mUnk_02 = *(s16 *) ((u8 *) &data_02131624 + (s16) a0->mUnk_20 * (s16) 6 + 4);
+    a0->mUnk_02 = *(s16 *) ((u8 *) &data_02131624 + a0->mUnk_20 * 6 + 4);
     a0->mUnk_22 = 0;
     a0->mUnk_24 = 0;
     a0->mUnk_26 = 0;
@@ -509,7 +509,7 @@ void func_020e7324(struct Unk020e67e4 *a0, s32 a1) {
         v6 = &v2->mUnk_00[a0->mUnk_20];
         switch (v4) {
             case 0:
-                *v6 = *v6 - (s16) a0->mUnk_2a * (s16) 0xa;
+                *v6 = *v6 - a0->mUnk_2a * 0xa;
                 v7 = a0->mUnk_22;
                 if (v7 == 0) {
                     *v6 = *v6 - 0xc8;

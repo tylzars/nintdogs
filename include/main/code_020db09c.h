@@ -15,7 +15,9 @@ struct Unk020db208Z {
 struct Unk020db7fc {
     /* 00 */ u8 pad_00[0x6];
     /* 06 */ u16 mUnk_06;
-    /* 08 */ u8 pad_08[0x8];
+    /* 08 */ s16 mUnk_08;
+    /* 0a */ u16 mUnk_0a;
+    /* 0c */ u8 pad_0c[0x4];
     /* 10 */ s32 mUnk_10;
 };
 

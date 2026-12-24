@@ -10,7 +10,7 @@
 #include "itcm/code_01ff8058.h"
 #include "itcm/code_01ffd8f8.h"
 
-// non-matching: size, frame: 52 bytes larger (0x864 vs 0x830); 312 words differ (first +0x0)
+// non-matching: frame, regs, sched: 105 words differ (first +0x8)
 void func_020a8df4(struct Unk020ad4c8 *a0) {
     s32 v1;
     s32 v2;
@@ -85,281 +85,281 @@ void func_020a8df4(struct Unk020ad4c8 *a0) {
     s32 v71;
     s32 v72;
     s32 v73;
-    u8 b0[48];
-    u8 b48[12];
-    u8 b60[12];
-    u8 b72[12];
-    u8 b84[12];
-    u8 b96[12];
-    u8 b108[16];
+    s32 b0[12];
+    Vec3 b48;
+    Vec3 b60;
+    Vec3 b72;
+    Vec3 b84;
+    Vec3 b96;
+    s32 b108[4];
 
-    func_02027168((s32) func_01ffdb08(*(s16 *) ((u8 *) a0 + 0x98)), (struct Unk02027168 *) ((s32) b0), 0xc);
-    v1 = *(s32 *) ((u8 *) b0 + 4);
-    v2 = *(s32 *) ((u8 *) b0 + 8);
-    v3 = *(s32 *) ((u8 *) b0 + 0xc);
-    v4 = *(s32 *) ((u8 *) b0 + 0x10);
-    v5 = *(s32 *) ((u8 *) b0 + 0x14);
-    v6 = *(s32 *) ((u8 *) b0 + 0x18);
-    v7 = *(s32 *) ((u8 *) b0 + 0x1c);
-    v8 = *(s32 *) ((u8 *) b0 + 0x20);
-    *(s32 *) ((u8 *) b48) = *(s32 *) ((u8 *) b0);
-    *(s32 *) ((u8 *) b48 + 4) = v1;
-    *(s32 *) ((u8 *) b48 + 8) = v2;
-    *(s32 *) ((u8 *) b60) = v3;
-    *(s32 *) ((u8 *) b60 + 4) = v4;
-    *(s32 *) ((u8 *) b60 + 8) = v5;
-    *(s32 *) ((u8 *) b72) = v6;
-    *(s32 *) ((u8 *) b72 + 4) = v7;
-    *(s32 *) ((u8 *) b72 + 8) = v8;
-    v9 = *(s32 *) ((u8 *) a0 + 0xd0);
-    v10 = *(s32 *) ((u8 *) a0 + 0xcc);
-    *(s32 *) ((u8 *) b84) = *(s32 *) ((u8 *) a0 + 0xc8);
-    *(s32 *) ((u8 *) b84 + 4) = v10;
-    *(s32 *) ((u8 *) b84 + 8) = v9;
-    v11 = *(s32 *) ((u8 *) a0 + 0xdc);
-    v12 = *(s32 *) ((u8 *) a0 + 0xd8);
-    *(s32 *) ((u8 *) b96) = *(s32 *) ((u8 *) a0 + 0xd4);
-    *(s32 *) ((u8 *) b96 + 4) = v12;
-    *(s32 *) ((u8 *) b96 + 8) = v11;
-    v13 = *(s32 *) ((u8 *) a0 + 0xe8);
-    v14 = *(s32 *) ((u8 *) a0 + 0xe0);
-    *(s32 *) ((u8 *) b108 + 4) = *(s32 *) ((u8 *) a0 + 0xe4);
-    *(s32 *) ((u8 *) b108 + 8) = v13;
-    *(s32 *) ((u8 *) b108) = v14;
-    v15 = *(u8 *) ((u8 *) a0 + 0x160);
+    func_02027168((s32) func_01ffdb08(a0->mUnk_98), (struct Unk02027168 *) b0, 0xc);
+    v1 = b0[1];
+    v2 = b0[2];
+    v3 = b0[3];
+    v4 = b0[4];
+    v5 = b0[5];
+    v6 = b0[6];
+    v7 = b0[7];
+    v8 = b0[8];
+    b48.x = b0[0];
+    b48.y = v1;
+    b48.z = v2;
+    b60.x = v3;
+    b60.y = v4;
+    b60.z = v5;
+    b72.x = v6;
+    b72.y = v7;
+    b72.z = v8;
+    v9 = a0->mUnk_c8.mUnk_00.mUnk_08;
+    v10 = a0->mUnk_c8.mUnk_00.mUnk_04;
+    b84.x = a0->mUnk_c8.mUnk_00.mUnk_00;
+    b84.y = v10;
+    b84.z = v9;
+    v11 = a0->mUnk_c8.mUnk_14;
+    v12 = a0->mUnk_c8.mUnk_10;
+    b96.x = a0->mUnk_c8.mUnk_0c;
+    b96.y = v12;
+    b96.z = v11;
+    v13 = a0->mUnk_c8.mUnk_20;
+    v14 = a0->mUnk_c8.mUnk_18;
+    b108[1] = a0->mUnk_c8.mUnk_1c;
+    b108[2] = v13;
+    b108[0] = v14;
+    v15 = a0->mUnk_160;
     switch (v15) {
         case 1:
-            v16 = VEC_DotProduct((Vec3 *) ((s32) b84), (Vec3 *) ((s32) b72));
+            v16 = VEC_DotProduct(&b84, &b72);
             if (v16 > 0) {
-                *(struct Unk020a8df4Z *) ((u8 *) b84) = *(struct Unk020a8df4Z *) ((u8 *) b72);
+                b84 = b72;
             } else {
-                v17 = -*(s32 *) ((u8 *) b72 + 4);
-                v18 = -*(s32 *) ((u8 *) b72 + 8);
-                *(s32 *) ((u8 *) b84) = -*(s32 *) ((u8 *) b72);
-                *(s32 *) ((u8 *) b84 + 4) = v17;
-                *(s32 *) ((u8 *) b84 + 8) = v18;
+                v17 = -b72.y;
+                v18 = -b72.z;
+                b84.x = -b72.x;
+                b84.y = v17;
+                b84.z = v18;
             }
-            VEC_CrossProduct((Vec3 *) ((s32) b84), (Vec3 *) ((s32) b96), (Vec3 *) ((s32) b108));
-            if (*(s32 *) ((u8 *) b108) == 0 && *(s32 *) ((u8 *) b108 + 4) == 0 && *(s32 *) ((u8 *) b108 + 8) == 0) {
+            VEC_CrossProduct(&b84, &b96, (Vec3 *) b108);
+            if (b108[0] == 0 && b108[1] == 0 && b108[2] == 0) {
                 if (v16 > 0) {
-                    *(struct Unk020a8df4Z *) ((u8 *) b96) = *(struct Unk020a8df4Z *) ((u8 *) b48);
-                    *(struct Unk020a8df4Z *) ((u8 *) b108) = *(struct Unk020a8df4Z *) ((u8 *) b60);
+                    b96 = b48;
+                    *(struct Unk020a8df4Z *) b108 = *(struct Unk020a8df4Z *) &b60;
                 } else {
-                    v19 = -*(s32 *) ((u8 *) b48 + 4);
-                    v20 = -*(s32 *) ((u8 *) b48 + 8);
-                    v21 = -*(s32 *) ((u8 *) b60);
-                    v22 = -*(s32 *) ((u8 *) b60 + 4);
-                    v23 = -*(s32 *) ((u8 *) b60 + 8);
-                    *(s32 *) ((u8 *) b96) = -*(s32 *) ((u8 *) b48);
-                    *(s32 *) ((u8 *) b96 + 4) = v19;
-                    *(s32 *) ((u8 *) b96 + 8) = v20;
-                    *(s32 *) ((u8 *) b108) = v21;
-                    *(s32 *) ((u8 *) b108 + 4) = v22;
-                    *(s32 *) ((u8 *) b108 + 8) = v23;
+                    v19 = -b48.y;
+                    v20 = -b48.z;
+                    v21 = -b60.x;
+                    v22 = -b60.y;
+                    v23 = -b60.z;
+                    b96.x = -b48.x;
+                    b96.y = v19;
+                    b96.z = v20;
+                    b108[0] = v21;
+                    b108[1] = v22;
+                    b108[2] = v23;
                 }
             } else {
-                v24 = (Vec3 *) ((s32) b108);
+                v24 = (Vec3 *) b108;
                 VEC_Normalize(v24, v24);
-                if (*(s32 *) ((u8 *) b108) == 0 && *(s32 *) ((u8 *) b108 + 4) == 0 && *(s32 *) ((u8 *) b108 + 8) == 0) {
+                if (b108[0] == 0 && b108[1] == 0 && b108[2] == 0) {
                     if (v16 > 0) {
-                        *(struct Unk020a8df4Z *) ((u8 *) b96) = *(struct Unk020a8df4Z *) ((u8 *) b48);
-                        *(struct Unk020a8df4Z *) ((u8 *) b108) = *(struct Unk020a8df4Z *) ((u8 *) b60);
+                        b96 = b48;
+                        *(struct Unk020a8df4Z *) b108 = *(struct Unk020a8df4Z *) &b60;
                     } else {
-                        v25 = -*(s32 *) ((u8 *) b48 + 4);
-                        v26 = -*(s32 *) ((u8 *) b48 + 8);
-                        v27 = -*(s32 *) ((u8 *) b60);
-                        v28 = -*(s32 *) ((u8 *) b60 + 4);
-                        v29 = -*(s32 *) ((u8 *) b60 + 8);
-                        *(s32 *) ((u8 *) b96) = -*(s32 *) ((u8 *) b48);
-                        *(s32 *) ((u8 *) b96 + 4) = v25;
-                        *(s32 *) ((u8 *) b96 + 8) = v26;
-                        *(s32 *) ((u8 *) b108) = v27;
-                        *(s32 *) ((u8 *) b108 + 4) = v28;
-                        *(s32 *) ((u8 *) b108 + 8) = v29;
+                        v25 = -b48.y;
+                        v26 = -b48.z;
+                        v27 = -b60.x;
+                        v28 = -b60.y;
+                        v29 = -b60.z;
+                        b96.x = -b48.x;
+                        b96.y = v25;
+                        b96.z = v26;
+                        b108[0] = v27;
+                        b108[1] = v28;
+                        b108[2] = v29;
                     }
                 } else {
-                    VEC_CrossProduct((Vec3 *) ((s32) b108), (Vec3 *) ((s32) b84), (Vec3 *) ((s32) b96));
+                    VEC_CrossProduct((Vec3 *) b108, &b84, &b96);
                 }
             }
             break;
         case 2:
-            v30 = VEC_DotProduct((Vec3 *) ((s32) b96), (Vec3 *) ((s32) b72));
+            v30 = VEC_DotProduct(&b96, &b72);
             if (v30 > 0) {
-                *(struct Unk020a8df4Z *) ((u8 *) b96) = *(struct Unk020a8df4Z *) ((u8 *) b72);
+                b96 = b72;
             } else {
-                v31 = -*(s32 *) ((u8 *) b72 + 4);
-                v32 = -*(s32 *) ((u8 *) b72 + 8);
-                *(s32 *) ((u8 *) b96) = -*(s32 *) ((u8 *) b72);
-                *(s32 *) ((u8 *) b96 + 4) = v31;
-                *(s32 *) ((u8 *) b96 + 8) = v32;
+                v31 = -b72.y;
+                v32 = -b72.z;
+                b96.x = -b72.x;
+                b96.y = v31;
+                b96.z = v32;
             }
-            VEC_CrossProduct((Vec3 *) ((s32) b96), (Vec3 *) ((s32) b108), (Vec3 *) ((s32) b84));
-            if (*(s32 *) ((u8 *) b84) == 0 && *(s32 *) ((u8 *) b84 + 4) == 0 && *(s32 *) ((u8 *) b84 + 8) == 0) {
+            VEC_CrossProduct(&b96, (Vec3 *) b108, &b84);
+            if (b84.x == 0 && b84.y == 0 && b84.z == 0) {
                 if (v30 > 0) {
-                    *(struct Unk020a8df4Z *) ((u8 *) b84) = *(struct Unk020a8df4Z *) ((u8 *) b60);
-                    *(struct Unk020a8df4Z *) ((u8 *) b108) = *(struct Unk020a8df4Z *) ((u8 *) b48);
+                    b84 = b60;
+                    *(struct Unk020a8df4Z *) b108 = *(struct Unk020a8df4Z *) &b48;
                 } else {
-                    v33 = -*(s32 *) ((u8 *) b60 + 4);
-                    v34 = -*(s32 *) ((u8 *) b60 + 8);
-                    v35 = -*(s32 *) ((u8 *) b48);
-                    v36 = -*(s32 *) ((u8 *) b48 + 4);
-                    v37 = -*(s32 *) ((u8 *) b48 + 8);
-                    *(s32 *) ((u8 *) b84) = -*(s32 *) ((u8 *) b60);
-                    *(s32 *) ((u8 *) b84 + 4) = v33;
-                    *(s32 *) ((u8 *) b84 + 8) = v34;
-                    *(s32 *) ((u8 *) b108) = v35;
-                    *(s32 *) ((u8 *) b108 + 4) = v36;
-                    *(s32 *) ((u8 *) b108 + 8) = v37;
+                    v33 = -b60.y;
+                    v34 = -b60.z;
+                    v35 = -b48.x;
+                    v36 = -b48.y;
+                    v37 = -b48.z;
+                    b84.x = -b60.x;
+                    b84.y = v33;
+                    b84.z = v34;
+                    b108[0] = v35;
+                    b108[1] = v36;
+                    b108[2] = v37;
                 }
             } else {
-                v38 = (Vec3 *) ((s32) b84);
+                v38 = &b84;
                 VEC_Normalize(v38, v38);
-                if (*(s32 *) ((u8 *) b84) == 0 && *(s32 *) ((u8 *) b84 + 4) == 0 && *(s32 *) ((u8 *) b84 + 8) == 0) {
+                if (b84.x == 0 && b84.y == 0 && b84.z == 0) {
                     if (v30 > 0) {
-                        *(struct Unk020a8df4Z *) ((u8 *) b84) = *(struct Unk020a8df4Z *) ((u8 *) b60);
-                        *(struct Unk020a8df4Z *) ((u8 *) b108) = *(struct Unk020a8df4Z *) ((u8 *) b48);
+                        b84 = b60;
+                        *(struct Unk020a8df4Z *) b108 = *(struct Unk020a8df4Z *) &b48;
                     } else {
-                        v39 = -*(s32 *) ((u8 *) b60 + 4);
-                        v40 = -*(s32 *) ((u8 *) b60 + 8);
-                        v41 = -*(s32 *) ((u8 *) b48);
-                        v42 = -*(s32 *) ((u8 *) b48 + 4);
-                        v43 = -*(s32 *) ((u8 *) b48 + 8);
-                        *(s32 *) ((u8 *) b84) = -*(s32 *) ((u8 *) b60);
-                        *(s32 *) ((u8 *) b84 + 4) = v39;
-                        *(s32 *) ((u8 *) b84 + 8) = v40;
-                        *(s32 *) ((u8 *) b108) = v41;
-                        *(s32 *) ((u8 *) b108 + 4) = v42;
-                        *(s32 *) ((u8 *) b108 + 8) = v43;
+                        v39 = -b60.y;
+                        v40 = -b60.z;
+                        v41 = -b48.x;
+                        v42 = -b48.y;
+                        v43 = -b48.z;
+                        b84.x = -b60.x;
+                        b84.y = v39;
+                        b84.z = v40;
+                        b108[0] = v41;
+                        b108[1] = v42;
+                        b108[2] = v43;
                     }
                 } else {
-                    VEC_CrossProduct((Vec3 *) ((s32) b84), (Vec3 *) ((s32) b96), (Vec3 *) ((s32) b108));
+                    VEC_CrossProduct(&b84, &b96, (Vec3 *) b108);
                 }
             }
             break;
         case 3:
-            v44 = VEC_DotProduct((Vec3 *) ((s32) b108), (Vec3 *) ((s32) b72));
+            v44 = VEC_DotProduct((Vec3 *) b108, &b72);
             if (v44 > 0) {
-                *(struct Unk020a8df4Z *) ((u8 *) b108) = *(struct Unk020a8df4Z *) ((u8 *) b72);
+                *(struct Unk020a8df4Z *) b108 = *(struct Unk020a8df4Z *) &b72;
             } else {
-                v45 = -*(s32 *) ((u8 *) b72 + 4);
-                v46 = -*(s32 *) ((u8 *) b72 + 8);
-                *(s32 *) ((u8 *) b108) = -*(s32 *) ((u8 *) b72);
-                *(s32 *) ((u8 *) b108 + 4) = v45;
-                *(s32 *) ((u8 *) b108 + 8) = v46;
+                v45 = -b72.y;
+                v46 = -b72.z;
+                b108[0] = -b72.x;
+                b108[1] = v45;
+                b108[2] = v46;
             }
-            VEC_CrossProduct((Vec3 *) ((s32) b108), (Vec3 *) ((s32) b84), (Vec3 *) ((s32) b96));
-            if (*(s32 *) ((u8 *) b96) == 0 && *(s32 *) ((u8 *) b96 + 4) == 0 && *(s32 *) ((u8 *) b96 + 8) == 0) {
+            VEC_CrossProduct((Vec3 *) b108, &b84, &b96);
+            if (b96.x == 0 && b96.y == 0 && b96.z == 0) {
                 if (v44 > 0) {
-                    *(struct Unk020a8df4Z *) ((u8 *) b84) = *(struct Unk020a8df4Z *) ((u8 *) b48);
-                    *(struct Unk020a8df4Z *) ((u8 *) b96) = *(struct Unk020a8df4Z *) ((u8 *) b60);
+                    b84 = b48;
+                    b96 = b60;
                 } else {
-                    v47 = -*(s32 *) ((u8 *) b48 + 4);
-                    v48 = -*(s32 *) ((u8 *) b48 + 8);
-                    v49 = -*(s32 *) ((u8 *) b60);
-                    v50 = -*(s32 *) ((u8 *) b60 + 4);
-                    v51 = -*(s32 *) ((u8 *) b60 + 8);
-                    *(s32 *) ((u8 *) b84) = -*(s32 *) ((u8 *) b48);
-                    *(s32 *) ((u8 *) b84 + 4) = v47;
-                    *(s32 *) ((u8 *) b84 + 8) = v48;
-                    *(s32 *) ((u8 *) b96) = v49;
-                    *(s32 *) ((u8 *) b96 + 4) = v50;
-                    *(s32 *) ((u8 *) b96 + 8) = v51;
+                    v47 = -b48.y;
+                    v48 = -b48.z;
+                    v49 = -b60.x;
+                    v50 = -b60.y;
+                    v51 = -b60.z;
+                    b84.x = -b48.x;
+                    b84.y = v47;
+                    b84.z = v48;
+                    b96.x = v49;
+                    b96.y = v50;
+                    b96.z = v51;
                 }
             } else {
-                v52 = (Vec3 *) ((s32) b96);
+                v52 = &b96;
                 VEC_Normalize(v52, v52);
-                if (*(s32 *) ((u8 *) b96) == 0 && *(s32 *) ((u8 *) b96 + 4) == 0 && *(s32 *) ((u8 *) b96 + 8) == 0) {
+                if (b96.x == 0 && b96.y == 0 && b96.z == 0) {
                     if (v44 > 0) {
-                        *(struct Unk020a8df4Z *) ((u8 *) b84) = *(struct Unk020a8df4Z *) ((u8 *) b48);
-                        *(struct Unk020a8df4Z *) ((u8 *) b96) = *(struct Unk020a8df4Z *) ((u8 *) b60);
+                        b84 = b48;
+                        b96 = b60;
                     } else {
-                        v53 = -*(s32 *) ((u8 *) b48 + 4);
-                        v54 = -*(s32 *) ((u8 *) b48 + 8);
-                        v55 = -*(s32 *) ((u8 *) b60);
-                        v56 = -*(s32 *) ((u8 *) b60 + 4);
-                        v57 = -*(s32 *) ((u8 *) b60 + 8);
-                        *(s32 *) ((u8 *) b84) = -*(s32 *) ((u8 *) b48);
-                        *(s32 *) ((u8 *) b84 + 4) = v53;
-                        *(s32 *) ((u8 *) b84 + 8) = v54;
-                        *(s32 *) ((u8 *) b96) = v55;
-                        *(s32 *) ((u8 *) b96 + 4) = v56;
-                        *(s32 *) ((u8 *) b96 + 8) = v57;
+                        v53 = -b48.y;
+                        v54 = -b48.z;
+                        v55 = -b60.x;
+                        v56 = -b60.y;
+                        v57 = -b60.z;
+                        b84.x = -b48.x;
+                        b84.y = v53;
+                        b84.z = v54;
+                        b96.x = v55;
+                        b96.y = v56;
+                        b96.z = v57;
                     }
                 } else {
-                    VEC_CrossProduct((Vec3 *) ((s32) b96), (Vec3 *) ((s32) b108), (Vec3 *) ((s32) b84));
+                    VEC_CrossProduct(&b96, (Vec3 *) b108, &b84);
                 }
             }
             break;
         case 4:
-            v58 = VEC_DotProduct((Vec3 *) ((s32) b84), (Vec3 *) ((s32) b72));
-            v59 = VEC_DotProduct((Vec3 *) ((s32) b108), (Vec3 *) ((s32) b60));
+            v58 = VEC_DotProduct(&b84, &b72);
+            v59 = VEC_DotProduct((Vec3 *) b108, &b60);
             if (v58 > 0) {
-                *(struct Unk020a8df4Z *) ((u8 *) b84) = *(struct Unk020a8df4Z *) ((u8 *) b72);
+                b84 = b72;
             } else {
-                v60 = -*(s32 *) ((u8 *) b72 + 4);
-                v61 = -*(s32 *) ((u8 *) b72 + 8);
-                *(s32 *) ((u8 *) b84) = -*(s32 *) ((u8 *) b72);
-                *(s32 *) ((u8 *) b84 + 4) = v60;
-                *(s32 *) ((u8 *) b84 + 8) = v61;
+                v60 = -b72.y;
+                v61 = -b72.z;
+                b84.x = -b72.x;
+                b84.y = v60;
+                b84.z = v61;
             }
             if (v59 > 0) {
-                *(struct Unk020a8df4Z *) ((u8 *) b108) = *(struct Unk020a8df4Z *) ((u8 *) b60);
+                *(struct Unk020a8df4Z *) b108 = *(struct Unk020a8df4Z *) &b60;
             } else {
-                v62 = -*(s32 *) ((u8 *) b60 + 4);
-                v63 = -*(s32 *) ((u8 *) b60 + 8);
-                *(s32 *) ((u8 *) b108) = -*(s32 *) ((u8 *) b60);
-                *(s32 *) ((u8 *) b108 + 4) = v62;
-                *(s32 *) ((u8 *) b108 + 8) = v63;
+                v62 = -b60.y;
+                v63 = -b60.z;
+                b108[0] = -b60.x;
+                b108[1] = v62;
+                b108[2] = v63;
             }
-            VEC_CrossProduct((Vec3 *) ((s32) b108), (Vec3 *) ((s32) b84), (Vec3 *) ((s32) b96));
+            VEC_CrossProduct((Vec3 *) b108, &b84, &b96);
             break;
         case 5:
-            v64 = VEC_DotProduct((Vec3 *) ((s32) b96), (Vec3 *) ((s32) b72));
-            v65 = VEC_DotProduct((Vec3 *) ((s32) b108), (Vec3 *) ((s32) b60));
+            v64 = VEC_DotProduct(&b96, &b72);
+            v65 = VEC_DotProduct((Vec3 *) b108, &b60);
             if (v64 > 0) {
-                *(struct Unk020a8df4Z *) ((u8 *) b96) = *(struct Unk020a8df4Z *) ((u8 *) b72);
+                b96 = b72;
             } else {
-                v66 = -*(s32 *) ((u8 *) b72 + 4);
-                v67 = -*(s32 *) ((u8 *) b72 + 8);
-                *(s32 *) ((u8 *) b96) = -*(s32 *) ((u8 *) b72);
-                *(s32 *) ((u8 *) b96 + 4) = v66;
-                *(s32 *) ((u8 *) b96 + 8) = v67;
+                v66 = -b72.y;
+                v67 = -b72.z;
+                b96.x = -b72.x;
+                b96.y = v66;
+                b96.z = v67;
             }
             if (v65 > 0) {
-                *(struct Unk020a8df4Z *) ((u8 *) b108) = *(struct Unk020a8df4Z *) ((u8 *) b60);
+                *(struct Unk020a8df4Z *) b108 = *(struct Unk020a8df4Z *) &b60;
             } else {
-                v68 = -*(s32 *) ((u8 *) b60 + 4);
-                v69 = -*(s32 *) ((u8 *) b60 + 8);
-                *(s32 *) ((u8 *) b108) = -*(s32 *) ((u8 *) b60);
-                *(s32 *) ((u8 *) b108 + 4) = v68;
-                *(s32 *) ((u8 *) b108 + 8) = v69;
+                v68 = -b60.y;
+                v69 = -b60.z;
+                b108[0] = -b60.x;
+                b108[1] = v68;
+                b108[2] = v69;
             }
-            VEC_CrossProduct((Vec3 *) ((s32) b96), (Vec3 *) ((s32) b108), (Vec3 *) ((s32) b84));
+            VEC_CrossProduct(&b96, (Vec3 *) b108, &b84);
             break;
     }
     v70 = (void *) ((s32) a0 + 0x130);
-    *(s32 *) ((u8 *) a0 + 0xc8) = *(s32 *) ((u8 *) b84);
-    *(s32 *) ((u8 *) a0 + 0xcc) = *(s32 *) ((u8 *) b84 + 4);
-    *(s32 *) ((u8 *) a0 + 0xd0) = *(s32 *) ((u8 *) b84 + 8);
-    *(s32 *) ((u8 *) a0 + 0xd4) = *(s32 *) ((u8 *) b96);
-    *(s32 *) ((u8 *) a0 + 0xd8) = *(s32 *) ((u8 *) b96 + 4);
-    *(s32 *) ((u8 *) a0 + 0xdc) = *(s32 *) ((u8 *) b96 + 8);
-    *(s32 *) ((u8 *) a0 + 0xe0) = *(s32 *) ((u8 *) b108);
-    *(s32 *) ((u8 *) a0 + 0xe4) = *(s32 *) ((u8 *) b108 + 4);
-    *(s32 *) ((u8 *) a0 + 0xe8) = *(s32 *) ((u8 *) b108 + 8);
-    *(struct Unk020a8df4Y *) ((u8 *) v70) = *(struct Unk020a8df4Y *) ((u8 *) b0);
-    v71 = *(s32 *) ((u8 *) a0 + 0x134);
-    v72 = *(s32 *) ((u8 *) a0 + 0x138);
-    v73 = *(s32 *) ((u8 *) a0 + 0x144);
-    *(s32 *) ((u8 *) a0 + 0x134) = *(s32 *) ((u8 *) a0 + 0x13c);
-    *(s32 *) ((u8 *) a0 + 0x138) = *(s32 *) ((u8 *) a0 + 0x148);
-    *(s32 *) ((u8 *) a0 + 0x144) = *(s32 *) ((u8 *) a0 + 0x14c);
-    *(s32 *) ((u8 *) a0 + 0x13c) = v71;
-    *(s32 *) ((u8 *) a0 + 0x148) = v72;
-    *(s32 *) ((u8 *) a0 + 0x14c) = v73;
-    func_01ff810c((void *) ((s32) a0 + 0xc8), v70, v70);
-    *(u16 *) ((u8 *) a0 + 0x162) = 6;
-    *(s32 *) ((u8 *) a0 + 0x164) = 1;
+    a0->mUnk_c8.mUnk_00.mUnk_00 = b84.x;
+    a0->mUnk_c8.mUnk_00.mUnk_04 = b84.y;
+    a0->mUnk_c8.mUnk_00.mUnk_08 = b84.z;
+    a0->mUnk_c8.mUnk_0c = b96.x;
+    a0->mUnk_c8.mUnk_10 = b96.y;
+    a0->mUnk_c8.mUnk_14 = b96.z;
+    a0->mUnk_c8.mUnk_18 = b108[0];
+    a0->mUnk_c8.mUnk_1c = b108[1];
+    a0->mUnk_c8.mUnk_20 = b108[2];
+    *(struct Unk020a8df4Y *) (v70) = *(struct Unk020a8df4Y *) b0;
+    v71 = a0->mUnk_134;
+    v72 = a0->mUnk_138;
+    v73 = a0->mUnk_144;
+    a0->mUnk_134 = a0->mUnk_13c;
+    a0->mUnk_138 = a0->mUnk_148;
+    a0->mUnk_144 = a0->mUnk_14c;
+    a0->mUnk_13c = v71;
+    a0->mUnk_148 = v72;
+    a0->mUnk_14c = v73;
+    func_01ff810c(&a0->mUnk_c8.mUnk_00.mUnk_00, v70, v70);
+    a0->mUnk_162 = 6;
+    a0->mUnk_164 = 1;
     *(struct Unk020a8df4Z *) ((u8 *) a0 + 0x17c) = *(struct Unk020a8df4Z *) ((u8 *) a0 + 0xbc);
-    func_0208b9c8((struct Unk0208b9c8Z *) ((s32) a0 + 0x190), 3);
+    func_0208b9c8((struct Unk0208b9c8Z *) &a0->mUnk_190.mUnk_00, 3);
 }

@@ -224,14 +224,15 @@ struct Unk020d467cW {
 struct Unk0209d90cW {
     /* 00 */ struct Unk020d467cW mUnk_00[1];
     /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 pad_08[1];
+    /* 08 */ s32 mUnk_08;
     /* 0c */ struct Unk0209b160B *mUnk_0c;
     /* 10 */ struct Unk0209b160B *mUnk_10;
     /* 14 */ struct Unk0209b160B *mUnk_14;
     /* 18 */ struct Unk020d467cV *mUnk_18;
     /* 1c */ u8 mUnk_1c[0x40];
     /* 5c */ struct Unk020d467cX *mUnk_5c;
-    /* 60 */ s32 pad_60[2];
+    /* 60 */ struct Unk020d467cX *mUnk_60;
+    /* 64 */ struct Unk020d467cX *mUnk_64;
     /* 68 */ struct Unk020d467cX *mUnk_68;
     /* 6c */ s16 mUnk_6c;
     /* 6e */ s16 mUnk_6e;

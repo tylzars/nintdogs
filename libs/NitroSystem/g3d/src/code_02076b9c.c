@@ -2,6 +2,7 @@
 #include "code_02006724.h"
 #include "code_02008d74.h"
 #include "code_02026bfc.h"
+#include "code_02077618.h"
 #include "code_0207782c.h"
 #include "main/code_020042d8.h"
 
@@ -44,7 +45,7 @@ void func_02077434(struct Unk021510bcB *a0, struct Unk020772c0 *a1) {
     a0->mUnk_dc = (void *) ((u8 *) v5 + v5->mUnk_0c);
     a0->mUnk_e8 = data_0213cb74[a1->mUnk_04->mUnk_15];
     a0->mUnk_ec = data_0213cb68[a1->mUnk_04->mUnk_15];
-    a0->mUnk_f0 = data_0213cb80[a1->mUnk_04->mUnk_16];
+    a0->mUnk_f0 = (s32) data_0213cb80[a1->mUnk_04->mUnk_16];
     a0->mUnk_e0 = a1->mUnk_04->mUnk_1c;
     a0->mUnk_e4 = a1->mUnk_04->mUnk_20;
     v6 = a1->mUnk_20;

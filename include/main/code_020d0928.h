@@ -7,11 +7,19 @@ struct Unk020d154c;
 struct Unk020d18acW;
 struct Unk020edc34;
 
+struct Unk020d0cc8D {
+    /* 0 */ u16 mUnk_00;
+    /* 2 */ u16 mUnk_02;
+    /* 4 */ s32 mUnk_04;
+    /* 8 */ s32 mUnk_08;
+    /* c */ s32 mUnk_0c;
+};
+
 struct Unk020d18acW {
     /* 00 */ s32 pad_00[1];
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 pad_0c[1];
+    /* 0c */ s32 mUnk_0c;
     /* 10 */ void *mUnk_10;
     /* 14 */ s32 mUnk_14;
 };

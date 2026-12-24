@@ -9,6 +9,19 @@ struct Unk02156ec0;
 struct Unk02159e68B;
 struct Unk02159e6c;
 
+struct Unk020d50a4B {
+    /* 0 */ u8 pad_00[0x4];
+    /* 4 */ s16 mUnk_04;
+    /* 6 */ s16 mUnk_06;
+};
+
+struct Unk020d50a4 {
+    /* 0 */ u16 mUnk_00;
+    /* 2 */ s16 mUnk_02;
+    /* 4 */ u8 pad_04[0x4];
+    /* 8 */ s32 mUnk_08;
+};
+
 struct Unk020d4d94 {
     /* 00 */ u8 pad_00[0x74];
     /* 74 */ s16 mUnk_74;

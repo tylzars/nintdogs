@@ -4,12 +4,23 @@
 #include "matrix_4x3_basic_2.h"
 #include "vector_by_matrix_multiply.h"
 #include "main/code_020c7e18.h"
+#include "code_02076b9c.h"
 
 struct Unk020c7b00;
 struct Unk02159e2c;
 struct Unk020772c0;
 struct Unk01ffde40C;
 struct Unk01ffde40D;
+
+struct Unk01ffdf78B {
+    /* 00 */ u8 pad_00[0x1];
+    /* 01 */ u8 mUnk_01;
+    /* 02 */ u8 pad_02[0xa];
+    /* 0c */ s32 mUnk_0c;
+    /* 10 */ u8 pad_10[0x4];
+    /* 14 */ s32 mUnk_14;
+    /* 18 */ s32 mUnk_18;
+};
 
 struct Unk01ffde40C {
     /* 00 */ u32 mUnk_00;
@@ -35,4 +46,3 @@ void func_01ffe160(void *a0);
 s32 func_01ffe32c(struct Unk01ffde40C *a0, struct Unk01ffde40D *a1, s32 a2);
 s32 func_01ffe3b8(struct Unk01ffde40C *a0, struct Unk01ffde40D *a1, s32 a2);
 void func_01ffe4a0(const MtxFx43 *a0, struct Unk01ffde40C *a1, struct Unk01ffde40C *a2, s32 a3);
-void func_020772c0(struct Unk020772c0 *a0);

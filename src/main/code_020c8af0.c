@@ -38,52 +38,35 @@
 #include "sound_archive_open_and_lookup.h"
 #include "texture_vram_key_and_range_save.h"
 
-// non-matching: size: 20 bytes larger (0x138 vs 0x124); 58 words differ (first +0x10)
 void func_020c95fc(struct Unk020c95fcV *a0, void *a1) {
-    struct Unk020c95fcW *v1;
-    struct Unk020c95fcW *v2;
-    u32 v3;
-    struct Unk020c95fcY *v4;
-    s32 v5;
-    s32 v6;
+    u32 i;
+    s32 v1;
 
-    if (a1 == 0 || !(v1 = a0->mUnk_10)) {
+    if (a1 != 0 && a0->mUnk_10 != 0) {
+        NNS_G3dRenderObjRemoveAnmObj((NNSG3dRenderObj *) a0->mUnk_0c, (NNSG3dAnmObj *) a0->mUnk_10);
+        NNS_G3dAnmObjInit((NNSG3dAnmObj *) a0->mUnk_10, a1, a0->mUnk_0c->mUnk_04, 0);
+        for (i = 0; i < a0->mUnk_10->mUnk_19; i++) {
+            if ((a0->mUnk_00 & (1 << i)) != 0) {
+                a0->mUnk_10->mUnk_1a[i] |= 0x100;
+            } else {
+                a0->mUnk_10->mUnk_1a[i] &= ~0x100;
+            }
+        }
+        NNS_G3dRenderObjAddAnmObj((NNSG3dRenderObj *) a0->mUnk_0c, (NNSG3dAnmObj *) a0->mUnk_10);
+        v1 = a0->mUnk_10->mUnk_08->mUnk_04 << 0xc;
         a0->mUnk_14 = 0;
         a0->mUnk_15 = 0;
         a0->mUnk_16 = 0;
-        a0->mUnk_18 = 0;
+        a0->mUnk_18 = v1 >> 0xc;
         a0->mUnk_1a = 0;
         a0->mUnk_1c = 0x1000;
         a0->mUnk_20 = 0;
         return;
     }
-    NNS_G3dRenderObjRemoveAnmObj((NNSG3dRenderObj *) a0->mUnk_0c, (NNSG3dAnmObj *) v1);
-    NNS_G3dAnmObjInit((NNSG3dAnmObj *) a0->mUnk_10, a1, a0->mUnk_0c->mUnk_04, 0);
-    v2 = a0->mUnk_10;
-    v3 = 0;
-    if (v2->mUnk_19 > 0) {
-        do {
-            if ((a0->mUnk_00 & (1 << v3)) != 0) {
-                v4 = &v2->mUnk_00[v3];
-                v5 = *(u16 *) ((u8 *) v4 + 0x1a) | 0x100;
-                *(u16 *) ((u8 *) v4 + 0x1a) = v5;
-            } else {
-                v4 = &v2->mUnk_00[v3];
-                v5 = *(u16 *) ((u8 *) v4 + 0x1a);
-            }
-            v3++;
-            if ((a0->mUnk_00 & (1 << v3)) == 0) {
-                *(u16 *) ((u8 *) v4 + 0x1a) = v5 & ~0x100;
-            }
-            v2 = a0->mUnk_10;
-        } while (v3 < v2->mUnk_19);
-    }
-    NNS_G3dRenderObjAddAnmObj((NNSG3dRenderObj *) a0->mUnk_0c, (NNSG3dAnmObj *) v2);
-    v6 = a0->mUnk_10->mUnk_08->mUnk_04;
     a0->mUnk_14 = 0;
     a0->mUnk_15 = 0;
     a0->mUnk_16 = 0;
-    a0->mUnk_18 = v6 << 0xc >> 0xc;
+    a0->mUnk_18 = 0;
     a0->mUnk_1a = 0;
     a0->mUnk_1c = 0x1000;
     a0->mUnk_20 = 0;
@@ -122,7 +105,7 @@ struct Unk020c9518B *func_020c9518(struct Unk0207d42cB **a0, s32 a1, s32 a2, str
                 v11 = func_020038a8((s32 *) v2, v10);
                 v12 = 0;
                 v9 = v11;
-                func_0206cbf8((u32) v12, (void *) v9, (u32) v10);
+                func_0206cbf8(v12, v9, (u32) v10);
             }
             v13 = &v3[v4];
             v13->mUnk_00 = v6;
@@ -250,10 +233,10 @@ s32 func_020c91d0(s32 a0) {
     s32 v2;
     s32 v3;
 
-    v1 = *(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_02159e28) + 8);
-    v2 = *(u8 *) ((u8 *) v1 + (a0 << 2) + 1);
-    v3 = (*(u8 *) ((u8 *) v1 + (a0 << 2)) + v2) & 0xff;
-    *(u8 *) ((u8 *) v1 + (a0 << 2) + 1) = (v2 + 1) % *(u8 *) ((u8 *) v1 + (a0 << 2) + 2);
+    v1 = (s32) data_02159e28->mUnk_08;
+    v2 = *((u8 *) v1 + (a0 << 2) + 1);
+    v3 = (*((u8 *) v1 + (a0 << 2)) + v2) & 0xff;
+    *((u8 *) v1 + (a0 << 2) + 1) = (v2 + 1) % *((u8 *) v1 + (a0 << 2) + 2);
     return v3;
 }
 
@@ -502,7 +485,7 @@ struct Unk020c8b58W *func_020c8b58(void *a0) {
     v1->mUnk_02 = 0;
     func_020c9f18((s32) v1->mUnk_04);
     v1->mUnk_28 = func_020034f0(a0, 0xc800);
-    NNS_FndRecordStateForFrmHeap((NNSFndHeapHandle) v1->mUnk_28, 0x49464348);
+    NNS_FndRecordStateForFrmHeap(v1->mUnk_28, 0x49464348);
     v2 = 0;
     v1->mUnk_2c = v2;
     v1->mUnk_32 = v2;

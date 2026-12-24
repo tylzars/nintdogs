@@ -32,6 +32,16 @@ struct Unk0206ccdc;
 struct Unk021399dc;
 struct Unk021399f4;
 
+struct Unk01ff8aa0 {
+    /* 000 */ u8 pad_00[0x99];
+    /* 099 */ s8 mUnk_99;
+    /* 09a */ u8 pad_9a[0x386];
+    /* 420 */ Vec3 mUnk_420;
+    /* 42c */ Vec3 mUnk_42c;
+    /* 438 */ u8 pad_438[0x24];
+    /* 45c */ s32 mUnk_45c;
+};
+
 struct Unk01ff8e40T {
     /* 0 */ s32 pad_00[3];
 };

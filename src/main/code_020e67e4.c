@@ -46,7 +46,7 @@ void func_020e70f8(struct Unk020e67e4 *a0, s32 a1) {
         v7 = &v2->mUnk_00[a0->mUnk_20];
         switch (v4) {
             case 0:
-                *v7 = *v7 - (s16) a0->mUnk_2a * (s16) 0xa;
+                *v7 = *v7 - a0->mUnk_2a * 0xa;
                 if (a0->mUnk_22 == 0) {
                     *v7 = *v7 - 0xc8;
                 } else {
@@ -139,19 +139,19 @@ void func_020e6fb0(struct Unk020e67e4 *a0) {
                     if (v11 < 0) {
                         v11 = 0;
                     }
-                    *v9 = v10 - (s16) v11 * (s16) 0x14;
+                    *v9 = v10 - v11 * 0x14;
                 } else {
                     *v9 = *v9 - 0xc8;
                 }
                 break;
             case 2:
                 if (v1 > 0) {
-                    v12 = (s16) a0->mUnk_40 * (s16) 0x78;
+                    v12 = a0->mUnk_40 * 0x78;
                     v13 = (v12 >> 0x1f) + ((s32) ((s64) v12 * 0x51eb851f >> 32) >> 5) - v1;
                     if (v13 < 0) {
                         v13 = 0;
                     }
-                    *v9 = *v9 - (s16) v13 * (s16) 0x14;
+                    *v9 = *v9 - v13 * 0x14;
                 } else {
                     *v9 = *v9 - 0xc8;
                 }
@@ -179,7 +179,7 @@ void func_020e6d60(struct Unk020e67e4 *a0) {
     s32 v10;
     s32 v11;
 
-    v1 = (struct Unk020e6d60Z *) ((u8 *) &data_02131624 + (s16) a0->mUnk_20 * (s16) 6);
+    v1 = (struct Unk020e6d60Z *) ((u8 *) &data_02131624 + a0->mUnk_20 * 6);
     v2 = func_01ffdb08(data_02159e7c->mUnk_0e);
     v3 = func_02022d68(v2);
     v4 = func_02022d18(v2);
@@ -191,7 +191,7 @@ void func_020e6d60(struct Unk020e67e4 *a0) {
         if (v3 != 0) {
             v6 = func_02022cc8(v2);
             func_020e74d8((struct Unk020e74d8 *) a0, v1->mUnk_00, v3, v4,
-                          (s16) v6 * (s16) 0x3c + (func_0202816c(v2) + 0x90) + 0x12);
+                          (s16) v6 * 0x3c + (func_0202816c(v2) + 0x90) + 0x12);
         } else {
             v7 = func_0203b8e8(a0->mUnk_24, a0->mUnk_26 & 0xff);
             v8 = v1->mUnk_00;

@@ -35,6 +35,17 @@ struct Unk020ecadc;
 struct Unk02159e8cB;
 struct Unk0215a054;
 
+struct Unk020dbb00 {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ u16 mUnk_04;
+    /* 06 */ u16 mUnk_06;
+    /* 08 */ u16 mUnk_08;
+    /* 0a */ u16 mUnk_0a;
+    /* 0c */ u16 mUnk_0c;
+    /* 0e */ u8 pad_0e[0x2];
+    /* 10 */ s32 mUnk_10;
+};
+
 struct Unk020dc008 {
     /* 00 */ u16 mUnk_00;
     /* 02 */ u16 mUnk_02;

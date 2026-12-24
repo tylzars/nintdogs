@@ -129,19 +129,19 @@ s32 func_020db69c(void) {
     s32 v2;
     s32 v3;
     s32 v4;
-    s32 v5;
+    struct Unk02159e88B *v5;
     s32 v6;
     s32 v7;
     s32 v8;
 
-    v1 = (struct Unk020db7fc *) (*(s32 *) ((u8 *) &data_02159e88));
-    if (*(s16 *) ((u8 *) v1 + 8) == 0) {
-        v2 = *(u16 *) ((u8 *) v1 + 0xa);
+    v1 = (struct Unk020db7fc *) (data_02159e88);
+    if (v1->mUnk_08 == 0) {
+        v2 = v1->mUnk_0a;
         if (v2 == 0) {
             return v2;
         }
         GX_SetBankForSubOBJ(8);
-        v3 = *(s16 *) ((u8 *) *(s32 *) ((u8 *) &data_02159e88) + 0xc);
+        v3 = data_02159e88->mUnk_0c;
         switch (v3) {
             case 1:
                 *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | 0x1300;
@@ -155,23 +155,23 @@ s32 func_020db69c(void) {
         reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | 2;
         reg_G2S_DB_BG2CNT = reg_G2S_DB_BG2CNT & ~0x40;
         reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0xf00;
-        v4 = *(s32 *) ((u8 *) &data_02159e88);
-        *(u16 *) ((u8 *) v4 + 0xa) = 0;
+        v4 = (s32) data_02159e88;
+        *(u16 *) (v4 + 0xa) = 0;
         return v4;
     }
     func_020db7fc(v1);
-    v5 = *(s32 *) ((u8 *) &data_02159e88);
-    v6 = *(s16 *) ((u8 *) v5 + 8);
+    v5 = data_02159e88;
+    v6 = v5->mUnk_08;
     if (v6 <= 0) {
         return (s32) &data_02159e88;
     }
-    *(u16 *) ((u8 *) v5 + 8) = v6 - 1;
-    v7 = *(s16 *) ((u8 *) *(s32 *) ((u8 *) &data_02159e88) + 8);
+    v5->mUnk_08 = v6 - 1;
+    v7 = data_02159e88->mUnk_08;
     if (v7 != 0) {
         return v7;
     }
     v8 = func_020a5fcc();
-    *(u16 *) ((u8 *) v8 + 0x26) ^= 1;
+    *(u16 *) (v8 + 0x26) ^= 1;
     return v8;
 }
 

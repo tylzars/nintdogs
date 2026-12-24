@@ -103,7 +103,7 @@ void func_01ff8894(struct Unk0206ccdc *a0, struct Unk01ff8894 *a1, struct Unk01f
     a2->mUnk_08 = a1->mUnk_2c + (s32) ((((s64) v1 * v10 + (s64) v2 * v11) + (s64) v4 * v12) >> 12);
 }
 
-// non-matching: size, frame: 88 bytes larger (0x230 vs 0x1d8); 125 words differ (first +0x0)
+// non-matching: size, frame: 88 bytes larger (0x22c vs 0x1d8); 120 words differ (first +0x0)
 void func_01ff86bc(void *a0, void *a1, void *a2, s32 a3) {
     s32 v1;
     s32 v2;
@@ -139,67 +139,67 @@ void func_01ff86bc(void *a0, void *a1, void *a2, s32 a3) {
     s32 v32;
     s64 v33;
     void *v34;
-    u8 b0[12];
+    Vec3 b0;
     u8 b12[12];
     u8 b24[16];
 
-    v1 = *(s32 *) ((u8 *) a0);
-    v2 = *(s32 *) ((u8 *) a1) - v1;
+    v1 = *(s32 *) a0;
+    v2 = *(s32 *) (a1) -v1;
     v3 = (s64) v2 * a3;
     v4 = v1 + ((u32) ((s32) v3 + 0x800) >> 0xc | (s32) ((v3 + 0x800) >> 32) << 0x14);
-    *(s32 *) ((u8 *) b0) = v4;
-    v5 = *(s32 *) ((u8 *) a0 + 4);
-    v6 = *(s32 *) ((u8 *) &data_02124d24);
-    v7 = *(s32 *) ((u8 *) a1 + 4) - v5;
+    b0.x = v4;
+    v5 = *(s32 *) (a0 + 4);
+    v6 = *(s32 *) &data_02124d24;
+    v7 = *(s32 *) (a1 + 4) - v5;
     v8 = (s64) v7 * a3;
     v9 = v5 + ((u32) ((s32) v8 + 0x800) >> 0xc | (s32) ((v8 + 0x800) >> 32) << 0x14);
-    *(s32 *) ((u8 *) b0 + 4) = v9;
-    v10 = *(s32 *) ((u8 *) a0 + 8);
-    v11 = *(s32 *) ((u8 *) a1 + 8) - v10;
+    b0.y = v9;
+    v10 = *(s32 *) (a0 + 8);
+    v11 = *(s32 *) (a1 + 8) - v10;
     v12 = (s64) v9 * v9;
     v13 = (((s64) (s32) (v12 >> 32) << 32 | (u32) (s32) v12) + (s64) v4 * v4);
     v14 = (s64) v11 * a3;
     v15 = v10 + ((u32) ((s32) v14 + 0x800) >> 0xc | (s32) ((v14 + 0x800) >> 32) << 0x14);
-    *(s32 *) ((u8 *) b0 + 8) = v15;
-    v16 = *(s32 *) ((u8 *) a0 + 0xc);
+    b0.z = v15;
+    v16 = *(s32 *) (a0 + 0xc);
     v17 = (((s64) (s32) (v13 >> 32) << 32 | (u32) (s32) v13) + (s64) v15 * v15);
-    v18 = *(s32 *) ((u8 *) &data_02124d24 + 4);
-    v19 = *(s32 *) ((u8 *) a1 + 0xc) - v16;
+    v18 = *((s32 *) &data_02124d24 + 1);
+    v19 = *(s32 *) (a1 + 0xc) - v16;
     v20 = (s64) v19 * a3;
-    *(s32 *) ((u8 *) b12) = v16 + ((u32) ((s32) v20 + 0x800) >> 0xc | (s32) ((v20 + 0x800) >> 32) << 0x14);
-    v21 = *(s32 *) ((u8 *) a0 + 0x10);
-    v22 = *(s32 *) ((u8 *) a1 + 0x10) - v21;
+    *(s32 *) (b12) = v16 + ((u32) ((s32) v20 + 0x800) >> 0xc | (s32) ((v20 + 0x800) >> 32) << 0x14);
+    v21 = *(s32 *) (a0 + 0x10);
+    v22 = *(s32 *) (a1 + 0x10) - v21;
     v23 = (s64) v22 * a3;
-    *(s32 *) ((u8 *) b12 + 4) = v21 + ((u32) ((s32) v23 + 0x800) >> 0xc | (s32) ((v23 + 0x800) >> 32) << 0x14);
-    v24 = *(s32 *) ((u8 *) a0 + 0x14);
-    v25 = *(s32 *) ((u8 *) a1 + 0x14) - v24;
+    *(s32 *) (b12 + 4) = v21 + ((u32) ((s32) v23 + 0x800) >> 0xc | (s32) ((v23 + 0x800) >> 32) << 0x14);
+    v24 = *(s32 *) (a0 + 0x14);
+    v25 = *(s32 *) (a1 + 0x14) - v24;
     v26 = (s64) v25 * a3;
-    *(s32 *) ((u8 *) b12 + 8) = v24 + ((u32) ((s32) v26 + 0x800) >> 0xc | (s32) ((v26 + 0x800) >> 32) << 0x14);
+    *(s32 *) (b12 + 8) = v24 + ((u32) ((s32) v26 + 0x800) >> 0xc | (s32) ((v26 + 0x800) >> 32) << 0x14);
     if ((v17) >= (((s64) v18 << 32 | (u32) v6))) {
-        v27 = (void *) ((s32) b0);
+        v27 = &b0;
         func_02006a20(v27, v27);
     }
-    VEC_CrossProduct((Vec3 *) ((s32) b0), (Vec3 *) ((s32) b12), (Vec3 *) ((s32) b24));
-    v28 = *(s32 *) ((u8 *) b24 + 4);
-    v29 = *(s32 *) ((u8 *) b24);
+    VEC_CrossProduct(&b0, (Vec3 *) ((s32) b12), (Vec3 *) ((s32) b24));
+    v28 = *(s32 *) (b24 + 4);
+    v29 = *(s32 *) b24;
     v30 = (s64) v28 * v28;
     v31 = (((s64) (s32) (v30 >> 32) << 32 | (u32) (s32) v30) + (s64) v29 * v29);
-    v32 = *(s32 *) ((u8 *) b24 + 8);
+    v32 = *(s32 *) (b24 + 8);
     v33 = (((s64) (s32) (v31 >> 32) << 32 | (u32) (s32) v31) + (s64) v32 * v32);
     if ((v33) >= (((s64) v18 << 32 | (u32) v6))) {
         v34 = (void *) ((s32) b24);
         func_02006a20(v34, v34);
     }
-    VEC_CrossProduct((Vec3 *) ((s32) b24), (Vec3 *) ((s32) b0), (Vec3 *) ((s32) b12));
-    *(s32 *) ((u8 *) a2) = *(s32 *) ((u8 *) b0);
-    *(s32 *) ((u8 *) a2 + 4) = *(s32 *) ((u8 *) b0 + 4);
-    *(s32 *) ((u8 *) a2 + 8) = *(s32 *) ((u8 *) b0 + 8);
-    *(s32 *) ((u8 *) a2 + 0xc) = *(s32 *) ((u8 *) b12);
-    *(s32 *) ((u8 *) a2 + 0x10) = *(s32 *) ((u8 *) b12 + 4);
-    *(s32 *) ((u8 *) a2 + 0x14) = *(s32 *) ((u8 *) b12 + 8);
-    *(s32 *) ((u8 *) a2 + 0x18) = *(s32 *) ((u8 *) b24);
-    *(s32 *) ((u8 *) a2 + 0x1c) = *(s32 *) ((u8 *) b24 + 4);
-    *(s32 *) ((u8 *) a2 + 0x20) = *(s32 *) ((u8 *) b24 + 8);
+    VEC_CrossProduct((Vec3 *) ((s32) b24), &b0, (Vec3 *) ((s32) b12));
+    *(s32 *) (a2) = b0.x;
+    *(s32 *) (a2 + 4) = b0.y;
+    *(s32 *) (a2 + 8) = b0.z;
+    *(s32 *) (a2 + 0xc) = *(s32 *) b12;
+    *(s32 *) (a2 + 0x10) = *(s32 *) (b12 + 4);
+    *(s32 *) (a2 + 0x14) = *(s32 *) (b12 + 8);
+    *(s32 *) (a2 + 0x18) = *(s32 *) b24;
+    *(s32 *) (a2 + 0x1c) = *(s32 *) (b24 + 4);
+    *(s32 *) (a2 + 0x20) = *(s32 *) (b24 + 8);
 }
 
 static inline void func_01ff838c_inline(const Vec3 *a0, const Vec3 *a1, const Vec3 *a2, Vec3 *a3, s32 a4, s32 a5,
@@ -276,30 +276,30 @@ void func_01ff810c(const void *a0, const void *a1, void *a2) {
     x = v1->mRows[0].x;
     y = v1->mRows[0].y;
     z = v1->mRows[0].z;
-    v3->mRows[0].x = (s32) (((s64) x * v2->mRows[0].x + (s64) y * v2->mRows[1].x + (s64) z * v2->mRows[2].x) >> 12);
-    v3->mRows[0].y = (s32) (((s64) x * v2->mRows[0].y + (s64) y * v2->mRows[1].y + (s64) z * v2->mRows[2].y) >> 12);
-    v3->mRows[0].z = (s32) (((s64) x * v2->mRows[0].z + (s64) y * v2->mRows[1].z + (s64) z * v2->mRows[2].z) >> 12);
+    v3->mRows[0].x = ((s64) x * v2->mRows[0].x + (s64) y * v2->mRows[1].x + (s64) z * v2->mRows[2].x) >> 12;
+    v3->mRows[0].y = ((s64) x * v2->mRows[0].y + (s64) y * v2->mRows[1].y + (s64) z * v2->mRows[2].y) >> 12;
+    v3->mRows[0].z = ((s64) x * v2->mRows[0].z + (s64) y * v2->mRows[1].z + (s64) z * v2->mRows[2].z) >> 12;
     x = v1->mRows[1].x;
     y = v1->mRows[1].y;
     z = v1->mRows[1].z;
-    v3->mRows[1].z = (s32) (((s64) x * v2->mRows[0].z + (s64) y * v2->mRows[1].z + (s64) z * v2->mRows[2].z) >> 12);
-    v3->mRows[1].y = (s32) (((s64) x * v2->mRows[0].y + (s64) y * v2->mRows[1].y + (s64) z * v2->mRows[2].y) >> 12);
-    v3->mRows[1].x = (s32) (((s64) x * v2->mRows[0].x + (s64) y * v2->mRows[1].x + (s64) z * v2->mRows[2].x) >> 12);
+    v3->mRows[1].z = ((s64) x * v2->mRows[0].z + (s64) y * v2->mRows[1].z + (s64) z * v2->mRows[2].z) >> 12;
+    v3->mRows[1].y = ((s64) x * v2->mRows[0].y + (s64) y * v2->mRows[1].y + (s64) z * v2->mRows[2].y) >> 12;
+    v3->mRows[1].x = ((s64) x * v2->mRows[0].x + (s64) y * v2->mRows[1].x + (s64) z * v2->mRows[2].x) >> 12;
     x = v1->mRows[2].x;
     y = v1->mRows[2].y;
     z = v1->mRows[2].z;
-    v3->mRows[2].x = (s32) (((s64) x * v2->mRows[0].x + (s64) y * v2->mRows[1].x + (s64) z * v2->mRows[2].x) >> 12);
-    v3->mRows[2].y = (s32) (((s64) x * v2->mRows[0].y + (s64) y * v2->mRows[1].y + (s64) z * v2->mRows[2].y) >> 12);
-    v3->mRows[2].z = (s32) (((s64) x * v2->mRows[0].z + (s64) y * v2->mRows[1].z + (s64) z * v2->mRows[2].z) >> 12);
+    v3->mRows[2].x = ((s64) x * v2->mRows[0].x + (s64) y * v2->mRows[1].x + (s64) z * v2->mRows[2].x) >> 12;
+    v3->mRows[2].y = ((s64) x * v2->mRows[0].y + (s64) y * v2->mRows[1].y + (s64) z * v2->mRows[2].y) >> 12;
+    v3->mRows[2].z = ((s64) x * v2->mRows[0].z + (s64) y * v2->mRows[1].z + (s64) z * v2->mRows[2].z) >> 12;
     x = v1->mRows[3].x;
     y = v1->mRows[3].y;
     z = v1->mRows[3].z;
-    v3->mRows[3].z = (s32) (v2->mRows[3].z +
-                            (((s64) x * v2->mRows[0].z + (s64) y * v2->mRows[1].z + (s64) z * v2->mRows[2].z) >> 12));
-    v3->mRows[3].y = (s32) (v2->mRows[3].y +
-                            (((s64) x * v2->mRows[0].y + (s64) y * v2->mRows[1].y + (s64) z * v2->mRows[2].y) >> 12));
-    v3->mRows[3].x = (s32) (v2->mRows[3].x +
-                            (((s64) x * v2->mRows[0].x + (s64) y * v2->mRows[1].x + (s64) z * v2->mRows[2].x) >> 12));
+    v3->mRows[3].z =
+        v2->mRows[3].z + (((s64) x * v2->mRows[0].z + (s64) y * v2->mRows[1].z + (s64) z * v2->mRows[2].z) >> 12);
+    v3->mRows[3].y =
+        v2->mRows[3].y + (((s64) x * v2->mRows[0].y + (s64) y * v2->mRows[1].y + (s64) z * v2->mRows[2].y) >> 12);
+    v3->mRows[3].x =
+        v2->mRows[3].x + (((s64) x * v2->mRows[0].x + (s64) y * v2->mRows[1].x + (s64) z * v2->mRows[2].x) >> 12);
     if (v3 == &v4) {
         *(MtxFx43 *) a2 = v4;
     }
@@ -313,10 +313,10 @@ void func_01ff8058(Vec3 *a0, MtxFx43 *a1, Vec3 *a2) {
     v1 = a0->x;
     v2 = a0->y;
     v3 = a0->z;
-    a2->x = (s32) (((s64) v1 * a1->mRows[0].x + (s64) v2 * a1->mRows[1].x + (s64) v3 * a1->mRows[2].x) >> 12);
+    a2->x = ((s64) v1 * a1->mRows[0].x + (s64) v2 * a1->mRows[1].x + (s64) v3 * a1->mRows[2].x) >> 12;
     a2->x += a1->mRows[3].x;
-    a2->y = (s32) (((s64) v1 * a1->mRows[0].y + (s64) v2 * a1->mRows[1].y + (s64) v3 * a1->mRows[2].y) >> 12);
+    a2->y = ((s64) v1 * a1->mRows[0].y + (s64) v2 * a1->mRows[1].y + (s64) v3 * a1->mRows[2].y) >> 12;
     a2->y += a1->mRows[3].y;
-    a2->z = (s32) (((s64) v1 * a1->mRows[0].z + (s64) v2 * a1->mRows[1].z + (s64) v3 * a1->mRows[2].z) >> 12);
+    a2->z = ((s64) v1 * a1->mRows[0].z + (s64) v2 * a1->mRows[1].z + (s64) v3 * a1->mRows[2].z) >> 12;
     a2->z += a1->mRows[3].z;
 }

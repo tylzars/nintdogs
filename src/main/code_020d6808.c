@@ -361,7 +361,7 @@ s32 func_020d6808(void *a0) {
             }
             break;
         case 0xc:
-            v18 = *(s16 *) ((u8 *) v15 + (s16) v15->mUnk_1c * (s16) 0x14 + 0x30);
+            v18 = *(s16 *) ((u8 *) v15 + v15->mUnk_1c * 0x14 + 0x30);
             switch (v18) {
                 default:
                     if (v18 == 2) {
