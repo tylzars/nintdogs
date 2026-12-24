@@ -20,14 +20,6 @@ typedef struct NNSGfdFrmTexRegionState {
     /* 12 */ u16 mPad16;
     /* 14 */ u32 mBaseAddress;
 } NNSGfdFrmTexRegionState;
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 u32 NNS_GfdAllocFrmTexVram(u32 szByte, u32 is4x4comp, u32 opt);
 void NNS_GfdResetFrmTexVramState(void);
-
-#ifdef __cplusplus
-}
-#endif
 extern u16 frmExVramMan_;

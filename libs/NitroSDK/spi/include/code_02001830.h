@@ -9,12 +9,4 @@
 #define TOUCH_SCREEN_MAX_X 0xff
 #define TOUCH_SCREEN_MAX_Y 0xbf
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 BOOL TP_GetUserInfo(TPCalibrateParam *calibrate);
-
-#ifdef __cplusplus
-}
-#endif

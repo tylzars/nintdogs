@@ -19,14 +19,6 @@ typedef struct NNSGfdVramTransferTaskQueue {
     /* 10 */ u32 mTotalSize;
 } NNSGfdVramTransferTaskQueue;
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 s32 IsVramTransferTaskQueueEmpty_(NNSGfdVramTransferTaskQueue *queue);
 s32 IsVramTransferTaskQueueFull_(NNSGfdVramTransferTaskQueue *queue);
 u16 GetNextIndex_(NNSGfdVramTransferTaskQueue *queue, u32 index);
-
-#ifdef __cplusplus
-}
-#endif

@@ -7,14 +7,6 @@
 // refuses it.
 #define EXP_HEAP_MIN_FREE_BLOCK_SIZE 0x10
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void NNS_FndFreeToExpHeap(NNSFndHeapHandle heap, void *memBlock);
 u32 NNS_FndResizeForMBlockExpHeap(NNSFndHeapHandle heap, void *memBlock, u32 size);
 void *NNS_FndAllocFromExpHeapEx(NNSFndHeapHandle heap, u32 size, int alignment);
-
-#ifdef __cplusplus
-}
-#endif

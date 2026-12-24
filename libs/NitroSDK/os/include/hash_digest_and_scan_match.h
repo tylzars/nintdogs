@@ -11,12 +11,4 @@ typedef struct Unk02080ed4 {
     /* 50 */ u8 mUnk_50[8];
 } Unk02080ed4;
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 s32 IsScanGameInfoMatch(Unk02080ed4 *a);
-
-#ifdef __cplusplus
-}
-#endif

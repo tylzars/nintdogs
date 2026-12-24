@@ -70,12 +70,4 @@ typedef struct ThreadSystem {
     /* 14 */ OSThread *mThreadTable[16];
 } ThreadSystem;
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 SwitchThreadCallback SetSwitchThreadCallback(SwitchThreadCallback callback);
-
-#ifdef __cplusplus
-}
-#endif

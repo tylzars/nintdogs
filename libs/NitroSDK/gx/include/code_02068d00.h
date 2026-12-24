@@ -2,12 +2,4 @@
 
 #include "types.h"
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 u16 GetObjExtPlttBank(void);
-
-#ifdef __cplusplus
-}
-#endif

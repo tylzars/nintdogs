@@ -36,13 +36,5 @@ typedef struct NNSG3dGlb {
     /* 258 */ Vec3 mCamTarget;
 } NNSG3dGlb;
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void NNS_G3dGlbPolygonAttr(u32 light, u32 polyMode, u32 cullMode, u32 polygonId, u32 alpha, u32 extra);
 void NNS_G3dGlbLightColor(u32 lightId, u32 rgb);
-
-#ifdef __cplusplus
-}
-#endif

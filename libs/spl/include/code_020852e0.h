@@ -203,12 +203,4 @@ struct ParticleResource {
     /* 1c */ u16 mBehaviorCount;
 };
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void SPLAnim_ChildScale(ParticleInstance *ptcl, ParticleResource *res, s32 lifeRate);
-
-#ifdef __cplusplus
-}
-#endif

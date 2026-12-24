@@ -12,15 +12,7 @@
 #define PM_IRQ_BIT20 0x100000
 #define PM_RETRY_WAIT 0xa3a47
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void PMi_PrependList(PMSleepCallbackInfo **listp, PMSleepCallbackInfo *info);
 BOOL PM_GetLCDPower(void);
 BOOL PM_SetLCDPower(u32 sw);
 BOOL PMi_SetLCDPower(u32 sw, u32 led, u32 skip, u32 isSync);
-
-#ifdef __cplusplus
-}
-#endif

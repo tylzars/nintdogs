@@ -90,10 +90,6 @@ typedef struct NNSSndSeqArcSeqInfo {
     /* 04 */ NNSSndSeqParam mParam;
 } NNSSndSeqArcSeqInfo;
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 BOOL StartSeqArc(NNSSndSeqPlayer **handle, s32 playerNo, s32 bankNo, s32 playerPrio, NNSSndSeqArcSeqInfo *sound,
                  NNSSndSeqArc *seqArc, u32 seqArcNo, u32 index);
 BOOL StartSeq(NNSSndSeqPlayer **handle, s32 playerNo, s32 bankNo, s32 playerPrio, NNSSndArcSeqInfo *info, s32 seqNo);
@@ -104,7 +100,3 @@ BOOL NNS_SndArcPlayerStartSeq(NNSSndSeqPlayer **handle, s32 seqNo);
 BOOL NNS_SndArcPlayerSetup(NNSSndHeap *heap);
 void FreeCommandBuffer(LoadCommand *command);
 void FreeChannel(NNSSndStrmPlayer *player);
-
-#ifdef __cplusplus
-}
-#endif

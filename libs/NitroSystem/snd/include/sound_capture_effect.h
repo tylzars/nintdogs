@@ -27,13 +27,5 @@ typedef struct CaptureParam {
     /* 4c */ u32 mFadeOutFlag;
     /* 50 */ s32 mVolume;
 } CaptureParam;
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void InitCaptureState(void);
-
-#ifdef __cplusplus
-}
-#endif
 extern s32 sCaptureClearedWord;

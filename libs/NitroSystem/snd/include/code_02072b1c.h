@@ -45,10 +45,6 @@ typedef struct NNSSndSeqArc {
     /* 20 */ u32 mInfo[3];
 } NNSSndSeqArc;
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void *NNSi_SndArcLoadFile(u32 fileId, NNSSndHeapDisposeCallback callback, void *data1, u32 data2, NNSSndHeap *heap);
 NNSSndArcLoadResult NNSi_SndArcLoadWaveArc(s32 waveArcNo, u32 loadFlag, NNSSndHeap *heap, BOOL bSetAddr,
                                            SNDWaveArc **pData);
@@ -59,7 +55,3 @@ NNSSndArcLoadResult NNSi_SndArcLoadSeqArc(s32 seqArcNo, u32 loadFlag, NNSSndHeap
 NNSSndArcLoadResult NNSi_SndArcLoadSeq(s32 seqNo, u32 loadFlag, NNSSndHeap *heap, BOOL bSetAddr,
                                        NNSSndSeqData **pData);
 NNSSndArcLoadResult NNSi_SndArcLoadGroup(s32 groupNo, NNSSndHeap *heap);
-
-#ifdef __cplusplus
-}
-#endif

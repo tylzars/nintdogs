@@ -48,10 +48,6 @@ typedef struct ParentParameter {
     /* 36 */ u16 mChildMaxSize;
 } ParentParameter;
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 s32 StartParentEx(WirelessMessageCallback callback, s32 powerSave);
 u32 WmCheckParentParameter(const ParentParameter *param);
 s32 WM_SetParentParameter(WirelessMessageCallback callback, ParentParameter *pparaBuf);
@@ -66,7 +62,3 @@ s32 SetMPDataToPortEx(WirelessMessageCallback callback, void *b, void *data, u16
 s32 StartMPEx(WirelessMessageCallback callback, void *recvBuffer, s32 recvSize, void *sendBuffer, u16 sendSize,
               u16 csOff, u16 g, u32 h, u32 i, u32 j, u32 k);
 s32 MeasureChannel(WirelessMessageCallback callback, u16 b, u16 c, u16 channel, u16 e);
-
-#ifdef __cplusplus
-}
-#endif

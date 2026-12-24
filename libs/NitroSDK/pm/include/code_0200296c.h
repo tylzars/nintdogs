@@ -14,12 +14,4 @@ typedef struct PMiWork {
     /* 0c */ u32 *mWork;
 } PMiWork;
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 u32 PMi_WriteRegisterAsync(u32 registerAddr, u32 data, PMCallback callback, void *arg);
-
-#ifdef __cplusplus
-}
-#endif

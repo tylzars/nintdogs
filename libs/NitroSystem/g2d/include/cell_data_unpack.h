@@ -64,14 +64,6 @@ typedef struct NNSG2dCellDataWithBR {
     /* 0e */ s16 mMinY;
 } NNSG2dCellDataWithBR;
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void NNS_G2dUnpackNCE(NNSG2dCellDataBank *bank);
 NNSG2dCellDataWithBR *NNS_G2dGetCellDataByIdx(NNSG2dCellDataBank *bank, u32 idx);
 NNSG2dCellOAMAttrData *GetPtrOamArrayHead_(NNSG2dCellDataBank *bank);
-
-#ifdef __cplusplus
-}
-#endif

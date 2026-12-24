@@ -8,13 +8,5 @@ typedef struct SyncReadParam {
     /* 04 */ u32 mPos;
 } SyncReadParam;
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 s32 OpenFileDirectCommand(FSFile *file);
 s32 OpenFileFastCommand(FSFile *file);
-
-#ifdef __cplusplus
-}
-#endif

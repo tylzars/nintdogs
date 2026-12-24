@@ -28,16 +28,8 @@ typedef struct Unk02085d14 {
     /* 18 */ u32 mUnk_18_3 : 29;
 } Unk02085d14;
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void *GetLayoutEntry(Unk02085d14 *a, s32 b);
 u32 GetLayoutObjDataSize(Unk02085d14 *a);
 void *GetLayoutObjData(Unk02085d14 *a);
 void *GetLayoutEntryFirstRecord(Unk02085d14 *a, s32 b);
 u16 GetLayoutEntryRecordCount(Unk02085d14 *a, s32 b);
-
-#ifdef __cplusplus
-}
-#endif

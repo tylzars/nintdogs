@@ -27,10 +27,6 @@ typedef union CartridgeHeaderBuffer {
     };
 } CartridgeHeaderBuffer;
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void CTRDGi_SendtoPxi(u32 data);
 void CTRDGi_UnlockByProcessor(u16 lockID, CTRDGLockByProc *info);
 void CTRDGi_LockByProcessor(u16 lockID, CTRDGLockByProc *info);
@@ -39,7 +35,3 @@ void CTRDGi_ChangeLatestAccessCycle(CTRDGLockByProc *savedCycle);
 s32 CTRDG_IsExisting(void);
 void CTRDGi_InitCommon(void);
 void CTRDG_TerminateForPulledOut(void);
-
-#ifdef __cplusplus
-}
-#endif

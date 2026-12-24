@@ -17,13 +17,5 @@ typedef struct FxPairS16 {
     /* 02 */ s16 mSecond;
 } FxPairS16;
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 u32 GetTexSRTAnmSinCosVal_(const NNSG3dResTexSRTAnm *pTexAnm, u32 info, u32 data, u32 frame);
 s32 GetTexSRTAnmVectorVal_(const NNSG3dResTexSRTAnm *pTexAnm, u32 info, s32 data, u32 frame);
-
-#ifdef __cplusplus
-}
-#endif

@@ -16,12 +16,4 @@ typedef struct MICAutoParam {
     /* 18 */ u32 mFullArg;
 } MICAutoParam;
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 u32 MIC_StartAutoSampling(MICAutoParam *param);
-
-#ifdef __cplusplus
-}
-#endif

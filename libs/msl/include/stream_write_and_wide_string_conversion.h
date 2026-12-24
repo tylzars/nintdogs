@@ -90,12 +90,4 @@ typedef struct FILE {
     /* 48 */ u32 mWriteFuncLastArg;
 } FILE;
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void FileResetBuffer(FILE *stream);
-
-#ifdef __cplusplus
-}
-#endif

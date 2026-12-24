@@ -40,12 +40,4 @@ typedef struct NNSG3dResShpData {
     /* 0c */ u32 mSizeDL; // second argument of func_02077928
 } NNSG3dResShpData;
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void NNS_G3dDraw1Mat1Shp(NNSG3dResMdl *resMdl, u32 matId, u32 shpId, BOOL sendMat);
-
-#ifdef __cplusplus
-}
-#endif

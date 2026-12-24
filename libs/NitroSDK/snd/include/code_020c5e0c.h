@@ -39,16 +39,8 @@ typedef struct InstKeySplit {
     /* 08 */ SNDInstData mInstOffset[KEY_SPLIT_ARRAY_LENGTH];
 } InstKeySplit;
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void *SND_GetWaveDataAddress(SNDWaveArc *waveArc, u32 index);
 void SND_SetWaveDataAddress(SNDWaveArc *waveArc, u32 index, void *address);
 u32 SND_GetWaveDataCount(SNDWaveArc *waveArc);
 u32 SND_GetNextInstData(SNDBankData *bank, SNDInstData *inst, SNDInstPos *pos);
 void SND_GetFirstInstDataPos(SNDInstPos *pos);
-
-#ifdef __cplusplus
-}
-#endif

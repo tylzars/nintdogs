@@ -79,14 +79,6 @@ typedef struct WirelessScanRequest {
     /* 0a */ u8 mBssid[6];
 } WirelessScanRequest;
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 s32 StartConnectEx(WirelessMessageCallback callback, void *info, void *ssid, s32 powerSave, u16 authMode);
 s32 WM_EndScan(WirelessMessageCallback callback);
 s32 StartScan(WirelessMessageCallback callback, void *param);
-
-#ifdef __cplusplus
-}
-#endif

@@ -66,12 +66,4 @@ struct NNSG3dResTex {
     /* 3c */ NNSG3dResDict mDict;
 };
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 u32 NNS_G3dPlttGetRequiredSize(const NNSG3dResTex *pTex);
-
-#ifdef __cplusplus
-}
-#endif

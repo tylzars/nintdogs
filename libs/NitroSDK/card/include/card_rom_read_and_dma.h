@@ -12,12 +12,4 @@ typedef struct RomStat {
     /* 20 */ u32 mCacheBuf[0x80];
 } RomStat;
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void SetCardDma(void);
-
-#ifdef __cplusplus
-}
-#endif

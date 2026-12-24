@@ -114,10 +114,6 @@ typedef struct WBTBlockInfoList {
     /* 32 */ u16 mUnk_32;
 } WBTBlockInfoList;
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 s32 WBTi_SwitchNextCommand(Unk0206dc00B *transfer, void *buffer, s32 unused);
 s32 WBTi_CheckRequest(Unk0206dc00F *transfer, u8 *buffer, s32 bufferSize);
 s32 ReplyToBlockNodeRequestAlways(Unk0206dc00F *a, s32 b, u8 *c, s32 d);
@@ -127,7 +123,3 @@ s32 ReplyToBytesPacket(Unk0206dc00F *a, s32 b, u8 *c, s32 d);
 s32 ReplyToNoMissingChunk(Unk0206dc00F *a, s32 b, u8 *c, s32 d);
 s32 ReplyToBlockCountRequest(Unk0206dc00F *a, s32 b, u8 *c, s32 d);
 s32 WBT_CallPacketRecvHook(Unk0206dc00F *transfer, s32 entryIndex, u8 *cursor, s32 packetSize);
-
-#ifdef __cplusplus
-}
-#endif

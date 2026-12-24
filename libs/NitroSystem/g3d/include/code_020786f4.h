@@ -10,14 +10,6 @@ typedef struct Unk020786f4 {
     /* 08 */ NNSG3dResDict mUnk_08;
 } Unk020786f4;
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 const u32 *NNSi_G3dGetTexPatAnmPlttNameByIdx(const NNSG3dResTexPatAnm *pPatAnm, u8 plttIdx);
 const u32 *NNSi_G3dGetTexPatAnmTexNameByIdx(const NNSG3dResTexPatAnm *pPatAnm, u8 texIdx);
 void *GetFileEntryByIndex(NNSG3dResFileHeader *a, u32 b);
-
-#ifdef __cplusplus
-}
-#endif

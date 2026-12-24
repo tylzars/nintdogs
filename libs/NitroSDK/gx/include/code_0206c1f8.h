@@ -8,12 +8,4 @@ typedef struct Unk0206c1f8 {
     /* 04 */ u16 mUnk_04;
 } Unk0206c1f8;
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void GX_BeginLoadTex(void);
-
-#ifdef __cplusplus
-}
-#endif

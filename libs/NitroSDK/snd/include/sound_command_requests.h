@@ -2,10 +2,6 @@
 
 #include "types.h"
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void PushCommand_impl(u32 id, u32 firstArg, u32 secondArg, u32 thirdArg, u32 fourthArg);
 void SNDi_SetTrackParam(int playerNo, u32 trackBitMask, u32 offset, u32 data, int size);
 void SNDi_SetPlayerParam(int playerNo, u32 offset, u32 data, int size);
@@ -18,7 +14,3 @@ void SND_SetupChannelPcm(int chNo, int format, const void *dataaddr, int loop, i
 void SND_SetChannelVolume(u32 chBitMask, int volume, int shift);
 void SND_UnlockChannel(u32 chBitMask, u32 flags);
 void SND_LockChannel(u32 chBitMask, u32 flags);
-
-#ifdef __cplusplus
-}
-#endif

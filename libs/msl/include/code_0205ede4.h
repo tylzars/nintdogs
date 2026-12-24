@@ -9,12 +9,4 @@ typedef struct FormatPutTarget {
     /* 08 */ u32 mWrittenCount;
 } FormatPutTarget;
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void *FormatPutBuffer(void *arg, const char *text, u32 count);
-
-#ifdef __cplusplus
-}
-#endif

@@ -26,12 +26,4 @@ typedef struct MICWork {
     /* 18 */ u16 *mDstBuf;
 } MICWork;
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void MicGetResultCallback(u32 result, u32 arg);
-
-#ifdef __cplusplus
-}
-#endif

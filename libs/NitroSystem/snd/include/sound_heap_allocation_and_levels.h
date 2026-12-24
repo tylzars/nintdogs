@@ -15,13 +15,5 @@ typedef struct NNSSndHeapBlock {
     /* 18 */ u8 mPadding[8];
 } NNSSndHeapBlock;
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 s32 NNS_SndHeapSaveState(NNSSndHeap *heap);
 void *NNS_SndHeapAlloc(NNSSndHeap *heap, u32 size, NNSSndHeapDisposeCallback callback, void *data1, u32 data2);
-
-#ifdef __cplusplus
-}
-#endif

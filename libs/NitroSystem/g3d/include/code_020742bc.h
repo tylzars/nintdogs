@@ -221,16 +221,8 @@ struct NNSG3dRS {
     /* 184 */ NNSG3dVisAnmResult mTmpVisAnmResult;
 };
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void NNS_G3dTexSetTexKey(NNSG3dResTex *pTex, NNSG3dTexKey texKey, NNSG3dTexKey tex4x4Key);
 u32 NNS_G3dTex4x4GetRequiredSize(const NNSG3dResTex *pTex);
 u32 NNS_G3dTexGetRequiredSize(const NNSG3dResTex *pTex);
 void NNS_G3dRenderObjSetCallBack(NNSG3dRenderObj *pRenderObj, NNSG3dSbcCallBackFunc func, u8 *unused, u8 cmd,
                                  u32 timing);
-
-#ifdef __cplusplus
-}
-#endif

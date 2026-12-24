@@ -14,12 +14,4 @@ enum {
     ARCHIVE_COMMAND_RESULT_NOT_HANDLED = 8,
 };
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 BOOL FSi_ExecuteSyncCommand(FSFile *file);
-
-#ifdef __cplusplus
-}
-#endif

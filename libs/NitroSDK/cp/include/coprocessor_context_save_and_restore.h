@@ -11,13 +11,5 @@ typedef struct CPContext {
     /* 1a */ u16 mSqrtMode;
 } CPContext;
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void CPi_RestoreContext(const CPContext *context);
 void CP_SaveContext(CPContext *context);
-
-#ifdef __cplusplus
-}
-#endif

@@ -30,17 +30,9 @@ typedef struct NNSSndHeapSection {
     /* 0c */ NNSFndLink mLink;
 } NNSSndHeapSection;
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 NNSSndArc *NNS_SndArcSetCurrent(NNSSndArc *arc);
 BOOL ArcSetup(NNSSndArc *arc, NNSSndHeap *heap, BOOL symbolLoadFlag);
 void ArcInit(NNSSndArc *arc, const u8 *filePath, NNSSndHeap *heap, BOOL symbolLoadFlag);
 void EraseSync(void);
 BOOL NewSection(NNSSndHeap *heap);
 BOOL InitHeap(NNSSndHeap *heap, void *handle);
-
-#ifdef __cplusplus
-}
-#endif

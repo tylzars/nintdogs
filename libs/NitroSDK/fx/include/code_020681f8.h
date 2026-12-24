@@ -11,14 +11,6 @@
       0x800) >>                                                                                                        \
      12)
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 fx32 VEC_DotProduct(const Vec3 *firstVec, const Vec3 *secondVec);
 void VEC_Subtract(const Vec3 *firstVec, const Vec3 *secondVec, Vec3 *difference);
 void VEC_Add(const Vec3 *firstVec, const Vec3 *secondVec, Vec3 *sum);
-
-#ifdef __cplusplus
-}
-#endif

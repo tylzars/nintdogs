@@ -22,14 +22,6 @@ enum {
     LED_COMMAND_FOR_SECOND_STATUS,
 };
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 u32 PM_SetBackLightAsync(u32 target, u32 sw, PMCallback callback, void *arg);
 u32 PMi_SetLED(u32 status);
 u32 PMi_SetLEDAsync(u32 status, PMCallback callback, void *arg);
-
-#ifdef __cplusplus
-}
-#endif

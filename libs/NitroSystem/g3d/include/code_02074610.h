@@ -13,12 +13,4 @@ typedef struct NNSG3dAnmObjInitFunc {
     /* 04 */ void (*mFunc)(NNSG3dAnmObj *, void *, const NNSG3dResMdl *);
 } NNSG3dAnmObjInitFunc;
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void NNS_G3dAnmObjInit(NNSG3dAnmObj *anmObj, void *resAnm, const NNSG3dResMdl *resMdl, void *resTex);
-
-#ifdef __cplusplus
-}
-#endif

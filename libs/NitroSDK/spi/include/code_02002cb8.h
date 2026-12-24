@@ -5,12 +5,4 @@
 #define POWER_SWITCH_OFF 0
 #define POWER_SWITCH_ON 1
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void InitPower(void);
-
-#ifdef __cplusplus
-}
-#endif

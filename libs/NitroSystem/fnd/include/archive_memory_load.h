@@ -19,12 +19,4 @@ typedef struct NNSiFndArchiveHeader {
 
 #define ARCHIVE_HEADER_VERSION 0x100
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 u32 ArchiveHeaderMatches(NNSiFndArchiveHeader *header);
-
-#ifdef __cplusplus
-}
-#endif

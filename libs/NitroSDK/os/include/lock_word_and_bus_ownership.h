@@ -14,15 +14,7 @@ typedef struct OSLockWord {
     /* 06 */ u16 mExtension;
 } OSLockWord;
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void OSi_WaitByLoop(void);
 u16 OS_ReadOwnerOfLockWord(OSLockWord *lockp);
 void OSi_FreeCardBus(void);
 void OSi_AllocateCardBus(void);
-
-#ifdef __cplusplus
-}
-#endif

@@ -67,10 +67,6 @@ typedef enum ArchiveCommand {
     ARCHIVE_COMMAND_INDEX_UNSET = 14
 } ArchiveCommand;
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 BOOL FS_CloseFile(FSFile *file);
 BOOL FS_OpenFile(FSFile *file, const u8 *path);
 u32 OpenFileFast(FSFile *file, FSFileID fileId);
@@ -80,7 +76,3 @@ s32 ReadFileCore(FSFile *file, void *dst, s32 len, u32 isAsync);
 u32 FindPath(FSFile *file, const u8 *path, void *result, void *dir);
 void InitFile(FSFile *file);
 void FS_Init(u32 dmaNo);
-
-#ifdef __cplusplus
-}
-#endif

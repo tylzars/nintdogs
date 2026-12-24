@@ -18,10 +18,6 @@ typedef struct VramBankMasks {
     /* 16 */ u16 mSubBgExtPltt;
     /* 18 */ u16 mSubObjExtPltt;
 } VramBankMasks;
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void GXx_SetMasterBrightness_(vu16 *reg, s32 brightness);
 void GXS_SetGraphicsMode(u32 bgMode);
 void GX_SetGraphicsMode(u32 dispMode, u32 bgMode, u32 bg0As);
@@ -31,10 +27,6 @@ u32 GX_VBlankIntr(BOOL enable);
 u32 GX_HBlankIntr(s32 enable);
 void GX_Init(void);
 void GX_InitGXState(void);
-
-#ifdef __cplusplus
-}
-#endif
 extern u16 gDispOn;
 extern u16 gSavedDispMode;
 extern u16 gVramLockId;

@@ -35,10 +35,6 @@ typedef struct NNSSndStrmChannel {
     /* 04 */ s32 mVolume;
 } NNSSndStrmChannel;
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void NNS_SndPlayerSetPlayableSeqCount(s32 index, s32 seqCount);
 void ShutdownStrm(NNSSndStrm *stream);
 void ForceStopStrm(NNSSndStrm *stream);
@@ -46,7 +42,3 @@ void NNS_SndStrmSetVolume(NNSSndStrm *stream, s32 volume);
 void NNS_SndStrmStop(NNSSndStrm *stream);
 void NNS_SndStrmStart(NNSSndStrm *stream);
 void NNS_SndStrmFreeChannel(NNSSndStrm *stream);
-
-#ifdef __cplusplus
-}
-#endif

@@ -11,12 +11,4 @@ typedef struct NNSG3dResMatCAnm {
     /* 08 */ NNSG3dResDict mDict;
 } NNSG3dResMatCAnm;
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 u16 GetMatColAnmuAlphaValue_(const NNSG3dResMatCAnm *pAnm, u32 info, u32 frame);
-
-#ifdef __cplusplus
-}
-#endif

@@ -14,12 +14,4 @@ typedef struct OwnerInfo {
     /* 4e */ u16 mCommentLength;
 } OwnerInfo;
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void OS_GetOwnerInfo(OwnerInfo *info);
-
-#ifdef __cplusplus
-}
-#endif

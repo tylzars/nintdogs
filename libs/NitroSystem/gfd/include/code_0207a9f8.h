@@ -8,12 +8,4 @@
 
 #define JOINT_RESULT_NO_MOVE 0x4
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void NNSi_G3dSendJointSRTBasic(const NNSG3dJntAnmResult *result);
-
-#ifdef __cplusplus
-}
-#endif

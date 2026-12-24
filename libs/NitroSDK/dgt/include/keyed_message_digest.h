@@ -16,12 +16,4 @@ typedef struct DGTHash2Context {
     /* 60 */ u8 mUnk_60[8];
 } DGTHash2Context;
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void DGT_Hash2CalcHmac(u8 *digest, const u8 *binPtr, u32 binLen, const u8 *keyPtr, s32 keyLen);
-
-#ifdef __cplusplus
-}
-#endif

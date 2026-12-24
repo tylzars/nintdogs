@@ -2,12 +2,4 @@
 
 #include "types.h"
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 u32 GX_GetSizeOfSubOBJ(void);
-
-#ifdef __cplusplus
-}
-#endif

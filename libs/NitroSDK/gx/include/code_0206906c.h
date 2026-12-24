@@ -30,10 +30,6 @@ enum {
     VRAM_BANK_BIT_I = 0x100
 };
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 u32 resetBankForX_(u16 *group);
 void GX_SetBankForSubOBJExtPltt(u32 subObjExtPltt);
 void GX_SetBankForSubBGExtPltt(s32 subBgExtPltt);
@@ -65,7 +61,3 @@ void *G2S_GetBG1ScrPtr(void);
 void *G2_GetBG1ScrPtr(void);
 void *G2S_GetBG0ScrPtr(void);
 void *G2_GetBG0ScrPtr(void);
-
-#ifdef __cplusplus
-}
-#endif

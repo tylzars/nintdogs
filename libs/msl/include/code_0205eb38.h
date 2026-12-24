@@ -15,12 +15,4 @@ typedef struct CharConversion {
     /* 08 */ CharConversionFunctions *mFunctions;
 } CharConversion;
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 int wctomb(char *dst, u16 wideChar);
-
-#ifdef __cplusplus
-}
-#endif

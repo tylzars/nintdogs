@@ -24,13 +24,5 @@ typedef union PxiWord {
 // Test, set or clear bit n of v.
 #define TEST_BIT(v, n) (((1 << (n)) & (v)) != 0)
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 s32 PXI_SendWordByFifo(s32 fifotag, u32 data, BOOL err);
 BOOL PXI_IsCallbackReady(s32 fifotag, s32 proc);
-
-#ifdef __cplusplus
-}
-#endif

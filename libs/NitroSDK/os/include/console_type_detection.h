@@ -250,14 +250,6 @@ typedef struct OSSystemWork {
 
 #define SYSTEM_WORK_PTR ((OSSystemWork *) HW_MAIN_MEM_SYSTEM)
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 u32 OSi_IsRunOnDebugger(void);
 u32 OSi_GetDeviceType(void);
 u32 OS_GetConsoleType(void);
-
-#ifdef __cplusplus
-}
-#endif

@@ -60,12 +60,4 @@ typedef struct TouchPanelState {
     /* 36 */ vu16 mBusyFlags;
 } TouchPanelState;
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void TP_RequestSamplingAsync(void);
-
-#ifdef __cplusplus
-}
-#endif

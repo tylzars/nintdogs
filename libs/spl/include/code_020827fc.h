@@ -58,12 +58,4 @@ static inline void SetTexImageParam(u32 addr, TexImageParamField format, TexImag
                             (wrapT << 18) | (color0Transparent << 29);
 }
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void SPLUtil_SetTexture(ParticleTexture *tex);
-
-#ifdef __cplusplus
-}
-#endif

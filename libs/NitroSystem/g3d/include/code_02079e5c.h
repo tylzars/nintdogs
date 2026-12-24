@@ -11,12 +11,4 @@ typedef struct NNSG3dResDictMatCAnmData {
     /* 10 */ u32 mPolygonAlpha;
 } NNSG3dResDictMatCAnmData;
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void NNSi_G3dAnmCalcNsBma(NNSG3dMatAnmResult *pResult, const NNSG3dAnmObj *pAnmObj, u32 dataIdx);
-
-#ifdef __cplusplus
-}
-#endif

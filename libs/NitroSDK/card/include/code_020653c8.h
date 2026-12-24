@@ -57,12 +57,4 @@ typedef struct CARDiCommon {
     /* 100 */ u8 mBackupCachePageBuf[0x100];
 } CARDiCommon;
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void UnlockResource(u32 lockId, u32 target);
-
-#ifdef __cplusplus
-}
-#endif

@@ -30,12 +30,4 @@ typedef struct NNSG3dResTexPatAnm {
     /* 0c */ NNSG3dResDict mDict;
 } NNSG3dResTexPatAnm;
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 NNSG3dResDictTexPatAnmData *NNSi_G3dGetTexPatAnmDataByIdx(const NNSG3dResTexPatAnm *pPatAnm, u32 idx);
-
-#ifdef __cplusplus
-}
-#endif

@@ -9,14 +9,6 @@
 #define SND_COMMAND_RING_SIZE 9
 #define SND_COMMAND_MAX_IN_FLIGHT 8
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void SND_WaitForCommandProc(u32 tag);
 BOOL SND_FlushCommand(u32 flags);
 void SND_PushCommand(SNDCommand *command);
-
-#ifdef __cplusplus
-}
-#endif

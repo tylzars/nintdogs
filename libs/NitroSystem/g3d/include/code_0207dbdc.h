@@ -10,16 +10,8 @@ typedef struct NNSiMemRegion {
     /* 04 */ void *mEnd;
 } NNSiMemRegion;
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 NNSiFndExpHeapMBlockHead *InitMBlock(const NNSiMemRegion *region, u16 signature);
 NNSiFndExpHeapMBlockHead *InsertMBlock(NNSiFndExpMBlockList *list, NNSiFndExpHeapMBlockHead *target,
                                        NNSiFndExpHeapMBlockHead *prev);
 NNSiFndExpHeapMBlockHead *RemoveMBlock(NNSiFndExpMBlockList *list, NNSiFndExpHeapMBlockHead *block);
 void GetRegionOfMBlock(NNSiMemRegion *region, NNSiFndExpHeapMBlockHead *block);
-
-#ifdef __cplusplus
-}
-#endif

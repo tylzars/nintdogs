@@ -13,12 +13,4 @@ typedef struct MtxFx33 {
     };
 } MtxFx33;
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void MTX_MultVec33(const Vec3 *vec, const MtxFx33 *mtx, Vec3 *dst);
-
-#ifdef __cplusplus
-}
-#endif

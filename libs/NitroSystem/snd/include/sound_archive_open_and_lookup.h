@@ -227,10 +227,6 @@ typedef struct ArcOffsetTable {
     /* 04 */ u32 mOffset[1];
 } ArcOffsetTable;
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void SymbolDisposeCallback(void *mem, u32 size, void *data1, u32 data2);
 void FatDisposeCallback(void *mem, u32 size, void *data1, u32 data2);
 void InfoDisposeCallback(void *mem, u32 size, void *data1, u32 data2);
@@ -244,7 +240,3 @@ NNSSndArcWaveArcInfo *ArcGetWaveArcInfo(s32 waveArcNo);
 NNSSndArcBankInfo *ArcGetBankInfo(s32 bankNo);
 NNSSndArcSeqArcInfo *ArcGetSeqArcInfo(s32 seqArcNo);
 NNSSndArcSeqInfo *ArcGetSeqInfo(s32 seqNo);
-
-#ifdef __cplusplus
-}
-#endif

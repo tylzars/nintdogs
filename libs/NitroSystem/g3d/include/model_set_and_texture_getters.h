@@ -19,13 +19,5 @@ typedef struct NNSG3dResMdlSet {
     /* 08 */ NNSG3dResDict mDict;
 } NNSG3dResMdlSet;
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 NNSG3dResTex *NNS_G3dGetTex(NNSG3dResFileHeader *file);
 NNSG3dResMdlSet *NNS_G3dGetMdlSet(const NNSG3dResFileHeader *header);
-
-#ifdef __cplusplus
-}
-#endif

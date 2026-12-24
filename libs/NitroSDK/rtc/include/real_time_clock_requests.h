@@ -123,15 +123,7 @@ typedef struct RTCWork {
     /* 20 */ RTCResult mCommonResult;
 } RTCWork;
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void RtcGetResultCallback(RTCResult result, void *arg);
 u32 RtcBCD2HEX(u32 bcd);
 void RtcCommonCallback(u32 tag, u32 data, BOOL err);
 s32 GetDateAndTime(void *date, void *time);
-
-#ifdef __cplusplus
-}
-#endif

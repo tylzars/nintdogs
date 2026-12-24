@@ -13,12 +13,4 @@ typedef struct NNSG3dResVisAnm {
     /* 0c */ u32 mVisData[1];
 } NNSG3dResVisAnm;
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void NNSi_G3dAnmCalcNsBva(u32 *pResult, const NNSG3dAnmObj *pAnmObj, u32 dataIdx);
-
-#ifdef __cplusplus
-}
-#endif

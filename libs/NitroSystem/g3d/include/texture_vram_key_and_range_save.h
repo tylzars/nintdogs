@@ -8,13 +8,5 @@ typedef struct NNSGfdFrmPlttVramManager {
     /* 08 */ u32 mSzTotal;
 } NNSGfdFrmPlttVramManager;
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void NNS_GfdResetFrmPlttVramState(void);
 void NNS_GfdGetFrmPlttVramState(u32 *a);
-
-#ifdef __cplusplus
-}
-#endif

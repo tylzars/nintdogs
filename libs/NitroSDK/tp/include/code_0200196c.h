@@ -13,12 +13,4 @@ typedef union SPITpData {
     } e;
 } SPITpData;
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void TPi_TpCallback(u32 tag, u32 data, BOOL err);
-
-#ifdef __cplusplus
-}
-#endif

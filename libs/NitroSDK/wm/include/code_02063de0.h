@@ -207,14 +207,6 @@ typedef struct WirelessRequestBlock {
     /* 04 */ u32 mParams[0x3f];
 } WirelessRequestBlock;
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 s32 SendWirelessCommand(u32 id, u16 paramNum, ...);
 void WMi_SetCallbackTable(u32 id, WirelessMessageCallback callback);
 s32 WM_Finish(void);
-
-#ifdef __cplusplus
-}
-#endif

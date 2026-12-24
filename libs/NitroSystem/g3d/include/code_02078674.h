@@ -9,12 +9,4 @@ typedef struct NNSG3dResTexPatAnmFV {
     /* 03 */ u8 mIdPltt;
 } NNSG3dResTexPatAnmFV;
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 NNSG3dResTexPatAnmFV *NNSi_G3dGetTexPatAnmFV(const NNSG3dResTexPatAnm *pPatAnm, u32 idx, u32 frame);
-
-#ifdef __cplusplus
-}
-#endif

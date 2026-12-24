@@ -13,12 +13,4 @@ typedef struct NNSG3dResNodeData {
 
 #define JOINT_RESULT_BIT_NO_MOVE 0x4
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void getMdlTrans_(NNSG3dJntAnmResult *out);
-
-#ifdef __cplusplus
-}
-#endif

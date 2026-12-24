@@ -12,14 +12,6 @@ typedef struct PMData16 {
     /* 04 */ u16 *mBuffer;
 } PMData16;
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 u32 PMi_ReadRegisterAsync(u32 registerAddr, u16 *buffer, PMCallback callback, void *arg);
 u32 PM_SendUtilityCommandAsync(u32 number, PMCallback callback, void *arg);
 s32 PMi_SendSleepStart(u32 trigger, u16 keyIntrData);
-
-#ifdef __cplusplus
-}
-#endif

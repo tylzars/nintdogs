@@ -17,12 +17,4 @@ typedef struct NNSG3dResDictTexSRTAnmData {
     /* 24 */ u32 mTransTEx;
 } NNSG3dResDictTexSRTAnmData;
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void GetTexSRTAnm_(const NNSG3dResTexSRTAnm *pTexAnm, u16 idx, u32 frame, NNSG3dMatAnmResult *pResult);
-
-#ifdef __cplusplus
-}
-#endif

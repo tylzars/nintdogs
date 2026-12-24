@@ -77,10 +77,6 @@ struct NNSSndPlayerHeap {
     /* 14 */ u8 mHeapStorage[1];
 };
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void NNS_SndUnlockChannel(u32 channels);
 BOOL NNS_SndLockChannel(u32 channels);
 void SetPlayerPriority(NNSSndSeqPlayer *seq, int priority);
@@ -90,7 +86,3 @@ NNSSndSeqPlayer *AllocSeqPlayer(int priority);
 void ForceStopSeq(NNSSndSeqPlayer *seq);
 void InsertPrioList(NNSSndSeqPlayer *seq);
 void InsertPlayerList(NNSSndPlayer *player, NNSSndSeqPlayer *seq);
-
-#ifdef __cplusplus
-}
-#endif

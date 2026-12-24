@@ -18,12 +18,4 @@ typedef struct Unk02068b9c {
     /* 18 */ u16 mUnk_18;
 } Unk02068b9c;
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 u32 GX_GetSizeOfTexPltt(void);
-
-#ifdef __cplusplus
-}
-#endif

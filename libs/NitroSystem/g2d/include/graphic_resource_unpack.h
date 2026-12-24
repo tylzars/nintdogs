@@ -9,12 +9,4 @@ typedef struct NNSG2dPaletteData {
     /* 0c */ void *mRawData;
 } NNSG2dPaletteData;
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void NNS_G2dUnpackNCL(NNSG2dPaletteData *pPlttData);
-
-#ifdef __cplusplus
-}
-#endif

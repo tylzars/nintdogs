@@ -23,13 +23,5 @@ typedef struct NNSiFndFrmHeapHead {
 // The frame heap head sits right after the common head.
 #define FRAME_HEAP_HEAD(heap) ((NNSiFndFrmHeapHead *) ((heap) + 1))
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 BOOL NNS_FndFreeByStateToFrmHeap(NNSFndHeapHandle heap, u32 tagName);
 BOOL NNS_FndRecordStateForFrmHeap(NNSFndHeapHandle heap, u32 tagName);
-
-#ifdef __cplusplus
-}
-#endif

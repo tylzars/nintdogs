@@ -47,17 +47,9 @@ struct SNDWaveArc {
     /* 3c */ u32 mWaveOffset[];
 };
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void NNS_SndHeapDestroy(NNSSndHeap *heap);
 NNSSndHeap *NNS_SndHeapCreate(void *startAddress, u32 size);
 BOOL LoadSingleWaves(SNDWaveArc *waveArc, SNDBankData *bank, s32 waveArcNo, u32 fileId, NNSSndHeap *heap);
 BOOL LoadSingleWave(SNDWaveArc *waveArc, s32 waveNo, u32 fileId, NNSSndHeap *heap);
 void SingleWaveDisposeCallback(void *mem, u32 size, void *data1, u32 data2);
 void WaveArcTableDisposeCallback(void *mem, u32 size, void *data1, u32 data2);
-
-#ifdef __cplusplus
-}
-#endif
