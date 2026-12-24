@@ -339,14 +339,13 @@ s32 *func_020c05a4(void (*a0)(), void *a1) {
     return func_020c05c8(data_02140b90, WM_Enable, (s32(*)()) a0, a1);
 }
 
-// non-matching: regs, sched: 4 words differ (first +0x14)
 s32 func_020c056c(struct Unk020c056c *a0) {
-    if (a0->mUnk_02 != 0) {
-        return 0;
+    if (a0->mUnk_02 == 0) {
+        data_0215567c = 0;
+        gMultiBootParentActive = 2;
+        return 1;
     }
-    gMultiBootParentActive = 2;
-    data_0215567c = 0;
-    return 1;
+    return 0;
 }
 
 void func_020c0548(void (*a0)(), void *a1) {
@@ -390,14 +389,14 @@ void func_020c0448(void (*a0)(), void *a1) {
     func_020c05c8(data_02140b6c, WM_PowerOff, (s32(*)()) a0, a1);
 }
 
-// non-matching: regs, sched: 4 words differ (first +0x14)
 s32 func_020c0410(struct Unk020c0410 *a0) {
-    if (a0->mUnk_02 != 0) {
-        return 0;
+    s32 a;
+    if (!(a = a0->mUnk_02 != 0)) {
+        data_0215567c = 0;
+        gMultiBootParentActive = 2;
+        return 1;
     }
-    gMultiBootParentActive = 2;
-    data_0215567c = 0;
-    return 1;
+    return 0;
 }
 
 // non-matching: size: 4 bytes larger (0xc0 vs 0xbc); 15 words differ (first +0x18)

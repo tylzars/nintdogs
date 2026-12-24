@@ -1,17 +1,16 @@
 #include "code_02085c58.h"
 #include "code_0201ca60.h"
 
-// non-matching: size: 4 bytes smaller (0x28 vs 0x2c); 4 words differ (first +0xc)
 struct Unk02085ce8B *func_02085ce8(struct Unk02085ce8 *a0, s32 a1) {
     struct Unk02085ce8B *v1;
     s32 v2;
 
     v1 = &a0->mUnk_08;
     v2 = a0->mUnk_06;
-    if (a1 >= 0 && a1 < v2) {
-        return &v1[a1];
+    if (a1 < 0 || a1 >= v2) {
+        return 0;
     }
-    return 0;
+    return &v1[a1];
 }
 
 // non-matching: size: 4 bytes larger (0x4c vs 0x48); 16 words differ (first +0x4)

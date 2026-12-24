@@ -360,14 +360,17 @@ void func_020dc03c(void) {
     v2(v1);
 }
 
-// non-matching: size: 4 bytes larger (0x38 vs 0x34); 2 words differ (first +0x14)
+enum func_020dc008_inline_enum { func_020dc008_inline_enum_0, func_020dc008_inline_enum_1 };
+
 void func_020dc008(struct Unk020dc008 *a0) {
+    enum func_020dc008_inline_enum a;
     a0->mUnk_00 = 0;
     a0->mUnk_02 = 0;
     a0->mUnk_04 = 0;
     a0->mUnk_06 = 0;
     a0->mUnk_08 = 0;
-    a0->mUnk_0a = -1;
+    a = (enum func_020dc008_inline_enum)(-1);
+    a0->mUnk_0a = a;
     a0->mUnk_0c = 0;
     a0->mUnk_18 = 0;
     a0->mUnk_10 = 0;

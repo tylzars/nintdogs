@@ -214,7 +214,6 @@ void func_02113e44(struct Unk020a7924 *a0, s32 *a1) {
 
 void func_02113e40(void) {}
 
-// non-matching: size: 4 bytes larger (0x40 vs 0x3c); 4 words differ (first +0xc)
 void func_02113e04(struct Unk02113e04 *a0) {
     s32 v1;
     struct Unk02113e04B *v2;
@@ -222,18 +221,18 @@ void func_02113e04(struct Unk02113e04 *a0) {
     v1 = a0->mUnk_90;
     switch (v1) {
         default:
-            return;
+            break;
         case 0:
-            return;
+            break;
         case 1:
-            return;
+            break;
         case 3:
-            return;
+            break;
         case 2:
             v2 = a0->mUnk_214;
             v2->mUnk_04 = -1;
             v2->mUnk_09 = 0x14;
-            return;
+            break;
     }
 }
 

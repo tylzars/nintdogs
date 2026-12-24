@@ -401,15 +401,25 @@ void func_ov019_0215ae5c(struct Unkov019_0215ae5c *a0, s32 a1) {
     }
 }
 
-// non-matching: size: 4 bytes larger (0x28 vs 0x24); 5 words differ (first +0x8)
+enum func_ov019_0215ae38_inline_enum { func_ov019_0215ae38_inline_enum_0, func_ov019_0215ae38_inline_enum_1 };
+
+enum func_ov019_0215ae38_inline2_enum { func_ov019_0215ae38_inline2_enum_0, func_ov019_0215ae38_inline2_enum_1 };
+
 void func_ov019_0215ae38(struct Unkov019_0215ae38 *a0) {
+    enum func_ov019_0215ae38_inline_enum a;
+    s32 b;
+    enum func_ov019_0215ae38_inline2_enum c;
     if (!a0) {
         return;
     }
     a0->mUnk_28 = 0;
     a0->mUnk_1e = 0;
-    a0->mUnk_2a = -1;
-    a0->mUnk_2c = -1;
+    a = (enum func_ov019_0215ae38_inline_enum)(-1);
+    a0->mUnk_2a = a;
+    b = (u32) (-1);
+    c = (enum func_ov019_0215ae38_inline2_enum)((s16) b);
+    b = (s16) c;
+    a0->mUnk_2c = b;
 }
 
 // non-matching: size: 4 bytes smaller (0xbc vs 0xc0); 3 words differ (first +0x4)

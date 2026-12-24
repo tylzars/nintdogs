@@ -10,7 +10,10 @@
 #include "code_0203b0ac.h"
 #include "fixed_arctangent.h"
 
-// non-matching: regs: 2 words differ (first +0xa4)
+static inline u16 func_ov004_0216a5a4_inline(s32 v8) {
+    return (u16) v8;
+}
+
 void func_ov004_0216a5a4(struct Unk0200cf88 *a0) {
     struct Unkov004_0216e2f0 *v1;
     s32 v2;
@@ -107,7 +110,7 @@ void func_ov004_0216a5a4(struct Unk0200cf88 *a0) {
     v7 = data_0214da84;
     v8 = v7->mUnk_00 * 0x10dcd + 1;
     v7->mUnk_00 = v8;
-    if ((u16) ((u32) (b0.mUnk_00[v6] * (u16) v8) >> 0x10) == 0) {
+    if ((u16) ((u32) (b0.mUnk_00[v6] * func_ov004_0216a5a4_inline(v8)) >> 0x10) == 0) {
         a0->mUnk_93 = 3;
     }
     v9 = data_0214da84;

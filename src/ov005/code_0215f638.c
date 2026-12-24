@@ -379,7 +379,6 @@ s32 func_ov005_0215f6e4(s32 a0) {
                   (((s32) ((((s64) v1 << 0x10) + 0x800) >> 12) >> 0xc) + 0xf & 0xff) << 0xa);
 }
 
-// non-matching: size: 4 bytes larger (0x40 vs 0x3c); 3 words differ (first +0x0)
 void func_ov005_0215f6a8(s32 a0) {
     struct Unk02081174 *v1;
     s32 v2;
@@ -388,14 +387,12 @@ void func_ov005_0215f6a8(s32 a0) {
     if (!v1) {
         return;
     }
-    if (a0 == 0) {
-        a0 = 1;
-    }
+    a0 = a0 == 0;
     v2 = v1->mUnk_14.mUnk_08;
+    v1->mUnk_14.mUnk_08 = (v2 & ~2) | (a0 & 1u) << 1;
     if (a0 != 0) {
         a0 = 0;
     }
-    v1->mUnk_14.mUnk_08 = (v2 & ~2) | (a0 & 1) << 1;
 }
 
 // non-matching: size: 8 bytes larger (0x78 vs 0x70); 6 words differ (first +0x0)

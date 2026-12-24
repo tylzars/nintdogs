@@ -60,14 +60,19 @@ struct Unk020edc34 *func_020eeffc(s32 *a0) {
     return v1;
 }
 
-// non-matching: size: 4 bytes larger (0x40 vs 0x3c); 10 words differ (first +0x0)
+enum func_020eefc0_inline_enum { func_020eefc0_inline_enum_0, func_020eefc0_inline_enum_1 };
+
 s32 func_020eefc0(void) {
     struct Unk0215a028 *v1;
     s32 v2;
+    s32 a;
+    enum func_020eefc0_inline_enum b;
 
     v1 = (*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00;
+    b = (enum func_020eefc0_inline_enum)((s8) 0);
     if (v1->mUnk_5028.mUnk_10 != 0) {
-        return 0;
+        a = b;
+        return a;
     }
     v2 = v1->mUnk_a8;
     if (v2 != 0 && v2 != 4) {

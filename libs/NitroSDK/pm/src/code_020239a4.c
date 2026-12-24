@@ -15,12 +15,11 @@ s32 func_02024130(void) {
     return data_0214da84->mUnk_0f;
 }
 
-// non-matching: order: 8 words differ (first +0x4)
 s32 func_02024104(struct Unkov003_02170478Z *a0, s32 a1) {
-    if (a1 >= 0 && a1 < 0x14) {
-        return (s16) a1 * (s16) 0x3c + (a0->mUnk_9e8 + 0x90);
+    if (a1 < 0 || a1 >= 0x14) {
+        return 0;
     }
-    return 0;
+    return (s16) a1 * (s16) 0x3c + (a0->mUnk_9e8 + 0x90);
 }
 
 void func_020240d0(struct Unk020240d0Z *a0, s32 a1) {

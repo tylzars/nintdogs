@@ -21,26 +21,24 @@ struct Unk02027f7c *func_02036258(struct Unk0200cf88 *a0) {
     return 0;
 }
 
-// non-matching: size: 4 bytes smaller (0x30 vs 0x34); 6 words differ (first +0x8)
 void *func_02036224(struct Unk02014188 *a0) {
     s32 v1;
 
     v1 = a0->mUnk_89;
-    if (v1 >= 0 && v1 < 3) {
-        return data_0214da84->mUnk_54[v1];
+    if (v1 < 0 || v1 >= 3) {
+        return 0;
     }
-    return 0;
+    return data_0214da84->mUnk_54[v1];
 }
 
-// non-matching: size: 4 bytes smaller (0x30 vs 0x34); 6 words differ (first +0x8)
 struct Unk02027f7c *func_020361f0(struct Unk0200cf88 *a0) {
     s32 v1;
 
     v1 = a0->mUnk_8a;
-    if (v1 >= 0 && v1 < 3) {
-        return data_0214da84->mUnk_54[v1];
+    if (v1 < 0 || v1 >= 3) {
+        return 0;
     }
-    return 0;
+    return data_0214da84->mUnk_54[v1];
 }
 
 // non-matching: size: 4 bytes smaller (0x40 vs 0x44); 7 words differ (first +0x14)

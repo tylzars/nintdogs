@@ -221,9 +221,8 @@ s32 func_0202801c(struct Unkov003_02187774 *a0, s32 a1, s32 a2) {
     return v4 + (v1 << 1);
 }
 
-// non-matching: order: 1 word differs (first +0x10)
 s32 func_02028004(struct Unk02027f7c *a0, s32 a1) {
-    return a0->mUnk_9e8->mUnk_50[(s16) (a1 + 5)];
+    return (s16) a0->mUnk_9e8->mUnk_50[(s16) (a1 + 5)];
 }
 
 // non-matching: size, frame: 8 bytes larger (0x90 vs 0x88); 24 words differ (first +0x0)
@@ -264,8 +263,8 @@ s32 func_02027f68(void *a0, s32 a1) {
     return *(s16 *) ((u8 *) *(s32 *) ((u8 *) a0 + 0x9e8) + ((s16) a1 << 1) + 0x18);
 }
 
-// non-matching: size: 8 bytes larger (0x40 vs 0x38); 8 words differ (first +0x0)
 s32 func_02027f30(struct Unk02027aac *a0, s32 a1, s32 a2) {
+    s32 a;
     a0->mUnk_d2 = 1;
     if (a2 < 0) {
         a2 = 0;
@@ -273,8 +272,9 @@ s32 func_02027f30(struct Unk02027aac *a0, s32 a1, s32 a2) {
     if (a2 > 0x2710) {
         a2 = 0x2710;
     }
-    *(u16 *) ((u8 *) a0->mUnk_9e8 + ((s16) a1 << 1) + 0x18) = a2;
-    return a0->mUnk_9e8 + ((s16) a1 << 1);
+    a = a0->mUnk_9e8;
+    *(u16 *) ((u8 *) a + ((s16) a1 << 1) + 0x18) = a2;
+    return a + ((s16) a1 << 1);
 }
 
 s32 func_02027eb8(void *a0, s32 a1) {

@@ -110,9 +110,8 @@ void func_0203e5e8(struct Unk0200cf88 *a0, s32 a1) {
     a0->mUnk_ea = a1;
 }
 
-// non-matching: size: 40 bytes larger (0x64 vs 0x3c); 15 words differ (first +0x0)
 void func_0203e5ac(struct Unk0202644c *a0, s32 a1, s32 a2) {
-    a0->mUnk_152[a1] = a2;
+    a0->mUnk_152[a1] = (s16) a2;
     switch (a1) {
         default:
             return;

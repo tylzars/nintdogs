@@ -235,7 +235,6 @@ void func_020f96c0(void) {
     func_021081f0(v2->mUnk_1f8);
 }
 
-// non-matching: size: 12 bytes larger (0x44 vs 0x38); 9 words differ (first +0x0)
 void func_020f9640(s32 a0) {
     struct Unk0215a028 *v1;
     struct Unk020f3c6c *v2;
@@ -243,7 +242,7 @@ void func_020f9640(s32 a0) {
     v1 = (*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00;
     v2 = &v1->mUnk_5028;
     if (v1->mUnk_5028.mUnk_00 != 0) {
-        v2->mUnk_1d8.mUnk_10 = a0;
+        v2->mUnk_1d8.mUnk_10 = (s64) a0;
         v2->mUnk_1f8.mUnk_10 = a0;
     }
 }
@@ -344,10 +343,13 @@ s32 func_020f93d0(void) {
     return v1;
 }
 
-// non-matching: regs, order: 6 words differ (first +0x8)
+enum func_020f9390_inline_enum { func_020f9390_inline_enum_0, func_020f9390_inline_enum_1 };
+
 s32 func_020f9390(void) {
-    if ((*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00->mUnk_a8 != 5) {
-        return 0;
+    enum func_020f9390_inline_enum a;
+    a = (u32) 0;
+    if ((enum func_020f9390_inline_enum)(*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00->mUnk_a8 != 5) {
+        return a;
     }
     return func_020fadb0(3);
 }

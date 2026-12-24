@@ -47,18 +47,16 @@ void func_ov004_0216c840(struct Unk02025bfc *a0) {
     func_020ca670((s32) a0, data_ov004_0216e3c4->mUnk_1c);
 }
 
-// non-matching: size: 8 bytes larger (0x34 vs 0x2c); 8 words differ (first +0x0)
 void func_ov004_0216c814(s32 a0) {
     data_ov004_0216e3c4->mUnk_44 = a0;
-    data_ov004_0216e3c4->mUnk_00->mUnk_dc = a0;
+    data_ov004_0216e3c4->mUnk_00->mUnk_dc = (s64) a0;
     data_ov004_0216e3c4->mUnk_04->mUnk_88 = a0;
 }
 
-// non-matching: size: 8 bytes larger (0x34 vs 0x2c); 10 words differ (first +0x0)
 s32 func_ov004_0216c7e8(s32 a0) {
     data_ov004_0216e3c4->mUnk_46 = a0;
     data_ov004_0216e3c4->mUnk_08->mUnk_dc = a0;
-    data_ov004_0216e3c4->mUnk_0c->mUnk_88 = a0;
+    data_ov004_0216e3c4->mUnk_0c->mUnk_88 = (s64) a0;
     return a0;
 }
 

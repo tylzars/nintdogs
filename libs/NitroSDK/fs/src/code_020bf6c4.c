@@ -74,28 +74,26 @@ s32 *func_020c0088(s32 (*a0)(), u16 *a1) {
     return 0;
 }
 
-// non-matching: regs, sched: 4 words differ (first +0x14)
 s32 *func_020c0050(struct Unk020bde30 *a0) {
-    if (a0->mUnk_02 != 0) {
-        return 0;
+    if (a0->mUnk_02 == 0) {
+        data_0215567c = 0;
+        gMultiBootParentActive = 7;
+        return (s32 *) 1;
     }
-    gMultiBootParentActive = 7;
-    data_0215567c = 0;
-    return (s32 *) 1;
+    return 0;
 }
 
 s32 *func_020c002c(void (*a0)(), void *a1) {
     return func_020c05c8(data_02140b48, WM_EndScan, (s32(*)()) a0, a1);
 }
 
-// non-matching: regs, sched: 4 words differ (first +0x14)
 s32 func_020bfff4(struct Unk020bfff4 *a0) {
-    if (a0->mUnk_02 != 0) {
-        return 0;
+    if (a0->mUnk_02 == 0) {
+        data_0215567c = 0;
+        gMultiBootParentActive = 3;
+        return 1;
     }
-    gMultiBootParentActive = 3;
-    data_0215567c = 0;
-    return 1;
+    return 0;
 }
 
 // non-matching: order: 11 words differ (first +0x7c)
@@ -149,14 +147,13 @@ s32 func_020bfe50(void (*a0)(), void *a1) {
     return 1;
 }
 
-// non-matching: regs, sched: 4 words differ (first +0x14)
 s32 func_020bfe18(struct Unk020bfe18 *a0) {
-    if (a0->mUnk_02 != 0) {
-        return 0;
+    if (a0->mUnk_02 == 0) {
+        data_0215567c = 0;
+        gMultiBootParentActive = 3;
+        return 1;
     }
-    gMultiBootParentActive = 3;
-    data_0215567c = 0;
-    return 1;
+    return 0;
 }
 
 // non-matching: size, frame: 16 bytes larger (0xfc vs 0xec); 21 words differ (first +0x20)
@@ -217,17 +214,15 @@ s32 func_020bfc20(void (*a0)(), u16 *a1) {
     return 1;
 }
 
-// non-matching: regs, sched: 4 words differ (first +0x14)
 s32 func_020bfbe8(struct Unk020bfbe8 *a0) {
-    if (a0->mUnk_02 != 0) {
-        return 0;
+    if (a0->mUnk_02 == 0) {
+        data_0215567c = 0;
+        gMultiBootParentActive = 3;
+        return 1;
     }
-    gMultiBootParentActive = 3;
-    data_0215567c = 0;
-    return 1;
+    return 0;
 }
 
-// non-matching: order: 8 words differ (first +0x14)
 s32 func_020bfba4(u32 a0) {
     s32 v1;
 
@@ -240,7 +235,7 @@ s32 func_020bfba4(u32 a0) {
         if (a0 > 0x10) {
             a0 = 1;
         }
-    } while ((v1 & (1 << a0 - 1)) == 0);
+    } while (((s32) v1 & (1 << a0 - 1)) == 0);
     return a0;
 }
 

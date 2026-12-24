@@ -4,9 +4,9 @@
 #include "code_0207f1b4.h"
 #include "lock_word_and_bus_ownership.h"
 
-// non-matching: size: 8 bytes larger (0x28 vs 0x20); 5 words differ (first +0x0)
 void func_0207f104(s32 a0) {
-    OSi_DoUnlockByWord(a0, (OSLockWord *) 0x27fffe8, OSi_FreeCartridgeBus, 1);
+    ((s32(*)(s32, OSLockWord *, void (*)(void), BOOL)) OSi_DoUnlockByWord)(a0, (OSLockWord *) 0x27fffe8,
+                                                                           OSi_FreeCartridgeBus, 1);
 }
 
 // non-matching: size: 8 bytes larger (0x28 vs 0x20); 5 words differ (first +0x0)

@@ -164,11 +164,10 @@ s32 func_020c7ae4(struct Unk020c7b00 *a0, s32 a1) {
     return *(s16 *) ((u8 *) a0 + (s16) a1 * (s16) 0xc + 0xc2) == 2;
 }
 
-// non-matching: size: 4 bytes larger (0x30 vs 0x2c); 4 words differ (first +0x0)
 void func_020c7ab8(void *a0, s32 a1) {
     struct Unk020c7ab8Z *v1;
 
-    v1 = (struct Unk020c7ab8Z *) ((u8 *) a0 + ((s16) a1 * (s16) 0xc + 0xc0));
+    v1 = (struct Unk020c7ab8Z *) (&(*((u8 *) a0 + 0xc0 + (s16) a1 * (s16) 0xc)));
     if (v1->mUnk_02 == 2) {
         v1->mUnk_00 = v1->mUnk_00 ^ 1;
         v1->mUnk_02 = 0;

@@ -290,21 +290,18 @@ void func_02094bf0(struct Unk02154664B **a0, u32 a1) {
     v4->mUnk_08 = v3->mUnk_08;
 }
 
-// non-matching: size: 4 bytes larger (0x3c vs 0x38); 10 words differ (first +0x0)
 void func_02094bb8(struct Unk02094bb8 *a0) {
     s32 v1;
     s32 v2;
-    struct Unk02094bb8B *v3;
 
     v1 = 0;
     v2 = 0;
     do {
         a0->mUnk_00[v1].mUnk_00 = -1;
-        v3 = &a0->mUnk_00[v1];
-        v3->mUnk_04 = v2;
-        v3->mUnk_08 = v2;
+        a0->mUnk_00[v1].mUnk_04 = v2;
+        a0->mUnk_00[v1].mUnk_08 = v2;
+        a0->mUnk_00[v1].mUnk_0c = v2;
         v1++;
-        v3->mUnk_0c = v2;
     } while (v1 < 8);
     a0->mUnk_80 = v2;
     a0->mUnk_84 = -1;

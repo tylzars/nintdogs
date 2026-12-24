@@ -148,17 +148,16 @@ s32 func_020bad18(struct Unk02155638 *a0) {
     return 0;
 }
 
-// non-matching: size: 4 bytes smaller (0x30 vs 0x34); 6 words differ (first +0x18)
 s32 func_020bace4(struct Unk02155638 *a0) {
     s32 v1;
 
     v1 = a0->mUnk_08;
-    if (v1 >= a0->mUnk_00->mUnk_00 - 1) {
-        return 0;
+    if (v1 < a0->mUnk_00->mUnk_00 - 1) {
+        a0->mUnk_08 = v1 + 1;
+        a0->mUnk_04 = 0;
+        return 1;
     }
-    a0->mUnk_08 = v1 + 1;
-    a0->mUnk_04 = 0;
-    return 1;
+    return 0;
 }
 
 s32 func_020bac9c(struct Unk020bac9c *a0) {

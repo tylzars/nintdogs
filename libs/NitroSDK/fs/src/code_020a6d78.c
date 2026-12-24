@@ -261,14 +261,21 @@ s32 func_020a742c(struct Unk021249c8 *a0, s32 a1, s32 a2, s32 a3) {
     return v1;
 }
 
-// non-matching: size: 4 bytes larger (0x30 vs 0x2c); 4 words differ (first +0xc)
+enum func_020a7400_inline_enum { func_020a7400_inline_enum_0, func_020a7400_inline_enum_1 };
+
 void func_020a7400(struct Unk020a7400 *a0) {
+    s32 a;
+    s32 b;
+    enum func_020a7400_inline_enum c;
     if (a0->mUnk_8a == a0->mUnk_90) {
         a0->mUnk_8a = 0;
-        a0->mUnk_8c = -1;
-        a0->mUnk_8e = -1;
+        c = (enum func_020a7400_inline_enum)(-1);
+        a0->mUnk_8c = c;
+        b = c;
+        a0->mUnk_8e = (s16) b;
     }
-    a0->mUnk_9e = 0;
+    a = 0;
+    a0->mUnk_9e = a;
 }
 
 s32 func_020a73dc(struct Unk021249c8 *a0) {

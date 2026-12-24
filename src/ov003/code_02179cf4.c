@@ -281,7 +281,6 @@ void func_ov003_0217a190(struct Unk0200cf88 *a0) {
     func_0201408c((struct Unk02025bfc *) a0, v1);
 }
 
-// non-matching: order: 1 word differs (first +0x2f0)
 void func_ov003_02179cf4(struct Unk020138fc *a0, s32 a1) {
     void *v1;
     s32 v2;
@@ -385,7 +384,7 @@ void func_ov003_02179cf4(struct Unk020138fc *a0, s32 a1) {
                 func_0203e5e8((struct Unk0200cf88 *) a0, 0x30e);
                 return;
             default:
-                return;
+                goto done;
         }
     } else {
         if (a0->mUnk_470 != 0) {
@@ -416,4 +415,5 @@ void func_ov003_02179cf4(struct Unk020138fc *a0, s32 a1) {
                 return;
         }
     }
+done:;
 }

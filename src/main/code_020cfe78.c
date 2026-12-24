@@ -126,9 +126,8 @@ s32 func_020d058c(struct Unk020d058cZ *a0, struct Unk0202333cX *a1) {
     return v1;
 }
 
-// non-matching: size: 16 bytes smaller (0x30 vs 0x40); 7 words differ (first +0x4)
 void func_020d054c(u16 *a0) {
-    u16 b0;
+    volatile u16 b0;
 
     b0 = 0;
     MIi_CpuClear16(b0, a0, 0x85c);
@@ -196,13 +195,17 @@ void func_020d03ec(s32 a0) {
     v1->mUnk_8fe = v1->mUnk_8fe | 1;
 }
 
-// non-matching: size: 4 bytes larger (0x3c vs 0x38); 2 words differ (first +0xc)
-void func_020d03b4(s32 a0) {
-    struct Unk020d03b4Z *v1;
+enum func_020d03b4_inline_enum { func_020d03b4_inline_enum_0, func_020d03b4_inline_enum_1 };
 
-    v1 = *(struct Unk020d03b4Z **) ((u8 *) data_02159e38 + (s16) a0 * (s16) 0x18 + 0x144c);
-    v1->mUnk_0a = -1;
-    v1->mUnk_8fe = v1->mUnk_8fe | 1;
+void func_020d03b4(s32 a0) {
+    struct Unk020d03b4Z *a;
+    struct Unk020d03b4Z *b;
+    enum func_020d03b4_inline_enum c;
+    a = 0;
+    b = *(struct Unk020d03b4Z **) ((u8 *) data_02159e38 + (s16) a0 * (s16) 0x18 + 0x144c);
+    c = (enum func_020d03b4_inline_enum)(-1);
+    b->mUnk_0a = c;
+    b->mUnk_8fe = b->mUnk_8fe | 1;
 }
 
 // non-matching: size, frame: 8 bytes larger (0xb8 vs 0xb0); 33 words differ (first +0x0)

@@ -22,14 +22,13 @@ void *memcpy(void *a0, const void *a1, u32 a2) {
     return a0;
 }
 
-// non-matching: size: 4 bytes larger (0x34 vs 0x30); 2 words differ (first +0x8)
 s32 func_0205ec24(s32 a0, s32 a1, s32 a2) {
     s32 v1;
     s32 v2;
 
     v1 = a1 & 0xff;
     if (a2 == 0) {
-        return 0;
+        goto done;
     }
     do {
         v2 = *(s32 *) ((u8 *) a0);
@@ -39,10 +38,10 @@ s32 func_0205ec24(s32 a0, s32 a1, s32 a2) {
         }
         a2--;
     } while (a2 != 0);
+done:
     return 0;
 }
 
-// non-matching: sched: 2 words differ (first +0x30)
 s32 func_0205eb98(u16 *a0, s32 *a1, s32 a2) {
     if (!a1) {
         return 0;
@@ -53,7 +52,11 @@ s32 func_0205eb98(u16 *a0, s32 *a1, s32 a2) {
     if (a0) {
         *a0 = *a1 & 0xff;
     }
-    return (*a1 & 0xff) != 0;
+    if (!(*a1 & 0xff)) {
+        return 0;
+    } else {
+        return 1;
+    }
 }
 
 // non-matching: size: 8 bytes larger (0x40 vs 0x38); 11 words differ (first +0xc)

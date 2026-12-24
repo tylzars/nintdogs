@@ -6,12 +6,11 @@
 #include "main/code_0203ec80.h"
 #include "main/code_020c8af0.h"
 
-// non-matching: size: 4 bytes smaller (0x2c vs 0x30); 6 words differ (first +0x4)
 struct Unk02027f7c *func_01ffdb08(s32 a0) {
-    if (a0 >= 0 && a0 < 3) {
-        return data_0214da84->mUnk_54[a0];
+    if (a0 < 0 || a0 >= 3) {
+        return 0;
     }
-    return 0;
+    return data_0214da84->mUnk_54[a0];
 }
 
 // non-matching: size, frame: 48 bytes larger (0x240 vs 0x210); 93 words differ (first +0x4)

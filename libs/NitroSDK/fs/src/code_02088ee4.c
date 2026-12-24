@@ -313,12 +313,11 @@ void func_02088fdc(s32 a0) {
     data_0215422c.mUnk_34 = 0;
 }
 
-// non-matching: size: 4 bytes smaller (0x34 vs 0x38); 5 words differ (first +0x0)
 struct Unk02154228 *func_02088fa4(void) {
-    if (data_0215422c.mUnk_28 == 0 && data_0215422c.mUnk_34 == 0) {
-        return 0;
+    if (data_0215422c.mUnk_28 != 0 || data_0215422c.mUnk_34 != 0) {
+        return data_02154228;
     }
-    return data_02154228;
+    return 0;
 }
 
 struct Unk0215422c *func_02088f90(void) {

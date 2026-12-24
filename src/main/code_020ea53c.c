@@ -254,14 +254,13 @@ u16 *func_020eac04(s32 a0, s32 a1) {
     return v1;
 }
 
-// non-matching: regs: 6 words differ (first +0x0)
 struct Unk020eabdcZ *func_020eabdc(s32 a0, s32 a1) {
     struct Unk020eabdcY *v1;
     struct Unk020eabdcZ *v2;
 
     v1 = (struct Unk020eabdcY *) data_02159e94;
-    v1->mUnk_10e.mUnk_00 = a0;
     v2 = &v1->mUnk_10e;
+    v1->mUnk_10e.mUnk_00 = a0;
     v2->mUnk_02 = a1;
     return v2;
 }

@@ -3,7 +3,6 @@
 #include "code_020080c8.h"
 #include "code_0200c0d8.h"
 
-// non-matching: size: 4 bytes larger (0x34 vs 0x30); 6 words differ (first +0x18)
 s32 func_0203278c(struct Unk0200cf88 *a0, s32 a1) {
     s32 v1;
 
@@ -16,6 +15,7 @@ s32 func_0203278c(struct Unk0200cf88 *a0, s32 a1) {
     v1 = 1;
     if ((a0->mUnk_924 & (v1 << a1)) == 0) {
         v1 = 0;
+        return v1;
     }
     return v1;
 }

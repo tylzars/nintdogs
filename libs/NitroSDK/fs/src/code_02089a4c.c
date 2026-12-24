@@ -256,21 +256,24 @@ s32 func_02089c5c(struct Unk02089c24 *a0) {
     return *(volatile s32 *) 0x40002b4;
 }
 
-// non-matching: size: 4 bytes smaller (0x34 vs 0x38); 11 words differ (first +0x4)
+enum func_02089c24_inline_enum { func_02089c24_inline_enum_0, func_02089c24_inline_enum_1 };
+
 s32 func_02089c24(struct Unk02089c24 *a0) {
     s32 v1;
+    enum func_02089c24_inline_enum a;
 
-    if (!a0) {
-        return 0;
+    if (a0) {
+        a = (enum func_02089c24_inline_enum)((s8) (-0x80));
+        v1 = -(a0->mUnk_00.mUnk_00 >> 0xa);
+        if (v1 < -0x80) {
+            return a;
+        }
+        if (v1 > 0x7f) {
+            v1 = 0x7f;
+        }
+        return v1;
     }
-    v1 = -(a0->mUnk_00.mUnk_00 >> 0xa);
-    if (v1 < -0x80) {
-        return -0x80;
-    }
-    if (v1 > 0x7f) {
-        v1 = 0x7f;
-    }
-    return v1;
+    return 0;
 }
 
 // non-matching: size, frame: 12 bytes larger (0x1e4 vs 0x1d8); 91 words differ (first +0x0)

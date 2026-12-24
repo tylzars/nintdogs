@@ -413,12 +413,19 @@ void func_020d9464(s32 a0, s32 a1, s32 a2, s32 a3) {
     *(u16 *) ((u8 *) v3 + v4 + 2) = v2;
 }
 
-// non-matching: size: 4 bytes larger (0x28 vs 0x24); 6 words differ (first +0x0)
+enum func_020d9440_inline_enum { func_020d9440_inline_enum_0, func_020d9440_inline_enum_1 };
+
 struct Unk020d9440 *func_020d9440(struct Unk020d9440 *a0) {
+    enum { K0 } a;
+    u32 b;
+    enum func_020d9440_inline_enum c;
     a0->mUnk_00 = 0x4e455457;
     a0->mUnk_04 = 0;
-    a0->mUnk_08 = -1;
-    a0->mUnk_0a = -1;
+    c = (enum func_020d9440_inline_enum)(-1);
+    b = c;
+    a0->mUnk_08 = (s16) b;
+    a = -1;
+    a0->mUnk_0a = a;
     return a0;
 }
 
