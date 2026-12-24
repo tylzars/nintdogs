@@ -176,7 +176,6 @@ static inline s32 func_0204722c_inline3(s32 a0) {
     return a0 >= 0x2d9 && a0 <= 0x2fc;
 }
 
-// non-matching: size: 16 bytes smaller (0x310 vs 0x320); 42 words differ (first +0x104)
 struct Unk02027f7c *func_0204722c(struct Unk0200cf88 *a0, s32 a1) {
     struct Unk02027f7c *v1;
     s32 v2;

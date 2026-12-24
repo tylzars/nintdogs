@@ -135,24 +135,20 @@ void func_ov000_0215a328(s32 a0) {
     func_020058f0();
 }
 
-// non-matching: size, frame: 16 bytes smaller (0x7c vs 0x8c); 13 words differ (first +0x4)
-void func_ov000_0215a29c(void) {
-    struct Unkov000_0215a0a0 *v1;
-    u32 v2;
-    struct Unkov000_0215a0a0B *v3;
-    u32 v4;
+static inline void func_ov000_0215a29c_inline(struct Unkov000_0215a0a0 *a0) {
+    vu32 b0;
 
+    a0->mUnk_02 = 0;
+    b0 = 0xc0;
+    MIi_CpuClear32(b0, a0->mUnk_04, a0->mUnk_00 << 3);
+}
+
+void func_ov000_0215a29c(void) {
     if (func_0211ad00() != 0) {
         func_0211aaf8();
     }
-    v1 = data_ov000_0215a624->mUnk_00;
-    v1->mUnk_02 = 0;
-    v2 = 0xc0;
-    MIi_CpuClear32(v2, v1->mUnk_04, v1->mUnk_00 << 3);
-    v3 = data_ov000_0215a624->mUnk_04;
-    v3->mUnk_02 = 0;
-    v4 = 0xc0;
-    MIi_CpuClear32(v4, v3->mUnk_04, v3->mUnk_00 << 3);
+    func_ov000_0215a29c_inline(data_ov000_0215a624->mUnk_00);
+    func_ov000_0215a29c_inline((struct Unkov000_0215a0a0 *) data_ov000_0215a624->mUnk_04);
     func_020edc68();
 }
 
@@ -174,13 +170,8 @@ void func_ov000_0215a220(void) {
     func_020ed7b8();
 }
 
-// non-matching: size: 16 bytes smaller (0x170 vs 0x180); 45 words differ (first +0x4)
 s32 func_ov000_0215a0a0(s32 a0) {
     s32 v1;
-    struct Unkov000_0215a0a0Z *v2;
-    u32 v3;
-    struct Unkov000_0215a0a0Y *v4;
-    u32 v5;
     struct Unkov000_0215a0a0Z *v6;
     struct Unkov000_0215a0a0Y *v7;
     s32 (*v8)();
@@ -193,14 +184,8 @@ s32 func_ov000_0215a0a0(s32 a0) {
         if (func_0211ad00() != 0) {
             func_0211aaf8();
         }
-        v2 = data_ov000_0215a624->mUnk_00;
-        v2->mUnk_02 = 0;
-        v3 = 0xc0;
-        MIi_CpuClear32(v3, v2->mUnk_04, v2->mUnk_00 << 3);
-        v4 = data_ov000_0215a624->mUnk_04;
-        v4->mUnk_02 = 0;
-        v5 = 0xc0;
-        MIi_CpuClear32(v5, v4->mUnk_04, v4->mUnk_00 << 3);
+        func_ov000_0215a29c_inline(data_ov000_0215a624->mUnk_00);
+        func_ov000_0215a29c_inline((struct Unkov000_0215a0a0 *) data_ov000_0215a624->mUnk_04);
         func_020edc68();
         func_020ca618(data_ov000_0215a620);
         if (data_02159eb4->mUnk_1d9c != 0) {

@@ -132,12 +132,11 @@ void func_0211b2d4(void) {}
 
 void func_0211b2d0(void) {}
 
-// non-matching: size: streq, ldreq, rsbeq at +0x2c0 vs bne, add, str, ldr, rsb, str; the data_02131828 pool ldr at
-// +0x29c: r1 vs r3; mvn at +0x2a8: r6 vs r2; 4 bytes smaller
 void func_0211ae3c(struct Unk0211ae3c *a0) {
     s32 *v1;
     s32 i;
     s32 v2;
+    s32 v8;
     s32 v4;
     s32 v3;
     s32 v5;
@@ -216,13 +215,13 @@ void func_0211ae3c(struct Unk0211ae3c *a0) {
                 return;
             }
             for (i = 0; i < 4; i++) {
-                if (i != a0->mUnk_08) {
+                if (i == a0->mUnk_08) {
+                    a0->mUnk_11c[i].mUnk_00 = 0;
+                    a0->mUnk_11c[i].mUnk_04 = -data_02131828[i];
+                } else {
                     a0->mUnk_11c[i].mUnk_00 = -0x10;
                     a0->mUnk_11c[i].mUnk_04 = 0;
-                    continue;
                 }
-                a0->mUnk_11c[i].mUnk_00 = 0;
-                a0->mUnk_11c[i].mUnk_04 = -data_02131828[i];
             }
             a0->mUnk_00 = 4;
             func_020f9800();
@@ -236,7 +235,7 @@ void func_0211ae3c(struct Unk0211ae3c *a0) {
             func_02003c00(0x14);
             break;
         case 4:
-            v2 = 1;
+            v8 = 1;
             for (i = 0; i < 4; i++) {
                 a0->mUnk_fc[i].mUnk_00 += a0->mUnk_11c[i].mUnk_00;
                 a0->mUnk_fc[i].mUnk_04 += a0->mUnk_11c[i].mUnk_04;
@@ -244,18 +243,18 @@ void func_0211ae3c(struct Unk0211ae3c *a0) {
                     if (a0->mUnk_fc[i].mUnk_00 <= -0x100) {
                         a0->mUnk_fc[i].mUnk_00 = -0x100;
                     } else {
-                        v2 = 0;
+                        v8 = 0;
                     }
                 } else {
                     if (a0->mUnk_fc[i].mUnk_04 <= a0->mUnk_14c - a0->mUnk_13c[i]) {
                         a0->mUnk_fc[i].mUnk_04 = a0->mUnk_14c - a0->mUnk_13c[i];
                     } else {
-                        v2 = 0;
+                        v8 = 0;
                     }
                 }
                 func_02102df4(2, data_02131820[i], (s16) a0->mUnk_fc[i].mUnk_00, (s16) a0->mUnk_fc[i].mUnk_04);
             }
-            if (v2 == 0) {
+            if (v8 == 0) {
                 return;
             }
             *v1 = a0->mUnk_08;

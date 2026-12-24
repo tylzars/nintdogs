@@ -3,10 +3,13 @@
 
 void func_020827f8(void) {}
 
-// non-matching: regs, sched: 4 words differ (first +0x84)
+struct func_02082690_struct {
+    u16 mUnk_00;
+    u16 mUnk_02;
+};
+
 void func_02082690(struct Unk02082690Y *a0, struct Unk02082690Z **a1, struct Unk02082690X *a2) {
     struct Unk02082690Z *v1;
-    s32 v2;
 
     a0->mUnk_18 = a1;
     a0->mUnk_1c = 0;
@@ -19,9 +22,7 @@ void func_02082690(struct Unk02082690Y *a0, struct Unk02082690Z **a1, struct Unk
     a0->mUnk_38 = 0;
     a0->mUnk_3a = 0;
     v1 = *a0->mUnk_18;
-    v2 = v1->mUnk_1e;
-    a0->mUnk_3c = v1->mUnk_1c;
-    a0->mUnk_3e = v2;
+    *(struct func_02082690_struct *) &a0->mUnk_3c = *(struct func_02082690_struct *) &v1->mUnk_1c;
     a0->mUnk_40 = v1->mUnk_20;
     a0->mUnk_42 = 0;
     a0->mUnk_44 = (*a0->mUnk_18)->mUnk_14;

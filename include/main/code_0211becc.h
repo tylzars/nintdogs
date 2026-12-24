@@ -3,21 +3,17 @@
 #include "types.h"
 
 struct Unk0211bed4V;
-struct Unk0211bed4W;
 struct Unk0211bed4X;
-struct Unk0211bed4Y;
-
-struct Unk0211bed4Y {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 pad_04[3];
-};
 
 struct Unk0211bed4X {
-    /* 0 */ struct Unk0211bed4Y mUnk_00;
-};
-
-struct Unk0211bed4W {
-    /* 0 */ struct Unk0211bed4Y mUnk_00;
+    /* 00 */ s32 mUnk_00[9];
+    /* 24 */ u8 mUnk_24;
+    /* 25 */ u8 pad_25[0x1];
+    /* 26 */ s8 mUnk_26;
+    /* 27 */ u8 pad_27[0x1];
+    /* 28 */ s8 mUnk_28;
+    /* 29 */ s8 mUnk_29;
+    /* 2a */ u8 pad_2a[0x2a];
 };
 
 struct Unk0211bed4V {
@@ -31,27 +27,19 @@ struct Unk0211bed4V {
     /* 001c */ s32 mUnk_1c;
     /* 0020 */ s32 mUnk_20;
     /* 0024 */ s32 mUnk_24;
-    /* 0028 */ u8 mUnk_28;
+    /* 0028 */ s8 mUnk_28;
     /* 0029 */ u8 pad_29[0x1];
-    /* 002a */ u8 mUnk_2a;
+    /* 002a */ s8 mUnk_2a;
     /* 002b */ u8 pad_2b[0x3d];
     /* 0068 */ s8 mUnk_68[4];
     /* 006c */ struct Unk0211bed4X mUnk_6c;
-    /* 007c */ s32 pad_7c[5];
-    /* 0090 */ u8 mUnk_90;
-    /* 0091 */ u8 pad_91[0x1];
-    /* 0092 */ s8 mUnk_92;
-    /* 0093 */ u8 pad_93[0x1];
-    /* 0094 */ s8 mUnk_94;
-    /* 0095 */ s8 mUnk_95;
-    /* 0096 */ u8 pad_96[0x2a];
-    /* 00c0 */ struct Unk0211bed4W mUnk_c0;
-    /* 00d0 */ s32 pad_d0[1777];
+    /* 00c0 */ struct Unk0211bed4X mUnk_c0;
+    /* 0114 */ s32 pad_114[1760];
     /* 1c94 */ s32 mUnk_1c94;
 };
 
-extern u8 data_0213183c;
-extern u8 data_02131840;
+extern u8 data_0213183c[];
+extern u8 data_02131840[];
 extern u8 data_0214b418[];
 extern u8 data_0214b42c[];
 extern u8 data_0214b440[];

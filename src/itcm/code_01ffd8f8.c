@@ -21,7 +21,7 @@ static inline u16 func_01ffd8f8_inline(u16 a0) {
     return (u32) (a0 * (u16) v1) >> 0x10;
 }
 
-static inline void func_01ffd8f8_inline2(struct Unk0203ec80J *a0, s32 a1, s32 a3, s32 a5) {
+static inline void func_01ffd8f8_inline2(struct Unk0203ec80J *a0, u32 a1, s32 a2, s16 a3) {
     s8 v7;
     s32 v8;
 
@@ -30,18 +30,16 @@ static inline void func_01ffd8f8_inline2(struct Unk0203ec80J *a0, s32 a1, s32 a3
         if (v8 == -1) {
             break;
         }
-        func_0208aa80(&a0->mUnk_95c, v8, a3, a5 < 0);
+        func_0208aa80(&a0->mUnk_95c, v8, a2, a3 < 0);
     }
 }
 
-// non-matching: frame, regs, order: sp #28 vs #20; a2 kept in a stack slot vs in fp; a5 loaded before the loop vs
-// inside it; 56 words differ (first +0x4)
 void func_01ffd8f8(struct Unk0203ec80J *a0, s32 a1, void *a2, s32 a3, s32 a4, s16 a5, s32 a6, s16 a7, s16 a8) {
     struct Unk020c95fcV *v1;
     s32 v3;
     s32 v10;
-    s16 *v11;
     s16 v12;
+    s16 *v11;
 
     v1 = &a0->mUnk_74[(s16) a1];
     func_020c95fc(v1, a2);
@@ -70,8 +68,8 @@ void func_01ffd8f8(struct Unk0203ec80J *a0, s32 a1, void *a2, s32 a3, s32 a4, s1
             break;
     }
     func_01ffd8f8_inline2(a0, a1, a3, a5);
-    v10 = ((s16(*)[6]) data_02139d94)[a1][0];
-    v11 = ((s16(*)[6]) data_02139d94)[a1];
+    v10 = data_02139d94[a1][0];
+    v11 = (s16 *) ((u8 *) data_02139d94 + a1 * 12);
     v12 = 0;
     if (v10 == -1) {
         return;

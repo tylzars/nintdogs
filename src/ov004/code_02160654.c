@@ -331,21 +331,32 @@ static inline s32 func_ov004_02160654_inline(u32 a0, u32 a1) {
                        : (a0 - 0x20 + (a1 - 0x20 << 5) << 1) + 0x1800;
 }
 
-// non-matching: regs, order: the inlined offset in r8 and v8 in r6 vs r6 and r8; the two halfwords of the compare in
-// r3, r2 vs r2, r3
+static inline s32 func_ov004_021609c0_inline(u32 a0, u32 a1) {
+    if (a0 < 0x20) {
+        if (a1 < 0x20) {
+            return a0 + (a1 << 5) << 1;
+        }
+        return (a0 + (a1 - 0x20 << 5) << 1) + 0x1000;
+    }
+    if (a1 < 0x20) {
+        return (a0 - 0x20 + (a1 << 5) << 1) + 0x800;
+    }
+    return (a0 - 0x20 + (a1 - 0x20 << 5) << 1) + 0x1800;
+}
+
+static inline u16 func_ov004_021609c0_inline2(s32 a0) {
+    return *(u16 *) ((u8 *) G2S_GetBG2ScrPtr() + a0);
+}
+
 s32 func_ov004_021609c0(u8 a0, u8 a1) {
-    s32 v7;
     s32 v8;
+    s32 v7;
     s32 v13;
-    s32 v10;
-    u16 v1;
 
     v7 = -1;
     for (v8 = 1; v8 < 5; v8++) {
-        v10 = func_ov004_02160654_inline(a0, a1);
-        v1 = *(u16 *) ((u8 *) G2S_GetBG2ScrPtr() + v10);
-
-        if ((data_ov004_0216e3c0->mUnk_c1a[6][v8] & 0x3ff) == (v1 & 0x3ff)) {
+        if ((data_ov004_0216e3c0->mUnk_c1a[6][v8] & 0x3ff) ==
+            (func_ov004_021609c0_inline2(func_ov004_021609c0_inline(a0, a1)) & 0x3ff)) {
             v7 = (s8) v8;
             v8 = 5;
         }

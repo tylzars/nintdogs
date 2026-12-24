@@ -73,26 +73,25 @@ void func_0204a4c0(struct Unk02025bfc *a0) {
     func_0202f9a0((struct Unk0200cf88 *) a0);
 }
 
-static inline struct Unk02027f7c *func_0204a34c_inline(struct Unk0200cf88 *a0, struct Unk02027f7c *a1) {
+static inline s32 func_0204a34c_inline(struct Unk0200cf88 *a0, struct Unk02027f7c *a1) {
     if (func_02028714(a0, 0, 1) != 0) {
-        return (struct Unk02027f7c *) 1;
+        return 1;
     }
     if (func_0203560c((struct Unk02027f7c *) a0, 0) != 0) {
-        return (struct Unk02027f7c *) 1;
+        return 1;
     }
     if (func_020354a8(a0, 0) != 0) {
-        return (struct Unk02027f7c *) 1;
+        return 1;
     }
     if (a1) {
         return 0;
     }
     func_0202f9a0(a0);
     func_02035fd8(a0);
-    return (struct Unk02027f7c *) 1;
+    return 1;
 }
 
-// non-matching: regs: 25 words differ (first +0x8); a0 in r5 vs r4, v1 in r4 vs r5
-struct Unk02027f7c *func_0204a34c(struct Unk0200cf88 *a0) {
+void func_0204a34c(struct Unk0200cf88 *a0) {
     struct Unk02027f7c *v1;
     struct Unk02027f7c *v2;
     s32 v4;
@@ -104,27 +103,24 @@ struct Unk02027f7c *func_0204a34c(struct Unk0200cf88 *a0) {
         func_0202706c((struct Unk0200cf88 *) v1, 0xe);
     }
     func_020358c8(a0);
-    v2 = func_0204a34c_inline(a0, v1);
-    if (v2 != 0) {
-        return v2;
+    if (func_0204a34c_inline(a0, v1) != 0) {
+        return;
     }
-    v1 = func_02036258(a0);
+    v2 = func_02036258(a0);
     if (a0->mUnk_fc > 0x190) {
         func_02035fd8(a0);
-        return func_0202fa5c(a0);
-    }
-    if (!v1) {
+        func_0202fa5c(a0);
+    } else if (!v2) {
         func_02035fd8(a0);
-        return func_0202f9a0(a0);
+        func_0202f9a0(a0);
+    } else {
+        v4 = a0->mUnk_468;
+        if (v4 == 1) {
+            func_02051f4c(a0, v2);
+        } else if (v4 >= 3) {
+            func_020517c0(a0, (struct Unk0200cf88 *) v2);
+        }
     }
-    v4 = a0->mUnk_468;
-    if (v4 == 1) {
-        return func_02051f4c(a0, v1);
-    }
-    if (v4 < 3) {
-        return (struct Unk02027f7c *) v4;
-    }
-    return func_020517c0(a0, (struct Unk0200cf88 *) v1);
 }
 
 void func_0204a27c(struct Unk0200cf88 *a0) {

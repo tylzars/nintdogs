@@ -119,15 +119,11 @@ static inline s32 func_ov006_0215f010_inline(s32 a0, s32 a1, s32 a2) {
     return a0 + func_ov006_0215f010_inline2(a1 - a0, a2);
 }
 
-// non-matching: regs: r6, r5 and r4 vs r4, r6 and r5 for the address of mUnk_2a0, the constant 0xb and the looked-up
-// pointer; 7 words differ (first +0x34)
 void func_ov006_0215f010(struct Unk02027e3c *a0) {
     struct Unk0200cf88 *v0 = (struct Unk0200cf88 *) a0;
     s16 v2;
     s32 v3;
     struct Unkov006_0215e870 *v1;
-    void *v4;
-    Vec3 *v5;
     struct Unkov006_0215e870 *v6;
     s32 v7;
     s32 v8;
@@ -143,14 +139,12 @@ void func_ov006_0215f010(struct Unk02027e3c *a0) {
     v2 = 0;
     v3 = 0x384000;
     if (data_0214da7c->mUnk_20[11].mUnk_02 > 0) {
-        v4 = &b0;
-        v5 = (Vec3 *) &v0->mUnk_2a0;
         do {
             v6 = func_0200c488(0xb, v2);
             if (v6 != 0) {
-                VEC_Subtract((Vec3 *) &v6->mUnk_08, v5, v4);
-                VEC_Subtract((Vec3 *) &data_0214da84->mUnk_74, (Vec3 *) &v0->mUnk_2a0, (Vec3 *) ((s32) b12));
-                if (func_02009f28(v4, (struct Unk0206ab00 *) (b12)) != 0) {
+                VEC_Subtract((Vec3 *) &v6->mUnk_08, (Vec3 *) &((struct Unk0200cf88 *) a0)->mUnk_2a0, &b0);
+                VEC_Subtract((Vec3 *) &data_0214da84->mUnk_74, (Vec3 *) &v0->mUnk_2a0, (Vec3 *) b12);
+                if (func_02009f28((void *) &b0, (struct Unk0206ab00 *) (b12)) != 0) {
                     v7 = b0.z;
                     v8 = b0.x;
                     v9 = (s64) v7 * v7;

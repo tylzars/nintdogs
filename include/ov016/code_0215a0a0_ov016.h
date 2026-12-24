@@ -2,20 +2,7 @@
 
 #include "types.h"
 
-struct Unkov016_0215a4f0Y;
-struct Unkov016_0215a4f0Z;
 struct Unkov016_0215b260B;
-
-struct Unkov016_0215a4f0Z {
-    /* 0 */ u8 pad_00[0x2];
-};
-
-struct Unkov016_0215a4f0Y {
-    /* 000 */ struct Unkov016_0215a4f0Z mUnk_00[2];
-    /* 004 */ u16 mUnk_04[1664];
-    /* d04 */ s32 mUnk_d04;
-    /* d08 */ s32 mUnk_d08;
-};
 
 struct Unkov016_0215b260B {
     /* 000 */ s32 *mUnk_00;

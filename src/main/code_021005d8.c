@@ -29,7 +29,6 @@
 #include "main/code_02103240.h"
 #include "screen_data_unpack.h"
 
-// non-matching: frame, regs, order: 170 words differ (first +0x3c)
 void func_021005d8(struct Unk020ffcb4 *a0) {
     s16 *v1;
     struct Unk020ffcb4C *v2;
@@ -43,22 +42,21 @@ void func_021005d8(struct Unk020ffcb4 *a0) {
     s32 v10;
     s32 v11;
     void *v12;
-    s32 v13;
     s32 v21;
-    u16 *v22;
     s32 v23;
     s32 v24;
     s32 v25;
     s32 v26;
     s32 v27;
-    s32 v30;
+    u16 *v22;
     s32 v31;
     s32 v32;
     void *v33;
     struct Unk020c7b00 *v34;
     s32 v35;
-    s32 v36;
+    s32 v30;
     struct Unk020cf098 *v37;
+    s32 v36;
     void *v38;
     s32 v39;
     s32 v40;
@@ -113,12 +111,9 @@ void func_021005d8(struct Unk020ffcb4 *a0) {
     do {
         v12 = func_02099ff0(v11);
         if (v12 != 0) {
-            v13 = a0->mUnk_00;
+            a0->mUnk_00++;
         }
         v11++;
-        if (v12 != 0) {
-            a0->mUnk_00 = v13 + 1;
-        }
     } while (v11 < 3);
     b38 = data_0214572c;
     v21 = 0;
@@ -140,9 +135,9 @@ void func_021005d8(struct Unk020ffcb4 *a0) {
     }
     b32 = data_02145714;
     a0->mUnk_954[2] = -1;
-    v30 = 0;
     a0->mUnk_954[1] = a0->mUnk_954[2];
     a0->mUnk_954[0] = a0->mUnk_954[1];
+    v30 = 0;
     if (a0->mUnk_00 > 0) {
         v31 = 0;
         do {
@@ -159,9 +154,9 @@ void func_021005d8(struct Unk020ffcb4 *a0) {
     }
     for (v36 = 0; v36 < 3; v36++) {
         v37 = func_020d049c((s16) v36);
-        v38 = func_01ffdb08((s16) v36);
+        v38 = func_01ffdb08((s16) (s32) v36);
         if (v37 != 0 && v37->mUnk_00 != 0xffff &&
-            (v38 == 0 || func_020449c4((s16) v36) != 0 || func_02033ed0(v38) != 0)) {
+            (v38 == 0 || func_020449c4((s16) (u32) v36) != 0 || func_02033ed0(v38) != 0)) {
             a0->mUnk_95a[v36] = v37->mUnk_06;
         } else {
             a0->mUnk_95a[v36] = -1;
@@ -187,7 +182,7 @@ void func_021005d8(struct Unk020ffcb4 *a0) {
     func_020f9614(0);
     for (v50 = 0; v50 < 3; v50++) {
         v51 = func_01ffdb08((s16) v50);
-        if (v51 != 0 && func_020449c4((s16) v50) == 0) {
+        if (v51 != 0 && func_020449c4((s16) (s32) v50) == 0) {
             a0->mUnk_960[v50] = func_020280c8(v51);
         } else {
             a0->mUnk_960[v50] = -1;

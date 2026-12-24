@@ -280,8 +280,6 @@ void func_0202d3cc(void *a0) {
     }
 }
 
-// non-matching: size: 8 bytes smaller (0x5dc vs 0x5e4); the switch value in lr vs r4; cmp lr vs ldrsh r2 and cmp r2 for
-// mUnk_f0 in cases 2 and 3
 s32 func_0202cde8(void *a0, s32 a1, struct Unk0202a610 *a2, s32 a3) {
     struct Unk02027f7c *v1 = a0;
     s32 v2;

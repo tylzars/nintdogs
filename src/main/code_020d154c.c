@@ -89,8 +89,7 @@ void func_020d218c(void) {
     }
 }
 
-// non-matching: regs, sched: mvn r1 vs mvn r0 at +0xc0; r7 vs r3 for the counters of the 0xc8 and 0x14 loops; asr
-// before vs after swpb in both
+// non-matching: regs: the -1 mask in r1 and the first masked word in r0 vs r0 and r1 (+0xc0)
 void func_020d1db0(struct Unk020d154c *a0, s32 a1) {
     s32 v1;
     void *v2;
@@ -188,15 +187,12 @@ void func_020d1db0(struct Unk020d154c *a0, s32 a1) {
                 }
             }
             v17 = v3->mUnk_248;
-            v18 = 0;
             v19 = 0;
-            do {
+            for (v18 = 0; v18 < 0xc8; v18++, v17++) {
                 v17->mUnk_00 = -1;
                 v17->mUnk_02 = -1;
-                v18++;
                 v17->mUnk_03 = v19;
-                v17++;
-            } while (v18 < 0xc8);
+            }
             b6.mUnk_00 = 2;
             b6.mUnk_02 = v19;
             func_020cf19c(&b6, 1);
@@ -225,15 +221,12 @@ void func_020d1db0(struct Unk020d154c *a0, s32 a1) {
                     v24++;
                 } while (v24 < v25);
             }
-            v28 = 0;
             v29 = v3->mUnk_568;
             v19 = 0;
-            do {
+            for (v28 = 0; v28 < 0x14; v28++, v29++) {
                 v29->mUnk_0e = v19;
-                v28++;
                 v29->mUnk_0f = -1;
-                v29++;
-            } while (v28 < 0x14);
+            }
             return;
         case 4:
             v4 = v2;

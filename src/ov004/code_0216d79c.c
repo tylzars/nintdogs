@@ -61,15 +61,14 @@ static inline s32 func_ov004_0216da84_inline2(s32 a0, s32 a1) {
     return (v1 + 0x800) >> 12;
 }
 
-// non-matching: regs: 12 words differ (first +0x64); r8 vs r6; r6 vs r5; r5 vs r8
 void func_ov004_0216da84(s32 a0, MtxFx43 *a1, s32 a2) {
     struct Unk02027418 *v1;
     struct Unk02027b28 *v2;
     s32 v3;
-    s32 v4;
-    u16 v6;
+    enum { func_ov004_0216da84_enum } v4;
     u16 v7;
-    u16 v8;
+    u16 v6;
+    s32 v8;
     Vec3 b0;
     MtxFx43 b12;
     MtxFx43 b60;
@@ -96,10 +95,15 @@ void func_ov004_0216da84(s32 a0, MtxFx43 *a1, s32 a2) {
                   0x80000000000LL) >>
                  44);
     v6 = ((s64) func_020682a4(b0.x, b0.z) * 0x28be60db9391LL + 0x80000000000LL) >> 44;
-    v8 = b0.y > 0 ? -v6 : v6;
+    if (b0.y > 0) {
+        v8 = -v6;
+    } else {
+        v8 = v6;
+    }
     MTX_RotX43_(&b132, data_02124e64->mUnk_00[v7 >> 4 << 1], data_02124e64->mUnk_00[(v7 >> 4 << 1) + 1]);
     MTX_RotY43_(&b180, data_02124e64->mUnk_00[v6 >> 4 << 1], data_02124e64->mUnk_00[(v6 >> 4 << 1) + 1]);
-    MTX_RotZ43_((u8 *) &b228, data_02124e64->mUnk_00[v8 >> 4 << 1], data_02124e64->mUnk_00[(v8 >> 4 << 1) + 1]);
+    MTX_RotZ43_((u8 *) &b228, data_02124e64->mUnk_00[(u16) v8 >> 4 << 1],
+                data_02124e64->mUnk_00[((u16) v8 >> 4 << 1) + 1]);
     func_01ff810c(&b132, &b180, &b12);
     func_01ff810c(&b228, &b12, &b12);
     MTX_Scale43_((u8 *) &b60, v4, v4, MUL_FIXED12_ROUNDED_S64(v3, 0x800));

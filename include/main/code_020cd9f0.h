@@ -99,7 +99,7 @@ struct Unk020ce674 *func_020ce5fc(void);
 s64 func_020ce618(void);
 void func_020ce660(void);
 s32 func_020ce664();
-void func_020ce668(void);
+void func_020ce668();
 s32 func_020ce66c(void);
 void func_020ce674(s32 a0);
 s32 func_020ce6b4(void);

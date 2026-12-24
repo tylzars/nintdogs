@@ -32,7 +32,6 @@
 
 void func_ov012_0215a790(void) {}
 
-// non-matching: regs, order: 7 words differ (first +0x14)
 struct Unk02004270Z *func_ov012_0215a6a0(struct Unk0207d42cB **a0) {
     s32 v1;
     struct Unk02005e08 b16;
@@ -40,8 +39,8 @@ struct Unk02004270Z *func_ov012_0215a6a0(struct Unk0207d42cB **a0) {
     func_02005e08(&b16);
     b16.mUnk_02 = 0x17;
     b16.mUnk_08 = 0;
-    b16.mUnk_0e = 4;
     b16.mUnk_06 = 1;
+    b16.mUnk_0e = 4;
     b16.mUnk_0a = 1;
     b16.mUnk_16 = 3;
     b16.mUnk_18 = 0x10;
@@ -191,45 +190,37 @@ void func_ov012_0215a308(void) {
     }
 }
 
-// non-matching: size, frame: 4 bytes smaller (0xdc vs 0xe0); 25 words differ (first +0x0)
-void func_ov012_0215a228(void) {
-    struct Unk02006cb4 *v1;
-    struct Unk02006cb4 *v2;
-    struct Unkov012_0215a7c0B **v3;
-    s32 v4;
-    struct Unkov012_0215a7c0B *v5;
-    struct Unkov012_0215a7c0B *v6;
-    struct Unk0214d624 *v7;
-    s32 v8;
-    struct Unkov012_0215a228Z b0;
+static inline void func_ov012_0215a228_inline(struct Unk02006cb4 *a0) {
+    vu32 v1;
 
+    a0->mUnk_02 = 0;
+    v1 = 0xc0;
+    MIi_CpuClear32(v1, a0->mUnk_04, a0->mUnk_00 << 3);
+}
+
+static inline void func_ov012_0215a228_inline2(void) {
     func_020ca618(data_ov012_0215a7c0->mUnk_00);
-    v1 = data_ov012_0215a7c0->mUnk_1c;
-    v1->mUnk_02 = 0;
-    b0.mUnk_08 = 0xc0;
-    MIi_CpuClear32(b0.mUnk_08, v1->mUnk_04, v1->mUnk_00 << 3);
-    v2 = data_ov012_0215a7c0->mUnk_20;
-    v2->mUnk_02 = 0;
-    b0.mUnk_0c = 0xc0;
-    MIi_CpuClear32(b0.mUnk_0c, v2->mUnk_04, v2->mUnk_00 << 3);
+    func_ov012_0215a228_inline(data_ov012_0215a7c0->mUnk_1c);
+    func_ov012_0215a228_inline(data_ov012_0215a7c0->mUnk_20);
     func_020edc68();
-    v3 = &data_ov012_0215a7c0;
-    if ((data_0214d624.mUnk_02 & 1) != 0) {
-        v4 = 1;
+}
+
+static inline void func_ov012_0215a228_inline3(void) {
+    s32 v1;
+    u8 b0[6];
+
+    func_ov012_0215a228_inline2();
+    data_ov012_0215a7c0->mUnk_0c = data_0214d624.mUnk_02 & 1 ? 1 : 0;
+    if (data_ov012_0215a7c0->mUnk_0c != 0) {
+        v1 = data_0214d624.mUnk_01;
+        data_ov012_0215a7c0->mUnk_10 = data_0214d624.mUnk_00;
+        data_ov012_0215a7c0->mUnk_14 = v1;
     }
-    v5 = *v3;
-    if ((data_0214d624.mUnk_02 & 1) == 0) {
-        v4 = 0;
-    }
-    v5->mUnk_0c = v4;
-    v6 = *v3;
-    if (v6->mUnk_0c != 0) {
-        v7 = &data_0214d624;
-        v8 = v7->mUnk_01;
-        v6->mUnk_10 = v7->mUnk_00;
-        (*v3)->mUnk_14 = v8;
-    }
-    OS_GetMacAddress(&b0);
+    OS_GetMacAddress(b0);
+}
+
+void func_ov012_0215a228(void) {
+    func_ov012_0215a228_inline3();
 }
 
 void func_ov012_0215a208(void) {
@@ -238,49 +229,15 @@ void func_ov012_0215a208(void) {
     func_020ed7b8();
 }
 
-// non-matching: pool, regs, order: 37 words differ (first +0x1c)
-void func_ov012_0215a0a0(void) {
+s32 func_ov012_0215a0a0(void) {
     s32 v1;
-    void *v2;
-    struct Unk02006cb4 *v3;
-    struct Unk02006cb4 *v4;
-    s32 v5;
-    struct Unkov012_0215a7c0B *v6;
-    struct Unkov012_0215a7c0B *v7;
-    s32 v8;
-    u8 b0[20];
 
     v1 = 1;
     func_ov012_0215a308();
     func_02003de8(0x1e);
-    v2 = b0;
     do {
         func_0200412c();
-        func_020ca618((struct Unk02159e2c *) data_ov012_0215a7c0->mUnk_00);
-        v3 = data_ov012_0215a7c0->mUnk_1c;
-        v3->mUnk_02 = 0;
-        *(s32 *) (b0 + 8) = 0xc0;
-        MIi_CpuClear32(*(s32 *) (b0 + 8), v3->mUnk_04, v3->mUnk_00 << 3);
-        v4 = data_ov012_0215a7c0->mUnk_20;
-        v4->mUnk_02 = 0;
-        *(s32 *) (b0 + 0xc) = 0xc0;
-        MIi_CpuClear32(*(s32 *) (b0 + 0xc), v4->mUnk_04, v4->mUnk_00 << 3);
-        func_020edc68();
-        if ((data_0214d624.mUnk_02 & 1) != 0) {
-            v5 = 1;
-        }
-        v6 = data_ov012_0215a7c0;
-        if ((data_0214d624.mUnk_02 & 1) == 0) {
-            v5 = 0;
-        }
-        v6->mUnk_0c = v5;
-        v7 = data_ov012_0215a7c0;
-        if (v7->mUnk_0c != 0) {
-            v8 = *((u8 *) &data_0214d624 + 1);
-            v7->mUnk_10 = *((u8 *) &data_0214d624);
-            data_ov012_0215a7c0->mUnk_14 = v8;
-        }
-        OS_GetMacAddress(v2);
+        func_ov012_0215a228_inline3();
         if (func_02003a00() != 0 && (u16) (data_0214d5fc.mUnk_00 & 8) != 0) {
             v1 = 0;
         }
@@ -299,5 +256,6 @@ void func_ov012_0215a0a0(void) {
     func_020cbd60();
     func_02004270();
     func_02006894();
-    *(&data_ov012_0215a7c0) = 0;
+    data_ov012_0215a7c0 = 0;
+    return 0;
 }

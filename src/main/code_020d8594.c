@@ -143,21 +143,21 @@ void func_020d8e9c(void) {
     v1->mUnk_1c = 0;
 }
 
-// non-matching: size: 4 bytes smaller (0x40 vs 0x44); 8 words differ (first +0x0)
 s32 func_020d8e58(void) {
     s16 v1;
     struct Unk020d9938C *v2;
+    s32 v3;
 
-    v1 = 0;
     v2 = &data_02159e7c->mUnk_20;
-    do {
+    v3 = -1;
+    for (v1 = 0; v1 < 3; v1++) {
         if ((v2->mUnk_00 & 4) != 0) {
-            return v1;
+            v3 = v1;
+            break;
         }
-        v1++;
         v2++;
-    } while (v1 < 3);
-    return -1;
+    }
+    return v3;
 }
 
 void func_020d8e44(void) {
@@ -380,7 +380,7 @@ struct Unk02159e78B **func_020d8a2c(void) {
     return &data_02159e78;
 }
 
-// non-matching: regs: 4 words differ (first +0x40)
+// non-matching: regs: r0 then r1 set vs r1 then r0 before both func_020ca3a8 calls; 4 words differ
 void func_020d890c(struct Unk0207d42cB **a0) {
     struct Unk0207836c *v1;
     struct Unk02159e78B *v2;

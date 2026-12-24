@@ -20,8 +20,11 @@
 #include "sound_archive_open_and_lookup.h"
 #include "sound_heap_allocation_and_levels.h"
 
-// non-matching: pool, regs, order: -1 in r1 and &data_02154300 in r0 vs -1 in r3 and the address in r1 at +0x98 (9
-// words differ)
+static inline void func_0208bad4_inline(struct Unk0208bad4V *a0) {
+    a0->mUnk_32 = 0;
+    a0->mUnk_3c = -1;
+}
+
 s32 func_0208bad4(struct Unk0208bad4Y *a0, s32 a1) {
     struct Unk0208bad4X *v1;
     struct Unk02154300 *v2;
@@ -30,7 +33,6 @@ s32 func_0208bad4(struct Unk0208bad4Y *a0, s32 a1) {
     s32 v5;
     s32 v7;
     void *v8;
-    struct Unk0208bad4V *v9;
     struct Unk02140fe8 *v10;
     s16 *v11;
     s32 v12;
@@ -75,9 +77,7 @@ s32 func_0208bad4(struct Unk0208bad4Y *a0, s32 a1) {
                 v8 = data_0215422c.mUnk_00;
                 v30 = (s32) data_0213ce98;
                 func_0208927c(2);
-                v9 = (struct Unk0208bad4V *) (&data_02154350);
-                v9->mUnk_32 = 0;
-                v9->mUnk_3c = -1;
+                func_0208bad4_inline((struct Unk0208bad4V *) &data_02154350);
                 data_02154300.mUnk_00 = a1;
                 v3->mUnk_58 = -1;
                 InitFile((FSFile *) (&b12));

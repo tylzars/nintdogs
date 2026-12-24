@@ -16,12 +16,9 @@
 
 void func_ov021_0215a6ec(void) {}
 
-// non-matching: size: 4 bytes larger (0xcc vs 0xc8); 18 words differ (first +0x38)
 struct Unkov021_0215a4b4V *func_ov021_0215a624(void *a0) {
     struct Unkov021_0215a4b4V *v1;
     s32 v2;
-    struct Unkov021_0215a624Z *v3;
-    s32 v4;
 
     v1 = func_020038a8(a0, 0x4c);
     v1->mUnk_00[0].mUnk_00 = 1;
@@ -33,14 +30,9 @@ struct Unkov021_0215a4b4V *func_ov021_0215a624(void *a0) {
     v1->mUnk_18 = NNS_G2dGetCellDataByIdx(v1->mUnk_0c, 3);
     v1->mUnk_1c[0].mUnk_00 = 0x80000;
     v1->mUnk_1c[0].mUnk_04 = 0x60000;
-    v2 = 0;
-    do {
-        v3 = &v1->mUnk_00[v2];
-        v2++;
-        v4 = v1->mUnk_1c[0].mUnk_04;
-        *(s32 *) ((u8 *) v3 + 0x24) = v1->mUnk_1c[0].mUnk_00;
-        *(s32 *) ((u8 *) v3 + 0x28) = v4;
-    } while (v2 < 5);
+    for (v2 = 0; v2 < 5; v2++) {
+        (&v1->mUnk_1c[1])[v2] = v1->mUnk_1c[0];
+    }
     return v1;
 }
 
@@ -78,11 +70,10 @@ void func_ov021_0215a4b4(void) {
     func_020058f0();
 }
 
-// non-matching: size, frame: 16 bytes larger (0x108 vs 0xf8); 56 words differ (first +0x0)
 void func_ov021_0215a3bc(struct Unkov021_0215a3bc *a0, struct Unkov021_0215a3bcB *a1, struct Unkov021_0215a3bcC *a2,
                          s32 a3) {
-    s32 v1;
     s32 v2;
+    s32 v1;
     struct Unkov021_0215a3bcD *v3;
     s32 v4;
     s32 v5;
@@ -95,9 +86,9 @@ void func_ov021_0215a3bc(struct Unkov021_0215a3bc *a0, struct Unkov021_0215a3bcB
     if (a3 > 0) {
         do {
             if (v2 > 0) {
-                v3 = &a2->mUnk_00[v2];
-                v4 = *(s32 *) ((u8 *) v3 - 8) - a2->mUnk_00[v2].mUnk_00;
-                v5 = *(s32 *) ((u8 *) v3 - 4) - v3->mUnk_04;
+                v3 = &a2->mUnk_00[(u32) v2];
+                v4 = v3[-1].mUnk_00 - a2->mUnk_00[v2].mUnk_00;
+                v5 = v3[-1].mUnk_04 - v3->mUnk_04;
             } else {
                 v4 = a1->mUnk_00 - a2->mUnk_00[0].mUnk_00;
                 v5 = a1->mUnk_04 - a2->mUnk_00[0].mUnk_04;
@@ -126,14 +117,11 @@ static inline void func_ov021_0215a1b0_inline(struct Unk02006c04 *a0) {
     MIi_CpuClear32(v1, (void *) a0->mUnk_04, a0->mUnk_00 << 3);
 }
 
-// non-matching: size, frame: add r2, r3, #8 vs add r2, r3, ip, lsl #3 at +0x168; add r2, r2, #8 at +0x184 vs no add; 4
-// bytes larger
 void func_ov021_0215a1b0(void) {
     struct Unkov021_0215a3bcB b8;
     struct Unkov021_0215a3bc b16;
     s32 v1;
     struct Unkov021_0215a4b4V *v2;
-    struct Unkov021_0215a624Z *v3;
     s32 v4;
     s32 v5;
 
@@ -171,8 +159,7 @@ void func_ov021_0215a1b0(void) {
         }
         v2 = data_ov021_0215a740;
         for (v1 = 1; v1 < 5; v1++) {
-            v3 = &v2->mUnk_00[v1];
-            *(struct Unkov021_0215a624Z *) ((u8 *) v3 + 0x24) = *(struct Unkov021_0215a624Z *) ((u8 *) v3 + 0x1c);
+            (&v2->mUnk_1c[1])[v1] = v2->mUnk_1c[v1];
         }
         v2->mUnk_1c[1] = *(struct Unkov021_0215a624Z *) &b8;
     }

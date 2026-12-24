@@ -20,7 +20,6 @@
 
 void func_020af38c(void) {}
 
-// non-matching: size, frame: 12 bytes larger (0x104 vs 0xf8); 30 words differ (first +0x4)
 void func_020af294(struct Unk020aef68 *a0) {
     struct Unk020aef68B *v1;
     s16 v2;
@@ -40,7 +39,7 @@ void func_020af294(struct Unk020aef68 *a0) {
     b12.y = 0;
     for (v2 = 0; v2 < 11; v2++) {
         VEC_Subtract(&b12, &b0, &b24);
-        func_01ff832c((v2 << 0xc) / 11, &b24, &b0, &v1->mUnk_00[v2]);
+        func_01ff832c((s32) ((u32) v2 << 0xc) / 11, &b24, &b0, &v1->mUnk_00[v2]);
         v1->mUnk_84[v2].x = 0;
         v1->mUnk_84[v2].y = 0;
         v1->mUnk_84[v2].z = 0;
@@ -71,21 +70,21 @@ void func_020af22c(struct Unk020aef68 *a0) {
     }
 }
 
-// non-matching: size, frame: 8 bytes smaller (0x1f8 vs 0x200); 37 words differ (first +0x2c)
+// non-matching: regs: the s16 counter in r8 and the mUnk_00 pointer in sl vs the counter in sl and the pointer in r8;
+// 10 words differ (first +0x6c)
 void func_020af02c(struct Unk020aef68 *a0) {
     struct Unk020aef68 *v1;
     s16 v2;
     struct Unk020aef68B *v3;
     s32 v4;
     s32 v5;
-    Vec3 *v6;
     s32 v7;
     s32 v8;
+    Vec3 *v13;
     void *v9;
     s16 v10;
     Vec3 *v11;
     Vec3 *v12;
-    Vec3 *v13;
     s32 v14;
     struct Unk020b2188 *v15;
     s32 v16;
@@ -101,16 +100,17 @@ void func_020af02c(struct Unk020aef68 *a0) {
     v3 = a0->mUnk_214;
     v4 = 0x21;
     v5 = 1;
-    v6 = &b48;
     v7 = 0;
     v8 = 0x800;
     do {
         v9 = func_01ffdb08(v2);
         if (v2 != v1->mUnk_98 && v9 != 0 && func_02034c74(v9) != 0) {
             v10 = 1;
-            v11 = &v3->mUnk_84[1];
+            v11 = v3->mUnk_84;
+            v11++;
             v12 = v11;
-            v13 = &v3->mUnk_00[1];
+            v13 = v3->mUnk_00;
+            v13++;
             do {
                 v14 = func_02027528(v9);
                 func_020275e0(v9, &b24);
@@ -124,14 +124,14 @@ void func_020af02c(struct Unk020aef68 *a0) {
                     v13[11].y = (s32) ((((s64) v18 << 0xb) + 0x800) >> 12);
                     v19 = v11->z;
                     v13[11].z = (s32) ((((s64) v19 << 0xb) + 0x800) >> 12);
-                    func_02027540(v9, (struct Unk0206ab00 *) v6);
+                    func_02027540(v9, (struct Unk0206ab00 *) &b48);
                     b48.y = v7;
                     b48.x = b48.x >> 2;
                     b48.z = b48.z >> 2;
-                    VEC_Add(v12, v6, v6);
-                    if (VEC_Mag(v6) > data_0213ebb4) {
+                    VEC_Add(v12, &b48, &b48);
+                    if (VEC_Mag(&b48) > data_0213ebb4) {
                         func_0202706c(v9, v4);
-                        func_020274b8(v9, (struct Unk0206ab00 *) v6);
+                        func_020274b8(v9, (struct Unk0206ab00 *) &b48);
                         v3->mUnk_118[v2] = v5;
                     }
                 }
@@ -145,23 +145,24 @@ void func_020af02c(struct Unk020aef68 *a0) {
     } while (v2 < 3);
 }
 
-// non-matching: size: 4 bytes smaller (0xc0 vs 0xc4); 19 words differ (first +0x10)
+static inline s32 func_020aef68_inline(Vec3 *a0, Vec3 *a1) {
+    enum { func_020aef68_enum } v1;
+    const Vec3 *v2;
+
+    v1 = (s32) &a0[2];
+    v2 = &a1[2];
+    return ((const Vec3 *) v1)->y <= data_0213ebb0 && VEC_Mag(v2) > data_0213ebb4;
+}
+
 void func_020aef68(struct Unk020aef68 *a0) {
     struct Unk020aef68B *v1;
-    Vec3 *v2;
-    Vec3 *v7;
     s32 v3;
     s16 v4;
     s32 v5;
     void *v6;
 
     v1 = a0->mUnk_214;
-    v7 = v1->mUnk_00;
-    v2 = v1->mUnk_84;
-    v3 = 0;
-    if (v7[2].y <= data_0213ebb0 && VEC_Mag(&v2[2]) > data_0213ebb4) {
-        v3 = 1;
-    }
+    v3 = func_020aef68_inline(v1->mUnk_00, v1->mUnk_84);
     if (v1->mUnk_108 == 0 && v3 != 0) {
         v4 = 0;
         v5 = 0;

@@ -8,28 +8,23 @@
 #include "main/code_020042d8.h"
 #include "thread_creation_and_scheduling.h"
 
-// non-matching: size: 8 bytes smaller (0x10c vs 0x114); 17 words differ (first +0x8)
+// non-matching: regs, sched: mov r3 and two str at +0x10 vs a str first; str r3 and str r1 at +0x2c after ldr r0 vs
+// before
 void func_020652b4(void) {
     struct Unk0214ec20 *const v1 = &gAccessState;
-    s32 v2;
-    CardCommandArg *v3;
-    s32 v4;
     s32 v5;
-    void *v6;
+    volatile u32 b8;
 
     v1->mUnk_08 = -3;
     v1->mUnk_0c = 0;
-    v2 = 0;
-    v3 = &data_0214ea80;
-    v4 = 0;
+    b8 = 0;
     v1->mUnk_14 = 0;
-    v1->mUnk_00 = v3;
-    MIi_CpuClearFast(v4, v3, 0x40);
+    v1->mUnk_00 = &data_0214ea80;
+    MIi_CpuClearFast(b8, &data_0214ea80, 0x40);
     func_0208022c(&data_0214ea80, 0x40);
     v5 = func_02080724();
     OS_SetProtectionRegion2(0);
-    v6 = (void *) (*(vu16 *) 0x27ffc40 == 2 ? 0x23fe940 : 0x27ffe00);
-    MI_CpuCopy8(v6, data_0214eac0, 0x160);
+    MI_CpuCopy8((void *) (*(vu16 *) 0x27ffc40 == 2 ? 0x23fe940 : 0x27ffe00), data_0214eac0, 0x160);
     OS_SetProtectionRegion2(v5);
     v1->mUnk_10 = 0;
     v1->mUnk_d4 = 0;

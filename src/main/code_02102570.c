@@ -141,7 +141,10 @@ void func_02102dd4(s32 a0, s32 a1, s32 a2) {
     data_02159eb4->mUnk_283c[a0][a1].mUnk_04 = a2;
 }
 
-// non-matching: regs: 5 words differ (first +0x78)
+static inline s32 func_02102d24_inline(s32 a0, struct Unk02102d24W *a1) {
+    return (a1->mUnk_04 & ~0xf000) | a0;
+}
+
 struct Unk02102d24W *func_02102d24(s32 a0, s32 a1, s32 a2) {
     struct Unk02102c34X *v1;
     s32 v2;
@@ -158,10 +161,11 @@ struct Unk02102d24W *func_02102d24(s32 a0, s32 a1, s32 a2) {
     if (v3 <= 0) {
         return v4;
     }
-    v6 = (a2 & 0xf) << 0xc;
+    v6 = a2 & 0xf;
+    v6 <<= 0xc;
     do {
         v5++;
-        v4->mUnk_04 = (v4->mUnk_04 & ~0xf000) | v6;
+        v4->mUnk_04 = func_02102d24_inline(v6, v4);
         v4++;
     } while (v5 < v3);
     return v4;
@@ -227,141 +231,93 @@ s32 func_02102bc0(s32 a0, void *a1, s32 a2) {
     return v1;
 }
 
-// non-matching: regs, order: 16 words differ (first +0x28)
+// non-matching: regs: the data word at +0x3c in r2 and the index at +0x44 in r1 vs r1 and r2; the add at +0x70 takes
+// the offset first vs the data word first
 void func_02102aec(s32 a0, u16 *a1, s32 a2) {
     u16 *v1;
-    s32 v3;
-    struct Unk02102c34X *v4;
+    s32 v2;
+    struct Unk02102c34X *v3;
+    s32 v4;
     s32 v5;
-    s32 v6;
-    struct Unk02102d24W *v7;
-    s32 v8;
-    s32 v9;
+    struct Unk02102d24W *v6;
+    s32 v7;
 
-    v1 = a1;
-    if (*v1 == 0xffff) {
+    if (*a1 == 0xffff) {
         return;
     }
-    v3 = (a2 & 0xf) << 0xc;
+    v1 = a1;
+    v2 = a2 & 0xf;
+    v2 <<= 0xc;
     do {
-        v4 = &data_02159eb4->mUnk_1dec[a0];
-        v5 = v4->mUnk_08->mUnk_0c[*v1].mUnk_00;
-        v6 = GetLayoutEntryRecordCount(v4->mUnk_0c, v5);
-        v7 = GetLayoutEntryFirstRecord(data_02159eb4->mUnk_1dec[a0].mUnk_0c, v5);
-        v8 = 0;
-        if (v6 > 0) {
+        v3 = &data_02159eb4->mUnk_1dec[a0];
+        v5 = v3->mUnk_08->mUnk_0c[*v1].mUnk_00;
+        v4 = GetLayoutEntryRecordCount(v3->mUnk_0c, v5);
+        v6 = GetLayoutEntryFirstRecord(data_02159eb4->mUnk_1dec[a0].mUnk_0c, v5);
+        v7 = 0;
+        if (v4 > 0) {
             do {
-                v8++;
-                v7->mUnk_04 = (v7->mUnk_04 & ~0xf000) | v3;
                 v7++;
-            } while (v8 < v6);
+                v6->mUnk_04 = func_02102d24_inline(v2, v6);
+                v6++;
+            } while (v7 < v4);
         }
-        v1++;
-        v9 = *v1;
-    } while (v9 != 0xffff);
+    } while (*++v1 != 0xffff);
 }
 
-// non-matching: size: 12 bytes larger (0x6c vs 0x60); 18 words differ (first +0x4)
-void func_02102a8c(s32 a0, void *a1, s32 a2, s32 a3) {
+void func_02102a8c(s32 a0, void *a1, s16 a2, s16 a3) {
     struct Unk020fbf44B *v1;
-    s32 v2;
-    u16 *v5;
+    u16 *v2;
 
-    v5 = a1;
-    if (*v5 == 0xffff) {
+    if (*(u16 *) a1 == 0xffff) {
         return;
     }
+    v2 = a1;
     do {
-        v1 = &data_02159eb4->mUnk_283c[a0][*v5];
+        v1 = &data_02159eb4->mUnk_283c[a0][*v2];
         v1->mUnk_06 = a2;
         v1->mUnk_08 = a3;
-        v5++;
-        v2 = *v5;
-    } while (v2 != 0xffff);
+    } while (*++v2 != 0xffff);
 }
 
-// non-matching: size: 4 bytes smaller (0x6c vs 0x70); 17 words differ (first +0x4)
 void func_02102a1c(s32 a0, void *a1, s32 a2, s32 a3) {
-    s16 v1;
-    s16 v2;
-    struct Unk020fbf44B *v3;
-    s32 v4;
-    u16 *v5;
+    struct Unk020fbf44B *v1;
+    u16 *v2;
 
-    v5 = a1;
-    if (*v5 == 0xffff) {
+    if (*(u16 *) a1 == 0xffff) {
         return;
     }
-    v1 = a2;
-    v2 = a3;
+    v2 = a1;
     do {
-        v3 = &data_02159eb4->mUnk_283c[a0][*v5];
-        v3->mUnk_0a = v1;
-        v3->mUnk_0c = v2;
-        v5++;
-        v4 = *v5;
-    } while (v4 != 0xffff);
+        v1 = &data_02159eb4->mUnk_283c[a0][*v2];
+        v1->mUnk_0a = a2;
+        v1->mUnk_0c = a3;
+    } while (*++v2 != 0xffff);
 }
 
-// non-matching: size, frame: 36 bytes larger (0x15c vs 0x138); 56 words differ (first +0x0); push with fp vs push
-// without fp
+static inline s32 func_021028e4_inline(RectTable *a0, s32 a1, s32 a2, s32 a3) {
+    Unk02055a0cEntry *v2;
+    s32 v3;
+    s32 v4;
+    s32 v5;
+    s32 v6;
+
+    for (v2 = &a0->mUnk_08[a1]; a1 < RectTableGetCount(a0); a1++, v2++) {
+        v3 = func_02085ca0(v2->mUnk_00, v2->mUnk_04);
+        v4 = func_02085c58(v2->mUnk_02, v2->mUnk_05);
+        v5 = v3 + v2->mUnk_04;
+        v6 = v4 + v2->mUnk_05;
+        if (v3 <= a2 && a2 <= v5 && v4 <= a3 && a3 <= v6) {
+            return a1;
+        }
+    }
+    return -1;
+}
+
+// non-matching: size, frame: the frame holds fp and sp moves around the two struct arguments vs sub sp #4 only; 16
+// bytes larger (0x148 vs 0x138)
 s32 func_021028e4(s32 a0, s32 a1, s32 a2, s32 a3) {
     s32 v1;
     s32 v2;
-    RectTable *v3;
-    Unk02055a0cEntry *v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-
-    v1 = a1;
-    v2 = 0;
-    switch (a0) {
-        case 0:
-        case 1:
-            v2 = data_02159eb4->mUnk_485c;
-            break;
-        case 2:
-        case 3:
-            v2 = data_02159eb4->mUnk_4860;
-            break;
-    }
-    if (v2 == 0) {
-        return -1;
-    }
-    v3 = (RectTable *) data_02159eb4->mUnk_1dec[a0].mUnk_04;
-    v4 = &v3->mUnk_08[v1];
-    if (v1 < RectTableGetCount(v3)) {
-        do {
-            v5 = func_02085ca0(v4->mUnk_00, v4->mUnk_04);
-            v6 = func_02085c58(v4->mUnk_02, v4->mUnk_05);
-            v7 = v5 + v4->mUnk_04;
-            v8 = v6 + v4->mUnk_05;
-            if (v5 <= a2 && a2 <= v7 && v6 <= a3 && a3 <= v8) {
-                return v1;
-            }
-            v1++;
-            v4++;
-        } while (v1 < RectTableGetCount(v3));
-        v1 = -1;
-    } else {
-        v1 = -1;
-    }
-    return v1;
-}
-
-// non-matching: size, frame: 48 bytes larger (0x158 vs 0x128); 57 words differ (first +0x0); push with fp vs push
-// without fp
-s32 func_021027bc(s32 a0, s32 a1, s32 a2) {
-    s32 v1;
-    s32 v2;
-    RectTable *v3;
-    Unk02055a0cEntry *v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
 
     v1 = 0;
     switch (a0) {
@@ -375,25 +331,52 @@ s32 func_021027bc(s32 a0, s32 a1, s32 a2) {
             break;
     }
     if (v1 != 0) {
-        v2 = 0;
-        v3 = (RectTable *) data_02159eb4->mUnk_1dec[a0].mUnk_04;
-        v4 = v3->mUnk_08;
-        if (RectTableGetCount(v3) > 0) {
-            do {
-                v5 = func_02085ca0(v4->mUnk_00, v4->mUnk_04);
-                v6 = func_02085c58(v4->mUnk_02, v4->mUnk_05);
-                v7 = v5 + v4->mUnk_04;
-                v8 = v6 + v4->mUnk_05;
-                if (v5 <= a1 && a1 <= v7 && v6 <= a2 && a2 <= v8) {
-                    return v2;
-                }
-                v2++;
-                v4++;
-            } while (v2 < RectTableGetCount(v3));
-            v2 = -1;
-        } else {
-            v2 = -1;
+        v2 = func_021028e4_inline((RectTable *) data_02159eb4->mUnk_1dec[a0].mUnk_04, a1, a2, a3);
+        return v2;
+    }
+    return -1;
+}
+
+static inline s32 func_021027bc_inline(RectTable *a0, s32 a1, s32 a2) {
+    s32 v1;
+    Unk02055a0cEntry *v2;
+    s32 v3;
+    s32 v4;
+    s32 v5;
+    s32 v6;
+
+    v2 = a0->mUnk_08;
+    for (v1 = 0; v1 < RectTableGetCount(a0); v1++, v2++) {
+        v3 = func_02085ca0(v2->mUnk_00, v2->mUnk_04);
+        v4 = func_02085c58(v2->mUnk_02, v2->mUnk_05);
+        v5 = v3 + v2->mUnk_04;
+        v6 = v4 + v2->mUnk_05;
+        if (v3 <= a1 && a1 <= v5 && v4 <= a2 && a2 <= v6) {
+            return v1;
         }
+    }
+    return -1;
+}
+
+// non-matching: size, frame: the frame holds fp and sp moves around the two struct arguments vs sub sp #4 only; 16
+// bytes larger (0x138 vs 0x128)
+s32 func_021027bc(s32 a0, s32 a1, s32 a2) {
+    s32 v1;
+    s32 v2;
+
+    v1 = 0;
+    switch (a0) {
+        case 0:
+        case 1:
+            v1 = data_02159eb4->mUnk_485c;
+            break;
+        case 2:
+        case 3:
+            v1 = data_02159eb4->mUnk_4860;
+            break;
+    }
+    if (v1 != 0) {
+        v2 = func_021027bc_inline((RectTable *) data_02159eb4->mUnk_1dec[a0].mUnk_04, a1, a2);
     } else {
         v2 = -1;
     }
@@ -425,25 +408,23 @@ void func_02102704(void) {
     }
 }
 
-// non-matching: size: 4 bytes smaller (0x4c vs 0x50); 5 words differ (first +0x0)
-void func_021026b4(void) {
+static inline void func_021026b4_inline(s32 a0) {
     s32 v1;
     struct Unk020fbf44B *v2;
-    s32 v3;
 
-    v1 = 0;
-    v2 = data_02159eb4->mUnk_283c[2];
-    v3 = 0;
-    do {
-        v2->mUnk_00 = v3;
-        v2->mUnk_06 = v3;
-        v2->mUnk_08 = v3;
-        v2->mUnk_0a = v3;
-        v2->mUnk_0c = v3;
-        v1++;
-        v2->mUnk_04 = v3;
-        v2++;
-    } while (v1 < 0x80);
+    v2 = data_02159eb4->mUnk_283c[a0];
+    for (v1 = 0; v1 < 0x80; v1++, v2++) {
+        v2->mUnk_00 = 0;
+        v2->mUnk_06 = 0;
+        v2->mUnk_08 = 0;
+        v2->mUnk_0a = 0;
+        v2->mUnk_0c = 0;
+        v2->mUnk_04 = 0;
+    }
+}
+
+void func_021026b4(void) {
+    func_021026b4_inline(2);
 }
 
 void func_02102640(void) {
@@ -480,19 +461,25 @@ s32 func_02102608(s32 a0, s16 a1) {
     return (s32) v2;
 }
 
-// non-matching: size: 8 bytes smaller (0x90 vs 0x98); 12 words differ (first +0x4)
+// non-matching: regs: the data word in r6 vs r5; the element array in r5 vs r4
 void func_02102570(s32 a0, s32 a1, s16 *a2, s16 *a3) {
-    struct Unk0209f304_108 *v1;
-    struct Unk020fbe04B *v2;
-    struct Unk020fbf44B *v3;
-    s32 v4;
-    s32 v5;
+    enum { func_02102570_enum } v2;
+    struct Unk020fbe04B *v3;
+    struct Unk020fbf44B *v4;
+    s16 v5;
+    s16 v6;
+    s32 v7;
+    s32 v8;
+    s32 v9;
 
-    v1 = data_02159eb4;
-    v2 = ((struct Unk020fbde0 *) v1->mUnk_1dec[a0].mUnk_08)->mUnk_08;
-    v3 = &v1->mUnk_283c[a0][a1];
-    v4 = v3->mUnk_0c;
-    v5 = v3->mUnk_08 + (s16) (*(s16 *) &v2[a1].mUnk_02 << 0x14 >> 0x14);
-    *a2 = v3->mUnk_0a + (v3->mUnk_06 + (s16) (*(s16 *) &v2[a1].mUnk_00 << 0x14 >> 0x14));
-    *a3 = v4 + v5;
+    v4 = &data_02159eb4->mUnk_283c[a0][a1];
+    v2 = (s32) &data_02159eb4->mUnk_1dec[a0];
+    v3 = ((struct Unk020fbde0 *) ((struct Unk02102c34X *) v2)->mUnk_08)->mUnk_08;
+    v5 = *(s16 *) &v3[a1].mUnk_00 << 0x14 >> 0x14;
+    v6 = *(s16 *) &v3[a1].mUnk_02 << 0x14 >> 0x14;
+    v7 = v4->mUnk_06 + v5;
+    v8 = v4->mUnk_08 + v6;
+    v9 = v4->mUnk_0c;
+    *a2 = v4->mUnk_0a + v7;
+    *a3 = v9 + v8;
 }

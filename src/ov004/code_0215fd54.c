@@ -49,18 +49,30 @@ static inline void func_ov004_0215fd54_inline8(u32 a0, u8 a1, const u8 *a2) {
     func_ov004_02160654(a0, a1, a2[func_ov004_0215fd54_inline3(func_ov004_0215fd54_inline5(a0, a1))]);
 }
 
-// non-matching: regs, sched: the inlined offset, the loop counter and the third local in r8, r6, r7 vs r7, r4, r8; the
-// halfword load before vs after the pointer load; that pointer at +0x2d0 in r0 vs r1
+static inline s32 func_ov004_0215fd54_inline6(u32 a0, u32 a1) {
+    if (a0 < 0x20) {
+        if (a1 < 0x20) {
+            return a0 + (a1 << 5) << 1;
+        }
+        return (a0 + (a1 - 0x20 << 5) << 1) + 0x1000;
+    }
+    if (a1 < 0x20) {
+        return (a0 - 0x20 + (a1 << 5) << 1) + 0x800;
+    }
+    return (a0 - 0x20 + (a1 - 0x20 << 5) << 1) + 0x1800;
+}
+
+static inline u16 func_ov004_0215fd54_inline9(s32 a0) {
+    return *(u16 *) ((u8 *) G2S_GetBG2ScrPtr() + a0);
+}
+
+// non-matching: regs: the counter of the first tile search in r0 vs r2, its array address in r2 vs r0
 void func_ov004_0215fd54(u32 a0, u32 a1) {
     s32 v1;
     s32 v2;
     s32 v3;
     s8 v18;
-    s32 v19;
-    s32 v25;
     struct Unkov004_0215b5a4 *v12;
-    struct Unkov004_0216e3c0B *v37;
-    struct Unkov004_0215b5a4 *v38;
     s32 v39;
     s32 v40;
     s32 v41;
@@ -84,37 +96,35 @@ void func_ov004_0215fd54(u32 a0, u32 a1) {
     v12->mUnk_0c[v12->mUnk_08][0] = a0;
     data_ov004_0216e3c0->mUnk_36c4->mUnk_0c[data_ov004_0216e3c0->mUnk_36c4->mUnk_08][1] = a1;
     v18 = -1;
-    for (v19 = 1; v19 < 5; v19++) {
-        if ((data_ov004_0216e3c0->mUnk_c1a[6][v19] & 0x3ff) ==
-            (*(u16 *) ((u8 *) G2S_GetBG2ScrPtr() + func_ov004_0215fd54_inline(a0, a1)) & 0x3ff)) {
-            v18 = v19;
-            v19 = 5;
+    for (v1 = 1; v1 < 5; v1++) {
+        if ((data_ov004_0216e3c0->mUnk_c1a[6][v1] & 0x3ff) ==
+            (func_ov004_0215fd54_inline9(func_ov004_0215fd54_inline6(a0, a1)) & 0x3ff)) {
+            v18 = v1;
+            v1 = 5;
         }
     }
     if (v18 != -1) {
         s8 v23 = a0;
         s8 v24 = a1;
 
-        for (v25 = 0; v25 < 5; v25++) {
-            if (data_ov004_0216e3c0->mUnk_12da[v25].mUnk_02 == -1) {
-                data_ov004_0216e3c0->mUnk_12da[v25].mUnk_00 = v23;
-                data_ov004_0216e3c0->mUnk_12da[v25].mUnk_01 = v24;
-                data_ov004_0216e3c0->mUnk_12da[v25].mUnk_02 = v18;
-                v25 = 5;
+        for (v1 = 0; v1 < 5; v1++) {
+            if (data_ov004_0216e3c0->mUnk_12da[v1].mUnk_02 == -1) {
+                data_ov004_0216e3c0->mUnk_12da[v1].mUnk_00 = v23;
+                data_ov004_0216e3c0->mUnk_12da[v1].mUnk_01 = v24;
+                data_ov004_0216e3c0->mUnk_12da[v1].mUnk_02 = v18;
+                v1 = 5;
             }
         }
     }
     func_ov004_02160654(a0, a1, 1);
     data_ov004_0216e3c0->mUnk_36c4->mUnk_08++;
     b8 = data_ov004_0216e164;
-    v37 = data_ov004_0216e3c0;
-    v38 = v37->mUnk_36c4;
-    v39 = v37->mUnk_1c;
-    v40 = v38->mUnk_08;
-    v41 = v37->mUnk_1d;
+    v39 = data_ov004_0216e3c0->mUnk_1c;
+    v40 = data_ov004_0216e3c0->mUnk_36c4->mUnk_08;
+    v41 = data_ov004_0216e3c0->mUnk_1d;
     if (v40 >= 2) {
-        v39 = (v38->mUnk_0c - 2)[v40][0];
-        v41 = (v38->mUnk_0c - 2)[v40][1];
+        v39 = (data_ov004_0216e3c0->mUnk_36c4->mUnk_0c - 2)[v40][0];
+        v41 = (data_ov004_0216e3c0->mUnk_36c4->mUnk_0c - 2)[v40][1];
     }
     v36 = a0 - 1;
     if (v39 == v36) {

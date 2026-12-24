@@ -24,7 +24,6 @@ void func_0209e134(struct Unk0209e134 *a0) {
     a0->mUnk_92c = 0;
 }
 
-// non-matching: regs, order: 17 words differ (first +0x238)
 void func_0209dc90(struct Unk0209dc90W *a0) {
     s32 v1;
     struct Unk0209dc90X *v2;
@@ -37,9 +36,8 @@ void func_0209dc90(struct Unk0209dc90W *a0) {
     s32 v9;
     s32 v11;
     s32 v12;
-    u16 v13;
-    s32 v14;
     s32 v17;
+    s32 v14;
     s32 v18;
     s32 v19;
     s32 v20;
@@ -110,10 +108,7 @@ void func_0209dc90(struct Unk0209dc90W *a0) {
             a0->mUnk_1c18 = v5;
             a0->mUnk_1c1a = v4;
             func_020f9614(0);
-            v4 = a0->mUnk_68[v8].mUnk_00;
-            v5 = a0->mUnk_68[v8].mUnk_02;
-            v2->mUnk_08 = v4;
-            v2->mUnk_0a = v5;
+            *(struct Unk0209dc90P *) &v2->mUnk_08 = *(struct Unk0209dc90P *) &a0->mUnk_68[v8];
             v2->mUnk_0c = a0->mUnk_48;
             a0->mUnk_938 = 2;
             return;
@@ -136,13 +131,11 @@ void func_0209dc90(struct Unk0209dc90W *a0) {
                     func_020f8490(1);
                     return;
                 case 4:
-                    v13 = (u32) ((u16) ((u32) OS_GetTick() * 0x10dcd + 1) * 3) >> 0x10;
-                    for (v14 = 0; v14 < 3; v14++) {
-                        a0->mUnk_1cea[v14] = (v13 + v14) % 3;
+                    v14 = (u16) ((u32) ((u16) ((u32) OS_GetTick() * 0x10dcd + 1) * 3) >> 0x10);
+                    for (v17 = 0; v17 < 3; v17++) {
+                        a0->mUnk_1cea[v17] = (v14 + v17) % 3;
                     }
                     func_020f8470();
-                    return;
-                default:
                     return;
             }
             break;

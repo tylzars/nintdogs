@@ -59,12 +59,9 @@ s32 func_0210f094(struct Unk020b35b4 *a0) {
     return a0->mUnk_214->mUnk_04 > 0;
 }
 
-// non-matching: size: 4 bytes larger (0xf4 vs 0xf0); 34 words differ (first +0x14)
 void func_0210efa4(struct Unk0210efa4X *a0) {
-    s32 v1;
     s16 v2;
-    struct Unk0210efa4Y *v3;
-    struct Unk0210efa4Y *v4;
+    s32 v1;
     s32 v5;
     s32 v6;
     s32 v7;
@@ -78,14 +75,12 @@ void func_0210efa4(struct Unk0210efa4X *a0) {
     if (v1 <= 0) {
         return;
     }
-    v3 = &a0->mUnk_1a8[v1];
-    v4 = a0->mUnk_1a8;
     v5 = 0;
     v6 = 0;
     v7 = 0;
     v8 = 0xa;
     do {
-        v9 = v4->mUnk_08;
+        v9 = a0->mUnk_1a8[v2].mUnk_08;
         v9->mUnk_8c.mUnk_10 = v7;
         func_0210ee70(v9, a0->mUnk_28);
         if (v2 == 0) {
@@ -94,14 +89,13 @@ void func_0210efa4(struct Unk0210efa4X *a0) {
             v9->mUnk_18c = 0;
             v9->mUnk_8c.mUnk_1a = v10;
         } else {
-            v11 = v3[v2 - 1].mUnk_08;
+            v11 = (&a0->mUnk_1a8[v1] - 1)[(u32) v2].mUnk_08;
             func_020a78ac(v9, v11);
             NNS_G3dMdlSetMdlAlpha((NNSG3dResMdl *) v11->mUnk_1c->mUnk_08, v5, 8);
             func_020ca7ac(v11, 8);
         }
         func_020a67c0(v9);
         v2++;
-        v4++;
     } while (v2 < v1);
 }
 
@@ -169,14 +163,16 @@ void func_0210edfc(struct Unk021249c8 *a0, s32 a1, s32 a2) {
     v1->mUnk_1c = 0;
 }
 
-// non-matching: regs: 6 words differ (first +0x88)
+static inline void func_0210ed0c_inline(struct Unk0210ed0cD *a0, s32 a1) {
+    a0->mUnk_00 = a1;
+    a0->mUnk_04 = a1;
+    a0->mUnk_08 = a1;
+}
+
 void func_0210ed0c(struct Unk020a7470 *a0) {
     s32 v1;
     struct Unk0210ed0cB *v2;
     struct Unk0210ed0cB *v3;
-    struct Unk0210ed0cB *v4;
-    s32 v5;
-    struct Unk0210ed0cD *v6;
     struct Unk0210ed0cB *v7;
     struct Unk0210ed0cB *v8;
 
@@ -198,12 +194,7 @@ void func_0210ed0c(struct Unk020a7470 *a0) {
             func_020a7460((struct Unk021249c8 *) a0);
             v3 = a0->mUnk_18c;
             v3->mUnk_20 = v3->mUnk_20 | 1;
-            v4 = a0->mUnk_18c;
-            v5 = a0->mUnk_ac;
-            v6 = &v4->mUnk_24;
-            v4->mUnk_24.mUnk_00 = v5;
-            v6->mUnk_04 = v5;
-            v6->mUnk_08 = v5;
+            func_0210ed0c_inline(&a0->mUnk_18c->mUnk_24, a0->mUnk_ac);
             return;
         case 1:
             a0->mUnk_214->mUnk_14 = 0x12c0;

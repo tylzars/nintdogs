@@ -47,7 +47,8 @@ struct Unk0215a070;
 struct Unk02080fe4Y {
     /* 0 */ s32 mUnk_00;
     /* 4 */ u8 mUnk_04;
-    /* 5 */ u8 pad_05[0x17];
+    /* 5 */ u8 pad_05[0x7];
+    /* c */ u8 mUnk_0c[0xc];
 };
 
 struct Unk02080fe4Z {
@@ -413,4 +414,4 @@ void func_02081494(struct Unk0215a070 *a0);
 s32 func_020814a8(struct Unk0215a070 *a0, s32 (*a1)());
 s32 func_0208155c(struct Unk0215a070 *a0, s32 (*a1)());
 void func_020815fc(struct Unk0215a070 *a0, void *a1);
-s32 func_02081974(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
+s32 func_02081974(s32 a0, s32 a1, s32 a2, s32 a3, u16 a4, u16 a5);

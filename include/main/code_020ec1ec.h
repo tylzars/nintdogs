@@ -85,5 +85,5 @@ void func_020ecbf4(void);
 void func_020ecbf8(s32 a0);
 void func_020ecc2c(s32 a0);
 void func_020ecc60(s32 a0, struct Unk020ecc60 *a1, s32 a2, s32 a3, s32 a4);
-s32 func_020ecc78(struct Unk020ecc78 *a0, u32 a1);
+void func_020ecc78(struct Unk020ecc78 *a0, u32 a1);
 void func_020ecdcc(struct Unk020ecc78 *a0, s32 a1, s32 a2, u16 a3, u16 a4, s32 a5, s32 a6, u16 a7);

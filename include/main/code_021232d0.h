@@ -50,7 +50,7 @@ extern u8 data_02131a80[];
 extern u8 data_02131a84[];
 extern s32 data_02131aac[];
 
-s32 func_021232d0(struct Unk021229f8 *a0);
+void func_021232d0(struct Unk021229f8 *a0);
 struct Unk020edc34 *func_0212356c(void);
 void func_02123588(void);
 void func_0212358c(void);

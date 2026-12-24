@@ -95,7 +95,6 @@ static inline u16 func_0204cfa8_inline(s32 a0) {
     return (u32) ((u16) v2 * a0) >> 0x10;
 }
 
-// non-matching: size: 4 bytes smaller (0x460 vs 0x464); 70 words differ (first +0x10)
 s32 func_0204cfa8(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1) {
     s32 v1;
     s32 v4;
@@ -259,7 +258,6 @@ void func_0204cd9c(struct Unk02024f08 *a0, void *a1) {
     }
 }
 
-// non-matching: size: 20 bytes larger (0x180 vs 0x16c); 24 words differ (first +0x38)
 s32 func_0204cc30(struct Unk0200cf88 *a0) {
     u32 v1;
     s32 v2;

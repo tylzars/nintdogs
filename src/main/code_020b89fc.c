@@ -33,8 +33,6 @@ static inline s32 func_020b89fc_inline2(s32 a0, s32 a1, s32 a2) {
     return a0 + (s32) (((s64) a2 * (a1 - a0) + 0x800) >> 12);
 }
 
-// non-matching: regs, sched: 3 words differ (first +0xc); r3 from +0x2c and r2 from +0x28 vs r3 from +0x28 and r2 from
-// +0x2c
 void func_020b89fc(struct Unk020b89fcY *a0, struct Unk020a561c *a1) {
     s32 v2;
     s32 v3;
@@ -79,8 +77,10 @@ void func_020b89fc(struct Unk020b89fcY *a0, struct Unk020a561c *a1) {
     u8 b316[12];
     u8 b328[12];
     u8 b340[16];
+    enum { func_020b89fc_enum } v1;
 
-    if (a0->mUnk_2c != a0->mUnk_28) {
+    v1 = a0->mUnk_28;
+    if (v1 != a0->mUnk_2c) {
         a0->mUnk_28 = a0->mUnk_2c;
         v2 = a0->mUnk_28;
         switch (v2) {

@@ -15,7 +15,7 @@ struct Unk02085e88 {
     /* 0c */ struct Unk02085eb0 *mUnk_0c;
     /* 10 */ u8 pad_10[0x2];
     /* 12 */ u16 mUnk_12;
-    /* 14 */ u8 pad_14[0x2];
+    /* 14 */ s16 mUnk_14;
     /* 16 */ u8 mUnk_16;
     /* 17 */ u8 mUnk_17;
     /* 18 */ u16 mUnk_18;

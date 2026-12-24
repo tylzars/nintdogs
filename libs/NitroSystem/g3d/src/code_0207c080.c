@@ -1,7 +1,6 @@
 #include "code_0207c080.h"
 #include "fixed_divide_and_square_root.h"
 
-// non-matching: regs: 11 words differ (first +0x38)
 void func_0207c130(struct Unk0207c130 *a0, struct Unk0207c130B *a1) {
     s32 v1;
     s32 v2;
@@ -18,10 +17,10 @@ void func_0207c130(struct Unk0207c130 *a0, struct Unk0207c130B *a1) {
     v3 = a1->mUnk_22;
     v4 = a1->mUnk_18;
     v5 = a1->mUnk_20;
+    v8 = (s32) ((s64) v4 * v5 >> 12);
     v6 = a1->mUnk_1c;
     a0->mUnk_00 = (s32) ((s64) v4 * v3 >> 12);
     v7 = (s32) ((s64) v6 * v3 >> 12);
-    v8 = (s32) ((s64) v4 * v5 >> 12);
     a0->mUnk_14 = v7;
     a0->mUnk_04 = (s32) ((s64) v6 * v5 >> 12) * FX_GetDivResult() >> 0xc;
     FX_DivAsync(v1, v2);

@@ -155,8 +155,8 @@ void func_ov019_0215edfc(void) {
 
 void func_ov019_0215edf8(void) {}
 
-// non-matching: regs: 3 words differ (first +0x88)
 void func_ov019_0215ed38(void) {
+    enum { func_ov019_0215ed38_enum } v2;
     s32 v1;
 
     v1 = 1;
@@ -177,7 +177,8 @@ void func_ov019_0215ed38(void) {
     func_02004270();
     func_02006894();
     reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
-    *(&data_ov019_0215f6b8) = 0;
+    v2 = (s32) &data_ov019_0215f6b8;
+    *(s32 *) v2 = 0;
 }
 
 void func_ov019_0215ed34(void) {}

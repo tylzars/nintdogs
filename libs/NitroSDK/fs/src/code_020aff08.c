@@ -8,7 +8,19 @@
 #include "main/code_020344e8.h"
 #include "main/code_020b0180.h"
 
-// non-matching: size, frame: 8 bytes smaller (0x270 vs 0x278); 57 words differ (first +0x8)
+static inline s32 func_020aff08_inline(struct Unk020aff08 *a0, s32 a1, Vec3 *a2) {
+    s32 v1;
+
+    v1 = a0->mUnk_bc.mUnk_00.mUnk_00.mUnk_00.mUnk_04;
+    if (v1 < a1) {
+        a2->y = a2->y + (a1 - v1);
+        return 1;
+    }
+    return 0;
+}
+
+// non-matching: frame, regs, order: &b12 as sp + 12 with a9 held in r8 vs &b12 kept in fp with a9 loaded at its call;
+// 55 words differ (first +0x8)
 s32 func_020aff08(struct Unk020aff08 *a0, s32 a1, void *a2, u8 *a3, s32 a4, s32 (*a5)(), s32 (*a6)(), s32 (*a7)(),
                   s32 (*a8)(), s32 (*a9)()) {
     Vec3 *v1;
@@ -24,7 +36,6 @@ s32 func_020aff08(struct Unk020aff08 *a0, s32 a1, void *a2, u8 *a3, s32 a4, s32 
     Vec3 *v11;
     s32 v12;
     void *v13;
-    s32 v14;
     s32 v15;
     struct Unk020aff08X *v16;
     s32 v17;
@@ -74,7 +85,7 @@ s32 func_020aff08(struct Unk020aff08 *a0, s32 a1, void *a2, u8 *a3, s32 a4, s32 
         }
     }
     if (a0->mUnk_90 == 1 && a0->mUnk_8a != 4) {
-        v11 = &b24;
+        v11 = (Vec3 *) &b24.x;
         v12 = 0;
         v11->x = v12;
         v11->y = v12;
@@ -85,12 +96,7 @@ s32 func_020aff08(struct Unk020aff08 *a0, s32 a1, void *a2, u8 *a3, s32 a4, s32 
                 a7(a0, &b24, v13);
             }
         } else {
-            v14 = a0->mUnk_bc.mUnk_00.mUnk_00.mUnk_00.mUnk_04;
-            if (v14 < a1) {
-                b24.y = b24.y + (a1 - v14);
-                v12 = 1;
-            }
-            if (v12 != 0) {
+            if (func_020aff08_inline(a0, a1, &b24) != 0) {
                 a6(a0, &b24);
             }
         }
@@ -99,7 +105,7 @@ s32 func_020aff08(struct Unk020aff08 *a0, s32 a1, void *a2, u8 *a3, s32 a4, s32 
     if (v15 != 1) {
         return v15;
     }
-    v16 = &b84;
+    v16 = (struct Unk020aff08X *) &b84.mUnk_00;
     v16->mUnk_00 = 0;
     v16->mUnk_04 = 0;
     v16->mUnk_08 = 0;

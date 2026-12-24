@@ -14,8 +14,6 @@ s32 func_020861a4(struct Unk020861a4Z a0, s32 a1) {
     return a1;
 }
 
-// non-matching: size: mov fp, sp and sp moved around each struct argument copy vs sub r2, sp, #4 with sp unchanged; 52
-// bytes larger
 void func_02086004(struct Unk02085e88 *a0, struct Unk02086374 *a1, struct Unk020861a4Z a2, struct Unk020861a4Z a3,
                    s32 a4, s32 a5, u16 *a6, s32 a7) {
     s32 b0;
@@ -31,19 +29,20 @@ void func_02086004(struct Unk02085e88 *a0, struct Unk02086374 *a1, struct Unk020
     v1 = func_02085ef8(a0, a6, a4);
     v2 = func_02085ecc(a0, a6, a5);
     v3 = func_020866b4(a2, v1);
-    v4 = func_0208666c(a3, v2);
-    v5 = v3 + func_020861a4(a2, v1);
+    v6 = func_0208666c(a3, v2);
+    v4 = v3 + func_020861a4(a2, v1);
+    v5 = v4;
     func_02085f54(a0, a6, &b0, a4);
-    v6 = v5 - func_020861a4(a2, b0);
+    v5 -= func_020861a4(a2, b0);
     for (v8 = *a6; v8 != 0; v8 = *++a6) {
         if (v8 == 0xa) {
             func_02085f54(a0, a6 + 1, &b0, a4);
-            v6 = v5 - func_020861a4(a2, b0);
-            v4 += a0->mUnk_17 + a5;
+            v5 = v4 - func_020861a4(a2, b0);
+            v6 += a0->mUnk_17 + a5;
         } else if (v8 != 0xd) {
             v7 = func_02086410(a0, v8);
-            func_020861e0(a0, a1, v6 - a0->mUnk_0c[v7].mUnk_00, v4, v7, a7);
-            v6 += a4 + a0->mUnk_0c[v7].mUnk_01;
+            func_020861e0(a0, a1, v5 - a0->mUnk_0c[v7].mUnk_00, v6, v7, a7);
+            v5 += a4 + a0->mUnk_0c[v7].mUnk_01;
         }
     }
 }

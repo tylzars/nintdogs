@@ -421,18 +421,16 @@ static inline s32 func_020f30a4_inline(struct Unk02085e88 *a0, u16 a1) {
     return v7;
 }
 
-// non-matching: size: push with fp, mov fp, sp and mov sp, rN around struct arguments vs no frame pointer; 28 bytes
-// larger
 void func_020f30a4(struct Unk02085e88 *a0, struct Unk02086374 *a1, struct Unk020f240cX a2, struct Unk020f240cX a3,
                    s32 a4, s32 a5, u16 *a6, s32 a7, s32 a8) {
-    s32 v1;
-    s32 v2;
+    u16 v7;
     s32 v6;
+    s32 v1;
+    s32 b20;
     s32 v3;
     s32 v4;
     s32 v5;
-    s32 b20;
-    u16 v7;
+    s32 v2;
 
     v1 = func_02085ef8(a0, a6, a4);
     v2 = func_02085ecc(a0, a6, a5);

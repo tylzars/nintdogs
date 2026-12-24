@@ -9,15 +9,15 @@
 #include "main/code_020cad58.h"
 #include "main/code_020cc580.h"
 
-// non-matching: regs: 11 words differ (first +0x4)
 struct Unk020cc510 *func_020cc510(struct Unk020cbf5c *a0, struct Unk020cb9f8B *a1) {
-    s32 v1;
-    struct Unk020cc510 *v2;
-    s32 v3;
-    struct Unk020cc510 *v4;
     struct Unk020cc510 *v5;
+    s32 v3;
+    struct Unk020cc510 *v2;
+    s32 v1;
+    struct Unk020cc510 *v4;
 
     v1 = a0->mUnk_18;
+    v1 = (s16) v1;
     v2 = 0;
     v3 = 0;
     if (v1 > 0) {

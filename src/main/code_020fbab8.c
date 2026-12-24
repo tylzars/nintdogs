@@ -118,8 +118,8 @@ void func_020fc27c(s32 a0, s32 a1, s32 a2, s32 a3) {
     u32 v1;
     u16 v4;
 
+    v1 = (((u32) data_0214d750->mUnk_2c.mUnk_00 % 12) << 16) / 12;
     v5 = &data_0214d750->mUnk_2c;
-    v1 = (((u32) v5->mUnk_00 % 12) << 16) / 12;
     v3 = (((u32) v5->mUnk_08 << 16) / 60);
     v2 = (((u32) v5->mUnk_04 << 16) / 60);
     v4 = v2 / 12 + v1;
@@ -134,8 +134,6 @@ void func_020fc27c(s32 a0, s32 a1, s32 a2, s32 a3) {
     }
 }
 
-// non-matching: size: fp frame with mov sp around the calls to func_02085ca0 and func_02085c58 vs no mov fp, sp;
-// 28 bytes larger
 s32 func_020fc0ec(Unk02085d14 *a0, struct Unk02006cb4 *a1, Unk02085e80 a2, Unk02085e80 a3, s32 a4, s32 a5, s32 a6,
                   s32 a7) {
     s32 v3;
@@ -174,8 +172,6 @@ s32 func_020fc0ec(Unk02085d14 *a0, struct Unk02006cb4 *a1, Unk02085e80 a2, Unk02
     return v8;
 }
 
-// non-matching: size, frame: mov sp after each sub sp #4 around the calls to func_020fc0ec vs no mov sp; 52 bytes
-// larger
 s32 func_020fbf44(void *a0, s32 a1, void *a2, void *a3, s32 a4) {
     s32 v3;
     Unk02085e80 b0;
@@ -210,8 +206,6 @@ s32 func_020fbf44(void *a0, s32 a1, void *a2, void *a3, s32 a4) {
     return v1;
 }
 
-// non-matching: size, frame: mov fp, sp and mov sp after each sub sp #4 vs no mov sp; push {r4-r8, fp, lr} vs {r4-r7,
-// lr}; 44 bytes larger
 s32 func_020fbe04(Unk02085d14 *a0, s32 a1, void *a2, void *a3, s32 a4, s32 a5) {
     s32 v1;
     struct Unk020fbe04B *v2;

@@ -93,8 +93,8 @@ static inline void func_020edfdc_inline4(struct Unk020edfdc *a0) {
     }
 }
 
-// non-matching: regs: in the last loop pointer, count, zero sl, sb, r8 vs r7, r6, r5; constants r7, r6, r5 vs r4, sl,
-// sb; data address r4 vs r8
+// non-matching: regs: in the last loop pointer, count, zero sl, sb, r8 vs r7, r6, r5; constants r6, r5, r4 vs r4, sl,
+// sb
 void func_020edfdc(void) {
     s32 v1;
     struct Unk020edfdcB *v2;
@@ -102,6 +102,7 @@ void func_020edfdc(void) {
     s32 v4;
     struct Unk020edfdc *v5;
     struct Unk02104164 *v6;
+    struct Unk0209f304_108 **v7;
 
     v1 = data_02159eb4->mUnk_b8;
     if (v1 == 1 || v1 == 0x23) {
@@ -128,10 +129,11 @@ void func_020edfdc(void) {
         v2 = (struct Unk020edfdcB *) ((u8 *) v6 + 0x48);
         v3 = 0;
         v4 = 0;
+        v7 = &data_02159eb4;
         do {
             if (v2->mUnk_00 != 0) {
                 v2->mUnk_00 = v4;
-                NNS_GfdRegisterNewVramTransferTask(0x23, data_02159eb4->mUnk_4844 + (v2->mUnk_18 << 7), v2->mUnk_04,
+                NNS_GfdRegisterNewVramTransferTask(0x23, (*v7)->mUnk_4844 + (v2->mUnk_18 << 7), v2->mUnk_04,
                                                    v2->mUnk_14);
                 NNS_GfdRegisterNewVramTransferTask(0x1e, v2->mUnk_1c << 5, v2->mUnk_10, 0x20);
             }

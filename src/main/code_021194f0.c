@@ -109,13 +109,18 @@ void func_02119f80(struct Unk021249c8 *a0, s32 a1) {
     func_020b0e44(a0, a1);
 }
 
-static inline void func_02119eb4_inline(Vec3 *a0) {
-    a0->x = -a0->x;
-    a0->y = -a0->y;
-    a0->z = -a0->z;
+static inline void func_02119eb4_inline(s32 *a0) {
+    a0[0] = -a0[0];
+    a0[1] = -a0[1];
+    a0[2] = -a0[2];
 }
 
-// non-matching: size, frame: sub sp #36 vs #24; ldm/stm copies at +0x20 vs ldr/str; 16 bytes smaller
+static inline void func_02119eb4_inline2(Vec3 *a0, s32 a1, s32 a2, s32 a3) {
+    a0->x = a1;
+    a0->y = a2;
+    a0->z = a3;
+}
+
 void func_02119eb4(struct Unk020a7400 *a0) {
     Vec3 b0;
     Vec3 b1;
@@ -124,14 +129,21 @@ void func_02119eb4(struct Unk020a7400 *a0) {
     if (a0->mUnk_94 != 9) {
         return;
     }
-    b0 = *(Vec3 *) &a0->mUnk_b0.mUnk_18.mUnk_00;
-    b1 = *(Vec3 *) &a0->mUnk_b0.mUnk_18.mUnk_0c;
-    b2 = *(Vec3 *) &a0->mUnk_b0.mUnk_18.mUnk_18;
-    func_02119eb4_inline(&b0);
-    func_02119eb4_inline(&b2);
-    *(Vec3 *) &a0->mUnk_b0.mUnk_18.mUnk_00 = b0;
-    *(Vec3 *) &a0->mUnk_b0.mUnk_18.mUnk_0c = b1;
-    *(Vec3 *) &a0->mUnk_b0.mUnk_18.mUnk_18 = b2;
+    func_02119eb4_inline2(&b0, a0->mUnk_b0.mUnk_18.mUnk_00.mUnk_00, a0->mUnk_b0.mUnk_18.mUnk_00.mUnk_04,
+                          a0->mUnk_b0.mUnk_18.mUnk_00.mUnk_08);
+    func_02119eb4_inline2(&b1, a0->mUnk_b0.mUnk_18.mUnk_0c, a0->mUnk_b0.mUnk_18.mUnk_10, a0->mUnk_b0.mUnk_18.mUnk_14);
+    func_02119eb4_inline2(&b2, a0->mUnk_b0.mUnk_18.mUnk_18, a0->mUnk_b0.mUnk_18.mUnk_1c, a0->mUnk_b0.mUnk_18.mUnk_20);
+    func_02119eb4_inline((s32 *) &b0);
+    func_02119eb4_inline((s32 *) &b2);
+    a0->mUnk_b0.mUnk_18.mUnk_00.mUnk_00 = b0.x;
+    a0->mUnk_b0.mUnk_18.mUnk_00.mUnk_04 = b0.y;
+    a0->mUnk_b0.mUnk_18.mUnk_00.mUnk_08 = b0.z;
+    a0->mUnk_b0.mUnk_18.mUnk_0c = b1.x;
+    a0->mUnk_b0.mUnk_18.mUnk_10 = b1.y;
+    a0->mUnk_b0.mUnk_18.mUnk_14 = b1.z;
+    a0->mUnk_b0.mUnk_18.mUnk_18 = b2.x;
+    a0->mUnk_b0.mUnk_18.mUnk_1c = b2.y;
+    a0->mUnk_b0.mUnk_18.mUnk_20 = b2.z;
 }
 
 void func_02119e98(struct Unk020a7400 *a0) {

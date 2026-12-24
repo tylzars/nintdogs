@@ -32,7 +32,6 @@ void func_020a42c0(struct Unk020a42c0 *a0) {
     a0->mUnk_90 = 0;
 }
 
-// non-matching: size, frame: 8 bytes smaller (0x48c vs 0x494); 83 words differ (first +0x0)
 void func_020a3e2c(struct Unk020a3e2c *a0) {
     s32 v1;
     s32 *v2;
@@ -79,17 +78,17 @@ void func_020a3e2c(struct Unk020a3e2c *a0) {
                     break;
             }
             v5 = a0->mUnk_8c;
-            if (v5 < 0 || func_0209fe74((struct Unk0209fea8 *) a0, v5) < 0) {
-                a0->mUnk_8c = -1;
+            if (v5 >= 0 && func_0209fe74((struct Unk0209fea8 *) a0, v5) >= 0) {
+                v6 = func_0209fe48((struct Unk0209fea8 *) a0, a0->mUnk_8c);
+                func_02102d24(2, (u16) (v6 + 0xf), 2);
+                func_02102df4(2, (u16) (v6 + 0x16), 2, 2);
+                func_02102df4(2, (u16) (u32) (v6 + 0xf), 2, 2);
+                func_0208ff8c(2);
+                func_020f9614(0);
+                a0->mUnk_94 = 1;
                 return;
             }
-            v6 = func_0209fe48((struct Unk0209fea8 *) a0, a0->mUnk_8c);
-            func_02102d24(2, (u16) (v6 + 0xf), 2);
-            func_02102df4(2, (u16) (v6 + 0x16), 2, 2);
-            func_02102df4(2, (u16) (v6 + 0xf), 2, 2);
-            func_0208ff8c(2);
-            func_020f9614(0);
-            a0->mUnk_94 = 1;
+            a0->mUnk_8c = -1;
             return;
         case 1:
             (a0->mUnk_90)++;
@@ -99,7 +98,7 @@ void func_020a3e2c(struct Unk020a3e2c *a0) {
             v7 = func_0209fe48((struct Unk0209fea8 *) a0, a0->mUnk_8c);
             func_02102d24(2, (u16) (v7 + 0xf), 1);
             func_02102df4(2, (u16) (v7 + 0x16), 0, 0);
-            func_02102df4(2, (u16) (v7 + 0xf), 0, 0);
+            func_02102df4(2, (u16) (u32) (v7 + 0xf), 0, 0);
             a0->mUnk_90 = 0;
             a0->mUnk_94 = 2;
             return;

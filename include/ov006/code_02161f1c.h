@@ -84,7 +84,7 @@ struct Unkov006_02162718 {
 };
 
 struct Unkov006_021627e8Z {
-    /* 0 */ s32 mUnk_00[4];
+    /* 0 */ s32 mUnk_00[5];
 };
 
 extern s32 data_ov006_02163f54;

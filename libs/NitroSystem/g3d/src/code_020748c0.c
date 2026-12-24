@@ -18,7 +18,6 @@ void func_020749f8(void) {
     NNS_G3dGlb.mUnk_fc = v1 | 2;
 }
 
-// non-matching: size: 4 bytes smaller (0xe4 vs 0xe8); 18 words differ (first +0x8)
 void func_02074910(void) {
     s32 v1;
     s32 b0;
@@ -31,7 +30,7 @@ void func_02074910(void) {
     func_0207782c(0x10, &b0, 1);
     func_02066a6c(data_02150f14, &b4.mAxes);
     func_0207782c(0x17, &b4, 0xc);
-    func_0207782c(NNS_G3dGlb.mUnk_7c, data_02150ed4.mUnk_04, 0xe);
+    func_0207782c(NNS_G3dGlb.mUnk_7c, (u32 *) &data_02150ed4 + 1, 0xe);
     func_0207782c(0x15, 0, 0);
     func_0207782c(0x2a, data_02150f50, 1);
     v1 = NNS_G3dGlb.mUnk_fc | 1;

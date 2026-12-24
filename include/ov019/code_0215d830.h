@@ -3,13 +3,7 @@
 #include "types.h"
 
 struct Unkov019_0215ad78;
-struct Unkov019_0215d830S;
-struct Unkov019_0215d830T;
-struct Unkov019_0215d830V;
-struct Unkov019_0215d830W;
-struct Unkov019_0215d830X;
-struct Unkov019_0215d830Y;
-struct Unkov019_0215d830Z;
+struct Unkov019_0215d830U;
 struct Unkov019_0215d9f4;
 struct Unkov019_0215da34;
 struct Unkov019_0215db7c;
@@ -17,53 +11,12 @@ struct Unkov019_0215dbbc;
 struct Unkov019_0215dca0;
 struct Unkov019_0215dce0;
 
-struct Unkov019_0215d830S {
-    /* 00 */ u8 pad_00[0x1e];
-    /* 1e */ u16 mUnk_1e;
-    /* 20 */ s32 pad_20[1];
-    /* 24 */ s16 mUnk_24;
-    /* 26 */ u8 pad_26[0x2];
-    /* 28 */ u16 mUnk_28;
-};
-
-struct Unkov019_0215d830T {
-    /* 00 */ u8 pad_00[0x1];
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 pad_02[0x1e];
-    /* 20 */ u16 mUnk_20;
-    /* 22 */ u8 pad_22[0x2];
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-};
-
-struct Unkov019_0215d830V {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-};
-
-struct Unkov019_0215d830W {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-};
-
-struct Unkov019_0215d830Y {
-    /* 0 */ s32 pad_00[3];
-};
-
-struct Unkov019_0215d830X {
-    /* 00 */ s32 pad_00[12];
-    /* 30 */ struct Unkov019_0215d830Y mUnk_30;
-    /* 3c */ s32 pad_3c[21];
-    /* 90 */ struct Unkov019_0215d830Y mUnk_90;
-};
-
-struct Unkov019_0215d830Z {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
+struct Unkov019_0215d830U {
+    /* 000 */ Vec3 mUnk_00[2];
+    /* 018 */ Vec3 mUnk_18[2];
+    /* 030 */ Vec3 mUnk_30[8];
+    /* 090 */ Vec3 mUnk_90[8];
+    /* 0f0 */ Vec3 mUnk_f0[8];
 };
 
 struct Unkov019_0215d9f4 {

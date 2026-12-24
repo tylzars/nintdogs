@@ -282,8 +282,14 @@ void func_0211789c(struct Unk021178b0 *a0) {
     func_0208ad24(&a0->mUnk_190, 0);
 }
 
-// non-matching: size, frame: 32 bytes larger (0x5ac vs 0x58c); mov fp, sp and mov sp, rN around each struct argument of
-// func_02085ca0 vs no frame pointer
+static inline s32 func_02117310_inline(const struct Unk02117310B *a0) {
+    return a0->mUnk_38;
+}
+
+static inline s32 func_02117310_inline2(const struct Unk02117310B *a0) {
+    return a0->mUnk_3c;
+}
+
 void func_02117310(struct Unk02117310 *a0, struct Unk0207d42cB **a1, s32 a2) {
     struct Unk02117310B *v1;
     struct Unk02116be0 *v22;
@@ -292,15 +298,18 @@ void func_02117310(struct Unk02117310 *a0, struct Unk0207d42cB **a1, s32 a2) {
     s32 v4;
     s32 v5;
     s32 v6;
+    enum { func_02117310_enum } v23;
     struct Unk02117310E *v8;
     struct Unk02085d14B *v9;
-    s32 v10;
-    s32 v11;
     struct Unk02117310E *v12;
     struct Unk02085d14B *v13;
     s32 v14;
     struct Unk02117310E *v15;
     struct Unk02085d14B *v16;
+    struct Unk02117310F *v24;
+    struct Unk02117310F *v25;
+    enum { func_02117310_enum2 } v26;
+    enum { func_02117310_enum3 } v27;
     s32 v17;
     s32 v18;
     u16 v19;
@@ -369,25 +378,28 @@ void func_02117310(struct Unk02117310 *a0, struct Unk0207d42cB **a1, s32 a2) {
         v2++;
     } while (v2 < 0xb);
     v8 = (struct Unk02117310E *) v1->mUnk_64;
+    v23 = (s32) v8->mUnk_08;
     v9 = GetLayoutEntry((Unk02085d14 *) v1->mUnk_68, v6);
     v1->mUnk_40 = v9->mUnk_00;
     v1->mUnk_44 = v9->mUnk_01;
     v1->mUnk_38 = func_02085ca0(v8->mUnk_08[0].mUnk_00, v1->mUnk_40);
-    v1->mUnk_3c = func_02085ca0(v8->mUnk_08[0].mUnk_02, v1->mUnk_44);
-    v10 = v1->mUnk_40;
-    v1->mUnk_38 += v10 / 2;
-    v11 = v1->mUnk_44;
-    v1->mUnk_3c += v11 / 2;
+    v1->mUnk_3c = func_02085ca0(((struct Unk02117310F *) v23)->mUnk_02, v1->mUnk_44);
+    v1->mUnk_38 = func_02117310_inline(v1) + v1->mUnk_40 / 2;
+    v1->mUnk_3c = func_02117310_inline2(v1) + v1->mUnk_44 / 2;
     v12 = (struct Unk02117310E *) v1->mUnk_64;
+    v24 = v12->mUnk_08;
+    v26 = (s32) &v24[1];
     v13 = GetLayoutEntry((Unk02085d14 *) v1->mUnk_68, 1);
     v14 = v13->mUnk_01;
-    func_02085ca0(v12->mUnk_08[1].mUnk_00, v13->mUnk_00);
-    v1->mUnk_34 = func_02085ca0(v12->mUnk_08[1].mUnk_02, v14) + v14 / 2 - v1->mUnk_3c;
+    func_02085ca0(v24[1].mUnk_00, v13->mUnk_00);
+    v1->mUnk_34 = func_02085ca0(((struct Unk02117310F *) v26)->mUnk_02, v14) + v14 / 2 - v1->mUnk_3c;
     v15 = (struct Unk02117310E *) v1->mUnk_64;
+    v25 = v15->mUnk_08;
+    v27 = (s32) &v25[2];
     v16 = GetLayoutEntry((Unk02085d14 *) v1->mUnk_68, 2);
     v17 = v16->mUnk_01;
-    func_02085ca0(v15->mUnk_08[2].mUnk_00, v16->mUnk_00);
-    v1->mUnk_30 = func_02085ca0(v15->mUnk_08[2].mUnk_02, v17) + v17 / 2 - v1->mUnk_3c;
+    func_02085ca0(v25[2].mUnk_00, v16->mUnk_00);
+    v1->mUnk_30 = func_02085ca0(((struct Unk02117310F *) v27)->mUnk_02, v17) + v17 / 2 - v1->mUnk_3c;
     v1->mUnk_54 = 1;
     v1->mUnk_154 = 0;
     v1->mUnk_06 = 0x7f;
@@ -402,8 +414,8 @@ void func_02117310(struct Unk02117310 *a0, struct Unk0207d42cB **a1, s32 a2) {
         v1->mUnk_1c = v19;
         v20 = data_02154350.mUnk_32 + 0x100 << 0xa;
         v1->mUnk_0e = v20 / 0x100;
-        v21 = (v1->mUnk_30 - v1->mUnk_34 >> 1) * -data_02154350.mUnk_32;
-        v1->mUnk_2c = v21 / 100;
+        v21 = v1->mUnk_30 - v1->mUnk_34 >> 1;
+        v1->mUnk_2c = v21 * -data_02154350.mUnk_32 / 100;
         v1->mUnk_b0 = v1->mUnk_2c;
     } else {
         v1->mUnk_18 = 0;

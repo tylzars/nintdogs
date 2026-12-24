@@ -138,16 +138,16 @@ void func_02091e0c(s32 a0) {
     }
 }
 
-// non-matching: regs, sched: a0, a1, a2 in r6, r5, r4, the counter in r8 and the object in r6 vs r4, r6, r5, r4 and r8
+// non-matching: regs, sched: a0 + 0xc in r4, the counter in r8 and the object in r7 vs r7, r4 and r8
 void func_02091d1c(s32 a0, s32 a1, s32 a2) {
-    s16 v5;
-    s16 v6;
     void *v7;
+    s32 v6;
+    s16 v5;
 
     if (func_02091e84_inline() == 0) {
         return;
     }
-    v6 = a0 + 0xc;
+    v6 = (s16) (a0 + 0xc);
     for (v5 = 0; v5 < 3; v5++) {
         v7 = func_01ffdb08(v5);
         if (v7 != 0 && func_02027530(v7)->mUnk_26 < 5) {
@@ -405,19 +405,18 @@ s32 func_02091694(s32 a0) {
     return FS_OpenFile(&b0, b68) != 0 ? b0.mProp.w.mUnk_08 - b0.mProp.w.mUnk_04 : 0;
 }
 
-// non-matching: regs, order: the table address in r1 and the counter in r5 vs the address in r5 and the counter in r1
 s32 func_020915a8(s32 a0, s32 a1) {
     s32 v6;
     struct Unk02154520 *v7;
     s32 v5;
-    s32 v4;
     s16 v3;
+    s32 v4;
     struct Unk0204474c *v2;
     s16 v1;
 
-    v2 = func_0204474c(a0, a1);
     v7 = data_02154520;
     v1 = 0;
+    v2 = func_0204474c(a0, a1);
     for (v3 = 0; v3 < 0x10; v3++) {
         v4 = v2[v3].mUnk_02;
         v5 = v7[v3].mUnk_02;

@@ -1,7 +1,6 @@
 #include "code_0207b9c4.h"
 #include "fixed_divide_and_square_root.h"
 
-// non-matching: regs: 4 words differ (first +0xa4)
 void func_0207baa8(struct Unk0207baa8 *a0, struct Unk0207baa8B *a1) {
     s32 v1;
     s32 v2;
@@ -36,11 +35,10 @@ void func_0207baa8(struct Unk0207baa8 *a0, struct Unk0207baa8B *a1) {
     v12 = -a1->mUnk_2e << 0xb;
     v13 = -v11 << 0xb;
     a0->mUnk_30 = (s32) (((s64) v7 * v13 - (s64) v8 * v12) >> 8) + (v11 << 0xf);
-    a0->mUnk_34 = (s32) (((s64) v9 * v12 + (s64) v10 * v13) >> 8) + (a1->mUnk_2e << 0xf);
+    a0->mUnk_34 = (s32) (((s64) v10 * v13 + (s64) v9 * v12) >> 8) + (a1->mUnk_2e << 0xf);
     a0->mUnk_10 = -v8 * FX_GetDivResult() >> 0xc;
 }
 
-// non-matching: regs, sched: 7 words differ (first +0x9c)
 void func_0207b9c4(struct Unk0207b9c4 *a0, struct Unk0207b9c4B *a1) {
     s32 v1;
     s32 v2;
@@ -67,6 +65,6 @@ void func_0207b9c4(struct Unk0207b9c4 *a0, struct Unk0207b9c4B *a1) {
     a0->mUnk_30 = (s32) (((s64) v6 * v4 - (s64) v7 * v5) >> 8) + (v3 << 0xf);
     v8 = a1->mUnk_22;
     v9 = a1->mUnk_20;
-    a0->mUnk_34 = (s32) (((s64) v8 * v5 + (s64) v9 * v4) >> 8) + (a1->mUnk_2e << 0xf);
+    a0->mUnk_34 = (s32) (((s64) v9 * v4 + (s64) v8 * v5) >> 8) + (a1->mUnk_2e << 0xf);
     a0->mUnk_10 = -a1->mUnk_20 * FX_GetDivResult() >> 0xc;
 }

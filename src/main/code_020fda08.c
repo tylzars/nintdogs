@@ -20,7 +20,6 @@
 #include "main/code_02103240.h"
 #include "screen_data_unpack.h"
 
-// non-matching: size: 12 bytes smaller (0x550 vs 0x55c); 94 words differ (first +0x8)
 void func_020fdfd4(struct Unk020fd7f4 *a0, s32 a1, s32 a2) {
     struct Unk020fda08 *v1;
     s32 v2;
@@ -97,7 +96,7 @@ void func_020fdfd4(struct Unk020fd7f4 *a0, s32 a1, s32 a2) {
     }
     func_020f1da8(0, a0->mUnk_14, 0);
     func_020fe530(a0);
-    v8 = &data_02159eb4->mUnk_2338;
+    v8 = (struct Unk020ed2fcZ *) ((u8 *) &((struct Unk020edfdc *) data_02159eb4->mUnk_1dec)->mUnk_528 + 0x24);
     v8->mUnk_14 = a0->mUnk_64;
     v8->mUnk_00 = 1;
     switch (a1) {
@@ -140,11 +139,10 @@ void func_020fdfd4(struct Unk020fd7f4 *a0, s32 a1, s32 a2) {
     func_02102df4(2, 0xe, a0->mUnk_882, a0->mUnk_884);
 }
 
-// non-matching: size, frame: 8 bytes smaller (0x1c8 vs 0x1d0); 24 words differ (first +0x0)
 void func_020fde04(struct Unk020fd7f4 *a0) {
     s32 v1;
     u16 *v2;
-    u32 v3;
+    u16 v3;
     u16 b24;
 
     v1 = a0->mUnk_1c5c.mUnk_04;
@@ -175,13 +173,12 @@ void func_020fde04(struct Unk020fd7f4 *a0) {
             break;
     }
     v2 = a0->mUnk_64;
-    v3 = a0->mUnk_87c * a0->mUnk_87e << 0x10;
-    b24 = 0x1ff;
-    MIi_CpuClear16(b24, v2, 0x800);
+    v3 = a0->mUnk_87c * a0->mUnk_87e;
+    *(u16 *) &b24 = 0x1ff;
+    MIi_CpuClear16(*(u16 *) &b24, v2, 0x800);
     func_020f2774();
     a0->mUnk_10 = func_020f1f90(0, 1, v2, a0->mUnk_878, a0->mUnk_87a, a0->mUnk_87c, a0->mUnk_87e, 0x232, 2, 0x32);
-    a0->mUnk_14 =
-        func_020f1f90(0, 1, v2, 6, 9, 0x18, 0xa, (u16) ((v3 >> 0x10) + 0x232), 2, (u16) ((v3 >> 0x10) + 0x32));
+    a0->mUnk_14 = func_020f1f90(0, 1, v2, 6, 9, 0x18, 0xa, (u16) (v3 + 0x232), 2, (u16) (v3 + 0x32));
     func_020f1da8(0, a0->mUnk_10, 0);
 }
 

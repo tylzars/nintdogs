@@ -33,8 +33,6 @@ struct Unkov007_0215cf8cY {
 struct Unkov007_0215d790V {
     /* 0 */ u16 mUnk_00;
     /* 2 */ u16 mUnk_02;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 pad_08[4];
 };
 
 struct Unkov007_0215e8c8B {

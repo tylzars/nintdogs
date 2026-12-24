@@ -13,7 +13,7 @@ struct Unk02120a10 {
     /* 0014 */ s32 mUnk_14;
     /* 0018 */ s32 mUnk_18[2][2];
     /* 0028 */ struct Unk02107b64 mUnk_28;
-    /* 0064 */ u8 mUnk_64;
+    /* 0064 */ s8 mUnk_64;
     /* 0065 */ u8 pad_65[0x3];
     /* 0068 */ struct Unk020ecc78 mUnk_68;
     /* 0090 */ struct Unk020ecc78 mUnk_90;

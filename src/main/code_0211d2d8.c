@@ -19,10 +19,14 @@ static inline s16 func_0211d2d8_inline(void) {
     return (u16) (v2 & 0xfff);
 }
 
-// non-matching: size, frame: the first loop's outer index in a register and scaled in each load vs kept at sp+8 with
-// i * 4 in r2; sp sub 36 vs 44; 20 bytes smaller (0x608 vs 0x61c)
+static inline s32 func_0211d2d8_inline2(s64 a0, s64 a1) {
+    return (s32) ((a0 * a1 + 0x800) >> 12);
+}
+
+// non-matching: regs, order: r1 vs r0 for the zero and the counter of the hiding loop at +0x1a0; the third table word
+// loaded before the loop into r7 vs inside its preheader into fp; str [r9, #56] after vs before add r0, sl, #0x1000
 void func_0211d2d8(void) {
-    s32 i;
+    long i;
     s32 j;
     u8 n;
     s32 k;
@@ -32,8 +36,8 @@ void func_0211d2d8(void) {
     s32 v7;
     s32 v8;
     s32 v9;
-    struct Unk021249c8 *v10;
     struct Unk021249c8 *v11;
+    struct Unk021249c8 *v10;
     s32 c;
     s32 m;
     s32 b24;
@@ -124,7 +128,7 @@ void func_0211d2d8(void) {
                 if (v7 <= v8 + (v8 >> 1)) {
                     v4 = data_0215a080->mUnk_50[i][b24].mUnk_00[b28];
                     v4->mUnk_01 &= ~1;
-                    v4->mUnk_30 = v9 + (v8 << 1) + (s32) (((s64) func_0211d2d8_inline() * v9 + 0x800) >> 12);
+                    v4->mUnk_30 = v9 + (v8 << 1) + func_0211d2d8_inline2(func_0211d2d8_inline(), v9);
                 }
             } else {
                 v8 = data_02131888[i];
@@ -132,7 +136,7 @@ void func_0211d2d8(void) {
                 if (v7 <= v9) {
                     v4 = data_0215a080->mUnk_50[i][b24].mUnk_00[b28];
                     v4->mUnk_01 &= ~1;
-                    v4->mUnk_30 = (s32) (((s64) func_0211d2d8_inline() * v9 + 0x800) >> 12) + (v8 << 1);
+                    v4->mUnk_30 = func_0211d2d8_inline2(func_0211d2d8_inline(), v9) + (v8 << 1);
                 }
             }
         }

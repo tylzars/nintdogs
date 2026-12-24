@@ -27,27 +27,28 @@
 #include "ov004/code_0215b964_ov004.h"
 #include "ov006/code_02161f1c.h"
 
-// non-matching: size, frame: 16 bytes smaller (0x1a4 vs 0x1b4); 36 words differ (first +0x4)
+static inline void func_020d6654_inline(void *a0, u32 a1) {
+    vu32 b0;
+
+    b0 = 0xc0;
+    MIi_CpuClear32(b0, a0, a1);
+}
+
+static inline void func_020d6654_inline2(struct Unk02006cb4 *a0) {
+    a0->mUnk_02 = 0;
+    func_020d6654_inline((void *) a0->mUnk_04, a0->mUnk_00 << 3);
+}
+
 s32 func_020d6654(void) {
-    struct Unk02006cb4 *v1;
-    s32 v2;
-    struct Unk02006cb4 *v3;
-    s32 v4;
     s32 v5;
     s32 v6;
     u16 v7;
-    u8 b12[52];
+    MtxFx43 b12;
 
     func_020e3c30();
-    data_02159e74->mUnk_04->mUnk_10();
-    v1 = data_02159e74->mUnk_0c;
-    v1->mUnk_02 = 0;
-    v2 = 0xc0;
-    MIi_CpuClear32((u32) v2, (void *) v1->mUnk_04, v1->mUnk_00 << 3);
-    v3 = data_02159e74->mUnk_10;
-    v3->mUnk_02 = 0;
-    v4 = 0xc0;
-    MIi_CpuClear32((u32) v4, (void *) v3->mUnk_04, v3->mUnk_00 << 3);
+    data_02159e74->mUnk_04->mUnk_10(data_02159e74->mUnk_04);
+    func_020d6654_inline2(data_02159e74->mUnk_0c);
+    func_020d6654_inline2(data_02159e74->mUnk_10);
     if (data_02159eb4) {
         func_020edc68();
     }
@@ -73,8 +74,8 @@ s32 func_020d6654(void) {
         *(volatile s32 *) 0x4000440 = 0;
         G3_LoadMtx44(&data_02150e60);
     }
-    G3i_LookAt_((Vec3 *) (v6 + 0x30), (Vec3 *) (v6 + 0x54), (Vec3 *) (v6 + 0x3c), 1, (MtxFx43 *) b12);
-    func_02111f1c(b12);
+    G3i_LookAt_((Vec3 *) (v6 + 0x30), (Vec3 *) (v6 + 0x54), (Vec3 *) (v6 + 0x3c), 1, &b12);
+    func_02111f1c((u8 *) &b12);
     if ((data_02159e88->mUnk_04 & 1) != 0) {
         func_020db9a8();
     }

@@ -59,7 +59,7 @@ extern u8 data_ov014_0215a800[];
 extern u8 data_ov014_0215a820[];
 extern struct Unkov014_0215a4c4Z *data_ov014_0215a840;
 
-void func_ov014_0215a0a0(void);
+s32 func_ov014_0215a0a0(void);
 void func_ov014_0215a170(void);
 void func_ov014_0215a1b8(void);
 void func_ov014_0215a4c4(void);

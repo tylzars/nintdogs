@@ -34,34 +34,37 @@ void func_ov003_021766d8(struct Unk0200cf88 *a0) {
     func_ov003_02176e10(a0, 1);
 }
 
-static inline s32 func_ov003_02175d98_inline(s64 a, s64 b) {
-    return (s32) ((a * b + 0x800) >> 12);
+static inline s32 func_ov003_02175d98_inline(s64 a0, s64 a1) {
+    return (s32) ((a0 * a1 + 0x800) >> 12);
 }
 
-static inline s32 func_ov003_02175d98_inline4(s32 a0, s32 a1, s32 a2) {
-    return func_ov003_02175d98_inline(a0, a0) + func_ov003_02175d98_inline(a1, a1) >
-           func_ov003_02175d98_inline(a2, 0x1004);
+static inline s32 func_ov003_02175d98_inline4(s32 a0, s32 a1, struct Unk0200cf88 *a2) {
+    s32 v1;
+    s32 v2;
+
+    v1 = func_ov003_02175d98_inline(a0, a0);
+    v2 = func_02028120((struct Unk02027b28 *) a2);
+    v1 += func_ov003_02175d98_inline(a1, a1);
+    return v1 > func_ov003_02175d98_inline(v2, 0x1004);
 }
 
-static inline s32 func_ov003_02175d98_inline2(struct Unk02027b28 *a) {
-    s32 b;
-    s32 c;
+static inline s32 func_ov003_02175d98_inline2(struct Unk02027b28 *a0) {
+    s32 v1;
+    s32 v2;
 
-    b = func_02028120(a);
-    c = func_02028120(a);
-    return (s32) (((s64) c * b + 0x800) >> 12);
+    v1 = func_02028120(a0);
+    v2 = func_02028120(a0);
+    return (s32) (((s64) v2 * v1 + 0x800) >> 12);
 }
 
 static inline u16 func_ov003_02175d98_inline3(s32 a0) {
-    struct Unk0214da84 *a = data_0214da84;
-    s32 b = a->mUnk_00 * 0x10dcd + 1;
+    struct Unk0214da84 *v1 = data_0214da84;
+    s32 v2 = v1->mUnk_00 * 0x10dcd + 1;
 
-    a->mUnk_00 = b;
-    return (u32) (a0 * (u16) b) >> 0x10;
+    v1->mUnk_00 = v2;
+    return (u32) (a0 * (u16) v2) >> 0x10;
 }
 
-// non-matching: size, frame: 4 bytes smaller (0x37c vs 0x380); the call for the range before the x square vs after it
-// at +0xe0
 void func_ov003_02176358(struct Unk0200cf88 *a0) {
     s32 v1;
     s32 v2;
@@ -90,8 +93,7 @@ void func_ov003_02176358(struct Unk0200cf88 *a0) {
     v7 = func_02028120((struct Unk02027b28 *) a0);
     b32.mUnk_00.mUnk_00.mUnk_04 = b32.mUnk_00.mUnk_00.mUnk_04 + (s32) (((s64) v7 * 0x802 + 0x800) >> 12);
     VEC_Subtract((Vec3 *) (&a0->mUnk_278), (Vec3 *) (&b32), (Vec3 *) (&b44));
-    if (a0->mUnk_a1 != 0 ||
-        func_ov003_02175d98_inline4(b44.mUnk_00, b44.mUnk_08, func_02028120((struct Unk02027b28 *) a0))) {
+    if (a0->mUnk_a1 != 0 || func_ov003_02175d98_inline4(b44.mUnk_00, b44.mUnk_08, a0)) {
         func_02039128((struct Unk02024f08 *) a0);
         a0->mUnk_278 = b32;
     }

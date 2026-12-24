@@ -222,39 +222,35 @@ void func_021013cc(struct Unk02101258B *a0, s32 a1) {
     a0->mUnk_1c = v1;
 }
 
-// non-matching: regs, order: 31 words differ (first +0xc)
+static inline s32 func_02101258_inline(struct Unk020ffcb4 *a0, s32 a1) {
+    s32 v2;
+    s32 v1;
+
+    v1 = 0;
+    for (v2 = 0; v2 < 3; v2++) {
+        v1 += a1 == a0->mUnk_954[v2] ? 1 : 0;
+        v1 += a1 == a0->mUnk_95a[v2] ? 1 : 0;
+    }
+    return v1;
+}
+
+static inline void func_02101258_inline2(u16 *a0) {
+    *a0++ = 0;
+    *a0++ = 0;
+    *a0++ = 0;
+    *a0 = 0;
+}
+
+// non-matching: regs: mUnk_0c r7 and mUnk_02 r6 vs r6 and r3; loaded entry of the count loop r3 vs r7
 void func_02101258(struct Unk020ffcb4 *a0, struct Unk02101258B *a1, struct Unk02100c38 *a2) {
     s32 v1;
-    s32 v2;
-    struct Unk02101258W *v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
     s32 v10;
     s32 v11;
     struct Unk02101258W b8;
 
     v1 = a2->mUnk_0c;
-    v2 = 0;
-    v3 = &b8;
-    v3->mUnk_00 = v2;
-    v3->mUnk_02 = v2;
-    v3->mUnk_04 = v2;
-    v3->mUnk_06 = v2;
-    v4 = a2->mUnk_02;
-    v5 = 0;
-    do {
-        v6 = a0->mUnk_95a[v5];
-        v7 = v4 == a0->mUnk_954[v5];
-        v8 = v2 + v7;
-        v9 = v4 == v6;
-        v5++;
-        v2 = v8 + v9;
-    } while (v5 < 3);
-    v10 = v1 - v2;
+    func_02101258_inline2((u16 *) &b8);
+    v10 = v1 - func_02101258_inline(a0, a2->mUnk_02);
     func_020f1d00(0, a1->mUnk_04);
     func_020f1ba4(0, data_02159eb4->mUnk_232c, a1->mUnk_04, a1->mUnk_1c, func_020ed624(2, 0, a2->mUnk_06, 0));
     b8.mUnk_00 = 0x78;
@@ -313,7 +309,6 @@ void func_021010b8(struct Unk020ffcb4 *a0, s32 a1) {
     } while (v10 < a0->mUnk_00);
 }
 
-// non-matching: regs: 20 words differ (first +0x58)
 s32 func_02100dd8(struct Unk020ffcb4 *a0, s32 a1) {
     s32 v1;
     s32 v2;
@@ -323,10 +318,6 @@ s32 func_02100dd8(struct Unk020ffcb4 *a0, s32 a1) {
     s32 v6;
     s32 v7;
     s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
     s32 v13;
     s32 v14;
     s32 v15;
@@ -340,24 +331,11 @@ s32 func_02100dd8(struct Unk020ffcb4 *a0, s32 a1) {
     v5 = func_02099ff0(a0->mUnk_14);
     v6 = a0->mUnk_954[v4];
     func_021013cc(&b8, a1);
-    v7 = 0;
     v8 = v3->mUnk_02;
-    do {
-        if (v8 == a0->mUnk_954[v7]) {
-            v9 = 1;
-        } else {
-            v9 = 0;
-        }
-        v10 = v2 + v9;
-        v11 = a0->mUnk_95a[v7];
-        v7++;
-        if (v8 == v11) {
-            v12 = 1;
-        } else {
-            v12 = 0;
-        }
-        v2 = v10 + v12;
-    } while (v7 < 3);
+    for (v7 = 0; v7 < 3; v7++) {
+        v2 += v8 == a0->mUnk_954[v7] ? 1 : 0;
+        v2 += v8 == a0->mUnk_95a[v7] ? 1 : 0;
+    }
     if (v5 != 0 && a0->mUnk_14 < a0->mUnk_00) {
         if (v8 == a0->mUnk_954[v4]) {
             func_02115428(v4);

@@ -67,7 +67,6 @@ void func_ov011_0215ac2c(struct Unkov011_0215ac2c *a0, s32 a1) {
     v1->mUnk_a0 = 0;
 }
 
-// non-matching: size: 8 bytes smaller (0xdc vs 0xe4); 15 words differ (first +0x8)
 struct Unkov011_0215ab48 *func_ov011_0215ab48(struct Unk0207d42cB **a0) {
     struct Unkov011_0215ab48 *v1;
     u16 b0;
@@ -77,7 +76,7 @@ struct Unkov011_0215ab48 *func_ov011_0215ab48(struct Unk0207d42cB **a0) {
     v1->mUnk_04 = (struct Unk020c8068 *) func_020c8068(a0, 0, 0xa4, 0);
     v1->mUnk_04->mUnk_74 = (s32(*)()) func_ov011_0215ac2c;
     b0 = 0;
-    MIi_CpuClear16(b0, &v1->mUnk_08, 0x85c);
+    MIi_CpuClear16(*(u16 *) &b0, &v1->mUnk_08, 0x85c);
     v1->mUnk_08.mUnk_00 = 0;
     v1->mUnk_08.mUnk_08 = 0x1000;
     v1->mUnk_08.mUnk_0c = 0x1000;
@@ -96,7 +95,6 @@ struct Unkov011_0215ab48 *func_ov011_0215ab48(struct Unk0207d42cB **a0) {
     return v1;
 }
 
-// non-matching: size: 8 bytes smaller (0xa4 vs 0xac); 9 words differ (first +0x24)
 struct Unk020c9f94 *func_ov011_0215aa9c(struct Unk0207d42cB **a0, s32 a1) {
     struct Unk020c9f94 *v1;
 

@@ -9,7 +9,6 @@ void func_0207f104(s32 a0) {
                                                                            OSi_FreeCartridgeBus, 1);
 }
 
-// non-matching: size: 8 bytes larger (0x28 vs 0x20); 5 words differ (first +0x0)
 s32 func_0207f0e4(u16 a0) {
     return OSi_DoTryLockByWord(a0, (OSLockWord *) 0x27fffe8, OSi_AllocateCartridgeBus, 1);
 }

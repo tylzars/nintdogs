@@ -282,10 +282,8 @@ static inline u8 func_0203dfa0_inline(struct Unk02025bfc *a0, s16 a1) {
     return a0->mUnk_9e8->mUnk_10[a1];
 }
 
-// non-matching: regs, sched: add of a1 + 5 in r4 after the sub-struct load vs r6 before it; address of b0 in lr vs ip
 void func_0203dfa0(struct Unk02025bfc *a0, s32 a1) {
     struct Unk02139a3c b0;
-    u8 *v3;
     struct Unk02025bfcB *v10;
     s32 v8;
     s32 v11;
@@ -296,12 +294,11 @@ void func_0203dfa0(struct Unk02025bfc *a0, s32 a1) {
     if ((a1 << 1) + 1 != a0->mUnk_9e8->mUnk_72) {
         return;
     }
-    v3 = &a0->mUnk_d2;
-    *v3 = 1;
+    a0->mUnk_d2 = 1;
     if (func_0203dfa0_inline(a0, a1 + 5) < b0.mUnk_00[a1]) {
         return;
     }
-    *v3 = 1;
+    a0->mUnk_d2 = 1;
     v8 = 0;
     a0->mUnk_9e8->mUnk_72 = (a1 << 1) + 2;
     v9 = 0;

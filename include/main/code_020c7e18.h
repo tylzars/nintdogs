@@ -63,7 +63,7 @@ void func_020c82a0(void);
 s32 func_020c8354(struct Unk02159e0c *a0, s32 a1);
 s32 func_020c8380(struct Unk02159e0c *a0);
 void func_020c83a0(struct Unk02159e0c *a0);
-void func_020c83b8(struct Unk02159e0c *a0, s32 a1, s16 a2, s32 a3);
+s32 func_020c83b8(struct Unk02159e0c *a0, s32 a1, s16 a2, s32 a3);
 void func_020c85b4(struct Unk02159e0c *a0);
 void func_020c85d0(struct Unk02159e0c *a0);
 void func_020c8a88(struct Unk02159e0c *a0, struct Unk02025bfc *a1);

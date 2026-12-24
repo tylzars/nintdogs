@@ -16,18 +16,32 @@ static inline void func_ov004_0215fb1c_inline2(u16 a0, s32 a1) {
     ((u16 *) &data_ov004_0216e3c0->mUnk_36c4->mUnk_264)[v1] = a0;
 }
 
-// non-matching: regs, sched: the inlined offset and the loop counter in r7, r4 vs r4, r7 and the two pointers after
-// them in the same swap; the halfword load before vs after the pointer load
+static inline s32 func_ov004_0215fb1c_inline3(u32 a0, u32 a1) {
+    if (a0 < 0x20) {
+        if (a1 < 0x20) {
+            return a0 + (a1 << 5) << 1;
+        }
+        return (a0 + (a1 - 0x20 << 5) << 1) + 0x1000;
+    }
+    if (a1 < 0x20) {
+        return (a0 - 0x20 + (a1 << 5) << 1) + 0x800;
+    }
+    return (a0 - 0x20 + (a1 - 0x20 << 5) << 1) + 0x1800;
+}
+
+static inline u16 func_ov004_0215fb1c_inline4(s32 a0) {
+    return *(u16 *) ((u8 *) G2S_GetBG2ScrPtr() + a0);
+}
+
 void func_ov004_0215fb1c(void) {
     s32 v2;
     struct Unkov004_0215b5a4 *v3;
     s32 v4;
+    s32 v1;
     u32 v5;
     u32 v6;
-    s32 v1;
     s32 v7;
     s32 v8;
-    s32 v21;
     s32 v25;
 
     v1 = -1;
@@ -46,11 +60,11 @@ void func_ov004_0215fb1c(void) {
         }
         v2++;
     } while (v2 < 5);
-    for (v21 = 1; v21 < 5; v21++) {
-        if ((data_ov004_0216e3c0->mUnk_c1a[6][v21] & 0x3ff) ==
-            (*(u16 *) ((u8 *) G2S_GetBG2ScrPtr() + func_ov004_0215fb1c_inline(v5, v6)) & 0x3ff)) {
-            v1 = (s8) v21;
-            v21 = 5;
+    for (v2 = 1; v2 < 5; v2++) {
+        if ((data_ov004_0216e3c0->mUnk_c1a[6][v2] & 0x3ff) ==
+            (func_ov004_0215fb1c_inline4(func_ov004_0215fb1c_inline3(v5, v6)) & 0x3ff)) {
+            v1 = (s8) v2;
+            v2 = 5;
         }
     }
     if (v1 == -1) {

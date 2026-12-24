@@ -92,7 +92,6 @@ static inline struct Unk02027f7c *func_020354a8_inline2(s32 a0) {
     return 0;
 }
 
-// non-matching: size: 4 bytes smaller (0x160 vs 0x164); 4 words differ
 s32 func_020354a8(struct Unk0200cf88 *a0, s32 a1) {
     s32 v2;
     struct Unk02027f7c *v4;

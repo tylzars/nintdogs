@@ -15,7 +15,6 @@
 #include "screen_data_unpack.h"
 #include "registers.h"
 
-// non-matching: regs, sched: 3 words differ (first +0xac)
 s32 func_020ed7b8(void) {
     struct Unk0209f304_108 *v1;
     s32 v2;
@@ -23,6 +22,7 @@ s32 func_020ed7b8(void) {
     s32 v4;
     struct Unk0209f304_108 *v5;
     struct Unk0209f304_108 *v6;
+    enum { func_020ed7b8_enum } v7;
 
     v1 = data_02159eb4;
     if (v1 == 0) {
@@ -50,7 +50,8 @@ s32 func_020ed7b8(void) {
     if (v3->mUnk_4874 != 0) {
         v3->mUnk_4874 = 0;
         v5 = data_02159eb4;
-        v5->mUnk_4870 |= v5->mUnk_4878;
+        v7 = v5->mUnk_4878;
+        v5->mUnk_4870 |= v7;
     }
     v6 = data_02159eb4;
     return v6->mUnk_c0->mUnk_20(&v6->mUnk_c4);
@@ -120,21 +121,20 @@ struct Unk02006cb4 *func_020ed56c(struct Unk02006cb4 *a0) {
     return a0;
 }
 
-// non-matching: size: 16 bytes smaller (0x104 vs 0x114); 41 words differ (first +0x8)
+static inline struct Unk02102c34X *func_020ed2fc_inline(s32 a0) {
+    return &data_02159eb4->mUnk_1dec[a0];
+}
+
 s32 func_020ed458(s32 a0, u8 *a1, u8 *a2, u8 *a3, u8 *a4) {
+    s32 v5;
     struct Unk020ed2fcZ *v1;
     NNSG2dBinaryFileHeader *v2;
     NNSG2dBinaryFileHeader *v3;
     struct Unk0214cf5cB *v4;
-    s32 v5;
-    s32 *v6;
-    NNSG2dBinaryFileHeader **v7;
-    s32 v8;
-    NNSG2dBinaryFileHeader *v9;
     s32 b0;
     NNSG2dBinaryFileHeader *b4[5];
 
-    v1 = &data_02159eb4->mUnk_2338;
+    v1 = (struct Unk020ed2fcZ *) &func_020ed2fc_inline(2)->mUnk_24;
     v2 = func_020ff0dc(a0, a1);
     v3 = func_020ff0dc(a0, a2);
     b4[0] = 0;
@@ -144,22 +144,16 @@ s32 func_020ed458(s32 a0, u8 *a1, u8 *a2, u8 *a3, u8 *a4) {
     v4 = func_02006b9c(v3);
     v1->mUnk_08 = v4->mUnk_14;
     v1->mUnk_04 = v4->mUnk_10;
-    v5 = 0;
     v1->mUnk_0c = func_02006b68(v2)->mUnk_0c;
-    v6 = &b0;
-    v7 = b4;
-    v8 = 0;
-    do {
-        v9 = v7[v5];
-        if (v9 != 0) {
-            if (NNS_G2dGetUnpackedScreenData(v9, (NNSG2dBinaryBlockHeader **) v6) != 0) {
+    for (v5 = 0; v5 < 4; v5++) {
+        if (b4[v5] != 0) {
+            if (NNS_G2dGetUnpackedScreenData(b4[v5], (NNSG2dBinaryBlockHeader **) &b0) != 0) {
                 v1->mUnk_10[v5] = b0 + 0xc;
             }
         } else {
-            v1->mUnk_10[v5] = v8;
+            v1->mUnk_10[v5] = 0;
         }
-        v5++;
-    } while (v5 < 4);
+    }
     v1->mUnk_00 = 1;
     return 1;
 }
@@ -198,12 +192,11 @@ s32 func_020ed370(s32 a0, u8 *a1, u8 *a2, u8 *a3, u8 *a4) {
     return 1;
 }
 
-// non-matching: size: 16 bytes smaller (0x64 vs 0x74); 11 words differ (first +0x8)
 s32 func_020ed2fc(s32 a0, u8 *a1, s32 a2) {
     struct Unk020ed2fcZ *v1;
     s32 b0;
 
-    v1 = &data_02159eb4->mUnk_2338;
+    v1 = (struct Unk020ed2fcZ *) &func_020ed2fc_inline(2)->mUnk_24;
     if (NNS_G2dGetUnpackedScreenData(func_020ff0dc(a0, a1), (NNSG2dBinaryBlockHeader **) (&b0)) != 0) {
         v1->mUnk_10[a2] = b0 + 0xc;
     } else {
@@ -272,8 +265,10 @@ struct Unk020edc34 *func_020ed1e8(void) {
     return v1;
 }
 
-// non-matching: size: 4 bytes larger (0x140 vs 0x13c); 20 words differ (first +0x0)
 void *func_020ed0ac(s32 a0) {
+    void *v1;
+
+    v1 = data_021446ac;
     switch (a0) {
         default:
         case 0x30001:
@@ -281,53 +276,70 @@ void *func_020ed0ac(s32 a0) {
         case 0x3000a:
         case 0x3000c:
         case 0x30014:
-            return data_021446ac;
+            break;
         case 0x30000:
-            return data_021446c4;
+            v1 = data_021446c4;
+            break;
         case 0x30002:
-            return data_021446dc;
+            v1 = data_021446dc;
+            break;
         case 0x30003:
-            return data_021446ec;
+            v1 = data_021446ec;
+            break;
         case 0x30004:
-            return data_021446fc;
+            v1 = data_021446fc;
+            break;
         case 0x30005:
-            return data_0214471c;
+            v1 = data_0214471c;
+            break;
         case 0x30006:
-            return data_02144728;
+            v1 = data_02144728;
+            break;
         case 0x30008:
-            return data_02144740;
+            v1 = data_02144740;
+            break;
         case 0x30009:
-            return data_02144748;
+            v1 = data_02144748;
+            break;
         case 0x3000b:
-            return data_02144750;
+            v1 = data_02144750;
+            break;
         case 0x3000d:
-            return data_02144758;
+            v1 = data_02144758;
+            break;
         case 0x3000e:
-            return data_02144770;
+            v1 = data_02144770;
+            break;
         case 0x3000f:
-            return data_02144784;
+            v1 = data_02144784;
+            break;
         case 0x30010:
-            return data_02144798;
+            v1 = data_02144798;
+            break;
         case 0x30011:
-            return data_021447a4;
+            v1 = data_021447a4;
+            break;
         case 0x30012:
-            return data_021447ac;
+            v1 = data_021447ac;
+            break;
         case 0x30013:
-            return data_021447c0;
+            v1 = data_021447c0;
+            break;
         case 0x30015:
-            return data_021447c8;
+            v1 = data_021447c8;
+            break;
     }
+    return v1;
 }
 
-// non-matching: regs, sched: 24 words differ (first +0x8)
 s32 func_020ecffc(u32 a0, struct Unk020ecffc *a1) {
     u32 v7;
-    u16 *v6;
-    s32 v5;
     u32 v4;
-    s32 v3;
+    s32 v5;
     s32 v2;
+    u16 *v6;
     s32 v1;
+    s32 v3;
 
     v1 = a0;
     v2 = 1;
@@ -343,12 +355,12 @@ s32 func_020ecffc(u32 a0, struct Unk020ecffc *a1) {
     } while (v3 < 0xa);
     v5 = 0;
     if (v2 > 0) {
-        v6 = &a1->mUnk_00[v2];
         do {
-            v7 = a0;
+            v7 = a0 % 0xa;
+            a0 /= 0xa;
+            v6 = &a1->mUnk_00[v2];
+            (v6 - v5)[-1] = (u16) v7 + 0x30;
             v5++;
-            (v6 - v5)[-1] = (u16) (a0 % 0xa) + 0x30;
-            a0 = v7 / 0xa;
         } while (v5 < v2);
     }
     a1->mUnk_00[v2] = 0;
@@ -405,13 +417,15 @@ s32 func_020ecf08(u32 a0, struct Unk020ecf08Z *a1, s32 a2) {
     return v2 + 1;
 }
 
-// non-matching: size: 4 bytes smaller (0x2c vs 0x30); 2 words differ (first +0x0)
 void func_020eced8(u16 *a0, s32 a1, s32 a2) {
+    u16 v1;
+
+    v1 = a2 << 0xc;
     if (a1 == 0) {
         return;
     }
     do {
-        *a0 += a2 << 0xc;
+        *a0 += v1;
         a0++;
         a1 = (u16) (a1 - 1);
     } while (a1 != 0);

@@ -18,7 +18,7 @@ struct Unkov024_0215a258U {
     /* 12 */ u8 pad_12[0x4];
     /* 16 */ u16 mUnk_16;
     /* 18 */ u16 mUnk_18;
-    /* 1a */ u8 pad_1a[0x1e];
+    /* 1a */ u8 pad_1a[0xe];
 };
 
 struct Unkov024_0215a258V {

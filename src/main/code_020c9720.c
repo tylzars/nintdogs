@@ -199,8 +199,7 @@ struct Unk020c9f94 *func_020c9ffc(struct Unk0207d42cB **a0, s32 a1) {
     return v1;
 }
 
-// non-matching: regs: 10 words differ (first +0x18)
-s32 func_020c9f94(struct Unk020c9f94 *a0, s32 a1) {
+void func_020c9f94(struct Unk020c9f94 *a0, s32 a1) {
     func_020ca530(a0, 2);
     a0->mUnk_14 = (s32(*)()) func_020c9f64;
     a0->mUnk_18 = 0;
@@ -210,7 +209,6 @@ s32 func_020c9f94(struct Unk020c9f94 *a0, s32 a1) {
     a0->mUnk_2a = 0;
     a0->mUnk_2c = -0x1000;
     a0->mUnk_2e = 0;
-    return -0x1000;
 }
 
 void func_020c9f64(struct Unk020c9f64 *a0) {
@@ -396,123 +394,98 @@ struct Unk020c9990X *func_020c9990(s32 *a0) {
     return v1;
 }
 
-// non-matching: size: 4 bytes larger (0x174 vs 0x170); 49 words differ (first +0x8)
-s32 func_020c9820(void *a0) {
-    struct Unk020c9518B *v11;
-    u8 *v1;
+void func_020c9820(void *a0) {
+    struct Unk020c9518B *v5;
+    s32 v1;
     s32 v2;
     s32 v3;
     s32 v4;
-    s32 v5;
-    s32 *v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
 
-    v11 = a0;
-    v1 = &v11->mUnk_01;
-    v2 = (s16) v11->mUnk_02;
-    v3 = (s16) v11->mUnk_04;
-    *v1 = 0;
+    v5 = a0;
+    v1 = v5->mUnk_02;
+    v2 = v5->mUnk_04;
+    v5->mUnk_01 = 0;
+    v3 = v1 << 0xc;
     v4 = v2 << 0xc;
-    v11->mUnk_0c += v11->mUnk_08;
-    v5 = v11->mUnk_00;
-    v6 = &v11->mUnk_0c;
-    switch (v5) {
-        default:
-            return (s32) v11;
+    v5->mUnk_0c += v5->mUnk_08;
+    switch (v5->mUnk_00) {
         case 1:
-            if (v11->mUnk_0c < v4) {
-                v11->mUnk_0c = v4;
-                v11->mUnk_08 = 0;
-                *v1 = v11->mUnk_01 | 1;
+            if (v5->mUnk_0c < v3) {
+                v5->mUnk_0c = v3;
+                v5->mUnk_08 = 0;
+                v5->mUnk_01 |= 1;
             }
-            if (v11->mUnk_0c < v3 << 0xc) {
-                return (s32) v11;
+            if (v5->mUnk_0c >= v4) {
+                v5->mUnk_0c = v4 - 1;
+                v5->mUnk_08 = 0;
+                v5->mUnk_01 |= 1;
             }
-            v11->mUnk_0c = (v3 << 0xc) - 1;
-            v11->mUnk_08 = 0;
-            v7 = v11->mUnk_01 | 1;
-            v11->mUnk_01 = v7;
-            return v7;
+            break;
         case 0:
-            if (v11->mUnk_0c < v4) {
-                *v6 += v3 << 0xc;
-                *v1 = v11->mUnk_01 | 2;
+            if (v5->mUnk_0c < v3) {
+                v5->mUnk_0c += v4;
+                v5->mUnk_01 |= 2;
             }
-            v8 = v11->mUnk_0c;
-            if (v8 < v3 << 0xc) {
-                return (s32) v11;
+            if (v5->mUnk_0c >= v4) {
+                v5->mUnk_0c -= v4;
+                v5->mUnk_01 |= 2;
             }
-            v11->mUnk_0c = v8 - (v3 << 0xc);
-            v9 = v11->mUnk_01 | 2;
-            v11->mUnk_01 = v9;
-            return v9;
+            break;
         case 2:
-            if (v11->mUnk_0c < v4) {
-                v11->mUnk_0c = v4;
-                v11->mUnk_08 = 0;
-                *v1 = v11->mUnk_01 | 1;
+            if (v5->mUnk_0c < v3) {
+                v5->mUnk_0c = v3;
+                v5->mUnk_08 = 0;
+                v5->mUnk_01 |= 1;
             }
-            if (v11->mUnk_0c < v3 << 0xc) {
-                return (s32) v11;
+            if (v5->mUnk_0c >= v4) {
+                v5->mUnk_0c = v3;
+                v5->mUnk_08 = 0;
+                v5->mUnk_01 |= 1;
             }
-            v11->mUnk_0c = v4;
-            v11->mUnk_08 = 0;
-            v10 = v11->mUnk_01 | 1;
-            v11->mUnk_01 = v10;
-            return v10;
+            break;
     }
 }
 
-// non-matching: size, frame: 4 bytes smaller (0xfc vs 0x100); 41 words differ (first +0x4)
-struct Unk020c9720B *func_020c9720(struct Unk0207d42cB **a0, s32 a1, struct Unk020c9720 *a2) {
-    struct Unk0207d42cB **v1;
-    struct Unk020c9720B *v2;
-    struct Unk020c9720B *v3;
-    s16 v4;
-    struct Unk020c9720B *v5;
-    s32 v6;
-    s32 v7;
-    struct Unk020c9720C *v8;
-    struct Unk020c9720B *v9;
-    u32 v10;
-    s32 v11;
+static inline struct Unk020c9720B *func_020c9720_inline(struct Unk0207d42cB **a0, struct Unk020c9720 *a1) {
+    struct Unk020c9720B *v1;
+    u32 v2;
+    vu32 b0;
 
-    v1 = a0;
-    v2 = func_020038a8((s32 *) a0, (a1 * 0x24));
-    v3 = v2;
-    v4 = 0;
-    if (a1 > 0) {
-        v5 = v2;
-        v6 = 0;
-        v7 = 0;
-        do {
-            v8 = a2->mUnk_04;
-            v9 = 0;
-            if (v8) {
-                v10 = ((v8->mUnk_17 << 1) + 0x1c & ~3);
-                v9 = func_020038a8((s32 *) v1, v10);
-                v11 = 0;
-                MIi_CpuClear32((u32) v11, v9, v10);
-            }
-            v5->mUnk_00 = v6;
-            v5->mUnk_04 = data_02142be8;
-            v4++;
-            v5->mUnk_06 = data_02142be8;
-            v5->mUnk_08 = 0x1000;
-            v5->mUnk_0c = a2;
-            v5->mUnk_10 = v9;
-            v5->mUnk_14 = v6;
-            v5->mUnk_15 = v6;
-            v5->mUnk_16 = v6;
-            v5->mUnk_18 = v6;
-            v5->mUnk_1a = v6;
-            v5->mUnk_1c = 0x1000;
-            v5->mUnk_20 = v6;
-            v5++;
-        } while (v4 < a1);
+    v1 = 0;
+    if (a1->mUnk_04) {
+        v2 = ((a1->mUnk_04->mUnk_17 << 1) + 0x1c & ~3);
+        v1 = func_020038a8((s32 *) a0, v2);
+        b0 = 0;
+        MIi_CpuClear32(b0, v1, v2);
     }
-    return v3;
+    return v1;
+}
+
+static inline void func_020c9720_inline2(struct Unk020c9720B *a0, struct Unk020c9720 *a1, struct Unk020c9720B *a2) {
+    a0->mUnk_00 = 0;
+    a0->mUnk_04 = data_02142be8;
+    a0->mUnk_06 = data_02142be8;
+    a0->mUnk_08 = 0x1000;
+    a0->mUnk_0c = a1;
+    a0->mUnk_10 = a2;
+    a0->mUnk_14 = 0;
+    a0->mUnk_15 = 0;
+    a0->mUnk_16 = 0;
+    a0->mUnk_18 = 0;
+    a0->mUnk_1a = 0;
+    a0->mUnk_1c = 0x1000;
+    a0->mUnk_20 = 0;
+}
+
+struct Unk020c9720B *func_020c9720(struct Unk0207d42cB **a0, s32 a1, struct Unk020c9720 *a2) {
+    struct Unk020c9720B *v1;
+    struct Unk020c9720B *v2;
+    s16 v3;
+
+    v1 = func_020038a8((s32 *) a0, (a1 * 0x24));
+    for (v3 = 0; v3 < a1; v3++) {
+        v2 = func_020c9720_inline(a0, a2);
+        func_020c9720_inline2(&v1[v3], a2, v2);
+    }
+    return v1;
 }

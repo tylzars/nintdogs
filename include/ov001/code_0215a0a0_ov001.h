@@ -10,8 +10,6 @@ struct Unkov001_0215c540;
 struct Unkov001_0215a170Z {
     /* 0 */ u16 mUnk_00;
     /* 2 */ u16 mUnk_02;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
 };
 
 extern u8 data_ov001_0215c1f0[][14];

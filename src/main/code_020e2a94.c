@@ -195,17 +195,37 @@ struct Unk020dc008 *func_020e328c(struct Unk0207d42cB **a0, s32 a1, struct Unk02
     return v1;
 }
 
-// non-matching: regs, order: 37 words differ (first +0x0)
+enum func_020e3078_enum { func_020e3078_enum_0 };
+
+static inline u8 *func_020e3078_inline(s32 a0, u8 *a1, u8 *a2, u8 *a3) {
+    u8 *v1;
+
+    v1 = 0;
+    switch (a0) {
+        default:
+            if (a0 == 2) {
+                v1 = a3;
+            }
+            break;
+        case 0:
+            v1 = a1;
+            break;
+        case 1:
+            v1 = a2;
+            break;
+    }
+    return v1;
+}
+
 struct Unk02159e9cB *func_020e3078(s32 *a0, s32 a1, s32 a2) {
     struct Unk02159e9cB *v1;
-    u8 *v2;
     s32 v3;
-    u8 *v4;
-    u8 *v5;
+    enum func_020e3078_enum v7;
+    enum func_020e3078_enum v8;
+    enum func_020e3078_enum v9;
     u8 b8[64];
 
     v1 = func_020038a8(a0, 0x3c);
-    v2 = 0;
     v1->mUnk_00 = 0;
     v1->mUnk_02 = a1;
     v1->mUnk_04 = 0;
@@ -218,53 +238,17 @@ struct Unk02159e9cB *func_020e3078(s32 *a0, s32 a1, s32 a2) {
     v1->mUnk_28 = 0;
     v1->mUnk_2c = 0;
     v1->mUnk_30 = 0;
-    switch (a1) {
-        default:
-            if (a1 == 2) {
-                v2 = data_021444e8;
-            }
-            break;
-        case 0:
-            v2 = data_021444c0;
-            break;
-        case 1:
-            v2 = data_021444d4;
-            break;
-    }
-    v3 = a2 - 1;
-    func_0205ece8(b8, 0x40, (data_021444fc), v2, v3, data_021444b8);
+    v7 = (enum func_020e3078_enum)(s32) data_021444b8;
+    func_0205ece8(b8, 0x40, data_021444fc, func_020e3078_inline(a1, data_021444c0, data_021444d4, data_021444e8),
+                  v3 = a2 - 1, (u8 *) v7);
     v1->mUnk_08 = func_02006bd0((NNSG2dBinaryFileHeader *) func_020c7790(b8));
-    v4 = 0;
-    switch (a1) {
-        default:
-            if (a1 == 2) {
-                v4 = data_02144538;
-            }
-            break;
-        case 0:
-            v4 = data_02144510;
-            break;
-        case 1:
-            v4 = data_02144524;
-            break;
-    }
-    func_0205ece8(b8, 0x40, (data_0214454c), v4, v3, data_02144508);
+    v8 = (enum func_020e3078_enum)(s32) data_02144508;
+    func_0205ece8(b8, 0x40, data_0214454c, func_020e3078_inline(a1, data_02144510, data_02144524, data_02144538), v3,
+                  (u8 *) v8);
     v1->mUnk_0c = func_02006b9c((NNSG2dBinaryFileHeader *) func_020c7790(b8));
-    v5 = 0;
-    switch (a1) {
-        default:
-            if (a1 == 2) {
-                v5 = data_02144588;
-            }
-            break;
-        case 0:
-            v5 = data_02144560;
-            break;
-        case 1:
-            v5 = data_02144574;
-            break;
-    }
-    func_0205ece8(b8, 0x40, (data_0214459c), v5, v3, data_02144558);
+    v9 = (enum func_020e3078_enum)(s32) data_02144558;
+    func_0205ece8(b8, 0x40, data_0214459c, func_020e3078_inline(a1, data_02144560, data_02144574, data_02144588), v3,
+                  (u8 *) v9);
     v1->mUnk_10 = func_02006b68((NNSG2dBinaryFileHeader *) func_020c7790(b8));
     v1->mUnk_14 = NNS_G2dGetCellDataByIdx((NNSG2dCellDataBank *) v1->mUnk_08, 0);
     v1->mUnk_18 = 0x80000;
@@ -362,16 +346,15 @@ struct Unk02159e9cB **func_020e2db8(void) {
 
 void func_020e2db4(void) {}
 
-// non-matching: size, frame: 4 bytes larger (0x214 vs 0x210); 31 words differ (first +0x4)
+// non-matching: regs: data_0215a070 value in r4 and buffer address in r3 vs r3 and r4; 5 words differ
 void func_020e2ba4(struct Unk020e2ba4 *a0) {
     s32 v1;
     s32 v2;
     struct Unk0215a070 *v3;
     struct Unk0215a070 *v4;
-    struct Unk0215a070 *v5;
     s32 v6;
     s32 v7;
-    struct Unk0215a070 b0;
+    struct Unk021444acB b0;
 
     v1 = a0->mUnk_04;
     if (v1 <= 0) {
@@ -412,18 +395,11 @@ void func_020e2ba4(struct Unk020e2ba4 *a0) {
             v2 = data_02159e74->mUnk_34->mUnk_04;
             if (v2 >= 1 && v2 <= 3) {
                 v3 = data_0215a070;
-                v4 = &b0;
-                v4->mUnk_00 = data_021444ac.mUnk_00;
-                if (v3) {
-                    v4 = v3->mUnk_00.mUnk_00;
-                }
-                v5 = &b0;
-                if (!v3) {
-                    v4 = 0;
-                }
-                func_0208129c(v4, 5, (struct Unk0208129c *) v5);
-                func_0208129c(v4, 6, (struct Unk0208129c *) (&b0));
-                func_0208129c(v4, 7, (struct Unk0208129c *) (&b0));
+                b0 = data_021444ac.mUnk_00;
+                v4 = v3 ? v3->mUnk_00.mUnk_00 : 0;
+                func_0208129c(v4, 5, (struct Unk0208129c *) &b0);
+                func_0208129c(v4, 6, (struct Unk0208129c *) &b0);
+                func_0208129c(v4, 7, (struct Unk0208129c *) &b0);
             }
             func_020f9294((s16) (data_02159e74->mUnk_34->mUnk_04 - 1));
             v6 = 7;

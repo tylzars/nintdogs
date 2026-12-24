@@ -28,7 +28,7 @@ extern char HW_DTCM[];
 
 void func_0207e670(DGTHash2Context *a0);
 s32 func_0207e970(DGTHash2Context *a0, const u8 *a1, u32 a2);
-void func_0207ea5c(DGTHash2Context *a0, u8 *a1, ...);
+s32 func_0207ea5c(DGTHash2Context *a0, u8 *a1);
 s32 func_0207eb18(DGTHash2Context *a0);
 void func_0207eb80(s32 a0, s32 a1);
 void func_0207ec00(void);
@@ -36,3 +36,8 @@ void func_0207ec10(void);
 void func_0207ec20(void);
 void func_0207ec30(void);
 void func_0207ec40(void);
+
+struct Unk0207eb80 {
+    /* 0000 */ u8 pad_0000[0x3ff8];
+    /* 3ff8 */ u32 mUnk_3ff8;
+};

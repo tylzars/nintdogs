@@ -72,5 +72,5 @@ void func_02094d24(void *a0, u32 a1);
 s32 func_02094d9c(s32 a0);
 s32 func_02094db4(s32 a0);
 s32 func_02094e54(s32 a0, struct Unk02093bc4 *a1);
-s32 func_02094f1c(s32 a0, s32 a1);
+void func_02094f1c(s32 a0, s32 a1);
 s32 func_02094f74(s16 *a0, s32 *a1, s32 a2);

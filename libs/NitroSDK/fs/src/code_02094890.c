@@ -110,32 +110,22 @@ s32 func_02094f74(s16 *a0, s32 *a1, s32 a2) {
     return 0;
 }
 
-// non-matching: regs, order: a0 in r5 and a1 in r4, the second store through the first element address vs a0 in r4
-// and a1 in r5, the table entry read again before the second store
-s32 func_02094f1c(s32 a0, s32 a1) {
-    struct Unk02154664B *v1;
-
+void func_02094f1c(s32 a0, s32 a1) {
     func_02094bf0(&data_02154664[a0], a1);
-    data_0215467c[a0]->mUnk_94[a1].mUnk_00 = 1;
+    ((struct Unk02154664B **) data_0215467c)[a0]->mUnk_94[a1].mUnk_00 = 1;
     data_0215467c[a0]->mUnk_94[a1].mUnk_04 = 1;
-    v1 = data_0215467c[a0];
-    return (s32) &v1->mUnk_94[a1];
 }
 
-// non-matching: regs, order: the mask in sl and the index in r9, the zeros set up after the table load vs the mask in
-// r9 and the index in sl
 s32 func_02094e54(s32 a0, struct Unk02093bc4 *a1) {
     s32 v2;
     s32 v1;
     struct Unk02093bc4 *v3;
-    struct Unk02154664B **v4;
     s32 v5;
     s32 v6;
 
     v1 = 0;
     v2 = 0;
     v3 = a1;
-    v4 = data_0215467c;
     v5 = 0;
     v6 = 0;
     do {
@@ -143,17 +133,17 @@ s32 func_02094e54(s32 a0, struct Unk02093bc4 *a1) {
             if (v3->mUnk_00 == 0 || v3->mUnk_02 != 0x100) {
                 v1 |= 1 << v2;
             }
-            v4[a0]->mUnk_94[v2].mUnk_14 = v3;
-            if (v4[a0]->mUnk_94[v2].mUnk_14->mUnk_00 != 0) {
-                v4[a0]->mUnk_94[v2].mUnk_00 = v6;
-                v4[a0]->mUnk_94[v2].mUnk_04 = 1;
+            ((struct { struct Unk02154664B *m; } *) data_0215467c)[a0].m->mUnk_94[v2].mUnk_14 = v3;
+            if (((struct { struct Unk02154664B *m; } *) data_0215467c)[a0].m->mUnk_94[v2].mUnk_14->mUnk_00 != 0) {
+                ((struct { struct Unk02154664B *m; } *) data_0215467c)[a0].m->mUnk_94[v2].mUnk_00 = v6;
+                ((struct { struct Unk02154664B *m; } *) data_0215467c)[a0].m->mUnk_94[v2].mUnk_04 = 1;
             }
         } else {
-            v4[a0]->mUnk_94[v2].mUnk_00 = v5;
-            v4[a0]->mUnk_94[v2].mUnk_04 = v5;
+            ((struct { struct Unk02154664B *m; } *) data_0215467c)[a0].m->mUnk_94[v2].mUnk_00 = v5;
+            ((struct { struct Unk02154664B *m; } *) data_0215467c)[a0].m->mUnk_94[v2].mUnk_04 = v5;
         }
-        v2++;
         v3++;
+        v2++;
     } while (v2 < 0x14);
     return v1;
 }

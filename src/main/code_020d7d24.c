@@ -41,8 +41,6 @@ void func_020d8514(void) {
     func_020ce1a0(v2, 0, 2, b8, v1);
 }
 
-// non-matching: regs, sched: the first clear's zero in r7 then copied to r2, and the slot loop's counter in r1 with its
-// offset in r0 vs r2 stored then copied to r7, and r0 with r1
 struct Unk02159e74B *func_020d7f64(void *a0, void *a1) {
     struct Unk02159e74B *v1;
     s32 v2;
@@ -61,16 +59,12 @@ struct Unk02159e74B *func_020d7f64(void *a0, void *a1) {
     s32 v17;
     s32 v18;
     s16 v19;
-    s16 v20;
-    s32 v22;
     struct Unk020d9938C *v23;
     void *v24;
     s16 v25;
     struct Unk020d01e0 *v27;
     struct Unk020d9938C *v28;
-    struct Unk020d62d8 **v26;
     s16 v29;
-    s32 v31;
     struct Unk020d9938C *v32;
     void *v33;
     struct Unk020d5e78 *v34;
@@ -102,10 +96,10 @@ struct Unk02159e74B *func_020d7f64(void *a0, void *a1) {
         func_020e58c4((struct Unk020e58c4 *) (v1->mUnk_1c));
     }
     v1->mUnk_20 = 0;
-    v4 = 0;
     for (v3 = 0; v3 < 3; v3++) {
         v1->mUnk_24[v3] = 0;
     }
+    v4 = 0;
     v6 = data_02159e7c->mUnk_00;
     switch (v6) {
         case 0xc:
@@ -164,17 +158,16 @@ struct Unk02159e74B *func_020d7f64(void *a0, void *a1) {
                     v19++;
                 } while (v19 < v18);
             }
-            v20 = 0;
+            v19 = 0;
             if (v18 > 0) {
                 do {
-                    v22 = ((struct Unk020d9938C(*)[3]) & data_02159e7c->mUnk_20)[0][v20].mUnk_00;
-                    v23 = &((struct Unk020d9938C(*)[3]) & data_02159e7c->mUnk_20)[0][v20];
-                    v24 = v1->mUnk_24[v20];
-                    if ((v22 & 1) != 0 && (v22 & 2) != 0) {
+                    v23 = &((struct Unk020d9938C(*)[3]) & data_02159e7c->mUnk_20)[0][v19];
+                    v24 = v1->mUnk_24[v19];
+                    if ((v23->mUnk_00 & 1) != 0 && (v23->mUnk_00 & 2) != 0) {
                         v23->mUnk_04 = v24;
                     }
-                    v20++;
-                } while (v20 < v1->mUnk_20);
+                    v19++;
+                } while (v19 < v1->mUnk_20);
             }
             break;
         case 0x12:
@@ -182,16 +175,14 @@ struct Unk02159e74B *func_020d7f64(void *a0, void *a1) {
             v1->mUnk_20 = 3;
             v25 = 0;
             if (v1->mUnk_20 > 0) {
-                v26 = v1->mUnk_24;
                 v27 = 0;
                 do {
                     v28 = &(&data_02159e7c->mUnk_20)[v25];
                     b8 = v27;
-                    func_020c6858((struct Unk020d01e0 **) v26, &b8, a0, v25);
+                    func_020c6858((struct Unk020d01e0 **) &v1->mUnk_24[v25], &b8, a0, v25);
                     v28->mUnk_04 = v1->mUnk_24[v25];
                     v28->mUnk_08 = (u8(*)[0x13c]) b8;
                     v25++;
-                    v26++;
                 } while (v25 < v1->mUnk_20);
             }
             break;
@@ -202,10 +193,9 @@ struct Unk02159e74B *func_020d7f64(void *a0, void *a1) {
             v29 = 0;
             if (v1->mUnk_20 > 0) {
                 do {
-                    v31 = ((struct Unk020d9938C(*)[3]) & data_02159e7c->mUnk_20)[0][v29].mUnk_00;
                     v32 = &((struct Unk020d9938C(*)[3]) & data_02159e7c->mUnk_20)[0][v29];
                     v33 = v1->mUnk_24[v29];
-                    if ((v31 & 1) != 0 && (v31 & 2) != 0) {
+                    if ((v32->mUnk_00 & 1) != 0 && (v32->mUnk_00 & 2) != 0) {
                         v32->mUnk_04 = v33;
                     }
                     v29++;

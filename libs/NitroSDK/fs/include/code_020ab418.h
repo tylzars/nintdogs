@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "code_020073e4.h"
+#include "matrix_4x3_basic_2.h"
 #include "code_020080c8.h"
 #include "code_0200c0d8.h"
 
@@ -82,8 +83,8 @@ struct Unk020ab418 {
     /* 0bc */ s32 mUnk_bc;
     /* 0c0 */ u8 pad_c0[0x4];
     /* 0c4 */ s32 mUnk_c4;
-    /* 0c8 */ struct Unk020ab454B mUnk_c8;
-    /* 0e8 */ u8 pad_e8[0x84];
+    /* 0c8 */ MtxFx43 mUnk_c8;
+    /* 0f8 */ u8 pad_f8[0x74];
     /* 16c */ s32 mUnk_16c;
     /* 170 */ u8 pad_170[0xa4];
     /* 214 */ struct Unk020ab454D *mUnk_214;
@@ -108,10 +109,8 @@ struct Unk020ab454F {
     /* 22 */ u8 pad_22[0x6];
     /* 28 */ s32 mUnk_28;
     /* 2c */ u8 pad_2c[0x4];
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ struct Unk020ab454G mUnk_3c;
+    /* 30 */ Vec3 mUnk_30;
+    /* 3c */ MtxFx43 mUnk_3c;
 };
 
 struct Unk020ab454Y {

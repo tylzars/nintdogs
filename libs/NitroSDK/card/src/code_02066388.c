@@ -6,7 +6,6 @@
 #include "code_02065508.h"
 #include "code_0207f59c.h"
 
-// non-matching: size: 4 bytes smaller (0x138 vs 0x13c); 14 words differ (first +0x14)
 s32 func_02066388(struct Unk0214ec20 *a0, s32 a1, s32 a2) {
     s32 v1;
     CardCommandArg *v2;
@@ -15,7 +14,7 @@ s32 func_02066388(struct Unk0214ec20 *a0, s32 a1, s32 a2) {
 
     v1 = a2;
     if ((a0->mUnk_34 & 2) == 0) {
-        a0->mUnk_34 = a0->mUnk_34 | 2;
+        a0->mUnk_34 |= 2;
         while (PXI_IsCallbackReady(0xb, 1) == 0) {
             OS_SpinWait((u32) 0x64);
         }

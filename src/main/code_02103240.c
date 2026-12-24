@@ -200,62 +200,61 @@ void func_021034d8(s32 a0, NNSG2dBinaryFileHeader *a1) {
     }
 }
 
-// non-matching: regs, order: 78 words differ (first +0x2c)
+static inline s32 func_0210334c_inline(s32 a0, struct Unk0210334cW *a1) {
+    return (a1->mUnk_04 & ~0xf000) | a0;
+}
+
+// non-matching: regs: the add at +0x114 takes the offset first vs the data word first
 void func_0210334c(s32 a0, Unk02085d14 *a1) {
     struct Unk02102c34X *v1;
     u16 v2;
     struct Unk02102c34X *v3;
-    u32 v4;
     struct Unk02102c34X *v5;
-    s32 v6;
     s32 v7;
+    s32 v6;
+    u32 v4;
     struct Unk0210334cW *v8;
     s32 v9;
     s32 v10;
 
     v1 = &data_02159eb4->mUnk_1dec[a0];
-    if (a1 != 0) {
-        v1->mUnk_0c = a1;
-        v1->mUnk_14 = GetLayoutObjData(a1);
-        v1->mUnk_1c = GetLayoutObjDataSize(a1);
-        v1->mUnk_00 = 1;
-        if (a0 != 1 && a0 != 3) {
-            return;
-        }
-        v2 = 0;
-        if (v1->mUnk_20 <= 0) {
-            return;
-        }
-        do {
-            v3 = &data_02159eb4->mUnk_1dec[a0];
-            v4 = (u32) (((struct Unk0210334cW *) GetLayoutEntryFirstRecord(v3->mUnk_0c,
-                                                                           v3->mUnk_08->mUnk_0c[v2].mUnk_00))
-                            ->mUnk_04
-                        << 0x10) >>
-                 0x1c;
-            if (v4 <= 1) {
-                v5 = &data_02159eb4->mUnk_1dec[a0];
-                v6 = v5->mUnk_08->mUnk_0c[v2].mUnk_00;
-                v7 = GetLayoutEntryRecordCount(v5->mUnk_0c, v6);
-                v8 = GetLayoutEntryFirstRecord(data_02159eb4->mUnk_1dec[a0].mUnk_0c, v6);
-                v9 = 0;
-                if (v7 > 0) {
-                    v10 = ((v4 + 0xe) & 0xf) << 0xc;
-                    do {
-                        v9++;
-                        v8->mUnk_04 = (v8->mUnk_04 & ~0xf000) | v10;
-                        v8++;
-                    } while (v9 < v7);
-                }
-            }
-            v2++;
-        } while (v2 < v1->mUnk_20);
+    if (a1 == 0) {
+        v1->mUnk_0c = 0;
+        v1->mUnk_14 = 0;
+        v1->mUnk_1c = 0;
+        v1->mUnk_00 = 0;
         return;
     }
-    v1->mUnk_0c = 0;
-    v1->mUnk_14 = 0;
-    v1->mUnk_1c = 0;
-    v1->mUnk_00 = 0;
+    v1->mUnk_0c = a1;
+    v1->mUnk_14 = GetLayoutObjData(a1);
+    v1->mUnk_1c = GetLayoutObjDataSize(a1);
+    v1->mUnk_00 = 1;
+    if (a0 != 1 && a0 != 3) {
+        return;
+    }
+    for (v2 = 0; v2 < v1->mUnk_20; v2++) {
+        v3 = &data_02159eb4->mUnk_1dec[a0];
+        v4 = (u32) (((struct Unk0210334cW *) GetLayoutEntryFirstRecord(v3->mUnk_0c, v3->mUnk_08->mUnk_0c[v2].mUnk_00))
+                        ->mUnk_04
+                    << 0x10) >>
+             0x1c;
+        if (v4 <= 1) {
+            v5 = &data_02159eb4->mUnk_1dec[a0];
+            v6 = v5->mUnk_08->mUnk_0c[v2].mUnk_00;
+            v7 = GetLayoutEntryRecordCount(v5->mUnk_0c, v6);
+            v8 = GetLayoutEntryFirstRecord(data_02159eb4->mUnk_1dec[a0].mUnk_0c, v6);
+            v9 = 0;
+            if (v7 > 0) {
+                v10 = (v4 + 0xe) & 0xf;
+                v10 <<= 0xc;
+                do {
+                    v9++;
+                    v8->mUnk_04 = func_0210334c_inline(v10, v8);
+                    v8++;
+                } while (v9 < v7);
+            }
+        }
+    }
 }
 
 s32 func_021032f0(s32 a0, NNSG2dBinaryFileHeader *a1) {

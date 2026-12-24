@@ -193,7 +193,6 @@ void func_ov003_021756c4(struct Unk0200cf88 *a0) {
     func_0203e5e8(a0, 0xec);
 }
 
-// non-matching: size: 4 bytes smaller (0x3f4 vs 0x3f8); 32 words differ (first +0x13c)
 void func_ov003_021752cc(struct Unk0200cf88 *a0) {
     s32 v1;
     s32 v2;
@@ -263,12 +262,16 @@ void func_ov003_021752cc(struct Unk0200cf88 *a0) {
                 func_0203e5e8(a0, 0x3af);
                 return;
             default:
-                return;
+                break;
         }
     } else if (v1 != 0) {
         v2 = a0->mUnk_a5;
         v3 = 0x32;
         switch (v2) {
+            case 1:
+            case 2:
+                v3 = 0x32;
+                break;
             case 3:
             case 4:
                 v3 = 0x26;
@@ -306,7 +309,7 @@ void func_ov003_021752cc(struct Unk0200cf88 *a0) {
                 func_0203e5e8(a0, 0x3af);
                 return;
             default:
-                return;
+                break;
         }
     } else {
         if ((u32) a0->mUnk_fc <= 0xc8) {
@@ -332,7 +335,7 @@ void func_ov003_021752cc(struct Unk0200cf88 *a0) {
                 func_0203e5e8(a0, 0x3af);
                 return;
             default:
-                return;
+                break;
         }
     }
 }

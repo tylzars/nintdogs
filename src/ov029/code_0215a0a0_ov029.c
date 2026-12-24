@@ -26,16 +26,15 @@
 
 void func_ov029_0215a534(void) {}
 
-// non-matching: regs, order: 7 words differ (first +0x14)
 struct Unk02004270Z *func_ov029_0215a444(struct Unk0207d42cB **a0) {
     s32 v1;
     struct Unk02005e08 b16;
 
     func_02005e08(&b16);
     b16.mUnk_02 = 0x17;
+    b16.mUnk_06 = 1;
     b16.mUnk_08 = 0;
     b16.mUnk_0e = 4;
-    b16.mUnk_06 = 1;
     b16.mUnk_0a = 1;
     b16.mUnk_16 = 3;
     b16.mUnk_18 = 0x10;
@@ -96,21 +95,17 @@ void func_ov029_0215a2c4(void) {
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
 }
 
-// non-matching: size, frame: 16 bytes smaller (0x6c vs 0x7c); 11 words differ (first +0x4)
-void func_ov029_0215a248(void) {
-    struct Unk02006cb4 *v1;
-    u32 v2;
-    struct Unk02006cb4 *v3;
-    u32 v4;
+static inline void func_ov029_0215a248_inline(struct Unk02006cb4 *a0) {
+    vu32 v1;
 
-    v1 = data_ov029_0215a540->mUnk_18;
-    v1->mUnk_02 = 0;
-    v2 = 0xc0;
-    MIi_CpuClear32(v2, v1->mUnk_04, v1->mUnk_00 << 3);
-    v3 = data_ov029_0215a540->mUnk_1c;
-    v3->mUnk_02 = 0;
-    v4 = 0xc0;
-    MIi_CpuClear32(v4, v3->mUnk_04, v3->mUnk_00 << 3);
+    a0->mUnk_02 = 0;
+    v1 = 0xc0;
+    MIi_CpuClear32(v1, a0->mUnk_04, a0->mUnk_00 << 3);
+}
+
+void func_ov029_0215a248(void) {
+    func_ov029_0215a248_inline(data_ov029_0215a540->mUnk_18);
+    func_ov029_0215a248_inline(data_ov029_0215a540->mUnk_1c);
     func_020edc68();
 }
 
@@ -127,13 +122,8 @@ void func_ov029_0215a1e4(void) {
     func_020ed7b8();
 }
 
-// non-matching: size: 16 bytes smaller (0x134 vs 0x144); 40 words differ (first +0x4)
-void func_ov029_0215a0a0(void) {
+s32 func_ov029_0215a0a0(void) {
     s32 v1;
-    struct Unk02006cb4 *v2;
-    u32 v3;
-    struct Unk02006cb4 *v4;
-    u32 v5;
     struct Unk02006cb4 *v6;
     struct Unk02006cb4 *v7;
 
@@ -142,14 +132,8 @@ void func_ov029_0215a0a0(void) {
     func_02003de8(0x1e);
     do {
         func_0200412c();
-        v2 = data_ov029_0215a540->mUnk_18;
-        v2->mUnk_02 = 0;
-        v3 = 0xc0;
-        MIi_CpuClear32(v3, v2->mUnk_04, v2->mUnk_00 << 3);
-        v4 = data_ov029_0215a540->mUnk_1c;
-        v4->mUnk_02 = 0;
-        v5 = 0xc0;
-        MIi_CpuClear32(v5, v4->mUnk_04, v4->mUnk_00 << 3);
+        func_ov029_0215a248_inline(data_ov029_0215a540->mUnk_18);
+        func_ov029_0215a248_inline(data_ov029_0215a540->mUnk_1c);
         func_020edc68();
         if (func_02003a00() != 0 && (u16) (data_0214d5fc.mUnk_00 & 8) != 0) {
             v1 = 0;
@@ -174,4 +158,5 @@ void func_ov029_0215a0a0(void) {
     func_02004270();
     func_02006894();
     *(&data_ov029_0215a540) = 0;
+    return 0;
 }

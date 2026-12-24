@@ -3,12 +3,11 @@
 #include "main/code_020042d8.h"
 #include "registers.h"
 
-// non-matching: regs: ldrh r3 and ldrh r4 for +0x8 and +0x6 of r4 (orr lsl #8, lsl #13) from +0x2d4 in the six
-// three-field writes vs ldrh ip and ldrh r3
 void func_0200493c(struct Unk0200493c *a0, s32 a1) {
     s32 v1;
     struct Unk0200493cB *v2;
     s32 b8[4];
+    enum { func_0200493c_enum } v3;
 
     b8[1] = 0;
     b8[2] = 0;
@@ -72,8 +71,8 @@ void func_0200493c(struct Unk0200493c *a0, s32 a1) {
                 } else {
                     reg_G2_BG3CNT = reg_G2_BG3CNT & ~0x40;
                 }
-                reg_G2_BG3CNT =
-                    (v2->mUnk_04 << 0xe) | (reg_G2_BG3CNT & 0x43) | (v2->mUnk_08 << 8) | (v2->mUnk_06 << 0xd);
+                v3 = v2->mUnk_08;
+                reg_G2_BG3CNT = (v2->mUnk_04 << 0xe) | (reg_G2_BG3CNT & 0x43) | (v3 << 8) | (v2->mUnk_06 << 0xd);
                 return;
             }
             G2x_SetBGyAffine_(&reg_G2S_DB_BG3PA, b8, 0, 0, 0, 0);
@@ -83,8 +82,8 @@ void func_0200493c(struct Unk0200493c *a0, s32 a1) {
             } else {
                 reg_G2S_DB_BG3CNT = reg_G2S_DB_BG3CNT & ~0x40;
             }
-            reg_G2S_DB_BG3CNT =
-                (v2->mUnk_04 << 0xe) | (reg_G2S_DB_BG3CNT & 0x43) | (v2->mUnk_08 << 8) | (v2->mUnk_06 << 0xd);
+            v3 = v2->mUnk_08;
+            reg_G2S_DB_BG3CNT = (v2->mUnk_04 << 0xe) | (reg_G2S_DB_BG3CNT & 0x43) | (v3 << 8) | (v2->mUnk_06 << 0xd);
             return;
         case 4:
             if (a1 != 0) {
@@ -95,8 +94,8 @@ void func_0200493c(struct Unk0200493c *a0, s32 a1) {
                 } else {
                     reg_G2_BG3CNT = reg_G2_BG3CNT & ~0x40;
                 }
-                reg_G2_BG3CNT =
-                    (v2->mUnk_04 << 0xe) | (reg_G2_BG3CNT & 0x43) | 0x80 | (v2->mUnk_08 << 8) | (v2->mUnk_06 << 0xd);
+                v3 = v2->mUnk_08;
+                reg_G2_BG3CNT = (v2->mUnk_04 << 0xe) | (reg_G2_BG3CNT & 0x43) | 0x80 | (v3 << 8) | (v2->mUnk_06 << 0xd);
                 return;
             }
             G2x_SetBGyAffine_(&reg_G2S_DB_BG3PA, b8, 0, 0, 0, 0);
@@ -106,8 +105,9 @@ void func_0200493c(struct Unk0200493c *a0, s32 a1) {
             } else {
                 reg_G2S_DB_BG3CNT = reg_G2S_DB_BG3CNT & ~0x40;
             }
+            v3 = v2->mUnk_08;
             reg_G2S_DB_BG3CNT =
-                (v2->mUnk_04 << 0xe) | (reg_G2S_DB_BG3CNT & 0x43) | 0x80 | (v2->mUnk_08 << 8) | (v2->mUnk_06 << 0xd);
+                (v2->mUnk_04 << 0xe) | (reg_G2S_DB_BG3CNT & 0x43) | 0x80 | (v3 << 8) | (v2->mUnk_06 << 0xd);
             return;
         case 5:
             if (a1 != 0) {
@@ -118,8 +118,8 @@ void func_0200493c(struct Unk0200493c *a0, s32 a1) {
                 } else {
                     reg_G2_BG3CNT = reg_G2_BG3CNT & ~0x40;
                 }
-                reg_G2_BG3CNT =
-                    (v2->mUnk_04 << 0xe) | (reg_G2_BG3CNT & 0x43) | 0x84 | (v2->mUnk_08 << 8) | (v2->mUnk_06 << 0xd);
+                v3 = v2->mUnk_08;
+                reg_G2_BG3CNT = (v2->mUnk_04 << 0xe) | (reg_G2_BG3CNT & 0x43) | 0x84 | (v3 << 8) | (v2->mUnk_06 << 0xd);
                 return;
             }
             G2x_SetBGyAffine_(&reg_G2S_DB_BG3PA, b8, 0, 0, 0, 0);
@@ -129,8 +129,9 @@ void func_0200493c(struct Unk0200493c *a0, s32 a1) {
             } else {
                 reg_G2S_DB_BG3CNT = reg_G2S_DB_BG3CNT & ~0x40;
             }
+            v3 = v2->mUnk_08;
             reg_G2S_DB_BG3CNT =
-                (v2->mUnk_04 << 0xe) | (reg_G2S_DB_BG3CNT & 0x43) | 0x84 | (v2->mUnk_08 << 8) | (v2->mUnk_06 << 0xd);
+                (v2->mUnk_04 << 0xe) | (reg_G2S_DB_BG3CNT & 0x43) | 0x84 | (v3 << 8) | (v2->mUnk_06 << 0xd);
             return;
         case 0:
         default:

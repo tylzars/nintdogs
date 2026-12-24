@@ -37,7 +37,6 @@ void func_020a5334(s32 a0, s32 a1) {
     func_020f1758(0, v2, a0 + 0xc, a0 + 6, 0, -2, (s32) b24);
 }
 
-// non-matching: regs: 24 words differ (first +0x170)
 void func_020a4fbc(struct Unk0209ff1cX *a0) {
     s32 *v1;
     NNSG2dBinaryFileHeader *v2;
@@ -55,7 +54,6 @@ void func_020a4fbc(struct Unk0209ff1cX *a0) {
     s32 v15;
     s32 v16;
     s16 v22;
-    s32 v17;
     s32 v18;
     s32 v19;
     s32 v20;
@@ -104,32 +102,32 @@ void func_020a4fbc(struct Unk0209ff1cX *a0) {
     if (data_02159eb4->mUnk_bc != 0x14) {
         *v1 = 0;
     }
-    v14 = data_0213e5f8[0];
-    v15 = data_0213e5f8[1];
-    v16 = data_0213e5f8[2];
+    v14 = *(const u16 *) &data_0213e5f8[0];
+    v15 = *(const u16 *) &data_0213e5f8[1];
+    v16 = *(const u16 *) &data_0213e5f8[2];
     b32 = data_0213e600;
     b24[0] = v14;
     b24[1] = v15;
     b24[2] = v16;
     func_0209ff1c(a0, (s32(*)()) func_020a5334, &b32, b24, 3, 6, 0x28, a0->mUnk_68, *v1);
-    v17 = 0;
+    v7 = 0;
     a0->mUnk_74 = -0x80;
     v18 = 0;
     v19 = 0;
     v20 = 0;
     v21 = 0;
     do {
-        if (a0->mUnk_68 > v17) {
-            a0->mUnk_7c[v17] = -0x100 - v17 * 0x40;
+        if (a0->mUnk_68 > v7) {
+            a0->mUnk_7c[v7] = -0x100 - v7 * 0x40;
         } else {
-            a0->mUnk_7c[v17] = v18;
+            a0->mUnk_7c[v7] = v18;
         }
-        v22 = a0->mUnk_7c[v17];
-        func_02102df4(2, (u16) (v17 + 0xd), v22, v19);
-        func_02102df4(2, (u16) (v17 + 1), v22, v20);
-        func_02102df4(2, (u16) (v17 + 7), v22, v21);
-        v17++;
-    } while (v17 < 4);
+        v22 = a0->mUnk_7c[v7];
+        func_02102df4(2, (u16) (v7 + 0xd), v22, v19);
+        func_02102df4(2, (u16) (v7 + 1), v22, v20);
+        func_02102df4(2, (u16) (v7 + 7), v22, v21);
+        v7++;
+    } while (v7 < 4);
     v23 = 0;
     v24 = 0;
     do {

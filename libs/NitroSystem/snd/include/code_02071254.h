@@ -59,5 +59,5 @@ void func_02071364(void);
 void func_02071404(void);
 void func_02071464(void);
 void func_020718b8(void);
-s32 func_02071560(s32 a0, void *a1, void *a2, u32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9, s32 a10, s32 a11,
+s32 func_02071560(s32 a0, void *a1, void *a2, u32 a3, s32 a4, u32 a5, u32 a6, u32 a7, s32 a8, u32 a9, s32 a10, s32 a11,
                   u32 a12, s32 a13, s32 a14);

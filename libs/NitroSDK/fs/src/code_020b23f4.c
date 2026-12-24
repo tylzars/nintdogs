@@ -125,29 +125,26 @@ void func_020b2d2c(struct Unk020b2d2c *a0, s32 a1, u16 a2, s32 a3) {
     a0->mUnk_24 = data_0213ec40;
 }
 
-// non-matching: regs, sched: 7 words differ (first +0x18)
 s32 func_020b2c40(struct Unk020b2c40 *a0) {
     s32 v1;
     s16 v2;
-    void *v3;
     void *v4;
     s32 v5;
     s32 v6;
     s32 v7;
     s32 v8;
-    u8 b0[16];
+    Vec3 b0;
 
     v1 = 0;
     a0->mUnk_00.mUnk_00 = v1;
     a0->mUnk_00.mUnk_04 = v1;
     v2 = 0;
     a0->mUnk_00.mUnk_08 = v1;
-    v3 = b0;
     do {
         v4 = func_01ffdb08(v2);
         if (v4 != 0 && func_02033edc(v4) == 0) {
-            func_02027658(v4, v3);
-            VEC_Add(v3, (Vec3 *) a0, (Vec3 *) a0);
+            func_02027658(v4, (struct Unk02027658 *) &b0);
+            VEC_Add(&b0, (Vec3 *) a0, (Vec3 *) a0);
             v1++;
         }
         v2++;
@@ -164,13 +161,12 @@ s32 func_020b2c40(struct Unk020b2c40 *a0) {
     return v1;
 }
 
-// non-matching: size, frame: 4 bytes larger (0x108 vs 0x104); 44 words differ (first +0x4)
+// non-matching: size, frame: 4 bytes larger (0x108 vs 0x104); a2 and a3 spilled with a4 in fp vs a3 and a4 spilled with
+// a2 in fp
 void func_020b2b3c(s16 *a0, s16 *a1, Vec3 *a2, Vec3 *a3, Vec3 *a4) {
     s32 v1;
-    Vec3 *v2;
     s32 v3;
     s16 v4;
-    Vec3 *v5;
     void *v6;
     s32 v7;
     s32 v8;
@@ -180,20 +176,18 @@ void func_020b2b3c(s16 *a0, s16 *a1, Vec3 *a2, Vec3 *a3, Vec3 *a4) {
 
     v1 = 0x64000;
     *a1 = -1;
-    v2 = a3;
     *a0 = -1;
     v3 = -v1;
     v4 = 0;
-    v5 = &b4;
     do {
         v6 = func_01ffdb08(v4);
         if (v6 != 0 && func_02033edc(v6) == 0) {
             func_02027658(v6, (struct Unk02027658 *) (&b16));
             v7 = func_02028120(v6);
             b16.mUnk_04 = b16.mUnk_04 + (s32) ((((s64) v7 << 0xd) + 0x800) >> 12);
-            VEC_Subtract((Vec3 *) (&b16), a2, v5);
-            v8 = VEC_DotProduct(v5, a4);
-            v9 = func_02067ca0(v8, VEC_DotProduct(v5, v2));
+            VEC_Subtract((Vec3 *) (&b16), a2, &b4);
+            v8 = VEC_DotProduct(&b4, a4);
+            v9 = func_02067ca0(v8, VEC_DotProduct(&b4, a3));
             if (v9 < v1) {
                 *a0 = v4;
                 v1 = v9;
@@ -349,7 +343,6 @@ void func_020b26f0(void *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
     func_020b257c(a0, a1, a2, a3, a4, a5, a6, func_020a9a80());
 }
 
-// non-matching: frame: 11 words differ (first +0x4)
 void func_020b257c(struct Unk020b257c *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
     void *v1;
     s32 v2;

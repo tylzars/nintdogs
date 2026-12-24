@@ -58,8 +58,7 @@ static inline void func_020ce3dc_inline(struct Unk020ce1d4 *a0, struct Unk020c8d
     volatile u16 b0;
 
     if (a1) {
-        a0->mUnk_00 = a1->mUnk_00;
-        a0->mUnk_04 = a1->mUnk_04;
+        *(struct Unk020c8d14 *) a0 = *a1;
     } else {
         b0 = 0;
         MIi_CpuClear16(b0, a0, 8);
@@ -75,24 +74,20 @@ static inline void func_020ce3dc_inline(struct Unk020ce1d4 *a0, struct Unk020c8d
     a0->mUnk_0f = a4;
 }
 
-static inline s32 func_020ce510_inline(const u8 *a0, const u8 *a1) {
-    s16 v1;
+static inline s32 func_020ce510_inline(const struct Unk020ce1d4 *a0, const u8 *a1) {
     s32 v2;
+    s16 v1;
 
     v2 = 1;
     for (v1 = 0; v1 < 6; v1++) {
-        if (*a0 != *a1) {
+        if (a0->mUnk_08[v1] != a1[v1]) {
             v2 = 0;
             break;
         }
-        a0++;
-        a1++;
     }
     return v2;
 }
 
-// non-matching: regs, order: add #8 to the entry before the loop vs ldrb at #8, pointers in r6, r5 vs lr, r4; 18 words
-// differ
 s32 func_020ce510(struct Unk020c8d14 *a0, u8 *a1) {
     s32 v1;
     s16 v2;
@@ -100,11 +95,11 @@ s32 func_020ce510(struct Unk020c8d14 *a0, u8 *a1) {
     struct Unk020ce1d4 *v3;
 
     v1 = 1;
-    v3 = data_02159e38->mUnk_141c->mUnk_568;
-    for (v2 = 0; v2 < 0x14; v2++, v3++) {
+    for (v2 = 0; v2 < 0x14; v2++) {
+        v3 = &data_02159e38->mUnk_141c->mUnk_568[v2];
         v5 = 0;
         if (v3->mUnk_0e != 0) {
-            if ((a0->mUnk_00 == v3->mUnk_00 && a0->mUnk_04 == v3->mUnk_04) || func_020ce510_inline(v3->mUnk_08, a1)) {
+            if ((a0->mUnk_00 == v3->mUnk_00 && a0->mUnk_04 == v3->mUnk_04) || func_020ce510_inline(v3, a1)) {
                 v5 = 1;
             }
         }
@@ -116,7 +111,7 @@ s32 func_020ce510(struct Unk020c8d14 *a0, u8 *a1) {
     return v1;
 }
 
-// non-matching: regs, sched: the two parameters in r9, r8 vs r7, r6 and the entry in r7 vs r9; 22 words differ
+// non-matching: regs, sched: the two parameters and the id in r8, r7, r6 vs r7, r6, r8; 12 words differ (first +0xc)
 s32 func_020ce3dc(struct Unk020c8d14 *a0, u8 *a1, s32 a2, s32 a3) {
     struct Unk02131554 *v2;
     struct Unk020ce1d4 *v4;
@@ -126,10 +121,10 @@ s32 func_020ce3dc(struct Unk020c8d14 *a0, u8 *a1, s32 a2, s32 a3) {
     struct Unk02131554 b2;
 
     v1 = 0;
-    v2 = data_02131554;
-    v4 = data_02159e38->mUnk_141c->mUnk_568;
     v5 = a2;
-    for (v3 = 0; v3 < 0x14; v3++, v2++, v4++) {
+    for (v3 = 0; v3 < 0x14; v3++) {
+        v2 = &data_02131554[v3];
+        v4 = &data_02159e38->mUnk_141c->mUnk_568[v3];
         if (v2->mUnk_00 == 4 && v2->mUnk_02 == v5 && v4->mUnk_0e == 0) {
             v1 = 1;
             func_020ce3dc_inline(v4, a0, a1, a3, v3);
@@ -142,7 +137,8 @@ s32 func_020ce3dc(struct Unk020c8d14 *a0, u8 *a1, s32 a2, s32 a3) {
     return v1;
 }
 
-// non-matching: regs, sched: the two parameters in r9, r8 vs r7, r6 and the entry in r6 vs r8; 22 words differ
+// non-matching: regs: the entry table load and the id shift in r2, r1 vs r1, r3, other registers rotated; 15 words
+// differ (first +0x8)
 s32 func_020ce250(struct Unk020c8d14 *a0, u8 *a1, s32 a2, s32 a3) {
     s32 v2;
     struct Unk02131554 *v3;
@@ -169,10 +165,10 @@ s32 func_020ce250(struct Unk020c8d14 *a0, u8 *a1, s32 a2, s32 a3) {
             break;
     }
     if (v2 != 0xffff) {
-        v3 = data_02131554;
         v4 = data_02159e38->mUnk_141c->mUnk_568;
         v5 = v2;
-        for (v6 = 0; v6 < 0x14; v6++, v3++, v4++) {
+        for (v6 = 0; v6 < 0x14; v6++, v4++) {
+            v3 = &data_02131554[v6];
             if (v3->mUnk_00 == 3 && v3->mUnk_02 == v5 && v4->mUnk_0e == 0) {
                 v1 = 1;
                 func_020ce3dc_inline(v4, a0, a1, a3, v6);

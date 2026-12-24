@@ -37,7 +37,6 @@ void func_020928b4(void) {
     } while (v3 < 3);
 }
 
-// non-matching: regs, sched: the masked argument loaded before the 0x5a constant in r6 vs after it in r4
 void func_0209281c(void) {
     s32 v1;
     s32 v2;
@@ -55,10 +54,11 @@ void func_0209281c(void) {
         v2 = 3;
     }
     v3 = 0;
-    v4 = v2 & 0xff;
+    v2 &= 0xff;
     do {
         v5 = func_01ffdb08(v3);
         if (v5 != 0 && func_02027530(v5)->mUnk_26 < 5) {
+            v4 = v2;
             func_02029008(v5, 0x5a, v4);
         }
         v3++;

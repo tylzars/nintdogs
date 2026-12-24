@@ -345,7 +345,6 @@ void func_020bf820(struct Unk020bf820 *a0) {
     WM_End((WirelessMessageCallback) func_020bf888);
 }
 
-// non-matching: size: 16 bytes larger (0x16c vs 0x15c); 38 words differ (first +0x8)
 s32 func_020bf6c4(void) {
     s32 v1;
 
@@ -357,6 +356,28 @@ s32 func_020bf6c4(void) {
         return 0;
     }
     switch (v1) {
+        case 0:
+            return 1;
+        case 1:
+            if (WM_Finish() == 0) {
+                data_0215566c = 0;
+                data_0215567c = 0;
+                gMultiBootParentActive = 0;
+                return 1;
+            }
+            break;
+        case 2:
+            if (WM_PowerOn((WirelessMessageCallback) func_020bf820) == 2) {
+                data_0215567c = 1;
+                return 1;
+            }
+            break;
+        case 3:
+            if (WM_End((WirelessMessageCallback) func_020bf888) == 2) {
+                data_0215567c = 1;
+                return 1;
+            }
+            break;
         case 4:
         case 5:
         case 6:
@@ -365,35 +386,11 @@ s32 func_020bf6c4(void) {
         case 9:
         case 0xa:
         case 0xb:
+            if (WM_Reset((WirelessMessageCallback) func_020bf854) == 2) {
+                data_0215567c = 1;
+                return 1;
+            }
             break;
-        case 0:
-            return 1;
-        case 1:
-            if (WM_Finish() != 0) {
-                return 0;
-            }
-            data_0215566c = 0;
-            gMultiBootParentActive = 0;
-            data_0215567c = 0;
-            return 1;
-        case 2:
-            if (WM_PowerOn((WirelessMessageCallback) func_020bf820) == 2) {
-                data_0215567c = 1;
-                return 1;
-            }
-            return 0;
-        case 3:
-            if (WM_End((WirelessMessageCallback) func_020bf888) == 2) {
-                data_0215567c = 1;
-                return 1;
-            }
-            return 0;
-        default:
-            return 0;
-    }
-    if (WM_Reset((WirelessMessageCallback) func_020bf854) == 2) {
-        data_0215567c = 1;
-        return 1;
     }
     return 0;
 }

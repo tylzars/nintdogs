@@ -171,7 +171,6 @@ s32 WriteNoMissingChunkReplyPacket(u8 *a0, s32 a1, u8 a2, u32 a3) {
     return v3 + 4 - a0;
 }
 
-// non-matching: size, frame: 4 bytes smaller (0x94 vs 0x98); 29 words differ (first +0x4)
 s32 WriteBytesPacket(u8 *a0, s32 a1, u8 a2, const void *a3, u8 a4) {
     u8 *v1;
     u8 *v2;
@@ -194,7 +193,6 @@ s32 WriteBytesPacket(u8 *a0, s32 a1, u8 a2, const void *a3, u8 a4) {
     return v4 + 9 - a0;
 }
 
-// non-matching: size, frame: 16 bytes smaller (0x5c vs 0x6c); 13 words differ (first +0x0)
 s32 WriteBytesReplyPacket(u8 *a0, s32 a1, u8 a2) {
     u8 *v1;
     u8 *v2;

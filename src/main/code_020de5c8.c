@@ -28,19 +28,11 @@
 #include "main/code_021049f0.h"
 #include "registers.h"
 
-// non-matching: size: 8 bytes smaller (0x110 vs 0x118); addgt, ldmfdgt, bxgt after cmp r1, #0x23 vs bgt to a
-// cmp r1, #0x24 after the jump table
 void func_020dece0(struct Unk0203b934_108 *a0, s32 a1, s32 a2) {
     a0->mUnk_28 = a1;
     a0->mUnk_80 = a0->mUnk_26;
     a0->mUnk_2e = 4;
     a0->mUnk_30 = 0;
-    if (a1 > 0x23) {
-        return;
-    }
-    if (a1 >= 0x23) {
-        return;
-    }
     switch (a1) {
         case 5:
             data_02159e90 = a0->mUnk_26;
@@ -60,20 +52,9 @@ void func_020dece0(struct Unk0203b934_108 *a0, s32 a1, s32 a2) {
         case 2:
         case 3:
         case 4:
-        case 6:
-        case 7:
-        case 8:
-        case 9:
-        case 0xa:
-        case 0xd:
-        case 0xe:
-        case 0xf:
-        case 0x10:
-        case 0x11:
-        case 0x12:
-        case 0x13:
-        case 0x14:
         case 0x16:
+        case 0x23:
+        case 0x24:
         default:
             return;
     }
@@ -165,12 +146,11 @@ s32 func_020deb00(void) {
     return v1;
 }
 
-// non-matching: size: 4 bytes larger (0x2b0 vs 0x2ac); ldr through data_0214d750 before the call at +0x6c vs after it;
-// mvn r0, #0 and moveq r3, r2 at +0x1a0 vs mvneq r1, #0
+// non-matching: order: mov r1, r2 at +0x1a4 for the -1 of the looked-up value vs mvneq r1, #0 after the load
 void func_020de854(struct Unk0203b934_108 *a0) {
     s32 v1;
     struct Unk0215a028 *v2;
-    s32 v3;
+    enum { func_020de854_enum = -1 } v3;
     struct Unk02158ac4 *v4;
     s32 v5;
     s32 v6;
@@ -179,6 +159,7 @@ void func_020de854(struct Unk0203b934_108 *a0) {
     struct Unk0214d750B *v9;
     s32 v10;
     s32 v11;
+    struct Unk020cf098 *v12;
 
     a0->mUnk_38 = 0;
     a0->mUnk_3a = 0;
@@ -194,8 +175,9 @@ void func_020de854(struct Unk0203b934_108 *a0) {
         v7 = func_020a5d54();
         if (v7 >= 0) {
             v8 = func_01ffdb08(v7);
+            v12 = (struct Unk020cf098 *) func_0202816c(v8);
             v9 = data_0214d750;
-            v10 = func_020cfcd4((struct Unk020cf098 *) func_0202816c(v8), &v9->mUnk_1c, &v9->mUnk_2c);
+            v10 = func_020cfcd4(v12, &v9->mUnk_1c, &v9->mUnk_2c);
             func_02028174(v8);
             if (v10 == -1) {
                 if (func_020219c8(v8) != 0) {
@@ -224,7 +206,10 @@ void func_020de854(struct Unk0203b934_108 *a0) {
     } else if (a0->mUnk_4c(a0) != 0) {
         v3 = -1;
         v4 = data_02158ac4;
-        v5 = v4 ? v4->mUnk_00 : -1;
+        v5 = -1;
+        if (v4) {
+            v5 = v4->mUnk_00;
+        }
         if (v5 != v3) {
             if (v4) {
                 v3 = v4->mUnk_00;

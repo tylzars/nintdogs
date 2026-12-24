@@ -226,8 +226,7 @@ void func_ov008_0215a154(void) {
 
 void func_ov008_0215a150(void) {}
 
-// non-matching: regs: 3 words differ (first +0x88)
-void func_ov008_0215a0a0(void) {
+s32 func_ov008_0215a0a0(void) {
     s32 v1;
 
     v1 = 1;
@@ -248,5 +247,6 @@ void func_ov008_0215a0a0(void) {
     func_020c92d8();
     func_02004270();
     func_02006894();
-    *(&data_ov008_0215a780) = 0;
+    data_ov008_0215a780 = 0;
+    return 0;
 }

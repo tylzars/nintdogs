@@ -67,7 +67,6 @@ s32 func_020c629c(struct Unk02071ae4 *a0, s32 a1, s32 a2, void *a3) {
     return 1;
 }
 
-// non-matching: regs: ip vs r3 at +0x4c; r3, r5 vs r5, r3 from +0xb4
 s32 func_020c608c(struct Unk02071ae4 *a0, s32 a1, s32 a2, void *a3) {
     s32 i;
     SNDInstData *v4 = a3;
@@ -95,9 +94,7 @@ s32 func_020c608c(struct Unk02071ae4 *a0, s32 a1, s32 a2, void *a3) {
         case INSTRUMENT_KIND_SIMPLE_FIFTH:
             a0->mUnk_3c[a1] = (v3 & ~0xff) | v4->mType;
             v5 = PTR_AT(InstSimple, a0, (v3 >> 8));
-            v5->mWave = v4->mWave;
-            v5->mKeyAndEnvelope = v4->mKeyAndEnvelope;
-            v5->mReleaseAndPan = v4->mReleaseAndPan;
+            *v5 = *(InstSimple *) &v4->mWave;
             break;
         case INSTRUMENT_KIND_DRUM_SET:
             v6 = PTR_AT(InstDrumSet, a0, (v3 >> 8));

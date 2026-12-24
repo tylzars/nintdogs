@@ -371,7 +371,6 @@ void func_020e76f8(struct Unk020e67e4 *a0) {
     func_020f877c(0x14);
 }
 
-// non-matching: regs: case 0 holds mUnk_22 in r2 and mUnk_00 in r1 vs r1 and r2; 5 words differ (first +0x50)
 void func_020e74d8(struct Unk020e67e4 *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     struct Unk0203b8e8 *v1;
     s32 v2;
@@ -394,7 +393,7 @@ void func_020e74d8(struct Unk020e67e4 *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
         case 0:
             v2 = a0->mUnk_22;
             if (v1->mUnk_00 == (u16) a0->mUnk_30.mUnk_00[v2]) {
-                a0->mUnk_22 = v2 + 1;
+                a0->mUnk_22++;
                 v3 = a0->mUnk_2c;
                 if (a0->mUnk_22 > v3) {
                     a0->mUnk_22 = v3;

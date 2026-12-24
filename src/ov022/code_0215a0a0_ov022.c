@@ -102,18 +102,16 @@ struct Unk02004270Z *func_ov022_0215a4e8(struct Unk0207d42cB **a0) {
     return (struct Unk02004270Z *) v1;
 }
 
-// non-matching: regs, order: 21 words differ (first +0x1c)
 struct Unk02159e2c *func_ov022_0215a268(struct Unk0207d42cB **a0) {
+    struct Unk02159e2c *v5;
     struct Unk020ca3a8 *v1;
     struct Unk020ca3a8 *v2;
     struct Unk020ca3a8 *v3;
     void *v4;
-    struct Unk02159e2c *v5;
     struct Unk020ca4f4 *v6;
     struct Unk021249c8 *v7;
     struct Unk020c93d4 *v8;
     s16 v9;
-    struct Unkov022_0215a268X *v10;
     struct Unk021249c8 *v11;
     struct Unk021249c8 *v12;
     struct Unkov022_0215a268X b8;
@@ -124,7 +122,7 @@ struct Unk02159e2c *func_ov022_0215a268(struct Unk0207d42cB **a0) {
     v2 = func_020ca3a8(a0, func_020c7020(a0, data_ov022_0215a748));
     v3 = func_020ca3a8(a0, func_020c7020(a0, data_ov022_0215a760));
     b8.mUnk_00[0] = func_020ca3a8(a0, func_020c7020(a0, data_ov022_0215a778));
-    b8.mUnk_04 = func_020ca3a8(a0, func_020c7020(a0, data_ov022_0215a790));
+    b8.mUnk_00[1] = func_020ca3a8(a0, func_020c7020(a0, data_ov022_0215a790));
     func_020c6edc((s32 *) a0);
     data_ov022_0215a7c0->mUnk_08 = func_020c7184(a0, 0);
     data_ov022_0215a7c0->mUnk_0c = func_020c7184(a0, 4);
@@ -144,13 +142,12 @@ struct Unk02159e2c *func_ov022_0215a268(struct Unk0207d42cB **a0) {
     v8->mUnk_00 = 0;
     func_020ca4f4(v6, v7);
     v9 = 0;
-    v10 = &b8;
     do {
-        v11 = func_020caa6c(a0, 0x88, v10->mUnk_00[v9 & 1]);
+        v11 = func_020caa6c(a0, 0x88, b8.mUnk_00[v9 & 1]);
         v11->mUnk_38 = v9 * 0x64000;
         func_020ca4b0(v11, func_ov022_0215a598);
         func_020ca4f4(v6, v11);
-        v9++;
+        v9 = v9 + 1;
     } while (v9 < 4);
     v12 = func_020caa6c(a0, 0x88, v1);
     data_ov022_0215a7c0->mUnk_04 = (struct Unk020c4238 *) v12;
@@ -199,8 +196,7 @@ void func_ov022_0215a158(void) {
     NNS_GfdDoVramTransfer();
 }
 
-// non-matching: regs: 3 words differ (first +0x90)
-void func_ov022_0215a0a0(void) {
+s32 func_ov022_0215a0a0(void) {
     s32 v1;
 
     v1 = 1;
@@ -224,4 +220,5 @@ void func_ov022_0215a0a0(void) {
     func_020075a4();
     func_02006894();
     *(&data_ov022_0215a7c0) = 0;
+    return 0;
 }

@@ -153,12 +153,14 @@ static inline s16 func_020219c8_inline2(struct Unk02027f7c *a0, s32 a1, s32 a2) 
 }
 
 static inline u8 *func_020219c8_inline6(s32 a0) {
-    return data_02134fa8[a0 - 1];
+    enum { func_020219c8_enum } v1;
+
+    v1 = a0 - 1;
+    return data_02134fa8[v1];
 }
 
 static inline s32 func_020219c8_inline3(struct Unk02027f7c *a0, struct Unk020208f4K *a1) {
     u32 v1;
-    s32 v2;
     s32 v4;
     struct Unk02023674B *v3;
 
@@ -169,13 +171,12 @@ static inline s32 func_020219c8_inline3(struct Unk02027f7c *a0, struct Unk020208
     if (v1 == 0) {
         return 0;
     }
-    v2 = a1->mUnk_02;
-    if (v2 == 0) {
+    if (a1->mUnk_02 == 0) {
         return 0;
     }
     v3 = (v1 >= 0x4f && v1 < 0x63) ? data_02138ed4.mUnk_13c : data_02138ed4.mUnk_00[v1];
     v4 = func_020219c8_inline6(v3->mUnk_02)[a0->mUnk_9e8->mUnk_13 - 1];
-    return v2 < v4 ? 1 : 2;
+    return a1->mUnk_02 < v4 ? 1 : 2;
 }
 
 static inline void func_020219c8_inline4(struct Unk02027f7c *a0) {
@@ -203,8 +204,6 @@ static inline struct Unk02027f7c *func_020219c8_inline5(struct Unk0214da84 *a0, 
     return a0->mUnk_54[a1];
 }
 
-// non-matching: regs, order: ldrb #19 before mla vs mla before ldrb #19 at +0x2ec; r8 vs r9 at +0x258; 23 words
-// differ (first +0x258)
 s32 func_020219c8(struct Unk02027f7c *a0) {
     struct Unk0214da84 *v1;
     s32 v3;

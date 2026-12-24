@@ -223,7 +223,6 @@ s32 func_0208dd94(s32 a0, s32 a1) {
     return func_0208dd94_inline(a0, a1);
 }
 
-// non-matching: sched: 2 words differ (first +0x6c): str r2, mov r1 vs mov r1, str r2
 s32 func_0208dae8(s16 a0) {
     struct Unk02154330 *v1;
     struct Unk02154350 *v2;
@@ -237,7 +236,7 @@ s32 func_0208dae8(s16 a0) {
     if (v2->mUnk_00) {
         switch (a0) {
             case 1:
-                v1->mUnk_08 = a0;
+                data_02154330.mUnk_08 = a0;
                 data_0215422c.mUnk_40 = 1;
                 v3 = v1->mUnk_00;
                 if (v3 != 0 || v1->mUnk_04 != 0) {

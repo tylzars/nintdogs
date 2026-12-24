@@ -16,7 +16,6 @@
 #include "main/code_020c9720.h"
 #include "main/code_020ca3a8.h"
 
-// non-matching: frame: 4 words differ (first +0x4)
 void func_ov024_0215a258(void) {
     void *v1;
     s32 v2;

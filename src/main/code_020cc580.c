@@ -319,7 +319,6 @@ void func_020cc778(struct Unk020cbf5c *a0) {
     }
 }
 
-// non-matching: regs, order: 4 words differ (first +0x1d0)
 s32 func_020cc580(struct Unk020cbf5c *a0) {
     s32 v1;
     struct Unk020cb9f8B *v3;
@@ -375,7 +374,7 @@ s32 func_020cc580(struct Unk020cbf5c *a0) {
                         a0->mUnk_34 = a0->mUnk_34 - 1;
                     }
                 } else {
-                    a0->mUnk_38[a0->mUnk_34]++;
+                    (*(u16 **) ((u8 *) a0 + a0->mUnk_34 * 4 + 0x38))++;
                 }
             }
         }

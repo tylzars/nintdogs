@@ -130,8 +130,6 @@ void func_020dc5cc(s32 a0) {
     func_020df848(v1);
 }
 
-// non-matching: size: 4 bytes smaller (0x54 vs 0x58): the last path predicated with a shared bx vs bxge then an
-// unconditional copy and return
 s32 func_020dc574(struct Unk020dc574X *a0, struct Unk020dc574W *a1) {
     s32 v1;
 
@@ -140,11 +138,11 @@ s32 func_020dc574(struct Unk020dc574X *a0, struct Unk020dc574W *a1) {
         a1->mUnk_00 = a0->mUnk_1c->mUnk_30;
         return 0;
     }
-    if (v1 >= 0x3c) {
-        a1->mUnk_00 = a0->mUnk_9c;
+    if (v1 < 0x3c) {
+        a1->mUnk_00 = a0->mUnk_1c->mUnk_30;
         return 1;
     }
-    a1->mUnk_00 = a0->mUnk_1c->mUnk_30;
+    a1->mUnk_00 = a0->mUnk_9c;
     return 1;
 }
 

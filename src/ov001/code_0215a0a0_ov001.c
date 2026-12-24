@@ -88,13 +88,16 @@ void func_ov001_0215a740(void) {
     }
 }
 
-// non-matching: size, frame: 16 bytes smaller (0xd0 vs 0xe0); 29 words differ (first +0x4)
+static inline void func_ov001_0215a660_inline(struct Unk02006cb4 *a0) {
+    vu32 b0;
+
+    a0->mUnk_02 = 0;
+    b0 = 0xc0;
+    MIi_CpuClear32(b0, a0->mUnk_04, a0->mUnk_00 << 3);
+}
+
 void func_ov001_0215a660(void) {
     struct Unkov001_0215c540 *v1;
-    struct Unk02006cb4 *v2;
-    u32 v3;
-    struct Unk02006cb4 *v4;
-    u32 v5;
     struct Unkov001_0215c540 *v6;
 
     v1 = data_ov001_0215c540;
@@ -103,20 +106,13 @@ void func_ov001_0215a660(void) {
     }
     func_ov001_0215a99c();
     func_ov001_0215a740();
-    v2 = (*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00->mUnk_1de4;
-    v2->mUnk_02 = 0;
-    v3 = 0xc0;
-    MIi_CpuClear32(v3, v2->mUnk_04, v2->mUnk_00 << 3);
-    v4 = (*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00->mUnk_1de8;
-    v4->mUnk_02 = 0;
-    v5 = 0xc0;
-    MIi_CpuClear32(v5, v4->mUnk_04, v4->mUnk_00 << 3);
+    func_ov001_0215a660_inline((*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00->mUnk_1de4);
+    func_ov001_0215a660_inline((*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00->mUnk_1de8);
     v6 = data_ov001_0215c540;
     func_020fbf44(v6->mUnk_c164, v6->mUnk_c160, (*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00->mUnk_1de8,
                   v6->mUnk_c034, 0);
 }
 
-// non-matching: order: bic r1, r8, #3 at +0xd4 vs asr r1, r8, #2; ldr r2, [r2, r1] at +0xf8 vs ldr r2, [r2, r1, lsl #2]
 void func_ov001_0215a448(void) {
     u32 b;
     s32 i;
@@ -135,7 +131,7 @@ void func_ov001_0215a448(void) {
         for (i = 0; i < 192; i++) {
             for (j = 0; j < 64; j++) {
                 b = (data_ov001_0215c540->mUnk_c16c +
-                     data_ov001_0215c540->mUnk_c14c)[data_ov001_0215c540->mUnk_c150][(i * 256 + j * 4) >> 2] |
+                     data_ov001_0215c540->mUnk_c14c)[data_ov001_0215c540->mUnk_c150][(u32) ((i * 256 + j * 4) >> 2)] |
                     0x80808080;
                 func_0206b71c(&b, i * 256 + j * 4, 4);
             }
@@ -160,7 +156,6 @@ s32 func_ov001_0215a434(void) {
 
 void func_ov001_0215a430(void) {}
 
-// non-matching: regs, order: 10 words differ (first +0x14)
 struct Unk02004270Z *func_ov001_0215a2d4(struct Unk0207d42cB **a0) {
     s32 v1;
     struct Unk02005e08 b16;
@@ -169,8 +164,8 @@ struct Unk02004270Z *func_ov001_0215a2d4(struct Unk0207d42cB **a0) {
     b16.mUnk_02 = 0x1c;
     b16.mUnk_06 = 1;
     b16.mUnk_08 = 5;
-    b16.mUnk_04 = 0x16;
     b16.mUnk_0a = 0;
+    b16.mUnk_04 = 0x16;
     b16.mUnk_0c = 0;
     b16.mUnk_0e = 3;
     b16.mUnk_1c = 4;
@@ -189,7 +184,6 @@ struct Unk02004270Z *func_ov001_0215a2d4(struct Unk0207d42cB **a0) {
     return (struct Unk02004270Z *) v1;
 }
 
-// non-matching: size: 8 bytes smaller (0x15c vs 0x164); 30 words differ (first +0x40)
 void func_ov001_0215a170(s32 a0) {
     struct Unk0207d42cB **v1;
     struct Unk02006cb4 *v2;
@@ -212,12 +206,8 @@ void func_ov001_0215a170(s32 a0) {
     func_020eed44(0xd, v1);
     v2 = func_02006cb4(v1, 0x80);
     v3 = func_02006cb4(v1, 0x80);
-    v2->mUnk_02 = 0;
-    b0.mUnk_04 = 0xc0;
-    MIi_CpuClear32(b0.mUnk_04, v2->mUnk_04, v2->mUnk_00 << 3);
-    v3->mUnk_02 = 0;
-    b0.mUnk_08 = 0xc0;
-    MIi_CpuClear32(b0.mUnk_08, v3->mUnk_04, v3->mUnk_00 << 3);
+    func_ov001_0215a660_inline(v2);
+    func_ov001_0215a660_inline(v3);
     func_020ed584(v2);
     func_020ed56c(v3);
     func_ov001_0215ae1c(v1, (s16) a0);

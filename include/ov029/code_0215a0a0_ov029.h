@@ -27,7 +27,7 @@ struct Unkov029_0215a388Z {
 
 extern struct Unkov029_0215a388Z *data_ov029_0215a540;
 
-void func_ov029_0215a0a0(void);
+s32 func_ov029_0215a0a0(void);
 void func_ov029_0215a1e4(void);
 void func_ov029_0215a248(void);
 void func_ov029_0215a2c4(void);

@@ -32,11 +32,10 @@
 #include "screen_data_unpack.h"
 #include "registers.h"
 
-// non-matching: size, frame: 4 bytes smaller (0x578 vs 0x57c); 99 words differ (first +0x4)
 void func_02122d54(struct Unk021229f8 *a0) {
-    struct Unk021229f8 *v1;
-    struct Unk02122d54 *v2;
-    struct Unk02122d54 *v3;
+    struct Unk021229f8 *v1 = a0;
+    struct Unk02122d54 *v2 = func_020cd9cc(a0->mUnk_1ca8);
+    struct Unk02122d54 *v3 = func_020cd9cc(v1->mUnk_1ca8);
     NNSG2dBinaryFileHeader *v5;
     void *v6;
     void *v7;
@@ -44,47 +43,19 @@ void func_02122d54(struct Unk021229f8 *a0) {
     NNSG2dBinaryFileHeader *v9;
     s32 v11;
     s32 v17;
-    s32 v21;
-    u8 *v22;
-    u8 *v23;
-    s32 v24;
-    u16 *v25;
-    s32 v26;
-    s32 v27;
-    s32 v28;
-    s32 v29;
-    s32 v30;
-    s32 v31;
-    s32 v32;
-    s32 v33;
-    s32 v34;
-    s32 v35;
     struct Unk02122d54B *v36;
     s32 v37;
     struct Unk020cb9f8 *v38;
-    u8 *v39;
-    s32 v40;
-    struct Unk02123cfc_108 *v41;
-    struct Unk02122d54B **v42;
-    s32 v43;
-    struct Unk02122d54B *v44;
-    s32 v45;
     struct Unk021229f8 *v46;
     struct Unk021229f8 *v47;
     struct Unk0214bbac b60;
     struct Unk0214bbac b66;
     struct Unk020c6c18Z b72;
-    struct Unk02122d54B *b84[3];
+    struct Unk02122d54B *b84[3] = {0};
     u16 b96[14];
     u16 b124[14];
     struct Unk02123cfc_108 b152;
 
-    v1 = a0;
-    v2 = func_020cd9cc(a0->mUnk_1ca8);
-    v3 = func_020cd9cc(v1->mUnk_1ca8);
-    b84[0] = 0;
-    b84[1] = 0;
-    b84[2] = 0;
     v1->mUnk_08 = 0;
     func_020ff1b4(0x16);
     func_020c6c18(func_020ff0ac(), v2->mUnk_58, &b72);
@@ -98,85 +69,59 @@ void func_02122d54(struct Unk021229f8 *a0) {
     func_0210334c(2, v7);
     func_021032f0(2, v9);
     func_020f2774();
-    b60 = data_0214bbac;
     v11 = 0;
+    b60 = data_0214bbac;
     b66 = data_0214bbb4;
-    v17 = 0;
     for (v17 = 0; v17 < 3; v17++) {
         if (v3->mUnk_68[v17].mUnk_00 != 0xffff) {
             b84[v11++] = &v3->mUnk_68[v17];
         }
     }
-    v21 = 0;
-    v22 = b60.mUnk_00;
-    v23 = b66.mUnk_00;
-    v24 = 0;
-    v25 = 0;
-    v26 = 0xa;
-    v27 = 0;
-    v28 = 0;
-    v29 = 0;
-    v30 = 0;
-    v31 = 0;
-    v32 = 0;
-    do {
-        v33 = 0;
-        func_020f2314(v33, v7, v6, *v22, v33);
-        func_020f1d00(v32, *v22);
-        v34 = *v22;
-        v35 = v34 - 0xf;
-        switch (v35) {
+    for (v17 = 0; v17 < 6; v17++) {
+        func_020f2314(0, v7, v6, b60.mUnk_00[v17], 0);
+        func_020f1d00(0, b60.mUnk_00[v17]);
+        switch (b60.mUnk_00[v17] - 0xf) {
             case 0:
             case 1:
             case 2:
-                v36 = b84[v21];
+                v36 = b84[v17];
                 if (v36 != 0) {
-                    func_020f1ba4(v30, v8, v34, *v23, v36->mUnk_04);
+                    func_020f1ba4(0, v8, b60.mUnk_00[v17], b66.mUnk_00[v17], v36->mUnk_04);
                 }
                 break;
             case 3:
-                func_020f1ba4(v29, v8, v34, *v23, v2->mUnk_0c);
+                func_020f1ba4(0, v8, b60.mUnk_00[v17], b66.mUnk_00[v17], v2->mUnk_0c);
                 break;
             case 4:
                 MIi_CpuCopy16(v2->mUnk_22, b96, 0x1a);
-                b96[13] = v26;
+                b96[13] = 0xa;
                 MIi_CpuCopy16(v2->mUnk_3c, b124, 0x1a);
                 v37 = b124[0];
-                b124[13] = v24;
+                b124[13] = 0;
                 if (v37 == 0) {
-                    b96[13] = v24;
+                    b96[13] = 0;
                 }
-                func_020f1ba4(v28, v8, *v22, *v23, b96);
+                func_020f1ba4(0, v8, b60.mUnk_00[v17], b66.mUnk_00[v17], b96);
                 break;
             case 5:
                 v38 = data_02159e30->mUnk_30;
-                func_020f1ba4(v27, v8, *v22, *v23, func_020cbbe8(v38, func_020ce888(v2->mUnk_08) + 0x2f45, v25));
+                func_020f1ba4(0, v8, b60.mUnk_00[v17], b66.mUnk_00[v17],
+                              func_020cbbe8(v38, func_020ce888(v2->mUnk_08) + 0x2f45, 0));
                 break;
         }
-        v22++;
-        v23++;
-        v21++;
-    } while (v21 < 6);
+    }
     func_020ff5e8(2, 5, 0xa, (NNSG2dBinaryFileHeader *) b72.mUnk_00, (Unk02085d14 *) b72.mUnk_04, b72.mUnk_08, 0, 0);
-    v39 = data_02131a5c;
-    v40 = 0;
-    v41 = &b152;
-    v42 = b84;
-    v43 = 0;
-    do {
-        v44 = v42[v40];
-        if (v44 != 0) {
-            func_020c6a7c(func_020ff0ac(), v44->mUnk_00, v44->mUnk_02, v41);
-            func_020ff5e8(2, *v39, v40 + 0xb, b152.mUnk_00, b152.mUnk_04, b152.mUnk_08, v43, v43);
+    for (v17 = 0; v17 < 3; v17++) {
+        if (b84[v17] != 0) {
+            func_020c6a7c(func_020ff0ac(), b84[v17]->mUnk_00, b84[v17]->mUnk_02, &b152);
+            func_020ff5e8(2, data_02131a5c[v17], v17 + 0xb, b152.mUnk_00, b152.mUnk_04, b152.mUnk_08, 0, 0);
         }
-        v40++;
-        v39++;
-    } while (v40 < 3);
+    }
     func_020ecdcc(&v1->mUnk_64, 2, 0x2b, 0x15, 2, v2->mUnk_5a, 1, 0);
     func_020ecdcc(&v1->mUnk_8c, 2, 0x2b, 0x18, 2, v2->mUnk_5b, 1, 0);
     func_020ecdcc(&v1->mUnk_b4, 2, 0x1f, 0x1a, 5, v2->mUnk_08, 1, 0);
-    for (v45 = 0; v45 < 0x37; v45++) {
-        func_02102c14(2, (u16) v45, 0);
+    for (v17 = 0; v17 < 0x37; v17++) {
+        func_02102c14(2, (u16) v17, 0);
     }
     data_02159eb4->mUnk_c838 = 4;
     data_02159eb4->mUnk_c83c = 0;

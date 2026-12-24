@@ -32,7 +32,6 @@ struct Unk020b257c {
 
 struct Unk020b257cZ {
     /* 0 */ struct Unk0200db3c mUnk_00;
-    /* c */ s32 pad_0c[3];
 };
 
 struct Unk020b2b3cZ {

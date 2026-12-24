@@ -40,12 +40,10 @@ struct Unkov001_0215ba74 *func_ov001_0215ba74(void) {
     return v7;
 }
 
-// non-matching: size: 4 bytes larger (0x120 vs 0x11c); 6 words differ (first +0x4)
 void func_ov001_0215b958(void) {
     s32 v1;
     s32 v2;
     s32 v3;
-    u8 *v4;
     struct Unkov001_0215c540 *v5;
     struct Unkov001_0215c540 *v6;
 
@@ -53,28 +51,28 @@ void func_ov001_0215b958(void) {
     v2 = 0;
     do {
         v3 = 0;
-        v4 = (u8 *) ((v1 << 1) + (s32) data_ov001_0215c1e4);
         do {
             v5 = data_ov001_0215c540;
             if (v5->mUnk_00 == v1) {
-                v5->mUnk_c034[*v4].mUnk_00 = 1;
+                v5->mUnk_c034[((u8(*)[2]) data_ov001_0215c1e4)[(u32) v1][v3]].mUnk_00 = 1;
                 v6 = data_ov001_0215c540;
                 if (v6->mUnk_02 == 3) {
                     if (v3 == 0) {
-                        v6->mUnk_c034[*v4].mUnk_0a = v6->mUnk_1c >> 0xc;
+                        v6->mUnk_c034[((u8(*)[2]) data_ov001_0215c1e4)[(u32) v1][v3]].mUnk_0a = v6->mUnk_1c >> 0xc;
                     } else if (v6->mUnk_18 == 0) {
-                        v6->mUnk_c034[*v4].mUnk_0a = (v6->mUnk_1c >> 0xc) - 0x100;
+                        v6->mUnk_c034[((u8(*)[2]) data_ov001_0215c1e4)[(u32) v1][v3]].mUnk_0a =
+                            (v6->mUnk_1c >> 0xc) - 0x100;
                     } else {
-                        v6->mUnk_c034[*v4].mUnk_0a = (v6->mUnk_1c >> 0xc) + 0x100;
+                        v6->mUnk_c034[((u8(*)[2]) data_ov001_0215c1e4)[(u32) v1][v3]].mUnk_0a =
+                            (v6->mUnk_1c >> 0xc) + 0x100;
                     }
                 } else {
-                    v6->mUnk_c034[*v4].mUnk_0a = v6->mUnk_1c >> 0xc;
+                    v6->mUnk_c034[((u8(*)[2]) data_ov001_0215c1e4)[(u32) v1][v3]].mUnk_0a = v6->mUnk_1c >> 0xc;
                 }
             } else {
-                v5->mUnk_c034[*v4].mUnk_00 = v2;
+                v5->mUnk_c034[((u8(*)[2]) data_ov001_0215c1e4)[(u32) v1][v3]].mUnk_00 = v2;
             }
             v3++;
-            v4++;
         } while (v3 < 2);
         v1++;
     } while (v1 < 6);

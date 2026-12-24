@@ -172,18 +172,18 @@ static inline void func_02039294_inline2(Vec3 *a0, s32 a1, s32 a2) {
     a0->z += a2;
 }
 
-// non-matching: size: r8, r7 and r6 for the x difference, the z difference and the fifth argument, then ldr of the
-// fifth argument again in the else arm vs r7, r6 and r8 with no reload; 4 bytes larger (0x24c vs 0x248)
 void func_02039294(Vec3 *a0, Vec3 *a1, Vec3 *a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
     s32 v3;
     s32 v4;
     s32 v5;
     s32 v1;
     s32 v2;
+    long v6;
 
     v1 = a2->x - a1->x;
     v2 = a2->z - a1->z;
-    v3 = func_02039294_inline(v1, a3) + func_02039294_inline(v2, a4);
+    v6 = a4;
+    v3 = func_02039294_inline(v1, a3) + func_02039294_inline(v2, v6);
     if (v3 <= 0) {
         return;
     }
@@ -202,10 +202,10 @@ void func_02039294(Vec3 *a0, Vec3 *a1, Vec3 *a2, s32 a3, s32 a4, s32 a5, s32 a6,
     v3 = func_02039294_inline(v5 - v4, v3);
     v3 = func_02039294_inline(v3, a5);
     v3 = func_01ff8958(v3 * 5, v4);
-    if (func_02039294_inline(v1, a4) + func_02039294_inline(v2, -a3) > 0) {
+    if (func_02039294_inline(v1, v6) + func_02039294_inline(v2, -a3) > 0) {
         func_02039294_inline2(a0, func_02039294_inline(-a4, v3), func_02039294_inline(a3, v3));
     } else {
-        func_02039294_inline2(a0, func_02039294_inline(a4, v3), func_02039294_inline(-a3, v3));
+        func_02039294_inline2(a0, func_02039294_inline(v6, v3), func_02039294_inline(-a3, v3));
     }
 }
 

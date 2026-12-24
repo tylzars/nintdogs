@@ -42,7 +42,7 @@ struct Unkov020_0215a170Z {
 extern u8 data_ov020_0215a5e0[];
 extern struct Unkov020_0215a170Z *data_ov020_0215a600;
 
-void func_ov020_0215a0a0(void);
+s32 func_ov020_0215a0a0(void);
 void func_ov020_0215a150(void);
 void func_ov020_0215a154(void);
 void func_ov020_0215a170(void);

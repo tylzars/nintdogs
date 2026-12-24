@@ -180,7 +180,6 @@ void func_02116d70(struct Unk02115e58 *a0) {
     func_02088f38();
 }
 
-// non-matching: size: 12 bytes smaller (0x184 vs 0x190); 43 words differ (first +0x8)
 void func_02116be0(void *a0) {
     struct Unk02117310B *v1;
     s32 v2;
@@ -199,9 +198,9 @@ void func_02116be0(void *a0) {
     NNS_GfdRegisterNewVramTransferTask(0x15, 0, v1->mUnk_90->mUnk_14, 0x4000);
     NNS_GfdRegisterNewVramTransferTask(0x1e, 0, v1->mUnk_88->mUnk_0c, 0x1c0);
     NNS_GfdRegisterNewVramTransferTask(0x1f, 0, v1->mUnk_94->mUnk_0c, 0x1c0);
-    NNS_GfdRegisterNewVramTransferTask(0x1f, 0x24, (void *) ((v1->mUnk_04 << 3) + (s32) data_021317bc), 2);
-    NNS_GfdRegisterNewVramTransferTask(0x1f, 0x26, (void *) ((v1->mUnk_04 << 3) + (s32) data_021317bc + 2), 2);
-    NNS_GfdRegisterNewVramTransferTask(0x1f, 0x3c, (void *) ((v1->mUnk_04 << 3) + (s32) data_021317bc + 4), 2);
-    NNS_GfdRegisterNewVramTransferTask(0x1f, 0x3e, (void *) ((v1->mUnk_04 << 3) + (s32) data_021317bc + 6), 2);
+    NNS_GfdRegisterNewVramTransferTask(0x1f, 0x24, &data_021317bc[v1->mUnk_04][0], 2);
+    NNS_GfdRegisterNewVramTransferTask(0x1f, 0x26, &data_021317bc[v1->mUnk_04][1], 2);
+    NNS_GfdRegisterNewVramTransferTask(0x1f, 0x3c, &data_021317bc[v1->mUnk_04][2], 2);
+    NNS_GfdRegisterNewVramTransferTask(0x1f, 0x3e, &data_021317bc[v1->mUnk_04][3], 2);
     v1->mUnk_154 = 1;
 }

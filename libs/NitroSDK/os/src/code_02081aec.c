@@ -15,14 +15,12 @@
 #include "code_020852e0.h"
 #include "code_020827fc.h"
 
-// non-matching: regs: 18 words differ (first +0x18)
 void func_02081da4(struct Unk02081c64 *a0) {
     struct Unk02081da4 *v1;
     ParticleResourceHeader *v2;
     void (*v3)();
     ParticleInstance *v5;
     void (*v6)();
-    s32 v7;
 
     v1 = a0->mUnk_34;
     v2 = v1->mUnk_18->mHeader;
@@ -39,14 +37,13 @@ void func_02081da4(struct Unk02081c64 *a0) {
             v3 = func_02083238;
             break;
     }
-    v5 = v1->mUnk_08;
     v6 = v2->mFlags.mHasTextureAnim ? (void (*)()) SPLUtil_SetTexture : (void (*)()) func_020827f8;
+    v5 = v1->mUnk_08;
     if (v5 == 0) {
         return;
     }
     do {
-        v7 = v5->mTextureIndex;
-        v6(&a0->mUnk_20[v7], v7);
+        v6(&a0->mUnk_20[v5->mTextureIndex]);
         v3(a0, v5);
         v5 = v5->mNext;
     } while (v5 != 0);

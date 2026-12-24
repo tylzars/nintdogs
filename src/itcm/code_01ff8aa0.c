@@ -16,7 +16,6 @@
 #include "matrix_3x3_basic_3.h"
 #include "vector_by_matrix_multiply.h"
 
-// non-matching: regs: 4 words differ (first +0x15c); ldrh r2 vs ldrh r3, mul r4 vs mul r2 at +0x164
 void func_01ff9428(s32 a0, MtxFx43 *a1, s32 a2) {
     struct Unk0203ec80J *v1;
     s32 v4;
@@ -66,7 +65,7 @@ void func_01ff9428(s32 a0, MtxFx43 *a1, s32 a2) {
     a1->mRows[3].y = v3;
     a1->mRows[3].z = v2;
     MI_Copy48B(a1, &v1->mUnk_5ec[a2]);
-    if (data_0213aa2d[v1->mUnk_9e8->mUnk_00].mUnk_00 != 0) {
+    if (data_0213aa2d[(s32) v1->mUnk_9e8->mUnk_00].mUnk_00 != 0) {
         return;
     }
     b36.x = data_0213aa24[v1->mUnk_9e8->mUnk_00].mUnk_00;

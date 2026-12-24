@@ -6,12 +6,11 @@
 #include "code_020737fc.h"
 #include "sound_fader.h"
 
-// non-matching: regs: 28 words differ (first +0x8)
 void func_02073674(void) {
-    struct Unk021508e8 *v1;
     s32 v2;
     s32 v3;
     s32 v4;
+    struct Unk021508e8 *v1;
     s32 v5;
 
     v1 = &data_021508e8;
@@ -30,7 +29,8 @@ void func_02073674(void) {
                 if (v1->mUnk_10c << 0x1e >> 0x1f != 0) {
                     NNSi_SndFaderUpdate((NNSSndFader *) (&v1->mUnk_e4));
                     v4 = gVolumeDecibelTable[v1->mUnk_150];
-                    v5 = gVolumeDecibelTable[NNSi_SndFaderGet((NNSSndFader *) (&v1->mUnk_e4)) >> 8] + v4;
+                    v5 = gVolumeDecibelTable[NNSi_SndFaderGet((NNSSndFader *) (&v1->mUnk_e4)) >> 8];
+                    v5 += v4;
                     if (v5 != v1->mUnk_154) {
                         NNS_SndStrmSetVolume((NNSSndStrm *) v1, v5);
                         v1->mUnk_154 = v5;

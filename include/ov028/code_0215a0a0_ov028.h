@@ -95,7 +95,7 @@ extern s64 data_ov028_0215bfb8;
 void func_ov028_0215a0a0(void);
 void func_ov028_0215a240(void);
 void func_ov028_0215a380(s32 a0);
-void func_ov028_0215a428(void);
+s32 func_ov028_0215a428(void);
 void func_ov028_0215a4f4(void);
 void func_ov028_0215a4f8(void);
 void func_ov028_0215a528(void);

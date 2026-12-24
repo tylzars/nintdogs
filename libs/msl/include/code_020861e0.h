@@ -14,6 +14,7 @@ struct Unk02086548Z;
 struct Unk02086374 {
     /* 0 */ s32 mUnk_00;
     /* 4 */ u16 mUnk_04;
+    /* 6 */ u16 mUnk_06;
 };
 
 struct Unk02086548Y {
@@ -43,7 +44,7 @@ struct Unk02086548Z {
     /* 12 */ u16 mUnk_12;
 };
 
-void func_020861e0(struct Unk02085e88 *a0, struct Unk02086374 *a1, s32 a2, s32 a3, s32 a4, s32 a5);
+void func_020861e0(struct Unk02085e88 *a0, struct Unk02086374 *a1, s32 a2, s32 a3, u16 a4, s32 a5);
 s32 func_02086374(struct Unk02086374 *a0, s32 a1, s32 a2);
 void func_020863bc(struct Unk02085e88 *a0, struct Unk02086374 *a1, s32 a2, s32 a3, u16 a4, s32 a5);
 s32 func_02086410(struct Unk02085e88 *a0, u32 a1);

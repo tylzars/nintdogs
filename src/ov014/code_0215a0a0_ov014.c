@@ -57,14 +57,12 @@ void *func_ov014_0215a71c(struct Unk0207d42cB **a0) {
     return v2;
 }
 
-// non-matching: regs, sched: 10 words differ (first +0x128)
 void func_ov014_0215a4c4(void) {
     void *v1;
     s32 v2;
     struct Unkov014_0215a4c4Z *v3;
-    s32 v4;
     s32 v5;
-    s32 v6;
+    s32 v4;
     struct Unkov014_0215a4c4Y b16;
     struct Unkov014_0215a4c4X b20;
 
@@ -103,12 +101,9 @@ void func_ov014_0215a4c4(void) {
     data_ov014_0215a840->mUnk_04 = func_ov014_0215a71c(v1);
     GX_LoadBGPltt(data_ov014_0215a800, 0, 0x20);
     for (v4 = 0; v4 < 0x18; v4++) {
-        v5 = 0;
-        do {
-            v6 = v5 + v4 * 0x20;
-            v5++;
-            data_ov014_0215a840->mUnk_39c[v6] = v6;
-        } while (v5 < 0x20);
+        for (v5 = 0; v5 < 0x20; v5++) {
+            data_ov014_0215a840->mUnk_39c[v4 * 0x20 + v5] = v4 * 0x20 + v5;
+        }
     }
     func_0208022c(data_ov014_0215a840->mUnk_39c, 0x600);
     func_0206b7ec(data_ov014_0215a840->mUnk_39c, 0, 0x600);
@@ -202,8 +197,7 @@ void func_ov014_0215a170(void) {
     func_02007344(data_ov014_0215a840->mUnk_398, 0, 0);
 }
 
-// non-matching: regs: 3 words differ (first +0xa8)
-void func_ov014_0215a0a0(void) {
+s32 func_ov014_0215a0a0(void) {
     s32 v1;
     s32 v2;
 
@@ -228,5 +222,6 @@ void func_ov014_0215a0a0(void) {
     func_02004270();
     func_02006894();
     func_020c7740();
-    *(&data_ov014_0215a840) = 0;
+    data_ov014_0215a840 = 0;
+    return 0;
 }

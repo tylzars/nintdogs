@@ -69,22 +69,22 @@ void func_020ba058(void) {
     func_020ba0b0((struct Unk020ba0b0X *) (&data_0213eee8), (struct Unk020ba0b0W *) (&data_0215563c));
 }
 
-// non-matching: regs, sched: 25 words differ (first +0x34)
+static inline s32 func_020b9d20_inline(Vec3 *a0) {
+    if ((s64) a0->x * a0->x + (s64) a0->y * a0->y + (s64) a0->z * a0->z < data_02124d24) {
+        return 0;
+    }
+    return func_02006a20(a0, a0);
+}
+
 void func_020b9d20(struct Unk02155638 *a0, struct Unk020a561c *a1) {
     struct Unk020b9d20Z *v1;
     struct Unk0215563c *v2;
     s32 v3;
     s32 v4;
-    s32 v5;
     s32 v6;
+    s32 v5;
     s32 v7;
     u32 v8;
-    s32 v9;
-    s64 *v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    struct Unk021399dc *v14;
     struct Unk020b9d20Z b0;
     Vec3 b12;
     Vec3 b24;
@@ -94,7 +94,6 @@ void func_020b9d20(struct Unk02155638 *a0, struct Unk020a561c *a1) {
     b0.mUnk_00.mUnk_00.mUnk_00.mUnk_04 = 0;
     v2 = &data_0215563c;
     VEC_Normalize((Vec3 *) v1, (Vec3 *) v1);
-    v3 = data_0213eee4;
     v4 = -b0.mUnk_00.mUnk_00.mUnk_00.mUnk_00;
     b12.x = b0.mUnk_00.mUnk_00.mUnk_00.mUnk_08;
     b12.y = 0;
@@ -102,6 +101,7 @@ void func_020b9d20(struct Unk02155638 *a0, struct Unk020a561c *a1) {
     b24.x = 0;
     b24.y = 0x1000;
     b24.z = 0;
+    v3 = data_0213eee4;
     if (v3 != 0) {
         if (v3 == 1) {
             v5 = 0x100;
@@ -160,17 +160,7 @@ void func_020b9d20(struct Unk02155638 *a0, struct Unk020a561c *a1) {
             v2->mUnk_18 = 0xc100;
         }
     }
-    v9 = v2->mUnk_0c.mUnk_00.mUnk_00.mUnk_04;
-    v10 = (s64 *) (&data_02124d24);
-    v11 = v2->mUnk_0c.mUnk_00.mUnk_00.mUnk_00;
-    v12 = v2->mUnk_0c.mUnk_00.mUnk_00.mUnk_08;
-    if (((((s64) v9 * v9 + (s64) v11 * v11) + (s64) v12 * v12)) < (*v10)) {
-        v13 = 0;
-    } else {
-        v14 = &v2->mUnk_0c;
-        v13 = func_02006a20(v14, v14);
-    }
-    if (v13 == 0) {
+    if (func_020b9d20_inline((Vec3 *) &v2->mUnk_0c) == 0) {
         v2->mUnk_0c.mUnk_00.mUnk_00.mUnk_00 = 0;
         v2->mUnk_0c.mUnk_00.mUnk_00.mUnk_04 = 0x1000;
         v2->mUnk_0c.mUnk_00.mUnk_00.mUnk_08 = 0;
@@ -330,7 +320,6 @@ void func_020b9900(u8 *a0, s32 a1) {
     func_020ba418(data_02155638, func_020ba164(&data_0213eee8, (a1 + 1) & 0xff));
 }
 
-// non-matching: size, frame: 8 bytes larger (0x1fc vs 0x1f4); 56 words differ (first +0xc)
 void func_020b970c(struct Unk020b89fc *a0) {
     s32 v1;
     s32 v2;
@@ -363,46 +352,46 @@ void func_020b970c(struct Unk020b89fc *a0) {
     v1 = func_020a5dcc();
     switch (v1) {
         case 0:
-            b0.z = 0x1000;
             b0.x = 0;
             b0.y = 0;
+            b0.z = 0x1000;
             a0->mUnk_2c = 1;
             func_020a7d20(&b0);
             v2 = rand();
             func_020a7dac((u16) (v2 % 8 * 0x1fff));
             return;
         case 1:
-            b12.z = 0x1000;
             b12.x = 0;
             b12.y = 0;
+            b12.z = 0x1000;
             a0->mUnk_2c = 4;
             func_020a7d20(&b12);
             return;
         case 2:
-            b24.y = 0;
             b24.x = 0x1000;
+            b24.y = 0;
             b24.z = 0x1000;
             a0->mUnk_2c = 5;
             func_020a7d20(&b24);
             return;
         case 3:
-            b36.z = 0x1000;
             b36.x = 0;
             b36.y = 0;
+            b36.z = 0x1000;
             a0->mUnk_2c = 6;
             func_020a7d20(&b36);
             return;
         case 4:
-            b48.z = 0x1000;
             b48.x = 0;
             b48.y = 0;
+            b48.z = 0x1000;
             a0->mUnk_2c = 7;
             func_020a7d20(&b48);
             return;
         case 7:
-            b60.z = 0x1000;
             b60.x = 0;
             b60.y = 0;
+            b60.z = 0x1000;
             a0->mUnk_2c = 8;
             func_020a7d20(&b60);
             return;

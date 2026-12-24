@@ -326,31 +326,30 @@ s32 func_020a72bc(void *a0, struct Unk021249c8 *a1) {
     return func_02028120(a0) > data_0212c05c[a1->mUnk_8c.mUnk_08];
 }
 
-// non-matching: order: 25 words differ (first +0x4)
 s32 func_020a7248(struct Unk02027f7c *a0, struct Unk0202a610 *a1) {
     s32 v1;
     s32 v2;
 
     v1 = a1->mUnk_160;
-    switch (v1) {
-        case 1:
-        case 4:
-            v2 = a1->mUnk_cc;
-            break;
-        case 2:
-        case 5:
-            v2 = a1->mUnk_d8;
-            break;
-        case 3:
-            v2 = a1->mUnk_e4;
-            break;
-        case 0:
-            return 0;
+    if (v1 != 0) {
+        switch (v1) {
+            case 1:
+            case 4:
+                v2 = a1->mUnk_cc;
+                break;
+            case 2:
+            case 5:
+                v2 = a1->mUnk_d8;
+                break;
+            case 3:
+                v2 = a1->mUnk_e4;
+                break;
+        }
+        if (v2 > 0xccd || v2 < (s32) 0xfffff333) {
+            return 1;
+        }
     }
-    if (v2 <= 0xccd && v2 >= 0xfffff333) {
-        return 0;
-    }
-    return 1;
+    return 0;
 }
 
 s32 func_020a71f0(void *a0, struct Unk0202a610 *a1) {
@@ -428,14 +427,12 @@ void func_020a7108(s32 (*a0)(), void (*a1)()) {
     data_021555f8->mUnk_34 = (s32(*)()) a1;
 }
 
-// non-matching: size: 12 bytes larger (0x11c vs 0x110); 22 words differ (first +0x8)
 void func_020a6ff8(struct Unk02159e0c *a0, s32 (*a1)()) {
     s32 (*v2)();
+    s16 v6;
     s32 v3;
     s16 v4;
-    s16 v6;
-    struct Unk020c8b58C *v7;
-    s32 v8;
+    s16 v8;
     struct Unk021249c8 *v9;
 
     v2 = a1;
@@ -451,24 +448,16 @@ void func_020a6ff8(struct Unk02159e0c *a0, s32 (*a1)()) {
     while ((&a0->mUnk_1a8)[v4].mUnk_00 != 0x5e) {
         v4++;
     }
-    v6 = 0;
-    if (v3 <= 0) {
-        return;
-    }
-    v7 = &a0->mUnk_1a8;
     v8 = 0;
-    do {
-        v9 = v7->mUnk_08;
+    for (v6 = 0; v6 < v3; v6++) {
+        v9 = (&a0->mUnk_1a8)[v6].mUnk_08;
         v2(v9, a0->mUnk_28);
-        func_020a78ac(v9, (&a0->mUnk_1a8)[v4].mUnk_08);
+        func_020a78ac(v9, (&a0->mUnk_1a8)[v4 + v6].mUnk_08);
         v9->mUnk_8c.mUnk_10 = v8;
         v9->mUnk_88 = data_021555f8->mUnk_20;
-        v6++;
-        v4++;
-        v7++;
         data_021555f8->mUnk_04[data_021555f8->mUnk_20] = v9;
         data_021555f8->mUnk_20++;
-    } while (v6 < v3);
+    }
 }
 
 void func_020a6df8(void) {

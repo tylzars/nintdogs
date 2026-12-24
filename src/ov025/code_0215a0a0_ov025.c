@@ -22,7 +22,6 @@
 #include "main/code_020c9720.h"
 #include "main/code_020ca3a8.h"
 
-// non-matching: frame: 4 words differ (first +0x4)
 void func_ov025_0215a5d0(void) {
     void *v1;
     s32 *v2;
@@ -154,7 +153,17 @@ void func_ov025_0215a3cc(s32 a0) {
     }
 }
 
-// non-matching: size: 4 bytes smaller (0x184 vs 0x188); 18 words differ (first +0x28)
+static inline s32 func_ov025_0215a244_inline(void) {
+    if (func_020c189c() == 5) {
+        switch (func_020bee8c()) {
+            case 0x14:
+                return 1;
+        }
+    }
+    return 0;
+}
+
+// non-matching: order: the inlined status test at +0x34: mov #1 after the mov #0 block vs before it
 void func_ov025_0215a244(void) {
     s32 v1;
     s32 v2;
@@ -166,11 +175,7 @@ void func_ov025_0215a244(void) {
     v1 = OS_DisableInterrupts();
     v2 = func_020c1750();
     v3 = func_020c1794();
-    if (func_020c189c() == 5 && func_020bee8c() == 0x14) {
-        v4 = 1;
-    } else {
-        v4 = 0;
-    }
+    v4 = func_ov025_0215a244_inline();
     OS_RestoreInterrupts(v1);
     v5 = data_ov025_0215a7e8;
     switch (v5) {
@@ -219,7 +224,7 @@ void func_ov025_0215a244(void) {
     data_ov025_0215a7e8 = 0;
 }
 
-// non-matching: size: 8 bytes smaller (0x19c vs 0x1a4); 29 words differ (first +0x8)
+// non-matching: order: both inlined status tests at +0xdc and +0x140: mov #1 after the mov #0 block vs before it
 s32 func_ov025_0215a0a0(void) {
     s32 v1;
     s32 v2;
@@ -246,11 +251,7 @@ s32 func_ov025_0215a0a0(void) {
                     func_ov025_0215a3cc(0);
                 }
             } else {
-                if (func_020c189c() == 5 && func_020bee8c() == 0x14) {
-                    v2 = 1;
-                } else {
-                    v2 = 0;
-                }
+                v2 = func_ov025_0215a244_inline();
                 if (v2 != 0) {
                     func_020c19f4();
                 }
@@ -262,11 +263,7 @@ s32 func_ov025_0215a0a0(void) {
                     func_ov025_0215a3cc(0);
                 }
             } else {
-                if (func_020c189c() == 5 && func_020bee8c() == 0x14) {
-                    v3 = 1;
-                } else {
-                    v3 = 0;
-                }
+                v3 = func_ov025_0215a244_inline();
                 if (v3 != 0) {
                     func_020c19f4();
                 }

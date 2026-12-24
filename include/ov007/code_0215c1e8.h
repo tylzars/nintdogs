@@ -61,8 +61,8 @@ extern u8 data_ov007_0215e680[];
 extern s64 data_ov007_0215e800;
 extern s32 data_ov007_0215e808[];
 
-s32 func_ov007_0215c1e8(s32 a0);
-s32 func_ov007_0215c39c(s32 a0);
+u8 func_ov007_0215c1e8(u8 a0);
+u8 func_ov007_0215c39c(u8 a0);
 void func_ov007_0215c54c(struct Unkov007_0215c54c *a0);
 void func_ov007_0215c7b8(void);
 s32 func_ov007_0215c7d4(void);

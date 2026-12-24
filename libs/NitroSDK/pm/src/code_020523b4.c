@@ -20,7 +20,6 @@ static inline u16 func_020523b4_inline(s32 a0) {
     return (u32) ((u16) v2 * a0) >> 0x10;
 }
 
-// non-matching: size: 8 bytes smaller (0x308 vs 0x310); 43 words differ (first +0x74)
 struct Unk02027f7c *func_020523b4(struct Unk0200cf88 *a0) {
     struct Unk02027f7c *v1;
     struct Unk02027f7c *v2;

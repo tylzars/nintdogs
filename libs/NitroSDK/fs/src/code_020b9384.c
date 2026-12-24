@@ -134,12 +134,13 @@ s32 func_020b9480(s32 a0) {
     }
 }
 
-// non-matching: sched: ldr r1, [sp] then r2, [sp, #4] vs ldr r1, [sp, #4] then r2, [sp] at +0x7c
+static inline s64 func_020b9384_inline(const Vec3 *a0) {
+    return (s64) a0->x * a0->x + (s64) a0->y * a0->y + (s64) a0->z * a0->z;
+}
+
 void func_020b9384(struct Unk020b31c4 *a0, void *a1) {
     Vec3 b0;
     s32 v1;
-    s32 v2;
-    s32 v3;
 
     if (func_020b2970() != 0) {
         data_0213eedc = -1;
@@ -155,9 +156,7 @@ void func_020b9384(struct Unk020b31c4 *a0, void *a1) {
         return;
     }
     VEC_Subtract((Vec3 *) &a0->mUnk_00.mUnk_0c, (Vec3 *) a0, &b0);
-    v2 = b0.y;
-    v3 = b0.x;
-    if ((s64) v2 * v2 + (s64) v3 * v3 + (s64) b0.z * b0.z >= data_02124d24) {
+    if (func_020b9384_inline((Vec3 *) &b0) >= data_02124d24) {
         func_02006a20(&b0, &b0);
     }
     v1 = data_0213eedc;

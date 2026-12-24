@@ -33,7 +33,7 @@ struct Unkov007_0215de54Y {
 };
 
 struct Unkov007_0215de54Z {
-    /* 0 */ s32 mUnk_00[4];
+    /* 0 */ s32 mUnk_00[8];
 };
 
 struct Unkov007_0215e6a0 {

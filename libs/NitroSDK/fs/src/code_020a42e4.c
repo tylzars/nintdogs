@@ -114,18 +114,20 @@ void *func_020a4704(s32 a0) {
     return v4;
 }
 
-// non-matching: regs, order: 7 words differ (first +0x10)
 void func_020a4680(s32 a0, s32 a1) {
-    struct Unk020a4680Z *v1;
+    struct Unk020a4704Y *v1;
+    enum { func_020a4680_enum } v3;
+    void *v4;
     s32 v2;
 
-    v1 = (struct Unk020a4680Z *) data_02159eb4;
-    v2 = func_02024104((struct Unkov003_02170478Z *) func_01ffdb08((s16) v1->mUnk_1dd4), v1->mUnk_12c[a1]);
+    v1 = (struct Unk020a4704Y *) data_02159eb4;
+    v3 = (s32) &v1->mUnk_c4;
+    v4 = func_01ffdb08((s16) v1->mUnk_1dd4);
+    v2 = func_02024104((struct Unkov003_02170478Z *) v4, ((struct Unk020a4704Z *) v3)->mUnk_68[a1]);
     func_020f1d00(0, a0 + 0x16);
     func_020f1ba4(0, data_02159eb4->mUnk_232c, a0 + 0x16, a0 + 1, (void *) (v2 + 0x12));
 }
 
-// non-matching: regs, order: 20 words differ (first +0x200)
 void func_020a42e4(struct Unk020a42e4X *a0) {
     s32 *v1;
     NNSG2dBinaryFileHeader *v2;
@@ -189,16 +191,16 @@ void func_020a42e4(struct Unk020a42e4X *a0) {
     a0->mUnk_88 = v12;
     v13 = &a0->mUnk_88;
     do {
-        if (func_02023778(v9, (s16) v12) == 2 && *(u16 *) func_02024104(v9, (s16) v12) != 1) {
+        if (func_02023778(v9, (s16) v12) == 2 && *(u16 *) func_02024104(v9, (s16) (s32) v12) != 1) {
             a0->mUnk_68[a0->mUnk_88] = v12;
             (*v13)++;
         }
         v12++;
     } while (v12 < 0x14);
     v1[1] = 0;
-    v15 = data_0213e4dc[0];
-    v16 = data_0213e4dc[1];
-    v17 = data_0213e4dc[2];
+    v15 = *(const u16 *) &data_0213e4dc[0];
+    v16 = *(const u16 *) &data_0213e4dc[1];
+    v17 = *(const u16 *) &data_0213e4dc[2];
     b28 = data_0213e4e4;
     b20[0] = v15;
     b20[1] = v16;

@@ -31,8 +31,6 @@ struct Unk0209be50 {
     /* 2 */ u16 mUnk_02[1];
 };
 
-// non-matching: regs: the product before the call of func_0209ac14: mov r2, r0 and mul r2, r1, r2 vs mov r3, r0 and mul
-// r2, r3, r1
 void func_0209be50(struct Unk0209ba74 *a0) {
     struct Unk0209ba74B *v1;
     s32 v2;
@@ -203,7 +201,8 @@ void func_0209be50(struct Unk0209ba74 *a0) {
         v32 = func_020ed624(2, v21, v8->mUnk_00.mUnk_06, (struct Unk020ed624Y *) 1);
     }
     func_020f1ba4(0, v14, a0->mUnk_28[1].mUnk_00, a0->mUnk_28[1].mUnk_02, v32);
-    func_0209ac14(b52, 0xc, func_0209b034(v8, a0->mUnk_1cc0.mUnk_00) * a0->mUnk_04);
+    v6 = func_0209b034(v8, a0->mUnk_1cc0.mUnk_00);
+    func_0209ac14(b52, 0xc, v6 * a0->mUnk_04);
     func_020f1d00(0, a0->mUnk_28[2].mUnk_00);
     func_020f1a44(0, data_02159eb4->mUnk_232c, a0->mUnk_28[2].mUnk_00, a0->mUnk_28[2].mUnk_02, b52, 7);
     v33 = v1->mUnk_00;

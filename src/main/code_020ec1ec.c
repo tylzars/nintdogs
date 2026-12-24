@@ -53,10 +53,9 @@ void func_020ecdcc(struct Unk020ecc78 *a0, s32 a1, s32 a2, u16 a3, u16 a4, s32 a
     func_020ecc78(a0, a5);
 }
 
-// non-matching: regs: second loop counter and the hoisted 0 in r5, r4 vs r4, r5 (6 words)
-s32 func_020ecc78(struct Unk020ecc78 *a0, u32 a1) {
-    s32 v1;
+void func_020ecc78(struct Unk020ecc78 *a0, u32 a1) {
     s32 v3;
+    s32 v1;
     u32 v4;
     s16 v2;
     s32 v5;
@@ -65,7 +64,7 @@ s32 func_020ecc78(struct Unk020ecc78 *a0, u32 a1) {
     u16 v8;
     s32 v9;
     s32 v10;
-    enum { func_020ecc78_enum } v11;
+    s32 v11;
     s32 v12;
 
     v1 = a0->mUnk_1a;
@@ -80,7 +79,7 @@ s32 func_020ecc78(struct Unk020ecc78 *a0, u32 a1) {
             v8 = v6 % 0xa;
             if (a0->mUnk_24 != 0 && v3 > 0 && v6 == 0) {
                 v7 = 0;
-                v2 = v2 - a0->mUnk_1c;
+                v2 -= a0->mUnk_1c;
             }
             func_02103240(a0->mUnk_00, (u16) (a0->mUnk_18 + v3), a0->mUnk_04[v8]);
             func_02102c14(a0->mUnk_00, (u16) (a0->mUnk_18 + v3), v7);
@@ -91,19 +90,18 @@ s32 func_020ecc78(struct Unk020ecc78 *a0, u32 a1) {
     }
     v9 = a0->mUnk_24;
     if (v9 == 0) {
-        return v9;
+        return;
     }
     v10 = 0;
-    v11 = v10;
     if (v1 <= 0) {
-        return v9;
+        return;
     }
+    v11 = 0;
     do {
         func_02102df4(a0->mUnk_00, (u16) (a0->mUnk_18 + v10), v2, v11);
         v12 = a0->mUnk_1a;
         v10++;
     } while (v10 < v12);
-    return v12;
 }
 
 void func_020ecc60(s32 a0, struct Unk020ecc60 *a1, s32 a2, s32 a3, s32 a4) {

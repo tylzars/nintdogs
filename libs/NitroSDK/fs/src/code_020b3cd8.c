@@ -61,15 +61,14 @@ void func_020b4754(struct Unk020b4754 *a0, struct Unk0206ab00 *a1) {
     a0->mUnk_24 = data_0213ed3c;
 }
 
-// non-matching: regs, order: 14 words differ (first +0x88)
 void func_020b450c(struct Unk020b450c *a0, struct Unk0206ab00 *a1, s32 a2) {
     s32 v1;
     Vec3 *v2;
     s32 v3;
     s32 v4;
-    s32 v5;
-    s32 v6;
     s32 v7;
+    s32 v6;
+    s32 v5;
     void *v8;
     s32 v9;
     s32 v10;
@@ -138,8 +137,8 @@ void func_020b450c(struct Unk020b450c *a0, struct Unk0206ab00 *a1, s32 a2) {
         a0->mUnk_00.mUnk_00.mUnk_00.mUnk_04 = data_0213ed30 + (s32) (((s64) v16 * v14 + 0x800) >> 12);
     }
     v19 = FX_Atan2Idx(func_02067ca0(v14, a2), v10);
-    v20 = data_0213ed38;
     v21 = (s32) (((s64) v19 * 0x1680000 + 0x80000) >> 20);
+    v20 = data_0213ed38;
     if (v21 < v20) {
         v21 = v20;
     }
@@ -188,10 +187,12 @@ void func_020b43d0(struct Unk020b43d0 *a0, struct Unk0206ab00 *a1, s32 a2, s32 a
     a0->mUnk_24 = (s32) (((s64) v9 * 0x1680000 + 0x80000) >> 20);
 }
 
-// non-matching: regs, order: 16 words differ (first +0x2c)
+static inline s32 func_020b4310_inline(s32 a0) {
+    return MUL_FIXED12_ROUNDED_S64(data_0213ed10, a0);
+}
+
 void func_020b4310(struct Unk02067cbcB *a0, struct Unk0206ab00 *a1, s32 a2) {
     void *v1;
-    s32 v2;
     s32 v3;
     s32 v4;
 
@@ -201,18 +202,15 @@ void func_020b4310(struct Unk02067cbcB *a0, struct Unk0206ab00 *a1, s32 a2) {
     a0->mUnk_18 = 0;
     a0->mUnk_1c = 0x1000;
     a0->mUnk_20 = 0;
-    v2 = data_0213ed10;
     v3 = func_02028120(v1);
-    v4 = func_02068654(
-        func_02067ca0((s32) (((s64) v2 * v3 + 0x800) >> 12), VEC_Distance((Vec3 *) (&a0->mUnk_0c), (Vec3 *) a0)));
+    v4 = func_02068654(func_02067ca0(func_020b4310_inline(v3), VEC_Distance((Vec3 *) (&a0->mUnk_0c), (Vec3 *) a0)));
     a0->mUnk_24 = (s32) (((s64) v4 * 0x1680000 + 0x80000) >> 20);
 }
 
-// non-matching: regs: 9 words differ (first +0x1c)
 void func_020b4230(void) {
     s32 v1;
     s32 v2;
-    s32 v3;
+    enum { func_020b4230_enum } v3;
     s32 v4;
     s64 v5;
 
@@ -265,12 +263,21 @@ void func_020b410c(struct Unk020b2d2c *a0, s32 a1) {
     a0->mUnk_24 = data_0213ed08;
 }
 
-// non-matching: size, frame: 12 bytes smaller (0x25c vs 0x268); 94 words differ (first +0x4)
+static inline s32 func_020b3ea4_inline(s32 a0, s32 a1, u32 *a2) {
+    s32 v1;
+
+    if (a0 < a1) {
+        v1 = 1;
+        a0 = a1;
+    } else {
+        v1 = 0;
+    }
+    *a2 = v1;
+    return a0;
+}
+
 void func_020b3ea4(struct Unk020b3ea4 *a0, void *a1, s32 a2, void *a3, s32 a4, struct Unk020b2d2c *a5, s32 a6, s32 a7,
                    s32 a8) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
     s32 v4;
     s32 v5;
     s32 v6;
@@ -285,27 +292,22 @@ void func_020b3ea4(struct Unk020b3ea4 *a0, void *a1, s32 a2, void *a3, s32 a4, s
     s32 v15;
     s32 v16;
     s32 v17;
-    s32 v18;
     s32 v19;
     s32 v20;
-    struct Unk020b3ea4B *v21;
-    struct Unk020b3ea4Z b8;
+    Vec3 b8;
     Vec3 b20;
     Vec3 b32;
     Vec3 b44;
     Vec3 b56;
     Vec3 b68;
 
-    VEC_Add(a1, a3, (Vec3 *) (&b8));
-    v1 = b8.mUnk_00.mUnk_00;
-    v2 = b8.mUnk_00.mUnk_04;
-    b8.mUnk_00.mUnk_00 = (s32) ((((s64) v1 << 0xb) + 0x800) >> 12);
-    v3 = b8.mUnk_00.mUnk_08;
-    b8.mUnk_00.mUnk_08 = (s32) ((((s64) v3 << 0xb) + 0x800) >> 12);
-    b8.mUnk_00.mUnk_04 = (s32) ((((s64) v2 << 0xb) + 0x800) >> 12);
+    VEC_Add(a1, a3, &b8);
+    b8.x = MUL_FIXED12_ROUNDED_S64(b8.x, 0x800);
+    b8.y = MUL_FIXED12_ROUNDED_S64(b8.y, 0x800);
+    b8.z = MUL_FIXED12_ROUNDED_S64(b8.z, 0x800);
     VEC_Subtract(a1, (Vec3 *) a5, &b20);
     VEC_Subtract(a3, (Vec3 *) a5, &b32);
-    func_020b7674(&b44, &b56, &b68, (Vec3 *) a5, (Vec3 *) &b8);
+    func_020b7674(&b44, &b56, &b68, (Vec3 *) a5, &b8);
     v4 = VEC_DotProduct(&b20, &b68);
     v5 = VEC_DotProduct(&b20, &b44);
     if (v5 <= 0) {
@@ -337,38 +339,30 @@ void func_020b3ea4(struct Unk020b3ea4 *a0, void *a1, s32 a2, void *a3, s32 a4, s
         v12 = v15;
     }
     v16 = func_02067ca0(v6, a6);
-    if (v16 < v12) {
-        v17 = 1;
-        v16 = v12;
-    } else {
-        v17 = 0;
-    }
-    v18 = v17;
+    v16 = func_020b3ea4_inline(v16, v12, (u32 *) &v17);
     v19 = func_02068654(v16);
     v20 = (s32) (((s64) v19 * 0x1680000 + 0x80000) >> 20);
     if (v20 < a7) {
         v20 = a7;
     }
-    v21 = &a0->mUnk_0c;
     if (v20 > a8) {
         v20 = a8;
     }
     a0->mUnk_00 = a5->mUnk_00;
-    v21->mUnk_00 = b8.mUnk_00;
+    *(Vec3 *) &a0->mUnk_0c = b8;
     a0->mUnk_18 = 0;
     a0->mUnk_1c = 0x1000;
     a0->mUnk_20 = 0;
     a0->mUnk_24 = v20;
 }
 
-// non-matching: regs: 19 words differ (first +0x18)
 void func_020b3dac(void) {
     s32 v1;
-    s32 v2;
+    enum { func_020b3dac_enum } v2;
     s32 v3;
     s64 v4;
     s32 v5;
-    s32 v6;
+    enum { func_020b3dac_enum2 } v6;
 
     v1 = rand();
     v2 = (v1 << 0xc) / 0x7fff;

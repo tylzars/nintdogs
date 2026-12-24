@@ -142,24 +142,26 @@ void func_020cd624(struct Unk020cd6bc *a0, struct Unk020070b0 *a1, struct Unk020
     func_020cd624_inline(a0, a1, a2);
 }
 
-static inline s32 func_020cd418_inline(u32 a0) {
+static inline s32 func_020cd418_inline(s32 a0) {
     s32 v1;
+    u32 v2;
 
     v1 = 0;
-    if ((a0 & 3) == 0 && a0 % 0x64 != 0 || a0 % 0x190 == 0) {
+    v2 = a0 + 0x7d0;
+    if ((v2 & 3) == 0 && v2 % 0x64 != 0 || v2 % 0x190 == 0) {
         v1 = 1;
     }
     return v1;
 }
 
-static inline s32 func_020cd418_inline2(u32 a0, s32 a1) {
+static inline s32 func_020cd418_inline2(struct Unk020070b0 *a0) {
     s32 v1;
     s32 v2;
     u32 i;
 
-    v1 = func_020cd418_inline(a0) != 0 ? 1 : 0;
+    v1 = func_020cd418_inline(a0->mUnk_00) != 0 ? 1 : 0;
     v2 = 0;
-    for (i = 1; i <= a1 - 1; i++) {
+    for (i = 1; i <= a0->mUnk_04 - 1; i++) {
         v2 += data_02130de0[i];
         if (i == 2) {
             v2 += v1;
@@ -168,29 +170,38 @@ static inline s32 func_020cd418_inline2(u32 a0, s32 a1) {
     return v2;
 }
 
-// non-matching: frame, pool, regs, order: 124 words differ (first +0x4)
+static inline s32 func_020cd418_inline3(u32 a0, u32 a1) {
+    u32 i;
+    s32 v1;
+
+    i = a0 + 0x7d0;
+    v1 = 0;
+    if (a0 < a1) {
+        for (; i <= (s32) (a1 + 0x7d0) - 1; i++) {
+            v1 += 0x16d;
+            if (func_020cd418_inline(i)) {
+                v1++;
+            }
+        }
+    }
+    return v1;
+}
+
+// non-matching: regs, sched: the exit test of the year loop before vs after its zero total and limit are built; flag,
+// total and counter of the second month sum in r7, r5, r4 vs r4, r6, r5; 16 words differ (first +0xb4)
 s32 func_020cd418(struct Unk020070b0 *a0, struct Unk020070b0 *a1) {
     u32 v1;
     u32 v2;
     s32 v3;
     s32 v4;
     s32 v5;
-    u32 i;
 
+    v3 = func_020cd418_inline2(a0);
     v1 = a0->mUnk_00;
-    v3 = func_020cd418_inline2(v1 + 0x7d0, a0->mUnk_04);
     v2 = a1->mUnk_00;
     v3 += a0->mUnk_08;
-    v4 = 0;
-    if (v1 < v2) {
-        for (i = v1 + 0x7d0; i <= v2 + 0x7d0 - 1; i++) {
-            v4 += 0x16d;
-            if (func_020cd418_inline(i + 0x7d0)) {
-                v4++;
-            }
-        }
-    }
-    v5 = a1->mUnk_08 + func_020cd418_inline2(v2 + 0x7d0, a1->mUnk_04);
+    v4 = func_020cd418_inline3(v1, v2);
+    v5 = a1->mUnk_08 + func_020cd418_inline2(a1);
     return v4 + v5 - v3;
 }
 
@@ -201,8 +212,8 @@ static inline s32 func_020cd01c_inline(struct Unk020070b0 *a0) {
 static inline s32 func_020cd01c_inline2(struct Unk020070b0B *a0) {
     s32 v1;
 
-    v1 = a0->mUnk_04 * 0x3c + a0->mUnk_00 * 0xe10;
-    v1 += a0->mUnk_08;
+    v1 = a0->mUnk_08;
+    v1 += a0->mUnk_04 * 0x3c + a0->mUnk_00 * 0xe10;
     return v1;
 }
 
@@ -220,8 +231,8 @@ static inline s64 func_020cd01c_inline3(struct Unk020070b0 *a0, struct Unk020070
     return v1;
 }
 
-// non-matching: regs, sched: the two seconds sums built one after the other vs interleaved, registers rotated; 36 words
-// differ (first +0x8)
+// non-matching: regs, sched: the two seconds sums added first then second vs second then first, registers rotated; 31
+// words differ (first +0xf8)
 s64 func_020cd01c(struct Unk020cd6bc *a0, struct Unk020070b0 *a1, struct Unk020070b0B *a2) {
     s32 v1;
     s16 i;

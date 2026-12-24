@@ -90,9 +90,7 @@ struct Unkov009_0215a47cU {
     /* 7a */ u8 pad_7a[0x2];
     /* 7c */ u8 mUnk_7c[0x54];
     /* d0 */ struct Unkov009_0215a47cX *mUnk_d0[3];
-    /* dc */ void *mUnk_dc[1];
-    /* e0 */ void *mUnk_e0;
-    /* e4 */ void *mUnk_e4;
+    /* dc */ void *mUnk_dc[3];
     /* e8 */ struct Unkov009_0215a47cX *mUnk_e8;
     /* ec */ void *mUnk_ec;
     /* f0 */ u16 mUnk_f0;
@@ -136,7 +134,7 @@ extern u8 data_ov009_0215ad60[];
 extern u8 data_ov009_0215ad70[];
 extern struct Unkov009_0215a47cU *data_ov009_0215ad80;
 
-void func_ov009_0215a0a0(void);
+s32 func_ov009_0215a0a0(void);
 void func_ov009_0215a148(void);
 void func_ov009_0215a14c(void);
 void func_ov009_0215a360(struct Unkov009_0215a360 *a0);

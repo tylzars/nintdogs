@@ -274,6 +274,6 @@ void func_020aaa80(struct Unk020aaa80 *a0, struct Unk0207d42cB **a1);
 void func_020aac10(s32 a0, struct Unk020aac10Z *a1);
 void func_020aad04(s32 a0, struct Unk020aad04Z *a1);
 void func_020aadf8(s32 a0, struct Unk020aadf8Z *a1);
-void func_020aaee8(s32 a0, struct Unk020aaee8Z *a1);
+void func_020aaee8(s32 a0, MtxFx43 *a1);
 void func_020ab154(s32 a0, MtxFx43 *a1);
 void func_020ab3d4(struct Unk020ab3d4 *a0, struct Unkov003_0218ed04_109 *a1);

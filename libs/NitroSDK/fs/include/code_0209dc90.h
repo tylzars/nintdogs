@@ -8,6 +8,11 @@ struct Unk0209dc90Y;
 struct Unk0209e134;
 struct Unk0209fea8;
 
+struct Unk0209dc90P {
+    /* 0 */ u16 mUnk_00;
+    /* 2 */ u16 mUnk_02;
+};
+
 struct Unk0209dc90Y {
     /* 0 */ u16 mUnk_00;
     /* 2 */ u16 mUnk_02;

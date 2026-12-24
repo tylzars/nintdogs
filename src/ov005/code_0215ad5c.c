@@ -253,17 +253,19 @@ void func_ov005_0215b14c(struct Unk02027b28 *a0) {
     func_ov005_0215b238(a0, a0->mUnk_378, 0x1004);
 }
 
-// non-matching: frame, order: 10 words differ (first +0xbc)
+static inline struct Unk021249c8 *func_ov005_0215af78_inline(s32 a0) {
+    if (a0 < 0 || data_021555f8->mUnk_20 <= a0) {
+        return 0;
+    }
+    return data_021555f8->mUnk_04[a0];
+}
+
 void func_ov005_0215af78(struct Unk02027b28 *a0) {
     s32 v1;
     s32 v2;
     struct Unk020dc250 *v3;
     void *v4;
-    s32 v5;
-    s32 v6;
     struct Unk0203b934_108 *v7;
-    s32 v8;
-    struct Unk021555f8B *v9;
     struct Unk021249c8 *v10;
     s32 v11;
     s32 v12;
@@ -289,23 +291,11 @@ void func_ov005_0215af78(struct Unk02027b28 *a0) {
     } else {
         a0->mUnk_12e = 0xf000;
     }
-    v5 = NNS_G3dGlb.mUnk_60;
-    v6 = NNS_G3dGlb.mUnk_6c;
-    v7 = data_02159e94;
     b24.x = NNS_G3dGlb.mUnk_54;
-    b24.z = v6;
-    b24.y = v5;
-    v8 = v7->mUnk_7a;
-    if (v8 >= 0) {
-        v9 = data_021555f8;
-        if (v9->mUnk_20 <= v8) {
-            v10 = 0;
-        } else {
-            v10 = v9->mUnk_04[v8];
-        }
-    } else {
-        v10 = 0;
-    }
+    b24.y = NNS_G3dGlb.mUnk_60;
+    b24.z = NNS_G3dGlb.mUnk_6c;
+    v7 = data_02159e94;
+    v10 = func_ov005_0215af78_inline(v7->mUnk_7a);
     if (v10 && v10->mUnk_8c.mUnk_0a == 9 && v10->mUnk_8c.mUnk_04 == 3) {
         v11 = 1;
     } else {
@@ -329,7 +319,6 @@ void func_ov005_0215af78(struct Unk02027b28 *a0) {
     func_ov005_0215b238(a0, a0->mUnk_384, 0x2008);
 }
 
-// non-matching: frame, order: 10 words differ (first +0xbc)
 void func_ov005_0215ad5c(struct Unk02027b28 *a0) {
     s32 v1;
     s32 v2;
@@ -337,11 +326,7 @@ void func_ov005_0215ad5c(struct Unk02027b28 *a0) {
     void *v4;
     struct Unkov005_0215ad5cZ *v5;
     struct Unk021399dc *v6;
-    s32 v7;
-    s32 v8;
     struct Unk0203b934_108 *v9;
-    s32 v10;
-    struct Unk021555f8B *v11;
     struct Unk021249c8 *v12;
     s32 v13;
     s32 v14;
@@ -369,23 +354,11 @@ void func_ov005_0215ad5c(struct Unk02027b28 *a0) {
     } else {
         a0->mUnk_12e = 0xf000;
     }
-    v7 = NNS_G3dGlb.mUnk_60;
-    v8 = NNS_G3dGlb.mUnk_6c;
-    v9 = data_02159e94;
     b12.x = NNS_G3dGlb.mUnk_54;
-    b12.z = v8;
-    b12.y = v7;
-    v10 = v9->mUnk_7a;
-    if (v10 >= 0) {
-        v11 = data_021555f8;
-        if (v11->mUnk_20 <= v10) {
-            v12 = 0;
-        } else {
-            v12 = v11->mUnk_04[v10];
-        }
-    } else {
-        v12 = 0;
-    }
+    b12.y = NNS_G3dGlb.mUnk_60;
+    b12.z = NNS_G3dGlb.mUnk_6c;
+    v9 = data_02159e94;
+    v12 = func_ov005_0215af78_inline(v9->mUnk_7a);
     if (v12 && v12->mUnk_8c.mUnk_0a == 9 && v12->mUnk_8c.mUnk_04 == 3) {
         v13 = 1;
     } else {

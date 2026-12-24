@@ -242,7 +242,7 @@ s32 func_02065814(void) {
     return func_020651f0();
 }
 
-// non-matching: size: 84 bytes larger (0x22c vs 0x1d8); 31 words differ (first +0x8)
+// non-matching: order: the pool ldr at +0x1a8 before the str at +0x1ac vs after it
 void func_0206563c(s32 a0) {
     CardCommandArg *v1;
     s32 v2;
@@ -275,10 +275,7 @@ void func_0206563c(s32 a0) {
                 v1->mUnk_28 = 0x9e;
                 return;
             default:
-                v1->mType = 0;
-                v1->mTotalSize = 0;
-                gAccessState.mUnk_00->mResult = 3;
-                return;
+                goto l1;
         }
     } else {
         if (v3 == 2) {
@@ -298,10 +295,7 @@ void func_0206563c(s32 a0) {
                     v1->mUnk_38 = 0x13435;
                     break;
                 default:
-                    v1->mType = 0;
-                    v1->mTotalSize = 0;
-                    gAccessState.mUnk_00->mResult = 3;
-                    return;
+                    goto l1;
             }
             v1->mSectSize = 0x10000;
             v1->mPageSize = 0x100;
@@ -315,6 +309,7 @@ void func_0206563c(s32 a0) {
             return;
         }
     }
+l1:
     v1->mType = 0;
     v1->mTotalSize = 0;
     gAccessState.mUnk_00->mResult = 3;

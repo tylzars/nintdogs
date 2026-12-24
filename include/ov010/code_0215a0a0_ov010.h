@@ -37,5 +37,5 @@ struct Unkov010_0215ba80 {
 
 extern struct Unkov010_0215ba80 *data_ov010_0215ba80;
 
-void func_ov010_0215a0a0(void);
+s32 func_ov010_0215a0a0(void);
 void func_ov010_0215a15c(void);

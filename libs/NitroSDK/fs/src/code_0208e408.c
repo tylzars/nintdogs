@@ -257,38 +257,32 @@ void func_0208ea64(void) {
     }
 }
 
-static inline s32 func_0208e824_inline(struct Unk0215446c *a0) {
-    s16 i;
-    u16 m;
-
-    for (i = 0; i < 2; i++) {
-        m = 1 << i;
-        if (!(a0->mUnk_04 & m)) {
-            a0->mUnk_04 |= m;
-            return i;
-        }
-    }
-    return -1;
-}
-
 static inline u16 func_0208e824_inline2(u32 *a0, u32 a1) {
     *a0 = *a0 * 0x10dcd + 1;
     return (u16) (((u32) (u16) *a0 * a1) >> 16);
 }
 
-// non-matching: regs: the s16 counter i: r4 vs r5; the result of OS_GetTick: r5 vs r4
 s32 func_0208e824(s32 a0) {
-    s32 v1;
     struct Unk0215446c *v2;
     struct Unk02070c84B **v3;
     s16 v5;
+    s16 v6;
+    u16 v7;
     u32 v4;
 
     if (func_020969e4() != -0xb && data_0215422c.mUnk_1c == 0) {
         v2 = &data_0215446c;
-        v1 = func_0208e824_inline(v2);
-        if (v1 != -1 && v2->mUnk_08 != 0) {
-            v3 = &v2->mUnk_0c[v1];
+        for (v6 = 0; v6 < 2; v6++) {
+            v7 = 1 << v6;
+            if (!(v2->mUnk_04 & v7)) {
+                v2->mUnk_04 |= v7;
+                goto l1;
+            }
+        }
+        v6 = -1;
+    l1:
+        if (v6 != -1 && v2->mUnk_08 != 0) {
+            v3 = &v2->mUnk_0c[v6];
             NNS_SndArcPlayerStartSeqArc((NNSSndSeqPlayer **) v3, func_02091bb8(), a0);
             if (a0 < 0x3c) {
                 v4 = OS_GetTick();
@@ -325,7 +319,7 @@ s32 func_0208e824(s32 a0) {
                 }
                 func_02070d7c(v3, 0xffff, (s16) (func_0208e824_inline2(&v4, 0x3c) - 0x1e));
             }
-            return v1;
+            return v6;
         }
     }
     return -1;

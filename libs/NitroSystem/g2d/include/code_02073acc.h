@@ -18,4 +18,4 @@ struct Unk02073accY {
 extern u16 data_021290d4[][4];
 extern u16 data_021290ec[][4];
 
-s32 func_02073acc(struct Unk02073accY *a0, u32 a1, NNSG2dCellDataWithBR *a2, s32 *a3, s32 *a4, s32 a5, s32 a6);
+s32 func_02073acc(struct Unk02073accY *a0, u32 a1, NNSG2dCellDataWithBR *a2, s32 *a3, s32 *a4, u16 a5, s32 a6);

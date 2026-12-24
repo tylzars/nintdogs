@@ -46,17 +46,19 @@ void func_020718b8(void) {
     v1->mUnk_4c = v3;
 }
 
-// non-matching: size, frame: sl for a0 vs a0 at sp+24; fp for the shift by 5 vs that shift at sp+52; a7 and a9 on the
-// stack vs a7 in r9 and a9 in r8; 20 bytes larger
-s32 func_02071560(s32 a0, void *a1, void *a2, u32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9, s32 a10, s32 a11,
+enum func_02071560_enum { func_02071560_enum0, func_02071560_enum1 };
+
+s32 func_02071560(s32 a0, void *a1, void *a2, u32 a3, s32 a4, u32 a5, u32 a6, u32 a7, s32 a8, u32 a9, s32 a10, s32 a11,
                   u32 a12, s32 a13, s32 a14) {
-    u32 v7;
     s32 v2;
+    u32 v7;
     s32 v9;
     s32 v10;
     s32 v3;
     s32 v5;
     u32 v8;
+    s32 v6;
+    u32 v11;
     s32 v4;
     struct Unk0215078c *v1;
 
@@ -68,15 +70,20 @@ s32 func_02071560(s32 a0, void *a1, void *a2, u32 a3, s32 a4, s32 a5, s32 a6, s3
     v4 = a4 == 1;
     v5 = 0x00ffb0ff / a8;
     if (a13 != 0) {
+        v11 = a3;
+        if (!v4) {
+            v11 >>= 1;
+        }
         v5 = (v5 + 0x10) & ~0x1f;
-        v7 = (v5 >> 5) * ((v4 ? a3 : a3 >> 1) / a12);
+        v6 = v5 >> 5;
+        v7 = v6 * (v11 / a12);
         v8 = 0x20;
         if (!v4) {
             v8 >>= 1;
         }
-        v8 *= v5 >> 5;
+        v8 *= v6;
     }
-    v9 = v4 ? 0 : 1;
+    v9 = v4 ? func_02071560_enum0 : func_02071560_enum1;
     v10 = v4 ? 1 : 0;
     if (a0 != 2) {
         v2 = 10;

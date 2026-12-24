@@ -309,8 +309,6 @@ static inline void func_020ce8e0_inline(struct Unk020ce1d4 *a0, struct Unk020c8d
     a0->mUnk_0f = a4;
 }
 
-// non-matching: order: pool load of data_02131554 before the first cmp sl, r9 and bgt vs after them; ldrb of
-// [r6, r0] vs [r0]
 void func_020ce8e0(s32 a0) {
     struct Unk020ce118 *v1;
     struct Unk020ce72c *v3;
@@ -325,6 +323,7 @@ void func_020ce8e0(s32 a0) {
     struct Unk020ce1d4 *v16;
     struct Unk02131554 b14;
     enum { func_020ce8e0_enum } v17;
+    u8 *v18;
 
     v1 = data_02159e38->mUnk_141c;
     v3 = (struct Unk020ce72c *) v1->mUnk_04;
@@ -351,15 +350,21 @@ void func_020ce8e0(s32 a0) {
         }
         if (v10 > v9) {
             v14 = v9 + 1;
-            v16 = &v1->mUnk_568[v14];
-            v15 = &data_02131554[v14];
-            for (; v14 <= v10; v14++, v15++, v16++) {
-                if (v14 < 0x14 && v15->mUnk_00 != -1 && v16->mUnk_0e == 0) {
-                    v17 = 0;
-                    func_020ce8e0_inline(v16, (struct Unk020c8d14 *) v17, (u8 *) v17, 2, v14);
-                    func_020ce8e0_inline2(&b14, v15->mUnk_00, v15->mUnk_02);
-                    func_020cf19c(&b14, 1);
-                }
+            if (v14 <= v10) {
+                v15 = &data_02131554[v14];
+                v16 = &v1->mUnk_568[v14];
+                do {
+                    if (v14 < 0x14 && v15->mUnk_00 != -1 && v16->mUnk_0e == 0) {
+                        v17 = 0;
+                        v18 = 0;
+                        func_020ce8e0_inline(v16, (struct Unk020c8d14 *) v17, v18, 2, v14);
+                        func_020ce8e0_inline2(&b14, v15->mUnk_00, v15->mUnk_02);
+                        func_020cf19c(&b14, 1);
+                    }
+                    v14++;
+                    v15++;
+                    v16++;
+                } while (v14 <= v10);
             }
             v1->mUnk_60.mUnk_16 = v10;
             v1->mUnk_6ae |= 1;

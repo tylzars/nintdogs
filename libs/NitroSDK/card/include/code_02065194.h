@@ -30,13 +30,21 @@ struct Unk0214ec20 {
     /* 28 */ void (*mUnk_28)();
     /* 2c */ void *mUnk_2c;
     /* 30 */ void (*mUnk_30)();
-    /* 34 */ s32 mUnk_34;
+    /* 34 */ volatile s32 mUnk_34;
     /* 38 */ s32 mUnk_38;
     /* 3c */ OSThread mUnk_3c;
     /* d0 */ OSThread *mUnk_d0;
     /* d4 */ u16 mUnk_d4;
     /* d6 */ u8 pad_d6[0xa];
     /* e0 */ u8 mUnk_e0[1];
+};
+
+struct Unk02066104 {
+    /* 00 */ u8 pad_00[0x18];
+    /* 18 */ u32 mUnk_18;
+    /* 1c */ u8 *mUnk_1c;
+    /* 20 */ u32 mUnk_20;
+    /* 24 */ u32 mUnk_24;
 };
 
 u32 OS_DisableInterrupts(void);

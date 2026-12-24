@@ -143,7 +143,6 @@ void func_02113420(struct Unk020a7400 *a0) {
                   (s32(*)()) func_0211356c);
 }
 
-// non-matching: order: 8 words differ (first +0x60)
 void func_02113334(struct Unk020a7400 *a0) {
     s32 v1;
 
@@ -151,23 +150,23 @@ void func_02113334(struct Unk020a7400 *a0) {
     switch (v1) {
         case 1:
             func_02113420(a0);
-            return;
+            break;
         case 2:
             func_020b27dc(a0);
-            return;
+            break;
         case 3:
             func_020b26f0(a0, 0x40, 0x40, 0x60, 0x1ec, 0x802, 4);
             func_020aff08((struct Unk020aff08 *) a0, a0->mUnk_f8, 0, 0, func_020b1d6c(a0->mUnk_a0, a0->mUnk_f8),
                           (s32(*)()) func_0211361c, (s32(*)()) func_021135b4, 0, (s32(*)()) func_02113570,
                           (s32(*)()) func_0211356c);
-            return;
+            break;
         case 0:
         case 4:
         case 5:
         case 6:
         case 7:
         default:
-            return;
+            break;
     }
 }
 

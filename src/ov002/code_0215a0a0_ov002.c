@@ -17,59 +17,36 @@
 #include "vram_transfer_queue.h"
 #include "registers.h"
 
-// non-matching: frame, pool, regs, order: 43 words differ (first +0x0)
+static inline void func_ov002_0215a5ac_inline(struct Unkov002_0215a5ac *a0, NNSG2dBinaryFileHeader *a1,
+                                              NNSG2dBinaryFileHeader *a2, NNSG2dBinaryFileHeader *a3) {
+    NNSG2dBinaryBlockHeader *b0;
+
+    a0->mUnk_00 = func_02006b68(a1)->mUnk_0c;
+    a0->mUnk_04 = func_02006b9c(a2)->mUnk_14;
+    if (NNS_G2dGetUnpackedScreenData(a3, &b0) != 0) {
+        a0->mUnk_08 = (u8 *) b0 + 0xc;
+    }
+}
+
 s32 func_ov002_0215a5ac(void *a0) {
     FSArchive *v1;
     NNSG2dBinaryFileHeader *v2;
     NNSG2dBinaryFileHeader *v3;
-    struct Unkov002_0215a300Y *v4;
-    struct Unkov002_0215a5ac *v5;
     NNSG2dBinaryFileHeader *v6;
-    NNSG2dBinaryFileHeader *v7;
-    NNSG2dBinaryFileHeader *v8;
-    struct Unkov002_0215a300Y *v9;
-    struct Unkov002_0215a5ac *v10;
-    NNSG2dBinaryFileHeader *v11;
-    NNSG2dBinaryFileHeader *v12;
-    NNSG2dBinaryFileHeader *v13;
-    struct Unkov002_0215a300Y *v14;
-    struct Unkov002_0215a5ac *v15;
-    NNSG2dBinaryFileHeader *v16;
-    NNSG2dBinaryBlockHeader *b0;
-    NNSG2dBinaryBlockHeader *b4;
-    NNSG2dBinaryBlockHeader *b8[2];
 
     v1 = (FSArchive *) func_020c78f4(a0, data_ov002_0215a800, data_ov002_0215a804);
     v2 = func_0207e0d0(data_ov002_0215a818);
     v3 = func_0207e0d0(data_ov002_0215a830);
-    v4 = data_ov002_0215a8e0;
-    v5 = &v4->mUnk_0c;
     v6 = func_0207e0d0(data_ov002_0215a84c);
-    v4->mUnk_0c.mUnk_00 = func_02006b68(v2)->mUnk_0c;
-    v5->mUnk_04 = func_02006b9c(v3)->mUnk_14;
-    if (NNS_G2dGetUnpackedScreenData(v6, &b0) != 0) {
-        v5->mUnk_08 = (u8 *) b0 + 0xc;
-    }
-    v7 = func_0207e0d0(data_ov002_0215a868);
-    v8 = func_0207e0d0(data_ov002_0215a87c);
-    v9 = data_ov002_0215a8e0;
-    v10 = &v9->mUnk_18;
-    v11 = func_0207e0d0(data_ov002_0215a890);
-    v9->mUnk_18.mUnk_00 = func_02006b68(v7)->mUnk_0c;
-    v10->mUnk_04 = func_02006b9c(v8)->mUnk_14;
-    if (NNS_G2dGetUnpackedScreenData(v11, &b4) != 0) {
-        v10->mUnk_08 = (u8 *) b4 + 0xc;
-    }
-    v12 = func_0207e0d0(data_ov002_0215a8a4);
-    v13 = func_0207e0d0(data_ov002_0215a8b4);
-    v14 = data_ov002_0215a8e0;
-    v15 = &v14->mUnk_24;
-    v16 = func_0207e0d0(data_ov002_0215a8c4);
-    v14->mUnk_24.mUnk_00 = func_02006b68(v12)->mUnk_0c;
-    v15->mUnk_04 = func_02006b9c(v13)->mUnk_14;
-    if (NNS_G2dGetUnpackedScreenData(v16, b8) != 0) {
-        v15->mUnk_08 = (u8 *) b8[0] + 0xc;
-    }
+    func_ov002_0215a5ac_inline(&data_ov002_0215a8e0->mUnk_0c, v2, v3, v6);
+    v2 = func_0207e0d0(data_ov002_0215a868);
+    v3 = func_0207e0d0(data_ov002_0215a87c);
+    v6 = func_0207e0d0(data_ov002_0215a890);
+    func_ov002_0215a5ac_inline(&data_ov002_0215a8e0->mUnk_18, v2, v3, v6);
+    v2 = func_0207e0d0(data_ov002_0215a8a4);
+    v3 = func_0207e0d0(data_ov002_0215a8b4);
+    v6 = func_0207e0d0(data_ov002_0215a8c4);
+    func_ov002_0215a5ac_inline(&data_ov002_0215a8e0->mUnk_24, v2, v3, v6);
     ArchiveUnload(v1);
     NNS_GfdRegisterNewVramTransferTask(0xf, 0, data_ov002_0215a8e0->mUnk_0c.mUnk_00, 0x200);
     NNS_GfdRegisterNewVramTransferTask(6, 0, data_ov002_0215a8e0->mUnk_0c.mUnk_04, 0x8000);
@@ -96,7 +73,6 @@ void func_ov002_0215a4d4(void) {
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | 3;
 }
 
-// non-matching: size, frame: 8 bytes smaller (0x140 vs 0x148); 34 words differ (first +0x14)
 void func_ov002_0215a38c(void) {
     void *v1;
     s32 v2;
@@ -106,24 +82,24 @@ void func_ov002_0215a38c(void) {
 
     v1 = func_02002e48(func_02002e50());
     func_02005e08(&b14);
+    b14.mUnk_06 = 1;
     b14.mUnk_08 = 0;
     b14.mUnk_0a = 0;
     b14.mUnk_0c = 0;
-    b14.mUnk_06 = 1;
     b14.mUnk_0e = 1;
-    b14.mUnk_10 = 2;
-    b14.mUnk_1e = 8;
     b14.mUnk_02 = 4;
     b14.mUnk_04 = 4;
+    b14.mUnk_10 = 2;
     b14.mUnk_1c = 4;
+    b14.mUnk_1e = 8;
     v2 = (s32) func_0200562c(v1, &b14);
     func_020075b8(v1);
     func_020055a4((struct Unk02005718 *) (v2 + 0x2c), 2, 0, 0, 0, 0, 1);
     func_020055a4((struct Unk02005718 *) (v2 + 0x78), 2, 0, 0, 0, 2, 1);
     func_020c77e0(v1, 2);
     v3 = func_020038a8(v1, 0x58);
-    b12 = 0;
-    MIi_CpuClear16(b12, v3, 0x58);
+    *(u16 *) &b12 = 0;
+    MIi_CpuClear16(*(u16 *) &b12, v3, 0x58);
     v3->mUnk_00 = 0;
     v3->mUnk_04 = 0;
     v3->mUnk_08 = 0x1e;
@@ -136,13 +112,10 @@ void func_ov002_0215a38c(void) {
     func_020058f0();
 }
 
-// non-matching: regs, sched: 9 words differ (first +0x24)
 s32 func_ov002_0215a300(void) {
     struct Unkov002_0215a300Y *v1;
     struct Unkov002_0215a300Z *v2;
     struct Unkov002_0215a300Y *v3;
-    u8 *v4;
-    u8 *v5;
     s32 v6;
     s32 v7;
 
@@ -150,15 +123,13 @@ s32 func_ov002_0215a300(void) {
     v2 = v1->mUnk_18.mUnk_00;
     v1->mUnk_08 = v1->mUnk_08 + 1;
     v3 = data_ov002_0215a8e0;
-    v4 = &v2->mUnk_23;
     if (v3->mUnk_08 >= 0x3e) {
         v3->mUnk_08 = 0;
     }
-    v5 = &v2->mUnk_22;
     v6 = data_ov002_0215a8e0->mUnk_08;
     v7 = v6 < 0x20 ? v6 & 0xff : (0x3e - v6) & 0xff;
-    *v5 = v7 | (v7 << 5);
-    *v4 = (v7 >> 3) | (v7 << 2);
+    v2->mUnk_22 = v7 | (v7 << 5);
+    v2->mUnk_23 = (v7 >> 3) | (v7 << 2);
     return NNS_GfdRegisterNewVramTransferTask(0x1f, 0, v2, 0x200);
 }
 

@@ -271,7 +271,7 @@ struct Unk020b89fc {
     /* 38 */ s32 mUnk_38;
     /* 3c */ s16 mUnk_3c;
     /* 3e */ s16 mUnk_3e;
-    /* 40 */ u16 mUnk_40;
+    /* 40 */ s16 mUnk_40;
     /* 42 */ u8 pad_42[0x2];
     /* 44 */ s32 mUnk_44;
     /* 48 */ s32 mUnk_48;

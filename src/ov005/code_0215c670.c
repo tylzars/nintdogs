@@ -36,7 +36,7 @@ static inline void func_ov005_0215c9ac_inline3(Vec3 *a0, s32 a1, s32 a2, s32 a3)
 
 static inline s32 func_ov005_0215c9ac_inline4(Vec3 *a0, Vec3 *a1) {
     struct Unk0203b934_108 *v1;
-    s32 v2;
+    s16 v2;
     struct Unk021249c8 *v3;
     Vec3 b0;
 
@@ -183,8 +183,6 @@ void func_ov005_0215c9ac(struct Unk020145e8 *a0) {
     }
 }
 
-// non-matching: regs: r3, r0 and r1 vs r2, r3 and r0 for the data_02159e94 pointer, mUnk_7a and the looked-up pointer;
-// 24 words differ (first +0x1c)
 void func_ov005_0215c684(struct Unk020145e8 *a0) {
     s32 v11;
     s32 v12;
