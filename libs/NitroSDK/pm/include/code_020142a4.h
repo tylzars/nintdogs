@@ -139,6 +139,6 @@ void func_020149a4(struct Unk02035780 *a0);
 void func_02014a00(struct Unk02035780 *a0);
 void func_02014a5c(struct Unk02035780 *a0);
 void func_02014ab8(struct Unk02035780 *a0);
-void func_02014b14(struct Unk02014b14 *a0, s32 a1);
+void func_02014b14(struct Unk0200cf88 *a0, s32 a1);
 void func_02014ba0(struct Unk0200cf88 *a0, s32 a1);
 void func_02014da4(struct Unk0202644c *a0, s32 a1);

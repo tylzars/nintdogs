@@ -4,9 +4,7 @@
 
 struct Unk0200cf88;
 struct Unkov003_0216fc78W;
-struct Unkov003_0216fc78X;
 struct Unkov003_0216fc78Y;
-struct Unkov003_02170478Z;
 
 struct Unkov003_0216fc78Y {
     /* 00 */ s32 pad_00[27];
@@ -16,12 +14,6 @@ struct Unkov003_0216fc78Y {
 struct Unkov003_0216fc78W {
     /* 00 */ s32 pad_00[34];
     /* 88 */ struct Unkov003_0216fc78Y mUnk_88;
-};
-
-struct Unkov003_0216fc78X {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u8 pad_02[0x26];
-    /* 28 */ u8 mUnk_28;
 };
 
 void func_ov003_0216fc78(struct Unk0200cf88 *a0);

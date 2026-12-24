@@ -306,7 +306,7 @@ void func_ov003_0218d81c(struct Unk0200cf88 *a0) {
     if (v1) {
         func_02039128((struct Unk02024f08 *) a0);
         a0->mUnk_278 = data_02159e94->mUnk_1c->mUnk_30;
-        func_020dc53c(data_0214da80, &a0->mUnk_3b4, a0->mUnk_2e8);
+        func_020dc53c(data_0214da80, &a0->mUnk_3b4, &a0->mUnk_2e8);
         a0->mUnk_3b4.mUnk_00.mUnk_00.mUnk_04 = a0->mUnk_3b4.mUnk_00.mUnk_00.mUnk_04 + 0x4000;
         func_02037130((struct Unk02037130 *) a0, 0x300);
     }

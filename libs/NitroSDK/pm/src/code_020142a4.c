@@ -142,7 +142,7 @@ void func_02014ba0(struct Unk0200cf88 *a0, s32 a1) {
     }
 }
 
-void func_02014b14(struct Unk02014b14 *a0, s32 a1) {
+void func_02014b14(struct Unk0200cf88 *a0, s32 a1) {
     s32 v1;
 
     v1 = a0->mUnk_93;

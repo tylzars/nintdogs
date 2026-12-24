@@ -110,9 +110,9 @@ s32 func_02050044(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1, s32 a2) {
                     case 1:
                         func_02027658(a1, &b0);
                         v19 = b0.mUnk_00.mUnk_00.mUnk_00 - a0->mUnk_2a0.mUnk_00.mUnk_00;
-                        v20 = ((Vec3 *) a0->mUnk_18c)->x;
+                        v20 = a0->mUnk_18c.x;
                         v21 = b0.mUnk_00.mUnk_00.mUnk_08 - a0->mUnk_2a0.mUnk_00.mUnk_08;
-                        v22 = ((Vec3 *) a0->mUnk_18c)->z;
+                        v22 = a0->mUnk_18c.z;
                         v23 = 0;
                         if ((s32) (((s64) v19 * v20 + 0x800) >> 12) + (s32) (((s64) v21 * v22 + 0x800) >> 12) <= 0) {
                             v23 = 1;
@@ -134,9 +134,9 @@ s32 func_02050044(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1, s32 a2) {
                 }
                 func_02027658(a1, &b12);
                 v7 = b12.mUnk_00.mUnk_00.mUnk_00 - a0->mUnk_2a0.mUnk_00.mUnk_00;
-                v8 = ((Vec3 *) a0->mUnk_18c)->x;
+                v8 = a0->mUnk_18c.x;
                 v9 = b12.mUnk_00.mUnk_00.mUnk_08 - a0->mUnk_2a0.mUnk_00.mUnk_08;
-                v10 = ((Vec3 *) a0->mUnk_18c)->z;
+                v10 = a0->mUnk_18c.z;
                 v11 = 0;
                 if ((s32) (((s64) v7 * v8 + 0x800) >> 12) + (s32) (((s64) v9 * v10 + 0x800) >> 12) <= 0) {
                     v11 = 1;
@@ -219,9 +219,9 @@ s32 func_02050044(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1, s32 a2) {
                     case 4:
                         func_02027658(a1, &b24);
                         v44 = b24.mUnk_00.mUnk_00.mUnk_00 - a0->mUnk_2a0.mUnk_00.mUnk_00;
-                        v45 = ((Vec3 *) a0->mUnk_18c)->x;
+                        v45 = a0->mUnk_18c.x;
                         v46 = b24.mUnk_00.mUnk_00.mUnk_08 - a0->mUnk_2a0.mUnk_00.mUnk_08;
-                        v47 = ((Vec3 *) a0->mUnk_18c)->z;
+                        v47 = a0->mUnk_18c.z;
                         v48 = 0;
                         if ((s32) (((s64) v44 * v45 + 0x800) >> 12) + (s32) (((s64) v46 * v47 + 0x800) >> 12) <= 0) {
                             v48 = 1;
@@ -261,9 +261,9 @@ s32 func_02050044(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1, s32 a2) {
                     case 5:
                         func_02027658(a1, &b36);
                         v30 = b36.mUnk_00.mUnk_00.mUnk_00 - a0->mUnk_2a0.mUnk_00.mUnk_00;
-                        v31 = ((Vec3 *) a0->mUnk_18c)->x;
+                        v31 = a0->mUnk_18c.x;
                         v32 = b36.mUnk_00.mUnk_00.mUnk_08 - a0->mUnk_2a0.mUnk_00.mUnk_08;
-                        v33 = ((Vec3 *) a0->mUnk_18c)->z;
+                        v33 = a0->mUnk_18c.z;
                         v34 = 0;
                         if ((s32) (((s64) v30 * v31 + 0x800) >> 12) + (s32) (((s64) v32 * v33 + 0x800) >> 12) <= 0) {
                             v34 = 1;

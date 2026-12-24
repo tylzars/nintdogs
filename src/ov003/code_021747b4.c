@@ -136,7 +136,7 @@ s32 func_ov003_021747b4(struct Unk0200cf88 *a0) {
         v21 = MUL_FIXED12_ROUNDED_S64(v10.x, v10.x) + MUL_FIXED12_ROUNDED_S64(v10.y, v10.y) +
               MUL_FIXED12_ROUNDED_S64(v20, v20);
         if (v21 > MUL_FIXED12_ROUNDED_S64(func_02028120((struct Unk02027b28 *) a0), 0x200)) {
-            if (VEC_DotProduct((Vec3 *) a0->mUnk_18c, &v10) > 0) {
+            if (VEC_DotProduct(&a0->mUnk_18c, &v10) > 0) {
                 v11 = 1;
             } else {
                 v12 = 1;

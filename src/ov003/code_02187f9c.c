@@ -372,7 +372,7 @@ void func_ov003_0218808c(struct Unk0200cf88 *a0) {
     b8.mUnk_00.mUnk_00.mUnk_04 = v7;
     b8.mUnk_00.mUnk_00.mUnk_08 = v8;
     v9 = func_02009dec((struct Unk0206ab00 *) &b8, (struct Unk02009c1c *) &a0->mUnk_1a4,
-                       (struct Unk02009c1c *) a0->mUnk_18c);
+                       (struct Unk02009c1c *) &a0->mUnk_18c);
     switch (v9) {
         case 1:
             func_0203e5ac((struct Unk0202644c *) a0, 0, 0x1e1);

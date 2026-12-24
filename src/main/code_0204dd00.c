@@ -19,8 +19,8 @@ static inline s16 func_0204dd00_inline2(struct Unk0200cf88 *a0, void *a1) {
     Vec3 b0;
 
     func_02027658(a1, (struct Unk02027658 *) &b0);
-    return func_0204dd00_inline((b0.x - a0->mUnk_2a0.mUnk_00.mUnk_00), ((Vec3 *) a0->mUnk_18c)->x) +
-               func_0204dd00_inline((b0.z - a0->mUnk_2a0.mUnk_00.mUnk_08), ((Vec3 *) a0->mUnk_18c)->z) <=
+    return func_0204dd00_inline((b0.x - a0->mUnk_2a0.mUnk_00.mUnk_00), a0->mUnk_18c.x) +
+               func_0204dd00_inline((b0.z - a0->mUnk_2a0.mUnk_00.mUnk_08), a0->mUnk_18c.z) <=
            0;
 }
 

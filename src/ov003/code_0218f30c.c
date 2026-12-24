@@ -89,8 +89,8 @@ void func_ov003_0218fd34(struct Unk0200cf88 *a0) {
         v3 = a0->mUnk_2a0.mUnk_00.mUnk_00;
         v4 = b0.mUnk_00.mUnk_00.mUnk_00.mUnk_00 - v3;
         v5 = b0.mUnk_00.mUnk_00.mUnk_00.mUnk_08 - a0->mUnk_2a0.mUnk_00.mUnk_08;
-        v6 = ((Vec3 *) a0->mUnk_18c)->x;
-        v7 = ((Vec3 *) a0->mUnk_18c)->z;
+        v6 = a0->mUnk_18c.x;
+        v7 = a0->mUnk_18c.z;
         if ((s32) (((s64) v4 * v6 + 0x800) >> 12) + (s32) (((s64) v5 * v7 + 0x800) >> 12) > 0) {
             a0->mUnk_26c.mUnk_00.mUnk_00.mUnk_00 = v3 + (v4 >> 2) - v5;
             a0->mUnk_26c.mUnk_00.mUnk_00.mUnk_04 = a0->mUnk_2a0.mUnk_00.mUnk_04;
@@ -376,7 +376,7 @@ void func_ov003_0218f30c(struct Unk0200cf88 *a0, s32 a1) {
             b84.x = NNS_G3dGlb.mUnk_4c;
             b84.y = v40;
             b84.z = v41;
-            VEC_Subtract((Vec3 *) &a0->mUnk_3b4, (Vec3 *) a0->mUnk_2e8, &b96);
+            VEC_Subtract((Vec3 *) &a0->mUnk_3b4, &a0->mUnk_2e8, &b96);
             func_ov003_0218f30c_inline3(&b84, VEC_DotProduct(&b84, &b96), &b96);
             a0->mUnk_260.mUnk_00.mUnk_00.mUnk_00 = b96.x >> 5;
             a0->mUnk_260.mUnk_00.mUnk_00.mUnk_08 = b96.z >> 5;
