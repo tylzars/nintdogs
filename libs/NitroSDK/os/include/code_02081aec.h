@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "code_020852e0.h"
 
 struct Unk02067028B;
 struct Unk02067cbc;
@@ -27,7 +28,6 @@ struct Unk02083668D;
 struct Unk02083668E;
 struct Unk02083668F;
 struct Unk02083954;
-struct Unk02083954B;
 struct Unk02083954C;
 struct Unk02083954E;
 
@@ -186,24 +186,6 @@ struct Unk02083954 {
     /* 38 */ struct Unk02067028B *mUnk_38;
 };
 
-struct Unk02083954B {
-    /* 00 */ u8 pad_00[0x8];
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ u8 pad_20[0x10];
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s16 mUnk_34;
-    /* 36 */ u16 mUnk_36;
-    /* 38 */ u8 pad_38[0x2];
-    /* 3a */ u16 mUnk_3a;
-    /* 3c */ u8 pad_3c[0x4];
-    /* 40 */ u16 mUnk_40;
-};
-
 struct Unk02083954C {
     /* 00 */ u8 pad_00[0x18];
     /* 18 */ struct Unk02083954E **mUnk_18;
@@ -215,7 +197,7 @@ struct Unk02083954E {
     /* 00 */ u8 pad_00[0x30];
     /* 30 */ s16 mUnk_30;
     /* 32 */ u8 pad_32[0x12];
-    /* 44 */ s32 mUnk_44;
+    /* 44 */ ParticleResourceDrawParams mUnk_44;
 };
 
 s32 func_02081aec(s32 a0, s32 a1);

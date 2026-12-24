@@ -2606,6 +2606,10 @@ libs/spl/src/code_020828e8.c:
     .text       start:0x020828e8 end:0x02082e08
 
 // provisional: file name and boundaries
+libs/spl/src/code_02083954.c:
+    .text       start:0x02083954 end:0x02083c40
+
+// provisional: file name and boundaries
 libs/msl/src/particle_system.c:
     complete
     .text       start:0x02083c40 end:0x02083c80
@@ -2631,6 +2635,10 @@ libs/spl/src/code_02084ea0.c:
 libs/spl/src/code_020852e0.c:
     complete
     .text       start:0x020852e0 end:0x0208532c
+
+// provisional: file name and boundaries
+libs/spl/src/code_0208532c.c:
+    .text       start:0x0208532c end:0x0208546c
 
 // provisional: file name and boundaries
 libs/spl/src/code_0208546c.c:

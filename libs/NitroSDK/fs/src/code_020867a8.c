@@ -4,6 +4,7 @@
 #include "code_02087034.h"
 #include "code_02087f84.h"
 #include "sound_archive_open_and_lookup.h"
+#include "code_02086f9c.h"
 
 s32 func_02086d84(struct Unk02086d84Y *a0) {
     struct Unk02086d84Z *v1;
@@ -43,6 +44,86 @@ s32 func_02086d84(struct Unk02086d84Y *a0) {
     }
     a0->mUnk_24 = b4.mUnk_04;
     return 0;
+}
+
+static inline int func_02086b68_inline(u32 a) {
+    int b;
+
+    b = 0;
+    if (a != 0 && a != 0x2f && a != 0x5c) {
+        b = 1;
+    }
+    return b;
+}
+
+s32 func_02086b68(FSFile *v1) {
+    u32 v2;
+    struct Unk02086b68 v3;
+    const u8 *v4;
+    u32 v5;
+    s32 v6;
+    u32 v7;
+    FileCommandData *v8;
+
+    v2 = v1->mFindDirectory;
+    v4 = v1->mPath;
+    func_020870e4(v1, ARCHIVE_COMMAND_MOVE_DIR_CURSOR);
+    v7 = *v4;
+    if (v7 != 0) {
+        do {
+            for (v6 = 0; v5 = v4[v6], func_02086b68_inline(v5); v6++) {
+            }
+            if (v5 != 0 || v2 != 0) {
+                v5 = 1;
+            }
+            if (v6 == 0) {
+                return ARCHIVE_RESULT_FAILED;
+            }
+            if (v7 == 0x2e) {
+                if (v6 == 1) {
+                    v4 += 1;
+                    goto next;
+                }
+                if ((v6 == 2) & (v4[1] == 0x2e)) {
+                    if (v1->mProp.h.mOwnId != 0) {
+                        SetFileDirectoryByNumber(v1, v1->mParentId);
+                    }
+                    v4 += 2;
+                    goto next;
+                }
+            }
+            if (v6 > 0x7f) {
+                return ARCHIVE_RESULT_FAILED;
+            }
+            v1->mArg.e.mEntry = (struct FSDirEntry *) &v3;
+            v1->mArg.e.mSkipString = 0;
+            do {
+                if (func_020870e4(v1, ARCHIVE_COMMAND_LIST_DIR_ENTRY) != ARCHIVE_RESULT_SUCCESS) {
+                    return ARCHIVE_RESULT_FAILED;
+                }
+            } while (v5 != v3.mUnk_0c || v6 != v3.mUnk_10 || func_02086f9c((u8 *) v4, v3.mUnk_14, v6) != 0);
+            if (v5 != 0) {
+                v1->mArg = v3.mUnk_00;
+                v4 += v6;
+                func_020870e4(v1, ARCHIVE_COMMAND_MOVE_DIR_CURSOR);
+            } else {
+                if (v2 != 0) {
+                    return ARCHIVE_RESULT_FAILED;
+                }
+                v8 = v1->mResult;
+                v8->d.mId = v3.mUnk_00.d.mId;
+                return ARCHIVE_RESULT_SUCCESS;
+            }
+        next:
+            v4 += (*v4 != 0) ? 1 : 0;
+            v7 = *v4;
+        } while (v7 != 0);
+    }
+    if (v2 == 0) {
+        return ARCHIVE_RESULT_FAILED;
+    }
+    *v1->mResult = v1->mProp;
+    return ARCHIVE_RESULT_SUCCESS;
 }
 
 // non-matching: size, frame: 84 bytes smaller (0x36c vs 0x3c0); 160 words differ (first +0x4)

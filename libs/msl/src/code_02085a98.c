@@ -37,3 +37,28 @@ struct Unk02081174 *func_02085b04(struct Unk02085b04 *a0) {
     }
     return v2;
 }
+
+struct Unk02081174 *func_02085a98(void *a0, void *a1) {
+    struct Unk02081174 *v1;
+    struct Unk02085b48Y *v2;
+    struct Unk02081174 *v3;
+
+    v2 = a0;
+    v3 = a1;
+    v1 = v3->mUnk_00;
+    if (!v1) {
+        if (v2->mUnk_00 == v3) {
+            v2->mUnk_00 = 0;
+        } else {
+            v3->mUnk_04->mUnk_00 = 0;
+        }
+    } else if (v2->mUnk_00 == v3) {
+        v2->mUnk_00 = v1;
+        v2->mUnk_00->mUnk_04 = 0;
+    } else {
+        v1->mUnk_04 = v3->mUnk_04;
+        v3->mUnk_04->mUnk_00 = v3->mUnk_00;
+    }
+    v2->mUnk_04 = v2->mUnk_04 - 1;
+    return v3;
+}

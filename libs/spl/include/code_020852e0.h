@@ -14,22 +14,22 @@ typedef struct ParticleInstance {
     /* 00 */ struct ParticleInstance *mNext;
     /* 04 */ struct ParticleInstance *mPrev;
     /* 08 */ Vec3 mOffset;
-    /* 14 */ Vec3 mVelocity;
-    /* 20 */ u16 mAngle;
-    /* 22 */ s16 mAngleSpeed;
-    /* 24 */ u16 mLife;
-    /* 26 */ u16 mAge;
-    /* 28 */ u16 mSecondTimeScale;
-    /* 2a */ u16 mFirstTimeScale;
-    /* 2c */ u8 mTextureIndex;
-    /* 2d */ u8 mSecondTimeOffset;
-    /* 2e */ u16 mBaseAlpha : 5;
-    /* 2e */ u16 mAnimAlpha : 5;
-    /* 2e */ u16 mPolygonId : 6;
+    /* 14 */ Vec3 mEmitterPosition;
+    /* 20 */ Vec3 mVelocity;
+    /* 2c */ u16 mLife;
+    /* 2e */ u16 mAge;
     /* 30 */ s32 mSize;
     /* 34 */ s16 mScale;
-    /* 36 */ u16 mColor;
-    /* 38 */ Vec3 mEmitterPosition;
+    /* 36 */ u16 mAngle;
+    /* 38 */ s16 mAngleSpeed;
+    /* 3a */ u16 mColor;
+    /* 3c */ u16 mSecondTimeScale;
+    /* 3e */ u16 mFirstTimeScale;
+    /* 40 */ u16 mBaseAlpha : 5;
+    /* 40 */ u16 mAnimAlpha : 5;
+    /* 40 */ u16 mPolygonId : 6;
+    /* 42 */ u8 mTextureIndex;
+    /* 43 */ u8 mSecondTimeOffset;
 } ParticleInstance;
 
 typedef struct ParticleResourceFlags {

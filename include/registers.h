@@ -80,6 +80,7 @@
 #define reg_G3_MTX_LOAD_4x4 (*(vu32 *) 0x04000458)
 #define reg_G3_MTX_LOAD_4x3 (*(vu32 *) 0x0400045c)
 #define reg_G3_MTX_SCALE (*(vu32 *) 0x0400046c)
+#define reg_G3_COLOR (*(vu32 *) 0x04000480)
 #define reg_G3_POLYGON_ATTR (*(vu32 *) 0x040004a4)
 #define reg_G3_TEXIMAGE_PARAM (*(vu32 *) 0x040004a8)
 #define reg_G3_TEXPLTT_BASE (*(vu32 *) 0x040004ac)
