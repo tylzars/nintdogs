@@ -11,8 +11,8 @@ void func_ov003_0216bc10(struct Unk0200cf88 *a0) {
     a0->mUnk_93 = 5;
     func_020266e8(a0);
     func_02025594(a0);
-    func_01ff832c(0xfffff4ca, &a0->mUnk_18c, (Vec3 *) &a0->mUnk_2a0.x, &a0->mUnk_26c);
-    func_01ff832c(0x701c, &a0->mUnk_18c, (Vec3 *) &a0->mUnk_2a0.x, &a0->mUnk_278);
+    func_01ff832c(0xfffff4ca, &a0->mUnk_18c, &a0->mUnk_2a0, &a0->mUnk_26c);
+    func_01ff832c(0x701c, &a0->mUnk_18c, &a0->mUnk_2a0, &a0->mUnk_278);
     func_01ff832c(0xffffe7fa, &a0->mUnk_1a4, &a0->mUnk_26c, &a0->mUnk_26c);
     func_01ff832c(0xffff0fc4, &a0->mUnk_1a4, &a0->mUnk_278, &a0->mUnk_278);
     func_0202d804(a0, 0);
@@ -23,8 +23,8 @@ void func_ov003_0216bb70(struct Unk0200cf88 *a0) {
     a0->mUnk_93 = 5;
     func_020266e8(a0);
     func_02025594(a0);
-    func_01ff832c(0xb36, &a0->mUnk_18c, (Vec3 *) &a0->mUnk_2a0.x, &a0->mUnk_26c);
-    func_01ff832c(0xffff8fe4, &a0->mUnk_18c, (Vec3 *) &a0->mUnk_2a0.x, &a0->mUnk_278);
+    func_01ff832c(0xb36, &a0->mUnk_18c, &a0->mUnk_2a0, &a0->mUnk_26c);
+    func_01ff832c(0xffff8fe4, &a0->mUnk_18c, &a0->mUnk_2a0, &a0->mUnk_278);
     func_01ff832c(0xffffe7fa, &a0->mUnk_1a4, &a0->mUnk_26c, &a0->mUnk_26c);
     func_01ff832c(0xffff0fc4, &a0->mUnk_1a4, &a0->mUnk_278, &a0->mUnk_278);
     func_0202d804(a0, 0);

@@ -71,7 +71,7 @@ struct Unkov001_0215c540 {
     /* c164 */ void *mUnk_c164;
     /* c168 */ struct Unk02085ce8 *mUnk_c168;
     /* c16c */ s32 *mUnk_c16c[14];
-    /* c1a4 */ s32 mUnk_c1a4[14];
+    /* c1a4 */ void *mUnk_c1a4[14];
     /* c1dc */ s32 mUnk_c1dc;
     /* c1e0 */ struct Unk0207d42cB **mUnk_c1e0;
 };

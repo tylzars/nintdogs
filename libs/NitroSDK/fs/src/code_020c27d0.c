@@ -272,8 +272,8 @@ s32 func_020c2b8c(s16 a0) {
     return a0;
 }
 
-s32 func_020c2b08(struct Unk0202755c *a0) {
-    struct Unk0202755cB b0;
+s32 func_020c2b08(struct Unk0200cf88 *a0) {
+    MtxFx43 b0;
     Vec3 b48;
     Vec3 b60;
 
@@ -281,9 +281,9 @@ s32 func_020c2b08(struct Unk0202755c *a0) {
     b60.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
     b60.y = NNS_G3dGlb.mCameraMtx.mRows[1].x;
     b60.z = NNS_G3dGlb.mCameraMtx.mRows[2].x;
-    b48.x = b0.mUnk_00.mUnk_18;
-    b48.y = b0.mUnk_00.mUnk_1c;
-    b48.z = b0.mUnk_00.mUnk_20;
+    b48.x = b0.mRows[2].x;
+    b48.y = b0.mRows[2].y;
+    b48.z = b0.mRows[2].z;
     b60.x = -b60.x;
     b60.y = -b60.y;
     b60.z = -b60.z;

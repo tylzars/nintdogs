@@ -44,8 +44,8 @@ s32 func_ov005_0215bc8c(struct Unk0200cf88 *a0, s32 a1) {
     s32 v10;
     s32 v11;
     Vec3 b0;
-    Vec3 b12;
-    u8 b24[16];
+    struct Unkov005_02164960 b12;
+    struct Unkov005_02164960B b24;
 
     v1 = NNS_G3dGlb.mCameraMtx.mRows[1].z;
     v2 = NNS_G3dGlb.mCameraMtx.mRows[2].z;
@@ -56,12 +56,11 @@ s32 func_ov005_0215bc8c(struct Unk0200cf88 *a0, s32 a1) {
     v4 = func_02009d24(&b0, &a0->mUnk_1a4, &a0->mUnk_18c);
     if (func_ov005_0215bc8c_inline2(data_02159e94->mUnk_7a) != 0) {
         v7 = func_ov005_0215bc8c_inline(data_02159e94->mUnk_7a);
-        if (a1 != 0 && v7 &&
-            func_ov005_02164960(v7, (struct Unkov005_02164960 *) &b12, (struct Unkov005_02164960B *) b24) != 0) {
+        if (a1 != 0 && v7 && func_ov005_02164960(v7, &b12, &b24) != 0) {
             v9 = func_02028120(a0);
             v10 = func_02028120(a0);
             v11 = ((s64) v10 * v9 + 0x800) >> 12;
-            if (func_0200b890(&a0->mUnk_378, &b12, b24) < (s32) (((s64) v11 * 0x1004 + 0x800) >> 12)) {
+            if (func_0200b890(&a0->mUnk_378, &b12, &b24) < (s32) (((s64) v11 * 0x1004 + 0x800) >> 12)) {
                 a0->mUnk_464 = 0;
                 func_0203e5e8(a0, 0x447);
                 return 1;
@@ -69,7 +68,7 @@ s32 func_ov005_0215bc8c(struct Unk0200cf88 *a0, s32 a1) {
             v9 = func_02028120(a0);
             v10 = func_02028120(a0);
             v11 = ((s64) v10 * v9 + 0x800) >> 12;
-            if (func_0200b890(&a0->mUnk_384, &b12, b24) < (s32) (((s64) v11 * 0x14d2 + 0x800) >> 12)) {
+            if (func_0200b890(&a0->mUnk_384, &b12, &b24) < (s32) (((s64) v11 * 0x14d2 + 0x800) >> 12)) {
                 a0->mUnk_464 = 0;
                 func_0203e5e8(a0, 0x444);
                 return 1;
@@ -77,7 +76,7 @@ s32 func_ov005_0215bc8c(struct Unk0200cf88 *a0, s32 a1) {
             v9 = func_02028120(a0);
             v10 = func_02028120(a0);
             v11 = ((s64) v10 * v9 + 0x800) >> 12;
-            if (func_0200b890(a0->mUnk_348, &b12, b24) < (s32) (((s64) v11 * 0x14d2 + 0x800) >> 12)) {
+            if (func_0200b890(a0->mUnk_348, &b12, &b24) < (s32) (((s64) v11 * 0x14d2 + 0x800) >> 12)) {
                 a0->mUnk_464 = 0;
                 func_0203e5e8(a0, 0x445);
                 return 1;
@@ -86,7 +85,7 @@ s32 func_ov005_0215bc8c(struct Unk0200cf88 *a0, s32 a1) {
                 v9 = func_02028120(a0);
                 v10 = func_02028120(a0);
                 v11 = ((s64) v10 * v9 + 0x800) >> 12;
-                if (func_0200b890(&a0->mUnk_348[1], &b12, b24) < (s32) (((s64) v11 * 0x334 + 0x800) >> 12)) {
+                if (func_0200b890(&a0->mUnk_348[1], &b12, &b24) < (s32) (((s64) v11 * 0x334 + 0x800) >> 12)) {
                     func_0203e5e8(a0, 0x446);
                     return 1;
                 }

@@ -84,13 +84,11 @@ void func_ov001_0215a740(void) {
             data_ov001_0215c540->mUnk_c148 = data_ov001_0215c540->mUnk_c150;
             NNS_GfdRegisterNewVramTransferTask(
                 0xc, 0,
-                (void *) (data_ov001_0215c540->mUnk_c16c +
-                          data_ov001_0215c540->mUnk_c144)[data_ov001_0215c540->mUnk_c148],
+                (data_ov001_0215c540->mUnk_c16c + data_ov001_0215c540->mUnk_c144)[data_ov001_0215c540->mUnk_c148],
                 0xc000);
             NNS_GfdRegisterNewVramTransferTask(
                 0xf, 0,
-                (void *) (data_ov001_0215c540->mUnk_c1a4 +
-                          data_ov001_0215c540->mUnk_c144)[data_ov001_0215c540->mUnk_c148],
+                (data_ov001_0215c540->mUnk_c1a4 + data_ov001_0215c540->mUnk_c144)[data_ov001_0215c540->mUnk_c148],
                 0x100);
             data_ov001_0215c540->mUnk_c13c = 0;
             data_ov001_0215c540->mUnk_c138 = 0;
@@ -147,8 +145,7 @@ void func_ov001_0215a448(void) {
         }
         NNS_GfdRegisterNewVramTransferTask(
             0xf, 0x100,
-            (void *) (data_ov001_0215c540->mUnk_c1a4 + data_ov001_0215c540->mUnk_c14c)[data_ov001_0215c540->mUnk_c150],
-            0x100);
+            (data_ov001_0215c540->mUnk_c1a4 + data_ov001_0215c540->mUnk_c14c)[data_ov001_0215c540->mUnk_c150], 0x100);
         data_ov001_0215c540->mUnk_c1dc = 0;
     }
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 8, 4, data_ov001_0215c540->mUnk_c13c >> 12,
@@ -186,7 +183,7 @@ struct Unk02004270Z *func_ov001_0215a2d4(struct Unk0207d42cB **a0) {
     func_020054cc(v1, 0x200010);
     func_020054c4(v1, 0x200010);
     reg_G2S_DB_BLDCNT = 0;
-    *(volatile s32 *) 0x4001000 = *(volatile s32 *) 0x4001000 & ~0xe000;
+    reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0xe000;
     func_020075b8(a0);
     return (struct Unk02004270Z *) v1;
 }

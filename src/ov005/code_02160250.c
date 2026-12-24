@@ -56,7 +56,7 @@ void func_ov005_02160be8(struct Unkov005_02160d18 *a0) {
     MtxFx43 b0;
 
     v1 = func_01ffdb08(data_ov005_02165fa0->mUnk_00);
-    if (func_02027418((struct Unk02027418 *) v1) == 2) {
+    if (func_02027418(v1) == 2) {
         func_020271a8(v1, &b0, 0x1c);
     } else {
         func_020271a8(v1, &b0, 0x1b);

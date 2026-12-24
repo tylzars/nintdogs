@@ -2,4 +2,6 @@
 
 #include "types.h"
 
-s32 func_ov005_0215e51c(s32 a0, s32 a1);
+struct Unk0200cf88;
+
+s32 func_ov005_0215e51c(struct Unk0200cf88 *a0, s32 a1);

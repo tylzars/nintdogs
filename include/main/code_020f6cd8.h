@@ -5,7 +5,7 @@
 struct Unk020ecf08Z;
 struct Unk020ecffc;
 
-extern u8 data_02159ec0[];
+extern u16 data_02159ec0[];
 extern u16 data_02159ed8[];
 extern u16 data_02159ef0[];
 extern u16 data_02159f08[];

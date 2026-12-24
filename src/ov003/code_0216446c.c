@@ -171,7 +171,7 @@ void func_ov003_021645e8(struct Unk0200cf88 *a0) {
     b12.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
     b12.y = NNS_G3dGlb.mCameraMtx.mRows[1].z;
     b12.z = NNS_G3dGlb.mCameraMtx.mRows[2].z;
-    func_01ff832c(v5 * 0x29, &b0, (Vec3 *) &a0->mUnk_2a0.x, &a0->mUnk_278);
+    func_01ff832c(v5 * 0x29, &b0, &a0->mUnk_2a0, &a0->mUnk_278);
     v12 = &a0->mUnk_278;
     func_01ff832c(0xffff0fc4, &b12, v12, v12);
 }

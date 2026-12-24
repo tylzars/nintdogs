@@ -12,6 +12,7 @@
 #define reg_G2_BG3CNT (*(vu16 *) 0x0400000e)
 #define reg_G2_BG0OFS (*(vu32 *) 0x04000010)
 #define reg_G2_BG1OFS (*(vu32 *) 0x04000014)
+#define reg_G2_BG2OFS (*(vu32 *) 0x04000018)
 #define reg_G2_BG3OFS (*(vu32 *) 0x0400001c)
 #define reg_G2_BG2PA (*(vu16 *) 0x04000020)
 #define reg_G2_BG2PD (*(vu16 *) 0x04000026)

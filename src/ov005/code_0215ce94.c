@@ -136,7 +136,7 @@ void func_ov005_0215d77c(struct Unk0200cf88 *a0) {
         func_0203e5e8(a0, 0x451);
         return;
     }
-    func_ov005_0215e51c((s32) a0, 1);
+    func_ov005_0215e51c(a0, 1);
 }
 
 void func_ov005_0215d444(struct Unk0200cf88 *a0) {
@@ -230,7 +230,7 @@ void func_ov005_0215d444(struct Unk0200cf88 *a0) {
         func_0203e5e8(a0, 0x451);
         return;
     }
-    func_ov005_0215e51c((s32) a0, 1);
+    func_ov005_0215e51c(a0, 1);
 }
 
 void func_ov005_0215d3c0(struct Unkov005_0215d3c0 *a0, s32 a1, s32 a2, s32 a3) {

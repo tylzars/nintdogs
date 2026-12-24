@@ -28,7 +28,7 @@
 #include "screen_data_unpack.h"
 #include "registers.h"
 
-s32 func_020ecffc(u32 a0, struct Unk020ecffc *a1) {
+s32 func_020ecffc(u32 a0, u16 *a1) {
     u32 v7;
     u32 v4;
     s32 v5;
@@ -54,12 +54,12 @@ s32 func_020ecffc(u32 a0, struct Unk020ecffc *a1) {
         do {
             v7 = a0 % 0xa;
             a0 /= 0xa;
-            v6 = &a1->mUnk_00[v2];
+            v6 = &a1[v2];
             (v6 - v5)[-1] = (u16) v7 + 0x30;
             v5++;
         } while (v5 < v2);
     }
-    a1->mUnk_00[v2] = 0;
+    a1[v2] = 0;
     return v2;
 }
 

@@ -41,7 +41,7 @@
 #include "main/code_020fad68.h"
 #include "main/data_02131330.h"
 
-u8 data_02159ec0[24];
+u16 data_02159ec0[12];
 u16 data_02159ef0[12];
 u16 data_02159ed8[12];
 u16 data_02159f08[128];
@@ -119,7 +119,7 @@ void *func_020f73ec(s32 a0) {
                 }
                 v3 = func_020d5df4(a0, v4)->mUnk_04;
             }
-            func_020ecffc(v3, (struct Unk020ecffc *) data_02159ec0);
+            func_020ecffc(v3, data_02159ec0);
             break;
         case 1:
             if (a0 == 0) {
@@ -267,7 +267,7 @@ void *func_020f7178(s32 a0) {
             v2 = &v1->mUnk_7d8;
             break;
     }
-    func_020ecffc(v2->mUnk_04, (struct Unk020ecffc *) data_02159f08);
+    func_020ecffc(v2->mUnk_04, data_02159f08);
     return data_02159f08;
 }
 
@@ -363,17 +363,16 @@ void *func_020f6d34(s32 a0, s32 a1) {
             if (a1 == 0) {
                 a1 = data_02159e74->mUnk_34->mUnk_04;
             }
-            func_020ecffc(func_020e1c8c(data_02159e7c->mUnk_06, data_02159e74->mUnk_00, a1) / 100,
-                          (struct Unk020ecffc *) data_02159ed8);
+            func_020ecffc(func_020e1c8c(data_02159e7c->mUnk_06, data_02159e74->mUnk_00, a1) / 100, data_02159ed8);
             return data_02159ed8;
         case 0x30011:
-            func_020ecffc(data_0215a008->mUnk_160.mUnk_18, (struct Unk020ecffc *) data_02159f08);
+            func_020ecffc(data_0215a008->mUnk_160.mUnk_18, data_02159f08);
             return data_02159f08;
         case 0x3000b:
-            func_020ecffc(data_02159eb4->mUnk_c4.mUnk_234, (struct Unk020ecffc *) data_02159f08);
+            func_020ecffc(data_02159eb4->mUnk_c4.mUnk_234, data_02159f08);
             return data_02159f08;
         case 0x30009:
-            func_020ecffc(data_02159eb4->mUnk_c4.mUnk_238, (struct Unk020ecffc *) data_02159f08);
+            func_020ecffc(data_02159eb4->mUnk_c4.mUnk_238, data_02159f08);
             return data_02159f08;
         case 0x30013:
             return func_020f7178(a1);

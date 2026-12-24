@@ -873,7 +873,7 @@ s32 func_02027528(struct Unk0200cf88 *a0);
 struct Unk0208a2b4 *func_02027530(struct Unk0200cf88 *a0);
 void func_02027540(struct Unk02027540 *a0, Vec3 *a1);
 s32 func_02027554(struct Unk0200cf88 *a0);
-void func_0202755c(struct Unk0202755c *a0, struct Unk0202755cB *a1);
+void func_0202755c(struct Unk0200cf88 *a0, MtxFx43 *a1);
 void func_02027590(struct Unk02027590 *a0, Vec3 *a1);
 void func_020275a4(struct Unk020275a4 *a0, Vec3 *a1);
 void func_020275b8(struct Unk020275b8Y *a0, struct Unk020275b8X *a1);
@@ -1377,9 +1377,9 @@ struct Unk0202ed48 {
 
 extern u16 data_02139a9c[];
 
-s32 func_0202ed48(struct Unk0202ed48 *a0, s32 a1, u32 a2);
-s32 func_0202eddc(struct Unk0202ed48 *a0, s32 a1);
-s32 func_0202f024(struct Unk0202ed48 *a0, s32 a1);
+s32 func_0202ed48(struct Unk0200cf88 *a0, s32 a1, u32 a2);
+s32 func_0202eddc(struct Unk0200cf88 *a0, s32 a1);
+s32 func_0202f024(struct Unk0200cf88 *a0, s32 a1);
 
 struct Unk0202fa6c;
 struct Unk02135154;

@@ -156,7 +156,7 @@ s32 func_ov003_0218a5a4(struct Unk0200cf88 *a0, s32 a1) {
 
     v1 = &b0;
     v1->mUnk_00 = data_02159e94->mUnk_1c->mUnk_30;
-    VEC_Subtract((Vec3 *) v1, &a0->mUnk_2a0, (Vec3 *) v1);
+    VEC_Subtract(&v1->mUnk_00, &a0->mUnk_2a0, &v1->mUnk_00);
     v2 = func_02009dec(&b0.mUnk_00, &a0->mUnk_1a4, &a0->mUnk_18c);
     a0->mUnk_a9 = a1;
     if (func_02039268(a0) != 0) {

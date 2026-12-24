@@ -60,7 +60,7 @@ static inline void func_02123cfc_inline3(u16 *a0, s32 a1, s32 a2, s32 a3) {
     if (a2 > 0x63) {
         a2 = 0x63;
     }
-    func_020ecffc(a2, (struct Unk020ecffc *) v0);
+    func_020ecffc(a2, v0);
     a0[a1] = v0[0];
     *(a0 + a1 + 1) = v0[1];
     if (a2 < 0xa) {

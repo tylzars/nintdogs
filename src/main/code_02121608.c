@@ -105,7 +105,7 @@ void func_0212172c(struct Unk02120a10 *a0) {
     s32 v34;
     enum { func_0212172c_enum } v35;
     struct Unk020d0010 *b48[3];
-    u8 b60[16];
+    u16 b60[8];
 
     v35 = (s32) &a0->mUnk_1d08;
     v1 = func_0202816c(func_01ffdb08((s16) ((s32 *) v35)[1]));
@@ -168,7 +168,7 @@ void func_0212172c(struct Unk02120a10 *a0) {
         }
         func_020f1ba4(v14, v5, *v8, *v10, func_020cbbe8(data_02159e30->mUnk_04[0], v22, v13));
         if (v21->mUnk_00 == 5 && (v24 = v21->mUnk_04) > 1) {
-            func_020ecffc(v24, (struct Unk020ecffc *) b60);
+            func_020ecffc(v24, b60);
             func_020f1ba4(v12, v5, *v9, *v11, b60);
         }
         v8++;

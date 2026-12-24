@@ -63,14 +63,14 @@ void func_ov002_0215a4d4(void) {
     reg_G2_WIN0V = 0xbf;
     reg_G2_WIN1H = 0xff;
     reg_G2_WIN1V = 0xbf;
-    *(volatile s32 *) 0x4000018 = 0;
+    reg_G2_BG2OFS = 0;
     reg_G2_BG2CNT = reg_G2_BG2CNT & ~0x40;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 3;
     reg_G2S_DB_WIN0H = 0xff;
     reg_G2S_DB_WIN0V = 0xbf;
     reg_G2S_DB_WIN1H = 0xff;
     reg_G2S_DB_WIN1V = 0xbf;
-    *(volatile s32 *) 0x4001018 = 0;
+    reg_G2S_DB_BG2OFS = 0;
     reg_G2S_DB_BG2CNT = reg_G2S_DB_BG2CNT & ~0x40;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | 3;
 }
@@ -79,7 +79,7 @@ void func_ov002_0215a38c(void) {
     void *v1;
     struct Unk0200562c *v2;
     struct Unkov002_0215a300Y *v3;
-    u16 b12;
+    vu16 b12;
     struct Unk02005e08 b14;
 
     v1 = func_02002e48(func_02002e50());
@@ -100,8 +100,8 @@ void func_ov002_0215a38c(void) {
     func_020055a4(&v2->mUnk_78, 2, 0, 0, 0, 2, 1);
     func_020c77e0(v1, 2);
     v3 = func_020038a8(v1, 0x58);
-    *(u16 *) &b12 = 0;
-    MIi_CpuClear16(*(u16 *) &b12, v3, 0x58);
+    b12 = 0;
+    MIi_CpuClear16(b12, v3, 0x58);
     v3->mUnk_00 = 0;
     v3->mUnk_04 = 0;
     v3->mUnk_08 = 0x1e;

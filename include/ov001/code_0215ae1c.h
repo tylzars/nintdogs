@@ -21,7 +21,7 @@ void func_ov001_0215ae1c(struct Unk0207d42cB **a0, s32 a1);
 
 struct Unkov001_0215ba74;
 
-extern const u8 data_ov001_0215c1e4[];
+extern const u8 data_ov001_0215c1e4[][2];
 
 void func_ov001_0215b958(void);
 struct Unkov001_0215ba74 *func_ov001_0215ba74(void);

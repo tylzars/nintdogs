@@ -151,9 +151,9 @@ void func_02121e38(struct Unk02121e38Z *a0) {
                     v69 = 5;
                     v72 = 9;
                 }
-                func_020ecffc(v65, (struct Unk020ecffc *) b238[0]);
-                func_020ecffc(v69, (struct Unk020ecffc *) b238[1]);
-                func_020ecffc(v72, (struct Unk020ecffc *) b238[2]);
+                func_020ecffc(v65, b238[0]);
+                func_020ecffc(v69, b238[1]);
+                func_020ecffc(v72, b238[2]);
                 for (k = 0; b238[0][k] != 0; k++) {
                     b262[v114] = b238[0][k];
                     v114++;

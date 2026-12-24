@@ -344,7 +344,7 @@ void func_ov003_02188bb0(struct Unk0200cf88 *a0, s32 a1, s32 a2, Vec3 *a3, s32 a
     if (a0->mUnk_100.mUnk_1c > 2 && func_0202db08(a0, a1) != 0) {
         return;
     }
-    if (func_0202ed48((struct Unk0202ed48 *) a0, a1, a0->mUnk_100.mUnk_1e) != 0) {
+    if (func_0202ed48(a0, a1, a0->mUnk_100.mUnk_1e) != 0) {
         return;
     }
     func_02029874(a0, a1);

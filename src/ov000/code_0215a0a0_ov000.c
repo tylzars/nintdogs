@@ -53,14 +53,14 @@ void func_ov000_0215a608(void) {}
 
 struct Unk02004270Z *func_ov000_0215a538(struct Unk0207d42cB **a0) {
     struct Unk0200562c *v1;
-    struct Unkov000_0215a538Z b16;
+    struct Unk02005e08 b16;
 
-    func_02005e08((struct Unk02005e08 *) (&b16));
+    func_02005e08(&b16);
     b16.mUnk_02 = 0x11;
     b16.mUnk_06 = 1;
     b16.mUnk_08 = 0;
     b16.mUnk_0a = 1;
-    func_020d4660((struct Unk02005e08 *) (&b16));
+    func_020d4660(&b16);
     b16.mUnk_16 = 3;
     b16.mUnk_18 = 0x10;
     b16.mUnk_0e = 4;
@@ -148,7 +148,7 @@ void func_ov000_0215a328(s32 a0) {
     func_020058f0();
 }
 
-static inline void func_ov000_0215a29c_inline(struct Unkov000_0215a0a0 *a0) {
+static inline void func_ov000_0215a29c_inline(struct Unk02006cb4 *a0) {
     vu32 b0;
 
     a0->mUnk_02 = 0;
@@ -161,13 +161,13 @@ void func_ov000_0215a29c(void) {
         func_0211aaf8();
     }
     func_ov000_0215a29c_inline(data_ov000_0215a624->mUnk_00);
-    func_ov000_0215a29c_inline((struct Unkov000_0215a0a0 *) data_ov000_0215a624->mUnk_04);
+    func_ov000_0215a29c_inline(data_ov000_0215a624->mUnk_04);
     func_020edc68();
 }
 
 void func_ov000_0215a220(void) {
-    struct Unkov000_0215a0a0 *v1;
-    struct Unkov000_0215a0a0B *v2;
+    struct Unk02006cb4 *v1;
+    struct Unk02006cb4 *v2;
     void (*v3)(struct Unk0214d758 *);
 
     v1 = data_ov000_0215a624->mUnk_00;
@@ -185,8 +185,8 @@ void func_ov000_0215a220(void) {
 
 s32 func_ov000_0215a0a0(s32 a0) {
     s32 v1;
-    struct Unkov000_0215a0a0Z *v6;
-    struct Unkov000_0215a0a0Y *v7;
+    struct Unk02006cb4 *v6;
+    struct Unk02006cb4 *v7;
     void (*v8)(struct Unk0214d758 *);
 
     v1 = 1;
@@ -198,7 +198,7 @@ s32 func_ov000_0215a0a0(s32 a0) {
             func_0211aaf8();
         }
         func_ov000_0215a29c_inline(data_ov000_0215a624->mUnk_00);
-        func_ov000_0215a29c_inline((struct Unkov000_0215a0a0 *) data_ov000_0215a624->mUnk_04);
+        func_ov000_0215a29c_inline(data_ov000_0215a624->mUnk_04);
         func_020edc68();
         func_020ca618(data_ov000_0215a620);
         if (data_02159eb4->mUnk_1000.mUnk_d9c != 0) {

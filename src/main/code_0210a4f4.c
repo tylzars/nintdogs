@@ -513,7 +513,7 @@ u16 *func_0210a4f4(u32 a0, s32 a1) {
             v1 = func_0210a7a4();
             break;
         case 0x30013:
-            func_020ecffc(data_02147958, (struct Unk020ecffc *) data_0215a038);
+            func_020ecffc(data_02147958, data_0215a038);
             v1 = data_0215a038;
             break;
         case 0x30000:

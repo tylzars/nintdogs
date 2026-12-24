@@ -30,4 +30,4 @@ struct Unk020ecffc {
 void func_020ece5c(s32 a0, struct Unk020ecc60 *a1, s32 a2, s32 a3);
 void func_020eced8(u16 *a0, s32 a1, s32 a2);
 s32 func_020ecf08(u32 a0, struct Unk020ecf08Z *a1, s32 a2);
-s32 func_020ecffc(u32 a0, struct Unk020ecffc *a1);
+s32 func_020ecffc(u32 a0, u16 *a1);
