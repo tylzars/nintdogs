@@ -55,7 +55,7 @@ s32 func_0208b7b0(struct Unk0208ad24 *a0, s16 a1, s32 a2) {
 
     v1 = -1;
     if (func_020969e4() != -0xb && (v1 = func_0208b3dc(a0, 7, a2)) != -1) {
-        NNS_SndPlayerWriteVariable((NNSSndSeqPlayer **) &a0->mUnk_18[v1], 0, a1);
+        NNS_SndPlayerWriteVariable(&a0->mUnk_18[v1], 0, a1);
     }
     return v1;
 }
@@ -119,7 +119,7 @@ s32 func_0208b3dc(struct Unk0208ad24 *a0, s32 a1, s32 a2) {
     s32 v5;
     struct Unk02154350 *v6;
     s32 v1;
-    struct Unk02070c84B **v8;
+    struct NNSSndSeqPlayer **v8;
 
     v1 = -1;
     v2 = data_0213cf48[a0->mUnk_24];

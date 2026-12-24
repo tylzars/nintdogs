@@ -309,7 +309,7 @@ void func_02113938(struct Unk021249c8 *a0) {
     if ((v7->mUnk_84 & 1) == 0) {
         return;
     }
-    v8 = func_02085d7c((struct Unk02085d7c *) v1->mUnk_0c, (s16) v7->mUnk_86 + 0x80, 0x60 - (s16) v7->mUnk_88);
+    v8 = func_02085d7c(v1->mUnk_0c, (s16) v7->mUnk_86 + 0x80, 0x60 - (s16) v7->mUnk_88);
     if (v8 == -1) {
         return;
     }

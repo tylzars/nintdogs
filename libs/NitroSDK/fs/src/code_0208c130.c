@@ -20,12 +20,12 @@
 #include "code_0208fda4.h"
 #include "code_02065508.h"
 
-static inline void func_0208cab8_inline(struct Unk02070798 **a0, u32 a1, s32 a2) {
+static inline void func_0208cab8_inline(struct NNSSndSeqPlayer **a0, u32 a1, s32 a2) {
     struct Unk02154350 *v1;
     s16 i;
 
     v1 = &data_02154350;
-    NNS_SndPlayerSetTrackVolume((NNSSndSeqPlayer **) a0, a1, a2);
+    NNS_SndPlayerSetTrackVolume(a0, a1, a2);
     for (i = 0; i < 0x10; i++) {
         if ((u16) (1 << i) & a1) {
             v1->mUnk_5c[i] = a2 << 0xc;
@@ -59,15 +59,15 @@ s32 func_0208cab8(s32 a0, s32 a1, s32 a2) {
             MI_CpuFill8(v3, 0, 0x9c4c);
             func_02098c60((u32) v3, (s32) data_02154228, 0x5d, 0, a1);
         } else {
-            v5 = (NNSSndSeqPlayer **) (&data_02154358);
+            v5 = (NNSSndSeqPlayer **) &data_02154358;
             NNS_SndArcPlayerStartSeqArc(v5, 0x30, 6);
             NNS_SndPlayerMoveVolume(v5, 0x7f, 0);
             NNS_SndPlayerMoveVolume(v5, 0x5f, 0x12c);
         }
-        NNS_SndArcPlayerStartSeq((NNSSndSeqPlayer **) v2, v1->mUnk_02);
-        NNS_SndPlayerWriteVariable((NNSSndSeqPlayer **) v2, 0xf, v2->mUnk_30);
-        NNS_SndPlayerMoveVolume((NNSSndSeqPlayer **) v2, a2, 0);
-        func_0208cab8_inline((struct Unk02070798 **) v2, 0xffff, 0x7f);
+        NNS_SndArcPlayerStartSeq(&v2->mUnk_00, v1->mUnk_02);
+        NNS_SndPlayerWriteVariable(&v2->mUnk_00, 0xf, v2->mUnk_30);
+        NNS_SndPlayerMoveVolume(&v2->mUnk_00, a2, 0);
+        func_0208cab8_inline(&v2->mUnk_00, 0xffff, 0x7f);
         v2->mUnk_40 = 1;
         v2->mUnk_0c = a2;
     }
@@ -80,8 +80,8 @@ void func_0208ca4c(s32 a0) {
     v1 = (s16) a0 * (s16) 0x12c;
     data_02154350.mUnk_30 = a0;
     data_02154350.mUnk_3c = (v1 << 8) / 0x7f;
-    NNS_SndArcPlayerStartSeq((NNSSndSeqPlayer **) (&data_02154350), 0x40);
-    NNS_SndPlayerWriteVariable((NNSSndSeqPlayer **) (&data_02154350), 0xf, data_02154350.mUnk_30);
+    NNS_SndArcPlayerStartSeq(&data_02154350.mUnk_00, 0x40);
+    NNS_SndPlayerWriteVariable(&data_02154350.mUnk_00, 0xf, data_02154350.mUnk_30);
     data_02154350.mUnk_40 = 1;
 }
 
@@ -91,7 +91,7 @@ void func_0208ca3c(void) {
 
 s32 func_0208c9ac(s32 a0) {
     struct Unk02154350 *v1;
-    struct Unk02070c84B **v2;
+    struct NNSSndSeqPlayer **v2;
 
     v1 = &data_02154350;
     v2 = &data_02154358;
@@ -105,7 +105,7 @@ s32 func_0208c9ac(s32 a0) {
             func_02070f88(v2, a0);
         }
         if (v1->mUnk_00) {
-            func_02070f88((struct Unk02070c84B **) v1, a0);
+            func_02070f88(&v1->mUnk_00, a0);
             return 1;
         }
     }
@@ -115,7 +115,7 @@ s32 func_0208c9ac(s32 a0) {
 void func_0208c6f8(void) {
     s32 v1;
     struct Unk02154350 *v3;
-    struct Unk02070c84B **v4;
+    struct NNSSndSeqPlayer **v4;
     struct Unk0208bad4D *v2;
     s32 v5;
     s16 *v6;
@@ -138,12 +138,12 @@ void func_0208c6f8(void) {
                 b0 = -1;
                 v5 = v3->mUnk_32 + 0x100;
                 v6 = data_02154350.mUnk_54;
-                func_02070cec((struct Unk02070c84B **) v3, v5);
-                func_02070dac((struct Unk02070dacB **) v3, 0xffff, v6[v3->mUnk_32 + 0x64]);
+                func_02070cec(&v3->mUnk_00, v5);
+                func_02070dac(&v3->mUnk_00, 0xffff, v6[v3->mUnk_32 + 0x64]);
                 if (v3->mUnk_4c == 0) {
-                    func_02070dac((struct Unk02070dacB **) v4, 0xffff, v3->mUnk_32 << 1);
+                    func_02070dac(v4, 0xffff, v3->mUnk_32 << 1);
                 }
-                NNS_SndPlayerReadVariable((NNSSndSeqPlayer **) v3, 3, &b0);
+                NNS_SndPlayerReadVariable(&v3->mUnk_00, 3, &b0);
                 v7 = b0;
                 if (v7 > 0 && v7 != v3->mUnk_34) {
                     v8 = v7 * v2->mUnk_04;
@@ -178,7 +178,7 @@ void func_0208c6f8(void) {
             v3->mUnk_44 = 0;
         }
         if (*v4 != 0) {
-            func_02070dac((struct Unk02070dacB **) v4, 0xffff, v3->mUnk_32 << 1);
+            func_02070dac(v4, 0xffff, v3->mUnk_32 << 1);
         }
         v3->mUnk_48 = 0;
     } else if (!v3->mUnk_00 && v3->mUnk_40 != 0 && (u32) (v3->mUnk_38 = v3->mUnk_38 + 1) > 0x1e) {
@@ -217,8 +217,8 @@ void func_0208c67c(s32 a0) {
     if (v3 > 0xff) {
         v3 = 0xff;
     }
-    func_02070d1c(v1, 0xffff, v2);
-    func_02070d4c(v1, 0xffff, v3);
+    func_02070d1c(&v1->mUnk_00, 0xffff, v2);
+    func_02070d4c(&v1->mUnk_00, 0xffff, v3);
 }
 
 s32 func_0208c660(s32 a0) {
@@ -244,17 +244,17 @@ void func_0208c550(s32 a0) {
                 func_0208c9ac(0);
             }
         } else {
-            func_02070f08(v1, a0);
+            func_02070f08(&v1->mUnk_00, a0);
         }
     } else if (a0 == 0 && data_02154300.mUnk_00 == 0x64) {
         func_0208cdac(0x64, v1->mUnk_58);
     }
     if (a0 != 0) {
-        func_02070f88((struct Unk02070c84B **) v1->mUnk_08, 0);
+        func_02070f88(&v1->mUnk_08, 0);
         return;
     }
-    func_02070f88((struct Unk02070c84B **) v1->mUnk_08, 0);
-    v2 = (NNSSndSeqPlayer **) (&data_02154358);
+    func_02070f88(&v1->mUnk_08, 0);
+    v2 = (NNSSndSeqPlayer **) &data_02154358;
     NNS_SndArcPlayerStartSeqArc(v2, 0x30, 6);
     NNS_SndPlayerMoveVolume(v2, 0x7f, 0);
     NNS_SndPlayerMoveVolume(v2, 0x5f, 0x12c);
@@ -262,12 +262,12 @@ void func_0208c550(s32 a0) {
 
 void func_0208c4fc(void) {
     struct Unk02154350 *v1;
-    struct Unk02070c84B **v2;
+    struct NNSSndSeqPlayer **v2;
 
     v1 = &data_02154350;
     v2 = &data_02154358;
     if (v1->mUnk_44 == 0) {
-        NNS_SndArcPlayerStartSeqArc((NNSSndSeqPlayer **) v2, 0x30, 7);
+        NNS_SndArcPlayerStartSeqArc(v2, 0x30, 7);
         v1->mUnk_40 = 0;
         v1->mUnk_44 = 1;
         v1->mUnk_4c = 0;
@@ -279,7 +279,7 @@ void func_0208c4fc(void) {
 void func_0208c3e0(s32 a0, s32 a1) {
     s32 v1;
     struct Unk02154350 *v2;
-    struct Unk02070c84B **v3;
+    struct NNSSndSeqPlayer **v3;
     s32 v4;
     s32 v5;
     s32 v6;
@@ -291,10 +291,10 @@ void func_0208c3e0(s32 a0, s32 a1) {
     v3 = &data_02154358;
     if (a1 != 0) {
         if (v2->mUnk_00) {
-            func_02070f88((struct Unk02070c84B **) v2, 0);
+            func_02070f88(&v2->mUnk_00, 0);
         }
         if (v2->mUnk_4c == 0) {
-            NNS_SndArcPlayerStartSeqArc((NNSSndSeqPlayer **) v3, 0x30, 8);
+            NNS_SndArcPlayerStartSeqArc(v3, 0x30, 8);
             v2->mUnk_4c = 1;
         }
         v4 = 0x2710;
@@ -304,9 +304,9 @@ void func_0208c3e0(s32 a0, s32 a1) {
     } else {
         if (*v3 == 0) {
             if (v1 > 0) {
-                NNS_SndArcPlayerStartSeqArc((NNSSndSeqPlayer **) v3, 0x30, 0xa);
+                NNS_SndArcPlayerStartSeqArc(v3, 0x30, 0xa);
             } else if (v1 < 0) {
-                NNS_SndArcPlayerStartSeqArc((NNSSndSeqPlayer **) v3, 0x30, 0xb);
+                NNS_SndArcPlayerStartSeqArc(v3, 0x30, 0xb);
             }
         }
         v4 = 0x2710;
@@ -321,12 +321,12 @@ void func_0208c3e0(s32 a0, s32 a1) {
         if (v1 > v4) {
             v1 = v4;
         }
-        func_02070dac((struct Unk02070dacB **) v3, 0xffff, v1 >> v6);
+        func_02070dac(v3, 0xffff, v1 >> v6);
         v8 = v5 + (v1 >> v7);
         if (v8 > 0x7f) {
             v8 = 0x7f;
         }
-        NNS_SndPlayerMoveVolume((NNSSndSeqPlayer **) v3, v8, 0);
+        NNS_SndPlayerMoveVolume(v3, v8, 0);
     }
     v2->mUnk_50 = 1;
 }
@@ -364,8 +364,8 @@ void func_0208c2e4(s32 a0) {
     } else if (v2 < 0) {
         v2 = 0;
     }
-    func_0208c2e4_inline((NNSSndSeqPlayer **) v3, 0x3ec, v1);
-    func_0208c2e4_inline((NNSSndSeqPlayer **) v3, 0x400, v2);
+    func_0208c2e4_inline(&v3->mUnk_00, 0x3ec, v1);
+    func_0208c2e4_inline(&v3->mUnk_00, 0x400, v2);
 }
 
 s32 func_0208c298(s32 a0, s32 a1, s32 a2) {

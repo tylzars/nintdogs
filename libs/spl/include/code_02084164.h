@@ -4,7 +4,7 @@
 #include "code_02080f80.h"
 
 struct Unk02081e6c_112;
-struct Unk02085b04;
+struct Unk02085b48Y;
 
 struct Unk02084164 {
     /* 00 */ s32 pad_00[2];
@@ -25,4 +25,4 @@ struct Unk02084164 {
     /* 43 */ u8 mUnk_43;
 };
 
-void func_02084164(struct Unk02081e6c_112 *a0, struct Unk02085b04 *a1);
+void func_02084164(struct Unk02081e6c_112 *a0, struct Unk02085b48Y *a1);

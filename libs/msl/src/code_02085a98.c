@@ -21,19 +21,19 @@ void func_02085b48(struct Unk02085b48Y *a0, struct Unk02081174 *a1) {
     a0->mUnk_04 = a0->mUnk_04 + 1;
 }
 
-struct Unk02081174 *func_02085b04(struct Unk02085b04 *a0) {
+struct Unk02081174 *func_02085b04(struct Unk02085b48Y *a0) {
     struct Unk02081174 *v1;
     struct Unk02081174 *v2;
     v2 = 0;
 
-    v1 = *(struct Unk02081174 **) ((u8 *) a0);
+    v1 = a0->mUnk_00;
     if (v1) {
         v2 = v1;
-        *(struct Unk02081174 **) ((u8 *) a0) = *(struct Unk02081174 **) ((u8 *) v1);
-        if (*(struct Unk02081174 **) ((u8 *) a0)) {
-            *(s32 *) ((u8 *) *(struct Unk02081174 **) ((u8 *) v1) + 4) = 0;
+        a0->mUnk_00 = v1->mUnk_00;
+        if (a0->mUnk_00) {
+            v1->mUnk_00->mUnk_04 = 0;
         }
-        (*(s32 *) ((u8 *) a0 + 4))--;
+        a0->mUnk_04--;
     }
     return v2;
 }

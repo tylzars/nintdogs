@@ -48,12 +48,12 @@ s32 func_020998e8(void) {
     return data_02154f04;
 }
 
-s32 func_020998c8(s32 a0) {
-    return (s32) data_0215467c[0]->mUnk_94[a0].mUnk_14->mUnk_04;
+u16 *func_020998c8(s32 a0) {
+    return data_0215467c[0]->mUnk_94[a0].mUnk_14->mUnk_04;
 }
 
-s32 func_020998a8(s32 a0) {
-    return (s32) data_0215467c[0]->mUnk_94[a0].mUnk_14->mUnk_64;
+u16 *func_020998a8(s32 a0) {
+    return data_0215467c[0]->mUnk_94[a0].mUnk_14->mUnk_64;
 }
 
 u16 *func_02099890(void) {

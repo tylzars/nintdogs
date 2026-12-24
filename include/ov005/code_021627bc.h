@@ -3,7 +3,6 @@
 #include "types.h"
 
 struct Unk02025bfc;
-struct Unkov005_02162d60V;
 struct Unkov005_02165fa4;
 
 extern u8 data_ov005_02165ec4[];
@@ -22,7 +21,7 @@ s32 func_ov005_021629c0(s32 a0, s32 a1);
 void func_ov005_02162a24(s32 a0, s32 a1);
 void func_ov005_02162d34(void *a0);
 void func_ov005_02162d4c(void);
-struct Unkov005_02162d60V *func_ov005_02162d60(s32 *a0);
+struct Unkov005_02165fa4 *func_ov005_02162d60(s32 *a0);
 struct Unkov005_02165fa4 *func_ov005_02162f64(void);
 void func_ov005_02162f74(struct Unk02025bfc *a0);
 void func_ov005_02162fc0(struct Unk02025bfc *a0);

@@ -205,18 +205,18 @@ struct Unkov005_02165fa4 *func_ov005_02162f64(void) {
     return data_ov005_02165fa4;
 }
 
-struct Unkov005_02162d60V *func_ov005_02162d60(s32 *a0) {
-    struct Unkov005_02162d60V *v1;
+struct Unkov005_02165fa4 *func_ov005_02162d60(s32 *a0) {
+    struct Unkov005_02165fa4 *v1;
     struct Unkov005_02165fa4 *v2;
     s16 v4;
     s32 v5;
     FSArchive *v7;
-    struct Unkov005_02162d60V *v9;
-    struct Unkov005_02162d60V *v10;
+    struct Unkov005_02165fa4 *v9;
+    struct Unkov005_02165fa4 *v10;
     struct Unk020c93d4 *v11;
     u8 b0[68];
 
-    v1 = (struct Unkov005_02162d60V *) data_ov005_02165fa4;
+    v1 = data_ov005_02165fa4;
     if (v1) {
         return v1;
     }
@@ -239,18 +239,18 @@ struct Unkov005_02162d60V *func_ov005_02162d60(s32 *a0) {
     data_ov005_02165fa4->mUnk_80 = GetFileEntryByIndex(func_0207e0d0(b0), 0);
     ArchiveUnload(v7);
     data_ov005_02165fa4->mUnk_84 = (struct Unkov005_0216231c *) func_020caa6c(a0, 0x88, data_ov005_02165fa4->mUnk_7c);
-    v9 = (struct Unkov005_02162d60V *) data_ov005_02165fa4;
-    func_020ca4f4((struct Unk020ca4f4 *) v9, v9->mUnk_84);
+    v9 = data_ov005_02165fa4;
+    func_020ca4f4((struct Unk020ca4f4 *) v9, (struct Unk021249c8 *) v9->mUnk_84);
     func_020782bc(data_ov005_02165fa4->mUnk_84->mUnk_1c->mUnk_08, 1, 0x1f0000);
     func_020782bc(data_ov005_02165fa4->mUnk_84->mUnk_1c->mUnk_08, 1, 0x3f000000);
     func_020ca944((struct Unk020ca944 *) data_ov005_02165fa4->mUnk_84, (struct Unk0207d42cB **) a0, 1);
-    v10 = (struct Unkov005_02162d60V *) data_ov005_02165fa4;
+    v10 = data_ov005_02165fa4;
     v11 = v10->mUnk_84->mUnk_78;
     func_020c93d4(v11, v10->mUnk_80);
     v11->mUnk_00 = 0;
     v11->mUnk_08 = 0x1000;
     func_020066f0(0xb, (void (*)()) func_ov005_02162308);
-    return (struct Unkov005_02162d60V *) data_ov005_02165fa4;
+    return data_ov005_02165fa4;
 }
 
 void func_ov005_02162d4c(void) {

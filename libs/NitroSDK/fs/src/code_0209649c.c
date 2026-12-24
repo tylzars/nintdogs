@@ -115,8 +115,8 @@ s32 func_02096518(void) {
             v2 = func_02094814(data_021545d8, data_0215465c, (struct Unk020940a0 *) &data_02154658, 0, data_021545fc);
             func_02097a2c(data_02154608, 1, 0, 0x1f40, 0, data_02154658);
             func_02097ac0(0x39, 1, 0x3c, (u32) data_02154608);
-            NNS_SndArcPlayerStartSeqArc((NNSSndSeqPlayer **) (&data_0215460c), 0x13, 0x7c);
-            NNS_SndPlayerSetVolume((NNSSndSeqPlayer **) (&data_0215460c), 0x40);
+            NNS_SndArcPlayerStartSeqArc(&data_0215460c, 0x13, 0x7c);
+            NNS_SndPlayerSetVolume(&data_0215460c, 0x40);
             if (v2 == 0) {
                 func_020958c8(data_0215483c, data_0213d174, 0);
             }
@@ -139,6 +139,6 @@ s32 func_02096518(void) {
 void func_0209649c(void) {
     func_02097a2c(data_02154608, 1, 0, 0x1f40, 0, data_02154658);
     func_02097ac0(0x39, 1, 0x3c, (u32) data_02154608);
-    NNS_SndArcPlayerStartSeqArc((NNSSndSeqPlayer **) (&data_0215460c), 0x13, 0x7c);
-    NNS_SndPlayerSetVolume((NNSSndSeqPlayer **) (&data_0215460c), 0x40);
+    NNS_SndArcPlayerStartSeqArc(&data_0215460c, 0x13, 0x7c);
+    NNS_SndPlayerSetVolume(&data_0215460c, 0x40);
 }

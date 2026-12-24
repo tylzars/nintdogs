@@ -58,7 +58,7 @@ s32 func_02081974(s32 a0, s32 a1, s32 a2, s32 a3, u16 a4, u16 a5) {
     MI_CpuFill8(v4, 0, v3);
     v6 = 0;
     if (a1 > 0) {
-        v7 = (struct Unk02085b48Y *) &v1->mUnk_0c;
+        v7 = &v1->mUnk_0c;
         do {
             func_02085b48(v7, (struct Unk02081174 *) v5);
             v6++;
@@ -71,7 +71,7 @@ s32 func_02081974(s32 a0, s32 a1, s32 a2, s32 a3, u16 a4, u16 a5) {
     MI_CpuFill8(v9, 0, v8);
     v11 = 0;
     if (a2 > 0) {
-        v12 = (struct Unk02085b48Y *) &v1->mUnk_14;
+        v12 = &v1->mUnk_14;
         do {
             func_02085b48(v12, (struct Unk02081174 *) v10);
             v11++;
@@ -298,7 +298,7 @@ void func_02081380(struct Unk0215a070 *a0) {
               (u32) (v1->mUnk_14.mUnk_08 << 0x1b) >> 0x1f != 0 && v1->mUnk_38 > v7) ||
              (u32) (v1->mUnk_14.mUnk_08 << 0x1f) >> 0x1f != 0) &&
             v1->mUnk_08.mUnk_04 == 0 && v1->mUnk_14.mUnk_00 == 0) {
-            func_02085b48((struct Unk02085b48Y *) (&a0->mUnk_0c), func_02085a98(&a0->mUnk_00.mUnk_04, v1));
+            func_02085b48(&a0->mUnk_0c, func_02085a98(&a0->mUnk_00.mUnk_04, v1));
         }
         v1 = v6;
     } while (v6);
@@ -332,7 +332,7 @@ struct Unk02081174 *func_0208129c(struct Unk0215a070 *a0, s32 a1, struct Unk0208
         v1 = v2;
         func_02082690((struct Unk02082690Y *) v2, (struct Unk02082690Z **) &a0->mUnk_1c[a1],
                       (struct Unk02082690X *) a2);
-        func_02085b48((struct Unk02085b48Y *) &a0->mUnk_00.mUnk_04, v1);
+        func_02085b48(&a0->mUnk_00.mUnk_04, v1);
         if ((u32) ((*v1->mUnk_14.mUnk_04)->mUnk_00 << 0x11) >> 0x1f != 0) {
             v1 = 0;
         }
@@ -358,7 +358,7 @@ struct Unk02081174 *func_02081208(struct Unk0215a070 *a0, s32 a1, s32 (*a2)()) {
         if (a2 != 0) {
             a2(v1);
         }
-        func_02085b48((struct Unk02085b48Y *) &a0->mUnk_00.mUnk_04, v1);
+        func_02085b48(&a0->mUnk_00.mUnk_04, v1);
         if ((u32) ((*v1->mUnk_14.mUnk_04)->mUnk_00 << 0x11) >> 0x1f != 0) {
             v1 = 0;
         }
@@ -371,31 +371,31 @@ void func_02081174(s32 a0, s32 a1) {
     struct Unk02081174 *v7 = (struct Unk02081174 *) a1;
     struct Unk02081174 *v1;
     struct Unk02085b48Y *v2;
-    struct Unk02085b04 *v3;
+    struct Unk02085b48Y *v3;
     struct Unk02081174 *v4;
     struct Unk02085b48Y *v5;
-    struct Unk02085b04 *v6;
+    struct Unk02085b48Y *v6;
 
-    v1 = func_02085b04((struct Unk02085b04 *) &v7->mUnk_08);
+    v1 = func_02085b04((struct Unk02085b48Y *) &v7->mUnk_08);
     if (v1 != 0) {
-        v2 = (struct Unk02085b48Y *) &v8->mUnk_14;
-        v3 = (struct Unk02085b04 *) &v7->mUnk_08;
+        v2 = &v8->mUnk_14;
+        v3 = (struct Unk02085b48Y *) &v7->mUnk_08;
         do {
             func_02085b48(v2, v1);
             v1 = func_02085b04(v3);
         } while (v1 != 0);
     }
-    v4 = func_02085b04((struct Unk02085b04 *) &v7->mUnk_08.mUnk_08);
+    v4 = func_02085b04((struct Unk02085b48Y *) &v7->mUnk_08.mUnk_08);
     if (v4 != 0) {
-        v5 = (struct Unk02085b48Y *) &v8->mUnk_14;
-        v6 = (struct Unk02085b04 *) &v7->mUnk_08.mUnk_08;
+        v5 = &v8->mUnk_14;
+        v6 = (struct Unk02085b48Y *) &v7->mUnk_08.mUnk_08;
         do {
             func_02085b48(v5, v4);
             v4 = func_02085b04(v6);
         } while (v4 != 0);
     }
     func_02085a98(&v8->mUnk_00.mUnk_04, v7);
-    func_02085b48((struct Unk02085b48Y *) &v8->mUnk_0c, v7);
+    func_02085b48(&v8->mUnk_0c, v7);
 }
 
 void func_02081130(struct Unk0215a070 *a0) {

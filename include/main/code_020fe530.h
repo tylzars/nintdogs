@@ -3,7 +3,7 @@
 #include "types.h"
 #include "screen_data_unpack.h"
 
-struct Unk02085e3cZ;
+struct RectTable;
 struct Unk020fe530W;
 struct Unk020fe530Y;
 struct Unk020fd7f4;
@@ -14,7 +14,7 @@ struct Unk02145f98B;
 
 struct Unk020fe530Y {
     /* 00 */ s32 pad_00[1];
-    /* 04 */ struct Unk02085e3cZ *mUnk_04;
+    /* 04 */ struct RectTable *mUnk_04;
     /* 08 */ s32 pad_08[7];
     /* 24 */ s32 mUnk_24;
 };

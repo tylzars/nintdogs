@@ -142,7 +142,7 @@ void func_ov006_0215f010(struct Unk02027e3c *a0) {
         do {
             v6 = func_0200c488(0xb, v2);
             if (v6 != 0) {
-                VEC_Subtract((Vec3 *) &v6->mUnk_08, (Vec3 *) &((struct Unk0200cf88 *) a0)->mUnk_2a0, &b0);
+                VEC_Subtract(&v6->mUnk_08, (Vec3 *) &((struct Unk0200cf88 *) a0)->mUnk_2a0, &b0);
                 VEC_Subtract((Vec3 *) &data_0214da84->mUnk_74, (Vec3 *) &v0->mUnk_2a0, (Vec3 *) b12);
                 if (func_02009f28((void *) &b0, (struct Unk0206ab00 *) (b12)) != 0) {
                     v7 = b0.z;
@@ -163,13 +163,13 @@ void func_ov006_0215f010(struct Unk02027e3c *a0) {
         return;
     }
     v13 = func_02027e3c(a0, 0);
-    v12 = v1->mUnk_08.mUnk_00.mUnk_00.mUnk_00;
+    v12 = v1->mUnk_08.x;
     v13 = (v13 * 0x2752 >> 0xf) + 0x333;
     v0->mUnk_26c.mUnk_00.mUnk_00.mUnk_00 = func_ov006_0215f010_inline(v12, v0->mUnk_26c.mUnk_00.mUnk_00.mUnk_00, v13);
     v0->mUnk_26c.mUnk_00.mUnk_00.mUnk_04 =
-        func_ov006_0215f010_inline(v1->mUnk_08.mUnk_00.mUnk_00.mUnk_04, v0->mUnk_26c.mUnk_00.mUnk_00.mUnk_04, v13);
+        func_ov006_0215f010_inline(v1->mUnk_08.y, v0->mUnk_26c.mUnk_00.mUnk_00.mUnk_04, v13);
     v0->mUnk_26c.mUnk_00.mUnk_00.mUnk_08 =
-        func_ov006_0215f010_inline(v1->mUnk_08.mUnk_00.mUnk_00.mUnk_08, v0->mUnk_26c.mUnk_00.mUnk_00.mUnk_08, v13);
+        func_ov006_0215f010_inline(v1->mUnk_08.z, v0->mUnk_26c.mUnk_00.mUnk_00.mUnk_08, v13);
 }
 
 enum func_ov006_0215ead0_enum { func_ov006_0215ead0_enum_0 };
@@ -267,7 +267,7 @@ void func_ov006_0215ead0(void *a0) {
     v7 = 0;
     v9 = 0x3e8000;
     if (v4 != 0) {
-        *(Vec3 *) &v0->mUnk_26c = *(Vec3 *) &v4->mUnk_08;
+        *(Vec3 *) &v0->mUnk_26c = v4->mUnk_08;
         v12 = data_02159e94->mUnk_50;
         v7 = func_02027e3c(a0, v5) + (v12 * 3 >> 0xf);
         v5 = (enum func_ov006_0215ead0_enum) func_ov006_021601fc(v4->mUnk_30, v5);

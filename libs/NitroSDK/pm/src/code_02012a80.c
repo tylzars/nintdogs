@@ -248,8 +248,7 @@ void func_02012dc8(struct Unk02012dc8 *a0) {
                     v4 = v3->mUnk_00 * 0x10dcd + 1;
                     v3->mUnk_00 = v4;
                     if ((u16) ((u32) ((u16) v4 * 0x64) >> 0x10) < 0x64 - v1 * 0xf) {
-                        func_02081208(data_0215a070 ? data_0215a070->mUnk_00.mUnk_00 : 0, 0x32,
-                                      data_021384f8[a0->mUnk_88]);
+                        func_02081208(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0x32, data_021384f8[a0->mUnk_88]);
                     }
                 }
                 break;
@@ -261,8 +260,7 @@ void func_02012dc8(struct Unk02012dc8 *a0) {
                     v9 = v8->mUnk_00 * 0x10dcd + 1;
                     v8->mUnk_00 = v9;
                     if ((u16) ((u32) ((u16) v9 * 0x64) >> 0x10) < 0x64 - v1 * 0xf) {
-                        func_02081208(data_0215a070 ? data_0215a070->mUnk_00.mUnk_00 : 0, 0x32,
-                                      data_02138504[a0->mUnk_88]);
+                        func_02081208(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0x32, data_02138504[a0->mUnk_88]);
                     }
                 }
                 break;
@@ -301,8 +299,7 @@ void func_02012a80(struct Unk0200cf88 *a0) {
                     v4 = v3->mUnk_00 * 0x10dcd + 1;
                     v3->mUnk_00 = v4;
                     if ((u16) ((u32) ((u16) v4 * 0x64) >> 0x10) < 0x64 - v1 * 0xf) {
-                        func_02081208(data_0215a070 ? data_0215a070->mUnk_00.mUnk_00 : 0, 0x32,
-                                      data_021384f8[a0->mUnk_88]);
+                        func_02081208(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0x32, data_021384f8[a0->mUnk_88]);
                     }
                 }
                 break;
@@ -315,8 +312,7 @@ void func_02012a80(struct Unk0200cf88 *a0) {
                     v9 = v8->mUnk_00 * 0x10dcd + 1;
                     v8->mUnk_00 = v9;
                     if ((u16) ((u32) ((u16) v9 * 0x64) >> 0x10) < 0x64 - v1 * 0xf) {
-                        func_02081208(data_0215a070 ? data_0215a070->mUnk_00.mUnk_00 : 0, 0x32,
-                                      data_02138504[a0->mUnk_88]);
+                        func_02081208(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0x32, data_02138504[a0->mUnk_88]);
                     }
                 }
                 break;

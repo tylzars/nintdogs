@@ -45,7 +45,7 @@ void func_0208abf8(struct Unk02089ccc *a0) {
     struct Unk02154300 *const v4 = &data_02154300;
     s32 v3;
     u16 v7;
-    s32 *v2;
+    NNSSndSeqPlayer **v2;
 
     v1 = 0;
     if (a0->mUnk_00 > 0) {
@@ -54,7 +54,7 @@ void func_0208abf8(struct Unk02089ccc *a0) {
         do {
             v7 = 1 << v1;
             if (v2) {
-                func_02070f88((struct Unk02070c84B **) v2, v3);
+                func_02070f88(v2, v3);
                 a0->mUnk_06 &= ~v7;
                 a0->mUnk_04 &= ~v7;
                 a0->mUnk_26 &= ~v7;

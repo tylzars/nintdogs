@@ -62,12 +62,12 @@ s32 func_020907d0(s32 a0, s32 a1) {
     }
     v2 = func_02090460_inline();
     if (v2 != -1) {
-        NNS_SndArcPlayerStartSeqArc((NNSSndSeqPlayer **) (&v1->mUnk_28[v2]), a0, a1);
+        NNS_SndArcPlayerStartSeqArc(&v1->mUnk_28[v2], a0, a1);
         v1->mUnk_00[v2] = a0;
         v1->mUnk_08[v2] = a1;
         v1->mUnk_10[v2] = 0x7f;
         if (data_0215422c.mUnk_1c != 0) {
-            NNS_SndPlayerMoveVolume((NNSSndSeqPlayer **) (&v1->mUnk_28[v2]), 0, 0);
+            NNS_SndPlayerMoveVolume(&v1->mUnk_28[v2], 0, 0);
         }
     }
     return v2;
@@ -80,14 +80,14 @@ s32 func_020906e8(s32 a0, s32 a1, s32 a2, s32 a3) {
     v1 = &data_0215449c;
     v2 = func_02090460_inline();
     if (v2 != -1) {
-        NNS_SndArcPlayerStartSeqArc((NNSSndSeqPlayer **) (&v1->mUnk_28[v2]), a0, a1);
-        NNS_SndPlayerMoveVolume((NNSSndSeqPlayer **) (&v1->mUnk_28[v2]), a2, a3);
+        NNS_SndArcPlayerStartSeqArc(&v1->mUnk_28[v2], a0, a1);
+        NNS_SndPlayerMoveVolume(&v1->mUnk_28[v2], a2, a3);
         v1->mUnk_00[v2] = a0;
         v1->mUnk_08[v2] = a1;
         v1->mUnk_1a |= 1 << v2;
         v1->mUnk_10[v2] = a2;
         if (data_0215422c.mUnk_1c != 0) {
-            NNS_SndPlayerMoveVolume((NNSSndSeqPlayer **) (&v1->mUnk_28[v2]), 0, 0);
+            NNS_SndPlayerMoveVolume(&v1->mUnk_28[v2], 0, 0);
         }
     }
     return v2;
@@ -109,15 +109,15 @@ s32 func_02090578(s32 a0, s32 a1, s32 a2, s32 a3) {
     v2 = func_02090460_inline();
     if (v2 != -1) {
         v3 = 1 << v2;
-        NNS_SndArcPlayerStartSeqArc((NNSSndSeqPlayer **) (&v1->mUnk_28[v2]), a0, a1);
-        NNS_SndPlayerMoveVolume((NNSSndSeqPlayer **) (&v1->mUnk_28[v2]), a2, a3);
+        NNS_SndArcPlayerStartSeqArc(&v1->mUnk_28[v2], a0, a1);
+        NNS_SndPlayerMoveVolume(&v1->mUnk_28[v2], a2, a3);
         v1->mUnk_00[v2] = a0;
         v1->mUnk_08[v2] = a1;
         v1->mUnk_1c |= v3;
         v1->mUnk_1e |= v3;
         v1->mUnk_10[v2] = a2;
         if (data_0215422c.mUnk_1c != 0) {
-            NNS_SndPlayerMoveVolume((NNSSndSeqPlayer **) (&v1->mUnk_28[v2]), 0, 0);
+            NNS_SndPlayerMoveVolume(&v1->mUnk_28[v2], 0, 0);
         }
     }
     return v2;
@@ -135,12 +135,12 @@ s32 func_02090460(s32 a0, s32 a1) {
     }
     v2 = func_02090460_inline();
     if (v2 != -1) {
-        NNS_SndArcPlayerStartSeqArc((NNSSndSeqPlayer **) (&v1->mUnk_28[v2]), a0, a1);
+        NNS_SndArcPlayerStartSeqArc(&v1->mUnk_28[v2], a0, a1);
         v1->mUnk_00[v2] = a0;
         v1->mUnk_08[v2] = a1;
         v1->mUnk_10[v2] = 0x7f;
         if (data_0215422c.mUnk_1c != 0) {
-            NNS_SndPlayerMoveVolume((NNSSndSeqPlayer **) (&v1->mUnk_28[v2]), 0, 0);
+            NNS_SndPlayerMoveVolume(&v1->mUnk_28[v2], 0, 0);
         }
     }
     return v2;
@@ -178,7 +178,7 @@ s32 func_0209032c(s32 a0, s32 a1, s32 a2, s32 a3) {
     for (v2 = 0; v2 < 4; v2++) {
         if (v1->mUnk_28[v2]) {
             if (a0 == v1->mUnk_00[v2] && a1 == v1->mUnk_08[v2]) {
-                NNS_SndPlayerMoveVolume((NNSSndSeqPlayer **) (&v1->mUnk_28[v2]), a2, a3);
+                NNS_SndPlayerMoveVolume(&v1->mUnk_28[v2], a2, a3);
                 v1->mUnk_10[v2] = a2;
                 return v2;
             }
@@ -194,7 +194,7 @@ void func_020902d0(s32 a0) {
     v1 = &data_0215449c;
     for (v2 = 0; v2 < 4; v2++) {
         if (v1->mUnk_28[v2]) {
-            NNS_SndPlayerMoveVolume((NNSSndSeqPlayer **) (&v1->mUnk_28[v2]), 0, a0);
+            NNS_SndPlayerMoveVolume(&v1->mUnk_28[v2], 0, a0);
         }
     }
 }
@@ -206,7 +206,7 @@ void func_0209026c(s32 a0) {
     v1 = &data_0215449c;
     for (v2 = 0; v2 < 4; v2++) {
         if (v1->mUnk_28[v2]) {
-            NNS_SndPlayerMoveVolume((NNSSndSeqPlayer **) (&v1->mUnk_28[v2]), v1->mUnk_10[v2], a0);
+            NNS_SndPlayerMoveVolume(&v1->mUnk_28[v2], v1->mUnk_10[v2], a0);
         }
     }
 }
@@ -228,18 +228,18 @@ s32 func_0208ff8c(s32 a0) {
             break;
         case 0x28:
         case 0x44:
-            if (func_02070c84((struct Unk02070c84B **) (&data_0215433c)) == 0x1e) {
+            if (func_02070c84(&data_0215433c.mUnk_00) == 0x1e) {
                 return -1;
             }
             break;
         case 0x40:
-            if (func_02070c84((struct Unk02070c84B **) (&data_0215433c)) == 0x1f) {
+            if (func_02070c84(&data_0215433c.mUnk_00) == 0x1f) {
                 return -1;
             }
             break;
         case 0x29:
             if (func_02070c3c(&data_02154464) == 0xc) {
-                func_02070f88((struct Unk02070c84B **) (&data_02154464), 0);
+                func_02070f88(&data_02154464, 0);
             }
             break;
         case 0xc:
@@ -262,7 +262,7 @@ s32 func_0208ff8c(s32 a0) {
             break;
         case 0x41:
             if (func_02070c3c(&data_02154464) == 4) {
-                func_02070f88((struct Unk02070c84B **) (&data_02154464), 0);
+                func_02070f88(&data_02154464, 0);
             }
             break;
         case 0x43:
@@ -278,7 +278,7 @@ s32 func_0208ff8c(s32 a0) {
             break;
         case 0xa:
             if (func_02070c3c(&data_02154464) == 6) {
-                func_02070f88((struct Unk02070c84B **) (&data_02154464), 0);
+                func_02070f88(&data_02154464, 0);
             }
             break;
     }
@@ -286,7 +286,7 @@ s32 func_0208ff8c(s32 a0) {
         return -1;
     }
     if (func_020969e4() != -0xb) {
-        NNS_SndArcPlayerStartSeqArc((NNSSndSeqPlayer **) (&data_02154464), 0x13, a0);
+        NNS_SndArcPlayerStartSeqArc(&data_02154464, 0x13, a0);
     }
     return 0;
 }
@@ -302,21 +302,21 @@ void func_0208ff28(s32 a0, s32 a1) {
 s32 func_0208feac(void) {
     s32 v1;
 
-    if (data_02154464.mUnk_00) {
+    if (data_02154464) {
         v1 = 1;
     } else {
         v1 = 0;
     }
     if (v1 == 0 || (v1 != 0 && func_02070c3c(&data_02154464) != 0x7b)) {
         func_0208dd94(0, 0);
-        NNS_SndArcPlayerStartSeqArc((NNSSndSeqPlayer **) (&data_02154464), 0x13, 0x7b);
+        NNS_SndArcPlayerStartSeqArc(&data_02154464, 0x13, 0x7b);
         return 1;
     }
     return 0;
 }
 
 s32 func_0208fe68(void) {
-    if (data_02154464.mUnk_00 && func_02070c3c(&data_02154464) == 0x7b) {
+    if (data_02154464 && func_02070c3c(&data_02154464) == 0x7b) {
         return 1;
     }
     return 0;
@@ -338,8 +338,8 @@ s32 func_0208fda4(s32 a0) {
     if (data_02154468[0]) {
         return 0;
     }
-    NNS_SndArcPlayerStartSeqArc((NNSSndSeqPlayer **) data_02154468, 0x13, a0);
+    NNS_SndArcPlayerStartSeqArc(data_02154468, 0x13, a0);
     v1 = data_02154460 * 0x7f;
-    NNS_SndPlayerSetVolume((NNSSndSeqPlayer **) data_02154468, v1 / 0x64);
+    NNS_SndPlayerSetVolume(data_02154468, v1 / 0x64);
     return 1;
 }

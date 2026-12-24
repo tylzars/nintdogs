@@ -358,8 +358,8 @@ s32 func_02090c1c(void) {
 
     v1 = &data_0215449c;
     v2 = &data_0215446c;
-    func_02070efc((s32 *) (&data_02154464));
-    func_02070efc((s32 *) data_02154468);
+    func_02070efc(&data_02154464);
+    func_02070efc(data_02154468);
     data_02154460 = 0x64;
     v4 = 0;
     v5 = 0;
@@ -367,7 +367,7 @@ s32 func_02090c1c(void) {
         v1->mUnk_00[v4] = v5;
         v1->mUnk_08[v4] = v5;
         v1->mUnk_10[v4] = 0x7f;
-        func_02070efc((s32 *) &v1->mUnk_28[v4]);
+        func_02070efc(&v1->mUnk_28[v4]);
         v4++;
     } while (v4 < 4);
     v1->mUnk_18 = 0;
@@ -377,7 +377,7 @@ s32 func_02090c1c(void) {
     v1->mUnk_20 = 0;
     v1->mUnk_24 = 0;
     func_02070efc(&v1->mUnk_38);
-    func_02070efc((s32 *) &v2->mUnk_08);
+    func_02070efc(&v2->mUnk_08);
     v2->mUnk_00 = 1;
     v2->mUnk_14 = -1;
     v2->mUnk_18 = 0;
@@ -387,7 +387,7 @@ s32 func_02090c1c(void) {
     v2->mUnk_28 = 0;
     v2->mUnk_2c = 0;
     for (v4 = 0; v4 < 2; v4++) {
-        func_02070efc((s32 *) &v2->mUnk_0c[v4]);
+        func_02070efc(&v2->mUnk_0c[v4]);
     }
     v2->mUnk_02 = -1;
     return -1;
@@ -420,7 +420,7 @@ s32 func_02090ac0(void) {
         }
     }
     func_0208ea64();
-    v13 = v1->mUnk_38;
+    v13 = (s32) v1->mUnk_38;
     if (v13 == 0) {
         return v13;
     }
@@ -456,10 +456,10 @@ void func_02090988(void) {
     func_0208927c(0);
     func_0207306c(0x1c, v3);
     v4 = v2->mUnk_08 + (v1->mUnk_2c.mUnk_00 + v2->mUnk_04);
-    NNS_SndArcPlayerStartSeqArc((NNSSndSeqPlayer **) (&data_02154464), 0x12, 0);
-    NNS_SndPlayerWriteVariable((NNSSndSeqPlayer **) (&data_02154464), 0, (s16) func_02090988_inline(&v4, 6));
-    NNS_SndPlayerWriteVariable((NNSSndSeqPlayer **) (&data_02154464), 1, (s16) func_02090988_inline(&v4, 0xa));
+    NNS_SndArcPlayerStartSeqArc(&data_02154464, 0x12, 0);
+    NNS_SndPlayerWriteVariable(&data_02154464, 0, (s16) func_02090988_inline(&v4, 6));
+    NNS_SndPlayerWriteVariable(&data_02154464, 1, (s16) func_02090988_inline(&v4, 0xa));
     for (v7 = 1; v7 < 5; v7++) {
-        NNS_SndPlayerWriteVariable((NNSSndSeqPlayer **) (&data_02154464), v7 + 1, (s16) func_02090988_inline(&v4, 9));
+        NNS_SndPlayerWriteVariable(&data_02154464, v7 + 1, (s16) func_02090988_inline(&v4, 9));
     }
 }

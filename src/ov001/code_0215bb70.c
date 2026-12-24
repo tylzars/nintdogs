@@ -39,7 +39,7 @@ void func_ov001_0215bb70(void) {
     u16 b0[2][3];
     struct Unk02085ce8B *v2;
     u16 *v3;
-    struct Unk02159e5cB *v7;
+    struct Unk02085e88 *v7;
 
     v1 = data_ov001_0215c2d8;
     v1.mUnk_00 = &data_ov001_0215c540->mUnk_34;
@@ -56,21 +56,19 @@ void func_ov001_0215bb70(void) {
     func_020ecffc(data_ov001_0215c540->mUnk_0c + 1, (struct Unk020ecffc *) b0[1]);
     v2 = func_02085ce8(data_ov001_0215c540->mUnk_c168, 1);
     func_ov001_0215bb70_inline(&v5, &v6, v2);
-    func_020cac88((struct Unk020cb784Z *) b2, (struct Unk02085e88 *) data_02159e5c, (struct Unk02086374 *) &v1,
-                  *(struct Unk020861a4Z *) &v5, *(struct Unk020861a4Z *) &v6, v2->mUnk_04, v2->mUnk_05, b0[0],
-                  (u8) v2->mUnk_06, 0, 6);
+    func_020cac88((struct Unk020cb784Z *) b2, data_02159e5c, (struct Unk02086374 *) &v1, *(struct Unk020861a4Z *) &v5,
+                  *(struct Unk020861a4Z *) &v6, v2->mUnk_04, v2->mUnk_05, b0[0], (u8) v2->mUnk_06, 0, 6);
     v2 = func_02085ce8(data_ov001_0215c540->mUnk_c168, 2);
     func_ov001_0215bb70_inline(&v5, &v6, v2);
-    func_020cac88((struct Unk020cb784Z *) b2, (struct Unk02085e88 *) data_02159e5c, (struct Unk02086374 *) &v1,
-                  *(struct Unk020861a4Z *) &v5, *(struct Unk020861a4Z *) &v6, v2->mUnk_04, v2->mUnk_05, b0[1],
-                  (u8) v2->mUnk_06, 0, 6);
+    func_020cac88((struct Unk020cb784Z *) b2, data_02159e5c, (struct Unk02086374 *) &v1, *(struct Unk020861a4Z *) &v5,
+                  *(struct Unk020861a4Z *) &v6, v2->mUnk_04, v2->mUnk_05, b0[1], (u8) v2->mUnk_06, 0, 6);
     v2 = func_02085ce8(data_ov001_0215c540->mUnk_c168, 3);
     func_ov001_0215bb70_inline(&v5, &v6, v2);
     v6.mUnk_00_c = 0;
     v6.mUnk_00_e = 0;
     v3 = func_020cbbe8(data_02159e30->mUnk_2c,
                        data_ov001_0215c540->mUnk_00 * 100 + 0x2af8 + data_ov001_0215c540->mUnk_0c * 5, (u16 *) 1);
-    func_ov001_0215bb70_inline2(&v6, func_020cb514((struct Unk02085e88 *) data_02159e5c, v3, v2->mUnk_05));
+    func_ov001_0215bb70_inline2(&v6, func_020cb514(data_02159e5c, v3, v2->mUnk_05));
     func_020cacf0(b2, data_02159e5c, &v1, v5, v6, v2->mUnk_04, v2->mUnk_05, v3, 1, 0);
     NNS_GfdRegisterNewVramTransferTask(0x16, 0, &data_ov001_0215c540->mUnk_34, 0x6000);
 }

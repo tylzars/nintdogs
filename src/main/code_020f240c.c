@@ -142,7 +142,7 @@ void func_020f2a18(s32 a0, struct Unk020f1e64 *a1, s32 a2, struct Unk020f240cX a
     struct Unk020f240cX b42;
     u8 b44[24];
 
-    v1 = (struct Unk02085e88 *) data_02159e5c;
+    v1 = data_02159e5c;
     func_020f2944_inline(&b40, sizeof(b40));
     func_020f2944_inline(&b42, sizeof(b42));
     v2 = (struct Unk020f240cV *) a1;

@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-struct Unk02070c84B;
+struct NNSSndSeqPlayer;
 struct Unk0208ad24;
 struct Unk0208bad4D;
 struct Unk0208c298;
@@ -24,9 +24,9 @@ struct Unk0208bad4D {
 };
 
 extern struct Unk0208bad4D *data_0213cf48[];
-extern s32 data_02154308;
-extern s32 data_0215430c;
-extern struct Unk02070c84B *data_02154354[];
+extern struct NNSSndSeqPlayer *data_02154308;
+extern struct NNSSndSeqPlayer *data_0215430c;
+extern struct NNSSndSeqPlayer *data_02154354[];
 
 s32 func_0208b340(struct Unk0208ad24 *a0);
 s32 func_0208b39c(struct Unk0208ad24 *a0);

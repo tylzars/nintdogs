@@ -5,48 +5,48 @@
 #include "code_0207e2f4.h"
 #include "main/code_0203ec80.h"
 
-void func_0207807c(struct Unk02078274 *a0, s32 a1) {
+void func_0207807c(NNSG3dResMdl *a0, s32 a1) {
     u32 v1;
 
     v1 = 0;
-    for (; v1 < a0->mUnk_18; v1++) {
-        NNS_G3dMdlSetMdlDiff((NNSG3dResMdl *) a0, v1, a1);
+    for (; v1 < a0->mInfo.mNumMat; v1++) {
+        NNS_G3dMdlSetMdlDiff(a0, v1, a1);
     }
 }
 
-void func_02078034(struct Unk020780c4 *a0, s32 a1) {
+void func_02078034(NNSG3dResMdl *a0, s32 a1) {
     u32 v1;
 
     v1 = 0;
-    for (; v1 < a0->mUnk_18; v1++) {
-        NNS_G3dMdlSetMdlAmb((NNSG3dResMdl *) a0, v1, a1);
+    for (; v1 < a0->mInfo.mNumMat; v1++) {
+        NNS_G3dMdlSetMdlAmb(a0, v1, a1);
     }
 }
 
-void func_02077fec(struct Unk020780c4 *a0, s32 a1) {
+void func_02077fec(NNSG3dResMdl *a0, s32 a1) {
     u32 v1;
 
     v1 = 0;
-    for (; v1 < a0->mUnk_18; v1++) {
-        NNS_G3dMdlSetMdlSpec((NNSG3dResMdl *) a0, v1, a1);
+    for (; v1 < a0->mInfo.mNumMat; v1++) {
+        NNS_G3dMdlSetMdlSpec(a0, v1, a1);
     }
 }
 
-void func_02077fa4(struct Unk0207819c *a0, s32 a1) {
+void func_02077fa4(NNSG3dResMdl *a0, s32 a1) {
     u32 v1;
 
     v1 = 0;
-    for (; v1 < a0->mUnk_18; v1++) {
-        NNS_G3dMdlSetMdlEmi((NNSG3dResMdl *) a0, v1, a1);
+    for (; v1 < a0->mInfo.mNumMat; v1++) {
+        NNS_G3dMdlSetMdlEmi(a0, v1, a1);
     }
 }
 
-void func_02077f5c(struct Unk02078154 *a0, s32 a1) {
+void func_02077f5c(NNSG3dResMdl *a0, s32 a1) {
     u32 v1;
 
     v1 = 0;
-    for (; v1 < a0->mUnk_18; v1++) {
-        NNS_G3dMdlSetMdlLightEnableFlag((NNSG3dResMdl *) a0, v1, a1);
+    for (; v1 < a0->mInfo.mNumMat; v1++) {
+        NNS_G3dMdlSetMdlLightEnableFlag(a0, v1, a1);
     }
 }
 

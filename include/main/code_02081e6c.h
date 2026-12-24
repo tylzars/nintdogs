@@ -20,7 +20,7 @@ struct Unk0208546c;
 struct Unk0208546cB;
 struct Unk0208546cC;
 struct Unk0208546cD;
-struct Unk02085b04;
+struct Unk02085b48Y;
 
 struct Unk02081e6c_113 {
     /* 0 */ s32 (*mUnk_00)();
@@ -71,7 +71,7 @@ struct Unk02083e9c {
 
 struct Unk02083e9cB {
     /* 00 */ u8 pad_00[0x10];
-    /* 10 */ struct Unk02085b04 mUnk_10;
+    /* 10 */ struct Unk02085b48Y mUnk_10;
     /* 18 */ struct Unk02083e9cE *mUnk_18;
 };
 

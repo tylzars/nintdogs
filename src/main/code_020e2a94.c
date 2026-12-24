@@ -366,7 +366,7 @@ void func_020e2db4(void) {}
 void func_020e2ba4(struct Unk020e2ba4 *a0) {
     s32 v1;
     s32 v2;
-    struct Unk0215a070 *v3;
+    struct Unk02111fc4 *v3;
     struct Unk0215a070 *v4;
     s32 v6;
     s32 v7;
@@ -412,7 +412,7 @@ void func_020e2ba4(struct Unk020e2ba4 *a0) {
                 Vec3 b0 = {0, 0xc000, 0};
 
                 v3 = data_0215a070;
-                v4 = v3 ? v3->mUnk_00.mUnk_00 : 0;
+                v4 = v3 ? v3->mUnk_00 : 0;
                 func_0208129c(v4, 5, (struct Unk0208129c *) &b0);
                 func_0208129c(v4, 6, (struct Unk0208129c *) &b0);
                 func_0208129c(v4, 7, (struct Unk0208129c *) &b0);

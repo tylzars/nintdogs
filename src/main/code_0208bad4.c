@@ -205,7 +205,7 @@ s32 func_0208bad4(struct Unk0208bad4Y *a0, s32 a1) {
             v27 = &a0->mUnk_18;
             v28 = 0;
             do {
-                func_02070efc((s32 *) v27);
+                func_02070efc((NNSSndSeqPlayer **) v27);
                 a0->mUnk_12[v26] = v28;
                 a0->mUnk_0c[v26] = v1->mUnk_01;
                 v26++;

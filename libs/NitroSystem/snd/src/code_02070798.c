@@ -1,13 +1,14 @@
 #include "code_02070798.h"
+#include "code_020703a4.h"
 #include "code_020c5204.h"
 
-void func_02070798(struct Unk02070798 *a0, s32 a1) {
+void func_02070798(struct NNSSndSeqPlayer *a0, s32 a1) {
     if (!a0) {
         return;
     }
-    if (a1 == a0->mUnk_2e) {
+    if (a1 == a0->mPauseFlag) {
         return;
     }
-    SND_PauseSeq(a0->mUnk_3c, a1);
-    a0->mUnk_2e = a1;
+    SND_PauseSeq(a0->mPlayerNo, a1);
+    a0->mPauseFlag = a1;
 }

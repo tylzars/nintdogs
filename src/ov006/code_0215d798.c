@@ -235,14 +235,14 @@ void func_ov006_0215d798(void *a0) {
                 v12 = b80[v0->mUnk_148 - 0x11];
                 v4 = (s32) (((s64) v12 * v12 + 0x800) >> 12);
             }
-            v16 = v0->mUnk_2a0.mUnk_00.mUnk_00 - v7->mUnk_08.mUnk_00.mUnk_00.mUnk_00;
-            v17 = v0->mUnk_2a0.mUnk_00.mUnk_08 - v7->mUnk_08.mUnk_00.mUnk_00.mUnk_08;
+            v16 = v0->mUnk_2a0.mUnk_00.mUnk_00 - v7->mUnk_08.x;
+            v17 = v0->mUnk_2a0.mUnk_00.mUnk_08 - v7->mUnk_08.z;
             if ((s32) (((s64) v9 * v16 + 0x800) >> 12) + (s32) (((s64) v10 * v17 + 0x800) >> 12) < 0) {
                 v12 = -v12;
             }
             v30 = func_ov006_0215d798_inline2(v9, v12);
             v32 = func_ov006_0215d798_inline2(v10, v12);
-            *(Vec3 *) &v0->mUnk_26c = *(Vec3 *) &v7->mUnk_08;
+            *(Vec3 *) &v0->mUnk_26c = v7->mUnk_08;
             v0->mUnk_26c.mUnk_00.mUnk_00.mUnk_00 += v30;
             v0->mUnk_26c.mUnk_00.mUnk_00.mUnk_08 += v32;
             b20.z = v10;
@@ -251,7 +251,7 @@ void func_ov006_0215d798(void *a0) {
             b32.z = v9;
             b20.y = 0;
             b32.y = 0;
-            VEC_Subtract((Vec3 *) &v7->mUnk_08, (Vec3 *) &v0->mUnk_2a0, &b44);
+            VEC_Subtract(&v7->mUnk_08, (Vec3 *) &v0->mUnk_2a0, &b44);
             v34 = func_02009d24((struct Unk0206ab00 *) &b44, (struct Unk02009c1c *) &b20, (struct Unk02009c1c *) &b32);
             if ((v34 == 0 || v34 == 3) &&
                 ((v35 = func_02009d24(&v0->mUnk_1a4, (struct Unk02009c1c *) &b20, (struct Unk02009c1c *) &b32)) == 0 ||

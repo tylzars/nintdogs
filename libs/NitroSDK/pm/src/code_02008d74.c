@@ -43,7 +43,7 @@ s32 func_02009434(void *a0, s32 a1, s32 a2, s32 a3, s32 a4, s16 a5, Vec3 *a6, Ve
     if (i == -1) {
         return -1;
     }
-    v2 = func_0208129c(data_0215a070 ? data_0215a070->mUnk_00.mUnk_00 : 0, a1, (struct Unk0208129c *) v1->mUnk_2a0);
+    v2 = func_0208129c(data_0215a070 ? data_0215a070->mUnk_00 : 0, a1, (struct Unk0208129c *) v1->mUnk_2a0);
     v1->mUnk_8fc[i] = v2;
     v1->mUnk_81c[i] = a1;
     v1->mUnk_82a[i] = a2;

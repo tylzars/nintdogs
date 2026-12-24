@@ -2,11 +2,11 @@
 
 #include "types.h"
 
-struct Unk02070c84B;
+struct NNSSndSeqPlayer;
 struct Unk0208ad24;
 struct Unk02154300;
 
-extern struct Unk02070c84B *data_02154358;
+extern struct NNSSndSeqPlayer *data_02154358;
 
 struct Unk02154300 *func_0208c130(void);
 void func_0208c198(struct Unk0208ad24 *a0);

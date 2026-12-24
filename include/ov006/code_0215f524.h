@@ -3,16 +3,7 @@
 #include "types.h"
 
 struct Unk0200cf88;
-
-struct Unkov006_0215f524 {
-    /* 00 */ u8 pad_00[0x8];
-    /* 08 */ Vec3 mUnk_08;
-    /* 14 */ u8 pad_14[0xc];
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ u8 pad_28[0x8];
-    /* 30 */ s32 mUnk_30;
-};
+struct Unkov006_0215e870;
 
 struct Unkov006_0215f524B {
     /* 00 */ u8 pad_00[0x26];

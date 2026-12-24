@@ -278,7 +278,7 @@ void func_02091b4c(void) {
     v1->mUnk_04 = 0;
     v1->mUnk_34 = 0;
     v1->mUnk_38 = 0;
-    func_02070efc((s32 *) (&data_02154578.mUnk_08));
+    func_02070efc(&data_02154578.mUnk_08);
     v1->mUnk_00 = 0;
     v1->mUnk_3c = 0;
     v1->mUnk_40 = 0;
@@ -315,7 +315,7 @@ void func_02091784(s32 a0) {
     s32 v4;
     s32 *v5;
     s32 *v6;
-    struct Unk02070c84B **v7;
+    struct NNSSndSeqPlayer **v7;
     s16 *v8;
     s32 *v9;
     s32 v10;
@@ -343,10 +343,10 @@ void func_02091784(s32 a0) {
         v3 = &v2->mUnk_04[*v6];
         if (*v5 >= v3->mUnk_00 << 5) {
             do {
-                NNS_SndArcPlayerStartSeqArc((NNSSndSeqPlayer **) v7, 0x1e, v11);
-                NNS_SndPlayerSetVolume((NNSSndSeqPlayer **) v7, v3->mUnk_04);
-                NNS_SndPlayerWriteVariable((NNSSndSeqPlayer **) v7, 4, v3->mUnk_02);
-                NNS_SndPlayerWriteVariable((NNSSndSeqPlayer **) v7, 2, v3->mUnk_06);
+                NNS_SndArcPlayerStartSeqArc(v7, 0x1e, v11);
+                NNS_SndPlayerSetVolume(v7, v3->mUnk_04);
+                NNS_SndPlayerWriteVariable(v7, 4, v3->mUnk_02);
+                NNS_SndPlayerWriteVariable(v7, 2, v3->mUnk_06);
                 *v8 = 0;
                 if (*v9 != 0) {
                     *v9 = 0;
@@ -384,10 +384,10 @@ void func_02091784(s32 a0) {
                     v10 = v2->mUnk_00 - 1;
                 }
                 v3 = &v2->mUnk_04[v10];
-                NNS_SndArcPlayerStartSeqArc((NNSSndSeqPlayer **) v7, 0x1e, v11);
-                NNS_SndPlayerSetVolume((NNSSndSeqPlayer **) v7, v3->mUnk_04);
-                NNS_SndPlayerWriteVariable((NNSSndSeqPlayer **) v7, 4, v3->mUnk_02);
-                NNS_SndPlayerWriteVariable((NNSSndSeqPlayer **) v7, 2, v3->mUnk_06);
+                NNS_SndArcPlayerStartSeqArc(v7, 0x1e, v11);
+                NNS_SndPlayerSetVolume(v7, v3->mUnk_04);
+                NNS_SndPlayerWriteVariable(v7, 4, v3->mUnk_02);
+                NNS_SndPlayerWriteVariable(v7, 2, v3->mUnk_06);
                 *v8 = 0;
                 if (*v9 != 0) {
                     *v9 = 0;
@@ -417,7 +417,7 @@ void func_02091784(s32 a0) {
 
 void func_02091710(void) {
     struct Unk02154578 *v1;
-    struct Unk02070c84B **v2;
+    struct NNSSndSeqPlayer **v2;
 
     v1 = &data_02154578;
     if (v1->mUnk_34 == 0) {
@@ -427,7 +427,7 @@ void func_02091710(void) {
         v2 = &v1->mUnk_08;
         if (v1->mUnk_04 == 3 && *v2) {
             func_02070f88(v2, 0xa);
-            NNS_SndHandleReleaseSeq((NNSSndSeqPlayer **) v2);
+            NNS_SndHandleReleaseSeq(v2);
         }
     }
     v1->mUnk_38 = 0;

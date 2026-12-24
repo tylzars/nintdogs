@@ -49,14 +49,14 @@ static inline s32 func_ov005_0216483c_inline(s32 a0, s32 a1) {
 }
 
 static inline void func_ov005_021646c8_inline(struct Unk020b2748 *a0, s32 a1) {
-    struct Unk020780c4 *v1;
+    NNSG3dResMdl *v1;
     int v2[2];
 
     v1 = a0->mUnk_1c->mUnk_08;
-    ((int *) &v2)[0] = NNS_G3dGetResDictIdxByName((u8 *) v1 + v1->mUnk_08 + 4, (u32 *) data_ov005_02165e48);
-    ((int *) &v2)[1] = NNS_G3dGetResDictIdxByName((u8 *) v1 + v1->mUnk_08 + 4, (u32 *) data_ov005_02165e58);
-    NNS_G3dMdlSetMdlAlpha((NNSG3dResMdl *) v1, ((int *) &v2)[0], a1);
-    NNS_G3dMdlSetMdlAlpha((NNSG3dResMdl *) v1, ((int *) &v2)[1], a1);
+    ((int *) &v2)[0] = NNS_G3dGetResDictIdxByName((u8 *) v1 + v1->mOfsMat + 4, (u32 *) data_ov005_02165e48);
+    ((int *) &v2)[1] = NNS_G3dGetResDictIdxByName((u8 *) v1 + v1->mOfsMat + 4, (u32 *) data_ov005_02165e58);
+    NNS_G3dMdlSetMdlAlpha(v1, ((int *) &v2)[0], a1);
+    NNS_G3dMdlSetMdlAlpha(v1, ((int *) &v2)[1], a1);
 }
 
 static inline s32 func_ov005_02164b18_inline(s32 a0, void *a1) {
@@ -153,7 +153,7 @@ void func_ov005_02164a3c(struct Unk020a7924 *a0, struct Unk0207d42cB **a1) {
     v1->mUnk_00 = -1;
     v1->mUnk_20 = 0;
     v1->mUnk_1c = 0;
-    func_020782bc((struct Unk020780c4 *) a0->mUnk_1c->mUnk_08, 1, 0x1f0000);
+    func_020782bc((NNSG3dResMdl *) a0->mUnk_1c->mUnk_08, 1, 0x1f0000);
     func_020ca944((struct Unk020ca944 *) a0, a1, 1);
     func_0205ece8(b0, 0x40, data_ov005_02165f5c, a0->mUnk_1ec);
     func_ov005_02164a3c_inline(a0->mUnk_78, GetFileEntryByIndex(func_0207e0d0(b0), 0));
@@ -162,7 +162,7 @@ void func_ov005_02164a3c(struct Unk020a7924 *a0, struct Unk0207d42cB **a1) {
 void func_ov005_021649e0(struct Unkov005_021649e0 *a0, s32 a1, s32 a2) {
     struct Unkov005_021649e0B *v1;
     s32 v2;
-    struct Unk0215a070 *v3;
+    struct Unk02111fc4 *v3;
     struct Unk0215a070 *v4;
     struct Unk0215a070 *v5;
 
@@ -172,11 +172,11 @@ void func_ov005_021649e0(struct Unkov005_021649e0 *a0, s32 a1, s32 a2) {
         return;
     }
     v3 = data_0215a070;
-    v4 = v3 ? v3->mUnk_00.mUnk_00 : 0;
+    v4 = v3 ? v3->mUnk_00 : 0;
     if (!v4) {
         return;
     }
-    v5 = v3 ? v3->mUnk_00.mUnk_00 : 0;
+    v5 = v3 ? v3->mUnk_00 : 0;
     func_02081174((s32) v5, v2);
     v1->mUnk_20 = 0;
 }
@@ -231,8 +231,7 @@ void func_ov005_0216483c(struct Unk020a7470 *a0) {
             v9->x = 0;
             v9->y = 0;
             v9->z = 0;
-            v2->mUnk_20 =
-                func_0208129c(data_0215a070 ? data_0215a070->mUnk_00.mUnk_00 : 0, 0x29, (struct Unk0208129c *) &b0);
+            v2->mUnk_20 = func_0208129c(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0x29, (struct Unk0208129c *) &b0);
             v2->mUnk_20->mUnk_14.mUnk_08 |= 2;
             v2->mUnk_1c = 0;
             return;

@@ -357,15 +357,15 @@ void func_020fe9a4(s32 a0) {
 
 static inline void func_020fe530_inline(struct Unk020fe530Y *a0, s32 a1, u16 *a2, s32 a3, s32 a4) {
     s32 v1;
-    struct Unk02085e3c *v2;
+    Unk02055a0cEntry *v2;
     s32 v4;
     s32 v5;
     u32 v6;
 
     for (v1 = a3; v1 <= a4; v1++) {
         v2 = func_02085e3c(a0->mUnk_04, v1);
-        v4 = v2->mUnk_00 << 0x14 >> 0x14;
-        v5 = v2->mUnk_02 << 0x14 >> 0x14;
+        v4 = v2->mUnk_00.mUnk_00;
+        v5 = v2->mUnk_02.mUnk_00;
         v6 = v2->mUnk_04;
         if (a2[v1] != 0) {
             func_020f2038(0, a1, v4 + (v6 >> 1) - 0x33, v5 - 0x47, a2[v1], 7);

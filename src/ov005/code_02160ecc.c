@@ -174,7 +174,7 @@ void func_ov005_02161530(struct Unkov005_02161530 *a0, s32 a1) {
     struct Unkov005_02161530B *v5;
     struct Unkov005_02161530C *v6;
     struct Unkov005_02165fa0B *v7;
-    struct Unk0215a070 *v8;
+    struct Unk02111fc4 *v8;
     struct Unk0215a070 *v9;
 
     v1 = 1;
@@ -201,7 +201,7 @@ void func_ov005_02161530(struct Unkov005_02161530 *a0, s32 a1) {
         v7 = data_ov005_02165fa0;
         v7->mUnk_80 = v7->mUnk_64[a1];
         v8 = data_0215a070;
-        v9 = v8 ? v8->mUnk_00.mUnk_00 : 0;
+        v9 = v8 ? v8->mUnk_00 : 0;
         func_02081208(v9, 0x34, (s32(*)()) func_ov005_0216165c);
         v1--;
         v2->mUnk_2e = v2->mUnk_2c;

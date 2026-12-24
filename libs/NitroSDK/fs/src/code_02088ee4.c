@@ -289,17 +289,17 @@ void func_020890f8(void) {
 }
 
 s32 func_02089098(void) {
-    s32 *v1;
+    NNSSndSeqPlayer **v1;
     s32 v2;
 
     v1 = &data_0215422c.mUnk_20;
-    v2 = *v1;
+    v2 = (s32) *v1;
     if (v2 != 0) {
         return v2;
     }
     func_0208dd94(0, 0);
-    NNS_SndArcPlayerStartSeqArc((NNSSndSeqPlayer **) v1, data_02154350.mUnk_20, 0x14);
-    return NNS_SndPlayerWriteVariable((NNSSndSeqPlayer **) v1, 8, data_0215422c.mUnk_24);
+    NNS_SndArcPlayerStartSeqArc(v1, data_02154350.mUnk_20, 0x14);
+    return NNS_SndPlayerWriteVariable(v1, 8, data_0215422c.mUnk_24);
 }
 
 s32 func_02089050(void) {

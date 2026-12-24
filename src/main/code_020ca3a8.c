@@ -1,4 +1,5 @@
 #include "main/code_020ca3a8.h"
+#include "code_020742bc.h"
 #include "code_02002e40.h"
 #include "code_0200347c.h"
 #include "code_02005a68.h"
@@ -178,7 +179,7 @@ void func_020ca918(struct Unk020ca944 *a0, void *a1, s32 a2) {
 
 void func_020ca864(void *a0, s32 a1, s32 a2) {
     struct Unk020ca944 *v10;
-    struct Unk020780c4 *v1;
+    NNSG3dResMdl *v1;
     struct Unk020ca148 *v7;
     u32 v5;
     u32 v8;
@@ -186,7 +187,7 @@ void func_020ca864(void *a0, s32 a1, s32 a2) {
 
     v10 = a0;
     v1 = v10->mUnk_1c->mUnk_08;
-    v5 = func_02077d30(b0, (u8 *) v1 + v1->mUnk_04, a1);
+    v5 = func_02077d30(b0, (u8 *) v1 + v1->mOfsSbc, a1);
     v7 = &v10->mUnk_1c->mUnk_5c[(s16) a1];
     if (v7->mUnk_00 != 0) {
         a2 = v7->mUnk_00;
@@ -243,7 +244,7 @@ void func_020ca78c(void *a0, s32 a1) {
     struct Unk021249c8 *v1;
 
     v1 = a0;
-    func_0207807c((struct Unk02078274 *) v1->mUnk_1c->mUnk_08, a1);
+    func_0207807c(v1->mUnk_1c->mUnk_08, a1);
 }
 
 void func_020ca778(struct Unk021249c8 *a0, s32 a1) {
@@ -258,7 +259,7 @@ void func_020ca750(void *a0, s32 a1) {
     struct Unk021249c8 *v1;
 
     v1 = a0;
-    func_02077fa4((struct Unk0207819c *) v1->mUnk_1c->mUnk_08, a1);
+    func_02077fa4(v1->mUnk_1c->mUnk_08, a1);
 }
 
 void func_020ca73c(struct Unk020ca73c *a0, s32 a1) {

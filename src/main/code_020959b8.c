@@ -44,8 +44,8 @@ static inline void func_020959b8_inline3(void) {
 static inline void func_020959b8_inline4(void) {
     func_02097a2c(data_02154608, 1, 0, 0x1f40, 0, data_02154658);
     func_02097ac0(0x39, 1, 0x3c, (u32) data_02154608);
-    NNS_SndArcPlayerStartSeqArc((NNSSndSeqPlayer **) (&data_0215460c), 0x13, 0x7c);
-    NNS_SndPlayerSetVolume((NNSSndSeqPlayer **) (&data_0215460c), 0x40);
+    NNS_SndArcPlayerStartSeqArc(&data_0215460c, 0x13, 0x7c);
+    NNS_SndPlayerSetVolume(&data_0215460c, 0x40);
 }
 
 static inline void func_020959b8_inline7(const void *a0, void *a1, u32 a2) {

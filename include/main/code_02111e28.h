@@ -3,6 +3,7 @@
 #include "types.h"
 #include "code_020a6d78.h"
 
+struct Unk02111fc4;
 struct Unk0207d42cB;
 struct Unk020c4238;
 struct Unk020c9f64;
@@ -47,7 +48,7 @@ void func_02111e28(struct Unk020c4238 *a0, struct Unk0207d42cB **a1);
 s32 func_02111ea4(s32 a0);
 void func_02111f1c(u8 *a0);
 void func_02111f58(void);
-struct Unk0215a070 **func_02111f90(void);
+struct Unk02111fc4 **func_02111f90(void);
 void func_02111fc4(s32 *a0);
 s32 func_021120d0(s32 a0, s32 a1);
 s32 func_02112108(s32 a0, s32 a1);

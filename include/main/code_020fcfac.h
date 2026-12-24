@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-struct Unk02085e3cZ;
+struct RectTable;
 struct Unk020fd6e4Y;
 struct Unk020fd6e4Z;
 struct Unk020fd7f4;

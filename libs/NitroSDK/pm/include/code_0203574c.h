@@ -19,7 +19,7 @@ struct Unkov006_0215e870 {
     /* 02 */ u8 pad_02[0x2];
     /* 04 */ u16 mUnk_04;
     /* 06 */ u8 pad_06[0x2];
-    /* 08 */ struct Unk021399dc mUnk_08;
+    /* 08 */ Vec3 mUnk_08;
     /* 14 */ s32 mUnk_14;
     /* 18 */ s32 mUnk_18;
     /* 1c */ s32 mUnk_1c;

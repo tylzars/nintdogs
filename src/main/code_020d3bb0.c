@@ -95,7 +95,7 @@ s32 func_020d3bb0(struct Unk0209d90cW *a0) {
 
         b1 = b2;
     }
-    b1.mUnk_00_0 = (0x50 - func_020cb534((struct Unk02085e88 *) data_02159e5c, v2, 5, a0->mUnk_84)) / 2;
+    b1.mUnk_00_0 = (0x50 - func_020cb534(data_02159e5c, v2, 5, a0->mUnk_84)) / 2;
     a0->mUnk_a0 = func_020cacf0(&b48, data_02159e5c, a0->mUnk_5c, b89, b1, 1, 5, v2, 9, a0->mUnk_84);
     a0->mUnk_78 = 0;
     a0->mUnk_74 = *(s16 *) &a0->mUnk_76;

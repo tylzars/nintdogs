@@ -9,17 +9,21 @@ struct Unk02086374;
 struct Unk02086410;
 
 struct Unk02085e88 {
-    /* 00 */ u8 pad_00[0x4];
+    /* 00 */ void *mUnk_00;
     /* 04 */ u16 *mUnk_04;
     /* 08 */ struct Unk02086410 *mUnk_08;
     /* 0c */ struct Unk02085eb0 *mUnk_0c;
-    /* 10 */ u8 pad_10[0x2];
+    /* 10 */ u16 mUnk_10;
     /* 12 */ u16 mUnk_12;
     /* 14 */ s16 mUnk_14;
     /* 16 */ u8 mUnk_16;
     /* 17 */ u8 mUnk_17;
     /* 18 */ u16 mUnk_18;
     /* 1a */ u16 mUnk_1a;
+    /* 1c */ u8 mUnk_1c;
+    /* 1d */ u8 mUnk_1d;
+    /* 1e */ u8 mUnk_1e;
+    /* 1f */ u8 mUnk_1f;
 };
 
 struct Unk02085eb0 {

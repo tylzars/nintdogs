@@ -9,6 +9,7 @@ struct Unk020992dcB;
 struct Unk020ca3a8;
 struct Unk02154224B;
 struct Unk02154228;
+struct NNSSndSeqPlayer;
 struct Unk0215422c;
 
 struct Unk0207d1a0 {
@@ -51,7 +52,7 @@ struct Unk0215422c {
     /* 18 */ u16 mUnk_18;
     /* 1a */ u16 mUnk_1a;
     /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
+    /* 20 */ struct NNSSndSeqPlayer *mUnk_20;
     /* 24 */ s16 mUnk_24;
     /* 26 */ u8 pad_26[0x2];
     /* 28 */ s32 mUnk_28;

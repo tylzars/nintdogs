@@ -3,7 +3,7 @@
 #include "types.h"
 
 struct Unk02027f7c;
-struct Unk02070c84B;
+struct NNSSndSeqPlayer;
 struct Unk02091784;
 struct Unk02091f0cZ;
 struct Unk02129426;
@@ -33,7 +33,7 @@ struct Unk02154578 {
     /* 00 */ struct Unk02091784 *mUnk_00;
     /* 04 */ s16 mUnk_04;
     /* 06 */ u8 pad_06[0x2];
-    /* 08 */ struct Unk02070c84B *mUnk_08;
+    /* 08 */ struct NNSSndSeqPlayer *mUnk_08;
     /* 0c */ s32 mUnk_0c[5];
     /* 20 */ s32 mUnk_20[5];
     /* 34 */ s32 mUnk_34;

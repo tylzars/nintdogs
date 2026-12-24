@@ -308,7 +308,7 @@ static inline u16 func_0203b0dc_inline(s32 a0) {
 
 static inline void *func_0203b0dc_inline2(void) {
     if (data_0215a070 != 0) {
-        return data_0215a070->mUnk_00.mUnk_00;
+        return data_0215a070->mUnk_00;
     }
     return 0;
 }

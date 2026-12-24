@@ -177,11 +177,11 @@ void func_021131b4(struct Unk021131b4X *a0, s32 *a1, s32 a2) {
     struct Unk0215a070 *v2;
     s32 v3;
     struct Unk021131b4Z *v4;
-    struct Unk0215a070 *v5;
+    struct Unk02111fc4 *v5;
     struct Unk021131b4Z *v6;
-    struct Unk0215a070 *v7;
+    struct Unk02111fc4 *v7;
     struct Unk021131b4Z *v8;
-    struct Unk0215a070 *v9;
+    struct Unk02111fc4 *v9;
 
     func_020a7924((struct Unk020a7924 *) a0, (s16) a2);
     a0->mUnk_1f4 = (s32(*)()) func_021130b0;
@@ -198,7 +198,7 @@ void func_021131b4(struct Unk021131b4X *a0, s32 *a1, s32 a2) {
                 v4 = &a0->mUnk_bc;
                 v5 = data_0215a070;
                 if (v5) {
-                    v2 = v5->mUnk_00.mUnk_00;
+                    v2 = v5->mUnk_00;
                 }
                 v1->mUnk_04 = func_0208129c(v2, 9, (struct Unk0208129c *) v4);
                 break;
@@ -206,7 +206,7 @@ void func_021131b4(struct Unk021131b4X *a0, s32 *a1, s32 a2) {
                 v6 = &a0->mUnk_bc;
                 v7 = data_0215a070;
                 if (v7) {
-                    v2 = v7->mUnk_00.mUnk_00;
+                    v2 = v7->mUnk_00;
                 }
                 v1->mUnk_04 = func_0208129c(v2, 0xa, (struct Unk0208129c *) v6);
                 break;
@@ -214,7 +214,7 @@ void func_021131b4(struct Unk021131b4X *a0, s32 *a1, s32 a2) {
                 v8 = &a0->mUnk_bc;
                 v9 = data_0215a070;
                 if (v9) {
-                    v2 = v9->mUnk_00.mUnk_00;
+                    v2 = v9->mUnk_00;
                 }
                 v1->mUnk_04 = func_0208129c(v2, 8, (struct Unk0208129c *) v8);
                 break;
@@ -252,7 +252,7 @@ void func_02113184(struct Unk021131b4X *a0, s32 *a1) {
 void func_02113124(struct Unk021249c8 *a0) {
     struct Unk02113124B *v1;
     s32 v2;
-    struct Unk0215a070 *v3;
+    struct Unk02111fc4 *v3;
     struct Unk0215a070 *v4;
     struct Unk0215a070 *v5;
 
@@ -263,11 +263,11 @@ void func_02113124(struct Unk021249c8 *a0) {
         return;
     }
     v3 = data_0215a070;
-    v4 = v3 ? v3->mUnk_00.mUnk_00 : 0;
+    v4 = v3 ? v3->mUnk_00 : 0;
     if (!v4) {
         return;
     }
-    v5 = v3 ? v3->mUnk_00.mUnk_00 : 0;
+    v5 = v3 ? v3->mUnk_00 : 0;
     func_02081174((s32) v5, v2);
     v1->mUnk_04 = 0;
 }

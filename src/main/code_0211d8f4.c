@@ -8,7 +8,7 @@
 #include "main/code_0211c2b4.h"
 
 struct Unk0215a080 **func_0211da1c(void) {
-    struct Unk0215a070 *v1;
+    struct Unk02111fc4 *v1;
     struct Unk0215a070 *v2;
     struct Unk02081174 *v3;
     struct Unk02081174 *v4;
@@ -17,7 +17,7 @@ struct Unk0215a080 **func_0211da1c(void) {
     struct Unk02081174 *v7;
 
     v1 = data_0215a070;
-    v2 = v1 ? v1->mUnk_00.mUnk_00 : 0;
+    v2 = v1 ? v1->mUnk_00 : 0;
     if (v2) {
         v3 = data_0215a080->mUnk_2c;
         if (v3) {

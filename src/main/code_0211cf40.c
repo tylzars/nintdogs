@@ -15,10 +15,10 @@
 #include "ov000/code_0215a0a0_ov000.h"
 
 static inline struct Unk0215a070 *func_0211cf40_inline(void) {
-    struct Unk0215a070 *v1;
+    struct Unk02111fc4 *v1;
 
     v1 = data_0215a070;
-    return v1 ? v1->mUnk_00.mUnk_00 : 0;
+    return v1 ? v1->mUnk_00 : 0;
 }
 
 void func_0211cf40(void) {

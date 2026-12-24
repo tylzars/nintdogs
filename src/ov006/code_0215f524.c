@@ -8,7 +8,7 @@
 #include "main/code_020dbb00.h"
 #include "ov006/code_02160088.h"
 
-static inline s16 func_ov006_0215f524_inline(struct Unk0200cf88 *a0, struct Unkov006_0215f524 *a1) {
+static inline s16 func_ov006_0215f524_inline(struct Unk0200cf88 *a0, struct Unkov006_0215e870 *a1) {
     s16 v1;
 
     v1 = a1->mUnk_20;
@@ -20,13 +20,13 @@ static inline s16 func_ov006_0215f524_inline(struct Unk0200cf88 *a0, struct Unko
 
 void func_ov006_0215f524(struct Unk0200cf88 *a0, s32 *a1, s32 a2, s32 a3) {
     s16 v2;
-    struct Unkov006_0215f524 *v1;
+    struct Unkov006_0215e870 *v1;
     s32 v4;
     struct Unk020dc250 *v5;
     Vec3 b0;
 
     for (v2 = 0; v2 < ((struct Unkov006_0215f524B *) data_0214da7c->mUnk_20)->mUnk_26; v2++) {
-        v1 = (struct Unkov006_0215f524 *) func_0200c488(9, v2);
+        v1 = func_0200c488(9, v2);
         if (v1 == 0) {
             continue;
         }

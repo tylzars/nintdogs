@@ -214,7 +214,7 @@ s32 func_0211c9dc(void) {
 }
 
 void func_0211c830(struct Unk0208129c *a0, s32 a1) {
-    struct Unk0215a070 *v1;
+    struct Unk02111fc4 *v1;
     struct Unk0215a070 *v2;
     struct Unk02081174 *v3;
     struct Unk02081174 *v4;
@@ -225,7 +225,7 @@ void func_0211c830(struct Unk0208129c *a0, s32 a1) {
     s16 v10;
 
     v1 = data_0215a070;
-    v2 = v1 ? v1->mUnk_00.mUnk_00 : 0;
+    v2 = v1 ? v1->mUnk_00 : 0;
     v3 = data_0215a080->mUnk_2c;
     if (v3) {
         func_02081174((s32) v2, (s32) v3);

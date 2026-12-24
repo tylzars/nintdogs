@@ -21,8 +21,8 @@
 
 void func_ov010_0215ba60(void) {}
 
-struct Unkov010_0215b7a4Y *func_ov010_0215b7a4(struct Unk0207d42cB **a0) {
-    struct Unkov010_0215b7a4Y *v1;
+struct Unkov010_0215ba80 *func_ov010_0215b7a4(struct Unk0207d42cB **a0) {
+    struct Unkov010_0215ba80 *v1;
     s32 v2;
     s32 v3;
     s32 v4;
@@ -139,12 +139,12 @@ void func_ov010_0215b598(void) {
     for (v4 = 0; v4 < 3; v4++) {
         func_020d1164(v1, 2, (u16) v4);
     }
-    data_ov010_0215ba80 = (struct Unkov010_0215ba80 *) func_ov010_0215b7a4(v1);
+    data_ov010_0215ba80 = func_ov010_0215b7a4(v1);
     func_020042d8((struct Unk02004270Z *) v2);
     DC_StoreAll();
-    GX_LoadBGPltt(((struct Unkov010_0215b7a4Y *) data_ov010_0215ba80)->mUnk_6018, 0, 0x20);
-    func_0206b4ac(((struct Unkov010_0215b7a4Y *) data_ov010_0215ba80)->mUnk_18, 0, 0x6000);
-    func_0206b7ec(((struct Unkov010_0215b7a4Y *) data_ov010_0215ba80)->mUnk_6038, 0, 0x600);
+    GX_LoadBGPltt(data_ov010_0215ba80->mUnk_6018, 0, 0x20);
+    func_0206b4ac(data_ov010_0215ba80->mUnk_18, 0, 0x6000);
+    func_0206b7ec(data_ov010_0215ba80->mUnk_6038, 0, 0x600);
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
     func_020058f0();
 }
@@ -154,7 +154,7 @@ static inline u32 func_ov010_0215b37c_inline2(s32 a0) {
 }
 
 static inline u32 func_ov010_0215b37c_inline3(s32 a0) {
-    return ((struct Unkov010_0215b7a4Y *) data_ov010_0215ba80)->mUnk_18[a0];
+    return data_ov010_0215ba80->mUnk_18[a0];
 }
 
 static inline void func_ov010_0215b37c_inline(s32 a0, s32 a1) {
@@ -163,9 +163,9 @@ static inline void func_ov010_0215b37c_inline(s32 a0, s32 a1) {
 
     v3 = a0 >> 3;
     v2 = a0 & 7;
-    ((struct Unkov010_0215b7a4Y *) data_ov010_0215ba80)->mUnk_18[((a1 >> 3) << 8) + (v3 << 3) + (a1 & 7)] =
+    data_ov010_0215ba80->mUnk_18[((a1 >> 3) << 8) + (v3 << 3) + (a1 & 7)] =
         (func_ov010_0215b37c_inline3(((a1 >> 3) << 8) + (v3 << 3) + (a1 & 7)) & func_ov010_0215b37c_inline2(v2 << 2)) |
-        (((struct Unkov010_0215b7a4Y *) data_ov010_0215ba80)->mUnk_14 << (v2 << 2));
+        (data_ov010_0215ba80->mUnk_14 << (v2 << 2));
 }
 
 void func_ov010_0215b37c(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {

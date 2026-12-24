@@ -39,7 +39,7 @@ s32 func_0208666c(struct Unk020861a4Z a0, s32 a1) {
     return v2;
 }
 
-void func_02086548(struct Unk02086548Y *a0, struct Unk02086548Z *a1) {
+void func_02086548(struct Unk02085e88 *a0, struct Unk02086548Z *a1) {
     s32 v9;
     s32 v8;
     s32 v7;
@@ -77,12 +77,12 @@ void func_02086548(struct Unk02086548Y *a0, struct Unk02086548Z *a1) {
                 a0->mUnk_00 = (void *) ((u8 *) v1 + v1->mUnk_08);
                 break;
             case 0x31444957:
-                a0->mUnk_0c = (void *) ((u8 *) v1 + v1->mUnk_08);
+                a0->mUnk_0c = (struct Unk02085eb0 *) ((u8 *) v1 + v1->mUnk_08);
                 a0->mUnk_10 = *(u16 *) &v1->mUnk_0c;
                 break;
             case 0x31504d43:
-                a0->mUnk_04 = (void *) ((u8 *) v1 + v1->mUnk_0c);
-                a0->mUnk_08 = (void *) ((u8 *) v1 + v1->mUnk_08);
+                a0->mUnk_04 = (u16 *) ((u8 *) v1 + v1->mUnk_0c);
+                a0->mUnk_08 = (struct Unk02086410 *) ((u8 *) v1 + v1->mUnk_08);
                 a0->mUnk_18 = v1->mUnk_12;
                 a0->mUnk_1a = v1->mUnk_10;
                 break;
@@ -168,7 +168,7 @@ void func_020861e0(struct Unk02085e88 *a0, struct Unk02086374 *a1, s32 a2, s32 a
     v2 = a1->mUnk_06;
     v4 = (v1 << 3) / 8;
     b0 = *(struct Unk02085eb0 *) &a0->mUnk_16;
-    v12 = *(s32 *) a0 + (a0->mUnk_14 * a4 << 1);
+    v12 = (s32) a0->mUnk_00 + (a0->mUnk_14 * a4 << 1);
     v6 = 0;
     v7 = 0;
     v5 = func_02086374(a1, a2, a3);

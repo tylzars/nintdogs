@@ -3,12 +3,12 @@
 #include "types.h"
 #include "code_02070c3c.h"
 
-struct Unk02070c84B;
+struct NNSSndSeqPlayer;
 struct Unk0215433c;
 struct Unk02154350;
 
-extern struct Unk02154350 data_02154464;
-extern struct Unk02070c84B *data_02154468[];
+extern struct NNSSndSeqPlayer *data_02154464;
+extern struct NNSSndSeqPlayer *data_02154468[];
 
 s32 func_0208fda4(s32 a0);
 s32 func_0208fe1c(void);

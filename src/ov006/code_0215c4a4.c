@@ -62,7 +62,7 @@ void func_ov006_0215c4a4(void *a0) {
 
             v9 = ((s16 *) data_02124e64)[v16];
             v8 = ((s16 *) data_02124e64)[v16 + 1];
-            v10 = (Vec3 *) &v2->mUnk_08;
+            v10 = &v2->mUnk_08;
             v11 = b36.mUnk_00[v0->mUnk_148 - 0x11];
             v4 = (s32) (((s64) v11 * v11 + 0x800) >> 12);
             *(Vec3 *) &v0->mUnk_26c = *v10;

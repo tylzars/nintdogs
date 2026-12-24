@@ -393,9 +393,9 @@ void func_ov006_02162b8c(void) {
                         1 - data_ov006_02164264->mUnk_8e[data_ov006_02164264->mUnk_00][v13];
                 }
                 data_ov006_02164264->mUnk_b6[data_ov006_02164264->mUnk_00][0] =
-                    v20->mUnk_08.mUnk_00.mUnk_00.mUnk_00 * 0x84 / data_02159e78->mUnk_0c + 0x80;
+                    v20->mUnk_08.x * 0x84 / data_02159e78->mUnk_0c + 0x80;
                 data_ov006_02164264->mUnk_b6[data_ov006_02164264->mUnk_00][1] =
-                    v20->mUnk_08.mUnk_00.mUnk_00.mUnk_08 * 0x64 / data_02159e78->mUnk_0c + 0x60;
+                    v20->mUnk_08.z * 0x64 / data_02159e78->mUnk_0c + 0x60;
                 switch (v18) {
                     case 1:
                         v21 = 0;

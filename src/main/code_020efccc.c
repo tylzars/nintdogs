@@ -106,7 +106,7 @@ void func_020f130c(s32 a0, struct Unk02085ce8 *a1, s32 a2, s32 a3, u16 *a4) {
     v5 = v4->mUnk_04;
     v6 = v4->mUnk_05;
     v7 = v4->mUnk_06;
-    v9 = (struct Unk02085e88 *) data_02159e5c;
+    v9 = data_02159e5c;
     b28.mUnk_00 = 0;
     b28.mUnk_00_c = 0;
     b28.mUnk_00_e = v4->mUnk_00_e;

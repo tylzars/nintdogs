@@ -68,10 +68,10 @@ void func_020c26bc(struct Unk021249c8 *a0) {
 }
 
 static inline void func_020c2648_inline(s32 a0, struct Unk0208129c *a1) {
-    struct Unk0215a070 *v1;
+    struct Unk02111fc4 *v1;
 
     v1 = data_0215a070;
-    func_0208129c(v1 ? v1->mUnk_00.mUnk_00 : 0, a0, a1);
+    func_0208129c(v1 ? v1->mUnk_00 : 0, a0, a1);
 }
 
 void func_020c2648(struct Unk021249c8 *a0) {

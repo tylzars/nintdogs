@@ -1,8 +1,8 @@
 #pragma once
 
 #include "types.h"
+#include "code_020742bc.h"
 
-struct Unk020780c4;
 struct Unk020c93d4;
 struct Unk020ca3a8;
 struct Unk020d6808W;
@@ -54,7 +54,7 @@ struct Unkov005_0216231c {
 
 struct Unkov005_02162d60B {
     /* 0 */ u8 pad_00[0x8];
-    /* 8 */ struct Unk020780c4 *mUnk_08;
+    /* 8 */ NNSG3dResMdl *mUnk_08;
 };
 
 struct Unkov005_02165fa4 {

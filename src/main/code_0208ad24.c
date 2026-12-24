@@ -44,7 +44,7 @@ static inline NNSSndSeqPlayer **func_0208ad24_inline2(struct Unk0208ad24 *a0, s3
         a0->mUnk_28[v2] = v1;
         a0->mUnk_26 |= 1 << v2;
     }
-    return (NNSSndSeqPlayer **) &a0->mUnk_18 + i;
+    return &a0->mUnk_18[i];
 }
 
 void func_0208ad24(struct Unk0208ad24 *a0, struct Unk02089c24 *a1) {
@@ -72,10 +72,10 @@ void func_0208ad24(struct Unk0208ad24 *a0, struct Unk02089c24 *a1) {
         for (i = 0; i < a0->mUnk_00; i++) {
             v7 = a0->mUnk_0c[i];
             v8 = a0->mUnk_12[i];
-            v10 = (NNSSndSeqPlayer **) &a0->mUnk_18 + i;
+            v10 = &a0->mUnk_18[i];
             v6 = 1 << i;
             if (a0->mUnk_04 != 0 && (a0->mUnk_04 & v6) != 0 && (a0->mUnk_06 & v6) == 0) {
-                func_02070f88((struct Unk02070c84B **) v10, 0);
+                func_02070f88(v10, 0);
                 a0->mUnk_04 &= ~v6;
                 a0->mUnk_26 &= ~v6;
                 if (a0->mUnk_24 >= 0x40 && a0->mUnk_24 <= 0x42) {
@@ -149,14 +149,14 @@ void func_0208ad24(struct Unk0208ad24 *a0, struct Unk02089c24 *a1) {
                     }
                 } else {
                     v2 = 0;
-                    func_02070f88((struct Unk02070c84B **) v10, v2);
+                    func_02070f88(v10, v2);
                     if (a0->mUnk_04 & v6) {
                         a0->mUnk_04 ^= v6;
                     }
                 }
                 NNS_SndPlayerSetVolume(v10, v2);
                 if (a1 != 0) {
-                    func_02070d7c((struct Unk02070c84B **) v10, data_0213ce94, func_02089c24(a1));
+                    func_02070d7c(v10, data_0213ce94, func_02089c24(a1));
                 }
                 if (a0->mUnk_26 & v6) {
                     s32 v14;
@@ -165,7 +165,7 @@ void func_0208ad24(struct Unk0208ad24 *a0, struct Unk02089c24 *a1) {
                     } else {
                         v14 = a0->mUnk_34[i];
                     }
-                    func_02070dac((struct Unk02070dacB **) v10, data_0213ce94, v14);
+                    func_02070dac(v10, data_0213ce94, v14);
                 }
             }
             if ((a0->mUnk_0a & v6) && *v10 == 0) {

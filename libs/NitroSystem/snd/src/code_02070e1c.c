@@ -15,12 +15,12 @@ void func_02070e4c(NNSSndSeqPlayer **a0, int a1) {
     SND_SetPlayerChannelPriority(v1->mPlayerNo, a1);
 }
 
-void func_02070e1c(struct Unk02154350 *a0, s32 a1, s32 a2) {
-    struct Unk02070798 *v1;
+void func_02070e1c(struct NNSSndSeqPlayer **a0, s32 a1, s32 a2) {
+    struct NNSSndSeqPlayer *v1;
 
-    v1 = a0->mUnk_00;
+    v1 = *a0;
     if (!v1) {
         return;
     }
-    SND_SetTrackMuteEx(v1->mUnk_3c, a1, a2);
+    SND_SetTrackMuteEx(v1->mPlayerNo, a1, a2);
 }

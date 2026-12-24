@@ -2,21 +2,12 @@
 
 #include "types.h"
 
-struct Unk02070798;
-struct Unk02070c60B;
-struct Unk02070c84B;
+struct NNSSndSeqPlayer;
 struct Unk0215433c;
 struct Unk02154350;
 
-struct Unk02070c60B {
-    /* 00 */ u8 pad_00[0x34];
-    /* 34 */ u16 mUnk_34;
-    /* 36 */ u8 pad_36[0x2];
-    /* 38 */ u16 mUnk_38;
-};
-
 struct Unk0215433c {
-    /* 00 */ s32 mUnk_00;
+    /* 00 */ struct NNSSndSeqPlayer *mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
@@ -24,9 +15,9 @@ struct Unk0215433c {
 };
 
 struct Unk02154350 {
-    /* 000 */ struct Unk02070798 *mUnk_00;
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ u8 mUnk_08[0x4];
+    /* 000 */ struct NNSSndSeqPlayer *mUnk_00;
+    /* 004 */ struct NNSSndSeqPlayer *mUnk_04;
+    /* 008 */ struct NNSSndSeqPlayer *mUnk_08;
     /* 00c */ s16 mUnk_0c;
     /* 00e */ u16 mUnk_0e;
     /* 010 */ u16 mUnk_10;
@@ -68,6 +59,6 @@ struct Unk02154350 {
     /* 10c */ s32 mUnk_10c;
 };
 
-s32 func_02070c3c(struct Unk02154350 *a0);
-s32 func_02070c60(struct Unk02070c60B **a0);
-s32 func_02070c84(struct Unk02070c84B **a0);
+s32 func_02070c3c(struct NNSSndSeqPlayer **a0);
+s32 func_02070c60(struct NNSSndSeqPlayer **a0);
+s32 func_02070c84(struct NNSSndSeqPlayer **a0);

@@ -39,7 +39,7 @@ static inline void func_020e2924_inline(struct Unk020e2924Z *a0, s32 a1, s32 a2,
 
 static inline void *func_020e2924_inline2(void) {
     if (data_0215a070) {
-        return data_0215a070->mUnk_00.mUnk_00;
+        return data_0215a070->mUnk_00;
     }
     return 0;
 }

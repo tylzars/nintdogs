@@ -178,7 +178,7 @@ void func_020f2038(s32 a0, s32 a1, s32 a2, s32 a3, u16 a4, s32 a5) {
     struct Unk02085e88 *v1;
 
     v2 = a1 * 0x1b8 + (*(s32 *) ((u8 *) &data_02159eb8) + 4);
-    v1 = (struct Unk02085e88 *) (*(s32 *) ((u8 *) &data_02159e5c));
+    v1 = data_02159e5c;
     func_02085e88(v1, 0xe011);
     func_020863bc(v1, (struct Unk02086374 *) (v2 + 0x24), a2, a3, a4, a5);
     *(s32 *) ((u8 *) v2 + 0x38) = 1;

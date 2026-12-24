@@ -94,10 +94,10 @@ void func_020c3f04(struct Unk020ab798 *a0, struct Unk020b15c0 *a1) {
 }
 
 static inline void func_020c3b7c_inline(s32 a0, struct Unk0215a054 *a1) {
-    struct Unk0215a070 *v1;
+    struct Unk02111fc4 *v1;
 
     v1 = data_0215a070;
-    func_0208129c(v1 ? v1->mUnk_00.mUnk_00 : 0, a0, (struct Unk0208129c *) a1);
+    func_0208129c(v1 ? v1->mUnk_00 : 0, a0, (struct Unk0208129c *) a1);
 }
 
 void func_020c3b7c(struct Unk020a85bc *a0, struct Unk020b114c *a1, struct Unk020b114cB *a2) {

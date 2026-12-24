@@ -49,7 +49,7 @@ void func_ov006_0215cdc8(void *a0) {
         v7 = v2->mUnk_04;
         v9 = ((s16 *) data_02124e64)[(v7 >> 4) * 2];
         v8 = ((s16 *) data_02124e64)[(v7 >> 4) * 2 + 1];
-        v10 = (Vec3 *) &v2->mUnk_08;
+        v10 = &v2->mUnk_08;
         v11 = func_ov006_0215cdc8_inline(v0);
         v4 = (s32) (((s64) v11 * v11 + 0x800) >> 12);
         *(Vec3 *) &v0->mUnk_26c = *v10;

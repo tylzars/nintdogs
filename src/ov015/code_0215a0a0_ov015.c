@@ -317,7 +317,7 @@ void func_ov015_0215a144(void) {
         Vec3 *v13;
 
         if (data_0215a070 != 0) {
-            v6 = data_0215a070->mUnk_00.mUnk_00;
+            v6 = data_0215a070->mUnk_00;
         }
         v13 = (Vec3 *) &b2.x;
         v13->x = 0;
