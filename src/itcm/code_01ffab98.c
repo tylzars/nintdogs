@@ -65,7 +65,7 @@ void func_01ffb044(s32 a0, struct Unk01ffb044Z *a1, s32 a2) {
         b0.mUnk_08 = v10;
         VEC_Subtract((Vec3 *) (&v1->mUnk_3f0[a2]), (Vec3 *) (&b36), (Vec3 *) b48);
         v12 = &b0;
-        func_01ff832c((struct Unkov003_0218927cY *) 0x400, (struct Unk0206ab00 *) b48, v12, v12);
+        func_01ff832c(0x400, (Vec3 *) b48, (Vec3 *) v12, (Vec3 *) v12);
         v13 = *v4;
         if (v13 != 6 && v13 != 7) {
             v14 = VEC_DotProduct((Vec3 *) v1->mUnk_7f0, (Vec3 *) (&b0));
@@ -73,7 +73,7 @@ void func_01ffb044(s32 a0, struct Unk01ffb044Z *a1, s32 a2) {
             v16 = (s32) (((s64) v15 * 0x1806 + 0x800) >> 12);
             if (v14 < v16) {
                 v17 = &b0;
-                func_01ff832c((struct Unkov003_0218927cY *) (v16 - v14), (struct Unk0206ab00 *) v1->mUnk_7f0, v17, v17);
+                func_01ff832c(v16 - v14, (Vec3 *) v1->mUnk_7f0, (Vec3 *) v17, (Vec3 *) v17);
             }
             if (a2 == 0) {
                 v18 = VEC_DotProduct((Vec3 *) v1->mUnk_7fc, (Vec3 *) (&b0));
@@ -81,8 +81,7 @@ void func_01ffb044(s32 a0, struct Unk01ffb044Z *a1, s32 a2) {
                 v20 = (s32) (((s64) v19 * 0x19a + 0x800) >> 12);
                 if (v18 < v20) {
                     v21 = &b0;
-                    func_01ff832c((struct Unkov003_0218927cY *) (v20 - v18), (struct Unk0206ab00 *) v1->mUnk_7fc, v21,
-                                  v21);
+                    func_01ff832c(v20 - v18, (Vec3 *) v1->mUnk_7fc, (Vec3 *) v21, (Vec3 *) v21);
                 }
             } else {
                 v22 = VEC_DotProduct((Vec3 *) v1->mUnk_7fc, (Vec3 *) (&b0));
@@ -90,8 +89,7 @@ void func_01ffb044(s32 a0, struct Unk01ffb044Z *a1, s32 a2) {
                 v24 = (s32) (((s64) v23 * 0x19a + 0x800) >> 12);
                 if (v22 > -v24) {
                     v25 = &b0;
-                    func_01ff832c((struct Unkov003_0218927cY *) (-(v22 + v24)), (struct Unk0206ab00 *) v1->mUnk_7fc,
-                                  v25, v25);
+                    func_01ff832c(-(v22 + v24), (Vec3 *) v1->mUnk_7fc, (Vec3 *) v25, (Vec3 *) v25);
                 }
             }
         }

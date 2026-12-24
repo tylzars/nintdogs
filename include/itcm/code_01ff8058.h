@@ -1,9 +1,8 @@
 #pragma once
 
 #include "types.h"
+#include "matrix_4x3_basic_2.h"
 
-struct Unk01ff8058;
-struct Unk01ff8058B;
 struct Unk01ff8894;
 struct Unk01ff8894B;
 struct Unk01ff8980;
@@ -11,7 +10,6 @@ struct Unk01ff9184;
 struct Unk020285d8B;
 struct Unk0206ab00;
 struct Unk0206ccdc;
-struct Unkov003_0218927cY;
 
 struct Unk01ff8894 {
     /* 00 */ s32 mUnk_00;
@@ -40,10 +38,9 @@ struct Unk01ff9184 {
     /* 80c */ s32 mUnk_80c[1];
 };
 
-s32 func_01ff8058(struct Unk0206ab00 *a0, struct Unk01ff8058 *a1, struct Unk01ff8058B *a2);
+void func_01ff8058(Vec3 *a0, MtxFx43 *a1, Vec3 *a2);
 s32 func_01ff810c(void *a0, void *a1, void *a2);
-s32 func_01ff832c(struct Unkov003_0218927cY *a0, struct Unk0206ab00 *a1, struct Unk020285d8B *a2,
-                  struct Unk020285d8B *a3);
+void func_01ff832c(s32 a0, Vec3 *a1, Vec3 *a2, Vec3 *a3);
 s32 func_01ff838c(u8 *a0, void *a1, void *a2, void *a3, s32 a4, s32 a5);
 void func_01ff86bc(void *a0, void *a1, void *a2, s32 a3);
 void func_01ff8894(struct Unk0206ccdc *a0, struct Unk01ff8894 *a1, struct Unk01ff8894B *a2);

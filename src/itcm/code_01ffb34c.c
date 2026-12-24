@@ -275,7 +275,7 @@ void func_01ffb34c(void *a0) {
         p->mUnk_9c = 0;
         p->mUnk_14e = v11->mUnk_20 >> 12;
         data_02137084[p->mUnk_ea](p);
-        func_01ff832c(p->mUnk_250, (void *) &p->mUnk_1a4, (void *) &p->mUnk_260, (void *) &p->mUnk_260);
+        func_01ff832c(p->mUnk_250, (Vec3 *) &p->mUnk_1a4, (Vec3 *) &p->mUnk_260, (Vec3 *) &p->mUnk_260);
         VEC_Add(&p->mUnk_2a0, &p->mUnk_260, &p->mUnk_2a0);
         if (p->mUnk_91c > p->mUnk_920) {
             p->mUnk_91c -= 0xcd;

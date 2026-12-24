@@ -65,11 +65,11 @@ void func_020090bc(struct Unk02027b28 *a0, struct Unk020090bc *a1, struct Unk020
     b0.mUnk_04 = (s32) (((s64) v8 * v6 + 0x800) >> 12);
     b0.mUnk_08 = (s32) (((s64) v9 * v6 + 0x800) >> 12);
     v10 = &b0;
-    func_01ff832c(a3->mUnk_00.mUnk_04, (struct Unk0206ab00 *) (&b12), v10, v10);
+    func_01ff832c(a3->mUnk_00.mUnk_04, (Vec3 *) &b12, (Vec3 *) v10, (Vec3 *) v10);
     v11 = &b0;
-    func_01ff832c(a3->mUnk_00.mUnk_08, (struct Unk0206ab00 *) (&b24), v11, v11);
+    func_01ff832c(a3->mUnk_00.mUnk_08, (Vec3 *) &b24, (Vec3 *) v11, (Vec3 *) v11);
     v12 = &b0;
-    func_01ff832c((struct Unkov003_0218927cY *) func_02028120(a0), (struct Unk0206ab00 *) v12, a2, v12);
+    func_01ff832c(func_02028120(a0), (Vec3 *) v12, (Vec3 *) a2, (Vec3 *) v12);
     if (!a1) {
         return;
     }

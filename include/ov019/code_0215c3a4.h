@@ -3,7 +3,6 @@
 #include "types.h"
 #include "code_02038ce8.h"
 
-struct Unk01ff8058B;
 struct Unkov019_0215ad78;
 struct Unkov019_0215c3a4Z;
 struct Unkov019_0215c88cS;
@@ -61,9 +60,9 @@ struct Unkov019_0215c88cV {
 
 struct Unkov019_0215c88cW {
     /* 00 */ s32 pad_00[6];
-    /* 18 */ struct Unk01ff8058B mUnk_18;
-    /* 24 */ struct Unk01ff8058B mUnk_24;
-    /* 30 */ struct Unk01ff8058B mUnk_30;
+    /* 18 */ Vec3 mUnk_18;
+    /* 24 */ Vec3 mUnk_24;
+    /* 30 */ Vec3 mUnk_30;
 };
 
 struct Unkov019_0215c88c_108 {

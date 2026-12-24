@@ -220,14 +220,11 @@ void func_02117af4(struct Unk021178b0 *a0) {
     b24.mUnk_08 = v9;
     v14 = &b36;
     v14->mUnk_00 = v3->mUnk_1c->mUnk_30;
-    func_01ff832c((struct Unkov003_0218927cY *) 0x4000, (struct Unk0206ab00 *) (&b0), (struct Unk020285d8B *) v14,
-                  (struct Unk020285d8B *) (&a0->mUnk_bc));
+    func_01ff832c(0x4000, (Vec3 *) &b0, (Vec3 *) v14, (Vec3 *) &a0->mUnk_bc);
     v15 = &a0->mUnk_bc;
-    func_01ff832c((struct Unkov003_0218927cY *) (-0x171), (struct Unk0206ab00 *) (&b12), (struct Unk020285d8B *) v15,
-                  (struct Unk020285d8B *) v15);
+    func_01ff832c(-0x171, (Vec3 *) &b12, (Vec3 *) v15, (Vec3 *) v15);
     v16 = &a0->mUnk_bc;
-    func_01ff832c((struct Unkov003_0218927cY *) 0x28f, (struct Unk0206ab00 *) (&b24), (struct Unk020285d8B *) v16,
-                  (struct Unk020285d8B *) v16);
+    func_01ff832c(0x28f, (Vec3 *) &b24, (Vec3 *) v16, (Vec3 *) v16);
     func_02117c60(a0, (struct Unk02117c60Z *) a0->mUnk_c8);
     if (v2 == 0) {
         return;
@@ -310,14 +307,11 @@ void func_02117908(struct Unk021178b0 *a0) {
     b24.mUnk_08 = v9;
     v14 = &b36;
     v14->mUnk_00 = v3->mUnk_1c->mUnk_30;
-    func_01ff832c((struct Unkov003_0218927cY *) 0x4000, (struct Unk0206ab00 *) (&b0), (struct Unk020285d8B *) v14,
-                  (struct Unk020285d8B *) (&a0->mUnk_bc));
+    func_01ff832c(0x4000, (Vec3 *) &b0, (Vec3 *) v14, (Vec3 *) &a0->mUnk_bc);
     v15 = &a0->mUnk_bc;
-    func_01ff832c((struct Unkov003_0218927cY *) (-0x171), (struct Unk0206ab00 *) (&b12), (struct Unk020285d8B *) v15,
-                  (struct Unk020285d8B *) v15);
+    func_01ff832c(-0x171, (Vec3 *) &b12, (Vec3 *) v15, (Vec3 *) v15);
     v16 = &a0->mUnk_bc;
-    func_01ff832c((struct Unkov003_0218927cY *) 0x28f, (struct Unk0206ab00 *) (&b24), (struct Unk020285d8B *) v16,
-                  (struct Unk020285d8B *) v16);
+    func_01ff832c(0x28f, (Vec3 *) &b24, (Vec3 *) v16, (Vec3 *) v16);
     func_02117c60(a0, (struct Unk02117c60Z *) a0->mUnk_c8);
     if (v2 == 0) {
         return;

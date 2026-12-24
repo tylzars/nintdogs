@@ -205,8 +205,7 @@ void func_ov003_0218f8c0(struct Unk02027b28 *a0) {
             func_020dc53c(v6, &b28, a0->mUnk_2dc);
             v7 = &b28;
             VEC_Subtract((Vec3 *) v7, (Vec3 *) a0->mUnk_2dc, (Vec3 *) v7);
-            func_01ff832c((struct Unkov003_0218927cY *) 0x3000, (struct Unk0206ab00 *) (&b28),
-                          (struct Unk020285d8B *) (&b4), (struct Unk020285d8B *) (&a0->mUnk_3b4));
+            func_01ff832c(0x3000, (Vec3 *) &b28, (Vec3 *) &b4, (Vec3 *) &a0->mUnk_3b4);
             a0->mUnk_3b4.mUnk_00.mUnk_00.mUnk_04 = a0->mUnk_3b4.mUnk_00.mUnk_00.mUnk_04 + ((b28.mUnk_04 >> 5) - 0x1400);
             if (VEC_DotProduct((Vec3 *) (&b28), (Vec3 *) (&b16)) > 0) {
                 a0->mUnk_12e = 0xf400;
@@ -434,10 +433,9 @@ void func_ov003_0218f30c(void *a0, s32 a1) {
     v35 = (s64) v32 * v28;
     *(s32 *) ((u8 *) b36 + 8) = (u32) ((s32) v35 + 0x800) >> 0xc | (s32) ((v35 + 0x800) >> 32) << 0x14;
     *(s32 *) ((u8 *) b36 + 4) = v34;
-    func_01ff832c((struct Unkov003_0218927cY *) 0x2008, (struct Unk0206ab00 *) ((s32) b12),
-                  (struct Unk020285d8B *) ((s32) a0 + 0x2c4), (struct Unk020285d8B *) ((s32) a0 + 0x3b4));
+    func_01ff832c(0x2008, (Vec3 *) (s32) b12, (Vec3 *) ((s32) a0 + 0x2c4), (Vec3 *) ((s32) a0 + 0x3b4));
     v36 = (void *) ((s32) a0 + 0x3b4);
-    func_01ff832c((struct Unkov003_0218927cY *) 0x300c, (struct Unk0206ab00 *) ((s32) b24), v36, v36);
+    func_01ff832c(0x300c, (Vec3 *) (s32) b24, (Vec3 *) v36, (Vec3 *) v36);
     v37 = (Vec3 *) ((s32) a0 + 0x3b4);
     VEC_Add((Vec3 *) ((s32) b36), v37, v37);
     if (a1 != 0) {

@@ -24,18 +24,18 @@ void func_ov019_0215dd20(struct Unkov019_0215ad78 *a0) {
         v2->mUnk_20 = v2->mUnk_20 & ~1;
         v2->mUnk_01 = v2->mUnk_01 & ~1;
     }
-    a0->mUnk_3c.mUnk_00 = 0;
-    a0->mUnk_3c.mUnk_04 = 0x6e07;
-    a0->mUnk_3c.mUnk_08 = -0x20000;
-    a0->mUnk_48.mUnk_00 = 0x1000;
-    a0->mUnk_48.mUnk_04 = 0;
-    a0->mUnk_48.mUnk_08 = 0;
-    a0->mUnk_48.mUnk_0c = 0;
-    a0->mUnk_48.mUnk_10 = 0;
-    a0->mUnk_48.mUnk_14 = 0x1000;
-    a0->mUnk_48.mUnk_18 = 0;
-    a0->mUnk_48.mUnk_1c = -0x1000;
-    a0->mUnk_48.mUnk_20 = 0;
+    a0->mUnk_3c.x = 0;
+    a0->mUnk_3c.y = 0x6e07;
+    a0->mUnk_3c.z = -0x20000;
+    a0->mUnk_48.mRows[0].x = 0x1000;
+    a0->mUnk_48.mRows[0].y = 0;
+    a0->mUnk_48.mRows[0].z = 0;
+    a0->mUnk_48.mRows[1].x = 0;
+    a0->mUnk_48.mRows[1].y = 0;
+    a0->mUnk_48.mRows[1].z = 0x1000;
+    a0->mUnk_48.mRows[2].x = 0;
+    a0->mUnk_48.mRows[2].y = -0x1000;
+    a0->mUnk_48.mRows[2].z = 0;
 }
 
 void func_ov019_0215dd1c(void) {}
@@ -85,18 +85,18 @@ void func_ov019_0215dbfc(struct Unkov019_0215ad78 *a0) {
         v2->mUnk_20 = v2->mUnk_20 & ~1;
         v2->mUnk_01 = v2->mUnk_01 & ~1;
     }
-    a0->mUnk_3c.mUnk_00 = 0;
-    a0->mUnk_3c.mUnk_04 = 0x6000;
-    a0->mUnk_3c.mUnk_08 = 0xfffe159f;
-    a0->mUnk_48.mUnk_00 = 0x1000;
-    a0->mUnk_48.mUnk_04 = 0;
-    a0->mUnk_48.mUnk_08 = 0;
-    a0->mUnk_48.mUnk_0c = 0;
-    a0->mUnk_48.mUnk_10 = -0x1000;
-    a0->mUnk_48.mUnk_14 = 0;
-    a0->mUnk_48.mUnk_18 = 0;
-    a0->mUnk_48.mUnk_1c = 0;
-    a0->mUnk_48.mUnk_20 = -0x1000;
+    a0->mUnk_3c.x = 0;
+    a0->mUnk_3c.y = 0x6000;
+    a0->mUnk_3c.z = 0xfffe159f;
+    a0->mUnk_48.mRows[0].x = 0x1000;
+    a0->mUnk_48.mRows[0].y = 0;
+    a0->mUnk_48.mRows[0].z = 0;
+    a0->mUnk_48.mRows[1].x = 0;
+    a0->mUnk_48.mRows[1].y = -0x1000;
+    a0->mUnk_48.mRows[1].z = 0;
+    a0->mUnk_48.mRows[2].x = 0;
+    a0->mUnk_48.mRows[2].y = 0;
+    a0->mUnk_48.mRows[2].z = -0x1000;
 }
 
 void func_ov019_0215dbf8(void) {}

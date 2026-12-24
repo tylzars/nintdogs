@@ -427,8 +427,7 @@ void func_02112cac(struct Unk020a7400 *a0) {
     b12.mUnk_00 = a0->mUnk_b0.mUnk_18.mUnk_0c;
     b12.mUnk_04 = v6;
     b12.mUnk_08 = v5;
-    func_01ff832c((struct Unkov003_0218927cY *) 0xc03, (struct Unk0206ab00 *) (&b12),
-                  (struct Unk020285d8B *) (&a0->mUnk_b0.mUnk_0c), &b0);
+    func_01ff832c(0xc03, (Vec3 *) &b12, (Vec3 *) &a0->mUnk_b0.mUnk_0c, (Vec3 *) &b0);
     v7 = v2->mUnk_04;
     v7->mUnk_20 = b0.mUnk_00 + (*v7->mUnk_18)->mUnk_04;
     v7->mUnk_24 = b0.mUnk_04 + (*v7->mUnk_18)->mUnk_08;

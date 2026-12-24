@@ -126,11 +126,10 @@ s32 func_ov003_02185208(struct Unk0200cf88 *a0, s32 a1, s32 a2) {
     v2 = (void *) ((u8 *) a0 + (v1 + 0x30c));
     v3 = &b0;
     v3->mUnk_00 = data_02159e94->mUnk_1c->mUnk_48;
-    func_01ff832c((struct Unkov003_0218927cY *) (-0x400), (struct Unk0206ab00 *) v3, v2, (struct Unk020285d8B *) b12);
+    func_01ff832c(-0x400, (Vec3 *) v3, (Vec3 *) v2, (Vec3 *) b12);
     func_020dc53c(data_0214da80, (u8 *) a0 + (v1 + 0x3f0), b12);
     v4 = func_02028120((struct Unk02027b28 *) a0);
-    func_01ff832c((struct Unkov003_0218927cY *) ((s32) (((s64) v4 * -0x300c + 0x800) >> 12)),
-                  (struct Unk0206ab00 *) (&b0), (struct Unk020285d8B *) (&a0->mUnk_2a0), (struct Unk020285d8B *) b12);
+    func_01ff832c((s32) (((s64) v4 * -0x300c + 0x800) >> 12), (Vec3 *) &b0, (Vec3 *) &a0->mUnk_2a0, (Vec3 *) b12);
     func_020dc53c(data_0214da80, &a0->mUnk_278, b12);
     func_02039128((struct Unk02024f08 *) a0);
     if (a1 <= 4) {

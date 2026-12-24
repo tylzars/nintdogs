@@ -288,8 +288,7 @@ void func_ov003_02189794(struct Unk0200cf88 *a0) {
     v5 = &b24;
     v6 = &a0->mUnk_3b4;
     v5->mUnk_00 = data_02159e94->mUnk_1c->mUnk_30;
-    func_01ff832c((struct Unkov003_0218927cY *) 0x3000, (struct Unk0206ab00 *) (&b12), (struct Unk020285d8B *) v5,
-                  (struct Unk020285d8B *) v6);
+    func_01ff832c(0x3000, (Vec3 *) &b12, (Vec3 *) v5, (Vec3 *) v6);
     a0->mUnk_3b4.mUnk_00.mUnk_00.mUnk_04 = a0->mUnk_3b4.mUnk_00.mUnk_00.mUnk_04 + (b12.mUnk_04 * 3 - 0x5000);
     if (VEC_DotProduct((Vec3 *) (&b12), (Vec3 *) (&b0)) > 0) {
         a0->mUnk_12e = 0xf400;

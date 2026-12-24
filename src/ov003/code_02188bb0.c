@@ -58,7 +58,7 @@ void func_ov003_0218927c(struct Unk02028ec4 *a0, s32 a1, s32 a2, s32 a3, s32 a4)
     s32 v6;
     s32 v7;
     s32 v8;
-    struct Unkov003_0218927cY *v9;
+    s32 v9;
     struct Unkov003_0218927c *v10;
     struct Unkov003_0218927c *v11;
     s32 v12;
@@ -104,19 +104,17 @@ void func_ov003_0218927c(struct Unk02028ec4 *a0, s32 a1, s32 a2, s32 a3, s32 a4)
             *(s32 *) ((u8 *) b0 + 8) = v4;
             *(s32 *) ((u8 *) b12 + 4) = v5;
             *(s32 *) ((u8 *) b12 + 8) = v6;
-            v9 = &(*(struct Unkov003_0218927cX **) ((u8 *) v8 + 0x1c))->mUnk_30;
-            a0->mUnk_3b4 = v9->mUnk_00;
+            a0->mUnk_3b4 = (*(struct Unkov003_0218927cZ **) ((u8 *) v8 + 0x1c))->mUnk_30;
             if (v7 != 0) {
-                v9 = (struct Unkov003_0218927cY *) 0xffffb000;
+                v9 = 0xffffb000;
             }
             v10 = &a0->mUnk_3b4;
             if (v7 == 0) {
-                v9 = (struct Unkov003_0218927cY *) 0x5000;
+                v9 = 0x5000;
             }
-            func_01ff832c(v9, (struct Unk0206ab00 *) b0, (struct Unk020285d8B *) v10, (struct Unk020285d8B *) v10);
+            func_01ff832c(v9, (Vec3 *) b0, (Vec3 *) v10, (Vec3 *) v10);
             v11 = &a0->mUnk_3b4;
-            func_01ff832c((struct Unkov003_0218927cY *) 0x1000, (struct Unk0206ab00 *) b12, (struct Unk020285d8B *) v11,
-                          (struct Unk020285d8B *) v11);
+            func_01ff832c(0x1000, (Vec3 *) b12, (Vec3 *) v11, (Vec3 *) v11);
             if (*(s8 *) ((u8 *) a0 + 0x93) != 0) {
                 v12 = v7 != 0 ? 0x6000 : -0x6000;
                 *(u16 *) ((u8 *) a0 + 0x12e) = v12;

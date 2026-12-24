@@ -274,12 +274,11 @@ void func_02009688(struct Unk02027b28 *a0) {
                                  32)
                               << 0x14;
                     *(struct Unk02009688Z *) ((u8 *) v3) = *(struct Unk02009688Z *) ((u8 *) v24 + 0x30);
-                    func_01ff832c((struct Unkov003_0218927cY *) (v28 * *(s32 *) ((u8 *) v1 + 0x8a8) >> 0xc),
-                                  (struct Unk0206ab00 *) ((s32) b24), v3, v3);
-                    func_01ff832c((struct Unkov003_0218927cY *) (v28 * *(s32 *) ((u8 *) v1 + 0x8ac) >> 0xc),
-                                  (struct Unk0206ab00 *) ((s32) b36), v3, v3);
-                    func_01ff832c((struct Unkov003_0218927cY *) (*(s32 *) ((u8 *) v1 + 0x8b0)),
-                                  (struct Unk0206ab00 *) ((s32) b48), v3, v3);
+                    func_01ff832c(v28 * *(s32 *) ((u8 *) v1 + 0x8a8) >> 0xc, (Vec3 *) (s32) b24, (Vec3 *) v3,
+                                  (Vec3 *) v3);
+                    func_01ff832c(v28 * *(s32 *) ((u8 *) v1 + 0x8ac) >> 0xc, (Vec3 *) (s32) b36, (Vec3 *) v3,
+                                  (Vec3 *) v3);
+                    func_01ff832c(*(s32 *) ((u8 *) v1 + 0x8b0), (Vec3 *) (s32) b48, (Vec3 *) v3, (Vec3 *) v3);
                     v29 = *(s32 *) ((u8 *) a0 + (v2 << 2) + 0x8fc);
                     *(s32 *) ((u8 *) v29 + 0x20) =
                         *(s32 *) ((u8 *) b60) + *(s32 *) ((u8 *) *(s32 *) ((u8 *) *(s32 *) ((u8 *) v29 + 0x18)) + 4);
@@ -331,10 +330,9 @@ void func_02009688(struct Unk02027b28 *a0) {
                 v37 = *(s32 *) ((u8 *) a0 + 0x1ac);
                 v38 = (s64) v37 * v30;
                 *(s32 *) ((u8 *) b72 + 8) = (u32) ((s32) v38 + 0x800) >> 0xc | (s32) ((v38 + 0x800) >> 32) << 0x14;
-                func_01ff832c((struct Unkov003_0218927cY *) (*(s32 *) ((u8 *) v1 + 0x858)), v34, v36, v36);
+                func_01ff832c(*(s32 *) ((u8 *) v1 + 0x858), (Vec3 *) v34, (Vec3 *) v36, (Vec3 *) v36);
                 v39 = (void *) ((s32) b72);
-                func_01ff832c((struct Unkov003_0218927cY *) (*(s32 *) ((u8 *) v1 + 0x85c)),
-                              (struct Unk0206ab00 *) ((s32) a0 + 0x18c), v39, v39);
+                func_01ff832c(*(s32 *) ((u8 *) v1 + 0x85c), (Vec3 *) ((s32) a0 + 0x18c), (Vec3 *) v39, (Vec3 *) v39);
                 v40 = *(s32 *) ((u8 *) b72 + 4);
                 *(u16 *) ((u8 *) b16) = *(s32 *) ((u8 *) b72);
                 v41 = *(s32 *) ((u8 *) b72 + 8);

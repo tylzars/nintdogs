@@ -445,7 +445,6 @@ void func_02115084(struct Unk02115084Y *a0, void *a1, s32 a2) {
     v43 = b8.mUnk_08;
     b56.mUnk_04 = v42 + (s32) (((s64) v3 * v40 + 0x800) >> 12);
     b56.mUnk_08 = v43 + (s32) (((s64) v3 * v41 + 0x800) >> 12);
-    func_01ff832c((struct Unkov003_0218927cY *) ((s32) ((((s64) v15 << 0xb) + 0x800) >> 12)),
-                  (struct Unk0206ab00 *) (&b32), &b56, (struct Unk020285d8B *) (&b68));
+    func_01ff832c((s32) ((((s64) v15 << 0xb) + 0x800) >> 12), (Vec3 *) &b32, (Vec3 *) &b56, (Vec3 *) &b68);
     v1->mUnk_00 = b68.mUnk_00;
 }

@@ -87,8 +87,7 @@ void func_01ffa10c(s32 a0, struct Unk0206ccdc *a1) {
                     v9 = func_02028120((struct Unk02027b28 *) v1);
                     if (v8 < v9) {
                         v10 = &b56;
-                        func_01ff832c((struct Unkov003_0218927cY *) (v9 - v8), (struct Unk0206ab00 *) v1->mUnk_1a4, v10,
-                                      v10);
+                        func_01ff832c(v9 - v8, (Vec3 *) v1->mUnk_1a4, (Vec3 *) v10, (Vec3 *) v10);
                     }
                     break;
                 case 4:
@@ -96,8 +95,7 @@ void func_01ffa10c(s32 a0, struct Unk0206ccdc *a1) {
                     v12 = func_02028120((struct Unk02027b28 *) v1) << 2;
                     if (v11 < v12) {
                         v13 = &b56;
-                        func_01ff832c((struct Unkov003_0218927cY *) (v12 - v11), (struct Unk0206ab00 *) v1->mUnk_1a4,
-                                      v13, v13);
+                        func_01ff832c(v12 - v11, (Vec3 *) v1->mUnk_1a4, (Vec3 *) v13, (Vec3 *) v13);
                     }
                     break;
                 case 5:
@@ -105,15 +103,13 @@ void func_01ffa10c(s32 a0, struct Unk0206ccdc *a1) {
                     v15 = func_02028120((struct Unk02027b28 *) v1);
                     if (v14 < v15) {
                         v16 = &b56;
-                        func_01ff832c((struct Unkov003_0218927cY *) (v15 - v14), (struct Unk0206ab00 *) v1->mUnk_18c,
-                                      v16, v16);
+                        func_01ff832c(v15 - v14, (Vec3 *) v1->mUnk_18c, (Vec3 *) v16, (Vec3 *) v16);
                     }
                     v17 = VEC_DotProduct((Vec3 *) v1->mUnk_1a4, (Vec3 *) (&b56));
                     v18 = func_02028120((struct Unk02027b28 *) v1) << 2;
                     if (v17 < v18) {
                         v19 = &b56;
-                        func_01ff832c((struct Unkov003_0218927cY *) (v18 - v17), (struct Unk0206ab00 *) v1->mUnk_1a4,
-                                      v19, v19);
+                        func_01ff832c(v18 - v17, (Vec3 *) v1->mUnk_1a4, (Vec3 *) v19, (Vec3 *) v19);
                     }
                     break;
                 case 6:
@@ -121,29 +117,27 @@ void func_01ffa10c(s32 a0, struct Unk0206ccdc *a1) {
                     v21 = func_02028120((struct Unk02027b28 *) v1);
                     if (v20 > -v21) {
                         v22 = &b56;
-                        func_01ff832c((struct Unkov003_0218927cY *) (-(v20 + v21)), (struct Unk0206ab00 *) v1->mUnk_18c,
-                                      v22, v22);
+                        func_01ff832c(-(v20 + v21), (Vec3 *) v1->mUnk_18c, (Vec3 *) v22, (Vec3 *) v22);
                     }
                     v23 = VEC_DotProduct((Vec3 *) v1->mUnk_1a4, (Vec3 *) (&b56));
                     v24 = func_02028120((struct Unk02027b28 *) v1) << 2;
                     if (v23 < v24) {
                         v25 = &b56;
-                        func_01ff832c((struct Unkov003_0218927cY *) (v24 - v23), (struct Unk0206ab00 *) v1->mUnk_1a4,
-                                      v25, v25);
+                        func_01ff832c(v24 - v23, (Vec3 *) v1->mUnk_1a4, (Vec3 *) v25, (Vec3 *) v25);
                     }
                     break;
                 case 1:
                     if (func_02009ea8((struct Unk02009ea8 *) v1->mUnk_18c, (struct Unk0206ab00 *) (&b56)) != 0) {
                         v26 = &b56;
-                        func_01ff832c((struct Unkov003_0218927cY *) (func_02028120((struct Unk02027b28 *) v1) << 3),
-                                      (struct Unk0206ab00 *) v1->mUnk_18c, v26, v26);
+                        func_01ff832c(func_02028120((struct Unk02027b28 *) v1) << 3, (Vec3 *) v1->mUnk_18c,
+                                      (Vec3 *) v26, (Vec3 *) v26);
                     }
                     break;
                 case 2:
                     if (func_02009ea8((struct Unk02009ea8 *) v1->mUnk_18c, (struct Unk0206ab00 *) (&b56)) == 0) {
                         v27 = &b56;
-                        func_01ff832c((struct Unkov003_0218927cY *) (-(func_02028120((struct Unk02027b28 *) v1) << 3)),
-                                      (struct Unk0206ab00 *) v1->mUnk_18c, v27, v27);
+                        func_01ff832c(-(func_02028120((struct Unk02027b28 *) v1) << 3), (Vec3 *) v1->mUnk_18c,
+                                      (Vec3 *) v27, (Vec3 *) v27);
                     }
                     break;
             }

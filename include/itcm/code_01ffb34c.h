@@ -104,11 +104,11 @@ struct Unk01ffb34c {
     /* 204 */ Vec3 mUnk_204;
     /* 210 */ u8 mUnk_210[36];
     /* 234 */ Vec3 mUnk_234;
-    /* 240 */ void *mUnk_240;
+    /* 240 */ s32 mUnk_240;
     /* 244 */ s32 mUnk_244;
     /* 248 */ s32 mUnk_248;
     /* 24c */ s32 mUnk_24c;
-    /* 250 */ void *mUnk_250;
+    /* 250 */ s32 mUnk_250;
     /* 254 */ s32 mUnk_254;
     /* 258 */ s32 mUnk_258;
     /* 25c */ s32 mUnk_25c;

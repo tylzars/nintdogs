@@ -89,8 +89,7 @@ void func_0204dd00(struct Unk0200cf88 *a0, void *a1, s32 a2, s32 a3, s32 a4) {
                 a0->mUnk_260.mUnk_00.mUnk_00.mUnk_08 += func_0204dd00_inline(v2, 0x29);
             }
             func_02039128((struct Unk02024f08 *) a0);
-            func_01ff832c((struct Unkov003_0218927cY *) -0x4000, (struct Unk0206ab00 *) &b2,
-                          (struct Unk020285d8B *) &a0->mUnk_2a0, (struct Unk020285d8B *) &a0->mUnk_278);
+            func_01ff832c(-0x4000, &b2, (Vec3 *) &a0->mUnk_2a0, (Vec3 *) &a0->mUnk_278);
             func_02037130((struct Unk02037130 *) a0, 0x300);
             if (v3 > func_02028114(a0) * 25) {
                 func_0203e5ac((struct Unk0202644c *) a0, 0, 0x12);

@@ -43,7 +43,7 @@ void func_020ae5b4(struct Unk020aef68 *a0) {
     v2 = func_02044980(a0->mUnk_9c);
     v3 = func_01ffdb08(a0->mUnk_98);
     if (v2 != 0) {
-        func_020a80bc(a0, &b0, (struct Unkov003_0218927cY *) 0xb000);
+        func_020a80bc(a0, &b0, 0xb000);
         if (a0->mUnk_90 == 2) {
             v1->mUnk_00 = b0.mUnk_00;
             if (func_020dc3d4(v2, v1, 0x4000) != 0) {
@@ -69,14 +69,13 @@ void func_020ae5b4(struct Unk020aef68 *a0) {
         v1->mUnk_100 = 0;
         v1->mUnk_104 = 0;
     } else {
-        func_020a80bc(a0, b12, (struct Unkov003_0218927cY *) 0x1a000);
+        func_020a80bc(a0, b12, 0x1a000);
         v4 = NNS_G3dGlb.mUnk_58;
         v5 = NNS_G3dGlb.mUnk_64;
         b24.mUnk_00 = NNS_G3dGlb.mUnk_4c;
         b24.mUnk_04 = v4;
         b24.mUnk_08 = v5;
-        func_01ff832c((struct Unkov003_0218927cY *) 0x3000, (struct Unk0206ab00 *) (&b24), (struct Unk020285d8B *) b12,
-                      &v1->mUnk_78);
+        func_01ff832c(0x3000, (Vec3 *) &b24, (Vec3 *) b12, (Vec3 *) &v1->mUnk_78);
         v1->mUnk_78.mUnk_04 = 0;
         v1->mUnk_fc = 0;
         v1->mUnk_100 = 0;

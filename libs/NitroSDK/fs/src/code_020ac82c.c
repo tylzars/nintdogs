@@ -29,7 +29,7 @@ void func_020acc6c(struct Unk020abcfc *a0) {
     struct Unk020285d8B *v10;
     s32 v11;
     s32 v12;
-    struct Unkov003_0218927cY *v13;
+    s32 v13;
     struct Unk020285d8B *v14;
     s32 v15;
     s32 v16;
@@ -71,11 +71,11 @@ void func_020acc6c(struct Unk020abcfc *a0) {
     v10 = &b0;
     v11 = a0->mUnk_b0.mUnk_18.mUnk_14;
     v12 = a0->mUnk_b0.mUnk_18.mUnk_10;
-    v13 = (struct Unkov003_0218927cY *) (-data_0213ea68);
+    v13 = (-data_0213ea68);
     b0.mUnk_00 = a0->mUnk_b0.mUnk_18.mUnk_0c;
     b0.mUnk_04 = v12;
     b0.mUnk_08 = v11;
-    func_01ff832c(v13, &a0->mUnk_b0, v10, v10);
+    func_01ff832c(v13, (Vec3 *) &a0->mUnk_b0, (Vec3 *) v10, (Vec3 *) v10);
     v14 = &b0;
     func_02006a20(v14, v14);
     v15 = b0.mUnk_08;
@@ -193,7 +193,7 @@ void func_020ac97c(struct Unk020abcfc *a0) {
     b0.mUnk_08 = v14;
     MTX_RotY43_(b12, v15, v16);
     v18 = &b0;
-    func_01ff8058((struct Unk0206ab00 *) v18, (struct Unk01ff8058 *) b12, (struct Unk01ff8058B *) v18);
+    func_01ff8058((Vec3 *) v18, (MtxFx43 *) b12, (Vec3 *) v18);
     v19 = b0.mUnk_00;
     v20 = b0.mUnk_08;
     v21 = &b0;

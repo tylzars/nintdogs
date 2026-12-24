@@ -198,32 +198,26 @@ void func_0204d5d4(struct Unk0204d5d4 *a0, struct Unk0200cf88 *a1) {
         case 0:
             func_02027644((struct Unk02027644Y *) a1, (struct Unk02027644X *) (&a0->mUnk_3b4));
             v2 = &a0->mUnk_3b4;
-            func_01ff832c((struct Unkov003_0218927cY *) 0x6000, (struct Unk0206ab00 *) a0->mUnk_18c,
-                          (struct Unk020285d8B *) v2, (struct Unk020285d8B *) v2);
+            func_01ff832c(0x6000, (Vec3 *) a0->mUnk_18c, (Vec3 *) v2, (Vec3 *) v2);
             break;
         case 1:
             func_02027644((struct Unk02027644Y *) a1, (struct Unk02027644X *) (&a0->mUnk_3b4));
             v3 = &a0->mUnk_3b4;
-            func_01ff832c((struct Unkov003_0218927cY *) (-0x6000), (struct Unk0206ab00 *) a0->mUnk_18c,
-                          (struct Unk020285d8B *) v3, (struct Unk020285d8B *) v3);
+            func_01ff832c(-0x6000, (Vec3 *) a0->mUnk_18c, (Vec3 *) v3, (Vec3 *) v3);
             break;
         case 2:
             func_02027644((struct Unk02027644Y *) a1, (struct Unk02027644X *) (&a0->mUnk_3b4));
             v4 = &a0->mUnk_3b4;
-            func_01ff832c((struct Unkov003_0218927cY *) (-0x3000), &a0->mUnk_198, (struct Unk020285d8B *) v4,
-                          (struct Unk020285d8B *) v4);
+            func_01ff832c(-0x3000, (Vec3 *) &a0->mUnk_198, (Vec3 *) v4, (Vec3 *) v4);
             v5 = &a0->mUnk_3b4;
-            func_01ff832c((struct Unkov003_0218927cY *) 0x6000, (struct Unk0206ab00 *) a0->mUnk_18c,
-                          (struct Unk020285d8B *) v5, (struct Unk020285d8B *) v5);
+            func_01ff832c(0x6000, (Vec3 *) a0->mUnk_18c, (Vec3 *) v5, (Vec3 *) v5);
             break;
         case 3:
             func_02027644((struct Unk02027644Y *) a1, (struct Unk02027644X *) (&a0->mUnk_3b4));
             v6 = &a0->mUnk_3b4;
-            func_01ff832c((struct Unkov003_0218927cY *) (-0x3000), &a0->mUnk_198, (struct Unk020285d8B *) v6,
-                          (struct Unk020285d8B *) v6);
+            func_01ff832c(-0x3000, (Vec3 *) &a0->mUnk_198, (Vec3 *) v6, (Vec3 *) v6);
             v7 = &a0->mUnk_3b4;
-            func_01ff832c((struct Unkov003_0218927cY *) (-0x6000), (struct Unk0206ab00 *) a0->mUnk_18c,
-                          (struct Unk020285d8B *) v7, (struct Unk020285d8B *) v7);
+            func_01ff832c(-0x6000, (Vec3 *) a0->mUnk_18c, (Vec3 *) v7, (Vec3 *) v7);
             break;
     }
     v8 = data_0214da84;

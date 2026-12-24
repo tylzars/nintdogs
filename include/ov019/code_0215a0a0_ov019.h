@@ -1,12 +1,12 @@
 #pragma once
 
 #include "types.h"
+#include "matrix_4x3_basic_2.h"
 #include "code_020073e4.h"
 #include "code_020080c8.h"
 #include "code_02038ce8.h"
 #include "code_020748c0.h"
 
-struct Unk01ff8058;
 struct Unk020285d8B;
 struct Unk021249c8;
 struct Unk021399dc;
@@ -196,7 +196,7 @@ struct Unkov019_0215b1dc {
     /* 3c */ s32 mUnk_3c;
     /* 40 */ s32 mUnk_40;
     /* 44 */ s32 mUnk_44;
-    /* 48 */ struct Unk01ff8058 mUnk_48;
+    /* 48 */ MtxFx43 mUnk_48;
     /* 78 */ struct Unk021249c8 *mUnk_78[12];
     /* a8 */ struct Unk021249c8 *mUnk_a8;
     /* ac */ struct Unkov019_0215c3a4B *mUnk_ac;

@@ -14,7 +14,6 @@ struct Unk020a99c0B;
 struct Unk020a99c0Z;
 struct Unk020dc250;
 struct Unk021399dc;
-struct Unkov003_0218927cY;
 
 struct Unk020a9734W {
     /* 0 */ s32 mUnk_00;
@@ -62,4 +61,4 @@ void func_020a98a0(struct Unk0206ab00 *a0, struct Unk0206ab00 *a1, struct Unk020
                    s32 a6, s32 a7, struct Unk020285d8B *a8);
 void func_020a9968(struct Unk020dc250 *a0, s32 *a1, s32 *a2);
 void func_020a99c0(s32 a0, Vec3 *a1, struct Unk020a99c0 *a2, struct Unk020a99c0B *a3, struct Unk0206ab00 *a4);
-struct Unkov003_0218927cY *func_020a9a80(void);
+s32 func_020a9a80(void);

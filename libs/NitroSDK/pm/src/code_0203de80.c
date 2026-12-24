@@ -227,7 +227,7 @@ void func_0203e1d4(void *a0) {
             v7 = (struct Unk0206ab00 *) ((s32) b12);
             *(struct Unk0203e1d4Z *) ((u8 *) v7) =
                 *(struct Unk0203e1d4Z *) ((u8 *) data_0213aa58 + *(u16 *) ((u8 *) *(s32 *) ((u8 *) v2 + 0x9e8)) * 0x64);
-            func_01ff8058(v7, (struct Unk01ff8058 *) ((s32) a0 + 0x3c), (struct Unk01ff8058B *) ((s32) a0 + 0x30));
+            func_01ff8058((Vec3 *) v7, (MtxFx43 *) ((s32) a0 + 0x3c), (Vec3 *) ((s32) a0 + 0x30));
             *(s32 *) ((u8 *) a0 + 0x60) = 0;
             *(s32 *) ((u8 *) a0 + 0x64) = 0;
             *(s32 *) ((u8 *) a0 + 0x68) = 0;

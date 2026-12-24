@@ -176,7 +176,7 @@ void func_ov005_02163d34(struct Unk020b2748 *a0) {
     v4 = VEC_Distance((Vec3 *) v3, (Vec3 *) b12);
     v5 = data_ov005_02165f1c;
     v6 = func_02028120(v2);
-    func_020b2748(a0, (struct Unkov003_0218927cY *) (v4 - (s32) (((s64) v5 * v6 + 0x800) >> 12)));
+    func_020b2748(a0, v4 - (s32) (((s64) v5 * v6 + 0x800) >> 12));
     b24.mUnk_00 = data_ov005_02165f20.mUnk_00;
     func_020a7fdc(a0, &a0->mUnk_c8);
     func_020c2be8(&a0->mUnk_c8, &b24, 0x2aab);
@@ -237,8 +237,7 @@ void func_ov005_021639d8(struct Unk020b2748 *a0) {
     func_02027658(v2, (struct Unk02027658 *) b24);
     v3 = data_ov005_02165f1c;
     v4 = func_02028120(v2);
-    func_01ff832c((struct Unkov003_0218927cY *) ((s32) (((s64) v3 * v4 + 0x800) >> 12)), (struct Unk0206ab00 *) (&b12),
-                  (struct Unk020285d8B *) b24, (struct Unk020285d8B *) b0);
+    func_01ff832c((s32) (((s64) v3 * v4 + 0x800) >> 12), (Vec3 *) &b12, (Vec3 *) b24, (Vec3 *) b0);
     func_020dc4bc((struct Unk020dc4bc *) func_02044980(0), a0->mUnk_bc, b0, &b12);
     v5 = data_ov005_02165f14;
     v6 = func_02028120((struct Unk02027b28 *) func_01ffdb08(a0->mUnk_214->mUnk_00));
@@ -281,9 +280,8 @@ void func_ov005_021639d8(struct Unk020b2748 *a0) {
                 v16 = &b72;
                 v17 = data_ov005_02165f14;
                 v18 = func_02028120((struct Unk02027b28 *) func_01ffdb08(a0->mUnk_214->mUnk_00));
-                func_01ff832c((struct Unkov003_0218927cY *) ((s32) (((s64) v17 * v18 + 0x800) >> 12)),
-                              (struct Unk0206ab00 *) v16, (struct Unk020285d8B *) a0->mUnk_bc,
-                              (struct Unk020285d8B *) v16);
+                func_01ff832c((s32) (((s64) v17 * v18 + 0x800) >> 12), (Vec3 *) v16, (Vec3 *) a0->mUnk_bc,
+                              (Vec3 *) v16);
                 v19 = v1->mUnk_04;
                 v19->mUnk_1c = v19->mUnk_1c & ~2;
                 v20 = v1->mUnk_04;

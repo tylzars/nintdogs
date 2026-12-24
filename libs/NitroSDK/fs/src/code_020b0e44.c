@@ -260,7 +260,7 @@ void func_020b103c(struct Unk020c3b60 *a0, Vec3 *a1, s32 a2, s32 a3) {
     func_020a9624((struct Unk0206ab00 *) (&b0), (struct Unk0206ab00 *) (&b12), v5,
                   (struct Unk0206ab00 *) (&a0->mUnk_b0));
     v16 = &a0->mUnk_b0;
-    func_01ff832c((struct Unkov003_0218927cY *) 0xa4, (struct Unk0206ab00 *) (&b12), v16, v16);
+    func_01ff832c(0xa4, (Vec3 *) &b12, (Vec3 *) v16, (Vec3 *) v16);
     if (a0->mUnk_a0 == 0x3c) {
         a0->mUnk_a0 = 0;
     }

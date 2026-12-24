@@ -191,11 +191,9 @@ void func_ov003_021645e8(struct Unk02025bfc *a0) {
     b12.mUnk_00 = v9;
     b12.mUnk_04 = v10;
     b12.mUnk_08 = v11;
-    func_01ff832c((struct Unkov003_0218927cY *) (v5 * 0x29), (struct Unk0206ab00 *) (&b0),
-                  (struct Unk020285d8B *) (&a0->mUnk_2a0), (struct Unk020285d8B *) (&a0->mUnk_278));
+    func_01ff832c(v5 * 0x29, (Vec3 *) &b0, (Vec3 *) &a0->mUnk_2a0, (Vec3 *) &a0->mUnk_278);
     v12 = &a0->mUnk_278;
-    func_01ff832c((struct Unkov003_0218927cY *) 0xffff0fc4, (struct Unk0206ab00 *) (&b12), (struct Unk020285d8B *) v12,
-                  (struct Unk020285d8B *) v12);
+    func_01ff832c(0xffff0fc4, (Vec3 *) &b12, (Vec3 *) v12, (Vec3 *) v12);
 }
 
 void func_ov003_02164530(struct Unk02025bfc *a0) {

@@ -291,7 +291,7 @@ void func_0210c360(struct Unk0210c360 *a0) {
     b0.mUnk_00 = a0->mUnk_e0;
     b0.mUnk_04 = v11;
     b0.mUnk_08 = v10;
-    func_01ff832c((struct Unkov003_0218927cY *) (v5 >> 8), (struct Unk0206ab00 *) (&b24), v4, v4);
+    func_01ff832c(v5 >> 8, (Vec3 *) &b24, (Vec3 *) v4, (Vec3 *) v4);
     v12 = &b0;
     VEC_Normalize((Vec3 *) v12, (Vec3 *) v12);
     VEC_CrossProduct((Vec3 *) (&b12), (Vec3 *) (&b0), (Vec3 *) (&b24));

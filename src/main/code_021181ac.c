@@ -108,15 +108,15 @@ void func_021181ac(struct Unk021181acC *a0, MtxFx43 *a1) {
         *v4 = *a1;
         v2->mUnk_1c[v3] = 1;
         func_021181ac_inline4(&b1, v4->mRows[3].x, v4->mRows[3].y, v4->mRows[3].z);
-        func_01ff8058((struct Unk0206ab00 *) &b1, (struct Unk01ff8058 *) &v1->mUnk_c8, (struct Unk01ff8058B *) &b1);
+        func_01ff8058(&b1, (MtxFx43 *) &v1->mUnk_c8, &b1);
         VEC_Add(&b1, &v1->mUnk_bc, &v2->mUnk_154[v3]);
         func_021181ac_inline4(&b2, a1->mRows[0].x, a1->mRows[0].y, a1->mRows[0].z);
-        func_01ff8058((struct Unk0206ab00 *) &b2, (struct Unk01ff8058 *) &v1->mUnk_c8, (struct Unk01ff8058B *) &b2);
+        func_01ff8058(&b2, (MtxFx43 *) &v1->mUnk_c8, &b2);
         func_021181ac_inline5(&v2->mUnk_19c[v3], &b2, v2->mUnk_1e4[v3]);
         return;
     }
     func_021181ac_inline4(&b1, a1->mRows[3].x, a1->mRows[3].y, a1->mRows[3].z);
-    func_01ff8058((struct Unk0206ab00 *) &b1, (struct Unk01ff8058 *) &v1->mUnk_c8, (struct Unk01ff8058B *) &b1);
+    func_01ff8058(&b1, (MtxFx43 *) &v1->mUnk_c8, &b1);
     VEC_Add(&b1, &v1->mUnk_bc, &b1);
     b0.mAxes.mElements[0] = v1->mUnk_c8.mAxes.mElements[0];
     b0.mAxes.mElements[1] = v1->mUnk_c8.mAxes.mElements[3];
@@ -159,7 +159,7 @@ void func_021181ac(struct Unk021181acC *a0, MtxFx43 *a1) {
             }
         }
     }
-    func_01ff8058((struct Unk0206ab00 *) &b8, (struct Unk01ff8058 *) &b0, (struct Unk01ff8058B *) &b3);
+    func_01ff8058(&b8, &b0, &b3);
     if (v3 >= 1 && v3 <= 4) {
         v5 = v2->mUnk_1e4[v3];
         func_021181ac_inline7(&b3.y, v5 >> 3);
@@ -222,6 +222,6 @@ void func_021181ac(struct Unk021181acC *a0, MtxFx43 *a1) {
     a1->mRows[2].z = b5.z;
     *v4 = *a1;
     func_021181ac_inline4(&b3, v4->mRows[0].x, v4->mRows[0].y, v4->mRows[0].z);
-    func_01ff8058((struct Unk0206ab00 *) &b3, (struct Unk01ff8058 *) &v1->mUnk_c8, (struct Unk01ff8058B *) &b8);
+    func_01ff8058(&b3, (MtxFx43 *) &v1->mUnk_c8, &b8);
     func_021181ac_inline5(&v2->mUnk_19c[v3], &b8, v2->mUnk_1e4[v3]);
 }

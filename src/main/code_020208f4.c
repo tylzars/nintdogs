@@ -114,18 +114,12 @@ static inline void func_020208f4_inline9(struct Unk02027f7c *v1, struct Unk02020
     v6.z = NNS_G3dGlb.mUnk_6c;
     *v2 = *(struct Unk020208f4Z *) &v1->mUnk_2dc;
     *v3 = *v2;
-    func_01ff832c((struct Unkov003_0218927cY *) data_0214da84->mUnk_73c8, (struct Unk0206ab00 *) &v4,
-                  (struct Unk020285d8B *) v2, (struct Unk020285d8B *) v2);
-    func_01ff832c((struct Unkov003_0218927cY *) data_0214da84->mUnk_73cc, (struct Unk0206ab00 *) &v5,
-                  (struct Unk020285d8B *) v2, (struct Unk020285d8B *) v2);
-    func_01ff832c((struct Unkov003_0218927cY *) data_0214da84->mUnk_73d0, (struct Unk0206ab00 *) &v6,
-                  (struct Unk020285d8B *) v2, (struct Unk020285d8B *) v2);
-    func_01ff832c((struct Unkov003_0218927cY *) data_0214da84->mUnk_73d4, (struct Unk0206ab00 *) &v4,
-                  (struct Unk020285d8B *) v3, (struct Unk020285d8B *) v3);
-    func_01ff832c((struct Unkov003_0218927cY *) data_0214da84->mUnk_73d8, (struct Unk0206ab00 *) &v5,
-                  (struct Unk020285d8B *) v3, (struct Unk020285d8B *) v3);
-    func_01ff832c((struct Unkov003_0218927cY *) data_0214da84->mUnk_73dc, (struct Unk0206ab00 *) &v6,
-                  (struct Unk020285d8B *) v3, (struct Unk020285d8B *) v3);
+    func_01ff832c(data_0214da84->mUnk_73c8, (Vec3 *) &v4, (Vec3 *) v2, (Vec3 *) v2);
+    func_01ff832c(data_0214da84->mUnk_73cc, (Vec3 *) &v5, (Vec3 *) v2, (Vec3 *) v2);
+    func_01ff832c(data_0214da84->mUnk_73d0, (Vec3 *) &v6, (Vec3 *) v2, (Vec3 *) v2);
+    func_01ff832c(data_0214da84->mUnk_73d4, (Vec3 *) &v4, (Vec3 *) v3, (Vec3 *) v3);
+    func_01ff832c(data_0214da84->mUnk_73d8, (Vec3 *) &v5, (Vec3 *) v3, (Vec3 *) v3);
+    func_01ff832c(data_0214da84->mUnk_73dc, (Vec3 *) &v6, (Vec3 *) v3, (Vec3 *) v3);
 }
 
 // non-matching: regs: vec[order] reads of the last loop in r1, r0, r2 vs r0, r2, r1; 17 words differ (first +0xf24)

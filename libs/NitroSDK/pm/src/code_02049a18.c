@@ -354,17 +354,16 @@ void func_02049a18(void *a0) {
         func_02027658(v1, (struct Unk02027658 *) ((s32) b24));
         func_02027608(v1, (struct Unk02027608X *) ((s32) a0 + 0x26c));
         func_02027644(v1, (struct Unk02027644X *) ((s32) a0 + 0x3b4));
-        func_01ff832c((struct Unkov003_0218927cY *) 0x5000, (struct Unk0206ab00 *) ((s32) b0),
-                      (struct Unk020285d8B *) ((s32) a0 + 0x2a0), (struct Unk020285d8B *) ((s32) a0 + 0x278));
+        func_01ff832c(0x5000, (Vec3 *) (s32) b0, (Vec3 *) ((s32) a0 + 0x2a0), (Vec3 *) ((s32) a0 + 0x278));
         if (*(s32 *) ((u8 *) b12) * (*(s32 *) ((u8 *) b24) - *(s32 *) ((u8 *) a0 + 0x2a0)) +
                 *(s32 *) ((u8 *) b12 + 8) * (*(s32 *) ((u8 *) b24 + 8) - *(s32 *) ((u8 *) a0 + 0x2a8)) >
             0) {
             v2 = (void *) ((s32) a0 + 0x278);
-            func_01ff832c((struct Unkov003_0218927cY *) 0x4000, (struct Unk0206ab00 *) ((s32) b12), v2, v2);
+            func_01ff832c(0x4000, (Vec3 *) (s32) b12, (Vec3 *) v2, (Vec3 *) v2);
             v3 = 1;
         } else {
             v4 = (void *) ((s32) a0 + 0x278);
-            func_01ff832c((struct Unkov003_0218927cY *) (-0x4000), (struct Unk0206ab00 *) ((s32) b12), v4, v4);
+            func_01ff832c(-0x4000, (Vec3 *) (s32) b12, (Vec3 *) v4, (Vec3 *) v4);
             v3 = 0;
         }
         v5 = func_02028120(v1);

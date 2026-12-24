@@ -64,12 +64,10 @@ void func_ov005_0215ab98(struct Unk02027b28 *a0, u8 *a1, s32 a2) {
     b12.mUnk_08 = v8;
     b0.mUnk_08 = v5;
     v10 = v9->mUnk_86;
-    func_01ff832c((struct Unkov003_0218927cY *) (func_02028120(a0) * (0x28 - v10 >> 3)), (struct Unk0206ab00 *) (&b0),
-                  (struct Unk020285d8B *) a0->mUnk_2a0, (struct Unk020285d8B *) (&a0->mUnk_3b4));
+    func_01ff832c(func_02028120(a0) * (0x28 - v10 >> 3), (Vec3 *) &b0, (Vec3 *) a0->mUnk_2a0, (Vec3 *) &a0->mUnk_3b4);
     v11 = data_02159e94->mUnk_88;
     v12 = &a0->mUnk_3b4;
-    func_01ff832c((struct Unkov003_0218927cY *) (func_02028120(a0) * (0xa - v11 >> 3)), (struct Unk0206ab00 *) (&b12),
-                  (struct Unk020285d8B *) v12, (struct Unk020285d8B *) v12);
+    func_01ff832c(func_02028120(a0) * (0xa - v11 >> 3), (Vec3 *) &b12, (Vec3 *) v12, (Vec3 *) v12);
     a0->mUnk_488 = a0->mUnk_488 + 1;
     v13 = a0->mUnk_11c;
     if (v13 <= 0x14) {

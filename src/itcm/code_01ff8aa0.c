@@ -75,7 +75,7 @@ void func_01ff9428(s32 a0, struct Unk01ff9428Z *a1, s32 a2) {
     b36.mUnk_04 = 0;
     b36.mUnk_08 = 0;
     func_01ff810c(a1, v1->mUnk_1e0, b48);
-    func_01ff8058((struct Unk0206ab00 *) (&b36), (struct Unk01ff8058 *) b48, &v1->mUnk_2f4[a2]);
+    func_01ff8058((Vec3 *) &b36, (MtxFx43 *) b48, (Vec3 *) &v1->mUnk_2f4[a2]);
 }
 
 void func_01ff9418(s32 a0, struct Unk01ff9600Z *a1) {
@@ -140,7 +140,7 @@ void func_01ff92c0(s32 a0, struct Unk0206ccdc *a1) {
     v1->mUnk_33c = b60.mUnk_24;
     v1->mUnk_340 = v10;
     v1->mUnk_344 = v9;
-    func_01ff8058((struct Unk0206ab00 *) (&b48), (struct Unk01ff8058 *) (&b60), (struct Unk01ff8058B *) v1->mUnk_348);
+    func_01ff8058((Vec3 *) &b48, (MtxFx43 *) &b60, (Vec3 *) v1->mUnk_348);
 }
 
 void func_01ff929c(s32 a0, struct Unk0206ccdc *a1) {
@@ -326,7 +326,7 @@ void func_01ff8e40(s32 a0, struct Unk01ff8e40Z *a1) {
     MI_Copy48B(a1, v1->mUnk_76c);
     b100.mUnk_00 = data_02139a00.mUnk_00;
     func_01ff810c(a1, v1->mUnk_1e0, b112);
-    func_01ff8058((struct Unk0206ab00 *) (&b100), (struct Unk01ff8058 *) b112, (struct Unk01ff8058B *) v1->mUnk_354);
+    func_01ff8058((Vec3 *) &b100, (MtxFx43 *) b112, (Vec3 *) v1->mUnk_354);
     if (func_02027418((struct Unk02027418 *) v1) == 0) {
         func_01ff8894((struct Unk0206ccdc *) a1, (struct Unk01ff8894 *) v1->mUnk_1e0,
                       (struct Unk01ff8894B *) v1->mUnk_360);

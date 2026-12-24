@@ -176,7 +176,7 @@ void func_020c471c(struct Unk020a7400 *a0) {
     struct Unk020c38e4 *v2;
     s32 v3;
     s32 v4;
-    struct Unkov003_0218927cY *v5;
+    s32 v5;
     s32 v6;
     s32 v7;
     struct Unk0215a054 *v8;
@@ -193,7 +193,7 @@ void func_020c471c(struct Unk020a7400 *a0) {
                   (s32(*)()) func_020c48d0, (s32(*)()) func_020c48c4);
     v3 = a0->mUnk_b0.mUnk_18.mUnk_14;
     v4 = a0->mUnk_b0.mUnk_18.mUnk_10;
-    v5 = (struct Unkov003_0218927cY *) (-data_02140c18);
+    v5 = (-data_02140c18);
     b24.mUnk_00 = a0->mUnk_b0.mUnk_18.mUnk_0c;
     b24.mUnk_04 = v4;
     b24.mUnk_08 = v3;
@@ -203,10 +203,9 @@ void func_020c471c(struct Unk020a7400 *a0) {
     v8 = &a0->mUnk_b0.mUnk_0c;
     b36.mUnk_04 = v7;
     b36.mUnk_08 = v6;
-    func_01ff832c(v5, (struct Unk0206ab00 *) (&b24), (struct Unk020285d8B *) v8, (struct Unk020285d8B *) v8);
+    func_01ff832c(v5, (Vec3 *) &b24, (Vec3 *) v8, (Vec3 *) v8);
     v9 = &a0->mUnk_b0.mUnk_0c;
-    func_01ff832c((struct Unkov003_0218927cY *) (-data_02140c14), (struct Unk0206ab00 *) (&b36),
-                  (struct Unk020285d8B *) v9, (struct Unk020285d8B *) v9);
+    func_01ff832c(-data_02140c14, (Vec3 *) &b36, (Vec3 *) v9, (Vec3 *) v9);
     if ((data_02159e94->mUnk_84 & 1) != 0 && data_021555f8->mUnk_24 == 0 && a0->mUnk_8a == 3 && func_02099660() != 0) {
         return;
     }
@@ -305,11 +304,9 @@ void func_020c4408(struct Unk020a7400 *a0) {
             b36.mUnk_00 = a0->mUnk_b0.mUnk_18.mUnk_18;
             b36.mUnk_04 = v7;
             b36.mUnk_08 = v6;
-            func_01ff832c((struct Unkov003_0218927cY *) (-v4), (struct Unk0206ab00 *) (&b24),
-                          (struct Unk020285d8B *) v2, (struct Unk020285d8B *) v2);
+            func_01ff832c(-v4, (Vec3 *) &b24, (Vec3 *) v2, (Vec3 *) v2);
             v8 = &a0->mUnk_b0.mUnk_0c;
-            func_01ff832c((struct Unkov003_0218927cY *) (-data_02140c14), (struct Unk0206ab00 *) (&b36),
-                          (struct Unk020285d8B *) v8, (struct Unk020285d8B *) v8);
+            func_01ff832c(-data_02140c14, (Vec3 *) &b36, (Vec3 *) v8, (Vec3 *) v8);
             return;
         case 3:
             func_020c471c(a0);

@@ -114,7 +114,7 @@ void func_020aaee8(s32 a0, struct Unk020aaee8Z *a1) {
     v17 = b168.mUnk_0c;
     func_020a8ac8((struct Unk021249c8 *) v1, v5, &b0);
     v18 = &b0;
-    func_01ff832c((struct Unkov003_0218927cY *) 0xfffff666, (struct Unk0206ab00 *) (&b12), v18, v18);
+    func_01ff832c(0xfffff666, (Vec3 *) &b12, (Vec3 *) v18, (Vec3 *) v18);
     b36.mUnk_00 = b12.mUnk_00;
     v19 = -b36.mUnk_00.mUnk_04;
     b36.mUnk_00.mUnk_00 = -b36.mUnk_00.mUnk_00;
@@ -272,7 +272,7 @@ void func_020aa940(struct Unk020aa940X *a0) {
             v2 = a0->mUnk_214;
             func_020a7470((struct Unk020a7470 *) a0);
             a0->mUnk_20 = a0->mUnk_20 | 0x10;
-            func_020a80bc(a0, b0, (struct Unkov003_0218927cY *) 0x8000);
+            func_020a80bc(a0, b0, 0x8000);
             func_020bd080(v2, (struct Unk020bd080B *) b0);
             v2->mUnk_1c = 0;
             return;

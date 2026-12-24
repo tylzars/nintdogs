@@ -79,8 +79,8 @@ void func_ov019_0215b510(struct Unkov019_0215ad78 *a0) {
     s16 v1;
     struct Unkov019_0215b1dc *v2;
     s32 v3;
-    struct Unk01ff8058 *v4;
-    struct Unk01ff8058 *v5;
+    MtxFx43 *v4;
+    MtxFx43 *v5;
     struct Unkov019_0215b510Z b0;
 
     v1 = a0->mUnk_1c - 4;
@@ -95,23 +95,23 @@ void func_ov019_0215b510(struct Unkov019_0215ad78 *a0) {
     if (v2) {
         a0->mUnk_48 = v2->mUnk_48;
     }
-    a0->mUnk_48.mUnk_00 = 0x1000;
-    a0->mUnk_48.mUnk_04 = 0;
-    a0->mUnk_48.mUnk_08 = 0;
-    a0->mUnk_48.mUnk_0c = 0;
-    a0->mUnk_48.mUnk_10 = 0;
-    a0->mUnk_48.mUnk_14 = 0x1000;
+    a0->mUnk_48.mRows[0].x = 0x1000;
+    a0->mUnk_48.mRows[0].y = 0;
+    a0->mUnk_48.mRows[0].z = 0;
+    a0->mUnk_48.mRows[1].x = 0;
+    a0->mUnk_48.mRows[1].y = 0;
+    a0->mUnk_48.mRows[1].z = 0x1000;
     v4 = &a0->mUnk_48;
-    a0->mUnk_48.mUnk_18 = 0;
-    a0->mUnk_48.mUnk_1c = -0x1000;
-    a0->mUnk_48.mUnk_20 = 0;
+    a0->mUnk_48.mRows[2].x = 0;
+    a0->mUnk_48.mRows[2].y = -0x1000;
+    a0->mUnk_48.mRows[2].z = 0;
     func_02066fe4(v4, v4);
     v5 = &a0->mUnk_48;
     func_01ff810c(v5, &v2->mUnk_48, v5);
     b0.mUnk_00 = 0;
     b0.mUnk_04 = 0x1000;
     b0.mUnk_08 = 0;
-    func_01ff8058((struct Unk0206ab00 *) (&b0), &a0->mUnk_48, &a0->mUnk_3c);
+    func_01ff8058((Vec3 *) &b0, (MtxFx43 *) &a0->mUnk_48, (Vec3 *) &a0->mUnk_3c);
 }
 
 void func_ov019_0215b4a8(struct Unkov019_0215ad78 *a0) {

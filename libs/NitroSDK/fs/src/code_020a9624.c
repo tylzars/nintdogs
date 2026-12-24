@@ -8,8 +8,8 @@
 #include "code_020681f8.h"
 #include "itcm/code_01ff8058.h"
 
-struct Unkov003_0218927cY *func_020a9a80(void) {
-    return (struct Unkov003_0218927cY *) 0x5000;
+s32 func_020a9a80(void) {
+    return 0x5000;
 }
 
 void func_020a99c0(s32 a0, Vec3 *a1, struct Unk020a99c0 *a2, struct Unk020a99c0B *a3, struct Unk0206ab00 *a4) {
@@ -70,13 +70,13 @@ void func_020a98a0(struct Unk0206ab00 *a0, struct Unk0206ab00 *a1, struct Unk020
     a8->mUnk_00 = 0;
     a8->mUnk_04 = 0;
     a8->mUnk_08 = 0;
-    func_01ff832c((struct Unkov003_0218927cY *) (-(s32) (v1 >> 12)), a0, a8, a8);
+    func_01ff832c(-(s32) (v1 >> 12), (Vec3 *) a0, (Vec3 *) a8, (Vec3 *) a8);
     v2 = a4;
-    func_01ff832c((struct Unkov003_0218927cY *) ((s32) (((s64) a6 * v2 + 0x800) >> 12)), a1, a8, a8);
+    func_01ff832c((s32) (((s64) a6 * v2 + 0x800) >> 12), (Vec3 *) a1, (Vec3 *) a8, (Vec3 *) a8);
     if (v2 < 0) {
         v2 = -(v2 >> 1);
     }
-    func_01ff832c((struct Unkov003_0218927cY *) ((s32) (((s64) a7 * v2 + 0x800) >> 12)), a2, a8, a8);
+    func_01ff832c((s32) (((s64) a7 * v2 + 0x800) >> 12), (Vec3 *) a2, (Vec3 *) a8, (Vec3 *) a8);
 }
 
 // non-matching: frame, regs, order: 19 words differ (first +0x5c)
@@ -119,13 +119,10 @@ void func_020a9734(struct Unk020dc250 *a0, void *a1, s32 a2, s32 a3, s32 a4, str
     a5->mUnk_00.mUnk_00.mUnk_00.mUnk_00 = 0;
     a5->mUnk_00.mUnk_00.mUnk_00.mUnk_04 = 0;
     a5->mUnk_00.mUnk_00.mUnk_00.mUnk_08 = 0;
-    func_01ff832c((struct Unkov003_0218927cY *) (-(s32) (((s64) a2 * v7 + 0x800) >> 12)), (struct Unk0206ab00 *) (&b8),
-                  (struct Unk020285d8B *) a5, (struct Unk020285d8B *) a5);
-    func_01ff832c((struct Unkov003_0218927cY *) ((s32) (((s64) a3 * v6 + 0x800) >> 12)), (struct Unk0206ab00 *) (&b20),
-                  (struct Unk020285d8B *) a5, (struct Unk020285d8B *) a5);
+    func_01ff832c(-(s32) (((s64) a2 * v7 + 0x800) >> 12), (Vec3 *) &b8, (Vec3 *) a5, (Vec3 *) a5);
+    func_01ff832c((s32) (((s64) a3 * v6 + 0x800) >> 12), (Vec3 *) &b20, (Vec3 *) a5, (Vec3 *) a5);
     if (v6 < 0) {
         v6 = -(v6 >> 1);
     }
-    func_01ff832c((struct Unkov003_0218927cY *) ((s32) (((s64) a4 * v6 + 0x800) >> 12)), (struct Unk0206ab00 *) (&b32),
-                  (struct Unk020285d8B *) a5, (struct Unk020285d8B *) a5);
+    func_01ff832c((s32) (((s64) a4 * v6 + 0x800) >> 12), (Vec3 *) &b32, (Vec3 *) a5, (Vec3 *) a5);
 }

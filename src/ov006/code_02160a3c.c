@@ -153,7 +153,7 @@ void func_ov006_02160b20(struct Unkov006_02160a3c *a0) {
     s32 v41;
     s32 v42;
     void *v43;
-    struct Unkov003_0218927cY *v44;
+    s32 v44;
     struct Unk020285d8B *v45;
     s32 v46;
     s32 v47;
@@ -267,16 +267,14 @@ void func_ov006_02160b20(struct Unkov006_02160a3c *a0) {
                         v40->mUnk_00 = (*(struct Unkov006_02160b20X **) ((u8 *) v2 + (v4 << 2) + 0x58))->mUnk_30;
                         VEC_Subtract(v7, (Vec3 *) v40, (Vec3 *) b112);
                         v41 = VEC_DotProduct((Vec3 *) b112, (Vec3 *) b136);
-                        func_01ff832c((struct Unkov003_0218927cY *) v41, (struct Unk0206ab00 *) b136,
-                                      (struct Unk020285d8B *) (&b100), (struct Unk020285d8B *) b88);
+                        func_01ff832c(v41, (Vec3 *) b136, (Vec3 *) &b100, (Vec3 *) b88);
                         VEC_Subtract(v7, (Vec3 *) b88, v9);
                         v42 = VEC_Mag(v9);
                         if (v42 < v29 && v41 > -0x4000 && v41 < 0x4000) {
                             v21 = 1;
                             if (v42 > 0x29) {
                                 VEC_Normalize(v9, (Vec3 *) b148);
-                                func_01ff832c((struct Unkov003_0218927cY *) (-v29), (struct Unk0206ab00 *) b148, v9,
-                                              (struct Unk020285d8B *) b160);
+                                func_01ff832c(-v29, (Vec3 *) b148, (Vec3 *) v9, (Vec3 *) b160);
                                 v43 = b76;
                                 VEC_Add(v43, (Vec3 *) b160, v43);
                             }
@@ -285,12 +283,12 @@ void func_ov006_02160b20(struct Unkov006_02160a3c *a0) {
                     if (v21 != 0) {
                         func_02027540(v1, (struct Unk0206ab00 *) b172);
                         VEC_Add((Vec3 *) v8, (Vec3 *) b76, (Vec3 *) v5);
-                        v44 = (struct Unkov003_0218927cY *) 0x800;
+                        v44 = 0x800;
                         *(s32 *) ((u8 *) v10 + 0x24) = *(s32 *) ((u8 *) b172) >> 1;
                         *(s32 *) ((u8 *) v10 + 0x28) = *(s32 *) ((u8 *) b172 + 4) >> 1;
                         v45 = (struct Unk020285d8B *) v13;
                         *(s32 *) ((u8 *) v10 + 0x2c) = *(s32 *) ((u8 *) b172 + 8) >> 1;
-                        func_01ff832c(v44, (struct Unk0206ab00 *) b76, v45, (struct Unk020285d8B *) v6);
+                        func_01ff832c(v44, (Vec3 *) b76, (Vec3 *) v45, (Vec3 *) v6);
                         v46 = 1;
                         *(s32 *) ((u8 *) v2 + (v4 << 2) + 0x3c) = v46;
                         *(s32 *) ((u8 *) v2 + (v4 << 2) + 4) = v46;

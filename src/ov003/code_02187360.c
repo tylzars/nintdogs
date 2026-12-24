@@ -54,8 +54,7 @@ void func_ov003_02187ea0(struct Unkov003_02187ea0 *a0) {
     v5 = &b32;
     v6 = &a0->mUnk_3b4;
     v5->mUnk_00 = data_02159e94->mUnk_1c->mUnk_30;
-    func_01ff832c((struct Unkov003_0218927cY *) 0x3000, (struct Unk0206ab00 *) b20, (struct Unk020285d8B *) v5,
-                  (struct Unk020285d8B *) v6);
+    func_01ff832c(0x3000, (Vec3 *) b20, (Vec3 *) v5, (Vec3 *) v6);
     a0->mUnk_3b8 = a0->mUnk_3b8 + 0xa000;
     if (VEC_DotProduct((Vec3 *) b20, (Vec3 *) (&b8)) > 0) {
         a0->mUnk_12e = 0x1000;
@@ -88,8 +87,7 @@ void func_ov003_02187db0(struct Unkov003_02187db0 *a0) {
     v5 = &b32;
     v6 = &a0->mUnk_3b4;
     v5->mUnk_00 = data_02159e94->mUnk_1c->mUnk_30;
-    func_01ff832c((struct Unkov003_0218927cY *) 0x3000, (struct Unk0206ab00 *) b20, (struct Unk020285d8B *) v5,
-                  (struct Unk020285d8B *) v6);
+    func_01ff832c(0x3000, (Vec3 *) b20, (Vec3 *) v5, (Vec3 *) v6);
     a0->mUnk_3b8 = a0->mUnk_3b8 + 0xa000;
     if (VEC_DotProduct((Vec3 *) b20, (Vec3 *) (&b8)) > 0) {
         a0->mUnk_12e = 0x1000;

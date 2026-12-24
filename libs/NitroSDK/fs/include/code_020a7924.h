@@ -52,7 +52,6 @@ struct Unk0213e900;
 struct Unk0213eac0;
 struct Unk0214a3d0;
 struct Unk021555fcB;
-struct Unkov003_0218927cY;
 
 struct Unk020a7924 {
     /* 000 */ s32 pad_00[6];
@@ -378,7 +377,7 @@ void func_020a7e64(void);
 void func_020a7e78(struct Unk0207d42cB **a0);
 void func_020a7ea0(struct Unk020a7400 *a0, s32 a1);
 void func_020a7fdc(void *a0, struct Unk020a7fdc *a1);
-void func_020a80bc(void *a0, void *a1, struct Unkov003_0218927cY *a2);
+void func_020a80bc(void *a0, void *a1, s32 a2);
 void func_020a8128(struct Unk020a7400 *a0, void *a1);
 void func_020a8190(struct Unk020a8190 *a0, s32 a1, s32 a2, s32 a3);
 void func_020a826c(struct Unk020a826c *a0, s32 a1, s32 a2, s32 a3);

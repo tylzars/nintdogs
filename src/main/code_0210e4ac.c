@@ -298,7 +298,7 @@ void func_0210e8dc(struct Unk0210de0c *a0) {
         v2->mUnk_04 = 1;
         return;
     }
-    func_020a80bc(a0, &a0->mUnk_bc, (struct Unkov003_0218927cY *) 0x4010);
+    func_020a80bc(a0, &a0->mUnk_bc, 0x4010);
     if (func_020dc448(v1, &a0->mUnk_bc, 0x333) != 0) {
         func_0208b9c8((struct Unk0208b9c8Z *) (&a0->mUnk_190), 5);
         func_020afbf4((struct Unk021249c8 *) a0);

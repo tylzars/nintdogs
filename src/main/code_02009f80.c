@@ -14,8 +14,7 @@ static inline s32 func_02009f80_inline2(s32 a0, s32 a1) {
 }
 
 static inline void func_02009f80_inline3(s32 a0, Vec3 *a1, Vec3 *a2, Vec3 *a3) {
-    func_01ff832c((struct Unkov003_0218927cY *) a0, (struct Unk0206ab00 *) a1, (struct Unk020285d8B *) a2,
-                  (struct Unk020285d8B *) a3);
+    func_01ff832c(a0, a1, a2, a3);
 }
 
 // non-matching: size, frame: 40 bytes smaller (0x690 vs 0x6b8); mov r8, r2 at +0xc vs mov r7, r2; r4 vs str [sp, #4] at

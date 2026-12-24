@@ -192,39 +192,18 @@ void func_01ff86bc(void *a0, void *a1, void *a2, s32 a3) {
 }
 
 // non-matching: sched: 8 words differ (first +0x4)
-s32 func_01ff8058(struct Unk0206ab00 *a0, struct Unk01ff8058 *a1, struct Unk01ff8058B *a2) {
+void func_01ff8058(Vec3 *a0, MtxFx43 *a1, Vec3 *a2) {
     s32 v1;
     s32 v2;
     s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
 
-    v1 = a0->mUnk_00.mUnk_00.mUnk_00.mUnk_04;
-    v2 = a0->mUnk_00.mUnk_00.mUnk_00.mUnk_00;
-    v3 = a1->mUnk_0c;
-    v4 = a0->mUnk_00.mUnk_00.mUnk_00.mUnk_08;
-    v5 = a1->mUnk_00;
-    v6 = a1->mUnk_18;
-    a2->mUnk_00 = (s32) ((((s64) v1 * v3 + (s64) v2 * v5) + (s64) v4 * v6) >> 12);
-    a2->mUnk_00 = a2->mUnk_00 + a1->mUnk_24;
-    v7 = a1->mUnk_10;
-    v8 = a1->mUnk_04;
-    v9 = a1->mUnk_1c;
-    a2->mUnk_04 = (s32) ((((s64) v1 * v7 + (s64) v2 * v8) + (s64) v4 * v9) >> 12);
-    a2->mUnk_04 = a2->mUnk_04 + a1->mUnk_28;
-    v10 = a1->mUnk_14;
-    v11 = a1->mUnk_08;
-    v12 = a1->mUnk_20;
-    a2->mUnk_08 = (s32) ((((s64) v1 * v10 + (s64) v2 * v11) + (s64) v4 * v12) >> 12);
-    v13 = a2->mUnk_08 + a1->mUnk_2c;
-    a2->mUnk_08 = v13;
-    return v13;
+    v1 = a0->x;
+    v2 = a0->y;
+    v3 = a0->z;
+    a2->x = (s32) (((s64) v1 * a1->mRows[0].x + (s64) v2 * a1->mRows[1].x + (s64) v3 * a1->mRows[2].x) >> 12);
+    a2->x += a1->mRows[3].x;
+    a2->y = (s32) (((s64) v1 * a1->mRows[0].y + (s64) v2 * a1->mRows[1].y + (s64) v3 * a1->mRows[2].y) >> 12);
+    a2->y += a1->mRows[3].y;
+    a2->z = (s32) (((s64) v1 * a1->mRows[0].z + (s64) v2 * a1->mRows[1].z + (s64) v3 * a1->mRows[2].z) >> 12);
+    a2->z += a1->mRows[3].z;
 }

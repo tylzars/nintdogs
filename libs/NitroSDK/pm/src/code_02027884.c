@@ -71,8 +71,7 @@ void func_0202818c(struct Unk0202818cW *a0) {
     if (v10 > 0) {
         b0.mUnk_00.mUnk_04 = 0;
         v11 = &a0->mUnk_260;
-        func_01ff832c((struct Unkov003_0218927cY *) (func_02067ca0(v10, v9) >> 6), (struct Unk0206ab00 *) (&b0),
-                      (struct Unk020285d8B *) v11, (struct Unk020285d8B *) v11);
+        func_01ff832c(func_02067ca0(v10, v9) >> 6, (Vec3 *) &b0, (Vec3 *) v11, (Vec3 *) v11);
         v12 = a0->mUnk_f0;
         if (v12 >= 4 && v12 <= 8) {
             v13 = 1;

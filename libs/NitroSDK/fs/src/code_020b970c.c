@@ -90,28 +90,22 @@ void func_020b9d20(struct Unk02155638 *a0, struct Unk020a561c *a1) {
     v7 = data_0214d5fc.mUnk_02;
     if ((u16) (v7 & 0x100) != 0) {
         if ((u16) (v7 & 0x40) != 0) {
-            func_01ff832c((struct Unkov003_0218927cY *) 0x400, (struct Unk0206ab00 *) (&b0), (struct Unk020285d8B *) v2,
-                          (struct Unk020285d8B *) v2);
+            func_01ff832c(0x400, (Vec3 *) &b0, (Vec3 *) v2, (Vec3 *) v2);
         }
         if ((u16) (data_0214d5fc.mUnk_02 & 0x80) != 0) {
-            func_01ff832c((struct Unkov003_0218927cY *) (-0x400), (struct Unk0206ab00 *) (&b0),
-                          (struct Unk020285d8B *) v2, (struct Unk020285d8B *) v2);
+            func_01ff832c(-0x400, (Vec3 *) &b0, (Vec3 *) v2, (Vec3 *) v2);
         }
         if ((u16) (data_0214d5fc.mUnk_02 & 0x20) != 0) {
-            func_01ff832c((struct Unkov003_0218927cY *) 0x400, (struct Unk0206ab00 *) (&b12),
-                          (struct Unk020285d8B *) v2, (struct Unk020285d8B *) v2);
+            func_01ff832c(0x400, (Vec3 *) &b12, (Vec3 *) v2, (Vec3 *) v2);
         }
         if ((u16) (data_0214d5fc.mUnk_02 & 0x10) != 0) {
-            func_01ff832c((struct Unkov003_0218927cY *) (-0x400), (struct Unk0206ab00 *) (&b12),
-                          (struct Unk020285d8B *) v2, (struct Unk020285d8B *) v2);
+            func_01ff832c(-0x400, (Vec3 *) &b12, (Vec3 *) v2, (Vec3 *) v2);
         }
         if ((u16) (data_0214d5fc.mUnk_02 & 0x400) != 0) {
-            func_01ff832c((struct Unkov003_0218927cY *) 0x400, (struct Unk0206ab00 *) (&b24),
-                          (struct Unk020285d8B *) v2, (struct Unk020285d8B *) v2);
+            func_01ff832c(0x400, (Vec3 *) &b24, (Vec3 *) v2, (Vec3 *) v2);
         }
         if ((u16) (data_0214d5fc.mUnk_02 & 0x800) != 0) {
-            func_01ff832c((struct Unkov003_0218927cY *) (-0x400), (struct Unk0206ab00 *) (&b24),
-                          (struct Unk020285d8B *) v2, (struct Unk020285d8B *) v2);
+            func_01ff832c(-0x400, (Vec3 *) &b24, (Vec3 *) v2, (Vec3 *) v2);
         }
     } else {
         if ((u16) (v7 & 0x20) != 0) {

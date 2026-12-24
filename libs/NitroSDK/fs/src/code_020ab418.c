@@ -88,7 +88,7 @@ void func_020abcfc(struct Unk020abcfc *a0) {
             a0->mUnk_a8 = a0->mUnk_a8 + data_0213ea2c;
             return;
         case 2:
-            func_020b2748((struct Unk020b2748 *) a0, (struct Unkov003_0218927cY *) 0x7000);
+            func_020b2748((struct Unk020b2748 *) a0, 0x7000);
             return;
         case 3:
             func_020ac014(a0);

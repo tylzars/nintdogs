@@ -123,8 +123,7 @@ void func_020a826c(struct Unk020a826c *a0, s32 a1, s32 a2, s32 a3) {
         a0->mUnk_b0.mUnk_00.mUnk_00.mUnk_00.mUnk_04 = a3 + (a0->mUnk_b0.mUnk_00.mUnk_00.mUnk_00.mUnk_04 << a2);
         a0->mUnk_b0.mUnk_00.mUnk_00.mUnk_00.mUnk_08 = a0->mUnk_b0.mUnk_00.mUnk_00.mUnk_00.mUnk_08 << a1;
         b48.mUnk_04 = 0;
-        func_01ff832c((struct Unkov003_0218927cY *) 0x333, (struct Unk0206ab00 *) (&b48), (struct Unk020285d8B *) v5,
-                      (struct Unk020285d8B *) v5);
+        func_01ff832c(0x333, (Vec3 *) &b48, (Vec3 *) v5, (Vec3 *) v5);
         return;
     }
     v6 = ((s64) v2 * 0x19a + 0x800);
@@ -173,8 +172,7 @@ void func_020a8190(struct Unk020a8190 *a0, s32 a1, s32 a2, s32 a3) {
     b0.mUnk_00 = v4;
     b0.mUnk_08 = v5;
     b0.mUnk_04 = 0;
-    func_01ff832c((struct Unkov003_0218927cY *) 0x3d7, (struct Unk0206ab00 *) (&b0), (struct Unk020285d8B *) v6,
-                  (struct Unk020285d8B *) v6);
+    func_01ff832c(0x3d7, (Vec3 *) &b0, (Vec3 *) v6, (Vec3 *) v6);
 }
 
 // non-matching: size: 4 bytes smaller (0x64 vs 0x68); 3 words differ (first +0x8)
@@ -191,11 +189,11 @@ void func_020a8128(struct Unk020a7400 *a0, void *a1) {
     v3 = &b12;
     v1->mUnk_00 = v2->mUnk_1c->mUnk_48;
     v3->mUnk_00 = v2->mUnk_1c->mUnk_30;
-    func_01ff832c((struct Unkov003_0218927cY *) 0x5000, (struct Unk0206ab00 *) v1, (struct Unk020285d8B *) v3, a1);
+    func_01ff832c(0x5000, (Vec3 *) v1, (Vec3 *) v3, (Vec3 *) a1);
 }
 
 // non-matching: size: 4 bytes smaller (0x68 vs 0x6c); 3 words differ (first +0x8)
-void func_020a80bc(void *a0, void *a1, struct Unkov003_0218927cY *a2) {
+void func_020a80bc(void *a0, void *a1, s32 a2) {
     struct Unk020a80bcZ *v1;
     struct Unk0203b934_108 *v2;
     struct Unk020a80bcY *v3;
@@ -208,7 +206,7 @@ void func_020a80bc(void *a0, void *a1, struct Unkov003_0218927cY *a2) {
     v3 = &b12;
     v1->mUnk_00 = v2->mUnk_1c->mUnk_48;
     v3->mUnk_00 = v2->mUnk_1c->mUnk_30;
-    func_01ff832c(a2, (struct Unk0206ab00 *) v1, (struct Unk020285d8B *) v3, a1);
+    func_01ff832c(a2, (Vec3 *) v1, (Vec3 *) v3, (Vec3 *) a1);
 }
 
 // non-matching: size, frame: 4 bytes smaller (0xdc vs 0xe0); 13 words differ (first +0x8)

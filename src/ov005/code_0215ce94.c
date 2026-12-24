@@ -118,12 +118,10 @@ void func_ov005_0215d77c(struct Unk02027b28 *a0) {
     b16.mUnk_08 = v5;
     b4.mUnk_00 = v1;
     v7 = v6->mUnk_86;
-    func_01ff832c((struct Unkov003_0218927cY *) (func_02028120(a0) * (v7 - 0x3c >> 3)), (struct Unk0206ab00 *) (&b16),
-                  (struct Unk020285d8B *) a0->mUnk_2a0, (struct Unk020285d8B *) (&a0->mUnk_3b4));
+    func_01ff832c(func_02028120(a0) * (v7 - 0x3c >> 3), (Vec3 *) &b16, (Vec3 *) a0->mUnk_2a0, (Vec3 *) &a0->mUnk_3b4);
     v8 = data_02159e94->mUnk_88;
     v9 = &a0->mUnk_3b4;
-    func_01ff832c((struct Unkov003_0218927cY *) (func_02028120(a0) * (0xa - v8 >> 3)), (struct Unk0206ab00 *) (&b4),
-                  (struct Unk020285d8B *) v9, (struct Unk020285d8B *) v9);
+    func_01ff832c(func_02028120(a0) * (0xa - v8 >> 3), (Vec3 *) &b4, (Vec3 *) v9, (Vec3 *) v9);
     v10 = data_02159e94;
     if ((v10->mUnk_84 & 1) != 0) {
         v11 = v10->mUnk_98;
@@ -169,8 +167,7 @@ void func_ov005_0215d444(struct Unk02027b28 *a0) {
     s32 v2;
     s32 v1;
 
-    func_01ff832c((struct Unkov003_0218927cY *) (func_02028120(a0) << 1), &a0->mUnk_1a4,
-                  (struct Unk020285d8B *) a0->mUnk_2dc, (struct Unk020285d8B *) (&a0->mUnk_3b4));
+    func_01ff832c(func_02028120(a0) << 1, (Vec3 *) &a0->mUnk_1a4, (Vec3 *) a0->mUnk_2dc, (Vec3 *) &a0->mUnk_3b4);
     v1 = func_02028120(a0);
     a0->mUnk_3b4.mUnk_00.mUnk_00.mUnk_04 =
         (a0->mUnk_11e - 0xa) * (s32) ((((s64) v1 << 6) + 0x800) >> 12) + a0->mUnk_3b4.mUnk_00.mUnk_00.mUnk_04;
@@ -399,8 +396,8 @@ void func_ov005_0215ce94(struct Unkov005_0215ce94 *a0) {
                         b28 = v22;
                     }
                     func_01ff89d0((struct Unk0206ab00 *) v23);
-                    func_01ff832c((struct Unkov003_0218927cY *) (func_02028120((struct Unk02027b28 *) a0) << 1),
-                                  (struct Unk0206ab00 *) (&b28), &b160, (struct Unk020285d8B *) a0->mUnk_3f0);
+                    func_01ff832c(func_02028120((struct Unk02027b28 *) a0) << 1, (Vec3 *) &b28, (Vec3 *) &b160,
+                                  (Vec3 *) a0->mUnk_3f0);
                     v24 = data_02159e94->mUnk_88;
                     if (v24 > 0x1e) {
                         a0->mUnk_464 = 2;

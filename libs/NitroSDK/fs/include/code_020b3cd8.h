@@ -33,7 +33,6 @@ struct Unk020b7674Y;
 struct Unk020b7674Z;
 struct Unk020b89fc;
 struct Unk021399dc;
-struct Unkov003_0218927cY;
 
 struct Unk020b3cd8W {
     /* 0 */ s32 pad_00[1];
@@ -202,7 +201,7 @@ extern s32 data_0213ed30;
 extern s32 data_0213ed34;
 extern s32 data_0213ed38;
 extern s32 data_0213ed3c;
-extern struct Unkov003_0218927cY *data_0213eeb8;
+extern s32 data_0213eeb8;
 extern u16 data_0215561c;
 extern u16 data_02155620;
 extern s32 data_02155624;

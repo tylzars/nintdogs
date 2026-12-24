@@ -41,14 +41,14 @@ void func_020af294(struct Unk020a7470 *a0) {
     func_020a7470(a0);
     *(u16 *) ((u8 *) a0 + 0x20) |= 0x10;
     func_02044980(*(s16 *) ((u8 *) a0 + 0x9c));
-    func_020a80bc(a0, b0, (struct Unkov003_0218927cY *) 0x1a000);
+    func_020a80bc(a0, b0, 0x1a000);
     v2 = *(s32 *) ((u8 *) &NNS_G3dGlb + 0x4c);
     *(s32 *) ((u8 *) b12 + 4) = *(s32 *) ((u8 *) &NNS_G3dGlb + 0x58);
     v3 = b12;
     v4 = *(s32 *) ((u8 *) &NNS_G3dGlb + 0x64);
     *(s32 *) ((u8 *) b12) = v2;
     *(s32 *) ((u8 *) b12 + 8) = v4;
-    func_01ff832c((struct Unkov003_0218927cY *) 0x3000, v3, (struct Unk020285d8B *) b0, v3);
+    func_01ff832c(0x3000, (Vec3 *) v3, (Vec3 *) b0, (Vec3 *) v3);
     v5 = 0;
     *(s32 *) ((u8 *) b12 + 4) = v5;
     v6 = v1;
@@ -59,8 +59,8 @@ void func_020af294(struct Unk020a7470 *a0) {
     do {
         VEC_Subtract(v7, v8, v9);
         v11 = v5 << 0xc;
-        func_01ff832c((struct Unkov003_0218927cY *) ((v11 >> 0x1f) + ((s32) ((s64) v11 * 0x2e8ba2e9 >> 32) >> 1)), v9,
-                      v8, (struct Unk020285d8B *) v6);
+        func_01ff832c((v11 >> 0x1f) + ((s32) ((s64) v11 * 0x2e8ba2e9 >> 32) >> 1), (Vec3 *) v9, (Vec3 *) v8,
+                      (Vec3 *) v6);
         *(s32 *) ((u8 *) v6 + 0x84) = v10;
         *(s32 *) ((u8 *) v6 + 0x88) = v10;
         *(s32 *) ((u8 *) v6 + 0x8c) = v10;

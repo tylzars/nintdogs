@@ -66,8 +66,7 @@ s32 func_02036768(struct Unk02027f7c *a0, struct Unk02036768 *a1, struct Unk0203
         case 1:
             v4 = &b0;
             v4->mUnk_00 = a1->mUnk_b0;
-            func_01ff832c((struct Unkov003_0218927cY *) 0xfe00, (struct Unk0206ab00 *) v4, (struct Unk020285d8B *) a2,
-                          (struct Unk020285d8B *) a3);
+            func_01ff832c(0xfe00, (Vec3 *) v4, (Vec3 *) a2, (Vec3 *) a3);
             break;
         case 2:
             v5 = a1->mUnk_98;
@@ -75,8 +74,7 @@ s32 func_02036768(struct Unk02027f7c *a0, struct Unk02036768 *a1, struct Unk0203
             if (v6 && v6 != a0) {
                 v7 = &b12;
                 v7->mUnk_00 = v6->mUnk_260;
-                func_01ff832c((struct Unkov003_0218927cY *) 0xfe00, (struct Unk0206ab00 *) v7,
-                              (struct Unk020285d8B *) a2, (struct Unk020285d8B *) a3);
+                func_01ff832c(0xfe00, (Vec3 *) v7, (Vec3 *) a2, (Vec3 *) a3);
             }
             break;
         default:

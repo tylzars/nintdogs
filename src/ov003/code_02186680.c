@@ -121,12 +121,10 @@ void func_ov003_02186e50(struct Unk0200cf88 *a0, s32 a1, s32 a2) {
     v14 = func_02028120((struct Unk02027b28 *) a0);
     v15 = (s32) (((s64) v14 * 0x19a0 + 0x800) >> 12);
     if (v13 < (s32) (((s64) v15 * v15 + 0x800) >> 12)) {
-        func_01ff832c((struct Unkov003_0218927cY *) func_02067ca0(v15, FX_Sqrt(v13)), (struct Unk0206ab00 *) (&b12),
-                      &a0->mUnk_2dc, v9);
+        func_01ff832c(func_02067ca0(v15, FX_Sqrt(v13)), (Vec3 *) &b12, (Vec3 *) &a0->mUnk_2dc, (Vec3 *) v9);
     }
     v16 = func_02028120((struct Unk02027b28 *) a0);
-    func_01ff832c((struct Unkov003_0218927cY *) ((s32) (((s64) v16 * -0x280a + 0x800) >> 12)),
-                  (struct Unk0206ab00 *) (&b0), (struct Unk020285d8B *) (&a0->mUnk_2a0), &b12);
+    func_01ff832c((s32) (((s64) v16 * -0x280a + 0x800) >> 12), (Vec3 *) &b0, (Vec3 *) &a0->mUnk_2a0, (Vec3 *) &b12);
     func_020dc53c(data_0214da80, &a0->mUnk_3b4, &b12);
     if ((reg_GX_POWCNT & 0x8000) >> 0xf == 0) {
         v17 = func_02028120((struct Unk02027b28 *) a0);

@@ -161,33 +161,27 @@ void func_020b83ec(struct Unk020b777cB *a0, struct Unk020a561c *a1) {
         b28.mUnk_08 = 0;
         if (v4 >> 0x10 != 0) {
             v5 = &a1->mUnk_30.mUnk_0c;
-            func_01ff832c((struct Unkov003_0218927cY *) 0x400, (struct Unk0206ab00 *) (&b4), (struct Unk020285d8B *) v5,
-                          (struct Unk020285d8B *) v5);
+            func_01ff832c(0x400, (Vec3 *) &b4, (Vec3 *) v5, (Vec3 *) v5);
         }
         if ((u16) (data_0214d5fc.mUnk_02 & 0x80) != 0) {
             v6 = &a1->mUnk_30.mUnk_0c;
-            func_01ff832c((struct Unkov003_0218927cY *) (-0x400), (struct Unk0206ab00 *) (&b4),
-                          (struct Unk020285d8B *) v6, (struct Unk020285d8B *) v6);
+            func_01ff832c(-0x400, (Vec3 *) &b4, (Vec3 *) v6, (Vec3 *) v6);
         }
         if ((u16) (data_0214d5fc.mUnk_02 & 0x20) != 0) {
             v7 = &a1->mUnk_30.mUnk_0c;
-            func_01ff832c((struct Unkov003_0218927cY *) 0x400, (struct Unk0206ab00 *) (&b16),
-                          (struct Unk020285d8B *) v7, (struct Unk020285d8B *) v7);
+            func_01ff832c(0x400, (Vec3 *) &b16, (Vec3 *) v7, (Vec3 *) v7);
         }
         if ((u16) (data_0214d5fc.mUnk_02 & 0x10) != 0) {
             v8 = &a1->mUnk_30.mUnk_0c;
-            func_01ff832c((struct Unkov003_0218927cY *) (-0x400), (struct Unk0206ab00 *) (&b16),
-                          (struct Unk020285d8B *) v8, (struct Unk020285d8B *) v8);
+            func_01ff832c(-0x400, (Vec3 *) &b16, (Vec3 *) v8, (Vec3 *) v8);
         }
         if ((u16) (data_0214d5fc.mUnk_02 & 0x400) != 0) {
             v9 = &a1->mUnk_30.mUnk_0c;
-            func_01ff832c((struct Unkov003_0218927cY *) 0x400, (struct Unk0206ab00 *) (&b28),
-                          (struct Unk020285d8B *) v9, (struct Unk020285d8B *) v9);
+            func_01ff832c(0x400, (Vec3 *) &b28, (Vec3 *) v9, (Vec3 *) v9);
         }
         if ((u16) (data_0214d5fc.mUnk_02 & 0x800) != 0) {
             v10 = &a1->mUnk_30.mUnk_0c;
-            func_01ff832c((struct Unkov003_0218927cY *) (-0x400), (struct Unk0206ab00 *) (&b28),
-                          (struct Unk020285d8B *) v10, (struct Unk020285d8B *) v10);
+            func_01ff832c(-0x400, (Vec3 *) &b28, (Vec3 *) v10, (Vec3 *) v10);
         }
     } else {
         if ((u16) (v1 & 0x20) != 0) {

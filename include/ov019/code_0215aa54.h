@@ -1,11 +1,10 @@
 #pragma once
 
 #include "types.h"
+#include "matrix_4x3_basic_2.h"
 #include "code_020073e4.h"
 #include "code_02038ce8.h"
 
-struct Unk01ff8058;
-struct Unk01ff8058B;
 struct Unk0206ab00;
 struct Unk0207d42cB;
 struct Unk020ca3a8;
@@ -213,8 +212,8 @@ struct Unkov019_0215ad78 {
     /* 2a */ u8 pad_2a[0x2];
     /* 2c */ s16 mUnk_2c;
     /* 2e */ u8 pad_2e[0xe];
-    /* 3c */ struct Unk01ff8058B mUnk_3c;
-    /* 48 */ struct Unk01ff8058 mUnk_48;
+    /* 3c */ Vec3 mUnk_3c;
+    /* 48 */ MtxFx43 mUnk_48;
     /* 78 */ struct Unkov019_0215ae78B *mUnk_78;
     /* 7c */ void *mUnk_7c;
     /* 80 */ void *mUnk_80;
@@ -240,8 +239,8 @@ struct Unkov019_0215ad78B {
     /* 24 */ s32 mUnk_24;
     /* 28 */ s32 mUnk_28;
     /* 2c */ s32 mUnk_2c;
-    /* 30 */ struct Unk01ff8058B mUnk_30;
-    /* 3c */ struct Unk01ff8058 mUnk_3c;
+    /* 30 */ Vec3 mUnk_30;
+    /* 3c */ MtxFx43 mUnk_3c;
 };
 
 struct Unkov019_0215ae78B {
@@ -260,7 +259,7 @@ struct Unkov019_0215ae78C {
     /* 20 */ u16 mUnk_20;
     /* 22 */ u8 pad_22[0x2];
     /* 24 */ struct Unkov019_0215ae78D mUnk_24;
-    /* 30 */ struct Unk01ff8058B mUnk_30;
+    /* 30 */ Vec3 mUnk_30;
 };
 
 struct Unkov019_0215ae78Z {

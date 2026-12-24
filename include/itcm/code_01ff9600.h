@@ -4,7 +4,6 @@
 #include "code_02038ce8.h"
 #include "vector_by_matrix_multiply.h"
 
-struct Unk01ff8058B;
 struct Unk01ff9600S;
 struct Unk01ff9600T;
 struct Unk01ff9600U;
@@ -54,7 +53,7 @@ struct Unk01ff9600X {
 };
 
 struct Unk01ff9600W {
-    /* 000 */ struct Unk01ff8058B mUnk_00[11];
+    /* 000 */ Vec3 mUnk_00[11];
     /* 084 */ u8 pad_84[0xb];
     /* 08f */ s8 mUnk_8f[337];
     /* 1e0 */ u8 mUnk_1e0[0x30];

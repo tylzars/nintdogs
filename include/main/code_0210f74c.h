@@ -30,7 +30,6 @@ struct Unk02110104C;
 struct Unk02110104D;
 struct Unk02110104E;
 struct Unk02110104F;
-struct Unkov003_0218927cY;
 
 struct Unk0210f74cT {
     /* 0 */ s32 mUnk_00;
@@ -159,7 +158,7 @@ struct Unk02110104E {
 void func_0210f74c(struct Unk0210f74cX *a0, Vec3 *a1);
 void func_0210f8f8(struct Unk0210f8f8 *a0);
 void func_0210f904(struct Unk0210f904Y *a0, struct Unk0210f904W *a1);
-s32 func_0210fcf4(struct Unk0210f0ac *a0, struct Unkov003_0218927cY *a1);
+s32 func_0210fcf4(struct Unk0210f0ac *a0, s32 a1);
 void func_0210fe08(struct Unk020a7470 *a0);
 void func_0210fe60(struct Unk020a7924 *a0, struct Unk0207d42cB **a1);
 void func_0210fe70(struct Unk020a7924 *a0, struct Unk0207d42cB **a1);

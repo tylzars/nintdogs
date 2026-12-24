@@ -30,8 +30,7 @@ s32 func_0202517c(struct Unk0202517c *a0, s32 a1, s32 a2) {
         a0->mUnk_ac = 0;
     } else {
         v5 = &a0->mUnk_260;
-        func_01ff832c((struct Unkov003_0218927cY *) a2, &a0->mUnk_1a4, (struct Unk020285d8B *) v5,
-                      (struct Unk020285d8B *) v5);
+        func_01ff832c(a2, (Vec3 *) &a0->mUnk_1a4, (Vec3 *) v5, (Vec3 *) v5);
     }
     return 1;
 }
@@ -67,8 +66,7 @@ s32 func_0202507c(struct Unk02025bfc *a0, s32 a1, s32 a2, s32 a3) {
         a0->mUnk_ac = 0;
     } else {
         v8 = &a0->mUnk_260;
-        func_01ff832c((struct Unkov003_0218927cY *) a3, &a0->mUnk_1a4, (struct Unk020285d8B *) v8,
-                      (struct Unk020285d8B *) v8);
+        func_01ff832c(a3, (Vec3 *) &a0->mUnk_1a4, (Vec3 *) v8, (Vec3 *) v8);
     }
     return 1;
 }
@@ -82,8 +80,7 @@ void func_02024fe0(struct Unk0200e890 *a0, s32 a1) {
 
     if (a0->mUnk_ac == 0) {
         v1 = &a0->mUnk_260;
-        func_01ff832c((struct Unkov003_0218927cY *) a1, &a0->mUnk_18c, (struct Unk020285d8B *) v1,
-                      (struct Unk020285d8B *) v1);
+        func_01ff832c(a1, (Vec3 *) &a0->mUnk_18c, (Vec3 *) v1, (Vec3 *) v1);
         return;
     }
     v2 = a0->mUnk_18c.mUnk_00.mUnk_00.mUnk_00.mUnk_00;
@@ -117,8 +114,7 @@ s32 func_02024f08(struct Unk02024f08 *a0, s32 a1, s32 a2) {
         a0->mUnk_ac = 0;
     } else {
         v5 = &a0->mUnk_260;
-        func_01ff832c((struct Unkov003_0218927cY *) a2, &a0->mUnk_18c, (struct Unk020285d8B *) v5,
-                      (struct Unk020285d8B *) v5);
+        func_01ff832c(a2, (Vec3 *) &a0->mUnk_18c, (Vec3 *) v5, (Vec3 *) v5);
     }
     return 1;
 }
@@ -145,8 +141,7 @@ s32 func_02024e30(struct Unk0200e790 *a0, s32 a1, s32 a2) {
         a0->mUnk_ac = 0;
     } else {
         v5 = &a0->mUnk_260;
-        func_01ff832c((struct Unkov003_0218927cY *) a2, &a0->mUnk_18c, (struct Unk020285d8B *) v5,
-                      (struct Unk020285d8B *) v5);
+        func_01ff832c(a2, (Vec3 *) &a0->mUnk_18c, (Vec3 *) v5, (Vec3 *) v5);
     }
     return 1;
 }
@@ -182,8 +177,7 @@ s32 func_02024d30(struct Unk02024d30Z *a0, s32 a1, s32 a2, s32 a3) {
         a0->mUnk_ac = 0;
     } else {
         v8 = &a0->mUnk_260;
-        func_01ff832c((struct Unkov003_0218927cY *) a3, (struct Unk0206ab00 *) (&a0->mUnk_18c),
-                      (struct Unk020285d8B *) v8, (struct Unk020285d8B *) v8);
+        func_01ff832c(a3, (Vec3 *) &a0->mUnk_18c, (Vec3 *) v8, (Vec3 *) v8);
     }
     return 1;
 }

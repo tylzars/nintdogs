@@ -100,8 +100,7 @@ void func_ov003_0217c568(struct Unk0202d3cc *a0) {
             b20.mUnk_00 = NNS_G3dGlb.mUnk_54;
             b20.mUnk_04 = v13;
             b20.mUnk_08 = v14;
-            func_01ff832c((struct Unkov003_0218927cY *) (-0x5000), (struct Unk0206ab00 *) (&b20),
-                          (struct Unk020285d8B *) v12, (struct Unk020285d8B *) v12);
+            func_01ff832c(-0x5000, (Vec3 *) &b20, (Vec3 *) v12, (Vec3 *) v12);
         }
         func_0203910c((s32) a0);
         v15 = func_02037130((struct Unk02037130 *) a0, 0x313);

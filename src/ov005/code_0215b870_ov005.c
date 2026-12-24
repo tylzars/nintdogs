@@ -136,8 +136,7 @@ s32 func_ov005_0215b870(struct Unk02027b28 *a0) {
     }
     if (v4 != 0 && (a0->mUnk_464 = a0->mUnk_464 + 1) <= 0x12c) {
         a0->mUnk_93 = 5;
-        func_01ff832c((struct Unkov003_0218927cY *) (func_02028120(a0) << 2), &a0->mUnk_1a4,
-                      (struct Unk020285d8B *) a0->mUnk_2a0, (struct Unk020285d8B *) (&a0->mUnk_3b4));
+        func_01ff832c(func_02028120(a0) << 2, (Vec3 *) &a0->mUnk_1a4, (Vec3 *) a0->mUnk_2a0, (Vec3 *) &a0->mUnk_3b4);
     } else {
         v5 = a0->mUnk_93;
         switch (v5) {

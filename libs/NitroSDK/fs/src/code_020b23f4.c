@@ -64,8 +64,7 @@ void func_020b2ea8(struct Unk02067cbcB *a0, struct Unk020b89fc *a1) {
     v6 = data_0213ec4c;
     v7 = func_02028120(v1);
     v8 = &a0->mUnk_0c;
-    func_01ff832c((struct Unkov003_0218927cY *) ((s32) (((s64) v7 * v6 + 0x800) >> 12)), (struct Unk0206ab00 *) b0,
-                  (struct Unk020285d8B *) v8, (struct Unk020285d8B *) v8);
+    func_01ff832c((s32) (((s64) v7 * v6 + 0x800) >> 12), (Vec3 *) b0, (Vec3 *) v8, (Vec3 *) v8);
     a0->mUnk_18 = 0;
     a0->mUnk_1c = 0x1000;
     a0->mUnk_20 = 0;
@@ -232,8 +231,7 @@ void func_020b2a54(struct Unk0200cf88 *a0, struct Unk02067cbc *a1) {
     a1->mUnk_00.mUnk_00.mUnk_00.mUnk_04 = a1->mUnk_00.mUnk_00.mUnk_00.mUnk_04 + (s32) (((s64) v2 * v1 + 0x800) >> 12);
     v3 = data_0213ec3c;
     v4 = func_02028120((struct Unk02027b28 *) a0);
-    func_01ff832c((struct Unkov003_0218927cY *) ((s32) (((s64) v4 * v3 + 0x800) >> 12)), (struct Unk0206ab00 *) b0,
-                  (struct Unk020285d8B *) a1, (struct Unk020285d8B *) a1);
+    func_01ff832c((s32) (((s64) v4 * v3 + 0x800) >> 12), (Vec3 *) b0, (Vec3 *) a1, (Vec3 *) a1);
 }
 
 s32 func_020b2a08(void) {
@@ -316,7 +314,7 @@ s32 func_020b2874(void) {
 }
 
 void func_020b27dc(struct Unk020a7400 *a0) {
-    struct Unkov003_0218927cY *v1;
+    s32 v1;
     void *v2;
 
     v1 = func_020a9a80();
@@ -334,7 +332,7 @@ void func_020b27dc(struct Unk020a7400 *a0) {
     func_0208b9c8((struct Unk0208b9c8Z *) (&a0->mUnk_190), 5);
 }
 
-void func_020b2748(struct Unk020b2748 *a0, struct Unkov003_0218927cY *a1) {
+void func_020b2748(struct Unk020b2748 *a0, s32 a1) {
     void *v1;
 
     v1 = func_02044980(0);
@@ -356,8 +354,7 @@ void func_020b26f0(void *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
 }
 
 // non-matching: frame: 11 words differ (first +0x4)
-void func_020b257c(struct Unk020b257c *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6,
-                   struct Unkov003_0218927cY *a7) {
+void func_020b257c(struct Unk020b257c *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
     void *v1;
     s32 v2;
     s32 v3;

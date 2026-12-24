@@ -4,7 +4,6 @@
 #include "code_020073e4.h"
 #include "code_02038ce8.h"
 
-struct Unk01ff8058B;
 struct Unk01ff8e40S;
 struct Unk01ff8e40T;
 struct Unk01ff8e40U;
@@ -169,7 +168,7 @@ struct Unk01ff9428W {
     /* 08f */ s8 mUnk_8f[337];
     /* 1e0 */ u8 mUnk_1e0[0x30];
     /* 210 */ u8 mUnk_210[0xe4];
-    /* 2f4 */ struct Unk01ff8058B mUnk_2f4[27];
+    /* 2f4 */ Vec3 mUnk_2f4[27];
     /* 438 */ s32 mUnk_438[109];
     /* 5ec */ struct Unk01ff9428X mUnk_5ec[21];
     /* 9dc */ s32 pad_9dc[3];

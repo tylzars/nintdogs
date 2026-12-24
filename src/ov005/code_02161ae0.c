@@ -157,8 +157,8 @@ void func_ov005_0216231c(void) {
     v24 = *(s32 *) ((u8 *) &NNS_G3dGlb + 0x68);
     v25 = *(s32 *) ((u8 *) &NNS_G3dGlb + 0x5c);
     v26 = *(s32 *) ((u8 *) &NNS_G3dGlb + 0x50);
-    func_01ff832c((struct Unkov003_0218927cY *) (-0x2000), (struct Unk0206ab00 *) ((s32) b12), v18,
-                  (struct Unk020285d8B *) (*(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_ov005_02165fa4) + 0x84) + 0x30));
+    func_01ff832c(-0x2000, (Vec3 *) (s32) b12, (Vec3 *) v18,
+                  (Vec3 *) (*(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_ov005_02165fa4) + 0x84) + 0x30));
     v27 = *(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_ov005_02165fa4) + 0x84);
     *(s32 *) ((u8 *) v27 + 0x3c) = v23;
     v28 = v27 + 0x3c;
@@ -265,7 +265,7 @@ void func_ov005_02161dec(void *a0, s32 a1, void *a2) {
     s32 v69;
     s64 v70;
     s32 v71;
-    struct Unk01ff8058 *v72;
+    MtxFx43 *v72;
     s64 v73;
     u8 b0[48];
     u8 b48[12];
@@ -302,9 +302,8 @@ void func_ov005_02161dec(void *a0, s32 a1, void *a2) {
             *(s32 *) ((u8 *) b48) = v4;
             v7 = (s64) v6 * v1;
             *(s32 *) ((u8 *) b48 + 4) = v5;
-            func_01ff832c(
-                (struct Unkov003_0218927cY *) ((u32) ((s32) v7 + 0x800) >> 0xc | (s32) ((v7 + 0x800) >> 32) << 0x14),
-                (struct Unk0206ab00 *) ((s32) b48), a2, a2);
+            func_01ff832c((u32) ((s32) v7 + 0x800) >> 0xc | (s32) ((v7 + 0x800) >> 32) << 0x14, (Vec3 *) (s32) b48,
+                          (Vec3 *) a2, (Vec3 *) a2);
             return;
         case 1:
             v8 = func_02028120(a0);
@@ -321,9 +320,8 @@ void func_ov005_02161dec(void *a0, s32 a1, void *a2) {
             *(s32 *) ((u8 *) b108) = v11;
             v14 = (s64) v13 * v8;
             *(s32 *) ((u8 *) b108 + 4) = v12;
-            func_01ff832c(
-                (struct Unkov003_0218927cY *) ((u32) ((s32) v14 + 0x800) >> 0xc | (s32) ((v14 + 0x800) >> 32) << 0x14),
-                (struct Unk0206ab00 *) ((s32) b108), a2, a2);
+            func_01ff832c((u32) ((s32) v14 + 0x800) >> 0xc | (s32) ((v14 + 0x800) >> 32) << 0x14, (Vec3 *) (s32) b108,
+                          (Vec3 *) a2, (Vec3 *) a2);
             return;
         case 2:
             v15 = func_02028120(a0);
@@ -349,21 +347,18 @@ void func_ov005_02161dec(void *a0, s32 a1, void *a2) {
             v24 = *(s32 *) ((u8 *) &data_ov005_02165ea8);
             v25 = (struct Unk0206ab00 *) ((s32) b348);
             v26 = (s64) v24 * v15;
-            func_01ff832c(
-                (struct Unkov003_0218927cY *) ((u32) ((s32) v26 + 0x800) >> 0xc | (s32) ((v26 + 0x800) >> 32) << 0x14),
-                v25, a2, a2);
+            func_01ff832c((u32) ((s32) v26 + 0x800) >> 0xc | (s32) ((v26 + 0x800) >> 32) << 0x14, (Vec3 *) v25,
+                          (Vec3 *) a2, (Vec3 *) a2);
             v27 = *(s32 *) ((u8 *) &data_ov005_02165ea4);
             v28 = (struct Unk0206ab00 *) ((s32) b360);
             v29 = (s64) v27 * v15;
-            func_01ff832c(
-                (struct Unkov003_0218927cY *) ((u32) ((s32) v29 + 0x800) >> 0xc | (s32) ((v29 + 0x800) >> 32) << 0x14),
-                v28, a2, a2);
+            func_01ff832c((u32) ((s32) v29 + 0x800) >> 0xc | (s32) ((v29 + 0x800) >> 32) << 0x14, (Vec3 *) v28,
+                          (Vec3 *) a2, (Vec3 *) a2);
             v30 = *(s32 *) ((u8 *) &data_ov005_02165ea0);
             v31 = (struct Unk0206ab00 *) ((s32) b372);
             v32 = (s64) v30 * v15;
-            func_01ff832c(
-                (struct Unkov003_0218927cY *) ((u32) ((s32) v32 + 0x800) >> 0xc | (s32) ((v32 + 0x800) >> 32) << 0x14),
-                v31, a2, a2);
+            func_01ff832c((u32) ((s32) v32 + 0x800) >> 0xc | (s32) ((v32 + 0x800) >> 32) << 0x14, (Vec3 *) v31,
+                          (Vec3 *) a2, (Vec3 *) a2);
             return;
         case 3:
             v33 = func_02028120(a0);
@@ -389,21 +384,18 @@ void func_ov005_02161dec(void *a0, s32 a1, void *a2) {
             v42 = -*(s32 *) ((u8 *) &data_ov005_02165ea8);
             v43 = (struct Unk0206ab00 *) ((s32) b432);
             v44 = (s64) v42 * v33;
-            func_01ff832c(
-                (struct Unkov003_0218927cY *) ((u32) ((s32) v44 + 0x800) >> 0xc | (s32) ((v44 + 0x800) >> 32) << 0x14),
-                v43, a2, a2);
+            func_01ff832c((u32) ((s32) v44 + 0x800) >> 0xc | (s32) ((v44 + 0x800) >> 32) << 0x14, (Vec3 *) v43,
+                          (Vec3 *) a2, (Vec3 *) a2);
             v45 = *(s32 *) ((u8 *) &data_ov005_02165ea4);
             v46 = (struct Unk0206ab00 *) ((s32) b444);
             v47 = (s64) v45 * v33;
-            func_01ff832c(
-                (struct Unkov003_0218927cY *) ((u32) ((s32) v47 + 0x800) >> 0xc | (s32) ((v47 + 0x800) >> 32) << 0x14),
-                v46, a2, a2);
+            func_01ff832c((u32) ((s32) v47 + 0x800) >> 0xc | (s32) ((v47 + 0x800) >> 32) << 0x14, (Vec3 *) v46,
+                          (Vec3 *) a2, (Vec3 *) a2);
             v48 = *(s32 *) ((u8 *) &data_ov005_02165ea0);
             v49 = (struct Unk0206ab00 *) ((s32) b456);
             v50 = (s64) v48 * v33;
-            func_01ff832c(
-                (struct Unkov003_0218927cY *) ((u32) ((s32) v50 + 0x800) >> 0xc | (s32) ((v50 + 0x800) >> 32) << 0x14),
-                v49, a2, a2);
+            func_01ff832c((u32) ((s32) v50 + 0x800) >> 0xc | (s32) ((v50 + 0x800) >> 32) << 0x14, (Vec3 *) v49,
+                          (Vec3 *) a2, (Vec3 *) a2);
             return;
         case 4:
             v51 = func_02028120(a0);
@@ -417,9 +409,8 @@ void func_ov005_02161dec(void *a0, s32 a1, void *a2) {
             v54 = *(s32 *) ((u8 *) data_ov005_02165eac);
             v55 = (struct Unk0206ab00 *) ((s32) b168);
             v56 = (s64) v54 * v51;
-            func_01ff832c(
-                (struct Unkov003_0218927cY *) ((u32) ((s32) v56 + 0x800) >> 0xc | (s32) ((v56 + 0x800) >> 32) << 0x14),
-                v55, a2, a2);
+            func_01ff832c((u32) ((s32) v56 + 0x800) >> 0xc | (s32) ((v56 + 0x800) >> 32) << 0x14, (Vec3 *) v55,
+                          (Vec3 *) a2, (Vec3 *) a2);
             return;
         case 5:
             v57 = func_02028120(a0);
@@ -433,9 +424,8 @@ void func_ov005_02161dec(void *a0, s32 a1, void *a2) {
             v60 = *(s32 *) ((u8 *) data_ov005_02165eac);
             v61 = (struct Unk0206ab00 *) ((s32) b228);
             v62 = (s64) v60 * v57;
-            func_01ff832c(
-                (struct Unkov003_0218927cY *) ((u32) ((s32) v62 + 0x800) >> 0xc | (s32) ((v62 + 0x800) >> 32) << 0x14),
-                v61, a2, a2);
+            func_01ff832c((u32) ((s32) v62 + 0x800) >> 0xc | (s32) ((v62 + 0x800) >> 32) << 0x14, (Vec3 *) v61,
+                          (Vec3 *) a2, (Vec3 *) a2);
             return;
         case 6:
             v63 = func_02028120(a0);
@@ -456,10 +446,10 @@ void func_ov005_02161dec(void *a0, s32 a1, void *a2) {
             v70 = (s64) v69 * v63;
             *(s32 *) ((u8 *) b288 + 4) = (u32) ((s32) v70 + 0x800) >> 0xc | (s32) ((v70 + 0x800) >> 32) << 0x14;
             v71 = *(s32 *) ((u8 *) b288 + 8);
-            v72 = (struct Unk01ff8058 *) ((s32) b240);
+            v72 = (MtxFx43 *) ((s32) b240);
             v73 = (s64) v71 * v63;
             *(s32 *) ((u8 *) b288 + 8) = (u32) ((s32) v73 + 0x800) >> 0xc | (s32) ((v73 + 0x800) >> 32) << 0x14;
-            func_01ff8058(v66, v72, a2);
+            func_01ff8058((Vec3 *) v66, v72, (Vec3 *) a2);
             return;
         default:
             return;
@@ -515,19 +505,16 @@ void func_ov005_02161c68(void *a0, void *a1, s32 *a2) {
     func_020275cc(a0, (struct Unk020275ccX *) b12);
     v10 = data_ov005_02165ea8;
     v11 = b12;
-    func_01ff832c((struct Unkov003_0218927cY *) ((s32) (((s64) v10 * v1 + 0x800) >> 12)), (struct Unk0206ab00 *) (&b84),
-                  v11, v11);
+    func_01ff832c((s32) (((s64) v10 * v1 + 0x800) >> 12), (Vec3 *) &b84, (Vec3 *) v11, (Vec3 *) v11);
     v12 = data_ov005_02165ea4;
     v13 = b12;
-    func_01ff832c((struct Unkov003_0218927cY *) ((s32) (((s64) v12 * v1 + 0x800) >> 12)), (struct Unk0206ab00 *) (&b96),
-                  v13, v13);
+    func_01ff832c((s32) (((s64) v12 * v1 + 0x800) >> 12), (Vec3 *) &b96, (Vec3 *) v13, (Vec3 *) v13);
     v14 = data_ov005_02165ea0;
     v15 = b12;
-    func_01ff832c((struct Unkov003_0218927cY *) ((s32) (((s64) v14 * v1 + 0x800) >> 12)),
-                  (struct Unk0206ab00 *) (&b108), v15, v15);
+    func_01ff832c((s32) (((s64) v14 * v1 + 0x800) >> 12), (Vec3 *) &b108, (Vec3 *) v15, (Vec3 *) v15);
     func_020275a4(a0, (struct Unk02027590B *) b0);
     VEC_Subtract((Vec3 *) b0, (Vec3 *) b12, (Vec3 *) b24);
-    func_01ff832c((struct Unkov003_0218927cY *) 0x800, (struct Unk0206ab00 *) b24, (struct Unk020285d8B *) b12, a1);
+    func_01ff832c(0x800, (Vec3 *) b24, (Vec3 *) b12, (Vec3 *) a1);
     v16 = data_ov005_02165e8c;
     v17 = func_02028120(a0);
     *a2 = (s32) (((s64) v16 * v17 + 0x800) >> 12);
@@ -582,19 +569,16 @@ void func_ov005_02161ae0(void *a0, void *a1, s32 *a2) {
     func_020275cc(a0, (struct Unk020275ccX *) b12);
     v10 = -data_ov005_02165ea8;
     v11 = b12;
-    func_01ff832c((struct Unkov003_0218927cY *) ((s32) (((s64) v10 * v1 + 0x800) >> 12)), (struct Unk0206ab00 *) (&b84),
-                  v11, v11);
+    func_01ff832c((s32) (((s64) v10 * v1 + 0x800) >> 12), (Vec3 *) &b84, (Vec3 *) v11, (Vec3 *) v11);
     v12 = data_ov005_02165ea4;
     v13 = b12;
-    func_01ff832c((struct Unkov003_0218927cY *) ((s32) (((s64) v12 * v1 + 0x800) >> 12)), (struct Unk0206ab00 *) (&b96),
-                  v13, v13);
+    func_01ff832c((s32) (((s64) v12 * v1 + 0x800) >> 12), (Vec3 *) &b96, (Vec3 *) v13, (Vec3 *) v13);
     v14 = data_ov005_02165ea0;
     v15 = b12;
-    func_01ff832c((struct Unkov003_0218927cY *) ((s32) (((s64) v14 * v1 + 0x800) >> 12)),
-                  (struct Unk0206ab00 *) (&b108), v15, v15);
+    func_01ff832c((s32) (((s64) v14 * v1 + 0x800) >> 12), (Vec3 *) &b108, (Vec3 *) v15, (Vec3 *) v15);
     func_02027590(a0, (struct Unk02027590B *) b0);
     VEC_Subtract((Vec3 *) b0, (Vec3 *) b12, (Vec3 *) b24);
-    func_01ff832c((struct Unkov003_0218927cY *) 0x800, (struct Unk0206ab00 *) b24, (struct Unk020285d8B *) b12, a1);
+    func_01ff832c(0x800, (Vec3 *) b24, (Vec3 *) b12, (Vec3 *) a1);
     v16 = data_ov005_02165e8c;
     v17 = func_02028120(a0);
     *a2 = (s32) (((s64) v16 * v17 + 0x800) >> 12);

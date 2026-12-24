@@ -72,8 +72,7 @@ void func_ov015_0215a8b8(struct Unkov015_0215a8b8Y *a0) {
         VEC_Add((Vec3 *) (&a0->mUnk_30), (Vec3 *) v1, (Vec3 *) v1);
         VEC_Subtract((Vec3 *) (data_ov015_0215ab84 + 0x30), (Vec3 *) (&b12), (Vec3 *) b0);
         v2 = &a0->mUnk_30;
-        func_01ff832c((struct Unkov003_0218927cY *) 0x40, (struct Unk0206ab00 *) b0, (struct Unk020285d8B *) v2,
-                      (struct Unk020285d8B *) v2);
+        func_01ff832c(0x40, (Vec3 *) b0, (Vec3 *) v2, (Vec3 *) v2);
     }
     v3 = data_ov015_0215ab84;
     if (v3 != 0) {
