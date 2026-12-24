@@ -177,7 +177,55 @@ void func_02007c00(void) {
     func_02007c18((struct Unk02007c18Z *) (&data_0214d758), 1);
 }
 
-// non-matching: size, frame: 12 bytes larger (0x19c vs 0x190); 65 words differ (first +0x0)
+void func_02007a74(struct Unk020078e4 *a0) {
+    s32 i;
+    s32 v1;
+    s32 v2;
+    s32 v3;
+    s32 v4;
+
+    if (a0->mUnk_04 == 0) {
+        return;
+    }
+    if (a0->mUnk_04 != 1) {
+        return;
+    }
+    a0->mUnk_06++;
+    if (a0->mUnk_06 <= a0->mUnk_08) {
+        v1 = a0->mUnk_18 * a0->mUnk_06 / a0->mUnk_08;
+        v2 = (s32) (((s64) v1 * v1 + 0x800) >> 12);
+        v3 = v1 >> 12;
+        a0->mUnk_20 = a0->mUnk_1e - v3 < 0 ? 0 : a0->mUnk_1e - v3;
+        a0->mUnk_22 = a0->mUnk_1e + v3 >= 0xc0 ? 0xbf : a0->mUnk_1e + v3;
+        for (i = 0; i < 0xc0; i++) {
+            v4 = (i - a0->mUnk_1e) << 12;
+            v4 = v2 - (s32) (((s64) v4 * v4 + 0x800) >> 12);
+            if (v4 > 0) {
+                v4 = FX_Sqrt(v4);
+                a0->mUnk_24[i] = a0->mUnk_1c - (v4 >> 12);
+                if (a0->mUnk_24[i] < 0) {
+                    a0->mUnk_24[i] = 0;
+                }
+                a0->mUnk_1a4[i] = a0->mUnk_1c + (v4 >> 12);
+                if (a0->mUnk_1a4[i] >= 0x100) {
+                    a0->mUnk_1a4[i] = 0xff;
+                }
+            } else {
+                a0->mUnk_1a4[i] = a0->mUnk_1c;
+                a0->mUnk_24[i] = a0->mUnk_1a4[i];
+            }
+        }
+    } else {
+        a0->mUnk_04 = 2;
+        a0->mUnk_10 = 0;
+        a0->mUnk_14 = 0;
+        reg_GXS_DB_DISPCNT &= ~0xe000;
+        reg_G2S_DB_BLDCNT = 0;
+        reg_GXS_DB_DISPCNT &= ~0x800;
+    }
+}
+
+// non-matching: size, frame: 12 bytes larger (0x19c vs 0x190); 64 words differ (first +0x0)
 void func_020078e4(struct Unk020078e4 *a0) {
     s32 v1;
     s32 v2;
@@ -237,16 +285,16 @@ void func_020078e4(struct Unk020078e4 *a0) {
             v14 = FX_Sqrt(v13);
             v15 = v14 >> 0xc;
             a0->mUnk_24[v8] = a0->mUnk_1c - (v14 >> 0xc);
-            if ((s16) a0->mUnk_24[v8] < 0) {
+            if (a0->mUnk_24[v8] < 0) {
                 a0->mUnk_24[v8] = v10;
             }
             a0->mUnk_1a4[v8] = a0->mUnk_1c + v15;
-            if ((s16) a0->mUnk_1a4[v8] >= 0x100) {
+            if (a0->mUnk_1a4[v8] >= 0x100) {
                 a0->mUnk_1a4[v8] = 0xff;
             }
         } else {
             a0->mUnk_1a4[v8] = a0->mUnk_1c;
-            a0->mUnk_24[v8] = (s16) a0->mUnk_1a4[v8];
+            a0->mUnk_24[v8] = a0->mUnk_1a4[v8];
         }
         v8++;
     } while (v8 < 0xc0);

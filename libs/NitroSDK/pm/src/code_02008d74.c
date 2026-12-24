@@ -1,6 +1,10 @@
 #include "code_02008d74.h"
 #include "code_020073e4.h"
 #include "code_020080c8.h"
+#include "code_0200c0d8.h"
+#include "code_020115cc.h"
+#include "code_020135fc.h"
+#include "code_02080f80.h"
 #include "code_02027884.h"
 #include "itcm/code_01ff8058.h"
 #include "itcm/code_01ffd8f8.h"
@@ -16,8 +20,118 @@ s32 func_0200962c(struct Unk0200962c *a0, s32 a1, s32 a2) {
     return -1;
 }
 
+static inline s32 func_02009434_inline(struct Unk0200962c *a0) {
+    s16 i;
+
+    for (i = 0; i < 7; i++) {
+        if (a0->mUnk_8fc[i] == 0) {
+            return i;
+        }
+    }
+    return -1;
+}
+
+s32 func_02009434(void *a0, s32 a1, s32 a2, s32 a3, s32 a4, s16 a5, Vec3 *a6, Vec3 *a7, s32 a8) {
+    struct Unk0200962c *p;
+    void *q;
+    s32 i;
+    s32 v;
+
+    p = a0;
+    i = func_02009434_inline(p);
+    if (i == -1) {
+        return -1;
+    }
+    q = func_0208129c(data_0215a070 ? data_0215a070->mUnk_00.mUnk_00 : 0, a1, &p->mUnk_2a0);
+    p->mUnk_8fc[i] = q;
+    p->mUnk_81c[i] = a1;
+    p->mUnk_82a[i] = a2;
+    p->mUnk_831[i] = a3;
+    p->mUnk_838[i] = a4;
+    p->mUnk_83f[i] = a8;
+    p->mUnk_846[i] = a5;
+    if (a6) {
+        p->mUnk_854[i] = *a6;
+    } else {
+        p->mUnk_854[i].x = 0;
+        p->mUnk_854[i].y = 0;
+        p->mUnk_854[i].z = 0;
+    }
+    if (a7) {
+        if (a4 <= 1) {
+            p->mUnk_8a8[i] = *a7;
+        } else {
+            v = func_02028120(a0);
+            p->mUnk_8a8[i].x = (s32) (((s64) a7->x * v + 0x800) >> 12);
+            p->mUnk_8a8[i].y = (s32) (((s64) a7->y * v + 0x800) >> 12);
+            p->mUnk_8a8[i].z = (s32) (((s64) a7->z * v + 0x800) >> 12);
+        }
+    } else {
+        p->mUnk_8a8[i].x = 0;
+        p->mUnk_8a8[i].y = 0;
+        p->mUnk_8a8[i].z = 0;
+    }
+    return i;
+}
+
 s32 func_020093f8(void *a0, s32 a1, s32 a2, void *a3, s32 a4) {
     return func_02009434(a0, a1, 2, 0, a2, 0, 0, a3, a4);
+}
+
+// non-matching: regs: the pointer from mUnk_8fc: r2 vs r4; the list pointer: r4 vs r3; 23 words differ
+void func_020092e4(void *a0, s32 a1) {
+    struct Unk0200962c *p;
+    struct Unk020138fcB *q;
+    struct Unk02081174 *n;
+
+    p = a0;
+    q = p->mUnk_8fc[a1];
+    if (!q) {
+        return;
+    }
+    if (p->mUnk_83f[a1] != 0) {
+        for (n = q->mUnk_08; n; n = n->mUnk_00) {
+            n->mUnk_2e = n->mUnk_2c;
+        }
+        for (n = q->mUnk_10; n; n = n->mUnk_00) {
+            n->mUnk_2e = n->mUnk_2c;
+        }
+    }
+    q->mUnk_1c_0 = 1;
+    p->mUnk_8fc[a1] = 0;
+    p->mUnk_81c[a1] = -1;
+    p->mUnk_838[a1] = -1;
+    p->mUnk_831[a1] = -1;
+    p->mUnk_82a[a1] = -1;
+    p->mUnk_83f[a1] = 1;
+    p->mUnk_846[a1] = 0;
+    p->mUnk_8a8[a1].x = 0;
+    p->mUnk_8a8[a1].y = 0;
+    p->mUnk_8a8[a1].z = 0;
+    p->mUnk_854[a1].x = 0;
+    p->mUnk_854[a1].y = 0;
+    p->mUnk_854[a1].z = 0;
+}
+
+static inline s32 func_0200925c_inline(struct Unk0200962c *a0, s32 a1, s32 a2) {
+    s16 i;
+
+    for (i = 0; i < 7; i++) {
+        if (a0->mUnk_8fc[i] != 0 && a1 == a0->mUnk_81c[i] && a2 == a0->mUnk_838[i]) {
+            return i;
+        }
+    }
+    return -1;
+}
+
+void func_0200925c(void *a0, s32 a1, s32 a2) {
+    s32 i;
+
+    i = func_0200925c_inline(a0, a1, a2);
+    if (i == -1) {
+        return;
+    }
+    func_020092e4(a0, i);
 }
 
 void func_02009220(struct Unkov004_0216ae44 *a0) {

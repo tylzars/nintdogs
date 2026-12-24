@@ -89,7 +89,7 @@ struct Unk0200776cZ {
     /* 06 */ u16 mUnk_06;
     /* 08 */ u16 mUnk_08;
     /* 0a */ u16 mUnk_0a;
-    /* 0c */ s32 (*mUnk_0c)();
+    /* 0c */ void (*mUnk_0c)();
     /* 10 */ s32 (*mUnk_10)();
     /* 14 */ s32 (*mUnk_14)();
     /* 18 */ s32 mUnk_18;
@@ -112,8 +112,8 @@ struct Unk020078e4 {
     /* 01e */ s16 mUnk_1e;
     /* 020 */ u16 mUnk_20;
     /* 022 */ u16 mUnk_22;
-    /* 024 */ u16 mUnk_24[192];
-    /* 1a4 */ u16 mUnk_1a4[1];
+    /* 024 */ s16 mUnk_24[192];
+    /* 1a4 */ s16 mUnk_1a4[1];
 };
 
 struct Unk02007c18Z {
@@ -662,7 +662,7 @@ void func_020075fc(s32 a0, s32 a1, s32 a2);
 void func_02007614(struct Unk0214d758 *a0, s32 a1, s32 a2, s32 a3);
 void func_0200776c(struct Unk0200776cZ *a0, s32 a1, s32 a2, s32 a3);
 void func_020078e4(struct Unk020078e4 *a0);
-s32 func_02007a74(s32 a0);
+void func_02007a74(struct Unk020078e4 *a0);
 void func_02007c00(void);
 void func_02007c18(struct Unk02007c18Z *a0, s32 a1);
 void func_02007c78(struct Unk02007c78 *a0, s32 a1);

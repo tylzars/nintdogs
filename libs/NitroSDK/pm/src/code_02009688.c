@@ -166,6 +166,29 @@ s32 func_02009bc0(struct Unk02009bc0 *a0, struct Unk020285d8B *a1) {
 }
 
 // non-matching: size, frame: 68 bytes larger (0x4c8 vs 0x484); 176 words differ (first +0x4)
+void func_02009b0c(void *a0) {
+    struct Unk0200962c *p;
+    s16 i;
+
+    p = a0;
+    for (i = 0; i < 7; i++) {
+        p->mUnk_8fc[i] = 0;
+        p->mUnk_81c[i] = -1;
+        p->mUnk_838[i] = -1;
+        p->mUnk_831[i] = -1;
+        p->mUnk_82a[i] = -1;
+        p->mUnk_83f[i] = 1;
+        p->mUnk_846[i] = 0;
+        p->mUnk_854[i].x = 0;
+        p->mUnk_854[i].y = 0;
+        p->mUnk_854[i].z = 0;
+        p->mUnk_8a8[i].x = 0;
+        p->mUnk_8a8[i].y = 0;
+        p->mUnk_8a8[i].z = 0;
+    }
+}
+
+// non-matching: size, frame: sub sp #92 vs #84; 68 bytes larger (0x4c8 vs 0x484); 176 words differ (first +0x4)
 void func_02009688(struct Unk02027b28 *a0) {
     s32 v1;
     s16 v2;

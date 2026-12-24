@@ -259,7 +259,7 @@ struct Unkov005_021639d8B {
 extern struct Unk0203b934_108 *data_02159e94;
 
 void func_02009688(struct Unk02027b28 *a0);
-s32 func_02009b0c(s32 a0);
+void func_02009b0c(void *a0);
 s32 func_02009bc0(struct Unk02009bc0 *a0, struct Unk020285d8B *a1);
 s32 func_02009c1c(struct Unk0206ab00 *a0, struct Unk02009c1c *a1, struct Unk02009c1cB *a2);
 s32 func_02009d24(struct Unk0206ab00 *a0, struct Unk02009d24 *a1, struct Unk02009d24B *a2);

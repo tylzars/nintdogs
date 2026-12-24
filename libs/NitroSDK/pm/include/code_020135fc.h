@@ -84,7 +84,14 @@ struct Unk020138fc {
 };
 
 struct Unk020138fcB {
-    /* 00 */ u8 pad_00[0x44];
+    /* 00 */ u8 pad_00[0x8];
+    /* 08 */ struct Unk02081174 *mUnk_08;
+    /* 0c */ u8 pad_0c[0x4];
+    /* 10 */ struct Unk02081174 *mUnk_10;
+    /* 14 */ u8 pad_14[0x8];
+    /* 1c */ u32 mUnk_1c_0 : 1;
+    /* 1c */ u32 mUnk_1c_1 : 31;
+    /* 20 */ u8 pad_20[0x24];
     /* 44 */ s32 mUnk_44;
 };
 

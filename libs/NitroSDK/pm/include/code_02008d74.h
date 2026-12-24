@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "code_020219c8.h"
 
 struct Unk02008d74;
 struct Unk02008d74C;
@@ -29,6 +30,7 @@ struct Unk020090bcB;
 struct Unk020090bcX;
 struct Unk020090bcY;
 struct Unk0200962c;
+struct Unk020138fcB;
 struct Unk02027b28;
 struct Unk020285d8B;
 struct Unk0202a9ccY;
@@ -212,10 +214,18 @@ struct Unk020090bcY {
 };
 
 struct Unk0200962c {
-    /* 000 */ u8 pad_00[0x81c];
-    /* 81c */ s16 mUnk_81c[14];
-    /* 838 */ s8 mUnk_838[196];
-    /* 8fc */ s32 mUnk_8fc[1];
+    /* 000 */ u8 pad_00[0x2a0];
+    /* 2a0 */ struct Unk0208129c mUnk_2a0;
+    /* 2ac */ u8 pad_2ac[0x570];
+    /* 81c */ s16 mUnk_81c[7];
+    /* 82a */ s8 mUnk_82a[7];
+    /* 831 */ s8 mUnk_831[7];
+    /* 838 */ s8 mUnk_838[7];
+    /* 83f */ s8 mUnk_83f[7];
+    /* 846 */ s16 mUnk_846[7];
+    /* 854 */ Vec3 mUnk_854[7];
+    /* 8a8 */ Vec3 mUnk_8a8[7];
+    /* 8fc */ struct Unk020138fcB *mUnk_8fc[7];
 };
 
 struct Unk0202a9ccY {
@@ -325,8 +335,8 @@ void func_02008fa4(struct Unk02008fa4 *a0);
 void func_02009030(struct Unk02009030 *a0);
 void func_020090bc(struct Unk02027b28 *a0, struct Unk020090bc *a1, struct Unk020285d8B *a2, struct Unk020090bcB *a3);
 void func_02009220(struct Unkov004_0216ae44 *a0);
-s32 func_0200925c(void *a0, s32 a1, s32 a2);
-s32 func_020092e4(struct Unkov004_0216ae44 *a0, s32 a1);
+void func_0200925c(void *a0, s32 a1, s32 a2);
+void func_020092e4(void *a0, s32 a1);
 s32 func_020093f8(void *a0, s32 a1, s32 a2, void *a3, s32 a4);
-s32 func_02009434(void *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, void *a7, s32 a8);
+s32 func_02009434(void *a0, s32 a1, s32 a2, s32 a3, s32 a4, s16 a5, Vec3 *a6, Vec3 *a7, s32 a8);
 s32 func_0200962c(struct Unk0200962c *a0, s32 a1, s32 a2);
