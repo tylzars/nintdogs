@@ -158,7 +158,7 @@ s32 func_020ed458(s32 a0, char *a1, char *a2, char *a3, char *a4) {
     v4 = func_02006b9c(v3);
     v1->mUnk_08 = v4->mUnk_14;
     v1->mUnk_04 = v4->mUnk_10;
-    v1->mUnk_0c = func_02006b68(v2)->mUnk_0c;
+    v1->mUnk_0c = func_02006b68(v2)->mRawData;
     for (v5 = 0; v5 < 4; v5++) {
         if (b4[v5] != 0) {
             if (NNS_G2dGetUnpackedScreenData(b4[v5], (NNSG2dBinaryBlockHeader **) &b0) != 0) {
@@ -190,7 +190,7 @@ s32 func_020ed370(s32 a0, char *a1, char *a2, char *a3, char *a4) {
     v4 = func_02006b9c(v3);
     v1->mUnk_08 = v4->mUnk_14;
     v1->mUnk_04 = v4->mUnk_10;
-    v1->mUnk_0c = func_02006b68(v2)->mUnk_0c;
+    v1->mUnk_0c = func_02006b68(v2)->mRawData;
     v5 = 0;
     v1->mUnk_18 = v5;
     v1->mUnk_1c = (void *) v5;

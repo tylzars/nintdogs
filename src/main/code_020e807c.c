@@ -485,7 +485,7 @@ void func_020e814c(struct Unk0203b934_108 *a0) {
     }
 }
 
-struct Unk02004270Z *func_020e807c(struct Unk0207d42cB **a0) {
+struct Unk0200562c *func_020e807c(struct Unk0207d42cB **a0) {
     struct Unk0200562c *v1;
     struct Unk02005e08 b12;
 
@@ -504,5 +504,5 @@ struct Unk02004270Z *func_020e807c(struct Unk0207d42cB **a0) {
     func_020055a4(&v1->mUnk_2c, 3, 0, 0, 0, 6, 1);
     func_020055a4(&v1->mUnk_78, 3, 0, 0, 0, 6, 1);
     func_020d45fc(v1);
-    return (struct Unk02004270Z *) v1;
+    return v1;
 }

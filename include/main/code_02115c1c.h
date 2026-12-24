@@ -4,6 +4,7 @@
 #include "code_02085d14.h"
 #include "graphic_resource_unpack.h"
 #include "types.h"
+#include "graphic_resource_unpack.h"
 #include "code_02006fd8.h"
 #include "code_02007de4.h"
 #include "code_02002e40.h"

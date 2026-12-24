@@ -23,7 +23,7 @@ static inline void func_ov002_0215a5ac_inline(struct Unkov002_0215a5ac *a0, NNSG
                                               NNSG2dBinaryFileHeader *a2, NNSG2dBinaryFileHeader *a3) {
     NNSG2dBinaryBlockHeader *b0;
 
-    a0->mUnk_00 = func_02006b68(a1)->mUnk_0c;
+    a0->mUnk_00 = func_02006b68(a1)->mRawData;
     a0->mUnk_04 = func_02006b9c(a2)->mUnk_14;
     if (NNS_G2dGetUnpackedScreenData(a3, &b0) != 0) {
         a0->mUnk_08 = (u8 *) b0 + 0xc;
@@ -106,7 +106,7 @@ void func_ov002_0215a38c(void) {
     v3->mUnk_04 = 0;
     v3->mUnk_08 = 0x1e;
     data_ov002_0215a8e0 = v3;
-    func_020042d8((struct Unk02004270Z *) v2);
+    func_020042d8(v2);
     func_ov002_0215a5ac(v1);
     func_ov002_0215a300();
     func_ov002_0215a4d4();

@@ -178,7 +178,7 @@ s32 func_020ec9bc(void) {
     struct Unk0207d42cB **v2;
     s32 v3;
     s32 v4;
-    struct Unk02004270Z *v5;
+    struct Unk0200562c *v5;
     struct Unk020ec9bcZ b16;
     struct Unk020ec9bcY b20;
 
@@ -200,7 +200,7 @@ s32 func_020ec9bc(void) {
     b20.mUnk_0e = 0xf;
     b20.mUnk_10 = 0x70;
     v4 = 1;
-    v5 = (struct Unk02004270Z *) func_0200562c(v2, &b20);
+    v5 = func_0200562c(v2, &b20);
     func_020055fc((struct Unk02005718 *) &v5->mUnk_2c, v4, 0, 0, v4, 5, v4, 0);
     func_020042d8(v5);
     func_020058f0();

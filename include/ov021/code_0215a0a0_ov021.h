@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "graphic_resource_unpack.h"
 #include "cell_data_unpack.h"
 
 struct Unk02006cb4;
@@ -18,7 +19,7 @@ struct Unkov021_0215a4b4V {
     /* 08 */ struct Unk02006cb4 *mUnk_08;
     /* 0c */ void *mUnk_0c;
     /* 10 */ struct Unk0214cf5cB *mUnk_10;
-    /* 14 */ struct Unk0214cf5cB *mUnk_14;
+    /* 14 */ NNSG2dPaletteData *mUnk_14;
     /* 18 */ NNSG2dCellDataWithBR *mUnk_18;
     /* 1c */ struct Unkov021_0215a624Z mUnk_1c[6];
 };

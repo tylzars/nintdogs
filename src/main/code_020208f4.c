@@ -1587,7 +1587,7 @@ void func_020421c4(s32 a0) {
     data_0214da84->mUnk_16[a0] = -1;
 }
 
-void func_02042120(struct Unk0207d42cB **a0, struct Unk020ca4f4 *a1) {
+void func_02042120(struct Unk0207d42cB **a0, struct Unk020c9f38 *a1) {
     struct Unk021249c8 *v1;
     s32 v2;
     struct Unk0214da84 *v3;
@@ -1604,7 +1604,7 @@ void func_02042120(struct Unk0207d42cB **a0, struct Unk020ca4f4 *a1) {
     func_020ca4f4(a1, data_0214da84->mUnk_60);
 }
 
-void func_02041ffc(struct Unk0207d42cB **a0, struct Unk020ca4f4 *a1) {
+void func_02041ffc(struct Unk0207d42cB **a0, struct Unk020c9f38 *a1) {
     void *v1;
     struct Unk021249c8 *v2;
     s16 v3;

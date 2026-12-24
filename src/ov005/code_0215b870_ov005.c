@@ -88,7 +88,7 @@ s32 func_ov005_0215b870(struct Unk0200cf88 *a0) {
     s32 v13;
     s32 v14;
 
-    func_020dc574((struct Unk020dc574X *) data_0214da80, (struct Unk020dc574W *) (&a0->mUnk_3b4));
+    func_020dc574(data_0214da80, &a0->mUnk_3b4);
     if ((data_02159e94->mUnk_82.mUnk_02 & 1) == 0) {
         a0->mUnk_100.mUnk_1a = a0->mUnk_100.mUnk_1a + 1;
     } else {

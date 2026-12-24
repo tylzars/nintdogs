@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "graphic_resource_unpack.h"
 #include "code_02085d14.h"
 #include "code_02002e40.h"
 
@@ -183,7 +184,7 @@ struct Unk02102d24W {
 struct Unk02123cfc_108 {
     /* 0 */ NNSG2dBinaryFileHeader *mUnk_00;
     /* 4 */ Unk02085d14 *mUnk_04;
-    /* 8 */ struct Unk0214cf5cB *mUnk_08;
+    /* 8 */ NNSG2dPaletteData *mUnk_08;
 };
 
 extern const struct Unk0209e17cC data_0212bf00;

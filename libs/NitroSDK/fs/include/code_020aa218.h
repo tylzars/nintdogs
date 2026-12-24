@@ -20,7 +20,6 @@ struct Unk02027418;
 struct Unk0207d42cB;
 struct Unk020aa940X;
 struct Unk020aa940Z;
-struct Unk020aaa80;
 struct Unk020aac10Y;
 struct Unk020aad04Y;
 struct Unk020aaee8S;

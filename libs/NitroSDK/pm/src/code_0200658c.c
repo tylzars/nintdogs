@@ -227,12 +227,12 @@ struct Unk0214cf5cB *func_02006b9c(NNSG2dBinaryFileHeader *a0) {
     return v1;
 }
 
-struct Unk0214cf5cB *func_02006b68(NNSG2dBinaryFileHeader *a0) {
-    struct Unk0214cf5cB *v1;
+NNSG2dPaletteData *func_02006b68(NNSG2dBinaryFileHeader *a0) {
+    NNSG2dPaletteData *v1;
 
-    v1 = &((struct Unk02073a6cB *) FindPartByTag(a0, 0x504c5454))->mUnk_08;
-    if (((s32) v1->mUnk_0c & 0xf000000) == 0) {
-        NNS_G2dUnpackNCL((NNSG2dPaletteData *) v1);
+    v1 = (NNSG2dPaletteData *) &((struct Unk02073a6cB *) FindPartByTag(a0, 0x504c5454))->mUnk_08;
+    if (((s32) v1->mRawData & 0xf000000) == 0) {
+        NNS_G2dUnpackNCL(v1);
     }
     return v1;
 }

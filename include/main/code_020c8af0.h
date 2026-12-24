@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "code_02006fd8.h"
 #include "model_set_and_texture_getters.h"
 #include "render_object_resources_2.h"
 #include "code_020703a4.h"
@@ -23,11 +24,6 @@ struct Unk02159e10;
 struct Unk02159e28;
 
 struct Unk0207c8e0 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-};
-
-struct Unk020c8d14 {
     /* 0 */ s32 mUnk_00;
     /* 4 */ s32 mUnk_04;
 };

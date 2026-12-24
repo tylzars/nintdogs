@@ -83,7 +83,7 @@ void func_020c7c48(struct Unk020c7c48W *a0) {
         case 3:
             a0->mUnk_00 = 4;
             a0->mUnk_94 = func_020caa6c(a0->mUnk_70, a0->mUnk_80, &a0->mUnk_98);
-            func_020ca4f4((struct Unk020ca4f4 *) &a0->mUnk_48, a0->mUnk_94);
+            func_020ca4f4(&a0->mUnk_48, a0->mUnk_94);
             v7 = a0->mUnk_74;
             if (v7 == 0) {
                 return;

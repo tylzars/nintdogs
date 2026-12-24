@@ -64,7 +64,7 @@ void func_ov003_0218927c(struct Unk0200cf88 *a0, s32 a1, s32 a2, s32 a3, s32 a4)
             if (a0->mUnk_f0 == 4) {
                 a0->mUnk_3b4 = (data_02159e94->mUnk_1c)->mUnk_30;
             } else {
-                func_020dc574((struct Unk020dc574X *) (data_0214da80), (struct Unk020dc574W *) &a0->mUnk_3b4);
+                func_020dc574(data_0214da80, &a0->mUnk_3b4);
             }
             break;
         case 1:

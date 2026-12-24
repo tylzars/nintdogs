@@ -586,15 +586,15 @@ void func_ov005_021616d0(s32 *a0) {
     data_ov005_02165fa0->mUnk_70 = 0;
 }
 
-void func_ov005_0216165c(struct Unkov005_0216165c *a0) {
+void func_ov005_0216165c(struct Unk02081174 *a0) {
     struct Unkov005_02165fa0B *v1;
     struct Unkov005_02161530C *v2;
 
     v1 = data_ov005_02165fa0;
     v2 = &v1->mUnk_74;
-    a0->mUnk_20 = v1->mUnk_74.mUnk_00 + (*a0->mUnk_18)->mUnk_04;
-    a0->mUnk_24 = v2->mUnk_04 + (*a0->mUnk_18)->mUnk_08;
-    a0->mUnk_28 = v2->mUnk_08 + (*a0->mUnk_18)->mUnk_0c;
+    a0->mUnk_20 = v1->mUnk_74.mUnk_00 + (*a0->mUnk_14.mUnk_04)->mUnk_04;
+    a0->mUnk_24 = v2->mUnk_04 + (*a0->mUnk_14.mUnk_04)->mUnk_08;
+    a0->mUnk_28 = v2->mUnk_08 + (*a0->mUnk_14.mUnk_04)->mUnk_0c;
     a0->mUnk_54 = data_ov005_02165fa0->mUnk_08;
     a0->mUnk_5a = data_ov005_02165fa0->mUnk_80;
 }

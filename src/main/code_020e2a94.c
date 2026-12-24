@@ -274,7 +274,7 @@ void func_020e3018(void) {
         return;
     }
     GX_LoadOBJ(v1->mUnk_0c->mUnk_14, 0, 0x4000);
-    GX_LoadOBJPltt(data_02159e9c->mUnk_10->mUnk_0c, 0, 0x100);
+    GX_LoadOBJPltt(data_02159e9c->mUnk_10->mRawData, 0, 0x100);
 }
 
 void func_020e2df4(void) {

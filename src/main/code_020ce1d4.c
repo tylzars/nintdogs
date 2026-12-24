@@ -65,7 +65,7 @@ static inline void func_020ce3dc_inline(struct Unk020ce1d4 *a0, struct Unk020c8d
     volatile u16 b0;
 
     if (a1) {
-        *(struct Unk020c8d14 *) a0 = *a1;
+        a0->mUnk_00 = *a1;
     } else {
         b0 = 0;
         MIi_CpuClear16(b0, a0, 8);
@@ -106,7 +106,8 @@ s32 func_020ce510(struct Unk020c8d14 *a0, u8 *a1) {
         v3 = &data_02159e38->mUnk_141c->mUnk_568[v2];
         v5 = 0;
         if (v3->mUnk_0e != 0) {
-            if ((a0->mUnk_00 == v3->mUnk_00 && a0->mUnk_04 == v3->mUnk_04) || func_020ce510_inline(v3, a1)) {
+            if ((a0->mUnk_00 == v3->mUnk_00.mUnk_00 && a0->mUnk_04 == v3->mUnk_00.mUnk_04) ||
+                func_020ce510_inline(v3, a1)) {
                 v5 = 1;
             }
         }

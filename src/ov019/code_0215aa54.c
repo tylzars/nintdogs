@@ -123,7 +123,7 @@ struct Unk02159e2c *func_ov019_0215ef64(void *a0) {
     NNSG3dResFileHeader *v1;
     NNSG3dResFileHeader *v2;
     s16 v14;
-    struct Unk020ca4f4 *v11;
+    struct Unk020c9f38 *v11;
     s32 v18;
     void *v10;
     struct Unk021249c8 *v15;
@@ -221,7 +221,7 @@ void func_ov019_0215ee18(void) {
     v3->mUnk_00 = 0;
     v3->mUnk_04 = 0;
     data_ov019_0215f6b8 = v3;
-    func_020042d8((struct Unk02004270Z *) v2);
+    func_020042d8(v2);
     data_ov019_0215f6b8->mUnk_00 = func_ov019_0215ef64(v1);
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
     func_020058f0();

@@ -18,11 +18,6 @@ s32 func_020d3b58(void);
 
 struct Unk0209d90cW;
 
-struct Unk020d3bb0D {
-    /* 00 */ u8 pad_00[0x14];
-    /* 14 */ u8 *mUnk_14;
-};
-
 extern const u16 data_02130f9c;
 extern const u16 data_02130fa0;
 extern const u16 data_02130fa4;

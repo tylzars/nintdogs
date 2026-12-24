@@ -4,7 +4,6 @@
 
 struct Unk0200562c;
 struct Unk02005e08;
-struct Unk0200562c;
 struct Unk0209d90cW;
 
 extern void *data_02143cd4;

@@ -285,7 +285,7 @@ struct Unk02159e0c *func_020c8b58(void *a0) {
     v1 = func_020038a8(a0, 0x278);
     v1->mUnk_00 = 0;
     v1->mUnk_02 = 0;
-    func_020c9f18(v1->mUnk_04);
+    func_020c9f18(&v1->mUnk_04);
     v1->mUnk_28 = func_020034f0(a0, 0xc800);
     NNS_FndRecordStateForFrmHeap(v1->mUnk_28, 0x49464348);
     v1->mUnk_2c = 0;

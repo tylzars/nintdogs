@@ -4,6 +4,7 @@
 #include "types.h"
 #include "code_02085d14.h"
 #include "graphic_resource_unpack.h"
+#include "main/code_020c9720.h"
 
 struct Unk020c93d4;
 struct Unk020ca3a8;
@@ -60,7 +61,7 @@ struct Unkov005_02162d60B {
 };
 
 struct Unkov005_02165fa4 {
-    /* 00 */ u8 mUnk_00[0x24];
+    /* 00 */ struct Unk020c9f38 mUnk_00;
     /* 24 */ s16 mUnk_24;
     /* 26 */ u8 pad_26[0x2];
     /* 28 */ s32 mUnk_28;
@@ -89,7 +90,6 @@ s32 func_020d6808(void *a0);
 struct Unk020fbde0;
 struct Unk02081174;
 struct Unk02085d28;
-struct Unk020ca4b8;
 struct Unk020d467c;
 struct Unk0211cac0;
 struct Unk0211cac0B;
@@ -103,7 +103,6 @@ struct Unkov004_0216c680;
 struct Unkov004_0216d62c;
 struct Unkov004_0216d678;
 struct Unkov004_0216e3c4B;
-struct Unkov006_02162ef8B;
 struct Unkov006_02162ef8C;
 struct Unkov006_02164264;
 struct Unkov007_0215de54;
@@ -167,7 +166,7 @@ struct Unk02159e9cB {
     /* 04 */ s32 mUnk_04;
     /* 08 */ struct Unk0214cf5cB *mUnk_08;
     /* 0c */ struct Unk0214cf5cB *mUnk_0c;
-    /* 10 */ struct Unk0214cf5cB *mUnk_10;
+    /* 10 */ NNSG2dPaletteData *mUnk_10;
     /* 14 */ void *mUnk_14;
     /* 18 */ s32 mUnk_18;
     /* 1c */ s32 mUnk_1c;
@@ -215,8 +214,7 @@ struct Unk0215a080 {
     /* 04c */ struct Unk021249c8 *mUnk_4c;
     /* 050 */ struct Unk0211cb24 mUnk_50[2][8];
     /* 190 */ struct Unk0211cb24 mUnk_190[8];
-    /* 230 */ struct Unk020ca4b8 mUnk_230;
-    /* 244 */ s32 pad_244[4];
+    /* 230 */ struct Unk020c9f38 mUnk_230;
     /* 254 */ s32 mUnk_254;
 };
 
@@ -268,15 +266,10 @@ struct Unkov004_0216e3c4B {
     /* 10 */ struct Unk020ca3a8 *mUnk_10;
     /* 14 */ struct Unk020ca3a8 *mUnk_14;
     /* 18 */ struct Unk020ca3a8 *mUnk_18;
-    /* 1c */ u8 mUnk_1c[0x24];
+    /* 1c */ struct Unk020c9f38 mUnk_1c;
     /* 40 */ s32 mUnk_40;
     /* 44 */ s16 mUnk_44;
     /* 46 */ s16 mUnk_46;
-};
-
-struct Unkov006_02162ef8B {
-    /* 0 */ u8 pad_00[0xc];
-    /* c */ void *mUnk_0c;
 };
 
 struct Unkov006_02162ef8C {

@@ -1,9 +1,12 @@
 #pragma once
 
 #include "types.h"
+#include "graphic_resource_unpack.h"
 #include "code_02006fd8.h"
 #include "code_02007de4.h"
+#include "main/code_020c9720.h"
 
+struct Unk020c9f38;
 struct Unk020208f4K;
 
 struct Unk020208f4K;
@@ -2487,7 +2490,6 @@ struct NNSSndSeqPlayer;
 struct Unk02089ccc;
 struct Unk020a72f0B;
 struct Unk020c95fcV;
-struct Unk020c95fcW;
 struct Unk020c95fcX;
 struct Unk021153a0;
 struct Unk0215a078B;
@@ -2546,7 +2548,7 @@ struct Unk020c95fcV {
     /* 06 */ u16 mUnk_06;
     /* 08 */ s32 mUnk_08;
     /* 0c */ NNSG3dRenderObj *mUnk_0c;
-    /* 10 */ struct Unk020c95fcW *mUnk_10;
+    /* 10 */ NNSG3dAnmObj *mUnk_10;
     /* 14 */ u8 mUnk_14;
     /* 15 */ u8 mUnk_15;
     /* 16 */ u16 mUnk_16;
@@ -2554,14 +2556,6 @@ struct Unk020c95fcV {
     /* 1a */ u16 mUnk_1a;
     /* 1c */ s32 mUnk_1c;
     /* 20 */ s32 mUnk_20;
-};
-
-struct Unk020c95fcW {
-    /* 00 */ u8 pad_00[0x8];
-    /* 08 */ struct Unk020c95fcX *mUnk_08;
-    /* 0c */ u8 pad_0c[0xd];
-    /* 19 */ u8 mUnk_19;
-    /* 1a */ u16 mUnk_1a[1];
 };
 
 struct Unk020c95fcX {
@@ -3050,6 +3044,7 @@ s32 func_02041be4(struct Unk0200cf88 *a0);
 #include "code_02059184.h"
 #include "code_020584d0.h"
 #include "code_02058408.h"
+struct Unk02008d74C;
 
 struct Unk02041bfcB;
 struct Unk02072054;
@@ -3060,10 +3055,6 @@ struct Unk020c7c48;
 struct Unk020c7c48B;
 struct Unk020c7c48W;
 struct Unk02158accB;
-struct Unk020ca4b8;
-struct Unk020ca4b8B;
-struct Unk020ca4b8C;
-struct Unk020ca4f4;
 struct Unk020ca574;
 struct Unk02140fe8;
 struct Unk0214cf5cB;
@@ -3104,11 +3095,6 @@ struct Unk02087f84 {
     /* 44 */ struct Unk02072054 mUnk_44;
 };
 
-struct Unk020ca4b8 {
-    /* 00 */ u8 pad_00[0x10];
-    /* 10 */ struct Unk020ca4b8B *mUnk_10;
-};
-
 struct Unk020c7c48 {
     /* 0 */ u16 mUnk_00;
     /* 2 */ s16 mUnk_02;
@@ -3124,8 +3110,7 @@ struct Unk020c7c48W {
     /* 00 */ s16 mUnk_00;
     /* 02 */ u16 mUnk_02;
     /* 04 */ FSFile mUnk_04;
-    /* 48 */ struct Unk020ca4b8 mUnk_48;
-    /* 5c */ u8 pad_5c[0x10];
+    /* 48 */ struct Unk020c9f38 mUnk_48;
     /* 6c */ struct Unk0207d42cB **mUnk_6c;
     /* 70 */ struct Unk0207d42cB **mUnk_70;
     /* 74 */ s32 (*mUnk_74)();
@@ -3137,7 +3122,7 @@ struct Unk020c7c48W {
     /* 84 */ FSArchive *mUnk_84;
     /* 88 */ NNSG2dBinaryFileHeader *mUnk_88;
     /* 8c */ Unk02085d14 *mUnk_8c;
-    /* 90 */ struct Unk0214cf5cB *mUnk_90;
+    /* 90 */ NNSG2dPaletteData *mUnk_90;
     /* 94 */ void *mUnk_94;
     /* 98 */ struct Unk020ca3a8 mUnk_98;
     /* b0 */ s32 mUnk_b0;
@@ -3145,27 +3130,6 @@ struct Unk020c7c48W {
     /* b8 */ s32 mUnk_b8;
     /* bc */ s32 mUnk_bc;
     /* c0 */ struct Unk020c7c48 mUnk_c0[6];
-};
-
-struct Unk020ca4b8B {
-    /* 0 */ u8 pad_00[0x8];
-    /* 8 */ struct Unk020ca4b8C *mUnk_08;
-    /* c */ struct Unk020ca4b8B *mUnk_0c;
-};
-
-struct Unk020ca4b8C {
-    /* 0 */ u8 pad_00[0xc];
-    /* c */ struct Unk020ca4b8B *mUnk_0c;
-};
-
-struct Unk020ca4f4 {
-    /* 00 */ u8 pad_00[0x10];
-    /* 10 */ struct Unk021249c8 *mUnk_10;
-    /* 14 */ u8 pad_14[0x14];
-    /* 28 */ FSArchive *mUnk_28;
-    /* 2c */ struct Unkov006_02160264 *mUnk_2c[15];
-    /* 68 */ struct Unkov006_021609f4 *mUnk_68[30];
-    /* e0 */ struct Unkov006_021612f0 *mUnk_e0[1];
 };
 
 struct Unk020ca574 {
@@ -3242,8 +3206,8 @@ s32 MTX_RotZ43_(void *a0, s32 a1, s32 a2);
 struct Unk021249c8 *func_02041bfc(struct Unk0207d42cB **a0);
 struct Unk0214da84 **func_02041de0(void);
 void func_02041e98(s32 a0);
-void func_02041ffc(struct Unk0207d42cB **a0, struct Unk020ca4f4 *a1);
-void func_02042120(struct Unk0207d42cB **a0, struct Unk020ca4f4 *a1);
+void func_02041ffc(struct Unk0207d42cB **a0, struct Unk020c9f38 *a1);
+void func_02042120(struct Unk0207d42cB **a0, struct Unk020c9f38 *a1);
 void func_020421c4(s32 a0);
 s32 func_02042268(s32 a0);
 s32 func_020422c0(s32 a0);

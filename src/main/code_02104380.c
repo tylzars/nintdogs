@@ -125,7 +125,7 @@ void func_0210467c(void) {
 
 void func_02104630(void) {
     struct Unk02104630Y *v1;
-    struct Unk02104630Z *v2;
+    struct Unk02104720Z *v2;
 
     v1 = (struct Unk02104630Y *) data_02159eb4;
     if (v1->mUnk_b8 != 0x16) {

@@ -60,7 +60,7 @@
 
 void func_020e7f0c(void) {
     void *v1;
-    struct Unk02004270Z *v2;
+    struct Unk0200562c *v2;
     struct Unk02159eacB *v3;
     struct Unk020068b4Z b4;
 

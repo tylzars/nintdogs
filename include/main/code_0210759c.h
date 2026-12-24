@@ -8,7 +8,6 @@
 
 struct Unk020ecc78;
 struct Unk020f858c;
-struct Unk021054e4;
 struct Unk0210759cZ;
 struct Unk021076a4;
 struct Unk02107b64;

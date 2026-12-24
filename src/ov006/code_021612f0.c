@@ -85,8 +85,8 @@ void func_ov006_02161858(struct Unkov006_02160774_109 *a0, s32 *a1, struct Unkov
     func_020ca750(v1->mUnk_5c, 0x39ce);
     func_020ca78c(v1->mUnk_5c, 0x7fff);
     func_020ca73c(v1->mUnk_5c, 3);
-    func_020ca4f4((struct Unk020ca4f4 *) &data_ov006_02164260->mUnk_04, (struct Unk021249c8 *) v1->mUnk_58);
-    func_020ca4f4((struct Unk020ca4f4 *) &data_ov006_02164260->mUnk_04, (struct Unk021249c8 *) v1->mUnk_5c);
+    func_020ca4f4(&data_ov006_02164260->mUnk_04, (struct Unk021249c8 *) v1->mUnk_58);
+    func_020ca4f4(&data_ov006_02164260->mUnk_04, (struct Unk021249c8 *) v1->mUnk_5c);
     v4 = &a2->mUnk_08;
     v1->mUnk_58->mUnk_30 = *v4;
     v1->mUnk_5c->mUnk_30 = *v4;

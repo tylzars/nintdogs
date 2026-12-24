@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "graphic_resource_unpack.h"
 #include "code_02006fd8.h"
 #include "code_02007de4.h"
 #include "main/code_020d5a70.h"
@@ -25,8 +26,6 @@ struct Unk0209ba74Z;
 struct Unk0209d0acZ;
 struct Unk0209d90cW;
 struct Unk020cfe48;
-struct Unk020d385c;
-struct Unk020d385cB;
 struct Unk0209b160B;
 struct Unk020d467cV;
 struct Unk020d467cW;
@@ -41,8 +40,7 @@ struct Unk020e2080;
 struct Unk020e251c;
 struct Unk020e4a84;
 struct Unk020f48ecZ;
-struct Unk020d385c;
-struct Unk020d3bb0D;
+struct Unk0214cf5cB;
 struct Unk020cb9f8;
 struct Unk020f6d34;
 struct Unk02107b64;
@@ -184,13 +182,13 @@ struct Unk020d467cW {
 };
 
 struct Unk0209d90cW {
-    /* 00 */ struct Unk020d3bb0D *mUnk_00;
+    /* 00 */ struct Unk0214cf5cB *mUnk_00;
     /* 04 */ struct Unk0209b160B *mUnk_04;
     /* 08 */ struct Unk0209b160B *mUnk_08;
     /* 0c */ struct Unk0209b160B *mUnk_0c;
     /* 10 */ struct Unk0209b160B *mUnk_10;
     /* 14 */ struct Unk0209b160B *mUnk_14;
-    /* 18 */ struct Unk020d385c *mUnk_18;
+    /* 18 */ NNSG2dPaletteData *mUnk_18;
     /* 1c */ u16 mUnk_1c[0x20];
     /* 5c */ struct Unk02007344 *mUnk_5c;
     /* 60 */ struct Unk02007344 *mUnk_60;
@@ -227,18 +225,6 @@ struct Unk020cfe48 {
     /* 000 */ u16 mUnk_00;
     /* 002 */ u8 pad_02[0x7e6];
     /* 7e8 */ u16 mUnk_7e8[1];
-};
-
-struct Unk020d385c {
-    /* 0 */ u8 pad_00[0xc];
-    /* c */ struct Unk020d385cB *mUnk_0c;
-};
-
-struct Unk020d385cB {
-    /* 000 */ u8 pad_00[0x1c0];
-    /* 1c0 */ u8 mUnk_1c0[0x12];
-    /* 1d2 */ u16 mUnk_1d2[6];
-    /* 1de */ u16 mUnk_1de;
 };
 
 struct Unk020d467cV {

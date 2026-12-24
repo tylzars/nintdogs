@@ -13,6 +13,7 @@
 extern const s16 data_02124d3c[8];
 extern const s16 data_02124d4c[12];
 
+struct Unk020c95fcV;
 struct Unk02007344;
 struct RTCDate;
 struct RTCTime;
@@ -520,9 +521,13 @@ struct Unk020138fcB {
     /* 5c */ u8 mUnk_5c;
 };
 
-struct Unk020ce1d4 {
+struct Unk020c8d14 {
     /* 0 */ s32 mUnk_00;
     /* 4 */ s32 mUnk_04;
+};
+
+struct Unk020ce1d4 {
+    /* 0 */ struct Unk020c8d14 mUnk_00;
     /* 8 */ u8 mUnk_08[0x6];
     /* e */ s8 mUnk_0e;
     /* f */ s8 mUnk_0f;
@@ -548,7 +553,6 @@ struct Unk020b8774B;
 struct Unk020b89fc;
 struct Unk020bb12c;
 struct Unk020c4238;
-struct Unk020c4abc;
 struct Unk020c93d4;
 struct Unk020ca3a8;
 struct Unk020ca970;
@@ -654,7 +658,7 @@ struct Unk020c4238 {
     /* 060 */ u8 pad_60[0x10];
     /* 070 */ u16 mUnk_70;
     /* 072 */ u16 mUnk_72;
-    /* 074 */ struct Unk020c4abc *mUnk_74;
+    /* 074 */ struct Unk020c95fcV *mUnk_74;
     /* 078 */ struct Unk020c93d4 *mUnk_78;
     /* 07c */ struct Unk020c93d4 *mUnk_7c;
     /* 080 */ struct Unk020c93d4 *mUnk_80;
@@ -701,14 +705,6 @@ struct Unkov011_0215aecc {
 struct Unk0210c79cB {
     /* 0 */ u8 pad_00[0x4];
     /* 4 */ s16 mUnk_04;
-};
-
-struct Unk020c4abc {
-    /* 00 */ u8 pad_00[0x14];
-    /* 14 */ struct Unkov011_0215aecc mUnk_14;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ u8 mUnk_24[0x14];
-    /* 38 */ struct Unk0210c79cB mUnk_38;
 };
 
 struct Unk020ca3a8 {
@@ -814,8 +810,6 @@ struct Unk02083e9cD;
 struct Unk0208ad24;
 struct Unk020c8068B;
 struct Unk020c93d4;
-struct Unk020c93d4B;
-struct Unk020c93d4C;
 struct Unk020ca530;
 struct Unk020d9938C;
 struct Unk0210efa4B;
@@ -1241,18 +1235,8 @@ struct Unk020c93d4 {
     /* 10 */ u16 mUnk_10;
     /* 12 */ u16 mUnk_12;
     /* 14 */ NNSG3dRenderObj *mUnk_14;
-    /* 18 */ struct Unk020c93d4B *mUnk_18;
+    /* 18 */ NNSG3dAnmObj *mUnk_18;
     /* 1c */ NNSG3dResTex *mUnk_1c;
-};
-
-struct Unk020c93d4B {
-    /* 0 */ u8 pad_00[0x8];
-    /* 8 */ struct Unk020c93d4C *mUnk_08;
-};
-
-struct Unk020c93d4C {
-    /* 0 */ u8 pad_00[0x4];
-    /* 4 */ u16 mUnk_04;
 };
 
 struct Unk020ca530 {

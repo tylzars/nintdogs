@@ -7,7 +7,6 @@
 #include "main/code_020c9720.h"
 
 struct Unk020138fcB;
-struct Unk020ca4f4;
 struct Unk020ca73c;
 struct Unkov006_021600ecZ;
 struct Unkov006_0216018c;

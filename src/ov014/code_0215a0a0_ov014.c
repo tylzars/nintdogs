@@ -41,7 +41,7 @@ void *func_ov014_0215a71c(struct Unk0207d42cB **a0) {
     void *v2;
     struct Unk020c9990X *v3;
     Vec3 *v4;
-    struct Unk020ca4f4 *v5;
+    struct Unk020c9f38 *v5;
     struct Unk020c90bc b0;
 
     func_020c9304(a0);
@@ -104,7 +104,7 @@ void func_ov014_0215a4c4(void) {
     func_020ccd00((struct Unk020cbf5c *) &v3->mUnk_38, (struct Unk020cb9f8 *) v3->mUnk_0c, 0x13f5, 1);
     v3->mUnk_398 = func_020073e4(v1, 0x20, 0x18, 0);
     data_ov014_0215a840 = v3;
-    func_020042d8((struct Unk02004270Z *) v2);
+    func_020042d8(v2);
     data_ov014_0215a840->mUnk_04 = func_ov014_0215a71c(v1);
     GX_LoadBGPltt(data_ov014_0215a800, 0, 0x20);
     for (v4 = 0; v4 < 0x18; v4++) {

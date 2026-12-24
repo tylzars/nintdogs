@@ -8,7 +8,7 @@
 
 void func_ov016_0215ae40(void) {}
 
-struct Unk02004270Z *func_ov016_0215ad08(struct Unk0207d42cB **a0) {
+struct Unk0200562c *func_ov016_0215ad08(struct Unk0207d42cB **a0) {
     struct Unk0200562c *v1;
     struct Unk02005e08 b16;
 
@@ -32,5 +32,5 @@ struct Unk02004270Z *func_ov016_0215ad08(struct Unk0207d42cB **a0) {
     func_020055a4(&v1->mUnk_78, 2, 0, 0, 0, 2, 1);
     func_02005504(&v1->mUnk_78, 0, 0, 1, 0, 0);
     func_020054c4(v1, 0x200010);
-    return (struct Unk02004270Z *) v1;
+    return v1;
 }

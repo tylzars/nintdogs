@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "graphic_resource_unpack.h"
 #include "code_02002e40.h"
 #include "code_02005e68.h"
 #include "code_020033f8.h"
@@ -15,7 +16,6 @@ struct Unk02115e58;
 struct Unk02117310;
 struct Unk02116be0;
 struct Unk02117310D;
-struct Unkov006_02162ef8B;
 struct Unkov006_02162ef8C;
 
 struct Unk02117310 {

@@ -18,20 +18,6 @@ struct Unk020cb9f8B {
     /* 6 */ u16 mUnk_06;
 };
 
-struct Unk020cbc38 {
-    /* 00 */ u8 *mUnk_00;
-    /* 04 */ u8 *mUnk_04;
-    /* 08 */ u8 *mUnk_08;
-    /* 0c */ u8 *mUnk_0c;
-    /* 10 */ u8 *mUnk_10;
-    /* 14 */ u8 *mUnk_14;
-    /* 18 */ u8 *mUnk_18;
-    /* 1c */ u8 *mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ u8 *mUnk_24;
-    /* 28 */ u8 *mUnk_28;
-};
-
 struct Unk020cbc38B {
     /* 00 */ u8 pad_00[0xc];
     /* 0c */ u32 mUnk_0c;

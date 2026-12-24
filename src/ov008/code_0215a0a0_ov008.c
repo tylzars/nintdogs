@@ -155,7 +155,7 @@ struct Unk02159e2c *func_ov008_0215a2bc(struct Unk0207d42cB **a0) {
     struct Unk020ca3a8 *v1;
     struct Unk020ca3a8 *v2;
     struct Unk02159e2c *v3;
-    struct Unk020ca4f4 *v4;
+    struct Unk020c9f38 *v4;
     void *v5;
     struct Unk020c90bc b0;
 
@@ -219,7 +219,7 @@ void func_ov008_0215a170(void) {
     v3->mUnk_0c = 0;
     v3->mUnk_10 = 0;
     data_ov008_0215a780 = v3;
-    func_020042d8((struct Unk02004270Z *) v2);
+    func_020042d8(v2);
     data_ov008_0215a780->mUnk_00 = func_ov008_0215a2bc(v1);
     func_020058f0();
 }

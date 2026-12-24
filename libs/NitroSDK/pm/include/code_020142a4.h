@@ -185,6 +185,7 @@ void func_0201c964(struct Unk0200cf88 *a0);
 #include "code_02002e40.h"
 #include "code_02005e68.h"
 #include "code_020033f8.h"
+#include "main/code_020c9720.h"
 
 struct Unk0201d580Z;
 struct Unk02073888B;
@@ -291,8 +292,8 @@ struct Unk020dc250 {
     /* 00 */ u8 pad_00[0x1c];
     /* 1c */ struct Unk020dc574Y *mUnk_1c;
     /* 20 */ u8 pad_20[0x7c];
-    /* 9c */ u8 mUnk_9c[0x4];
-    /* a0 */ u8 pad_a0[0x18];
+    /* 9c */ Vec3 mUnk_9c;
+    /* a8 */ u8 pad_a8[0x10];
     /* b8 */ u16 mUnk_b8;
     /* ba */ u8 pad_ba[0xc];
     /* c6 */ s16 mUnk_c6[1];
@@ -406,7 +407,7 @@ struct Unk021555f8B {
 struct Unk02159e0c {
     /* 000 */ s16 mUnk_00;
     /* 002 */ u16 mUnk_02;
-    /* 004 */ u8 mUnk_04[0x24];
+    /* 004 */ struct Unk020c9f38 mUnk_04;
     /* 028 */ void *mUnk_28;
     /* 02c */ s32 (*mUnk_2c)();
     /* 030 */ u8 pad_30[0x2];

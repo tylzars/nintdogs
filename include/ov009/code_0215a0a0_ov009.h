@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "graphic_resource_unpack.h"
 #include "code_02006fd8.h"
 #include "code_02007de4.h"
 
@@ -97,7 +98,7 @@ struct Unkov009_0215a47cU {
     /* f0 */ u16 mUnk_f0;
     /* f2 */ u16 mUnk_f2;
     /* f4 */ struct Unk0214cf5cB *mUnk_f4;
-    /* f8 */ struct Unk0214cf5cB *mUnk_f8;
+    /* f8 */ NNSG2dPaletteData *mUnk_f8;
     /* fc */ void *mUnk_fc;
 };
 

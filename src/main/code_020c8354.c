@@ -46,7 +46,7 @@ void func_020c8aa0(struct Unk02159e0c *a0) {
 }
 
 void func_020c8a88(struct Unk02159e0c *a0, struct Unk0200cf88 *a1) {
-    func_020ca670(a1, a0->mUnk_04);
+    func_020ca670(a1, &a0->mUnk_04);
 }
 
 static inline BOOL func_020c85d0_inline(FSFile *a0) {
@@ -159,7 +159,7 @@ void func_020c85d0(struct Unk02159e0c *a0) {
                 if (a0->mUnk_2c != 0) {
                     a0->mUnk_2c(a0, 0, i);
                 }
-                func_020ca4f4((struct Unk020ca4f4 *) a0->mUnk_04, v6->mUnk_08);
+                func_020ca4f4(&a0->mUnk_04, v6->mUnk_08);
             }
             if (a0->mUnk_2c != 0) {
                 a0->mUnk_2c(a0, 1, -1);
@@ -174,7 +174,7 @@ void func_020c85d0(struct Unk02159e0c *a0) {
                 if (a0->mUnk_2c != 0) {
                     a0->mUnk_2c(a0, 2, v3);
                 }
-                func_020ca4b8((struct Unk020ca4b8 *) a0->mUnk_04, (struct Unk020ca4b8B *) v6->mUnk_08);
+                func_020ca4b8(&a0->mUnk_04, v6->mUnk_08);
                 v6->mUnk_08 = 0;
             }
             a0->mUnk_36 = 0;

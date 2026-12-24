@@ -169,7 +169,7 @@ void func_ov004_02161a8c(void *a0) {
         func_020c79a0(data_ov004_0216e3c0->mUnk_36bc, "TakeWalk/Map2D/block_map_mark.NSCR");
     data_ov004_0216e3c0->mUnk_33e0 = func_020c79a0(data_ov004_0216e3c0->mUnk_36bc, "TakeWalk/Map2D/block_map.NCGR");
     data_ov004_0216e3c0->mUnk_33e4 = func_020c79a0(data_ov004_0216e3c0->mUnk_36bc, "TakeWalk/Map2D/block_map.NCLR");
-    func_020739e8(data_ov004_0216e3c0->mUnk_33dc, (NNSG2dPaletteData **) &data_ov004_0216e3c0->mUnk_33fc);
+    func_020739e8(data_ov004_0216e3c0->mUnk_33dc, &data_ov004_0216e3c0->mUnk_33fc);
     for (i = 0; i < 4; i++) {
         NNS_G2dGetUnpackedScreenData(data_ov004_0216e3c0->mUnk_33e8[i],
                                      (NNSG2dBinaryBlockHeader **) (&data_ov004_0216e3c0->mUnk_3408 + i));
@@ -177,7 +177,7 @@ void func_ov004_02161a8c(void *a0) {
     NNS_G2dGetUnpackedScreenData(data_ov004_0216e3c0->mUnk_33f8,
                                  (NNSG2dBinaryBlockHeader **) &data_ov004_0216e3c0->mUnk_3418);
     func_02073978(data_ov004_0216e3c0->mUnk_33e0, &data_ov004_0216e3c0->mUnk_3400);
-    func_020739e8(data_ov004_0216e3c0->mUnk_33e4, (NNSG2dPaletteData **) &data_ov004_0216e3c0->mUnk_3404);
+    func_020739e8(data_ov004_0216e3c0->mUnk_33e4, &data_ov004_0216e3c0->mUnk_3404);
     i = GetLayoutObjDataSize(data_ov004_0216e3c0->mUnk_33d8);
     NNS_GfdRegisterNewVramTransferTask(0x23, 0, GetLayoutObjData(data_ov004_0216e3c0->mUnk_33d8), i);
     NNS_GfdRegisterNewVramTransferTask(0x1a, 0, data_ov004_0216e3c0->mUnk_3408->mUnk_0c, 0x600);
@@ -188,8 +188,8 @@ void func_ov004_02161a8c(void *a0) {
     NNS_GfdRegisterNewVramTransferTask(0x1a, 0x1800, (u8 *) data_ov004_0216e3c0->mUnk_3414->mUnk_0c + 0x200, 0x400);
     NNS_GfdRegisterNewVramTransferTask(0x16, 0, data_ov004_0216e3c0->mUnk_3400->mUnk_14,
                                        data_ov004_0216e3c0->mUnk_3400->mUnk_10);
-    NNS_GfdRegisterNewVramTransferTask(0x1e, 0, data_ov004_0216e3c0->mUnk_33fc->mUnk_0c, 0x1c0);
-    NNS_GfdRegisterNewVramTransferTask(0x1f, 0, data_ov004_0216e3c0->mUnk_3404->mUnk_0c, 0x1c0);
+    NNS_GfdRegisterNewVramTransferTask(0x1e, 0, data_ov004_0216e3c0->mUnk_33fc->mRawData, 0x1c0);
+    NNS_GfdRegisterNewVramTransferTask(0x1f, 0, data_ov004_0216e3c0->mUnk_3404->mRawData, 0x1c0);
     for (i = 0; i < 29; i++) {
         data_ov004_0216e3c0->mUnk_be0[i] = data_ov004_0216e3c0->mUnk_3418->mUnk_0c[i];
     }

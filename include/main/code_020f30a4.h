@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "code_02085e88.h"
 #include "main/code_020f240c.h"
 #include "main/code_020f2664.h"
 
@@ -15,7 +16,7 @@ struct Unk020f39a4Z {
 
 extern s16 data_02159ebc;
 
-void func_020f30a4(struct Unk02085e88 *a0, struct Unk02086374 *a1, struct Unk020f240cX a2, struct Unk020f240cX a3,
+void func_020f30a4(struct Unk02085e88 *a0, struct Unk02086374 *a1, struct Unk020861a4Z a2, struct Unk020861a4Z a3,
                    s32 a4, s32 a5, u16 *a6, s32 a7, s32 a8);
 void func_020f335c(s32 a0);
 void func_020f34fc(struct Unk020f48ecZ *a0);

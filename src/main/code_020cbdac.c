@@ -22,7 +22,7 @@ char *data_02143b9c[14] = {"stat.bmg",    "etc.bmg",     "main.bmg",    "item.bm
                            "video.bmg",   "option.bmg",  "test.bmg",    "npcdog.bmg"};
 
 void func_020cbea0(struct Unk0207d42cB **a0, s32 a1) {
-    struct Unk020cbc38 *v1;
+    struct Unk020cb9f8 *v1;
     enum { func_020cbea0_enum } v3;
     s32 v2;
     char b4[0x40];
@@ -30,7 +30,7 @@ void func_020cbea0(struct Unk0207d42cB **a0, s32 a1) {
     if (data_02159e30->mUnk_04[a1] != 0) {
         return;
     }
-    v1 = func_020038a8(a0, sizeof(struct Unk020cbc38));
+    v1 = func_020038a8(a0, sizeof(struct Unk020cb9f8));
     v2 = (s32) data_02143b9c[a1];
     v3 = func_020cbea0_enum;
     if (v3 != 0) {
@@ -39,13 +39,13 @@ void func_020cbea0(struct Unk0207d42cB **a0, s32 a1) {
         func_0205ece8(b4, sizeof(b4), "/Message/%s", v2);
     }
     func_020cbc38(v1, func_020c79a0(a0, b4));
-    data_02159e30->mUnk_04[a1] = (struct Unk020cb9f8 *) v1;
+    data_02159e30->mUnk_04[a1] = v1;
 }
 
 void func_020cbdac(void *a0) {
     struct Unk02159e30B *v1;
     s16 v2;
-    struct Unk020cbc38 *v4;
+    struct Unk020cb9f8 *v4;
     enum { func_020cbdac_enum } v3;
     s32 v5;
     char b4[0x40];
@@ -59,7 +59,7 @@ void func_020cbdac(void *a0) {
     if (data_02159e30->mUnk_04[0] != 0) {
         return;
     }
-    v4 = func_020038a8(a0, sizeof(struct Unk020cbc38));
+    v4 = func_020038a8(a0, sizeof(struct Unk020cb9f8));
     v5 = (s32) data_02143b9c[0];
     v3 = func_020cbdac_enum;
     if (v3 != 0) {
@@ -68,6 +68,6 @@ void func_020cbdac(void *a0) {
         func_0205ece8(b4, sizeof(b4), "/Message/%s", v5);
     }
     func_020cbc38(v4, func_020c79a0(a0, b4));
-    data_02159e30->mUnk_04[0] = (struct Unk020cb9f8 *) v4;
+    data_02159e30->mUnk_04[0] = v4;
     data_02159e30->mUnk_00 |= 1;
 }

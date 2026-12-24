@@ -1,3 +1,4 @@
+#include "linked_list_add_remove_and_walk.h"
 #include "main/code_020d44f4.h"
 #include "code_02002e40.h"
 #include "code_02005e68.h"
@@ -165,9 +166,9 @@ void func_020d467c(void *a0) {
     func_020c78f4(a0, data_02143cd4, data_02143cd8);
     v2 = func_020d467c_inline(b10, "/ht_txt_system_00_01.NCGR");
     v3 = func_020d467c_inline(b74, "/ht_txt_system_00.NCLR");
-    func_02073978(v2, (struct Unk0214cf5cB **) v1);
-    v1->mUnk_18 = (struct Unk020d385c *) func_02006b68(v3);
-    MIi_CpuCopy16(v1->mUnk_18->mUnk_0c->mUnk_1c0, v1->mUnk_1c, 0x40);
+    func_02073978(v2, &v1->mUnk_00);
+    v1->mUnk_18 = func_02006b68(v3);
+    MIi_CpuCopy16(OFFSET_PTR(void, v1->mUnk_18->mRawData, 0x1c0), v1->mUnk_1c, 0x40);
     v4 = 0;
     v5 = &v1->mUnk_04;
     v6 = b138;

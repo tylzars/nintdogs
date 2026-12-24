@@ -43,22 +43,26 @@
 
 void (*data_02159e20)(NNSG3dRS *, u32);
 
+static inline s32 func_020c95fc_inline(const struct Unk020c95fcX *a0) {
+    return a0->mUnk_04 << 0xc;
+}
+
 void func_020c95fc(struct Unk020c95fcV *a0, void *a1) {
     u32 i;
     s32 v1;
 
     if (a1 != 0 && a0->mUnk_10 != 0) {
-        NNS_G3dRenderObjRemoveAnmObj(a0->mUnk_0c, (NNSG3dAnmObj *) a0->mUnk_10);
-        NNS_G3dAnmObjInit((NNSG3dAnmObj *) a0->mUnk_10, a1, a0->mUnk_0c->mResMdl, 0);
-        for (i = 0; i < a0->mUnk_10->mUnk_19; i++) {
+        NNS_G3dRenderObjRemoveAnmObj(a0->mUnk_0c, a0->mUnk_10);
+        NNS_G3dAnmObjInit(a0->mUnk_10, a1, a0->mUnk_0c->mResMdl, 0);
+        for (i = 0; i < a0->mUnk_10->mNumMapData; i++) {
             if ((a0->mUnk_00 & (1 << i)) != 0) {
-                a0->mUnk_10->mUnk_1a[i] |= 0x100;
+                a0->mUnk_10->mMapData[i] |= 0x100;
             } else {
-                a0->mUnk_10->mUnk_1a[i] &= ~0x100;
+                a0->mUnk_10->mMapData[i] &= ~0x100;
             }
         }
-        NNS_G3dRenderObjAddAnmObj(a0->mUnk_0c, (NNSG3dAnmObj *) a0->mUnk_10);
-        v1 = a0->mUnk_10->mUnk_08->mUnk_04 << 0xc;
+        NNS_G3dRenderObjAddAnmObj(a0->mUnk_0c, a0->mUnk_10);
+        v1 = func_020c95fc_inline(a0->mUnk_10->mResAnm);
         a0->mUnk_14 = 0;
         a0->mUnk_15 = 0;
         a0->mUnk_16 = 0;
@@ -77,8 +81,8 @@ void func_020c95fc(struct Unk020c95fcV *a0, void *a1) {
     a0->mUnk_20 = 0;
 }
 
-static inline struct Unk020c93d4B *func_020c9518_inline2(struct Unk0207d42cB **a0, NNSG3dRenderObj *a1) {
-    struct Unk020c93d4B *v1;
+static inline NNSG3dAnmObj *func_020c9518_inline2(struct Unk0207d42cB **a0, NNSG3dRenderObj *a1) {
+    NNSG3dAnmObj *v1;
     u32 v2;
     vu32 b0;
 
@@ -92,7 +96,7 @@ static inline struct Unk020c93d4B *func_020c9518_inline2(struct Unk0207d42cB **a
     return v1;
 }
 
-static inline void func_020c9518_inline(struct Unk020c93d4 *a0, s32 a1, NNSG3dRenderObj *a2, struct Unk020c93d4B *a3,
+static inline void func_020c9518_inline(struct Unk020c93d4 *a0, s32 a1, NNSG3dRenderObj *a2, NNSG3dAnmObj *a3,
                                         NNSG3dResTex *a4) {
     a0->mUnk_00 = 0;
     a0->mUnk_01 = 0;
@@ -110,7 +114,7 @@ static inline void func_020c9518_inline(struct Unk020c93d4 *a0, s32 a1, NNSG3dRe
 
 struct Unk020c93d4 *func_020c9518(struct Unk0207d42cB **a0, s32 a1, s32 a2, NNSG3dRenderObj *a3, NNSG3dResTex *a4) {
     struct Unk020c93d4 *v1;
-    struct Unk020c93d4B *v2;
+    NNSG3dAnmObj *v2;
     s32 v3;
 
     v1 = func_020038a8(a0, (a2 << 5));
@@ -145,10 +149,10 @@ static inline void func_020c93d4_inline(struct Unk020c93d4 *a0, s32 a1) {
 
 void func_020c93d4(struct Unk020c93d4 *a0, void *a1) {
     if (a1 != 0) {
-        NNS_G3dRenderObjRemoveAnmObj(a0->mUnk_14, (NNSG3dAnmObj *) a0->mUnk_18);
-        NNS_G3dAnmObjInit((NNSG3dAnmObj *) a0->mUnk_18, a1, a0->mUnk_14->mResMdl, a0->mUnk_1c);
-        NNS_G3dRenderObjAddAnmObj(a0->mUnk_14, (NNSG3dAnmObj *) a0->mUnk_18);
-        func_020c93d4_inline(a0, a0->mUnk_18->mUnk_08->mUnk_04 << 0xc);
+        NNS_G3dRenderObjRemoveAnmObj(a0->mUnk_14, a0->mUnk_18);
+        NNS_G3dAnmObjInit(a0->mUnk_18, a1, a0->mUnk_14->mResMdl, a0->mUnk_1c);
+        NNS_G3dRenderObjAddAnmObj(a0->mUnk_14, a0->mUnk_18);
+        func_020c93d4_inline(a0, func_020c95fc_inline(a0->mUnk_18->mResAnm));
         return;
     }
     func_020c93d4_inline(a0, 0);

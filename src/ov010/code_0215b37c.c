@@ -144,7 +144,7 @@ void func_ov010_0215b598(void) {
         func_020d1164(v1, 2, (u16) v4);
     }
     data_ov010_0215ba80 = func_ov010_0215b7a4(v1);
-    func_020042d8((struct Unk02004270Z *) v2);
+    func_020042d8(v2);
     DC_StoreAll();
     GX_LoadBGPltt(data_ov010_0215ba80->mUnk_6018, 0, 0x20);
     func_0206b4ac(data_ov010_0215ba80->mUnk_18, 0, 0x6000);

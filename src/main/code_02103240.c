@@ -142,7 +142,7 @@ s32 func_021032f0(s32 a0, NNSG2dBinaryFileHeader *a1) {
 
     v1 = &data_02159eb4->mUnk_1dec[a0];
     if (a1 != 0) {
-        v1->mUnk_10 = func_02006b68(a1)->mUnk_0c;
+        v1->mUnk_10 = func_02006b68(a1)->mRawData;
         v1->mUnk_00 = 1;
         return 1;
     }

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_020c9720.h"
 #include "main/code_020208f4.h"
 #include "code_0207353c.h"
 #include "model_set_and_texture_getters.h"
@@ -10,7 +11,6 @@ struct Unk0200cf88;
 struct Unk0207d42cB;
 struct Unk02087e90;
 struct Unk021249c8;
-struct Unk020ca4b8;
 struct Unk02114698;
 struct Unk02114698B;
 struct Unk02114820;
@@ -44,8 +44,7 @@ struct Unk02114820B {
 struct Unk0215a074B {
     /* 000 */ s16 mUnk_00;
     /* 002 */ s16 mUnk_02;
-    /* 004 */ struct Unk020ca4b8 mUnk_04;
-    /* 018 */ u8 pad_18[0x10];
+    /* 004 */ struct Unk020c9f38 mUnk_04;
     /* 028 */ s32 *mUnk_28;
     /* 02c */ s32 (*mUnk_2c)();
     /* 030 */ struct Unk02087e90 mUnk_30[3];

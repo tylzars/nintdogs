@@ -110,7 +110,7 @@ void func_020ca530(void *a0, s32 a1) {
     v1->mUnk_18 = (s32(*)()) func_01ffdf78;
 }
 
-void func_020ca4f4(struct Unk020ca4f4 *a0, struct Unk021249c8 *a1) {
+void func_020ca4f4(struct Unk020c9f38 *a0, struct Unk021249c8 *a1) {
     struct Unk021249c8 *v1;
     struct Unk021249c8 *v2;
 
@@ -134,8 +134,8 @@ void func_020ca4f4(struct Unk020ca4f4 *a0, struct Unk021249c8 *a1) {
     }
 }
 
-void func_020ca4b8(struct Unk020ca4b8 *a0, struct Unk020ca4b8B *a1) {
-    struct Unk020ca4b8B *v1;
+void func_020ca4b8(struct Unk020c9f38 *a0, struct Unk021249c8 *a1) {
+    struct Unk021249c8 *v1;
 
     a1->mUnk_08->mUnk_0c = a1->mUnk_0c;
     a1->mUnk_0c->mUnk_08 = a1->mUnk_08;

@@ -80,7 +80,7 @@ static inline void func_ov011_0215aecc_inline(s32 a0) {
 }
 
 void func_ov011_0215aecc(struct Unk020c4238 *a0) {
-    struct Unk020c4abc *v1;
+    struct Unk020c95fcV *v1;
     struct Unkov011_0215b3c4B *v2;
     s32 v3;
     s32 v4;
@@ -99,7 +99,7 @@ void func_ov011_0215aecc(struct Unk020c4238 *a0) {
     v2 = data_ov011_0215b3c4;
     v3 = v2->mUnk_866;
     v4 = v2->mUnk_868;
-    v5 = &v1->mUnk_14;
+    v5 = (struct Unkov011_0215aecc *) &v1->mUnk_14;
     v6 = 0x1000;
     if (v4 != v3) {
         v2->mUnk_868 = v3;
@@ -108,7 +108,7 @@ void func_ov011_0215aecc(struct Unk020c4238 *a0) {
     if (func_020c7ae4(data_ov011_0215b3c4->mUnk_04, 0) != 0) {
         func_020ca7c8(a0, func_020c7a3c(data_ov011_0215b3c4->mUnk_04, 0));
         func_ov011_0215aecc_inline(0);
-        v1->mUnk_14.mUnk_00 = 0;
+        v1->mUnk_14 = 0;
         func_020c7a6c(data_ov011_0215b3c4->mUnk_04, 0);
         func_020c7ab8(data_ov011_0215b3c4->mUnk_04, 0);
     }

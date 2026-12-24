@@ -420,10 +420,10 @@ void *func_020d7678(void *a0) {
     s32 v9;
     void *v10;
     struct Unk0207d42cB **v11;
-    struct Unk020ca4f4 *v12;
+    struct Unk020c9f38 *v12;
     struct Unk0207d42cB **v13;
     s32 v14;
-    struct Unk020ca4f4 *v15;
+    struct Unk020c9f38 *v15;
     s32 v16;
     struct Unk020c90bc b0;
 

@@ -58,7 +58,7 @@ void func_ov024_0215a258(void) {
     v3 = func_020038a8(v1, 4);
     *v3 = 0;
     data_ov024_0215a404 = v3;
-    func_020042d8((struct Unk02004270Z *) v2);
+    func_020042d8(v2);
     func_020c9304(v1);
     func_020ca2ec();
     func_020c9154(&b60);

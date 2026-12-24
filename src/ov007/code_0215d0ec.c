@@ -41,7 +41,7 @@
 #include "ov007/code_0215da98.h"
 #include "registers.h"
 
-struct Unk02004270Z *func_ov007_0215d954(struct Unk0207d42cB **a0) {
+struct Unk0200562c *func_ov007_0215d954(struct Unk0207d42cB **a0) {
     struct Unk0200562c *v1;
     struct Unk02005e08 b16;
 
@@ -67,7 +67,7 @@ struct Unk02004270Z *func_ov007_0215d954(struct Unk0207d42cB **a0) {
     func_020054cc(v1, 0x10);
     func_020054c4(v1, 0x200010);
     func_020d45fc(v1);
-    return (struct Unk02004270Z *) v1;
+    return v1;
 }
 
 char data_ov007_0215e684[4] = "P2P";
@@ -82,7 +82,7 @@ struct Unkov007_0215e8ccB *data_ov007_0215e8cc;
 
 void func_ov007_0215d790(void) {
     void *v1;
-    struct Unk02004270Z *v2;
+    struct Unk0200562c *v2;
     struct Unkov007_0215e8ccB *v3;
     void *v4;
     struct Unk020c9990X *v5;

@@ -68,7 +68,7 @@ struct Unk020cf000 *func_020cf000(struct Unk020ce1d4 *a0) {
         if (v3->mUnk_00 == 0 && v3->mUnk_04 == 0) {
             v5 = 0;
         }
-        if (v5 && v3->mUnk_00 == a0->mUnk_00 && v3->mUnk_04 == a0->mUnk_04) {
+        if (v5 && v3->mUnk_00 == a0->mUnk_00.mUnk_00 && v3->mUnk_04 == a0->mUnk_00.mUnk_04) {
             v1 = v3;
             break;
         }
@@ -292,7 +292,7 @@ static inline void func_020ce8e0_inline(struct Unk020ce1d4 *a0, struct Unk020c8d
     volatile u16 b0;
 
     if (a1) {
-        *(struct Unk020c8d14 *) a0 = *a1;
+        a0->mUnk_00 = *a1;
     } else {
         b0 = 0;
         MIi_CpuClear16(b0, a0, 8);

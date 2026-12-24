@@ -225,7 +225,7 @@ void func_0211493c(void) {
                 if (data_0215a074->mUnk_2c) {
                     data_0215a074->mUnk_2c(0, v1, data_0215a074->mUnk_184[v1].mUnk_00);
                 }
-                func_020ca4f4((struct Unk020ca4f4 *) &data_0215a074->mUnk_04, v5->mUnk_04);
+                func_020ca4f4(&data_0215a074->mUnk_04, v5->mUnk_04);
                 data_0215a074->mUnk_178[v1] = 0;
                 data_0215a074->mUnk_174 = -1;
                 return;

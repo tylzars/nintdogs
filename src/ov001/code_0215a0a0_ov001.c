@@ -160,7 +160,7 @@ s32 func_ov001_0215a434(void) {
 
 void func_ov001_0215a430(void) {}
 
-struct Unk02004270Z *func_ov001_0215a2d4(struct Unk0207d42cB **a0) {
+struct Unk0200562c *func_ov001_0215a2d4(struct Unk0207d42cB **a0) {
     struct Unk0200562c *v1;
     struct Unk02005e08 b16;
 
@@ -185,7 +185,7 @@ struct Unk02004270Z *func_ov001_0215a2d4(struct Unk0207d42cB **a0) {
     reg_G2S_DB_BLDCNT = 0;
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0xe000;
     func_020075b8(a0);
-    return (struct Unk02004270Z *) v1;
+    return v1;
 }
 
 void func_ov001_0215a170(s32 a0) {

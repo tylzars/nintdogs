@@ -226,7 +226,7 @@ void func_020ca7d8(void *a0, s32 a1, s32 (*a2)()) {
 }
 
 void func_020ca7c8(struct Unk020c4238 *a0, void *a1) {
-    func_020c95fc((struct Unk020c95fcV *) a0->mUnk_74, a1);
+    func_020c95fc(a0->mUnk_74, a1);
 }
 
 void func_020ca7b8(struct Unk020c4238 *a0, void *a1) {

@@ -1,3 +1,4 @@
+#include "linked_list_add_remove_and_walk.h"
 #include "main/code_020d2d84.h"
 #include "code_0206cbc4.h"
 #include "code_02085e88.h"
@@ -26,15 +27,6 @@
 #include "main/code_020d44f4.h"
 #include "main/code_020d4d94.h"
 
-struct Unk020d3bb0M {
-    /* 0 */ s16 mUnk_00;
-    /* 2 */ s16 mUnk_02;
-    /* 4 */ s16 mUnk_04;
-    /* 6 */ s16 mUnk_06;
-    /* 8 */ s32 mUnk_08;
-    /* c */ u8 pad_0c[0x8];
-};
-
 static inline void func_020d3bb0_inline(s32 a0, struct Unk0209b160B *a1, s32 a2) {
     if (a0 != 0) {
         NNS_GfdRegisterNewVramTransferTask(0xb, 0x480, a1->mUnk_0c[0] + a2, 0x180);
@@ -51,15 +43,15 @@ s32 func_020d3bb0(struct Unk0209d90cW *a0) {
     struct Unk02007344 *v4;
     s32 v9;
     struct Unk0209b160B *v10;
-    struct Unk020d3bb0D *v11;
+    struct Unk0214cf5cB *v11;
     struct Unk0209b160B *v12;
     s32 v13;
-    struct Unk020d3bb0D *v14;
+    struct Unk0214cf5cB *v14;
     struct Unk0209b160B *v15;
     struct Unk0209b160B *v16;
     struct Unk0209b160B *v17;
     struct Unk0209b160B *v18;
-    struct Unk020d3bb0D *v19;
+    struct Unk0214cf5cB *v19;
     struct Unk0209b160B *v20;
     s32 v21;
     struct Unk02007344 *v22;
@@ -81,9 +73,9 @@ s32 func_020d3bb0(struct Unk0209d90cW *a0) {
     volatile u16 b34;
     volatile u16 b36;
     struct Unk020861a4Z b89;
-    struct Unk020d3bb0M b48;
-    u8 b68[20];
-    u8 b88[20];
+    struct Unk020cb784Z b48;
+    struct Unk020cb784Z b68;
+    struct Unk020cb784Z b88;
 
     v1 = a0->mUnk_7a;
     v5 = func_020d3bb0_enum;
@@ -127,9 +119,9 @@ s32 func_020d3bb0(struct Unk0209d90cW *a0) {
             a0->mUnk_72 = 0;
             v11 = data_02159e64->mUnk_00;
             if (a0->mUnk_74 != 0) {
-                NNS_GfdRegisterNewVramTransferTask(7, 0x1800, v11->mUnk_14 + 0x800, 0x800);
+                NNS_GfdRegisterNewVramTransferTask(7, 0x1800, OFFSET_PTR(void, v11->mUnk_14, 0x800), 0x800);
             } else {
-                NNS_GfdRegisterNewVramTransferTask(0x14, 0x1800, v11->mUnk_14 + 0x800, 0x800);
+                NNS_GfdRegisterNewVramTransferTask(0x14, 0x1800, OFFSET_PTR(void, v11->mUnk_14, 0x800), 0x800);
             }
             v12 = data_02159e64->mUnk_14;
             func_020d3bb0_inline(a0->mUnk_74, v12, 0);
@@ -198,13 +190,13 @@ s32 func_020d3bb0(struct Unk0209d90cW *a0) {
 
                     a0->mUnk_94 = 4;
                     v22 = a0->mUnk_68;
-                    v24 = func_020cbc18(a0->mUnk_88, b48.mUnk_08);
+                    v24 = func_020cbc18(a0->mUnk_88, b48.mUnk_08[0]);
                     b90.mUnk_00 = data_02130fa0;
                     b91.mUnk_00 = data_02130fa4;
                     b34 = data_02130f94[0] |
                           ((data_02130f94[0] << 0xc) | (data_02130f94[0] << 8) | (data_02130f94[0] << 4));
                     MIi_CpuClear16(b34, v22->mUnk_00, v22->mUnk_10);
-                    func_020cacf0(b68, data_02159e5c, v22, b90, b91, 1, 1, v24, 1, 0);
+                    func_020cacf0(&b68, data_02159e5c, v22, b90, b91, 1, 1, v24, 1, 0);
                     v28 = a0->mUnk_68;
                     if (a0->mUnk_74 != 0) {
                         NNS_GfdRegisterNewVramTransferTask(7, 0x1c00, v28->mUnk_00, v28->mUnk_10);
@@ -222,13 +214,13 @@ s32 func_020d3bb0(struct Unk0209d90cW *a0) {
                         struct Unk020861a4Z b93;
 
                         v34 = (&a0->mUnk_60)[v31];
-                        v35 = func_020cbc18(a0->mUnk_88, (&b48.mUnk_08)[v31]);
+                        v35 = func_020cbc18(a0->mUnk_88, b48.mUnk_08[v31]);
                         b92.mUnk_00 = data_02130fa8;
                         b93.mUnk_00 = data_02130fac;
                         v37 = data_02130f94[v31];
                         b36 = v37 | ((v37 << 0xc) | (v37 << 8) | (v37 << 4));
                         MIi_CpuClear16(b36, v34->mUnk_00, v34->mUnk_10);
-                        func_020cacf0(b88, data_02159e5c, v34, b92, b93, 1, 1, v35, 1, 0);
+                        func_020cacf0(&b88, data_02159e5c, v34, b92, b93, 1, 1, v35, 1, 0);
                     }
                     v39 = a0->mUnk_60;
                     if (a0->mUnk_74 != 0) {
@@ -255,7 +247,7 @@ s32 func_020d3bb0(struct Unk0209d90cW *a0) {
         v43 = v3;
         NNS_GfdRegisterNewVramTransferTask(0x14, 0, v43->mUnk_00, v43->mUnk_10);
     }
-    MIi_CpuCopy16(a0->mUnk_18->mUnk_0c->mUnk_1c0, a0->mUnk_1c, 0x40);
+    MIi_CpuCopy16(OFFSET_PTR(void, a0->mUnk_18->mRawData, 0x1c0), a0->mUnk_1c, 0x40);
     if (a0->mUnk_74 != 0) {
         NNS_GfdRegisterNewVramTransferTask(0xf, 0x1c0, a0->mUnk_1c, 0x40);
     } else {
@@ -365,21 +357,21 @@ void func_020d385c(s32 a0, s32 a1) {
         if (a0 == 0) {
             v15 = data_02159e64;
             v3 = v15;
-            v16 = *(u16 *) (v15->mUnk_18->mUnk_0c->mUnk_1c0 + v1 * 2 + 0x12);
+            v16 = *(u16 *) (OFFSET_PTR(u8, v15->mUnk_18->mRawData, 0x1c0) + v1 * 2 + 0x12);
             v5 = v16 & 0x1f;
             v6 = (v16 & 0x3e0) >> 5;
             v7 = (v16 & 0x7c00) >> 0xa;
         } else if (a0 == a1) {
             v2 = data_02159e64;
             v3 = v2;
-            v4 = v2->mUnk_18->mUnk_0c->mUnk_1de;
+            v4 = *OFFSET_PTR(u16, v2->mUnk_18->mRawData, 0x1de);
             v5 = v4 & 0x1f;
             v6 = (v4 & 0x3e0) >> 5;
             v7 = (v4 & 0x7c00) >> 0xa;
         } else {
             v8 = data_02159e64;
             v3 = v8;
-            v9 = v8->mUnk_18->mUnk_0c->mUnk_1c0;
+            v9 = OFFSET_PTR(void, v8->mUnk_18->mRawData, 0x1c0);
             v10 = *(u16 *) (v9 + 0x1e);
             v11 = *(u16 *) (v9 + v1 * 2 + 0x12);
             v12 = (v11 & 0x1f) << 0x10;
@@ -657,7 +649,7 @@ void func_020d2d84(void) {
             }
             data_02159e64->mUnk_6c = 2;
             data_02159e64->mUnk_6e = 0;
-            MIi_CpuCopy16(data_02159e64->mUnk_18->mUnk_0c->mUnk_1c0, data_02159e64->mUnk_1c, 0x40);
+            MIi_CpuCopy16(OFFSET_PTR(void, data_02159e64->mUnk_18->mRawData, 0x1c0), data_02159e64->mUnk_1c, 0x40);
             v7 = data_02159e64->mUnk_1c;
             if (data_02159e64->mUnk_74 != 0) {
                 NNS_GfdRegisterNewVramTransferTask(0xf, 0x1c0, v7, 0x40);

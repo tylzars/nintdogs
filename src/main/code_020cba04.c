@@ -35,10 +35,14 @@ s32 func_020cbd60(void) {
     return v4;
 }
 
+static inline void *func_020cbc38_inline(u8 *a0, s32 a1) {
+    return a0 + a1;
+}
+
 void func_020cbc38(void *a0, struct Unk02081174 *a1) {
     u32 v3;
     u8 *v2;
-    struct Unk020cbc38 *v1;
+    struct Unk020cb9f8 *v1;
 
     v1 = a0;
     v3 = 0;
@@ -59,23 +63,23 @@ void func_020cbc38(void *a0, struct Unk02081174 *a1) {
         switch (*(u32 *) v2) {
             case 0x31464e49:
                 v1->mUnk_00 = v2;
-                v1->mUnk_04 = v2 + 0x10;
+                v1->mUnk_04 = func_020cbc38_inline(v2, 0x10);
                 break;
             case 0x31544144:
                 v1->mUnk_08 = v2 + 8;
                 break;
             case 0x3144494d:
-                v1->mUnk_0c = v2;
-                v1->mUnk_10 = v2 + 0x10;
+                v1->mUnk_0c = func_020cbc38_inline(v2, 0);
+                v1->mUnk_10 = func_020cbc38_inline(v2, 0x10);
                 break;
             case 0x31574c46:
                 v1->mUnk_14 = v2;
-                v1->mUnk_18 = v2 + 0x10;
-                v1->mUnk_1c = v1->mUnk_18 + *(u16 *) (v1->mUnk_14 + 8) * 8;
+                v1->mUnk_18 = func_020cbc38_inline(v2, 0x10);
+                v1->mUnk_1c = (void *) (v1->mUnk_18 + *(u16 *) (v1->mUnk_14 + 8));
                 break;
             case 0x31494c46:
-                v1->mUnk_24 = v2;
-                v1->mUnk_28 = v2 + 0x10;
+                v1->mUnk_24 = func_020cbc38_inline(v2, 0);
+                v1->mUnk_28 = func_020cbc38_inline(v2, 0x10);
                 break;
         }
         v2 += *(u32 *) (v2 + 4);

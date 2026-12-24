@@ -87,7 +87,7 @@ void func_02102340(s32 a0, struct Unk0215a028 *a1) {
         v6->mUnk_10 = 0;
         v6->mUnk_00 = 0;
     } else {
-        v6->mUnk_10 = func_02006b68(v4)->mUnk_0c;
+        v6->mUnk_10 = func_02006b68(v4)->mRawData;
         v6->mUnk_00 = 1;
     }
     func_0210334c(3, v3);
@@ -103,7 +103,7 @@ void func_02102340(s32 a0, struct Unk0215a028 *a1) {
         v8->mUnk_10 = 0;
         v8->mUnk_00 = 0;
     } else {
-        v8->mUnk_10 = func_02006b68(v4)->mUnk_0c;
+        v8->mUnk_10 = func_02006b68(v4)->mRawData;
         v8->mUnk_00 = 1;
     }
     func_0210334c(1, v3);

@@ -433,7 +433,7 @@ static inline s32 func_020f30a4_inline(struct Unk02085e88 *a0, u16 a1) {
     return v7;
 }
 
-void func_020f30a4(struct Unk02085e88 *a0, struct Unk02086374 *a1, struct Unk020f240cX a2, struct Unk020f240cX a3,
+void func_020f30a4(struct Unk02085e88 *a0, struct Unk02086374 *a1, struct Unk020861a4Z a2, struct Unk020861a4Z a3,
                    s32 a4, s32 a5, u16 *a6, s32 a7, s32 a8) {
     u16 v7;
     s32 v6;
@@ -448,7 +448,7 @@ void func_020f30a4(struct Unk02085e88 *a0, struct Unk02086374 *a1, struct Unk020
     v2 = func_02085ecc(a0, a6, a5);
     v3 = func_020866b4(a2, v1);
     v4 = func_0208666c(a3, v2);
-    v5 = a2.mUnk_00_e;
+    v5 = a2.mUnk_00_14;
     switch (v5) {
         case 1:
             v3 += (v1 + 1) / 2;

@@ -59,7 +59,7 @@ static inline void func_020c4abc_inline(struct Unk020c93d4 *a0) {
 
 void func_020c4abc(struct Unk020c4238 *a0, struct Unk0207d42cB **a1) {
     struct Unk0210c79c *v1;
-    struct Unk020c4abc *v2;
+    struct Unk020c95fcV *v2;
     struct Unk020c93d4 *v3;
     void *v4;
     char b0[64];
@@ -77,7 +77,7 @@ void func_020c4abc(struct Unk020c4238 *a0, struct Unk0207d42cB **a1) {
     func_0205ece8(b0, 0x40, "%s:Tbird.nsbca", a0->mUnk_1ec);
     v4 = GetFileEntryByIndex(func_0207e0d0(b0), 0);
     v2 = a0->mUnk_74;
-    func_020c95fc((struct Unk020c95fcV *) v2, v4);
+    func_020c95fc(v2, v4);
     func_020c4abc_inline((struct Unk020c93d4 *) &v2->mUnk_14);
     func_020ca970(a0, a1, 1);
     func_0205ece8(b64, 0x40, "%s:Tbird.nsbtp", a0->mUnk_1ec);

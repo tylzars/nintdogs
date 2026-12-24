@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-struct Unk02004270Z;
+struct Unk0200562c;
 struct Unk02006cb4;
 struct Unk0207d42cB;
 struct Unk02159e2c;
@@ -30,5 +30,5 @@ void func_ov012_0215a228(void);
 void func_ov012_0215a308(void);
 struct Unk02159e2c *func_ov012_0215a4dc(struct Unk0207d42cB **a0);
 void func_ov012_0215a570(void *a0, s32 a1);
-struct Unk02004270Z *func_ov012_0215a6a0(struct Unk0207d42cB **a0);
+struct Unk0200562c *func_ov012_0215a6a0(struct Unk0207d42cB **a0);
 void func_ov012_0215a790(void);

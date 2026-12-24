@@ -46,7 +46,7 @@ void func_0210717c(void) {
     void *v2;
     u16 v3;
     struct Unk020c7c48W *v4;
-    struct Unk0214cf5cB *v6;
+    NNSG2dPaletteData *v6;
     struct Unk020fc3f4 *v5;
     s32 v7;
     s32 v8;

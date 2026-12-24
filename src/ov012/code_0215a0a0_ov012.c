@@ -45,7 +45,7 @@ struct Unkov012_0215a7c0B *data_ov012_0215a7c0;
 
 void func_ov012_0215a790(void) {}
 
-struct Unk02004270Z *func_ov012_0215a6a0(struct Unk0207d42cB **a0) {
+struct Unk0200562c *func_ov012_0215a6a0(struct Unk0207d42cB **a0) {
     struct Unk0200562c *v1;
     struct Unk02005e08 b16;
 
@@ -67,7 +67,7 @@ struct Unk02004270Z *func_ov012_0215a6a0(struct Unk0207d42cB **a0) {
     func_020055fc(&v1->mUnk_2c, 1, 0, 0, 0, 0, 1, 0);
     func_020055a4(&v1->mUnk_78, 2, 0, 0, 0, 2, 1);
     func_020d45fc(v1);
-    return (struct Unk02004270Z *) v1;
+    return v1;
 }
 
 void func_ov012_0215a570(void *a0, s32 a1) {
@@ -139,7 +139,7 @@ struct Unk02159e2c *func_ov012_0215a4dc(struct Unk0207d42cB **a0) {
 
 void func_ov012_0215a308(void) {
     struct Unk0207d42cB **v1;
-    struct Unk02004270Z *v2;
+    struct Unk0200562c *v2;
     s32 v3;
     s32 v4;
     struct Unk020068b4Z b0;

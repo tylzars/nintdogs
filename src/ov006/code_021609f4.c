@@ -72,13 +72,13 @@ void func_ov006_021610a8(struct Unkov006_02160774_109 *a0, s32 *a1, struct Unkov
     v1->mUnk_54->mUnk_24 = *v4;
     v8 = a2->mUnk_04 >> 4 << 1;
     MTX_RotY43_(&v1->mUnk_54->mUnk_3c, data_02124e64[v8], data_02124e64[v8 + 1]);
-    func_020ca4f4((struct Unk020ca4f4 *) &data_ov006_02164260->mUnk_04, (struct Unk021249c8 *) v1->mUnk_54);
+    func_020ca4f4(&data_ov006_02164260->mUnk_04, (struct Unk021249c8 *) v1->mUnk_54);
     for (v9 = 0; v9 < 2; v9++) {
         v1->mUnk_58[v9] = (struct Unk020ca73c *) func_020caa6c(a1, 0x88, v3);
         func_020ca750(v1->mUnk_58[v9], 0x39ce);
         func_020ca78c(v1->mUnk_58[v9], 0x7fff);
         func_020ca73c(v1->mUnk_58[v9], 3);
-        func_020ca4f4((struct Unk020ca4f4 *) &data_ov006_02164260->mUnk_04, (struct Unk021249c8 *) v1->mUnk_58[v9]);
+        func_020ca4f4(&data_ov006_02164260->mUnk_04, (struct Unk021249c8 *) v1->mUnk_58[v9]);
         v1->mUnk_58[v9]->mUnk_24 = a2->mUnk_14;
         v1->mUnk_58[v9]->mUnk_3c = v1->mUnk_54->mUnk_3c;
         func_ov006_02160f94(a0, v9);

@@ -69,9 +69,9 @@ void func_ov021_0215a4b4(void) {
     func_020054cc(v2, 0x200010);
     func_020055fc(&v2->mUnk_2c, 1, 0, 0, 1, 5, 1, 0);
     data_ov021_0215a740 = func_ov021_0215a624(v1);
-    func_020042d8((struct Unk02004270Z *) v2);
+    func_020042d8(v2);
     GX_LoadOBJ(data_ov021_0215a740->mUnk_10->mUnk_14, 0, 0x4000);
-    GX_LoadOBJPltt(data_ov021_0215a740->mUnk_14->mUnk_0c, 0, 0x100);
+    GX_LoadOBJPltt(data_ov021_0215a740->mUnk_14->mRawData, 0, 0x100);
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
     func_020058f0();
 }

@@ -38,7 +38,7 @@ struct Unkov004_0216e3c4B *func_ov004_0216ca44(struct Unk0207d42cB **a0) {
     }
     v2 = func_020038a8((s32 *) a0, 0x48);
     data_ov004_0216e3c4 = v2;
-    func_020c9f18(v2->mUnk_1c);
+    func_020c9f18(&v2->mUnk_1c);
     data_ov004_0216e3c4->mUnk_00 = 0;
     data_ov004_0216e3c4->mUnk_04 = 0;
     data_ov004_0216e3c4->mUnk_08 = 0;
@@ -70,21 +70,17 @@ void func_ov004_0216c85c(struct Unk0207d42cB **a0) {
     data_ov004_0216e3c4->mUnk_18 = func_020ca3a8(a0, func_0207e0d0(b1));
     ArchiveUnload(v1);
     data_ov004_0216e3c4->mUnk_00 = (struct Unkov004_0216d678 *) func_ov004_0216d79c(a0, data_ov004_0216e3c4->mUnk_10);
-    func_020ca4f4((struct Unk020ca4f4 *) data_ov004_0216e3c4->mUnk_1c,
-                  (struct Unk021249c8 *) data_ov004_0216e3c4->mUnk_00);
+    func_020ca4f4(&data_ov004_0216e3c4->mUnk_1c, (struct Unk021249c8 *) data_ov004_0216e3c4->mUnk_00);
     data_ov004_0216e3c4->mUnk_04 = (struct Unkov004_0216c680 *) func_ov004_0216c550(a0, data_ov004_0216e3c4->mUnk_18);
-    func_020ca4f4((struct Unk020ca4f4 *) data_ov004_0216e3c4->mUnk_1c,
-                  (struct Unk021249c8 *) data_ov004_0216e3c4->mUnk_04);
+    func_020ca4f4(&data_ov004_0216e3c4->mUnk_1c, (struct Unk021249c8 *) data_ov004_0216e3c4->mUnk_04);
     data_ov004_0216e3c4->mUnk_08 = (struct Unkov004_0216d62c *) func_ov004_0216d79c(a0, data_ov004_0216e3c4->mUnk_14);
-    func_020ca4f4((struct Unk020ca4f4 *) data_ov004_0216e3c4->mUnk_1c,
-                  (struct Unk021249c8 *) data_ov004_0216e3c4->mUnk_08);
+    func_020ca4f4(&data_ov004_0216e3c4->mUnk_1c, (struct Unk021249c8 *) data_ov004_0216e3c4->mUnk_08);
     data_ov004_0216e3c4->mUnk_0c = (struct Unkov004_0216c680 *) func_ov004_0216c550(a0, data_ov004_0216e3c4->mUnk_18);
-    func_020ca4f4((struct Unk020ca4f4 *) data_ov004_0216e3c4->mUnk_1c,
-                  (struct Unk021249c8 *) data_ov004_0216e3c4->mUnk_0c);
+    func_020ca4f4(&data_ov004_0216e3c4->mUnk_1c, (struct Unk021249c8 *) data_ov004_0216e3c4->mUnk_0c);
 }
 
 void func_ov004_0216c840(struct Unk0200cf88 *a0) {
-    func_020ca670(a0, data_ov004_0216e3c4->mUnk_1c);
+    func_020ca670(a0, &data_ov004_0216e3c4->mUnk_1c);
 }
 
 void func_ov004_0216c814(s32 a0) {

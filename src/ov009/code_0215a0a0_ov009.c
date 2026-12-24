@@ -210,7 +210,7 @@ s32 func_ov009_0215a47c(void) {
     data_ov009_0215ad80->mUnk_f4 = func_02006b9c(v3);
     data_ov009_0215ad80->mUnk_f8 = func_02006b68(v4);
     data_ov009_0215ad80->mUnk_fc = v5;
-    func_020042d8((struct Unk02004270Z *) v2);
+    func_020042d8(v2);
     func_0207c7c8(4, 1);
     func_0207ca44(0x8000, 1);
     v19 = func_ov009_0215a47c_enum;
@@ -287,7 +287,7 @@ s32 func_ov009_0215a47c(void) {
     NNS_G3dAnmObjInit((NNSG3dAnmObj *) v17->mUnk_e8, v17->mUnk_ec, v7, NNS_G3dGetTex((NNSG3dResFileHeader *) v19));
     v18 = data_ov009_0215ad80;
     NNS_G3dRenderObjAddAnmObj((NNSG3dRenderObj *) v18->mUnk_7c, (NNSG3dAnmObj *) v18->mUnk_e8);
-    GX_LoadBGPltt(data_ov009_0215ad80->mUnk_f8->mUnk_0c, 0, 0x200);
+    GX_LoadBGPltt(data_ov009_0215ad80->mUnk_f8->mRawData, 0, 0x200);
     func_0206b4ac(data_ov009_0215ad80->mUnk_f4->mUnk_14, 0, 0x8000);
     func_0206b7ec(data_ov009_0215ad80->mUnk_fc, 0, 0x800);
     return func_020058f0();

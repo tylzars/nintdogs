@@ -2732,7 +2732,7 @@ void func_ov003_02191cf4(struct Unk0200cf88 *a0) {
         if (v2->mUnk_8c.mUnk_04 != 3) {
             a0->mUnk_3b4 = *v4;
         } else {
-            func_020dc574((struct Unk020dc574X *) data_0214da80, (struct Unk020dc574W *) &a0->mUnk_3b4);
+            func_020dc574(data_0214da80, &a0->mUnk_3b4);
         }
         VEC_Subtract(&b12, &a0->mUnk_2a0, &b24);
         VEC_Subtract(&b0, &a0->mUnk_2a0, &b36);
