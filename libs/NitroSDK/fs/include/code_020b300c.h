@@ -5,6 +5,7 @@
 #include "code_020080c8.h"
 #include "code_0200cb28.h"
 #include "code_020a54c0.h"
+#include "code_020a5ee4.h"
 
 struct Unk020b8774B;
 struct Unk0206ab00;

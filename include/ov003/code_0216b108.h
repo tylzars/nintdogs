@@ -40,4 +40,3 @@ void func_ov003_0216bae8(struct Unk0200cf88 *a0);
 void func_ov003_0216bb2c(struct Unk0200cf88 *a0);
 void func_ov003_0216bb70(struct Unk0200cf88 *a0);
 void func_ov003_0216bc10(struct Unk0200cf88 *a0);
-void func_ov003_0216bcb0(struct Unk0200cf88 *a0);

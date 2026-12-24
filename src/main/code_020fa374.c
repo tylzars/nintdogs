@@ -2,13 +2,20 @@
 #include "code_0200347c.h"
 #include "code_02070c3c.h"
 #include "code_0209b160.h"
+#include "code_0209b8b4.h"
 #include "main/code_020e67e4.h"
+#include "main/code_020e6d60.h"
 #include "main/code_020ec1ec.h"
 #include "main/code_020f48ec.h"
 #include "main/code_020f4f70.h"
 #include "main/code_020f8248.h"
+#include "main/code_020f83fc.h"
 #include "main/code_020f9bd4.h"
+#include "main/code_020f9db8.h"
 #include "main/code_020fadd4.h"
+#include "main/code_020fb634.h"
+#include "main/code_020fb538.h"
+#include "main/code_020fb160.h"
 
 void func_020fa374(struct Unk020f4f70 *a0) {
     struct Unk0215a008 *v11;

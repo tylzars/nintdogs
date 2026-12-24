@@ -14,6 +14,7 @@
 #include "itcm/code_01ff8058.h"
 #include "main/code_0203ec80.h"
 #include "main/code_020ca3a8.h"
+#include "main/code_020ca670.h"
 #include "ov019/code_0215a0a0_ov019.h"
 #include "ov019/code_0215b70c.h"
 #include "ov019/code_0215ecf4.h"

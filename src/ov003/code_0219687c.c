@@ -8,6 +8,7 @@
 #include "code_020362a8.h"
 #include "code_0203de80.h"
 #include "code_020a6d78.h"
+#include "code_020a6ff8.h"
 
 static inline u16 func_ov003_02196c40_inline(u16 a0) {
     struct Unk0214da84 *v1;

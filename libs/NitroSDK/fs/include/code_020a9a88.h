@@ -58,6 +58,3 @@ void func_020a9d9c(struct Unk021249c8 *a0);
 s32 func_020a9f20(struct Unk021249c8 *a0);
 void func_020aa02c(struct Unk021249c8 *a0);
 void func_020aa160(struct Unk021249c8 *a0);
-void func_020aa218(struct Unk021249c8 *a0);
-void func_020aa380(struct Unk021249c8 *a0);
-void func_020aa550(struct Unk021249c8 *a0);

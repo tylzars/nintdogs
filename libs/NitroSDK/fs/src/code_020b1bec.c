@@ -1,0 +1,229 @@
+#include "code_020b1bec.h"
+#include "code_020b182c.h"
+#include "code_0200347c.h"
+#include "code_02006724.h"
+#include "code_020073e4.h"
+#include "code_020080c8.h"
+#include "code_02009688.h"
+#include "code_0200c0d8.h"
+#include "code_0200cb28.h"
+#include "code_0200d7d0.h"
+#include "code_0201ca60.h"
+#include "code_02026bfc.h"
+#include "code_02027884.h"
+#include "code_02029144.h"
+#include "code_02033bf4.h"
+#include "code_02044898.h"
+#include "code_02067c84.h"
+#include "code_020681f8.h"
+#include "code_0208b340.h"
+#include "code_0208b948.h"
+#include "code_020a60fc.h"
+#include "code_020a7924.h"
+#include "code_020a7af4.h"
+#include "code_020a85bc.h"
+#include "code_020a8a94.h"
+#include "code_020ab418.h"
+#include "code_020aedfc.h"
+#include "code_020af22c.h"
+#include "code_020af390.h"
+#include "fixed_divide_and_square_root.h"
+#include "itcm/code_01ffd8f8.h"
+#include "main/code_020344e8.h"
+#include "main/code_020dbb00.h"
+
+static inline s32 func_020b1ddc_inline(Vec3 *a0, Vec3 *a1, s32 a2, Vec3 *a3) {
+    s32 v1;
+    s32 v2;
+    s32 v3;
+    s32 v4;
+    s32 v5;
+    s32 v6;
+
+    v1 = a1->y - a0->y;
+    if (v1 < a2 && v1 > -a2) {
+        v2 = a1->x - a0->x;
+        if (v2 < a2 && v2 > -a2) {
+            v3 = a1->z - a0->z;
+            if (v3 < a2 && v3 > -a2) {
+                v4 = (s32) (((s64) v3 * v3 + 0x800) >> 12) +
+                     ((s32) (((s64) v2 * v2 + 0x800) >> 12) + (s32) (((s64) v1 * v1 + 0x800) >> 12));
+                if (v4 != 0 && v4 < (s32) (((s64) a2 * a2 + 0x800) >> 12)) {
+                    v5 = FX_Sqrt(v4);
+                    v6 = func_02067ca0(a2 - v5, v5);
+                    a3->x += (s32) (((s64) v2 * v6 + 0x800) >> 12);
+                    a3->y += (s32) (((s64) v1 * v6 + 0x800) >> 12);
+                    a3->z += (s32) (((s64) v3 * v6 + 0x800) >> 12);
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+void func_020b2360(struct Unk021249c8 *a0, s32 a1) {
+    void *v1;
+    void *v2;
+    s32 v3;
+
+    v1 = func_01ffdb08(a0->mUnk_8c.mUnk_0c);
+    v2 = func_02044980(0);
+    func_020a83c0(a0);
+    v3 = a0->mUnk_120;
+    if (func_020dc3d4(v2, &a0->mUnk_bc, (v3 >> 1) + (v3 >> 3)) != 0) {
+        func_020afa9c(a0, a1);
+        return;
+    }
+    if (func_02033eb8(v1) != 0) {
+        return;
+    }
+    func_020afbc4(a0);
+}
+
+void func_020b2274(struct Unk021249c8 *a0) {
+    void *v1;
+    struct Unk0203b934_108 *v2;
+    struct Unk020b2274Z b0;
+
+    v1 = func_01ffdb08(a0->mUnk_8c.mUnk_0c);
+    func_02044980(0);
+    func_020a83c0(a0);
+    v2 = data_02159e94;
+    if ((v2->mUnk_82.mUnk_02 & 1) != 0) {
+        b0.mUnk_00 = v2->mUnk_9c;
+        a0->mUnk_bc.x = (a0->mUnk_bc.x >> 1) + (b0.mUnk_00.x >> 1);
+        a0->mUnk_bc.y = (a0->mUnk_bc.y >> 1) + (b0.mUnk_00.y >> 1);
+        a0->mUnk_bc.z = (a0->mUnk_bc.z >> 1) + (b0.mUnk_00.z >> 1);
+    }
+    if ((data_02159e94->mUnk_82.mUnk_02 & 1) == 0) {
+        func_020afb00(a0);
+        return;
+    }
+    if (func_02033e94(v1) != 0) {
+        return;
+    }
+    func_020afbf4(a0);
+    func_0208b9c8((struct Unk0208ad24 *) (&a0->mUnk_190), 6);
+}
+
+s32 func_020b2188(struct Unk020275e0B *a0, s32 a1, struct Unk020b2188 *a2, s32 a3) {
+    s32 v1;
+    s32 v2;
+    s32 v3;
+    s32 v4;
+    s32 v5;
+    s32 v6;
+    s32 v7;
+
+    v1 = a1 + a3;
+    v2 = a0->mUnk_00.mUnk_04 - a2->mUnk_00.y;
+    v3 = v2 > 0 ? v2 : -v2;
+    if (v3 < v1) {
+        v4 = a0->mUnk_00.mUnk_00 - a2->mUnk_00.x;
+        v5 = v4 > 0 ? v4 : -v4;
+        if (v5 < v1) {
+            v6 = a0->mUnk_00.mUnk_08 - a2->mUnk_00.z;
+            v7 = v6 > 0 ? v6 : -v6;
+            if (v7 < v1 && (s32) (((s64) v6 * v6 + 0x800) >> 12) +
+                                   ((s32) (((s64) v4 * v4 + 0x800) >> 12) + (s32) (((s64) v2 * v2 + 0x800) >> 12)) <
+                               (s32) (((s64) v1 * v1 + 0x800) >> 12)) {
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+s32 func_020b1f88(void *a0, void *a1, s32 a2, void *a3) {
+    Vec3 b0;
+    Vec3 b12;
+    Vec3 b24;
+    s32 v1;
+    s32 v2;
+
+    func_020275e0(a0, &b24);
+    func_02027608(a0, &b12);
+    VEC_Add(&b24, &b12, &b0);
+    b0.x >>= 1;
+    b0.y >>= 1;
+    b0.z >>= 1;
+    v1 = func_02028120(a0);
+    v2 = func_02028120(a0);
+    return func_020b1ddc_inline(&b0, a1, a2 + ((v1 << 1) + (v2 >> 2)), a3);
+}
+
+s32 func_020b1ddc(void *a0, void *a1, s32 a2, void *a3) {
+    Vec3 b0;
+
+    func_02027630(a0, (struct Unk02027630X *) &b0);
+    return func_020b1ddc_inline(&b0, a1, a2 + func_020274f0(a0), a3);
+}
+
+s32 func_020b1db4(Vec3 *a0, s32 a1, Vec3 *a2) {
+    s32 v1;
+
+    v1 = a0->y;
+    if (v1 < a1) {
+        a2->y += a1 - v1;
+        return 1;
+    }
+    return 0;
+}
+
+s32 func_020b1d6c(u32 a0, s32 a1) {
+    struct Unk02159e78B *v1;
+    s32 v2;
+    s32 v3;
+    s32 v4;
+    s32 v5;
+
+    v1 = data_02159e78;
+    v3 = v1->mUnk_0c;
+    v5 = v3 + 0x1b34;
+    if (a1 < 0x800) {
+        v2 = a1 << 1;
+        v4 = 0x1000 - v2;
+        v5 -= v4;
+    }
+    if (a0 > 0x3c) {
+        a0 = 0x3c;
+    }
+    return v5 + (0x3c - a0) * 0x199;
+}
+
+s32 func_020b1bec(Vec3 *a0, s32 a1, s32 a2, Vec3 *a3, struct Unk020b1becB *a4) {
+    s32 v1;
+    s32 v2;
+    s32 v3;
+    s32 v4;
+    s32 v5;
+    s32 v6;
+    s32 v7;
+
+    v2 = a0->z;
+    v1 = a0->x;
+    v3 = (s32) (((s64) v1 * v1 + 0x800) >> 12) + (s32) (((s64) v2 * v2 + 0x800) >> 12);
+    if (v3 > (s32) (((s64) a2 * a2 + 0x800) >> 12)) {
+        v4 = FX_Sqrt(v3);
+        v5 = func_02067ca0(a2 - v4, v4);
+        v6 = a0->x;
+        if (v6 >= 0) {
+            if (a4->mUnk_00 <= 0) {
+                a3->x = a3->x + (s32) (((s64) v6 * v5 + 0x800) >> 12);
+            }
+        } else if (a4->mUnk_00 >= 0) {
+            a3->x = a3->x + (s32) (((s64) v6 * v5 + 0x800) >> 12);
+        }
+        v7 = a0->z;
+        if (v7 >= 0) {
+            if (a4->mUnk_08 <= 0) {
+                a3->z = a3->z + (s32) (((s64) v7 * v5 + 0x800) >> 12);
+            }
+        } else if (a4->mUnk_08 >= 0) {
+            a3->z = a3->z + (s32) (((s64) v7 * v5 + 0x800) >> 12);
+        }
+        return 1;
+    }
+    return 0;
+}

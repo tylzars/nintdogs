@@ -2,7 +2,10 @@
 #include "code_020073e4.h"
 #include "code_0200c0d8.h"
 #include "code_0209b160.h"
+#include "code_0209b8b4.h"
 #include "code_02099940.h"
+#include "code_0209a3ac.h"
+#include "code_0209a094.h"
 
 static inline void func_0203eb70_inline(struct Unk0200cf88 *a0, s32 a1, s16 a2) {
     a0->mUnk_d2 = 1;

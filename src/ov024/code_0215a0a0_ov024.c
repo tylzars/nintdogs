@@ -10,11 +10,15 @@
 #include "code_02076b9c.h"
 #include "code_02088dd0.h"
 #include "code_0209b160.h"
+#include "code_0209b8b4.h"
 #include "code_020c0278.h"
+#include "code_020c089c.h"
 #include "main/code_020042d8.h"
 #include "main/code_020c8af0.h"
+#include "main/code_020c9180.h"
 #include "main/code_020c9720.h"
 #include "main/code_020ca3a8.h"
+#include "main/code_020ca670.h"
 
 s16 data_ov024_0215a400;
 void **data_ov024_0215a404;

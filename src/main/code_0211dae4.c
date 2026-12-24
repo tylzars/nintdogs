@@ -7,12 +7,16 @@
 #include "code_02041bfc.h"
 #include "code_0205ece8.h"
 #include "main/code_020c665c.h"
+#include "main/code_020c6858.h"
 #include "main/code_020c8af0.h"
+#include "main/code_020c9180.h"
 #include "main/code_020c9720.h"
 #include "main/code_020ca3a8.h"
+#include "main/code_020ca670.h"
 #include "main/code_020d73dc.h"
 #include "main/code_02112af0.h"
 #include "main/code_0211c2b4.h"
+#include "main/code_0211c830.h"
 #include "tick_counter_and_alarm_init.h"
 
 const u8 data_02131880[8] = {1, 0, 0, 1, 1, 1, 1, 1};

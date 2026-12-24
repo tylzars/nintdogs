@@ -1,42 +1,18 @@
 #include "main/code_020faa90.h"
+#include "main/code_020fad68.h"
 #include "code_0200347c.h"
 #include "code_02005a68.h"
 #include "code_0201ca60.h"
 #include "code_0209b160.h"
+#include "code_0209b8b4.h"
 #include "main/code_020e67e4.h"
+#include "main/code_020e6d60.h"
 #include "main/code_020ec1ec.h"
 #include "main/code_020ece5c.h"
+#include "main/code_020ed274.h"
+#include "main/code_020ed1e8.h"
+#include "main/code_020ed0ac.h"
 #include "main/code_020f4f70.h"
-
-s32 func_020fadb0(s32 a0) {
-    s32 v1;
-
-    v1 = 0;
-    if (data_0215a008->mUnk_00 == a0) {
-        v1 = 1;
-    }
-    return v1;
-}
-
-void func_020fadac(void) {}
-
-void func_020fada8(void) {}
-
-void func_020fada4(void) {}
-
-void func_020fad8c(void) {
-    data_0215a008->mUnk_198 = 1;
-}
-
-void func_020fad88(void) {}
-
-void func_020fad84(void) {}
-
-void func_020fad80(void) {}
-
-void func_020fad68(void) {
-    data_0215a008->mUnk_19c = 1;
-}
 
 s32 func_020fad44(void) {
     s32 v1;

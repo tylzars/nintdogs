@@ -22,6 +22,8 @@
 #include "ov004/code_02169ec8.h"
 #include "code_02074848.h"
 #include "code_02099940.h"
+#include "code_0209a3ac.h"
+#include "code_0209a094.h"
 #include "code_02014f54.h"
 #include "data_02134fa8.h"
 

@@ -17,6 +17,8 @@
 #include "vector_by_matrix_multiply.h"
 #include "main/data_0213aa1c.h"
 #include "code_02099940.h"
+#include "code_0209a3ac.h"
+#include "code_0209a094.h"
 
 void func_01ff9428(s32 a0, MtxFx43 *a1, s32 a2) {
     struct Unk0203ec80J *v1;

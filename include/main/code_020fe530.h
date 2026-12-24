@@ -3,6 +3,7 @@
 #include "types.h"
 #include "frame_heap_create_allocate_and_free.h"
 #include "screen_data_unpack.h"
+#include "code_0200347c.h"
 
 struct RectTable;
 struct Unk020fe530W;
@@ -35,8 +36,8 @@ struct Unk020fec8c {
     /* 1c1a */ s16 mUnk_1c1a;
 };
 
-extern struct Unk0215a028 *data_0215a028;
 extern struct Unk02145f98B data_02145598;
+extern struct Unk0215a028 *data_0215a028;
 
 void func_020fe530(struct Unk020fd7f4 *a0);
 void func_020fe9a4(s32 a0);
@@ -55,4 +56,3 @@ void func_020fee7c(void);
 void func_020fee80(struct Unk020fec8c *a0);
 NNSFndHeapHandle func_020ff0ac(void);
 s32 func_020ff0c8(void);
-NNSG2dBinaryFileHeader *func_020ff0dc(s32 a0, u8 *a1);

@@ -13,6 +13,7 @@
 #include "code_02044898.h"
 #include "code_0204e4c4.h"
 #include "code_020a54c0.h"
+#include "code_020a5ee4.h"
 #include "main/code_020d73dc.h"
 #include "ov004/code_02165004_ov004.h"
 #include "ov004/code_0216a5a4.h"

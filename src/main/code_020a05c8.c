@@ -4,9 +4,11 @@
 #include "code_0201ca60.h"
 #include "code_02085d7c.h"
 #include "code_0209b160.h"
+#include "code_0209b8b4.h"
 #include "code_0209dc90.h"
 #include "code_0209ea14.h"
 #include "code_020a0bf0.h"
+#include "code_020a166c.h"
 #include "main/code_02102570.h"
 #include "main/code_02102e30.h"
 

@@ -18,6 +18,8 @@
 #include "code_02044898.h"
 #include "ov003/code_0216bda8.h"
 #include "code_02099940.h"
+#include "code_0209a3ac.h"
+#include "code_0209a094.h"
 
 void func_ov003_0216d68c(struct Unk0200cf88 *a0) {
     a0->mUnk_152[0] = 0;

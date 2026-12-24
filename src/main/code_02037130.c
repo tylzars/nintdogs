@@ -10,6 +10,8 @@
 #include "code_02038ce8.h"
 #include "code_02054b30.h"
 #include "code_02099940.h"
+#include "code_0209a3ac.h"
+#include "code_0209a094.h"
 
 s32 data_02139d18[7] = {0x24000, 0x24000, 0x24000, 0x24000, 0x48000, 0x48000, 0x4000};
 s32 data_02139cfc[7] = {0x10000, 0x10000, 0x10000, 0x10000, 0x20000, 0x20000, 0x1000};

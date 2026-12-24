@@ -6,6 +6,8 @@
 #include "code_02050fb8.h"
 #include "itcm/code_01ff8058.h"
 #include "code_02099940.h"
+#include "code_0209a3ac.h"
+#include "code_0209a094.h"
 
 static inline void func_020327bc_inline(Vec3 *v, s32 x, s32 y, s32 z) {
     v->x = x;

@@ -12,6 +12,7 @@
 #include "code_020be950.h"
 #include "code_020bf6c4.h"
 #include "code_020c0278.h"
+#include "code_020c089c.h"
 #include "ov007/code_0215a0a0_ov007.h"
 #include "ov007/code_0215a9cc.h"
 #include "ov007/code_0215c1e8.h"

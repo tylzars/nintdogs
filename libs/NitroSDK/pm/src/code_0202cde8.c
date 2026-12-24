@@ -4,6 +4,7 @@
 #include "code_0200c0d8.h"
 #include "code_02028490.h"
 #include "code_020a54c0.h"
+#include "code_020a5ee4.h"
 #include "main/code_020208f4.h"
 
 static inline s32 func_0202d804_inline(s32 a0) {

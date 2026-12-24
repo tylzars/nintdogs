@@ -19,6 +19,8 @@
 #include "main/data_0213aa1c.h"
 #include "code_02074848.h"
 #include "code_02099940.h"
+#include "code_0209a3ac.h"
+#include "code_0209a094.h"
 
 static inline struct Unk021249c8 *func_ov005_0215e288_inline(s32 a0) {
     return a0 < 0 || data_021555f8->mUnk_20 <= a0 ? 0 : data_021555f8->mUnk_04[a0];

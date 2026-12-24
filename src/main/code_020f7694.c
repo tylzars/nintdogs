@@ -10,21 +10,75 @@
 #include "code_0201d674.h"
 #include "code_02027884.h"
 #include "code_02099940.h"
+#include "code_0209a3ac.h"
+#include "code_0209a094.h"
 #include "code_0209b160.h"
+#include "code_0209b8b4.h"
 #include "code_0209be34.h"
 #include "code_020ae108.h"
 #include "itcm/code_01ffd8f8.h"
 #include "main/code_020cba04.h"
+#include "main/code_020cbf5c.h"
+#include "main/code_020cbdac.h"
 #include "main/code_020cc580.h"
+#include "main/code_020cce14.h"
 #include "main/code_020dc7dc.h"
 #include "main/code_020e67e4.h"
+#include "main/code_020e6d60.h"
 #include "main/code_020ece5c.h"
+#include "main/code_020ed274.h"
+#include "main/code_020ed1e8.h"
+#include "main/code_020ed0ac.h"
 #include "main/code_020ed8a0.h"
 #include "main/code_020f18dc.h"
 #include "main/code_020f240c.h"
+#include "main/code_020f2664.h"
 #include "main/code_020f8248.h"
+#include "main/code_020f83fc.h"
 #include "main/code_020f8f04.h"
 #include "main/code_020f9bd4.h"
+#include "main/code_020f9db8.h"
+#include "code_02085d14.h"
+#include "main/code_020ce6d0.h"
+#include "main/code_020ee564.h"
+#include "main/code_020eeffc.h"
+#include "main/code_020ef118.h"
+#include "main/code_020ef7b8.h"
+#include "main/code_020f3ca0.h"
+#include "main/code_020f48ec.h"
+#include "main/code_020faa90.h"
+#include "main/code_020fad68.h"
+#include "main/code_020fadd4.h"
+#include "main/code_020fb634.h"
+#include "main/code_020fb538.h"
+#include "main/code_020fb160.h"
+#include "main/code_020fe530.h"
+#include "main/code_020ff0dc.h"
+#include "main/code_020ff1b4.h"
+#include "main/code_020ff908.h"
+#include "main/code_02102570.h"
+#include "main/code_02103240.h"
+#include "main/code_02103658.h"
+#include "main/code_02103da8.h"
+#include "main/code_02104380.h"
+#include "main/code_021049f0.h"
+#include "main/code_02105578.h"
+#include "main/code_0210531c.h"
+#include "screen_data_unpack.h"
+
+struct Unk02145f98B data_02144df8 = {0,
+                                     'Test',
+                                     'Live',
+                                     (s32(*)()) func_020f8248,
+                                     (s32(*)()) func_020f8244,
+                                     (s32(*)()) func_020f8240,
+                                     (s32(*)()) func_020f7c7c,
+                                     (s32(*)()) func_020f7c78,
+                                     (s32(*)()) func_020f7c74,
+                                     (s32(*)()) func_020f7c5c,
+                                     (s32(*)()) func_020f7c24,
+                                     (s32(*)()) func_020f7c18,
+                                     (s32(*)()) func_020f7be8};
 
 void func_020f8244(void) {}
 

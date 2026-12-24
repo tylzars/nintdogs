@@ -22,6 +22,8 @@
 #include "main/data_0213aa1c.h"
 #include "code_02074848.h"
 #include "code_02099940.h"
+#include "code_0209a3ac.h"
+#include "code_0209a094.h"
 
 static inline s32 func_ov005_0215ab98_inline(s32 a0) {
     return a0 > 0 ? a0 : -a0;

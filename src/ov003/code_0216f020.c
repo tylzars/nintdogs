@@ -11,6 +11,7 @@
 #include "main/code_020ea53c.h"
 #include "ov003/code_02172200.h"
 #include "ov003/code_0218c400.h"
+#include "ov003/code_0218c7d0.h"
 
 static inline void func_ov003_0216fbf8_inline2(struct Unk0200cf88 *a0, s32 a1) {
     u32 v1;

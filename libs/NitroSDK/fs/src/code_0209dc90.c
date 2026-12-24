@@ -5,12 +5,16 @@
 #include "code_02088ee4.h"
 #include "code_0208fda4.h"
 #include "code_0209b160.h"
+#include "code_0209b8b4.h"
 #include "code_0209f9c0.h"
+#include "code_0209fc40.h"
 #include "main/code_020d21e4.h"
 #include "main/code_020f8248.h"
+#include "main/code_020f83fc.h"
 #include "main/code_020f8f04.h"
 #include "main/code_02102570.h"
 #include "main/code_02103240.h"
+#include "main/code_02103658.h"
 #include "tick_counter_and_alarm_init.h"
 
 void func_0209e178(void) {}

@@ -5,11 +5,14 @@
 #include "code_02009688.h"
 #include "code_0200cb28.h"
 #include "code_020a54c0.h"
+#include "code_020a5ee4.h"
 #include "code_020b6a24.h"
 #include "code_020b81d8.h"
 #include "code_020b970c.h"
+#include "code_020ba0b0.h"
 #include "code_020b7674.h"
 #include "code_020a7924.h"
+#include "code_020a7af4.h"
 #include "code_02067c84.h"
 
 s32 func_020baef0(struct Unk020bad7c *a0, s32 a1, struct Unk0213eee8 *a2, s32 a3) {

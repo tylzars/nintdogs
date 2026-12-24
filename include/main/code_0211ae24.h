@@ -36,18 +36,14 @@ struct Unk0211b548 {
     /* 1c */ s32 mUnk_1c;
 };
 
+extern struct Unk02145f98B data_0214b324;
+
 void func_0211ae24(void);
 void func_0211ae28(void);
 void func_0211ae3c(struct Unk0211ae3c *a0);
 void func_0211b2d0(void);
 void func_0211b2d4(void);
 void func_0211b2d8(struct Unk0211ae3c *a0);
-void func_0211b514(void);
-void func_0211b530(void);
-void func_0211b534(void);
-void func_0211b540(void);
-void func_0211b544(void);
-void func_0211b548(struct Unk0211b548 *a0);
 
 extern const u16 data_02131820[];
 extern const s32 data_02131828[];
@@ -58,4 +54,3 @@ extern u8 data_0214b390[];
 extern u8 data_0214b3a4[];
 extern u8 data_0214b3b8[];
 extern u8 data_0214b3d0[];
-extern struct Unk02145f98B data_0214b324;

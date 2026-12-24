@@ -13,6 +13,7 @@
 #include "code_0201ca60.h"
 #include "ov003/code_02181254.h"
 #include "ov003/code_02181da0.h"
+#include "ov003/code_0218227c.h"
 
 static inline s32 func_ov003_0217f694_inline(struct Unk0200cf88 *a0) {
     s32 v1;

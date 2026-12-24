@@ -10,7 +10,9 @@
 #include "code_020399a4.h"
 #include "code_0203de80.h"
 #include "code_020a54c0.h"
+#include "code_020a5ee4.h"
 #include "ov003/code_0216e3b0.h"
+#include "ov003/code_0216e7fc.h"
 #include "ov003/code_02172200.h"
 
 static inline void func_ov003_02170878_inline(struct Unk0200cf88 *a0) {

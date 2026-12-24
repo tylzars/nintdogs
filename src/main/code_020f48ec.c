@@ -9,6 +9,7 @@
 #include "main/code_020f30a4.h"
 #include "main/code_02102570.h"
 #include "main/code_0210759c.h"
+#include "main/code_02107b64.h"
 
 void func_020f4f64(s32 a0) {
     func_0208ff8c(a0);

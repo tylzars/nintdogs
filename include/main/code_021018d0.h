@@ -3,6 +3,10 @@
 #include "types.h"
 #include "code_0200347c.h"
 #include "main/code_021081f0.h"
+#include "main/code_02108e44.h"
+#include "main/code_02108cbc.h"
+#include "main/code_02108968.h"
+#include "main/code_02108470.h"
 
 struct Unk0215a028;
 struct Unk020ff1b4Y;
@@ -57,7 +61,6 @@ extern u8 data_02145a0c[];
 extern u8 data_02145a18[];
 extern u8 data_02145a24[];
 extern u8 data_02145a34[];
-extern struct Unk02145f98B data_021458fc;
 
 void func_021018d0(struct Unk021018d0Y *a0);
 void func_02101b7c(void);
@@ -70,4 +73,3 @@ void func_021020d0(struct Unk02101df8 *a0);
 struct Unk020fbf44B *func_02102100(s32 a0);
 void func_02102298(s32 a0, s32 a1);
 void func_02102340(s32 a0, struct Unk0215a028 *a1);
-void func_021024a8(void);

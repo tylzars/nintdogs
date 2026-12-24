@@ -2,6 +2,7 @@
 #include "code_0200347c.h"
 #include "code_020bd3bc.h"
 #include "code_020c0278.h"
+#include "code_020c089c.h"
 
 struct Unk02155660 *data_02155660;
 

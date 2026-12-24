@@ -43,17 +43,6 @@ extern u16 data_02147920[];
 extern s32 data_02147958;
 extern s32 data_02147960;
 extern u8 data_0215a038[];
-extern struct Unk02145f98B data_021475f4;
-extern struct Unk02144f7cB data_02147938;
 
 void func_02109b54(struct Unk02109b68 *a0);
 void func_02109b68(struct Unk02109b68 *a0);
-void func_02109f60(void);
-void func_0210a01c(void);
-void func_0210a020(void);
-void func_0210a038(void);
-void func_0210a0e0(void);
-void func_0210a238(void);
-void func_0210a23c(struct Unk0210a23c *a0);
-void func_0210a3d0(struct Unk0210a3d0 *a0);
-u16 *func_0210a4f4(u32 a0, s32 a1);

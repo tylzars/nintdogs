@@ -2,6 +2,8 @@
 #include "code_020073e4.h"
 #include "code_0200c0d8.h"
 #include "code_02099940.h"
+#include "code_0209a3ac.h"
+#include "code_0209a094.h"
 
 u16 data_02139a9c[6] = {0x258, 0x384, 0x1e0, 0x12c, 0x384, 0};
 

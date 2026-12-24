@@ -1,0 +1,17 @@
+#pragma once
+
+#include "types.h"
+#include "code_0200347c.h"
+#include "code_02063de0.h"
+#include "thread_creation_and_scheduling.h"
+#include "main/code_020208f4.h"
+
+struct Unk021482b8;
+struct Unk020cf098;
+struct Unk0209a128;
+s32 func_0209a348(struct Unk021482b8 *a0);
+s32 func_0209a2c8(s32 a0);
+struct Unk020cf098 *func_0209a238(s32 a0);
+s32 func_0209a1b8(s32 a0);
+struct Unk0209a128 *func_0209a128(s32 a0);
+s32 func_0209a094(s32 a0);

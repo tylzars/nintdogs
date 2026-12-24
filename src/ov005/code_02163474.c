@@ -20,9 +20,12 @@
 #include "code_0208b340.h"
 #include "code_0208b948.h"
 #include "code_020a6d78.h"
+#include "code_020a6ff8.h"
 #include "code_020a7924.h"
+#include "code_020a7af4.h"
 #include "code_020ab418.h"
 #include "code_020b23f4.h"
+#include "code_020b2a54.h"
 #include "code_020c27d0.h"
 #include "fixed_vector_operations.h"
 #include "itcm/code_01ff8058.h"
@@ -31,6 +34,7 @@
 #include "ov005/code_02161ae0.h"
 #include "ov005/code_021627bc.h"
 #include "ov005/code_02164100.h"
+#include "ov005/code_02164b18.h"
 
 s16 data_ov005_02165f10 = 4;
 s32 data_ov005_02165f1c = 0x1000;

@@ -10,6 +10,7 @@
 #include "code_0208b948.h"
 #include "code_0208c130.h"
 #include "code_0209b160.h"
+#include "code_0209b8b4.h"
 #include "fixed_arctangent.h"
 #include "main/code_020d21e4.h"
 #include "main/code_020f8f04.h"

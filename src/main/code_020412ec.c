@@ -3,6 +3,8 @@
 #include "code_0203b0ac.h"
 #include "code_02041914.h"
 #include "code_02099940.h"
+#include "code_0209a3ac.h"
+#include "code_0209a094.h"
 
 static inline s16 func_020412ec_inline(s64 a0) {
     if (a0 < -20000) {

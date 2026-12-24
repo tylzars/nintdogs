@@ -1,4 +1,5 @@
 #include "ov003/code_0218c400.h"
+#include "ov003/code_0218c7d0.h"
 #include "code_020073e4.h"
 #include "code_020080c8.h"
 #include "code_0200c0d8.h"
@@ -16,20 +17,6 @@
 #include "code_0203de80.h"
 #include "main/code_02037130.h"
 #include "ov003/code_0219687c.h"
-
-void func_ov003_0218c7d0(struct Unk0200cf88 *a0) {
-    if (func_020325f8(a0) != 0) {
-        func_02039128(a0);
-    }
-    func_02037130(a0, 0x300);
-    if (a0->mUnk_a0 != 0) {
-        return;
-    }
-    if (a0->mUnk_a1 != 0) {
-        return;
-    }
-    func_ov003_0219687c(a0, func_020350fc(a0));
-}
 
 s32 func_ov003_0218c730(struct Unk0200cf88 *a0) {
     s32 v1;

@@ -15,6 +15,7 @@
 #include "ov003/code_0217fa7c.h"
 #include "ov003/code_02184f9c.h"
 #include "ov003/code_02187360.h"
+#include "ov003/code_02187720.h"
 #include "ov003/code_02189794.h"
 #include "code_02074848.h"
 

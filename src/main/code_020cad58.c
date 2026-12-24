@@ -3,6 +3,8 @@
 #include "code_020861e0.h"
 #include "code_0209be34.h"
 #include "main/code_020cba04.h"
+#include "main/code_020cbf5c.h"
+#include "main/code_020cbdac.h"
 
 struct Unk020cb9f8B *func_020cb9f8(struct Unk020cb9f8 *a0, s32 a1) {
     return &a0->mUnk_18[a1];

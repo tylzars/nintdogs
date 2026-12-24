@@ -19,6 +19,3 @@ extern u8 data_02144458[];
 extern u8 data_02144468[];
 
 void func_020dac24(s32 *a0);
-struct Unk02159e84 *func_020dae68(struct Unk0207d42cB **a0, s32 *a1);
-struct Unk02004270Z *func_020daf08(struct Unk0207d42cB **a0);
-void func_020dafd8(struct Unk02159e84 *a0);

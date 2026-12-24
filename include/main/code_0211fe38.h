@@ -4,6 +4,7 @@
 #include "main/code_0209e17c.h"
 #include "code_0200347c.h"
 #include "main/code_020c665c.h"
+#include "main/code_020c6858.h"
 
 struct Unk02120a10;
 struct Unk0211ffc0V;
@@ -38,22 +39,16 @@ struct Unk0211ffc0Y {
     /* 1ca0 */ s32 mUnk_1ca0;
 };
 
+extern struct Unk02145f98B data_0214b7e4;
 extern const u8 data_021319c4[];
 extern const u8 data_021319c8[];
 extern const u8 data_021319cc[];
 extern const u8 data_021319d4[];
 extern const u8 data_021319dc[];
 extern const u8 data_021319e4[];
-extern struct Unk02145f98B data_0214b7e4;
 
 void func_0211fe38(struct Unk0211ffc0Y *a0);
 void func_0211ffc0(struct Unk0211ffc0Y *a0);
 void func_02120414(void);
 void func_02120418(void);
 void func_0212041c(struct Unk0211ffc0Y *a0);
-void func_02120804(struct Unk02120a10 *a0);
-void func_02120844(void);
-void func_02120848(void);
-void func_02120874(void);
-void func_02120884(void);
-void func_02120888(struct Unk02120a10 *a0);

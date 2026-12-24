@@ -12,10 +12,13 @@
 #include "code_0209649c.h"
 #include "code_02096a2c.h"
 #include "code_020a54c0.h"
+#include "code_020a5ee4.h"
 #include "itcm/code_01ff8058.h"
 #include "registers.h"
 #include "code_02074848.h"
 #include "code_02099940.h"
+#include "code_0209a3ac.h"
+#include "code_0209a094.h"
 #include "data_02134fa8.h"
 
 static inline struct Unk0200cf88 *func_020208f4_inline(s32 i) {

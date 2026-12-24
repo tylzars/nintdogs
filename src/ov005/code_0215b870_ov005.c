@@ -12,6 +12,7 @@
 #include "main/code_020dbb00.h"
 #include "ov005/code_0215bc8c.h"
 #include "ov005/code_02164100.h"
+#include "ov005/code_02164b18.h"
 
 static inline struct Unk021249c8 *func_ov005_0215bac8_inline(s32 a0) {
     if (a0 < 0 || data_021555f8->mUnk_20 <= a0) {

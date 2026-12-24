@@ -16,11 +16,13 @@
 #include "code_020399a4.h"
 #include "code_0203de80.h"
 #include "code_020a54c0.h"
+#include "code_020a5ee4.h"
 #include "main/code_020298c0.h"
 #include "ov003/code_0217fa7c.h"
 #include "ov003/code_021836e4.h"
 #include "ov003/code_02189794.h"
 #include "ov003/code_0218c400.h"
+#include "ov003/code_0218c7d0.h"
 
 static inline void func_ov003_02182a64_inline(struct Unk0200cf88 *a0, s32 a1, s32 a2) {
     s32 v1;

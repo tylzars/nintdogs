@@ -22,6 +22,7 @@
 #include "main/code_020dbb00.h"
 #include "ov003/code_0217fa7c.h"
 #include "ov003/code_02187360.h"
+#include "ov003/code_02187720.h"
 #include "ov003/code_02189794.h"
 #include "registers.h"
 

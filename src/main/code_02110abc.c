@@ -3,6 +3,7 @@
 #include "code_020681f8.h"
 #include "code_0206810c.h"
 #include "code_020a7924.h"
+#include "code_020a7af4.h"
 #include "code_020aa73c.h"
 #include "itcm/code_01ff8058.h"
 

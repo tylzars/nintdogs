@@ -5,6 +5,8 @@
 #include "code_0202a610.h"
 #include "code_020681f8.h"
 #include "code_02099940.h"
+#include "code_0209a3ac.h"
+#include "code_0209a094.h"
 
 void func_0202ba40(struct Unk0200cf88 *a0) {
     s16 v1;

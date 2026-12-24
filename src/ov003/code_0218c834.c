@@ -34,6 +34,7 @@
 #include "itcm/code_01ff8058.h"
 #include "main/code_02037130.h"
 #include "ov003/code_0216e3b0.h"
+#include "ov003/code_0216e7fc.h"
 #include "ov003/code_0218d518.h"
 #include "registers.h"
 #include "code_02074848.h"

@@ -66,5 +66,3 @@ void func_020c4920(struct Unk020ab798 *a0, Vec3 *a1);
 void func_020c4938(void *a0);
 void func_020c4ab0(struct Unk021249c8 *a0);
 void func_020c4abc(struct Unk020c4238 *a0, struct Unk0207d42cB **a1);
-void func_020c4be4(void *a0);
-void func_020c4c88(void *a0);

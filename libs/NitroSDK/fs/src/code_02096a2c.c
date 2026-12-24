@@ -18,6 +18,8 @@
 #include "code_0207d4dc.h"
 #include "code_0209649c.h"
 #include "code_02099940.h"
+#include "code_0209a3ac.h"
+#include "code_0209a094.h"
 
 s32 data_0213d1a4 = 3;
 u8 data_0213d1a0 = 1;

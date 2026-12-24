@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "code_0200347c.h"
 
 struct Unk0200cf88;
 struct Unk0210a860;
@@ -86,13 +87,13 @@ struct Unk0210b7f8 {
     /* 00 */ s32 mUnk_00[3][3];
 };
 
+extern struct Unk02145f98B data_02147964;
 extern s32 data_0214795c;
 extern u8 data_021479b8[];
 extern u8 data_021479c8[];
 extern u8 data_021479dc[];
 extern s32 data_0215a030;
 extern s32 data_0215a034;
-extern struct Unk02145f98B data_02147964;
 extern struct Unk02144f7cB data_02147998;
 extern char data_021479ec[];
 extern char data_021479f0[];
@@ -250,15 +251,6 @@ void func_0210af98(struct Unk0210af98 *a0);
 void func_0210b19c(void);
 void func_0210b1a0(void);
 void func_0210b1a4(struct Unk0210b1a4 *a0);
-void func_0210b1c0(void);
-void func_0210b1d8(void);
-void func_0210b1f0(struct Unk0210b1f0 *a0);
-void func_0210b274(void);
-void func_0210b278(void);
-void func_0210b27c(void);
-void func_0210b280(void);
-void func_0210b284(struct Unk0210b284 *a0);
-void func_0210b340(struct Unk0210b7f8 *a0, struct Unk0210b7f8 *a1, struct Unk0210b580 *a2, s32 a3);
 extern char data_021479ec[];
 extern char data_021479f0[];
 extern char data_021479f8[];

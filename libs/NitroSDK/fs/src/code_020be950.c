@@ -7,6 +7,7 @@
 #include "code_020bde30_inline.h"
 #include "code_020bf6c4.h"
 #include "code_020c0278.h"
+#include "code_020c089c.h"
 #include "tick_counter_and_alarm_init.h"
 
 const struct Unk0212c5b8 data_0212c5b8[4] = {{{0, 1, 1, 1}}, {{1, 0, 1, 1}}, {{1, 1, 0, 1}}, {{1, 1, 1, 0}}};

@@ -1,6 +1,8 @@
 #include "ov004/code_02161208.h"
 #include "code_020073e4.h"
 #include "code_020c1b80.h"
+#include "code_020c2124.h"
+#include "code_020c1ce0.h"
 #include "code_02027884.h"
 #include "itcm/code_01ffd8f8.h"
 #include "vram_transfer_queue.h"

@@ -32,4 +32,3 @@ void func_0210cdb8(struct Unk020a7400 *a0);
 void func_0210cfec(struct Unk020a7400 *a0);
 void func_0210d178(struct Unk020a7400 *a0);
 void func_0210d3dc(struct Unk020a7400 *a0, s32 a1);
-void func_0210d51c(struct Unk020a7400 *a0, Vec3 *a1);

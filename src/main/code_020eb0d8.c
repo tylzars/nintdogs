@@ -14,11 +14,15 @@
 #include "code_02043bbc.h"
 #include "code_0208fda4.h"
 #include "code_0209b160.h"
+#include "code_0209b8b4.h"
 #include "code_020b23f4.h"
+#include "code_020b2a54.h"
 #include "itcm/code_01ffd8f8.h"
 #include "main/code_020a2428.h"
 #include "main/code_020ca3a8.h"
+#include "main/code_020ca670.h"
 #include "main/code_020cd9f0.h"
+#include "main/code_020ce1d4.h"
 #include "main/code_020ce6d0.h"
 #include "main/code_020cfe78.h"
 #include "main/code_020d0928.h"
@@ -29,7 +33,11 @@
 #include "main/code_020f30a4.h"
 #include "main/code_020f8f04.h"
 #include "main/code_020fbab8.h"
+#include "main/code_020fc540.h"
+#include "main/code_020fc3f4.h"
+#include "main/code_020fbc5c.h"
 #include "main/code_020fe530.h"
+#include "main/code_020ff0dc.h"
 
 void func_020eb0d8(struct Unk0203b934_108 *a0) {
     s32 v1;

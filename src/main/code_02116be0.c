@@ -9,12 +9,16 @@
 #include "code_0208c130.h"
 #include "code_0208cc84.h"
 #include "code_020a6d78.h"
+#include "code_020a6ff8.h"
 #include "code_020a7924.h"
+#include "code_020a7af4.h"
 #include "code_020af390.h"
 #include "main/code_020d73dc.h"
 #include "main/code_020f9bd4.h"
+#include "main/code_020f9db8.h"
 #include "main/code_02115c1c.h"
 #include "main/code_02117310.h"
+#include "main/code_0211789c.h"
 #include "vram_transfer_queue.h"
 
 const u16 data_021317bc[4][4] = {{0x14a5, 0x398c, 0x199a, 0x199a},

@@ -1,4 +1,5 @@
 #include "main/code_021018d0.h"
+#include "main/code_021024a8.h"
 #include "code_0200347c.h"
 #include "code_02005a68.h"
 #include "code_02006724.h"
@@ -11,21 +12,36 @@
 #include "code_0206cbc4.h"
 #include "code_02085d14.h"
 #include "code_0209b160.h"
+#include "code_0209b8b4.h"
 #include "code_0209be34.h"
 #include "code_020a60fc.h"
 #include "itcm/code_01ffd8f8.h"
 #include "main/code_020cba04.h"
+#include "main/code_020cbf5c.h"
+#include "main/code_020cbdac.h"
 #include "main/code_020ece5c.h"
+#include "main/code_020ed274.h"
+#include "main/code_020ed1e8.h"
+#include "main/code_020ed0ac.h"
 #include "main/code_020f18dc.h"
 #include "main/code_020f240c.h"
+#include "main/code_020f2664.h"
 #include "main/code_020f8f04.h"
 #include "main/code_020fe530.h"
+#include "main/code_020ff0dc.h"
 #include "main/code_020ff1b4.h"
+#include "main/code_020ff908.h"
 #include "main/code_02102570.h"
 #include "main/code_02102e30.h"
 #include "main/code_02103240.h"
+#include "main/code_02103658.h"
 #include "main/code_0210759c.h"
+#include "main/code_02107b64.h"
 #include "main/code_021081f0.h"
+#include "main/code_02108e44.h"
+#include "main/code_02108cbc.h"
+#include "main/code_02108968.h"
+#include "main/code_02108470.h"
 #include "screen_data_unpack.h"
 #include "vram_transfer_queue.h"
 #include "registers.h"
@@ -41,43 +57,13 @@ u8 data_02145978[32] = "/ht_dogSelect_obj_00.nce.bncd";
 u8 data_02145998[28] = "/ht_dogSelect_obj_00.NCLR";
 u8 data_021459b4[28] = "/ht_dogSelect_bg_00.NCLR";
 u8 data_021459d0[28] = "/ht_dogSelect_bg_00.NCGR";
-#pragma explicit_zero_data on
+
 #pragma explicit_zero_data off
 u8 data_021459f0[28] = "/ht_dogSelect_bg_00.NSCR";
 u8 data_02145a0c[12] = "/keep.bnbl";
 u8 data_02145a18[12] = "/keep.bncl";
 u8 data_02145a24[16] = "/keep.nce.bncd";
 u8 data_02145a34[12] = "/keep.NCLR";
-
-struct Unk02145f98B data_021458fc = {0,
-                                     'elct',
-                                     'DogS',
-                                     (s32(*)()) func_021018d0,
-                                     (s32(*)()) func_02101844,
-                                     (s32(*)()) func_02101840,
-                                     (s32(*)()) func_0210165c,
-                                     (s32(*)()) func_02101658,
-                                     (s32(*)()) func_02101654,
-                                     (s32(*)()) func_021015f0,
-                                     (s32(*)()) func_021014a8,
-                                     (s32(*)()) func_02101478,
-                                     (s32(*)()) func_02101448};
-
-static inline void func_021024a8_inline(struct Unk020fbf44B *a0, s32 a1) {
-    s32 v1;
-
-    for (v1 = 0; v1 < 0x80; v1++) {
-        a0->mUnk_04 = a1;
-        a0++;
-    }
-}
-
-void func_021024a8(void) {
-    func_021024a8_inline(((struct Unk020fbf44B(*)[0x80]) data_02159eb4->mUnk_283c)[1], 1);
-    func_021024a8_inline(((struct Unk020fbf44B(*)[0x80]) data_02159eb4->mUnk_283c)[0], 1);
-    func_021024a8_inline(((struct Unk020fbf44B(*)[0x80]) data_02159eb4->mUnk_283c)[3], 1);
-    func_021024a8_inline(((struct Unk020fbf44B(*)[0x80]) data_02159eb4->mUnk_283c)[2], 2);
-}
 
 void func_02102340(s32 a0, struct Unk0215a028 *a1) {
     NNSG2dBinaryFileHeader *v1;

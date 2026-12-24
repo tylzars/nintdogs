@@ -1,40 +1,48 @@
 #include "main/code_0211fe38.h"
+#include "main/code_02120804.h"
 #include "code_0200347c.h"
 #include "code_02005a68.h"
 #include "code_0201ca60.h"
 #include "code_02085d14.h"
 #include "code_0208fda4.h"
 #include "code_0209b160.h"
+#include "code_0209b8b4.h"
 #include "code_0209be34.h"
 #include "color_blend_and_background_affine.h"
 #include "main/code_0209e17c.h"
 #include "main/code_020c665c.h"
+#include "main/code_020c6858.h"
 #include "main/code_020cba04.h"
+#include "main/code_020cbf5c.h"
+#include "main/code_020cbdac.h"
 #include "main/code_020ce6d0.h"
 #include "main/code_020d21e4.h"
 #include "main/code_020ece5c.h"
+#include "main/code_020ed274.h"
+#include "main/code_020ed1e8.h"
+#include "main/code_020ed0ac.h"
 #include "main/code_020ed8a0.h"
 #include "main/code_020ee564.h"
+#include "main/code_020eeffc.h"
 #include "main/code_020f18dc.h"
 #include "main/code_020f240c.h"
+#include "main/code_020f2664.h"
 #include "main/code_020f8f04.h"
 #include "main/code_020fe530.h"
+#include "main/code_020ff0dc.h"
 #include "main/code_020ff1b4.h"
+#include "main/code_020ff908.h"
 #include "main/code_02120a10.h"
 #include "main/code_02102570.h"
 #include "main/code_02102e30.h"
 #include "main/code_02103240.h"
+#include "main/code_02103658.h"
 #include "main/code_0210759c.h"
+#include "main/code_02107b64.h"
 #include "screen_data_unpack.h"
 #include "registers.h"
 #include "main/code_0211fa88.h"
-
-const u8 data_021319c4[4] = {0, 1, 0, 0};
-const u8 data_021319c8[4] = {2, 3, 0, 0};
-const u8 data_021319cc[8] = {0xc, 0xd, 0xe, 0xf, 0x10, 0x11, 0x12, 0x13};
-const u8 data_021319d4[8] = {4, 5, 6, 7, 8, 9, 0xa, 0xb};
-const u8 data_021319dc[8] = {2, 3, 4, 5, 6, 7, 8, 9};
-const u8 data_021319e4[20] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0xa, 0xb, 0xc, 0xd, 0xe, 0xf, 0x10, 0x11, 0x12, 0x13};
+#include "main/code_0211fdb4.h"
 
 struct Unk02145f98B data_0214b7e4 = {0,
                                      'Icon',
@@ -50,69 +58,12 @@ struct Unk02145f98B data_0214b7e4 = {0,
                                      (s32(*)()) func_0211fdf4,
                                      (s32(*)()) func_0211fdb4};
 
-static inline void func_02120888_inline3(s32 a0, s32 a1, s32 a2, s32 a3) {
-    reg_G2S_DB_WIN1H = (u16) (((a0 << 8) & 0xff00) | (a2 & 0xff));
-    reg_G2S_DB_WIN1V = (u16) (((a1 << 8) & 0xff00) | (a3 & 0xff));
-}
-
-static inline void func_02120888_inline2(s32 a0, s32 a1, s32 a2, s32 a3) {
-    reg_G2S_DB_WIN0H = (u16) (((a0 << 8) & 0xff00) | (a2 & 0xff));
-    reg_G2S_DB_WIN0V = (u16) (((a1 << 8) & 0xff00) | (a3 & 0xff));
-}
-
-static inline void func_02120888_inline(s32 a0, s32 a1) {
-    reg_G2S_DB_BG1OFS = (a0 & 0x1ff) | (0x1ff0000 & (a1 << 0x10));
-}
-
-void func_02120888(struct Unk02120a10 *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-
-    if (data_02159eb4->mUnk_ac == 1) {
-        reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0x1200;
-    } else {
-        reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT | 0x1200;
-    }
-    func_02120888_inline(0, -a0->mUnk_0c >> 0xc);
-    v1 = a0->mUnk_00;
-    if (v1 == 0 || v1 == 5) {
-        v2 = a0->mUnk_10 >> 0xc;
-        G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 0x12, 6, v2, 0x10 - v2);
-    }
-    v3 = a0->mUnk_00;
-    if (v3 != 0 && v3 != 5) {
-        return;
-    }
-    reg_G2S_DB_WININ = (u32) ((reg_G2S_DB_WININ & ~0x3f) | 0x1f) | 0x20;
-    reg_G2S_DB_WININ = (u32) ((reg_G2S_DB_WININ & ~0x3f00) | 0x1f00) | 0x2000;
-    reg_G2S_DB_WINOUT = (u32) ((reg_G2S_DB_WINOUT & ~0x3f) | 0x1d) | 0x20;
-    func_02120888_inline2(0x0, a0->mUnk_0c >> 0xc, 0x96, 0xc0);
-    func_02120888_inline3(0x64, a0->mUnk_0c >> 0xc, 0x0, 0xc0);
-    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0xe000) | 0x6000;
-}
-
-void func_02120884(void) {}
-
-void func_02120874(void) {
-    func_02003d80(0x14);
-}
-
-void func_02120848(void) {
-    if (func_020039c8() == 0) {
-        return;
-    }
-    func_020edc34();
-}
-
-void func_02120844(void) {}
-
-void func_02120804(struct Unk02120a10 *a0) {
-    if (a0->mUnk_64 == 0) {
-        func_020cf134(a0->mUnk_b8);
-    }
-    data_02159eb4->mUnk_4868 = 1;
-}
+const u8 data_021319c4[4] = {0, 1, 0, 0};
+const u8 data_021319c8[4] = {2, 3, 0, 0};
+const u8 data_021319cc[8] = {0xc, 0xd, 0xe, 0xf, 0x10, 0x11, 0x12, 0x13};
+const u8 data_021319d4[8] = {4, 5, 6, 7, 8, 9, 0xa, 0xb};
+const u8 data_021319dc[8] = {2, 3, 4, 5, 6, 7, 8, 9};
+const u8 data_021319e4[20] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0xa, 0xb, 0xc, 0xd, 0xe, 0xf, 0x10, 0x11, 0x12, 0x13};
 
 void func_0212041c(struct Unk0211ffc0Y *a0) {
     long v1;

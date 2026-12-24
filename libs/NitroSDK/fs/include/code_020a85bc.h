@@ -103,5 +103,3 @@ extern struct Unk0213e90c data_0213e90c[];
 
 void func_020a85bc(struct Unk020a85bc *a0);
 void func_020a883c(struct Unk021249c8 *a0, Vec3 *a1);
-void func_020a8a94(struct Unk021249c8 *a0, u8 *a1);
-void func_020a8ac8(struct Unk021249c8 *a0, void *a1, void *a2);

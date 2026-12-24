@@ -22,9 +22,14 @@
 #include "itcm/code_01ffd8f8.h"
 #include "main/code_0203ec80.h"
 #include "main/code_020ca3a8.h"
+#include "main/code_020ca670.h"
 #include "ov006/code_02160088.h"
 #include "ov006/code_021613b4.h"
+#include "ov006/code_02161bdc.h"
 #include "ov006/code_02161f1c.h"
+#include "ov006/code_02162a30.h"
+#include "ov006/code_021627e8.h"
+#include "ov006/code_021625d0.h"
 
 char *data_ov006_02163eec = "NAG";
 

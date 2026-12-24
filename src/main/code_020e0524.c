@@ -11,7 +11,9 @@
 #include "code_0208f0e4.h"
 #include "code_0208fda4.h"
 #include "code_0209b160.h"
+#include "code_0209b8b4.h"
 #include "code_020a54c0.h"
+#include "code_020a5ee4.h"
 #include "code_020a60fc.h"
 #include "code_020ab418.h"
 #include "itcm/code_01ffd8f8.h"
@@ -25,6 +27,7 @@
 #include "main/code_020df8dc.h"
 #include "main/code_020e11cc.h"
 #include "main/code_020f8248.h"
+#include "main/code_020f83fc.h"
 #include "main/code_020f8f04.h"
 #include "registers.h"
 

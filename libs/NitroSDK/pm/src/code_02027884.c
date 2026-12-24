@@ -15,6 +15,8 @@
 #include "main/code_020ce6d0.h"
 #include "ov004/code_0216c0c4.h"
 #include "code_02099940.h"
+#include "code_0209a3ac.h"
+#include "code_0209a094.h"
 #include "data_02139014.h"
 
 u8 data_02139e0c[7][9] = {

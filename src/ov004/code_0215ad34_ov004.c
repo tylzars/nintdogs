@@ -2,9 +2,13 @@
 #include "code_0200347c.h"
 #include "code_02085d14.h"
 #include "code_0209b160.h"
+#include "code_0209b8b4.h"
 #include "main/code_020e8bd4.h"
 #include "main/code_020ed8a0.h"
 #include "main/code_020fbab8.h"
+#include "main/code_020fc540.h"
+#include "main/code_020fc3f4.h"
+#include "main/code_020fbc5c.h"
 #include "ov004/code_0215a0a0_ov004.h"
 
 void func_ov004_0215b5a4(void) {

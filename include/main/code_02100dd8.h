@@ -20,6 +20,8 @@ struct Unk02101258W {
     /* 8 */ s32 pad_08[1];
 };
 
+extern struct Unk02145f98B data_021458fc;
+
 s32 func_02100dd8(struct Unk020ffcb4 *a0, s32 a1);
 void func_021010b8(struct Unk020ffcb4 *a0, s32 a1);
 void func_02101258(struct Unk020ffcb4 *a0, struct Unk02101258B *a1, struct Unk02100c38 *a2);

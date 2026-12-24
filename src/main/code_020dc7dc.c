@@ -7,6 +7,7 @@
 #include "code_0201d674.h"
 #include "code_02033bf4.h"
 #include "code_0209b160.h"
+#include "code_0209b8b4.h"
 #include "itcm/code_01ffd8f8.h"
 #include "main/code_020cf19c.h"
 #include "main/code_020d21e4.h"

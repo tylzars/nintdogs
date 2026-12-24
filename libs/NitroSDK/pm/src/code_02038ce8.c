@@ -13,6 +13,7 @@
 #include "code_02034b38.h"
 #include "code_020681f8.h"
 #include "code_020a54c0.h"
+#include "code_020a5ee4.h"
 #include "fixed_arctangent.h"
 #include "itcm/code_01ff8058.h"
 

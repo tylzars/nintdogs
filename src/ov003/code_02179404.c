@@ -24,6 +24,7 @@
 #include "code_02038ce8.h"
 #include "code_0203de80.h"
 #include "code_020a54c0.h"
+#include "code_020a5ee4.h"
 #include "fixed_arctangent.h"
 #include "main/code_02037130.h"
 #include "ov003/code_02179cf4.h"

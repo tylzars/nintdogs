@@ -4,6 +4,7 @@
 #include "code_0200347c.h"
 #include "model_set_and_texture_getters.h"
 #include "main/code_020c665c.h"
+#include "main/code_020c6858.h"
 
 struct Unk0207836c;
 struct Unk0207d42cB;
@@ -44,13 +45,3 @@ struct Unk02140fe8 *func_020c75d0(s32 *a0);
 struct Unk02140fe8 *func_020c7740(void);
 void *func_020c7790(u8 *a0);
 void func_020c77e0(void *a0, s32 a1);
-FSArchive *func_020c78f4(void *a0, void *a1, u8 *a2);
-void *func_020c79a0(struct Unk0207d42cB **a0, u8 *a1);
-u32 func_020c7a14(FSFile *a0, FSFileID a1);
-void *func_020c7a3c(void *a0, s32 a1);
-void func_020c7a6c(void *a0, s32 a1);
-void func_020c7ab8(void *a0, s32 a1);
-s32 func_020c7ae4(struct Unk020c7c48W *a0, s32 a1);
-s32 func_020c7b00(struct Unk020c7c48W *a0, s32 a1, s32 a2);
-NNSG3dResMdlSet *func_020c7bb0(struct Unk020c7c48W *a0);
-void func_020c7c48(struct Unk020c7c48W *a0);

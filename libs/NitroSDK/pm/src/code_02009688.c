@@ -8,6 +8,7 @@
 #include "code_02067c84.h"
 #include "code_02081aec.h"
 #include "code_020a54c0.h"
+#include "code_020a5ee4.h"
 #include "itcm/code_01ff8058.h"
 #include "code_02074848.h"
 

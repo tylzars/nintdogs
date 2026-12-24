@@ -22,15 +22,20 @@
 #include "fixed_vector_math_4.h"
 #include "matrix_4x3_basic_2.h"
 #include "main/code_02111e28.h"
+#include "main/code_02111ea4.h"
 #include "code_02088dd0.h"
 #include "itcm/code_01ff8058.h"
 #include "itcm/code_01ffde40.h"
 #include "main/code_020042d8.h"
 #include "main/code_020c665c.h"
+#include "main/code_020c6858.h"
 #include "main/code_020c729c.h"
+#include "main/code_020c78f4.h"
 #include "main/code_020c8af0.h"
+#include "main/code_020c9180.h"
 #include "main/code_020c9720.h"
 #include "main/code_020ca3a8.h"
+#include "main/code_020ca670.h"
 
 const u8 data_ov015_0215ab28[16] = "VRsky_a";
 Vec3s16 data_ov015_0215ab40 = {0, -4096, 0};

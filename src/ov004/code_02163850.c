@@ -21,6 +21,7 @@
 #include "code_0208d820.h"
 #include "main/code_02037130.h"
 #include "main/code_0211c2b4.h"
+#include "main/code_0211c830.h"
 #include "main/code_0211e104.h"
 #include "ov004/code_0215a0a0_ov004.h"
 #include "ov004/code_02167b88.h"

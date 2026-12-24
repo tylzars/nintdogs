@@ -9,6 +9,8 @@
 #include "fixed_divide_and_square_root.h"
 #include "ov006/code_02160a3c.h"
 #include "code_02099940.h"
+#include "code_0209a3ac.h"
+#include "code_0209a094.h"
 
 static inline struct Unk0200cf88 *func_02024148_inline(s32 i) {
     if (i < 0 || i >= 3) {

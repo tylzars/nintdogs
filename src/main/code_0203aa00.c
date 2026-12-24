@@ -10,6 +10,8 @@
 #include "main/code_020ce6d0.h"
 #include "registers.h"
 #include "code_02099940.h"
+#include "code_0209a3ac.h"
+#include "code_0209a094.h"
 
 static inline s32 func_0203aa00_inline(struct Unk02029144 *a0) {
     if (a0->mUnk_f0 >= 4 && a0->mUnk_f0 <= 8) {

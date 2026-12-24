@@ -5,6 +5,9 @@
 #include "code_02085e80.h"
 #include "main/code_0209e17c.h"
 #include "main/code_020fbab8.h"
+#include "main/code_020fc540.h"
+#include "main/code_020fc3f4.h"
+#include "main/code_020fbc5c.h"
 
 struct Unk020fbf44B *func_02102df4(s32 a0, s32 a1, s16 a2, s32 a3) {
     struct Unk020fbf44B *v1;

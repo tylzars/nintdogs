@@ -5,9 +5,12 @@
 #include "code_0200c0d8.h"
 #include "code_0200cb28.h"
 #include "code_020a6d78.h"
+#include "code_020a6ff8.h"
 #include "code_020a7924.h"
+#include "code_020a7af4.h"
 #include "main/code_0203ec80.h"
 #include "main/code_020ca3a8.h"
+#include "main/code_020ca670.h"
 #include "main/code_0210f74c.h"
 #include "main/code_0211078c.h"
 

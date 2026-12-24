@@ -8,6 +8,7 @@
 #include "code_02067c84.h"
 #include "code_02068654.h"
 #include "code_020b23f4.h"
+#include "code_020b2a54.h"
 #include "fixed_vector_operations.h"
 #include "itcm/code_01ffd8f8.h"
 

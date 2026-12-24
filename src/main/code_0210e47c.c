@@ -2,6 +2,7 @@
 #include "code_020073e4.h"
 #include "code_020af390.h"
 #include "code_020b182c.h"
+#include "code_020b1bec.h"
 
 s32 func_0210e47c(Vec3 *a0, s32 a1, s32 a2, Vec3 *a3) {
     struct Unk020b1becB *v1;

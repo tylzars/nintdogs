@@ -6,6 +6,7 @@
 #include "code_02080f80.h"
 #include "main/code_020d73dc.h"
 #include "main/code_0211c2b4.h"
+#include "main/code_0211c830.h"
 
 struct Unk0215a080 **func_0211da1c(void) {
     struct Unk02111fc4 *v1;

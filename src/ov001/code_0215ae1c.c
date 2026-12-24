@@ -10,6 +10,7 @@
 #include "frame_heap_create_allocate_and_free.h"
 #include "graphic_resource_unpack.h"
 #include "main/code_020c729c.h"
+#include "main/code_020c78f4.h"
 #include "main/code_020ed8a0.h"
 #include "main/code_020f8f04.h"
 #include "ov001/code_0215a0a0_ov001.h"

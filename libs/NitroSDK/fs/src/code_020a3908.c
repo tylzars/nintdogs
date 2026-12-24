@@ -6,24 +6,66 @@
 #include "code_020239a4.h"
 #include "code_0208fda4.h"
 #include "code_02099940.h"
+#include "code_0209a3ac.h"
+#include "code_0209a094.h"
 #include "code_0209b160.h"
+#include "code_0209b8b4.h"
 #include "code_0209d0ac.h"
 #include "code_0209dc90.h"
 #include "code_0209f9c0.h"
+#include "code_0209fc40.h"
 #include "code_020a42e4.h"
+#include "code_020a479c.h"
 #include "itcm/code_01ffd8f8.h"
 #include "main/code_0209e17c.h"
 #include "main/code_020a2428.h"
 #include "main/code_020d21e4.h"
 #include "main/code_020ed8a0.h"
 #include "main/code_020f8248.h"
+#include "main/code_020f83fc.h"
 #include "main/code_020f8f04.h"
 #include "main/code_020c665c.h"
+#include "main/code_020c6858.h"
 #include "main/code_020f18dc.h"
 #include "main/code_020fe530.h"
+#include "main/code_020ff0dc.h"
 #include "main/code_020ff1b4.h"
+#include "main/code_020ff908.h"
 #include "main/code_02102570.h"
 #include "registers.h"
+#include "code_020a4f9c.h"
+#include "code_020a5334.h"
+#include "code_020142a4.h"
+#include "code_020230ec.h"
+#include "code_02027884.h"
+#include "code_02044898.h"
+#include "code_0209be34.h"
+#include "color_blend_and_background_affine.h"
+#include "main/code_020ece5c.h"
+#include "main/code_020ed274.h"
+#include "main/code_020ed1e8.h"
+#include "main/code_020ed0ac.h"
+#include "main/code_020f240c.h"
+#include "main/code_020f2664.h"
+#include "main/code_02103240.h"
+#include "main/code_02103658.h"
+#include "screen_data_unpack.h"
+
+struct Unk02145f98B data_0213e4f4 = {
+    0,
+    'st--',
+    'TrcL',
+    (s32(*)()) func_020a42e4,
+    (s32(*)()) func_020a42e0,
+    (s32(*)()) func_020a42c0,
+    (s32(*)()) func_020a3e2c,
+    (s32(*)()) func_020a3dcc,
+    (s32(*)()) func_020a3dc8,
+    (s32(*)()) func_020a3db8,
+    (s32(*)()) func_020a3d8c,
+    (s32(*)()) func_020a3d6c,
+    (s32(*)()) func_020a3d38,
+};
 
 void func_020a42e0(void) {}
 

@@ -89,18 +89,15 @@ struct Unk0209f998 {
 };
 
 extern s16 data_0213de68[];
-extern struct Unk02145f98B data_0213de78;
 
 void func_0209ef38(struct Unk0209ef38 *a0);
 void func_0209f2e0(struct Unk0209f2e0 *a0);
 void func_0209f300(void);
 void func_0209f304(struct Unk0209f304Y *a0);
-void func_0209f674(void);
-void func_0209f6a0(s32 *a0);
-void func_0209f6b4(void);
-void func_0209f70c(struct Unk0209f70cZ *a0);
-void func_0209f754(void);
-void func_0209f758(void);
-void func_0209f75c(struct Unk0209f75c *a0);
-void func_0209f998(struct Unk0209f998 *a0);
-void func_0209f9bc(void);
+struct Unk0209f304Y;
+struct Unk0209f2e0;
+struct Unk0209ef38;
+void func_0209f304(struct Unk0209f304Y *a0);
+void func_0209f300(void);
+void func_0209f2e0(struct Unk0209f2e0 *a0);
+void func_0209ef38(struct Unk0209ef38 *a0);

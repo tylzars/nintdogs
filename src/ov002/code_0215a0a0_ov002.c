@@ -12,6 +12,7 @@
 #include "code_0207e124.h"
 #include "main/code_020042d8.h"
 #include "main/code_020c729c.h"
+#include "main/code_020c78f4.h"
 #include "screen_data_unpack.h"
 #include "sound_archive_open_and_lookup.h"
 #include "vram_transfer_queue.h"

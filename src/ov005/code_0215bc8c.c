@@ -14,6 +14,7 @@
 #include "main/code_020dbb00.h"
 #include "ov005/code_0215b870_ov005.h"
 #include "ov005/code_02164100.h"
+#include "ov005/code_02164b18.h"
 #include "code_02074848.h"
 
 static inline struct Unk021249c8 *func_ov005_0215bc8c_inline(s32 a0) {

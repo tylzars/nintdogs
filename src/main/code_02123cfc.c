@@ -8,13 +8,22 @@
 #include "frame_heap_create_allocate_and_free.h"
 #include "main/code_0209e17c.h"
 #include "main/code_020c665c.h"
+#include "main/code_020c6858.h"
 #include "main/code_020cba04.h"
+#include "main/code_020cbf5c.h"
+#include "main/code_020cbdac.h"
 #include "main/code_020cd01c.h"
 #include "main/code_020ece5c.h"
+#include "main/code_020ed274.h"
+#include "main/code_020ed1e8.h"
+#include "main/code_020ed0ac.h"
 #include "main/code_020f18dc.h"
 #include "main/code_020fe530.h"
+#include "main/code_020ff0dc.h"
 #include "main/code_020ff1b4.h"
+#include "main/code_020ff908.h"
 #include "main/code_021232d0.h"
+#include "main/code_0212356c.h"
 
 const u8 data_02131a9c[4] = {12, 13, 14, 15};
 

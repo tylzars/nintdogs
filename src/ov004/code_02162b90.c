@@ -14,6 +14,7 @@
 #include "code_020681f8.h"
 #include "main/code_02037130.h"
 #include "main/code_0211c2b4.h"
+#include "main/code_0211c830.h"
 #include "main/code_0211e104.h"
 
 void func_ov004_021637cc(struct Unk0200cf88 *a0) {

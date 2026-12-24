@@ -12,6 +12,8 @@
 #include "code_020362a8.h"
 #include "code_020ab418.h"
 #include "code_02099940.h"
+#include "code_0209a3ac.h"
+#include "code_0209a094.h"
 #include "code_02027884.h"
 
 s16 data_02139a90[6] = {2400, 2000, 1600, 1200, 600, 0};

@@ -1,0 +1,96 @@
+#include "main/code_020fc540.h"
+#include "main/code_020fbab8.h"
+#include "main/code_020fc3f4.h"
+#include "main/code_020fbc5c.h"
+#include "code_02002e40.h"
+#include "code_0200347c.h"
+#include "code_02005a68.h"
+#include "code_02006724.h"
+#include "code_020073e4.h"
+#include "code_02009688.h"
+#include "code_0201ca60.h"
+#include "code_0205ece8.h"
+#include "code_0207e0d0.h"
+#include "code_0207e124.h"
+#include "code_02085c58.h"
+#include "code_02085d14.h"
+#include "code_0209b160.h"
+#include "code_0209b8b4.h"
+#include "main/code_020c729c.h"
+#include "main/code_020c78f4.h"
+#include "main/code_020dc7dc.h"
+#include "main/code_020e67e4.h"
+#include "main/code_020e6d60.h"
+#include "main/code_020ec1ec.h"
+#include "main/code_020ece5c.h"
+#include "main/code_020ed274.h"
+#include "main/code_020ed1e8.h"
+#include "main/code_020ed0ac.h"
+#include "main/code_020ed8a0.h"
+#include "main/code_020f18dc.h"
+#include "main/code_020f240c.h"
+#include "main/code_020f2664.h"
+#include "main/code_020fadd4.h"
+#include "main/code_020fb634.h"
+#include "main/code_020fb538.h"
+#include "main/code_020fb160.h"
+#include "main/code_0209e17c.h"
+#include "main/code_020fe530.h"
+#include "main/code_020ff0dc.h"
+#include "main/code_020ff1b4.h"
+#include "main/code_020ff908.h"
+#include "main/code_02102570.h"
+#include "main/code_02102e30.h"
+#include "main/code_02103240.h"
+#include "main/code_02103658.h"
+#include "screen_data_unpack.h"
+#include "sound_archive_open_and_lookup.h"
+
+u16 *func_020fc670(void) {
+    return data_02145394;
+}
+
+void func_020fc584(struct Unk020fc584 *a0) {
+    s32 v1;
+    void *v2;
+    void *v3;
+
+    v1 = a0->mUnk_04;
+    if (v1 < 2) {
+        a0->mUnk_04 = v1 + 1;
+        return;
+    }
+    if (a0->mUnk_86c == 0) {
+        return;
+    }
+    a0->mUnk_86c = 0;
+    v2 = func_020ed624(2, 0, 0xc9, 0);
+    func_020f2664(a0->mUnk_18, 0);
+    if (v2) {
+        func_020f1ba4(0, func_02103290(2), a0->mUnk_20, 0, v2);
+    }
+    v3 = func_020ed624(2, 0, 0xc9, 1);
+    func_020f2664(a0->mUnk_1c, 0);
+    if (v3) {
+        func_020f1ba4(0, func_02103290(2), a0->mUnk_22, 1, v3);
+    }
+    func_020f20fc(0);
+}
+
+void func_020fc580(void) {}
+
+void func_020fc574(struct Unk020fc55c *a0) {
+    a0->mUnk_04 = 0;
+}
+
+void func_020fc568(void) {
+    func_020edc34();
+}
+
+void func_020fc55c(struct Unk020fc55c *a0) {
+    a0->mUnk_04 = 0;
+}
+
+void func_020fc540(void) {
+    data_02159eb4->mUnk_4868 = 1;
+}

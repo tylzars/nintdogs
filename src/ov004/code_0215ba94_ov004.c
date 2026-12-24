@@ -6,11 +6,15 @@
 #include "code_0206906c.h"
 #include "code_0208d820.h"
 #include "code_020c1b80.h"
+#include "code_020c2124.h"
+#include "code_020c1ce0.h"
 #include "itcm/code_01ffd8f8.h"
 #include "main/code_020ce6d0.h"
 #include "main/code_020e8bd4.h"
 #include "main/code_0211a140.h"
+#include "main/code_0211a420.h"
 #include "main/code_0211c2b4.h"
+#include "main/code_0211c830.h"
 #include "main/code_0211e104.h"
 #include "ov004/code_0215a0a0_ov004.h"
 #include "ov004/code_0215df60.h"
@@ -18,6 +22,8 @@
 #include "ov004/code_0216ae44.h"
 #include "vram_transfer_queue.h"
 #include "code_02099940.h"
+#include "code_0209a3ac.h"
+#include "code_0209a094.h"
 
 static inline u16 func_ov004_0215ba94_inline(u16 a0) {
     s32 v1 = data_ov004_0216e3c0->mUnk_36c0 * 0x10dcd + 1;

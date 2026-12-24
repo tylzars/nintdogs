@@ -1,0 +1,19 @@
+#pragma once
+
+#include "types.h"
+#include "code_0209dc90.h"
+#include "code_0200347c.h"
+
+extern struct Unk02145f98B data_02144a9c;
+
+void func_020f01e8(void);
+void func_020f01a8(void);
+void func_020f01a4(void);
+void func_020f01a0(void);
+void func_020f019c(void);
+void func_020f0198(void);
+void func_020f0194(void);
+void func_020f0190(void);
+void func_020f0184(void);
+void func_020f0180(void);
+void func_020f017c(void);

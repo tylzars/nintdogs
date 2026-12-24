@@ -17,6 +17,7 @@
 #include "ov003/code_0217fa7c.h"
 #include "ov003/code_021805a8.h"
 #include "ov003/code_02187360.h"
+#include "ov003/code_02187720.h"
 #include "ov003/code_02189794.h"
 
 static inline void func_ov003_02186254_inline(struct Unk0200cf88 *a0, s32 a1, s32 a2) {

@@ -4,9 +4,13 @@
 #include "code_0201ca60.h"
 #include "code_0208fda4.h"
 #include "main/code_020ee564.h"
+#include "main/code_020eeffc.h"
 #include "main/code_02102570.h"
 #include "main/code_0210759c.h"
+#include "main/code_02107b64.h"
 #include "main/code_0212101c.h"
+#include "main/code_02121b24.h"
+#include "main/code_02121608.h"
 
 static inline s32 func_02120a10_inline(struct Unk02120a10 *a0, s32 a1) {
     switch (a1) {

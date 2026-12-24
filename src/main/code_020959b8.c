@@ -9,6 +9,8 @@
 #include "code_02096a2c.h"
 #include "code_02098c60.h"
 #include "code_02099940.h"
+#include "code_0209a3ac.h"
+#include "code_0209a094.h"
 
 #pragma avoid_byte strb
 

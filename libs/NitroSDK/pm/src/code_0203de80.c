@@ -17,11 +17,16 @@
 #include "itcm/code_01ff8058.h"
 #include "itcm/code_01ffde40.h"
 #include "main/code_020c665c.h"
+#include "main/code_020c6858.h"
 #include "main/code_020c729c.h"
+#include "main/code_020c78f4.h"
 #include "main/code_020c8af0.h"
+#include "main/code_020c9180.h"
 #include "main/code_02115084.h"
 #include "main/data_0213aa1c.h"
 #include "code_02099940.h"
+#include "code_0209a3ac.h"
+#include "code_0209a094.h"
 
 u8 data_02139a4c[8] = "dummy";
 u8 data_02139bf8[20] = "Tan_taste_a.nsbca";

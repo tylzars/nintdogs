@@ -21,6 +21,7 @@
 #include "code_02044898.h"
 #include "code_020681f8.h"
 #include "code_020a54c0.h"
+#include "code_020a5ee4.h"
 #include "itcm/code_01ff8058.h"
 #include "main/code_02037130.h"
 #include "main/code_020dbb00.h"

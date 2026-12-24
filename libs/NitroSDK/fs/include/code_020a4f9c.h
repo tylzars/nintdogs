@@ -33,9 +33,11 @@ struct Unk020a4fbcY {
 };
 
 extern u16 data_0213e5f8[];
-extern struct Unk02145f98B data_0213e610;
 
 void func_020a4f9c(struct Unk020a4f9c *a0);
 void func_020a4fb8(void);
 void func_020a4fbc(struct Unk020a4f9c *a0);
-void func_020a5334(s32 a0, s32 a1);
+struct Unk020a4f9c;
+void func_020a4fbc(struct Unk020a4f9c *a0);
+void func_020a4fb8(void);
+void func_020a4f9c(struct Unk020a4f9c *a0);

@@ -1,0 +1,11 @@
+#pragma once
+
+#include "types.h"
+#include "code_0200347c.h"
+#include "main/code_021081f0.h"
+#include "main/code_02108e44.h"
+#include "main/code_02108cbc.h"
+#include "main/code_02108968.h"
+#include "main/code_02108470.h"
+
+void func_021024a8(void);

@@ -5,8 +5,10 @@
 #include "code_02067c84.h"
 #include "code_0208e408.h"
 #include "main/code_020ca3a8.h"
+#include "main/code_020ca670.h"
 #include "main/code_020d73dc.h"
 #include "main/code_0211c2b4.h"
+#include "main/code_0211c830.h"
 #include "main/code_0211d8f4.h"
 
 const s32 data_02131894[3] = {0xa0000, 0xc8000, 0};

@@ -9,9 +9,12 @@
 #include "code_0201d674.h"
 #include "code_02026bfc.h"
 #include "code_020a54c0.h"
+#include "code_020a5ee4.h"
 #include "itcm/code_01ff8058.h"
 #include "main/code_020dbb00.h"
 #include "code_02099940.h"
+#include "code_0209a3ac.h"
+#include "code_0209a094.h"
 
 static inline struct Unk021249c8 *func_02034208_inline(s16 a0) {
     if (a0 < 0 || data_021555f8->mUnk_20 <= a0) {

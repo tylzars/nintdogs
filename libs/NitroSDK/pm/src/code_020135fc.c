@@ -13,6 +13,7 @@
 #include "code_02034b38.h"
 #include "code_0203de80.h"
 #include "ov003/code_0218c400.h"
+#include "ov003/code_0218c7d0.h"
 #include "ov003/code_02195e78.h"
 
 static inline u16 func_02014188_inline(u16 a0) {

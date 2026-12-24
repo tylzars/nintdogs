@@ -5,10 +5,14 @@
 #include "code_02080d64.h"
 #include "code_02080df4.h"
 #include "code_02099940.h"
+#include "code_0209a3ac.h"
+#include "code_0209a094.h"
 #include "main/code_020cd01c.h"
 #include "main/code_020cd9f0.h"
+#include "main/code_020ce1d4.h"
 #include "main/code_020cf19c.h"
 #include "main/code_020c8af0.h"
+#include "main/code_020c9180.h"
 #include "reset_interrupts_halt_5.h"
 
 const struct Unk02131554 data_02131554[20] = {

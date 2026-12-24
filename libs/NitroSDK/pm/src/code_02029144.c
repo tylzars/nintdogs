@@ -7,9 +7,12 @@
 #include "code_0201ca60.h"
 #include "code_02026bfc.h"
 #include "code_020a54c0.h"
+#include "code_020a5ee4.h"
 #include "main/code_020dbb00.h"
 #include "registers.h"
 #include "code_02099940.h"
+#include "code_0209a3ac.h"
+#include "code_0209a094.h"
 
 s32 func_02029874(struct Unk0200cf88 *a0, s32 a1) {
     s32 v1;

@@ -19,7 +19,9 @@
 #include "code_0208b340.h"
 #include "code_0208b948.h"
 #include "code_020a6d78.h"
+#include "code_020a6ff8.h"
 #include "code_020a7924.h"
+#include "code_020a7af4.h"
 #include "code_020ab418.h"
 #include "code_020c27d0.h"
 #include "itcm/code_01ff8058.h"
@@ -28,6 +30,7 @@
 #include "main/code_020e4f5c.h"
 #include "ov005/code_0215eb94.h"
 #include "ov005/code_02164100.h"
+#include "ov005/code_02164b18.h"
 #include "ov005/code_02165944.h"
 
 s32 data_ov005_02165f74 = 0x99a;

@@ -16,6 +16,7 @@
 #include "code_0208d820.h"
 #include "code_0208f0e4.h"
 #include "code_020a54c0.h"
+#include "code_020a5ee4.h"
 #include "itcm/code_01ff8058.h"
 #include "itcm/code_01ffd8f8.h"
 #include "main/code_020d6808.h"

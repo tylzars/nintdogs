@@ -54,10 +54,10 @@ struct Unk02104720Z {
     /* 1cac */ s32 mUnk_1cac;
 };
 
+extern struct Unk02145f98B data_02145a60;
 extern u16 data_0214628c[];
 extern u16 data_02146290[];
 extern u16 data_02146294[];
-extern struct Unk02145f98B data_02145a60;
 extern struct Unk02145f98B data_02146298;
 
 void func_02103da8(struct Unk02103848 *a0);
@@ -76,14 +76,3 @@ void func_02104354(void);
 void func_02104358(void);
 void func_0210435c(void);
 void func_02104360(s32 *a0);
-void func_02104380(s32 *a0);
-void func_021043c0(s32 *a0);
-void func_021043d8(s32 *a0);
-void func_02104410(struct Unk02104410 *a0);
-void func_02104448(void);
-void func_0210444c(void);
-void func_02104450(struct Unk02104720Z *a0);
-void func_02104630(void);
-void func_0210467c(void);
-void func_02104688(struct Unk02104720Z *a0);
-void func_02104720(struct Unk02104720Z *a0);

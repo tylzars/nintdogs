@@ -6,6 +6,7 @@
 #include "code_0200d7d0.h"
 #include "code_02038ce8.h"
 #include "code_020a54c0.h"
+#include "code_020a5ee4.h"
 #include "code_02028490.h"
 #include "code_0204e4c4.h"
 #include "code_0204f784.h"
@@ -18,6 +19,8 @@
 #include "code_02054b30.h"
 #include "itcm/code_01ff8058.h"
 #include "code_02099940.h"
+#include "code_0209a3ac.h"
+#include "code_0209a094.h"
 
 static inline void func_0202c2b8_inline(struct Unk020b89fc *a0, s32 a1) {
     a0->mUnk_6c = a1;

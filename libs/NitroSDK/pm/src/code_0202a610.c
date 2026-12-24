@@ -11,11 +11,14 @@
 #include "code_0208f0e4.h"
 #include "code_020ab418.h"
 #include "main/code_0211c2b4.h"
+#include "main/code_0211c830.h"
 #include "main/code_0211e104.h"
 #include "ov004/code_0216a5a4.h"
 #include "ov004/code_0216ae44.h"
 #include "code_02074848.h"
 #include "code_02099940.h"
+#include "code_0209a3ac.h"
+#include "code_0209a094.h"
 
 s32 func_0202afd4(struct Unkov004_0216ae44 *a0) {
     s32 v1;

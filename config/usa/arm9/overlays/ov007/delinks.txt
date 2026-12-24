@@ -22,7 +22,11 @@ src/ov007/code_0215c1e8.c:
 
 // provisional: file name and boundaries
 src/ov007/code_0215ceb4.c:
-    .text       start:0x0215ceb4 end:0x0215da98
+    .text       start:0x0215ceb4 end:0x0215d0ec
+
+// provisional: file name and boundaries
+src/ov007/code_0215d0ec.c:
+    .text       start:0x0215d0ec end:0x0215da98
 
 // provisional: file name and boundaries
 src/ov007/code_0215da98.c:

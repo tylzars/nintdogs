@@ -25,6 +25,8 @@
 #include "ov003/code_02195e78.h"
 #include "main/data_0213aa1c.h"
 #include "code_02099940.h"
+#include "code_0209a3ac.h"
+#include "code_0209a094.h"
 
 static inline u16 func_ov003_0217b5e4_inline(s32 a0) {
     struct Unk0214da84 *v1 = data_0214da84;

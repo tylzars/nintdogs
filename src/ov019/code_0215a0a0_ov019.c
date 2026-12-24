@@ -15,9 +15,12 @@
 #include "code_020681f8.h"
 #include "code_020748c0.h"
 #include "code_0209b160.h"
+#include "code_0209b8b4.h"
 #include "code_020a54c0.h"
+#include "code_020a5ee4.h"
 #include "itcm/code_01ff8058.h"
 #include "main/code_020ca3a8.h"
+#include "main/code_020ca670.h"
 #include "ov019/code_0215aa54.h"
 
 void func_ov019_0215a0a0(struct Unkov019_0215a0a0 *a0) {

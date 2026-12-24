@@ -11,10 +11,13 @@
 #include "code_02028490.h"
 #include "code_02029144.h"
 #include "code_020a54c0.h"
+#include "code_020a5ee4.h"
 #include "main/code_020dbb00.h"
 #include "registers.h"
 #include "code_02074848.h"
 #include "code_02099940.h"
+#include "code_0209a3ac.h"
+#include "code_0209a094.h"
 
 static inline void func_0202a0bc_inline(struct Unk02028ca0 *a0, s32 a1, s32 a2) {
     s16 v1;

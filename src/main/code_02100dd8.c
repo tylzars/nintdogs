@@ -13,23 +13,69 @@
 #include "code_0208e408.h"
 #include "code_0208fda4.h"
 #include "code_02099940.h"
+#include "code_0209a3ac.h"
+#include "code_0209a094.h"
 #include "code_0209b160.h"
+#include "code_0209b8b4.h"
 #include "code_020a54c0.h"
+#include "code_020a5ee4.h"
 #include "itcm/code_01ffd8f8.h"
 #include "main/code_0209e17c.h"
 #include "main/code_020ece5c.h"
+#include "main/code_020ed274.h"
+#include "main/code_020ed1e8.h"
+#include "main/code_020ed0ac.h"
 #include "main/code_020ed8a0.h"
 #include "main/code_020f18dc.h"
 #include "main/code_020f48ec.h"
 #include "main/code_020f8f04.h"
 #include "main/code_020ff1b4.h"
+#include "main/code_020ff908.h"
 #include "main/code_02100c38.h"
 #include "main/code_021018d0.h"
+#include "main/code_021024a8.h"
 #include "main/code_02102570.h"
 #include "main/code_02103240.h"
+#include "main/code_02103658.h"
 #include "main/code_0210759c.h"
+#include "main/code_02107b64.h"
 #include "main/code_021081f0.h"
+#include "main/code_02108e44.h"
+#include "main/code_02108cbc.h"
+#include "main/code_02108968.h"
+#include "main/code_02108470.h"
 #include "main/code_02115084.h"
+#include "code_02006724.h"
+#include "code_020239a4.h"
+#include "code_0206cbc4.h"
+#include "code_02085d14.h"
+#include "code_0209be34.h"
+#include "code_020a60fc.h"
+#include "main/code_020cba04.h"
+#include "main/code_020cbf5c.h"
+#include "main/code_020cbdac.h"
+#include "main/code_020f240c.h"
+#include "main/code_020f2664.h"
+#include "main/code_020fe530.h"
+#include "main/code_020ff0dc.h"
+#include "main/code_02102e30.h"
+#include "screen_data_unpack.h"
+#include "vram_transfer_queue.h"
+#include "registers.h"
+
+struct Unk02145f98B data_021458fc = {0,
+                                     'elct',
+                                     'DogS',
+                                     (s32(*)()) func_021018d0,
+                                     (s32(*)()) func_02101844,
+                                     (s32(*)()) func_02101840,
+                                     (s32(*)()) func_0210165c,
+                                     (s32(*)()) func_02101658,
+                                     (s32(*)()) func_02101654,
+                                     (s32(*)()) func_021015f0,
+                                     (s32(*)()) func_021014a8,
+                                     (s32(*)()) func_02101478,
+                                     (s32(*)()) func_02101448};
 
 void func_02101844(struct Unk021018d0Y *a0) {
     s32 v3;

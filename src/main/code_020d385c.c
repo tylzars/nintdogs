@@ -1,6 +1,7 @@
 #include "main/code_020d385c.h"
 #include "code_02005a68.h"
 #include "code_0209b160.h"
+#include "code_0209b8b4.h"
 #include "vram_transfer_queue.h"
 
 s32 func_020d3b58(void) {

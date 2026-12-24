@@ -50,12 +50,3 @@ extern const u8 data_02131a84[];
 extern const s32 data_02131aac[];
 
 void func_021232d0(struct Unk021229f8 *a0);
-void func_0212356c(void);
-void func_02123588(void);
-void func_0212358c(void);
-void func_02123598(void);
-void func_0212359c(void);
-void func_021235a0(struct Unk021235a0 *a0);
-void func_0212375c(struct Unk0212375c *a0);
-void func_02123cf4(void);
-void func_02123cf8(void);

@@ -14,13 +14,18 @@
 #include "code_02076b9c.h"
 #include "code_02088dd0.h"
 #include "code_0209b160.h"
+#include "code_0209b8b4.h"
 #include "itcm/code_01ffde40.h"
 #include "main/code_020042d8.h"
 #include "main/code_020c665c.h"
+#include "main/code_020c6858.h"
 #include "main/code_020c729c.h"
+#include "main/code_020c78f4.h"
 #include "main/code_020c8af0.h"
+#include "main/code_020c9180.h"
 #include "main/code_020c9720.h"
 #include "main/code_020ca3a8.h"
+#include "main/code_020ca670.h"
 
 u8 data_ov008_0215a760[32] = "wink_a.nsbtp";
 struct Unkov008_0215a780B *data_ov008_0215a780;

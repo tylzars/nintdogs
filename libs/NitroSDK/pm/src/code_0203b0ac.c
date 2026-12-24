@@ -15,6 +15,8 @@
 #include "main/code_0203ec80.h"
 #include "main/code_020208f4.h"
 #include "code_02099940.h"
+#include "code_0209a3ac.h"
+#include "code_0209a094.h"
 #include "data_02134fa8.h"
 
 s32 func_0203b920(struct Unk0200cf88 *a0) {

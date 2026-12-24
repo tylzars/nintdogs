@@ -18,6 +18,7 @@
 #include "code_020681f8.h"
 #include "code_0208d820.h"
 #include "main/code_020ca3a8.h"
+#include "main/code_020ca670.h"
 #include "code_02074848.h"
 #include "code_0201ca60.h"
 

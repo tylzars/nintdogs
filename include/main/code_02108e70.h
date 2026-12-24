@@ -3,6 +3,7 @@
 #include "types.h"
 #include "code_0200347c.h"
 #include "main/code_020ec1ec.h"
+#include "code_0209b160.h"
 
 struct Unk020ecc78;
 struct Unk020ff1b4Y;
@@ -133,12 +134,11 @@ struct Unk02109b48 {
     /* 28 */ s32 mUnk_28;
 };
 
+extern struct Unk02144f7cB data_02147390;
 extern u16 data_0214736c[];
 extern u16 data_02147370[];
 extern u16 data_02147380[];
 extern u16 data_021473b0[];
-extern struct Unk02144f7cB data_02147390;
-extern struct Unk02144f7cB data_02147580;
 
 void func_02108e70(struct Unk02108e70 *a0);
 void func_02108ee0(s32 *a0);
@@ -148,20 +148,3 @@ void func_02109098(struct Unk02109098 *a0);
 void func_021090ac(struct Unk021090ac *a0);
 void func_021091d4(struct Unk021091d4 *a0);
 void func_02109490(s32 a0, struct Unk021090ac *a1);
-void func_02109614(void);
-void func_0210962c(void);
-void func_02109680(void);
-void func_02109698(void);
-void func_0210969c(struct Unk0210969cZ *a0);
-void func_0210989c(struct Unk0210989c *a0);
-void func_021098a8(void);
-void func_021098ac(struct Unk021098acZ *a0);
-void func_021099dc(void);
-void func_021099f4(struct Unk021099f4Z *a0);
-void func_02109a24(struct Unk02109a24 *a0);
-void func_02109a30(void);
-void func_02109a5c(void);
-void func_02109a6c(void);
-void func_02109a70(void);
-void func_02109a74(struct Unk02109a74 *a0);
-void func_02109b48(struct Unk02109b48 *a0);

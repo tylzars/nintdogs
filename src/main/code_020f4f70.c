@@ -6,6 +6,7 @@
 #include "main/code_020f7694.h"
 #include "main/code_020f8f04.h"
 #include "main/code_020f9bd4.h"
+#include "main/code_020f9db8.h"
 #include "main/code_02102570.h"
 
 static inline void func_020f4f70_inline(struct Unk020f4f70 *a0, s32 a1, s32 a2, s32 a3) {

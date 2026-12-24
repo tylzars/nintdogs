@@ -8,6 +8,8 @@
 #include "code_02040e48.h"
 #include "main/code_020d4d94.h"
 #include "code_02099940.h"
+#include "code_0209a3ac.h"
+#include "code_0209a094.h"
 
 static inline struct Unk0200cf88 *func_02043124_inline(s32 a0) {
     if (a0 < 0 || a0 >= 3) {

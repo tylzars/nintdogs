@@ -23,6 +23,7 @@
 #include "code_02043bbc.h"
 #include "code_020681f8.h"
 #include "code_020a54c0.h"
+#include "code_020a5ee4.h"
 #include "main/code_02037130.h"
 
 void func_02045354(struct Unk0200cf88 *a0) {

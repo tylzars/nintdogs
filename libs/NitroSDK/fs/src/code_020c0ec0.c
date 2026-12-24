@@ -13,6 +13,7 @@
 #include "code_020bd3bc.h"
 #include "code_020be950.h"
 #include "code_020c0278.h"
+#include "code_020c089c.h"
 #include "tick_counter_and_alarm_init.h"
 
 struct Unk02156ec0 *data_02156ec0;

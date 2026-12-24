@@ -5,6 +5,7 @@
 #include "code_0208a664.h"
 #include "main/code_0203ec80.h"
 #include "main/code_020c8af0.h"
+#include "main/code_020c9180.h"
 
 s16 data_02139c70[5][2] = {{2, 1}, {-1, -1}, {0, -1}, {-1, -1}, {-1, -1}};
 s16 data_02139d94[5][6] = {

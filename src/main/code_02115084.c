@@ -10,8 +10,11 @@
 #include "itcm/code_01ffd8f8.h"
 #include "main/code_0208ad24.h"
 #include "main/code_020ca3a8.h"
+#include "main/code_020ca670.h"
 #include "main/code_021143e8.h"
+#include "main/code_02114674.h"
 #include "code_020a6d78.h"
+#include "code_020a6ff8.h"
 
 const struct Unk02115084W data_02132514[64] = {
     {0,

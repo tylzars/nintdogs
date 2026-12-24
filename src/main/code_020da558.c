@@ -4,9 +4,13 @@
 #include "code_02090988.h"
 #include "code_0208fda4.h"
 #include "code_0209b160.h"
+#include "code_0209b8b4.h"
 #include "code_020c0278.h"
+#include "code_020c089c.h"
 #include "main/code_020c7e18.h"
+#include "main/code_020c8354.h"
 #include "main/code_020c8af0.h"
+#include "main/code_020c9180.h"
 #include "main/code_020ce6d0.h"
 #include "main/code_020cfe78.h"
 #include "main/code_020d0928.h"
@@ -14,6 +18,7 @@
 #include "main/code_020d21e4.h"
 #include "main/code_020d9d10.h"
 #include "main/code_020dac24.h"
+#include "main/code_020dae68.h"
 #include "main/code_020db09c.h"
 
 static inline void func_020da558_inline(struct Unk02159e84 *a0) {

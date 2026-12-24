@@ -70,11 +70,27 @@ src/ov006/code_02160a3c.c:
 
 // provisional: file name and boundaries
 src/ov006/code_021613b4.c:
-    .text       start:0x021613b4 end:0x02161f1c
+    .text       start:0x021613b4 end:0x02161bdc
+
+// provisional: file name and boundaries
+src/ov006/code_02161bdc.c:
+    .text       start:0x02161bdc end:0x02161f1c
 
 // provisional: file name and boundaries
 src/ov006/code_02161f1c.c:
-    .text       start:0x02161f1c end:0x02162b8c
+    .text       start:0x02161f1c end:0x021625d0
+
+// provisional: file name and boundaries
+src/ov006/code_021625d0.c:
+    .text       start:0x021625d0 end:0x021627e8
+
+// provisional: file name and boundaries
+src/ov006/code_021627e8.c:
+    .text       start:0x021627e8 end:0x02162a30
+
+// provisional: file name and boundaries
+src/ov006/code_02162a30.c:
+    .text       start:0x02162a30 end:0x02162b8c
 
 // provisional: file name and boundaries
 src/ov006/code_02162b8c.c:

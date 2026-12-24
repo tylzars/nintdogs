@@ -1,60 +1,43 @@
 #include "code_020a4f9c.h"
+#include "code_020a5334.h"
 #include "code_0200347c.h"
 #include "code_02005a68.h"
 #include "code_0201ca60.h"
 #include "code_0208fda4.h"
 #include "code_02099940.h"
+#include "code_0209a3ac.h"
+#include "code_0209a094.h"
 #include "code_0209be34.h"
 #include "code_0209f9c0.h"
+#include "code_0209fc40.h"
 #include "code_020a42e4.h"
+#include "code_020a479c.h"
 #include "main/code_020a4964.h"
 #include "main/code_0209e17c.h"
 #include "main/code_020cd01c.h"
 #include "main/code_020ece5c.h"
+#include "main/code_020ed274.h"
+#include "main/code_020ed1e8.h"
+#include "main/code_020ed0ac.h"
 #include "main/code_020efccc.h"
+#include "main/code_020f130c.h"
+#include "main/code_020f11f4.h"
+#include "main/code_020f0254.h"
+#include "main/code_020f017c.h"
 #include "main/code_020f18dc.h"
 #include "main/code_020f240c.h"
+#include "main/code_020f2664.h"
 #include "main/code_020f8f04.h"
 #include "main/code_020fe530.h"
+#include "main/code_020ff0dc.h"
 #include "main/code_020ff1b4.h"
+#include "main/code_020ff908.h"
 #include "main/code_02102570.h"
 #include "main/code_02103240.h"
+#include "main/code_02103658.h"
 #include "screen_data_unpack.h"
 
 u16 data_0213e5f8[4] = {0xc, 0, 6, 0};
-struct Unk02145f98B data_0213e610 = {
-    0,
-    'List',
-    'Frnd',
-    (s32(*)()) func_020a4fbc,
-    (s32(*)()) func_020a4fb8,
-    (s32(*)()) func_020a4f9c,
-    (s32(*)()) func_020a4964,
-    (s32(*)()) func_020a47d0,
-    (s32(*)()) func_020a47cc,
-    (s32(*)()) func_020a47c8,
-    (s32(*)()) func_020a47bc,
-    (s32(*)()) func_020a47b8,
-    (s32(*)()) func_020a479c,
-};
-
-void func_020a5334(s32 a0, s32 a1) {
-    struct Unk02085ce8 *v2 = data_02159eb4->mUnk_1dec[2].mUnk_18;
-    struct Unk020a4fbcY *v3 = func_020cd9cc(data_02159eb4->mUnk_c4.mUnk_8c[a1]);
-    s32 v4 = v3->mUnk_5c;
-    u16 b24[19] = {0};
-    u16 b16[4] = {0};
-
-    func_020f1d00(0, a0 + 0xc);
-    func_020f1758(0, v2, a0 + 0xc, a0, 0, 2, (s32) v3->mUnk_0c);
-    b16[0] = 0x78;
-    b16[1] = v4 / 10 % 10 + 0x30;
-    b16[2] = v4 % 10 + 0x30;
-    b16[3] = 0;
-    func_020f15d0(0, v2, a0 + 0xc, a0 + 0xc, 7, -8, 2, (s32) b16);
-    func_02099d3c(v3->mUnk_60, b24);
-    func_020f1758(0, v2, a0 + 0xc, a0 + 6, 0, -2, (s32) b24);
-}
 
 void func_020a4fbc(struct Unk020a4f9c *a0) {
     s32 *v1;

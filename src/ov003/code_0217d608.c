@@ -21,6 +21,7 @@
 #include "itcm/code_01ff8058.h"
 #include "main/code_02037130.h"
 #include "ov003/code_0218c400.h"
+#include "ov003/code_0218c7d0.h"
 #include "registers.h"
 #include "code_02074848.h"
 

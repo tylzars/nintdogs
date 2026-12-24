@@ -13,8 +13,12 @@
 #include "code_02080f80.h"
 #include "code_0208f0e4.h"
 #include "code_02099940.h"
+#include "code_0209a3ac.h"
+#include "code_0209a094.h"
 #include "code_0209b160.h"
+#include "code_0209b8b4.h"
 #include "code_020a54c0.h"
+#include "code_020a5ee4.h"
 #include "itcm/code_01ffd8f8.h"
 #include "main/code_020cf19c.h"
 #include "main/code_020d21e4.h"
@@ -24,6 +28,7 @@
 #include "main/code_020e11cc.h"
 #include "main/code_020e2a94.h"
 #include "main/code_020f8248.h"
+#include "main/code_020f83fc.h"
 #include "tick_counter_and_alarm_init.h"
 
 struct Unk02144490 data_02144490[7] = {{0x44f, 0}, {0x450, 0}, {0x451, 0}, {0x453, 0},

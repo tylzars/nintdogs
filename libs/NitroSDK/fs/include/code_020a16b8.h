@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "code_0200347c.h"
 
 struct Unk020a16b8Z;
 struct Unk020a18e0Y;
@@ -83,6 +84,16 @@ void func_020a1a3c(struct Unk020a1a3c *a0);
 void func_020a1e54(struct Unk020a1e54 *a0);
 void func_020a1e84(void);
 void func_020a1e88(void);
-void func_020a2184(void);
-void func_020a21b0(void);
-void func_020a21bc(struct Unk020a2428 *a0);
+struct Unk020a1e54;
+struct Unk020a1a3c;
+struct Unk020a19cc;
+struct Unk020a18e0Y;
+struct Unk020a16b8Z;
+void func_020a1e88(void);
+void func_020a1e84(void);
+void func_020a1e54(struct Unk020a1e54 *a0);
+void func_020a1a3c(struct Unk020a1a3c *a0);
+void func_020a19cc(struct Unk020a19cc *a0);
+void func_020a19c8(void);
+void func_020a18e0(struct Unk020a18e0Y *a0);
+void func_020a16b8(struct Unk020a16b8Z *a0);

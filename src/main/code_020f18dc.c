@@ -11,10 +11,18 @@
 #include "code_020861e0.h"
 #include "code_0209be34.h"
 #include "main/code_020cba04.h"
+#include "main/code_020cbf5c.h"
+#include "main/code_020cbdac.h"
 #include "main/code_020d21e4.h"
 #include "main/code_020efccc.h"
+#include "main/code_020f130c.h"
+#include "main/code_020f11f4.h"
+#include "main/code_020f0254.h"
+#include "main/code_020f017c.h"
 #include "main/code_020f240c.h"
+#include "main/code_020f2664.h"
 #include "main/code_02103240.h"
+#include "main/code_02103658.h"
 #include "vram_transfer_queue.h"
 
 static inline s32 func_020f21e4_inline(s32 a0) {

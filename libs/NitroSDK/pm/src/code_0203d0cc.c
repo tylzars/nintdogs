@@ -4,7 +4,10 @@
 #include "code_02029144.h"
 #include "code_0203de80.h"
 #include "code_020a54c0.h"
+#include "code_020a5ee4.h"
 #include "code_02099940.h"
+#include "code_0209a3ac.h"
+#include "code_0209a094.h"
 
 static inline u16 func_0203d0cc_inline(s32 a0) {
     struct Unk0214da84 *v1;

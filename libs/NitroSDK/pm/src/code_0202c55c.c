@@ -5,6 +5,7 @@
 #include "code_0202cde8.h"
 #include "code_0202dabc.h"
 #include "code_020a54c0.h"
+#include "code_020a5ee4.h"
 #include "ov003/code_0218a244.h"
 
 s16 data_0213a100[9][9] = {{-1, 559, 563, 565, 569, 573, 574, 581, 582}, {551, -1, 564, 565, 569, 573, 574, 581, 582},

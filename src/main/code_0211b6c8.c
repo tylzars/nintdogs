@@ -6,16 +6,21 @@
 #include "code_0208fda4.h"
 #include "code_02096a2c.h"
 #include "code_0209b160.h"
+#include "code_0209b8b4.h"
 #include "code_020c0278.h"
+#include "code_020c089c.h"
 #include "main/code_020c8af0.h"
+#include "main/code_020c9180.h"
 #include "main/code_020ce6d0.h"
 #include "main/code_020d21e4.h"
 #include "main/code_020d4d94.h"
 #include "main/code_020ee564.h"
+#include "main/code_020eeffc.h"
 #include "main/code_020f8f04.h"
 #include "main/code_02102570.h"
 #include "main/code_02102e30.h"
 #include "main/code_0210759c.h"
+#include "main/code_02107b64.h"
 
 const u8 data_02131844[4] = {2, 3, 2, 3};
 

@@ -18,6 +18,7 @@
 #include "code_0203de80.h"
 #include "code_02089a4c.h"
 #include "code_020a54c0.h"
+#include "code_020a5ee4.h"
 #include "main/code_020208f4.h"
 #include "main/code_020dbb00.h"
 #include "main/code_020ea53c.h"

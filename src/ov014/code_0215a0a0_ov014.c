@@ -11,6 +11,8 @@
 #include "code_02041bfc.h"
 #include "code_0206cbc4.h"
 #include "main/code_020cba04.h"
+#include "main/code_020cbf5c.h"
+#include "main/code_020cbdac.h"
 #include "main/code_020d21e4.h"
 #include "code_020652a4.h"
 #include "code_020681f8.h"
@@ -20,12 +22,17 @@
 #include "code_02085e88.h"
 #include "code_02088dd0.h"
 #include "code_020a54c0.h"
+#include "code_020a5ee4.h"
 #include "main/code_020042d8.h"
 #include "main/code_020c729c.h"
+#include "main/code_020c78f4.h"
 #include "main/code_020c8af0.h"
+#include "main/code_020c9180.h"
 #include "main/code_020c9720.h"
 #include "main/code_020ca3a8.h"
+#include "main/code_020ca670.h"
 #include "main/code_020cc580.h"
+#include "main/code_020cce14.h"
 
 u16 data_ov014_0215a800[16] = {0, 0, 0x1f, 0x3e0, 0x7c00};
 struct Unkov014_0215a4c4Z *data_ov014_0215a840;

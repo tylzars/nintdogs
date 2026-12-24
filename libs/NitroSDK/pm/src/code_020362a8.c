@@ -11,6 +11,8 @@
 #include "ov003/code_021947a4.h"
 #include "itcm/code_01ff8058.h"
 #include "code_02099940.h"
+#include "code_0209a3ac.h"
+#include "code_0209a094.h"
 #include "data_0213ef80.h"
 
 static inline struct Unk0200cf88 *func_02036b54_inline(s32 a0) {

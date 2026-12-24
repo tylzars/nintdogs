@@ -15,11 +15,14 @@
 #include "code_02038ce8.h"
 #include "ov003/code_0218a244.h"
 #include "code_020a54c0.h"
+#include "code_020a5ee4.h"
 #include "fixed_arctangent.h"
 #include "itcm/code_01ff8058.h"
 #include "main/code_020dbb00.h"
 #include "registers.h"
 #include "code_02099940.h"
+#include "code_0209a3ac.h"
+#include "code_0209a094.h"
 
 struct Unk02139dd0 data_02139dd0 = {0, 3, 3, 3, 4, 4, 4, 5, 6, 5, 6, 5, 6, 7, 8};
 

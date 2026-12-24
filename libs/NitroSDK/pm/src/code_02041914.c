@@ -8,6 +8,8 @@
 #include "code_0203b0ac.h"
 #include "main/code_020d21e4.h"
 #include "code_02099940.h"
+#include "code_0209a3ac.h"
+#include "code_0209a094.h"
 
 u16 data_02139c48[10] = {0xbb8, 0xbb8, 0x2328, 0x2328, 0x2328, 0xbb8, 0xbb8, 0x2328, 0x2328, 0x0};
 

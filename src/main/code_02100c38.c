@@ -3,12 +3,17 @@
 #include "code_02005a68.h"
 #include "code_0201ca60.h"
 #include "code_02099940.h"
+#include "code_0209a3ac.h"
+#include "code_0209a094.h"
 #include "code_0209b160.h"
+#include "code_0209b8b4.h"
 #include "main/code_0209e17c.h"
 #include "main/code_020ff1b4.h"
+#include "main/code_020ff908.h"
 #include "main/code_02100dd8.h"
 #include "main/code_02102570.h"
 #include "main/code_02103240.h"
+#include "main/code_02103658.h"
 
 void func_02100c38(s32 a0, s32 a1) {
     s32 v16;

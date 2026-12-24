@@ -11,8 +11,11 @@
 #include "code_02095290.h"
 #include "code_02096a2c.h"
 #include "code_020a54c0.h"
+#include "code_020a5ee4.h"
 #include "main/code_020208f4.h"
 #include "code_02099940.h"
+#include "code_0209a3ac.h"
+#include "code_0209a094.h"
 #include "data_02134fa8.h"
 
 static inline struct Unk0215a070 *func_02022124_inline(struct Unk02111fc4 *a0) {

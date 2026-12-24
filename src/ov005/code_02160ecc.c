@@ -25,7 +25,6 @@ s32 data_ov005_02165e94 = 0x8cd;
 s32 data_ov005_02165e90 = 0xccd;
 s32 data_ov005_02165e9c = 0xa8f;
 s32 data_ov005_02165e88 = 0xb33;
-s32 data_ov005_02165e8c = 0xccd;
 s32 data_ov005_02165e84 = 0xc7b;
 
 void func_ov005_02161768(void *a0, s32 a1, Vec3 *a2, s32 *a3) {

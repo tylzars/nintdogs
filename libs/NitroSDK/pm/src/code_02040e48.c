@@ -8,6 +8,8 @@
 #include "main/code_020412ec.h"
 #include "main/code_020d4d94.h"
 #include "code_02099940.h"
+#include "code_0209a3ac.h"
+#include "code_0209a094.h"
 
 void func_02041288(struct Unk02041288 *a0) {
     u8 *v1;

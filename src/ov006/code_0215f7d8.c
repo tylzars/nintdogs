@@ -17,6 +17,7 @@
 #include "code_02080f80.h"
 #include "code_02089a4c.h"
 #include "code_020a54c0.h"
+#include "code_020a5ee4.h"
 #include "code_0208f0e4.h"
 #include "fixed_divide_and_square_root.h"
 #include "itcm/code_01ff8058.h"

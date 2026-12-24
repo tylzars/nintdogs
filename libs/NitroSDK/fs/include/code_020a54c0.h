@@ -6,6 +6,7 @@
 #include "code_02009688.h"
 #include "code_0200cb28.h"
 #include "code_020b970c.h"
+#include "code_020ba0b0.h"
 
 struct Unk0206ab00;
 struct Unk0207d42cB;
@@ -266,7 +267,6 @@ s32 func_020a5d54(void);
 s32 func_020a5dcc(void);
 void func_020a5de0(s32 a0);
 void func_020a5ec8(void);
-struct Unk021555f4 *func_020a5ee4(struct Unk0207d42cB **a0);
-struct Unk021555f4 *func_020a5fcc(void);
-void func_020a5fdc(void);
-s32 func_020a6080(s32 a0, s32 a1, s32 a2);
+struct Unk020a561c;
+void func_020a561c(struct Unk020a561c *a0);
+void func_020a54c0(void);

@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "main/code_020ff1b4.h"
+#include "main/code_020ff908.h"
 #include "code_0200347c.h"
 
 extern struct Unk02145f98B *data_02145f98[];

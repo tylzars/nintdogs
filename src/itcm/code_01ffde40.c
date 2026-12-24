@@ -13,11 +13,14 @@
 #include "code_020780c4.h"
 #include "code_02087e70.h"
 #include "code_0209b160.h"
+#include "code_0209b8b4.h"
 #include "code_020aa73c.h"
 #include "itcm/code_01ff8058.h"
 #include "main/code_020042d8.h"
 #include "code_020a7924.h"
+#include "code_020a7af4.h"
 #include "main/code_020c729c.h"
+#include "main/code_020c78f4.h"
 #include "main/code_020c9720.h"
 
 static inline void func_01ffe4a0_inline(Vec3 *a0, s32 a1, s32 a2, s32 a3) {

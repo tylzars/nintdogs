@@ -15,12 +15,16 @@
 #include "code_020681f8.h"
 #include "code_020682a4.h"
 #include "code_020a6d78.h"
+#include "code_020a6ff8.h"
 #include "code_020a7924.h"
+#include "code_020a7af4.h"
 #include "code_020aa73c.h"
 #include "code_020ab418.h"
 #include "code_020ae108.h"
 #include "code_020aedfc.h"
+#include "code_020af22c.h"
 #include "code_020b182c.h"
+#include "code_020b1bec.h"
 #include "fixed_divide_and_square_root.h"
 #include "itcm/code_01ff8058.h"
 #include "itcm/code_01ffd8f8.h"
@@ -28,6 +32,7 @@
 #include "main/code_0203ec80.h"
 #include "main/code_020b0180.h"
 #include "main/code_020ca3a8.h"
+#include "main/code_020ca670.h"
 
 const u8 data_0212c03c[16] = "joint07";
 const u8 data_0212c02c[16] = "joint03";

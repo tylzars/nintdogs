@@ -9,8 +9,10 @@
 #include "code_02067c84.h"
 #include "code_0206b9f4.h"
 #include "code_020a54c0.h"
+#include "code_020a5ee4.h"
 #include "main/code_020042d8.h"
 #include "main/code_020c729c.h"
+#include "main/code_020c78f4.h"
 #include "screen_data_unpack.h"
 #include "registers.h"
 

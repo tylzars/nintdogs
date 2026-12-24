@@ -5,7 +5,10 @@
 #include "code_02080d64.h"
 #include "code_02080df4.h"
 #include "code_02099940.h"
+#include "code_0209a3ac.h"
+#include "code_0209a094.h"
 #include "main/code_020cc580.h"
+#include "main/code_020cce14.h"
 #include "reset_interrupts_halt_5.h"
 
 const s32 data_02130de0[13] = {0, 0x1f, 0x1c, 0x1f, 0x1e, 0x1f, 0x1e, 0x1f, 0x1f, 0x1e, 0x1f, 0x1e, 0x1f};

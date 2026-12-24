@@ -13,10 +13,13 @@
 #include "code_02027884.h"
 #include "code_02028490.h"
 #include "code_020a6d78.h"
+#include "code_020a6ff8.h"
 #include "itcm/code_01ff8058.h"
 #include "main/code_020dbb00.h"
 #include "main/data_0213aa1c.h"
 #include "code_02099940.h"
+#include "code_0209a3ac.h"
+#include "code_0209a094.h"
 #include "data_02139014.h"
 
 struct Unk02139e4c data_02139e4c = {{0, 2, 2, 2, 2, 2}, 2, {2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1,

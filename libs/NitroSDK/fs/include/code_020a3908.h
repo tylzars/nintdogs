@@ -3,6 +3,7 @@
 #include "types.h"
 #include "code_0209dc90.h"
 #include "main/code_020a2428.h"
+#include "code_0200347c.h"
 
 struct Unk020a2428;
 struct Unk020a3c68Y;
@@ -45,6 +46,8 @@ struct Unk020a42c0 {
     /* 00 */ u8 pad_00[0x90];
     /* 90 */ s32 mUnk_90;
 };
+
+extern struct Unk02145f98B data_0213e4f4;
 
 void func_020a3908(void *a0);
 s32 func_020a3b78(struct Unk020a2428 *a0, s32 a1);

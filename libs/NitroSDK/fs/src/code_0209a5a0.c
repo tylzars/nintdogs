@@ -4,10 +4,13 @@
 #include "code_0201ca60.h"
 #include "code_0206cbc4.h"
 #include "code_02099940.h"
+#include "code_0209a3ac.h"
+#include "code_0209a094.h"
 #include "main/code_020ce6d0.h"
 #include "main/code_020cf19c.h"
 #include "main/code_020cfe78.h"
 #include "main/code_020ff1b4.h"
+#include "main/code_020ff908.h"
 
 void func_0209b15c(void) {}
 

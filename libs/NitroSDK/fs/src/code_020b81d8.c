@@ -11,14 +11,18 @@
 #include "code_02067ef8.h"
 #include "code_020681f8.h"
 #include "code_020a54c0.h"
+#include "code_020a5ee4.h"
 #include "code_020a7924.h"
+#include "code_020a7af4.h"
 #include "code_020b300c.h"
 #include "code_020b3cd8.h"
 #include "code_020b7674.h"
 #include "code_020b970c.h"
+#include "code_020ba0b0.h"
 #include "code_020ba364.h"
 #include "itcm/code_01ff8058.h"
 #include "main/code_020c729c.h"
+#include "main/code_020c78f4.h"
 
 s32 data_0213eec0 = 0x3c;
 u8 data_0213eec4[12] = "/title1.dgc";

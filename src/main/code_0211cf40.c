@@ -12,6 +12,7 @@
 #include "main/code_020d73dc.h"
 #include "main/code_020dbb00.h"
 #include "main/code_0211c2b4.h"
+#include "main/code_0211c830.h"
 #include "ov000/code_0215a0a0_ov000.h"
 
 static inline struct Unk0215a070 *func_0211cf40_inline(void) {

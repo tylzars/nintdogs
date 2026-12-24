@@ -7,6 +7,8 @@
 #include "fixed_divide_and_square_root.h"
 #include "itcm/code_01ff8058.h"
 #include "code_02099940.h"
+#include "code_0209a3ac.h"
+#include "code_0209a094.h"
 
 s32 func_02036c18(void *a0, s32 a1, s32 a2) {
     struct Unk0200cf88 *v1;

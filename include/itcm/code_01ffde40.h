@@ -4,6 +4,7 @@
 #include "matrix_4x3_basic_2.h"
 #include "vector_by_matrix_multiply.h"
 #include "main/code_020c7e18.h"
+#include "main/code_020c8354.h"
 #include "code_02076b9c.h"
 
 struct Unk020c7c48W;

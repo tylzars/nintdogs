@@ -11,6 +11,7 @@
 #include "code_020ab418.h"
 #include "code_020b0e44.h"
 #include "code_020b182c.h"
+#include "code_020b1bec.h"
 #include "fixed_divide_and_square_root.h"
 #include "itcm/code_01ff8058.h"
 #include "main/code_020dbb00.h"

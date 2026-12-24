@@ -6,6 +6,7 @@
 #include "code_0206810c.h"
 #include "code_020681f8.h"
 #include "code_020a7924.h"
+#include "code_020a7af4.h"
 #include "itcm/code_01ff8058.h"
 
 Vec3 data_0213ebe4 = {0, -4096, 0};

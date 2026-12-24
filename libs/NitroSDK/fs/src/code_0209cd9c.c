@@ -5,11 +5,13 @@
 #include "code_02085d14.h"
 #include "code_0208fda4.h"
 #include "code_0209b160.h"
+#include "code_0209b8b4.h"
 #include "code_0209be34.h"
 #include "code_0209d0ac.h"
 #include "main/code_020d21e4.h"
 #include "main/code_020f18dc.h"
 #include "main/code_020ff1b4.h"
+#include "main/code_020ff908.h"
 #include "main/code_02102570.h"
 
 void func_0209cfb4(struct Unk0209ba74 *a0, Unk02085d14 *a1, struct Unk020f240cT *a2) {

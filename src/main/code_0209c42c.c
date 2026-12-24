@@ -5,9 +5,11 @@
 #include "code_0208fda4.h"
 #include "code_0209a5a0.h"
 #include "code_0209b160.h"
+#include "code_0209b8b4.h"
 #include "code_0209d0ac.h"
 #include "main/code_020f18dc.h"
 #include "main/code_020ff1b4.h"
+#include "main/code_020ff908.h"
 #include "main/code_02102570.h"
 
 static inline s32 func_0209c42c_inline(struct Unk0209ba74 *a) {
