@@ -139,6 +139,7 @@ struct Unk021317ac {
     /* 1 */ u8 mUnk_01;
     /* 2 */ u8 mUnk_02;
     /* 3 */ u8 mUnk_03;
+    /* 4 */ u8 pad_04[0x4];
 };
 
 struct Unk021317b4 {
@@ -150,7 +151,7 @@ struct Unk021317b4 {
     /* 5 */ s8 mUnk_05;
 };
 
-extern struct Unk021317ac data_021317ac;
+extern const struct Unk021317ac data_021317ac;
 extern struct Unk021317b4 data_021317b4;
 
 void func_02115c1c(struct Unk02115c1c *a0);

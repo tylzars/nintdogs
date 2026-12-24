@@ -10,11 +10,11 @@ struct Unk0215a008;
 
 struct Unk020e6d60Z {
     /* 0 */ s16 mUnk_00;
-    /* 2 */ u8 pad_02[0x2];
+    /* 2 */ s16 mUnk_02;
     /* 4 */ s16 mUnk_04;
 };
 
-extern struct Unk020e6d60Z data_02131624[];
+extern const struct Unk020e6d60Z data_02131624[];
 extern struct Unk0215a008 *data_0215a008;
 
 void func_020e67e4(struct Unk020e67e4 *a0);

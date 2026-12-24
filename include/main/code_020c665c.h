@@ -104,7 +104,7 @@ struct Unk02158ac4 {
 
 extern struct Unk02130384 data_02130384[];
 extern const struct Unk020c6858Z data_02131330[];
-extern struct Unk020c69a0Z data_02131354[];
+extern const struct Unk020c69a0Z data_02131354[];
 extern char *data_02140d88[];
 extern u8 data_02140dc8[];
 extern u8 data_02140de0[];

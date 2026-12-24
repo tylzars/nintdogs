@@ -2,6 +2,8 @@
 #include "code_02070178.h"
 #include "code_0206dc00.h"
 
+u8 gRequestId;
+
 s16 data_0214f57c;
 s16 data_0214f580;
 Unk0206dc00F gBlockTransfer;

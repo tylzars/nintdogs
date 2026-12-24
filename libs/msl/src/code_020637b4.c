@@ -1,5 +1,7 @@
 #include "code_020637b4.h"
 
+struct Unk0214dfb0B *data_0214dfb0;
+
 void func_02063840(void) {
     struct Unk0214dfb0B *v1;
 

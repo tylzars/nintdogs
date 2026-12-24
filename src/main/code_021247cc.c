@@ -152,7 +152,7 @@ void func_021248fc(struct Unk021247cc *a0) {
     s32 v2;
     s32 v3;
     s32 v4;
-    u8 *v5;
+    const u8 *v5;
     const struct Unk02131aa0 *v1;
     const struct Unk02131aa0 *v6;
     s32 v7;
@@ -188,7 +188,7 @@ void func_021248fc(struct Unk021247cc *a0) {
 void func_021247cc(void *a0) {
     struct Unk021247cc *v1;
     s32 i;
-    u8 *v2;
+    const u8 *v2;
 
     v1 = a0;
     v2 = data_02131a80;
@@ -216,3 +216,8 @@ void func_021247cc(void *a0) {
     }
     func_021248fc(v1);
 }
+
+const s32 data_02131aac[3] = {-0x100000, -0x140000, -0x180000};
+const u8 data_02131ab8[20] = {
+    0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19,
+};

@@ -209,7 +209,7 @@ static inline void func_ov004_0216c22c_inline2(Vec3 *v, s32 s) {
 
 void func_ov004_0216c22c(struct Unk021249c8 *a0) {
     struct Unk02027f7c *v1;
-    struct Unk02115084W *v7;
+    const struct Unk02115084W *v7;
     s32 v2;
     s32 v3;
     s32 v4;

@@ -167,7 +167,7 @@ void func_0211493c(void) {
     struct Unk02114698 *v5;
     struct Unk021249c8 *v6;
     struct Unk02087e90 *v9;
-    struct Unk02115084W *v7;
+    const struct Unk02115084W *v7;
     struct Unk02087e90 *v3;
     struct Unk0215a074B *v8;
     u8 b8[0x40];
@@ -235,7 +235,7 @@ void func_0211493c(void) {
             v8 = data_0215a074;
             v9 = &v8->mUnk_30[v2];
             v7 = &data_02132514[v8->mUnk_184[v2].mUnk_00];
-            v9->mUnk_48 = v7->mUnk_90[v8->mUnk_184[v2].mUnk_03];
+            v9->mUnk_48 = (s32) v7->mUnk_90[v8->mUnk_184[v2].mUnk_03];
             func_0205ece8(b136, 0x40, data_0214a248, v9->mUnk_48);
             if (FS_OpenFile((FSFile *) v9, b136)) {
                 func_02087e80(v9, v9->mUnk_44 + 0x60,

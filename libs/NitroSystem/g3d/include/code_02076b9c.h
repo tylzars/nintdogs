@@ -6,6 +6,7 @@
 struct Unk0213cc90 {
     /* 00 */ s32 (*mUnk_00[6])();
     /* 18 */ s32 (*mUnk_18)();
+    /* 1c */ s32 (*mUnk_1c[25])();
 };
 
 extern const u32 data_02129104[];

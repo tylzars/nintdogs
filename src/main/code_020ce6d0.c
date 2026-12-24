@@ -11,6 +11,11 @@
 #include "main/code_020c8af0.h"
 #include "reset_interrupts_halt_5.h"
 
+const struct Unk02131554 data_02131554[20] = {
+    {-1, -1}, {4, 6}, {4, 7}, {3, 7},  {4, 11}, {4, 20}, {3, 31}, {4, 0}, {4, 17}, {3, 6},
+    {4, 14},  {4, 8}, {3, 1}, {4, 21}, {4, 12}, {3, 0},  {4, 1},  {4, 2}, {4, 19}, {4, 18},
+};
+
 const s32 data_02130e14[15] = {0x63,   0x12b,  0x3e7,  0x7cf,  0xbb7,   0x1387,  0x1b57, 0x270f,
                                0x3a97, 0x4e1f, 0x752f, 0xc34f, 0x1116f, 0x1869e, 0x1869f};
 const s32 data_02131504[20] = {0,      0x7d0,  0xfa0,  0x1770, 0x1f40, 0x2710, 0x2ee0, 0x36b0, 0x3e80, 0x4650,
@@ -314,7 +319,7 @@ void func_020ce8e0(s32 a0) {
     s16 v12;
     s32 v13;
     s16 v9;
-    struct Unk02131554 *v15;
+    const struct Unk02131554 *v15;
     struct Unk020ce1d4 *v16;
     struct Unk02131554 b14;
     enum { func_020ce8e0_enum } v17;

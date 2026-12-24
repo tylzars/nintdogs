@@ -41,8 +41,8 @@ struct Unk020ffcb4 {
     /* 1c80 */ s16 mUnk_1c80;
 };
 
-extern u16 data_0213164c[];
-extern u16 data_02131654[];
+extern const u16 data_0213164c[];
+extern const u16 data_02131654[];
 extern const u16 data_0213165c[];
 
 void func_020ffcb4(struct Unk020ffcb4 *a0);

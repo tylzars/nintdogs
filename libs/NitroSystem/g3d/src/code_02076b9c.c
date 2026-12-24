@@ -1,4 +1,8 @@
 #include "code_02076b9c.h"
+#include "code_02076244.h"
+#include "code_02075eac.h"
+#include "code_02075030.h"
+#include "main/code_02075838.h"
 #include "code_02006724.h"
 #include "code_02008d74.h"
 #include "code_0207a970.h"
@@ -29,6 +33,26 @@ void (*data_0213cb80[4])(NNSG3dMatAnmResult *) = {
     (void (*)(NNSG3dMatAnmResult *)) func_0207b2cc,
     (void (*)(NNSG3dMatAnmResult *)) func_0207b804,
     (void (*)(NNSG3dMatAnmResult *)) func_0207be8c,
+};
+struct Unk0213cc90 data_0213cc90 = {
+    {
+        (s32(*)()) func_02077294,
+        (s32(*)()) func_02077268,
+        (s32(*)()) func_020770dc,
+        (s32(*)()) func_02077004,
+        (s32(*)()) func_02076b18,
+        (s32(*)()) func_020769c4,
+    },
+    (s32(*)()) func_0207657c,
+    {
+        (s32(*)()) func_02076244,
+        (s32(*)()) func_02075eac,
+        (s32(*)()) func_02075838,
+        (s32(*)()) func_02075754,
+        (s32(*)()) func_020756e8,
+        (s32(*)()) func_020753c4,
+        (s32(*)()) func_02075030,
+    },
 };
 NNSG3dMatAnmResult data_021510c0[64];
 

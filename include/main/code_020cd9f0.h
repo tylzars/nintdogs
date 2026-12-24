@@ -75,7 +75,7 @@ struct Unk02131554 {
 extern const u16 data_021314d8;
 extern const u16 data_021314e4;
 extern const u16 data_021314e8;
-extern struct Unk02131554 data_02131554[];
+extern const struct Unk02131554 data_02131554[];
 
 void func_020cd9f0(void *a0);
 void func_020cdee8(struct Unk020cdee8 *a0, struct Unk020cdee8B *a1);
@@ -90,7 +90,7 @@ void func_020ce118(void *a0);
 struct Unk020ce154B *func_020ce154(s32 a0);
 void func_020ce174(void *a0);
 void func_020ce1a0();
-struct Unk02131554 *func_020ce1d4(struct Unk020ce1d4 *a0);
+const struct Unk02131554 *func_020ce1d4(struct Unk020ce1d4 *a0);
 struct Unk020ce1d4 *func_020ce1f0(void);
 s32 func_020ce250(struct Unk020c8d14 *a0, u8 *a1, s32 a2, s32 a3);
 s32 func_020ce3dc(struct Unk020c8d14 *a0, u8 *a1, u16 a2, s32 a3);

@@ -187,7 +187,7 @@ s32 func_020ea058(void *a0) {
 s32 func_020e9f10(struct Unk0203b934_108 *a0) {
     s32 v1;
     struct Unk020ce1d4 *v2;
-    struct Unk02131554 *v3;
+    const struct Unk02131554 *v3;
     s32 v4;
     s32 v5;
     s32 v6;

@@ -34,6 +34,8 @@
 #include "main/code_020ea53c.h"
 #include "registers.h"
 
+struct Unk02159e68B *data_02159e68;
+
 s32 data_0214427c = 1;
 
 void func_020d59e0(void) {

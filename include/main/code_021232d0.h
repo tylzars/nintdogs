@@ -48,7 +48,7 @@ extern const u8 data_02131a60[][2];
 extern const u8 data_02131a68[];
 extern u8 data_02131a80[];
 extern const u8 data_02131a84[];
-extern s32 data_02131aac[];
+extern const s32 data_02131aac[];
 
 void func_021232d0(struct Unk021229f8 *a0);
 struct Unk020edc34 *func_0212356c(void);

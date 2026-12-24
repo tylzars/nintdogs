@@ -17,17 +17,17 @@ struct Unk02140fe8;
 
 struct Unk02130fb0 {
     /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
+    /* 04 */ char *mUnk_04;
+    /* 08 */ char *mUnk_08;
+    /* 0c */ char *mUnk_0c;
+    /* 10 */ char *mUnk_10;
     /* 14 */ s32 mUnk_14;
     /* 18 */ s8 mUnk_18;
     /* 19 */ s8 mUnk_19;
     /* 1a */ s16 mUnk_1a;
 };
 
-extern struct Unk02130fb0 data_02130fb0[];
+extern const struct Unk02130fb0 data_02130fb0[];
 extern char *data_02140d40[];
 extern char *data_02140d64[];
 extern u8 data_02140f44[];

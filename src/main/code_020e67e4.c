@@ -147,7 +147,7 @@ void func_020e6fb0(struct Unk020e67e4 *a0) {
 }
 
 void func_020e6d60(struct Unk020e67e4 *a0) {
-    struct Unk020e6d60Z *v1;
+    const struct Unk020e6d60Z *v1;
     void *v2;
     s32 v3;
     s32 v4;

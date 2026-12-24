@@ -47,9 +47,9 @@ void func_02115c1c(struct Unk02115c1c *a0) {
     struct Unk02124e64 *v4;
     s32 v5;
     struct Unk021317b4 *v6;
-    struct Unk021317ac *v7;
+    const struct Unk021317ac *v7;
     struct Unk021317b4 *v8;
-    struct Unk021317ac *v9;
+    const struct Unk021317ac *v9;
     struct Unk021317b4 *v10;
     struct Unk0206a3dc b8;
     struct Unk0206a3dc b24;

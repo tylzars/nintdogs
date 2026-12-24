@@ -41,6 +41,8 @@
 #include "main/code_02117fdc.h"
 #include "screen_data_unpack.h"
 
+const struct Unk021317ac data_021317ac = {0x80, 0x80, 0x80, 0x40};
+
 const struct Unk021317a8 data_021317a8 = {0x7a, 0xac};
 u8 data_0214a25c[16] = "%s:record.bnbl";
 u8 data_0214a26c[16] = "%s:record.bncl";

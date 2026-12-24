@@ -15,6 +15,8 @@
 #include "code_020c0278.h"
 #include "tick_counter_and_alarm_init.h"
 
+struct Unk02156ec0 *data_02156ec0;
+
 u8 data_02140b9c[32] = "NintendogsBlockData";
 s64 data_02156ec4;
 s32 data_02156ecc[16];

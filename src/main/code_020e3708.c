@@ -27,6 +27,8 @@
 #include "main/code_020f8f04.h"
 #include "ov006/code_02160088.h"
 
+struct Unk02159ea0B *data_02159ea0;
+
 u16 data_021445a8 = 0x1f;
 u16 data_021445ac = 0x1f;
 u16 data_021445b0 = 8;

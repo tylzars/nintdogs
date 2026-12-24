@@ -112,7 +112,7 @@ s32 func_020ce510(struct Unk020c8d14 *a0, u8 *a1) {
 }
 
 s32 func_020ce3dc(struct Unk020c8d14 *a0, u8 *a1, u16 a2, s32 a3) {
-    struct Unk02131554 *v2;
+    const struct Unk02131554 *v2;
     struct Unk020ce1d4 *v4;
     s32 v1;
     s16 v3;
@@ -136,7 +136,7 @@ s32 func_020ce3dc(struct Unk020c8d14 *a0, u8 *a1, u16 a2, s32 a3) {
 
 s32 func_020ce250(struct Unk020c8d14 *a0, u8 *a1, s32 a2, s32 a3) {
     u16 v2;
-    struct Unk02131554 *v3;
+    const struct Unk02131554 *v3;
     struct Unk020ce1d4 *v4;
     s32 v1;
     s16 v5;
@@ -192,9 +192,9 @@ struct Unk020ce1d4 *func_020ce1f0(void) {
     return v0;
 }
 
-struct Unk02131554 *func_020ce1d4(struct Unk020ce1d4 *a0) {
+const struct Unk02131554 *func_020ce1d4(struct Unk020ce1d4 *a0) {
     s32 v1;
-    struct Unk02131554 *v2;
+    const struct Unk02131554 *v2;
 
     v1 = a0->mUnk_0f;
     v2 = 0;

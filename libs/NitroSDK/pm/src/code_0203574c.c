@@ -12,6 +12,8 @@
 #include "code_020362a8.h"
 #include "code_020ab418.h"
 
+s16 data_02139a90[6] = {2400, 2000, 1600, 1200, 600, 0};
+
 struct Unk02027f7c *func_02036258(struct Unk0200cf88 *a0) {
     s32 v1;
     struct Unk02027f7c *v2;

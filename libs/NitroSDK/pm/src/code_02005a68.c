@@ -16,6 +16,9 @@
 #include "formatted_print_to_buffer_and_stream.h"
 #include "registers.h"
 
+struct Unk0214d5fc data_0214d5fc;
+struct Unk0214d624 data_0214d624;
+
 s32 data_0214cf54;
 struct Unk0214cf5cB *data_0214cf58;
 struct Unk0214cf5cB *data_0214cf5c;

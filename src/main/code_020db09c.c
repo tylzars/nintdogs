@@ -30,6 +30,8 @@
 #include "main/code_020df8dc.h"
 #include "registers.h"
 
+struct Unk02159e74B *data_02159e74;
+
 s32 func_020dbab8(void) {
     s32 v1;
 

@@ -26,6 +26,10 @@
 #include "tick_counter_and_alarm_init.h"
 #include "vram_transfer_queue.h"
 
+const struct Unk020e6d60Z data_02131624[5] = {
+    {0, 2, 1200}, {1, 2, 1800}, {0, 2, 1200}, {1, 2, 1800}, {2, 2, 1200},
+};
+
 const s16 data_021315e8[2] = {1, 4};
 const s16 data_021315ec[4] = {1, 2, 4, 0};
 const s16 data_021315f4[4] = {1, 4, 0x10, 0x20};
@@ -324,7 +328,7 @@ void func_020e76f8(struct Unk020e67e4 *a0) {
     s32 v2;
     s32 v3;
     s32 v4;
-    struct Unk020e6d60Z *v5;
+    const struct Unk020e6d60Z *v5;
 
     v5 = &data_02131624[a0->mUnk_20];
     a0->mUnk_02 = v5->mUnk_04;

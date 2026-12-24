@@ -27,6 +27,9 @@
 #include "main/code_02102570.h"
 #include "main/code_02103240.h"
 
+const u16 data_0213164c[4] = {0x35, 0x30, 0x2b, 0x0};
+const u16 data_02131654[4] = {0x23, 0x1e, 0x19, 0x0};
+
 const u16 data_0213165c[4] = {0x44, 0x3f, 0x3a, 0};
 
 void func_020ffcb4(struct Unk020ffcb4 *a0) {

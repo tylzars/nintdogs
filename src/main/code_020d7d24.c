@@ -279,10 +279,10 @@ static inline u16 func_020d7d24_inline(s32 a0) {
 }
 
 void func_020d7d24(struct Unk0207d42cB **a0, s32 a1, s32 a2) {
-    struct Unk02130fb0 *v1;
+    const struct Unk02130fb0 *v1;
     struct Unk02159e7cB *v2;
     s32 v3;
-    s32 v4;
+    char *v4;
     s32 v5;
     s32 v6;
     s32 v7;

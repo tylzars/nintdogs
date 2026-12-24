@@ -24,6 +24,8 @@
 #include "itcm/code_01ffd8f8.h"
 #include "scan_text_random.h"
 
+s32 data_0213ed3c = 0x14000;
+
 s32 data_0213ed08 = 0x14000;
 s32 data_0213ed0c = 0x12000;
 s32 data_0213ed10 = 0x6800;

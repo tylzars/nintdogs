@@ -51,6 +51,8 @@
 #include "overlay_load_start_and_unload.h"
 #include "reset_interrupts_halt_5.h"
 
+s32 data_02143c58 = -1;
+
 const struct Unk02130ea4 data_02130ea4[30] = {
     {8, func_ov008_0215a0a0},
     {9, func_ov009_0215a0a0},

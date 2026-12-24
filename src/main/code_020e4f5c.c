@@ -44,6 +44,8 @@
 #include "ov005/code_021627bc.h"
 #include "ov005/code_02164d60.h"
 
+struct Unk02159ea8B *data_02159ea8;
+
 void func_020e5b50(struct Unk0203b934_108 *a0) {
     s32 v1;
 

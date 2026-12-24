@@ -13,6 +13,11 @@
 #include "code_020c0278.h"
 #include "tick_counter_and_alarm_init.h"
 
+u16 data_02155664;
+u16 data_02155668;
+u16 data_0215566c;
+u16 data_02155670;
+
 char data_02140b34[4] = "N/A";
 char data_02140b38[4] = "N/A";
 u8 data_02140b3c[12] = "WM_Reset";

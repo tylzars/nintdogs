@@ -11,6 +11,9 @@
 #include "main/code_020d154c.h"
 #include "main/code_020d21e4.h"
 
+struct Unk020070b0B data_02159e40;
+struct Unk020070b0 data_02159e4c;
+
 s32 data_02143c0c = 1;
 void *data_02159e3c;
 
