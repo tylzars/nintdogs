@@ -135,36 +135,36 @@ void func_02027630(struct Unk02036224B *a0, struct Unk02027630X *a1) {
     a1->mUnk_00 = a0->mUnk_2e8;
 }
 
-void func_0202761c(struct Unk0202761cY *a0, struct Unk0202761cX *a1) {
-    a1->mUnk_00 = a0->mUnk_2d0;
+void func_0202761c(struct Unk0202761cY *a0, Vec3 *a1) {
+    *a1 = a0->mUnk_2d0;
 }
 
-void func_02027608(struct Unk02027608Y *a0, struct Unk02027608X *a1) {
-    a1->mUnk_00 = a0->mUnk_2c4;
+void func_02027608(struct Unk02027608Y *a0, Vec3 *a1) {
+    *a1 = a0->mUnk_2c4;
 }
 
 void func_020275f4(struct Unk020275f4Y *a0, struct Unk020275f4X *a1) {
     a1->mUnk_00 = a0->mUnk_348;
 }
 
-void func_020275e0(struct Unk020275e0 *a0, struct Unk020275e0B *a1) {
-    a1->mUnk_00 = a0->mUnk_33c;
+void func_020275e0(struct Unk020275e0 *a0, Vec3 *a1) {
+    *a1 = a0->mUnk_33c;
 }
 
-void func_020275cc(struct Unk02027f7c *a0, struct Unk020275ccX *a1) {
-    a1->mUnk_00 = a0->mUnk_354;
+void func_020275cc(struct Unk02027f7c *a0, Vec3 *a1) {
+    *a1 = a0->mUnk_354;
 }
 
 void func_020275b8(struct Unk020275b8Y *a0, struct Unk020275b8X *a1) {
     a1->mUnk_00 = a0->mUnk_36c;
 }
 
-void func_020275a4(struct Unk020275a4 *a0, struct Unk02027590B *a1) {
-    a1->mUnk_00 = a0->mUnk_324;
+void func_020275a4(struct Unk020275a4 *a0, Vec3 *a1) {
+    *a1 = a0->mUnk_324;
 }
 
-void func_02027590(struct Unk02027590 *a0, struct Unk02027590B *a1) {
-    a1->mUnk_00 = a0->mUnk_330;
+void func_02027590(struct Unk02027590 *a0, Vec3 *a1) {
+    *a1 = a0->mUnk_330;
 }
 
 void func_0202755c(struct Unk0202755c *a0, struct Unk0202755cB *a1) {

@@ -16,7 +16,7 @@
 #include "main/code_02037130.h"
 #include "ov006/code_0215e870.h"
 
-// non-matching: size, frame: 4 bytes larger (0x1e4 vs 0x1e0); 78 words differ (first +0x0)
+// non-matching: frame, regs, order: 4 bytes larger (0x1e4 vs 0x1e0); 99 words differ (first +0x0)
 void func_ov006_0215cdc8(void *a0) {
     struct Unk0200cf88 *v0 = a0;
     s32 v1;
@@ -45,8 +45,8 @@ void func_ov006_0215cdc8(void *a0) {
         v6 = (s32 *) b36;
         v7 = v2->mUnk_04;
         *(struct Unkov006_0215cdc8Z *) v6 = data_ov006_02163e84;
-        v8 = *(s16 *) ((u8 *) data_02124e64 + ((v7 >> 4 << 1) + 1 << 1));
-        v9 = *(s16 *) ((u8 *) data_02124e64 + (v7 >> 4 << 1 << 1));
+        v8 = data_02124e64[v7 >> 4].mUnk_00[1];
+        v9 = data_02124e64[v7 >> 4].mUnk_00[0];
         v10 = (Vec3 *) &v2->mUnk_08;
         v11 = v6[v0->mUnk_148 - 0x11];
         v12 = (s64) v11 * v11;

@@ -111,7 +111,7 @@ void func_ov006_0215f1c8(struct Unk02025bfc *a0) {
     func_020395c4((struct Unk020145e8 *) a0);
 }
 
-// non-matching: size: 20 bytes larger (0x1cc vs 0x1b8); 77 words differ (first +0x8)
+// non-matching: regs, order: 20 bytes larger (0x1cc vs 0x1b8); 47 words differ (first +0x8)
 void func_ov006_0215f010(struct Unk02027e3c *a0) {
     struct Unk0200cf88 *v0 = (struct Unk0200cf88 *) a0;
     struct Unkov006_0215e870 *v1;
@@ -154,8 +154,7 @@ void func_ov006_0215f010(struct Unk02027e3c *a0) {
                     v8 = b0.x;
                     v9 = (s64) v7 * v7;
                     v10 = (s64) v8 * v8;
-                    v11 = ((u32) ((s32) v10 + 0x800) >> 0xc | (s32) ((v10 + 0x800) >> 32) << 0x14) +
-                          ((u32) ((s32) v9 + 0x800) >> 0xc | (s32) ((v9 + 0x800) >> 32) << 0x14);
+                    v11 = ((v10 + 0x800) >> 12) + ((v9 + 0x800) >> 12);
                     if (v11 < v3) {
                         v3 = v11;
                         v1 = v6;
@@ -172,18 +171,15 @@ void func_ov006_0215f010(struct Unk02027e3c *a0) {
     v13 = (func_02027e3c(a0, 0) * 0x2752 >> 0xf) + 0x333;
     v14 = v0->mUnk_26c.mUnk_00.mUnk_00.mUnk_00 - v12;
     v15 = (s64) v14 * v13;
-    v0->mUnk_26c.mUnk_00.mUnk_00.mUnk_00 =
-        v12 + ((u32) ((s32) v15 + 0x800) >> 0xc | (s32) ((v15 + 0x800) >> 32) << 0x14);
+    v0->mUnk_26c.mUnk_00.mUnk_00.mUnk_00 = v12 + ((v15 + 0x800) >> 12);
     v16 = v1->mUnk_08.mUnk_00.mUnk_00.mUnk_04;
     v17 = v0->mUnk_26c.mUnk_00.mUnk_00.mUnk_04 - v16;
     v18 = (s64) v17 * v13;
-    v0->mUnk_26c.mUnk_00.mUnk_00.mUnk_04 =
-        v16 + ((u32) ((s32) v18 + 0x800) >> 0xc | (s32) ((v18 + 0x800) >> 32) << 0x14);
+    v0->mUnk_26c.mUnk_00.mUnk_00.mUnk_04 = v16 + ((v18 + 0x800) >> 12);
     v19 = v1->mUnk_08.mUnk_00.mUnk_00.mUnk_08;
     v20 = v0->mUnk_26c.mUnk_00.mUnk_00.mUnk_08 - v19;
     v21 = (s64) v20 * v13;
-    v0->mUnk_26c.mUnk_00.mUnk_00.mUnk_08 =
-        v19 + ((u32) ((s32) v21 + 0x800) >> 0xc | (s32) ((v21 + 0x800) >> 32) << 0x14);
+    v0->mUnk_26c.mUnk_00.mUnk_00.mUnk_08 = v19 + ((v21 + 0x800) >> 12);
 }
 
 // non-matching: size, frame: 24 bytes larger (0x558 vs 0x540); 254 words differ (first +0x0)

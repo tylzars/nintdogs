@@ -8,17 +8,17 @@
 #include "main/code_020dbb00.h"
 #include "ov006/code_02160088.h"
 
-static inline s16 func_ov006_0215f524_inline(void *a0, struct Unkov006_0215f524 *a1) {
+static inline s16 func_ov006_0215f524_inline(struct Unk0200cf88 *a0, struct Unkov006_0215f524 *a1) {
     s16 v1;
 
     v1 = a1->mUnk_20;
-    if (*(s8 *) ((u8 *) a0 + 0x89) > v1 && a1->mUnk_24 >= 0) {
+    if (a0->mUnk_89 > v1 && a1->mUnk_24 >= 0) {
         v1 = a1->mUnk_24;
     }
     return v1;
 }
 
-void func_ov006_0215f524(void *a0, s32 *a1, s32 a2, s32 a3) {
+void func_ov006_0215f524(struct Unk0200cf88 *a0, s32 *a1, s32 a2, s32 a3) {
     s16 v2;
     struct Unkov006_0215f524 *v1;
     s32 v4;
@@ -30,8 +30,8 @@ void func_ov006_0215f524(void *a0, s32 *a1, s32 a2, s32 a3) {
         if (v1 == 0) {
             continue;
         }
-        VEC_Subtract(&v1->mUnk_08, (Vec3 *) ((u8 *) a0 + 0x2a0), &b0);
-        if (func_02009f28((struct Unk02009f28 *) ((u8 *) a0 + 0x1a4), (struct Unk0206ab00 *) &b0) == 0) {
+        VEC_Subtract(&v1->mUnk_08, (Vec3 *) &a0->mUnk_2a0, &b0);
+        if (func_02009f28((struct Unk02009f28 *) &a0->mUnk_1a4, (struct Unk0206ab00 *) &b0) == 0) {
             continue;
         }
         v4 = (s32) (((s64) b0.x * b0.x + 0x800) >> 12) + (s32) (((s64) b0.z * b0.z + 0x800) >> 12);
@@ -61,10 +61,10 @@ void func_ov006_0215f524(void *a0, s32 *a1, s32 a2, s32 a3) {
         }
         if (a2 == 0 || func_02036114((struct Unk02036114 *) a0, (s16) (v2 + 0x2d)) != 0) {
             *a1 = v4;
-            func_02035fcc((struct Unk0200cf88 *) a0, (s16) (v2 + 0x2d));
+            func_02035fcc(a0, (s16) (v2 + 0x2d));
         }
         if (a3 != 0) {
-            *(Vec3 *) ((u8 *) a0 + 0x3b4) = v1->mUnk_08;
+            *(Vec3 *) &a0->mUnk_3b4 = v1->mUnk_08;
         }
     }
 }

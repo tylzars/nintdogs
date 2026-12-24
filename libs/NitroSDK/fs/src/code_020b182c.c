@@ -144,8 +144,8 @@ s32 func_020b1f88(void *a0, void *a1, s32 a2, void *a3) {
     s32 v1;
     s32 v2;
 
-    func_020275e0(a0, (struct Unk020275e0B *) &b24);
-    func_02027608(a0, (struct Unk02027608X *) &b12);
+    func_020275e0(a0, &b24);
+    func_02027608(a0, (Vec3 *) &b12);
     VEC_Add(&b24, &b12, &b0);
     b0.x >>= 1;
     b0.y >>= 1;

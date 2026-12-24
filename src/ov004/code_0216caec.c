@@ -223,9 +223,9 @@ void func_ov004_0216caec(struct Unkov004_0216d678 *a0) {
         }
         a0->mUnk_d8 = a0->mUnk_a0 * 9;
         func_02027644((struct Unk02027644Y *) v1, (struct Unk02027644X *) &b264[0]);
-        func_02027608((struct Unk02027608Y *) v1, (struct Unk02027608X *) &b264[1]);
+        func_02027608((struct Unk02027608Y *) v1, (Vec3 *) &b264[1]);
         func_020275f4((struct Unk020275f4Y *) v1, (struct Unk020275f4X *) &b264[2]);
-        func_020275e0((struct Unk020275e0 *) v1, (struct Unk020275e0B *) &b264[3]);
+        func_020275e0((struct Unk020275e0 *) v1, &b264[3]);
         b312[0] = func_ov004_0216caec_inline(func_02028120((struct Unk02027b28 *) v1), 0xd00);
         b312[1] = func_ov004_0216caec_inline(func_02028120((struct Unk02027b28 *) v1), 0xb00);
         b312[2] = func_ov004_0216caec_inline(func_02028120((struct Unk02027b28 *) v1), 0xe00);

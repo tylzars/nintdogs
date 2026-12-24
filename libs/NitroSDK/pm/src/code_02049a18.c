@@ -354,7 +354,7 @@ void func_02049a18(void *a0) {
         func_02027680(v1, (struct Unk0206ab00 *) (&b0));
         func_0202766c(v1, (struct Unk0206ab00 *) (&b12));
         func_02027658(v1, (struct Unk02027658 *) (&b24));
-        func_02027608(v1, (struct Unk02027608X *) ((s32) a0 + 0x26c));
+        func_02027608(v1, (Vec3 *) ((s32) a0 + 0x26c));
         func_02027644(v1, (struct Unk02027644X *) ((s32) a0 + 0x3b4));
         func_01ff832c(0x5000, &b0, (Vec3 *) ((s32) a0 + 0x2a0), (Vec3 *) ((s32) a0 + 0x278));
         if (b12.x * (b24.x - v0->mUnk_2a0.mUnk_00.mUnk_00.mUnk_00.mUnk_00) +

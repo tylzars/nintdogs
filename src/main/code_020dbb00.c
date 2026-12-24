@@ -163,7 +163,7 @@ void func_020dc4f0(struct Unk020dc4f0 *a0, void *a1, void *a2) {
     func_0200b634(a1, (void *) (a0->mUnk_1c + 0x30), a0->mUnk_9c, a2, &b4);
 }
 
-void func_020dc4bc(struct Unk020dc4bc *a0, void *a1, u8 *a2, void *a3) {
+void func_020dc4bc(struct Unk020dc4bc *a0, void *a1, void *a2, void *a3) {
     func_0200b634(a1, (void *) (a0->mUnk_1c + 0x30), a0->mUnk_9c, a2, a3);
 }
 

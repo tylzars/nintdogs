@@ -40,7 +40,7 @@ s32 func_0208f08c(s32 a0, s32 a1) {
     return func_0208f8d0(v1, a0, a1);
 }
 
-s32 func_0208f034(s32 a0, struct Unkov005_02164100V *a1) {
+s32 func_0208f034(s32 a0, Vec3 *a1) {
     s32 v1;
 
     v1 = data_02129425[data_0215422c.mUnk_18].mUnk_00;

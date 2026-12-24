@@ -243,8 +243,8 @@ void func_ov006_0215d798(void *a0) {
         v7 = func_0200c488(v2->mUnk_30, (s16) v2->mUnk_2c);
         if (v7 != 0) {
             v8 = v7->mUnk_04 >> 4 << 1;
-            v9 = *(s16 *) ((u8 *) data_02124e64 + (v8 << 1));
-            v10 = *(s16 *) ((u8 *) data_02124e64 + (v8 + 1 << 1));
+            v9 = data_02124e64[0].mUnk_00[v8];
+            v10 = data_02124e64[0].mUnk_00[v8 + 1];
             if (v7->mUnk_00 == 2) {
                 v11 = (s32 *) b56;
                 *(struct Unkov006_0215d798Z *) v11 = data_ov006_02163e6c;

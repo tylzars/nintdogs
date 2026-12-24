@@ -164,16 +164,16 @@ void func_ov005_02163d34(struct Unk020b2748 *a0) {
     s32 v5;
     s32 v6;
     struct Unkov005_02163d34Z b0;
-    u8 b12[12];
+    Vec3 b12;
     struct Unkov005_02163d34Y b24;
 
     v1 = a0->mUnk_214;
     func_02044980(a0->mUnk_9c);
     v2 = func_01ffdb08(v1->mUnk_00);
-    func_02027658(v2, (struct Unk02027658 *) b12);
+    func_02027658(v2, (struct Unk02027658 *) &b12);
     v3 = &b0;
     v3->mUnk_00 = data_02159e94->mUnk_1c->mUnk_30;
-    v4 = VEC_Distance((Vec3 *) v3, (Vec3 *) b12);
+    v4 = VEC_Distance((Vec3 *) v3, &b12);
     v5 = data_ov005_02165f1c;
     v6 = func_02028120(v2);
     func_020b2748(a0, v4 - (s32) (((s64) v5 * v6 + 0x800) >> 12));
@@ -220,9 +220,9 @@ void func_ov005_021639d8(struct Unk020b2748 *a0) {
     s32 v23;
     struct Unkov005_021639d8C *v24;
     struct Unkov005_021639d8C *v25;
-    u8 b0[12];
+    Vec3 b0;
     struct Unkov005_021639d8W b12;
-    u8 b24[12];
+    Vec3 b24;
     struct Unkov005_021639d8V b36;
     struct Unkov005_021639d8Z b48;
     struct Unkov005_021639d8Y b60;
@@ -231,14 +231,14 @@ void func_ov005_021639d8(struct Unk020b2748 *a0) {
     v1 = a0->mUnk_214;
     func_02044980(a0->mUnk_9c);
     v2 = func_01ffdb08(v1->mUnk_00);
-    b12.mUnk_08 = 0x1000;
-    b12.mUnk_00 = 0;
-    b12.mUnk_04 = 0;
-    func_02027658(v2, (struct Unk02027658 *) b24);
+    b12.mUnk_00.z = 0x1000;
+    b12.mUnk_00.x = 0;
+    b12.mUnk_00.y = 0;
+    func_02027658(v2, (struct Unk02027658 *) &b24);
     v3 = data_ov005_02165f1c;
     v4 = func_02028120(v2);
-    func_01ff832c(((s64) v3 * v4 + 0x800) >> 12, (Vec3 *) &b12, (Vec3 *) b24, (Vec3 *) b0);
-    func_020dc4bc((struct Unk020dc4bc *) func_02044980(0), a0->mUnk_bc, b0, &b12);
+    func_01ff832c(((s64) v3 * v4 + 0x800) >> 12, &b12.mUnk_00, &b24, &b0);
+    func_020dc4bc((struct Unk020dc4bc *) func_02044980(0), a0->mUnk_bc, &b0, &b12.mUnk_00);
     v5 = data_ov005_02165f14;
     v6 = func_02028120((struct Unk02027b28 *) func_01ffdb08(a0->mUnk_214->mUnk_00));
     if (a0->mUnk_c0 < (s32) (((s64) v5 * v6 + 0x800) >> 12)) {

@@ -146,7 +146,7 @@ struct Unk02027f7c *func_0204722c(struct Unk0200cf88 *a0, s32 a1) {
         if (a0->mUnk_464 == 0) {
             func_02027644((struct Unk02027644Y *) v1, (struct Unk02027644X *) (&a0->mUnk_278));
         } else {
-            func_020275cc(v1, (struct Unk020275ccX *) (&a0->mUnk_278));
+            func_020275cc(v1, (Vec3 *) &a0->mUnk_278);
         }
         func_02037130((struct Unk02037130 *) a0, 0x300);
         v2 = func_02009bc0((struct Unk02009bc0 *) (&a0->mUnk_278), &a0->mUnk_2dc);

@@ -21,7 +21,7 @@ void func_ov006_0215c6ec(void *a0) {
     func_ov006_0215dc14(a0, 1, 0x4e9, 1, 0, 0);
 }
 
-// non-matching: size, frame: 4 bytes larger (0x24c vs 0x248); 106 words differ (first +0x0)
+// non-matching: frame, regs, order: 4 bytes larger (0x24c vs 0x248); 121 words differ (first +0x0)
 void func_ov006_0215c4a4(void *a0) {
     struct Unk0200cf88 *v0 = a0;
     s32 v1;
@@ -53,8 +53,8 @@ void func_ov006_0215c4a4(void *a0) {
         v6 = (s32 *) b36;
         v7 = v2->mUnk_04;
         *(struct Unkov006_0215c4a4Z *) v6 = data_ov006_02163e9c;
-        v8 = *(s16 *) ((u8 *) data_02124e64 + ((v7 >> 4 << 1) + 1 << 1));
-        v9 = *(s16 *) ((u8 *) data_02124e64 + (v7 >> 4 << 1 << 1));
+        v8 = data_02124e64[v7 >> 4].mUnk_00[1];
+        v9 = data_02124e64[v7 >> 4].mUnk_00[0];
         v10 = (Vec3 *) &v2->mUnk_08;
         v11 = v6[v0->mUnk_148 - 0x11];
         v12 = (s64) v11 * v11;

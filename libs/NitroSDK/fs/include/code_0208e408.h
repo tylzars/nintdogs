@@ -12,7 +12,6 @@ struct Unk02129425;
 struct Unk02154350;
 struct Unk0215446c;
 struct Unk0215449c;
-struct Unkov005_02164100V;
 
 struct Unk0208e664Z {
     /* 00 */ s32 mUnk_00;
@@ -110,5 +109,5 @@ void func_0208eea4(s32 a0, s32 a1);
 s32 func_0208ef10(s32 a0, s32 a1);
 void func_0208efcc(void);
 s32 func_0208efe4(s32 a0);
-s32 func_0208f034(s32 a0, struct Unkov005_02164100V *a1);
+s32 func_0208f034(s32 a0, Vec3 *a1);
 s32 func_0208f08c(s32 a0, s32 a1);

@@ -244,21 +244,21 @@ void func_ov005_0215b14c(struct Unk02027b28 *a0) {
     s32 v1;
     s32 v2;
     struct Unkov005_0215b14cZ b0;
-    u8 b12[12];
-    struct Unkov005_0215b14cY b24;
+    Vec3 b12;
+    Vec3 b24;
     struct Unkov005_0215b14cX b36;
 
     b0.mUnk_00 = data_02159e94->mUnk_1c->mUnk_30;
-    func_020dc53c(data_0214da80, b12, a0->mUnk_2dc);
+    func_020dc53c(data_0214da80, &b12, a0->mUnk_2dc);
     v1 = NNS_G3dGlb.mUnk_58;
     v2 = NNS_G3dGlb.mUnk_64;
-    b24.mUnk_00 = NNS_G3dGlb.mUnk_4c;
-    b24.mUnk_04 = v1;
-    b24.mUnk_08 = v2;
-    VEC_Subtract((Vec3 *) b12, (Vec3 *) a0->mUnk_2dc, (Vec3 *) (&b36));
+    b24.x = NNS_G3dGlb.mUnk_4c;
+    b24.y = v1;
+    b24.z = v2;
+    VEC_Subtract(&b12, (Vec3 *) a0->mUnk_2dc, (Vec3 *) (&b36));
     func_01ff832c(0x3000, (Vec3 *) &b36, (Vec3 *) &b0, (Vec3 *) &a0->mUnk_3b4);
     a0->mUnk_3b4.mUnk_00.mUnk_00.mUnk_04 = a0->mUnk_3b4.mUnk_00.mUnk_00.mUnk_04 + (b36.mUnk_04 * 3 - 0x6000);
-    if (VEC_DotProduct((Vec3 *) (&b36), (Vec3 *) (&b24)) > 0) {
+    if (VEC_DotProduct((Vec3 *) (&b36), &b24) > 0) {
         a0->mUnk_12e = 0xf400;
     } else {
         a0->mUnk_12e = 0xc00;
@@ -281,23 +281,23 @@ void func_ov005_0215af78(struct Unk02027b28 *a0) {
     s32 v11;
     s32 v12;
     struct Unkov005_0215af78Z b0;
-    struct Unkov005_0215af78Y b12;
-    struct Unkov005_0215af78X b24;
+    Vec3 b12;
+    Vec3 b24;
     u8 b36[16];
 
     b0.mUnk_00 = data_02159e94->mUnk_1c->mUnk_30;
     v1 = NNS_G3dGlb.mUnk_58;
     v2 = NNS_G3dGlb.mUnk_64;
     v3 = data_0214da80;
-    b12.mUnk_00 = NNS_G3dGlb.mUnk_4c;
-    b12.mUnk_04 = v1;
-    b12.mUnk_08 = v2;
+    b12.x = NNS_G3dGlb.mUnk_4c;
+    b12.y = v1;
+    b12.z = v2;
     func_020dc53c(v3, b36, a0->mUnk_384);
     v4 = b36;
     VEC_Subtract(v4, (Vec3 *) a0->mUnk_384, v4);
     func_01ff832c(0x7000, (Vec3 *) b36, (Vec3 *) &b0, (Vec3 *) &a0->mUnk_3b4);
     a0->mUnk_3b4.mUnk_00.mUnk_00.mUnk_04 = a0->mUnk_3b4.mUnk_00.mUnk_00.mUnk_04 + 0x8000;
-    if (VEC_DotProduct((Vec3 *) b36, (Vec3 *) (&b12)) > 0) {
+    if (VEC_DotProduct((Vec3 *) b36, &b12) > 0) {
         a0->mUnk_12e = 0x1000;
     } else {
         a0->mUnk_12e = 0xf000;
@@ -305,9 +305,9 @@ void func_ov005_0215af78(struct Unk02027b28 *a0) {
     v5 = NNS_G3dGlb.mUnk_60;
     v6 = NNS_G3dGlb.mUnk_6c;
     v7 = data_02159e94;
-    b24.mUnk_00 = NNS_G3dGlb.mUnk_54;
-    b24.mUnk_08 = v6;
-    b24.mUnk_04 = v5;
+    b24.x = NNS_G3dGlb.mUnk_54;
+    b24.z = v6;
+    b24.y = v5;
     v8 = v7->mUnk_7a;
     if (v8 >= 0) {
         v9 = data_021555f8;
@@ -358,26 +358,26 @@ void func_ov005_0215ad5c(struct Unk02027b28 *a0) {
     struct Unk021249c8 *v12;
     s32 v13;
     s32 v14;
-    struct Unkov005_0215ad5cY b0;
-    struct Unkov005_0215ad5cX b12;
-    u8 b24[12];
+    Vec3 b0;
+    Vec3 b12;
+    Vec3 b24;
     struct Unkov005_0215ad5cZ b36;
 
     v1 = NNS_G3dGlb.mUnk_58;
     v2 = NNS_G3dGlb.mUnk_64;
     v3 = data_0214da80;
-    b0.mUnk_00 = NNS_G3dGlb.mUnk_4c;
-    b0.mUnk_04 = v1;
-    b0.mUnk_08 = v2;
-    func_020dc53c(v3, b24, a0->mUnk_2c4);
-    v4 = b24;
+    b0.x = NNS_G3dGlb.mUnk_4c;
+    b0.y = v1;
+    b0.z = v2;
+    func_020dc53c(v3, &b24, a0->mUnk_2c4);
+    v4 = &b24;
     VEC_Subtract(v4, (Vec3 *) a0->mUnk_2c4, v4);
     v5 = &b36;
     v6 = &a0->mUnk_3b4;
     v5->mUnk_00 = data_02159e94->mUnk_1c->mUnk_30;
-    func_01ff832c(0x3000, (Vec3 *) b24, (Vec3 *) v5, (Vec3 *) v6);
+    func_01ff832c(0x3000, &b24, (Vec3 *) v5, (Vec3 *) v6);
     a0->mUnk_3b4.mUnk_00.mUnk_00.mUnk_04 = a0->mUnk_3b4.mUnk_00.mUnk_00.mUnk_04 + 0xa000;
-    if (VEC_DotProduct((Vec3 *) b24, (Vec3 *) (&b0)) > 0) {
+    if (VEC_DotProduct(&b24, &b0) > 0) {
         a0->mUnk_12e = 0x1000;
     } else {
         a0->mUnk_12e = 0xf000;
@@ -385,9 +385,9 @@ void func_ov005_0215ad5c(struct Unk02027b28 *a0) {
     v7 = NNS_G3dGlb.mUnk_60;
     v8 = NNS_G3dGlb.mUnk_6c;
     v9 = data_02159e94;
-    b12.mUnk_00 = NNS_G3dGlb.mUnk_54;
-    b12.mUnk_08 = v8;
-    b12.mUnk_04 = v7;
+    b12.x = NNS_G3dGlb.mUnk_54;
+    b12.z = v8;
+    b12.y = v7;
     v10 = v9->mUnk_7a;
     if (v10 >= 0) {
         v11 = data_021555f8;

@@ -114,7 +114,7 @@ void func_020af02c(struct Unk020aef68 *a0) {
     s32 v17;
     s32 v18;
     s32 v19;
-    u8 b24[12];
+    Vec3 b24;
     struct Unk020af02cT b36;
     struct Unk020af02cU b48;
 
@@ -135,11 +135,11 @@ void func_020af02c(struct Unk020aef68 *a0) {
             v13 = &v3->mUnk_0c;
             do {
                 v14 = func_02027528(v9);
-                func_020275e0(v9, (struct Unk020275e0B *) b24);
+                func_020275e0(v9, &b24);
                 v15 = &b36;
                 v16 = 0x800;
                 v15->mUnk_00 = v13->mUnk_00;
-                if (func_020b2188((struct Unk020275e0B *) b24, v14, (struct Unk020b2188 *) v15, v16) != 0) {
+                if (func_020b2188((struct Unk020275e0B *) &b24, v14, (struct Unk020b2188 *) v15, v16) != 0) {
                     v17 = v11->mUnk_00;
                     *(s32 *) ((u8 *) v13 + 0x84) = (s32) ((((s64) v17 << 0xb) + 0x800) >> 12);
                     v18 = v11->mUnk_04;

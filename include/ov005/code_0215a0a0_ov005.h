@@ -6,8 +6,6 @@ struct Unk02027b28;
 struct Unkov005_0215a408Y;
 struct Unkov005_0215a408Z;
 struct Unkov005_0215aabcZ;
-struct Unkov005_0215ab98Y;
-struct Unkov005_0215ab98Z;
 
 struct Unkov005_0215a408Z {
     /* 0 */ s32 pad_00[3];
@@ -35,22 +33,8 @@ struct Unkov005_0215a408Y {
 };
 
 struct Unkov005_0215aabcZ {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
+    /* 0 */ Vec3 mUnk_00;
     /* c */ s32 pad_0c[1];
-};
-
-struct Unkov005_0215ab98Y {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-};
-
-struct Unkov005_0215ab98Z {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
 };
 
 void func_ov005_0215a0a0(struct Unk02027b28 *a0);

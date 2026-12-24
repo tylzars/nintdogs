@@ -613,7 +613,7 @@ struct Unk02027f7c {
     /* 330 */ struct Unk02008bc4Z mUnk_330;
     /* 33c */ struct Unk0203e3b4C mUnk_33c;
     /* 348 */ s32 pad_348[3];
-    /* 354 */ struct Unk020275ccZ mUnk_354;
+    /* 354 */ Vec3 mUnk_354;
     /* 360 */ s32 pad_360[6];
     /* 378 */ u8 mUnk_378[0x3c];
     /* 3b4 */ struct Unk021399dc mUnk_3b4;

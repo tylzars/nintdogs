@@ -165,7 +165,7 @@ s32 func_02048fe4(struct Unk0200cf88 *a0, s32 *a1, s32 a2, s32 a3, s16 a4, s32 a
         *a1 = ((Vec3 *) &a0->mUnk_3b4)->y;
         func_02033c98((struct Unk02033c98Y *) a0);
         func_020327bc((struct Unk02051444 *) p, (Vec3 *) &a0->mUnk_3b4, v3);
-        func_02027608((struct Unk02027608Y *) p, (struct Unk02027608X *) &v8);
+        func_02027608((struct Unk02027608Y *) p, (Vec3 *) &v8);
         x = v8.x - a0->mUnk_2c4.x;
         z = v8.z - a0->mUnk_2c4.z;
         if (v3 == 1) {

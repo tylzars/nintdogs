@@ -41,9 +41,7 @@ struct Unkov005_021639d8V {
 };
 
 struct Unkov005_021639d8W {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
+    /* 0 */ Vec3 mUnk_00;
     /* c */ s32 pad_0c[3];
 };
 

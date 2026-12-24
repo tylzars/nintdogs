@@ -515,7 +515,7 @@ struct Unk0202755cC {
     /* 18 */ s32 mUnk_18;
     /* 1c */ s32 mUnk_1c;
     /* 20 */ s32 mUnk_20;
-    /* 24 */ u8 pad_24[0xc];
+    /* 24 */ Vec3 mUnk_24;
 };
 
 struct Unk0202755c {
@@ -535,7 +535,7 @@ struct Unk02027590C {
 
 struct Unk02027590 {
     /* 000 */ u8 pad_00[0x330];
-    /* 330 */ struct Unk02027590C mUnk_330;
+    /* 330 */ Vec3 mUnk_330;
 };
 
 struct Unk02027590B {
@@ -544,7 +544,7 @@ struct Unk02027590B {
 
 struct Unk020275a4 {
     /* 000 */ u8 pad_00[0x324];
-    /* 324 */ struct Unk02027590C mUnk_324;
+    /* 324 */ Vec3 mUnk_324;
 };
 
 struct Unk020275b8Z {
@@ -572,7 +572,7 @@ struct Unk020275e0C {
 
 struct Unk020275e0 {
     /* 000 */ u8 pad_00[0x33c];
-    /* 33c */ struct Unk020275e0C mUnk_33c;
+    /* 33c */ Vec3 mUnk_33c;
 };
 
 struct Unk020275e0B {
@@ -602,7 +602,7 @@ struct Unk02027608X {
 
 struct Unk02027608Y {
     /* 000 */ s32 pad_00[177];
-    /* 2c4 */ struct Unk02027608Z mUnk_2c4;
+    /* 2c4 */ Vec3 mUnk_2c4;
 };
 
 struct Unk0202761cZ {
@@ -615,7 +615,7 @@ struct Unk0202761cX {
 
 struct Unk0202761cY {
     /* 000 */ s32 pad_00[180];
-    /* 2d0 */ struct Unk0202761cZ mUnk_2d0;
+    /* 2d0 */ Vec3 mUnk_2d0;
 };
 
 struct Unk02027630Z {
@@ -788,14 +788,14 @@ struct Unk02027530 *func_02027530(struct Unk0200cf88 *a0);
 void func_02027540(struct Unk02027540 *a0, struct Unk0206ab00 *a1);
 s32 func_02027554(struct Unk0200cf88 *a0);
 void func_0202755c(struct Unk0202755c *a0, struct Unk0202755cB *a1);
-void func_02027590(struct Unk02027590 *a0, struct Unk02027590B *a1);
-void func_020275a4(struct Unk020275a4 *a0, struct Unk02027590B *a1);
+void func_02027590(struct Unk02027590 *a0, Vec3 *a1);
+void func_020275a4(struct Unk020275a4 *a0, Vec3 *a1);
 void func_020275b8(struct Unk020275b8Y *a0, struct Unk020275b8X *a1);
-void func_020275cc(struct Unk02027f7c *a0, struct Unk020275ccX *a1);
-void func_020275e0(struct Unk020275e0 *a0, struct Unk020275e0B *a1);
+void func_020275cc(struct Unk02027f7c *a0, Vec3 *a1);
+void func_020275e0(struct Unk020275e0 *a0, Vec3 *a1);
 void func_020275f4(struct Unk020275f4Y *a0, struct Unk020275f4X *a1);
-void func_02027608(struct Unk02027608Y *a0, struct Unk02027608X *a1);
-void func_0202761c(struct Unk0202761cY *a0, struct Unk0202761cX *a1);
+void func_02027608(struct Unk02027608Y *a0, Vec3 *a1);
+void func_0202761c(struct Unk0202761cY *a0, Vec3 *a1);
 void func_02027630(struct Unk02036224B *a0, struct Unk02027630X *a1);
 void func_02027644(struct Unk02027644Y *a0, struct Unk02027644X *a1);
 void func_02027658(struct Unk0200cf88 *a0, struct Unk02027658 *a1);

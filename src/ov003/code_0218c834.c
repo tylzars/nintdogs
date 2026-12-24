@@ -423,7 +423,7 @@ void func_ov003_0218c834(struct Unk0200cf88 *a0) {
 
     v1 = (struct Unk0200cf88 *) func_02036258(a0);
     if (v1) {
-        func_020275cc((struct Unk02027f7c *) v1, (struct Unk020275ccX *) &a0->mUnk_26c);
+        func_020275cc((struct Unk02027f7c *) v1, (Vec3 *) &a0->mUnk_26c);
         func_02027680((struct Unk02027f7c *) v1, (struct Unk0206ab00 *) &b0);
         v2 = &a0->mUnk_26c;
         func_01ff832c(-(func_02028120((struct Unk02027b28 *) v1) << 2), &b0, (Vec3 *) v2, (Vec3 *) v2);

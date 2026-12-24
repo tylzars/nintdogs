@@ -47,9 +47,9 @@ s32 func_ov005_0215e51c(s32 a0, s32 a1) {
     s32 v32;
     struct Unk0214da84 *v33;
     s32 v34;
-    u8 b0[12];
-    u8 b12[12];
-    struct Unkov005_0215e51cZ b24;
+    Vec3 b0;
+    Vec3 b12;
+    Vec3 b24;
 
     v1 = data_02159e94;
     v2 = v1->mUnk_7a;
@@ -79,13 +79,13 @@ s32 func_ov005_0215e51c(s32 a0, s32 a1) {
         } else {
             v7 = 0;
         }
-        if (v7 && func_ov005_02165308(v7, b0) != 0) {
+        if (v7 && func_ov005_02165308(v7, &b0) != 0) {
             v8 = NNS_G3dGlb.mUnk_60;
             v9 = NNS_G3dGlb.mUnk_6c;
-            b24.mUnk_00 = NNS_G3dGlb.mUnk_54;
-            b24.mUnk_04 = v8;
-            b24.mUnk_08 = v9;
-            VEC_Add((Vec3 *) b0, (Vec3 *) (&b24), (Vec3 *) b12);
+            b24.x = NNS_G3dGlb.mUnk_54;
+            b24.y = v8;
+            b24.z = v9;
+            VEC_Add(&b0, &b24, &b12);
             v10 = 1;
         } else {
             v10 = 0;
@@ -100,7 +100,7 @@ s32 func_ov005_0215e51c(s32 a0, s32 a1) {
         v11 = func_02028120((struct Unk02027b28 *) a0);
         v12 = func_02028120((struct Unk02027b28 *) a0);
         v13 = ((s64) v12 * v11 + 0x800) >> 12;
-        if (func_0200b890((void *) (a0 + 0x2f4), b0, b12) < (s32) (((s64) v13 * 0x4ce + 0x800) >> 12)) {
+        if (func_0200b890((void *) (a0 + 0x2f4), &b0, &b12) < (s32) (((s64) v13 * 0x4ce + 0x800) >> 12)) {
             func_0203e5e8((struct Unk0200cf88 *) a0, 0x468);
             return 1;
         }
@@ -108,26 +108,26 @@ s32 func_ov005_0215e51c(s32 a0, s32 a1) {
     v14 = func_02028120((struct Unk02027b28 *) a0);
     v15 = func_02028120((struct Unk02027b28 *) a0);
     v16 = ((s64) v15 * v14 + 0x800) >> 12;
-    if (func_0200b890((void *) (a0 + 0x30c), b0, b12) >= (s32) (((s64) v16 * 0x334 + 0x800) >> 12)) {
+    if (func_0200b890((void *) (a0 + 0x30c), &b0, &b12) >= (s32) (((s64) v16 * 0x334 + 0x800) >> 12)) {
         v17 = func_02028120((struct Unk02027b28 *) a0);
         v18 = func_02028120((struct Unk02027b28 *) a0);
         v19 = ((s64) v18 * v17 + 0x800) >> 12;
-        if (func_0200b890((void *) (a0 + 0x360), b0, b12) < (s32) (((s64) v19 * 0x802 + 0x800) >> 12)) {
+        if (func_0200b890((void *) (a0 + 0x360), &b0, &b12) < (s32) (((s64) v19 * 0x802 + 0x800) >> 12)) {
             func_0203e5e8((struct Unk0200cf88 *) a0, 0x469);
             return 1;
         }
         v20 = func_02028120((struct Unk02027b28 *) a0);
         v21 = func_02028120((struct Unk02027b28 *) a0);
         v22 = ((s64) v21 * v20 + 0x800) >> 12;
-        if (func_0200b890((void *) (a0 + 0x348), b0, b12) >= (s32) (((s64) v22 * 0x802 + 0x800) >> 12)) {
+        if (func_0200b890((void *) (a0 + 0x348), &b0, &b12) >= (s32) (((s64) v22 * 0x802 + 0x800) >> 12)) {
             v23 = func_02028120((struct Unk02027b28 *) a0);
             v24 = func_02028120((struct Unk02027b28 *) a0);
             v25 = ((s64) v24 * v23 + 0x800) >> 12;
-            if (func_0200b890((void *) (a0 + 0x384), b0, b12) >= (s32) (((s64) v25 * 0x802 + 0x800) >> 12)) {
+            if (func_0200b890((void *) (a0 + 0x384), &b0, &b12) >= (s32) (((s64) v25 * 0x802 + 0x800) >> 12)) {
                 v26 = func_02028120((struct Unk02027b28 *) a0);
                 v27 = func_02028120((struct Unk02027b28 *) a0);
                 v28 = ((s64) v27 * v26 + 0x800) >> 12;
-                if (func_0200b890((void *) (a0 + 0x2dc), b0, b12) >= (s32) (((s64) v28 * 0x668 + 0x800) >> 12)) {
+                if (func_0200b890((void *) (a0 + 0x2dc), &b0, &b12) >= (s32) (((s64) v28 * 0x668 + 0x800) >> 12)) {
                     return 0;
                 }
                 switch (a1) {

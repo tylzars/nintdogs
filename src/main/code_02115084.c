@@ -115,7 +115,7 @@ void func_0211576c(s32 a0) {
         v5 = 0x16;
     }
     if (v4 == 0xb) {
-        func_0202761c(v2, (struct Unk0202761cX *) &b0[0]);
+        func_0202761c(v2, (Vec3 *) &b0[0]);
     }
     if (v4 == 0xc) {
         func_02027644(v2, (struct Unk02027644X *) &b0[0]);
@@ -376,7 +376,7 @@ void func_02115084(struct Unk02115084Y *a0, void *a1, s32 a2) {
     v2 = func_02028108(a1);
     v3 = func_02028120(a1);
     v4 = &data_02132514[a2];
-    func_0202761c(a1, (struct Unk0202761cX *) (&b8));
+    func_0202761c(a1, (Vec3 *) (&b8));
     func_02027168((s32) a1, (struct Unk02027168 *) (&b80), 0xb);
     v5 = b80.mUnk_00;
     b8.mUnk_10 = b80.mUnk_04;
