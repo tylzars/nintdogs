@@ -1,45 +1,35 @@
 #pragma once
 
 #include "types.h"
+#include "code_020073e4.h"
 
 struct Unk0200c0d8;
 struct Unk02043bbcZ;
 struct Unk02043bbcB;
 struct Unk02043bbcC;
-struct Unk020446c4Y;
-struct Unk020446c4Z;
+struct Unk02043bbcD;
 struct Unk0204474c;
-struct Unk020447acZ;
 struct Unk020d62d8;
 struct Unk021350a4;
 struct Unk021350ba;
 struct Unk0213aa1c;
+struct Unk0213aa32;
 
 struct Unk02043bbcZ {
-    /* 0 */ s32 mUnk_00[3];
+    /* 00 */ u8 pad_00[0x8];
+    /* 08 */ struct Unk0200db3c mUnk_08;
 };
 
-struct Unk020446c4Z {
-    /* 00 */ s32 pad_00[3];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 pad_10[531];
-};
-
-struct Unk020446c4Y {
-    /* 000 */ u8 pad_00[0x6];
-    /* 006 */ s8 mUnk_06;
-    /* 007 */ u8 pad_07[0x12];
-    /* 019 */ s8 mUnk_19[395];
-    /* 1a4 */ struct Unk020446c4Z mUnk_1a4[1];
+struct Unk02043bbcD {
+    /* 00 */ u8 pad_00[0x20];
+    /* 20 */ s32 mUnk_20;
+    /* 24 */ u8 pad_24[0x4];
+    /* 28 */ s32 mUnk_28;
 };
 
 struct Unk0204474c {
     /* 0 */ u16 mUnk_00;
     /* 2 */ s16 mUnk_02;
-};
-
-struct Unk020447acZ {
-    /* 0 */ s32 mUnk_00[3];
 };
 
 struct Unk021350a4 {
@@ -75,7 +65,12 @@ extern struct Unk02043bbcC data_02134fc4[];
 extern struct Unk021350a4 data_021350a4[];
 extern struct Unk021350ba data_021350ba[];
 extern s16 data_02139b88[];
-extern u8 data_0213aa32[];
+struct Unk0213aa32 {
+    /* 00 */ s16 mUnk_00[16][3];
+    /* 60 */ u8 pad_60[0x4];
+};
+
+extern struct Unk0213aa32 data_0213aa32[];
 
 void func_02043bbc(void);
 void *func_02044148(void);

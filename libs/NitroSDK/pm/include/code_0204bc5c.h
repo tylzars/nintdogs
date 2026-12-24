@@ -41,7 +41,6 @@ struct Unk0204c448W {
     /* 0 */ s32 mUnk_00;
     /* 4 */ s32 pad_04[1];
     /* 8 */ s32 mUnk_08;
-    /* c */ s32 pad_0c[4];
 };
 
 struct Unk0204c448Y {

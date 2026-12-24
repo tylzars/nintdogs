@@ -413,7 +413,7 @@ void func_02028490(struct Unk020138fc *a0, struct Unk021399dc *a1) {
 
     if ((reg_GX_POWCNT & 0x8000) >> 0xf == 0) {
         if (data_0214da84->mUnk_64 == 0) {
-            data_0214da84->mUnk_64 = *(s32 *) &data_0214da80;
+            data_0214da84->mUnk_64 = data_0214da80;
             v2 = &data_0214da84->mUnk_68;
             *v2 = *(Vec3 *) &data_02159e94->mUnk_1c->mUnk_48;
             func_01ff8980(v2);

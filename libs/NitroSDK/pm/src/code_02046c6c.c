@@ -124,7 +124,7 @@ void func_0204754c(struct Unk0200cf88 *a0) {
     func_020485c4(a0, 4);
 }
 
-// non-matching: size: 24 bytes smaller (0x308 vs 0x320); 44 words differ (first +0x104)
+// non-matching: size: 16 bytes smaller (0x310 vs 0x320); 42 words differ (first +0x104)
 struct Unk02027f7c *func_0204722c(struct Unk0200cf88 *a0, s32 a1) {
     struct Unk02027f7c *v1;
     s32 v2;
@@ -194,7 +194,7 @@ struct Unk02027f7c *func_0204722c(struct Unk0200cf88 *a0, s32 a1) {
                     if (v9 != -1 && v9 != 0) {
                         v6 = (struct Unk02027f7c *) (v9 == 1 ? 0 : 0);
                     } else {
-                        func_02035fcc((struct Unk0200cf88 *) v5, (s16) a0->mUnk_88);
+                        func_02035fcc((struct Unk0200cf88 *) v5, (s16) (s32) a0->mUnk_88);
                         func_0202706c((struct Unk0200cf88 *) v5, 0x1f);
                         v6 = (struct Unk02027f7c *) 1;
                     }
@@ -233,7 +233,6 @@ void func_020471e4(struct Unk0200cf88 *a0) {
     func_0203e5e8(a0, 0x2ce);
 }
 
-// non-matching: size: 8 bytes smaller (0x140 vs 0x148); 15 words differ (first +0x14)
 void func_0204709c(struct Unk0200cf88 *a0) {
     struct Unk02027f7c *v1;
     s32 v2;
@@ -243,7 +242,7 @@ void func_0204709c(struct Unk0200cf88 *a0) {
     if (v1 && func_0203278c(a0, func_020276f8((struct Unk0200cf88 *) v1)) != 0 &&
         func_02035424((struct Unk02012dc8 *) a0, 0x28) != 0 && a0->mUnk_468 == 0) {
         a0->mUnk_468 = 1;
-        func_02035fcc((struct Unk0200cf88 *) v1, (s16) a0->mUnk_88);
+        func_02035fcc((struct Unk0200cf88 *) v1, (s16) (s32) a0->mUnk_88);
         func_0202706c((struct Unk0200cf88 *) v1, 0x12);
     }
     v2 = func_02028114(a0);

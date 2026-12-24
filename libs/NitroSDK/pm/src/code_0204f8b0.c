@@ -44,11 +44,11 @@ struct Unk02027f7c *func_0204ff68(struct Unk0200cf88 *a0) {
 }
 
 s32 func_0204fd10(struct Unk0200cf88 *a0, struct Unk02027f7c *a1) {
-    u8 b0[16];
+    struct Unk02027658 b0;
 
-    func_02027644((struct Unk02027644Y *) a1, (struct Unk02027644X *) b0);
-    VEC_Subtract((Vec3 *) b0, (Vec3 *) &a0->mUnk_2a0, (Vec3 *) b0);
-    switch (func_02009c1c((struct Unk0206ab00 *) b0, (struct Unk02009c1c *) &a0->mUnk_1a4,
+    func_02027644((struct Unk02027644Y *) a1, (struct Unk02027644X *) &b0);
+    VEC_Subtract((Vec3 *) &b0, (Vec3 *) &a0->mUnk_2a0, (Vec3 *) &b0);
+    switch (func_02009c1c((struct Unk0206ab00 *) &b0, (struct Unk02009c1c *) &a0->mUnk_1a4,
                           (struct Unk02009c1cB *) a0->mUnk_18c)) {
         case 0:
         case 4:

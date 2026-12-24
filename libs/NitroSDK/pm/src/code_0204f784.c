@@ -8,7 +8,6 @@
 #include "code_0203574c.h"
 #include "code_0203de80.h"
 
-// non-matching: size: 4 bytes smaller (0x128 vs 0x12c); 19 words differ (first +0x60)
 s32 func_0204f784(struct Unk0200cf88 *a0) {
     struct Unk02027f7c *v1;
     s32 v2;
@@ -28,10 +27,7 @@ s32 func_0204f784(struct Unk0200cf88 *a0) {
     }
     v2 = func_02027884((struct Unk02027884 *) a0, v1);
     switch (v2) {
-        default:
-            if (v2 != 2) {
-                return 0;
-            }
+        case 2:
             if (func_0202daec(a0) == 0) {
                 func_0203e5e8(a0, 0x2ff);
             }
@@ -45,4 +41,5 @@ s32 func_0204f784(struct Unk0200cf88 *a0) {
             func_0203e5e8(a0, 0x300);
             return 1;
     }
+    return 0;
 }

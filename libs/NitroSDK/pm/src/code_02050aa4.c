@@ -10,7 +10,7 @@
 #include "code_0203de80.h"
 #include "code_02050fb8.h"
 
-// non-matching: size, frame: 16 bytes larger (0x30c vs 0x2fc); 62 words differ (first +0x1c)
+// non-matching: size, frame: 16 bytes smaller (0x2ec vs 0x2fc); 58 words differ (first +0x1c)
 s32 func_02050cbc(struct Unk02050cbc *a0, struct Unk0200cf88 *a1) {
     s32 v1;
     struct Unk0214da84 *v2;
@@ -96,12 +96,8 @@ s32 func_02050cbc(struct Unk02050cbc *a0, struct Unk0200cf88 *a1) {
                         func_0203e5e8((struct Unk0200cf88 *) a0, 0x2a5);
                     }
                     return 1;
-                default:
-                    return 0;
             }
             break;
-        default:
-            return 0;
     }
     func_02027658(a1, (struct Unk02027658 *) (&b0));
     v15 = b0.mUnk_00 - a0->mUnk_2a0;
@@ -118,6 +114,7 @@ s32 func_02050cbc(struct Unk02050cbc *a0, struct Unk0200cf88 *a1) {
         func_0203e5e8((struct Unk0200cf88 *) a0, 0x2af);
     }
     return 1;
+    return 0;
 }
 
 // non-matching: size: 24 bytes larger (0xd8 vs 0xc0); 14 words differ (first +0x64)

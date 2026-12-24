@@ -19,7 +19,7 @@
 #include "itcm/code_01ff8058.h"
 #include "main/code_02037130.h"
 
-// non-matching: size: 8 bytes smaller (0x5b4 vs 0x5bc); 52 words differ (first +0x30)
+// non-matching: order: 2 words differ (first +0x274)
 void func_0204d744(struct Unk0202644c *a0, void *a1, s32 a2) {
     s32 v1;
     s32 v2;
@@ -69,7 +69,7 @@ void func_0204d744(struct Unk0202644c *a0, void *a1, s32 a2) {
             func_0203910c(a0);
             func_02037130((struct Unk02037130 *) a0, 0x304);
             func_02037ed0((struct Unk02037ed0 *) a0);
-            v7 = (s32 *) data_0214da84;
+            v7 = &data_0214da84->mUnk_00;
             v8 = *v7 * 0x10dcd + 1;
             *v7 = v8;
             if ((u16) ((u32) ((u16) v8 * 0x64) >> 0x10) != 0 && func_020325d0(a0) == 0) {
@@ -87,7 +87,7 @@ void func_0204d744(struct Unk0202644c *a0, void *a1, s32 a2) {
             func_0202644c(a0);
             func_02025538((struct Unk02025bfc *) a0);
             if (a0->mUnk_8b == 2) {
-                v9 = (s32 *) data_0214da84;
+                v9 = &data_0214da84->mUnk_00;
                 v10 = *v9 * 0x10dcd + 1;
                 v11 = (u32) ((u16) v10 * 6) >> 0x10;
                 *v9 = v10;
@@ -114,7 +114,7 @@ void func_0204d744(struct Unk0202644c *a0, void *a1, s32 a2) {
                         return;
                 }
             } else {
-                v12 = (s32 *) data_0214da84;
+                v12 = &data_0214da84->mUnk_00;
                 v13 = *v12 * 0x10dcd + 1;
                 v14 = (u32) ((u16) v13 * 6) >> 0x10;
                 *v12 = v13;
@@ -167,7 +167,7 @@ void func_0204d744(struct Unk0202644c *a0, void *a1, s32 a2) {
     if (func_0203278c((struct Unk0200cf88 *) a0, func_020276f8(a1)) == 0) {
         return;
     }
-    v16 = (s32 *) data_0214da84;
+    v16 = &data_0214da84->mUnk_00;
     v17 = *v16 * 0x10dcd + 1;
     *v16 = v17;
     if ((u16) ((u32) ((u16) v17 * 0xa) >> 0x10) != 0) {

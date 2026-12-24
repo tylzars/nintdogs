@@ -293,7 +293,7 @@ void func_0202f5a8(void *a0) {
     b0.y = NNS_G3dGlb.mUnk_58;
     b0.z = NNS_G3dGlb.mUnk_64;
     if (data_0214da84->mUnk_64 == 0) {
-        data_0214da84->mUnk_64 = *(s32 *) &data_0214da80;
+        data_0214da84->mUnk_64 = data_0214da80;
         v2 = &data_0214da84->mUnk_68;
         *v2 = *(Vec3 *) &data_02159e94->mUnk_1c->mUnk_48;
         func_01ff8980(v2);
@@ -319,7 +319,7 @@ void func_0202f4b8(void *a0) {
     b0.y = NNS_G3dGlb.mUnk_58;
     b0.z = NNS_G3dGlb.mUnk_64;
     if (data_0214da84->mUnk_64 == 0) {
-        data_0214da84->mUnk_64 = *(s32 *) &data_0214da80;
+        data_0214da84->mUnk_64 = data_0214da80;
         v2 = &data_0214da84->mUnk_68;
         *v2 = *(Vec3 *) &data_02159e94->mUnk_1c->mUnk_48;
         func_01ff8980(v2);
@@ -345,7 +345,7 @@ void func_0202f3cc(void *a0) {
     b0.y = NNS_G3dGlb.mUnk_58;
     b0.z = NNS_G3dGlb.mUnk_64;
     if (data_0214da84->mUnk_64 == 0) {
-        data_0214da84->mUnk_64 = *(s32 *) &data_0214da80;
+        data_0214da84->mUnk_64 = data_0214da80;
         v2 = &data_0214da84->mUnk_68;
         *v2 = *(Vec3 *) &data_02159e94->mUnk_1c->mUnk_48;
         func_01ff8980(v2);
@@ -371,7 +371,7 @@ void func_0202f2dc(void *a0) {
     b0.y = NNS_G3dGlb.mUnk_58;
     b0.z = NNS_G3dGlb.mUnk_64;
     if (data_0214da84->mUnk_64 == 0) {
-        data_0214da84->mUnk_64 = *(s32 *) &data_0214da80;
+        data_0214da84->mUnk_64 = data_0214da80;
         v2 = &data_0214da84->mUnk_68;
         *v2 = *(Vec3 *) &data_02159e94->mUnk_1c->mUnk_48;
         func_01ff8980(v2);

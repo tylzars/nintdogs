@@ -10,7 +10,7 @@
 #include "code_0203de80.h"
 #include "code_02043bbc.h"
 
-// non-matching: size: 40 bytes smaller (0x538 vs 0x560); 91 words differ (first +0xc)
+// non-matching: size: 12 bytes larger (0x56c vs 0x560); 76 words differ (first +0xc)
 struct Unk02027f7c *func_020545d0(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1) {
     s32 v1;
     s32 v2;
@@ -65,12 +65,12 @@ struct Unk02027f7c *func_020545d0(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1
                         return 0;
                     case 1:
                         func_0203e5e8(a0, 0x301);
-                        func_02035fcc(a1, (s16) a0->mUnk_88);
+                        func_02035fcc(a1, (s16) (s32) a0->mUnk_88);
                         func_0202706c(a1, 3);
                         return (struct Unk02027f7c *) 1;
                     default:
                         func_0203e5e8(a0, 0x301);
-                        func_02035fcc(a1, (s16) a0->mUnk_88);
+                        func_02035fcc(a1, (s16) (s32) a0->mUnk_88);
                         func_0202706c(a1, 0x1b);
                         return (struct Unk02027f7c *) 1;
                 }
@@ -85,12 +85,12 @@ struct Unk02027f7c *func_020545d0(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1
                         return func_0202f9a0(a0);
                     case 1:
                         func_0203e5e8(a0, 0x301);
-                        func_02035fcc(a1, (s16) a0->mUnk_88);
+                        func_02035fcc(a1, (s16) (s32) a0->mUnk_88);
                         func_0202706c(a1, 3);
                         return (struct Unk02027f7c *) 1;
                     default:
                         func_0203e5e8(a0, 0x301);
-                        func_02035fcc(a1, (s16) a0->mUnk_88);
+                        func_02035fcc(a1, (s16) (s32) a0->mUnk_88);
                         func_0202706c(a1, 0x1b);
                         return (struct Unk02027f7c *) 1;
                 }
@@ -156,8 +156,6 @@ struct Unk02027f7c *func_020545d0(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1
                     a0->mUnk_484 = func_02027884((struct Unk02027884 *) a0, v19);
                     func_0203e5e8(a0, 0x295);
                     return (struct Unk02027f7c *) 1;
-                default:
-                    return 0;
             }
             break;
         case 0:
@@ -170,29 +168,28 @@ struct Unk02027f7c *func_020545d0(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1
             v20->mUnk_00 = v21;
             switch (v22) {
                 case 0:
-                    func_02035fcc(a1, (s16) a0->mUnk_88);
+                    func_02035fcc(a1, (s16) (s32) a0->mUnk_88);
                     func_0202706c(a1, 9);
                     return (struct Unk02027f7c *) 1;
                 case 1:
-                    func_02035fcc(a1, (s16) a0->mUnk_88);
+                    func_02035fcc(a1, (s16) (s32) a0->mUnk_88);
                     func_0202706c(a1, 0xb);
                     return (struct Unk02027f7c *) 1;
                 case 2:
-                    func_02035fcc(a1, (s16) a0->mUnk_88);
+                    func_02035fcc(a1, (s16) (s32) a0->mUnk_88);
                     func_0202706c(a1, 0xd);
                     return (struct Unk02027f7c *) 1;
                 case 3:
-                    func_02035fcc(a1, (s16) a0->mUnk_88);
+                    func_02035fcc(a1, (s16) (s32) a0->mUnk_88);
                     func_0202706c(a1, 0xf);
                     return (struct Unk02027f7c *) 1;
-                default:
-                    return 0;
             }
             break;
     }
+    return 0;
 }
 
-// non-matching: size: 12 bytes larger (0x430 vs 0x424); 45 words differ (first +0x10)
+// non-matching: size: 4 bytes smaller (0x420 vs 0x424); 50 words differ (first +0x10)
 struct Unk02027f7c *func_020541ac(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1) {
     s32 v1;
     s32 v2;
@@ -289,12 +286,8 @@ struct Unk02027f7c *func_020541ac(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1
                                 case 1:
                                     func_0203e5e8(a0, 0x2ce);
                                     return (struct Unk02027f7c *) 1;
-                                default:
-                                    return 0;
                             }
                             break;
-                        default:
-                            return 0;
                     }
                     break;
                 case 0:
@@ -307,15 +300,13 @@ struct Unk02027f7c *func_020541ac(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1
                     v16 = (u32) (v15 << 0x10) >> 0x1f;
                     switch (v16) {
                         case 0:
-                            func_02035fcc(a1, (s16) a0->mUnk_88);
+                            func_02035fcc(a1, (s16) (s32) a0->mUnk_88);
                             func_0202706c(a1, 9);
                             return (struct Unk02027f7c *) 1;
                         case 1:
-                            func_02035fcc(a1, (s16) a0->mUnk_88);
+                            func_02035fcc(a1, (s16) (s32) a0->mUnk_88);
                             func_0202706c(a1, 0x11);
                             return (struct Unk02027f7c *) 1;
-                        default:
-                            return 0;
                     }
                     break;
             }
@@ -326,4 +317,5 @@ struct Unk02027f7c *func_020541ac(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1
         case 3:
             return 0;
     }
+    return 0;
 }

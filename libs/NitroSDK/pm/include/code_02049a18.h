@@ -6,7 +6,7 @@ struct Unk0200cf88;
 struct Unk02025bfc;
 struct Unk02027f7c;
 
-void func_02049a18(void *a0);
+void func_02049a18(struct Unk0200cf88 *a0);
 void func_02049e28(struct Unk02025bfc *a0);
 void func_02049fc0(struct Unk0200cf88 *a0);
 void func_0204a098(struct Unk0200cf88 *a0);
