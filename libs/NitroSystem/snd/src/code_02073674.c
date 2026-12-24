@@ -25,7 +25,7 @@ void func_02073674(void) {
                 func_020735dc(v1);
             } else {
                 if (v3 << 0x1d >> 0x1f != 0 && v1->mUnk_114 != 0) {
-                    NNS_SndStrmStart((NNSSndStrm *) v1);
+                    NNS_SndStrmStart(&v1->mUnk_00);
                     v1->mUnk_10c = v1->mUnk_10c | 2;
                     v1->mUnk_10c = v1->mUnk_10c & ~4;
                 }
@@ -35,7 +35,7 @@ void func_02073674(void) {
                     v5 = gVolumeDecibelTable[NNSi_SndFaderGet(&v1->mUnk_e4) >> 8];
                     v5 += v4;
                     if (v5 != v1->mUnk_154) {
-                        NNS_SndStrmSetVolume((NNSSndStrm *) v1, v5);
+                        NNS_SndStrmSetVolume(&v1->mUnk_00, v5);
                         v1->mUnk_154 = v5;
                     }
                     if (v1->mUnk_10c << 0x1c >> 0x1f != 0 && NNSi_SndFaderIsFinished(&v1->mUnk_e4)) {

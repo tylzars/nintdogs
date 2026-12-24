@@ -21,7 +21,7 @@ u8 data_021508d4[20];
 void func_020735dc(struct Unk021508e8 *a0) {
     LockMutex((OSMutex *) data_021508d4);
     if (a0->mUnk_10c << 0x1e >> 0x1f != 0) {
-        NNS_SndStrmStop((NNSSndStrm *) a0);
+        NNS_SndStrmStop(&a0->mUnk_00);
     }
     if (a0->mUnk_10c << 0x1f >> 0x1f != 0) {
         CancelFile(&a0->mUnk_5c);

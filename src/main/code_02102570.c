@@ -54,12 +54,11 @@ struct Unk02102d24W *func_02102d24(s32 a0, s32 a1, s32 a2) {
 
 s32 func_02102cd0(s32 a0, s32 a1) {
     struct Unk02102c34X *v1;
+    struct Unk02102d24W *v2;
 
     v1 = &data_02159eb4->mUnk_1dec[a0];
-    return (u32) (((struct Unk02102d24W *) GetLayoutEntryFirstRecord(v1->mUnk_0c, v1->mUnk_08->mUnk_08[a1].mUnk_04))
-                      ->mUnk_04
-                  << 0x10) >>
-           0x1c;
+    v2 = GetLayoutEntryFirstRecord(v1->mUnk_0c, v1->mUnk_08->mUnk_08[a1].mUnk_04);
+    return (u32) (v2->mUnk_04 << 0x10) >> 0x1c;
 }
 
 void func_02102c34(s32 a0, s32 a1, s32 a2) {
@@ -78,12 +77,7 @@ void func_02102c34(s32 a0, s32 a1, s32 a2) {
         return;
     }
     do {
-        ((struct {
-             u32:
-                 10;
-                 u32 x : 2;
-         } *) &v4->mUnk_00)
-            ->x = a2;
+        v4->mUnk_00_10 = a2;
         v5++;
         v4++;
     } while (v5 < v3);
@@ -326,7 +320,7 @@ void func_02102640(void) {
     } while (v1 < 4);
 }
 
-s32 func_02102608(s32 a0, s16 a1) {
+struct Unk020fbf44B *func_02102608(s32 a0, s16 a1) {
     s32 v1;
     struct Unk020fbf44B *v2;
 
@@ -337,7 +331,7 @@ s32 func_02102608(s32 a0, s16 a1) {
         v2->mUnk_04 = a1;
         v2++;
     } while (v1 < 0x80);
-    return (s32) v2;
+    return v2;
 }
 
 void func_02102570(s32 a0, s32 a1, s16 *a2, s16 *a3) {

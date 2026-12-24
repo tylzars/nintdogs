@@ -71,6 +71,8 @@ void DisposeCallback(void *mem, NNSSndArc *arc, u32 fileId) {
 }
 
 void SeqDisposeCallback(void *mem, u32 size, void *data1, u32 data2) {
-    DisposeCallback(mem, data1, data2);
-    SND_InvalidateSeqData(mem, (u8 *) mem + size);
+    u8 *seq = mem;
+
+    DisposeCallback(seq, data1, data2);
+    SND_InvalidateSeqData(seq, seq + size);
 }

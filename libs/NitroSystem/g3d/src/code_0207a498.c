@@ -11,8 +11,7 @@ s32 GetTexSRTAnmVectorVal_(const NNSG3dResTexSRTAnm *pTexAnm, u32 info, s32 data
     if (info & 0x20000000) {
         return data;
     }
-    values = (const u8 *) pTexAnm;
-    values += data;
+    values = PTR_AT(const u8, pTexAnm, data);
     if (info & 0xc0000000) {
         lastStep = info & 0xffff;
         if (info & 0x40000000) {

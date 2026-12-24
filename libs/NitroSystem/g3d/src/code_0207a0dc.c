@@ -1,6 +1,7 @@
 #include "code_0207a0dc.h"
 #include "code_02077618.h"
 #include "code_0207a498.h"
+#include "sound_archive_open_and_lookup.h"
 
 void GetTexSRTAnm_(const NNSG3dResTexSRTAnm *pTexAnm, u16 idx, u32 frame, NNSG3dMatAnmResult *pResult);
 
@@ -18,14 +19,12 @@ u16 GetMatColAnmValue_(const NNSG3dResMatCAnm *pAnm, u32 info, u32 frame) {
     u32 sample;
     u32 colorNext;
     const u16 *values;
-    const u8 *base;
     u32 lastStep;
 
     if (info & 0x20000000) {
         return info;
     }
-    base = (const u8 *) pAnm;
-    values = (const u16 *) (base + (info & 0xffff));
+    values = PTR_AT(const u16, pAnm, info & 0xffff);
     if (!(info & 0xc0000000)) {
         return values[frame];
     }

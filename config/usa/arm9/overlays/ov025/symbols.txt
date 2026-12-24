@@ -5,8 +5,8 @@ func_ov025_0215a4d0 kind:function(arm,size=0xcc) addr:0x0215a4d0
 func_ov025_0215a59c kind:function(arm,size=0x4) addr:0x0215a59c
 func_ov025_0215a5a0 kind:function(arm,size=0x30) addr:0x0215a5a0
 func_ov025_0215a5d0 kind:function(arm,size=0x1d8) addr:0x0215a5d0
-@3752 kind:data(any) addr:0x0215a7c0 local
-@3753 kind:data(any) addr:0x0215a7d8 local
+@3828 kind:data(any) addr:0x0215a7c0 local
+@3829 kind:data(any) addr:0x0215a7d8 local
 data_ov025_0215a7e0 kind:bss addr:0x0215a7e0
 data_ov025_0215a7e4 kind:bss addr:0x0215a7e4
 data_ov025_0215a7e8 kind:bss addr:0x0215a7e8

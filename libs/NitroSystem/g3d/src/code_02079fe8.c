@@ -1,4 +1,5 @@
 #include "code_02079fe8.h"
+#include "sound_archive_open_and_lookup.h"
 
 u16 GetMatColAnmuAlphaValue_(const NNSG3dResMatCAnm *pAnm, u32 info, u32 frame) {
     const u8 *values;
@@ -8,8 +9,7 @@ u16 GetMatColAnmuAlphaValue_(const NNSG3dResMatCAnm *pAnm, u32 info, u32 frame) 
     if (info & 0x20000000) {
         return info;
     }
-    values = (const u8 *) pAnm;
-    values += info & 0xffff;
+    values = PTR_AT(const u8, pAnm, info & 0xffff);
     if (!(info & 0xc0000000)) {
         return values[frame];
     }
