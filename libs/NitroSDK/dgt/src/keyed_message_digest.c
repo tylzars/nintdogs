@@ -1,8 +1,6 @@
 #include "keyed_message_digest.h"
 #include "code_0207e670.h"
 
-void func_0207e970(DGTHash2Context *a0, const u8 *a1, u32 a2);
-
 // HMAC-SHA-1 of bin with key, written to digest; a key longer than 64 bytes is hashed down first. Does nothing if
 // digest, bin or key is NULL or binLen or keyLen is 0.
 void DGT_Hash2CalcHmac(u8 *digest, const u8 *binPtr, u32 binLen, const u8 *keyPtr, s32 keyLen) {

@@ -1,12 +1,12 @@
+#include "code_0207f83c.h"
+#include "code_020802f8.h"
 #include "code_020805c8.h"
 #include "types.h"
 #include "console_type_detection.h"
 
 void OS_SetArenaLo(OSArenaId id, void *newLo);
 void *GetInitArenaLo(u32 arenaId);
-void *func_020803e0(s32 a0);
 void OS_SetArenaHi(OSArenaId id, void *newHi);
-extern u32 OSi_Initialized;
 
 void OS_InitArena(void) {
     if (OSi_Initialized != 0) {

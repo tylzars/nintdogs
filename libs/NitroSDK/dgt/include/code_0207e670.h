@@ -42,11 +42,13 @@ struct Unk0207ea5cZ {
 
 extern struct Unk0207e670V data_0213ce14;
 extern s32 data_02153e00;
+extern char HW_DTCM[];
 
 void func_0207e670(struct Unk0207e670Y *a0);
+s32 func_0207e970(DGTHash2Context *a0, const u8 *a1, u32 a2);
 void func_0207ea5c(DGTHash2Context *a0, u8 *a1, ...);
 s32 func_0207eb18(DGTHash2Context *a0);
-s32 func_0207eb80(s32 a0, s32 a1);
+void func_0207eb80(s32 a0, s32 a1);
 void func_0207ec00(void);
 void func_0207ec10(void);
 void func_0207ec20(void);
