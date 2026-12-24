@@ -31,7 +31,6 @@
 #include "main/code_020fbab8.h"
 #include "main/code_020fe530.h"
 
-// non-matching: size: 4 bytes larger (0x1118 vs 0x1114); 277 words differ (first +0x1c)
 void func_020eb0d8(void *a0) {
     s32 v1;
     s32 v2;
@@ -46,8 +45,8 @@ void func_020eb0d8(void *a0) {
     void *v11;
     s32 v12;
     s32 v13;
-    s32 v14;
     u16 v15;
+    s32 v14;
     s32 v16;
     struct Unk02027f7c *v17;
     struct Unk02027f7c *v18;
@@ -59,8 +58,8 @@ void func_020eb0d8(void *a0) {
     s32 v24;
     struct Unk02027f7c *v25;
     void *v26;
-    s32 v27;
     u16 v28;
+    s32 v27;
 
     v1 = *(s16 *) ((u8 *) a0 + 0x118);
     switch (v1) {
@@ -68,17 +67,17 @@ void func_020eb0d8(void *a0) {
             if (*(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_02159e64) + 0xa4) == 0) {
                 return;
             }
-            if (func_020ce710() != 1) {
-                *(u16 *) ((u8 *) a0 + 0x118) = 1;
-                *(u16 *) ((u8 *) a0 + 0x30) = 0;
-                func_020f335c(1);
+            if (func_020ce710() == 1) {
+                func_02027cbc((struct Unk02027cbc *) func_01ffdb08(*(s16 *) ((u8 *) a0 + 0x11c)), 1);
+                *(u16 *) ((u8 *) a0 + 0x118) = 0x1f;
+                *(s16 *) ((u8 *) a0 + 0x11c) = -1;
+                func_020decd0(a0, 2);
+                func_020dec04(a0, 0);
                 return;
             }
-            func_02027cbc((struct Unk02027cbc *) func_01ffdb08(*(s16 *) ((u8 *) a0 + 0x11c)), 1);
-            *(u16 *) ((u8 *) a0 + 0x118) = 0x1f;
-            *(u16 *) ((u8 *) a0 + 0x11c) = -1;
-            func_020decd0(a0, 2);
-            func_020dec04(a0, 0);
+            *(u16 *) ((u8 *) a0 + 0x118) = 1;
+            *(u16 *) ((u8 *) a0 + 0x30) = 0;
+            func_020f335c(1);
             return;
         case 1:
             if (func_020b2a08() != 0 && *(s16 *) ((u8 *) a0 + 0x30) <= 0) {
@@ -103,7 +102,7 @@ void func_020eb0d8(void *a0) {
             func_020ce674(1);
             func_02027cbc((struct Unk02027cbc *) func_01ffdb08(*(s16 *) ((u8 *) a0 + 0x11c)), 1);
             *(u16 *) ((u8 *) a0 + 0x118) = 0x1f;
-            *(u16 *) ((u8 *) a0 + 0x11c) = -1;
+            *(s16 *) ((u8 *) a0 + 0x11c) = -1;
             func_020decd0(a0, 2);
             func_020dec04(a0, 0);
             return;
@@ -187,7 +186,7 @@ void func_020eb0d8(void *a0) {
                 case 0:
                 case 1:
                 default:
-                    return;
+                    break;
             }
             break;
         case 9:
@@ -325,7 +324,7 @@ void func_020eb0d8(void *a0) {
             }
             if (*(s16 *) ((u8 *) a0 + 0x30) >= 0xf0) {
                 func_020d2c38();
-                *(u16 *) ((u8 *) a0 + 0x30) = -1;
+                *(s16 *) ((u8 *) a0 + 0x30) = -1;
             }
             if (*(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_02159e64) + 0xa4) == 0) {
                 return;
@@ -365,19 +364,16 @@ void func_020eb0d8(void *a0) {
             return;
         case 0x16:
             *(u16 *) ((u8 *) a0 + 0x30) = *(s16 *) ((u8 *) a0 + 0x30) + 1;
-            if (*(s16 *) ((u8 *) a0 + 0x10e) < 0) {
-                if (*(s16 *) ((u8 *) a0 + 0x30) < 0x2a30) {
-                    if (*(s16 *) ((u8 *) a0 + 0x124) == 0) {
-                        return;
-                    }
-                    v17 = func_01ffdb08(*(s16 *) ((u8 *) *(s32 *) ((u8 *) &data_02159e94) + 0x11c));
-                    *(u16 *) ((u8 *) a0 + 0x118) = 0x17;
-                    *(u16 *) ((u8 *) a0 + 0x30) = 0;
-                    func_020d2c64(2, 0xc52, (s32(*)()) 1, (s32(*)())((s32) func_020ec610), 0);
-                    func_02028fd4(v17, 0x56, 1);
-                    *(u16 *) ((u8 *) a0 + 0x124) = 0;
-                    return;
-                }
+            if (*(s16 *) ((u8 *) a0 + 0x10e) >= 0) {
+                func_020decd0(a0, 0x15);
+                func_020dec04(a0, 1);
+                *(u16 *) ((u8 *) a0 + 0x118) = 0x19;
+                *(u16 *) ((u8 *) a0 + 0x30) = 0;
+                *(u16 *) ((u8 *) a0 + 0x11e) = *(s16 *) ((u8 *) a0 + 0x110);
+                func_020d2c38();
+                return;
+            }
+            if (*(s16 *) ((u8 *) a0 + 0x30) >= 0x2a30) {
                 v18 = func_01ffdb08(*(s16 *) ((u8 *) *(s32 *) ((u8 *) &data_02159e94) + 0x11c));
                 func_020decd0(a0, 0x12);
                 func_020dec04(a0, 1);
@@ -387,31 +383,34 @@ void func_020eb0d8(void *a0) {
                 func_02028fd4(v18, 0x56, 1);
                 return;
             }
-            func_020decd0(a0, 0x15);
-            func_020dec04(a0, 1);
-            *(u16 *) ((u8 *) a0 + 0x118) = 0x19;
+            if (*(s16 *) ((u8 *) a0 + 0x124) == 0) {
+                return;
+            }
+            v17 = func_01ffdb08(*(s16 *) ((u8 *) *(s32 *) ((u8 *) &data_02159e94) + 0x11c));
+            *(u16 *) ((u8 *) a0 + 0x118) = 0x17;
             *(u16 *) ((u8 *) a0 + 0x30) = 0;
-            *(u16 *) ((u8 *) a0 + 0x11e) = *(s16 *) ((u8 *) a0 + 0x110);
-            func_020d2c38();
+            func_020d2c64(2, 0xc52, (s32(*)()) 1, (s32(*)())((s32) func_020ec610), 0);
+            func_02028fd4(v17, 0x56, 1);
+            *(u16 *) ((u8 *) a0 + 0x124) = 0;
             return;
         case 0x17:
             *(u16 *) ((u8 *) a0 + 0x30) = *(s16 *) ((u8 *) a0 + 0x30) + 1;
-            if (func_02044878() == 0) {
-                if (*(s16 *) ((u8 *) a0 + 0x30) < 0x2a30) {
-                    return;
-                }
-                v19 = func_01ffdb08(*(s16 *) ((u8 *) *(s32 *) ((u8 *) &data_02159e94) + 0x11c));
-                func_020decd0(a0, 0x12);
-                func_020dec04(a0, 1);
-                *(u16 *) ((u8 *) a0 + 0x118) = 0x18;
+            if (func_02044878() != 0) {
+                *(u16 *) ((u8 *) a0 + 0x118) = 0x16;
                 *(u16 *) ((u8 *) a0 + 0x30) = 0;
-                func_020d2c38();
-                func_02028fd4(v19, 0x56, 1);
+                func_020d2c64(2, 0xc52, 0, (s32(*)())((s32) func_020ec610), 0);
                 return;
             }
-            *(u16 *) ((u8 *) a0 + 0x118) = 0x16;
+            if (*(s16 *) ((u8 *) a0 + 0x30) < 0x2a30) {
+                return;
+            }
+            v19 = func_01ffdb08(*(s16 *) ((u8 *) *(s32 *) ((u8 *) &data_02159e94) + 0x11c));
+            func_020decd0(a0, 0x12);
+            func_020dec04(a0, 1);
+            *(u16 *) ((u8 *) a0 + 0x118) = 0x18;
             *(u16 *) ((u8 *) a0 + 0x30) = 0;
-            func_020d2c64(2, 0xc52, 0, (s32(*)())((s32) func_020ec610), 0);
+            func_020d2c38();
+            func_02028fd4(v19, 0x56, 1);
             return;
         case 0x18:
             if (*(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_02159e64) + 0xa4) == 0) {
@@ -440,7 +439,7 @@ void func_020eb0d8(void *a0) {
             v22 = func_01ffdb08(*(s16 *) ((u8 *) *(s32 *) ((u8 *) &data_02159e94) + 0x11c));
             v23 = func_02022d68(v22);
             v24 = func_02022d18(v22);
-            if (v23 != 0 && *(u16 *) ((u8 *) func_0203b8e8(v23, v24)) == 1 && func_02027478(v22) > 0x3c) {
+            if (v23 != 0 && *(u16 *) ((u8 *) func_0203b8e8(v23, v24)) == 1 && (u32) func_02027478(v22) > 0x3c) {
                 func_020decd0(a0, 0x12);
                 func_020dec04(a0, 1);
                 *(u16 *) ((u8 *) a0 + 0x118) = 0x1c;
