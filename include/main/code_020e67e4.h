@@ -19,7 +19,7 @@ extern struct Unk0215a008 *data_0215a008;
 
 void func_020e67e4(struct Unk020e67e4 *a0);
 void func_020e6a44(struct Unk020e67e4 *a0);
-s32 func_020e6be8(struct Unk020d9b88 *a0, s32 a1, s32 a2, s32 a3, s32 a4);
+s32 func_020e6be8(struct Unk020d9b88 *a0, s32 a1, s32 a2, s32 a3, s16 a4);
 s32 func_020e6cb4(struct Unk020e67e4 *a0);
 void func_020e6d60(struct Unk020e67e4 *a0);
 void func_020e6fb0(struct Unk020e67e4 *a0);

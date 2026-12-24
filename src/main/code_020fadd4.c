@@ -16,7 +16,6 @@
 #include "main/code_02103240.h"
 #include "screen_data_unpack.h"
 
-// non-matching: frame, regs, order: 180 words differ (first +0x0)
 void func_020fb770(struct Unk020fb66c *a0) {
     struct Unk020fb770 *v1;
     s32 v2;
@@ -85,15 +84,7 @@ void func_020fb770(struct Unk020fb66c *a0) {
     }
     func_020ecc78(&a0->mUnk_04, v1->mUnk_04);
     v13 = v1->mUnk_00;
-    if (v13 != 3 && v13 != 0) {
-        if (v1->mUnk_04 != 1) {
-            func_02102c14(0, 0x19, 1);
-            func_02102c14(0, 0x1a, 0);
-        } else {
-            func_02102c14(0, 0x19, 0);
-            func_02102c14(0, 0x1a, 1);
-        }
-    } else {
+    if (v13 == 3 || v13 == 0) {
         v14 = 0;
         v15 = 0;
         do {
@@ -102,6 +93,14 @@ void func_020fb770(struct Unk020fb66c *a0) {
         } while (v14 < 2);
         func_02102c14(0, 0x1a, 0);
         func_02102c14(0, 0x19, 0);
+    } else {
+        if (v1->mUnk_04 != 1) {
+            func_02102c14(0, 0x19, 1);
+            func_02102c14(0, 0x1a, 0);
+        } else {
+            func_02102c14(0, 0x19, 0);
+            func_02102c14(0, 0x1a, 1);
+        }
     }
     v16 = v1->mUnk_00;
     switch (v16) {
@@ -361,33 +360,53 @@ void func_020fb108(struct Unk0215a008 *a0) {
     MIi_CpuClear16(b0, &a0->mUnk_10, 0x188);
 }
 
-// non-matching: size: 8 bytes smaller (0xbc vs 0xc4); 21 words differ (first +0x8)
-s32 func_020fb044(s32 a0) {
+static inline void func_020fb044_inline(s32 a0) {
     struct Unk0215a008 *v1;
-    s32 v2;
-    s32 v3;
-    u16 b0;
+    volatile u16 b0;
 
     v1 = data_0215a008;
-    v2 = v1->mUnk_00;
-    if (v2 == a0) {
-        return v2;
+    b0 = 0;
+    MIi_CpuClear16(b0, &v1->mUnk_10, 0x144);
+    v1->mUnk_00 = a0;
+    v1->mUnk_04 = 0;
+    v1->mUnk_08 = 1;
+    v1->mUnk_0c = data_02144f7c[a0];
+    v1->mUnk_0c->mUnk_00(&v1->mUnk_10);
+}
+
+static inline void func_020fb044_inline2(struct Unk0215a008 *a0) {
+    s32 v2;
+
+    if (a0->mUnk_00 == 0) {
+        return;
     }
+    v2 = a0->mUnk_08;
     if (v2 == 0) {
-        b0 = 0;
-        MIi_CpuClear16(b0, &v1->mUnk_10, 0x144);
-        v1->mUnk_00 = a0;
-        v1->mUnk_04 = 0;
-        v1->mUnk_08 = 1;
-        v1->mUnk_0c = data_02144f7c[a0];
-        return v1->mUnk_0c->mUnk_00(&v1->mUnk_10);
+        return;
     }
-    if (v3 != 0 && (v2 = v1->mUnk_08) != 0 && v2 != 5 && v2 != 6) {
-        v2 = 5;
-        v1->mUnk_08 = v2;
+    if (v2 == 5) {
+        return;
     }
-    v1->mUnk_04 = a0;
-    return v2;
+    if (v2 != 6) {
+        a0->mUnk_08 = 5;
+    }
+}
+
+// non-matching: size: 8 bytes smaller (0xbc vs 0xc4); constant 0 passed in r0 vs stored to a stack halfword and loaded
+// again
+void func_020fb044(s32 a0) {
+    struct Unk0215a008 *v1;
+
+    v1 = data_0215a008;
+    if (v1->mUnk_00 == a0) {
+        return;
+    }
+    if (v1->mUnk_00 != 0) {
+        func_020fb044_inline2(v1);
+        v1->mUnk_04 = a0;
+        return;
+    }
+    func_020fb044_inline(a0);
 }
 
 void func_020fb008(void) {
@@ -410,66 +429,51 @@ void func_020fb008(void) {
     }
 }
 
-// non-matching: size: 28 bytes larger (0x250 vs 0x234); 90 words differ (first +0x8)
+// non-matching: size: 16 bytes smaller (0x224 vs 0x234); constant 0 passed in r0 vs stored to a stack halfword and
+// loaded again, twice
 void func_020fadd4(void) {
     struct Unk0215a008 *v1;
     struct Unk02144f7cB *v2;
-    s32 v3;
     s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
     s32 v14;
-    struct Unk0215a008 *v15;
-    s32 v16;
-    struct Unk0215a008 *v17;
-    s32 v18;
-    u16 b0;
-    u16 b2;
 
     v1 = data_0215a008;
     if (v1->mUnk_00 == 0) {
         return;
     }
     v2 = v1->mUnk_0c;
-    v2->mUnk_04(&v1->mUnk_10, v3);
+    v2->mUnk_04(&v1->mUnk_10);
     v4 = v1->mUnk_08;
     switch (v4) {
         case 1:
-            v2->mUnk_10(&v1->mUnk_10, v5);
+            v2->mUnk_10(&v1->mUnk_10);
             v1->mUnk_198 = 0;
             v1->mUnk_08 = 2;
-            v2->mUnk_14(&v1->mUnk_10, v6);
+            v2->mUnk_14(&v1->mUnk_10);
             return;
         case 2:
-            v2->mUnk_14(&v1->mUnk_10, v7);
+            v2->mUnk_14(&v1->mUnk_10);
             if (v1->mUnk_198 != 0) {
                 v1->mUnk_198 = 0;
                 v1->mUnk_08 = 3;
             }
             return;
         case 3:
-            v2->mUnk_08(&v1->mUnk_10, v8);
+            v2->mUnk_08(&v1->mUnk_10);
             v1->mUnk_08 = 4;
-            v2->mUnk_0c(&v1->mUnk_10, v9);
+            v2->mUnk_0c(&v1->mUnk_10);
             return;
         case 4:
-            v2->mUnk_0c(&v1->mUnk_10, v10);
+            v2->mUnk_0c(&v1->mUnk_10);
             return;
         case 5:
-            v2->mUnk_18(&v1->mUnk_10, v11);
+            v2->mUnk_18(&v1->mUnk_10);
             v1->mUnk_19c = 0;
             v1->mUnk_08 = 6;
-            v2->mUnk_1c(&v1->mUnk_10, v12);
+            v2->mUnk_1c(&v1->mUnk_10);
             return;
         case 6:
-            v2->mUnk_1c(&v1->mUnk_10, v13);
+            v2->mUnk_1c(&v1->mUnk_10);
             if (v1->mUnk_19c != 0) {
                 v1->mUnk_19c = 0;
                 v1->mUnk_08 = 0;
@@ -477,25 +481,11 @@ void func_020fadd4(void) {
             return;
         case 0:
             v14 = v1->mUnk_04;
-            if (v14 == 0) {
-                b2 = 0;
-                v15 = data_0215a008;
-                MIi_CpuClear16(b2, &v15->mUnk_10, 0x144);
-                v15->mUnk_00 = 0;
-                v15->mUnk_04 = 0;
-                v15->mUnk_08 = 1;
-                v15->mUnk_0c = data_02144f7c[0];
-                v15->mUnk_0c->mUnk_00(&v15->mUnk_10, v16);
-                return;
+            if (v14 != 0) {
+                func_020fb044_inline(v14);
+            } else {
+                func_020fb044_inline(0);
             }
-            b0 = 0;
-            v17 = data_0215a008;
-            MIi_CpuClear16(b0, &v17->mUnk_10, 0x144);
-            v17->mUnk_00 = v14;
-            v17->mUnk_04 = 0;
-            v17->mUnk_08 = 1;
-            v17->mUnk_0c = data_02144f7c[v14];
-            v17->mUnk_0c->mUnk_00(&v17->mUnk_10, v18);
             return;
         default:
             return;

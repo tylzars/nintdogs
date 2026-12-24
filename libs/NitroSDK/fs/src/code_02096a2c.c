@@ -19,6 +19,13 @@
 #include "code_0209649c.h"
 #include "code_02099940.h"
 
+static inline void func_02096a6c_inline(void) {
+    data_02154604 = data_0215465c;
+    data_021545e8 = 2;
+    data_02154600 = 0;
+    data_0215464c = 0;
+}
+
 MICAutoParam *func_02097654(s16 *a0, s32 a1) {
     MIC_Init();
     InitPower();
@@ -69,11 +76,9 @@ void func_02097550(void) {
     data_02154a10 = 0;
 }
 
-// non-matching: order: 2 words differ (first +0x10)
-s32 func_0209752c(void) {
+void func_0209752c(void) {
     data_0213d1a0 = 1;
     data_02154a00 = 0xff;
-    return 1;
 }
 
 void func_02097508(void) {
@@ -81,10 +86,9 @@ void func_02097508(void) {
     data_02154a00 = 0x1f;
 }
 
-// non-matching: size: 4 bytes larger (0x1d8 vs 0x1d4); 52 words differ (first +0x8)
 struct Unk02154a30 *func_02097334(void) {
-    s32 v1;
     s16 *v2;
+    s32 v1;
     s32 v3;
     s16 v4;
     s16 *v5;
@@ -96,10 +100,10 @@ struct Unk02154a30 *func_02097334(void) {
         if (data_0213d1a0 != 0) {
             b0 = 0;
             MIi_CpuClear16(b0, data_02154a36, 0x10a);
-            data_0213d1a0 = 0;
             data_02154a30.mUnk_00 = 0x85;
             data_02154a30.mUnk_02 = 0;
             data_02154a30.mUnk_04 = 0;
+            data_0213d1a0 = 0;
         }
         if (data_02154a00 != 0xff) {
             data_02154a00--;
@@ -114,7 +118,6 @@ struct Unk02154a30 *func_02097334(void) {
         while (data_02154a04 != v2 && v4 < 0x1f4) {
             v7 = *data_02154a04;
             *v5++ = v7;
-            data_02154a04++;
             if (v7 < 0) {
                 v7 = -v7;
             }
@@ -123,10 +126,11 @@ struct Unk02154a30 *func_02097334(void) {
                 v1 = v9;
                 v3 = v4;
             }
+            data_02154a04++;
+            v4++;
             if ((u8 *) data_02154a04 >= (u8 *) data_02154a14.mBuffer + data_02154a14.mSize) {
                 data_02154a04 = data_02154a14.mBuffer;
             }
-            v4++;
             if (((u32) data_02154a04 & 0x1f) == 0) {
                 DC_InvalidateRange(data_02154a04, 0x20);
             }
@@ -332,15 +336,11 @@ void func_02096dd0(void) {
     data_0215461c = data_0215465c;
 }
 
-// non-matching: regs, order: 14 words differ (first +0xc)
 void func_02096d50(void) {
-    s16 *v1;
-
-    v1 = data_0215465c;
-    data_02154600 = 0;
-    data_021545e8 = 2;
-    data_02154604 = v1;
+    data_02154604 = data_0215465c;
     data_02154624 = 1;
+    data_021545e8 = 2;
+    data_02154600 = 0;
     func_020975ac();
     data_0215464c = 0;
     data_02154634 = 1;
@@ -355,26 +355,21 @@ void func_02096cf8(void) {
     data_02154660 = 1;
 }
 
-// non-matching: pool, order: 20 words differ (first +0x24)
 void func_02096c3c(void) {
     if (data_02154660 != 1) {
         return;
     }
-    if (data_02154634 != 0 && data_02154624 != 0) {
-        data_02154604 = data_0215465c;
-        data_02154600 = 0;
-        data_0215464c = 0;
-        data_021545e8 = 2;
-        func_020975ac();
-    } else {
+    if (data_02154634 == 0 || data_02154624 == 0) {
         func_02097550();
         data_02154624 = 0;
         data_02154634 = 0;
+    } else {
+        func_02096a6c_inline();
+        func_020975ac();
     }
     data_02154660 = 0;
 }
 
-// non-matching: size, frame: 8 bytes smaller (0x118 vs 0x120); 39 words differ (first +0x0)
 void func_02096b1c(s32 a0) {
     s32 v1;
     s32 v2;
@@ -394,14 +389,13 @@ void func_02096b1c(s32 a0) {
         data_02154600 = 0xbb8;
     }
     v3 = data_02154600;
-    data_021545e4 = 0;
     data_021545f0 = v3 / 2 * 3;
+    data_021545e4 = 0;
     data_02154600 = 0;
     data_0213d178 = -1;
     data_0213d174 = 1 << a0;
 }
 
-// non-matching: size: 8 bytes smaller (0xa8 vs 0xb0); 20 words differ (first +0x0)
 void func_02096a6c(void) {
     if (data_02154638 == 0) {
         if (data_02154634 == 0) {
@@ -409,10 +403,7 @@ void func_02096a6c(void) {
             data_02154624 = 0;
             data_02154634 = 0;
         } else {
-            data_021545e8 = 2;
-            data_02154604 = data_0215465c;
-            data_02154600 = 0;
-            data_0215464c = 0;
+            func_02096a6c_inline();
         }
     }
     data_0213d178 = -7;

@@ -9,7 +9,8 @@
 #include "code_020ae108.h"
 #include "fixed_divide_and_square_root.h"
 
-// non-matching: frame, regs, order: 312 words differ (first +0x4)
+// non-matching: frame, regs, order: 309 words differ (first +0x14); r9 alone for both arrays of the first loop vs r8
+// and r7
 void func_020ae7b8(struct Unk020aef68 *a0) {
     struct Unk020ae7b8Z *v1;
     s32 v2;
@@ -25,20 +26,20 @@ void func_020ae7b8(struct Unk020aef68 *a0) {
     Vec3 b40[11];
 
     v1 = (struct Unk020ae7b8Z *) a0->mUnk_214;
-    func_02044980();
+    func_02044980(a0->mUnk_9c);
     for (v8 = 1; v8 < 0xa; v8++) {
-        v1->mUnk_90[v8 - 1].x = MUL_FIXED12_ROUNDED_S64(v1->mUnk_90[v8 - 1].x, 0x1000);
-        v1->mUnk_90[v8 - 1].y = MUL_FIXED12_ROUNDED_S64(v1->mUnk_90[v8 - 1].y, 0x1000);
-        v1->mUnk_90[v8 - 1].z = MUL_FIXED12_ROUNDED_S64(v1->mUnk_90[v8 - 1].z, 0x1000);
-        v1->mUnk_90[v8 - 1].y -= 0x42;
-        VEC_Add(&v1->mUnk_00[v8], &v1->mUnk_90[v8 - 1], &v1->mUnk_00[v8]);
+        v1->mUnk_84[v8].x = MUL_FIXED12_ROUNDED_S64(v1->mUnk_84[v8].x, 0x1000);
+        v1->mUnk_84[v8].y = MUL_FIXED12_ROUNDED_S64(v1->mUnk_84[v8].y, 0x1000);
+        v1->mUnk_84[v8].z = MUL_FIXED12_ROUNDED_S64(v1->mUnk_84[v8].z, 0x1000);
+        v1->mUnk_84[v8].y -= 0x42;
+        VEC_Add(&v1->mUnk_00[v8], &v1->mUnk_84[v8], &v1->mUnk_00[v8]);
         if (v1->mUnk_00[v8].y < 0) {
             v1->mUnk_00[v8].y = 0;
-            if (v1->mUnk_90[v8 - 1].y < 0) {
-                v1->mUnk_90[v8 - 1].y = 0;
+            if (v1->mUnk_84[v8].y < 0) {
+                v1->mUnk_84[v8].y = 0;
             }
-            v1->mUnk_90[v8 - 1].x = MUL_FIXED12_ROUNDED_S64(v1->mUnk_90[v8 - 1].x, 0xe66);
-            v1->mUnk_90[v8 - 1].z = MUL_FIXED12_ROUNDED_S64(v1->mUnk_90[v8 - 1].z, 0xe66);
+            v1->mUnk_84[v8].x = MUL_FIXED12_ROUNDED_S64(v1->mUnk_84[v8].x, 0xe66);
+            v1->mUnk_84[v8].z = MUL_FIXED12_ROUNDED_S64(v1->mUnk_84[v8].z, 0xe66);
         }
     }
     for (v8 = 0; v8 < 0xb; v8++) {
@@ -106,6 +107,6 @@ void func_020ae7b8(struct Unk020aef68 *a0) {
         b28.x = MUL_FIXED12_ROUNDED_S64(b28.x, v3);
         b28.y = MUL_FIXED12_ROUNDED_S64(b28.y, v3);
         b28.z = MUL_FIXED12_ROUNDED_S64(b28.z, v3);
-        VEC_Add(&v1->mUnk_90[v8 - 1], &b28, &v1->mUnk_90[v8 - 1]);
+        VEC_Add(&v1->mUnk_84[v8], &b28, &v1->mUnk_84[v8]);
     }
 }

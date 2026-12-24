@@ -7,149 +7,98 @@
 #include "code_0203de80.h"
 #include "ov003/code_0218bd5c.h"
 
-// non-matching: size: 104 bytes smaller (0x394 vs 0x3fc); 92 words differ (first +0x4)
-void func_ov003_0218b960(struct Unk0200cf88 *a0) {
+static inline u16 func_ov003_0218b960_inline(s32 a0) {
+    struct Unk0214da84 *v1;
+    s32 v2;
+
+    v1 = data_0214da84;
+    v2 = v1->mUnk_00 * 0x10dcd + 1;
+    v1->mUnk_00 = v2;
+    return (u32) ((u16) v2 * a0) >> 0x10;
+}
+
+static inline s32 func_ov003_0218b960_inline2(struct Unk0200cf88 *a0) {
+    if (func_0202dfe4(a0) == 0) {
+        switch (func_ov003_0218b960_inline(2)) {
+            case 0:
+                func_0203e5e8(a0, 0x38c);
+                return 1;
+            case 1:
+                func_0203e5e8(a0, 0x38b);
+                return 1;
+        }
+    } else {
+        return func_ov003_0218bd5c(a0);
+    }
+    return 0;
+}
+
+s32 func_ov003_0218b960(struct Unk0200cf88 *a0) {
     s32 v1;
-    struct Unk0214da84 *v2;
-    s32 v3;
-    u16 v4;
-    s32 v5;
-    struct Unk0214da84 *v6;
-    s32 v7;
-    u16 v8;
-    struct Unk0214da84 *v9;
-    s32 v10;
-    u16 v11;
-    struct Unk0214da84 *v12;
-    s32 v13;
-    u16 v14;
-    struct Unk0214da84 *v15;
-    s32 v16;
-    u16 v17;
 
     v1 = data_02159e7c->mUnk_00;
     if (v1 == 1 || v1 == 4) {
-        v2 = data_0214da84;
-        v3 = v2->mUnk_00 * 0x10dcd + 1;
-        v2->mUnk_00 = v3;
-        v4 = (u32) (v3 << 0x10) >> 0x1f;
-        switch (v4) {
+        switch (func_ov003_0218b960_inline(2)) {
             case 0:
                 func_0203e5e8(a0, 0x387);
-                return;
+                return 1;
             case 1:
                 func_0203e5e8(a0, 0x394);
-                return;
-            default:
-            l36:;
-                v5 = a0->mUnk_8b;
-                switch (v5) {
-                    case 0:
-                        func_ov003_0218bd5c(a0);
-                        return;
-                    case 1:
-                        if (func_0202dfe4(a0) != 0) {
-                            func_ov003_0218bd5c(a0);
-                            return;
-                        }
-                        v6 = data_0214da84;
-                        v7 = v6->mUnk_00 * 0x10dcd + 1;
-                        v8 = (u32) (v7 << 0x10) >> 0x1e;
-                        v6->mUnk_00 = v7;
-                        switch (v8) {
-                            case 0:
-                                func_0203e5e8(a0, 0x388);
-                                return;
-                            case 1:
-                                func_0203e5e8(a0, 0x398);
-                                return;
-                            case 2:
-                                func_0203e5e8(a0, 0x393);
-                                return;
-                            case 3:
-                                func_0203e5e8(a0, 0x38e);
-                                return;
-                            default:
-                                return;
-                        }
-                        break;
-                    case 2:
-                        if (func_0202dfe4(a0) != 0) {
-                            func_ov003_0218bd5c(a0);
-                            return;
-                        }
-                        v9 = data_0214da84;
-                        v10 = v9->mUnk_00 * 0x10dcd + 1;
-                        v9->mUnk_00 = v10;
-                        v11 = (u32) ((u16) v10 * 3) >> 0x10;
-                        switch (v11) {
-                            case 0:
-                                func_0203e5e8(a0, 0x392);
-                                return;
-                            case 1:
-                                func_0203e5e8(a0, 0x38d);
-                                return;
-                            case 2:
-                                func_0203e5e8(a0, 0x396);
-                                return;
-                            default:
-                                return;
-                        }
-                        break;
-                    case 3:
-                        if (func_0202dfe4(a0) == 0) {
-                            func_0203e5e8(a0, 0x38c);
-                            return;
-                        }
-                        func_ov003_0218bd5c(a0);
-                        return;
-                    case 4:
-                        if (func_0202dfe4(a0) != 0) {
-                            func_ov003_0218bd5c(a0);
-                            return;
-                        }
-                        v12 = data_0214da84;
-                        v13 = v12->mUnk_00 * 0x10dcd + 1;
-                        v12->mUnk_00 = v13;
-                        v14 = (u32) (v13 << 0x10) >> 0x1f;
-                        switch (v14) {
-                            case 0:
-                                func_0203e5e8(a0, 0x38c);
-                                return;
-                            case 1:
-                                func_0203e5e8(a0, 0x38b);
-                                return;
-                            default:
-                                return;
-                        }
-                        break;
-                    case 5:
-                        if (func_0202dfe4(a0) != 0) {
-                            func_ov003_0218bd5c(a0);
-                            return;
-                        }
-                        v15 = data_0214da84;
-                        v16 = v15->mUnk_00 * 0x10dcd + 1;
-                        v15->mUnk_00 = v16;
-                        v17 = (u32) (v16 << 0x10) >> 0x1f;
-                        switch (v17) {
-                            case 0:
-                                func_0203e5e8(a0, 0x38c);
-                                return;
-                            case 1:
-                                func_0203e5e8(a0, 0x38b);
-                                return;
-                            default:
-                                return;
-                        }
-                        break;
-                    default:
-                        return;
-                }
-                break;
+                return 1;
         }
     }
-    goto l36;
+    switch (a0->mUnk_8b) {
+        case 0:
+            return func_ov003_0218bd5c(a0);
+        case 1:
+            if (func_0202dfe4(a0) == 0) {
+                switch (func_ov003_0218b960_inline(4)) {
+                    case 0:
+                        func_0203e5e8(a0, 0x388);
+                        return 1;
+                    case 1:
+                        func_0203e5e8(a0, 0x398);
+                        return 1;
+                    case 2:
+                        func_0203e5e8(a0, 0x393);
+                        return 1;
+                    case 3:
+                        func_0203e5e8(a0, 0x38e);
+                        return 1;
+                }
+            } else {
+                return func_ov003_0218bd5c(a0);
+            }
+            return 0;
+        case 2:
+            if (func_0202dfe4(a0) == 0) {
+                switch (func_ov003_0218b960_inline(3)) {
+                    case 0:
+                        func_0203e5e8(a0, 0x392);
+                        return 1;
+                    case 1:
+                        func_0203e5e8(a0, 0x38d);
+                        return 1;
+                    case 2:
+                        func_0203e5e8(a0, 0x396);
+                        return 1;
+                }
+            } else {
+                return func_ov003_0218bd5c(a0);
+            }
+            return 0;
+        case 3:
+            if (func_0202dfe4(a0) == 0) {
+                func_0203e5e8(a0, 0x38c);
+                return 1;
+            }
+            return func_ov003_0218bd5c(a0);
+        case 4:
+            return func_ov003_0218b960_inline2(a0);
+        case 5:
+            return func_ov003_0218b960_inline2(a0);
+    }
+    return 0;
 }
 
 // non-matching: size: 80 bytes larger (0x3f8 vs 0x3a8); 68 words differ (first +0x14)

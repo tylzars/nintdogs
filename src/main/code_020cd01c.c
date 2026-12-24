@@ -195,17 +195,36 @@ s32 func_020cd418(struct Unk020070b0 *a0, struct Unk020070b0 *a1) {
 }
 
 static inline s32 func_020cd01c_inline(struct Unk020070b0 *a0) {
-    return a0->mUnk_08 - 1 + (a0->mUnk_00 * 0x180 + (a0->mUnk_04 - 1 << 5));
+    return a0->mUnk_08 - 1 + (a0->mUnk_00 * 0x180 + (a0->mUnk_04 - 1) * 0x20);
 }
 
 static inline s32 func_020cd01c_inline2(struct Unk020070b0B *a0) {
-    return a0->mUnk_08 + (a0->mUnk_04 * 0x3c + a0->mUnk_00 * 0xe10);
+    s32 v1;
+
+    v1 = a0->mUnk_04 * 0x3c + a0->mUnk_00 * 0xe10;
+    v1 += a0->mUnk_08;
+    return v1;
 }
 
-// non-matching: size: 4 bytes larger (0x400 vs 0x3fc); 111 words differ (first +0x8)
+static inline s64 func_020cd01c_inline3(struct Unk020070b0 *a0, struct Unk020070b0B *a1, struct Unk020070b0 *a2,
+                                        struct Unk020070b0B *a3) {
+    s64 v1;
+    s32 v2;
+
+    if (func_020cd01c_inline(a2) < func_020cd01c_inline(a0)) {
+        v1 = 0;
+    } else {
+        v2 = func_020cd418(a0, a2);
+        v1 = v2 * 0x15180 + (func_020cd01c_inline2(a3) - func_020cd01c_inline2(a1));
+    }
+    return v1;
+}
+
+// non-matching: regs, sched: the two seconds sums built one after the other vs interleaved, registers rotated; 36 words
+// differ (first +0x8)
 s64 func_020cd01c(struct Unk020cd6bc *a0, struct Unk020070b0 *a1, struct Unk020070b0B *a2) {
-    s32 i;
     s32 v1;
+    s16 i;
     s64 v2;
     s64 v3;
     s64 v4;
@@ -232,21 +251,13 @@ s64 func_020cd01c(struct Unk020cd6bc *a0, struct Unk020070b0 *a1, struct Unk0200
         b2.mUnk_04 = a0->mUnk_0f;
         b2.mUnk_08 = a0->mUnk_0e;
         if (v2 == v3) {
-            if (func_020cd01c_inline(a1) < func_020cd01c_inline(&b1)) {
-                v4 = 0;
-            } else {
-                v4 = func_020cd418(&b1, a1) * 0x15180 + (func_020cd01c_inline2(a2) - func_020cd01c_inline2(&b2));
-            }
+            v4 = func_020cd01c_inline3(&b1, &b2, a1, a2);
         } else {
             v5 = v2 - v3;
             if (v5 < 0) {
                 v5 = 0;
             }
-            if (func_020cd01c_inline(a1) < func_020cd01c_inline(&b1)) {
-                v4 = 0;
-            } else {
-                v4 = func_020cd418(&b1, a1) * 0x15180 + (func_020cd01c_inline2(a2) - func_020cd01c_inline2(&b2));
-            }
+            v4 = func_020cd01c_inline3(&b1, &b2, a1, a2);
             v4 -= v5;
             if (v4 < 0) {
                 v4 = 0;
@@ -254,12 +265,7 @@ s64 func_020cd01c(struct Unk020cd6bc *a0, struct Unk020070b0 *a1, struct Unk0200
         }
     } else {
         func_020cd624_inline(a0, &data_02159e4c, &data_02159e40);
-        if (func_020cd01c_inline(a1) < func_020cd01c_inline(&data_02159e4c)) {
-            v4 = 0;
-        } else {
-            v4 = func_020cd418(&data_02159e4c, a1) * 0x15180 +
-                 (func_020cd01c_inline2(a2) - func_020cd01c_inline2(&data_02159e40));
-        }
+        v4 = func_020cd01c_inline3(&data_02159e4c, &data_02159e40, a1, a2);
     }
     if (v4 <= 0) {
         v4 = 0;

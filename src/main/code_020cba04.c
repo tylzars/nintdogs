@@ -274,32 +274,33 @@ s32 func_020cbf5c(struct Unk020cbf5c *a0) {
     return v1;
 }
 
-// non-matching: size, frame: 40 bytes smaller (0x94 vs 0xbc); 29 words differ (first +0x4)
 void func_020cbea0(void *a0, s32 a1) {
     struct Unk020cbc38 *v1;
-    s32 v3;
+    enum { func_020cbea0_enum } v3;
+    s32 v2;
     u8 b4[0x40];
 
     if (data_02159e30->mUnk_04[a1] != 0) {
         return;
     }
     v1 = func_020038a8(a0, sizeof(struct Unk020cbc38));
-    v3 = 0;
+    v2 = data_02143b9c[a1];
+    v3 = func_020cbea0_enum;
     if (v3 != 0) {
-        func_0205ece8(b4, sizeof(b4), data_02143bf0, v3, data_02143b9c[a1]);
+        func_0205ece8(b4, sizeof(b4), data_02143bf0, v3, v2);
     } else {
-        func_0205ece8(b4, sizeof(b4), data_02143c00, data_02143b9c[a1]);
+        func_0205ece8(b4, sizeof(b4), data_02143c00, v2);
     }
     func_020cbc38(v1, func_020c79a0(a0, b4));
     data_02159e30->mUnk_04[a1] = (struct Unk020cb9f8 *) v1;
 }
 
-// non-matching: size: 40 bytes smaller (0xcc vs 0xf4); 21 words differ (first +0x18)
 void func_020cbdac(void *a0) {
     struct Unk02159e30B *v1;
     s16 v2;
     struct Unk020cbc38 *v4;
-    s32 v3;
+    enum { func_020cbdac_enum } v3;
+    s32 v5;
     u8 b4[0x40];
 
     v1 = func_020038a8(a0, sizeof(struct Unk02159e30B));
@@ -312,11 +313,12 @@ void func_020cbdac(void *a0) {
         return;
     }
     v4 = func_020038a8(a0, sizeof(struct Unk020cbc38));
-    v3 = 0;
+    v5 = data_02143b9c[0];
+    v3 = func_020cbdac_enum;
     if (v3 != 0) {
-        func_0205ece8(b4, sizeof(b4), data_02143bd4, v3, data_02143b9c[0]);
+        func_0205ece8(b4, sizeof(b4), data_02143bd4, v3, v5);
     } else {
-        func_0205ece8(b4, sizeof(b4), data_02143be4, data_02143b9c[0]);
+        func_0205ece8(b4, sizeof(b4), data_02143be4, v5);
     }
     func_020cbc38(v4, func_020c79a0(a0, b4));
     data_02159e30->mUnk_04[0] = (struct Unk020cb9f8 *) v4;
@@ -466,19 +468,18 @@ s32 func_020cba74(struct Unk020cb9f8 *a0, s32 a1, u16 *a2) {
     return v2;
 }
 
-// non-matching: size: 12 bytes larger (0x7c vs 0x70); 17 words differ (first +0x14)
 s32 func_020cba04(struct Unk020cb9f8 *a0, s32 a1, s32 a2) {
     struct Unk020cba04B *v5;
-    u32 v4;
-    s32 v3;
     s32 v2;
+    s32 v3;
+    u32 v4;
     u32 v1;
 
     v1 = a0->mUnk_24->mUnk_08;
     v2 = (-0x10000 & (a1 << 0x10)) | (a2 & 0xffff);
     v3 = -1;
-    v5 = a0->mUnk_28;
-    for (v4 = 0; v4 < v1; v4++, v5++) {
+    for (v4 = 0; v4 < v1; v4++) {
+        v5 = &a0->mUnk_28[v4];
         if (v5->mUnk_00 == v2) {
             v3 = v5->mUnk_04;
             break;

@@ -7,7 +7,6 @@
 #include "main/code_020cd01c.h"
 #include "tick_counter_and_alarm_init.h"
 
-// non-matching: regs: 12 words differ (first +0x20)
 s32 func_020ccf24(struct Unk020cd6bc *a0, struct Unk020070b0 *a1, struct Unk020070b0B *a2) {
     s32 v1;
     s32 v2;
@@ -32,10 +31,10 @@ s32 func_020ccf24(struct Unk020cd6bc *a0, struct Unk020070b0 *a1, struct Unk0200
     v5 = a0->mUnk_10;
     v6 = a0->mUnk_0f;
     v7 = a0->mUnk_0e;
-    v8 = v3 - 1 + (v1 * 0x180 + (v2 - 1 << 5));
+    v8 = v3 - 1 + (v1 * 0x180 + (v2 - 1) * 0x20);
     b16 = *v4;
     v9 = 0;
-    if (b16.mUnk_08 - 1 + (b16.mUnk_00 * 0x180 + (b16.mUnk_04 - 1 << 5)) < v8) {
+    if (b16.mUnk_08 - 1 + (b16.mUnk_00 * 0x180 + (b16.mUnk_04 - 1) * 0x20) < v8) {
         v10 = 0;
     } else {
         v10 = (func_020cd418(v4, &b16) + 1) * 0x15180 - (v7 + (v6 * 0x3c + v5 * 0xe10));

@@ -31,7 +31,7 @@ struct Unk021399dc;
 struct Unk020b3cd8W {
     /* 0 */ s32 pad_00[1];
     /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 pad_08[4];
+    /* 8 */ s32 pad_08[1];
 };
 
 struct Unk020b3cd8Z {

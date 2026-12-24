@@ -43,7 +43,6 @@ s32 func_020c0178(struct Unk020be218 *a0) {
     return 0;
 }
 
-// non-matching: pool, order: 24 words differ (first +0x54)
 s32 func_020c0088(void (*a0)(), u16 *a1) {
     s32 v1;
     s32 v2;
@@ -54,22 +53,22 @@ s32 func_020c0088(void (*a0)(), u16 *a1) {
         return 0;
     }
     v2 = data_02155668;
-    if (v2 != 0x8000) {
-        if (v2 != 0) {
-            *a1 = StartScan((WirelessMessageCallback) a0, &data_02155680);
-            if (*a1 != 2) {
-                OS_RestoreInterrupts(v1);
-                return 0;
-            }
-            data_0215567c = 1;
-            OS_RestoreInterrupts(v1);
-            return 1;
-        }
+    if (v2 == 0x8000) {
+        *a1 = 3;
+        OS_RestoreInterrupts(v1);
+        return 0;
+    }
+    if (v2 == 0) {
         *a1 = 0x15;
         OS_RestoreInterrupts(v1);
         return 0;
     }
-    *a1 = 3;
+    *a1 = StartScan((WirelessMessageCallback) a0, &data_02155680);
+    if (*a1 == 2) {
+        data_0215567c = 1;
+        OS_RestoreInterrupts(v1);
+        return 1;
+    }
     OS_RestoreInterrupts(v1);
     return 0;
 }
@@ -130,19 +129,18 @@ s32 func_020bfecc(struct Unk020bd9bc *a0) {
     return 0;
 }
 
-// non-matching: order: 12 words differ (first +0x2c)
 s32 func_020bfe50(void (*a0)(), void *a1) {
     s32 v1;
 
     v1 = OS_DisableInterrupts();
-    if (func_020c05c8(data_02140b3c, WM_Reset, a0, a1) == 0) {
+    if (func_020c05c8(data_02140b3c, WM_Reset, a0, a1) != 0) {
+        data_02155670 = 0;
+        data_02155664 = 0;
         OS_RestoreInterrupts(v1);
-        return 0;
+        return 1;
     }
-    data_02155670 = 0;
-    data_02155664 = 0;
     OS_RestoreInterrupts(v1);
-    return 1;
+    return 0;
 }
 
 s32 func_020bfe18(struct Unk020bfe18 *a0) {
@@ -154,8 +152,7 @@ s32 func_020bfe18(struct Unk020bfe18 *a0) {
     return 0;
 }
 
-// non-matching: size, frame: 16 bytes larger (0xfc vs 0xec); 21 words differ (first +0x20)
-s32 func_020bfd2c(void (*a0)(), void *a1, s32 a2, void *a3, s32 a4, s32 a5, u16 *a6) {
+s32 func_020bfd2c(void (*a0)(), void *a1, s32 a2, void *a3, u16 a4, s16 a5, u16 *a6) {
     s32 v1;
 
     v1 = OS_DisableInterrupts();
@@ -164,13 +161,13 @@ s32 func_020bfd2c(void (*a0)(), void *a1, s32 a2, void *a3, s32 a4, s32 a5, u16 
         return 0;
     }
     *a6 = StartMPEx((WirelessMessageCallback) a0, a1, a2, a3, a4, a5, 0, 0, 0, 0, 0);
-    if (*a6 != 2) {
+    if (*a6 == 2) {
+        data_0215567c = 1;
         OS_RestoreInterrupts(v1);
-        return 0;
+        return 1;
     }
-    data_0215567c = 1;
     OS_RestoreInterrupts(v1);
-    return 1;
+    return 0;
 }
 
 s32 func_020bfcc4(struct Unk020bd8fc *a0) {
@@ -244,8 +241,7 @@ s32 func_020bfafc(void) {
     return (u16) ((u16) (OS_GetTick() % 10) + 300);
 }
 
-// non-matching: size: 4 bytes larger (0x8c vs 0x88); 9 words differ (first +0x8)
-s32 func_020bfa74(void (*a0)(), s32 a1, u16 *a2) {
+s32 func_020bfa74(void (*a0)(), u16 a1, u16 *a2) {
     s32 v1;
 
     v1 = data_02155668;

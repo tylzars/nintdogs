@@ -206,16 +206,15 @@ void func_020815fc(struct Unk0215a070 *a0, void *a1) {
     }
 }
 
-// non-matching: regs: 9 words differ (first +0x24)
 s32 func_0208155c(struct Unk0215a070 *a0, s32 (*a1)()) {
     s32 v1;
     s32 v2;
     s32 v3;
     struct ParticleTexture *v4;
-    ParticleTextureHeader *v5;
     struct ParticleTexture *v6;
     s32 v7;
     s32 v8;
+    ParticleTextureHeader *v5;
     s32 v9;
 
     GX_BeginLoadTex();
@@ -225,8 +224,8 @@ s32 func_0208155c(struct Unk0215a070 *a0, s32 (*a1)()) {
         v3 = 0;
         do {
             v4 = a0->mUnk_20;
-            v5 = v4[v1].mHeader;
             v6 = &v4[v1];
+            v5 = v6->mHeader;
             v7 = v5->mImageParam.mFormat == 5;
             v8 = a1(v5->mTextureSize, v7);
             GX_LoadTex(v6->mHeader->mTextureData, v8, v5->mTextureSize);
@@ -239,16 +238,15 @@ s32 func_0208155c(struct Unk0215a070 *a0, s32 (*a1)()) {
     return 1;
 }
 
-// non-matching: regs: 9 words differ (first +0x28)
 s32 func_020814a8(struct Unk0215a070 *a0, s32 (*a1)()) {
     s32 v1;
+    struct ParticleTexture *v7;
     s32 v2;
     s32 v3;
     struct ParticleTexture *v4;
-    s32 v5;
     ParticleTextureHeader *v6;
-    struct ParticleTexture *v7;
     s32 v8;
+    s32 v5;
     s32 v9;
     s32 v10;
 
@@ -260,8 +258,8 @@ s32 func_020814a8(struct Unk0215a070 *a0, s32 (*a1)()) {
         do {
             v4 = a0->mUnk_20;
             v5 = 0;
-            v6 = v4[v1].mHeader;
             v7 = &v4[v1];
+            v6 = v7->mHeader;
             v8 = v6->mPaletteSize;
             if (v8 != 0) {
                 v9 = v6->mImageParam.mFormat == 2;

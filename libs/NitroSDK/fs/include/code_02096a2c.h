@@ -63,7 +63,7 @@ void func_020972e4(s32 a0);
 struct Unk02154a30 *func_02097328(void);
 struct Unk02154a30 *func_02097334(void);
 void func_02097508(void);
-s32 func_0209752c(void);
+void func_0209752c(void);
 void func_02097550(void);
 void func_020975ac(void);
 s32 func_02097624(u32 a0);

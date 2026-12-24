@@ -146,7 +146,6 @@ void func_020aaee8(s32 a0, struct Unk020aaee8Z *a1) {
     a1->mUnk_2c = v22;
 }
 
-// non-matching: frame, regs, order: 12 words differ (first +0x4)
 void func_020aadf8(s32 a0, struct Unk020aadf8Z *a1) {
     s32 v1;
     s32 v2;
@@ -155,21 +154,21 @@ void func_020aadf8(s32 a0, struct Unk020aadf8Z *a1) {
     s32 v5;
     s32 v6;
     u8 b0[48];
-    struct Unk020aadf8Y b48;
+    Vec3 b48;
     Vec3 b60;
 
     v1 = (s32) data_027c0b64->mUnk_214;
     func_020bd064((void *) v1, 0, &b48);
     func_020bd064((void *) v1, 1, &b60);
     v2 = func_02067ca0(0x1000, 0x1000);
-    v3 = (s32) (((s64) v2 * 0xb33 + 0x800) >> 12);
-    v4 = VEC_Distance(&b60, (Vec3 *) (&b48));
-    MTX_Scale43_(b0, v3, v3, (s32) (((s64) v4 * v2 + 0x800) >> 12));
+    v3 = MUL_FIXED12_ROUNDED_S64(v2, 0xb33);
+    v4 = VEC_Distance(&b60, &b48);
+    MTX_Scale43_(b0, v3, v3, MUL_FIXED12_ROUNDED_S64(v4, v2));
     MI_Copy48B((void *) (v1 + 0x20), a1);
     func_01ff810c(b0, a1, a1);
-    v5 = b48.mUnk_08;
-    v6 = b48.mUnk_04;
-    a1->mUnk_24 = b48.mUnk_00;
+    v5 = b48.z;
+    v6 = b48.y;
+    a1->mUnk_24 = b48.x;
     a1->mUnk_28 = v6;
     a1->mUnk_2c = v5;
 }

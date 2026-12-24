@@ -253,7 +253,6 @@ void func_020f67d8(struct Unk020f66a4 *a0, struct Unk020cbf5c *a1) {
     func_020f9bd4(0);
 }
 
-// non-matching: size, frame: 8 bytes smaller (0x12c vs 0x134); 25 words differ (first +0x8)
 void func_020f66a4(struct Unk020f66a4 *a0) {
     struct Unk0215a028 *v1;
     struct Unk020cbf5c *v2;
@@ -269,13 +268,8 @@ void func_020f66a4(struct Unk020f66a4 *a0) {
         return;
     }
     v3 = v2->mUnk_00;
-    if (v3 == 3) {
-        v7 = 1;
-    }
+    v7 = v3 == 3 ? 1 : 0;
     v4 = data_0214d624.mUnk_02;
-    if (v3 != 3) {
-        v7 = 0;
-    }
     v5 = v2->mUnk_08;
     v6 = (v4 & 2) != 0;
     if ((v5 & 2) == 0 && v6 != 0 && !v7) {
@@ -287,11 +281,11 @@ void func_020f66a4(struct Unk020f66a4 *a0) {
         func_020f4f18(a0->mUnk_1c);
     }
     func_020f67d8(a0, v2);
-    if (v2->mUnk_00 != 2) {
+    if (v2->mUnk_00 == 2) {
+        a0->mUnk_0c = 1;
         a0->mUnk_34 = 0;
-        return;
+        a0->mUnk_00 = 0;
+    } else {
+        a0->mUnk_34 = 0;
     }
-    a0->mUnk_0c = 1;
-    a0->mUnk_34 = 0;
-    a0->mUnk_00 = 0;
 }

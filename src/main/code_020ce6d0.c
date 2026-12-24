@@ -219,6 +219,10 @@ s32 func_020cec44(void) {
     return data_02159e38->mUnk_141c->mUnk_60.mUnk_24;
 }
 
+static inline struct Unk020ceb98 *func_020ceb98_inline2(s32 a0) {
+    return &data_02159e38->mUnk_141c->mUnk_248[a0];
+}
+
 static inline s32 func_020ceb98_inline(s32 a0, s32 a1) {
     s32 v1;
     s16 v2;
@@ -228,11 +232,11 @@ static inline s32 func_020ceb98_inline(s32 a0, s32 a1) {
     s8 v4;
 
     v1 = 0;
-    v3 = data_02159e38->mUnk_141c->mUnk_248;
     for (v2 = 0; v2 < 0xc8; v2++) {
-        v4 = v3[v2].mUnk_03;
-        v5 = v3[v2].mUnk_00;
-        v6 = v3[v2].mUnk_02;
+        v3 = func_020ceb98_inline2(v2);
+        v4 = v3->mUnk_03;
+        v5 = v3->mUnk_00;
+        v6 = v3->mUnk_02;
         if (v4 > 0 && v6 == a0 && v5 == a1) {
             v1 = v4;
             break;
@@ -241,8 +245,8 @@ static inline s32 func_020ceb98_inline(s32 a0, s32 a1) {
     return v1;
 }
 
-// non-matching: size, frame: push {r4, r5, r6, lr} vs push {r4, r5, r6, r7, lr} with sub sp #4; 12 bytes smaller (0xa0
-// vs 0xac); 27 words differ
+// non-matching: size: element address built from i * 4 at each pass vs a byte offset stepped by 4 beside the counter;
+// 4 bytes smaller (0xa8 vs 0xac)
 s32 func_020ceb98(void) {
     struct Unk020ce118 *v3;
     struct Unk020ce674 *v4;
@@ -279,18 +283,22 @@ s32 func_020ceb08(void) {
     return data_02159e38->mUnk_141c->mUnk_60.mUnk_29 != 0;
 }
 
-static inline void func_020ce8e0_inline(struct Unk020ce1d4 *a0, struct Unk020c8d14 *a1, u8 *a2, s32 a3, s32 a4) {
-    s16 v1;
+static inline void func_020ce8e0_inline2(struct Unk02131554 *a0, s16 a1, s16 a2) {
+    a0->mUnk_00 = a1;
+    a0->mUnk_02 = a2;
+}
+
+static inline void func_020ce8e0_inline(struct Unk020ce1d4 *a0, struct Unk020c8d14 *a1, const u8 *a2, s32 a3, s32 a4) {
+    s32 v1;
     volatile u16 b0;
 
     if (a1) {
-        a0->mUnk_00 = a1->mUnk_00;
-        a0->mUnk_04 = a1->mUnk_04;
+        *(struct Unk020c8d14 *) a0 = *a1;
     } else {
         b0 = 0;
         MIi_CpuClear16(b0, a0, 8);
     }
-    for (v1 = 0; v1 < 6; v1++) {
+    for (v1 = 0; v1 < 6; v1 = (s16) (v1 + 1)) {
         if (a2) {
             a0->mUnk_08[v1] = a2[v1];
         } else {
@@ -301,8 +309,8 @@ static inline void func_020ce8e0_inline(struct Unk020ce1d4 *a0, struct Unk020c8d
     a0->mUnk_0f = a4;
 }
 
-// non-matching: size: constant arguments folded away vs kept in r6 and tested; 44 bytes smaller (0x1fc vs 0x228); 31
-// words differ
+// non-matching: order: pool load of data_02131554 before the first cmp sl, r9 and bgt vs after them; ldrb of
+// [r6, r0] vs [r0]
 void func_020ce8e0(s32 a0) {
     struct Unk020ce118 *v1;
     struct Unk020ce72c *v3;
@@ -316,6 +324,7 @@ void func_020ce8e0(s32 a0) {
     struct Unk02131554 *v15;
     struct Unk020ce1d4 *v16;
     struct Unk02131554 b14;
+    enum { func_020ce8e0_enum } v17;
 
     v1 = data_02159e38->mUnk_141c;
     v3 = (struct Unk020ce72c *) v1->mUnk_04;
@@ -342,13 +351,13 @@ void func_020ce8e0(s32 a0) {
         }
         if (v10 > v9) {
             v14 = v9 + 1;
-            v15 = &data_02131554[v14];
             v16 = &v1->mUnk_568[v14];
+            v15 = &data_02131554[v14];
             for (; v14 <= v10; v14++, v15++, v16++) {
                 if (v14 < 0x14 && v15->mUnk_00 != -1 && v16->mUnk_0e == 0) {
-                    func_020ce8e0_inline(v16, 0, 0, 2, v14);
-                    b14.mUnk_00 = v15->mUnk_00;
-                    b14.mUnk_02 = v15->mUnk_02;
+                    v17 = 0;
+                    func_020ce8e0_inline(v16, (struct Unk020c8d14 *) v17, (u8 *) v17, 2, v14);
+                    func_020ce8e0_inline2(&b14, v15->mUnk_00, v15->mUnk_02);
                     func_020cf19c(&b14, 1);
                 }
             }

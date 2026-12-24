@@ -20,7 +20,7 @@ struct Unk0210309cT {
 };
 
 void func_02102570(s32 a0, s32 a1, s16 *a2, s16 *a3);
-s32 func_02102608(s32 a0, s32 a1);
+s32 func_02102608(s32 a0, s16 a1);
 void func_02102640(void);
 void func_021026b4(void);
 void func_02102704(void);
@@ -45,4 +45,4 @@ s32 func_02102fa4(s32 a0, s32 a1);
 s32 func_02102ff0(s32 a0, s32 a1);
 s32 func_0210303c(s32 a0, s32 a1);
 s32 func_0210306c(s32 a0, s32 a1);
-void func_0210309c(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8);
+void func_0210309c(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, u16 a6, s32 a7, s32 a8);

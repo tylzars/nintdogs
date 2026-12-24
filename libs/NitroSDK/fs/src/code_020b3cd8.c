@@ -380,7 +380,6 @@ void func_020b3dac(void) {
     data_02155624 = (s32) (((s64) v6 * 0x1b000 + 0x800) >> 12) + 0x3000;
 }
 
-// non-matching: frame: 10 words differ (first +0x4)
 void func_020b3cd8(void *a0, s32 a1, struct Unk020b3cd8Y *a2, s32 a3) {
     void *v1;
     s32 v2;

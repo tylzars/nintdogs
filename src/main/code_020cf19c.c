@@ -107,27 +107,26 @@ s32 func_020cfcd4(struct Unk020cf098 *a0, struct Unk020070b0 *a1, struct Unk0200
     return v2;
 }
 
-// non-matching: regs: r1 vs r2 for the multiplier; r2 vs r1 for the address of mUnk_6e; 13 words differ (first +0x48)
+static inline u16 func_020cfb98_inline(u32 a0, s32 a1) {
+    return (u32) ((u16) (a0 * 0x10dcd + 1) * a1) >> 0x10;
+}
+
 void func_020cfb98(struct Unk020cf098 *a0, struct Unk020070b0 *a1, struct Unk020070b0B *a2) {
     struct Unk020cd6bc *v1;
     u16 v2;
-    s8 *v3;
-    s32 v4;
     u64 v5;
     OwnerInfo b0;
 
     v1 = &a0->mUnk_848;
     if (func_020cd6bc(v1) != 0) {
         if (func_020ccf24(v1, a1, a2) != 0) {
-            v2 = (u32) ((u32) OS_GetTick() * 0x10dcd + 1 << 0x10) >> 0x1f;
+            v2 = func_020cfb98_inline(OS_GetTick(), 2);
             a0->mUnk_6e = 1;
             a0->mUnk_6f = v2 + 3;
         } else {
-            v3 = &a0->mUnk_6e;
-            *v3 = a0->mUnk_6e + 1;
-            v4 = a0->mUnk_6f;
-            if (a0->mUnk_6e >= v4) {
-                *v3 = v4;
+            a0->mUnk_6e = a0->mUnk_6e + 1;
+            if (a0->mUnk_6e >= a0->mUnk_6f) {
+                a0->mUnk_6e = a0->mUnk_6f;
             }
         }
     } else {
@@ -303,12 +302,14 @@ s32 func_020cf6d4(void) {
     return v1;
 }
 
-// non-matching: regs, order: ldrsh after the two ldrsb tests vs before them; 15 words differ (first +0x34)
 s32 func_020cf600(void) {
     s32 v3;
     s32 v4;
     s16 v2;
     s32 v1;
+    s8 v6;
+    s8 v7;
+    s16 v9;
     struct Unk020ceb98 *v5;
     struct Unk020ce118 *v8;
 
@@ -317,11 +318,14 @@ s32 func_020cf600(void) {
     v4 = 0x89;
     for (v2 = 0; v2 < 0xc8; v2++) {
         v5 = &data_02159e38->mUnk_141c->mUnk_248[v2];
-        if (v5->mUnk_03 > 0 && v5->mUnk_02 == 0 && func_020a6b10(v5->mUnk_00) == 5) {
-            if (v4 > v5->mUnk_00) {
-                v4 = v5->mUnk_00;
+        v6 = v5->mUnk_03;
+        v9 = v5->mUnk_00;
+        v7 = v5->mUnk_02;
+        if (v6 > 0 && v7 == 0 && func_020a6b10(v9) == 5) {
+            if (v4 > v9) {
+                v4 = v9;
             }
-            if (v3 == v5->mUnk_00) {
+            if (v3 == v9) {
                 v1 = 1;
                 break;
             }
@@ -339,17 +343,17 @@ s32 func_020cf600(void) {
 static inline s32 func_020cf588_inline(s32 a0, s32 a1) {
     s32 v1;
     s16 v2;
-    struct Unk020ceb98 *v3;
     s16 v5;
     s8 v6;
     s8 v4;
+    struct Unk020ceb98 *v7;
 
     v1 = 0;
-    v3 = data_02159e38->mUnk_141c->mUnk_248;
     for (v2 = 0; v2 < 0xc8; v2++) {
-        v4 = v3[v2].mUnk_03;
-        v5 = v3[v2].mUnk_00;
-        v6 = v3[v2].mUnk_02;
+        v7 = &data_02159e38->mUnk_141c->mUnk_248[v2];
+        v4 = v7->mUnk_03;
+        v5 = data_02159e38->mUnk_141c->mUnk_248[v2].mUnk_00;
+        v6 = v7->mUnk_02;
         if (v4 > 0 && v6 == a0 && v5 == a1) {
             v1 = v4;
             break;
@@ -358,23 +362,27 @@ static inline s32 func_020cf588_inline(s32 a0, s32 a1) {
     return v1;
 }
 
-// non-matching: size, frame: push {r4, r5, lr} with sub sp #4 vs push {r4, r5, r6, lr}; 4 bytes larger (0x7c vs 0x78);
-// 16 words differ
+// non-matching: regs, order: stepped element pointer and lsl #2 for the ldrsh vs add of a stepped offset to the array
+// address; 13 words differ (first +0x14)
 s32 func_020cf588(s32 a0, s32 a1) {
     return func_020cf588_inline(a0, a1);
 }
 
-// non-matching: regs, order: ldrsb at +0x2c vs ldrsb, ldrsh and ldrsb before the first cmp; 8 words differ (first
-// +0x28)
 s32 func_020cf504(void) {
     s32 v1;
+    s8 v6;
+    s8 v7;
+    s16 v9;
     s16 v2;
     struct Unk020ceb98 *v3;
 
     v1 = 0;
     for (v2 = 0; v2 < 0xc8; v2++) {
         v3 = &data_02159e38->mUnk_141c->mUnk_248[v2];
-        if (v3->mUnk_03 > 0 && v3->mUnk_02 == 0 && func_020a6b10(v3->mUnk_00) == 5) {
+        v6 = v3->mUnk_03;
+        v9 = v3->mUnk_00;
+        v7 = v3->mUnk_02;
+        if (v6 > 0 && v7 == 0 && func_020a6b10(v9) == 5) {
             v1 = 1;
             break;
         }
@@ -386,7 +394,7 @@ void *func_020cf4e4(s32 a0) {
     return &data_02159e38->mUnk_141c->mUnk_248[a0];
 }
 
-static inline void func_020cf19c_inline(struct Unk020ceb98 *a0, s16 a1, s8 a2, s8 a3) {
+static inline void func_020cf19c_inline(struct Unk020ceb98 *a0, s16 a1, s32 a2, s8 a3) {
     a0->mUnk_00 = a1;
     a0->mUnk_02 = a2;
     a0->mUnk_03 = a3;
@@ -404,7 +412,8 @@ static inline void func_020cf19c_inline(struct Unk020ceb98 *a0, s16 a1, s8 a2, s
     }
 }
 
-// non-matching: size: one swpb vs two swpb after ldrsb at +0xd8; 20 bytes smaller (0x334 vs 0x348); 52 words differ
+// non-matching: regs, order: stepped element pointer and lsl #2 for the ldrsh in both inlined loops vs add of a stepped
+// offset to the array address; 36 words differ (first +0x200)
 void func_020cf19c(void *a0, s32 a1) {
     struct Unk02131554 *v5;
     s32 v1;

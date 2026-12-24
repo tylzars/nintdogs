@@ -57,7 +57,7 @@ extern u8 data_02145058[];
 
 void func_020fadd4(void);
 void func_020fb008(void);
-s32 func_020fb044(s32 a0);
+void func_020fb044(s32 a0);
 void func_020fb108(struct Unk0215a008 *a0);
 void func_020fb160(s32 *a0);
 void func_020fb200(void);

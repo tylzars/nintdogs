@@ -220,7 +220,6 @@ void func_020c39f8(struct Unk020a7400 *a0) {
                   (s32(*)()) func_020c3b60, (s32(*)()) func_020c3b54);
 }
 
-// non-matching: order: 4 words differ (first +0x98)
 void func_020c38e4(struct Unk020a7400 *a0) {
     s32 v1;
     struct Unk0210c990 *v2;
@@ -233,10 +232,10 @@ void func_020c38e4(struct Unk020a7400 *a0) {
     switch (v1) {
         case 1:
             func_020c39f8(a0);
-            return;
+            break;
         case 2:
             func_020b27dc(a0);
-            return;
+            break;
         case 3:
             v2 = (struct Unk0210c990 *) a0->mUnk_214;
             v3 = v2->mUnk_00;
@@ -248,10 +247,10 @@ void func_020c38e4(struct Unk020a7400 *a0) {
             v5 = v4->mUnk_98;
             v6 = v4->mUnk_94;
             func_0208b7b0(&a0->mUnk_190, (s16) v2->mUnk_08, v6 * v6 + v5 * v5);
-            return;
+            break;
         case 0:
         default:
-            return;
+            break;
     }
 }
 

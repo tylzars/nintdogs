@@ -265,28 +265,24 @@ void func_02101258(struct Unk020ffcb4 *a0, struct Unk02101258B *a1, struct Unk02
     func_020f1a44(0, data_02159eb4->mUnk_232c, a1->mUnk_04, a1->mUnk_1a, &b8, 7);
 }
 
-// non-matching: regs, sched: 11 words differ (first +0x1c)
 void func_021010b8(struct Unk020ffcb4 *a0, s32 a1) {
     s32 v1;
     struct Unk02100c38 *v2;
     s32 v3;
-    struct Unk02100c38 *v4;
     s32 v5;
-    s32 v6;
     s32 v7;
-    s32 v8;
     s32 v9;
     s32 v10;
+    struct Unk02100c38 *v4;
     struct Unk02101258B b0;
 
     v1 = a0->mUnk_74;
     v2 = 0;
     v3 = 0;
-    v4 = a0->mUnk_94 + v1 - 1;
+    v4 = &a0->mUnk_94[v1] - 1;
     v5 = -1;
-    v6 = v1 - 1;
     do {
-        v7 = v6 + v3;
+        v7 = (v1 - 1) + v3;
         if (v7 >= 0 && v7 < a0->mUnk_04) {
             v2 = v4;
             if (v4->mUnk_02 == a1) {
@@ -300,8 +296,7 @@ void func_021010b8(struct Unk020ffcb4 *a0, s32 a1) {
     if (v5 == -1) {
         return;
     }
-    v8 = a0->mUnk_7c + v5;
-    v9 = v8 % 5;
+    v9 = (a0->mUnk_7c + v5) % 5;
     func_021013cc(&b0, v9);
     func_02101258(a0, &b0, v2);
     func_02103240(2, v9 + data_02131654[a0->mUnk_14], func_02103268(2, 0x28));

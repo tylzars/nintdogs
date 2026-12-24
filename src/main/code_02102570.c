@@ -12,8 +12,7 @@
 #include "main/code_0209e17c.h"
 #include "main/code_020fbab8.h"
 
-// non-matching: order: 5 words differ (first +0x80)
-void func_0210309c(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8) {
+void func_0210309c(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, u16 a6, s32 a7, s32 a8) {
     struct Unk0210309cX *v1;
     struct Unk0210309cZ *v2;
     struct Unk02102c34X *v3;
@@ -469,8 +468,7 @@ void func_02102640(void) {
     } while (v1 < 4);
 }
 
-// non-matching: size: 8 bytes larger (0x40 vs 0x38); 4 words differ (first +0x0)
-s32 func_02102608(s32 a0, s32 a1) {
+s32 func_02102608(s32 a0, s16 a1) {
     s32 v1;
     struct Unk020fbf44B *v2;
 

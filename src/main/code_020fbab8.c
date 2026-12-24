@@ -111,20 +111,18 @@ s32 func_020fc3f4(struct Unk020fc3f4 *a0, struct Unk0207d42cB **a1, s32 a2) {
     return ArchiveUnload(v2);
 }
 
-// non-matching: regs, order: ldr r5 at +0x30 and ldr r4 at +0x34 vs r4 and r5; lsl of r5 then r4 from +0x48 vs r4 then
-// r5
 void func_020fc27c(s32 a0, s32 a1, s32 a2, s32 a3) {
     struct Unk020070b0B *v5;
-    u16 v2;
     u16 v3;
+    u16 v2;
     u32 v1;
     u16 v4;
 
     v5 = &data_0214d750->mUnk_2c;
     v1 = (((u32) v5->mUnk_00 % 12) << 16) / 12;
-    v2 = (((u32) v5->mUnk_04 << 16) / 60);
     v3 = (((u32) v5->mUnk_08 << 16) / 60);
-    v4 = v1 + v2 / 12;
+    v2 = (((u32) v5->mUnk_04 << 16) / 60);
+    v4 = v2 / 12 + v1;
     if (a1 != 0xffff) {
         func_0210309c(a0, a1, -0x20, -0x20, 0x1000, 0x1000, v4, 0x1f, 1);
     }
@@ -324,7 +322,6 @@ void func_020fbc5c(void) {
     data_0215a008->mUnk_19c = 1;
 }
 
-// non-matching: regs, sched: 8 words differ (first +0x94)
 void func_020fbab8(s32 a0, struct Unk020fb66c *a1) {
     NNSG2dBinaryFileHeader *v1;
     NNSG2dBinaryFileHeader *v2;
@@ -344,8 +341,8 @@ void func_020fbab8(s32 a0, struct Unk020fb66c *a1) {
     func_0210334c(0, v3);
     func_021032f0(0, v4);
     v5 = func_020dc900();
-    v6 = (u16) data_02159e94->mUnk_56;
     v7 = data_02159e74->mUnk_04->mUnk_02;
+    v6 = (u16) data_02159e94->mUnk_56;
     func_020ecdcc(&a1->mUnk_04, 0, 0, 0x17, 2, 0xa, 1, 0);
     func_020ecdcc(&a1->mUnk_2c, 0, 0xa, 0x1b, 2, (u16) (v5 >> 0xc), 0, 0);
     v8 = v7 + 0x3b;

@@ -279,15 +279,15 @@ s32 func_020e6cb4(struct Unk020e67e4 *a0) {
     return (s16) (v1 / 3);
 }
 
-// non-matching: size: 4 bytes smaller (0xc8 vs 0xcc); 14 words differ (first +0x8)
-s32 func_020e6be8(struct Unk020d9b88 *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
+s32 func_020e6be8(struct Unk020d9b88 *a0, s32 a1, s32 a2, s32 a3, s16 a4) {
+    s16 v4;
     struct Unk020e3708B *v1;
     s16 v2;
     s32 v3;
-    s16 v4;
     s32 v5;
 
-    v1 = &a0->mUnk_18[3];
+    v1 = a0->mUnk_18;
+    v1 += 3;
     v2 = 1;
     v3 = 0;
     v4 = 3;

@@ -6,8 +6,8 @@ struct Unk020ae7b8Z;
 struct Unk020aef68;
 
 struct Unk020ae7b8Z {
-    /* 00 */ Vec3 mUnk_00[12];
-    /* 90 */ Vec3 mUnk_90[9];
+    /* 00 */ Vec3 mUnk_00[11];
+    /* 84 */ Vec3 mUnk_84[10];
 };
 
 extern s32 data_0213ebb8[];

@@ -23,7 +23,7 @@ struct Unk020f66a4 {
     /* 24 */ s32 mUnk_24;
     /* 28 */ s32 mUnk_28[3];
     /* 34 */ s32 mUnk_34;
-    /* 38 */ u16 mUnk_38;
+    /* 38 */ s16 mUnk_38;
 };
 
 struct Unk020fa374 {
