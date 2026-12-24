@@ -11,14 +11,14 @@ static inline void func_020327bc_inline(Vec3 *v, s32 x, s32 y, s32 z) {
     v->z = z;
 }
 
-void func_020327bc(struct Unk02051444 *a0, Vec3 *a1, s32 a2) {
+void func_020327bc(struct Unk02027f7c *a0, Vec3 *a1, s32 a2) {
     switch (a2) {
         case 0: {
             MtxFx43 m;
             Vec3 b0;
             Vec3 b1;
 
-            func_020271d8((s32) a0, &m, 0xc);
+            func_020271d8(a0, &m, 0xc);
             func_01ff810c(&m, &a0->mUnk_1e0, &m);
             b0.x = m.mRows[0].x;
             b0.y = m.mRows[0].y;
@@ -37,7 +37,7 @@ void func_020327bc(struct Unk02051444 *a0, Vec3 *a1, s32 a2) {
             Vec3 b0;
             Vec3 b1;
 
-            func_020271d8((s32) a0, &m, 0xc);
+            func_020271d8(a0, &m, 0xc);
             func_01ff810c(&m, &a0->mUnk_1e0, &m);
             b0.x = m.mRows[0].x;
             b0.y = m.mRows[0].y;
@@ -55,11 +55,11 @@ void func_020327bc(struct Unk02051444 *a0, Vec3 *a1, s32 a2) {
             s32 v = (s32) (((s64) a0->mUnk_9e8->mUnk_08 * 0xe6a + 0x800) >> 12);
             Vec3 b;
 
-            *a1 = a0->mUnk_2dc;
-            b = a0->mUnk_18c;
+            *a1 = a0->mUnk_2dcB;
+            b = *(Vec3 *) &a0->mUnk_18c;
             func_01ff832c(v >> 1, &b, a1, a1);
             if (func_02051444(a0)) {
-                b = a0->mUnk_1a4;
+                b = *(Vec3 *) &a0->mUnk_1a4;
                 func_01ff832c(-(v >> 3), &b, a1, a1);
             }
             a1->y += v;
@@ -69,11 +69,11 @@ void func_020327bc(struct Unk02051444 *a0, Vec3 *a1, s32 a2) {
             s32 v = (s32) (((s64) a0->mUnk_9e8->mUnk_08 * 0xe6a + 0x800) >> 12);
             Vec3 b;
 
-            *a1 = a0->mUnk_2dc;
-            b = a0->mUnk_18c;
+            *a1 = a0->mUnk_2dcB;
+            b = *(Vec3 *) &a0->mUnk_18c;
             func_01ff832c(-(v >> 1), &b, a1, a1);
             if (func_02051444(a0)) {
-                b = a0->mUnk_1a4;
+                b = *(Vec3 *) &a0->mUnk_1a4;
                 func_01ff832c(-(v >> 3), &b, a1, a1);
             }
             a1->y += v;
@@ -85,7 +85,7 @@ void func_020327bc(struct Unk02051444 *a0, Vec3 *a1, s32 a2) {
             Vec3 b1;
             Vec3 b2;
 
-            func_020271d8((s32) a0, &m, 0xc);
+            func_020271d8(a0, &m, 0xc);
             func_01ff810c(&m, &a0->mUnk_1e0, &m);
             b0.x = m.mRows[0].x;
             b0.y = m.mRows[0].y;
@@ -108,7 +108,7 @@ void func_020327bc(struct Unk02051444 *a0, Vec3 *a1, s32 a2) {
             Vec3 b1;
             Vec3 b2;
 
-            func_020271d8((s32) a0, &m, 0xc);
+            func_020271d8(a0, &m, 0xc);
             func_01ff810c(&m, &a0->mUnk_1e0, &m);
             b0.x = m.mRows[0].x;
             b0.y = m.mRows[0].y;
@@ -130,13 +130,13 @@ void func_020327bc(struct Unk02051444 *a0, Vec3 *a1, s32 a2) {
             Vec3 b;
 
             *a1 = a0->mUnk_2d0;
-            b = a0->mUnk_18c;
+            b = *(Vec3 *) &a0->mUnk_18c;
             func_01ff832c(v >> 1, &b, a1, a1);
             if (func_02051444(a0)) {
-                b = a0->mUnk_1a4;
+                b = *(Vec3 *) &a0->mUnk_1a4;
                 func_01ff832c(-(v >> 2), &b, a1, a1);
             }
-            b = a0->mUnk_1a4;
+            b = *(Vec3 *) &a0->mUnk_1a4;
             func_01ff832c(-(v >> 1), &b, a1, a1);
             a1->y += v;
             break;
@@ -146,13 +146,13 @@ void func_020327bc(struct Unk02051444 *a0, Vec3 *a1, s32 a2) {
             Vec3 b;
 
             *a1 = a0->mUnk_2d0;
-            b = a0->mUnk_18c;
+            b = *(Vec3 *) &a0->mUnk_18c;
             func_01ff832c(-(v >> 1), &b, a1, a1);
             if (func_02051444(a0)) {
-                b = a0->mUnk_1a4;
+                b = *(Vec3 *) &a0->mUnk_1a4;
                 func_01ff832c(-(v >> 2), &b, a1, a1);
             }
-            b = a0->mUnk_1a4;
+            b = *(Vec3 *) &a0->mUnk_1a4;
             func_01ff832c(-(v >> 1), &b, a1, a1);
             a1->y += v;
             break;
@@ -163,7 +163,7 @@ void func_020327bc(struct Unk02051444 *a0, Vec3 *a1, s32 a2) {
             Vec3 b1;
             Vec3 b2;
 
-            func_020271d8((s32) a0, &m, 0xb);
+            func_020271d8(a0, &m, 0xb);
             func_01ff810c(&m, &a0->mUnk_1e0, &m);
             b0.x = m.mRows[0].x;
             b0.y = m.mRows[0].y;
@@ -186,7 +186,7 @@ void func_020327bc(struct Unk02051444 *a0, Vec3 *a1, s32 a2) {
             Vec3 b1;
             Vec3 b2;
 
-            func_020271d8((s32) a0, &m, 0xb);
+            func_020271d8(a0, &m, 0xb);
             func_01ff810c(&m, &a0->mUnk_1e0, &m);
             b0.x = m.mRows[0].x;
             b0.y = m.mRows[0].y;
@@ -208,7 +208,7 @@ void func_020327bc(struct Unk02051444 *a0, Vec3 *a1, s32 a2) {
             Vec3 b0;
             Vec3 b1;
 
-            func_020271d8((s32) a0, &m, 0x12);
+            func_020271d8(a0, &m, 0x12);
             func_01ff810c(&m, &a0->mUnk_1e0, &m);
             b0.x = m.mRows[0].x;
             b0.y = m.mRows[0].y;
@@ -227,7 +227,7 @@ void func_020327bc(struct Unk02051444 *a0, Vec3 *a1, s32 a2) {
             Vec3 b1;
             Vec3 b2;
 
-            func_020271d8((s32) a0, &m, 0x12);
+            func_020271d8(a0, &m, 0x12);
             func_01ff810c(&m, &a0->mUnk_1e0, &m);
             b0.x = m.mRows[0].x;
             b0.y = m.mRows[0].y;
@@ -255,7 +255,7 @@ void func_020327bc(struct Unk02051444 *a0, Vec3 *a1, s32 a2) {
             Vec3 b1;
             Vec3 b2;
 
-            func_020271d8((s32) a0, &m, 0x12);
+            func_020271d8(a0, &m, 0x12);
             func_01ff810c(&m, &a0->mUnk_1e0, &m);
             b0.x = m.mRows[0].x;
             b0.y = m.mRows[0].y;
@@ -283,7 +283,7 @@ void func_020327bc(struct Unk02051444 *a0, Vec3 *a1, s32 a2) {
             Vec3 b1;
             Vec3 b2;
 
-            func_020271d8((s32) a0, &m, 0x12);
+            func_020271d8(a0, &m, 0x12);
             func_01ff810c(&m, &a0->mUnk_1e0, &m);
             b0.x = m.mRows[0].x;
             b0.y = m.mRows[0].y;
@@ -306,7 +306,7 @@ void func_020327bc(struct Unk02051444 *a0, Vec3 *a1, s32 a2) {
             Vec3 b1;
             Vec3 b2;
 
-            func_020271d8((s32) a0, &m, 0x12);
+            func_020271d8(a0, &m, 0x12);
             func_01ff810c(&m, &a0->mUnk_1e0, &m);
             b0.x = m.mRows[0].x;
             b0.y = m.mRows[0].y;
@@ -329,7 +329,7 @@ void func_020327bc(struct Unk02051444 *a0, Vec3 *a1, s32 a2) {
             Vec3 b1;
             Vec3 b2;
 
-            func_020271d8((s32) a0, &m, 0x12);
+            func_020271d8(a0, &m, 0x12);
             func_01ff810c(&m, &a0->mUnk_1e0, &m);
             b0.x = m.mRows[0].x;
             b0.y = m.mRows[0].y;
@@ -352,7 +352,7 @@ void func_020327bc(struct Unk02051444 *a0, Vec3 *a1, s32 a2) {
             Vec3 b1;
             Vec3 b2;
 
-            func_020271d8((s32) a0, &m, 0x12);
+            func_020271d8(a0, &m, 0x12);
             func_01ff810c(&m, &a0->mUnk_1e0, &m);
             b0.x = m.mRows[0].x;
             b0.y = m.mRows[0].y;
@@ -375,7 +375,7 @@ void func_020327bc(struct Unk02051444 *a0, Vec3 *a1, s32 a2) {
             Vec3 b1;
             Vec3 b2;
 
-            func_020271d8((s32) a0, &m, 0x12);
+            func_020271d8(a0, &m, 0x12);
             func_01ff810c(&m, &a0->mUnk_1e0, &m);
             b0.x = m.mRows[0].x;
             b0.y = m.mRows[0].y;
@@ -398,7 +398,7 @@ void func_020327bc(struct Unk02051444 *a0, Vec3 *a1, s32 a2) {
             Vec3 b1;
             Vec3 b2;
 
-            func_020271d8((s32) a0, &m, 0x12);
+            func_020271d8(a0, &m, 0x12);
             func_01ff810c(&m, &a0->mUnk_1e0, &m);
             b0.x = m.mRows[0].x;
             b0.y = m.mRows[0].y;
@@ -420,10 +420,10 @@ void func_020327bc(struct Unk02051444 *a0, Vec3 *a1, s32 a2) {
             MtxFx43 m;
             Vec3 b;
 
-            func_020271d8((s32) a0, &m, 0x15);
+            func_020271d8(a0, &m, 0x15);
             func_01ff810c(&m, &a0->mUnk_1e0, &m);
             func_020327bc_inline(a1, m.mRows[3].x, m.mRows[3].y, m.mRows[3].z);
-            b = a0->mUnk_18c;
+            b = *(Vec3 *) &a0->mUnk_18c;
             func_01ff832c(v >> 1, &b, a1, a1);
             a1->y += v;
             break;
@@ -433,10 +433,10 @@ void func_020327bc(struct Unk02051444 *a0, Vec3 *a1, s32 a2) {
             MtxFx43 m;
             Vec3 b;
 
-            func_020271d8((s32) a0, &m, 0x19);
+            func_020271d8(a0, &m, 0x19);
             func_01ff810c(&m, &a0->mUnk_1e0, &m);
             func_020327bc_inline(a1, m.mRows[3].x, m.mRows[3].y, m.mRows[3].z);
-            b = a0->mUnk_18c;
+            b = *(Vec3 *) &a0->mUnk_18c;
             func_01ff832c(-(v >> 1), &b, a1, a1);
             a1->y += v;
             break;
@@ -447,7 +447,7 @@ void func_020327bc(struct Unk02051444 *a0, Vec3 *a1, s32 a2) {
             Vec3 b1;
             Vec3 b2;
 
-            func_020271d8((s32) a0, &m, 0x15);
+            func_020271d8(a0, &m, 0x15);
             func_01ff810c(&m, &a0->mUnk_1e0, &m);
             b0.x = m.mRows[0].x;
             b0.y = m.mRows[0].y;
@@ -470,7 +470,7 @@ void func_020327bc(struct Unk02051444 *a0, Vec3 *a1, s32 a2) {
             Vec3 b1;
             Vec3 b2;
 
-            func_020271d8((s32) a0, &m, 0x19);
+            func_020271d8(a0, &m, 0x19);
             func_01ff810c(&m, &a0->mUnk_1e0, &m);
             b0.x = m.mRows[0].x;
             b0.y = m.mRows[0].y;

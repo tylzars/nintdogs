@@ -224,8 +224,7 @@ void func_02009688(struct Unk02027b28 *a0) {
                     b24.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
                     b24.y = NNS_G3dGlb.mCameraMtx.mRows[1].z;
                     b24.z = NNS_G3dGlb.mCameraMtx.mRows[2].z;
-                    v2 = func_02067ca0(((struct Unk020a5fcc *) func_020a5fcc())->mUnk_30.mUnk_18.mUnk_24,
-                                       ((struct Unk020a5fcc *) func_020a5fcc())->mUnk_30.mUnk_18.mUnk_26);
+                    v2 = func_02067ca0(func_020a5fcc()->mUnk_6c, func_020a5fcc()->mUnk_6e);
                     v5 = -a0->mUnk_8a8[i].z;
                     v3 = (s32) (((s64) v5 * v2 + 0x800) >> 12);
                     v4 = (s32) (((s64) v3 * 0x2b + 0x800) >> 12);

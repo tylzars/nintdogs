@@ -96,7 +96,7 @@ void func_ov005_0216231c(void) {
     s32 v24;
     struct Unkov005_0216231c *v27;
     struct Unkov005_0216231cC *v28;
-    struct Unk020a5fcc *v29;
+    struct Unk021555f4 *v29;
     s32 v30;
     s64 v31;
     s32 v32;
@@ -192,9 +192,8 @@ void func_ov005_0216231c(void) {
     v28->mUnk_18 = b12.x;
     v28->mUnk_1c = b12.y;
     v28->mUnk_20 = b12.z;
-    v29 = (struct Unk020a5fcc *) func_020a5fcc();
-    v30 = func_02067ca0((s16) v29->mUnk_30.mUnk_18.mUnk_24,
-                        (s16) ((struct Unk020a5fcc *) func_020a5fcc())->mUnk_30.mUnk_18.mUnk_26);
+    v29 = func_020a5fcc();
+    v30 = func_02067ca0(v29->mUnk_6c, func_020a5fcc()->mUnk_6e);
     v31 = (s64) v30 * 0xd72;
     v32 = (v31 + 0x800) >> 12;
     v33 = data_ov005_02165fa4->mUnk_84;
@@ -241,7 +240,7 @@ void func_ov005_02161dec(void *a0, s32 a1, Vec3 *a2) {
     switch (a1) {
         case 0:
             v1 = func_02028120(a0);
-            func_020271a8((s32) a0, &b0, 0xb);
+            func_020271a8(a0, &b0, 0xb);
             func_ov005_02161dec_inline(a2, ((s32 *) &b0)[9], ((s32 *) &b0)[10], ((s32 *) &b0)[11]);
             b48.x = ((s32 *) &b0)[0];
             b48.y = ((s32 *) &b0)[1];
@@ -250,7 +249,7 @@ void func_ov005_02161dec(void *a0, s32 a1, Vec3 *a2) {
             return;
         case 1:
             v1 = func_02028120(a0);
-            func_020271a8((s32) a0, &b60, 0xb);
+            func_020271a8(a0, &b60, 0xb);
             func_ov005_02161dec_inline(a2, ((s32 *) &b60)[9], ((s32 *) &b60)[10], ((s32 *) &b60)[11]);
             b108.x = ((s32 *) &b60)[0];
             b108.y = ((s32 *) &b60)[1];

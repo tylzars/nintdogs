@@ -505,7 +505,7 @@ void func_0210bd2c(struct Unk021249c8 *a0) {
     v17->z = 0;
     a0->mUnk_8c.mUnk_28 += v1->mUnk_00->mUnk_00;
     if (v1->mUnk_10 != 0 && v1->mUnk_14 != 0 && (v3 = v1->mUnk_04) > 0) {
-        b48 = *(MtxFx43 *) a0->mUnk_3c;
+        b48 = a0->mUnk_3c;
         {
             s32 b96[11] = {0x52, 0xa4, 0x148, 0x1ec, 0x23e, 0x290, 0x2e2, 0x334, 0x334, 0x334, 0x334};
 

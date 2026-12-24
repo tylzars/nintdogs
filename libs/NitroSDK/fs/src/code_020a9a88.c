@@ -108,7 +108,7 @@ void func_020aa380(struct Unk021249c8 *a0) {
     Vec3 b12;
     Vec3 b24;
     u8 b36[48];
-    u8 b84[48];
+    MtxFx43 b84;
     u8 b132[48];
 
     v1 = (struct Unk020bcfb0 *) a0->mUnk_214;
@@ -129,10 +129,10 @@ void func_020aa380(struct Unk021249c8 *a0) {
             v13 = v14;
         }
         MTX_RotX43_(b36, data_02124e64[(v11 >> 4) << 1], data_02124e64[((v11 >> 4) << 1) + 1]);
-        MTX_RotY43_(b84, data_02124e64[(v14 >> 4) << 1], data_02124e64[((v14 >> 4) << 1) + 1]);
+        MTX_RotY43_(&b84, data_02124e64[(v14 >> 4) << 1], data_02124e64[((v14 >> 4) << 1) + 1]);
         MTX_RotZ43_(b132, data_02124e64[((u16) v13 >> 4) << 1], data_02124e64[(((u16) v13 >> 4) << 1) + 1]);
         v2 = &(&v1->mUnk_20)[v3];
-        func_01ff810c(b36, b84, v2);
+        func_01ff810c(b36, &b84, v2);
         func_01ff810c(b132, v2, v2);
     }
 }

@@ -794,10 +794,10 @@ void func_0211576c(struct Unk021153a0 *a0) {
     if (v4 == 0xc) {
         func_02027644(v2, (struct Unk02027644X *) &b0[0]);
     }
-    func_02027168((s32) v2, (struct Unk02027168 *) v1->mUnk_3c, v4);
-    func_0211576c_inline(&b0[1], v1->mUnk_3c[0].x, v1->mUnk_3c[0].y, v1->mUnk_3c[0].z);
-    func_0211576c_inline(&b0[2], v1->mUnk_3c[1].x, v1->mUnk_3c[1].y, v1->mUnk_3c[1].z);
-    func_0211576c_inline(&b0[3], v1->mUnk_3c[2].x, v1->mUnk_3c[2].y, v1->mUnk_3c[2].z);
+    func_02027168(v2, &v1->mUnk_3c, v4);
+    func_0211576c_inline(&b0[1], v1->mUnk_3c.mRows[0].x, v1->mUnk_3c.mRows[0].y, v1->mUnk_3c.mRows[0].z);
+    func_0211576c_inline(&b0[2], v1->mUnk_3c.mRows[1].x, v1->mUnk_3c.mRows[1].y, v1->mUnk_3c.mRows[1].z);
+    func_0211576c_inline(&b0[3], v1->mUnk_3c.mRows[2].x, v1->mUnk_3c.mRows[2].y, v1->mUnk_3c.mRows[2].z);
     v7 = v3->mUnk_01;
     if (v7 == 0) {
         v1->mUnk_24 = v6;
@@ -999,7 +999,7 @@ void func_02115084(Vec3 *a0, void *a1, s32 a2) {
     v3 = func_02028120(a1);
     v4 = &data_02132514[a2];
     func_0202761c(a1, &b0[0]);
-    func_02027168((s32) a1, (struct Unk02027168 *) (&b80), 0xb);
+    func_02027168(a1, &b80, 0xb);
     func_0211576c_inline(&b0[1], b80.mRows[0].x, b80.mRows[0].y, b80.mRows[0].z);
     func_0211576c_inline(&b0[2], b80.mRows[1].x, b80.mRows[1].y, b80.mRows[1].z);
     func_0211576c_inline(&b0[3], b80.mRows[2].x, b80.mRows[2].y, b80.mRows[2].z);

@@ -347,8 +347,8 @@ void func_ov005_0215ce94(struct Unkov005_0215ce94 *a0) {
         if (func_ov005_0215ce94_inline2(v4) != 0 && (v3->mUnk_82.mUnk_02 & 1) != 0) {
             v9 = func_ov005_0215ce94_inline(v4);
             if (v9 && func_ov005_02165308(v9, &b40) != 0) {
-                func_020271a8((s32) a0, &b64, 2);
-                func_020271a8((s32) a0, &b112, 4);
+                func_020271a8((struct Unk02027f7c *) a0, &b64, 2);
+                func_020271a8((struct Unk02027f7c *) a0, &b112, 4);
                 func_ov005_0215d77c_inline(&b160, b64.mRows[3].x, b64.mRows[3].y, b64.mRows[3].z);
                 func_ov005_0215d77c_inline(&b172, b112.mRows[3].x, b112.mRows[3].y, b112.mRows[3].z);
                 v14 = data_02159e94;

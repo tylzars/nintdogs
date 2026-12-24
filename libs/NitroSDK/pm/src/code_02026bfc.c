@@ -247,46 +247,46 @@ s32 func_020273e0(struct Unk020273e0 *a0) {
     return data_0213aa1c[v2].mUnk_12;
 }
 
-void func_020271d8(s32 a0, void *a1, s32 a2) {
+void func_020271d8(struct Unk02027f7c *a0, MtxFx43 *a1, s32 a2) {
     switch (a2) {
         case 0x11:
-            MI_Copy48B((void *) (a0 + 0x52c), a1);
+            MI_Copy48B(&a0->mUnk_52c, a1);
             return;
         case 0xc:
-            MI_Copy48B((void *) (a0 + 0x4fc), a1);
+            MI_Copy48B(&a0->mUnk_4fc, a1);
             return;
         case 0xb:
-            MI_Copy48B((void *) (a0 + 0x4cc), a1);
+            MI_Copy48B(&a0->mUnk_4cc, a1);
             return;
         case 0xa:
-            MI_Copy48B((void *) (a0 + 0x49c), a1);
+            MI_Copy48B(&a0->mUnk_49c, a1);
             return;
         case 0x12:
-            MI_Copy48B((void *) (a0 + 0x55c), a1);
+            MI_Copy48B(&a0->mUnk_55c, a1);
             return;
         case 2:
-            MI_Copy48B((void *) (a0 + 0x64c), a1);
+            MI_Copy48B(&a0->mUnk_64c, a1);
             return;
         case 3:
-            MI_Copy48B((void *) (a0 + 0x6ac), a1);
+            MI_Copy48B(&a0->mUnk_6ac, a1);
             return;
         case 4:
-            MI_Copy48B((void *) (a0 + 0x70c), a1);
+            MI_Copy48B(&a0->mUnk_70c, a1);
             return;
         case 6:
-            MI_Copy48B((void *) (a0 + 0x67c), a1);
+            MI_Copy48B(&a0->mUnk_67c, a1);
             return;
         case 7:
-            MI_Copy48B((void *) (a0 + 0x6dc), a1);
+            MI_Copy48B(&a0->mUnk_6dc, a1);
             return;
         case 8:
-            MI_Copy48B((void *) (a0 + 0x73c), a1);
+            MI_Copy48B(&a0->mUnk_73c, a1);
             return;
         case 0x1b:
-            MI_Copy48B((void *) (a0 + 0x76c), a1);
+            MI_Copy48B(&a0->mUnk_76c, a1);
             return;
         case 0x1c:
-            MI_Copy48B((void *) (a0 + 0x79c), a1);
+            MI_Copy48B(&a0->mUnk_79c, a1);
             return;
         case 0:
         case 1:
@@ -310,17 +310,17 @@ void func_020271d8(s32 a0, void *a1, s32 a2) {
     }
 }
 
-void func_020271a8(s32 a0, void *a1, s32 a2) {
+void func_020271a8(struct Unk02027f7c *a0, MtxFx43 *a1, s32 a2) {
     func_020271d8(a0, a1, a2);
-    func_01ff810c(a1, (void *) (a0 + 0x1e0), a1);
+    func_01ff810c(a1, &a0->mUnk_1e0, a1);
 }
 
-void func_02027168(s32 a0, struct Unk02027168 *a1, s32 a2) {
+void func_02027168(struct Unk02027f7c *a0, MtxFx43 *a1, s32 a2) {
     func_020271d8(a0, a1, a2);
-    func_01ff810c(a1, (void *) (a0 + 0x3c), a1);
-    a1->mUnk_00.mUnk_24 = 0;
-    a1->mUnk_00.mUnk_28 = 0;
-    a1->mUnk_00.mUnk_2c = 0;
+    func_01ff810c(a1, &a0->mUnk_3c, a1);
+    a1->mRows[3].x = 0;
+    a1->mRows[3].y = 0;
+    a1->mRows[3].z = 0;
 }
 
 void func_0202706c(struct Unk0200cf88 *a0, s32 a1) {

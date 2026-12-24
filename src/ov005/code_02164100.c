@@ -132,7 +132,7 @@ void func_ov005_02164b18(struct Unk021249c8 *a0) {
 
     v2 = func_01ffdb08(*(s16 *) a0->mUnk_214);
     *(Vec3 *) &a0->mUnk_30 = a0->mUnk_bc;
-    *(struct Unkov005_02164b18Y *) a0->mUnk_3c = *(struct Unkov005_02164b18Y *) &a0->mUnk_c8;
+    *(struct Unkov005_02164b18Y *) &a0->mUnk_3c = *(struct Unkov005_02164b18Y *) &a0->mUnk_c8;
     if (a0->mUnk_18c == 0) {
         return;
     }

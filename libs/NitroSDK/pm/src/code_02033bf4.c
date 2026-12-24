@@ -196,7 +196,7 @@ void func_02033c98(struct Unk02027f7c *a0) {
         a0->mUnk_39c = a0->mUnk_3a8;
         return;
     }
-    func_020271d8((s32) a0, &b24, 0xb);
+    func_020271d8(a0, &b24, 0xb);
     v3 = &b24;
     func_01ff810c(v3, &a0->mUnk_1e0, v3);
     v4 = b24.mRows[0].y;

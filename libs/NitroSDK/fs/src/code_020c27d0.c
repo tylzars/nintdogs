@@ -322,7 +322,7 @@ void func_020c2890(struct Unk021249c8 *a0) {
     Vec3 b0;
     Vec3 b12;
     Vec3 b24;
-    struct Unk02027168 b36;
+    MtxFx43 b36;
 
     func_020a7460(a0);
     a0->mUnk_18c->mUnk_20 |= 1;
@@ -348,13 +348,13 @@ void func_020c2890(struct Unk021249c8 *a0) {
             v1 = func_01ffdb08(func_02042a2c());
             break;
     }
-    func_02027168((s32) v1, &b36, 0xc);
-    b0.x = b36.mUnk_00.mUnk_18;
-    b0.y = b36.mUnk_00.mUnk_1c;
-    b0.z = b36.mUnk_00.mUnk_20;
-    b12.x = b36.mUnk_00.mUnk_00;
-    b12.y = b36.mUnk_00.mUnk_04;
-    b12.z = b36.mUnk_00.mUnk_08;
+    func_02027168(v1, &b36, 0xc);
+    b0.x = b36.mRows[2].x;
+    b0.y = b36.mRows[2].y;
+    b0.z = b36.mRows[2].z;
+    b12.x = b36.mRows[0].x;
+    b12.y = b36.mRows[0].y;
+    b12.z = b36.mRows[0].z;
     b0.x = -b0.x;
     b0.y = -b0.y;
     b0.z = -b0.z;

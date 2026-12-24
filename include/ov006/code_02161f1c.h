@@ -53,7 +53,7 @@ struct Unkov006_021625d0V {
     /* 00 */ s32 pad_00[9];
     /* 24 */ Vec3 mUnk_24;
     /* 30 */ struct Unkov006_021625d0Z mUnk_30;
-    /* 3c */ u8 mUnk_3c[0x4];
+    /* 3c */ MtxFx43 mUnk_3c;
 };
 
 struct Unkov006_021625d0X {

@@ -78,7 +78,7 @@ void func_020aaee8(s32 a0, MtxFx43 *a1) {
     }
     if (v4) {
         v5 = func_02067ca0(0xb33, 0x1000);
-        func_02027168((s32) v4, (struct Unk02027168 *) &b168, 0xc);
+        func_02027168(v4, &b168, 0xc);
         b12[0].x = b168.mRows[0].x;
         b12[0].y = b168.mRows[0].y;
         b12[0].z = b168.mRows[0].z;
@@ -368,7 +368,7 @@ void func_020ab154(s32 a0, MtxFx43 *a1) {
     }
     if (v4) {
         v5 = func_02067ca0(0xb33, 0x1000);
-        func_02027168((s32) v4, (struct Unk02027168 *) &b180, 0xc);
+        func_02027168(v4, &b180, 0xc);
         b12[0].x = b180.mRows[0].x;
         b12[0].y = b180.mRows[0].y;
         b12[0].z = b180.mRows[0].z;

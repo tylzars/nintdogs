@@ -103,7 +103,7 @@ s32 func_020caae0(struct Unk021249c8 *a0) {
     a0->mUnk_30 = 0;
     a0->mUnk_34 = 0;
     a0->mUnk_38 = 0;
-    MTX_Identity43_((MtxFx43 *) a0->mUnk_3c);
+    MTX_Identity43_(&a0->mUnk_3c);
     a0->mUnk_6c = 0;
     a0->mUnk_6e = 0;
     a0->mUnk_70 = 0;

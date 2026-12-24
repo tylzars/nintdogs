@@ -448,7 +448,7 @@ void func_020e1324(void) {}
 void func_020e11cc(void) {
     s32 v1;
     s32 v2;
-    struct Unk020a5fcc *v3;
+    struct Unk021555f4 *v3;
     s32 v4;
     s32 v5;
     s32 v6;
@@ -467,7 +467,7 @@ void func_020e11cc(void) {
 
     v1 = data_0214d624.mUnk_00 - 0x7f;
     v2 = -data_0214d624.mUnk_01;
-    v3 = (struct Unk020a5fcc *) func_020a5fcc();
+    v3 = func_020a5fcc();
     v4 = NNS_G3dGlb.mCameraMtx.mRows[1].x;
     v5 = NNS_G3dGlb.mCameraMtx.mRows[2].x;
     v6 = NNS_G3dGlb.mCameraMtx.mRows[0].y;
@@ -485,16 +485,14 @@ void func_020e11cc(void) {
     b48.mUnk_00 = v9;
     b48.mUnk_04 = v10;
     b48.mUnk_08 = v11;
-    v14 = (s32) (((s64) v3->mUnk_30.mUnk_18.mUnk_2c *
-                      func_02067ca0(v3->mUnk_30.mUnk_18.mUnk_24, v3->mUnk_30.mUnk_18.mUnk_26) +
-                  0x800) >>
-                 12);
-    v12 = (s32) (((s64) v14 * v3->mUnk_30.mUnk_18.mUnk_28 + 0x800) >> 12);
-    func_02067d44(-0x12000, (struct Unk0206ab00 *) (&b48), &v3->mUnk_30, (struct Unk0206ab00 *) b0);
+    v14 = (s32) (((s64) v3->mUnk_74 * func_02067ca0(v3->mUnk_6c, v3->mUnk_6e) + 0x800) >> 12);
+    v12 = (s32) (((s64) v14 * v3->mUnk_70 + 0x800) >> 12);
+    func_02067d44(-0x12000, (struct Unk0206ab00 *) (&b48), (struct Unk0206ab00 *) &v3->mUnk_30,
+                  (struct Unk0206ab00 *) b0);
     func_02067d44(v12 * v1 * 0x14 / 0x80, (struct Unk0206ab00 *) (&b24), (struct Unk0206ab00 *) b0,
                   (struct Unk0206ab00 *) b0);
     func_02067d44(v14 * v2 * 0x14 / 0xc0, (struct Unk0206ab00 *) (&b36), (struct Unk0206ab00 *) b0,
                   (struct Unk0206ab00 *) b0);
-    func_020c9bf0((struct Unk021555f4 *) v3, b0, (Vec3 *) b12);
+    func_020c9bf0(v3, b0, (Vec3 *) b12);
     func_0208fc74(0x31, 0, b12);
 }

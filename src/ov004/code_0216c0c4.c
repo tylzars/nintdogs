@@ -218,13 +218,10 @@ void func_ov004_0216c22c(struct Unk021249c8 *a0) {
         if (v2 == 0xc) {
             func_02027644((struct Unk02027644Y *) v1, (struct Unk02027644X *) &b0[0]);
         }
-        func_02027168((s32) v1, (struct Unk02027168 *) a0->mUnk_3c, v2);
-        func_ov004_0216c22c_inline(&b0[1], ((Vec3 *) a0->mUnk_3c)[0].x, ((Vec3 *) a0->mUnk_3c)[0].y,
-                                   ((Vec3 *) a0->mUnk_3c)[0].z);
-        func_ov004_0216c22c_inline(&b0[2], ((Vec3 *) a0->mUnk_3c)[1].x, ((Vec3 *) a0->mUnk_3c)[1].y,
-                                   ((Vec3 *) a0->mUnk_3c)[1].z);
-        func_ov004_0216c22c_inline(&b0[3], ((Vec3 *) a0->mUnk_3c)[2].x, ((Vec3 *) a0->mUnk_3c)[2].y,
-                                   ((Vec3 *) a0->mUnk_3c)[2].z);
+        func_02027168(v1, &a0->mUnk_3c, v2);
+        func_ov004_0216c22c_inline(&b0[1], a0->mUnk_3c.mRows[0].x, a0->mUnk_3c.mRows[0].y, a0->mUnk_3c.mRows[0].z);
+        func_ov004_0216c22c_inline(&b0[2], a0->mUnk_3c.mRows[1].x, a0->mUnk_3c.mRows[1].y, a0->mUnk_3c.mRows[1].z);
+        func_ov004_0216c22c_inline(&b0[3], a0->mUnk_3c.mRows[2].x, a0->mUnk_3c.mRows[2].y, a0->mUnk_3c.mRows[2].z);
         v5 = v7->mUnk_01;
         if (v5 == 0) {
             a0->mUnk_24 = v4;

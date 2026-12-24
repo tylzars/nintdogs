@@ -46,7 +46,7 @@ void func_020a8ac8(struct Unk021249c8 *a0, void *a1, void *a2) {
     Vec3 b72;
 
     func_02027630(a1, (struct Unk02027630X *) &b48);
-    func_02027168((s32) a1, (struct Unk02027168 *) &b0, 0xc);
+    func_02027168(a1, &b0, 0xc);
     v1 = b0.mRows[0].y;
     v2 = b0.mRows[0].z;
     v3 = b0.mRows[1].x;
@@ -114,12 +114,12 @@ void func_020a883c(struct Unk021249c8 *a0, Vec3 *a1) {
     s32 v8;
     s32 v16;
     struct Unk0213e90c *v3;
-    u8 b0[48];
-    struct Unk020a883cZ b48;
+    MtxFx43 b0;
+    MtxFx43 b48;
     Vec3 b96;
     Vec3 b108;
     Vec3 b120;
-    u8 b132[48];
+    MtxFx43 b132;
     Vec3 b180;
     struct Unk020a883cW b192;
     Vec3 b240;
@@ -132,26 +132,26 @@ void func_020a883c(struct Unk021249c8 *a0, Vec3 *a1) {
             return;
         case 0:
             func_020a8ac8(a0, func_01ffdb08(a0->mUnk_8c.mUnk_0c), a1);
-            func_02027168((s32) v1, (struct Unk02027168 *) b0, 0xc);
-            func_01ff810c(a0->mUnk_130, b0, &a0->mUnk_c8);
+            func_02027168(v1, &b0, 0xc);
+            func_01ff810c(a0->mUnk_130, &b0, &a0->mUnk_c8);
             return;
         case 1:
             func_02028120(v1);
             func_02027438(v1);
             func_02027630(v1, (struct Unk02027630X *) &b96);
-            func_02027168((s32) v1, (struct Unk02027168 *) (&b48), 0xc);
-            b108.x = b48.mUnk_00;
-            b108.y = b48.mUnk_04;
-            b108.z = b48.mUnk_08;
-            b120.x = b48.mUnk_0c;
-            b120.y = b48.mUnk_10;
-            b120.z = b48.mUnk_14;
+            func_02027168(v1, &b48, 0xc);
+            b108.x = b48.mRows[0].x;
+            b108.y = b48.mRows[0].y;
+            b108.z = b48.mRows[0].z;
+            b120.x = b48.mRows[1].x;
+            b120.y = b48.mRows[1].y;
+            b120.z = b48.mRows[1].z;
             v6 = a0->mUnk_128;
             func_01ff832c(-(s32) (((s64) v6 * 0xccd + 0x800) >> 12), &b120, &b96, a1);
             v7 = a0->mUnk_128;
             func_01ff832c((s32) (((s64) v7 * 0x333 + 0x800) >> 12), &b108, a1, a1);
-            func_02027168((s32) v1, (struct Unk02027168 *) b132, 0xc);
-            func_01ff810c(a0->mUnk_130, b132, &a0->mUnk_c8);
+            func_02027168(v1, &b132, 0xc);
+            func_01ff810c(a0->mUnk_130, &b132, &a0->mUnk_c8);
             return;
         case 2:
             v8 = a0->mUnk_128;

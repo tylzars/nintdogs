@@ -368,8 +368,8 @@ struct Unk021555f4 {
     /* 048 */ Vec3 mUnk_48;
     /* 054 */ Vec3 mUnk_54;
     /* 060 */ Vec3 mUnk_60;
-    /* 06c */ u16 mUnk_6c;
-    /* 06e */ u16 mUnk_6e;
+    /* 06c */ s16 mUnk_6c;
+    /* 06e */ s16 mUnk_6e;
     /* 070 */ s32 mUnk_70;
     /* 074 */ s32 mUnk_74;
     /* 078 */ s32 mUnk_78;

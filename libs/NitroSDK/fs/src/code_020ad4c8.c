@@ -359,7 +359,7 @@ void func_020ad578(struct Unk020ad4c8 *a0) {
 
     v1 = (struct Unk0200cf88 *) func_01ffdb08(a0->mUnk_98);
     v2 = a0->mUnk_214;
-    func_02027168((s32) v1, (struct Unk02027168 *) &b36, 0xc);
+    func_02027168((struct Unk02027f7c *) v1, &b36, 0xc);
     b12.x = b36.mRows[1].x;
     b12.y = b36.mRows[1].y;
     b12.z = b36.mRows[1].z;

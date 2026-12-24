@@ -80,13 +80,13 @@ void func_ov005_02161768(void *a0, s32 a1, Vec3 *a2, s32 *a3) {
             *a3 = (s32) (((s64) data_ov005_02165e94 * func_02028120(a0) + 0x800) >> 12);
             return;
         case 3:
-            func_020271a8((s32) a0, &b96, 3);
+            func_020271a8(a0, &b96, 3);
             v11 = b96.mRows[3].y;
             v12 = b96.mRows[3].z;
             b60.x = b96.mRows[3].x;
             b60.y = v11;
             b60.z = v12;
-            func_020271a8((s32) a0, &b144, 4);
+            func_020271a8(a0, &b144, 4);
             v13 = b144.mRows[3].y;
             v14 = b144.mRows[3].z;
             b72.x = b144.mRows[3].x;
@@ -97,13 +97,13 @@ void func_ov005_02161768(void *a0, s32 a1, Vec3 *a2, s32 *a3) {
             *a3 = (s32) (((s64) data_ov005_02165e90 * func_02028120(a0) + 0x800) >> 12);
             return;
         case 4:
-            func_020271a8((s32) a0, &b228, 7);
+            func_020271a8(a0, &b228, 7);
             v17 = b228.mRows[3].y;
             v18 = b228.mRows[3].z;
             b192.x = b228.mRows[3].x;
             b192.y = v17;
             b192.z = v18;
-            func_020271a8((s32) a0, &b276, 8);
+            func_020271a8(a0, &b276, 8);
             v19 = b276.mRows[3].y;
             v20 = b276.mRows[3].z;
             b204.x = b276.mRows[3].x;
@@ -121,9 +121,9 @@ void func_ov005_02161768(void *a0, s32 a1, Vec3 *a2, s32 *a3) {
             return;
         case 7:
             if (func_02027418(a0) == 2) {
-                func_020271a8((s32) a0, &b324, 0x1c);
+                func_020271a8(a0, &b324, 0x1c);
             } else {
-                func_020271a8((s32) a0, &b324, 0x1b);
+                func_020271a8(a0, &b324, 0x1b);
             }
             v23 = b324.mRows[3].z;
             v24 = b324.mRows[3].y;

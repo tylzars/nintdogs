@@ -293,7 +293,7 @@ void func_0203647c(struct Unk02027f7c *a0) {
     Vec3 b60;
 
     VEC_Subtract(&a0->mUnk_3b4, &a0->mUnk_2a0, &b48);
-    func_020271d8((s32) a0, &b0, 0xc);
+    func_020271d8(a0, &b0, 0xc);
     v1 = &b0;
     func_01ff810c(v1, &a0->mUnk_1e0, v1);
     v2 = b0.mRows[0].y;

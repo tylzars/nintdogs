@@ -107,7 +107,7 @@ s32 func_0205146c(struct Unk0200cf88 *a0) {
     return 0;
 }
 
-s32 func_02051444(struct Unk02051444 *a0) {
+s32 func_02051444(struct Unk02027f7c *a0) {
     s32 v1;
 
     v1 = a0->mUnk_ea;

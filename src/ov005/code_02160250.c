@@ -39,7 +39,7 @@ void func_ov005_02160d18(struct Unkov005_02160d18 *a0) {
     MtxFx43 b0;
 
     v1 = func_01ffdb08(data_ov005_02165fa0->mUnk_00);
-    func_020271a8((s32) v1, &b0, 0x1b);
+    func_020271a8(v1, &b0, 0x1b);
     v2 = b0.mRows[3].y;
     v3 = b0.mRows[3].x;
     v4 = b0.mRows[3].z;
@@ -59,9 +59,9 @@ void func_ov005_02160be8(struct Unkov005_02160d18 *a0) {
 
     v1 = func_01ffdb08(data_ov005_02165fa0->mUnk_00);
     if (func_02027418((struct Unk02027418 *) v1) == 2) {
-        func_020271a8((s32) v1, &b0, 0x1c);
+        func_020271a8(v1, &b0, 0x1c);
     } else {
-        func_020271a8((s32) v1, &b0, 0x1b);
+        func_020271a8(v1, &b0, 0x1b);
     }
     v2 = b0.mRows[3].y;
     v3 = b0.mRows[3].x;
@@ -77,17 +77,17 @@ void func_ov005_02160b00(struct Unkov005_02160b00 *a0) {
     s32 v2;
     s32 v3;
     s32 v4;
-    struct Unkov005_02160b00Z b0;
+    MtxFx43 b0;
 
     v1 = func_01ffdb08(data_ov005_02165fa0->mUnk_00);
     if (data_ov005_02165fa0->mUnk_04 != 0) {
-        func_020271a8((s32) v1, &b0, 2);
+        func_020271a8(v1, &b0, 2);
     } else {
-        func_020271a8((s32) v1, &b0, 6);
+        func_020271a8(v1, &b0, 6);
     }
-    v2 = b0.mUnk_2c;
-    v3 = b0.mUnk_28;
-    a0->mUnk_20 = b0.mUnk_24 + (*a0->mUnk_18)->mUnk_04;
+    v2 = b0.mRows[3].z;
+    v3 = b0.mRows[3].y;
+    a0->mUnk_20 = b0.mRows[3].x + (*a0->mUnk_18)->mUnk_04;
     a0->mUnk_24 = v3 + (*a0->mUnk_18)->mUnk_08;
     a0->mUnk_28 = v2 + (*a0->mUnk_18)->mUnk_0c;
     v4 = func_02028120(v1);
@@ -105,9 +105,9 @@ void func_ov005_021609d0(struct Unkov005_02160d18 *a0) {
 
     v1 = func_01ffdb08(data_ov005_02165fa0->mUnk_00);
     if (data_ov005_02165fa0->mUnk_04 != 0) {
-        func_020271a8((s32) v1, &b0, 3);
+        func_020271a8(v1, &b0, 3);
     } else {
-        func_020271a8((s32) v1, &b0, 7);
+        func_020271a8(v1, &b0, 7);
     }
     v2 = b0.mRows[3].y;
     v3 = b0.mRows[3].x;
@@ -128,9 +128,9 @@ void func_ov005_021608a4(struct Unkov005_02160d18 *a0) {
 
     v1 = func_01ffdb08(data_ov005_02165fa0->mUnk_00);
     if (data_ov005_02165fa0->mUnk_04 != 0) {
-        func_020271a8((s32) v1, &b0, 4);
+        func_020271a8(v1, &b0, 4);
     } else {
-        func_020271a8((s32) v1, &b0, 8);
+        func_020271a8(v1, &b0, 8);
     }
     v2 = b0.mRows[3].y;
     v3 = b0.mRows[3].x;

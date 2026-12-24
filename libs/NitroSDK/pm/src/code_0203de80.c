@@ -228,7 +228,7 @@ void func_0203e1d4(struct Unk0203e1d4 *a0) {
             v4 = func_0203e1d4_inline(a0);
             a0->mUnk_20 &= ~1;
             a0->mUnk_24 = data_0213aa1c[v2->mUnk_9e8->mUnk_00].mUnk_30;
-            func_020271d8((s32) v2, &a0->mUnk_3c, 0x11);
+            func_020271d8(v2, &a0->mUnk_3c, 0x11);
             v5 = &a0->mUnk_3c;
             func_01ff810c(v5, &v2->mUnk_1e0, v5);
             v6 = &a0->mUnk_3c;

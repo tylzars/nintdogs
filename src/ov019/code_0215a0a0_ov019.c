@@ -93,7 +93,7 @@ void func_ov019_0215a0a0(struct Unkov019_0215a0a0 *a0) {
     Vec3 b76;
     struct Unk0206a6fc b88;
     u8 b136[48];
-    u8 b184[48];
+    MtxFx43 b184;
     u8 b232[48];
     Vec3 b280;
     Vec3 b292;
@@ -328,14 +328,14 @@ void func_ov019_0215a0a0(struct Unkov019_0215a0a0 *a0) {
             MTX_RotX43_(b136, v47[v48], v47[v48 + 1]);
             v49 = data_02124e64;
             v50 = a0->mUnk_be >> 4 << 1;
-            MTX_RotY43_(b184, v49[v50], v49[v50 + 1]);
+            MTX_RotY43_(&b184, v49[v50], v49[v50 + 1]);
             v51 = data_02124e64;
             v52 = a0->mUnk_c0 >> 4 << 1;
             MTX_RotZ43_(b232, v51[v52], v51[v52 + 1]);
             v53 = &b88;
             func_020676f4(v53, v53, v1->mUnk_3c.x, v1->mUnk_3c.y, v1->mUnk_3c.z);
             v54 = &b88;
-            func_01ff810c(b184, v54, v54);
+            func_01ff810c(&b184, v54, v54);
             v55 = &b88;
             func_01ff810c(b136, v55, v55);
             v56 = &b88;

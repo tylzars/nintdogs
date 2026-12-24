@@ -320,7 +320,7 @@ void func_02022a38(void) {
 }
 
 void func_02022900(Vec3 *a0, Vec3 *a1) {
-    struct Unk020a5fcc *v9;
+    struct Unk021555f4 *v9;
     s32 v10;
     s32 v11;
     s32 v12;
@@ -338,8 +338,8 @@ void func_02022900(Vec3 *a0, Vec3 *a1) {
     b24.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
     b24.y = NNS_G3dGlb.mCameraMtx.mRows[1].z;
     b24.z = NNS_G3dGlb.mCameraMtx.mRows[2].z;
-    v9 = (struct Unk020a5fcc *) func_020a5fcc();
-    v11 = func_02067ca0(v9->mUnk_30.mUnk_18.mUnk_24, ((struct Unk020a5fcc *) func_020a5fcc())->mUnk_30.mUnk_18.mUnk_26);
+    v9 = func_020a5fcc();
+    v11 = func_02067ca0(v9->mUnk_6c, func_020a5fcc()->mUnk_6e);
     v10 = -a1->z;
     v12 = (s32) (((s64) v10 * v11 + 0x800) >> 12);
     v13 = (s32) (((s64) v12 * 0x2b + 0x800) >> 12);

@@ -901,7 +901,7 @@ struct Unk021249c8 {
     /* 030 */ s32 mUnk_30;
     /* 034 */ s32 mUnk_34;
     /* 038 */ s32 mUnk_38;
-    /* 03c */ u8 mUnk_3c[0x30];
+    /* 03c */ MtxFx43 mUnk_3c;
     /* 06c */ u16 mUnk_6c;
     /* 06e */ u16 mUnk_6e;
     /* 070 */ u16 mUnk_70;

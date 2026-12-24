@@ -28,7 +28,7 @@ static inline struct Unk0215a070 *func_02022124_inline(struct Unk02111fc4 *a0) {
 }
 
 static inline void func_02022124_inline2(struct Unk02111fc4 *a0, s32 a1, s32 a2, struct Unk0208129c *a3) {
-    struct Unk020a5fcc *v1;
+    struct Unk021555f4 *v1;
     s32 v2;
     struct Unk0215a070 *v3;
     struct Unk0214da84 *v4;
@@ -37,15 +37,14 @@ static inline void func_02022124_inline2(struct Unk02111fc4 *a0, s32 a1, s32 a2,
     v4 = data_0214da84;
     (&v4->mUnk_73e0)[a1] = func_0208129c(v3, a2, a3);
     if ((&data_0214da84->mUnk_73e0)[a1] != 0) {
-        v1 = (struct Unk020a5fcc *) func_020a5fcc();
-        v2 = func_02067ca0(v1->mUnk_30.mUnk_18.mUnk_24,
-                           ((struct Unk020a5fcc *) func_020a5fcc())->mUnk_30.mUnk_18.mUnk_26);
+        v1 = func_020a5fcc();
+        v2 = func_02067ca0(v1->mUnk_6c, func_020a5fcc()->mUnk_6e);
         (&data_0214da84->mUnk_73e0)[a1]->mUnk_54 = (s16) (s32) (((s64) v2 * 0x1c00 + 0x800) >> 12);
     }
 }
 
 static inline void func_02022124_inline3(struct Unk02111fc4 *a0, s32 a1, const u16 *a2, Vec3 *a3, const u8 *a4) {
-    struct Unk020a5fcc *v1;
+    struct Unk021555f4 *v1;
     s32 v2;
     struct Unk0215a070 *v3;
     struct Unk0214da84 *v4;
@@ -54,9 +53,8 @@ static inline void func_02022124_inline3(struct Unk02111fc4 *a0, s32 a1, const u
     v3 = func_02022124_inline(a0);
     (&v4->mUnk_73e0)[a1] = func_0208129c(v3, (s16) a2[a1], (struct Unk0208129c *) &a3[a4[a1]]);
     if ((&data_0214da84->mUnk_73e0)[a1] != 0) {
-        v1 = (struct Unk020a5fcc *) func_020a5fcc();
-        v2 = func_02067ca0(v1->mUnk_30.mUnk_18.mUnk_24,
-                           ((struct Unk020a5fcc *) func_020a5fcc())->mUnk_30.mUnk_18.mUnk_26);
+        v1 = func_020a5fcc();
+        v2 = func_02067ca0(v1->mUnk_6c, func_020a5fcc()->mUnk_6e);
         (&data_0214da84->mUnk_73e0)[a1]->mUnk_54 = (s16) (s32) (((s64) v2 * 0x1c00 + 0x800) >> 12);
     }
 }

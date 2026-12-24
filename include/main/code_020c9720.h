@@ -16,6 +16,7 @@ struct Unk020c9f64;
 struct Unk020c9f94;
 struct Unk020c9f38;
 struct Unk020ca0b4;
+struct Unk021555f4;
 struct Unk020ca1f8Z;
 struct Unk020ca23cZ;
 struct Unk020ca2bc;
