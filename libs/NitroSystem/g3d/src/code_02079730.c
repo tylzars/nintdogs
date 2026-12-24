@@ -11,7 +11,7 @@
 #include "code_02073dc4.h"
 #include "vector_by_matrix_multiply.h"
 
-void func_02079b0c(NNSG3dJntAnmResult *a0) {
+void getMdlRot_(NNSG3dJntAnmResult *out) {
     NNSG3dRS *v0;
     NNSG3dResDict *v1;
     const NNSG3dResDictEntryHeader *v2;
@@ -37,36 +37,36 @@ void func_02079b0c(NNSG3dJntAnmResult *a0) {
             v6 = (v5 & 0xf0) >> 4;
             v7 = v4[0];
             v8 = v4[1];
-            MI_Zero36B(a0->mRot.mElements);
+            MI_Zero36B(out->mRot.mElements);
             v9 = (v3->mFlag & 0x100) != 0 ? -0x1000 : 0x1000;
-            a0->mRot.mElements[v6] = v9;
-            a0->mRot.mElements[data_02129248[v6].mUnk_00] = v7;
-            a0->mRot.mElements[data_02129248[v6].mUnk_01[0]] = v8;
+            out->mRot.mElements[v6] = v9;
+            out->mRot.mElements[data_02129248[v6].mUnk_00] = v7;
+            out->mRot.mElements[data_02129248[v6].mUnk_01[0]] = v8;
             if ((v3->mFlag & 0x200) != 0) {
                 v8 = -v8;
             }
-            a0->mRot.mElements[data_02129248[v6].mUnk_01[1]] = v8;
+            out->mRot.mElements[data_02129248[v6].mUnk_01[1]] = v8;
             if ((v3->mFlag & 0x400) != 0) {
                 v7 = -v7;
             }
-            a0->mRot.mElements[data_02129248[v6].mUnk_01[2]] = v7;
+            out->mRot.mElements[data_02129248[v6].mUnk_01[2]] = v7;
         } else {
-            a0->mRot.mElements[0] = v3->mRotFirst;
-            a0->mRot.mElements[1] = v4[0];
-            a0->mRot.mElements[2] = v4[1];
-            a0->mRot.mElements[3] = v4[2];
-            a0->mRot.mElements[4] = v4[3];
-            a0->mRot.mElements[5] = v4[4];
-            a0->mRot.mElements[6] = v4[5];
-            a0->mRot.mElements[7] = v4[6];
-            a0->mRot.mElements[8] = v4[7];
+            out->mRot.mElements[0] = v3->mRotFirst;
+            out->mRot.mElements[1] = v4[0];
+            out->mRot.mElements[2] = v4[1];
+            out->mRot.mElements[3] = v4[2];
+            out->mRot.mElements[4] = v4[3];
+            out->mRot.mElements[5] = v4[4];
+            out->mRot.mElements[6] = v4[5];
+            out->mRot.mElements[7] = v4[6];
+            out->mRot.mElements[8] = v4[7];
         }
     } else {
-        a0->mFlag |= 2;
+        out->mFlag |= 2;
     }
 }
 
-void func_02079730(const NNSG3dResJntAnm *a0, u32 a1, s32 a2, NNSG3dJntAnmResult *a3, Vec3 *a4) {
+void getJntSRTAnmResult_(const NNSG3dResJntAnm *a0, u32 a1, s32 a2, NNSG3dJntAnmResult *a3, Vec3 *a4) {
     BOOL v2;
     u32 v1;
     const u32 *v0;
@@ -155,7 +155,7 @@ void func_02079730(const NNSG3dResJntAnm *a0, u32 a1, s32 a2, NNSG3dJntAnmResult
     } else if ((v1 & 0x40) != 0) {
         a3->mFlag |= 2;
     } else {
-        func_02079b0c(a3);
+        getMdlRot_(a3);
     }
     if ((v1 & 0x600) == 0) {
         if ((v1 & 0x800) == 0) {

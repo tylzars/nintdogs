@@ -7,7 +7,7 @@ extern NNSG3dFuncAnmBlendVis data_0213cb0c;
 extern NNSG3dFuncAnmBlendJnt data_0213cb10;
 extern NNSG3dFuncAnmBlendMat data_0213cb14;
 
-void func_020745a8(NNSG3dRenderObj *a0, NNSG3dResMdl *a1);
+void NNS_G3dRenderObjInit(NNSG3dRenderObj *renderObj, NNSG3dResMdl *resMdl);
 
 #define MODEL_ANIM_PRIORITY_INITIAL 0x7f
 

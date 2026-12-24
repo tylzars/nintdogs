@@ -6,11 +6,17 @@
 #include "code_0207c208.h"
 
 void (*data_0213cd50[8])() = {
-    func_0207c3dc, func_0207c2f0, func_0207c268, func_0207c208, func_0207c130, func_0207c080, FillTexMtxAfterResetScale,
-    func_0207c01c,
+    FillTexMtxAfterResetScaleRotateTranslate,
+    FillTexMtxAfterResetRotateTranslate,
+    FillTexMtxAfterResetScaleTranslate,
+    FillTexMtxAfterResetTranslate,
+    FillTexMtxAfterResetScaleRotate,
+    FillTexMtxAfterResetRotate,
+    FillTexMtxAfterResetScale,
+    FillTexMtxAfterResetIdentity,
 };
 
-void func_0207c01c(MtxFx44 *a0) {
+void FillTexMtxAfterResetIdentity(MtxFx44 *a0) {
     a0->mRows[0].x = 0x1000;
     a0->mRows[0].y = 0;
     a0->mRows[1].x = 0;
@@ -19,7 +25,7 @@ void func_0207c01c(MtxFx44 *a0) {
     a0->mRows[3].y = 0;
 }
 
-void func_0207be8c(NNSG3dMatAnmResult *a0) {
+void NNSi_G3dSendTexSRTXsi(NNSG3dMatAnmResult *a0) {
     struct Unk0207be8cY b0;
 
     if (a0->mFlag & 8) {
@@ -56,10 +62,10 @@ void func_0207be8c(NNSG3dMatAnmResult *a0) {
         b0.mUnk_08.mRows[1].y = (s32) ((s64) a0->mMagH * b0.mUnk_08.mRows[1].y >> 12);
         b0.mUnk_08.mRows[3].y = (s32) ((s64) a0->mMagH * b0.mUnk_08.mRows[3].y >> 12);
     }
-    func_0207782c(b0.mUnk_00, (u32 *) &b0 + 1, 0x12);
+    NNS_G3dGeBufferOP_N(b0.mUnk_00, (u32 *) &b0 + 1, 0x12);
 }
 
-void func_0207bd74(MtxFx44 *a0, NNSG3dMatAnmResult *a1) {
+void FillTexMtxNoResetScaleRotateTranslate(MtxFx44 *a0, NNSG3dMatAnmResult *a1) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -99,7 +105,7 @@ void func_0207bd74(MtxFx44 *a0, NNSG3dMatAnmResult *a1) {
     a0->mRows[1].x = -v8 * FX_GetDivResult() >> 0xc;
 }
 
-void func_0207bc7c(MtxFx44 *a0, NNSG3dMatAnmResult *a1) {
+void FillTexMtxNoResetRotateTranslate(MtxFx44 *a0, NNSG3dMatAnmResult *a1) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -131,7 +137,7 @@ void func_0207bc7c(MtxFx44 *a0, NNSG3dMatAnmResult *a1) {
     a0->mRows[1].x = -a1->mSinCosR[0] * FX_GetDivResult() >> 0xc;
 }
 
-void func_0207bbf4(MtxFx44 *a0, NNSG3dMatAnmResult *a1) {
+void FillTexMtxNoResetScaleTranslate(MtxFx44 *a0, NNSG3dMatAnmResult *a1) {
     s32 v2;
     s32 v3;
     s32 v4;

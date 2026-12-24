@@ -13,5 +13,5 @@ struct Unk0207aa7cY {
 
 extern void (*data_0213cd10[])();
 
-void func_0207aa7c(NNSG3dMatAnmResult *a0);
-void func_0207abc8(MtxFx44 *a0);
+void NNSi_G3dSendTexSRTMaya(NNSG3dMatAnmResult *matAnmResult);
+void texmtxCalc_flagTRS_(MtxFx44 *matrix);

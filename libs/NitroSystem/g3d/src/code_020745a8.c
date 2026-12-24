@@ -24,19 +24,19 @@
 #include "code_02074fd4.h"
 
 NNSG3dFuncAnmBlendMat data_0213cb14 = NNSi_G3dAnmBlendMat;
-NNSG3dFuncAnmBlendJnt data_0213cb10 = func_02074c60;
+NNSG3dFuncAnmBlendJnt data_0213cb10 = NNSi_G3dAnmBlendJnt;
 NNSG3dFuncAnmBlendVis data_0213cb0c = NNSi_G3dAnmBlendVis;
 NNSG3dFuncAnm data_0213cb08 = (NNSG3dFuncAnm) NNSi_G3dAnmCalcNsBma;
 NNSG3dFuncAnm data_0213cb04 = (NNSG3dFuncAnm) NNSi_G3dAnmCalcNsBtp;
 NNSG3dFuncAnm data_0213cb00 = (NNSG3dFuncAnm) NNSi_G3dAnmCalcNsBta;
-NNSG3dFuncAnm data_0213cafc = (NNSG3dFuncAnm) func_02079d3c;
+NNSG3dFuncAnm data_0213cafc = (NNSG3dFuncAnm) NNSi_G3dAnmCalcNsBca;
 NNSG3dFuncAnm NNS_G3dFuncAnmVisNsBvaDefault = (NNSG3dFuncAnm) NNSi_G3dAnmCalcNsBva;
 NNSG3dAnmObjInitFunc NNS_G3dAnmObjInitFuncArray[10] = {
-    {'M', 0, 'MA', (void (*)(NNSG3dAnmObj *, void *, const NNSG3dResMdl *)) func_02079f2c},
-    {'M', 0, 'TP', (void (*)(NNSG3dAnmObj *, void *, const NNSG3dResMdl *)) func_0207a86c},
-    {'M', 0, 'TA', (void (*)(NNSG3dAnmObj *, void *, const NNSG3dResMdl *)) func_0207a2dc},
+    {'M', 0, 'MA', (void (*)(NNSG3dAnmObj *, void *, const NNSG3dResMdl *)) NNSi_G3dAnmObjInitNsBma},
+    {'M', 0, 'TP', (void (*)(NNSG3dAnmObj *, void *, const NNSG3dResMdl *)) NNSi_G3dAnmObjInitNsBtp},
+    {'M', 0, 'TA', (void (*)(NNSG3dAnmObj *, void *, const NNSG3dResMdl *)) NNSi_G3dAnmObjInitNsBta},
     {'V', 0, 'VA', (void (*)(NNSG3dAnmObj *, void *, const NNSG3dResMdl *)) NNSi_G3dAnmObjInitNsBva},
-    {'J', 0, 'CA', (void (*)(NNSG3dAnmObj *, void *, const NNSG3dResMdl *)) func_02079dc0},
+    {'J', 0, 'CA', (void (*)(NNSG3dAnmObj *, void *, const NNSG3dResMdl *)) NNSi_G3dAnmObjInitNsBca},
 };
 u32 NNS_G3dAnmFmtNum = 5;
 
@@ -61,12 +61,12 @@ void NNS_G3dAnmObjInit(NNSG3dAnmObj *anmObj, void *resAnm, const NNSG3dResMdl *r
     }
 }
 
-void func_020745a8(NNSG3dRenderObj *a0, NNSG3dResMdl *a1) {
+void NNS_G3dRenderObjInit(NNSG3dRenderObj *renderObj, NNSG3dResMdl *resMdl) {
     vu32 v1 = 0;
 
-    MIi_CpuClear32(v1, a0, sizeof(NNSG3dRenderObj));
-    a0->mFuncBlendMat = data_0213cb14;
-    a0->mFuncBlendJnt = data_0213cb10;
-    a0->mFuncBlendVis = data_0213cb0c;
-    a0->mResMdl = a1;
+    MIi_CpuClear32(v1, renderObj, sizeof(NNSG3dRenderObj));
+    renderObj->mFuncBlendMat = data_0213cb14;
+    renderObj->mFuncBlendJnt = data_0213cb10;
+    renderObj->mFuncBlendVis = data_0213cb0c;
+    renderObj->mResMdl = resMdl;
 }

@@ -214,7 +214,7 @@ s32 func_ov009_0215a47c(void) {
     NNS_GfdInitFrmTexVramManager(4, 1);
     NNS_GfdInitFrmPlttVramManager(0x8000, 1);
     v19 = func_ov009_0215a47c_enum;
-    func_02077ac8((NNSG3dResFileHeader *) v19);
+    NNS_G3dResDefaultSetup((NNSG3dResFileHeader *) v19);
     v6 = (struct Unkov009_0215a47cY *) NNS_G3dGetMdlSet((NNSG3dResFileHeader *) v19);
     v7 = (NNSG3dResMdl *) ((u8 *) v6 + *(s32 *) ((u8 *) v6 + v6->mUnk_0e + 0xc));
     func_020c6edc(v1);
@@ -222,7 +222,7 @@ s32 func_ov009_0215a47c(void) {
     data_ov009_0215ad80->mUnk_dc[1] = func_020c7184(v1, 4);
     data_ov009_0215ad80->mUnk_dc[2] = func_020c7184(v1, 0x1e2);
     data_ov009_0215ad80->mUnk_ec = func_020c6ea0("wink_a.nsbtp");
-    func_020745a8((NNSG3dRenderObj *) data_ov009_0215ad80->mUnk_7c, v7);
+    NNS_G3dRenderObjInit((NNSG3dRenderObj *) data_ov009_0215ad80->mUnk_7c, v7);
     snprintf(b36, 0x10, "chest");
     NNS_G3dGetResDictIdxByName(&v7->mNodeInfo, (u32 *) b36);
     func_ov009_0215a930(v7, 0, 0);
@@ -392,12 +392,12 @@ void func_ov009_0215a14c(void) {
     {
         Vec3 b28 = {0x1000, 0x1000, 0x1000};
 
-        func_020748c0((const Vec3 *) &b28);
+        NNS_G3dGlbSetBaseScale((const Vec3 *) &b28);
     }
-    func_020748e8((const Vec3 *) &b16);
+    NNS_G3dGlbSetBaseTrans((const Vec3 *) &b16);
     func_02074910();
-    func_020772c0((NNSG3dRenderObj *) data_ov009_0215ad80->mUnk_7c);
-    func_02077a28();
+    NNS_G3dDraw((NNSG3dRenderObj *) data_ov009_0215ad80->mUnk_7c);
+    NNS_G3dGeFlushBuffer();
     func_ov009_0215a14c_inline4();
 }
 

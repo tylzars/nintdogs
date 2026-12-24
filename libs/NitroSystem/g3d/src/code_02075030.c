@@ -40,8 +40,10 @@ const u8 data_02129124[9][4] = {{4, 5, 7, 8}, {3, 5, 6, 8}, {3, 4, 6, 7}, {1, 2,
                                 {0, 1, 6, 7}, {1, 2, 4, 5}, {0, 2, 3, 5}, {0, 1, 3, 4}};
 u32 data_0213cb90[2] = {0x2a, 0};
 u32 data_0213cb98[2] = {0x2a, 0};
-void (*data_0213cba0[4])(NNSG3dRS *, u32, const NNSG3dResMatData *, u32) = {func_02076b9c, NULL, NULL, NULL};
-void (*data_0213cbb0[4])(NNSG3dRS *, u32, NNSG3dResShpData *, u32) = {func_02076a3c, NULL, NULL, NULL};
+void (*data_0213cba0[4])(NNSG3dRS *, u32, const NNSG3dResMatData *, u32) = {NNSi_G3dFuncSbc_MAT_InternalDefault, NULL,
+                                                                            NULL, NULL};
+void (*data_0213cbb0[4])(NNSG3dRS *, u32, NNSG3dResShpData *, u32) = {NNSi_G3dFuncSbc_SHP_InternalDefault, NULL, NULL,
+                                                                      NULL};
 s32 data_0213cbc0[16] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0x10000, 0, 0, 0, 0, 0x10000};
 struct Unk0213cc00 data_0213cc00 = {
     0x1b171012, {1, 2}, {{{{0x1000, 0, 0}, {0, 0x1000, 0}, {0, 0, 0x1000}}}}, {0, 0, 0}, {0, 0, 0}};
@@ -50,91 +52,91 @@ struct Unk0213cc00 data_0213cc48 = {
     0x1b171012, {1, 2}, {{{{0x1000, 0, 0}, {0, 0x1000, 0}, {0, 0, 0x1000}}}}, {0, 0, 0}, {0, 0, 0}};
 struct Unk0213cc90 data_0213cc90 = {
     {
-        func_02077294,
-        func_02077268,
-        func_020770dc,
-        func_02077004,
-        func_02076b18,
-        func_020769c4,
+        NNSi_G3dFuncSbc_NOP,
+        NNSi_G3dFuncSbc_RET,
+        NNSi_G3dFuncSbc_NODE,
+        NNSi_G3dFuncSbc_MTX,
+        NNSi_G3dFuncSbc_MAT,
+        NNSi_G3dFuncSbc_SHP,
     },
-    func_0207657c,
+    NNSi_G3dFuncSbc_NODEDESC,
     {
-        func_02076244,
-        func_02075eac,
-        func_02075838,
-        func_02075754,
-        func_020756e8,
-        func_020753c4,
-        func_02075030,
+        NNSi_G3dFuncSbc_BB,
+        NNSi_G3dFuncSbc_BBY,
+        NNSi_G3dFuncSbc_NODEMIX,
+        NNSi_G3dFuncSbc_CALLDL,
+        NNSi_G3dFuncSbc_POSSCALE,
+        NNSi_G3dFuncSbc_ENVMAP,
+        NNSi_G3dFuncSbc_PRJMAP,
     },
 };
 
 NNSG3dMatAnmResult data_021510c0[64];
 
-static inline u32 func_02076b9c_inline(NNSG3dRS *a0, u32 a1, u32 *a2, u32 a3) {
-    if (*a2 == a3) {
-        a0->mFlag &= ~0x40;
-        a0->mCbVecFunc[a1](a0);
-        *a2 = a0->mCbVecFunc[a1] != 0 ? a0->mCbVecTiming[a1] : 0;
-        return a0->mFlag & 0x40;
+static inline u32 RunSbcCallbackAtTiming(NNSG3dRS *renderState, u32 cbIndex, u32 *cbTiming, u32 timing) {
+    if (*cbTiming == timing) {
+        renderState->mFlag &= ~0x40;
+        renderState->mCbVecFunc[cbIndex](renderState);
+        *cbTiming = renderState->mCbVecFunc[cbIndex] != 0 ? renderState->mCbVecTiming[cbIndex] : 0;
+        return renderState->mFlag & 0x40;
     }
     return 0;
 }
 
-void func_020775c8(NNSG3dRS *a0) {
+void G3dDrawInternal_Loop_(NNSG3dRS *renderState) {
     s32 v2;
     do {
-        a0->mFlag = a0->mFlag & ~0x40;
-        v2 = *a0->mC;
-        data_0213cc90.mUnk_00[v2 & 0x1f](a0, v2 & 0xe0);
-    } while ((a0->mFlag & 0x20) == 0);
+        renderState->mFlag = renderState->mFlag & ~0x40;
+        v2 = *renderState->mC;
+        data_0213cc90.mUnk_00[v2 & 0x1f](renderState, v2 & 0xe0);
+    } while ((renderState->mFlag & 0x20) == 0);
 }
 
-void func_02077434(NNSG3dRS *a0, NNSG3dRenderObj *a1) {
+void G3dDrawInternal_(NNSG3dRS *renderState, NNSG3dRenderObj *renderObj) {
     {
         vu32 v1 = 0;
-        MIi_CpuClearFast(v1, a0, sizeof(NNSG3dRS));
+        MIi_CpuClearFast(v1, renderState, sizeof(NNSG3dRS));
     }
-    a0->mIsScaleCacheOne[0] = 1;
-    a0->mFlag = 1;
-    if (a1->mPtrUserSbc) {
-        a0->mC = a1->mPtrUserSbc;
+    renderState->mIsScaleCacheOne[0] = 1;
+    renderState->mFlag = 1;
+    if (renderObj->mPtrUserSbc) {
+        renderState->mC = renderObj->mPtrUserSbc;
     } else {
-        a0->mC = OFFSET_PTR(u8, a1->mResMdl, a1->mResMdl->mOfsSbc);
+        renderState->mC = OFFSET_PTR(u8, renderObj->mResMdl, renderObj->mResMdl->mOfsSbc);
     }
-    a0->mRenderObj = a1;
-    a0->mResNodeInfo = &a1->mResMdl->mNodeInfo;
-    a0->mResMat = OFFSET_PTR(NNSG3dResMat, a1->mResMdl, a1->mResMdl->mOfsMat);
-    a0->mResShp = OFFSET_PTR(void, a1->mResMdl, a1->mResMdl->mOfsShp);
-    a0->mFuncJntScale = data_0213cb74[a1->mResMdl->mInfo.mScalingRule];
-    a0->mFuncJntMtx = data_0213cb68[a1->mResMdl->mInfo.mScalingRule];
-    a0->mFuncTexMtx = data_0213cb80[a1->mResMdl->mInfo.mTexMtxMode];
-    a0->mPosScale = a1->mResMdl->mInfo.mPosScale;
-    a0->mInvPosScale = a1->mResMdl->mInfo.mInvPosScale;
-    if (a1->mCbFunc != 0 && a1->mCbCmd < RENDER_COMMAND_VECTOR_LENGTH) {
-        a0->mCbVecFunc[a1->mCbCmd] = a1->mCbFunc;
-        a0->mCbVecTiming[a1->mCbCmd] = a1->mCbTiming;
+    renderState->mRenderObj = renderObj;
+    renderState->mResNodeInfo = &renderObj->mResMdl->mNodeInfo;
+    renderState->mResMat = OFFSET_PTR(NNSG3dResMat, renderObj->mResMdl, renderObj->mResMdl->mOfsMat);
+    renderState->mResShp = OFFSET_PTR(void, renderObj->mResMdl, renderObj->mResMdl->mOfsShp);
+    renderState->mFuncJntScale = data_0213cb74[renderObj->mResMdl->mInfo.mScalingRule];
+    renderState->mFuncJntMtx = data_0213cb68[renderObj->mResMdl->mInfo.mScalingRule];
+    renderState->mFuncTexMtx = data_0213cb80[renderObj->mResMdl->mInfo.mTexMtxMode];
+    renderState->mPosScale = renderObj->mResMdl->mInfo.mPosScale;
+    renderState->mInvPosScale = renderObj->mResMdl->mInfo.mInvPosScale;
+    if (renderObj->mCbFunc != 0 && renderObj->mCbCmd < RENDER_COMMAND_VECTOR_LENGTH) {
+        renderState->mCbVecFunc[renderObj->mCbCmd] = renderObj->mCbFunc;
+        renderState->mCbVecTiming[renderObj->mCbCmd] = renderObj->mCbTiming;
     }
-    if ((a1->mFlag & 1) != 0) {
-        a0->mFlag |= 0x80;
+    if ((renderObj->mFlag & 1) != 0) {
+        renderState->mFlag |= 0x80;
     }
-    if ((a1->mFlag & 2) != 0) {
-        a0->mFlag |= 0x100;
+    if ((renderObj->mFlag & 2) != 0) {
+        renderState->mFlag |= 0x100;
     }
-    if ((a1->mFlag & 4) != 0) {
-        a0->mFlag |= 0x200;
+    if ((renderObj->mFlag & 4) != 0) {
+        renderState->mFlag |= 0x200;
     }
-    if ((a1->mFlag & 8) != 0) {
-        a0->mFlag |= 0x400;
+    if ((renderObj->mFlag & 8) != 0) {
+        renderState->mFlag |= 0x400;
     }
-    if (a1->mCbInitFunc != 0) {
-        a1->mCbInitFunc(a0);
+    if (renderObj->mCbInitFunc != 0) {
+        renderObj->mCbInitFunc(renderState);
     }
-    func_020775c8(a0);
-    a1->mFlag &= ~1;
+    G3dDrawInternal_Loop_(renderState);
+    renderObj->mFlag &= ~1;
 }
 
-void func_020773bc(u32 *a0, const NNSG3dAnmObj *a1) {
+void SbcUpdateHintVec_(u32 *a0, const NNSG3dAnmObj *a1) {
     s32 v0;
 
     while (a1 != 0) {
@@ -147,43 +149,43 @@ void func_020773bc(u32 *a0, const NNSG3dAnmObj *a1) {
     }
 }
 
-void func_020772c0(NNSG3dRenderObj *a0) {
+void NNS_G3dDraw(NNSG3dRenderObj *renderObj) {
     NNSG3dRS b;
 
-    if ((a0->mFlag & 0x10) == 0x10) {
+    if ((renderObj->mFlag & 0x10) == 0x10) {
         {
             vu32 v1 = 0;
-            MIi_CpuClear32(v1, a0->mHintMatAnmExist, sizeof(a0->mHintMatAnmExist));
+            MIi_CpuClear32(v1, renderObj->mHintMatAnmExist, sizeof(renderObj->mHintMatAnmExist));
         }
         {
             vu32 v2 = 0;
-            MIi_CpuClear32(v2, a0->mHintJntAnmExist, sizeof(a0->mHintJntAnmExist));
+            MIi_CpuClear32(v2, renderObj->mHintJntAnmExist, sizeof(renderObj->mHintJntAnmExist));
         }
         {
             vu32 v3 = 0;
-            MIi_CpuClear32(v3, a0->mHintVisAnmExist, sizeof(a0->mHintVisAnmExist));
+            MIi_CpuClear32(v3, renderObj->mHintVisAnmExist, sizeof(renderObj->mHintVisAnmExist));
         }
-        if (a0->mAnmMat != 0) {
-            func_020773bc(a0->mHintMatAnmExist, a0->mAnmMat);
+        if (renderObj->mAnmMat != 0) {
+            SbcUpdateHintVec_(renderObj->mHintMatAnmExist, renderObj->mAnmMat);
         }
-        if (a0->mAnmJnt != 0) {
-            func_020773bc(a0->mHintJntAnmExist, a0->mAnmJnt);
+        if (renderObj->mAnmJnt != 0) {
+            SbcUpdateHintVec_(renderObj->mHintJntAnmExist, renderObj->mAnmJnt);
         }
-        if (a0->mAnmVis != 0) {
-            func_020773bc(a0->mHintVisAnmExist, a0->mAnmVis);
+        if (renderObj->mAnmVis != 0) {
+            SbcUpdateHintVec_(renderObj->mHintVisAnmExist, renderObj->mAnmVis);
         }
-        a0->mFlag &= ~0x10;
+        renderObj->mFlag &= ~0x10;
     }
     if (NNS_G3dRS != 0) {
-        func_02077434(NNS_G3dRS, a0);
+        G3dDrawInternal_(NNS_G3dRS, renderObj);
     } else {
         NNS_G3dRS = &b;
-        func_02077434(NNS_G3dRS, a0);
+        G3dDrawInternal_(NNS_G3dRS, renderObj);
         NNS_G3dRS = 0;
     }
 }
 
-void func_02077294(NNSG3dRS *a0, u32 a1) {
+void NNSi_G3dFuncSbc_NOP(NNSG3dRS *a0, u32 a1) {
     NNSG3dSbcCallBackFunc v1;
 
     v1 = a0->mCbVecFunc[0];
@@ -193,7 +195,7 @@ void func_02077294(NNSG3dRS *a0, u32 a1) {
     a0->mC++;
 }
 
-void func_02077268(NNSG3dRS *a0, u32 a1) {
+void NNSi_G3dFuncSbc_RET(NNSG3dRS *a0, u32 a1) {
     NNSG3dSbcCallBackFunc v1;
 
     v1 = a0->mCbVecFunc[1];
@@ -203,7 +205,7 @@ void func_02077268(NNSG3dRS *a0, u32 a1) {
     a0->mFlag |= 0x20;
 }
 
-void func_020770dc(NNSG3dRS *a0, u32 a1) {
+void NNSi_G3dFuncSbc_NODE(NNSG3dRS *a0, u32 a1) {
     u32 v0;
     u32 v1;
 
@@ -213,42 +215,43 @@ void func_020770dc(NNSG3dRS *a0, u32 a1) {
         a0->mFlag |= 4;
         a0->mVisAnmResult = &a0->mTmpVisAnmResult;
         v1 = a0->mCbVecFunc[2] != 0 ? a0->mCbVecTiming[2] : 0;
-        if (func_02076b9c_inline(a0, 2, &v1, 1) == 0) {
+        if (RunSbcCallbackAtTiming(a0, 2, &v1, 1) == 0) {
             if (a0->mRenderObj->mAnmVis == 0 || (a0->mRenderObj->mHintVisAnmExist[v0 >> 5] & (1 << (v0 & 0x1f))) == 0 ||
                 a0->mRenderObj->mFuncBlendVis(a0->mVisAnmResult, a0->mRenderObj->mAnmVis, v0) == 0) {
                 a0->mVisAnmResult->mIsVisible = a0->mC[2] & 1;
             }
         }
-        if (func_02076b9c_inline(a0, 2, &v1, 2) == 0) {
+        if (RunSbcCallbackAtTiming(a0, 2, &v1, 2) == 0) {
             if (a0->mVisAnmResult->mIsVisible != 0) {
                 a0->mFlag |= 1;
             } else {
                 a0->mFlag &= ~1;
             }
         }
-        func_02076b9c_inline(a0, 2, &v1, 3);
+        RunSbcCallbackAtTiming(a0, 2, &v1, 3);
     }
     a0->mC += 3;
 }
 
-void func_02077004(NNSG3dRS *a0, u32 a1) {
+void NNSi_G3dFuncSbc_MTX(NNSG3dRS *a0, u32 a1) {
     u32 v0;
     u32 b0;
 
     if ((a0->mFlag & 0x200) == 0 && (a0->mFlag & 1) != 0) {
         v0 = a0->mCbVecFunc[3] != 0 ? a0->mCbVecTiming[3] : 0;
-        if (func_02076b9c_inline(a0, 3, &v0, 1) == 0) {
+        if (RunSbcCallbackAtTiming(a0, 3, &v0, 1) == 0) {
             b0 = a0->mC[1];
             if ((a0->mFlag & 0x100) == 0) {
-                func_0207782c(0x14, &b0, 1);
+                NNS_G3dGeBufferOP_N(0x14, &b0, 1);
             }
         }
-        func_02076b9c_inline(a0, 3, &v0, 3);
+        RunSbcCallbackAtTiming(a0, 3, &v0, 3);
     }
     a0->mC += 2;
 }
 
-void func_02076b9c(NNSG3dRS *a0, u32 a1, const NNSG3dResMatData *a2, u32 a3) {
+void NNSi_G3dFuncSbc_MAT_InternalDefault(NNSG3dRS *renderState, u32 option, const NNSG3dResMatData *matData,
+                                         u32 materialIndex) {
     u32 v0;
     u32 v1;
     NNSG3dMatAnmResult *v2;
@@ -256,56 +259,59 @@ void func_02076b9c(NNSG3dRS *a0, u32 a1, const NNSG3dResMatData *a2, u32 a3) {
     const u8 *v4;
     u32 b0[7];
 
-    a0->mCurrentMat = a3;
-    a0->mFlag |= 8;
-    a0->mMatAnmResult = &a0->mTmpMatAnmResult;
-    v0 = a0->mCbVecFunc[4] != 0 ? a0->mCbVecTiming[4] : 0;
-    if (func_02076b9c_inline(a0, 4, &v0, 1) == 0) {
-        if (a0->mRenderObj->mRecMatAnm != 0 && (a0->mFlag & 0x80) == 0) {
-            v2 = a0->mRenderObj->mRecMatAnm + a3;
-        } else if ((a1 == 0x20 || a1 == 0x40) && (a0->mIsMatCached[a3 >> 5] & (1 << (a3 & 0x1f))) != 0) {
-            v2 = a0->mRenderObj->mRecMatAnm != 0 ? a0->mRenderObj->mRecMatAnm + a3 : &data_021510c0[a3];
+    renderState->mCurrentMat = materialIndex;
+    renderState->mFlag |= 8;
+    renderState->mMatAnmResult = &renderState->mTmpMatAnmResult;
+    v0 = renderState->mCbVecFunc[4] != 0 ? renderState->mCbVecTiming[4] : 0;
+    if (RunSbcCallbackAtTiming(renderState, 4, &v0, 1) == 0) {
+        if (renderState->mRenderObj->mRecMatAnm != 0 && (renderState->mFlag & 0x80) == 0) {
+            v2 = renderState->mRenderObj->mRecMatAnm + materialIndex;
+        } else if ((option == 0x20 || option == 0x40) &&
+                   (renderState->mIsMatCached[materialIndex >> 5] & (1 << (materialIndex & 0x1f))) != 0) {
+            v2 = renderState->mRenderObj->mRecMatAnm != 0 ? renderState->mRenderObj->mRecMatAnm + materialIndex
+                                                          : &data_021510c0[materialIndex];
         } else {
-            if (a0->mRenderObj->mRecMatAnm != 0) {
-                a0->mIsMatCached[a3 >> 5] |= 1 << (a3 & 0x1f);
-                v2 = a0->mRenderObj->mRecMatAnm + a3;
-            } else if (a1 == 0x40) {
-                a0->mIsMatCached[a3 >> 5] |= 1 << (a3 & 0x1f);
-                v2 = &data_021510c0[a3];
+            if (renderState->mRenderObj->mRecMatAnm != 0) {
+                renderState->mIsMatCached[materialIndex >> 5] |= 1 << (materialIndex & 0x1f);
+                v2 = renderState->mRenderObj->mRecMatAnm + materialIndex;
+            } else if (option == 0x40) {
+                renderState->mIsMatCached[materialIndex >> 5] |= 1 << (materialIndex & 0x1f);
+                v2 = &data_021510c0[materialIndex];
             } else {
-                v2 = &a0->mTmpMatAnmResult;
+                v2 = &renderState->mTmpMatAnmResult;
             }
             v2->mFlag = 0;
-            v3 = OFFSET_PTR(NNSG3dResDictEntryHeader, &a0->mResMat->mDict, a0->mResMat->mDict.mOfsEntry);
-            if ((OFFSET_PTR(NNSG3dResMatData, a0->mResMat, *DICT_ENTRY(u32, v3, a3))->mFlag & MATERIAL_DROP_ALPHA) !=
-                0) {
+            v3 = OFFSET_PTR(NNSG3dResDictEntryHeader, &renderState->mResMat->mDict,
+                            renderState->mResMat->mDict.mOfsEntry);
+            if ((OFFSET_PTR(NNSG3dResMatData, renderState->mResMat, *DICT_ENTRY(u32, v3, materialIndex))->mFlag &
+                 MATERIAL_DROP_ALPHA) != 0) {
                 v2->mFlag |= 0x20;
             }
-            v1 = data_02129104[(a2->mFlag >> 6) & 7];
-            v2->mPrmMatColor0 = (NNS_G3dGlb.mPrmMatColor0 & ~v1) | (a2->mDiffAmb & v1);
-            v1 = data_02129104[(a2->mFlag >> 9) & 7];
-            v2->mPrmMatColor1 = (NNS_G3dGlb.mPrmMatColor1 & ~v1) | (a2->mSpecEmi & v1);
-            v1 = a2->mPolyAttrMask;
-            v2->mPrmPolygonAttr = (NNS_G3dGlb.mPrmPolygonAttr & ~v1) | (a2->mPolyAttr & v1);
-            v2->mPrmTexImage = a2->mTexImageParam;
-            v2->mPrmTexPltt = a2->mTexPlttBase;
-            if ((a2->mFlag & MATERIAL_HAS_TEX_MATRIX) != 0) {
-                v4 = a2->mTexMtxData;
-                if ((a2->mFlag & MATERIAL_TEX_SCALE_OMITTED) == 0) {
+            v1 = data_02129104[(matData->mFlag >> 6) & 7];
+            v2->mPrmMatColor0 = (NNS_G3dGlb.mPrmMatColor0 & ~v1) | (matData->mDiffAmb & v1);
+            v1 = data_02129104[(matData->mFlag >> 9) & 7];
+            v2->mPrmMatColor1 = (NNS_G3dGlb.mPrmMatColor1 & ~v1) | (matData->mSpecEmi & v1);
+            v1 = matData->mPolyAttrMask;
+            v2->mPrmPolygonAttr = (NNS_G3dGlb.mPrmPolygonAttr & ~v1) | (matData->mPolyAttr & v1);
+            v2->mPrmTexImage = matData->mTexImageParam;
+            v2->mPrmTexPltt = matData->mTexPlttBase;
+            if ((matData->mFlag & MATERIAL_HAS_TEX_MATRIX) != 0) {
+                v4 = matData->mTexMtxData;
+                if ((matData->mFlag & MATERIAL_TEX_SCALE_OMITTED) == 0) {
                     v2->mScaleST[0] = ((const s32 *) v4)[0];
                     v2->mScaleST[1] = ((const s32 *) v4)[1];
                     v4 += 8;
                 } else {
                     v2->mFlag |= MAT_RESULT_TEX_UNIT_SCALE;
                 }
-                if ((a2->mFlag & MATERIAL_TEX_ROT_OMITTED) == 0) {
+                if ((matData->mFlag & MATERIAL_TEX_ROT_OMITTED) == 0) {
                     v2->mSinCosR[0] = ((const s16 *) v4)[0];
                     v2->mSinCosR[1] = ((const s16 *) v4)[1];
                     v4 += 4;
                 } else {
                     v2->mFlag |= MAT_RESULT_TEX_NO_ROTATION;
                 }
-                if ((a2->mFlag & MATERIAL_TEX_MOVE_OMITTED) == 0) {
+                if ((matData->mFlag & MATERIAL_TEX_MOVE_OMITTED) == 0) {
                     v2->mTransST[0] = ((const s32 *) v4)[0];
                     v2->mTransST[1] = ((const s32 *) v4)[1];
                 } else {
@@ -313,26 +319,27 @@ void func_02076b9c(NNSG3dRS *a0, u32 a1, const NNSG3dResMatData *a2, u32 a3) {
                 }
                 v2->mFlag |= MAT_RESULT_TEX_MATRIX_SET;
             }
-            if (a0->mRenderObj->mAnmMat != 0 && (a0->mRenderObj->mHintMatAnmExist[a3 >> 5] & (1 << (a3 & 0x1f))) != 0) {
-                a0->mRenderObj->mFuncBlendMat(v2, a0->mRenderObj->mAnmMat, a3);
+            if (renderState->mRenderObj->mAnmMat != 0 &&
+                (renderState->mRenderObj->mHintMatAnmExist[materialIndex >> 5] & (1 << (materialIndex & 0x1f))) != 0) {
+                renderState->mRenderObj->mFuncBlendMat(v2, renderState->mRenderObj->mAnmMat, materialIndex);
             }
             if ((v2->mFlag & 0x18) != 0) {
-                v2->mOrigWidth = a2->mOrigWidth;
-                v2->mOrigHeight = a2->mOrigHeight;
-                v2->mMagW = a2->mMagW;
-                v2->mMagH = a2->mMagH;
+                v2->mOrigWidth = matData->mOrigWidth;
+                v2->mOrigHeight = matData->mOrigHeight;
+                v2->mMagW = matData->mMagW;
+                v2->mMagH = matData->mMagH;
             }
         }
-        a0->mMatAnmResult = v2;
+        renderState->mMatAnmResult = v2;
     }
-    if (func_02076b9c_inline(a0, 4, &v0, 2) == 0) {
-        v2 = a0->mMatAnmResult;
+    if (RunSbcCallbackAtTiming(renderState, 4, &v0, 2) == 0) {
+        v2 = renderState->mMatAnmResult;
         if ((v2->mPrmPolygonAttr & MATERIAL_POLY_ALPHA_MASK) != 0) {
             if ((v2->mFlag & 0x20) != 0) {
                 v2->mPrmPolygonAttr &= ~MATERIAL_POLY_ALPHA_MASK;
             }
-            a0->mFlag &= ~2;
-            if ((a0->mFlag & 0x100) == 0) {
+            renderState->mFlag &= ~2;
+            if ((renderState->mFlag & 0x100) == 0) {
                 b0[0] = 0x293130;
                 b0[1] = v2->mPrmMatColor0;
                 b0[2] = v2->mPrmMatColor1;
@@ -340,39 +347,39 @@ void func_02076b9c(NNSG3dRS *a0, u32 a1, const NNSG3dResMatData *a2, u32 a3) {
                 b0[4] = 0x2b2a;
                 b0[5] = v2->mPrmTexImage;
                 b0[6] = v2->mPrmTexPltt;
-                func_0207782c(b0[0], &b0[1], 6);
+                NNS_G3dGeBufferOP_N(b0[0], &b0[1], 6);
                 if ((v2->mFlag & 0x18) != 0) {
-                    a0->mFuncTexMtx(v2);
+                    renderState->mFuncTexMtx(v2);
                 }
             }
         } else {
-            a0->mFlag |= 2;
+            renderState->mFlag |= 2;
         }
     }
-    func_02076b9c_inline(a0, 4, &v0, 3);
+    RunSbcCallbackAtTiming(renderState, 4, &v0, 3);
 }
 
-void func_02076b18(NNSG3dRS *a0, u32 a1) {
+void NNSi_G3dFuncSbc_MAT(NNSG3dRS *renderState, u32 option) {
     u32 v1;
     u32 v2;
     NNSG3dResMat *v3;
     NNSG3dResDictEntryHeader *v4;
     NNSG3dResMatData *v5;
 
-    v1 = a0->mFlag;
+    v1 = renderState->mFlag;
     if (!(v1 & RENDER_STATE_SKIP_DRAW)) {
-        v2 = a0->mC[1];
-        if ((v1 & RENDER_STATE_NODE_VISIBLE) || !(v1 & RENDER_STATE_MATERIAL_SET) || v2 != a0->mCurrentMat) {
-            v3 = a0->mResMat;
+        v2 = renderState->mC[1];
+        if ((v1 & RENDER_STATE_NODE_VISIBLE) || !(v1 & RENDER_STATE_MATERIAL_SET) || v2 != renderState->mCurrentMat) {
+            v3 = renderState->mResMat;
             v4 = OFFSET_PTR(NNSG3dResDictEntryHeader, &v3->mDict, v3->mDict.mOfsEntry);
             v5 = OFFSET_PTR(NNSG3dResMatData, v3, *DICT_ENTRY(u32, v4, v2));
-            data_0213cba0[v5->mItemTag](a0, a1, v5, v2);
+            data_0213cba0[v5->mItemTag](renderState, option, v5, v2);
         }
     }
-    a0->mC += 2;
+    renderState->mC += 2;
 }
 
-void func_02076a3c(NNSG3dRS *a0, u32 a1, NNSG3dResShpData *a2, u32 a3) {
+void NNSi_G3dFuncSbc_SHP_InternalDefault(NNSG3dRS *a0, u32 a1, NNSG3dResShpData *a2, u32 a3) {
     u32 v1;
     u32 v2;
 
@@ -386,7 +393,7 @@ void func_02076a3c(NNSG3dRS *a0, u32 a1, NNSG3dResShpData *a2, u32 a3) {
         v2 = 0;
     }
     if (v2 == 0 && !(a0->mFlag & RENDER_STATE_NO_GE_COMMANDS)) {
-        func_02077928(OFFSET_PTR(u8, a2, a2->mOfsDL), a2->mSizeDL);
+        NNS_G3dGeSendDL(OFFSET_PTR(u8, a2, a2->mOfsDL), a2->mSizeDL);
     }
     if (v1 == 2) {
         a0->mFlag &= ~RENDER_STATE_SKIP_COMMAND;
@@ -399,25 +406,25 @@ void func_02076a3c(NNSG3dRS *a0, u32 a1, NNSG3dResShpData *a2, u32 a3) {
     }
 }
 
-void func_020769c4(NNSG3dRS *a0, u32 a1) {
+void NNSi_G3dFuncSbc_SHP(NNSG3dRS *renderState, u32 option) {
     u32 v1;
     u32 v2;
     NNSG3dResShp *v3;
     NNSG3dResDictEntryHeader *v4;
     NNSG3dResShpData *v5;
 
-    v1 = a0->mFlag;
+    v1 = renderState->mFlag;
     if (!(v1 & RENDER_STATE_SKIP_DRAW) && (v1 & RENDER_STATE_NODE_VISIBLE) && !(v1 & RENDER_STATE_NO_ALPHA)) {
-        v3 = a0->mResShp;
-        v2 = a0->mC[1];
+        v3 = renderState->mResShp;
+        v2 = renderState->mC[1];
         v4 = OFFSET_PTR(NNSG3dResDictEntryHeader, &v3->mDict, v3->mDict.mOfsEntry);
         v5 = OFFSET_PTR(NNSG3dResShpData, v3, *DICT_ENTRY(u32, v4, v2));
-        data_0213cbb0[v5->mItemTag](a0, a1, v5, v2);
+        data_0213cbb0[v5->mItemTag](renderState, option, v5, v2);
     }
-    a0->mC += 2;
+    renderState->mC += 2;
 }
 
-void func_0207657c(NNSG3dRS *a0, u32 a1) {
+void NNSi_G3dFuncSbc_NODEDESC(NNSG3dRS *renderState, u32 option) {
     s32 v1;
     s32 v2;
     u32 b0;
@@ -438,60 +445,60 @@ void func_0207657c(NNSG3dRS *a0, u32 a1) {
     NNSG3dRenderObj *v15;
     s32 v16;
 
-    v6 = a0->mC[1];
+    v6 = renderState->mC[1];
     v7 = 4;
-    a0->mCurrentNodeDesc = v6;
-    a0->mFlag |= RENDER_STATE_NODE_DESC_SET;
-    v5 = a0->mFlag;
+    renderState->mCurrentNodeDesc = v6;
+    renderState->mFlag |= RENDER_STATE_NODE_DESC_SET;
+    v5 = renderState->mFlag;
     if (v5 & RENDER_STATE_SKIP_MATRIX) {
-        if (a1 == 0x40 || a1 == 0x60) {
+        if (option == 0x40 || option == 0x60) {
             v7++;
         }
-        if (a1 == 0x20 || a1 == 0x60) {
+        if (option == 0x20 || option == 0x60) {
             v7++;
             if (!(v5 & RENDER_STATE_NO_GE_COMMANDS)) {
-                b0 = a0->mC[4];
-                func_0207782c(0x14, &b0, 1);
+                b0 = renderState->mC[4];
+                NNS_G3dGeBufferOP_N(0x14, &b0, 1);
             }
         }
-        a0->mC += v7;
+        renderState->mC += v7;
         return;
     }
-    if (a1 == 0x40 || a1 == 0x60) {
-        if (a1 == 0x40) {
-            b1 = a0->mC[4];
+    if (option == 0x40 || option == 0x60) {
+        if (option == 0x40) {
+            b1 = renderState->mC[4];
         } else {
-            b1 = a0->mC[5];
+            b1 = renderState->mC[5];
         }
         v7++;
-        if (!(a0->mFlag & RENDER_STATE_NO_GE_COMMANDS)) {
-            func_0207782c(0x14, &b1, 1);
+        if (!(renderState->mFlag & RENDER_STATE_NO_GE_COMMANDS)) {
+            NNS_G3dGeBufferOP_N(0x14, &b1, 1);
         }
     }
-    a0->mJntAnmResult = &a0->mTmpJntAnmResult;
-    v8 = a0->mCbVecFunc[6] ? a0->mCbVecTiming[6] : 0;
+    renderState->mJntAnmResult = &renderState->mTmpJntAnmResult;
+    v8 = renderState->mCbVecFunc[6] ? renderState->mCbVecTiming[6] : 0;
     if (v8 == 1) {
-        a0->mFlag &= ~RENDER_STATE_SKIP_COMMAND;
-        a0->mCbVecFunc[6](a0);
-        v8 = a0->mCbVecFunc[6] ? a0->mCbVecTiming[6] : 0;
-        v3 = a0->mFlag & RENDER_STATE_SKIP_COMMAND;
+        renderState->mFlag &= ~RENDER_STATE_SKIP_COMMAND;
+        renderState->mCbVecFunc[6](renderState);
+        v8 = renderState->mCbVecFunc[6] ? renderState->mCbVecTiming[6] : 0;
+        v3 = renderState->mFlag & RENDER_STATE_SKIP_COMMAND;
     } else {
         v3 = 0;
     }
     if (!v3) {
-        v15 = a0->mRenderObj;
+        v15 = renderState->mRenderObj;
         if (v15->mRecJntAnm) {
             v9 = v15->mRecJntAnm + v6;
-            v3 = !(a0->mFlag & RENDER_STATE_RECORD);
+            v3 = !(renderState->mFlag & RENDER_STATE_RECORD);
         } else {
-            v9 = &a0->mTmpJntAnmResult;
+            v9 = &renderState->mTmpJntAnmResult;
             v3 = 0;
         }
         if (!v3) {
             v9->mFlag = 0;
-            v15 = a0->mRenderObj;
+            v15 = renderState->mRenderObj;
             if (!v15->mAnmJnt || !v15->mFuncBlendJnt(v9, v15->mAnmJnt, v6)) {
-                v11 = a0->mResNodeInfo;
+                v11 = renderState->mResNodeInfo;
                 v10 = OFFSET_PTR(NNSG3dResDictEntryHeader, v11, v11->mOfsEntry);
                 v13 = OFFSET_PTR(NNSG3dResNodeData, v11, *DICT_ENTRY(u32, v10, v6));
                 v12 = v13->mTransRotData;
@@ -535,40 +542,40 @@ void func_0207657c(NNSG3dRS *a0, u32 a1) {
                     v9->mRot.mElements[8] = v12[7];
                     v12 += 8;
                 }
-                a0->mFuncJntScale(v9, v12, a0->mC, v13->mFlag);
+                renderState->mFuncJntScale(v9, v12, renderState->mC, v13->mFlag);
             }
         }
-        a0->mJntAnmResult = v9;
+        renderState->mJntAnmResult = v9;
     }
     if (v8 == 2) {
-        a0->mFlag &= ~RENDER_STATE_SKIP_COMMAND;
-        a0->mCbVecFunc[6](a0);
-        v8 = a0->mCbVecFunc[6] ? a0->mCbVecTiming[6] : 0;
-        v3 = a0->mFlag & RENDER_STATE_SKIP_COMMAND;
+        renderState->mFlag &= ~RENDER_STATE_SKIP_COMMAND;
+        renderState->mCbVecFunc[6](renderState);
+        v8 = renderState->mCbVecFunc[6] ? renderState->mCbVecTiming[6] : 0;
+        v3 = renderState->mFlag & RENDER_STATE_SKIP_COMMAND;
     } else {
         v3 = 0;
     }
-    if (!v3 && !(a0->mFlag & RENDER_STATE_NO_GE_COMMANDS)) {
-        a0->mFuncJntMtx(a0->mJntAnmResult);
+    if (!v3 && !(renderState->mFlag & RENDER_STATE_NO_GE_COMMANDS)) {
+        renderState->mFuncJntMtx(renderState->mJntAnmResult);
     }
-    a0->mJntAnmResult = 0;
+    renderState->mJntAnmResult = 0;
     v4 = 0;
     if (v8 == 3) {
-        a0->mFlag &= ~RENDER_STATE_SKIP_COMMAND;
-        a0->mCbVecFunc[6](a0);
-        v4 = a0->mFlag & RENDER_STATE_SKIP_COMMAND;
+        renderState->mFlag &= ~RENDER_STATE_SKIP_COMMAND;
+        renderState->mCbVecFunc[6](renderState);
+        v4 = renderState->mFlag & RENDER_STATE_SKIP_COMMAND;
     }
-    if (a1 == 0x20 || a1 == 0x60) {
+    if (option == 0x20 || option == 0x60) {
         v7++;
-        if (!v4 && !(a0->mFlag & RENDER_STATE_NO_GE_COMMANDS)) {
-            b2 = a0->mC[4];
-            func_0207782c(0x13, &b2, 1);
+        if (!v4 && !(renderState->mFlag & RENDER_STATE_NO_GE_COMMANDS)) {
+            b2 = renderState->mC[4];
+            NNS_G3dGeBufferOP_N(0x13, &b2, 1);
         }
     }
-    a0->mC += v7;
+    renderState->mC += v7;
 }
 
-void func_02076244(NNSG3dRS *a0, u32 a1) {
+void NNSi_G3dFuncSbc_BB(NNSG3dRS *state, u32 mode) {
     u32 b0;
     u32 b1;
     MtxFx44 b2;
@@ -580,45 +587,45 @@ void func_02076244(NNSG3dRS *a0, u32 a1) {
     u32 v4;
     u32 v5;
 
-    if (a0->mFlag & RENDER_STATE_SKIP_DRAW) {
-        if (a1 == 0x40 || a1 == 0x60) {
+    if (state->mFlag & RENDER_STATE_SKIP_DRAW) {
+        if (mode == 0x40 || mode == 0x60) {
             v1++;
         }
-        if (a1 == 0x20 || a1 == 0x60) {
+        if (mode == 0x20 || mode == 0x60) {
             v1++;
         }
-        a0->mC += v1;
+        state->mC += v1;
         return;
     }
-    if (a1 == 0x40 || a1 == 0x60) {
+    if (mode == 0x40 || mode == 0x60) {
         v1++;
-        if (!(a0->mFlag & RENDER_STATE_NO_GE_COMMANDS)) {
-            if (a1 == 0x40) {
-                b0 = a0->mC[2];
+        if (!(state->mFlag & RENDER_STATE_NO_GE_COMMANDS)) {
+            if (mode == 0x40) {
+                b0 = state->mC[2];
             } else {
-                b0 = a0->mC[3];
+                b0 = state->mC[3];
             }
-            func_0207782c(0x14, &b0, 1);
+            NNS_G3dGeBufferOP_N(0x14, &b0, 1);
         }
     }
-    v4 = a0->mCbVecFunc[7] ? a0->mCbVecTiming[7] : 0;
+    v4 = state->mCbVecFunc[7] ? state->mCbVecTiming[7] : 0;
     if (v4 == 1) {
-        a0->mFlag &= ~RENDER_STATE_SKIP_COMMAND;
-        a0->mCbVecFunc[7](a0);
-        v4 = a0->mCbVecFunc[7] ? a0->mCbVecTiming[7] : 0;
-        v5 = a0->mFlag & RENDER_STATE_SKIP_COMMAND;
+        state->mFlag &= ~RENDER_STATE_SKIP_COMMAND;
+        state->mCbVecFunc[7](state);
+        v4 = state->mCbVecFunc[7] ? state->mCbVecTiming[7] : 0;
+        v5 = state->mFlag & RENDER_STATE_SKIP_COMMAND;
     } else {
         v5 = 0;
     }
-    if (!(a0->mFlag & RENDER_STATE_NO_GE_COMMANDS) && v5 == 0) {
-        func_02077a28();
+    if (!(state->mFlag & RENDER_STATE_NO_GE_COMMANDS) && v5 == 0) {
+        NNS_G3dGeFlushBuffer();
         reg_G3X_GXFIFO = 0x151110;
         reg_G3X_GXFIFO = 0;
         reg_G3X_GXFIFO = 0;
         while (G3X_GetClipMtx(&b2) != 0) {
         }
         if (NNS_G3dGlb.mFlag & RENDER_GLOBALS_APPLY_BASE_CAMERA) {
-            MTX_Copy43To44_(func_02074750(), &b3);
+            MTX_Copy43To44_(NNS_G3dGlbGetWV(), &b3);
             MTX_Concat44(&b2, &b3, &b2);
         } else if (NNS_G3dGlb.mFlag & RENDER_GLOBALS_APPLY_CAMERA) {
             MTX_Copy43To44_(&NNS_G3dGlb.mCameraMtx, &b4);
@@ -633,7 +640,7 @@ void func_02076244(NNSG3dRS *a0, u32 a1) {
         if (NNS_G3dGlb.mFlag & RENDER_GLOBALS_APPLY_BASE_CAMERA) {
             reg_G3X_GXFIFO = 0x171012;
             MIi_CpuSend32(data_0213cc00.mUnk_04, &reg_G3X_GXFIFO, 8);
-            MIi_CpuSend32(func_0207470c(), &reg_G3X_GXFIFO, 0x30);
+            MIi_CpuSend32(NNS_G3dGlbGetInvWV(), &reg_G3X_GXFIFO, 0x30);
             reg_G3X_GXFIFO = 0x1b19;
             MIi_CpuSend32(&data_0213cc00.mUnk_0c, &reg_G3X_GXFIFO, 0x3c);
         } else if (NNS_G3dGlb.mFlag & RENDER_GLOBALS_APPLY_CAMERA) {
@@ -649,21 +656,21 @@ void func_02076244(NNSG3dRS *a0, u32 a1) {
     if (v4 != 3) {
         v5 = 0;
     } else {
-        a0->mFlag &= ~RENDER_STATE_SKIP_COMMAND;
-        a0->mCbVecFunc[7](a0);
-        v5 = a0->mFlag & RENDER_STATE_SKIP_COMMAND;
+        state->mFlag &= ~RENDER_STATE_SKIP_COMMAND;
+        state->mCbVecFunc[7](state);
+        v5 = state->mFlag & RENDER_STATE_SKIP_COMMAND;
     }
-    if (a1 == 0x20 || a1 == 0x60) {
+    if (mode == 0x20 || mode == 0x60) {
         v1++;
-        if (v5 == 0 && !(a0->mFlag & RENDER_STATE_NO_GE_COMMANDS)) {
-            b1 = a0->mC[2];
-            func_0207782c(0x13, &b1, 1);
+        if (v5 == 0 && !(state->mFlag & RENDER_STATE_NO_GE_COMMANDS)) {
+            b1 = state->mC[2];
+            NNS_G3dGeBufferOP_N(0x13, &b1, 1);
         }
     }
-    a0->mC += v1;
+    state->mC += v1;
 }
 
-void func_02075eac(NNSG3dRS *a0, u32 a1) {
+void NNSi_G3dFuncSbc_BBY(NNSG3dRS *state, u32 mode) {
     u32 b0;
     u32 b1;
     MtxFx44 b2;
@@ -676,45 +683,45 @@ void func_02075eac(NNSG3dRS *a0, u32 a1) {
     u32 v4;
     u32 v5;
 
-    if (a0->mFlag & RENDER_STATE_SKIP_DRAW) {
-        if (a1 == 0x40 || a1 == 0x60) {
+    if (state->mFlag & RENDER_STATE_SKIP_DRAW) {
+        if (mode == 0x40 || mode == 0x60) {
             v1++;
         }
-        if (a1 == 0x20 || a1 == 0x60) {
+        if (mode == 0x20 || mode == 0x60) {
             v1++;
         }
-        a0->mC += v1;
+        state->mC += v1;
         return;
     }
-    if (a1 == 0x40 || a1 == 0x60) {
+    if (mode == 0x40 || mode == 0x60) {
         v1++;
-        if (!(a0->mFlag & RENDER_STATE_NO_GE_COMMANDS)) {
-            if (a1 == 0x40) {
-                b0 = a0->mC[2];
+        if (!(state->mFlag & RENDER_STATE_NO_GE_COMMANDS)) {
+            if (mode == 0x40) {
+                b0 = state->mC[2];
             } else {
-                b0 = a0->mC[3];
+                b0 = state->mC[3];
             }
-            func_0207782c(0x14, &b0, 1);
+            NNS_G3dGeBufferOP_N(0x14, &b0, 1);
         }
     }
-    v4 = a0->mCbVecFunc[8] ? a0->mCbVecTiming[8] : 0;
+    v4 = state->mCbVecFunc[8] ? state->mCbVecTiming[8] : 0;
     if (v4 == 1) {
-        a0->mFlag &= ~RENDER_STATE_SKIP_COMMAND;
-        a0->mCbVecFunc[8](a0);
-        v4 = a0->mCbVecFunc[8] ? a0->mCbVecTiming[8] : 0;
-        v5 = a0->mFlag & RENDER_STATE_SKIP_COMMAND;
+        state->mFlag &= ~RENDER_STATE_SKIP_COMMAND;
+        state->mCbVecFunc[8](state);
+        v4 = state->mCbVecFunc[8] ? state->mCbVecTiming[8] : 0;
+        v5 = state->mFlag & RENDER_STATE_SKIP_COMMAND;
     } else {
         v5 = 0;
     }
-    if (!(a0->mFlag & RENDER_STATE_NO_GE_COMMANDS) && v5 == 0) {
-        func_02077a28();
+    if (!(state->mFlag & RENDER_STATE_NO_GE_COMMANDS) && v5 == 0) {
+        NNS_G3dGeFlushBuffer();
         reg_G3X_GXFIFO = 0x151110;
         reg_G3X_GXFIFO = 0;
         reg_G3X_GXFIFO = 0;
         while (G3X_GetClipMtx(&b2) != 0) {
         }
         if (NNS_G3dGlb.mFlag & RENDER_GLOBALS_APPLY_BASE_CAMERA) {
-            MTX_Copy43To44_(func_02074750(), &b3);
+            MTX_Copy43To44_(NNS_G3dGlbGetWV(), &b3);
             MTX_Concat44(&b2, &b3, &b2);
         } else if (NNS_G3dGlb.mFlag & RENDER_GLOBALS_APPLY_CAMERA) {
             MTX_Copy43To44_(&NNS_G3dGlb.mCameraMtx, &b4);
@@ -738,7 +745,7 @@ void func_02075eac(NNSG3dRS *a0, u32 a1) {
         if (NNS_G3dGlb.mFlag & RENDER_GLOBALS_APPLY_BASE_CAMERA) {
             reg_G3X_GXFIFO = 0x171012;
             MIi_CpuSend32(data_0213cc48.mUnk_04, &reg_G3X_GXFIFO, 8);
-            MIi_CpuSend32(func_0207470c(), &reg_G3X_GXFIFO, 0x30);
+            MIi_CpuSend32(NNS_G3dGlbGetInvWV(), &reg_G3X_GXFIFO, 0x30);
             reg_G3X_GXFIFO = 0x1b19;
             MIi_CpuSend32(&data_0213cc48.mUnk_0c, &reg_G3X_GXFIFO, 0x3c);
         } else if (NNS_G3dGlb.mFlag & RENDER_GLOBALS_APPLY_CAMERA) {
@@ -754,26 +761,26 @@ void func_02075eac(NNSG3dRS *a0, u32 a1) {
     if (v4 != 3) {
         v5 = 0;
     } else {
-        a0->mFlag &= ~RENDER_STATE_SKIP_COMMAND;
-        a0->mCbVecFunc[8](a0);
-        v5 = a0->mFlag & RENDER_STATE_SKIP_COMMAND;
+        state->mFlag &= ~RENDER_STATE_SKIP_COMMAND;
+        state->mCbVecFunc[8](state);
+        v5 = state->mFlag & RENDER_STATE_SKIP_COMMAND;
     }
-    if (a1 == 0x20 || a1 == 0x60) {
+    if (mode == 0x20 || mode == 0x60) {
         v1++;
-        if (v5 == 0 && !(a0->mFlag & RENDER_STATE_NO_GE_COMMANDS)) {
-            b1 = a0->mC[2];
-            func_0207782c(0x13, &b1, 1);
+        if (v5 == 0 && !(state->mFlag & RENDER_STATE_NO_GE_COMMANDS)) {
+            b1 = state->mC[2];
+            NNS_G3dGeBufferOP_N(0x13, &b1, 1);
         }
     }
-    a0->mC += v1;
+    state->mC += v1;
 }
 
-static inline void func_02075838_inline(void *a0, u32 a1) {
-    volatile u32 v0 = 0;
-    MIi_CpuClearFast(v0, a0, a1);
+static inline void SbcMI_CpuClearFast(void *dest, u32 size) {
+    volatile u32 data = 0;
+    MIi_CpuClearFast(data, dest, size);
 }
 
-void func_02075838(NNSG3dRS *a0, u32 a1) {
+void NNSi_G3dFuncSbc_NODEMIX(NNSG3dRS *a0, u32 a1) {
     struct Unk02075838D *e;
     u32 n;
     u32 m;
@@ -793,8 +800,8 @@ void func_02075838(NNSG3dRS *a0, u32 a1) {
     n = a0->mC[2];
     w = 0;
     h = a0->mC + 3;
-    func_02075838_inline(&s, sizeof(s));
-    func_02077a28();
+    SbcMI_CpuClearFast(&s, sizeof(s));
+    NNS_G3dGeFlushBuffer();
     reg_G3_MTX_MODE = 0;
     reg_G3_MTX_STORE = 1;
     reg_G3_MTX_IDENTITY = 0;
@@ -866,28 +873,28 @@ void func_02075838(NNSG3dRS *a0, u32 a1) {
     a0->mC += (a0->mC[2] + 1) * 3;
 }
 
-static inline void func_02075754_inline(NNSG3dRS *a0, s32 a1, u32 *a2, u32 *a3) {
-    *a2 = a0->mCbVecFunc[a1] ? a0->mCbVecTiming[a1] : 0;
-    if (*a2 == 1) {
-        a0->mFlag &= ~RENDER_STATE_SKIP_COMMAND;
-        a0->mCbVecFunc[a1](a0);
-        *a2 = a0->mCbVecFunc[a1] ? a0->mCbVecTiming[a1] : 0;
-        *a3 = a0->mFlag & RENDER_STATE_SKIP_COMMAND;
+static inline void RunSbcCallbackTiming1(NNSG3dRS *renderState, s32 cbIndex, u32 *cbTiming, u32 *skip) {
+    *cbTiming = renderState->mCbVecFunc[cbIndex] ? renderState->mCbVecTiming[cbIndex] : 0;
+    if (*cbTiming == 1) {
+        renderState->mFlag &= ~RENDER_STATE_SKIP_COMMAND;
+        renderState->mCbVecFunc[cbIndex](renderState);
+        *cbTiming = renderState->mCbVecFunc[cbIndex] ? renderState->mCbVecTiming[cbIndex] : 0;
+        *skip = renderState->mFlag & RENDER_STATE_SKIP_COMMAND;
     } else {
-        *a3 = 0;
+        *skip = 0;
     }
 }
 
-void func_02075754(NNSG3dRS *a0, u32 a1) {
+void NNSi_G3dFuncSbc_CALLDL(NNSG3dRS *a0, u32 a1) {
     u32 v1;
     u32 v2;
     u8 *v3;
 
-    func_02075754_inline(a0, 10, &v1, &v2);
+    RunSbcCallbackTiming1(a0, 10, &v1, &v2);
     if (!(a0->mFlag & RENDER_STATE_NO_GE_COMMANDS) && v2 == 0) {
         v3 = a0->mC;
-        func_02077928(v3 + (v3[1] | v3[2] << 8 | v3[3] << 16 | v3[4] << 24),
-                      v3[5] | v3[6] << 8 | v3[7] << 16 | v3[8] << 24);
+        NNS_G3dGeSendDL(v3 + (v3[1] | v3[2] << 8 | v3[3] << 16 | v3[4] << 24),
+                        v3[5] | v3[6] << 8 | v3[7] << 16 | v3[8] << 24);
     }
     if (v1 == 3) {
         a0->mFlag &= ~RENDER_STATE_SKIP_COMMAND;
@@ -896,78 +903,78 @@ void func_02075754(NNSG3dRS *a0, u32 a1) {
     a0->mC += 9;
 }
 
-void func_020756e8(NNSG3dRS *a0, u32 a1) {
+void NNSi_G3dFuncSbc_POSSCALE(NNSG3dRS *renderState, u32 option) {
     u32 b0[3];
     u32 v1;
 
-    if (!(a0->mFlag & RENDER_STATE_NO_GE_COMMANDS) && !(a0->mFlag & RENDER_STATE_SKIP_DRAW)) {
-        if (a1 == 0) {
-            v1 = a0->mPosScale;
+    if (!(renderState->mFlag & RENDER_STATE_NO_GE_COMMANDS) && !(renderState->mFlag & RENDER_STATE_SKIP_DRAW)) {
+        if (option == 0) {
+            v1 = renderState->mPosScale;
             b0[2] = v1;
             b0[1] = v1;
             b0[0] = v1;
         } else {
-            v1 = a0->mInvPosScale;
+            v1 = renderState->mInvPosScale;
             b0[2] = v1;
             b0[1] = v1;
             b0[0] = v1;
         }
-        func_0207782c(0x1b, b0, 3);
+        NNS_G3dGeBufferOP_N(0x1b, b0, 3);
     }
-    a0->mC += 1;
+    renderState->mC += 1;
 }
 
-static inline void func_020753c4_inline(NNSG3dRS *a0) {
-    NNSG3dResMat *v8;
-    NNSG3dResDictEntryHeader *v9;
-    NNSG3dResMatData *v10;
-    u32 v11;
-    u8 *v12;
+static inline void WriteMaterialExtraMatrix(NNSG3dRS *renderState) {
+    NNSG3dResMat *resMat;
+    NNSG3dResDictEntryHeader *dictHeader;
+    NNSG3dResMatData *matData;
+    u32 matFlags;
+    u8 *mtxData;
 
-    v8 = a0->mResMat;
-    v9 = OFFSET_PTR(NNSG3dResDictEntryHeader, &v8->mDict, v8->mDict.mOfsEntry);
-    v10 = OFFSET_PTR(NNSG3dResMatData, v8, *DICT_ENTRY(u32, v9, a0->mC[1]));
-    v11 = v10->mFlag;
-    if (v11 & MATERIAL_HAS_EXTRA_MATRIX) {
-        v12 = v10->mTexMtxData;
-        if (!(v11 & MATERIAL_TEX_SCALE_OMITTED)) {
-            v12 += 8;
+    resMat = renderState->mResMat;
+    dictHeader = OFFSET_PTR(NNSG3dResDictEntryHeader, &resMat->mDict, resMat->mDict.mOfsEntry);
+    matData = OFFSET_PTR(NNSG3dResMatData, resMat, *DICT_ENTRY(u32, dictHeader, renderState->mC[1]));
+    matFlags = matData->mFlag;
+    if (matFlags & MATERIAL_HAS_EXTRA_MATRIX) {
+        mtxData = matData->mTexMtxData;
+        if (!(matFlags & MATERIAL_TEX_SCALE_OMITTED)) {
+            mtxData += 8;
         }
-        if (!(v11 & MATERIAL_TEX_ROT_OMITTED)) {
-            v12 += 4;
+        if (!(matFlags & MATERIAL_TEX_ROT_OMITTED)) {
+            mtxData += 4;
         }
-        if (!(v11 & MATERIAL_TEX_MOVE_OMITTED)) {
-            v12 += 8;
+        if (!(matFlags & MATERIAL_TEX_MOVE_OMITTED)) {
+            mtxData += 8;
         }
-        func_0207782c(0x18, v12, 0x10);
+        NNS_G3dGeBufferOP_N(0x18, mtxData, 0x10);
     }
 }
 
-static inline void func_020753c4_inline2(NNSG3dRS *a0, s32 a1, u32 *a2, u32 *a3) {
-    if (*a2 == 2) {
-        a0->mFlag &= ~RENDER_STATE_SKIP_COMMAND;
-        a0->mCbVecFunc[a1](a0);
-        *a2 = a0->mCbVecFunc[a1] ? a0->mCbVecTiming[a1] : 0;
-        *a3 = a0->mFlag & RENDER_STATE_SKIP_COMMAND;
+static inline void RunSbcCallbackTiming2(NNSG3dRS *renderState, s32 cbIndex, u32 *cbTiming, u32 *skip) {
+    if (*cbTiming == 2) {
+        renderState->mFlag &= ~RENDER_STATE_SKIP_COMMAND;
+        renderState->mCbVecFunc[cbIndex](renderState);
+        *cbTiming = renderState->mCbVecFunc[cbIndex] ? renderState->mCbVecTiming[cbIndex] : 0;
+        *skip = renderState->mFlag & RENDER_STATE_SKIP_COMMAND;
     } else {
-        *a3 = 0;
+        *skip = 0;
     }
 }
 
-static inline u32 func_020753c4_inline3(NNSG3dRS *a0, s32 a1, u32 a2) {
-    u32 v5;
+static inline u32 RunSbcCallbackTiming3(NNSG3dRS *renderState, s32 cbIndex, u32 cbTiming) {
+    u32 skip;
 
-    if (a2 != 3) {
-        v5 = 0;
+    if (cbTiming != 3) {
+        skip = 0;
     } else {
-        a0->mFlag &= ~RENDER_STATE_SKIP_COMMAND;
-        a0->mCbVecFunc[a1](a0);
-        v5 = a0->mFlag & RENDER_STATE_SKIP_COMMAND;
+        renderState->mFlag &= ~RENDER_STATE_SKIP_COMMAND;
+        renderState->mCbVecFunc[cbIndex](renderState);
+        skip = renderState->mFlag & RENDER_STATE_SKIP_COMMAND;
     }
-    return v5;
+    return skip;
 }
 
-void func_020753c4(NNSG3dRS *a0, u32 a1) {
+void NNSi_G3dFuncSbc_ENVMAP(NNSG3dRS *a0, u32 a1) {
     u32 b0;
     u32 b1;
     u32 b2;
@@ -987,11 +994,11 @@ void func_020753c4(NNSG3dRS *a0, u32 a1) {
             a0->mMatAnmResult->mPrmTexImage &= ~0xc0000000;
             a0->mMatAnmResult->mPrmTexImage |= TEXCOORD_SOURCE_ENVIRONMENT;
             data_0213cb98[1] = a0->mMatAnmResult->mPrmTexImage;
-            func_0207782c(data_0213cb98[0], &data_0213cb98[1], 1);
+            NNS_G3dGeBufferOP_N(data_0213cb98[0], &data_0213cb98[1], 1);
         }
         b0 = 3;
-        func_0207782c(0x10, &b0, 1);
-        func_02075754_inline(a0, 12, &v4, &v5);
+        NNS_G3dGeBufferOP_N(0x10, &b0, 1);
+        RunSbcCallbackTiming1(a0, 12, &v4, &v5);
         if (v5 == 0) {
             v6 = a0->mMatAnmResult;
             v1 = v6->mOrigWidth;
@@ -999,39 +1006,39 @@ void func_020753c4(NNSG3dRS *a0, u32 a1) {
             b6[0] = v1 << 15;
             b6[1] = -v2 << 15;
             b6[2] = 0x10000;
-            func_0207782c(0x1b, b6, 3);
+            NNS_G3dGeBufferOP_N(0x1b, b6, 3);
             b1 = (u16) ((s16) (v1 << 3)) | ((u16) ((s32) (v2 << 19) >> 16) << 16);
-            func_0207782c(0x22, &b1, 1);
+            NNS_G3dGeBufferOP_N(0x22, &b1, 1);
         }
-        func_020753c4_inline2(a0, 12, &v4, &v5);
+        RunSbcCallbackTiming2(a0, 12, &v4, &v5);
         if (v5 == 0) {
-            func_020753c4_inline(a0);
+            WriteMaterialExtraMatrix(a0);
         }
-        v5 = func_020753c4_inline3(a0, 12, v4);
+        v5 = RunSbcCallbackTiming3(a0, 12, v4);
         if (v5 == 0) {
             b2 = 2;
-            func_0207782c(0x10, &b2, 1);
+            NNS_G3dGeBufferOP_N(0x10, &b2, 1);
             NNS_G3dGetCurrentMtx(0, b5);
             b3 = 3;
-            func_0207782c(0x10, &b3, 1);
+            NNS_G3dGeBufferOP_N(0x10, &b3, 1);
             if (NNS_G3dGlb.mFlag & RENDER_GLOBALS_APPLY_BASE_CAMERA) {
-                func_0207782c(0x1a, &NNS_G3dGlb.mCameraMtx, 9);
-                func_0207782c(0x1a, &NNS_G3dGlb.mPrmBaseRot, 9);
-                func_0207782c(0x1a, b5, 9);
+                NNS_G3dGeBufferOP_N(0x1a, &NNS_G3dGlb.mCameraMtx, 9);
+                NNS_G3dGeBufferOP_N(0x1a, &NNS_G3dGlb.mPrmBaseRot, 9);
+                NNS_G3dGeBufferOP_N(0x1a, b5, 9);
             } else if (NNS_G3dGlb.mFlag & RENDER_GLOBALS_APPLY_CAMERA) {
-                func_0207782c(0x1a, &NNS_G3dGlb.mCameraMtx, 9);
-                func_0207782c(0x1a, b5, 9);
+                NNS_G3dGeBufferOP_N(0x1a, &NNS_G3dGlb.mCameraMtx, 9);
+                NNS_G3dGeBufferOP_N(0x1a, b5, 9);
             } else {
-                func_0207782c(0x1a, b5, 9);
+                NNS_G3dGeBufferOP_N(0x1a, b5, 9);
             }
         }
         b4 = 2;
-        func_0207782c(0x10, &b4, 1);
+        NNS_G3dGeBufferOP_N(0x10, &b4, 1);
     }
     a0->mC += 3;
 }
 
-void func_02075030(NNSG3dRS *a0, u32 a1) {
+void NNSi_G3dFuncSbc_PRJMAP(NNSG3dRS *a0, u32 a1) {
     u32 b0;
     u32 b1;
     u32 b2;
@@ -1048,14 +1055,14 @@ void func_02075030(NNSG3dRS *a0, u32 a1) {
     if (!(a0->mFlag & RENDER_STATE_SKIP_DRAW) && (a0->mFlag & RENDER_STATE_NODE_VISIBLE)) {
         NNS_G3dGetCurrentMtx(&b4, 0);
         b0 = 30;
-        func_0207782c(0x13, &b0, 1);
+        NNS_G3dGeBufferOP_N(0x13, &b0, 1);
         if ((a0->mMatAnmResult->mPrmTexImage & 0xc0000000) != TEXCOORD_SOURCE_PROJECTION) {
             a0->mMatAnmResult->mPrmTexImage &= ~0xc0000000;
             a0->mMatAnmResult->mPrmTexImage |= TEXCOORD_SOURCE_PROJECTION;
             data_0213cb90[1] = a0->mMatAnmResult->mPrmTexImage;
-            func_0207782c(data_0213cb90[0], &data_0213cb90[1], 1);
+            NNS_G3dGeBufferOP_N(data_0213cb90[0], &data_0213cb90[1], 1);
         }
-        func_02075754_inline(a0, 13, &v4, &v5);
+        RunSbcCallbackTiming1(a0, 13, &v4, &v5);
         if (v5 == 0) {
             v6 = a0->mMatAnmResult;
             v2 = v6->mOrigHeight;
@@ -1064,25 +1071,25 @@ void func_02075030(NNSG3dRS *a0, u32 a1) {
             data_0213cbc0[5] = -v2 << 15;
             data_0213cbc0[12] = v1 << 15;
             data_0213cbc0[13] = v2 << 15;
-            func_0207782c(0x16, data_0213cbc0, 0x10);
+            NNS_G3dGeBufferOP_N(0x16, data_0213cbc0, 0x10);
         }
-        func_020753c4_inline2(a0, 13, &v4, &v5);
+        RunSbcCallbackTiming2(a0, 13, &v4, &v5);
         if (v5 == 0) {
-            func_020753c4_inline(a0);
+            WriteMaterialExtraMatrix(a0);
         }
-        v5 = func_020753c4_inline3(a0, 13, v4);
+        v5 = RunSbcCallbackTiming3(a0, 13, v4);
         if (v5 == 0) {
             if (NNS_G3dGlb.mFlag & RENDER_GLOBALS_APPLY_BASE_CAMERA) {
-                func_0207782c(0x1c, &NNS_G3dGlb.mPrmBaseTrans, 3);
-                func_0207782c(0x1a, &NNS_G3dGlb.mPrmBaseRot, 9);
-                func_0207782c(0x19, &b4, 0xc);
+                NNS_G3dGeBufferOP_N(0x1c, &NNS_G3dGlb.mPrmBaseTrans, 3);
+                NNS_G3dGeBufferOP_N(0x1a, &NNS_G3dGlb.mPrmBaseRot, 9);
+                NNS_G3dGeBufferOP_N(0x19, &b4, 0xc);
             } else if (NNS_G3dGlb.mFlag & RENDER_GLOBALS_APPLY_CAMERA) {
-                func_0207782c(0x19, &b4, 0xc);
+                NNS_G3dGeBufferOP_N(0x19, &b4, 0xc);
             } else {
-                func_0207782c(0x19, NNS_G3dGlbGetInvV(), 0xc);
-                func_0207782c(0x19, &b4, 0xc);
+                NNS_G3dGeBufferOP_N(0x19, NNS_G3dGlbGetInvV(), 0xc);
+                NNS_G3dGeBufferOP_N(0x19, &b4, 0xc);
             }
-            func_02077a28();
+            NNS_G3dGeFlushBuffer();
             reg_G3_MTX_MODE = 0;
             reg_G3_MTX_PUSH = 0;
             reg_G3_MTX_IDENTITY = 0;
@@ -1090,14 +1097,14 @@ void func_02075030(NNSG3dRS *a0, u32 a1) {
             }
             reg_G3_MTX_POP = 1;
             reg_G3_MTX_MODE = 3;
-            func_0207782c(0x16, b5, 0x10);
+            NNS_G3dGeBufferOP_N(0x16, b5, 0x10);
             b1 = PACK_HALFWORDS((s16) (b5[12] >> 4 << 2 >> 10), b5[13] >> 4 << 8 >> 16);
-            func_0207782c(0x22, &b1, 1);
+            NNS_G3dGeBufferOP_N(0x22, &b1, 1);
         }
         b2 = 2;
-        func_0207782c(0x10, &b2, 1);
+        NNS_G3dGeBufferOP_N(0x10, &b2, 1);
         b3 = 30;
-        func_0207782c(0x14, &b3, 1);
+        NNS_G3dGeBufferOP_N(0x14, &b3, 1);
     }
     a0->mC += 3;
 }

@@ -164,7 +164,7 @@ struct Unk02159e28 *func_020c9304(struct Unk0207d42cB **a0) {
     data_02159e28 = func_020038a8(a0, 0x44);
     data_02159e20 = data_0213cc90.mUnk_18;
     data_0213cc90.mUnk_18 = func_01ffe698;
-    func_02077aa8((s32 *) data_027c0860);
+    NNS_G3dGeSetBuffer((s32 *) data_027c0860);
     data_02159e28->mUnk_00 = func_020ca484(a0);
     data_02159e28->mUnk_08 = 0;
     NNS_GfdInitFrmTexVramManager((u16) ((u32) func_02068bb4() >> 0x11), 1);

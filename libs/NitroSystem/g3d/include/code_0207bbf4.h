@@ -14,8 +14,8 @@ struct Unk0207be8cY {
 
 extern void (*data_0213cd50[])();
 
-void func_0207bbf4(MtxFx44 *a0, NNSG3dMatAnmResult *a1);
-void func_0207bc7c(MtxFx44 *a0, NNSG3dMatAnmResult *a1);
-void func_0207bd74(MtxFx44 *a0, NNSG3dMatAnmResult *a1);
-void func_0207be8c(NNSG3dMatAnmResult *a0);
-void func_0207c01c(MtxFx44 *a0);
+void FillTexMtxNoResetScaleTranslate(MtxFx44 *a0, NNSG3dMatAnmResult *a1);
+void FillTexMtxNoResetRotateTranslate(MtxFx44 *a0, NNSG3dMatAnmResult *a1);
+void FillTexMtxNoResetScaleRotateTranslate(MtxFx44 *a0, NNSG3dMatAnmResult *a1);
+void NNSi_G3dSendTexSRTXsi(NNSG3dMatAnmResult *a0);
+void FillTexMtxAfterResetIdentity(MtxFx44 *a0);

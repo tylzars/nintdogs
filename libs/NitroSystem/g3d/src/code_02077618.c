@@ -25,7 +25,7 @@ void NNS_G3dDraw1Mat1Shp(NNSG3dResMdl *resMdl, u32 matId, u32 shpId, BOOL sendMa
         scale[0] = posScale;
         scale[1] = posScale;
         scale[2] = posScale;
-        func_0207782c(0x1b, scale, 3);
+        NNS_G3dGeBufferOP_N(0x1b, scale, 3);
     }
     if (sendMat != 0) {
         matBlock = OFFSET_PTR(NNSG3dResMat, resMdl, resMdl->mOfsMat);
@@ -45,7 +45,7 @@ void NNS_G3dDraw1Mat1Shp(NNSG3dResMdl *resMdl, u32 matId, u32 shpId, BOOL sendMa
         words[4] = 0x2b2a;
         words[5] = matData->mTexImageParam;
         words[6] = matData->mTexPlttBase;
-        func_0207782c(words[0], &words[1], 6);
+        NNS_G3dGeBufferOP_N(words[0], &words[1], 6);
         if (matData->mFlag & MATERIAL_HAS_TEX_MATRIX) {
             sendTexSRT = data_0213cb80[resMdl->mInfo.mTexMtxMode];
             texResult.mFlag = MAT_RESULT_TEX_MATRIX_SET;
@@ -80,12 +80,12 @@ void NNS_G3dDraw1Mat1Shp(NNSG3dResMdl *resMdl, u32 matId, u32 shpId, BOOL sendMa
     shpBlock = OFFSET_PTR(NNSG3dResShp, resMdl, resMdl->mOfsShp);
     entries = OFFSET_PTR(NNSG3dResDictEntryHeader, &shpBlock->mDict, shpBlock->mDict.mOfsEntry);
     shpData = OFFSET_PTR(NNSG3dResShpData, shpBlock, *DICT_ENTRY(u32, entries, shpId));
-    func_02077928(OFFSET_PTR(u8, shpData, shpData->mOfsDL), shpData->mSizeDL);
+    NNS_G3dGeSendDL(OFFSET_PTR(u8, shpData, shpData->mOfsDL), shpData->mSizeDL);
     posScale = resMdl->mInfo.mInvPosScale;
     if (posScale != FIXED12_UNIT) {
         invScale[0] = posScale;
         invScale[1] = posScale;
         invScale[2] = posScale;
-        func_0207782c(0x1b, invScale, 3);
+        NNS_G3dGeBufferOP_N(0x1b, invScale, 3);
     }
 }

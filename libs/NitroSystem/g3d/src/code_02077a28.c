@@ -4,7 +4,7 @@
 #include "geometry_flush_and_node_opcodes.h"
 #include "registers.h"
 
-void func_02077a28(void) {
+void NNS_G3dGeFlushBuffer(void) {
     s32 *v1;
     s32 v2;
 

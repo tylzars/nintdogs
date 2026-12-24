@@ -285,7 +285,7 @@ void func_02114820(void) {
                 (0xffff & (u32) ((data_0215a074->mUnk_19c[v2] & 0xffff) << 3) >> 3) | (v6 >> 4 << 0x10);
             data_0215a074->mUnk_1a8[v2] = (v7 >> 3 << 0x10) | (0xffff & (v8 >> 3));
             NNS_G3dTexSetTexKey(v5, data_0215a074->mUnk_19c[v2], 0);
-            func_020741cc(v5, data_0215a074->mUnk_1a8[v2]);
+            NNS_G3dPlttSetPlttKey(v5, data_0215a074->mUnk_1a8[v2]);
             NNS_G3dTexLoad(v5, 1);
             NNS_G3dPlttLoad(v5, 1);
             NNS_G3dBindMdlSet(NNS_G3dGetMdlSet(v4), v5);

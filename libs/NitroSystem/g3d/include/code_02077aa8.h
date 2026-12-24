@@ -17,8 +17,8 @@ extern s32 (*data_0213cd74)();
 extern s32 (*data_0213cd78)();
 extern s32 (*data_0213cd7c)();
 
-void func_02077aa8(s32 *a0);
-s32 func_02077ac8(NNSG3dResFileHeader *a0);
+void NNS_G3dGeSetBuffer(s32 *commandBuffer);
+s32 NNS_G3dResDefaultSetup(NNSG3dResFileHeader *file);
 s32 func_02077d30(u8 *a0, void *a1, s32 a2);
 struct Unk02077d9c *func_02077d9c(struct Unk02077d9c *a0, s32 a1);
 s32 func_02077dfc(struct Unk02077d9c *a0);

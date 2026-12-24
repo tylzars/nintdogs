@@ -204,7 +204,7 @@ void func_02006c04(struct Unk02006cb4 *a0, void *a1, s32 *a2, void *a3, u16 a4, 
     s32 v1;
 
     v1 = a0->mUnk_02;
-    a0->mUnk_02 = a0->mUnk_02 + func_02073acc(a0->mUnk_04 + v1, (u16) (a0->mUnk_00 - v1), a1, a2, a3, a4, a5);
+    a0->mUnk_02 = a0->mUnk_02 + NNS_G2dMakeCellToOams(a0->mUnk_04 + v1, (u16) (a0->mUnk_00 - v1), a1, a2, a3, a4, a5);
 }
 
 NNSG2dCellDataBank *func_02006bd0(NNSG2dBinaryFileHeader *a0) {

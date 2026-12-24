@@ -1,7 +1,7 @@
 #include "code_0207ac30.h"
 #include "fixed_divide_and_square_root.h"
 
-void func_0207acf4(MtxFx44 *a0, NNSG3dMatAnmResult *a1) {
+void texmtxCalc_flagT_(MtxFx44 *matrix, NNSG3dMatAnmResult *matAnmResult) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -13,38 +13,40 @@ void func_0207acf4(MtxFx44 *a0, NNSG3dMatAnmResult *a1) {
     s32 v9;
     s32 v10;
 
-    v1 = a1->mOrigWidth << 0xc;
-    v2 = a1->mOrigHeight << 0xc;
+    v1 = matAnmResult->mOrigWidth << 0xc;
+    v2 = matAnmResult->mOrigHeight << 0xc;
     FX_DivAsync(v2, v1);
-    v3 = a1->mSinCosR[1];
-    v4 = a1->mScaleST[0];
-    v5 = a1->mSinCosR[0];
-    v6 = a1->mScaleST[1];
+    v3 = matAnmResult->mSinCosR[1];
+    v4 = matAnmResult->mScaleST[0];
+    v5 = matAnmResult->mSinCosR[0];
+    v6 = matAnmResult->mScaleST[1];
     v8 = (s32) ((s64) v4 * v5 >> 12);
     v7 = (s32) ((s64) v4 * v3 >> 12);
     v9 = (s32) ((s64) v6 * v5 >> 12);
     v10 = (s32) ((s64) v6 * v3 >> 12);
-    a0->mRows[0].x = v7;
-    a0->mRows[1].y = v10;
-    a0->mRows[0].y = -v9 * FX_GetDivResult() >> 0xc;
+    matrix->mRows[0].x = v7;
+    matrix->mRows[1].y = v10;
+    matrix->mRows[0].y = -v9 * FX_GetDivResult() >> 0xc;
     FX_DivAsync(v1, v2);
-    a0->mRows[3].x = a1->mOrigWidth * (a1->mScaleST[0] - (v8 + v7)) << 3;
-    a0->mRows[3].y = a1->mOrigHeight * (v9 - v10 - a1->mScaleST[1] + 0x2000) << 3;
-    a0->mRows[1].x = v8 * FX_GetDivResult() >> 0xc;
+    matrix->mRows[3].x = matAnmResult->mOrigWidth * (matAnmResult->mScaleST[0] - (v8 + v7)) << 3;
+    matrix->mRows[3].y = matAnmResult->mOrigHeight * (v9 - v10 - matAnmResult->mScaleST[1] + 0x2000) << 3;
+    matrix->mRows[1].x = v8 * FX_GetDivResult() >> 0xc;
 }
 
-void func_0207ac30(MtxFx44 *a0, NNSG3dMatAnmResult *a1) {
+void texmtxCalc_flagTS_(MtxFx44 *matrix, NNSG3dMatAnmResult *matAnmResult) {
     s32 v1;
     s32 v2;
 
-    v1 = a1->mOrigWidth << 0xc;
-    v2 = a1->mOrigHeight << 0xc;
+    v1 = matAnmResult->mOrigWidth << 0xc;
+    v2 = matAnmResult->mOrigHeight << 0xc;
     FX_DivAsync(v2, v1);
-    a0->mRows[0].x = a1->mSinCosR[1];
-    a0->mRows[1].y = a1->mSinCosR[1];
-    a0->mRows[0].y = -a1->mSinCosR[0] * FX_GetDivResult() >> 0xc;
+    matrix->mRows[0].x = matAnmResult->mSinCosR[1];
+    matrix->mRows[1].y = matAnmResult->mSinCosR[1];
+    matrix->mRows[0].y = -matAnmResult->mSinCosR[0] * FX_GetDivResult() >> 0xc;
     FX_DivAsync(v1, v2);
-    a0->mRows[3].x = a1->mOrigWidth * ((s32) - (a1->mSinCosR[0] + a1->mSinCosR[1]) + 0x1000) << 3;
-    a0->mRows[3].y = a1->mOrigHeight * (a1->mSinCosR[0] - a1->mSinCosR[1] + 0x1000) << 3;
-    a0->mRows[1].x = a1->mSinCosR[0] * FX_GetDivResult() >> 0xc;
+    matrix->mRows[3].x =
+        matAnmResult->mOrigWidth * ((s32) - (matAnmResult->mSinCosR[0] + matAnmResult->mSinCosR[1]) + 0x1000) << 3;
+    matrix->mRows[3].y = matAnmResult->mOrigHeight * (matAnmResult->mSinCosR[0] - matAnmResult->mSinCosR[1] + 0x1000)
+                         << 3;
+    matrix->mRows[1].x = matAnmResult->mSinCosR[0] * FX_GetDivResult() >> 0xc;
 }

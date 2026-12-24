@@ -7,10 +7,10 @@ extern u32 data_0213cb90[];
 extern u32 data_0213cb98[];
 extern s32 data_0213cbc0[];
 
-void func_02075030(NNSG3dRS *a0, u32 a1);
-void func_020753c4(NNSG3dRS *a0, u32 a1);
-void func_020756e8(NNSG3dRS *a0, u32 a1);
-void func_02075754(NNSG3dRS *a0, u32 a1);
+void NNSi_G3dFuncSbc_PRJMAP(NNSG3dRS *a0, u32 a1);
+void NNSi_G3dFuncSbc_ENVMAP(NNSG3dRS *a0, u32 a1);
+void NNSi_G3dFuncSbc_POSSCALE(NNSG3dRS *renderState, u32 option);
+void NNSi_G3dFuncSbc_CALLDL(NNSG3dRS *a0, u32 a1);
 
 #include "fixed_divide_and_square_root.h"
 #include "matrix_4x3_basic_2.h"
@@ -26,7 +26,7 @@ struct Unk021524c0 {
     /* 40 */ s32 mUnk_40[9];
 };
 
-void func_02075838(NNSG3dRS *a0, u32 a1);
+void NNSi_G3dFuncSbc_NODEMIX(NNSG3dRS *a0, u32 a1);
 
 struct Unk0213cc00 {
     /* 00 */ u32 mUnk_00;
@@ -40,7 +40,7 @@ void MTX_Copy43To44_(const void *a0, void *a1);
 extern struct Unk0213cc00 data_0213cc48;
 s32 MIi_CpuSend32(const void *a0, volatile void *a1, u32 a2);
 
-void func_02075eac(NNSG3dRS *a0, u32 a1);
+void NNSi_G3dFuncSbc_BBY(NNSG3dRS *state, u32 mode);
 
 #include "code_02077618.h"
 
@@ -50,11 +50,11 @@ extern void (*data_0213cba0[])(NNSG3dRS *, u32, const NNSG3dResMatData *, u32);
 extern void (*data_0213cbb0[])(NNSG3dRS *, u32, NNSG3dResShpData *, u32);
 extern struct Unk0213cc00 data_0213cc00;
 
-void func_02076244(NNSG3dRS *a0, u32 a1);
-void func_0207657c(NNSG3dRS *a0, u32 a1);
-void func_020769c4(NNSG3dRS *a0, u32 a1);
-void func_02076a3c(NNSG3dRS *a0, u32 a1, NNSG3dResShpData *a2, u32 a3);
-void func_02076b18(NNSG3dRS *a0, u32 a1);
+void NNSi_G3dFuncSbc_BB(NNSG3dRS *state, u32 mode);
+void NNSi_G3dFuncSbc_NODEDESC(NNSG3dRS *renderState, u32 option);
+void NNSi_G3dFuncSbc_SHP(NNSG3dRS *renderState, u32 option);
+void NNSi_G3dFuncSbc_SHP_InternalDefault(NNSG3dRS *a0, u32 a1, NNSG3dResShpData *a2, u32 a3);
+void NNSi_G3dFuncSbc_MAT(NNSG3dRS *renderState, u32 option);
 
 #include "code_02073dc4.h"
 
@@ -69,12 +69,13 @@ extern struct Unk0213cc90 data_0213cc90;
 extern NNSG3dRS *NNS_G3dRS;
 extern NNSG3dMatAnmResult data_021510c0[];
 
-void func_02076b9c(NNSG3dRS *a0, u32 a1, const NNSG3dResMatData *a2, u32 a3);
-void func_02077004(NNSG3dRS *a0, u32 a1);
-void func_020770dc(NNSG3dRS *a0, u32 a1);
-void func_02077268(NNSG3dRS *a0, u32 a1);
-void func_02077294(NNSG3dRS *a0, u32 a1);
-void func_020772c0(NNSG3dRenderObj *a0);
-void func_020773bc(u32 *a0, const NNSG3dAnmObj *a1);
-void func_02077434(NNSG3dRS *a0, NNSG3dRenderObj *a1);
-void func_020775c8(NNSG3dRS *a0);
+void NNSi_G3dFuncSbc_MAT_InternalDefault(NNSG3dRS *renderState, u32 option, const NNSG3dResMatData *matData,
+                                         u32 materialIndex);
+void NNSi_G3dFuncSbc_MTX(NNSG3dRS *a0, u32 a1);
+void NNSi_G3dFuncSbc_NODE(NNSG3dRS *a0, u32 a1);
+void NNSi_G3dFuncSbc_RET(NNSG3dRS *a0, u32 a1);
+void NNSi_G3dFuncSbc_NOP(NNSG3dRS *a0, u32 a1);
+void NNS_G3dDraw(NNSG3dRenderObj *renderObj);
+void SbcUpdateHintVec_(u32 *a0, const NNSG3dAnmObj *a1);
+void G3dDrawInternal_(NNSG3dRS *renderState, NNSG3dRenderObj *renderObj);
+void G3dDrawInternal_Loop_(NNSG3dRS *renderState);

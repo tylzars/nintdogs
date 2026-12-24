@@ -66,7 +66,7 @@ void func_01ffe698(NNSG3dRS *a0, u32 a1) {
             v2++;
             if ((v1 & 0x100) == 0) {
                 b4 = a0->mC[4];
-                func_0207782c(0x14, &b4, 1);
+                NNS_G3dGeBufferOP_N(0x14, &b4, 1);
             }
         }
         a0->mC += v2;
@@ -80,7 +80,7 @@ void func_01ffe698(NNSG3dRS *a0, u32 a1) {
             b8 = a0->mC[5];
         }
         if ((a0->mFlag & 0x100) == 0) {
-            func_0207782c(0x14, &b8, 1);
+            NNS_G3dGeBufferOP_N(0x14, &b8, 1);
         }
     }
     v4 = &b80;
@@ -171,7 +171,7 @@ void func_01ffe698(NNSG3dRS *a0, u32 a1) {
     v27 = func_01ffe698_inline(data_027c0b64->mUnk_1c->mUnk_5c, a0->mC[1]);
     if (v27->mUnk_08 != 0) {
         v29 = &data_027c0b68[0].mUnk_0c;
-        func_02077a28();
+        NNS_G3dGeFlushBuffer();
         reg_G3X_GXFIFO = 0x151110;
         reg_G3X_GXFIFO = 0;
         while (G3X_GetClipMtx(&b16) != 0) {
@@ -184,7 +184,7 @@ void func_01ffe698(NNSG3dRS *a0, u32 a1) {
         v2++;
         if ((a0->mFlag & 0x100) == 0) {
             b12 = a0->mC[4];
-            func_0207782c(0x13, &b12, 1);
+            NNS_G3dGeBufferOP_N(0x13, &b12, 1);
         }
     }
     a0->mC += v2;

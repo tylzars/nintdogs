@@ -7,8 +7,8 @@
 
 void *func_02077f1c(void *a0, NNSG3dResMdl *a1);
 NNSG3dAnmObj *func_02077f34(void *a0, NNSG3dResAnmHeader *a1, void *a2);
-void func_02077f5c(NNSG3dResMdl *a0, s32 a1);
-void func_02077fa4(NNSG3dResMdl *a0, s32 a1);
-void func_02077fec(NNSG3dResMdl *a0, s32 a1);
-void func_02078034(NNSG3dResMdl *a0, s32 a1);
-void func_0207807c(NNSG3dResMdl *a0, s32 a1);
+void NNS_G3dMdlSetMdlLightEnableFlagAll(NNSG3dResMdl *mdl, s32 light);
+void NNS_G3dMdlSetMdlEmiAll(NNSG3dResMdl *mdl, s32 color);
+void NNS_G3dMdlSetMdlSpecAll(NNSG3dResMdl *mdl, s32 color);
+void NNS_G3dMdlSetMdlAmbAll(NNSG3dResMdl *mdl, s32 color);
+void NNS_G3dMdlSetMdlDiffAll(NNSG3dResMdl *mdl, s32 color);

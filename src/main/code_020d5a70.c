@@ -100,7 +100,7 @@ void func_020d5a70(void) {
     func_02089a4c(v1);
     func_02006074((s32 *) v1, data_021442c0, data_021442d8);
     func_02065194(0x14);
-    func_020779f4(1);
+    NNS_G3dGeUseFastDma(1);
     func_020c0e24();
     func_020d2b80(v1);
     func_020cbdac(v1);

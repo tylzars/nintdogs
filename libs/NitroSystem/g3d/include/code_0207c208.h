@@ -5,10 +5,10 @@
 #include "matrix_concat_and_fixed_division.h"
 #include "frame_texture_vram_alloc.h"
 
-void func_0207c208(MtxFx44 *a0, NNSG3dMatAnmResult *a1);
-void func_0207c268(MtxFx44 *a0, NNSG3dMatAnmResult *a1);
-void func_0207c2f0(MtxFx44 *a0, NNSG3dMatAnmResult *a1);
-void func_0207c3dc(MtxFx44 *a0, NNSG3dMatAnmResult *a1);
+void FillTexMtxAfterResetTranslate(MtxFx44 *a0, NNSG3dMatAnmResult *a1);
+void FillTexMtxAfterResetScaleTranslate(MtxFx44 *a0, NNSG3dMatAnmResult *a1);
+void FillTexMtxAfterResetRotateTranslate(MtxFx44 *a0, NNSG3dMatAnmResult *a1);
+void FillTexMtxAfterResetScaleRotateTranslate(MtxFx44 *a0, NNSG3dMatAnmResult *a1);
 s32 FreeTexVram_(void);
 s32 AllocTexVram_(void);
 s32 FreePlttVram_(void);

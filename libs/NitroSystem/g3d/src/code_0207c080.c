@@ -1,7 +1,7 @@
 #include "code_0207c080.h"
 #include "fixed_divide_and_square_root.h"
 
-void func_0207c130(MtxFx44 *a0, NNSG3dMatAnmResult *a1) {
+void FillTexMtxAfterResetScaleRotate(MtxFx44 *a0, NNSG3dMatAnmResult *a1) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -29,7 +29,7 @@ void func_0207c130(MtxFx44 *a0, NNSG3dMatAnmResult *a1) {
     a0->mRows[1].x = -v8 * FX_GetDivResult() >> 0xc;
 }
 
-void func_0207c080(MtxFx44 *a0, NNSG3dMatAnmResult *a1) {
+void FillTexMtxAfterResetRotate(MtxFx44 *a0, NNSG3dMatAnmResult *a1) {
     s32 v1;
     s32 v2;
 

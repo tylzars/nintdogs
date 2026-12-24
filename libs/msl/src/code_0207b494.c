@@ -9,13 +9,17 @@
 #include "data_02151ec0.h"
 
 s32 (*data_0213cd30[8])() = {
-    (s32(*)()) func_0207bd74,          (s32(*)()) func_0207bc7c,
-    (s32(*)()) func_0207bbf4,          (s32(*)()) FillTexMtxNoResetTranslate,
-    (s32(*)()) func_0207baa8,          (s32(*)()) func_0207b9c4,
-    (s32(*)()) FillTexMtxNoResetScale, (s32(*)()) func_0207b950,
+    (s32(*)()) FillTexMtxNoResetScaleRotateTranslate,
+    (s32(*)()) FillTexMtxNoResetRotateTranslate,
+    (s32(*)()) FillTexMtxNoResetScaleTranslate,
+    (s32(*)()) FillTexMtxNoResetTranslate,
+    (s32(*)()) FillTexMtxNoResetScaleRotate,
+    (s32(*)()) FillTexMtxNoResetRotate,
+    (s32(*)()) FillTexMtxNoResetScale,
+    (s32(*)()) FillTexMtxNoResetIdentity,
 };
 
-void func_0207b950(MtxFx44 *a0) {
+void FillTexMtxNoResetIdentity(MtxFx44 *a0) {
     a0->mRows[0].x = 0x1000;
     a0->mRows[0].y = 0;
     a0->mRows[1].x = 0;
@@ -24,7 +28,7 @@ void func_0207b950(MtxFx44 *a0) {
     a0->mRows[3].y = 0;
 }
 
-void func_0207b804(NNSG3dMatAnmResult *a0) {
+void NNSi_G3dSendTexSRT3dsMax(NNSG3dMatAnmResult *a0) {
     struct Unk0207b804Y b0;
 
     if (a0->mFlag & 8) {
@@ -55,10 +59,10 @@ void func_0207b804(NNSG3dMatAnmResult *a0) {
         b0.mUnk_08.mRows[1].y = (s32) ((s64) a0->mMagH * b0.mUnk_08.mRows[1].y >> 12);
         b0.mUnk_08.mRows[3].y = (s32) ((s64) a0->mMagH * b0.mUnk_08.mRows[3].y >> 12);
     }
-    func_0207782c(b0.mUnk_00, (u32 *) &b0 + 1, 0x12);
+    NNS_G3dGeBufferOP_N(b0.mUnk_00, (u32 *) &b0 + 1, 0x12);
 }
 
-void func_0207b6cc(NNSG3dJntAnmResult *a0) {
+void NNSi_G3dSendJointSRTSi3d(NNSG3dJntAnmResult *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -72,7 +76,7 @@ void func_0207b6cc(NNSG3dJntAnmResult *a0) {
     v1 = 0;
     v2 = a0->mFlag & 0x18;
     if (v2 == 0) {
-        func_0207782c(0x1b, &a0->mScaleEx1, 3);
+        NNS_G3dGeBufferOP_N(0x1b, &a0->mScaleEx1, 3);
     }
     if ((a0->mFlag & 4) == 0) {
         if (v2 != 0) {
@@ -87,28 +91,28 @@ void func_0207b6cc(NNSG3dJntAnmResult *a0) {
             v7 = a0->mTrans.z;
             v8 = a0->mScaleEx0.z;
             b0.mUnk_08 = (s32) ((s64) v7 * v8 >> 12);
-            func_0207782c(0x1c, &b0, 3);
+            NNS_G3dGeBufferOP_N(0x1c, &b0, 3);
         }
     }
     if ((a0->mFlag & 2) == 0) {
         if (v1 != 0) {
-            func_0207782c(0x19, &a0->mRot, 0xc);
+            NNS_G3dGeBufferOP_N(0x19, &a0->mRot, 0xc);
         } else {
-            func_0207782c(0x1a, &a0->mRot, 9);
+            NNS_G3dGeBufferOP_N(0x1a, &a0->mRot, 9);
         }
     } else if (v1 != 0) {
-        func_0207782c(0x1c, &a0->mTrans, 3);
+        NNS_G3dGeBufferOP_N(0x1c, &a0->mTrans, 3);
     }
     if (v2 == 0) {
-        func_0207782c(0x1b, &a0->mScaleEx0, 3);
+        NNS_G3dGeBufferOP_N(0x1b, &a0->mScaleEx0, 3);
     }
     if ((a0->mFlag & 1) != 0) {
         return;
     }
-    func_0207782c(0x1b, &a0->mScale, 3);
+    NNS_G3dGeBufferOP_N(0x1b, &a0->mScale, 3);
 }
 
-void func_0207b494(NNSG3dJntAnmResult *a0, void *a1, u8 *a2, u32 a3) {
+void NNSi_G3dGetJointScaleSi3d(NNSG3dJntAnmResult *a0, void *a1, u8 *a2, u32 a3) {
     const struct Unk0207b494B *v3 = a1;
     u32 v1;
     u32 v2;

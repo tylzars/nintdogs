@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-void func_02077a28(void);
+void NNS_G3dGeFlushBuffer(void);

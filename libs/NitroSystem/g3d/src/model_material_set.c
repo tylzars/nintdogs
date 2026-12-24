@@ -3,14 +3,14 @@
 #include "geometry_clear_fog_and_matrix_stack.h"
 
 void MTX_Copy44To43_(const MtxFx44 *src, MtxFx43 *dst);
-void func_02077a28(void);
+void NNS_G3dGeFlushBuffer(void);
 void NNS_G3dGlbInit(void);
 
 // Reads the current position and vector matrices back from the geometry engine; either pointer may be NULL.
 void NNS_G3dGetCurrentMtx(MtxFx43 *pos, void *vec) {
     MtxFx44 clipMtx;
 
-    func_02077a28();
+    NNS_G3dGeFlushBuffer();
     reg_G3_MTX_MODE = 0;
     reg_G3_MTX_PUSH = 0;
     reg_G3_MTX_IDENTITY = 0;

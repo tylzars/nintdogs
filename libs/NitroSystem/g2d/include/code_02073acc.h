@@ -18,4 +18,5 @@ struct Unk02073accY {
 extern const u16 data_021290d4[][4];
 extern const u16 data_021290ec[][4];
 
-s32 func_02073acc(struct Unk02073accY *a0, u32 a1, NNSG2dCellDataWithBR *a2, s32 *a3, s32 *a4, u16 a5, s32 a6);
+s32 NNS_G2dMakeCellToOams(struct Unk02073accY *pDstOams, u32 numDstOam, NNSG2dCellDataWithBR *pCell, s32 *pMtxSR,
+                          s32 *pBaseTrans, u16 affineIndex, s32 bDoubleAffine);

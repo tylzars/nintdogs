@@ -4,4 +4,4 @@
 #include "code_02073dc4.h"
 #include "texture_pattern_anim_lookup.h"
 
-void func_0207a86c(NNSG3dAnmObj *a0, NNSG3dResTexPatAnm *a1, const NNSG3dResMdl *a2);
+void NNSi_G3dAnmObjInitNsBtp(NNSG3dAnmObj *pAnmObj, NNSG3dResTexPatAnm *pResAnm, const NNSG3dResMdl *pResMdl);

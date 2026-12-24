@@ -35,7 +35,7 @@ typedef struct NNSG3dResShpData {
     /* 02 */ u16 mSize;
     /* 04 */ u32 mFlag;
     /* 08 */ u32 mOfsDL; // byte offset from this struct
-    /* 0c */ u32 mSizeDL; // second argument of func_02077928
+    /* 0c */ u32 mSizeDL; // second argument of NNS_G3dGeSendDL
 } NNSG3dResShpData;
 
 void NNS_G3dDraw1Mat1Shp(NNSG3dResMdl *resMdl, u32 matId, u32 shpId, BOOL sendMat);

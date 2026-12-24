@@ -12,9 +12,9 @@ struct Unk0207b2ccY {
     /* 38 */ u32 mUnk_38;
 };
 
-void func_0207ae28(MtxFx44 *a0, NNSG3dMatAnmResult *a1);
-void func_0207aea8(MtxFx44 *a0, NNSG3dMatAnmResult *a1);
-void func_0207af84(MtxFx44 *a0, NNSG3dMatAnmResult *a1);
-void func_0207b09c(NNSG3dJntAnmResult *a0, void *a1, u8 *a2, u32 a3);
-void func_0207b1f0(NNSG3dJntAnmResult *a0);
-void func_0207b2cc(NNSG3dMatAnmResult *a0);
+void texmtxCalc_flagR_(MtxFx44 *matrix, NNSG3dMatAnmResult *matAnmResult);
+void texmtxCalc_flagS_(MtxFx44 *matrix, NNSG3dMatAnmResult *matAnmResult);
+void texmtxCalc_flag_(MtxFx44 *matrix, NNSG3dMatAnmResult *matAnmResult);
+void NNSi_G3dGetJointScaleMaya(NNSG3dJntAnmResult *jntAnmResult, void *scaleValues, u8 *command, u32 srtFlags);
+void NNSi_G3dSendJointSRTMaya(NNSG3dJntAnmResult *jntAnmResult);
+void NNSi_G3dSendTexSRTSi3d(NNSG3dMatAnmResult *a0);

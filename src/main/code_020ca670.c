@@ -234,23 +234,23 @@ void func_020ca7a0(struct ModelObject *a0, s32 a1) {
 }
 
 void func_020ca78c(struct ModelObject *a0, s32 a1) {
-    func_0207807c(a0->mModel->mUnk_04.mResMdl, a1);
+    NNS_G3dMdlSetMdlDiffAll(a0->mModel->mUnk_04.mResMdl, a1);
 }
 
 void func_020ca778(struct ModelObject *a0, s32 a1) {
-    func_02078034(a0->mModel->mUnk_04.mResMdl, a1);
+    NNS_G3dMdlSetMdlAmbAll(a0->mModel->mUnk_04.mResMdl, a1);
 }
 
 void func_020ca764(struct ModelObject *a0, s32 a1) {
-    func_02077fec(a0->mModel->mUnk_04.mResMdl, a1);
+    NNS_G3dMdlSetMdlSpecAll(a0->mModel->mUnk_04.mResMdl, a1);
 }
 
 void func_020ca750(struct ModelObject *a0, s32 a1) {
-    func_02077fa4(a0->mModel->mUnk_04.mResMdl, a1);
+    NNS_G3dMdlSetMdlEmiAll(a0->mModel->mUnk_04.mResMdl, a1);
 }
 
 void func_020ca73c(struct ModelObject *a0, s32 a1) {
-    func_02077f5c(a0->mModel->mUnk_04.mResMdl, a1);
+    NNS_G3dMdlSetMdlLightEnableFlagAll(a0->mModel->mUnk_04.mResMdl, a1);
 }
 
 void func_020ca6f4(struct Unk020ca6f4 *a0) {

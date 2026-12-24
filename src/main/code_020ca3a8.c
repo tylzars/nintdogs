@@ -50,7 +50,7 @@ void func_020ca618(struct Unk02159e2c *a0) {
     data_02159e24 = 0;
     a0->mUnk_20 = 0;
     func_01ffdf78(a0);
-    func_02077a28();
+    NNS_G3dGeFlushBuffer();
     data_02159e24 = 0;
     a0->mUnk_1c = func_020ca618_inline(a0) + 1;
     data_02159e2c = 0;

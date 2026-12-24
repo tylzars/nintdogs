@@ -66,7 +66,7 @@ void func_020ca2ec(void) {
         if (v3 != 0) {
             v4 = v2->mUnk_04;
             if ((v4 & 1) == 0 && (v4 & 2) == 0) {
-                func_02077ac8(v3);
+                NNS_G3dResDefaultSetup(v3);
                 v2->mUnk_04 = v2->mUnk_04 | 2;
             }
         }
@@ -133,7 +133,7 @@ struct Unk0210efa4B *func_020ca148(s32 *a0, struct Unk020ca3a8 *a1, s32 a2) {
     if (a1 != 0) {
         v2 = a1->mUnk_0c;
     }
-    func_020745a8(&v1->mUnk_04, v2);
+    NNS_G3dRenderObjInit(&v1->mUnk_04, v2);
     v3 = 0;
     v1->mUnk_58 = 0;
     if (a1 != 0) {
@@ -188,7 +188,7 @@ void func_020ca0b4(struct Unk0210efa4B *a0, s32 a1) {
 void func_020ca070(NNSG3dResFileHeader *a0, void *a1) {
     NNSG3dResTex *v1;
 
-    func_02077ac8(a0);
+    NNS_G3dResDefaultSetup(a0);
     v1 = NNS_G3dGetTex(a0);
     func_020036c0(a1, a0, (u8 *) v1 + v1->mTexInfo.mOfsTex - (s32) a0);
 }

@@ -4,4 +4,4 @@
 #include "code_02073dc4.h"
 #include "code_02079fe8.h"
 
-void func_02079f2c(NNSG3dAnmObj *a0, NNSG3dResMatCAnm *a1, const NNSG3dResMdl *a2);
+void NNSi_G3dAnmObjInitNsBma(NNSG3dAnmObj *pAnmObj, NNSG3dResMatCAnm *pResAnm, const NNSG3dResMdl *pResMdl);

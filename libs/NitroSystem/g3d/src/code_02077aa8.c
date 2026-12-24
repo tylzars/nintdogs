@@ -78,7 +78,7 @@ s32 func_02077d30(u8 *a0, void *a1, s32 a2) {
     return v1;
 }
 
-s32 func_02077ac8(NNSG3dResFileHeader *a0) {
+s32 NNS_G3dResDefaultSetup(NNSG3dResFileHeader *file) {
     s32 v2;
     NNSG3dResTex *v5;
     s32 v6;
@@ -91,13 +91,13 @@ s32 func_02077ac8(NNSG3dResFileHeader *a0) {
     s32 v11;
     NNSG3dResMdlSet *v12;
 
-    switch (a0->mSigVal) {
+    switch (file->mSigVal) {
         case 0x30444d42:
         case 0x30585442:
             v2 = 1;
             v3 = 1;
             v4 = 1;
-            v5 = NNS_G3dGetTex(a0);
+            v5 = NNS_G3dGetTex(file);
             if (v5) {
                 v6 = NNS_G3dTexGetRequiredSize(v5);
                 v7 = NNS_G3dTex4x4GetRequiredSize(v5);
@@ -133,12 +133,12 @@ s32 func_02077ac8(NNSG3dResFileHeader *a0) {
                     return 0;
                 }
                 NNS_G3dTexSetTexKey(v5, v9, v10);
-                func_020741cc(v5, v11);
+                NNS_G3dPlttSetPlttKey(v5, v11);
                 NNS_G3dTexLoad(v5, 1);
                 NNS_G3dPlttLoad(v5, 1);
             }
-            if (a0->mSigVal == 0x30444d42) {
-                v12 = NNS_G3dGetMdlSet(a0);
+            if (file->mSigVal == 0x30444d42) {
+                v12 = NNS_G3dGetMdlSet(file);
                 if (v5) {
                     NNS_G3dBindMdlSet(v12, v5);
                 }
@@ -155,9 +155,9 @@ s32 func_02077ac8(NNSG3dResFileHeader *a0) {
     }
 }
 
-void func_02077aa8(s32 *a0) {
+void NNS_G3dGeSetBuffer(s32 *commandBuffer) {
     if (!data_02153dc0) {
-        *a0 = 0;
-        data_02153dc0 = a0;
+        *commandBuffer = 0;
+        data_02153dc0 = commandBuffer;
     }
 }

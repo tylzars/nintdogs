@@ -224,18 +224,18 @@ void func_01ffdfe4(void *a0) {
         MI_Copy36B(&v1->mUnk_3c, &v2);
         if (!(v1->mUnk_20 & 8)) {
             v4 = &v1->mUnk_24;
-            func_020748c0(v4);
+            NNS_G3dGlbSetBaseScale(v4);
             MI_Copy36B(&v2, &NNS_G3dGlb.mPrmBaseRot);
             NNS_G3dGlb.mFlag &= ~0xa4;
             v4 = &v1->mUnk_30;
-            func_020748e8(v4);
+            NNS_G3dGlbSetBaseTrans(v4);
             NNS_G3dGlbPolygonAttr(15, 0, 2, v1->mUnk_22, v1->mUnk_23, 0);
             if (!(v1->mUnk_20 & 0x10)) {
                 func_020749f8();
             } else {
                 func_02074910();
             }
-            func_020772c0(&v1->mUnk_1c->mUnk_04);
+            NNS_G3dDraw(&v1->mUnk_1c->mUnk_04);
         } else {
             v4 = v1->mUnk_1c->mUnk_04.mResMdl;
             if (NNS_G3dGlb.mFlag & 1) {
@@ -243,8 +243,8 @@ void func_01ffdfe4(void *a0) {
             }
             v3 = v1->mUnk_3c;
             func_01ffdfe4_inline(&v3, v1->mUnk_30, v1->mUnk_34, v1->mUnk_38);
-            func_0207782c(0x17, &v3, 12);
-            func_0207782c(0x1b, &v1->mUnk_24, 3);
+            NNS_G3dGeBufferOP_N(0x17, &v3, 12);
+            NNS_G3dGeBufferOP_N(0x1b, &v1->mUnk_24, 3);
             NNS_G3dMdlSetMdlPolygonID(v4, v1->mUnk_84, v1->mUnk_22);
             v4 = v1->mUnk_1c->mUnk_04.mResMdl;
             NNS_G3dDraw1Mat1Shp(v4, v1->mUnk_84, v1->mUnk_86, TRUE);

@@ -5,24 +5,24 @@
 #include "linked_list_add_remove_and_walk.h"
 #include "code_020745a8.h"
 
-void func_0207a86c(NNSG3dAnmObj *a0, NNSG3dResTexPatAnm *a1, const NNSG3dResMdl *a2) {
+void NNSi_G3dAnmObjInitNsBtp(NNSG3dAnmObj *pAnmObj, NNSG3dResTexPatAnm *pResAnm, const NNSG3dResMdl *pResMdl) {
     u32 v0;
     const NNSG3dResMat *v1;
     s32 v2;
     const NNSG3dResDictEntryHeader *v3;
     vu16 v4;
 
-    v1 = OFFSET_PTR(NNSG3dResMat, a2, a2->mOfsMat);
-    a0->mFuncAnm = data_0213cb04;
-    a0->mNumMapData = a2->mInfo.mNumMat;
-    a0->mResAnm = a1;
+    v1 = OFFSET_PTR(NNSG3dResMat, pResMdl, pResMdl->mOfsMat);
+    pAnmObj->mFuncAnm = data_0213cb04;
+    pAnmObj->mNumMapData = pResMdl->mInfo.mNumMat;
+    pAnmObj->mResAnm = pResAnm;
     v4 = 0;
-    MIi_CpuClear16(v4, a0->mMapData, a0->mNumMapData * sizeof(u16));
-    for (v0 = 0; v0 < a1->mDict.mNumEntry; v0++) {
-        v3 = OFFSET_PTR(NNSG3dResDictEntryHeader, &a1->mDict, a1->mDict.mOfsEntry);
+    MIi_CpuClear16(v4, pAnmObj->mMapData, pAnmObj->mNumMapData * sizeof(u16));
+    for (v0 = 0; v0 < pResAnm->mDict.mNumEntry; v0++) {
+        v3 = OFFSET_PTR(NNSG3dResDictEntryHeader, &pResAnm->mDict, pResAnm->mDict.mOfsEntry);
         v2 = NNS_G3dGetResDictIdxByName(&v1->mDict, DICT_ENTRY_NAME(v3, v0));
         if (v2 >= 0) {
-            a0->mMapData[v2] = v0 | 0x100;
+            pAnmObj->mMapData[v2] = v0 | 0x100;
         }
     }
 }

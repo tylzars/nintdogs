@@ -137,7 +137,7 @@ NNSG3dResMdlSet *func_020c7bb0(struct Unk020c7c48W *a0) {
         NNS_G3dTex4x4GetRequiredSize(v3);
         NNS_G3dPlttGetRequiredSize(v3);
         NNS_G3dTexSetTexKey(v3, 0, a0->mUnk_b0);
-        func_020741cc(v3, a0->mUnk_b8);
+        NNS_G3dPlttSetPlttKey(v3, a0->mUnk_b8);
         NNS_G3dTexLoad(v3, 1);
         NNS_G3dPlttLoad(v3, 1);
     }
