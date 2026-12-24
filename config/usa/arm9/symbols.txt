@@ -1759,6 +1759,9 @@ _dgr kind:label(arm) addr:0x0205c734
 FloatCompareInvalidTrap kind:function(arm,size=0x14) addr:0x0205caa0
 DoubleCompareInvalidTrap kind:function(arm,size=0x20) addr:0x0205cab4
 func_0205cae0 kind:function(arm,size=0x6f0) addr:0x0205cae0
+data_0205cc24 kind:data(byte[256]) addr:0x0205cc24
+data_0205d1c8 kind:data(word) addr:0x0205d1c8
+data_0205d1cc kind:data(word) addr:0x0205d1cc
 _ffix kind:function(arm,size=0x9c) addr:0x0205d1d0
 FloatToIntRange kind:function(arm,size=0x60) addr:0x0205d26c
 _ffltu kind:function(arm,size=0x148) addr:0x0205d2cc

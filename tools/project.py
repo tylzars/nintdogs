@@ -316,4 +316,5 @@ LCF_SYMBOLS = {
     "SDK_SYS_STACKSIZE": "0x1400",
     "HW_DTCM": "0x27c0000",
     "gStaticInitializers": "0x2134f14",
+    "SDK_OVERLAY_DIGEST_END": "0x214cba4",
 }

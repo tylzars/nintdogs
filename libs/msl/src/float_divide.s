@@ -128,7 +128,8 @@ func_0205cae0_step_away_from_zero:
     ldmfd sp!, {lr}
     bx lr
     // reciprocal table: 256 bytes of first estimates of 1/b, one per value of b's top 9 mantissa bits (read above)
-func_0205cae0_reciprocals:
+    .global data_0205cc24
+data_0205cc24:
     .byte 255, 255, 254, 253, 252, 251, 250, 249, 248, 247, 246, 245, 244, 243, 242, 241
     .byte 240, 240, 239, 238, 237, 236, 235, 234, 234, 233, 232, 231, 230, 230, 229, 228
     .byte 227, 226, 226, 225, 224, 223, 223, 222, 221, 220, 220, 219, 218, 217, 217, 216
@@ -524,14 +525,14 @@ func_0205cae0_underflow_trap:
 func_0205cae0_divide_by_zero_trap:
     // divide-by-zero trap: event 0x08000004
     add sp, sp, #8
-    ldr r2, func_0205cae0_divide_by_zero_event
+    ldr r2, data_0205d1c8
     bl FloatTrapWordWordToWord
     ldmfd sp!, {lr}
     bx lr
 func_0205cae0_invalid_trap:
     // invalid trap: the saved operands back in r0, r1, event 0x04000004
     ldmfd sp!, {r0, r1}
-    ldr r2, func_0205cae0_invalid_event
+    ldr r2, data_0205d1cc
     bl FloatTrapWordWordToWord
     ldmfd sp!, {lr}
     bx lr
@@ -542,8 +543,10 @@ func_0205cae0_inexact_trap:
     bl FloatTrapWordToWord
     ldmfd sp!, {lr}
     bx lr
-func_0205cae0_divide_by_zero_event:
+    .global data_0205d1c8
+data_0205d1c8:
     .word 0x08000004
-func_0205cae0_invalid_event:
+    .global data_0205d1cc
+data_0205d1cc:
     .word 0x04000004
     .size func_0205cae0, . - func_0205cae0

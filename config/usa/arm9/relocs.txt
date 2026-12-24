@@ -7609,8 +7609,6 @@ from:0x0205dc78 kind:arm_call to:0x020638d0 module:main
 from:0x0205dce8 kind:arm_call to:0x020638d0 module:main
 from:0x0205dd20 kind:arm_call to:0x0205e6c0 module:main
 from:0x0205dd3c kind:arm_call to:0x0205e624 module:main
-from:0x0205dd78 kind:arm_call to:0x0205e164 module:main
-from:0x0205dddc kind:arm_call to:0x0205df50 module:main
 from:0x0205e344 kind:arm_call to:0x020638d0 module:main
 from:0x0205e350 kind:arm_call to:0x020638dc module:main
 from:0x0205e378 kind:arm_call to:0x020638d0 module:main
