@@ -21,16 +21,26 @@
 #include "main/code_020cfe78.h"
 #include "tick_counter_and_alarm_init.h"
 
-static inline struct Unk020d9938C *func_0204386c_inline(s32 a0) {
+static inline struct Unk020d9938C *func_0204386c_inline(u32 a0) {
     return &(&data_02159e7c->mUnk_20)[a0];
 }
 
-// non-matching: size, frame: add #20 at the stack slot vs mul by #20; 4 bytes smaller (0x34c vs 0x350); 79 words differ
+static inline u8 *func_0204386c_inline2(u32 a0, s32 a1) {
+    u8 *v0;
+    struct Unk020d9938C *v1;
+
+    v0 = 0;
+    v1 = func_0204386c_inline(a0);
+    if (v1->mUnk_08) {
+        v0 = v1->mUnk_08[(s16) a1];
+    }
+    return v0;
+}
+
 struct Unk0214da84 *func_0204386c(s32 *a0) {
     struct Unk0207d42cB **v1;
     s8 v2;
     s8 v3;
-    s8 v4;
     u8 *v5;
     u8 *v6;
     struct Unk020d9938C *v7;
@@ -48,14 +58,11 @@ struct Unk0214da84 *func_0204386c(s32 *a0) {
                     MIi_CpuCopy16(func_0204386c_inline(v2)->mUnk_04, &data_0214da84->mUnk_1a4[v2], 0x85c);
                 }
                 for (v3 = 0; v3 < 0x14; v3++) {
+                    v5 = func_0204386c_inline2(v2, v3);
                     v7 = func_0204386c_inline(v2);
-                    v5 = 0;
-                    if (v7->mUnk_08) {
-                        v5 = v7->mUnk_08[(s16) v3];
-                    }
                     v6 = 0;
                     if (v7->mUnk_0c) {
-                        v6 = v7->mUnk_0c[v3];
+                        v6 = v7->mUnk_0c[(u32) v3];
                     }
                     if (v5) {
                         MIi_CpuCopy16(v5, data_0214da84->mUnk_1ab8[v2].mUnk_00[v3], 0x13c);
@@ -69,9 +76,9 @@ struct Unk0214da84 *func_0204386c(s32 *a0) {
                     data_0214da84->mUnk_06 = v2;
                 }
                 func_020d04c0(&data_0214da84->mUnk_1a4[v2], v2);
-                for (v4 = 0; v4 < 0x14; v4++) {
-                    func_020cf9d8(data_0214da84->mUnk_1ab8[v2].mUnk_00[v4], v2, v4);
-                    func_020cf870(data_0214da84->mUnk_64c8[v2].mUnk_00[v4], v2, v4);
+                for (v3 = 0; v3 < 0x14; v3++) {
+                    func_020cf9d8(data_0214da84->mUnk_1ab8[v2].mUnk_00[v3], v2, v3);
+                    func_020cf870(data_0214da84->mUnk_64c8[v2].mUnk_00[v3], v2, v3);
                 }
             }
             data_0214da84->mUnk_48[v2] = (struct Unk020c8068 *) func_020c8068(v1, 0, 0x9ec, v2);

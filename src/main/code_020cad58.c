@@ -89,7 +89,6 @@ s32 func_020cb784(struct Unk020cb784Z *a0, struct Unk020cb784Y *a1, s32 a2, s32 
     return v6;
 }
 
-// non-matching: sched: and #255 before ldrh #4 vs after it; 2 words differ
 s32 func_020cb554(struct Unk02085e88 *a0, u16 *a1, s32 a2, s32 (*a3)(), s32 a4) {
     s32 v1;
     u16 v2;
@@ -146,9 +145,9 @@ s32 func_020cb554(struct Unk02085e88 *a0, u16 *a1, s32 a2, s32 (*a3)(), s32 a4) 
             case 0x1a:
                 v16 = v14[1];
                 v17 = v16 >> 8;
+                v19 = v17 << 0x10 | v14[2];
                 v18 = v14[3] & 0xff;
                 v15 = v16 & 0xff;
-                v19 = (v17 << 0x10) | v14[2];
                 switch (v19) {
                     case 0:
                         v6 = 0;
@@ -191,7 +190,6 @@ s32 func_020cb514(struct Unk02085e88 *a0, u16 *a1, s32 a2) {
     return func_020cb554(a0, a1, a2, 0, 0);
 }
 
-// non-matching: sched: ldrh #6 before ldrh #4 vs after it; 2 words differ
 u16 *func_020cb2b0(struct Unk02085e88 *a0, u16 *a1, s32 *a2, s32 a3, s32 (*a4)(), s32 a5) {
     s32 v1;
     u32 v6;
@@ -208,6 +206,7 @@ u16 *func_020cb2b0(struct Unk02085e88 *a0, u16 *a1, s32 *a2, s32 a3, s32 (*a4)()
     s32 v22;
     u16 *v24;
     struct Unk020cb2b0Z b0;
+    u16 v25;
 
     v1 = 0;
     v5 = 0;
@@ -241,9 +240,10 @@ u16 *func_020cb2b0(struct Unk02085e88 *a0, u16 *a1, s32 *a2, s32 a3, s32 (*a4)()
             case 0x1a:
                 v20 = v18[1];
                 v21 = v20 >> 8;
+                v25 = v18[2];
                 v22 = v18[3] & 0xff;
                 v17 = v20 & 0xff;
-                v13 = (v21 << 0x10) | v18[2];
+                v13 = (v21 << 0x10) | v25;
                 switch (v13) {
                     case 0:
                         if (v16 == 0) {
@@ -259,6 +259,8 @@ u16 *func_020cb2b0(struct Unk02085e88 *a0, u16 *a1, s32 *a2, s32 a3, s32 (*a4)()
                         break;
                     default:
                         if (v21 == 3) {
+                            v13 = v21 << 0x10;
+                            v13 |= v25;
                             v24 = (u16 *) a4(v13, v22);
                             if (v24 != 0) {
                                 b0.mUnk_04[v16] = (u16 *) (v17 + (u32) v18);

@@ -225,16 +225,18 @@ s32 func_020e3a7c(struct Unk020d9b88 *a0, s16 a1, s16 a2) {
 
 static inline void func_020e3708_inline(struct Unk020e3708B *a0, s16 a1) {
     s16 v1;
+    struct Unk020e3708B *v2;
 
+    v2 = a0;
     for (v1 = 0; v1 < 4; v1++) {
         if (v1 > 0) {
-            a0->mUnk_06 += a1;
+            v2->mUnk_06 += a1;
         }
-        a0++;
+        v2++;
     }
 }
 
-// non-matching: regs: the second add at +0x90 and its loop: r3 vs r1; the counter: r1 vs r3
+// non-matching: regs: the multiplied argument and the loop counter from +0x8c: r3, r2 vs r2, r3 (7 words)
 void func_020e3708(struct Unk020e3708 *a0) {
     switch (a0->mUnk_04) {
         case 0: {

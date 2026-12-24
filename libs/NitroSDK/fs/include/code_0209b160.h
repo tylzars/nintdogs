@@ -267,7 +267,7 @@ struct Unk020d5e78E {
 
 struct Unk020d5e78 {
     /* 000 */ u8 pad_00[0x6];
-    /* 006 */ u16 mUnk_06;
+    /* 006 */ s16 mUnk_06;
     /* 008 */ u8 pad_08[0x854];
     /* 85c */ struct Unk020d5e78B mUnk_85c;
     /* 85d */ u8 pad_85d[0x13b];

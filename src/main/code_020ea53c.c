@@ -34,7 +34,6 @@
 #include "main/code_020fbab8.h"
 #include "main/code_020fe530.h"
 
-// non-matching: order: 7 words differ (first +0x60)
 void func_020eaf70(struct Unk0203b934_108 *a0) {
     s32 v1;
     s32 v2;
@@ -67,7 +66,7 @@ void func_020eaf70(struct Unk0203b934_108 *a0) {
                 case 5:
                 case 7:
                 default:
-                    return;
+                    break;
             }
             break;
         case 1:

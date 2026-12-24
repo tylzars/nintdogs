@@ -13,7 +13,7 @@ extern void *data_02159e3c;
 
 void *func_020d0928(s32 a0);
 struct Unk020d154c *func_020d0c6c(s32 a0, s32 a1, s32 a2, s32 a3);
-s32 func_020d0cc8(void);
+void func_020d0cc8(void);
 s32 func_020d0f88(void *a0);
 s32 func_020d10ac(void);
 s32 func_020d10dc(s32 a0);

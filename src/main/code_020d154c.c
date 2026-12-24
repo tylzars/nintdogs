@@ -18,6 +18,68 @@
 #include "main/code_020d6808.h"
 #include "reset_interrupts_halt_5.h"
 
+static inline void func_020d1bd4_inline(struct Unk020ce674 *a0, s64 a1) {
+    enum { func_020d1bd4_enum = -1 } v1;
+    s32 v2;
+    s32 v3;
+
+    v1 = func_020d1bd4_enum;
+    v2 = (s32) a1 & v1;
+    v3 = (s32) (a1 >> 32) & v1;
+    a0->mUnk_00.mUnk_00 = v2;
+    a0->mUnk_00.mUnk_04 = v3;
+}
+
+static inline void func_020d18ac_inline(s32 a0, void *a1, void *a2, s32 a3, s32 a4) {
+    struct Unk02159e38B *v1;
+    struct Unk020d25acZ *v2;
+
+    v1 = data_02159e38;
+    v2 = &v1->mUnk_0c[v1->mUnk_06];
+    v2->mUnk_00 = a0;
+    v2->mUnk_04 = a1;
+    v2->mUnk_08 = a2;
+    v2->mUnk_0c = a3;
+    v2->mUnk_10 = a4;
+    data_02159e38->mUnk_06++;
+}
+
+static inline u16 func_020d1cdc_inline(u8 *a0, u32 a1) {
+    u16 v1;
+    u32 v3;
+    u32 v2;
+    s32 v4;
+
+    v1 = 0;
+    v2 = 0;
+    v3 = a1 - 4;
+    if (v3 != 0) {
+        do {
+            v4 = a0[v2];
+            v2++;
+            v1 += v4;
+        } while (v2 < v3);
+    }
+    return v1;
+}
+
+static inline s32 func_020d154c_inline(struct Unk020d1cdcZ *a0) {
+    s32 v1;
+
+    v1 = 0;
+    if (a0->mUnk_00 == 0x444f473f || a0->mUnk_00 == 0x544f5458) {
+        v1 = 1;
+    }
+    return v1;
+}
+
+static inline s32 func_020d154c_inline2(struct Unk020d1cdcZ *a0, u8 *a1, s32 a2) {
+    if (a0->mUnk_00 == 0x544f5458) {
+        return 0;
+    }
+    return a0->mUnk_04 == func_020d1cdc_inline(a1, a2);
+}
+
 void func_020d218c(void) {
     s32 *v1;
 
@@ -27,7 +89,8 @@ void func_020d218c(void) {
     }
 }
 
-// non-matching: size, frame: 116 words differ (first +0x0)
+// non-matching: regs, sched: mvn r1 vs mvn r0 at +0xc0; r7 vs r3 for the counters of the 0xc8 and 0x14 loops; asr
+// before vs after swpb in both
 void func_020d1db0(struct Unk020d154c *a0, s32 a1) {
     s32 v1;
     void *v2;
@@ -40,7 +103,7 @@ void func_020d1db0(struct Unk020d154c *a0, s32 a1) {
     s32 v8;
     u8 *v9;
     u16 *v10;
-    s16 v12;
+    struct Unk020ce1d4 *v29;
     s16 v13;
     s32 v14;
     s16 v15;
@@ -55,10 +118,10 @@ void func_020d1db0(struct Unk020d154c *a0, s32 a1) {
     s32 v25;
     s32 v27;
     s16 v28;
-    struct Unk020ce1d4 *v29;
-    u16 b0;
-    u16 b2;
-    u16 b4;
+    s16 v12;
+    volatile u16 b0;
+    volatile u16 b2;
+    volatile u16 b4;
     struct Unk020d6808W b6;
     struct Unk020070b0 b12;
     struct Unk020070b0B b28;
@@ -83,8 +146,7 @@ void func_020d1db0(struct Unk020d154c *a0, s32 a1) {
             func_0200718c(&b12, &b28);
             v6 = func_02080d64();
             OS_GetOwnerInfo(&b40);
-            v3->mUnk_60.mUnk_00.mUnk_00 = (s32) v6 & -1;
-            v5->mUnk_00.mUnk_04 = (s32) (v6 >> 32) & -1;
+            func_020d1bd4_inline(v5, v6);
             OS_GetMacAddress(v5->mUnk_00.mUnk_08);
             v5->mUnk_00.mUnk_0e = b28.mUnk_08;
             v5->mUnk_00.mUnk_0f = b28.mUnk_04;
@@ -108,31 +170,23 @@ void func_020d1db0(struct Unk020d154c *a0, s32 a1) {
             v5->pad_2b[0] = v7;
             v9 = v3->mUnk_b4;
             do {
-                v9[v7] = -1;
+                *(s8 *) (v9 + v7) = -1;
                 v7++;
             } while (v7 < 4);
             v10 = (u16 *) (v9 + 4);
             v12 = 0;
-            v13 = 0;
             do {
-                v10[0] = -1;
-                v10[1] = v13;
+                ((s16 *) v10)[0] = -1;
+                v10[1] = 0;
                 v12++;
-                *(s32 *) (v10 + 2) = v13;
+                *(s32 *) (v10 + 2) = 0;
                 v10 += 4;
             } while (v12 < 8);
-            v14 = 0;
-            do {
-                v15 = 0;
-                v16 = v14;
-                do {
-                    v15++;
-                    *(u16 *) (v9 + v16 + 0x44) = 0xffff;
-                    v16 += 0x1c;
-                } while (v15 < 4);
-                v13++;
-                v14 += 0x70;
-            } while (v13 < 3);
+            for (v13 = 0; v13 < 3; v13++) {
+                for (v15 = 0; v15 < 4; v15++) {
+                    v3->mUnk_f8[v13][v15].mUnk_00 = 0xffff;
+                }
+            }
             v17 = v3->mUnk_248;
             v18 = 0;
             v19 = 0;
@@ -196,70 +250,38 @@ void func_020d1db0(struct Unk020d154c *a0, s32 a1) {
     }
 }
 
-// non-matching: regs, sched: 17 words differ (first +0xc)
 void func_020d1cdc(struct Unk020d154c *a0, s32 a1, s32 a2) {
     s32 v1;
-    s32 *v2;
-    u8 *v12;
+    u8 *v2;
     struct Unk020d1cdcZ *v3;
-    s32 v4;
-    u16 v5;
-    u32 v6;
-    u32 v7;
-    s32 v8;
-    u32 v9;
-    u32 v10;
-    s32 v11;
 
     v1 = a0->mUnk_04;
-    v2 = a0->mUnk_10 + v1 * a1;
-    v12 = a0->mUnk_10 + v1 * a1;
-    v3 = a0->mUnk_10 + v1 * a1 + (v1 - 8);
-    v4 = v3->mUnk_06;
-    if ((v4 & 1) == 0) {
+    v2 = (u8 *) a0->mUnk_10 + v1 * a1;
+    v3 = (struct Unk020d1cdcZ *) (v2 + v1) - 1;
+    if ((v3->mUnk_06 & 1) == 0) {
         return;
     }
-    v3->mUnk_06 = v4 & ~1;
-    v5 = 0;
-    *v2 = v5;
+    v3->mUnk_06 &= ~1;
+    *(s32 *) v2 = 0;
     if (a2 != 0) {
-        v6 = 0;
         v3->mUnk_00 = 0x444f473f;
-        v7 = v1 - 4;
-        if (v7 != 0) {
-            do {
-                v8 = v12[v6];
-                v6++;
-                v5 += v8;
-            } while (v6 < v7);
-        }
-        v3->mUnk_04 = v5;
+        v3->mUnk_04 = func_020d1cdc_inline(v2, v1);
     } else {
-        v9 = 0;
         v3->mUnk_00 = 0x544f5458;
-        v10 = v1 - 4;
-        if (v10 != 0) {
-            do {
-                v11 = v12[v9];
-                v9++;
-                v5 += v11;
-            } while (v9 < v10);
-        }
-        v3->mUnk_04 = v5 ^ 0xffff;
+        v3->mUnk_04 = func_020d1cdc_inline(v2, v1) ^ 0xffff;
     }
     v3->mUnk_06 = v3->mUnk_06 | 2;
 }
 
-// non-matching: size: 12 bytes smaller (0xfc vs 0x108); 34 words differ (first +0x18)
 void func_020d1bd4(s32 a0, s32 a1, s32 a2, s32 a3) {
     s32 v1;
     s32 v2;
     s32 v3;
     struct Unk0214d750B *v4;
     struct Unk020ce118 *v5;
-    struct Unk020070b0B *v6;
-    struct Unk020070b0 *v7;
-    struct Unk020ce674 *v8;
+    struct Unk020ce674 *v6;
+    struct Unk020070b0B *v7;
+    struct Unk020070b0 *v8;
     s64 v9;
     struct Unk020d154c *v10;
     OwnerInfo b12;
@@ -270,20 +292,19 @@ void func_020d1bd4(s32 a0, s32 a1, s32 a2, s32 a3) {
     if (a0 == 0) {
         v4 = data_0214d750;
         v5 = data_02159e38->mUnk_141c;
-        v6 = &v4->mUnk_2c;
-        v7 = &v4->mUnk_1c;
-        v8 = &v5->mUnk_60;
+        v7 = &v4->mUnk_2c;
+        v8 = &v4->mUnk_1c;
+        v6 = &v5->mUnk_60;
         v9 = func_02080d64();
         OS_GetOwnerInfo(&b12);
-        v5->mUnk_60.mUnk_00.mUnk_00 = (s32) v9 & -1;
-        v8->mUnk_00.mUnk_04 = (s32) (v9 >> 32) & -1;
-        OS_GetMacAddress(v8->mUnk_00.mUnk_08);
-        v8->mUnk_00.mUnk_0e = v6->mUnk_08;
-        v8->mUnk_00.mUnk_0f = v6->mUnk_04;
-        v8->mUnk_00.mUnk_10 = v4->mUnk_2c.mUnk_00;
-        v8->mUnk_00.mUnk_11 = v7->mUnk_08;
-        v8->mUnk_00.mUnk_12 = v7->mUnk_04;
-        v8->mUnk_00.mUnk_13 = v4->mUnk_1c.mUnk_00;
+        func_020d1bd4_inline(v6, v9);
+        OS_GetMacAddress(v6->mUnk_00.mUnk_08);
+        v6->mUnk_00.mUnk_0e = v7->mUnk_08;
+        v6->mUnk_00.mUnk_0f = v7->mUnk_04;
+        v6->mUnk_00.mUnk_10 = v4->mUnk_2c.mUnk_00;
+        v6->mUnk_00.mUnk_11 = v8->mUnk_08;
+        v6->mUnk_00.mUnk_12 = v8->mUnk_04;
+        v6->mUnk_00.mUnk_13 = v4->mUnk_1c.mUnk_00;
         v5->mUnk_6ae = v5->mUnk_6ae | 1;
     }
     v10 = func_020d28d8(a0, v1);
@@ -361,55 +382,32 @@ void func_020d19c4(struct Unk020d154c *a0, s32 a1, s32 a2) {
     func_020d1cdc(a0, a1, a2);
 }
 
-// non-matching: size: 8 bytes larger (0x120 vs 0x118); 44 words differ (first +0xc)
 struct Unk020d154c *func_020d18ac(struct Unk020d154c *a0, s32 a1, s32 a2) {
-    s32 v1;
-    s32 v2;
     void *v3;
-    struct Unk020d1cdcZ *v4;
     void *v5;
-    s32 v6;
-    struct Unk02159e38B *v7;
-    struct Unk020d25acZ *v8;
-    struct Unk02159e38B *v11;
-    struct Unk02159e38B *v12;
-    struct Unk020d25acZ *v15;
-    struct Unk02159e38B *v16;
+    s32 v1;
+    struct Unk020d1cdcZ *v4;
+    s32 v2;
+    enum { func_020d18ac_enum } v6;
 
     v1 = a0->mUnk_04;
     v2 = v1 * a1;
     v3 = a0->mUnk_10 + v2;
-    v4 = v3 + (v1 - 8);
     v5 = a0->mUnk_14 + v2;
-    if (a2 == 0) {
-        v6 = v4->mUnk_06;
-        if ((v6 & 2) == 0) {
-            return 0;
-        }
-        v4->mUnk_06 = v6 & ~2;
-        v4->mUnk_06 = 0;
-        MIi_CpuCopy16(v3, v5, v1);
-        v7 = data_02159e38;
-        v8 = &v7->mUnk_0c[v7->mUnk_06];
-        v8->mUnk_00 = a0->mUnk_08 + v2;
-        v8->mUnk_04 = v3;
-        v8->mUnk_08 = v5;
-        v8->mUnk_0c = v1;
-        v8->mUnk_10 = a2;
-        v11 = data_02159e38;
-        v11->mUnk_06 = v11->mUnk_06 + 1;
-        return (struct Unk020d154c *) 1;
+    v4 = v3 + v1 - 8;
+    v6 = func_020d18ac_enum;
+    if (a2 != 0) {
+        func_020d18ac_inline(a0->mUnk_08 + v2, v3, v5, v1, a2);
+        return (struct Unk020d154c *) v6;
     }
-    v12 = data_02159e38;
-    v15 = &v12->mUnk_0c[v12->mUnk_06];
-    v15->mUnk_00 = a0->mUnk_08 + v2;
-    v15->mUnk_04 = v3;
-    v15->mUnk_08 = v5;
-    v15->mUnk_0c = v1;
-    v15->mUnk_10 = a2;
-    v16 = data_02159e38;
-    v16->mUnk_06 = v16->mUnk_06 + 1;
-    return 0;
+    if ((v4->mUnk_06 & 2) == 0) {
+        return (struct Unk020d154c *) v6;
+    }
+    v4->mUnk_06 &= ~2;
+    v4->mUnk_06 = 0;
+    MIi_CpuCopy16(v3, v5, v1);
+    func_020d18ac_inline(a0->mUnk_08 + v2, v3, v5, v1, a2);
+    return (struct Unk020d154c *) 1;
 }
 
 s32 func_020d17a8(struct Unk020d154c *a0, s32 *a1, s32 a2, s32 a3) {
@@ -449,149 +447,68 @@ s32 func_020d17a8(struct Unk020d154c *a0, s32 *a1, s32 a2, s32 a3) {
     return v3;
 }
 
-// non-matching: size, frame: 4 bytes smaller (0x258 vs 0x25c); 102 words differ (first +0x4)
+// non-matching: regs, order: size - 4 once before the outer loop vs in each sum; v16 on the stack vs in fp; r5 vs r4
+// for v1 (104 words differ)
 s32 func_020d154c(struct Unk020d154c *a0) {
     u16 v1;
-    u32 v2;
     s32 v3;
     s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
     s32 v14;
     s32 v15;
-    s32 v16;
     u8 *v17;
-    void *v18;
     u8 *v19;
-    s32 v20;
     struct Unk020d1cdcZ *v21;
-    s32 v22;
     s32 v23;
-    s32 v24;
-    u16 v25;
-    u32 v26;
-    u32 v27;
-    s32 v28;
-    void *v29;
+    s32 v16;
     struct Unk020d1cdcZ *v30;
-    s32 v31;
-    s32 v32;
-    s32 v33;
-    u16 v34;
-    u32 v35;
-    u32 v36;
-    s32 v37;
 
-    v1 = 0;
-    v2 = a0->mUnk_02;
     v3 = 0;
     v4 = a0->mUnk_04;
-    if (v2 > 0) {
-        v5 = 0;
-        v6 = 0;
-        v7 = 0;
-        v8 = 0;
-        v9 = 0;
-        v10 = 0;
-        v11 = 0;
-        v12 = 0;
-        v13 = 2;
-        do {
-            v14 = 0;
-            v15 = a0->mUnk_04 * v1;
-            v16 = 0;
-            v17 = a0->mUnk_10 + v15;
-            v18 = v17 + v4;
-            v19 = a0->mUnk_14 + v15;
-            v20 = 0;
-            v21 = v18 - 8;
-            v22 = v21->mUnk_00;
-            v23 = 0;
-            if (v22 == 0x444f473f || v22 == 0x544f5458) {
-                v20 = 1;
-            }
-            if (v20 != 0) {
-                if (v21->mUnk_00 == 0x544f5458) {
-                    v24 = 0;
-                } else {
-                    v25 = 0;
-                    v26 = v4 - 4;
-                    v27 = 0;
-                    if (v26 != 0) {
-                        do {
-                            v28 = v17[v27];
-                            v27++;
-                            v25 += v28;
-                        } while (v27 < v26);
-                    }
-                    v24 = v21->mUnk_04 == v25;
-                }
-                if (v24 != 0) {
-                    v14 |= 1;
-                } else {
-                    v16 = 1;
-                }
+    for (v1 = 0; v1 < (u32) a0->mUnk_02; v1++) {
+        v14 = 0;
+        v15 = a0->mUnk_04 * v1;
+        v16 = 0;
+        v17 = (u8 *) a0->mUnk_10 + v15;
+        v19 = (u8 *) a0->mUnk_14 + v15;
+        v23 = 0;
+        v21 = (struct Unk020d1cdcZ *) (v17 + v4) - 1;
+        if (func_020d154c_inline(v21)) {
+            if (func_020d154c_inline2(v21, v17, v4)) {
+                v14 |= 1;
             } else {
-                v23 = 1;
+                v16 = 1;
             }
-            v29 = v19 + v4;
-            v30 = v29 - 8;
-            v31 = v30->mUnk_00;
-            v32 = 0;
-            if (v31 == 0x444f473f || v31 == 0x544f5458) {
-                v32 = 1;
-            }
-            if (v32 != 0) {
-                if (v30->mUnk_00 == 0x544f5458) {
-                    v33 = 0;
-                } else {
-                    v34 = 0;
-                    v35 = v4 - 4;
-                    v36 = 0;
-                    if (v35 != 0) {
-                        do {
-                            v37 = v19[v36];
-                            v36++;
-                            v34 += v37;
-                        } while (v36 < v35);
-                    }
-                    v33 = v30->mUnk_04 == v34;
-                }
-                if (v33 != 0) {
-                    v14 |= 2;
-                } else {
-                    v16 = 1;
-                }
+        } else {
+            v23 = 1;
+        }
+        v30 = (struct Unk020d1cdcZ *) (v19 + v4) - 1;
+        if (func_020d154c_inline(v30)) {
+            if (func_020d154c_inline2(v30, v19, v4)) {
+                v14 |= 2;
             } else {
-                v23 = 1;
+                v16 = 1;
             }
-            switch (v14) {
-                case 0:
-                    func_020d19c4(a0, v1, 1);
-                    if (v16 != 0) {
-                        v3 = 1;
-                    } else if (v23 != 0) {
-                        v3 = 2;
-                    }
-                    break;
-                case 1:
-                    v30->mUnk_06 |= 1;
-                    MIi_CpuCopy16(v17, v19, v4);
-                    break;
-                case 2:
-                    v21->mUnk_06 |= 1;
-                    MIi_CpuCopy16(v19, v17, v4);
-                    break;
-            }
-            v1++;
-        } while (v1 < (u32) a0->mUnk_02);
+        } else {
+            v23 = 1;
+        }
+        switch (v14) {
+            case 0:
+                func_020d19c4(a0, v1, 1);
+                if (v16 != 0) {
+                    v3 = 1;
+                } else if (v23 != 0) {
+                    v3 = 2;
+                }
+                break;
+            case 1:
+                v30->mUnk_06 |= 1;
+                MIi_CpuCopy16(v17, v19, v4);
+                break;
+            case 2:
+                v21->mUnk_06 |= 1;
+                MIi_CpuCopy16(v19, v17, v4);
+                break;
+        }
     }
     return v3;
 }

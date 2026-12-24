@@ -70,7 +70,7 @@ extern u16 data_021445f4[];
 
 void func_020ec1ec(void);
 s32 func_020ec38c(struct Unk0203b934_108 *a0);
-u16 *func_020ec610(s32 a0, s32 a1);
+u16 *func_020ec610(u32 a0, s32 a1);
 struct Unk020dc008 *func_020ec730(struct Unk0207d42cB **a0);
 void func_020ec778(struct Unk020dc008 *a0);
 void func_020ec7e8(void);
@@ -86,4 +86,4 @@ void func_020ecbf8(s32 a0);
 void func_020ecc2c(s32 a0);
 void func_020ecc60(s32 a0, struct Unk020ecc60 *a1, s32 a2, s32 a3, s32 a4);
 s32 func_020ecc78(struct Unk020ecc78 *a0, u32 a1);
-void func_020ecdcc(struct Unk020ecc78 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
+void func_020ecdcc(struct Unk020ecc78 *a0, s32 a1, s32 a2, u16 a3, u16 a4, s32 a5, s32 a6, u16 a7);

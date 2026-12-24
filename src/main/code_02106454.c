@@ -25,7 +25,6 @@
 #include "main/code_021081f0.h"
 #include "screen_data_unpack.h"
 
-// non-matching: size, frame: 8 bytes smaller (0x684 vs 0x68c); 131 words differ (first +0x4)
 void func_02106454(struct Unk02106454X *a0) {
     struct Unk02106454Y *v1;
     NNSG2dBinaryFileHeader *v2;
@@ -37,15 +36,14 @@ void func_02106454(struct Unk02106454X *a0) {
     s32 v8;
     s32 *v9;
     s32 v10;
+    s32 v13;
     Unk02085d14 *v11;
     struct Unk020f240cT *v12;
-    s32 v13;
     struct Unk02085ce8 *v14;
     s32 v15;
     s32 v16;
     s32 v17;
     s32 v18;
-    s32 v19;
     s32 v20;
     s32 v21;
     s32 v22;
@@ -53,10 +51,10 @@ void func_02106454(struct Unk02106454X *a0) {
     void *v24;
     struct Unk02106454V *v25;
     s32 v26;
-    struct Unk02107b64 *v27;
     s32 v28;
     s32 v29;
     s32 v30;
+    struct Unk02107b64 *v27;
     void *v31;
     struct Unk02106454V *v32;
     s32 v33;
@@ -104,8 +102,8 @@ void func_02106454(struct Unk02106454X *a0) {
     func_020f2774();
     v11 = func_021032b0(2);
     v12 = func_021032d0(2);
-    v13 = 0;
     v14 = func_02103290(2);
+    v13 = 0;
     v15 = 0;
     v16 = 0;
     v17 = 0;
@@ -115,24 +113,24 @@ void func_02106454(struct Unk02106454X *a0) {
         func_020f2254(v17, v18, 0xe);
         v13++;
     } while (v13 < 3);
-    v19 = 0;
+    v13 = 0;
     v20 = 0;
     v21 = 0;
     v22 = 0;
     do {
-        v23 = func_01ffdb08((s16) v19);
+        v23 = func_01ffdb08((s16) v13);
         if (v23 != 0 && (v24 = func_020280e4(v23)) != 0) {
             v25 = (struct Unk02106454V *) func_0202816c(v23);
             if (v25->mUnk_640 == 0xffff && v25->mUnk_644 == 0xffff) {
-                func_020f1ba4(v22, v14, v19 + 0x17, v19 + 3, v24);
+                func_020f1ba4(v22, v14, v13 + 0x17, v13 + 3, v24);
             } else if (func_020d0298((struct Unk020cf098 *) v25) != 0) {
-                func_020f1ba4(v21, v14, v19 + 0x17, v19, v24);
+                func_020f1ba4(v21, v14, v13 + 0x17, v13, v24);
             } else {
-                func_020f1ba4(v20, v14, v19 + 0x17, v19 + 6, v24);
+                func_020f1ba4(v20, v14, v13 + 0x17, v13 + 6, v24);
             }
         }
-        v19++;
-    } while (v19 < 3);
+        v13++;
+    } while (v13 < 3);
     func_021083fc(&a0->mUnk_234, 2, data_02146ed0, 3, 0x132, 0x98, 0x10);
     func_021083fc(&a0->mUnk_254, 2, data_02146eb0, 4, -0x32, 0x98, 0x10);
     func_021083fc(&a0->mUnk_274, 2, data_02146ec0, 5, 0x132, 0x4b, 0x10);

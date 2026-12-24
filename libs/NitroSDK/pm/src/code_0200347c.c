@@ -28,57 +28,50 @@
 #include "code_0207ed20.h"
 #include "registers.h"
 
-// non-matching: regs, order: 19 words differ (first +0x24)
 s32 func_02003fa4(void) {
     s32 v1;
     s32 v2;
-    s32 (*v3)();
-    s32 (*v4)();
+    void (*v3)(struct Unk02005988 *);
+    void (*v4)(struct Unk02005988 *);
     struct Unk02004270Z *v5;
     struct Unk02003fa4Z *v6;
     struct Unk02004270Z *v7;
     s64 v8;
     s64 v9;
     u16 v10;
-    void (*v11)();
-    struct Unk02004270Z *v12;
+    void (*v11)(struct Unk0214d758 *);
     s32 v13;
     s32 v14;
 
     v1 = data_0214ce78.mUnk_18;
     v2 = data_0214cd9c.mUnk_18;
     data_02134f5c.mUnk_04();
-    v3 = data_0214ce78.mUnk_10;
+    v3 = (void (*)(struct Unk02005988 *)) data_0214ce78.mUnk_10;
     if (v3 != 0) {
-        v3();
+        v3(&data_0214ce78);
     }
-    v4 = data_0214cd9c.mUnk_10;
+    v4 = (void (*)(struct Unk02005988 *)) data_0214cd9c.mUnk_10;
     if (v4 != 0) {
-        v4();
+        v4(&data_0214cd9c);
     }
     DC_StoreAll();
     v5 = data_0214cd98;
     if (v5->mUnk_0a == 1) {
         v6 = v5->mUnk_74;
-        *(volatile s32 *) 0x4000540 = v6->mUnk_02 | (v6->mUnk_03 << 1);
+        *(volatile s32 *) 0x4000540 = (v6->mUnk_03 << 1) | v6->mUnk_02;
     }
     v7 = data_0214cd98;
     v8 = (OS_GetTick() - v7->mUnk_c4);
     v9 = v8 * 0xfa00;
     v7->mUnk_d4 = _ll_udiv(v9, 0x82ea, 0);
-    v10 = 0;
-    if (data_0214cd98->mUnk_00 > 0) {
-        do {
-            func_0207eb80(1, 1);
-            v10++;
-        } while (v10 < data_0214cd98->mUnk_00);
+    for (v10 = 0; v10 < data_0214cd98->mUnk_00; v10++) {
+        func_0207eb80(1, 1);
     }
-    v11 = data_0214d758.mUnk_0c;
+    v11 = (void (*)(struct Unk0214d758 *)) data_0214d758.mUnk_0c;
     if (v11 != 0) {
-        v11();
+        v11(&data_0214d758);
     }
-    v12 = data_0214cd98;
-    v12->mUnk_cc = OS_GetTick();
+    data_0214cd98->mUnk_cc = OS_GetTick();
     v13 = data_0214ce78.mUnk_18;
     if (v1 != v13) {
         GXx_SetMasterBrightness_(&reg_GX_MASTER_BRIGHT, v13);
@@ -143,8 +136,7 @@ s32 func_02003e4c(void) {
     return v9;
 }
 
-// non-matching: regs, order: 21 words differ (first +0x0)
-s32 func_02003de8(s32 a0) {
+s32 func_02003de8(s16 a0) {
     data_0214ce78.mUnk_00 = 0;
     data_0214ce78.mUnk_04 = 1;
     data_0214ce78.mUnk_08 = 0;
@@ -160,7 +152,7 @@ s32 func_02003de8(s32 a0) {
     return a0;
 }
 
-s32 func_02003db4(s32 a0) {
+s32 func_02003db4(s16 a0) {
     data_0214ce78.mUnk_00 = 0;
     data_0214ce78.mUnk_04 = 1;
     data_0214ce78.mUnk_08 = 0;
@@ -170,7 +162,7 @@ s32 func_02003db4(s32 a0) {
     return a0;
 }
 
-s32 func_02003d80(s32 a0) {
+s32 func_02003d80(s16 a0) {
     data_0214cd9c.mUnk_00 = 0;
     data_0214cd9c.mUnk_04 = 1;
     data_0214cd9c.mUnk_08 = 0;
@@ -185,8 +177,7 @@ void func_02003d54(void) {
     func_020059f8(&data_0214cd9c);
 }
 
-// non-matching: size: 8 bytes larger (0x6c vs 0x64); 5 words differ (first +0x8)
-void func_02003cf0(s32 a0) {
+void func_02003cf0(s16 a0) {
     data_0214ce78.mUnk_00 = 0;
     data_0214ce78.mUnk_04 = 3;
     data_0214ce78.mUnk_06 = 0;
@@ -201,8 +192,7 @@ void func_02003cf0(s32 a0) {
     data_0214cd9c.mUnk_10 = (s32(*)()) func_02005c84;
 }
 
-// non-matching: size: 8 bytes larger (0x68 vs 0x60); 5 words differ (first +0x4)
-void func_02003c90(s32 a0) {
+void func_02003c90(s16 a0) {
     data_0214ce78.mUnk_00 = 0;
     data_0214ce78.mUnk_04 = 3;
     data_0214ce78.mUnk_06 = 1;
@@ -217,7 +207,7 @@ void func_02003c90(s32 a0) {
     data_0214cd9c.mUnk_10 = (s32(*)()) func_02005c84;
 }
 
-void func_02003c48(s32 a0) {
+void func_02003c48(s16 a0) {
     data_0214ce78.mUnk_00 = 0;
     data_0214ce78.mUnk_04 = 3;
     data_0214ce78.mUnk_06 = 1;
@@ -226,7 +216,7 @@ void func_02003c48(s32 a0) {
     data_0214ce78.mUnk_10 = (s32(*)()) func_02005c84;
 }
 
-void func_02003c00(s32 a0) {
+void func_02003c00(s16 a0) {
     data_0214cd9c.mUnk_00 = 0;
     data_0214cd9c.mUnk_04 = 3;
     data_0214cd9c.mUnk_06 = 1;
@@ -402,7 +392,6 @@ s32 func_020037f4(void *a0) {
     return v2;
 }
 
-// non-matching: size, frame: 16 bytes smaller (0x4c vs 0x5c); 8 words differ (first +0x1c)
 s32 func_02003798(struct Unk02003798 *a0, s32 a1) {
     s32 v1;
     struct Unk02003798Z b0;
@@ -415,11 +404,12 @@ s32 func_02003798(struct Unk02003798 *a0, s32 a1) {
         case 0x45585048:
             func_0207d3c8(a0, (s32(*)()) func_02003970, &b0);
             break;
+        case 0x46524d48:
+            break;
     }
     return b0.mUnk_04;
 }
 
-// non-matching: size: 12 bytes smaller (0x74 vs 0x80); 12 words differ (first +0xc)
 void func_02003718(void *a0) {
     s32 v1;
     s32 *v2;
@@ -441,10 +431,13 @@ void func_02003718(void *a0) {
         return;
     }
     v3 = *v2;
-    if (v3 != 0x45585048) {
-        return;
+    switch (v3) {
+        case 0x45585048:
+            NNS_FndFreeToExpHeap((NNSFndHeapHandle) v2, a0);
+            break;
+        case 0x46524d48:
+            break;
     }
-    NNS_FndFreeToExpHeap((NNSFndHeapHandle) v2, a0);
 }
 
 s32 func_020036c0(void *a0, struct Unk0207836c *a1, u8 *a2) {

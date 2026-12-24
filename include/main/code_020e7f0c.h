@@ -33,8 +33,7 @@ struct Unk020e85f4 {
 
 struct Unk020e85f4C {
     /* 0 */ u8 pad_00[0x8];
-    /* 8 */ u16 mUnk_08;
-    /* a */ u16 mUnk_0a;
+    /* 8 */ struct Unk020e85f4B mUnk_08;
 };
 
 struct Unk02159eb0B {

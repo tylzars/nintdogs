@@ -29,7 +29,7 @@ struct Unk0214a200;
 struct Unk02113760B {
     /* 000 */ s32 mUnk_00;
     /* 004 */ s32 mUnk_04;
-    /* 008 */ u8 mUnk_08;
+    /* 008 */ s8 mUnk_08;
     /* 009 */ u8 mUnk_09;
     /* 00a */ u8 pad_0a[0x2];
     /* 00c */ void *mUnk_0c;

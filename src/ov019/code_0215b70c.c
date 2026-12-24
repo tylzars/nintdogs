@@ -137,7 +137,6 @@ void func_ov019_0215c08c(struct Unkov019_0215c08c *a0, struct Unkov019_0215c08cB
     a2->mUnk_20 = b24.z;
 }
 
-// non-matching: regs: 11 words differ (first +0x124)
 void func_ov019_0215bee0(struct Unkov019_0215bee0W *a0) {
     void *v1;
     s32 v2;
@@ -148,7 +147,6 @@ void func_ov019_0215bee0(struct Unkov019_0215bee0W *a0) {
     s32 v7;
     Vec3 *v8;
     struct Unkov019_0215bee0V *v9;
-    struct Unkov019_0215bee0X *v10;
     struct Unkov019_0215c08cB *v11;
     s32 *v12;
     struct Unkov019_0215bee0V b0;
@@ -193,9 +191,8 @@ void func_ov019_0215bee0(struct Unkov019_0215bee0W *a0) {
         func_01ff89d0(&b12);
         func_01ff89d0(&b24);
         func_01ff89d0(&b36);
-        v10 = a0->mUnk_ac;
-        v11 = &v10->mUnk_0c;
-        v10->mUnk_0c.mUnk_00 = b12.x;
+        v11 = &a0->mUnk_ac->mUnk_0c;
+        v11->mUnk_00 = b12.x;
         v11->mUnk_04 = b12.y;
         v11->mUnk_08 = b12.z;
         v11->mUnk_0c = b24.x;
@@ -347,7 +344,6 @@ void func_ov019_0215bbf4(struct Unkov019_0215bbf4 *a0) {
     data_ov019_0215f3e8[a0->mUnk_1e](a0);
 }
 
-// non-matching: size: 8 bytes smaller (0xe4 vs 0xec); 7 words differ (first +0x4c)
 void func_ov019_0215bb08(struct Unkov019_0215ad78 *a0) {
     s16 v1;
     struct Unkov019_0215b1dc *v2;
@@ -361,7 +357,7 @@ void func_ov019_0215bb08(struct Unkov019_0215ad78 *a0) {
     if (!v2) {
         return;
     }
-    v3 = v2->mUnk_24;
+    v3 = v2 ? v2->mUnk_24 : -1;
     if (v3 != 9) {
         return;
     }
@@ -440,7 +436,6 @@ void func_ov019_0215ba1c(struct Unkov019_0215ba1c *a0) {
     data_ov019_0215f43c[a0->mUnk_1e](a0);
 }
 
-// non-matching: size: 8 bytes smaller (0xe4 vs 0xec); 7 words differ (first +0x4c)
 void func_ov019_0215b930(struct Unkov019_0215ad78 *a0) {
     s16 v1;
     struct Unkov019_0215b1dc *v2;
@@ -454,7 +449,7 @@ void func_ov019_0215b930(struct Unkov019_0215ad78 *a0) {
     if (!v2) {
         return;
     }
-    v3 = v2->mUnk_24;
+    v3 = v2 ? v2->mUnk_24 : -1;
     if (v3 != 9) {
         return;
     }
@@ -533,51 +528,50 @@ void func_ov019_0215b838(struct Unkov019_0215b838 *a0) {
     data_ov019_0215f4ac[a0->mUnk_1e](a0);
 }
 
-// non-matching: size, frame: 8 bytes smaller (0x124 vs 0x12c); 19 words differ (first +0x4c)
 void func_ov019_0215b70c(struct Unkov019_0215ad78 *a0) {
     s16 v1;
     struct Unkov019_0215b1dc *v2;
     s32 v3;
-    struct Unkov019_0215b70cZ *v4;
-    struct Unkov019_0215b70cZ *v5;
+    MtxFx43 *v4;
+    MtxFx43 *v5;
     Vec3 b0;
-    struct Unkov019_0215b70cX b12;
-    struct Unkov019_0215b70cZ b60;
+    MtxFx43 b12;
+    MtxFx43 b60;
 
     v1 = a0->mUnk_1c - 3;
     v2 = v1 < 0 || v1 >= 0x32 ? 0 : func_ov019_0215f240()->mUnk_04[v1];
     if (!v2) {
         return;
     }
-    v3 = v2->mUnk_24;
+    v3 = v2 ? v2->mUnk_24 : -1;
     if (v3 != 9) {
         return;
     }
     v4 = &b60;
-    b60.mUnk_00 = 0x1000;
-    b60.mUnk_04 = 0;
-    b60.mUnk_08 = 0;
-    b60.mUnk_0c = 0;
-    b60.mUnk_10 = 0;
-    b60.mUnk_14 = 0x1000;
-    b60.mUnk_18 = 0;
-    b60.mUnk_1c = -0x1000;
-    b60.mUnk_20 = 0;
+    b60.mRows[0].x = 0x1000;
+    b60.mRows[0].y = 0;
+    b60.mRows[0].z = 0;
+    b60.mRows[1].x = 0;
+    b60.mRows[1].y = 0;
+    b60.mRows[1].z = 0x1000;
+    b60.mRows[2].x = 0;
+    b60.mRows[2].y = -0x1000;
+    b60.mRows[2].z = 0;
     func_02066fe4(v4, v4);
     v5 = &b60;
     func_01ff810c(v5, &v2->mUnk_48, v5);
+    b0.x = 0;
     b0.y = 0x14d2;
     b0.z = 0x2b3e;
-    b0.x = 0;
-    b12.mUnk_00 = 0;
-    b12.mUnk_04 = -0x1000;
-    b12.mUnk_08 = 0;
-    b12.mUnk_0c = 0x1000;
-    b12.mUnk_10 = 0;
-    b12.mUnk_14 = 0;
-    b12.mUnk_18 = 0;
-    b12.mUnk_1c = 0;
-    b12.mUnk_20 = 0x1000;
+    b12.mRows[0].x = 0;
+    b12.mRows[0].y = -0x1000;
+    b12.mRows[0].z = 0;
+    b12.mRows[1].x = 0x1000;
+    b12.mRows[1].y = 0;
+    b12.mRows[1].z = 0;
+    b12.mRows[2].x = 0;
+    b12.mRows[2].y = 0;
+    b12.mRows[2].z = 0x1000;
     func_01ff810c(&b12, &b60, &a0->mUnk_48);
-    func_01ff8058(&b0, (MtxFx43 *) &b60, &a0->mUnk_3c);
+    func_01ff8058(&b0, &b60, &a0->mUnk_3c);
 }

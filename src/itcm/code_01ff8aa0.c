@@ -16,7 +16,7 @@
 #include "matrix_3x3_basic_3.h"
 #include "vector_by_matrix_multiply.h"
 
-// non-matching: regs: 4 words differ (first +0x4)
+// non-matching: regs: 4 words differ (first +0x15c); ldrh r2 vs ldrh r3, mul r4 vs mul r2 at +0x164
 void func_01ff9428(s32 a0, MtxFx43 *a1, s32 a2) {
     struct Unk0203ec80J *v1;
     s32 v4;

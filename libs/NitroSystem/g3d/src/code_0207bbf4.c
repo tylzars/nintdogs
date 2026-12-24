@@ -165,25 +165,20 @@ void func_0207bc7c(struct Unk0207bc7c *a0, struct Unk0207bc7cB *a1) {
     a0->mUnk_10 = -a1->mUnk_20 * FX_GetDivResult() >> 0xc;
 }
 
-// non-matching: size, frame: 8 bytes larger (0x90 vs 0x88); 13 words differ (first +0x0)
 void func_0207bbf4(struct Unk0207bbf4 *a0, struct Unk0207bbf4B *a1) {
-    s32 v1;
     s32 v2;
     s32 v3;
     s32 v4;
-    s32 v5;
     s32 v6;
 
     a0->mUnk_00 = a1->mUnk_18;
     a0->mUnk_14 = a1->mUnk_1c;
     a0->mUnk_04 = 0;
-    v1 = a1->mUnk_2c;
     v2 = a1->mUnk_2e;
     v3 = a1->mUnk_18;
-    v4 = (-v1 << 0xb) - a1->mUnk_24 * v1;
-    a0->mUnk_30 = (s32) ((s64) v3 * v4 >> 8) + (v1 << 0xf);
-    v5 = a1->mUnk_1c;
+    v4 = (-a1->mUnk_2c << 0xb) - a1->mUnk_24 * a1->mUnk_2c;
     v6 = a1->mUnk_28 * v2 + (-v2 << 0xb);
-    a0->mUnk_34 = (s32) ((s64) v5 * v6 >> 8) + (a1->mUnk_2e << 0xf);
+    a0->mUnk_30 = (s32) ((s64) v3 * v4 >> 8) + (a1->mUnk_2c << 0xf);
+    a0->mUnk_34 = (s32) ((s64) a1->mUnk_1c * v6 >> 8) + (a1->mUnk_2e << 0xf);
     a0->mUnk_10 = 0;
 }

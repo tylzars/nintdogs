@@ -75,11 +75,10 @@ struct Unk02004270Z *func_020daf08(struct Unk0207d42cB **a0) {
     return (struct Unk02004270Z *) v1;
 }
 
-// non-matching: size: 24 bytes smaller (0x88 vs 0xa0); 12 words differ (first +0x4)
 struct Unk02159e84 *func_020dae68(struct Unk0207d42cB **a0, s32 *a1) {
     struct Unk02159e84 *v1;
-    u16 b0;
-    u16 b2;
+    volatile u16 b0;
+    volatile u16 b2;
 
     v1 = func_020038a8((s32 *) a0, 0x1ac);
     v1->mUnk_00 = a1;

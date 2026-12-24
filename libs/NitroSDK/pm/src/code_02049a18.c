@@ -91,7 +91,7 @@ static inline struct Unk02027f7c *func_0204a34c_inline(struct Unk0200cf88 *a0, s
     return (struct Unk02027f7c *) 1;
 }
 
-// non-matching: regs: 25 words differ (first +0x8)
+// non-matching: regs: 25 words differ (first +0x8); a0 in r5 vs r4, v1 in r4 vs r5
 struct Unk02027f7c *func_0204a34c(struct Unk0200cf88 *a0) {
     struct Unk02027f7c *v1;
     struct Unk02027f7c *v2;
@@ -310,14 +310,19 @@ static inline s32 func_02049a18_inline(s32 a0) {
     if (a0 == 0x2ab || a0 == 0x2b5 || a0 == 0x2bf) {
         return 0;
     }
-    return a0 >= 0x2a1 && a0 <= 0x2cc;
+    if (a0 >= 0x2a1 && a0 <= 0x2cc) {
+        return 1;
+    }
+    return 0;
 }
 
 static inline s32 func_02049a18_inline2(s32 a0) {
-    return a0 >= 0x295 && a0 <= 0x299;
+    if (a0 >= 0x295 && a0 <= 0x299) {
+        return 1;
+    }
+    return 0;
 }
 
-// non-matching: size: 16 bytes smaller (0x400 vs 0x410); 35 words differ (first +0x0)
 void func_02049a18(struct Unk0200cf88 *a0) {
     void *v1;
     Vec3 *v2;

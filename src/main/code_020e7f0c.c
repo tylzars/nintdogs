@@ -43,9 +43,9 @@
 #include "main/code_020fe530.h"
 #include "main/code_020ff1b4.h"
 
-// non-matching: size: 12 bytes smaller (0x11c vs 0x128); 33 words differ (first +0x1c)
 s32 func_020e8aac(struct Unk020e8aac *a0) {
     struct Unk02159eb0B *v1;
+    enum { func_020e8aac_enum } v3;
     s32 v2;
     u8 b0[28];
     struct Unk020d9440 b28;
@@ -53,8 +53,9 @@ s32 func_020e8aac(struct Unk020e8aac *a0) {
     func_020d9440(&b28);
     v1 = func_020038a8(func_02002e48(func_02002e50()), 0x2610);
     func_020e559c(v1);
+    v3 = (s32) &v1->mUnk_260c;
     v1->mUnk_260c.mUnk_00 = -1;
-    v1->mUnk_260c.mUnk_02 = -1;
+    ((struct Unk020e85f4B *) v3)->mUnk_02 = -1;
     data_02159eb0 = v1;
     if (func_020cf6d4() != 0) {
         func_020d93e0(a0->mUnk_06);
@@ -229,13 +230,11 @@ void func_020e86b4(struct Unk0203b934_108 *a0) {
 
 void func_020e86b0(void) {}
 
-// non-matching: regs, order: 5 words differ (first +0x8c)
 void func_020e85f4(struct Unk020e85f4 *a0) {
     s32 v1;
     struct Unk020e85f4C *v2;
     struct Unk0203b934_108 *v3;
     struct Unk020e85f4B *v4;
-    s32 v5;
 
     v1 = a0->mUnk_04;
     switch (v1) {
@@ -259,9 +258,7 @@ void func_020e85f4(struct Unk020e85f4 *a0) {
             }
             v3 = data_02159e94;
             v4 = &v3->mUnk_104;
-            v5 = v4->mUnk_02;
-            v2->mUnk_08 = v3->mUnk_104.mUnk_00;
-            v2->mUnk_0a = v5;
+            v2->mUnk_08 = *v4;
             if (v3->mUnk_104.mUnk_00 == -1) {
                 return;
             }
@@ -316,7 +313,6 @@ struct Unk020dc008 *func_020e8504(struct Unk0207d42cB **a0) {
     return v1;
 }
 
-// non-matching: order: 4 words differ (first +0x64)
 void func_020e8424(struct Unk0203b934_108 *a0) {
     s32 v1;
     s32 v2;
@@ -344,7 +340,7 @@ void func_020e8424(struct Unk0203b934_108 *a0) {
                 case 3:
                 case 4:
                 default:
-                    return;
+                    break;
             }
             break;
         case 4:
@@ -360,7 +356,6 @@ void func_020e8424(struct Unk0203b934_108 *a0) {
     }
 }
 
-// non-matching: order: 3 words differ (first +0x64)
 void func_020e8324(struct Unk0203b934_108 *a0) {
     s32 v1;
     s32 v2;
@@ -391,7 +386,7 @@ void func_020e8324(struct Unk0203b934_108 *a0) {
                 case 1:
                 case 3:
                 default:
-                    return;
+                    break;
             }
             break;
         case 4:

@@ -80,7 +80,7 @@ struct Unk020ca574 *func_020ca574(struct Unk0207d42cB **a0);
 void *func_020ca5d4(void *a0, s32 a1);
 void *func_020ca5ec(void *a0, s32 a1);
 void *func_020ca604(void *a0);
-struct Unk02159e2c **func_020ca618(struct Unk02159e2c *a0);
+void func_020ca618(struct Unk02159e2c *a0);
 void func_020ca670(void *a0, void *a1);
 void func_020ca69c(void *a0, struct Unk021249c8 *a1);
 void func_020ca6c8(void *a0, struct Unk021249c8 *a1);

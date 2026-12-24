@@ -88,4 +88,4 @@ void func_0210a0e0(void);
 void func_0210a238(void);
 void func_0210a23c(struct Unk0210a23c *a0);
 void func_0210a3d0(struct Unk0210a3d0 *a0);
-u16 *func_0210a4f4(s32 a0, s32 a1);
+u16 *func_0210a4f4(u32 a0, s32 a1);

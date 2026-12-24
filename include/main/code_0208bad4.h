@@ -30,7 +30,7 @@ struct Unk0208bad4V {
     /* 3c */ s32 mUnk_3c;
     /* 40 */ s32 pad_40[5];
     /* 54 */ s32 mUnk_54;
-    /* 58 */ u16 mUnk_58;
+    /* 58 */ s16 mUnk_58;
 };
 
 struct Unk0208bad4X {
@@ -55,6 +55,9 @@ struct Unk0208bad4Y {
     /* 1c */ s32 pad_1c[2];
     /* 24 */ u16 mUnk_24;
     /* 26 */ u16 mUnk_26;
+    /* 28 */ s32 mUnk_28[3];
+    /* 34 */ s32 mUnk_34[3];
+    /* 40 */ s32 mUnk_40[3];
 };
 
 struct Unk02091784B {

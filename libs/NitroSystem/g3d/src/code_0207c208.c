@@ -146,12 +146,12 @@ void func_0207c2f0(struct Unk0207c2f0 *a0, struct Unk0207c2f0B *a1) {
     a0->mUnk_10 = -a1->mUnk_20 * FX_GetDivResult() >> 0xc;
 }
 
-// non-matching: size, frame: 8 bytes larger (0x90 vs 0x88); 14 words differ (first +0x0)
 void func_0207c268(struct Unk0207c268 *a0, struct Unk0207c268B *a1) {
     s32 v1;
     s32 v2;
     s32 v3;
     s32 v4;
+    s64 v5;
 
     a0->mUnk_00 = a1->mUnk_18;
     a0->mUnk_14 = a1->mUnk_1c;
@@ -160,12 +160,12 @@ void func_0207c268(struct Unk0207c268 *a0, struct Unk0207c268B *a1) {
     v2 = a1->mUnk_18;
     v3 = a1->mUnk_1c;
     v4 = -a1->mUnk_28;
+    v5 = (s64) v4 * v3 >> 12;
     a0->mUnk_30 = a1->mUnk_2c * -(s32) ((s64) v1 * v2 >> 12) << 4;
-    a0->mUnk_34 = -a1->mUnk_2e * (a1->mUnk_1c + (s32) ((s64) v4 * v3 >> 12) - 0x1000) << 4;
+    a0->mUnk_34 = -a1->mUnk_2e * (a1->mUnk_1c + (s32) v5 - 0x1000) << 4;
     a0->mUnk_10 = 0;
 }
 
-// non-matching: size: 8 bytes smaller (0x58 vs 0x60); 3 words differ (first +0x3c)
 void func_0207c208(struct Unk0207c208 *a0, struct Unk0207c208B *a1) {
     s32 v1;
 
@@ -174,6 +174,7 @@ void func_0207c208(struct Unk0207c208 *a0, struct Unk0207c208B *a1) {
     a0->mUnk_04 = 0;
     v1 = a1->mUnk_28;
     a0->mUnk_30 = a1->mUnk_2c * -a1->mUnk_24 << 4;
-    a0->mUnk_34 = -a1->mUnk_2e * -v1 << 4;
+    v1 = -v1;
+    a0->mUnk_34 = -a1->mUnk_2e * v1 << 4;
     a0->mUnk_10 = 0;
 }

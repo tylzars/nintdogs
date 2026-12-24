@@ -365,13 +365,10 @@ struct Unk0214da84 **func_02041de0(void) {
     return &data_0214da84;
 }
 
-// non-matching: regs: add sl vs add r8 at +0x28; mov r8 vs mov sl at +0x2c; ldr r7 vs ldr r9 at +0x74; 22 words differ
 struct Unk021249c8 *func_02041bfc(struct Unk0207d42cB **a0) {
     struct Unk021249c8 *v1;
     struct Unk02041bfcB *v5;
     struct Unk02027f7c *v2;
-    MtxFx43 *v6;
-    MtxFx43 *v7;
     s8 v3;
     s32 v4;
     MtxFx43 b0;
@@ -380,9 +377,7 @@ struct Unk021249c8 *func_02041bfc(struct Unk0207d42cB **a0) {
 
     v1 = func_020caa6c(a0, 0x11c, data_0214da84->mUnk_741c);
     v5 = (struct Unk02041bfcB *) v1;
-    v6 = v5->mUnk_8c;
     v1->mUnk_88 = -1;
-    v7 = v6;
     v1->mUnk_8a = 0;
     for (v3 = 0; v3 < 3; v3++) {
         v2 = func_020426ec_inline2(v3);
@@ -393,11 +388,9 @@ struct Unk021249c8 *func_02041bfc(struct Unk0207d42cB **a0) {
             MTX_RotY43_(&b1, data_02124e64->mUnk_00[v4], data_02124e64->mUnk_00[v4 + 1]);
             v4 = data_0213aa1c[v2->mUnk_9e8->mUnk_00].mUnk_2c >> 4 << 1;
             MTX_RotZ43_(&b2, data_02124e64->mUnk_00[v4], data_02124e64->mUnk_00[v4 + 1]);
-            func_01ff810c(&b1, &b0, v6);
-            func_01ff810c(&b2, v7, v6);
+            func_01ff810c(&b1, &b0, &v5->mUnk_8c[v3]);
+            func_01ff810c(&b2, &((MtxFx43 *) ((u8 *) v1 + 0x8c))[v3], &v5->mUnk_8c[v3]);
         }
-        v6++;
-        v7++;
     }
     func_020ca78c(v1, 0x5294);
     func_020ca778(v1, 0);

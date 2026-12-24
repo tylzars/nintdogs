@@ -47,10 +47,11 @@
 #include "main/code_0210a7a4.h"
 #include "ov004/code_0215a0a0_ov004.h"
 
-// non-matching: order: 6 words differ (first +0x14)
+static inline struct Unk020c260cZ *func_020e95bc_inline(s32 a0) {
+    return (struct Unk020c260cZ *) (a0 < 0 || data_021555f8->mUnk_20 <= a0 ? 0 : data_021555f8->mUnk_04[a0]);
+}
+
 void func_020e95bc(struct Unk0203b934_108 *a0) {
-    s32 v1;
-    struct Unk021555f8B *v2;
     struct Unk020c260cZ *v3;
     s32 v4;
     s32 v5;
@@ -60,13 +61,7 @@ void func_020e95bc(struct Unk0203b934_108 *a0) {
     struct Unk020e95bcB *v10;
     s32 v11;
 
-    v1 = a0->mUnk_7a;
-    if (v1 >= 0) {
-        v2 = data_021555f8;
-        v3 = (struct Unk020c260cZ *) (v2->mUnk_20 <= v1 ? 0 : v2->mUnk_04[v1]);
-    } else {
-        v3 = 0;
-    }
+    v3 = func_020e95bc_inline(a0->mUnk_7a);
     v4 = a0->mUnk_102;
     switch (v4) {
         case 0:
@@ -344,11 +339,10 @@ u16 *func_020e90bc(s32 a0, s32 a1) {
     return v1;
 }
 
-// non-matching: size, frame: 4 bytes smaller (0x478 vs 0x47c); 32 words differ (first +0x8)
 void func_020e8c40(struct Unk0203b934_108 *a0) {
     s32 v1;
-    struct Unk020d9938C *v2;
     s16 v3;
+    struct Unk020d9938C *v2;
     s32 v4;
     s32 v5;
     s32 v6;
@@ -378,6 +372,7 @@ void func_020e8c40(struct Unk0203b934_108 *a0) {
     v5 = a0->mUnk_2e;
     switch (v5) {
         default:
+        case 2:
             return;
         case 0:
             if (func_020dec84(a0) == 0) {
@@ -507,16 +502,12 @@ void func_020e8c40(struct Unk0203b934_108 *a0) {
     }
 }
 
-// non-matching: regs, sched: 4 words differ (first +0x1c)
 void func_020e8bfc(struct Unk020cfe48 *a0, struct Unk020e85f4B *a1) {
     struct Unk02159eb0B *v1;
-    s32 v2;
 
     MIi_CpuCopy16(a0, data_02159eb0, 0x260c);
     v1 = data_02159eb0;
-    v2 = a1->mUnk_02;
-    v1->mUnk_260c.mUnk_00 = a1->mUnk_00;
-    v1->mUnk_260c.mUnk_02 = v2;
+    v1->mUnk_260c = *a1;
 }
 
 s32 func_020e8bd4(void) {

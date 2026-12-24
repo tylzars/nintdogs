@@ -168,48 +168,16 @@ void func_ov003_0218883c(struct Unk0200cf88 *a0) {
     func_ov003_021888ec(a0, 8, 0x7f);
 }
 
-// non-matching: size, frame: 12 bytes larger (0x3d8 vs 0x3d0); 97 words differ (first +0x8)
+static inline void func_ov003_0218846c_inline(Vec3 *a0, s32 a1, s32 a2, s32 a3) {
+    a0->x = a1;
+    a0->y = a2;
+    a0->z = a3;
+}
+
 void func_ov003_0218846c(struct Unk0200cf88 *a0, s32 a1, s32 a2) {
     s32 v1;
     s32 v2;
-    struct Unk020dc250 *v3;
-    void *v4;
-    struct Unkov005_021639d8B *v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    struct Unk020dc250 *v12;
-    void *v13;
-    struct Unk021399dc *v14;
-    void *v15;
-    s32 v16;
-    struct Unk020285d8B *v17;
-    s32 v18;
-    s32 v19;
-    s32 v20;
-    s32 v21;
-    s32 v22;
-    s32 v23;
-    s32 v24;
-    s32 v25;
-    s32 v26;
-    s32 v27;
-    s32 v28;
-    s32 v29;
-    struct Unk020dc250 *v30;
-    void *v31;
-    Vec3 *v32;
-    void *v33;
-    s32 v34;
-    struct Unk021399dc *v35;
-    s32 v36;
-    struct Unk021399dc *v37;
-    s32 v38;
-    s32 v39;
-    s32 v40;
+    s32 v3;
     struct Unk021399dc b8;
     Vec3 b20;
     Vec3 b32;
@@ -231,15 +199,9 @@ void func_ov003_0218846c(struct Unk0200cf88 *a0, s32 a1, s32 a2) {
         case 4:
         default:
             b8 = data_02159e94->mUnk_1c->mUnk_30;
-            v1 = NNS_G3dGlb.mUnk_58;
-            v2 = NNS_G3dGlb.mUnk_64;
-            v3 = data_0214da80;
-            b20.x = NNS_G3dGlb.mUnk_4c;
-            b20.y = v1;
-            b20.z = v2;
-            func_020dc53c(v3, &b32, a0->mUnk_384);
-            v4 = &b32;
-            VEC_Subtract(v4, (Vec3 *) a0->mUnk_384, v4);
+            func_ov003_0218846c_inline(&b20, NNS_G3dGlb.mUnk_4c, NNS_G3dGlb.mUnk_58, NNS_G3dGlb.mUnk_64);
+            func_020dc53c(data_0214da80, &b32, a0->mUnk_384);
+            VEC_Subtract(&b32, (Vec3 *) a0->mUnk_384, &b32);
             func_01ff832c(0x7000, &b32, (Vec3 *) &b8, (Vec3 *) &a0->mUnk_3b4);
             a0->mUnk_3b4.mUnk_00.mUnk_00.mUnk_04 = a0->mUnk_3b4.mUnk_00.mUnk_00.mUnk_04 + 0x8000;
             if (VEC_DotProduct(&b32, &b20) > 0) {
@@ -250,93 +212,51 @@ void func_ov003_0218846c(struct Unk0200cf88 *a0, s32 a1, s32 a2) {
             break;
         case 5:
         case 6:
-            v5 = data_02159e94->mUnk_1c;
             if (a1 == 6) {
-                v6 = 1;
+                v1 = 1;
+            } else {
+                v1 = 0;
             }
-            b44 = v5->mUnk_30;
-            v7 = NNS_G3dGlb.mUnk_64;
-            v8 = NNS_G3dGlb.mUnk_50;
-            v9 = NNS_G3dGlb.mUnk_5c;
-            v10 = NNS_G3dGlb.mUnk_68;
-            v11 = NNS_G3dGlb.mUnk_4c;
-            b56.y = NNS_G3dGlb.mUnk_58;
-            b56.x = v11;
-            v12 = data_0214da80;
-            v13 = &b92;
-            v14 = &a0->mUnk_33c;
-            if (a1 != 6) {
-                v6 = 0;
-            }
-            b56.z = v7;
-            b68.x = v8;
-            b68.y = v9;
-            b68.z = v10;
-            func_020dc53c(v12, v13, v14);
-            v15 = &b92;
-            VEC_Subtract(v15, (Vec3 *) a0->mUnk_384, v15);
+            b44 = data_02159e94->mUnk_1c->mUnk_30;
+            func_ov003_0218846c_inline(&b56, NNS_G3dGlb.mUnk_4c, NNS_G3dGlb.mUnk_58, NNS_G3dGlb.mUnk_64);
+            func_ov003_0218846c_inline(&b68, NNS_G3dGlb.mUnk_50, NNS_G3dGlb.mUnk_5c, NNS_G3dGlb.mUnk_68);
+            func_020dc53c(data_0214da80, &b92, &a0->mUnk_33c);
+            VEC_Subtract(&b92, (Vec3 *) a0->mUnk_384, &b92);
             VEC_Subtract((Vec3 *) a0->mUnk_384, (Vec3 *) (&a0->mUnk_33c), (Vec3 *) (&b80));
             b80.mUnk_04 = b80.mUnk_04 + 0x400;
-            v16 = v6 != 0 ? -VEC_DotProduct(&b92, &b56) : VEC_DotProduct(&b92, &b56);
-            if (v16 > 0) {
-                v17 = &b80;
-                func_01ff832c(0x2000, (Vec3 *) v17, &b92, (Vec3 *) v17);
+            if ((v1 != 0 ? -VEC_DotProduct(&b92, &b56) : VEC_DotProduct(&b92, &b56)) > 0) {
+                func_01ff832c(0x2000, (Vec3 *) &b80, &b92, (Vec3 *) &b80);
             }
             func_01ff832c(0x14000, (Vec3 *) &b80, (Vec3 *) &b44, (Vec3 *) &a0->mUnk_3b4);
             if (VEC_DotProduct(&b92, &b68) > 0) {
-                v18 = v6 != 0 ? 0x5000 : -0x5000;
-                a0->mUnk_12e = v18;
+                a0->mUnk_12e = v1 != 0 ? 0x5000 : -0x5000;
             } else {
-                v19 = v6 != 0 ? 0x4000 : -0x4000;
-                a0->mUnk_12e = v19;
+                a0->mUnk_12e = v1 != 0 ? 0x4000 : -0x4000;
             }
             break;
         case 7:
         case 8:
-            v20 = NNS_G3dGlb.mUnk_4c;
-            v21 = NNS_G3dGlb.mUnk_58;
-            v22 = NNS_G3dGlb.mUnk_64;
-            v23 = NNS_G3dGlb.mUnk_50;
-            v24 = NNS_G3dGlb.mUnk_5c;
-            v25 = NNS_G3dGlb.mUnk_68;
-            v26 = NNS_G3dGlb.mUnk_54;
-            v27 = NNS_G3dGlb.mUnk_60;
-            v28 = NNS_G3dGlb.mUnk_6c;
             if (a1 == 8) {
-                v29 = 1;
-            }
-            b104.x = v20;
-            b104.y = v21;
-            v30 = data_0214da80;
-            v31 = &b140;
-            v32 = &a0->mUnk_2d0;
-            if (a1 != 8) {
-                v29 = 0;
-            }
-            b104.z = v22;
-            b116.x = v23;
-            b116.y = v24;
-            b116.z = v25;
-            b128.x = v26;
-            b128.y = v27;
-            b128.z = v28;
-            func_020dc53c(v30, v31, v32);
-            v33 = &b140;
-            VEC_Subtract(v33, &a0->mUnk_2d0, v33);
-            v34 = (v29 != 0 ? -0x4000 : 0x4000);
-            func_01ff832c(v34, &b104, (Vec3 *) a0->mUnk_384, (Vec3 *) &a0->mUnk_3b4);
-            v35 = &a0->mUnk_3b4;
-            func_01ff832c(-0x800, &b116, (Vec3 *) v35, (Vec3 *) v35);
-            v36 = v29 != 0 ? -(VEC_DotProduct(&b140, &b104) >> 3) : VEC_DotProduct(&b140, &b104) >> 3;
-            v37 = &a0->mUnk_3b4;
-            func_01ff832c((0x12c - v36) * 0x29, &b128, (Vec3 *) v37, (Vec3 *) v37);
-            if (VEC_DotProduct(&b140, &b116) > 0) {
-                v38 = a0->mUnk_12e;
-                a0->mUnk_12e = v38 + (a0->mUnk_450 * -v38 >> 0xc);
+                v1 = 1;
             } else {
-                v39 = a0->mUnk_12e;
-                v40 = v29 != 0 ? -0x1800 : 0x1800;
-                a0->mUnk_12e = v39 + (a0->mUnk_450 * (v40 - v39) >> 0xc);
+                v1 = 0;
+            }
+            func_ov003_0218846c_inline(&b104, NNS_G3dGlb.mUnk_4c, NNS_G3dGlb.mUnk_58, NNS_G3dGlb.mUnk_64);
+            func_ov003_0218846c_inline(&b116, NNS_G3dGlb.mUnk_50, NNS_G3dGlb.mUnk_5c, NNS_G3dGlb.mUnk_68);
+            func_ov003_0218846c_inline(&b128, NNS_G3dGlb.mUnk_54, NNS_G3dGlb.mUnk_60, NNS_G3dGlb.mUnk_6c);
+            func_020dc53c(data_0214da80, &b140, &a0->mUnk_2d0);
+            VEC_Subtract(&b140, &a0->mUnk_2d0, &b140);
+            func_01ff832c(v1 != 0 ? -0x4000 : 0x4000, &b104, (Vec3 *) a0->mUnk_384, (Vec3 *) &a0->mUnk_3b4);
+            func_01ff832c(-0x800, &b116, (Vec3 *) &a0->mUnk_3b4, (Vec3 *) &a0->mUnk_3b4);
+            v2 = v1 != 0 ? -(VEC_DotProduct(&b140, &b104) >> 3) : VEC_DotProduct(&b140, &b104) >> 3;
+            func_01ff832c((0x12c - v2) * 0x29, &b128, (Vec3 *) &a0->mUnk_3b4, (Vec3 *) &a0->mUnk_3b4);
+            if (VEC_DotProduct(&b140, &b116) > 0) {
+                v2 = (s16) a0->mUnk_12e;
+                a0->mUnk_12e = v2 + (a0->mUnk_450 * -v2 >> 0xc);
+            } else {
+                v2 = (s16) a0->mUnk_12e;
+                v3 = v1 != 0 ? -0x1800 : 0x1800;
+                a0->mUnk_12e = v2 + (a0->mUnk_450 * (v3 - v2) >> 0xc);
             }
             break;
     }

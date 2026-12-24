@@ -18,7 +18,28 @@
 #include "main/code_0210f74c.h"
 #include "main/code_0211078c.h"
 
-// non-matching: size, frame: 20 bytes smaller (0x674 vs 0x688); 82 words differ (first +0x34)
+static inline s32 func_02110104_inline(s32 a0, s32 a1) {
+    return (s32) (((s64) a0 * a1 + 0x800) >> 12);
+}
+
+static inline void func_02110104_inline2(Vec3 *a0, s32 a1, s32 a2, s32 a3) {
+    a0->x = a1;
+    a0->y = a2;
+    a0->z = a3;
+}
+
+static inline void func_02110104_inline3(struct Unk02110104D *a0, s32 a1) {
+    Vec3 *v1;
+
+    v1 = &a0->mUnk_24;
+    v1->x = a1;
+    v1->y = a1;
+    v1->z = a1;
+}
+
+// non-matching: frame, regs, order: mov r2, #0 after the first mla of the two products and the add to mUnk_0c before
+// the movgt, b60.z read into r9 and b60.x into r8 (+0x390) vs mov r2, #0 before it, the movgt after the add, b60.x into
+// r9 and b60.z into r8
 void func_02110104(struct Unk021100c0 *a0) {
     struct Unk02110104E *v1;
     s32 v2;
@@ -52,8 +73,6 @@ void func_02110104(struct Unk021100c0 *a0) {
     s32 v30;
     Vec3 *v31;
     s32 v32;
-    s32 v33;
-    s32 v34;
     s32 *v35;
     s32 v36;
     s32 v37;
@@ -72,9 +91,6 @@ void func_02110104(struct Unk021100c0 *a0) {
     s32 v50;
     struct Unk02110104C *v51;
     s32 v52;
-    struct Unk02110104D *v53;
-    s32 v54;
-    Vec3 *v55;
     Vec3 b24;
     Vec3 b36;
     Vec3 b48;
@@ -178,13 +194,10 @@ void func_02110104(struct Unk021100c0 *a0) {
     v31 = &b60;
     *v31 = b48;
     v32 = -(s32) (((s64) v29 * v30 + 0x800) >> 12);
-    v33 = b60.x;
-    v34 = b60.z;
     b60.y = 0;
     v35 = &a0->mUnk_b0;
-    b60.x = (s32) (((s64) v33 * v32 + 0x800) >> 12);
-    b60.y = (s32) (((s64) v32 * 0 + 0x800) >> 12);
-    b60.z = (s32) (((s64) v34 * v32 + 0x800) >> 12);
+    func_02110104_inline2(&b60, func_02110104_inline(b60.x, v32), func_02110104_inline(b60.y, v32),
+                          func_02110104_inline(b60.z, v32));
     VEC_Add(v31, (Vec3 *) v35, (Vec3 *) v35);
     v36 = a0->mUnk_b8;
     v37 = a0->mUnk_b0;
@@ -253,11 +266,6 @@ void func_02110104(struct Unk021100c0 *a0) {
     }
     v52 = func_02067ca0(a0->mUnk_c0, 0x9f80);
     a0->mUnk_ac = 0x7d0 - (s32) (((s64) v52 * 0x3e8 + 0x800) >> 12);
-    v53 = a0->mUnk_18c;
-    v54 = a0->mUnk_ac;
-    v55 = &v53->mUnk_24;
-    v53->mUnk_24.x = v54;
-    v55->y = v54;
-    v55->z = v54;
+    func_02110104_inline3(a0->mUnk_18c, a0->mUnk_ac);
     func_0208b3dc(&a0->mUnk_190, 4, v1->mUnk_08);
 }

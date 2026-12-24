@@ -212,7 +212,6 @@ s32 func_02102c14(s32 a0, s32 a1, s32 a2) {
     return v1;
 }
 
-// non-matching: regs, order: 9 words differ (first +0x1c)
 s32 func_02102bc0(s32 a0, void *a1, s32 a2) {
     s32 v1;
     u16 *v5;
@@ -222,8 +221,7 @@ s32 func_02102bc0(s32 a0, void *a1, s32 a2) {
         return a0;
     }
     do {
-        data_02159eb4->mUnk_283c[a0][*v5].mUnk_00 = a2;
-        v5++;
+        data_02159eb4->mUnk_283c[a0][*(v5++)].mUnk_00 = a2;
         v1 = *v5;
     } while (v1 != 0xffff);
     return v1;

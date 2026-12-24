@@ -36,20 +36,29 @@ void func_020d4cd8(struct Unk0209d90cW *a0) {
     G2x_ChangeBlendBrightness_(&reg_G2S_DB_BLDCNT, a0->mUnk_90);
 }
 
-// non-matching: size: 16 bytes smaller (0x158 vs 0x168); 21 words differ (first +0xc)
+static inline u32 func_020d4b70_inline(u32 a0, u32 a1, s32 a2) {
+    s32 v1;
+
+    v1 = (a0 & ~0x3f) | a1;
+    if (a2) {
+        v1 |= 0x20;
+    }
+    return v1;
+}
+
 void func_020d4b70(struct Unk0209d90cW *a0) {
     if ((a0->mUnk_78 & 1) != 0) {
         *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0xe000) | 0x2000;
-        reg_G2_WININ = (reg_G2_WININ & ~0x3f) | 0x1f | 0x20;
-        reg_G2_WINOUT = (reg_G2_WINOUT & ~0x3f) | 0x17 | 0x20;
+        reg_G2_WININ = func_020d4b70_inline(reg_G2_WININ, 0x1f, 1);
+        reg_G2_WINOUT = func_020d4b70_inline(reg_G2_WINOUT, 0x17, 1);
         reg_G2_WIN0H = 0xff;
         reg_G2_WIN0V = 0xbf;
         *(volatile s32 *) 0x400001c = 0x1ff0000 & (a0->mUnk_92 << 0x10);
     }
     if ((a0->mUnk_78 & 2) != 0) {
         *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0xe000) | 0x2000;
-        reg_G2S_DB_WININ = (reg_G2S_DB_WININ & ~0x3f) | 0x1f | 0x20;
-        reg_G2S_DB_WINOUT = (reg_G2S_DB_WINOUT & ~0x3f) | 0x1e | 0x20;
+        reg_G2S_DB_WININ = func_020d4b70_inline(reg_G2S_DB_WININ, 0x1f, 1);
+        reg_G2S_DB_WINOUT = func_020d4b70_inline(reg_G2S_DB_WINOUT, 0x1e, 1);
         reg_G2S_DB_WIN0H = 0xff;
         reg_G2S_DB_WIN0V = 0xbf;
         *(volatile s32 *) 0x4001010 = 0x1ff0000 & (a0->mUnk_92 << 0x10);
@@ -102,37 +111,34 @@ void func_020d49c8(struct Unk0209d90cW *a0) {
     G2x_ChangeBlendBrightness_(&reg_G2S_DB_BLDCNT, a0->mUnk_90);
 }
 
-// non-matching: size, frame: 8 bytes smaller (0x344 vs 0x34c); 148 words differ (first +0x4)
 void func_020d467c(void *a0) {
     s32 v24;
     struct Unk020d467cX *v23;
     struct Unk020d467cX *v21;
-    s32 v20;
+    struct Unk0209d90cW *v1;
     s32 v19;
     s16 v18;
-    u8 *v17;
+    s32 v20;
     struct Unk020d467cX *v16;
     s32 v15;
-    s32 v14;
     u16 *v13;
+    s32 v14;
     s32 v12;
     u16 v11;
-    s32 v10;
-    u16 *v9;
-    u32 v8;
     struct Unk0209b160B *v7;
-    void *v6;
-    struct Unk0209b160B **v5;
+    u32 v8;
     s16 v4;
+    struct Unk0209b160B **v5;
+    void *v6;
     NNSG2dBinaryFileHeader *v3;
     NNSG2dBinaryFileHeader *v2;
-    struct Unk0209d90cW *v1;
-    u16 b4;
-    u16 b6;
-    u16 b8;
+    u8 *v17;
+    volatile u16 b4;
+    volatile u16 b6;
+    volatile u16 b8;
     u8 b10[64];
     u8 b74[64];
-    u8 b138[66];
+    u8 b138[64];
 
     v1 = func_020038a8(a0, 0xb0);
     func_020c78f4(a0, data_02143cd4, data_02143cd8);
@@ -151,14 +157,8 @@ void func_020d467c(void *a0) {
         NNS_G2dGetUnpackedScreenData(func_0207e0d0(v6), (NNSG2dBinaryBlockHeader **) v5);
         if (v4 == 4) {
             v7 = (&v1->mUnk_04)[v4];
-            v8 = 0;
-            if (v7->mUnk_08 >> 1 != 0) {
-                v9 = (u16 *) v7->mUnk_0c;
-                do {
-                    v10 = v8;
-                    v8++;
-                    v9[v10] += 0xc0;
-                } while (v8 < (v7->mUnk_08 >> 1));
+            for (v8 = 0; v8 < (v7->mUnk_08 >> 1); v8++) {
+                ((u16 *) v7->mUnk_0c)[v8] += 0xc0;
             }
         }
         v4++;
@@ -171,8 +171,8 @@ void func_020d467c(void *a0) {
         v14 = 0;
         do {
             (v13 + ((v12 + 5) << 5) + v14)[7] = v11 | 0xe000;
-            v14++;
             v11++;
+            v14++;
         } while (v14 < 0x12);
         v12++;
     } while (v12 < 0xa);

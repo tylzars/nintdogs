@@ -16,11 +16,12 @@
 #include "main/code_02037130.h"
 #include "ov006/code_0215e870.h"
 
-// non-matching: frame, regs, order: 4 bytes larger (0x1e4 vs 0x1e0); 99 words differ (first +0x0)
+// non-matching: regs, order: 13 words differ (first +0x2c); add r4, sp before the table load vs ldr r9 of the table
+// first; lsl r5 vs lsl r9 at +0x4c
 void func_ov006_0215cdc8(void *a0) {
     struct Unk0200cf88 *v0 = a0;
-    s32 v1;
     struct Unkov006_0215e870 *v2;
+    s32 v1;
     s32 v3;
     s32 v4;
     s32 v5;
@@ -30,14 +31,13 @@ void func_ov006_0215cdc8(void *a0) {
     s32 v9;
     Vec3 *v10;
     s32 v11;
-    s64 v12;
     Vec3 b0;
     Vec3 b12;
     Vec3 b24;
     u8 b36[24];
 
-    v1 = 0;
     v2 = func_02036188(a0);
+    v1 = 0;
     v3 = 0;
     v4 = 0;
     v5 = 0;
@@ -45,12 +45,11 @@ void func_ov006_0215cdc8(void *a0) {
         v6 = (s32 *) b36;
         v7 = v2->mUnk_04;
         *(struct Unkov006_0215cdc8Z *) v6 = data_ov006_02163e84;
-        v8 = data_02124e64[v7 >> 4].mUnk_00[1];
-        v9 = data_02124e64[v7 >> 4].mUnk_00[0];
+        v9 = ((s16 *) data_02124e64)[(v7 >> 4) * 2];
+        v8 = ((s16 *) data_02124e64)[(v7 >> 4) * 2 + 1];
         v10 = (Vec3 *) &v2->mUnk_08;
         v11 = v6[v0->mUnk_148 - 0x11];
-        v12 = (s64) v11 * v11;
-        v4 = (u32) ((s32) v12 + 0x800) >> 0xc | ((v12 + (v1 << 32 | 0x800)) >> 32) << 0x14;
+        v4 = (s32) (((s64) v11 * v11 + 0x800) >> 12);
         *(Vec3 *) &v0->mUnk_26c = *v10;
         v3 = 0x90000;
         b0.z = v8;

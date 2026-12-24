@@ -62,7 +62,6 @@ s32 func_020da498(void) {
     return 0;
 }
 
-// non-matching: frame: 13 words differ (first +0x4)
 s32 func_020da3c8(void) {
     s32 v1;
     s32 v2;
@@ -90,7 +89,6 @@ s32 func_020da3c8(void) {
     return v1;
 }
 
-// non-matching: frame: 13 words differ (first +0x4)
 s32 func_020da2f8(void) {
     s32 v1;
     s32 v2;
@@ -118,7 +116,6 @@ s32 func_020da2f8(void) {
     return v1;
 }
 
-// non-matching: frame: 13 words differ (first +0x4)
 s32 func_020da228(void) {
     s32 v1;
     s32 v2;
@@ -146,8 +143,8 @@ s32 func_020da228(void) {
     return v1;
 }
 
-// non-matching: frame, order: 14 words differ (first +0x4)
 void func_020d9d10(void) {
+    s32 v9;
     struct Unk020d92fc b5;
     struct Unk020d927c b8;
     u8 b0[28];
@@ -202,7 +199,6 @@ void func_020d9d10(void) {
                 b1.mUnk_04 = 1;
                 break;
             case 0xd: {
-
                 func_020d9518(&b3, 6);
                 func_02002fc0((struct Unk02002e48 *) b0, func_020d63d4);
                 func_02002e60(b0, &b3);
@@ -220,9 +216,9 @@ void func_020d9d10(void) {
                 break;
             }
             case 0xa: {
+                s32 v4;
                 s16 v2;
                 s32 v3;
-                s32 v4;
 
                 v4 = b2.mUnk_08;
                 v2 = -1;
@@ -247,9 +243,9 @@ void func_020d9d10(void) {
                 break;
             }
             case 0xb: {
+                s32 v7;
                 s16 v5;
                 s32 v6;
-                s32 v7;
 
                 v7 = b2.mUnk_08;
                 v5 = -1;
@@ -281,7 +277,6 @@ void func_020d9d10(void) {
                 b1.mUnk_0a = b2.mUnk_08;
                 break;
             case 0x16: {
-
                 func_020d921c(b2.mUnk_04, b2.mUnk_06);
                 func_02002fc0((struct Unk02002e48 *) b10, func_020d63d4);
                 func_02002e60(b10, 0);
@@ -292,7 +287,6 @@ void func_020d9d10(void) {
             }
             case 8: {
                 s16 v8;
-                s32 v9;
 
                 v8 = -1;
                 v9 = 0;
@@ -301,10 +295,10 @@ void func_020d9d10(void) {
                 func_02002e60(b12, &b11);
                 if (b11.mUnk_06 >= 0) {
                     func_02002fc0((struct Unk02002e48 *) b12, func_020e8aac);
-                    v8 = b11.mUnk_06;
                     if (func_02002e60(b12, &b11) == 0xc) {
                         v9 = 1;
                     }
+                    v8 = b11.mUnk_06;
                 }
                 b1.mUnk_00 = v8;
                 b1.mUnk_02 = 6;

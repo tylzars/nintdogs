@@ -83,13 +83,16 @@ void func_01ff8894(MtxFx43 *a0, MtxFx43 *a1, Vec3 *a2) {
     a2->z = a1->mRows[3].z + (((s64) x * a1->mRows[0].z + (s64) y * a1->mRows[1].z + (s64) z * a1->mRows[2].z) >> 12);
 }
 
-static inline void func_01ff86bc_inline(const Vec3 *a0, const Vec3 *a1, Vec3 *a2, s32 a3) {
-    a2->x = a0->x + (s32) (((s64) (a1->x - a0->x) * a3 + 0x800) >> 12);
-    a2->y = a0->y + (s32) (((s64) (a1->y - a0->y) * a3 + 0x800) >> 12);
-    a2->z = a0->z + (s32) (((s64) (a1->z - a0->z) * a3 + 0x800) >> 12);
+static inline s32 func_01ff86bc_inline2(s64 a0, s64 a1) {
+    return (s32) ((a0 * a1 + 0x800) >> 12);
 }
 
-// non-matching: regs: 35 words differ (first +0x18); smull r7, r6 vs smull r8, r7 at +0x18; add r9 vs add r8 at +0x30
+static inline void func_01ff86bc_inline(const Vec3 *a0, const Vec3 *a1, Vec3 *a2, s32 a3) {
+    a2->x = a0->x + func_01ff86bc_inline2(a1->x - a0->x, a3);
+    a2->y = a0->y + func_01ff86bc_inline2(a1->y - a0->y, a3);
+    a2->z = a0->z + func_01ff86bc_inline2(a1->z - a0->z, a3);
+}
+
 void func_01ff86bc(MtxFx43 *a0, MtxFx43 *a1, MtxFx43 *a2, s32 a3) {
     MtxFx33 v1;
     s64 v2;
@@ -174,7 +177,7 @@ void func_01ff832c(s32 a0, Vec3 *a1, Vec3 *a2, Vec3 *a3) {
     a3->z = a2->z + (s32) (((s64) a0 * a1->z) >> 12);
 }
 
-// non-matching: size, frame: 36 bytes larger; sub sp #52 vs #48; push r4-r9 vs r4-sl; the ldr at +0x8: r4 vs r5
+// non-matching: regs: 17 words differ (first +0x6c); ldr r7 vs ldr r3 at +0x6c, smull r8, r7 vs smull r9, r8 at +0x98
 void func_01ff810c(const void *a0, const void *a1, void *a2) {
     const MtxFx43 *v1;
     const MtxFx43 *v2;
@@ -183,6 +186,33 @@ void func_01ff810c(const void *a0, const void *a1, void *a2) {
     s32 z;
     s32 y;
     s32 x;
+    s32 v21;
+    s32 v22;
+    s32 v23;
+    s32 v24;
+    s32 v25;
+    s32 v26;
+    s32 v27;
+    s32 v28;
+    s32 v29;
+    s32 v30;
+    s32 v31;
+    s32 v32;
+    s32 v33;
+    s32 v34;
+    s32 v35;
+    s32 v36;
+    s32 v37;
+    s32 v38;
+    s32 v39;
+    s32 v40;
+    s32 v41;
+    s32 v42;
+    s32 v43;
+    s32 v44;
+    s32 v45;
+    s32 v46;
+    s32 v47;
 
     v1 = a0;
     v2 = a1;
@@ -194,30 +224,54 @@ void func_01ff810c(const void *a0, const void *a1, void *a2) {
     x = v1->mRows[0].x;
     y = v1->mRows[0].y;
     z = v1->mRows[0].z;
-    v3->mRows[0].x = ((s64) x * v2->mRows[0].x + (s64) y * v2->mRows[1].x + (s64) z * v2->mRows[2].x) >> 12;
-    v3->mRows[0].y = ((s64) x * v2->mRows[0].y + (s64) y * v2->mRows[1].y + (s64) z * v2->mRows[2].y) >> 12;
-    v3->mRows[0].z = ((s64) x * v2->mRows[0].z + (s64) y * v2->mRows[1].z + (s64) z * v2->mRows[2].z) >> 12;
+    v21 = v2->mRows[0].x;
+    v22 = v2->mRows[1].x;
+    v23 = v2->mRows[2].x;
+    v3->mRows[0].x = ((s64) x * v21 + (s64) y * v22 + (s64) z * v23) >> 12;
+    v24 = v2->mRows[0].y;
+    v25 = v2->mRows[1].y;
+    v26 = v2->mRows[2].y;
+    v3->mRows[0].y = ((s64) x * v24 + (s64) y * v25 + (s64) z * v26) >> 12;
+    v27 = v2->mRows[0].z;
+    v28 = v2->mRows[1].z;
+    v29 = v2->mRows[2].z;
+    v3->mRows[0].z = ((s64) x * v27 + (s64) y * v28 + (s64) z * v29) >> 12;
     x = v1->mRows[1].x;
     y = v1->mRows[1].y;
     z = v1->mRows[1].z;
-    v3->mRows[1].z = ((s64) x * v2->mRows[0].z + (s64) y * v2->mRows[1].z + (s64) z * v2->mRows[2].z) >> 12;
-    v3->mRows[1].y = ((s64) x * v2->mRows[0].y + (s64) y * v2->mRows[1].y + (s64) z * v2->mRows[2].y) >> 12;
-    v3->mRows[1].x = ((s64) x * v2->mRows[0].x + (s64) y * v2->mRows[1].x + (s64) z * v2->mRows[2].x) >> 12;
+    v3->mRows[1].z = ((s64) x * v27 + (s64) y * v28 + (s64) z * v29) >> 12;
+    v30 = v2->mRows[0].y;
+    v31 = v2->mRows[1].y;
+    v32 = v2->mRows[2].y;
+    v3->mRows[1].y = ((s64) x * v30 + (s64) y * v31 + (s64) z * v32) >> 12;
+    v33 = v2->mRows[0].x;
+    v34 = v2->mRows[1].x;
+    v35 = v2->mRows[2].x;
+    v3->mRows[1].x = ((s64) x * v33 + (s64) y * v34 + (s64) z * v35) >> 12;
     x = v1->mRows[2].x;
     y = v1->mRows[2].y;
     z = v1->mRows[2].z;
-    v3->mRows[2].x = ((s64) x * v2->mRows[0].x + (s64) y * v2->mRows[1].x + (s64) z * v2->mRows[2].x) >> 12;
-    v3->mRows[2].y = ((s64) x * v2->mRows[0].y + (s64) y * v2->mRows[1].y + (s64) z * v2->mRows[2].y) >> 12;
-    v3->mRows[2].z = ((s64) x * v2->mRows[0].z + (s64) y * v2->mRows[1].z + (s64) z * v2->mRows[2].z) >> 12;
+    v3->mRows[2].x = ((s64) x * v33 + (s64) y * v34 + (s64) z * v35) >> 12;
+    v36 = v2->mRows[0].y;
+    v37 = v2->mRows[1].y;
+    v38 = v2->mRows[2].y;
+    v3->mRows[2].y = ((s64) x * v36 + (s64) y * v37 + (s64) z * v38) >> 12;
+    v39 = v2->mRows[0].z;
+    v40 = v2->mRows[1].z;
+    v41 = v2->mRows[2].z;
+    v3->mRows[2].z = ((s64) x * v39 + (s64) y * v40 + (s64) z * v41) >> 12;
     x = v1->mRows[3].x;
     y = v1->mRows[3].y;
     z = v1->mRows[3].z;
-    v3->mRows[3].z =
-        v2->mRows[3].z + (((s64) x * v2->mRows[0].z + (s64) y * v2->mRows[1].z + (s64) z * v2->mRows[2].z) >> 12);
-    v3->mRows[3].y =
-        v2->mRows[3].y + (((s64) x * v2->mRows[0].y + (s64) y * v2->mRows[1].y + (s64) z * v2->mRows[2].y) >> 12);
-    v3->mRows[3].x =
-        v2->mRows[3].x + (((s64) x * v2->mRows[0].x + (s64) y * v2->mRows[1].x + (s64) z * v2->mRows[2].x) >> 12);
+    v3->mRows[3].z = v2->mRows[3].z + (((s64) x * v39 + (s64) y * v40 + (s64) z * v41) >> 12);
+    v42 = v2->mRows[0].y;
+    v43 = v2->mRows[1].y;
+    v44 = v2->mRows[2].y;
+    v3->mRows[3].y = v2->mRows[3].y + (((s64) x * v42 + (s64) y * v43 + (s64) z * v44) >> 12);
+    v45 = v2->mRows[0].x;
+    v46 = v2->mRows[1].x;
+    v47 = v2->mRows[2].x;
+    v3->mRows[3].x = v2->mRows[3].x + (((s64) x * v45 + (s64) y * v46 + (s64) z * v47) >> 12);
     if (v3 == &v4) {
         *(MtxFx43 *) a2 = v4;
     }

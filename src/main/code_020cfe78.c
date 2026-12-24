@@ -37,8 +37,8 @@ void *func_020d08b8(void) {
     return func_020d25ac(1);
 }
 
-s32 func_020d08ac(void) {
-    return func_020d0cc8();
+void func_020d08ac(void) {
+    func_020d0cc8();
 }
 
 void func_020d087c(s32 a0, s32 a1, s32 a2) {

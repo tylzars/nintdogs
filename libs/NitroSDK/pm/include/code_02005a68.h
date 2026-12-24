@@ -67,11 +67,6 @@ struct Unk0200658cZ {
     /* 02 */ u16 mUnk_02;
     /* 04 */ u16 mUnk_04;
     /* 06 */ u16 mUnk_06;
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u16 mUnk_0a;
-    /* 0c */ u16 mUnk_0c;
-    /* 0e */ u16 mUnk_0e;
-    /* 10 */ s32 pad_10[1];
 };
 
 struct Unk0200669c {
@@ -163,7 +158,7 @@ s32 *func_02006018(void);
 void func_02006074(s32 *a0, u8 *a1, u8 *a2);
 s32 func_0200615c(void);
 void func_020061f4(s32 a0);
-void func_020062a4(s32 a0, s32 a1, s32 a2, u32 a3);
+void func_020062a4(s32 a0, s32 a1);
 void func_02006338(s32 a0, s32 a1, s32 a2);
 void func_02006350(void);
 void func_020063bc(void);

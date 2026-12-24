@@ -38,20 +38,17 @@
 #include "main/code_020ff1b4.h"
 #include "main/code_021049f0.h"
 
-// non-matching: size: 12 bytes smaller (0x2d0 vs 0x2dc); 47 words differ (first +0x8)
 u16 *func_020ea260(s32 a0, s32 a1) {
     s32 v1;
     u16 *v2;
     void *v3;
     struct Unk02027f7c *v4;
-    struct Unk0203b934_108 *v5;
-    struct Unk0203b934_108 *v6;
-    struct Unk0203b934_108 *v7;
-    s32 v8;
+    s32 v6;
+    struct Unk020e85f4B *v5;
 
     v1 = 0;
     v2 = data_021445e8;
-    switch (a0) {
+    switch ((u32) a0) {
         case 0x30000:
             v2 = &func_020cf098((struct Unk020cf098 *) func_0202816c(func_01ffdb08(data_02159e7c->mUnk_1c)))->mUnk_0c;
             break;
@@ -78,19 +75,18 @@ u16 *func_020ea260(s32 a0, s32 a1) {
             }
             break;
         case 0x30006:
-            v5 = data_02159e94;
-            v2 = func_020cbbe8(data_02159e30->mUnk_10,
-                               func_020ff59c(v5->mUnk_104.mUnk_00, v5->mUnk_104.mUnk_02)->mUnk_00.mUnk_06, 0);
+            v5 = &data_02159e94->mUnk_104;
+            v2 = func_020cbbe8(data_02159e30->mUnk_10, func_020ff59c(v5->mUnk_00, v5->mUnk_02)->mUnk_00.mUnk_06, 0);
             break;
         case 0x30014:
-            v6 = data_02159e94;
-            v2 = func_020cbbe8(data_02159e30->mUnk_10,
-                               func_020ff59c(v6->mUnk_104.mUnk_00, v6->mUnk_104.mUnk_02)->mUnk_00.mUnk_06, (u16 *) 1);
+            v5 = &data_02159e94->mUnk_104;
+            v2 = func_020cbbe8(data_02159e30->mUnk_10, func_020ff59c(v5->mUnk_00, v5->mUnk_02)->mUnk_00.mUnk_06,
+                               (u16 *) 1);
             break;
         case 0x30015:
-            v7 = data_02159e94;
-            v8 = func_020ff59c(v7->mUnk_104.mUnk_00, v7->mUnk_104.mUnk_02)->mUnk_00.mUnk_04;
-            switch (v8) {
+            v5 = &data_02159e94->mUnk_104;
+            v6 = func_020ff59c(v5->mUnk_00, v5->mUnk_02)->mUnk_00.mUnk_04;
+            switch (v6) {
                 case 0:
                     v2 = func_020cbbe8(data_02159e30->mUnk_10, 0xfa0, (u16 *) 1);
                     break;
@@ -286,12 +282,35 @@ void func_020e9d88(struct Unk0203b934_108 *a0) {
     }
 }
 
-// non-matching: size: 4 bytes smaller (0x214 vs 0x218); 56 words differ (first +0x8)
+static inline s32 func_020e9b70_inline(struct Unk0203b934_108 *a0) {
+    s32 v1;
+    s32 v2;
+
+    v1 = a0->mUnk_138;
+    v2 = 0;
+    switch (v1) {
+        case 1:
+            func_020decd0(a0, 0x11);
+            func_020dec04(a0, 0);
+            v2 = 1;
+            break;
+        case 2:
+            func_020decd0(a0, 0xa);
+            func_020dec04(a0, 0);
+            func_0202911c(func_01ffdb08(data_02159e7c->mUnk_1c), 0x59, 1);
+            v2 = 1;
+            break;
+    }
+    if (v2 != 0) {
+        a0->mUnk_138 = 0;
+    }
+    return v2;
+}
+
 void func_020e9b70(struct Unk0203b934_108 *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
-    s32 v4;
 
     v1 = a0->mUnk_2e;
     switch (v1) {
@@ -312,23 +331,8 @@ void func_020e9b70(struct Unk0203b934_108 *a0) {
                 } else if (func_020ea058(a0) != 0) {
                     v2 = 1;
                 } else {
-                    v3 = a0->mUnk_138;
-                    v4 = 0;
-                    switch (v3) {
-                        case 1:
-                            func_020decd0(a0, 0x11);
-                            func_020dec04(a0, v2);
-                            v4 = 1;
-                            break;
-                        case 2:
-                            func_020decd0(a0, 0xa);
-                            func_020dec04(a0, v2);
-                            func_0202911c(func_01ffdb08(data_02159e7c->mUnk_1c), 0x59, 1);
-                            v4 = 1;
-                            break;
-                    }
-                    if (v4 != 0) {
-                        a0->mUnk_138 = 0;
+                    v3 = func_020e9b70_inline(a0);
+                    if (v3 != 0) {
                         v2 = 1;
                     } else if (func_020e9f10(a0) != 0) {
                         v2 = 1;

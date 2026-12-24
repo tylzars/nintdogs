@@ -50,20 +50,21 @@ static inline void func_0210de64_inline3(struct Unk0210de0c *a0, struct Unk0210e
     s16 i;
     s32 v2;
     s32 v3;
-    Vec3 *p;
+    Vec3 *v4;
+    Vec3 *v5;
     Vec3 b0;
     Vec3 b12;
 
     i = 0;
     v3 = (s32) (((s64) a1->mUnk_0c * 0x4cd + 0x800) >> 12);
     if (a0->mUnk_90 != 0 && a0->mUnk_90 != 2) {
-        p = &b0;
-        p->x = i;
-        p->y = i;
-        p->z = i;
+        v4 = (Vec3 *) &b0.x;
+        v4->x = i;
+        v4->y = i;
+        v4->z = i;
         for (; i < 3; i++) {
             v1 = func_01ffdb08(i);
-            if (v1 != 0 && func_020b1f88(v1, &a0->mUnk_bc, v3, p) != 0) {
+            if (v1 != 0 && func_020b1f88(v1, &a0->mUnk_bc, v3, v4) != 0) {
                 func_0210eb1c((struct Unk0210eb1c *) a0);
                 func_0202706c(v1, 3);
                 return;
@@ -81,9 +82,10 @@ static inline void func_0210de64_inline3(struct Unk0210de0c *a0, struct Unk0210e
         }
     }
     if (a0->mUnk_90 != 0 && a0->mUnk_90 != 2 && a0->mUnk_90 != 3) {
-        b12.x = 0;
-        b12.y = 0;
-        b12.z = 0;
+        v5 = (Vec3 *) &b12.x;
+        v5->x = 0;
+        v5->y = 0;
+        v5->z = 0;
         if (func_0210e47c((struct Unk0215a054 *) &a0->mUnk_bc, v3, func_020b1d6c(a0->mUnk_a0, 0x1000),
                           (struct Unk020b1bec *) &b12) != 0) {
             a0->mUnk_b0 = -a0->mUnk_b0;
@@ -101,9 +103,8 @@ static inline void func_0210de64_inline5(struct Unk0210ed0cB *a0, s32 a1) {
     v1->mUnk_08 = a1;
 }
 
-// non-matching: size: 4 bytes smaller (0x614 vs 0x618); str through sp vs add r7, sp, #12 and str through r7 at +0x41c;
-// str through sp vs add r1, sp, #24 and str through r1 at +0x4e0; mov r3, #0 and mov r2, #0x800 before the str run vs
-// mov r1, #0 and mov r1, #0x800 after ldr r2, [r4, #12] at +0x550
+// non-matching: regs, order: mov r3, #0, mov r2, #0x800 and the pool load of 0x333 before the three stores to v2, sums
+// through r6 and r7 vs mov r1, #0 and mov r1, #0x800 after ldr r2, [r4, #12], sums through r1 and r2 (+0x54c)
 void func_0210de64(struct Unk0210de0c *a0) {
     struct Unk0210e4acC *v1;
     struct Unk0210ebdc *v2;
