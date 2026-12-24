@@ -59,7 +59,7 @@ src/ov005/code_02160250.c:
 // provisional: file name and boundaries
 src/ov005/code_02160ecc.c:
     .text       start:0x02160ecc end:0x02161ae0
-    .rodata     start:0x02165ce8 end:0x02165d18
+    .rodata     start:0x02165ce8 end:0x02165d40
     .data       start:0x02165e84 end:0x02165ea0
 
 // provisional: file name and boundaries
