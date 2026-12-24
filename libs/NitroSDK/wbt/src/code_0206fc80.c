@@ -15,7 +15,7 @@ s32 CancelRequestForAids(u16 targetBitmap) {
     r = 0;
     s = OS_DisableInterrupts();
     if (gBlockTransferSetupFlag == 1) {
-        c = func_02070118();
+        c = GetBlockTransfer();
         if (c->mUnk_00.mUnk_00 != 0) {
             for (i = 0; i < 16; i++) {
                 m = 1 << i;

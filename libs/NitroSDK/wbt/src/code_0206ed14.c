@@ -1,7 +1,7 @@
 #include "code_0206ed14.h"
 #include "code_02070054.h"
 
-WBTBlockInfoList *func_02070064(void);
+WBTBlockInfoList *GetBlockListHead(void);
 s32 WBT_CalcPacketbitmapSize(s32 a);
 void MI_CpuFill8(void *dstp, u32 data, u32 size);
 
@@ -10,7 +10,7 @@ u8 *WBTi_GetPacketBuffer(u32 blockIdOrPosition, s32 chunkIndex) {
     u32 i;
     u8 *q;
 
-    n = func_02070064();
+    n = GetBlockListHead();
     if (blockIdOrPosition < 1000) {
         i = 0;
         while (TRUE) {
@@ -18,7 +18,7 @@ u8 *WBTi_GetPacketBuffer(u32 blockIdOrPosition, s32 chunkIndex) {
                 break;
             }
             if (i == blockIdOrPosition) {
-                return (u8 *) n + chunkIndex * func_02070144();
+                return (u8 *) n + chunkIndex * WBT_GetOwnPacketLength();
             }
             i++;
             n = n->mUnk_28;
@@ -28,7 +28,7 @@ u8 *WBTi_GetPacketBuffer(u32 blockIdOrPosition, s32 chunkIndex) {
     while (n != 0) {
         if (n->mUnk_00 == blockIdOrPosition) {
             q = n->mUnk_2c;
-            return q + chunkIndex * func_02070144();
+            return q + chunkIndex * WBT_GetOwnPacketLength();
         }
         n = n->mUnk_28;
     }
@@ -40,7 +40,7 @@ void WBTi_InitBitmap(Unk0206dc00C *bitmap, s32 size, u32 *chunkBitmap, u8 *buffe
     s32 t;
     s32 q;
 
-    s = func_02070154();
+    s = WBT_GetPeerPacketLength();
     bitmap->mUnk_00 = size;
     bitmap->mUnk_08 = 0;
     bitmap->mUnk_0c = 0;

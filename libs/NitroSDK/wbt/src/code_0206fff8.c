@@ -2,10 +2,10 @@
 
 s32 data_0213caf0 = -1;
 
-void func_02070008(s32 a0) {
-    data_0213caf0 = a0;
+void WBT_SetOwnAid(s32 index) {
+    data_0213caf0 = index;
 }
 
-u32 func_0206fff8(void) {
+u32 WBT_GetOwnAid(void) {
     return data_0213caf0;
 }

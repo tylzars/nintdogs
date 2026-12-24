@@ -9,31 +9,31 @@ s16 data_0214f580;
 s16 data_0214f57c;
 Unk0206dc00F gBlockTransfer;
 
-void func_02070164(void) {
+void ResetRequestId(void) {
     gRequestId = 0;
 }
 
-s16 func_02070154(void) {
+s16 WBT_GetPeerPacketLength(void) {
     return data_0214f57c;
 }
 
-s16 func_02070144(void) {
+s16 WBT_GetOwnPacketLength(void) {
     return data_0214f580;
 }
 
-void func_02070134(s32 a0) {
-    data_0214f57c = a0;
+void SetReceiveChunkSize(s32 chunkSize) {
+    data_0214f57c = chunkSize;
 }
 
-void func_02070124(s32 a0) {
-    data_0214f580 = a0;
+void SetSendChunkSize(s32 chunkSize) {
+    data_0214f580 = chunkSize;
 }
 
-void *func_02070118(void) {
+void *GetBlockTransfer(void) {
     return &gBlockTransfer;
 }
 
-Unk0206dc00E *func_0207010c(void) {
+Unk0206dc00E *GetNextRequestAddress(void) {
     return &gBlockTransfer.mUnk_9c;
 }
 
@@ -51,7 +51,7 @@ s32 TrySetNextRequest(Unk0206dc00E *a) {
         OS_RestoreInterrupts(s);
         return 0;
     }
-    p = func_0207010c();
+    p = GetNextRequestAddress();
     if (p == 0 || p->mUnk_00 != 0) {
         OS_RestoreInterrupts(s);
         return 0;
@@ -63,10 +63,10 @@ s32 TrySetNextRequest(Unk0206dc00E *a) {
 
 WBTBlockInfoList *data_0214f584;
 
-WBTBlockInfoList *func_02070064(void) {
+WBTBlockInfoList *GetBlockListHead(void) {
     return data_0214f584;
 }
 
-void func_02070054(WBTBlockInfoList *a0) {
-    data_0214f584 = a0;
+void SetBlockListHead(WBTBlockInfoList *head) {
+    data_0214f584 = head;
 }

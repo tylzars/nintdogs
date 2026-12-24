@@ -28,7 +28,7 @@ void func_020c1b3c(void) {
     if (data_02156ec0 == 0) {
         return;
     }
-    func_020bf3e0(func_0206f6c4());
+    func_020bf3e0(WBT_End());
     data_02156ec0 = 0;
 }
 
@@ -45,7 +45,7 @@ s32 func_020c1a70(void) {
     s32 v1;
     s32 v2;
 
-    func_0206f6c4();
+    WBT_End();
     v1 = 0;
     v2 = 0;
     do {
@@ -68,7 +68,7 @@ s32 func_020c19f4(void) {
     s32 v2;
 
     CancelRequestForAids(0xffff);
-    func_0206f6c4();
+    WBT_End();
     v1 = 0;
     data_02156ec0->mUnk_04 = v1;
     v2 = 0;
@@ -228,7 +228,7 @@ void func_020c1388(struct Unk020c1388Z *a0) {
             if (v1 != 2) {
                 return;
             }
-            func_0206f850(0x200, 0x200, func_020c1028);
+            WBT_InitParent(0x200, 0x200, func_020c1028);
             data_02156ec0->mUnk_10a = 2;
             data_02156ec0->mUnk_10c = 0;
             data_02156ec0->mUnk_110 = 0;
@@ -245,7 +245,7 @@ void func_020c1388(struct Unk020c1388Z *a0) {
             func_020bedd8(data_02156ec0->mUnk_3c, v2);
             return;
         case 12:
-            func_0206f788(func_020c1028);
+            WBT_InitChild(func_020c1028);
             data_02156ec0->mUnk_10a = 1;
             data_02156ec0->mUnk_10c = 0;
             data_02156ec0->mUnk_110 = 0;
@@ -255,11 +255,11 @@ void func_020c1388(struct Unk020c1388Z *a0) {
             data_02156ec0->mUnk_40[0] = data_02156ec0->mUnk_120;
             WBT_RegisterBlock(&data_02156ec0->mUnk_08, 0x438, data_02140b9c, data_02156ec0->mUnk_118,
                               data_02156ec0->mUnk_11c, 0);
-            func_02070008(func_020bef14());
+            WBT_SetOwnAid(func_020bef14());
             return;
         case 1:
             CancelRequestForAids(0xffff);
-            func_0206f6c4();
+            WBT_End();
             data_02156ec0->mUnk_04 = 0;
         case 14:
             if (a0->mUnk_04 != 0xa) {
@@ -377,7 +377,7 @@ u8 func_020c0f74(u8 a0) {
     s32 b0;
     s32 b4;
 
-    if (func_0206ff0c(0x438, WBT_AidbitmapToAid(data_02156ec0->mUnk_10a), &b0, &b4) != 0) {
+    if (WBT_GetCurrentDownloadProgress(0x438, WBT_AidbitmapToAid(data_02156ec0->mUnk_10a), &b0, &b4) != 0) {
         a0++;
     }
     a0 += 1;
@@ -398,7 +398,7 @@ u8 func_020c0ec0(u8 a0) {
     s32 b0;
     s32 b4;
 
-    if (func_0206ff0c(0x438, WBT_AidbitmapToAid(data_02156ec0->mUnk_10a), &b0, &b4) != 0) {
+    if (WBT_GetCurrentDownloadProgress(0x438, WBT_AidbitmapToAid(data_02156ec0->mUnk_10a), &b0, &b4) != 0) {
         a0++;
     }
     a0 += 2;

@@ -21,7 +21,7 @@ s32 BuildParentPacketUnchecked(u8 *a0, s32 a1) {
     s32 v11;
     s32 v12;
 
-    v1 = func_02070118();
+    v1 = GetBlockTransfer();
     v2 = data_0213caec;
     do {
         v2++;
@@ -75,24 +75,24 @@ s32 BuildParentPacketUnchecked(u8 *a0, s32 a1) {
             return v12;
         }
     }
-    return func_0206f53c(a0, 0xfffe, 0);
+    return WriteEmptyPacket(a0, 0xfffe, 0);
 }
 
 void ReceivePacketFromIndex(s32 a0, u8 *a1, s32 a2) {
     if (a2 <= 0) {
         return;
     }
-    WBT_CallPacketRecvHook(func_02070118(), a0, a1, a2);
+    WBT_CallPacketRecvHook(GetBlockTransfer(), a0, a1, a2);
 }
 
 void ReceiveParentPacket(u8 *a0, s32 a1) {
-    WBT_CallPacketRecvHook(func_02070118(), 0, a0, a1);
+    WBT_CallPacketRecvHook(GetBlockTransfer(), 0, a0, a1);
 }
 
 void BuildChildPacketUnchecked(u8 *a0, s32 a1) {
     void *v1;
 
-    v1 = func_02070118();
+    v1 = GetBlockTransfer();
     if (ReplyToBytesPacket(v1, 0, a0, a1) != 0) {
         return;
     }
@@ -117,36 +117,36 @@ void BuildChildPacketUnchecked(u8 *a0, s32 a1) {
     if (WBTi_SwitchNextCommand(v1, a0, a1) != 0) {
         return;
     }
-    func_0206f53c(a0, 0xffff, 0);
+    WriteEmptyPacket(a0, 0xffff, 0);
 }
 
-static inline void func_0206f850_inline(void (*a0)()) {
-    Unk0206dc00F *v2;
-    s32 v3;
-    s32 v4;
-    Unk0206dc00E b0;
+static inline void ResetBlockTransferState(void (*callback)()) {
+    Unk0206dc00F *transfer;
+    s32 i;
+    s32 zero;
+    Unk0206dc00E request;
 
-    v2 = func_02070118();
-    v3 = 0;
-    v2->mUnk_00.mUnk_00 = v3;
-    v2->mUnk_00.mUnk_08 = v3;
-    v2->mUnk_00.mUnk_0a = v3;
-    v2->mUnk_00.mUnk_10.mUnk_w = v3;
-    v2->mUnk_138.mUnk_00 = v3;
-    v2->mUnk_138.mUnk_08 = v3;
-    v2->mUnk_138.mUnk_0a = v3;
-    v2->mUnk_138.mUnk_10.mUnk_cb = a0;
-    v4 = 0;
+    transfer = GetBlockTransfer();
+    i = 0;
+    transfer->mUnk_00.mUnk_00 = i;
+    transfer->mUnk_00.mUnk_08 = i;
+    transfer->mUnk_00.mUnk_0a = i;
+    transfer->mUnk_00.mUnk_10.mUnk_w = i;
+    transfer->mUnk_138.mUnk_00 = i;
+    transfer->mUnk_138.mUnk_08 = i;
+    transfer->mUnk_138.mUnk_0a = i;
+    transfer->mUnk_138.mUnk_10.mUnk_cb = callback;
+    zero = 0;
     do {
-        v2->mUnk_1d4[v3].mUnk_03 = v4;
-        v3++;
-    } while (v3 < 0x10);
-    b0.mUnk_00 = v4;
-    TrySetNextRequest(&b0);
-    func_02070164();
+        transfer->mUnk_1d4[i].mUnk_03 = zero;
+        i++;
+    } while (i < 0x10);
+    request.mUnk_00 = zero;
+    TrySetNextRequest(&request);
+    ResetRequestId();
 }
 
-void func_0206f850(s32 a0, s32 a1, void (*a2)()) {
+void WBT_InitParent(s32 sendSize, s32 receiveSize, void (*callback)()) {
     s32 v1;
 
     v1 = OS_DisableInterrupts();
@@ -155,15 +155,15 @@ void func_0206f850(s32 a0, s32 a1, void (*a2)()) {
         return;
     }
     gBlockTransferSetupFlag = 1;
-    func_02070008(0);
-    func_02070054(0);
-    func_0206f850_inline(a2);
-    func_02070124(a0 - 0xe);
-    func_02070134(a1 - 0xe);
+    WBT_SetOwnAid(0);
+    SetBlockListHead(0);
+    ResetBlockTransferState(callback);
+    SetSendChunkSize(sendSize - 0xe);
+    SetReceiveChunkSize(receiveSize - 0xe);
     OS_RestoreInterrupts(v1);
 }
 
-void func_0206f788(void (*a0)()) {
+void WBT_InitChild(void (*callback)()) {
     s32 v1;
 
     v1 = OS_DisableInterrupts();
@@ -172,15 +172,15 @@ void func_0206f788(void (*a0)()) {
         return;
     }
     gBlockTransferSetupFlag = 1;
-    func_02070008(-1);
-    func_02070054(0);
-    func_0206f850_inline(a0);
-    func_02070124(0);
-    func_02070134(0);
+    WBT_SetOwnAid(-1);
+    SetBlockListHead(0);
+    ResetBlockTransferState(callback);
+    SetSendChunkSize(0);
+    SetReceiveChunkSize(0);
     OS_RestoreInterrupts(v1);
 }
 
-s32 func_0206f6c4(void) {
+s32 WBT_End(void) {
     s32 v1;
 
     v1 = OS_DisableInterrupts();
@@ -188,10 +188,10 @@ s32 func_0206f6c4(void) {
         return OS_RestoreInterrupts(v1);
     }
     gBlockTransferSetupFlag = 0;
-    func_02070008(-1);
-    func_02070054(0);
-    func_0206f850_inline(0);
-    func_02070124(-1);
-    func_02070134(-1);
+    WBT_SetOwnAid(-1);
+    SetBlockListHead(0);
+    ResetBlockTransferState(0);
+    SetSendChunkSize(-1);
+    SetReceiveChunkSize(-1);
     return OS_RestoreInterrupts(v1);
 }

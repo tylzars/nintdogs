@@ -67,7 +67,7 @@ s32 StoreReceivedChunk(Unk0206dc00C *a, s32 b, void *c) {
     s32 s;
     u8 *d;
     s32 r;
-    s = func_02070154();
+    s = WBT_GetPeerPacketLength();
     d = a->mUnk_18;
     if (b < a->mUnk_04) {
         if (b == a->mUnk_04 - 1) {

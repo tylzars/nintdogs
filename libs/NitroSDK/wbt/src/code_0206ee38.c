@@ -5,7 +5,7 @@
 extern u32 gLastSentBlockId;
 extern s32 gLastSentChunkIndex;
 extern s32 gPrevSentChunkIndex;
-WBTBlockInfoList *func_02070064(void);
+WBTBlockInfoList *GetBlockListHead(void);
 
 u32 gLastSentBlockId = 0xffffffff;
 s32 gPrevSentChunkIndex = -1;
@@ -16,7 +16,7 @@ s32 PickSendChunkIndex(u32 a, s32 b) {
     WBTBlockInfoList *n;
     s32 s;
 
-    n = func_02070064();
+    n = GetBlockListHead();
     if (a < 1000) {
         return b;
     }
@@ -26,8 +26,8 @@ s32 PickSendChunkIndex(u32 a, s32 b) {
                 j = 0;
                 while (b == gPrevSentChunkIndex || b == gLastSentChunkIndex) {
                     b++;
-                    s = func_02070144();
-                    if (b > (n->mUnk_04 + s - 1) / func_02070144() - 1) {
+                    s = WBT_GetOwnPacketLength();
+                    if (b > (n->mUnk_04 + s - 1) / WBT_GetOwnPacketLength() - 1) {
                         b = 0;
                     }
                     j++;

@@ -97,7 +97,7 @@ s32 func_ov007_0215ceb4(void) {
     s32 v1;
     s32 v2;
 
-    func_0206f6c4();
+    WBT_End();
     v1 = 0;
     v2 = 0;
     do {

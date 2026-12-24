@@ -21,4 +21,4 @@ struct Unk0206ff0cY {
     /* 1f8 */ struct Unk0206ff0cZ mUnk_1f8[1];
 };
 
-s32 func_0206ff0c(s32 a0, s32 a1, s32 *a2, s32 *a3);
+s32 WBT_GetCurrentDownloadProgress(s32 blockId, s32 entryIndex, s32 *receivedChunkCountOut, s32 *chunkCountOut);

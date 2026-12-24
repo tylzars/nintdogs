@@ -13,14 +13,14 @@ WirelessRequestBlock data_0214e060[10] __attribute__((aligned(32)));
 s32 WM_Init(void *wmSysBuf, u16 dmaNo) {
     s32 v1;
 
-    v1 = func_02063fc0(wmSysBuf, dmaNo, 0x1700);
+    v1 = WmInitCore(wmSysBuf, dmaNo, 0x1700);
     if (v1 == 0) {
         wm9buf->mScanOnlyFlag = 0;
     }
     return v1;
 }
 
-s32 func_02063fc0(struct Unk02063fc0V *a0, u32 a1, s32 a2) {
+s32 WmInitCore(struct Unk02063fc0V *wmSysBuf, u32 dmaNo, s32 bufSize) {
     s32 v7;
     WirelessRequestBlock *v6;
     void *v5;
@@ -30,15 +30,15 @@ s32 func_02063fc0(struct Unk02063fc0V *a0, u32 a1, s32 a2) {
         return 3;
     }
     wmInitialized = 1;
-    if (!a0) {
+    if (!wmSysBuf) {
         wmInitialized = 0;
         return 6;
     }
-    if (a1 > 3) {
+    if (dmaNo > 3) {
         wmInitialized = 0;
         return 6;
     }
-    if (((s32) a0 & 0x1f) != 0) {
+    if (((s32) wmSysBuf & 0x1f) != 0) {
         wmInitialized = 0;
         return 6;
     }
@@ -47,16 +47,16 @@ s32 func_02063fc0(struct Unk02063fc0V *a0, u32 a1, s32 a2) {
         wmInitialized = 0;
         return 4;
     }
-    DC_InvalidateRange(a0, a2);
-    MI_DmaFill32(a1, a0, 0, a2);
-    wm9buf = &a0->mUnk_000;
-    a0->mUnk_000.mWM7 = a0->mUnk_a00;
+    DC_InvalidateRange(wmSysBuf, bufSize);
+    MI_DmaFill32(dmaNo, wmSysBuf, 0, bufSize);
+    wm9buf = &wmSysBuf->mUnk_000;
+    wmSysBuf->mUnk_000.mWM7 = wmSysBuf->mUnk_a00;
     wm9buf->mStatusArea = (WMStatus *) (wm9buf->mWM7 + 0x300);
     wm9buf->mRequestArea = (u8 *) wm9buf->mStatusArea + 0x800;
     wm9buf->mMessageArea = (WirelessMessage *) ((u8 *) wm9buf->mRequestArea + 0x100);
     WmClearFifoRecvFlag();
     v4 = 0;
-    wm9buf->mDmaNo = a1;
+    wm9buf->mDmaNo = dmaNo;
     wm9buf->mUnk_15c = v4;
     v5 = 0;
     do {

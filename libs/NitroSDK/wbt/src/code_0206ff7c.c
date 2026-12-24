@@ -18,7 +18,7 @@ s32 WBT_CalcPacketbitmapSize(s32 a) {
     s32 u;
     s32 q;
 
-    s = func_02070154();
+    s = WBT_GetPeerPacketLength();
     u = (a % s != 0) ? 1 : 0;
     q = a / s;
     t = q + u;

@@ -139,7 +139,7 @@ void func_ov028_0215a8f8(struct Unk020c1388Z *a0) {
             if (v1 != 2) {
                 return;
             }
-            func_0206f850(0x80, 0x20, (void (*)()) func_ov028_0215a714);
+            WBT_InitParent(0x80, 0x20, (void (*)()) func_ov028_0215a714);
             data_ov028_0215bfb4.mUnk_00->mUnk_106 = 2;
             data_ov028_0215bfb4.mUnk_00->mUnk_108 = 0;
             data_ov028_0215bfb4.mUnk_00->mUnk_10c = 0;
@@ -155,11 +155,11 @@ void func_ov028_0215a8f8(struct Unk020c1388Z *a0) {
             func_ov028_0215a8f8_inline();
             return;
         case 0xc:
-            func_02070008(func_ov028_0215b7ec());
+            WBT_SetOwnAid(func_ov028_0215b7ec());
             return;
         case 1:
             CancelRequestForAids(0xffff);
-            func_0206f6c4();
+            WBT_End();
             data_ov028_0215bfb4.mUnk_00->mUnk_00 = 0;
         case 0xe:
             if (a0->mUnk_04 != 0xa) {

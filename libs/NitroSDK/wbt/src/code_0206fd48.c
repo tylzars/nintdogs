@@ -1,11 +1,11 @@
 #include "code_0206fd48.h"
 
-WBTBlockInfoList *func_02070064(void);
+WBTBlockInfoList *GetBlockListHead(void);
 void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);
 u32 OS_RestoreInterrupts(u32 a);
 u32 OS_DisableInterrupts(void);
 void MI_CpuFill8(void *dstp, u32 data, u32 size);
-void func_02070054(WBTBlockInfoList *a);
+void SetBlockListHead(WBTBlockInfoList *a);
 s32 TrySetNextRequest(Unk0206dc00E *a);
 void MIi_CpuCopy32(const void *srcp, void *destp, u32 size);
 
@@ -14,7 +14,7 @@ s32 WBT_NumOfRegisteredBlock(void) {
     s32 i;
 
     i = 0;
-    n = func_02070064();
+    n = GetBlockListHead();
     while (n != 0) {
         n = n->mUnk_28;
         i++;
@@ -27,10 +27,10 @@ s32 WBT_RegisterBlock(WBTBlockInfoList *node, u32 blockId, void *userId, void *d
     WBTBlockInfoList *t;
 
     s = OS_DisableInterrupts();
-    if (func_02070064() == 0) {
-        func_02070054(node);
+    if (GetBlockListHead() == 0) {
+        SetBlockListHead(node);
     } else {
-        t = func_02070064();
+        t = GetBlockListHead();
         while (t->mUnk_28 != 0) {
             t = t->mUnk_28;
         }
