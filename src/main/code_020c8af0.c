@@ -40,10 +40,31 @@
 
 s32 (*data_02159e20)();
 
+char data_02142b0c[] = "Gsp_a";
+char data_02142b14[] = "Kcs_a";
+char data_02142b1c[] = "Corgi";
+char data_02142b24[] = "Wcp_a";
+char data_02142b2c[] = "Dal_a";
+char data_02142b34[] = "Beagle";
+char data_02142b3c[] = "Poodle";
+char data_02142b44[] = "Golden";
+char data_02142b4c[] = "MiniPin";
+char data_02142b54[] = "Maltese";
+char data_02142b5c[] = "ShihTzu";
+char data_02142b64[] = "Shepherd";
+char data_02142b70[] = "Cavalier";
+char data_02142b7c[] = "Papillon";
+char data_02142b88[] = "Shetland";
+char data_02142b94[] = "Labrador";
+char data_02142ba0[] = "Siberian";
+char data_02142bac[] = "Dalmatian";
+char data_02142bb8[] = "Dachshund";
+char data_02142bc4[] = "Chihuahua";
+char data_02142bd0[] = "Yorkshire";
+char data_02142bdc[] = "Schnauzer";
 struct Unk02159e0c *data_02159e0c;
 struct Unk02159e10 data_02159e10;
 struct Unk020c8d14 data_02159e18;
-s32 (*data_02159e20)();
 
 void func_020c95fc(struct Unk020c95fcV *a0, void *a1) {
     u32 i;

@@ -16,6 +16,9 @@
 #include "vram_transfer_queue.h"
 #include "registers.h"
 
+struct Unk02103848Y data_02145a40 = {0x14, 0x15, 0x16, 0x17};
+struct Unk02103848X data_02145a50 = {0x18, 0x19, 0x1a, 0x1b};
+
 void func_02103d4c(struct Unk02103848 *a0) {
     func_02103da8(a0);
     func_020ed280(2, 8, 1);

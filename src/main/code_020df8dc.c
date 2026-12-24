@@ -31,6 +31,7 @@
 #include "main/code_020f8f04.h"
 
 #pragma explicit_zero_data on
+s32 data_02144478 = 1;
 u16 data_0214447c[2] = {0, 0};
 u16 data_02144480[2] = {0, 0};
 #pragma explicit_zero_data off

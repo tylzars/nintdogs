@@ -448,3 +448,17 @@ void func_020ece5c(s32 a0, struct Unk020ecc60 *a1, s32 a2, s32 a3) {
         v2 = v1->mUnk_04;
     } while (v2 != 0xffff);
 }
+
+struct Unk02145f98B data_021447d8 = {0,
+                                     '----',
+                                     'NULL',
+                                     (s32(*)()) func_020ed270,
+                                     (s32(*)()) func_020ed248,
+                                     (s32(*)()) func_020ed250,
+                                     (s32(*)()) func_020ed24c,
+                                     (s32(*)()) func_020ed244,
+                                     (s32(*)()) func_020ed240,
+                                     (s32(*)()) func_020ed23c,
+                                     (s32(*)()) func_020ed208,
+                                     (s32(*)()) func_020ed204,
+                                     (s32(*)()) func_020ed1e8};

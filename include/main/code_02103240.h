@@ -64,15 +64,17 @@ struct Unk021037dcZ {
 };
 
 struct Unk02103848X {
-    /* 0 */ s32 pad_00[1];
+    /* 0 */ s32 mUnk_00;
     /* 4 */ s32 mUnk_04;
     /* 8 */ s32 mUnk_08;
+    /* c */ s32 mUnk_0c;
 };
 
 struct Unk02103848Y {
-    /* 0 */ s32 pad_00[1];
+    /* 0 */ s32 mUnk_00;
     /* 4 */ s32 mUnk_04;
     /* 8 */ s32 mUnk_08;
+    /* c */ s32 mUnk_0c;
 };
 
 struct Unk02103848Z {
