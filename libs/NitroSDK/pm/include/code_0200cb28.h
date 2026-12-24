@@ -446,6 +446,7 @@ s32 func_0200ce3c(struct Unk02027f7c *a0);
 s32 func_0200cf10(struct Unk02027f7c *a0);
 void func_0200cf88(struct Unk0200cf88 *a0);
 void func_0200cfc8(struct Unk0200cfc8W *a0);
+void func_0200d20c(struct Unk0200cfc8W *a0);
 void func_0200d404(struct Unk02035780 *a0);
 void func_0200d550(struct Unk02025bfc *a0);
 void func_0200d620(struct Unk02025bfc *a0);

@@ -3,6 +3,10 @@
 #include "code_0200347c.h"
 #include "code_020073e4.h"
 #include "code_020080c8.h"
+#include "code_02008d74.h"
+#include "code_02009688.h"
+#include "code_02027884.h"
+#include "itcm/code_01ff8058.h"
 #include "code_0200cb28.h"
 #include "code_02022438.h"
 #include "code_02029144.h"
@@ -85,6 +89,57 @@ void func_0200c8c4(struct Unk02025bfc *a0) {
     *v1 = a0->mUnk_b5 & ~2;
     *v1 = a0->mUnk_b5 & ~4;
     func_0202fa18(a0);
+}
+
+void func_0200c690(struct Unk0200cf88 *a0) {
+    Vec3 b;
+    struct Unk0214da84 *v1;
+    s32 v2;
+
+    switch (a0->mUnk_464) {
+        case 1:
+            if (a0->mUnk_fc > 200) {
+                a0->mUnk_93 = 3;
+                a0->mUnk_97 = 2;
+            }
+            break;
+        case 2:
+            a0->mUnk_93 = 7;
+            a0->mUnk_3b4 = data_02159e94->mUnk_1c->mUnk_30;
+            a0->mUnk_98 = 1;
+            if (a0->mUnk_154 == 0x61) {
+                if (func_02035264((struct Unk02035264Y *) a0, 1) == 0) {
+                    break;
+                }
+                func_0203e5ac((struct Unk0202644c *) a0, 1, 0);
+            } else {
+                v1 = data_0214da84;
+                v2 = v1->mUnk_00 * 0x10dcd + 1;
+                v1->mUnk_00 = v2;
+                if ((u16) ((u32) ((u16) v2 * 0x64) >> 0x10) == 0) {
+                    func_0203e5ac((struct Unk0202644c *) a0, 1, 0x61);
+                }
+            }
+            break;
+        case 3:
+            if (a0->mUnk_fc < 200) {
+                a0->mUnk_93 = 5;
+                a0->mUnk_3b4 = data_02159e94->mUnk_1c->mUnk_30;
+                a0->mUnk_97 = 2;
+            } else {
+                a0->mUnk_93 = 9;
+                b.x = NNS_G3dGlb.mUnk_54;
+                b.y = NNS_G3dGlb.mUnk_60;
+                b.z = NNS_G3dGlb.mUnk_6c;
+                func_01ff832c(func_02028120((struct Unk02027b28 *) a0) * 10, (Vec3 *) &a0->mUnk_1a4,
+                              (Vec3 *) &a0->mUnk_2a0, (Vec3 *) &a0->mUnk_3b4);
+                func_01ff832c(func_02028120((struct Unk02027b28 *) a0) * -7, &b, (Vec3 *) &a0->mUnk_3b4,
+                              (Vec3 *) &a0->mUnk_3b4);
+                a0->mUnk_3b4.mUnk_00.mUnk_00.mUnk_04 = func_02028120((struct Unk02027b28 *) a0) * -5;
+                a0->mUnk_97 = 5;
+            }
+            break;
+    }
 }
 
 // non-matching: size: 16 bytes smaller (0x11c vs 0x12c); 14 words differ (first +0x8)
