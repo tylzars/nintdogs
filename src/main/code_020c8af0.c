@@ -317,31 +317,31 @@ void func_020c8e10(u8 *a0) {
     if (v1 <= 0) {
         return;
     }
-    if (func_02061f3c((s32) b0[0], (s32) "ITMPrint") == 0) {
+    if (func_02061f3c((const char *) b0[0], "ITMPrint") == 0) {
         func_020c8e10_inline(b0[1], 1);
         return;
     }
-    if (func_02061f3c((s32) b0[0], (s32) "EBIPrint") == 0) {
+    if (func_02061f3c((const char *) b0[0], "EBIPrint") == 0) {
         func_020c8e10_inline(b0[1], 2);
         return;
     }
-    if (func_02061f3c((s32) b0[0], (s32) "OGAPrint") == 0) {
+    if (func_02061f3c((const char *) b0[0], "OGAPrint") == 0) {
         func_020c8e10_inline(b0[1], 4);
         return;
     }
-    if (func_02061f3c((s32) b0[0], (s32) "AJIPrint") == 0) {
+    if (func_02061f3c((const char *) b0[0], "AJIPrint") == 0) {
         func_020c8e10_inline(b0[1], 8);
         return;
     }
-    if (func_02061f3c((s32) b0[0], (s32) "NAKPrint") == 0) {
+    if (func_02061f3c((const char *) b0[0], "NAKPrint") == 0) {
         func_020c8e10_inline(b0[1], 0x10);
         return;
     }
-    if (func_02061f3c((s32) b0[0], (s32) "KANPrint") == 0) {
+    if (func_02061f3c((const char *) b0[0], "KANPrint") == 0) {
         func_020c8e10_inline(b0[1], 0x20);
         return;
     }
-    if (func_02061f3c((s32) b0[0], (s32) "GKYPrint") == 0) {
+    if (func_02061f3c((const char *) b0[0], "GKYPrint") == 0) {
         func_020c8e10_inline(b0[1], 0x40);
     }
 }

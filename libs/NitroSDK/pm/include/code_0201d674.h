@@ -16,7 +16,7 @@ struct Unk020ca23cZ;
 
 struct Unk020c8b58 {
     /* 00 */ FSFile mUnk_00;
-    /* 44 */ s32 mUnk_44;
+    /* 44 */ const char *mUnk_44;
     /* 48 */ FSArchive *mUnk_48;
 };
 

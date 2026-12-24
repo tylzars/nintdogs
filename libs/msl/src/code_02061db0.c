@@ -68,7 +68,7 @@ char *func_02062088(void *a0, const void *a1, u32 a2) {
     return a0;
 }
 
-s32 func_02061f3c(s32 a0, s32 a1) {
+s32 func_02061f3c(const char *a0, const char *a1) {
     const u8 *v1 = (const u8 *) a0;
     const u8 *v2 = (const u8 *) a1;
     u32 v3;

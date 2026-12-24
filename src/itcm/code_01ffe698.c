@@ -1,5 +1,8 @@
 #include "itcm/code_01ffe698.h"
 #include "code_02026bfc.h"
+#include "code_020742bc.h"
+#include "texture_pattern_anim_lookup.h"
+#include "animation_object_calc.h"
 #include "code_02075eac.h"
 #include "code_02076244.h"
 #include "code_0207782c.h"
@@ -15,23 +18,23 @@ static inline struct Unk01ffe698I *func_01ffe698_inline(struct Unk01ffe698I *a0,
     return &a0[(s16) a1];
 }
 
-static inline s32 func_01ffe698_inline2(struct Unk01ffe698H *a0, u32 a1) {
-    return *(s32 *) &a0->mUnk_04[a0->mUnk_00 * a1];
+static inline s32 func_01ffe698_inline2(NNSG3dResDictEntryHeader *a0, u32 a1) {
+    return *(s32 *) &a0->mData[a0->mSizeUnit * a1];
 }
 
-void func_01ffe698(struct Unk01ffe698 *a0, s32 a1) {
+void func_01ffe698(NNSG3dRS *a0, s32 a1) {
     s32 v1;
     s32 v2;
-    struct Unk01ffe698B *v4;
-    struct Unk01ffe698B *v5;
+    NNSG3dJntAnmResult *v4;
+    NNSG3dJntAnmResult *v5;
     s32 v6;
     s32 v7;
-    struct Unk01ffe698F *v8;
-    s32 v9;
+    NNSG3dRenderObj *v8;
+    NNSG3dAnmObj *v9;
     u8 *v10;
     s32 v11;
     u8 *v12;
-    struct Unk01ffe698D *v13;
+    Vec3 *v13;
     u8 *v14;
     s32 v15;
     s32 v16;
@@ -45,14 +48,14 @@ void func_01ffe698(struct Unk01ffe698 *a0, s32 a1) {
     s32 v25;
     struct Unk01ffe698I *v27;
     MtxFx43 *v29;
-    struct Unk01ffe698C *v17;
+    NNSG3dResNodeData *v17;
     s32 b4;
     s32 b8;
     s32 b12;
     MtxFx44 b16;
-    u8 b80[92];
+    NNSG3dJntAnmResult b80;
 
-    v1 = a0->mUnk_08;
+    v1 = a0->mFlag;
     v2 = 4;
     if ((v1 & 0x400) != 0) {
         if (a1 == 0x40 || a1 == 0x60) {
@@ -61,115 +64,115 @@ void func_01ffe698(struct Unk01ffe698 *a0, s32 a1) {
         if (a1 == 0x20 || a1 == 0x60) {
             v2++;
             if ((v1 & 0x100) == 0) {
-                b4 = a0->mUnk_00[4];
+                b4 = a0->mC[4];
                 func_0207782c(0x14, &b4, 1);
             }
         }
-        a0->mUnk_00 += v2;
+        a0->mC += v2;
         return;
     }
     if (a1 == 0x40 || a1 == 0x60) {
         v2++;
         if (a1 == 0x40) {
-            b8 = a0->mUnk_00[4];
+            b8 = a0->mC[4];
         } else {
-            b8 = a0->mUnk_00[5];
+            b8 = a0->mC[5];
         }
-        if ((a0->mUnk_08 & 0x100) == 0) {
+        if ((a0->mFlag & 0x100) == 0) {
             func_0207782c(0x14, &b8, 1);
         }
     }
-    v4 = (struct Unk01ffe698B *) (b80);
-    a0->mUnk_b4 = v4;
-    v6 = a0->mUnk_00[1];
-    v5 = a0->mUnk_04->mUnk_34;
+    v4 = &b80;
+    a0->mJntAnmResult = v4;
+    v6 = a0->mC[1];
+    v5 = a0->mRenderObj->mRecJntAnm;
     if (v5 != 0) {
         v4 = &v5[v6];
-        v7 = (a0->mUnk_08 & 0x80) == 0;
+        v7 = (a0->mFlag & 0x80) == 0;
     } else {
         v7 = 0;
     }
     if (v7 == 0) {
-        v4->mUnk_00 = 0;
-        v8 = a0->mUnk_04;
-        v9 = v8->mUnk_10;
-        if (v9 != 0 && v8->mUnk_14(v4, v9, v6) != 0) {
-            v10 = a0->mUnk_d4;
-            v11 = ((struct Unk01ffe698G *) v10)->mUnk_06;
-            v12 = v10 + func_01ffe698_inline2((struct Unk01ffe698H *) (v10 + v11), v6);
-            v13 = (struct Unk01ffe698D *) (v12 + 4);
+        v4->mFlag = 0;
+        v8 = a0->mRenderObj;
+        v9 = v8->mAnmJnt;
+        if (v9 != 0 && v8->mFuncBlendJnt(v4, v9, v6) != 0) {
+            v10 = (u8 *) a0->mResNodeInfo;
+            v11 = ((NNSG3dResDict *) v10)->mOfsEntry;
+            v12 = v10 + func_01ffe698_inline2((NNSG3dResDictEntryHeader *) (v10 + v11), v6);
+            v13 = (Vec3 *) (v12 + 4);
             if (v6 != 0 && (data_027c0b64->mUnk_20 & 4) != 0) {
                 if ((*(u16 *) (v12) & 1) != 0) {
-                    v4->mUnk_00 |= 4;
+                    v4->mFlag |= 4;
                 } else {
-                    v4->mUnk_4c.x = v13->mUnk_00.x;
-                    v4->mUnk_4c.y = v13->mUnk_00.y;
-                    v4->mUnk_4c.z = v13->mUnk_00.z;
+                    v4->mTrans.x = v13->x;
+                    v4->mTrans.y = v13->y;
+                    v4->mTrans.z = v13->z;
                 }
             }
         } else {
-            v14 = a0->mUnk_d4;
-            v15 = ((struct Unk01ffe698G *) v14)->mUnk_06;
-            v16 = func_01ffe698_inline2((struct Unk01ffe698H *) (v14 + v15), v6);
-            v17 = (struct Unk01ffe698C *) (v14 + v16);
+            v14 = (u8 *) a0->mResNodeInfo;
+            v15 = ((NNSG3dResDict *) v14)->mOfsEntry;
+            v16 = func_01ffe698_inline2((NNSG3dResDictEntryHeader *) (v14 + v15), v6);
+            v17 = (NNSG3dResNodeData *) (v14 + v16);
             v18 = (u8 *) v17 + 4;
             if ((*(u16 *) (v14 + v16) & 1) != 0) {
-                v4->mUnk_00 |= 4;
+                v4->mFlag |= 4;
             } else {
-                v4->mUnk_4c.x = *(s32 *) v18;
-                v4->mUnk_4c.y = *(s32 *) (v18 + 4);
+                v4->mTrans.x = *(s32 *) v18;
+                v4->mTrans.y = *(s32 *) (v18 + 4);
                 v19 = *(s32 *) (v18 + 8);
                 v18 += 0xc;
-                v4->mUnk_4c.z = v19;
+                v4->mTrans.z = v19;
             }
-            v20 = v17->mUnk_00;
+            v20 = v17->mFlag;
             if ((v20 & 2) != 0) {
-                v4->mUnk_00 |= 2;
+                v4->mFlag |= 2;
             } else if ((v20 & 8) != 0) {
                 v21 = (v20 & 0xf0) >> 4;
                 v22 = *(s16 *) v18;
                 v23 = *(s16 *) (v18 + 2);
-                MI_Zero36B(v4->mUnk_28);
+                MI_Zero36B(v4->mRot.mElements);
                 v18 += 4;
-                v24 = (v17->mUnk_00 & 0x100) != 0 ? -0x1000 : 0x1000;
-                v4->mUnk_28[v21] = v24;
-                v4->mUnk_28[data_02130dbc[v21][0]] = v22;
-                v4->mUnk_28[data_02130dbc[v21][1]] = v23;
-                if ((v17->mUnk_00 & 0x200) != 0) {
+                v24 = (v17->mFlag & 0x100) != 0 ? -0x1000 : 0x1000;
+                v4->mRot.mElements[v21] = v24;
+                v4->mRot.mElements[data_02130dbc[v21][0]] = v22;
+                v4->mRot.mElements[data_02130dbc[v21][1]] = v23;
+                if ((v17->mFlag & 0x200) != 0) {
                     v23 = -v23;
                 }
-                v4->mUnk_28[data_02130dbc[v21][2]] = v23;
-                if ((v17->mUnk_00 & 0x400) != 0) {
+                v4->mRot.mElements[data_02130dbc[v21][2]] = v23;
+                if ((v17->mFlag & 0x400) != 0) {
                     v22 = -v22;
                 }
-                v4->mUnk_28[data_02130dbc[v21][3]] = v22;
+                v4->mRot.mElements[data_02130dbc[v21][3]] = v22;
             } else {
-                v4->mUnk_28[0] = v17->mUnk_02;
-                v4->mUnk_28[1] = *(s16 *) v18;
-                v4->mUnk_28[2] = *(s16 *) (v18 + 2);
-                v4->mUnk_28[3] = *(s16 *) (v18 + 4);
-                v4->mUnk_28[4] = *(s16 *) (v18 + 6);
-                v4->mUnk_28[5] = *(s16 *) (v18 + 8);
-                v4->mUnk_28[6] = *(s16 *) (v18 + 0xa);
-                v4->mUnk_28[7] = *(s16 *) (v18 + 0xc);
+                v4->mRot.mElements[0] = v17->mRotFirst;
+                v4->mRot.mElements[1] = *(s16 *) v18;
+                v4->mRot.mElements[2] = *(s16 *) (v18 + 2);
+                v4->mRot.mElements[3] = *(s16 *) (v18 + 4);
+                v4->mRot.mElements[4] = *(s16 *) (v18 + 6);
+                v4->mRot.mElements[5] = *(s16 *) (v18 + 8);
+                v4->mRot.mElements[6] = *(s16 *) (v18 + 0xa);
+                v4->mRot.mElements[7] = *(s16 *) (v18 + 0xc);
                 v25 = *(s16 *) (v18 + 0xe);
                 v18 += 0x10;
-                v4->mUnk_28[8] = v25;
+                v4->mRot.mElements[8] = v25;
             }
-            a0->mUnk_e8(v4, v18, a0->mUnk_00, v17->mUnk_00);
+            a0->mFuncJntScale(v4, v18, a0->mC, v17->mFlag);
         }
     }
-    a0->mUnk_b4 = v4;
-    if ((a0->mUnk_08 & 0x100) == 0) {
-        a0->mUnk_ec(a0->mUnk_b4);
+    a0->mJntAnmResult = v4;
+    if ((a0->mFlag & 0x100) == 0) {
+        a0->mFuncJntMtx(a0->mJntAnmResult);
     }
-    a0->mUnk_b4 = 0;
-    v27 = func_01ffe698_inline((struct Unk01ffe698I *) data_027c0b64->mUnk_1c->mUnk_5c, a0->mUnk_00[1]);
+    a0->mJntAnmResult = 0;
+    v27 = func_01ffe698_inline((struct Unk01ffe698I *) data_027c0b64->mUnk_1c->mUnk_5c, a0->mC[1]);
     if (v27->mUnk_08 != 0) {
         v29 = &data_027c0b74;
         func_02077a28();
-        *(volatile s32 *) 0x4000400 = 0x151110;
-        *(volatile s32 *) 0x4000400 = 0;
+        reg_G3X_GXFIFO = 0x151110;
+        reg_G3X_GXFIFO = 0;
         while (G3X_GetClipMtx(&b16) != 0) {
         }
         MTX_Copy44To43_(&b16, v29);
@@ -178,12 +181,12 @@ void func_01ffe698(struct Unk01ffe698 *a0, s32 a1) {
     }
     if (a1 == 0x20 || a1 == 0x60) {
         v2++;
-        if ((a0->mUnk_08 & 0x100) == 0) {
-            b12 = a0->mUnk_00[4];
+        if ((a0->mFlag & 0x100) == 0) {
+            b12 = a0->mC[4];
             func_0207782c(0x13, &b12, 1);
         }
     }
-    a0->mUnk_00 += v2;
+    a0->mC += v2;
 }
 
 #pragma explicit_zero_data on

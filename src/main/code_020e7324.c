@@ -203,7 +203,7 @@ static inline u16 func_020e79d4_inline(s32 *a0, u16 a1) {
 
 void func_020e79d4(struct Unk020e67e4 *a0, s32 a1, s32 a2) {
     s32 v1;
-    s16 *v2;
+    const s16 *v2;
     s16 v3;
     s32 v4;
     s16 v5;
@@ -221,16 +221,16 @@ void func_020e79d4(struct Unk020e67e4 *a0, s32 a1, s32 a2) {
     switch (a2) {
         case 1:
             v1 = 3;
-            v2 = (short *) data_021315ec;
+            v2 = data_021315ec;
             break;
         case 2:
             v1 = 5;
-            v2 = (short *) data_02131608;
+            v2 = data_02131608;
             break;
         case 3:
         case 4:
         case 5:
-            v2 = (short *) data_02131614;
+            v2 = data_02131614;
             v1 = 7;
             break;
     }
@@ -269,7 +269,7 @@ void func_020e79d4(struct Unk020e67e4 *a0, s32 a1, s32 a2) {
 
 void func_020e78a4(struct Unk020e67e4 *a0, s32 a1, s32 a2) {
     s32 v1;
-    s16 *v2;
+    const s16 *v2;
     s32 v3;
 
     v1 = 0;
@@ -278,7 +278,7 @@ void func_020e78a4(struct Unk020e67e4 *a0, s32 a1, s32 a2) {
     switch (a2) {
         case 1:
             v1 = 2;
-            v2 = (short *) data_021315e8;
+            v2 = data_021315e8;
             if (a1 == 0) {
                 a0->mUnk_3c = 0x78;
             } else {
@@ -287,7 +287,7 @@ void func_020e78a4(struct Unk020e67e4 *a0, s32 a1, s32 a2) {
             break;
         case 2:
             v1 = 4;
-            v2 = (short *) data_021315f4;
+            v2 = data_021315f4;
             if (a1 == 0) {
                 a0->mUnk_3c = 0xb4;
             } else {
@@ -296,7 +296,7 @@ void func_020e78a4(struct Unk020e67e4 *a0, s32 a1, s32 a2) {
             break;
         case 3:
             v1 = 5;
-            v2 = (short *) data_021315fc;
+            v2 = data_021315fc;
             if (a1 == 0) {
                 a0->mUnk_3c = 0x12c;
             } else {
@@ -305,7 +305,7 @@ void func_020e78a4(struct Unk020e67e4 *a0, s32 a1, s32 a2) {
             break;
         case 4:
             v1 = 5;
-            v2 = (short *) data_021315fc;
+            v2 = data_021315fc;
             if (a1 == 0) {
                 a0->mUnk_3c = 0x258;
             } else {
@@ -313,7 +313,7 @@ void func_020e78a4(struct Unk020e67e4 *a0, s32 a1, s32 a2) {
             }
             break;
         case 5:
-            v2 = (short *) data_021315fc;
+            v2 = data_021315fc;
             v1 = 5;
             if (a1 == 0) {
                 a0->mUnk_3c = 0x384;

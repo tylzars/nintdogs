@@ -398,7 +398,7 @@ void func_020c85b4(struct Unk02159e0c *a0) {
     a0->mUnk_02 = a0->mUnk_02 | 2;
 }
 
-static inline void func_020c83b8_inline(u8 *a0, u8 *a1, s32 a2, s32 a3) {
+static inline void func_020c83b8_inline(u8 *a0, u8 *a1, s32 a2, const char *a3) {
     if (a1 != 0 && a2 != 0) {
         func_0205ece8(a0, 0x40, "/Item/%s_%s.narc", a1, a3);
     } else {
@@ -411,7 +411,7 @@ s32 func_020c83b8(struct Unk02159e0c *a0, u16 a1, s32 a2, s32 a3) {
     s32 v2;
     s16 v3;
     const struct Unk021304b0 *v4;
-    s32 v5;
+    const char *v5;
     s32 v6;
     struct Unk020c8b58 *v8;
     s32 v14;
@@ -427,7 +427,7 @@ s32 func_020c83b8(struct Unk02159e0c *a0, u16 a1, s32 a2, s32 a3) {
     v4 = &data_021304b0[v1];
     v1 = a0->mUnk_32;
     v2 = 0;
-    v5 = (s32) v4->mUnk_00;
+    v5 = v4->mUnk_00;
     v6 = -1;
     for (v3 = 0; v3 < v1; v3++) {
         if (func_02061f3c(a0->mUnk_38[v3].mUnk_44, v5) == 0) {
@@ -439,7 +439,7 @@ s32 func_020c83b8(struct Unk02159e0c *a0, u16 a1, s32 a2, s32 a3) {
         a0->mUnk_32++;
         v8 = &a0->mUnk_38[(s16) v1];
         v6 = v1;
-        v8->mUnk_44 = (s32) v4->mUnk_00;
+        v8->mUnk_44 = v4->mUnk_00;
         v13 = 0;
         func_020c83b8_inline(b16, (u8 *) v13, v4->mUnk_08, v8->mUnk_44);
         if (FS_OpenFile(&v8->mUnk_00, b16) != 0) {

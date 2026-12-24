@@ -1,11 +1,10 @@
 #include "code_0206b9f4.h"
+#include "code_0206ae88.h"
+#include "code_0206b374.h"
+#include "code_0206c660.h"
+#include "code_0206c768.h"
+#include "code_0206cbc4.h"
 #include "registers.h"
-
-void MIi_CpuCopy16(const void *srcp, void *destp, s32 size);
-void MI_DmaCopy16(u32 dmaNo, const void *src, void *dest, u32 size);
-extern u32 GXi_DmaId;
-void MI_DmaCopy32(u32 dmaNo, const void *src, void *dest, u32 size);
-void MIi_CpuCopy32(const void *srcp, void *destp, u32 size);
 
 void GX_LoadBGPltt(const void *src, u32 offset, u32 size) {
     if (GXi_DmaId != -1 && size > 0x1c) {

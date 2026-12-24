@@ -55,7 +55,7 @@ struct Unk02144f7cB data_02147938 = {(s32(*)()) func_0210a3d0, (s32(*)()) func_0
 u16 *func_0210a4f4(u32 a0, s32 a1) {
     u16 *v1;
     struct Unk02159e7cB *v2;
-    s32 v4;
+    struct Unk020d9938C *v4;
     s32 v5;
     s16 v3;
     s32 v6;
@@ -70,16 +70,16 @@ u16 *func_0210a4f4(u32 a0, s32 a1) {
     v1 = 0;
     v2 = data_02159e7c;
     v3 = 0;
-    v4 = (s32) v2 + 0x20;
+    v4 = &v2->mUnk_20;
     v5 = -1;
     do {
-        v6 = *(u16 *) v4;
+        v6 = v4->mUnk_00;
         if ((v6 & 1) != 0 && (v6 & 2) != 0) {
             v5 = v3;
             break;
         }
         v3++;
-        v4 += 0x14;
+        v4++;
     } while (v3 < 3);
     switch (a0) {
         case 0x30002:
@@ -145,11 +145,10 @@ u16 *func_0210a4f4(u32 a0, s32 a1) {
         case 0x30000:
             if (a1 == 1) {
                 v13 = data_02159e30->mUnk_38;
-                v1 = func_020cbbe8(
-                    v13,
-                    *(s32 *) ((u8 *) data_02131354 +
-                              (s16) * (s16 *) ((u8 *) func_020ce154(data_02159e80->mUnk_04[0])) * (s16) 0xc + 8),
-                    (u16 *) 1);
+                v1 = func_020cbbe8(v13,
+                                   *(s32 *) ((u8 *) data_02131354 +
+                                             (s16) func_020ce154(data_02159e80->mUnk_04[0])->mUnk_00 * (s16) 0xc + 8),
+                                   (u16 *) 1);
             }
             break;
     }
