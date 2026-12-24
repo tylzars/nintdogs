@@ -322,7 +322,7 @@ void func_02081310(struct Unk0215a070 *a0, u8 *a1) {
     } while (v1);
 }
 
-struct Unk02081174 *func_0208129c(struct Unk0215a070 *a0, s32 a1, struct Unk0208129c *a2) {
+struct Unk02081174 *func_0208129c(struct Unk0215a070 *a0, s32 a1, Vec3 *a2) {
     struct Unk02081174 *v1;
     struct Unk02081174 *v2;
 
@@ -330,8 +330,7 @@ struct Unk02081174 *func_0208129c(struct Unk0215a070 *a0, s32 a1, struct Unk0208
     if (a0->mUnk_0c.mUnk_00) {
         v2 = func_02085b04(&a0->mUnk_0c);
         v1 = v2;
-        func_02082690((struct Unk02082690Y *) v2, (struct Unk02082690Z **) &a0->mUnk_1c[a1],
-                      (struct Unk02082690X *) a2);
+        func_02082690((struct Unk02082690Y *) v2, (struct Unk02082690Z **) &a0->mUnk_1c[a1], a2);
         func_02085b48(&a0->mUnk_00.mUnk_04, v1);
         if ((u32) ((*v1->mUnk_14.mUnk_04)->mUnk_00 << 0x11) >> 0x1f != 0) {
             v1 = 0;
@@ -344,11 +343,11 @@ struct Unk02081174 *func_02081208(struct Unk0215a070 *a0, s32 a1, s32 (*a2)()) {
     struct Unk02081174 *v1;
     Vec3 *v2;
     struct Unk02081174 *v3;
-    struct Unk02082690X b0;
+    Vec3 b0;
 
     v1 = 0;
     if (a0->mUnk_0c.mUnk_00) {
-        v2 = (Vec3 *) &b0.mUnk_00;
+        v2 = (Vec3 *) &b0.x;
         v2->x = 0;
         v2->y = 0;
         v2->z = 0;

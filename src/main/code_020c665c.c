@@ -1936,7 +1936,7 @@ NNSG3dResFileHeader *func_020c6d78(struct Unk0207d42cB **a0) {
     return v1;
 }
 
-s32 func_020c6c18(s32 *a0, s32 a1, struct Unk020c6c18Z *a2) {
+s32 func_020c6c18(NNSFndHeapHandle a0, s32 a1, struct Unk02123cfc_108 *a2) {
     NNSiFndArchiveHeader *v6;
     void *v2;
     char *v1;
@@ -1950,8 +1950,8 @@ s32 func_020c6c18(s32 *a0, s32 a1, struct Unk020c6c18Z *a2) {
     v2 = data_02140e54;
     func_0205ece8(b4, 0x40, data_02140e58, v1);
     v3 = 0;
-    a2->mUnk_00 = v3;
-    a2->mUnk_04 = v3;
+    a2->mUnk_00 = (NNSG2dBinaryFileHeader *) v3;
+    a2->mUnk_04 = (Unk02085d14 *) v3;
     a2->mUnk_08 = (struct Unk0214cf5cB *) v3;
     InitFile(&b68);
     if (FS_OpenFile(&b68, b4) != 0) {
@@ -1974,7 +1974,7 @@ s32 func_020c6c18(s32 *a0, s32 a1, struct Unk020c6c18Z *a2) {
     return ArchiveUnload(v3);
 }
 
-void func_020c6a7c(s32 *a0, s32 a1, s32 a2, struct Unk02123cfc_108 *a3) {
+void func_020c6a7c(NNSFndHeapHandle a0, s32 a1, s32 a2, struct Unk02123cfc_108 *a3) {
     void *v1;
     NNSiFndArchiveHeader *v5;
     s32 v3;

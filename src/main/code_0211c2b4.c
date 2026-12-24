@@ -231,7 +231,7 @@ s32 func_0211c9dc(void) {
     return 0x1e000;
 }
 
-void func_0211c830(struct Unk0208129c *a0, s32 a1) {
+void func_0211c830(Vec3 *a0, s32 a1) {
     struct Unk02111fc4 *v1;
     struct Unk0215a070 *v2;
     struct Unk02081174 *v3;
@@ -276,7 +276,7 @@ void func_0211c830(struct Unk0208129c *a0, s32 a1) {
         v9->mUnk_54 = v10;
         data_0215a080->mUnk_2c->mUnk_58 = 0xffff;
         data_0215a080->mUnk_1c = *a0;
-        data_0215a080->mUnk_1c.mUnk_04 = (struct Unk02081174 *) 0x19a;
+        data_0215a080->mUnk_1c.y = 0x19a;
         data_0215a080->mUnk_28 = v10;
         data_0215a080->mUnk_40 = 0x28;
         data_0215a080->mUnk_42 = 0;

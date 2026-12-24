@@ -160,8 +160,8 @@ void func_0212041c(struct Unk0211ffc0Y *a0) {
     func_020ed458(0x14, (u8 *) "/fs_ownerIcon_bg.NCLR", (u8 *) "/fs_ownerIcon_bg.NCGR", (u8 *) "/fs_ownerIcon_bg.NSCR",
                   (u8 *) "/fs_option_bg.NSCR");
     for (v1 = 0; v1 < 8; v1++) {
-        func_020ff5e8(2, data_021319cc[v1], v1 + 6, (NNSG2dBinaryFileHeader *) a0->mUnk_d0[v1].mUnk_00,
-                      (Unk02085d14 *) a0->mUnk_d0[v1].mUnk_04, a0->mUnk_d0[v1].mUnk_08, 0, 0);
+        func_020ff5e8(2, data_021319cc[v1], v1 + 6, a0->mUnk_d0[v1].mUnk_00, a0->mUnk_d0[v1].mUnk_04,
+                      a0->mUnk_d0[v1].mUnk_08, 0, 0);
     }
     for (v1 = 0; v1 < 8; v1++) {
         a0->mUnk_14[v1].mUnk_00 = func_0210306c(2, data_021319d4[v1]) - func_0210306c(2, 0x14);

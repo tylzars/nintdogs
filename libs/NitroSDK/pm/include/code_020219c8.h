@@ -6,14 +6,7 @@
 struct Unk02027f7c;
 struct Unk0206ab00;
 struct Unk02081174;
-struct Unk0208129c;
 struct Unk0214da84;
-
-struct Unk0208129c {
-    /* 0 */ struct Unk02081174 *mUnk_00;
-    /* 4 */ struct Unk02081174 *mUnk_04;
-    /* 8 */ struct Unk02081174 *mUnk_08;
-};
 
 extern s32 (*data_0213845c[])();
 extern s32 (*data_02138468[])();

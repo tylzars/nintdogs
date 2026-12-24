@@ -64,8 +64,8 @@ void func_02123cfc(struct Unk0212375c *a0) {
     struct Unk02123cfc_108 b164;
     u16 b176[66];
 
-    NNS_FndFreeByStateToFrmHeap((NNSFndHeapHandle) func_020ff0ac(), 0x4e464948);
-    NNS_FndRecordStateForFrmHeap((NNSFndHeapHandle) func_020ff0ac(), 0x4e464948);
+    NNS_FndFreeByStateToFrmHeap(func_020ff0ac(), 0x4e464948);
+    NNS_FndRecordStateForFrmHeap(func_020ff0ac(), 0x4e464948);
     for (v8 = 0; v8 < 4; v8++) {
         v29 = func_020cd92c(a0->mUnk_0c, data_02131a88[v8]);
         func_020f1d00(0, data_02131a9c[v8]);

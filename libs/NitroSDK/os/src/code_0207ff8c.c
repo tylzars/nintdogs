@@ -3,22 +3,22 @@
 #include "code_02065194.h"
 #include "thread_creation_and_scheduling.h"
 
-s32 func_0207ffb4(struct Unk0207ffb4Z *a0) {
+s32 func_0207ffb4(OSMutex *a0) {
     s32 v1;
     OSThread *v2;
     OSThread *v3;
     s32 v4;
 
     v1 = OS_DisableInterrupts();
-    v2 = a0->mUnk_04;
+    v2 = a0->mHolder;
     v3 = gThreadSystem.mUnk_08;
     if (v2 == 0) {
-        a0->mUnk_04 = v3;
+        a0->mHolder = v3;
         v4 = 1;
-        a0->mUnk_08 = a0->mUnk_08 + 1;
+        a0->mLockCount = a0->mLockCount + 1;
     } else if (v2 == v3) {
         v4 = 1;
-        a0->mUnk_08 = a0->mUnk_08 + 1;
+        a0->mLockCount = a0->mLockCount + 1;
     } else {
         v4 = 0;
     }

@@ -68,7 +68,7 @@ void func_020c26bc(struct Unk021249c8 *a0) {
     }
 }
 
-static inline void func_020c2648_inline(s32 a0, struct Unk0208129c *a1) {
+static inline void func_020c2648_inline(s32 a0, Vec3 *a1) {
     struct Unk02111fc4 *v1;
 
     v1 = data_0215a070;
@@ -76,9 +76,9 @@ static inline void func_020c2648_inline(s32 a0, struct Unk0208129c *a1) {
 }
 
 void func_020c2648(struct Unk021249c8 *a0) {
-    func_020c2648_inline(0x3a, (struct Unk0208129c *) &a0->mUnk_bc);
-    func_020c2648_inline(0x3b, (struct Unk0208129c *) &a0->mUnk_bc);
-    func_020c2648_inline(0x3c, (struct Unk0208129c *) &a0->mUnk_bc);
+    func_020c2648_inline(0x3a, (Vec3 *) &a0->mUnk_bc);
+    func_020c2648_inline(0x3b, (Vec3 *) &a0->mUnk_bc);
+    func_020c2648_inline(0x3c, (Vec3 *) &a0->mUnk_bc);
 }
 
 s32 func_020c260c(struct Unk021249c8 *a0) {

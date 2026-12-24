@@ -73,7 +73,7 @@ s32 func_020ff0c8(void) {
     return data_0215a028->mUnk_00;
 }
 
-s32 *func_020ff0ac(void) {
+NNSFndHeapHandle func_020ff0ac(void) {
     struct Unk0215a028 *v1;
 
     v1 = data_0215a028;

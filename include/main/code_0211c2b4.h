@@ -5,7 +5,6 @@
 
 struct Unk02025bfc;
 struct Unk0207d42cB;
-struct Unk0208129c;
 struct Unk020a7400;
 struct Unk020a7924;
 struct Unk020a85bc;
@@ -49,7 +48,7 @@ void func_0211c5cc(struct Unk020c3b60 *a0, Vec3 *a1);
 void func_0211c5e4(struct Unk020a85bc *a0, struct Unk020b1428 *a1);
 void func_0211c77c(struct Unk020ab798 *a0, Vec3 *a1);
 void func_0211c790(struct Unk020a7924 *a0, struct Unk0207d42cB **a1);
-void func_0211c830(struct Unk0208129c *a0, s32 a1);
+void func_0211c830(Vec3 *a0, s32 a1);
 s32 func_0211c9dc(void);
 s32 func_0211c9e4(void);
 struct Unk0215a080 *func_0211ca38(void);

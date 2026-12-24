@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "frame_heap_create_allocate_and_free.h"
 #include "code_0207d6f4.h"
 #include "code_020703a4.h"
 #include "code_02085d14.h"
@@ -911,7 +912,7 @@ struct Unk02102c34X {
 
 struct Unk0215a028 {
     /* 00000 */ s32 mUnk_00;
-    /* 00004 */ void *mUnk_04;
+    /* 00004 */ NNSFndHeapHandle mUnk_04;
     /* 00008 */ struct Unk020ff2b4 mUnk_08;
     /* 00018 */ u8 pad_18[0x90];
     /* 000a8 */ s32 mUnk_a8;

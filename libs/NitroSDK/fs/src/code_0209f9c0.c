@@ -67,23 +67,23 @@ void func_020a0378(struct Unk0209fea8 *a0) {
     s32 v10;
     s32 v11;
 
-    func_02102c14(2, (u16) a0->mUnk_04, 1);
-    func_02102c14(2, (u16) (a0->mUnk_04 + 3), 1);
-    func_02102c14(2, (u16) (a0->mUnk_04 + 2), 0);
-    func_02102c14(2, (u16) (a0->mUnk_04 + 5), 0);
+    func_02102c14(2, (u16) a0->mUnk_04.mUnk_00, 1);
+    func_02102c14(2, (u16) (a0->mUnk_04.mUnk_00 + 3), 1);
+    func_02102c14(2, (u16) (a0->mUnk_04.mUnk_00 + 2), 0);
+    func_02102c14(2, (u16) (a0->mUnk_04.mUnk_00 + 5), 0);
     v1 = a0->mUnk_4c;
     if (v1 == 0) {
-        func_02102c14(2, (u16) (a0->mUnk_04 + 3), 0);
-        func_02102c14(2, (u16) (a0->mUnk_04 + 5), 1);
+        func_02102c14(2, (u16) (a0->mUnk_04.mUnk_00 + 3), 0);
+        func_02102c14(2, (u16) (a0->mUnk_04.mUnk_00 + 5), 1);
     } else if (v1 == a0->mUnk_44 - a0->mUnk_3c + 2) {
-        func_02102c14(2, (u16) a0->mUnk_04, 0);
-        func_02102c14(2, (u16) (a0->mUnk_04 + 2), 1);
+        func_02102c14(2, (u16) a0->mUnk_04.mUnk_00, 0);
+        func_02102c14(2, (u16) (a0->mUnk_04.mUnk_00 + 2), 1);
     }
     v2 = a0->mUnk_48;
     v3 = a0->mUnk_44 - a0->mUnk_3c + 2;
-    v4 = a0->mUnk_04;
+    v4 = a0->mUnk_04.mUnk_00;
     v5 = (u16) (v4 + 7);
-    v6 = a0->mUnk_0c * (v3 - v2) / v3 + a0->mUnk_10 * v2 / v3;
+    v6 = a0->mUnk_04.mUnk_08 * (v3 - v2) / v3 + a0->mUnk_04.mUnk_0c * v2 / v3;
     v7 = v6 - func_0210303c(2, v5);
     func_02102ecc(2, v5, 0, v7);
     func_02102ecc(2, (u16) (v4 + 8), 0, v7);
@@ -113,7 +113,7 @@ void func_020a0378(struct Unk0209fea8 *a0) {
     } while (v9 < a0->mUnk_3c);
 }
 
-void func_0209ff1c(struct Unk0209ff1cX *a0, s32 (*a1)(), struct Unk0209ff1cW *a2, u16 *a3, s32 a4, s32 a5, s32 a6,
+void func_0209ff1c(struct Unk0209fea8 *a0, s32 (*a1)(), struct Unk0209ff1cW *a2, u16 *a3, s32 a4, s32 a5, s32 a6,
                    s32 a7, s32 a8) {
     s32 v2;
     s32 v8;
@@ -252,11 +252,11 @@ s32 func_0209fe48(struct Unk0209fea8 *a0, s32 a1) {
     return (a0->mUnk_50 + a1 + 1) % a0->mUnk_3c;
 }
 
-s32 func_0209fe30(struct Unk0209dc18 *a0) {
+s32 func_0209fe30(struct Unk0209fea8 *a0) {
     return a0->mUnk_5c - a0->mUnk_40 * a0->mUnk_48;
 }
 
-void func_0209fc40(struct Unk0209ff1cX *a0, s32 a1) {
+void func_0209fc40(struct Unk0209fea8 *a0, s32 a1) {
     s32 v8;
     u16 v9;
     s32 v10;

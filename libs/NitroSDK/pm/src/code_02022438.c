@@ -413,8 +413,7 @@ void func_02022438(struct Unk02027f7c *a0) {
     func_01ff832c(data_0214da84->mUnk_73dc, &b92, &b12, &b12);
     for (i = 0; i < 9; i++) {
         v2 = data_0214da84;
-        (&v2->mUnk_73e0)[i] =
-            func_0208129c(data_0215a070 ? data_0215a070->mUnk_00 : 0, b48.mUnk_00[i], (struct Unk0208129c *) &b0);
+        (&v2->mUnk_73e0)[i] = func_0208129c(data_0215a070 ? data_0215a070->mUnk_00 : 0, b48.mUnk_00[i], &b0);
         if ((&data_0214da84->mUnk_73e0)[i]) {
             (&data_0214da84->mUnk_73e0)[i]->mUnk_54 = (s16) a0->mUnk_9e8->mUnk_08;
             if (i == 2) {

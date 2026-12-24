@@ -393,9 +393,9 @@ void func_020e2ba4(struct Unk020e2ba4 *a0) {
 
                 v3 = data_0215a070;
                 v4 = v3 ? v3->mUnk_00 : 0;
-                func_0208129c(v4, 5, (struct Unk0208129c *) &b0);
-                func_0208129c(v4, 6, (struct Unk0208129c *) &b0);
-                func_0208129c(v4, 7, (struct Unk0208129c *) &b0);
+                func_0208129c(v4, 5, &b0);
+                func_0208129c(v4, 6, &b0);
+                func_0208129c(v4, 7, &b0);
             }
             func_020f9294((s16) (data_02159e74->mUnk_34->mUnk_04 - 1));
             v6 = 7;

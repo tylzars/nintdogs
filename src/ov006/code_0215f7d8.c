@@ -248,15 +248,13 @@ void func_ov006_0215f7d8(void) {
         {
             struct Unk0214da84 *v15 = data_0214da84;
             if (!v15->mUnk_9c) {
-                v15->mUnk_9c = func_0208129c(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0x61,
-                                             (struct Unk0208129c *) &v15->mUnk_80);
+                v15->mUnk_9c = func_0208129c(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0x61, (Vec3 *) &v15->mUnk_80);
             }
         }
         {
             struct Unk0214da84 *v15 = data_0214da84;
             if (!v15->mUnk_a0) {
-                v15->mUnk_a0 = func_0208129c(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0x64,
-                                             (struct Unk0208129c *) &v15->mUnk_8c);
+                v15->mUnk_a0 = func_0208129c(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0x64, (Vec3 *) &v15->mUnk_8c);
             }
         }
         func_02081208(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0x62, (s32(*)()) func_ov006_02160088);

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "frame_heap_create_allocate_and_free.h"
 #include "screen_data_unpack.h"
 
 struct RectTable;
@@ -52,6 +53,6 @@ void func_020fec8c(struct Unk020fec8c *a0);
 void func_020fee58(struct Unk020fec8c *a0);
 void func_020fee7c(void);
 void func_020fee80(struct Unk020fec8c *a0);
-s32 *func_020ff0ac(void);
+NNSFndHeapHandle func_020ff0ac(void);
 s32 func_020ff0c8(void);
 NNSG2dBinaryFileHeader *func_020ff0dc(s32 a0, u8 *a1);

@@ -8,14 +8,14 @@ struct func_02082690_struct {
     u16 mUnk_02;
 };
 
-void func_02082690(struct Unk02082690Y *a0, struct Unk02082690Z **a1, struct Unk02082690X *a2) {
+void func_02082690(struct Unk02082690Y *a0, struct Unk02082690Z **a1, Vec3 *a2) {
     struct Unk02082690Z *v1;
 
     a0->mUnk_18 = a1;
     a0->mUnk_1c = 0;
-    a0->mUnk_20 = a2->mUnk_00 + (*a0->mUnk_18)->mUnk_04;
-    a0->mUnk_24 = a2->mUnk_04 + (*a0->mUnk_18)->mUnk_08;
-    a0->mUnk_28 = a2->mUnk_08 + (*a0->mUnk_18)->mUnk_0c;
+    a0->mUnk_20 = a2->x + (*a0->mUnk_18)->mUnk_04;
+    a0->mUnk_24 = a2->y + (*a0->mUnk_18)->mUnk_08;
+    a0->mUnk_28 = a2->z + (*a0->mUnk_18)->mUnk_0c;
     a0->mUnk_34 = 0;
     a0->mUnk_30 = a0->mUnk_34;
     a0->mUnk_2c = a0->mUnk_30;

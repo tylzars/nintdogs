@@ -131,7 +131,7 @@ void func_ov005_02163ebc(struct Unk020a7470 *a0) {
     if (data_0215a070) {
         v8 = data_0215a070->mUnk_00;
     }
-    v1->mUnk_04 = func_0208129c(v8, 0x28, (struct Unk0208129c *) &b0);
+    v1->mUnk_04 = func_0208129c(v8, 0x28, (Vec3 *) &b0);
     v1->mUnk_04->mUnk_6c = (s32(*)()) func_ov005_02164090;
     v12 = v1->mUnk_04;
     v12->mUnk_14.mUnk_08 = v12->mUnk_14.mUnk_08 | 2;

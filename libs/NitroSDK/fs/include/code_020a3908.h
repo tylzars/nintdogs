@@ -1,9 +1,9 @@
 #pragma once
 
 #include "types.h"
+#include "code_0209dc90.h"
 #include "main/code_020a2428.h"
 
-struct Unk0209dc18;
 struct Unk020a2428;
 struct Unk020a3c68Y;
 struct Unk020a3c68Z;
@@ -32,7 +32,7 @@ struct Unk020a3cacY {
 };
 
 struct Unk020a3e2c {
-    /* 0000 */ u8 pad_00[0x68];
+    /* 0000 */ struct Unk0209fea8 mUnk_00;
     /* 0068 */ s16 mUnk_68[16];
     /* 0088 */ s32 mUnk_88;
     /* 008c */ s32 mUnk_8c;
@@ -57,7 +57,7 @@ void func_020a3d6c(void);
 void func_020a3d8c(void);
 void func_020a3db8(void);
 void func_020a3dc8(void);
-void func_020a3dcc(struct Unk0209dc18 *a0);
+void func_020a3dcc(struct Unk020a3e2c *a0);
 void func_020a3e2c(struct Unk020a3e2c *a0);
 void func_020a42c0(struct Unk020a42c0 *a0);
 void func_020a42e0(void);

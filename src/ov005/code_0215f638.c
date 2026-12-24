@@ -107,7 +107,7 @@ void func_ov005_0215fe98(struct Unk020138fcB *a0) {
     a0->mUnk_54 = (s16) func_02028120(v1);
 }
 
-static inline struct Unk02081174 *func_ov005_0215f950_inline(s32 a0, struct Unk0208129c *a1) {
+static inline struct Unk02081174 *func_ov005_0215f950_inline(s32 a0, Vec3 *a1) {
     struct Unk02111fc4 *v1;
 
     v1 = data_0215a070;
@@ -118,10 +118,10 @@ void func_ov005_0215f950(s32 a0) {
     void *v1;
     s32 v2;
     s32 v3;
-    struct Unk0208129c b0;
+    Vec3 b0;
     Vec3 *v4;
 
-    v4 = (Vec3 *) &b0.mUnk_00;
+    v4 = (Vec3 *) &b0.x;
     v4->x = 0;
     v4->y = 0;
     v4->z = 0;

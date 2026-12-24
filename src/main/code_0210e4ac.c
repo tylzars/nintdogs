@@ -402,8 +402,7 @@ void func_0210e4ac(struct Unk0210de0c *a0) {
         b1 = data_02159e94->mUnk_1c->mUnk_48;
         func_01ff832c(0x4cd, &b1, v3, &a0->mUnk_bc);
         a0->mUnk_bc.y += 0xee2;
-        v2->mUnk_1c =
-            func_0208129c(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0xe, (struct Unk0208129c *) &a0->mUnk_bc);
+        v2->mUnk_1c = func_0208129c(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0xe, &a0->mUnk_bc);
         if (v2->mUnk_1c == 0) {
             return;
         }

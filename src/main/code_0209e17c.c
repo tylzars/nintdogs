@@ -39,7 +39,7 @@ const struct Unk0209e17cB data_0212bf30[5] = {
     {(u8 *) "/ht_shop_obj_02.NCLR", (u8 *) "/ht_shop_bg_02.NCLR", (u8 *) "/ht_shop_bg_02.NCGR"},
     {(u8 *) "/ht_shop_obj_03.NCLR", (u8 *) "/ht_shop_bg_03.NCLR", (u8 *) "/ht_shop_bg_03.NCGR"},
     {(u8 *) "/ht_shop_obj_01.NCLR", (u8 *) "/ht_shop_bg_01.NCLR", (u8 *) "/ht_shop_bg_01.NCGR"}};
-struct Unk0209ff1cY data_0213db0c = {0x2c, {0}, 0x4c, 0x8a};
+struct Unk0209ff1cY data_0213db0c = {0x2c, 0, 0x4c, 0x8a};
 
 struct Unk02145f98B data_0213dd8c = {0,
                                      '----',
@@ -257,7 +257,7 @@ void func_0209e17c(struct Unk0209ff1cX *a0) {
 
         v31 = &b56;
         v31->mUnk_00 = data_0213db0c;
-        func_0209ff1c(a0, (s32(*)())(func_0209ea14), v31, b40, 8, 5, 0x30, a0->mUnk_928, v2->mUnk_0c);
+        func_0209ff1c(&a0->mUnk_00, (s32(*)())(func_0209ea14), v31, b40, 8, 5, 0x30, a0->mUnk_928, v2->mUnk_0c);
     }
     v32 = v2->mUnk_00;
     if (v32 == 1) {

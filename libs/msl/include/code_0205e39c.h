@@ -5,7 +5,6 @@
 #include "thread_creation_and_scheduling.h"
 
 struct Unk0206582cV;
-struct Unk0207ffb4Z;
 
 struct Unk0206582cV {
     /* 00 */ u16 mUnk_00;
@@ -15,12 +14,6 @@ struct Unk0206582cV {
     /* 08 */ OSThread *mUnk_08;
     /* 0c */ s32 pad_0c;
     /* 10 */ s32 (*mUnk_10)();
-};
-
-struct Unk0207ffb4Z {
-    /* 0 */ s32 pad_00[1];
-    /* 4 */ OSThread *mUnk_04;
-    /* 8 */ s32 mUnk_08;
 };
 
 extern void (*data_0214da88)(void);

@@ -65,9 +65,9 @@ void func_020e2924(void) {
     func_020e2924_inline(&b0, (s32) (((s64) v7 * v8 + 0x800) >> 12),
                          (s32) ((((s64) v4 << 0x10) + 0x800) >> 12) + 0x16000, (s32) (((s64) v7 * v9 + 0x800) >> 12));
     v5 = func_020e2924_inline2();
-    func_0208129c(v5, 0xc, (struct Unk0208129c *) (&b0));
-    func_0208129c(v5, 0xb, (struct Unk0208129c *) (&b0));
-    func_0208129c(v5, 0xd, (struct Unk0208129c *) (&b0));
+    func_0208129c(v5, 0xc, (Vec3 *) (&b0));
+    func_0208129c(v5, 0xb, (Vec3 *) (&b0));
+    func_0208129c(v5, 0xd, (Vec3 *) (&b0));
     func_0208f0e4(1, &b0);
 }
 

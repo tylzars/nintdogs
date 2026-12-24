@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "frame_heap_create_allocate_and_free.h"
 #include "code_0200347c.h"
 #include "code_02099940.h"
 #include "model_set_and_texture_getters.h"
@@ -10,7 +11,6 @@ struct Unk020cf098;
 struct Unk0207d42cB;
 struct Unk020c6858Z;
 struct Unk020c69a0Z;
-struct Unk020c6c18Z;
 struct Unk020c7020Z;
 struct Unk020d7f64;
 struct Unk020e565cB;
@@ -35,12 +35,6 @@ struct Unk020c69a0Z {
     /* 4 */ s16 mUnk_04;
     /* 6 */ u8 pad_06[0x2];
     /* 8 */ s32 mUnk_08;
-};
-
-struct Unk020c6c18Z {
-    /* 0 */ FSArchive *mUnk_00;
-    /* 4 */ FSArchive *mUnk_04;
-    /* 8 */ struct Unk0214cf5cB *mUnk_08;
 };
 
 struct Unk020c7020Z {
@@ -114,8 +108,8 @@ void func_020c66a8(void);
 struct Unk02158ac4 *func_020c67e4(struct Unk0207d42cB **a0);
 void func_020c6858(struct Unk020cf098 **a0, u8 (**a1)[0x13c], s32 *a2, s32 a3);
 struct Unk020cf098 *func_020c69a0(s32 *a0, s32 a1);
-void func_020c6a7c(s32 *a0, s32 a1, s32 a2, struct Unk02123cfc_108 *a3);
-s32 func_020c6c18(s32 *a0, s32 a1, struct Unk020c6c18Z *a2);
+void func_020c6a7c(NNSFndHeapHandle a0, s32 a1, s32 a2, struct Unk02123cfc_108 *a3);
+s32 func_020c6c18(NNSFndHeapHandle a0, s32 a1, struct Unk02123cfc_108 *a2);
 NNSG3dResFileHeader *func_020c6d78(struct Unk0207d42cB **a0);
 NNSG3dResFileHeader *func_020c6df0(struct Unk0207d42cB **a0);
 struct Unk02140fe8 *func_020c6e68(void);

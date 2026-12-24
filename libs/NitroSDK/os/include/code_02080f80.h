@@ -7,7 +7,6 @@
 struct Unk02080fe4Y;
 struct Unk02080fe4Z;
 struct Unk02081174;
-struct Unk0208129c;
 struct Unk02081c64;
 struct Unk02081da4;
 struct Unk020815fc;
@@ -28,7 +27,6 @@ struct Unk02081e6c_110;
 struct Unk02081e6c_111;
 struct Unk02083e9cB;
 struct Unk02085b48Y;
-struct Unk02082690X;
 struct Unk02082690Y;
 struct Unk02082690Z;
 struct Unk020856a8;
@@ -264,12 +262,6 @@ struct Unk02083e9cB {
     /* 6c */ s32 (*mUnk_6c)();
 };
 
-struct Unk02082690X {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-};
-
 struct Unk02082690Y {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
@@ -415,7 +407,7 @@ void func_02081118(s32 a0, struct Unk02081174 *a1);
 void func_02081130(struct Unk0215a070 *a0);
 void func_02081174(s32 a0, s32 a1);
 struct Unk02081174 *func_02081208(struct Unk0215a070 *a0, s32 a1, s32 (*a2)());
-struct Unk02081174 *func_0208129c(struct Unk0215a070 *a0, s32 a1, struct Unk0208129c *a2);
+struct Unk02081174 *func_0208129c(struct Unk0215a070 *a0, s32 a1, Vec3 *a2);
 void func_02081310(struct Unk0215a070 *a0, u8 *a1);
 void func_02081380(struct Unk0215a070 *a0);
 s32 func_02081480(struct Unk0215a070 *a0);

@@ -6,7 +6,6 @@
 struct Unk0200cf88;
 struct Unk0200e890;
 struct Unk02025bfc;
-struct Unk0208129c;
 struct Unkov004_02163fa0;
 
 struct Unkov004_02163fa0 {
@@ -19,7 +18,7 @@ struct Unkov004_02163fa0 {
     /* 0fe */ u8 pad_fe[0x1a2];
     /* 2a0 */ s32 mUnk_2a0;
     /* 2a4 */ u8 pad_2a4[0xb0];
-    /* 354 */ struct Unk0208129c mUnk_354;
+    /* 354 */ Vec3 mUnk_354;
     /* 360 */ u8 pad_360[0x90];
     /* 3f0 */ s32 mUnk_3f0;
     /* 3f4 */ u8 pad_3f4[0x8];

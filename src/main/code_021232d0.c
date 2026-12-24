@@ -111,7 +111,7 @@ void func_0212375c(struct Unk0212375c *a0) {
             if (data_02159eb4->mUnk_48bc == 1) {
                 a0->mUnk_04 = 0xb;
                 func_020f9800();
-                NNS_FndFreeByStateToFrmHeap((NNSFndHeapHandle) func_020ff0ac(), 0x4e464948);
+                NNS_FndFreeByStateToFrmHeap(func_020ff0ac(), 0x4e464948);
                 func_0208ff8c(0x3b);
             }
             break;

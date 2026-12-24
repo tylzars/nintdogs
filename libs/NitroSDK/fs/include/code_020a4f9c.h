@@ -1,21 +1,25 @@
 #pragma once
 
 #include "types.h"
+#include "code_0209dc90.h"
 #include "main/code_0209e17c.h"
 
-struct Unk0209ff1cX;
 struct Unk020a4f9c;
 struct Unk020a4fbcY;
 struct Unk02145f98B;
 
 struct Unk020a4f9c {
-    /* 00 */ u8 pad_00[0x6c];
-    /* 6c */ s32 mUnk_6c;
-    /* 70 */ s32 mUnk_70;
-    /* 74 */ u8 pad_74[0x4];
-    /* 78 */ s32 mUnk_78;
-    /* 7c */ u8 pad_7c[0x74];
-    /* f0 */ s32 mUnk_f0;
+    /* 0000 */ struct Unk0209fea8 mUnk_00;
+    /* 0068 */ s32 mUnk_68;
+    /* 006c */ s32 mUnk_6c;
+    /* 0070 */ s32 mUnk_70;
+    /* 0074 */ s32 mUnk_74;
+    /* 0078 */ s32 mUnk_78;
+    /* 007c */ s32 mUnk_7c[4];
+    /* 008c */ u16 mUnk_8c[50];
+    /* 00f0 */ s32 mUnk_f0;
+    /* 00f4 */ s32 pad_f4[1801];
+    /* 1d18 */ s32 mUnk_1d18;
 };
 
 struct Unk020a4fbcY {
@@ -33,5 +37,5 @@ extern struct Unk02145f98B data_0213e610;
 
 void func_020a4f9c(struct Unk020a4f9c *a0);
 void func_020a4fb8(void);
-void func_020a4fbc(struct Unk0209ff1cX *a0);
+void func_020a4fbc(struct Unk020a4f9c *a0);
 void func_020a5334(s32 a0, s32 a1);

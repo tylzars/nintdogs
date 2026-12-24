@@ -175,11 +175,11 @@ void func_021131b4(struct Unk021131b4X *a0, s32 *a1, s32 a2) {
     struct Unk021131b4Y *v1;
     struct Unk0215a070 *v2;
     s32 v3;
-    struct Unk021131b4Z *v4;
+    Vec3 *v4;
     struct Unk02111fc4 *v5;
-    struct Unk021131b4Z *v6;
+    Vec3 *v6;
     struct Unk02111fc4 *v7;
-    struct Unk021131b4Z *v8;
+    Vec3 *v8;
     struct Unk02111fc4 *v9;
 
     func_020a7924((struct Unk020a7924 *) a0, (s16) a2);
@@ -199,7 +199,7 @@ void func_021131b4(struct Unk021131b4X *a0, s32 *a1, s32 a2) {
                 if (v5) {
                     v2 = v5->mUnk_00;
                 }
-                v1->mUnk_04 = func_0208129c(v2, 9, (struct Unk0208129c *) v4);
+                v1->mUnk_04 = func_0208129c(v2, 9, v4);
                 break;
             case 0x6c:
                 v6 = &a0->mUnk_bc;
@@ -207,7 +207,7 @@ void func_021131b4(struct Unk021131b4X *a0, s32 *a1, s32 a2) {
                 if (v7) {
                     v2 = v7->mUnk_00;
                 }
-                v1->mUnk_04 = func_0208129c(v2, 0xa, (struct Unk0208129c *) v6);
+                v1->mUnk_04 = func_0208129c(v2, 0xa, v6);
                 break;
             case 0x6d:
                 v8 = &a0->mUnk_bc;
@@ -215,7 +215,7 @@ void func_021131b4(struct Unk021131b4X *a0, s32 *a1, s32 a2) {
                 if (v9) {
                     v2 = v9->mUnk_00;
                 }
-                v1->mUnk_04 = func_0208129c(v2, 8, (struct Unk0208129c *) v8);
+                v1->mUnk_04 = func_0208129c(v2, 8, v8);
                 break;
         }
     }

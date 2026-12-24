@@ -217,10 +217,10 @@ void func_021005d8(struct Unk020ffcb4 *a0) {
     }
     {
         struct Unk021005d8D b56 = {{7, 0, 0x13, 0xc, 0x19, 0x1e, 0x23, 0x2b, 0x30, 0x35, 0x3a, 0x3f, 0x44}};
-        struct Unk0209ff1cW b84 = {{0x49, {0}, 0x4c, 0x8a}};
+        struct Unk0209ff1cW b84 = {{0x49, 0, 0x4c, 0x8a}};
 
-        func_0209ff1c((struct Unk0209ff1cX *) a0->mUnk_2c, (s32(*)()) func_02100c38, &b84, b56.mUnk_00, 0xd, 5, 0x30,
-                      a0->mUnk_04, (s16) v2->mUnk_0c);
+        func_0209ff1c(&a0->mUnk_2c, (s32(*)()) func_02100c38, &b84, b56.mUnk_00, 0xd, 5, 0x30, a0->mUnk_04,
+                      (s16) v2->mUnk_0c);
     }
     func_02102df4(2, 0x18, -0xff, 0);
     func_02102df4(2, 0x52, -0xff, 0);
@@ -278,7 +278,7 @@ void func_020ffcb4(struct Unk020ffcb4 *a0) {
     v2 = &a0->mUnk_1c6c;
     switch (v1) {
         case 0:
-            func_0209fea8((struct Unk0209fea8 *) a0->mUnk_2c);
+            func_0209fea8(&a0->mUnk_2c);
             v3 = data_02159eb4;
             if (v3->mUnk_4000.mUnk_8b8 == 1) {
                 v9 = data_0214d624.mUnk_01;
@@ -346,11 +346,11 @@ void func_020ffcb4(struct Unk020ffcb4 *a0) {
             }
             v5 = a0->mUnk_10;
             if (v5 >= 0) {
-                a0->mUnk_0c = func_0209fe74((struct Unk0209fea8 *) a0->mUnk_2c, v5);
+                a0->mUnk_0c = func_0209fe74(&a0->mUnk_2c, v5);
                 if (a0->mUnk_0c < 0) {
                     return;
                 }
-                v8 = func_0209fe48((struct Unk0209fea8 *) a0->mUnk_2c, a0->mUnk_10);
+                v8 = func_0209fe48(&a0->mUnk_2c, a0->mUnk_10);
                 if (func_02100dd8(a0, v8) == 0) {
                     return;
                 }
@@ -359,21 +359,21 @@ void func_020ffcb4(struct Unk020ffcb4 *a0) {
                 func_02102df4(2, (u16) (v8 + data_0213164c[a0->mUnk_14]), 1, 1);
                 a0->mUnk_28 = 1;
                 func_020f9614(0);
-                v2->mUnk_0c = a0->mUnk_74;
+                v2->mUnk_0c = a0->mUnk_2c.mUnk_48;
                 return;
             }
             v6 = a0->mUnk_18;
             if (v6 < 0) {
                 return;
             }
-            a0->mUnk_0c = func_0209fe74((struct Unk0209fea8 *) a0->mUnk_2c, v6);
+            a0->mUnk_0c = func_0209fe74(&a0->mUnk_2c, v6);
             if (a0->mUnk_0c < 0) {
                 return;
             }
-            v7 = func_0209fe48((struct Unk0209fea8 *) a0->mUnk_2c, a0->mUnk_18);
+            v7 = func_0209fe48(&a0->mUnk_2c, a0->mUnk_18);
             func_0208ff8c(0x18);
             func_02103240(2, v7 + 0xc, func_02103268(2, 0x11));
-            v2->mUnk_0c = a0->mUnk_74;
+            v2->mUnk_0c = a0->mUnk_2c.mUnk_48;
             a0->mUnk_28 = 1;
             func_020f9614(0);
             return;
@@ -384,7 +384,7 @@ void func_020ffcb4(struct Unk020ffcb4 *a0) {
             }
             v10 = a0->mUnk_10;
             if (v10 >= 0) {
-                v13 = func_0209fe48((struct Unk0209fea8 *) a0->mUnk_2c, v10);
+                v13 = func_0209fe48(&a0->mUnk_2c, v10);
                 func_02102df4(2, (u16) (v13 + data_0213165c[a0->mUnk_14]), 0, 0);
                 func_02102df4(2, (u16) (v13 + data_02131654[a0->mUnk_14]), 0, 0);
                 func_02102df4(2, (u16) (v13 + data_0213164c[a0->mUnk_14]), 0, 0);
@@ -397,7 +397,7 @@ void func_020ffcb4(struct Unk020ffcb4 *a0) {
             if (v11 < 0) {
                 return;
             }
-            v12 = func_0209fe48((struct Unk0209fea8 *) a0->mUnk_2c, v11);
+            v12 = func_0209fe48(&a0->mUnk_2c, v11);
             func_02103240(2, v12 + 0xc, func_02103268(2, 0x12));
             a0->mUnk_08 = 0;
             a0->mUnk_28 = 2;
@@ -588,7 +588,7 @@ void func_020ffb1c(struct Unk020ffcb4 *a0) {
     s32 v2;
     s32 v3;
 
-    v1 = func_0209fe30((struct Unk0209dc18 *) a0->mUnk_2c);
+    v1 = func_0209fe30(&a0->mUnk_2c);
     v2 = -0x20 - v1 % 0x60;
     if (data_02159eb4->mUnk_ac == 3) {
         v2 = 0;
@@ -916,7 +916,7 @@ s32 func_020ff358(void) {
     if (v2) {
         return v2;
     }
-    NNS_FndRecordStateForFrmHeap((NNSFndHeapHandle) v1->mUnk_04, 0x434e535f);
+    NNS_FndRecordStateForFrmHeap(v1->mUnk_04, 0x434e535f);
     v3 = data_0215a028;
     v3->mUnk_00 = 1;
     return (s32) v3;
@@ -943,7 +943,7 @@ void func_020ff2b4(void) {
         v3++;
         v2++;
     } while (v3 < 0xa);
-    NNS_FndFreeByStateToFrmHeap((NNSFndHeapHandle) data_0215a028->mUnk_04, 0x434e535f);
+    NNS_FndFreeByStateToFrmHeap(data_0215a028->mUnk_04, 0x434e535f);
     data_0215a028->mUnk_00 = 0;
 }
 

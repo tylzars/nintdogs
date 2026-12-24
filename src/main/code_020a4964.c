@@ -6,6 +6,7 @@
 #include "code_0209b160.h"
 #include "code_0209dc90.h"
 #include "code_0209f9c0.h"
+#include "code_020a4f9c.h"
 #include "main/code_0209e17c.h"
 #include "main/code_020f8248.h"
 #include "main/code_020f8f04.h"
@@ -19,7 +20,7 @@ static inline void func_020a4964_inline(s16 a0) {
     }
 }
 
-void func_020a4964(struct Unk0209fea8 *a0) {
+void func_020a4964(struct Unk020a4f9c *a0) {
     s32 v1;
     s32 *v2;
     s32 v3;
@@ -108,7 +109,7 @@ void func_020a4964(struct Unk0209fea8 *a0) {
             a0->mUnk_f0 = 2;
             return;
         case 2:
-            func_0209fea8(a0);
+            func_0209fea8(&a0->mUnk_00);
             v23 = data_02159eb4;
             if (v23->mUnk_4000.mUnk_8b8 == 1) {
                 a0->mUnk_f0 = 5;
@@ -136,13 +137,13 @@ void func_020a4964(struct Unk0209fea8 *a0) {
                     break;
             }
             v25 = a0->mUnk_6c;
-            if (v25 >= 0 && func_0209fe74(a0, v25) >= 0) {
-                v26 = func_0209fe48(a0, a0->mUnk_6c);
+            if (v25 >= 0 && func_0209fe74(&a0->mUnk_00, v25) >= 0) {
+                v26 = func_0209fe48(&a0->mUnk_00, a0->mUnk_6c);
                 func_02102d24(2, (u16) (v26 + 6), 2);
                 func_02102df4(2, (u16) (v26 + 0xc), 2, 2);
                 func_02102df4(2, (u16) (u32) (v26 + 6), 2, 2);
                 func_0208ff8c(2);
-                *v2 = a0->mUnk_48;
+                *v2 = a0->mUnk_00.mUnk_48;
                 a0->mUnk_f0 = 3;
                 return;
             }
@@ -153,7 +154,7 @@ void func_020a4964(struct Unk0209fea8 *a0) {
             if (a0->mUnk_70 <= 0xa) {
                 return;
             }
-            v27 = func_0209fe48(a0, a0->mUnk_6c);
+            v27 = func_0209fe48(&a0->mUnk_00, a0->mUnk_6c);
             func_020f9614(0);
             func_02102d24(2, (u16) (v27 + 6), 1);
             func_02102df4(2, (u16) (v27 + 0xc), 0, 0);
@@ -209,7 +210,7 @@ void func_020a4964(struct Unk0209fea8 *a0) {
             }
             v39 = a0->mUnk_6c;
             if (v39 >= 0) {
-                func_020f88b8(a0->mUnk_8c[func_0209fe74(a0, v39)]);
+                func_020f88b8(a0->mUnk_8c[func_0209fe74(&a0->mUnk_00, v39)]);
                 return;
             }
             func_020f88f4();

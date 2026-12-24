@@ -91,7 +91,7 @@ void func_0211cf40(void) {
         }
         if (func_020dc3d4(v12, &data_0215a080->mUnk_1c, 0x1000) != 0) {
             func_02081174((s32) func_0211cf40_inline(), (s32) data_0215a080->mUnk_2c);
-            ((Vec3 *) &data_0215a080->mUnk_1c)->y = 0;
+            data_0215a080->mUnk_1c.y = 0;
             data_0215a080->mUnk_2c = func_0208129c(v2, 0x30, &data_0215a080->mUnk_1c);
             v16 = data_0215a080;
             v17 = v16->mUnk_2c;

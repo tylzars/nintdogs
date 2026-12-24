@@ -27,11 +27,11 @@
 
 u8 data_0213ddc0[20] = "/ht_shop_bg_00.NSCR";
 
-void func_0209dc18(struct Unk0209dc18 *a0) {
+void func_0209dc18(struct Unk0209ff1cX *a0) {
     s32 v1;
     s32 v2;
 
-    v1 = func_0209fe30(a0);
+    v1 = func_0209fe30(&a0->mUnk_00);
     v2 = -0x20 - v1 % 0x60;
     if (data_02159eb4->mUnk_ac == 3) {
         v2 = 0;

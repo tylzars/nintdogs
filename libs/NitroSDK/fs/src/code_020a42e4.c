@@ -1,4 +1,5 @@
 #include "code_020a42e4.h"
+#include "code_020a4f9c.h"
 #include "code_0200347c.h"
 #include "code_02005a68.h"
 #include "code_020073e4.h"
@@ -57,7 +58,7 @@ static inline void func_020a47d0_inline(vu16 *a0, s32 a1, BOOL a2) {
     *a0 = v1;
 }
 
-void func_020a47d0(struct Unk0209dc18 *a0) {
+void func_020a47d0(struct Unk020a4f9c *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -76,7 +77,7 @@ void func_020a47d0(struct Unk0209dc18 *a0) {
             v4 = a0->mUnk_78;
             G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 2, 4, v4, 0x10 - v4);
         } else {
-            v2 = func_0209fe30(a0) % 0x50;
+            v2 = func_0209fe30(&a0->mUnk_00) % 0x50;
             reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0xe000;
             reg_G2S_DB_BLDCNT = 0;
             v3 = -0x20 - v2;
@@ -125,9 +126,7 @@ void *func_020a4704(s32 a0) {
             }
             break;
         case 0x3000d:
-            v4 =
-                (void *) ((u8 *) func_02024104(v3, v2->mUnk_68[func_0209fe74((struct Unk0209fea8 *) v2, v2->mUnk_8c)]) +
-                          0x12);
+            v4 = (void *) ((u8 *) func_02024104(v3, v2->mUnk_68[func_0209fe74(&v2->mUnk_00, v2->mUnk_8c)]) + 0x12);
             break;
     }
     return v4;
@@ -221,12 +220,12 @@ void func_020a42e4(struct Unk020a42e4X *a0) {
     v16 = *(const u16 *) &data_0213e4dc[1];
     v17 = *(const u16 *) &data_0213e4dc[2];
     {
-        struct Unk0209ff1cW b28 = {{0, {0}, 0x4d, 0x95}};
+        struct Unk0209ff1cW b28 = {{0, 0, 0x4d, 0x95}};
 
         b20[0] = v15;
         b20[1] = v16;
         b20[2] = v17;
-        func_0209ff1c((struct Unk0209ff1cX *) a0, (s32(*)()) func_020a4680, &b28, b20, 3, 6, 0x28, a0->mUnk_88, v1[1]);
+        func_0209ff1c(&a0->mUnk_00, (s32(*)()) func_020a4680, &b28, b20, 3, 6, 0x28, a0->mUnk_88, v1[1]);
     }
     if (func_020449c4((s16) v1[0]) != 0) {
         v18 = 0;

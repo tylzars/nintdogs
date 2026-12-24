@@ -133,7 +133,7 @@ void func_02081e6c(struct Unk02081e6cZ *a0, struct Unk02083e9cB *a1, s32 a2) {
             }
             v13->mUnk_2e = v13->mUnk_2e + 1;
             if (v13->mUnk_2e > v13->mUnk_2c) {
-                func_02085b48((struct Unk02085b48Y *) &a0->mUnk_14, func_02085a98(&a1->mUnk_08, v13));
+                func_02085b48(&a0->mUnk_14, func_02085a98(&a1->mUnk_08, v13));
             }
             v13 = v20;
         } while (v13);
@@ -192,7 +192,7 @@ void func_02081e6c(struct Unk02081e6cZ *a0, struct Unk02083e9cB *a1, s32 a2) {
                 }
                 v36->mUnk_2e = v36->mUnk_2e + 1;
                 if (v36->mUnk_2e > v36->mUnk_2c) {
-                    func_02085b48((struct Unk02085b48Y *) &a0->mUnk_14, func_02085a98(&a1->mUnk_10, v36));
+                    func_02085b48(&a0->mUnk_14, func_02085a98(&a1->mUnk_10, v36));
                 }
                 v36 = v40;
             } while (v36);

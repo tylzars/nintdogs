@@ -243,7 +243,7 @@ void func_ov005_0216483c(struct Unk020a7470 *a0) {
             v9->x = 0;
             v9->y = 0;
             v9->z = 0;
-            v2->mUnk_20 = func_0208129c(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0x29, (struct Unk0208129c *) &b0);
+            v2->mUnk_20 = func_0208129c(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0x29, (Vec3 *) &b0);
             v2->mUnk_20->mUnk_14.mUnk_08 |= 2;
             v2->mUnk_1c = 0;
             return;

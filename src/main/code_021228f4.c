@@ -64,7 +64,7 @@ void func_02122d54(struct Unk021229f8 *a0) {
     struct Unk020cb9f8 *v38;
     struct Unk021229f8 *v46;
     struct Unk021229f8 *v47;
-    struct Unk020c6c18Z b72;
+    struct Unk02123cfc_108 b72;
     struct Unk02122d54B *b84[3] = {0};
     u16 b96[14];
     u16 b124[14];
@@ -127,7 +127,7 @@ void func_02122d54(struct Unk021229f8 *a0) {
             }
         }
     }
-    func_020ff5e8(2, 5, 0xa, (NNSG2dBinaryFileHeader *) b72.mUnk_00, (Unk02085d14 *) b72.mUnk_04, b72.mUnk_08, 0, 0);
+    func_020ff5e8(2, 5, 0xa, b72.mUnk_00, b72.mUnk_04, b72.mUnk_08, 0, 0);
     for (v17 = 0; v17 < 3; v17++) {
         if (b84[v17] != 0) {
             func_020c6a7c(func_020ff0ac(), b84[v17]->mUnk_00, b84[v17]->mUnk_02, &b152);
