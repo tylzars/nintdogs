@@ -5,6 +5,7 @@
 
 struct Unk020edc34;
 struct Unk020fbf44B;
+struct Unk02085ce8;
 struct Unk02103f64Z;
 struct Unk02104164Z;
 struct Unk021041e0Z;
@@ -87,7 +88,7 @@ struct Unkov001_0215c540 {
     /* c15c */ void *mUnk_c15c;
     /* c160 */ s32 mUnk_c160;
     /* c164 */ void *mUnk_c164;
-    /* c168 */ s32 mUnk_c168;
+    /* c168 */ struct Unk02085ce8 *mUnk_c168;
     /* c16c */ s32 *mUnk_c16c[14];
     /* c1a4 */ s32 mUnk_c1a4[14];
     /* c1dc */ s32 mUnk_c1dc;

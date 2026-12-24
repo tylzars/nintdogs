@@ -1,8 +1,10 @@
 #include "ov003/code_0216bda8.h"
+#include "ov003/code_02162568.h"
 #include "code_020073e4.h"
 #include "code_020080c8.h"
 #include "code_02008d74.h"
 #include "code_02009688.h"
+#include "code_02006724.h"
 #include "code_0200c0d8.h"
 #include "code_0200d7d0.h"
 #include "code_0200e3f4.h"
@@ -272,6 +274,25 @@ void func_ov003_0216c1dc(struct Unk02025bfc *a0) {
     a0->mUnk_152 = 0x12;
     func_0202674c(a0);
     func_02025640(a0);
+}
+
+void func_ov003_0216c0e8(struct Unk02025bfc *a0) {
+    struct Unkov003_021625f8X *v1;
+
+    a0->mUnk_152 = 0x12;
+    a0->mUnk_156 = 1;
+    a0->mUnk_98 = 1;
+    func_0202674c(a0);
+    func_02025ba0(a0);
+    a0->mUnk_948 = a0->mUnk_948 | 1;
+    v1 = func_0200c488(9, 0);
+    if (v1 == 0) {
+        return;
+    }
+    a0->mUnk_26c.mUnk_00.mUnk_00 = v1->mUnk_08;
+    a0->mUnk_278.mUnk_00.mUnk_00 = ((const s16 *) data_02124e64)[(v1->mUnk_04 >> 4) * 2] * 10 + v1->mUnk_08.mUnk_00;
+    a0->mUnk_278.mUnk_00.mUnk_04 = v1->mUnk_08.mUnk_04;
+    a0->mUnk_278.mUnk_00.mUnk_08 = ((const s16 *) data_02124e64)[(v1->mUnk_04 >> 4) * 2 + 1] * 10 + v1->mUnk_08.mUnk_08;
 }
 
 void func_ov003_0216c1a8(struct Unk02025bfc *a0) {

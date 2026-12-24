@@ -47,6 +47,7 @@ struct Unkov003_0216c940X {
 void func_ov003_0216bda8(struct Unk0200cf88 *a0);
 void func_ov003_0216bea0(struct Unk02025bfc *a0);
 void func_ov003_0216bfc4(struct Unk02025bfc *a0);
+void func_ov003_0216c0e8(struct Unk02025bfc *a0);
 void func_ov003_0216c1a8(struct Unk02025bfc *a0);
 void func_ov003_0216c1dc(struct Unk02025bfc *a0);
 void func_ov003_0216c204(struct Unk02025bfc *a0);
