@@ -14,7 +14,6 @@ struct Unk0202bbd4;
 struct Unk0202bbf0;
 struct Unk0202bc0c;
 struct Unk0202bc28;
-struct Unk0202bc7c;
 struct Unk0206ab00;
 
 struct Unk0202ba94B {
@@ -76,11 +75,6 @@ struct Unk0202bc28 {
     /* fa */ u16 mUnk_fa;
 };
 
-struct Unk0202bc7c {
-    /* 00 */ u8 pad_00[0xfa];
-    /* fa */ u16 mUnk_fa;
-};
-
 void func_0202ba94(struct Unk0202ba94 *a0);
 void func_0202bbd4(struct Unk0202bbd4 *a0);
 void func_0202bbf0(struct Unk0202bbf0 *a0);
@@ -88,7 +82,7 @@ void func_0202bc0c(struct Unk0202bc0c *a0);
 void func_0202bc28(struct Unk0202bc28 *a0);
 void func_0202bc44(struct Unk0200cf88 *a0);
 void func_0202bc60(struct Unk0200cf88 *a0);
-void func_0202bc7c(struct Unk0202bc7c *a0);
+void func_0202bc7c(struct Unk0200cf88 *a0);
 void func_0202bc98(struct Unk0200cf88 *a0);
 void func_0202bcb4(struct Unk0200cf88 *a0);
 void func_0202bcd0(struct Unk0200cf88 *a0);

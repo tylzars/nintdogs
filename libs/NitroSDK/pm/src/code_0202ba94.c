@@ -258,7 +258,7 @@ void func_0202bc98(struct Unk0200cf88 *a0) {
     a0->mUnk_fa = 0;
 }
 
-void func_0202bc7c(struct Unk0202bc7c *a0) {
+void func_0202bc7c(struct Unk0200cf88 *a0) {
     func_0204fb34(a0);
     a0->mUnk_fa = 0;
 }

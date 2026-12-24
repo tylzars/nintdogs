@@ -566,7 +566,9 @@ struct Unk02027f7c {
     /* 148 */ s16 mUnk_148;
     /* 14a */ u8 pad_14a[0x8];
     /* 152 */ s16 mUnk_152;
-    /* 154 */ s32 pad_154[20];
+    /* 154 */ s32 pad_154[14];
+    /* 18c */ struct Unk021399dc mUnk_18c;
+    /* 198 */ s32 pad_198[3];
     /* 1a4 */ struct Unk021399dc mUnk_1a4;
     /* 1b0 */ s32 pad_1b0[36];
     /* 240 */ s32 mUnk_240;
