@@ -5,14 +5,7 @@
 struct Unk0201e570;
 struct Unk02025bfc;
 struct Unk02026b58;
-struct Unkov003_0216ca10X;
 struct Unkov003_02187774;
-
-struct Unkov003_0216ca10X {
-    /* 00 */ s32 pad_00[37];
-    /* 94 */ s16 mUnk_94;
-    /* 96 */ s16 mUnk_96;
-};
 
 void func_ov003_0216ca10(struct Unk02026b58 *a0);
 void func_ov003_0216cae0(struct Unk02025bfc *a0);

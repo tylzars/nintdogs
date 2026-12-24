@@ -3,11 +3,7 @@
 #include "types.h"
 
 struct Unk02025bfc;
-struct Unkov003_02162194Z;
-
-struct Unkov003_02162194Z {
-    /* 0 */ s32 mUnk_00[3];
-};
+struct Unk02025d80;
 
 void func_ov003_02161888(struct Unk02025bfc *a0);
 void func_ov003_02161948(struct Unk02025bfc *a0);
@@ -23,7 +19,7 @@ void func_ov003_02162008(struct Unk02025bfc *a0);
 void func_ov003_021620c8(struct Unk02025bfc *a0);
 void func_ov003_021620f0(struct Unk02025bfc *a0);
 void func_ov003_02162144(struct Unk02025bfc *a0);
-void func_ov003_02162194(void *a0);
+void func_ov003_02162194(struct Unk02025d80 *a0);
 void func_ov003_021622b4(struct Unk02025bfc *a0);
 void func_ov003_02162314(struct Unk02025bfc *a0);
 void func_ov003_02162374(struct Unk02025bfc *a0);

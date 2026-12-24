@@ -9,11 +9,12 @@
 #include "code_0202cde8.h"
 #include "code_0202dabc.h"
 #include "code_0208fda4.h"
+#include "ov003/code_0215b7e4.h"
 
 void func_ov003_02160ac4(struct Unk02025bfc *a0) {
     s32 v1;
-    struct Unkov003_02160ac4Z *v2;
-    struct Unkov003_02160ac4Z b4;
+    struct Unkov003_0215bbe8Z *v2;
+    struct Unkov003_0215bbe8Z b4;
 
     a0->mUnk_152 = 0x4e;
     a0->mUnk_154 = 0x43;
@@ -39,8 +40,8 @@ void func_ov003_02160ac4(struct Unk02025bfc *a0) {
 
 void func_ov003_0216093c(struct Unk02025bfc *a0) {
     s32 v1;
-    struct Unkov003_0216093cZ *v2;
-    struct Unkov003_0216093cZ b4;
+    struct Unkov003_0215bbe8Z *v2;
+    struct Unkov003_0215bbe8Z b4;
 
     a0->mUnk_152 = 0x1ea;
     a0->mUnk_97 = 4;
@@ -65,8 +66,8 @@ void func_ov003_0216093c(struct Unk02025bfc *a0) {
 
 void func_ov003_021607b4(struct Unk02025bfc *a0) {
     s32 v1;
-    struct Unkov003_021607b4Z *v2;
-    struct Unkov003_021607b4Z b4;
+    struct Unkov003_0215bbe8Z *v2;
+    struct Unkov003_0215bbe8Z b4;
 
     a0->mUnk_152 = 0x1eb;
     a0->mUnk_97 = 4;
@@ -91,8 +92,8 @@ void func_ov003_021607b4(struct Unk02025bfc *a0) {
 
 void func_ov003_02160628(struct Unk02025bfc *a0) {
     s32 v1;
-    struct Unkov003_02160628Z *v2;
-    struct Unkov003_02160628Z b4;
+    struct Unkov003_0215bbe8Z *v2;
+    struct Unkov003_0215bbe8Z b4;
 
     a0->mUnk_152 = 0x6a;
     a0->mUnk_154 = 0x45;
@@ -118,8 +119,8 @@ void func_ov003_02160628(struct Unk02025bfc *a0) {
 
 void func_ov003_0216049c(struct Unk02025bfc *a0) {
     s32 v1;
-    struct Unkov003_0216049cZ *v2;
-    struct Unkov003_0216049cZ b4;
+    struct Unkov003_0215bbe8Z *v2;
+    struct Unkov003_0215bbe8Z b4;
 
     a0->mUnk_152 = 0x6b;
     a0->mUnk_154 = 0x46;
@@ -145,8 +146,8 @@ void func_ov003_0216049c(struct Unk02025bfc *a0) {
 
 void func_ov003_02160310(struct Unk02025bfc *a0) {
     s32 v1;
-    struct Unkov003_02160310Z *v2;
-    struct Unkov003_02160310Z b4;
+    struct Unkov003_0215bbe8Z *v2;
+    struct Unkov003_0215bbe8Z b4;
 
     a0->mUnk_152 = 0x6c;
     a0->mUnk_154 = 0x45;
@@ -172,8 +173,8 @@ void func_ov003_02160310(struct Unk02025bfc *a0) {
 
 void func_ov003_02160184(struct Unk02025bfc *a0) {
     s32 v1;
-    struct Unkov003_02160184Z *v2;
-    struct Unkov003_02160184Z b4;
+    struct Unkov003_0215bbe8Z *v2;
+    struct Unkov003_0215bbe8Z b4;
 
     a0->mUnk_152 = 0x6d;
     a0->mUnk_154 = 0x46;
@@ -199,8 +200,8 @@ void func_ov003_02160184(struct Unk02025bfc *a0) {
 
 void func_ov003_02160000(struct Unk02025bfc *a0) {
     s32 v1;
-    struct Unkov003_02160000Z *v2;
-    struct Unkov003_02160000Z b4;
+    struct Unkov003_0215bbe8Z *v2;
+    struct Unkov003_0215bbe8Z b4;
 
     a0->mUnk_152 = 0x1ec;
     a0->mUnk_97 = 4;

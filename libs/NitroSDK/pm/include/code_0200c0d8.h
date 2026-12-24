@@ -305,7 +305,7 @@ struct Unk0200cf88 {
     /* 464 */ s32 mUnk_464;
     /* 468 */ s32 mUnk_468;
     /* 46c */ s32 mUnk_46c;
-    /* 470 */ s32 pad_470[1];
+    /* 470 */ s32 mUnk_470;
     /* 474 */ s32 mUnk_474;
     /* 478 */ s32 mUnk_478;
     /* 47c */ s32 mUnk_47c;
@@ -314,7 +314,8 @@ struct Unk0200cf88 {
     /* 488 */ s32 mUnk_488;
     /* 48c */ s32 mUnk_48c;
     /* 490 */ struct Unk021399dc mUnk_490;
-    /* 49c */ s32 pad_49c[280];
+    /* 49c */ s32 pad_49c[259];
+    /* 8a8 */ struct Unk021399dc mUnk_8a8[7];
     /* 8fc */ struct Unk02013be8 *mUnk_8fc[7];
     /* 918 */ s32 mUnk_918;
     /* 91c */ s32 pad_91c[2];

@@ -16,6 +16,7 @@
 #include "code_02037a8c.h"
 #include "code_0203b0ac.h"
 #include "code_02044898.h"
+#include "ov003/code_0216bda8.h"
 
 void func_ov003_0216d68c(struct Unk02025bfc *a0) {
     a0->mUnk_152 = 0;
@@ -376,14 +377,14 @@ void func_ov003_0216cae0(struct Unk02025bfc *a0) {
 
 // non-matching: order: 23 words differ (first +0x38)
 void func_ov003_0216ca10(struct Unk02026b58 *a0) {
-    struct Unkov003_0216ca10X *v1;
+    struct Unkov003_0216c940X *v1;
     s32 v2;
 
     a0->mUnk_152 = 0x152;
     func_02026b58(a0);
     func_0203b458(a0);
     func_02025ad0((struct Unk02025bfc *) a0);
-    v1 = (struct Unkov003_0216ca10X *) func_020361ac((struct Unk02027f7c *) a0);
+    v1 = (struct Unkov003_0216c940X *) func_020361ac((struct Unk02027f7c *) a0);
     if (!v1 || v1->mUnk_96 != 0) {
         if (func_02027f68(a0, 4) <= 0x3e8) {
             return;

@@ -35,7 +35,7 @@ void func_ov003_021766d8(struct Unk0200cf88 *a0) {
 }
 
 // non-matching: size: 36 bytes larger (0x3a4 vs 0x380); 118 words differ (first +0x8)
-void func_ov003_02176358(struct Unkov003_02176358 *a0) {
+void func_ov003_02176358(struct Unk0200cf88 *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -66,10 +66,11 @@ void func_ov003_02176358(struct Unkov003_02176358 *a0) {
     v4 = 0x3c;
     v5 = func_02028120((struct Unk02027b28 *) a0);
     v6 = &b44;
-    func_01ff832c((s32) (((s64) v5 * 0x1338 + 0x800) >> 12), (Vec3 *) v6, (Vec3 *) a0->mUnk_2dc, (Vec3 *) v6);
+    func_01ff832c((s32) (((s64) v5 * 0x1338 + 0x800) >> 12), (Vec3 *) v6, (Vec3 *) &a0->mUnk_2dc, (Vec3 *) v6);
     func_020dc53c(data_0214da80, &b32, &b44);
     v7 = func_02028120((struct Unk02027b28 *) a0);
-    b32.mUnk_00.mUnk_04 = b32.mUnk_00.mUnk_04 + (s32) (((s64) v7 * 0x802 + 0x800) >> 12);
+    b32.mUnk_00.mUnk_00.mUnk_00.mUnk_04 =
+        b32.mUnk_00.mUnk_00.mUnk_00.mUnk_04 + (s32) (((s64) v7 * 0x802 + 0x800) >> 12);
     VEC_Subtract((Vec3 *) (&a0->mUnk_278), (Vec3 *) (&b32), (Vec3 *) (&b44));
     if (a0->mUnk_a1 == 0) {
         v8 = b44.mUnk_00;
@@ -100,7 +101,7 @@ void func_ov003_02176358(struct Unkov003_02176358 *a0) {
             v13 = func_02028120((struct Unk02027b28 *) a0);
             v14 = func_02028120((struct Unk02027b28 *) a0);
             v15 = (s32) (((s64) v14 * v13 + 0x800) >> 12);
-            if (func_020dc448((struct Unk020dc448 *) data_0214da80, a0->mUnk_2dc,
+            if (func_020dc448((struct Unk020dc448 *) data_0214da80, &a0->mUnk_2dc,
                               (s32) (((s64) v15 * 0x1806 + 0x800) >> 12)) != 0) {
                 a0->mUnk_93 = 0x10;
                 v3 = 1;
@@ -124,7 +125,7 @@ void func_ov003_02176358(struct Unkov003_02176358 *a0) {
             v16 = 1;
         }
     }
-    func_ov003_02177c58((struct Unk0200cf88 *) a0, 0, 0x1f8, 1, 0, 1, v3, v16, 0, 0, 3, 0);
+    func_ov003_02177c58(a0, 0, 0x1f8, 1, 0, 1, v3, v16, 0, 0, 3, 0);
     if (a0->mUnk_93 == 0x10) {
         a0->mUnk_b9 = 1;
     } else {
@@ -249,7 +250,7 @@ void func_ov003_02175d98(struct Unk02024f08 *a0) {
     s32 v10;
 
     v1 = 0;
-    func_ov003_02177a60((struct Unkov003_02177a60 *) a0);
+    func_ov003_02177a60((struct Unk0200cf88 *) a0);
     v2 = a0->mUnk_152;
     switch (v2) {
         case 0x168:

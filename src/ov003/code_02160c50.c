@@ -13,6 +13,7 @@
 #include "code_02080f80.h"
 #include "code_0208cc84.h"
 #include "code_0208fda4.h"
+#include "ov003/code_0215b7e4.h"
 #include "ov003/code_0215c368.h"
 
 // non-matching: size: 8 bytes larger (0xc8 vs 0xc0); 18 words differ (first +0x34)
@@ -35,7 +36,7 @@ void func_ov003_021617c8(struct Unk02025bfc *a0) {
     if (v2) {
         v2 = v2->mUnk_00.mUnk_00;
     }
-    v3 = (s32(*)())((s32 *) data_02138510)[v1];
+    v3 = data_02138510[v1];
     if (!v2) {
         v2 = 0;
     }
@@ -45,7 +46,7 @@ void func_ov003_021617c8(struct Unk02025bfc *a0) {
     if (v5) {
         v5 = v5->mUnk_00.mUnk_00;
     }
-    v6 = (s32(*)())((s32 *) data_021384a4)[v4];
+    v6 = data_021384a4[v4];
     if (!v5) {
         v5 = 0;
     }
@@ -74,7 +75,7 @@ void func_ov003_02161708(struct Unk02025bfc *a0) {
     if (v2) {
         v2 = v2->mUnk_00.mUnk_00;
     }
-    v3 = (s32(*)())((s32 *) data_02138510)[v1];
+    v3 = data_02138510[v1];
     if (!v2) {
         v2 = 0;
     }
@@ -84,7 +85,7 @@ void func_ov003_02161708(struct Unk02025bfc *a0) {
     if (v5) {
         v5 = v5->mUnk_00.mUnk_00;
     }
-    v6 = (s32(*)())((s32 *) data_021384a4)[v4];
+    v6 = data_021384a4[v4];
     if (!v5) {
         v5 = 0;
     }
@@ -112,7 +113,7 @@ void func_ov003_0216164c(struct Unk02025bfc *a0) {
     if (v2) {
         v2 = v2->mUnk_00.mUnk_00;
     }
-    v3 = (s32(*)())((s32 *) data_02138510)[v1];
+    v3 = data_02138510[v1];
     if (!v2) {
         v2 = 0;
     }
@@ -122,7 +123,7 @@ void func_ov003_0216164c(struct Unk02025bfc *a0) {
     if (v5) {
         v5 = v5->mUnk_00.mUnk_00;
     }
-    v6 = (s32(*)())((s32 *) data_021384a4)[v4];
+    v6 = data_021384a4[v4];
     if (!v5) {
         v5 = 0;
     }
@@ -150,7 +151,7 @@ void func_ov003_02161594(struct Unk02025bfc *a0) {
     if (v2) {
         v2 = v2->mUnk_00.mUnk_00;
     }
-    v3 = (s32(*)())((s32 *) data_02138510)[v1];
+    v3 = data_02138510[v1];
     if (!v2) {
         v2 = 0;
     }
@@ -160,7 +161,7 @@ void func_ov003_02161594(struct Unk02025bfc *a0) {
     if (v5) {
         v5 = v5->mUnk_00.mUnk_00;
     }
-    v6 = (s32(*)())((s32 *) data_021384a4)[v4];
+    v6 = data_021384a4[v4];
     if (!v5) {
         v5 = 0;
     }
@@ -171,8 +172,8 @@ void func_ov003_02161594(struct Unk02025bfc *a0) {
 
 void func_ov003_02161408(struct Unk02025bfc *a0) {
     s32 v1;
-    struct Unkov003_02161408Z *v2;
-    struct Unkov003_02161408Z b4;
+    struct Unkov003_0215bbe8Z *v2;
+    struct Unkov003_0215bbe8Z b4;
 
     a0->mUnk_152 = 0;
     a0->mUnk_154 = 0x43;
@@ -198,8 +199,8 @@ void func_ov003_02161408(struct Unk02025bfc *a0) {
 
 void func_ov003_02161280(struct Unk02025bfc *a0) {
     s32 v1;
-    struct Unkov003_02161280Z *v2;
-    struct Unkov003_02161280Z b4;
+    struct Unkov003_0215bbe8Z *v2;
+    struct Unkov003_0215bbe8Z b4;
 
     a0->mUnk_152 = 0x1e9;
     a0->mUnk_97 = 4;
@@ -224,8 +225,8 @@ void func_ov003_02161280(struct Unk02025bfc *a0) {
 
 void func_ov003_021610f4(struct Unk02025bfc *a0) {
     s32 v1;
-    struct Unkov003_021610f4Z *v2;
-    struct Unkov003_021610f4Z b4;
+    struct Unkov003_0215bbe8Z *v2;
+    struct Unkov003_0215bbe8Z b4;
 
     a0->mUnk_152 = 0x28;
     a0->mUnk_154 = 0x44;
@@ -251,8 +252,8 @@ void func_ov003_021610f4(struct Unk02025bfc *a0) {
 
 void func_ov003_02160f68(struct Unk02025bfc *a0) {
     s32 v1;
-    struct Unkov003_02160f68Z *v2;
-    struct Unkov003_02160f68Z b4;
+    struct Unkov003_0215bbe8Z *v2;
+    struct Unkov003_0215bbe8Z b4;
 
     a0->mUnk_152 = 0x29;
     a0->mUnk_154 = 0x44;
@@ -278,8 +279,8 @@ void func_ov003_02160f68(struct Unk02025bfc *a0) {
 
 void func_ov003_02160ddc(struct Unk02025bfc *a0) {
     s32 v1;
-    struct Unkov003_02160ddcZ *v2;
-    struct Unkov003_02160ddcZ b4;
+    struct Unkov003_0215bbe8Z *v2;
+    struct Unkov003_0215bbe8Z b4;
 
     a0->mUnk_152 = 0x4c;
     a0->mUnk_154 = 0x43;
@@ -305,8 +306,8 @@ void func_ov003_02160ddc(struct Unk02025bfc *a0) {
 
 void func_ov003_02160c50(struct Unk02025bfc *a0) {
     s32 v1;
-    struct Unkov003_02160c50Z *v2;
-    struct Unkov003_02160c50Z b4;
+    struct Unkov003_0215bbe8Z *v2;
+    struct Unkov003_0215bbe8Z b4;
 
     a0->mUnk_152 = 0x4d;
     a0->mUnk_154 = 0x43;

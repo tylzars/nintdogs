@@ -115,56 +115,56 @@ void func_ov003_0216e074(struct Unk02025bfc *a0) {
     func_02025ba0(a0);
 }
 
-void func_ov003_0216e028(struct Unk020258ac *a0) {
+void func_ov003_0216e028(struct Unk02025bfc *a0) {
     s32 v1;
 
     a0->mUnk_152 = 0x11;
     a0->mUnk_156 = 1;
     a0->mUnk_98 = 1;
-    func_020266e8((struct Unk02025bfc *) a0);
-    func_02025ba0((struct Unk02025bfc *) a0);
+    func_020266e8(a0);
+    func_02025ba0(a0);
     v1 = a0->mUnk_948 | 1;
     a0->mUnk_948 = v1;
-    func_02036b54(a0, v1);
+    func_02036b54((struct Unk020258ac *) a0, v1);
 }
 
-void func_ov003_0216dfdc(struct Unk020258ac *a0) {
+void func_ov003_0216dfdc(struct Unk02025bfc *a0) {
     s32 v1;
 
     a0->mUnk_152 = 0x12;
     a0->mUnk_156 = 1;
     a0->mUnk_98 = 1;
-    func_0202674c((struct Unk02025bfc *) a0);
-    func_02025ba0((struct Unk02025bfc *) a0);
+    func_0202674c(a0);
+    func_02025ba0(a0);
     v1 = a0->mUnk_948 | 1;
     a0->mUnk_948 = v1;
-    func_02036b54(a0, v1);
+    func_02036b54((struct Unk020258ac *) a0, v1);
 }
 
-void func_ov003_0216df90(struct Unk020258ac *a0) {
+void func_ov003_0216df90(struct Unk02025bfc *a0) {
     s32 v1;
 
     a0->mUnk_152 = 0x13;
     a0->mUnk_156 = 1;
     a0->mUnk_98 = 1;
-    func_02026a9c((struct Unk02025bfc *) a0);
-    func_02025ba0((struct Unk02025bfc *) a0);
+    func_02026a9c(a0);
+    func_02025ba0(a0);
     v1 = a0->mUnk_948 | 1;
     a0->mUnk_948 = v1;
-    func_02036b54(a0, v1);
+    func_02036b54((struct Unk020258ac *) a0, v1);
 }
 
-void func_ov003_0216df40(struct Unk020258ac *a0) {
+void func_ov003_0216df40(struct Unk02025bfc *a0) {
     s32 v1;
 
-    a0->mUnk_152 = func_02037fb8((struct Unk02025bfc *) a0);
+    a0->mUnk_152 = func_02037fb8(a0);
     a0->mUnk_156 = 1;
     a0->mUnk_98 = 1;
-    func_02026984((struct Unk02025bfc *) a0);
-    func_02025ba0((struct Unk02025bfc *) a0);
+    func_02026984(a0);
+    func_02025ba0(a0);
     v1 = a0->mUnk_948 | 1;
     a0->mUnk_948 = v1;
-    func_02036b54(a0, v1);
+    func_02036b54((struct Unk020258ac *) a0, v1);
 }
 
 void func_ov003_0216dee4(struct Unk020258ac *a0) {

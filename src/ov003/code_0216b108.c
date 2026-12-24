@@ -12,7 +12,7 @@
 #include "itcm/code_01ff8058.h"
 
 // non-matching: frame, regs, order: 39 words differ (first +0x0)
-void func_ov003_0216bcb0(s32 a0) {
+void func_ov003_0216bcb0(struct Unk0200cf88 *a0) {
     struct Unk0214da84 *v1;
     s32 v2;
     struct Unk0214da84 *v3;
@@ -51,9 +51,9 @@ void func_ov003_0216bcb0(s32 a0) {
     b12.mUnk_04 = v10;
     b12.mUnk_08 = v11;
     func_02039128((struct Unk02024f08 *) a0);
-    func_01ff832c(v5 * 0xfffffe66, (Vec3 *) &b0, (Vec3 *) (a0 + 0x2a0), (Vec3 *) (a0 + 0x278));
-    v12 = (void *) (a0 + 0x278);
-    func_01ff832c(0xffff0fc4, (Vec3 *) &b12, (Vec3 *) v12, (Vec3 *) v12);
+    func_01ff832c(v5 * 0xfffffe66, (Vec3 *) &b0, (Vec3 *) &a0->mUnk_2a0, (Vec3 *) &a0->mUnk_278);
+    v12 = (void *) &a0->mUnk_278;
+    func_01ff832c(0xffff0fc4, (Vec3 *) &b12, v12, v12);
 }
 
 // non-matching: order: 6 words differ (first +0x54)
