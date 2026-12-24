@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_02120a10.h"
 
 struct Unk020edc34;
 struct Unk0212166c;
@@ -43,9 +44,9 @@ extern u8 data_0214ba74[];
 extern u8 data_0214ba8c[];
 extern u8 data_0214ba90[];
 
-void func_0212101c(s32 a0);
+void func_0212101c(struct Unk02120a10 *a0);
 void func_02121328(u32 a0, u8 *a1, s8 *a2);
-void func_02121430(s32 a0);
+void func_02121430(struct Unk02120a10 *a0);
 struct Unk020edc34 *func_02121608(void);
 void func_02121624(void);
 void func_02121628(void);
@@ -55,7 +56,7 @@ void func_02121668(void);
 void func_0212166c(struct Unk0212166c *a0);
 void func_02121724(void);
 void func_02121728(void);
-void func_0212172c(s32 a0);
+void func_0212172c(struct Unk02120a10 *a0);
 struct Unk020edc34 *func_02121b24(void);
 void func_02121b40(void);
 void func_02121b44(void);

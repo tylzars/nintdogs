@@ -51,7 +51,7 @@ u16 *func_0210a4f4(s32 a0, s32 a1) {
     v4 = v2 + 0x20;
     v5 = -1;
     do {
-        v6 = *(u16 *) ((u8 *) v4);
+        v6 = *(u16 *) v4;
         if ((v6 & 1) != 0 && (v6 & 2) != 0) {
             v5 = v3;
             break;
@@ -74,7 +74,7 @@ u16 *func_0210a4f4(s32 a0, s32 a1) {
             break;
         case 0x30005:
             v1 = 0;
-            v8 = (struct Unk020cb9f8 *) (*(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_02159e30) + 4));
+            v8 = data_02159e30->mUnk_04[0];
             v9 = func_020280f0(func_01ffdb08(*(s16 *) ((u8 *) v2 + 0xe)));
             switch (v9) {
                 case 0:
@@ -98,8 +98,8 @@ u16 *func_0210a4f4(s32 a0, s32 a1) {
             v1 = func_020cac38(*(u16 *) ((u8 *) func_0202816c(v10)));
             break;
         case 0x3000e:
-            v11 = *(s32 *) ((u8 *) &data_02147960);
-            v12 = (struct Unk020cb9f8 *) (*(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_02159e30) + 4));
+            v11 = data_02147960;
+            v12 = data_02159e30->mUnk_04[0];
             v1 = 0;
             switch (v11) {
                 case 0:
@@ -117,20 +117,17 @@ u16 *func_0210a4f4(s32 a0, s32 a1) {
             v1 = func_0210a7a4();
             break;
         case 0x30013:
-            func_020ecffc(*(s32 *) ((u8 *) &data_02147958), (struct Unk020ecffc *) ((s32) data_0215a038));
+            func_020ecffc(data_02147958, (struct Unk020ecffc *) ((s32) data_0215a038));
             v1 = (u16 *) ((s32) data_0215a038);
             break;
         case 0x30000:
             if (a1 == 1) {
-                v13 = (struct Unk020cb9f8 *) (*(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_02159e30) + 0x38));
-                v1 = func_020cbbe8(v13,
-                                   *(s32 *) ((u8 *) data_02131354 +
-                                             (s16) *
-                                                 (s16 *) ((u8 *) func_020ce154(
-                                                     *(s16 *) ((u8 *) *(s32 *) ((u8 *) &data_02159e80) + 4))) *
-                                                 (s16) 0xc +
-                                             8),
-                                   (u16 *) 1);
+                v13 = data_02159e30->mUnk_38;
+                v1 = func_020cbbe8(
+                    v13,
+                    *(s32 *) ((u8 *) data_02131354 +
+                              (s16) * (s16 *) ((u8 *) func_020ce154(data_02159e80->mUnk_04[0])) * (s16) 0xc + 8),
+                    (u16 *) 1);
             }
             break;
     }

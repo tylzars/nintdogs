@@ -107,9 +107,9 @@ struct Unk02159e30B {
     /* 04 */ struct Unk020cb9f8 *mUnk_04[2];
     /* 0c */ struct Unk020cb9f8 *mUnk_0c;
     /* 10 */ struct Unk020cb9f8 *mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
+    /* 14 */ struct Unk020cb9f8 *mUnk_14;
+    /* 18 */ struct Unk020cb9f8 *mUnk_18;
+    /* 1c */ struct Unk020cb9f8 *mUnk_1c;
     /* 20 */ struct Unk020cb9f8 *mUnk_20;
     /* 24 */ struct Unk020cb9f8 *mUnk_24;
     /* 28 */ struct Unk020cb9f8 *mUnk_28;

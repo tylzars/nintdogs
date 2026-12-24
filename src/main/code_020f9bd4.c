@@ -312,18 +312,18 @@ void func_020f9c6c(void) {
 void func_020f9bd4(s32 a0) {
     s32 v1;
 
-    v1 = *(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_02159eb4) + 0xb8);
+    v1 = data_02159eb4->mUnk_b8;
     if (v1 != 2 && v1 != 0x25) {
         return;
     }
     if (a0 == 0) {
-        if (*(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_0215a008)) != 0xd) {
+        if (data_0215a008->mUnk_00 != 0xd) {
             return;
         }
         func_020fb008();
         return;
     }
-    if (*(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_0215a008)) == 0xd) {
+    if (data_0215a008->mUnk_00 == 0xd) {
         return;
     }
     func_020fb044(0xd);

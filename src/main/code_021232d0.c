@@ -369,9 +369,9 @@ struct Unk020edc34 *func_0212356c(void) {
     return v1;
 }
 
-// non-matching: size, frame: 60 bytes larger (0x2d8 vs 0x29c); 103 words differ (first +0x4)
+// non-matching: size, frame: 60 bytes larger (0x2cc vs 0x29c); 99 words differ (first +0x4)
 s32 func_021232d0(struct Unk021229f8 *a0) {
-    s32 v1;
+    u8 *v1;
     s32 v2;
     s32 v3;
     s32 v4;
@@ -379,63 +379,63 @@ s32 func_021232d0(struct Unk021229f8 *a0) {
     s32 v6;
     s32 v7;
     s32 v8;
-    s32 v9;
+    u8 *v9;
     s32 v10;
     s32 v11;
     s32 v12;
     s32 v13;
-    s32 v14;
+    u8 *v14;
     s32 v15;
     s32 v16;
     s32 v17;
     s32 v18;
     s32 v19;
 
-    v1 = (s32) data_02131a68;
-    v2 = (s32) func_020cd9cc(*(s16 *) ((u8 *) a0 + 0x1ca8));
+    v1 = data_02131a68;
+    v2 = (s32) func_020cd9cc(a0->mUnk_1ca8);
     v3 = 0;
     v4 = 0;
     v5 = 0;
     do {
-        v6 = *(s32 *) ((u8 *) a0);
+        v6 = a0->mUnk_00;
         if (v6 != 0 && v6 != 4) {
-            func_02102c14(2, *(u8 *) ((u8 *) v1), 1);
-            func_02102ecc(2, *(u8 *) ((u8 *) v1), *(s32 *) ((u8 *) a0 + 0x14) << 4 >> 0x10, v5);
+            func_02102c14(2, *v1, 1);
+            func_02102ecc(2, *v1, a0->mUnk_14 << 4 >> 0x10, v5);
         } else {
-            func_02102c14(2, *(u8 *) ((u8 *) v1), v4);
+            func_02102c14(2, *v1, v4);
         }
         v3++;
         v1++;
     } while (v3 < 0x16);
-    v7 = *(s32 *) ((u8 *) a0);
+    v7 = a0->mUnk_00;
     if (v7 != 0 && v7 != 4) {
-        func_02102c14(2, *(u8 *) ((u8 *) data_02131a58), 1);
-        func_02102ecc(2, *(u8 *) ((u8 *) data_02131a58), *(s32 *) ((u8 *) a0 + 0x20) << 4 >> 0x10, 0);
+        func_02102c14(2, *data_02131a58, 1);
+        func_02102ecc(2, *data_02131a58, a0->mUnk_20 << 4 >> 0x10, 0);
     } else {
-        func_02102c14(2, *(u8 *) ((u8 *) data_02131a58), 0);
+        func_02102c14(2, *data_02131a58, 0);
     }
     v8 = 0;
-    v9 = (s32) data_02131a5c;
+    v9 = data_02131a5c;
     v10 = 0;
     do {
-        func_02102c14(2, *(u8 *) ((u8 *) v9), v8);
-        v11 = *(u8 *) ((u8 *) data_02131a60 + (v10 << 1));
+        func_02102c14(2, *v9, v8);
+        v11 = *(u8 *) (data_02131a60 + (v10 << 1));
         func_02102c14(2, v11, v8);
-        v12 = *(u8 *) ((u8 *) data_02131a60 + (v10 << 1) + 1);
+        v12 = *(u8 *) (data_02131a60 + (v10 << 1) + 1);
         func_02102c14(2, v12, v8);
-        func_02102ecc(2, v11, *(s32 *) ((u8 *) a0 + 0x14) << 4 >> 0x10, v8);
-        func_02102ecc(2, v12, *(s32 *) ((u8 *) a0 + 0x14) << 4 >> 0x10, v8);
+        func_02102ecc(2, v11, a0->mUnk_14 << 4 >> 0x10, v8);
+        func_02102ecc(2, v12, a0->mUnk_14 << 4 >> 0x10, v8);
         v10++;
         v9++;
     } while (v10 < 3);
-    v13 = *(s32 *) ((u8 *) a0);
+    v13 = a0->mUnk_00;
     if (v13 == 0) {
         return v13;
     }
     if (v13 == 4) {
         return v13;
     }
-    v14 = (s32) data_02131a5c;
+    v14 = data_02131a5c;
     v15 = 0;
     v16 = 0;
     v17 = 0;
@@ -443,14 +443,14 @@ s32 func_021232d0(struct Unk021229f8 *a0) {
     do {
         v19 = 0xffff;
         if (*(u16 *) ((u8 *) v2 + 0x68) != v19) {
-            func_02102c14(2, *(u8 *) ((u8 *) v14), 1);
-            func_02102ecc(2, *(u8 *) ((u8 *) v14), *(s32 *) ((u8 *) a0 + 0x14) << 4 >> 0x10, v16);
+            func_02102c14(2, *v14, 1);
+            func_02102ecc(2, *v14, a0->mUnk_14 << 4 >> 0x10, v16);
             if (*(u8 *) ((u8 *) v2 + 0x6b) == 0) {
-                func_02102c14(2, *(u8 *) ((u8 *) data_02131a60 + (v8 << 1)), 1);
-                v19 = func_02102c14(2, *(u8 *) ((u8 *) data_02131a60 + (v8 << 1) + 1), v18);
+                func_02102c14(2, *(u8 *) (data_02131a60 + (v8 << 1)), 1);
+                v19 = func_02102c14(2, *(u8 *) (data_02131a60 + (v8 << 1) + 1), v18);
             } else {
-                func_02102c14(2, *(u8 *) ((u8 *) data_02131a60 + (v8 << 1)), v17);
-                v19 = func_02102c14(2, *(u8 *) ((u8 *) data_02131a60 + (v8 << 1) + 1), 1);
+                func_02102c14(2, *(u8 *) (data_02131a60 + (v8 << 1)), v17);
+                v19 = func_02102c14(2, *(u8 *) (data_02131a60 + (v8 << 1) + 1), 1);
             }
             v14++;
             v8++;

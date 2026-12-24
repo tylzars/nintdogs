@@ -371,7 +371,6 @@ void func_02114528(struct Unk021249c8 *a0) {
     func_020a7460(a0);
 }
 
-// non-matching: size, frame: 12 bytes larger (0x14c vs 0x140); 53 words differ (first +0x0)
 void func_021143e8(void *a0) {
     s32 v1;
     s32 v2;
@@ -380,11 +379,11 @@ void func_021143e8(void *a0) {
     s32 v5;
     void *v6;
     void *v7;
-    u8 b0[12];
-    u8 b12[12];
-    u8 b24[16];
+    Vec3 b0;
+    Vec3 b12;
+    Vec3 b24;
 
-    v1 = *(s16 *) ((u8 *) a0 + 0x90);
+    v1 = ((struct Unk021249c8 *) a0)->mUnk_8c.mUnk_04;
     switch (v1) {
         case 0:
             func_020a7460(a0);
@@ -396,31 +395,31 @@ void func_021143e8(void *a0) {
             *(s32 *) ((u8 *) a0 + 0xa8) = 0;
             return;
         case 1:
-            v2 = *(s32 *) ((u8 *) a0 + 0xd0);
-            v3 = *(s32 *) ((u8 *) a0 + 0xcc);
-            *(s32 *) ((u8 *) b0) = *(s32 *) ((u8 *) a0 + 0xc8);
-            *(s32 *) ((u8 *) b0 + 4) = v3;
-            *(s32 *) ((u8 *) b0 + 8) = v2;
-            v4 = *(s32 *) ((u8 *) a0 + 0xdc);
-            v5 = *(s32 *) ((u8 *) a0 + 0xd8);
-            *(s32 *) ((u8 *) b12) = *(s32 *) ((u8 *) a0 + 0xd4);
-            *(s32 *) ((u8 *) b12 + 4) = v5;
-            *(s32 *) ((u8 *) b12 + 8) = v4;
-            VEC_CrossProduct((Vec3 *) ((s32) b0), (Vec3 *) ((s32) b12), (Vec3 *) ((s32) b24));
-            v6 = (void *) ((s32) b0);
+            v2 = ((struct Unk021249c8 *) a0)->mUnk_d0;
+            v3 = ((struct Unk021249c8 *) a0)->mUnk_cc;
+            b0.x = ((struct Unk021249c8 *) a0)->mUnk_c8;
+            b0.y = v3;
+            b0.z = v2;
+            v4 = ((struct Unk021249c8 *) a0)->mUnk_dc;
+            v5 = ((struct Unk021249c8 *) a0)->mUnk_d8;
+            b12.x = ((struct Unk021249c8 *) a0)->mUnk_d4;
+            b12.y = v5;
+            b12.z = v4;
+            VEC_CrossProduct(&b0, &b12, &b24);
+            v6 = &b0;
             func_02006a20(v6, v6);
-            v7 = (void *) ((s32) b24);
+            v7 = &b24;
             func_02006a20(v7, v7);
-            VEC_CrossProduct((Vec3 *) ((s32) b24), (Vec3 *) ((s32) b0), (Vec3 *) ((s32) b12));
-            *(s32 *) ((u8 *) a0 + 0xc8) = *(s32 *) ((u8 *) b0);
-            *(s32 *) ((u8 *) a0 + 0xcc) = *(s32 *) ((u8 *) b0 + 4);
-            *(s32 *) ((u8 *) a0 + 0xd0) = *(s32 *) ((u8 *) b0 + 8);
-            *(s32 *) ((u8 *) a0 + 0xd4) = *(s32 *) ((u8 *) b12);
-            *(s32 *) ((u8 *) a0 + 0xd8) = *(s32 *) ((u8 *) b12 + 4);
-            *(s32 *) ((u8 *) a0 + 0xdc) = *(s32 *) ((u8 *) b12 + 8);
-            *(s32 *) ((u8 *) a0 + 0xe0) = *(s32 *) ((u8 *) b24);
-            *(s32 *) ((u8 *) a0 + 0xe4) = *(s32 *) ((u8 *) b24 + 4);
-            *(s32 *) ((u8 *) a0 + 0xe8) = *(s32 *) ((u8 *) b24 + 8);
+            VEC_CrossProduct(&b24, &b0, &b12);
+            ((struct Unk021249c8 *) a0)->mUnk_c8 = b0.x;
+            ((struct Unk021249c8 *) a0)->mUnk_cc = b0.y;
+            ((struct Unk021249c8 *) a0)->mUnk_d0 = b0.z;
+            ((struct Unk021249c8 *) a0)->mUnk_d4 = b12.x;
+            ((struct Unk021249c8 *) a0)->mUnk_d8 = b12.y;
+            ((struct Unk021249c8 *) a0)->mUnk_dc = b12.z;
+            ((struct Unk021249c8 *) a0)->mUnk_e0 = b24.x;
+            ((struct Unk021249c8 *) a0)->mUnk_e4 = b24.y;
+            ((struct Unk021249c8 *) a0)->mUnk_e8 = b24.z;
             return;
         case 4:
             func_020a8df4(a0);

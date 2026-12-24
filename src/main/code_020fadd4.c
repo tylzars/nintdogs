@@ -354,12 +354,12 @@ void func_020fb108(struct Unk0215a008 *a0) {
     u8 b0[4];
 
     *(s32 *) ((u8 *) &data_0215a008) = (s32) a0;
-    *(s32 *) ((u8 *) a0) = 0;
-    *(s32 *) ((u8 *) a0 + 4) = 0;
-    *(s32 *) ((u8 *) a0 + 0xc) = *(s32 *) ((u8 *) data_02144f7c + (*(s32 *) ((u8 *) a0) << 2));
-    *(s32 *) ((u8 *) a0 + 8) = 0;
-    *(u16 *) ((u8 *) b0) = 0;
-    MIi_CpuClear16(*(u16 *) ((u8 *) b0), (void *) ((s32) a0 + 0x10), 0x188);
+    a0->mUnk_00 = 0;
+    a0->mUnk_04 = 0;
+    *(s32 *) ((u8 *) a0 + 0xc) = *(s32 *) (data_02144f7c + (a0->mUnk_00 << 2));
+    a0->mUnk_08 = 0;
+    *(u16 *) b0 = 0;
+    MIi_CpuClear16(*(u16 *) b0, (void *) ((s32) a0 + 0x10), 0x188);
 }
 
 // non-matching: size: 8 bytes smaller (0xbc vs 0xc4); 21 words differ (first +0x8)

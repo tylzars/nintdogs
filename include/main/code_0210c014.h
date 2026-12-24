@@ -253,6 +253,6 @@ void func_0210c568(void *a0);
 void func_0210c620(struct Unk0210c568 *a0);
 void func_0210c6fc(struct Unk0210c6fcV *a0);
 void func_0210c790(struct Unk021249c8 *a0);
-void func_0210c79c(void *a0, s32 *a1);
+void func_0210c79c(struct Unk021249c8 *a0, s32 *a1);
 void func_0210c8ec(struct Unk0210c8ec *a0, s32 a1, s32 a2);
 void func_0210c938(struct Unk020a7400 *a0);

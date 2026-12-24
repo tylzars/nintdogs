@@ -61,12 +61,12 @@ struct Unk0211cce0Z {
 };
 
 struct Unk0213187c {
-    /* 0 */ u8 pad_00[0x2];
+    /* 0 */ u8 mUnk_00[0x2];
     /* 2 */ u8 mUnk_02;
 };
 
 struct Unk021318c4 {
-    /* 00 */ u8 pad_00[0x10];
+    /* 00 */ s8 mUnk_00[2][8];
     /* 10 */ s8 mUnk_10;
     /* 11 */ u8 pad_11[0x7];
 };
