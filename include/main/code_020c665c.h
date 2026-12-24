@@ -59,8 +59,8 @@ struct Unk020d7f64 {
 };
 
 struct Unk02130384 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ u8 pad_04[0x4];
+    /* 0 */ const char *mUnk_00;
+    /* 4 */ const char *mUnk_04;
     /* 8 */ u16 mUnk_08;
     /* a */ u8 pad_0a[0x2];
 };
@@ -74,7 +74,7 @@ struct Unk02158ac4 {
     /* 10 */ s32 mUnk_10;
 };
 
-extern struct Unk02130384 data_02130384[];
+extern const struct Unk02130384 data_02130384[];
 extern const struct Unk020c6858Z data_02131330[];
 extern const struct Unk020c69a0Z data_02131354[];
 extern char *data_02140d88[];

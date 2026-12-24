@@ -16,6 +16,8 @@
 #include "main/code_020ff1b4.h"
 #include "main/code_021232d0.h"
 
+const u8 data_02131a9c[4] = {12, 13, 14, 15};
+
 const u8 data_02131a94[4] = {0, 1, 2, 3};
 const u8 data_02131a90[4] = {16, 17, 18, 19};
 const u8 data_02131a8c[4] = {20, 21, 22, 23};

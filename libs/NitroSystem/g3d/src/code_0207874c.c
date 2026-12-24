@@ -1,6 +1,10 @@
 #include "code_0207874c.h"
 #include "code_02079730.h"
 
+const struct Unk02079b0cT data_02129248[9] = {{4, {5, 7, 8}}, {3, {5, 6, 8}}, {3, {4, 6, 7}},
+                                              {1, {2, 7, 8}}, {0, {2, 6, 8}}, {0, {1, 6, 7}},
+                                              {1, {2, 4, 5}}, {0, {2, 3, 5}}, {0, {1, 3, 4}}};
+
 BOOL getRotDataByIdx_(MtxFx33 *a0, const s16 *a1, const s16 *a2, u32 a3) {
     s32 *v1;
     const s16 *v2;

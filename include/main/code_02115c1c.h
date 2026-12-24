@@ -152,7 +152,7 @@ struct Unk021317b4 {
 };
 
 extern const struct Unk021317ac data_021317ac;
-extern struct Unk021317b4 data_021317b4;
+extern const struct Unk021317b4 data_021317b4;
 
 void func_02115c1c(struct Unk02115c1c *a0);
 void func_02115e04(struct Unk02115e04 *a0);

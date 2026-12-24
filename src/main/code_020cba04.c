@@ -9,6 +9,8 @@
 #include "main/code_020cad58.h"
 #include "main/code_020cc580.h"
 
+const s16 data_02130da4[12] = {1, 3, 3, 2, 2, 1, 1, 1, 1, 1, 1, 0};
+
 struct Unk020cc510 *func_020cc510(struct Unk020cbf5c *a0, struct Unk020cb9f8B *a1) {
     struct Unk020cc510 *v5;
     s32 v3;

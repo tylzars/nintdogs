@@ -6,7 +6,7 @@
 #include "code_0205ee34.h"
 #include "code_020622f4.h"
 
-extern u16 data_02124d64[];
+extern const u16 data_02124d64[];
 extern char data_0213c9c8[];
 extern char data_0213c9d0[];
 extern char data_0213c9d8[];

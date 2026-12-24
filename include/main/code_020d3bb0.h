@@ -9,7 +9,7 @@ struct Unk020d3bb0D {
     /* 14 */ u8 *mUnk_14;
 };
 
-extern u8 data_02130f94;
+extern const u8 data_02130f94[];
 extern const u8 data_02130f9c[];
 extern const u8 data_02130fa0[];
 extern const u8 data_02130fa4[];

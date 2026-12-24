@@ -1,6 +1,6 @@
 #include "fixed_arctangent.h"
 
-extern s16 FX_AtanIdxTable_[];
+extern const s16 FX_AtanIdxTable_[];
 s32 func_02067ca0(s32 a0, s32 a1);
 
 u16 FX_Atan2Idx(s32 y, s32 x) {

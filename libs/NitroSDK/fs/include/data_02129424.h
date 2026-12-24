@@ -11,4 +11,4 @@ struct Unk02129424 {
     /* 5 */ u8 mUnk_05;
 };
 
-extern struct Unk02129424 data_02129424[];
+extern const struct Unk02129424 data_02129424[];

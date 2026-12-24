@@ -63,7 +63,7 @@ struct Unk0215a074B {
 };
 
 extern const u32 data_02131744[];
-extern s32 data_02131750[];
+extern const s32 data_02131750[];
 extern char *data_0214a224[];
 extern u8 data_0214a230[];
 extern u8 data_0214a23c[];

@@ -36,6 +36,12 @@
 #include "vram_bank_display_setup.h"
 #include "vram_bank_display_setup_4.h"
 
+const s64 data_02124d24 = 0x10;
+
+const s16 data_02124d3c[8] = {0xf, 0x21, 0x33, 0x43, 0x53, 0x7b, 0x8d, -1};
+
+const s16 data_02124d4c[12] = {6, 0x12, 0x1e, 0x35, 0x40, 0x4d, 0x5a, 0x68, 0x75, 0x83, 0x91, -1};
+
 void (*const data_02124d2c[4])(void *, s32, u32) = {func_0206b64c, func_0206b57c, func_0206b4ac, func_0206b3dc};
 u8 data_02134f6c[12] = "UNKNOWN ";
 u8 data_02134f78[12] = "NONE    ";

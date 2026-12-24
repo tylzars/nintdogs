@@ -12,6 +12,8 @@
 #include "main/code_02116be0.h"
 #include "registers.h"
 
+const struct Unk021317b4 data_021317b4 = {10, 32, -90, 22, 0, 0};
+
 void func_02115e58(struct Unk02115e58 *a0) {
     s32 v1;
 
@@ -46,11 +48,11 @@ void func_02115c1c(struct Unk02115c1c *a0) {
     s32 v3;
     const s16 *v4;
     s32 v5;
-    struct Unk021317b4 *v6;
+    const struct Unk021317b4 *v6;
     const struct Unk021317ac *v7;
-    struct Unk021317b4 *v8;
+    const struct Unk021317b4 *v8;
     const struct Unk021317ac *v9;
-    struct Unk021317b4 *v10;
+    const struct Unk021317b4 *v10;
     struct Unk0206a3dc b8;
     struct Unk0206a3dc b24;
 

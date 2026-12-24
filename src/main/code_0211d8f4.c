@@ -55,7 +55,7 @@ static inline u16 func_0211d8f4_inline(u16 a0) {
 }
 
 static inline s32 func_0211d8f4_inline2(s32 a0, s32 a1) {
-    s8(*v1)[8];
+    const s8(*v1)[8];
     s32 v3;
     s32 v2;
 
@@ -74,7 +74,7 @@ static inline s32 func_0211d8f4_inline2(s32 a0, s32 a1) {
 
 void func_0211d8f4(s32 a0, s32 a1, s32 *a2, s32 *a3) {
     s32 v9;
-    u8 *v11;
+    const u8 *v11;
     struct Unk021249c8 *v12;
 
     *a2 = func_0211d8f4_inline2(a0, a1);

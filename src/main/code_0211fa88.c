@@ -13,6 +13,9 @@
 #include "main/code_0211e344.h"
 #include "main/code_0211f270.h"
 
+const struct Unk021319ac data_021319ac[4] = {
+    {{0, 0, 0, 0, 0, 0}}, {{2, 19, 0, 0, 0, 0}}, {{1, 22, 23, 24, 25, 26}}, {{3, 20, 0, 0, 0, 0}}};
+
 const u8 data_02131988 = 7;
 const u8 data_02131984 = 0x20;
 const u8 data_02131990[4] = {6, 8, 9, 0};

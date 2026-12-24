@@ -61,6 +61,6 @@ struct Unk021319ac {
     /* 0 */ u8 mUnk_00[6];
 };
 
-extern struct Unk021319ac data_021319ac[];
+extern const struct Unk021319ac data_021319ac[];
 
 void func_0211e344(struct Unk0211fa88 *a0);

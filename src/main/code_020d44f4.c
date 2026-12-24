@@ -155,7 +155,7 @@ void func_020d467c(void *a0) {
     void *v6;
     NNSG2dBinaryFileHeader *v3;
     NNSG2dBinaryFileHeader *v2;
-    u8 *v17;
+    const u8 *v17;
     volatile u16 b4;
     volatile u16 b6;
     volatile u16 b8;
@@ -199,7 +199,7 @@ void func_020d467c(void *a0) {
     v16 = func_020073e4(a0, 0x12, 0xa, 0);
     b4 = 0xffff;
     MIi_CpuClear16(b4, v16->mUnk_00, v16->mUnk_10);
-    v17 = &data_02130f94;
+    v17 = data_02130f94;
     v1->mUnk_5c = v16;
     v18 = 0;
     v19 = 0;
@@ -213,7 +213,7 @@ void func_020d467c(void *a0) {
         v17++;
     } while (v18 < 2);
     v23 = func_020073e4(a0, 0x10, 2, 0);
-    v24 = data_02130f94;
+    v24 = data_02130f94[0];
     b8 = v24 | ((v24 << 0xc) | (v24 << 8) | (v24 << 4));
     MIi_CpuClear16(b8, v23->mUnk_00, v23->mUnk_10);
     v1->mUnk_68 = v23;

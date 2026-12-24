@@ -20,7 +20,7 @@ struct Unk0208bad4D {
     /* 1 */ u8 mUnk_01;
     /* 2 */ s16 mUnk_02;
     /* 4 */ s32 mUnk_04;
-    /* 8 */ struct Unk0208c298 mUnk_08[1];
+    /* 8 */ struct Unk0208c298 mUnk_08[];
 };
 
 extern struct Unk0208bad4D *data_0213cf48[];

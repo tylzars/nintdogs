@@ -13,6 +13,8 @@
 #include "registers.h"
 #include "code_02006724.h"
 
+const u8 data_02130f94[2] = {14, 13};
+
 struct Unk020d3bb0M {
     /* 0 */ s16 mUnk_00;
     /* 2 */ s16 mUnk_02;
@@ -194,8 +196,8 @@ s32 func_020d3bb0(struct Unk0209d90cW *a0) {
                     v24 = func_020cbc18((struct Unk020cb9f8 *) (a0->mUnk_88), b48.mUnk_08);
                     b90 = *(struct Unk020d2d84 *) data_02130fa0;
                     b91 = *(struct Unk020d2d84 *) data_02130fa4;
-                    *(u16 *) b34 =
-                        data_02130f94 | ((data_02130f94 << 0xc) | (data_02130f94 << 8) | (data_02130f94 << 4));
+                    *(u16 *) b34 = data_02130f94[0] |
+                                   ((data_02130f94[0] << 0xc) | (data_02130f94[0] << 8) | (data_02130f94[0] << 4));
                     MIi_CpuClear16(*(u16 *) b34, v22->mUnk_00, v22->mUnk_10);
                     func_020cacf0(b68, data_02159e5c, v22, b90, b91, 1, 1, v24, 1, 0);
                     v28 = a0->mUnk_68;
@@ -218,7 +220,7 @@ s32 func_020d3bb0(struct Unk0209d90cW *a0) {
                         v35 = func_020cbc18((struct Unk020cb9f8 *) (a0->mUnk_88), (&b48.mUnk_08)[v31]);
                         b92 = *(struct Unk020d2d84 *) data_02130fa8;
                         b93 = *(struct Unk020d2d84 *) data_02130fac;
-                        v37 = (&data_02130f94)[v31];
+                        v37 = data_02130f94[v31];
                         *(u16 *) (b36) = v37 | ((v37 << 0xc) | (v37 << 8) | (v37 << 4));
                         MIi_CpuClear16(*(u16 *) b36, v34->mUnk_00, v34->mUnk_10);
                         func_020cacf0(b88, data_02159e5c, v34, b92, b93, 1, 1, v35, 1, 0);

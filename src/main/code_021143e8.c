@@ -38,6 +38,8 @@
 #include "render_object_resources_2.h"
 #include "sound_archive_open_and_lookup.h"
 
+const s32 data_02131750[22] = {0, 1, 2, 0, 2, 0, 0, 2, 0, 2, 2, 0, 2, 1, 0, 2, 0, 2, 2, 0, 2, 2};
+
 const u32 data_02131744[3] = {0x41434830, 0x41434831, 0x41434832};
 char data_0214a220[4] = "NA0";
 char data_0214a218[4] = "NA2";

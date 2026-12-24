@@ -248,7 +248,7 @@ void func_ov011_0215a184(void) {
     struct Unk020c4238 *v6;
     struct Unk020c4abc *v7;
     s32 v8;
-    struct Unk02130384 *v9;
+    const struct Unk02130384 *v9;
     struct Unk020c4abc *v10;
     s16 v11;
     char b0[0x40];

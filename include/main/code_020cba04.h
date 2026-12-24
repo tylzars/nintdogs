@@ -37,7 +37,7 @@ struct Unk020cbc38B {
     /* 0c */ u32 mUnk_0c;
 };
 
-extern s16 data_02130da4[];
+extern const s16 data_02130da4[];
 extern char *data_02143b9c[];
 
 s32 func_020cba04(struct Unk020cb9f8 *a0, s32 a1, s32 a2);

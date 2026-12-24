@@ -99,6 +99,8 @@ s32 func_020cef64(void) {
     return v1;
 }
 
+const s32 data_021314ec = 100000;
+
 s32 func_020cef48(void) {
     return data_02159e38->mUnk_141c->mUnk_60.mUnk_18;
 }
