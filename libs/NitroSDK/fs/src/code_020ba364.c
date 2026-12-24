@@ -206,7 +206,6 @@ void func_020baa2c(struct Unk02155638 *a0) {
     a0->mUnk_10.mUnk_24 = func_020baa2c_inline(v3->mUnk_24, v4->mUnk_24, v6);
 }
 
-// non-matching: regs, sched: v2 in sb and v8 in r4 vs v2 in r4 and v8 in sb; 25 words differ (first +0xc)
 void func_020ba7b0(struct Unk02155638 *a0) {
     s32 v12;
     Vec3 *v6;
@@ -214,13 +213,13 @@ void func_020ba7b0(struct Unk02155638 *a0) {
     Vec3 *v16;
     struct Unk020bad7c *v1;
     struct Unk020ba42cB *v14;
-    struct Unk020bad7cB *v2;
+    s32 v8;
     s32 v10;
     s32 v11;
     struct Unk020bad7cB *v4;
     struct Unk020bad7cB *v3;
     Vec3 *v7;
-    s32 v8;
+    struct Unk020bad7cB *v2;
     s32 v9;
     s32 v13;
     struct Unk020bad7cB *v5;

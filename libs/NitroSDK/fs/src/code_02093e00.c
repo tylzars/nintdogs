@@ -282,26 +282,28 @@ s32 func_020940a0(s16 *a0, struct Unk020940a0 *a1, s32 a2, s32 a3) {
     return 0;
 }
 
-// non-matching: regs: `a0`, `v3`, `v6` and the two stepped copies of `a0` in r5, r4, r8, r7 and r8 vs r6, r5, r7, r8
-// and r4 (28 words differ)
+static inline s32 func_02093f10_inline(u32 a0) {
+    return a0;
+}
+
 void func_02093f10(s16 *a0, s32 a1, s32 *a2, s32 *a3) {
     u32 v3;
-    s32 v5;
-    s32 v8;
     u32 v6;
+    s32 v8;
     s32 v9;
 
-    for (v3 = 0; v3 < a1 - 0x80; v3 += 0x80) {
+    for (v3 = 0; v3 < func_02093f10_inline(a1) - 0x80; v3 += 0x80) {
         func_02094204(&a0[v3]);
-        v5 = data_027c005c.mUnk_0c;
-        if ((v5 >= 0x1e || v5 + (data_027c005c.mUnk_04 + data_027c005c.mUnk_08) >= 0x32 ||
+        if ((data_027c005c.mUnk_0c >= 0x1e ||
+             data_027c005c.mUnk_0c + (data_027c005c.mUnk_04 + data_027c005c.mUnk_08) >= 0x32 ||
              data_027c005c.mUnk_74 + (data_027c005c.mUnk_7c + data_027c005c.mUnk_78) >= 0x1e) &&
-            (data_027c005c.mUnk_08 >= 0x40 || v5 >= 0x40)) {
+            (data_027c005c.mUnk_08 >= 0x40 || data_027c005c.mUnk_0c >= 0x40)) {
             *a2 = v3;
             break;
         }
     }
     v6 = a1 - 0x80;
+    v6 = func_02093f10_inline(v6);
     if (v3 >= v6) {
         *a3 = 0;
         return;

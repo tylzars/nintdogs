@@ -135,8 +135,6 @@ void func_ov004_02160f14(void) {
     NNS_GfdRegisterNewVramTransferTask(0x19, 0, data_ov004_0216e3c0->mUnk_36c4->mUnk_264, 0x2000);
 }
 
-// non-matching: frame, regs, order: mov r9, #0 after three table loads vs before them; str r4, [sp, #4] after the two
-// array addresses vs before them; case 0 loads r1 from b4 then r3 from b12 vs r3 from b12 then r1 from b4
 s32 func_ov004_02160d3c(s32 a0) {
     s32 v13;
     s32 v15;
@@ -149,9 +147,13 @@ s32 func_ov004_02160d3c(s32 a0) {
     s32 v14;
     struct Unkov004_0216e3c0B *v16;
     s32 v19;
+    s32 *v2;
+    s32 *v3;
     s32 b4[2] = {data_ov004_0216df40[0], data_ov004_0216df40[1]};
     s32 b12[2] = {data_ov004_0216df48[0], data_ov004_0216df48[1]};
 
+    v2 = b4;
+    v3 = b12;
     v7 = 0;
     v8 = 0;
     v9 = 0;
@@ -161,8 +163,8 @@ s32 func_ov004_02160d3c(s32 a0) {
         v12 = v16->mUnk_10;
         switch (v12) {
             case 0:
-                v14 = b4[v7];
-                v13 = b12[v7];
+                v13 = v3[v7];
+                v14 = v2[v7];
                 v15 = (&v10->mUnk_36c4->mUnk_00)[v7];
                 if (v15 >= v14 + v13 - 3 && v15 < v13 + (v14 + (v14 >> 1)) - 3) {
                     if (a0 != 0) {
@@ -177,8 +179,8 @@ s32 func_ov004_02160d3c(s32 a0) {
                 }
                 break;
             case 1:
-                v13 = b12[v7];
-                v14 = b4[v7];
+                v13 = v3[v7];
+                v14 = v2[v7];
                 v19 = v14 >> 1;
                 v15 = (&v10->mUnk_36c4->mUnk_00)[v7];
                 if (v15 < v13 + (v14 >> 1) + 3) {
@@ -194,8 +196,8 @@ s32 func_ov004_02160d3c(s32 a0) {
                 }
                 break;
             case 2:
-                v13 = b12[v7];
-                v14 = b4[v7];
+                v13 = v3[v7];
+                v14 = v2[v7];
                 v15 = (&v10->mUnk_36c4->mUnk_00)[v7];
                 if (v15 < v13 + (v14 >> 1) + 3) {
                     if (a0 != 0) {

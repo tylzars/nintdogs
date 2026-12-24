@@ -14,6 +14,7 @@
 #include "main/code_020ee564.h"
 #include "main/code_020f8f04.h"
 #include "main/code_02102570.h"
+#include "main/code_02102e30.h"
 #include "main/code_0210759c.h"
 
 const u8 data_02131838[4] = {0x12, 0x13, 0, 0};

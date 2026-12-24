@@ -20,7 +20,6 @@
 #include "ov006/code_0215e870.h"
 #include "ov006/code_02160088.h"
 
-// non-matching: size, frame: v11 kept in a register vs spilled; extra mov r0, #0 and b in the v6 test vs none
 void func_ov006_0215d188(struct Unk02025e64 *a0) {
     s32 v1;
     struct Unkov006_0215e870 *v2;
@@ -37,14 +36,12 @@ void func_ov006_0215d188(struct Unk02025e64 *a0) {
     struct Unk02124e64 *v13;
     s32 v14;
     s32 v15;
+    s16 v20;
     s32 v16;
     s32 v17;
     s32 v18;
     s32 v19;
-    s16 v20;
     s32 v40;
-    struct Unk02159e74B *v41;
-    s32 v42;
     s32 v43;
     struct Unkov006_0215e870 *v44;
     s32 v45;
@@ -62,10 +59,9 @@ void func_ov006_0215d188(struct Unk02025e64 *a0) {
     v1 = 0;
     v2 = func_02036188(a0);
     v3 = v2;
-    if (v2) {
-        v4 = func_0200c488(v2->mUnk_30, (s16) v2->mUnk_2c);
-        v5 = v4;
-        v6 = v4 != 0 ? &data_0214da7c->mUnk_18[(s16) v4->mUnk_20] != 0 : 0;
+    if (v2 && (v5 = v4 = func_0200c488(v2->mUnk_30, (s16) v2->mUnk_2c)) != 0 &&
+        &data_0214da7c->mUnk_18[(s16) v4->mUnk_20] != 0) {
+        v6 = 1;
     } else {
         v6 = 0;
     }
@@ -89,8 +85,8 @@ void func_ov006_0215d188(struct Unk02025e64 *a0) {
         v15 = v13->mUnk_00[v14] >> 1;
         v16 = v13->mUnk_00[v14 + 1] >> 1;
         if (v12->mUnk_00 == 2) {
-            b56[1] = -5;
             b56[0] = 5;
+            b56[1] = -5;
             v17 = v3->mUnk_2c;
             v1 = 2;
             v18 = 0x1e;
@@ -123,13 +119,11 @@ void func_ov006_0215d188(struct Unk02025e64 *a0) {
             b76[v20].mUnk_00.mUnk_08 += (v15 << 3) + v16 * b56[v20];
             b100[v20].mUnk_00.mUnk_00 += (v16 << 3) + v15 * b56[v20];
             b100[v20].mUnk_00.mUnk_08 += v16 * b56[v20] - (v15 << 3);
-            if (func_0200b4c0(&b76[v20], &b100[v20], a0->mUnk_2a0, b124) != 0) {
+            if (func_0200b4c0(&b76[(long) v20], &b100[(long) v20], a0->mUnk_2a0, b124) != 0) {
                 v40 =
                     (s32) (((s64) v15 * a0->mUnk_2b8 + 0x800) >> 12) + (s32) (((s64) v16 * a0->mUnk_2c0 + 0x800) >> 12);
-                v41 = data_02159e74;
-                v42 = v41->mUnk_00;
                 v40 = v40 > 0 ? 1 : 0;
-                if (v42 == 0 || (v11 == 0 && v40 != 0) || (v11 == 1 && v40 == 0)) {
+                if (data_02159e74->mUnk_00 == 0 || (v11 == 0 && v40 != 0) || (v11 == 1 && v40 == 0)) {
                     a0->mUnk_464 = a0->mUnk_464 + 1;
                 }
                 func_02027dd8(a0, 0, v18);

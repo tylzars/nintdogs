@@ -40,7 +40,10 @@ void func_020f3c6c(struct Unk020f3c6c *a0) {
 
 static inline s32 func_020f3abc_inline(s32 a0, s32 a1) {
     if (a0 != 0) {
-        return a1 != 0 ? 2 : 0;
+        if (a1 != 0) {
+            return 2;
+        }
+        return 0;
     }
     return 0;
 }
@@ -58,11 +61,10 @@ static inline s32 func_020f3abc_inline2(s32 a0) {
     return v1;
 }
 
-// non-matching: regs: 14 words differ (first +0xc); r7, r4, r6 vs r4, r6, r7
 void func_020f3abc(struct Unk020f3414 *a0) {
+    s32 v3;
     s32 v1;
     s32 v2;
-    s32 v3;
     s32 v4;
     s32 v5;
     struct Unk0209f304_108 *v6;

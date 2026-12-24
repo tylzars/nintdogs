@@ -149,20 +149,25 @@ void func_ov010_0215b598(void) {
     func_020058f0();
 }
 
-static inline void func_ov010_0215b37c_inline(s32 a0, s32 a1) {
-    s32 v3;
-    u32 v2;
-
-    v3 = (u32) (a0 >> 3) << 3;
-    v2 = (a0 & 7) << 2;
-    ((struct Unkov010_0215b7a4Y *) data_ov010_0215ba80)->mUnk_18[((a1 >> 3) << 8) + v3 + (a1 & 7)] =
-        (((struct Unkov010_0215b7a4Y *) data_ov010_0215ba80)->mUnk_18[((a1 >> 3) << 8) + v3 + (a1 & 7)] &
-         ~(0xf << v2)) |
-        (((struct Unkov010_0215b7a4Y *) data_ov010_0215ba80)->mUnk_14 << v2);
+static inline u32 func_ov010_0215b37c_inline2(s32 a0) {
+    return ~(0xf << a0);
 }
 
-// non-matching: regs, sched: a4 in r6 and the mUnk_0c local in r7 vs r7 and r6; the column shift after the loop guard
-// vs before it; 54 words differ
+static inline u32 func_ov010_0215b37c_inline3(s32 a0) {
+    return ((struct Unkov010_0215b7a4Y *) data_ov010_0215ba80)->mUnk_18[a0];
+}
+
+static inline void func_ov010_0215b37c_inline(s32 a0, s32 a1) {
+    u32 v3;
+    u32 v2;
+
+    v3 = a0 >> 3;
+    v2 = a0 & 7;
+    ((struct Unkov010_0215b7a4Y *) data_ov010_0215ba80)->mUnk_18[((a1 >> 3) << 8) + (v3 << 3) + (a1 & 7)] =
+        (func_ov010_0215b37c_inline3(((a1 >> 3) << 8) + (v3 << 3) + (a1 & 7)) & func_ov010_0215b37c_inline2(v2 << 2)) |
+        (((struct Unkov010_0215b7a4Y *) data_ov010_0215ba80)->mUnk_14 << (v2 << 2));
+}
+
 void func_ov010_0215b37c(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     s32 v1;
     s32 v2;

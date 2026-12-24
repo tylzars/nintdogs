@@ -43,7 +43,7 @@ struct Unk0214b4f4 {
 };
 
 extern struct Unk0213187c data_0213187c;
-extern s32 data_02131888[];
+extern const s32 data_02131888[];
 extern struct Unk021318c4 data_021318c4[];
 extern struct Unk021318d4 data_021318d4[];
 extern struct Unk0214b4f4 data_0214b4f4;

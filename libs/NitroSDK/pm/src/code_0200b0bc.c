@@ -40,27 +40,48 @@ void func_0200b634(void *a0, const void *a1, const void *a2, const void *a3, con
     v4->z = v5->z + func_0200b634_inline3(v6->z - v5->z, v10);
 }
 
-static inline s32 func_0200b4c0_inline(const Vec3 *a0, const Vec3 *a1, const Vec3 *a2) {
-    return MUL_FIXED12_ROUNDED_S64(a0->z - a1->z, a2->x - a0->x) +
-           MUL_FIXED12_ROUNDED_S64(a1->x - a0->x, a2->z - a0->z);
-}
-
-// non-matching: size, frame: sub sp #28 vs #12; ldr r4 at +0xc vs ldr lr; 32 bytes larger (0x194 vs 0x174)
 BOOL func_0200b4c0(const void *a0, const void *a1, const void *a2, const void *a3) {
     const Vec3 *v1 = a0;
     const Vec3 *v2 = a1;
     const Vec3 *v3 = a2;
     const Vec3 *v4 = a3;
+    s32 v5;
+    s32 v6;
+    s32 v7;
+    s32 v8;
+    s32 v9;
+    s32 v10;
+    s32 v11;
+    s32 v12;
+    s32 v13;
+    s32 v14;
+    s32 v15;
+    s32 v16;
 
-    if (MUL_FIXED12_ROUNDED_S64(func_0200b4c0_inline(v1, v2, v3), func_0200b4c0_inline(v1, v2, v4)) < 0) {
-        if (MUL_FIXED12_ROUNDED_S64(func_0200b4c0_inline(v3, v4, v1), func_0200b4c0_inline(v3, v4, v2)) < 0) {
+    v5 = -(v2->z - v1->z);
+    v6 = v2->x - v1->x;
+    v7 = v3->x - v1->x;
+    v8 = v3->z - v1->z;
+    v9 = v4->x - v1->x;
+    v10 = v4->z - v1->z;
+    v11 = -(v4->z - v3->z);
+    v12 = v4->x - v3->x;
+    v13 = v1->x - v3->x;
+    v14 = v1->z - v3->z;
+    v15 = v2->x - v3->x;
+    v16 = v2->z - v3->z;
+
+    if (MUL_FIXED12_ROUNDED_S64(MUL_FIXED12_ROUNDED_S64(v5, v7) + MUL_FIXED12_ROUNDED_S64(v6, v8),
+                                MUL_FIXED12_ROUNDED_S64(v5, v9) + MUL_FIXED12_ROUNDED_S64(v6, v10)) < 0) {
+        if (MUL_FIXED12_ROUNDED_S64(MUL_FIXED12_ROUNDED_S64(v11, v13) + MUL_FIXED12_ROUNDED_S64(v12, v14),
+                                    MUL_FIXED12_ROUNDED_S64(v11, v15) + MUL_FIXED12_ROUNDED_S64(v12, v16)) < 0) {
             return TRUE;
         }
     }
     return FALSE;
 }
 
-// non-matching: regs, sched: mov lr at +0xc vs ldr r4; asr r6 at +0x10 vs asr r7; mov lr at +0xc vs mov r5 at +0xb0
+// non-matching: frame, regs, order: orr ip at +0x50 vs ldr sl; ldr r9 at +0x54 vs ldr r1; ldr r9 at +0x74 vs lsr r8
 BOOL func_0200b270(const void *a0, const void *a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     const Vec3 *v5 = a0;
     const Vec3 *v6 = a1;
@@ -84,9 +105,9 @@ BOOL func_0200b270(const void *a0, const void *a1, s32 a2, s32 a3, s32 a4, s32 a
     v3 = MUL_FIXED12_ROUNDED_S64(v9, v7);
     v4 = MUL_FIXED12_ROUNDED_S64(a3, v8);
     v10 = v6->x + v1 + v2 - v5->x;
-    v11 = v6->x - v1 - v2 - v5->x;
     v12 = v6->z + v3 + v4 - v5->z;
     v13 = v6->z - v3 - v4 - v5->z;
+    v11 = v6->x - v1 - v2 - v5->x;
     return MUL_FIXED12_ROUNDED_S64(a3, v10) + MUL_FIXED12_ROUNDED_S64(v9, v12) >= 0 &&
            MUL_FIXED12_ROUNDED_S64(a2, v10) + MUL_FIXED12_ROUNDED_S64(a3, v12) >= 0 &&
            MUL_FIXED12_ROUNDED_S64(a3, v11) + MUL_FIXED12_ROUNDED_S64(v9, v13) <= 0 &&

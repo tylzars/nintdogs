@@ -108,34 +108,39 @@ static inline void func_020920d4_inline7(void *a0, s32 a1) {
     v1->mUnk_04 = a1;
 }
 
-static inline void func_020920d4_inline8(struct Unk02091f0cZ *a0, s32 a1) {
+static inline void func_020920d4_inline8(struct Unk02091f0cZ *a0, s32 a1, s32 a2, s32 a3) {
+    a0->mUnk_0c = 1;
+    a0->mUnk_14 = a1;
+    a0->mUnk_18 = a2;
+    a0->mUnk_10 = a3;
+}
+
+static inline void func_020920d4_inline9(void *a0, s32 a1) {
+    struct Unk02091f0cZ *v1 = a0;
+
     if (a1 < 0x1e) {
         return;
     }
     if (a1 > 0x24) {
         return;
     }
-    a0->mUnk_0c = 1;
-    a0->mUnk_14 = a1;
-    a0->mUnk_18 = 0;
-    a0->mUnk_10 = (0x64 - data_02154350.mUnk_32) >> 1;
+    func_020920d4_inline8(v1, a1, 0, (0x64 - data_02154350.mUnk_32) >> 1);
 }
 
-static inline void func_020920d4_inline9(struct Unk02091f0cZ *a0, s32 a1) {
+static inline void func_020920d4_inline10(void *a0, s32 a1) {
+    struct Unk02091f0cZ *v1 = a0;
+    enum { func_020920d4_enum } v3;
+
     if (a1 < 0x1e) {
         return;
     }
     if (a1 > 0x24) {
         return;
     }
-    a0->mUnk_0c = 1;
-    a0->mUnk_14 = a1;
-    a0->mUnk_18 = 1;
-    a0->mUnk_10 = ((0x64 - data_02154350.mUnk_32) * 3) >> 2;
+    v3 = 1;
+    func_020920d4_inline8(v1, a1, v3, ((0x64 - data_02154350.mUnk_32) * 3) >> 2);
 }
 
-// non-matching: regs, order: &data_021545bc loaded after the range test vs before it, in both tail blocks (37 words
-// differ)
 void func_020920d4(void *a0, s16 *a1) {
     s32 v2;
     s32 v3;
@@ -227,11 +232,11 @@ void func_020920d4(void *a0, s16 *a1) {
         case 0x16:
         case 0x17:
         case 0x19:
-            func_020920d4_inline8(&data_021545bc, v3);
+            func_020920d4_inline9(&data_021545bc, v3);
             return;
         case 0x18:
         case 0x1a:
-            func_020920d4_inline9(&data_021545bc, v3);
+            func_020920d4_inline10(&data_021545bc, v3);
             return;
         case 1:
         case 3:

@@ -224,24 +224,16 @@ s32 func_020cec44(void) {
     return data_02159e38->mUnk_141c->mUnk_60.mUnk_24;
 }
 
-static inline struct Unk020ceb98 *func_020ceb98_inline2(s32 a0) {
-    return &data_02159e38->mUnk_141c->mUnk_248[a0];
-}
-
 static inline s32 func_020ceb98_inline(s32 a0, s32 a1) {
     s32 v1;
     s16 v2;
-    struct Unk020ceb98 *v3;
-    s16 v5;
-    s8 v6;
-    s8 v4;
 
     v1 = 0;
     for (v2 = 0; v2 < 0xc8; v2++) {
-        v3 = func_020ceb98_inline2(v2);
-        v4 = v3->mUnk_03;
-        v5 = v3->mUnk_00;
-        v6 = v3->mUnk_02;
+        s32 v5 = ((struct Unk020ceb98 *) ((u8 *) data_02159e38->mUnk_141c->mUnk_248 + v2 * 4))->mUnk_00;
+        s32 v6 = ((struct Unk020ceb98 *) ((u8 *) data_02159e38->mUnk_141c->mUnk_248 + v2 * 4))->mUnk_02;
+        s32 v4 = ((struct Unk020ceb98 *) ((u8 *) data_02159e38->mUnk_141c->mUnk_248 + v2 * 4))->mUnk_03;
+
         if (v4 > 0 && v6 == a0 && v5 == a1) {
             v1 = v4;
             break;
@@ -250,8 +242,6 @@ static inline s32 func_020ceb98_inline(s32 a0, s32 a1) {
     return v1;
 }
 
-// non-matching: size: element address built from i * 4 at each pass vs a byte offset stepped by 4 beside the counter;
-// 4 bytes smaller (0xa8 vs 0xac)
 s32 func_020ceb98(void) {
     struct Unk020ce118 *v3;
     struct Unk020ce674 *v4;

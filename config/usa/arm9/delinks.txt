@@ -3997,7 +3997,11 @@ src/main/code_021018d0.c:
 
 // provisional: file name and boundaries
 src/main/code_02102570.c:
-    .text       start:0x02102570 end:0x02103240
+    .text       start:0x02102570 end:0x02102e30
+
+// provisional: file name and boundaries
+src/main/code_02102e30.c:
+    .text       start:0x02102e30 end:0x02103240
 
 // provisional: file name and boundaries
 src/main/code_02103240.c:

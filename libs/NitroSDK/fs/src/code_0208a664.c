@@ -40,10 +40,9 @@ const struct Unk021293b0 data_021293b0[25] = {
     {{4, 8, 0xb, 0xd}},  {{1, 5, 0xc, 6}},    {{0, 1, 2, 3}},        {{0, 1, 2, 3}},      {{0, 1, 2, 3}}};
 const u8 data_02129414[8] = "abcdef";
 
-// non-matching: regs, order: `strh r0, [r1, #6]` then `ldrsh r0, [r1, #6]` ahead of the zero stores vs `mvn r0, #0` and
-// `strh r0, [r1, #6]` behind them (9 words differ)
 void func_0208abf8(struct Unk02089ccc *a0) {
     s16 v1;
+    struct Unk02154300 *const v4 = &data_02154300;
     s32 v3;
     u16 v7;
     s32 *v2;
@@ -73,11 +72,12 @@ void func_0208abf8(struct Unk02089ccc *a0) {
     } else {
         func_0208deb4(0x41, 0x5a);
     }
-    data_02154300.mUnk_10 = 0;
-    data_02154300.mUnk_24 = 0;
-    data_02154300.mUnk_28 = 0;
-    data_02154300.mUnk_2c = 0;
-    func_02091138(data_02154300.mUnk_06 = -1);
+    v4->mUnk_10 = 0;
+    v4->mUnk_24 = 0;
+    v4->mUnk_28 = 0;
+    v4->mUnk_2c = 0;
+    data_02154300.mUnk_06 = -1;
+    func_02091138(-1);
     func_02089ccc(a0);
 }
 

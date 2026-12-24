@@ -96,10 +96,11 @@ s32 func_02093b94(struct Unk02093b94 *a0, struct Unk02093b94B *a1) {
     return v1;
 }
 
-static inline s32 func_02093760_inline(u16 *a0, u16 *a1, s32 a2) {
+// non-matching: regs, sched: `str` of the second zero before `mov` of the first index vs after `sublt`, in both scans;
+// `str, mov, mov` of the zeros vs `mov, mov, str` in the second scan; 12 words differ (first +0x50)
+s32 func_02093760(struct Unk02093bc4 *a0, struct Unk02093bc4 *a1, s32 *a2) {
     s32 v1;
     s32 v2;
-    s32 v14;
     s32 v3;
     s32 v4;
     s32 v5;
@@ -111,100 +112,181 @@ static inline s32 func_02093760_inline(u16 *a0, u16 *a1, s32 a2) {
     s32 v11;
     s32 v12;
     s32 v13;
-    s16 v15;
+    s32 v14;
+    s32 v15;
     s32 v16;
+    s32 v17;
+    s32 v18;
+    s16 v19;
+    s32 v20;
+    s32 v21;
+    s32 v22;
+    s32 v23;
+    s32 v24;
+    s32 v25;
+    s32 v26;
+    s32 v27;
+    s32 v28;
+    s32 v29;
+    s32 v30;
+    s32 v31;
+    s32 v32;
+    s32 v33;
+    s32 v34;
+    s16 v35;
+    s32 v36;
 
     v2 = 0;
-    v14 = 0;
-    v3 = 0;
-    v4 = 0;
-    v5 = 0;
-    v6 = 0;
-    v7 = 0;
-    v9 = 0;
-    v8 = 0;
-    v1 = 0;
-    if (a2 < 0) {
-        v1 -= a2;
-    }
-    if (a2 > 0) {
-        v2 += a2;
-    }
-    for (v10 = 0; v10 < 48 - (a2 >= 0 ? a2 : -a2); v10++) {
-        if (a2 + v10 >= 48) {
-            continue;
+    for (v1 = -12; v1 < 12; v1 += 2) {
+        v12 = 0;
+        v17 = 0;
+        v6 = 0;
+        v18 = 0;
+        v9 = 0;
+        v10 = 0;
+        v11 = 0;
+        v15 = 0;
+        v14 = 0;
+        v4 = 0;
+        if (v1 < 0) {
+            v4 -= v1;
         }
-        v11 = a0[v1++];
-        v12 = a1[v2++];
-        v8 = v11 - v8;
-        v13 = v11 - v12;
-        if (v13 < 0) {
-            v13 = -v13;
+        if (v1 > 0) {
+            v12 += v1;
         }
-        v16 = (v11 > v12 ? v11 : v12) / 4 + 2000;
-        if (v13 < v16 || (v13 < v16 + v8 && (v8 - (v12 - v9) >= 0 ? v8 - (v12 - v9) : -(v8 - (v12 - v9))) < 3200)) {
-            v3++;
-            if (v1 != 0 && v7 == v1 - 1) {
-                v4 += 2;
-                v5++;
+        for (v16 = 0; v16 < 48 - (v1 < 0 ? -v1 : v1); v16++) {
+            if (v1 + v16 >= 48) {
+                continue;
             }
-            if (v6 > 10) {
-                v4 -= v6 * 2;
+            v5 = a0->mUnk_04[v4++];
+            v8 = a1->mUnk_04[v12++];
+            v14 = v5 - v14;
+            v13 = v5 - v8;
+            if (v13 < 0) {
+                v13 = -v13;
             }
-            if (v14 < v6) {
-                v14 = v6;
-            }
-            v7 = v1;
-            v6 = 0;
-        } else {
-            if (v11 > v12) {
-                v15 = v11 / v12;
-            } else {
-                v15 = v12 / v11;
-            }
-            if (v15 >= 5) {
+            v20 = (v5 > v8 ? v5 : v8) / 4 + 2000;
+            if (v13 < v20 ||
+                (v13 < v20 + v14 && (v14 - (v8 - v15) >= 0 ? v14 - (v8 - v15) : -(v14 - (v8 - v15))) < 3200)) {
                 v6++;
-                if (v15 > 10) {
-                    v15 = v15 >= 30 ? 30 : v15;
-                    v4 -= v15 - 10;
+                if (v4 != 0 && v11 == v4 - 1) {
+                    v18 += 2;
+                    v9++;
                 }
+                if (v10 > 10) {
+                    v18 -= v10 * 2;
+                }
+                if (v17 < v10) {
+                    v17 = v10;
+                }
+                v11 = v4;
+                v10 = 0;
+            } else {
+                if (v5 > v8) {
+                    v19 = v5 / v8;
+                } else {
+                    v19 = v8 / v5;
+                }
+                if (v19 >= 5) {
+                    v10++;
+                    if (v19 > 10) {
+                        v19 = v19 >= 30 ? 30 : v19;
+                        v18 -= v19 - 10;
+                    }
+                }
+                if (v9 > 4) {
+                    v18 += v9;
+                }
+                v9 = 0;
             }
-            if (v5 > 4) {
-                v4 += v5;
+            v14 = v5;
+            v15 = v8;
+        }
+        if (v9 > 4) {
+            v18 += v9;
+        }
+        if (v10 > 10) {
+            v18 -= v10 * 2;
+        }
+        v7 = v6 + v18;
+        v22 = 0;
+        v23 = 0;
+        v24 = 0;
+        v25 = 0;
+        v26 = 0;
+        v27 = 0;
+        v28 = 0;
+        v31 = 0;
+        v30 = 0;
+        v21 = 0;
+        if (v1 < 0) {
+            v21 -= v1;
+        }
+        if (v1 > 0) {
+            v22 += v1;
+        }
+        for (v32 = 0; v32 < 48 - (v1 < 0 ? -v1 : v1); v32++) {
+            if (v1 + v32 >= 48) {
+                continue;
             }
-            v5 = 0;
+            v33 = a0->mUnk_64[v21++];
+            v34 = a1->mUnk_64[v22++];
+            v30 = v33 - v30;
+            v29 = v33 - v34;
+            if (v29 < 0) {
+                v29 = -v29;
+            }
+            v36 = (v33 > v34 ? v33 : v34) / 4 + 2000;
+            if (v29 < v36 ||
+                (v29 < v36 + v30 && (v30 - (v34 - v31) >= 0 ? v30 - (v34 - v31) : -(v30 - (v34 - v31))) < 3200)) {
+                v24++;
+                if (v21 != 0 && v28 == v21 - 1) {
+                    v25 += 2;
+                    v26++;
+                }
+                if (v27 > 10) {
+                    v25 -= v27 * 2;
+                }
+                if (v23 < v27) {
+                    v23 = v27;
+                }
+                v28 = v21;
+                v27 = 0;
+            } else {
+                if (v33 > v34) {
+                    v35 = v33 / v34;
+                } else {
+                    v35 = v34 / v33;
+                }
+                if (v35 >= 5) {
+                    v27++;
+                    if (v35 > 10) {
+                        v35 = v35 >= 30 ? 30 : v35;
+                        v25 -= v35 - 10;
+                    }
+                }
+                if (v26 > 4) {
+                    v25 += v26;
+                }
+                v26 = 0;
+            }
+            v30 = v33;
+            v31 = v34;
         }
-        v8 = v11;
-        v9 = v12;
-    }
-    if (v5 > 4) {
-        v4 += v5;
-    }
-    if (v6 > 10) {
-        v4 -= v6 * 2;
-    }
-    return v3 + v4;
-}
-
-// non-matching: frame, regs, order: the zero slots of the two counts at other offsets vs the slots here; `v4`, `v5`,
-// `v6`, `v11`, `v12` of the helper in r8, r7, r6, r5, r4 vs r4, r6, r5, r8, r7 (87 words differ)
-s32 func_02093760(struct Unk02093bc4 *a0, struct Unk02093bc4 *a1, s32 *a2) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-
-    v1 = 0;
-    for (v2 = -12; v2 < 12; v2 += 2) {
-        v3 = func_02093760_inline(a0->mUnk_04, a1->mUnk_04, v2);
-        v4 = v3 + func_02093760_inline(a0->mUnk_64, a1->mUnk_64, v2);
-        v3 = func_02067ca0(v4, (48 - (v2 >= 0 ? v2 : -v2)) * 2);
-        if (v3 > v1) {
-            v1 = v3;
-            *a2 = v2;
+        if (v26 > 4) {
+            v25 += v26;
+        }
+        if (v27 > 10) {
+            v25 -= v27 * 2;
+        }
+        v3 = v24 + v25;
+        v7 = func_02067ca0(v7 + v3, (48 - (v1 >= 0 ? v1 : -v1)) * 2);
+        if (v7 > v2) {
+            v2 = v7;
+            *a2 = v1;
         }
     }
-    return v1;
+    return v2;
 }
 
 void func_02093754(struct Unk02093bc4 *a0, s16 *a1, s32 a2) {

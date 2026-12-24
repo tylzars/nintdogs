@@ -14,31 +14,12 @@
 #include "itcm/code_01ffd8f8.h"
 #include "main/code_020b0180.h"
 
-struct Unk0213e90c data_0213e90c[25] = {{{0x9a, 0x19, 0, 0}, 0x24cd},
-                                        {{0x3d, 0x14, 0, 0}, 0x1e66},
-                                        {{0x9a, 0x19, 0, 0}, 0x24cd},
-                                        {{0x9a, 0x19, 0, 0}, 0x24cd},
-                                        {{0x9a, 0x19, 0, 0}, 0x24cd},
-                                        {{0x9a, 0x19, 0, 0}, 0x24cd},
-                                        {{0x9a, 0x19, 0, 0}, 0x24cd},
-                                        {{0x9a, 0x19, 0, 0}, 0x24cd},
-                                        {{0x9a, 0x19, 0, 0}, 0x24cd},
-                                        {{0x3d, 0x14, 0, 0}, 0x1e66},
-                                        {{0x9a, 0x19, 0, 0}, 0x24cd},
-                                        {{0x9a, 0x19, 0, 0}, 0x24cd},
-                                        {{0x9a, 0x19, 0, 0}, 0x24cd},
-                                        {{0x9a, 0x19, 0, 0}, 0x24cd},
-                                        {{0x9a, 0x19, 0, 0}, 0x24cd},
-                                        {{0x9a, 0x19, 0, 0}, 0x24cd},
-                                        {{0x9a, 0x19, 0, 0}, 0x24cd},
-                                        {{0x9a, 0x19, 0, 0}, 0x24cd},
-                                        {{0x9a, 0x19, 0, 0}, 0x24cd},
-                                        {{0x9a, 0x19, 0, 0}, 0x24cd},
-                                        {{0x9a, 0x19, 0, 0}, 0x24cd},
-                                        {{0x9a, 0x19, 0, 0}, 0x24cd},
-                                        {{0, 0, 0, 0}, 0},
-                                        {{0, 0, 0, 0}, 0},
-                                        {{0, 0, 0, 0}, 0}};
+struct Unk0213e90c data_0213e90c[25] = {
+    {0x199a, 0x24cd}, {0x143d, 0x1e66}, {0x199a, 0x24cd}, {0x199a, 0x24cd}, {0x199a, 0x24cd},
+    {0x199a, 0x24cd}, {0x199a, 0x24cd}, {0x199a, 0x24cd}, {0x199a, 0x24cd}, {0x143d, 0x1e66},
+    {0x199a, 0x24cd}, {0x199a, 0x24cd}, {0x199a, 0x24cd}, {0x199a, 0x24cd}, {0x199a, 0x24cd},
+    {0x199a, 0x24cd}, {0x199a, 0x24cd}, {0x199a, 0x24cd}, {0x199a, 0x24cd}, {0x199a, 0x24cd},
+    {0x199a, 0x24cd}, {0x199a, 0x24cd}, {0, 0},           {0, 0},           {0, 0}};
 
 void func_020a8ac8(struct Unk021249c8 *a0, void *a1, void *a2) {
     s32 v1;
@@ -125,16 +106,14 @@ static inline s32 func_020a883c_inline(s32 a0, s32 a1) {
     return (s32) (((s64) a0 * a1 + 0x800) >> 12);
 }
 
-// non-matching: frame, regs, order: `a0`, `a1`, `v8`, `v9` in r8, r7, r6, r4 vs r9, r8, r7, r4; the table address is
-// loaded after the last call vs ahead of the two `func_0202755c` calls (67 words differ)
 void func_020a883c(struct Unk021249c8 *a0, struct Unk020a883c *a1) {
     void *v1;
     s32 v2;
     s32 v6;
     s32 v7;
     s32 v8;
-    s32 v9;
     s32 v16;
+    struct Unk0213e90c *v3;
     u8 b0[48];
     struct Unk020a883cZ b48;
     Vec3 b96;
@@ -176,7 +155,7 @@ void func_020a883c(struct Unk021249c8 *a0, struct Unk020a883c *a1) {
             return;
         case 2:
             v8 = a0->mUnk_128;
-            v9 = func_02028108(v1);
+            v3 = &data_0213e90c[func_02028108(v1)];
             func_02027658(v1, (struct Unk02027658 *) &b180);
             func_0202755c(v1, (struct Unk0202755cB *) (&b192));
             b240.x = b192.mUnk_00;
@@ -186,7 +165,7 @@ void func_020a883c(struct Unk021249c8 *a0, struct Unk020a883c *a1) {
             b252.y = b192.mUnk_1c;
             b252.z = b192.mUnk_20;
             func_02028120(v1);
-            v16 = func_020a883c_inline(*(s32 *) &data_0213e90c[v9], func_02028120(v1));
+            v16 = func_020a883c_inline(v3->mUnk_00, func_02028120(v1));
             func_01ff832c(0, &b240, &b180, (Vec3 *) a1);
             func_01ff832c(v8 + v16, &b252, (Vec3 *) a1, (Vec3 *) a1);
             a1->mUnk_00.mUnk_00.mUnk_00.mUnk_04 = a0->mUnk_128;

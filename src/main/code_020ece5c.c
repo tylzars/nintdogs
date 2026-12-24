@@ -12,6 +12,7 @@
 #include "main/code_020ff1b4.h"
 #include "main/code_021018d0.h"
 #include "main/code_02102570.h"
+#include "main/code_02102e30.h"
 #include "screen_data_unpack.h"
 #include "registers.h"
 

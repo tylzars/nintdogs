@@ -278,7 +278,6 @@ void func_020eea98(s32 a0) {
     }
 }
 
-// non-matching: regs: the data pointer and mUnk_a8 loads at +0xf4: r0, r0 vs r1, r0 (2 words)
 void func_020ee910(s32 a0) {
     struct Unk02145f98B *v1;
     struct Unk0209f304_108 *v2;
@@ -311,8 +310,9 @@ void func_020ee910(s32 a0) {
     data_02159eb4->mUnk_4858 = 0;
     data_02159eb4->mUnk_1115c = 1;
     func_020ff1b4(0x18);
-    if (data_02159eb4->mUnk_a8 != 1) {
-        func_02102340(0x18);
+    v3 = data_02159eb4;
+    if (v3->mUnk_a8 != 1) {
+        func_02102340(0x18, v3);
         func_020f3ca0(&(*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00->mUnk_5028);
     }
     func_02103614(2);
@@ -443,22 +443,21 @@ static inline void func_020ee564_inline(struct Unk0215a028 *a0, s32 a1) {
 }
 
 static inline void func_020ee564_inline2(struct Unk020ee564C *a0) {
-    s32 v1;
+    u32 v3;
     struct Unk020ee564B *v2;
+    s32 v1;
 
     v2 = a0->mUnk_48;
     for (v1 = 0; v1 < 0x12; v1++, v2++) {
         if (v2->mUnk_00 != 0) {
             v2->mUnk_00 = 0;
-            NNS_GfdRegisterNewVramTransferTask(0x13, data_02159eb4->mUnk_4840 + (v2->mUnk_18 << 7), v2->mUnk_04,
-                                               v2->mUnk_14);
-            NNS_GfdRegisterNewVramTransferTask(0xe, v2->mUnk_1c << 5, v2->mUnk_10, 0x20);
+            NNS_GfdRegisterNewVramTransferTask(0x13, (v3 = 0xe, data_02159eb4->mUnk_4840) + (v2->mUnk_18 << 7),
+                                               v2->mUnk_04, v2->mUnk_14);
+            NNS_GfdRegisterNewVramTransferTask(v3, v2->mUnk_1c << 5, v2->mUnk_10, 0x20);
         }
     }
 }
 
-// non-matching: regs: loop counter, pointer, 0, 19, 14, 32 and data address in sl, sb, r8, r7, r6, r5, r4 vs r6, r7,
-// r5, r4, sl, sb, r8 (22 words)
 void func_020ee564(void) {
     func_020fadd4();
     func_020ee564_inline2(&((struct Unk020ee564C *) &((struct Unk0215a028 *) data_02159eb4)->mUnk_1dec)[1]);

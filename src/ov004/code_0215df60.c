@@ -14,19 +14,16 @@ static inline s32 func_ov004_0215e258_inline2(s32 a0) {
     return a0 > 0 ? a0 : -a0;
 }
 
-// non-matching: size, frame: the spilled -y of the first pass at sp #60 vs a second copy at sp #0; one pool word for
-// the array address vs two; 4 bytes smaller
 s32 func_ov004_0215e258(void) {
-    s32 i;
+    long i;
     s32 x;
     s32 y;
     s32 v2;
     s32 v3;
-    s32 k;
     s32 j;
     u16 v1;
-    s32 v27;
     s32 v35;
+    s32 v27;
     s32 b20[8];
     struct Unkov004_0215e258V b52 = data_ov004_0216dfec.mUnk_00;
 
@@ -40,10 +37,10 @@ s32 func_ov004_0215e258(void) {
             if (v2 >= 0 && v2 <= 0x3f && v3 >= 0 && v3 <= 0x2f &&
                 (func_ov004_0215e258_inline2(x) < 2 || func_ov004_0215e258_inline2(y) < 2)) {
                 v1 = *(u16 *) ((u8 *) G2S_GetBG2ScrPtr() + func_ov004_0215e258_inline((u8) v2, (u8) v3)) & 0x3ff;
-                for (k = 2; k < 8; k++) {
-                    for (j = 0; j < ((u8 *) &data_ov004_0216ddd4)[k]; j++) {
-                        if (v1 == (data_ov004_0216e3c0->mUnk_11ba[k][j] & 0x3ff)) {
-                            b20[k] = 1;
+                for (i = 2; i < 8; i++) {
+                    for (j = 0; j < (&data_ov004_0216ddd4.mUnk_00)[i]; j++) {
+                        if (v1 == (data_ov004_0216e3c0->mUnk_11ba[i][j] & 0x3ff)) {
+                            b20[i] = 1;
                         }
                     }
                 }
@@ -56,8 +53,8 @@ s32 func_ov004_0215e258(void) {
             v2 = data_ov004_0216e3c0->mUnk_36c4->mUnk_00 + x;
             v3 = data_ov004_0216e3c0->mUnk_36c4->mUnk_01 + y;
             if (v2 >= 0 && v2 <= 0x3f && v3 >= 0 && v3 <= 0x2f) {
-                v1 = *(u16 *) ((u8 *) G2S_GetBG2ScrPtr() + func_ov004_0215e258_inline((u8) v2, (u8) v3)) & 0x3ff;
                 v35 = 0;
+                v1 = *(u16 *) ((u8 *) G2S_GetBG2ScrPtr() + func_ov004_0215e258_inline((u8) v2, (u8) v3)) & 0x3ff;
                 for (j = 0; j < v27; j++) {
                     if (v1 == (data_ov004_0216e3c0->mUnk_11ba[1][j] & 0x3ff)) {
                         v35 = 1;

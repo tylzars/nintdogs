@@ -11,18 +11,16 @@
 CardCommandArg data_0214ea80;
 u8 data_0214eac0[352];
 
-// non-matching: regs, sched: mov r3 and two str at +0x10 vs a str first; str r3 and str r1 at +0x2c after ldr r0 vs
-// before
 void func_020652b4(void) {
     struct Unk0214ec20 *const v1 = &gAccessState;
     s32 v5;
     volatile u32 b8;
 
-    v1->mUnk_08 = -3;
-    v1->mUnk_0c = 0;
+    gAccessState.mUnk_08 = -3;
+    gAccessState.mUnk_0c = 0;
     b8 = 0;
-    v1->mUnk_14 = 0;
-    v1->mUnk_00 = &data_0214ea80;
+    gAccessState.mUnk_14 = 0;
+    gAccessState.mUnk_00 = &data_0214ea80;
     MIi_CpuClearFast(b8, &data_0214ea80, 0x40);
     func_0208022c(&data_0214ea80, 0x40);
     v5 = func_02080724();

@@ -13,6 +13,7 @@
 #include "main/code_020fe530.h"
 #include "main/code_020ff1b4.h"
 #include "main/code_02102570.h"
+#include "main/code_02102e30.h"
 #include "main/code_02103240.h"
 #include "main/code_0211b6c8.h"
 #include "screen_data_unpack.h"

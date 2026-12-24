@@ -224,7 +224,16 @@ void func_ov015_0215a51c(void) {
     func_020058f0();
 }
 
-// non-matching: regs, order: the ldr of mUnk_38 after the str to mUnk_30 and mUnk_34 vs before them
+static inline void func_ov015_0215a144_inline(Vec3 *a0, s32 a1, s32 a2, s32 a3) {
+    s32 v1 = a0->x + a1;
+    s32 v2 = a0->z + a3;
+    s32 v3 = a0->y + a2;
+
+    a0->x = v1;
+    a0->y = v3;
+    a0->z = v2;
+}
+
 void func_ov015_0215a144(void) {
     struct Unk020ca604 *v1;
     struct Unk020ca604 *v8;
@@ -299,9 +308,7 @@ void func_ov015_0215a144(void) {
     v10 = (s32) (((s64) v5 * v9->mUnk_48.z + 0x800) >> 12);
     v11 = (s32) (((s64) v5 * v9->mUnk_48.y + 0x800) >> 12);
     v12 = (s32) (((s64) v5 * v9->mUnk_48.x + 0x800) >> 12);
-    v9->mUnk_30.x += v12;
-    v9->mUnk_30.y += v11;
-    v9->mUnk_30.z += v10;
+    func_ov015_0215a144_inline(&v9->mUnk_30, v12, v11, v10);
     v6 = 0;
     if ((u16) (data_0214d5fc.mUnk_00 & 1) != 0) {
         Vec3 b2;

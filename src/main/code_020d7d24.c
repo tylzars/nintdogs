@@ -278,7 +278,6 @@ static inline u16 func_020d7d24_inline(s32 a0) {
     return (u32) ((u16) v1 * a0) >> 0x10;
 }
 
-// non-matching: regs: the config pointer in ip, its kind in r1 and the table entry in r3 vs r1, r4 and ip
 void func_020d7d24(struct Unk0207d42cB **a0, s32 a1, s32 a2) {
     struct Unk02130fb0 *v1;
     struct Unk02159e7cB *v2;
@@ -325,7 +324,7 @@ void func_020d7d24(struct Unk0207d42cB **a0, s32 a1, s32 a2) {
                 }
                 func_0205ece8(b4, 0x40, data_0214436c, func_020d7ef0(a2), v5);
             } else {
-                func_0205ece8(b4, 0x40, data_02144388);
+                func_0205ece8(b4, 0x40, data_02144388, v4);
             }
             break;
         case 0x10:
@@ -335,7 +334,7 @@ void func_020d7d24(struct Unk0207d42cB **a0, s32 a1, s32 a2) {
             func_0205ece8(b4, 0x40, data_021443bc, v1->mUnk_10);
             break;
         default:
-            func_0205ece8(b4, 0x40, data_021443d0);
+            func_0205ece8(b4, 0x40, data_021443d0, v4);
             break;
     }
     func_0200c4d4(func_020c79a0(a0, b4));

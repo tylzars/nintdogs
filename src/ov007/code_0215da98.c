@@ -18,10 +18,14 @@
 #include "vram_transfer_queue.h"
 #include "registers.h"
 
-// non-matching: frame, regs, order: first loaded file in r8, record base in sb, data pointer spilled at sp+16 vs r4,
-// lr, sp+4
+static inline struct Unkov007_0215de54B *func_ov007_0215de54_inline(struct Unkov007_0215de54 *a0, s32 a1) {
+    struct Unkov007_0215de54B *v1 = a0->mUnk_00;
+    return &v1[a1];
+}
+
 void func_ov007_0215de54(s32 *a0) {
     s32 v21;
+    struct Unkov007_0215de54B *v16;
     struct Unkov007_0215e8d4B *v1;
     struct Unk02085d28 *v2;
     Unk02085d14 *v3;
@@ -35,8 +39,7 @@ void func_ov007_0215de54(s32 *a0) {
     s32 v11;
     struct Unkov006_02162ef8 *v12;
     struct Unkov006_02162ef8 *v13;
-    struct Unkov007_0215de54 *v16;
-    struct Unkov007_0215e8d4B *v17;
+    enum func_ov007_0215de54_enum { func_ov007_0215de54_enum_0 } v17;
     struct Unkov007_0215de54D *v18;
     struct Unkov007_0215de54C *v19;
     struct Unkov007_0215de54E *v20;
@@ -99,16 +102,16 @@ void func_ov007_0215de54(s32 *a0) {
     data_ov007_0215e8d4->mUnk_00 = 0;
     data_ov007_0215e8d4->mUnk_04 = 0;
     data_ov007_0215e8d4->mUnk_08 = func_020ce66c();
-    v17 = data_ov007_0215e8d4;
-    v16 = &v2->mUnk_08;
-    v18 = &v16->mUnk_10;
-    v19 = &v16->mUnk_08;
-    v20 = &v16->mUnk_f8;
+    v17 = (s32) data_ov007_0215e8d4;
     b112 = data_ov007_0215e6b0;
     b144 = data_ov007_0215e6d0;
+    v16 = v2->mUnk_08.mUnk_00;
+    v18 = (struct Unkov007_0215de54D *) (v16 + 2);
+    v19 = (struct Unkov007_0215de54C *) (v16 + 1);
+    v20 = (struct Unkov007_0215de54E *) (v16 + 31);
     v21 = 0;
-    v17->mUnk_10 = v16->mUnk_00[0].mUnk_00 << 0x14 >> 0x14;
-    data_ov007_0215e8d4->mUnk_12 = v16->mUnk_00[0].mUnk_02 << 0x14 >> 0x14;
+    ((struct Unkov007_0215e8d4B *) v17)->mUnk_10 = v16->mUnk_00 << 0x14 >> 0x14;
+    data_ov007_0215e8d4->mUnk_12 = v16->mUnk_02 << 0x14 >> 0x14;
     data_ov007_0215e8d4->mUnk_14 = v18->mUnk_00 << 0x14 >> 0x14;
     data_ov007_0215e8d4->mUnk_16 = v18->mUnk_02 << 0x14 >> 0x14;
     data_ov007_0215e8d4->mUnk_18 = v19->mUnk_00 << 0x14 >> 0x14;
@@ -117,12 +120,15 @@ void func_ov007_0215de54(s32 *a0) {
     data_ov007_0215e8d4->mUnk_5e = v20->mUnk_02 << 0x14 >> 0x14;
     do {
         v22 = b112.mUnk_00[v21];
-        data_ov007_0215e8d4->mUnk_1c[v21].mUnk_00 = v16->mUnk_00[v22].mUnk_00 << 0x14 >> 0x14;
-        data_ov007_0215e8d4->mUnk_1c[v21].mUnk_02 = v16->mUnk_00[v22].mUnk_02 << 0x14 >> 0x14;
+        data_ov007_0215e8d4->mUnk_1c[v21].mUnk_00 =
+            func_ov007_0215de54_inline(&v2->mUnk_08, v22)->mUnk_00 << 0x14 >> 0x14;
+        data_ov007_0215e8d4->mUnk_1c[v21].mUnk_02 =
+            func_ov007_0215de54_inline(&v2->mUnk_08, v22)->mUnk_02 << 0x14 >> 0x14;
         v23 = b144.mUnk_00[v21];
-        data_ov007_0215e8d4->mUnk_3c[v21].mUnk_00 = v16->mUnk_00[v23].mUnk_00 << 0x14 >> 0x14;
+        data_ov007_0215e8d4->mUnk_3c[v21].mUnk_00 =
+            func_ov007_0215de54_inline(&v2->mUnk_08, v23)->mUnk_00 << 0x14 >> 0x14;
         v24 = data_ov007_0215e8d4;
-        v24->mUnk_3c[v21].mUnk_02 = v16->mUnk_00[v23].mUnk_02 << 0x14 >> 0x14;
+        v24->mUnk_3c[v21].mUnk_02 = func_ov007_0215de54_inline(&v2->mUnk_08, v23)->mUnk_02 << 0x14 >> 0x14;
         v21++;
     } while (v21 < 8);
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 1;

@@ -10,6 +10,7 @@
 #include "code_0209ea14.h"
 #include "main/code_020ece5c.h"
 #include "main/code_02102570.h"
+#include "main/code_02102e30.h"
 #include "main/code_02103da8.h"
 #include "screen_data_unpack.h"
 #include "vram_transfer_queue.h"

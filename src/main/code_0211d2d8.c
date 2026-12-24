@@ -26,8 +26,6 @@ static inline s32 func_0211d2d8_inline2(s64 a0, s64 a1) {
     return (s32) ((a0 * a1 + 0x800) >> 12);
 }
 
-// non-matching: regs, order: r1 vs r0 for the zero and the counter of the hiding loop at +0x1a0; the third table word
-// loaded before the loop into r7 vs inside its preheader into fp; str [r9, #56] after vs before add r0, sl, #0x1000
 void func_0211d2d8(void) {
     long i;
     s32 j;
@@ -41,8 +39,6 @@ void func_0211d2d8(void) {
     s32 v9;
     struct Unk021249c8 *v11;
     struct Unk021249c8 *v10;
-    s32 c;
-    s32 m;
     s32 b24;
     s32 b28;
     s32 b32[3];
@@ -73,8 +69,8 @@ void func_0211d2d8(void) {
                 if ((s16) data_0215a080->mUnk_10 <= 0) {
                     data_0215a080->mUnk_10 = 0;
                     n = data_0213187c.mUnk_02;
-                    for (m = 0; m < n; m++) {
-                        data_0215a080->mUnk_190[data_0215a080->mUnk_12].mUnk_00[m]->mUnk_01 |= 1;
+                    for (i = 0; i < n; i++) {
+                        data_0215a080->mUnk_190[data_0215a080->mUnk_12].mUnk_00[i]->mUnk_01 |= 1;
                     }
                     data_0215a080->mUnk_12 = -1;
                 }
@@ -87,22 +83,21 @@ void func_0211d2d8(void) {
             if ((s16) data_0215a080->mUnk_10 <= 0x7f) {
                 v6 = 0xf000 - func_02067ca0((s16) data_0215a080->mUnk_10 * (s16) 0xf << 0xc, 0x7f000);
                 n = data_0213187c.mUnk_02;
-                c = data_02131888[2];
-                for (m = 0; m < n; m++) {
-                    v10 = data_0215a080->mUnk_190[data_0215a080->mUnk_12].mUnk_00[m];
-                    v11 = data_0215a080->mUnk_190[data_021318c4[data_0215a080->mUnk_14].mUnk_10].mUnk_00[m];
+                for (i = 0; i < n; i++) {
+                    v11 = data_0215a080->mUnk_190[data_021318c4[data_0215a080->mUnk_14].mUnk_10].mUnk_00[i];
+                    v10 = data_0215a080->mUnk_190[data_0215a080->mUnk_12].mUnk_00[i];
                     v10->mUnk_01 &= ~1;
                     func_020ca7ac(v11, (0x1f - ((s16) data_0215a080->mUnk_10 >> 2)) & 0xff);
                     func_020ca7ac(v10, ((s16) data_0215a080->mUnk_10 >> 2) & 0xff);
-                    v10->mUnk_30 = c * (m - (n >> 1));
+                    v10->mUnk_30 = data_02131888[2] * (i - (n >> 1));
                     v11->mUnk_38 = -(0xf000 - v6);
                     v10->mUnk_38 = v6 + 0x1000;
                 }
             } else {
                 n = data_0213187c.mUnk_02;
-                for (m = 0; m < n; m++) {
-                    v10 = data_0215a080->mUnk_190[data_021318c4[data_0215a080->mUnk_14].mUnk_10].mUnk_00[m];
-                    v11 = data_0215a080->mUnk_190[data_0215a080->mUnk_12].mUnk_00[m];
+                for (i = 0; i < n; i++) {
+                    v10 = data_0215a080->mUnk_190[data_021318c4[data_0215a080->mUnk_14].mUnk_10].mUnk_00[i];
+                    v11 = data_0215a080->mUnk_190[data_0215a080->mUnk_12].mUnk_00[i];
                     v10->mUnk_01 |= 1;
                     v11->mUnk_38 = 0;
                 }

@@ -46,31 +46,36 @@ static inline s32 func_ov009_0215abc0_inline(s32 a0, s32 a1) {
     return (s32) (((s64) a0 * a1 + 0x800) >> 12);
 }
 
-// non-matching: frame, regs, order: push r4-r6 vs r4-r7 and sub sp #4; x stored before the second angle is read vs
-// after; 70 words differ
 void func_ov009_0215abc0(struct Unkov009_0215a360 *a0) {
     Vec3 *v1;
+    s32 v2;
+    s32 v3;
     s32 v4;
-    s32 v5;
+    s16 v5;
+    u16 v6;
+    u16 v7;
     u16 v8;
-    u16 v9;
-    u16 v10;
+    s32 v9;
 
-    v8 = a0->mUnk_6c;
-    v9 = a0->mUnk_6e;
-    v10 = a0->mUnk_70;
     v1 = (Vec3 *) &a0->mUnk_14;
-    v1[0].x = (((s16 *) data_02124e64)[(v8 >> 4) * 2 + 1] * a0->mUnk_68) >> 12;
-    v4 = ((s16 *) data_02124e64)[(v9 >> 4) * 2];
-    v5 = ((s16 *) data_02124e64)[(v9 >> 4) * 2 + 1];
-    v1[0].y = (((s16 *) data_02124e64)[(v8 >> 4) * 2] * a0->mUnk_68) >> 12;
-    v1[0].z = (((s16 *) data_02124e64)[(v8 >> 4) * 2 + 1] * a0->mUnk_68) >> 12;
-    v1[0].x = (v1[0].x * v4 + v1[1].x) >> 12;
+    v6 = a0->mUnk_6c;
+    v7 = a0->mUnk_6e;
+    v5 = ((s16 *) data_02124e64)[(v6 >> 4) * 2 + 1];
+    v2 = ((s16 *) data_02124e64)[(v7 >> 4) * 2];
+    v3 = ((s16 *) data_02124e64)[(v7 >> 4) * 2 + 1];
+    v8 = a0->mUnk_70;
+    v9 = (v8 >> 4) * 2;
+    v1[0].x = (v5 * a0->mUnk_68) >> 12;
+    v4 = ((s16 *) data_02124e64)[(v6 >> 4) * 2];
+    v1[0].y = (v4 * a0->mUnk_68) >> 12;
+    v1[0].z = (v5 * a0->mUnk_68) >> 12;
+    v1[0].x = (v1[0].x * v2 + v1[1].x) >> 12;
     v1[0].y = v1[0].y + v1[1].y;
-    v1[0].z = (v1[0].z * v5 + v1[1].z) >> 12;
-    v1[2].x = func_ov009_0215abc0_inline(((s16 *) data_02124e64)[(v10 >> 4) * 2], v5);
-    v1[2].y = ((s16 *) data_02124e64)[(v10 >> 4) * 2 + 1];
-    v1[2].z = -func_ov009_0215abc0_inline(((s16 *) data_02124e64)[(v10 >> 4) * 2], v4);
+    v1[0].z = (v1[0].z * v3 + v1[1].z) >> 12;
+    v4 = ((s16 *) data_02124e64)[v9];
+    v1[2].x = func_ov009_0215abc0_inline(v4, v3);
+    v1[2].y = ((s16 *) data_02124e64)[v9 + 1];
+    v1[2].z = -func_ov009_0215abc0_inline(v4, v2);
 }
 
 struct Unkov009_0215a47cU *func_ov009_0215ab00(s32 *a0) {

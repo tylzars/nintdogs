@@ -19,20 +19,25 @@ static inline s32 func_020aff08_inline(struct Unk020aff08 *a0, s32 a1, Vec3 *a2)
     return 0;
 }
 
-// non-matching: frame, regs, order: &b12 as sp + 12 with a9 held in r8 vs &b12 kept in fp with a9 loaded at its call;
-// 55 words differ (first +0x8)
+static inline void func_020aff08_inline2(void *a0, s32 a1) {
+    s32 *v1 = a0;
+
+    v1[0] = a1;
+    v1[1] = a1;
+    v1[2] = a1;
+}
+
 s32 func_020aff08(struct Unk020aff08 *a0, s32 a1, void *a2, u8 *a3, s32 a4, s32 (*a5)(), s32 (*a6)(), s32 (*a7)(),
                   s32 (*a8)(), s32 (*a9)()) {
+    s16 v6;
     Vec3 *v1;
     s32 v2;
     s32 v3;
     u8 *v4;
     u8 *v5;
-    s16 v6;
     s32 v7;
     void *v8;
     s32 v9;
-    s32 v10;
     Vec3 *v11;
     s32 v12;
     void *v13;
@@ -44,26 +49,20 @@ s32 func_020aff08(struct Unk020aff08 *a0, s32 a1, void *a2, u8 *a3, s32 a4, s32 
     u8 b36[48];
     struct Unk020aff08X b84;
 
-    v1 = &b12;
     v2 = 0;
-    v1->x = v2;
-    v1->y = v2;
-    v1->z = v2;
+    func_020aff08_inline2(&b12, 0);
+    v1 = &b12;
     v3 = a0->mUnk_90;
     v4 = a2;
     v5 = a3;
     if (v3 != 0 && v3 != 2 && v3 != 6 && v3 != 8) {
-        v6 = 0;
         v7 = 0;
-        do {
+        for (v6 = 0; v6 < 3; v6++) {
             v8 = func_01ffdb08(v6);
             v9 = a0->mUnk_98;
             if (v8 != 0 && v6 != v9 && func_02034e14(v8) == 0) {
-                v10 = func_020b1f88(v8, &a0->mUnk_bc, a1, v1);
-                if (v10 != 0) {
-                    a0->mUnk_16c = a0->mUnk_16c | (1 << v6 + 3);
-                }
-                if (v10 != 0) {
+                if (func_020b1f88(v8, &a0->mUnk_bc, a1, v1) != 0) {
+                    a0->mUnk_16c |= 1 << (v6 + 3);
                     v2 = 1;
                 }
                 if (func_020344e8(v8) != 0 && a0->mUnk_a2 == 0 && (a0->mUnk_16c & 7) == 0 &&
@@ -78,8 +77,7 @@ s32 func_020aff08(struct Unk020aff08 *a0, s32 a1, void *a2, u8 *a3, s32 a4, s32 
                     b12.z = v7;
                 }
             }
-            v6++;
-        } while (v6 < 3);
+        }
         if (v2 != 0) {
             a5(a0, &b12);
         }
@@ -93,12 +91,10 @@ s32 func_020aff08(struct Unk020aff08 *a0, s32 a1, void *a2, u8 *a3, s32 a4, s32 
         if (a7 != 0) {
             v13 = b36;
             if (func_020b0180(a0, v4, v5, v11, v13) != 0) {
-                a7(a0, &b24, v13);
+                a7(a0, &b24, b36);
             }
-        } else {
-            if (func_020aff08_inline(a0, a1, &b24) != 0) {
-                a6(a0, &b24);
-            }
+        } else if (func_020aff08_inline(a0, a1, &b24) != 0) {
+            a6(a0, &b24);
         }
     }
     v15 = a0->mUnk_90;

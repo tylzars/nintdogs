@@ -44,8 +44,23 @@ static inline void func_02022124_inline2(struct Unk0215a070 *a0, s32 a1, s32 a2,
     }
 }
 
-// non-matching: regs, order: r6, r5 vs r5, r6 at +0x1c8; mov r1 before ldr r0 vs ldr r0 before mov r1 at +0x1d8; 7
-// words differ (first +0x1c8)
+static inline void func_02022124_inline3(struct Unk0215a070 *a0, s32 a1, const u16 *a2, Vec3 *a3, const u8 *a4) {
+    struct Unk020a5fcc *v1;
+    s32 v2;
+    struct Unk0215a070 *v3;
+    struct Unk0214da84 *v4;
+
+    v4 = data_0214da84;
+    v3 = func_02022124_inline(a0);
+    (&v4->mUnk_73e0)[a1] = func_0208129c(v3, (s16) a2[a1], (struct Unk0208129c *) &a3[a4[a1]]);
+    if ((&data_0214da84->mUnk_73e0)[a1] != 0) {
+        v1 = (struct Unk020a5fcc *) func_020a5fcc();
+        v2 = func_02067ca0(v1->mUnk_30.mUnk_18.mUnk_24,
+                           ((struct Unk020a5fcc *) func_020a5fcc())->mUnk_30.mUnk_18.mUnk_26);
+        (&data_0214da84->mUnk_73e0)[a1]->mUnk_54 = (s16) (s32) (((s64) v2 * 0x1c00 + 0x800) >> 12);
+    }
+}
+
 void func_02022124(void *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     struct Unk02027f7c *v0;
     struct Unk0214da84 *v1;
@@ -88,8 +103,7 @@ void func_02022124(void *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
 
         func_0202285c(a0, &b20[0], &b20[1]);
         for (v29 = 0; v29 < 3; v29++) {
-            s32 v35 = (s16) b8[v29];
-            func_02022124_inline2(data_0215a070, v29, v35, (struct Unk0208129c *) &b20[b14[v29]]);
+            func_02022124_inline3(data_0215a070, v29, b8, b20, b14);
         }
     }
     data_0214da84->mUnk_0c = 2;

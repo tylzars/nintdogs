@@ -8,22 +8,20 @@
 #include "code_0209ea14.h"
 #include "code_020a0bf0.h"
 #include "main/code_02102570.h"
+#include "main/code_02102e30.h"
 
 static inline void func_020a05c8_inline(s32 a0, u16 a1, s32 a2) {
     s32 v1;
-    s32 v3;
     s32 v2;
-    s32 v4;
+    s32 v3;
 
     v1 = func_0210303c(a0, a1);
-    v2 = a1;
-    for (v3 = 0; v3 < a2 - 1; v3++) {
-        v4 = func_0210306c(a0, (u16) v2);
-        func_02102e30(a0, (u16) (u32) v2, v4, func_0210303c(a0, (u16) (v2 + 1)));
-        v2++;
+    for (v2 = 0; v2 < a2 - 1; v2++) {
+        v3 = func_0210306c(a0, (u16) (a1 + v2));
+        func_02102e30(a0, (u16) (u32) (a1 + v2), v3, func_0210303c(a0, (u16) (a1 + v2 + 1)));
     }
-    v4 = a1 + a2 - 1;
-    func_02102e30(a0, (u16) v4, func_0210306c(a0, (u16) (u32) v4), v1);
+    v3 = a1 + a2 - 1;
+    func_02102e30(a0, (u16) v3, func_0210306c(a0, (u16) (u32) v3), v1);
 }
 
 static inline void func_020a05c8_inline2(struct Unk0209fea8 *a0) {
@@ -37,11 +35,12 @@ static inline void func_020a05c8_inline2(struct Unk0209fea8 *a0) {
     }
 }
 
-// non-matching: regs, order: r9/r2/r1 vs r2/r1/r9 for the width, height and bounds of the hit test; r7/r6 vs r6/r7 for
-// i and the count of the rotate loop (36 words differ)
+static inline u16 func_020a05c8_inline3(struct Unk0209fea8 *a0, s32 a1) {
+    return a0->mUnk_04 + a1;
+}
+
 void func_020a05c8(struct Unk0209fea8 *a0) {
-    s32 v1;
-    u16 v2;
+    s32 v2;
     s32 v3;
     s32 v4;
     s32 v5;
@@ -49,15 +48,11 @@ void func_020a05c8(struct Unk0209fea8 *a0) {
     s32 v7;
     struct Unk0215a028 *v8;
     struct Unk02085e3c *v9;
-    u32 v11;
-    s32 v12;
     s32 v13;
-    s32 v14;
     s32 v39;
-    s32 v16;
-    s32 v10;
     s32 v17;
     s32 v18;
+    s32 v10;
     s32 v19;
     s32 v20;
     s32 v21;
@@ -71,6 +66,7 @@ void func_020a05c8(struct Unk0209fea8 *a0) {
     s32 v36;
     s32 v37;
     s32 v15;
+    s32 v16;
     s32 v40;
     s32 v41;
     s32 v38;
@@ -79,9 +75,8 @@ void func_020a05c8(struct Unk0209fea8 *a0) {
     s32 v47;
     s32 v48;
 
-    v1 = a0->mUnk_04;
-    v2 = v1 + 7;
-    v3 = (u16) (v2 + 1);
+    v2 = func_020a05c8_inline3(a0, 7);
+    v3 = func_020a05c8_inline3(a0, 8);
     v4 = data_0214d624.mUnk_00;
     v5 = data_0214d624.mUnk_01;
     v6 = func_0210303c(2, v2);
@@ -90,15 +85,12 @@ void func_020a05c8(struct Unk0209fea8 *a0) {
     if (v8->mUnk_4000.mUnk_860 != 0 && (data_0214d624.mUnk_02 & 1) != 0) {
         v9 = func_02085e3c((struct Unk02085e3cZ *) v8->mUnk_1dec.mUnk_528.mUnk_04, (u16) (a0->mUnk_08 + 2));
         v10 = 1;
-        v11 = v9->mUnk_04 + 1;
-        v12 = v11 + (v11 >> 0x1f);
+        v17 = (v9->mUnk_04 + 1) / 2;
         v13 = v9->mUnk_00 << 0x14 >> 0x14;
-        v14 = v9->mUnk_05 + 1;
+        v18 = (v9->mUnk_05 + 1) / 2;
         v15 = 1;
         v16 = 1;
-        v17 = v12 >> 1;
-        v18 = v14 / 2;
-        if (v4 >= v13 - (v12 >> 1) - 0x1e && v4 <= v13 + v17 + 0x1e) {
+        if (v4 >= v13 - v17 - 0x1e && v4 <= v13 + v17 + 0x1e) {
             v16 = 0;
         }
         if (v16 == 0 && v5 >= (v9->mUnk_02 << 0x14 >> 0x14) - v18 - 0x1e) {

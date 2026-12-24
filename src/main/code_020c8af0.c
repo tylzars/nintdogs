@@ -500,7 +500,7 @@ void func_020c8af0(struct Unk02159e0c *a0) {
     if (a0->mUnk_32 <= 0) {
         return;
     }
-    v2 = &a0->mUnk_38;
+    v2 = a0->mUnk_38;
     v3 = 0;
     do {
         v4 = v2->mUnk_48;

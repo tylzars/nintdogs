@@ -171,12 +171,10 @@ s32 func_020b2c40(struct Unk020b2c40 *a0) {
     return v1;
 }
 
-// non-matching: size, frame: 4 bytes larger (0x108 vs 0x104); a2 and a3 spilled with a4 in fp vs a3 and a4 spilled with
-// a2 in fp
 void func_020b2b3c(s16 *a0, s16 *a1, Vec3 *a2, Vec3 *a3, Vec3 *a4) {
+    s16 v4;
     s32 v1;
     s32 v3;
-    s16 v4;
     void *v6;
     s32 v7;
     s32 v8;
@@ -188,8 +186,7 @@ void func_020b2b3c(s16 *a0, s16 *a1, Vec3 *a2, Vec3 *a3, Vec3 *a4) {
     *a1 = -1;
     *a0 = -1;
     v3 = -v1;
-    v4 = 0;
-    do {
+    for (v4 = 0; v4 < 3; v4++) {
         v6 = func_01ffdb08(v4);
         if (v6 != 0 && func_02033edc(v6) == 0) {
             func_02027658(v6, (struct Unk02027658 *) (&b16));
@@ -207,8 +204,7 @@ void func_020b2b3c(s16 *a0, s16 *a1, Vec3 *a2, Vec3 *a3, Vec3 *a4) {
                 *a1 = v4;
             }
         }
-        v4++;
-    } while (v4 < 3);
+    }
 }
 
 s32 func_020b2af4(s32 a0) {

@@ -343,17 +343,13 @@ s32 func_020cf600(void) {
 static inline s32 func_020cf588_inline(s32 a0, s32 a1) {
     s32 v1;
     s16 v2;
-    s16 v5;
-    s8 v6;
-    s8 v4;
-    struct Unk020ceb98 *v7;
 
     v1 = 0;
     for (v2 = 0; v2 < 0xc8; v2++) {
-        v7 = &data_02159e38->mUnk_141c->mUnk_248[v2];
-        v4 = v7->mUnk_03;
-        v5 = data_02159e38->mUnk_141c->mUnk_248[v2].mUnk_00;
-        v6 = v7->mUnk_02;
+        s32 v5 = ((struct Unk020ceb98 *) ((u8 *) data_02159e38->mUnk_141c->mUnk_248 + v2 * 4))->mUnk_00;
+        s32 v6 = ((struct Unk020ceb98 *) ((u8 *) data_02159e38->mUnk_141c->mUnk_248 + v2 * 4))->mUnk_02;
+        s32 v4 = ((struct Unk020ceb98 *) ((u8 *) data_02159e38->mUnk_141c->mUnk_248 + v2 * 4))->mUnk_03;
+
         if (v4 > 0 && v6 == a0 && v5 == a1) {
             v1 = v4;
             break;
@@ -362,8 +358,7 @@ static inline s32 func_020cf588_inline(s32 a0, s32 a1) {
     return v1;
 }
 
-// non-matching: regs, order: stepped element pointer and lsl #2 for the ldrsh vs add of a stepped offset to the array
-// address; 13 words differ (first +0x14)
+// non-matching: sched: mov r5, r2 after the two pointer loads vs before them; 3 words differ (first +0x14)
 s32 func_020cf588(s32 a0, s32 a1) {
     return func_020cf588_inline(a0, a1);
 }
@@ -412,8 +407,8 @@ static inline void func_020cf19c_inline(struct Unk020ceb98 *a0, s16 a1, s32 a2, 
     }
 }
 
-// non-matching: regs, order: stepped element pointer and lsl #2 for the ldrsh in both inlined loops vs add of a stepped
-// offset to the array address; 36 words differ (first +0x200)
+// non-matching: regs, sched: the zero of both inlined loops set after the pointer loads vs before them, the values of
+// the loops in other registers; 25 words differ (first +0x200)
 void func_020cf19c(void *a0, s32 a1) {
     struct Unk02131554 *v5;
     s32 v1;

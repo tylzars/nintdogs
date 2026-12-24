@@ -10,6 +10,7 @@
 #include "main/code_020fc67c.h"
 #include "main/code_020fda08.h"
 #include "main/code_02102570.h"
+#include "main/code_02102e30.h"
 
 s32 data_0214529c = 1;
 u16 data_0215a00c;

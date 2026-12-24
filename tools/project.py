@@ -115,6 +115,7 @@ PATH_COMPILERS = {
     "src/main/code_020f18dc.c": "1.2/b56",
     "src/main/code_020f240c.c": "1.2/b56",
     "src/main/code_020fbab8.c": "1.2/b56",
+    "src/main/code_02102570.c": "1.2/b56",
     "src/main/code_02117310.c": "1.2/b56",
     "src/ov027/code_0215a0a0_ov027.c": "1.2/b56",
 }

@@ -31,8 +31,10 @@ s32 func_0207c53c(void) {
     return -1;
 }
 
-// non-matching: size, frame: 8 bytes larger (0x168 vs 0x160); 44 words differ (first +0x4): the second half loads the
-// 0x2c halfword first and 0x1c late, with three stack words vs 0x1c, 0x20, 0x24, 0x28 loaded first and one stack word
+static inline s32 func_0207c3dc_inline(struct Unk0207c3dcY *a0) {
+    return a0->mUnk_1c;
+}
+
 void func_0207c3dc(struct Unk0207c3dcZ *a0, struct Unk0207c3dcY *a1) {
     s32 v1;
     s32 v2;
@@ -42,6 +44,7 @@ void func_0207c3dc(struct Unk0207c3dcZ *a0, struct Unk0207c3dcY *a1) {
     s32 v6;
     s32 v7;
     s32 v8;
+    s64 v9;
     s64 v10;
     s64 v11;
     s32 v12;
@@ -60,8 +63,9 @@ void func_0207c3dc(struct Unk0207c3dcZ *a0, struct Unk0207c3dcY *a1) {
     a0->mUnk_04 = (s32) ((s64) v6 * v5 >> 12) * FX_GetDivResult() >> 0xc;
     FX_DivAsync(v1, v2);
     v10 = ((s64) a1->mUnk_24 * a1->mUnk_20 - (s64) a1->mUnk_28 * a1->mUnk_22) >> 12;
-    v11 = ((s64) a1->mUnk_28 * a1->mUnk_20 + (s64) a1->mUnk_24 * a1->mUnk_22) >> 12;
-    v12 = v7 + (s32) (a1->mUnk_1c * v10 >> 12);
+    v9 = (s64) a1->mUnk_24 * a1->mUnk_22;
+    v11 = ((s64) a1->mUnk_28 * a1->mUnk_20 + v9) >> 12;
+    v12 = v7 + (s32) (func_0207c3dc_inline(a1) * v10 >> 12);
     a0->mUnk_30 = a1->mUnk_2c * (v8 - (s32) (v11 * a1->mUnk_18 >> 12)) << 4;
     a0->mUnk_34 = -a1->mUnk_2e * (v12 - 0x1000) << 4;
     a0->mUnk_10 = -v8 * FX_GetDivResult() >> 0xc;

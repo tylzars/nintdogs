@@ -67,7 +67,7 @@ void func_02081e6c(struct Unk02081e6cZ *a0, struct Unk02081e6c_112 *a1, s32 a2) 
     if (b36.mUnk_01_1 != 0) {
         v9 = v1->mUnk_08;
         if (v9->mUnk_08_0 == 0) {
-            b40[v4].mUnk_00 = func_0208546c;
+            b40[v4].mUnk_00 = (s32(*)()) func_0208546c;
             b40[v4++].mUnk_04 = v9->mUnk_08_1;
         }
     }

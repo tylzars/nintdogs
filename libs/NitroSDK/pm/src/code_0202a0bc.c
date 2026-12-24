@@ -17,7 +17,8 @@
 static inline void func_0202a0bc_inline(struct Unk02028ca0 *a0, s32 a1, s32 a2) {
     s16 v1;
 
-    v1 = a0->mUnk_9e8->mUnk_18[a1] + a2;
+    v1 = a0->mUnk_9e8->mUnk_18[a1];
+    v1 = (s16) (v1 + a2);
     a0->mUnk_d2 = 1;
     if (v1 < 0) {
         v1 = 0;
@@ -40,10 +41,14 @@ static inline s32 func_0202a0bc_inline2(s32 a0, s32 a1, s32 a2) {
 
 static inline void func_0202a0bc_inline3(struct Unk02028ca0 *a0, s32 a1, s32 a2) {
     s32 v1;
+    s32 v2;
+    s32 v3;
 
     v1 = a0->mUnk_9e8->mUnk_50[a1] + a2;
     a0->mUnk_d2 = 1;
-    v1 = func_0202a0bc_inline2(v1, a0->mUnk_9e8->mUnk_3c[a1] - 0x1388, a0->mUnk_9e8->mUnk_3c[a1] + 0x1388);
+    v2 = a0->mUnk_9e8->mUnk_3c[a1] - 0x1388;
+    v3 = a0->mUnk_9e8->mUnk_3c[a1] + 0x1388;
+    v1 = func_0202a0bc_inline2(v1, v2, v3);
     a0->mUnk_9e8->mUnk_50[a1] = func_0202a0bc_inline2(v1, 0, 0x2710);
 }
 
@@ -156,8 +161,6 @@ s32 func_0202a308(s32 a0) {
                          (struct Unk02009c1c *) (a0 + 0x18c));
 }
 
-// non-matching: regs, order: asrs r4 at +0x28 and +0x64 vs asrs lr and asrs ip; ldr ip from the pool at +0x54 vs no
-// ldr; add r1, r2, ip and add r2, r2, r3 vs add r1, r2, r3 and add r2, r2, ip
 void func_0202a0bc(void *a0) {
     struct Unk02028ca0 *v1 = a0;
 

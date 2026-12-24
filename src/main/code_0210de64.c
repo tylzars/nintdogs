@@ -103,8 +103,8 @@ static inline void func_0210de64_inline5(struct Unk0210ed0cB *a0, s32 a1) {
     v1->mUnk_08 = a1;
 }
 
-// non-matching: regs, order: mov r3, #0, mov r2, #0x800 and the pool load of 0x333 before the three stores to v2, sums
-// through r6 and r7 vs mov r1, #0 and mov r1, #0x800 after ldr r2, [r4, #12], sums through r1 and r2 (+0x54c)
+// non-matching: regs, order: mov r3, #0, mov r2, #0x800 and the pool load of 0x333 before the three stores to v2 vs mov
+// r1, #0, mov r1, #0x800 and the load after them (+0x54c); regs: sums through r6 and r7 vs r1 and r2
 void func_0210de64(struct Unk0210de0c *a0) {
     struct Unk0210e4acC *v1;
     struct Unk0210ebdc *v2;

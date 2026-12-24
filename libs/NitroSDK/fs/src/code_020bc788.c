@@ -251,7 +251,6 @@ s32 func_020bcbb4(struct Unk020bcfb0 *a0, s32 a1, s32 a2) {
     return v1;
 }
 
-// non-matching: sched: add of the second buffer address before the offset counter is set vs after it (+0x2c)
 s32 func_020bcaf0(struct Unk020bcfb0 *a0, s32 a1, s32 a2) {
     s32 v1;
     s32 i;
@@ -263,13 +262,13 @@ s32 func_020bcaf0(struct Unk020bcfb0 *a0, s32 a1, s32 a2) {
     v1 = 0;
     i = 0;
     if (a0->mUnk_00 > 0) {
-        v2 = &b20;
         do {
             if (a0->mUnk_0c[i] != 1) {
                 b8.mUnk_00 = 0;
                 b8.mUnk_04 = 0;
                 b8.mUnk_08 = 0;
                 v3 = a0->mUnk_04;
+                v2 = (struct Unk020b1becB *) &b20;
                 v2->mUnk_00 = 0;
                 v2->mUnk_04 = 0;
                 v2->mUnk_08 = 0;

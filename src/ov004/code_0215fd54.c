@@ -23,14 +23,11 @@ static inline u16 func_ov004_0215fd54_inline2(s32 a0) {
     return ((u16 *) &data_ov004_0216e3c0->mUnk_36c4->mUnk_264)[v1];
 }
 
-static inline s32 func_ov004_0215fd54_inline3(s32 a0) {
-    struct Unkov004_0216e3c0B *v3 = data_ov004_0216e3c0;
-    u32 v1 = a0 >> 1;
-    u16 v2 = ((u16 *) &v3->mUnk_36c4->mUnk_264)[v1];
+static inline s32 func_ov004_0215fd54_inline3(u16 a0) {
     s32 i;
 
     for (i = 0; i < 0x1d; i++) {
-        if (v2 == v3->mUnk_be0[i]) {
+        if (a0 == data_ov004_0216e3c0->mUnk_be0[i]) {
             return i;
         }
     }
@@ -38,15 +35,18 @@ static inline s32 func_ov004_0215fd54_inline3(s32 a0) {
 }
 
 static inline void func_ov004_0215fd54_inline4(u32 a0, u32 a1, const u8 *a2) {
-    func_ov004_02160654(a0, a1, a2[func_ov004_0215fd54_inline3(func_ov004_0215fd54_inline5(a0, a1))]);
+    func_ov004_02160654(
+        a0, a1, a2[func_ov004_0215fd54_inline3(func_ov004_0215fd54_inline2(func_ov004_0215fd54_inline5(a0, a1)))]);
 }
 
 static inline void func_ov004_0215fd54_inline7(u8 a0, u32 a1, const u8 *a2) {
-    func_ov004_02160654(a0, a1, a2[func_ov004_0215fd54_inline3(func_ov004_0215fd54_inline5(a0, a1))]);
+    func_ov004_02160654(
+        a0, a1, a2[func_ov004_0215fd54_inline3(func_ov004_0215fd54_inline2(func_ov004_0215fd54_inline5(a0, a1)))]);
 }
 
 static inline void func_ov004_0215fd54_inline8(u32 a0, u8 a1, const u8 *a2) {
-    func_ov004_02160654(a0, a1, a2[func_ov004_0215fd54_inline3(func_ov004_0215fd54_inline5(a0, a1))]);
+    func_ov004_02160654(
+        a0, a1, a2[func_ov004_0215fd54_inline3(func_ov004_0215fd54_inline2(func_ov004_0215fd54_inline5(a0, a1)))]);
 }
 
 static inline s32 func_ov004_0215fd54_inline6(u32 a0, u32 a1) {
@@ -66,7 +66,6 @@ static inline u16 func_ov004_0215fd54_inline9(s32 a0) {
     return *(u16 *) ((u8 *) G2S_GetBG2ScrPtr() + a0);
 }
 
-// non-matching: regs: the counter of the first tile search in r0 vs r2, its array address in r2 vs r0
 void func_ov004_0215fd54(u32 a0, u32 a1) {
     s32 v1;
     s32 v2;

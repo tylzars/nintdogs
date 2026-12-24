@@ -242,43 +242,37 @@ s32 func_02065814(void) {
     return func_020651f0();
 }
 
-// non-matching: order: the pool ldr at +0x1a8 before the str at +0x1ac vs after it
 void func_0206563c(s32 a0) {
     CardCommandArg *v1;
-    s32 v2;
-    s32 v3;
+    u32 v2;
 
     v1 = gAccessState.mUnk_00;
     MI_CpuFill8(&v1->mTotalSize, 0, 0x28);
     v1->mType = a0;
-    if (a0 == 0) {
-        return;
-    }
-    v2 = 1 << ((a0 >> 8) & 0xff);
-    v3 = a0 & 0xff;
-    v1->mTotalSize = v2;
-    if (v3 == 1) {
-        switch (v2) {
-            case 0x200:
-                v1->mPageSize = 0x10;
-                v1->mAddrWidth = 1;
-                v1->mUnk_28 = 0x4f;
-                return;
-            case 0x2000:
-                v1->mPageSize = 0x20;
-                v1->mAddrWidth = 2;
-                v1->mUnk_28 = 0x4f;
-                return;
-            case 0x10000:
-                v1->mPageSize = 0x80;
-                v1->mAddrWidth = 2;
-                v1->mUnk_28 = 0x9e;
-                return;
-            default:
-                goto l1;
-        }
-    } else {
-        if (v3 == 2) {
+    if (a0 != 0) {
+        v2 = 1 << ((a0 >> 8) & 0xff);
+        v1->mTotalSize = v2;
+        if ((a0 & 0xff) == 1) {
+            switch (v2) {
+                case 0x200:
+                    v1->mPageSize = 0x10;
+                    v1->mAddrWidth = 1;
+                    v1->mUnk_28 = 0x4f;
+                    return;
+                case 0x2000:
+                    v1->mPageSize = 0x20;
+                    v1->mAddrWidth = 2;
+                    v1->mUnk_28 = 0x4f;
+                    return;
+                case 0x10000:
+                    v1->mPageSize = 0x80;
+                    v1->mAddrWidth = 2;
+                    v1->mUnk_28 = 0x9e;
+                    return;
+                default:
+                    goto l1;
+            }
+        } else if ((a0 & 0xff) == 2) {
             switch (v2) {
                 case 0x40000:
                     v1->mUnk_2c = 0x18b;
@@ -302,17 +296,19 @@ void func_0206563c(s32 a0) {
             v1->mAddrWidth = 3;
             v1->mUnk_28 = 0x4f;
             return;
+        } else if ((a0 & 0xff) == 3) {
+            if (v2 == 0x2000 || v2 == 0x8000) {
+                v1->mPageSize = v2;
+                v1->mAddrWidth = 2;
+                return;
+            }
         }
-        if (v3 == 3 && (v2 == 0x2000 || v2 == 0x8000)) {
-            v1->mPageSize = v2;
-            v1->mAddrWidth = 2;
-            return;
-        }
+    l1:
+        v1->mType = 0;
+        v1->mTotalSize = 0;
+        gAccessState.mUnk_00->mResult = 3;
+        return;
     }
-l1:
-    v1->mType = 0;
-    v1->mTotalSize = 0;
-    gAccessState.mUnk_00->mResult = 3;
 }
 
 void func_020655ec(s32 a0, s32 a1, s32 a2) {

@@ -6,6 +6,7 @@
 #include "code_0208fda4.h"
 #include "code_0209dc90.h"
 #include "main/code_02102570.h"
+#include "main/code_02102e30.h"
 
 void func_020a16b4(void) {}
 

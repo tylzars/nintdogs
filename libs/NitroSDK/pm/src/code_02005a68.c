@@ -365,7 +365,7 @@ void func_02005f74(void) {
 
 static inline void func_02005e68_inline(s32 a0, s32 a1, u32 a2) {
     if (data_0214cf54 != 0 && (u32) a0 < 32 && (u32) a1 < 24) {
-        ((u16(*)[0x400]) data_0214cfe0)[(a0 >> 5) + (a1 >> 5) * 2][(a0 & 31) + (a1 & 31) * 32] =
+        ((u16(*)[0x400]) data_0214cfe0)[(a0 >> 5) + (a1 >> 5) * 2][((a1 & 31) << 5) + (a0 & 31)] =
             ((a2 - 32) & 0x3fff) | 0xf000;
     }
 }
@@ -389,8 +389,6 @@ static inline void func_02005e68_inline2(u8 a0, u8 a1, const u8 *a2) {
     }
 }
 
-// non-matching: regs: and at +0xc0 and +0xc4: lr from r1, ip from r4 vs lr from r4, ip from r1; the add at +0xc8: add
-// ip, lr, ip, lsl #5 vs add ip, ip, lr, lsl #5
 void func_02005e68(u8 a0, u8 a1, const u8 *a2, ...) {
     u8 *v;
 

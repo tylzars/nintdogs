@@ -10,16 +10,16 @@ struct Unk0214ec20;
 struct Unk0207ff40 {
     /* 00 */ u8 pad_00[0x4];
     /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
+    /* 08 */ volatile s32 mUnk_08;
+    /* 0c */ volatile s32 mUnk_0c;
     /* 10 */ struct Unk0207ff40 *mUnk_10;
 };
 
 struct Unk0214ec20 {
     /* 00 */ CardCommandArg *mUnk_00;
     /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
+    /* 08 */ volatile s32 mUnk_08;
+    /* 0c */ volatile s32 mUnk_0c;
     /* 10 */ u16 mUnk_10;
     /* 12 */ u8 pad_12[0x2];
     /* 14 */ s32 mUnk_14;

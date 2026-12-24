@@ -22,6 +22,7 @@
 #include "main/code_020fe530.h"
 #include "main/code_020ff1b4.h"
 #include "main/code_02102570.h"
+#include "main/code_02102e30.h"
 #include "main/code_02103240.h"
 #include "main/code_0210759c.h"
 #include "main/code_021081f0.h"
@@ -62,7 +63,7 @@ void func_021024a8(void) {
     func_021024a8_inline(((struct Unk020fbf44B(*)[0x80]) data_02159eb4->mUnk_283c)[2], 2);
 }
 
-void func_02102340(s32 a0) {
+void func_02102340(s32 a0, struct Unk0209f304_108 *a1) {
     NNSG2dBinaryFileHeader *v1;
     NNSG2dBinaryFileHeader *v2;
     void *v3;
@@ -291,8 +292,12 @@ void func_02101df8(struct Unk02101df8Z *a0) {
     a0->mUnk_04 = 0;
 }
 
-// non-matching: size, frame: v3 + 7 copied to a second register and narrowed from it vs mov r1, r7 then lsl, lsr at
-// each u16 cast; 4 bytes smaller (0x278 vs 0x27c)
+static inline void func_02101b7c_inline(s32 a0, s32 a1) {
+    func_02102c14(2, (u16) a0, a1);
+    func_02102c14(2, (u16) (a0 + 3), a1);
+    func_02102c14(2, (u16) (a0 + 7), a1);
+}
+
 void func_02101b7c(void) {
     Unk02085d14 *v1;
     struct Unk020f240cT *v2;
@@ -319,13 +324,9 @@ void func_02101b7c(void) {
         v17 = func_020f9b80(v3);
         if (v17 != 0) {
             func_020f1ba4(0, v4, v3 + 7, v3 + 1, v17);
-            func_02102c14(2, (u16) v3, 1);
-            func_02102c14(2, (u16) (v3 + 3), 1);
-            func_02102c14(2, (u16) (u32) (v3 + 7), 1);
+            func_02101b7c_inline(v3, 1);
         } else {
-            func_02102c14(2, (u16) v3, 0);
-            func_02102c14(2, (u16) (v3 + 3), 0);
-            func_02102c14(2, (u16) (u32) (v3 + 7), 0);
+            func_02101b7c_inline(v3, 0);
         }
     }
     v19 = data_02159e30->mUnk_04[0];
