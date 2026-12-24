@@ -39,7 +39,7 @@
 #include "code_02094d9c.h"
 #include "code_0209b160.h"
 #include "code_0209b8b4.h"
-#include "code_020bf6c4.h"
+#include "file_archive_access.h"
 #include "code_020c089c.h"
 #include "main/code_020c8af0.h"
 #include "main/code_020c9180.h"

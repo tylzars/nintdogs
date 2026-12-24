@@ -4,6 +4,7 @@
 #include "code_0207782c.h"
 #include "code_02079730.h"
 #include "fixed_divide_and_square_root.h"
+#include "data_02151ec0.h"
 
 void func_0207b2cc(NNSG3dMatAnmResult *a0) {
     s32 v4;

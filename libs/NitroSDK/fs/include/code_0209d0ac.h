@@ -228,7 +228,10 @@ struct Unk02123cfc_108 {
     /* 8 */ struct Unk0214cf5cB *mUnk_08;
 };
 
-extern const struct Unk0209e17cC data_0212bf00[];
+extern const struct Unk0209e17cC data_0212bf00;
+extern const struct Unk0209e17cC data_0212bf0c;
+extern const struct Unk0209e17cC data_0212bf18;
+extern const struct Unk0209e17cC data_0212bf24;
 extern const struct Unk0209e17cB data_0212bf30[];
 extern struct Unk0209ff1cY data_0213db0c;
 extern struct Unk02145f98B data_0213dd8c;

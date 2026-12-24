@@ -30,7 +30,7 @@
 #include "code_020ba364.h"
 #include "code_020bd3bc.h"
 #include "code_020bf57c.h"
-#include "code_020bf6c4.h"
+#include "file_archive_access.h"
 #include "code_020c089c.h"
 #include "code_020c0ec0.h"
 #include "itcm/code_01ffab98.h"

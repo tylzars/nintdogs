@@ -11,7 +11,7 @@
 #include "code_0206f6c4.h"
 #include "code_02099660.h"
 #include "code_02099c68.h"
-#include "code_020bf6c4.h"
+#include "file_archive_access.h"
 #include "code_020c089c.h"
 #include "color_blend_and_background_affine.h"
 #include "itcm/code_01ffab98.h"

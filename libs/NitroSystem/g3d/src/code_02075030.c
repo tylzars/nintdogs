@@ -31,26 +31,23 @@
 #include "background_pointer_getters.h"
 #include "matrix_4x3_basic_2.h"
 #include "model_material_set.h"
+#include "data_0213cb68.h"
+#include "data_02151ec0.h"
 
 NNSG3dRS *NNS_G3dRS;
 
+const u8 data_02129124[9][4] = {{4, 5, 7, 8}, {3, 5, 6, 8}, {3, 4, 6, 7}, {1, 2, 7, 8}, {0, 2, 6, 8},
+                                {0, 1, 6, 7}, {1, 2, 4, 5}, {0, 2, 3, 5}, {0, 1, 3, 4}};
+u32 data_0213cb90[2] = {0x2a, 0};
+u32 data_0213cb98[2] = {0x2a, 0};
+void (*data_0213cba0[4])(NNSG3dRS *, u32, const NNSG3dResMatData *, u32) = {func_02076b9c, NULL, NULL, NULL};
+void (*data_0213cbb0[4])(NNSG3dRS *, u32, NNSG3dResShpData *, u32) = {func_02076a3c, NULL, NULL, NULL};
+s32 data_0213cbc0[16] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0x10000, 0, 0, 0, 0, 0x10000};
+struct Unk0213cc00 data_0213cc00 = {
+    0x1b171012, {1, 2}, {{{{0x1000, 0, 0}, {0, 0x1000, 0}, {0, 0, 0x1000}}}}, {0, 0, 0}, {0, 0, 0}};
 const u32 data_02129104[8] = {0, 0x7fff, 0x7fff0000, 0x7fff7fff, 0x8000, 0xffff, 0x7fff8000, 0x7fffffff};
-void (*data_0213cb68[3])(NNSG3dJntAnmResult *) = {
-    (void (*)(NNSG3dJntAnmResult *)) NNSi_G3dSendJointSRTBasic,
-    func_0207b1f0,
-    (void (*)(NNSG3dJntAnmResult *)) func_0207b6cc,
-};
-NNSG3dGetJointScale data_0213cb74[3] = {
-    (NNSG3dGetJointScale) NNSi_G3dGetJointScaleBasic,
-    func_0207b09c,
-    (NNSG3dGetJointScale) func_0207b494,
-};
-void (*data_0213cb80[4])(NNSG3dMatAnmResult *) = {
-    func_0207aa7c,
-    func_0207b2cc,
-    (void (*)(NNSG3dMatAnmResult *)) func_0207b804,
-    func_0207be8c,
-};
+struct Unk0213cc00 data_0213cc48 = {
+    0x1b171012, {1, 2}, {{{{0x1000, 0, 0}, {0, 0x1000, 0}, {0, 0, 0x1000}}}}, {0, 0, 0}, {0, 0, 0}};
 struct Unk0213cc90 data_0213cc90 = {
     {
         (s32(*)()) func_02077294,
@@ -71,6 +68,7 @@ struct Unk0213cc90 data_0213cc90 = {
         (s32(*)()) func_02075030,
     },
 };
+
 NNSG3dMatAnmResult data_021510c0[64];
 
 static inline u32 func_02076b9c_inline(NNSG3dRS *a0, u32 a1, u32 *a2, u32 a3) {
@@ -354,11 +352,6 @@ void func_02076b9c(NNSG3dRS *a0, u32 a1, const NNSG3dResMatData *a2, u32 a3) {
     func_02076b9c_inline(a0, 4, &v0, 3);
 }
 
-const u8 data_02129124[9][4] = {{4, 5, 7, 8}, {3, 5, 6, 8}, {3, 4, 6, 7}, {1, 2, 7, 8}, {0, 2, 6, 8},
-                                {0, 1, 6, 7}, {1, 2, 4, 5}, {0, 2, 3, 5}, {0, 1, 3, 4}};
-struct Unk0213cc00 data_0213cc00 = {
-    0x1b171012, {1, 2}, {{{{0x1000, 0, 0}, {0, 0x1000, 0}, {0, 0, 0x1000}}}}, {0, 0, 0}, {0, 0, 0}};
-
 void func_02076b18(NNSG3dRS *a0, u32 a1) {
     u32 v1;
     u32 v2;
@@ -405,9 +398,6 @@ void func_02076a3c(NNSG3dRS *a0, u32 a1, NNSG3dResShpData *a2, u32 a3) {
         a0->mCbVecFunc[5](a0);
     }
 }
-
-void (*data_0213cba0[4])(NNSG3dRS *, u32, const NNSG3dResMatData *, u32) = {func_02076b9c, NULL, NULL, NULL};
-void (*data_0213cbb0[4])(NNSG3dRS *, u32, NNSG3dResShpData *, u32) = {func_02076a3c, NULL, NULL, NULL};
 
 void func_020769c4(NNSG3dRS *a0, u32 a1) {
     u32 v1;
@@ -673,9 +663,6 @@ void func_02076244(NNSG3dRS *a0, u32 a1) {
     a0->mC += v1;
 }
 
-struct Unk0213cc00 data_0213cc48 = {
-    0x1b171012, {1, 2}, {{{{0x1000, 0, 0}, {0, 0x1000, 0}, {0, 0, 0x1000}}}}, {0, 0, 0}, {0, 0, 0}};
-
 void func_02075eac(NNSG3dRS *a0, u32 a1) {
     u32 b0;
     u32 b1;
@@ -781,8 +768,6 @@ void func_02075eac(NNSG3dRS *a0, u32 a1) {
     a0->mC += v1;
 }
 
-struct Unk021524c0 data_021524c0[64];
-
 static inline void func_02075838_inline(void *a0, u32 a1) {
     volatile u32 v0 = 0;
     MIi_CpuClearFast(v0, a0, a1);
@@ -880,10 +865,6 @@ void func_02075838(struct Unk02075838 *a0) {
     reg_G3_MTX_STORE = a0->mUnk_00[1];
     a0->mUnk_00 += (a0->mUnk_00[2] + 1) * 3;
 }
-
-u32 data_0213cb90[2] = {0x2a, 0};
-u32 data_0213cb98[2] = {0x2a, 0};
-s32 data_0213cbc0[16] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0x10000, 0, 0, 0, 0, 0x10000};
 
 static inline void func_02075754_inline(NNSG3dRS *a0, s32 a1, u32 *a2, u32 *a3) {
     *a2 = a0->mCbVecFunc[a1] ? a0->mCbVecTiming[a1] : 0;

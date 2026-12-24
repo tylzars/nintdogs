@@ -3,7 +3,7 @@
 #include "types.h"
 #include "code_020bd3bc.h"
 #include "code_020bde30.h"
-#include "code_020bf6c4.h"
+#include "file_archive_access.h"
 #include "code_020c089c.h"
 
 static inline u16 func_020bdc54_inline(u16 a0) {

@@ -88,7 +88,6 @@ struct Unk0207b950 {
 };
 
 extern s32 (*data_0213cd30[8])();
-extern struct Unk0207b494B data_02151ec0[64];
 
 void func_0207b494(struct Unk0207b494 *a0, const struct Unk0207b494B *a1, const u8 *a2, u32 a3);
 void func_0207b6cc(struct Unk0207b6ccZ *a0);

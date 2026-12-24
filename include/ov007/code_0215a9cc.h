@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "ov007/code_0215a0a0_ov007.h"
-#include "code_020bf6c4.h"
+#include "file_archive_access.h"
 
 struct Unk020bde30;
 struct Unk020be218;

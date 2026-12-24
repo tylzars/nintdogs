@@ -43,8 +43,6 @@ struct Unk021524c0 {
     /* 40 */ s32 mUnk_40[9];
 };
 
-extern struct Unk021524c0 data_021524c0[64];
-
 void func_02075838(struct Unk02075838 *a0);
 
 struct Unk0213cc00 {
@@ -84,8 +82,6 @@ struct Unk0213cc90 {
 };
 
 extern const u32 data_02129104[];
-extern void (*data_0213cb68[])(NNSG3dJntAnmResult *);
-extern NNSG3dGetJointScale data_0213cb74[];
 extern struct Unk0213cc90 data_0213cc90;
 extern NNSG3dRS *NNS_G3dRS;
 extern NNSG3dMatAnmResult data_021510c0[];

@@ -53,7 +53,7 @@
 #include "code_0208e824.h"
 #include "code_02090d30.h"
 #include "code_0208cc84.h"
-#include "code_020bf6c4.h"
+#include "file_archive_access.h"
 #include "code_020c089c.h"
 #include "main/code_020c7e18.h"
 #include "main/code_020c8354.h"

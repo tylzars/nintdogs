@@ -14,7 +14,7 @@
 #include "code_020b2a54.h"
 #include "code_020b60d4.h"
 #include "code_020bde30_inline.h"
-#include "code_020bf6c4.h"
+#include "file_archive_access.h"
 #include "code_020c089c.h"
 #include "matrix_4x3_basic_2.h"
 #include "itcm/code_01ff8058.h"

@@ -3,8 +3,6 @@
 #include "types.h"
 #include "code_02073dc4.h"
 
-extern void (*data_0213cb80[4])(NNSG3dMatAnmResult *);
-
 // NNSG3dMatAnmResult.mFlag bits.
 #define MAT_RESULT_TEX_UNIT_SCALE 0x1
 

@@ -106,8 +106,18 @@ struct Unk02159e30B {
     /* 38 */ struct Unk020cb9f8 *mUnk_38;
 };
 
-extern const struct Unk0212bdd0 data_0212bdd0[];
-extern const struct Unk0212bdd0 data_0212bdf4[];
+extern const struct Unk0212bdd0 data_0212bdd0;
+extern const struct Unk0212bdd0 data_0212bddc;
+extern const struct Unk0212bdd0 data_0212bde8;
+extern const struct Unk0212bdd0 data_0212bdf4;
+extern const struct Unk0212bdd0 data_0212be00;
+extern const struct Unk0212bdd0 data_0212be0c;
+extern const struct Unk0212bdd0 data_0212be18;
+extern const struct Unk0212bdd0 data_0212be24;
+extern const struct Unk0212bdd0 data_0212be30;
+extern const struct Unk0212bdd0 data_0212be3c;
+extern const struct Unk0212bdd0 data_0212be48;
+extern const struct Unk0212bdd0 data_0212be54;
 extern const struct Unk0212be60 data_0212be60[];
 extern struct Unk02159e30B *data_02159e30;
 extern struct Unk02145f98B data_0213dad4;

@@ -50,6 +50,29 @@
 #include "main/code_020d5a70.h"
 #include "main/code_020d5bfc.h"
 
+static inline void func_0209f304_inline(void) {
+    struct Unk0209f304T b34 = {{9, 0xa, 0xb}};
+    s32 v18;
+    s32 v19;
+    void *v22;
+    struct Unk0209f304V *v23;
+    s32 v24;
+    s32 v15;
+    s32 v25;
+
+    for (v15 = 0, v18 = 0xc, v19 = 0xd; v15 < 3; v15++, v18 += 2, v19 += 2) {
+        v22 = func_01ffdb08((s16) v15);
+        if (v22 != 0) {
+            v23 = func_020449ac(func_020276f8(v22));
+            v24 = b34.mUnk_00[v15];
+            func_020ff5e8(2, v24, func_02102cd0(2, v24), v23->mUnk_88, v23->mUnk_8c, v23->mUnk_90, 1, 1);
+            v25 = func_020280f0(v22) == 0 ? 1 : 0;
+            func_02102c14(2, (u16) v18, v25);
+            func_02102c14(2, (u16) v19, v25 == 0 ? 1 : 0);
+        }
+    }
+}
+
 s16 data_0213de68[3] = {0, 0x58, 0xb0};
 
 void func_0209f304(struct Unk0209f304Y *a0) {
@@ -62,13 +85,6 @@ void func_0209f304(struct Unk0209f304Y *a0) {
     NNSG2dBinaryFileHeader *v6;
     void *v7;
     s32 v14;
-    s32 v18;
-    s32 v19;
-    void *v22;
-    struct Unk0209f304V *v23;
-    s32 v24;
-    s32 v15;
-    s32 v25;
 
     v1 = &a0->mUnk_1cc0;
     v2 = (struct Unk0209f304X *) func_020ff59c(v1->mUnk_08, v1->mUnk_0a);
@@ -101,21 +117,7 @@ void func_0209f304(struct Unk0209f304Y *a0) {
     func_020f1ba4(0, v7, 0, 0, func_020ed624(2, 1, v2->mUnk_06, 0));
     func_020f1ba4(0, v7, 1, 1, func_020ed624(2, 1, v2->mUnk_06, 1));
     func_020f1ba4(0, v7, 2, 2, func_020ed624(2, 1, 0x238e, 0));
-    {
-        struct Unk0209f304T b34 = {{9, 0xa, 0xb}};
-
-        for (v15 = 0, v18 = 0xc, v19 = 0xd; v15 < 3; v15++, v18 += 2, v19 += 2) {
-            v22 = func_01ffdb08((s16) v15);
-            if (v22 != 0) {
-                v23 = func_020449ac(func_020276f8(v22));
-                v24 = b34.mUnk_00[v15];
-                func_020ff5e8(2, v24, func_02102cd0(2, v24), v23->mUnk_88, v23->mUnk_8c, v23->mUnk_90, 1, 1);
-                v25 = func_020280f0(v22) == 0 ? 1 : 0;
-                func_02102c14(2, (u16) v18, v25);
-                func_02102c14(2, (u16) v19, v25 == 0 ? 1 : 0);
-            }
-        }
-    }
+    func_0209f304_inline();
     func_02102c14(2, 6, 0);
     func_02102c14(2, 7, 0);
     func_02102c14(2, 8, 0);

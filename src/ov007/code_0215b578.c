@@ -17,7 +17,7 @@
 #include "code_0206ff7c.h"
 #include "code_0206fff8.h"
 #include "code_020bd3bc.h"
-#include "code_020bf6c4.h"
+#include "file_archive_access.h"
 #include "code_020c089c.h"
 #include "ov007/code_0215a0a0_ov007.h"
 #include "tick_counter_and_alarm_init.h"

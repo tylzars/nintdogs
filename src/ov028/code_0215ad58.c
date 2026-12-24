@@ -16,7 +16,7 @@
 #include "code_020bd3bc.h"
 #include "code_020bde30.h"
 #include "code_020be950.h"
-#include "code_020bf6c4.h"
+#include "file_archive_access.h"
 #include "code_020c089c.h"
 #include "main/code_020e4f5c.h"
 #include "ov028/code_0215a0a0_ov028.h"
