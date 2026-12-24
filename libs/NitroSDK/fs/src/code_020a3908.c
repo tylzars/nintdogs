@@ -404,14 +404,14 @@ struct Unk020a3cacZ *func_020a3cac(s32 a0) {
 
 struct Unk020a3c68Z *func_020a3c68(s32 a0, s32 a1) {
     struct Unk020a3c68Y *v1;
-    struct Unk020a3c68Z *w1;
+    struct Unk020a3c68Z *v2;
 
     v1 = (struct Unk020a3c68Y *) (&data_02159eb4->mUnk_c4);
-    w1 = 0;
+    v2 = 0;
     if (a0 == 0x30002) {
-        w1 = a1 == 0 ? &v1->mUnk_ec[v1->mUnk_0c] : &(&v1->mUnk_ec[3])[v1->mUnk_10];
+        v2 = a1 == 0 ? &v1->mUnk_ec[v1->mUnk_0c] : &(&v1->mUnk_ec[3])[v1->mUnk_10];
     }
-    return w1;
+    return v2;
 }
 
 s32 func_020a3c0c(struct Unk020a2428 *a0, s32 a1) {

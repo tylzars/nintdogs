@@ -297,7 +297,7 @@ static inline s32 func_0211d2d8_inline2(s64 a0, s64 a1) {
 void func_0211d2d8(void) {
     long i;
     s32 j;
-    u8 n;
+    u8 v12;
     s32 k;
     struct Unk021249c8 *v4;
     s32 v5;
@@ -336,8 +336,8 @@ void func_0211d2d8(void) {
                 data_0215a080->mUnk_10 = (s16) data_0215a080->mUnk_10 - 2;
                 if ((s16) data_0215a080->mUnk_10 <= 0) {
                     data_0215a080->mUnk_10 = 0;
-                    n = data_0213187c.mUnk_02;
-                    for (i = 0; i < n; i++) {
+                    v12 = data_0213187c.mUnk_02;
+                    for (i = 0; i < v12; i++) {
                         data_0215a080->mUnk_190[data_0215a080->mUnk_12].mUnk_00[i]->mUnk_01 |= 1;
                     }
                     data_0215a080->mUnk_12 = -1;
@@ -350,20 +350,20 @@ void func_0211d2d8(void) {
         if (data_0215a080->mUnk_12 != -1) {
             if ((s16) data_0215a080->mUnk_10 <= 0x7f) {
                 v6 = 0xf000 - func_02067ca0((s16) data_0215a080->mUnk_10 * (s16) 0xf << 0xc, 0x7f000);
-                n = data_0213187c.mUnk_02;
-                for (i = 0; i < n; i++) {
+                v12 = data_0213187c.mUnk_02;
+                for (i = 0; i < v12; i++) {
                     v11 = data_0215a080->mUnk_190[data_021318c4[data_0215a080->mUnk_14].mUnk_10].mUnk_00[i];
                     v10 = data_0215a080->mUnk_190[data_0215a080->mUnk_12].mUnk_00[i];
                     v10->mUnk_01 &= ~1;
                     func_020ca7ac(v11, (0x1f - ((s16) data_0215a080->mUnk_10 >> 2)) & 0xff);
                     func_020ca7ac(v10, ((s16) data_0215a080->mUnk_10 >> 2) & 0xff);
-                    v10->mUnk_30 = data_02131888[2] * (i - (n >> 1));
+                    v10->mUnk_30 = data_02131888[2] * (i - (v12 >> 1));
                     v11->mUnk_38 = -(0xf000 - v6);
                     v10->mUnk_38 = v6 + 0x1000;
                 }
             } else {
-                n = data_0213187c.mUnk_02;
-                for (i = 0; i < n; i++) {
+                v12 = data_0213187c.mUnk_02;
+                for (i = 0; i < v12; i++) {
                     v10 = data_0215a080->mUnk_190[data_021318c4[data_0215a080->mUnk_14].mUnk_10].mUnk_00[i];
                     v11 = data_0215a080->mUnk_190[data_0215a080->mUnk_12].mUnk_00[i];
                     v10->mUnk_01 |= 1;

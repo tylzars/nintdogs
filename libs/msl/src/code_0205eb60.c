@@ -34,15 +34,15 @@ done:
 }
 
 s32 func_0205ebd4(void *a0, void *a1, s32 a2) {
-    u8 *p;
-    u8 *q;
+    u8 *v1;
+    u8 *v2;
 
-    p = a0;
-    q = a1;
+    v1 = a0;
+    v2 = a1;
     if (a2 != 0) {
         do {
-            if (*p++ != *q++) {
-                return p[-1] < q[-1] ? -1 : 1;
+            if (*v1++ != *v2++) {
+                return v1[-1] < v2[-1] ? -1 : 1;
             }
         } while (--a2 != 0);
     }

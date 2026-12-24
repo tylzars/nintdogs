@@ -114,13 +114,13 @@ void func_02005fc0(void) {
 }
 
 void func_02005f74(void) {
-    vu16 v;
+    vu16 v1;
 
     if (data_0214cf54 == 0) {
         return;
     }
-    v = 0xf000;
-    MIi_CpuClear16(v, data_0214cfe0, 0x600);
+    v1 = 0xf000;
+    MIi_CpuClear16(v1, data_0214cfe0, 0x600);
 }
 
 static inline void func_02005e68_inline(s32 a0, s32 a1, u32 a2) {
@@ -150,13 +150,13 @@ static inline void func_02005e68_inline2(u8 a0, u8 a1, const u8 *a2) {
 }
 
 void func_02005e68(u8 a0, u8 a1, const u8 *a2, ...) {
-    u8 *v;
+    u8 *v1;
 
     if (data_0214cf54 == 0) {
         return;
     }
-    v = (u8 *) (((int) &a2 & ~3) + 4);
-    func_0205ed18((char *) data_0214cf60, 0x80, (const char *) a2, v);
+    v1 = (u8 *) (((int) &a2 & ~3) + 4);
+    func_0205ed18((char *) data_0214cf60, 0x80, (const char *) a2, v1);
     func_02005e68_inline2(a0, a1, data_0214cf60);
 }
 

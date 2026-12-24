@@ -335,14 +335,14 @@ void func_0208c3e0(s32 a0, s32 a1) {
 static inline void func_0208c2e4_inline(NNSSndSeqPlayer **a0, u32 a1, s32 a2) {
     struct Unk02154350 *v1;
     s16 i;
-    s32 v;
+    s32 v2;
 
     v1 = &data_02154350;
     NNS_SndPlayerSetTrackVolume(a0, a1, a2);
-    v = a2 << 0xc;
+    v2 = a2 << 0xc;
     for (i = 0; i < 0x10; i++) {
         if ((u16) (1 << i) & a1) {
-            v1->mUnk_5c[i] = v;
+            v1->mUnk_5c[i] = v2;
         }
     }
 }

@@ -162,9 +162,9 @@ static inline BOOL func_0211493c_inline2(FSFile *a0) {
     return (a0->mStat & 1) ? TRUE : FALSE;
 }
 
-static inline void func_0211493c_inline3(struct Unk021249c8 *a0, struct Unk027c0bbc *c) {
+static inline void func_0211493c_inline3(struct Unk021249c8 *a0, struct Unk027c0bbc *a1) {
     if (a0 != 0) {
-        func_020ca750(a0, (u16) (c->mUnk_00 | (c->mUnk_01 << 5) | (c->mUnk_02 << 10)));
+        func_020ca750(a0, (u16) (a1->mUnk_00 | (a1->mUnk_01 << 5) | (a1->mUnk_02 << 10)));
     }
 }
 

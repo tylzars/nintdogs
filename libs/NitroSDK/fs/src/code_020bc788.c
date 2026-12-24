@@ -159,15 +159,15 @@ static inline void func_020bccdc_inline(Vec3 *a0, s64 a1) {
 void func_020bcdf0(struct Unk020bcfb0 *a0, s32 a1) {
     s32 i;
     Vec3 *v1;
-    Vec3 d;
+    Vec3 v2;
 
     for (i = 0; i < a0->mUnk_00; i++) {
         if (a0->mUnk_0c[i] == 1) {
             continue;
         }
-        VEC_Subtract(&a0->mUnk_04[i], &a0->mUnk_10[i], &d);
-        func_020bccdc_inline(&d, a1);
-        VEC_Add(&a0->mUnk_08[i], &d, &a0->mUnk_08[i]);
+        VEC_Subtract(&a0->mUnk_04[i], &a0->mUnk_10[i], &v2);
+        func_020bccdc_inline(&v2, a1);
+        VEC_Add(&a0->mUnk_08[i], &v2, &a0->mUnk_08[i]);
         v1 = &a0->mUnk_08[i];
         if ((v1->x > 0 ? v1->x : -v1->x) < 0x29) {
             v1->x = 0;
@@ -197,18 +197,18 @@ void func_020bccdc(struct Unk020bcfb0 *a0, s32 a1, s32 a2) {
 s32 func_020bcbb4(struct Unk020bcfb0 *a0, s32 a1, s32 a2) {
     s32 i;
     s32 v1;
-    Vec3 d;
+    Vec3 v2;
 
     v1 = 0;
     for (i = 0; i < a0->mUnk_00; i++) {
         if (a0->mUnk_0c[i] == 1) {
             continue;
         }
-        d.x = 0;
-        d.y = 0;
-        d.z = 0;
-        if (func_020b1db4(&a0->mUnk_04[i], a1, &d) != 0) {
-            VEC_Add(&a0->mUnk_04[i], &d, &a0->mUnk_04[i]);
+        v2.x = 0;
+        v2.y = 0;
+        v2.z = 0;
+        if (func_020b1db4(&a0->mUnk_04[i], a1, &v2) != 0) {
+            VEC_Add(&a0->mUnk_04[i], &v2, &a0->mUnk_04[i]);
             if (a0->mUnk_08[i].y < 0) {
                 a0->mUnk_08[i].y = 0;
             }
@@ -256,7 +256,7 @@ s32 func_020bc9d4(struct Unk020bcfb0 *a0, s32 a1, s32 a2) {
     s32 v1;
     struct Unk0200cf88 *v2;
     s32 i;
-    Vec3 d;
+    Vec3 v3;
 
     v1 = 0;
     v2 = func_01ffdb08(a1);
@@ -264,14 +264,14 @@ s32 func_020bc9d4(struct Unk020bcfb0 *a0, s32 a1, s32 a2) {
         return 0;
     }
     for (i = 0; i < a0->mUnk_00; i++) {
-        d.x = 0;
-        d.y = 0;
-        d.z = 0;
-        if (func_020b1f88(v2, &a0->mUnk_04[i], a2, &d) != 0) {
-            if (LENGTH_SQUARED(d) >= data_02124d24) {
-                VEC_Add(&a0->mUnk_04[i], &d, &a0->mUnk_04[i]);
-                a0->mUnk_08[i].x += d.x >> 3;
-                a0->mUnk_08[i].z += d.z >> 3;
+        v3.x = 0;
+        v3.y = 0;
+        v3.z = 0;
+        if (func_020b1f88(v2, &a0->mUnk_04[i], a2, &v3) != 0) {
+            if (LENGTH_SQUARED(v3) >= data_02124d24) {
+                VEC_Add(&a0->mUnk_04[i], &v3, &a0->mUnk_04[i]);
+                a0->mUnk_08[i].x += v3.x >> 3;
+                a0->mUnk_08[i].z += v3.z >> 3;
             }
             v1 = 1;
         }
@@ -283,7 +283,7 @@ s32 func_020bc938(struct Unk020bcfb0 *a0, s32 a1, s32 a2) {
     s32 v1;
     s32 i;
     struct Unk0200cf88 *v2;
-    Vec3 d;
+    Vec3 v3;
 
     v1 = 0;
     v2 = func_01ffdb08(a1);
@@ -291,10 +291,10 @@ s32 func_020bc938(struct Unk020bcfb0 *a0, s32 a1, s32 a2) {
         return v1;
     }
     for (i = 0; i < a0->mUnk_00; i++) {
-        d.x = 0;
-        d.y = 0;
-        d.z = 0;
-        if (func_020b1ddc(v2, &a0->mUnk_04[i], a2, &d) != 0) {
+        v3.x = 0;
+        v3.y = 0;
+        v3.z = 0;
+        if (func_020b1ddc(v2, &a0->mUnk_04[i], a2, &v3) != 0) {
             v1 = 1;
         }
     }
@@ -308,7 +308,7 @@ void func_020bc788(struct Unk020bc580 *a0) {
     s32 v3;
     Vec3 *v4;
     Vec3 *v5;
-    Vec3 d;
+    Vec3 v6;
 
     for (i = 1; i <= a0->mUnk_00 - 1; i++) {
         if (a0->mUnk_0c[i] == 1) {
@@ -318,20 +318,20 @@ void func_020bc788(struct Unk020bc580 *a0) {
         v2 = a0->mUnk_18 * 99 / 100;
         v4 = (Vec3 *) ((u8 *) a0->mUnk_04 + i * (s32) sizeof(Vec3));
         v5 = (Vec3 *) ((u8 *) a0->mUnk_04 + (i - 1) * (s32) sizeof(Vec3));
-        VEC_Subtract(v4, v5, &d);
-        v3 = VEC_Mag(&d);
+        VEC_Subtract(v4, v5, &v6);
+        v3 = VEC_Mag(&v6);
         if (v3 > v1) {
             v3 = func_02067ca0(v1, v3);
-            d.x = (s32) (((s64) d.x * v3 + 0x800) >> 12);
-            d.y = (s32) (((s64) d.y * v3 + 0x800) >> 12);
-            d.z = (s32) (((s64) d.z * v3 + 0x800) >> 12);
-            VEC_Add(v5, &d, v4);
+            v6.x = (s32) (((s64) v6.x * v3 + 0x800) >> 12);
+            v6.y = (s32) (((s64) v6.y * v3 + 0x800) >> 12);
+            v6.z = (s32) (((s64) v6.z * v3 + 0x800) >> 12);
+            VEC_Add(v5, &v6, v4);
         } else if (v3 < v2) {
             v3 = func_02067ca0(v2, v3);
-            d.x = (s32) (((s64) d.x * v3 + 0x800) >> 12);
-            d.y = (s32) (((s64) d.y * v3 + 0x800) >> 12);
-            d.z = (s32) (((s64) d.z * v3 + 0x800) >> 12);
-            VEC_Add(v5, &d, v4);
+            v6.x = (s32) (((s64) v6.x * v3 + 0x800) >> 12);
+            v6.y = (s32) (((s64) v6.y * v3 + 0x800) >> 12);
+            v6.z = (s32) (((s64) v6.z * v3 + 0x800) >> 12);
+            VEC_Add(v5, &v6, v4);
         }
     }
 }

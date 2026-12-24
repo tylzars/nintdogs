@@ -7,109 +7,110 @@
 #include "code_02056b4c.h"
 #include "code_020142a4.h"
 
-static inline BOOL func_020554bc_inline(s32 a) {
-    if (a >= 0x295 && a <= 0x299) {
+static inline BOOL func_020554bc_inline(s32 a0) {
+    if (a0 >= 0x295 && a0 <= 0x299) {
         return TRUE;
     }
     return FALSE;
 }
 
-static inline BOOL func_020554bc_inline2(s32 a) {
-    if (a == 0x2ab || a == 0x2b5 || a == 0x2bf) {
+static inline BOOL func_020554bc_inline2(s32 a0) {
+    if (a0 == 0x2ab || a0 == 0x2b5 || a0 == 0x2bf) {
         return FALSE;
     }
-    if (a >= 0x2a1 && a <= 0x2cc) {
+    if (a0 >= 0x2a1 && a0 <= 0x2cc) {
         return TRUE;
     }
     return FALSE;
 }
 
-static inline BOOL func_020554bc_inline3(s32 a) {
-    if (a >= 0x2cd && a <= 0x2d7) {
+static inline BOOL func_020554bc_inline3(s32 a0) {
+    if (a0 >= 0x2cd && a0 <= 0x2d7) {
         return TRUE;
     }
     return FALSE;
 }
 
-static inline BOOL func_020554bc_inline4(s32 a) {
-    if (a >= 0x2d9 && a <= 0x2fc) {
+static inline BOOL func_020554bc_inline4(s32 a0) {
+    if (a0 >= 0x2d9 && a0 <= 0x2fc) {
         return TRUE;
     }
     return FALSE;
 }
 
-static inline BOOL func_020554bc_inline5(s32 a) {
-    if (func_020554bc_inline(a) || func_020554bc_inline2(a) || func_020554bc_inline3(a) || func_020554bc_inline4(a)) {
+static inline BOOL func_020554bc_inline5(s32 a0) {
+    if (func_020554bc_inline(a0) || func_020554bc_inline2(a0) || func_020554bc_inline3(a0) ||
+        func_020554bc_inline4(a0)) {
         return TRUE;
     }
     return FALSE;
 }
 
-static inline BOOL func_020554bc_inline6(s32 a) {
-    if (a >= 0x278 && a <= 0x27b) {
+static inline BOOL func_020554bc_inline6(s32 a0) {
+    if (a0 >= 0x278 && a0 <= 0x27b) {
         return TRUE;
     }
     return FALSE;
 }
 
-static inline BOOL func_020554bc_inline7(s32 a) {
-    if (a >= 0x282 && a <= 0x284) {
+static inline BOOL func_020554bc_inline7(s32 a0) {
+    if (a0 >= 0x282 && a0 <= 0x284) {
         return TRUE;
     }
     return FALSE;
 }
 
-static inline BOOL func_020554bc_inline8(s32 a) {
-    if (a >= 0x259 && a <= 0x25f) {
+static inline BOOL func_020554bc_inline8(s32 a0) {
+    if (a0 >= 0x259 && a0 <= 0x25f) {
         return TRUE;
     }
     return FALSE;
 }
 
-static inline BOOL func_020554bc_inline9(struct Unk0200cf88 *a) {
-    if (func_020554bc_inline7(a->mUnk_ea)) {
+static inline BOOL func_020554bc_inline9(struct Unk0200cf88 *a0) {
+    if (func_020554bc_inline7(a0->mUnk_ea)) {
         return TRUE;
     }
-    if (func_020554bc_inline8(a->mUnk_ea) && func_020554bc_inline7(a->mUnk_ee)) {
-        return TRUE;
-    }
-    return FALSE;
-}
-
-static inline BOOL func_020554bc_inline10(s32 a) {
-    if (a >= 0x289 && a <= 0x28a) {
+    if (func_020554bc_inline8(a0->mUnk_ea) && func_020554bc_inline7(a0->mUnk_ee)) {
         return TRUE;
     }
     return FALSE;
 }
 
-static inline BOOL func_020554bc_inline11(s32 a) {
-    if (a >= 0x28f && a <= 0x290) {
+static inline BOOL func_020554bc_inline10(s32 a0) {
+    if (a0 >= 0x289 && a0 <= 0x28a) {
         return TRUE;
     }
     return FALSE;
 }
 
-static inline BOOL func_020554bc_inline12(struct Unk0200cf88 *a) {
-    if (func_020554bc_inline6(a->mUnk_ea)) {
+static inline BOOL func_020554bc_inline11(s32 a0) {
+    if (a0 >= 0x28f && a0 <= 0x290) {
         return TRUE;
     }
-    if (func_020554bc_inline9(a)) {
+    return FALSE;
+}
+
+static inline BOOL func_020554bc_inline12(struct Unk0200cf88 *a0) {
+    if (func_020554bc_inline6(a0->mUnk_ea)) {
         return TRUE;
     }
-    if (func_020554bc_inline10(a->mUnk_ea)) {
+    if (func_020554bc_inline9(a0)) {
         return TRUE;
     }
-    if (func_020554bc_inline11(a->mUnk_ea)) {
+    if (func_020554bc_inline10(a0->mUnk_ea)) {
         return TRUE;
     }
-    if (func_020554bc_inline(a->mUnk_ea)) {
+    if (func_020554bc_inline11(a0->mUnk_ea)) {
         return TRUE;
     }
-    if (func_020554bc_inline3(a->mUnk_ea)) {
+    if (func_020554bc_inline(a0->mUnk_ea)) {
         return TRUE;
     }
-    if (a->mUnk_ea == 0x2fd) {
+    if (func_020554bc_inline3(a0->mUnk_ea)) {
+        return TRUE;
+    }
+    if (a0->mUnk_ea == 0x2fd) {
         return TRUE;
     }
     return FALSE;

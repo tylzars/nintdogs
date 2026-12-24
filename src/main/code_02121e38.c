@@ -140,7 +140,7 @@ void func_02121e38(struct Unk02121e38Z *a0) {
             case 8: {
                 u16 b238[3][4];
                 u16 b262[10];
-                s32 n = 0;
+                s32 v114 = 0;
                 s32 k;
                 s32 v65 = v5->mUnk_64c / 60;
                 s32 v67 = v5->mUnk_64c % 60;
@@ -156,20 +156,20 @@ void func_02121e38(struct Unk02121e38Z *a0) {
                 func_020ecffc(v69, (struct Unk020ecffc *) b238[1]);
                 func_020ecffc(v72, (struct Unk020ecffc *) b238[2]);
                 for (k = 0; b238[0][k] != 0; k++) {
-                    b262[n] = b238[0][k];
-                    n++;
+                    b262[v114] = b238[0][k];
+                    v114++;
                 }
-                b262[n] = 0x3a;
-                n++;
+                b262[v114] = 0x3a;
+                v114++;
                 for (k = 0; b238[1][k] != 0; k++) {
-                    b262[n] = b238[1][k];
-                    n++;
+                    b262[v114] = b238[1][k];
+                    v114++;
                 }
                 for (k = 0; b238[2][k] != 0; k++) {
-                    b262[n] = b238[2][k];
-                    n++;
+                    b262[v114] = b238[2][k];
+                    v114++;
                 }
-                b262[n] = 0;
+                b262[v114] = 0;
                 func_020f1ba4(0, v9, data_02131a38[i], data_02131a48[i], b262);
                 break;
             }
@@ -179,7 +179,7 @@ void func_02121e38(struct Unk02121e38Z *a0) {
                 u16 b384[102];
                 s32 j;
                 s32 k;
-                s32 n;
+                s32 v114;
                 u16 *v95;
                 s32 v91 = func_02027f68(v1, 7);
 
@@ -187,11 +187,11 @@ void func_02121e38(struct Unk02121e38Z *a0) {
                     if (v91 <= b282.mUnk_00[j]) {
                         v95 = func_020cbbe8(data_02159e30->mUnk_0c, 0xf3e, (u16 *) b208.mUnk_00[j]);
                         k = 0;
-                        n = 0;
+                        v114 = 0;
                         while (v95[k] != 0) {
-                            b384[n] = v95[k];
+                            b384[v114] = v95[k];
                             k++;
-                            n++;
+                            v114++;
                         }
                         if (func_020273e0(v1) == 0) {
                             v95 = func_020cbbe8(data_02159e30->mUnk_0c, 0xf3f, 0);
@@ -200,11 +200,11 @@ void func_02121e38(struct Unk02121e38Z *a0) {
                         }
                         k = 0;
                         while (v95[k] != 0) {
-                            b384[n] = v95[k];
+                            b384[v114] = v95[k];
                             k++;
-                            n++;
+                            v114++;
                         }
-                        b384[n] = 0;
+                        b384[v114] = 0;
                         func_020f1ba4(0, v9, data_02131a38[i], data_02131a48[i], b384);
                         j = 5;
                     }

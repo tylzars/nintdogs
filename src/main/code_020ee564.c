@@ -94,14 +94,14 @@ enum func_020eefc0_inline_enum { func_020eefc0_inline_enum_0, func_020eefc0_inli
 s32 func_020eefc0(void) {
     struct Unk0215a028 *v1;
     s32 v2;
-    s32 a;
-    enum func_020eefc0_inline_enum b;
+    s32 v3;
+    enum func_020eefc0_inline_enum v4;
 
     v1 = data_02159eb4;
-    b = (enum func_020eefc0_inline_enum)((s8) 0);
+    v4 = (enum func_020eefc0_inline_enum)((s8) 0);
     if (v1->mUnk_5028.mUnk_10 != 0) {
-        a = b;
-        return a;
+        v3 = v4;
+        return v3;
     }
     v2 = v1->mUnk_a8;
     if (v2 != 0 && v2 != 4) {

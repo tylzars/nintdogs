@@ -48,14 +48,14 @@ s32 func_02086d84(FSFile *a0) {
     return ARCHIVE_RESULT_SUCCESS;
 }
 
-static inline int func_02086b68_inline(u32 a) {
-    int b;
+static inline int func_02086b68_inline(u32 a0) {
+    int v1;
 
-    b = 0;
-    if (a != 0 && a != '/' && a != '\\') {
-        b = 1;
+    v1 = 0;
+    if (a0 != 0 && a0 != '/' && a0 != '\\') {
+        v1 = 1;
     }
-    return b;
+    return v1;
 }
 
 s32 func_02086b68(FSFile *v1) {

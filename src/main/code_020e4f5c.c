@@ -177,23 +177,23 @@ void func_020e58c4(struct Unk020e58c4 *a0) {
 void func_020e5830(struct Unkov028_0215bfa8 *a0, s32 a1) {
     struct Unk020e5830 *v1;
     struct Unk020e5830Z b0;
-    s32 *w1;
-    s32 *w2;
+    s32 *v2;
+    s32 *v3;
 
     b0.mUnk_00 = 0;
     b0.mUnk_02 = 0x5a;
     func_020e565c((struct Unk020e565c *) a0, a1, (struct Unk020e565cB *) (&b0));
     v1 = &a0->mUnk_04;
-    w1 = (s32 *) &v1->mUnk_640;
-    w1[0] = 0xbeef;
-    w1[1] = 0xbeef;
+    v2 = (s32 *) &v1->mUnk_640;
+    v2[0] = 0xbeef;
+    v2[1] = 0xbeef;
     v1->mUnk_64c = 0x13a;
     if (v1->mUnk_64c > 0xea5f) {
         v1->mUnk_64c = 0xea5f;
     }
-    w2 = (s32 *) &a0->mUnk_2614;
-    w2[0] = 0xbeef;
-    w2[1] = 0xbeef;
+    v3 = (s32 *) &a0->mUnk_2614;
+    v3[0] = 0xbeef;
+    v3[1] = 0xbeef;
     a0->mUnk_74f0 = 2;
 }
 

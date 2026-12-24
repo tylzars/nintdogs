@@ -8,11 +8,11 @@
 #include "code_02074848.h"
 
 static inline u16 func_ov003_02163e74_inline(u16 a0) {
-    struct Unk0214da84 *a = data_0214da84;
-    s32 b = a->mUnk_00 * 0x10dcd + 1;
+    struct Unk0214da84 *v1 = data_0214da84;
+    s32 v2 = v1->mUnk_00 * 0x10dcd + 1;
 
-    a->mUnk_00 = b;
-    return (u32) (a0 * (u16) b) >> 0x10;
+    v1->mUnk_00 = v2;
+    return (u32) (a0 * (u16) v2) >> 0x10;
 }
 
 void func_ov003_02164af8(struct Unk0200cf88 *a0) {

@@ -38,7 +38,7 @@ void func_020bc5e8(struct Unk020bc580 *a0) {
     s32 v3;
     Vec3 *v4;
     Vec3 *v5;
-    Vec3 d;
+    Vec3 v6;
 
     for (i = a0->mUnk_00 - 2; i >= 0; i--) {
         if (a0->mUnk_0c[i] == 1) {
@@ -48,20 +48,20 @@ void func_020bc5e8(struct Unk020bc580 *a0) {
         v2 = a0->mUnk_18 * 99 / 100;
         v4 = (Vec3 *) ((u8 *) a0->mUnk_04 + i * (s32) sizeof(Vec3));
         v5 = (Vec3 *) ((u8 *) a0->mUnk_04 + (i + 1) * (s32) sizeof(Vec3));
-        VEC_Subtract(v4, v5, &d);
-        v3 = VEC_Mag(&d);
+        VEC_Subtract(v4, v5, &v6);
+        v3 = VEC_Mag(&v6);
         if (v3 > v1) {
             v3 = func_02067ca0(v1, v3);
-            d.x = (s32) (((s64) d.x * v3 + 0x800) >> 12);
-            d.y = (s32) (((s64) d.y * v3 + 0x800) >> 12);
-            d.z = (s32) (((s64) d.z * v3 + 0x800) >> 12);
-            VEC_Add(v5, &d, v4);
+            v6.x = (s32) (((s64) v6.x * v3 + 0x800) >> 12);
+            v6.y = (s32) (((s64) v6.y * v3 + 0x800) >> 12);
+            v6.z = (s32) (((s64) v6.z * v3 + 0x800) >> 12);
+            VEC_Add(v5, &v6, v4);
         } else if (v3 < v2) {
             v3 = func_02067ca0(v2, v3);
-            d.x = (s32) (((s64) d.x * v3 + 0x800) >> 12);
-            d.y = (s32) (((s64) d.y * v3 + 0x800) >> 12);
-            d.z = (s32) (((s64) d.z * v3 + 0x800) >> 12);
-            VEC_Add(v5, &d, v4);
+            v6.x = (s32) (((s64) v6.x * v3 + 0x800) >> 12);
+            v6.y = (s32) (((s64) v6.y * v3 + 0x800) >> 12);
+            v6.z = (s32) (((s64) v6.z * v3 + 0x800) >> 12);
+            VEC_Add(v5, &v6, v4);
         }
     }
 }

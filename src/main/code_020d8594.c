@@ -1430,13 +1430,13 @@ enum func_020d9440_inline_enum { func_020d9440_inline_enum_0, func_020d9440_inli
 
 struct Unk020d9440 *func_020d9440(struct Unk020d9440 *a0) {
     enum { K0 } a;
-    u32 b;
-    enum func_020d9440_inline_enum c;
+    u32 v1;
+    enum func_020d9440_inline_enum v2;
     a0->mUnk_00 = 0x4e455457;
     a0->mUnk_04 = 0;
-    c = (enum func_020d9440_inline_enum)(-1);
-    b = c;
-    a0->mUnk_08 = (s16) b;
+    v2 = (enum func_020d9440_inline_enum)(-1);
+    v1 = v2;
+    a0->mUnk_08 = (s16) v1;
     a = -1;
     a0->mUnk_0a = a;
     return a0;

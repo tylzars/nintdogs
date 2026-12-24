@@ -156,8 +156,8 @@ void func_ov003_02187aac(struct Unk0200cf88 *a0) {
     func_0203e5ac(a0, 0, 0x18e);
 }
 
-static inline s32 func_ov003_021877e0_inline(s64 a, s64 b) {
-    return (a * b + 0x800) >> 12;
+static inline s32 func_ov003_021877e0_inline(s64 a0, s64 a1) {
+    return (a0 * a1 + 0x800) >> 12;
 }
 
 void func_ov003_021877e0(struct Unk0200cf88 *a0, s32 a1) {

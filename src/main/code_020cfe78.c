@@ -214,14 +214,14 @@ void func_020d03ec(s32 a0) {
 enum func_020d03b4_inline_enum { func_020d03b4_inline_enum_0, func_020d03b4_inline_enum_1 };
 
 void func_020d03b4(s32 a0) {
-    struct Unk020d049cZ *a;
-    struct Unk020d049cZ *b;
-    enum func_020d03b4_inline_enum c;
-    a = 0;
-    b = data_02159e38->mUnk_143c[(s16) a0].mUnk_10[0];
-    c = (enum func_020d03b4_inline_enum)(-1);
-    b->mUnk_04.mUnk_06 = c;
-    b->mUnk_8fe = b->mUnk_8fe | 1;
+    struct Unk020d049cZ *v1;
+    struct Unk020d049cZ *v2;
+    enum func_020d03b4_inline_enum v3;
+    v1 = 0;
+    v2 = data_02159e38->mUnk_143c[(s16) a0].mUnk_10[0];
+    v3 = (enum func_020d03b4_inline_enum)(-1);
+    v2->mUnk_04.mUnk_06 = v3;
+    v2->mUnk_8fe = v2->mUnk_8fe | 1;
 }
 
 static inline s16 func_020d0304_inline(void) {

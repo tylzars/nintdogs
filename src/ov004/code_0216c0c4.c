@@ -185,16 +185,16 @@ struct Unk021249c8 *func_ov004_0216c550(struct Unk0207d42cB **a0, void *a1) {
     return v1;
 }
 
-static inline void func_ov004_0216c22c_inline(Vec3 *v, s32 x, s32 y, s32 z) {
-    v->x = x;
-    v->y = y;
-    v->z = z;
+static inline void func_ov004_0216c22c_inline(Vec3 *a0, s32 x, s32 y, s32 z) {
+    a0->x = x;
+    a0->y = y;
+    a0->z = z;
 }
 
-static inline void func_ov004_0216c22c_inline2(Vec3 *v, s32 s) {
-    v->x = (s32) (((s64) v->x * s + 0x800) >> 12);
-    v->y = (s32) (((s64) v->y * s + 0x800) >> 12);
-    v->z = (s32) (((s64) v->z * s + 0x800) >> 12);
+static inline void func_ov004_0216c22c_inline2(Vec3 *a0, s32 a1) {
+    a0->x = (s32) (((s64) a0->x * a1 + 0x800) >> 12);
+    a0->y = (s32) (((s64) a0->y * a1 + 0x800) >> 12);
+    a0->z = (s32) (((s64) a0->z * a1 + 0x800) >> 12);
 }
 
 void func_ov004_0216c22c(struct Unk021249c8 *a0) {

@@ -183,12 +183,12 @@ void func_020f8c2c(s32 a0, s32 a1, s32 a2) {
 
 void func_020f8c04(void) {
     struct Unk020f9c9c *v1;
-    s32 *w1;
+    s32 *v2;
 
     v1 = &data_02159eb4->mUnk_c4;
-    w1 = (s32 *) (void *) ((s32) v1 + 0x268);
-    w1[0] = 1;
-    w1[1] = 0x1e;
+    v2 = (s32 *) (void *) ((s32) v1 + 0x268);
+    v2[0] = 1;
+    v2[1] = 0x1e;
 }
 
 void func_020f8bb8(s32 a0) {

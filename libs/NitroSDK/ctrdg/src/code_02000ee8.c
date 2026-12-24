@@ -36,14 +36,14 @@ void InitCartridge(void) {
 }
 
 void func_02000ee8(void) {
-    CTRDGLockByProc a;
-    CTRDGLockByProc b;
+    CTRDGLockByProc v1;
+    CTRDGLockByProc v2;
     s32 i;
-    u32 q;
+    u32 v6;
     s32 x;
-    u16 e;
-    CTRDGModuleInfo *c;
-    CartridgeHeaderBuffer *d;
+    u16 v5;
+    CTRDGModuleInfo *v3;
+    CartridgeHeaderBuffer *v4;
 
     if (data_0214cbc4 != 0) {
         return;
@@ -52,25 +52,25 @@ void func_02000ee8(void) {
     if ((reg_OS_PAUSE & 1) == 0) {
         return;
     }
-    q = OS_SetIrqMask(0x40000);
-    e = reg_OS_IME;
+    v6 = OS_SetIrqMask(0x40000);
+    v5 = reg_OS_IME;
     reg_OS_IME = 1;
-    CTRDGi_LockByProcessor(CTRDGi_Work[1], &a);
+    CTRDGi_LockByProcessor(CTRDGi_Work[1], &v1);
     x = (reg_MI_EXMEMCNT & 0x8000) >> 15;
-    CTRDGi_ChangeLatestAccessCycle(&b);
+    CTRDGi_ChangeLatestAccessCycle(&v2);
     reg_MI_EXMEMCNT &= ~0x8000;
     MI_DmaCopy16(1, (void *) 0x08000080, (u8 *) (&data_0214cbe0) + 0x80, 0x40);
     reg_MI_EXMEMCNT = reg_MI_EXMEMCNT & ~0x8000 | x << 15;
-    CTRDGi_RestoreAccessCycle(&b);
-    CTRDGi_UnlockByProcessor(CTRDGi_Work[1], &a);
-    c = &SYSTEM_WORK_PTR->mCartridgeModuleInfo;
-    d = &data_0214cbe0;
-    c->mIdHalfword = d->mIdHalfword;
+    CTRDGi_RestoreAccessCycle(&v2);
+    CTRDGi_UnlockByProcessor(CTRDGi_Work[1], &v1);
+    v3 = &SYSTEM_WORK_PTR->mCartridgeModuleInfo;
+    v4 = &data_0214cbe0;
+    v3->mIdHalfword = v4->mIdHalfword;
     for (i = 0; i < 3; i++) {
-        SYSTEM_WORK_PTR->mCartridgeModuleInfo.mExLsiId[i] = d->mExLsiId[i];
+        SYSTEM_WORK_PTR->mCartridgeModuleInfo.mExLsiId[i] = v4->mExLsiId[i];
     }
-    c->mMakerCode = d->mMakerCode;
-    c->mIdWord = d->mIdWord;
+    v3->mMakerCode = v4->mMakerCode;
+    v3->mIdWord = v4->mIdWord;
     MIi_CpuCopy32((void *) 0xffff0020, data_0214cbe0.mUnk_04, 0x9c);
     func_020801ac();
     CTRDGi_SendtoPxi((u32) (&data_0214cbe0) - 0x2000000 >> 5 << 6 | 1);
@@ -78,6 +78,6 @@ void func_02000ee8(void) {
         WaitByLoop(1);
     }
     reg_OS_IME;
-    reg_OS_IME = e;
-    OS_SetIrqMask(q);
+    reg_OS_IME = v5;
+    OS_SetIrqMask(v6);
 }

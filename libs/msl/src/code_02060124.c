@@ -1,12 +1,12 @@
 #include "code_02060124.h"
 
 void func_02060124(struct Unk02063494Z *a0, s32 a1) {
-    u8 *s;
-    u8 *p;
-    u8 *q;
-    s32 n;
-    u8 d;
-    s32 r;
+    u8 *v6;
+    u8 *v3;
+    u8 *v4;
+    s32 v2;
+    u8 v1;
+    s32 v5;
 
     if (a1 < 0) {
     zero:
@@ -15,36 +15,36 @@ void func_02060124(struct Unk02063494Z *a0, s32 a1) {
         a0->mUnk_05[0] = '0';
         return;
     }
-    n = a0->mUnk_04;
-    if (a1 >= n) {
+    v2 = a0->mUnk_04;
+    if (a1 >= v2) {
         return;
     }
-    s = a0->mUnk_05;
-    p = s + a1 + 1;
-    d = *--p - '0';
-    if (d == 5) {
-        q = s + n;
-        while (--q > p && *q == '0') {
+    v6 = a0->mUnk_05;
+    v3 = v6 + a1 + 1;
+    v1 = *--v3 - '0';
+    if (v1 == 5) {
+        v4 = v6 + v2;
+        while (--v4 > v3 && *v4 == '0') {
         }
-        if (q == p) {
-            r = p[-1] & 1;
+        if (v4 == v3) {
+            v5 = v3[-1] & 1;
         } else {
-            r = 1;
+            v5 = 1;
         }
     } else {
-        r = d > 5;
+        v5 = v1 > 5;
     }
     while (a1 != 0) {
-        d = *--p - '0' + r;
-        r = d > 9;
-        if (r != 0 || d == 0) {
+        v1 = *--v3 - '0' + v5;
+        v5 = v1 > 9;
+        if (v5 != 0 || v1 == 0) {
             a1--;
         } else {
-            *p = d + '0';
+            *v3 = v1 + '0';
             break;
         }
     }
-    if (r != 0) {
+    if (v5 != 0) {
         a0->mUnk_02++;
         a0->mUnk_04 = 1;
         a0->mUnk_05[0] = '1';

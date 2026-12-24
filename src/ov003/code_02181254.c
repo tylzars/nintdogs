@@ -6,17 +6,17 @@
 #include "main/code_020dbb00.h"
 #include "ov003/code_02189794.h"
 
-static inline s32 func_ov003_02181254_inline(s64 a, s64 b) {
-    return (s32) ((a * b + 0x800) >> 12);
+static inline s32 func_ov003_02181254_inline(s64 a0, s64 a1) {
+    return (s32) ((a0 * a1 + 0x800) >> 12);
 }
 
-static inline s32 func_ov003_02181254_inline2(struct Unk0200cf88 *a) {
-    s32 b;
-    s32 c;
+static inline s32 func_ov003_02181254_inline2(struct Unk0200cf88 *a0) {
+    s32 v1;
+    s32 v2;
 
-    b = func_02028120(a);
-    c = func_02028120(a);
-    return (s32) (((s64) c * b + 0x800) >> 12);
+    v1 = func_02028120(a0);
+    v2 = func_02028120(a0);
+    return (s32) (((s64) v2 * v1 + 0x800) >> 12);
 }
 
 static inline void func_ov003_02181254_inline3(struct Unk0200cf88 *a0) {

@@ -402,10 +402,10 @@ s32 func_020f93d0(void) {
 enum func_020f9390_inline_enum { func_020f9390_inline_enum_0, func_020f9390_inline_enum_1 };
 
 s32 func_020f9390(void) {
-    enum func_020f9390_inline_enum a;
-    a = (u32) 0;
+    enum func_020f9390_inline_enum v1;
+    v1 = (u32) 0;
     if ((enum func_020f9390_inline_enum) data_02159eb4->mUnk_a8 != 5) {
-        return a;
+        return v1;
     }
     return func_020fadb0(3);
 }

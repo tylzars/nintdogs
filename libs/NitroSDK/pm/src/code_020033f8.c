@@ -1376,10 +1376,10 @@ NNSFndHeapHandle func_02003960(void *a0, u32 a1) {
 
 void func_02003908(void *a0, void *a1, s32 a2) {
     s32 v1;
-    NNSiFndHeapHead *p;
+    NNSiFndHeapHead *v2;
 
-    p = a1;
-    v1 = p->mSignature;
+    v2 = a1;
+    v1 = v2->mSignature;
     switch (v1) {
         default:
             return;
@@ -1395,10 +1395,10 @@ void func_02003908(void *a0, void *a1, s32 a2) {
 void *func_020038a8(void *a0, u32 a1) {
     s32 v1;
     void *v2;
-    NNSiFndHeapHead *p;
+    NNSiFndHeapHead *v3;
 
-    p = a0;
-    v1 = p->mSignature;
+    v3 = a0;
+    v1 = v3->mSignature;
     v2 = 0;
     switch (v1) {
         case 0x45585048:
@@ -1414,10 +1414,10 @@ void *func_020038a8(void *a0, u32 a1) {
 u8 *func_02003850(void *a0, s32 a1, s32 a2) {
     s32 v1;
     void *v2;
-    NNSiFndHeapHead *p;
+    NNSiFndHeapHead *v3;
 
-    p = a0;
-    v1 = p->mSignature;
+    v3 = a0;
+    v1 = v3->mSignature;
     v2 = 0;
     switch (v1) {
         case 0x45585048:
@@ -1433,10 +1433,10 @@ u8 *func_02003850(void *a0, s32 a1, s32 a2) {
 s32 func_020037f4(void *a0) {
     s32 v1;
     s32 v2;
-    NNSiFndHeapHead *p;
+    NNSiFndHeapHead *v3;
 
-    p = a0;
-    v1 = p->mSignature;
+    v3 = a0;
+    v1 = v3->mSignature;
     v2 = 0;
     switch (v1) {
         case 0x45585048:
@@ -1471,10 +1471,10 @@ void func_02003718(void *a0) {
     s32 v1;
     s32 *v2;
     s32 v3;
-    NNSiFndHeapHead *p;
+    NNSiFndHeapHead *v4;
 
-    p = a0;
-    v1 = p->mSignature;
+    v4 = a0;
+    v1 = v4->mSignature;
     switch (v1) {
         case 0x45585048:
             func_0207d6e8(a0);
@@ -1500,10 +1500,10 @@ void func_02003718(void *a0) {
 s32 func_020036c0(void *a0, struct Unk0207836c *a1, u8 *a2) {
     s32 v1;
     s32 v2;
-    NNSiFndHeapHead *p;
+    NNSiFndHeapHead *v3;
 
-    p = a0;
-    v1 = p->mSignature;
+    v3 = a0;
+    v1 = v3->mSignature;
     v2 = 0;
     switch (v1) {
         case 0x45585048:
@@ -1521,10 +1521,10 @@ NNSFndHeapHandle func_0200360c(void *a0) {
     s32 v2;
     s32 v3;
     void *v4;
-    NNSiFndHeapHead *p;
+    NNSiFndHeapHead *v5;
 
-    p = a0;
-    v1 = p->mSignature;
+    v5 = a0;
+    v1 = v5->mSignature;
     v2 = 0;
     switch (v1) {
         case 0x45585048:
@@ -1534,7 +1534,7 @@ NNSFndHeapHandle func_0200360c(void *a0) {
             v2 = NNS_FndGetAllocatableSizeForFrmHeapEx(a0, 4);
             break;
     }
-    v3 = p->mSignature;
+    v3 = v5->mSignature;
     v4 = 0;
     switch (v3) {
         case 0x45585048:
@@ -1552,10 +1552,10 @@ struct Unk0207d42cB **func_02003558(void *a0) {
     s32 v2;
     s32 v3;
     void *v4;
-    NNSiFndHeapHead *p;
+    NNSiFndHeapHead *v5;
 
-    p = a0;
-    v1 = p->mSignature;
+    v5 = a0;
+    v1 = v5->mSignature;
     v2 = 0;
     switch (v1) {
         case 0x45585048:
@@ -1565,7 +1565,7 @@ struct Unk0207d42cB **func_02003558(void *a0) {
             v2 = NNS_FndGetAllocatableSizeForFrmHeapEx(a0, 4);
             break;
     }
-    v3 = p->mSignature;
+    v3 = v5->mSignature;
     v4 = 0;
     switch (v3) {
         case 0x45585048:
@@ -1581,10 +1581,10 @@ struct Unk0207d42cB **func_02003558(void *a0) {
 void *func_020034f0(void *a0, s32 a1) {
     s32 v1;
     void *v2;
-    NNSiFndHeapHead *p;
+    NNSiFndHeapHead *v3;
 
-    p = a0;
-    v1 = p->mSignature;
+    v3 = a0;
+    v1 = v3->mSignature;
     v2 = 0;
     switch (v1) {
         case 0x45585048:
@@ -1617,17 +1617,17 @@ void func_0200347c(void) {
 }
 
 void func_020033f8(void) {
-    u16 v;
+    u16 v1;
 
-    v = reg_GX_VCOUNT;
+    v1 = reg_GX_VCOUNT;
     if (data_0214ce78.mUnk_14 != 0) {
-        data_0214ce78.mUnk_14(&data_0214ce78, v);
+        data_0214ce78.mUnk_14(&data_0214ce78, v1);
     }
     if (data_0214cd9c.mUnk_14 != 0) {
-        data_0214cd9c.mUnk_14(&data_0214cd9c, v);
+        data_0214cd9c.mUnk_14(&data_0214cd9c, v1);
     }
     if (data_0214d758.mUnk_10 != 0) {
-        data_0214d758.mUnk_10(&data_0214d758, v);
+        data_0214d758.mUnk_10(&data_0214d758, v1);
     }
     IRQ_CHECK_FLAGS |= 2;
 }

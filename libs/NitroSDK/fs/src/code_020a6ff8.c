@@ -284,18 +284,18 @@ s32 func_020a742c(struct Unk021249c8 *a0, s32 a1, s32 a2, s32 a3) {
 enum func_020a7400_inline_enum { func_020a7400_inline_enum_0, func_020a7400_inline_enum_1 };
 
 void func_020a7400(struct Unk020a7400 *a0) {
-    s32 a;
-    s32 b;
-    enum func_020a7400_inline_enum c;
+    s32 v1;
+    s32 v2;
+    enum func_020a7400_inline_enum v3;
     if (a0->mUnk_8a == a0->mUnk_90) {
         a0->mUnk_8a = 0;
-        c = (enum func_020a7400_inline_enum)(-1);
-        a0->mUnk_8c = c;
-        b = c;
-        a0->mUnk_8e = (s16) b;
+        v3 = (enum func_020a7400_inline_enum)(-1);
+        a0->mUnk_8c = v3;
+        v2 = v3;
+        a0->mUnk_8e = (s16) v2;
     }
-    a = 0;
-    a0->mUnk_9e = a;
+    v1 = 0;
+    a0->mUnk_9e = v1;
 }
 
 s32 func_020a73dc(struct Unk021249c8 *a0) {

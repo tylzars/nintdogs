@@ -216,8 +216,8 @@ void func_02071364(void) {
     SND_StartTimer(v1->mUnk_20, v1->mUnk_24, v1->mUnk_28 >= 0 ? 1 << v1->mUnk_28 : 0, 0);
 }
 
-void func_02071254(void *p) {
-    struct Unk02071254 *a0 = p;
+void func_02071254(void *v8) {
+    struct Unk02071254 *a0 = v8;
     s32 v1;
     s32 v2;
     void *v3;

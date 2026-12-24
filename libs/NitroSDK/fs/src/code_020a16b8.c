@@ -70,7 +70,7 @@ void func_020a1e88(void) {
     struct Unk020a1e88Z *v7;
     s32 v8;
     struct Unk020a1e88Z b4;
-    u16 *w2;
+    u16 *v9;
 
     func_020ff1b4(0x2d);
     v1 = func_020ff0dc(0x2d, (u8 *) "/ht_dogHotelTop_00.bnbl");
@@ -97,11 +97,11 @@ void func_020a1e88(void) {
     func_020f1d00(0, 8);
     func_020f1ba4(0, v3, 8, 0, v6);
     v7 = &b4;
-    w2 = (u16 *) &v7->mUnk_00;
-    w2[0] = 0;
-    w2[1] = 0;
-    w2[2] = 0;
-    w2[3] = 0;
+    v9 = (u16 *) &v7->mUnk_00;
+    v9[0] = 0;
+    v9[1] = 0;
+    v9[2] = 0;
+    v9[3] = 0;
     b4.mUnk_00 = func_020cdf80() + 0x30;
     b4.mUnk_02 = 0x2f;
     b4.mUnk_04 = 0x35;

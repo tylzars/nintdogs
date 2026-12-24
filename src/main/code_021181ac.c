@@ -75,19 +75,19 @@ static inline void func_021181ac_inline9(s32 *a0, s32 a1) {
 }
 
 static inline void func_021181ac_inline10(MtxFx43 *a0, MtxFx43 *a1) {
-    s32 a;
-    s32 b;
-    s32 c;
+    s32 v1;
+    s32 v2;
+    s32 v3;
 
-    a = a1->mAxes.mElements[1];
-    b = a1->mAxes.mElements[2];
-    c = a1->mAxes.mElements[5];
+    v1 = a1->mAxes.mElements[1];
+    v2 = a1->mAxes.mElements[2];
+    v3 = a1->mAxes.mElements[5];
     a0->mAxes.mElements[1] = a1->mAxes.mElements[3];
     a0->mAxes.mElements[2] = a1->mAxes.mElements[6];
     a0->mAxes.mElements[5] = a1->mAxes.mElements[7];
-    a0->mAxes.mElements[3] = a;
-    a0->mAxes.mElements[6] = b;
-    a0->mAxes.mElements[7] = c;
+    a0->mAxes.mElements[3] = v1;
+    a0->mAxes.mElements[6] = v2;
+    a0->mAxes.mElements[7] = v3;
     a0->mAxes.mElements[0] = a1->mAxes.mElements[0];
     a0->mAxes.mElements[4] = a1->mAxes.mElements[4];
     a0->mAxes.mElements[8] = a1->mAxes.mElements[8];
@@ -171,11 +171,11 @@ void func_021181ac(struct Unk021181acC *a0, MtxFx43 *a1) {
     }
     func_01ff8058(&b8, &b0, &b3);
     if (v3 >= 1 && v3 <= 4) {
-        s32 w = v2->mUnk_1e4[v3];
-        s32 t = w >> 1;
+        s32 v7 = v2->mUnk_1e4[v3];
+        s32 v6 = v7 >> 1;
 
-        func_021181ac_inline7(&b3.y, w >> 3);
-        func_021181ac_inline8(&b3.x, v3, t);
+        func_021181ac_inline7(&b3.y, v7 >> 3);
+        func_021181ac_inline8(&b3.x, v3, v6);
         func_021181ac_inline4(&b7, a1->mRows[1].x, a1->mRows[1].y, a1->mRows[1].z);
         b7.x >>= 4;
         b7.y >>= 4;

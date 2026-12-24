@@ -126,14 +126,14 @@ void func_020063bc(void) {
 }
 
 void func_02006350(void) {
-    s32 v;
+    s32 v1;
 
     if (data_0214d5fc.mUnk_24 != 0) {
-        v = func_0200615c();
+        v1 = func_0200615c();
     } else {
-        v = (u16) (((reg_PAD_KEYINPUT | ((OSSystemWork *) 0x027ffc00)->mButtonXY) ^ 0x2fff) & 0x2fff);
+        v1 = (u16) (((reg_PAD_KEYINPUT | ((OSSystemWork *) 0x027ffc00)->mButtonXY) ^ 0x2fff) & 0x2fff);
     }
-    func_02006410(v, &data_0214d5fc);
+    func_02006410(v1, &data_0214d5fc);
 }
 
 void func_02006338(s32 a0, s32 a1, s32 a2) {

@@ -11,10 +11,10 @@
 #include "ov006/code_02160088.h"
 #include "code_020142a4.h"
 
-static inline void func_ov006_0215b438_inline(Vec3 *v, s32 x, s32 y, s32 z) {
-    v->x = x;
-    v->y = y;
-    v->z = z;
+static inline void func_ov006_0215b438_inline(Vec3 *a0, s32 x, s32 y, s32 z) {
+    a0->x = x;
+    a0->y = y;
+    a0->z = z;
 }
 
 static inline BOOL func_ov006_0215b438_inline2(struct Unkov006_0215e870 *v10, struct Unkov006_0215e870 **v1, struct Unk0200c488 **v2) {

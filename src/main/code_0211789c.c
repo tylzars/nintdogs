@@ -115,9 +115,9 @@ void func_02117e08(struct Unk021178b0 *a0) {
     v1->mUnk_04 = v1->mUnk_00;
 }
 
-static inline void func_02117c60_inline(Vec3 *v, s64 s) {
-    if ((s64) v->x * v->x + (s64) v->y * v->y + (s64) v->z * v->z >= s) {
-        func_02006a20(v, v);
+static inline void func_02117c60_inline(Vec3 *a0, s64 a1) {
+    if ((s64) a0->x * a0->x + (s64) a0->y * a0->y + (s64) a0->z * a0->z >= a1) {
+        func_02006a20(a0, a0);
     }
 }
 

@@ -2069,25 +2069,25 @@ void func_ov003_02177c58(struct Unk0200cf88 *a0, s32 a1, s32 a2, s32 a3, s32 a4,
     }
 }
 
-static inline s32 func_ov003_02177348_inline(s64 a, s64 b) {
-    return (s32) ((a * b + 0x800) >> 12);
+static inline s32 func_ov003_02177348_inline(s64 a0, s64 a1) {
+    return (s32) ((a0 * a1 + 0x800) >> 12);
 }
 
-static inline s32 func_ov003_02177348_inline2(struct Unk0200cf88 *a) {
-    s32 b;
-    s32 c;
+static inline s32 func_ov003_02177348_inline2(struct Unk0200cf88 *a0) {
+    s32 v1;
+    s32 v2;
 
-    b = func_02028120(a);
-    c = func_02028120(a);
-    return (s32) (((s64) c * b + 0x800) >> 12);
+    v1 = func_02028120(a0);
+    v2 = func_02028120(a0);
+    return (s32) (((s64) v2 * v1 + 0x800) >> 12);
 }
 
 static inline u16 func_ov003_02177348_inline3(s32 a0) {
-    struct Unk0214da84 *a = data_0214da84;
-    s32 b = a->mUnk_00 * 0x10dcd + 1;
+    struct Unk0214da84 *v1 = data_0214da84;
+    s32 v2 = v1->mUnk_00 * 0x10dcd + 1;
 
-    a->mUnk_00 = b;
-    return (u32) (a0 * (u16) b) >> 0x10;
+    v1->mUnk_00 = v2;
+    return (u32) (a0 * (u16) v2) >> 0x10;
 }
 
 void func_ov003_02177ba8(struct Unk0200cf88 *a0) {
@@ -2288,25 +2288,25 @@ void func_ov003_02177348(struct Unk0200cf88 *a0) {
     func_ov003_02177c58(a0, 0, 0x1ff, 1, 1, 1, 1, a0->mUnk_fc > 0x96, 0x30, 0, 5, 5);
 }
 
-static inline s32 func_ov003_021766e8_inline(s64 a, s64 b) {
-    return (s32) ((a * b + 0x800) >> 12);
+static inline s32 func_ov003_021766e8_inline(s64 a0, s64 a1) {
+    return (s32) ((a0 * a1 + 0x800) >> 12);
 }
 
-static inline s32 func_ov003_021766e8_inline2(struct Unk0200cf88 *a) {
-    s32 b;
-    s32 c;
+static inline s32 func_ov003_021766e8_inline2(struct Unk0200cf88 *a0) {
+    s32 v1;
+    s32 v2;
 
-    b = func_02028120(a);
-    c = func_02028120(a);
-    return (s32) (((s64) c * b + 0x800) >> 12);
+    v1 = func_02028120(a0);
+    v2 = func_02028120(a0);
+    return (s32) (((s64) v2 * v1 + 0x800) >> 12);
 }
 
 static inline u16 func_ov003_021766e8_inline3(s32 a0) {
-    struct Unk0214da84 *a = data_0214da84;
-    s32 b = a->mUnk_00 * 0x10dcd + 1;
+    struct Unk0214da84 *v1 = data_0214da84;
+    s32 v2 = v1->mUnk_00 * 0x10dcd + 1;
 
-    a->mUnk_00 = b;
-    return (u32) (a0 * (u16) b) >> 0x10;
+    v1->mUnk_00 = v2;
+    return (u32) (a0 * (u16) v2) >> 0x10;
 }
 
 void func_ov003_02177254(struct Unk0200cf88 *a0) {

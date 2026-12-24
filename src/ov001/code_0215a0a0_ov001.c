@@ -123,7 +123,7 @@ void func_ov001_0215a660(void) {
 }
 
 void func_ov001_0215a448(void) {
-    u32 b;
+    u32 v1;
     s32 i;
     s32 j;
 
@@ -139,10 +139,10 @@ void func_ov001_0215a448(void) {
                       0xc000);
         for (i = 0; i < 192; i++) {
             for (j = 0; j < 64; j++) {
-                b = (data_ov001_0215c540->mUnk_c16c +
-                     data_ov001_0215c540->mUnk_c14c)[data_ov001_0215c540->mUnk_c150][(u32) ((i * 256 + j * 4) >> 2)] |
-                    0x80808080;
-                func_0206b71c(&b, i * 256 + j * 4, 4);
+                v1 = (data_ov001_0215c540->mUnk_c16c +
+                      data_ov001_0215c540->mUnk_c14c)[data_ov001_0215c540->mUnk_c150][(u32) ((i * 256 + j * 4) >> 2)] |
+                     0x80808080;
+                func_0206b71c(&v1, i * 256 + j * 4, 4);
             }
         }
         NNS_GfdRegisterNewVramTransferTask(

@@ -3,13 +3,13 @@
 #include "code_0205ee34.h"
 
 int func_0205ed18(char *a0, u32 a1, const char *a2, u8 *a3) {
-    FormatPutTarget x1;
+    FormatPutTarget v2;
     int v1;
 
-    x1.mBuffer = a0;
-    x1.mSize = a1;
-    x1.mWrittenCount = 0;
-    v1 = func_0205ee34(FormatPutBuffer, &x1, a2, a3);
+    v2.mBuffer = a0;
+    v2.mSize = a1;
+    v2.mWrittenCount = 0;
+    v1 = func_0205ee34(FormatPutBuffer, &v2, a2, a3);
     if (a0 == 0) {
         return v1;
     }

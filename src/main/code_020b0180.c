@@ -14,23 +14,23 @@
 Vec3 data_0213ebe4 = {0, -4096, 0};
 Vec3 data_0213ebf0 = {0, 0x1000, 0};
 
-static inline s32 func_020b0180_inline(Vec3 *v) {
-    if ((s64) v->x * v->x + (s64) v->y * v->y + (s64) v->z * v->z < *(s64 *) &data_02124d24) {
+static inline s32 func_020b0180_inline(Vec3 *a0) {
+    if ((s64) a0->x * a0->x + (s64) a0->y * a0->y + (s64) a0->z * a0->z < *(s64 *) &data_02124d24) {
         return 0;
     }
-    return func_02006a20(v, v);
+    return func_02006a20(a0, a0);
 }
 
-static inline void func_020b0180_inline2(Vec3 *v, s32 x, s32 y, s32 z) {
-    v->x = x;
-    v->y = y;
-    v->z = z;
+static inline void func_020b0180_inline2(Vec3 *a0, s32 x, s32 y, s32 z) {
+    a0->x = x;
+    a0->y = y;
+    a0->z = z;
 }
 
-static inline void func_020b0180_inline3(Vec3 *d, Vec3 *a, Vec3 *b, s32 t) {
-    d->x = a->x + ROUND12((s64) t * (b->x - a->x));
-    d->y = a->y + ROUND12((s64) t * (b->y - a->y));
-    d->z = a->z + ROUND12((s64) t * (b->z - a->z));
+static inline void func_020b0180_inline3(Vec3 *a0, Vec3 *a1, Vec3 *a2, s32 a3) {
+    a0->x = a1->x + ROUND12((s64) a3 * (a2->x - a1->x));
+    a0->y = a1->y + ROUND12((s64) a3 * (a2->y - a1->y));
+    a0->z = a1->z + ROUND12((s64) a3 * (a2->z - a1->z));
 }
 
 s32 func_020b0180(void *a0, void *a1, void *a2, void *a3, void *a4) {

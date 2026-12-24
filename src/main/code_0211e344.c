@@ -464,11 +464,11 @@ void func_0211e344(struct Unk0211fa88 *a0) {
             if (a0->mUnk_4c != 0) {
                 a0->mUnk_10 = func_0211e344_inline2(a0->mUnk_10, 0x2492);
                 if (a0->mUnk_10 <= 0) {
-                    NNSG2dBinaryBlockHeader *b;
+                    NNSG2dBinaryBlockHeader *v9;
 
                     a0->mUnk_10 = 0;
-                    if (NNS_G2dGetUnpackedScreenData(func_020ff0dc(0x13, (u8 *) "fs_ownerEdit_bg.NSCR"), &b) != 0) {
-                        NNS_GfdRegisterNewVramTransferTask(0x19, 0, (u8 *) b + 0xc, 0x800);
+                    if (NNS_G2dGetUnpackedScreenData(func_020ff0dc(0x13, (u8 *) "fs_ownerEdit_bg.NSCR"), &v9) != 0) {
+                        NNS_GfdRegisterNewVramTransferTask(0x19, 0, (u8 *) v9 + 0xc, 0x800);
                     }
                     a0->mUnk_4c = 0;
                 } else {
@@ -645,11 +645,11 @@ void func_0211e344(struct Unk0211fa88 *a0) {
             if (a0->mUnk_4c == 0) {
                 a0->mUnk_10 = func_0211e344_inline2(a0->mUnk_10, 0x2492);
                 if (a0->mUnk_10 <= 0) {
-                    NNSG2dBinaryBlockHeader *b;
+                    NNSG2dBinaryBlockHeader *v9;
 
                     a0->mUnk_10 = 0;
-                    if (NNS_G2dGetUnpackedScreenData(func_020ff0dc(0x13, (u8 *) "fs_ownerInfo_bg.NSCR"), &b) != 0) {
-                        NNS_GfdRegisterNewVramTransferTask(0x19, 0, (u8 *) b + 0xc, 0x800);
+                    if (NNS_G2dGetUnpackedScreenData(func_020ff0dc(0x13, (u8 *) "fs_ownerInfo_bg.NSCR"), &v9) != 0) {
+                        NNS_GfdRegisterNewVramTransferTask(0x19, 0, (u8 *) v9 + 0xc, 0x800);
                     }
                     a0->mUnk_4c = 1;
                 } else {

@@ -212,7 +212,7 @@ static inline BOOL func_ov003_02196f4c_inline(struct Unk0200cf88 *a0, u8 v1) {
 
 s32 func_ov003_02196f4c(struct Unk0200cf88 *a0, s32 a1, s32 a2, struct Unk0202a610 *a3) {
     s32 v1;
-    s32 v;
+    s32 v8;
     s32 v2;
     s32 v3;
     struct Unk0214da84 *v4;
@@ -224,8 +224,8 @@ s32 func_ov003_02196f4c(struct Unk0200cf88 *a0, s32 a1, s32 a2, struct Unk0202a6
     struct Unkov003_02196f4cX b24;
 
     if (a3) {
-        v = a3->mUnk_90;
-        if (!(v == 0 || v == 2 ? 1 : a3->mUnk_94 == 0x35 && func_020abb3c(a3) == 0)) {
+        v8 = a3->mUnk_90;
+        if (!(v8 == 0 || v8 == 2 ? 1 : a3->mUnk_94 == 0x35 && func_020abb3c(a3) == 0)) {
             v3 = func_020362a8(a0, a3);
             if (func_02034430(a0, a3, 1) != 0) {
                 if (func_ov003_02196f4c_inline(a0, 2)) {
@@ -239,9 +239,9 @@ s32 func_ov003_02196f4c(struct Unk0200cf88 *a0, s32 a1, s32 a2, struct Unk0202a6
                 return 1;
             }
             if ((u16) v2 <= 1) {
-                v = func_020aba98(a3);
-                v = ((s64) v * 0xc00 + 0x800) >> 12;
-                if (a1 >= (s32) (((s64) v * v + 0x800) >> 12)) {
+                v8 = func_020aba98(a3);
+                v8 = ((s64) v8 * 0xc00 + 0x800) >> 12;
+                if (a1 >= (s32) (((s64) v8 * v8 + 0x800) >> 12)) {
                     return 0;
                 }
                 func_0202a610(a0, a3);
@@ -259,9 +259,9 @@ s32 func_ov003_02196f4c(struct Unk0200cf88 *a0, s32 a1, s32 a2, struct Unk0202a6
                         case 1:
                             if (func_02033ff0(a0) != 0) {
                                 v1 = func_020ae22c(a3);
-                                v = func_02028114(a0);
-                                v = ((s64) (a2 + 0x4000) * v + 0x800) >> 12;
-                                if (a1 >= (s32) (((s64) v * v + 0x800) >> 12)) {
+                                v8 = func_02028114(a0);
+                                v8 = ((s64) (a2 + 0x4000) * v8 + 0x800) >> 12;
+                                if (a1 >= (s32) (((s64) v8 * v8 + 0x800) >> 12)) {
                                     return 0;
                                 }
                                 if (func_ov003_02196f4c_inline(a0, 4)) {
@@ -277,9 +277,9 @@ s32 func_ov003_02196f4c(struct Unk0200cf88 *a0, s32 a1, s32 a2, struct Unk0202a6
                             return 0;
                         case 2:
                             if (func_02033ff0(a0) != 0) {
-                                v = func_02028114(a0);
-                                v = ((s64) (a2 + 0x9000) * v + 0x800) >> 12;
-                                if (a1 >= (s32) (((s64) v * v + 0x800) >> 12)) {
+                                v8 = func_02028114(a0);
+                                v8 = ((s64) (a2 + 0x9000) * v8 + 0x800) >> 12;
+                                if (a1 >= (s32) (((s64) v8 * v8 + 0x800) >> 12)) {
                                     return 0;
                                 }
                                 if (func_ov003_02196f4c_inline(a0, 4)) {
@@ -291,9 +291,9 @@ s32 func_ov003_02196f4c(struct Unk0200cf88 *a0, s32 a1, s32 a2, struct Unk0202a6
                             return 0;
                         case 3:
                             if (func_02033ff0(a0) != 0) {
-                                v = func_02028114(a0);
-                                v = ((s64) (a2 + 0x6000) * v + 0x800) >> 12;
-                                if (a1 >= (s32) (((s64) v * v + 0x800) >> 12)) {
+                                v8 = func_02028114(a0);
+                                v8 = ((s64) (a2 + 0x6000) * v8 + 0x800) >> 12;
+                                if (a1 >= (s32) (((s64) v8 * v8 + 0x800) >> 12)) {
                                     return 0;
                                 }
                                 if (func_ov003_02196f4c_inline(a0, 4)) {
@@ -304,18 +304,18 @@ s32 func_ov003_02196f4c(struct Unk0200cf88 *a0, s32 a1, s32 a2, struct Unk0202a6
                             }
                             return 0;
                         case 5:
-                            v = func_02028114(a0);
-                            v = ((s64) (a2 + 0x1000) * v + 0x800) >> 12;
-                            if (a1 > (s32) (((s64) v * v + 0x800) >> 12)) {
+                            v8 = func_02028114(a0);
+                            v8 = ((s64) (a2 + 0x1000) * v8 + 0x800) >> 12;
+                            if (a1 > (s32) (((s64) v8 * v8 + 0x800) >> 12)) {
                                 func_0203e5e8(a0, 0x3e2);
                                 return 1;
                             }
                             func_0203e5e8(a0, 0x3eb);
                             return 1;
                         case 6:
-                            v = func_02028114(a0);
-                            v = ((s64) (a2 + 0x1000) * v + 0x800) >> 12;
-                            if (a1 > (s32) (((s64) v * v + 0x800) >> 12)) {
+                            v8 = func_02028114(a0);
+                            v8 = ((s64) (a2 + 0x1000) * v8 + 0x800) >> 12;
+                            if (a1 > (s32) (((s64) v8 * v8 + 0x800) >> 12)) {
                                 func_0203e5e8(a0, 0x3ea);
                                 return 1;
                             }
@@ -324,9 +324,9 @@ s32 func_ov003_02196f4c(struct Unk0200cf88 *a0, s32 a1, s32 a2, struct Unk0202a6
                     }
                 } else {
                     if (b12.y <= 0x400) {
-                        v = func_02028114(a0);
-                        v = ((s64) (a2 + 0x1000) * v + 0x800) >> 12;
-                        if (a1 > (s32) (((s64) v * v + 0x800) >> 12)) {
+                        v8 = func_02028114(a0);
+                        v8 = ((s64) (a2 + 0x1000) * v8 + 0x800) >> 12;
+                        if (a1 > (s32) (((s64) v8 * v8 + 0x800) >> 12)) {
                             func_0203e5e8(a0, 0x3ea);
                             return 1;
                         }
@@ -338,9 +338,9 @@ s32 func_ov003_02196f4c(struct Unk0200cf88 *a0, s32 a1, s32 a2, struct Unk0202a6
             } else if (v2 == 3) {
                 switch (v3) {
                     case 2:
-                        v = func_02028114(a0);
-                        v = ((s64) (a2 + 0x168f) * v + 0x800) >> 12;
-                        if (a1 < (s32) (((s64) v * v + 0x800) >> 12)) {
+                        v8 = func_02028114(a0);
+                        v8 = ((s64) (a2 + 0x168f) * v8 + 0x800) >> 12;
+                        if (a1 < (s32) (((s64) v8 * v8 + 0x800) >> 12)) {
                             switch (func_020a7248(a0, a3)) {
                                 case 0:
                                     func_0203e5e8(a0, 0x3eb);
@@ -391,8 +391,8 @@ s32 func_ov003_02196f4c(struct Unk0200cf88 *a0, s32 a1, s32 a2, struct Unk0202a6
                         return 1;
                 }
             } else {
-                v = a3->mUnk_90;
-                if (v == 5 || v == 6 || v == 8) {
+                v8 = a3->mUnk_90;
+                if (v8 == 5 || v8 == 6 || v8 == 8) {
                     v4 = data_0214da84;
                     v5 = v4->mUnk_00 * 0x10dcd + 1;
                     v7 = (u32) (v5 << 0x10) >> 0x1e;
@@ -421,9 +421,9 @@ s32 func_ov003_02196f4c(struct Unk0200cf88 *a0, s32 a1, s32 a2, struct Unk0202a6
                                     default:
                                         return 0;
                                     case 1:
-                                        v = func_02028114(a0);
-                                        v = ((s64) (a2 + 0x4000) * v + 0x800) >> 12;
-                                        if (a1 >= (s32) (((s64) v * v + 0x800) >> 12)) {
+                                        v8 = func_02028114(a0);
+                                        v8 = ((s64) (a2 + 0x4000) * v8 + 0x800) >> 12;
+                                        if (a1 >= (s32) (((s64) v8 * v8 + 0x800) >> 12)) {
                                             return 0;
                                         }
                                         if (func_ov003_02196f4c_inline(a0, 4)) {
@@ -432,9 +432,9 @@ s32 func_ov003_02196f4c(struct Unk0200cf88 *a0, s32 a1, s32 a2, struct Unk0202a6
                                         func_0203e5e8(a0, 0x3e3);
                                         return 1;
                                     case 2:
-                                        v = func_02028114(a0);
-                                        v = ((s64) (a2 + 0x9000) * v + 0x800) >> 12;
-                                        if (a1 >= (s32) (((s64) v * v + 0x800) >> 12)) {
+                                        v8 = func_02028114(a0);
+                                        v8 = ((s64) (a2 + 0x9000) * v8 + 0x800) >> 12;
+                                        if (a1 >= (s32) (((s64) v8 * v8 + 0x800) >> 12)) {
                                             return 0;
                                         }
                                         if (func_ov003_02196f4c_inline(a0, 4)) {
@@ -443,9 +443,9 @@ s32 func_ov003_02196f4c(struct Unk0200cf88 *a0, s32 a1, s32 a2, struct Unk0202a6
                                         func_0203e5e8(a0, 0x3e5);
                                         return 1;
                                     case 3:
-                                        v = func_02028114(a0);
-                                        v = ((s64) (a2 + 0x6000) * v + 0x800) >> 12;
-                                        if (a1 >= (s32) (((s64) v * v + 0x800) >> 12)) {
+                                        v8 = func_02028114(a0);
+                                        v8 = ((s64) (a2 + 0x6000) * v8 + 0x800) >> 12;
+                                        if (a1 >= (s32) (((s64) v8 * v8 + 0x800) >> 12)) {
                                             return 0;
                                         }
                                         if (func_ov003_02196f4c_inline(a0, 4)) {
@@ -455,9 +455,9 @@ s32 func_ov003_02196f4c(struct Unk0200cf88 *a0, s32 a1, s32 a2, struct Unk0202a6
                                         return 1;
                                     case 4:
                                         if (a3->mUnk_90 == 3) {
-                                            v = func_02028114(a0);
-                                            v = ((s64) (a2 + 0x4000) * v + 0x800) >> 12;
-                                            if (a1 >= (s32) (((s64) v * v + 0x800) >> 12)) {
+                                            v8 = func_02028114(a0);
+                                            v8 = ((s64) (a2 + 0x4000) * v8 + 0x800) >> 12;
+                                            if (a1 >= (s32) (((s64) v8 * v8 + 0x800) >> 12)) {
                                                 return 0;
                                             }
                                             if (func_ov003_02196f4c_inline(a0, 4)) {
@@ -468,18 +468,18 @@ s32 func_ov003_02196f4c(struct Unk0200cf88 *a0, s32 a1, s32 a2, struct Unk0202a6
                                         }
                                         return 0;
                                     case 5:
-                                        v = func_02028114(a0);
-                                        v = ((s64) (a2 + 0x1000) * v + 0x800) >> 12;
-                                        if (a1 > (s32) (((s64) v * v + 0x800) >> 12)) {
+                                        v8 = func_02028114(a0);
+                                        v8 = ((s64) (a2 + 0x1000) * v8 + 0x800) >> 12;
+                                        if (a1 > (s32) (((s64) v8 * v8 + 0x800) >> 12)) {
                                             func_0203e5e8(a0, 0x3e2);
                                             return 1;
                                         }
                                         func_0203e5e8(a0, 0x3eb);
                                         return 1;
                                     case 6:
-                                        v = func_02028114(a0);
-                                        v = ((s64) (a2 + 0x1000) * v + 0x800) >> 12;
-                                        if (a1 > (s32) (((s64) v * v + 0x800) >> 12)) {
+                                        v8 = func_02028114(a0);
+                                        v8 = ((s64) (a2 + 0x1000) * v8 + 0x800) >> 12;
+                                        if (a1 > (s32) (((s64) v8 * v8 + 0x800) >> 12)) {
                                             func_0203e5e8(a0, 0x3ea);
                                             return 1;
                                         }
@@ -494,9 +494,9 @@ s32 func_ov003_02196f4c(struct Unk0200cf88 *a0, s32 a1, s32 a2, struct Unk0202a6
                                         func_0203e5e8(a0, 0x3ec);
                                         return 1;
                                     case 5:
-                                        v = func_02028114(a0);
-                                        v = ((s64) (a2 + 0x168f) * v + 0x800) >> 12;
-                                        if (a1 < (s32) (((s64) v * v + 0x800) >> 12)) {
+                                        v8 = func_02028114(a0);
+                                        v8 = ((s64) (a2 + 0x168f) * v8 + 0x800) >> 12;
+                                        if (a1 < (s32) (((s64) v8 * v8 + 0x800) >> 12)) {
                                             switch (func_020a7248(a0, a3)) {
                                                 case 0:
                                                     func_0203e5e8(a0, 0x3eb);
@@ -531,9 +531,9 @@ s32 func_ov003_02196f4c(struct Unk0200cf88 *a0, s32 a1, s32 a2, struct Unk0202a6
                                                 func_0203e5e8(a0, 0x405);
                                                 return 1;
                                             default:
-                                                v = func_02028114(a0);
-                                                v = ((s64) (a2 + 0x168f) * v + 0x800) >> 12;
-                                                if (a1 >= (s32) (((s64) v * v + 0x800) >> 12)) {
+                                                v8 = func_02028114(a0);
+                                                v8 = ((s64) (a2 + 0x168f) * v8 + 0x800) >> 12;
+                                                if (a1 >= (s32) (((s64) v8 * v8 + 0x800) >> 12)) {
                                                     return 0;
                                                 }
                                                 func_0203e5e8(a0, 0x3ed);

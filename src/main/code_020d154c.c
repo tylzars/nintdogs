@@ -112,7 +112,7 @@ void func_020d218c(void) {
 void func_020d1db0(struct Unk020d154c *a0, s32 a1) {
     s32 v1;
     void *v2;
-    struct Unk020d1cdcZ *t;
+    struct Unk020d1cdcZ *v30;
     struct Unk020ce118 *v3;
     struct Unk020d049cZ *v4;
     struct Unk020ce674 *v5;
@@ -149,8 +149,8 @@ void func_020d1db0(struct Unk020d154c *a0, s32 a1) {
     v2 = a0->mUnk_10 + v1 * a1;
     b0 = 0;
     MIi_CpuClear16(b0, v2, v1);
-    t = v2 + v1 - 8;
-    t->mUnk_06 |= 1;
+    v30 = v2 + v1 - 8;
+    v30->mUnk_06 |= 1;
     switch (a0->mUnk_00) {
         case 1:
             v4 = v2;
