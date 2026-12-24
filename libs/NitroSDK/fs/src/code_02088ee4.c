@@ -30,6 +30,18 @@
 #include "itcm/code_01ffd8f8.h"
 #include "sound_heap_allocation_and_levels.h"
 
+enum func_02089348_enum { func_02089348_enum_0 };
+
+static inline void func_02089348_inline(s32 a0) {
+    enum func_02089348_enum v1;
+    void *v2;
+
+    v2 = data_0215422c.mUnk_00;
+    v1 = (enum func_02089348_enum)(s32) &data_02154234;
+    ((struct Unk02154234 *) v1)->mUnk_00[a0] = NNS_SndHeapSaveState(v2);
+    ((struct Unk02154234 *) v1)->mUnk_0a = a0;
+}
+
 void func_02089a24(s32 a0, void *a1) {
     if (a0 == 0xff) {
         return;
@@ -37,15 +49,14 @@ void func_02089a24(s32 a0, void *a1) {
     func_0207306c(a0, a1);
 }
 
-// non-matching: size: 4 bytes smaller (0x3e0 vs 0x3e4); 123 words differ (first +0x10)
 void func_02089640(s32 a0) {
     s32 v1;
     s32 v2;
     void *v3;
     NNSSndHeap *v4;
 
-    v1 = 1 << a0;
     v2 = data_02129424[a0].mUnk_00;
+    v1 = 1 << a0;
     v3 = data_0215422c.mUnk_00;
     v4 = data_0215422c.mUnk_04;
     func_02071988(0);
@@ -63,17 +74,15 @@ void func_02089640(s32 a0) {
         if (v2 != 0xff) {
             func_0207306c(v2, v4);
         }
-        if ((v1 & 0x1f00) == 0 && (v1 & 0x7c0000) == 0) {
-            if ((v1 & 0x3e000) != 0) {
-                if (data_0215422c.mUnk_40 != 0) {
-                    func_0208e084(0x26, 0x7f, 0);
-                    func_0207306c(0x3d, v3);
-                } else {
-                    func_0207306c(0x37, v3);
-                }
-            }
-        } else {
+        if ((v1 & 0x1f00) != 0 || (v1 & 0x7c0000) != 0) {
             func_0207306c(0x37, v3);
+        } else if ((v1 & 0x3e000) != 0) {
+            if (data_0215422c.mUnk_40 != 0) {
+                func_0208e084(0x26, 0x7f, 0);
+                func_0207306c(0x3d, v3);
+            } else {
+                func_0207306c(0x37, v3);
+            }
         }
     } else {
         if (a0 == 0x18) {
@@ -86,54 +95,30 @@ void func_02089640(s32 a0) {
     }
     if (a0 == 0x1c) {
         func_020719e8((s32) NNS_SndHeapAlloc(v3, 0x1400, 0, 0, 0), 0x1400, 0, 0x7d00, 0x3f);
-    } else if ((v1 & 0x42100) == 0 && a0 != 6) {
-        if ((v1 & 0x3e000) != 0) {
-            func_020719e8((s32) NNS_SndHeapAlloc(v3, 0x1800, 0, 0, 0), 0x1800, 0, 0x7d00, 0x37);
-        } else if ((v1 & 0x7c0000) != 0) {
-            func_020719e8((s32) NNS_SndHeapAlloc(v3, 0x1000, 0, 0, 0), 0x1000, 0, 0x7d00, 0x3c);
-        }
-    } else {
+    } else if ((v1 & 0x42100) != 0 || a0 == 6) {
         func_020719e8((s32) NNS_SndHeapAlloc(v3, 0xc00, 0, 0, 0), 0xc00, 0, 0x7d00, 0x32);
+    } else if ((v1 & 0x3e000) != 0) {
+        func_020719e8((s32) NNS_SndHeapAlloc(v3, 0x1800, 0, 0, 0), 0x1800, 0, 0x7d00, 0x37);
+    } else if ((v1 & 0x7c0000) != 0) {
+        func_020719e8((s32) NNS_SndHeapAlloc(v3, 0x1000, 0, 0, 0), 0x1000, 0, 0x7d00, 0x3c);
     }
-    data_02154234.mUnk_00[1] = NNS_SndHeapSaveState(data_0215422c.mUnk_00);
-    data_02154234.mUnk_0a = 1;
+    func_02089348_inline(1);
     func_0208eea4(a0, 1);
-    if (a0 > 0x1c) {
-        if (a0 > 0x1e) {
-            if (a0 != 0x1f) {
-                return;
-            }
-            data_0215422c.mUnk_40 = 0;
-            return;
-        }
-        if (a0 >= 0x1e) {
+    switch (a0) {
+        case 0x1c:
+            func_0208e084(0x1c, 0x7f, 0);
+            break;
+        case 0x1e:
             func_0208e084(0x17, 0x7f, 0x12c);
             func_020906e8(0x44, 1, 0x7f, 0x3c);
-            return;
-        }
-        if (a0 != 0x1d) {
-            return;
-        }
-        func_0208e084(0x17, 0x7f, 0x12c);
-        return;
-    }
-    if (a0 >= 0x1c) {
-        func_0208e084(0x1c, 0x7f, 0);
-        return;
-    }
-    if (a0 > 0x18) {
-        if (a0 != 0x1b) {
-            return;
-        }
-        func_0208f350(4);
-        func_0208e084(0x7c, 0x7f, 0);
-        return;
-    }
-    if (a0 >= 0x18) {
-        data_0215422c.mUnk_40 = 1;
-        return;
-    }
-    switch (a0) {
+            break;
+        case 0x1d:
+            func_0208e084(0x17, 0x7f, 0x12c);
+            break;
+        case 0x1b:
+            func_0208f350(4);
+            func_0208e084(0x7c, 0x7f, 0);
+            break;
         case 0:
         case 1:
         case 2:
@@ -142,10 +127,12 @@ void func_02089640(s32 a0) {
         case 5:
         case 6:
         case 7:
+        case 0x1f:
             data_0215422c.mUnk_40 = 0;
-            return;
-        default:
-            return;
+            break;
+        case 0x18:
+            data_0215422c.mUnk_40 = 1;
+            break;
     }
 }
 
@@ -183,8 +170,7 @@ void func_020893f8(s32 a0) {
             func_0208fd08(0x64);
             func_0208927c(0);
             func_0207306c(0x4f, data_0215422c.mUnk_00);
-            data_02154234.mUnk_00[1] = NNS_SndHeapSaveState(data_0215422c.mUnk_00);
-            data_02154234.mUnk_0a = 1;
+            func_02089348_inline(1);
             func_0208e084(0x17, 0x7f, 0x12c);
             if (v2 >= 7 && v2 <= 0x13) {
                 func_020906e8(0x44, 0, 0x7f, 0x3c);
@@ -198,8 +184,7 @@ void func_020893f8(s32 a0) {
             func_0208fd08(0x64);
             func_0208927c(0);
             func_0207306c(0x52, data_0215422c.mUnk_00);
-            data_02154234.mUnk_00[1] = NNS_SndHeapSaveState(data_0215422c.mUnk_00);
-            data_02154234.mUnk_0a = 1;
+            func_02089348_inline(1);
             func_020907d0(0x47, 0);
             func_0208e084(0x27, 0x7f, 0);
             return;
@@ -226,10 +211,8 @@ void func_02089388(void) {
     NNS_SndMain();
 }
 
-// non-matching: size, frame: 8 bytes smaller (0x38 vs 0x40); 11 words differ (first +0x0)
 s32 func_02089348(s32 a0) {
-    data_02154234.mUnk_00[a0] = NNS_SndHeapSaveState(data_0215422c.mUnk_00);
-    data_02154234.mUnk_0a = a0;
+    func_02089348_inline(a0);
     return 1;
 }
 

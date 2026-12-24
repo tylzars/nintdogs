@@ -251,11 +251,15 @@ void func_020f4afc(void) {
     func_0208ff8c(0x4e);
 }
 
-// non-matching: order: 37 words differ (first +0x6c)
-void func_020f49e0(struct Unk020f3c6c *a0) {
+static inline void func_020f49e0_inline(void) {
     struct Unk0209f304_108 *v1;
-    struct Unk0209f304_108 *v2;
 
+    data_02159eb4->mUnk_48bc = 4;
+    v1 = data_02159eb4;
+    v1->mUnk_1d30 = v1->mUnk_b8;
+}
+
+void func_020f49e0(struct Unk020f3c6c *a0) {
     if (func_02107d0c(&a0->mUnk_6c) != 0) {
         data_02159eb4->mUnk_48bc = 1;
         return;
@@ -264,23 +268,18 @@ void func_020f49e0(struct Unk020f3c6c *a0) {
         data_02159eb4->mUnk_48bc = 1;
         return;
     }
-    if (func_02107d0c(&a0->mUnk_e4) == 0) {
-        if (func_02107d0c(&a0->mUnk_120) == 0) {
-            if (func_02107d0c(&a0->mUnk_15c) == 0) {
-                return;
-            }
-            data_02159eb4->mUnk_4858 = 0;
-            data_02159eb4->mUnk_48bc = 3;
-            return;
-        }
-        data_02159eb4->mUnk_48bc = 4;
-        v1 = data_02159eb4;
-        v1->mUnk_1d30 = v1->mUnk_b8;
+    if (func_02107d0c(&a0->mUnk_e4) != 0) {
+        func_020f49e0_inline();
         return;
     }
-    data_02159eb4->mUnk_48bc = 4;
-    v2 = data_02159eb4;
-    v2->mUnk_1d30 = v2->mUnk_b8;
+    if (func_02107d0c(&a0->mUnk_120) != 0) {
+        func_020f49e0_inline();
+        return;
+    }
+    if (func_02107d0c(&a0->mUnk_15c) != 0) {
+        data_02159eb4->mUnk_4858 = 0;
+        data_02159eb4->mUnk_48bc = 3;
+    }
 }
 
 void func_020f48ec(struct Unk020f48ecZ *a0) {

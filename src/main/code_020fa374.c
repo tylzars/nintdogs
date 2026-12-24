@@ -245,7 +245,7 @@ void func_020fa374(struct Unk020f4f70 *a0) {
                 return;
             }
             v1->mUnk_10 = 0x1a;
-            func_020f8ca0(0x1a);
+            func_020f8ca0();
             return;
         case 0x1a:
             v11 = data_0215a008;

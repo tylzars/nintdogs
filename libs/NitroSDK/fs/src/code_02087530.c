@@ -5,30 +5,28 @@
 #include "code_02087034.h"
 #include "code_02087354.h"
 
-// non-matching: regs, sched: 25 words differ (first +0x4)
+static inline s32 func_02087530_inline(FSArchive *a0) {
+    return (a0->mFlag & 2) ? 1 : 0;
+}
+
 s32 func_02087530(FSArchive *a0) {
     u32 v1;
-    s32 v2;
-    s32 v3;
     FSFile *v4;
     FSFile *v5;
+    s32 v3;
 
     v1 = OS_DisableInterrupts();
-    v2 = (a0->mFlag & 2) != 0;
-    if (v2 != 0) {
-        v3 = func_02087354(a0, a0->mFlag);
+    if (func_02087530_inline(a0)) {
+        a0->mFlag;
+        v3 = func_02087354(a0);
         a0->mFlag |= 0x80;
         v4 = a0->mList.mNext;
-        switch ((s32) v4) {
-            case 0:
-                break;
-            default:
-                do {
-                    v5 = v4->mLink.mNext;
-                    func_02087274(v4, 3);
-                    v4 = v5;
-                } while (v5 != 0);
-                break;
+        if (v4) {
+            do {
+                v5 = v4->mLink.mNext;
+                func_02087274(v4, 3);
+                v4 = v5;
+            } while (v5 != 0);
         }
         a0->mList.mNext = 0;
         if (v3 != 0) {

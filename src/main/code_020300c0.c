@@ -3,7 +3,6 @@
 #include "code_0200c0d8.h"
 #include "code_0202f2dc.h"
 
-// non-matching: size: 40 bytes larger (0x658 vs 0x630); 20 words differ (first +0x8)
 s32 func_020300c0(struct Unk0202fa6c *a0, s32 a1) {
     struct Unk0214da84 *v1;
     s32 v2;
@@ -67,8 +66,6 @@ s32 func_020300c0(struct Unk0202fa6c *a0, s32 a1) {
                 case 6:
                     a0->mUnk_ea = 0xa9;
                     return 1;
-                default:
-                    return 0;
             }
             break;
         case 1:
@@ -83,8 +80,6 @@ s32 func_020300c0(struct Unk0202fa6c *a0, s32 a1) {
                 case 1:
                     a0->mUnk_ea = 0xb1;
                     return 1;
-                default:
-                    return 0;
             }
             break;
         case 2:
@@ -108,8 +103,6 @@ s32 func_020300c0(struct Unk0202fa6c *a0, s32 a1) {
                 case 2:
                     a0->mUnk_ea = 0x64;
                     return 1;
-                default:
-                    return 0;
             }
             break;
         case 5:
@@ -127,8 +120,6 @@ s32 func_020300c0(struct Unk0202fa6c *a0, s32 a1) {
                 case 2:
                     a0->mUnk_ea = 0x65;
                     return 1;
-                default:
-                    return 0;
             }
             break;
         case 6:
@@ -146,8 +137,6 @@ s32 func_020300c0(struct Unk0202fa6c *a0, s32 a1) {
                 case 2:
                     a0->mUnk_ea = 0x66;
                     return 1;
-                default:
-                    return 0;
             }
             break;
         case 7:
@@ -264,7 +253,6 @@ s32 func_020300c0(struct Unk0202fa6c *a0, s32 a1) {
         case 0xe:
             a0->mUnk_ea = 0xe7;
             return 1;
-        default:
-            return 0;
     }
+    return 0;
 }

@@ -119,7 +119,7 @@ extern OSMessageQueue data_02154f18;
 extern OSMessageQueue data_02154f2c;
 extern OSMessageQueue data_02154f40;
 extern OSThread data_02154f54;
-extern s32 data_021555e8;
+extern u32 data_021555e8;
 extern u32 data_021555ec;
 
 s32 func_02099940(void);

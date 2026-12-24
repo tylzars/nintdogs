@@ -247,7 +247,7 @@ s32 func_020bcbb4(struct Unk020bcfb0 *a0, s32 a1, s32 a2) {
     return v1;
 }
 
-// non-matching: sched: 2 words differ (first +0x2c)
+// non-matching: sched: add of the second buffer address before the offset counter is set vs after it (+0x2c)
 s32 func_020bcaf0(struct Unk020bcfb0 *a0, s32 a1, s32 a2) {
     s32 v1;
     s32 i;
@@ -329,8 +329,8 @@ s32 func_020bc938(struct Unk020bcfb0 *a0, s32 a1, s32 a2) {
     return v1;
 }
 
-// non-matching: regs, order: mla for the second element pointer vs sub of r4-12; str r4 to [sp] at +0x30 vs str of 99;
-// sl vs r9 for mUnk_18
+// non-matching: regs: 12 taken from the array base before the index offset is added (sub r2,r5,#12; add r5,r2,r4)
+// vs taken from the offset before the base is added (sub r2,r4,#12; add r5,r5,r2)
 void func_020bc788(struct Unk020bc580 *a0) {
     s32 i;
     s32 v1;
@@ -345,9 +345,9 @@ void func_020bc788(struct Unk020bc580 *a0) {
             continue;
         }
         v1 = a0->mUnk_18;
+        v2 = a0->mUnk_18 * 99 / 100;
         v4 = &a0->mUnk_04[i];
-        v5 = &a0->mUnk_04[i - 1];
-        v2 = v1 * 99 / 100;
+        v5 = (a0->mUnk_04 - 1) + i;
         VEC_Subtract(v4, v5, &d);
         v3 = VEC_Mag(&d);
         if (v3 > v1) {

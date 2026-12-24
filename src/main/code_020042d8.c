@@ -11,13 +11,47 @@
 #include "model_material_set.h"
 #include "registers.h"
 
-// non-matching: size, frame: 44 bytes smaller (0x638 vs 0x664); 125 words differ (first +0x4)
+static inline void func_020042d8_inline(s32 a0, void *a1, s32 a2) {
+    volatile s32 b0;
+
+    b0 = a0;
+    MIi_CpuClearFast(b0, a1, a2);
+}
+
+static inline void func_020042d8_inline2(void) {
+    func_020042d8_inline(0, (void *) HW_LCDC_VRAM_A, 0xa4000);
+}
+
+static inline void func_020042d8_inline3(void) {
+    func_020042d8_inline(0, (void *) HW_BG_PLTT, 0x400);
+    func_020042d8_inline(0, (void *) HW_DB_BG_PLTT, 0x400);
+}
+
+enum func_020042d8_inline4_enum { func_020042d8_inline4_enum_0, func_020042d8_inline4_enum_1 };
+
+static inline void func_020042d8_inline4(vu16 *a0, enum func_020042d8_inline4_enum a1,
+                                         enum func_020042d8_inline4_enum a2, enum func_020042d8_inline4_enum a3,
+                                         enum func_020042d8_inline4_enum a4, enum func_020042d8_inline4_enum a5) {
+    *a0 = (u16) ((*a0 & 0x43) | (a1 << 0xe) | (a2 << 7) | (a3 << 8) | (a4 << 2) | (a5 << 0xd));
+}
+
+static inline void func_020042d8_inline5(enum func_020042d8_inline4_enum a0, enum func_020042d8_inline4_enum a1) {
+    reg_G3_SWAP_BUFFERS = (a1 << 1) | a0;
+}
+
+static inline void func_020042d8_inline6(vu32 *a0, enum func_020042d8_inline4_enum a1) {
+    *a0 = (*a0 & 0xffcfffef) | a1;
+}
+
+static inline void func_020042d8_inline7(vu32 *a0, enum func_020042d8_inline4_enum a1) {
+    *a0 = (*a0 & 0xffbfff9f) | a1;
+}
+
+static inline void func_020042d8_inline8(vu32 *a0, enum func_020042d8_inline4_enum a1) {
+    *a0 = (*a0 & ~0x60) | a1;
+}
+
 s32 func_020042d8(struct Unk02004270Z *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
     s32 v6;
     s32 v7;
     s32 v8;
@@ -41,17 +75,11 @@ s32 func_020042d8(struct Unk02004270Z *a0) {
 
     data_0214cd98 = a0;
     GX_SetBankForLCDC(0x1ff);
-    v1 = 0;
-    MIi_CpuClearFast(v1, (void *) HW_LCDC_VRAM_A, 0xa4000);
+    func_020042d8_inline2();
     func_02068db8();
-    v2 = 0xc0;
-    MIi_CpuClearFast(v2, (void *) HW_OAM, 0x400);
-    v3 = 0xc0;
-    MIi_CpuClearFast(v3, (void *) HW_DB_OAM, 0x400);
-    v4 = 0;
-    MIi_CpuClearFast(v4, (void *) HW_BG_PLTT, 0x400);
-    v5 = 0;
-    MIi_CpuClearFast(v5, (void *) HW_DB_BG_PLTT, 0x400);
+    func_020042d8_inline(0xc0, (void *) HW_OAM, 0x400);
+    func_020042d8_inline(0xc0, (void *) HW_DB_OAM, 0x400);
+    func_020042d8_inline3();
     func_02005fc0();
     v6 = data_0214cd98->mUnk_0e;
     if (v6 != 0) {
@@ -118,9 +146,9 @@ s32 func_020042d8(struct Unk02004270Z *a0) {
         reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 8;
         reg_G2_BLDCNT = 0;
         v19 = a0->mUnk_74;
-        *(volatile s32 *) 0x4000540 = v19->mUnk_02 | (v19->mUnk_03 << 1);
+        func_020042d8_inline5(v19->mUnk_02, v19->mUnk_03);
         v20 = a0->mUnk_74->mUnk_00;
-        G3X_SetClearColor((u16) (v20 & 0x7fff), (v20 & 0x8000) >> 0xf & 0xff, 0x7fff, 0x3f, 0);
+        G3X_SetClearColor((u16) (v20 & 0x7fff), (u8) ((v20 & 0x8000) >> 0xf), 0x7fff, 0x3f, 0);
     }
     if ((a0->mUnk_02 & 1) != 0) {
         v21 = &a0->mUnk_2c;
@@ -134,8 +162,7 @@ s32 func_020042d8(struct Unk02004270Z *a0) {
             G2Bg0OfsWrite(0);
         } else {
             *(volatile s32 *) 0x4000010 = 0;
-            reg_G2_BG0CNT = (reg_G2_BG0CNT & 0x43) | (v21->mUnk_04 << 0xe) | (v21->mUnk_06 << 7) | (v21->mUnk_08 << 8) |
-                            (v21->mUnk_0a << 2) | (v21->mUnk_0c << 0xd);
+            func_020042d8_inline4(&reg_G2_BG0CNT, v21->mUnk_04, v21->mUnk_06, v21->mUnk_08, v21->mUnk_0a, v21->mUnk_0c);
         }
     }
     if ((a0->mUnk_04 & 1) != 0) {
@@ -147,8 +174,7 @@ s32 func_020042d8(struct Unk02004270Z *a0) {
         } else {
             reg_G2S_DB_BG0CNT = reg_G2S_DB_BG0CNT & ~0x40;
         }
-        reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & 0x43) | (v22->mUnk_04 << 0xe) | (v22->mUnk_06 << 7) |
-                            (v22->mUnk_08 << 8) | (v22->mUnk_0a << 2) | (v22->mUnk_0c << 0xd);
+        func_020042d8_inline4(&reg_G2S_DB_BG0CNT, v22->mUnk_04, v22->mUnk_06, v22->mUnk_08, v22->mUnk_0a, v22->mUnk_0c);
     }
     if ((a0->mUnk_02 & 2) != 0) {
         *(volatile s32 *) 0x4000014 = 0;
@@ -159,8 +185,7 @@ s32 func_020042d8(struct Unk02004270Z *a0) {
         } else {
             reg_G2_BG1CNT = reg_G2_BG1CNT & ~0x40;
         }
-        reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | (v23->mUnk_04 << 0xe) | (v23->mUnk_06 << 7) | (v23->mUnk_08 << 8) |
-                        (v23->mUnk_0a << 2) | (v23->mUnk_0c << 0xd);
+        func_020042d8_inline4(&reg_G2_BG1CNT, v23->mUnk_04, v23->mUnk_06, v23->mUnk_08, v23->mUnk_0a, v23->mUnk_0c);
     }
     if ((a0->mUnk_04 & 2) != 0) {
         *(volatile s32 *) 0x4001014 = 0;
@@ -171,8 +196,7 @@ s32 func_020042d8(struct Unk02004270Z *a0) {
         } else {
             reg_G2S_DB_BG1CNT = reg_G2S_DB_BG1CNT & ~0x40;
         }
-        reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & 0x43) | (v24->mUnk_04 << 0xe) | (v24->mUnk_06 << 7) |
-                            (v24->mUnk_08 << 8) | (v24->mUnk_0a << 2) | (v24->mUnk_0c << 0xd);
+        func_020042d8_inline4(&reg_G2S_DB_BG1CNT, v24->mUnk_04, v24->mUnk_06, v24->mUnk_08, v24->mUnk_0a, v24->mUnk_0c);
     }
     if ((a0->mUnk_02 & 4) != 0) {
         func_02004f00((struct Unk02004f00 *) a0->mUnk_4c, 1);
@@ -187,12 +211,12 @@ s32 func_020042d8(struct Unk02004270Z *a0) {
         func_0200493c((struct Unk0200493c *) a0->mUnk_a8, 0);
     }
     if ((a0->mUnk_02 & 0x10) != 0) {
-        *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & 0xffcfffef) | a0->mUnk_6c;
-        *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & 0xffbfff9f) | a0->mUnk_70;
+        func_020042d8_inline6(&reg_GX_DISPCNT, a0->mUnk_6c);
+        func_020042d8_inline7(&reg_GX_DISPCNT, a0->mUnk_70);
     }
     if ((a0->mUnk_04 & 0x10) != 0) {
-        *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & 0xffcfffef) | a0->mUnk_b8;
-        *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x60) | a0->mUnk_bc;
+        func_020042d8_inline6(&reg_GXS_DB_DISPCNT, a0->mUnk_b8);
+        func_020042d8_inline8(&reg_GXS_DB_DISPCNT, a0->mUnk_bc);
     }
     v25 = reg_GX_POWCNT | 0x8000;
     reg_GX_POWCNT = v25;

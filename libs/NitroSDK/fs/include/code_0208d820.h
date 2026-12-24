@@ -14,7 +14,7 @@ extern struct Unk02129427 data_02129427[];
 
 void func_0208d820(void);
 void func_0208d984(void);
-s32 func_0208dae8(s32 a0);
+s32 func_0208dae8(s16 a0);
 s32 func_0208dd94(s32 a0, s32 a1);
 s32 func_0208de24(s32 a0);
 s32 func_0208deb4(s32 a0, s32 a1);

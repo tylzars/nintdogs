@@ -81,7 +81,6 @@ struct Unk0211a4d0Z {
 
 struct Unk0211a864X {
     /* 00 */ struct Unk0211a864 mUnk_00;
-    /* 30 */ s32 pad_30[24];
 };
 
 struct Unk0211ad1c {

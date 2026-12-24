@@ -88,6 +88,7 @@
 #define reg_G3_TEXIMAGE_PARAM (*(vu32 *) 0x040004a8)
 #define reg_G3_TEXPLTT_BASE (*(vu32 *) 0x040004ac)
 #define reg_G3_END_VTXS (*(vu32 *) 0x04000504)
+#define reg_G3_SWAP_BUFFERS (*(vu32 *) 0x04000540)
 #define reg_G3X_GXSTAT (*(vu32 *) 0x04000600)
 #define reg_GXS_DB_DISPCNT (*(vu32 *) 0x04001000)
 #define reg_G2S_DB_BG0CNT (*(vu16 *) 0x04001008)

@@ -26,8 +26,8 @@
 #include "main/code_020c729c.h"
 #include "registers.h"
 
-// non-matching: regs, order: mla for the second element pointer vs add of r4+12; the mov #99 and str [sp] at +0x28 come
-// before add fp vs after it; ldr mUnk_04 after ldr [sp] vs before mul; sl vs r9 for mUnk_18
+// non-matching: regs: 12 added to the array base and then the index offset (add r2,r5,#12; add r5,r2,r4) vs 12
+// added to the offset and then the base (add r2,r4,#12; add r5,r5,r2)
 void func_020bc5e8(struct Unk020bc580 *a0) {
     s32 i;
     s32 v1;
@@ -42,9 +42,9 @@ void func_020bc5e8(struct Unk020bc580 *a0) {
             continue;
         }
         v1 = a0->mUnk_18;
+        v2 = a0->mUnk_18 * 99 / 100;
         v4 = &a0->mUnk_04[i];
-        v5 = &a0->mUnk_04[i + 1];
-        v2 = v1 * 99 / 100;
+        v5 = (a0->mUnk_04 + 1) + i;
         VEC_Subtract(v4, v5, &d);
         v3 = VEC_Mag(&d);
         if (v3 > v1) {
@@ -222,14 +222,14 @@ void func_020bc1c8(struct Unk020b89fc *a0) {
     }
 }
 
-static inline s32 func_020bc004_inline(struct Unk021249c8 *a0) {
+static inline s32 func_020bc004_inline(const struct Unk021249c8 *a0) {
     if (a0->mUnk_8c.mUnk_06 == 3 && a0->mUnk_8c.mUnk_04 == 1) {
         return 1;
     }
     return 0;
 }
 
-static inline s32 func_020bc004_inline2(struct Unk021249c8 *a0) {
+static inline s32 func_020bc004_inline2(const struct Unk021249c8 *a0) {
     if ((a0->mUnk_8c.mUnk_06 == 3 || a0->mUnk_8c.mUnk_06 == 6 || a0->mUnk_8c.mUnk_06 == 8) &&
         a0->mUnk_8c.mUnk_04 == 4) {
         return 1;
@@ -243,8 +243,6 @@ static inline s32 func_020bc004_inline2(struct Unk021249c8 *a0) {
     return 0;
 }
 
-// non-matching: size: 16 bytes smaller; mUnk_8c.mUnk_04 held in a register vs ldrsh at each comparison; mUnk_06 in r0
-// vs r1
 void func_020bc004(struct Unk020b89fc *a0, s32 a1, s32 a2, s32 a3) {
     struct Unk021249c8 *v3;
     s32 v4;
@@ -274,8 +272,6 @@ void func_020bc004(struct Unk020b89fc *a0, s32 a1, s32 a2, s32 a3) {
     data_0213ef14 = -1;
 }
 
-// non-matching: size: 16 bytes smaller; mUnk_8c.mUnk_04 held in a register vs ldrsh at each comparison; mUnk_06 in r0
-// vs r1
 void func_020bbd7c(struct Unk020b89fc *a0, s32 a1, s32 a2) {
     struct Unk021249c8 *v3;
     s32 v4;
@@ -343,7 +339,6 @@ void func_020bbd00(struct Unk020b89fc *a0) {
     }
 }
 
-// non-matching: order: 24 words differ (first +0x114)
 void func_020bbab0(struct Unk020b89fc *a0) {
     s32 v1;
     s32 v2;
@@ -373,16 +368,13 @@ void func_020bbab0(struct Unk020b89fc *a0) {
                 return;
             }
             v2 = a0->mUnk_34;
-            if (v2 != 0x15) {
-                if (v2 != 0x1c) {
-                    return;
-                }
+            if (v2 == 0x15) {
+                func_020b95d0(a0, 0x1c, -1, 0);
+                func_020b95c4(a0);
+            } else if (v2 == 0x1c) {
                 func_020b95d0(a0, 0x15, -1, 0);
                 func_020b95c4(a0);
-                return;
             }
-            func_020b95d0(a0, 0x1c, -1, 0);
-            func_020b95c4(a0);
             return;
         case 0xc:
             func_020a7de0(1);
@@ -393,16 +385,13 @@ void func_020bbab0(struct Unk020b89fc *a0) {
                 return;
             }
             v3 = a0->mUnk_34;
-            if (v3 != 3) {
-                if (v3 != 0x1b) {
-                    return;
-                }
+            if (v3 == 3) {
+                func_020b95d0(a0, 0x1b, -1, 0);
+                func_020b95c4(a0);
+            } else if (v3 == 0x1b) {
                 func_020b95d0(a0, 3, -1, 0);
                 func_020b95c4(a0);
-                return;
             }
-            func_020b95d0(a0, 0x1b, -1, 0);
-            func_020b95c4(a0);
             return;
         case 0xd:
             func_020bc004(a0, 0x5a, 0, 3);

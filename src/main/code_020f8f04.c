@@ -106,7 +106,6 @@ s32 func_020f9a28(void) {
     return func_02102c14(3, 0, 0);
 }
 
-// non-matching: order: 5 words differ (first +0x3c)
 void func_020f9980(void) {
     s32 v1;
 
@@ -114,17 +113,17 @@ void func_020f9980(void) {
     if (v1 != 0 && v1 != 4 && v1 != 0xe) {
         return;
     }
-    if (func_020fc51c() == 0) {
-        if (data_0215a008->mUnk_00 == 7) {
+    if (func_020fc51c() != 0) {
+        if (data_0215a008->mUnk_00 == 6) {
             return;
         }
-        func_020fb044(7);
+        func_020fb044(6);
         return;
     }
-    if (data_0215a008->mUnk_00 == 6) {
+    if (data_0215a008->mUnk_00 == 7) {
         return;
     }
-    func_020fb044(6);
+    func_020fb044(7);
 }
 
 void func_020f9910(void) {
@@ -168,7 +167,6 @@ void func_020f9874(void) {
     func_021082b0(&v2->mUnk_1b8);
 }
 
-// non-matching: size: 4 bytes smaller (0x70 vs 0x74); 8 words differ (first +0x4)
 void func_020f9800(void) {
     struct Unk0215a028 *v1;
     struct Unk020f3c6c *v2;
@@ -181,14 +179,19 @@ void func_020f9800(void) {
         return;
     }
     v3 = v2->mUnk_198.mUnk_14;
-    if (v3 == 2 || v3 == 3) {
-        func_021081f0(&v2->mUnk_198);
+    switch (v3) {
+        case 2:
+        case 3:
+            func_021081f0(&v2->mUnk_198);
+            break;
     }
     v4 = v2->mUnk_1b8.mUnk_14;
-    if (v4 != 2 && v4 != 3) {
-        return;
+    switch (v4) {
+        case 2:
+        case 3:
+            func_021081f0(&v2->mUnk_1b8);
+            break;
     }
-    func_021081f0(&v2->mUnk_1b8);
 }
 
 void func_020f97b8(void) {
@@ -226,7 +229,6 @@ void func_020f9734(void) {
     func_021082b0(&v2->mUnk_1f8);
 }
 
-// non-matching: size: 4 bytes smaller (0x70 vs 0x74); 8 words differ (first +0x4)
 void func_020f96c0(void) {
     struct Unk0215a028 *v1;
     struct Unk020f3c6c *v2;
@@ -239,14 +241,19 @@ void func_020f96c0(void) {
         return;
     }
     v3 = v2->mUnk_1d8.mUnk_14;
-    if (v3 == 2 || v3 == 3) {
-        func_021081f0(&v2->mUnk_1d8);
+    switch (v3) {
+        case 2:
+        case 3:
+            func_021081f0(&v2->mUnk_1d8);
+            break;
     }
     v4 = v2->mUnk_1f8.mUnk_14;
-    if (v4 != 2 && v4 != 3) {
-        return;
+    switch (v4) {
+        case 2:
+        case 3:
+            func_021081f0(&v2->mUnk_1f8);
+            break;
     }
-    func_021081f0(&v2->mUnk_1f8);
 }
 
 void func_020f9678(void) {
@@ -399,7 +406,6 @@ s32 func_020f9390(void) {
     return func_020fadb0(3);
 }
 
-// non-matching: regs: 4 words differ (first +0x38)
 void func_020f931c(s32 a0, s32 a1) {
     struct Unk0215a028 *v1;
     struct Unk020f931c *v2;
@@ -409,8 +415,8 @@ void func_020f931c(s32 a0, s32 a1) {
     }
     func_020fb044(2);
     v1 = (*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00;
-    v1->mUnk_5254.mUnk_154.mUnk_00 = a0;
     v2 = &v1->mUnk_5254.mUnk_154;
+    v1->mUnk_5254.mUnk_154.mUnk_00 = a0;
     v2->mUnk_04 = a1;
     v2->mUnk_08 = 0x5a;
     (*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00->mUnk_c4.mUnk_238 = a1;

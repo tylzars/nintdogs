@@ -14,7 +14,7 @@ struct Unk02154520;
 
 struct Unk021544e0 {
     /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
+    /* 2 */ s16 mUnk_02;
 };
 
 extern s16 data_0213ceb8;

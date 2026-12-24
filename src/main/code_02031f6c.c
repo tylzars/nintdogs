@@ -3,7 +3,6 @@
 #include "code_0200c0d8.h"
 #include "code_0202f2dc.h"
 
-// non-matching: size: 52 bytes larger (0x698 vs 0x664); 42 words differ (first +0x8)
 s32 func_02031f6c(struct Unk0202fa6c *a0, s32 a1) {
     struct Unk0214da84 *v1;
     s32 v2;
@@ -43,9 +42,6 @@ s32 func_02031f6c(struct Unk0202fa6c *a0, s32 a1) {
             v3 = (u32) ((u16) v2 * 0x32) >> 0x10;
             v1->mUnk_00 = v2;
             switch (v3) {
-                case 0x10:
-                case 0x11:
-                    break;
                 case 0:
                 case 1:
                 case 2:
@@ -67,6 +63,14 @@ s32 func_02031f6c(struct Unk0202fa6c *a0, s32 a1) {
                 case 0xe:
                 case 0xf:
                     a0->mUnk_ea = 0xa2;
+                    return 1;
+                case 0x10:
+                case 0x11:
+                    if (a0->mUnk_8b == 1) {
+                        a0->mUnk_ea = 0x5c;
+                    } else {
+                        a0->mUnk_ea = 0;
+                    }
                     return 1;
                 case 0x12:
                 case 0x13:
@@ -94,8 +98,7 @@ s32 func_02031f6c(struct Unk0202fa6c *a0, s32 a1) {
                     a0->mUnk_ea = 0x257;
                     return 1;
             }
-            a0->mUnk_ea = a0->mUnk_8b == 1 ? 0x5c : 0;
-            return 1;
+            break;
         case 1:
             a0->mUnk_ea = 0xac;
             return 1;
@@ -151,8 +154,6 @@ s32 func_02031f6c(struct Unk0202fa6c *a0, s32 a1) {
                 case 1:
                     a0->mUnk_ea = 0xbb;
                     return 1;
-                default:
-                    return 0;
             }
             break;
         case 5:
@@ -167,8 +168,6 @@ s32 func_02031f6c(struct Unk0202fa6c *a0, s32 a1) {
                 case 1:
                     a0->mUnk_ea = 0xc2;
                     return 1;
-                default:
-                    return 0;
             }
             break;
         case 6:
@@ -183,8 +182,6 @@ s32 func_02031f6c(struct Unk0202fa6c *a0, s32 a1) {
                 case 1:
                     a0->mUnk_ea = 0xc3;
                     return 1;
-                default:
-                    return 0;
             }
             break;
         case 7:
@@ -202,8 +199,6 @@ s32 func_02031f6c(struct Unk0202fa6c *a0, s32 a1) {
                 case 2:
                     a0->mUnk_ea = 0xce;
                     return 1;
-                default:
-                    return 0;
             }
             break;
         case 8:
@@ -221,8 +216,6 @@ s32 func_02031f6c(struct Unk0202fa6c *a0, s32 a1) {
                 case 2:
                     a0->mUnk_ea = 0xcf;
                     return 1;
-                default:
-                    return 0;
             }
             break;
         case 9:
@@ -255,8 +248,6 @@ s32 func_02031f6c(struct Unk0202fa6c *a0, s32 a1) {
                 case 3:
                     a0->mUnk_ea = 0x81;
                     return 1;
-                default:
-                    return 0;
             }
             break;
         case 0xe:
@@ -277,11 +268,8 @@ s32 func_02031f6c(struct Unk0202fa6c *a0, s32 a1) {
                 case 3:
                     a0->mUnk_ea = 0x82;
                     return 1;
-                default:
-                    return 0;
             }
             break;
-        default:
-            return 0;
     }
+    return 0;
 }

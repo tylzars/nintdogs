@@ -24,7 +24,6 @@ struct Unkov003_021949dcY {
 
 struct Unkov003_02194c60X {
     /* 0 */ struct Unk021399dc mUnk_00;
-    /* c */ s32 pad_0c[15];
 };
 
 extern u8 data_02139e27[];

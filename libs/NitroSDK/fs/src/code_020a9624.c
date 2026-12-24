@@ -61,32 +61,49 @@ void func_020a9968(struct Unk020dc250 *a0, s32 *a1, s32 *a2) {
     *a2 = v3;
 }
 
-// non-matching: regs, order: 22 words differ (first +0x18)
+static inline s32 func_020a98a0_inline(s32 a0, s32 a1) {
+    return (s32) (((s64) a0 * a1 + 0x800) >> 12);
+}
+
 void func_020a98a0(struct Unk0206ab00 *a0, struct Unk0206ab00 *a1, struct Unk0206ab00 *a2, s32 a3, s32 a4, s32 a5,
                    s32 a6, s32 a7, struct Unk020285d8B *a8) {
-    s64 v1;
-    s32 v2;
+    long v2;
 
-    v1 = ((s64) a5 * a3 + 0x800);
     a8->mUnk_00 = 0;
     a8->mUnk_04 = 0;
     a8->mUnk_08 = 0;
-    func_01ff832c(-(s32) (v1 >> 12), (Vec3 *) a0, (Vec3 *) a8, (Vec3 *) a8);
-    v2 = a4;
-    func_01ff832c((s32) (((s64) a6 * v2 + 0x800) >> 12), (Vec3 *) a1, (Vec3 *) a8, (Vec3 *) a8);
+    func_01ff832c(-func_020a98a0_inline(a5, a3), (Vec3 *) a0, (Vec3 *) a8, (Vec3 *) a8);
+    func_01ff832c(func_020a98a0_inline(a6, v2 = a4), (Vec3 *) a1, (Vec3 *) a8, (Vec3 *) a8);
+
     if (v2 < 0) {
         v2 = -(v2 >> 1);
     }
-    func_01ff832c((s32) (((s64) a7 * v2 + 0x800) >> 12), (Vec3 *) a2, (Vec3 *) a8, (Vec3 *) a8);
+    func_01ff832c(func_020a98a0_inline(a7, v2), (Vec3 *) a2, (Vec3 *) a8, (Vec3 *) a8);
 }
 
-// non-matching: frame, regs, order: 19 words differ (first +0x5c)
+static inline void func_020a9734_inline(struct Unk020a9734X *a2) {
+    s32 v2;
+    s32 v3;
+
+    v2 = NNS_G3dGlb.mUnk_64;
+    v3 = NNS_G3dGlb.mUnk_58;
+    a2->mUnk_00 = NNS_G3dGlb.mUnk_4c;
+    a2->mUnk_04 = v3;
+    a2->mUnk_08 = v2;
+    a2->mUnk_00 = -a2->mUnk_00;
+    a2->mUnk_04 = -a2->mUnk_04;
+    a2->mUnk_08 = -a2->mUnk_08;
+}
+
+static inline void func_020a9734_inline2(struct Unk020a9734W *a3) {
+    a3->mUnk_00 = 0;
+    a3->mUnk_04 = 0x1000;
+    a3->mUnk_08 = 0;
+}
+
 void func_020a9734(struct Unk020dc250 *a0, void *a1, s32 a2, s32 a3, s32 a4, struct Unk0206ab00 *a5) {
     struct Unk020a9734Z *v1;
     struct Unk020a9734Y *v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
     s32 v6;
     s32 v7;
     s32 b0;
@@ -102,18 +119,8 @@ void func_020a9734(struct Unk020dc250 *a0, void *a1, s32 a2, s32 a3, s32 a4, str
     b32.mUnk_04 = 0;
     v2 = &b32;
     func_02006a20(v2, v2);
-    v3 = NNS_G3dGlb.mUnk_4c;
-    v4 = NNS_G3dGlb.mUnk_58;
-    v5 = NNS_G3dGlb.mUnk_64;
-    b8.mUnk_00 = v3;
-    b8.mUnk_00 = -v3;
-    b8.mUnk_04 = v4;
-    b8.mUnk_04 = -v4;
-    b20.mUnk_00 = 0;
-    b20.mUnk_08 = 0;
-    b20.mUnk_04 = 0x1000;
-    b8.mUnk_08 = v5;
-    b8.mUnk_08 = -v5;
+    func_020a9734_inline2(&b20);
+    func_020a9734_inline(&b8);
     func_020a9968(a0, &b0, &b4);
     v6 = b4;
     v7 = b0;

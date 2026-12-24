@@ -93,7 +93,7 @@ struct Unkov005_02163fc4B {
 };
 
 struct Unkov005_02164024B {
-    /* 0 */ u16 mUnk_00;
+    /* 0 */ s16 mUnk_00;
     /* 2 */ u8 pad_02[0x2];
     /* 4 */ s32 mUnk_04;
 };

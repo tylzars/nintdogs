@@ -29,32 +29,25 @@
 #include "main/code_0203ec80.h"
 #include "sound_heap_allocation_and_levels.h"
 
-// non-matching: size: 4 bytes smaller (0x128 vs 0x12c); 26 words differ (first +0x1c)
+// non-matching: size: 4 bytes smaller (0x128 vs 0x12c); 14 words differ (first +0x1c): `mvn r1, #0` and `strh r1, [r0,
+// #6]` vs `mov r1, r0`, `mvn r0, #0` and `strh r0, [r1, #6]`
 void func_0208abf8(struct Unk02089ccc *a0) {
     s16 v1;
-    s32 *v2;
     s32 v3;
-    u16 *v4;
-    u16 *v5;
-    u16 *v6;
     u16 v7;
-    s32 v8;
+    s32 *v2;
 
     v1 = 0;
     if (a0->mUnk_00 > 0) {
         v2 = &a0->mUnk_18;
         v3 = 0;
-        v4 = &a0->mUnk_06;
-        v5 = &a0->mUnk_04;
-        v6 = &a0->mUnk_26;
         do {
             v7 = 1 << v1;
             if (v2) {
                 func_02070f88((struct Unk02070c84B **) v2, v3);
-                v8 = ~v7;
-                *v4 = *v4 & v8;
-                *v5 = *v5 & v8;
-                *v6 = *v6 & v8;
+                a0->mUnk_06 &= ~v7;
+                a0->mUnk_04 &= ~v7;
+                a0->mUnk_26 &= ~v7;
             }
             v1++;
             v2++;
@@ -124,7 +117,6 @@ void func_0208aa80(struct Unk0208aa80Z *a0, s32 a1, s32 a2, s32 a3) {
     a0->mUnk_74[a1] = a3;
 }
 
-// non-matching: size: 4 bytes smaller (0x258 vs 0x25c); 10 words differ (first +0x4)
 void func_0208a824(struct Unk0208a2b4 *a0, struct Unk02089c24 *a1, s32 *a2, s32 a3) {
     s32 v1;
     struct Unk0208a824B *v2;
@@ -134,7 +126,11 @@ void func_0208a824(struct Unk0208a2b4 *a0, struct Unk02089c24 *a1, s32 *a2, s32 
 
     v1 = data_0215422c.mUnk_1a;
     a0->mUnk_26 = a3;
-    v2 = data_0212c9dc[(u16) a0->mUnk_50[v1]].mUnk_0c[v1];
+    {
+        struct Unk0212c9dc *v6 = &data_0212c9dc[(u16) a0->mUnk_50[v1]];
+
+        v2 = v6->mUnk_0c[v1];
+    }
     if (v2) {
         v3 = a0->mUnk_68[v1];
         if (v3 == -0x80000001) {
@@ -207,36 +203,29 @@ s32 func_0208a7b8(s32 a0) {
         s16) (u16) ((u32) ((v2->mUnk_08 + (v1->mUnk_2c.mUnk_00 + v2->mUnk_04)) * 0x10dcd + 1 << 0x10) >> 0x1e)];
 }
 
-// non-matching: size: 4 bytes larger (0x158 vs 0x154); 62 words differ (first +0x4)
 void func_0208a664(void *a0, s32 a1, struct Unk0208a664B *a2) {
     struct Unk0208a2b4 *v9;
-    s16 v1;
     u8 *v2;
-    s16 v3;
     s16 v6;
 
     v9 = a0;
     v9->mUnk_24 = a1;
     v9->mUnk_80 = -1;
-    v1 = 0;
-    v9->mUnk_84 = v1;
-    v9->mUnk_88 = v1;
+    v9->mUnk_84 = 0;
+    v9->mUnk_88 = 0;
     v9->mUnk_8a = 0x10;
-    v9->mUnk_2a = v1;
+    v9->mUnk_2a = 0;
     v2 = &data_0212938c[a2->mUnk_66 << 1];
-    v3 = 0;
-    do {
-        v9->mUnk_50[v1] = v3;
-        v9->mUnk_68[v1] = -0x80000001;
-        v9->mUnk_5c[v1] = v3;
-        v9->mUnk_74[v1] = v3;
-        v1++;
-    } while (v1 < 3);
-    do {
-        v9->mUnk_38[v3] = 0;
-        v9->mUnk_2c[v3] = 0;
-        v3++;
-    } while (v3 < 3);
+    for (v6 = 0; v6 < 3; v6++) {
+        v9->mUnk_50[v6] = 0;
+        v9->mUnk_68[v6] = -0x80000001;
+        v9->mUnk_5c[v6] = 0;
+        v9->mUnk_74[v6] = 0;
+    }
+    for (v6 = 0; v6 < 3; v6++) {
+        v9->mUnk_38[v6] = 0;
+        v9->mUnk_2c[v6] = 0;
+    }
     func_0207306c(v2[0], data_0215422c.mUnk_00);
     func_02089348(2);
     func_02070b98(a1, a2->mUnk_64);

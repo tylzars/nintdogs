@@ -5,4 +5,4 @@
 extern s32 data_02131894[];
 extern s32 data_021318a0[];
 
-s32 func_0211d2d8(void);
+void func_0211d2d8(void);

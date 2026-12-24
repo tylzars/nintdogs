@@ -3,25 +3,20 @@
 #include "code_0200c0d8.h"
 #include "code_0202f2dc.h"
 
-// non-matching: size: 16 bytes larger (0x2bc vs 0x2ac); 11 words differ (first +0x8)
-s32 func_020315a8(struct Unk0202fa6c *a0, s32 a1) {
+static inline u16 func_020315a8_inline(s32 a0) {
     struct Unk0214da84 *v1;
     s32 v2;
-    u16 v3;
-    struct Unk0214da84 *v4;
-    s32 v5;
-    u16 v6;
-    struct Unk0214da84 *v7;
-    s32 v8;
-    u16 v9;
 
+    v1 = data_0214da84;
+    v2 = v1->mUnk_00 * 0x10dcd + 1;
+    v1->mUnk_00 = v2;
+    return (u32) ((u16) v2 * a0) >> 0x10;
+}
+
+s32 func_020315a8(struct Unk0202fa6c *a0, s32 a1) {
     switch (a1) {
         case 0:
-            v1 = data_0214da84;
-            v2 = v1->mUnk_00 * 0x10dcd + 1;
-            v1->mUnk_00 = v2;
-            v3 = (u32) ((u16) v2 * 6) >> 0x10;
-            switch (v3) {
+            switch (func_020315a8_inline(6)) {
                 case 0:
                     a0->mUnk_ea = 0x5b;
                     return 1;
@@ -40,11 +35,7 @@ s32 func_020315a8(struct Unk0202fa6c *a0, s32 a1) {
             a0->mUnk_ea = 0xac;
             return 1;
         case 2:
-            v4 = data_0214da84;
-            v5 = v4->mUnk_00 * 0x10dcd + 1;
-            v4->mUnk_00 = v5;
-            v6 = (u32) ((u16) v5 * 3) >> 0x10;
-            switch (v6) {
+            switch (func_020315a8_inline(3)) {
                 case 0:
                     a0->mUnk_ea = 0x83;
                     return 1;
@@ -55,15 +46,11 @@ s32 func_020315a8(struct Unk0202fa6c *a0, s32 a1) {
                     a0->mUnk_ea = 0xb2;
                     return 1;
                 default:
-                    return 0;
+                    break;
             }
             break;
         case 3:
-            v7 = data_0214da84;
-            v8 = v7->mUnk_00 * 0x10dcd + 1;
-            v7->mUnk_00 = v8;
-            v9 = (u32) ((u16) v8 * 3) >> 0x10;
-            switch (v9) {
+            switch (func_020315a8_inline(3)) {
                 case 0:
                     a0->mUnk_ea = 0x84;
                     return 1;
@@ -74,7 +61,7 @@ s32 func_020315a8(struct Unk0202fa6c *a0, s32 a1) {
                     a0->mUnk_ea = 0xb3;
                     return 1;
                 default:
-                    return 0;
+                    break;
             }
             break;
         case 4:
@@ -111,6 +98,7 @@ s32 func_020315a8(struct Unk0202fa6c *a0, s32 a1) {
             a0->mUnk_ea = 0xe5;
             return 1;
         default:
-            return 0;
+            break;
     }
+    return 0;
 }
