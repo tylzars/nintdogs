@@ -17,59 +17,11 @@
 struct Unk020fbde0;
 struct RectTable;
 struct Unk020fbf44B;
-struct Unk02115c1c;
-struct Unk02115c1cB;
-struct Unk02115e04;
-struct Unk02115e04B;
-struct Unk02115e58;
 struct Unk02116be0;
+struct Unk021249c8;
 struct Unkov006_02162ef8C;
 struct Unk021317ac;
 struct Unk021317b4;
-
-struct Unk02115c1c {
-    /* 000 */ u8 pad_00[0x214];
-    /* 214 */ struct Unk02115c1cB *mUnk_214;
-};
-
-struct Unk02115c1cB {
-    /* 000 */ u8 pad_00[0xc];
-    /* 00c */ u16 mUnk_0c;
-    /* 00e */ u8 pad_0e[0xe];
-    /* 01c */ u16 mUnk_1c;
-    /* 01e */ u8 pad_1e[0x136];
-    /* 154 */ s32 mUnk_154;
-};
-
-struct Unk02115e04 {
-    /* 000 */ u8 pad_00[0x90];
-    /* 090 */ s16 mUnk_90;
-    /* 092 */ u8 pad_92[0x182];
-    /* 214 */ struct Unk02115e04B *mUnk_214;
-};
-
-struct Unk02115e04B {
-    /* 00 */ u8 pad_00[0x64];
-    /* 64 */ struct Unk020fbde0 *mUnk_64;
-    /* 68 */ void *mUnk_68;
-    /* 6c */ u8 pad_6c[0x38];
-    /* a4 */ struct Unk020fbf44B mUnk_a4;
-};
-
-struct Unk02115e58 {
-    /* 000 */ u8 pad_00[0x90];
-    /* 090 */ s16 mUnk_90;
-    /* 092 */ u8 pad_92[0x2];
-    /* 094 */ s16 mUnk_94;
-    /* 096 */ u8 pad_96[0x6];
-    /* 09c */ s16 mUnk_9c;
-    /* 09e */ u8 pad_9e[0x1e];
-    /* 0bc */ Vec3 mUnk_bc;
-    /* 0c8 */ u8 pad_c8[0xc8];
-    /* 190 */ struct Unk0208ad24 mUnk_190;
-    /* 1dc */ u8 pad_1dc[0x38];
-    /* 214 */ struct Unk02116be0 *mUnk_214;
-};
 
 struct Unk02116be0 {
     /* 000 */ s16 mUnk_00;
@@ -144,6 +96,6 @@ struct Unk021317b4 {
 
 extern const struct Unk021317b4 data_021317b4;
 
-void func_02115c1c(struct Unk02115c1c *a0);
-void func_02115e04(struct Unk02115e04 *a0);
-void func_02115e58(struct Unk02115e58 *a0);
+void func_02115c1c(struct Unk021249c8 *a0);
+void func_02115e04(struct Unk021249c8 *a0);
+void func_02115e58(struct Unk021249c8 *a0);

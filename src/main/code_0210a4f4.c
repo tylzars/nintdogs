@@ -172,7 +172,7 @@ void func_0210af98(struct Unk0210b1a4 *a0) {
     if ((u16) (data_0214d5fc.mUnk_00 & 1) == 0) {
         return;
     }
-    func_020d2c64(7, a0->mUnk_08, (s32(*)()) a0->mUnk_0a, (s32(*)()) func_020ed0ac, 0);
+    func_020d2c64(7, a0->mUnk_08, a0->mUnk_0a, (s32(*)()) func_020ed0ac, 0);
 }
 
 void func_0210af94(void) {}

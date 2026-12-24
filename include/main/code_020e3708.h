@@ -7,6 +7,15 @@ struct Unk02159ea0B;
 struct Unk020d9b88;
 struct Unk020e3708;
 
+struct Unk02159ea0B {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ u16 mUnk_04;
+    /* 06 */ u16 mUnk_06;
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ void *mUnk_0c;
+    /* 10 */ u16 mUnk_10;
+};
+
 struct Unk020e3708 {
     /* 00 */ u8 pad_00[0x4];
     /* 04 */ u16 mUnk_04;

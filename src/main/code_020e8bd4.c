@@ -418,7 +418,7 @@ void func_020e8c40(struct Unk0203b934_108 *a0) {
                     a0->mUnk_30 = 0;
                     v8 = data_02159e80->mUnk_04[0];
                     func_0210ac00(&b4, v8, func_01ffdb08(data_02159e7c->mUnk_0e));
-                    func_020d2c64(7, b4.mUnk_00, (s32(*)()) b4.mUnk_02, (s32(*)()) func_0210a4f4, 0);
+                    func_020d2c64(7, b4.mUnk_00, b4.mUnk_02, (s32(*)()) func_0210a4f4, 0);
                     return;
                 case 1:
                     if (data_02159e64->mUnk_a4 == 0) {

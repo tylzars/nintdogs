@@ -52,7 +52,7 @@ static inline s32 func_02117310_inline2(const struct Unk02116be0 *a0) {
     return a0->mUnk_3c;
 }
 
-void func_02117310(struct Unk02117310 *a0, struct Unk0207d42cB **a1, s32 a2) {
+void func_02117310(struct Unk021249c8 *a0, struct Unk0207d42cB **a1, s32 a2) {
     struct Unk02116be0 *v1;
     struct Unk02116be0 *v22;
     s32 v2;
@@ -125,7 +125,7 @@ void func_02117310(struct Unk02117310 *a0, struct Unk0207d42cB **a1, s32 a2) {
         if ((u32) (v2 - 1) <= 1) {
             v22->mUnk_a4[v2].mUnk_00 = v3;
         }
-        if (a0->mUnk_94 == 0x64) {
+        if (a0->mUnk_8c.mUnk_08 == 0x64) {
             if (v2 == 9 || (u32) (v2 - 5) <= 1) {
                 v22->mUnk_a4[v2].mUnk_00 = v5;
             }
@@ -165,7 +165,7 @@ void func_02117310(struct Unk02117310 *a0, struct Unk0207d42cB **a1, s32 a2) {
     v1->mUnk_54 = 1;
     v1->mUnk_154 = 0;
     v1->mUnk_06 = 0x7f;
-    v1->mUnk_08 = func_0208c660(a0->mUnk_94);
+    v1->mUnk_08 = func_0208c660(a0->mUnk_8c.mUnk_08);
     v18 = data_02154350.mUnk_3c >> 8;
     if (v18 > 0) {
         v1->mUnk_18 = 1;
@@ -195,8 +195,8 @@ void func_02117310(struct Unk02117310 *a0, struct Unk0207d42cB **a1, s32 a2) {
     v1->mUnk_58 = 0;
     v1->mUnk_20 = data_021317a8.mUnk_00 - data_021317ac.mUnk_02;
     v1->mUnk_24 = data_021317a8.mUnk_01 - data_021317ac.mUnk_03;
-    if (a0->mUnk_94 != 0x64) {
+    if (a0->mUnk_8c.mUnk_08 != 0x64) {
         return;
     }
-    func_020d2c64(2, 0xdac, (s32(*)()) 1, 0, (s32(*)()) 1);
+    func_020d2c64(2, 0xdac, 1, 0, 1);
 }

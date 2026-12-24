@@ -14,7 +14,6 @@ struct Unk021249c8;
 struct Unk02114698;
 struct Unk02114698B;
 struct Unk02114820;
-struct Unk02114820B;
 struct Unk0215a074B;
 
 struct Unk02114698 {
@@ -33,12 +32,7 @@ struct Unk02114698B {
 struct Unk02114820 {
     /* 0 */ char *mUnk_00;
     /* 4 */ NNSG3dResFileHeader *mUnk_04;
-    /* 8 */ struct Unk02114820B *mUnk_08;
-};
-
-struct Unk02114820B {
-    /* 0 */ u8 pad_00[0x8];
-    /* 8 */ NNSG3dResFileHeader *mUnk_08;
+    /* 8 */ struct Unk020ca3a8 *mUnk_08;
 };
 
 struct Unk0215a074B {

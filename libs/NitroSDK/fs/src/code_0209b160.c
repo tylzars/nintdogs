@@ -185,7 +185,7 @@ void func_0209b43c(struct Unk0209b2ccZ *a0) {
             if (data_02159e64->mUnk_a4 == 0) {
                 return;
             }
-            func_020d2c64(8, 0x238c, (s32(*)()) 1, 0, (s32(*)()) 1);
+            func_020d2c64(8, 0x238c, 1, 0, 1);
             a0->mUnk_0c = 2;
             return;
         case 0:
@@ -225,7 +225,7 @@ void func_0209b2cc(struct Unk0209b2ccZ *a0) {
             data_021555f0 = 1;
             a0->mUnk_08 = 1;
         } else {
-            func_020d2c64(8, 0x238c, 0, 0, (s32(*)()) 1);
+            func_020d2c64(8, 0x238c, 0, 0, 1);
         }
         *v1 = 1;
     }

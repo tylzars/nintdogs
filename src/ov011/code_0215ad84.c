@@ -108,7 +108,7 @@ void func_ov011_0215aecc(struct Unkov011_0215ac2cB *a0) {
     if (func_020c7ae4(data_ov011_0215b3c4->mUnk_04, 0) != 0) {
         func_020ca7c8(&a0->mUnk_00, func_020c7a3c(data_ov011_0215b3c4->mUnk_04, 0));
         func_ov011_0215aecc_inline(0);
-        v1->mUnk_14 = 0;
+        v1->mUnk_14.mUnk_00 = 0;
         func_020c7a6c(data_ov011_0215b3c4->mUnk_04, 0);
         func_020c7ab8(data_ov011_0215b3c4->mUnk_04, 0);
     }

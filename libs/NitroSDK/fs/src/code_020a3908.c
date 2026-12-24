@@ -104,7 +104,7 @@ void func_020a42e4(struct Unk020a3e2c *a0) {
     u16 v17;
     s32 v18;
     s32 v19;
-    s32 (*v20)();
+    s32 v20;
     u16 b20[4];
 
     v1 = a0->mUnk_1d10;
@@ -175,12 +175,12 @@ void func_020a42e4(struct Unk020a3e2c *a0) {
             v18++;
         } while (v18 < 6);
         a0->mUnk_94 = 6;
-        v20 = (s32(*)()) 1;
+        v20 = 1;
     } else {
         v20 = 0;
-        a0->mUnk_94 = (s32) v20;
+        a0->mUnk_94 = v20;
     }
-    func_020d2c64(2, 0xf6f, v20, (s32(*)()) func_020a4704, (s32(*)()) 1);
+    func_020d2c64(2, 0xf6f, v20, (s32(*)()) func_020a4704, 1);
     func_020f9614(0);
 }
 
@@ -224,7 +224,7 @@ void func_020a3e2c(struct Unk020a3e2c *a0) {
         case 0:
             func_0209fea8(&a0->mUnk_00);
             if (data_02159e64->mUnk_a4 != 0) {
-                func_020d2c64(2, 0xf6f, 0, (s32(*)()) func_020a4704, (s32(*)()) 1);
+                func_020d2c64(2, 0xf6f, 0, (s32(*)()) func_020a4704, 1);
             }
             if (data_02159eb4->mUnk_48b8 == 1) {
                 a0->mUnk_94 = 3;

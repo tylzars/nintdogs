@@ -344,7 +344,7 @@ void func_020e5300(struct Unk0203b934_108 *a0) {
                     if (func_ov005_0216294c() != 0) {
                         a0->mUnk_2a = 1;
                         a0->mUnk_30 = 0;
-                        func_020d2c64(2, 0xdba, 0, (s32(*)()) func_020e54bc, (s32(*)()) 1);
+                        func_020d2c64(2, 0xdba, 0, (s32(*)()) func_020e54bc, 1);
                         v5 = data_02159e94;
                         v5->mUnk_20 = v5->mUnk_20 & ~1;
                         return;
@@ -417,7 +417,7 @@ void func_020e5188(struct Unk0203b934_108 *a0) {
                     }
                     a0->mUnk_2a = 1;
                     a0->mUnk_30 = 0;
-                    func_020d2c64(2, 0xdba, 0, (s32(*)()) func_020e54bc, (s32(*)()) 1);
+                    func_020d2c64(2, 0xdba, 0, (s32(*)()) func_020e54bc, 1);
                     v5 = data_02159e94;
                     v5->mUnk_20 = v5->mUnk_20 & ~1;
                     return;

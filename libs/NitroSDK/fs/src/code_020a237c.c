@@ -29,5 +29,5 @@ void func_020a237c(struct Unk020a2428 *a0) {
             a0->mUnk_14 = 0x2544;
             break;
     }
-    func_020d2c64(8, a0->mUnk_14, 0, 0, (s32(*)()) 1);
+    func_020d2c64(8, a0->mUnk_14, 0, 0, 1);
 }

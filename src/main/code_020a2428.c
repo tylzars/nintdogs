@@ -336,7 +336,7 @@ void func_020a2428(struct Unk020a2428 *a0, s32 a1) {
             }
             func_020f9614(1);
             if (data_02159e64->mUnk_a4 != 0) {
-                func_020d2c64(8, a0->mUnk_14, 0, 0, (s32(*)()) 1);
+                func_020d2c64(8, a0->mUnk_14, 0, 0, 1);
                 return;
             }
             v5 = data_02159eb4;

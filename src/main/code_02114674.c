@@ -208,8 +208,8 @@ void func_0211493c(void) {
                 v5 = &data_0215a074->mUnk_150[v1];
                 func_0205ece8(b72, 0x40, data_0214a23c, data_0214a224[v1], v4->mUnk_00);
                 v4->mUnk_04 = ArchiveFileGetAddress(b72);
-                v4->mUnk_08 = (struct Unk02114820B *) func_020ca23c((s32 *) v5->mUnk_08, v4->mUnk_04);
-                func_020ca368((u8 *) v4->mUnk_08);
+                v4->mUnk_08 = func_020ca23c((s32 *) v5->mUnk_08, v4->mUnk_04);
+                func_020ca368(v4->mUnk_08);
                 data_0215a074->mUnk_02 = v1;
                 data_0215a074->mUnk_00 = 1;
                 return;
@@ -261,7 +261,7 @@ void func_0211493c(void) {
 void func_02114820(void) {
     struct Unk0215a074B *v1;
     s32 v2;
-    struct Unk02114820B *v3;
+    struct Unk020ca3a8 *v3;
     NNSG3dResFileHeader *v4;
     NNSG3dResTex *v5;
     u32 v6;

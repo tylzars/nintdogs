@@ -109,7 +109,7 @@ void func_020e88d4(struct Unk0203b934_108 *a0) {
                 case 0:
                     func_020decd0(a0, 0x24);
                     func_020dec04(a0, 2);
-                    func_020d2c64(9, 0x2712, 0, 0, (s32(*)()) 1);
+                    func_020d2c64(9, 0x2712, 0, 0, 1);
                     return;
                 case 1:
                     a0->mUnk_2e = 2;
@@ -189,7 +189,7 @@ void func_020e86b4(struct Unk0203b934_108 *a0) {
                             a0->mUnk_100 = 2;
                             return;
                         case 1:
-                            func_020d2c64(9, 0x2712, 0, 0, (s32(*)()) 1);
+                            func_020d2c64(9, 0x2712, 0, 0, 1);
                             a0->mUnk_2a = 0;
                             data_02159eb4->mUnk_486c = 0;
                             func_020f01e8();

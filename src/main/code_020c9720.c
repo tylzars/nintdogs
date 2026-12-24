@@ -478,13 +478,13 @@ static inline void func_020c9720_inline2(struct Unk020c95fcV *a0, NNSG3dRenderOb
     a0->mUnk_08 = 0x1000;
     a0->mUnk_0c = a1;
     a0->mUnk_10 = a2;
-    a0->mUnk_14 = 0;
-    a0->mUnk_15 = 0;
-    a0->mUnk_16 = 0;
-    a0->mUnk_18 = 0;
-    a0->mUnk_1a = 0;
-    a0->mUnk_1c = 0x1000;
-    a0->mUnk_20 = 0;
+    a0->mUnk_14.mUnk_00 = 0;
+    a0->mUnk_14.mUnk_01 = 0;
+    a0->mUnk_14.mUnk_02 = 0;
+    a0->mUnk_14.mUnk_04 = 0;
+    a0->mUnk_14.mUnk_06 = 0;
+    a0->mUnk_14.mUnk_08 = 0x1000;
+    a0->mUnk_14.mUnk_0c = 0;
 }
 
 struct Unk020c95fcV *func_020c9720(struct Unk0207d42cB **a0, s32 a1, NNSG3dRenderObj *a2) {

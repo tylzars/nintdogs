@@ -52,7 +52,7 @@ u8 *data_0214a068[7] = {
 };
 
 void func_02111844(struct Unk021249c8 *a0, s32 *a1) {
-    struct Unk020ad6fcB *v1;
+    struct Unk02110abcB *v1;
     s32 v2;
     void *v3;
     u8 *v6;

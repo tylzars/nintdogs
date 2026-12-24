@@ -96,8 +96,8 @@ static inline void func_021181ac_inline10(MtxFx43 *a0, MtxFx43 *a1) {
     a0->mRows[3].z = 0;
 }
 
-void func_021181ac(struct Unk021181acC *a0, MtxFx43 *a1) {
-    struct Unk021181acB *v1;
+void func_021181ac(NNSG3dRS *a0, MtxFx43 *a1) {
+    struct Unk021249c8 *v1;
     struct Unk021181ac *v2;
     s32 v3;
     MtxFx43 *v4;
@@ -114,10 +114,10 @@ void func_021181ac(struct Unk021181acC *a0, MtxFx43 *a1) {
     Vec3 b8;
     Vec3 b9;
 
-    v1 = (struct Unk021181acB *) data_027c0b64;
+    v1 = (struct Unk021249c8 *) data_027c0b64;
     v2 = v1->mUnk_214;
     for (i = 0; i < 6; i++) {
-        if (a0->mUnk_00[1] == v2->mUnk_04[i]) {
+        if (a0->mC[1] == v2->mUnk_04[i]) {
             v3 = i;
         }
     }
@@ -129,17 +129,17 @@ void func_021181ac(struct Unk021181acC *a0, MtxFx43 *a1) {
         *v4 = *a1;
         v2->mUnk_1c[v3] = 1;
         func_021181ac_inline4(&b1, v4->mRows[3].x, v4->mRows[3].y, v4->mRows[3].z);
-        func_01ff8058(&b1, &v1->mUnk_c8, &b1);
-        VEC_Add(&b1, &v1->mUnk_bc, &v2->mUnk_154[v3]);
+        func_01ff8058(&b1, &v1->mUnk_b0.mUnk_18, &b1);
+        VEC_Add(&b1, &v1->mUnk_b0.mUnk_0c, &v2->mUnk_154[v3]);
         func_021181ac_inline4(&b2, a1->mRows[0].x, a1->mRows[0].y, a1->mRows[0].z);
-        func_01ff8058(&b2, &v1->mUnk_c8, &b2);
+        func_01ff8058(&b2, &v1->mUnk_b0.mUnk_18, &b2);
         func_021181ac_inline5(&v2->mUnk_19c[v3], &b2, v2->mUnk_1e4[v3]);
         return;
     }
     func_021181ac_inline4(&b1, a1->mRows[3].x, a1->mRows[3].y, a1->mRows[3].z);
-    func_01ff8058(&b1, &v1->mUnk_c8, &b1);
-    VEC_Add(&b1, &v1->mUnk_bc, &b1);
-    func_021181ac_inline10(&b0, &v1->mUnk_c8);
+    func_01ff8058(&b1, &v1->mUnk_b0.mUnk_18, &b1);
+    VEC_Add(&b1, &v1->mUnk_b0.mUnk_0c, &b1);
+    func_021181ac_inline10(&b0, &v1->mUnk_b0.mUnk_18);
     func_021181ac_inline4(&b4, v4->mRows[1].x, v4->mRows[1].y, v4->mRows[1].z);
     func_021181ac_inline4(&b5, v4->mRows[2].x, v4->mRows[2].y, v4->mRows[2].z);
     VEC_Subtract(&v2->mUnk_154[v3], &b1, &b9);
@@ -148,7 +148,7 @@ void func_021181ac(struct Unk021181acC *a0, MtxFx43 *a1) {
     if (v3 != 5) {
         b8.y -= v2->mUnk_1e4[v3] >> 3;
     }
-    if (v1->mUnk_90 == 1 && v3 != 5) {
+    if (v1->mUnk_8c.mUnk_04 == 1 && v3 != 5) {
         v5 = b1.y + b8.y;
         if (v5 < 0) {
             v5 = -v5;
@@ -234,6 +234,6 @@ void func_021181ac(struct Unk021181acC *a0, MtxFx43 *a1) {
     a1->mRows[2].z = b5.z;
     *v4 = *a1;
     func_021181ac_inline4(&b3, v4->mRows[0].x, v4->mRows[0].y, v4->mRows[0].z);
-    func_01ff8058(&b3, &v1->mUnk_c8, &b8);
+    func_01ff8058(&b3, &v1->mUnk_b0.mUnk_18, &b8);
     func_021181ac_inline5(&v2->mUnk_19c[v3], &b8, v2->mUnk_1e4[v3]);
 }

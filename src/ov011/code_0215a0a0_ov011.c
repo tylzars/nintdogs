@@ -349,7 +349,7 @@ void func_ov011_0215a184(void) {
             func_0205ece8(b0, 0x40, data_ov011_0215b3a0, v5->mUnk_00);
             func_020ca7c8(&v6->mUnk_00, func_020c6ea0(b0));
             func_ov011_0215a184_inline(0);
-            v7->mUnk_14 = 0;
+            v7->mUnk_14.mUnk_00 = 0;
         }
     }
     func_020c7c48((struct Unk020c7c48W *) v1);
@@ -359,7 +359,7 @@ void func_ov011_0215a184(void) {
         v6 = v1->mUnk_94;
         v10 = v6->mUnk_00.mUnk_74;
         for (v8 = 0; v8 < 3; v8++) {
-            b1[v8] = v10->mUnk_20;
+            b1[v8] = v10->mUnk_14.mUnk_0c;
         }
         func_0208a824(&data_ov011_0215b3c4->mUnk_87c, 0, b1, data_ov011_0215b3c4->mUnk_86e);
     }

@@ -56,7 +56,7 @@ void func_0209ba74(struct Unk0209ba74 *a0) {
     s32 v10;
     s32 v11;
     s32 v12;
-    s32 (*v13)();
+    s32 v13;
     s32 v14;
     s32 v15;
     struct Unk0209ba74Z b4;
@@ -153,7 +153,7 @@ void func_0209ba74(struct Unk0209ba74 *a0) {
                     if (v12 == 4) {
                         v14 = 0x238f;
                         if (func_020d01f8() == 0) {
-                            v13 = (s32(*)()) 1;
+                            v13 = 1;
                         }
                     } else if (v12 == 3) {
                         v14 = 0x24b9;

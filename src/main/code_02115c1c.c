@@ -25,10 +25,10 @@
 
 const struct Unk021317b4 data_021317b4 = {10, 32, -90, 22, 0, 0};
 
-void func_02115e58(struct Unk02115e58 *a0) {
+void func_02115e58(struct Unk021249c8 *a0) {
     s32 v1;
 
-    v1 = a0->mUnk_90;
+    v1 = a0->mUnk_8c.mUnk_04;
     switch (v1) {
         case 2:
             func_02116be0(a0);
@@ -43,18 +43,18 @@ void func_02115e58(struct Unk02115e58 *a0) {
     }
 }
 
-void func_02115e04(struct Unk02115e04 *a0) {
-    struct Unk02115e04B *v1;
+void func_02115e04(struct Unk021249c8 *a0) {
+    struct Unk02116be0 *v1;
 
-    if (a0->mUnk_90 != 3) {
+    if (a0->mUnk_8c.mUnk_04 != 3) {
         return;
     }
     v1 = a0->mUnk_214;
-    func_020fbf44(v1->mUnk_68, v1->mUnk_64, data_02159e74->mUnk_10, &v1->mUnk_a4, 0);
+    func_020fbf44(v1->mUnk_68, v1->mUnk_64, data_02159e74->mUnk_10, v1->mUnk_a4, 0);
 }
 
-void func_02115c1c(struct Unk02115c1c *a0) {
-    struct Unk02115c1cB *v1;
+void func_02115c1c(struct Unk021249c8 *a0) {
+    struct Unk02116be0 *v1;
     const s16 *v2;
     s32 v3;
     const s16 *v4;

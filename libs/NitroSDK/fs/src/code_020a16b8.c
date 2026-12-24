@@ -295,7 +295,7 @@ void func_020a18e0(struct Unk020a1a3c *a0) {
     if (v1->mUnk_04 != 0) {
         return;
     }
-    func_020d2c64(8, 0x251c, 0, 0, (s32(*)()) 1);
+    func_020d2c64(8, 0x251c, 0, 0, 1);
     v1->mUnk_04 = 1;
 }
 

@@ -75,7 +75,7 @@ void func_0209cd9c(struct Unk0209ba74 *a0) {
     s32 v2;
     s32 v4;
     s32 v5;
-    s32 (*v6)();
+    s32 v6;
     s32 v7;
     s32 v8;
     s32 v9;
@@ -114,7 +114,7 @@ void func_0209cd9c(struct Unk0209ba74 *a0) {
             case 4:
                 a0->mUnk_1c = 4;
                 v9 = 0x238e;
-                v6 = (s32(*)()) 1;
+                v6 = 1;
                 break;
             default:
                 v9 = 0x23f2;

@@ -102,7 +102,7 @@ void func_0209f9c0(struct Unk0209f75c *a0) {
     func_020f860c();
     func_020f9614(0);
     if (*v1 == 0) {
-        func_020d2c64(8, 0x2457, 0, 0, (s32(*)()) 1);
+        func_020d2c64(8, 0x2457, 0, 0, 1);
         *v1 = 1;
     }
     data_02159eb4->mUnk_1dec[0].mUnk_44 = 3;

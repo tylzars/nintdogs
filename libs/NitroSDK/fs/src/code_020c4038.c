@@ -78,7 +78,7 @@ void func_020c4abc(struct Unk021249c8 *a0, struct Unk0207d42cB **a1) {
     v4 = GetFileEntryByIndex(ArchiveFileGetAddress(b0), 0);
     v2 = a0->mUnk_00.mUnk_74;
     func_020c95fc(v2, v4);
-    func_020c4abc_inline((struct Unk020c93d4 *) &v2->mUnk_14);
+    func_020c4abc_inline((struct Unk020c93d4 *) &v2->mUnk_14.mUnk_00);
     func_020ca970(&a0->mUnk_00, a1, 1);
     func_0205ece8(b64, 0x40, "%s:Tbird.nsbtp", a0->mUnk_1ec);
     v4 = GetFileEntryByIndex(ArchiveFileGetAddress(b64), 0);
@@ -112,7 +112,7 @@ void func_020c4938(void *a0) {
             func_020a7470(a0);
             v2 = v1->mUnk_00.mUnk_7c;
             v8 = v1->mUnk_00.mUnk_74;
-            v8->mUnk_20 = 0;
+            v8->mUnk_14.mUnk_0c = 0;
             v2->mUnk_0c = 0;
             return;
         case 3:
@@ -120,7 +120,7 @@ void func_020c4938(void *a0) {
             v1->mUnk_8c.mUnk_1c = 0;
             v2 = v1->mUnk_00.mUnk_7c;
             v8 = v1->mUnk_00.mUnk_74;
-            v8->mUnk_20 = 0x1000;
+            v8->mUnk_14.mUnk_0c = 0x1000;
             v2->mUnk_0c = 0x1000;
             v3->mUnk_04 = 0;
             func_0208b39c((struct Unk0208ad24 *) &v1->mUnk_190);
@@ -226,7 +226,7 @@ void func_020c471c(struct Unk021249c8 *a0) {
     }
     v10 = a0->mUnk_00.mUnk_7c;
     v11 = a0->mUnk_00.mUnk_74;
-    v11->mUnk_20 = 0;
+    v11->mUnk_14.mUnk_0c = 0;
     v10->mUnk_0c = 0;
     func_0208b9c8((struct Unk0208ad24 *) (&a0->mUnk_190), 8);
     v1->mUnk_04 = 0x1;

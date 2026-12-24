@@ -2155,18 +2155,7 @@ struct Unk020c95fcV {
     /* 08 */ s32 mUnk_08;
     /* 0c */ NNSG3dRenderObj *mUnk_0c;
     /* 10 */ NNSG3dAnmObj *mUnk_10;
-    union {
-        struct {
-            /* 14 */ u8 mUnk_14;
-            /* 15 */ u8 mUnk_15;
-            /* 16 */ u16 mUnk_16;
-            /* 18 */ s16 mUnk_18;
-            /* 1a */ u16 mUnk_1a;
-            /* 1c */ s32 mUnk_1c;
-            /* 20 */ s32 mUnk_20;
-        };
-        /* 14 */ struct Unk02117e08B mUnk_14B;
-    };
+    /* 14 */ struct Unk02117e08B mUnk_14;
 };
 
 struct Unk020c95fcX {

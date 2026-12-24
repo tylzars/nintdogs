@@ -65,34 +65,6 @@ struct Unk0211cb24 {
     /* 0 */ struct Unk020c4238 *mUnk_00[5];
 };
 
-struct Unk02159e9cB {
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ s16 mUnk_02;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ NNSG2dCellDataBank *mUnk_08;
-    /* 0c */ struct Unk0214cf5cB *mUnk_0c;
-    /* 10 */ NNSG2dPaletteData *mUnk_10;
-    /* 14 */ void *mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ void *mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
-};
-
-struct Unk02159ea0B {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ void *mUnk_0c;
-    /* 10 */ u16 mUnk_10;
-};
-
 struct Unk0215a080 {
     /* 000 */ s32 mUnk_00;
     /* 004 */ s32 mUnk_04;

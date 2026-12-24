@@ -60,7 +60,7 @@ static inline void func_02110abc_inline3(const MtxFx43 *v1, MtxFx43 *v2) {
     v2->mRows[3].z = 0;
 }
 
-void func_02110abc(struct Unk02110abc *a0, MtxFx43 *a1) {
+void func_02110abc(NNSG3dRS *a0, MtxFx43 *a1) {
     struct Unk021249c8 *v1;
     struct Unk02110abcB *v2;
     s32 v5;
@@ -81,9 +81,9 @@ void func_02110abc(struct Unk02110abc *a0, MtxFx43 *a1) {
     Vec3 b144;
 
     v1 = (struct Unk021249c8 *) data_027c0b64;
-    v2 = (struct Unk02110abcB *) v1->mUnk_214;
+    v2 = v1->mUnk_214;
     for (v6 = 0; v6 < 7; v6++) {
-        if (a0->mUnk_00[1] == v2->mUnk_04[v6]) {
+        if (a0->mC[1] == v2->mUnk_04[v6]) {
             v5 = v6;
         }
     }
@@ -96,7 +96,7 @@ void func_02110abc(struct Unk02110abc *a0, MtxFx43 *a1) {
         v2->mUnk_20[v5] = 1;
         func_02110abc_inline(&b48, v3->mRows[3].x, v3->mRows[3].y, v3->mRows[3].z);
         func_01ff8058(&b48, &v1->mUnk_b0.mUnk_18, &b48);
-        VEC_Add(&b48, (Vec3 *) &v1->mUnk_b0.mUnk_0c, &v2->mUnk_18c[v5]);
+        VEC_Add(&b48, &v1->mUnk_b0.mUnk_0c, &v2->mUnk_18c[v5]);
         func_02110abc_inline(&b60, a1->mRows[0].x, a1->mRows[0].y, a1->mRows[0].z);
         func_01ff8058(&b60, &v1->mUnk_b0.mUnk_18, &b60);
         v2->mUnk_1e0[v5].x = ROUND12((fx64) b60.x * data_021316b0[v5]);
@@ -106,7 +106,7 @@ void func_02110abc(struct Unk02110abc *a0, MtxFx43 *a1) {
     }
     func_02110abc_inline(&b48, a1->mRows[3].x, a1->mRows[3].y, a1->mRows[3].z);
     func_01ff8058(&b48, &v1->mUnk_b0.mUnk_18, &b48);
-    VEC_Add(&b48, (Vec3 *) &v1->mUnk_b0.mUnk_0c, &b48);
+    VEC_Add(&b48, &v1->mUnk_b0.mUnk_0c, &b48);
     func_02110abc_inline3(&v1->mUnk_b0.mUnk_18, &b0);
     func_02110abc_inline(&b84, v3->mRows[1].x, v3->mRows[1].y, v3->mRows[1].z);
     func_02110abc_inline(&b96, v3->mRows[2].x, v3->mRows[2].y, v3->mRows[2].z);
@@ -116,7 +116,7 @@ void func_02110abc(struct Unk02110abc *a0, MtxFx43 *a1) {
     if (v5 != 5) {
         b132.y -= data_021316b0[v5] >> 3;
     }
-    if ((s16) v1->mUnk_8c.mUnk_04 == 1 && v5 != 5) {
+    if (v1->mUnk_8c.mUnk_04 == 1 && v5 != 5) {
         v7 = b48.y + b132.y;
         if (v7 < 0) {
             v7 = -v7;

@@ -81,18 +81,18 @@ void func_020dedf8(struct Unk0203b934_108 *a0) {
                     if (a0->mUnk_134 != -3) {
                         func_020d2c64(2, 0xd50, 0, 0, 0);
                     } else if ((reg_GX_POWCNT & 0x8000) >> 0xf == 1) {
-                        func_020d2c64(2, 0xd50, (s32(*)()) 1, (s32(*)()) func_020df894, 0);
+                        func_020d2c64(2, 0xd50, 1, (s32(*)()) func_020df894, 0);
                     } else {
-                        func_020d2c64(2, 0xd50, (s32(*)()) 1, (s32(*)()) func_020df894, (s32(*)()) 1);
+                        func_020d2c64(2, 0xd50, 1, (s32(*)()) func_020df894, 1);
                     }
                     break;
                 case 3:
                     if (a0->mUnk_134 != -3) {
-                        func_020d2c64(6, 0x1edd, 0, 0, (s32(*)()) 1);
+                        func_020d2c64(6, 0x1edd, 0, 0, 1);
                     } else if ((reg_GX_POWCNT & 0x8000) >> 0xf == 1) {
                         func_020d2c64(6, 0x1ede, 0, (s32(*)()) func_020df894, 0);
                     } else {
-                        func_020d2c64(6, 0x1ede, 0, (s32(*)()) func_020df894, (s32(*)()) 1);
+                        func_020d2c64(6, 0x1ede, 0, (s32(*)()) func_020df894, 1);
                     }
                     break;
                 case 0xb:
@@ -159,7 +159,7 @@ void func_020dedf8(struct Unk0203b934_108 *a0) {
             switch (v5) {
                 case 0:
                     if (func_020ce710() >= 1) {
-                        func_020d2c64(2, 0xc26, (s32(*)()) 1, (s32(*)()) func_020ec610, 0);
+                        func_020d2c64(2, 0xc26, 1, (s32(*)()) func_020ec610, 0);
                     } else {
                         func_020d2c64(2, 0xc26, 0, (s32(*)()) func_020ec610, 0);
                     }
@@ -186,7 +186,7 @@ void func_020dedf8(struct Unk0203b934_108 *a0) {
             v6 = a0->mUnk_118;
             switch (v6) {
                 case 0x11:
-                    func_020d2c64(2, 0xc4e, (s32(*)()) 1, (s32(*)()) func_020ec610, 0);
+                    func_020d2c64(2, 0xc4e, 1, (s32(*)()) func_020ec610, 0);
                     break;
                 case 0x16:
                     func_020d2c64(2, 0xc52, 0, (s32(*)()) func_020ec610, 0);
@@ -297,14 +297,14 @@ void func_020dedf8(struct Unk0203b934_108 *a0) {
         case 0x28:
             func_ov004_0215a8bc();
             reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
-            func_020d2c64(7, 0x1f41, 0, 0, (s32(*)()) 1);
+            func_020d2c64(7, 0x1f41, 0, 0, 1);
             func_ov004_0215a10c();
             func_ov004_0216c78c();
             break;
         case 0x29:
             reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
             func_020d2c10();
-            func_020d2c64(7, 0x1f42, 0, 0, (s32(*)()) 1);
+            func_020d2c64(7, 0x1f42, 0, 0, 1);
             func_ov004_0215a174();
             func_ov004_0216c680();
             break;

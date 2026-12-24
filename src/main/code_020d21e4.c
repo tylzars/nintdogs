@@ -123,7 +123,7 @@ void func_020d2d20(void) {
 
 enum func_020d2c64_enum { func_020d2c64_enum_0 };
 
-struct Unk0209d90cW *func_020d2c64(s32 a0, s32 a1, s32 (*a2)(), s32 (*a3)(), s32 (*a4)()) {
+struct Unk0209d90cW *func_020d2c64(s32 a0, s32 a1, s32 a2, s32 (*a3)(), s32 a4) {
     struct Unk0209d90cW *v1;
     enum func_020d2c64_enum v2;
     s32 v3;
@@ -139,7 +139,7 @@ struct Unk0209d90cW *func_020d2c64(s32 a0, s32 a1, s32 (*a2)(), s32 (*a3)(), s32
     data_02159e64->mUnk_76 = (u16) a4;
     data_02159e64->mUnk_7a = a0;
     data_02159e64->mUnk_7c = a1;
-    data_02159e64->mUnk_80 = (s32) a2;
+    data_02159e64->mUnk_80 = a2;
     data_02159e64->mUnk_84 = a3;
     data_02159e64->mUnk_88 = 0;
     data_02159e64->mUnk_94 = v3;

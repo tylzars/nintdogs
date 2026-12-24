@@ -2,13 +2,12 @@
 
 #include "types.h"
 #include "matrix_4x3_basic_2.h"
+#include "code_020742bc.h"
 
-struct Unk02110abc {
-    /* 0 */ u8 *mUnk_00;
-};
+struct Unk0214a3d0;
 
 struct Unk02110abcB {
-    /* 000 */ s32 mUnk_00;
+    /* 000 */ struct Unk0214a3d0 *mUnk_00;
     /* 004 */ s32 mUnk_04[7];
     /* 020 */ s32 mUnk_20[7];
     /* 03c */ MtxFx43 mUnk_3c[7];
@@ -19,4 +18,4 @@ struct Unk02110abcB {
 extern const s32 data_02131694[];
 extern const s32 data_021316b0[];
 
-void func_02110abc(struct Unk02110abc *a0, MtxFx43 *a1);
+void func_02110abc(NNSG3dRS *a0, MtxFx43 *a1);
