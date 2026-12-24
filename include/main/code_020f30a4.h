@@ -31,6 +31,7 @@ extern s16 data_02159ebc;
 
 s32 func_020f30a4();
 void func_020f335c(s32 a0);
+void func_020f34fc(void *a0);
 void func_020f3414(struct Unk020f3414 *a0);
 void func_020f3568(struct Unk020f3414 *a0);
 s32 func_020f389c(s32 a0, s32 a1, s32 a2, s32 a3);

@@ -93,8 +93,8 @@ struct Unkov001_0215c540 {
     /* c1dc */ s32 mUnk_c1dc;
 };
 
-struct Unk021041e0Z *func_020ed8a0(void);
+void func_020ed8a0(void);
 struct Unk020edc34 *func_020edc34(void);
-s32 func_020edc68(void);
+void func_020edc68(void);
 void func_020eddbc(void);
 void func_020edfdc(void);

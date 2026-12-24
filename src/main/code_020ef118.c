@@ -9,6 +9,7 @@
 #include "main/code_020efccc.h"
 #include "main/code_020f18dc.h"
 #include "main/code_020f240c.h"
+#include "main/code_020f48ec.h"
 #include "main/code_020f8248.h"
 #include "main/code_020f8f04.h"
 #include "main/code_020fe530.h"
@@ -18,6 +19,24 @@
 #include "main/code_0210759c.h"
 #include "main/code_021081f0.h"
 #include "screen_data_unpack.h"
+
+static inline void func_020ef118_inline(struct Unk020efccc *a0, struct Unk02107b64 *a1) {
+    if (a1 != &a0->mUnk_04) {
+        func_02107c68(&a0->mUnk_04);
+    }
+    if (a1 != &a0->mUnk_40) {
+        func_02107c68(&a0->mUnk_40);
+    }
+    if (a1 != &a0->mUnk_7c) {
+        func_02107c68(&a0->mUnk_7c);
+    }
+    if (a1 != &a0->mUnk_b8) {
+        func_02107c68(&a0->mUnk_b8);
+    }
+    if (a1 != &a0->mUnk_f4) {
+        func_02107c68(&a0->mUnk_f4);
+    }
+}
 
 void func_020efc00(struct Unk020efc00 *a0) {
     s32 v2;
@@ -250,4 +269,71 @@ void func_020ef498(void) {
     func_02107c74((struct Unk021054e4 *) v2->mUnk_b8);
     func_02107c74((struct Unk021054e4 *) v2->mUnk_f4);
     func_020f9614(1);
+}
+
+static inline s16 func_020ef118_inline2(s32 a0) {
+    return a0;
+}
+
+void func_020ef118(s32 a0) {
+    struct Unk020efccc *v1;
+    s32 v2;
+    s32 v3;
+
+    v1 = (struct Unk020efccc *) a0;
+    if (data_02159eb4->mUnk_48b8 == 1) {
+        func_02107c68(&v1->mUnk_04);
+        func_02107c68(&v1->mUnk_40);
+        func_02107c68(&v1->mUnk_7c);
+        func_02107c68(&v1->mUnk_b8);
+        func_02107c68(&v1->mUnk_f4);
+    } else if (data_02159eb4->mUnk_4860 != 0) {
+        if ((data_0214d624.mUnk_02 & 2) != 0) {
+            v2 = func_020ef118_inline2(data_0214d624.mUnk_00);
+            v3 = func_020ef118_inline2(data_0214d624.mUnk_01);
+            switch (func_021027bc(2, v2, v3)) {
+                case 1:
+                    if (func_02107e14(&v1->mUnk_04, v2, v3) != 0) {
+                        func_02102bc0(2, (s32) data_02144878, 1);
+                        func_020f4e00();
+                        func_020ef118_inline(v1, &v1->mUnk_04);
+                        func_020f9614(0);
+                    }
+                    break;
+                case 3:
+                    if (func_02107e14(&v1->mUnk_40, v2, v3) != 0) {
+                        func_02102bc0(2, (s32) data_02144880, 1);
+                        func_020f4e00();
+                        func_020ef118_inline(v1, &v1->mUnk_40);
+                        func_020f9614(0);
+                    }
+                    break;
+                case 2:
+                    if (func_02107e14(&v1->mUnk_7c, v2, v3) != 0) {
+                        func_02102bc0(2, (s32) data_02144884, 1);
+                        func_020f4e00();
+                        func_020ef118_inline(v1, &v1->mUnk_7c);
+                        func_020f9614(0);
+                    }
+                    break;
+                case 0:
+                    if (func_02107e14(&v1->mUnk_b8, v2, v3) != 0) {
+                        func_02102bc0(2, (s32) data_0214487c, 1);
+                        func_020f4e00();
+                        func_020ef118_inline(v1, &v1->mUnk_b8);
+                        func_020f9614(0);
+                    }
+                    break;
+                case 4:
+                    if (func_02107e14(&v1->mUnk_f4, v2, v3) != 0) {
+                        func_02102bc0(2, (s32) data_02144874, 1);
+                        func_020f4e00();
+                        func_020ef118_inline(v1, &v1->mUnk_f4);
+                        func_020f9614(0);
+                    }
+                    break;
+            }
+        }
+    }
+    func_020ef7b8(a0);
 }

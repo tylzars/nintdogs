@@ -99,6 +99,7 @@ extern u8 data_02144a14[];
 extern u8 data_02144a2c[];
 extern u8 data_02144a30[];
 
+void func_020ef118(s32 a0);
 void func_020ef498(void);
 void func_020ef4f4(void);
 void func_020ef4f8(void);

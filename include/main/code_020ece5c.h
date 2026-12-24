@@ -141,5 +141,6 @@ void func_020ed584(struct Unk02006cb4 *a0);
 s32 func_020ed59c(s32 a0, s32 a1, s32 a2);
 u16 *func_020ed5e4(s32 a0, s32 a1, s32 a2, u16 *a3);
 struct Unk020ed624Y *func_020ed624(s32 a0, s32 a1, s32 a2, struct Unk020ed624Y *a3);
+void func_020ed688(void);
 struct Unk02159eb4 *func_020ed790(void);
 s32 func_020ed7b8(void);

@@ -52,7 +52,18 @@ struct Unk0201d580Z {
 };
 
 struct Unk02085ce8B {
-    /* 0 */ u8 pad_00[0xc];
+    /* 00 */ u16 mUnk_00 : 12;
+    /* 00 */ u16 mUnk_00_c : 2;
+    /* 00 */ u16 mUnk_00_e : 2;
+    /* 02 */ u16 mUnk_02 : 12;
+    /* 02 */ u16 mUnk_02_c : 2;
+    /* 02 */ u16 mUnk_02_e : 2;
+    /* 04 */ s8 mUnk_04;
+    /* 05 */ s8 mUnk_05;
+    /* 06 */ u16 mUnk_06 : 8;
+    /* 06 */ u16 mUnk_06_8 : 4;
+    /* 06 */ u16 mUnk_06_c : 4;
+    /* 08 */ u8 pad_08[0x4];
 };
 
 struct Unk02085ce8 {
@@ -122,6 +133,21 @@ struct Unk02102340Z {
     /* 10 */ struct Unk02073888B *mUnk_10;
 };
 
+struct Unk0201ca60B {
+    /* 00 */ u8 pad_00[0x1c];
+    /* 1c */ void (*mUnk_1c)(void *);
+};
+
+struct Unk020ed688Z {
+    /* 00 */ s32 mUnk_00[5];
+};
+
+struct Unk020ed688Y {
+    /* 00 */ struct Unk020ed688Z mUnk_00;
+    /* 14 */ struct Unk020ed688Z mUnk_14;
+    /* 28 */ s32 mUnk_28;
+};
+
 struct Unk0209f304_108 {
     /* 00000 */ s32 pad_00[42];
     /* 000a8 */ s32 mUnk_a8;
@@ -130,7 +156,7 @@ struct Unk0209f304_108 {
     /* 000b4 */ s32 mUnk_b4;
     /* 000b8 */ s32 mUnk_b8;
     /* 000bc */ s32 mUnk_bc;
-    /* 000c0 */ s32 pad_c0[1];
+    /* 000c0 */ struct Unk0201ca60B *mUnk_c0;
     /* 000c4 */ struct Unk020f107cY mUnk_c4;
     /* 00150 */ s32 pad_150[121];
     /* 00334 */ s16 mUnk_334;
@@ -212,16 +238,19 @@ struct Unk0209f304_108 {
     /* 05034 */ s32 mUnk_5034;
     /* 05038 */ s32 pad_5038[21];
     /* 0508c */ s32 mUnk_508c;
-    /* 05090 */ s32 pad_5090[7658];
+    /* 05090 */ s32 pad_5090[217];
+    /* 053f4 */ struct Unk020ed688Y mUnk_53f4;
+    /* 05420 */ s32 pad_5420[7430];
     /* 0c838 */ s32 mUnk_c838;
     /* 0c83c */ s32 mUnk_c83c;
     /* 0c840 */ s32 pad_c840[1];
     /* 0c844 */ s32 mUnk_c844;
     /* 0c848 */ s32 pad_c848[4676];
     /* 11158 */ s32 mUnk_11158;
-    /* 1115c */ s32 pad_1115c[1];
+    /* 1115c */ s32 mUnk_1115c;
     /* 11160 */ u16 mUnk_11160;
-    /* 11162 */ u8 pad_11162[0x6];
+    /* 11162 */ u16 mUnk_11162;
+    /* 11164 */ u8 pad_11164[0x4];
     /* 11168 */ s32 mUnk_11168;
 };
 
