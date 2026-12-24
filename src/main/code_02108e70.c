@@ -58,7 +58,7 @@ void func_02109490(s32 a0, struct Unk021091d4 *a1) {
     v2 = a1->mUnk_0c;
     switch (v2) {
         case 1:
-            if (data_02159eb4->mUnk_a8 == 7) {
+            if (data_02159eb4->mMode == 7) {
                 func_020ed370(a0, "/ag_point_bg.NCLR", "/ag_point_bg.NCGR", "/ag_point_bg_01.NSCR",
                               "/ag_point_bg_01.NSCR");
             } else {
@@ -101,7 +101,7 @@ void func_021091d4(struct Unk021091d4 *a0) {
     a0->mUnk_10 = 0;
     a0->mUnk_14 = 0;
     a0->mUnk_184 = 0;
-    if (data_02159eb4->mUnk_a8 == 8) {
+    if (data_02159eb4->mMode == 8) {
         func_0210350c(0, 0);
         func_02103540(0, 0);
         func_0210334c(0, 0);
@@ -136,10 +136,10 @@ void func_021090ac(struct Unk021091d4 *a0) {
     s32 v2;
     s32 v3;
 
-    if (data_02159eb4->mUnk_a8 == 7) {
+    if (data_02159eb4->mMode == 7) {
         func_02107f2c(&a0->mUnk_c4, 1);
         func_02107f2c(&a0->mUnk_e4, 1);
-        v1 = data_0215a008->mUnk_08;
+        v1 = data_0215a008->mState;
         switch (v1) {
             case 1:
             case 2:
@@ -178,7 +178,7 @@ void func_02108fc8(struct Unk021091d4 *a0) {
     s32 v3;
 
     v1 = a0->mUnk_04;
-    if (v1 > 0 && (a0->mUnk_04 = v1 - 1) == 0 && (v2 = data_02159eb4->mUnk_a8) == 7) {
+    if (v1 > 0 && (a0->mUnk_04 = v1 - 1) == 0 && (v2 = data_02159eb4->mMode) == 7) {
         if (v2 == 7) {
             func_02102c14(0, 0, 0);
         }
@@ -192,7 +192,7 @@ void func_02108fc8(struct Unk021091d4 *a0) {
     if (a0->mUnk_08 != 0) {
         return;
     }
-    if (data_02159eb4->mUnk_a8 != 7) {
+    if (data_02159eb4->mMode != 7) {
         return;
     }
     func_02102bc0(0, data_02147380, 0);
@@ -201,17 +201,17 @@ void func_02108fc8(struct Unk021091d4 *a0) {
 
 void func_02108f0c(struct Unk021091d4 *a0) {
     a0->mUnk_00 = 0;
-    if (data_02159eb4->mUnk_a8 == 7) {
+    if (data_02159eb4->mMode == 7) {
         func_021082b0(&a0->mUnk_c4);
         func_021082b0(&a0->mUnk_e4);
         func_021082b0(&a0->mUnk_104);
     }
     a0->mUnk_04 = 0x3c;
-    if (data_02159eb4->mUnk_a8 == 7) {
+    if (data_02159eb4->mMode == 7) {
         func_02102c14(0, 0, 1);
     }
     a0->mUnk_08 = 0x4c;
-    if (data_02159eb4->mUnk_a8 != 7) {
+    if (data_02159eb4->mMode != 7) {
         return;
     }
     func_02102bc0(0, data_02147380, 1);
@@ -221,17 +221,17 @@ void func_02108f0c(struct Unk021091d4 *a0) {
 void func_02108ee0(struct Unk021091d4 *a0) {
     a0->mUnk_00 = a0->mUnk_00 + 1;
     if (a0->mUnk_00 >= 0x10) {
-        data_0215a008->mUnk_198 = 1;
+        data_0215a008->mOpenDone = 1;
     }
 }
 
 void func_02108e70(struct Unk021091d4 *a0) {
     a0->mUnk_00 = 0;
-    if (data_02159eb4->mUnk_a8 != 7) {
+    if (data_02159eb4->mMode != 7) {
         return;
     }
     func_021081f0(&a0->mUnk_c4);
-    if (data_02159eb4->mUnk_a8 != 7) {
+    if (data_02159eb4->mMode != 7) {
         return;
     }
     func_02102c14(0, 0, 0);

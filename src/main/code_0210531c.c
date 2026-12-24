@@ -53,49 +53,49 @@
 #include "screen_data_unpack.h"
 #include "registers.h"
 
-struct Unk02145f98B data_02146dec = {0,
-                                     't@@@',
-                                     'Figh',
-                                     (s32(*)()) func_021053a0,
-                                     (s32(*)()) func_0210539c,
-                                     (s32(*)()) func_02105398,
-                                     (s32(*)()) func_02105394,
-                                     (s32(*)()) func_02105390,
-                                     (s32(*)()) func_0210538c,
-                                     (s32(*)()) func_02105388,
-                                     (s32(*)()) func_02105350,
-                                     (s32(*)()) func_0210534c,
-                                     (s32(*)()) func_0210531c};
+struct SceneHandlers data_02146dec = {0,
+                                      't@@@',
+                                      'Figh',
+                                      (s32(*)()) func_021053a0,
+                                      (s32(*)()) func_0210539c,
+                                      (s32(*)()) func_02105398,
+                                      (s32(*)()) func_02105394,
+                                      (s32(*)()) func_02105390,
+                                      (s32(*)()) func_0210538c,
+                                      (s32(*)()) func_02105388,
+                                      (s32(*)()) func_02105350,
+                                      (s32(*)()) func_0210534c,
+                                      (s32(*)()) func_0210531c};
 
-struct Unk02145f98B data_02146e20 = {0,
-                                     'ap@@',
-                                     'AgiM',
-                                     (s32(*)()) func_021054c4,
-                                     (s32(*)()) func_021054b8,
-                                     (s32(*)()) func_021054b4,
-                                     (s32(*)()) func_021054b0,
-                                     (s32(*)()) func_021054a4,
-                                     (s32(*)()) func_021054a0,
-                                     (s32(*)()) func_02105438,
-                                     (s32(*)()) func_0210540c,
-                                     (s32(*)()) func_021053e0,
-                                     (s32(*)()) func_021053ac};
+struct SceneHandlers data_02146e20 = {0,
+                                      'ap@@',
+                                      'AgiM',
+                                      (s32(*)()) func_021054c4,
+                                      (s32(*)()) func_021054b8,
+                                      (s32(*)()) func_021054b4,
+                                      (s32(*)()) func_021054b0,
+                                      (s32(*)()) func_021054a4,
+                                      (s32(*)()) func_021054a0,
+                                      (s32(*)()) func_02105438,
+                                      (s32(*)()) func_0210540c,
+                                      (s32(*)()) func_021053e0,
+                                      (s32(*)()) func_021053ac};
 
 s32 func_02105560(void) {
-    return data_02159eb4->mUnk_1d80;
+    return data_02159eb4->mHomeChoice;
 }
 
-static inline struct Unk02106454X *func_021054e4_inline(struct Unk0215a028 *a0) {
-    return (struct Unk02106454X *) a0->mUnk_c4;
+static inline struct Unk02106454X *func_021054e4_inline(struct Console *a0) {
+    return (struct Unk02106454X *) a0->mSceneWork;
 }
 
 void func_021054e4(void) {
     s32 v4;
-    struct Unk02107b64 *v3;
-    struct Unk02107b64 *v2;
+    struct TouchButton *v3;
+    struct TouchButton *v2;
     struct Unk02106454X *v1;
 
-    data_02159eb4->mUnk_1d80 = 0;
+    data_02159eb4->mHomeChoice = 0;
     v1 = func_021054e4_inline(data_02159eb4);
     func_02107c74(&v1->mUnk_18);
     func_02107c74(&v1->mUnk_54);
@@ -137,7 +137,7 @@ void func_02105438(void) {
 
     func_02003d80(0x10);
     func_ov006_02162a30(1);
-    v1 = data_02159eb4->mUnk_a8;
+    v1 = data_02159eb4->mMode;
     if (v1 == 7) {
         func_020f98f8(0);
         return;
@@ -163,7 +163,7 @@ void func_021053e0(s32 *a0) {
 
 void func_021053ac(void) {
     if (func_02003a34()) {
-        data_02159eb4->mUnk_4868 = 1;
+        data_02159eb4->mLeaveDone = 1;
     }
 }
 
@@ -196,6 +196,6 @@ void func_0210534c(void) {}
 void func_0210531c(s32 *a0) {
     *a0 = *a0 + 1;
     if (*a0 > 0x14) {
-        data_02159eb4->mUnk_4868 = 1;
+        data_02159eb4->mLeaveDone = 1;
     }
 }

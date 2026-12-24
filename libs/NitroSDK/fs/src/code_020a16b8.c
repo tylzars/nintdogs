@@ -47,19 +47,19 @@
 #include "code_020a0bf0.h"
 #include "code_020a166c.h"
 
-struct Unk02145f98B data_0213e0fc = {0,
-                                     'lPtl',
-                                     'Hote',
-                                     (s32(*)()) func_020a1e88,
-                                     (s32(*)()) func_020a1e84,
-                                     (s32(*)()) func_020a1e54,
-                                     (s32(*)()) func_020a1a3c,
-                                     (s32(*)()) func_020a19cc,
-                                     (s32(*)()) func_020a19c8,
-                                     (s32(*)()) func_020a18e0,
-                                     (s32(*)()) func_020a16b8,
-                                     (s32(*)()) func_020a16b4,
-                                     (s32(*)()) func_020a166c};
+struct SceneHandlers data_0213e0fc = {0,
+                                      'lPtl',
+                                      'Hote',
+                                      (s32(*)()) func_020a1e88,
+                                      (s32(*)()) func_020a1e84,
+                                      (s32(*)()) func_020a1e54,
+                                      (s32(*)()) func_020a1a3c,
+                                      (s32(*)()) func_020a19cc,
+                                      (s32(*)()) func_020a19c8,
+                                      (s32(*)()) func_020a18e0,
+                                      (s32(*)()) func_020a16b8,
+                                      (s32(*)()) func_020a16b4,
+                                      (s32(*)()) func_020a166c};
 
 void func_020a1e88(void) {
     NNSG2dBinaryFileHeader *v1;
@@ -85,8 +85,8 @@ void func_020a1e88(void) {
     func_0210334c(2, v4);
     func_021032f0(2, v5);
     func_020ed458(0x2d, "/ht_dogHotelTop_bg_00.NCLR", "/ht_dogHotelTop_bg_00.NCGR", "", "/ht_dogHotelTop_bg_00.NSCR");
-    data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_838 = 5;
-    data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 1;
+    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_838 = 5;
+    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
     func_020ff1b4(0x36);
     func_020ed370(0x36, "/ht_shopUp_bg_04.NCLR", "/ht_shopUp_bg_04.NCGR", "/ht_shopUp_bg_04.NSCR",
                   "/ht_shopUp_bg_04.NSCR");
@@ -122,7 +122,7 @@ void func_020a1e88(void) {
     func_02102c14(2, 7, 0);
     func_020f9aec();
     func_020f9614(0);
-    data_02159eb4->mUnk_1dec[0].mUnk_24.mUnk_20 = 3;
+    data_02159eb4->mLayers[0].mBgImage.mUnk_20 = 3;
 }
 
 void func_020a1e84(void) {}
@@ -139,7 +139,7 @@ void func_020a1a3c(struct Unk020a1a3c *a0) {
     s32 *v2;
     s32 v3;
     s32 v4;
-    struct Unk0215a028 *v5;
+    struct Console *v5;
     s32 v6;
     s32 v7;
     s32 v8;
@@ -159,17 +159,17 @@ void func_020a1a3c(struct Unk020a1a3c *a0) {
             }
             func_020f9614(1);
             v5 = data_02159eb4;
-            if (v5->mUnk_48b8 == 1) {
+            if (v5->mKeepPress == 1) {
                 a0->mUnk_10 = 6;
                 return;
             }
-            if (v5->mUnk_4860 == 0) {
+            if (v5->mSubTouchEnabled == 0) {
                 return;
             }
-            v6 = data_0214d624.mUnk_00;
-            v7 = data_0214d624.mUnk_01;
+            v6 = gTouchState.mX;
+            v7 = gTouchState.mY;
             v8 = func_021027bc(2, v6, v7);
-            if ((data_0214d624.mUnk_02 & 2) != 0) {
+            if ((gTouchState.mFlags & 2) != 0) {
                 switch (v8) {
                     case 0:
                         if (func_020cdf80() == 0) {
@@ -248,7 +248,7 @@ void func_020a1a3c(struct Unk020a1a3c *a0) {
             func_020d2c38();
             return;
         case 6:
-            if (data_02159eb4->mUnk_48bc == 1) {
+            if (data_02159eb4->mKeepPressDone == 1) {
                 data_02159e74->mUnk_04->mUnk_1c = (struct Unk020e251c *) 0x1;
             }
             return;
@@ -284,12 +284,12 @@ void func_020a18e0(struct Unk020a1a3c *a0) {
     a0->mUnk_10 = 0;
     a0->mUnk_08 = -0x40;
     v1 = &a0->mUnk_1cf4;
-    if (data_02159eb4->mUnk_bc == 0x1d) {
+    if (data_02159eb4->mPrevScene == 0x1d) {
         func_02102030(0x14, a0->mUnk_1c18, a0->mUnk_1c1a);
     }
     if (func_020d128c() == 0) {
         func_020d2c64(1, 0x838, 0, 0, 0);
-        data_02159eb4->mUnk_11160 = 0x10;
+        data_02159eb4->mFadeLevel = 0x10;
         return;
     }
     if (v1->mUnk_04 != 0) {
@@ -306,8 +306,8 @@ void func_020a16b8(struct Unk020a1a3c *a0) {
     if (func_020d128c() == 0) {
         return;
     }
-    if (data_02159eb4->mUnk_bc == 0x1d || func_020039e4() == 0) {
-        if (data_02159eb4->mUnk_bc != 0x1d) {
+    if (data_02159eb4->mPrevScene == 0x1d || func_020039e4() == 0) {
+        if (data_02159eb4->mPrevScene != 0x1d) {
             return;
         }
         if (func_02101ff4() == 0) {

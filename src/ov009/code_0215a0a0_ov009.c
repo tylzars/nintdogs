@@ -298,28 +298,28 @@ s32 func_ov009_0215a47c(void) {
 }
 
 void func_ov009_0215a360(struct Unkov009_0215a360 *a0) {
-    if ((u16) (data_0214d5fc.mUnk_02 & 0x40) != 0) {
+    if ((u16) (gKeyState.mDown & 0x40) != 0) {
         a0->mUnk_6c = a0->mUnk_6c + 0x100;
         if (a0->mUnk_6c > 0x3f00) {
             a0->mUnk_6c = 0x3f00;
         }
     }
-    if ((u16) (data_0214d5fc.mUnk_02 & 0x80) != 0) {
+    if ((u16) (gKeyState.mDown & 0x80) != 0) {
         a0->mUnk_6c = a0->mUnk_6c - 0x100;
         if (a0->mUnk_6c < -0x3f00) {
             a0->mUnk_6c = -0x3f00;
         }
     }
-    if ((u16) (data_0214d5fc.mUnk_02 & 0x20) != 0) {
+    if ((u16) (gKeyState.mDown & 0x20) != 0) {
         a0->mUnk_6e = a0->mUnk_6e - 0x100;
     }
-    if ((u16) (data_0214d5fc.mUnk_02 & 0x10) != 0) {
+    if ((u16) (gKeyState.mDown & 0x10) != 0) {
         a0->mUnk_6e = a0->mUnk_6e + 0x100;
     }
-    if ((u16) (data_0214d5fc.mUnk_02 & 0x200) != 0 && (a0->mUnk_68 = a0->mUnk_68 + 0x100) > 0x18000) {
+    if ((u16) (gKeyState.mDown & 0x200) != 0 && (a0->mUnk_68 = a0->mUnk_68 + 0x100) > 0x18000) {
         a0->mUnk_68 = 0x18000;
     }
-    if ((u16) (data_0214d5fc.mUnk_02 & 0x100) == 0) {
+    if ((u16) (gKeyState.mDown & 0x100) == 0) {
         return;
     }
     a0->mUnk_68 = a0->mUnk_68 - 0x100;
@@ -416,7 +416,7 @@ s32 func_ov009_0215a0a0(void) {
     do {
         func_0200412c();
         func_ov009_0215a14c();
-        if (func_02003a00() != 0 && (u16) (data_0214d5fc.mUnk_00 & 8) != 0) {
+        if (func_02003a00() != 0 && (u16) (gKeyState.mPressed & 8) != 0) {
             v1 = 0;
         }
         func_02003fa4();

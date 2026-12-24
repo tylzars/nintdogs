@@ -14,7 +14,7 @@ struct ItemObject;
 struct Unk020ab798;
 struct Unk020b1428;
 struct Unk020c3b60;
-struct Unk020fbf44B;
+struct CellState;
 struct Unk02113760B;
 struct Unk02113840W;
 struct Unk02113840X;
@@ -39,7 +39,7 @@ struct Unk02113760B {
     /* 02c */ struct Unk0214cf5cB *mUnk_2c;
     /* 030 */ struct Unk02113840X *mUnk_30;
     /* 034 */ struct Unk02113840W *mUnk_34;
-    /* 038 */ struct Unk020fbf44B mUnk_38[40];
+    /* 038 */ struct CellState mUnk_38[40];
     /* 2b8 */ s32 mUnk_2b8;
 };
 

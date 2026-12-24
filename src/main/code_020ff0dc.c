@@ -59,9 +59,9 @@ void *func_020ff0dc(s32 a0, char *a1) {
     }
     if (a0 == 0) {
         v1 = func_020c7790(a1);
-    } else if (data_0215a028->mUnk_00) {
+    } else if (data_0215a028->mHeapStateRecorded) {
         for (v3 = 0; v3 < 10; v3++) {
-            if ((void *) (&data_0215a028->mUnk_08)[v3].mUnk_00 == (void *) a0) {
+            if ((void *) (&data_0215a028->mArchives)[v3].mId == (void *) a0) {
                 snprintf(b0, 0x40, "%s:%s", data_021456a4[v3], a1);
                 v2 = ArchiveFileGetAddress(b0);
                 if (v2) {

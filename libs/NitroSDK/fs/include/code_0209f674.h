@@ -8,7 +8,7 @@
 #include "code_020033f8.h"
 
 struct Unk0209f75c;
-extern struct Unk02145f98B data_0213dfb0;
+extern struct SceneHandlers data_0213dfb0;
 
 void func_0209f9bc(void);
 void func_0209f998(struct Unk0209f75c *a0);

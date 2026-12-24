@@ -68,7 +68,7 @@ void func_020f1758(s32 a0, struct Unk02085ce8 *a1, s32 a2, s32 a3, s32 a4, s32 a
     struct Unk020f1e64 *v2;
 
     v1 = func_02085ce8(a1, a3);
-    v2 = &data_02159eb8->mUnk_04;
+    v2 = &data_02159eb8->mBoxes;
     b32.mUnk_00_0 = a4;
     b32.mUnk_00_12 = v1->mUnk_00_c;
     b32.mUnk_00_14 = v1->mUnk_00_e;
@@ -86,7 +86,7 @@ void func_020f15d0(s32 a0, struct Unk02085ce8 *a1, s32 a2, s32 a3, s32 a4, s32 a
     struct Unk020f1e64 *v2;
 
     v1 = func_02085ce8(a1, a3);
-    v2 = &data_02159eb8->mUnk_04;
+    v2 = &data_02159eb8->mBoxes;
     b32.mUnk_00_0 = a5;
     b32.mUnk_00_12 = v1->mUnk_00_c;
     b32.mUnk_00_14 = v1->mUnk_00_e;
@@ -104,13 +104,13 @@ void func_020f130c(s32 a0, struct Unk02085ce8 *a1, s32 a2, s32 a3, void *a4) {
     struct Unk02085ce8B *v4;
     s32 v5;
     s32 v6;
-    struct Unk020f1f90 *v2;
+    struct BgTextBoxData *v2;
     struct Unk02085e88 *v9;
     struct Unk020861a4Z b28;
     struct Unk020861a4Z b30;
     s32 b32[5];
 
-    v1 = &(&data_02159eb8->mUnk_04)[a2];
+    v1 = &(&data_02159eb8->mBoxes)[a2];
     v2 = &v1->mUnk_18;
     v3 = &v2->mUnk_0c;
     v4 = func_02085ce8(a1, a3);
@@ -141,5 +141,5 @@ void func_020f130c(s32 a0, struct Unk02085ce8 *a1, s32 a2, s32 a3, void *a4) {
             break;
     }
     func_020cacf0(b32, v9, v3, b28, b30, v5, v6, a4, v7, func_020f1300);
-    v2->mUnk_20 = 1;
+    v2->mBgUploadPending = 1;
 }

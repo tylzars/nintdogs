@@ -45,12 +45,12 @@
 #include "main/code_02103658.h"
 #include "screen_data_unpack.h"
 
-static inline struct Unk020f4f70 *func_020f9c9c_inline(struct Unk0215a028 *a0) {
-    return (struct Unk020f4f70 *) a0->mUnk_c4;
+static inline struct Unk020f4f70 *func_020f9c9c_inline(struct Console *a0) {
+    return (struct Unk020f4f70 *) a0->mSceneWork;
 }
 
 void func_020f9c9c(void) {
-    struct Unk0215a028 *v1;
+    struct Console *v1;
     struct Unk020f4f70 *v2;
     struct Unk020f8c2c *v3;
     s32 v4;
@@ -71,16 +71,16 @@ void func_020f9c9c(void) {
             return;
         case 0:
             func_020f877c(0x1b);
-            data_02159eb4->mUnk_1d0c.mUnk_10 = 0xa;
+            data_02159eb4->mScriptData.mUnk_10 = 0xa;
             return;
         case 1:
             func_020f877c(0x1f);
-            data_02159eb4->mUnk_1d0c.mUnk_10 = 0xf;
+            data_02159eb4->mScriptData.mUnk_10 = 0xf;
             func_020f4b4c();
             return;
         case 2:
             func_020f877c(0x25);
-            data_02159eb4->mUnk_1d0c.mUnk_10 = 0x14;
+            data_02159eb4->mScriptData.mUnk_10 = 0x14;
             if ((u32) func_020f8c88() < 4) {
                 func_020f8b70(2);
                 return;
@@ -91,7 +91,7 @@ void func_020f9c9c(void) {
 }
 
 s32 func_020f9c7c(void) {
-    return data_02159eb4->mUnk_b8 == 0xa;
+    return data_02159eb4->mScene == 0xa;
 }
 
 void func_020f9c6c(void) {
@@ -101,18 +101,18 @@ void func_020f9c6c(void) {
 void func_020f9bd4(s32 a0) {
     s32 v1;
 
-    v1 = data_02159eb4->mUnk_b8;
+    v1 = data_02159eb4->mScene;
     if (v1 != 2 && v1 != 0x25) {
         return;
     }
     if (a0 != 0) {
-        if (data_0215a008->mUnk_00 == 0xd) {
+        if (data_0215a008->mPanelId == 0xd) {
             return;
         }
         func_020fb044(0xd);
         return;
     }
-    if (data_0215a008->mUnk_00 != 0xd) {
+    if (data_0215a008->mPanelId != 0xd) {
         return;
     }
     func_020fb008();

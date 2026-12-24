@@ -19,13 +19,13 @@ struct Unk0211a4d0Y;
 struct Unk0211ae3c;
 struct Unk02131814;
 struct Unk02131b24;
-struct Unk02131b48;
+struct ItemPickEntry;
 struct Unk0214a3d0;
 struct Unk0214b300B;
 struct Unk0214b30cB;
 struct Unk0214b318B;
 struct Unk02159e2c;
-struct Unk0215a07c;
+struct ItemView3d;
 
 struct Unk0214b318B {
     /* 0 */ s32 mUnk_00;
@@ -83,8 +83,8 @@ struct Unk02131ad8 {
 };
 
 extern const struct Unk02131814 data_02131814[];
-extern struct Unk0215a07c *data_0215a07c;
+extern struct ItemView3d *data_0215a07c;
 
 void func_0211a140(s32 a0, struct ItemObject *a1);
 struct Unk0214a3d0 *func_0211a1e4(s32 a0);
-struct Unk02131b48 *func_0211a1f8(s32 a0, s32 a1, s32 a2);
+struct ItemPickEntry *func_0211a1f8(s32 a0, s32 a1, s32 a2);

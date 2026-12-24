@@ -61,8 +61,8 @@ void func_020a2428(struct Unk020a2428 *a0, s32 a1);
 void func_020a31f4(struct Unk020a2428 *a0);
 void func_020a3228(void);
 
-struct Unk02145f98B;
+struct SceneHandlers;
 
-extern struct Unk02145f98B data_0213e26c;
+extern struct SceneHandlers data_0213e26c;
 
 void func_020a322c(struct Unk020a2428 *a0);

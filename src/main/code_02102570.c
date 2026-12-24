@@ -9,17 +9,17 @@
 #include "main/code_020fc3f4.h"
 #include "main/code_020fbc5c.h"
 
-struct Unk020fbf44B *func_02102df4(s32 a0, s32 a1, s16 a2, s32 a3) {
-    struct Unk020fbf44B *v1;
+struct CellState *func_02102df4(s32 a0, s32 a1, s16 a2, s32 a3) {
+    struct CellState *v1;
 
-    v1 = &data_02159eb4->mUnk_283c[a0][a1];
-    v1->mUnk_06 = a2;
-    v1->mUnk_08 = a3;
+    v1 = &data_02159eb4->mCellStates[a0][a1];
+    v1->mOffsetX = a2;
+    v1->mOffsetY = a3;
     return v1;
 }
 
 void func_02102dd4(s32 a0, s32 a1, s32 a2) {
-    data_02159eb4->mUnk_283c[a0][a1].mUnk_04 = a2;
+    data_02159eb4->mCellStates[a0][a1].mPriority = a2;
 }
 
 static inline s32 func_02102d24_inline(s32 a0, struct Unk02102d24W *a1) {
@@ -27,17 +27,17 @@ static inline s32 func_02102d24_inline(s32 a0, struct Unk02102d24W *a1) {
 }
 
 struct Unk02102d24W *func_02102d24(s32 a0, s32 a1, s32 a2) {
-    struct Unk02102c34X *v1;
+    struct CellLayer *v1;
     s32 v2;
     s32 v3;
     struct Unk02102d24W *v4;
     s32 v5;
     s32 v6;
 
-    v1 = &data_02159eb4->mUnk_1dec[a0];
-    v2 = v1->mUnk_08->mUnk_08[a1].mUnk_04;
-    v3 = GetLayoutEntryRecordCount(v1->mUnk_0c, v2);
-    v4 = GetLayoutEntryFirstRecord(data_02159eb4->mUnk_1dec[a0].mUnk_0c, v2);
+    v1 = &data_02159eb4->mLayers[a0];
+    v2 = v1->mCellLayout->mUnk_08[a1].mUnk_04;
+    v3 = GetLayoutEntryRecordCount(v1->mImages, v2);
+    v4 = GetLayoutEntryFirstRecord(data_02159eb4->mLayers[a0].mImages, v2);
     v5 = 0;
     if (v3 <= 0) {
         return v4;
@@ -53,11 +53,11 @@ struct Unk02102d24W *func_02102d24(s32 a0, s32 a1, s32 a2) {
 }
 
 s32 func_02102cd0(s32 a0, s32 a1) {
-    struct Unk02102c34X *v1;
+    struct CellLayer *v1;
     struct Unk02102d24W *v2;
 
-    v1 = &data_02159eb4->mUnk_1dec[a0];
-    v2 = GetLayoutEntryFirstRecord(v1->mUnk_0c, v1->mUnk_08->mUnk_08[a1].mUnk_04);
+    v1 = &data_02159eb4->mLayers[a0];
+    v2 = GetLayoutEntryFirstRecord(v1->mImages, v1->mCellLayout->mUnk_08[a1].mUnk_04);
     return (u32) (v2->mUnk_04 << 0x10) >> 0x1c;
 }
 
@@ -66,12 +66,12 @@ void func_02102c34(s32 a0, s32 a1, s32 a2) {
     s32 v3;
     struct Unk02102d24W *v4;
     s32 v5;
-    struct Unk02102c34X *v1;
+    struct CellLayer *v1;
 
-    v1 = &data_02159eb4->mUnk_1dec[a0];
-    v2 = v1->mUnk_08->mUnk_08[a1].mUnk_04;
-    v3 = GetLayoutEntryRecordCount(v1->mUnk_0c, v2);
-    v4 = GetLayoutEntryFirstRecord(v1->mUnk_0c, v2);
+    v1 = &data_02159eb4->mLayers[a0];
+    v2 = v1->mCellLayout->mUnk_08[a1].mUnk_04;
+    v3 = GetLayoutEntryRecordCount(v1->mImages, v2);
+    v4 = GetLayoutEntryFirstRecord(v1->mImages, v2);
     v5 = 0;
     if (v3 <= 0) {
         return;
@@ -84,7 +84,7 @@ void func_02102c34(s32 a0, s32 a1, s32 a2) {
 }
 
 void func_02102c14(s32 a0, s32 a1, s32 a2) {
-    data_02159eb4->mUnk_283c[a0][a1].mUnk_00 = a2;
+    data_02159eb4->mCellStates[a0][a1].mVisible = a2;
 }
 
 s32 func_02102bc0(s32 a0, u16 *a1, s32 a2) {
@@ -96,7 +96,7 @@ s32 func_02102bc0(s32 a0, u16 *a1, s32 a2) {
         return a0;
     }
     do {
-        data_02159eb4->mUnk_283c[a0][*(v5++)].mUnk_00 = a2;
+        data_02159eb4->mCellStates[a0][*(v5++)].mVisible = a2;
         v1 = *v5;
     } while (v1 != 0xffff);
     return v1;
@@ -111,7 +111,7 @@ static inline Unk02085d14 *func_02102aec_inline(Unk02085d14 *const *a0) {
 void func_02102aec(s32 a0, u16 *a1, s32 a2) {
     u16 *v1;
     s32 v2;
-    struct Unk02102c34X *v3;
+    struct CellLayer *v3;
     s32 v4;
     s32 v5;
     struct Unk02102d24W *v6;
@@ -125,11 +125,11 @@ void func_02102aec(s32 a0, u16 *a1, s32 a2) {
     v2 = a2 & 0xf;
     v2 <<= 0xc;
     do {
-        v3 = &data_02159eb4->mUnk_1dec[a0];
+        v3 = &data_02159eb4->mLayers[a0];
         v8 = *v1;
-        v5 = v3->mUnk_08->mUnk_08[v8].mUnk_04;
-        v4 = GetLayoutEntryRecordCount(v3->mUnk_0c, v5);
-        v6 = GetLayoutEntryFirstRecord(func_02102aec_inline(&data_02159eb4->mUnk_1dec[a0].mUnk_0c), v5);
+        v5 = v3->mCellLayout->mUnk_08[v8].mUnk_04;
+        v4 = GetLayoutEntryRecordCount(v3->mImages, v5);
+        v6 = GetLayoutEntryFirstRecord(func_02102aec_inline(&data_02159eb4->mLayers[a0].mImages), v5);
         v7 = 0;
         if (v4 > 0) {
             do {
@@ -142,7 +142,7 @@ void func_02102aec(s32 a0, u16 *a1, s32 a2) {
 }
 
 void func_02102a8c(s32 a0, u16 *a1, s16 a2, s16 a3) {
-    struct Unk020fbf44B *v1;
+    struct CellState *v1;
     u16 *v2;
 
     if (*a1 == 0xffff) {
@@ -150,14 +150,14 @@ void func_02102a8c(s32 a0, u16 *a1, s16 a2, s16 a3) {
     }
     v2 = a1;
     do {
-        v1 = &data_02159eb4->mUnk_283c[a0][*v2];
-        v1->mUnk_06 = a2;
-        v1->mUnk_08 = a3;
+        v1 = &data_02159eb4->mCellStates[a0][*v2];
+        v1->mOffsetX = a2;
+        v1->mOffsetY = a3;
     } while (*++v2 != 0xffff);
 }
 
 void func_02102a1c(s32 a0, u16 *a1, s32 a2, s32 a3) {
-    struct Unk020fbf44B *v1;
+    struct CellState *v1;
     u16 *v2;
 
     if (*a1 == 0xffff) {
@@ -165,9 +165,9 @@ void func_02102a1c(s32 a0, u16 *a1, s32 a2, s32 a3) {
     }
     v2 = a1;
     do {
-        v1 = &data_02159eb4->mUnk_283c[a0][*v2];
-        v1->mUnk_0a = a2;
-        v1->mUnk_0c = a3;
+        v1 = &data_02159eb4->mCellStates[a0][*v2];
+        v1->mShiftX = a2;
+        v1->mShiftY = a3;
     } while (*++v2 != 0xffff);
 }
 
@@ -198,15 +198,15 @@ s32 func_021028e4(s32 a0, s32 a1, s32 a2, s32 a3) {
     switch (a0) {
         case 0:
         case 1:
-            v1 = data_02159eb4->mUnk_485c;
+            v1 = data_02159eb4->mMainTouchEnabled;
             break;
         case 2:
         case 3:
-            v1 = data_02159eb4->mUnk_4860;
+            v1 = data_02159eb4->mSubTouchEnabled;
             break;
     }
     if (v1 != 0) {
-        v2 = func_021028e4_inline(data_02159eb4->mUnk_1dec[a0].mUnk_04, a1, a2, a3);
+        v2 = func_021028e4_inline(data_02159eb4->mLayers[a0].mRects, a1, a2, a3);
         return v2;
     }
     return -1;
@@ -241,15 +241,15 @@ s32 func_021027bc(s32 a0, s32 a1, s32 a2) {
     switch (a0) {
         case 0:
         case 1:
-            v1 = data_02159eb4->mUnk_485c;
+            v1 = data_02159eb4->mMainTouchEnabled;
             break;
         case 2:
         case 3:
-            v1 = data_02159eb4->mUnk_4860;
+            v1 = data_02159eb4->mSubTouchEnabled;
             break;
     }
     if (v1 != 0) {
-        v2 = func_021027bc_inline(data_02159eb4->mUnk_1dec[a0].mUnk_04, a1, a2);
+        v2 = func_021027bc_inline(data_02159eb4->mLayers[a0].mRects, a1, a2);
     } else {
         v2 = -1;
     }
@@ -257,42 +257,42 @@ s32 func_021027bc(s32 a0, s32 a1, s32 a2) {
 }
 
 void func_02102770(s32 a0, s32 a1) {
-    struct Unk0215a028 *v1;
+    struct Console *v1;
 
     v1 = data_02159eb4;
-    func_020fbde0(v1->mUnk_1dec[a0].mUnk_08, v1->mUnk_283c[a0], a1);
+    func_020fbde0(v1->mLayers[a0].mCellLayout, v1->mCellStates[a0], a1);
 }
 
 void func_02102704(void) {
     s32 v1;
-    struct Unk020fbf44B *v2;
+    struct CellState *v2;
     s32 v3;
 
     for (v1 = 0; v1 < 4; v1++) {
-        v2 = &data_02159eb4->mUnk_283c[0][0] + ((u32) v1 << 7);
+        v2 = &data_02159eb4->mCellStates[0][0] + ((u32) v1 << 7);
         for (v3 = 0; v3 < 0x80; v3++, v2++) {
-            v2->mUnk_00 = 0;
-            v2->mUnk_06 = 0;
-            v2->mUnk_08 = 0;
-            v2->mUnk_0a = 0;
-            v2->mUnk_0c = 0;
-            v2->mUnk_04 = 0;
+            v2->mVisible = 0;
+            v2->mOffsetX = 0;
+            v2->mOffsetY = 0;
+            v2->mShiftX = 0;
+            v2->mShiftY = 0;
+            v2->mPriority = 0;
         }
     }
 }
 
 static inline void func_021026b4_inline(s32 a0) {
     s32 v1;
-    struct Unk020fbf44B *v2;
+    struct CellState *v2;
 
-    v2 = data_02159eb4->mUnk_283c[a0];
+    v2 = data_02159eb4->mCellStates[a0];
     for (v1 = 0; v1 < 0x80; v1++, v2++) {
-        v2->mUnk_00 = 0;
-        v2->mUnk_06 = 0;
-        v2->mUnk_08 = 0;
-        v2->mUnk_0a = 0;
-        v2->mUnk_0c = 0;
-        v2->mUnk_04 = 0;
+        v2->mVisible = 0;
+        v2->mOffsetX = 0;
+        v2->mOffsetY = 0;
+        v2->mShiftX = 0;
+        v2->mShiftY = 0;
+        v2->mPriority = 0;
     }
 }
 
@@ -304,31 +304,31 @@ void func_02102640(void) {
     s32 v2;
     s32 v3;
     s32 v1;
-    struct Unk020fbf44B *v4;
+    struct CellState *v4;
 
     v1 = 0;
     v2 = 0;
     do {
-        v4 = data_02159eb4->mUnk_283c[v1];
+        v4 = data_02159eb4->mCellStates[v1];
         for (v3 = 0; v3 < 0x80; v3++, v4++) {
-            v4->mUnk_06 = v2;
-            v4->mUnk_08 = v2;
-            v4->mUnk_0a = v2;
-            v4->mUnk_0c = v2;
+            v4->mOffsetX = v2;
+            v4->mOffsetY = v2;
+            v4->mShiftX = v2;
+            v4->mShiftY = v2;
         }
         v1++;
     } while (v1 < 4);
 }
 
-struct Unk020fbf44B *func_02102608(s32 a0, s16 a1) {
+struct CellState *func_02102608(s32 a0, s16 a1) {
     s32 v1;
-    struct Unk020fbf44B *v2;
+    struct CellState *v2;
 
     v1 = 0;
-    v2 = data_02159eb4->mUnk_283c[a0];
+    v2 = data_02159eb4->mCellStates[a0];
     do {
         v1++;
-        v2->mUnk_04 = a1;
+        v2->mPriority = a1;
         v2++;
     } while (v1 < 0x80);
     return v2;
@@ -337,23 +337,23 @@ struct Unk020fbf44B *func_02102608(s32 a0, s16 a1) {
 void func_02102570(s32 a0, s32 a1, s16 *a2, s16 *a3) {
     enum { func_02102570_enum } v2;
     struct Unk020fbe04B *v3;
-    struct Unk020fbf44B *v4;
+    struct CellState *v4;
     s16 v5;
     s16 v6;
     s32 v7;
     s32 v8;
     s32 v9;
 
-    v4 = &data_02159eb4->mUnk_283c[a0][a1];
-    v2 = (s32) &data_02159eb4->mUnk_1dec[a0];
+    v4 = &data_02159eb4->mCellStates[a0][a1];
+    v2 = (s32) &data_02159eb4->mLayers[a0];
     v9 = a1 * (s32) sizeof(struct Unk020fbe04B);
-    v3 = ((struct Unk02102c34X *) v2)->mUnk_08->mUnk_08;
+    v3 = ((struct CellLayer *) v2)->mCellLayout->mUnk_08;
     v5 = *(s16 *) &((struct Unk020fbe04B *) ((u8 *) v3 + v9))->mUnk_00 << 0x14 >> 0x14;
     v6 = *(s16 *) &((struct Unk020fbe04B *) ((u8 *) v3 + v9))->mUnk_02 << 0x14 >> 0x14;
-    v7 = v4->mUnk_06 + v5;
-    v8 = v4->mUnk_08;
+    v7 = v4->mOffsetX + v5;
+    v8 = v4->mOffsetY;
     v8 += v6;
-    v9 = v4->mUnk_0c;
-    *a2 = v4->mUnk_0a + v7;
+    v9 = v4->mShiftY;
+    *a2 = v4->mShiftX + v7;
     *a3 = v9 + v8;
 }

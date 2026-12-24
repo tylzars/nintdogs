@@ -30,7 +30,7 @@ void func_ov019_0215a0a0(struct Unkov019_0215a0a0 *a0) {
     s32 v4;
     s32 v5;
     s32 v6;
-    struct Unk0214d624 *v7;
+    struct TouchState *v7;
     s32 v8;
     s32 v9;
     s32 v10;
@@ -117,16 +117,16 @@ void func_ov019_0215a0a0(struct Unkov019_0215a0a0 *a0) {
         v3 = v1->mUnk_6e;
     }
     a0->mUnk_20 = func_020a5d54();
-    v4 = (data_0214d624.mUnk_02 & 1) != 0;
+    v4 = (gTouchState.mFlags & 1) != 0;
     a0->mUnk_2c = v4;
-    v5 = (data_0214d624.mUnk_02 & 2) != 0;
+    v5 = (gTouchState.mFlags & 2) != 0;
     a0->mUnk_30 = v5;
-    v6 = (data_0214d624.mUnk_02 & 4) != 0;
+    v6 = (gTouchState.mFlags & 4) != 0;
     a0->mUnk_34 = v6;
     if (a0->mUnk_2c != 0) {
-        v7 = &data_0214d624;
-        v8 = v7->mUnk_00 - 0x7f;
-        v9 = 0x5f - v7->mUnk_01;
+        v7 = &gTouchState;
+        v8 = v7->mX - 0x7f;
+        v9 = 0x5f - v7->mY;
         if (v8 <= 0x80 && v8 >= -0x7f && v9 <= 0x5f && v9 >= -0x60) {
             a0->mUnk_54 = a0->mUnk_4c;
             a0->mUnk_58 = a0->mUnk_50;
@@ -170,7 +170,7 @@ void func_ov019_0215a0a0(struct Unkov019_0215a0a0 *a0) {
     v21 = &a0->mUnk_5c;
     func_01ff832c(-v16, &b28, v21, v21);
     v22 = 0;
-    if ((u16) (data_0214d5fc.mUnk_00 & 1) != 0) {
+    if ((u16) (gKeyState.mPressed & 1) != 0) {
         v23 = a0->mUnk_26;
         switch (v23) {
             case 1:
@@ -275,7 +275,7 @@ void func_ov019_0215a0a0(struct Unkov019_0215a0a0 *a0) {
                     v35++;
                 } while (v35 < 0x32);
             }
-            if ((u16) (data_0214d5fc.mUnk_00 & 0x400) != 0) {
+            if ((u16) (gKeyState.mPressed & 0x400) != 0) {
                 a0->mUnk_28 = a0->mUnk_28 + 1;
             }
             v38 = a0->mUnk_28;
@@ -305,7 +305,7 @@ void func_ov019_0215a0a0(struct Unkov019_0215a0a0 *a0) {
                 b304.z = 0;
                 func_0200b634(&v1->mUnk_3c, &a0->mUnk_68, &a0->mUnk_5c, &b292, &b304);
             }
-            v43 = data_0214d5fc.mUnk_02;
+            v43 = gKeyState.mDown;
             if ((u16) (v43 & 0x40) != 0) {
                 a0->mUnk_bc = a0->mUnk_bc - 0x100;
             } else if ((u16) (v43 & 0x80) != 0) {
@@ -319,7 +319,7 @@ void func_ov019_0215a0a0(struct Unkov019_0215a0a0 *a0) {
             if (v45 > 0x8000 && v45 > 0xf800) {
                 a0->mUnk_bc = 0xf800;
             }
-            v46 = data_0214d5fc.mUnk_02;
+            v46 = gKeyState.mDown;
             if ((u16) (v46 & 0x20) != 0) {
                 a0->mUnk_be = a0->mUnk_be - 0x100;
             } else if ((u16) (v46 & 0x10) != 0) {

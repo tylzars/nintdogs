@@ -1796,8 +1796,8 @@ void func_0201d3f0(struct DogObject *a0) {
     func_02025d04(a0);
 }
 
-static inline struct Unk020a2428 *func_0201d370_inline(struct Unk0215a028 *a0) {
-    return (struct Unk020a2428 *) a0->mUnk_c4;
+static inline struct Unk020a2428 *func_0201d370_inline(struct Console *a0) {
+    return (struct Unk020a2428 *) a0->mSceneWork;
 }
 
 void func_0201d370(struct DogObject *a0) {
@@ -1807,7 +1807,7 @@ void func_0201d370(struct DogObject *a0) {
     func_02026c14(a0);
     func_02025538(a0);
     v1 = -1;
-    if (data_02159eb4->mUnk_b8 == 0x1d) {
+    if (data_02159eb4->mScene == 0x1d) {
         v1 = func_0201d370_inline(data_02159eb4)->mUnk_1c;
     }
     switch (v1) {

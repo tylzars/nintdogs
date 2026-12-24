@@ -10,7 +10,7 @@ struct Unk020fb42c;
 struct Unk020fb590;
 struct Unk020fb66c;
 struct Unk020fb770;
-struct Unk0215a008;
+struct PanelState;
 
 struct Unk020fb42c {
     /* 0 */ s32 mUnk_00;
@@ -46,4 +46,4 @@ extern struct Unk02144f7cB *data_02144f7c[];
 void func_020fadd4(void);
 void func_020fb008(void);
 void func_020fb044(s32 a0);
-void func_020fb108(struct Unk0215a008 *a0);
+void func_020fb108(struct PanelState *a0);

@@ -201,7 +201,7 @@ void func_02117af4(struct ItemObject *a0) {
     if (v2 == 0) {
         return;
     }
-    if ((data_02159e94->mUnk_82.mUnk_02 & 2) == 0) {
+    if ((data_02159e94->mUnk_82.mFlags & 2) == 0) {
         return;
     }
     func_020afbf4(a0);
@@ -235,7 +235,7 @@ void func_02117908(struct ItemObject *a0) {
     if (v2 == 0) {
         return;
     }
-    if ((data_02159e94->mUnk_82.mUnk_02 & 1) != 0) {
+    if ((data_02159e94->mUnk_82.mFlags & 1) != 0) {
         func_02044980(a0->mStatus.mUnk_10);
         v23 = func_02117af4_inline2(a0->mWork);
         v24 = v23 - v1->mUnk_08;

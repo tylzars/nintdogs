@@ -50,7 +50,7 @@ void func_0209ba74(struct Unk0209ba74 *a0) {
     s16 *v4;
     s32 v5;
     s32 v6;
-    struct Unk021482b8B *v7;
+    struct ItemEntry *v7;
     s32 v8;
     s32 v9;
     s32 v10;
@@ -180,7 +180,7 @@ void func_0209ba6c(void) {}
 void func_0209b9fc(struct Unk0209ba74 *a0) {
     s32 v1;
 
-    v1 = data_02159eb4->mUnk_bc;
+    v1 = data_02159eb4->mPrevScene;
     switch (v1) {
         default:
             return;
@@ -206,14 +206,14 @@ void func_0209b9b8(void) {
 }
 
 void func_0209b97c(void) {
-    if (data_02159eb4->mUnk_b4 != 0x17) {
+    if (data_02159eb4->mNextScene != 0x17) {
         return;
     }
     func_02003c48(0xa);
 }
 
 void func_0209b8b4(struct Unk0209ba74 *a0) {
-    struct Unk0215a028 *v1;
+    struct Console *v1;
     s32 *v2;
     s32 v3;
     s32 v4;
@@ -221,10 +221,10 @@ void func_0209b8b4(struct Unk0209ba74 *a0) {
 
     v1 = data_02159eb4;
     v2 = &a0->mUnk_1cc0.mUnk_00;
-    if (v1->mUnk_11160 != 0) {
+    if (v1->mFadeLevel != 0) {
         return;
     }
-    if (v1->mUnk_b4 == 0x17) {
+    if (v1->mNextScene == 0x17) {
         if (func_02003a50() == 0) {
             return;
         }
@@ -233,13 +233,13 @@ void func_0209b8b4(struct Unk0209ba74 *a0) {
             func_0211a420();
         }
         v5 = func_020cef48();
-        data_02159eb4->mUnk_11158 = v5;
+        data_02159eb4->mMoney = v5;
         func_020f4084(v5);
-        data_02159eb4->mUnk_4868 = 1;
+        data_02159eb4->mLeaveDone = 1;
     } else {
         v3 = func_020cef48();
-        data_02159eb4->mUnk_11158 = v3;
+        data_02159eb4->mMoney = v3;
         func_020f4084(v3);
-        data_02159eb4->mUnk_4868 = 1;
+        data_02159eb4->mLeaveDone = 1;
     }
 }

@@ -163,7 +163,7 @@ s32 func_ov002_0215a0f4(void) {
                 data_ov002_0215a8e0->mUnk_00 = 2;
                 data_ov002_0215a8e0->mUnk_04 = 0;
             } else if (v4 >= 0x5a) {
-                if ((u16) (data_0214d5fc.mUnk_00 & 0xc0b) != 0 || (data_0214d624.mUnk_02 & 1) != 0) {
+                if ((u16) (gKeyState.mPressed & 0xc0b) != 0 || (gTouchState.mFlags & 1) != 0) {
                     func_02003c00(0x1e);
                     data_ov002_0215a8e0->mUnk_00 = 2;
                     data_ov002_0215a8e0->mUnk_04 = 0;

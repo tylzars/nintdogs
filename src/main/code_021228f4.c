@@ -52,7 +52,7 @@
 #include "screen_data_unpack.h"
 #include "registers.h"
 
-struct Unk02145f98B data_0214bbbc = {
+struct SceneHandlers data_0214bbbc = {
     0,
     'Info',
     'OpFr',
@@ -160,8 +160,8 @@ void func_02122d54(struct Unk021229f8 *a0) {
     for (v17 = 0; v17 < 0x37; v17++) {
         func_02102c14(2, (u16) v17, 0);
     }
-    data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_838 = 4;
-    data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 0;
+    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_838 = 4;
+    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_83c = 0;
     func_020ed458(0x16, "/fs_friendInfo_bg.NCLR", "/fs_friendInfo_bg.NCGR", "/fs_friendInfo_bg.NSCR",
                   "/fs_option_bg.NSCR");
     v46 = v1;
@@ -192,7 +192,7 @@ void func_021229f8(struct Unk021229f8 *a0) {
     s32 v4;
     s32 v5;
     s32 v6;
-    struct Unk0215a028 *v7;
+    struct Console *v7;
     s32 v8;
     s32 v9;
     s32 v10;
@@ -245,18 +245,18 @@ void func_021229f8(struct Unk021229f8 *a0) {
             if (a0->mUnk_1c == 0) {
                 func_020f9614(1);
             }
-            if (data_02159eb4->mUnk_48b8 == 1) {
+            if (data_02159eb4->mKeepPress == 1) {
                 a0->mUnk_1c = 1;
             }
             v7 = data_02159eb4;
-            if (v7->mUnk_48bc == 1) {
+            if (v7->mKeepPressDone == 1) {
                 a0->mUnk_04 = 3;
                 func_020f9800();
-            } else if (v7->mUnk_4860 != 0 && a0->mUnk_1c == 0) {
-                v8 = data_0214d624.mUnk_00;
-                v9 = data_0214d624.mUnk_01;
+            } else if (v7->mSubTouchEnabled != 0 && a0->mUnk_1c == 0) {
+                v8 = gTouchState.mX;
+                v9 = gTouchState.mY;
                 v10 = func_021027bc(2, v8, v9);
-                if ((data_0214d624.mUnk_02 & 2) != 0 && v10 == 0) {
+                if ((gTouchState.mFlags & 2) != 0 && v10 == 0) {
                     func_02107ebc(&a0->mUnk_24, 2, 0x37, 0, 0, 0, 1, 2, 2, 0xa, 0);
                     func_02107e14(&a0->mUnk_24, (s16) v8, (s16) v9);
                     a0->mUnk_04 = 5;
@@ -357,5 +357,5 @@ void func_02122914(void) {
 void func_02122910(void) {}
 
 void func_021228f4(void) {
-    data_02159eb4->mUnk_4868 = 1;
+    data_02159eb4->mLeaveDone = 1;
 }

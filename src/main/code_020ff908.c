@@ -68,19 +68,19 @@
 #include "registers.h"
 #include "main/data_02145ac8.h"
 
-struct Unk02145f98B data_0214575c = {0,
-                                     'st--',
-                                     'AcLi',
-                                     (s32(*)()) func_021005d8,
-                                     (s32(*)()) func_021005d4,
-                                     (s32(*)()) func_021005b0,
-                                     (s32(*)()) func_020ffcb4,
-                                     (s32(*)()) func_020ffb1c,
-                                     (s32(*)()) func_020ffab8,
-                                     (s32(*)()) func_020ffa70,
-                                     (s32(*)()) func_020ff994,
-                                     (s32(*)()) func_020ff950,
-                                     (s32(*)()) func_020ff908};
+struct SceneHandlers data_0214575c = {0,
+                                      'st--',
+                                      'AcLi',
+                                      (s32(*)()) func_021005d8,
+                                      (s32(*)()) func_021005d4,
+                                      (s32(*)()) func_021005b0,
+                                      (s32(*)()) func_020ffcb4,
+                                      (s32(*)()) func_020ffb1c,
+                                      (s32(*)()) func_020ffab8,
+                                      (s32(*)()) func_020ffa70,
+                                      (s32(*)()) func_020ff994,
+                                      (s32(*)()) func_020ff950,
+                                      (s32(*)()) func_020ff908};
 
 void func_021005d8(struct Unk020ffcb4 *a0) {
     s16 *v1;
@@ -132,8 +132,8 @@ void func_021005d8(struct Unk020ffcb4 *a0) {
     func_021032f0(2, v7);
     func_020ed458(0xe, "/item_list_accessories_bg.NCLR", "/item_list_accessories_bg.NCGR",
                   "/item_list_accessories_mask_bg.NSCR", "/item_list_accessories_scroll_bg.NSCR");
-    data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_838 = 7;
-    data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 1;
+    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_838 = 7;
+    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
     a0->mUnk_1c = 0;
     a0->mUnk_24 = 0;
     func_020ed59c(2, 0, 3);
@@ -265,7 +265,7 @@ const u16 data_0213165c[4] = {0x44, 0x3f, 0x3a, 0};
 void func_020ffcb4(struct Unk020ffcb4 *a0) {
     s32 v1;
     struct Unk020ffcb4C *v2;
-    struct Unk0215a028 *v3;
+    struct Console *v3;
     s32 v4;
     s32 v5;
     s32 v6;
@@ -276,7 +276,7 @@ void func_020ffcb4(struct Unk020ffcb4 *a0) {
     s32 v11;
     s32 v12;
     s32 v13;
-    struct Unk021482b8B *v14;
+    struct ItemEntry *v14;
     void *v15;
     void *v16;
     s32 v18;
@@ -293,21 +293,21 @@ void func_020ffcb4(struct Unk020ffcb4 *a0) {
         case 0:
             func_0209fea8(&a0->mUnk_2c);
             v3 = data_02159eb4;
-            if (v3->mUnk_48b8 == 1) {
-                v9 = data_0214d624.mUnk_01;
-                a0->mUnk_1c18 = data_0214d624.mUnk_00;
+            if (v3->mKeepPress == 1) {
+                v9 = gTouchState.mY;
+                a0->mUnk_1c18 = gTouchState.mX;
                 a0->mUnk_1c1a = v9;
                 a0->mUnk_28 = 3;
                 return;
             }
-            if (v3->mUnk_4860 == 0) {
+            if (v3->mSubTouchEnabled == 0) {
                 return;
             }
-            v4 = func_021027bc(2, data_0214d624.mUnk_00, data_0214d624.mUnk_01);
+            v4 = func_021027bc(2, gTouchState.mX, gTouchState.mY);
             a0->mUnk_10 = -1;
             a0->mUnk_14 = -1;
             a0->mUnk_18 = -1;
-            if ((data_0214d624.mUnk_02 & 2) == 0) {
+            if ((gTouchState.mFlags & 2) == 0) {
                 return;
             }
             switch (v4) {
@@ -432,7 +432,7 @@ void func_020ffcb4(struct Unk020ffcb4 *a0) {
             a0->mUnk_28 = 4;
             return;
         case 3:
-            if (data_02159eb4->mUnk_48bc != 1) {
+            if (data_02159eb4->mKeepPressDone != 1) {
                 return;
             }
             v17 = 0;
@@ -463,7 +463,7 @@ void func_020ffcb4(struct Unk020ffcb4 *a0) {
             func_020f9614(1);
             return;
         case 5:
-            if (data_02159eb4->mUnk_48bc != 1) {
+            if (data_02159eb4->mKeepPressDone != 1) {
                 return;
             }
             func_020f9614(0);
@@ -525,7 +525,7 @@ void func_020ffb1c(struct Unk020ffcb4 *a0) {
 
     v1 = func_0209fe30(&a0->mUnk_2c);
     v2 = -0x20 - v1 % 0x60;
-    if (data_02159eb4->mUnk_ac == 3) {
+    if (data_02159eb4->mState == 3) {
         v2 = 0;
     }
     reg_G2S_DB_BG2OFS = 0x1ff0000 & (v2 << 0x10);
@@ -562,7 +562,7 @@ void func_020ffab8(struct Unk020ffcb4 *a0) {
     s32 v1;
 
     v1 = 0;
-    if (data_02159eb4->mUnk_ac != 2) {
+    if (data_02159eb4->mState != 2) {
         return;
     }
     switch (a0->mUnk_28) {
@@ -576,23 +576,24 @@ void func_020ffab8(struct Unk020ffcb4 *a0) {
 }
 
 void func_020ffa70(struct Unk020ffcb4 *a0) {
-    if (data_02159eb4->mUnk_bc != 0xb) {
+    if (data_02159eb4->mPrevScene != 0xb) {
         return;
     }
     func_02102080(0x14, a0->mUnk_1c18, a0->mUnk_1c1a);
 }
 
 void func_020ff994(struct Unk020ffcb4 *a0) {
-    if (data_02159eb4->mUnk_bc == 0xb && func_02101ff4() == 0) {
+    if (data_02159eb4->mPrevScene == 0xb && func_02101ff4() == 0) {
         return;
     }
     func_020edc34();
     func_02101fd8();
     func_020ed2fc(0xe, "/item_detail_bg.NSCR", 3);
-    func_02103658(3, data_02159eb4->mUnk_1dec[2].mUnk_24.mUnk_10[3], 0, 0x800);
+    func_02103658(3, data_02159eb4->mLayers[2].mBgImage.mScreenMaps[3], 0, 0x800);
     a0->mUnk_1c = -0xff;
     a0->mUnk_24 = 1;
-    a0->mUnk_20 = func_020f1f90(0, 3, data_02159eb4->mUnk_1dec[2].mUnk_24.mUnk_10[3], 5, 0xa, 0x16, 8, 0xe0, 0, 0xe0);
+    a0->mUnk_20 =
+        func_020f1f90(0, 3, data_02159eb4->mLayers[2].mBgImage.mScreenMaps[3], 5, 0xa, 0x16, 8, 0xe0, 0, 0xe0);
 }
 
 void func_020ff950(struct Unk020ffcb4 *a0) {
@@ -606,14 +607,14 @@ void func_020ff950(struct Unk020ffcb4 *a0) {
 }
 
 void func_020ff908(void) {
-    struct Unk0215a028 *v1;
+    struct Console *v1;
 
     v1 = data_02159eb4;
-    if (v1->mUnk_b4 == 0xb) {
-        if (v1->mUnk_11160 == 0) {
-            v1->mUnk_4868 = 1;
+    if (v1->mNextScene == 0xb) {
+        if (v1->mFadeLevel == 0) {
+            v1->mLeaveDone = 1;
         }
     } else {
-        v1->mUnk_4868 = 1;
+        v1->mLeaveDone = 1;
     }
 }

@@ -17,7 +17,7 @@ struct Unk0210ac00;
 struct Unk0210b1a4;
 struct Unk0210b284;
 struct Unk0210b39c;
-struct Unk02145f98B;
+struct SceneHandlers;
 struct Unk02144f7cB;
 
 struct Unk0210a860 {
@@ -51,7 +51,7 @@ struct Unk0210b39c {
     /* c */ s32 mUnk_0c;
 };
 
-extern struct Unk02145f98B data_02147964;
+extern struct SceneHandlers data_02147964;
 extern s32 data_0214795c;
 extern s32 data_0215a030;
 extern s32 data_0215a034;

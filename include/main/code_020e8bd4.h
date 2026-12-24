@@ -7,7 +7,7 @@
 #include "code_020c2124.h"
 #include "code_020c1ce0.h"
 
-struct Unk020fbf44B;
+struct CellState;
 struct Unk020fbde0;
 struct Unk0203b934_108;
 struct Unk0207d42cB;
@@ -164,7 +164,7 @@ struct Unkov004_0216e3c0B {
     /* 3394 */ s32 mUnk_3394;
     /* 3398 */ s32 mUnk_3398;
     /* 339c */ s32 mUnk_339c;
-    /* 33a0 */ struct Unk02131b48 mUnk_33a0;
+    /* 33a0 */ struct ItemPickEntry mUnk_33a0;
     /* 33a8 */ s32 mUnk_33a8;
     /* 33ac */ s32 mUnk_33ac;
     /* 33b0 */ u8 mUnk_33b0[2][2][2];
@@ -191,7 +191,7 @@ struct Unkov004_0216e3c0B {
     /* 3410 */ struct Unkov004_0216e3c0D *mUnk_3410;
     /* 3414 */ struct Unkov004_0216e3c0D *mUnk_3414;
     /* 3418 */ struct Unkov004_0216e3c0D *mUnk_3418;
-    /* 341c */ struct Unk020fbf44B mUnk_341c[16];
+    /* 341c */ struct CellState mUnk_341c[16];
     /* 351c */ s32 pad_351c[2];
     /* 3524 */ s16 mUnk_3524;
     /* 3526 */ u8 pad_3526[0xe];

@@ -9,9 +9,9 @@
 struct Unk020ecc78;
 struct Unk0210759cZ;
 struct Unk021076a4;
-struct Unk02107b64;
-struct Unk02107f2c;
-struct Unk02145f98B;
+struct TouchButton;
+struct CellSlide;
+struct SceneHandlers;
 
 struct Unk0210759cZ {
     /* 0 */ s32 mUnk_00[1];
@@ -39,28 +39,28 @@ extern u16 data_02146fd0[];
 extern u16 *data_02146fdc[];
 extern u16 *data_02146fe8[];
 extern u16 data_02146ff4[];
-extern struct Unk02145f98B data_02147000;
+extern struct SceneHandlers data_02147000;
 
 void func_0210759c(struct Unk021076a4 *a0);
 void func_021076a4(struct Unk021076a4 *a0);
-void func_02108008(struct Unk02107f2c *a0, s32 a1, s32 a2);
+void func_02108008(struct CellSlide *a0, s32 a1, s32 a2);
 
-static inline void func_02107f2c_inline(struct Unk02107f2c *a0, s32 a1) {
+static inline void func_02107f2c_inline(struct CellSlide *a0, s32 a1) {
     s32 v3;
     s32 v5;
     s32 v2;
     s32 v4;
 
-    v2 = a0->mUnk_18;
-    v3 = a0->mUnk_0e;
+    v2 = a0->mHomeX;
+    v3 = a0->mFrameCount;
     v4 = v3 - a1;
-    v5 = a0->mUnk_1a;
-    func_02108008(a0, (s16) ((a0->mUnk_0a * v4 + v2 * a1) / v3 - v2), (s16) ((a0->mUnk_0c * v4 + v5 * a1) / v3 - v5));
+    v5 = a0->mHomeY;
+    func_02108008(a0, (s16) ((a0->mStartX * v4 + v2 * a1) / v3 - v2), (s16) ((a0->mStartY * v4 + v5 * a1) / v3 - v5));
 }
 
-static inline void func_02107f2c_inline2(struct Unk02107f2c *a0) {
-    if (!a0->mUnk_14) {
+static inline void func_02107f2c_inline2(struct CellSlide *a0) {
+    if (!a0->mState) {
         return;
     }
-    func_02107f2c_inline(a0, a0->mUnk_1c);
+    func_02107f2c_inline(a0, a0->mFrameIndex);
 }

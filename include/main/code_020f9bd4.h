@@ -5,9 +5,9 @@
 
 struct Unk020ecc60;
 struct Unk020f4f70;
-struct Unk02145f98B;
+struct SceneHandlers;
 
-extern struct Unk02145f98B data_02144eb0;
+extern struct SceneHandlers data_02144eb0;
 
 void func_020f9bd4(s32 a0);
 void func_020f9c6c(void);

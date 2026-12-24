@@ -96,7 +96,7 @@ s32 func_020d6654(void) {
     if ((data_02159e88->mUnk_04 & 1) != 0) {
         func_020db9a8();
     }
-    v7 = data_0214d5fc.mUnk_00 & 4;
+    v7 = gKeyState.mPressed & 4;
     if (v7 == 0) {
         return v7;
     }

@@ -66,5 +66,5 @@ void func_02121b44(void) {
 void func_02121b40(void) {}
 
 void func_02121b24(void) {
-    data_02159eb4->mUnk_4868 = 1;
+    data_02159eb4->mLeaveDone = 1;
 }

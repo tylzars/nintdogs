@@ -83,7 +83,7 @@ void func_020a4680(s32 a0, s32 a1) {
     v4 = func_01ffdb08((s16) v1->mUnk_1dd4);
     v2 = func_02024104(v4, ((struct Unk020a4704Z *) v3)->mUnk_68[a1]);
     func_020f1d00(0, a0 + 0x16);
-    func_020f1ba4(0, data_02159eb4->mUnk_1dec[2].mUnk_18, a0 + 0x16, a0 + 1, (void *) (v2 + 0x12));
+    func_020f1ba4(0, data_02159eb4->mLayers[2].mLabelLayout, a0 + 0x16, a0 + 1, (void *) (v2 + 0x12));
 }
 
 void func_020a42e4(struct Unk020a3e2c *a0) {
@@ -121,8 +121,8 @@ void func_020a42e4(struct Unk020a3e2c *a0) {
     func_021032f0(2, v6);
     func_020ed458(0x42, "/fs_trickList_bg.NCLR", "/fs_trickList_bg.NCGR", "/fs_trickList_mask_bg.NSCR",
                   "/fs_trickList_scroll_bg.NSCR");
-    data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_838 = 4;
-    data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 0;
+    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_838 = 4;
+    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_83c = 0;
     func_02102608(1, 1);
     func_02102608(0, 1);
     func_02102608(3, 1);
@@ -184,7 +184,7 @@ void func_020a42e4(struct Unk020a3e2c *a0) {
     func_020f9614(0);
 }
 
-struct Unk02145f98B data_0213e4f4 = {
+struct SceneHandlers data_0213e4f4 = {
     0,
     'st--',
     'TrcL',
@@ -226,15 +226,15 @@ void func_020a3e2c(struct Unk020a3e2c *a0) {
             if (data_02159e64->mUnk_a4 != 0) {
                 func_020d2c64(2, 0xf6f, 0, (s32(*)()) func_020a4704, 1);
             }
-            if (data_02159eb4->mUnk_48b8 == 1) {
+            if (data_02159eb4->mKeepPress == 1) {
                 a0->mUnk_94 = 3;
                 return;
             }
-            if (data_02159eb4->mUnk_4860 == 0) {
+            if (data_02159eb4->mSubTouchEnabled == 0) {
                 return;
             }
-            v4 = func_021027bc(2, data_0214d624.mUnk_00, data_0214d624.mUnk_01);
-            if ((data_0214d624.mUnk_02 & 2) == 0) {
+            v4 = func_021027bc(2, gTouchState.mX, gTouchState.mY);
+            if ((gTouchState.mFlags & 2) == 0) {
                 return;
             }
             a0->mUnk_8c = -1;
@@ -287,7 +287,7 @@ void func_020a3e2c(struct Unk020a3e2c *a0) {
             a0->mUnk_94 = 4;
             return;
         case 3:
-            if (data_02159eb4->mUnk_48bc != 1) {
+            if (data_02159eb4->mKeepPressDone != 1) {
                 return;
             }
             func_020f888c(*v2);
@@ -328,7 +328,7 @@ void func_020a3e2c(struct Unk020a3e2c *a0) {
             return;
         case 6:
             func_0209fea8(&a0->mUnk_00);
-            if (data_02159eb4->mUnk_48bc != 1) {
+            if (data_02159eb4->mKeepPressDone != 1) {
                 return;
             }
             func_020f888c(*v2);
@@ -365,12 +365,12 @@ void func_020a3d6c(void) {
 
 void func_020a3d38(void) {
     if (func_02003a34()) {
-        data_02159eb4->mUnk_4868 = 1;
+        data_02159eb4->mLeaveDone = 1;
     }
 }
 
-static inline struct Unk020a2428 *func_020a3cac_inline(struct Unk0215a028 *a0) {
-    return (struct Unk020a2428 *) a0->mUnk_c4;
+static inline struct Unk020a2428 *func_020a3cac_inline(struct Console *a0) {
+    return (struct Unk020a2428 *) a0->mSceneWork;
 }
 
 struct Unk020a3cacZ *func_020a3cac(s32 a0) {
@@ -478,8 +478,8 @@ s32 func_020a3b78(struct Unk020a2428 *a0, s32 a1) {
     return v1;
 }
 
-static inline struct Unk02102c34X *func_020a3908_inline(s32 a0) {
-    return &data_02159eb4->mUnk_1dec[a0];
+static inline struct CellLayer *func_020a3908_inline(s32 a0) {
+    return &data_02159eb4->mLayers[a0];
 }
 
 void func_020a3908(struct Unk020a2428 *a0) {
@@ -487,13 +487,13 @@ void func_020a3908(struct Unk020a2428 *a0) {
     Unk02085d14 *v1;
     struct Unk020fbde0 *v2;
     struct Unk02085ce8 *v3;
-    struct Unk02102c34X *v4;
+    struct CellLayer *v4;
     s32 i;
 
     v4 = func_020a3908_inline(2);
-    v1 = v4->mUnk_0c;
-    v2 = v4->mUnk_08;
-    v3 = (struct Unk02085ce8 *) v4->mUnk_18;
+    v1 = v4->mImages;
+    v2 = v4->mCellLayout;
+    v3 = (struct Unk02085ce8 *) v4->mLabelLayout;
     for (i = 0; i < v0->mUnk_04; i++) {
         struct Unk020cf098 *v6;
         s32 v5;

@@ -12,7 +12,7 @@ struct Unk02121e38_109;
 struct Unk02121e38_110;
 struct Unk02121e38_112;
 struct Unk02121e38X;
-struct Unk02145f98B;
+struct SceneHandlers;
 
 struct Unk02121e38X {
     /* 0 */ s32 mUnk_00;
@@ -23,7 +23,7 @@ struct Unk02121e38Z {
     /* 0000 */ s32 mUnk_00;
     /* 0004 */ s32 mUnk_04;
     /* 0008 */ s32 mUnk_08;
-    /* 000c */ struct Unk02107b64 mUnk_0c;
+    /* 000c */ struct TouchButton mUnk_0c;
     /* 0048 */ s32 mUnk_48;
     /* 004c */ u8 pad_4c[0x1cb4];
     /* 1d00 */ struct Unk02121e38X mUnk_1d00;
@@ -53,6 +53,6 @@ extern struct Unk02121e38_109 data_0214bab0;
 extern struct Unk02121e38_110 data_0214bab8;
 extern struct Unk02121e38_110 data_0214bac0;
 extern struct Unk02121e38_112 data_0214bac8;
-extern struct Unk02145f98B data_0214bad4;
+extern struct SceneHandlers data_0214bad4;
 
 void func_02121e38(struct Unk02121e38Z *a0);

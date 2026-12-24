@@ -88,11 +88,11 @@ void func_02108cf4(struct Unk02108d4c *a0) {
 void func_02108cf0(void) {}
 
 void func_02108cd8(void) {
-    data_0215a008->mUnk_198 = 1;
+    data_0215a008->mOpenDone = 1;
 }
 
 void func_02108cd4(void) {}
 
 void func_02108cbc(void) {
-    data_0215a008->mUnk_19c = 1;
+    data_0215a008->mCloseDone = 1;
 }

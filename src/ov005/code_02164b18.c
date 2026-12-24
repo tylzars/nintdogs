@@ -191,7 +191,7 @@ s32 func_ov005_02165308(struct ItemObject *a0, Vec3 *a1) {
     if (a0->mStatus.mState != 3) {
         return 0;
     }
-    if ((data_02159e94->mUnk_82.mUnk_02 & 1) != 0) {
+    if ((data_02159e94->mUnk_82.mFlags & 1) != 0) {
         v2 = a0->mStatus.mKind;
         if (v2 == 0x3f) {
             v3 = a0->mMotion.mRotation.mRows[2].z;
@@ -413,7 +413,7 @@ void func_ov005_02164d60(struct ItemObject *a0) {
         v12 = func_02028120(v9);
         a0->mMotion.mPos.y = ((s64) v11 * v12 + 0x800) >> 12;
     }
-    if ((data_02159e94->mUnk_82.mUnk_02 & 2) != 0) {
+    if ((data_02159e94->mUnk_82.mFlags & 2) != 0) {
         func_0208b9c8((struct SoundEmitter *) (&a0->mSound), 5);
     }
     if (func_ov005_0215eb94(v2) != 0) {

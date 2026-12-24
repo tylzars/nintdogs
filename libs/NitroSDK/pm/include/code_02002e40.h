@@ -12,7 +12,7 @@ struct Unk02002fe8Z;
 struct Unk02003250Z;
 struct Unk0207d42cB;
 struct Unk0207d42cC;
-struct Unk0214d5fc;
+struct KeyState;
 
 struct Unk02002e48 {
     /* 00 */ s32 mUnk_00;
@@ -54,23 +54,23 @@ struct Unk0207d42cB {
     /* 10 */ struct Unk0207d42cC mUnk_10;
 };
 
-struct Unk0214d5fc {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u16 mUnk_0a;
-    /* 0c */ u16 mUnk_0c;
-    /* 0e */ u16 mUnk_0e;
-    /* 10 */ u16 mUnk_10;
+struct KeyState {
+    /* 00 */ u16 mPressed;
+    /* 02 */ u16 mDown;
+    /* 04 */ u16 mReleased;
+    /* 06 */ u16 mRepeat;
+    /* 08 */ u16 mRepeatState;
+    /* 0a */ u16 mRepeatFrames;
+    /* 0c */ u16 mRepeatMask;
+    /* 0e */ u16 mRepeatDelay;
+    /* 10 */ u16 mRepeatInterval;
     /* 12 */ u16 mUnk_12;
     /* 14 */ u16 mUnk_14;
     /* 16 */ u8 pad_16[0x2];
     /* 18 */ s32 mUnk_18;
     /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
+    /* 20 */ s32 mRecording;
+    /* 24 */ s32 mReplaying;
 };
 
 s32 DC_StoreAll(void);
@@ -78,7 +78,7 @@ extern u8 data_02000000[];
 extern const u16 data_02124d10[];
 extern struct Unk02002e48 *data_0214cd58;
 extern struct Unk02002fe8Z data_0214cd5c;
-extern struct Unk0214d5fc data_0214d5fc;
+extern struct KeyState gKeyState;
 
 void *func_02002e40(struct Unk02002e48 *a0);
 void *func_02002e48(struct Unk02002e48 *a0);
@@ -153,44 +153,44 @@ struct Unk0207e314;
 struct Unk02085ce8;
 struct Unk0209d824;
 struct Unk020cbf5c;
-struct Unk020ed370;
+struct BgImage;
 struct Unk020edfdc;
 struct Unk020ee564;
-struct Unk020eeac4;
-struct Unk020eeac4B;
+struct DateHour;
+struct DateTime;
 struct Unk020f1e64;
-struct Unk020f1f90;
+struct BgTextBoxData;
 struct Unk020f240cW;
 struct Unk020f240cY;
-struct Unk020f48ecZ;
+struct KeepState;
 struct Unk020f8ca0;
 struct Unk020f8f04B;
 struct Unk020f931c;
 struct Unk020f94a4;
 struct Unk020fbcb0;
-struct Unk020fbf44B;
-struct Unk020fc3f4;
+struct CellState;
+struct Clock3d;
 struct Unk020fd6e4;
 struct Unk020fdfd4;
 struct Unk020ff1b4Y;
-struct Unk020ff2b4;
-struct Unk021482b8B;
-struct Unk02101df8;
+struct ArchiveSlot;
+struct ItemEntry;
+struct CircleWipe;
 struct Unk02104164;
-struct Unk0210759c;
-struct Unk02107b64;
-struct Unk02107f2c;
+struct ClockState;
+struct TouchButton;
+struct CellSlide;
 struct Unk0211e344B;
 struct Unk02140fe8;
 struct Unk02144f7cB;
 struct Unk02073888B;
-struct Unk02145f98B;
+struct SceneHandlers;
 struct Unk0214cf5cB;
 struct Unk0214d758;
 struct Unk02159eb4;
-struct Unk02159eb8;
-struct Unk0215a008;
-struct Unk0215a028;
+struct TextBoxPool;
+struct PanelState;
+struct Console;
 
 struct Unk02003798 {
     /* 00 */ s32 mUnk_00;
@@ -348,22 +348,22 @@ struct Unk020cbf5c {
     /* 35c */ s32 mUnk_35c;
 };
 
-struct Unk020ed370 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ void *mUnk_08;
-    /* 0c */ struct Unk02073888B *mUnk_0c;
-    /* 10 */ u16 *mUnk_10[4];
+struct BgImage {
+    /* 00 */ s32 mTransferPending;
+    /* 04 */ s32 mCharSize;
+    /* 08 */ void *mChars;
+    /* 0c */ struct Unk02073888B *mPalette;
+    /* 10 */ u16 *mScreenMaps[4];
     /* 20 */ s32 mUnk_20;
 };
 
-struct Unk020fbf44B {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s16 mUnk_04;
-    /* 6 */ s16 mUnk_06;
-    /* 8 */ s16 mUnk_08;
-    /* a */ s16 mUnk_0a;
-    /* c */ s16 mUnk_0c;
+struct CellState {
+    /* 0 */ s32 mVisible;
+    /* 4 */ s16 mPriority;
+    /* 6 */ s16 mOffsetX;
+    /* 8 */ s16 mOffsetY;
+    /* a */ s16 mShiftX;
+    /* c */ s16 mShiftY;
     /* e */ u8 pad_0e[0x2];
 };
 
@@ -375,15 +375,15 @@ struct Unk020ee564 {
     /* 10 */ s32 mUnk_10;
 };
 
-struct Unk020ff5e8Y {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ void *mUnk_04;
+struct IconSlot {
+    /* 00 */ s32 mTransferPending;
+    /* 04 */ void *mChars;
     /* 08 */ NNSG2dBinaryFileHeader *mUnk_08;
     /* 0c */ Unk02085d14 *mUnk_0c;
-    /* 10 */ void *mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
+    /* 10 */ void *mPalette;
+    /* 14 */ s32 mCharSize;
+    /* 18 */ s32 mCharIndex;
+    /* 1c */ s32 mPaletteIndex;
 };
 
 struct Unk02104164 {
@@ -396,32 +396,32 @@ struct Unk02104164 {
     /* 18 */ struct Unk02085ce8 *mUnk_18;
     /* 1c */ s32 mUnk_1c;
     /* 20 */ u8 pad_20[0x4];
-    /* 24 */ struct Unk020ed370 mUnk_24;
+    /* 24 */ struct BgImage mUnk_24;
 };
 
-struct Unk020eeac4 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ s32 mUnk_0c;
+struct DateHour {
+    /* 0 */ s32 mYear;
+    /* 4 */ s32 mMonth;
+    /* 8 */ s32 mDay;
+    /* c */ s32 mHour;
 };
 
-struct Unk020eeac4B {
-    /* 00 */ struct Unk020eeac4 mUnk_00;
-    /* 10 */ s32 mUnk_10;
+struct DateTime {
+    /* 00 */ struct DateHour mDateHour;
+    /* 10 */ s32 mMinute;
 };
 
-struct Unk020f1f90 {
-    /* 000 */ s32 mUnk_00;
-    /* 004 */ u16 *mUnk_04;
-    /* 008 */ u16 mUnk_08;
-    /* 00a */ u16 mUnk_0a;
+struct BgTextBoxData {
+    /* 000 */ s32 mKey;
+    /* 004 */ u16 *mScreenMap;
+    /* 008 */ u16 mMapX;
+    /* 00a */ u16 mMapY;
     /* 00c */ s32 mUnk_0c;
     /* 010 */ u8 pad_10[0xc];
-    /* 01c */ u16 mUnk_1c;
-    /* 01e */ u16 mUnk_1e;
-    /* 020 */ s32 mUnk_20;
-    /* 024 */ u16 mUnk_24;
+    /* 01c */ u16 mTileStart;
+    /* 01e */ u16 mPalette;
+    /* 020 */ s32 mBgUploadPending;
+    /* 024 */ u16 mCharIndex;
     /* 026 */ u8 pad_26[0x16e];
     /* 194 */ s32 mUnk_194;
     /* 198 */ u8 pad_198[0x4];
@@ -450,91 +450,91 @@ struct Unk020f1e64 {
     /* 10 */ u8 *mUnk_10;
     /* 14 */ s32 mUnk_14;
     union {
-        /* 18 */ struct Unk020f1f90 mUnk_18;
+        /* 18 */ struct BgTextBoxData mUnk_18;
         /* 18 */ struct Unk020f240cW mUnk_18B;
     };
 };
 
-struct Unk02107b64 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u16 mUnk_04;
+struct TouchButton {
+    /* 00 */ s32 mLayer;
+    /* 04 */ u16 mCell;
     /* 06 */ u8 pad_06[0x2];
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ u16 mUnk_0c;
-    /* 0e */ u16 mUnk_0e;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s16 mUnk_14;
-    /* 16 */ s16 mUnk_16;
-    /* 18 */ s16 mUnk_18;
-    /* 1a */ s16 mUnk_1a;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s16 mUnk_20;
-    /* 22 */ u16 mUnk_22;
-    /* 24 */ u16 mUnk_24;
+    /* 08 */ s32 mChangesPalette;
+    /* 0c */ u16 mPalette;
+    /* 0e */ u16 mPressedPalette;
+    /* 10 */ s32 mMoves;
+    /* 14 */ s16 mMoveX;
+    /* 16 */ s16 mMoveY;
+    /* 18 */ s16 mPressFrameCount;
+    /* 1a */ s16 mReleaseFrameCount;
+    /* 1c */ s32 mState;
+    /* 20 */ s16 mTimer;
+    /* 22 */ u16 mTouchX;
+    /* 24 */ u16 mTouchY;
     /* 26 */ u8 pad_26[0x2];
-    /* 28 */ void (*mUnk_28)();
-    /* 2c */ void (*mUnk_2c)();
-    /* 30 */ void (*mUnk_30)();
-    /* 34 */ void (*mUnk_34)();
-    /* 38 */ void (*mUnk_38)();
+    /* 28 */ void (*mPressCallback)();
+    /* 2c */ void (*mReleaseCallback)();
+    /* 30 */ void (*mDoneCallback)();
+    /* 34 */ void (*mHideCallback)();
+    /* 38 */ void (*mShowCallback)();
 };
 
-struct Unk02107f2c {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u16 *mUnk_04;
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ s16 mUnk_0a;
-    /* 0c */ s16 mUnk_0c;
-    /* 0e */ u16 mUnk_0e;
-    /* 10 */ u16 mUnk_10;
+struct CellSlide {
+    /* 00 */ s32 mLayer;
+    /* 04 */ u16 *mCells;
+    /* 08 */ u16 mAnchorCell;
+    /* 0a */ s16 mStartX;
+    /* 0c */ s16 mStartY;
+    /* 0e */ u16 mFrameCount;
+    /* 10 */ u16 mDelayFrameCount;
     /* 12 */ u8 pad_12[0x2];
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s16 mUnk_18;
-    /* 1a */ s16 mUnk_1a;
-    /* 1c */ u16 mUnk_1c;
-    /* 1e */ u16 mUnk_1e;
+    /* 14 */ s32 mState;
+    /* 18 */ s16 mHomeX;
+    /* 1a */ s16 mHomeY;
+    /* 1c */ u16 mFrameIndex;
+    /* 1e */ u16 mDelayTimer;
 };
 
-struct Unk020f48ecZ {
-    /* 000 */ s32 mUnk_00;
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ s32 mUnk_0c;
+struct KeepState {
+    /* 000 */ s32 mEnabled;
+    /* 004 */ s32 mTouchEnabled;
+    /* 008 */ s32 mBackButtonBlocked;
+    /* 00c */ s32 mOtherButtonsHidden;
     /* 010 */ s32 mUnk_10;
-    /* 014 */ s32 mUnk_14;
-    /* 018 */ s32 mUnk_18;
-    /* 01c */ s32 mUnk_1c;
+    /* 014 */ s32 mTouchOnMain;
+    /* 018 */ s32 mPrevTouchOnMain;
+    /* 01c */ s32 mTouchOnMainChanged;
     /* 020 */ u8 pad_20[0x28];
     /* 048 */ s32 mUnk_48;
     /* 04c */ s16 mUnk_4c;
     /* 04e */ u8 pad_4e[0x2];
-    /* 050 */ s32 mUnk_50;
-    /* 054 */ s32 mUnk_54;
-    /* 058 */ s32 mUnk_58;
+    /* 050 */ s32 mItemIconVisible;
+    /* 054 */ s32 mPrevItemIconVisible;
+    /* 058 */ s32 mItemIconPending;
     /* 05c */ s32 mUnk_5c;
     /* 060 */ s32 mUnk_60;
-    /* 064 */ s32 mUnk_64;
-    /* 068 */ s32 mUnk_68;
-    /* 06c */ struct Unk02107b64 mUnk_6c;
-    /* 0a8 */ struct Unk02107b64 mUnk_a8;
-    /* 0e4 */ struct Unk02107b64 mUnk_e4;
-    /* 120 */ struct Unk02107b64 mUnk_120;
-    /* 15c */ struct Unk02107b64 mUnk_15c;
-    /* 198 */ struct Unk02107f2c mUnk_198;
-    /* 1b8 */ struct Unk02107f2c mUnk_1b8;
-    /* 1d8 */ struct Unk02107f2c mUnk_1d8;
-    /* 1f8 */ struct Unk02107f2c mUnk_1f8;
-    /* 218 */ s32 mUnk_218;
-    /* 21c */ s32 mUnk_21c;
-    /* 220 */ s32 mUnk_220;
-    /* 224 */ s32 mUnk_224;
-    /* 228 */ u16 mUnk_228;
+    /* 064 */ s32 mBackButtonVisible;
+    /* 068 */ s32 mUseAltBackButton;
+    /* 06c */ struct TouchButton mSubBackButton;
+    /* 0a8 */ struct TouchButton mMainBackButton;
+    /* 0e4 */ struct TouchButton mUnk_e4;
+    /* 120 */ struct TouchButton mUnk_120;
+    /* 15c */ struct TouchButton mUnk_15c;
+    /* 198 */ struct CellSlide mSubBackSlide;
+    /* 1b8 */ struct CellSlide mMainBackSlide;
+    /* 1d8 */ struct CellSlide mUnk_1d8;
+    /* 1f8 */ struct CellSlide mUnk_1f8;
+    /* 218 */ s32 mBlinkKind;
+    /* 21c */ s32 mBlinkFrames;
+    /* 220 */ s32 mBlinkEnabled;
+    /* 224 */ s32 mBlinkLayer;
+    /* 228 */ u16 mBlinkCell;
     /* 22a */ u8 pad_22a[0x2];
 };
 
 struct Unk020f87f4X {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s16 mUnk_04;
+    /* 0 */ s32 mEnabled;
+    /* 4 */ s16 mDogIndex;
 };
 
 struct Unk020f94a4 {
@@ -570,21 +570,21 @@ struct Unk020f931c {
     /* 8 */ s32 mUnk_08;
 };
 
-struct Unk021482b8B {
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ s16 mUnk_02;
-    /* 04 */ s16 mUnk_04;
+struct ItemEntry {
+    /* 00 */ s16 mKind;
+    /* 02 */ s16 mId;
+    /* 04 */ s16 mCategory;
     /* 06 */ u16 mUnk_06;
     /* 08 */ char *mUnk_08;
-    /* 0c */ u16 mUnk_0c;
+    /* 0c */ u16 mCount;
     /* 0e */ u16 mUnk_0e;
-    /* 10 */ u16 mUnk_10;
-    /* 12 */ u8 mUnk_12;
-    /* 13 */ s8 mUnk_13;
-    /* 14 */ u16 mUnk_14;
-    /* 16 */ s16 mUnk_16;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
+    /* 10 */ u16 mModelId;
+    /* 12 */ u8 mViewDistance;
+    /* 13 */ s8 mViewModelY;
+    /* 14 */ u16 mShopBits;
+    /* 16 */ s16 mPriceRate;
+    /* 18 */ s32 mPrice;
+    /* 1c */ s32 mSellPrice;
 };
 
 struct Unk020fbcb0 {
@@ -592,37 +592,37 @@ struct Unk020fbcb0 {
     /* 4 */ s32 mUnk_04;
 };
 
-struct Unk020fc3f4 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ void *mUnk_04;
-    /* 8 */ Unk02085d14 *mUnk_08;
-    /* c */ NNSG2dBinaryFileHeader *mUnk_0c;
+struct Clock3d {
+    /* 0 */ s32 mClockId;
+    /* 4 */ void *mCellLayout;
+    /* 8 */ Unk02085d14 *mImages;
+    /* c */ NNSG2dBinaryFileHeader *mPalette;
 };
 
-struct Unk020ff2b4 {
-    /* 0 */ s32 mUnk_00;
+struct ArchiveSlot {
+    /* 0 */ s32 mId;
     /* 4 */ s32 mUnk_04;
-    /* 8 */ char *mUnk_08;
-    /* c */ FSArchive *mUnk_0c;
+    /* 8 */ char *mMountName;
+    /* c */ FSArchive *mArchive;
 };
 
-struct Unk02101df8 {
-    /* 0000 */ s32 mUnk_00;
-    /* 0004 */ s32 mUnk_04;
-    /* 0008 */ s16 mUnk_08;
-    /* 000a */ s16 mUnk_0a;
-    /* 000c */ s16 mUnk_0c;
+struct CircleWipe {
+    /* 0000 */ s32 mKind;
+    /* 0004 */ s32 mRequest;
+    /* 0008 */ s16 mFrameCount;
+    /* 000a */ s16 mCenterX;
+    /* 000c */ s16 mCenterY;
     /* 000e */ u8 pad_0e[0x6];
-    /* 0014 */ u16 mUnk_14[0x400];
+    /* 0014 */ u16 mScreenMap[0x400];
     /* 0814 */ u8 pad_814[0x4];
-    /* 0818 */ u8 mUnk_818[0x4004];
-    /* 481c */ u8 mUnk_481c[0x4];
+    /* 0818 */ u8 mChars[0x4004];
+    /* 481c */ u8 mPalette[0x4];
 };
 
-struct Unk0210759c {
-    /* 00 */ struct Unk020eeac4B mUnk_00;
-    /* 14 */ struct Unk020eeac4B mUnk_14;
-    /* 28 */ s32 mUnk_28;
+struct ClockState {
+    /* 00 */ struct DateTime mNow;
+    /* 14 */ struct DateTime mPrev;
+    /* 28 */ s32 mChanged;
 };
 
 struct Unk02140fe8 {
@@ -636,20 +636,20 @@ struct Unk02140fe8 {
     /* 18 */ char *mUnk_18;
 };
 
-struct Unk02145f98B {
+struct SceneHandlers {
     /* 00 */ u32 mUnk_00;
     /* 04 */ u32 mUnk_04;
     /* 08 */ u32 mUnk_08;
-    /* 0c */ s32 (*mUnk_0c)();
-    /* 10 */ s32 (*mUnk_10)();
-    /* 14 */ s32 (*mUnk_14)();
-    /* 18 */ s32 (*mUnk_18)();
-    /* 1c */ s32 (*mUnk_1c)();
-    /* 20 */ s32 (*mUnk_20)();
-    /* 24 */ s32 (*mUnk_24)();
-    /* 28 */ s32 (*mUnk_28)();
-    /* 2c */ s32 (*mUnk_2c)();
-    /* 30 */ s32 (*mUnk_30)();
+    /* 0c */ s32 (*mInit)();
+    /* 10 */ s32 (*mUpdate)();
+    /* 14 */ s32 (*mSetupMain)();
+    /* 18 */ s32 (*mUpdateMain)();
+    /* 1c */ s32 (*mBeforeTransfer)();
+    /* 20 */ s32 (*mAfterTransfer)();
+    /* 24 */ s32 (*mSetupEnter)();
+    /* 28 */ s32 (*mUpdateEnter)();
+    /* 2c */ s32 (*mSetupLeave)();
+    /* 30 */ s32 (*mUpdateLeave)();
 };
 
 struct Unk0214d758 {
@@ -672,31 +672,31 @@ struct Unk0214d758 {
 };
 
 struct Unk02159eb4 {
-    /* 000 */ struct Unk0215a028 *mUnk_00;
+    /* 000 */ struct Console *mUnk_00;
     /* 004 */ u8 pad_04[0x82c];
     /* 830 */ u8 *mUnk_830;
     /* 834 */ u8 pad_834[0x4];
     /* 838 */ s32 mUnk_838;
     /* 83c */ s32 mUnk_83c;
-    /* 840 */ struct Unk02101df8 mUnk_840;
+    /* 840 */ struct CircleWipe mUnk_840;
 };
 
-struct Unk02159eb8 {
-    /* 0000 */ s16 mUnk_00;
+struct TextBoxPool {
+    /* 0000 */ s16 mObjCount;
     /* 0002 */ u8 pad_02[0x2];
-    /* 0004 */ struct Unk020f1e64 mUnk_04;
+    /* 0004 */ struct Unk020f1e64 mBoxes;
     /* 01bc */ u8 pad_1bc[0x278c];
-    /* 2948 */ u8 mUnk_2948[1];
+    /* 2948 */ u8 mCharBuffer[1];
     /* 2949 */ u8 pad_2949[0x41cf];
     /* 6b18 */ struct Unk02159eb4 mUnk_6b18;
 };
 
-struct Unk0215a008 {
-    /* 000 */ s32 mUnk_00;
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ struct Unk02144f7cB *mUnk_0c;
-    /* 010 */ struct Unk020fbcb0 mUnk_10;
+struct PanelState {
+    /* 000 */ s32 mPanelId;
+    /* 004 */ s32 mNextPanelId;
+    /* 008 */ s32 mState;
+    /* 00c */ struct Unk02144f7cB *mHandlers;
+    /* 010 */ struct Unk020fbcb0 mWork;
     /* 018 */ u8 pad_18[0x4];
     /* 01c */ s32 mUnk_1c;
     /* 020 */ u8 pad_20[0x28];
@@ -709,24 +709,24 @@ struct Unk0215a008 {
     /* 160 */ struct Unk020f8f04B mUnk_160;
     /* 184 */ struct Unk020f8ca0 mUnk_184;
     /* 194 */ u8 pad_194[0x4];
-    /* 198 */ s32 mUnk_198;
-    /* 19c */ s32 mUnk_19c;
+    /* 198 */ s32 mOpenDone;
+    /* 19c */ s32 mCloseDone;
 };
 
-struct Unk02102c34X {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ struct RectTable *mUnk_04;
-    /* 08 */ struct Unk020fbde0 *mUnk_08;
-    /* 0c */ Unk02085d14 *mUnk_0c;
-    /* 10 */ struct Unk02073888B *mUnk_10;
-    /* 14 */ void *mUnk_14;
-    /* 18 */ struct Unk02085ce8 *mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ u16 mUnk_20;
-    /* 22 */ u16 mUnk_22;
-    /* 24 */ struct Unk020ed370 mUnk_24;
-    /* 48 */ struct Unk020ff5e8Y mUnk_48[0x12];
-    /* 288 */ struct Unk020cb9f8 *mUnk_288[3];
+struct CellLayer {
+    /* 00 */ s32 mTransferPending;
+    /* 04 */ struct RectTable *mRects;
+    /* 08 */ struct Unk020fbde0 *mCellLayout;
+    /* 0c */ Unk02085d14 *mImages;
+    /* 10 */ struct Unk02073888B *mPalette;
+    /* 14 */ void *mChars;
+    /* 18 */ struct Unk02085ce8 *mLabelLayout;
+    /* 1c */ s32 mCharSize;
+    /* 20 */ u16 mCellCount;
+    /* 22 */ u16 mImageCount;
+    /* 24 */ struct BgImage mBgImage;
+    /* 48 */ struct IconSlot mIcons[0x12];
+    /* 288 */ struct Unk020cb9f8 *mMessages[3];
 };
 
 struct Unk020edfdc {
@@ -735,124 +735,124 @@ struct Unk020edfdc {
     /* 008 */ s32 mUnk_08;
     /* 00c */ void *mUnk_0c;
     /* 010 */ u8 pad_10[0x14];
-    /* 024 */ struct Unk020ed370 mUnk_24;
+    /* 024 */ struct BgImage mUnk_24;
     /* 048 */ u8 pad_48[0x24c];
     /* 294 */ struct Unk020ee564 mUnk_294;
     /* 2a8 */ u8 pad_2a8[0x34];
-    /* 2dc */ struct Unk020ff5e8Y mUnk_2dc;
+    /* 2dc */ struct IconSlot mUnk_2dc;
     /* 2fc */ u8 pad_2fc[0x22c];
     /* 528 */ struct Unk02104164 mUnk_528;
-    /* 570 */ struct Unk020ff5e8Y mUnk_570;
+    /* 570 */ struct IconSlot mUnk_570;
     /* 590 */ u8 pad_590[0x22c];
-    /* 7bc */ struct Unk02102c34X mUnk_7bc;
+    /* 7bc */ struct CellLayer mUnk_7bc;
 };
 
-struct Unk0215a028 {
-    /* 00000 */ s32 mUnk_00;
-    /* 00004 */ NNSFndHeapHandle mUnk_04;
-    /* 00008 */ struct Unk020ff2b4 mUnk_08;
+struct Console {
+    /* 00000 */ s32 mHeapStateRecorded;
+    /* 00004 */ NNSFndHeapHandle mHeap;
+    /* 00008 */ struct ArchiveSlot mArchives;
     /* 00018 */ u8 pad_18[0x90];
-    /* 000a8 */ s32 mUnk_a8;
-    /* 000ac */ s32 mUnk_ac;
+    /* 000a8 */ s32 mMode;
+    /* 000ac */ s32 mState;
     /* 000b0 */ s32 mUnk_b0;
-    /* 000b4 */ s32 mUnk_b4;
-    /* 000b8 */ s32 mUnk_b8;
-    /* 000bc */ s32 mUnk_bc;
-    /* 000c0 */ struct Unk02145f98B *mUnk_c0;
-    /* 000c4 */ u32 mUnk_c4[0x706];
+    /* 000b4 */ s32 mNextScene;
+    /* 000b8 */ s32 mScene;
+    /* 000bc */ s32 mPrevScene;
+    /* 000c0 */ struct SceneHandlers *mHandlers;
+    /* 000c4 */ u32 mSceneWork[0x706];
     /* 01cdc */ u8 pad_1cdc[0x4];
     /* 01ce0 */ s32 mUnk_1ce0;
     /* 01ce4 */ u8 pad_1ce4[0x8];
-    /* 01cec */ s32 mUnk_1cec;
-    /* 01cf0 */ s32 mUnk_1cf0;
-    /* 01cf4 */ u16 mUnk_1cf4;
+    /* 01cec */ s32 mItemListCategory;
+    /* 01cf0 */ s32 mItemListMode;
+    /* 01cf4 */ u16 mItemListStartItemId;
     /* 01cf6 */ u8 pad_1cf6[0x16];
-    /* 01d0c */ struct Unk020f9f54 mUnk_1d0c;
-    /* 01d20 */ struct Unk020f94a4 mUnk_1d20;
+    /* 01d0c */ struct Unk020f9f54 mScriptData;
+    /* 01d20 */ struct Unk020f94a4 mKeyboardSettings;
     /* 01d30 */ s32 mUnk_1d30;
     /* 01d34 */ u8 pad_1d34[0x10];
-    /* 01d44 */ u16 mUnk_1d44;
+    /* 01d44 */ u16 mAccessoryFocusItemId;
     /* 01d46 */ u8 pad_1d46[0x2];
-    /* 01d48 */ struct Unk020f87f4X mUnk_1d48;
+    /* 01d48 */ struct Unk020f87f4X mDogSelectPick;
     /* 01d50 */ u8 pad_1d50[0x4];
     /* 01d54 */ s32 mUnk_1d54;
     /* 01d58 */ u8 pad_1d58[0x4];
     /* 01d5c */ s32 mUnk_1d5c;
     /* 01d60 */ u8 pad_1d60[0xc];
-    /* 01d6c */ u16 mUnk_1d6c;
+    /* 01d6c */ u16 mFriendIndex;
     /* 01d6e */ u8 pad_1d6e[0x2];
-    /* 01d70 */ s32 mUnk_1d70;
+    /* 01d70 */ s32 mCompeChoice;
     /* 01d74 */ u8 pad_1d74[0xc];
-    /* 01d80 */ s32 mUnk_1d80;
-    /* 01d84 */ struct Unk0209d824 mUnk_1d84;
+    /* 01d80 */ s32 mHomeChoice;
+    /* 01d84 */ struct Unk0209d824 mShopParams;
     /* 01d90 */ u8 pad_1d90[0x4];
-    /* 01d94 */ s32 mUnk_1d94;
+    /* 01d94 */ s32 mPriceRollRequested;
     /* 01d98 */ u8 pad_1d98[0x4];
-    /* 01d9c */ s32 mUnk_1d9c;
+    /* 01d9c */ s32 mExitRequested;
     /* 01da0 */ u8 pad_1da0[0x4];
-    /* 01da4 */ s32 mUnk_1da4;
+    /* 01da4 */ s32 mSingleItem;
     /* 01da8 */ u8 pad_1da8[0x4];
     /* 01dac */ s16 mUnk_1dac;
     /* 01dae */ u8 pad_1dae[0x16];
     /* 01dc4 */ s32 mUnk_1dc4;
-    /* 01dc8 */ s32 mUnk_1dc8;
+    /* 01dc8 */ s32 mDogInfoDogIndex;
     /* 01dcc */ u8 pad_1dcc[0x4];
-    /* 01dd0 */ s32 mUnk_1dd0;
-    /* 01dd4 */ s32 mUnk_1dd4;
+    /* 01dd0 */ s32 mDogReportDogIndex;
+    /* 01dd4 */ s32 mTrickListDogIndex;
     /* 01dd8 */ u8 pad_1dd8[0xc];
-    /* 01de4 */ struct Unk02006cb4 *mUnk_1de4;
-    /* 01de8 */ struct Unk02006cb4 *mUnk_1de8;
-    /* 01dec */ struct Unk02102c34X mUnk_1dec[4];
-    /* 0283c */ struct Unk020fbf44B mUnk_283c[4][0x80];
+    /* 01de4 */ struct Unk02006cb4 *mMainOamBuffer;
+    /* 01de8 */ struct Unk02006cb4 *mSubOamBuffer;
+    /* 01dec */ struct CellLayer mLayers[4];
+    /* 0283c */ struct CellState mCellStates[4][0x80];
     /* 0483c */ u32 mUnk_483c;
     /* 04840 */ u32 mUnk_4840;
     /* 04844 */ u32 mUnk_4844;
     /* 04848 */ u32 mUnk_4848;
-    /* 0484c */ s64 mUnk_484c;
-    /* 04854 */ s32 mUnk_4854;
-    /* 04858 */ s32 mUnk_4858;
-    /* 0485c */ s32 mUnk_485c;
-    /* 04860 */ s32 mUnk_4860;
+    /* 0484c */ s64 mLastTick;
+    /* 04854 */ s32 mElapsedTime;
+    /* 04858 */ s32 mTouchBlocked;
+    /* 0485c */ s32 mMainTouchEnabled;
+    /* 04860 */ s32 mSubTouchEnabled;
     /* 04864 */ s32 mUnk_4864;
-    /* 04868 */ s32 mUnk_4868;
-    /* 0486c */ s32 mUnk_486c;
-    /* 04870 */ s32 mUnk_4870;
-    /* 04874 */ s32 mUnk_4874;
-    /* 04878 */ s32 mUnk_4878;
-    /* 0487c */ s32 mUnk_487c;
-    /* 04880 */ s32 mUnk_4880;
-    /* 04884 */ s32 mUnk_4884;
+    /* 04868 */ s32 mLeaveDone;
+    /* 0486c */ s32 mActionRequested;
+    /* 04870 */ s32 mTransferMask;
+    /* 04874 */ s32 mTransferAddPending;
+    /* 04878 */ s32 mTransferAddMask;
+    /* 0487c */ s32 mSetupEnterPending;
+    /* 04880 */ s32 mSetupMainPending;
+    /* 04884 */ s32 mSetupLeavePending;
     /* 04888 */ s32 mUnk_4888;
     /* 0488c */ s32 mUnk_488c;
-    /* 04890 */ s32 mUnk_4890;
-    /* 04894 */ s32 mUnk_4894;
-    /* 04898 */ s32 mUnk_4898;
+    /* 04890 */ s32 mCursorX;
+    /* 04894 */ s32 mCursorY;
+    /* 04898 */ s32 mCursorVisible;
     /* 0489c */ u8 pad_489c[0x14];
     /* 048b0 */ s32 mUnk_48b0;
-    /* 048b4 */ s16 mUnk_48b4;
-    /* 048b6 */ s16 mUnk_48b6;
-    /* 048b8 */ s32 mUnk_48b8;
-    /* 048bc */ s32 mUnk_48bc;
-    /* 048c0 */ s32 mUnk_48c0;
-    /* 048c4 */ s32 mUnk_48c4;
-    /* 048c8 */ u16 mUnk_48c8[0x200];
-    /* 04cc8 */ struct Unk020cbf5c mUnk_4cc8;
-    /* 05028 */ struct Unk020f48ecZ mUnk_5028;
-    /* 05254 */ struct Unk0215a008 mUnk_5254;
-    /* 053f4 */ struct Unk0210759c mUnk_53f4;
+    /* 048b4 */ s16 mItemKind;
+    /* 048b6 */ s16 mItemId;
+    /* 048b8 */ s32 mKeepPress;
+    /* 048bc */ s32 mKeepPressDone;
+    /* 048c0 */ s32 mMainMenuChoice;
+    /* 048c4 */ s32 mMapChoice;
+    /* 048c8 */ u16 mTextBuffer[0x200];
+    /* 04cc8 */ struct Unk020cbf5c mMessageWindow;
+    /* 05028 */ struct KeepState mKeep;
+    /* 05254 */ struct PanelState mPanel;
+    /* 053f4 */ struct ClockState mClock;
     /* 05420 */ u8 pad_5420[0xc8];
-    /* 054e8 */ struct Unk02159eb8 mUnk_54e8;
+    /* 054e8 */ struct TextBoxPool mTextBoxPool;
     /* 11060 */ u8 pad_11060[0xdc];
-    /* 1113c */ struct Unk020fc3f4 mUnk_1113c;
+    /* 1113c */ struct Clock3d mClock3d;
     /* 1114c */ u16 mUnk_1114c;
     /* 1114e */ u8 pad_1114e[0x2];
     /* 11150 */ s32 mUnk_11150;
     /* 11154 */ u16 mUnk_11154;
     /* 11156 */ u8 pad_11156[0x2];
-    /* 11158 */ s32 mUnk_11158;
-    /* 1115c */ s32 mUnk_1115c;
-    /* 11160 */ u16 mUnk_11160;
-    /* 11162 */ u16 mUnk_11162;
+    /* 11158 */ s32 mMoney;
+    /* 1115c */ s32 mFadeEnabled;
+    /* 11160 */ u16 mFadeLevel;
+    /* 11162 */ u16 mFadePerFrame;
     /* 11164 */ u8 mUnk_11164;
     /* 11165 */ u8 pad_11165[0x3];
     /* 11168 */ s32 mUnk_11168;
@@ -877,13 +877,13 @@ struct Unk02005e08;
 struct Unk020062a4Z;
 struct Unk0200657c;
 struct Unk020067c8;
-struct Unk0214d624;
+struct TouchState;
 struct Unk0214d628B;
 
-struct Unk0214d624 {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 mUnk_01;
-    /* 2 */ u16 mUnk_02;
+struct TouchState {
+    /* 0 */ u8 mX;
+    /* 1 */ u8 mY;
+    /* 2 */ u16 mFlags;
 };
 
 struct Unk0200658cZ {
@@ -983,5 +983,5 @@ extern u16 data_0214cfe0[];
 extern NNSG2dPaletteData *data_0214cf58;
 extern struct Unk0214cf5cB *data_0214cf5c;
 extern struct Unk020062a4Z data_0214d5e0;
-extern struct Unk0214d624 data_0214d624;
+extern struct TouchState gTouchState;
 extern struct Unk0214d628B *data_0214d628;

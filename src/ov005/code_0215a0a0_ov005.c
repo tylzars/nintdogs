@@ -37,7 +37,7 @@ void func_ov005_0215ab98(struct DogObject *a0, Vec3 *a1, s32 a2) {
     Vec3 b12;
 
     v1 = data_02159e94;
-    if ((v1->mUnk_82.mUnk_02 & 1) != 0) {
+    if ((v1->mUnk_82.mFlags & 1) != 0) {
         if (func_ov005_0215ab98_inline(v1->mUnk_94) + func_ov005_0215ab98_inline(v1->mUnk_98) > 0xa) {
             func_02027ed0(a0, 5, 0x1e);
         } else {
@@ -59,14 +59,14 @@ void func_ov005_0215ab98(struct DogObject *a0, Vec3 *a1, s32 a2) {
     a0->mUnk_488 = a0->mUnk_488 + 1;
     v13 = a0->mCounters.mUnk_1c;
     if (v13 > 0x14) {
-        if ((data_02159e94->mUnk_82.mUnk_02 & 1) != 0) {
+        if ((data_02159e94->mUnk_82.mFlags & 1) != 0) {
             func_0203e5e8(a0, 0x43d);
             return;
         }
         func_0203e5e8(a0, 0x440);
         return;
     }
-    if ((data_02159e94->mUnk_82.mUnk_02 & 2) == 0 && v13 <= 1) {
+    if ((data_02159e94->mUnk_82.mFlags & 2) == 0 && v13 <= 1) {
         return;
     }
     func_ov005_0215bc8c(a0, 1);
@@ -141,7 +141,7 @@ static inline s32 func_ov005_0215a8f4_inline(struct DogObject *a0, s16 a1) {
 }
 
 s32 func_ov005_0215a8f4(struct DogObject *a0, s32 a1) {
-    if ((data_02159e94->mUnk_82.mUnk_02 & 1) == 0) {
+    if ((data_02159e94->mUnk_82.mFlags & 1) == 0) {
         a0->mCounters.mUnk_1a = a0->mCounters.mUnk_1a + 1;
     } else {
         a0->mCounters.mUnk_1a = 0;
@@ -213,7 +213,7 @@ void func_ov005_0215a408(struct DogObject *a0, s16 a1) {
         func_01ff832c(FX_Div(v3, FX_Sqrt(v1)), &b0, &a0->mUnk_2dc, &a0->mUnk_3c0[a1]);
     }
     func_02027ed0(a0, 5, 0xa);
-    if (!(data_02159e94->mUnk_82.mUnk_02 & 1)) {
+    if (!(data_02159e94->mUnk_82.mFlags & 1)) {
         a0->mCounters.mUnk_1a++;
     } else {
         a0->mCounters.mUnk_1a = 0;
@@ -294,7 +294,7 @@ void func_ov005_0215a0a0(struct DogObject *a0) {
         a0->mUnk_474 = a0->mUnk_474 + 1;
     }
     func_02027ed0(a0, 5, 0xa);
-    if ((data_02159e94->mUnk_82.mUnk_02 & 1) == 0) {
+    if ((data_02159e94->mUnk_82.mFlags & 1) == 0) {
         a0->mCounters.mUnk_1a = a0->mCounters.mUnk_1a + 1;
     } else {
         a0->mCounters.mUnk_1a = 0;

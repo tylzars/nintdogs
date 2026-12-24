@@ -396,20 +396,20 @@ void func_020a7af4(void) {
     v2 = v1->mUnk_08;
     switch (v2) {
         case 0:
-            if ((u16) (data_0214d5fc.mUnk_02 & 0x20) != 0) {
+            if ((u16) (gKeyState.mDown & 0x20) != 0) {
                 v1->mUnk_00 = v1->mUnk_00 - 0x100;
             }
-            if ((u16) (data_0214d5fc.mUnk_02 & 0x10) != 0) {
+            if ((u16) (gKeyState.mDown & 0x10) != 0) {
                 v1->mUnk_00 = v1->mUnk_00 + 0x100;
             }
-            if ((u16) (data_0214d5fc.mUnk_02 & 0x80) != 0) {
+            if ((u16) (gKeyState.mDown & 0x80) != 0) {
                 v1->mUnk_04 = v1->mUnk_04 - 0x400;
                 v3 = data_0213e8f0;
                 if (v1->mUnk_04 < v3) {
                     v1->mUnk_04 = v3;
                 }
             }
-            if ((u16) (data_0214d5fc.mUnk_02 & 0x40) != 0) {
+            if ((u16) (gKeyState.mDown & 0x40) != 0) {
                 v1->mUnk_04 = v1->mUnk_04 + 0x400;
                 v4 = data_0213e8f4;
                 if (v1->mUnk_04 > v4) {

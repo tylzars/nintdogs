@@ -43,7 +43,7 @@
 #include "sin_cos_table.h"
 
 void func_0210625c(struct Unk02106454X *a0) {
-    struct Unk0215a028 *v1;
+    struct Console *v1;
     s32 v2;
 
     func_02106324(0xc);
@@ -54,13 +54,13 @@ void func_0210625c(struct Unk02106454X *a0) {
     func_02107f2c(&a0->mUnk_2b4, 0);
     func_02107f2c(&a0->mUnk_2d4, 0);
     v1 = data_02159eb4;
-    v2 = v1->mUnk_a8;
+    v2 = v1->mMode;
     switch (v2) {
         case 0:
             func_02107018(a0);
             return;
         case 4:
-            v1->mUnk_5028.mUnk_0c = 0;
+            v1->mKeep.mOtherButtonsHidden = 0;
             func_02102c14(2, 0x11, 1);
             return;
         default:
@@ -71,16 +71,16 @@ void func_0210625c(struct Unk02106454X *a0) {
 
 void func_02106218(struct Unk02106454X *a0) {
     a0->mUnk_00 = 0;
-    if (data_02159eb4->mUnk_a8 != 3) {
+    if (data_02159eb4->mMode != 3) {
         return;
     }
     func_020fb044(8);
 }
 
-static inline void func_02105c24_inline(struct Unk02106454X *a0, struct Unk02107b64 *a1) {
+static inline void func_02105c24_inline(struct Unk02106454X *a0, struct TouchButton *a1) {
     s32 v3;
-    struct Unk02107b64 *v1;
-    struct Unk02107b64 *v2;
+    struct TouchButton *v1;
+    struct TouchButton *v2;
 
     if (a1 != &a0->mUnk_18) {
         func_02107c68(&a0->mUnk_18);
@@ -122,9 +122,9 @@ void func_02105c24(struct Unk02106454X *a0) {
     struct Unk020cf098 *v39;
 
     a0->mUnk_1cb8.mUnk_04 = 0;
-    if (data_02159eb4->mUnk_4860 != 0 && (data_0214d624.mUnk_02 & 2) != 0) {
-        v1 = (s16) (s32) data_0214d624.mUnk_00;
-        v2 = (s16) (s32) data_0214d624.mUnk_01;
+    if (data_02159eb4->mSubTouchEnabled != 0 && (gTouchState.mFlags & 2) != 0) {
+        v1 = (s16) (s32) gTouchState.mX;
+        v2 = (s16) (s32) gTouchState.mY;
         v3 = func_021027bc(2, v1, v2);
         switch (v3) {
             case 8:
@@ -306,7 +306,7 @@ void func_0210581c(struct Unk02106454X *a0) {
     a0->mUnk_2f4 = 0;
     a0->mUnk_2f8 = 0;
     a0->mUnk_2fc = 0;
-    v1 = data_02159eb4->mUnk_bc;
+    v1 = data_02159eb4->mPrevScene;
     switch (v1) {
         case 0x22:
             func_021080b8(&a0->mUnk_234);
@@ -372,7 +372,7 @@ void func_0210581c(struct Unk02106454X *a0) {
             func_020f4d70();
             break;
     }
-    v5 = data_02159eb4->mUnk_a8;
+    v5 = data_02159eb4->mMode;
     if (v5 == 4 || v5 == 0xa || v5 == 0xe) {
         func_020f98f8(1);
         func_02107c10(&a0->mUnk_18);
@@ -408,8 +408,8 @@ void func_021056b0(struct Unk02106454X *a0) {
             a0->mUnk_2fc = v5 / 0x19;
             a0->mUnk_00 = a0->mUnk_00 + 1;
         } else {
-            data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_838 = 1;
-            data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 1;
+            data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_838 = 1;
+            data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
             func_020ed280(2, 8, 0);
             a0->mUnk_2f4 = 0;
             a0->mUnk_300 = 1;
@@ -421,7 +421,7 @@ void func_021056b0(struct Unk02106454X *a0) {
             a0->mUnk_00 = v1 + 1;
             return;
         }
-        if (data_02159eb4->mUnk_bc == 4) {
+        if (data_02159eb4->mPrevScene == 4) {
             func_020edc34();
             return;
         }

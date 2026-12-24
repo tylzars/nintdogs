@@ -8,7 +8,7 @@
 
 struct Unk02109b68;
 
-extern struct Unk02145f98B data_021475f4;
+extern struct SceneHandlers data_021475f4;
 
 void func_02109b48(struct Unk02109b68 *a0);
 void func_02109a74(struct Unk02109b68 *a0);
@@ -20,15 +20,15 @@ void func_02109a24(struct Unk02109b68 *a0);
 void func_021099f4(struct Unk02109b68 *a0);
 
 struct Unk020ecc78;
-struct Unk02107f2c;
+struct CellSlide;
 struct Unk0210a3d0;
-struct Unk02145f98B;
+struct SceneHandlers;
 struct Unk02144f7cB;
 
 struct Unk02109b68 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
-    /* 08 */ struct Unk02107f2c mUnk_08;
+    /* 08 */ struct CellSlide mUnk_08;
     /* 28 */ s32 mUnk_28;
 };
 

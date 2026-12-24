@@ -81,43 +81,43 @@ void func_020b9d20(struct Unk02155638 *a0, struct Unk020a561c *a1) {
         v5 = 0x10;
         v6 = 0x66;
     }
-    v7 = data_0214d5fc.mUnk_02;
+    v7 = gKeyState.mDown;
     if ((u16) (v7 & 0x100) != 0) {
         if ((u16) (v7 & 0x40) != 0) {
             func_01ff832c(0x400, &b0, &v2->mUnk_00, &v2->mUnk_00);
         }
-        if ((u16) (data_0214d5fc.mUnk_02 & 0x80) != 0) {
+        if ((u16) (gKeyState.mDown & 0x80) != 0) {
             func_01ff832c(-0x400, &b0, &v2->mUnk_00, &v2->mUnk_00);
         }
-        if ((u16) (data_0214d5fc.mUnk_02 & 0x20) != 0) {
+        if ((u16) (gKeyState.mDown & 0x20) != 0) {
             func_01ff832c(0x400, &b12, &v2->mUnk_00, &v2->mUnk_00);
         }
-        if ((u16) (data_0214d5fc.mUnk_02 & 0x10) != 0) {
+        if ((u16) (gKeyState.mDown & 0x10) != 0) {
             func_01ff832c(-0x400, &b12, &v2->mUnk_00, &v2->mUnk_00);
         }
-        if ((u16) (data_0214d5fc.mUnk_02 & 0x400) != 0) {
+        if ((u16) (gKeyState.mDown & 0x400) != 0) {
             func_01ff832c(0x400, &b24, &v2->mUnk_00, &v2->mUnk_00);
         }
-        if ((u16) (data_0214d5fc.mUnk_02 & 0x800) != 0) {
+        if ((u16) (gKeyState.mDown & 0x800) != 0) {
             func_01ff832c(-0x400, &b24, &v2->mUnk_00, &v2->mUnk_00);
         }
     } else {
         if ((u16) (v7 & 0x20) != 0) {
             v2->mUnk_1a = v2->mUnk_1a - v5;
         }
-        if ((u16) (data_0214d5fc.mUnk_02 & 0x10) != 0) {
+        if ((u16) (gKeyState.mDown & 0x10) != 0) {
             v2->mUnk_1a = v2->mUnk_1a + v5;
         }
-        if ((u16) (data_0214d5fc.mUnk_02 & 0x80) != 0) {
+        if ((u16) (gKeyState.mDown & 0x80) != 0) {
             v2->mUnk_18 = v2->mUnk_18 - v5;
         }
-        if ((u16) (data_0214d5fc.mUnk_02 & 0x40) != 0) {
+        if ((u16) (gKeyState.mDown & 0x40) != 0) {
             v2->mUnk_18 = v2->mUnk_18 + v5;
         }
-        if ((u16) (data_0214d5fc.mUnk_02 & 0x400) != 0) {
+        if ((u16) (gKeyState.mDown & 0x400) != 0) {
             v2->mUnk_1c = v2->mUnk_1c - v6;
         }
-        if ((u16) (data_0214d5fc.mUnk_02 & 0x800) != 0) {
+        if ((u16) (gKeyState.mDown & 0x800) != 0) {
             v2->mUnk_1c = v2->mUnk_1c + v6;
         }
         if (v2->mUnk_1c <= 0x1000) {

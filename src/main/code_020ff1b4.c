@@ -71,7 +71,7 @@
 
 struct Unk020fbe04B *data_0215a02c;
 
-struct Unk0215a028 *data_0215a028;
+struct Console *data_0215a028;
 
 s32 func_020ff8a0(s32 a0) {
     s32 v1;
@@ -105,7 +105,7 @@ s32 func_020ff8a0(s32 a0) {
 
 char *func_020ff880(s32 a0, s32 a1) {
     char *v1;
-    struct Unk021482b8B *v2;
+    struct ItemEntry *v2;
 
     v1 = 0;
     v2 = func_020ff59c(a0, a1);
@@ -144,10 +144,10 @@ struct Unk02102d24W *func_020ff75c(s32 a0, s32 a1, s32 a2, char *a3, s32 a4) {
 
 struct Unk02102d24W *func_020ff5e8(s32 a0, s32 a1, s32 a2, NNSG2dBinaryFileHeader *a3, Unk02085d14 *a4,
                                    NNSG2dPaletteData *a5, u16 a6, s32 a7) {
-    struct Unk020ff5e8Y *v4;
-    struct Unk02102c34X *v1;
+    struct IconSlot *v4;
+    struct CellLayer *v1;
     s32 v3;
-    struct Unk020ff5e8Y *v2;
+    struct IconSlot *v2;
     struct Unk020fbe04B *v5;
     s32 v12;
     s32 v10;
@@ -158,12 +158,12 @@ struct Unk02102d24W *func_020ff5e8(s32 a0, s32 a1, s32 a2, NNSG2dBinaryFileHeade
     struct Unk020ff5e8Z *v8;
     struct Unk020fbe04B *v14;
 
-    v1 = &data_02159eb4->mUnk_1dec[a0];
-    v2 = v1->mUnk_48;
+    v1 = &data_02159eb4->mLayers[a0];
+    v2 = v1->mIcons;
     v3 = 0;
     do {
         v4 = v2;
-        if (v2->mUnk_00 == 0) {
+        if (v2->mTransferPending == 0) {
             break;
         }
         v3++;
@@ -172,12 +172,12 @@ struct Unk02102d24W *func_020ff5e8(s32 a0, s32 a1, s32 a2, NNSG2dBinaryFileHeade
     v5 = &((struct Unk020fbde0 *) a3)->mUnk_08[a6];
     data_0215a02c = v5;
     v6 = v5->mUnk_04;
-    v4->mUnk_00 = 1;
+    v4->mTransferPending = 1;
     v7 = (u8 *) GetLayoutObjData(a4);
-    v4->mUnk_04 = v7 + (((struct Unk02102d24W *) GetLayoutEntryFirstRecord(a4, v6))->mUnk_08 << 7);
+    v4->mChars = v7 + (((struct Unk02102d24W *) GetLayoutEntryFirstRecord(a4, v6))->mUnk_08 << 7);
     v4->mUnk_08 = a3;
     v4->mUnk_0c = a4;
-    v4->mUnk_10 = (u8 *) a5->mRawData + (a7 << 5);
+    v4->mPalette = (u8 *) a5->mRawData + (a7 << 5);
     data_0215a02c = v5;
     v8 = GetLayoutEntry(a4, v5->mUnk_04);
     v9 = v8->mUnk_00[2];
@@ -186,59 +186,59 @@ struct Unk02102d24W *func_020ff5e8(s32 a0, s32 a1, s32 a2, NNSG2dBinaryFileHeade
     for (v12 = 0; v12 < v9; v12++) {
         v10 += ((struct Unk020ff5e8W *) v11)[v8->mUnk_00[1] + v12].mUnk_0a;
     }
-    v4->mUnk_14 = v10 << 7;
-    v4->mUnk_1c = a2;
-    v14 = &v1->mUnk_08->mUnk_08[a1];
+    v4->mCharSize = v10 << 7;
+    v4->mPaletteIndex = a2;
+    v14 = &v1->mCellLayout->mUnk_08[a1];
     data_0215a02c = v14;
-    v4->mUnk_18 = ((struct Unk02102d24W *) GetLayoutEntryFirstRecord(v1->mUnk_0c, v14->mUnk_04))->mUnk_08;
+    v4->mCharIndex = ((struct Unk02102d24W *) GetLayoutEntryFirstRecord(v1->mImages, v14->mUnk_04))->mUnk_08;
     return func_02102d24(a0, a1, a2);
 }
 
-struct Unk021482b8B *func_020ff59c(s32 a0, s32 a1) {
-    struct Unk021482b8B *v1;
+struct ItemEntry *func_020ff59c(s32 a0, s32 a1) {
+    struct ItemEntry *v1;
 
     v1 = data_021482b8;
-    if (v1->mUnk_04 != -1) {
+    if (v1->mCategory != -1) {
         do {
-            if (v1->mUnk_02 == a1 && v1->mUnk_00 == a0) {
+            if (v1->mId == a1 && v1->mKind == a0) {
                 return v1;
             }
             v1++;
-        } while (v1->mUnk_04 != -1);
+        } while (v1->mCategory != -1);
     }
     return 0;
 }
 
-static inline struct Unk021482b8B *func_020ff59c_inline(s32 a0, s32 a1) {
-    struct Unk021482b8B *v1;
+static inline struct ItemEntry *func_020ff59c_inline(s32 a0, s32 a1) {
+    struct ItemEntry *v1;
 
     v1 = data_021482b8;
-    if (v1->mUnk_04 != -1) {
+    if (v1->mCategory != -1) {
         do {
-            if (v1->mUnk_02 == a1 && v1->mUnk_00 == a0) {
+            if (v1->mId == a1 && v1->mKind == a0) {
                 return v1;
             }
             v1++;
-        } while (v1->mUnk_04 != -1);
+        } while (v1->mCategory != -1);
     }
     return 0;
 }
 
 void func_020ff4d4(void) {
-    struct Unk021482b8B *v1;
+    struct ItemEntry *v1;
     s16 v2;
     struct Unk020ff4d4Y *v3;
-    struct Unk021482b8B *v5;
+    struct ItemEntry *v5;
 
     v1 = data_021482b8;
-    switch (v1->mUnk_04) {
+    switch (v1->mCategory) {
         case -1:
             break;
         default:
             do {
-                v1->mUnk_0c = 0;
+                v1->mCount = 0;
                 v1++;
-            } while (v1->mUnk_04 != -1);
+            } while (v1->mCategory != -1);
             break;
     }
     for (v2 = 0; v2 < 0xc8; v2++) {
@@ -246,23 +246,23 @@ void func_020ff4d4(void) {
         if (v3->mUnk_00 != -1) {
             v5 = func_020ff59c_inline(v3->mUnk_02, v3->mUnk_00);
             if (v5) {
-                v5->mUnk_0c = v3->mUnk_03;
+                v5->mCount = v3->mUnk_03;
             }
         }
     }
 }
 
 s32 func_020ff42c(s32 a0, void *a1, u16 a2) {
-    struct Unk021482b8B *v1;
+    struct ItemEntry *v1;
     u16 v2;
-    struct Unk021482b8B *v3;
+    struct ItemEntry *v3;
 
     v3 = a1;
     v1 = data_021482b8;
     v2 = 0;
     func_020ff4d4();
-    while (v1->mUnk_04 != -1 && a2 - 1 > 0) {
-        if (v1->mUnk_04 == a0 && v1->mUnk_0c != 0) {
+    while (v1->mCategory != -1 && a2 - 1 > 0) {
+        if (v1->mCategory == a0 && v1->mCount != 0) {
             *v3 = *v1;
             v3++;
             a2--;
@@ -270,11 +270,11 @@ s32 func_020ff42c(s32 a0, void *a1, u16 a2) {
         }
         v1++;
     }
-    v3->mUnk_04 = -1;
+    v3->mCategory = -1;
     return v2;
 }
 
-void func_020ff3ac(struct Unk0215a028 *a0, struct Unk0207d42cB **a1) {
+void func_020ff3ac(struct Console *a0, struct Unk0207d42cB **a1) {
     s32 v2;
     s32 v3;
     volatile u16 b0;
@@ -283,7 +283,7 @@ void func_020ff3ac(struct Unk0215a028 *a0, struct Unk0207d42cB **a1) {
     data_0215a028 = a0;
     MIi_CpuClear16(b0, a0, 0xa8);
     v2 = 0x19000;
-    v3 = data_02159eb4->mUnk_a8;
+    v3 = data_02159eb4->mMode;
     if (v3 != 9) {
         if (v3 == 0xa) {
             v2 = 0x1b800;
@@ -291,48 +291,48 @@ void func_020ff3ac(struct Unk0215a028 *a0, struct Unk0207d42cB **a1) {
     } else {
         v2 = 0x40000;
     }
-    data_0215a028->mUnk_04 = func_020034f0((s32 *) a1, v2);
+    data_0215a028->mHeap = func_020034f0((s32 *) a1, v2);
 }
 
 s32 func_020ff358(void) {
-    struct Unk0215a028 *v1;
+    struct Console *v1;
     s32 v2;
-    struct Unk0215a028 *v3;
+    struct Console *v3;
 
     v1 = data_0215a028;
-    v2 = v1->mUnk_00;
+    v2 = v1->mHeapStateRecorded;
     if (v2) {
         return v2;
     }
-    NNS_FndRecordStateForFrmHeap(v1->mUnk_04, 0x434e535f);
+    NNS_FndRecordStateForFrmHeap(v1->mHeap, 0x434e535f);
     v3 = data_0215a028;
-    v3->mUnk_00 = 1;
+    v3->mHeapStateRecorded = 1;
     return (s32) v3;
 }
 
 void func_020ff2b4(void) {
-    struct Unk0215a028 *v1;
+    struct Console *v1;
     s32 v3;
-    struct Unk020ff2b4 *v2;
+    struct ArchiveSlot *v2;
     volatile u16 b0;
 
     v1 = data_0215a028;
-    if (!v1->mUnk_00) {
+    if (!v1->mHeapStateRecorded) {
         return;
     }
-    v2 = &v1->mUnk_08;
+    v2 = &v1->mArchives;
     v3 = 0;
     do {
-        if (v2->mUnk_08 != 0) {
-            ArchiveUnload(v2->mUnk_0c);
+        if (v2->mMountName != 0) {
+            ArchiveUnload(v2->mArchive);
             b0 = 0;
             MIi_CpuClear16(b0, v2, 0x10);
         }
         v3++;
         v2++;
     } while (v3 < 0xa);
-    NNS_FndFreeByStateToFrmHeap(data_0215a028->mUnk_04, 0x434e535f);
-    data_0215a028->mUnk_00 = 0;
+    NNS_FndFreeByStateToFrmHeap(data_0215a028->mHeap, 0x434e535f);
+    data_0215a028->mHeapStateRecorded = 0;
 }
 
 void func_020ff29c(char *a0, s32 a1, char *a2) {
@@ -343,7 +343,7 @@ void *func_020ff1b4(s32 a0) {
     s32 v2;
     struct Unk020ff1b4X *v1;
     s32 v3;
-    struct Unk020ff2b4 *v4;
+    struct ArchiveSlot *v4;
     s32 v5;
     char *v6;
     FSArchive *v7;
@@ -356,19 +356,19 @@ void *func_020ff1b4(s32 a0) {
             break;
         }
     }
-    v4 = &data_0215a028->mUnk_08;
+    v4 = &data_0215a028->mArchives;
     for (v3 = 0; v3 < 0xa; v3++, v4++) {
-        v5 = v4->mUnk_00;
+        v5 = v4->mId;
         if (v5 == a0) {
             return (void *) v5;
         }
-        v6 = v4->mUnk_08;
+        v6 = v4->mMountName;
         if (!v6) {
-            v4->mUnk_08 = data_021456a4[v3];
-            v7 = func_020c78f4(data_0215a028->mUnk_04, v4->mUnk_08, b0);
+            v4->mMountName = data_021456a4[v3];
+            v7 = func_020c78f4(data_0215a028->mHeap, v4->mMountName, b0);
             v4->mUnk_04 = ((struct Unk020ff1b4Y *) v7)->mUnk_50->mUnk_08;
-            v4->mUnk_00 = a0;
-            v4->mUnk_0c = v7;
+            v4->mId = a0;
+            v4->mArchive = v7;
             return v7;
         }
     }

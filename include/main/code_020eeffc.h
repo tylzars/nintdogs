@@ -17,7 +17,7 @@ void func_020eeffc(struct Unk020efe44 *a0);
 struct Unk020efc00B;
 struct Unk020efe44;
 struct Unk021448c8;
-struct Unk02145f98B;
+struct SceneHandlers;
 
 struct Unk020efc00B {
     /* 0 */ u16 mUnk_00;
@@ -38,7 +38,7 @@ extern u16 data_02144880[];
 extern u16 data_02144884[];
 extern u16 data_02144888[];
 extern struct Unk021448c8 data_021448c8[];
-extern struct Unk02145f98B data_02144894;
+extern struct SceneHandlers data_02144894;
 
 void func_020ef118(struct Unk020efe44 *a0);
 void func_020ef498(void);

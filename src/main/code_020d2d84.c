@@ -276,11 +276,11 @@ s32 func_020d3b58(void) {
     u32 v3;
 
     v1 = -1;
-    if ((data_0214d624.mUnk_02 & 2) == 0) {
+    if ((gTouchState.mFlags & 2) == 0) {
         return v1;
     }
-    v2 = data_0214d624.mUnk_01;
-    v3 = data_0214d624.mUnk_00;
+    v2 = gTouchState.mY;
+    v3 = gTouchState.mX;
     if (v2 < 0x9a) {
         return v1;
     }
@@ -413,9 +413,9 @@ static inline s32 func_020d2d84_inline4(void) {
     u32 y;
 
     v1 = -1;
-    if ((data_0214d624.mUnk_02 & 2) != 0) {
-        x = data_0214d624.mUnk_00;
-        y = data_0214d624.mUnk_01;
+    if ((gTouchState.mFlags & 2) != 0) {
+        x = gTouchState.mX;
+        y = gTouchState.mY;
         if (x >= 0x38 && x <= 0xc7 && y >= 0x9a && y <= 0xb6) {
             v1 = 0;
         }
@@ -490,9 +490,9 @@ void func_020d2d84(void) {
                     }
                     break;
                 case 1:
-                    if ((data_0214d624.mUnk_02 & 2) != 0) {
-                        x = data_0214d624.mUnk_00;
-                        y = data_0214d624.mUnk_01;
+                    if ((gTouchState.mFlags & 2) != 0) {
+                        x = gTouchState.mX;
+                        y = gTouchState.mY;
                         if (x >= 0xc0 && x <= 0xdf && y >= 0x98 && y <= 0xb7) {
                             v10 = 1;
                         }
@@ -503,9 +503,9 @@ void func_020d2d84(void) {
                     }
                     break;
                 case 2:
-                    if ((data_0214d624.mUnk_02 & 2) != 0) {
-                        x = data_0214d624.mUnk_00;
-                        y = data_0214d624.mUnk_01;
+                    if ((gTouchState.mFlags & 2) != 0) {
+                        x = gTouchState.mX;
+                        y = gTouchState.mY;
                         if (x >= 0xc0 && x <= 0xdf && y >= 0x98 && y <= 0xb7) {
                             v10 = 1;
                         }

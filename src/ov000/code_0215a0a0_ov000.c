@@ -201,7 +201,7 @@ s32 func_ov000_0215a0a0(s32 a0) {
         func_ov000_0215a29c_inline(data_ov000_0215a624->mUnk_04);
         func_020edc68();
         func_020ca618(data_ov000_0215a620);
-        if (data_02159eb4->mUnk_1d9c != 0) {
+        if (data_02159eb4->mExitRequested != 0) {
             v1 = 0;
         }
         func_02003fa4();

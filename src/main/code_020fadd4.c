@@ -49,41 +49,41 @@ struct Unk02144f7cB *data_02144f7c[14] = {
     &data_02144f5c, &data_02144fb4, &data_02145068, &data_02145014, &data_02147998, &data_021450cc, &data_02146370,
     &data_02147938, &data_02146390, &data_021470dc, &data_02147294, &data_02147300, &data_02147390, &data_02147580};
 
-struct Unk0215a008 *data_0215a008;
+struct PanelState *data_0215a008;
 
-void func_020fb108(struct Unk0215a008 *a0) {
+void func_020fb108(struct PanelState *a0) {
     volatile u16 b0;
 
     data_0215a008 = a0;
-    a0->mUnk_00 = 0;
-    a0->mUnk_04 = 0;
-    a0->mUnk_0c = data_02144f7c[a0->mUnk_00];
-    a0->mUnk_08 = 0;
+    a0->mPanelId = 0;
+    a0->mNextPanelId = 0;
+    a0->mHandlers = data_02144f7c[a0->mPanelId];
+    a0->mState = 0;
     b0 = 0;
-    MIi_CpuClear16(b0, &a0->mUnk_10, 0x188);
+    MIi_CpuClear16(b0, &a0->mWork, 0x188);
 }
 
 static inline void func_020fb044_inline(s32 a0) {
-    struct Unk0215a008 *v1;
+    struct PanelState *v1;
     volatile u16 b0;
 
     v1 = data_0215a008;
     b0 = 0;
-    MIi_CpuClear16(b0, &v1->mUnk_10, 0x144);
-    v1->mUnk_00 = a0;
-    v1->mUnk_04 = 0;
-    v1->mUnk_08 = 1;
-    v1->mUnk_0c = data_02144f7c[a0];
-    v1->mUnk_0c->mUnk_00(&v1->mUnk_10);
+    MIi_CpuClear16(b0, &v1->mWork, 0x144);
+    v1->mPanelId = a0;
+    v1->mNextPanelId = 0;
+    v1->mState = 1;
+    v1->mHandlers = data_02144f7c[a0];
+    v1->mHandlers->mUnk_00(&v1->mWork);
 }
 
-static inline void func_020fb044_inline2(struct Unk0215a008 *a0) {
+static inline void func_020fb044_inline2(struct PanelState *a0) {
     s32 v2;
 
-    if (a0->mUnk_00 == 0) {
+    if (a0->mPanelId == 0) {
         return;
     }
-    v2 = a0->mUnk_08;
+    v2 = a0->mState;
     if (v2 == 0) {
         return;
     }
@@ -91,34 +91,34 @@ static inline void func_020fb044_inline2(struct Unk0215a008 *a0) {
         return;
     }
     if (v2 != 6) {
-        a0->mUnk_08 = 5;
+        a0->mState = 5;
     }
 }
 
 void func_020fb044(s32 a0) {
-    struct Unk0215a008 *v1;
+    struct PanelState *v1;
 
     v1 = data_0215a008;
-    if (v1->mUnk_00 == a0) {
+    if (v1->mPanelId == a0) {
         return;
     }
-    if (v1->mUnk_00 != 0) {
+    if (v1->mPanelId != 0) {
         func_020fb044_inline2(v1);
-        v1->mUnk_04 = a0;
+        v1->mNextPanelId = a0;
         return;
     }
     func_020fb044_inline(a0);
 }
 
 void func_020fb008(void) {
-    struct Unk0215a008 *v1;
+    struct PanelState *v1;
     s32 v2;
 
     v1 = data_0215a008;
-    if (v1->mUnk_00 == 0) {
+    if (v1->mPanelId == 0) {
         return;
     }
-    v2 = v1->mUnk_08;
+    v2 = v1->mState;
     if (v2 == 0) {
         return;
     }
@@ -126,60 +126,60 @@ void func_020fb008(void) {
         return;
     }
     if (v2 != 6) {
-        v1->mUnk_08 = 5;
+        v1->mState = 5;
     }
 }
 
 void func_020fadd4(void) {
-    struct Unk0215a008 *v1;
+    struct PanelState *v1;
     struct Unk02144f7cB *v2;
     s32 v4;
     s32 v14;
 
     v1 = data_0215a008;
-    if (v1->mUnk_00 == 0) {
+    if (v1->mPanelId == 0) {
         return;
     }
-    v2 = v1->mUnk_0c;
-    v2->mUnk_04(&v1->mUnk_10);
-    v4 = v1->mUnk_08;
+    v2 = v1->mHandlers;
+    v2->mUnk_04(&v1->mWork);
+    v4 = v1->mState;
     switch (v4) {
         case 1:
-            v2->mUnk_10(&v1->mUnk_10);
-            v1->mUnk_198 = 0;
-            v1->mUnk_08 = 2;
-            v2->mUnk_14(&v1->mUnk_10);
+            v2->mUnk_10(&v1->mWork);
+            v1->mOpenDone = 0;
+            v1->mState = 2;
+            v2->mUnk_14(&v1->mWork);
             return;
         case 2:
-            v2->mUnk_14(&v1->mUnk_10);
-            if (v1->mUnk_198 != 0) {
-                v1->mUnk_198 = 0;
-                v1->mUnk_08 = 3;
+            v2->mUnk_14(&v1->mWork);
+            if (v1->mOpenDone != 0) {
+                v1->mOpenDone = 0;
+                v1->mState = 3;
             }
             return;
         case 3:
-            v2->mUnk_08(&v1->mUnk_10);
-            v1->mUnk_08 = 4;
-            v2->mUnk_0c(&v1->mUnk_10);
+            v2->mUnk_08(&v1->mWork);
+            v1->mState = 4;
+            v2->mUnk_0c(&v1->mWork);
             return;
         case 4:
-            v2->mUnk_0c(&v1->mUnk_10);
+            v2->mUnk_0c(&v1->mWork);
             return;
         case 5:
-            v2->mUnk_18(&v1->mUnk_10);
-            v1->mUnk_19c = 0;
-            v1->mUnk_08 = 6;
-            v2->mUnk_1c(&v1->mUnk_10);
+            v2->mUnk_18(&v1->mWork);
+            v1->mCloseDone = 0;
+            v1->mState = 6;
+            v2->mUnk_1c(&v1->mWork);
             return;
         case 6:
-            v2->mUnk_1c(&v1->mUnk_10);
-            if (v1->mUnk_19c != 0) {
-                v1->mUnk_19c = 0;
-                v1->mUnk_08 = 0;
+            v2->mUnk_1c(&v1->mWork);
+            if (v1->mCloseDone != 0) {
+                v1->mCloseDone = 0;
+                v1->mState = 0;
             }
             return;
         case 0:
-            v14 = v1->mUnk_04;
+            v14 = v1->mNextPanelId;
             if (v14 != 0) {
                 func_020fb044_inline(v14);
             } else {

@@ -30,16 +30,16 @@
 #include "registers.h"
 #include "main/data_02145a40.h"
 
-void func_02103d4c(struct Unk020ed370 *a0) {
+void func_02103d4c(struct BgImage *a0) {
     func_02103da8(a0);
     func_020ed280(2, 8, 1);
     reg_G2S_DB_BG3OFS = 0;
     reg_G2S_DB_BG3CNT = reg_G2S_DB_BG3CNT & ~0x40;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 1;
-    a0->mUnk_00 = 0;
+    a0->mTransferPending = 0;
 }
 
-void func_02103bc0(struct Unk020ed370 *a0) {
+void func_02103bc0(struct BgImage *a0) {
     GXS_SetGraphicsMode(0);
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & 0x43) | 0x504;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x604;
@@ -57,13 +57,13 @@ void func_02103bc0(struct Unk020ed370 *a0) {
     reg_G2S_DB_BG2CNT = reg_G2S_DB_BG2CNT & ~0x40;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 2;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | 3;
-    NNS_GfdRegisterNewVramTransferTask(0x1f, 0, a0->mUnk_0c, 0x1c0);
-    NNS_GfdRegisterNewVramTransferTask(data_02145a40[2], 0, a0->mUnk_08, 0x8000);
-    NNS_GfdRegisterNewVramTransferTask(data_02145a50[2], 0, a0->mUnk_10[2], 0x800);
-    a0->mUnk_00 = 0;
+    NNS_GfdRegisterNewVramTransferTask(0x1f, 0, a0->mPalette, 0x1c0);
+    NNS_GfdRegisterNewVramTransferTask(data_02145a40[2], 0, a0->mChars, 0x8000);
+    NNS_GfdRegisterNewVramTransferTask(data_02145a50[2], 0, a0->mScreenMaps[2], 0x800);
+    a0->mTransferPending = 0;
 }
 
-void func_02103a04(struct Unk020ed370 *a0) {
+void func_02103a04(struct BgImage *a0) {
     GXS_SetGraphicsMode(0);
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & 0x43) | 0x504;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x604;
@@ -81,15 +81,15 @@ void func_02103a04(struct Unk020ed370 *a0) {
     reg_G2S_DB_BG2CNT = reg_G2S_DB_BG2CNT & ~0x40;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 2;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | 3;
-    NNS_GfdRegisterNewVramTransferTask(0x1f, 0, a0->mUnk_0c, 0x1c0);
-    NNS_GfdRegisterNewVramTransferTask(data_02145a40[1], 0, a0->mUnk_08, 0x8000);
-    NNS_GfdRegisterNewVramTransferTask(data_02145a50[1], 0, a0->mUnk_10[1], 0x800);
-    NNS_GfdRegisterNewVramTransferTask(data_02145a40[2], 0, a0->mUnk_08, 0x8000);
-    NNS_GfdRegisterNewVramTransferTask(data_02145a50[2], 0, a0->mUnk_10[2], 0x800);
-    a0->mUnk_00 = 0;
+    NNS_GfdRegisterNewVramTransferTask(0x1f, 0, a0->mPalette, 0x1c0);
+    NNS_GfdRegisterNewVramTransferTask(data_02145a40[1], 0, a0->mChars, 0x8000);
+    NNS_GfdRegisterNewVramTransferTask(data_02145a50[1], 0, a0->mScreenMaps[1], 0x800);
+    NNS_GfdRegisterNewVramTransferTask(data_02145a40[2], 0, a0->mChars, 0x8000);
+    NNS_GfdRegisterNewVramTransferTask(data_02145a50[2], 0, a0->mScreenMaps[2], 0x800);
+    a0->mTransferPending = 0;
 }
 
-void func_02103848(struct Unk020ed370 *a0) {
+void func_02103848(struct BgImage *a0) {
     GXS_SetGraphicsMode(0);
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & 0x43) | 0x504;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x604;
@@ -107,54 +107,54 @@ void func_02103848(struct Unk020ed370 *a0) {
     reg_G2S_DB_BG2CNT = reg_G2S_DB_BG2CNT & ~0x40;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 2;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | 3;
-    NNS_GfdRegisterNewVramTransferTask(0x1f, 0, a0->mUnk_0c, 0xe0);
-    NNS_GfdRegisterNewVramTransferTask(data_02145a40[1], 0, a0->mUnk_08, 0x1c00);
-    NNS_GfdRegisterNewVramTransferTask(data_02145a50[1], 0, a0->mUnk_10[1], 0x800);
-    NNS_GfdRegisterNewVramTransferTask(data_02145a40[2], 0, a0->mUnk_08, 0x1c00);
-    NNS_GfdRegisterNewVramTransferTask(data_02145a50[2], 0, a0->mUnk_10[2], 0x800);
-    a0->mUnk_00 = 0;
+    NNS_GfdRegisterNewVramTransferTask(0x1f, 0, a0->mPalette, 0xe0);
+    NNS_GfdRegisterNewVramTransferTask(data_02145a40[1], 0, a0->mChars, 0x1c00);
+    NNS_GfdRegisterNewVramTransferTask(data_02145a50[1], 0, a0->mScreenMaps[1], 0x800);
+    NNS_GfdRegisterNewVramTransferTask(data_02145a40[2], 0, a0->mChars, 0x1c00);
+    NNS_GfdRegisterNewVramTransferTask(data_02145a50[2], 0, a0->mScreenMaps[2], 0x800);
+    a0->mTransferPending = 0;
 }
 
-void func_021037dc(struct Unk02102c34X *a0) {
+void func_021037dc(struct CellLayer *a0) {
     void *v1;
 
     func_020ed280(0, 0x10, 1);
-    v1 = a0->mUnk_14;
+    v1 = a0->mChars;
     if (v1 == 0) {
         return;
     }
-    NNS_GfdRegisterNewVramTransferTask(0x13, data_02159eb4->mUnk_483c, v1, a0->mUnk_1c);
-    NNS_GfdRegisterNewVramTransferTask(0xe, 0, a0->mUnk_10, 0x1c0);
-    a0->mUnk_00 = 0;
+    NNS_GfdRegisterNewVramTransferTask(0x13, data_02159eb4->mUnk_483c, v1, a0->mCharSize);
+    NNS_GfdRegisterNewVramTransferTask(0xe, 0, a0->mPalette, 0x1c0);
+    a0->mTransferPending = 0;
 }
 
-void func_02103718(struct Unk020ed370 *a0) {
+void func_02103718(struct BgImage *a0) {
     func_020ed280(0, 4, 1);
-    if (a0->mUnk_08 == 0) {
+    if (a0->mChars == 0) {
         return;
     }
-    if (a0->mUnk_10[0] == 0) {
+    if (a0->mScreenMaps[0] == 0) {
         return;
     }
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | a0->mUnk_20;
     reg_G2_BG2CNT = reg_G2_BG2CNT & ~0x40;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x80c;
-    NNS_GfdRegisterNewVramTransferTask(6, 0, a0->mUnk_08, a0->mUnk_04);
-    NNS_GfdRegisterNewVramTransferTask(0xf, 0, a0->mUnk_0c, 0x1c0);
-    NNS_GfdRegisterNewVramTransferTask(0xa, 0, a0->mUnk_10[0], 0x800);
-    a0->mUnk_00 = 0;
+    NNS_GfdRegisterNewVramTransferTask(6, 0, a0->mChars, a0->mCharSize);
+    NNS_GfdRegisterNewVramTransferTask(0xf, 0, a0->mPalette, 0x1c0);
+    NNS_GfdRegisterNewVramTransferTask(0xa, 0, a0->mScreenMaps[0], 0x800);
+    a0->mTransferPending = 0;
 }
 
-void func_021036b8(struct Unk02102c34X *a0) {
-    struct Unk0215a028 *v1;
+void func_021036b8(struct CellLayer *a0) {
+    struct Console *v1;
 
     v1 = data_02159eb4;
-    if ((v1->mUnk_4870 & 0x40000000) == 0) {
+    if ((v1->mTransferMask & 0x40000000) == 0) {
         return;
     }
-    NNS_GfdRegisterNewVramTransferTask(0x13, v1->mUnk_4840, a0->mUnk_14, a0->mUnk_1c);
-    NNS_GfdRegisterNewVramTransferTask(0xe, 0x1c0, a0->mUnk_10, 0x40);
-    a0->mUnk_00 = 0;
+    NNS_GfdRegisterNewVramTransferTask(0x13, v1->mUnk_4840, a0->mChars, a0->mCharSize);
+    NNS_GfdRegisterNewVramTransferTask(0xe, 0x1c0, a0->mPalette, 0x40);
+    a0->mTransferPending = 0;
 }
 
 void func_02103688(s32 a0, void *a1, s32 a2, s32 a3) {

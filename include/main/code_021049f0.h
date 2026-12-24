@@ -9,7 +9,7 @@ struct Unk02106454X;
 struct Unk020ecc78;
 struct Unk02104de0;
 struct Unk02105214;
-struct Unk02145f98B;
+struct SceneHandlers;
 struct Unk02144f7cB;
 
 struct Unk02104de0 {

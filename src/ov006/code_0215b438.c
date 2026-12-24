@@ -93,12 +93,12 @@ void func_ov006_0215b438(struct DogObject *a0) {
                 v26 = v25->mUnk_20;
                 if (v10->mUnk_2c == v26) {
                     v7 = func_ov006_02161328((s16) v26);
-                    if ((data_02159e94->mUnk_82.mUnk_02 & 1) != 0) {
+                    if ((data_02159e94->mUnk_82.mFlags & 1) != 0) {
                         v27 = &gDogManager->mUnk_74;
                         func_ov006_0215b438_inline(&b84, v7->mRows[2].x, v7->mRows[2].y, v7->mRows[2].z);
                         VEC_Subtract(&v27[1], &a0->mPos, &b96);
                         if (v27[1].y > 0) {
-                            if ((data_02159e94->mUnk_82.mUnk_02 & 2) != 0) {
+                            if ((data_02159e94->mUnk_82.mFlags & 2) != 0) {
                                 a0->mUnk_468 += 0xc8;
                             } else {
                                 a0->mUnk_468 += 0xa;
@@ -151,7 +151,7 @@ void func_ov006_0215b438(struct DogObject *a0) {
         a0->mFaceTargetPos.z = data_02124e64[(v12->mUnk_04 >> 4 << 1) + 1] * 0xa + a0->mPos.z;
         if (v2 == 0 && v3 == 0) {
             a0->mUnk_468 -= 0x14;
-            if (a0->mStep > 1 && a0->mUnk_470 == 0 && (data_02159e94->mUnk_82.mUnk_02 & 1) != 0) {
+            if (a0->mStep > 1 && a0->mUnk_470 == 0 && (data_02159e94->mUnk_82.mFlags & 1) != 0) {
                 v5 = 1;
             }
         }

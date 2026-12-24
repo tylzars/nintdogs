@@ -2,11 +2,11 @@
 
 #include "types.h"
 
-struct Unk0214d624;
+struct TouchState;
 struct Unk0200657c;
-struct Unk0214d5fc;
+struct KeyState;
 void func_0200657c(struct Unk0200657c *a0);
-void func_02006410(s32 a0, struct Unk0214d5fc *a1);
+void func_02006410(s32 a0, struct KeyState *a1);
 void func_020063bc(void);
 void func_02006350(void);
 void func_02006338(s32 a0, s32 a1, s32 a2);

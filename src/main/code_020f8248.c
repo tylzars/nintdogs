@@ -75,8 +75,8 @@ void func_020f8248(struct Unk020f8248Z *a0) {
     v5 = func_021032b0(2);
     func_020f2314(0, v5, func_021032d0(2), 4, 0);
     func_020fa340();
-    data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_838 = 1;
-    data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 1;
+    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_838 = 1;
+    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
     func_020ed458(9, "/script.NCLR", "/bg_script.NCGR", "", "/bg_script.NSCR");
     func_020fa2b0(1);
     func_020ed59c(2, 2, 5);

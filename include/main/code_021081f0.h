@@ -8,7 +8,7 @@
 
 struct Unk020ecc78;
 struct Unk020ff1b4Y;
-struct Unk02107f2c;
+struct CellSlide;
 struct Unk02108514B;
 struct Unk021086a4Z;
 struct Unk02108a98;
@@ -31,8 +31,8 @@ struct Unk021086a4Z {
     /* 034 */ s32 mUnk_34;
     /* 038 */ s32 mUnk_38;
     /* 03c */ s32 mUnk_3c;
-    /* 040 */ struct Unk02107f2c mUnk_40;
-    /* 060 */ struct Unk02107f2c mUnk_60;
+    /* 040 */ struct CellSlide mUnk_40;
+    /* 060 */ struct CellSlide mUnk_60;
     /* 080 */ u8 pad_80[0xd0];
     /* 150 */ struct Unk02108514B mUnk_150;
 };
@@ -51,10 +51,10 @@ struct Unk02108a98 {
     /* 030 */ struct Unk020ecc78 mUnk_30;
     /* 058 */ struct Unk020ecc78 mUnk_58;
     /* 080 */ struct Unk020ecc78 mUnk_80;
-    /* 0a8 */ struct Unk02107f2c mUnk_a8;
-    /* 0c8 */ struct Unk02107f2c mUnk_c8;
-    /* 0e8 */ struct Unk02107f2c mUnk_e8;
-    /* 108 */ struct Unk02107f2c mUnk_108;
+    /* 0a8 */ struct CellSlide mUnk_a8;
+    /* 0c8 */ struct CellSlide mUnk_c8;
+    /* 0e8 */ struct CellSlide mUnk_e8;
+    /* 108 */ struct CellSlide mUnk_108;
     /* 128 */ u8 pad_128[0x4c];
     /* 174 */ struct Unk02108a98B mUnk_174;
 };
@@ -71,7 +71,7 @@ extern u16 data_0214726c[];
 extern u16 data_02147278[];
 extern u16 data_02147284[];
 
-void func_021081f0(struct Unk02107f2c *a0);
-void func_021082b0(struct Unk02107f2c *a0);
-void func_02108378(struct Unk02107f2c *a0, s32 a1, u16 *a2, s32 a3, s16 a4, s16 a5, u16 a6);
-void func_021083fc(struct Unk02107f2c *a0, s32 a1, u16 *a2, s32 a3, s16 a4, s16 a5, u16 a6);
+void func_021081f0(struct CellSlide *a0);
+void func_021082b0(struct CellSlide *a0);
+void func_02108378(struct CellSlide *a0, s32 a1, u16 *a2, s32 a3, s16 a4, s16 a5, u16 a6);
+void func_021083fc(struct CellSlide *a0, s32 a1, u16 *a2, s32 a3, s16 a4, s16 a5, u16 a6);

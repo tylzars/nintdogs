@@ -1281,7 +1281,7 @@ void func_ov004_02168094(struct DogObject *a0) {
     s32 v1;
     struct Unkov004_02168094Z b0;
 
-    if (func_ov004_0216c608() == 0 && (data_02159e94->mUnk_82.mUnk_02 & 2) != 0) {
+    if (func_ov004_0216c608() == 0 && (data_02159e94->mUnk_82.mFlags & 2) != 0) {
         a0->mUnk_488 = 0;
     }
     if (a0->mUnk_488 < 0x64) {

@@ -67,7 +67,7 @@ void func_020e95bc(struct Unk0203b934_108 *a0) {
     struct Unk020c260cZ *v3;
     s32 v4;
     s32 v5;
-    struct Unk02131b48 *v6;
+    struct ItemPickEntry *v6;
     s32 v7;
     struct Unk02159eb0B *v8;
     struct Unk020e95bcB *v10;
@@ -95,8 +95,8 @@ void func_020e95bc(struct Unk0203b934_108 *a0) {
             switch (v5) {
                 case 9:
                     v6 = func_ov004_0215a8a0();
-                    v7 = v6->mUnk_01;
-                    a0->mUnk_104.mUnk_00 = v6->mUnk_00;
+                    v7 = v6->mId;
+                    a0->mUnk_104.mUnk_00 = v6->mKind;
                     a0->mUnk_104.mUnk_02 = v7;
                     func_ov004_0215a788();
                     break;
@@ -431,12 +431,12 @@ void func_020e8c40(struct Unk0203b934_108 *a0) {
                 case 2:
                     a0->mUnk_108 = 3;
                     a0->mUnk_30 = 0;
-                    data_02159eb4->mUnk_5028.mUnk_08 = 0;
+                    data_02159eb4->mKeep.mBackButtonBlocked = 0;
                     func_020f9874();
                     return;
                 case 3:
                     v11 = 0;
-                    v12 = data_02159eb4->mUnk_48bc;
+                    v12 = data_02159eb4->mKeepPressDone;
                     if (func_0204467c() == 0 && a0->mUnk_10a == 3) {
                         a0->mUnk_10a = func_0204464c();
                         v13 = a0->mUnk_10a;

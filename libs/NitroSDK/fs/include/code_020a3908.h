@@ -22,7 +22,7 @@ struct Unk020a3e2c {
     /* 1d10 */ s32 mUnk_1d10[2];
 };
 
-extern struct Unk02145f98B data_0213e4f4;
+extern struct SceneHandlers data_0213e4f4;
 
 void func_020a3908(struct Unk020a2428 *a0);
 s32 func_020a3b78(struct Unk020a2428 *a0, s32 a1);
@@ -43,7 +43,7 @@ struct Unk02085ce8;
 struct Unk020a4f9c;
 struct Unk020a4704Y;
 struct Unk020a4704Z;
-struct Unk02145f98B;
+struct SceneHandlers;
 
 struct Unk020a4704Z {
     /* 00 */ struct Unk0209fea8 mUnk_00;

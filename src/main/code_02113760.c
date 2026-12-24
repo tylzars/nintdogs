@@ -89,12 +89,12 @@ void func_02113e44(struct ItemObject *a0, s32 *a1) {
     NNS_G2dGetUnpackedScreenData(v1->mUnk_24, (NNSG2dBinaryBlockHeader **) &v1->mUnk_34);
     v3 = 0;
     for (v2 = 0; v2 < 0x28; v2++) {
-        v1->mUnk_38[v2].mUnk_00 = 1;
-        v1->mUnk_38[v2].mUnk_06 = v3;
-        v1->mUnk_38[v2].mUnk_08 = v3;
-        v1->mUnk_38[v2].mUnk_0a = v3;
-        v1->mUnk_38[v2].mUnk_0c = v3;
-        v1->mUnk_38[v2].mUnk_04 = 1;
+        v1->mUnk_38[v2].mVisible = 1;
+        v1->mUnk_38[v2].mOffsetX = v3;
+        v1->mUnk_38[v2].mOffsetY = v3;
+        v1->mUnk_38[v2].mShiftX = v3;
+        v1->mUnk_38[v2].mShiftY = v3;
+        v1->mUnk_38[v2].mPriority = 1;
     }
     v1->mUnk_2b8 = v3;
     v1->mUnk_00 = v3;
@@ -146,44 +146,44 @@ void func_02113938(struct ItemObject *a0) {
     v2 = 0;
     a0->mMotion.mPos = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
     do {
-        v1->mUnk_38[v2].mUnk_00 = 1;
+        v1->mUnk_38[v2].mVisible = 1;
         v2++;
     } while (v2 < 0x28);
-    v1->mUnk_38[36].mUnk_00 = 0;
-    v1->mUnk_38[37].mUnk_00 = 0;
-    v1->mUnk_38[38].mUnk_00 = 0;
-    v1->mUnk_38[39].mUnk_00 = 0;
+    v1->mUnk_38[36].mVisible = 0;
+    v1->mUnk_38[37].mVisible = 0;
+    v1->mUnk_38[38].mVisible = 0;
+    v1->mUnk_38[39].mVisible = 0;
     v4 = (s8) v1->mUnk_08 + 1;
     switch (v4) {
         case 0:
-            v1->mUnk_38[36].mUnk_00 = 1;
+            v1->mUnk_38[36].mVisible = 1;
             break;
         case 1:
-            v1->mUnk_38[37].mUnk_00 = 1;
+            v1->mUnk_38[37].mVisible = 1;
             break;
         case 2:
-            v1->mUnk_38[38].mUnk_00 = 1;
+            v1->mUnk_38[38].mVisible = 1;
             break;
         case 3:
-            v1->mUnk_38[39].mUnk_00 = 1;
+            v1->mUnk_38[39].mVisible = 1;
             break;
     }
     v5 = v1->mUnk_00;
     switch (v5) {
         case 0:
-            v1->mUnk_38[31].mUnk_00 = 0;
+            v1->mUnk_38[31].mVisible = 0;
             break;
         case 1:
-            v1->mUnk_38[32].mUnk_00 = 0;
+            v1->mUnk_38[32].mVisible = 0;
             break;
         case 2:
-            v1->mUnk_38[33].mUnk_00 = 0;
+            v1->mUnk_38[33].mVisible = 0;
             break;
         case 3:
-            v1->mUnk_38[34].mUnk_00 = 0;
+            v1->mUnk_38[34].mVisible = 0;
             break;
         case 4:
-            v1->mUnk_38[35].mUnk_00 = 0;
+            v1->mUnk_38[35].mVisible = 0;
             break;
     }
     v6 = v1->mUnk_09;
@@ -192,14 +192,14 @@ void func_02113938(struct ItemObject *a0) {
         return;
     }
     v7 = data_02159e94;
-    if ((v7->mUnk_82.mUnk_02 & 1) == 0) {
+    if ((v7->mUnk_82.mFlags & 1) == 0) {
         return;
     }
     v8 = RectTableFindContaining(v1->mUnk_0c, (s16) v7->mUnk_86 + 0x80, 0x60 - (s16) v7->mUnk_88);
     if (v8 == -1) {
         return;
     }
-    if ((data_02159e94->mUnk_82.mUnk_02 & 2) != 0) {
+    if ((data_02159e94->mUnk_82.mFlags & 2) != 0) {
         v9 = v8 - 0x15;
         switch (v9) {
             case 0:
@@ -307,7 +307,7 @@ void func_02113938(struct ItemObject *a0) {
         s32 b0[13] = {8, 9, 0xa, 0xb, 0xc, 0xd, 0xe, 0xf, 0x15, 0x16, 0x17, 0x18, 0x19};
 
         v15 = 0xd;
-        v14 = data_0214d5fc.mUnk_02;
+        v14 = gKeyState.mDown;
         if ((u16) (v14 & 0x80) != 0 || (u16) (v14 & 2) != 0) {
             v15 -= 0xd;
         }
@@ -315,7 +315,7 @@ void func_02113938(struct ItemObject *a0) {
             v15 += 0xd;
         }
         func_0208b5c4((struct SoundEmitter *) &a0->mSound, b52[v10 + v15]);
-        v1->mUnk_38[b0[v10]].mUnk_00 = 0;
+        v1->mUnk_38[b0[v10]].mVisible = 0;
         v1->mUnk_04 = v8;
         a0->mStatus.mMoveLevel = 0x1f40000;
     }

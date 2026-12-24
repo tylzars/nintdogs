@@ -365,7 +365,7 @@ void func_020d50a4(void) {
         v2 = v1->mUnk_02;
         if (v2 != 0) {
             if (v2 == 1) {
-                if ((u16) (data_0214d5fc.mUnk_02 & 0xcf3) != 0 || (data_0214d624.mUnk_02 & 1) != 0 ||
+                if ((u16) (gKeyState.mDown & 0xcf3) != 0 || (gTouchState.mFlags & 1) != 0 ||
                     data_02158ac4->mUnk_10 != 0) {
                     v1->mUnk_08 = 0;
                 } else {
@@ -375,7 +375,7 @@ void func_020d50a4(void) {
                     data_02159e68->mUnk_02 = 0;
                 }
             }
-        } else if (((u16) (data_0214d5fc.mUnk_02 & 0xcf3) != 0 || (data_0214d624.mUnk_02 & 1) != 0 ||
+        } else if (((u16) (gKeyState.mDown & 0xcf3) != 0 || (gTouchState.mFlags & 1) != 0 ||
                     data_02158ac4->mUnk_10 != 0) &&
                    func_020027c0(2, 1) == 0) {
             data_02159e68->mUnk_02 = 1;

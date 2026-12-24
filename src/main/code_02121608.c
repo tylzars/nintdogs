@@ -47,19 +47,19 @@
 #include "main/code_0211fe38.h"
 #include "main/code_02120804.h"
 
-struct Unk02145f98B data_0214b9c4 = {0,
-                                     'oCmp',
-                                     'DInf',
-                                     (s32(*)()) func_0212172c,
-                                     (s32(*)()) func_02121728,
-                                     (s32(*)()) func_02121724,
-                                     (s32(*)()) func_0212166c,
-                                     (s32(*)()) func_02121668,
-                                     (s32(*)()) func_02121664,
-                                     (s32(*)()) func_02121654,
-                                     (s32(*)()) func_02121628,
-                                     (s32(*)()) func_02121624,
-                                     (s32(*)()) func_02121608};
+struct SceneHandlers data_0214b9c4 = {0,
+                                      'oCmp',
+                                      'DInf',
+                                      (s32(*)()) func_0212172c,
+                                      (s32(*)()) func_02121728,
+                                      (s32(*)()) func_02121724,
+                                      (s32(*)()) func_0212166c,
+                                      (s32(*)()) func_02121668,
+                                      (s32(*)()) func_02121664,
+                                      (s32(*)()) func_02121654,
+                                      (s32(*)()) func_02121628,
+                                      (s32(*)()) func_02121624,
+                                      (s32(*)()) func_02121608};
 
 const u8 data_02131a14[4] = {0, 1, 2, 0};
 const u8 data_02131a20[4] = {7, 0xc, 0x11, 0};
@@ -206,8 +206,8 @@ void func_0212172c(struct Unk0212166c *a0) {
         v34 = v26 + 1;
         v26 = v34;
     } while (v34 < 3);
-    data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_838 = 3;
-    data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 0;
+    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_838 = 3;
+    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_83c = 0;
     func_020ed458(0x41, "/fs_dogReport_bg.NCLR", "/fs_dogReport_bg.NCGR", "", "/fs_dogReport_bg.NSCR");
 }
 
@@ -226,7 +226,7 @@ void func_0212166c(struct Unk0212166c *a0) {
         default:
             return;
         case 0:
-            if (data_02159eb4->mUnk_48bc != 1) {
+            if (data_02159eb4->mKeepPressDone != 1) {
                 return;
             }
             a0->mUnk_48 = -1;
@@ -261,5 +261,5 @@ void func_02121628(void) {
 void func_02121624(void) {}
 
 void func_02121608(void) {
-    data_02159eb4->mUnk_4868 = 1;
+    data_02159eb4->mLeaveDone = 1;
 }

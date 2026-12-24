@@ -6,9 +6,9 @@
 #include "code_020033f8.h"
 
 struct Unk020fbde0;
-struct Unk020fbf44B;
+struct CellState;
 struct Unk02085ce8;
-struct Unk02102c34X;
+struct CellLayer;
 struct Unkov001_0215ba74;
 struct Unkov001_0215bb70;
 struct Unkov001_0215c540;
@@ -45,7 +45,7 @@ struct Unkov001_0215c540 {
     /* 002c */ s32 mUnk_2c;
     /* 0030 */ s32 mUnk_30;
     /* 0034 */ u8 mUnk_34[0xc000];
-    /* c034 */ struct Unk020fbf44B mUnk_c034[12];
+    /* c034 */ struct CellState mUnk_c034[12];
     /* c0f4 */ s32 mUnk_c0f4;
     /* c0f8 */ u8 pad_c0f8[0x6];
     /* c0fe */ u16 mUnk_c0fe;

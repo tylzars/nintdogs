@@ -82,13 +82,13 @@ void func_0209cd9c(struct Unk0209ba74 *a0) {
 
     v1 = &a0->mUnk_1cc0;
     func_020ff59c(v1->mUnk_08, v1->mUnk_0a);
-    if (data_02159eb4->mUnk_4860 == 0) {
+    if (data_02159eb4->mSubTouchEnabled == 0) {
         return;
     }
-    v2 = data_0214d624.mUnk_01;
-    v3 = data_0214d624.mUnk_00;
+    v2 = gTouchState.mY;
+    v3 = gTouchState.mX;
     v4 = func_021027bc(2, v3, v2);
-    if ((data_0214d624.mUnk_02 & 2) == 0) {
+    if ((gTouchState.mFlags & 2) == 0) {
         return;
     }
     if (v4 == a0->mUnk_0c) {
@@ -148,7 +148,7 @@ static inline s32 func_0209c42c_inline(struct Unk0209ba74 *a) {
 }
 
 void func_0209c42c(struct Unk0209ba74 *a0) {
-    struct Unk021482b8B *v2;
+    struct ItemEntry *v2;
     s32 v3;
     s32 v4;
     s32 v6;
@@ -161,16 +161,16 @@ void func_0209c42c(struct Unk0209ba74 *a0) {
     s32 l;
     struct Unk0209ba74B *v65;
     s32 *v66;
-    struct Unk021482b8B *v67;
+    struct ItemEntry *v67;
     s32 v72;
     struct Unk0209c42cX b8;
     u16 b16[14];
 
     v65 = &a0->mUnk_1cc0;
     v2 = func_020ff59c(v65->mUnk_08, v65->mUnk_0a);
-    v3 = func_021027bc(2, data_0214d624.mUnk_00, data_0214d624.mUnk_01);
-    v4 = data_02159eb4->mUnk_4860 != 0 && (data_0214d624.mUnk_02 & 2) != 0;
-    v6 = data_02159eb4->mUnk_4860 != 0 && (data_0214d624.mUnk_02 & 2) == 0;
+    v3 = func_021027bc(2, gTouchState.mX, gTouchState.mY);
+    v4 = data_02159eb4->mSubTouchEnabled != 0 && (gTouchState.mFlags & 2) != 0;
+    v6 = data_02159eb4->mSubTouchEnabled != 0 && (gTouchState.mFlags & 2) == 0;
     v7 = 0;
     func_02102c14(2, 4, 0);
     func_02102c14(2, 5, 0);
@@ -297,11 +297,13 @@ void func_0209c42c(struct Unk0209ba74 *a0) {
         b8.mUnk_04 = n % 0xa + 0x30;
         b8.mUnk_06 = v57;
         func_020f1d00(v57, a0->mUnk_28[3].mUnk_00);
-        func_020f1a44(v57, data_02159eb4->mUnk_1dec[2].mUnk_18, a0->mUnk_28[3].mUnk_00, a0->mUnk_28[3].mUnk_02, &b8, 7);
+        func_020f1a44(v57, data_02159eb4->mLayers[2].mLabelLayout, a0->mUnk_28[3].mUnk_00, a0->mUnk_28[3].mUnk_02, &b8,
+                      7);
         c = func_0209b034(v2, a0->mUnk_1cc0.mUnk_00);
         func_0209ac14(b16, 0xc, c * a0->mUnk_04);
         func_020f1d00(v57, a0->mUnk_28[2].mUnk_00);
-        func_020f1a44(v57, data_02159eb4->mUnk_1dec[2].mUnk_18, a0->mUnk_28[2].mUnk_00, a0->mUnk_28[2].mUnk_02, b16, 7);
+        func_020f1a44(v57, data_02159eb4->mLayers[2].mLabelLayout, a0->mUnk_28[2].mUnk_00, a0->mUnk_28[2].mUnk_02, b16,
+                      7);
         switch (a0->mUnk_20) {
             case 0:
                 break;
@@ -436,19 +438,19 @@ const struct Unk0212be60 data_0212be60[5] = {{data_0213d474, data_0213d39c, data
                                              {data_0213d444, data_0213d3fc, data_0213d45c, data_0213d778, data_0213d33c,
                                               data_0213d890, data_0213d8ac, data_0213d8c8}};
 
-struct Unk02145f98B data_0213dad4 = {0,
-                                     'Dtl-',
-                                     'Shop',
-                                     (s32(*)()) func_0209be50,
-                                     (s32(*)()) func_0209be4c,
-                                     (s32(*)()) func_0209be34,
-                                     (s32(*)()) func_0209ba74,
-                                     (s32(*)()) func_0209ba70,
-                                     (s32(*)()) func_0209ba6c,
-                                     (s32(*)()) func_0209b9fc,
-                                     (s32(*)()) func_0209b9b8,
-                                     (s32(*)()) func_0209b97c,
-                                     (s32(*)()) func_0209b8b4};
+struct SceneHandlers data_0213dad4 = {0,
+                                      'Dtl-',
+                                      'Shop',
+                                      (s32(*)()) func_0209be50,
+                                      (s32(*)()) func_0209be4c,
+                                      (s32(*)()) func_0209be34,
+                                      (s32(*)()) func_0209ba74,
+                                      (s32(*)()) func_0209ba70,
+                                      (s32(*)()) func_0209ba6c,
+                                      (s32(*)()) func_0209b9fc,
+                                      (s32(*)()) func_0209b9b8,
+                                      (s32(*)()) func_0209b97c,
+                                      (s32(*)()) func_0209b8b4};
 
 void func_0209be50(struct Unk0209ba74 *a0) {
     struct Unk0209ba74B *v1;
@@ -458,7 +460,7 @@ void func_0209be50(struct Unk0209ba74 *a0) {
     s16 *v5;
     const struct Unk0212be60 *v11;
     s32 v6;
-    struct Unk021482b8B *v8;
+    struct ItemEntry *v8;
     s32 v9;
     const struct Unk0212bdd0 *v10;
     NNSG2dBinaryFileHeader *v12;
@@ -482,7 +484,7 @@ void func_0209be50(struct Unk0209ba74 *a0) {
     s32 v37;
     s32 *v39;
     struct Unk0209ba74B *v38;
-    struct Unk021482b8B *v40;
+    struct ItemEntry *v40;
     s32 v41;
     s32 v42;
     s32 v43;
@@ -528,8 +530,8 @@ void func_0209be50(struct Unk0209ba74 *a0) {
     func_0210334c(2, v15);
     func_021032f0(2, v16);
     func_020ed458(v6, v11->mUnk_14, v11->mUnk_18, "", v11->mUnk_1c);
-    data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_838 = 1;
-    data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 1;
+    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_838 = 1;
+    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
     v17 = v1->mUnk_00;
     switch (v17) {
         case 0:
@@ -545,7 +547,7 @@ void func_0209be50(struct Unk0209ba74 *a0) {
             v10 = &data_0212bddc;
             break;
         case 3:
-            v18 = v8->mUnk_02;
+            v18 = v8->mId;
             switch (v18) {
                 case 0x1f:
                     v10 = &data_0212be54;
@@ -624,7 +626,8 @@ void func_0209be50(struct Unk0209ba74 *a0) {
 
         func_0209ac14(b52, 0xc, v6 * a0->mUnk_04);
         func_020f1d00(0, a0->mUnk_28[2].mUnk_00);
-        func_020f1a44(0, data_02159eb4->mUnk_1dec[2].mUnk_18, a0->mUnk_28[2].mUnk_00, a0->mUnk_28[2].mUnk_02, b52, 7);
+        func_020f1a44(0, data_02159eb4->mLayers[2].mLabelLayout, a0->mUnk_28[2].mUnk_00, a0->mUnk_28[2].mUnk_02, b52,
+                      7);
     }
     v33 = v1->mUnk_00;
     switch (v33) {
@@ -662,7 +665,7 @@ void func_0209be50(struct Unk0209ba74 *a0) {
     func_02102c14(2, v45, v44);
     func_020f9a28();
     func_020f860c();
-    data_02159eb4->mUnk_1dec[0].mUnk_24.mUnk_20 = 3;
+    data_02159eb4->mLayers[0].mBgImage.mUnk_20 = 3;
 }
 
 void func_0209be4c(void) {}

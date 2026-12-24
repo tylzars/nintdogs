@@ -7,7 +7,7 @@
 
 struct Unk02085ce8;
 struct Unk020fbde0;
-struct Unk02102c34X;
+struct CellLayer;
 
 void func_02103240(s32 a0, s32 a1, s32 a2);
 s32 func_02103268(s32 a0, s32 a1);

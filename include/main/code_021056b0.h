@@ -10,7 +10,7 @@ struct Unk02106454X;
 #include "code_02085d14.h"
 #include "screen_data_unpack.h"
 
-struct Unk02107b64;
+struct TouchButton;
 struct Unk0214cf5cB;
 
 void func_021056b0(struct Unk02106454X *a0);

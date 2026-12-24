@@ -71,8 +71,8 @@ void func_0209f9c0(struct Unk0209f75c *a0) {
     func_0210334c(2, v5);
     func_021032f0(2, v6);
     func_020ed458(0x22, "/recycle_group_bg.NCLR", "/recycle_group_bg.NCGR", "", "/recycle_group.NSCR");
-    data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_838 = 5;
-    data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 1;
+    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_838 = 5;
+    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
     func_020ff1b4(0x33);
     func_020ed370(0x33, "/ht_shopUp_bg_02.NCLR", "/ht_shopUp_bg_02.NCGR", "/ht_shopUp_bg_02.NSCR",
                   "/ht_shopUp_bg_02.NSCR");
@@ -105,5 +105,5 @@ void func_0209f9c0(struct Unk0209f75c *a0) {
         func_020d2c64(8, 0x2457, 0, 0, 1);
         *v1 = 1;
     }
-    data_02159eb4->mUnk_1dec[0].mUnk_24.mUnk_20 = 3;
+    data_02159eb4->mLayers[0].mBgImage.mUnk_20 = 3;
 }

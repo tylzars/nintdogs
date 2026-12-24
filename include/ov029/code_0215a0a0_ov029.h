@@ -4,7 +4,7 @@
 
 struct Unk0200562c;
 struct Unk0207d42cB;
-struct Unk0215a028;
+struct Console;
 struct Unk02006cb4;
 struct Unkov029_0215a388Z;
 
@@ -14,7 +14,7 @@ struct Unkov029_0215a388Z {
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
-    /* 14 */ struct Unk0215a028 *mUnk_14;
+    /* 14 */ struct Console *mUnk_14;
     /* 18 */ struct Unk02006cb4 *mUnk_18;
     /* 1c */ struct Unk02006cb4 *mUnk_1c;
 };

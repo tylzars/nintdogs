@@ -59,7 +59,7 @@ s32 func_020fadb0(s32 a0) {
     s32 v1;
 
     v1 = 0;
-    if (data_0215a008->mUnk_00 == a0) {
+    if (data_0215a008->mPanelId == a0) {
         v1 = 1;
     }
     return v1;
@@ -72,7 +72,7 @@ void func_020fada8(void) {}
 void func_020fada4(void) {}
 
 void func_020fad8c(void) {
-    data_0215a008->mUnk_198 = 1;
+    data_0215a008->mOpenDone = 1;
 }
 
 void func_020fad88(void) {}
@@ -82,5 +82,5 @@ void func_020fad84(void) {}
 void func_020fad80(void) {}
 
 void func_020fad68(void) {
-    data_0215a008->mUnk_19c = 1;
+    data_0215a008->mCloseDone = 1;
 }

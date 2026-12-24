@@ -127,7 +127,7 @@ s32 func_ov005_02164960(struct ItemObject *a0, Vec3 *a1, Vec3 *a2) {
     struct Unkov005_02164100B *v1;
 
     v1 = a0->mWork;
-    if (func_02044980(a0->mStatus.mUnk_10) != 0 && (data_02159e94->mUnk_82.mUnk_02 & 1) != 0) {
+    if (func_02044980(a0->mStatus.mUnk_10) != 0 && (data_02159e94->mUnk_82.mFlags & 1) != 0) {
         a1->x = v1->mUnk_04.x;
         a1->y = v1->mUnk_04.y;
         a1->z = v1->mUnk_04.z;
@@ -265,7 +265,7 @@ void func_ov005_02164100(struct ItemObject *a0) {
         a0->mMotion.mPos.y = func_ov005_0216483c_inline(
             data_ov005_02165f3c, func_02028120(func_01ffdb08(func_ov005_02164100_inline2(a0)->mUnk_00)));
     }
-    if ((data_02159e94->mUnk_82.mUnk_02 & 2) != 0) {
+    if ((data_02159e94->mUnk_82.mFlags & 2) != 0) {
         func_0208b9c8((struct SoundEmitter *) (&a0->mSound), 5);
     }
     v10 = data_02159e94->mUnk_86;
@@ -289,7 +289,7 @@ void func_ov005_02164100(struct ItemObject *a0) {
     b56.z = 0;
     v20 = (v19 * 0xb60b60b60bLL + 0x80000000000);
     func_020c2be8(&a0->mMotion.mRotation, &b56, (u16) ((v20 >> 32) >> 0xc));
-    if ((data_02159e94->mUnk_82.mUnk_02 & 1) != 0) {
+    if ((data_02159e94->mUnk_82.mFlags & 1) != 0) {
         func_ov005_02164100_inline(&b68, a0->mMotion.mRotation.mRows[2].x, a0->mMotion.mRotation.mRows[2].y,
                                    a0->mMotion.mRotation.mRows[2].z);
         v29 = &v1->mUnk_04;

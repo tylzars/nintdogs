@@ -8,7 +8,7 @@ struct Unk020b89fc;
 struct Unk020ba16cB;
 struct Unk020bf57c;
 struct ItemObject;
-struct Unk02131b48;
+struct ItemPickEntry;
 struct Unk02159ea8B;
 
 struct Unk02140bbc {
@@ -18,10 +18,10 @@ struct Unk02140bbc {
     /* c */ s32 mUnk_0c;
 };
 
-struct Unk02131b48 {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 mUnk_01;
-    /* 2 */ u8 mUnk_02[0x6];
+struct ItemPickEntry {
+    /* 0 */ u8 mKind;
+    /* 1 */ u8 mId;
+    /* 2 */ u8 mTiers[0x6];
 };
 
 struct Unk02159ea8B {

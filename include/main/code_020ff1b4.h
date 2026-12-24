@@ -15,7 +15,7 @@ struct Unk02102d24W;
 struct Unk020fbe04B;
 struct Unk020ffcb4;
 struct Unk0214cf5cB;
-struct Unk0215a028;
+struct Console;
 
 struct Unk020ff5e8W {
     /* 0 */ u8 pad_00[0xa];
@@ -38,10 +38,10 @@ void *func_020ff1b4(s32 a0);
 void func_020ff29c(char *a0, s32 a1, char *a2);
 void func_020ff2b4(void);
 s32 func_020ff358(void);
-void func_020ff3ac(struct Unk0215a028 *a0, struct Unk0207d42cB **a1);
+void func_020ff3ac(struct Console *a0, struct Unk0207d42cB **a1);
 s32 func_020ff42c(s32 a0, void *a1, u16 a2);
 void func_020ff4d4(void);
-struct Unk021482b8B *func_020ff59c(s32 a0, s32 a1);
+struct ItemEntry *func_020ff59c(s32 a0, s32 a1);
 struct Unk02102d24W *func_020ff5e8(s32 a0, s32 a1, s32 a2, NNSG2dBinaryFileHeader *a3, Unk02085d14 *a4,
                                    NNSG2dPaletteData *a5, u16 a6, s32 a7);
 struct Unk02102d24W *func_020ff75c(s32 a0, s32 a1, s32 a2, char *a3, s32 a4);
@@ -54,7 +54,7 @@ s32 func_020ff8a0(s32 a0);
 #include "code_020033f8.h"
 
 struct Unk020ffcb4C;
-struct Unk021482b8B;
+struct ItemEntry;
 
 struct Unk020ffcb4C {
     /* 0 */ u8 pad_00[0xc];
@@ -74,7 +74,7 @@ struct Unk020ffcb4 {
     /* 0024 */ s32 mUnk_24;
     /* 0028 */ s32 mUnk_28;
     /* 002c */ struct Unk0209fea8 mUnk_2c;
-    /* 0094 */ struct Unk021482b8B mUnk_94[70];
+    /* 0094 */ struct ItemEntry mUnk_94[70];
     /* 0954 */ s16 mUnk_954[3];
     /* 095a */ s16 mUnk_95a[3];
     /* 0960 */ s16 mUnk_960[2396];
@@ -93,7 +93,7 @@ extern const u16 data_0213165c[];
 struct Unk021005d8B;
 struct Unk021005d8C;
 struct Unk021005d8D;
-struct Unk02145f98B;
+struct SceneHandlers;
 
 struct Unk021005d8B {
     /* 0 */ u16 mUnk_00[3];
@@ -107,4 +107,4 @@ struct Unk021005d8D {
     /* 00 */ u16 mUnk_00[13];
 };
 
-extern struct Unk02145f98B data_0214575c;
+extern struct SceneHandlers data_0214575c;

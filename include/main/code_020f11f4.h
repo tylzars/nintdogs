@@ -6,7 +6,7 @@
 #include "code_02005e68.h"
 #include "code_020033f8.h"
 
-extern struct Unk02145f98B data_02144c2c;
+extern struct SceneHandlers data_02144c2c;
 
 void func_020f1300(s32 a0, s32 a1);
 void func_020f1294(void);

@@ -48,24 +48,24 @@
 
 s32 func_020fad44(void) {
     s32 v1;
-    struct Unk0215a028 *v2;
+    struct Console *v2;
 
     v1 = 0;
     v2 = data_02159eb4;
-    if (v2->mUnk_b8 == 2) {
-        v1 = v2->mUnk_1d0c.mUnk_00;
+    if (v2->mScene == 2) {
+        v1 = v2->mScriptData.mUnk_00;
     }
     return v1;
 }
 
 s32 func_020fad20(void) {
     s32 v1;
-    struct Unk0215a028 *v2;
+    struct Console *v2;
 
     v1 = 0;
     v2 = data_02159eb4;
-    if (v2->mUnk_b8 == 2) {
-        v1 = v2->mUnk_1d0c.mUnk_04;
+    if (v2->mScene == 2) {
+        v1 = v2->mScriptData.mUnk_04;
     }
     return v1;
 }
@@ -163,8 +163,8 @@ void func_020faae0(struct Unk020f4f70 *a0) {
     }
 }
 
-static inline struct Unk020f4f70 *func_020faabc_inline(struct Unk0215a028 *a0) {
-    return (struct Unk020f4f70 *) a0->mUnk_c4;
+static inline struct Unk020f4f70 *func_020faabc_inline(struct Console *a0) {
+    return (struct Unk020f4f70 *) a0->mSceneWork;
 }
 
 s32 func_020faabc(void) {
@@ -172,19 +172,19 @@ s32 func_020faabc(void) {
 }
 
 void func_020faa90(s32 a0) {
-    struct Unk0215a028 *v1;
+    struct Console *v1;
     struct Unk020f4f70 *v2;
 
     v1 = data_02159eb4;
     v2 = func_020faabc_inline(v1);
-    if (v1->mUnk_b8 == 2) {
+    if (v1->mScene == 2) {
         v2->mUnk_270 = 1;
         v2->mUnk_272 = a0;
     }
 }
 
 void func_020fa374(struct Unk020f4f70 *a0) {
-    struct Unk0215a008 *v11;
+    struct PanelState *v11;
     s32 v10;
     s32 v9;
     s32 v8;
@@ -422,10 +422,10 @@ void func_020fa374(struct Unk020f4f70 *a0) {
             return;
         case 0x1a:
             v11 = data_0215a008;
-            if (v11->mUnk_00 != 0xa) {
+            if (v11->mPanelId != 0xa) {
                 return;
             }
-            if (v11->mUnk_08 != 3) {
+            if (v11->mState != 3) {
                 return;
             }
             func_020f4f70(a0, 0x27);
@@ -437,19 +437,19 @@ void func_020fa374(struct Unk020f4f70 *a0) {
     }
 }
 
-struct Unk02145f98B data_02144eb0 = {0,
-                                     'pt@@',
-                                     'Scri',
-                                     (s32(*)()) func_020f9f54,
-                                     (s32(*)()) func_020f9f34,
-                                     (s32(*)()) func_020f9f30,
-                                     (s32(*)()) func_020f9e90,
-                                     (s32(*)()) func_020f9e8c,
-                                     (s32(*)()) func_020f9e88,
-                                     (s32(*)()) func_020f9e70,
-                                     (s32(*)()) func_020f9e24,
-                                     (s32(*)()) func_020f9e18,
-                                     (s32(*)()) func_020f9db8};
+struct SceneHandlers data_02144eb0 = {0,
+                                      'pt@@',
+                                      'Scri',
+                                      (s32(*)()) func_020f9f54,
+                                      (s32(*)()) func_020f9f34,
+                                      (s32(*)()) func_020f9f30,
+                                      (s32(*)()) func_020f9e90,
+                                      (s32(*)()) func_020f9e8c,
+                                      (s32(*)()) func_020f9e88,
+                                      (s32(*)()) func_020f9e70,
+                                      (s32(*)()) func_020f9e24,
+                                      (s32(*)()) func_020f9e18,
+                                      (s32(*)()) func_020f9db8};
 
 void func_020fa340(void) {
     s32 v1;
@@ -482,7 +482,7 @@ void func_020fa2b0(s32 a0) {
 }
 
 void func_020f9f54(struct Unk020f4f70 *a0) {
-    struct Unk0215a028 *v1;
+    struct Console *v1;
     s32 v3;
     NNSG2dBinaryFileHeader *v4;
     NNSG2dBinaryFileHeader *v5;
@@ -501,7 +501,7 @@ void func_020f9f54(struct Unk020f4f70 *a0) {
 
     v1 = data_02159eb4;
     v2 = &a0->mUnk_1c48;
-    if (v1->mUnk_a8 == 6) {
+    if (v1->mMode == 6) {
         v1->mUnk_483c = 0x2000;
     }
     func_020ff1b4(9);
@@ -547,8 +547,8 @@ void func_020f9f54(struct Unk020f4f70 *a0) {
         v10 = 1;
     }
     if (v10 != 0) {
-        data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_838 = 1;
-        data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 1;
+        data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_838 = 1;
+        data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
         func_020ed458(9, "/script.NCLR", "/bg_script.NCGR", "", "/bg_script.NSCR");
     }
     v11 = a0->mUnk_08;
@@ -624,7 +624,7 @@ void func_020f9e90(struct Unk020f4f70 *a0) {
         v1->mUnk_08 = 0;
     }
     func_020f66a4(&a0->mUnk_0c);
-    v3 = data_02159eb4->mUnk_a8;
+    v3 = data_02159eb4->mMode;
     switch (v3) {
         case 5:
             func_020faae0(a0);
@@ -675,7 +675,7 @@ void func_020f9db8(struct Unk020f4f70 *a0) {
     a0->mUnk_00 = a0->mUnk_00 - 1;
     v1 = a0->mUnk_00;
     if (v1 < 0) {
-        data_02159eb4->mUnk_4868 = 1;
+        data_02159eb4->mLeaveDone = 1;
         return;
     }
     func_020ece5c(2, &a0->mUnk_f0, v1, 0x10);

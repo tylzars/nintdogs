@@ -30,7 +30,7 @@ void func_02100c38(s32 a0, s32 a1) {
     s32 v3;
     s32 v15;
     s32 v5;
-    struct Unk021482b8B *v4;
+    struct ItemEntry *v4;
     s32 v6;
     struct Unk020ffcb4 *v2;
     s32 v10;
@@ -38,7 +38,7 @@ void func_02100c38(s32 a0, s32 a1) {
     u16 b16[18];
 
     v1 = a1;
-    v2 = (struct Unk020ffcb4 *) data_02159eb4->mUnk_c4;
+    v2 = (struct Unk020ffcb4 *) data_02159eb4->mSceneWork;
     v3 = 0;
     func_021013cc((struct Unk02101258B *) b16, a0);
     if (v1 < 0 || v1 >= 0x46) {
@@ -47,7 +47,7 @@ void func_02100c38(s32 a0, s32 a1) {
     v4 = &v2->mUnk_94[v1];
     func_02101258(v2, (struct Unk02101258B *) b16, v4);
     func_020ff75c(5, 2, b16[0], v4->mUnk_08, a0);
-    v6 = v4->mUnk_02;
+    v6 = v4->mId;
     for (v5 = 0; v5 < 3; v5++) {
         v3 += v6 == v2->mUnk_954[v5] ? 1 : 0;
         v3 += v6 == v2->mUnk_95a[v5] ? 1 : 0;
@@ -60,11 +60,11 @@ void func_02100c38(s32 a0, s32 a1) {
     v12 = 0;
     v13 = 0x2a;
     do {
-        v14 = (v4->mUnk_02 == v2->mUnk_954[func_0209a094(v10)]);
+        v14 = (v4->mId == v2->mUnk_954[func_0209a094(v10)]);
         if (v14 != 0) {
             v15 = 0x29;
         } else {
-            v16 = v4->mUnk_0c;
+            v16 = v4->mCount;
             if (v3 >= v16) {
                 v15 = 0x2a;
             } else {

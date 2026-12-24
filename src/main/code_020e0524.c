@@ -34,7 +34,7 @@
 void func_020e10cc(struct Unk020e0e90 *a0) {
     s32 v1;
 
-    if ((u16) (data_0214d5fc.mUnk_00 & 0xc0b) != 0) {
+    if ((u16) (gKeyState.mPressed & 0xc0b) != 0) {
         a0->mUnk_1e = 2;
         func_0208f350(1);
     }
@@ -46,7 +46,7 @@ void func_020e10cc(struct Unk020e0e90 *a0) {
         } else {
             a0->mUnk_1e = 0;
         }
-        if ((data_0214d624.mUnk_02 & 2) != 0 && a0->mUnk_20 < 0x23) {
+        if ((gTouchState.mFlags & 2) != 0 && a0->mUnk_20 < 0x23) {
             a0->mUnk_1c = 0;
             a0->mUnk_1e = a0->mUnk_1e + 1;
             a0->mUnk_20 = 0x2d;
@@ -54,7 +54,7 @@ void func_020e10cc(struct Unk020e0e90 *a0) {
         }
     } else {
         a0->mUnk_22 = a0->mUnk_22 + 1;
-        if ((data_0214d624.mUnk_02 & 2) != 0) {
+        if ((gTouchState.mFlags & 2) != 0) {
             func_020e11cc();
         }
     }
@@ -84,7 +84,7 @@ void func_020e0e90(struct Unk020e0e90 *a0) {
                 a0->mUnk_06 = 0;
                 return;
             }
-            if ((data_0214d624.mUnk_02 & 2) == 0 && (u16) (data_0214d5fc.mUnk_00 & 0xc03) == 0) {
+            if ((gTouchState.mFlags & 2) == 0 && (u16) (gKeyState.mPressed & 0xc03) == 0) {
                 return;
             }
             func_020a59e4();
@@ -397,7 +397,7 @@ void func_020e0524(struct Unk0203b934_108 *a0) {
         func_020f9a28();
         return;
     }
-    v1 = data_02159eb4->mUnk_48bc;
+    v1 = data_02159eb4->mKeepPressDone;
     switch (v1) {
         case 1:
             v2 = func_020e0524_inline3(a0->mUnk_7c);

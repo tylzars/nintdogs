@@ -87,7 +87,7 @@ void func_020f240c(struct Unk020f1e64 *a0, Unk02085d14 *a1, struct Unk020fbde0 *
             }
             v10 += v24;
             v9 += v26;
-            data_02159eb8->mUnk_00 = data_02159eb8->mUnk_00 + 1;
+            data_02159eb8->mObjCount = data_02159eb8->mObjCount + 1;
             if (v10 >= v7->mUnk_00) {
                 v11 += v25;
                 v10 = 0;

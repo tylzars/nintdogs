@@ -2,10 +2,10 @@
 
 #include "types.h"
 
-struct Unk020f48ecZ;
+struct KeepState;
 
-void func_020f48ec(struct Unk020f48ecZ *a0);
-void func_020f49e0(struct Unk020f48ecZ *a0);
+void func_020f48ec(struct KeepState *a0);
+void func_020f49e0(struct KeepState *a0);
 void func_020f4afc(void);
 void func_020f4b0c(void);
 void func_020f4b1c(void);

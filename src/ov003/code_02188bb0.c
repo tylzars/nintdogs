@@ -290,7 +290,7 @@ void func_ov003_02188bb0(struct DogObject *a0, s32 a1, s32 a2, Vec3 *a3, s32 a4,
         func_0203e5e8(a0, (s16) (a1 + 0xec));
         return;
     }
-    if (((data_02159e94->mUnk_82.mUnk_02 & 2) != 0 || v10 > 1) && func_020298c0(a0, a1, a2, v1) != 0) {
+    if (((data_02159e94->mUnk_82.mFlags & 2) != 0 || v10 > 1) && func_020298c0(a0, a1, a2, v1) != 0) {
         return;
     }
     if (func_0202df7c(a0) != 0) {

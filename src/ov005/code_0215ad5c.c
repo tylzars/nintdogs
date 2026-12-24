@@ -99,7 +99,7 @@ void func_ov005_0215b238(struct DogObject *a0, Vec3 *a1, s32 a2) {
 
     if ((reg_GX_POWCNT & 0x8000) >> 0xf == 0) {
         v1 = data_02159e94;
-        if ((v1->mUnk_82.mUnk_02 & 1) != 0) {
+        if ((v1->mUnk_82.mFlags & 1) != 0) {
             v2 = v1->mUnk_98;
             v3 = v1->mUnk_94;
             if (v2 <= 0) {
@@ -123,7 +123,7 @@ void func_ov005_0215b238(struct DogObject *a0, Vec3 *a1, s32 a2) {
             }
         }
     }
-    if ((data_02159e94->mUnk_82.mUnk_02 & 1) == 0) {
+    if ((data_02159e94->mUnk_82.mFlags & 1) == 0) {
         a0->mCounters.mUnk_1a = a0->mCounters.mUnk_1a + 1;
     } else {
         a0->mCounters.mUnk_1a = 0;
@@ -173,14 +173,14 @@ void func_ov005_0215b238(struct DogObject *a0, Vec3 *a1, s32 a2) {
     a0->mUnk_488 = a0->mUnk_488 + 1;
     v15 = a0->mCounters.mUnk_1c;
     if (v15 > 0x14) {
-        if ((data_02159e94->mUnk_82.mUnk_02 & 1) != 0) {
+        if ((data_02159e94->mUnk_82.mFlags & 1) != 0) {
             func_0203e5e8(a0, 0x43d);
             return;
         }
         func_0203e5e8(a0, 0x440);
         return;
     }
-    if (((data_02159e94->mUnk_82.mUnk_02 & 2) != 0 || v15 > 1) && func_ov005_0215bc8c(a0, 1) != 0) {
+    if (((data_02159e94->mUnk_82.mFlags & 2) != 0 || v15 > 1) && func_ov005_0215bc8c(a0, 1) != 0) {
         return;
     }
     v16 = data_02159e94->mUnk_7a;

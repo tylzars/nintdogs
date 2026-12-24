@@ -52,7 +52,7 @@ void func_020a05c8(struct Unk0209fea8 *a0) {
     s32 v5;
     s32 v6;
     s32 v7;
-    struct Unk0215a028 *v8;
+    struct Console *v8;
     RectTableEntry *v9;
     s32 v13;
     s32 v39;
@@ -83,13 +83,13 @@ void func_020a05c8(struct Unk0209fea8 *a0) {
 
     v2 = func_020a05c8_inline3(a0, 7);
     v3 = func_020a05c8_inline3(a0, 8);
-    v4 = data_0214d624.mUnk_00;
-    v5 = data_0214d624.mUnk_01;
+    v4 = gTouchState.mX;
+    v5 = gTouchState.mY;
     v6 = func_0210303c(2, v2);
     v7 = v6 + func_02102eac(2, v2);
     v8 = data_02159eb4;
-    if (v8->mUnk_4860 != 0 && (data_0214d624.mUnk_02 & 1) != 0) {
-        v9 = RectTableGetEntry(v8->mUnk_1dec[2].mUnk_04, (u16) (a0->mUnk_04.mUnk_04 + 2));
+    if (v8->mSubTouchEnabled != 0 && (gTouchState.mFlags & 1) != 0) {
+        v9 = RectTableGetEntry(v8->mLayers[2].mRects, (u16) (a0->mUnk_04.mUnk_04 + 2));
         v10 = 1;
         v17 = (v9->mWidth + 1) / 2;
         v13 = v9->mAxisX.mPosition;

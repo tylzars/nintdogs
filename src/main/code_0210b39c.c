@@ -274,7 +274,7 @@ void func_0210c360(struct ItemObject *a0) {
     v1 = a0->mWork;
     func_02044980(a0->mStatus.mUnk_10);
     v2 = data_02159e94;
-    if ((v2->mUnk_82.mUnk_02 & 1) == 0) {
+    if ((v2->mUnk_82.mFlags & 1) == 0) {
         return;
     }
     if (v1->mUnk_04 <= 0) {
@@ -371,7 +371,7 @@ void func_0210c014(struct ItemObject *a0) {
         v2 = FX_Div(v1->mUnk_38, v1->mUnk_3c);
         func_0210b340(&v1->mUnk_40, &v1->mUnk_70, &a0->mMotion.mRotation, v2);
     } else {
-        v5 = data_02159e94->mUnk_82.mUnk_02;
+        v5 = data_02159e94->mUnk_82.mFlags;
         if ((v5 & 4) != 0 || gItemManager->mUnk_24 != 0) {
             func_020afbc4(a0);
             return;

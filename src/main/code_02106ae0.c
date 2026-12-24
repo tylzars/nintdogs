@@ -47,7 +47,7 @@ void func_0210717c(void) {
     u16 v3;
     struct Unk020c7c48W *v4;
     NNSG2dPaletteData *v6;
-    struct Unk020fc3f4 *v5;
+    struct Clock3d *v5;
     s32 v7;
     s32 v8;
     s32 v9;
@@ -65,17 +65,17 @@ void func_0210717c(void) {
             func_020ff5e8(2, v3, func_02102cd0(2, v3), v4->mUnk_88, v4->mUnk_8c, v4->mUnk_90, 1, 1);
         }
     }
-    v5 = &data_02159eb4->mUnk_1113c;
-    v6 = func_02006b68(v5->mUnk_0c);
+    v5 = &data_02159eb4->mClock3d;
+    v6 = func_02006b68(v5->mPalette);
     if (func_020fc51c() != 0) {
         v11 = func_02102cd0(2, 0x10);
         v12 = func_02102cd0(2, 0x11);
         v13 = func_02102cd0(2, 0x12);
         v14 = func_02102cd0(2, 0x13);
-        func_020ff5e8(2, 0x10, v11, v5->mUnk_04, v5->mUnk_08, v6, 0, 1);
-        func_020ff5e8(2, 0x11, v12, v5->mUnk_04, v5->mUnk_08, v6, 1, 1);
-        func_020ff5e8(2, 0x12, v13, v5->mUnk_04, v5->mUnk_08, v6, 2, 1);
-        func_020ff5e8(2, 0x13, v14, v5->mUnk_04, v5->mUnk_08, v6, 3, 1);
+        func_020ff5e8(2, 0x10, v11, v5->mCellLayout, v5->mImages, v6, 0, 1);
+        func_020ff5e8(2, 0x11, v12, v5->mCellLayout, v5->mImages, v6, 1, 1);
+        func_020ff5e8(2, 0x12, v13, v5->mCellLayout, v5->mImages, v6, 2, 1);
+        func_020ff5e8(2, 0x13, v14, v5->mCellLayout, v5->mImages, v6, 3, 1);
         func_02102c14(2, 0x10, 1);
         func_02102c14(2, 0x11, 1);
         func_02102c14(2, 0x12, 1);
@@ -88,15 +88,15 @@ void func_0210717c(void) {
     func_02102c14(2, 0x11, 0);
     func_02102c14(2, 0x12, 0);
     func_02102c14(2, 0x13, 0);
-    func_020ff5e8(2, 0x10, v7, v5->mUnk_04, v5->mUnk_08, v6, 0, 1);
+    func_020ff5e8(2, 0x10, v7, v5->mCellLayout, v5->mImages, v6, 0, 1);
     v9 = 0;
     v10 = 0;
     do {
-        func_020ff5e8(2, (u16) (v9 + 0x15), v8, v5->mUnk_04, v5->mUnk_08, v6, (u16) (v9 + 2), v10);
+        func_020ff5e8(2, (u16) (v9 + 0x15), v8, v5->mCellLayout, v5->mImages, v6, (u16) (v9 + 2), v10);
         v9++;
     } while (v9 < 0xa);
-    func_020ff5e8(2, 0x2b, v8, v5->mUnk_04, v5->mUnk_08, v6, 0xd, 0);
-    func_020ff5e8(2, 0x26, v8, v5->mUnk_04, v5->mUnk_08, v6, 0xc, 0);
+    func_020ff5e8(2, 0x2b, v8, v5->mCellLayout, v5->mImages, v6, 0xd, 0);
+    func_020ff5e8(2, 0x26, v8, v5->mCellLayout, v5->mImages, v6, 0xc, 0);
 }
 
 void func_02107018(struct Unk02106454X *a0) {
@@ -123,7 +123,7 @@ void func_02107018(struct Unk02106454X *a0) {
                 func_021082b0(&a0->mUnk_294);
                 func_021082b0(&a0->mUnk_2b4);
                 func_021082b0(&a0->mUnk_2d4);
-                data_02159eb4->mUnk_5028.mUnk_0c = 0;
+                data_02159eb4->mKeep.mOtherButtonsHidden = 0;
                 func_020f9734();
                 break;
         }
@@ -134,10 +134,10 @@ void func_02107018(struct Unk02106454X *a0) {
         func_02107b64(&a0->mUnk_18, 0);
     }
     if (v2 == 2) {
-        data_02159eb4->mUnk_5028.mUnk_0c = 0;
+        data_02159eb4->mKeep.mOtherButtonsHidden = 0;
         func_02102c14(2, 0x11, 1);
     } else {
-        data_02159eb4->mUnk_5028.mUnk_0c = 1;
+        data_02159eb4->mKeep.mOtherButtonsHidden = 1;
         func_02102c14(2, 0x11, 0);
     }
     if (v2 == 2) {
@@ -226,17 +226,17 @@ void func_02106bcc(struct Unk02106454X *a0) {
     u16 v3;
 
     func_02107ebc(&a0->mUnk_18, 2, 0xffff, 0, 0, 0, 1, 2, 2, 0xa, 0xa);
-    a0->mUnk_18.mUnk_28 = func_02106ff8;
-    a0->mUnk_18.mUnk_2c = func_02106fd8;
-    a0->mUnk_18.mUnk_30 = func_02106fd4;
-    a0->mUnk_18.mUnk_34 = func_02106fb8;
-    a0->mUnk_18.mUnk_38 = func_02106f9c;
+    a0->mUnk_18.mPressCallback = func_02106ff8;
+    a0->mUnk_18.mReleaseCallback = func_02106fd8;
+    a0->mUnk_18.mDoneCallback = func_02106fd4;
+    a0->mUnk_18.mHideCallback = func_02106fb8;
+    a0->mUnk_18.mShowCallback = func_02106f9c;
     func_02107ebc(&a0->mUnk_54, 2, 0xffff, 0, 9, 0xa, 0, 0, 0, 0xa, 0xa);
-    a0->mUnk_54.mUnk_28 = func_02106f68;
-    a0->mUnk_54.mUnk_2c = func_02106f34;
-    a0->mUnk_54.mUnk_30 = func_02106f30;
-    a0->mUnk_54.mUnk_34 = func_02106efc;
-    a0->mUnk_54.mUnk_38 = func_02106ec8;
+    a0->mUnk_54.mPressCallback = func_02106f68;
+    a0->mUnk_54.mReleaseCallback = func_02106f34;
+    a0->mUnk_54.mDoneCallback = func_02106f30;
+    a0->mUnk_54.mHideCallback = func_02106efc;
+    a0->mUnk_54.mShowCallback = func_02106ec8;
     func_02107ebc(&a0->mUnk_90, 2, 0x13, 1, 9, 0xa, 1, 2, 2, 3, 0);
     for (i = 0; i < 3; i++) {
         v2 = 4;
@@ -254,24 +254,24 @@ void func_02106bcc(struct Unk02106454X *a0) {
 
 void func_02106ae0(struct Unk02106454X *a0) {
     if (func_02107d0c(&a0->mUnk_18)) {
-        data_02159eb4->mUnk_1d80 = 3;
+        data_02159eb4->mHomeChoice = 3;
     }
     if (func_02107d0c(&a0->mUnk_54)) {
-        data_02159eb4->mUnk_1d80 = 2;
+        data_02159eb4->mHomeChoice = 2;
     }
     if (func_02107d0c(&a0->mUnk_90)) {
-        data_02159eb4->mUnk_1d80 = 1;
+        data_02159eb4->mHomeChoice = 1;
     }
     func_02107d0c(&a0->mUnk_cc[0]);
     func_02107d0c(&a0->mUnk_cc[1]);
     func_02107d0c(&a0->mUnk_cc[2]);
     if (func_02107d0c(&a0->mUnk_180[0])) {
-        data_02159eb4->mUnk_1d80 = 4;
+        data_02159eb4->mHomeChoice = 4;
     }
     if (func_02107d0c(&a0->mUnk_180[1])) {
-        data_02159eb4->mUnk_1d80 = 5;
+        data_02159eb4->mHomeChoice = 5;
     }
     if (func_02107d0c(&a0->mUnk_180[2])) {
-        data_02159eb4->mUnk_1d80 = 6;
+        data_02159eb4->mHomeChoice = 6;
     }
 }

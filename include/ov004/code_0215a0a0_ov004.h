@@ -4,11 +4,11 @@
 #include "code_02002e40.h"
 #include "main/code_020cd9f0.h"
 
-struct Unk020fbf44B;
+struct CellState;
 struct Unkov004_0215a948Z;
 struct Unkov004_0215a9d8;
 struct Unkov004_0215ab2cX;
-struct Unk02131b48;
+struct ItemPickEntry;
 struct Unkov004_0216ddf4;
 struct Unkov004_0216e3c0B;
 
@@ -57,7 +57,7 @@ void func_ov004_0215a6b4(void);
 s32 func_ov004_0215a758(void);
 s32 func_ov004_0215a770(void);
 void func_ov004_0215a788(void);
-struct Unk02131b48 *func_ov004_0215a8a0(void);
+struct ItemPickEntry *func_ov004_0215a8a0(void);
 void func_ov004_0215a8bc(void);
 void func_ov004_0215a8ec(void);
 s32 func_ov004_0215a91c(void);
@@ -73,7 +73,7 @@ struct Unkov001_0215c540;
 struct Unkov004_0215b240Z;
 
 struct Unkov004_0215b240Z {
-    /* 0 */ struct Unk020fbf44B mUnk_00;
+    /* 0 */ struct CellState mUnk_00;
 };
 
 void func_ov004_0215ad34(void);

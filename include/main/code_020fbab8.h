@@ -7,14 +7,14 @@
 
 struct Unk02006cb4;
 struct Unk020fb66c;
-struct Unk020fbf44B;
+struct CellState;
 struct Unk0207d42cB;
 struct Unk020fbca0;
 struct Unk020fbcb0;
 struct Unk020fbe04B;
 struct Unk020fbde0;
 struct Unk020fc0ecY;
-struct Unk020fc3f4;
+struct Clock3d;
 struct Unk020fd7f4;
 struct Unk020ff1b4Y;
 struct Unk02145210;

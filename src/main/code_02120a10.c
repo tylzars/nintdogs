@@ -98,11 +98,11 @@ void func_02120a10(struct Unk02120a10 *a0) {
             }
             break;
         case 2:
-            if (data_02159eb4->mUnk_4860 != 0) {
-                v7 = data_0214d624.mUnk_00;
-                v8 = data_0214d624.mUnk_01;
+            if (data_02159eb4->mSubTouchEnabled != 0) {
+                v7 = gTouchState.mX;
+                v8 = gTouchState.mY;
                 v9 = func_021027bc(2, v7, v8);
-                if ((data_0214d624.mUnk_02 & 2) != 0) {
+                if ((gTouchState.mFlags & 2) != 0) {
                     if (v9 == 4) {
                         func_02107ebc(&a0->mUnk_28, 2, 0x1a, 1, 4, 5, 0, 0, 0, 0xa, 0);
                         func_02107e14(&a0->mUnk_28, (s16) v7, (s16) v8);
@@ -154,7 +154,7 @@ void func_02120a10(struct Unk02120a10 *a0) {
                 break;
             }
             (a0->mUnk_08)--;
-            if ((data_0214d624.mUnk_02 & 1) == 0) {
+            if ((gTouchState.mFlags & 1) == 0) {
                 if (a0->mUnk_08 <= 0x18) {
                     a0->mUnk_04 = 2;
                     func_02120a10_inline2(a0);
@@ -164,8 +164,8 @@ void func_02120a10(struct Unk02120a10 *a0) {
             if (a0->mUnk_08 > 0) {
                 break;
             }
-            if (data_02159eb4->mUnk_4860 != 0) {
-                v11 = func_021027bc(2, data_0214d624.mUnk_00, data_0214d624.mUnk_01);
+            if (data_02159eb4->mSubTouchEnabled != 0) {
+                v11 = func_021027bc(2, gTouchState.mX, gTouchState.mY);
                 if (func_02120a10_inline(a0, v11) != 0) {
                     func_02121328(v11, &a0->mUnk_b8.mUnk_5a, &a0->mUnk_b8.mUnk_5b);
                     a0->mUnk_08 = 0xa;
@@ -179,8 +179,8 @@ void func_02120a10(struct Unk02120a10 *a0) {
             break;
         case 4:
             (a0->mUnk_08)--;
-            if (data_02159eb4->mUnk_4860 != 0) {
-                v25 = func_021027bc(2, data_0214d624.mUnk_00, data_0214d624.mUnk_01);
+            if (data_02159eb4->mSubTouchEnabled != 0) {
+                v25 = func_021027bc(2, gTouchState.mX, gTouchState.mY);
                 if (func_02120a10_inline(a0, v25) != 0) {
                     if (a0->mUnk_08 <= 0) {
                         func_02121328(v25, &a0->mUnk_b8.mUnk_5a, &a0->mUnk_b8.mUnk_5b);

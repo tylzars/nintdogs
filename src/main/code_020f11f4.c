@@ -61,19 +61,19 @@
 #include "main/code_02108470.h"
 #include "registers.h"
 
-struct Unk02145f98B data_02144c2c = {0,
-                                     '----',
-                                     'Info',
-                                     (s32(*)()) func_020f1294,
-                                     (s32(*)()) func_020f1290,
-                                     (s32(*)()) func_020f128c,
-                                     (s32(*)()) func_020f1214,
-                                     (s32(*)()) func_020f1210,
-                                     (s32(*)()) func_020f120c,
-                                     (s32(*)()) func_020f1208,
-                                     (s32(*)()) func_020f11fc,
-                                     (s32(*)()) func_020f11f8,
-                                     (s32(*)()) func_020f11f4};
+struct SceneHandlers data_02144c2c = {0,
+                                      '----',
+                                      'Info',
+                                      (s32(*)()) func_020f1294,
+                                      (s32(*)()) func_020f1290,
+                                      (s32(*)()) func_020f128c,
+                                      (s32(*)()) func_020f1214,
+                                      (s32(*)()) func_020f1210,
+                                      (s32(*)()) func_020f120c,
+                                      (s32(*)()) func_020f1208,
+                                      (s32(*)()) func_020f11fc,
+                                      (s32(*)()) func_020f11f8,
+                                      (s32(*)()) func_020f11f4};
 
 void func_020f1300(s32 a0, s32 a1) {
     func_020f6d34(a0, a1);
@@ -97,13 +97,13 @@ void func_020f1290(void) {}
 void func_020f128c(void) {}
 
 void func_020f1214(void) {
-    if (data_02159eb4->mUnk_4860 == 0) {
+    if (data_02159eb4->mSubTouchEnabled == 0) {
         return;
     }
-    if ((data_0214d624.mUnk_02 & 2) == 0) {
+    if ((gTouchState.mFlags & 2) == 0) {
         return;
     }
-    if (func_021027bc(2, data_0214d624.mUnk_00, data_0214d624.mUnk_01) != 0) {
+    if (func_021027bc(2, gTouchState.mX, gTouchState.mY) != 0) {
         return;
     }
     func_020f8a40();

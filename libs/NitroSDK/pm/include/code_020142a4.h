@@ -184,14 +184,14 @@ struct Unk0201d580Z;
 struct Unk02073888B;
 struct Unk02085ce8;
 struct Unk02085ce8B;
-struct Unk0215a028;
+struct Console;
 struct Unk020cb9f8;
-struct Unk02145f98B;
+struct SceneHandlers;
 struct Unk020ff1b4Y;
-struct Unk020ff5e8Y;
+struct IconSlot;
 struct Unk020ff1b4Z;
 struct Unk02102340Z;
-struct Unk02102c34X;
+struct CellLayer;
 struct Unk0210309cY;
 struct Unk0210309cZ;
 struct RectTable;
@@ -256,7 +256,7 @@ struct Unk0210309cY {
     /* 0 */ struct Unk0210309cZ mUnk_00[1];
 };
 
-extern struct Unk0215a028 *data_02159eb4;
+extern struct Console *data_02159eb4;
 
 void func_0201ca60(struct DogObject *a0);
 void func_0201cb34(struct DogObject *a0);

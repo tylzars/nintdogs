@@ -120,7 +120,7 @@ void func_020fb220(struct Unk020fb42c *a0) {
             break;
         case 0:
             v4 = a0->mUnk_04;
-            if (v4 >= 0x1e || data_02159eb4->mUnk_a8 == 7) {
+            if (v4 >= 0x1e || data_02159eb4->mMode == 7) {
                 a0->mUnk_00 = 5;
             } else {
                 a0->mUnk_04 = v4 + 1;
@@ -144,7 +144,7 @@ void func_020fb220(struct Unk020fb42c *a0) {
     if (a0->mUnk_00 != 5) {
         return;
     }
-    v10 = data_02159eb4->mUnk_a8;
+    v10 = data_02159eb4->mMode;
     switch (v10) {
         case 5:
             func_020fb044(2);
@@ -164,7 +164,7 @@ void func_020fb220(struct Unk020fb42c *a0) {
 void func_020fb21c(void) {}
 
 void func_020fb204(void) {
-    data_0215a008->mUnk_198 = 1;
+    data_0215a008->mOpenDone = 1;
 }
 
 void func_020fb200(void) {}
@@ -177,7 +177,7 @@ void func_020fb160(struct Unk020fb42c *a0) {
     s32 v5;
 
     v1 = 1;
-    data_0215a008->mUnk_19c = v1;
+    data_0215a008->mCloseDone = v1;
     if (a0->mUnk_00 != 1) {
         v1 = 0;
     }

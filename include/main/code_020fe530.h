@@ -12,8 +12,8 @@ struct Unk020fe530Y;
 struct Unk020fd7f4;
 struct Unk020fec8c;
 struct Unk020ff1b4Y;
-struct Unk0215a028;
-struct Unk02145f98B;
+struct Console;
+struct SceneHandlers;
 
 struct Unk020fe530Y {
     /* 00 */ s32 pad_00[1];
@@ -32,8 +32,8 @@ struct Unk020fec8c {
     /* 1c1a */ s16 mUnk_1c1a;
 };
 
-extern struct Unk02145f98B data_02145598;
-extern struct Unk0215a028 *data_0215a028;
+extern struct SceneHandlers data_02145598;
+extern struct Console *data_0215a028;
 
 void func_020fe530(struct Unk020fd7f4 *a0);
 void func_020fe9a4(s32 a0);

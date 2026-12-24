@@ -7,7 +7,7 @@
 
 struct Unk02006cb4;
 struct Unk020fbde0;
-struct Unk020fbf44B;
+struct CellState;
 struct Unk020fbcb0;
 struct Unk020fbca0;
 extern struct Unk02144f7cB data_021450cc;
@@ -17,7 +17,7 @@ s32 func_020fc0ec(Unk02085d14 *a0, struct Unk02006cb4 *a1, LayoutAxis a2, Layout
                   s32 a7);
 s32 func_020fbf44(void *a0, struct Unk020fbde0 *a1, void *a2, void *a3, s32 a4);
 s32 func_020fbe04(Unk02085d14 *a0, struct Unk020fbde0 *a1, void *a2, void *a3, s32 a4, s32 a5);
-void func_020fbde0(struct Unk020fbde0 *a0, struct Unk020fbf44B *a1, s32 a2);
+void func_020fbde0(struct Unk020fbde0 *a0, struct CellState *a1, s32 a2);
 void func_020fbcb0(s32 a0, struct Unk020fbcb0 *a1);
 void func_020fbca0(struct Unk020fbca0 *a0);
 void func_020fbc9c(void);

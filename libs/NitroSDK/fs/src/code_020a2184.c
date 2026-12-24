@@ -112,10 +112,10 @@ void func_020a21b0(void) {
 }
 
 void func_020a2184(void) {
-    struct Unk0215a028 *v1;
+    struct Console *v1;
 
     v1 = data_02159eb4;
-    if (v1->mUnk_11160 == 0) {
-        v1->mUnk_4868 = 1;
+    if (v1->mFadeLevel == 0) {
+        v1->mLeaveDone = 1;
     }
 }

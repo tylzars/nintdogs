@@ -56,19 +56,19 @@ u16 *data_02146fe8[3] = {data_02146fa4, data_02146fac, data_02146fa8};
 u16 data_02146fd0[6] = {4, 7, 0xa, 0xd, 0xffff};
 u16 data_02146ff4[6] = {0x29, 0x2a, 0x2b, 0x2c, 0x2d, 0xffff};
 
-struct Unk02145f98B data_02147000 = {0,
-                                     'Clck',
-                                     'Home',
-                                     (s32(*)()) func_021076a4,
-                                     (s32(*)()) func_0210759c,
-                                     (s32(*)()) func_02107558,
-                                     (s32(*)()) func_02107554,
-                                     (s32(*)()) func_02107550,
-                                     (s32(*)()) func_0210754c,
-                                     (s32(*)()) func_02107540,
-                                     (s32(*)()) func_02107500,
-                                     (s32(*)()) func_021074f4,
-                                     (s32(*)()) func_021074c4};
+struct SceneHandlers data_02147000 = {0,
+                                      'Clck',
+                                      'Home',
+                                      (s32(*)()) func_021076a4,
+                                      (s32(*)()) func_0210759c,
+                                      (s32(*)()) func_02107558,
+                                      (s32(*)()) func_02107554,
+                                      (s32(*)()) func_02107550,
+                                      (s32(*)()) func_0210754c,
+                                      (s32(*)()) func_02107540,
+                                      (s32(*)()) func_02107500,
+                                      (s32(*)()) func_021074f4,
+                                      (s32(*)()) func_021074c4};
 
 void func_021076a4(struct Unk021076a4 *a0) {
     struct Unk021076a4 *v1;
@@ -92,18 +92,18 @@ void func_021076a4(struct Unk021076a4 *a0) {
     s32 v19;
     s32 v20;
     s32 v21;
-    struct Unk0215a028 *v22;
+    struct Console *v22;
     s32 v23;
-    struct Unk0210759c *v24;
+    struct ClockState *v24;
     s32 v25;
     s32 v26;
-    struct Unk0215a028 *v27;
+    struct Console *v27;
     s32 v28;
     s32 v29;
 
     v1 = a0;
     func_020ff1b4(0x1c);
-    if (data_02159eb4->mUnk_a8 == 3) {
+    if (data_02159eb4->mMode == 3) {
         func_020ff1b4(0x1a);
     }
     v2 = func_020ff0dc(0x1c, "/clock.bnbl");
@@ -116,8 +116,8 @@ void func_021076a4(struct Unk021076a4 *a0) {
     func_0210334c(2, v4);
     func_021032f0(2, v5);
     func_021034d8(2, v6);
-    data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_838 = 1;
-    data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 1;
+    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_838 = 1;
+    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
     func_020ed458(0x1c, "/fs_home_bg.NCLR", "/fs_home_bg.NCGR", "", "/fs_home_bg.NSCR");
     func_02102608(2, 2);
     v1->mUnk_00 = 0;
@@ -166,13 +166,13 @@ void func_021076a4(struct Unk021076a4 *a0) {
         v19++;
     } while (v19 < 3);
     v22 = data_02159eb4;
-    v23 = v22->mUnk_53f4.mUnk_00.mUnk_00.mUnk_00;
-    v24 = &v22->mUnk_53f4;
+    v23 = v22->mClock.mNow.mDateHour.mYear;
+    v24 = &v22->mClock;
     func_020ecdcc(&v1->mUnk_08, 2, 0x15, 0x20, 4, v23, 0, 0);
-    func_020ecdcc(&v1->mUnk_30, 2, 0x15, 0x24, 2, v24->mUnk_00.mUnk_00.mUnk_04, 0, 0);
-    func_020ecdcc(&v1->mUnk_58, 2, 0x15, 0x27, 2, v24->mUnk_00.mUnk_00.mUnk_08, 0, 0);
-    func_020ecdcc(&v1->mUnk_80, 2, 0x15, 0x29, 2, v24->mUnk_00.mUnk_00.mUnk_0c, 0, 0);
-    func_020ecdcc(&v1->mUnk_a8, 2, 0x15, 0x2c, 2, v24->mUnk_00.mUnk_10, 0, 0);
+    func_020ecdcc(&v1->mUnk_30, 2, 0x15, 0x24, 2, v24->mNow.mDateHour.mMonth, 0, 0);
+    func_020ecdcc(&v1->mUnk_58, 2, 0x15, 0x27, 2, v24->mNow.mDateHour.mDay, 0, 0);
+    func_020ecdcc(&v1->mUnk_80, 2, 0x15, 0x29, 2, v24->mNow.mDateHour.mHour, 0, 0);
+    func_020ecdcc(&v1->mUnk_a8, 2, 0x15, 0x2c, 2, v24->mNow.mMinute, 0, 0);
     func_02102c14(2, 0x1f, 0);
     v25 = func_020fc51c();
     func_02102bc0(2, data_02146fb0, v25);
@@ -181,41 +181,41 @@ void func_021076a4(struct Unk021076a4 *a0) {
     func_020f9aec();
     func_020f85c8();
     v27 = data_02159eb4;
-    v28 = v27->mUnk_a8;
+    v28 = v27->mMode;
     if (v28 != 0) {
         if (v28 == 4) {
-            v27->mUnk_5028.mUnk_0c = 0;
+            v27->mKeep.mOtherButtonsHidden = 0;
         }
     } else {
         v29 = func_020ce6b4();
         switch (v29) {
             case 0:
             case 1:
-                data_02159eb4->mUnk_5028.mUnk_0c = 1;
+                data_02159eb4->mKeep.mOtherButtonsHidden = 1;
                 break;
             default:
-                data_02159eb4->mUnk_5028.mUnk_0c = 0;
+                data_02159eb4->mKeep.mOtherButtonsHidden = 0;
                 break;
         }
     }
 }
 
 void func_0210759c(struct Unk021076a4 *a0) {
-    struct Unk0210759c *v1;
+    struct ClockState *v1;
     s32 v2;
     s32 v3;
     struct Unk0210759cZ *v4;
     s32 v5;
     struct Unk0210759cZ b0;
 
-    v1 = &data_02159eb4->mUnk_53f4;
-    if (v1->mUnk_28 != 0) {
-        func_020ecc78(&a0->mUnk_08, v1->mUnk_00.mUnk_00.mUnk_00);
-        func_020ecc78(&a0->mUnk_30, v1->mUnk_00.mUnk_00.mUnk_04);
-        func_020ecc78(&a0->mUnk_58, v1->mUnk_00.mUnk_00.mUnk_08);
+    v1 = &data_02159eb4->mClock;
+    if (v1->mChanged != 0) {
+        func_020ecc78(&a0->mUnk_08, v1->mNow.mDateHour.mYear);
+        func_020ecc78(&a0->mUnk_30, v1->mNow.mDateHour.mMonth);
+        func_020ecc78(&a0->mUnk_58, v1->mNow.mDateHour.mDay);
         if (func_020fc51c() == 0) {
-            func_020ecc78(&a0->mUnk_80, v1->mUnk_00.mUnk_00.mUnk_0c);
-            func_020ecc78(&a0->mUnk_a8, v1->mUnk_00.mUnk_10);
+            func_020ecc78(&a0->mUnk_80, v1->mNow.mDateHour.mHour);
+            func_020ecc78(&a0->mUnk_a8, v1->mNow.mMinute);
         }
     }
     func_020fc27c(2, 0x11, 0x12, 0xffff);

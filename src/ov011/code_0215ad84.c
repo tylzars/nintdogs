@@ -28,16 +28,16 @@ void func_ov011_0215b324(void) {}
 
 void func_ov011_0215b254(struct Unk020c9990X *a0) {
     if (data_ov011_0215b3c4->mUnk_874 != 0) {
-        if ((u16) (data_0214d5fc.mUnk_02 & 0x40) != 0 && (a0->mUnk_80 = a0->mUnk_80 + 0x100) == 0x4000) {
+        if ((u16) (gKeyState.mDown & 0x40) != 0 && (a0->mUnk_80 = a0->mUnk_80 + 0x100) == 0x4000) {
             a0->mUnk_80 = 0x3f00;
         }
-        if ((u16) (data_0214d5fc.mUnk_02 & 0x80) != 0 && (a0->mUnk_80 = a0->mUnk_80 - 0x100) == 0xc000) {
+        if ((u16) (gKeyState.mDown & 0x80) != 0 && (a0->mUnk_80 = a0->mUnk_80 - 0x100) == 0xc000) {
             a0->mUnk_80 = 0xc100;
         }
-        if ((u16) (data_0214d5fc.mUnk_02 & 0x20) != 0) {
+        if ((u16) (gKeyState.mDown & 0x20) != 0) {
             a0->mUnk_82 = a0->mUnk_82 - 0x200;
         }
-        if ((u16) (data_0214d5fc.mUnk_02 & 0x10) != 0) {
+        if ((u16) (gKeyState.mDown & 0x10) != 0) {
             a0->mUnk_82 = a0->mUnk_82 + 0x200;
         }
     }
@@ -113,7 +113,7 @@ void func_ov011_0215aecc(struct Unkov011_0215ac2cB *a0) {
         func_020c7ab8(data_ov011_0215b3c4->mUnk_04, 0);
     }
     if (data_ov011_0215b3c4->mUnk_870 != 0) {
-        v21 = data_0214d5fc.mUnk_06;
+        v21 = gKeyState.mRepeat;
         v6 = 0;
         if ((u16) (v21 & 0x400) != 0) {
             v6 = 0x1000;
@@ -121,10 +121,10 @@ void func_ov011_0215aecc(struct Unkov011_0215ac2cB *a0) {
         if ((u16) (v21 & 0x800) != 0) {
             v6 = -0x1000;
         }
-        if ((u16) (data_0214d5fc.mUnk_00 & 0x400) != 0) {
+        if ((u16) (gKeyState.mPressed & 0x400) != 0) {
             func_ov011_0215aecc_inline(0);
         }
-        if ((u16) (data_0214d5fc.mUnk_00 & 0x800) != 0) {
+        if ((u16) (gKeyState.mPressed & 0x800) != 0) {
             func_ov011_0215aecc_inline(1);
         }
     }

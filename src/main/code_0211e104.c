@@ -75,7 +75,7 @@ void func_0211e178(void) {
 void func_0211e174(void) {}
 
 void func_0211e158(void) {
-    data_02159eb4->mUnk_4868 = 1;
+    data_02159eb4->mLeaveDone = 1;
 }
 
 s32 func_0211e120(void) {

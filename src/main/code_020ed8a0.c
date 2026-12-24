@@ -40,57 +40,57 @@
 #include "code_02080b4c.h"
 
 static inline void func_020edfdc_inline(void) {
-    if ((data_0214d624.mUnk_02 & 1) != 0) {
-        func_02102298(data_0214d624.mUnk_00, data_0214d624.mUnk_01);
+    if ((gTouchState.mFlags & 1) != 0) {
+        func_02102298(gTouchState.mX, gTouchState.mY);
         func_02102100(1);
     } else {
         func_02102100(0);
     }
 }
 
-static inline void func_020edfdc_inline2(struct Unk0215a028 *a0) {
-    struct Unk02102c34X *v1;
+static inline void func_020edfdc_inline2(struct Console *a0) {
+    struct CellLayer *v1;
     void *v2;
     void *v3;
     struct Unk020fbde0 *v4;
-    struct Unk0215a028 *v5;
+    struct Console *v5;
 
-    v1 = &((struct Unk020edfdc *) a0->mUnk_1dec)->mUnk_7bc;
-    v2 = a0->mUnk_1de8;
-    if (func_020ff0c8() != 0 && (v3 = v1->mUnk_0c) != 0 && (v4 = v1->mUnk_08) != 0) {
+    v1 = &((struct Unk020edfdc *) a0->mLayers)->mUnk_7bc;
+    v2 = a0->mSubOamBuffer;
+    if (func_020ff0c8() != 0 && (v3 = v1->mImages) != 0 && (v4 = v1->mCellLayout) != 0) {
         v5 = data_02159eb4;
-        func_020fbf44(v3, v4, v2, &((u8(*)[0x800]) & v5->mUnk_283c)[3], v5->mUnk_4848 >> 7);
+        func_020fbf44(v3, v4, v2, &((u8(*)[0x800]) & v5->mCellStates)[3], v5->mUnk_4848 >> 7);
     }
 }
 
-static inline void func_020edfdc_inline3(struct Unk0215a028 *a0) {
+static inline void func_020edfdc_inline3(struct Console *a0) {
     struct Unk02104164 *v1;
     void *v2;
     void *v3;
     struct Unk020fbde0 *v4;
-    struct Unk0215a028 *v5;
+    struct Console *v5;
 
-    v1 = &((struct Unk020edfdc *) a0->mUnk_1dec)->mUnk_528;
-    v2 = a0->mUnk_1de8;
+    v1 = &((struct Unk020edfdc *) a0->mLayers)->mUnk_528;
+    v2 = a0->mSubOamBuffer;
     if (func_020ff0c8() != 0 && (v3 = v1->mUnk_0c) != 0 && (v4 = v1->mUnk_08) != 0) {
         v5 = data_02159eb4;
-        func_020fbf44(v3, v4, v2, &((u8(*)[0x800]) & v5->mUnk_283c)[2], v5->mUnk_4844 >> 7);
+        func_020fbf44(v3, v4, v2, &((u8(*)[0x800]) & v5->mCellStates)[2], v5->mUnk_4844 >> 7);
     }
 }
 
 static inline void func_020edfdc_inline4(struct Unk020edfdc *a0) {
     struct Unk02104164 *v1;
-    struct Unk02102c34X *v2;
-    struct Unk020ed370 *v3;
+    struct CellLayer *v2;
+    struct BgImage *v3;
     s32 v4;
 
     v1 = &a0->mUnk_528;
     v2 = &a0->mUnk_7bc;
     v3 = &v1->mUnk_24;
-    if (a0->mUnk_7bc.mUnk_00 != 0) {
+    if (a0->mUnk_7bc.mTransferPending != 0) {
         func_021041e0(v2);
     }
-    v4 = data_02159eb4->mUnk_b8;
+    v4 = data_02159eb4->mScene;
     switch (v4) {
         case 0xa:
         case 0x23:
@@ -101,7 +101,7 @@ static inline void func_020edfdc_inline4(struct Unk020edfdc *a0) {
             if (v1->mUnk_00 != 0) {
                 func_02104164(v1);
             }
-            if (v3->mUnk_00 != 0) {
+            if (v3->mTransferPending != 0) {
                 func_02103f64(v3);
             }
             return;
@@ -110,11 +110,11 @@ static inline void func_020edfdc_inline4(struct Unk020edfdc *a0) {
 
 void func_020edfdc(void) {
     s32 v1;
-    struct Unk020ff5e8Y *v2;
+    struct IconSlot *v2;
     s32 v3;
     struct Unk02104164 *v6;
 
-    v1 = data_02159eb4->mUnk_b8;
+    v1 = data_02159eb4->mScene;
     if (v1 == 1 || v1 == 0x23) {
         func_020ee6cc();
         return;
@@ -122,27 +122,27 @@ void func_020edfdc(void) {
     if (v1 == 0x2a) {
         func_020ee6cc();
         func_020edfdc_inline2(data_02159eb4);
-        func_020edfdc_inline4((struct Unk020edfdc *) data_02159eb4->mUnk_1dec);
+        func_020edfdc_inline4((struct Unk020edfdc *) data_02159eb4->mLayers);
     } else if (v1 == 0xa || v1 == 0x29) {
         func_020edfdc_inline();
         func_020ee6cc();
         func_020edfdc_inline2(data_02159eb4);
-        func_020edfdc_inline4((struct Unk020edfdc *) data_02159eb4->mUnk_1dec);
+        func_020edfdc_inline4((struct Unk020edfdc *) data_02159eb4->mLayers);
     } else {
         func_020edfdc_inline();
         func_020ee6cc();
         func_020edfdc_inline2(data_02159eb4);
         func_020edfdc_inline3(data_02159eb4);
-        func_020edfdc_inline4((struct Unk020edfdc *) data_02159eb4->mUnk_1dec);
-        v6 = &((struct Unk020edfdc *) data_02159eb4->mUnk_1dec)->mUnk_528;
-        v2 = (struct Unk020ff5e8Y *) ((u8 *) v6 + 0x48);
+        func_020edfdc_inline4((struct Unk020edfdc *) data_02159eb4->mLayers);
+        v6 = &((struct Unk020edfdc *) data_02159eb4->mLayers)->mUnk_528;
+        v2 = (struct IconSlot *) ((u8 *) v6 + 0x48);
         v3 = 0;
         do {
-            if (v2->mUnk_00 != 0) {
-                v2->mUnk_00 = 0;
-                NNS_GfdRegisterNewVramTransferTask(0x23, (v2->mUnk_18 << 7) + data_02159eb4->mUnk_4844, v2->mUnk_04,
-                                                   v2->mUnk_14);
-                NNS_GfdRegisterNewVramTransferTask(0x1e, v2->mUnk_1c << 5, v2->mUnk_10, 0x20);
+            if (v2->mTransferPending != 0) {
+                v2->mTransferPending = 0;
+                NNS_GfdRegisterNewVramTransferTask(0x23, (v2->mCharIndex << 7) + data_02159eb4->mUnk_4844, v2->mChars,
+                                                   v2->mCharSize);
+                NNS_GfdRegisterNewVramTransferTask(0x1e, v2->mPaletteIndex << 5, v2->mPalette, 0x20);
             }
             v3++;
             v2++;
@@ -153,7 +153,7 @@ void func_020edfdc(void) {
 }
 
 void func_020eddbc(void) {
-    struct Unk0215a028 *v1;
+    struct Console *v1;
     s32 v2;
     s32 v3;
     s32 v4;
@@ -175,9 +175,9 @@ void func_020eddbc(void) {
     s32 v20;
 
     v1 = data_02159eb4;
-    if (v1->mUnk_4858 != 0) {
-        v1->mUnk_4860 = 0;
-        data_02159eb4->mUnk_485c = 0;
+    if (v1->mTouchBlocked != 0) {
+        v1->mSubTouchEnabled = 0;
+        data_02159eb4->mMainTouchEnabled = 0;
         return;
     }
     v2 = (reg_GX_POWCNT & 0x8000) >> 0xf;
@@ -202,7 +202,7 @@ void func_020eddbc(void) {
     }
     if (gDogManager != 0) {
         v9 = 0;
-        v13 = data_02159eb4->mUnk_b8;
+        v13 = data_02159eb4->mScene;
         if (v13 == 3 || v13 == 4 || v13 == 0xa) {
             v9 = func_02024130() != 0;
         }
@@ -230,60 +230,60 @@ void func_020eddbc(void) {
     }
     v18 = v11 != 0 && v8 != 0 && v6 != 0 && v9 == 0 && v10 == 0;
     v19 = v18 != 0 && v3 != 0;
-    data_02159eb4->mUnk_4860 = v19;
+    data_02159eb4->mSubTouchEnabled = v19;
     v20 = v18 != 0 && v5 != 0 && v7 == 0;
-    data_02159eb4->mUnk_485c = v20;
+    data_02159eb4->mMainTouchEnabled = v20;
 }
 
 void func_020edc68(void) {
     u64 v1;
     u64 v2;
     u64 v3;
-    struct Unk0215a028 *v4;
+    struct Console *v4;
 
     v1 = OS_GetTick();
     v2 = 0;
-    v3 = data_02159eb4->mUnk_484c;
+    v3 = data_02159eb4->mLastTick;
     if (v1 > v3) {
         v2 = v1 - v3;
     }
     v4 = data_02159eb4;
-    v4->mUnk_484c = v1;
-    v4->mUnk_4854 = ((u32) (v2 * 64000 / 0x82ea * 60000 / 1000000) << 12) / 1000;
+    v4->mLastTick = v1;
+    v4->mElapsedTime = ((u32) (v2 * 64000 / 0x82ea * 60000 / 1000000) << 12) / 1000;
     if (data_02159eb4->mUnk_b0 != 0) {
         return;
     }
     func_020ee810();
     func_020ed688();
-    data_02159eb4->mUnk_48c0 = 0;
-    data_02159eb4->mUnk_48c4 = 0;
-    data_02159eb4->mUnk_4874 = 0;
-    data_02159eb4->mUnk_48b8 = 0;
-    data_02159eb4->mUnk_48bc = 0;
+    data_02159eb4->mMainMenuChoice = 0;
+    data_02159eb4->mMapChoice = 0;
+    data_02159eb4->mTransferAddPending = 0;
+    data_02159eb4->mKeepPress = 0;
+    data_02159eb4->mKeepPressDone = 0;
     func_020eddbc();
-    func_020f34fc(&data_02159eb4->mUnk_5028);
+    func_020f34fc(&data_02159eb4->mKeep);
     func_020ee564();
     func_020edfdc();
 }
 
 void func_020edc34(void) {
-    data_02159eb4->mUnk_ac = 0x2;
-    data_02159eb4->mUnk_4880 = 1;
+    data_02159eb4->mState = 0x2;
+    data_02159eb4->mSetupMainPending = 1;
     data_02159eb4->mUnk_4864 = 1;
 }
 
 void func_020ed8a0(void) {
-    struct Unk0215a028 *v1;
-    struct Unk020ed370 *v3;
-    struct Unk02102c34X *v2;
+    struct Console *v1;
+    struct BgImage *v3;
+    struct CellLayer *v2;
     struct Unk020edfdc *v4;
-    struct Unk020ed370 *v7;
-    struct Unk02102c34X *v6;
+    struct BgImage *v7;
+    struct CellLayer *v6;
     struct Unk02104164 *v5;
-    struct Unk02102c34X *v10;
+    struct CellLayer *v10;
     s32 v8;
-    struct Unk02102c34X *v11;
-    struct Unk0215a028 *v9;
+    struct CellLayer *v11;
+    struct Console *v9;
 
     v1 = data_02159eb4;
     if (v1 == 0) {
@@ -292,39 +292,39 @@ void func_020ed8a0(void) {
     if (v1->mUnk_b0 != 0) {
         return;
     }
-    v2 = v1->mUnk_1dec;
+    v2 = v1->mLayers;
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x300010) | 0x200010;
     v11 = &v2[1];
-    v3 = &v1->mUnk_1dec[0].mUnk_24;
-    if (v11->mUnk_00 != 0) {
+    v3 = &v1->mLayers[0].mBgImage;
+    if (v11->mTransferPending != 0) {
         func_021036b8(v11);
     }
-    if (v2->mUnk_00 != 0) {
+    if (v2->mTransferPending != 0) {
         func_021037dc(v2);
     }
-    if (v3->mUnk_00 != 0) {
+    if (v3->mTransferPending != 0) {
         func_02103718(v3);
     }
-    if (data_02159eb4->mUnk_1115c != 0) {
-        switch (data_02159eb4->mUnk_ac) {
+    if (data_02159eb4->mFadeEnabled != 0) {
+        switch (data_02159eb4->mState) {
             case 1:
             case 2:
-                if (data_02159eb4->mUnk_11160 < 0x10) {
-                    data_02159eb4->mUnk_11160 += data_02159eb4->mUnk_11162;
-                    func_020ecc2c(data_02159eb4->mUnk_11160);
+                if (data_02159eb4->mFadeLevel < 0x10) {
+                    data_02159eb4->mFadeLevel += data_02159eb4->mFadePerFrame;
+                    func_020ecc2c(data_02159eb4->mFadeLevel);
                 }
                 break;
             case 0:
             case 3:
-                if (data_02159eb4->mUnk_11160 != 0) {
-                    data_02159eb4->mUnk_11160 -= data_02159eb4->mUnk_11162;
-                    func_020ecc2c(data_02159eb4->mUnk_11160);
+                if (data_02159eb4->mFadeLevel != 0) {
+                    data_02159eb4->mFadeLevel -= data_02159eb4->mFadePerFrame;
+                    func_020ecc2c(data_02159eb4->mFadeLevel);
                 }
                 break;
         }
     }
     v9 = data_02159eb4;
-    v8 = v9->mUnk_b8;
+    v8 = v9->mScene;
     if (v8 == 1) {
         reg_GX_DISPCNT &= ~0x400;
         reg_GXS_DB_DISPCNT &= ~0x200;
@@ -337,24 +337,24 @@ void func_020ed8a0(void) {
     if (v8 == 0x29) {
         return;
     }
-    if (v9->mUnk_a8 == 0xb) {
+    if (v9->mMode == 0xb) {
         return;
     }
     if (v8 == 0x2a) {
-        v10 = &((struct Unk020edfdc *) v9->mUnk_1dec)->mUnk_7bc;
-        if (v10->mUnk_00 == 0) {
+        v10 = &((struct Unk020edfdc *) v9->mLayers)->mUnk_7bc;
+        if (v10->mTransferPending == 0) {
             return;
         }
         reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x300010) | 0x200010;
         func_021041e0(v10);
         return;
     }
-    v4 = (struct Unk020edfdc *) v9->mUnk_1dec;
+    v4 = (struct Unk020edfdc *) v9->mLayers;
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x300010) | 0x200010;
     v5 = &v4->mUnk_528;
     v6 = &v4->mUnk_7bc;
     v7 = &v5->mUnk_24;
-    switch (data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_838) {
+    switch (data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_838) {
         case 1:
             func_02104024(v7);
             break;
@@ -377,11 +377,11 @@ void func_020ed8a0(void) {
             func_02103848(v7);
             break;
     }
-    data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_838 = 0;
-    if (v6->mUnk_00 != 0) {
+    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_838 = 0;
+    if (v6->mTransferPending != 0) {
         func_021041e0(v6);
     }
-    switch (data_02159eb4->mUnk_b8) {
+    switch (data_02159eb4->mScene) {
         case 0xa:
         case 0x23:
         case 0x29:
@@ -391,10 +391,10 @@ void func_020ed8a0(void) {
             if (v5->mUnk_00 != 0) {
                 func_02104164(v5);
             }
-            if (v7->mUnk_00 != 0) {
+            if (v7->mTransferPending != 0) {
                 func_02103f64(v7);
             }
-            data_02159eb4->mUnk_c0->mUnk_1c(&data_02159eb4->mUnk_c4);
+            data_02159eb4->mHandlers->mBeforeTransfer(&data_02159eb4->mSceneWork);
             break;
     }
 }

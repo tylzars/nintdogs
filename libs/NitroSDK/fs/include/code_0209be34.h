@@ -35,7 +35,7 @@ struct Unk0213d2e0 {
 };
 
 struct Unk020cb9f8B;
-struct Unk02145f98B;
+struct SceneHandlers;
 
 struct Unk020cb9f8 {
     /* 00 */ u8 *mUnk_00;
@@ -100,7 +100,7 @@ extern const struct Unk0212bdd0 data_0212be48;
 extern const struct Unk0212bdd0 data_0212be54;
 extern const struct Unk0212be60 data_0212be60[];
 extern struct Unk02159e30B *data_02159e30;
-extern struct Unk02145f98B data_0213dad4;
+extern struct SceneHandlers data_0213dad4;
 
 void func_0209be34(struct Unk0209ba74 *a0);
 void func_0209be4c(void);

@@ -38,5 +38,5 @@ void func_0211fdb4(struct Unk0211ffc0Y *a0) {
     if (a0->mUnk_70 == 0) {
         func_020cf134(&a0->mUnk_74);
     }
-    data_02159eb4->mUnk_4868 = 1;
+    data_02159eb4->mLeaveDone = 1;
 }

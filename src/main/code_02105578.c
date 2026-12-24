@@ -58,7 +58,7 @@ void func_021055c8(struct Unk02106454X *a0) {
     s32 v2;
 
     a0->mUnk_00 = 0;
-    v1 = data_02159eb4->mUnk_b4;
+    v1 = data_02159eb4->mNextScene;
     if (v1 == 4 || v1 == 0x1e || v1 == 0x26) {
         func_021080b8(&a0->mUnk_234);
         func_021080b8(&a0->mUnk_254);
@@ -91,20 +91,20 @@ void func_021055c8(struct Unk02106454X *a0) {
 }
 
 void func_02105578(struct Unk02106454X *a0) {
-    struct Unk0215a028 *v1;
+    struct Console *v1;
     s32 v2;
     s32 v3;
 
     v1 = data_02159eb4;
-    v2 = v1->mUnk_b4;
+    v2 = v1->mNextScene;
     if (v2 == 4 || v2 == 0x26) {
-        v1->mUnk_4868 = 1;
+        v1->mLeaveDone = 1;
         return;
     }
     v3 = a0->mUnk_00;
     if (v3 < 0x10) {
         a0->mUnk_00 = v3 + 1;
     } else {
-        v1->mUnk_4868 = 1;
+        v1->mLeaveDone = 1;
     }
 }

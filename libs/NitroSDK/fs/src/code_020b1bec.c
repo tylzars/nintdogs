@@ -83,13 +83,13 @@ void func_020b2274(struct ItemObject *a0) {
     func_02044980(0);
     func_020a83c0(a0);
     v2 = data_02159e94;
-    if ((v2->mUnk_82.mUnk_02 & 1) != 0) {
+    if ((v2->mUnk_82.mFlags & 1) != 0) {
         b0.mUnk_00 = v2->mUnk_9c;
         a0->mMotion.mPos.x = (a0->mMotion.mPos.x >> 1) + (b0.mUnk_00.x >> 1);
         a0->mMotion.mPos.y = (a0->mMotion.mPos.y >> 1) + (b0.mUnk_00.y >> 1);
         a0->mMotion.mPos.z = (a0->mMotion.mPos.z >> 1) + (b0.mUnk_00.z >> 1);
     }
-    if ((data_02159e94->mUnk_82.mUnk_02 & 1) == 0) {
+    if ((data_02159e94->mUnk_82.mFlags & 1) == 0) {
         func_020afb00(a0);
         return;
     }

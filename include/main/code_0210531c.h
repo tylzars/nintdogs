@@ -6,8 +6,8 @@
 #include "code_02005e68.h"
 #include "code_020033f8.h"
 
-extern struct Unk02145f98B data_02146e20;
-extern struct Unk02145f98B data_02146dec;
+extern struct SceneHandlers data_02146e20;
+extern struct SceneHandlers data_02146dec;
 
 s32 func_02105560(void);
 void func_021054e4(void);

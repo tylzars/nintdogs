@@ -234,7 +234,7 @@ void func_0210cdb8(struct ItemObject *a0) {
     a0->mMotion.mRotation.mRows[2].y = b20.y;
     a0->mMotion.mRotation.mRows[2].z = b20.z;
     v4 = data_02159e94;
-    if ((v4->mUnk_82.mUnk_02 & 1) == 0 || gItemManager->mUnk_24 != 0) {
+    if ((v4->mUnk_82.mFlags & 1) == 0 || gItemManager->mUnk_24 != 0) {
         b8.mUnk_00 = v4->mUnk_1c->mUnk_00.mUnk_48;
         func_020a9734(v1, &a0->mMotion.mPos, 0x40, 0x40, 0x80, &a0->mMotion);
         v5 = b8.mUnk_00.x;

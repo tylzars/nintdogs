@@ -34,19 +34,19 @@
 #include "main/code_02124a64.h"
 #include "screen_data_unpack.h"
 
-struct Unk02145f98B data_0214bcbc = {0,
-                                     'c@@@',
-                                     'OpRe',
-                                     (s32(*)()) func_02124520,
-                                     (s32(*)()) func_02123cf8,
-                                     (s32(*)()) func_02123cf4,
-                                     (s32(*)()) func_0212375c,
-                                     (s32(*)()) func_021235a0,
-                                     (s32(*)()) func_0212359c,
-                                     (s32(*)()) func_02123598,
-                                     (s32(*)()) func_0212358c,
-                                     (s32(*)()) func_02123588,
-                                     (s32(*)()) func_0212356c};
+struct SceneHandlers data_0214bcbc = {0,
+                                      'c@@@',
+                                      'OpRe',
+                                      (s32(*)()) func_02124520,
+                                      (s32(*)()) func_02123cf8,
+                                      (s32(*)()) func_02123cf4,
+                                      (s32(*)()) func_0212375c,
+                                      (s32(*)()) func_021235a0,
+                                      (s32(*)()) func_0212359c,
+                                      (s32(*)()) func_02123598,
+                                      (s32(*)()) func_0212358c,
+                                      (s32(*)()) func_02123588,
+                                      (s32(*)()) func_0212356c};
 
 void func_02124520(struct Unk0212375c *a0) {
     s32 v1;
@@ -85,8 +85,8 @@ void func_02124520(struct Unk0212375c *a0) {
         func_020f2314(0, v7, v6, data_02131a9c[v1], 0);
         func_020f2314(0, v7, v6, data_02131a90[v1], 0);
     }
-    data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_838 = 4;
-    data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 0;
+    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_838 = 4;
+    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_83c = 0;
     func_020ed458(0x17, "/fs_bestRecords_bg.NCLR", "/fs_bestRecords_bg.NCGR", "/fs_bestRecords_bg.NSCR",
                   "/fs_option_bg.NSCR");
     a0->mUnk_4c = func_0210303c(2, 0x1b) << 0xc;

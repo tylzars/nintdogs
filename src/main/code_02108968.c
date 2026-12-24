@@ -53,7 +53,7 @@ u16 data_02147284[8] = {3, 0x10, 0x11, 0x12, 0x13, 0x14, 0xffff, 0};
 
 void func_02108a98(struct Unk02108a98 *a0) {
     s32 v7;
-    struct Unk02107f2c *v6;
+    struct CellSlide *v6;
     NNSG2dBinaryFileHeader *v5;
     void *v4;
     NNSG2dBinaryFileHeader *v3;
@@ -91,7 +91,7 @@ void func_02108a98(struct Unk02108a98 *a0) {
 void func_02108a64(struct Unk02108a98 *a0) {
     s32 v3;
     s32 v2;
-    struct Unk02107f2c *v1;
+    struct CellSlide *v1;
 
     v1 = &a0->mUnk_a8;
     v2 = 0;
@@ -142,12 +142,12 @@ void func_02108984(struct Unk02108a98 *a0, s32 a1) {
     }
     a0->mUnk_04 = a0->mUnk_04 + 1;
     if (a0->mUnk_04 > 0xbe) {
-        data_0215a008->mUnk_198 = 1;
+        data_0215a008->mOpenDone = 1;
     }
 }
 
 void func_02108980(void) {}
 
 void func_02108968(void) {
-    data_0215a008->mUnk_19c = 1;
+    data_0215a008->mCloseDone = 1;
 }

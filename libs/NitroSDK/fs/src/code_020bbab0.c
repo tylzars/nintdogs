@@ -74,7 +74,7 @@ void func_020bbab0(struct Unk020b89fc *a0) {
             if (a0->mUnk_34 == 2) {
                 func_020b95d0(a0, 0x15, -1, 0);
             }
-            if ((u16) (data_0214d5fc.mUnk_00 & 0x200) == 0) {
+            if ((u16) (gKeyState.mPressed & 0x200) == 0) {
                 return;
             }
             v2 = a0->mUnk_34;
@@ -91,7 +91,7 @@ void func_020bbab0(struct Unk020b89fc *a0) {
             if (a0->mUnk_34 == 2) {
                 func_020b95d0(a0, 3, -1, 0);
             }
-            if ((u16) (data_0214d5fc.mUnk_00 & 0x200) == 0) {
+            if ((u16) (gKeyState.mPressed & 0x200) == 0) {
                 return;
             }
             v3 = a0->mUnk_34;

@@ -28,52 +28,52 @@
 #include "screen_data_unpack.h"
 #include "registers.h"
 
-struct Unk02145f98B data_0214480c = {0,
-                                     'TEM_',
-                                     '2D_I',
-                                     (s32(*)()) func_020ed254,
-                                     (s32(*)()) func_020ed248,
-                                     (s32(*)()) func_020ed250,
-                                     (s32(*)()) func_020ed24c,
-                                     (s32(*)()) func_020ed244,
-                                     (s32(*)()) func_020ed240,
-                                     (s32(*)()) func_020ed23c,
-                                     (s32(*)()) func_020ed208,
-                                     (s32(*)()) func_020ed204,
-                                     (s32(*)()) func_020ed1e8};
+struct SceneHandlers data_0214480c = {0,
+                                      'TEM_',
+                                      '2D_I',
+                                      (s32(*)()) func_020ed254,
+                                      (s32(*)()) func_020ed248,
+                                      (s32(*)()) func_020ed250,
+                                      (s32(*)()) func_020ed24c,
+                                      (s32(*)()) func_020ed244,
+                                      (s32(*)()) func_020ed240,
+                                      (s32(*)()) func_020ed23c,
+                                      (s32(*)()) func_020ed208,
+                                      (s32(*)()) func_020ed204,
+                                      (s32(*)()) func_020ed1e8};
 
-struct Unk02145f98B data_021447d8 = {0,
-                                     '----',
-                                     'NULL',
-                                     (s32(*)()) func_020ed270,
-                                     (s32(*)()) func_020ed248,
-                                     (s32(*)()) func_020ed250,
-                                     (s32(*)()) func_020ed24c,
-                                     (s32(*)()) func_020ed244,
-                                     (s32(*)()) func_020ed240,
-                                     (s32(*)()) func_020ed23c,
-                                     (s32(*)()) func_020ed208,
-                                     (s32(*)()) func_020ed204,
-                                     (s32(*)()) func_020ed1e8};
+struct SceneHandlers data_021447d8 = {0,
+                                      '----',
+                                      'NULL',
+                                      (s32(*)()) func_020ed270,
+                                      (s32(*)()) func_020ed248,
+                                      (s32(*)()) func_020ed250,
+                                      (s32(*)()) func_020ed24c,
+                                      (s32(*)()) func_020ed244,
+                                      (s32(*)()) func_020ed240,
+                                      (s32(*)()) func_020ed23c,
+                                      (s32(*)()) func_020ed208,
+                                      (s32(*)()) func_020ed204,
+                                      (s32(*)()) func_020ed1e8};
 
-struct Unk02145f98B data_02144840 = {0,
-                                     '****',
-                                     'IDLE',
-                                     (s32(*)()) func_020ed270,
-                                     (s32(*)()) func_020ed248,
-                                     (s32(*)()) func_020ed250,
-                                     (s32(*)()) func_020ed24c,
-                                     (s32(*)()) func_020ed244,
-                                     (s32(*)()) func_020ed240,
-                                     (s32(*)()) func_020ed23c,
-                                     (s32(*)()) func_020ed208,
-                                     (s32(*)()) func_020ed204,
-                                     (s32(*)()) func_020ed1e8};
+struct SceneHandlers data_02144840 = {0,
+                                      '****',
+                                      'IDLE',
+                                      (s32(*)()) func_020ed270,
+                                      (s32(*)()) func_020ed248,
+                                      (s32(*)()) func_020ed250,
+                                      (s32(*)()) func_020ed24c,
+                                      (s32(*)()) func_020ed244,
+                                      (s32(*)()) func_020ed240,
+                                      (s32(*)()) func_020ed23c,
+                                      (s32(*)()) func_020ed208,
+                                      (s32(*)()) func_020ed204,
+                                      (s32(*)()) func_020ed1e8};
 
 void func_020ed270(void) {}
 
 void func_020ed254(void) {
-    data_02159eb4->mUnk_5028.mUnk_0c = 0;
+    data_02159eb4->mKeep.mOtherButtonsHidden = 0;
 }
 
 void func_020ed250(void) {}
@@ -89,13 +89,13 @@ void func_020ed240(void) {}
 void func_020ed23c(void) {}
 
 void func_020ed208(void) {
-    data_02159eb4->mUnk_ac = 0x2;
-    data_02159eb4->mUnk_4880 = 1;
+    data_02159eb4->mState = 0x2;
+    data_02159eb4->mSetupMainPending = 1;
     data_02159eb4->mUnk_4864 = 1;
 }
 
 void func_020ed204(void) {}
 
 void func_020ed1e8(void) {
-    data_02159eb4->mUnk_4868 = 1;
+    data_02159eb4->mLeaveDone = 1;
 }

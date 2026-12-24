@@ -49,7 +49,7 @@
 #include "formatted_print_to_buffer_and_stream.h"
 #include "registers.h"
 
-struct Unk0214d5fc data_0214d5fc;
+struct KeyState gKeyState;
 
 struct Unk020062a4Z data_0214d5e0;
 
@@ -58,88 +58,88 @@ void func_0200657c(struct Unk0200657c *a0) {
     a0->mUnk_04 = 0;
 }
 
-void func_02006410(s32 a0, struct Unk0214d5fc *a1) {
+void func_02006410(s32 a0, struct KeyState *a1) {
     s32 v1;
 
-    if (a1->mUnk_20 != 0) {
+    if (a1->mRecording != 0) {
         func_020061f4(a0);
     }
-    a1->mUnk_00 = a0 & (a0 ^ a1->mUnk_02);
-    a1->mUnk_04 = (a0 ^ 0xffff) & (a0 ^ a1->mUnk_02);
-    a1->mUnk_02 = a0;
-    a1->mUnk_06 = 0;
-    v1 = a1->mUnk_08;
+    a1->mPressed = a0 & (a0 ^ a1->mDown);
+    a1->mReleased = (a0 ^ 0xffff) & (a0 ^ a1->mDown);
+    a1->mDown = a0;
+    a1->mRepeat = 0;
+    v1 = a1->mRepeatState;
     switch (v1) {
         default:
             return;
         case 0:
-            if ((a0 & a1->mUnk_0c) == 0) {
+            if ((a0 & a1->mRepeatMask) == 0) {
                 return;
             }
-            a1->mUnk_08 = 1;
-            a1->mUnk_0a = 0;
-            a1->mUnk_06 = a0 & a1->mUnk_0c;
+            a1->mRepeatState = 1;
+            a1->mRepeatFrames = 0;
+            a1->mRepeat = a0 & a1->mRepeatMask;
             return;
         case 1:
-            if ((a0 & a1->mUnk_0c) != 0) {
-                a1->mUnk_0a = a1->mUnk_0a + 1;
-                if (a1->mUnk_0a < a1->mUnk_0e) {
+            if ((a0 & a1->mRepeatMask) != 0) {
+                a1->mRepeatFrames = a1->mRepeatFrames + 1;
+                if (a1->mRepeatFrames < a1->mRepeatDelay) {
                     return;
                 }
-                a1->mUnk_08 = 2;
-                a1->mUnk_0a = 0;
-                a1->mUnk_06 = a0 & a1->mUnk_0c;
+                a1->mRepeatState = 2;
+                a1->mRepeatFrames = 0;
+                a1->mRepeat = a0 & a1->mRepeatMask;
             } else {
-                a1->mUnk_08 = 0;
+                a1->mRepeatState = 0;
             }
             return;
         case 2:
-            if ((a0 & a1->mUnk_0c) != 0) {
-                a1->mUnk_0a = a1->mUnk_0a + 1;
-                if (a1->mUnk_0a >= a1->mUnk_10) {
-                    a1->mUnk_0a = 0;
-                    a1->mUnk_06 = a0 & a1->mUnk_0c;
+            if ((a0 & a1->mRepeatMask) != 0) {
+                a1->mRepeatFrames = a1->mRepeatFrames + 1;
+                if (a1->mRepeatFrames >= a1->mRepeatInterval) {
+                    a1->mRepeatFrames = 0;
+                    a1->mRepeat = a0 & a1->mRepeatMask;
                 }
             } else {
-                a1->mUnk_08 = 0;
+                a1->mRepeatState = 0;
             }
             return;
     }
 }
 
 void func_020063bc(void) {
-    data_0214d5fc.mUnk_00 = 0;
-    data_0214d5fc.mUnk_02 = 0;
-    data_0214d5fc.mUnk_04 = 0;
-    data_0214d5fc.mUnk_06 = 0;
-    data_0214d5fc.mUnk_08 = 0;
-    data_0214d5fc.mUnk_0a = 0;
-    data_0214d5fc.mUnk_0c = 0;
-    data_0214d5fc.mUnk_0e = 0x14;
-    data_0214d5fc.mUnk_10 = 8;
-    data_0214d5fc.mUnk_12 = 0;
-    data_0214d5fc.mUnk_14 = 0;
-    data_0214d5fc.mUnk_18 = 0;
-    data_0214d5fc.mUnk_1c = 0;
-    data_0214d5fc.mUnk_20 = 0;
-    data_0214d5fc.mUnk_24 = 0;
+    gKeyState.mPressed = 0;
+    gKeyState.mDown = 0;
+    gKeyState.mReleased = 0;
+    gKeyState.mRepeat = 0;
+    gKeyState.mRepeatState = 0;
+    gKeyState.mRepeatFrames = 0;
+    gKeyState.mRepeatMask = 0;
+    gKeyState.mRepeatDelay = 0x14;
+    gKeyState.mRepeatInterval = 8;
+    gKeyState.mUnk_12 = 0;
+    gKeyState.mUnk_14 = 0;
+    gKeyState.mUnk_18 = 0;
+    gKeyState.mUnk_1c = 0;
+    gKeyState.mRecording = 0;
+    gKeyState.mReplaying = 0;
 }
 
 void func_02006350(void) {
     s32 v1;
 
-    if (data_0214d5fc.mUnk_24 != 0) {
+    if (gKeyState.mReplaying != 0) {
         v1 = func_0200615c();
     } else {
         v1 = (u16) (((reg_PAD_KEYINPUT | SYSTEM_WORK_PTR->mButtonXY) ^ 0x2fff) & 0x2fff);
     }
-    func_02006410(v1, &data_0214d5fc);
+    func_02006410(v1, &gKeyState);
 }
 
 void func_02006338(s32 a0, s32 a1, s32 a2) {
-    data_0214d5fc.mUnk_0c = a0;
-    data_0214d5fc.mUnk_0e = a1;
-    data_0214d5fc.mUnk_10 = a2;
+    gKeyState.mRepeatMask = a0;
+    gKeyState.mRepeatDelay = a1;
+    gKeyState.mRepeatInterval = a2;
 }
 
 void func_020062a4(s32 a0, s32 a1) {

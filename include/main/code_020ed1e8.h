@@ -8,9 +8,9 @@
 #include "code_02005e68.h"
 #include "code_020033f8.h"
 
-extern struct Unk02145f98B data_02144840;
-extern struct Unk02145f98B data_0214480c;
-extern struct Unk02145f98B data_021447d8;
+extern struct SceneHandlers data_02144840;
+extern struct SceneHandlers data_0214480c;
+extern struct SceneHandlers data_021447d8;
 
 void func_020ed270(void);
 void func_020ed254(void);

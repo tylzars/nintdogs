@@ -85,7 +85,7 @@ void func_ov024_0215a1c4(void) {
     s32 v3;
 
     func_020ca618(*data_ov024_0215a404);
-    v1 = data_0214d5fc.mUnk_00;
+    v1 = gKeyState.mPressed;
     if ((u16) (v1 & 1) != 0) {
         func_020c0b00();
     } else if ((u16) (v1 & 2) != 0) {
@@ -116,7 +116,7 @@ s32 func_ov024_0215a0a0(void) {
     do {
         func_0200412c();
         func_020ca618(*data_ov024_0215a404);
-        v2 = data_0214d5fc.mUnk_00;
+        v2 = gKeyState.mPressed;
         if ((u16) (v2 & 1) != 0) {
             func_020c0b00();
         } else if ((u16) (v2 & 2) != 0) {
@@ -132,7 +132,7 @@ s32 func_ov024_0215a0a0(void) {
             data_ov024_0215a400 = v3;
         }
         func_020c089c(v3);
-        if (func_02003a00() != 0 && (u16) (data_0214d5fc.mUnk_00 & 8) != 0 && (u16) (data_0214d5fc.mUnk_02 & 4) != 0) {
+        if (func_02003a00() != 0 && (u16) (gKeyState.mPressed & 8) != 0 && (u16) (gKeyState.mDown & 4) != 0) {
             v1 = 0;
         }
         func_02003fa4();

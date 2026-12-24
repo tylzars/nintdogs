@@ -58,7 +58,7 @@ struct Unk0214d630 data_0214d630[8];
 struct Unk02003798 *data_0214d62c;
 struct Unk0214d670 data_0214d670[7];
 
-struct Unk0214d624 data_0214d624;
+struct TouchState gTouchState;
 
 s32 func_02006fc0(s32 a0) {
     if (a0 <= 0) {
@@ -431,16 +431,16 @@ s32 func_020066b8(s32 a0) {
     return a0;
 }
 
-void func_0200669c(struct Unk0214d624 *a0) {
-    a0->mUnk_00 = 0xff;
-    a0->mUnk_01 = 0xff;
-    a0->mUnk_02 = 0;
+void func_0200669c(struct TouchState *a0) {
+    a0->mX = 0xff;
+    a0->mY = 0xff;
+    a0->mFlags = 0;
 }
 
 void func_02006678(void) {
-    data_0214d624.mUnk_00 = 0xff;
-    data_0214d624.mUnk_01 = 0xff;
-    data_0214d624.mUnk_02 = 0;
+    gTouchState.mX = 0xff;
+    gTouchState.mY = 0xff;
+    gTouchState.mFlags = 0;
 }
 
 void func_0200658c(void) {
@@ -448,13 +448,13 @@ void func_0200658c(void) {
 
     func_02006fd8((TPData *) (&b0), 1);
     if (b0.mUnk_04 == 0) {
-        struct Unk0214d624 v1 = data_0214d624;
+        struct TouchState v1 = gTouchState;
 
-        data_0214d624.mUnk_00 = b0.mUnk_00;
-        data_0214d624.mUnk_01 = b0.mUnk_02;
-        data_0214d624.mUnk_02 = 0;
-        if ((v1.mUnk_02 & 1) != 0) {
-            data_0214d624.mUnk_02 |= 4;
+        gTouchState.mX = b0.mUnk_00;
+        gTouchState.mY = b0.mUnk_02;
+        gTouchState.mFlags = 0;
+        if ((v1.mFlags & 1) != 0) {
+            gTouchState.mFlags |= 4;
         }
         return;
     }
@@ -462,16 +462,16 @@ void func_0200658c(void) {
         return;
     }
     {
-        struct Unk0214d624 v2 = data_0214d624;
+        struct TouchState v2 = gTouchState;
 
-        data_0214d624.mUnk_00 = b0.mUnk_00;
-        data_0214d624.mUnk_01 = b0.mUnk_02;
-        data_0214d624.mUnk_02 = 0x8000;
+        gTouchState.mX = b0.mUnk_00;
+        gTouchState.mY = b0.mUnk_02;
+        gTouchState.mFlags = 0x8000;
         if (b0.mUnk_04 == 1) {
-            data_0214d624.mUnk_02 |= 1;
+            gTouchState.mFlags |= 1;
         }
-        if ((v2.mUnk_02 & 1) == 0) {
-            data_0214d624.mUnk_02 |= 2;
+        if ((v2.mFlags & 1) == 0) {
+            gTouchState.mFlags |= 2;
         }
     }
 }

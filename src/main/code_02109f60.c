@@ -62,49 +62,49 @@ u16 data_02147918[4] = {0, 1, 0xffff, 0};
 u16 data_02147920[12] = {0xf, 0xe, 0x15, 0x10, 0x12, 0x11, 0x13, 0x14, 0x16, 0x17, 0xffff, 0};
 
 void func_0210a3d0(struct Unk0210a3d0 *a0) {
-    struct Unk020fc3f4 *v1;
-    struct Unk0210759c *v2;
+    struct Clock3d *v1;
+    struct ClockState *v2;
 
-    v1 = &data_02159eb4->mUnk_1113c;
+    v1 = &data_02159eb4->mClock3d;
     func_0210350c(0, 0);
-    func_02103540(0, v1->mUnk_04);
-    func_0210334c(0, v1->mUnk_08);
-    func_021032f0(0, v1->mUnk_0c);
-    v2 = &data_02159eb4->mUnk_53f4;
-    func_020ecdcc(&a0->mUnk_08, 0, 2, 0xe, 2, v2->mUnk_00.mUnk_00.mUnk_04, 0, 0);
-    func_020ecdcc(&a0->mUnk_30, 0, 2, 0x11, 2, v2->mUnk_00.mUnk_00.mUnk_08, 0, 0);
-    func_020ecdcc(&a0->mUnk_58, 0, 2, 0x13, 2, v2->mUnk_00.mUnk_00.mUnk_0c, 0, 0);
-    func_020ecdcc(&a0->mUnk_80, 0, 2, 0x16, 2, v2->mUnk_00.mUnk_10, 0, 0);
+    func_02103540(0, v1->mCellLayout);
+    func_0210334c(0, v1->mImages);
+    func_021032f0(0, v1->mPalette);
+    v2 = &data_02159eb4->mClock;
+    func_020ecdcc(&a0->mUnk_08, 0, 2, 0xe, 2, v2->mNow.mDateHour.mMonth, 0, 0);
+    func_020ecdcc(&a0->mUnk_30, 0, 2, 0x11, 2, v2->mNow.mDateHour.mDay, 0, 0);
+    func_020ecdcc(&a0->mUnk_58, 0, 2, 0x13, 2, v2->mNow.mDateHour.mHour, 0, 0);
+    func_020ecdcc(&a0->mUnk_80, 0, 2, 0x16, 2, v2->mNow.mMinute, 0, 0);
     a0->mUnk_00 = 0;
     a0->mUnk_04 = 1;
 }
 
 void func_0210a23c(struct Unk0210a3d0 *a0) {
     s32 v1;
-    struct Unk0210759c *v2;
-    struct Unk020fc3f4 *v3;
-    struct Unk0210759c *v4;
+    struct ClockState *v2;
+    struct Clock3d *v3;
+    struct ClockState *v4;
 
     v1 = (reg_GX_POWCNT & 0x8000) >> 0xf == 0;
     if (v1 == 0) {
-        v2 = &data_02159eb4->mUnk_53f4;
-        if (v2->mUnk_28 != 0) {
-            func_020ecc78(&a0->mUnk_08, v2->mUnk_00.mUnk_00.mUnk_04);
-            func_020ecc78(&a0->mUnk_30, v2->mUnk_00.mUnk_00.mUnk_08);
-            func_020ecc78(&a0->mUnk_58, v2->mUnk_00.mUnk_00.mUnk_0c);
-            func_020ecc78(&a0->mUnk_80, v2->mUnk_00.mUnk_10);
+        v2 = &data_02159eb4->mClock;
+        if (v2->mChanged != 0) {
+            func_020ecc78(&a0->mUnk_08, v2->mNow.mDateHour.mMonth);
+            func_020ecc78(&a0->mUnk_30, v2->mNow.mDateHour.mDay);
+            func_020ecc78(&a0->mUnk_58, v2->mNow.mDateHour.mHour);
+            func_020ecc78(&a0->mUnk_80, v2->mNow.mMinute);
         }
         if (a0->mUnk_04 == 1) {
-            v3 = &data_02159eb4->mUnk_1113c;
+            v3 = &data_02159eb4->mClock3d;
             func_0210350c(0, 0);
-            func_02103540(0, v3->mUnk_04);
-            func_0210334c(0, v3->mUnk_08);
-            func_021032f0(0, v3->mUnk_0c);
-            v4 = &data_02159eb4->mUnk_53f4;
-            func_020ecdcc(&a0->mUnk_08, 0, 2, 0xe, 2, v4->mUnk_00.mUnk_00.mUnk_04, 0, 0);
-            func_020ecdcc(&a0->mUnk_30, 0, 2, 0x11, 2, v4->mUnk_00.mUnk_00.mUnk_08, 0, 0);
-            func_020ecdcc(&a0->mUnk_58, 0, 2, 0x13, 2, v4->mUnk_00.mUnk_00.mUnk_0c, 0, 0);
-            func_020ecdcc(&a0->mUnk_80, 0, 2, 0x16, 2, v4->mUnk_00.mUnk_10, 0, 0);
+            func_02103540(0, v3->mCellLayout);
+            func_0210334c(0, v3->mImages);
+            func_021032f0(0, v3->mPalette);
+            v4 = &data_02159eb4->mClock;
+            func_020ecdcc(&a0->mUnk_08, 0, 2, 0xe, 2, v4->mNow.mDateHour.mMonth, 0, 0);
+            func_020ecdcc(&a0->mUnk_30, 0, 2, 0x11, 2, v4->mNow.mDateHour.mDay, 0, 0);
+            func_020ecdcc(&a0->mUnk_58, 0, 2, 0x13, 2, v4->mNow.mDateHour.mHour, 0, 0);
+            func_020ecdcc(&a0->mUnk_80, 0, 2, 0x16, 2, v4->mNow.mMinute, 0, 0);
         }
     }
     a0->mUnk_04 = v1;
@@ -164,7 +164,7 @@ void func_0210a038(void) {
 }
 
 void func_0210a020(void) {
-    data_0215a008->mUnk_198 = 1;
+    data_0215a008->mOpenDone = 1;
 }
 
 void func_0210a01c(void) {}
@@ -183,5 +183,5 @@ void func_02109f60(void) {
     } while (v1 < 0xa);
     func_02102c14(0, 0xc, 0);
     func_02102c14(0, 0xd, 0);
-    data_0215a008->mUnk_19c = 1;
+    data_0215a008->mCloseDone = 1;
 }

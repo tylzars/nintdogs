@@ -386,7 +386,7 @@ void func_0210e4ac(struct ItemObject *a0) {
     if (a0->mItemIndex == 0) {
         func_020a80bc(a0, &b0, 0x4010);
         func_020dc53c(v1, &a0->mMotion.mPos, &b0);
-        if (data_02159e94->mUnk_82.mUnk_02 & 2) {
+        if (data_02159e94->mUnk_82.mFlags & 2) {
             func_0208b9c8((struct SoundEmitter *) (&a0->mSound), 5);
         }
         func_0210e99c(a0);

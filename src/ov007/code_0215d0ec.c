@@ -259,8 +259,8 @@ void func_ov007_0215d368(void) {
             break;
         case 1:
             v5 = 0;
-            if ((u16) (data_0214d5fc.mUnk_00 & 0x200) != 0) {
-                v6 = data_0214d5fc.mUnk_02;
+            if ((u16) (gKeyState.mPressed & 0x200) != 0) {
+                v6 = gKeyState.mDown;
                 if ((u16) (v6 & 1) != 0 && (u16) (v6 & 2) != 0 && (u16) (v6 & 0x400) != 0 && (u16) (v6 & 0x800) != 0) {
                     v5 = 1;
                 }
@@ -355,7 +355,7 @@ void func_ov007_0215d11c(void) {
     if (data_ov007_0215e8c4 != 0) {
         func_ov007_0215c0c0(3);
     }
-    if ((u16) (data_0214d5fc.mUnk_02 & 0x200) != 0 && (u16) (data_0214d5fc.mUnk_00 & 8) != 0) {
+    if ((u16) (gKeyState.mDown & 0x200) != 0 && (u16) (gKeyState.mPressed & 8) != 0) {
         data_ov007_0215e8c4 = data_ov007_0215e8c4 == 0;
     }
     func_ov007_0215ccb0();

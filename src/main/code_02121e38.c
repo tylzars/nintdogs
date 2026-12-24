@@ -48,19 +48,19 @@ struct Unk02121e38_110 data_0214bac0 = {{0x12c, 0x708, 0x270f, 0x2710}};
 struct Unk02121e38_110 data_0214bab8 = {{0x96, 0x384, 0x270f, 0x2710}};
 struct Unk02121e38_112 data_0214bac8 = {{0, 0xbb8, 0x1770, 0x2328, 0x2710}};
 
-struct Unk02145f98B data_0214bad4 = {0,
-                                     'oTop',
-                                     'DInf',
-                                     (s32(*)()) func_02121e38,
-                                     (s32(*)()) func_02121e34,
-                                     (s32(*)()) func_02121e30,
-                                     (s32(*)()) func_02121b98,
-                                     (s32(*)()) func_02121b94,
-                                     (s32(*)()) func_02121b90,
-                                     (s32(*)()) func_02121b70,
-                                     (s32(*)()) func_02121b44,
-                                     (s32(*)()) func_02121b40,
-                                     (s32(*)()) func_02121b24};
+struct SceneHandlers data_0214bad4 = {0,
+                                      'oTop',
+                                      'DInf',
+                                      (s32(*)()) func_02121e38,
+                                      (s32(*)()) func_02121e34,
+                                      (s32(*)()) func_02121e30,
+                                      (s32(*)()) func_02121b98,
+                                      (s32(*)()) func_02121b94,
+                                      (s32(*)()) func_02121b90,
+                                      (s32(*)()) func_02121b70,
+                                      (s32(*)()) func_02121b44,
+                                      (s32(*)()) func_02121b40,
+                                      (s32(*)()) func_02121b24};
 
 void func_02121e38(struct Unk02121e38Z *a0) {
     s32 i;
@@ -228,7 +228,7 @@ void func_02121e38(struct Unk02121e38Z *a0) {
             case 11:
                 if (v5->mUnk_70 != -1) {
                     struct Unk020cb9f8 *v112 = data_02159e30->mUnk_10;
-                    struct Unk021482b8B *v113 = func_020ff59c(0, v5->mUnk_70);
+                    struct ItemEntry *v113 = func_020ff59c(0, v5->mUnk_70);
 
                     func_020f1ba4(0, v9, data_02131a38[i], data_02131a48[i], func_020cbbe8(v112, v113->mUnk_06, 0));
                 }
@@ -254,8 +254,8 @@ void func_02121e38(struct Unk02121e38Z *a0) {
             }
         }
     }
-    data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_838 = 3;
-    data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 0;
+    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_838 = 3;
+    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_83c = 0;
     func_020ed458(0x40, "/fs_dogInfo_bg.NCLR", "/fs_dogInfo_bg.NCGR", "", "/fs_dogInfo_bg.NSCR");
     if (func_020280f0(v1) == 0) {
         func_02102c14(2, 2, 0);

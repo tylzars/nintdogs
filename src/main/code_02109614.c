@@ -65,7 +65,7 @@ void func_021098ac(struct Unk021098acZ *a0) {
     func_0210334c(0, v3);
     func_021032f0(0, v4);
     func_02107ebc(&a0->mUnk_08, 2, 0xffff, 0, 0, 0, 0, 0, 0, 0xa, 0xa);
-    a0->mUnk_08.mUnk_2c = (void (*)()) func_021099dc;
+    a0->mUnk_08.mReleaseCallback = (void (*)()) func_021099dc;
     func_02102c14(0, 0, 0);
     func_02102c14(0, 3, 0);
     func_02102c14(0, 1, 0);
@@ -82,9 +82,9 @@ void func_0210969c(struct Unk021098acZ *a0) {
     s16 v1;
     s16 v2;
 
-    if (data_02159eb4->mUnk_485c != 0 && (data_0214d624.mUnk_02 & 2) != 0) {
-        v1 = (s16) (s32) data_0214d624.mUnk_00;
-        v2 = (s16) (s32) data_0214d624.mUnk_01;
+    if (data_02159eb4->mMainTouchEnabled != 0 && (gTouchState.mFlags & 2) != 0) {
+        v1 = (s16) (s32) gTouchState.mX;
+        v2 = (s16) (s32) gTouchState.mY;
         if (func_021027bc(0, v1, v2) == 0 && func_02107e14(&a0->mUnk_08, v1, v2) != 0) {
             a0->mUnk_44 = 1;
             func_020f4b3c();
@@ -127,7 +127,7 @@ void func_0210969c(struct Unk021098acZ *a0) {
 void func_02109698(void) {}
 
 void func_02109680(void) {
-    data_0215a008->mUnk_198 = 1;
+    data_0215a008->mOpenDone = 1;
 }
 
 void func_0210962c(void) {
@@ -138,5 +138,5 @@ void func_0210962c(void) {
 }
 
 void func_02109614(void) {
-    data_0215a008->mUnk_19c = 1;
+    data_0215a008->mCloseDone = 1;
 }

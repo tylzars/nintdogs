@@ -50,19 +50,19 @@
 #include "main/code_0210759c.h"
 #include "main/code_02107b64.h"
 
-struct Unk02145f98B data_0214b3e4 = {0,
-                                     'stem',
-                                     'OpSy',
-                                     (s32(*)()) func_0211bed4,
-                                     (s32(*)()) func_0211bed0,
-                                     (s32(*)()) func_0211becc,
-                                     (s32(*)()) func_0211b6c8,
-                                     (s32(*)()) func_0211b548,
-                                     (s32(*)()) func_0211b544,
-                                     (s32(*)()) func_0211b540,
-                                     (s32(*)()) func_0211b534,
-                                     (s32(*)()) func_0211b530,
-                                     (s32(*)()) func_0211b514};
+struct SceneHandlers data_0214b3e4 = {0,
+                                      'stem',
+                                      'OpSy',
+                                      (s32(*)()) func_0211bed4,
+                                      (s32(*)()) func_0211bed0,
+                                      (s32(*)()) func_0211becc,
+                                      (s32(*)()) func_0211b6c8,
+                                      (s32(*)()) func_0211b548,
+                                      (s32(*)()) func_0211b544,
+                                      (s32(*)()) func_0211b540,
+                                      (s32(*)()) func_0211b534,
+                                      (s32(*)()) func_0211b530,
+                                      (s32(*)()) func_0211b514};
 const u8 data_02131868[18] = {0, 1, 4, 5, 6, 7, 2, 3, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17};
 const struct Unk0211b6c8T data_02131854[4] = {{{0, 1}}, {{4, 5}}, {{6, 7}}, {{2, 3}}};
 const struct Unk0211b6c8U data_0213184c[4] = {{0, 1}, {4, 5}, {6, 7}, {2, 3}};
@@ -113,8 +113,8 @@ void func_0211bed4(struct Unk0211bed4V *a0) {
         func_020f1ba4(0, v4, data_0213183c[v6], data_02131840[v6],
                       func_020cbbe8(data_02159e30->mUnk_30, 0xc9, (u16 *) v6));
     }
-    data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_838 = 4;
-    data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 0;
+    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_838 = 4;
+    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_83c = 0;
     func_020ed458(0x12, "/fs_optionSystem_bg.NCLR", "/fs_optionSystem_bg.NCGR", "/fs_optionSystem_bg.NSCR",
                   "/fs_option_bg.NSCR");
     for (v7 = 0; v7 < 0x12; v7++) {
@@ -220,13 +220,13 @@ void func_0211b6c8(struct Unk0211bed4V *a0) {
             }
             break;
         case 3:
-            if (data_02159eb4->mUnk_4860 == 0) {
+            if (data_02159eb4->mSubTouchEnabled == 0) {
                 break;
             }
-            v1 = data_0214d624.mUnk_00;
-            v2 = data_0214d624.mUnk_01;
+            v1 = gTouchState.mX;
+            v2 = gTouchState.mY;
             v3 = func_021027bc(2, v1, v2);
-            if ((data_0214d624.mUnk_02 & 2) == 0) {
+            if ((gTouchState.mFlags & 2) == 0) {
                 break;
             }
             v4 = -1;

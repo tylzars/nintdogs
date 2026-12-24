@@ -42,7 +42,7 @@ static inline u16 func_0211a1f8_inline(u32 a0, s32 a1) {
     return (u32) (a1 * (u16) (a0 * 0x10dcd + 1)) >> 0x10;
 }
 
-struct Unk02131b48 *func_0211a1f8(s32 a0, s32 a1, s32 a2) {
+struct ItemPickEntry *func_0211a1f8(s32 a0, s32 a1, s32 a2) {
     s32 v1;
     s32 v2;
     u16 v5;
@@ -74,9 +74,9 @@ struct Unk02131b48 *func_0211a1f8(s32 a0, s32 a1, s32 a2) {
             v3 = 5;
         }
     }
-    v5 = func_0211a1f8_inline(v1, data_02131b24[a2].mUnk_00[v3]);
-    for (v6 = 0; v6 < data_02131ad8.mUnk_00; v6++) {
-        v8 = data_02131b48[v6].mUnk_02[v3];
+    v5 = func_0211a1f8_inline(v1, gItemPickTotals[a2].mUnk_00[v3]);
+    for (v6 = 0; v6 < gItemPickCount.mUnk_00; v6++) {
+        v8 = gItemPickEntries[v6].mTiers[v3];
         switch (v8) {
             case 0:
                 v2 += data_02131814[a2].mUnk_00;
@@ -98,13 +98,13 @@ struct Unk02131b48 *func_0211a1f8(s32 a0, s32 a1, s32 a2) {
                 break;
         }
         if (v5 < v2) {
-            v9 = data_02131b48[v6].mUnk_00;
-            if (((v9 == 0 && data_02131b48[v6].mUnk_01 == 0x1c) || (v9 == 1 && data_02131b48[v6].mUnk_01 == 0x34) ||
-                 (v9 == 1 && data_02131b48[v6].mUnk_01 == 0x35)) &&
+            v9 = gItemPickEntries[v6].mKind;
+            if (((v9 == 0 && gItemPickEntries[v6].mId == 0x1c) || (v9 == 1 && gItemPickEntries[v6].mId == 0x34) ||
+                 (v9 == 1 && gItemPickEntries[v6].mId == 0x35)) &&
                 func_020ce8c4() < 0x4e20) {
-                return (struct Unk02131b48 *) data_02131b48;
+                return (struct ItemPickEntry *) gItemPickEntries;
             }
-            return (struct Unk02131b48 *) &data_02131b48[v6];
+            return (struct ItemPickEntry *) &gItemPickEntries[v6];
         }
     }
     return 0;

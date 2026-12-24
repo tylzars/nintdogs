@@ -131,19 +131,19 @@ void func_ov021_0215a1b0(void) {
     s32 v4;
     s32 v5;
 
-    if ((u16) (data_0214d5fc.mUnk_00 & 0x40) != 0) {
+    if ((u16) (gKeyState.mPressed & 0x40) != 0) {
         data_ov021_0215a740->mUnk_04 = (data_ov021_0215a740->mUnk_04 + 1) % 3;
     }
-    if ((u16) (data_0214d5fc.mUnk_00 & 4) != 0) {
+    if ((u16) (gKeyState.mPressed & 4) != 0) {
         if (data_ov021_0215a740->mUnk_00 != 0) {
             data_ov021_0215a740->mUnk_00 = 0;
         } else {
             data_ov021_0215a740->mUnk_00 = 1;
         }
     }
-    if ((data_0214d624.mUnk_02 & 1) != 0) {
-        v4 = data_0214d624.mUnk_00 << 0xc;
-        v5 = data_0214d624.mUnk_01 << 0xc;
+    if ((gTouchState.mFlags & 1) != 0) {
+        v4 = gTouchState.mX << 0xc;
+        v5 = gTouchState.mY << 0xc;
         b8.mUnk_00 = v4;
         b8.mUnk_04 = v5;
         v2 = data_ov021_0215a740;
@@ -190,7 +190,7 @@ s32 func_ov021_0215a0a0(void) {
     do {
         func_0200412c();
         func_ov021_0215a1b0();
-        if (func_02003a00() != 0 && (u16) (data_0214d5fc.mUnk_00 & 8) != 0) {
+        if (func_02003a00() != 0 && (u16) (gKeyState.mPressed & 8) != 0) {
             v1 = 0;
         }
         func_02003fa4();

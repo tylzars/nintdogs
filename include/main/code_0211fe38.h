@@ -13,7 +13,7 @@
 struct Unk02120a10;
 struct Unk0211ffc0Y;
 struct Unk0211ffc0Z;
-struct Unk02145f98B;
+struct SceneHandlers;
 
 struct Unk0211ffc0Z {
     /* 0 */ s16 mUnk_00;
@@ -27,7 +27,7 @@ struct Unk0211ffc0Y {
     /* 000c */ s32 mUnk_0c;
     /* 0010 */ s32 mUnk_10;
     /* 0014 */ struct Unk0211ffc0Z mUnk_14[8];
-    /* 0034 */ struct Unk02107b64 mUnk_34;
+    /* 0034 */ struct TouchButton mUnk_34;
     /* 0070 */ s8 mUnk_70;
     /* 0071 */ u8 pad_71[0x3];
     /* 0074 */ struct Unk020d21e4 mUnk_74;
@@ -36,7 +36,7 @@ struct Unk0211ffc0Y {
     /* 1ca0 */ s32 mUnk_1ca0;
 };
 
-extern struct Unk02145f98B data_0214b7e4;
+extern struct SceneHandlers data_0214b7e4;
 extern const u8 data_021319c4[];
 extern const u8 data_021319c8[];
 extern const u8 data_021319cc[];

@@ -43,19 +43,19 @@
 #include "screen_data_unpack.h"
 #include "registers.h"
 
-struct Unk02145f98B data_0213d1d0 = {0,
-                                     'Ptl-',
-                                     'Knnl',
-                                     (s32(*)()) func_0209b748,
-                                     (s32(*)()) func_0209b744,
-                                     (s32(*)()) func_0209b724,
-                                     (s32(*)()) func_0209b43c,
-                                     (s32(*)()) func_0209b3ec,
-                                     (s32(*)()) func_0209b3e8,
-                                     (s32(*)()) func_0209b2cc,
-                                     (s32(*)()) func_0209b160,
-                                     (s32(*)()) func_0209b15c,
-                                     (s32(*)()) func_0209b114};
+struct SceneHandlers data_0213d1d0 = {0,
+                                      'Ptl-',
+                                      'Knnl',
+                                      (s32(*)()) func_0209b748,
+                                      (s32(*)()) func_0209b744,
+                                      (s32(*)()) func_0209b724,
+                                      (s32(*)()) func_0209b43c,
+                                      (s32(*)()) func_0209b3ec,
+                                      (s32(*)()) func_0209b3e8,
+                                      (s32(*)()) func_0209b2cc,
+                                      (s32(*)()) func_0209b160,
+                                      (s32(*)()) func_0209b15c,
+                                      (s32(*)()) func_0209b114};
 
 s32 data_021555f0;
 
@@ -78,8 +78,8 @@ void func_0209b748(void) {
     func_0210334c(2, v4);
     func_021032f0(2, v5);
     func_020ed458(0x29, "/ht_kennelTop_bg_00.NCLR", "/ht_kennelTop_bg_00.NCGR", "", "/ht_kennelTop_bg_00.NSCR");
-    data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_838 = 5;
-    data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 1;
+    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_838 = 5;
+    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
     func_02102c34(2, 0, 1);
     func_02102c34(2, 2, 1);
     func_02102c14(2, 0, 0);
@@ -99,7 +99,7 @@ void func_0209b43c(struct Unk0209b2ccZ *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
-    struct Unk0215a028 *v4;
+    struct Console *v4;
     s32 v6;
     s32 v5;
     s32 v7;
@@ -116,17 +116,17 @@ void func_0209b43c(struct Unk0209b2ccZ *a0) {
                 return;
             }
             v4 = data_02159eb4;
-            if (v4->mUnk_48b8 == 1) {
+            if (v4->mKeepPress == 1) {
                 a0->mUnk_0c = 5;
                 return;
             }
-            if (v4->mUnk_4860 == 0) {
+            if (v4->mSubTouchEnabled == 0) {
                 return;
             }
-            v5 = data_0214d624.mUnk_01;
-            v6 = data_0214d624.mUnk_00;
+            v5 = gTouchState.mY;
+            v6 = gTouchState.mX;
             v7 = func_021027bc(2, v6, v5);
-            if ((data_0214d624.mUnk_02 & 2) == 0) {
+            if ((gTouchState.mFlags & 2) == 0) {
                 return;
             }
             switch (v7) {
@@ -176,7 +176,7 @@ void func_0209b43c(struct Unk0209b2ccZ *a0) {
             data_02159e74->mUnk_04->mUnk_0a = -3;
             return;
         case 5:
-            if (data_02159eb4->mUnk_48bc != 1) {
+            if (data_02159eb4->mKeepPressDone != 1) {
                 return;
             }
             data_02159e74->mUnk_04->mUnk_0a = -2;
@@ -215,13 +215,13 @@ void func_0209b2cc(struct Unk0209b2ccZ *a0) {
     a0->mUnk_00 = 0;
     a0->mUnk_0c = 0;
     v1 = &a0->mUnk_1ce4;
-    if (data_02159eb4->mUnk_bc == 0x17) {
+    if (data_02159eb4->mPrevScene == 0x17) {
         func_02102030(0x14, a0->mUnk_1c18, a0->mUnk_1c1a);
     }
     if (*v1 == 0) {
         if (func_020d01f8() == 0 && data_021555f0 == 0) {
             func_020d2c64(8, 0x235a, 0, 0, 0);
-            data_02159eb4->mUnk_11160 = 0x10;
+            data_02159eb4->mFadeLevel = 0x10;
             data_021555f0 = 1;
             a0->mUnk_08 = 1;
         } else {
@@ -250,7 +250,7 @@ void func_0209b160(struct Unk0209b2ccZ *a0) {
         func_020edc34();
         return;
     }
-    if (data_02159eb4->mUnk_bc == 0x17 && func_02101ff4() == 0) {
+    if (data_02159eb4->mPrevScene == 0x17 && func_02101ff4() == 0) {
         return;
     }
     func_02101fd8();

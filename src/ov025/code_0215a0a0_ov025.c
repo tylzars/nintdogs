@@ -114,7 +114,7 @@ s32 func_ov025_0215a4d0(void) {
         func_020ca618(*data_ov025_0215a7f0);
         func_ov025_0215a0a0();
         func_020c19ac();
-        if (func_02003a00() != 0 && (u16) (data_0214d5fc.mUnk_00 & 8) != 0 && (u16) (data_0214d5fc.mUnk_02 & 4) != 0) {
+        if (func_02003a00() != 0 && (u16) (gKeyState.mPressed & 8) != 0 && (u16) (gKeyState.mDown & 4) != 0) {
             v1 = 0;
         }
         func_02003fa4();
@@ -224,7 +224,7 @@ void func_ov025_0215a244(void) {
     if (data_ov025_0215a7e8 == 3) {
         return;
     }
-    if ((u16) (data_0214d5fc.mUnk_00 & 2) != 0) {
+    if ((u16) (gKeyState.mPressed & 2) != 0) {
         func_ov025_0215a3cc(2);
         return;
     }
@@ -243,12 +243,12 @@ s32 func_ov025_0215a0a0(void) {
     v1 = data_ov025_0215a7e4;
     switch (v1) {
         case 0:
-            if (func_020c1964() != 0 && (u16) (data_0214d5fc.mUnk_00 & 1) != 0) {
+            if (func_020c1964() != 0 && (u16) (gKeyState.mPressed & 1) != 0) {
                 func_ov025_0215a3cc(1);
             }
             break;
         case 1:
-            if (func_020c1988() != 0 && (u16) (data_0214d5fc.mUnk_00 & 1) != 0) {
+            if (func_020c1988() != 0 && (u16) (gKeyState.mPressed & 1) != 0) {
                 func_ov025_0215a3cc(3);
             }
             break;
@@ -257,7 +257,7 @@ s32 func_ov025_0215a0a0(void) {
             break;
         case 4:
             if (func_020c189c() == 1) {
-                if ((u16) (data_0214d5fc.mUnk_00 & 1) != 0) {
+                if ((u16) (gKeyState.mPressed & 1) != 0) {
                     func_ov025_0215a3cc(0);
                 }
             } else {
@@ -269,7 +269,7 @@ s32 func_ov025_0215a0a0(void) {
             break;
         case 2:
             if (func_020c189c() == 1) {
-                if ((u16) (data_0214d5fc.mUnk_00 & 1) != 0) {
+                if ((u16) (gKeyState.mPressed & 1) != 0) {
                     func_ov025_0215a3cc(0);
                 }
             } else {
@@ -280,7 +280,7 @@ s32 func_ov025_0215a0a0(void) {
             }
             break;
     }
-    if ((u16) (data_0214d5fc.mUnk_00 & 8) != 0) {
+    if ((u16) (gKeyState.mPressed & 8) != 0) {
         data_ov025_0215a7e4 = 2;
         func_020c19f4();
     }

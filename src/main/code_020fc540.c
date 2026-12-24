@@ -94,5 +94,5 @@ void func_020fc55c(struct Unk020fd7f4 *a0) {
 }
 
 void func_020fc540(void) {
-    data_02159eb4->mUnk_4868 = 1;
+    data_02159eb4->mLeaveDone = 1;
 }

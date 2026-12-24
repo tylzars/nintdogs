@@ -271,8 +271,8 @@ void *func_020f7178(s32 a0) {
     return data_02159f08;
 }
 
-static inline struct Unk020f4f70 *func_020f6d34_inline(struct Unk0215a028 *a0) {
-    return (struct Unk020f4f70 *) a0->mUnk_c4;
+static inline struct Unk020f4f70 *func_020f6d34_inline(struct Console *a0) {
+    return (struct Unk020f4f70 *) a0->mSceneWork;
 }
 
 void *func_020f6d34(s32 a0, s32 a1) {
@@ -385,7 +385,7 @@ void *func_020f6d34(s32 a0, s32 a1) {
 }
 
 void func_020f6cd8(void) {
-    func_020cce14(&data_02159eb4->mUnk_4cc8);
-    data_02159eb4->mUnk_4cc8.mUnk_24 = func_020f7694;
-    data_02159eb4->mUnk_4cc8.mUnk_28 = (u16 * (*) (u32, u32)) func_020f6d34;
+    func_020cce14(&data_02159eb4->mMessageWindow);
+    data_02159eb4->mMessageWindow.mUnk_24 = func_020f7694;
+    data_02159eb4->mMessageWindow.mUnk_28 = (u16 * (*) (u32, u32)) func_020f6d34;
 }

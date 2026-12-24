@@ -76,7 +76,7 @@ void func_020fb584(void) {}
 void func_020fb580(void) {}
 
 void func_020fb568(void) {
-    data_0215a008->mUnk_198 = 1;
+    data_0215a008->mOpenDone = 1;
 }
 
 void func_020fb550(void) {
@@ -84,5 +84,5 @@ void func_020fb550(void) {
 }
 
 void func_020fb538(void) {
-    data_0215a008->mUnk_19c = 1;
+    data_0215a008->mCloseDone = 1;
 }

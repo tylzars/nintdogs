@@ -7,7 +7,7 @@
 
 struct Unk0211ae3c;
 struct Unk0211ae3cB;
-struct Unk02145f98B;
+struct SceneHandlers;
 
 struct Unk0211ae3cB {
     /* 0 */ s32 mUnk_00;
@@ -19,7 +19,7 @@ struct Unk0211ae3c {
     /* 0001 */ u8 pad_01[0x3];
     /* 0004 */ s32 mUnk_04;
     /* 0008 */ s32 mUnk_08;
-    /* 000c */ struct Unk02107b64 mUnk_0c[4];
+    /* 000c */ struct TouchButton mUnk_0c[4];
     /* 00fc */ struct Unk0211ae3cB mUnk_fc[4];
     /* 011c */ struct Unk0211ae3cB mUnk_11c[4];
     /* 013c */ s32 mUnk_13c[4];
@@ -28,7 +28,7 @@ struct Unk0211ae3c {
     /* 1c90 */ s32 mUnk_1c90;
 };
 
-extern struct Unk02145f98B data_0214b324;
+extern struct SceneHandlers data_0214b324;
 
 void func_0211ae24(void);
 void func_0211ae28(void);

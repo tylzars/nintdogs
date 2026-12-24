@@ -35,12 +35,12 @@ struct Unk020dcbf0C;
 struct Unk020e2080;
 struct Unk020e251c;
 struct Unk020e4a84;
-struct Unk020f48ecZ;
+struct KeepState;
 struct Unk0214cf5cB;
 struct Unk020cb9f8;
 struct Unk020f6d34;
-struct Unk02107b64;
-struct Unk02107f2c;
+struct TouchButton;
+struct CellSlide;
 struct Unk0211e344B;
 struct Unk0211e344E;
 struct Unk0211e344F;
@@ -52,12 +52,12 @@ struct Unk0211e344K;
 struct Unk0211e344L;
 struct Unk0211e344M;
 struct Unk02144f7cB;
-struct Unk021482b8B;
+struct ItemEntry;
 struct Unk02159e0c;
 struct Unk02159e2c;
 struct Unk02159e74B;
-struct Unk0215a07c;
-struct Unk02145f98B;
+struct ItemView3d;
+struct SceneHandlers;
 
 struct Unk0209b2ccZ {
     /* 0000 */ s32 mUnk_00;
@@ -354,21 +354,21 @@ struct Unk02159e74B {
     /* 38 */ struct Unk020dcbf0C *mUnk_38;
 };
 
-struct Unk0215a07c {
-    /* 00 */ struct ModelObject *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u16 mUnk_10;
+struct ItemView3d {
+    /* 00 */ struct ModelObject *mModel;
+    /* 04 */ s32 mVisible;
+    /* 08 */ s32 mModelY;
+    /* 0c */ s32 mCameraDistance;
+    /* 10 */ u16 mModelId;
     /* 12 */ u8 pad_12[0x2];
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ struct Unk02159e0c *mUnk_1c;
-    /* 20 */ void *mUnk_20;
-    /* 24 */ struct Unk021482b8B *mUnk_24;
+    /* 14 */ s32 mLoadRequested;
+    /* 18 */ s32 mLoading;
+    /* 1c */ struct Unk02159e0c *mLoader;
+    /* 20 */ void *mView3d;
+    /* 24 */ struct ItemEntry *mItem;
 };
 
-extern struct Unk02145f98B data_0213d1d0;
+extern struct SceneHandlers data_0213d1d0;
 extern s32 data_021555f0;
 extern struct Unk0209d90cW *data_02159e64;
 extern struct Unk02159e74B *data_02159e74;

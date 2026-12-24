@@ -146,7 +146,7 @@ s32 func_ov029_0215a0a0(void) {
         func_ov029_0215a248_inline(data_ov029_0215a540->mUnk_18);
         func_ov029_0215a248_inline(data_ov029_0215a540->mUnk_1c);
         func_020edc68();
-        if (func_02003a00() != 0 && (u16) (data_0214d5fc.mUnk_00 & 8) != 0) {
+        if (func_02003a00() != 0 && (u16) (gKeyState.mPressed & 8) != 0) {
             v1 = 0;
         }
         func_02003fa4();

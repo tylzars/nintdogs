@@ -7,7 +7,7 @@
 #include "code_020033f8.h"
 
 struct Unk020a4f9c;
-extern struct Unk02145f98B data_0213e610;
+extern struct SceneHandlers data_0213e610;
 
 void func_020a47d0(struct Unk020a4f9c *a0);
 void func_020a47cc(void);
@@ -18,7 +18,7 @@ void func_020a479c(void);
 
 void func_020a4964(struct Unk020a4f9c *a0);
 
-struct Unk02145f98B;
+struct SceneHandlers;
 
 struct Unk020a4f9c {
     /* 0000 */ struct Unk0209fea8 mUnk_00;

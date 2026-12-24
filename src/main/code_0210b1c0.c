@@ -91,7 +91,7 @@ void func_0210b1f0(struct Unk0210b284 *a0) {
     a0->mUnk_04 = a0->mUnk_04 + 1;
     v1 = a0->mUnk_04;
     if (v1 > 0xa) {
-        data_0215a008->mUnk_198 = 1;
+        data_0215a008->mOpenDone = 1;
         return;
     }
     v2 = -(0xa - v1 << 8);
@@ -103,5 +103,5 @@ void func_0210b1d8(void) {
 }
 
 void func_0210b1c0(void) {
-    data_0215a008->mUnk_19c = 1;
+    data_0215a008->mCloseDone = 1;
 }

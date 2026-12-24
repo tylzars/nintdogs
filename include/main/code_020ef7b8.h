@@ -6,7 +6,7 @@
 #include "code_020033f8.h"
 
 struct Unk020efe44;
-extern struct Unk02145f98B data_021449c8;
+extern struct SceneHandlers data_021449c8;
 
 void func_020efc00(struct Unk020efe44 *a0);
 void func_020efbfc(void);
@@ -22,22 +22,22 @@ void func_020ef7b8(struct Unk020efe44 *a0);
 #include "code_0209d0ac.h"
 
 struct Unk020f05e0;
-struct Unk02107b64;
-struct Unk02107f2c;
-struct Unk02145f98B;
+struct TouchButton;
+struct CellSlide;
+struct SceneHandlers;
 
 struct Unk020efe44 {
     /* 000 */ s32 mUnk_00;
-    /* 004 */ struct Unk02107b64 mUnk_04;
-    /* 040 */ struct Unk02107b64 mUnk_40;
-    /* 07c */ struct Unk02107b64 mUnk_7c;
-    /* 0b8 */ struct Unk02107b64 mUnk_b8;
-    /* 0f4 */ struct Unk02107b64 mUnk_f4;
-    /* 130 */ struct Unk02107f2c mUnk_130;
-    /* 150 */ struct Unk02107f2c mUnk_150;
-    /* 170 */ struct Unk02107f2c mUnk_170;
-    /* 190 */ struct Unk02107f2c mUnk_190;
-    /* 1b0 */ struct Unk02107f2c mUnk_1b0;
+    /* 004 */ struct TouchButton mUnk_04;
+    /* 040 */ struct TouchButton mUnk_40;
+    /* 07c */ struct TouchButton mUnk_7c;
+    /* 0b8 */ struct TouchButton mUnk_b8;
+    /* 0f4 */ struct TouchButton mUnk_f4;
+    /* 130 */ struct CellSlide mUnk_130;
+    /* 150 */ struct CellSlide mUnk_150;
+    /* 170 */ struct CellSlide mUnk_170;
+    /* 190 */ struct CellSlide mUnk_190;
+    /* 1b0 */ struct CellSlide mUnk_1b0;
     /* 1d0 */ void *mUnk_1d0;
     /* 1d4 */ s32 mUnk_1d4;
     /* 1d8 */ u8 pad_1d8[0x1a44];
@@ -69,7 +69,7 @@ struct Unk020f0cb4Z {
 struct Unk020f05e0 {
     /* 0000 */ s32 mUnk_00;
     /* 0004 */ struct Unk0209fea8 mUnk_04;
-    /* 006c */ struct Unk021482b8B mUnk_6c[70];
+    /* 006c */ struct ItemEntry mUnk_6c[70];
     /* 092c */ s32 mUnk_92c;
     /* 0930 */ s32 mUnk_930;
     /* 0934 */ s32 mUnk_934;
@@ -92,7 +92,7 @@ struct Unk02085ce8;
 struct Unk020f05e0C;
 struct Unk020f0cb4Z;
 struct Unk020f107cX;
-struct Unk02159eb8;
+struct TextBoxPool;
 
 struct Unk020f107cX {
     /* 0 */ u16 mUnk_00;
@@ -102,4 +102,4 @@ struct Unk020f107cX {
     /* 8 */ s32 pad_08[1];
 };
 
-extern struct Unk02159eb8 *data_02159eb8;
+extern struct TextBoxPool *data_02159eb8;

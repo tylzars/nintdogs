@@ -191,11 +191,11 @@ void func_020fb66c(struct Unk020fb66c *a0) {
 void func_020fb668(void) {}
 
 void func_020fb650(void) {
-    data_0215a008->mUnk_198 = 1;
+    data_0215a008->mOpenDone = 1;
 }
 
 void func_020fb64c(void) {}
 
 void func_020fb634(void) {
-    data_0215a008->mUnk_19c = 1;
+    data_0215a008->mCloseDone = 1;
 }

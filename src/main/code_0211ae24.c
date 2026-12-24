@@ -36,19 +36,19 @@
 #include "main/code_0211a140.h"
 #include "main/code_0211a420.h"
 
-struct Unk02145f98B data_0214b324 = {0,
-                                     'oup@',
-                                     'OpGr',
-                                     (s32(*)()) func_0211b2d8,
-                                     (s32(*)()) func_0211b2d4,
-                                     (s32(*)()) func_0211b2d0,
-                                     (s32(*)()) func_0211ae3c,
-                                     (s32(*)()) func_0211ae28,
-                                     (s32(*)()) func_0211ae24,
-                                     (s32(*)()) func_0211ade8,
-                                     (s32(*)()) func_0211ad94,
-                                     (s32(*)()) func_0211ad90,
-                                     (s32(*)()) func_0211ad1c};
+struct SceneHandlers data_0214b324 = {0,
+                                      'oup@',
+                                      'OpGr',
+                                      (s32(*)()) func_0211b2d8,
+                                      (s32(*)()) func_0211b2d4,
+                                      (s32(*)()) func_0211b2d0,
+                                      (s32(*)()) func_0211ae3c,
+                                      (s32(*)()) func_0211ae28,
+                                      (s32(*)()) func_0211ae24,
+                                      (s32(*)()) func_0211ade8,
+                                      (s32(*)()) func_0211ad94,
+                                      (s32(*)()) func_0211ad90,
+                                      (s32(*)()) func_0211ad1c};
 
 const u16 data_02131820[4] = {0, 1, 2, 3};
 const s32 data_02131828[4] = {2, 4, 6, 8};
@@ -71,8 +71,8 @@ void func_0211b2d8(struct Unk0211ae3c *a0) {
     func_02103540(2, v2);
     func_0210334c(2, v3);
     func_021032f0(2, v4);
-    data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_838 = 1;
-    data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 1;
+    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_838 = 1;
+    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
     func_020ed458(0x11, "/optionTop_bg.NCLR", "/optionTop_bg.NCGR", "", "/optionTop_bg.NSCR");
     a0->mUnk_04 = 0;
     a0->mUnk_00 = 0;
@@ -80,7 +80,7 @@ void func_0211b2d8(struct Unk0211ae3c *a0) {
     for (i = 0; i < 4; i++) {
         a0->mUnk_13c[i] = func_0210303c(2, data_02131820[i]);
     }
-    if (data_02159eb4->mUnk_bc == 5) {
+    if (data_02159eb4->mPrevScene == 5) {
         *v5 = -2;
     }
     for (i = 0; i < 4; i++) {
@@ -118,7 +118,7 @@ void func_0211ae3c(struct Unk0211ae3c *a0) {
     s32 v3;
     s32 v5;
     s32 v6;
-    struct Unk02107b64 *v7;
+    struct TouchButton *v7;
 
     v1 = &a0->mUnk_1c90;
     switch (a0->mUnk_00) {
@@ -145,17 +145,17 @@ void func_0211ae3c(struct Unk0211ae3c *a0) {
             break;
         case 1:
             func_020f9614(1);
-            if (data_02159eb4->mUnk_48b8 == 1) {
+            if (data_02159eb4->mKeepPress == 1) {
                 a0->mUnk_00 = 3;
                 return;
             }
-            if (data_02159eb4->mUnk_4860 == 0) {
+            if (data_02159eb4->mSubTouchEnabled == 0) {
                 return;
             }
-            v3 = data_0214d624.mUnk_01;
-            v4 = data_0214d624.mUnk_00;
+            v3 = gTouchState.mY;
+            v4 = gTouchState.mX;
             v5 = func_021027bc(2, v4, v3);
-            if ((data_0214d624.mUnk_02 & 2) == 0) {
+            if ((gTouchState.mFlags & 2) == 0) {
                 return;
             }
             v6 = 1;
@@ -204,7 +204,7 @@ void func_0211ae3c(struct Unk0211ae3c *a0) {
             func_020f9800();
             break;
         case 3:
-            if (data_02159eb4->mUnk_48bc != 1) {
+            if (data_02159eb4->mKeepPressDone != 1) {
                 return;
             }
             *v1 = -1;

@@ -42,19 +42,19 @@
 #include "registers.h"
 #include "main/data_02145a40.h"
 
-struct Unk02145f98B data_02145a60 = {0,
-                                     'er--',
-                                     'WPap',
-                                     (s32(*)()) func_02104360,
-                                     (s32(*)()) func_0210435c,
-                                     (s32(*)()) func_02104358,
-                                     (s32(*)()) func_02104354,
-                                     (s32(*)()) func_02104350,
-                                     (s32(*)()) func_0210434c,
-                                     (s32(*)()) func_021042e4,
-                                     (s32(*)()) func_021042b8,
-                                     (s32(*)()) func_021042ac,
-                                     (s32(*)()) func_02104240};
+struct SceneHandlers data_02145a60 = {0,
+                                      'er--',
+                                      'WPap',
+                                      (s32(*)()) func_02104360,
+                                      (s32(*)()) func_0210435c,
+                                      (s32(*)()) func_02104358,
+                                      (s32(*)()) func_02104354,
+                                      (s32(*)()) func_02104350,
+                                      (s32(*)()) func_0210434c,
+                                      (s32(*)()) func_021042e4,
+                                      (s32(*)()) func_021042b8,
+                                      (s32(*)()) func_021042ac,
+                                      (s32(*)()) func_02104240};
 
 void func_02104360(struct Unk02104240 *a0) {
     func_020ff1b4(0x10);
@@ -72,8 +72,8 @@ void func_02104350(void) {}
 void func_0210434c(void) {}
 
 void func_021042e4(void) {
-    data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_838 = 3;
-    data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 0;
+    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_838 = 3;
+    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_83c = 0;
     func_020ed458(0x10, "/wallpaper.NCLR", "/wallpaper.NCGR", "", "/wallpaper.NSCR");
 }
 
@@ -93,22 +93,22 @@ void func_02104240(struct Unk02104240 *a0) {
         if (!func_02003a34()) {
             return;
         }
-        data_02159eb4->mUnk_4868 = 1;
+        data_02159eb4->mLeaveDone = 1;
         return;
     }
-    data_02159eb4->mUnk_4868 = 1;
+    data_02159eb4->mLeaveDone = 1;
 }
 
-void func_021041e0(struct Unk02102c34X *a0) {
-    struct Unk0215a028 *v1;
+void func_021041e0(struct CellLayer *a0) {
+    struct Console *v1;
 
     v1 = data_02159eb4;
-    if ((v1->mUnk_4870 & 0x10000000) == 0) {
+    if ((v1->mTransferMask & 0x10000000) == 0) {
         return;
     }
-    NNS_GfdRegisterNewVramTransferTask(0x23, v1->mUnk_4848, a0->mUnk_14, a0->mUnk_1c);
-    NNS_GfdRegisterNewVramTransferTask(0x1e, 0x1c0, a0->mUnk_10, 0x40);
-    a0->mUnk_00 = 0;
+    NNS_GfdRegisterNewVramTransferTask(0x23, v1->mUnk_4848, a0->mChars, a0->mCharSize);
+    NNS_GfdRegisterNewVramTransferTask(0x1e, 0x1c0, a0->mPalette, 0x40);
+    a0->mTransferPending = 0;
 }
 
 void func_02104164(struct Unk02104164 *a0) {
@@ -121,7 +121,7 @@ void func_02104164(struct Unk02104164 *a0) {
     if (v1 == 0) {
         return;
     }
-    if ((data_02159eb4->mUnk_4870 & 1) == 0) {
+    if ((data_02159eb4->mTransferMask & 1) == 0) {
         return;
     }
     NNS_GfdRegisterNewVramTransferTask(0x23, 0, v1, a0->mUnk_1c);
@@ -157,14 +157,14 @@ void func_02103fc8(void) {
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 1;
 }
 
-void func_02103f64(struct Unk020ed370 *a0) {
-    NNS_GfdRegisterNewVramTransferTask(0x1f, 0, a0->mUnk_0c, 0xe0);
-    NNS_GfdRegisterNewVramTransferTask(data_02145a40[2], 0, a0->mUnk_08, 0x4000);
-    NNS_GfdRegisterNewVramTransferTask(data_02145a50[2], 0, a0->mUnk_10[2], 0x800);
-    a0->mUnk_00 = 0;
+void func_02103f64(struct BgImage *a0) {
+    NNS_GfdRegisterNewVramTransferTask(0x1f, 0, a0->mPalette, 0xe0);
+    NNS_GfdRegisterNewVramTransferTask(data_02145a40[2], 0, a0->mChars, 0x4000);
+    NNS_GfdRegisterNewVramTransferTask(data_02145a50[2], 0, a0->mScreenMaps[2], 0x800);
+    a0->mTransferPending = 0;
 }
 
-void func_02103da8(struct Unk020ed370 *a0) {
+void func_02103da8(struct BgImage *a0) {
     GXS_SetGraphicsMode(0);
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & 0x43) | 0x504;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x604;
@@ -172,11 +172,11 @@ void func_02103da8(struct Unk020ed370 *a0) {
     func_020ed280(2, 2, 1);
     func_020ed280(2, 4, 1);
     func_020ed280(2, 0x10, 1);
-    NNS_GfdRegisterNewVramTransferTask(0x1f, 0, a0->mUnk_0c, 0xe0);
-    NNS_GfdRegisterNewVramTransferTask(data_02145a40[1], 0, a0->mUnk_08, 0x4000);
-    NNS_GfdRegisterNewVramTransferTask(data_02145a50[1], 0, a0->mUnk_10[1], 0x800);
-    NNS_GfdRegisterNewVramTransferTask(data_02145a40[2], 0, a0->mUnk_08, 0x4000);
-    NNS_GfdRegisterNewVramTransferTask(data_02145a50[2], 0, a0->mUnk_10[2], 0x800);
+    NNS_GfdRegisterNewVramTransferTask(0x1f, 0, a0->mPalette, 0xe0);
+    NNS_GfdRegisterNewVramTransferTask(data_02145a40[1], 0, a0->mChars, 0x4000);
+    NNS_GfdRegisterNewVramTransferTask(data_02145a50[1], 0, a0->mScreenMaps[1], 0x800);
+    NNS_GfdRegisterNewVramTransferTask(data_02145a40[2], 0, a0->mChars, 0x4000);
+    NNS_GfdRegisterNewVramTransferTask(data_02145a50[2], 0, a0->mScreenMaps[2], 0x800);
     reg_G2S_DB_WIN0H = 0xff;
     reg_G2S_DB_WIN0V = 0xbf;
     reg_G2S_DB_WIN1H = 0xff;
@@ -187,5 +187,5 @@ void func_02103da8(struct Unk020ed370 *a0) {
     reg_G2S_DB_BG2CNT = reg_G2S_DB_BG2CNT & ~0x40;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 2;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | 3;
-    a0->mUnk_00 = 0;
+    a0->mTransferPending = 0;
 }

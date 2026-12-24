@@ -65,19 +65,19 @@
 #include "main/code_02109614.h"
 #include "main/data_02131330.h"
 
-struct Unk02145f98B data_02147964 = {0,
-                                     '@@@@',
-                                     'Test',
-                                     (s32(*)()) func_0210b1a4,
-                                     (s32(*)()) func_0210b1a0,
-                                     (s32(*)()) func_0210b19c,
-                                     (s32(*)()) func_0210af98,
-                                     (s32(*)()) func_0210af94,
-                                     (s32(*)()) func_0210af90,
-                                     (s32(*)()) func_0210af8c,
-                                     (s32(*)()) func_0210af54,
-                                     (s32(*)()) func_0210af48,
-                                     (s32(*)()) func_0210af18};
+struct SceneHandlers data_02147964 = {0,
+                                      '@@@@',
+                                      'Test',
+                                      (s32(*)()) func_0210b1a4,
+                                      (s32(*)()) func_0210b1a0,
+                                      (s32(*)()) func_0210b19c,
+                                      (s32(*)()) func_0210af98,
+                                      (s32(*)()) func_0210af94,
+                                      (s32(*)()) func_0210af90,
+                                      (s32(*)()) func_0210af8c,
+                                      (s32(*)()) func_0210af54,
+                                      (s32(*)()) func_0210af48,
+                                      (s32(*)()) func_0210af18};
 
 s32 data_02147960 = -1;
 s32 data_0214795c = -1;
@@ -110,7 +110,7 @@ void func_0210af98(struct Unk0210b1a4 *a0) {
     s32 v13;
 
     v2 = data_02159e30->mUnk_20;
-    if ((u16) (data_0214d5fc.mUnk_00 & 0x40) != 0) {
+    if ((u16) (gKeyState.mPressed & 0x40) != 0) {
         v5 = a0->mUnk_08;
         do {
             if (v5 < 0x226a) {
@@ -123,7 +123,7 @@ void func_0210af98(struct Unk0210b1a4 *a0) {
         } while (v6 == -1);
         a0->mUnk_08 = v5;
         a0->mUnk_0a = 0;
-    } else if ((u16) (data_0214d5fc.mUnk_00 & 0x80) != 0) {
+    } else if ((u16) (gKeyState.mPressed & 0x80) != 0) {
         v3 = a0->mUnk_08;
         do {
             if (v3 > 0x1f41) {
@@ -137,7 +137,7 @@ void func_0210af98(struct Unk0210b1a4 *a0) {
         a0->mUnk_08 = v3;
         a0->mUnk_0a = 0;
     }
-    if ((u16) (data_0214d5fc.mUnk_00 & 0x10) != 0) {
+    if ((u16) (gKeyState.mPressed & 0x10) != 0) {
         v11 = a0->mUnk_08;
         v12 = a0->mUnk_0a;
         do {
@@ -151,7 +151,7 @@ void func_0210af98(struct Unk0210b1a4 *a0) {
         } while (v13 == -1);
         a0->mUnk_08 = v11;
         a0->mUnk_0a = v12;
-    } else if ((u16) (data_0214d5fc.mUnk_00 & 0x20) != 0) {
+    } else if ((u16) (gKeyState.mPressed & 0x20) != 0) {
         v8 = a0->mUnk_08;
         v9 = a0->mUnk_0a;
         do {
@@ -169,7 +169,7 @@ void func_0210af98(struct Unk0210b1a4 *a0) {
         a0->mUnk_08 = v8;
         a0->mUnk_0a = v9;
     }
-    if ((u16) (data_0214d5fc.mUnk_00 & 1) == 0) {
+    if ((u16) (gKeyState.mPressed & 1) == 0) {
         return;
     }
     func_020d2c64(7, a0->mUnk_08, a0->mUnk_0a, (s32(*)()) func_020ed0ac, 0);
@@ -196,7 +196,7 @@ void func_0210af48(struct Unk0210b1a4 *a0) {
 void func_0210af18(struct Unk0210b1a4 *a0) {
     a0->mUnk_00 = a0->mUnk_00 + 1;
     if (a0->mUnk_00 > 0x14) {
-        data_02159eb4->mUnk_4868 = 1;
+        data_02159eb4->mLeaveDone = 1;
     }
 }
 

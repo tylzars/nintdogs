@@ -94,8 +94,8 @@ void func_020a4fbc(struct Unk020a4f9c *a0) {
     func_021032f0(2, v6);
     func_020ed458(0x43, "/fs_friendList_bg.NCLR", "/fs_friendList_bg.NCGR", "/fs_friendList_scroll_bg.NSCR",
                   "/fs_option_bg.NSCR");
-    data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_838 = 4;
-    data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 0;
+    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_838 = 4;
+    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_83c = 0;
     func_020f2774();
     v7 = 0;
     v8 = 0;
@@ -115,7 +115,7 @@ void func_020a4fbc(struct Unk020a4f9c *a0) {
         }
         v9++;
     } while (v9 < 0x32);
-    if (data_02159eb4->mUnk_bc != 0x14) {
+    if (data_02159eb4->mPrevScene != 0x14) {
         *v1 = 0;
     }
     v14 = *(const u16 *) &data_0213e5f8[0];
@@ -207,7 +207,7 @@ void func_020a4964(struct Unk020a4f9c *a0) {
     s32 v16;
     s16 v17;
     s32 v18;
-    struct Unk0215a028 *v23;
+    struct Console *v23;
     s32 v24;
     s32 v25;
     s32 v26;
@@ -281,15 +281,15 @@ void func_020a4964(struct Unk020a4f9c *a0) {
         case 2:
             func_0209fea8(&a0->mUnk_00);
             v23 = data_02159eb4;
-            if (v23->mUnk_48b8 == 1) {
+            if (v23->mKeepPress == 1) {
                 a0->mUnk_f0 = 5;
                 return;
             }
-            if (v23->mUnk_4860 == 0) {
+            if (v23->mSubTouchEnabled == 0) {
                 return;
             }
-            v24 = func_021027bc(2, data_0214d624.mUnk_00, data_0214d624.mUnk_01);
-            if ((data_0214d624.mUnk_02 & 2) == 0) {
+            v24 = func_021027bc(2, gTouchState.mX, gTouchState.mY);
+            if ((gTouchState.mFlags & 2) == 0) {
                 return;
             }
             switch (v24) {
@@ -343,7 +343,7 @@ void func_020a4964(struct Unk020a4f9c *a0) {
             a0->mUnk_f0 = 6;
             return;
         case 5:
-            if (data_02159eb4->mUnk_48bc != 1) {
+            if (data_02159eb4->mKeepPressDone != 1) {
                 return;
             }
             func_020f9614(0);
@@ -390,7 +390,7 @@ void func_020a4964(struct Unk020a4f9c *a0) {
     }
 }
 
-struct Unk02145f98B data_0213e610 = {
+struct SceneHandlers data_0213e610 = {
     0,
     'List',
     'Frnd',
@@ -422,7 +422,7 @@ void func_020a47d0(struct Unk020a4f9c *a0) {
     s32 v3;
     s32 v4;
 
-    if (data_02159eb4->mUnk_ac == 2) {
+    if (data_02159eb4->mState == 2) {
         func_020ed280(2, 2, 1);
         v1 = a0->mUnk_f0;
         if (v1 == 0 || v1 == 7) {
@@ -460,5 +460,5 @@ void func_020a47bc(void) {
 void func_020a47b8(void) {}
 
 void func_020a479c(void) {
-    data_02159eb4->mUnk_4868 = 1;
+    data_02159eb4->mLeaveDone = 1;
 }

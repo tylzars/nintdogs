@@ -46,11 +46,11 @@
 
 s32 func_020f9ba8(void) {
     s32 v1;
-    struct Unk0215a008 *v2;
+    struct PanelState *v2;
 
     v1 = 0;
     v2 = data_0215a008;
-    if (v2->mUnk_00 != 0xd) {
+    if (v2->mPanelId != 0xd) {
         return v1;
     }
     if (v2->mUnk_58 != 0) {
@@ -96,22 +96,22 @@ s32 func_020f9b30(s32 a0) {
 }
 
 void func_020f9aec(void) {
-    func_020f3c80(&data_02159eb4->mUnk_5028);
-    data_02159eb4->mUnk_48b8 = 0;
+    func_020f3c80(&data_02159eb4->mKeep);
+    data_02159eb4->mKeepPress = 0;
 }
 
 void func_020f9aa8(void) {
-    func_020f3c80(&data_02159eb4->mUnk_5028);
-    data_02159eb4->mUnk_48b8 = 0;
+    func_020f3c80(&data_02159eb4->mKeep);
+    data_02159eb4->mKeepPress = 0;
 }
 
 void func_020f9a28(void) {
-    struct Unk0215a028 *v1;
+    struct Console *v1;
     s32 v2;
 
-    func_020f3c6c(&data_02159eb4->mUnk_5028);
+    func_020f3c6c(&data_02159eb4->mKeep);
     v1 = data_02159eb4;
-    v2 = v1->mUnk_a8;
+    v2 = v1->mMode;
     if (v2 == 9) {
         return;
     }
@@ -128,18 +128,18 @@ void func_020f9a28(void) {
 void func_020f9980(void) {
     s32 v1;
 
-    v1 = data_02159eb4->mUnk_a8;
+    v1 = data_02159eb4->mMode;
     if (v1 != 0 && v1 != 4 && v1 != 0xe) {
         return;
     }
     if (func_020fc51c() != 0) {
-        if (data_0215a008->mUnk_00 == 6) {
+        if (data_0215a008->mPanelId == 6) {
             return;
         }
         func_020fb044(6);
         return;
     }
-    if (data_0215a008->mUnk_00 == 7) {
+    if (data_0215a008->mPanelId == 7) {
         return;
     }
     func_020fb044(7);
@@ -149,11 +149,11 @@ void func_020f9910(void) {
     s32 v1;
     s32 v2;
 
-    v1 = data_02159eb4->mUnk_a8;
+    v1 = data_02159eb4->mMode;
     if (v1 != 0 && v1 != 4 && v1 != 0xe) {
         return;
     }
-    v2 = data_0215a008->mUnk_00;
+    v2 = data_0215a008->mPanelId;
     if (v2 != 6 && v2 != 7) {
         return;
     }
@@ -161,18 +161,18 @@ void func_020f9910(void) {
 }
 
 void func_020f98f8(s32 a0) {
-    data_02159eb4->mUnk_5028.mUnk_64 = a0;
+    data_02159eb4->mKeep.mBackButtonVisible = a0;
 }
 
-static inline void func_020f9874_inline(struct Unk02107f2c *a0, struct Unk02107f2c *a1) {
+static inline void func_020f9874_inline(struct CellSlide *a0, struct CellSlide *a1) {
     s32 v3;
     s32 v4;
 
-    v3 = a0->mUnk_14;
+    v3 = a0->mState;
     if (v3 == 0 || v3 == 1 || v3 == 4) {
         func_021082b0(a0);
     }
-    v4 = a1->mUnk_14;
+    v4 = a1->mState;
     if (v4 != 0 && v4 != 1 && v4 != 4) {
         return;
     }
@@ -180,29 +180,29 @@ static inline void func_020f9874_inline(struct Unk02107f2c *a0, struct Unk02107f
 }
 
 void func_020f9874(void) {
-    struct Unk0215a028 *v1;
-    struct Unk020f48ecZ *v2;
+    struct Console *v1;
+    struct KeepState *v2;
 
     v1 = data_02159eb4;
-    v2 = &v1->mUnk_5028;
-    if (v1->mUnk_5028.mUnk_00 == 0) {
+    v2 = &v1->mKeep;
+    if (v1->mKeep.mEnabled == 0) {
         return;
     }
-    func_020f9874_inline(&v2->mUnk_198, &v2->mUnk_1b8);
+    func_020f9874_inline(&v2->mSubBackSlide, &v2->mMainBackSlide);
 }
 
-static inline void func_020f9800_inline(struct Unk02107f2c *a0, struct Unk02107f2c *a1) {
+static inline void func_020f9800_inline(struct CellSlide *a0, struct CellSlide *a1) {
     s32 v3;
     s32 v4;
 
-    v3 = a0->mUnk_14;
+    v3 = a0->mState;
     switch (v3) {
         case 2:
         case 3:
             func_021081f0(a0);
             break;
     }
-    v4 = a1->mUnk_14;
+    v4 = a1->mState;
     switch (v4) {
         case 2:
         case 3:
@@ -212,61 +212,61 @@ static inline void func_020f9800_inline(struct Unk02107f2c *a0, struct Unk02107f
 }
 
 void func_020f9800(void) {
-    struct Unk0215a028 *v1;
-    struct Unk020f48ecZ *v2;
+    struct Console *v1;
+    struct KeepState *v2;
 
     v1 = data_02159eb4;
-    v2 = &v1->mUnk_5028;
-    if (v1->mUnk_5028.mUnk_00 == 0) {
+    v2 = &v1->mKeep;
+    if (v1->mKeep.mEnabled == 0) {
         return;
     }
-    func_020f9800_inline(&v2->mUnk_198, &v2->mUnk_1b8);
+    func_020f9800_inline(&v2->mSubBackSlide, &v2->mMainBackSlide);
 }
 
 void func_020f97b8(void) {
-    struct Unk0215a028 *v1;
-    struct Unk020f48ecZ *v2;
+    struct Console *v1;
+    struct KeepState *v2;
 
     v1 = data_02159eb4;
-    v2 = &v1->mUnk_5028;
-    if (v1->mUnk_5028.mUnk_00 == 0) {
+    v2 = &v1->mKeep;
+    if (v1->mKeep.mEnabled == 0) {
         return;
     }
-    func_02108154(&v2->mUnk_198);
-    func_02108154(&v2->mUnk_1b8);
+    func_02108154(&v2->mSubBackSlide);
+    func_02108154(&v2->mMainBackSlide);
 }
 
 void func_020f9734(void) {
-    struct Unk0215a028 *v1;
-    struct Unk020f48ecZ *v2;
+    struct Console *v1;
+    struct KeepState *v2;
 
     v1 = data_02159eb4;
-    v2 = &v1->mUnk_5028;
-    if (v1->mUnk_5028.mUnk_00 == 0) {
+    v2 = &v1->mKeep;
+    if (v1->mKeep.mEnabled == 0) {
         return;
     }
     func_020f9874_inline(&v2->mUnk_1d8, &v2->mUnk_1f8);
 }
 
 void func_020f96c0(void) {
-    struct Unk0215a028 *v1;
-    struct Unk020f48ecZ *v2;
+    struct Console *v1;
+    struct KeepState *v2;
 
     v1 = data_02159eb4;
-    v2 = &v1->mUnk_5028;
-    if (v1->mUnk_5028.mUnk_00 == 0) {
+    v2 = &v1->mKeep;
+    if (v1->mKeep.mEnabled == 0) {
         return;
     }
     func_020f9800_inline(&v2->mUnk_1d8, &v2->mUnk_1f8);
 }
 
 void func_020f9678(void) {
-    struct Unk0215a028 *v1;
-    struct Unk020f48ecZ *v2;
+    struct Console *v1;
+    struct KeepState *v2;
 
     v1 = data_02159eb4;
-    v2 = &v1->mUnk_5028;
-    if (v1->mUnk_5028.mUnk_00 == 0) {
+    v2 = &v1->mKeep;
+    if (v1->mKeep.mEnabled == 0) {
         return;
     }
     func_02108154(&v2->mUnk_1d8);
@@ -274,38 +274,38 @@ void func_020f9678(void) {
 }
 
 void func_020f9640(s32 a0) {
-    struct Unk0215a028 *v1;
-    struct Unk020f48ecZ *v2;
+    struct Console *v1;
+    struct KeepState *v2;
 
     v1 = data_02159eb4;
-    v2 = &v1->mUnk_5028;
-    if (v1->mUnk_5028.mUnk_00 != 0) {
-        v2->mUnk_1d8.mUnk_10 = (s64) a0;
-        v2->mUnk_1f8.mUnk_10 = a0;
+    v2 = &v1->mKeep;
+    if (v1->mKeep.mEnabled != 0) {
+        v2->mUnk_1d8.mDelayFrameCount = (s64) a0;
+        v2->mUnk_1f8.mDelayFrameCount = a0;
     }
 }
 
 s32 func_020f9614(s32 a0) {
-    struct Unk0215a028 *v1;
-    struct Unk020f48ecZ *v2;
+    struct Console *v1;
+    struct KeepState *v2;
 
     v1 = data_02159eb4;
-    v2 = &v1->mUnk_5028;
-    if (v1->mUnk_5028.mUnk_00 != 0) {
-        v2->mUnk_04 = a0;
+    v2 = &v1->mKeep;
+    if (v1->mKeep.mEnabled != 0) {
+        v2->mTouchEnabled = a0;
     }
     return a0;
 }
 
 void func_020f95d8(void) {
-    if (data_02159eb4->mUnk_a8 != 1) {
+    if (data_02159eb4->mMode != 1) {
         return;
     }
     func_020eea98(0x23);
 }
 
 void func_020f959c(void) {
-    if (data_02159eb4->mUnk_a8 != 2) {
+    if (data_02159eb4->mMode != 2) {
         return;
     }
     func_020eea98(0x24);
@@ -320,7 +320,7 @@ void func_020f94a4(s32 a0, s32 a1, u8 *a2) {
     s32 v2;
     s32 v3;
 
-    v1 = &data_02159eb4->mUnk_1d20;
+    v1 = &data_02159eb4->mKeyboardSettings;
     v1->mUnk_0c = a2;
     v1->mUnk_08 = a1;
     v2 = 2;
@@ -330,7 +330,7 @@ void func_020f94a4(s32 a0, s32 a1, u8 *a2) {
         v2 = 1;
     }
     func_020fe9bc(v2);
-    v3 = data_02159eb4->mUnk_a8;
+    v3 = data_02159eb4->mMode;
     if (v3 <= 0xa) {
         if (v3 >= 9) {
             if (v3 != 9 && v3 != 0xa) {
@@ -355,34 +355,34 @@ void func_020f94a4(s32 a0, s32 a1, u8 *a2) {
 }
 
 void func_020f9468(void) {
-    if (data_02159eb4->mUnk_a8 != 5) {
+    if (data_02159eb4->mMode != 5) {
         return;
     }
     func_020fb044(1);
 }
 
 void func_020f9428(void) {
-    if (data_02159eb4->mUnk_a8 != 5) {
+    if (data_02159eb4->mMode != 5) {
         return;
     }
     func_020fb044(3);
     func_020f4ea0();
 }
 
-static inline struct Unk020f4f70 *func_020f93fc_inline(struct Unk0215a028 *a0) {
-    return (struct Unk020f4f70 *) a0->mUnk_c4;
+static inline struct Unk020f4f70 *func_020f93fc_inline(struct Console *a0) {
+    return (struct Unk020f4f70 *) a0->mSceneWork;
 }
 
 s32 func_020f93fc(void) {
     s32 v1;
-    struct Unk0215a028 *v2;
+    struct Console *v2;
 
     v1 = 0;
     v2 = data_02159eb4;
-    if (v2->mUnk_a8 != 5) {
+    if (v2->mMode != 5) {
         return v1;
     }
-    if (v2->mUnk_b8 == 2) {
+    if (v2->mScene == 2) {
         v1 = func_020f93fc_inline(v2)->mUnk_0c.mUnk_10;
     }
     return v1;
@@ -390,14 +390,14 @@ s32 func_020f93fc(void) {
 
 s32 func_020f93d0(void) {
     s32 v1;
-    struct Unk0215a028 *v2;
+    struct Console *v2;
 
     v1 = 0;
     v2 = data_02159eb4;
-    if (v2->mUnk_a8 != 5) {
+    if (v2->mMode != 5) {
         return v1;
     }
-    if (v2->mUnk_b8 == 2) {
+    if (v2->mScene == 2) {
         v1 = func_020f93fc_inline(v2)->mUnk_0c.mUnk_14;
     }
     return v1;
@@ -408,23 +408,23 @@ enum func_020f9390_inline_enum { func_020f9390_inline_enum_0, func_020f9390_inli
 s32 func_020f9390(void) {
     enum func_020f9390_inline_enum v1;
     v1 = (u32) 0;
-    if ((enum func_020f9390_inline_enum) data_02159eb4->mUnk_a8 != 5) {
+    if ((enum func_020f9390_inline_enum) data_02159eb4->mMode != 5) {
         return v1;
     }
     return func_020fadb0(3);
 }
 
 void func_020f931c(s32 a0, s32 a1) {
-    struct Unk0215a028 *v1;
+    struct Console *v1;
     struct Unk020f931c *v2;
 
-    if (data_02159eb4->mUnk_a8 != 5) {
+    if (data_02159eb4->mMode != 5) {
         return;
     }
     func_020fb044(2);
     v1 = data_02159eb4;
-    v2 = &v1->mUnk_5254.mUnk_154;
-    v1->mUnk_5254.mUnk_154.mUnk_00 = a0;
+    v2 = &v1->mPanel.mUnk_154;
+    v1->mPanel.mUnk_154.mUnk_00 = a0;
     v2->mUnk_04 = a1;
     v2->mUnk_08 = 0x5a;
     func_020f93fc_inline(data_02159eb4)->mUnk_238 = a1;
@@ -433,7 +433,7 @@ void func_020f931c(s32 a0, s32 a1) {
 void func_020f9294(s32 a0) {
     s32 v1;
 
-    if (data_02159eb4->mUnk_a8 != 5) {
+    if (data_02159eb4->mMode != 5) {
         return;
     }
     func_020fb044(5);
@@ -452,19 +452,19 @@ void func_020f9294(s32 a0) {
             v1 = 4;
             break;
     }
-    func_020fbcb0(v1, &data_02159eb4->mUnk_5254.mUnk_10);
+    func_020fbcb0(v1, &data_02159eb4->mPanel.mWork);
 }
 
 s32 func_020f9268(void) {
     s32 v1;
-    struct Unk0215a028 *v2;
+    struct Console *v2;
 
     v1 = 0;
     v2 = data_02159eb4;
-    if (v2->mUnk_a8 != 7) {
+    if (v2->mMode != 7) {
         return v1;
     }
-    if (v2->mUnk_b8 == 2) {
+    if (v2->mScene == 2) {
         v1 = func_020f93fc_inline(v2)->mUnk_0c.mUnk_10;
     }
     return v1;
@@ -475,7 +475,7 @@ void func_020f9258(void) {
 }
 
 void func_020f9214(void) {
-    if (data_02159eb4->mUnk_a8 != 7) {
+    if (data_02159eb4->mMode != 7) {
         return;
     }
     func_020eea98(0x28);
@@ -485,7 +485,7 @@ void func_020f9214(void) {
 void func_020f91d0(void) {
     s32 v1;
 
-    v1 = data_02159eb4->mUnk_a8;
+    v1 = data_02159eb4->mMode;
     if (v1 != 7 && v1 != 8) {
         return;
     }
@@ -493,34 +493,34 @@ void func_020f91d0(void) {
 }
 
 void func_020f91a8(s32 a0) {
-    if (data_02159eb4->mUnk_b8 == 0x28) {
+    if (data_02159eb4->mScene == 0x28) {
         data_0215a008->mUnk_1c = a0;
     }
 }
 
 void func_020f9150(void) {
-    if (data_02159eb4->mUnk_a8 != 7) {
+    if (data_02159eb4->mMode != 7) {
         return;
     }
     func_020eea98(2);
-    data_02159eb4->mUnk_1d0c.mUnk_08 = 0x11;
+    data_02159eb4->mScriptData.mUnk_08 = 0x11;
     func_020fb044(3);
 }
 
 void func_020f90f8(void) {
-    if (data_02159eb4->mUnk_a8 != 7) {
+    if (data_02159eb4->mMode != 7) {
         return;
     }
     func_020eea98(2);
-    data_02159eb4->mUnk_1d0c.mUnk_08 = 0x12;
+    data_02159eb4->mScriptData.mUnk_08 = 0x12;
     func_020fb044(4);
 }
 
 void func_020f909c(void) {
-    if (data_02159eb4->mUnk_a8 != 6) {
+    if (data_02159eb4->mMode != 6) {
         return;
     }
-    if (data_0215a008->mUnk_00 == 9) {
+    if (data_0215a008->mPanelId == 9) {
         return;
     }
     func_020fb044(9);
@@ -528,44 +528,44 @@ void func_020f909c(void) {
 
 s32 func_020f9070(void) {
     s32 v1;
-    struct Unk0215a028 *v2;
+    struct Console *v2;
 
     v1 = 0;
     v2 = data_02159eb4;
-    if (v2->mUnk_a8 != 6) {
+    if (v2->mMode != 6) {
         return v1;
     }
-    if (v2->mUnk_b8 == 2) {
+    if (v2->mScene == 2) {
         v1 = func_020f93fc_inline(v2)->mUnk_0c.mUnk_10;
     }
     return v1;
 }
 
 void func_020f9034(void) {
-    if (data_02159eb4->mUnk_a8 != 6) {
+    if (data_02159eb4->mMode != 6) {
         return;
     }
     func_020fb044(1);
 }
 
 void func_020f8f04(struct Unk020f8f04 *a0, s32 a1) {
-    struct Unk0215a028 *v1;
+    struct Console *v1;
     s32 v2;
     struct Unk020f9f54 *v3;
-    struct Unk0215a008 *v4;
+    struct PanelState *v4;
     struct Unk020f8f04B *v5;
 
-    if (data_02159eb4->mUnk_a8 == 6 && data_0215a008->mUnk_00 != 9) {
+    if (data_02159eb4->mMode == 6 && data_0215a008->mPanelId != 9) {
         func_020fb044(9);
     }
-    data_02159eb4->mUnk_1d0c.mUnk_10 = 8;
+    data_02159eb4->mScriptData.mUnk_10 = 8;
     func_020faa90(a1);
     func_020fb044(9);
     v1 = data_02159eb4;
-    if (v1->mUnk_b8 == 2) {
-        v1->mUnk_1d0c.mUnk_00 = 1;
-        v2 = v1->mUnk_1d0c.mUnk_00;
-        v3 = &v1->mUnk_1d0c;
+    if (v1->mScene == 2) {
+        v1->mScriptData.mUnk_00 = 1;
+        v2 = v1->mScriptData.mUnk_00;
+        v3 = &v1->mScriptData;
         if (v2 != 4) {
             v3->mUnk_04 = v2;
         }

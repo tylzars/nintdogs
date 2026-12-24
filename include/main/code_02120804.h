@@ -9,7 +9,7 @@
 #include "main/code_020c6858.h"
 
 struct Unk02120a10;
-extern struct Unk02145f98B data_0214b8d8;
+extern struct SceneHandlers data_0214b8d8;
 
 void func_02120888(struct Unk02120a10 *a0);
 void func_02120884(void);

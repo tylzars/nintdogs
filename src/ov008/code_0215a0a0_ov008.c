@@ -29,22 +29,22 @@ struct Unkov008_0215a780B *data_ov008_0215a780;
 void func_ov008_0215a754(void) {}
 
 void func_ov008_0215a69c(struct Unk020c9990X *a0) {
-    if ((u16) (data_0214d5fc.mUnk_02 & 0x40) != 0) {
+    if ((u16) (gKeyState.mDown & 0x40) != 0) {
         a0->mUnk_80 = a0->mUnk_80 + 0x100;
         if (a0->mUnk_80 == 0x4000) {
             a0->mUnk_80 = 0x3f00;
         }
     }
-    if ((u16) (data_0214d5fc.mUnk_02 & 0x80) != 0) {
+    if ((u16) (gKeyState.mDown & 0x80) != 0) {
         a0->mUnk_80 = a0->mUnk_80 - 0x100;
         if (a0->mUnk_80 == 0xc000) {
             a0->mUnk_80 = 0xc100;
         }
     }
-    if ((u16) (data_0214d5fc.mUnk_02 & 0x20) != 0) {
+    if ((u16) (gKeyState.mDown & 0x20) != 0) {
         a0->mUnk_82 = a0->mUnk_82 - 0x200;
     }
-    if ((u16) (data_0214d5fc.mUnk_02 & 0x10) != 0) {
+    if ((u16) (gKeyState.mDown & 0x10) != 0) {
         a0->mUnk_82 = a0->mUnk_82 + 0x200;
     }
     func_020c9ad4(a0);
@@ -81,10 +81,10 @@ void func_ov008_0215a444(struct Unkov008_0215a444 *a0) {
     Vec3 b24;
 
     v1 = a0->mUnk_88;
-    if ((u16) (data_0214d5fc.mUnk_00 & 0x40) != 0) {
+    if ((u16) (gKeyState.mPressed & 0x40) != 0) {
         a0->mUnk_88 = v1 + 1;
     }
-    if ((u16) (data_0214d5fc.mUnk_00 & 0x80) != 0) {
+    if ((u16) (gKeyState.mPressed & 0x80) != 0) {
         a0->mUnk_88 = a0->mUnk_88 - 1;
     }
     v2 = a0->mUnk_88;
@@ -105,15 +105,15 @@ void func_ov008_0215a444(struct Unkov008_0215a444 *a0) {
         }
         func_020ca7c8(&a0->mUnk_00, v3);
     }
-    if ((u16) (data_0214d5fc.mUnk_02 & 0x20) != 0) {
+    if ((u16) (gKeyState.mDown & 0x20) != 0) {
         a0->mUnk_00.mPos.x = a0->mUnk_00.mPos.x - 0x200;
     }
-    if ((u16) (data_0214d5fc.mUnk_02 & 0x10) != 0) {
+    if ((u16) (gKeyState.mDown & 0x10) != 0) {
         a0->mUnk_00.mPos.x = a0->mUnk_00.mPos.x + 0x200;
     }
     v4 = a0->mUnk_00.mModelMtx.mRows[2].z;
     v5 = a0->mUnk_00.mModelMtx.mRows[2].y;
-    v6 = (data_0214d5fc.mUnk_02 & 0x200) << 0x10;
+    v6 = (gKeyState.mDown & 0x200) << 0x10;
     b0.x = a0->mUnk_00.mModelMtx.mRows[2].x;
     b0.y = v5;
     b0.z = v4;
@@ -131,7 +131,7 @@ void func_ov008_0215a444(struct Unkov008_0215a444 *a0) {
         v11 = &b0;
         VEC_MultAdd(-0x200, &b24, v11, v11);
     }
-    if ((u16) (data_0214d5fc.mUnk_02 & 0x100) != 0) {
+    if ((u16) (gKeyState.mDown & 0x100) != 0) {
         v12 = &b0;
         VEC_MultAdd(0x200, &b24, v12, v12);
     }
@@ -239,7 +239,7 @@ s32 func_ov008_0215a0a0(void) {
     do {
         func_0200412c();
         func_020ca618(data_ov008_0215a780->mUnk_00);
-        if (func_02003a00() != 0 && (u16) (data_0214d5fc.mUnk_00 & 8) != 0) {
+        if (func_02003a00() != 0 && (u16) (gKeyState.mPressed & 8) != 0) {
             v1 = 0;
         }
         func_02003fa4();

@@ -49,19 +49,19 @@
 #include "main/code_020a05c8.h"
 #include "main/code_02102e30.h"
 
-struct Unk02145f98B data_0213dfb0 = {0,
-                                     'Grp-',
-                                     'Shop',
-                                     (s32(*)()) func_0209f9c0,
-                                     (s32(*)()) func_0209f9bc,
-                                     (s32(*)()) func_0209f998,
-                                     (s32(*)()) func_0209f75c,
-                                     (s32(*)()) func_0209f758,
-                                     (s32(*)()) func_0209f754,
-                                     (s32(*)()) func_0209f70c,
-                                     (s32(*)()) func_0209f6b4,
-                                     (s32(*)()) func_0209f6a0,
-                                     (s32(*)()) func_0209f674};
+struct SceneHandlers data_0213dfb0 = {0,
+                                      'Grp-',
+                                      'Shop',
+                                      (s32(*)()) func_0209f9c0,
+                                      (s32(*)()) func_0209f9bc,
+                                      (s32(*)()) func_0209f998,
+                                      (s32(*)()) func_0209f75c,
+                                      (s32(*)()) func_0209f758,
+                                      (s32(*)()) func_0209f754,
+                                      (s32(*)()) func_0209f70c,
+                                      (s32(*)()) func_0209f6b4,
+                                      (s32(*)()) func_0209f6a0,
+                                      (s32(*)()) func_0209f674};
 
 void func_0209f9bc(void) {}
 
@@ -75,7 +75,7 @@ void func_0209f75c(struct Unk0209f75c *a0) {
     s32 v8;
     s32 v7;
     s32 v6;
-    struct Unk0215a028 *v5;
+    struct Console *v5;
     s32 v4;
     s32 v3;
     struct Unk0209f75cB *v2;
@@ -96,18 +96,18 @@ void func_0209f75c(struct Unk0209f75c *a0) {
                 return;
             }
             v5 = data_02159eb4;
-            if (v5->mUnk_48b8 == 1) {
+            if (v5->mKeepPress == 1) {
                 a0->mUnk_04 = 2;
                 return;
             }
-            if (v5->mUnk_4860 == 0) {
+            if (v5->mSubTouchEnabled == 0) {
                 return;
             }
-            v6 = data_0214d624.mUnk_01;
-            v7 = data_0214d624.mUnk_00;
+            v6 = gTouchState.mY;
+            v7 = gTouchState.mX;
             v8 = func_021027bc(2, v7, v6);
             a0->mUnk_08 = -1;
-            if ((data_0214d624.mUnk_02 & 2) == 0) {
+            if ((gTouchState.mFlags & 2) == 0) {
                 return;
             }
             switch (v8) {
@@ -160,7 +160,7 @@ void func_0209f75c(struct Unk0209f75c *a0) {
             func_020f8540(a0->mUnk_08);
             return;
         case 2:
-            if (data_02159eb4->mUnk_48bc != 1) {
+            if (data_02159eb4->mKeepPressDone != 1) {
                 return;
             }
             func_0208920c(0x1e);
@@ -174,14 +174,14 @@ void func_0209f758(void) {}
 void func_0209f754(void) {}
 
 void func_0209f70c(struct Unk0209f75c *a0) {
-    if (data_02159eb4->mUnk_bc != 0x17) {
+    if (data_02159eb4->mPrevScene != 0x17) {
         return;
     }
     func_02102030(0x14, a0->mUnk_1c18, a0->mUnk_1c1a);
 }
 
 void func_0209f6b4(void) {
-    if (data_02159eb4->mUnk_bc == 0x17) {
+    if (data_02159eb4->mPrevScene == 0x17) {
         if (func_02101ff4() == 0) {
             return;
         }
@@ -198,10 +198,10 @@ void func_0209f6a0(struct Unk0209f75c *a0) {
 }
 
 void func_0209f674(void) {
-    struct Unk0215a028 *v1;
+    struct Console *v1;
 
     v1 = data_02159eb4;
-    if (v1->mUnk_11160 == 0) {
-        v1->mUnk_4868 = 1;
+    if (v1->mFadeLevel == 0) {
+        v1->mLeaveDone = 1;
     }
 }

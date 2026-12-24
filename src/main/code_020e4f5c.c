@@ -335,7 +335,7 @@ void func_020e5300(struct Unk0203b934_108 *a0) {
                 default:
                     return;
                 case 0:
-                    if (data_02159eb4->mUnk_48bc == 1) {
+                    if (data_02159eb4->mKeepPressDone == 1) {
                         a0->mUnk_2e = 2;
                         a0->mUnk_30 = 0;
                         a0->mUnk_100 = 7;
@@ -406,7 +406,7 @@ void func_020e5188(struct Unk0203b934_108 *a0) {
                 case 0:
                     v3 = gItemManager;
                     v4 = (struct Unkov005_021652cc *) (v3->mItemCount <= 0 ? 0 : v3->mItems[0]);
-                    if (data_02159eb4->mUnk_48bc == 1) {
+                    if (data_02159eb4->mKeepPressDone == 1) {
                         a0->mUnk_2e = 2;
                         a0->mUnk_30 = 0;
                         a0->mUnk_100 = 7;

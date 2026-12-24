@@ -5,14 +5,14 @@
 #include "code_02005e68.h"
 #include "code_020033f8.h"
 
-struct Unk021482b8B;
+struct ItemEntry;
 struct Unk020ffcb4;
 struct Unk02101258B;
 struct Unk02101258W;
 struct Unk021018d0Y;
 struct Unk0210165cZ;
-struct Unk02107b64;
-struct Unk02107f2c;
+struct TouchButton;
+struct CellSlide;
 
 struct Unk02101258W {
     /* 0 */ u16 mUnk_00;
@@ -22,11 +22,11 @@ struct Unk02101258W {
     /* 8 */ s32 pad_08[1];
 };
 
-extern struct Unk02145f98B data_021458fc;
+extern struct SceneHandlers data_021458fc;
 
 s32 func_02100dd8(struct Unk020ffcb4 *a0, s32 a1);
 void func_021010b8(struct Unk020ffcb4 *a0, s32 a1);
-void func_02101258(struct Unk020ffcb4 *a0, struct Unk02101258B *a1, struct Unk021482b8B *a2);
+void func_02101258(struct Unk020ffcb4 *a0, struct Unk02101258B *a1, struct ItemEntry *a2);
 void func_021013cc(struct Unk02101258B *a0, s32 a1);
 void func_02101448(struct Unk021018d0Y *a0);
 void func_02101478(struct Unk021018d0Y *a0);
@@ -45,11 +45,11 @@ void func_02101844(struct Unk021018d0Y *a0);
 #include "main/code_02108968.h"
 #include "main/code_02108470.h"
 
-struct Unk0215a028;
+struct Console;
 struct Unk020ff1b4Y;
-struct Unk020fbf44B;
-struct Unk02101df8;
-struct Unk02145f98B;
+struct CellState;
+struct CircleWipe;
+struct SceneHandlers;
 
 struct Unk0210165cZ {
     /* 0 */ s32 mUnk_00;
@@ -58,10 +58,10 @@ struct Unk0210165cZ {
 
 struct Unk021018d0Y {
     /* 0000 */ s32 mUnk_00;
-    /* 0004 */ struct Unk02107b64 mUnk_04[3];
-    /* 00b8 */ struct Unk02107f2c mUnk_b8;
-    /* 00d8 */ struct Unk02107f2c mUnk_d8;
-    /* 00f8 */ struct Unk02107f2c mUnk_f8;
+    /* 0004 */ struct TouchButton mUnk_04[3];
+    /* 00b8 */ struct CellSlide mUnk_b8;
+    /* 00d8 */ struct CellSlide mUnk_d8;
+    /* 00f8 */ struct CellSlide mUnk_f8;
     /* 0118 */ u8 pad_118[0x1b6c];
     /* 1c84 */ struct Unk0210165cZ mUnk_1c84;
 };
@@ -72,12 +72,12 @@ extern u16 data_021458f4[];
 
 void func_021018d0(struct Unk021018d0Y *a0);
 void func_02101b7c(void);
-void func_02101df8(struct Unk02101df8 *a0);
+void func_02101df8(struct CircleWipe *a0);
 void func_02101fd8(void);
 s32 func_02101ff4(void);
 void func_02102030(s32 a0, s32 a1, s32 a2);
 void func_02102080(s32 a0, s32 a1, s32 a2);
-void func_021020d0(struct Unk02101df8 *a0);
+void func_021020d0(struct CircleWipe *a0);
 void func_02102100(s32 a0);
 void func_02102298(s32 a0, s32 a1);
-void func_02102340(s32 a0, struct Unk0215a028 *a1);
+void func_02102340(s32 a0, struct Console *a1);

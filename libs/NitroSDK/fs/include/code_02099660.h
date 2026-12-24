@@ -33,7 +33,7 @@ struct Unk020ceb98;
 struct Unk02027f7cD;
 struct Unk020d0010;
 struct Unk020c8d14;
-struct Unk021482b8B;
+struct ItemEntry;
 
 struct Unk02154f54 {
     /* 000 */ OSThread mUnk_00;

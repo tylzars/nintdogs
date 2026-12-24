@@ -144,7 +144,7 @@ void func_020ae5b4(struct ItemObject *a0) {
             v1->mUnk_84[0].x = 0;
             v1->mUnk_84[0].y = 0;
             v1->mUnk_84[0].z = 0;
-            if ((data_02159e94->mUnk_82.mUnk_02 & 2) != 0) {
+            if ((data_02159e94->mUnk_82.mFlags & 2) != 0) {
                 func_0208b9c8(&a0->mSound, 5);
             }
         }
@@ -1309,7 +1309,7 @@ s32 func_020ac014(struct ItemObject *a0) {
     if (gItemManager->mUnk_24 != 0) {
         return func_020afbc4(a0);
     }
-    if ((data_02159e94->mUnk_82.mUnk_02 & 1) != 0) {
+    if ((data_02159e94->mUnk_82.mFlags & 1) != 0) {
         Vec3 b0;
         Vec3 b1;
         Vec3 b2;
@@ -2311,7 +2311,7 @@ void func_020aa218(struct ItemObject *a0) {
     }
     func_020aa550(a0);
     func_020aa380(a0);
-    if ((data_02159e94->mUnk_82.mUnk_02 & 1) != 0 && gItemManager->mUnk_24 == 0) {
+    if ((data_02159e94->mUnk_82.mFlags & 1) != 0 && gItemManager->mUnk_24 == 0) {
         return;
     }
     func_020a9734(v1, b8, data_0213e9ec, data_0213e9e8, data_0213e9e4, (struct Motion *) b32);

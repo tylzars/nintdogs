@@ -90,7 +90,7 @@ void func_0210f100(struct ItemObject *a0) {
             v1->mUnk_08 = v6 + (v1->mUnk_14 << 1);
         }
     } else {
-        if ((u16) (data_0214d5fc.mUnk_02 & 1) != 0 && v1->mUnk_34 == 0) {
+        if ((u16) (gKeyState.mDown & 1) != 0 && v1->mUnk_34 == 0) {
             v7 = v1->mUnk_08;
             if (v7 < 0) {
                 v1->mUnk_08 = v7 + (v1->mUnk_14 << 2);
@@ -103,7 +103,7 @@ void func_0210f100(struct ItemObject *a0) {
             }
             v1->mUnk_38 = 4;
         }
-        if ((u16) (data_0214d5fc.mUnk_02 & 2) != 0 && v1->mUnk_34 == 0) {
+        if ((u16) (gKeyState.mDown & 2) != 0 && v1->mUnk_34 == 0) {
             v9 = v1->mUnk_08;
             if (v9 > 0) {
                 v1->mUnk_08 = v9 - (v1->mUnk_18 << 2);
@@ -116,7 +116,7 @@ void func_0210f100(struct ItemObject *a0) {
             }
             v1->mUnk_38 = 5;
         }
-        if ((u16) (data_0214d5fc.mUnk_02 & 0x10) != 0) {
+        if ((u16) (gKeyState.mDown & 0x10) != 0) {
             v11 = FX_Div(v1->mUnk_08, v1->mUnk_0c) > 0 ? FX_Div(v1->mUnk_08, v1->mUnk_0c)
                                                        : -FX_Div(v1->mUnk_08, v1->mUnk_0c);
             v12 = v1->mUnk_08;
@@ -134,7 +134,7 @@ void func_0210f100(struct ItemObject *a0) {
             }
             v16 = v12 > 0 ? v12 : -v12;
             if (v16 >= 0x266) {
-                v19 = data_0214d5fc.mUnk_02;
+                v19 = gKeyState.mDown;
                 if ((u16) (v19 & 1) == 0 && (u16) (v19 & 2) == 0 && v1->mUnk_34 == 0) {
                     v20 = b24.x;
                     a0->mMotion.mVelocity.x = a0->mMotion.mVelocity.x + MUL_FIXED12_ROUNDED(v12, v20);
@@ -145,7 +145,7 @@ void func_0210f100(struct ItemObject *a0) {
                 }
             }
         }
-        if ((u16) (data_0214d5fc.mUnk_02 & 0x20) != 0) {
+        if ((u16) (gKeyState.mDown & 0x20) != 0) {
             v23 = FX_Div(v1->mUnk_08, v1->mUnk_0c) > 0 ? FX_Div(v1->mUnk_08, v1->mUnk_0c)
                                                        : -FX_Div(v1->mUnk_08, v1->mUnk_0c);
             v24 = v1->mUnk_08;
@@ -163,7 +163,7 @@ void func_0210f100(struct ItemObject *a0) {
             }
             v28 = v24 > 0 ? v24 : -v24;
             if (v28 >= 0x266) {
-                v31 = data_0214d5fc.mUnk_02;
+                v31 = gKeyState.mDown;
                 if ((u16) (v31 & 1) == 0 && (u16) (v31 & 2) == 0 && v1->mUnk_34 == 0) {
                     v32 = b24.x;
                     a0->mMotion.mVelocity.x = a0->mMotion.mVelocity.x + MUL_FIXED12_ROUNDED(v24, v32);
@@ -174,7 +174,7 @@ void func_0210f100(struct ItemObject *a0) {
                 }
             }
         }
-        v35 = data_0214d5fc.mUnk_02;
+        v35 = gKeyState.mDown;
         if ((u16) (v35 & 1) != 0 || (u16) (v35 & 2) != 0) {
             v36 = v1->mUnk_08;
             if (v36 <= 0) {
@@ -184,7 +184,7 @@ void func_0210f100(struct ItemObject *a0) {
                 v1->mUnk_34 = 0;
             }
         }
-        v37 = data_0214d5fc.mUnk_02;
+        v37 = gKeyState.mDown;
         if (((u16) (v37 & 1) == 0 && (u16) (v37 & 2) == 0) || v1->mUnk_34 != 0) {
             v38 = v1->mUnk_08;
             if (v38 > 0) {

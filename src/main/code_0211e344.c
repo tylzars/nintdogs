@@ -212,11 +212,11 @@ void func_0211f270(struct Unk0211fa88 *a0) {
         func_02102c14(2, (u16) v68, v69);
         v68++;
     } while (v68 < 0x43);
-    data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_838 = 4;
-    data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 0;
+    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_838 = 4;
+    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_83c = 0;
     func_020ed458(0x13, "/fs_ownerInfo_bg.NCLR", "/fs_ownerInfo_bg.NCGR", "/fs_ownerInfo_bg.NSCR",
                   "/fs_option_bg.NSCR");
-    if (data_02159eb4->mUnk_bc != 0xf) {
+    if (data_02159eb4->mPrevScene != 0xf) {
         if (v1->mUnk_04 != 0) {
             v70 = 0;
             a0->mUnk_00 = v70;
@@ -291,19 +291,19 @@ void func_0211f270(struct Unk0211fa88 *a0) {
     func_0211fa88(a0);
 }
 
-struct Unk02145f98B data_0214b6a8 = {0,
-                                     'nfo@',
-                                     'OpPI',
-                                     (s32(*)()) func_0211f270,
-                                     (s32(*)()) func_0211f26c,
-                                     (s32(*)()) func_0211f268,
-                                     (s32(*)()) func_0211e344,
-                                     (s32(*)()) func_0211e1ac,
-                                     (s32(*)()) func_0211e1a8,
-                                     (s32(*)()) func_0211e1a4,
-                                     (s32(*)()) func_0211e178,
-                                     (s32(*)()) func_0211e174,
-                                     (s32(*)()) func_0211e158};
+struct SceneHandlers data_0214b6a8 = {0,
+                                      'nfo@',
+                                      'OpPI',
+                                      (s32(*)()) func_0211f270,
+                                      (s32(*)()) func_0211f26c,
+                                      (s32(*)()) func_0211f268,
+                                      (s32(*)()) func_0211e344,
+                                      (s32(*)()) func_0211e1ac,
+                                      (s32(*)()) func_0211e1a8,
+                                      (s32(*)()) func_0211e1a4,
+                                      (s32(*)()) func_0211e178,
+                                      (s32(*)()) func_0211e174,
+                                      (s32(*)()) func_0211e158};
 
 void func_0211f26c(void) {}
 
@@ -390,7 +390,7 @@ void func_0211e344(struct Unk0211fa88 *a0) {
             if (v1 != 0) {
                 a0->mUnk_04 = 1;
                 func_020f9874();
-                if (data_02159eb4->mUnk_bc == 0xf) {
+                if (data_02159eb4->mPrevScene == 0xf) {
                     func_0208ff8c(0x2e);
                 }
             }
@@ -404,15 +404,15 @@ void func_0211e344(struct Unk0211fa88 *a0) {
             break;
         case 2:
             func_020f9614(1);
-            if (data_02159eb4->mUnk_48b8 == 1) {
+            if (data_02159eb4->mKeepPress == 1) {
                 a0->mUnk_04 = 3;
                 return;
             }
-            if (data_02159eb4->mUnk_4860 == 0) {
+            if (data_02159eb4->mSubTouchEnabled == 0) {
                 break;
             }
-            v2 = data_0214d624.mUnk_00;
-            v3 = data_0214d624.mUnk_01;
+            v2 = gTouchState.mX;
+            v3 = gTouchState.mY;
             if (func_021027bc(2, v2, v3) == 0) {
                 func_02107ebc(&a0->mUnk_54, 2, 0x20, 0, 0, 0, 1, 2, 2, 0xa, 0xa);
                 func_02107e14(&a0->mUnk_54, (s16) v2, (s16) v3);
@@ -423,17 +423,17 @@ void func_0211e344(struct Unk0211fa88 *a0) {
                 func_0208ff8c(0x2f);
                 return;
             }
-            if ((data_0214d624.mUnk_02 & 2) == 0) {
+            if ((gTouchState.mFlags & 2) == 0) {
                 break;
             }
             v4 = 1;
-            if (func_0211e344_inline(data_02159eb4->mUnk_1dec[2].mUnk_04->mUnk_08, 5, v2, v3)) {
+            if (func_0211e344_inline(data_02159eb4->mLayers[2].mRects->mUnk_08, 5, v2, v3)) {
                 a0->mUnk_50 = 0;
-            } else if (func_0211e344_inline(data_02159eb4->mUnk_1dec[2].mUnk_04->mUnk_08, 6, v2, v3)) {
+            } else if (func_0211e344_inline(data_02159eb4->mLayers[2].mRects->mUnk_08, 6, v2, v3)) {
                 a0->mUnk_50 = 1;
-            } else if (func_0211e344_inline(data_02159eb4->mUnk_1dec[2].mUnk_04->mUnk_08, 7, v2, v3)) {
+            } else if (func_0211e344_inline(data_02159eb4->mLayers[2].mRects->mUnk_08, 7, v2, v3)) {
                 a0->mUnk_50 = 2;
-            } else if (func_0211e344_inline(data_02159eb4->mUnk_1dec[2].mUnk_04->mUnk_08, 8, v2, v3)) {
+            } else if (func_0211e344_inline(data_02159eb4->mLayers[2].mRects->mUnk_08, 8, v2, v3)) {
                 a0->mUnk_50 = 3;
             } else {
                 v4 = 0;
@@ -454,7 +454,7 @@ void func_0211e344(struct Unk0211fa88 *a0) {
             func_0208ff8c(2);
             break;
         case 3:
-            if (data_02159eb4->mUnk_48bc == 1) {
+            if (data_02159eb4->mKeepPressDone == 1) {
                 a0->mUnk_04 = 9;
                 func_020f9800();
                 func_0208ff8c(0x35);
@@ -539,27 +539,27 @@ void func_0211e344(struct Unk0211fa88 *a0) {
             break;
         case 6:
             func_020f9614(1);
-            if (data_02159eb4->mUnk_48b8 == 1) {
+            if (data_02159eb4->mKeepPress == 1) {
                 func_0208ff8c(0x41);
                 a0->mUnk_04 = 8;
                 return;
             }
-            if (data_02159eb4->mUnk_4860 == 0) {
+            if (data_02159eb4->mSubTouchEnabled == 0) {
                 break;
             }
-            v6 = data_0214d624.mUnk_00;
-            v7 = data_0214d624.mUnk_01;
-            if ((data_0214d624.mUnk_02 & 2) == 0) {
+            v6 = gTouchState.mX;
+            v7 = gTouchState.mY;
+            if ((gTouchState.mFlags & 2) == 0) {
                 break;
             }
             v8 = 1;
-            if (func_0211e344_inline(data_02159eb4->mUnk_1dec[2].mUnk_04->mUnk_08, 1, v6, v7)) {
+            if (func_0211e344_inline(data_02159eb4->mLayers[2].mRects->mUnk_08, 1, v6, v7)) {
                 a0->mUnk_50 = 0;
-            } else if (func_0211e344_inline(data_02159eb4->mUnk_1dec[2].mUnk_04->mUnk_08, 2, v6, v7)) {
+            } else if (func_0211e344_inline(data_02159eb4->mLayers[2].mRects->mUnk_08, 2, v6, v7)) {
                 a0->mUnk_50 = 1;
-            } else if (func_0211e344_inline(data_02159eb4->mUnk_1dec[2].mUnk_04->mUnk_08, 3, v6, v7)) {
+            } else if (func_0211e344_inline(data_02159eb4->mLayers[2].mRects->mUnk_08, 3, v6, v7)) {
                 a0->mUnk_50 = 2;
-            } else if (func_0211e344_inline(data_02159eb4->mUnk_1dec[2].mUnk_04->mUnk_08, 4, v6, v7)) {
+            } else if (func_0211e344_inline(data_02159eb4->mLayers[2].mRects->mUnk_08, 4, v6, v7)) {
                 a0->mUnk_50 = 3;
             } else {
                 v8 = 0;
@@ -583,12 +583,12 @@ void func_0211e344(struct Unk0211fa88 *a0) {
                     a0->mUnk_04 = 0xc;
                 }
             }
-            if (a0->mUnk_54.mUnk_1c == 2) {
+            if (a0->mUnk_54.mState == 2) {
                 func_02102c14(2, 0x42, 0);
             }
             break;
         case 8:
-            if (data_02159eb4->mUnk_48bc == 1) {
+            if (data_02159eb4->mKeepPressDone == 1) {
                 a0->mUnk_04 = 0xb;
                 func_020f9614(0);
             }

@@ -61,28 +61,28 @@
 #include "main/code_02108470.h"
 #include "registers.h"
 
-struct Unk02145f98B data_02144a9c = {0,
-                                     'h---',
-                                     'Touc',
-                                     (s32(*)()) func_020f01a8,
-                                     (s32(*)()) func_020f01a4,
-                                     (s32(*)()) func_020f01a0,
-                                     (s32(*)()) func_020f019c,
-                                     (s32(*)()) func_020f0198,
-                                     (s32(*)()) func_020f0194,
-                                     (s32(*)()) func_020f0190,
-                                     (s32(*)()) func_020f0184,
-                                     (s32(*)()) func_020f0180,
-                                     (s32(*)()) func_020f017c};
+struct SceneHandlers data_02144a9c = {0,
+                                      'h---',
+                                      'Touc',
+                                      (s32(*)()) func_020f01a8,
+                                      (s32(*)()) func_020f01a4,
+                                      (s32(*)()) func_020f01a0,
+                                      (s32(*)()) func_020f019c,
+                                      (s32(*)()) func_020f0198,
+                                      (s32(*)()) func_020f0194,
+                                      (s32(*)()) func_020f0190,
+                                      (s32(*)()) func_020f0184,
+                                      (s32(*)()) func_020f0180,
+                                      (s32(*)()) func_020f017c};
 
-static inline struct Unk020f05e0 *func_020f01e8_inline(struct Unk0215a028 *a0) {
-    return (struct Unk020f05e0 *) a0->mUnk_c4;
+static inline struct Unk020f05e0 *func_020f01e8_inline(struct Console *a0) {
+    return (struct Unk020f05e0 *) a0->mSceneWork;
 }
 
 void func_020f01e8(void) {
     s32 v1;
 
-    if (data_02159eb4->mUnk_b8 != 7) {
+    if (data_02159eb4->mScene != 7) {
         return;
     }
     for (v1 = 0; v1 < 6; v1++) {

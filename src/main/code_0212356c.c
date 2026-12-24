@@ -43,7 +43,7 @@ void func_0212375c(struct Unk0212375c *a0) {
     s32 v1;
     s32 v3;
     s32 v2;
-    struct Unk0215a028 *v6;
+    struct Console *v6;
     s32 v7;
     s32 v8;
     s32 v9;
@@ -83,14 +83,14 @@ void func_0212375c(struct Unk0212375c *a0) {
         case 1:
             func_020f9614(1);
             v6 = data_02159eb4;
-            if (v6->mUnk_48b8 == 1) {
+            if (v6->mKeepPress == 1) {
                 a0->mUnk_04 = 3;
                 return;
             }
-            if (v6->mUnk_4860 != 0) {
-                v7 = data_0214d624.mUnk_00;
-                v8 = data_0214d624.mUnk_01;
-                if ((data_0214d624.mUnk_02 & 2) != 0) {
+            if (v6->mSubTouchEnabled != 0) {
+                v7 = gTouchState.mX;
+                v8 = gTouchState.mY;
+                if ((gTouchState.mFlags & 2) != 0) {
                     v10 = func_021027bc(2, v7, v8);
                     for (v3 = 0; v3 < 3; v3++) {
                         if (v10 == data_02131a84[v3]) {
@@ -114,7 +114,7 @@ void func_0212375c(struct Unk0212375c *a0) {
             }
             break;
         case 3:
-            if (data_02159eb4->mUnk_48bc == 1) {
+            if (data_02159eb4->mKeepPressDone == 1) {
                 a0->mUnk_04 = 0xb;
                 func_020f9800();
                 NNS_FndFreeByStateToFrmHeap(func_020ff0ac(), 0x4e464948);
@@ -181,13 +181,13 @@ void func_0212375c(struct Unk0212375c *a0) {
             }
             break;
         case 7:
-            if (data_02159eb4->mUnk_48b8 == 1) {
+            if (data_02159eb4->mKeepPress == 1) {
                 a0->mUnk_b8 = 0;
             }
             if (a0->mUnk_b8 != 0) {
                 func_020f9614(1);
             }
-            if (data_02159eb4->mUnk_48bc == 1) {
+            if (data_02159eb4->mKeepPressDone == 1) {
                 a0->mUnk_04 = 8;
                 func_020f9800();
                 func_020f9614(0);
@@ -328,5 +328,5 @@ void func_0212358c(void) {
 void func_02123588(void) {}
 
 void func_0212356c(void) {
-    data_02159eb4->mUnk_4868 = 1;
+    data_02159eb4->mLeaveDone = 1;
 }

@@ -29,14 +29,14 @@ void func_ov001_0215a99c(void) {
             break;
         case 1:
             func_020f9614(1);
-            if (data_02159eb4->mUnk_48b8 == 1) {
+            if (data_02159eb4->mKeepPress == 1) {
                 data_ov001_0215c540->mUnk_04 = 5;
                 return;
             }
             v2 = -1;
-            x = data_0214d624.mUnk_00;
-            y = data_0214d624.mUnk_01;
-            if (data_0214d624.mUnk_02 & 2) {
+            x = gTouchState.mX;
+            y = gTouchState.mY;
+            if (gTouchState.mFlags & 2) {
                 v2 = RectTableFindContaining(data_ov001_0215c540->mUnk_c15c, x, y);
             }
             if (v2 == 1 && data_ov001_0215c540->mUnk_0c > 0) {
@@ -138,7 +138,7 @@ void func_ov001_0215a99c(void) {
             }
             break;
         case 5:
-            if (data_02159eb4->mUnk_48bc == 1) {
+            if (data_02159eb4->mKeepPressDone == 1) {
                 func_02003c90(30);
                 func_0208df98(30);
             }

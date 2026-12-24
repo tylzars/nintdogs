@@ -114,13 +114,13 @@ static inline void func_020fd6e4_inline(u16 *a0, s32 a1, s32 a2, u16 a3) {
     }
 }
 
-static inline struct Unk02102c34X *func_020fd6e4_inline2(s32 a0) {
-    return &data_02159eb4->mUnk_1dec[a0];
+static inline struct CellLayer *func_020fd6e4_inline2(s32 a0) {
+    return &data_02159eb4->mLayers[a0];
 }
 
 void func_020fd6e4(struct Unk020fd7f4 *a0, s32 a1, s32 a2) {
-    struct Unk0215a028 *v1;
-    struct Unk020ed370 *v2;
+    struct Console *v1;
+    struct BgImage *v2;
     RectTableEntry *v3;
     s32 v4;
     s32 v5;
@@ -133,16 +133,16 @@ void func_020fd6e4(struct Unk020fd7f4 *a0, s32 a1, s32 a2) {
     u16 *v12;
 
     v1 = data_02159eb4;
-    v2 = &func_020fd6e4_inline2(2)->mUnk_24;
-    v3 = RectTableGetEntry(v1->mUnk_1dec[2].mUnk_04, a1);
+    v2 = &func_020fd6e4_inline2(2)->mBgImage;
+    v3 = RectTableGetEntry(v1->mLayers[2].mRects, a1);
     v4 = v3->mAxisX.mPosition;
     v5 = v3->mAxisY.mPosition;
     v7 = ((u32) v3->mWidth >> 3) + 1;
     v6 = ((u32) v3->mHeight >> 3) + 1;
-    v8 = v2->mUnk_10[2] + v4 / 8 + v5 / 8 * 0x20;
+    v8 = v2->mScreenMaps[2] + v4 / 8 + v5 / 8 * 0x20;
     v9 = (a2 & 0xf) << 0xc;
     func_020fd6e4_inline(v8, v7, v6, v9);
-    v2->mUnk_00 = 1;
+    v2->mTransferPending = 1;
 }
 
 static inline void func_020fd5f4_inline(struct Unk020fd7f4 *a0) {

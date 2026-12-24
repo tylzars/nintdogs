@@ -49,19 +49,19 @@
 #include "main/code_0211fa88.h"
 #include "main/code_0211fdb4.h"
 
-struct Unk02145f98B data_0214b7e4 = {0,
-                                     'Icon',
-                                     'OpPl',
-                                     (s32(*)()) func_0212041c,
-                                     (s32(*)()) func_02120418,
-                                     (s32(*)()) func_02120414,
-                                     (s32(*)()) func_0211ffc0,
-                                     (s32(*)()) func_0211fe38,
-                                     (s32(*)()) func_0211fe34,
-                                     (s32(*)()) func_0211fe24,
-                                     (s32(*)()) func_0211fdf8,
-                                     (s32(*)()) func_0211fdf4,
-                                     (s32(*)()) func_0211fdb4};
+struct SceneHandlers data_0214b7e4 = {0,
+                                      'Icon',
+                                      'OpPl',
+                                      (s32(*)()) func_0212041c,
+                                      (s32(*)()) func_02120418,
+                                      (s32(*)()) func_02120414,
+                                      (s32(*)()) func_0211ffc0,
+                                      (s32(*)()) func_0211fe38,
+                                      (s32(*)()) func_0211fe34,
+                                      (s32(*)()) func_0211fe24,
+                                      (s32(*)()) func_0211fdf8,
+                                      (s32(*)()) func_0211fdf4,
+                                      (s32(*)()) func_0211fdb4};
 
 const u8 data_021319c8[4] = {2, 3, 0, 0};
 const u8 data_021319c4[4] = {0, 1, 0, 0};
@@ -108,8 +108,8 @@ void func_0212041c(struct Unk0211ffc0Y *a0) {
         func_020f1ba4(0, v7, data_021319c8[v1], data_021319c4[v1],
                       func_020cbbe8(data_02159e30->mUnk_30, 0xc9, (u16 *) v1));
     }
-    data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_838 = 4;
-    data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 0;
+    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_838 = 4;
+    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_83c = 0;
     func_020ed458(0x14, "/fs_ownerIcon_bg.NCLR", "/fs_ownerIcon_bg.NCGR", "/fs_ownerIcon_bg.NSCR",
                   "/fs_option_bg.NSCR");
     for (v1 = 0; v1 < 8; v1++) {
@@ -183,11 +183,11 @@ void func_0211ffc0(struct Unk0211ffc0Y *a0) {
             }
             break;
         case 1:
-            if (data_02159eb4->mUnk_4860 != 0) {
-                v6 = data_0214d624.mUnk_00;
-                v7 = data_0214d624.mUnk_01;
+            if (data_02159eb4->mSubTouchEnabled != 0) {
+                v6 = gTouchState.mX;
+                v7 = gTouchState.mY;
                 v8 = func_021027bc(2, v6, v7);
-                if ((data_0214d624.mUnk_02 & 2) != 0) {
+                if ((gTouchState.mFlags & 2) != 0) {
                     if (v8 == 0) {
                         func_02107ebc(&a0->mUnk_34, 2, 0, 1, 4, 5, 0, 0, 0, 0xa, 0);
                         func_02107e14(&a0->mUnk_34, (s16) v6, (s16) v7);
@@ -293,7 +293,7 @@ void func_0211fe38(struct Unk0211ffc0Y *a0) {
     s32 v2;
     s32 v3;
 
-    if (data_02159eb4->mUnk_ac == 1) {
+    if (data_02159eb4->mState == 1) {
         reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0x1200;
     } else {
         reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT | 0x1200;

@@ -9,7 +9,7 @@
 
 struct Unk020ecc78;
 struct Unk020ff1b4Y;
-struct Unk02107f2c;
+struct CellSlide;
 struct Unk021091d4;
 struct Unk021098acZ;
 struct Unk02144f7cB;
@@ -28,10 +28,10 @@ struct Unk021091d4 {
     /* 0b8 */ s32 mUnk_b8;
     /* 0bc */ s32 mUnk_bc;
     /* 0c0 */ s32 mUnk_c0;
-    /* 0c4 */ struct Unk02107f2c mUnk_c4;
-    /* 0e4 */ struct Unk02107f2c mUnk_e4;
-    /* 104 */ struct Unk02107f2c mUnk_104;
-    /* 124 */ struct Unk02107f2c mUnk_124;
+    /* 0c4 */ struct CellSlide mUnk_c4;
+    /* 0e4 */ struct CellSlide mUnk_e4;
+    /* 104 */ struct CellSlide mUnk_104;
+    /* 124 */ struct CellSlide mUnk_124;
     /* 144 */ u8 pad_144[0x40];
     /* 184 */ s32 mUnk_184;
 };
@@ -39,7 +39,7 @@ struct Unk021091d4 {
 struct Unk021098acZ {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
-    /* 08 */ struct Unk02107b64 mUnk_08;
+    /* 08 */ struct TouchButton mUnk_08;
     /* 44 */ s32 mUnk_44;
     /* 48 */ s32 mUnk_48;
 };

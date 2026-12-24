@@ -24,7 +24,7 @@ void func_02121e30(void) {}
 
 void func_02121b98(struct Unk02121e38Z *a0) {
     s32 v1;
-    struct Unk0215a028 *v2;
+    struct Console *v2;
     s32 v4;
     s32 v3;
     s32 v5;
@@ -38,17 +38,17 @@ void func_02121b98(struct Unk02121e38Z *a0) {
         case 0:
             func_020f9614(1);
             v2 = data_02159eb4;
-            if (v2->mUnk_48b8 == 1) {
+            if (v2->mKeepPress == 1) {
                 a0->mUnk_04 = 2;
                 return;
             }
-            if (v2->mUnk_4860 == 0) {
+            if (v2->mSubTouchEnabled == 0) {
                 return;
             }
-            v3 = data_0214d624.mUnk_01;
-            v4 = data_0214d624.mUnk_00;
+            v3 = gTouchState.mY;
+            v4 = gTouchState.mX;
             v5 = func_021027bc(2, v4, v3);
-            if ((data_0214d624.mUnk_02 & 2) == 0) {
+            if ((gTouchState.mFlags & 2) == 0) {
                 return;
             }
             if (v5 == 0) {
@@ -75,7 +75,7 @@ void func_02121b98(struct Unk02121e38Z *a0) {
             a0->mUnk_04 = 3;
             return;
         case 2:
-            if (data_02159eb4->mUnk_48bc != 1) {
+            if (data_02159eb4->mKeepPressDone != 1) {
                 return;
             }
             a0->mUnk_48 = -1;

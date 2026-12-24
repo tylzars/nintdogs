@@ -52,22 +52,22 @@ u8 data_02145304[] = "/soft_keyboard_euro";
 u8 *data_02145340[8] = {data_021452c8, data_021452dc, data_021452f0, data_021452a0,
                         data_021452b4, data_02145304, data_02145318, data_0214532c};
 
-struct Unk02145f98B data_02145360 = {0,
-                                     'oard',
-                                     'keyb',
-                                     (s32(*)()) func_020fda08,
-                                     (s32(*)()) func_020fd94c,
-                                     (s32(*)()) func_020fd940,
-                                     (s32(*)()) func_020fc67c,
-                                     (s32(*)()) func_020fc584,
-                                     (s32(*)()) func_020fc580,
-                                     (s32(*)()) func_020fc574,
-                                     (s32(*)()) func_020fc568,
-                                     (s32(*)()) func_020fc55c,
-                                     (s32(*)()) func_020fc540};
+struct SceneHandlers data_02145360 = {0,
+                                      'oard',
+                                      'keyb',
+                                      (s32(*)()) func_020fda08,
+                                      (s32(*)()) func_020fd94c,
+                                      (s32(*)()) func_020fd940,
+                                      (s32(*)()) func_020fc67c,
+                                      (s32(*)()) func_020fc584,
+                                      (s32(*)()) func_020fc580,
+                                      (s32(*)()) func_020fc574,
+                                      (s32(*)()) func_020fc568,
+                                      (s32(*)()) func_020fc55c,
+                                      (s32(*)()) func_020fc540};
 
-static inline struct Unk02102c34X *func_020fdfd4_inline(s32 a0) {
-    return &data_02159eb4->mUnk_1dec[a0];
+static inline struct CellLayer *func_020fdfd4_inline(s32 a0) {
+    return &data_02159eb4->mLayers[a0];
 }
 
 void func_020fdfd4(struct Unk020fd7f4 *a0, s32 a1, s32 a2) {
@@ -78,7 +78,7 @@ void func_020fdfd4(struct Unk020fd7f4 *a0, s32 a1, s32 a2) {
     NNSG2dBinaryFileHeader *v5;
     void *v6;
     NNSG2dBinaryFileHeader *v7;
-    struct Unk020ed370 *v8;
+    struct BgImage *v8;
     s32 v9;
     s32 v10;
     s32 v11;
@@ -88,7 +88,7 @@ void func_020fdfd4(struct Unk020fd7f4 *a0, s32 a1, s32 a2) {
     char b68[64];
     char b132[68];
 
-    data_02159eb4->mUnk_1d20.mUnk_00 = a1;
+    data_02159eb4->mKeyboardSettings.mUnk_00 = a1;
     v1 = &a0->mUnk_1c5c;
     if (a2 != 0) {
         func_020f4e40();
@@ -108,8 +108,8 @@ void func_020fdfd4(struct Unk020fd7f4 *a0, s32 a1, s32 a2) {
     func_0210334c(2, v6);
     func_021032f0(2, v7);
     a0->mUnk_86c = 1;
-    data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_838 = 2;
-    data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 1;
+    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_838 = 2;
+    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
     func_02102d24(2, 0, 0);
     func_02102d24(2, 1, 0);
     func_02102d24(2, 2, 0);
@@ -146,9 +146,9 @@ void func_020fdfd4(struct Unk020fd7f4 *a0, s32 a1, s32 a2) {
     }
     func_020f1da8(0, a0->mUnk_14, 0);
     func_020fe530(a0);
-    v8 = &func_020fdfd4_inline(2)->mUnk_24;
-    v8->mUnk_10[1] = a0->mUnk_64;
-    v8->mUnk_00 = 1;
+    v8 = &func_020fdfd4_inline(2)->mBgImage;
+    v8->mScreenMaps[1] = a0->mUnk_64;
+    v8->mTransferPending = 1;
     switch (a1) {
         case 3:
             func_020fd6e4(a0, 9, 1);
@@ -291,7 +291,7 @@ void func_020fda08(struct Unk020fd7f4 *a0) {
     func_020f9a28();
     func_020ed59c(2, 0, 0);
     func_020fde04(a0);
-    func_020fdfd4(a0, data_02159eb4->mUnk_1d20.mUnk_00, 0);
+    func_020fdfd4(a0, data_02159eb4->mKeyboardSettings.mUnk_00, 0);
     v2 = v1->mUnk_0c;
     if (v2) {
         for (v3 = 0; *v2 != 0 && v3 < a0->mUnk_874 - 1; v3++, v2++) {

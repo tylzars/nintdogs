@@ -457,8 +457,8 @@ void func_020e11cc(void) {
     Vec3 b36;
     Vec3 b48;
 
-    v1 = data_0214d624.mUnk_00 - 0x7f;
-    v2 = -data_0214d624.mUnk_01;
+    v1 = gTouchState.mX - 0x7f;
+    v2 = -gTouchState.mY;
     v3 = func_020a5fcc();
     v4 = NNS_G3dGlb.mCameraMtx.mRows[1].x;
     v5 = NNS_G3dGlb.mCameraMtx.mRows[2].x;

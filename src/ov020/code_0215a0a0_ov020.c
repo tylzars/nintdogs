@@ -32,19 +32,19 @@ void func_ov020_0215a5bc(void) {}
 void func_ov020_0215a4a8(struct Unk020c9990X *a0) {
     s32 v1;
 
-    if ((u16) (data_0214d5fc.mUnk_02 & 0x40) != 0 && (a0->mUnk_80 = a0->mUnk_80 + 0x100) == 0x4000) {
+    if ((u16) (gKeyState.mDown & 0x40) != 0 && (a0->mUnk_80 = a0->mUnk_80 + 0x100) == 0x4000) {
         a0->mUnk_80 = 0x3f00;
     }
-    if ((u16) (data_0214d5fc.mUnk_02 & 0x80) != 0 && (a0->mUnk_80 = a0->mUnk_80 - 0x100) == 0xc000) {
+    if ((u16) (gKeyState.mDown & 0x80) != 0 && (a0->mUnk_80 = a0->mUnk_80 - 0x100) == 0xc000) {
         a0->mUnk_80 = 0xc100;
     }
-    if ((u16) (data_0214d5fc.mUnk_02 & 0x20) != 0) {
+    if ((u16) (gKeyState.mDown & 0x20) != 0) {
         a0->mUnk_82 = a0->mUnk_82 - 0x200;
     }
-    if ((u16) (data_0214d5fc.mUnk_02 & 0x10) != 0) {
+    if ((u16) (gKeyState.mDown & 0x10) != 0) {
         a0->mUnk_82 = a0->mUnk_82 + 0x200;
     }
-    v1 = data_0214d5fc.mUnk_02;
+    v1 = gKeyState.mDown;
     if ((u16) (v1 & 0x400) != 0) {
         a0->mUnk_7c -= 0x199u;
         if (a0->mUnk_7c < 0x1000) {
@@ -163,7 +163,7 @@ s32 func_ov020_0215a0a0(void) {
     do {
         func_0200412c();
         func_020ca618(data_ov020_0215a600->mUnk_00);
-        if (func_02003a00() != 0 && (u16) (data_0214d5fc.mUnk_00 & 8) != 0) {
+        if (func_02003a00() != 0 && (u16) (gKeyState.mPressed & 8) != 0) {
             v1 = 0;
         }
         func_02003fa4();

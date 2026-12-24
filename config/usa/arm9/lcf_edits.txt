@@ -5,7 +5,7 @@ alias _fdiv func_0205cae0 0
 
 alias func_0206cbf8 MIi_CpuClear32 0
 alias func_0206cc88 MIi_CpuCopyFast 0
-alias data_02131b49 data_02131b48 1
+alias data_02131b49 gItemPickEntries 1
 alias data_02139e1e data_02139e0c 18
 alias data_02139e27 data_02139e0c 27
 alias data_0213aa24 data_0213aa1c 8

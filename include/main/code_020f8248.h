@@ -3,7 +3,7 @@
 #include "types.h"
 
 struct Unk020f8248Z;
-struct Unk02145f98B;
+struct SceneHandlers;
 
 struct Unk020f8248Z {
     /* 0000 */ s32 mUnk_00;

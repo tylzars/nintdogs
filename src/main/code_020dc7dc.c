@@ -146,7 +146,7 @@ void func_020dec04(struct Unk0203b934_108 *a0, s32 a1) {
 s32 func_020deb98(struct Unk0203b934_108 *a0) {
     s32 v1;
     s32 v2;
-    struct Unk0215a028 *v3;
+    struct Console *v3;
     enum { func_020deb98_enum } v4;
 
     v1 = a0->mUnk_2c;
@@ -162,8 +162,8 @@ s32 func_020deb98(struct Unk0203b934_108 *a0) {
     } else {
         v3 = data_02159eb4;
         if (v3) {
-            v4 = v3->mUnk_bc;
-            if (v3->mUnk_b8 == v4) {
+            v4 = v3->mPrevScene;
+            if (v3->mScene == v4) {
                 v2 = 0;
             }
         }
@@ -179,7 +179,7 @@ s32 func_020deb3c(void) {
         if (func_02105560() == 1) {
             v1 = 1;
         }
-    } else if (data_02159eb4->mUnk_48b8 == 5) {
+    } else if (data_02159eb4->mKeepPress == 5) {
         v1 = 0;
     }
     return v1;
@@ -192,7 +192,7 @@ s32 func_020deb00(void) {
     if ((reg_GX_POWCNT & 0x8000) >> 0xf == 1) {
         return v1;
     }
-    if ((data_02159e94->mUnk_82.mUnk_02 & 2) != 0) {
+    if ((data_02159e94->mUnk_82.mFlags & 2) != 0) {
         v1 = 0;
     }
     return v1;
@@ -203,7 +203,7 @@ static inline s32 func_020de854_inline(struct Unk02158ac4 *a0) {
 }
 void func_020de854(struct Unk0203b934_108 *a0) {
     s32 v1;
-    struct Unk0215a028 *v2;
+    struct Console *v2;
     struct Unk02158ac4 *v4;
     s32 v6;
     s32 v7;
@@ -223,7 +223,7 @@ void func_020de854(struct Unk0203b934_108 *a0) {
         }
     }
     v2 = data_02159eb4;
-    if (v2 && v2->mUnk_48bc == 3) {
+    if (v2 && v2->mKeepPressDone == 3) {
         v7 = func_020a5d54();
         if (v7 >= 0) {
             v8 = func_01ffdb08(v7);
@@ -421,7 +421,7 @@ void func_020dd924(struct Unk0203b934_108 *a0) {
     func_020dc074(a0);
     a0->mUnk_70 = 1;
     if ((a0->mUnk_20 & 1) != 0) {
-        a0->mUnk_82 = data_0214d624;
+        a0->mUnk_82 = gTouchState;
     } else {
         func_0200669c(&a0->mUnk_82);
     }
@@ -430,8 +430,8 @@ void func_020dd924(struct Unk0203b934_108 *a0) {
         a0->mUnk_b4 &= ~1;
     }
     a0->mUnk_b6 = -1;
-    if ((data_02159e94->mUnk_82.mUnk_02 & 2) != 0) {
-        func_020dd924_inline2(v2, a0->mUnk_82.mUnk_00, a0->mUnk_82.mUnk_01);
+    if ((data_02159e94->mUnk_82.mFlags & 2) != 0) {
+        func_020dd924_inline2(v2, a0->mUnk_82.mX, a0->mUnk_82.mY);
         a0->mUnk_86B[1] = *v2;
         a0->mUnk_86B[2] = *v2;
         a0->mUnk_94 = 0;
@@ -440,10 +440,10 @@ void func_020dd924(struct Unk0203b934_108 *a0) {
         a0->mUnk_b8 = 0x78;
         a0->mUnk_bc = 0;
         a0->mUnk_c0 = 0;
-    } else if ((data_02159e94->mUnk_82.mUnk_02 & 1) != 0) {
+    } else if ((data_02159e94->mUnk_82.mFlags & 1) != 0) {
         a0->mUnk_86B[2] = a0->mUnk_86B[1];
         a0->mUnk_86B[1] = a0->mUnk_86B[0];
-        func_020dd924_inline2(v2, a0->mUnk_82.mUnk_00, a0->mUnk_82.mUnk_01);
+        func_020dd924_inline2(v2, a0->mUnk_82.mX, a0->mUnk_82.mY);
         a0->mUnk_b8 = 0x78;
         a0->mUnk_bc = 0;
         a0->mUnk_c0 = 0;
@@ -453,7 +453,7 @@ void func_020dd924(struct Unk0203b934_108 *a0) {
         if (a0->mUnk_b8 != 0) {
             a0->mUnk_b8--;
         }
-        if ((u16) (data_0214d5fc.mUnk_02 & 0xcf3) == 0 && a0->mUnk_34 < 0 && (reg_GX_POWCNT & 0x8000) >> 0xf == 0) {
+        if ((u16) (gKeyState.mDown & 0xcf3) == 0 && a0->mUnk_34 < 0 && (reg_GX_POWCNT & 0x8000) >> 0xf == 0) {
             if (a0->mUnk_bc < 0xe10) {
                 a0->mUnk_bc++;
             }
@@ -461,7 +461,7 @@ void func_020dd924(struct Unk0203b934_108 *a0) {
             a0->mUnk_bc = 0;
         }
         if (data_02159e7c->mUnk_00 == 0) {
-            if ((u16) (data_0214d5fc.mUnk_02 & 0xcf3) == 0) {
+            if ((u16) (gKeyState.mDown & 0xcf3) == 0) {
                 if (a0->mUnk_c0 < 0x2a30) {
                     a0->mUnk_c0++;
                 }
@@ -765,7 +765,7 @@ struct ItemObject *func_020dcbf0(void *a0, s32 a1) {
     struct Unk0203b934_108 *v1;
     s16 i;
     s16 j;
-    struct Unk021482b8B *v4;
+    struct ItemEntry *v4;
     s32 v5;
     s32 v6;
     u32 v2;
@@ -888,7 +888,7 @@ struct ItemObject *func_020dcbf0(void *a0, s32 a1) {
                     case 12:
                         v4 = func_020ff59c(0, data_02159e7c->mUnk_18);
                         v1->mUnk_26 = 5;
-                        func_020f8928(v4->mUnk_04, data_02159e7c->mUnk_18);
+                        func_020f8928(v4->mCategory, data_02159e7c->mUnk_18);
                         break;
                     case 4:
                     case 5:
@@ -898,7 +898,7 @@ struct ItemObject *func_020dcbf0(void *a0, s32 a1) {
                         } else {
                             v4 = func_020ff59c(0, data_02159e7c->mUnk_18);
                             v1->mUnk_26 = 5;
-                            func_020f8928(v4->mUnk_04, data_02159e7c->mUnk_18);
+                            func_020f8928(v4->mCategory, data_02159e7c->mUnk_18);
                         }
                         break;
                     case 8:

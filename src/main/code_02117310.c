@@ -121,22 +121,22 @@ void func_02117310(struct ItemObject *a0, struct Unk0207d42cB **a1, s32 a2) {
     v5 = 0;
     v6 = 0;
     do {
-        v22->mUnk_a4[v2].mUnk_00 = 1;
+        v22->mUnk_a4[v2].mVisible = 1;
         if ((u32) (v2 - 1) <= 1) {
-            v22->mUnk_a4[v2].mUnk_00 = v3;
+            v22->mUnk_a4[v2].mVisible = v3;
         }
         if (a0->mStatus.mKind == 0x64) {
             if (v2 == 9 || (u32) (v2 - 5) <= 1) {
-                v22->mUnk_a4[v2].mUnk_00 = v5;
+                v22->mUnk_a4[v2].mVisible = v5;
             }
         } else if ((u32) (v2 - 3) <= 7) {
-            v22->mUnk_a4[v2].mUnk_00 = v4;
+            v22->mUnk_a4[v2].mVisible = v4;
         }
-        v22->mUnk_a4[v2].mUnk_06 = v6;
-        v22->mUnk_a4[v2].mUnk_08 = v6;
-        v22->mUnk_a4[v2].mUnk_0a = v6;
-        v22->mUnk_a4[v2].mUnk_0c = v6;
-        v22->mUnk_a4[v2].mUnk_04 = 1;
+        v22->mUnk_a4[v2].mOffsetX = v6;
+        v22->mUnk_a4[v2].mOffsetY = v6;
+        v22->mUnk_a4[v2].mShiftX = v6;
+        v22->mUnk_a4[v2].mShiftY = v6;
+        v22->mUnk_a4[v2].mPriority = 1;
         v2++;
     } while (v2 < 0xb);
     v8 = v1->mUnk_64;
@@ -178,7 +178,7 @@ void func_02117310(struct ItemObject *a0, struct Unk0207d42cB **a1, s32 a2) {
         v1->mUnk_0e = v20 / 0x100;
         v21 = v1->mUnk_30 - v1->mUnk_34 >> 1;
         v1->mUnk_2c = v21 * -data_02154350.mUnk_32 / 100;
-        v1->mUnk_a4[0].mUnk_0c = v1->mUnk_2c;
+        v1->mUnk_a4[0].mShiftY = v1->mUnk_2c;
     } else {
         v1->mUnk_18 = 0;
         v1->mUnk_1c = 0;

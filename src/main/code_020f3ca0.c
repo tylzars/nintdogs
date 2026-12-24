@@ -38,7 +38,7 @@ u16 data_02144ce0[4] = {0x17, 0x18, 0xffff, 0};
 u16 data_02144ce8[6] = {0x19, 0x1a, 0x1b, 0x1c, 0x1d, 0xffff};
 
 s32 func_020f4818(void) {
-    struct Unk0215a028 *v1;
+    struct Console *v1;
     s32 v2;
     struct Unk020ee564 *v3;
     s32 v4;
@@ -47,14 +47,14 @@ s32 func_020f4818(void) {
 
     v1 = data_02159eb4;
     v2 = 1;
-    v3 = &((struct Unk020edfdc *) v1->mUnk_1dec)->mUnk_294;
-    if (v1->mUnk_5028.mUnk_0c == 0 && (v4 = data_02159e94->mUnk_7e) >= 0) {
+    v3 = &((struct Unk020edfdc *) v1->mLayers)->mUnk_294;
+    if (v1->mKeep.mOtherButtonsHidden == 0 && (v4 = data_02159e94->mUnk_7e) >= 0) {
         if (v3->mUnk_00 != 0) {
             v2 = 0;
         } else {
             v5 = func_020ff880(0, v4);
             if (func_020ff0c8() != 0) {
-                v6 = func_020ff8a0(func_020ff59c(0, v4)->mUnk_04);
+                v6 = func_020ff8a0(func_020ff59c(0, v4)->mCategory);
                 func_020ff1b4(v6);
                 func_020ff75c(v6, 1, 0x1b, v5, 2);
                 func_02102d24(v2, 0x1b, 2);
@@ -64,7 +64,7 @@ s32 func_020f4818(void) {
     return v2;
 }
 
-void func_020f45a8(struct Unk020f48ecZ *a0) {
+void func_020f45a8(struct KeepState *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -75,8 +75,8 @@ void func_020f45a8(struct Unk020f48ecZ *a0) {
     s32 v8;
 
     v1 = 0;
-    if (a0->mUnk_0c != 0) {
-        if (data_02159eb4->mUnk_b8 == 1) {
+    if (a0->mOtherButtonsHidden != 0) {
+        if (data_02159eb4->mScene == 1) {
             return;
         }
         func_02102c14(1, 0x19, v1);
@@ -97,23 +97,23 @@ void func_020f45a8(struct Unk020f48ecZ *a0) {
             v1 = 0;
             break;
         case 1:
-            a0->mUnk_50 = 0;
+            a0->mItemIconVisible = 0;
             v1 = 1;
             break;
         case 2:
             v1 = 2;
-            if (a0->mUnk_14 != 0) {
-                a0->mUnk_50 = 1;
-                if (a0->mUnk_54 == 0) {
-                    a0->mUnk_58 = 1;
+            if (a0->mTouchOnMain != 0) {
+                a0->mItemIconVisible = 1;
+                if (a0->mPrevItemIconVisible == 0) {
+                    a0->mItemIconPending = 1;
                 }
             } else {
-                a0->mUnk_50 = 0;
+                a0->mItemIconVisible = 0;
             }
             break;
     }
-    if (a0->mUnk_58 != 0 && func_020f4818() != 0) {
-        a0->mUnk_58 = 0;
+    if (a0->mItemIconPending != 0 && func_020f4818() != 0) {
+        a0->mItemIconPending = 0;
     }
     v3 = 0;
     v4 = 0;
@@ -124,38 +124,38 @@ void func_020f45a8(struct Unk020f48ecZ *a0) {
     } else {
         v4 = 1;
     }
-    if (a0->mUnk_14 == 0) {
+    if (a0->mTouchOnMain == 0) {
         v4 = 0;
         v3 = 0;
     }
     func_02102c14(1, 0x19, v3);
     func_02102c14(1, 0x1a, v4);
-    func_02102c14(1, 0x1b, (a0->mUnk_50));
-    a0->mUnk_54 = a0->mUnk_50;
-    v5 = a0->mUnk_14;
-    v6 = a0->mUnk_120.mUnk_1c;
+    func_02102c14(1, 0x1b, (a0->mItemIconVisible));
+    a0->mPrevItemIconVisible = a0->mItemIconVisible;
+    v5 = a0->mTouchOnMain;
+    v6 = a0->mUnk_120.mState;
     v7 = (v5 == 0);
     if (v6 == 4) {
         func_02102c14(1, 0x1c, v5);
     } else {
         func_02107b64(&a0->mUnk_120, v5);
     }
-    if (a0->mUnk_e4.mUnk_1c == 4) {
+    if (a0->mUnk_e4.mState == 4) {
         func_02102c14(3, 0x1c, v7);
     } else {
         func_02107b64(&a0->mUnk_e4, v7);
     }
-    if (data_02159eb4->mUnk_b8 == 3) {
+    if (data_02159eb4->mScene == 3) {
         func_02102c14(1, 0x1d, 0);
         func_02102c14(3, 0x1d, 0);
         return;
     }
-    func_02102c14(1, 0x1d, a0->mUnk_14);
-    v8 = (a0->mUnk_14 == 0);
+    func_02102c14(1, 0x1d, a0->mTouchOnMain);
+    v8 = (a0->mTouchOnMain == 0);
     func_02102c14(3, 0x1d, v8);
 }
 
-void func_020f434c(struct Unk020f48ecZ *a0) {
+void func_020f434c(struct KeepState *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -206,7 +206,7 @@ void func_020f434c(struct Unk020f48ecZ *a0) {
     } while (v3 < 0xa);
 }
 
-struct Unk020fbf44B *func_020f4084(u32 a0) {
+struct CellState *func_020f4084(u32 a0) {
     s32 v16;
     s32 v18;
     u32 v15;
@@ -287,50 +287,50 @@ void func_020f3fb0(void) {
     func_02102c14(3, 0xa, 0);
 }
 
-void func_020f3e10(struct Unk020f48ecZ *a0, s32 a1) {
+void func_020f3e10(struct KeepState *a0, s32 a1) {
     s32 v1;
     volatile u16 b28;
 
     b28 = 0;
     MIi_CpuClear16(b28, a0, 0x22c);
-    a0->mUnk_00 = a1;
+    a0->mEnabled = a1;
     v1 = 1;
-    a0->mUnk_04 = v1;
+    a0->mTouchEnabled = v1;
     if ((reg_GX_POWCNT & 0x8000) >> 0xf != 0) {
         v1 = 0;
     }
-    a0->mUnk_14 = v1;
+    a0->mTouchOnMain = v1;
     a0->mUnk_48 = 0;
     a0->mUnk_4c = 0;
-    a0->mUnk_50 = 0;
-    a0->mUnk_54 = 0;
-    a0->mUnk_58 = 0;
+    a0->mItemIconVisible = 0;
+    a0->mPrevItemIconVisible = 0;
+    a0->mItemIconPending = 0;
     a0->mUnk_5c = 0;
     a0->mUnk_60 = 0;
-    a0->mUnk_64 = 1;
-    a0->mUnk_68 = 0;
-    func_02107ebc(&a0->mUnk_6c, 3, 0x17, 0, 0, 0, 1, 2, 2, 0xa, 0xa);
-    func_02107ebc(&a0->mUnk_a8, 1, 0x17, 0, 0, 0, 1, 2, 2, 0xa, 0xa);
+    a0->mBackButtonVisible = 1;
+    a0->mUseAltBackButton = 0;
+    func_02107ebc(&a0->mSubBackButton, 3, 0x17, 0, 0, 0, 1, 2, 2, 0xa, 0xa);
+    func_02107ebc(&a0->mMainBackButton, 1, 0x17, 0, 0, 0, 1, 2, 2, 0xa, 0xa);
     func_02107ebc(&a0->mUnk_e4, 3, 0x1c, 0, 0, 0, 1, 2, 2, 0xa, 0xa);
     func_02107ebc(&a0->mUnk_120, 1, 0x1c, 0, 0, 0, 1, 2, 2, 0xa, 0xa);
     func_02107ebc(&a0->mUnk_15c, 1, 0x1e, 0, 0, 0, 1, 2, 2, 0xa, 0xa);
 }
 
-void func_020f3ca0(struct Unk020f48ecZ *a0) {
-    if (a0->mUnk_00 != 0) {
-        a0->mUnk_64 = 1;
-        a0->mUnk_04 = 1;
-        a0->mUnk_58 = 0;
+void func_020f3ca0(struct KeepState *a0) {
+    if (a0->mEnabled != 0) {
+        a0->mBackButtonVisible = 1;
+        a0->mTouchEnabled = 1;
+        a0->mItemIconPending = 0;
         func_020f434c(a0);
-        func_020f4084(data_02159eb4->mUnk_11158);
+        func_020f4084(data_02159eb4->mMoney);
         func_020f85c8();
-        data_02159eb4->mUnk_5028.mUnk_0c = 1;
-        func_02108378(&a0->mUnk_198, 3, data_02144ce0, 0x17, -0x40, 0, 0x10);
-        func_02108378(&a0->mUnk_1b8, 1, data_02144ce0, 0x17, -0x40, 0, 0x10);
+        data_02159eb4->mKeep.mOtherButtonsHidden = 1;
+        func_02108378(&a0->mSubBackSlide, 3, data_02144ce0, 0x17, -0x40, 0, 0x10);
+        func_02108378(&a0->mMainBackSlide, 1, data_02144ce0, 0x17, -0x40, 0, 0x10);
         func_021083fc(&a0->mUnk_1d8, 3, data_02144ce8, 0x1c, -0x61, 0x36, 0x10);
         func_021083fc(&a0->mUnk_1f8, 1, data_02144ce8, 0x1c, -0x61, 0x36, 0x10);
-        func_021080b8(&a0->mUnk_198);
-        func_021080b8(&a0->mUnk_1b8);
+        func_021080b8(&a0->mSubBackSlide);
+        func_021080b8(&a0->mMainBackSlide);
         func_021080b8(&a0->mUnk_1d8);
         func_021080b8(&a0->mUnk_1f8);
         func_020f335c(0);

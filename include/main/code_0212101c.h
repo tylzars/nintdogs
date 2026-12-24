@@ -4,7 +4,7 @@
 #include "main/code_02120a10.h"
 
 struct Unk0212166c;
-struct Unk02145f98B;
+struct SceneHandlers;
 
 struct Unk0212166c {
     /* 0000 */ s32 mUnk_00;

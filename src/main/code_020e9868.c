@@ -98,7 +98,7 @@ u16 *func_020ea260(s32 a0, s32 a1) {
             break;
         case 0x30015:
             v5 = &data_02159e94->mUnk_104;
-            v6 = func_020ff59c(v5->mUnk_00, v5->mUnk_02)->mUnk_04;
+            v6 = func_020ff59c(v5->mUnk_00, v5->mUnk_02)->mCategory;
             switch (v6) {
                 case 0:
                     v2 = func_020cbbe8(data_02159e30->mUnk_10, 0xfa0, (u16 *) 1);
@@ -161,9 +161,9 @@ s32 func_020ea058(void *a0) {
     v1 = 0;
     if (data_02159e7c->mUnk_00 == 0) {
         v2 = 0;
-        if ((data_02159e94->mUnk_82.mUnk_02 & 1) != 0) {
+        if ((data_02159e94->mUnk_82.mFlags & 1) != 0) {
             v2 = 1;
-        } else if ((u16) (data_0214d5fc.mUnk_02 & 0xcf3) != 0) {
+        } else if ((u16) (gKeyState.mDown & 0xcf3) != 0) {
             v2 = 1;
         }
     } else {
@@ -255,7 +255,7 @@ void func_020e9d88(struct Unk0203b934_108 *a0) {
         a0->mUnk_30 = 0;
         return;
     }
-    v1 = data_02159eb4->mUnk_48bc;
+    v1 = data_02159eb4->mKeepPressDone;
     if (v1 == 1) {
         func_020decd0(a0, 0xa);
         func_020dec04(a0, 0);
@@ -474,8 +474,8 @@ void func_020e99ac(struct Unk0203b934_108 *a0) {
     }
 }
 
-static inline struct Unk02106454X *func_020e9868_inline(struct Unk0215a028 *a0) {
-    return (struct Unk02106454X *) a0->mUnk_c4;
+static inline struct Unk02106454X *func_020e9868_inline(struct Console *a0) {
+    return (struct Unk02106454X *) a0->mSceneWork;
 }
 
 void func_020e9868(struct Unk0203b934_108 *a0) {
@@ -484,7 +484,7 @@ void func_020e9868(struct Unk0203b934_108 *a0) {
     s32 v3;
     s32 v4;
     s32 v5;
-    struct Unk0215a028 *v6;
+    struct Console *v6;
 
     v1 = a0->mUnk_2e;
     v2 = 0;
@@ -502,9 +502,9 @@ void func_020e9868(struct Unk0203b934_108 *a0) {
             }
             v4 = a0->mUnk_30;
             if (v4 >= 0x78) {
-                if ((data_02159e94->mUnk_82.mUnk_02 & 2) != 0) {
+                if ((data_02159e94->mUnk_82.mFlags & 2) != 0) {
                     v2 = 1;
-                } else if ((u16) (data_0214d5fc.mUnk_00 & 0xc0b) != 0) {
+                } else if ((u16) (gKeyState.mPressed & 0xc0b) != 0) {
                     v2 = 1;
                 }
             }
@@ -527,7 +527,7 @@ void func_020e9868(struct Unk0203b934_108 *a0) {
             }
             v5 = 0;
             v6 = data_02159eb4;
-            if (v6->mUnk_b8 == 3) {
+            if (v6->mScene == 3) {
                 v5 = func_020e9868_inline(v6)->mUnk_300;
             }
             if (v5 == 0) {

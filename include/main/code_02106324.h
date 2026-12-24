@@ -20,8 +20,8 @@ void func_021063a0(struct Unk02106454X *a0);
 #include "code_020033f8.h"
 
 struct Unk02106454Y;
-struct Unk02107b64;
-struct Unk02145f98B;
+struct TouchButton;
+struct SceneHandlers;
 
 struct Unk02106454Y {
     /* 0 */ s16 mUnk_00;
@@ -33,17 +33,17 @@ struct Unk02106454X {
     /* 0000 */ s32 mUnk_00;
     /* 0004 */ s32 pad_04[2];
     /* 000c */ s32 mUnk_0c[3];
-    /* 0018 */ struct Unk02107b64 mUnk_18;
-    /* 0054 */ struct Unk02107b64 mUnk_54;
-    /* 0090 */ struct Unk02107b64 mUnk_90;
-    /* 00cc */ struct Unk02107b64 mUnk_cc[3];
-    /* 0180 */ struct Unk02107b64 mUnk_180[3];
-    /* 0234 */ struct Unk02107f2c mUnk_234;
-    /* 0254 */ struct Unk02107f2c mUnk_254;
-    /* 0274 */ struct Unk02107f2c mUnk_274;
-    /* 0294 */ struct Unk02107f2c mUnk_294;
-    /* 02b4 */ struct Unk02107f2c mUnk_2b4;
-    /* 02d4 */ struct Unk02107f2c mUnk_2d4;
+    /* 0018 */ struct TouchButton mUnk_18;
+    /* 0054 */ struct TouchButton mUnk_54;
+    /* 0090 */ struct TouchButton mUnk_90;
+    /* 00cc */ struct TouchButton mUnk_cc[3];
+    /* 0180 */ struct TouchButton mUnk_180[3];
+    /* 0234 */ struct CellSlide mUnk_234;
+    /* 0254 */ struct CellSlide mUnk_254;
+    /* 0274 */ struct CellSlide mUnk_274;
+    /* 0294 */ struct CellSlide mUnk_294;
+    /* 02b4 */ struct CellSlide mUnk_2b4;
+    /* 02d4 */ struct CellSlide mUnk_2d4;
     /* 02f4 */ s32 mUnk_2f4;
     /* 02f8 */ s32 mUnk_2f8;
     /* 02fc */ s32 mUnk_2fc;
@@ -59,6 +59,6 @@ extern u16 data_02146e6c[];
 extern u16 data_02146eb0[];
 extern u16 data_02146ec0[];
 extern u16 data_02146ed0[];
-extern struct Unk02145f98B data_02146ee0;
+extern struct SceneHandlers data_02146ee0;
 
 void func_02106454(struct Unk02106454X *a0);

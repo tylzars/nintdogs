@@ -105,21 +105,21 @@ u16 data_0214487c[2] = {0, 0xffff};
 u16 data_02144888[6] = {0, 1, 2, 3, 4, 0xffff};
 struct Unk021448c8 data_021448c8[5] = {{9, 4, 0x580}, {8, 3, 0x581}, {7, 2, 0x582}, {6, 1, 0x583}, {5, 0, 0x584}};
 
-struct Unk02145f98B data_02144894 = {0,
-                                     '----',
-                                     'Map-',
-                                     (s32(*)()) func_020ef4fc,
-                                     (s32(*)()) func_020ef4f8,
-                                     (s32(*)()) func_020ef4f4,
-                                     (s32(*)()) func_020ef118,
-                                     (s32(*)()) func_020ef114,
-                                     (s32(*)()) func_020ef110,
-                                     (s32(*)()) func_020ef098,
-                                     (s32(*)()) func_020ef060,
-                                     (s32(*)()) func_020ef03c,
-                                     (s32(*)()) func_020eeffc};
+struct SceneHandlers data_02144894 = {0,
+                                      '----',
+                                      'Map-',
+                                      (s32(*)()) func_020ef4fc,
+                                      (s32(*)()) func_020ef4f8,
+                                      (s32(*)()) func_020ef4f4,
+                                      (s32(*)()) func_020ef118,
+                                      (s32(*)()) func_020ef114,
+                                      (s32(*)()) func_020ef110,
+                                      (s32(*)()) func_020ef098,
+                                      (s32(*)()) func_020ef060,
+                                      (s32(*)()) func_020ef03c,
+                                      (s32(*)()) func_020eeffc};
 
-static inline void func_020ef118_inline(struct Unk020efe44 *a0, struct Unk02107b64 *a1) {
+static inline void func_020ef118_inline(struct Unk020efe44 *a0, struct TouchButton *a1) {
     if (a1 != &a0->mUnk_04) {
         func_02107c68(&a0->mUnk_04);
     }
@@ -204,16 +204,16 @@ void func_020ef4f8(void) {}
 
 void func_020ef4f4(void) {}
 
-static inline struct Unk020efe44 *func_020ef498_inline(struct Unk0215a028 *a0) {
-    return (struct Unk020efe44 *) a0->mUnk_c4;
+static inline struct Unk020efe44 *func_020ef498_inline(struct Console *a0) {
+    return (struct Unk020efe44 *) a0->mSceneWork;
 }
 
 void func_020ef498(void) {
-    struct Unk0215a028 *v1;
+    struct Console *v1;
     struct Unk020efe44 *v2;
 
     v1 = data_02159eb4;
-    if (v1->mUnk_b8 != 6) {
+    if (v1->mScene != 6) {
         return;
     }
     v2 = func_020ef498_inline(v1);
@@ -235,16 +235,16 @@ void func_020ef118(struct Unk020efe44 *a0) {
     s16 v3;
 
     v1 = a0;
-    if (data_02159eb4->mUnk_48b8 == 1) {
+    if (data_02159eb4->mKeepPress == 1) {
         func_02107c68(&v1->mUnk_04);
         func_02107c68(&v1->mUnk_40);
         func_02107c68(&v1->mUnk_7c);
         func_02107c68(&v1->mUnk_b8);
         func_02107c68(&v1->mUnk_f4);
-    } else if (data_02159eb4->mUnk_4860 != 0) {
-        if ((data_0214d624.mUnk_02 & 2) != 0) {
-            v2 = func_020ef118_inline2(data_0214d624.mUnk_00);
-            v3 = func_020ef118_inline2(data_0214d624.mUnk_01);
+    } else if (data_02159eb4->mSubTouchEnabled != 0) {
+        if ((gTouchState.mFlags & 2) != 0) {
+            v2 = func_020ef118_inline2(gTouchState.mX);
+            v3 = func_020ef118_inline2(gTouchState.mY);
             switch (func_021027bc(2, v2, v3)) {
                 case 1:
                     if (func_02107e14(&v1->mUnk_04, v2, v3) != 0) {
@@ -298,8 +298,8 @@ void func_020ef110(void) {}
 
 void func_020ef098(struct Unk020efe44 *a0) {
     a0->mUnk_00 = 0;
-    data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_838 = 3;
-    data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 0;
+    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_838 = 3;
+    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_83c = 0;
     func_020ed458(0x2b, "/ht_map_bg_00.NCLR", "/ht_map_bg_00.NCGR", "", "/ht_map_bg_00.NSCR");
     func_020f4b0c();
     func_02003d80(0x10);
@@ -322,7 +322,7 @@ void func_020ef03c(struct Unk020efe44 *a0) {
 void func_020eeffc(struct Unk020efe44 *a0) {
     a0->mUnk_00 = a0->mUnk_00 + 1;
     if (func_02003a34()) {
-        data_02159eb4->mUnk_4868 = 1;
+        data_02159eb4->mLeaveDone = 1;
     }
 }
 

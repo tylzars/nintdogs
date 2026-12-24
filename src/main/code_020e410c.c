@@ -51,13 +51,13 @@ void func_020e4110(struct Unk0203b934_108 *a0) {
                 func_020f89b0();
                 return;
             }
-            if (data_02159eb4->mUnk_48bc == 1) {
+            if (data_02159eb4->mKeepPressDone == 1) {
                 func_020decd0(a0, 4);
                 func_020dec04(a0, 0);
                 func_020f9a28();
                 return;
             }
-            switch (data_02159eb4->mUnk_1d70) {
+            switch (data_02159eb4->mCompeChoice) {
                 case 1:
                     a0->mUnk_2e = 2;
                     a0->mUnk_30 = 0;

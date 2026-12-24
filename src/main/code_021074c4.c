@@ -43,7 +43,7 @@
 
 void func_02107558(struct Unk021076a4 *a0) {
     a0->mUnk_00 = 0;
-    if (data_02159eb4->mUnk_a8 != 3) {
+    if (data_02159eb4->mMode != 3) {
         return;
     }
     func_020fb044(8);
@@ -77,6 +77,6 @@ void func_021074f4(struct Unk021076a4 *a0) {
 void func_021074c4(struct Unk021076a4 *a0) {
     a0->mUnk_00 = a0->mUnk_00 + 1;
     if (a0->mUnk_00 > 0xa) {
-        data_02159eb4->mUnk_4868 = 1;
+        data_02159eb4->mLeaveDone = 1;
     }
 }

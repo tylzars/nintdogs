@@ -11,8 +11,8 @@ struct Unk020cb9f8;
 struct Unk020ecc60;
 struct Unk020ecf08Z;
 struct Unk020ff1b4Y;
-struct Unk0215a028;
-struct Unk02145f98B;
+struct Console;
+struct SceneHandlers;
 
 struct Unk020ecf08Z {
     /* 0 */ u16 mUnk_00[1];

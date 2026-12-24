@@ -8,10 +8,10 @@
 #include "main/code_020ec1ec.h"
 
 struct Unk020ecc78;
-struct Unk02107b64;
+struct TouchButton;
 struct Unk021229f8;
 struct Unk0214bbac;
-struct Unk02145f98B;
+struct SceneHandlers;
 
 struct Unk0214bbac {
     /* 0 */ u8 mUnk_00[6];
@@ -27,7 +27,7 @@ struct Unk021229f8 {
     /* 0018 */ s32 mUnk_18;
     /* 001c */ s32 mUnk_1c;
     /* 0020 */ s32 mUnk_20;
-    /* 0024 */ struct Unk02107b64 mUnk_24;
+    /* 0024 */ struct TouchButton mUnk_24;
     /* 0060 */ s32 mUnk_60;
     /* 0064 */ struct Unk020ecc78 mUnk_64;
     /* 008c */ struct Unk020ecc78 mUnk_8c;
@@ -37,7 +37,7 @@ struct Unk021229f8 {
 };
 
 extern const u8 data_02131a5c[];
-extern struct Unk02145f98B data_0214bbbc;
+extern struct SceneHandlers data_0214bbbc;
 
 void func_021228f4(void);
 void func_02122910(void);

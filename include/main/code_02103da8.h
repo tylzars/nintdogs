@@ -5,12 +5,12 @@
 #include "code_02005e68.h"
 #include "code_020033f8.h"
 
-struct Unk02102c34X;
+struct CellLayer;
 struct Unk02104164;
 struct Unk02104240;
 struct Unk02104720Z;
-struct Unk02107f2c;
-struct Unk02145f98B;
+struct CellSlide;
+struct SceneHandlers;
 
 struct Unk02104240 {
     /* 0 */ s32 mUnk_00;
@@ -21,28 +21,28 @@ struct Unk02104240 {
 struct Unk02104720Z {
     /* 0000 */ s32 mUnk_00;
     /* 0004 */ s32 pad_04[1];
-    /* 0008 */ struct Unk02107b64 mUnk_08;
-    /* 0044 */ struct Unk02107b64 mUnk_44;
-    /* 0080 */ struct Unk02107b64 mUnk_80;
-    /* 00bc */ struct Unk02107f2c mUnk_bc;
-    /* 00dc */ struct Unk02107f2c mUnk_dc;
-    /* 00fc */ struct Unk02107f2c mUnk_fc;
+    /* 0008 */ struct TouchButton mUnk_08;
+    /* 0044 */ struct TouchButton mUnk_44;
+    /* 0080 */ struct TouchButton mUnk_80;
+    /* 00bc */ struct CellSlide mUnk_bc;
+    /* 00dc */ struct CellSlide mUnk_dc;
+    /* 00fc */ struct CellSlide mUnk_fc;
     /* 011c */ u8 pad_11c[0x1b90];
     /* 1cac */ s32 mUnk_1cac;
 };
 
-extern struct Unk02145f98B data_02145a60;
+extern struct SceneHandlers data_02145a60;
 extern u16 data_0214628c[];
 extern u16 data_02146290[];
 extern u16 data_02146294[];
-extern struct Unk02145f98B data_02146298;
+extern struct SceneHandlers data_02146298;
 
-void func_02103da8(struct Unk020ed370 *a0);
-void func_02103f64(struct Unk020ed370 *a0);
+void func_02103da8(struct BgImage *a0);
+void func_02103f64(struct BgImage *a0);
 void func_02103fc8();
 void func_02104024();
 void func_02104164(struct Unk02104164 *a0);
-void func_021041e0(struct Unk02102c34X *a0);
+void func_021041e0(struct CellLayer *a0);
 void func_02104240(struct Unk02104240 *a0);
 void func_021042ac(struct Unk02104240 *a0);
 void func_021042b8(void);

@@ -41,7 +41,7 @@ void func_ov005_0215bac8(struct DogObject *a0, Vec3 *a1, s32 a2) {
     Vec3 b0;
     Vec3 b12;
 
-    if ((data_02159e94->mUnk_82.mUnk_02 & 1) == 0) {
+    if ((data_02159e94->mUnk_82.mFlags & 1) == 0) {
         a0->mCounters.mUnk_1a = a0->mCounters.mUnk_1a + 1;
     } else {
         a0->mCounters.mUnk_1a = 0;
@@ -83,7 +83,7 @@ s32 func_ov005_0215b870(struct DogObject *a0) {
     s32 v14;
 
     func_020dc574(data_0214da80, &a0->mLookTargetPos);
-    if ((data_02159e94->mUnk_82.mUnk_02 & 1) == 0) {
+    if ((data_02159e94->mUnk_82.mFlags & 1) == 0) {
         a0->mCounters.mUnk_1a = a0->mCounters.mUnk_1a + 1;
     } else {
         a0->mCounters.mUnk_1a = 0;

@@ -116,10 +116,10 @@ s32 func_020fbf44(void *a0, struct Unk020fbde0 *a1, void *a2, void *a3, s32 a4) 
     s32 v3;
     LayoutAxis b0;
     s32 v2;
-    struct Unk020fbf44B *v5;
+    struct CellState *v5;
     struct Unk020fbe04B *v4;
     s32 v1;
-    struct Unk020fbf44B *v6;
+    struct CellState *v6;
     LayoutAxis b2;
 
     v6 = a3;
@@ -132,12 +132,12 @@ s32 func_020fbf44(void *a0, struct Unk020fbde0 *a1, void *a2, void *a3, s32 a4) 
             b2 = v4->mUnk_02;
             if (v6 != 0) {
                 v5 = &v6[v2 - 1 - v3];
-                if (v5->mUnk_00 == 0) {
+                if (v5->mVisible == 0) {
                     continue;
                 }
-                b0.mPosition += v5->mUnk_06 + v5->mUnk_0a;
-                b2.mPosition += v5->mUnk_08 + v5->mUnk_0c;
-                v1 += func_020fc0ec(a0, a2, b0, b2, v4->mUnk_04, a4, v5->mUnk_04, 1);
+                b0.mPosition += v5->mOffsetX + v5->mShiftX;
+                b2.mPosition += v5->mOffsetY + v5->mShiftY;
+                v1 += func_020fc0ec(a0, a2, b0, b2, v4->mUnk_04, a4, v5->mPriority, 1);
             } else {
                 v1 += func_020fc0ec(a0, a2, b0, b2, v4->mUnk_04, a4, 0, 1);
             }
@@ -149,7 +149,7 @@ s32 func_020fbf44(void *a0, struct Unk020fbde0 *a1, void *a2, void *a3, s32 a4) 
 s32 func_020fbe04(Unk02085d14 *a0, struct Unk020fbde0 *a1, void *a2, void *a3, s32 a4, s32 a5) {
     s32 v1;
     struct Unk020fbe04B *v2;
-    struct Unk020fbf44B *v3;
+    struct CellState *v3;
     LayoutAxis b0;
     LayoutAxis b2;
 
@@ -160,10 +160,10 @@ s32 func_020fbe04(Unk02085d14 *a0, struct Unk020fbde0 *a1, void *a2, void *a3, s
         b2 = v2[a5].mUnk_02;
         v3 = a3;
         if (v3 != 0) {
-            if (v3->mUnk_00 != 0) {
-                b0.mPosition = v3->mUnk_06 + v3->mUnk_0a;
-                b2.mPosition = v3->mUnk_08 + v3->mUnk_0c;
-                v1 += func_020fc0ec(a0, a2, b0, b2, v2[a5].mUnk_04, a4, v3->mUnk_04, 1);
+            if (v3->mVisible != 0) {
+                b0.mPosition = v3->mOffsetX + v3->mShiftX;
+                b2.mPosition = v3->mOffsetY + v3->mShiftY;
+                v1 += func_020fc0ec(a0, a2, b0, b2, v2[a5].mUnk_04, a4, v3->mPriority, 1);
             }
         } else {
             v1 += func_020fc0ec(a0, a2, b0, b2, v2[a5].mUnk_04, a4, v1, 1);
@@ -172,7 +172,7 @@ s32 func_020fbe04(Unk02085d14 *a0, struct Unk020fbde0 *a1, void *a2, void *a3, s
     return v1;
 }
 
-void func_020fbde0(struct Unk020fbde0 *a0, struct Unk020fbf44B *a1, s32 a2) {
+void func_020fbde0(struct Unk020fbde0 *a0, struct CellState *a1, s32 a2) {
     s32 v2;
     s32 v1;
 
@@ -183,7 +183,7 @@ void func_020fbde0(struct Unk020fbde0 *a0, struct Unk020fbf44B *a1, s32 a2) {
     }
     do {
         v2++;
-        a1->mUnk_00 = a2;
+        a1->mVisible = a2;
         a1++;
     } while (v2 < v1);
 }
@@ -232,11 +232,11 @@ void func_020fbc94(void) {}
 void func_020fbc90(void) {}
 
 void func_020fbc78(void) {
-    data_0215a008->mUnk_198 = 1;
+    data_0215a008->mOpenDone = 1;
 }
 
 void func_020fbc74(void) {}
 
 void func_020fbc5c(void) {
-    data_0215a008->mUnk_19c = 1;
+    data_0215a008->mCloseDone = 1;
 }

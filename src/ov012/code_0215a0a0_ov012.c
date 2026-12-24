@@ -223,10 +223,10 @@ static inline void func_ov012_0215a228_inline3(void) {
     u8 b0[6];
 
     func_ov012_0215a228_inline2();
-    data_ov012_0215a7c0->mUnk_0c = data_0214d624.mUnk_02 & 1 ? 1 : 0;
+    data_ov012_0215a7c0->mUnk_0c = gTouchState.mFlags & 1 ? 1 : 0;
     if (data_ov012_0215a7c0->mUnk_0c != 0) {
-        v1 = data_0214d624.mUnk_01;
-        data_ov012_0215a7c0->mUnk_10 = data_0214d624.mUnk_00;
+        v1 = gTouchState.mY;
+        data_ov012_0215a7c0->mUnk_10 = gTouchState.mX;
         data_ov012_0215a7c0->mUnk_14 = v1;
     }
     OS_GetMacAddress(b0);
@@ -251,7 +251,7 @@ s32 func_ov012_0215a0a0(void) {
     do {
         func_0200412c();
         func_ov012_0215a228_inline3();
-        if (func_02003a00() != 0 && (u16) (data_0214d5fc.mUnk_00 & 8) != 0) {
+        if (func_02003a00() != 0 && (u16) (gKeyState.mPressed & 8) != 0) {
             v1 = 0;
         }
         func_02003fa4();

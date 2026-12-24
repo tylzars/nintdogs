@@ -46,18 +46,18 @@
 #include "vram_transfer_queue.h"
 #include "registers.h"
 
-static inline void func_021024a8_inline(struct Unk020fbf44B *a0, s32 a1) {
+static inline void func_021024a8_inline(struct CellState *a0, s32 a1) {
     s32 v1;
 
     for (v1 = 0; v1 < 0x80; v1++) {
-        a0->mUnk_04 = a1;
+        a0->mPriority = a1;
         a0++;
     }
 }
 
 void func_021024a8(void) {
-    func_021024a8_inline(((struct Unk020fbf44B(*)[0x80]) data_02159eb4->mUnk_283c)[1], 1);
-    func_021024a8_inline(((struct Unk020fbf44B(*)[0x80]) data_02159eb4->mUnk_283c)[0], 1);
-    func_021024a8_inline(((struct Unk020fbf44B(*)[0x80]) data_02159eb4->mUnk_283c)[3], 1);
-    func_021024a8_inline(((struct Unk020fbf44B(*)[0x80]) data_02159eb4->mUnk_283c)[2], 2);
+    func_021024a8_inline(((struct CellState(*)[0x80]) data_02159eb4->mCellStates)[1], 1);
+    func_021024a8_inline(((struct CellState(*)[0x80]) data_02159eb4->mCellStates)[0], 1);
+    func_021024a8_inline(((struct CellState(*)[0x80]) data_02159eb4->mCellStates)[3], 1);
+    func_021024a8_inline(((struct CellState(*)[0x80]) data_02159eb4->mCellStates)[2], 2);
 }

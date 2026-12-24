@@ -98,7 +98,7 @@ void func_02105214(struct Unk02105214 *a0) {
 
 void func_02105160(struct Unk02105214 *a0) {
     s32 v1;
-    struct Unk0215a028 *v2;
+    struct Console *v2;
     s32 v3;
     s32 v4;
     s32 v5;
@@ -106,7 +106,7 @@ void func_02105160(struct Unk02105214 *a0) {
     v1 = func_ov005_02162938();
     if (v1 != 0) {
         v2 = data_02159eb4;
-        v2->mUnk_4858 = 1;
+        v2->mTouchBlocked = 1;
     }
     v3 = a0->mUnk_18;
     func_0210309c(0, 1, -0x10, -0x10, v3, v3, 0, 0x1f, 1);
@@ -139,8 +139,8 @@ void func_02104f2c(struct Unk02105214 *a0) {
     s32 v1;
     s32 v2;
 
-    v1 = func_021027bc(0, data_0214d624.mUnk_00, data_0214d624.mUnk_01);
-    v2 = (data_0214d624.mUnk_02 & 2) != 0;
+    v1 = func_021027bc(0, gTouchState.mX, gTouchState.mY);
+    v2 = (gTouchState.mFlags & 2) != 0;
     a0->mUnk_00 = 0;
     if (v2) {
         switch (v1) {
@@ -193,13 +193,13 @@ void func_02104f2c(struct Unk02105214 *a0) {
 void func_02104f28(void) {}
 
 void func_02104f10(void) {
-    data_0215a008->mUnk_198 = 1;
+    data_0215a008->mOpenDone = 1;
 }
 
 void func_02104f0c(void) {}
 
 void func_02104ef4(void) {
-    data_0215a008->mUnk_19c = 1;
+    data_0215a008->mCloseDone = 1;
 }
 
 s32 func_02104ec4(void) {
@@ -207,50 +207,50 @@ s32 func_02104ec4(void) {
 
     v1 = 0;
     if (func_020fadb0(8) != 0) {
-        v1 = data_0215a008->mUnk_10.mUnk_00;
+        v1 = data_0215a008->mWork.mUnk_00;
     }
     return v1;
 }
 
 void func_02104de0(struct Unk02104de0 *a0) {
-    struct Unk020fc3f4 *v1;
-    struct Unk0210759c *v2;
+    struct Clock3d *v1;
+    struct ClockState *v2;
 
-    v1 = &data_02159eb4->mUnk_1113c;
+    v1 = &data_02159eb4->mClock3d;
     func_0210350c(0, 0);
-    func_02103540(0, v1->mUnk_04);
-    func_0210334c(0, v1->mUnk_08);
-    func_021032f0(0, v1->mUnk_0c);
-    v2 = &data_02159eb4->mUnk_53f4;
-    func_020ecdcc(&a0->mUnk_08, 0, 4, 0xf, 2, v2->mUnk_00.mUnk_00.mUnk_04, 0, 0xc);
-    func_020ecdcc(&a0->mUnk_30, 0, 4, 0x12, 2, v2->mUnk_00.mUnk_00.mUnk_08, 0, 0xc);
+    func_02103540(0, v1->mCellLayout);
+    func_0210334c(0, v1->mImages);
+    func_021032f0(0, v1->mPalette);
+    v2 = &data_02159eb4->mClock;
+    func_020ecdcc(&a0->mUnk_08, 0, 4, 0xf, 2, v2->mNow.mDateHour.mMonth, 0, 0xc);
+    func_020ecdcc(&a0->mUnk_30, 0, 4, 0x12, 2, v2->mNow.mDateHour.mDay, 0, 0xc);
     a0->mUnk_00 = 0;
     a0->mUnk_04 = 1;
 }
 
 void func_02104c8c(struct Unk02104de0 *a0) {
     s32 v1;
-    struct Unk0210759c *v2;
-    struct Unk020fc3f4 *v3;
-    struct Unk0210759c *v4;
+    struct ClockState *v2;
+    struct Clock3d *v3;
+    struct ClockState *v4;
 
     v1 = (reg_GX_POWCNT & 0x8000) >> 0xf == 0;
     if (v1 == 0) {
-        v2 = &data_02159eb4->mUnk_53f4;
-        if (v2->mUnk_28 != 0) {
-            func_020ecc78(&a0->mUnk_08, v2->mUnk_00.mUnk_00.mUnk_04);
-            func_020ecc78(&a0->mUnk_30, v2->mUnk_00.mUnk_00.mUnk_08);
+        v2 = &data_02159eb4->mClock;
+        if (v2->mChanged != 0) {
+            func_020ecc78(&a0->mUnk_08, v2->mNow.mDateHour.mMonth);
+            func_020ecc78(&a0->mUnk_30, v2->mNow.mDateHour.mDay);
         }
         func_020fc27c(0, 1, 2, 0xffff);
         if (a0->mUnk_04 == 1) {
-            v3 = &data_02159eb4->mUnk_1113c;
+            v3 = &data_02159eb4->mClock3d;
             func_0210350c(0, 0);
-            func_02103540(0, v3->mUnk_04);
-            func_0210334c(0, v3->mUnk_08);
-            func_021032f0(0, v3->mUnk_0c);
-            v4 = &data_02159eb4->mUnk_53f4;
-            func_020ecdcc(&a0->mUnk_08, 0, 4, 0xf, 2, v4->mUnk_00.mUnk_00.mUnk_04, 0, 0xc);
-            func_020ecdcc(&a0->mUnk_30, 0, 4, 0x12, 2, v4->mUnk_00.mUnk_00.mUnk_08, 0, 0xc);
+            func_02103540(0, v3->mCellLayout);
+            func_0210334c(0, v3->mImages);
+            func_021032f0(0, v3->mPalette);
+            v4 = &data_02159eb4->mClock;
+            func_020ecdcc(&a0->mUnk_08, 0, 4, 0xf, 2, v4->mNow.mDateHour.mMonth, 0, 0xc);
+            func_020ecdcc(&a0->mUnk_30, 0, 4, 0x12, 2, v4->mNow.mDateHour.mDay, 0, 0xc);
         }
     }
     a0->mUnk_04 = v1;
@@ -307,7 +307,7 @@ void func_02104ab8(void) {
 }
 
 void func_02104aa0(void) {
-    data_0215a008->mUnk_198 = 1;
+    data_0215a008->mOpenDone = 1;
 }
 
 void func_02104a9c(void) {}
@@ -325,5 +325,5 @@ void func_021049f0(void) {
         v1++;
     } while (v1 < 0xa);
     func_02102c14(0, 0xe, 0);
-    data_0215a008->mUnk_19c = 1;
+    data_0215a008->mCloseDone = 1;
 }

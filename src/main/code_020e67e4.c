@@ -175,7 +175,7 @@ void func_020e67e4(struct Unk020e67e4 *a0) {
             }
             return;
         case 0x802:
-            if (data_0215a008->mUnk_00 != 9) {
+            if (data_0215a008->mPanelId != 9) {
                 return;
             }
             a0->mUnk_04 = 0x803;

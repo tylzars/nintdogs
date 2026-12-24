@@ -16,7 +16,7 @@
 
 struct Unk020fbde0;
 struct RectTable;
-struct Unk020fbf44B;
+struct CellState;
 struct Unk02116be0;
 struct ItemObject;
 struct Unkov006_02162ef8C;
@@ -73,7 +73,7 @@ struct Unk02116be0 {
     /* 098 */ struct Unkov006_02162ef8C *mUnk_98;
     /* 09c */ struct Unkov006_02162ef8C *mUnk_9c;
     /* 0a0 */ struct Unkov006_02162ef8C *mUnk_a0;
-    /* 0a4 */ struct Unk020fbf44B mUnk_a4[11];
+    /* 0a4 */ struct CellState mUnk_a4[11];
     /* 154 */ s32 mUnk_154;
 };
 

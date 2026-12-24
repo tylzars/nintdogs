@@ -402,7 +402,7 @@ struct Unk020dc008 *func_020e44d8(struct Unk0207d42cB **a0, void *a1) {
 
 void func_020e42f4(struct Unk0203b934_108 *a0) {
     s32 v1;
-    struct Unk0215a028 *v2;
+    struct Console *v2;
     s32 v3;
 
     v1 = a0->mUnk_2e;
@@ -426,13 +426,13 @@ void func_020e42f4(struct Unk0203b934_108 *a0) {
                 return;
             }
             v2 = data_02159eb4;
-            if (v2->mUnk_48bc == 1) {
+            if (v2->mKeepPressDone == 1) {
                 func_020decd0(a0, 4);
                 func_020dec04(a0, 0);
                 func_020f9a28();
                 return;
             }
-            v3 = v2->mUnk_48c4;
+            v3 = v2->mMapChoice;
             switch (v3) {
                 case 1:
                     if (func_020ced04() == 0) {

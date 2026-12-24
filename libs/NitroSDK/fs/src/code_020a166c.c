@@ -16,14 +16,14 @@
 void func_020a16b4(void) {}
 
 void func_020a166c(void) {
-    struct Unk0215a028 *v1;
+    struct Console *v1;
 
     v1 = data_02159eb4;
-    if (v1->mUnk_b4 == 0x1d) {
-        if (v1->mUnk_11160 == 0) {
-            v1->mUnk_4868 = 1;
+    if (v1->mNextScene == 0x1d) {
+        if (v1->mFadeLevel == 0) {
+            v1->mLeaveDone = 1;
         }
         return;
     }
-    v1->mUnk_4868 = 1;
+    v1->mLeaveDone = 1;
 }

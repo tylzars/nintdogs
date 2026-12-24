@@ -119,7 +119,7 @@ void func_021086a4(struct Unk021086a4Z *a0) {
 }
 
 void func_0210867c(void) {
-    data_02159eb4->mUnk_1d0c.mUnk_10 = 0x11;
+    data_02159eb4->mScriptData.mUnk_10 = 0x11;
     func_020f8b70(1);
 }
 
@@ -171,7 +171,7 @@ void func_0210850c(void) {}
 void func_02108508(void) {}
 
 void func_021084f0(void) {
-    data_0215a008->mUnk_198 = 1;
+    data_0215a008->mOpenDone = 1;
 }
 
 void func_021084c8(struct Unk021086a4Z *a0) {
@@ -186,5 +186,5 @@ void func_02108470(struct Unk021086a4Z *a0) {
         return;
     }
     func_020ed280(0, 4, 0);
-    data_0215a008->mUnk_19c = 1;
+    data_0215a008->mCloseDone = 1;
 }

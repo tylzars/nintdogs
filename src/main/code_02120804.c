@@ -59,19 +59,19 @@
 #include "main/code_020ec1ec.h"
 #include "main/code_02121014.h"
 
-struct Unk02145f98B data_0214b8d8 = {0,
-                                     'rthD',
-                                     'OpBi',
-                                     (s32(*)()) func_0212101c,
-                                     (s32(*)()) func_02121018,
-                                     (s32(*)()) func_02121014,
-                                     (s32(*)()) func_02120a10,
-                                     (s32(*)()) func_02120888,
-                                     (s32(*)()) func_02120884,
-                                     (s32(*)()) func_02120874,
-                                     (s32(*)()) func_02120848,
-                                     (s32(*)()) func_02120844,
-                                     (s32(*)()) func_02120804};
+struct SceneHandlers data_0214b8d8 = {0,
+                                      'rthD',
+                                      'OpBi',
+                                      (s32(*)()) func_0212101c,
+                                      (s32(*)()) func_02121018,
+                                      (s32(*)()) func_02121014,
+                                      (s32(*)()) func_02120a10,
+                                      (s32(*)()) func_02120888,
+                                      (s32(*)()) func_02120884,
+                                      (s32(*)()) func_02120874,
+                                      (s32(*)()) func_02120848,
+                                      (s32(*)()) func_02120844,
+                                      (s32(*)()) func_02120804};
 
 static inline void func_02120888_inline3(s32 a0, s32 a1, s32 a2, s32 a3) {
     reg_G2S_DB_WIN1H = (u16) (((a0 << 8) & 0xff00) | (a2 & 0xff));
@@ -92,7 +92,7 @@ void func_02120888(struct Unk02120a10 *a0) {
     s32 v2;
     s32 v3;
 
-    if (data_02159eb4->mUnk_ac == 1) {
+    if (data_02159eb4->mState == 1) {
         reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0x1200;
     } else {
         reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT | 0x1200;
@@ -134,5 +134,5 @@ void func_02120804(struct Unk02120a10 *a0) {
     if (a0->mUnk_64 == 0) {
         func_020cf134(&a0->mUnk_b8);
     }
-    data_02159eb4->mUnk_4868 = 1;
+    data_02159eb4->mLeaveDone = 1;
 }

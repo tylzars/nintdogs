@@ -50,18 +50,18 @@
 struct Unk02145210 data_02145210[8] = {{1, 0}, {1, 1}, {1, 2}, {1, 3}, {1, 4}, {0, 0}, {0, 1}, {0, 2}};
 
 s32 func_020fc51c(void) {
-    return data_02145210[data_02159eb4->mUnk_1113c.mUnk_00].mUnk_00;
+    return data_02145210[data_02159eb4->mClock3d.mClockId].mUnk_00;
 }
 
-s32 func_020fc3f4(struct Unk020fc3f4 *a0, struct Unk0207d42cB **a1, s32 a2) {
+s32 func_020fc3f4(struct Clock3d *a0, struct Unk0207d42cB **a1, s32 a2) {
     s32 v1;
     FSArchive *v2;
     char b0[64];
     char b64[64];
     char b128[68];
 
-    a0->mUnk_00 = a2;
-    v1 = data_02159eb4->mUnk_1113c.mUnk_00;
+    a0->mClockId = a2;
+    v1 = data_02159eb4->mClock3d.mClockId;
     if (data_02145210[v1].mUnk_00 != 0) {
         snprintf(b0, 0x40, "clock3D_a%02d", data_02145210[v1].mUnk_04);
     } else {
@@ -70,10 +70,10 @@ s32 func_020fc3f4(struct Unk020fc3f4 *a0, struct Unk0207d42cB **a1, s32 a2) {
     func_020ff29c(b64, 0x40, b0);
     v2 = func_020c78f4(a1, "ogC", b64);
     snprintf(b128, 0x40, "ogC:%s.bncl", b0);
-    a0->mUnk_04 = ArchiveFileGetAddress(b128);
+    a0->mCellLayout = ArchiveFileGetAddress(b128);
     snprintf(b128, 0x40, "ogC:%s.nce.bncd", b0);
-    a0->mUnk_08 = ArchiveFileGetAddress(b128);
+    a0->mImages = ArchiveFileGetAddress(b128);
     snprintf(b128, 0x40, "ogC:%s.NCLR", b0);
-    a0->mUnk_0c = ArchiveFileGetAddress(b128);
+    a0->mPalette = ArchiveFileGetAddress(b128);
     return ArchiveUnload(v2);
 }

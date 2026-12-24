@@ -56,19 +56,19 @@ u16 data_02146e58[2] = {0x11, 0xffff};
 u16 data_02146e60[2] = {0, 0xffff};
 u16 data_02146e64[4] = {9, 0xa, 0xffff, 0};
 u16 *data_02146e8c[3] = {data_02146e60, data_02146e5c, data_02146e54};
-struct Unk02145f98B data_02146ee0 = {0,
-                                     '@@@@',
-                                     'Home',
-                                     (s32(*)()) func_02106454,
-                                     (s32(*)()) func_0210625c,
-                                     (s32(*)()) func_02106218,
-                                     (s32(*)()) func_02105c24,
-                                     (s32(*)()) func_02105ac0,
-                                     (s32(*)()) func_02105abc,
-                                     (s32(*)()) func_0210581c,
-                                     (s32(*)()) func_021056b0,
-                                     (s32(*)()) func_021055c8,
-                                     (s32(*)()) func_02105578};
+struct SceneHandlers data_02146ee0 = {0,
+                                      '@@@@',
+                                      'Home',
+                                      (s32(*)()) func_02106454,
+                                      (s32(*)()) func_0210625c,
+                                      (s32(*)()) func_02106218,
+                                      (s32(*)()) func_02105c24,
+                                      (s32(*)()) func_02105ac0,
+                                      (s32(*)()) func_02105abc,
+                                      (s32(*)()) func_0210581c,
+                                      (s32(*)()) func_021056b0,
+                                      (s32(*)()) func_021055c8,
+                                      (s32(*)()) func_02105578};
 u16 data_02146e6c[4] = {0x10, 0xf, 0xffff, 0};
 u16 data_02146eb0[8] = {4, 0x15, 7, 0x18, 0x1b, 0xd, 1, 0xffff};
 u16 data_02146ec0[8] = {5, 0x16, 8, 0x19, 0x1c, 0xe, 2, 0xffff};
@@ -85,7 +85,7 @@ void func_02106454(struct Unk02106454X *a0) {
     void *v4;
     NNSG2dBinaryFileHeader *v5;
     NNSG2dBinaryFileHeader *v6;
-    struct Unk0215a028 *v7;
+    struct Console *v7;
     s32 v8;
     s32 *v9;
     s32 v10;
@@ -107,14 +107,14 @@ void func_02106454(struct Unk02106454X *a0) {
     s32 v28;
     s32 v29;
     s32 v30;
-    struct Unk02107b64 *v27;
+    struct TouchButton *v27;
     void *v31;
     struct Unk020cf098 *v32;
     s32 v33;
 
     v1 = &a0->mUnk_1cb8;
     func_020ff1b4(0x1b);
-    if (data_02159eb4->mUnk_a8 == 3) {
+    if (data_02159eb4->mMode == 3) {
         func_020ff1b4(0x1a);
     }
     v2 = func_020ff0dc(0x1b, "/home.bnbl");
@@ -128,12 +128,12 @@ void func_02106454(struct Unk02106454X *a0) {
     func_021032f0(2, v5);
     func_021034d8(2, v6);
     v7 = data_02159eb4;
-    if (v7->mUnk_bc == 0x22) {
-        v7->mUnk_54e8.mUnk_6b18.mUnk_838 = 5;
-        data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 1;
+    if (v7->mPrevScene == 0x22) {
+        v7->mTextBoxPool.mUnk_6b18.mUnk_838 = 5;
+        data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
     } else {
-        v7->mUnk_54e8.mUnk_6b18.mUnk_838 = 1;
-        data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 1;
+        v7->mTextBoxPool.mUnk_6b18.mUnk_838 = 1;
+        data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
     }
     func_020ed458(0x1b, "/fs_home_bg.NCLR", "/fs_home_bg.NCGR", "", "/fs_home_bg.NSCR");
     func_02102608(2, 2);
@@ -190,10 +190,10 @@ void func_02106454(struct Unk02106454X *a0) {
     func_021083fc(&a0->mUnk_294, 2, data_02146e6c, 0xf, -0x2d, 0x12, 0x10);
     func_021083fc(&a0->mUnk_2b4, 2, data_02146e58, 0x11, -0x2d, 0x39, 0x10);
     func_021083fc(&a0->mUnk_2d4, 2, data_02146e64, 9, -0x1a, 0x59, 0x10);
-    a0->mUnk_294.mUnk_10 = 0;
-    a0->mUnk_2b4.mUnk_10 = 0;
+    a0->mUnk_294.mDelayFrameCount = 0;
+    a0->mUnk_2b4.mDelayFrameCount = 0;
     func_020f9640(0);
-    a0->mUnk_2d4.mUnk_10 = 0;
+    a0->mUnk_2d4.mDelayFrameCount = 0;
     func_02108154(&a0->mUnk_234);
     func_02108154(&a0->mUnk_254);
     func_02108154(&a0->mUnk_274);
@@ -231,7 +231,7 @@ void func_02106454(struct Unk02106454X *a0) {
     } while (v26 < 3);
     func_020f9aec();
     func_020f85c8();
-    if (data_02159eb4->mUnk_a8 != 0) {
+    if (data_02159eb4->mMode != 0) {
         return;
     }
     v33 = v1->mUnk_00;
@@ -240,19 +240,19 @@ void func_02106454(struct Unk02106454X *a0) {
             return;
         case 0:
             func_02107b64(&a0->mUnk_18, 0);
-            data_02159eb4->mUnk_5028.mUnk_0c = 1;
+            data_02159eb4->mKeep.mOtherButtonsHidden = 1;
             func_02102c14(2, 0x11, 0);
             func_02107b64(&a0->mUnk_54, 0);
             return;
         case 1:
             func_02107b64(&a0->mUnk_18, 1);
-            data_02159eb4->mUnk_5028.mUnk_0c = 1;
+            data_02159eb4->mKeep.mOtherButtonsHidden = 1;
             func_02102c14(2, 0x11, 0);
             func_02107b64(&a0->mUnk_54, 0);
             return;
         case 2:
             func_02107b64(&a0->mUnk_18, 1);
-            data_02159eb4->mUnk_5028.mUnk_0c = 0;
+            data_02159eb4->mKeep.mOtherButtonsHidden = 0;
             func_02102c14(2, 0x11, 1);
             func_02107b64(&a0->mUnk_54, 1);
             return;

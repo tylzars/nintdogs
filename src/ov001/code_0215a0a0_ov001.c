@@ -114,10 +114,10 @@ void func_ov001_0215a660(void) {
     }
     func_ov001_0215a99c();
     func_ov001_0215a740();
-    func_ov001_0215a660_inline(data_02159eb4->mUnk_1de4);
-    func_ov001_0215a660_inline(data_02159eb4->mUnk_1de8);
+    func_ov001_0215a660_inline(data_02159eb4->mMainOamBuffer);
+    func_ov001_0215a660_inline(data_02159eb4->mSubOamBuffer);
     v6 = data_ov001_0215c540;
-    func_020fbf44(v6->mUnk_c164, v6->mUnk_c160, data_02159eb4->mUnk_1de8, v6->mUnk_c034, 0);
+    func_020fbf44(v6->mUnk_c164, v6->mUnk_c160, data_02159eb4->mSubOamBuffer, v6->mUnk_c034, 0);
 }
 
 void func_ov001_0215a448(void) {
@@ -150,8 +150,8 @@ void func_ov001_0215a448(void) {
     }
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 8, 4, data_ov001_0215c540->mUnk_c13c >> 12,
                        16 - (data_ov001_0215c540->mUnk_c13c >> 12));
-    GX_LoadOAM(data_02159eb4->mUnk_1de4->mUnk_04, 0, data_02159eb4->mUnk_1de4->mUnk_00 << 3);
-    GXS_LoadOAM(data_02159eb4->mUnk_1de8->mUnk_04, 0, data_02159eb4->mUnk_1de8->mUnk_00 << 3);
+    GX_LoadOAM(data_02159eb4->mMainOamBuffer->mUnk_04, 0, data_02159eb4->mMainOamBuffer->mUnk_00 << 3);
+    GXS_LoadOAM(data_02159eb4->mSubOamBuffer->mUnk_04, 0, data_02159eb4->mSubOamBuffer->mUnk_00 << 3);
 }
 
 s32 func_ov001_0215a434(void) {

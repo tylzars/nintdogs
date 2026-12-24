@@ -36,13 +36,13 @@
 #include "code_02080b4c.h"
 #include "main/data_02131ad8.h"
 
-const struct Unk02131b24 data_02131b24[3] = {
+const struct Unk02131b24 gItemPickTotals[3] = {
     {{0x163, 0x181, 0x203, 0x1b8, 0x9c9, 0xa78}},
     {{0xfa, 0x118, 0x18b, 0x14f, 0x834, 0x8b6}},
     {{0x91, 0xaf, 0x113, 0xe6, 0x69f, 0x6f4}},
 };
 
-const struct Unk02131b48 data_02131b48[227] = {
+const struct ItemPickEntry gItemPickEntries[227] = {
     {0, 0x08, {0, 0, 0, 0, 1, 2}},       {0, 0x14, {0, 0, 0, 0, 1, 2}},       {0, 0x1b, {0, 0, 0, 0, 1, 2}},
     {0, 0x17, {0, 0, 0, 0, 1, 2}},       {0, 0x0d, {0, 0, 0, 0, 1, 2}},       {0, 0x0e, {12, 12, 12, 12, 3, 4}},
     {0, 0x11, {12, 12, 12, 12, 6, 7}},   {0, 0x12, {12, 12, 12, 12, 9, 10}},  {0, 0x0f, {12, 2, 1, 12, 0, 1}},

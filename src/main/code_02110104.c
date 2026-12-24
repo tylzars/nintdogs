@@ -101,7 +101,7 @@ void func_02110104(struct ItemObject *a0) {
                           a0->mMotion.mRotation.mRows[2].z);
     v9 = v1->mUnk_00 + 1;
     v1->mUnk_00 = v9 % 0xffff;
-    if ((u16) (data_0214d5fc.mUnk_02 & 1) != 0) {
+    if ((u16) (gKeyState.mDown & 1) != 0) {
         v10 = v1->mUnk_04;
         if (v10 < 0x3c) {
             v1->mUnk_04 = v10 + 1;
@@ -126,7 +126,7 @@ void func_02110104(struct ItemObject *a0) {
     if (v15 > 0x29) {
         v15 = 0x29;
     }
-    v16 = data_0214d5fc.mUnk_02;
+    v16 = gKeyState.mDown;
     if ((u16) (v16 & 0x40) != 0) {
         v17 = &b48;
         func_01ff832c(-v15, &b36, v17, v17);
@@ -136,7 +136,7 @@ void func_02110104(struct ItemObject *a0) {
             b48.y = v18 + 0x14;
         }
     }
-    if ((u16) (data_0214d5fc.mUnk_02 & 0x80) != 0) {
+    if ((u16) (gKeyState.mDown & 0x80) != 0) {
         v19 = &b48;
         func_01ff832c(v15, &b36, v19, v19);
     } else {
@@ -153,11 +153,11 @@ void func_02110104(struct ItemObject *a0) {
         b48.y = v23;
         b48.z = v22;
     }
-    if ((u16) (data_0214d5fc.mUnk_02 & 0x10) != 0) {
+    if ((u16) (gKeyState.mDown & 0x10) != 0) {
         v24 = &b48;
         func_01ff832c(-v15 << 1, &b24, v24, v24);
     }
-    if ((u16) (data_0214d5fc.mUnk_02 & 0x20) != 0) {
+    if ((u16) (gKeyState.mDown & 0x20) != 0) {
         v25 = &b48;
         func_01ff832c(v15 << 1, &b24, v25, v25);
     }

@@ -192,27 +192,27 @@ void func_020a0e0c(struct Unk0209fea8 *a0) {
         func_02102c14(2, (u16) a0->mUnk_04.mUnk_00, 0);
         func_02102c14(2, (u16) (a0->mUnk_04.mUnk_00 + 2), 1);
     }
-    if (data_02159eb4->mUnk_4860 == 0) {
+    if (data_02159eb4->mSubTouchEnabled == 0) {
         return;
     }
-    v2 = data_0214d624.mUnk_00;
-    v3 = data_0214d624.mUnk_01;
+    v2 = gTouchState.mX;
+    v3 = gTouchState.mY;
     v4 = func_021027bc(2, v2, v3);
     v5 = a0->mUnk_04.mUnk_04;
     v6 = 1;
-    if (v5 + 1 != v4 && (u16) (data_0214d5fc.mUnk_02 & 0x40) == 0) {
+    if (v5 + 1 != v4 && (u16) (gKeyState.mDown & 0x40) == 0) {
         v6 = 0;
     }
     v7 = 1;
-    if (v5 != v4 && (u16) (data_0214d5fc.mUnk_02 & 0x80) == 0) {
+    if (v5 != v4 && (u16) (gKeyState.mDown & 0x80) == 0) {
         v7 = 0;
     }
     v8 = 0;
-    if (v6 != 0 && ((data_0214d624.mUnk_02 & 2) != 0 || (u16) (data_0214d5fc.mUnk_00 & 0x40) != 0)) {
+    if (v6 != 0 && ((gTouchState.mFlags & 2) != 0 || (u16) (gKeyState.mPressed & 0x40) != 0)) {
         v8 = 1;
     }
     v9 = 0;
-    if (v7 != 0 && ((data_0214d624.mUnk_02 & 2) != 0 || (u16) (data_0214d5fc.mUnk_00 & 0x80) != 0)) {
+    if (v7 != 0 && ((gTouchState.mFlags & 2) != 0 || (u16) (gKeyState.mPressed & 0x80) != 0)) {
         v9 = 1;
     }
     if ((v6 != 0 && a0->mUnk_64 != 0) || v8 != 0) {
@@ -242,7 +242,7 @@ void func_020a0e0c(struct Unk0209fea8 *a0) {
             func_0208ff8c(0x1f);
         }
     } else {
-        if (v5 + 2 == v4 && (data_0214d624.mUnk_02 & 2) != 0) {
+        if (v5 + 2 == v4 && (gTouchState.mFlags & 2) != 0) {
             v10 = a0->mUnk_04.mUnk_00 + 7;
             v11 = func_02102ff0(2, v10) + 1;
             v12 = v11 + (v11 >> 0x1f);

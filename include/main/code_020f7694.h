@@ -20,7 +20,7 @@ struct Unk020f7ba4Y {
     /* 4cc8 */ u8 mUnk_4cc8[0x4];
 };
 
-extern struct Unk02145f98B data_02144df8;
+extern struct SceneHandlers data_02144df8;
 
 s32 func_020f7694(s32 a0, s32 a1);
 s32 func_020f7b14(void);

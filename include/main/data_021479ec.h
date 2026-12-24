@@ -233,4 +233,4 @@ extern char data_02148268[];
 extern char data_0214827c[];
 extern char data_02148290[];
 extern char data_021482a4[];
-extern struct Unk021482b8B data_021482b8[];
+extern struct ItemEntry data_021482b8[];

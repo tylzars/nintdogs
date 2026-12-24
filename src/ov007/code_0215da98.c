@@ -178,7 +178,7 @@ s32 func_ov007_0215da98(void) {
     struct Unkov007_0215e8d4B *v25;
     struct Unkov007_0215e8d4B *v26;
     struct Unkov007_0215e8d4B *v27;
-    struct Unk020fbf44B b8 = {1, 1, 0, 0, 0};
+    struct CellState b8 = {1, 1, 0, 0, 0};
 
     v1 = data_ov007_0215e8d4;
     v1->mUnk_00 = v1->mUnk_00 + 1;
@@ -187,18 +187,18 @@ s32 func_ov007_0215da98(void) {
         v2->mUnk_00 = 0;
     }
     v3 = data_ov007_0215e8d4;
-    b8.mUnk_06 = v3->mUnk_10;
-    b8.mUnk_08 = v3->mUnk_12;
+    b8.mOffsetX = v3->mUnk_10;
+    b8.mOffsetY = v3->mUnk_12;
     func_020fbe04(v3->mUnk_60, v3->mUnk_64, func_ov007_0215d6cc(), &b8, 0, 0);
     v4 = data_ov007_0215e8d4;
-    b8.mUnk_06 = v4->mUnk_14;
-    b8.mUnk_08 = v4->mUnk_16;
+    b8.mOffsetX = v4->mUnk_14;
+    b8.mOffsetY = v4->mUnk_16;
     v5 = v4->mUnk_00;
     v6 = v5 / 9;
     func_020fbe04(v4->mUnk_60, v4->mUnk_64, func_ov007_0215d6cc(), &b8, 0, v6 % 3 + 2);
     v7 = data_ov007_0215e8d4;
-    b8.mUnk_06 = v7->mUnk_18;
-    b8.mUnk_08 = v7->mUnk_1a;
+    b8.mOffsetX = v7->mUnk_18;
+    b8.mOffsetY = v7->mUnk_1a;
     func_020fbe04(v7->mUnk_60, v7->mUnk_64, func_ov007_0215d6cc(), &b8, 0, 1);
     v8 = data_ov007_0215e8d4;
     if (v8->mUnk_08 < func_020ce66c()) {
@@ -216,9 +216,9 @@ s32 func_ov007_0215da98(void) {
     for (v9 = 0, v12 = 0; v9 < 8; v9++) {
         v14 = data_ov007_0215e8d4;
         v15 = v13;
-        b8.mUnk_06 = v14->mUnk_1c[v9].mUnk_00;
+        b8.mOffsetX = v14->mUnk_1c[v9].mUnk_00;
         v16 = v13 % 0xa;
-        b8.mUnk_08 = v14->mUnk_1c[v9].mUnk_02;
+        b8.mOffsetY = v14->mUnk_1c[v9].mUnk_02;
         v13 = v15 / 0xa;
         if (v9 < 7) {
             func_020fbe04(v14->mUnk_60, v14->mUnk_64, func_ov007_0215d6cc(), &b8, v12, v16 + 0x15);
@@ -237,17 +237,17 @@ s32 func_ov007_0215da98(void) {
     for (v9 = 0, v20 = 0; v9 < 8; v9++) {
         v22 = data_ov007_0215e8d4;
         v23 = v21;
-        b8.mUnk_06 = v22->mUnk_3c[v9].mUnk_00;
+        b8.mOffsetX = v22->mUnk_3c[v9].mUnk_00;
         v24 = v21 % 0xa;
-        b8.mUnk_08 = v22->mUnk_3c[v9].mUnk_02;
+        b8.mOffsetY = v22->mUnk_3c[v9].mUnk_02;
         v21 = v23 / 0xa;
         if (v9 < 7) {
             func_020fbe04(v22->mUnk_60, v22->mUnk_64, func_ov007_0215d6cc(), &b8, v20, v24 + 0x15);
         }
     }
     v25 = data_ov007_0215e8d4;
-    b8.mUnk_06 = v25->mUnk_5c;
-    b8.mUnk_08 = v25->mUnk_5e;
+    b8.mOffsetX = v25->mUnk_5c;
+    b8.mOffsetY = v25->mUnk_5e;
     if (func_020cece0() == 0) {
         v26 = data_ov007_0215e8d4;
         return func_020fbe04(v26->mUnk_60, v26->mUnk_64, func_ov007_0215d6cc(), &b8, 0, 0x1f);

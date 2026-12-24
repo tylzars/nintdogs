@@ -84,7 +84,7 @@ void func_02003250(struct Unk02003250Z *a0) {
     v3 = v1;
     do {
         func_02006350();
-        v4 = data_0214d5fc.mUnk_00;
+        v4 = gKeyState.mPressed;
         if ((u16) (v4 & 0xff3) != 0) {
             v5 = data_02124d10[v2];
             if (v5 == (u16) (v4 & v5)) {

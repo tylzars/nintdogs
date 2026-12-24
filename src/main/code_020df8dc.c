@@ -238,16 +238,16 @@ void func_020e004c(struct Unk0203b934_108 *a0, s32 a1) {
 }
 
 void func_020dff0c(struct Unk0203b934_108 *a0) {
-    struct Unk0215a028 *v1;
+    struct Console *v1;
     s32 v2;
     s32 v3;
     s16 v4;
     s32 v5;
 
     v1 = data_02159eb4;
-    v2 = v1->mUnk_48b4;
-    v3 = v1->mUnk_48b6;
-    v4 = v1->mUnk_486c;
+    v2 = v1->mItemKind;
+    v3 = v1->mItemId;
+    v4 = v1->mActionRequested;
     if (v4 == 0) {
         return;
     }
@@ -312,7 +312,7 @@ void func_020dfe10(struct Unk0203b934_108 *a0) {
             return;
         case 1:
             v2 = 0;
-            if (data_02159eb4->mUnk_b8 != 0xc) {
+            if (data_02159eb4->mScene != 0xc) {
                 v2 = func_020dc9d0(a0);
             }
             if (v2 != 0) {
@@ -323,7 +323,7 @@ void func_020dfe10(struct Unk0203b934_108 *a0) {
                     return;
                 }
                 a0->mUnk_2a = 0;
-                data_02159eb4->mUnk_486c = 0;
+                data_02159eb4->mActionRequested = 0;
                 func_020f01e8();
                 return;
             }
@@ -347,17 +347,17 @@ void func_020dfe10(struct Unk0203b934_108 *a0) {
 }
 
 void func_020dfbf0(struct Unk0203b934_108 *a0) {
-    struct Unk0215a028 *v1;
+    struct Console *v1;
     s32 v2;
 
     v1 = data_02159eb4;
-    if (v1->mUnk_48bc == 1) {
+    if (v1->mKeepPressDone == 1) {
         func_020decd0(a0, 2);
         func_020dec04(a0, 0);
         func_020f9a28();
         return;
     }
-    v2 = v1->mUnk_48c0;
+    v2 = v1->mMainMenuChoice;
     switch (v2) {
         case 1:
             if (func_020dcaec() != 0) {

@@ -27,7 +27,7 @@ s32 func_ov010_0215a0a0(void) {
     do {
         func_0200412c();
         func_ov010_0215a190();
-        if (func_02003a00() != 0 && (u16) (data_0214d5fc.mUnk_00 & 8) != 0) {
+        if (func_02003a00() != 0 && (u16) (gKeyState.mPressed & 8) != 0) {
             v1 = 0;
         }
         func_02003fa4();

@@ -214,7 +214,7 @@ void func_ov003_021877e0(struct DogObject *a0, s32 a1) {
             func_0203e5ac(a0, 2, 0xd);
             a0->mUnk_468 = 0x5a;
             v2 = 0;
-        } else if ((data_02159e94->mUnk_82.mUnk_02 & 1) == 0) {
+        } else if ((data_02159e94->mUnk_82.mFlags & 1) == 0) {
             v2 = 1;
         }
     }

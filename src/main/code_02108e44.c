@@ -46,6 +46,6 @@
 void func_02108e44(struct Unk021091d4 *a0) {
     a0->mUnk_00 = a0->mUnk_00 + 1;
     if (a0->mUnk_00 >= 0x10) {
-        data_0215a008->mUnk_19c = 1;
+        data_0215a008->mCloseDone = 1;
     }
 }

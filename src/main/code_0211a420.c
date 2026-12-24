@@ -37,17 +37,17 @@
 #include "code_02080ba4.h"
 #include "code_02080b4c.h"
 
-struct Unk0215a07c *data_0215a07c = NULL;
+struct ItemView3d *data_0215a07c = NULL;
 
 void func_0211ade8(void) {
-    if (data_02159eb4->mUnk_bc != 5) {
+    if (data_02159eb4->mPrevScene != 5) {
         return;
     }
     func_02003d80(0x14);
 }
 
 void func_0211ad94(void) {
-    if (data_02159eb4->mUnk_bc == 5) {
+    if (data_02159eb4->mPrevScene == 5) {
         if (func_020039c8() != 0) {
             return;
         }
@@ -64,10 +64,10 @@ void func_0211ad1c(struct Unk0211ae3c *a0) {
         if (!func_02003a34()) {
             return;
         }
-        data_02159eb4->mUnk_4868 = 1;
+        data_02159eb4->mLeaveDone = 1;
         return;
     }
-    data_02159eb4->mUnk_4868 = 1;
+    data_02159eb4->mLeaveDone = 1;
 }
 
 s32 func_0211ad00(void) {
@@ -81,65 +81,65 @@ s32 func_0211ad00(void) {
     return v1;
 }
 
-struct Unk0215a07c *func_0211ac68(struct Unk0207d42cB **a0, struct Unk02159e2c *a1) {
-    struct Unk0215a07c *v1;
+struct ItemView3d *func_0211ac68(struct Unk0207d42cB **a0, struct Unk02159e2c *a1) {
+    struct ItemView3d *v1;
 
     data_0215a07c = func_020038a8(a0, 0x28);
-    data_0215a07c->mUnk_1c = func_020c8b58(a0);
-    data_0215a07c->mUnk_1c->mUnk_2c = (s32(*)()) func_0211a4d0;
-    data_0215a07c->mUnk_00 = 0;
-    data_0215a07c->mUnk_04 = 1;
-    data_0215a07c->mUnk_10 = 0xffff;
-    data_0215a07c->mUnk_14 = 0;
-    data_0215a07c->mUnk_18 = 0;
+    data_0215a07c->mLoader = func_020c8b58(a0);
+    data_0215a07c->mLoader->mUnk_2c = (s32(*)()) func_0211a4d0;
+    data_0215a07c->mModel = 0;
+    data_0215a07c->mVisible = 1;
+    data_0215a07c->mModelId = 0xffff;
+    data_0215a07c->mLoadRequested = 0;
+    data_0215a07c->mLoading = 0;
     v1 = data_0215a07c;
-    v1->mUnk_20 = a1;
+    v1->mView3d = a1;
     return v1;
 }
 
-struct Unk0215a07c **func_0211ac34(void) {
-    func_020c8af0(data_0215a07c->mUnk_1c);
+struct ItemView3d **func_0211ac34(void) {
+    func_020c8af0(data_0215a07c->mLoader);
     data_0215a07c = 0;
     return &data_0215a07c;
 }
 
 void func_0211ac18(void) {
-    func_020c8aa0(data_0215a07c->mUnk_1c);
+    func_020c8aa0(data_0215a07c->mLoader);
 }
 
 void func_0211abf8(void) {
-    struct Unk0215a07c *v1;
+    struct ItemView3d *v1;
 
     v1 = data_0215a07c;
-    func_020c8a88(v1->mUnk_1c, v1->mUnk_20);
+    func_020c8a88(v1->mLoader, v1->mView3d);
 }
 
 void func_0211aaf8(void) {
-    struct Unk0215a07c *v1;
-    struct Unk0215a07c *v2;
-    struct Unk0215a07c *v3;
+    struct ItemView3d *v1;
+    struct ItemView3d *v2;
+    struct ItemView3d *v3;
     s32 v4;
-    struct Unk0215a07c *v5;
+    struct ItemView3d *v5;
     s32 v6;
 
-    func_020c85d0(data_0215a07c->mUnk_1c);
+    func_020c85d0(data_0215a07c->mLoader);
     v1 = data_0215a07c;
-    if (v1->mUnk_14 != 0) {
-        func_020c85b4(v1->mUnk_1c);
+    if (v1->mLoadRequested != 0) {
+        func_020c85b4(v1->mLoader);
         v2 = data_0215a07c;
-        func_020c83b8(v2->mUnk_1c, v2->mUnk_10, 1, 0x88);
-        func_020c83a0(data_0215a07c->mUnk_1c);
+        func_020c83b8(v2->mLoader, v2->mModelId, 1, 0x88);
+        func_020c83a0(data_0215a07c->mLoader);
         v3 = data_0215a07c;
-        v4 = v3->mUnk_24->mUnk_13 << 0xc;
-        v3->mUnk_08 = v4 / 10;
+        v4 = v3->mItem->mViewModelY << 0xc;
+        v3->mModelY = v4 / 10;
         v5 = data_0215a07c;
-        v6 = v5->mUnk_24->mUnk_12 << 0xc;
-        v5->mUnk_0c = v6 / 10;
-        data_0215a07c->mUnk_14 = 0;
-        data_0215a07c->mUnk_10 = 0xffff;
-        data_0215a07c->mUnk_18 = 1;
+        v6 = v5->mItem->mViewDistance << 0xc;
+        v5->mCameraDistance = v6 / 10;
+        data_0215a07c->mLoadRequested = 0;
+        data_0215a07c->mModelId = 0xffff;
+        data_0215a07c->mLoading = 1;
     }
-    if (data_0215a07c->mUnk_00 == 0) {
+    if (data_0215a07c->mModel == 0) {
         return;
     }
     func_0211a864();
@@ -158,7 +158,7 @@ void func_0211a864(void) {
     s32 v10;
     Vec3 *v11;
     Vec3 *v12;
-    struct Unk0215a07c *v13;
+    struct ItemView3d *v13;
     struct ModelObject *v14;
     struct ModelObject *v15;
     MtxFx43 b0;
@@ -168,9 +168,9 @@ void func_0211a864(void) {
     Vec3 b156;
     Vec3 b168;
 
-    v1 = data_0214d5fc.mUnk_02;
+    v1 = gKeyState.mDown;
     v2 = 0;
-    v3 = &data_0215a07c->mUnk_00->mModelMtx;
+    v3 = &data_0215a07c->mModel->mModelMtx;
     v4 = 0x80;
     if ((u16) (v1 & 0x40) != 0 || (u16) (v1 & 0x400) != 0) {
         v2 = 0x200;
@@ -219,37 +219,37 @@ void func_0211a864(void) {
     v3->mRows[2].y = b168.y;
     v3->mRows[2].z = b168.z;
     v13 = data_0215a07c;
-    if (v13->mUnk_04 != 0) {
-        v14 = v13->mUnk_00;
+    if (v13->mVisible != 0) {
+        v14 = v13->mModel;
         v14->mModelFlags = v14->mModelFlags & ~1;
     } else {
-        v15 = v13->mUnk_00;
+        v15 = v13->mModel;
         v15->mModelFlags = v15->mModelFlags | 1;
     }
 }
 
 void func_0211a4d0(struct Unk0211a4d0V *a0, s32 a1, s32 a2) {
-    struct Unk0215a07c *v1;
-    struct Unk021482b8B *v2;
+    struct ItemView3d *v1;
+    struct ItemEntry *v2;
     s32 v3;
     struct ModelObject *v4;
     MtxFx43 *v5;
     struct Unk020c9e1c *v6;
     s32 v7;
-    struct Unk0215a07c *v8;
-    struct Unk0215a07c *v9;
+    struct ItemView3d *v8;
+    struct ItemView3d *v9;
 
     if (a1 == 0) {
-        data_0215a07c->mUnk_00 = a0->mUnk_1b0[(s16) a2].mUnk_00;
+        data_0215a07c->mModel = a0->mUnk_1b0[(s16) a2].mUnk_00;
         {
             struct Unk0211a4d0Y b0 = {{0xc36, -1543, 0x865}};
             struct Unk0211a4d0X b12 = {{0, 0xcff, 0x954}};
             struct Unk0211a4d0W b24 = {{-2646, -1823, 0x9ec}};
 
             v1 = data_0215a07c;
-            v2 = v1->mUnk_24;
+            v2 = v1->mItem;
             if (v2) {
-                v3 = v2->mUnk_10;
+                v3 = v2->mModelId;
                 switch (v3) {
                     case 2:
                     case 0xe:
@@ -297,7 +297,7 @@ void func_0211a4d0(struct Unk0211a4d0V *a0, s32 a1, s32 a2) {
                         break;
                 }
             }
-            v4 = v1->mUnk_00;
+            v4 = v1->mModel;
             v5 = &v4->mModelMtx;
             v4->mModelMtx.mRows[0].x = b0.mUnk_00.mUnk_00;
             v5->mRows[0].y = b0.mUnk_00.mUnk_04;
@@ -308,59 +308,59 @@ void func_0211a4d0(struct Unk0211a4d0V *a0, s32 a1, s32 a2) {
             v5->mRows[2].x = b24.mUnk_00.mUnk_00;
             v5->mRows[2].y = b24.mUnk_00.mUnk_04;
             v5->mRows[2].z = b24.mUnk_00.mUnk_08;
-            v6 = func_020ca604(data_0215a07c->mUnk_20);
-            v7 = data_0215a07c->mUnk_0c;
+            v6 = func_020ca604(data_0215a07c->mView3d);
+            v7 = data_0215a07c->mCameraDistance;
             v6->mUnk_30.x = 0;
             v6->mUnk_30.y = 0;
             v6->mUnk_30.z = v7;
             v8 = data_0215a07c;
-            v8->mUnk_00->mPos.y = v8->mUnk_08;
-            func_020ca750(data_0215a07c->mUnk_00, 0x39ce);
-            func_020ca78c(data_0215a07c->mUnk_00, 0x7fff);
-            func_020ca73c(data_0215a07c->mUnk_00, 3);
+            v8->mModel->mPos.y = v8->mModelY;
+            func_020ca750(data_0215a07c->mModel, 0x39ce);
+            func_020ca78c(data_0215a07c->mModel, 0x7fff);
+            func_020ca73c(data_0215a07c->mModel, 3);
             v9 = data_0215a07c;
-            if (v9->mUnk_10 == 0xffff) {
-                v9->mUnk_18 = 0;
+            if (v9->mModelId == 0xffff) {
+                v9->mLoading = 0;
             } else {
-                func_020c8380(v9->mUnk_1c);
+                func_020c8380(v9->mLoader);
             }
         }
     }
     if (a1 != 2) {
         return;
     }
-    data_0215a07c->mUnk_14 = 1;
-    data_0215a07c->mUnk_00 = 0;
+    data_0215a07c->mLoadRequested = 1;
+    data_0215a07c->mModel = 0;
 }
 
 void func_0211a450(s32 a0, s32 a1) {
-    struct Unk0215a07c *v1;
-    struct Unk0215a07c *v2;
-    struct Unk0215a07c *v3;
+    struct ItemView3d *v1;
+    struct ItemView3d *v2;
+    struct ItemView3d *v3;
 
-    data_0215a07c->mUnk_24 = func_020ff59c(a0, (s16) a1);
+    data_0215a07c->mItem = func_020ff59c(a0, (s16) a1);
     v1 = data_0215a07c;
-    v1->mUnk_10 = v1->mUnk_24->mUnk_10;
+    v1->mModelId = v1->mItem->mModelId;
     v2 = data_0215a07c;
-    if (v2->mUnk_18 != 0) {
+    if (v2->mLoading != 0) {
         return;
     }
-    v2->mUnk_14 = 1;
+    v2->mLoadRequested = 1;
     v3 = data_0215a07c;
-    if (!v3->mUnk_00) {
+    if (!v3->mModel) {
         return;
     }
-    func_020c8380(v3->mUnk_1c);
+    func_020c8380(v3->mLoader);
 }
 
 void func_0211a438(void) {
-    data_0215a07c->mUnk_04 = 1;
+    data_0215a07c->mVisible = 1;
 }
 
-struct Unk0215a07c *func_0211a420(void) {
-    struct Unk0215a07c *v1;
+struct ItemView3d *func_0211a420(void) {
+    struct ItemView3d *v1;
 
     v1 = data_0215a07c;
-    v1->mUnk_04 = 0;
+    v1->mVisible = 0;
     return v1;
 }

@@ -46,19 +46,19 @@ u16 data_02146294[2] = {0, 0xffff};
 u16 data_02146290[2] = {1, 0xffff};
 u16 data_0214628c[2] = {2, 0xffff};
 
-struct Unk02145f98B data_02146298 = {0,
-                                     'eSel',
-                                     'Comp',
-                                     (s32(*)()) func_02104720,
-                                     (s32(*)()) func_02104688,
-                                     (s32(*)()) func_0210467c,
-                                     (s32(*)()) func_02104450,
-                                     (s32(*)()) func_0210444c,
-                                     (s32(*)()) func_02104448,
-                                     (s32(*)()) func_02104410,
-                                     (s32(*)()) func_021043d8,
-                                     (s32(*)()) func_021043c0,
-                                     (s32(*)()) func_02104380};
+struct SceneHandlers data_02146298 = {0,
+                                      'eSel',
+                                      'Comp',
+                                      (s32(*)()) func_02104720,
+                                      (s32(*)()) func_02104688,
+                                      (s32(*)()) func_0210467c,
+                                      (s32(*)()) func_02104450,
+                                      (s32(*)()) func_0210444c,
+                                      (s32(*)()) func_02104448,
+                                      (s32(*)()) func_02104410,
+                                      (s32(*)()) func_021043d8,
+                                      (s32(*)()) func_021043c0,
+                                      (s32(*)()) func_02104380};
 
 void func_02104720(struct Unk02104720Z *a0) {
     NNSG2dBinaryFileHeader *v1;
@@ -81,8 +81,8 @@ void func_02104720(struct Unk02104720Z *a0) {
     func_02103540(2, v2);
     func_0210334c(2, v3);
     func_021032f0(2, v4);
-    data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_838 = 3;
-    data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 0;
+    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_838 = 3;
+    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_83c = 0;
     func_020ed458(0x2c, "/ht_map_bg_01.NCLR", "/ht_map_bg_01.NCGR", "", "/ht_map_bg_01.NSCR");
     a0->mUnk_00 = 0;
     a0->mUnk_1cac = -1;
@@ -106,13 +106,13 @@ void func_02104720(struct Unk02104720Z *a0) {
 
 void func_02104688(struct Unk02104720Z *a0) {
     if (func_02107d0c(&a0->mUnk_08) != 0) {
-        data_02159eb4->mUnk_1d70 = 0;
+        data_02159eb4->mCompeChoice = 0;
     }
     if (func_02107d0c(&a0->mUnk_44) != 0) {
-        data_02159eb4->mUnk_1d70 = 1;
+        data_02159eb4->mCompeChoice = 1;
     }
     if (func_02107d0c(&a0->mUnk_80) != 0) {
-        data_02159eb4->mUnk_1d70 = 2;
+        data_02159eb4->mCompeChoice = 2;
     }
     func_02107f2c(&a0->mUnk_bc, 0);
     func_02107f2c(&a0->mUnk_dc, 0);
@@ -126,17 +126,17 @@ void func_0210467c(void) {
 void func_02104630(void) {
     struct Unk02104720Z *v2;
 
-    if (data_02159eb4->mUnk_b8 != 0x16) {
+    if (data_02159eb4->mScene != 0x16) {
         return;
     }
-    v2 = (struct Unk02104720Z *) (&data_02159eb4->mUnk_c4);
+    v2 = (struct Unk02104720Z *) (&data_02159eb4->mSceneWork);
     func_02107c74(&v2->mUnk_08);
     func_02107c74(&v2->mUnk_44);
     func_02107c74(&v2->mUnk_80);
     func_020f9614(1);
 }
 
-static inline void func_02104450_inline(struct Unk02104720Z *a0, struct Unk02107b64 *a1) {
+static inline void func_02104450_inline(struct Unk02104720Z *a0, struct TouchButton *a1) {
     if (a1 != &a0->mUnk_08) {
         func_02107c68(&a0->mUnk_08);
     }
@@ -156,25 +156,25 @@ void func_02104450(struct Unk02104720Z *a0) {
     s32 v4;
     s32 v5;
 
-    if (data_02159eb4->mUnk_48b8 == 1) {
+    if (data_02159eb4->mKeepPress == 1) {
         func_02107c68(&a0->mUnk_08);
         func_02107c68(&a0->mUnk_44);
         func_02107c68(&a0->mUnk_80);
         return;
     }
-    if (data_02159eb4->mUnk_4860 == 0) {
+    if (data_02159eb4->mSubTouchEnabled == 0) {
         return;
     }
-    if ((data_0214d624.mUnk_02 & 2) == 0) {
+    if ((gTouchState.mFlags & 2) == 0) {
         return;
     }
-    v4 = data_0214d624.mUnk_00;
-    v5 = data_0214d624.mUnk_01;
+    v4 = gTouchState.mX;
+    v5 = gTouchState.mY;
     v1 = (s16) v4;
     v2 = (s16) v5;
     v3 = func_021027bc(2, v1, v2);
     if (v3 < 0) {
-        data_02159eb4->mUnk_1d70 = -1;
+        data_02159eb4->mCompeChoice = -1;
         return;
     }
     switch (v3) {
@@ -227,6 +227,6 @@ void func_021043c0(struct Unk02104720Z *a0) {
 void func_02104380(struct Unk02104720Z *a0) {
     a0->mUnk_00 = a0->mUnk_00 + 1;
     if (func_02003a34()) {
-        data_02159eb4->mUnk_4868 = 1;
+        data_02159eb4->mLeaveDone = 1;
     }
 }

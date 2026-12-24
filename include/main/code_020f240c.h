@@ -8,7 +8,7 @@ struct Unk020fbde0;
 struct Unk020f1e64;
 struct Unk020f240c_108;
 struct Unk020f240c_109;
-struct Unk02159eb8;
+struct TextBoxPool;
 struct Unk02085e88;
 struct Unk02086528;
 

@@ -38,19 +38,19 @@
 #include "main/code_02103658.h"
 #include "screen_data_unpack.h"
 
-struct Unk02145f98B data_02144d1c = {0,
-                                     'ing@',
-                                     'Open',
-                                     (s32(*)()) func_020f6bec,
-                                     (s32(*)()) func_020f6acc,
-                                     (s32(*)()) func_020f6ac8,
-                                     (s32(*)()) func_020f6ac4,
-                                     (s32(*)()) func_020f6ac0,
-                                     (s32(*)()) func_020f6abc,
-                                     (s32(*)()) func_020f6ab8,
-                                     (s32(*)()) func_020f6a80,
-                                     (s32(*)()) func_020f6a7c,
-                                     (s32(*)()) func_020f6a4c};
+struct SceneHandlers data_02144d1c = {0,
+                                      'ing@',
+                                      'Open',
+                                      (s32(*)()) func_020f6bec,
+                                      (s32(*)()) func_020f6acc,
+                                      (s32(*)()) func_020f6ac8,
+                                      (s32(*)()) func_020f6ac4,
+                                      (s32(*)()) func_020f6ac0,
+                                      (s32(*)()) func_020f6abc,
+                                      (s32(*)()) func_020f6ab8,
+                                      (s32(*)()) func_020f6a80,
+                                      (s32(*)()) func_020f6a7c,
+                                      (s32(*)()) func_020f6a4c};
 
 void func_020f6bec(struct Unk020f6becZ *a0) {
     NNSG2dBinaryFileHeader *v1;
@@ -139,7 +139,7 @@ void func_020f6a7c(void) {}
 void func_020f6a4c(struct Unk020f6becZ *a0) {
     a0->mUnk_00 = a0->mUnk_00 + 1;
     if (a0->mUnk_00 > 0x10) {
-        data_02159eb4->mUnk_4868 = 1;
+        data_02159eb4->mLeaveDone = 1;
     }
 }
 
@@ -284,7 +284,7 @@ void func_020f67d8(struct Unk020f66a4 *a0, struct Unk020cbf5c *a1) {
 }
 
 void func_020f66a4(struct Unk020f66a4 *a0) {
-    struct Unk0215a028 *v1;
+    struct Console *v1;
     struct Unk020cbf5c *v2;
     s32 v3;
     s32 v4;
@@ -293,20 +293,20 @@ void func_020f66a4(struct Unk020f66a4 *a0) {
     s32 v7;
 
     v1 = data_02159eb4;
-    v2 = &v1->mUnk_4cc8;
+    v2 = &v1->mMessageWindow;
     if (a0->mUnk_00 == 0) {
         return;
     }
     v3 = v2->mUnk_00;
     v7 = v3 == 3 ? 1 : 0;
-    v4 = data_0214d624.mUnk_02;
+    v4 = gTouchState.mFlags;
     v5 = v2->mUnk_08;
     v6 = (v4 & 2) != 0;
     if ((v5 & 2) == 0 && v6 != 0 && !v7) {
         func_020ccdc8(v2);
     }
     if (func_020cbf5c(v2) != 0) {
-        func_020f2850(0, 4, 2, 2, 1, 3, data_02159eb4->mUnk_4cc8.mUnk_5a, v2->mUnk_14, v2->mUnk_58, 0);
+        func_020f2850(0, 4, 2, 2, 1, 3, data_02159eb4->mMessageWindow.mUnk_5a, v2->mUnk_14, v2->mUnk_58, 0);
         func_020f4f18(a0->mUnk_1c);
     }
     func_020f67d8(a0, v2);

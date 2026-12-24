@@ -159,7 +159,7 @@ void func_020b257c(struct ItemObject *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5
     func_020a80bc(a0, &b20, a7);
     func_020dc53c(v1, &a0->mMotion.mPos, &b20);
     func_020a7fdc(a0, &a0->mMotion.mRotation);
-    if ((data_02159e94->mUnk_82.mUnk_02 & 1) != 0 && gItemManager->mUnk_24 == 0) {
+    if ((data_02159e94->mUnk_82.mFlags & 1) != 0 && gItemManager->mUnk_24 == 0) {
         return;
     }
     func_020a9734(v1, &a0->mMotion.mPos, a1, a2, a3, &a0->mMotion);

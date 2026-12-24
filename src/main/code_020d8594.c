@@ -589,7 +589,7 @@ void func_020da558(void) {
             v1->mUnk_06 = 0;
             break;
         case 2:
-            if ((u16) (data_0214d5fc.mUnk_02 & 0xf03) == 0xf03) {
+            if ((u16) (gKeyState.mDown & 0xf03) == 0xf03) {
                 v1->mUnk_04 = 3;
                 v1->mUnk_06 = 0;
                 func_020d2c64(1, 0x834, 0, 0, 0);

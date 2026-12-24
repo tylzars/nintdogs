@@ -7,5 +7,5 @@
 #include "code_02005e68.h"
 #include "code_020033f8.h"
 
-extern struct Unk02145f98B *data_02145f98[];
+extern struct SceneHandlers *data_02145f98[];
 extern struct Unk020ff1b4X data_02146044[73];

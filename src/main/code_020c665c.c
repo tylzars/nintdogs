@@ -74,9 +74,9 @@ void func_020c66a8(void) {
     if (v3 > 0) {
         v2->mUnk_0a = v3 - 1;
     }
-    if ((u16) (data_0214d5fc.mUnk_00 & 0xc0f) != 0) {
+    if ((u16) (gKeyState.mPressed & 0xc0f) != 0) {
         data_02158ac4->mUnk_0a = 0xa;
-    } else if ((data_0214d624.mUnk_02 & 2) != 0) {
+    } else if ((gTouchState.mFlags & 2) != 0) {
         data_02158ac4->mUnk_0a = 0xa;
     }
     v4 = data_02158ac4;

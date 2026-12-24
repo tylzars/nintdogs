@@ -243,7 +243,7 @@ void func_ov019_0215ed38(void) {
     do {
         func_0200412c();
         func_020ca618(data_ov019_0215f6b8->mUnk_00);
-        if (func_02003a00() != 0 && (u16) (data_0214d5fc.mUnk_00 & 8) != 0) {
+        if (func_02003a00() != 0 && (u16) (gKeyState.mPressed & 8) != 0) {
             v1 = 0;
         }
         func_02003fa4();

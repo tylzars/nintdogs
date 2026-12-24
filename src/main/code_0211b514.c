@@ -89,5 +89,5 @@ void func_0211b534(void) {
 void func_0211b530(void) {}
 
 void func_0211b514(void) {
-    data_02159eb4->mUnk_4868 = 1;
+    data_02159eb4->mLeaveDone = 1;
 }

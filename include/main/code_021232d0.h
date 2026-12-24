@@ -6,7 +6,7 @@
 #include "code_020033f8.h"
 
 struct Unk02085ce8;
-struct Unk02107b64;
+struct TouchButton;
 struct Unk021229f8;
 struct Unk0212375c;
 struct Unk0212375cZ;
@@ -29,7 +29,7 @@ struct Unk0212375c {
     /* 3c */ s32 mUnk_3c;
     /* 40 */ s32 mUnk_40[3];
     /* 4c */ s32 mUnk_4c;
-    /* 50 */ struct Unk02107b64 mUnk_50;
+    /* 50 */ struct TouchButton mUnk_50;
     /* 8c */ u16 *mUnk_8c[10];
     /* b4 */ struct Unk02085ce8 *mUnk_b4;
     /* b8 */ s32 mUnk_b8;

@@ -312,16 +312,16 @@ void func_020fc67c(struct Unk020fd7f4 *a0, s32 a1, s32 a2) {
         a0->mUnk_32 = v6 - 1;
         return;
     }
-    if (data_02159eb4->mUnk_4860 == 0) {
+    if (data_02159eb4->mSubTouchEnabled == 0) {
         return;
     }
     if (a0->mUnk_00 != 1) {
         return;
     }
     v7 = &a0->mUnk_1c5c;
-    v8 = data_0214d624.mUnk_00;
-    v9 = data_0214d624.mUnk_01;
-    if ((data_0214d624.mUnk_02 & 2) == 0) {
+    v8 = gTouchState.mX;
+    v9 = gTouchState.mY;
+    if ((gTouchState.mFlags & 2) == 0) {
         return;
     }
     v10 = v7->mUnk_00;

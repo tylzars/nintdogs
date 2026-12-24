@@ -156,28 +156,28 @@ void func_ov014_0215a1b8(void) {
     struct Unk020861a4Z b3;
     struct Unk020861a4Z b4;
 
-    if ((u16) (data_0214d5fc.mUnk_00 & 0x40) != 0) {
+    if ((u16) (gKeyState.mPressed & 0x40) != 0) {
         data_ov014_0215a840->mUnk_00++;
     }
-    if ((u16) (data_0214d5fc.mUnk_00 & 0x80) != 0) {
+    if ((u16) (gKeyState.mPressed & 0x80) != 0) {
         data_ov014_0215a840->mUnk_00--;
     }
     func_020ca618((struct Unk02159e2c *) data_ov014_0215a840->mUnk_04);
-    if (data_0214d624.mUnk_02 & 2) {
+    if (gTouchState.mFlags & 2) {
         func_020ccdc8(&data_ov014_0215a840->mUnk_38);
     }
     v1 = func_020cbf5c(&data_ov014_0215a840->mUnk_38);
     if (data_ov014_0215a840->mUnk_38.mUnk_00 == 3) {
-        if (data_0214d624.mUnk_02 & 1) {
+        if (gTouchState.mFlags & 1) {
             data_ov014_0215a840->mUnk_38.mUnk_44 = 1;
         }
     } else if (data_ov014_0215a840->mUnk_38.mUnk_00 == 4) {
     } else if (data_ov014_0215a840->mUnk_38.mUnk_00 == 5) {
-        if ((u16) (data_0214d5fc.mUnk_02 & 1) != 0) {
+        if ((u16) (gKeyState.mDown & 1) != 0) {
             data_ov014_0215a840->mUnk_38.mUnk_48 = data_ov014_0215a840->mUnk_00;
         }
     } else if (data_ov014_0215a840->mUnk_38.mUnk_00 == 2) {
-        if ((u16) (data_0214d5fc.mUnk_02 & 1) != 0) {
+        if ((u16) (gKeyState.mDown & 1) != 0) {
             func_020ccc5c(&data_ov014_0215a840->mUnk_38);
         }
     } else {
@@ -231,7 +231,7 @@ s32 func_ov014_0215a0a0(void) {
     do {
         func_0200412c();
         func_ov014_0215a1b8();
-        if (func_02003a00() != 0 && (u16) (data_0214d5fc.mUnk_00 & 8) != 0) {
+        if (func_02003a00() != 0 && (u16) (gKeyState.mPressed & 8) != 0) {
             v1 = 0;
         }
         func_02003fa4();

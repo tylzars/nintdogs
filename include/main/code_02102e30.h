@@ -2,12 +2,12 @@
 
 #include "types.h"
 
-struct Unk02102c34X;
+struct CellLayer;
 
 void func_02102e30(s32 a0, u16 a1, s32 a2, s32 a3);
 s32 func_02102eac(s32 a0, s32 a1);
 s32 func_02102ecc(s32 a0, s32 a1, s32 a2, s32 a3);
-s32 func_02102f08(struct Unk02102c34X *a0);
+s32 func_02102f08(struct CellLayer *a0);
 s32 func_02102fa4(s32 a0, s32 a1);
 s32 func_02102ff0(s32 a0, s32 a1);
 s32 func_0210303c(s32 a0, s32 a1);

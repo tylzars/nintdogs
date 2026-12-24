@@ -229,7 +229,7 @@ void func_020e6180(struct Unk0203b934_108 *a0) {
     struct Unk0203b934_108 *v5;
     struct Unk0203b934_108 *v6;
 
-    if (data_02159eb4->mUnk_48bc == 1) {
+    if (data_02159eb4->mKeepPressDone == 1) {
         func_020decd0(a0, 0xa);
         func_020dec04(a0, 0);
         v5 = data_02159e94;

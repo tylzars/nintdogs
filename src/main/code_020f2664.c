@@ -28,7 +28,7 @@
 #include "main/code_020f30a4.h"
 #include "wide_string_functions.h"
 
-struct Unk02159eb8 *data_02159eb8;
+struct TextBoxPool *data_02159eb8;
 
 static inline void func_020f2944_inline(void *a0, s32 a1) {
     u16 *v1;
@@ -231,7 +231,7 @@ void func_020f2a18(s32 a0, struct Unk020f1e64 *a1, s32 a2, struct Unk020861a4Z a
             v25++;
         } while (v25 < v10->mUnk_08);
     }
-    (&data_02159eb8->mUnk_04)[v5].mUnk_18.mUnk_194 = 1;
+    (&data_02159eb8->mBoxes)[v5].mUnk_18.mUnk_194 = 1;
 }
 
 void func_020f2944(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, u16 *a6, s32 a7, void (*a8)()) {
@@ -244,7 +244,7 @@ void func_020f2944(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, u16 *a6, s32 
     b32 = b34;
     func_020f2944_inline(&b36, sizeof(b36));
     b36.mUnk_00_0 = a3;
-    func_020f2a18(a0, &data_02159eb8->mUnk_04, a1, b32, b36, a4, a5, a6, a7, -1, -1, a8);
+    func_020f2a18(a0, &data_02159eb8->mBoxes, a1, b32, b36, a4, a5, a6, a7, -1, -1, a8);
 }
 
 void func_020f2850(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, u16 *a6, s32 a7, s32 a8, s32 a9) {
@@ -258,24 +258,24 @@ void func_020f2850(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, u16 *a6, s32 
     b32 = b34;
     func_020f2944_inline(&b36, sizeof(b36));
     b36.mUnk_00_0 = a3;
-    func_020f2a18(a0, &data_02159eb8->mUnk_04, a1, b32, b36, a4, a5, a6, a7, a8, -1, 0);
+    func_020f2a18(a0, &data_02159eb8->mBoxes, a1, b32, b36, a4, a5, a6, a7, a8, -1, 0);
 }
 
 void func_020f2808(void) {
-    data_02159eb8->mUnk_00 = 0;
-    func_020f2808_inline(&data_02159eb8->mUnk_2948, 0x4a00);
+    data_02159eb8->mObjCount = 0;
+    func_020f2808_inline(&data_02159eb8->mCharBuffer, 0x4a00);
 }
 
 void func_020f2774(void) {
     s32 v1;
     struct Unk020f1e64 *v2;
     s32 v3;
-    struct Unk02159eb8 *v4;
+    struct TextBoxPool *v4;
 
     v1 = 0;
-    data_02159eb8->mUnk_00 = v1;
-    data_02159eb8->mUnk_00 = v1;
-    v2 = &data_02159eb8->mUnk_04;
+    data_02159eb8->mObjCount = v1;
+    data_02159eb8->mObjCount = v1;
+    v2 = &data_02159eb8->mBoxes;
     v3 = 0;
     do {
         v2->mUnk_04 = v3;
@@ -288,14 +288,14 @@ void func_020f2774(void) {
         v2++;
     } while (v1 < 0x18);
     v4 = data_02159eb8;
-    v4->mUnk_6b18.mUnk_830 = v4->mUnk_2948;
+    v4->mUnk_6b18.mUnk_830 = v4->mCharBuffer;
 }
 
-void func_020f2708(struct Unk02159eb8 *a0) {
+void func_020f2708(struct TextBoxPool *a0) {
     data_02159eb8 = a0;
     func_020f2808_inline(a0, 0x734c);
-    data_02159eb8->mUnk_00 = 0;
-    func_020f2808_inline(&data_02159eb8->mUnk_2948, 0x4a00);
+    data_02159eb8->mObjCount = 0;
+    func_020f2808_inline(&data_02159eb8->mCharBuffer, 0x4a00);
 }
 
 void func_020f2664(s32 a0, s32 a1) {
@@ -308,7 +308,7 @@ void func_020f2664(s32 a0, s32 a1) {
 
     v1 = a1 & 0xf;
     v2 = 0;
-    v3 = &(&data_02159eb8->mUnk_04)[a0];
+    v3 = &(&data_02159eb8->mBoxes)[a0];
     if (v3->mUnk_08 != 0 && v3->mUnk_04 != 0 && (v4 = v3->mUnk_10) != 0) {
         for (v5 = 0; v5 < 8; v5++) {
             v2 |= v1 << v5 * 4;
@@ -316,5 +316,5 @@ void func_020f2664(s32 a0, s32 a1) {
         b0 = v2;
         MIi_CpuClear16(b0, v4, v3->mUnk_14);
     }
-    (&data_02159eb8->mUnk_04)[a0].mUnk_18.mUnk_194 = 1;
+    (&data_02159eb8->mBoxes)[a0].mUnk_18.mUnk_194 = 1;
 }

@@ -50,21 +50,21 @@
 #include "main/code_020f7694.h"
 
 void func_020f8e28(s32 a0, s32 a1) {
-    struct Unk0215a028 *v1;
+    struct Console *v1;
     s32 v2;
     struct Unk020f9f54 *v3;
     struct Unk020f8f04B *v4;
 
-    if (data_02159eb4->mUnk_a8 == 6 && data_0215a008->mUnk_00 != 9) {
+    if (data_02159eb4->mMode == 6 && data_0215a008->mPanelId != 9) {
         func_020fb044(9);
     }
-    data_02159eb4->mUnk_1d0c.mUnk_10 = 0xe;
+    data_02159eb4->mScriptData.mUnk_10 = 0xe;
     func_020fb044(9);
     v1 = data_02159eb4;
-    if (v1->mUnk_b8 == 2) {
-        v1->mUnk_1d0c.mUnk_00 = 2;
-        v2 = v1->mUnk_1d0c.mUnk_00;
-        v3 = &v1->mUnk_1d0c;
+    if (v1->mScene == 2) {
+        v1->mScriptData.mUnk_00 = 2;
+        v2 = v1->mScriptData.mUnk_00;
+        v3 = &v1->mScriptData;
         if (v2 != 4) {
             v3->mUnk_04 = v2;
         }
@@ -78,21 +78,21 @@ void func_020f8e28(s32 a0, s32 a1) {
 }
 
 void func_020f8d5c(void) {
-    struct Unk0215a028 *v1;
+    struct Console *v1;
     s32 v2;
     struct Unk020f9f54 *v3;
     struct Unk020f8f04B *v4;
 
-    if (data_02159eb4->mUnk_a8 == 6 && data_0215a008->mUnk_00 != 9) {
+    if (data_02159eb4->mMode == 6 && data_0215a008->mPanelId != 9) {
         func_020fb044(9);
     }
-    data_02159eb4->mUnk_1d0c.mUnk_10 = 0x13;
+    data_02159eb4->mScriptData.mUnk_10 = 0x13;
     func_020fb044(9);
     v1 = data_02159eb4;
-    if (v1->mUnk_b8 == 2) {
-        v1->mUnk_1d0c.mUnk_00 = 3;
-        v2 = v1->mUnk_1d0c.mUnk_00;
-        v3 = &v1->mUnk_1d0c;
+    if (v1->mScene == 2) {
+        v1->mScriptData.mUnk_00 = 3;
+        v2 = v1->mScriptData.mUnk_00;
+        v3 = &v1->mScriptData;
         if (v2 != 4) {
             v3->mUnk_04 = v2;
         }
@@ -133,7 +133,7 @@ static inline s16 func_020f8ca0_inline4(struct Unk020f6d34 *a0) {
 
 void func_020f8ca0(void) {
     struct Unk020f8ca0 *v8;
-    struct Unk0215a008 *v7;
+    struct PanelState *v7;
     s32 v6;
     u32 v5;
     u32 v4;
@@ -145,7 +145,7 @@ void func_020f8ca0(void) {
     v4 = func_020f8ca0_inline2(v1);
     v5 = func_020f8ca0_inline3(v1);
     v6 = func_020f8ca0_inline4(v1);
-    if (data_02159eb4->mUnk_a8 != 6) {
+    if (data_02159eb4->mMode != 6) {
         return;
     }
     v7 = data_0215a008;
@@ -165,8 +165,8 @@ s32 func_020f8c70(void) {
     return data_02159eb4->mUnk_11168;
 }
 
-static inline struct Unk020f4f70 *func_020f8c2c_inline(struct Unk0215a028 *a0) {
-    return (struct Unk020f4f70 *) a0->mUnk_c4;
+static inline struct Unk020f4f70 *func_020f8c2c_inline(struct Console *a0) {
+    return (struct Unk020f4f70 *) a0->mSceneWork;
 }
 
 void func_020f8c2c(s32 a0, s32 a1, s32 a2) {
@@ -196,8 +196,8 @@ void func_020f8c04(void) {
 }
 
 void func_020f8bb8(s32 a0) {
-    data_02159eb4->mUnk_1d0c.mUnk_10 = 2;
-    if (data_02159eb4->mUnk_b8 == 2) {
+    data_02159eb4->mScriptData.mUnk_10 = 2;
+    if (data_02159eb4->mScene == 2) {
         data_0215a008->mUnk_48 = 1;
     }
     data_02159eb4->mUnk_11168 = a0;
@@ -212,7 +212,7 @@ void func_020f8b98(void) {
 }
 
 void func_020f8b70(s32 a0) {
-    if (data_02159eb4->mUnk_b8 == 2) {
+    if (data_02159eb4->mScene == 2) {
         data_0215a008->mUnk_48 = a0;
     }
 }
@@ -225,21 +225,21 @@ void func_020f8b08(void) {
         default:
             return;
         case 2:
-            data_02159eb4->mUnk_1d0c.mUnk_10 = 0x12;
+            data_02159eb4->mScriptData.mUnk_10 = 0x12;
             return;
         case 1:
-            data_02159eb4->mUnk_1d0c.mUnk_10 = 0xd;
+            data_02159eb4->mScriptData.mUnk_10 = 0xd;
             return;
     }
 }
 
 s32 func_020f8ae8(void) {
     s32 v1;
-    struct Unk0215a028 *v2;
+    struct Console *v2;
 
     v1 = 0;
     v2 = data_02159eb4;
-    if (v2->mUnk_b8 == 2) {
+    if (v2->mScene == 2) {
         v1 = func_020f8c2c_inline(v2)->mUnk_0c.mUnk_18;
     }
     return v1;
@@ -258,14 +258,14 @@ void func_020f8ab8(void) {
 }
 
 void func_020f8a7c(void) {
-    if (data_02159eb4->mUnk_b8 == 3) {
+    if (data_02159eb4->mScene == 3) {
         return;
     }
     func_020eea98(3);
 }
 
 void func_020f8a40(void) {
-    if (data_02159eb4->mUnk_b8 == 5) {
+    if (data_02159eb4->mScene == 5) {
         return;
     }
     func_020eea98(5);
@@ -273,7 +273,7 @@ void func_020f8a40(void) {
 
 void func_020f8a18(void) {
     data_02159eb4->mUnk_1ce0 = 0;
-    data_02159eb4->mUnk_48c0 = 0;
+    data_02159eb4->mMainMenuChoice = 0;
 }
 
 void func_020f8a08(void) {
@@ -281,7 +281,7 @@ void func_020f8a08(void) {
 }
 
 void func_020f89e4(void) {
-    data_02159eb4->mUnk_48c4 = 0;
+    data_02159eb4->mMapChoice = 0;
     func_020ef498();
 }
 
@@ -290,27 +290,27 @@ void func_020f89d4(void) {
 }
 
 void func_020f89b0(void) {
-    data_02159eb4->mUnk_1d70 = -1;
+    data_02159eb4->mCompeChoice = -1;
     func_02104630();
 }
 
 void func_020f8928(s32 a0, s32 a1) {
     s32 v1;
 
-    v1 = data_02159eb4->mUnk_1cf0;
+    v1 = data_02159eb4->mItemListMode;
     if (a0 == 4 && v1 != 1) {
         func_020eea98(0xc);
-        data_02159eb4->mUnk_1d44 = a1;
+        data_02159eb4->mAccessoryFocusItemId = a1;
         return;
     }
     func_020eea98(7);
-    data_02159eb4->mUnk_1cec = a0;
-    data_02159eb4->mUnk_1cf4 = a1;
+    data_02159eb4->mItemListCategory = a0;
+    data_02159eb4->mItemListStartItemId = a1;
 }
 
 void func_020f8904(s32 a0, s32 a1) {
-    data_02159eb4->mUnk_48b4 = a0;
-    data_02159eb4->mUnk_48b6 = a1;
+    data_02159eb4->mItemKind = a0;
+    data_02159eb4->mItemId = a1;
 }
 
 void func_020f88f4(void) {
@@ -323,17 +323,17 @@ void func_020f88e4(void) {
 
 void func_020f88b8(s32 a0) {
     func_020eea98(0x14);
-    data_02159eb4->mUnk_1d6c = a0;
+    data_02159eb4->mFriendIndex = a0;
 }
 
 void func_020f888c(s32 a0) {
     func_020eea98(0x1e);
-    data_02159eb4->mUnk_1dc8 = a0;
+    data_02159eb4->mDogInfoDogIndex = a0;
 }
 
 void func_020f8860(s32 a0) {
     func_020eea98(0x1f);
-    data_02159eb4->mUnk_1dd0 = a0;
+    data_02159eb4->mDogReportDogIndex = a0;
 }
 
 void func_020f8850(void) {
@@ -341,22 +341,22 @@ void func_020f8850(void) {
 }
 
 void func_020f87f4(void) {
-    struct Unk0215a028 *v1;
+    struct Console *v1;
     struct Unk020f87f4X *v4;
-    struct Unk0215a028 *v2;
-    struct Unk020f48ecZ *v3;
+    struct Console *v2;
+    struct KeepState *v3;
 
     v1 = data_02159eb4;
-    if (v1->mUnk_b8 != 0xd) {
+    if (v1->mScene != 0xd) {
         return;
     }
-    v4 = &v1->mUnk_1d48;
-    v4->mUnk_00 = 1;
-    v4->mUnk_04 = -1;
+    v4 = &v1->mDogSelectPick;
+    v4->mEnabled = 1;
+    v4->mDogIndex = -1;
     v2 = data_02159eb4;
-    v3 = &v2->mUnk_5028;
-    if (v2->mUnk_5028.mUnk_00 != 0) {
-        v3->mUnk_04 = 1;
+    v3 = &v2->mKeep;
+    if (v2->mKeep.mEnabled != 0) {
+        v3->mTouchEnabled = 1;
     }
 }
 
@@ -366,39 +366,39 @@ void func_020f87e4(void) {
 
 s32 func_020f87c0(void) {
     s32 v1;
-    struct Unk0215a028 *v2;
+    struct Console *v2;
 
     v1 = -1;
     v2 = data_02159eb4;
-    if (v2->mUnk_b8 == 0xd) {
-        v1 = v2->mUnk_1d48.mUnk_04;
+    if (v2->mScene == 0xd) {
+        v1 = v2->mDogSelectPick.mDogIndex;
     }
     return v1;
 }
 
 void func_020f8794(s32 a0) {
     func_020eea98(2);
-    data_02159eb4->mUnk_1d0c.mUnk_08 = a0;
+    data_02159eb4->mScriptData.mUnk_08 = a0;
 }
 
 void func_020f877c(s32 a0) {
-    data_02159eb4->mUnk_1d0c.mUnk_08 = a0;
+    data_02159eb4->mScriptData.mUnk_08 = a0;
 }
 
 s32 func_020f875c(void) {
     s32 v1;
-    struct Unk0215a028 *v2;
+    struct Console *v2;
 
     v1 = 1;
     v2 = data_02159eb4;
-    if (v2->mUnk_b8 == 2) {
+    if (v2->mScene == 2) {
         v1 = func_020f8c2c_inline(v2)->mUnk_0c.mUnk_0c;
     }
     return v1;
 }
 
 void func_020f8720(void) {
-    if (data_02159eb4->mUnk_b8 != 2) {
+    if (data_02159eb4->mScene != 2) {
         return;
     }
     func_020eea98(1);
@@ -408,7 +408,7 @@ s32 func_020f8700(void) {
     s32 v1;
 
     v1 = 0;
-    if (data_02159eb4->mUnk_b8 == 1) {
+    if (data_02159eb4->mScene == 1) {
         v1 = 1;
     }
     return v1;
@@ -416,22 +416,22 @@ s32 func_020f8700(void) {
 
 s32 func_020f86dc(void) {
     s32 v1;
-    struct Unk0215a028 *v2;
+    struct Console *v2;
 
     v1 = 0;
     v2 = data_02159eb4;
-    if (v2->mUnk_b8 == 2) {
-        v1 = v2->mUnk_1d0c.mUnk_0c;
+    if (v2->mScene == 2) {
+        v1 = v2->mScriptData.mUnk_0c;
     }
     return v1;
 }
 
 void func_020f8690(s32 a0) {
     if ((u16) data_02159e74->mUnk_04->mUnk_02 != 0) {
-        data_02159eb4->mUnk_1d0c.mUnk_08 = 0xa;
+        data_02159eb4->mScriptData.mUnk_08 = 0xa;
         return;
     }
-    data_02159eb4->mUnk_1d0c.mUnk_08 = 0xc;
+    data_02159eb4->mScriptData.mUnk_08 = 0xc;
 }
 
 void func_020f8680(void) {
@@ -454,7 +454,7 @@ void func_020f860c(void) {
     }
     func_02102c14(3, 0, 1);
     v1 = func_020cef48();
-    data_02159eb4->mUnk_11158 = v1;
+    data_02159eb4->mMoney = v1;
     func_020f4084(v1);
 }
 
@@ -468,32 +468,32 @@ void func_020f85c8(void) {
 
 void func_020f858c(s32 a0) {
     func_020eea98(0x17);
-    data_02159eb4->mUnk_1d84.mUnk_00 = a0;
-    data_02159eb4->mUnk_1d9c = 0;
+    data_02159eb4->mShopParams.mUnk_00 = a0;
+    data_02159eb4->mExitRequested = 0;
 }
 
 void func_020f8540(s32 a0) {
     func_020eea98(0x17);
-    data_02159eb4->mUnk_1d84.mUnk_00 = 2;
-    data_02159eb4->mUnk_1d9c = 0;
-    data_02159eb4->mUnk_1d84.mUnk_04 = a0;
+    data_02159eb4->mShopParams.mUnk_00 = 2;
+    data_02159eb4->mExitRequested = 0;
+    data_02159eb4->mShopParams.mUnk_04 = a0;
 }
 
 void func_020f84f0(void) {
     func_020eea98(0x17);
-    data_02159eb4->mUnk_1d84.mUnk_00 = 1;
-    data_02159eb4->mUnk_1d9c = 0;
-    data_02159eb4->mUnk_1d94 = 1;
+    data_02159eb4->mShopParams.mUnk_00 = 1;
+    data_02159eb4->mExitRequested = 0;
+    data_02159eb4->mPriceRollRequested = 1;
 }
 
 void func_020f84bc(void) {
     func_020eea98(0x18);
-    data_02159eb4->mUnk_1d9c = 0;
+    data_02159eb4->mExitRequested = 0;
 }
 
 void func_020f8490(s32 a0) {
     func_020eea98(0x19);
-    data_02159eb4->mUnk_1da4 = a0;
+    data_02159eb4->mSingleItem = a0;
 }
 
 void func_020f8480(void) {
@@ -514,7 +514,7 @@ void func_020f8450(void) {
 
 void func_020f8424(s32 a0) {
     func_020eea98(0x20);
-    data_02159eb4->mUnk_1dd4 = a0;
+    data_02159eb4->mTrickListDogIndex = a0;
 }
 
 void func_020f8414(void) {
@@ -522,6 +522,6 @@ void func_020f8414(void) {
 }
 
 s32 func_020f83fc(s32 a0) {
-    data_02159eb4->mUnk_1cf0 = a0;
+    data_02159eb4->mItemListMode = a0;
     return a0;
 }

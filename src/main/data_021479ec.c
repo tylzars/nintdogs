@@ -498,7 +498,7 @@ char data_02148268[] = "RecordPersonality";
 
 char data_021482a4[] = "RecordPersonality";
 
-struct Unk021482b8B data_021482b8[228] = {
+struct ItemEntry data_021482b8[228] = {
     {0, 8, 6, 0x0fbc, data_021479f0, 0, 9, 9, 52, 1, 0x40, 0, 0, 50},
     {0, 20, 6, 0x0fbb, data_02147cb0, 0, 21, 21, 35, 2, 0x40, 0, 0, 100},
     {0, 27, 6, 0x0fce, data_02147ff8, 0, 28, 28, 18, 1, 0x40, 0, 0, 200},

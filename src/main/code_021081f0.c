@@ -42,58 +42,58 @@
 #include "main/code_02107b64.h"
 #include "screen_data_unpack.h"
 
-void func_021083fc(struct Unk02107f2c *a0, s32 a1, u16 *a2, s32 a3, s16 a4, s16 a5, u16 a6) {
-    a0->mUnk_00 = a1;
-    a0->mUnk_04 = a2;
-    a0->mUnk_08 = a3;
-    a0->mUnk_0a = a4;
-    a0->mUnk_0c = a5;
-    a0->mUnk_0e = a6;
-    a0->mUnk_10 = 0;
-    a0->mUnk_14 = 0;
-    a0->mUnk_1c = 0;
-    a0->mUnk_18 = func_0210306c(a1, a3);
-    a0->mUnk_1a = func_0210303c(a1, a3);
-    a0->mUnk_1e = a0->mUnk_10;
+void func_021083fc(struct CellSlide *a0, s32 a1, u16 *a2, s32 a3, s16 a4, s16 a5, u16 a6) {
+    a0->mLayer = a1;
+    a0->mCells = a2;
+    a0->mAnchorCell = a3;
+    a0->mStartX = a4;
+    a0->mStartY = a5;
+    a0->mFrameCount = a6;
+    a0->mDelayFrameCount = 0;
+    a0->mState = 0;
+    a0->mFrameIndex = 0;
+    a0->mHomeX = func_0210306c(a1, a3);
+    a0->mHomeY = func_0210303c(a1, a3);
+    a0->mDelayTimer = a0->mDelayFrameCount;
 }
 
-void func_02108378(struct Unk02107f2c *a0, s32 a1, u16 *a2, s32 a3, s16 a4, s16 a5, u16 a6) {
-    a0->mUnk_00 = a1;
-    a0->mUnk_04 = a2;
-    a0->mUnk_08 = a3;
-    a0->mUnk_0e = a6;
-    a0->mUnk_10 = 0;
-    a0->mUnk_14 = 0;
-    a0->mUnk_1c = 0;
-    a0->mUnk_18 = func_0210306c(a1, a3);
-    a0->mUnk_1a = func_0210303c(a1, a3);
-    a0->mUnk_0a = a0->mUnk_18 + a4;
-    a0->mUnk_0c = a0->mUnk_1a + a5;
-    a0->mUnk_1e = a0->mUnk_10;
+void func_02108378(struct CellSlide *a0, s32 a1, u16 *a2, s32 a3, s16 a4, s16 a5, u16 a6) {
+    a0->mLayer = a1;
+    a0->mCells = a2;
+    a0->mAnchorCell = a3;
+    a0->mFrameCount = a6;
+    a0->mDelayFrameCount = 0;
+    a0->mState = 0;
+    a0->mFrameIndex = 0;
+    a0->mHomeX = func_0210306c(a1, a3);
+    a0->mHomeY = func_0210303c(a1, a3);
+    a0->mStartX = a0->mHomeX + a4;
+    a0->mStartY = a0->mHomeY + a5;
+    a0->mDelayTimer = a0->mDelayFrameCount;
 }
 
-void func_021082b0(struct Unk02107f2c *a0) {
-    struct Unk02107f2c *v1;
+void func_021082b0(struct CellSlide *a0) {
+    struct CellSlide *v1;
 
     v1 = a0;
-    if (v1->mUnk_14 != 0 && v1->mUnk_14 != 1 && v1->mUnk_14 != 4) {
+    if (v1->mState != 0 && v1->mState != 1 && v1->mState != 4) {
         return;
     }
-    v1->mUnk_14 = 2;
-    v1->mUnk_1c = 0;
-    v1->mUnk_1e = v1->mUnk_10;
+    v1->mState = 2;
+    v1->mFrameIndex = 0;
+    v1->mDelayTimer = v1->mDelayFrameCount;
     func_02107f2c_inline2(v1);
 }
 
-void func_021081f0(struct Unk02107f2c *a0) {
-    struct Unk02107f2c *v1;
+void func_021081f0(struct CellSlide *a0) {
+    struct CellSlide *v1;
 
     v1 = a0;
-    if (v1->mUnk_14 != 2 && v1->mUnk_14 != 3) {
+    if (v1->mState != 2 && v1->mState != 3) {
         return;
     }
-    v1->mUnk_14 = 4;
-    v1->mUnk_1c = v1->mUnk_0e;
-    v1->mUnk_1e = v1->mUnk_10;
+    v1->mState = 4;
+    v1->mFrameIndex = v1->mFrameCount;
+    v1->mDelayTimer = v1->mDelayFrameCount;
     func_02107f2c_inline2(v1);
 }

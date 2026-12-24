@@ -103,7 +103,7 @@ void func_020efe44(struct Unk020efe44 *a0) {
     func_02108154(&a0->mUnk_190);
     func_02108154(&a0->mUnk_1b0);
     data_02159eb4->mUnk_1ce0 = 6;
-    data_02159eb4->mUnk_48c0 = 6;
+    data_02159eb4->mMainMenuChoice = 6;
     func_020f9aec();
 }
 
@@ -112,14 +112,14 @@ void func_020efccc(struct Unk020efe44 *a0) {
     s16 v2;
     s32 v3;
 
-    if (data_02159eb4->mUnk_4860 == 0) {
+    if (data_02159eb4->mSubTouchEnabled == 0) {
         return;
     }
-    if ((data_0214d624.mUnk_02 & 2) == 0) {
+    if ((gTouchState.mFlags & 2) == 0) {
         return;
     }
-    v1 = (s16) (s32) data_0214d624.mUnk_00;
-    v2 = (s16) (s32) data_0214d624.mUnk_01;
+    v1 = (s16) (s32) gTouchState.mX;
+    v2 = (s16) (s32) gTouchState.mY;
     v3 = func_021027bc(2, v1, v2);
     switch (v3) {
         case 3:
@@ -149,24 +149,24 @@ void func_020efccc(struct Unk020efe44 *a0) {
             return;
         default:
             data_02159eb4->mUnk_1ce0 = 6;
-            data_02159eb4->mUnk_48c0 = 6;
+            data_02159eb4->mMainMenuChoice = 6;
             return;
     }
 }
 
-struct Unk02145f98B data_021449c8 = {0,
-                                     'Menu',
-                                     'Main',
-                                     (s32(*)()) func_020efe44,
-                                     (s32(*)()) func_020efc00,
-                                     (s32(*)()) func_020efbfc,
-                                     (s32(*)()) func_020efaf0,
-                                     (s32(*)()) func_020efaec,
-                                     (s32(*)()) func_020efae8,
-                                     (s32(*)()) func_020efa04,
-                                     (s32(*)()) func_020ef9cc,
-                                     (s32(*)()) func_020ef944,
-                                     (s32(*)()) func_020ef8e4};
+struct SceneHandlers data_021449c8 = {0,
+                                      'Menu',
+                                      'Main',
+                                      (s32(*)()) func_020efe44,
+                                      (s32(*)()) func_020efc00,
+                                      (s32(*)()) func_020efbfc,
+                                      (s32(*)()) func_020efaf0,
+                                      (s32(*)()) func_020efaec,
+                                      (s32(*)()) func_020efae8,
+                                      (s32(*)()) func_020efa04,
+                                      (s32(*)()) func_020ef9cc,
+                                      (s32(*)()) func_020ef944,
+                                      (s32(*)()) func_020ef8e4};
 
 void func_020efc00(struct Unk020efe44 *a0) {
     s32 v2;
@@ -192,25 +192,25 @@ void func_020efaf0(struct Unk020efe44 *a0) {
     func_020efccc(a0);
     if (func_02107d0c(&a0->mUnk_04) != 0) {
         data_02159eb4->mUnk_1ce0 = 3;
-        data_02159eb4->mUnk_48c0 = 3;
+        data_02159eb4->mMainMenuChoice = 3;
     }
     if (func_02107d0c(&a0->mUnk_40) != 0) {
         data_02159eb4->mUnk_1ce0 = 4;
-        data_02159eb4->mUnk_48c0 = 4;
+        data_02159eb4->mMainMenuChoice = 4;
     }
     if (func_02107d0c(&a0->mUnk_7c) != 0) {
         data_02159eb4->mUnk_1ce0 = 5;
-        data_02159eb4->mUnk_48c0 = 5;
+        data_02159eb4->mMainMenuChoice = 5;
     }
     if (func_02107d0c(&a0->mUnk_b8) != 0) {
         data_02159eb4->mUnk_1ce0 = 1;
-        data_02159eb4->mUnk_48c0 = 1;
+        data_02159eb4->mMainMenuChoice = 1;
     }
     if (func_02107d0c(&a0->mUnk_f4) == 0) {
         return;
     }
     data_02159eb4->mUnk_1ce0 = 2;
-    data_02159eb4->mUnk_48c0 = 2;
+    data_02159eb4->mMainMenuChoice = 2;
 }
 
 void func_020efaec(void) {}
@@ -219,10 +219,10 @@ void func_020efae8(void) {}
 
 void func_020efa04(struct Unk020efe44 *a0) {
     a0->mUnk_00 = 0;
-    data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_838 = 1;
-    data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 1;
+    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_838 = 1;
+    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
     func_020ed458(0xd, "/fs_mainMenu_bg.NCLR", "/fs_mainMenu_bg.NCGR", "", "/fs_mainMenu_bg.NSCR");
-    if (data_02159eb4->mUnk_bc == 3) {
+    if (data_02159eb4->mPrevScene == 3) {
         func_021082b0(&a0->mUnk_130);
         func_021082b0(&a0->mUnk_150);
         func_021082b0(&a0->mUnk_170);
@@ -280,30 +280,30 @@ void func_020ef8e4(struct Unk020efe44 *a0) {
         return;
     }
     if (func_02003a34() != 0) {
-        data_02159eb4->mUnk_4868 = 1;
+        data_02159eb4->mLeaveDone = 1;
     }
 }
 
 void func_020ef7b8(struct Unk020efe44 *a0) {
     if (func_02107d0c(&a0->mUnk_04) != 0) {
-        data_02159eb4->mUnk_48c4 = 1;
+        data_02159eb4->mMapChoice = 1;
         func_02102bc0(2, data_02144878, 0);
     }
     if (func_02107d0c(&a0->mUnk_40) != 0) {
-        data_02159eb4->mUnk_48c4 = 2;
+        data_02159eb4->mMapChoice = 2;
         func_02102bc0(2, data_02144880, 0);
     }
     if (func_02107d0c(&a0->mUnk_7c) != 0) {
-        data_02159eb4->mUnk_48c4 = 3;
+        data_02159eb4->mMapChoice = 3;
         func_02102bc0(2, data_02144884, 0);
     }
     if (func_02107d0c(&a0->mUnk_b8) != 0) {
-        data_02159eb4->mUnk_48c4 = 4;
+        data_02159eb4->mMapChoice = 4;
         func_02102bc0(2, data_0214487c, 0);
     }
     if (func_02107d0c(&a0->mUnk_f4) == 0) {
         return;
     }
-    data_02159eb4->mUnk_48c4 = 5;
+    data_02159eb4->mMapChoice = 5;
     func_02102bc0(2, data_02144874, 0);
 }

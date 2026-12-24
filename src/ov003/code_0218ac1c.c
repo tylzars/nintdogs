@@ -167,7 +167,7 @@ s32 func_ov003_0218ac1c(struct DogObject *a0) {
         func_0203e5e8(a0, 0x35e);
         return 1;
     }
-    if ((data_02159e94->mUnk_82.mUnk_02 & 1) != 0) {
+    if ((data_02159e94->mUnk_82.mFlags & 1) != 0) {
         switch (a0->mConditionKind) {
             case 0:
                 return func_ov003_0218b2f8(a0);

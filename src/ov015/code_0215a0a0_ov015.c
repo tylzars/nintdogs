@@ -276,16 +276,16 @@ void func_ov015_0215a144(void) {
 
         v3 = 0;
         v2 = 0;
-        if ((u16) (data_0214d5fc.mUnk_02 & 0x20) != 0) {
+        if ((u16) (gKeyState.mDown & 0x20) != 0) {
             v2 = -0x100;
         }
-        if ((u16) (data_0214d5fc.mUnk_02 & 0x10) != 0) {
+        if ((u16) (gKeyState.mDown & 0x10) != 0) {
             v2 = 0x100;
         }
-        if ((u16) (data_0214d5fc.mUnk_02 & 0x40) != 0) {
+        if ((u16) (gKeyState.mDown & 0x40) != 0) {
             v3 = 0x100;
         }
-        if ((u16) (data_0214d5fc.mUnk_02 & 0x80) != 0) {
+        if ((u16) (gKeyState.mDown & 0x80) != 0) {
             v3 = -0x100;
         }
         MTX_RotAxis43(&b3, &v1->mUnk_60, data_02124e64[(u16) v3 >> 4 << 1], data_02124e64[((u16) v3 >> 4 << 1) + 1]);
@@ -301,20 +301,20 @@ void func_ov015_0215a144(void) {
     func_01ff832c(-VEC_Mag(&b0), &v1->mUnk_48, &v1->mUnk_3c, &v1->mUnk_30);
     v9 = func_020ca604(data_ov015_0215ab88);
     v4 = 0;
-    if ((u16) (data_0214d5fc.mUnk_02 & 2) != 0) {
+    if ((u16) (gKeyState.mDown & 2) != 0) {
         v4 = -0x333;
     }
-    if ((u16) (data_0214d5fc.mUnk_02 & 0x400) != 0) {
+    if ((u16) (gKeyState.mDown & 0x400) != 0) {
         v4 = 0x333;
     }
     v9->mUnk_30.y += v4;
     v9->mUnk_3c.y += v4;
     v9 = func_020ca604(data_ov015_0215ab88);
     v5 = 0;
-    if ((u16) (data_0214d5fc.mUnk_02 & 0x200) != 0) {
+    if ((u16) (gKeyState.mDown & 0x200) != 0) {
         v5 = -0x333;
     }
-    if ((u16) (data_0214d5fc.mUnk_02 & 0x100) != 0) {
+    if ((u16) (gKeyState.mDown & 0x100) != 0) {
         v5 = 0x333;
     }
     v10 = MUL_FIXED12_ROUNDED(v5, v9->mUnk_48.z);
@@ -322,7 +322,7 @@ void func_ov015_0215a144(void) {
     v12 = MUL_FIXED12_ROUNDED(v5, v9->mUnk_48.x);
     func_ov015_0215a144_inline(&v9->mUnk_30, v12, v11, v10);
     v6 = 0;
-    if ((u16) (data_0214d5fc.mUnk_00 & 1) != 0) {
+    if ((u16) (gKeyState.mPressed & 1) != 0) {
         Vec3 b2;
         Vec3 *v13;
 
@@ -363,7 +363,7 @@ s32 func_ov015_0215a0a0(void) {
     do {
         func_0200412c();
         func_ov015_0215a144();
-        if (func_02003a00() != 0 && (u16) (data_0214d5fc.mUnk_00 & 8) != 0) {
+        if (func_02003a00() != 0 && (u16) (gKeyState.mPressed & 8) != 0) {
             v1 = 0;
         }
         func_02003fa4();

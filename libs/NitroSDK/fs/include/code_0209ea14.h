@@ -32,7 +32,7 @@ struct Unk020fdfd4 {
     /* 0 */ u8 pad_00[0x1];
 };
 
-extern struct Unk02145f98B data_0213de78;
+extern struct SceneHandlers data_0213de78;
 
 struct Unk02102d24W *func_0209ea14(s32 a0, s32 a1);
 void func_0209edb0(void);
@@ -52,7 +52,7 @@ struct Unk0209f304Z;
 struct Unk0209f75c;
 struct Unk0209f75cB;
 struct Unk0214cf5cB;
-struct Unk02145f98B;
+struct SceneHandlers;
 
 struct Unk0209f304Z {
     /* 0 */ s32 pad_00[2];

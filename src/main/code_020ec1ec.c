@@ -145,9 +145,9 @@ void func_020ecb28(struct Unk020ecb28 *a0) {
         case 0x1200:
             v2 = 0;
             a0->mUnk_1c = a0->mUnk_1c + 1;
-            if ((data_0214d624.mUnk_02 & 2) != 0) {
+            if ((gTouchState.mFlags & 2) != 0) {
                 v2 = 1;
-            } else if ((u16) (data_0214d5fc.mUnk_00 & 0xc03) != 0) {
+            } else if ((u16) (gKeyState.mPressed & 0xc03) != 0) {
                 v2 = 1;
             } else if (a0->mUnk_1c >= 0x2a30) {
                 v2 = 1;
@@ -224,7 +224,7 @@ void func_020ec8f8(struct Unk0203b934_108 *a0) {
     v1 = a0->mUnk_2e;
     switch (v1) {
         case 0:
-            if (data_02159eb4->mUnk_b8 != 0x1e) {
+            if (data_02159eb4->mScene != 0x1e) {
                 return;
             }
             func_020dec84(a0);

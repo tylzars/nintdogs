@@ -6559,9 +6559,9 @@ data_02131aa0 kind:data(any) addr:0x02131aa0
 data_02131aac kind:data(any) addr:0x02131aac
 data_02131ab8 kind:data(any) addr:0x02131ab8
 data_02131acc kind:data(any) addr:0x02131acc
-data_02131ad8 kind:data(any) addr:0x02131ad8
-data_02131b24 kind:data(any) addr:0x02131b24
-data_02131b48 kind:data(any) addr:0x02131b48
+gItemPickCount kind:data(any) addr:0x02131ad8
+gItemPickTotals kind:data(any) addr:0x02131b24
+gItemPickEntries kind:data(any) addr:0x02131b48
 data_02131b49 kind:data(any) addr:0x02131b49
 data_02132260 kind:data(any) addr:0x02132260
 data_02132514 kind:data(any) addr:0x02132514
@@ -10442,8 +10442,8 @@ data_0214cf5c kind:bss addr:0x0214cf5c
 data_0214cf60 kind:bss addr:0x0214cf60
 data_0214cfe0 kind:bss addr:0x0214cfe0
 data_0214d5e0 kind:bss addr:0x0214d5e0
-data_0214d5fc kind:bss addr:0x0214d5fc
-data_0214d624 kind:bss addr:0x0214d624
+gKeyState kind:bss addr:0x0214d5fc
+gTouchState kind:bss addr:0x0214d624
 data_0214d628 kind:bss addr:0x0214d628
 data_0214d62c kind:bss addr:0x0214d62c
 data_0214d630 kind:bss addr:0x0214d630

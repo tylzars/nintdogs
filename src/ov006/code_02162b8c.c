@@ -224,7 +224,7 @@ void func_ov006_02163050(void) {
     s32 v28;
     s32 v30;
     struct Unkov006_02164264 *v31;
-    struct Unk020fbf44B b16;
+    struct CellState b16;
     Vec3 b32;
 
     v1 = data_ov006_02164264;
@@ -259,15 +259,15 @@ void func_ov006_02163050(void) {
         if (v15 != 0) {
             func_02027658(v15, &b32);
             v16 = data_02159e78;
-            b16.mUnk_06 = b32.x * 0x84 / v16->mUnk_0c + 0x80;
+            b16.mOffsetX = b32.x * 0x84 / v16->mUnk_0c + 0x80;
             v17 = data_ov006_02164264;
             v18 = b32.z * 0x64 / v16->mUnk_0c + 0x60;
-            b16.mUnk_00 = 1;
-            b16.mUnk_0a = v14;
-            b16.mUnk_0c = v14;
-            b16.mUnk_04 = 1;
-            b16.mUnk_08 = v18;
-            func_020fbe04(v17->mUnk_15c, v17->mUnk_158, data_02159eb4->mUnk_1de8, &b16, v14, 0x28);
+            b16.mVisible = 1;
+            b16.mShiftX = v14;
+            b16.mShiftY = v14;
+            b16.mPriority = 1;
+            b16.mOffsetY = v18;
+            func_020fbe04(v17->mUnk_15c, v17->mUnk_158, data_02159eb4->mSubOamBuffer, &b16, v14, 0x28);
         }
         v4++;
     } while (v4 < 3);
@@ -278,19 +278,21 @@ void func_ov006_02163050(void) {
                 if (v24->mUnk_66[v19][v20] >= 0) {
                     if (v19 == v2 && v20 == v3) {
                         v23 = ((v24->mUnk_2a[v19] >> 4) & 1) == 0;
-                        b16.mUnk_00 = v23;
+                        b16.mVisible = v23;
                     } else {
-                        b16.mUnk_00 = 1;
+                        b16.mVisible = 1;
                     }
                     v24 = data_ov006_02164264;
-                    b16.mUnk_06 = v24->mUnk_b6[v19][0] +
-                                  data_ov006_02163d84[v24->mUnk_52[v19]][v24->mUnk_142[v19]][v24->mUnk_8e[v19][v20]][0];
-                    b16.mUnk_08 = v24->mUnk_b6[v19][1] +
-                                  data_ov006_02163d84[v24->mUnk_52[v19]][v24->mUnk_142[v19]][v24->mUnk_8e[v19][v20]][1];
-                    b16.mUnk_0a = 0;
-                    b16.mUnk_0c = 0;
-                    b16.mUnk_04 = 1;
-                    func_020fbe04(v24->mUnk_15c, v24->mUnk_158, data_02159eb4->mUnk_1de8, &b16, 0,
+                    b16.mOffsetX =
+                        v24->mUnk_b6[v19][0] +
+                        data_ov006_02163d84[v24->mUnk_52[v19]][v24->mUnk_142[v19]][v24->mUnk_8e[v19][v20]][0];
+                    b16.mOffsetY =
+                        v24->mUnk_b6[v19][1] +
+                        data_ov006_02163d84[v24->mUnk_52[v19]][v24->mUnk_142[v19]][v24->mUnk_8e[v19][v20]][1];
+                    b16.mShiftX = 0;
+                    b16.mShiftY = 0;
+                    b16.mPriority = 1;
+                    func_020fbe04(v24->mUnk_15c, v24->mUnk_158, data_02159eb4->mSubOamBuffer, &b16, 0,
                                   v24->mUnk_11a[v19][v20]);
                 }
             }
@@ -304,17 +306,17 @@ void func_ov006_02163050(void) {
     do {
         if (v28 == v2) {
             v30 = ((data_ov006_02164264->mUnk_2a[v28] >> 4) & 1) == 0;
-            b16.mUnk_00 = v30;
+            b16.mVisible = v30;
         } else {
-            b16.mUnk_00 = 1;
+            b16.mVisible = 1;
         }
         v31 = data_ov006_02164264;
-        b16.mUnk_06 = v31->mUnk_b6[v28][0];
-        b16.mUnk_08 = v31->mUnk_b6[v28][1];
-        b16.mUnk_0a = 0;
-        b16.mUnk_0c = 0;
-        b16.mUnk_04 = 1;
-        func_020fbe04(v31->mUnk_15c, v31->mUnk_158, data_02159eb4->mUnk_1de8, &b16, 0, v31->mUnk_106[v28]);
+        b16.mOffsetX = v31->mUnk_b6[v28][0];
+        b16.mOffsetY = v31->mUnk_b6[v28][1];
+        b16.mShiftX = 0;
+        b16.mShiftY = 0;
+        b16.mPriority = 1;
+        func_020fbe04(v31->mUnk_15c, v31->mUnk_158, data_02159eb4->mSubOamBuffer, &b16, 0, v31->mUnk_106[v28]);
         v28--;
     } while (v28 >= 0);
 }

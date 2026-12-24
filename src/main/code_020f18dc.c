@@ -32,13 +32,13 @@ static inline s32 func_020f21e4_inline(s32 a0) {
     s32 v0;
     s32 v1;
     struct Unk020f1e64 *v2;
-    struct Unk020f1f90 *v3;
+    struct BgTextBoxData *v3;
 
     v0 = -1;
-    v2 = &data_02159eb8->mUnk_04;
+    v2 = &data_02159eb8->mBoxes;
     for (v1 = 0; v1 < 0x18; v1++) {
         v3 = &v2->mUnk_18;
-        if (v2->mUnk_04 != 0 && v2->mUnk_08 != 0 && v3->mUnk_00 == a0) {
+        if (v2->mUnk_04 != 0 && v2->mUnk_08 != 0 && v3->mKey == a0) {
             v0 = v1;
             break;
         }
@@ -47,12 +47,12 @@ static inline s32 func_020f21e4_inline(s32 a0) {
     return v0;
 }
 
-static inline u16 *func_020f1da8_inline(struct Unk02159eb8 *a0, struct Unk020f1f90 *a1) {
+static inline u16 *func_020f1da8_inline(struct TextBoxPool *a0, struct BgTextBoxData *a1) {
     u16 *v1;
 
-    v1 = (u16 *) &a0->mUnk_2948;
+    v1 = (u16 *) &a0->mCharBuffer;
     if (v1 != 0) {
-        v1 += (a1->mUnk_24 << 5) / 2;
+        v1 += (a1->mCharIndex << 5) / 2;
     }
     return v1;
 }
@@ -63,16 +63,16 @@ s32 func_020f2314(s32 a0, Unk02085d14 *a1, struct Unk020fbde0 *a2, s32 a3, s32 a
     struct Unk020f1e64 *v5;
     s32 v3;
     struct Unk020f1e64 *v4;
-    struct Unk02159eb8 *v2;
+    struct TextBoxPool *v2;
     s32 v1;
 
     v1 = -1;
     v2 = data_02159eb8;
     v3 = 0;
-    v4 = &v2->mUnk_04;
+    v4 = &v2->mBoxes;
     v5 = v4;
     do {
-        if (v5->mUnk_00 == a0 && v5->mUnk_08 != 0 && v5->mUnk_18.mUnk_00 == a3) {
+        if (v5->mUnk_00 == a0 && v5->mUnk_08 != 0 && v5->mUnk_18.mKey == a3) {
             v1 = v3;
             break;
         }
@@ -80,7 +80,7 @@ s32 func_020f2314(s32 a0, Unk02085d14 *a1, struct Unk020fbde0 *a2, s32 a3, s32 a
         v5++;
     } while (v3 < 0x18);
     if (v1 < 0) {
-        v6 = &v2->mUnk_04;
+        v6 = &v2->mBoxes;
         v1 = -1;
         v3 = 0;
         do {
@@ -94,7 +94,7 @@ s32 func_020f2314(s32 a0, Unk02085d14 *a1, struct Unk020fbde0 *a2, s32 a3, s32 a
         func_020f240c(&v4[v1], a1, a2, a3, a0, a4);
         v3 = 0;
         v9 = 0;
-        v6 = &data_02159eb8->mUnk_04;
+        v6 = &data_02159eb8->mBoxes;
         do {
             if (v6->mUnk_04 != 0 && v6->mUnk_08 != 0) {
                 v3 += v6->mUnk_18.mUnk_0c;
@@ -112,7 +112,7 @@ void func_020f2254(s32 a0, s32 a1, s32 a2) {
     struct Unk020f240cW *v2;
     struct Unk02102d24W *v5;
 
-    v1 = &data_02159eb8->mUnk_04;
+    v1 = &data_02159eb8->mBoxes;
     if (a2 < 0 || a2 > 0xf) {
         return;
     }
@@ -140,11 +140,11 @@ void func_020f20fc(void) {
     struct Unk020f1e64 *v2;
     s32 v3;
     s32 v4;
-    struct Unk020f1f90 *v5;
+    struct BgTextBoxData *v5;
     s32 v6;
 
     v1 = 0;
-    v2 = &data_02159eb8->mUnk_04;
+    v2 = &data_02159eb8->mBoxes;
     v3 = 0;
     v4 = 0;
     do {
@@ -152,11 +152,11 @@ void func_020f20fc(void) {
         if (v2->mUnk_04 != 0 && v2->mUnk_08 != 0 && v5->mUnk_194 != 0) {
             v6 = v2->mUnk_00;
             if (v6 != 0) {
-                if (v6 == 1 && data_02159eb4->mUnk_1dec[0].mUnk_00 == 0) {
+                if (v6 == 1 && data_02159eb4->mLayers[0].mTransferPending == 0) {
                     NNS_GfdRegisterNewVramTransferTask(0x13, v5->mUnk_19c, v2->mUnk_10, v2->mUnk_14);
                     v5->mUnk_194 = v4;
                 }
-            } else if (data_02159eb4->mUnk_1dec[2].mUnk_00 == 0) {
+            } else if (data_02159eb4->mLayers[2].mTransferPending == 0) {
                 NNS_GfdRegisterNewVramTransferTask(0x23, v5->mUnk_19c, v2->mUnk_10, v2->mUnk_14);
                 v5->mUnk_194 = v3;
             }
@@ -173,7 +173,7 @@ s32 func_020f20b4(void) {
 
     v1 = 0;
     v2 = 0;
-    v3 = &data_02159eb8->mUnk_04;
+    v3 = &data_02159eb8->mBoxes;
     do {
         if (v3->mUnk_04 != 0 && v3->mUnk_08 != 0) {
             v1 += v3->mUnk_18.mUnk_0c;
@@ -188,22 +188,22 @@ void func_020f2038(s32 a0, s32 a1, s32 a2, s32 a3, u16 a4, s32 a5) {
     struct Unk020f1e64 *v2;
     struct Unk02085e88 *v1;
 
-    v2 = &(&data_02159eb8->mUnk_04)[a1];
+    v2 = &(&data_02159eb8->mBoxes)[a1];
     v1 = data_02159e5c;
     func_02085e88(v1, 0xe011);
     func_020863bc(v1, (struct Unk02086528 *) &v2->mUnk_18.mUnk_0c, a2, a3, a4, a5);
-    v2->mUnk_18.mUnk_20 = 1;
+    v2->mUnk_18.mBgUploadPending = 1;
 }
 
 s32 func_020f1f90(s32 a0, s32 a1, u16 *a2, u16 a3, u16 a4, u16 a5, u16 a6, u16 a7, u16 a8, u16 a9) {
     s32 v1;
     s32 v2;
     struct Unk020f1e64 *v3;
-    struct Unk020f1f90 *v4;
+    struct BgTextBoxData *v4;
 
     v1 = -1;
     v2 = 0;
-    v3 = &data_02159eb8->mUnk_04;
+    v3 = &data_02159eb8->mBoxes;
     do {
         if (v3->mUnk_04 == 0) {
             v3->mUnk_04 = 1;
@@ -211,14 +211,14 @@ s32 func_020f1f90(s32 a0, s32 a1, u16 *a2, u16 a3, u16 a4, u16 a5, u16 a6, u16 a
             v3->mUnk_0c = a5;
             v3->mUnk_0e = a6;
             v3->mUnk_14 = (a5 * a6) << 5;
-            v3->mUnk_18.mUnk_00 = a1;
+            v3->mUnk_18.mKey = a1;
             v4 = &v3->mUnk_18;
-            v4->mUnk_08 = a3;
-            v4->mUnk_0a = a4;
-            v4->mUnk_04 = a2;
-            v4->mUnk_1e = a8;
-            v4->mUnk_1c = a7;
-            v4->mUnk_24 = a9;
+            v4->mMapX = a3;
+            v4->mMapY = a4;
+            v4->mScreenMap = a2;
+            v4->mPalette = a8;
+            v4->mTileStart = a7;
+            v4->mCharIndex = a9;
             func_020f1e64(a0, v3);
             break;
         }
@@ -236,7 +236,7 @@ static inline void func_020f1da8_inline2(u16 a0, void *a1, s32 a2) {
 }
 
 void func_020f1e64(s32 a0, struct Unk020f1e64 *a1) {
-    struct Unk020f1f90 *v1;
+    struct BgTextBoxData *v1;
     u16 v2;
     s32 v3;
     s32 v5;
@@ -248,13 +248,13 @@ void func_020f1e64(s32 a0, struct Unk020f1e64 *a1) {
     u16 v10;
 
     v1 = &a1->mUnk_18;
-    v2 = v1->mUnk_1e << 0xc;
+    v2 = v1->mPalette << 0xc;
     v3 = a1->mUnk_0e;
     v4 = a1->mUnk_0c;
-    v7 = v1->mUnk_08;
-    v8 = v1->mUnk_0a;
-    v9 = v1->mUnk_04;
-    v10 = v1->mUnk_1c;
+    v7 = v1->mMapX;
+    v8 = v1->mMapY;
+    v9 = v1->mScreenMap;
+    v10 = v1->mTileStart;
     for (v5 = 0; v5 < v3; v5++) {
         for (v6 = 0; v6 < v4; v6++) {
             v9[v7 + v6 + (v8 + v5) * 32] = v2 | (v10 + (v6 + v5 * v4)) & 0x3ff;
@@ -262,7 +262,7 @@ void func_020f1e64(s32 a0, struct Unk020f1e64 *a1) {
     }
     a1->mUnk_10 = (u8 *) func_020f1da8_inline(data_02159eb8, v1);
     func_02086528((struct Unk02086528 *) &v1->mUnk_0c, a1->mUnk_10, (u16) (v4 << 3), (u16) (v3 << 3), 0, 0);
-    v1->mUnk_20 = 1;
+    v1->mBgUploadPending = 1;
 }
 
 void func_020f1da8(s32 a0, s32 a1, s32 a2) {
@@ -271,12 +271,12 @@ void func_020f1da8(s32 a0, s32 a1, s32 a2) {
     u16 v3;
     s32 v4;
     struct Unk020f1e64 *v5;
-    struct Unk020f1f90 *v6;
-    struct Unk02159eb8 *v7;
+    struct BgTextBoxData *v6;
+    struct TextBoxPool *v7;
 
     v1 = a2 & 0xf;
     v7 = data_02159eb8;
-    v5 = &(&v7->mUnk_04)[a1];
+    v5 = &(&v7->mBoxes)[a1];
     v6 = &v5->mUnk_18;
     v2 = v5->mUnk_14;
     v3 = 0;
@@ -290,24 +290,24 @@ void func_020f1da8(s32 a0, s32 a1, s32 a2) {
         v3 |= v1 << v4 * 4;
     }
     func_020f1da8_inline2(v3, func_020f1da8_inline(v7, v6), v2);
-    v6->mUnk_20 = 1;
+    v6->mBgUploadPending = 1;
 }
 
 void func_020f1d30(void) {
     s32 v1;
     struct Unk020f1e64 *v2;
     s32 v3;
-    struct Unk020f1f90 *v4;
+    struct BgTextBoxData *v4;
 
     v1 = 0;
-    v2 = &data_02159eb8->mUnk_04;
+    v2 = &data_02159eb8->mBoxes;
     v3 = 0;
     do {
         if (v2->mUnk_04 != 0 && v2->mUnk_08 == 0) {
             v4 = &v2->mUnk_18;
-            if (v4->mUnk_20 != 0) {
-                v4->mUnk_20 = v3;
-                func_02103688(v4->mUnk_00, v2->mUnk_10, v4->mUnk_1c << 5, v2->mUnk_14);
+            if (v4->mBgUploadPending != 0) {
+                v4->mBgUploadPending = v3;
+                func_02103688(v4->mKey, v2->mUnk_10, v4->mTileStart << 5, v2->mUnk_14);
             }
         }
         v1++;
@@ -328,7 +328,7 @@ void func_020f1d00(s32 a0, s32 a1) {
 static inline void func_020f1ba4_inline(s32 a0, s32 a1, struct Unk02085ce8B *a2, struct Unk020f1e64 **a3,
                                         struct Unk020861a4Z *b32, struct Unk020861a4Z *b34) {
     b32->mUnk_00_0 = 0;
-    *a3 = &data_02159eb8->mUnk_04;
+    *a3 = &data_02159eb8->mBoxes;
     b32->mUnk_00_12 = a2->mUnk_00_c;
     b32->mUnk_00_14 = a2->mUnk_00_e;
     b34->mUnk_00_0 = 0;

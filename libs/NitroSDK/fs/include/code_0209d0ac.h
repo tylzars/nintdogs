@@ -111,7 +111,7 @@ struct Unk02123cfc_108 {
 
 struct Unk0209dc90W {
     /* 0000 */ struct Unk0209fea8 mUnk_00;
-    /* 0068 */ struct Unk021482b8B mUnk_68[70];
+    /* 0068 */ struct ItemEntry mUnk_68[70];
     /* 0928 */ s32 mUnk_928;
     /* 092c */ s32 mUnk_92c;
     /* 0930 */ s32 mUnk_930;
@@ -137,7 +137,7 @@ void func_0209e178(void);
 struct Unk02102d24W;
 struct Unk02123cfc_108;
 struct Unk0214cf5cB;
-struct Unk02145f98B;
+struct SceneHandlers;
 
 struct Unk0209e17cC {
     /* 0 */ char *mUnk_00;
@@ -174,6 +174,6 @@ extern const struct Unk0209e17cC data_0212bf18;
 extern const struct Unk0209e17cC data_0212bf24;
 extern const struct Unk0209e17cB data_0212bf30[];
 extern struct Unk0209ff1cY data_0213db0c;
-extern struct Unk02145f98B data_0213dd8c;
+extern struct SceneHandlers data_0213dd8c;
 
 void func_0209e17c(struct Unk0209dc90W *a0);

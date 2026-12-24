@@ -5,7 +5,7 @@
 struct Unk020cbf5c;
 struct Unk020f66a4;
 struct Unk020f6becZ;
-struct Unk02145f98B;
+struct SceneHandlers;
 
 struct Unk020f6becZ {
     /* 00 */ s32 mUnk_00;
@@ -15,7 +15,7 @@ struct Unk020f6becZ {
     /* 10 */ s32 mUnk_10;
 };
 
-extern struct Unk02145f98B data_02144d1c;
+extern struct SceneHandlers data_02144d1c;
 
 void func_020f66a4(struct Unk020f66a4 *a0);
 void func_020f67d8(struct Unk020f66a4 *a0, struct Unk020cbf5c *a1);

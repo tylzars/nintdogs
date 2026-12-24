@@ -134,8 +134,8 @@ void func_02109b68(struct Unk02109b68 *a0) {
     func_0210334c(2, v6);
     func_021034d8(2, v7);
     func_021032f0(2, v8);
-    data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_838 = 1;
-    data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 1;
+    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_838 = 1;
+    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
     v9 = a0->mUnk_00;
     switch (v9) {
         case 3:
@@ -154,7 +154,7 @@ void func_02109b68(struct Unk02109b68 *a0) {
     func_02108378(&a0->mUnk_08, 2, data_021475ec, 1, 0x11b, 0, 0xf);
     func_021080b8(&a0->mUnk_08);
     func_020f9a28();
-    data_02159eb4->mUnk_1115c = 0;
+    data_02159eb4->mFadeEnabled = 0;
     func_02102c14(2, 0, 1);
     func_02102c14(2, 1, 1);
     func_020ecbf8(0);
@@ -164,19 +164,19 @@ void func_02109b54(struct Unk02109b68 *a0) {
     func_02107f2c(&a0->mUnk_08, 0);
 }
 
-struct Unk02145f98B data_021475f4 = {0,
-                                     'e@@@',
-                                     'Titl',
-                                     (s32(*)()) func_02109b68,
-                                     (s32(*)()) func_02109b54,
-                                     (s32(*)()) func_02109b48,
-                                     (s32(*)()) func_02109a74,
-                                     (s32(*)()) func_02109a70,
-                                     (s32(*)()) func_02109a6c,
-                                     (s32(*)()) func_02109a5c,
-                                     (s32(*)()) func_02109a30,
-                                     (s32(*)()) func_02109a24,
-                                     (s32(*)()) func_021099f4};
+struct SceneHandlers data_021475f4 = {0,
+                                      'e@@@',
+                                      'Titl',
+                                      (s32(*)()) func_02109b68,
+                                      (s32(*)()) func_02109b54,
+                                      (s32(*)()) func_02109b48,
+                                      (s32(*)()) func_02109a74,
+                                      (s32(*)()) func_02109a70,
+                                      (s32(*)()) func_02109a6c,
+                                      (s32(*)()) func_02109a5c,
+                                      (s32(*)()) func_02109a30,
+                                      (s32(*)()) func_02109a24,
+                                      (s32(*)()) func_021099f4};
 
 void func_02109b48(struct Unk02109b68 *a0) {
     a0->mUnk_28 = 0;
@@ -242,6 +242,6 @@ void func_02109a24(struct Unk02109b68 *a0) {
 void func_021099f4(struct Unk02109b68 *a0) {
     a0->mUnk_28 = a0->mUnk_28 + 1;
     if (a0->mUnk_28 > 0) {
-        data_02159eb4->mUnk_4868 = 1;
+        data_02159eb4->mLeaveDone = 1;
     }
 }
