@@ -1,5 +1,16 @@
 #include "code_020609e8.h"
 
+static inline char *func_02060e2c_inline(char *a0, s32 a1, u8 a2) {
+    if (a1 != 0) {
+        *--a0 = '-';
+    } else if (a2 == 1) {
+        *--a0 = '+';
+    } else if (a2 == 2) {
+        *--a0 = ' ';
+    }
+    return a0;
+}
+
 char *func_02060e2c(s32 a0, char *a1, Unk0205ee34 a2) {
     s32 v1;
     u8 v3;
@@ -84,14 +95,7 @@ char *func_02060e2c(s32 a0, char *a1, Unk0205ee34 a2) {
         *--v10 = v8;
         *--v10 = '0';
     }
-    if (v1 != 0) {
-        *--v10 = '-';
-    } else if (v3 == 1) {
-        *--v10 = '+';
-    } else if (v3 == 2) {
-        *--v10 = ' ';
-    }
-    return v10;
+    return func_02060e2c_inline(v10, v1, v3);
 }
 
 char *func_020609e8(s64 a0, char *a1, Unk0205ee34 a2) {
@@ -178,12 +182,5 @@ char *func_020609e8(s64 a0, char *a1, Unk0205ee34 a2) {
         *--v10 = v8;
         *--v10 = '0';
     }
-    if (v1 != 0) {
-        *--v10 = '-';
-    } else if (v3 == 1) {
-        *--v10 = '+';
-    } else if (v3 == 2) {
-        *--v10 = ' ';
-    }
-    return v10;
+    return func_02060e2c_inline(v10, v1, v3);
 }

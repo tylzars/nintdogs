@@ -16,6 +16,23 @@
 #include "main/code_020dac24.h"
 #include "main/code_020db09c.h"
 
+static inline void func_020da558_inline(struct Unk02159e84 *a0) {
+    func_020d0f88(a0->mUnk_2c);
+    if (func_020d128c() != 0) {
+        a0->mUnk_04 = 5;
+        a0->mUnk_06 = 0;
+        func_020d2c64(1, 0x835, (s32(*)()) 1, 0, 0);
+        func_0208ff8c(0x43);
+        func_020d084c(0, 0, 0);
+        func_020d08e8();
+        func_020d0c6c(0, 0, 0, 1);
+    } else {
+        a0->mUnk_04 = 9;
+        a0->mUnk_06 = 0;
+        func_020d2c64(1, 0x838, 0, 0, 0);
+    }
+}
+
 void func_020da558(void) {
     struct Unk02159e84 *v1;
 
@@ -68,20 +85,7 @@ void func_020da558(void) {
             }
             switch (data_02159e64->mUnk_9a) {
                 case 0:
-                    func_020d0f88(v1->mUnk_2c);
-                    if (func_020d128c() != 0) {
-                        v1->mUnk_04 = 5;
-                        v1->mUnk_06 = 0;
-                        func_020d2c64(1, 0x835, (s32(*)()) 1, 0, 0);
-                        func_0208ff8c(0x43);
-                        func_020d084c(0, 0, 0);
-                        func_020d08e8();
-                        func_020d0c6c(0, 0, 0, 1);
-                    } else {
-                        v1->mUnk_04 = 9;
-                        v1->mUnk_06 = 0;
-                        func_020d2c64(1, 0x838, 0, 0, 0);
-                    }
+                    func_020da558_inline(v1);
                     break;
                 case 1:
                     v1->mUnk_04 = 8;
@@ -158,20 +162,7 @@ void func_020da558(void) {
                 return;
             }
             if (v1->mUnk_0c != 0) {
-                func_020d0f88(v1->mUnk_2c);
-                if (func_020d128c() != 0) {
-                    v1->mUnk_04 = 5;
-                    v1->mUnk_06 = 0;
-                    func_020d2c64(1, 0x835, (s32(*)()) 1, 0, 0);
-                    func_0208ff8c(0x43);
-                    func_020d084c(0, 0, 0);
-                    func_020d08e8();
-                    func_020d0c6c(0, 0, 0, 1);
-                } else {
-                    v1->mUnk_04 = 9;
-                    v1->mUnk_06 = 0;
-                    func_020d2c64(1, 0x838, 0, 0, 0);
-                }
+                func_020da558_inline(v1);
             } else {
                 v1->mUnk_04 = 6;
                 v1->mUnk_06 = 0;

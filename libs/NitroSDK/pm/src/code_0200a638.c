@@ -8,6 +8,11 @@ static inline void func_0200a638_inline(s32 a0, s32 a1, s32 a2, s32 a3, s32 *a4,
     *a5 = MUL_FIXED12_ROUNDED_S64(a3, a0) + MUL_FIXED12_ROUNDED_S64(a2, a1);
 }
 
+static inline void func_0200a638_inline2(Vec3 *a0, s32 a1, s32 a2, s32 a3) {
+    a0->x += MUL_FIXED12_ROUNDED_S64(a1, a3);
+    a0->z += MUL_FIXED12_ROUNDED_S64(a2, a3);
+}
+
 BOOL func_0200a638(const Vec3 *a0, const Vec3 *a1, s32 a2, Vec3 *a3, const Vec3 *a4, u16 a5, s32 a6, s32 a7, s32 a8) {
     BOOL v8 = FALSE;
     Vec3 b1;
@@ -59,22 +64,18 @@ BOOL func_0200a638(const Vec3 *a0, const Vec3 *a1, s32 a2, Vec3 *a3, const Vec3 
     func_0200a638_inline(v15 - v2 - b1.x, v17 - v7, v10, v9, &v20, &v21);
     if (v18 < 0) {
         v8 = TRUE;
-        a3->x += MUL_FIXED12_ROUNDED_S64(v10, v18);
-        a3->z += MUL_FIXED12_ROUNDED_S64(v11, v18);
+        func_0200a638_inline2(a3, v10, v11, v18);
     }
     if (v19 < 0) {
-        a3->x += MUL_FIXED12_ROUNDED_S64(v9, v19);
-        a3->z += MUL_FIXED12_ROUNDED_S64(v10, v19);
+        func_0200a638_inline2(a3, v9, v10, v19);
         v8 = TRUE;
     }
     if (v20 > 0) {
-        a3->x += MUL_FIXED12_ROUNDED_S64(v10, v20);
-        a3->z += MUL_FIXED12_ROUNDED_S64(v11, v20);
+        func_0200a638_inline2(a3, v10, v11, v20);
         v8 = TRUE;
     }
     if (v21 > 0) {
-        a3->x += MUL_FIXED12_ROUNDED_S64(v9, v21);
-        a3->z += MUL_FIXED12_ROUNDED_S64(v10, v21);
+        func_0200a638_inline2(a3, v9, v10, v21);
         v8 = TRUE;
     }
     return v8;

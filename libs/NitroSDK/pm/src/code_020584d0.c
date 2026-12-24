@@ -8,11 +8,10 @@
 #include "code_02034b38.h"
 #include "code_02037a8c.h"
 
-void func_020590fc(struct Unk02025bfc *a0) {
+static inline void func_020590fc_inline(struct Unk02025bfc *a0) {
     struct Unk0214da84 *v1;
     s32 v2;
 
-    a0->mUnk_152 = 0xf1;
     a0->mUnk_158 = func_02034e44(a0);
     a0->mUnk_93 = 5;
     a0->mUnk_97 = 1;
@@ -24,20 +23,14 @@ void func_020590fc(struct Unk02025bfc *a0) {
     a0->mUnk_464 = (u16) ((u32) (v2 << 0x10) >> 0x1f);
 }
 
-void func_02059074(struct Unk02025bfc *a0) {
-    struct Unk0214da84 *v1;
-    s32 v2;
+void func_020590fc(struct Unk02025bfc *a0) {
+    a0->mUnk_152 = 0xf1;
+    func_020590fc_inline(a0);
+}
 
+void func_02059074(struct Unk02025bfc *a0) {
     a0->mUnk_152 = 0xf2;
-    a0->mUnk_158 = func_02034e44(a0);
-    a0->mUnk_93 = 5;
-    a0->mUnk_97 = 1;
-    func_02026468(a0);
-    func_02025690(a0);
-    v1 = data_0214da84;
-    v2 = v1->mUnk_00 * 0x10dcd + 1;
-    v1->mUnk_00 = v2;
-    a0->mUnk_464 = (u16) ((u32) (v2 << 0x10) >> 0x1f);
+    func_020590fc_inline(a0);
 }
 
 void func_02059008(struct Unk02025bfc *a0) {

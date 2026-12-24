@@ -145,6 +145,26 @@ s32 func_020da228(void) {
     return v1;
 }
 
+static inline void func_020d9d10_inline(struct Unk020d9938B *a0) {
+    a0->mUnk_00 = -1;
+    a0->mUnk_02 = -1;
+    a0->mUnk_04 = 0;
+    a0->mUnk_06 = 0;
+    a0->mUnk_08 = 0;
+    a0->mUnk_0a = -1;
+}
+
+static inline void func_020d9d10_inline2(struct Unk020d9938B *a0, s16 a1, s32 a2, s32 a3,
+                                         const struct Unk020d9938 *a4) {
+    a0->mUnk_00 = a1;
+    a0->mUnk_02 = a2;
+    a0->mUnk_04 = 1;
+    if (a1 >= 0) {
+        a0->mUnk_06 = a3;
+    }
+    a0->mUnk_0a = a4->mUnk_08;
+}
+
 void func_020d9d10(void) {
     s32 v9;
     struct Unk020d92fc b5;
@@ -161,12 +181,7 @@ void func_020d9d10(void) {
     u8 b12[28];
     struct Unk020d9518 b11;
 
-    b1.mUnk_00 = -1;
-    b1.mUnk_02 = -1;
-    b1.mUnk_04 = 0;
-    b1.mUnk_06 = 0;
-    b1.mUnk_08 = 0;
-    b1.mUnk_0a = -1;
+    func_020d9d10_inline(&b1);
     func_020d9a3c(func_02002e48(func_02002e50()));
     while (TRUE) {
         s32 v1;
@@ -174,12 +189,7 @@ void func_020d9d10(void) {
         func_02002fc0((struct Unk02002e48 *) b0, func_020d63d4);
         func_020d9938(&b2, &b1);
         v1 = func_02002e60(b0, &b2);
-        b1.mUnk_00 = -1;
-        b1.mUnk_02 = -1;
-        b1.mUnk_04 = 0;
-        b1.mUnk_06 = 0;
-        b1.mUnk_08 = 0;
-        b1.mUnk_0a = -1;
+        func_020d9d10_inline(&b1);
         switch (v1) {
             case 2:
                 func_02002fc0((struct Unk02002e48 *) b0, func_020e7b6c);
@@ -235,13 +245,7 @@ void func_020d9d10(void) {
                     func_02002e60(b6, &b5);
                     v3 = b5.mUnk_04;
                 }
-                b1.mUnk_00 = v2;
-                b1.mUnk_02 = 4;
-                b1.mUnk_04 = 1;
-                if (v2 >= 0) {
-                    b1.mUnk_06 = v3;
-                }
-                b1.mUnk_0a = b2.mUnk_08;
+                func_020d9d10_inline2(&b1, v2, 4, v3, &b2);
                 break;
             }
             case 0xb: {
@@ -262,13 +266,7 @@ void func_020d9d10(void) {
                     func_02002e60(b9, &b8);
                     v6 = b8.mUnk_04;
                 }
-                b1.mUnk_00 = v5;
-                b1.mUnk_02 = 5;
-                b1.mUnk_04 = 1;
-                if (v5 >= 0) {
-                    b1.mUnk_06 = v6;
-                }
-                b1.mUnk_0a = b2.mUnk_08;
+                func_020d9d10_inline2(&b1, v5, 5, v6, &b2);
                 break;
             }
             case 0x18:

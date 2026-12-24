@@ -2,6 +2,15 @@
 #include "code_02067c84.h"
 #include "main/code_02092f14.h"
 
+static inline void func_02093bc4_inline(s32 a0, u32 *a1, s32 *a2) {
+    if (a0 >= 0x3fff) {
+        (*a1)++;
+    }
+    if (a0 >= 0x7f58) {
+        (*a2)++;
+    }
+}
+
 s32 func_02093bc4(struct Unk02093bc4 *a0, s16 *a1, s32 a2) {
     s32 v18;
     s32 v2;
@@ -54,12 +63,7 @@ s32 func_02093bc4(struct Unk02093bc4 *a0, s16 *a1, s32 a2) {
             a0->mUnk_04[v2] = v8;
             a0->mUnk_64[v2] = v9;
             v28 = v8 >= v9 ? v8 : v9;
-            if (v28 >= 0x3fff) {
-                v11++;
-            }
-            if (v28 >= 0x7f58) {
-                v10++;
-            }
+            func_02093bc4_inline(v28, &v11, &v10);
             v2++;
         }
         a0->mUnk_04[v2] = v18;
@@ -69,12 +73,7 @@ s32 func_02093bc4(struct Unk02093bc4 *a0, s16 *a1, s32 a2) {
         if (v18 < v21) {
             v18 = v21;
         }
-        if (v18 >= 0x3fff) {
-            v11++;
-        }
-        if (v18 >= 0x7f58) {
-            v10++;
-        }
+        func_02093bc4_inline(v18, &v11, &v10);
         v2++;
     }
     if (v11 > 0x18 && (u32) (v10 * 0x64) / v11 > 0x50) {
@@ -96,6 +95,39 @@ s32 func_02093b94(struct Unk02093b94 *a0, struct Unk02093b94B *a1) {
     return v1;
 }
 
+static inline void func_02093760_inline(s32 a0, s32 a1, s32 *a2, s32 *a3) {
+    s16 v1;
+
+    if (a0 > a1) {
+        v1 = a0 / a1;
+    } else {
+        v1 = a1 / a0;
+    }
+    if (v1 >= 5) {
+        (*a2)++;
+        if (v1 > 10) {
+            v1 = v1 >= 30 ? 30 : v1;
+            *a3 -= v1 - 10;
+        }
+    }
+}
+
+static inline void func_02093760_inline2(s32 *a0, s32 a1, s32 *a2, s32 *a3, s32 *a4, s32 *a5, s32 *a6) {
+    (*a0)++;
+    if (a1 != 0 && *a2 == a1 - 1) {
+        *a3 += 2;
+        (*a4)++;
+    }
+    if (*a5 > 10) {
+        *a3 -= *a5 * 2;
+    }
+    if (*a6 < *a5) {
+        *a6 = *a5;
+    }
+    *a2 = a1;
+    *a5 = 0;
+}
+
 s32 func_02093760(struct Unk02093bc4 *a0, struct Unk02093bc4 *a1, s32 *a2) {
     s32 v1;
     s32 v2;
@@ -115,7 +147,6 @@ s32 func_02093760(struct Unk02093bc4 *a0, struct Unk02093bc4 *a1, s32 *a2) {
     s32 v16;
     s32 v17;
     s32 v18;
-    s16 v19;
     s32 v20;
     s32 v21;
     s32 v22;
@@ -131,7 +162,6 @@ s32 func_02093760(struct Unk02093bc4 *a0, struct Unk02093bc4 *a1, s32 *a2) {
     s32 v32;
     s32 v33;
     s32 v34;
-    s16 v35;
     s32 v36;
 
     v2 = 0;
@@ -166,32 +196,9 @@ s32 func_02093760(struct Unk02093bc4 *a0, struct Unk02093bc4 *a1, s32 *a2) {
             v20 = (v5 > v8 ? v5 : v8) / 4 + 2000;
             if (v13 < v20 ||
                 (v13 < v20 + v14 && (v14 - (v8 - v15) >= 0 ? v14 - (v8 - v15) : -(v14 - (v8 - v15))) < 3200)) {
-                v6++;
-                if (v4 != 0 && v11 == v4 - 1) {
-                    v18 += 2;
-                    v9++;
-                }
-                if (v10 > 10) {
-                    v18 -= v10 * 2;
-                }
-                if (v17 < v10) {
-                    v17 = v10;
-                }
-                v11 = v4;
-                v10 = 0;
+                func_02093760_inline2(&v6, v4, &v11, &v18, &v9, &v10, &v17);
             } else {
-                if (v5 > v8) {
-                    v19 = v5 / v8;
-                } else {
-                    v19 = v8 / v5;
-                }
-                if (v19 >= 5) {
-                    v10++;
-                    if (v19 > 10) {
-                        v19 = v19 >= 30 ? 30 : v19;
-                        v18 -= v19 - 10;
-                    }
-                }
+                func_02093760_inline(v5, v8, &v10, &v18);
                 if (v9 > 4) {
                     v18 += v9;
                 }
@@ -237,32 +244,9 @@ s32 func_02093760(struct Unk02093bc4 *a0, struct Unk02093bc4 *a1, s32 *a2) {
             v36 = (v33 > v34 ? v33 : v34) / 4 + 2000;
             if (v29 < v36 ||
                 (v29 < v36 + v30 && (v30 - (v34 - v31) >= 0 ? v30 - (v34 - v31) : -(v30 - (v34 - v31))) < 3200)) {
-                v24++;
-                if (v21 != 0 && v28 == v21 - 1) {
-                    v25 += 2;
-                    v26++;
-                }
-                if (v27 > 10) {
-                    v25 -= v27 * 2;
-                }
-                if (v23 < v27) {
-                    v23 = v27;
-                }
-                v28 = v21;
-                v27 = 0;
+                func_02093760_inline2(&v24, v21, &v28, &v25, &v26, &v27, &v23);
             } else {
-                if (v33 > v34) {
-                    v35 = v33 / v34;
-                } else {
-                    v35 = v34 / v33;
-                }
-                if (v35 >= 5) {
-                    v27++;
-                    if (v35 > 10) {
-                        v35 = v35 >= 30 ? 30 : v35;
-                        v25 -= v35 - 10;
-                    }
-                }
+                func_02093760_inline(v33, v34, &v27, &v25);
                 if (v26 > 4) {
                     v25 += v26;
                 }

@@ -10,6 +10,21 @@
 #include "code_02043bbc.h"
 #include "main/code_02057148.h"
 
+static inline s32 func_02056110_inline(struct Unk0200cf88 *a0) {
+    struct Unk02027f7c *v1;
+
+    v1 = func_02036258(a0);
+    if ((func_0204469c() & 0x10) == 0) {
+        return func_0202fa5c(a0);
+    }
+    if (!v1) {
+        return 0;
+    }
+    a0->mUnk_484 = func_02027884((struct Unk02027884 *) a0, v1);
+    func_0203e5e8(a0, 0x295);
+    return 1;
+}
+
 s32 func_02056110(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1) {
     s32 v1;
     struct Unk0214da84 *v2;
@@ -17,12 +32,9 @@ s32 func_02056110(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1) {
     u16 v4;
     struct Unk02027f7c *v5;
     struct Unk02027f7c *v6;
-    struct Unk02027f7c *v7;
     struct Unk0214da84 *v8;
     s32 v9;
     u16 v10;
-    struct Unk02027f7c *v11;
-    struct Unk02027f7c *v12;
 
     v1 = func_0202774c(a0, a1);
     switch (v1) {
@@ -53,16 +65,7 @@ s32 func_02056110(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1) {
                     func_0203e5e8(a0, 0x28f);
                     return 1;
                 case 2:
-                    v7 = func_02036258(a0);
-                    if ((func_0204469c() & 0x10) == 0) {
-                        return func_0202fa5c(a0);
-                    }
-                    if (!v7) {
-                        return 0;
-                    }
-                    a0->mUnk_484 = func_02027884((struct Unk02027884 *) a0, v7);
-                    func_0203e5e8(a0, 0x295);
-                    return 1;
+                    return func_02056110_inline(a0);
             }
             break;
         case 1:
@@ -72,31 +75,13 @@ s32 func_02056110(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1) {
             v10 = (u32) (v9 << 0x10) >> 0x1f;
             switch (v10) {
                 case 0:
-                    v11 = func_02036258(a0);
-                    if ((func_0204469c() & 0x10) == 0) {
-                        return func_0202fa5c(a0);
-                    }
-                    if (!v11) {
-                        return 0;
-                    }
-                    a0->mUnk_484 = func_02027884((struct Unk02027884 *) a0, v11);
-                    func_0203e5e8(a0, 0x295);
-                    return 1;
+                    return func_02056110_inline(a0);
                 case 1:
                     return func_02057148(a0, a1, 0);
             }
             break;
         case 0:
-            v12 = func_02036258(a0);
-            if ((func_0204469c() & 0x10) == 0) {
-                return func_0202fa5c(a0);
-            }
-            if (!v12) {
-                return 0;
-            }
-            a0->mUnk_484 = func_02027884((struct Unk02027884 *) a0, v12);
-            func_0203e5e8(a0, 0x295);
-            return 1;
+            return func_02056110_inline(a0);
     }
     return 0;
 }

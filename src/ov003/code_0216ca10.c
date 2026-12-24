@@ -207,7 +207,7 @@ void func_ov003_0216d00c(struct Unk02025bfc *a0) {
     a0->mUnk_152 = 0x8e;
     a0->mUnk_98 = 1;
     v1 = func_02028114(a0);
-    a0->mUnk_240 = (s32) (((s64) v1 * -0x4c + 0x800) >> 12);
+    a0->mUnk_240 = MUL_FIXED12_ROUNDED_S64(v1, -0x4c);
     a0->mUnk_244 = 0x111;
     a0->mUnk_24c = 0xb36;
     func_02025ba0(a0);
