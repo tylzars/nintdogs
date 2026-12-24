@@ -2,4 +2,6 @@
 
 #include "types.h"
 
-void func_0210de64(void *a0);
+struct Unk0210de0c;
+
+void func_0210de64(struct Unk0210de0c *a0);

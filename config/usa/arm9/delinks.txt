@@ -3792,6 +3792,10 @@ src/main/code_0210d5dc.c:
     .text       start:0x0210d5dc end:0x0210de64
 
 // provisional: file name and boundaries
+src/main/code_0210de64.c:
+    .text       start:0x0210de64 end:0x0210e47c
+
+// provisional: file name and boundaries
 src/main/code_0210e47c.c:
     .text       start:0x0210e47c end:0x0210e4ac
 
