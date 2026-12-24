@@ -3,6 +3,15 @@
 #include "main/code_020042d8.h"
 #include "registers.h"
 
+static inline void func_0200493c_inline(vu16 *a0, struct Unk0200493cB *a1) {
+    *a0 = (*a0 & ~3) | a1->mUnk_00;
+    if (a1->mUnk_02 != 0) {
+        *a0 = *a0 | 0x40;
+    } else {
+        *a0 = *a0 & ~0x40;
+    }
+}
+
 void func_0200493c(struct Unk0200493c *a0, s32 a1) {
     s32 v1;
     struct Unk0200493cB *v2;
@@ -19,92 +28,52 @@ void func_0200493c(struct Unk0200493c *a0, s32 a1) {
         case 1:
             if (a1 != 0) {
                 *(volatile s32 *) 0x400001c = 0;
-                reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | v2->mUnk_00;
-                if (v2->mUnk_02 != 0) {
-                    reg_G2_BG3CNT = reg_G2_BG3CNT | 0x40;
-                } else {
-                    reg_G2_BG3CNT = reg_G2_BG3CNT & ~0x40;
-                }
+                func_0200493c_inline(&reg_G2_BG3CNT, v2);
                 reg_G2_BG3CNT = (v2->mUnk_04 << 0xe) | (reg_G2_BG3CNT & 0x43) | (v2->mUnk_06 << 7) |
                                 (v2->mUnk_08 << 8) | (v2->mUnk_0a << 2);
                 return;
             }
             *(volatile s32 *) 0x400101c = 0;
-            reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | v2->mUnk_00;
-            if (v2->mUnk_02 != 0) {
-                reg_G2S_DB_BG3CNT = reg_G2S_DB_BG3CNT | 0x40;
-            } else {
-                reg_G2S_DB_BG3CNT = reg_G2S_DB_BG3CNT & ~0x40;
-            }
+            func_0200493c_inline(&reg_G2S_DB_BG3CNT, v2);
             reg_G2S_DB_BG3CNT = (v2->mUnk_04 << 0xe) | (reg_G2S_DB_BG3CNT & 0x43) | (v2->mUnk_06 << 7) |
                                 (v2->mUnk_08 << 8) | (v2->mUnk_0a << 2);
             return;
         case 2:
             if (a1 != 0) {
                 G2x_SetBGyAffine_(&reg_G2_BG3PA, b8, 0, 0, 0, 0);
-                reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | v2->mUnk_00;
-                if (v2->mUnk_02 != 0) {
-                    reg_G2_BG3CNT = reg_G2_BG3CNT | 0x40;
-                } else {
-                    reg_G2_BG3CNT = reg_G2_BG3CNT & ~0x40;
-                }
+                func_0200493c_inline(&reg_G2_BG3CNT, v2);
                 reg_G2_BG3CNT = (v2->mUnk_04 << 0xe) | (reg_G2_BG3CNT & 0x43) | (v2->mUnk_08 << 8) |
                                 (v2->mUnk_0a << 2) | (v2->mUnk_06 << 0xd);
                 return;
             }
             G2x_SetBGyAffine_(&reg_G2S_DB_BG3PA, b8, 0, 0, 0, 0);
-            reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | v2->mUnk_00;
-            if (v2->mUnk_02 != 0) {
-                reg_G2S_DB_BG3CNT = reg_G2S_DB_BG3CNT | 0x40;
-            } else {
-                reg_G2S_DB_BG3CNT = reg_G2S_DB_BG3CNT & ~0x40;
-            }
+            func_0200493c_inline(&reg_G2S_DB_BG3CNT, v2);
             reg_G2S_DB_BG3CNT = (v2->mUnk_04 << 0xe) | (reg_G2S_DB_BG3CNT & 0x43) | (v2->mUnk_08 << 8) |
                                 (v2->mUnk_0a << 2) | (v2->mUnk_06 << 0xd);
             return;
         case 3:
             if (a1 != 0) {
                 G2x_SetBGyAffine_(&reg_G2_BG3PA, b8, 0, 0, 0, 0);
-                reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | v2->mUnk_00;
-                if (v2->mUnk_02 != 0) {
-                    reg_G2_BG3CNT = reg_G2_BG3CNT | 0x40;
-                } else {
-                    reg_G2_BG3CNT = reg_G2_BG3CNT & ~0x40;
-                }
+                func_0200493c_inline(&reg_G2_BG3CNT, v2);
                 v3 = v2->mUnk_08;
                 reg_G2_BG3CNT = (v2->mUnk_04 << 0xe) | (reg_G2_BG3CNT & 0x43) | (v3 << 8) | (v2->mUnk_06 << 0xd);
                 return;
             }
             G2x_SetBGyAffine_(&reg_G2S_DB_BG3PA, b8, 0, 0, 0, 0);
-            reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | v2->mUnk_00;
-            if (v2->mUnk_02 != 0) {
-                reg_G2S_DB_BG3CNT = reg_G2S_DB_BG3CNT | 0x40;
-            } else {
-                reg_G2S_DB_BG3CNT = reg_G2S_DB_BG3CNT & ~0x40;
-            }
+            func_0200493c_inline(&reg_G2S_DB_BG3CNT, v2);
             v3 = v2->mUnk_08;
             reg_G2S_DB_BG3CNT = (v2->mUnk_04 << 0xe) | (reg_G2S_DB_BG3CNT & 0x43) | (v3 << 8) | (v2->mUnk_06 << 0xd);
             return;
         case 4:
             if (a1 != 0) {
                 G2x_SetBGyAffine_(&reg_G2_BG3PA, b8, 0, 0, 0, 0);
-                reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | v2->mUnk_00;
-                if (v2->mUnk_02 != 0) {
-                    reg_G2_BG3CNT = reg_G2_BG3CNT | 0x40;
-                } else {
-                    reg_G2_BG3CNT = reg_G2_BG3CNT & ~0x40;
-                }
+                func_0200493c_inline(&reg_G2_BG3CNT, v2);
                 v3 = v2->mUnk_08;
                 reg_G2_BG3CNT = (v2->mUnk_04 << 0xe) | (reg_G2_BG3CNT & 0x43) | 0x80 | (v3 << 8) | (v2->mUnk_06 << 0xd);
                 return;
             }
             G2x_SetBGyAffine_(&reg_G2S_DB_BG3PA, b8, 0, 0, 0, 0);
-            reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | v2->mUnk_00;
-            if (v2->mUnk_02 != 0) {
-                reg_G2S_DB_BG3CNT = reg_G2S_DB_BG3CNT | 0x40;
-            } else {
-                reg_G2S_DB_BG3CNT = reg_G2S_DB_BG3CNT & ~0x40;
-            }
+            func_0200493c_inline(&reg_G2S_DB_BG3CNT, v2);
             v3 = v2->mUnk_08;
             reg_G2S_DB_BG3CNT =
                 (v2->mUnk_04 << 0xe) | (reg_G2S_DB_BG3CNT & 0x43) | 0x80 | (v3 << 8) | (v2->mUnk_06 << 0xd);
@@ -112,23 +81,13 @@ void func_0200493c(struct Unk0200493c *a0, s32 a1) {
         case 5:
             if (a1 != 0) {
                 G2x_SetBGyAffine_(&reg_G2_BG3PA, b8, 0, 0, 0, 0);
-                reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | v2->mUnk_00;
-                if (v2->mUnk_02 != 0) {
-                    reg_G2_BG3CNT = reg_G2_BG3CNT | 0x40;
-                } else {
-                    reg_G2_BG3CNT = reg_G2_BG3CNT & ~0x40;
-                }
+                func_0200493c_inline(&reg_G2_BG3CNT, v2);
                 v3 = v2->mUnk_08;
                 reg_G2_BG3CNT = (v2->mUnk_04 << 0xe) | (reg_G2_BG3CNT & 0x43) | 0x84 | (v3 << 8) | (v2->mUnk_06 << 0xd);
                 return;
             }
             G2x_SetBGyAffine_(&reg_G2S_DB_BG3PA, b8, 0, 0, 0, 0);
-            reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | v2->mUnk_00;
-            if (v2->mUnk_02 != 0) {
-                reg_G2S_DB_BG3CNT = reg_G2S_DB_BG3CNT | 0x40;
-            } else {
-                reg_G2S_DB_BG3CNT = reg_G2S_DB_BG3CNT & ~0x40;
-            }
+            func_0200493c_inline(&reg_G2S_DB_BG3CNT, v2);
             v3 = v2->mUnk_08;
             reg_G2S_DB_BG3CNT =
                 (v2->mUnk_04 << 0xe) | (reg_G2S_DB_BG3CNT & 0x43) | 0x84 | (v3 << 8) | (v2->mUnk_06 << 0xd);

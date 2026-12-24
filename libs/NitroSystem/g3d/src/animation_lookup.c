@@ -4,6 +4,18 @@
 #include "render_object_resources_2.h"
 #include "texture_pattern_anim_lookup.h"
 
+static inline const NNSG3dResDictTreeNode *func_020784dc_inline(const NNSG3dResDictTreeNode *a0,
+                                                                const NNSG3dResDictTreeNode *a1, const u32 *a2) {
+    const NNSG3dResDictTreeNode *v4;
+
+    v4 = a0 + a1->mIdxLeft;
+    while (a1->mRefBit > v4->mRefBit) {
+        a1 = v4;
+        v4 = a0 + (&v4->mIdxLeft)[(a2[v4->mRefBit >> 5] >> (v4->mRefBit & 0x1f)) & 1];
+    }
+    return v4;
+}
+
 // Dictionaries of 16 or more entries are searched through their tree.
 void *NNS_G3dGetResDataByName(const void *dict, const u32 *name) {
     const NNSG3dResDict *resDict;
@@ -37,11 +49,7 @@ void *NNS_G3dGetResDataByName(const void *dict, const u32 *name) {
         base = resDict->mNode;
         prev = base;
         if (prev->mIdxLeft != 0) {
-            node = base + prev->mIdxLeft;
-            while (prev->mRefBit > node->mRefBit) {
-                prev = node;
-                node = base + (&node->mIdxLeft)[(name[node->mRefBit >> 5] >> (node->mRefBit & 0x1f)) & 1];
-            }
+            node = func_020784dc_inline(base, prev, name);
             dictEntries = OFFSET_PTR(const NNSG3dResDictEntryHeader, resDict, resDict->mOfsEntry);
             entryName = DICT_ENTRY_NAME(dictEntries, node->mIdxEntry);
             if (entryName[0] == name[0] && entryName[1] == name[1] && entryName[2] == name[2] &&
@@ -86,11 +94,7 @@ int NNS_G3dGetResDictIdxByName(const void *dict, const u32 *name) {
         base = resDict->mNode;
         prev = base;
         if (prev->mIdxLeft != 0) {
-            node = base + prev->mIdxLeft;
-            while (prev->mRefBit > node->mRefBit) {
-                prev = node;
-                node = base + (&node->mIdxLeft)[(name[node->mRefBit >> 5] >> (node->mRefBit & 0x1f)) & 1];
-            }
+            node = func_020784dc_inline(base, prev, name);
             dictEntries = OFFSET_PTR(const NNSG3dResDictEntryHeader, resDict, resDict->mOfsEntry);
             entryName = DICT_ENTRY_NAME(dictEntries, node->mIdxEntry);
             if (entryName[0] == name[0] && entryName[1] == name[1] && entryName[2] == name[2] &&

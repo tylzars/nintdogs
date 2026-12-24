@@ -80,6 +80,17 @@ single:
     }
 }
 
+static inline u32 func_02079428_inline(u32 a0, u32 a1) {
+    if (a0 & 0xc0000000) {
+        if (a0 & 0x40000000) {
+            a1 = (a1 & 1) + (a1 >> 1);
+        } else {
+            a1 = (a1 & 3) + (a1 >> 2);
+        }
+    }
+    return a1;
+}
+
 void getTransDataEx_(s32 *out, s32 frame, const u32 *desc, const NNSG3dResJntAnm *jntAnm) {
     u32 lastStep;
     const u8 *values;
@@ -95,13 +106,7 @@ void getTransDataEx_(s32 *out, s32 frame, const u32 *desc, const NNSG3dResJntAnm
     values = (const u8 *) jntAnm + desc[1];
     info = desc[0];
     if (frameIndex == jntAnm->mNumFrame - 1) {
-        if (info & 0xc0000000) {
-            if (info & 0x40000000) {
-                frameIndex = (frameIndex & 1) + (frameIndex >> 1);
-            } else {
-                frameIndex = (frameIndex & 3) + (frameIndex >> 2);
-            }
-        }
+        frameIndex = func_02079428_inline(info, frameIndex);
         if (jntAnm->mFlag & JOINT_ANIM_WRAP_AROUND) {
             stepBits = frame & FIXED12_FRACTION_MASK;
             if (info & 0x20000000) {
@@ -156,6 +161,16 @@ void getTransDataEx_(s32 *out, s32 frame, const u32 *desc, const NNSG3dResJntAnm
         sample1 = (&((const s32 *) values)[frameIndex])[1];
     }
     *out = (sample0 * step + ((fraction * (sample1 - sample0)) >> 12)) >> stepBits;
+}
+
+static inline void func_020791f8_inline(s32 *a0, u32 a1, const FxPairS16 *a2, const FxPairS32 *a3, u32 a4) {
+    if (a1 & 0x20000000) {
+        a0[0] = a2[a4].mFirst;
+        a0[1] = a2[a4].mSecond;
+    } else {
+        a0[0] = a3[a4].mFirst;
+        a0[1] = a3[a4].mSecond;
+    }
 }
 
 void getScaleData_(s32 *out, s32 frame, const u32 *desc, const NNSG3dResJntAnm *jntAnm) {
@@ -226,13 +241,7 @@ void getScaleData_(s32 *out, s32 frame, const u32 *desc, const NNSG3dResJntAnm *
         frameIndex >>= 2;
     }
 single:
-    if (info & 0x20000000) {
-        out[0] = values16[frameIndex].mFirst;
-        out[1] = values16[frameIndex].mSecond;
-    } else {
-        out[0] = values32[frameIndex].mFirst;
-        out[1] = values32[frameIndex].mSecond;
-    }
+    func_020791f8_inline(out, info, values16, values32, frameIndex);
     return;
 half:
     if (info & 0x20000000) {
@@ -266,24 +275,12 @@ void getScaleDataEx_(s32 *out, s32 frame, const u32 *desc, const NNSG3dResJntAnm
     values32 = OFFSET_PTR(const FxPairS32, jntAnm, desc[1]);
     info = desc[0];
     if (frameIndex == jntAnm->mNumFrame - 1) {
-        if (info & 0xc0000000) {
-            if (info & 0x40000000) {
-                frameIndex = (frameIndex & 1) + (frameIndex >> 1);
-            } else {
-                frameIndex = (frameIndex & 3) + (frameIndex >> 2);
-            }
-        }
+        frameIndex = func_02079428_inline(info, frameIndex);
         if (jntAnm->mFlag & JOINT_ANIM_WRAP_AROUND) {
             nextIndex = 0;
             goto last;
         }
-        if (info & 0x20000000) {
-            out[0] = values16[frameIndex].mFirst;
-            out[1] = values16[frameIndex].mSecond;
-        } else {
-            out[0] = values32[frameIndex].mFirst;
-            out[1] = values32[frameIndex].mSecond;
-        }
+        func_020791f8_inline(out, info, values16, values32, frameIndex);
         return;
     }
     if (info & 0xc0000000) {
@@ -333,6 +330,25 @@ void getScaleDataEx_(s32 *out, s32 frame, const u32 *desc, const NNSG3dResJntAnm
     out[1] = (invScale0 * step + ((fraction * (invScale1 - invScale0)) >> 12)) >> stepBits;
 }
 
+static inline void func_02078c38_inline(MtxFx33 *a0) {
+    s32 v2;
+    s32 v3;
+    s32 v4;
+    s32 v5;
+    s32 v6;
+    s32 v7;
+
+    v7 = a0->mRows[1].z;
+    v2 = a0->mRows[0].x;
+    v5 = a0->mRows[1].x;
+    v4 = a0->mRows[0].z;
+    v3 = a0->mRows[0].y;
+    v6 = a0->mRows[1].y;
+    a0->mRows[2].x = (v3 * v7 - v4 * v6) >> 12;
+    a0->mRows[2].y = (v4 * v5 - v2 * v7) >> 12;
+    a0->mRows[2].z = (v2 * v6 - v3 * v5) >> 12;
+}
+
 void getRotData_(MtxFx33 *out, s32 frame, const u32 *desc, const NNSG3dResJntAnm *jntAnm) {
     MtxFx33 startMtx;
     MtxFx33 endMtx;
@@ -346,12 +362,6 @@ void getRotData_(MtxFx33 *out, s32 frame, const u32 *desc, const NNSG3dResJntAnm
     u32 firstIndex;
     u32 secondIndex;
     int needsCross;
-    s32 row0X;
-    s32 row0Y;
-    s32 row0Z;
-    s32 row1X;
-    s32 row1Y;
-    s32 row1Z;
 
     frameIndex = FROM_FIXED12(frame);
     rot3Table = OFFSET_PTR(const s16, jntAnm, jntAnm->mOfsRot3);
@@ -402,15 +412,7 @@ void getRotData_(MtxFx33 *out, s32 frame, const u32 *desc, const NNSG3dResJntAnm
                         out->mRows[2].z = out->mRows[2].z * 3 + startMtx.mRows[2].z;
                         VEC_Normalize(&out->mRows[2], &out->mRows[2]);
                     } else {
-                        row1Z = out->mRows[1].z;
-                        row0X = out->mRows[0].x;
-                        row1X = out->mRows[1].x;
-                        row0Z = out->mRows[0].z;
-                        row0Y = out->mRows[0].y;
-                        row1Y = out->mRows[1].y;
-                        out->mRows[2].x = (row0Y * row1Z - row0Z * row1Y) >> 12;
-                        out->mRows[2].y = (row0Z * row1X - row0X * row1Z) >> 12;
-                        out->mRows[2].z = (row0X * row1Y - row0Y * row1X) >> 12;
+                        func_02078c38_inline(out);
                     }
                     return;
                 }
@@ -437,15 +439,7 @@ void getRotData_(MtxFx33 *out, s32 frame, const u32 *desc, const NNSG3dResJntAnm
             out->mRows[2].z += endMtx.mRows[2].z;
             VEC_Normalize(&out->mRows[2], &out->mRows[2]);
         } else {
-            row1Z = out->mRows[1].z;
-            row0X = out->mRows[0].x;
-            row1X = out->mRows[1].x;
-            row0Z = out->mRows[0].z;
-            row0Y = out->mRows[0].y;
-            row1Y = out->mRows[1].y;
-            out->mRows[2].x = (row0Y * row1Z - row0Z * row1Y) >> 12;
-            out->mRows[2].y = (row0Z * row1X - row0X * row1Z) >> 12;
-            out->mRows[2].z = (row0X * row1Y - row0Y * row1X) >> 12;
+            func_02078c38_inline(out);
         }
         return;
     }
@@ -453,15 +447,7 @@ single:
     if (getRotDataByIdx_(out, rot3Table, rot5Table, values[frameIndex]) == 0) {
         return;
     }
-    row1Z = out->mRows[1].z;
-    row0X = out->mRows[0].x;
-    row1X = out->mRows[1].x;
-    row0Z = out->mRows[0].z;
-    row0Y = out->mRows[0].y;
-    row1Y = out->mRows[1].y;
-    out->mRows[2].x = (row0Y * row1Z - row0Z * row1Y) >> 12;
-    out->mRows[2].y = (row0Z * row1X - row0X * row1Z) >> 12;
-    out->mRows[2].z = (row0X * row1Y - row0Y * row1X) >> 12;
+    func_02078c38_inline(out);
 }
 
 void getRotDataEx_(MtxFx33 *out, s32 frame, const u32 *desc, const NNSG3dResJntAnm *jntAnm) {
@@ -492,13 +478,7 @@ void getRotDataEx_(MtxFx33 *out, s32 frame, const u32 *desc, const NNSG3dResJntA
     info = desc[0];
     values = OFFSET_PTR(const u16, jntAnm, desc[1]);
     if (frameIndex == jntAnm->mNumFrame - 1) {
-        if (info & 0xc0000000) {
-            if (info & 0x40000000) {
-                frameIndex = (frameIndex & 1) + (frameIndex >> 1);
-            } else {
-                frameIndex = (frameIndex & 3) + (frameIndex >> 2);
-            }
-        }
+        frameIndex = func_02079428_inline(info, frameIndex);
         if (jntAnm->mFlag & JOINT_ANIM_WRAP_AROUND) {
             nextIndex = 0;
             goto interp1;
@@ -506,15 +486,7 @@ void getRotDataEx_(MtxFx33 *out, s32 frame, const u32 *desc, const NNSG3dResJntA
         if (getRotDataByIdx_(out, rot3Table, rot5Table, values[frameIndex]) == 0) {
             return;
         }
-        row1Z = out->mRows[1].z;
-        row0X = out->mRows[0].x;
-        row1X = out->mRows[1].x;
-        row0Y = out->mRows[0].y;
-        row0Z = out->mRows[0].z;
-        row1Y = out->mRows[1].y;
-        out->mRows[2].x = (row0Y * row1Z - row0Z * row1Y) >> 12;
-        out->mRows[2].y = (row0Z * row1X - row0X * row1Z) >> 12;
-        out->mRows[2].z = (row0X * row1Y - row0Y * row1X) >> 12;
+        func_02078c38_inline(out);
         return;
     }
     if (info & 0xc0000000) {

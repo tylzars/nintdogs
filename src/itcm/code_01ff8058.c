@@ -96,25 +96,30 @@ static inline void func_01ff86bc_inline(const Vec3 *a0, const Vec3 *a1, Vec3 *a2
     a2->z = a0->z + func_01ff86bc_inline2(a1->z - a0->z, a3);
 }
 
+static inline void func_01ff86bc_inline3(MtxFx33 *a0) {
+    s64 v2;
+
+    v2 = *(s64 *) &data_02124d24;
+    if ((s64) a0->mRows[0].x * a0->mRows[0].x + (s64) a0->mRows[0].y * a0->mRows[0].y +
+            (s64) a0->mRows[0].z * a0->mRows[0].z >=
+        v2) {
+        func_02006a20(&a0->mRows[0], &a0->mRows[0]);
+    }
+    VEC_CrossProduct(&a0->mRows[0], &a0->mRows[1], &a0->mRows[2]);
+    if ((s64) a0->mRows[2].x * a0->mRows[2].x + (s64) a0->mRows[2].y * a0->mRows[2].y +
+            (s64) a0->mRows[2].z * a0->mRows[2].z >=
+        v2) {
+        func_02006a20(&a0->mRows[2], &a0->mRows[2]);
+    }
+    VEC_CrossProduct(&a0->mRows[2], &a0->mRows[0], &a0->mRows[1]);
+}
+
 void func_01ff86bc(MtxFx43 *a0, MtxFx43 *a1, MtxFx43 *a2, s32 a3) {
     MtxFx33 v1;
-    s64 v2;
 
     func_01ff86bc_inline(&a0->mRows[0], &a1->mRows[0], &v1.mRows[0], a3);
     func_01ff86bc_inline(&a0->mRows[1], &a1->mRows[1], &v1.mRows[1], a3);
-    v2 = *(s64 *) &data_02124d24;
-    if ((s64) v1.mRows[0].x * v1.mRows[0].x + (s64) v1.mRows[0].y * v1.mRows[0].y +
-            (s64) v1.mRows[0].z * v1.mRows[0].z >=
-        v2) {
-        func_02006a20(&v1.mRows[0], &v1.mRows[0]);
-    }
-    VEC_CrossProduct(&v1.mRows[0], &v1.mRows[1], &v1.mRows[2]);
-    if ((s64) v1.mRows[2].x * v1.mRows[2].x + (s64) v1.mRows[2].y * v1.mRows[2].y +
-            (s64) v1.mRows[2].z * v1.mRows[2].z >=
-        v2) {
-        func_02006a20(&v1.mRows[2], &v1.mRows[2]);
-    }
-    VEC_CrossProduct(&v1.mRows[2], &v1.mRows[0], &v1.mRows[1]);
+    func_01ff86bc_inline3(&v1);
     a2->mRows[0].x = v1.mRows[0].x;
     a2->mRows[0].y = v1.mRows[0].y;
     a2->mRows[0].z = v1.mRows[0].z;
@@ -128,12 +133,12 @@ void func_01ff86bc(MtxFx43 *a0, MtxFx43 *a1, MtxFx43 *a2, s32 a3) {
 
 static inline void func_01ff838c_inline(const Vec3 *a0, const Vec3 *a1, const Vec3 *a2, Vec3 *a3, s32 a4, s32 a5,
                                         s32 a6) {
-    a3->x = (s32) (((s64) a0->x * a4 + 0x800) >> 12) + (s32) (((s64) a1->x * a5 + 0x800) >> 12) +
-            (s32) (((s64) a2->x * a6 + 0x800) >> 12);
-    a3->y = (s32) (((s64) a0->y * a4 + 0x800) >> 12) + (s32) (((s64) a1->y * a5 + 0x800) >> 12) +
-            (s32) (((s64) a2->y * a6 + 0x800) >> 12);
-    a3->z = (s32) (((s64) a0->z * a4 + 0x800) >> 12) + (s32) (((s64) a1->z * a5 + 0x800) >> 12) +
-            (s32) (((s64) a2->z * a6 + 0x800) >> 12);
+    a3->x =
+        MUL_FIXED12_ROUNDED_S64(a0->x, a4) + MUL_FIXED12_ROUNDED_S64(a1->x, a5) + MUL_FIXED12_ROUNDED_S64(a2->x, a6);
+    a3->y =
+        MUL_FIXED12_ROUNDED_S64(a0->y, a4) + MUL_FIXED12_ROUNDED_S64(a1->y, a5) + MUL_FIXED12_ROUNDED_S64(a2->y, a6);
+    a3->z =
+        MUL_FIXED12_ROUNDED_S64(a0->z, a4) + MUL_FIXED12_ROUNDED_S64(a1->z, a5) + MUL_FIXED12_ROUNDED_S64(a2->z, a6);
 }
 
 void func_01ff838c(const void *a0, const void *a1, const void *a2, void *a3, s32 a4, s32 a5) {
@@ -142,7 +147,6 @@ void func_01ff838c(const void *a0, const void *a1, const void *a2, void *a3, s32
     const Vec3 *v5;
     MtxFx33 *v6;
     MtxFx33 v1;
-    s64 v2;
 
     v3 = a0;
     v4 = a1;
@@ -150,19 +154,7 @@ void func_01ff838c(const void *a0, const void *a1, const void *a2, void *a3, s32
     v6 = a3;
     func_01ff838c_inline(&v3[0], &v4[0], &v5[0], &v1.mRows[0], 0x1000 - a4 - a5, a4, a5);
     func_01ff838c_inline(&v3[1], &v4[1], &v5[1], &v1.mRows[1], 0x1000 - a4 - a5, a4, a5);
-    v2 = *(s64 *) &data_02124d24;
-    if ((s64) v1.mRows[0].x * v1.mRows[0].x + (s64) v1.mRows[0].y * v1.mRows[0].y +
-            (s64) v1.mRows[0].z * v1.mRows[0].z >=
-        v2) {
-        func_02006a20(&v1.mRows[0], &v1.mRows[0]);
-    }
-    VEC_CrossProduct(&v1.mRows[0], &v1.mRows[1], &v1.mRows[2]);
-    if ((s64) v1.mRows[2].x * v1.mRows[2].x + (s64) v1.mRows[2].y * v1.mRows[2].y +
-            (s64) v1.mRows[2].z * v1.mRows[2].z >=
-        v2) {
-        func_02006a20(&v1.mRows[2], &v1.mRows[2]);
-    }
-    VEC_CrossProduct(&v1.mRows[2], &v1.mRows[0], &v1.mRows[1]);
+    func_01ff86bc_inline3(&v1);
     v6->mRows[0].x = v1.mRows[0].x;
     v6->mRows[0].y = v1.mRows[0].y;
     v6->mRows[0].z = v1.mRows[0].z;

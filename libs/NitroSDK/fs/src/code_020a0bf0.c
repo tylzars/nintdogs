@@ -156,6 +156,16 @@ static inline s32 func_020a0e0c_inline(s32 a0, s32 a1, const s16 *a2, const s16 
     return v3;
 }
 
+static inline void func_020a0e0c_inline2(struct Unk0209fea8 *a0) {
+    a0->mUnk_60 = a0->mUnk_60 + 1;
+    a0->mUnk_38 = 1;
+    if (a0->mUnk_60 < 3) {
+        a0->mUnk_54 = 0x10;
+    } else {
+        a0->mUnk_54 = 8;
+    }
+}
+
 void func_020a0e0c(struct Unk0209fea8 *a0) {
     s32 v1;
     s32 v2;
@@ -219,13 +229,7 @@ void func_020a0e0c(struct Unk0209fea8 *a0) {
         a0->mUnk_64 = 1;
         if (a0->mUnk_4c > 0) {
             a0->mUnk_4c = a0->mUnk_4c - 1;
-            a0->mUnk_60 = a0->mUnk_60 + 1;
-            a0->mUnk_38 = 1;
-            if (a0->mUnk_60 < 3) {
-                a0->mUnk_54 = 0x10;
-            } else {
-                a0->mUnk_54 = 8;
-            }
+            func_020a0e0c_inline2(a0);
             func_02102c14(2, (u16) (a0->mUnk_04 + 3), 0);
             func_02102c14(2, (u16) (a0->mUnk_04 + 4), 1);
             if (v8 != 0) {
@@ -238,13 +242,7 @@ void func_020a0e0c(struct Unk0209fea8 *a0) {
         a0->mUnk_64 = 1;
         if (a0->mUnk_4c < a0->mUnk_44 - a0->mUnk_3c + 2) {
             a0->mUnk_4c = a0->mUnk_4c + 1;
-            a0->mUnk_60 = a0->mUnk_60 + 1;
-            a0->mUnk_38 = 1;
-            if (a0->mUnk_60 < 3) {
-                a0->mUnk_54 = 0x10;
-            } else {
-                a0->mUnk_54 = 8;
-            }
+            func_020a0e0c_inline2(a0);
             func_02102c14(2, (u16) a0->mUnk_04, 0);
             func_02102c14(2, (u16) (a0->mUnk_04 + 1), 1);
             if (v9 != 0) {

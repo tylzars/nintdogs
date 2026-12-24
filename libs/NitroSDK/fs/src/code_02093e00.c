@@ -6,33 +6,6 @@
 #include "code_02080ca4.h"
 #include "fixed_divide_and_square_root.h"
 
-static inline void func_0209419c_inline(s32 *a0, s32 a1) {
-    s32 v2;
-    s32 v1;
-    s32 v3;
-    s32 v4;
-
-    v1 = 0;
-    v2 = 0;
-    v3 = a1 / 2;
-    while (TRUE) {
-        a0[v2] = v1;
-        v2++;
-        if (v2 >= a1) {
-            return;
-        }
-        v4 = v3;
-        while (v4 <= v1) {
-            if (v4 == 0) {
-                func_02080ca4();
-            }
-            v1 -= v4;
-            v4 /= 2;
-        }
-        v1 += v4;
-    }
-}
-
 s32 func_02094814(struct Unk021545d8 *a0, s16 *a1, struct Unk020940a0 *a2, s32 a3, s16 a4) {
     s32 v1;
 
@@ -93,15 +66,12 @@ s32 func_020946d0(struct Unk02154664B **a0, u32 a1) {
     return 1;
 }
 
-void func_0209464c(s32 *a0, s32 a1) {
+static inline void func_0209464c_inline(s32 *a0, s32 a1) {
     s32 v2;
     s32 v1;
     s32 v4;
     s32 v3;
 
-    if (a1 > 128) {
-        func_02080ca4();
-    }
     v1 = 0;
     v2 = 0;
     v3 = a1 / 2;
@@ -123,8 +93,15 @@ void func_0209464c(s32 *a0, s32 a1) {
     }
 }
 
+void func_0209464c(s32 *a0, s32 a1) {
+    if (a1 > 128) {
+        func_02080ca4();
+    }
+    func_0209464c_inline(a0, a1);
+}
+
 static inline s32 func_02094204_inline(s32 a0, s32 a1) {
-    return (s32) (((s64) a0 * a1 + 0x800) >> 12);
+    return MUL_FIXED12_ROUNDED_S64(a0, a1);
 }
 
 static inline void func_02094204_inline2(s32 n) {
@@ -169,10 +146,10 @@ static inline void func_02094204_inline2(s32 n) {
                 v3 = data_027c05e0[v1];
                 v4 = data_027c05e0[v2];
                 v12 = data_027c03e0[v2];
-                v13 = (s32) (((s64) v11 * v12 + 0x800) >> 12) + (s32) (((s64) v10 * v4 + 0x800) >> 12);
+                v13 = MUL_FIXED12_ROUNDED_S64(v11, v12) + MUL_FIXED12_ROUNDED_S64(v10, v4);
                 data_027c05e0[v2] = v3 - v13;
                 data_027c05e0[v1] += v13;
-                v14 = (s32) (((s64) v10 * v12 + 0x800) >> 12) - (s32) (((s64) v11 * v4 + 0x800) >> 12);
+                v14 = MUL_FIXED12_ROUNDED_S64(v10, v12) - MUL_FIXED12_ROUNDED_S64(v11, v4);
                 v3 = data_027c03e0[v1];
                 data_027c03e0[v2] = v3 - v14;
                 data_027c03e0[v1] += v14;
@@ -236,7 +213,7 @@ void func_02094204(s16 *a0) {
 }
 
 void func_0209419c(void) {
-    func_0209419c_inline(data_027c01e0, 128);
+    func_0209464c_inline(data_027c01e0, 128);
 }
 
 void func_0209417c(struct Unk021545d8 *a0) {
@@ -366,7 +343,7 @@ s32 func_02093e00(s16 *a0, u32 a1, s32 a2, s32 a3) {
     if (v2 < 0x7ff0 && (v3 = func_02067ca0(0x7ff0, v2)) > 0x1000) {
         for (v1 = 0; v1 < a1; v1++) {
             v10 = a0[v1] << 0xc;
-            a0[v1] = (s32) (((s64) v10 * v3 + 0x800) >> 12) >> 0xc;
+            a0[v1] = MUL_FIXED12_ROUNDED_S64(v10, v3) >> 0xc;
         }
     }
     return v3;

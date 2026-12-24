@@ -86,6 +86,15 @@ s32 func_020cb784(struct Unk020cb784Z *a0, struct Unk020cb784Y *a1, s32 a2, s32 
     return v6;
 }
 
+static inline u16 func_020cb554_inline(u16 a0) {
+    if (a0 >= 0x61 && a0 <= 0x7a) {
+        a0 -= 0x20;
+    } else if (a0 >= 0xe0 && a0 <= 0xfd && a0 != 0xf7) {
+        a0 -= 0x20;
+    }
+    return a0;
+}
+
 s32 func_020cb554(struct Unk02085e88 *a0, u16 *a1, s32 a2, s32 (*a3)(), s32 a4) {
     s32 v1;
     u16 v2;
@@ -165,11 +174,7 @@ s32 func_020cb554(struct Unk02085e88 *a0, u16 *a1, s32 a2, s32 (*a3)(), s32 a4) 
                 break;
             default:
                 if (v4 != 0) {
-                    if (v2 >= 0x61 && v2 <= 0x7a) {
-                        v2 -= 0x20;
-                    } else if (v2 >= 0xe0 && v2 <= 0xfd && v2 != 0xf7) {
-                        v2 -= 0x20;
-                    }
+                    v2 = func_020cb554_inline(v2);
                     v4 = 0;
                 }
                 break;
@@ -271,11 +276,7 @@ u16 *func_020cb2b0(struct Unk02085e88 *a0, u16 *a1, s32 *a2, s32 a3, s32 (*a4)()
                 break;
             default:
                 if (v5 != 0) {
-                    if (v19 >= 0x61 && v19 <= 0x7a) {
-                        v19 -= 0x20;
-                    } else if (v19 >= 0xe0 && v19 <= 0xfd && v19 != 0xf7) {
-                        v19 -= 0x20;
-                    }
+                    v19 = func_020cb554_inline(v19);
                     v5 = 0;
                 }
                 if (a5 != 0) {
@@ -445,11 +446,7 @@ s32 func_020cad58(struct Unk020cb784Z *a0, struct Unk02085e88 *a1, struct Unk020
                 break;
             default:
                 if (b1 != 0) {
-                    if (v41 >= 0x61 && v41 <= 0x7a) {
-                        v41 -= 0x20;
-                    } else if (v41 >= 0xe0 && v41 <= 0xfd && v41 != 0xf7) {
-                        v41 -= 0x20;
-                    }
+                    v41 = func_020cb554_inline(v41);
                     b1 = 0;
                 }
                 func_020863bc(a1, a2, v32 - func_02085eb0(a1, v41), v22, v41, b2);

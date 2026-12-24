@@ -57,31 +57,7 @@ s32 func_0209b034(struct Unk021482b8 *a0, s32 a1) {
     return v1 / 0xa * 0xa;
 }
 
-s32 func_0209afe4(s32 a0, s32 a1) {
-    s32 v3;
-    s32 v1;
-    s32 v2;
-
-    v1 = 1;
-    v2 = 0;
-    if (a0 == 0) {
-        v2 = 1;
-    } else {
-        v3 = 0;
-        if (a1 > 0) {
-            do {
-                v3++;
-                if (a0 >= v1) {
-                    v2++;
-                }
-                v1 = v1 * 0xa;
-            } while (v3 < a1);
-        }
-    }
-    return v2;
-}
-
-static inline s32 func_0209ac14_inline(s32 a0, s32 a1) {
+static inline s32 func_0209afe4_inline(s32 a0, s32 a1) {
     s32 v3;
     s32 v1;
     s32 v2;
@@ -99,6 +75,10 @@ static inline s32 func_0209ac14_inline(s32 a0, s32 a1) {
         }
     }
     return v2;
+}
+
+s32 func_0209afe4(s32 a0, s32 a1) {
+    return func_0209afe4_inline(a0, a1);
 }
 
 static inline void func_0209ac14_inline2(u16 *a0, s32 a1) {
@@ -123,7 +103,7 @@ void func_0209ac14(u16 *a0, s32 a1, s32 a2) {
         a0[3] = a2 / 0xa % 0xa + 0x30;
         a0[4] = a2 % 0xa + 0x30;
     } else if (a2 < 0x186a0) {
-        v1 = func_0209ac14_inline(a2, a1 - 1);
+        v1 = func_0209afe4_inline(a2, a1 - 1);
         for (v3 = 1; v3 < v1; v3++) {
             v2 *= 0xa;
         }
@@ -135,7 +115,7 @@ void func_0209ac14(u16 *a0, s32 a1, s32 a2) {
         a0[v3 + 1] = a2 / 0xa % 0xa + 0x30;
         a0[v3 + 2] = a2 % 0xa + 0x30;
     } else {
-        v1 = func_0209ac14_inline(a2, a1 - 1);
+        v1 = func_0209afe4_inline(a2, a1 - 1);
         for (v3 = 1; v3 < v1; v3++) {
             v2 *= 0xa;
         }

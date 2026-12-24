@@ -122,59 +122,12 @@ void BuildChildPacketUnchecked(u8 *a0, s32 a1) {
     func_0206f53c(a0, 0xffff, 0);
 }
 
-void func_0206f850(s32 a0, s32 a1, void (*a2)()) {
-    s32 v1;
+static inline void func_0206f850_inline(void (*a0)()) {
     Unk0206dc00F *v2;
     s32 v3;
     s32 v4;
     Unk0206dc00E b0;
 
-    v1 = OS_DisableInterrupts();
-    if (gBlockTransferSetupFlag == 1) {
-        OS_RestoreInterrupts(v1);
-        return;
-    }
-    gBlockTransferSetupFlag = 1;
-    func_02070008(0);
-    func_02070054(0);
-    v2 = func_02070118();
-    v3 = 0;
-    v2->mUnk_00.mUnk_00 = v3;
-    v2->mUnk_00.mUnk_08 = v3;
-    v2->mUnk_00.mUnk_0a = v3;
-    v2->mUnk_00.mUnk_10.mUnk_w = v3;
-    v2->mUnk_138.mUnk_00 = v3;
-    v2->mUnk_138.mUnk_08 = v3;
-    v2->mUnk_138.mUnk_0a = v3;
-    v2->mUnk_138.mUnk_10.mUnk_cb = a2;
-    v4 = 0;
-    do {
-        v2->mUnk_1d4[v3].mUnk_03 = v4;
-        v3++;
-    } while (v3 < 0x10);
-    b0.mUnk_00 = v4;
-    TrySetNextRequest(&b0);
-    func_02070164();
-    func_02070124(a0 - 0xe);
-    func_02070134(a1 - 0xe);
-    OS_RestoreInterrupts(v1);
-}
-
-void func_0206f788(void (*a0)()) {
-    s32 v1;
-    Unk0206dc00F *v2;
-    s32 v3;
-    s32 v4;
-    Unk0206dc00E b0;
-
-    v1 = OS_DisableInterrupts();
-    if (gBlockTransferSetupFlag == 1) {
-        OS_RestoreInterrupts(v1);
-        return;
-    }
-    gBlockTransferSetupFlag = 1;
-    func_02070008(-1);
-    func_02070054(0);
     v2 = func_02070118();
     v3 = 0;
     v2->mUnk_00.mUnk_00 = v3;
@@ -193,6 +146,37 @@ void func_0206f788(void (*a0)()) {
     b0.mUnk_00 = v4;
     TrySetNextRequest(&b0);
     func_02070164();
+}
+
+void func_0206f850(s32 a0, s32 a1, void (*a2)()) {
+    s32 v1;
+
+    v1 = OS_DisableInterrupts();
+    if (gBlockTransferSetupFlag == 1) {
+        OS_RestoreInterrupts(v1);
+        return;
+    }
+    gBlockTransferSetupFlag = 1;
+    func_02070008(0);
+    func_02070054(0);
+    func_0206f850_inline(a2);
+    func_02070124(a0 - 0xe);
+    func_02070134(a1 - 0xe);
+    OS_RestoreInterrupts(v1);
+}
+
+void func_0206f788(void (*a0)()) {
+    s32 v1;
+
+    v1 = OS_DisableInterrupts();
+    if (gBlockTransferSetupFlag == 1) {
+        OS_RestoreInterrupts(v1);
+        return;
+    }
+    gBlockTransferSetupFlag = 1;
+    func_02070008(-1);
+    func_02070054(0);
+    func_0206f850_inline(a0);
     func_02070124(0);
     func_02070134(0);
     OS_RestoreInterrupts(v1);
@@ -200,10 +184,6 @@ void func_0206f788(void (*a0)()) {
 
 s32 func_0206f6c4(void) {
     s32 v1;
-    Unk0206dc00F *v2;
-    s32 v3;
-    s32 v4;
-    Unk0206dc00E b0;
 
     v1 = OS_DisableInterrupts();
     if (gBlockTransferSetupFlag == 0) {
@@ -212,24 +192,7 @@ s32 func_0206f6c4(void) {
     gBlockTransferSetupFlag = 0;
     func_02070008(-1);
     func_02070054(0);
-    v2 = func_02070118();
-    v3 = 0;
-    v2->mUnk_00.mUnk_00 = v3;
-    v2->mUnk_00.mUnk_08 = v3;
-    v2->mUnk_00.mUnk_0a = v3;
-    v2->mUnk_00.mUnk_10.mUnk_w = v3;
-    v2->mUnk_138.mUnk_00 = v3;
-    v2->mUnk_138.mUnk_08 = v3;
-    v2->mUnk_138.mUnk_0a = v3;
-    v2->mUnk_138.mUnk_10.mUnk_w = v3;
-    v4 = 0;
-    do {
-        v2->mUnk_1d4[v3].mUnk_03 = v4;
-        v3++;
-    } while (v3 < 0x10);
-    b0.mUnk_00 = v4;
-    TrySetNextRequest(&b0);
-    func_02070164();
+    func_0206f850_inline(0);
     func_02070124(-1);
     func_02070134(-1);
     return OS_RestoreInterrupts(v1);
