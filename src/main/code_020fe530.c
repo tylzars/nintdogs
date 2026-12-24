@@ -354,66 +354,53 @@ void func_020fe9a4(s32 a0) {
 static inline void func_020fe530_inline(struct Unk020fe530Y *a0, s32 a1, u16 *a2, s32 a3, s32 a4) {
     s32 v1;
     struct Unk02085e3c *v2;
-    u16 v3;
     s32 v4;
     s32 v5;
     u32 v6;
 
     for (v1 = a3; v1 <= a4; v1++) {
         v2 = func_02085e3c(a0->mUnk_04, v1);
-        v3 = a2[v1];
         v4 = v2->mUnk_00 << 0x14 >> 0x14;
         v5 = v2->mUnk_02 << 0x14 >> 0x14;
         v6 = v2->mUnk_04;
-        if (v3 != 0) {
-            func_020f2038(0, a1, v4 + (v6 >> 1) - 0x33, v5 - 0x47, v3, 7);
+        if (a2[v1] != 0) {
+            func_020f2038(0, a1, v4 + (v6 >> 1) - 0x33, v5 - 0x47, a2[v1], 7);
         }
     }
 }
 
-// non-matching: regs, order: table, counter and constants in r8, r6, sl, r9 vs sl, r6, r9, r8; the table load before
-// the counter's first value vs after it
 void func_020fe530(struct Unk020fd7f4 *a0) {
     s32 v1;
     struct Unk020fe530Y *v2;
     s32 *v3;
-    u16 *v4;
 
     v1 = a0->mUnk_1c5c.mUnk_00;
     v2 = (struct Unk020fe530Y *) &((struct Unk020edfdc *) data_02159eb4->mUnk_1dec)->mUnk_528;
     v3 = &v2->mUnk_24;
     switch (v1) {
         case 0:
-            v4 = data_021467e8;
-            func_020fe530_inline(v2, a0->mUnk_14, v4, 4, 0x30);
+            func_020fe530_inline(v2, a0->mUnk_14, data_021467e8, 4, 0x30);
             break;
         case 1:
-            v4 = data_02146708;
-            func_020fe530_inline(v2, a0->mUnk_14, v4, 4, 0x30);
+            func_020fe530_inline(v2, a0->mUnk_14, data_02146708, 4, 0x30);
             break;
         case 2:
-            v4 = data_02146778;
-            func_020fe530_inline(v2, a0->mUnk_14, v4, 4, 0x30);
+            func_020fe530_inline(v2, a0->mUnk_14, data_02146778, 4, 0x30);
             break;
         case 3:
-            v4 = data_02146858;
-            func_020fe530_inline(v2, a0->mUnk_14, v4, 9, 0x40);
+            func_020fe530_inline(v2, a0->mUnk_14, data_02146858, 9, 0x40);
             break;
         case 4:
-            v4 = data_021468dc;
-            func_020fe530_inline(v2, a0->mUnk_14, v4, 9, 0x40);
+            func_020fe530_inline(v2, a0->mUnk_14, data_021468dc, 9, 0x40);
             break;
         case 5:
-            v4 = data_02146960;
-            func_020fe530_inline(v2, a0->mUnk_14, v4, 2, 0x39);
+            func_020fe530_inline(v2, a0->mUnk_14, data_02146960, 2, 0x39);
             break;
         case 6:
-            v4 = data_021469e4;
-            func_020fe530_inline(v2, a0->mUnk_14, v4, 2, 0x39);
+            func_020fe530_inline(v2, a0->mUnk_14, data_021469e4, 2, 0x39);
             break;
         case 7:
-            v4 = data_02146a68;
-            func_020fe530_inline(v2, a0->mUnk_14, v4, 2, 0x39);
+            func_020fe530_inline(v2, a0->mUnk_14, data_02146a68, 2, 0x39);
             break;
     }
     *v3 = 1;

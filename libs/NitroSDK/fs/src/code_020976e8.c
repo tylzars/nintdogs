@@ -132,8 +132,8 @@ void func_02097a2c(struct Unk02097a2c *a0, s32 a1, u8 a2, s32 a3, s32 a4, s32 a5
     func_0208022c(a0, (v2 << 2) + 0xc);
 }
 
-// non-matching: size, frame: 4 bytes larger (0x178 vs 0x174); beq around streq fp vs lslne, andeq, swpbne;
-// 70 words differ (first +0x8)
+// non-matching: regs, order: `v1`, `v3`, `v4` in ip, r9, lr vs lr, r5, r6; `v4 >> 3` shifted ahead of the load of `v16`
+// vs behind it (49 words differ)
 s32 func_020978b8(s16 *a0, s8 *a1, u32 a2, struct Unk020978b8B *a3) {
     s32 v23;
     s32 v22;
@@ -144,15 +144,6 @@ s32 func_020978b8(s16 *a0, s8 *a1, u32 a2, struct Unk020978b8B *a3) {
     s32 v17;
     s32 v16;
     s32 v15;
-    s32 v14;
-    s32 v13;
-    s32 v12;
-    s32 v11;
-    s32 v10;
-    s32 v9;
-    s32 v8;
-    s32 v7;
-    s32 v6;
     s32 v5;
     s32 v4;
     s32 v3;
@@ -165,28 +156,14 @@ s32 func_020978b8(s16 *a0, s8 *a1, u32 a2, struct Unk020978b8B *a3) {
     v4 = data_0212bd1c[v1];
     v5 = 0;
     if (a2 != 0) {
-        v6 = -0x8000;
-        v7 = 8;
-        v8 = 4;
-        v9 = 0x58;
-        v10 = 0;
-        v11 = 0;
-        v12 = 0;
-        v13 = 0;
-        v14 = 1;
         do {
             v15 = *a0;
             a0++;
+            v18 = v15 - v3;
+            v19 = v18 < 0 ? 8 : 0;
             v16 = 0;
             v17 = v4 >> 1;
-            v18 = v15 - v3;
-            if (v18 < 0) {
-                v19 = 8;
-            }
             v20 = v4 >> 3;
-            if (v18 >= 0) {
-                v19 = 0;
-            }
             if (v19 != 0) {
                 v18 = -v18;
             }
@@ -220,14 +197,12 @@ s32 func_020978b8(s16 *a0, s8 *a1, u32 a2, struct Unk020978b8B *a3) {
                 v1 = 0x58;
             }
             v4 = data_0212bd1c[v1];
-            if (v5 != 0) {
-                *a1 = (v22 << 4) & 0xf0 | v23;
-                a1++;
-                v5 = 0;
-            } else {
+            if (v5 == 0) {
                 v23 = v22 & 0xf;
-                v5 = 1;
+            } else {
+                *a1++ = (v22 << 4) & 0xf0 | v23;
             }
+            v5 = v5 == 0 ? 1 : 0;
             a2--;
         } while (a2 != 0);
     }

@@ -275,8 +275,6 @@ void func_020a0e0c(struct Unk0209fea8 *a0) {
     }
 }
 
-// non-matching: regs, order: (u16) (mUnk_04 + 7) made after the two divisions vs before them; 20 words differ (first
-// +0x17c)
 void func_020a0bf0(struct Unk0209fea8 *a0) {
     s32 v2;
     s32 v4;
@@ -288,10 +286,10 @@ void func_020a0bf0(struct Unk0209fea8 *a0) {
     s32 v10;
     s32 v11;
     s32 v12;
-    s32 v13;
     s32 v14;
+    s32 v13;
+    s32 v16;
     s32 v15;
-    u16 v16;
     s32 v17;
     s32 v18;
 
@@ -333,7 +331,7 @@ void func_020a0bf0(struct Unk0209fea8 *a0) {
     v13 = a0->mUnk_48;
     v14 = a0->mUnk_44 - a0->mUnk_3c + 2;
     v15 = a0->mUnk_04;
-    v16 = v15 + 7;
+    v16 = (u16) (v15 + 7);
     v17 = a0->mUnk_0c * (v14 - v13) / v14 + a0->mUnk_10 * v13 / v14;
     v18 = v17 - func_0210303c(2, v16);
     func_02102ecc(2, v16, 0, v18);

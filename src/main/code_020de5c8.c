@@ -94,11 +94,11 @@ void func_020dec04(struct Unk0203b934_108 *a0, s32 a1) {
     }
 }
 
-// non-matching: regs: cmp r1, r0 vs cmp r0, r1 at +0x54
 s32 func_020deb98(struct Unk0203b934_108 *a0) {
     s32 v1;
     s32 v2;
     struct Unk0215a028 *v3;
+    enum { func_020deb98_enum } v4;
 
     v1 = a0->mUnk_2c;
     v2 = 1;
@@ -112,8 +112,11 @@ s32 func_020deb98(struct Unk0203b934_108 *a0) {
         }
     } else {
         v3 = (*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00;
-        if (v3 && v3->mUnk_bc == v3->mUnk_b8) {
-            v2 = 0;
+        if (v3) {
+            v4 = v3->mUnk_bc;
+            if (v3->mUnk_b8 == v4) {
+                v2 = 0;
+            }
         }
     }
     return v2;
@@ -146,13 +149,13 @@ s32 func_020deb00(void) {
     return v1;
 }
 
-// non-matching: order: mov r1, r2 at +0x1a4 for the -1 of the looked-up value vs mvneq r1, #0 after the load
+static inline s32 func_020de854_inline(struct Unk02158ac4 *a0) {
+    return a0 ? a0->mUnk_00 : -1;
+}
 void func_020de854(struct Unk0203b934_108 *a0) {
     s32 v1;
     struct Unk0215a028 *v2;
-    enum { func_020de854_enum = -1 } v3;
     struct Unk02158ac4 *v4;
-    s32 v5;
     s32 v6;
     s32 v7;
     void *v8;
@@ -204,17 +207,9 @@ void func_020de854(struct Unk0203b934_108 *a0) {
             }
         }
     } else if (a0->mUnk_4c(a0) != 0) {
-        v3 = -1;
         v4 = data_02158ac4;
-        v5 = -1;
-        if (v4) {
-            v5 = v4->mUnk_00;
-        }
-        if (v5 != v3) {
-            if (v4) {
-                v3 = v4->mUnk_00;
-            }
-            a0->mUnk_34 = v3;
+        if (func_020de854_inline(v4) != -1) {
+            a0->mUnk_34 = func_020de854_inline(v4);
             v6 = data_02158ac4->mUnk_08;
             if (v6 >= 0) {
                 a0->mUnk_38 = a0->mUnk_38 | (1 << v6);

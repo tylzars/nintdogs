@@ -32,7 +32,7 @@ struct Unk02154520 *func_02090d94(void);
 s32 func_02090da0(s32 a0, s32 a1);
 void func_02090e7c(void);
 void func_02090fbc(s32 a0, s32 a1);
-void func_02091138(void);
+void func_02091138(s16 a0);
 void func_0209114c(void);
 void func_02091170(void);
 void func_020911e8(struct Unk0208a2b4 *a0);

@@ -135,69 +135,60 @@ void func_ov004_02160f14(void) {
     NNS_GfdRegisterNewVramTransferTask(0x19, 0, data_ov004_0216e3c0->mUnk_36c4->mUnk_264, 0x2000);
 }
 
-// non-matching: size, frame: the two array addresses at sp #16, sp #4 in r8, r7 vs r6, r5; the case 0 second store
-// address computed twice vs once; 4 bytes larger
+// non-matching: frame, regs, order: mov r9, #0 after three table loads vs before them; str r4, [sp, #4] after the two
+// array addresses vs before them; case 0 loads r1 from b4 then r3 from b12 vs r3 from b12 then r1 from b4
 s32 func_ov004_02160d3c(s32 a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+    s32 v13;
+    s32 v15;
+    s32 v1 = 0;
     s32 v7;
     s32 v8;
     s32 v9;
     struct Unkov004_0216e3c0B *v10;
     s32 v12;
-    s32 v13;
     s32 v14;
-    s32 v15;
+    struct Unkov004_0216e3c0B *v16;
     s32 v19;
-    s32 b4[2];
-    s32 b12[2];
+    s32 b4[2] = {data_ov004_0216df40[0], data_ov004_0216df40[1]};
+    s32 b12[2] = {data_ov004_0216df48[0], data_ov004_0216df48[1]};
 
-    v1 = 0;
-    v2 = data_ov004_0216df40[1];
-    v3 = data_ov004_0216df48[0];
-    v4 = data_ov004_0216df48[1];
-    b4[0] = data_ov004_0216df40[0];
     v7 = 0;
-    b4[1] = v2;
-    b12[0] = v3;
-    b12[1] = v4;
     v8 = 0;
     v9 = 0;
     do {
         v10 = data_ov004_0216e3c0;
-        v12 = (&v10->mUnk_10)[v7];
+        v16 = (struct Unkov004_0216e3c0B *) ((u8 *) v10 + v7);
+        v12 = v16->mUnk_10;
         switch (v12) {
             case 0:
-                v13 = b12[v7];
                 v14 = b4[v7];
+                v13 = b12[v7];
                 v15 = (&v10->mUnk_36c4->mUnk_00)[v7];
                 if (v15 >= v14 + v13 - 3 && v15 < v13 + (v14 + (v14 >> 1)) - 3) {
                     if (a0 != 0) {
-                        (&v10->mUnk_10)[v7] = 1;
+                        v16->mUnk_10 = 1;
                     }
                     v1 = 1;
                 } else if (v15 >= v13 + (v14 + (v14 >> 1)) - 3) {
                     if (a0 != 0) {
-                        (&v10->mUnk_10)[v7] = 2;
+                        v16->mUnk_10 = 2;
                     }
                     v1 = 1;
                 }
                 break;
             case 1:
-                v14 = b4[v7];
                 v13 = b12[v7];
-                v15 = (&v10->mUnk_36c4->mUnk_00)[v7];
+                v14 = b4[v7];
                 v19 = v14 >> 1;
+                v15 = (&v10->mUnk_36c4->mUnk_00)[v7];
                 if (v15 < v13 + (v14 >> 1) + 3) {
                     if (a0 != 0) {
-                        (&v10->mUnk_10)[v7] = v8;
+                        v16->mUnk_10 = v8;
                     }
                     v1 = 1;
                 } else if (v15 >= v13 + (v14 + v19) - 3) {
                     if (a0 != 0) {
-                        (&v10->mUnk_10)[v7] = 2;
+                        v16->mUnk_10 = 2;
                     }
                     v1 = 1;
                 }
@@ -208,12 +199,12 @@ s32 func_ov004_02160d3c(s32 a0) {
                 v15 = (&v10->mUnk_36c4->mUnk_00)[v7];
                 if (v15 < v13 + (v14 >> 1) + 3) {
                     if (a0 != 0) {
-                        (&v10->mUnk_10)[v7] = v9;
+                        v16->mUnk_10 = v9;
                     }
                     v1 = 1;
                 } else if (v15 < v14 + v13 + 3) {
                     if (a0 != 0) {
-                        (&v10->mUnk_10)[v7] = 1;
+                        v16->mUnk_10 = 1;
                     }
                     v1 = 1;
                 }

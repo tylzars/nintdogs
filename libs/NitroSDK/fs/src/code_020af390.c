@@ -248,17 +248,16 @@ s32 func_020af930(struct Unk021249c8 *a0, s32 a1, s32 a2) {
     return 0;
 }
 
-// non-matching: regs: v17 in r8 and the sign of v12 in r6 vs v17 in r6 and the sign in r8; 7 words differ (first +0xcc)
 void func_020af708(s32 a0, MtxFx43 *a1, s32 a2) {
     Vec3 *v1;
-    u16 v17;
     s32 v3;
     s32 v12;
     s32 v15;
     s32 v16;
-    u16 v20;
-    s32 v2;
     s32 v4;
+    u16 v17;
+    s32 v2;
+    u16 v20;
     Vec3 b0;
     Vec3 b12;
     MtxFx43 b24;
@@ -278,7 +277,11 @@ void func_020af708(s32 a0, MtxFx43 *a1, s32 a2) {
     v17 = -(u16) (((s64) v12 * 0x28be60db9391LL + 0x80000000000LL) >> 44);
     v15 = func_020682a4(b0.x, b0.z);
     v20 = ((s64) v15 * 0x28be60db9391LL + 0x80000000000LL) >> 44;
-    v16 = b0.y > 0 ? -v20 : v20;
+    if (b0.y > 0) {
+        v16 = -v20;
+    } else {
+        v16 = v20;
+    }
     MTX_RotX43_(&b120, data_02124e64[0].mUnk_00[(v17 >> 4) * 2], data_02124e64[0].mUnk_00[(v17 >> 4) * 2 + 1]);
     MTX_RotY43_(&b168, data_02124e64[0].mUnk_00[(v20 >> 4) * 2], data_02124e64[0].mUnk_00[(v20 >> 4) * 2 + 1]);
     MTX_RotZ43_(&b216, data_02124e64[0].mUnk_00[((u16) v16 >> 4) * 2],

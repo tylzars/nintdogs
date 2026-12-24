@@ -457,7 +457,14 @@ static inline void func_020c8b58_inline6(struct Unk020c8b58W *a0) {
         func_020c8b58_inline3(&a0->mUnk_1a8[v1]);
     }
 }
-// non-matching: regs: 9 words differ (first +0x88); ip vs r6 for the zero of the second loop and the last counter
+static inline void func_020c8b58_inline7(struct Unk020c8b58W *a0) {
+    func_020c8b58_inline5(a0);
+}
+
+static inline void func_020c8b58_inline8(struct Unk020c8b58W *a0) {
+    func_020c8b58_inline4(a0);
+}
+
 struct Unk020c8b58W *func_020c8b58(void *a0) {
     struct Unk020c8b58W *v1;
 
@@ -471,8 +478,8 @@ struct Unk020c8b58W *func_020c8b58(void *a0) {
     v1->mUnk_32 = 0;
     v1->mUnk_34 = 0;
     v1->mUnk_36 = 0;
-    func_020c8b58_inline4(v1);
-    func_020c8b58_inline5(v1);
+    func_020c8b58_inline8(v1);
+    func_020c8b58_inline7(v1);
     func_020c8b58_inline6(v1);
     v1->mUnk_268 = 0;
     v1->mUnk_270 = 0;

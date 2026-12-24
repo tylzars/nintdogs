@@ -163,7 +163,6 @@ static inline s32 func_ov025_0215a244_inline(void) {
     return 0;
 }
 
-// non-matching: order: the inlined status test at +0x34: mov #1 after the mov #0 block vs before it
 void func_ov025_0215a244(void) {
     s32 v1;
     s32 v2;
@@ -224,7 +223,6 @@ void func_ov025_0215a244(void) {
     data_ov025_0215a7e8 = 0;
 }
 
-// non-matching: order: both inlined status tests at +0xdc and +0x140: mov #1 after the mov #0 block vs before it
 s32 func_ov025_0215a0a0(void) {
     s32 v1;
     s32 v2;

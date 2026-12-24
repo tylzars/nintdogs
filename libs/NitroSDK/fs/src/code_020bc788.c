@@ -333,8 +333,6 @@ s32 func_020bc938(struct Unk020bcfb0 *a0, s32 a1, s32 a2) {
     return v1;
 }
 
-// non-matching: regs: 12 taken from the array base before the index offset is added (sub r2,r5,#12; add r5,r2,r4)
-// vs taken from the offset before the base is added (sub r2,r4,#12; add r5,r5,r2)
 void func_020bc788(struct Unk020bc580 *a0) {
     s32 i;
     s32 v1;
@@ -350,8 +348,8 @@ void func_020bc788(struct Unk020bc580 *a0) {
         }
         v1 = a0->mUnk_18;
         v2 = a0->mUnk_18 * 99 / 100;
-        v4 = &a0->mUnk_04[i];
-        v5 = (a0->mUnk_04 - 1) + i;
+        v4 = (Vec3 *) ((u8 *) a0->mUnk_04 + i * (s32) sizeof(Vec3));
+        v5 = (Vec3 *) ((u8 *) a0->mUnk_04 + (i - 1) * (s32) sizeof(Vec3));
         VEC_Subtract(v4, v5, &d);
         v3 = VEC_Mag(&d);
         if (v3 > v1) {

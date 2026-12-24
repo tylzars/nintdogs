@@ -93,16 +93,11 @@ static inline void func_020edfdc_inline4(struct Unk020edfdc *a0) {
     }
 }
 
-// non-matching: regs: in the last loop pointer, count, zero sl, sb, r8 vs r7, r6, r5; constants r6, r5, r4 vs r4, sl,
-// sb
 void func_020edfdc(void) {
     s32 v1;
     struct Unk020edfdcB *v2;
     s32 v3;
-    s32 v4;
-    struct Unk020edfdc *v5;
     struct Unk02104164 *v6;
-    struct Unk0209f304_108 **v7;
 
     v1 = data_02159eb4->mUnk_b8;
     if (v1 == 1 || v1 == 0x23) {
@@ -124,16 +119,13 @@ void func_020edfdc(void) {
         func_020edfdc_inline2(data_02159eb4);
         func_020edfdc_inline3(data_02159eb4);
         func_020edfdc_inline4((struct Unk020edfdc *) data_02159eb4->mUnk_1dec);
-        v5 = (struct Unk020edfdc *) data_02159eb4->mUnk_1dec;
-        v6 = &v5->mUnk_528;
+        v6 = &((struct Unk020edfdc *) data_02159eb4->mUnk_1dec)->mUnk_528;
         v2 = (struct Unk020edfdcB *) ((u8 *) v6 + 0x48);
         v3 = 0;
-        v4 = 0;
-        v7 = &data_02159eb4;
         do {
             if (v2->mUnk_00 != 0) {
-                v2->mUnk_00 = v4;
-                NNS_GfdRegisterNewVramTransferTask(0x23, (*v7)->mUnk_4844 + (v2->mUnk_18 << 7), v2->mUnk_04,
+                v2->mUnk_00 = 0;
+                NNS_GfdRegisterNewVramTransferTask(0x23, (v2->mUnk_18 << 7) + data_02159eb4->mUnk_4844, v2->mUnk_04,
                                                    v2->mUnk_14);
                 NNS_GfdRegisterNewVramTransferTask(0x1e, v2->mUnk_1c << 5, v2->mUnk_10, 0x20);
             }
@@ -270,7 +262,7 @@ struct Unk020edc34 *func_020edc34(void) {
 }
 
 // non-matching: pool, regs, order: data pointer kept in r5 vs r1; display control address in r4 vs r5; pointers to the
-// two display structs r6, r4 vs r4, r5
+// two display structs r6, r4 vs r4, r5; 33 words differ (first +0x8)
 void func_020ed8a0(void) {
     struct Unk0209f304_108 *v1;
     s32 *v3;
@@ -290,8 +282,8 @@ void func_020ed8a0(void) {
     if (v1->mUnk_b0 != 0) {
         return;
     }
-    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x300010) | 0x200010;
     v2 = v1->mUnk_1dec;
+    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x300010) | 0x200010;
     v3 = &v1->mUnk_1dec[0].mUnk_24;
     if (v2[1].mUnk_00 != 0) {
         func_021036b8((struct Unk021036b8Z *) &v2[1]);

@@ -146,15 +146,14 @@ static inline void func_ov011_0215ad94_inline(Vec3 *a0, s32 a1, s32 a2, s32 a3) 
     a0->z = a3;
 }
 
-// non-matching: regs: saved row 3 z and data pointer: r8, r5 vs r5, r8; 7 words differ (first +0x10)
 void func_ov011_0215ad94(s32 a0, struct Unkov011_0215ad94 *a1, s32 a2) {
     s32 v10;
-    struct Unkov011_0215b3c4B *v2;
-    s32 v1;
-    s32 v4;
-    struct Unk02027418 *v5;
-    s32 v3;
+    void *v5;
     u16 v11;
+    s32 v4;
+    s32 v3;
+    s32 v1;
+    struct Unkov011_0215b3c4B *v2;
     struct Unk02124e64 *v12;
     struct Unk02124e64 *v13;
     Vec3 b0;
@@ -169,8 +168,8 @@ void func_ov011_0215ad94(s32 a0, struct Unkov011_0215ad94 *a1, s32 a2) {
     v5 = data_027c0b64;
     func_ov011_0215ad94_inline(&b0, a1->mUnk_0c, a1->mUnk_10, a1->mUnk_14);
     func_ov011_0215ad94_inline(&b12, a1->mUnk_18, a1->mUnk_1c, a1->mUnk_20);
-    v10 = (u16) v5->mUnk_9c;
-    v11 = v5->mUnk_a0 + func_02044788(v2->mUnk_04->mUnk_7a, v2->mUnk_878, a2);
+    v10 = (u16) ((struct Unk02027418 *) v5)->mUnk_9c;
+    v11 = ((struct Unk02027418 *) v5)->mUnk_a0 + func_02044788(v2->mUnk_04->mUnk_7a, v2->mUnk_878, a2);
     if (a2 == 0) {
         v10 = (u32) (v10 << 0x10 >> 1) >> 0x10;
     }
@@ -178,8 +177,9 @@ void func_ov011_0215ad94(s32 a0, struct Unkov011_0215ad94 *a1, s32 a2) {
     MTX_RotAxis43(&b24, &b0, v12->mUnk_00[v10 >> 4 << 1], v12->mUnk_00[(v10 >> 4 << 1) + 1]);
     v13 = data_02124e64;
     MTX_RotAxis43(&b72, &b12, v13->mUnk_00[v11 >> 4 << 1], v13->mUnk_00[(v11 >> 4 << 1) + 1]);
-    func_020670dc((const MtxFx43 *) a1, &b72, (MtxFx43 *) a1);
-    func_020670dc((const MtxFx43 *) a1, &b24, (MtxFx43 *) a1);
+    v5 = a1;
+    func_020670dc(v5, &b72, v5);
+    func_020670dc(v5, &b24, v5);
     a1->mUnk_24 = v4;
     a1->mUnk_28 = v3;
     a1->mUnk_2c = v1;

@@ -74,6 +74,8 @@ DECOMP_ME_COMPILER = DECOMP_ME_IDS.get(MWCC_VERSION)  # None: no decomp.me id (D
 # installed version (folders under tools/mwccarm/).
 PATH_COMPILERS = {
     "libs/": "1.2/base",
+    "src/main/code_020d3bb0.c": "1.2/b56",
+    "libs/msl/src/code_0206033c.c": "1.2/b56",
     # Game code in library folders and library code in src/, told apart by its byte stores (docs/compiler.md).
     "libs/NitroSDK/pm/": "1.2/sp2p3",
     "libs/NitroSDK/pm/src/power_": "1.2/base",
@@ -100,13 +102,16 @@ PATH_COMPILERS = {
     "src/main/code_0210a7a4.c": "1.2/base",
     "src/main/code_02124520.c": "1.2/base",
     # Files that copy struct arguments without moving sp (docs/compiler.md).
+    "libs/msl/src/code_0205e570.c": "1.2/b56",
     "libs/msl/src/code_0205ee34.c": "1.2/b56",
     "libs/msl/src/code_02085d7c.c": "1.2/b56",
     "libs/msl/src/code_02085e88.c": "1.2/b56",
     "src/main/code_020d2d84.c": "1.2/b56",
     "src/ov001/code_0215bb70.c": "1.2/b56",
+    "src/ov014/code_0215a0a0_ov014.c": "1.2/b56",
     "src/main/code_020f30a4.c": "1.2/b56",
     "src/main/code_020cad58.c": "1.2/b56",
+    "src/main/code_020ca3a8.c": "1.2/b56",
     "src/main/code_020f18dc.c": "1.2/b56",
     "src/main/code_020f240c.c": "1.2/b56",
     "src/main/code_020fbab8.c": "1.2/b56",

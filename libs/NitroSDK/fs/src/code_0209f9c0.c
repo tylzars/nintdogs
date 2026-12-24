@@ -96,26 +96,13 @@ void func_020a0378(struct Unk0209fea8 *a0) {
     } while (v9 < a0->mUnk_3c);
 }
 
-static inline s32 func_0209ff1c_inline(s32 a0, s32 a1) {
-    if (a0 > a1) {
-        a0 = a1;
-    }
-    if (a0 < 0) {
-        a0 = 0;
-    }
-    return a0;
-}
-
-// non-matching: frame, regs, order: a3 in r6 vs r7; a8 loaded at +0x84 vs +0x2c; the min and max block in r2 vs r5; 39
-// words differ
 void func_0209ff1c(struct Unk0209ff1cX *a0, s32 (*a1)(), struct Unk0209ff1cW *a2, u16 *a3, s32 a4, s32 a5, s32 a6,
                    s32 a7, s32 a8) {
-    s32 v1;
     s32 v2;
-    s32 v6;
+    s32 v8;
     s32 v7;
     s32 v9;
-    s32 v8;
+    s32 v6;
     s32 v10;
     s32 v11;
     s32 v12;
@@ -140,9 +127,14 @@ void func_0209ff1c(struct Unk0209ff1cX *a0, s32 (*a1)(), struct Unk0209ff1cW *a2
     a0->mUnk_3c = a5;
     a0->mUnk_40 = a6;
     a0->mUnk_44 = a7;
-    v1 = func_0209ff1c_inline(a8, a7 - a5 + 2);
-    a0->mUnk_48 = v1;
-    a0->mUnk_4c = v1;
+    if (a8 > a7 - a5 + 2) {
+        a8 = a7 - a5 + 2;
+    }
+    if (a8 < 0) {
+        a8 = 0;
+    }
+    a0->mUnk_48 = a8;
+    a0->mUnk_4c = a8;
     a0->mUnk_50 = 0;
     a0->mUnk_54 = 0x10;
     a0->mUnk_58 = 0;

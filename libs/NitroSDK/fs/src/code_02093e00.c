@@ -133,6 +133,7 @@ static inline void func_02094204_inline2(s32 n) {
     s32 v3;
     s32 v4;
     s32 v5;
+    s32 v15;
     s32 v6;
     s32 v7;
     s32 v8;
@@ -142,15 +143,25 @@ static inline void func_02094204_inline2(s32 n) {
     s32 v12;
     s32 v13;
     s32 v14;
-    s32 v15;
+    s32 v16;
+    s32 v17;
+    s32 v18;
 
+    for (v8 = 0; v8 < n; v8++) {
+        v16 = data_027c01e0[v8];
+        if (v8 < v16) {
+            v17 = data_027c05e0[v8];
+            v18 = data_027c05e0[v16];
+            data_027c05e0[v8] = v18;
+            data_027c05e0[v16] = v17;
+        }
+    }
     for (v5 = 1; v5 < n; v5 = v6) {
         v6 = v5 << 1;
-        v7 = n / v6;
         v15 = 0;
+        v7 = n / v6;
         for (v8 = 0; v8 < v5; v8++) {
-            v9 = v15 << 9;
-            v15 += v7;
+            v9 = v15 * (0x10000 / n);
             v10 = ((s16 *) data_02124e64)[(v9 >> 4) * 2 + 1];
             v11 = ((s16 *) data_02124e64)[(v9 >> 4) * 2];
             for (v1 = v8; v1 < n; v1 += v6) {
@@ -166,12 +177,22 @@ static inline void func_02094204_inline2(s32 n) {
                 data_027c03e0[v2] = v3 - v14;
                 data_027c03e0[v1] += v14;
             }
+            v15 += v7;
         }
     }
 }
 
-// non-matching: size, frame: 13 stack slots and a zero passed to the fill call from a register vs 15 slots and that
-// zero stored to the stack and read back
+static inline s32 func_02094204_inline3(s32 *a0) {
+    s32 v1;
+    s32 v2;
+
+    v2 = 0;
+    for (v1 = 0; v1 < 2; v1++) {
+        v2 += a0[v1];
+    }
+    return v2 / 2;
+}
+
 void func_02094204(s16 *a0) {
     s32 v1;
     s32 v2;
@@ -179,22 +200,13 @@ void func_02094204(s16 *a0) {
     s32 v4;
     s32 v5;
     s32 v6;
-    s32 v15;
+    vu32 b0;
 
     for (v1 = 0; v1 < 128; v1++) {
         data_027c05e0[v1] = (a0[v1] >> 6) << 12;
     }
-    v15 = 0;
-    MIi_CpuClear32(v15, data_027c03e0, 0x200);
-    for (v1 = 0; v1 < 128; v1++) {
-        v2 = data_027c01e0[v1];
-        if (v1 < v2) {
-            v3 = data_027c05e0[v1];
-            v4 = data_027c05e0[v2];
-            data_027c05e0[v1] = v4;
-            data_027c05e0[v2] = v3;
-        }
-    }
+    b0 = 0;
+    MIi_CpuClear32(b0, data_027c03e0, 0x200);
     func_02094204_inline2(128);
     for (v1 = 0; v1 < 65; v1++) {
         data_027c05e0[v1] /= 128;
@@ -218,12 +230,8 @@ void func_02094204(s16 *a0) {
             }
         }
     }
-    for (v1 = 0, v2 = 0; v1 < 32; v1++, v2 += 2) {
-        v3 = 0;
-        for (v4 = 0; v4 < 2; v4++) {
-            v3 += data_027c00dc[v2 + v4];
-        }
-        data_027c005c.mUnk_00[v1] = v3 / 2;
+    for (v1 = 0; v1 < 32; v1++) {
+        data_027c005c.mUnk_00[v1] = func_02094204_inline3(&data_027c00dc[v1 * 2]);
     }
 }
 
@@ -274,13 +282,13 @@ s32 func_020940a0(s16 *a0, struct Unk020940a0 *a1, s32 a2, s32 a3) {
     return 0;
 }
 
-// non-matching: size: a0 spilled and a3 kept in a register vs a3 spilled and a0 kept, which keeps both arms of
-// the last store unpredicated
+// non-matching: regs: `a0`, `v3`, `v6` and the two stepped copies of `a0` in r5, r4, r8, r7 and r8 vs r6, r5, r7, r8
+// and r4 (28 words differ)
 void func_02093f10(s16 *a0, s32 a1, s32 *a2, s32 *a3) {
     u32 v3;
     s32 v5;
-    u32 v6;
     s32 v8;
+    u32 v6;
     s32 v9;
 
     for (v3 = 0; v3 < a1 - 0x80; v3 += 0x80) {
@@ -299,8 +307,8 @@ void func_02093f10(s16 *a0, s32 a1, s32 *a2, s32 *a3) {
         return;
     }
     for (; v6 > (u32) (*a2 + 0x80); v6 -= 0x80) {
-        func_02094204(&a0[v6]);
         v8 = 0;
+        func_02094204(&a0[v6]);
         for (v9 = 1; v9 < 0x11; v9++) {
             if (data_027c005c.mUnk_00[v9] > 0x2a) {
                 v8++;

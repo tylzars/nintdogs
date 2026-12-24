@@ -33,15 +33,11 @@ u8 data_02142c00[8] = "Unknown";
 s32 data_02159e24;
 struct Unk02159e2c *data_02159e2c;
 
-// non-matching: size, frame: mov fp, sp and mov sp, ip vs no frame pointer; stack parameters read through fp vs sp; sub
-// sp #32 vs #28; 12 bytes larger
 s32 func_020cacf0(struct Unk020cb784Z *a0, struct Unk02085e88 *a1, struct Unk02086374 *a2, struct Unk020861a4Z a3,
                   struct Unk020861a4Z a4, s32 a5, s32 a6, u16 *a7, s32 a8, s32 (*a9)()) {
     return func_020cad58(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, 0);
 }
 
-// non-matching: size, frame: mov fp, sp and mov sp, ip vs no frame pointer; stack parameters read through fp vs sp; sub
-// sp #32 vs #28; 12 bytes larger
 s32 func_020cac88(struct Unk020cb784Z *a0, struct Unk02085e88 *a1, struct Unk02086374 *a2, struct Unk020861a4Z a3,
                   struct Unk020861a4Z a4, s32 a5, s32 a6, u16 *a7, s32 a8, s32 (*a9)(), s32 a10) {
     return func_020cad58(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10);
@@ -302,6 +298,10 @@ void func_020ca670(void *a0, void *a1) {
     NNS_FndAppendListObject(&v1->mUnk_3c, a1);
 }
 
+static inline s32 func_020ca618_inline(const struct Unk02159e2c *a0) {
+    return a0->mUnk_1c;
+}
+
 void func_020ca618(struct Unk02159e2c *a0) {
     data_02159e2c = a0;
     data_02159e24 = 0;
@@ -309,7 +309,7 @@ void func_020ca618(struct Unk02159e2c *a0) {
     func_01ffdf78(a0);
     func_02077a28();
     data_02159e24 = 0;
-    a0->mUnk_1c = a0->mUnk_1c + 1;
+    a0->mUnk_1c = func_020ca618_inline(a0) + 1;
     data_02159e2c = 0;
 }
 

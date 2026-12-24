@@ -130,14 +130,13 @@ s32 func_020956d0(u32 a0, s32 a1) {
     return v1;
 }
 
-// non-matching: size, frame: 84 bytes smaller (0x3ec vs 0x440); 182 words differ (first +0x4)
-void func_02095290(s16 *a0) {
-    s32 i;
+static inline void func_02095290_inline2(s32 a0) {
     s32 v1;
     s32 v2;
     s32 v3;
     s32 v4;
     s32 v5;
+    s32 v15;
     s32 v6;
     s32 v7;
     s32 v8;
@@ -147,7 +146,51 @@ void func_02095290(s16 *a0) {
     s32 v12;
     s32 v13;
     s32 v14;
-    s32 v15;
+    s32 v16;
+    s32 v17;
+    s32 v18;
+
+    for (v8 = 0; v8 < a0; v8++) {
+        v16 = data_027c07e0[v8];
+        if (v8 < v16) {
+            v17 = data_027c05e0[v8];
+            v18 = data_027c05e0[v16];
+            data_027c05e0[v8] = v18;
+            data_027c05e0[v16] = v17;
+        }
+    }
+    for (v5 = 1; v5 < a0; v5 = v6) {
+        v6 = v5 << 1;
+        v15 = 0;
+        v7 = a0 / v6;
+        for (v8 = 0; v8 < v5; v8++) {
+            v9 = v15 * (0x10000 / a0);
+            v10 = ((s16 *) data_02124e64)[(v9 >> 4) * 2 + 1];
+            v11 = ((s16 *) data_02124e64)[(v9 >> 4) * 2];
+            for (v1 = v8; v1 < a0; v1 += v6) {
+                v2 = v1 + v5;
+                v3 = data_027c05e0[v1];
+                v4 = data_027c05e0[v2];
+                v12 = data_027c03e0[v2];
+                v13 = (s32) (((s64) v11 * v12 + 0x800) >> 12) + (s32) (((s64) v10 * v4 + 0x800) >> 12);
+                data_027c05e0[v2] = v3 - v13;
+                data_027c05e0[v1] += v13;
+                v14 = (s32) (((s64) v10 * v12 + 0x800) >> 12) - (s32) (((s64) v11 * v4 + 0x800) >> 12);
+                v3 = data_027c03e0[v1];
+                data_027c03e0[v2] = v3 - v14;
+                data_027c03e0[v1] += v14;
+            }
+            v15 += v7;
+        }
+    }
+}
+
+void func_02095290(s16 *a0) {
+    s32 i;
+    s32 v1;
+    s32 v2;
+    s32 v3;
+    s32 v12;
     vu32 b0;
 
     for (i = 0; i < 32; i++) {
@@ -155,36 +198,7 @@ void func_02095290(s16 *a0) {
     }
     b0 = 0;
     MIi_CpuClear32(b0, data_027c03e0, 0x80);
-    for (i = 0; i < 32; i++) {
-        v1 = data_027c07e0[i];
-        if (i < v1) {
-            v2 = data_027c05e0[i];
-            v3 = data_027c05e0[v1];
-            data_027c05e0[i] = v3;
-            data_027c05e0[v1] = v2;
-        }
-    }
-    v14 = 0;
-    v15 = 32;
-    for (v4 = 1; v4 < 32; v4 = v5) {
-        v5 = v4 << 1;
-        v13 = v14;
-        v6 = v15 / v5;
-        for (v7 = v14; v7 < v4; v7++, v13 += v6) {
-            v8 = (v7 * (v6 << 11)) >> 4;
-            v9 = data_02124e64[v8].mUnk_00[1];
-            v10 = data_02124e64[v8].mUnk_00[0];
-            for (i = v7; i < v15; i += v5) {
-                v1 = i + v4;
-                v11 = func_02095290_inline(v10, data_027c03e0[v1]) + func_02095290_inline(v9, data_027c05e0[v1]);
-                v12 = func_02095290_inline(v9, data_027c03e0[v1]) - func_02095290_inline(v10, data_027c05e0[v1]);
-                data_027c05e0[v1] = data_027c05e0[i] - v11;
-                data_027c05e0[i] += v11;
-                data_027c03e0[v1] = data_027c03e0[i] - v12;
-                data_027c03e0[i] += v12;
-            }
-        }
-    }
+    func_02095290_inline2(32);
     for (i = 0; i < 15; i++) {
         data_027c05e0[i] /= 32;
         data_027c03e0[i] /= 32;
@@ -206,9 +220,10 @@ void func_02095290(s16 *a0) {
             }
         }
     }
-    v1 = 0;
-    for (i = 0, v12 = 0; i < 14; i++, v12++) {
-        data_027c005c.mUnk_00[i] = v1 + data_027c00dc[v12];
+    for (i = 0, v12 = 0; i < 14; i++) {
+        v1 = 0;
+        v1 += data_027c00dc[v12++];
+        data_027c005c.mUnk_00[i] = v1;
     }
     for (i = 14; i < 16; i++) {
         data_027c005c.mUnk_00[i] = data_027c005c.mUnk_00[13];

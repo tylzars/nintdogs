@@ -185,8 +185,6 @@ static inline s32 func_02098c60_inline(u32 a0) {
     return 0;
 }
 
-// non-matching: regs, sched: addresses and the constant 1 from +0x78: r0, sl, r3, r4 and fp vs r1, fp, r4, sl and r0;
-// stores from +0x9c through r2, r4, r1, r3 vs r2, sl, r4, r3; 12 words differ
 void func_020992dc(struct Unk020992dcX *a0, struct Unk020992dcV *a1, s32 a2, s32 a3) {
     u32 i;
     s8 *p;
@@ -205,10 +203,10 @@ void func_020992dc(struct Unk020992dcX *a0, struct Unk020992dcV *a1, s32 a2, s32
     q = (s8 *) &a1->mUnk_0c;
     func_02099544((s32) a1);
     v1 = a2 & ~1;
+    data_02154e48 = 1;
     data_02154e28 = p + v1;
     data_02154e4c = v1;
     data_02154e44 = 0;
-    data_02154e48 = 1;
     if (data_02154e3c == 0) {
         data_02154e3c = 1;
         func_02097b58((s32) a1, (struct Unk02154e2c *) a0, 0, data_0213d1ac, 0);
@@ -261,7 +259,6 @@ void func_02099120(void) {
     func_02099164();
 }
 
-// non-matching: pool, regs, order: two global addresses at +0x1c: r2, r3 vs r3, r2; 9 words differ
 void func_02098e24(void) {
     struct Unk02154a30 *v1;
     u32 v4;
@@ -273,8 +270,8 @@ void func_02098e24(void) {
 
     if (data_02154e48 != 0) {
         v1 = func_02097328();
-        data_02154e40 = 1;
         v4 = data_0213d1ac - data_02154e4c;
+        data_02154e40 = 1;
         if (v4 > v1->mUnk_00) {
             v4 = v1->mUnk_00;
         } else {
@@ -342,18 +339,16 @@ static inline void func_02098c60_inline2(u32 a0, s32 a1, s32 a2, s32 a3) {
     func_020c608c(v2, a2, a3, &b0);
 }
 
-// non-matching: frame, pool, regs, order: sub sp #20 vs #28; a4 loaded at +0x38 vs +0x28; a4 & ~1 held in r7 vs a stack
-// slot; 57 words differ
 void func_02098c60(u32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
-    u32 v5;
+    s32 v5;
     u32 v7;
     u32 v8;
 
     data_02154e3c = 0;
     func_02099544(a1);
     a4 = (u32) (a4 * data_0213d1ac) / 0x7f;
-    v5 = a4 & ~1;
-    v7 = v5 / (data_0213d1ac / 0x28);
+    v5 = (u32) a4 & ~1;
+    v7 = (u32) v5 / (data_0213d1ac / 0x28);
     v8 = (v7 + 2) * (data_0213d1ac / 0x28);
     if (v8 >= data_0213d1ac) {
         v8 = data_0213d1ac;
@@ -364,8 +359,8 @@ void func_02098c60(u32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
         data_0213d1a8 = 0x28;
     }
     data_02154e34 = data_0213d1a8 * (data_0213d1ac / 0x28) - (a4 & ~1);
-    data_02154e2c = (struct Unk02154e2c *) a0;
     data_02154e30 = a1;
+    data_02154e2c = (struct Unk02154e2c *) a0;
     func_02097a2c((struct Unk02097a2c *) a0, 0, 0, 0x1f40, 0, data_0213d1ac / 0x64 * 0x64 - (a4 & ~1));
     func_02098c60_inline2(a0, a2, a3, 0x3c);
 }

@@ -108,7 +108,7 @@ void func_0210ef28(struct Unk02159e0c *a0) {
     func_020c83b8(a0, 0x1d, 1, 0x218);
     v2 = v1 - 1;
     func_020c83b8(a0, 0x1e, (s16) v2, 0x218);
-    func_020c83b8(a0, 0x5e, (s16) v2, 0x88);
+    func_020c83b8(a0, 0x5e, (s16) (s32) v2, 0x88);
     func_020c83a0(a0);
 }
 

@@ -4,23 +4,23 @@
 
 char data_0213c9f8[8] = "0x0p0";
 
-// non-matching: size, frame: mov fp, sp vs no mov; sub sp #76 vs #72; 24 bytes larger
 char *func_0206033c(double a0, char *a1, Unk0205ee34 a2) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
     s32 v4;
-    struct Unk020622f4A f;
-    Unk0205ee34 e;
-    struct Unk02063494Z d;
-    char *p;
-    u8 *b;
-    u8 t;
-    u8 v;
+    s32 v3;
+    s32 v2;
+    s32 v1;
+    struct Unk020622f4A b7;
+    Unk0205ee34 b8;
+    struct Unk02063494Z b9;
     s32 i;
-    s32 n;
-    s32 v5;
+    u8 v10;
+    u8 *b2;
     u32 v6;
+    u8 *v11;
+    char *v12;
+    u8 v13;
+    s32 v14;
+    s32 v5;
 
     v1 = a2.mUnk_0C;
     v2 = a2.mUnk_05;
@@ -29,111 +29,111 @@ char *func_0206033c(double a0, char *a1, Unk0205ee34 a2) {
     if (v1 > 509) {
         return 0;
     }
-    f.mUnk_00 = 0;
-    f.mUnk_02 = 32;
-    func_020626bc(&f, a0, &d);
+    b7.mUnk_00 = 0;
+    b7.mUnk_02 = 32;
+    func_020626bc(&b7, a0, &b9);
     if (0.0 == func_020622f4(a0)) {
-        p = a1 - 6;
-        func_02062130(p, data_0213c9f8);
-        return p;
+        v12 = a1 - 6;
+        func_02062130(v12, data_0213c9f8);
+        return v12;
     }
-    if (d.mUnk_05[0] == 'I') {
-        if (d.mUnk_00 != 0) {
-            p = a1 - 5;
+    if (b9.mUnk_05[0] == 'I') {
+        if (b9.mUnk_00 != 0) {
+            v12 = a1 - 5;
             if (v2 == 'A') {
-                func_02062130(p, data_0213c9c8);
+                func_02062130(v12, data_0213c9c8);
             } else {
-                func_02062130(p, data_0213c9d0);
+                func_02062130(v12, data_0213c9d0);
             }
         } else {
-            p = a1 - 4;
+            v12 = a1 - 4;
             if (v2 == 'A') {
-                func_02062130(p, data_0213c9d8);
+                func_02062130(v12, data_0213c9d8);
             } else {
-                func_02062130(p, data_0213c9dc);
+                func_02062130(v12, data_0213c9dc);
             }
         }
-        return p;
+        return v12;
     }
-    if (d.mUnk_05[0] == 'N') {
-        if (d.mUnk_00 != 0) {
-            p = a1 - 5;
+    if (b9.mUnk_05[0] == 'N') {
+        if (b9.mUnk_00 != 0) {
+            v12 = a1 - 5;
             if (v2 == 'A') {
-                func_02062130(p, data_0213c9e0);
+                func_02062130(v12, data_0213c9e0);
             } else {
-                func_02062130(p, data_0213c9e8);
+                func_02062130(v12, data_0213c9e8);
             }
         } else {
-            p = a1 - 4;
+            v12 = a1 - 4;
             if (v2 == 'A') {
-                func_02062130(p, data_0213c9f0);
+                func_02062130(v12, data_0213c9f0);
             } else {
-                func_02062130(p, data_0213c9f4);
+                func_02062130(v12, data_0213c9f4);
             }
         }
-        return p;
+        return v12;
     }
-    e.mUnk_00 = 1;
-    e.mUnk_01 = 1;
-    e.mUnk_02 = 0;
-    e.mUnk_03 = 0;
-    e.mUnk_04 = 0;
-    e.mUnk_08 = 0;
-    e.mUnk_0C = 1;
-    e.mUnk_05 = 'd';
-    b = (u8 *) &a0;
+    b8.mUnk_00 = 1;
+    b8.mUnk_01 = 1;
+    b8.mUnk_02 = 0;
+    b8.mUnk_03 = 0;
+    b8.mUnk_04 = 0;
+    b8.mUnk_08 = 0;
+    b8.mUnk_0C = 1;
+    b8.mUnk_05 = 'd';
+    v11 = (u8 *) &a0;
     for (i = 0; i < 4; i++) {
-        t = b[i];
-        b[i] = b[7 - i];
-        b[7 - i] = t;
+        v10 = v11[i];
+        v11[i] = v11[7 - i];
+        v11[7 - i] = v10;
     }
     v6 = (((u8 *) &a0)[0] << 25) | (((u8 *) &a0)[1] << 17);
     v6 = (v6 >> 21) & 0x7ff;
-    p = func_02060e2c(v6 - 1023, a1, e);
+    v12 = func_02060e2c(v6 - 1023, a1, b8);
     if (v2 == 'a') {
-        *--p = 'p';
+        *--v12 = 'p';
     } else {
-        *--p = 'P';
+        *--v12 = 'P';
     }
-    n = v1;
+    v14 = v1;
     v5 = v1 * 4 + 11;
-    b = (u8 *) &a0;
-    for (; n >= 1; n--) {
+    b2 = (u8 *) &a0;
+    for (; v14 >= 1; v14--) {
         if (v5 < 64) {
-            v = b[v5 >> 3] >> (7 - (v5 & 7));
+            v13 = b2[v5 >> 3] >> (7 - (v5 & 7));
             if ((v5 & ~7) != ((v5 - 4) & ~7)) {
-                v = v | (b[(v5 >> 3) - 1] << 8) >> (7 - (v5 & 7));
+                v13 = v13 | (b2[(v5 >> 3) - 1] << 8) >> (7 - (v5 & 7));
             }
-            v &= 15;
-            if (v < 10) {
-                v += '0';
+            v13 &= 15;
+            if (v13 < 10) {
+                v13 += '0';
             } else if (v2 == 'a') {
-                v += 'a' - 10;
+                v13 += 'a' - 10;
             } else {
-                v += 'A' - 10;
+                v13 += 'A' - 10;
             }
         } else {
-            v = '0';
+            v13 = '0';
         }
-        *--p = v;
+        *--v12 = v13;
         v5 -= 4;
     }
     if (v1 != 0 || v3 != 0) {
-        *--p = '.';
+        *--v12 = '.';
     }
-    *--p = '1';
+    *--v12 = '1';
     if (v2 == 'a') {
-        *--p = 'x';
+        *--v12 = 'x';
     } else {
-        *--p = 'X';
+        *--v12 = 'X';
     }
-    *--p = '0';
-    if (d.mUnk_00 != 0) {
-        *--p = '-';
+    *--v12 = '0';
+    if (b9.mUnk_00 != 0) {
+        *--v12 = '-';
     } else if (v4 == 1) {
-        *--p = '+';
+        *--v12 = '+';
     } else if (v4 == 2) {
-        *--p = ' ';
+        *--v12 = ' ';
     }
-    return p;
+    return v12;
 }

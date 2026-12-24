@@ -64,9 +64,9 @@ void func_02106218(s32 *a0) {
 }
 
 static inline void func_02105c24_inline(struct Unk02106454X *a0, struct Unk02107b64 *a1) {
+    s32 v3;
     struct Unk02107b64 *v1;
     struct Unk02107b64 *v2;
-    s32 v3;
 
     if (a1 != &a0->mUnk_18) {
         func_02107c68(&a0->mUnk_18);
@@ -93,11 +93,9 @@ static inline void func_02105c24_inline(struct Unk02106454X *a0, struct Unk02107
     } while (v3 < 3);
 }
 
-// non-matching: regs, sched: a0 in r4, coordinates in r6 and r7, loop pointers in r8 and r7 vs a0 in r6, coordinates in
-// r5 and r4, loop pointers in r7 and r5
 void func_02105c24(struct Unk02106454X *a0) {
-    s16 v1;
-    s16 v2;
+    s32 v1;
+    s32 v2;
     s32 v3;
     s32 v16;
     void *v17;

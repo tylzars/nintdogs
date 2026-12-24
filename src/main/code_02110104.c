@@ -37,9 +37,8 @@ static inline void func_02110104_inline3(struct Unk02110104D *a0, s32 a1) {
     v1->z = a1;
 }
 
-// non-matching: frame, regs, order: mov r2, #0 after the first mla of the two products and the add to mUnk_0c before
-// the movgt, b60.z read into r9 and b60.x into r8 (+0x390) vs mov r2, #0 before it, the movgt after the add, b60.x into
-// r9 and b60.z into r8
+// non-matching: frame, regs: the sum for mUnk_0c in r3, b60.z read into r9 and b60.x into r8 (+0x390), b24.x and
+// b24.y stored through r2 and r3 vs the sum in r2, b60.x into r9 and b60.z into r8, b24.x and b24.y through r1 and r2
 void func_02110104(struct Unk021100c0 *a0) {
     struct Unk02110104E *v1;
     s32 v2;
@@ -136,8 +135,8 @@ void func_02110104(struct Unk021100c0 *a0) {
     v13 = func_02067ca0(v1->mUnk_04 << 0xc, 0x32000);
     v14 = v2 << 1;
     v1->mUnk_08 = (s32) ((((s64) v13 << 0xd) + 0x800) >> 12);
-    v15 = (s32) (((s64) v14 * 0x29 + 0x800) >> 12);
     v1->mUnk_0c = v1->mUnk_0c + v1->mUnk_08;
+    v15 = (s32) (((s64) v14 * 0x29 + 0x800) >> 12);
     v16 = data_0214d5fc.mUnk_02;
     if (v15 > 0x29) {
         v15 = 0x29;

@@ -460,7 +460,7 @@ void func_020a6ff8(struct Unk02159e0c *a0, s32 (*a1)()) {
     }
 }
 
-void func_020a6df8(void) {
+void func_020a6df8(s16 a0) {
     s32 v1;
     s16 v2;
     struct Unk02159e0c *v3;

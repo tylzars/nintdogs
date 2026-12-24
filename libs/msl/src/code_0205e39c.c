@@ -8,93 +8,12 @@
 #include "reentrant_thread_mutex.h"
 #include "thread_creation_and_scheduling.h"
 
-// non-matching: size, frame: mov fp, sp vs no mov; 12 bytes larger (0x10c vs 0x100)
-union Unk0205e340A func_0205e708(union Unk0205e340A a0, union Unk0205e340A a1, s32 a2) {
-    struct Unk0214dfb8 *v1;
-    union Unk0205e340A (*v2)(union Unk0205e340A, union Unk0205e340A, s32);
-
-    v1 = GetFloatTrapTable();
-    if ((a2 & 0xc00000) == 0) {
-        a2 |= func_0205e374(0, 0) & 0xc00000;
-    }
-    switch ((u32) (a2 & 0x7c000000)) {
-        case 0x40000000:
-            v2 = v1->mUnk_14;
-            break;
-        case 0x4000000:
-            v2 = v1->mUnk_04;
-            break;
-        case 0x10000000:
-            v2 = v1->mUnk_0c;
-            break;
-        case 0x20000000:
-            v2 = v1->mUnk_10;
-            break;
-        case 0x8000000:
-            v2 = v1->mUnk_08;
-            break;
-        default:
-            v2 = 0;
-            break;
-    }
-    if (v2 == 0) {
-        func_02061db0(2);
-    }
-    return v2(a0, a1, a2);
-}
-
 void (*data_0214da88)(void);
 s32 (*data_0214da8c)();
 s32 data_0214da90;
 s32 data_0214da94;
 void (*data_0214da98[64])(void);
 OSMutex data_0214dbe0[7];
-
-// non-matching: size, frame: mov fp, sp vs no mov; push {fp, lr} vs stmfd sp!, {lr}; 12 bytes larger (0x54 vs 0x48)
-float FloatTrapWordToWord(float a0, s32 a1) {
-    union Unk0205e340A x1;
-
-    x1.mUnk_00 = a0;
-    return func_0205e708(x1, x1, a1).mUnk_00;
-}
-
-// non-matching: size, frame: mov fp, sp vs no mov; push {fp, lr} vs stmfd sp!, {lr}; 12 bytes larger (0x5c vs 0x50)
-double FloatTrapPairToPair(double a0, s32 a1) {
-    union Unk0205e340A x1;
-
-    x1.mUnk_00d = a0;
-    return func_0205e708(x1, x1, a1).mUnk_00d;
-}
-
-// non-matching: size, frame: mov fp, sp vs no mov; push {fp, lr} vs stmfd sp!, {lr}; 12 bytes larger (0x58 vs 0x4c)
-float FloatTrapWordWordToWord(float a0, float a1, s32 a2) {
-    union Unk0205e340A x1;
-    union Unk0205e340A x2;
-
-    x1.mUnk_00 = a0;
-    x2.mUnk_00 = a1;
-    return func_0205e708(x1, x2, a2).mUnk_00;
-}
-
-// non-matching: size, frame: mov fp, sp vs no mov; push {fp, lr} vs stmfd sp!, {lr}; 12 bytes larger (0x68 vs 0x5c)
-double FloatTrapPairPairToPair(double a0, double a1, s32 a2) {
-    union Unk0205e340A x1;
-    union Unk0205e340A x2;
-
-    x1.mUnk_00d = a0;
-    x2.mUnk_00d = a1;
-    return func_0205e708(x1, x2, a2).mUnk_00d;
-}
-
-// non-matching: size, frame: mov fp, sp vs no mov; push {fp, lr} vs stmfd sp!, {lr}; 12 bytes larger (0x64 vs 0x58)
-float FloatTrapPairPairToWord(double a0, double a1, s32 a2) {
-    union Unk0205e340A x1;
-    union Unk0205e340A x2;
-
-    x1.mUnk_00d = a0;
-    x2.mUnk_00d = a1;
-    return func_0205e708(x1, x2, a2).mUnk_00;
-}
 
 void func_0205e51c(s32 a0) {
     s32 (*v1)();

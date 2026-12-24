@@ -80,7 +80,6 @@ struct Unkov019_0215a0a0T {
     /* 0 */ s32 mUnk_00;
     /* 4 */ s32 mUnk_04;
     /* 8 */ s32 mUnk_08;
-    /* c */ s32 pad_0c[3];
 };
 
 struct Unkov019_0215a0a0W {
@@ -88,7 +87,6 @@ struct Unkov019_0215a0a0W {
     /* 24 */ s32 mUnk_24;
     /* 28 */ s32 mUnk_28;
     /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 pad_30[36];
 };
 
 struct Unkov019_0215a0a0X {

@@ -204,7 +204,6 @@ static inline s32 func_0210334c_inline(s32 a0, struct Unk0210334cW *a1) {
     return (a1->mUnk_04 & ~0xf000) | a0;
 }
 
-// non-matching: regs: the add at +0x114 takes the offset first vs the data word first
 void func_0210334c(s32 a0, Unk02085d14 *a1) {
     struct Unk02102c34X *v1;
     u16 v2;
@@ -242,7 +241,8 @@ void func_0210334c(s32 a0, Unk02085d14 *a1) {
             v5 = &data_02159eb4->mUnk_1dec[a0];
             v6 = v5->mUnk_08->mUnk_0c[v2].mUnk_00;
             v7 = GetLayoutEntryRecordCount(v5->mUnk_0c, v6);
-            v8 = GetLayoutEntryFirstRecord(data_02159eb4->mUnk_1dec[a0].mUnk_0c, v6);
+            v3 = &data_02159eb4->mUnk_1dec[a0];
+            v8 = GetLayoutEntryFirstRecord(v3->mUnk_0c, v6);
             v9 = 0;
             if (v7 > 0) {
                 v10 = (v4 + 0xe) & 0xf;

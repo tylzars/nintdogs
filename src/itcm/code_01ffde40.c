@@ -26,7 +26,8 @@ static inline void func_01ffe4a0_inline(Vec3 *a0, s32 a1, s32 a2, s32 a3) {
     a0->z = a3;
 }
 
-// non-matching: frame, regs, order: the pool ldr at +0xd0 vs ldr of sp+40 at +0xd0
+// non-matching: regs, order: x of the first length in r4 vs r0 and z added before the threshold load; 6 words differ
+// (first +0xd4)
 void func_01ffe4a0(const MtxFx43 *a0, struct Unk01ffde40C *a1, struct Unk01ffde40C *a2, s32 a3) {
     Vec3 v1;
     Vec3 v2;
@@ -34,6 +35,7 @@ void func_01ffe4a0(const MtxFx43 *a0, struct Unk01ffde40C *a1, struct Unk01ffde4
     MtxFx33 v4;
     Vec3 v5;
     s64 v6;
+    s64 v7;
 
     func_01ffe4a0_inline(&v1, a0->mRows[0].x, a0->mRows[0].y, a0->mRows[0].z);
     func_01ffe4a0_inline(&v2, a1->mUnk_28.mRows[0].x, a1->mUnk_28.mRows[0].y, a1->mUnk_28.mRows[0].z);
@@ -44,10 +46,11 @@ void func_01ffe4a0(const MtxFx43 *a0, struct Unk01ffde40C *a1, struct Unk01ffde4
     VEC_Subtract(&v2, &v1, &v3);
     func_01ff832c(a3, &v3, &v1, &v4.mRows[1]);
     VEC_CrossProduct(&v4.mRows[0], &v4.mRows[1], &v4.mRows[2]);
+    v7 = (s64) v4.mRows[0].x * v4.mRows[0].x;
+    v7 += (s64) v4.mRows[0].y * v4.mRows[0].y;
+    v7 += (s64) v4.mRows[0].z * v4.mRows[0].z;
     v6 = *(s64 *) &data_02124d24;
-    if ((s64) v4.mRows[0].x * v4.mRows[0].x + (s64) v4.mRows[0].y * v4.mRows[0].y +
-            (s64) v4.mRows[0].z * v4.mRows[0].z >=
-        v6) {
+    if (v7 >= v6) {
         func_02006a20(&v4.mRows[0], &v4.mRows[0]);
     }
     if ((s64) v4.mRows[2].x * v4.mRows[2].x + (s64) v4.mRows[2].y * v4.mRows[2].y +

@@ -3,165 +3,179 @@
 #include "code_0203b0ac.h"
 #include "code_02041914.h"
 
-static inline s16 func_020412ec_inline(s64 x) {
-    if (x < -20000) {
-        x = -20000;
+static inline s16 func_020412ec_inline(s64 a0) {
+    if (a0 < -20000) {
+        a0 = -20000;
     }
-    if (x > 20000) {
-        x = 20000;
+    if (a0 > 20000) {
+        a0 = 20000;
     }
-    return x;
+    return a0;
 }
 
-static inline void func_020412ec_inline2(struct Unk02040ea8 *a0, s32 i, s16 v) {
+static inline s16 func_020412ec_inline2(s16 a0) {
+    if (a0 < 0) {
+        a0 = 0;
+    }
+    if (a0 > 0x2710) {
+        a0 = 0x2710;
+    }
+    return a0;
+}
+
+static inline void func_020412ec_inline3(struct Unk02040ea8 *a0, s32 a1, s16 a2) {
     a0->mUnk_d2 = 1;
-    if (v < 0) {
-        v = 0;
-    }
-    if (v > 0x2710) {
-        v = 0x2710;
-    }
-    (&a0->mUnk_9e8->mUnk_18)[(s16) i] = v;
+    (&a0->mUnk_9e8->mUnk_18)[(s16) a1] = func_020412ec_inline2(a2);
 }
 
-static inline s16 func_020412ec_inline3(struct Unk02040ea8 *a0, s32 i) {
-    return (&a0->mUnk_9e8->mUnk_18)[(s16) i];
+static inline s16 func_020412ec_inline4(struct Unk02040ea8 *a0, u32 a1) {
+    return (&a0->mUnk_9e8->mUnk_18)[(s16) a1];
 }
 
-static inline struct Unk02028490B *func_020412ec_inline4(struct Unk02040ea8 *a0, s32 i) {
-    if (i < 0 || i >= 20) {
+static inline struct Unk02028490B *func_020412ec_inline5(struct Unk02040ea8 *a0, s32 a1) {
+    if (a1 < 0 || a1 >= 20) {
         return 0;
     }
-    return &a0->mUnk_9e8->mUnk_90[(s16) i];
+    return &a0->mUnk_9e8->mUnk_90[(s16) a1];
 }
 
-static inline s32 func_020412ec_inline6(struct Unk02040ea8 *a0, s32 i, s64 x) {
-    s16 d = func_020412ec_inline(x);
-    s16 v = func_020412ec_inline3(a0, i);
-    s32 r = (0x2710 - v) / 8;
-
-    func_020412ec_inline2(a0, i, v + d);
-    return r;
+static inline void func_020412ec_inline6(struct Unk02040ea8 *a0, s32 a1, s16 a2) {
+    func_020412ec_inline3(a0, a1, a2);
 }
 
-static inline void func_020412ec_inline5(struct Unk02041a2cB *p, s16 v) {
-    p->mUnk_88 = v;
-    if (p->mUnk_88 < 0) {
-        p->mUnk_88 = 0;
-    } else if (p->mUnk_88 > 0x2710) {
-        p->mUnk_88 = 0x2710;
+static inline s32 func_020412ec_inline7(struct Unk02040ea8 *a0, s32 a1, s64 a2) {
+    s16 v1 = func_020412ec_inline(a2);
+    s16 v2 = func_020412ec_inline4(a0, a1);
+    s32 v3 = (0x2710 - v2) / 8;
+
+    func_020412ec_inline6(a0, a1, v2 + v1);
+    return v3;
+}
+
+static inline void func_020412ec_inline8(struct Unk02041a2cB *a0, s16 a1) {
+    a0->mUnk_88 = a1;
+    if (a0->mUnk_88 < 0) {
+        a0->mUnk_88 = 0;
+    } else if (a0->mUnk_88 > 0x2710) {
+        a0->mUnk_88 = 0x2710;
     }
 }
 
-// non-matching: regs, order: ldr fp at +0x4c vs ldr r2; strh fp at +0x184 vs strh ip; lsl sl at +0x23c vs ldrsh r2; r3
-// at +0x31c vs r2; lsl #1 at +0x4b4 vs asr #15
+static inline s32 func_020412ec_inline9(struct Unk020070b0B *a0, struct Unk02041a2cB *a1) {
+    s32 v1;
+
+    v1 = a1->mUnk_74;
+    v1 = a0->mUnk_04 - v1;
+    return v1;
+}
+
+static inline s16 func_020412ec_inline10(s16 a0, s64 a1) {
+    if (a1 > 7500) {
+        a0 = 2500;
+    } else {
+        a0 -= a1;
+    }
+    if (a0 < 2500) {
+        a0 = 2500;
+    }
+    return a0;
+}
+
+static inline void func_020412ec_inline11(struct Unk02040ea8 *a0, s32 a1, s64 a2) {
+    s16 v1 = func_020412ec_inline(a2);
+
+    func_020412ec_inline3(a0, a1, func_020412ec_inline4(a0, a1) + v1);
+}
+
 void func_020412ec(struct Unk02040ea8 *a0, s64 a1) {
     s64 v1 = a1 / 60;
     s64 v2 = v1 / 60;
-    s32 q2;
-    s32 q1;
+    s32 v3;
+    s32 v4;
 
     {
-        struct Unk020070b0B *q = &data_0214d750->mUnk_2c;
-        struct Unk02041a2cB *p = a0->mUnk_9e8;
-        s16 h = q->mUnk_00 - p->mUnk_75;
-        s16 m = q->mUnk_04 - p->mUnk_74;
-        struct Unk02139a78 t = data_02139a78;
+        struct Unk020070b0B *v5 = &data_0214d750->mUnk_2c;
+        struct Unk02041a2cB *v6 = a0->mUnk_9e8;
+        s16 v7 = v5->mUnk_00 - v6->mUnk_75;
+        s16 v8 = func_020412ec_inline9(v5, v6);
+        struct Unk02139a78 b9 = data_02139a78;
 
-        if (m < 0) {
-            m += 60;
-            h--;
+        if (v8 < 0) {
+            v8 += 60;
+            v7--;
         }
-        if (h < 0) {
-            h += 24;
+        if (v7 < 0) {
+            v7 += 24;
         }
-        if ((s16) (h * 60 + m) < ((s16 *) &t)[a0->mUnk_8e]) {
+        if ((s16) (v7 * 60 + v8) < ((s16 *) &b9)[a0->mUnk_8e]) {
             a0->mUnk_d2 = 1;
             a0->mUnk_9e8->mUnk_1c = 0x2710;
         }
     }
-    func_020412ec_inline6(a0, 7, -v1);
-    q1 = func_020412ec_inline6(a0, 3, v1 * 8);
-    q2 = func_020412ec_inline6(a0, 4, v1 * 8);
-    func_020412ec_inline6(a0, 6, a1 * 4);
-    if (q1 < v1 || q2 < v1) {
-        s64 x;
-        s16 v;
+    func_020412ec_inline11(a0, 7, -v1);
+    v4 = func_020412ec_inline7(a0, 3, v1 * 8);
+    v3 = func_020412ec_inline7(a0, 4, v1 * 8);
+    func_020412ec_inline11(a0, 6, a1 * 4);
+    if (v4 < v1 || v3 < v1) {
+        s64 v10;
+        s16 v11;
 
-        if (q1 < q2) {
-            x = (v1 - q1) * 3;
+        if (v4 < v3) {
+            v10 = (v1 - v4) * 3;
         } else {
-            x = (v1 - q2) * 3;
+            v10 = (v1 - v3) * 3;
         }
-        if (x < 0) {
-            x = 0;
+        if (v10 < 0) {
+            v10 = 0;
         }
-        if (x > 20000) {
-            x = 20000;
+        if (v10 > 20000) {
+            v10 = 20000;
         }
         a0->mUnk_d2 = 1;
-        v = a0->mUnk_9e8->mUnk_88 + (s16) x;
-        if (v < 0) {
-            func_020412ec_inline5(a0->mUnk_9e8, 0);
-        } else if (v >= 0x2710) {
-            func_020412ec_inline5(a0->mUnk_9e8, 0x2710);
+        v11 = a0->mUnk_9e8->mUnk_88 + (s16) v10;
+        if (v11 < 0) {
+            func_020412ec_inline8(a0->mUnk_9e8, 0);
+        } else if (v11 >= 0x2710) {
+            func_020412ec_inline8(a0->mUnk_9e8, 0x2710);
         } else {
-            func_020412ec_inline5(a0->mUnk_9e8, v);
+            func_020412ec_inline8(a0->mUnk_9e8, v11);
         }
     }
     {
-        s64 w = v2 * 6;
+        s64 v12 = v2 * 6;
         s16 i;
 
         for (i = 0; i < 6; i++) {
-            s32 j = i + 8;
-            s16 v = func_020412ec_inline3(a0, j);
+            s16 v11 = func_020412ec_inline4(a0, i + 8);
 
-            if (v > 2500) {
-                if (w > 7500) {
-                    v = 2500;
-                } else {
-                    v -= w;
-                }
-                if (v < 2500) {
-                    v = 2500;
-                }
-                func_020412ec_inline2(a0, j, v);
+            if (v11 > 2500) {
+                func_020412ec_inline3(a0, i + 8, func_020412ec_inline10(v11, v12));
             }
         }
         for (i = 0; i < 4; i++) {
-            s32 j = i + 14;
-            s16 v = func_020412ec_inline3(a0, j);
+            s16 v11 = func_020412ec_inline4(a0, i + 14);
 
-            if (v > 2500) {
-                if (w > 7500) {
-                    v = 2500;
-                } else {
-                    v -= w;
-                }
-                if (v < 2500) {
-                    v = 2500;
-                }
-                func_020412ec_inline2(a0, j, v);
+            if (v11 > 2500) {
+                func_020412ec_inline3(a0, i + 14, func_020412ec_inline10(v11, v12));
             }
         }
         for (i = 0; i < 20; i++) {
-            struct Unk02028490B *p = func_020412ec_inline4(a0, i);
+            struct Unk02028490B *v6 = func_020412ec_inline5(a0, i);
 
-            if (p != 0) {
-                s16 v = p->mUnk_02;
+            if (v6 != 0) {
+                s16 v11 = v6->mUnk_02;
 
-                if (v > 2500) {
-                    if (w > 7500) {
-                        v = 2500;
+                if (v11 > 2500) {
+                    if (v12 > 7500) {
+                        v11 = 2500;
                     } else {
-                        v -= w;
+                        v11 -= v12;
                     }
                     a0->mUnk_d2 = 1;
-                    if (v < 2500) {
-                        v = 2500;
+                    if (v11 < 2500) {
+                        v11 = 2500;
                     }
-                    p->mUnk_02 = v;
+                    v6->mUnk_02 = v11;
                 }
             }
         }

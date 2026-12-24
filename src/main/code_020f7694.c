@@ -30,8 +30,6 @@ void func_020f8244(void) {}
 
 void func_020f8240(void) {}
 
-// non-matching: pool, sched: the two pool loads before the first loop in r4, r5 order vs r5, r4; movcs before ldrhcs
-// vs ldrhcs before movcs
 void func_020f7c7c(struct Unk020f7c7c *a0) {
     u32 v1;
     s32 v2;
@@ -83,15 +81,15 @@ void func_020f7c7c(struct Unk020f7c7c *a0) {
                 v5++;
                 v6 = func_020cba74(a0->mUnk_08, v5, 0);
             } else if (v5 < 0x1b62) {
-                a0->mUnk_08 = data_02159e30->mUnk_1c;
                 v5 = 0x1b62;
+                a0->mUnk_08 = data_02159e30->mUnk_1c;
                 v6 = func_020cba74(a0->mUnk_08, 0x1b62, 0);
-            } else if (v5 >= 0x1b6c) {
-                v5 = a0->mUnk_0c;
-                v6 = 0;
-            } else {
+            } else if (v5 < 0x1b6c) {
                 v5++;
                 v6 = func_020cba74(a0->mUnk_08, v5, 0);
+            } else {
+                v5 = a0->mUnk_0c;
+                v6 = 0;
             }
         } while (v6 == -1);
         a0->mUnk_0c = v5;
@@ -120,12 +118,12 @@ void func_020f7c7c(struct Unk020f7c7c *a0) {
             } else if (v3 == 0x13fb) {
                 v3 = 0x280;
                 v4 = func_020cba74(a0->mUnk_08, 0x280, 0);
-            } else if (v3 <= 0x1f4) {
-                v3 = a0->mUnk_0c;
-                v4 = 0;
-            } else {
+            } else if (v3 > 0x1f4) {
                 v3--;
                 v4 = func_020cba74(a0->mUnk_08, v3, 0);
+            } else {
+                v3 = a0->mUnk_0c;
+                v4 = 0;
             }
         } while (v4 == -1);
         a0->mUnk_0c = v3;
@@ -137,12 +135,12 @@ void func_020f7c7c(struct Unk020f7c7c *a0) {
         v11 = a0->mUnk_0c;
         v12 = a0->mUnk_0e;
         do {
-            if (v12 >= 7) {
-                v12 = a0->mUnk_0e;
-                v13 = 0;
-            } else {
+            if (v12 < 7) {
                 v12++;
                 v13 = func_020cba74(a0->mUnk_08, v11, (u16 *) v12);
+            } else {
+                v12 = a0->mUnk_0e;
+                v13 = 0;
             }
         } while (v13 == -1);
         a0->mUnk_0c = v11;
@@ -152,12 +150,12 @@ void func_020f7c7c(struct Unk020f7c7c *a0) {
         v8 = a0->mUnk_0c;
         v9 = a0->mUnk_0e;
         do {
-            if (v9 == 0) {
-                v9 = a0->mUnk_0e;
-                v10 = 0;
-            } else {
+            if (v9 > 0) {
                 v9--;
                 v10 = func_020cba74(a0->mUnk_08, v8, (u16 *) v9);
+            } else {
+                v9 = a0->mUnk_0e;
+                v10 = 0;
             }
         } while (v10 == -1);
         a0->mUnk_0c = v8;

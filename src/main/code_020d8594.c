@@ -382,7 +382,6 @@ struct Unk02159e78B **func_020d8a2c(void) {
     return &data_02159e78;
 }
 
-// non-matching: regs: r0 then r1 set vs r1 then r0 before both func_020ca3a8 calls; 4 words differ
 void func_020d890c(struct Unk0207d42cB **a0) {
     struct Unk0207836c *v1;
     struct Unk02159e78B *v2;
@@ -394,24 +393,24 @@ void func_020d890c(struct Unk0207d42cB **a0) {
     struct Unk02159e78B *v8;
 
     v1 = func_020c74f0(a0, data_02159e78->mUnk_06);
-    if (v1 == 0) {
-        data_02159e78->mUnk_18 = 0;
-    } else {
+    if (v1 != 0) {
         func_020ca070(v1, a0);
         v2 = data_02159e78;
         v2->mUnk_18 = func_020ca3a8(a0, (NNSG3dResFileHeader *) v1);
         v3 = data_02159e78->mUnk_18;
         v3->mUnk_04 = v3->mUnk_04 | 2;
+    } else {
+        data_02159e78->mUnk_18 = 0;
     }
     v4 = func_020c744c(a0, data_02159e78->mUnk_06);
-    if (v4 == 0) {
-        data_02159e78->mUnk_1c = 0;
-    } else {
+    if (v4 != 0) {
         func_020ca070(v4, a0);
         v5 = data_02159e78;
         v5->mUnk_1c = func_020ca3a8(a0, (NNSG3dResFileHeader *) v4);
         v6 = data_02159e78->mUnk_1c;
         v6->mUnk_04 = v6->mUnk_04 | 2;
+    } else {
+        data_02159e78->mUnk_1c = 0;
     }
     v7 = data_02159e78;
     v7->mUnk_20 = func_020c739c(a0, v7->mUnk_06);

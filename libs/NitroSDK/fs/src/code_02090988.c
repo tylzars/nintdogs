@@ -190,7 +190,7 @@ void func_0209114c(void) {
     }
 }
 
-void func_02091138(void) {
+void func_02091138(s16 a0) {
     data_021544dc.mUnk_94 = 0;
 }
 

@@ -99,6 +99,7 @@ s32 func_02093b94(struct Unk02093b94 *a0, struct Unk02093b94B *a1) {
 static inline s32 func_02093760_inline(u16 *a0, u16 *a1, s32 a2) {
     s32 v1;
     s32 v2;
+    s32 v14;
     s32 v3;
     s32 v4;
     s32 v5;
@@ -110,19 +111,11 @@ static inline s32 func_02093760_inline(u16 *a0, u16 *a1, s32 a2) {
     s32 v11;
     s32 v12;
     s32 v13;
-    s32 v14;
     s16 v15;
     s32 v16;
 
-    v1 = 0;
-    if (a2 < 0) {
-        v1 -= a2;
-    }
     v2 = 0;
     v14 = 0;
-    if (a2 > 0) {
-        v2 += a2;
-    }
     v3 = 0;
     v4 = 0;
     v5 = 0;
@@ -130,6 +123,13 @@ static inline s32 func_02093760_inline(u16 *a0, u16 *a1, s32 a2) {
     v7 = 0;
     v9 = 0;
     v8 = 0;
+    v1 = 0;
+    if (a2 < 0) {
+        v1 -= a2;
+    }
+    if (a2 > 0) {
+        v2 += a2;
+    }
     for (v10 = 0; v10 < 48 - (a2 >= 0 ? a2 : -a2); v10++) {
         if (a2 + v10 >= 48) {
             continue;
@@ -186,19 +186,19 @@ static inline s32 func_02093760_inline(u16 *a0, u16 *a1, s32 a2) {
     return v3 + v4;
 }
 
-// non-matching: size, frame: 0x448 vs 0x434 bytes; sub sp #100 vs #92; str r0 at +0x18, +0x1c, +0x20: sp+0x40, sp+0x4c,
-// sp+0x44 vs sp+0x48, sp+0x40, sp+0x4c; ldr r9 of a zero at +0x54 vs mov r9, r0 at +0x50; subs into r0 vs subs into r2
-// at the first absolute value
+// non-matching: frame, regs, order: the zero slots of the two counts at other offsets vs the slots here; `v4`, `v5`,
+// `v6`, `v11`, `v12` of the helper in r8, r7, r6, r5, r4 vs r4, r6, r5, r8, r7 (87 words differ)
 s32 func_02093760(struct Unk02093bc4 *a0, struct Unk02093bc4 *a1, s32 *a2) {
     s32 v1;
     s32 v2;
     s32 v3;
+    s32 v4;
 
     v1 = 0;
     for (v2 = -12; v2 < 12; v2 += 2) {
         v3 = func_02093760_inline(a0->mUnk_04, a1->mUnk_04, v2);
-        v3 += func_02093760_inline(a0->mUnk_64, a1->mUnk_64, v2);
-        v3 = func_02067ca0(v3, (48 - (v2 >= 0 ? v2 : -v2)) * 2);
+        v4 = v3 + func_02093760_inline(a0->mUnk_64, a1->mUnk_64, v2);
+        v3 = func_02067ca0(v4, (48 - (v2 >= 0 ? v2 : -v2)) * 2);
         if (v3 > v1) {
             v1 = v3;
             *a2 = v2;

@@ -136,7 +136,6 @@ void func_02089640(s32 a0) {
     }
 }
 
-// non-matching: size, frame: 28 bytes smaller (0x22c vs 0x248); 64 words differ (first +0x0)
 void func_020893f8(s32 a0) {
     s32 v1;
     u32 v2;

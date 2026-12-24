@@ -33,6 +33,13 @@ static inline void func_020d1bd4_inline(struct Unk020ce674 *a0, s64 a1) {
     a0->mUnk_00.mUnk_04 = v3;
 }
 
+static inline void func_020d1db0_inline(struct Unk020ce674 *a0, s64 a1) {
+    s64 v1 = -1;
+
+    a0->mUnk_00.mUnk_00 = a1 & v1;
+    a0->mUnk_00.mUnk_04 = (a1 >> 32) & v1;
+}
+
 static inline void func_020d18ac_inline(s32 a0, void *a1, void *a2, s32 a3, s32 a4) {
     struct Unk02159e38B *v1;
     struct Unk020d25acZ *v2;
@@ -92,7 +99,6 @@ void func_020d218c(void) {
     }
 }
 
-// non-matching: regs: the -1 mask in r1 and the first masked word in r0 vs r0 and r1 (+0xc0)
 void func_020d1db0(struct Unk020d154c *a0, s32 a1) {
     s32 v1;
     void *v2;
@@ -148,7 +154,7 @@ void func_020d1db0(struct Unk020d154c *a0, s32 a1) {
             func_0200718c(&b12, &b28);
             v6 = func_02080d64();
             OS_GetOwnerInfo(&b40);
-            func_020d1bd4_inline(v5, v6);
+            func_020d1db0_inline(v5, v6);
             OS_GetMacAddress(v5->mUnk_00.mUnk_08);
             v5->mUnk_00.mUnk_0e = b28.mUnk_08;
             v5->mUnk_00.mUnk_0f = b28.mUnk_04;

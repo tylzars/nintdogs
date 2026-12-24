@@ -11,10 +11,8 @@
 #include "main/code_02102570.h"
 #include "main/code_02103240.h"
 
-// non-matching: regs: the sum in r9 and the picked value in sl vs sl and r9
 void func_02100c38(s32 a0, s32 a1) {
     s32 v16;
-    s32 v15;
     s32 v14;
     s32 v13;
     s32 v12;
@@ -23,6 +21,7 @@ void func_02100c38(s32 a0, s32 a1) {
     s32 v8;
     s32 v7;
     s32 v3;
+    s32 v15;
     s32 v5;
     struct Unk02100c38 *v4;
     s32 v6;
@@ -59,7 +58,11 @@ void func_02100c38(s32 a0, s32 a1) {
             v15 = 0x29;
         } else {
             v16 = v4->mUnk_0c;
-            v15 = v3 >= v16 ? 0x2a : 0x28;
+            if (v3 >= v16) {
+                v15 = 0x2a;
+            } else {
+                v15 = 0x28;
+            }
         }
         func_02102c14(2, b16[v10 + 7], v14);
         func_02103240(2, b16[v10 + 4], func_02103268(2, v15));

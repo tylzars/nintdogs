@@ -20,7 +20,6 @@
 #include "main/code_020ca3a8.h"
 #include "ov019/code_0215aa54.h"
 
-// non-matching: size, frame: 28 bytes larger (0x9d0 vs 0x9b4); 137 words differ (first +0x4)
 void func_ov019_0215a0a0(struct Unkov019_0215a0a0 *a0) {
     struct Unkov019_0215a0a0Y *v1;
     s32 v2;
@@ -142,12 +141,8 @@ void func_ov019_0215a0a0(struct Unkov019_0215a0a0 *a0) {
         b4.x = a0->mUnk_8c.mUnk_00;
         b4.y = v13;
         b4.z = v12;
-        v10 = a0->mUnk_8c.mUnk_1c;
-        v11 = a0->mUnk_8c.mUnk_10;
-        b16.x = a0->mUnk_8c.mUnk_04;
-        b16.y = v11;
-        b16.z = v10;
-    } else if (a0) {
+    }
+    if (a0) {
         v10 = a0->mUnk_8c.mUnk_1c;
         v11 = a0->mUnk_8c.mUnk_10;
         b16.x = a0->mUnk_8c.mUnk_04;
@@ -222,21 +217,21 @@ void func_ov019_0215a0a0(struct Unkov019_0215a0a0 *a0) {
             if (v29 < 0) {
                 v29 = 0;
             }
-            b76.y = 0x1000;
             b52.mUnk_00.mUnk_00.mUnk_00.mUnk_04 = 0;
             b64.mUnk_00.mUnk_04 = 0;
             b76.x = 0;
+            b76.y = 0x1000;
             b76.z = 0;
             func_01ff832c(v29 << 4, (Vec3 *) &b52, (Vec3 *) v30, (Vec3 *) v30);
             v31 = &b52;
-            if (v1->mUnk_30.mUnk_08 < 0xfffea008) {
-                v1->mUnk_30.mUnk_08 = 0xfffea008;
+            if (v1->mUnk_30.mUnk_08 < -0x15ff8) {
+                v1->mUnk_30.mUnk_08 = -0x15ff8;
             }
             if (v1->mUnk_30.mUnk_08 > 0x15ff8) {
                 v1->mUnk_30.mUnk_08 = 0x15ff8;
             }
-            if (v1->mUnk_30.mUnk_00 < 0xfffea008) {
-                v1->mUnk_30.mUnk_00 = 0xfffea008;
+            if (v1->mUnk_30.mUnk_00 < -0x15ff8) {
+                v1->mUnk_30.mUnk_00 = -0x15ff8;
             }
             if (v1->mUnk_30.mUnk_00 > 0x15ff8) {
                 v1->mUnk_30.mUnk_00 = 0x15ff8;
@@ -299,11 +294,11 @@ void func_ov019_0215a0a0(struct Unkov019_0215a0a0 *a0) {
             }
             v41 = a0->mUnk_30;
             if (((v41 != 0 && ((v42 = a0->mUnk_28) == 2 || v42 == 3)) || (v41 != 0 && a0->mUnk_28 == 1)) && a0) {
-                b304.mUnk_04 = 0x1000;
                 b292.mUnk_00 = 0;
                 b292.mUnk_04 = 0;
                 b292.mUnk_08 = 0;
                 b304.mUnk_00 = 0;
+                b304.mUnk_04 = 0x1000;
                 b304.mUnk_08 = 0;
                 func_0200b634(&v1->mUnk_3c, &a0->mUnk_68, &a0->mUnk_5c, &b292, &b304);
             }

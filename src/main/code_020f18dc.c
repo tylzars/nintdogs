@@ -46,17 +46,12 @@ static inline u16 *func_020f1da8_inline(struct Unk02159eb8 *a0, struct Unk020f1f
     return v1;
 }
 
-// non-matching: size: nothing after the call vs a loop over the 24 entries that adds mUnk_18.mUnk_0c of the used ones,
-// its result unused (0xb8 vs 0xf8); first search counter r5 vs r6, second r7 vs lr
 s32 func_020f2314(s32 a0, Unk02085d14 *a1, struct Unk020f240cT *a2, s32 a3, s32 a4) {
-    struct Unk020f1e64 *v10;
     s32 v9;
-    s32 v8;
-    s32 v7;
     struct Unk020f1e64 *v6;
     struct Unk020f1e64 *v5;
-    struct Unk020f1e64 *v4;
     s32 v3;
+    struct Unk020f1e64 *v4;
     struct Unk02159eb8 *v2;
     s32 v1;
 
@@ -76,31 +71,30 @@ s32 func_020f2314(s32 a0, Unk02085d14 *a1, struct Unk020f240cT *a2, s32 a3, s32 
     if (v1 < 0) {
         v6 = &v2->mUnk_04;
         v1 = -1;
-        v7 = 0;
+        v3 = 0;
         do {
             if (v6->mUnk_04 == 0) {
-                v1 = v7;
+                v1 = v3;
                 break;
             }
-            v7++;
+            v3++;
             v6++;
-        } while (v7 < 0x18);
+        } while (v3 < 0x18);
         func_020f240c((struct Unk020f240cV *) (&v4[v1]), a1, a2, a3, a0, a4);
-        v8 = 0;
+        v3 = 0;
         v9 = 0;
-        v10 = &data_02159eb8->mUnk_04;
+        v6 = &data_02159eb8->mUnk_04;
         do {
-            if (v10->mUnk_04 != 0 && v10->mUnk_08 != 0) {
-                v8 += v10->mUnk_18.mUnk_0c;
+            if (v6->mUnk_04 != 0 && v6->mUnk_08 != 0) {
+                v3 += v6->mUnk_18.mUnk_0c;
             }
             v9++;
-            v10++;
+            v6++;
         } while (v9 < 0x18);
     }
     return v1;
 }
 
-// non-matching: regs: element address r1 and palette mask r2 vs r2 and r1 in the loop
 void func_020f2254(s32 a0, s32 a1, s32 a2) {
     struct Unk020f240cV *v1;
     s32 v3;
@@ -115,9 +109,14 @@ void func_020f2254(s32 a0, s32 a1, s32 a2) {
         return;
     }
     v2 = &v1[a1].mUnk_18;
-    for (v3 = 0; v3 < v2->mUnk_08; v3++) {
-        v5 = &((struct Unk020f2254Z *) v2->mUnk_10)[v3];
-        v5->mUnk_04 = (v5->mUnk_04 & ~0xf000) | ((a2 & 0xf) << 0xc);
+    v3 = 0;
+    if (v2->mUnk_08 > 0) {
+        do {
+            v5 = &((struct Unk020f2254Z *) v2->mUnk_10)[v3];
+            a1 = (a2 & 0xf) << 0xc;
+            v5->mUnk_04 = (v5->mUnk_04 & ~0xf000) | a1;
+            v3++;
+        } while (v3 < v2->mUnk_08);
     }
 }
 
@@ -225,7 +224,6 @@ static inline void func_020f1da8_inline2(u16 a0, void *a1, s32 a2) {
     MIi_CpuClear16(*(u16 *) &b0, a1, a2);
 }
 
-// non-matching: regs: x r5, row offset ip and palette r3 vs r3, r5 and ip
 void func_020f1e64(s32 a0, struct Unk020f1e64 *a1) {
     struct Unk020f1f90 *v1;
     u16 v2;
@@ -234,9 +232,9 @@ void func_020f1e64(s32 a0, struct Unk020f1e64 *a1) {
     s32 v6;
     s32 v4;
     u16 *v9;
-    s32 v7;
-    s32 v8;
-    s32 v10;
+    u16 v7;
+    u16 v8;
+    u16 v10;
 
     v1 = &a1->mUnk_18;
     v2 = v1->mUnk_1e << 0xc;
@@ -246,9 +244,9 @@ void func_020f1e64(s32 a0, struct Unk020f1e64 *a1) {
     v8 = v1->mUnk_0a;
     v9 = v1->mUnk_04;
     v10 = v1->mUnk_1c;
-    for (v5 = 0; v5 < v3; v5++, v8++) {
+    for (v5 = 0; v5 < v3; v5++) {
         for (v6 = 0; v6 < v4; v6++) {
-            v9[(v7 + v6) + v8 * 0x20u] = v2 | (v10 + (v6 + v5 * v4)) & 0x3ff;
+            v9[v7 + v6 + (v8 + v5) * 32] = v2 | (v10 + (v6 + v5 * v4)) & 0x3ff;
         }
     }
     a1->mUnk_10 = (u8 *) func_020f1da8_inline(data_02159eb8, v1);

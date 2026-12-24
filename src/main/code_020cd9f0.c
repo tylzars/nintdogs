@@ -111,42 +111,36 @@ s32 func_020ce510(struct Unk020c8d14 *a0, u8 *a1) {
     return v1;
 }
 
-// non-matching: regs, sched: the two parameters and the id in r8, r7, r6 vs r7, r6, r8; 12 words differ (first +0xc)
-s32 func_020ce3dc(struct Unk020c8d14 *a0, u8 *a1, s32 a2, s32 a3) {
+s32 func_020ce3dc(struct Unk020c8d14 *a0, u8 *a1, u16 a2, s32 a3) {
     struct Unk02131554 *v2;
     struct Unk020ce1d4 *v4;
-    s16 v5;
     s32 v1;
     s16 v3;
     struct Unk02131554 b2;
 
     v1 = 0;
-    v5 = a2;
     for (v3 = 0; v3 < 0x14; v3++) {
         v2 = &data_02131554[v3];
         v4 = &data_02159e38->mUnk_141c->mUnk_568[v3];
-        if (v2->mUnk_00 == 4 && v2->mUnk_02 == v5 && v4->mUnk_0e == 0) {
+        if (v2->mUnk_00 == 4 && v2->mUnk_02 == (s16) a2 && v4->mUnk_0e == 0) {
             v1 = 1;
             func_020ce3dc_inline(v4, a0, a1, a3, v3);
             break;
         }
     }
     b2.mUnk_00 = 4;
-    b2.mUnk_02 = v5;
+    b2.mUnk_02 = a2;
     func_020cf19c(&b2, 1);
     return v1;
 }
 
-// non-matching: regs: the entry table load and the id shift in r2, r1 vs r1, r3, other registers rotated; 15 words
-// differ (first +0x8)
 s32 func_020ce250(struct Unk020c8d14 *a0, u8 *a1, s32 a2, s32 a3) {
-    s32 v2;
+    u16 v2;
     struct Unk02131554 *v3;
     struct Unk020ce1d4 *v4;
     s32 v1;
     s16 v5;
-    s16 v6;
-    s32 v7;
+    s32 v6;
     struct Unk02131554 b2;
 
     v1 = 0;
@@ -165,16 +159,15 @@ s32 func_020ce250(struct Unk020c8d14 *a0, u8 *a1, s32 a2, s32 a3) {
             break;
     }
     if (v2 != 0xffff) {
-        v4 = data_02159e38->mUnk_141c->mUnk_568;
-        v5 = v2;
-        for (v6 = 0; v6 < 0x14; v6++, v4++) {
-            v3 = &data_02131554[v6];
-            if (v3->mUnk_00 == 3 && v3->mUnk_02 == v5 && v4->mUnk_0e == 0) {
+        for (v5 = 0; v5 < 0x14; v5++) {
+            v3 = &data_02131554[v5];
+            v4 = &data_02159e38->mUnk_141c->mUnk_568[v5];
+            if (v3->mUnk_00 == 3 && v3->mUnk_02 == (s16) v2 && v4->mUnk_0e == 0) {
                 v1 = 1;
-                func_020ce3dc_inline(v4, a0, a1, a3, v6);
-                v7 = v3->mUnk_02;
+                func_020ce3dc_inline(v4, a0, a1, a3, v5);
+                v6 = v3->mUnk_02;
                 b2.mUnk_00 = 3;
-                b2.mUnk_02 = v7;
+                b2.mUnk_02 = v6;
                 func_020cf19c(&b2, 1);
                 break;
             }

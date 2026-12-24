@@ -283,7 +283,6 @@ static inline s32 func_ov006_02161f1c_inline3(s32 a0, s32 a1) {
     return (s32) (((s64) a0 * a1 + 0x800) >> 12);
 }
 
-// non-matching: regs: the m[1][0] update: r0 vs r3, r2; 3 words differ (first +0x330)
 void func_ov006_02161f1c(struct Unkov006_02161c64 *a0) {
     struct Unkov006_02161f1cX *v2;
     void *v1;
@@ -386,13 +385,13 @@ void func_ov006_02161f1c(struct Unkov006_02161c64 *a0) {
                     if (v11 < -0x52) {
                         v11 = -0x52;
                     }
-                    v12->mRows[1].x -= v11;
                     if (v9 > 0x52) {
                         v9 = 0x52;
                     }
                     if (v9 < -0x52) {
                         v9 = -0x52;
                     }
+                    v12->mRows[1].x -= v11;
                     v12->mRows[1].z -= v9;
                     func_0208f350(0xf);
                 }

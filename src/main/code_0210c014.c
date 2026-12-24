@@ -323,7 +323,6 @@ static inline s32 func_0210c014_inline2(s32 a0) {
     return a0 > 0 ? a0 : -a0;
 }
 
-// non-matching: order: the call of func_02044980 and its test after the two assignments vs before them
 void func_0210c014(struct Unk021249c8 *a0) {
     struct Unk0210c360B *v1;
     s32 v2;
@@ -346,13 +345,15 @@ void func_0210c014(struct Unk021249c8 *a0) {
     s32 v23;
     s32 v24;
     s32 v25;
+    void *v26;
     struct Unk021399dc b0;
     MtxFx43 b12;
     struct Unk0210b9e8X b60;
 
+    v26 = func_02044980(a0->mUnk_8c.mUnk_10);
     v1 = a0->mUnk_214;
     v2 = 0x1000;
-    if (func_02044980(a0->mUnk_8c.mUnk_10) == 0) {
+    if (v26 == 0) {
         return;
     }
     func_020a8128((struct Unk020a7400 *) a0, &b0);

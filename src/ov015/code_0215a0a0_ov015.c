@@ -32,23 +32,23 @@
 #include "main/code_020c9720.h"
 #include "main/code_020ca3a8.h"
 
-// non-matching: regs: the data_ov015_0215ab90 colour in r5 vs r2, the v2 << 16 after it in r2 vs r3
 void func_ov015_0215aa40(struct Unkov015_0215aa40 *a0) {
     struct Unkov015_0215aa40D *v1;
-    u16 v2;
+    s32 v2;
     s32 v3;
 
     v1 = a0->mUnk_04->mUnk_04;
     if (a0->mUnk_ad != NNS_G3dGetResDictIdxByName((u8 *) v1 + v1->mUnk_08 + 4, (u32 *) data_ov015_0215ab28)) {
         return;
     }
-    v2 = data_ov015_0215aba8.mUnk_00 | (data_ov015_0215aba8.mUnk_04 << 5) | (data_ov015_0215aba8.mUnk_08 << 0xa);
+    v2 = (u16) (data_ov015_0215aba8.mUnk_00 | (data_ov015_0215aba8.mUnk_04 << 5) | (data_ov015_0215aba8.mUnk_08 << 0xa))
+         << 0x10;
     v3 = data_ov015_0215ab9c.mUnk_00 | (data_ov015_0215ab9c.mUnk_04 << 5) | (data_ov015_0215ab9c.mUnk_08 << 0xa);
     a0->mUnk_b0->mUnk_04 =
         ((u16) (data_ov015_0215ab50.mUnk_00 | (data_ov015_0215ab50.mUnk_04 << 5) | (data_ov015_0215ab50.mUnk_08 << 0xa))
          << 0x10) +
         (u16) (data_ov015_0215ab90.mUnk_00 | (data_ov015_0215ab90.mUnk_04 << 5) | (data_ov015_0215ab90.mUnk_08 << 0xa));
-    a0->mUnk_b0->mUnk_08 = (v2 << 0x10) + (u16) v3;
+    a0->mUnk_b0->mUnk_08 = v2 + (u16) v3;
 }
 
 void func_ov015_0215aa3c(void) {}
@@ -224,8 +224,7 @@ void func_ov015_0215a51c(void) {
     func_020058f0();
 }
 
-// non-matching: size: ldr of mUnk_38 after the str to mUnk_30 and mUnk_34 vs before them; the b2 zeros stored from the
-// v6 register vs from a mov r1, #0
+// non-matching: regs, order: the ldr of mUnk_38 after the str to mUnk_30 and mUnk_34 vs before them
 void func_ov015_0215a144(void) {
     struct Unk020ca604 *v1;
     struct Unk020ca604 *v8;
@@ -305,11 +304,16 @@ void func_ov015_0215a144(void) {
     v9->mUnk_30.z += v10;
     v6 = 0;
     if ((u16) (data_0214d5fc.mUnk_00 & 1) != 0) {
-        Vec3 b2 = {0};
+        Vec3 b2;
+        Vec3 *v13;
 
         if (data_0215a070 != 0) {
             v6 = data_0215a070->mUnk_00.mUnk_00;
         }
+        v13 = (Vec3 *) &b2.x;
+        v13->x = 0;
+        v13->y = 0;
+        v13->z = 0;
         func_02081130(v6);
         v7 = func_0208129c(v6, data_ov015_0215ab80, (struct Unk0208129c *) &b2);
         if (v7 != 0) {

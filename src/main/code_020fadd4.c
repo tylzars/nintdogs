@@ -399,8 +399,6 @@ static inline void func_020fb044_inline2(struct Unk0215a008 *a0) {
     }
 }
 
-// non-matching: size: 8 bytes smaller (0xbc vs 0xc4); constant 0 passed in r0 vs stored to a stack halfword and loaded
-// again
 void func_020fb044(s32 a0) {
     struct Unk0215a008 *v1;
 
@@ -436,8 +434,6 @@ void func_020fb008(void) {
     }
 }
 
-// non-matching: size: 16 bytes smaller (0x224 vs 0x234); constant 0 passed in r0 vs stored to a stack halfword and
-// loaded again, twice
 void func_020fadd4(void) {
     struct Unk0215a008 *v1;
     struct Unk02144f7cB *v2;

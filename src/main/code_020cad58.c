@@ -8,23 +8,21 @@ struct Unk020cb9f8B *func_020cb9f8(struct Unk020cb9f8 *a0, s32 a1) {
     return &a0->mUnk_18[a1];
 }
 
-// non-matching: size, frame: value in ip vs r5, other loads order; 0x3000c.. jump table split after one more compare
-// vs one table from 0x3000b; 20 bytes larger (0x288 vs 0x274); 59 words differ
 s32 func_020cb784(struct Unk020cb784Z *a0, struct Unk020cb784Y *a1, s32 a2, s32 *a3, s32 *a4, s32 (*a5)()) {
+    s32 v2;
     s32 v6;
-    s32 v5;
-    s32 v4;
+    u32 v1;
     s32 v3;
-    u32 v2;
-    s32 v1;
+    s32 v4;
+    s32 v5;
 
-    v1 = a1->mUnk_06;
-    v2 = a1->mUnk_04 | (u16) (a1->mUnk_02 >> 8) << 0x10;
-    v3 = v1 & 0xff;
-    v4 = a1->mUnk_08 | (v1 << 0x10);
-    v5 = a1->mUnk_0c | (a1->mUnk_0a << 0x10);
+    v1 = (u16) (a1->mUnk_02 >> 8) << 0x10 | a1->mUnk_04;
+    v2 = a1->mUnk_06;
+    v3 = v2 & 0xff;
+    v4 = v2 << 0x10 | a1->mUnk_08;
+    v5 = a1->mUnk_0a << 0x10 | a1->mUnk_0c;
     v6 = 0;
-    switch (v2) {
+    switch (v1) {
         case 0:
             a0->mUnk_00 = 1;
             break;
@@ -40,11 +38,17 @@ s32 func_020cb784(struct Unk020cb784Z *a0, struct Unk020cb784Y *a1, s32 a2, s32 
             a0->mUnk_08[0] = v4;
             a0->mUnk_08[1] = -1;
             break;
+        case 0x70003:
+            a0->mUnk_00 = 3;
+            break;
         case 4:
-            a0->mUnk_02 = v1;
+            a0->mUnk_02 = v2;
             break;
         case 9:
             *a4 = 1;
+            break;
+        case 0xff0000:
+            *a3 = a2 + v3;
             break;
         case 0x30000:
         case 0x30002:
@@ -64,16 +68,10 @@ s32 func_020cb784(struct Unk020cb784Z *a0, struct Unk020cb784Y *a1, s32 a2, s32 
         case 0x30013:
         case 0x30014:
         case 0x30015:
-            v6 = a5(v2, v3);
+            v6 = a5(v1, v3);
             break;
         case 0x60002:
-            a0->mUnk_06 = v1;
-            break;
-        case 0x70003:
-            a0->mUnk_00 = 3;
-            break;
-        case 0xff0000:
-            *a3 = a2 + v3;
+            a0->mUnk_06 = v2;
             break;
         case 1:
         case 2:
@@ -81,7 +79,6 @@ s32 func_020cb784(struct Unk020cb784Z *a0, struct Unk020cb784Y *a1, s32 a2, s32 
         case 5:
         case 6:
         case 7:
-        case 8:
         case 0x10002:
         case 0x10003:
             break;
@@ -349,8 +346,6 @@ static inline s32 func_020cad58_inline(struct Unk020861a4Z a0, s32 a1) {
     return a1;
 }
 
-// non-matching: size, frame: mov fp, sp and sp moved around the two struct arguments vs both written below sp;
-// 24 bytes larger (0x4c4 vs 0x4ac); 187 words differ
 s32 func_020cad58(struct Unk020cb784Z *a0, struct Unk02085e88 *a1, struct Unk02086374 *a2, struct Unk020861a4Z a3,
                   struct Unk020861a4Z a4, s32 a5, s32 a6, u16 *a7, s32 a8, s32 (*a9)(), s32 a10) {
     u16 *v1;

@@ -231,8 +231,12 @@ s32 func_02102bc0(s32 a0, void *a1, s32 a2) {
     return v1;
 }
 
-// non-matching: regs: the data word at +0x3c in r2 and the index at +0x44 in r1 vs r1 and r2; the add at +0x70 takes
-// the offset first vs the data word first
+enum func_02102aec_enum { func_02102aec_enum0 };
+
+static inline Unk02085d14 *func_02102aec_inline(Unk02085d14 *const *a0) {
+    return *a0;
+}
+
 void func_02102aec(s32 a0, u16 *a1, s32 a2) {
     u16 *v1;
     s32 v2;
@@ -241,6 +245,7 @@ void func_02102aec(s32 a0, u16 *a1, s32 a2) {
     s32 v5;
     struct Unk02102d24W *v6;
     s32 v7;
+    enum func_02102aec_enum v8;
 
     if (*a1 == 0xffff) {
         return;
@@ -250,9 +255,10 @@ void func_02102aec(s32 a0, u16 *a1, s32 a2) {
     v2 <<= 0xc;
     do {
         v3 = &data_02159eb4->mUnk_1dec[a0];
-        v5 = v3->mUnk_08->mUnk_0c[*v1].mUnk_00;
+        v8 = *v1;
+        v5 = v3->mUnk_08->mUnk_0c[v8].mUnk_00;
         v4 = GetLayoutEntryRecordCount(v3->mUnk_0c, v5);
-        v6 = GetLayoutEntryFirstRecord(data_02159eb4->mUnk_1dec[a0].mUnk_0c, v5);
+        v6 = GetLayoutEntryFirstRecord(func_02102aec_inline(&data_02159eb4->mUnk_1dec[a0].mUnk_0c), v5);
         v7 = 0;
         if (v4 > 0) {
             do {
@@ -461,7 +467,8 @@ s32 func_02102608(s32 a0, s16 a1) {
     return (s32) v2;
 }
 
-// non-matching: regs: the data word in r6 vs r5; the element array in r5 vs r4
+// non-matching: regs: the word at +8 in lr vs r4; index * 8 in r4 vs lr; the add and both halfword loads of the
+// element use lr and r4 vs r4 and lr
 void func_02102570(s32 a0, s32 a1, s16 *a2, s16 *a3) {
     enum { func_02102570_enum } v2;
     struct Unk020fbe04B *v3;
@@ -478,7 +485,8 @@ void func_02102570(s32 a0, s32 a1, s16 *a2, s16 *a3) {
     v5 = *(s16 *) &v3[a1].mUnk_00 << 0x14 >> 0x14;
     v6 = *(s16 *) &v3[a1].mUnk_02 << 0x14 >> 0x14;
     v7 = v4->mUnk_06 + v5;
-    v8 = v4->mUnk_08 + v6;
+    v8 = v4->mUnk_08;
+    v8 += v6;
     v9 = v4->mUnk_0c;
     *a2 = v4->mUnk_0a + v7;
     *a3 = v9 + v8;

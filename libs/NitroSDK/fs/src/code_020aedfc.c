@@ -73,21 +73,16 @@ void func_020af22c(struct Unk020aef68 *a0) {
     }
 }
 
-// non-matching: regs: the s16 counter in r8 and the mUnk_00 pointer in sl vs the counter in sl and the pointer in r8;
-// 10 words differ (first +0x6c)
 void func_020af02c(struct Unk020aef68 *a0) {
     struct Unk020aef68 *v1;
+    s16 v10;
     s16 v2;
     struct Unk020aef68B *v3;
     s32 v4;
     s32 v5;
     s32 v7;
     s32 v8;
-    Vec3 *v13;
     void *v9;
-    s16 v10;
-    Vec3 *v11;
-    Vec3 *v12;
     s32 v14;
     struct Unk020b2188 *v15;
     s32 v16;
@@ -106,6 +101,9 @@ void func_020af02c(struct Unk020aef68 *a0) {
     v7 = 0;
     v8 = 0x800;
     do {
+        Vec3 *v13;
+        Vec3 *v11;
+        Vec3 *v12;
         v9 = func_01ffdb08(v2);
         if (v2 != v1->mUnk_98 && v9 != 0 && func_02034c74(v9) != 0) {
             v10 = 1;

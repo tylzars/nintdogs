@@ -38,7 +38,6 @@ struct Unk020edc34 *func_0211fdb4(struct Unk0211fdb4 *a0) {
     return v1;
 }
 
-// non-matching: regs: third loop counter and data_02131990 pointer at +0xe4: r8, r5 vs r5, r8
 void func_0211fa88(struct Unk0211fa88 *a0) {
     s32 v3;
     s8 *v25;
@@ -46,9 +45,8 @@ void func_0211fa88(struct Unk0211fa88 *a0) {
     s32 v9;
     s32 v10;
     s32 v11;
-    s32 v13;
-    s32 v14;
-    s32 v15;
+    u32 v15;
+    u32 v14;
     s32 v17;
     s32 v18;
     s32 v19;
@@ -70,11 +68,11 @@ void func_0211fa88(struct Unk0211fa88 *a0) {
         func_02102ecc(2, data_021319a0[v3], v10, a0->mUnk_3c << 4 >> 0x10);
     }
     v11 = 0;
-    for (v13 = 0; v13 < 3; v13++) {
-        func_02102c14(2, data_02131990[v13], v11);
-        v14 = data_02131998[v13].mUnk_00;
+    for (v3 = 0; v3 < 3; v3++) {
+        func_02102c14(2, data_02131990[v3], v11);
+        v14 = data_02131998[v3].mUnk_00;
         func_02102c14(2, v14, v11);
-        v15 = data_02131998[v13].mUnk_01;
+        v15 = data_02131998[v3].mUnk_01;
         func_02102c14(2, v15, v11);
         func_02102ecc(2, v14, v11, a0->mUnk_3c << 4 >> 0x10);
         func_02102ecc(2, v15, v11, a0->mUnk_3c << 4 >> 0x10);

@@ -228,8 +228,10 @@ static inline u16 func_0203913c_inline(s32 *a0, u16 a1) {
     return (u16) ((u32) ((u16) v1 * a1) >> 16);
 }
 
-// non-matching: size: mov r1, #0 and movpl r1, #1 for the flag after the random product, no lsl/asr #16 vs mov r3, #0
-// before the mul, movpl r3, #1, lsl #16 and asr r5; 8 bytes smaller (0x124 vs 0x12c)
+static inline u8 func_0203913c_inline2(struct Unk02027f7c *a0) {
+    return data_02139e0c[a0->mUnk_8d];
+}
+
 struct Unk02027f7c *func_0203913c(void *a0, void *a1, s32 a2) {
     struct Unk02027f7c *v1;
     Vec3 *v4;
@@ -238,15 +240,14 @@ struct Unk02027f7c *func_0203913c(void *a0, void *a1, s32 a2) {
 
     v1 = a0;
     v4 = a1;
-    v2 = 0;
-    if (func_02039294_inline(v4->x - v1->mUnk_2a0.mUnk_00.mUnk_00.mUnk_00.mUnk_00,
-                             v1->mUnk_18c.mUnk_00.mUnk_00.mUnk_00) +
-            func_02039294_inline(v4->z - v1->mUnk_2a0.mUnk_00.mUnk_00.mUnk_00.mUnk_08,
-                                 v1->mUnk_18c.mUnk_00.mUnk_00.mUnk_08) >=
-        0) {
-        v2 = 1;
-    }
-    v3 = func_0203913c_inline(&data_0214da84->mUnk_00, 5) + 5 - data_02139e0c[v1->mUnk_8d];
+    v2 = (func_02039294_inline(v4->x - v1->mUnk_2a0.mUnk_00.mUnk_00.mUnk_00.mUnk_00,
+                               v1->mUnk_18c.mUnk_00.mUnk_00.mUnk_00) +
+              func_02039294_inline(v4->z - v1->mUnk_2a0.mUnk_00.mUnk_00.mUnk_00.mUnk_08,
+                                   v1->mUnk_18c.mUnk_00.mUnk_00.mUnk_08) >=
+          0)
+             ? 1
+             : 0;
+    v3 = func_0203913c_inline(&data_0214da84->mUnk_00, 5) + 5 - func_0203913c_inline2(v1);
     switch (v3) {
         case 0:
             v1->mUnk_ea = 0x259;

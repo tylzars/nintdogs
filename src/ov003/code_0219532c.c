@@ -100,12 +100,24 @@ static inline s32 func_ov003_02195bfc_inline(struct Unk0200cf88 *a0) {
     return 0;
 }
 
-// non-matching: regs: param in r4 and local in r5 vs r5 and r4; 17 words differ (first +0x8)
+static inline s32 func_ov003_02195bfc_inline2(struct Unk0203560cB *a0) {
+    s32 v1;
+
+    v1 = a0->mUnk_90;
+    if (v1 == 0 || v1 == 2) {
+        return 1;
+    }
+    if (a0->mUnk_94 == 0x35 && func_020abb3c(a0) == 0) {
+        return 1;
+    }
+    return 0;
+}
+
 void func_ov003_02195bfc(struct Unk0200cf88 *a0) {
     struct Unk0202a610 *v1;
 
     v1 = func_020350fc(a0);
-    if (v1 && func_ov003_02195d1c_inline((struct Unk0203560cB *) v1) == 0) {
+    if (v1 && func_ov003_02195bfc_inline2((struct Unk0203560cB *) v1) == 0) {
         func_02035fcc(a0, (s16) (v1->mUnk_88 + 3));
         if (func_02034430(a0, v1, 1) != 0) {
             if (func_ov003_02195bfc_inline(a0) != 0) {

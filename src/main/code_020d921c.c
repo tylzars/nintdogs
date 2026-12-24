@@ -69,7 +69,6 @@ void func_020d9b88(struct Unk020d9b88 *a0, s16 a1, s32 a2, s32 a3) {
     v2->mUnk_06 = a3;
 }
 
-// non-matching: regs: r1 vs r0 for the pooled 0xffff stored to mUnk_02, mUnk_04 (4 words differ)
 void func_020d9a6c(struct Unk02159e7cB *a0, s32 a1) {
     s32 v1;
     struct Unk020d9938C *v2;

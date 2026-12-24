@@ -210,9 +210,9 @@ static inline void func_020c83b8_inline(u8 *a0, u8 *a1, s32 a2, s32 a3) {
     }
 }
 
-// non-matching: size: 4 bytes larger (0x200 vs 0x1fc); a1 narrowed once before the search loop and held in r5 vs stored
-// from r9 in the last loop; a copy of the slot counter in r3 before the last loop's first test vs a test of r5
-s32 func_020c83b8(struct Unk02159e0c *a0, s32 a1, s16 a2, s32 a3) {
+// non-matching: regs: the entry count, the stepped entry and the loop index of the search in r6, r4, r5 vs r4, r5, r6;
+// 15 words differ (first +0x1c)
+s32 func_020c83b8(struct Unk02159e0c *a0, u16 a1, s32 a2, s32 a3) {
     s16 v1;
     s32 v2;
     s16 v3;
@@ -226,11 +226,9 @@ s32 func_020c83b8(struct Unk02159e0c *a0, s32 a1, s16 a2, s32 a3) {
     struct Unk020c8b58B *v17;
     s16 v18;
     struct Unk020c8b58C *v19;
-    u16 v20;
     u8 b16[68];
     enum func_020c83b8_enum { func_020c83b8_enum_0 } v13;
 
-    v20 = a1;
     v1 = a0->mUnk_32;
     v2 = 0;
     v4 = &data_021304b0[a1];
@@ -243,8 +241,8 @@ s32 func_020c83b8(struct Unk02159e0c *a0, s32 a1, s16 a2, s32 a3) {
         }
     }
     if (v6 < 0) {
-        v8 = &(&a0->mUnk_38)[v1];
         a0->mUnk_32++;
+        v8 = &(&a0->mUnk_38)[v1];
         v6 = v1;
         v8->mUnk_44 = v4->mUnk_00;
         v13 = 0;
@@ -262,19 +260,14 @@ s32 func_020c83b8(struct Unk02159e0c *a0, s32 a1, s16 a2, s32 a3) {
     v17 = &(&a0->mUnk_168)[v16];
     v17->mUnk_00 = v6;
     v17->mUnk_04 = v4->mUnk_04;
-    v18 = a0->mUnk_36;
-    if (v18 < v18 + a2) {
+    for (v18 = a0->mUnk_36; v18 < a0->mUnk_36 + a2; v18++) {
         v19 = &(&a0->mUnk_1a8)[v18];
-        do {
-            v19->mUnk_00 = v20;
-            v19->mUnk_02 = v16;
-            v19->mUnk_04 = a3;
-            v19->mUnk_08 = 0;
-            v18++;
-            v19++;
-        } while (v18 < a0->mUnk_36 + a2);
+        v19->mUnk_00 = a1;
+        v19->mUnk_02 = v16;
+        v19->mUnk_04 = a3;
+        v19->mUnk_08 = 0;
     }
-    a0->mUnk_36 = a0->mUnk_36 + a2;
+    a0->mUnk_36 += a2;
     return v2;
 }
 

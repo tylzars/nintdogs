@@ -289,7 +289,7 @@ extern struct Unk0213e71c data_0213e71c;
 extern struct Unk027c0bbc data_027c0bbc;
 
 s32 func_020a6d78(s32 a0);
-void func_020a6df8(void);
+void func_020a6df8(s16 a0);
 void func_020a6ff8(struct Unk02159e0c *a0, s32 (*a1)());
 void func_020a7108(s32 (*a0)(), void (*a1)());
 s32 func_020a7124(struct Unk020a7124 *a0, s32 a1);

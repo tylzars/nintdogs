@@ -29,8 +29,8 @@
 #include "main/code_0203ec80.h"
 #include "sound_heap_allocation_and_levels.h"
 
-// non-matching: size: 4 bytes smaller (0x128 vs 0x12c); 14 words differ (first +0x1c): `mvn r1, #0` and `strh r1, [r0,
-// #6]` vs `mov r1, r0`, `mvn r0, #0` and `strh r0, [r1, #6]`
+// non-matching: regs, order: `strh r0, [r1, #6]` then `ldrsh r0, [r1, #6]` ahead of the zero stores vs `mvn r0, #0` and
+// `strh r0, [r1, #6]` behind them (9 words differ)
 void func_0208abf8(struct Unk02089ccc *a0) {
     s16 v1;
     s32 v3;
@@ -66,8 +66,7 @@ void func_0208abf8(struct Unk02089ccc *a0) {
     data_02154300.mUnk_24 = 0;
     data_02154300.mUnk_28 = 0;
     data_02154300.mUnk_2c = 0;
-    data_02154300.mUnk_06 = -1;
-    func_02091138();
+    func_02091138(data_02154300.mUnk_06 = -1);
     func_02089ccc(a0);
 }
 

@@ -363,7 +363,6 @@ struct Unk02159e9cB **func_020e2db8(void) {
 
 void func_020e2db4(void) {}
 
-// non-matching: regs: data_0215a070 value in r4 and buffer address in r3 vs r3 and r4; 5 words differ
 void func_020e2ba4(struct Unk020e2ba4 *a0) {
     s32 v1;
     s32 v2;
@@ -411,8 +410,8 @@ void func_020e2ba4(struct Unk020e2ba4 *a0) {
             func_020dc5cc(data_02159e74->mUnk_34->mUnk_04);
             v2 = data_02159e74->mUnk_34->mUnk_04;
             if (v2 >= 1 && v2 <= 3) {
-                v3 = data_0215a070;
                 b0 = data_021444ac.mUnk_00;
+                v3 = data_0215a070;
                 v4 = v3 ? v3->mUnk_00.mUnk_00 : 0;
                 func_0208129c(v4, 5, (struct Unk0208129c *) &b0);
                 func_0208129c(v4, 6, (struct Unk0208129c *) &b0);
