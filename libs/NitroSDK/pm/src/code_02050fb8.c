@@ -138,7 +138,7 @@ s32 func_02051444(struct Unk02051444 *a0) {
 }
 
 // non-matching: order: 96 words differ (first +0x60)
-s32 func_02051220(struct Unk02012dc8 *a0) {
+s32 func_02051220(struct Unk02012dc8 *a0, void *a1) {
     s32 v1;
     s32 v2;
     s32 v3;

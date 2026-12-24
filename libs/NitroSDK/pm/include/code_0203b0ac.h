@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "code_020073e4.h"
+#include "code_02028490.h"
 
 struct Unk0200cf88;
 struct Unk02026b58;
@@ -84,13 +85,20 @@ struct Unk02041a2cB {
     /* 18 */ s16 mUnk_18;
     /* 1a */ s16 mUnk_1a;
     /* 1c */ s16 mUnk_1c;
-    /* 1e */ u8 pad_1e[0x4];
+    /* 1e */ s16 mUnk_1e;
+    /* 20 */ s16 mUnk_20;
     /* 22 */ s16 mUnk_22;
     /* 24 */ s16 mUnk_24;
-    /* 26 */ u8 pad_26[0x4c];
+    /* 26 */ s16 mUnk_26;
+    /* 28 */ u8 pad_28[0x4a];
     /* 72 */ u8 mUnk_72;
-    /* 73 */ u8 pad_73[0x15];
+    /* 73 */ u8 pad_73;
+    /* 74 */ u8 mUnk_74;
+    /* 75 */ u8 mUnk_75;
+    /* 76 */ u8 pad_76[0x12];
     /* 88 */ s16 mUnk_88;
+    /* 8a */ u8 pad_8a[0x6];
+    /* 90 */ struct Unk02028490B mUnk_90[20];
 };
 
 extern u8 data_02135274[];
