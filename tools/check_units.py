@@ -38,16 +38,16 @@ def linked_names():
         return {s.name for s in elf.get_section_by_name(".symtab").iter_symbols()}
 
 
-_MAIN_FUNCS = None
+_FUNCS = {}
 
 
-def main_inits(lo, hi):
-    """Names of main's functions in [lo, hi): the static initializers an autoload unit places in main."""
-    global _MAIN_FUNCS
-    if _MAIN_FUNCS is None:
-        cfg, _, _ = module_paths("main")
-        _MAIN_FUNCS = [(int(m.group(3), 16), m.group(1)) for m in SYM.finditer((cfg / "symbols.txt").read_text())]
-    return {n for a, n in _MAIN_FUNCS if lo <= a < hi}
+def there(module, lo, hi):
+    """Names of another module's functions in [lo, hi): the static initializers an autoload unit places in main, the ITCM functions of a
+    unit of main."""
+    if module not in _FUNCS:
+        cfg, _, _ = module_paths(module)
+        _FUNCS[module] = [(int(m.group(3), 16), m.group(1)) for m in SYM.finditer((cfg / "symbols.txt").read_text())]
+    return {n for a, n in _FUNCS[module] if lo <= a < hi}
 
 
 def load_module(module, linked):
@@ -76,10 +76,13 @@ def load_module(module, linked):
         # an autoload unit's static initializer sits in main's .init section, given as `.maininit`; its rows are in
         # main's symbols.txt
         mi = re.search(r"\.maininit\s+start:(0x[0-9a-f]+) end:(0x[0-9a-f]+)", m.group(2))
+        # functions a unit of main has in ITCM (`#pragma section ITCM begin`), given as `.itcm`; their rows are in ITCM's symbols.txt
+        it = re.search(r"\.itcm\s+start:(0x[0-9a-f]+) end:(0x[0-9a-f]+)", m.group(2))
+        away = {n for mod, r in (("main", mi), ("itcm", it)) if r for n in there(mod, int(r.group(1), 16), int(r.group(2), 16))}
         if t:
             units.append((int(t.group(1), 16), int(t.group(2), 16), m.group(1), "complete" in m.group(2),
                           (int(i.group(1), 16), int(i.group(2), 16)) if i else None,
-                          main_inits(int(mi.group(1), 16), int(mi.group(2), 16)) if mi else set()))
+                          away))
     units.sort()
     return (module, linked, funcs, [f[0] for f in funcs], labels, data_starts, placed, sources, units,
             module_base(module), extracted.read_bytes())
@@ -95,7 +98,7 @@ def check_unit(job):
     """(True if the unit has problems, its line) for job (module index in MODS, unit index)."""
     module, linked, funcs, addrs, labels, data_starts, placed, sources, units, base, code = MODS[job[0]]
     i = job[1]
-    start, end, src, done, init, maininits = units[i]
+    start, end, src, done, init, away = units[i]
     probs = []
     stripped = []
     orig = funcs[bisect_left(addrs, start):bisect_left(addrs, end)]
@@ -137,8 +140,8 @@ def check_unit(job):
             defined &= {place[0]}  # one function placed from a unit defining others
         # a data-only unit holds every data symbol in its range
         names = {f[2] for f in orig} | ({n for a, n in data_starts.items() if start <= a < end} if data_only else set())
-        if init or maininits:
-            inits = ({f[2] for f in funcs[bisect_left(addrs, init[0]):bisect_left(addrs, init[1])]} if init else set()) | maininits
+        if init or away:
+            inits = ({f[2] for f in funcs[bisect_left(addrs, init[0]):bisect_left(addrs, init[1])]} if init else set()) | away
             # dsd names a static initializer __sinit_<addr>, and a row can carry an older file name; the link renames
             # the one row to the compiled __sinit_<file> (sync_linked_symbols.py), so the unit's one compiled
             # initializer stands for it

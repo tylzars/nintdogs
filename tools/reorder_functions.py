@@ -92,6 +92,7 @@ HEAD_SKIP = re.compile(r"^\s*(class|struct|union|enum|namespace|typedef|extern\s
 def function_name(head: str):
     """Qualified name of a definition head (`void A::B::f(int x) const`), or None if not a function."""
     head = re.sub(r"//[^\n]*|/\*.*?\*/", " ", head, flags=re.S)
+    head = re.sub(r"^(\s*)(?:class|struct|union|enum)\s+(?=\w+[\s*&]+[\w:~]+\s*\()", r"\1", head)  # `struct X *f(`: a function that returns one
     if HEAD_SKIP.match(head) or "(" not in head or re.search(r"=\s*$", head.strip()):
         return None
     if re.search(r"\)\s*:", head):  # constructor initializer list

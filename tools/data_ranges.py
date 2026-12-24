@@ -162,7 +162,7 @@ def analyse(src: str):
                 if s["st_info"]["type"] == "STT_OBJECT":
                     binds_in.setdefault(s["st_shndx"], set()).add(s["st_info"]["bind"])
         for idx, sec in enumerate(sections):
-            if sec["sh_flags"] & 2 and sec["sh_size"] and sec.name != ".text":
+            if sec["sh_flags"] & 2 and sec["sh_size"] and sec.name not in (".text", ".itcm"):
                 weak = binds_in.get(idx) and binds_in[idx] <= {"STB_WEAK", 14}
                 # In C++ code, weak singleton guards and instances are the kept copies of another unit (the first file
                 # that used them); a weak function-local static of an inline accessor (a table) belongs to this unit.
