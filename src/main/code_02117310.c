@@ -40,6 +40,7 @@
 #include "main/code_02117fdc.h"
 #include "main/code_0211800c.h"
 #include "screen_data_unpack.h"
+#include "main/code_020fbab8.h"
 #include "code_02074848.h"
 #include "main/data_021317a8.h"
 
@@ -60,15 +61,15 @@ void func_02117310(struct Unk02117310 *a0, struct Unk0207d42cB **a1, s32 a2) {
     s32 v5;
     s32 v6;
     enum { func_02117310_enum } v23;
-    struct Unk02117310E *v8;
+    struct Unk020fbde0 *v8;
     struct Unk02085d14B *v9;
-    struct Unk02117310E *v12;
+    struct Unk020fbde0 *v12;
     struct Unk02085d14B *v13;
     s32 v14;
-    struct Unk02117310E *v15;
+    struct Unk020fbde0 *v15;
     struct Unk02085d14B *v16;
-    struct Unk02117310F *v24;
-    struct Unk02117310F *v25;
+    struct Unk020fbe04B *v24;
+    struct Unk020fbe04B *v25;
     enum { func_02117310_enum2 } v26;
     enum { func_02117310_enum3 } v27;
     s32 v17;
@@ -84,7 +85,7 @@ void func_02117310(struct Unk02117310 *a0, struct Unk0207d42cB **a1, s32 a2) {
     a0->mUnk_20c = (s32(*)()) func_02115e04;
     a0->mUnk_208 = (s32(*)()) func_02115c1c;
     a0->mUnk_204 = (s32(*)()) func_02115c08;
-    a0->mUnk_214 = func_020038a8((s32 *) a1, 0x158);
+    a0->mUnk_214 = func_020038a8(a1, 0x158);
     v1 = a0->mUnk_214;
     func_0205ece8(b4, 0x40, "%s:record.bnbl", a0->mUnk_1ec);
     v1->mUnk_60 = func_0207e0d0(b4);
@@ -106,10 +107,10 @@ void func_02117310(struct Unk02117310 *a0, struct Unk0207d42cB **a1, s32 a2) {
     v1->mUnk_80 = func_0207e0d0(b4);
     func_0205ece8(b4, 0x40, "%s:bg_record_base.NSCR", a0->mUnk_1ec);
     v1->mUnk_84 = func_0207e0d0(b4);
-    func_020739e8(v1->mUnk_6c, (NNSG2dPaletteData **) &v1->mUnk_88);
+    func_020739e8(v1->mUnk_6c, &v1->mUnk_88);
     func_02073978(v1->mUnk_70, &v1->mUnk_8c);
     func_02073978(v1->mUnk_74, &v1->mUnk_90);
-    func_020739e8(v1->mUnk_78, (NNSG2dPaletteData **) &v1->mUnk_94);
+    func_020739e8(v1->mUnk_78, &v1->mUnk_94);
     NNS_G2dGetUnpackedScreenData(v1->mUnk_7c, (NNSG2dBinaryBlockHeader **) &v1->mUnk_98);
     NNS_G2dGetUnpackedScreenData(v1->mUnk_80, (NNSG2dBinaryBlockHeader **) &v1->mUnk_9c);
     NNS_G2dGetUnpackedScreenData(v1->mUnk_84, (NNSG2dBinaryBlockHeader **) &v1->mUnk_a0);
@@ -138,29 +139,29 @@ void func_02117310(struct Unk02117310 *a0, struct Unk0207d42cB **a1, s32 a2) {
         v22->mUnk_a4[v2].mUnk_04 = 1;
         v2++;
     } while (v2 < 0xb);
-    v8 = (struct Unk02117310E *) v1->mUnk_64;
+    v8 = v1->mUnk_64;
     v23 = (s32) v8->mUnk_08;
-    v9 = GetLayoutEntry((Unk02085d14 *) v1->mUnk_68, v6);
+    v9 = GetLayoutEntry(v1->mUnk_68, v6);
     v1->mUnk_40 = v9->mUnk_00;
     v1->mUnk_44 = v9->mUnk_01;
     v1->mUnk_38 = func_02085ca0(v8->mUnk_08[0].mUnk_00, v1->mUnk_40);
-    v1->mUnk_3c = func_02085ca0(((struct Unk02117310F *) v23)->mUnk_02, v1->mUnk_44);
+    v1->mUnk_3c = func_02085ca0(((struct Unk020fbe04B *) v23)->mUnk_02, v1->mUnk_44);
     v1->mUnk_38 = func_02117310_inline(v1) + v1->mUnk_40 / 2;
     v1->mUnk_3c = func_02117310_inline2(v1) + v1->mUnk_44 / 2;
-    v12 = (struct Unk02117310E *) v1->mUnk_64;
+    v12 = v1->mUnk_64;
     v24 = v12->mUnk_08;
     v26 = (s32) &v24[1];
-    v13 = GetLayoutEntry((Unk02085d14 *) v1->mUnk_68, 1);
+    v13 = GetLayoutEntry(v1->mUnk_68, 1);
     v14 = v13->mUnk_01;
     func_02085ca0(v24[1].mUnk_00, v13->mUnk_00);
-    v1->mUnk_34 = func_02085ca0(((struct Unk02117310F *) v26)->mUnk_02, v14) + v14 / 2 - v1->mUnk_3c;
-    v15 = (struct Unk02117310E *) v1->mUnk_64;
+    v1->mUnk_34 = func_02085ca0(((struct Unk020fbe04B *) v26)->mUnk_02, v14) + v14 / 2 - v1->mUnk_3c;
+    v15 = v1->mUnk_64;
     v25 = v15->mUnk_08;
     v27 = (s32) &v25[2];
-    v16 = GetLayoutEntry((Unk02085d14 *) v1->mUnk_68, 2);
+    v16 = GetLayoutEntry(v1->mUnk_68, 2);
     v17 = v16->mUnk_01;
     func_02085ca0(v25[2].mUnk_00, v16->mUnk_00);
-    v1->mUnk_30 = func_02085ca0(((struct Unk02117310F *) v27)->mUnk_02, v17) + v17 / 2 - v1->mUnk_3c;
+    v1->mUnk_30 = func_02085ca0(((struct Unk020fbe04B *) v27)->mUnk_02, v17) + v17 / 2 - v1->mUnk_3c;
     v1->mUnk_54 = 1;
     v1->mUnk_154 = 0;
     v1->mUnk_06 = 0x7f;

@@ -2840,7 +2840,7 @@ struct Unk020aaa80 {
 
 struct Unk020aaa80B {
     /* 00 */ s32 pad_00[2];
-    /* 08 */ s32 mUnk_08;
+    /* 08 */ NNSG3dResMdl *mUnk_08;
     /* 0c */ s32 pad_0c[20];
     /* 5c */ s32 mUnk_5c;
 };

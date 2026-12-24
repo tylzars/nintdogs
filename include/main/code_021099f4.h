@@ -59,7 +59,7 @@ extern u16 data_02147918[];
 extern u16 data_02147920[];
 extern s32 data_02147958;
 extern s32 data_02147960;
-extern u8 data_0215a038[];
+extern u16 data_0215a038[];
 
 void func_02109b54(struct Unk02109b68 *a0);
 void func_02109b68(struct Unk02109b68 *a0);

@@ -213,10 +213,10 @@ struct Unk020f858c *func_02107d0c(struct Unk02107b64 *a0) {
     return v2;
 }
 
-void func_02107c74(struct Unk021054e4 *a0) {
+void func_02107c74(struct Unk02107b64 *a0) {
     s32 v1;
     s32 v2;
-    s32 (*v3)();
+    void (*v3)();
 
     v1 = a0->mUnk_1c;
     if (v1 != 1) {

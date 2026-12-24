@@ -42,8 +42,8 @@ void func_02110960(struct Unk020aaa80 *a0, struct Unk0207d42cB **a1, s32 a2) {
     if (a2 == 0x44) {
         a0->mUnk_a6 = 0;
     }
-    v1->mUnk_10 = NNS_G3dGetResDictIdxByName((void *) (a0->mUnk_1c->mUnk_08 + 0x40), (u32 *) data_02131674);
-    v1->mUnk_14 = NNS_G3dGetResDictIdxByName((void *) (a0->mUnk_1c->mUnk_08 + 0x40), (u32 *) data_02131684);
+    v1->mUnk_10 = NNS_G3dGetResDictIdxByName(&a0->mUnk_1c->mUnk_08->mNodeInfo, (u32 *) data_02131674);
+    v1->mUnk_14 = NNS_G3dGetResDictIdxByName(&a0->mUnk_1c->mUnk_08->mNodeInfo, (u32 *) data_02131684);
     func_020ca7d8(a0, (s16) v1->mUnk_10, (s32(*)()) func_02110058);
     func_020ca7d8(a0, (s16) v1->mUnk_14, (s32(*)()) func_0210fff0);
     a0->mUnk_f8 = 0x14d2;

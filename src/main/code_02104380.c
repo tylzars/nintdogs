@@ -133,9 +133,9 @@ void func_02104630(void) {
         return;
     }
     v2 = &v1->mUnk_c4;
-    func_02107c74((struct Unk021054e4 *) v2->mUnk_08);
-    func_02107c74((struct Unk021054e4 *) v2->mUnk_44);
-    func_02107c74((struct Unk021054e4 *) v2->mUnk_80);
+    func_02107c74(&v2->mUnk_08);
+    func_02107c74(&v2->mUnk_44);
+    func_02107c74(&v2->mUnk_80);
     func_020f9614(1);
 }
 

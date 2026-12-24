@@ -42,22 +42,22 @@
 #include "screen_data_unpack.h"
 #include "code_02074848.h"
 
-void func_02117fac(struct Unk020a7924 *a0, s32 *a1) {
+void func_02117fac(struct Unk020a7924 *a0, struct Unk0207d42cB **a1) {
     func_020a7924(a0, 0x47);
     func_0211800c(a0, a1);
 }
 
-void func_02117f7c(struct Unk020a7924 *a0, s32 *a1) {
+void func_02117f7c(struct Unk020a7924 *a0, struct Unk0207d42cB **a1) {
     func_020a7924(a0, 0x48);
     func_0211800c(a0, a1);
 }
 
-void func_02117f4c(struct Unk020a7924 *a0, s32 *a1) {
+void func_02117f4c(struct Unk020a7924 *a0, struct Unk0207d42cB **a1) {
     func_020a7924(a0, 0x49);
     func_0211800c(a0, a1);
 }
 
-void func_02117f1c(struct Unk020a7924 *a0, s32 *a1) {
+void func_02117f1c(struct Unk020a7924 *a0, struct Unk0207d42cB **a1) {
     func_020a7924(a0, 0x4a);
     func_0211800c(a0, a1);
 }

@@ -1,4 +1,5 @@
 #include "main/code_0211e344.h"
+#include "main/code_020d6808.h"
 #include "code_02002e40.h"
 #include "code_02005e68.h"
 #include "code_020033f8.h"
@@ -465,11 +466,12 @@ void func_0211e344(struct Unk0211fa88 *a0) {
             if (a0->mUnk_4c != 0) {
                 a0->mUnk_10 = func_0211e344_inline2(a0->mUnk_10, 0x2492);
                 if (a0->mUnk_10 <= 0) {
-                    NNSG2dBinaryBlockHeader *v9;
+                    struct Unkov006_02162ef8C *v9;
 
                     a0->mUnk_10 = 0;
-                    if (NNS_G2dGetUnpackedScreenData(func_020ff0dc(0x13, (u8 *) "fs_ownerEdit_bg.NSCR"), &v9) != 0) {
-                        NNS_GfdRegisterNewVramTransferTask(0x19, 0, (u8 *) v9 + 0xc, 0x800);
+                    if (NNS_G2dGetUnpackedScreenData(func_020ff0dc(0x13, (u8 *) "fs_ownerEdit_bg.NSCR"),
+                                                     (NNSG2dBinaryBlockHeader **) &v9) != 0) {
+                        NNS_GfdRegisterNewVramTransferTask(0x19, 0, &v9->mUnk_0c, 0x800);
                     }
                     a0->mUnk_4c = 0;
                 } else {
@@ -646,11 +648,12 @@ void func_0211e344(struct Unk0211fa88 *a0) {
             if (a0->mUnk_4c == 0) {
                 a0->mUnk_10 = func_0211e344_inline2(a0->mUnk_10, 0x2492);
                 if (a0->mUnk_10 <= 0) {
-                    NNSG2dBinaryBlockHeader *v9;
+                    struct Unkov006_02162ef8C *v9;
 
                     a0->mUnk_10 = 0;
-                    if (NNS_G2dGetUnpackedScreenData(func_020ff0dc(0x13, (u8 *) "fs_ownerInfo_bg.NSCR"), &v9) != 0) {
-                        NNS_GfdRegisterNewVramTransferTask(0x19, 0, (u8 *) v9 + 0xc, 0x800);
+                    if (NNS_G2dGetUnpackedScreenData(func_020ff0dc(0x13, (u8 *) "fs_ownerInfo_bg.NSCR"),
+                                                     (NNSG2dBinaryBlockHeader **) &v9) != 0) {
+                        NNS_GfdRegisterNewVramTransferTask(0x19, 0, &v9->mUnk_0c, 0x800);
                     }
                     a0->mUnk_4c = 1;
                 } else {

@@ -82,8 +82,8 @@ s32 func_0211ad00(void) {
 struct Unk0215a07c *func_0211ac68(struct Unk0207d42cB **a0, struct Unk02159e2c *a1) {
     struct Unk0215a07c *v1;
 
-    data_0215a07c = func_020038a8((s32 *) a0, 0x28);
-    data_0215a07c->mUnk_1c = (struct Unk02159e0c *) func_020c8b58(a0);
+    data_0215a07c = func_020038a8(a0, 0x28);
+    data_0215a07c->mUnk_1c = func_020c8b58(a0);
     data_0215a07c->mUnk_1c->mUnk_2c = (s32(*)()) func_0211a4d0;
     data_0215a07c->mUnk_00 = 0;
     data_0215a07c->mUnk_04 = 1;

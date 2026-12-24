@@ -87,21 +87,21 @@ s32 func_02105560(void) {
 
 void func_021054e4(void) {
     s32 v4;
-    struct Unk021054e4B *v3;
-    struct Unk021054e4 *v2;
+    struct Unk02107b64 *v3;
+    struct Unk02107b64 *v2;
     struct Unk020f9c9c *v1;
 
     data_02159eb4->mUnk_1000.mUnk_d80 = 0;
     v1 = &data_02159eb4->mUnk_c4;
-    func_02107c74((struct Unk021054e4 *) (&v1->mUnk_18));
-    func_02107c74((struct Unk021054e4 *) v1->mUnk_54);
-    func_02107c74((struct Unk021054e4 *) v1->mUnk_90);
+    func_02107c74((struct Unk02107b64 *) (&v1->mUnk_18));
+    func_02107c74((struct Unk02107b64 *) v1->mUnk_54);
+    func_02107c74((struct Unk02107b64 *) v1->mUnk_90);
     v2 = &v1->mUnk_cc;
     v3 = &v1->mUnk_180;
     v4 = 0;
     do {
         func_02107c74(v2);
-        func_02107c74((struct Unk021054e4 *) v3);
+        func_02107c74(v3);
         v4++;
         v2++;
         v3++;

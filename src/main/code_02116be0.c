@@ -199,15 +199,15 @@ void func_02116be0(void *a0) {
     }
     v1 = ((struct Unk02117310 *) a0)->mUnk_214;
     func_020afbf4(a0);
-    v2 = GetLayoutObjDataSize((Unk02085d14 *) v1->mUnk_68);
-    NNS_GfdRegisterNewVramTransferTask(0x23, 0, GetLayoutObjData((Unk02085d14 *) v1->mUnk_68), v2);
+    v2 = GetLayoutObjDataSize(v1->mUnk_68);
+    NNS_GfdRegisterNewVramTransferTask(0x23, 0, GetLayoutObjData(v1->mUnk_68), v2);
     NNS_GfdRegisterNewVramTransferTask(0x1a, 0, &v1->mUnk_98->mUnk_0c, 0x400);
     NNS_GfdRegisterNewVramTransferTask(0x1b, 0, &v1->mUnk_9c->mUnk_0c, 0x400);
     NNS_GfdRegisterNewVramTransferTask(0x19, 0, &v1->mUnk_a0->mUnk_0c, 0x800);
     NNS_GfdRegisterNewVramTransferTask(0x16, 0, v1->mUnk_8c->mUnk_14, 0x2000);
     NNS_GfdRegisterNewVramTransferTask(0x15, 0, v1->mUnk_90->mUnk_14, 0x4000);
-    NNS_GfdRegisterNewVramTransferTask(0x1e, 0, v1->mUnk_88->mUnk_0c, 0x1c0);
-    NNS_GfdRegisterNewVramTransferTask(0x1f, 0, v1->mUnk_94->mUnk_0c, 0x1c0);
+    NNS_GfdRegisterNewVramTransferTask(0x1e, 0, v1->mUnk_88->mRawData, 0x1c0);
+    NNS_GfdRegisterNewVramTransferTask(0x1f, 0, v1->mUnk_94->mRawData, 0x1c0);
     NNS_GfdRegisterNewVramTransferTask(0x1f, 0x24, &data_021317bc[v1->mUnk_04][0], 2);
     NNS_GfdRegisterNewVramTransferTask(0x1f, 0x26, &data_021317bc[v1->mUnk_04][1], 2);
     NNS_GfdRegisterNewVramTransferTask(0x1f, 0x3c, &data_021317bc[v1->mUnk_04][2], 2);

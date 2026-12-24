@@ -31,9 +31,9 @@ struct Unk02104410 {
 
 struct Unk02104630Z {
     /* 00 */ s32 pad_00[2];
-    /* 08 */ u8 mUnk_08[0x3c];
-    /* 44 */ u8 mUnk_44[0x3c];
-    /* 80 */ u8 mUnk_80[0x4];
+    /* 08 */ struct Unk02107b64 mUnk_08;
+    /* 44 */ struct Unk02107b64 mUnk_44;
+    /* 80 */ struct Unk02107b64 mUnk_80;
 };
 
 struct Unk02104630Y {

@@ -1,6 +1,8 @@
 #pragma once
 
 #include "code_02085e80.h"
+#include "code_02085d14.h"
+#include "graphic_resource_unpack.h"
 #include "types.h"
 #include "code_02006fd8.h"
 #include "code_02007de4.h"
@@ -21,7 +23,6 @@ struct Unk02115e04;
 struct Unk02115e04B;
 struct Unk02115e58;
 struct Unk02116be0;
-struct Unkov006_02162ef8B;
 struct Unkov006_02162ef8C;
 struct Unk021317ac;
 struct Unk021317b4;
@@ -105,7 +106,7 @@ struct Unk02116be0 {
     /* 05c */ s32 mUnk_5c;
     /* 060 */ struct RectTable *mUnk_60;
     /* 064 */ struct Unk020fbde0 *mUnk_64;
-    /* 068 */ struct Unk02085d28 *mUnk_68;
+    /* 068 */ Unk02085d14 *mUnk_68;
     /* 06c */ NNSG2dBinaryFileHeader *mUnk_6c;
     /* 070 */ NNSG2dBinaryFileHeader *mUnk_70;
     /* 074 */ NNSG2dBinaryFileHeader *mUnk_74;
@@ -113,10 +114,10 @@ struct Unk02116be0 {
     /* 07c */ NNSG2dBinaryFileHeader *mUnk_7c;
     /* 080 */ NNSG2dBinaryFileHeader *mUnk_80;
     /* 084 */ NNSG2dBinaryFileHeader *mUnk_84;
-    /* 088 */ struct Unkov006_02162ef8B *mUnk_88;
+    /* 088 */ NNSG2dPaletteData *mUnk_88;
     /* 08c */ struct Unk0214cf5cB *mUnk_8c;
     /* 090 */ struct Unk0214cf5cB *mUnk_90;
-    /* 094 */ struct Unkov006_02162ef8B *mUnk_94;
+    /* 094 */ NNSG2dPaletteData *mUnk_94;
     /* 098 */ struct Unkov006_02162ef8C *mUnk_98;
     /* 09c */ struct Unkov006_02162ef8C *mUnk_9c;
     /* 0a0 */ struct Unkov006_02162ef8C *mUnk_a0;

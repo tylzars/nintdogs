@@ -150,8 +150,8 @@ void func_0212101c(struct Unk02120a10 *a0) {
     void *v11;
     void *v12;
     NNSG2dBinaryFileHeader *v13;
-    u8 *v15;
-    u8 *v16;
+    const u8 *v15;
+    const u8 *v16;
     s32 v17;
     s32 v18;
     s32 v19;
@@ -191,8 +191,8 @@ void func_0212101c(struct Unk02120a10 *a0) {
     func_021032f0(2, v13);
     func_020f2774();
     v14 = 0;
-    v15 = (unsigned char *) data_021319fc;
-    v16 = (unsigned char *) data_021319f8;
+    v15 = data_021319fc;
+    v16 = data_021319f8;
     v17 = 0;
     v18 = 0;
     v19 = 0;

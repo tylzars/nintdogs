@@ -95,19 +95,19 @@ void func_02110abc(struct Unk02110abc *a0, MtxFx43 *a1) {
         *v3 = *a1;
         v2->mUnk_20[v5] = 1;
         func_02110abc_inline(&b48, v3->mRows[3].x, v3->mRows[3].y, v3->mRows[3].z);
-        func_01ff8058(&b48, (MtxFx43 *) v1->mUnk_c8, &b48);
+        func_01ff8058(&b48, &v1->mUnk_c8, &b48);
         VEC_Add(&b48, (Vec3 *) &v1->mUnk_bc, &v2->mUnk_18c[v5]);
         func_02110abc_inline(&b60, a1->mRows[0].x, a1->mRows[0].y, a1->mRows[0].z);
-        func_01ff8058(&b60, (MtxFx43 *) v1->mUnk_c8, &b60);
+        func_01ff8058(&b60, &v1->mUnk_c8, &b60);
         v2->mUnk_1e0[v5].x = ROUND12((fx64) b60.x * data_021316b0[v5]);
         v2->mUnk_1e0[v5].y = ROUND12((fx64) b60.y * data_021316b0[v5]);
         v2->mUnk_1e0[v5].z = ROUND12((fx64) b60.z * data_021316b0[v5]);
         return;
     }
     func_02110abc_inline(&b48, a1->mRows[3].x, a1->mRows[3].y, a1->mRows[3].z);
-    func_01ff8058(&b48, (MtxFx43 *) v1->mUnk_c8, &b48);
+    func_01ff8058(&b48, &v1->mUnk_c8, &b48);
     VEC_Add(&b48, (Vec3 *) &v1->mUnk_bc, &b48);
-    func_02110abc_inline3((MtxFx43 *) v1->mUnk_c8, &b0);
+    func_02110abc_inline3(&v1->mUnk_c8, &b0);
     func_02110abc_inline(&b84, v3->mRows[1].x, v3->mRows[1].y, v3->mRows[1].z);
     func_02110abc_inline(&b96, v3->mRows[2].x, v3->mRows[2].y, v3->mRows[2].z);
     VEC_Subtract(&v2->mUnk_18c[v5], &b48, &b144);
@@ -233,7 +233,7 @@ void func_02110abc(struct Unk02110abc *a0, MtxFx43 *a1) {
     a1->mRows[2].z = b96.z;
     *v3 = *a1;
     func_02110abc_inline(&b72, v3->mRows[0].x, v3->mRows[0].y, v3->mRows[0].z);
-    func_01ff8058(&b72, (MtxFx43 *) v1->mUnk_c8, &b132);
+    func_01ff8058(&b72, &v1->mUnk_c8, &b132);
     v2->mUnk_1e0[v5].x = ROUND12((fx64) b132.x * data_021316b0[v5]);
     v2->mUnk_1e0[v5].y = ROUND12((fx64) b132.y * data_021316b0[v5]);
     v2->mUnk_1e0[v5].z = ROUND12((fx64) b132.z * data_021316b0[v5]);

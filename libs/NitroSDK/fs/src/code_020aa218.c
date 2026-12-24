@@ -1983,15 +1983,15 @@ void func_020aaa80(struct Unk020aaa80 *a0, struct Unk0207d42cB **a1) {
     v1 = a0->mUnk_214;
     func_020bd108(v1, a1, 4, 0xb33);
     v1->mUnk_1c = 0;
-    func_020ca7d8(a0, (s16) NNS_G3dGetResDictIdxByName((void *) (a0->mUnk_1c->mUnk_08 + 0x40), (u32 *) data_0212bf7c),
+    func_020ca7d8(a0, (s16) NNS_G3dGetResDictIdxByName(&a0->mUnk_1c->mUnk_08->mNodeInfo, (u32 *) data_0212bf7c),
                   (s32(*)()) func_020ab154);
-    func_020ca7d8(a0, (s16) NNS_G3dGetResDictIdxByName((void *) (a0->mUnk_1c->mUnk_08 + 0x40), (u32 *) data_0212bf8c),
+    func_020ca7d8(a0, (s16) NNS_G3dGetResDictIdxByName(&a0->mUnk_1c->mUnk_08->mNodeInfo, (u32 *) data_0212bf8c),
                   (s32(*)()) func_020aadf8);
-    func_020ca7d8(a0, (s16) NNS_G3dGetResDictIdxByName((void *) (a0->mUnk_1c->mUnk_08 + 0x40), (u32 *) data_0212bf6c),
+    func_020ca7d8(a0, (s16) NNS_G3dGetResDictIdxByName(&a0->mUnk_1c->mUnk_08->mNodeInfo, (u32 *) data_0212bf6c),
                   (s32(*)()) func_020aad04);
-    func_020ca7d8(a0, (s16) NNS_G3dGetResDictIdxByName((void *) (a0->mUnk_1c->mUnk_08 + 0x40), (u32 *) data_0212bf9c),
+    func_020ca7d8(a0, (s16) NNS_G3dGetResDictIdxByName(&a0->mUnk_1c->mUnk_08->mNodeInfo, (u32 *) data_0212bf9c),
                   (s32(*)()) func_020aac10);
-    func_020ca7d8(a0, (s16) NNS_G3dGetResDictIdxByName((void *) (a0->mUnk_1c->mUnk_08 + 0x40), (u32 *) data_0212bfac),
+    func_020ca7d8(a0, (s16) NNS_G3dGetResDictIdxByName(&a0->mUnk_1c->mUnk_08->mNodeInfo, (u32 *) data_0212bfac),
                   (s32(*)()) func_020aaee8);
 }
 

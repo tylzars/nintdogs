@@ -213,11 +213,11 @@ void func_020ef498(void) {
         return;
     }
     v2 = (struct Unk020efe44 *) &v1->mUnk_c4;
-    func_02107c74((struct Unk021054e4 *) &v2->mUnk_04);
-    func_02107c74((struct Unk021054e4 *) &v2->mUnk_40);
-    func_02107c74((struct Unk021054e4 *) &v2->mUnk_7c);
-    func_02107c74((struct Unk021054e4 *) &v2->mUnk_b8);
-    func_02107c74((struct Unk021054e4 *) &v2->mUnk_f4);
+    func_02107c74(&v2->mUnk_04);
+    func_02107c74(&v2->mUnk_40);
+    func_02107c74(&v2->mUnk_7c);
+    func_02107c74(&v2->mUnk_b8);
+    func_02107c74(&v2->mUnk_f4);
     func_020f9614(1);
 }
 

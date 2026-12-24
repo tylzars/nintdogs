@@ -5,4 +5,5 @@
 #include "main/code_0211789c.h"
 
 struct Unk020a7924;
-void func_0211800c(struct Unk020a7924 *a0, s32 *a1);
+struct Unk0207d42cB;
+void func_0211800c(struct Unk020a7924 *a0, struct Unk0207d42cB **a1);

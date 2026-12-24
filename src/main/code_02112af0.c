@@ -53,7 +53,7 @@ void func_021136a0(struct Unk020a7924 *a0, struct Unk0207d42cB **a1) {
     a0->mUnk_214 = func_020038a8((s32 *) a1, 2);
     a0->mUnk_ac = 0x6a4;
     func_020a7470((struct Unk020a7470 *) a0);
-    MTX_Identity43_((MtxFx43 *) a0->mUnk_c8);
+    MTX_Identity43_(&a0->mUnk_c8);
     a0->mUnk_f8 = 0xe6a;
     a0->mUnk_120 = 0xe6a;
     a0->mUnk_128 = 0xe6a;

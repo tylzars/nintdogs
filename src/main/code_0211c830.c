@@ -445,17 +445,17 @@ void func_0211cf40(void) {
     if (v3->mUnk_2c == 0) {
         return;
     }
-    ((Vec3 *) &v3->mUnk_1c)->x -= (s32) (((s64) v3->mUnk_0c * 0x19a + 0x800) >> 12);
+    v3->mUnk_1c.x -= (s32) (((s64) v3->mUnk_0c * 0x19a + 0x800) >> 12);
     v6 = data_0215a080;
     v7 = v6->mUnk_2c;
-    v7->mUnk_20 = ((Vec3 *) &v6->mUnk_1c)->x + (*v7->mUnk_14.mUnk_04)->mUnk_04;
+    v7->mUnk_20 = v6->mUnk_1c.x + (*v7->mUnk_14.mUnk_04)->mUnk_04;
     v8 = data_0215a080;
     v9 = v8->mUnk_3c;
     if (v9 != 0) {
-        v9->mUnk_20 = ((Vec3 *) &v8->mUnk_1c)->x + (*v9->mUnk_14.mUnk_04)->mUnk_04;
+        v9->mUnk_20 = v8->mUnk_1c.x + (*v9->mUnk_14.mUnk_04)->mUnk_04;
     }
     v10 = data_0215a080;
-    if (((Vec3 *) &v10->mUnk_1c)->x < -0x1e000 && v10->mUnk_42 == 0) {
+    if (v10->mUnk_1c.x < -0x1e000 && v10->mUnk_42 == 0) {
         func_02081174(v2, v10->mUnk_2c);
         data_0215a080->mUnk_2c = 0;
         v22 = data_0215a080->mUnk_30;

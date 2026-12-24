@@ -790,9 +790,9 @@ struct Unk020f9c9c {
     /* 090 */ u8 mUnk_90[0x4];
     /* 094 */ struct Unk02100c38 mUnk_94[1];
     /* 0b4 */ u8 pad_b4[0x18];
-    /* 0cc */ struct Unk021054e4 mUnk_cc;
+    /* 0cc */ struct Unk02107b64 mUnk_cc;
     /* 108 */ u8 pad_108[0x78];
-    /* 180 */ struct Unk021054e4B mUnk_180;
+    /* 180 */ struct Unk02107b64 mUnk_180;
     /* 1bc */ u8 pad_1bc[0x78];
     /* 234 */ s32 mUnk_234;
     /* 238 */ s32 mUnk_238;

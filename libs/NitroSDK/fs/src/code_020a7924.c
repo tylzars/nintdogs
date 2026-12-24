@@ -54,7 +54,7 @@ void func_020a7924(struct Unk020a7924 *a0, s32 a1) {
     a0->mUnk_b0 = 0;
     a0->mUnk_b4 = 0;
     a0->mUnk_b8 = 0;
-    MTX_Identity43_((MtxFx43 *) a0->mUnk_c8);
+    MTX_Identity43_(&a0->mUnk_c8);
     a0->mUnk_f8 = 0x800;
     a0->mUnk_fc = 0;
     a0->mUnk_100 = 0;

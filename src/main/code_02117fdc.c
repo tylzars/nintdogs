@@ -21,7 +21,7 @@
 #include "main/code_02117310.h"
 #include "main/code_0211789c.h"
 
-void func_02117fdc(struct Unk020a7924 *a0, s32 *a1) {
+void func_02117fdc(struct Unk020a7924 *a0, struct Unk0207d42cB **a1) {
     func_020a7924(a0, 0x46);
     func_0211800c(a0, a1);
 }
