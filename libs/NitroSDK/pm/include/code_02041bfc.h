@@ -135,7 +135,7 @@ struct Unk020c7c48W {
     /* 7c */ u16 mUnk_7c;
     /* 7e */ u8 pad_7e[0x2];
     /* 80 */ u32 mUnk_80;
-    /* 84 */ s32 mUnk_84;
+    /* 84 */ FSArchive *mUnk_84;
     /* 88 */ void *mUnk_88;
     /* 8c */ void *mUnk_8c;
     /* 90 */ struct Unk0214cf5cB *mUnk_90;

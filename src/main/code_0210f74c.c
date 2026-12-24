@@ -71,7 +71,7 @@ void func_0210fe90(struct Unk020a7924 *a0, struct Unk0207d42cB **a1, s32 a2) {
     s32 v2;
 
     func_020a7924(a0, (s16) a2);
-    a0->mUnk_214 = func_020038a8((s32 *) a1, 0x3c);
+    a0->mUnk_214 = func_020038a8(a1, 0x3c);
     a0->mUnk_1f4 = (s32(*)()) func_0210fe08;
     a0->mUnk_1f8 = (s32(*)()) func_0210f0ac;
     v1 = (struct Unk0210fe90B *) a0->mUnk_214;
@@ -144,19 +144,19 @@ void func_0210fe08(struct Unk020a7470 *a0) {
 
 s32 func_0210fcf4(struct Unk0210f0ac *a0, s32 a1) {
     struct Unk0210f100B *v1;
-    struct Unk0210fcf4Z *v2;
+    Vec3 *v2;
     s32 v3;
     s32 v4;
     s32 v5;
     s32 v6;
     s32 v7;
     s32 v8;
-    struct Unk0210fcf4Z *v9;
+    Vec3 *v9;
     s32 v10;
     s32 v11;
     Vec3 b0;
     Vec3 b12;
-    struct Unk0210fcf4Z b24;
+    Vec3 b24;
 
     v1 = a0->mUnk_214;
     v2 = &b24;
@@ -167,32 +167,32 @@ s32 func_0210fcf4(struct Unk0210f0ac *a0, s32 a1) {
     b0.z = v3;
     v5 = a0->mUnk_e8;
     v6 = a0->mUnk_e4;
-    b24.mUnk_00 = a0->mUnk_e0;
-    b24.mUnk_04 = v6;
-    b24.mUnk_08 = v5;
+    b24.x = a0->mUnk_e0;
+    b24.y = v6;
+    b24.z = v5;
     v7 = a0->mUnk_dc;
     v8 = a0->mUnk_d8;
     b12.x = a0->mUnk_d4;
     b12.y = v8;
     b12.z = v7;
-    func_01ff832c(a1, &b0, (Vec3 *) v2, (Vec3 *) v2);
+    func_01ff832c(a1, &b0, v2, v2);
     v9 = &b24;
     func_02006a20(v9, v9);
-    VEC_CrossProduct(&b12, (Vec3 *) (&b24), &b0);
+    VEC_CrossProduct(&b12, &b24, &b0);
     a0->mUnk_c8 = b0.x;
     a0->mUnk_cc = b0.y;
     a0->mUnk_d0 = b0.z;
     a0->mUnk_d4 = b12.x;
     a0->mUnk_d8 = b12.y;
     a0->mUnk_dc = b12.z;
-    a0->mUnk_e0 = b24.mUnk_00;
-    a0->mUnk_e4 = b24.mUnk_04;
-    a0->mUnk_e8 = b24.mUnk_08;
+    a0->mUnk_e0 = b24.x;
+    a0->mUnk_e4 = b24.y;
+    a0->mUnk_e8 = b24.z;
     v10 = v1->mUnk_04;
     if (v10 != 1) {
         return v10;
     }
-    v11 = VEC_DotProduct((Vec3 *) (&b24), (Vec3 *) (&v1->mUnk_28));
+    v11 = VEC_DotProduct(&b24, (Vec3 *) (&v1->mUnk_28));
     if (v11 <= 0xe66) {
         v11 = v1->mUnk_04 + 1;
         v1->mUnk_04 = v11;

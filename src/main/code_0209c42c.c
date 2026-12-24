@@ -66,7 +66,7 @@ void func_0209c42c(struct Unk0209ba74 *a0) {
                         func_02102c14(2, 4, 1);
                     } else {
                         func_0208ff8c(0x20);
-                        func_0209d5f8((struct Unk0209d5f8 *) a0);
+                        func_0209d5f8(a0);
                     }
                 }
                 if (v3 == 1) {

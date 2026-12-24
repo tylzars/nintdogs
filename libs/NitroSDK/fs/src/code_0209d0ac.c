@@ -242,8 +242,8 @@ s32 func_0209d6c4(struct Unk0209ba74 *a0) {
     return v2;
 }
 
-void func_0209d5f8(struct Unk0209d5f8 *a0) {
-    struct Unk0209d5f8B *v1;
+void func_0209d5f8(struct Unk0209ba74 *a0) {
+    struct Unk0209ba74B *v1;
     s32 v2;
     s32 v3;
     s32 (*v4)();

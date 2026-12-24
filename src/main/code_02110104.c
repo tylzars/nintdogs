@@ -64,7 +64,7 @@ void func_02110104(struct Unk021100c0 *a0) {
     s32 v30;
     Vec3 *v31;
     s32 v32;
-    s32 *v35;
+    Vec3 *v35;
     s32 v36;
     s32 v37;
     s32 v38;
@@ -80,7 +80,7 @@ void func_02110104(struct Unk021100c0 *a0) {
     Vec3 *v48;
     Vec3 *v49;
     s32 v50;
-    struct Unk02110104C *v51;
+    Vec3 *v51;
     s32 v52;
     Vec3 b24;
     Vec3 b36;
@@ -169,15 +169,15 @@ void func_02110104(struct Unk021100c0 *a0) {
     }
     v26 = 0x1000 - v2;
     v27 = (s32) (((s64) v2 * 6 + 0x800) >> 12);
-    a0->mUnk_b4 = a0->mUnk_b4 + (v27 - (s32) (((s64) v26 * 0x12 + 0x800) >> 12));
-    v28 = &a0->mUnk_b4;
-    if (a0->mUnk_b4 < 0) {
+    a0->mUnk_b0.y = a0->mUnk_b0.y + (v27 - (s32) (((s64) v26 * 0x12 + 0x800) >> 12));
+    v28 = &a0->mUnk_b0.y;
+    if (a0->mUnk_b0.y < 0) {
         *v28 = *v28 + v27;
-        if (a0->mUnk_c0 < 0x1000) {
+        if (a0->mUnk_bc.y < 0x1000) {
             *v28 = *v28 + v27;
         }
-        if (a0->mUnk_c0 < 0x800) {
-            a0->mUnk_b4 = a0->mUnk_b4 + v27;
+        if (a0->mUnk_bc.y < 0x800) {
+            a0->mUnk_b0.y = a0->mUnk_b0.y + v27;
         }
     }
     v29 = b48.y;
@@ -190,45 +190,45 @@ void func_02110104(struct Unk021100c0 *a0) {
     b60.x = func_02110104_inline(b60.x, v32);
     b60.y = func_02110104_inline(b60.y, v32);
     b60.z = func_02110104_inline(b60.z, v32);
-    VEC_Add(v31, (Vec3 *) v35, (Vec3 *) v35);
-    v36 = a0->mUnk_b8;
-    v37 = a0->mUnk_b0;
+    VEC_Add(v31, v35, v35);
+    v36 = a0->mUnk_b0.z;
+    v37 = a0->mUnk_b0.x;
     v38 = FX_Sqrt((s32) (((s64) v37 * v37 + 0x800) >> 12) + (s32) (((s64) v36 * v36 + 0x800) >> 12));
     if (v38 > 0x1ec) {
         v39 = func_02067ca0(0x1ec, v38);
-        v40 = a0->mUnk_b0;
-        a0->mUnk_b0 = (s32) (((s64) v40 * v39 + 0x800) >> 12);
-        v41 = a0->mUnk_b8;
-        a0->mUnk_b8 = (s32) (((s64) v41 * v39 + 0x800) >> 12);
+        v40 = a0->mUnk_b0.x;
+        a0->mUnk_b0.x = (s32) (((s64) v40 * v39 + 0x800) >> 12);
+        v41 = a0->mUnk_b0.z;
+        a0->mUnk_b0.z = (s32) (((s64) v41 * v39 + 0x800) >> 12);
     }
-    v42 = a0->mUnk_b0;
+    v42 = a0->mUnk_b0.x;
     v43 = v42 >> 6;
     if (v43 > 0) {
-        a0->mUnk_b0 = v42 - v43;
+        a0->mUnk_b0.x = v42 - v43;
     } else {
         if (v42 > 0) {
-            a0->mUnk_b0 = v42 - 1;
+            a0->mUnk_b0.x = v42 - 1;
         }
-        v44 = a0->mUnk_b0;
+        v44 = a0->mUnk_b0.x;
         if (v44 < 0) {
-            a0->mUnk_b0 = v44 + 1;
+            a0->mUnk_b0.x = v44 + 1;
         }
     }
-    v45 = a0->mUnk_b8;
+    v45 = a0->mUnk_b0.z;
     v46 = v45 >> 6;
     if (v46 > 0) {
-        a0->mUnk_b8 = v45 - v46;
+        a0->mUnk_b0.z = v45 - v46;
     } else {
         if (v45 > 0) {
-            a0->mUnk_b8 = v45 - 1;
+            a0->mUnk_b0.z = v45 - 1;
         }
-        v47 = a0->mUnk_b8;
+        v47 = a0->mUnk_b0.z;
         if (v47 < 0) {
-            a0->mUnk_b8 = v47 + 1;
+            a0->mUnk_b0.z = v47 + 1;
         }
     }
-    if (a0->mUnk_b4 > 0x148) {
-        a0->mUnk_b4 = 0x148;
+    if (a0->mUnk_b0.y > 0x148) {
+        a0->mUnk_b0.y = 0x148;
     }
     v48 = &b48;
     VEC_Normalize(v48, v48);
@@ -248,15 +248,15 @@ void func_02110104(struct Unk021100c0 *a0) {
     a0->mUnk_e0 = b48.x;
     a0->mUnk_e4 = b48.y;
     a0->mUnk_e8 = b48.z;
-    VEC_Add((Vec3 *) v51, (Vec3 *) (&a0->mUnk_b0), (Vec3 *) v51);
+    VEC_Add(v51, &a0->mUnk_b0, v51);
     func_020aff08((struct Unk020aff08 *) a0, a0->mUnk_f8, a0->mUnk_fc, a0->mUnk_108,
                   func_020b1d6c(a0->mUnk_a0, a0->mUnk_f8), (s32(*)()) func_021108b8, 0, (s32(*)()) func_021107c8,
                   (s32(*)()) func_021107b4, (s32(*)()) func_0211078c);
-    if (a0->mUnk_c0 >= 0x9f80) {
-        a0->mUnk_c0 = 0x9f80;
-        a0->mUnk_b4 = 0;
+    if (a0->mUnk_bc.y >= 0x9f80) {
+        a0->mUnk_bc.y = 0x9f80;
+        a0->mUnk_b0.y = 0;
     }
-    v52 = func_02067ca0(a0->mUnk_c0, 0x9f80);
+    v52 = func_02067ca0(a0->mUnk_bc.y, 0x9f80);
     a0->mUnk_ac = 0x7d0 - (s32) (((s64) v52 * 0x3e8 + 0x800) >> 12);
     func_02110104_inline2(a0->mUnk_18c, a0->mUnk_ac);
     func_0208b3dc(&a0->mUnk_190, 4, v1->mUnk_08);

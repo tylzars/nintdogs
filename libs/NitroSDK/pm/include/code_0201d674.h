@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "sound_archive_open_and_lookup.h"
+#include "model_set_and_texture_getters.h"
 
 struct Unk0201d674;
 struct Unk0201da3c;
@@ -13,6 +14,7 @@ struct Unk020c8b58C;
 struct Unk021249c8;
 struct Unk021555f8B;
 struct Unk02159e0c;
+struct Unk020ca23cZ;
 
 struct Unk0201d674 {
     /* 000 */ u8 pad_00[0x93];
@@ -81,8 +83,8 @@ struct Unk020c8b58B {
     /* 0 */ s16 mUnk_00;
     /* 2 */ u16 mUnk_02;
     /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ s32 mUnk_0c;
+    /* 8 */ NNSG3dResFileHeader *mUnk_08;
+    /* c */ struct Unk020ca23cZ *mUnk_0c;
 };
 
 struct Unk020c8b58C {

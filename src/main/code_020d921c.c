@@ -21,7 +21,7 @@ void func_020d9cb4(void) {
 void func_020d9c50(struct Unk0207d42cB **a0) {
     s16 v2;
 
-    data_02159e80 = func_020038a8((s32 *) a0, 0x10);
+    data_02159e80 = func_020038a8(a0, 0x10);
     data_02159e80->mUnk_00 = -1;
     v2 = 0;
     do {
@@ -129,7 +129,7 @@ void func_020d9a6c(struct Unk02159e7cB *a0, s32 a1) {
 struct Unk02159e7cB *func_020d9a3c(struct Unk0207d42cB **a0) {
     struct Unk02159e7cB *v1;
 
-    v1 = func_020038a8((s32 *) a0, 0x5c);
+    v1 = func_020038a8(a0, 0x5c);
     func_020d9a6c(v1, 0);
     data_02159e7c = v1;
     return v1;
