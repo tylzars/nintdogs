@@ -3,12 +3,6 @@
 #include "types.h"
 #include "fixed_vector_math_4.h"
 
-#define PARTICLE_UPDATE_CYCLE_BIT_FIRST 0x80
-#define PARTICLE_UPDATE_CYCLE_BIT_SECOND 0x40
-#define PARTICLE_UPDATE_CYCLE_ALL 0
-#define PARTICLE_UPDATE_CYCLE_FIRST 1
-#define PARTICLE_UPDATE_CYCLE_SECOND 2
-
 // A particle, linked through mNext and mPrev, with its offset, velocity, angle, life and age.
 typedef struct ParticleInstance {
     /* 00 */ struct ParticleInstance *mNext;
@@ -85,39 +79,18 @@ typedef struct ParticleResourceHeader {
     /* 32 */ u16 mDelayFrameCount;
     /* 34 */ s16 mAngleSpeedMin;
     /* 36 */ s16 mAngleSpeedMax;
-    /* 38 */ u16 mAngle;
-    /* 3a */ u16 mUnk_3a;
-    union {
-        /* 3c */ u16 mEmitFrameCount;
-        struct {
-            /* 3c */ u8 mUnk_3c;
-            /* 3d */ u8 mUnk_3d;
-        };
-    };
-    union {
-        /* 3e */ u16 mLife;
-        /* 3e */ u8 mUnk_3e;
-    };
-    /* 40 */ u8 mSizeRandom;
-    /* 41 */ u8 mLifeRandom;
-    /* 42 */ u8 mSpeedRandom;
-    /* 43 */ u8 mUnk_43;
-    union {
-        struct {
-            /* 44 */ u8 mEmitInterval;
-            /* 45 */ u8 mAlpha;
-            /* 46 */ u8 mDragFactor;
-            /* 47 */ u8 mTextureIndex;
-        };
-        /* 44 */ ParticleResourceDrawParams mUnk_44;
-    };
-    /* 48 */ ParticleResourceDrawParams mDrawParams;
-    /* 4c */ u32 mFlipU : 1;
-    /* 4c */ u32 mFlipV : 1;
-    /* 4c */ u32 mUnk_4c_2 : 30;
-    /* 50 */ s16 mPlaneCenterX;
-    /* 52 */ s16 mPlaneCenterY;
-    /* 54 */ u8 mUpdateCycleBits;
+    /* 38 */ u16 mEmitFrameCount;
+    /* 3a */ u16 mLife;
+    /* 3c */ u8 mSizeRandom;
+    /* 3d */ u8 mLifeRandom;
+    /* 3e */ u8 mSpeedRandom;
+    /* 3f */ u8 mUnk_3f;
+    /* 40 */ u8 mEmitInterval;
+    /* 41 */ u8 mAlpha;
+    /* 42 */ u8 mDragFactor;
+    /* 43 */ u8 mTextureIndex;
+    /* 44 */ ParticleResourceDrawParams mDrawParams;
+    /* 48 */ u8 mUnk_48[4];
 } ParticleResourceHeader;
 
 typedef struct ParticleScaleAnim {

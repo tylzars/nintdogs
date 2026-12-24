@@ -2612,7 +2612,7 @@ void func_ov004_02165004(struct Unk0200cf88 *a0) {
                 a0->mUnk_468 = 0;
             }
             v5 = data_0215a070 ? data_0215a070->mUnk_00 : 0;
-            func_02081208(v5, 0x65, (s32(*)())((s32 *) data_02138450)[a0->mUnk_88]);
+            func_02081208(v5, 0x65, data_02138450[a0->mUnk_88]);
             func_0208a2b4(&a0->mUnk_95c, -2, 0);
         }
     }

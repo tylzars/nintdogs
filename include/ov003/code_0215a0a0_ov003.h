@@ -2,11 +2,12 @@
 
 #include "types.h"
 
+struct Unk02081174;
 struct Unk0200cf88;
 
-extern s32 (*data_021384b0[])();
-extern s32 (*data_021384c8[])();
-extern s32 (*data_021384e0[])();
+extern void (*data_021384b0[])(struct Unk02081174 *);
+extern void (*data_021384c8[])(struct Unk02081174 *);
+extern void (*data_021384e0[])(struct Unk02081174 *);
 
 void func_ov003_0215a0a0(struct Unk0200cf88 *a0);
 void func_ov003_0215a1a4(struct Unk0200cf88 *a0);

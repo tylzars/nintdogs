@@ -4,10 +4,11 @@
 #include "code_02006fd8.h"
 #include "code_02007de4.h"
 
+struct Unk02081174;
 struct Unk0200cf88;
 
-extern s32 (*data_021384a4[])();
-extern s32 (*data_02138510[])();
+extern void (*data_021384a4[])(struct Unk02081174 *);
+extern void (*data_02138510[])(struct Unk02081174 *);
 
 void func_ov003_0215c368(struct Unk0200cf88 *a0);
 void func_ov003_0215c4e8(struct Unk0200cf88 *a0);

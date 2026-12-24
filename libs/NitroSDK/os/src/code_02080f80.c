@@ -293,7 +293,7 @@ void func_02081380(struct Unk0215a070 *a0) {
         if (v1->mUnk_1c_2 == 0) {
             func_02081e6c(a0, v1, v4);
         }
-        if (((v5->mFlags.mEndAfterEmit && (v7 = v5->mAngle) != 0 && v1->mUnk_1c_4 != 0 && v1->mUnk_38 > v7) ||
+        if (((v5->mFlags.mEndAfterEmit && (v7 = v5->mEmitFrameCount) != 0 && v1->mUnk_1c_4 != 0 && v1->mUnk_38 > v7) ||
              v1->mUnk_1c_0 != 0) &&
             v1->mUnk_08.mUnk_04 == 0 && v1->mUnk_10.mUnk_04 == 0) {
             func_02085b48(&a0->mUnk_0c, func_02085a98(&a0->mUnk_00.mUnk_04, v1));
@@ -337,7 +337,7 @@ struct Unk02081174 *func_0208129c(struct Unk0215a070 *a0, s32 a1, Vec3 *a2) {
     return v1;
 }
 
-struct Unk02081174 *func_02081208(struct Unk0215a070 *a0, s32 a1, s32 (*a2)()) {
+struct Unk02081174 *func_02081208(struct Unk0215a070 *a0, s32 a1, void (*a2)(struct Unk02081174 *)) {
     struct Unk02081174 *v1;
     Vec3 *v2;
     struct Unk02081174 *v3;

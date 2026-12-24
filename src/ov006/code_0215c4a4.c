@@ -260,8 +260,8 @@ void func_ov006_0215f7d8(void) {
                 v15->mUnk_a0 = func_0208129c(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0x64, (Vec3 *) &v15->mUnk_8c);
             }
         }
-        func_02081208(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0x62, (s32(*)()) func_ov006_02160088);
-        func_02081208(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0x63, (s32(*)()) func_ov006_02160088);
+        func_02081208(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0x62, func_ov006_02160088);
+        func_02081208(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0x63, func_ov006_02160088);
         {
             Vec3 b112;
             func_020c9bf0(func_020a5fcc(), &data_0214da84->mUnk_74, &b112);

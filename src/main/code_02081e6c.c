@@ -39,7 +39,7 @@ void func_02081e6c(struct Unk0215a070 *a0, struct Unk02081174 *a1, s32 a2) {
     s32 v43;
     s32 v44;
     s32 v4;
-    s32 (*v49)();
+    void (*v49)(struct Unk02081174 *);
     u8 b32[2];
     ParticleResourceFlags b36;
     struct Unk02081e6c_113 b40[4];
@@ -52,8 +52,8 @@ void func_02081e6c(struct Unk0215a070 *a0, struct Unk02081174 *a1, s32 a2) {
     v4 = 0;
     b36 = v2->mFlags;
     v6 = v1->mBehaviorCount;
-    v7 = v2->mSpeedRandom + 0x180;
-    v5 = v2->mAngle;
+    v7 = v2->mDragFactor + 0x180;
+    v5 = v2->mEmitFrameCount;
     if ((v5 == 0 || a1->mUnk_38 < v5) && a1->mUnk_38 % a1->mUnk_5c == 0) {
         if (a1->mUnk_1c_0 == 0 && a1->mUnk_1c_1 == 0 && a1->mUnk_1c_4 != 0) {
             func_02084164(a1, &a0->mUnk_14);

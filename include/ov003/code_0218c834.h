@@ -4,6 +4,7 @@
 #include "code_02006fd8.h"
 #include "code_02007de4.h"
 
+struct Unk02081174;
 struct Unk0200cf88;
 struct Unk0200cfc8Z;
 struct Unkov003_02198844;
@@ -61,7 +62,7 @@ void func_ov003_0218e144(struct Unk0200cf88 *a0);
 void func_ov003_0218e244(struct Unk0200cf88 *a0);
 void func_ov003_0218e25c(struct Unk0200cf88 *a0);
 
-extern s32 (*data_02138450[])();
+extern void (*data_02138450[])(struct Unk02081174 *);
 
 void func_ov003_0218e274(struct Unk0200cf88 *a0, const s16 *a1, s32 a2);
 

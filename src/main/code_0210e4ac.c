@@ -272,7 +272,7 @@ void func_0210eb1c(struct Unk021249c8 *a0) {
     if (v5) {
         v4 = v5->mUnk_00;
     }
-    func_02081208(v4, 0x14, (s32(*)()) func_0210ec74);
+    func_02081208(v4, 0x14, func_0210ec74);
     v2->mUnk_04 = 0;
     func_020c9bf0(func_020a5fcc(), &a0->mUnk_b0.mUnk_0c, (Vec3 *) b0);
     func_0208b908(&a0->mUnk_190, 7, b0);

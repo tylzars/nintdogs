@@ -33,7 +33,7 @@ void func_02083954(struct Unk0215a070 *a0, ParticleInstance *v1) {
     }
     v6 = v1->mSize;
     v5 = MUL_FIXED12_ROUNDED(v6, v11);
-    switch (a0->mUnk_34->mUnk_18->mHeader->mUnk_44.mScaleMode) {
+    switch (a0->mUnk_34->mUnk_18->mHeader->mDrawParams.mScaleMode) {
         case 0:
             v5 = MUL_FIXED12_ROUNDED(v5, v1->mScale);
             v6 = MUL_FIXED12_ROUNDED(v6, v1->mScale);
@@ -69,6 +69,6 @@ void func_02083954(struct Unk0215a070 *a0, ParticleInstance *v1) {
     v10 = a0->mUnk_34->mUnk_5a;
     reg_G3_COLOR = (u16) ((((v9 & 0x1f) * (v10 & 0x1f)) >> 5) | ((((v9 & 0x3e0) * (v10 & 0x3e0)) >> 15) << 5) |
                           ((((v9 & 0x7c00) * (v10 & 0x7c00)) >> 25) << 10));
-    func_02083de4((u8) a0->mUnk_34->mUnk_18->mHeader->mUnk_44.mTexCoordUShift,
-                  (u8) a0->mUnk_34->mUnk_18->mHeader->mUnk_44.mTexCoordVShift);
+    func_02083de4((u8) a0->mUnk_34->mUnk_18->mHeader->mDrawParams.mTexCoordUShift,
+                  (u8) a0->mUnk_34->mUnk_18->mHeader->mDrawParams.mTexCoordVShift);
 }

@@ -636,7 +636,7 @@ void func_ov005_02161530(struct Unk02081174 *a0, s32 a1) {
         v7->mUnk_80 = v7->mUnk_64[a1];
         v8 = data_0215a070;
         v9 = v8 ? v8->mUnk_00 : 0;
-        func_02081208(v9, 0x34, (s32(*)()) func_ov005_0216165c);
+        func_02081208(v9, 0x34, func_ov005_0216165c);
         v1--;
         v2->mAge = v2->mLife;
         v2 = v5;

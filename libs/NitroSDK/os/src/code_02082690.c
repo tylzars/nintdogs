@@ -25,10 +25,10 @@ void func_02082690(struct Unk02081174 *a0, struct ParticleResource *a1, Vec3 *a2
     a0->mUnk_4c = a0->mUnk_18->mHeader->mDirectionSpeed;
     a0->mUnk_50 = a0->mUnk_18->mHeader->mAxisSpeed;
     a0->mUnk_54 = a0->mUnk_18->mHeader->mSizeScale;
-    a0->mUnk_58 = a0->mUnk_18->mHeader->mUnk_3a;
+    a0->mUnk_58 = a0->mUnk_18->mHeader->mLife;
     a0->mUnk_5a = 0x7fff;
-    a0->mUnk_5c = a0->mUnk_18->mHeader->mSizeRandom;
-    a0->mUnk_5d = a0->mUnk_18->mHeader->mLifeRandom;
+    a0->mUnk_5c = a0->mUnk_18->mHeader->mEmitInterval;
+    a0->mUnk_5d = a0->mUnk_18->mHeader->mAlpha;
     a0->mUnk_5e = 0;
     a0->mUnk_04 = 0;
     a0->mUnk_00 = a0->mUnk_04;

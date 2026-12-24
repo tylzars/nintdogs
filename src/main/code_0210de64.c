@@ -24,7 +24,7 @@
 #include "main/code_0210e47c.h"
 #include "main/code_0210e4ac.h"
 
-static inline void func_0210de64_inline(struct Unk021249c8 *a0, s32 a1, s32 (*a2)()) {
+static inline void func_0210de64_inline(struct Unk021249c8 *a0, s32 a1, void (*a2)(struct Unk02081174 *)) {
     struct Unk0210e4acC *v1;
     struct Unk0215a070 *v2;
 
@@ -121,7 +121,7 @@ void func_0210de64(struct Unk021249c8 *a0) {
     if (v1->mUnk_14 != 0) {
         v1->mUnk_14--;
     } else {
-        func_0210de64_inline(a0, 0x14, (s32(*)()) func_0210ec74);
+        func_0210de64_inline(a0, 0x14, func_0210ec74);
         func_020c9bf0(func_020a5fcc(), &a0->mUnk_b0.mUnk_0c, (Vec3 *) b0);
         func_0208b908((struct Unk0208ad24 *) &a0->mUnk_190, 7, b0);
         func_020afc24(a0);
@@ -129,7 +129,7 @@ void func_0210de64(struct Unk021249c8 *a0) {
     }
     if (v1->mUnk_08 != 0) {
         if (v1->mUnk_1c != 0) {
-            func_0210de64_inline(a0, 0x11, (s32(*)()) func_0210ebdc);
+            func_0210de64_inline(a0, 0x11, func_0210ebdc);
             func_020afc24(a0);
         }
         func_020afc24(a0);

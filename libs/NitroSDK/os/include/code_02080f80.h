@@ -71,7 +71,7 @@ s32 func_02080fe4();
 void func_02081118(struct Unk0215a070 *a0, struct Unk02081174 *a1);
 void func_02081130(struct Unk0215a070 *a0);
 void func_02081174(struct Unk0215a070 *a0, struct Unk02081174 *a1);
-struct Unk02081174 *func_02081208(struct Unk0215a070 *a0, s32 a1, s32 (*a2)());
+struct Unk02081174 *func_02081208(struct Unk0215a070 *a0, s32 a1, void (*a2)(struct Unk02081174 *));
 struct Unk02081174 *func_0208129c(struct Unk0215a070 *a0, s32 a1, Vec3 *a2);
 void func_02081310(struct Unk0215a070 *a0, MtxFx43 *a1);
 void func_02081380(struct Unk0215a070 *a0);

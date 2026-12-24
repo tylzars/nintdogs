@@ -74,7 +74,7 @@ s32 func_02082b78(struct Unk0215a070 *a0, ParticleInstance *a1) {
     v7 = a0->mUnk_34->mUnk_18->mHeader;
     v8 = v7->mBaseScale;
     v9 = MUL_FIXED12_ROUNDED_S64(v6, v8);
-    func_02082b78_inline(a1, v7->mUnk_44.mScaleMode, &v6, &v9);
+    func_02082b78_inline(a1, v7->mDrawParams.mScaleMode, &v6, &v9);
     MTX_Scale43_(&b96, v9, v6, v6);
     func_020670dc(&b96, &b48, &b0);
     b0.mRows[3].x = a1->mEmitterPosition.x + a1->mOffset.x;
@@ -84,8 +84,8 @@ s32 func_02082b78(struct Unk0215a070 *a0, ParticleInstance *a1) {
     G3_MultMtx43(&b0);
     func_02082b78_inline2(a1, a0->mUnk_34->mUnk_5a);
     v16 = a0->mUnk_34->mUnk_18->mHeader;
-    return data_0213ce38[v16->mFlags.mPlaneKind](v16->mUnk_44.mTexCoordUShift & 0xff,
-                                                 v16->mUnk_44.mTexCoordVShift & 0xff);
+    return data_0213ce38[v16->mFlags.mPlaneKind](v16->mDrawParams.mTexCoordUShift & 0xff,
+                                                 v16->mDrawParams.mTexCoordVShift & 0xff);
 }
 
 void func_020828e8(struct Unk0215a070 *a0, ParticleInstance *a1) {
@@ -115,7 +115,7 @@ void func_020828e8(struct Unk0215a070 *a0, ParticleInstance *a1) {
     v7 = a0->mUnk_34->mUnk_18->mHeader;
     v8 = v7->mBaseScale;
     v9 = MUL_FIXED12_ROUNDED_S64(v6, v8);
-    func_02082b78_inline(a1, v7->mUnk_44.mScaleMode, &v6, &v9);
+    func_02082b78_inline(a1, v7->mDrawParams.mScaleMode, &v6, &v9);
     MTX_Scale43_(&b96, v9, v6, v6);
     func_020670dc(&b48, &b96, &b0);
     b0.mRows[3].x = a1->mEmitterPosition.x + a1->mOffset.x;

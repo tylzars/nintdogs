@@ -25,7 +25,7 @@ void func_02081da4(struct Unk0215a070 *a0) {
     v1 = a0->mUnk_34;
     v2 = v1->mUnk_18->mHeader;
     v3 = 0;
-    SPLUtil_SetTexture(&a0->mUnk_20[v2->mUnk_43]);
+    SPLUtil_SetTexture(&a0->mUnk_20[v2->mTextureIndex]);
     switch (v2->mFlags.mDrawKind) {
         case 2:
             v3 = (void (*)()) func_02082b78;

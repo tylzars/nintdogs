@@ -71,13 +71,13 @@ struct Unk0213b3e0 {
     /* 7 */ s8 mUnk_07;
 };
 
-extern s32 (*data_02138444[])();
-extern s32 (*data_0213845c[])();
-extern s32 (*data_02138468[])();
-extern s32 (*data_02138474[])();
-extern s32 (*data_02138480[])();
-extern s32 (*data_0213848c[])();
-extern s32 (*data_02138498[])();
+extern void (*data_02138444[])(struct Unk02081174 *);
+extern void (*data_0213845c[])(struct Unk02081174 *);
+extern void (*data_02138468[])(struct Unk02081174 *);
+extern void (*data_02138474[])(struct Unk02081174 *);
+extern void (*data_02138480[])(struct Unk02081174 *);
+extern void (*data_0213848c[])(struct Unk02081174 *);
+extern void (*data_02138498[])(struct Unk02081174 *);
 extern struct Unk02023674B data_0213851c[2];
 extern struct Unk02023674B data_02138530[2];
 extern struct Unk02023674B data_02138544[2];
@@ -224,7 +224,7 @@ void func_02007c78(struct Unk0214d758 *a0, s32 a1);
 void func_02007d14(struct Unk0214d758 *a0);
 void func_02007d78(struct Unk0214d758 *a0);
 
-extern s32 (*data_02138450[])();
+extern void (*data_02138450[])(struct Unk02081174 *);
 
 struct Unk020090bcB;
 struct Unk021384bc;
@@ -258,12 +258,12 @@ struct Unk021384ec {
 extern struct Unk021384bc data_021384bc;
 extern struct Unk021384d4 data_021384d4;
 extern struct Unk021384ec data_021384ec;
-extern s32 (*data_021384c8[])();
-extern s32 (*data_021384e0[])();
+extern void (*data_021384c8[])(struct Unk02081174 *);
+extern void (*data_021384e0[])(struct Unk02081174 *);
 
-extern s32 (*data_021384a4[])();
-extern s32 (*data_021384b0[])();
-extern s32 (*data_021384f8[])();
+extern void (*data_021384a4[])(struct Unk02081174 *);
+extern void (*data_021384b0[])(struct Unk02081174 *);
+extern void (*data_021384f8[])(struct Unk02081174 *);
 
 #include "code_02002e40.h"
 #include "code_02005e68.h"
@@ -1354,7 +1354,7 @@ struct Unk02081174 {
     /* 5e */ u16 mUnk_5e;
     /* 60 */ Vec3s16 mUnk_60;
     /* 66 */ Vec3s16 mUnk_66;
-    /* 6c */ s32 (*mUnk_6c)();
+    /* 6c */ void (*mUnk_6c)(struct Unk02081174 *);
     /* 70 */ s32 mUnk_70;
     /* 74 */ s32 mUnk_74;
 };
@@ -1391,6 +1391,6 @@ struct Unk0215a070 {
     /* 38 */ MtxFx43 *mUnk_38;
 };
 
-extern s32 (*data_021384f8[])();
-extern s32 (*data_02138504[])();
+extern void (*data_021384f8[])(struct Unk02081174 *);
+extern void (*data_02138504[])(struct Unk02081174 *);
 extern struct Unk02111fc4 *data_0215a070;

@@ -175,8 +175,12 @@ void func_02084164(struct Unk02081174 *a0, struct Unk02085b48Y *a1) {
                 break;
             }
         }
-        v10 = a0->mUnk_4c * (0xff + v2->mUnk_3e - ((s32) (v2->mUnk_3e * (func_02084164_inline() >> 0x18)) >> 7)) >> 8;
-        v11 = a0->mUnk_50 * (0xff + v2->mUnk_3e - ((s32) (v2->mUnk_3e * (func_02084164_inline() >> 0x18)) >> 7)) >> 8;
+        v10 = a0->mUnk_4c *
+                  (0xff + v2->mSpeedRandom - ((s32) (v2->mSpeedRandom * (func_02084164_inline() >> 0x18)) >> 7)) >>
+              8;
+        v11 = a0->mUnk_50 *
+                  (0xff + v2->mSpeedRandom - ((s32) (v2->mSpeedRandom * (func_02084164_inline() >> 0x18)) >> 7)) >>
+              8;
         {
             Vec3 v12;
 
@@ -200,8 +204,9 @@ void func_02084164(struct Unk02081174 *a0, struct Unk02085b48Y *a1) {
             v9->mVelocity.z = MUL_FIXED12_ROUNDED_S64(v12.z, v10) + MUL_FIXED12_ROUNDED_S64(a0->mUnk_3c.z, v11);
         }
         v9->mOffset = a0->mUnk_20;
-        v9->mSize =
-            a0->mUnk_54 * (0xff + v2->mUnk_3c - ((s32) (v2->mUnk_3c * (func_02084164_inline() >> 0x18)) >> 7)) >> 8;
+        v9->mSize = a0->mUnk_54 *
+                        (0xff + v2->mSizeRandom - ((s32) (v2->mSizeRandom * (func_02084164_inline() >> 0x18)) >> 7)) >>
+                    8;
         v9->mScale = 0x1000;
         if (v2->mFlags.mHasColorAnim && v1->mColorAnim->mRandomColor) {
             u32 v14 = (func_02084164_inline() >> 0x14) % 3;
@@ -228,7 +233,7 @@ void func_02084164(struct Unk02081174 *a0, struct Unk02085b48Y *a1) {
         } else {
             v9->mAngleSpeed = 0;
         }
-        v9->mLife = (a0->mUnk_58 * (0xff - ((s32) (v2->mUnk_3d * (func_02084164_inline() >> 0x18)) >> 8)) >> 8) + 1;
+        v9->mLife = (a0->mUnk_58 * (0xff - ((s32) (v2->mLifeRandom * (func_02084164_inline() >> 0x18)) >> 8)) >> 8) + 1;
         v9->mAge = 0;
         if (v2->mFlags.mHasTextureAnim && v1->mTextureAnim->mRandomTexture) {
             ParticleTextureAnim *v13;
@@ -239,9 +244,9 @@ void func_02084164(struct Unk02081174 *a0, struct Unk02085b48Y *a1) {
         } else if (v2->mFlags.mHasTextureAnim && !v1->mTextureAnim->mRandomTexture) {
             v9->mTextureIndex = v1->mTextureAnim->mTextureIndices[0];
         } else {
-            v9->mTextureIndex = v2->mUnk_43;
+            v9->mTextureIndex = v2->mTextureIndex;
         }
-        v9->mSecondTimeScale = 0xffff / v1->mHeader->mEmitInterval;
+        v9->mSecondTimeScale = 0xffff / v1->mHeader->mDrawParams.mSecondTimeLength;
         v9->mFirstTimeScale = 0xffff / v9->mLife;
         v9->mSecondTimeOffset = 0;
         if (v2->mFlags.mRandomSecondTimeOffset) {

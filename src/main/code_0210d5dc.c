@@ -184,17 +184,17 @@ void func_0210d9e8(struct Unk021249c8 *a0) {
     v2 = (s32) v1->mUnk_00;
     switch (v2) {
         case 0:
-            func_02081208(v1->mUnk_18, 1, (s32(*)()) func_0210dae0);
+            func_02081208(v1->mUnk_18, 1, func_0210dae0);
             break;
         case 1:
-            func_02081208(v1->mUnk_18, 2, (s32(*)()) func_0210dae0);
+            func_02081208(v1->mUnk_18, 2, func_0210dae0);
             break;
         case 2:
-            func_02081208(v1->mUnk_18, 0, (s32(*)()) func_0210dae0);
+            func_02081208(v1->mUnk_18, 0, func_0210dae0);
             break;
     }
-    func_02081208(v1->mUnk_18, 3, (s32(*)()) func_0210dae0);
-    func_02081208(v1->mUnk_18, 4, (s32(*)()) func_0210dae0);
+    func_02081208(v1->mUnk_18, 3, func_0210dae0);
+    func_02081208(v1->mUnk_18, 4, func_0210dae0);
     func_020a7400(a0);
     func_020dc1f4(a0->mUnk_8c.mUnk_08);
 }

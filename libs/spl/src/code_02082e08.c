@@ -17,7 +17,7 @@ static inline void func_02083668_inline(struct Unk0215a070 *a0, ParticleInstance
                                         Vec3 *a5) {
     *a3 = a1->mSize;
     *a2 = MUL_FIXED12_ROUNDED(*a3, a4);
-    switch (a0->mUnk_34->mUnk_18->mHeader->mUnk_44.mScaleMode) {
+    switch (a0->mUnk_34->mUnk_18->mHeader->mDrawParams.mScaleMode) {
         case 0:
             *a2 = MUL_FIXED12_ROUNDED(*a2, a1->mScale);
             *a3 = MUL_FIXED12_ROUNDED(*a3, a1->mScale);
@@ -129,7 +129,7 @@ void func_02083238(struct Unk0215a070 *a0, ParticleInstance *a1) {
     }
     v5 = a1->mSize;
     v3 = MUL_FIXED12_ROUNDED(v5, v4);
-    switch (a0->mUnk_34->mUnk_18->mHeader->mUnk_44.mScaleMode) {
+    switch (a0->mUnk_34->mUnk_18->mHeader->mDrawParams.mScaleMode) {
         case 0:
             v3 = MUL_FIXED12_ROUNDED(v3, a1->mScale);
             v5 = MUL_FIXED12_ROUNDED(v5, a1->mScale);
@@ -164,7 +164,7 @@ void func_02083238(struct Unk0215a070 *a0, ParticleInstance *a1) {
         v6 = -v6;
     }
     v5 = MUL_FIXED12_ROUNDED(
-        v5, MUL_FIXED12_ROUNDED(0x1000 - v6, (s32) a0->mUnk_34->mUnk_18->mHeader->mUnk_44.mStretchFactor) + 0x1000);
+        v5, MUL_FIXED12_ROUNDED(0x1000 - v6, (s32) a0->mUnk_34->mUnk_18->mHeader->mDrawParams.mStretchFactor) + 0x1000);
     func_02083238_inline(&b12, &b0, v3, v5, &b2);
     reg_G3_MTX_IDENTITY = 0;
     G3_MultMtx43(&b12);
@@ -172,7 +172,7 @@ void func_02083238(struct Unk0215a070 *a0, ParticleInstance *a1) {
     {
         ParticleResourceHeader *v13 = a0->mUnk_34->mUnk_18->mHeader;
 
-        func_02083de4(v13->mUnk_44.mTexCoordUShift, v13->mUnk_44.mTexCoordVShift);
+        func_02083de4(v13->mDrawParams.mTexCoordUShift, v13->mDrawParams.mTexCoordVShift);
     }
 }
 
@@ -200,7 +200,7 @@ void func_02082e08(struct Unk0215a070 *a0, ParticleInstance *a1) {
     }
     v5 = a1->mSize;
     v3 = MUL_FIXED12_ROUNDED(v5, v4);
-    switch (a0->mUnk_34->mUnk_18->mHeader->mUnk_44.mScaleMode) {
+    switch (a0->mUnk_34->mUnk_18->mHeader->mDrawParams.mScaleMode) {
         case 0:
             v3 = MUL_FIXED12_ROUNDED(v3, a1->mScale);
             v5 = MUL_FIXED12_ROUNDED(v5, a1->mScale);
@@ -235,7 +235,7 @@ void func_02082e08(struct Unk0215a070 *a0, ParticleInstance *a1) {
         v6 = -v6;
     }
     v5 = MUL_FIXED12_ROUNDED(
-        v5, MUL_FIXED12_ROUNDED(0x1000 - v6, (s32) a0->mUnk_34->mUnk_18->mHeader->mUnk_44.mStretchFactor) + 0x1000);
+        v5, MUL_FIXED12_ROUNDED(0x1000 - v6, (s32) a0->mUnk_34->mUnk_18->mHeader->mDrawParams.mStretchFactor) + 0x1000);
     func_02083238_inline(&b12, &b0, v3, v5, &b2);
     reg_G3_MTX_IDENTITY = 0;
     G3_MultMtx43(&b12);
