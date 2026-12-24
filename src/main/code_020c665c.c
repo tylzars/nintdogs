@@ -26,13 +26,11 @@
 #include "screen_data_unpack.h"
 #include "sound_archive_open_and_lookup.h"
 
-// non-matching: size, frame: 20 bytes smaller (0x5c vs 0x70); 17 words differ (first +0x0)
 void func_020c722c(u8 *a0, s32 a1, s32 a2, s32 a3) {
-    u8 b0[4];
-    u8 b4;
+    u8 b0[16];
 
     func_0205ece8(b0, 0x10, data_02140f30, data_02130384[a2].mUnk_00);
-    b4 = b4 + a3;
+    b0[4] = b0[4] + a3;
     func_0205ece8(a0, a1, data_02140f34, b0);
 }
 
@@ -56,15 +54,16 @@ void *func_020c7184(struct Unk0207d42cB **a0, s32 a1) {
     return v1;
 }
 
-// non-matching: size, frame: 4 bytes smaller (0x74 vs 0x78); 13 words differ (first +0x0)
 NNSG3dResFileHeader *func_020c710c(struct Unk0207d42cB **a0) {
     void *v1;
     u32 v2;
     struct Unk020c7020Z b0;
+    enum { K0 } v3;
 
+    v3 = (s32) data_02140f00;
     v1 = 0;
     InitFile(&b0.mUnk_00);
-    if (FS_OpenFile(&b0.mUnk_00, data_02140f00) != 0) {
+    if (FS_OpenFile(&b0.mUnk_00, (u8 *) v3) != 0) {
         v2 = (b0.mUnk_00.mProp.w.mUnk_08 - b0.mUnk_00.mProp.w.mUnk_04);
         v1 = func_020038a8((s32 *) a0, v2);
         func_02087e70(&b0.mUnk_00, v1, v2);
@@ -73,15 +72,16 @@ NNSG3dResFileHeader *func_020c710c(struct Unk0207d42cB **a0) {
     return v1;
 }
 
-// non-matching: size, frame: 4 bytes smaller (0x74 vs 0x78); 13 words differ (first +0x0)
 void *func_020c7094(struct Unk0207d42cB **a0) {
     void *v1;
     u32 v2;
     struct Unk020c7020Z b0;
+    enum { K0 } v3;
 
+    v3 = (s32) data_02140ee4;
     v1 = 0;
     InitFile(&b0.mUnk_00);
-    if (FS_OpenFile(&b0.mUnk_00, data_02140ee4) != 0) {
+    if (FS_OpenFile(&b0.mUnk_00, (u8 *) v3) != 0) {
         v2 = (b0.mUnk_00.mProp.w.mUnk_08 - b0.mUnk_00.mProp.w.mUnk_04);
         v1 = func_020038a8((s32 *) a0, v2);
         func_02087e70(&b0.mUnk_00, v1, v2);
@@ -124,27 +124,29 @@ void *func_020c6f9c(struct Unk0207d42cB **a0, u8 *a1) {
     return v1;
 }
 
-// non-matching: size, frame: 4 bytes smaller (0xbc vs 0xc0); 25 words differ (first +0x8)
 void func_020c6edc(s32 *a0) {
+    NNSiFndArchiveHeader *v4;
+    enum { K1 } v6;
+    enum { K0 } v5;
     s32 v1;
     s32 v2;
     s32 v3;
-    NNSiFndArchiveHeader *v4;
-    u8 b0[72];
+    FSFile b0;
 
+    v5 = (s32) data_02140ecc;
+    v6 = (s32) data_02140ee0;
     v1 = 0;
-    InitFile((FSFile *) ((s32) b0));
-    if (FS_OpenFile((FSFile *) ((s32) b0), data_02140ecc) != 0) {
-        v2 = *(s32 *) ((u8 *) b0 + 0x24) - *(s32 *) ((u8 *) b0 + 0x20);
+    InitFile(&b0);
+    if (FS_OpenFile(&b0, (u8 *) v5) != 0) {
+        v2 = b0.mProp.w.mUnk_08 - b0.mProp.w.mUnk_04;
         v3 = (s32) func_02003850(a0, ((v2 + 0xf) & ~0xf) + 0x60, 0x10);
         if (v3 != 0) {
             v4 = (NNSiFndArchiveHeader *) (v3 + 0x60);
-            if (v2 == func_02087e70((FSFile *) ((void *) ((s32) b0)), v4, v2) &&
-                func_0207e154((void *) v3, data_02140ee0, v4) != 0) {
+            if (v2 == func_02087e70(&b0, v4, v2) && func_0207e154((void *) v3, (u8 *) v6, v4) != 0) {
                 v1 = v3;
             }
         }
-        FS_CloseFile((FSFile *) ((s32) b0));
+        FS_CloseFile(&b0);
     }
     data_02158ac8.mUnk_00->mUnk_10 = (FSArchive *) v1;
 }
@@ -165,15 +167,16 @@ struct Unk02140fe8 *func_020c6e68(void) {
     return v1;
 }
 
-// non-matching: size, frame: 4 bytes smaller (0x74 vs 0x78); 13 words differ (first +0x0)
 NNSG3dResFileHeader *func_020c6df0(struct Unk0207d42cB **a0) {
     void *v1;
     u32 v2;
     struct Unk020c7020Z b0;
+    enum { K0 } v3;
 
+    v3 = (s32) data_02140eb0;
     v1 = 0;
     InitFile(&b0.mUnk_00);
-    if (FS_OpenFile(&b0.mUnk_00, data_02140eb0) != 0) {
+    if (FS_OpenFile(&b0.mUnk_00, (u8 *) v3) != 0) {
         v2 = (b0.mUnk_00.mProp.w.mUnk_08 - b0.mUnk_00.mProp.w.mUnk_04);
         v1 = func_020038a8((s32 *) a0, v2);
         func_02087e70(&b0.mUnk_00, v1, v2);
@@ -182,15 +185,16 @@ NNSG3dResFileHeader *func_020c6df0(struct Unk0207d42cB **a0) {
     return v1;
 }
 
-// non-matching: size, frame: 4 bytes smaller (0x74 vs 0x78); 13 words differ (first +0x0)
 NNSG3dResFileHeader *func_020c6d78(struct Unk0207d42cB **a0) {
     void *v1;
     u32 v2;
     struct Unk020c7020Z b0;
+    enum { K0 } v3;
 
+    v3 = (s32) data_02140e9c;
     v1 = 0;
     InitFile(&b0.mUnk_00);
-    if (FS_OpenFile(&b0.mUnk_00, data_02140e9c) != 0) {
+    if (FS_OpenFile(&b0.mUnk_00, (u8 *) v3) != 0) {
         v2 = (b0.mUnk_00.mProp.w.mUnk_08 - b0.mUnk_00.mProp.w.mUnk_04);
         v1 = func_020038a8((s32 *) a0, v2);
         func_02087e70(&b0.mUnk_00, v1, v2);
@@ -237,22 +241,19 @@ s32 func_020c6c18(s32 *a0, s32 a1, struct Unk020c6c18Z *a2) {
     return ArchiveUnload(v3);
 }
 
-// non-matching: size, frame: 28 bytes smaller (0x180 vs 0x19c); 67 words differ (first +0x8)
 void func_020c6a7c(s32 *a0, s32 a1, s32 a2, struct Unk02123cfc_108 *a3) {
     void *v1;
-    FSArchive *v2;
-    s32 v3;
-    u8 *v4;
     NNSiFndArchiveHeader *v5;
-    void *v6;
-    u8 b4[4];
-    u8 b8;
-    u8 b10[66];
+    s32 v3;
+    FSArchive *v2;
+    u8 *v4;
+    u8 b4[6];
+    u8 b10[64];
     struct Unk020c7020Z b76;
 
     v1 = data_02140e10;
     func_0205ece8(b4, 6, data_02140e14, data_02130384[a1].mUnk_00);
-    b8 = b8 + a2;
+    b4[4] = b4[4] + a2;
     func_0205ece8(b10, 0x40, data_02140e18, b4);
     v2 = 0;
     a3->mUnk_00 = (NNSG2dBinaryFileHeader *) v2;
@@ -270,12 +271,11 @@ void func_020c6a7c(s32 *a0, s32 a1, s32 a2, struct Unk02123cfc_108 *a3) {
         }
         FS_CloseFile(&b76.mUnk_00);
     }
-    v6 = b4;
-    func_0205ece8(b10, 0x40, data_02140e2c, v1, v6);
+    func_0205ece8(b10, 0x40, data_02140e2c, v1, b4);
     a3->mUnk_00 = func_0207e0d0(b10);
-    func_0205ece8(b10, 0x40, data_02140e38, v1, v6);
+    func_0205ece8(b10, 0x40, data_02140e38, v1, b4);
     a3->mUnk_04 = func_0207e0d0(b10);
-    func_0205ece8(b10, 0x40, data_02140e48, v1, v6);
+    func_0205ece8(b10, 0x40, data_02140e48, v1, b4);
     a3->mUnk_08 = func_02006b68(func_0207e0d0(b10));
     ArchiveUnload(v2);
 }
@@ -303,19 +303,18 @@ struct Unk020d01e0 *func_020c69a0(s32 *a0, s32 a1) {
     return v3;
 }
 
-// non-matching: pool, regs, order: 15 words differ (first +0x14)
 void func_020c6858(struct Unk020d01e0 **a0, struct Unk020d01e0 **a1, s32 *a2, s32 a3) {
-    struct Unk020c6858Z *v1;
     struct Unk020d01e0 *v2;
-    u32 v3;
-    struct Unk020d01e0 *v4;
-    u32 v5;
     u8 b0[64];
     FSFile b64;
+    struct Unk020d01e0 *v4;
+    u32 v5;
     FSFile b132;
+    u32 v3;
+    struct Unk020c6858Z *v1;
 
     v1 = &data_02131330[(s16) a3];
-    func_0205ece8(b0, 0x40, data_02140dc8);
+    func_0205ece8(b0, 0x40, data_02140dc8, a3);
     v2 = 0;
     InitFile(&b64);
     if (FS_OpenFile(&b64, b0) != 0) {
@@ -340,7 +339,6 @@ void func_020c6858(struct Unk020d01e0 **a0, struct Unk020d01e0 **a1, s32 *a2, s3
     *a1 = v4;
 }
 
-// non-matching: regs: 6 words differ (first +0x3c)
 struct Unk02158ac4 *func_020c67e4(struct Unk0207d42cB **a0) {
     struct Unk02158ac4 *v1;
     struct Unk02158ac4 *v2;
@@ -355,7 +353,7 @@ struct Unk02158ac4 *func_020c67e4(struct Unk0207d42cB **a0) {
         v2->mUnk_0c = 0;
         v2->mUnk_10 = 0;
         data_02158ac4 = v2;
-        func_02096eac(v1, 0xe800);
+        func_02096eac(v1, 0xe800, 0);
     }
     return v2;
 }

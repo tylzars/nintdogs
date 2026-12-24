@@ -30,28 +30,31 @@
 #include "rom_archive_init_and_callbacks.h"
 #include "sound_archive_open_and_lookup.h"
 
-// non-matching: size, frame: 16 bytes smaller (0x1c0 vs 0x1d0); 74 words differ (first +0x0)
+static inline s32 func_020c7c48_inline(const struct Unk020c7c48Z *a0) {
+    return (a0->mUnk_0c & 1) ? 1 : 0;
+}
+
+static inline s32 func_020c7c48_inline2(struct Unk020c7c48Z *a0) {
+    return (a0->mUnk_0c & 0x10) ? 1 : 0;
+}
+
 void func_020c7c48(struct Unk020c7c48W *a0) {
-    struct Unk020c7c48X *v1;
     s16 v2;
-    struct Unk020c7c48Z *v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
+    struct Unk020c7c48X *v1;
     s32 (*v7)();
+    s32 v6;
+    void *v10;
+    struct Unk020c7c48Z *v3;
     s32 (*v8)();
     void *v9;
-    void *v10;
 
     v1 = &a0->mUnk_c0;
     v2 = 0;
     do {
         if (v1->mUnk_02 == 1) {
             v3 = &v1->mUnk_04[v1->mUnk_00 ^ 1]->mUnk_5000;
-            v4 = (v3->mUnk_0c & 1) != 0;
-            if (v4 == 0) {
-                v5 = (v3->mUnk_0c & 0x10) != 0;
-                if (v5 != 0) {
+            if (func_020c7c48_inline(v3) == 0) {
+                if (func_020c7c48_inline2(v3) != 0) {
                     FS_CloseFile((FSFile *) v3);
                 }
                 v1->mUnk_02 = 2;
@@ -243,21 +246,20 @@ struct Unk020ff1b4Y *func_020c78f4(void *a0, void *a1, u8 *a2) {
     return v1;
 }
 
-// non-matching: size, frame: 40 bytes smaller (0xec vs 0x114); 40 words differ (first +0x0)
 void func_020c77e0(s32 *a0, s32 a1) {
+    NNSiFndArchiveHeader *v7;
     s32 v1;
-    s32 v2;
+    enum { K0 } v2;
+    s32 v5;
     u8 *v3;
     s32 v4;
-    s32 v5;
     s32 v6;
-    NNSiFndArchiveHeader *v7;
     u8 b4[64];
     FSFile b68;
 
     data_02158ac8.mUnk_00->mUnk_08 = a1;
     v1 = data_02140d64[a1];
-    v2 = 0;
+    v2 = K0;
     if (v2 != 0) {
         func_0205ece8(b4, 0x40, data_02141000, v2, v1);
     } else {
@@ -301,18 +303,18 @@ struct Unk02140fe8 *func_020c7740(void) {
     return v2;
 }
 
-// non-matching: size, frame: 40 bytes smaller (0x148 vs 0x170); 35 words differ (first +0x48)
 struct Unk02140fe8 *func_020c75d0(s32 *a0) {
+    FSFile b0;
     struct Unk02140fe8 *v1;
     u32 v2;
-    struct Unk02140fe8 *v3;
-    u32 v4;
     struct Unk02140fe8 *v5;
-    u32 v6;
     struct Unk02140fe8 *v7;
-    s32 v8;
-    FSFile b0;
+    u8 *v10;
+    enum { K0 } v9;
+    u32 v4;
     FSFile b68;
+    struct Unk02140fe8 *v3;
+    u32 v6;
 
     v1 = func_020038a8(a0, 0x1c);
     if (!v1) {
@@ -329,8 +331,9 @@ struct Unk02140fe8 *func_020c75d0(s32 *a0) {
     v1->mUnk_14 = 0;
     v1->mUnk_18 = 0;
     FS_TryLoadTable((u32) v1->mUnk_04, (u32) v1->mUnk_00);
+    v9 = (s32) data_02140fbc;
     InitFile(&b0);
-    FS_OpenFile(&b0, data_02140fbc);
+    FS_OpenFile(&b0, (u8 *) v9);
     v4 = (b0.mProp.w.mUnk_08 - b0.mProp.w.mUnk_04);
     v5 = func_020038a8(a0, v4);
     func_02087e70(&b0, v5, v4);
@@ -343,10 +346,11 @@ struct Unk02140fe8 *func_020c75d0(s32 *a0) {
         func_02087e70(&b68, v7, v6);
         FS_CloseFile(&b68);
         v1->mUnk_18 = v7;
-        while (TRUE) {
-            v8 = *(u8 *) &v7->mUnk_00;
+        v10 = (u8 *) v7;
+        while (*v10 != 0xd && *v10 != 0) {
+            v10++;
         }
-        *(u8 *) &v7->mUnk_00 = 0;
+        *v10 = 0;
     } else {
         v1->mUnk_18 = &data_02140fe8;
     }
@@ -358,20 +362,21 @@ struct Unk02140fe8 *func_020c75bc(void) {
     return data_02158ac8.mUnk_00->mUnk_14;
 }
 
-// non-matching: size, frame: 40 bytes smaller (0xa4 vs 0xcc); 29 words differ (first +0xc)
 void *func_020c74f0(struct Unk0207d42cB **a0, s32 a1) {
     void *v1;
     s32 v2;
-    s32 v3;
+    enum { K0 } v3;
     u32 v4;
     u8 b4[64];
     FSFile b68;
+    struct Unk02130fb0 *v5;
 
     v1 = 0;
     InitFile(&b68);
-    v2 = data_02130fb0[a1].mUnk_04;
+    v5 = &data_02130fb0[a1];
+    v2 = v5->mUnk_04;
     if (v2 != 0) {
-        v3 = 0;
+        v3 = K0;
         if (v3 != 0) {
             func_0205ece8(b4, 0x40, data_02140f98, v3, v2);
         } else {
@@ -387,17 +392,18 @@ void *func_020c74f0(struct Unk0207d42cB **a0, s32 a1) {
     return v1;
 }
 
-// non-matching: regs, order: 5 words differ (first +0x1c)
 struct Unk0207836c *func_020c744c(struct Unk0207d42cB **a0, s32 a1) {
-    void *v1;
-    u32 v2;
+    struct Unk02130fb0 *v3;
     u8 b0[64];
+    u32 v2;
     struct Unk020c7020Z b64;
+    void *v1;
 
     v1 = 0;
     InitFile(&b64.mUnk_00);
-    if (data_02130fb0[a1].mUnk_08 != 0) {
-        func_0205ece8(b0, 0x40, data_02140f88);
+    v3 = &data_02130fb0[a1];
+    if (v3->mUnk_08 != 0) {
+        func_0205ece8(b0, 0x40, data_02140f88, v3->mUnk_08);
         if (FS_OpenFile(&b64.mUnk_00, b0) != 0) {
             v2 = (b64.mUnk_00.mProp.w.mUnk_08 - b64.mUnk_00.mProp.w.mUnk_04);
             v1 = func_020038a8((s32 *) a0, v2);

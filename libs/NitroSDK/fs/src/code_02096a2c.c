@@ -273,7 +273,7 @@ s32 func_02096ff4(struct Unk021549e4 *a0) {
     return a0->mUnk_00;
 }
 
-void func_02096eac(struct Unk02158ac4 *a0, s32 a1) {
+void func_02096eac(struct Unk02158ac4 *a0, s32 a1, s32 a2) {
     u32 i;
 
     func_02094d24(a0, a1);

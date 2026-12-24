@@ -53,7 +53,7 @@ void func_02096cf8(void);
 void func_02096d50(void);
 void func_02096dd0(void);
 void func_02096e4c(s32 a0);
-void func_02096eac(struct Unk02158ac4 *a0, s32 a1);
+void func_02096eac(struct Unk02158ac4 *a0, s32 a1, s32 a2);
 s32 func_02096ff4(struct Unk021549e4 *a0);
 s32 func_02096ffc(struct Unk021549e4 *a0);
 void func_02097004(s16 *a0, s32 a1, struct Unk021549e4 *a2);
