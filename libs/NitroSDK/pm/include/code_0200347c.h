@@ -523,11 +523,11 @@ struct Unk02107b64 {
     /* 22 */ u16 mUnk_22;
     /* 24 */ u16 mUnk_24;
     /* 26 */ u8 pad_26[0x2];
-    /* 28 */ s32 (*mUnk_28)();
-    /* 2c */ s32 (*mUnk_2c)();
-    /* 30 */ s32 (*mUnk_30)();
-    /* 34 */ s32 (*mUnk_34)();
-    /* 38 */ s32 (*mUnk_38)();
+    /* 28 */ void (*mUnk_28)();
+    /* 2c */ void (*mUnk_2c)();
+    /* 30 */ void (*mUnk_30)();
+    /* 34 */ void (*mUnk_34)();
+    /* 38 */ void (*mUnk_38)();
 };
 
 struct Unk02107f2c {

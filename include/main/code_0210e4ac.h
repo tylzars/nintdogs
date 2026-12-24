@@ -12,7 +12,6 @@ struct Unk0208b908;
 struct Unk020a7470;
 struct Unk020b35b4;
 struct Unk0210de0c;
-struct Unk0210e4acW;
 struct Unk0210eb1c;
 struct Unk0210eb1cB;
 struct Unk0210ebdc;
@@ -151,7 +150,7 @@ struct Unk0215a064 {
 extern s16 data_0215a060;
 extern struct Unk0215a064 data_0215a064;
 
-void func_0210e4ac(struct Unk0210e4acW *a0);
+void func_0210e4ac(struct Unk0210de0c *a0);
 void func_0210e8dc(struct Unk0210de0c *a0);
 void func_0210e99c(struct Unk0210de0c *a0);
 void func_0210eb1c(struct Unk0210eb1c *a0);

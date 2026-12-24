@@ -156,8 +156,8 @@ extern u8 data_02147330[];
 extern u8 data_02147340[];
 extern u8 data_02147358[];
 
-s32 func_021081f0(void *a0);
-s32 func_021082b0(void *a0);
+void func_021081f0(void *a0);
+void func_021082b0(void *a0);
 void func_02108378(struct Unk02107f2c *a0, s32 a1, u8 *a2, s32 a3, s32 a4, s32 a5, s32 a6);
 void func_021083fc(struct Unk02107f2c *a0, s32 a1, u8 *a2, s32 a3, s32 a4, s32 a5, s32 a6);
 void func_02108470(struct Unk02108470 *a0);

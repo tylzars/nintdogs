@@ -346,6 +346,70 @@ void func_0210aa68(struct Unk0210a860 *a0) {
     a0->mUnk_02 = v2;
 }
 
+static inline u16 func_0210a860_inline(u16 a0) {
+    s32 v1;
+
+    v1 = data_0215a030 * 0x10dcd + 1;
+    data_0215a030 = v1;
+    return (u32) ((u16) v1 * a0) >> 0x10;
+}
+
+// non-matching: frame, regs, order: the pointer setup from +0x14: ldr r1 and str r5 to sp+12 vs mov r1 #0 and str r3 to
+// sp+24; count in r2 vs r1; -1 in ip vs r3; flag in lr vs r2; second loop index r1 and pointer r2 vs r6 and r0
+void func_0210a860(struct Unk0210a860 *a0) {
+    struct Unk0210a860B b0[3];
+    s16 *v1;
+    s32 v2;
+    s32 v3;
+    s32 v4;
+    s32 v5;
+    s32 v6;
+    s32 i;
+    struct Unk0210a860B *v7;
+
+    v1 = (s16 *) func_0202816c((struct Unk02027f7c *) a0->mUnk_04);
+    v2 = 0;
+    b0[0].mUnk_00 = v1 + 0x3e8;
+    b0[1].mUnk_00 = v1 + 0x3ec;
+    b0[2].mUnk_00 = v1 + 0x3f0;
+    v3 = 0;
+    v4 = -1;
+    for (i = 0; i < 3; i++) {
+        b0[i].mUnk_08 = -1;
+        b0[i].mUnk_04 = b0[i].mUnk_00[0] != -1 ? 1 : 0;
+        if (b0[i].mUnk_04 != 0) {
+            v2++;
+            b0[i].mUnk_08 = b0[i].mUnk_00[1];
+        }
+    }
+    if (v2 == 0) {
+        v5 = data_0215a030 * 0x10dcd + 1;
+        data_0215a030 = v5;
+        a0->mUnk_00 = a0->mUnk_00 / 0xa * 0xa + 5;
+        a0->mUnk_02 = (u32) ((u16) v5 * 6) >> 0x10;
+        return;
+    }
+    v5 = func_0210a860_inline(v2);
+    v6 = 0;
+    v7 = b0;
+    for (i = 0; i < 3; i++, v7++) {
+        if (v7->mUnk_04 != 0) {
+            if (v6 == v5) {
+                v4 = v7->mUnk_08;
+                if (v7->mUnk_00[2] > 1) {
+                    v3 = 1;
+                }
+                data_02147960 = i;
+                data_0214795c = v7->mUnk_00[0];
+                data_02147958 = v7->mUnk_00[2] - 1;
+                break;
+            }
+            v6++;
+        }
+    }
+    a0->mUnk_02 = v3 ? 4 : v4 == 1 ? 3 : v4 == 2 ? 2 : v4 == 3 ? 1 : 0;
+}
+
 u16 *func_0210a7a4(void) {
     s32 v1;
     struct Unk020cb9f8 *v2;

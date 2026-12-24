@@ -39,7 +39,7 @@ void func_0210de0c(struct Unk0210de0c *a0) {
             func_0210e8dc(a0);
             return;
         case 3:
-            func_0210e4ac((struct Unk0210e4acW *) a0);
+            func_0210e4ac(a0);
             return;
         case 1:
             func_0210de64(a0);

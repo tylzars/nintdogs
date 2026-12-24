@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "main/code_020ec1ec.h"
+#include "code_0200347c.h"
 
 struct Unk020ecc78;
 struct Unk020edc34;
@@ -52,7 +53,27 @@ struct Unk020f858c *func_02107d0c(struct Unk02107b64 *a0);
 s32 func_02107e14(struct Unk02107b64 *a0, s32 a1, s32 a2);
 void func_02107ebc(struct Unk02107b64 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9,
                    s32 a10);
-s32 func_02107f2c(void *a0, s32 a1);
+void func_02107f2c(void *a0, s32 a1);
 void func_02108008(struct Unk02107f2c *a0, s32 a1, s32 a2);
-s32 func_021080b8(void *a0);
+void func_021080b8(void *a0);
 void func_02108154(struct Unk02107f2c *a0);
+
+static inline void func_02107f2c_inline(struct Unk02107f2c *a0, s32 a1) {
+    s32 v3;
+    s32 v5;
+    s32 v2;
+    s32 v4;
+
+    v2 = a0->mUnk_18;
+    v3 = a0->mUnk_0e;
+    v4 = v3 - a1;
+    v5 = a0->mUnk_1a;
+    func_02108008(a0, (s16) ((a0->mUnk_0a * v4 + v2 * a1) / v3 - v2), (s16) ((a0->mUnk_0c * v4 + v5 * a1) / v3 - v5));
+}
+
+static inline void func_02107f2c_inline2(struct Unk02107f2c *a0) {
+    if (!a0->mUnk_14) {
+        return;
+    }
+    func_02107f2c_inline(a0, a0->mUnk_1c);
+}

@@ -2,6 +2,7 @@
 #include "code_0200347c.h"
 #include "code_02005a68.h"
 #include "code_020073e4.h"
+#include "code_02006724.h"
 #include "code_0201ca60.h"
 #include "code_02085d14.h"
 #include "code_0209b160.h"
@@ -25,25 +26,19 @@
 #include "main/code_02106ae0.h"
 #include "screen_data_unpack.h"
 
-// non-matching: regs: 12 words differ (first +0x34)
 void func_02108154(struct Unk02107f2c *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-
-    a0->mUnk_14 = (struct Unk020f3414 *) 0x1;
+    a0->mUnk_14 = (struct Unk020f3414 *) 1;
     a0->mUnk_1c = 0;
-    if (!a0->mUnk_14) {
-        return;
-    }
-    v1 = a0->mUnk_1c;
-    v2 = a0->mUnk_18;
-    v3 = a0->mUnk_0e;
-    v4 = v3 - v1;
-    v5 = a0->mUnk_1a;
-    func_02108008(a0, (s16) ((a0->mUnk_0a * v4 + v2 * v1) / v3 - v2), (s16) ((a0->mUnk_0c * v4 + v5 * v1) / v3 - v5));
+    func_02107f2c_inline2(a0);
+}
+
+void func_021080b8(void *a0) {
+    struct Unk02107f2c *v1;
+
+    v1 = a0;
+    v1->mUnk_14 = (struct Unk020f3414 *) 3;
+    v1->mUnk_1c = v1->mUnk_0e;
+    func_02107f2c_inline2(v1);
 }
 
 void func_02108008(struct Unk02107f2c *a0, s32 a1, s32 a2) {
@@ -77,6 +72,26 @@ void func_02108008(struct Unk02107f2c *a0, s32 a1, s32 a2) {
     }
 }
 
+void func_02107f2c(void *a0, s32 a1) {
+    struct Unk02107f2c *v1;
+    s32 v2;
+    u32 v3;
+
+    v1 = a0;
+    if (!v1->mUnk_14) {
+        return;
+    }
+    if (a1 != 0) {
+        v3 = v1->mUnk_0e;
+        v2 = (u16) ((v3 >> 1) *
+                        (data_02124e64[(u16) (((u32) v1->mUnk_1c << 15) / v3 + 0xc000) >> 4].mUnk_00[0] + 0x1000) >>
+                    12);
+    } else {
+        v2 = v1->mUnk_1c;
+    }
+    func_02107f2c_inline(v1, v2);
+}
+
 // non-matching: regs, order: 15 words differ (first +0x8)
 void func_02107ebc(struct Unk02107b64 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9,
                    s32 a10) {
@@ -104,7 +119,7 @@ void func_02107ebc(struct Unk02107b64 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a
 s32 func_02107e14(struct Unk02107b64 *a0, s32 a1, s32 a2) {
     s32 v1;
     s32 v2;
-    s32 (*v3)();
+    void (*v3)();
 
     v1 = 0;
     if (a0->mUnk_1c == 0) {
@@ -135,8 +150,8 @@ struct Unk020f858c *func_02107d0c(struct Unk02107b64 *a0) {
     s32 v1;
     struct Unk020f858c *v2;
     s32 v3;
-    s32 (*v4)();
-    s32 (*v5)();
+    void (*v4)();
+    void (*v5)();
 
     v1 = a0->mUnk_1c;
     v2 = 0;
@@ -217,7 +232,7 @@ void func_02107c68(struct Unk02107b64 *a0) {
 }
 
 void func_02107c10(struct Unk02107b64 *a0) {
-    s32 (*v1)();
+    void (*v1)();
     s32 v2;
 
     if (a0->mUnk_1c != 5) {
@@ -236,9 +251,9 @@ void func_02107c10(struct Unk02107b64 *a0) {
 
 // non-matching: order: 9 words differ (first +0xc)
 void func_02107b64(struct Unk02107b64 *a0, struct Unk020edc34 *a1) {
-    s32 (*v1)();
+    void (*v1)();
     s32 v2;
-    s32 (*v3)();
+    void (*v3)();
     s32 v4;
 
     if (a1 == 0) {

@@ -27,10 +27,11 @@ struct Unk02106454X {
     /* 0004 */ s32 pad_04[2];
     /* 000c */ s32 mUnk_0c;
     /* 0010 */ s32 pad_10[2];
-    /* 0018 */ u8 mUnk_18[0x3c];
-    /* 0054 */ u8 mUnk_54[0x12c];
-    /* 0180 */ struct Unk02107b64 mUnk_180;
-    /* 01bc */ s32 pad_1bc[30];
+    /* 0018 */ struct Unk02107b64 mUnk_18;
+    /* 0054 */ struct Unk02107b64 mUnk_54;
+    /* 0090 */ struct Unk02107b64 mUnk_90;
+    /* 00cc */ struct Unk02107b64 mUnk_cc[3];
+    /* 0180 */ struct Unk02107b64 mUnk_180[3];
     /* 0234 */ u8 mUnk_234[0x20];
     /* 0254 */ u8 mUnk_254[0x20];
     /* 0274 */ u8 mUnk_274[0x20];

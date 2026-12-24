@@ -352,3 +352,29 @@ void func_02108378(struct Unk02107f2c *a0, s32 a1, u8 *a2, s32 a3, s32 a4, s32 a
     a0->mUnk_0c = a0->mUnk_1a + a5;
     a0->mUnk_1e = a0->mUnk_10;
 }
+
+void func_021082b0(void *a0) {
+    struct Unk02107f2c *v1;
+
+    v1 = a0;
+    if (v1->mUnk_14 != 0 && v1->mUnk_14 != (struct Unk020f3414 *) 1 && v1->mUnk_14 != (struct Unk020f3414 *) 4) {
+        return;
+    }
+    v1->mUnk_14 = (struct Unk020f3414 *) 2;
+    v1->mUnk_1c = 0;
+    v1->mUnk_1e = v1->mUnk_10;
+    func_02107f2c_inline2(v1);
+}
+
+void func_021081f0(void *a0) {
+    struct Unk02107f2c *v1;
+
+    v1 = a0;
+    if (v1->mUnk_14 != (struct Unk020f3414 *) 2 && v1->mUnk_14 != (struct Unk020f3414 *) 3) {
+        return;
+    }
+    v1->mUnk_14 = (struct Unk020f3414 *) 4;
+    v1->mUnk_1c = v1->mUnk_0e;
+    v1->mUnk_1e = v1->mUnk_10;
+    func_02107f2c_inline2(v1);
+}

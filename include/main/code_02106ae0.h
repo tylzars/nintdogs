@@ -7,7 +7,7 @@ struct Unk02106454X;
 struct Unk02107018Z;
 
 struct Unk020f858c *func_02106ae0(s32 a0);
-s32 func_02106bcc(struct Unk02106454X *a0);
+void func_02106bcc(struct Unk02106454X *a0);
 s32 func_02106e6c(s32 a0);
 void func_02106ec8(void);
 void func_02106efc(void);
