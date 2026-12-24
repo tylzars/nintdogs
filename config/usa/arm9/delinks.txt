@@ -515,6 +515,10 @@ libs/NitroSDK/pm/src/code_020399a4.c:
     .text       start:0x020399a4 end:0x020399e8
 
 // provisional: file name and boundaries
+src/main/code_020399e8.c:
+    .text       start:0x020399e8 end:0x0203aa00
+
+// provisional: file name and boundaries
 src/main/code_0203aa00.c:
     .text       start:0x0203aa00 end:0x0203b0ac
 
