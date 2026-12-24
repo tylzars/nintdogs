@@ -211,7 +211,8 @@ struct Unkov019_0215ad78 {
     /* 28 */ s16 mUnk_28;
     /* 2a */ u8 pad_2a[0x2];
     /* 2c */ s16 mUnk_2c;
-    /* 2e */ u8 pad_2e[0xe];
+    /* 2e */ u8 pad_2e[0x2];
+    /* 30 */ Vec3 mUnk_30;
     /* 3c */ Vec3 mUnk_3c;
     /* 48 */ MtxFx43 mUnk_48;
     /* 78 */ struct Unkov019_0215ae78B *mUnk_78;
