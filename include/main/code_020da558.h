@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-void *func_020da558(void);
+void func_020da558(void);

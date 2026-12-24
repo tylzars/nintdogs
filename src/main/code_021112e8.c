@@ -245,7 +245,7 @@ void func_02111844(struct Unk020a7924 *a0, s32 *a1) {
             b0.mUnk_0c = v5;
             func_0205ece8(v4, 0x10, v6);
             v1->mUnk_04[v2] = NNS_G3dGetResDictIdxByName(v3, (u32 *) v4);
-            func_020ca7d8((struct Unk020aaa80 *) a0, (s16) v1->mUnk_04[v2], func_02110abc);
+            func_020ca7d8((struct Unk020aaa80 *) a0, (s16) v1->mUnk_04[v2], (s32(*)()) func_02110abc);
             v2++;
         } while (v2 < 7);
     }
