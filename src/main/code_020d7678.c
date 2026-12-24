@@ -36,19 +36,11 @@
 #include "ov006/code_02161f1c.h"
 #include "ov006/code_02162b8c.h"
 
-struct Unk020d7678B {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u8 pad_02[0x2];
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ u8 pad_0c[0x4];
-};
-
 // non-matching: regs: 26 words differ (first +0x2ec)
 void *func_020d7678(void *a0) {
     s32 v1;
     s16 v2;
-    s32 v3;
+    struct Unk020d9938C *v3;
     s32 v4;
     struct Unk0207d42cB **v5;
     struct Unk02025bfc *v6;
@@ -62,7 +54,7 @@ void *func_020d7678(void *a0) {
     s32 v14;
     struct Unk020ca4f4 *v15;
     s32 v16;
-    struct Unk020d7678B b0;
+    struct Unk020c90bc b0;
 
     func_020c9304(a0);
     func_020c9250(a0, 4);
@@ -109,15 +101,15 @@ void *func_020d7678(void *a0) {
             func_ov004_0216c85c(a0);
             func_ov004_0216c814(data_02159ea8->mUnk_02);
             v2 = 0;
-            v3 = (s32) &data_02159e7c->mUnk_20.mUnk_00;
+            v3 = &data_02159e7c->mUnk_20;
             do {
-                v4 = *(u16 *) v3;
+                v4 = v3->mUnk_00;
                 if ((v4 & 1) != 0 && (v4 & 2) != 0) {
                     func_ov004_0216c7e8(v2);
                     break;
                 }
                 v2++;
-                v3 += 0x14;
+                v3++;
             } while (v2 < 3);
             func_ov004_0216c680();
             break;
@@ -130,12 +122,12 @@ void *func_020d7678(void *a0) {
         func_ov006_0216341c(a0);
     }
     func_02112170(*(s16 *) ((u8 *) data_02130fb0 + data_02159e78->mUnk_06 * 0x1c + 0x1a));
-    func_020c9154((struct Unk020c90bc *) &b0);
-    b0.mUnk_04 = (s32) func_020a5ee4;
+    func_020c9154(&b0);
+    b0.mUnk_04 = (struct Unk021249c8 * (*) ()) func_020a5ee4;
     b0.mUnk_00 = 3;
-    b0.mUnk_08 = (s32) func_02112180;
+    b0.mUnk_08 = (struct Unk021249c8 * (*) ()) func_02112180;
     v5 = func_02003558(a0);
-    v6 = func_020c90bc(v5, (struct Unk020c90bc *) &b0);
+    v6 = func_020c90bc(v5, &b0);
     if ((data_02159e7c->mUnk_00 & 0x4000) != 0) {
         *(u16 *) (func_020ca604(v6) + 0x24) = 1;
     }

@@ -83,7 +83,7 @@ void func_02121e38(struct Unk02121e38Z *a0) {
                               func_020cbbe8(data_02159e30->mUnk_0c, 0xf46, 0));
                 break;
             case 7:
-                if (func_020d0298((struct Unk020d0298Y *) v5) != 0) {
+                if (func_020d0298((struct Unk020cf098 *) v5) != 0) {
                     struct Unk02121e38T b292;
 
                     func_020cf170(&b292);

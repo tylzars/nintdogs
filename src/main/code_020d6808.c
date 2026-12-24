@@ -172,7 +172,7 @@ s32 func_020d6808(void *a0) {
     v8 = data_02159e7c;
     data_02159e74 = v7;
     if (v8->mUnk_00 == 7) {
-        func_020d5978(v1, (s32 *) v7->mUnk_1c, 0x74f8);
+        func_020d5978(v1, v7->mUnk_1c, 0x74f8);
     }
     func_020e3c70((s32 *) v1);
     func_020075b8(v1);
@@ -361,7 +361,7 @@ s32 func_020d6808(void *a0) {
             }
             break;
         case 0xc:
-            v18 = *(s16 *) ((u8 *) v15 + v15->mUnk_1c * 0x14 + 0x30);
+            v18 = (&v15->mUnk_20)[v15->mUnk_1c].mUnk_10;
             switch (v18) {
                 default:
                     if (v18 == 2) {

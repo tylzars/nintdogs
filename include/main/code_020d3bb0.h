@@ -6,7 +6,7 @@ struct Unk0209d90cW;
 
 struct Unk020d3bb0D {
     /* 00 */ u8 pad_00[0x14];
-    /* 14 */ s32 mUnk_14;
+    /* 14 */ u8 *mUnk_14;
 };
 
 extern u8 data_02130f94;

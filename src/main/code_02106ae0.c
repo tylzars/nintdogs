@@ -223,8 +223,7 @@ static inline s32 func_02106bcc_inline(s32 a0) {
     v2 = func_01ffdb08((s16) a0);
     if (v2 != 0) {
         v3 = (struct Unk020cf098 *) func_0202816c(v2);
-        if ((v3->mUnk_640.mUnk_00 == 0xffff && v3->mUnk_640.mUnk_04 == 0xffff) ||
-            func_020d0298((struct Unk020d0298Y *) v3) == 0) {
+        if ((v3->mUnk_640.mUnk_00 == 0xffff && v3->mUnk_640.mUnk_04 == 0xffff) || func_020d0298(v3) == 0) {
             v1 = 1;
         }
     }
@@ -272,8 +271,7 @@ s32 func_02106e6c(s32 a0) {
     v2 = func_01ffdb08((s16) a0);
     if (v2 != 0) {
         v3 = (struct Unk020cf098 *) func_0202816c(v2);
-        if ((v3->mUnk_640.mUnk_00 == 0xffff && v3->mUnk_640.mUnk_04 == 0xffff) ||
-            func_020d0298((struct Unk020d0298Y *) v3) == 0) {
+        if ((v3->mUnk_640.mUnk_00 == 0xffff && v3->mUnk_640.mUnk_04 == 0xffff) || func_020d0298(v3) == 0) {
             v1 = 1;
         }
     }

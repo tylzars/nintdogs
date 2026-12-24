@@ -4,6 +4,8 @@
 #include "code_02006724.h"
 #include "code_02009688.h"
 #include "code_02099940.h"
+#include "main/code_020a2428.h"
+#include "main/code_020d21e4.h"
 
 struct Unk020cd6bc;
 struct Unk020070b0B;
@@ -70,7 +72,7 @@ struct Unk020ce674 {
     /* 1c */ u16 mUnk_1c;
     /* 1e */ s16 mUnk_1e;
     /* 20 */ u16 mUnk_20;
-    /* 22 */ u8 pad_22[0x2];
+    /* 22 */ u16 mUnk_22;
     /* 24 */ u8 mUnk_24;
     /* 25 */ s8 mUnk_25;
     /* 26 */ s8 mUnk_26;
@@ -91,7 +93,7 @@ struct Unk020ceb98 {
 struct Unk020ce118 {
     /* 000 */ s16 mUnk_00;
     /* 002 */ u8 pad_02[0x2];
-    /* 004 */ u8 mUnk_04[0x8];
+    /* 004 */ s32 mUnk_04[2];
     /* 00c */ s32 mUnk_0c;
     /* 010 */ u16 mUnk_10[0xb];
     /* 026 */ u16 mUnk_26[0x1b];
@@ -140,8 +142,7 @@ struct Unk02159e38B {
     /* 0006 */ s16 mUnk_06;
     /* 0008 */ s16 mUnk_08;
     /* 000a */ u8 pad_0a[0x2];
-    /* 000c */ struct Unk020d18ac mUnk_0c;
-    /* 000d */ u8 pad_0d[0x13ff];
+    /* 000c */ struct Unk020d25acZ mUnk_0c[0x100];
     /* 140c */ struct Unk020d0cc8 mUnk_140c;
     /* 141c */ struct Unk020ce118 *mUnk_141c;
     /* 1420 */ s32 pad_1420[5];

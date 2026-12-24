@@ -20,7 +20,7 @@
 #include "screen_data_unpack.h"
 #include "registers.h"
 
-void func_020d4cd8(struct Unk020d4cd8 *a0) {
+void func_020d4cd8(struct Unk0209d90cW *a0) {
     if ((a0->mUnk_78 & 1) != 0) {
         *(volatile s32 *) 0x4000000 = *(volatile s32 *) 0x4000000 & ~0xe000;
         *(volatile s32 *) 0x400001c = 0x1ff0000 & (a0->mUnk_92 << 0x10);
@@ -37,7 +37,7 @@ void func_020d4cd8(struct Unk020d4cd8 *a0) {
 }
 
 // non-matching: size: 16 bytes smaller (0x158 vs 0x168); 21 words differ (first +0xc)
-void func_020d4b70(struct Unk020d4b70 *a0) {
+void func_020d4b70(struct Unk0209d90cW *a0) {
     if ((a0->mUnk_78 & 1) != 0) {
         *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0xe000) | 0x2000;
         reg_G2_WININ = (reg_G2_WININ & ~0x3f) | 0x1f | 0x20;
@@ -61,7 +61,7 @@ void func_020d4b70(struct Unk020d4b70 *a0) {
     G2x_ChangeBlendBrightness_(&reg_G2S_DB_BLDCNT, a0->mUnk_90);
 }
 
-void func_020d4a88(struct Unk020d4a88 *a0) {
+void func_020d4a88(struct Unk0209d90cW *a0) {
     s32 v1;
     s32 v2;
 
@@ -84,7 +84,7 @@ void func_020d4a88(struct Unk020d4a88 *a0) {
     G2x_ChangeBlendBrightness_(&reg_G2S_DB_BLDCNT, a0->mUnk_90);
 }
 
-void func_020d49c8(struct Unk020d49c8 *a0) {
+void func_020d49c8(struct Unk0209d90cW *a0) {
     if ((a0->mUnk_78 & 1) != 0) {
         *(volatile s32 *) 0x4000000 = *(volatile s32 *) 0x4000000 & ~0x800;
         *(volatile s32 *) 0x4000000 = *(volatile s32 *) 0x4000000 & ~0xe000;
@@ -102,11 +102,10 @@ void func_020d49c8(struct Unk020d49c8 *a0) {
     G2x_ChangeBlendBrightness_(&reg_G2S_DB_BLDCNT, a0->mUnk_90);
 }
 
-// non-matching: size, frame: 16 bytes larger (0x35c vs 0x34c); 146 words differ (first +0x4)
+// non-matching: size, frame: 8 bytes smaller (0x344 vs 0x34c); 148 words differ (first +0x4)
 void func_020d467c(void *a0) {
     s32 v24;
     struct Unk020d467cX *v23;
-    struct Unk020d467cW *v22;
     struct Unk020d467cX *v21;
     s32 v20;
     s32 v19;
@@ -115,15 +114,15 @@ void func_020d467c(void *a0) {
     struct Unk020d467cX *v16;
     s32 v15;
     s32 v14;
-    s32 v13;
+    u16 *v13;
     s32 v12;
     u16 v11;
     s32 v10;
-    struct Unk020d467cZ *v9;
+    u16 *v9;
     u32 v8;
-    struct Unk020d467cY *v7;
+    struct Unk0209b160B *v7;
     void *v6;
-    s32 *v5;
+    struct Unk0209b160B **v5;
     s16 v4;
     NNSG2dBinaryFileHeader *v3;
     NNSG2dBinaryFileHeader *v2;
@@ -142,8 +141,8 @@ void func_020d467c(void *a0) {
     func_0205ece8(b74, 0x40, data_02143dc0, data_02143cd4, data_02143da8);
     v3 = func_0207e0d0(b74);
     func_02073978(v2, (struct Unk0214cf5cB **) v1);
-    v1->mUnk_18 = (struct Unk020d467cV *) func_02006b68(v3);
-    MIi_CpuCopy16((void *) (v1->mUnk_18->mUnk_0c + 0x1c0), v1->mUnk_1c, 0x40);
+    v1->mUnk_18 = (struct Unk020d385c *) func_02006b68(v3);
+    MIi_CpuCopy16(v1->mUnk_18->mUnk_0c->mUnk_1c0, v1->mUnk_1c, 0x40);
     v4 = 0;
     v5 = &v1->mUnk_04;
     v6 = b138;
@@ -151,14 +150,14 @@ void func_020d467c(void *a0) {
         func_0205ece8(v6, 0x40, data_02143dc8, data_02143cd4, data_02143cf0[v4]);
         NNS_G2dGetUnpackedScreenData(func_0207e0d0(v6), (NNSG2dBinaryBlockHeader **) v5);
         if (v4 == 4) {
-            v7 = *(struct Unk020d467cY **) ((u8 *) v1 + (v4 << 2) + 4);
+            v7 = (&v1->mUnk_04)[v4];
             v8 = 0;
             if (v7->mUnk_08 >> 1 != 0) {
-                v9 = &v7->mUnk_0c;
+                v9 = (u16 *) v7->mUnk_0c;
                 do {
-                    v10 = v8 << 1;
+                    v10 = v8;
                     v8++;
-                    *(u16 *) ((u8 *) v9 + v10) += 0xc0;
+                    v9[v10] += 0xc0;
                 } while (v8 < (v7->mUnk_08 >> 1));
             }
         }
@@ -167,13 +166,12 @@ void func_020d467c(void *a0) {
     } while (v4 < 5);
     v11 = 0;
     v12 = 0;
-    v13 = v1->mUnk_04 + 0xc;
+    v13 = (u16 *) v1->mUnk_04->mUnk_0c;
     do {
         v14 = 0;
         do {
-            v15 = v13 + (v12 + 5 << 5 << 1) + (v14 << 1);
+            (v13 + ((v12 + 5) << 5) + v14)[7] = v11 | 0xe000;
             v14++;
-            *(u16 *) (v15 + 0xe) = v11 | 0xe000;
             v11++;
         } while (v14 < 0x12);
         v12++;
@@ -190,9 +188,8 @@ void func_020d467c(void *a0) {
         v21 = (struct Unk020d467cX *) func_020073e4(a0, 8, 2, v19);
         b6 = v20 | ((v20 << 0xc) | (v20 << 8) | (v20 << 4));
         MIi_CpuClear16(b6, v21->mUnk_00, v21->mUnk_10);
-        v22 = &v1->mUnk_00[v18];
+        (&v1->mUnk_60)[v18] = v21;
         v18++;
-        *(struct Unk020d467cX **) ((u8 *) v22 + 0x60) = v21;
         v17++;
     } while (v18 < 2);
     v23 = (struct Unk020d467cX *) func_020073e4(a0, 0x10, 2, 0);
@@ -238,15 +235,15 @@ void func_020d45fc(s32 a0) {
 }
 
 void func_020d44f4(void) {
-    (*(struct Unk02159e64 *) &data_02159e64).mUnk_00->mUnk_6c = 0;
-    (*(struct Unk02159e64 *) &data_02159e64).mUnk_00->mUnk_7a = 0xffff;
-    GX_LoadBGPltt((*(struct Unk02159e64 *) &data_02159e64).mUnk_00->mUnk_1c, 0x1c0, 0x40);
-    GXS_LoadBGPltt((*(struct Unk02159e64 *) &data_02159e64).mUnk_00->mUnk_1c, 0x1c0, 0x40);
-    func_0206b3dc((*(struct Unk02159e64 *) &data_02159e64).mUnk_00->mUnk_00->mUnk_14, 0x1800, 0x800);
-    func_0206b5e4((*(struct Unk02159e64 *) &data_02159e64).mUnk_00->mUnk_00->mUnk_14, 0x1800, 0x800);
-    func_0206b71c((void *) ((*(struct Unk02159e64 *) &data_02159e64).mUnk_00->mUnk_04 + 0xc), 0, 0x800);
-    func_0206b924((void *) ((*(struct Unk02159e64 *) &data_02159e64).mUnk_00->mUnk_04 + 0xc), 0, 0x800);
+    data_02159e64->mUnk_6c = 0;
+    data_02159e64->mUnk_7a = 0xffff;
+    GX_LoadBGPltt(data_02159e64->mUnk_1c, 0x1c0, 0x40);
+    GXS_LoadBGPltt(data_02159e64->mUnk_1c, 0x1c0, 0x40);
+    func_0206b3dc(data_02159e64->mUnk_00->mUnk_14, 0x1800, 0x800);
+    func_0206b5e4(data_02159e64->mUnk_00->mUnk_14, 0x1800, 0x800);
+    func_0206b71c(data_02159e64->mUnk_04->mUnk_0c, 0, 0x800);
+    func_0206b924(data_02159e64->mUnk_04->mUnk_0c, 0, 0x800);
     *(volatile s32 *) 0x4000000 = *(volatile s32 *) 0x4000000 & ~0x800;
     *(volatile s32 *) 0x4001000 = *(volatile s32 *) 0x4001000 & ~0x100;
-    (*(struct Unk02159e64 *) &data_02159e64).mUnk_00->mUnk_a8 = 1;
+    data_02159e64->mUnk_a8 = 1;
 }

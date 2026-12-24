@@ -48,7 +48,7 @@ s32 func_020d6654(void) {
     v3->mUnk_02 = 0;
     v4 = 0xc0;
     func_0206cbf8((u32) v4, (void *) v3->mUnk_04, v3->mUnk_00 << 3);
-    if ((*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00) {
+    if (data_02159eb4) {
         func_020edc68();
     }
     func_020e2df4();

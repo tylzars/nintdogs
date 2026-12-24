@@ -182,7 +182,7 @@ void func_020e4a84(struct Unk020e4538 *a0) {
     v1 = func_020e5654(data_02159e74->mUnk_1c);
     v2 = func_020e5644(data_02159e74->mUnk_1c);
     v3 = func_01ffdb08(data_02159e7c->mUnk_0e);
-    v4 = func_020cfe78((struct Unk020cfe78 *) func_0202816c(v3), v1);
+    v4 = func_020cfe78((struct Unk020cf098 *) func_0202816c(v3), v1);
     if (v4 >= 0) {
         func_02028174(v3);
     }

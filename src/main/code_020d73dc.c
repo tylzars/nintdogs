@@ -81,7 +81,7 @@ void func_020d73dc(void) {
     if (func_0211e120() != 0) {
         func_ov004_0216279c();
     }
-    if ((*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00) {
+    if (data_02159eb4) {
         func_020ed790();
     }
     func_020e2db8();

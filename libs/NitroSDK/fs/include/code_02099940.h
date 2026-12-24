@@ -96,7 +96,8 @@ struct Unk020cf098 {
     /* 7d8 */ struct Unk020d0010 mUnk_7d8;
     /* 7de */ u8 pad_7de[0x2];
     /* 7e0 */ struct Unk020d0010 mUnk_7e0;
-    /* 7e6 */ u8 pad_7e6[0x12];
+    /* 7e6 */ u8 pad_7e6[0x2];
+    /* 7e8 */ u16 mUnk_7e8[8];
     /* 7f8 */ struct Unk020cd6bc mUnk_7f8;
     /* 80c */ u8 pad_80c[0x28];
     /* 834 */ struct Unk020cd6bc mUnk_834;

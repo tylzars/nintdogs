@@ -167,7 +167,7 @@ s32 func_020ea058(void *a0) {
             func_0208e824(0x3d);
         }
         if (v4 >= 0x2710 && data_02159e7c->mUnk_00 == 0) {
-            func_020cffa8((struct Unk020cffa8 *) func_0202816c(v3), -1);
+            func_020cffa8((struct Unk020cf098 *) func_0202816c(v3), -1);
             func_02028174(v3);
             func_020426ec();
         } else {

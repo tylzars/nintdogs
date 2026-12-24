@@ -78,31 +78,29 @@ void func_020d65a0(void) {
     func_020ed7b8();
 }
 
-// non-matching: regs: 3 words differ (first +0x84)
 s32 func_020d63d4(void *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+    struct Unk020e2080 *v1;
+    struct Unk02006cb4 *v2;
+    struct Unk02006cb4 *v3;
+    s32 (*v4)();
     s32 v5;
     s32 v6;
 
     func_020d6808(a0);
     func_02096c3c();
     func_02003de8(0xf);
-    for (v1 = *(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_02159e74) + 4); *(s32 *) ((u8 *) v1 + 0xc) == 0;
-         v1 = *(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_02159e74) + 4)) {
+    for (v1 = data_02159e74->mUnk_04; v1->mUnk_0c == 0; v1 = data_02159e74->mUnk_04) {
         func_0200412c();
         func_020d6654();
         func_02003fa4();
-        v2 = *(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_02159e74) + 0xc);
-        GX_LoadOAM((void *) (*(s32 *) ((u8 *) v2 + 4)), 0, *(u16 *) ((u8 *) v2) << 3);
-        v3 = *(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_02159e74) + 0x10);
-        GXS_LoadOAM((void *) (*(s32 *) ((u8 *) v3 + 4)), 0, *(u16 *) ((u8 *) v3) << 3);
+        v2 = data_02159e74->mUnk_0c;
+        GX_LoadOAM(v2->mUnk_04, 0, v2->mUnk_00 << 3);
+        v3 = data_02159e74->mUnk_10;
+        GXS_LoadOAM(v3->mUnk_04, 0, v3->mUnk_00 << 3);
         func_020ed8a0();
-        v4 = *(s32 *) ((u8 *) &data_0214d758 + 0x14);
+        v4 = data_0214d758.mUnk_14;
         if (v4 != 0) {
-            ((s32(*)()) v4)((s32) &data_0214d758);
+            v4(&data_0214d758);
         }
         if (func_0211e120() != 0) {
             func_ov004_0215ac8c();
@@ -111,21 +109,21 @@ s32 func_020d63d4(void *a0) {
         func_02115548();
         NNS_GfdDoVramTransfer();
         func_020422d8();
-        if ((*(u16 *) ((u8 *) *(s32 *) ((u8 *) &data_02159e88) + 4) & 1) != 0) {
+        if ((data_02159e88->mUnk_04 & 1) != 0) {
             func_020db69c();
         }
         func_020ed7b8();
         func_02003eec();
     }
-    v5 = *(s32 *) ((u8 *) v1 + 0x18);
-    if (*(u16 *) ((u8 *) *(s32 *) ((u8 *) &data_02159e7c)) == 0x8003) {
+    v5 = v1->mUnk_18;
+    if (data_02159e7c->mUnk_00 == 0x8003) {
         func_02003c90(0x5a);
         func_0208920c(0x5a);
     } else {
         func_02003c90(0x1e);
         func_0208920c(0x1e);
     }
-    v6 = *(u16 *) ((u8 *) *(s32 *) ((u8 *) &data_02159e7c));
+    v6 = data_02159e7c->mUnk_00;
     switch (v6) {
         case 1:
         case 3:
@@ -134,7 +132,7 @@ s32 func_020d63d4(void *a0) {
             func_0208f250(0, 0x3c);
             break;
     }
-    func_02003aa0((s32(*)())((s32) func_020d6654), (s32(*)())((s32) func_020d65a0));
+    func_02003aa0((s32(*)()) func_020d6654, (s32(*)()) func_020d65a0);
     func_02004170(0xa);
     func_020d73dc();
     return v5;
@@ -337,22 +335,21 @@ void func_020d5e78(s32 a0, s32 a1) {
     } while (v2 < 0x14);
 }
 
-// non-matching: regs: 16 words differ (first +0x10)
 struct Unk020f73ecY *func_020d5df4(s32 a0, s32 a1) {
     struct Unk020f73ecY *v1;
-    s32 v2;
     s16 v3;
-    s32 v4;
     s32 v5;
+    s32 v2;
+    struct Unk020f73ecY *v4;
     s32 v6;
 
     v1 = 0;
     v2 = 0;
     v3 = 0;
-    v4 = *(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_02159e74) + 0x34) + 0x18;
+    v4 = data_02159e74->mUnk_34->mUnk_18;
     v5 = -1;
     do {
-        v6 = *(s16 *) ((u8 *) v4);
+        v6 = v4->mUnk_00;
         if (v6 != 0) {
             if (v5 != v6) {
                 v2 = (s32) v1;
@@ -361,12 +358,12 @@ struct Unk020f73ecY *func_020d5df4(s32 a0, s32 a1) {
                 v2 = (s16) (v2 + 1);
             }
             if (v6 == a0 && a1 == v2) {
-                v1 = (struct Unk020f73ecY *) v4;
+                v1 = v4;
                 break;
             }
         }
         v3++;
-        v4 += 0xa;
+        v4++;
     } while (v3 < 4);
     return v1;
 }

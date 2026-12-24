@@ -77,7 +77,7 @@ void func_020d2d84(void) {
             }
             data_02159e64->mUnk_6c = 1;
             data_02159e64->mUnk_6e = 0;
-            data_02159e64->mUnk_8c = (s32(*)()) func_020d4e8c;
+            data_02159e64->mUnk_8c = func_020d4e8c;
             data_02159e64->mUnk_90 = 0;
             data_02159e64->mUnk_92 = -0xc0;
             func_0208d984();
@@ -87,12 +87,12 @@ void func_020d2d84(void) {
             if (data_02159e64->mUnk_6e >= 0xf) {
                 data_02159e64->mUnk_6c = 2;
                 data_02159e64->mUnk_6e = 0;
-                data_02159e64->mUnk_8c = (s32(*)()) func_020d4cd8;
+                data_02159e64->mUnk_8c = func_020d4cd8;
                 data_02159e64->mUnk_90 = -8;
                 data_02159e64->mUnk_92 = 0;
                 return;
             }
-            data_02159e64->mUnk_8c = (s32(*)()) func_020d4d94;
+            data_02159e64->mUnk_8c = func_020d4d94;
             data_02159e64->mUnk_90 = -(data_02159e64->mUnk_6e * 8) / 15;
             r = data_02134f84.mUnk_18(func_02067ca0(data_02159e64->mUnk_6e << 12, 0xf000));
             data_02159e64->mUnk_92 = ((s32) (((s64) r * 0xc0000 + 0x800) >> 12) >> 12) - 0xc0;
@@ -220,7 +220,7 @@ void func_020d2d84(void) {
             if (data_02159e64->mUnk_a0 == 0) {
                 data_02159e64->mUnk_6c = 8;
                 data_02159e64->mUnk_6e = 0;
-                data_02159e64->mUnk_8c = (s32(*)()) func_020d4b70;
+                data_02159e64->mUnk_8c = func_020d4b70;
                 func_0208d820();
                 return;
             }
@@ -274,7 +274,7 @@ void func_020d2d84(void) {
             }
             data_02159e64->mUnk_6c = 2;
             data_02159e64->mUnk_6e = 0;
-            MIi_CpuCopy16((void *) (data_02159e64->mUnk_18->mUnk_0c + 0x1c0), data_02159e64->mUnk_1c, 0x40);
+            MIi_CpuCopy16(data_02159e64->mUnk_18->mUnk_0c->mUnk_1c0, data_02159e64->mUnk_1c, 0x40);
             q = data_02159e64->mUnk_1c;
             if (data_02159e64->mUnk_74 != 0) {
                 NNS_GfdRegisterNewVramTransferTask(0xf, 0x1c0, q, 0x40);
@@ -287,7 +287,7 @@ void func_020d2d84(void) {
             if (data_02159e64->mUnk_6e >= 0xf) {
                 data_02159e64->mUnk_6c = 0;
                 data_02159e64->mUnk_6e = 0;
-                data_02159e64->mUnk_8c = (s32(*)()) func_020d49c8;
+                data_02159e64->mUnk_8c = func_020d49c8;
                 data_02159e64->mUnk_90 = 0;
                 data_02159e64->mUnk_92 = 0xc0;
                 if (data_02159e64->mUnk_7a == 0xffff) {
@@ -295,7 +295,7 @@ void func_020d2d84(void) {
                 }
                 return;
             }
-            data_02159e64->mUnk_8c = (s32(*)()) func_020d4a88;
+            data_02159e64->mUnk_8c = func_020d4a88;
             data_02159e64->mUnk_90 = -8 - -(data_02159e64->mUnk_6e * 8) / 15;
             r = data_02134f84.mUnk_18(func_02067ca0(data_02159e64->mUnk_6e << 12, 0xf000));
             data_02159e64->mUnk_92 = (s32) (((s64) r * 0xc0000 + 0x800) >> 12) >> 12;
