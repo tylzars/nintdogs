@@ -47,9 +47,9 @@ extern struct Unkov004_0216e3c0B *data_ov004_0216e3c0;
 
 s32 func_ov004_0215a0a0(void);
 s32 func_ov004_0215a0c8(void);
-s32 func_ov004_0215a10c(void);
+void func_ov004_0215a10c(void);
 void func_ov004_0215a140(void);
-s32 func_ov004_0215a174(void);
+void func_ov004_0215a174(void);
 void func_ov004_0215a1a8(void);
 void func_ov004_0215a1d0(void);
 void func_ov004_0215a248(void);

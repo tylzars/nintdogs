@@ -327,16 +327,16 @@ void func_ov004_0215a1a8(void) {
     data_ov004_0216e3c0->mUnk_33cd = 1;
 }
 
-s32 func_ov004_0215a174(void) {
-    return func_02028fd4(func_01ffdb08(data_02159ea8->mUnk_02), 0x51, 1);
+void func_ov004_0215a174(void) {
+    func_02028fd4(func_01ffdb08(data_02159ea8->mUnk_02), 0x51, 1);
 }
 
 void func_ov004_0215a140(void) {
     func_02028fd4(func_01ffdb08(data_02159ea8->mUnk_02), 0x52, 1);
 }
 
-s32 func_ov004_0215a10c(void) {
-    return func_02028fd4(func_01ffdb08(data_02159ea8->mUnk_02), 0x50, 1);
+void func_ov004_0215a10c(void) {
+    func_02028fd4(func_01ffdb08(data_02159ea8->mUnk_02), 0x50, 1);
 }
 
 s32 func_ov004_0215a0c8(void) {

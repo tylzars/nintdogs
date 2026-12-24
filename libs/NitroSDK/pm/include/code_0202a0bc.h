@@ -37,7 +37,7 @@ struct Unk0202a5dcB {
     /* 1e */ s16 mUnk_1e;
 };
 
-s32 func_0202a0bc(void *a0);
+void func_0202a0bc(void *a0);
 s32 func_0202a308(s32 a0);
 s32 func_0202a350(s32 a0);
 s32 func_0202a3a0(struct Unk020138fc *a0, s32 a1);

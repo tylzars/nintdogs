@@ -8,10 +8,44 @@
 #include "code_020135fc.h"
 #include "code_0201ca60.h"
 #include "code_02026bfc.h"
+#include "code_02028490.h"
 #include "code_02029144.h"
 #include "code_020a54c0.h"
 #include "main/code_020dbb00.h"
 #include "registers.h"
+
+static inline void func_0202a0bc_inline(struct Unk02028ca0 *a0, s32 a1, s32 a2) {
+    s16 v1;
+
+    v1 = a0->mUnk_9e8->mUnk_18[a1] + a2;
+    a0->mUnk_d2 = 1;
+    if (v1 < 0) {
+        v1 = 0;
+    }
+    if (v1 > 0x2710) {
+        v1 = 0x2710;
+    }
+    a0->mUnk_9e8->mUnk_18[a1] = v1;
+}
+
+static inline s32 func_0202a0bc_inline2(s32 a0, s32 a1, s32 a2) {
+    if (a0 < a1) {
+        a0 = a1;
+    }
+    if (a0 > a2) {
+        a0 = a2;
+    }
+    return a0;
+}
+
+static inline void func_0202a0bc_inline3(struct Unk02028ca0 *a0, s32 a1, s32 a2) {
+    s32 v1;
+
+    v1 = a0->mUnk_9e8->mUnk_50[a1] + a2;
+    a0->mUnk_d2 = 1;
+    v1 = func_0202a0bc_inline2(v1, a0->mUnk_9e8->mUnk_3c[a1] - 0x1388, a0->mUnk_9e8->mUnk_3c[a1] + 0x1388);
+    a0->mUnk_9e8->mUnk_50[a1] = func_0202a0bc_inline2(v1, 0, 0x2710);
+}
 
 s32 func_0202a5dc(struct Unk0202a5dc *a0) {
     s32 v1;
@@ -122,4 +156,19 @@ s32 func_0202a308(s32 a0) {
     b0.mUnk_08 = v2;
     return func_02009dec((struct Unk0206ab00 *) (&b0), (struct Unk02009dec *) (a0 + 0x1a4),
                          (struct Unk02009decB *) (a0 + 0x18c));
+}
+
+// non-matching: regs, order: asrs r4 at +0x28 and +0x64 vs asrs lr and asrs ip; ldr ip from the pool at +0x54 vs no
+// ldr; add r1, r2, ip and add r2, r2, r3 vs add r1, r2, r3 and add r2, r2, ip
+void func_0202a0bc(void *a0) {
+    struct Unk02028ca0 *v1 = a0;
+
+    v1->mUnk_12a = 0;
+    func_0202a0bc_inline(v1, 5, 0x64);
+    func_0202a0bc_inline(v1, 2, -0x64);
+    func_0202a0bc_inline3(v1, 0, 1);
+    func_0202a0bc_inline3(v1, 1, 1);
+    func_0202a0bc_inline3(v1, 2, -1);
+    func_0202a0bc_inline3(v1, 3, -1);
+    func_0202a0bc_inline3(v1, 4, -1);
 }

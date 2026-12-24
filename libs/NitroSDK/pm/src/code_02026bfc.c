@@ -11,6 +11,8 @@
 #include "code_0201d674.h"
 #include "code_0201fcf8.h"
 #include "code_02027884.h"
+#include "code_02028490.h"
+#include "code_020a6d78.h"
 #include "itcm/code_01ff8058.h"
 #include "main/code_020dbb00.h"
 
@@ -214,6 +216,10 @@ void func_020274b8(struct Unk020274b8 *a0, struct Unk0206ab00 *a1) {
 
 void func_020274a8(struct Unk0200cf88 *a0, struct Unk0215a054 *a1) {
     a0->mUnk_490 = a1->mUnk_00;
+}
+
+void func_0202749c(struct Unk02014188 *a0, s32 a1) {
+    a0->mUnk_89 = a1;
 }
 
 s32 func_02027494(struct Unk02027494 *a0) {
@@ -526,6 +532,33 @@ s32 func_02026d2c(struct Unk020138fc *a0) {
     v2 = data_ov003_02198808[a0->mUnk_8d];
     v3 = a0->mUnk_488;
     return v3 > v2;
+}
+
+// non-matching: regs: mov r2, #2048 at +0x6c vs mov ip, #2048; sub ip, r7, #12288 at +0x74 vs sub r2, r7, #12288
+s32 func_02026c30(struct Unk02027f7c *a0, struct Unk021249c8 *a1) {
+    s32 v1;
+    s32 v2;
+    s32 v3;
+    struct Unk021399dc b0;
+
+    v1 = a1->mUnk_8c.mUnk_0a;
+    if (v1 == 0xe) {
+        return 0;
+    }
+    v2 = 0x708;
+    if (v1 == -1 && a1->mUnk_8c.mUnk_04 == 1) {
+        v3 = data_02159e78->mUnk_0c;
+        b0 = a1->mUnk_bc;
+        if ((s32) (((s64) b0.mUnk_00.mUnk_00.mUnk_00 * b0.mUnk_00.mUnk_00.mUnk_00 + 0x800) >> 12) +
+                (s32) (((s64) b0.mUnk_00.mUnk_00.mUnk_08 * b0.mUnk_00.mUnk_00.mUnk_08 + 0x800) >> 12) >
+            (s32) (((s64) (v3 - 0x3000) * (v3 - 0x3000) + 0x800) >> 12)) {
+            v2 >>= 3;
+        }
+        if (func_020a72bc(a0, a1) == 0) {
+            v2 >>= 2;
+        }
+    }
+    return a0->mUnk_488 > v2 * ((struct Unk020399e8C *) a0->mUnk_9e8)->mUnk_12;
 }
 
 void func_02026c14(struct Unk02025bfc *a0) {

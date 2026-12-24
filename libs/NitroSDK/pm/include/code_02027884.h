@@ -306,7 +306,7 @@ s32 func_02027dd8(struct Unk02025e64 *a0, s32 a1, s32 a2);
 s32 func_02027e3c(struct Unk02027e3c *a0, s32 a1);
 s32 func_02027e54(struct Unk02014188 *a0, s32 a1, s32 a2);
 s32 func_02027eb8(void *a0, s32 a1);
-s32 func_02027ed0(void *a0, s32 a1, s32 a2);
+void func_02027ed0(void *a0, s32 a1, s32 a2);
 s32 func_02027f30(struct Unk02027aac *a0, s32 a1, s32 a2);
 s32 func_02027f68(void *a0, s32 a1);
 s32 func_02027f7c(struct Unk02027f7c *a0, s32 a1, s32 a2);

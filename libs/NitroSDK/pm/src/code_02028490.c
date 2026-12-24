@@ -10,6 +10,10 @@
 #include "code_020135fc.h"
 #include "code_0201ca60.h"
 #include "code_0202cde8.h"
+#include "code_0202dabc.h"
+#include "code_0203574c.h"
+#include "code_02038ce8.h"
+#include "ov003/code_0218a244.h"
 #include "code_020a54c0.h"
 #include "fixed_arctangent.h"
 #include "itcm/code_01ff8058.h"
@@ -55,6 +59,15 @@ void func_02029008(struct Unk02027f7c *a0, s32 a1, s32 a2) {
     a0->mUnk_112 = 0;
     a0->mUnk_f0 = a1;
     a0->mUnk_a5 = a2;
+}
+
+void func_02028fd4(void *a0, s32 a1, s32 a2) {
+    struct Unk02028ca0 *v1 = a0;
+
+    v1->mUnk_a8 = 0;
+    v1->mUnk_112 = 0;
+    v1->mUnk_f0 = a1;
+    v1->mUnk_a5 = a2;
 }
 
 // non-matching: size: 8 bytes smaller (0x108 vs 0x110); 12 words differ (first +0x44)
@@ -202,6 +215,123 @@ s32 func_02028af4(struct Unk02028af4 *a0, s32 a1) {
             a0->mUnk_a3 = 0;
             return 0;
     }
+}
+
+static inline u16 func_02028714_inline(u32 a0) {
+    struct Unk0214da84 *v1 = data_0214da84;
+    s32 v2 = v1->mUnk_00 * 0x10dcd + 1;
+
+    v1->mUnk_00 = v2;
+    return (u16) (((u16) v2 * a0) >> 16);
+}
+
+static inline void func_02028714_inline2(struct Unk02039948Y *a0, s32 a1) {
+    a0->mUnk_6c = a1;
+}
+
+static inline void func_02028714_inline3(struct Unk02028ca0 *a0, s32 a1) {
+    s32 v2;
+    s32 v1;
+
+    v1 = a0->mUnk_88;
+    v2 = 1;
+    if (v1 != func_020a5d54() && v1 != data_0214da84->mUnk_07) {
+        v2 = 0;
+    }
+    if (v2 != 0) {
+        switch (a1) {
+            default:
+                func_020a5a1c(5, (struct Unk020b89fc *) v1);
+                break;
+            case 1:
+                if (a0->mUnk_f2 == 0x1c) {
+                    func_020a5a1c(0xb, (struct Unk020b89fc *) v1);
+                } else {
+                    func_020a5a1c(7, (struct Unk020b89fc *) v1);
+                }
+                break;
+            case 2:
+                func_020a5a1c(9, (struct Unk020b89fc *) v1);
+                break;
+            case 4:
+            case 5:
+            case 6:
+            case 7:
+            case 8:
+                func_020a5a1c(0xd, (struct Unk020b89fc *) v1);
+                break;
+        }
+        if (a0->mUnk_88 == data_0214da84->mUnk_07) {
+            func_02028714_inline2(&((struct Unk02039948W *) func_020a5fcc())->mUnk_88, 1);
+        } else {
+            func_02028714_inline2(&((struct Unk02039948W *) func_020a5fcc())->mUnk_88, 0);
+        }
+    }
+}
+
+static inline void func_02028714_inline4(struct Unk02028ca0 *a0) {
+    a0->mUnk_b4 = 1;
+    a0->mUnk_a8 = 0;
+    a0->mUnk_112 = 0;
+    a0->mUnk_f0 = 0x6f;
+    a0->mUnk_a5 = 0;
+    a0->mUnk_a3 = 0;
+}
+
+s32 func_02028714(void *a0, s32 a1, s32 a2) {
+    struct Unk02028ca0 *v1 = a0;
+
+    if (v1->mUnk_112 != 0) {
+        return 0;
+    }
+    if (v1->mUnk_a8 != 0) {
+        if (a1 == 0xf) {
+            return 1;
+        }
+        if (v1->mUnk_8b == 5 && v1->mUnk_f0 == -1) {
+            switch (v1->mUnk_8e) {
+                case 3:
+                    if (func_02028714_inline(5) == 0) {
+                        func_02028714_inline4(v1);
+                        return 0;
+                    }
+                    break;
+                case 1:
+                    if (func_02028714_inline(2) != 0) {
+                        func_02028714_inline4(v1);
+                        return 0;
+                    }
+                case 4:
+                    if (func_02028714_inline(5) != 0) {
+                        func_02028714_inline4(v1);
+                        return 0;
+                    }
+                    break;
+            }
+        }
+        if (data_02159e7c->mUnk_00 != 0xc) {
+            v1->mUnk_142 = v1->mUnk_140;
+            v1->mUnk_146 = v1->mUnk_144;
+            v1->mUnk_140 = v1->mUnk_13e;
+            if (data_02159e7c->mUnk_00 == 3) {
+                v1->mUnk_144 = 0x14;
+            } else {
+                v1->mUnk_144 = ((s16 *) data_02139a90)[v1->mUnk_9e8->mUnk_12 - 1];
+            }
+            v1->mUnk_13e = -1;
+        }
+        v1->mUnk_13e = 0xa;
+        func_ov003_0218a5a4(a0, a1);
+        if (v1->mUnk_f0 == 4) {
+            func_02028714_inline3(v1, ((s32 *) &data_02139dd0)[a1]);
+        }
+        v1->mUnk_a8 = 0;
+        return 1;
+    }
+    if (a2 == 0) {
+        return 0;
+    }
+    return func_02028af4((struct Unk02028af4 *) v1, (s16) a1);
 }
 
 // non-matching: pool, regs, order: 56 words differ (first +0x2c)

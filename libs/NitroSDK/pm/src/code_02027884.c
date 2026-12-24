@@ -10,6 +10,7 @@
 #include "code_02067c84.h"
 #include "code_02067ef8.h"
 #include "code_020681f8.h"
+#include "code_02028490.h"
 #include "itcm/code_01ff8058.h"
 #include "main/code_020ce6d0.h"
 #include "ov004/code_0216c0c4.h"
@@ -275,6 +276,23 @@ s32 func_02027f30(struct Unk02027aac *a0, s32 a1, s32 a2) {
     a = a0->mUnk_9e8;
     *(u16 *) ((u8 *) a + ((s16) a1 << 1) + 0x18) = a2;
     return a + ((s16) a1 << 1);
+}
+
+// non-matching: regs, order: ldr r3 before lsl lr at +0x8 vs ldr ip before lsl r3; asr r2, lr, #15 at +0x28 and add r0,
+// r0, r2 at +0x48 vs lsl r0, r1, #16 at +0x44 and add r0, r2, r0, asr #15
+void func_02027ed0(void *a0, s32 a1, s32 a2) {
+    struct Unk02028ca0 *v1 = a0;
+    s16 v2;
+
+    v2 = *(s16 *) ((u8 *) v1->mUnk_9e8->mUnk_18 + ((a1 << 16) >> 15)) + a2;
+    v1->mUnk_d2 = 1;
+    if (v2 < 0) {
+        v2 = 0;
+    }
+    if (v2 > 0x2710) {
+        v2 = 0x2710;
+    }
+    *(s16 *) ((u8 *) v1->mUnk_9e8->mUnk_18 + ((a1 << 16) >> 15)) = v2;
 }
 
 s32 func_02027eb8(void *a0, s32 a1) {
