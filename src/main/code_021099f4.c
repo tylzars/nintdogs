@@ -178,11 +178,11 @@ struct Unk02145f98B data_021475f4 = {0,
                                      (s32(*)()) func_02109a24,
                                      (s32(*)()) func_021099f4};
 
-void func_02109b48(struct Unk02109b48 *a0) {
+void func_02109b48(struct Unk02109b68 *a0) {
     a0->mUnk_28 = 0;
 }
 
-void func_02109a74(struct Unk02109a74 *a0) {
+void func_02109a74(struct Unk02109b68 *a0) {
     s32 v1;
     s32 v2;
 
@@ -235,11 +235,11 @@ void func_02109a30(void) {
     func_020edc34();
 }
 
-void func_02109a24(struct Unk02109a24 *a0) {
+void func_02109a24(struct Unk02109b68 *a0) {
     a0->mUnk_28 = 0;
 }
 
-void func_021099f4(struct Unk021099f4Z *a0) {
+void func_021099f4(struct Unk02109b68 *a0) {
     a0->mUnk_28 = a0->mUnk_28 + 1;
     if (a0->mUnk_28 > 0) {
         data_02159eb4->mUnk_4868 = 1;

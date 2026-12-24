@@ -107,13 +107,13 @@ void func_02108a60(void) {}
 
 void func_02108a5c(void) {}
 
-void func_02108a50(struct Unk02108a50 *a0) {
+void func_02108a50(struct Unk02108a98 *a0) {
     a0->mUnk_04 = 0;
 }
 
-void func_02108984(struct Unk02108984 *a0, s32 a1) {
+void func_02108984(struct Unk02108a98 *a0, s32 a1) {
     s32 v1;
-    struct Unk02108984B *v2;
+    struct Unk02108a98B *v2;
     u32 v4;
 
     v1 = 0;

@@ -1,5 +1,6 @@
 #include "main/code_0211b514.h"
 #include "main/code_0211ae24.h"
+#include "main/code_0211b6c8.h"
 #include "code_02002e40.h"
 #include "code_02005e68.h"
 #include "code_020033f8.h"
@@ -50,7 +51,7 @@ static inline void func_0211b548_inline(s32 a0, s32 a1) {
     reg_G2S_DB_BG1OFS = (a0 & 0x1ff) | (0x1ff0000 & (a1 << 0x10));
 }
 
-void func_0211b548(struct Unk0211b548 *a0) {
+void func_0211b548(struct Unk0211bed4V *a0) {
     s32 v1;
     s32 v2;
     s32 v3;

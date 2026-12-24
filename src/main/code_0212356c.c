@@ -281,7 +281,7 @@ static inline void func_021235a0_inline(s32 a0, s32 a1) {
     reg_G2S_DB_BG1OFS = (a0 & 0x1ff) | (0x1ff0000 & (a1 << 0x10));
 }
 
-void func_021235a0(struct Unk021235a0 *a0) {
+void func_021235a0(struct Unk0212375c *a0) {
     s32 v1;
     s32 v2;
     s32 v3;

@@ -7,7 +7,6 @@
 
 struct Unk0211ae3c;
 struct Unk0211ae3cB;
-struct Unk0211b548;
 struct Unk02145f98B;
 
 struct Unk0211ae3cB {
@@ -27,15 +26,6 @@ struct Unk0211ae3c {
     /* 014c */ s32 mUnk_14c;
     /* 0150 */ u8 pad_150[0x1b40];
     /* 1c90 */ s32 mUnk_1c90;
-};
-
-struct Unk0211b548 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 pad_04[0x8];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ u8 pad_14[0x8];
-    /* 1c */ s32 mUnk_1c;
 };
 
 extern struct Unk02145f98B data_0214b324;

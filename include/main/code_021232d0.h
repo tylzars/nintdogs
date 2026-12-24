@@ -8,17 +8,8 @@
 struct Unk02085ce8;
 struct Unk02107b64;
 struct Unk021229f8;
-struct Unk021235a0;
 struct Unk0212375c;
 struct Unk0212375cZ;
-
-struct Unk021235a0 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 pad_04[0x30];
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ s32 mUnk_3c;
-};
 
 struct Unk0212375cZ {
     /* 0 */ s32 mUnk_00;

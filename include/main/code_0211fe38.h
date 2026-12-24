@@ -33,7 +33,7 @@ struct Unk0211ffc0Y {
     /* 0010 */ s32 mUnk_10;
     /* 0014 */ struct Unk0211ffc0Z mUnk_14[8];
     /* 0034 */ struct Unk02107b64 mUnk_34;
-    /* 0070 */ u8 mUnk_70;
+    /* 0070 */ s8 mUnk_70;
     /* 0071 */ u8 pad_71[0x3];
     /* 0074 */ struct Unk0211ffc0V mUnk_74;
     /* 00d0 */ struct Unk02123cfc_108 mUnk_d0[8];

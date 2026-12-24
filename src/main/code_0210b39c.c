@@ -702,7 +702,7 @@ void func_0210b7f8(struct Unk0210b39c *a0, MtxFx33 *a1) {
     }
 }
 
-void func_0210b580(struct Unk0210b39cB *a0, MtxFx43 *a1) {
+void func_0210b580(struct Unk0210b39c *a0, MtxFx43 *a1) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -781,7 +781,7 @@ void func_0210b580(struct Unk0210b39cB *a0, MtxFx43 *a1) {
     a1->mRows[3].z = 0;
 }
 
-void func_0210b39c(struct Unk0210b39c *a0, struct Unk0210b39c *a1, struct Unk0210b39cB *a2, s32 a3) {
+void func_0210b39c(struct Unk0210b39c *a0, struct Unk0210b39c *a1, struct Unk0210b39c *a2, s32 a3) {
     s32 v1;
     s32 v2;
     s32 v3;

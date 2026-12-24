@@ -9,10 +9,12 @@ struct Unk02145f98B;
 struct Unk0212166c {
     /* 0000 */ s32 mUnk_00;
     /* 0004 */ s32 mUnk_04;
-    /* 0008 */ u8 pad_08[0x40];
+    /* 0008 */ s32 mUnk_08;
+    /* 000c */ u8 pad_0c[0x3c];
     /* 0048 */ s32 mUnk_48;
     /* 004c */ u8 pad_4c[0x1cbc];
     /* 1d08 */ s32 mUnk_1d08;
+    /* 1d0c */ s32 mUnk_1d0c;
 };
 
 extern const u8 data_021319f8[];

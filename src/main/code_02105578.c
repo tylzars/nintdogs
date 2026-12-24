@@ -90,7 +90,7 @@ void func_021055c8(struct Unk02106454X *a0) {
     func_020f96c0();
 }
 
-void func_02105578(s32 *a0) {
+void func_02105578(struct Unk02106454X *a0) {
     struct Unk0215a028 *v1;
     s32 v2;
     s32 v3;
@@ -101,9 +101,9 @@ void func_02105578(s32 *a0) {
         v1->mUnk_4868 = 1;
         return;
     }
-    v3 = *a0;
+    v3 = a0->mUnk_00;
     if (v3 < 0x10) {
-        *a0 = v3 + 1;
+        a0->mUnk_00 = v3 + 1;
     } else {
         v1->mUnk_4868 = 1;
     }

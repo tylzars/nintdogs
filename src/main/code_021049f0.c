@@ -96,7 +96,7 @@ void func_02105214(struct Unk02105214 *a0) {
     a0->mUnk_0c = 0xa;
 }
 
-void func_02105160(struct Unk02105160 *a0) {
+void func_02105160(struct Unk02105214 *a0) {
     s32 v1;
     struct Unk0215a028 *v2;
     s32 v3;
@@ -228,7 +228,7 @@ void func_02104de0(struct Unk02104de0 *a0) {
     a0->mUnk_04 = 1;
 }
 
-void func_02104c8c(struct Unk02104c8c *a0) {
+void func_02104c8c(struct Unk02104de0 *a0) {
     s32 v1;
     struct Unk0210759c *v2;
     struct Unk020fc3f4 *v3;

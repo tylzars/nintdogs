@@ -1,4 +1,5 @@
 #include "main/code_02108e44.h"
+#include "main/code_02108e70.h"
 #include "main/code_021081f0.h"
 #include "main/code_02108cbc.h"
 #include "main/code_02108968.h"
@@ -42,9 +43,9 @@
 #include "main/code_02107b64.h"
 #include "screen_data_unpack.h"
 
-void func_02108e44(s32 *a0) {
-    *a0 = *a0 + 1;
-    if (*a0 >= 0x10) {
+void func_02108e44(struct Unk021091d4 *a0) {
+    a0->mUnk_00 = a0->mUnk_00 + 1;
+    if (a0->mUnk_00 >= 0x10) {
         data_0215a008->mUnk_19c = 1;
     }
 }

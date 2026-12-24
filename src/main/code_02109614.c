@@ -74,11 +74,11 @@ void func_021098ac(struct Unk021098acZ *a0) {
 
 void func_021098a8(void) {}
 
-void func_0210989c(struct Unk0210989c *a0) {
+void func_0210989c(struct Unk021098acZ *a0) {
     a0->mUnk_04 = 0;
 }
 
-void func_0210969c(struct Unk0210969cZ *a0) {
+void func_0210969c(struct Unk021098acZ *a0) {
     s16 v1;
     s16 v2;
 

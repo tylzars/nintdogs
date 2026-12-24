@@ -158,7 +158,7 @@ void func_0211bed0(void) {}
 
 void func_0211becc(void) {}
 
-void func_0211b6c8(struct Unk0211b6c8Y *a0) {
+void func_0211b6c8(struct Unk0211bed4V *a0) {
     s32 v1;
     s32 v3;
     s32 v4;
@@ -242,16 +242,16 @@ void func_0211b6c8(struct Unk0211b6c8Y *a0) {
             if (v4 != -1) {
                 switch (v4) {
                     case 0:
-                        v6 = a0->mUnk_95;
+                        v6 = a0->mUnk_6c.mUnk_29;
                         break;
                     case 3:
-                        v6 = a0->mUnk_94;
+                        v6 = a0->mUnk_6c.mUnk_28;
                         break;
                     case 1:
-                        v6 = a0->mUnk_90 - 1;
+                        v6 = a0->mUnk_6c.mUnk_24 - 1;
                         break;
                     case 2:
-                        v6 = a0->mUnk_92;
+                        v6 = a0->mUnk_6c.mUnk_26;
                         break;
                 }
                 v6 += v5;
@@ -263,17 +263,17 @@ void func_0211b6c8(struct Unk0211b6c8Y *a0) {
                 }
                 switch (v4) {
                     case 0:
-                        a0->mUnk_95 = v6;
+                        a0->mUnk_6c.mUnk_29 = v6;
                         break;
                     case 3:
-                        a0->mUnk_94 = v6;
+                        a0->mUnk_6c.mUnk_28 = v6;
                         break;
                     case 1:
-                        a0->mUnk_90 = v6 + 1;
-                        func_02096e4c(a0->mUnk_90);
+                        a0->mUnk_6c.mUnk_24 = v6 + 1;
+                        func_02096e4c(a0->mUnk_6c.mUnk_24);
                         break;
                     case 2:
-                        a0->mUnk_92 = v6;
+                        a0->mUnk_6c.mUnk_26 = v6;
                         if (v6 == 0) {
                             func_020f9910();
                         } else {
@@ -318,7 +318,8 @@ void func_0211b6c8(struct Unk0211b6c8Y *a0) {
         case 4:
             if (a0->mUnk_2a != -1) {
                 if (func_02107d0c(&a0->mUnk_2c) != 0) {
-                    if (a0->mUnk_2a == 0 && a0->mUnk_e8 == 0 && (u32) ((s8) (a0->mUnk_94 - 1) & 0xff) <= 1) {
+                    if (a0->mUnk_2a == 0 && a0->mUnk_c0.mUnk_28 == 0 &&
+                        (u32) ((s8) (a0->mUnk_6c.mUnk_28 - 1) & 0xff) <= 1) {
                         if (func_020c8d30() != 0 && func_020c0ab8() != 0) {
                             func_020d2c64(0xb, 0x30a2, 0, 0, 0);
                             a0->mUnk_04 = 5;
@@ -327,7 +328,8 @@ void func_0211b6c8(struct Unk0211b6c8Y *a0) {
                             a0->mUnk_04 = 6;
                         }
                     } else {
-                        if ((a0->mUnk_2a == 0 && a0->mUnk_94 == 0) || (a0->mUnk_2a == 1 && a0->mUnk_e8 == 0)) {
+                        if ((a0->mUnk_2a == 0 && a0->mUnk_6c.mUnk_28 == 0) ||
+                            (a0->mUnk_2a == 1 && a0->mUnk_c0.mUnk_28 == 0)) {
                             func_020c0aec();
                             data_02159e10.mUnk_02 = 0;
                         }
@@ -342,7 +344,7 @@ void func_0211b6c8(struct Unk0211b6c8Y *a0) {
         case 5:
             if (data_02159e64->mUnk_a4 != 0) {
                 if (data_02159e64->mUnk_9a != 0) {
-                    a0->mUnk_94 = 0;
+                    a0->mUnk_6c.mUnk_28 = 0;
                 } else {
                     func_020c0b00();
                     data_02159e10.mUnk_02 = 1;
@@ -354,7 +356,7 @@ void func_0211b6c8(struct Unk0211b6c8Y *a0) {
         case 6:
             if (data_02159e64->mUnk_a4 != 0) {
                 a0->mUnk_04 = 7;
-                a0->mUnk_94 = 0;
+                a0->mUnk_6c.mUnk_28 = 0;
                 func_0208ff8c(0x3d);
             }
             break;
@@ -387,8 +389,8 @@ void func_0211b6c8(struct Unk0211b6c8Y *a0) {
             if (v10 != 0) {
                 *k = -1;
                 if (a0->mUnk_2a == 0) {
-                    func_020cef98(a0->mUnk_6c);
-                    if (a0->mUnk_95 == 0) {
+                    func_020cef98(&a0->mUnk_6c);
+                    if (a0->mUnk_6c.mUnk_29 == 0) {
                         data_02159e68->mUnk_00 &= ~1;
                     } else {
                         data_02159e68->mUnk_00 |= 1;
@@ -396,7 +398,7 @@ void func_0211b6c8(struct Unk0211b6c8Y *a0) {
                     }
                 }
                 if (a0->mUnk_2a == 1) {
-                    if (a0->mUnk_e6 == 0) {
+                    if (a0->mUnk_c0.mUnk_26 == 0) {
                         func_020f9910();
                     } else {
                         func_020f9980();

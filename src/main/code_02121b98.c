@@ -1,4 +1,5 @@
 #include "main/code_02121b98.h"
+#include "main/code_02121e38.h"
 #include "code_02002e40.h"
 #include "code_02005e68.h"
 #include "code_020033f8.h"
@@ -21,7 +22,7 @@ void func_02121e34(void) {}
 
 void func_02121e30(void) {}
 
-void func_02121b98(struct Unk02121b98 *a0) {
+void func_02121b98(struct Unk02121e38Z *a0) {
     s32 v1;
     struct Unk0215a028 *v2;
     s32 v4;
@@ -31,7 +32,7 @@ void func_02121b98(struct Unk02121b98 *a0) {
     s32 *v7;
 
     a0->mUnk_00 = a0->mUnk_04;
-    v7 = &a0->mUnk_1d00;
+    v7 = &a0->mUnk_1d00.mUnk_00;
     v1 = a0->mUnk_00;
     switch (v1) {
         case 0:

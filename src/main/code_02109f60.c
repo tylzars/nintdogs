@@ -79,7 +79,7 @@ void func_0210a3d0(struct Unk0210a3d0 *a0) {
     a0->mUnk_04 = 1;
 }
 
-void func_0210a23c(struct Unk0210a23c *a0) {
+void func_0210a23c(struct Unk0210a3d0 *a0) {
     s32 v1;
     struct Unk0210759c *v2;
     struct Unk020fc3f4 *v3;

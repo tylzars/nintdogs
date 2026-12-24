@@ -68,7 +68,7 @@ const u8 data_02131a18[4] = {0, 1, 2, 0};
 const u8 data_02131a24[4][2] = {{6, 7}, {0xb, 0xc}, {0x10, 0x11}, {0, 0}};
 const u8 data_02131a2c[4][3] = {{3, 4, 5}, {8, 9, 0xa}, {0xd, 0xe, 0xf}, {0, 0, 0}};
 
-void func_0212172c(struct Unk02120a10 *a0) {
+void func_0212172c(struct Unk0212166c *a0) {
     struct Unk020cf098 *v1;
     NNSG2dBinaryFileHeader *v2;
     void *v3;

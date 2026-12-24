@@ -8,7 +8,6 @@
 struct Unk0206ab00;
 struct Unk021249c8;
 struct Unk0210b39c;
-struct Unk0210b39cB;
 struct Unk0210b9e8X;
 struct Unk0210c360B;
 struct Unk0210c360D;
@@ -47,8 +46,8 @@ struct Unk0210c360B {
     /* ac */ void *mUnk_ac;
 };
 
-void func_0210b39c(struct Unk0210b39c *a0, struct Unk0210b39c *a1, struct Unk0210b39cB *a2, s32 a3);
-void func_0210b580(struct Unk0210b39cB *a0, MtxFx43 *a1);
+void func_0210b39c(struct Unk0210b39c *a0, struct Unk0210b39c *a1, struct Unk0210b39c *a2, s32 a3);
+void func_0210b580(struct Unk0210b39c *a0, MtxFx43 *a1);
 void func_0210b7f8(struct Unk0210b39c *a0, MtxFx33 *a1);
 s32 func_0210b9e0(void);
 void func_0210b9e8(struct Unk021249c8 *a0);

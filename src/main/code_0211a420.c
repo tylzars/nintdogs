@@ -1,5 +1,6 @@
 #include "main/code_0211a420.h"
 #include "main/code_0211a140.h"
+#include "main/code_0211ae24.h"
 #include "code_02002e40.h"
 #include "code_02005e68.h"
 #include "code_020033f8.h"
@@ -58,7 +59,7 @@ void func_0211ad94(void) {
 
 void func_0211ad90(void) {}
 
-void func_0211ad1c(struct Unk0211ad1c *a0) {
+void func_0211ad1c(struct Unk0211ae3c *a0) {
     if (a0->mUnk_1c90 == -1) {
         if (!func_02003a34()) {
             return;

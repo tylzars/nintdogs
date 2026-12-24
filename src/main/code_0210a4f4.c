@@ -96,7 +96,7 @@ void func_0210b1a0(void) {}
 
 void func_0210b19c(void) {}
 
-void func_0210af98(struct Unk0210af98 *a0) {
+void func_0210af98(struct Unk0210b1a4 *a0) {
     u16 v3;
     s32 v4;
     u16 v5;
@@ -181,21 +181,21 @@ void func_0210af90(void) {}
 
 void func_0210af8c(void) {}
 
-void func_0210af54(s32 *a0) {
-    *a0 = *a0 + 1;
-    if (*a0 <= 0x14) {
+void func_0210af54(struct Unk0210b1a4 *a0) {
+    a0->mUnk_00 = a0->mUnk_00 + 1;
+    if (a0->mUnk_00 <= 0x14) {
         return;
     }
     func_020edc34();
 }
 
-void func_0210af48(s32 *a0) {
-    *a0 = 0;
+void func_0210af48(struct Unk0210b1a4 *a0) {
+    a0->mUnk_00 = 0;
 }
 
-void func_0210af18(s32 *a0) {
-    *a0 = *a0 + 1;
-    if (*a0 > 0x14) {
+void func_0210af18(struct Unk0210b1a4 *a0) {
+    a0->mUnk_00 = a0->mUnk_00 + 1;
+    if (a0->mUnk_00 > 0x14) {
         data_02159eb4->mUnk_4868 = 1;
     }
 }

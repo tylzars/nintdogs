@@ -41,8 +41,8 @@
 #include "main/code_02108968.h"
 #include "main/code_02108470.h"
 
-void func_02107558(s32 *a0) {
-    *a0 = 0;
+void func_02107558(struct Unk021076a4 *a0) {
+    a0->mUnk_00 = 0;
     if (data_02159eb4->mUnk_a8 != 3) {
         return;
     }
@@ -55,28 +55,28 @@ void func_02107550(void) {}
 
 void func_0210754c(void) {}
 
-void func_02107540(s32 *a0) {
-    *a0 = 0;
+void func_02107540(struct Unk021076a4 *a0) {
+    a0->mUnk_00 = 0;
 }
 
-void func_02107500(s32 *a0) {
-    if (*a0 == 1) {
+void func_02107500(struct Unk021076a4 *a0) {
+    if (a0->mUnk_00 == 1) {
         func_0210717c();
     }
-    *a0 = *a0 + 1;
-    if (*a0 <= 0xa) {
+    a0->mUnk_00 = a0->mUnk_00 + 1;
+    if (a0->mUnk_00 <= 0xa) {
         return;
     }
     func_020edc34();
 }
 
-void func_021074f4(s32 *a0) {
-    *a0 = 0;
+void func_021074f4(struct Unk021076a4 *a0) {
+    a0->mUnk_00 = 0;
 }
 
-void func_021074c4(s32 *a0) {
-    *a0 = *a0 + 1;
-    if (*a0 > 0xa) {
+void func_021074c4(struct Unk021076a4 *a0) {
+    a0->mUnk_00 = a0->mUnk_00 + 1;
+    if (a0->mUnk_00 > 0xa) {
         data_02159eb4->mUnk_4868 = 1;
     }
 }

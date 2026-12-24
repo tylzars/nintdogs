@@ -9,7 +9,7 @@
 #include "code_020c4038.h"
 #include "code_020c4be4.h"
 
-struct Unk0211ad1c;
+struct Unk0211ae3c;
 struct Unk0215a07c;
 struct Unk0207d42cB;
 struct Unk02159e2c;
@@ -17,7 +17,7 @@ struct Unk0211a4d0V;
 void func_0211ade8(void);
 void func_0211ad94(void);
 void func_0211ad90(void);
-void func_0211ad1c(struct Unk0211ad1c *a0);
+void func_0211ad1c(struct Unk0211ae3c *a0);
 s32 func_0211ad00(void);
 struct Unk0215a07c *func_0211ac68(struct Unk0207d42cB **a0, struct Unk02159e2c *a1);
 struct Unk0215a07c **func_0211ac34(void);

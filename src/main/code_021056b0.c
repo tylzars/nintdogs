@@ -8,13 +8,13 @@
 #include "code_0200658c.h"
 #include "code_02007de4.h"
 #include "code_020142a4.h"
-#include "main/code_020208f4.h"
 #include "code_0209b160.h"
 #include "code_0209b8b4.h"
 #include "code_020a54c0.h"
 #include "code_020a5ee4.h"
 #include "itcm/code_01ffab98.h"
 #include "code_0209d0ac.h"
+#include "main/code_020208f4.h"
 #include "main/code_020cfe78.h"
 #include "main/code_020ece5c.h"
 #include "main/code_020ed274.h"
@@ -69,8 +69,8 @@ void func_0210625c(struct Unk02106454X *a0) {
     }
 }
 
-void func_02106218(s32 *a0) {
-    *a0 = 0;
+void func_02106218(struct Unk02106454X *a0) {
+    a0->mUnk_00 = 0;
     if (data_02159eb4->mUnk_a8 != 3) {
         return;
     }
@@ -300,7 +300,7 @@ void func_0210581c(struct Unk02106454X *a0) {
     s32 v6;
     void *v7;
     u16 v8;
-    struct Unk0210581cY *v9;
+    struct Unk020c7c48W *v9;
 
     a0->mUnk_00 = 0;
     a0->mUnk_2f4 = 0;

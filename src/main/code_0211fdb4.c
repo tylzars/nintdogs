@@ -1,4 +1,5 @@
 #include "main/code_0211fdb4.h"
+#include "main/code_0211fe38.h"
 #include "main/code_0211fa88.h"
 #include "code_02002e40.h"
 #include "code_02005e68.h"
@@ -33,9 +34,9 @@ void func_0211fdf8(void) {
 
 void func_0211fdf4(void) {}
 
-void func_0211fdb4(struct Unk0211fdb4 *a0) {
+void func_0211fdb4(struct Unk0211ffc0Y *a0) {
     if (a0->mUnk_70 == 0) {
-        func_020cf134(a0->mUnk_74);
+        func_020cf134(&a0->mUnk_74);
     }
     data_02159eb4->mUnk_4868 = 1;
 }
