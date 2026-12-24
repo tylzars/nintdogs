@@ -13,7 +13,6 @@ data_ov009_0215ad20 kind:data(any) addr:0x0215ad20
 data_ov009_0215ad2c kind:data(any) addr:0x0215ad2c
 data_ov009_0215ad3c kind:data(any) addr:0x0215ad3c
 data_ov009_0215ad4c kind:data(any) addr:0x0215ad4c
-data_ov009_0215ad5c kind:data(any) addr:0x0215ad5c ambiguous
 data_ov009_0215ad60 kind:data(any) addr:0x0215ad60
 data_ov009_0215ad70 kind:data(any) addr:0x0215ad70
 data_ov009_0215ad80 kind:bss addr:0x0215ad80

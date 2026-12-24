@@ -9,5 +9,3 @@ func_ov020_0215a4a8 kind:function(arm,size=0x114) addr:0x0215a4a8
 func_ov020_0215a5bc kind:function(arm,size=0x4) addr:0x0215a5bc
 data_ov020_0215a5e0 kind:data(any) addr:0x0215a5e0
 data_ov020_0215a600 kind:bss addr:0x0215a600
-data_ov020_0215a60c kind:bss addr:0x0215a60c ambiguous
-data_ov020_0215a618 kind:bss addr:0x0215a618 ambiguous

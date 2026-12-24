@@ -18,4 +18,3 @@ data_ov022_0215a778 kind:data(any) addr:0x0215a778
 data_ov022_0215a790 kind:data(any) addr:0x0215a790
 data_ov022_0215a7a8 kind:data(any) addr:0x0215a7a8
 data_ov022_0215a7c0 kind:bss addr:0x0215a7c0
-data_ov022_0215a7d4 kind:bss addr:0x0215a7d4 ambiguous
