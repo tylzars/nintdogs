@@ -3471,7 +3471,7 @@ void func_ov003_0218fc44(struct DogObject *a0) {
     func_0203e5e8(a0, 0x414);
 }
 
-static inline s32 func_ov003_0218f8c0_inline3(struct DogObject *a0) {
+static inline s32 func_ov003_0218e274_inline3(struct DogObject *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -3517,7 +3517,7 @@ void func_ov003_0218f8c0(struct DogObject *a0) {
     Vec3 b28;
 
     if (func_020361ac(a0) != 0) {
-        if (data_02159e94->mUnk_88 > -0xa && func_ov003_0218f8c0_inline3(a0) != 0) {
+        if (data_02159e94->mUnk_88 > -0xa && func_ov003_0218e274_inline3(a0) != 0) {
             a0->mStep = 0;
         } else {
             a0->mStep = a0->mStep + 1;
@@ -3939,17 +3939,6 @@ static inline s32 func_ov003_0218e274_inline2(struct DogObject *a0, struct ItemO
         return 1;
     }
     return 0;
-}
-
-static inline s32 func_ov003_0218e274_inline3(struct DogObject *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-
-    v1 = func_02028120(a0);
-    v2 = func_02028120(a0);
-    v3 = MUL_FIXED12_ROUNDED(v2, v1);
-    return func_020dc448(data_0214da80, &a0->mUnk_378, ((s64) v3 * 0x1004 + 0x800) >> 12);
 }
 
 void func_ov003_0218e274(struct DogObject *a0, const s16 *a1, s32 a2) {

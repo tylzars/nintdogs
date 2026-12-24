@@ -3130,7 +3130,7 @@ static inline s32 func_0200b890_inline(s32 a0, s32 a1) {
     return MUL_FIXED12_ROUNDED(a0, a1);
 }
 
-static inline s32 func_0200b890_inline2(s32 a0, s32 a1, s32 a2, s32 a3) {
+static inline s32 func_0200b634_inline2(s32 a0, s32 a1, s32 a2, s32 a3) {
     return a3 == 0 ? a0 + a1 + a2 : FX_Div(a0 + a1 + a2, a3);
 }
 
@@ -3158,7 +3158,7 @@ s32 func_0200b890(void *a0, void *a1, void *a2) {
     v8 = func_0200b890_inline(v4, b0->x - v1);
     v13 = func_0200b890_inline(v5, b0->y - v2);
     v9 = func_0200b890_inline(v4, v4) + func_0200b890_inline(v5, v5) + func_0200b890_inline(v6, v6);
-    v15 = func_0200b890_inline2(v8, v13, v14, v9);
+    v15 = func_0200b634_inline2(v8, v13, v14, v9);
     v10 = v1 + (s32) ((v4 * v15 + 0x800) >> 12) - b0->x;
     v11 = v2 + MUL_FIXED12_ROUNDED(v5, v15) - b0->y;
     v12 = v3 + (s32) ((v6 * v15 + 0x800) >> 12) - b0->z;
@@ -3172,10 +3172,6 @@ static inline s32 func_0200b634_inline3(s32 a0, s32 a1) {
 static inline s32 func_0200b634_inline(const Vec3 *a0, const Vec3 *a1, const Vec3 *a2) {
     return MUL_FIXED12_ROUNDED_S64(a0->x, a2->x - a1->x) + MUL_FIXED12_ROUNDED_S64(a0->y, a2->y - a1->y) +
            MUL_FIXED12_ROUNDED_S64(a0->z, a2->z - a1->z);
-}
-
-static inline s32 func_0200b634_inline2(s32 a0, s32 a1, s32 a2, s32 a3) {
-    return a3 == 0 ? a0 + a1 + a2 : FX_Div(a0 + a1 + a2, a3);
 }
 
 void func_0200b634(void *a0, const void *a1, const void *a2, const void *a3, const void *a4) {
@@ -4146,7 +4142,7 @@ void func_020090bc(struct DogObject *a0, struct Unk02081174 *a1, Vec3 *a2, struc
     a1->mUnk_54 = (s16) func_02028120(a0);
 }
 
-static inline void func_02009030_inline(struct Unk02081174 *a0, Vec3 *a1, struct DogObject *a2) {
+static inline void func_02008e8c_inline(struct Unk02081174 *a0, Vec3 *a1, struct DogObject *a2) {
     if (!a0) {
         return;
     }
@@ -4165,7 +4161,7 @@ void func_02009030(struct Unk02081174 *a0) {
         return;
     }
     v2 = &v1->mUnk_2dc;
-    func_02009030_inline(a0, v2, v1);
+    func_02008e8c_inline(a0, v2, v1);
 }
 
 void func_02008fa4(struct Unk02081174 *a0) {
@@ -4177,7 +4173,7 @@ void func_02008fa4(struct Unk02081174 *a0) {
         return;
     }
     v2 = &v1->mUnk_378;
-    func_02009030_inline(a0, v2, v1);
+    func_02008e8c_inline(a0, v2, v1);
 }
 
 void func_02008f18(struct Unk02081174 *a0) {
@@ -4189,17 +4185,7 @@ void func_02008f18(struct Unk02081174 *a0) {
         return;
     }
     v2 = &v1->mUnk_2dc;
-    func_02009030_inline(a0, v2, v1);
-}
-
-static inline void func_02008e8c_inline(struct Unk02081174 *a0, Vec3 *a1, struct DogObject *a2) {
-    if (!a0) {
-        return;
-    }
-    a0->mUnk_20.x = a1->x + a0->mUnk_18->mHeader->mPositionOffset.x;
-    a0->mUnk_20.y = a1->y + a0->mUnk_18->mHeader->mPositionOffset.y;
-    a0->mUnk_20.z = a1->z + a0->mUnk_18->mHeader->mPositionOffset.z;
-    a0->mUnk_54 = (s16) func_02028120(a2);
+    func_02008e8c_inline(a0, v2, v1);
 }
 
 void func_02008e8c(struct Unk02081174 *a0) {

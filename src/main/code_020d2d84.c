@@ -27,7 +27,7 @@
 #include "main/code_020d44f4.h"
 #include "main/code_020d4d94.h"
 
-static inline void func_020d3bb0_inline(s32 a0, struct Unk0209b160B *a1, s32 a2) {
+static inline void func_020d2d84_inline2(s32 a0, struct Unk0209b160B *a1, s32 a2) {
     if (a0 != 0) {
         NNS_GfdRegisterNewVramTransferTask(0xb, 0x480, a1->mUnk_0c[0] + a2, 0x180);
     } else {
@@ -110,7 +110,7 @@ s32 func_020d3bb0(struct Unk0209d90cW *a0) {
             a0->mUnk_94 = 0;
             a0->mUnk_98 = b48.mUnk_02;
             v10 = data_02159e64->mUnk_04;
-            func_020d3bb0_inline(a0->mUnk_74, v10, 0x480);
+            func_020d2d84_inline2(a0->mUnk_74, v10, 0x480);
             break;
         case 3:
             a0->mUnk_94 = 5;
@@ -124,7 +124,7 @@ s32 func_020d3bb0(struct Unk0209d90cW *a0) {
                 NNS_GfdRegisterNewVramTransferTask(0x14, 0x1800, OFFSET_PTR(void, v11->mUnk_14, 0x800), 0x800);
             }
             v12 = data_02159e64->mUnk_14;
-            func_020d3bb0_inline(a0->mUnk_74, v12, 0);
+            func_020d2d84_inline2(a0->mUnk_74, v12, 0);
             break;
         case 1:
             v13 = 0;
@@ -151,7 +151,7 @@ s32 func_020d3bb0(struct Unk0209d90cW *a0) {
                     NNS_GfdRegisterNewVramTransferTask(0x18, 0, v15->mUnk_0c[0], 0x800);
                 }
                 v16 = data_02159e64->mUnk_0c;
-                func_020d3bb0_inline(a0->mUnk_74, v16, 0x480);
+                func_020d2d84_inline2(a0->mUnk_74, v16, 0x480);
             } else {
                 a0->mUnk_78 = a0->mUnk_78 | 1;
                 a0->mUnk_78 = a0->mUnk_78 | 2;
@@ -159,7 +159,7 @@ s32 func_020d3bb0(struct Unk0209d90cW *a0) {
                 NNS_GfdRegisterNewVramTransferTask(7, 0x1800, data_02159e64->mUnk_00->mUnk_14, 0x800);
                 NNS_GfdRegisterNewVramTransferTask(0x14, 0x1800, data_02159e64->mUnk_00->mUnk_14, 0x800);
                 v17 = data_02159e64->mUnk_04;
-                func_020d3bb0_inline(a0->mUnk_74, v17, 0x480);
+                func_020d2d84_inline2(a0->mUnk_74, v17, 0x480);
                 v18 = data_02159e64->mUnk_0c;
                 if (a0->mUnk_74 == 0) {
                     NNS_GfdRegisterNewVramTransferTask(0xb, 0, v18->mUnk_0c[0], 0x800);
@@ -204,7 +204,7 @@ s32 func_020d3bb0(struct Unk0209d90cW *a0) {
                         NNS_GfdRegisterNewVramTransferTask(0x14, 0x1c00, v28->mUnk_00.mUnk_00, v28->mUnk_10);
                     }
                     v29 = data_02159e64->mUnk_08;
-                    func_020d3bb0_inline(a0->mUnk_74, v29, 0x180);
+                    func_020d2d84_inline2(a0->mUnk_74, v29, 0x180);
                     break;
                 }
                 case 2:
@@ -235,7 +235,7 @@ s32 func_020d3bb0(struct Unk0209d90cW *a0) {
                         NNS_GfdRegisterNewVramTransferTask(0x14, 0x1e00, v40->mUnk_00.mUnk_00, v40->mUnk_10);
                     }
                     v41 = data_02159e64->mUnk_08;
-                    func_020d3bb0_inline(a0->mUnk_74, v41, 0);
+                    func_020d2d84_inline2(a0->mUnk_74, v41, 0);
                     break;
             }
             break;
@@ -397,14 +397,6 @@ static inline struct Unk020861a4Z func_020d2d84_inline(void) {
     struct Unk020861a4Z v1 = {0};
 
     return v1;
-}
-
-static inline void func_020d2d84_inline2(s32 a0, struct Unk0209b160B *a1, s32 a2) {
-    if (a0 != 0) {
-        NNS_GfdRegisterNewVramTransferTask(0xb, 0x480, a1->mUnk_0c[0] + a2, 0x180);
-    } else {
-        NNS_GfdRegisterNewVramTransferTask(0x18, 0x480, a1->mUnk_0c[0] + a2, 0x180);
-    }
 }
 
 static inline void func_020d2d84_inline3(s32 a0, struct Unk0209b160B *a1, s32 a2) {

@@ -566,7 +566,7 @@ static inline s32 func_0208df28_inline(s32 a0, s32 a1) {
     return 0;
 }
 
-static inline s32 func_0208dd94_inline(s32 a0, s32 a1) {
+static inline s32 func_0208d540_inline(s32 a0, s32 a1) {
     struct Unk02154350 *v1;
     s32 v2;
     s32 v3;
@@ -589,7 +589,7 @@ static inline s32 func_0208dd94_inline(s32 a0, s32 a1) {
     return 0;
 }
 
-static inline s32 func_0208dd94_inline2(s32 a0, s32 a1) {
+static inline s32 func_0208d540_inline2(s32 a0, s32 a1) {
     struct Unk02154350 *v1;
     struct NNSSndSeqPlayer **v2;
     s32 v3;
@@ -678,7 +678,7 @@ s32 func_0208e084(s32 a0, s32 a1, s32 a2) {
     v1->mUnk_0c = a1;
     NNS_SndArcPlayerStartSeq(&v1->mUnk_00, a0);
     if (data_0215422c.mUnk_1c != 0) {
-        func_0208dd94_inline(0, 0);
+        func_0208d540_inline(0, 0);
     } else {
         NNS_SndPlayerMoveVolume(&v1->mUnk_00, a1, a2);
         if (a2 > 0xa) {
@@ -740,11 +740,11 @@ s32 func_0208deb4(s32 a0, s32 a1) {
 }
 
 s32 func_0208de24(s32 a0) {
-    return func_0208dd94_inline(a0, 0x1e);
+    return func_0208d540_inline(a0, 0x1e);
 }
 
 s32 func_0208dd94(s32 a0, s32 a1) {
-    return func_0208dd94_inline(a0, a1);
+    return func_0208d540_inline(a0, a1);
 }
 
 s32 func_0208dae8(s16 a0) {
@@ -838,8 +838,8 @@ void func_0208d984(void) {
     if (data_02154300.mUnk_00 == 0x64) {
         return;
     }
-    func_0208dd94_inline(0x3c, 0x1e);
-    func_0208dd94_inline2(0x3c, 0x1e);
+    func_0208d540_inline(0x3c, 0x1e);
+    func_0208d540_inline2(0x3c, 0x1e);
     data_02154350.mUnk_10 = 0x3c;
     v1->mUnk_10c = 1;
 }
@@ -868,49 +868,10 @@ void func_0208d820(void) {
     if (data_02154300.mUnk_00 == 0x64) {
         return;
     }
-    func_0208dd94_inline(0x64, 0x3c);
-    func_0208dd94_inline2(0x64, 0x3c);
+    func_0208d540_inline(0x64, 0x3c);
+    func_0208d540_inline2(0x64, 0x3c);
     data_02154350.mUnk_10 = 0x64;
     v1->mUnk_10c = 0;
-}
-
-static inline s32 func_0208d540_inline(s32 a0, s32 a1) {
-    struct Unk02154350 *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-
-    v1 = &data_02154350;
-    v1->mUnk_0e = a0;
-    if (v1->mUnk_00) {
-        if (v1->mUnk_1c != 0) {
-            v3 = v1->mUnk_1a;
-            v4 = v1->mUnk_18;
-            v1->mUnk_18 = 0;
-            v1->mUnk_1c = 0;
-            a1 = v3 - v4;
-        }
-        v2 = v1->mUnk_0c * a0;
-        NNS_SndPlayerMoveVolume(&v1->mUnk_00, v2 / 0x64, a1);
-        return 1;
-    }
-    return 0;
-}
-
-static inline s32 func_0208d540_inline2(s32 a0, s32 a1) {
-    struct Unk02154350 *v1;
-    struct NNSSndSeqPlayer **v2;
-    s32 v3;
-
-    v1 = &data_02154350;
-    v2 = &v1->mUnk_04;
-    v1->mUnk_24 = a0;
-    if (*v2) {
-        v3 = v1->mUnk_22 * a0;
-        NNS_SndPlayerMoveVolume(v2, v3 / 0x64, a1);
-        return 1;
-    }
-    return 0;
 }
 
 static inline s32 func_0208d540_inline3(s32 a0, s32 a1) {

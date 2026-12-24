@@ -2527,7 +2527,7 @@ static inline s32 func_ov003_02175d98_inline4(s32 a0, s32 a1, struct DogObject *
     return v1 > MUL_FIXED12_ROUNDED_S64(v2, 0x1004);
 }
 
-static inline s32 func_ov003_02175d98_inline2(struct DogObject *a0) {
+static inline s32 func_ov003_021756c4_inline(struct DogObject *a0) {
     s32 v1;
     s32 v2;
 
@@ -2590,7 +2590,7 @@ void func_ov003_02176358(struct DogObject *a0) {
         }
         if ((reg_GX_POWCNT & 0x8000) >> 0xf == 0 &&
             func_020dc448(data_0214da80, &a0->mUnk_2dc,
-                          MUL_FIXED12_ROUNDED_S64(func_ov003_02175d98_inline2(a0), 0x1806)) != 0) {
+                          MUL_FIXED12_ROUNDED_S64(func_ov003_021756c4_inline(a0), 0x1806)) != 0) {
             a0->mLookMode = 0x10;
             v3 = 1;
         } else {
@@ -2737,15 +2737,6 @@ void func_ov003_02175d98(struct DogObject *a0) {
         }
     }
     func_ov003_02177c58(a0, 0, 0x1ff, 1, 1, 1, 1, v8, 0x30, 0, 3, 0);
-}
-
-static inline s32 func_ov003_021756c4_inline(struct DogObject *a0) {
-    s32 v1;
-    s32 v2;
-
-    v1 = func_02028120(a0);
-    v2 = func_02028120(a0);
-    return MUL_FIXED12_ROUNDED_S64(v2, v1);
 }
 
 void func_ov003_02175b98(struct DogObject *a0) {
