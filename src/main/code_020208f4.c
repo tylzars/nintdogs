@@ -97,6 +97,13 @@
 #include "main/data_0212c9dc.h"
 #include "sin_cos_table.h"
 
+static inline struct Unk0200cf88 *func_0203260c_inline(s32 i) {
+    if (i < 0 || i >= 3) {
+        return 0;
+    }
+    return data_0214da84->mUnk_54[i];
+}
+
 void func_02045354(struct Unk0200cf88 *a0) {
     struct Unk0200cf88 *v1;
     s32 v2;
@@ -8343,25 +8350,6 @@ s32 func_0203278c(struct Unk0200cf88 *a0, s32 a1) {
     return v1;
 }
 
-s32 func_020325f8(struct Unk0200cf88 *a0) {
-    return (a0->mUnk_924 & 0x80000000) != 0;
-}
-
-s32 func_020325e4(struct Unk0200cf88 *a0) {
-    return (a0->mUnk_924 & 0x40000000) != 0;
-}
-
-s32 func_020325d0(struct Unk0200cf88 *a0) {
-    return (a0->mUnk_924 & 0x20000000) != 0;
-}
-
-static inline struct Unk0200cf88 *func_0203260c_inline(s32 i) {
-    if (i < 0 || i >= 3) {
-        return 0;
-    }
-    return data_0214da84->mUnk_54[i];
-}
-
 static inline s32 func_0203260c_inline3(s32 x, s32 z, const s32 *a2, const s32 *a3) {
     return (s32) (((s64) x * *a2 + 0x800) >> 12) + (s32) (((s64) z * *a3 + 0x800) >> 12);
 }
@@ -8402,6 +8390,18 @@ s32 func_0203260c(struct Unk0200cf88 *a0) {
         }
     }
     return -1;
+}
+
+s32 func_020325f8(struct Unk0200cf88 *a0) {
+    return (a0->mUnk_924 & 0x80000000) != 0;
+}
+
+s32 func_020325e4(struct Unk0200cf88 *a0) {
+    return (a0->mUnk_924 & 0x40000000) != 0;
+}
+
+s32 func_020325d0(struct Unk0200cf88 *a0) {
+    return (a0->mUnk_924 & 0x20000000) != 0;
 }
 
 s32 func_02031f6c(struct Unk0202fa6c *a0, s32 a1) {

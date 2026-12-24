@@ -269,7 +269,8 @@ def analyse(src: str):
         for idx in data_secs:
             if idx not in base:
                 for n in names_in.get(idx, []):
-                    if n in syms and n not in several:
+                    # `@<number>` is the compiler's own name and another file can have the same: it counts inside this file's ranges only
+                    if n in syms and n not in several and (not re.fullmatch(r"@\d+", n) or any(lo <= syms[n] < hi for lo, hi in unit["ranges"].values())):
                         s = next(s for s in symbols if s.name == n and s["st_shndx"] == idx)
                         place(idx, syms[n] - s["st_value"], f"symbols.txt {n}")
                         break

@@ -75,15 +75,6 @@ s32 func_02102fa4(s32 a0, s32 a1) {
     return ((struct Unk020fc0ecY *) GetLayoutEntry(v1->mUnk_0c, v1->mUnk_08->mUnk_08[a1].mUnk_04))->mUnk_01;
 }
 
-s32 func_02102ecc(s32 a0, s32 a1, s32 a2, s32 a3) {
-    struct Unk020fbf44B *v1;
-
-    v1 = &data_02159eb4->mUnk_283c[a0][a1];
-    v1->mUnk_0a = a2;
-    v1->mUnk_0c = a3;
-    return (s32) v1;
-}
-
 s32 func_02102f08(struct Unk02102c34X *a0) {
     struct Unk020fbde0 *v1;
     s32 v2;
@@ -114,6 +105,15 @@ s32 func_02102f08(struct Unk02102c34X *a0) {
         }
     }
     return v6;
+}
+
+s32 func_02102ecc(s32 a0, s32 a1, s32 a2, s32 a3) {
+    struct Unk020fbf44B *v1;
+
+    v1 = &data_02159eb4->mUnk_283c[a0][a1];
+    v1->mUnk_0a = a2;
+    v1->mUnk_0c = a3;
+    return (s32) v1;
 }
 
 s32 func_02102eac(s32 a0, s32 a1) {

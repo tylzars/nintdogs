@@ -5,5 +5,7 @@
 
 // provisional: file name and boundaries
 src/ov025/code_0215a0a0_ov025.c:
+    complete
     .text       start:0x0215a0a0 end:0x0215a7a8
     .data       start:0x0215a7c0 end:0x0215a7e0
+    .bss        start:0x0215a7e0 end:0x0215a800

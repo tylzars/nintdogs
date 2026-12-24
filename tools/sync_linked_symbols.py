@@ -24,7 +24,7 @@ import re
 from pathlib import Path
 
 
-from link_check import CFG, delinks_files, units_in
+from link_check import CFG, delinks_files, parse_units, units_in
 from sync_symbols import reloc_targets, retarget_relocs
 from project import VERSION  # noqa: E402  (tools/project.py)
 from objfile import ELFFile
@@ -112,6 +112,9 @@ def main():
                     if reloc_targets(m.group(3), target):
                         refs.setdefault((target, int(m.group(2), 16)), []).append((module, int(m.group(1), 16)))
 
+    # {file: its code in ITCM}: a unit of main can have functions there, and what they read is still the unit's own
+    in_itcm = {u["file"]: u["ranges"][".itcm"] for _, p in modules for u in parse_units(p) if ".itcm" in u["ranges"]}
+
     total = 0
     kept_global = []
     aliases = []
@@ -127,8 +130,9 @@ def main():
         def outside_refs(addr, unit):
             # References into the object count too: folding an interior name points them at its start.
             end = ends.get((mod, addr), addr + 1)
+            lo_, hi_ = in_itcm.get(unit["file"], (0, 0))
             return [(m, f) for a in range(addr, end) for m, f in refs.get((module, a), [])
-                    if m != module or not any(lo <= f < hi for lo, hi in unit["ranges"].values())]
+                    if not (m == "itcm" and lo_ <= f < hi_) and (m != module or not any(lo <= f < hi for lo, hi in unit["ranges"].values()))]
 
         path = symbols_path(module)
         lines = path.read_text().splitlines()

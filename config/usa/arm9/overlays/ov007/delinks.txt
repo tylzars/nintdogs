@@ -6,29 +6,40 @@
 
 // provisional: file name and boundaries
 src/ov007/code_0215a0a0_ov007.c:
+    complete
     .text       start:0x0215a0a0 end:0x0215a9cc
     .data       start:0x0215e3e0 end:0x0215e4d4
+    .bss        start:0x0215e7e0 end:0x0215e7fc
 
 // provisional: file name and boundaries
 src/ov007/code_0215a9cc.c:
+    complete
     .text       start:0x0215a9cc end:0x0215b578
 
 // provisional: file name and boundaries
 src/ov007/code_0215b578.c:
+    complete
     .text       start:0x0215b578 end:0x0215ceb4
     .rodata     start:0x0215e370 end:0x0215e380
     .data       start:0x0215e4d4 end:0x0215e684
+    .bss        start:0x0215e7fc end:0x0215e8b8
 
 // provisional: file name and boundaries
 src/ov007/code_0215ceb4.c:
+    complete
     .text       start:0x0215ceb4 end:0x0215d0ec
+    .rodata     start:0x0215e380 end:0x0215e3c0
 
 // provisional: file name and boundaries
 src/ov007/code_0215d0ec.c:
+    complete
     .text       start:0x0215d0ec end:0x0215da98
     .data       start:0x0215e684 end:0x0215e698
+    .bss        start:0x0215e8b8 end:0x0215e8d4
 
 // provisional: file name and boundaries
 src/ov007/code_0215da98.c:
+    complete
     .text       start:0x0215da98 end:0x0215e370
     .data       start:0x0215e698 end:0x0215e7e0
+    .bss        start:0x0215e8d4 end:0x0215e8e0

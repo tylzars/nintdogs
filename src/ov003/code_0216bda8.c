@@ -272,6 +272,13 @@ void func_ov003_0216c1dc(struct Unk0200cf88 *a0) {
     func_02025640(a0);
 }
 
+void func_ov003_0216c1a8(struct Unk0200cf88 *a0) {
+    a0->mUnk_152[0] = 0x12;
+    a0->mUnk_93 = 2;
+    func_0202674c(a0);
+    func_02025640(a0);
+}
+
 void func_ov003_0216c0e8(struct Unk0200cf88 *a0) {
     struct Unkov003_021625f8X *v1;
 
@@ -289,13 +296,6 @@ void func_ov003_0216c0e8(struct Unk0200cf88 *a0) {
     a0->mUnk_278.x = data_02124e64[(v1->mUnk_04 >> 4) * 2] * 10 + v1->mUnk_08.x;
     a0->mUnk_278.y = v1->mUnk_08.y;
     a0->mUnk_278.z = data_02124e64[(v1->mUnk_04 >> 4) * 2 + 1] * 10 + v1->mUnk_08.z;
-}
-
-void func_ov003_0216c1a8(struct Unk0200cf88 *a0) {
-    a0->mUnk_152[0] = 0x12;
-    a0->mUnk_93 = 2;
-    func_0202674c(a0);
-    func_02025640(a0);
 }
 
 void func_ov003_0216bfc4(struct Unk0200cf88 *a0) {

@@ -21,6 +21,8 @@ static inline s32 func_01ffe698_inline2(NNSG3dResDictEntryHeader *a0, u32 a1) {
     return *(s32 *) &a0->mData[a0->mSizeUnit * a1];
 }
 
+#pragma define_section ITCM ".itcm" abs32 RWX
+#pragma section ITCM begin
 void func_01ffe698(NNSG3dRS *a0, u32 a1) {
     s32 v1;
     s32 v2;
@@ -187,6 +189,7 @@ void func_01ffe698(NNSG3dRS *a0, u32 a1) {
     }
     a0->mC += v2;
 }
+#pragma section ITCM end
 
 #pragma define_section DTCM ".dtcm" abs32 RWX
 #pragma section DTCM begin

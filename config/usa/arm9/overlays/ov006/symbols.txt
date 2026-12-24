@@ -146,9 +146,9 @@ data_ov006_02163f9c kind:data(any) addr:0x02163f9c
 data_ov006_02163fd4 kind:data(any) addr:0x02163fd4
 @4863 kind:data(any) addr:0x02163fd8 local
 data_ov006_02163ff0 kind:data(any) addr:0x02163ff0
-data_ov006_02163ff4 kind:data(any) addr:0x02163ff4
-data_ov006_02163ff8 kind:data(any) addr:0x02163ff8
-data_ov006_0216400c kind:data(any) addr:0x0216400c
+@4793 kind:data(any) addr:0x02163ff4 local
+@4807 kind:data(any) addr:0x02163ff8 local
+@4877 kind:data(any) addr:0x0216400c local
 data_ov006_02164024 kind:data(any) addr:0x02164024
 @4530 kind:data(any) addr:0x02164028 local
 @4989 kind:data(any) addr:0x0216402c local

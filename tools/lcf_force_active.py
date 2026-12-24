@@ -107,6 +107,21 @@ for d in mod_dirs:
             raise SystemExit(f"{d.name}: the delinked range {a_:#010x}-{b_:#010x} holds no symbol, so nothing keeps it in "
                              f"the link: add one at {a_:#010x} to symbols.txt (data_{a_:08x} kind:data(any))")
 
+# A reference to an address several overlays have code at (`module:overlays(3,5)`) is linked against one of them only,
+# so -dead would strip what stands there in the others: the symbol at that address stays in each overlay of the list
+SHARED = re.compile(r"\bto:(0x[0-9a-fA-F]+)\s+module:overlays\(([\d,\s]+)\)")
+shared: dict[int, set[int]] = {}   # {overlay: addresses}
+for relocs in sorted(args.config_dir.rglob("relocs.txt")):
+    for m in SHARED.finditer(relocs.read_text()):
+        for n in m.group(2).split(","):
+            shared.setdefault(int(n), set()).add(int(m.group(1), 16))
+for n, addrs in sorted(shared.items()):
+    sy = ov_root / f"ov{n:03}" / "symbols.txt"
+    for line in sy.read_text().splitlines() if sy.is_file() else ():
+        m = re.match(r"^(\S+)\s+kind:(?:function|data|bss)\S*\s+addr:(0x[0-9a-fA-F]+)(.*)", line)
+        if m and int(m.group(2), 16) in addrs and not re.search(r"\blocal\b", m.group(3)) and m.group(1) not in entries:
+            entries.append(m.group(1))
+
 extra = args.config_dir / "force_active.txt"
 if extra.exists():
     for line in extra.read_text().splitlines():

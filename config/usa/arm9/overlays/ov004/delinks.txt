@@ -6,48 +6,63 @@
 
 // provisional: file name and boundaries
 src/ov004/code_0215a0a0_ov004.c:
+    complete
     .text       start:0x0215a0a0 end:0x0216279c
     .rodata     start:0x0216ddbc end:0x0216de24
     .data       start:0x0216dec0 end:0x0216e2f0
+    .bss        start:0x0216e3c0 end:0x0216e3c4
 
 // provisional: file name and boundaries
 src/ov004/code_0216279c.c:
+    complete
     .text       start:0x0216279c end:0x02162b90
 
 // provisional: file name and boundaries
 src/ov004/code_02162b90.c:
+    complete
     .text       start:0x02162b90 end:0x02163850
 
 // provisional: file name and boundaries
 src/ov004/code_02163850.c:
+    complete
     .text       start:0x02163850 end:0x021643d4
 
 // provisional: file name and boundaries
 src/ov004/code_021643d4.c:
+    complete
     .text       start:0x021643d4 end:0x0216ae44
     .data       start:0x0216e2f0 end:0x0216e32c
 
 // provisional: file name and boundaries
 src/ov004/code_0216ae44.c:
+    complete
     .text       start:0x0216ae44 end:0x0216b424
 
 // provisional: file name and boundaries
 src/ov004/code_0216b424.c:
+    complete
     .text       start:0x0216b424 end:0x0216c0c4
 
 // provisional: file name and boundaries
 src/ov004/code_0216c0c4.c:
+    complete
     .text       start:0x0216c0c4 end:0x0216caec
+    .data       start:0x0216e32c end:0x0216e3a0
+    .bss        start:0x0216e3c4 end:0x0216e3e0
 
 // provisional: file name and boundaries
 src/ov004/code_0216caec.c:
+    complete
     .text       start:0x0216caec end:0x0216d62c
+    .data       start:0x0216e3a0 end:0x0216e3c0
 
 // provisional: file name and boundaries
 src/ov004/code_0216d62c.c:
+    complete
     .text       start:0x0216d62c end:0x0216d79c
 
 // provisional: file name and boundaries
 src/ov004/code_0216d79c.c:
+    complete
     .text       start:0x0216d79c end:0x0216ddbc
     .rodata     start:0x0216de24 end:0x0216dea4

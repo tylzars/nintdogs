@@ -408,9 +408,8 @@ def readme_section(rows: list[dict]) -> str:
         f"| Matched data | {pct(r, 'matched_data'):.2f}% ({r['matched_data']:,} / {IMAGE_DATA:,} bytes) |",
         f"| Linked data (complete units) | {pct(r, 'complete_data'):.2f}% ({r['complete_data']:,} bytes) |",
         "",
-        *([("All code is linked from this repository's source and the ROM matches byte for byte. See "
-            "[docs/decompiling.md](docs/decompiling.md) for functions objdiff scores below 100% with identical "
-            "code."), ""] if r["complete_code"] == IMAGE_CODE else []),
+        *(["All code is linked from this repository's source and the ROM matches byte for byte.", ""]
+          if r["complete_code"] == IMAGE_CODE else []),
         f"_Last updated {r['date'][:10]}. Over time: [graph]({rel}/progress.svg), "
         f"[`{rel}/history.csv`]({rel}/history.csv)._",
         END,

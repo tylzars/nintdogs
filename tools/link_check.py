@@ -272,7 +272,7 @@ def check(module: str, unit: dict, syms: dict[str, int]):
     if bad:
         kind = "ORDER"
         problems.append("out of order: " + ", ".join(bad[:8]) + (" ..." if len(bad) > 8 else ""))
-    ranged = {(part(k) or (module, k))[1] for k in unit["ranges"]}
+    ranged = {(part(k) or (module, k))[1] for k in unit["ranges"]} | ({".itcm"} & set(unit["ranges"]))   # the object names that section .itcm too
     missing = {k: v for k, v in extra.items() if k not in ranged}
     if missing:
         kind = kind or "DATA"
