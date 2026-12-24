@@ -11,37 +11,37 @@ const s16 data_02128e64[128] = {
     0xa4c, 0xa60, 0xa74, 0xa89, 0xa9c, 0xab0, 0xac4, 0xad7, 0xaeb, 0xafe, 0xb11, 0xb24, 0xb37, 0xb49, 0xb5c, 0xb6e,
     0xb80, 0xb92, 0xba4, 0xbb6, 0xbc8, 0xbd9, 0xbeb, 0xbfc, 0xc0d, 0xc1e, 0xc2f, 0xc3f, 0xc50, 0xc60, 0xc71, 0xc81};
 
-s32 func_020682a4(s32 a0, s32 a1) {
+s32 FX_Atan2(s32 y, s32 x) {
     s32 v1;
     s32 v2;
     s32 v3;
     s32 v4;
 
-    if (a0 > 0) {
-        if (a1 > 0) {
-            if (a1 > a0) {
-                v1 = a0;
-                v4 = a1;
+    if (y > 0) {
+        if (x > 0) {
+            if (x > y) {
+                v1 = y;
+                v4 = x;
                 v2 = 0;
                 v3 = 1;
-            } else if (a1 < a0) {
-                v1 = a1;
-                v4 = a0;
+            } else if (x < y) {
+                v1 = x;
+                v4 = y;
                 v2 = 0x1922;
                 v3 = 0;
             } else {
                 return 0xc91;
             }
-        } else if (a1 < 0) {
-            a1 = -a1;
-            if (a1 < a0) {
-                v1 = a1;
-                v4 = a0;
+        } else if (x < 0) {
+            x = -x;
+            if (x < y) {
+                v1 = x;
+                v4 = y;
                 v2 = 0x1922;
                 v3 = 1;
-            } else if (a1 > a0) {
-                v1 = a0;
-                v4 = a1;
+            } else if (x > y) {
+                v1 = y;
+                v4 = x;
                 v2 = 0x3244;
                 v3 = 0;
             } else {
@@ -50,33 +50,33 @@ s32 func_020682a4(s32 a0, s32 a1) {
         } else {
             return 0x1922;
         }
-    } else if (a0 < 0) {
-        a0 = -a0;
-        if (a1 < 0) {
-            a1 = -a1;
-            if (a1 > a0) {
-                v1 = a0;
-                v4 = a1;
+    } else if (y < 0) {
+        y = -y;
+        if (x < 0) {
+            x = -x;
+            if (x > y) {
+                v1 = y;
+                v4 = x;
                 v2 = 0xffffcdbc;
                 v3 = 1;
-            } else if (a1 < a0) {
-                v1 = a1;
-                v4 = a0;
+            } else if (x < y) {
+                v1 = x;
+                v4 = y;
                 v2 = 0xffffe6de;
                 v3 = 0;
             } else {
                 return 0xffffda4d;
             }
-        } else if (a1 > 0) {
-            if (a1 < a0) {
-                v1 = a1;
-                v4 = a0;
+        } else if (x > 0) {
+            if (x < y) {
+                v1 = x;
+                v4 = y;
                 v2 = 0xffffe6de;
                 v3 = 1;
-            } else if (a1 > a0) {
+            } else if (x > y) {
                 v2 = 0;
-                v1 = a0;
-                v4 = a1;
+                v1 = y;
+                v4 = x;
                 v3 = v2;
             } else {
                 return -0xc91;
@@ -85,13 +85,13 @@ s32 func_020682a4(s32 a0, s32 a1) {
             return 0xffffe6de;
         }
     } else {
-        return a1 >= 0 ? 0 : 0x3244;
+        return x >= 0 ? 0 : 0x3244;
     }
     if (v4 == 0) {
         return 0;
     }
     if (v3 != 0) {
-        return (s16) (v2 + data_02128e64[func_02067ca0(v1, v4) >> 5]);
+        return (s16) (v2 + data_02128e64[FX_Div(v1, v4) >> 5]);
     }
-    return (s16) (v2 - data_02128e64[func_02067ca0(v1, v4) >> 5]);
+    return (s16) (v2 - data_02128e64[FX_Div(v1, v4) >> 5]);
 }

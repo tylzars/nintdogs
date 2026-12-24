@@ -76,7 +76,7 @@ s32 func_02082b78(struct Unk0215a070 *a0, ParticleInstance *a1) {
     v9 = MUL_FIXED12_ROUNDED_S64(v6, v8);
     func_02082b78_inline(a1, v7->mDrawParams.mScaleMode, &v6, &v9);
     MTX_Scale43_(&b96, v9, v6, v6);
-    func_020670dc(&b96, &b48, &b0);
+    MTX_Concat43(&b96, &b48, &b0);
     b0.mRows[3].x = a1->mEmitterPosition.x + a1->mOffset.x;
     b0.mRows[3].y = a1->mEmitterPosition.y + a1->mOffset.y;
     b0.mRows[3].z = a1->mEmitterPosition.z + a1->mOffset.z;
@@ -117,7 +117,7 @@ void func_020828e8(struct Unk0215a070 *a0, ParticleInstance *a1) {
     v9 = MUL_FIXED12_ROUNDED_S64(v6, v8);
     func_02082b78_inline(a1, v7->mDrawParams.mScaleMode, &v6, &v9);
     MTX_Scale43_(&b96, v9, v6, v6);
-    func_020670dc(&b48, &b96, &b0);
+    MTX_Concat43(&b48, &b96, &b0);
     b0.mRows[3].x = a1->mEmitterPosition.x + a1->mOffset.x;
     b0.mRows[3].y = a1->mEmitterPosition.y + a1->mOffset.y;
     b0.mRows[3].z = a1->mEmitterPosition.z + a1->mOffset.z;

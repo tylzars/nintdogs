@@ -211,7 +211,7 @@ void func_ov005_0215a408(struct Unk0200cf88 *a0, s16 a1) {
     v2 = func_02028120(a0);
     v3 = (s32) (((s64) v2 * 0x19a0 + 0x800) >> 12);
     if (v1 < (s32) (((s64) v3 * v3 + 0x800) >> 12)) {
-        func_01ff832c(func_02067ca0(v3, FX_Sqrt(v1)), &b0, &a0->mUnk_2dc, &a0->mUnk_3c0[a1]);
+        func_01ff832c(FX_Div(v3, FX_Sqrt(v1)), &b0, &a0->mUnk_2dc, &a0->mUnk_3c0[a1]);
     }
     func_02027ed0(a0, 5, 0xa);
     if (!(data_02159e94->mUnk_82.mUnk_02 & 1)) {

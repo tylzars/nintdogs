@@ -368,7 +368,7 @@ void func_0210c014(struct Unk021249c8 *a0) {
     v4 = v1->mUnk_38;
     if (v4 < v1->mUnk_3c) {
         v1->mUnk_38 = v4 + 0x1000;
-        v2 = func_02067ca0(v1->mUnk_38, v1->mUnk_3c);
+        v2 = FX_Div(v1->mUnk_38, v1->mUnk_3c);
         func_0210b340(&v1->mUnk_40, &v1->mUnk_70, &a0->mUnk_b0.mUnk_18, v2);
     } else {
         v5 = data_02159e94->mUnk_82.mUnk_02;
@@ -667,7 +667,7 @@ void func_0210b7f8(struct Unk0210b39c *a0, MtxFx33 *a1) {
     if (v4 > 0) {
         v20 = FX_Sqrt(v4 + 0x1000);
         a0->mUnk_00 = v20 >> 1;
-        v21 = func_02067ca0(0x800, v20);
+        v21 = FX_Div(0x800, v20);
         a0->mUnk_04 = func_0210b7f8_inline((a1->mRows[1].z - a1->mRows[2].y), v21);
         a0->mUnk_08 = func_0210b7f8_inline((a1->mRows[2].x - a1->mRows[0].z), v21);
         a0->mUnk_0c = func_0210b7f8_inline((a1->mRows[0].y - a1->mRows[1].x), v21);
@@ -687,7 +687,7 @@ void func_0210b7f8(struct Unk0210b39c *a0, MtxFx33 *a1) {
         v12 = FX_Sqrt(v10[v5] - (v9[v7] + v11[v8]) + 0x1000);
         b12[v5] = v12 >> 1;
         if (v12 != 0) {
-            v12 = func_02067ca0(0x800, v12);
+            v12 = FX_Div(0x800, v12);
         }
         v13 = v9[v8] - v11[v7];
         a0->mUnk_00 = func_0210b7f8_inline(v13, v12);
@@ -818,10 +818,10 @@ void func_0210b39c(struct Unk0210b39c *a0, struct Unk0210b39c *a1, struct Unk021
     v11 = a2->mUnk_04;
     v12 = a2->mUnk_08;
     v13 = a2->mUnk_0c;
-    v14 = FX_Sqrt(func_02067ca0(
-        0x1000, (s32) (((s64) v13 * v13 + 0x800) >> 12) +
-                    ((s32) (((s64) v12 * v12 + 0x800) >> 12) +
-                     ((s32) (((s64) v10 * v10 + 0x800) >> 12) + (s32) (((s64) v11 * v11 + 0x800) >> 12)))));
+    v14 = FX_Sqrt(
+        FX_Div(0x1000, (s32) (((s64) v13 * v13 + 0x800) >> 12) +
+                           ((s32) (((s64) v12 * v12 + 0x800) >> 12) +
+                            ((s32) (((s64) v10 * v10 + 0x800) >> 12) + (s32) (((s64) v11 * v11 + 0x800) >> 12)))));
     v15 = a2->mUnk_00;
     a2->mUnk_00 = (s32) (((s64) v15 * v14 + 0x800) >> 12);
     v16 = a2->mUnk_04;

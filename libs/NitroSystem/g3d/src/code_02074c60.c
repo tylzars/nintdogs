@@ -53,7 +53,7 @@ s32 func_02074c60(NNSG3dJntAnmResult *a0, NNSG3dAnmObj *a1, u32 a2) {
         v11 = a1->mMapData[a2];
         if ((v11 & 0x300) == 0x100 && a1->mRatio > 0) {
             a1->mFuncAnm(&b4, a1, v11 & 0xff);
-            v12 = v2 == 0x1000 ? a1->mRatio : func_02067ca0(a1->mRatio, v2);
+            v12 = v2 == 0x1000 ? a1->mRatio : FX_Div(a1->mRatio, v2);
             blendScaleVec_(&a0->mScale, &b4.mScale, v12, b4.mFlag & 1);
             blendScaleVec_(&a0->mScaleEx0, &b4.mScaleEx0, v12, b4.mFlag & 8);
             blendScaleVec_(&a0->mScaleEx1, &b4.mScaleEx1, v12, b4.mFlag & 0x10);

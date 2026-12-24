@@ -180,8 +180,8 @@ void func_ov011_0215ad94(s32 a0, struct Unkov011_0215ad94 *a1, s32 a2) {
     v13 = data_02124e64;
     MTX_RotAxis43(&b72, &b12, v13[v11 >> 4 << 1], v13[(v11 >> 4 << 1) + 1]);
     v5 = a1;
-    func_020670dc(v5, &b72, v5);
-    func_020670dc(v5, &b24, v5);
+    MTX_Concat43(v5, &b72, v5);
+    MTX_Concat43(v5, &b24, v5);
     a1->mUnk_24 = v4;
     a1->mUnk_28 = v3;
     a1->mUnk_2c = v1;

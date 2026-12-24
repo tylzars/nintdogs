@@ -61,14 +61,14 @@ s32 func_01ff8958(s32 a0, s32 a1) {
     if (a1 == 0) {
         return a0;
     }
-    return func_02067ca0(a0, a1);
+    return FX_Div(a0, a1);
 }
 
 s32 func_01ff8930(s32 a0) {
     if (a0 == 0) {
         return a0;
     }
-    return func_02067c84(a0);
+    return FX_Inv(a0);
 }
 
 void func_01ff8894(MtxFx43 *a0, MtxFx43 *a1, Vec3 *a2) {

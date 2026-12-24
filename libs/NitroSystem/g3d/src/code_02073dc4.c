@@ -5,7 +5,7 @@
 
 void GX_EndLoadTexPltt(void);
 void GX_LoadTexPltt(const void *a0, u32 a1, u32 a2);
-s32 func_02067ca0(s32 a0, s32 a1);
+s32 FX_Div(s32 a0, s32 a1);
 void *NNS_G3dGetResDataByName(const void *dict, const u32 *name);
 
 void NNS_G3dPlttLoad(NNSG3dResTex *a0, BOOL a1) {
@@ -43,8 +43,8 @@ void bindMdlTex_Internal_(NNSG3dResMat *a0, NNSG3dResDictTexToMatIdxData *a1, NN
         v6->mTexImageParam |= a3->mTexImageParam + v1;
         v4 = a3->mExtraParam & TEX_SIZE_FIELD_MASK;
         v5 = (a3->mExtraParam >> 11) & 0x7ff;
-        v6->mMagW = (v4 == v6->mOrigWidth) ? FIXED12_UNIT : func_02067ca0(TO_FIXED12(v4), TO_FIXED12(v6->mOrigWidth));
-        v6->mMagH = (v5 == v6->mOrigHeight) ? FIXED12_UNIT : func_02067ca0(TO_FIXED12(v5), TO_FIXED12(v6->mOrigHeight));
+        v6->mMagW = (v4 == v6->mOrigWidth) ? FIXED12_UNIT : FX_Div(TO_FIXED12(v4), TO_FIXED12(v6->mOrigWidth));
+        v6->mMagH = (v5 == v6->mOrigHeight) ? FIXED12_UNIT : FX_Div(TO_FIXED12(v5), TO_FIXED12(v6->mOrigHeight));
     }
     a1->mFlag |= 1;
 }

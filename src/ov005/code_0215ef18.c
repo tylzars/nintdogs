@@ -32,7 +32,7 @@ void func_ov005_0215ef18(s32 a0, s32 a1, s32 a2) {
     if (a2 < 0xcd) {
         v1 = 0x3e32;
     } else if (a2 < 0x99a) {
-        v2 = func_02067ca0(a2 - 0xcd, 0x8cd);
+        v2 = FX_Div(a2 - 0xcd, 0x8cd);
         v1 = (MUL_FIXED12_ROUNDED_S64(v2, 0xd000) >> 0xc) + 0x12 & 0xff |
              ((MUL_FIXED12_ROUNDED_S64(v2, 0xe000) >> 0xc) + 0x11 & 0xff) << 5 |
              (((s32) ((((s64) v2 << 0x10) + 0x800) >> 12) >> 0xc) + 0xf & 0xff) << 0xa;

@@ -76,7 +76,7 @@ void func_02083668(struct Unk0215a070 *a0, ParticleInstance *a1) {
         return;
     }
     func_02083668_inline(a0, a1, &v3, &v5, v4, &b0);
-    func_02067028(&b0, v8, &b0);
+    MTX_MultVec43(&b0, v8, &b0);
     v6 = a1->mAngle >> 4;
     {
         s32 v9 = data_02124e64[v6 * 2];
@@ -155,7 +155,7 @@ void func_02083238(struct Unk0215a070 *a0, ParticleInstance *a1) {
     VEC_Normalize(&b2, &b2);
     MI_Copy36B(v8, &b4);
     MTX_MultVec33(&b2, &b4, &b2);
-    func_02067028(&b0, v8, &b0);
+    MTX_MultVec43(&b0, v8, &b0);
     b1 = a1->mVelocity;
     VEC_Normalize(&b1, &b1);
     v6 = MUL_FIXED12_ROUNDED(b1.z, -v8->mRows[2].z) +
@@ -226,7 +226,7 @@ void func_02082e08(struct Unk0215a070 *a0, ParticleInstance *a1) {
     VEC_Normalize(&b2, &b2);
     MI_Copy36B(v8, &b4);
     MTX_MultVec33(&b2, &b4, &b2);
-    func_02067028(&b0, v8, &b0);
+    MTX_MultVec43(&b0, v8, &b0);
     b1 = a1->mVelocity;
     VEC_Normalize(&b1, &b1);
     v6 = MUL_FIXED12_ROUNDED(b1.z, -v8->mRows[2].z) +

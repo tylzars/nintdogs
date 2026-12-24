@@ -265,9 +265,9 @@ void func_020af708(s32 a0, MtxFx43 *a1, s32 a2) {
     v4 = b0.x;
     v2 = MUL_FIXED12_ROUNDED_S64(v2, v2) + MUL_FIXED12_ROUNDED_S64(v4, v4);
     b12 = v1[a2];
-    v12 = func_020682a4(b0.y, FX_Sqrt(v2));
+    v12 = FX_Atan2(b0.y, FX_Sqrt(v2));
     v17 = -(u16) (((s64) v12 * 0x28be60db9391LL + 0x80000000000LL) >> 44);
-    v15 = func_020682a4(b0.x, b0.z);
+    v15 = FX_Atan2(b0.x, b0.z);
     v20 = ((s64) v15 * 0x28be60db9391LL + 0x80000000000LL) >> 44;
     if (b0.y > 0) {
         v16 = -v20;
@@ -279,7 +279,7 @@ void func_020af708(s32 a0, MtxFx43 *a1, s32 a2) {
     MTX_RotZ43_(&b216, data_02124e64[((u16) v16 >> 4) * 2], data_02124e64[((u16) v16 >> 4) * 2 + 1]);
     func_01ff810c(&b120, &b168, &b24);
     func_01ff810c(&b216, &b24, &b24);
-    MTX_Scale43_(&b72, 0x1000, 0x1000, func_02067ca0(v3, 0x2000));
+    MTX_Scale43_(&b72, 0x1000, 0x1000, FX_Div(v3, 0x2000));
     MI_Copy48B(&b24, a1);
     func_01ff810c(&b72, a1, a1);
     a1->mRows[3].x = b12.x;

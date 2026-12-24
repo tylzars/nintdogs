@@ -3599,7 +3599,7 @@ s32 func_ov003_021734f8(struct Unk0200cf88 *a0, s32 a1, s32 a2, s32 a3, s32 a4, 
                     v9 = func_ov003_021734f8_inline4(b64.z) +
                          (MUL_FIXED12_ROUNDED_S64(b64.x, b64.x) + func_ov003_021734f8_inline4(b64.y));
                     if (v9 != 0) {
-                        v9 = func_02067ca0(b24[i - 1], FX_Sqrt(v9));
+                        v9 = FX_Div(b24[i - 1], FX_Sqrt(v9));
                         b64.x = MUL_FIXED12_ROUNDED_S64(b64.x, v9);
                         b64.y = MUL_FIXED12_ROUNDED_S64(b64.y, v9);
                         b64.z = MUL_FIXED12_ROUNDED_S64(b64.z, v9);

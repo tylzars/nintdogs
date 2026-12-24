@@ -95,7 +95,7 @@ void func_02117e08(struct Unk021249c8 *a0) {
 
     v1 = a0->mUnk_214;
     v2 = v1->mUnk_0c->mUnk_04;
-    v4 = v2 * func_02067ca0(v1->mUnk_00, 0x100000);
+    v4 = v2 * FX_Div(v1->mUnk_00, 0x100000);
     if (v4 >= v1->mUnk_10->mUnk_04 << 0xc) {
         v4 = (v1->mUnk_10->mUnk_04 << 0xc) - 1;
     }

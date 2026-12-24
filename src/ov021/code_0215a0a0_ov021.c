@@ -111,8 +111,8 @@ void func_ov021_0215a3bc(struct Unkov021_0215a624Z *a0, struct Unkov021_0215a624
         return;
     }
     v6 = v1 << 0xc;
-    a0->mUnk_00 = func_02067ca0(a0->mUnk_00, v6);
-    a0->mUnk_04 = func_02067ca0(a0->mUnk_04, v6);
+    a0->mUnk_00 = FX_Div(a0->mUnk_00, v6);
+    a0->mUnk_04 = FX_Div(a0->mUnk_04, v6);
 }
 
 static inline void func_ov021_0215a1b0_inline(struct Unk02006cb4 *a0) {

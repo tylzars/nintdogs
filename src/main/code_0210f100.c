@@ -117,8 +117,8 @@ void func_0210f100(struct Unk021249c8 *a0) {
             v1->mUnk_28.mUnk_0c.y = 5;
         }
         if ((u16) (data_0214d5fc.mUnk_02 & 0x10) != 0) {
-            v11 = func_02067ca0(v1->mUnk_08, v1->mUnk_0c) > 0 ? func_02067ca0(v1->mUnk_08, v1->mUnk_0c)
-                                                              : -func_02067ca0(v1->mUnk_08, v1->mUnk_0c);
+            v11 = FX_Div(v1->mUnk_08, v1->mUnk_0c) > 0 ? FX_Div(v1->mUnk_08, v1->mUnk_0c)
+                                                       : -FX_Div(v1->mUnk_08, v1->mUnk_0c);
             v12 = v1->mUnk_08;
             v13 = v12 > 0 ? v12 : -v12;
             if (v13 > 0x52) {
@@ -146,8 +146,8 @@ void func_0210f100(struct Unk021249c8 *a0) {
             }
         }
         if ((u16) (data_0214d5fc.mUnk_02 & 0x20) != 0) {
-            v23 = func_02067ca0(v1->mUnk_08, v1->mUnk_0c) > 0 ? func_02067ca0(v1->mUnk_08, v1->mUnk_0c)
-                                                              : -func_02067ca0(v1->mUnk_08, v1->mUnk_0c);
+            v23 = FX_Div(v1->mUnk_08, v1->mUnk_0c) > 0 ? FX_Div(v1->mUnk_08, v1->mUnk_0c)
+                                                       : -FX_Div(v1->mUnk_08, v1->mUnk_0c);
             v24 = v1->mUnk_08;
             v25 = v24 > 0 ? v24 : -v24;
             if (v25 > 0x52) {

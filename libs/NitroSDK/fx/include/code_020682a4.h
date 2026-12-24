@@ -4,4 +4,4 @@
 
 extern const s16 data_02128e64[];
 
-s32 func_020682a4(s32 a0, s32 a1);
+s32 FX_Atan2(s32 y, s32 x);

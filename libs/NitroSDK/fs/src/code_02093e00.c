@@ -346,7 +346,7 @@ s32 func_02093e00(s16 *a0, u32 a1, s32 a2, s32 a3) {
     } else {
         v2 = a3;
     }
-    if (v2 < 0x7ff0 && (v3 = func_02067ca0(0x7ff0, v2)) > 0x1000) {
+    if (v2 < 0x7ff0 && (v3 = FX_Div(0x7ff0, v2)) > 0x1000) {
         for (v1 = 0; v1 < a1; v1++) {
             v10 = a0[v1] << 0xc;
             a0[v1] = MUL_FIXED12_ROUNDED_S64(v10, v3) >> 0xc;

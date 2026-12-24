@@ -103,7 +103,7 @@ void func_ov003_02186e50(struct Unk0200cf88 *a0, s32 a1, s32 a2) {
     v14 = func_02028120(a0);
     v15 = ((s64) v14 * 0x19a0 + 0x800) >> 12;
     if (v13 < (s32) (((s64) v15 * v15 + 0x800) >> 12)) {
-        func_01ff832c(func_02067ca0(v15, FX_Sqrt(v13)), &b12, &a0->mUnk_2dc, &a0->mUnk_3c0[v5]);
+        func_01ff832c(FX_Div(v15, FX_Sqrt(v13)), &b12, &a0->mUnk_2dc, &a0->mUnk_3c0[v5]);
     }
     v16 = func_02028120(a0);
     func_01ff832c(((s64) v16 * -0x280a + 0x800) >> 12, &b0, &a0->mUnk_2a0, &b12);

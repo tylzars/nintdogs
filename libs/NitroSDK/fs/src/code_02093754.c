@@ -42,7 +42,7 @@ s32 func_02093bc4(struct Unk02093bc4 *a0, s16 *a1, s32 a2) {
     } else if ((u32) a2 < 0x1f40) {
         v5 = 2;
     }
-    v12 = func_02067ca0(a2, 0x30 / v5);
+    v12 = FX_Div(a2, 0x30 / v5);
     v13 = a2 << 0xc;
     for (v14 = 0; v14 < v13 && v2 < 0x30; v14 += v12) {
         v18 = 0;
@@ -263,7 +263,7 @@ s32 func_02093760(struct Unk02093bc4 *a0, struct Unk02093bc4 *a1, s32 *a2) {
             v25 -= v27 * 2;
         }
         v3 = v24 + v25;
-        v7 = func_02067ca0(v7 + v3, (48 - (v1 >= 0 ? v1 : -v1)) * 2);
+        v7 = FX_Div(v7 + v3, (48 - (v1 >= 0 ? v1 : -v1)) * 2);
         if (v7 > v2) {
             v2 = v7;
             *a2 = v1;

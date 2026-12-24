@@ -12,4 +12,4 @@ struct Unk0206a3dc {
 };
 
 void func_0206670c(struct Unk0206a3dc *a0, s32 a1, s32 a2);
-void func_02066718(struct Unk0206a3dc *a0, s32 a1, s32 a2);
+void MTX_Rot22_(struct Unk0206a3dc *dst, s32 sinVal, s32 cosVal);

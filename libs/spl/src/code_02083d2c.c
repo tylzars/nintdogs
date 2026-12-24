@@ -45,7 +45,7 @@ void func_02083e9c(ParticleInstance *a0, struct Unk02081174 *a1, struct Unk02085
         }
         func_02085b48(&a1->mUnk_10, v12);
         v12->mEmitterPosition = a0->mEmitterPosition;
-        v13 = func_02067ca0(v2->mVelocityScale << 0xc, 0xff000);
+        v13 = FX_Div(v2->mVelocityScale << 0xc, 0xff000);
         v12->mVelocity.x = func_02083e9c_inline2(MUL_FIXED12_ROUNDED_S64(a0->mVelocity.x, v13), v2);
         v12->mVelocity.y = func_02083e9c_inline2(MUL_FIXED12_ROUNDED_S64(a0->mVelocity.y, v13), v2);
         v12->mVelocity.z = func_02083e9c_inline2(MUL_FIXED12_ROUNDED_S64(a0->mVelocity.z, v13), v2);

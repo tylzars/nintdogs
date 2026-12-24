@@ -1,7 +1,7 @@
 #include "code_02074794.h"
 #include "code_02074848.h"
 
-void func_020670dc(const MtxFx43 *a0, const MtxFx43 *a1, MtxFx43 *a2);
+void MTX_Concat43(const MtxFx43 *a0, const MtxFx43 *a1, MtxFx43 *a2);
 
 // Returns the inverse of the camera matrix, computing it when it is out of date.
 MtxFx43 *NNS_G3dGlbGetInvV(void) {
@@ -14,7 +14,7 @@ MtxFx43 *NNS_G3dGlbGetInvV(void) {
 
 // Computes the camera matrix with the base transform applied, and its inverse.
 void calcSrtCameraMtx_(void) {
-    func_020670dc((MtxFx43 *) &NNS_G3dGlb.mPrmBaseRot, &NNS_G3dGlb.mCameraMtx, &NNS_G3dGlb.mSrtCameraMtx);
+    MTX_Concat43((MtxFx43 *) &NNS_G3dGlb.mPrmBaseRot, &NNS_G3dGlb.mCameraMtx, &NNS_G3dGlb.mSrtCameraMtx);
     MTX_ScaleApply43(&NNS_G3dGlb.mSrtCameraMtx, &NNS_G3dGlb.mSrtCameraMtx, NNS_G3dGlb.mPrmBaseScale.x,
                      NNS_G3dGlb.mPrmBaseScale.y, NNS_G3dGlb.mPrmBaseScale.z);
     MTX_Inverse43(&NNS_G3dGlb.mSrtCameraMtx, &NNS_G3dGlb.mInvSrtCameraMtx);

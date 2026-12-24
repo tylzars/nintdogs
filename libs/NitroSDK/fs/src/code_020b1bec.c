@@ -44,7 +44,7 @@ static inline s32 func_020b1ddc_inline(Vec3 *a0, Vec3 *a1, s32 a2, Vec3 *a3) {
                      ((s32) (((s64) v2 * v2 + 0x800) >> 12) + (s32) (((s64) v1 * v1 + 0x800) >> 12));
                 if (v4 != 0 && v4 < (s32) (((s64) a2 * a2 + 0x800) >> 12)) {
                     v5 = FX_Sqrt(v4);
-                    v6 = func_02067ca0(a2 - v5, v5);
+                    v6 = FX_Div(a2 - v5, v5);
                     a3->x += (s32) (((s64) v2 * v6 + 0x800) >> 12);
                     a3->y += (s32) (((s64) v1 * v6 + 0x800) >> 12);
                     a3->z += (s32) (((s64) v3 * v6 + 0x800) >> 12);
@@ -200,7 +200,7 @@ s32 func_020b1bec(Vec3 *a0, s32 a1, s32 a2, Vec3 *a3, struct Unk020b1becB *a4) {
     v3 = (s32) (((s64) v1 * v1 + 0x800) >> 12) + (s32) (((s64) v2 * v2 + 0x800) >> 12);
     if (v3 > (s32) (((s64) a2 * a2 + 0x800) >> 12)) {
         v4 = FX_Sqrt(v3);
-        v5 = func_02067ca0(a2 - v4, v4);
+        v5 = FX_Div(a2 - v4, v4);
         v6 = a0->x;
         if (v6 >= 0) {
             if (a4->mUnk_00 <= 0) {

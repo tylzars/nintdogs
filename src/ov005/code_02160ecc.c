@@ -119,8 +119,8 @@ void func_ov005_0216231c(void) {
     v2 = 0;
     for (v3 = 0; v3 < 6; v3++) {
         func_ov005_0215ef18(v3, data_ov005_02165fa4->mUnk_60[v3],
-                            func_02067ca0(data_ov005_02165fa4->mUnk_30[v3] + data_ov005_02165fa4->mUnk_48[v3] << 0xc,
-                                          data_ov005_02165eb8[v3] * 0x64 << 0xc));
+                            FX_Div(data_ov005_02165fa4->mUnk_30[v3] + data_ov005_02165fa4->mUnk_48[v3] << 0xc,
+                                   data_ov005_02165eb8[v3] * 0x64 << 0xc));
         if (data_ov005_02165fa4->mUnk_60[v3] != 0) {
             v2 = 1;
         }
@@ -200,7 +200,7 @@ void func_ov005_0216231c(void) {
     v28->mRows[2].y = b12.y;
     v28->mRows[2].z = b12.z;
     v29 = func_020a5fcc();
-    v30 = func_02067ca0(v29->mUnk_00.mUnk_6c, func_020a5fcc()->mUnk_00.mUnk_6e);
+    v30 = FX_Div(v29->mUnk_00.mUnk_6c, func_020a5fcc()->mUnk_00.mUnk_6e);
     v31 = (s64) v30 * 0xd72;
     v32 = (v31 + 0x800) >> 12;
     v33 = data_ov005_02165fa4->mUnk_84;

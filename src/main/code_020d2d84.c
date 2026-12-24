@@ -469,7 +469,7 @@ void func_020d2d84(void) {
             }
             data_02159e64->mUnk_8c = func_020d4d94;
             data_02159e64->mUnk_90 = -(data_02159e64->mUnk_6e * 8) / 15;
-            v8 = data_02134f84.mUnk_18(func_02067ca0(data_02159e64->mUnk_6e << 12, 0xf000));
+            v8 = data_02134f84.mUnk_18(FX_Div(data_02159e64->mUnk_6e << 12, 0xf000));
             data_02159e64->mUnk_92 = ((s32) (((s64) v8 * 0xc0000 + 0x800) >> 12) >> 12) - 0xc0;
             break;
         case 2:
@@ -672,7 +672,7 @@ void func_020d2d84(void) {
             }
             data_02159e64->mUnk_8c = func_020d4a88;
             data_02159e64->mUnk_90 = -8 - -(data_02159e64->mUnk_6e * 8) / 15;
-            v8 = data_02134f84.mUnk_18(func_02067ca0(data_02159e64->mUnk_6e << 12, 0xf000));
+            v8 = data_02134f84.mUnk_18(FX_Div(data_02159e64->mUnk_6e << 12, 0xf000));
             data_02159e64->mUnk_92 = (s32) (((s64) v8 * 0xc0000 + 0x800) >> 12) >> 12;
             break;
     }

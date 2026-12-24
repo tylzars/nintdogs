@@ -352,7 +352,7 @@ void func_0211d2d8(void) {
         }
         if (data_0215a080->mUnk_12 != -1) {
             if ((s16) data_0215a080->mUnk_10 <= 0x7f) {
-                v6 = 0xf000 - func_02067ca0((s16) data_0215a080->mUnk_10 * (s16) 0xf << 0xc, 0x7f000);
+                v6 = 0xf000 - FX_Div((s16) data_0215a080->mUnk_10 * (s16) 0xf << 0xc, 0x7f000);
                 v12 = data_0213187c.mUnk_02;
                 for (i = 0; i < v12; i++) {
                     v11 = data_0215a080->mUnk_190[data_021318c4[data_0215a080->mUnk_14].mUnk_10].mUnk_00[i];
@@ -671,7 +671,7 @@ void func_0211cac0(s32 a0) {
 s32 func_0211ca70(void) {
     s32 v1;
 
-    v1 = func_02067ca0(data_0215a080->mUnk_04, 0x64000);
+    v1 = FX_Div(data_0215a080->mUnk_04, 0x64000);
     if (v1 >= 0x1000) {
         data_0215a080->mUnk_04 = 0;
         return 0x1000;

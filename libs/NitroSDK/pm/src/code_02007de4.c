@@ -3316,7 +3316,7 @@ static inline s32 func_0200b890_inline(s32 a0, s32 a1) {
 }
 
 static inline s32 func_0200b890_inline2(s32 a0, s32 a1, s32 a2, s32 a3) {
-    return a3 == 0 ? a0 + a1 + a2 : func_02067ca0(a0 + a1 + a2, a3);
+    return a3 == 0 ? a0 + a1 + a2 : FX_Div(a0 + a1 + a2, a3);
 }
 
 s32 func_0200b890(void *a0, void *a1, void *a2) {
@@ -3360,7 +3360,7 @@ static inline s32 func_0200b634_inline(const Vec3 *a0, const Vec3 *a1, const Vec
 }
 
 static inline s32 func_0200b634_inline2(s32 a0, s32 a1, s32 a2, s32 a3) {
-    return a3 == 0 ? a0 + a1 + a2 : func_02067ca0(a0 + a1 + a2, a3);
+    return a3 == 0 ? a0 + a1 + a2 : FX_Div(a0 + a1 + a2, a3);
 }
 
 void func_0200b634(void *a0, const void *a1, const void *a2, const void *a3, const void *a4) {
@@ -3948,7 +3948,7 @@ void func_02009688(struct Unk0200cf88 *a0) {
                     b24.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
                     b24.y = NNS_G3dGlb.mCameraMtx.mRows[1].z;
                     b24.z = NNS_G3dGlb.mCameraMtx.mRows[2].z;
-                    v2 = func_02067ca0(func_020a5fcc()->mUnk_00.mUnk_6c, func_020a5fcc()->mUnk_00.mUnk_6e);
+                    v2 = FX_Div(func_020a5fcc()->mUnk_00.mUnk_6c, func_020a5fcc()->mUnk_00.mUnk_6e);
                     v5 = -a0->mUnk_8a8[i].z;
                     v3 = (s32) (((s64) v5 * v2 + 0x800) >> 12);
                     v4 = (s32) (((s64) v3 * 0x2b + 0x800) >> 12);

@@ -181,7 +181,7 @@ void func_ov003_02183c34(struct Unk0200cf88 *a0) {
     v5 = func_02028120(a0);
     v6 = ((s64) v5 * 0x19a0 + 0x800) >> 12;
     if (v4 < (s32) (((s64) v6 * v6 + 0x800) >> 12)) {
-        func_01ff832c(func_02067ca0(v6, FX_Sqrt(v4)), &b0.mUnk_00, a0->mUnk_348, &a0->mUnk_420);
+        func_01ff832c(FX_Div(v6, FX_Sqrt(v4)), &b0.mUnk_00, a0->mUnk_348, &a0->mUnk_420);
     }
     a0->mUnk_3b4 = a0->mUnk_420;
     func_ov003_0218414c(a0);

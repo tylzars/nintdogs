@@ -136,7 +136,7 @@ void func_0200313c(void) {
     func_020801ac();
     OS_InitTick();
     OS_InitAlarm();
-    func_02068740();
+    FX_Init();
     GXi_DmaId = 3;
     GX_Init();
     GX_DispOff();

@@ -245,7 +245,7 @@ s32 func_ov005_0215f6e4(s32 a0) {
         return 0x3e32;
     }
     if (a0 < 0x99a) {
-        v1 = func_02067ca0(a0 - 0xcd, 0x8cd);
+        v1 = FX_Div(a0 - 0xcd, 0x8cd);
         return (u16) (((s32) (((s64) v1 * 0xd000 + 0x800) >> 12) >> 0xc) + 0x12 & 0xff |
                       (((s32) (((s64) v1 * 0xe000 + 0x800) >> 12) >> 0xc) + 0x11 & 0xff) << 5 |
                       (((s32) ((((s64) v1 << 0x10) + 0x800) >> 12) >> 0xc) + 0xf & 0xff) << 0xa);

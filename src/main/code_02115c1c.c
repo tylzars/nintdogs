@@ -83,10 +83,10 @@ void func_02115c1c(struct Unk02115c1c *a0) {
     }
     v2 = data_02124e64;
     v3 = v1->mUnk_0c >> 4 << 1;
-    func_02066718(&b8, v2[v3], v2[v3 + 1]);
+    MTX_Rot22_(&b8, v2[v3], v2[v3 + 1]);
     v4 = data_02124e64;
     v5 = v1->mUnk_1c >> 4 << 1;
-    func_02066718(&b24, v4[v5], v4[v5 + 1]);
+    MTX_Rot22_(&b24, v4[v5], v4[v5 + 1]);
     v6 = &data_021317b4;
     v7 = &data_021317ac;
     G2x_SetBGyAffine_(&reg_G2S_DB_BG2PA, &b8.mUnk_00, v7->mUnk_00, v7->mUnk_01, v6->mUnk_00, v6->mUnk_01);

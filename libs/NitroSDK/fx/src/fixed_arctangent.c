@@ -1,7 +1,7 @@
 #include "fixed_arctangent.h"
 
 extern const s16 FX_AtanIdxTable_[];
-s32 func_02067ca0(s32 a0, s32 a1);
+s32 FX_Div(s32 a0, s32 a1);
 
 u16 FX_Atan2Idx(s32 y, s32 x) {
     s32 c;
@@ -82,7 +82,7 @@ u16 FX_Atan2Idx(s32 y, s32 x) {
         return 0;
     }
     if (e != 0) {
-        return d + FX_AtanIdxTable_[func_02067ca0(c, x) >> 5];
+        return d + FX_AtanIdxTable_[FX_Div(c, x) >> 5];
     }
-    return d - FX_AtanIdxTable_[func_02067ca0(c, x) >> 5];
+    return d - FX_AtanIdxTable_[FX_Div(c, x) >> 5];
 }

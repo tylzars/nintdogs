@@ -128,7 +128,7 @@ void func_020b70e0(struct Unk020b8774B *a0, struct Unk0206ab00 *a1, s32 a2) {
     if (v15 <= 0) {
         v15 = -v15;
     }
-    v17 = func_02067ca0(v15, v14);
+    v17 = FX_Div(v15, v14);
     func_020b2b3c(&b8, &b10, &b60, &b24, &b36);
     func_020b2a54((struct Unk0200cf88 *) func_01ffdb08(b8), &b180);
     func_020b2a54((struct Unk0200cf88 *) func_01ffdb08(b10), &b192);
@@ -150,10 +150,10 @@ void func_020b70e0(struct Unk020b8774B *a0, struct Unk0206ab00 *a1, s32 a2) {
     if (v26 <= 0) {
         v26 = -v26;
     }
-    v27 = func_02067ca0(v26, v25);
+    v27 = FX_Div(v26, v25);
     VEC_Subtract(&b12, &b60, &b264);
     func_01ff832c(VEC_Mag(&b264), &b24, &b60, &b12);
-    v28 = func_02067ca0(v17, a2);
+    v28 = FX_Div(v17, a2);
     if (v28 < v27) {
         v28 = v27;
     }
@@ -210,10 +210,10 @@ void func_020b6df0(Vec3 *a0, Vec3 *a1, Vec3 *a2, Vec3 *a3, Vec3 *a4, struct Unk0
         }
         VEC_Subtract(a0, a2, &b52);
         v4 = VEC_DotProduct(&b52, a4);
-        v5 = func_02067ca0(v4, VEC_DotProduct(&b52, a3));
+        v5 = FX_Div(v4, VEC_DotProduct(&b52, a3));
         VEC_Subtract(a1, a2, &b64);
         v6 = VEC_DotProduct(&b64, a4);
-        v7 = func_02067ca0(v6, VEC_DotProduct(&b64, a3));
+        v7 = FX_Div(v6, VEC_DotProduct(&b64, a3));
     } else {
         v5 = 0x64000;
         v7 = -v5;
@@ -237,7 +237,7 @@ void func_020b6df0(Vec3 *a0, Vec3 *a1, Vec3 *a2, Vec3 *a3, Vec3 *a4, struct Unk0
             }
             VEC_Subtract(&b28, a2, &b76);
             v15 = VEC_DotProduct(&b76, a4);
-            v16 = func_02067ca0(v15, VEC_DotProduct(&b76, a3));
+            v16 = FX_Div(v15, VEC_DotProduct(&b76, a3));
             if (v16 < v5) {
                 v5 = v16;
                 a0->x = b28.x;
@@ -246,7 +246,7 @@ void func_020b6df0(Vec3 *a0, Vec3 *a1, Vec3 *a2, Vec3 *a3, Vec3 *a4, struct Unk0
             }
             VEC_Subtract(&b40, a2, &b88);
             v17 = VEC_DotProduct(&b88, a4);
-            v18 = func_02067ca0(v17, VEC_DotProduct(&b88, a3));
+            v18 = FX_Div(v17, VEC_DotProduct(&b88, a3));
             if (v18 > v7) {
                 v7 = v18;
                 a1->x = b40.x;
@@ -318,7 +318,7 @@ void func_020b6a24(struct Unk020b8774B *a0, struct Unk0206ab00 *a1, s32 a2, s32 
     if (v13 <= 0) {
         v13 = -v13;
     }
-    v15 = func_02067ca0(v13, v12);
+    v15 = FX_Div(v13, v12);
     func_020b6df0(&b152, &b164, &b56, &b20, &b32, (struct Unk020b6df0C *) a3);
     VEC_Subtract(&b152, &b56, &b176);
     VEC_Subtract(&b164, &b56, &b188);
@@ -333,10 +333,10 @@ void func_020b6a24(struct Unk020b8774B *a0, struct Unk0206ab00 *a1, s32 a2, s32 
     VEC_CrossProduct(&b44, &b32, &b20);
     v21 = VEC_DotProduct(&b176, &b20);
     v22 = VEC_DotProduct(&b176, &b32) > 0 ? VEC_DotProduct(&b176, &b32) : -VEC_DotProduct(&b176, &b32);
-    v23 = func_02067ca0(v22, v21);
+    v23 = FX_Div(v22, v21);
     VEC_Subtract(&b8, &b56, &b236);
     func_01ff832c(VEC_Mag(&b236), &b20, &b56, &b8);
-    v24 = func_02067ca0(v15, a2);
+    v24 = FX_Div(v15, a2);
     if (v24 < v23) {
         v24 = v23;
     }

@@ -96,15 +96,15 @@ s32 func_020b0180(void *a0, void *a1, void *a2, void *a3, void *a4) {
         b328[5].y = ROUND12((s64) b256[5].y * v9);
         b328[5].z = ROUND12((s64) b256[5].z * v9);
     } else {
-        v9 = func_02067ca0(ROUND12((s64) v2->y * v2->z), v2->x);
+        v9 = FX_Div(ROUND12((s64) v2->y * v2->z), v2->x);
         b328[0].x = ROUND12((s64) b256[0].x * v9);
         b328[0].y = ROUND12((s64) b256[0].y * v9);
         b328[0].z = ROUND12((s64) b256[0].z * v9);
-        v9 = func_02067ca0(ROUND12((s64) v2->z * v2->x), v2->y);
+        v9 = FX_Div(ROUND12((s64) v2->z * v2->x), v2->y);
         b328[2].x = ROUND12((s64) b256[2].x * v9);
         b328[2].y = ROUND12((s64) b256[2].y * v9);
         b328[2].z = ROUND12((s64) b256[2].z * v9);
-        v9 = func_02067ca0(ROUND12((s64) v2->x * v2->y), v2->z);
+        v9 = FX_Div(ROUND12((s64) v2->x * v2->y), v2->z);
         b328[4].x = ROUND12((s64) b256[4].x * v9);
         b328[4].y = ROUND12((s64) b256[4].y * v9);
         b328[4].z = ROUND12((s64) b256[4].z * v9);
@@ -145,7 +145,7 @@ s32 func_020b0180(void *a0, void *a1, void *a2, void *a3, void *a4) {
         Vec3 b184[3];
         Vec3 b220[3];
 
-        v11 = (func_02067ca0(VEC_DotProduct(v10, &b160), VEC_Mag(v10)) >> 3) + 0xcc;
+        v11 = (FX_Div(VEC_DotProduct(v10, &b160), VEC_Mag(v10)) >> 3) + 0xcc;
         func_020b0180_inline2(&b184[0], v1->mUnk_c8.mRows[0].x, v1->mUnk_c8.mRows[0].y, v1->mUnk_c8.mRows[0].z);
         func_020b0180_inline2(&b184[1], v1->mUnk_c8.mRows[1].x, v1->mUnk_c8.mRows[1].y, v1->mUnk_c8.mRows[1].z);
         func_020b0180_inline2(&b184[2], v1->mUnk_c8.mRows[2].x, v1->mUnk_c8.mRows[2].y, v1->mUnk_c8.mRows[2].z);

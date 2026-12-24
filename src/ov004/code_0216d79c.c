@@ -99,12 +99,12 @@ void func_ov004_0216da84(s32 a0, MtxFx43 *a1, s32 a2) {
     } else {
         v4 = 0xc00;
     }
-    v7 = -(u16) (((s64) func_020682a4(b0.y, FX_Sqrt(func_ov004_0216da84_inline2(b0.z, b0.z) +
-                                                    func_ov004_0216da84_inline2(b0.x, b0.x))) *
+    v7 = -(u16) (((s64) FX_Atan2(b0.y, FX_Sqrt(func_ov004_0216da84_inline2(b0.z, b0.z) +
+                                               func_ov004_0216da84_inline2(b0.x, b0.x))) *
                       0x28be60db9391LL +
                   0x80000000000LL) >>
                  44);
-    v6 = ((s64) func_020682a4(b0.x, b0.z) * 0x28be60db9391LL + 0x80000000000LL) >> 44;
+    v6 = ((s64) FX_Atan2(b0.x, b0.z) * 0x28be60db9391LL + 0x80000000000LL) >> 44;
     if (b0.y > 0) {
         v8 = -v6;
     } else {

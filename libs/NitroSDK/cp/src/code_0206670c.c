@@ -2,11 +2,11 @@
 
 #pragma thumb on
 
-void func_02066718(struct Unk0206a3dc *a0, s32 a1, s32 a2) {
-    a0->mUnk_00 = a2;
-    a0->mUnk_04 = a1;
-    a0->mUnk_08 = -a1;
-    a0->mUnk_0c = a2;
+void MTX_Rot22_(struct Unk0206a3dc *dst, s32 sinVal, s32 cosVal) {
+    dst->mUnk_00 = cosVal;
+    dst->mUnk_04 = sinVal;
+    dst->mUnk_08 = -sinVal;
+    dst->mUnk_0c = cosVal;
 }
 
 #pragma thumb off

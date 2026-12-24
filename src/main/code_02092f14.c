@@ -41,7 +41,7 @@ void func_02092f14(struct Unk02093bc4 *a0, s16 *a1, u32 a2) {
     for (i = 0; i < 8; i++) {
         v9[i] = 0;
     }
-    v4 = func_02067ca0(a2 << 12, 0x1e000);
+    v4 = FX_Div(a2 << 12, 0x1e000);
     v5 = v4;
     if ((v4 >> 12) < 128) {
         v2 = (v4 >> 12) + 1;
@@ -65,7 +65,7 @@ void func_02092f14(struct Unk02093bc4 *a0, s16 *a1, u32 a2) {
             y = x * 255 / 128;
         }
         if (x > 42) {
-            z = func_02067ca0(y << 12, x << 12);
+            z = FX_Div(y << 12, x << 12);
             for (j = 0; j < 32; j++) {
                 data_027c005c.mUnk_00[j] = (s32) (((s64) z * (data_027c005c.mUnk_00[j] << 12) + 0x800) >> 12) >> 12;
                 if (data_027c005c.mUnk_00[j] > 255) {

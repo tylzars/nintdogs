@@ -66,7 +66,7 @@ void func_020e3d00(struct Unk02159ea0B *a0, s32 a1, s32 a2) {
     } else if (v1 < 0x5800) {
         a0->mUnk_04 = data_021445c0 | (data_021445bc << 5) | (data_021445b0 << 10);
         a0->mUnk_06 = data_021445d4 | (data_021445d0 << 5) | (data_021445cc << 10);
-        a0->mUnk_08 = func_02067ca0(v1 - 0x5000, 0x800);
+        a0->mUnk_08 = FX_Div(v1 - 0x5000, 0x800);
         a0->mUnk_10 = 0;
     } else if (v1 < 0x6800) {
         a0->mUnk_04 = data_021445d4 | (data_021445d0 << 5) | (data_021445cc << 10);
@@ -76,7 +76,7 @@ void func_020e3d00(struct Unk02159ea0B *a0, s32 a1, s32 a2) {
     } else if (v1 < 0x7000) {
         a0->mUnk_04 = data_021445d4 | (data_021445d0 << 5) | (data_021445cc << 10);
         a0->mUnk_06 = data_021445c8 | (data_021445c4 << 5) | (data_021445a8 << 10);
-        a0->mUnk_08 = func_02067ca0(v1 - 0x6800, 0x800);
+        a0->mUnk_08 = FX_Div(v1 - 0x6800, 0x800);
         a0->mUnk_10 = 0;
     } else if (v1 < 0x11000) {
         a0->mUnk_04 = data_021445c8 | (data_021445c4 << 5) | (data_021445a8 << 10);
@@ -86,7 +86,7 @@ void func_020e3d00(struct Unk02159ea0B *a0, s32 a1, s32 a2) {
     } else if (v1 < 0x11800) {
         a0->mUnk_04 = data_021445c8 | (data_021445c4 << 5) | (data_021445a8 << 10);
         a0->mUnk_06 = data_021445ac | (data_021445b8 << 5) | (data_021445b4 << 10);
-        a0->mUnk_08 = func_02067ca0(v1 - 0x11000, 0x800);
+        a0->mUnk_08 = FX_Div(v1 - 0x11000, 0x800);
         a0->mUnk_10 = 1;
     } else if (v1 < 0x12800) {
         a0->mUnk_04 = data_021445ac | (data_021445b8 << 5) | (data_021445b4 << 10);
@@ -96,7 +96,7 @@ void func_020e3d00(struct Unk02159ea0B *a0, s32 a1, s32 a2) {
     } else if (v1 < 0x13000) {
         a0->mUnk_04 = data_021445ac | (data_021445b8 << 5) | (data_021445b4 << 10);
         a0->mUnk_06 = data_021445c0 | (data_021445bc << 5) | (data_021445b0 << 10);
-        a0->mUnk_08 = func_02067ca0(v1 - 0x12800, 0x800);
+        a0->mUnk_08 = FX_Div(v1 - 0x12800, 0x800);
         a0->mUnk_10 = 2;
     } else {
         a0->mUnk_04 = data_021445c0 | (data_021445bc << 5) | (data_021445b0 << 10);

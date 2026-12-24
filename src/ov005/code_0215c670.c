@@ -112,7 +112,7 @@ void func_ov005_0215c9ac(struct Unk0200cf88 *a0) {
             v20 = func_02028120(a0);
             v21 = ((s64) v20 * 0x19a0 + 0x800) >> 12;
             if (v19 < (s32) (((s64) v21 * v21 + 0x800) >> 12)) {
-                func_01ff832c(func_02067ca0(v21, FX_Sqrt(v19)), &b24, &a0->mUnk_2dc, a0->mUnk_3c0);
+                func_01ff832c(FX_Div(v21, FX_Sqrt(v19)), &b24, &a0->mUnk_2dc, a0->mUnk_3c0);
             }
             v2 = 1;
         }

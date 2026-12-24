@@ -49,7 +49,7 @@ void func_020b6964(struct Unk020b8774B *a0, Vec3 *a1, s32 a2) {
     a0->mUnk_18.z = 0;
     v2 = data_0213eeb0;
     v3 = func_02028120(v1);
-    v4 = func_02068654(func_02067ca0((s32) (((s64) v3 * v2 + 0x800) >> 12), VEC_Distance(&a0->mUnk_0c, &a0->mUnk_00)));
+    v4 = func_02068654(FX_Div((s32) (((s64) v3 * v2 + 0x800) >> 12), VEC_Distance(&a0->mUnk_0c, &a0->mUnk_00)));
     a0->mUnk_24 = (s32) (((s64) v4 * 0x1680000 + 0x80000) >> 20);
 }
 
@@ -85,8 +85,7 @@ void func_020b6740(struct Unk020b8774B *a0, Vec3 *a1, s32 a2) {
         a0->mUnk_18.y = 0x1000;
         a0->mUnk_18.z = 0;
         v14 = func_02028120(v12);
-        v15 = func_02068654(
-            func_02067ca0((s32) (((s64) v9 * v14 + 0x800) >> 12), VEC_Distance(&a0->mUnk_0c, &a0->mUnk_00)));
+        v15 = func_02068654(FX_Div((s32) (((s64) v9 * v14 + 0x800) >> 12), VEC_Distance(&a0->mUnk_0c, &a0->mUnk_00)));
         a0->mUnk_24 = (s32) (((s64) v15 * 0x1680000 + 0x80000) >> 20);
         return;
     }
@@ -106,7 +105,7 @@ void func_020b6740(struct Unk020b8774B *a0, Vec3 *a1, s32 a2) {
     a0->mUnk_18.y = 0x1000;
     a0->mUnk_18.z = 0;
     v7 = func_02028120(v5);
-    v8 = func_02068654(func_02067ca0((s32) (((s64) v2 * v7 + 0x800) >> 12), VEC_Distance(&a0->mUnk_0c, &a0->mUnk_00)));
+    v8 = func_02068654(FX_Div((s32) (((s64) v2 * v7 + 0x800) >> 12), VEC_Distance(&a0->mUnk_0c, &a0->mUnk_00)));
     a0->mUnk_24 = (s32) (((s64) v8 * 0x1680000 + 0x80000) >> 20);
 }
 
@@ -142,8 +141,7 @@ void func_020b651c(struct Unk020b8774B *a0, Vec3 *a1, s32 a2) {
         a0->mUnk_18.y = 0x1000;
         a0->mUnk_18.z = 0;
         v14 = func_02028120(v12);
-        v15 = func_02068654(
-            func_02067ca0((s32) (((s64) v9 * v14 + 0x800) >> 12), VEC_Distance(&a0->mUnk_0c, &a0->mUnk_00)));
+        v15 = func_02068654(FX_Div((s32) (((s64) v9 * v14 + 0x800) >> 12), VEC_Distance(&a0->mUnk_0c, &a0->mUnk_00)));
         a0->mUnk_24 = (s32) (((s64) v15 * 0x1680000 + 0x80000) >> 20);
         return;
     }
@@ -163,7 +161,7 @@ void func_020b651c(struct Unk020b8774B *a0, Vec3 *a1, s32 a2) {
     a0->mUnk_18.y = 0x1000;
     a0->mUnk_18.z = 0;
     v7 = func_02028120(v5);
-    v8 = func_02068654(func_02067ca0((s32) (((s64) v2 * v7 + 0x800) >> 12), VEC_Distance(&a0->mUnk_0c, &a0->mUnk_00)));
+    v8 = func_02068654(FX_Div((s32) (((s64) v2 * v7 + 0x800) >> 12), VEC_Distance(&a0->mUnk_0c, &a0->mUnk_00)));
     a0->mUnk_24 = (s32) (((s64) v8 * 0x1680000 + 0x80000) >> 20);
 }
 
@@ -199,8 +197,7 @@ void func_020b62f8(struct Unk020b8774B *a0, Vec3 *a1, s32 a2) {
         a0->mUnk_18.y = 0x1000;
         a0->mUnk_18.z = 0;
         v14 = func_02028120(v12);
-        v15 = func_02068654(
-            func_02067ca0((s32) (((s64) v9 * v14 + 0x800) >> 12), VEC_Distance(&a0->mUnk_0c, &a0->mUnk_00)));
+        v15 = func_02068654(FX_Div((s32) (((s64) v9 * v14 + 0x800) >> 12), VEC_Distance(&a0->mUnk_0c, &a0->mUnk_00)));
         a0->mUnk_24 = (s32) (((s64) v15 * 0x1680000 + 0x80000) >> 20);
         return;
     }
@@ -220,7 +217,7 @@ void func_020b62f8(struct Unk020b8774B *a0, Vec3 *a1, s32 a2) {
     a0->mUnk_18.y = 0x1000;
     a0->mUnk_18.z = 0;
     v7 = func_02028120(v5);
-    v8 = func_02068654(func_02067ca0((s32) (((s64) v2 * v7 + 0x800) >> 12), VEC_Distance(&a0->mUnk_0c, &a0->mUnk_00)));
+    v8 = func_02068654(FX_Div((s32) (((s64) v2 * v7 + 0x800) >> 12), VEC_Distance(&a0->mUnk_0c, &a0->mUnk_00)));
     a0->mUnk_24 = (s32) (((s64) v8 * 0x1680000 + 0x80000) >> 20);
 }
 
@@ -256,8 +253,7 @@ void func_020b60d4(struct Unk020b8774B *a0, Vec3 *a1, s32 a2) {
         a0->mUnk_18.y = 0x1000;
         a0->mUnk_18.z = 0;
         v14 = func_02028120(v12);
-        v15 = func_02068654(
-            func_02067ca0((s32) (((s64) v9 * v14 + 0x800) >> 12), VEC_Distance(&a0->mUnk_0c, &a0->mUnk_00)));
+        v15 = func_02068654(FX_Div((s32) (((s64) v9 * v14 + 0x800) >> 12), VEC_Distance(&a0->mUnk_0c, &a0->mUnk_00)));
         a0->mUnk_24 = (s32) (((s64) v15 * 0x1680000 + 0x80000) >> 20);
         return;
     }
@@ -277,6 +273,6 @@ void func_020b60d4(struct Unk020b8774B *a0, Vec3 *a1, s32 a2) {
     a0->mUnk_18.y = 0x1000;
     a0->mUnk_18.z = 0;
     v7 = func_02028120(v5);
-    v8 = func_02068654(func_02067ca0((s32) (((s64) v2 * v7 + 0x800) >> 12), VEC_Distance(&a0->mUnk_0c, &a0->mUnk_00)));
+    v8 = func_02068654(FX_Div((s32) (((s64) v2 * v7 + 0x800) >> 12), VEC_Distance(&a0->mUnk_0c, &a0->mUnk_00)));
     a0->mUnk_24 = (s32) (((s64) v8 * 0x1680000 + 0x80000) >> 20);
 }

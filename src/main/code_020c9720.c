@@ -306,7 +306,7 @@ void func_020c9c4c(void *a0) {
 
     v1 = a0;
     if (v1->mUnk_24 == 1) {
-        v1->mUnk_70 = func_02067ca0((v1->mUnk_2c << 0xc) / v1->mUnk_2e, data_02142bec + 0x2000);
+        v1->mUnk_70 = FX_Div((v1->mUnk_2c << 0xc) / v1->mUnk_2e, data_02142bec + 0x2000);
     }
     func_020c9c4c_inline(v1->mUnk_6c, v1->mUnk_6e, v1->mUnk_70, v1->mUnk_74, v1->mUnk_78);
     func_020c9c4c_inline2(&v1->mUnk_30, &v1->mUnk_54, &v1->mUnk_3c);
@@ -316,11 +316,11 @@ void func_020c9c4c(void *a0) {
     if (v1->mUnk_26 & 1) {
         v2 = data_02142bec;
         NNS_G3dGlb.mProjMtx.mRows[1].y = (s32) (((s64) NNS_G3dGlb.mProjMtx.mRows[1].y * (v2 + 0x2000) + 0x800) >> 12);
-        NNS_G3dGlb.mProjMtx.mRows[2].y = func_02067ca0(v2 + 0x1000, v2 - 0x1000);
+        NNS_G3dGlb.mProjMtx.mRows[2].y = FX_Div(v2 + 0x1000, v2 - 0x1000);
     } else {
         v2 = data_02142bec;
         NNS_G3dGlb.mProjMtx.mRows[1].y = (s32) (((s64) NNS_G3dGlb.mProjMtx.mRows[1].y * (v2 + 0x2000) + 0x800) >> 12);
-        NNS_G3dGlb.mProjMtx.mRows[2].y = func_02067ca0(v2 + 0x1000, 0x1000 - v2);
+        NNS_G3dGlb.mProjMtx.mRows[2].y = FX_Div(v2 + 0x1000, 0x1000 - v2);
     }
 }
 

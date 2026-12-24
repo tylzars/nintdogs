@@ -247,7 +247,7 @@ void func_020c2c3c(Vec3 *a0, s32 a1) {
     if (a1 >= v1) {
         return;
     }
-    v2 = func_02067ca0(a1, v1);
+    v2 = FX_Div(a1, v1);
     a0->x = func_020c2c3c_inline(a0->x, v2);
     a0->y = func_020c2c3c_inline(a0->y, v2);
     a0->z = func_020c2c3c_inline(a0->z, v2);

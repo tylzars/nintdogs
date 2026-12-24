@@ -527,7 +527,7 @@ void func_0211e344(struct Unk0211fa88 *a0) {
             } else {
                 v1 = 0;
             }
-            a0->mUnk_14 = func_0211e344_inline2(a0->mUnk_14, func_02067ca0(-a0->mUnk_118, 0xf000));
+            a0->mUnk_14 = func_0211e344_inline2(a0->mUnk_14, FX_Div(-a0->mUnk_118, 0xf000));
             if (a0->mUnk_14 <= a0->mUnk_118) {
                 a0->mUnk_14 = a0->mUnk_118;
             } else {
@@ -710,7 +710,7 @@ void func_0211e344(struct Unk0211fa88 *a0) {
             } else {
                 v1 = 0;
             }
-            a0->mUnk_14 = func_0211e344_inline3(a0->mUnk_14, func_02067ca0(-a0->mUnk_118, 0xf000));
+            a0->mUnk_14 = func_0211e344_inline3(a0->mUnk_14, FX_Div(-a0->mUnk_118, 0xf000));
             if (a0->mUnk_14 >= 0) {
                 a0->mUnk_14 = 0;
             } else {

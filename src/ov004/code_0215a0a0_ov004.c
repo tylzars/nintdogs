@@ -2089,7 +2089,7 @@ void func_ov004_0215d4b8(void) {
         v5 = data_ov004_0216e3c0;
         v5->mUnk_36c4->mUnk_04 = v5->mUnk_18;
     } else {
-        v6 = func_02067ca0(v3 << 0xc, 0x1e000);
+        v6 = FX_Div(v3 << 0xc, 0x1e000);
         v7 = data_ov004_0216e3c0;
         v4 = 0;
         v10 = (s32) (((s64) v6 * (v7->mUnk_18 - v7->mUnk_14 << 0xc) + 0x800) >> 12) + (v7->mUnk_14 << 0xc);
@@ -2155,7 +2155,7 @@ static inline BOOL func_ov004_0215cdc0_inline3(s32 a0) {
         data_ov004_0216e3c0->mUnk_36c4->mUnk_04 = data_ov004_0216e3c0->mUnk_18;
         return TRUE;
     }
-    v1 = func_02067ca0(data_ov004_0216e3c0->mUnk_08 << 0xc, a0 << 0xc);
+    v1 = FX_Div(data_ov004_0216e3c0->mUnk_08 << 0xc, a0 << 0xc);
     v3 = MUL_FIXED12_ROUNDED_S64(v1, data_ov004_0216e3c0->mUnk_16 - data_ov004_0216e3c0->mUnk_12 << 0xc) +
          (data_ov004_0216e3c0->mUnk_12 << 0xc);
     v2 = MUL_FIXED12_ROUNDED_S64(v1, data_ov004_0216e3c0->mUnk_18 - data_ov004_0216e3c0->mUnk_14 << 0xc) +
@@ -2275,7 +2275,7 @@ void func_ov004_0215cc5c(void) {
         v5 = data_ov004_0216e3c0;
         v5->mUnk_36c4->mUnk_04 = v5->mUnk_18;
     } else {
-        v6 = func_02067ca0(v3 << 0xc, 0x1e000);
+        v6 = FX_Div(v3 << 0xc, 0x1e000);
         v7 = data_ov004_0216e3c0;
         v4 = 0;
         v10 = (s32) (((s64) v6 * (v7->mUnk_18 - v7->mUnk_14 << 0xc) + 0x800) >> 12) + (v7->mUnk_14 << 0xc);
@@ -2347,7 +2347,7 @@ static inline BOOL func_ov004_0215ba94_inline5(s32 a0) {
         data_ov004_0216e3c0->mUnk_36c4->mUnk_04 = data_ov004_0216e3c0->mUnk_18;
         return TRUE;
     }
-    v1 = func_02067ca0(data_ov004_0216e3c0->mUnk_08 << 0xc, a0 << 0xc);
+    v1 = FX_Div(data_ov004_0216e3c0->mUnk_08 << 0xc, a0 << 0xc);
     v3 = MUL_FIXED12_ROUNDED_S64(v1, data_ov004_0216e3c0->mUnk_16 - data_ov004_0216e3c0->mUnk_12 << 0xc) +
          (data_ov004_0216e3c0->mUnk_12 << 0xc);
     v2 = MUL_FIXED12_ROUNDED_S64(v1, data_ov004_0216e3c0->mUnk_18 - data_ov004_0216e3c0->mUnk_14 << 0xc) +

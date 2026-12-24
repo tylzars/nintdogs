@@ -4,7 +4,7 @@
 #include "code_020681f8.h"
 #include "code_0206a78c.h"
 
-s32 func_02067ca0(s32 a0, s32 a1);
+s32 FX_Div(s32 a0, s32 a1);
 void G3X_InitTable(void);
 void G3X_ClearFifo(void);
 
@@ -16,7 +16,7 @@ void LoadOrWriteMatrix44(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, MtxFx4
     s32 k;
     s32 j;
     s32 i;
-    i = func_02067ca0(b, a);
+    i = FX_Div(b, a);
     if (f != 0x1000) {
         i = i * f / 0x1000;
     }

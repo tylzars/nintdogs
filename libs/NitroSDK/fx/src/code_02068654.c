@@ -13,17 +13,17 @@ const s16 FX_AtanIdxTable_[128] = {
     0x1bcd, 0x1bfe, 0x1c2e, 0x1c5e, 0x1c8e, 0x1cbe, 0x1ced, 0x1d1b, 0x1d4a, 0x1d78, 0x1da5, 0x1dd3, 0x1dff,
     0x1e2c, 0x1e58, 0x1e84, 0x1eb0, 0x1edb, 0x1f06, 0x1f30, 0x1f5a, 0x1f84, 0x1fae, 0x1fd7};
 
-void func_02068740(void) {}
+void FX_Init(void) {}
 
 s32 func_02068654(s32 a0) {
     if (a0 >= 0) {
         if (a0 > 0x1000) {
-            return (u16) (0x4000 - FX_AtanIdxTable_[func_02067c84(a0) >> 5]);
+            return (u16) (0x4000 - FX_AtanIdxTable_[FX_Inv(a0) >> 5]);
         }
         return a0 < 0x1000 ? (u16) FX_AtanIdxTable_[a0 >> 5] : 0x2000;
     }
     if (a0 < -0x1000) {
-        return (u16) (FX_AtanIdxTable_[func_02067c84(-a0) >> 5] - 0x4000);
+        return (u16) (FX_AtanIdxTable_[FX_Inv(-a0) >> 5] - 0x4000);
     }
     if (a0 <= -0x1000) {
         return 0xe000;

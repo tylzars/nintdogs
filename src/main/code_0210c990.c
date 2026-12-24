@@ -111,7 +111,7 @@ void func_0210d178(struct Unk021249c8 *a0) {
         } else {
             v2 = a0->mUnk_00.mUnk_24.x;
             if (v2 < 0x1806) {
-                v4 = 0x10f6 - func_02067ca0(v2, 0x1806);
+                v4 = 0x10f6 - FX_Div(v2, 0x1806);
                 v7 = (s32) (((s64) v4 * 0xa4 + 0x800) >> 12) + (func_0210d3dc_inline(0x1000) >> 0xa);
                 a0->mUnk_00.mUnk_24.x = a0->mUnk_00.mUnk_24.x + v7;
                 a0->mUnk_00.mUnk_24.y = a0->mUnk_00.mUnk_24.y + v7;

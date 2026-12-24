@@ -295,7 +295,7 @@ void func_020ba65c(struct Unk02155638 *a0) {
     }
     v4 = &v2[v8];
     v5 = &v2[v8 + 1];
-    v10 = func_02067ca0(v9, v4->mUnk_28);
+    v10 = FX_Div(v9, v4->mUnk_28);
     if (v8 == v1->mUnk_00 - 2) {
         v6 = &v2[v1->mUnk_00 - 1];
     } else {
@@ -342,7 +342,7 @@ void func_020ba508(struct Unk02155638 *a0) {
     }
     v4 = &v2[v8];
     v5 = &v2[v8 + 1];
-    v10 = func_02067ca0(v9, v4->mUnk_28);
+    v10 = FX_Div(v9, v4->mUnk_28);
     if (v8 == v1->mUnk_00 - 2) {
         v6 = &v2[v1->mUnk_00 - 1];
     } else {

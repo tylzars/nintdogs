@@ -105,7 +105,7 @@ void func_020b8774(struct Unk020b8774 *a0, struct Unk020a561c *a1) {
             if (v2 > 0) {
                 a0->mUnk_6c = v2 - 1;
                 v3 = data_0213eec0;
-                v4 = func_02067ca0(v3 - a0->mUnk_6c, v3);
+                v4 = FX_Div(v3 - a0->mUnk_6c, v3);
                 v5 = &a0->mUnk_04;
                 func_020ba16c(v5, v5, &b8, v4, v4, v4);
             } else {
@@ -270,8 +270,8 @@ s32 func_020b81d8(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7
 
     v1 = a6 - a5;
     v2 = (a8 - a5 << 0xc) / v1;
-    v3 = a5 == a4 ? 0 : func_02067ca0(a2 - a0, a6 - a4 << 0xc);
-    v4 = a6 == a7 ? 0 : func_02067ca0(a3 - a1, a7 - a5 << 0xc);
+    v3 = a5 == a4 ? 0 : FX_Div(a2 - a0, a6 - a4 << 0xc);
+    v4 = a6 == a7 ? 0 : FX_Div(a3 - a1, a7 - a5 << 0xc);
     v5 = v1 << 0xc;
     v6 = MUL_FIXED12_ROUNDED_S64(v2, v2);
     v7 = MUL_FIXED12_ROUNDED_S64(0x1000 - v2, 0x1000 - v2);

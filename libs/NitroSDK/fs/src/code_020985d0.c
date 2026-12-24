@@ -182,7 +182,7 @@ void func_020985d0(s32 a0, s32 a1, s32 a2, s16 a3, s16 a4, s32 a5) {
     } else {
         v1 = 0xff;
     }
-    v3 = func_02067ca0(func_02067ca0(v3 << 0xc, (a2 - a1) << 0xc), v1 << 0xc);
+    v3 = FX_Div(FX_Div(v3 << 0xc, (a2 - a1) << 0xc), v1 << 0xc);
     v5 = a3 / v1 << 0xc;
     for (v6 = 0; v6 < a2 - a1; v6++) {
         if (a5 == 1) {

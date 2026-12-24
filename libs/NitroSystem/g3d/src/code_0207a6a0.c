@@ -4,7 +4,7 @@
 #include "linked_list_add_remove_and_walk.h"
 
 void *NNS_G3dGetResDataByName(const void *dict, const u32 *name);
-s32 func_02067ca0(s32 a0, s32 a1);
+s32 FX_Div(s32 a0, s32 a1);
 NNSG3dResTexPatAnmFV *NNSi_G3dGetTexPatAnmFV(const NNSG3dResTexPatAnm *pPatAnm, u32 idx, u32 frame);
 
 void SetTexParamaters_(const NNSG3dResTex *pTex, const u32 *pTexName, NNSG3dMatAnmResult *pResult) {
@@ -30,13 +30,13 @@ void SetTexParamaters_(const NNSG3dResTex *pTex, const u32 *pTexName, NNSG3dMatA
     if (width == pResult->mOrigWidth) {
         width = 0x1000;
     } else {
-        width = func_02067ca0(TO_FIXED12(width), TO_FIXED12(pResult->mOrigWidth));
+        width = FX_Div(TO_FIXED12(width), TO_FIXED12(pResult->mOrigWidth));
     }
     pResult->mMagW = width;
     if (height == pResult->mOrigHeight) {
         height = 0x1000;
     } else {
-        height = func_02067ca0(TO_FIXED12(height), TO_FIXED12(pResult->mOrigHeight));
+        height = FX_Div(TO_FIXED12(height), TO_FIXED12(pResult->mOrigHeight));
     }
     pResult->mMagH = height;
 }
