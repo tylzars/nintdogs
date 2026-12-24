@@ -518,7 +518,7 @@ void func_02044838(s32 a0) {
     }
 }
 
-struct Unk0200c0d8 *func_02044824(void) {
+struct Unk0200c360 *func_02044824(void) {
     return gDogManager->mUnk_60;
 }
 
@@ -884,7 +884,7 @@ void func_02043bbc(void) {
 }
 
 static inline struct Unk020d9938C *func_0204386c_inline(u32 a0) {
-    return &(&data_02159e7c->mUnk_20)[a0];
+    return &data_02159e7c->mUnk_20[a0];
 }
 
 static inline u8 *func_0204386c_inline2(u32 a0, s32 a1) {
@@ -1548,7 +1548,7 @@ void func_02042120(struct Unk0207d42cB **a0, struct Unk020c9f38 *a1) {
     }
     v3 = gDogManager;
     v3->mUnk_60 = func_0200c360(a0, a1);
-    func_020ca4f4(a1, gDogManager->mUnk_60);
+    func_020ca4f4(a1, &gDogManager->mUnk_60->mUnk_00);
 }
 
 void func_02041ffc(struct Unk0207d42cB **a0, struct Unk020c9f38 *a1) {
@@ -1969,7 +1969,7 @@ static inline void func_020410e8_inline(struct DogObject *a0, s32 a1, s32 a2) {
 }
 
 static inline s32 func_020410e8_inline2(s32 a0) {
-    return (&data_02159e7c->mUnk_20)[(s16) a0].mUnk_10;
+    return data_02159e7c->mUnk_20[(s16) a0].mUnk_10;
 }
 
 s32 func_020410e8(struct DogObject *a0) {
@@ -2231,7 +2231,7 @@ static inline void func_0203ec80_inline16(Vec3 *a0, s32 x, s32 y, s32 z) {
 }
 
 static inline struct Unk020d9938C *func_0203ec80_inline17(s32 i) {
-    return &(&data_02159e7c->mUnk_20)[(s16) i];
+    return &data_02159e7c->mUnk_20[(s16) i];
 }
 
 void func_0203ec80(struct Unk0203ec80E *a0, s32 a1) {
@@ -6974,19 +6974,19 @@ static inline s32 func_02035104_inline(s32 a0, s32 a1) {
     return a0 == a1;
 }
 
-s32 func_020351a0(struct Unk020351a0 *a0) {
+s32 func_020351a0(struct DogObject *a0) {
     s32 v1;
     s32 v3;
 
-    if (a0->mUnk_8b != 5) {
+    if (a0->mConditionKind != 5) {
         return 0;
     }
-    v1 = a0->mUnk_ea;
+    v1 = a0->mState;
     if (func_02035104_inline(v1, 0x261)) {
         return 1;
     }
     if (v1 >= 0x318 && v1 <= 0x33b) {
-        v3 = a0->mUnk_ee;
+        v3 = a0->mPrevState;
         if (func_02035104_inline(v3, 0x261)) {
             return 1;
         }
@@ -6994,19 +6994,19 @@ s32 func_020351a0(struct Unk020351a0 *a0) {
     return 0;
 }
 
-s32 func_02035104(struct Unk020351a0 *a0) {
+s32 func_02035104(struct DogObject *a0) {
     s32 v1;
     s32 v3;
 
-    if (a0->mUnk_8b != 4) {
+    if (a0->mConditionKind != 4) {
         return 0;
     }
-    v1 = a0->mUnk_ea;
+    v1 = a0->mState;
     if (func_02035104_inline(v1, 0x262)) {
         return 1;
     }
     if (v1 >= 0x318 && v1 <= 0x33b) {
-        v3 = a0->mUnk_ee;
+        v3 = a0->mPrevState;
         if (func_02035104_inline(v3, 0x262)) {
             return 1;
         }
@@ -8101,7 +8101,7 @@ s32 func_020325d0(struct DogObject *a0) {
     return (a0->mCollisionFlags & 0x20000000) != 0;
 }
 
-s32 func_02031f6c(struct Unk0202fa6c *a0, s32 a1) {
+s32 func_02031f6c(struct DogObject *a0, s32 a1) {
     u16 v3;
     u16 v6;
     u16 v9;
@@ -8121,7 +8121,7 @@ s32 func_02031f6c(struct Unk0202fa6c *a0, s32 a1) {
                 case 1:
                 case 2:
                 case 3:
-                    a0->mUnk_ea = 0xa0;
+                    a0->mState = 0xa0;
                     return 1;
                 case 4:
                 case 5:
@@ -8129,7 +8129,7 @@ s32 func_02031f6c(struct Unk0202fa6c *a0, s32 a1) {
                 case 7:
                 case 8:
                 case 9:
-                    a0->mUnk_ea = 0xa1;
+                    a0->mState = 0xa1;
                     return 1;
                 case 0xa:
                 case 0xb:
@@ -8137,60 +8137,60 @@ s32 func_02031f6c(struct Unk0202fa6c *a0, s32 a1) {
                 case 0xd:
                 case 0xe:
                 case 0xf:
-                    a0->mUnk_ea = 0xa2;
+                    a0->mState = 0xa2;
                     return 1;
                 case 0x10:
                 case 0x11:
-                    if (a0->mUnk_8b == 1) {
-                        a0->mUnk_ea = 0x5c;
+                    if (a0->mConditionKind == 1) {
+                        a0->mState = 0x5c;
                     } else {
-                        a0->mUnk_ea = 0;
+                        a0->mState = 0;
                     }
                     return 1;
                 case 0x12:
                 case 0x13:
-                    a0->mUnk_ea = 0x95;
+                    a0->mState = 0x95;
                     return 1;
                 case 0x14:
                 case 0x15:
-                    a0->mUnk_ea = 0x5e;
+                    a0->mState = 0x5e;
                     return 1;
                 case 0x16:
                 case 0x17:
-                    a0->mUnk_ea = 0x5f;
+                    a0->mState = 0x5f;
                     return 1;
                 case 0x18:
                 case 0x19:
-                    a0->mUnk_ea = 0x60;
+                    a0->mState = 0x60;
                     return 1;
                 case 0x1a:
-                    a0->mUnk_ea = 0xaa;
+                    a0->mState = 0xaa;
                     return 1;
                 case 0x1b:
-                    a0->mUnk_ea = 0xab;
+                    a0->mState = 0xab;
                     return 1;
                 default:
-                    a0->mUnk_ea = 0x257;
+                    a0->mState = 0x257;
                     return 1;
             }
             break;
         case 1:
-            a0->mUnk_ea = 0xac;
+            a0->mState = 0xac;
             return 1;
         case 2:
             v6 = func_02039708_inline(0xa);
             switch (v6) {
                 case 0:
-                    a0->mUnk_ea = 0x6b;
+                    a0->mState = 0x6b;
                     return 1;
                 case 1:
-                    a0->mUnk_ea = 0x83;
+                    a0->mState = 0x83;
                     return 1;
                 case 2:
-                    a0->mUnk_ea = 0x85;
+                    a0->mState = 0x85;
                     return 1;
                 default:
-                    a0->mUnk_ea = 0xb2;
+                    a0->mState = 0xb2;
                     return 1;
             }
             break;
@@ -8198,16 +8198,16 @@ s32 func_02031f6c(struct Unk0202fa6c *a0, s32 a1) {
             v9 = func_02039708_inline(0xa);
             switch (v9) {
                 case 0:
-                    a0->mUnk_ea = 0x6c;
+                    a0->mState = 0x6c;
                     return 1;
                 case 1:
-                    a0->mUnk_ea = 0x84;
+                    a0->mState = 0x84;
                     return 1;
                 case 2:
-                    a0->mUnk_ea = 0x86;
+                    a0->mState = 0x86;
                     return 1;
                 default:
-                    a0->mUnk_ea = 0xb3;
+                    a0->mState = 0xb3;
                     return 1;
             }
             break;
@@ -8215,10 +8215,10 @@ s32 func_02031f6c(struct Unk0202fa6c *a0, s32 a1) {
             v12 = func_02039708_inline(2);
             switch (v12) {
                 case 0:
-                    a0->mUnk_ea = 0xba;
+                    a0->mState = 0xba;
                     return 1;
                 case 1:
-                    a0->mUnk_ea = 0xbb;
+                    a0->mState = 0xbb;
                     return 1;
             }
             break;
@@ -8226,10 +8226,10 @@ s32 func_02031f6c(struct Unk0202fa6c *a0, s32 a1) {
             v15 = func_02039708_inline(2);
             switch (v15) {
                 case 0:
-                    a0->mUnk_ea = 0xc0;
+                    a0->mState = 0xc0;
                     return 1;
                 case 1:
-                    a0->mUnk_ea = 0xc2;
+                    a0->mState = 0xc2;
                     return 1;
             }
             break;
@@ -8237,10 +8237,10 @@ s32 func_02031f6c(struct Unk0202fa6c *a0, s32 a1) {
             v18 = func_02039708_inline(2);
             switch (v18) {
                 case 0:
-                    a0->mUnk_ea = 0xc1;
+                    a0->mState = 0xc1;
                     return 1;
                 case 1:
-                    a0->mUnk_ea = 0xc3;
+                    a0->mState = 0xc3;
                     return 1;
             }
             break;
@@ -8248,13 +8248,13 @@ s32 func_02031f6c(struct Unk0202fa6c *a0, s32 a1) {
             v21 = func_02039708_inline(3);
             switch (v21) {
                 case 0:
-                    a0->mUnk_ea = 0xca;
+                    a0->mState = 0xca;
                     return 1;
                 case 1:
-                    a0->mUnk_ea = 0xcc;
+                    a0->mState = 0xcc;
                     return 1;
                 case 2:
-                    a0->mUnk_ea = 0xce;
+                    a0->mState = 0xce;
                     return 1;
             }
             break;
@@ -8262,42 +8262,42 @@ s32 func_02031f6c(struct Unk0202fa6c *a0, s32 a1) {
             v24 = func_02039708_inline(3);
             switch (v24) {
                 case 0:
-                    a0->mUnk_ea = 0xcb;
+                    a0->mState = 0xcb;
                     return 1;
                 case 1:
-                    a0->mUnk_ea = 0xcd;
+                    a0->mState = 0xcd;
                     return 1;
                 case 2:
-                    a0->mUnk_ea = 0xcf;
+                    a0->mState = 0xcf;
                     return 1;
             }
             break;
         case 9:
-            a0->mUnk_ea = 0xdc;
+            a0->mState = 0xdc;
             return 1;
         case 0xa:
-            a0->mUnk_ea = 0xdd;
+            a0->mState = 0xdd;
             return 1;
         case 0xb:
-            a0->mUnk_ea = 0xe0;
+            a0->mState = 0xe0;
             return 1;
         case 0xc:
-            a0->mUnk_ea = 0xe1;
+            a0->mState = 0xe1;
             return 1;
         case 0xd:
             v27 = func_02039708_inline(4);
             switch (v27) {
                 case 0:
-                    a0->mUnk_ea = 0xe4;
+                    a0->mState = 0xe4;
                     return 1;
                 case 1:
-                    a0->mUnk_ea = 0x73;
+                    a0->mState = 0x73;
                     return 1;
                 case 2:
-                    a0->mUnk_ea = 0x7f;
+                    a0->mState = 0x7f;
                     return 1;
                 case 3:
-                    a0->mUnk_ea = 0x81;
+                    a0->mState = 0x81;
                     return 1;
             }
             break;
@@ -8305,16 +8305,16 @@ s32 func_02031f6c(struct Unk0202fa6c *a0, s32 a1) {
             v30 = func_02039708_inline(4);
             switch (v30) {
                 case 0:
-                    a0->mUnk_ea = 0xe5;
+                    a0->mState = 0xe5;
                     return 1;
                 case 1:
-                    a0->mUnk_ea = 0x74;
+                    a0->mState = 0x74;
                     return 1;
                 case 2:
-                    a0->mUnk_ea = 0x80;
+                    a0->mState = 0x80;
                     return 1;
                 case 3:
-                    a0->mUnk_ea = 0x82;
+                    a0->mState = 0x82;
                     return 1;
             }
             break;
@@ -8322,197 +8322,197 @@ s32 func_02031f6c(struct Unk0202fa6c *a0, s32 a1) {
     return 0;
 }
 
-s32 func_02031854(struct Unk0202fa6c *a0, s32 a1) {
+s32 func_02031854(struct DogObject *a0, s32 a1) {
     switch (a1) {
         case 0:
             switch (func_02039708_inline(8)) {
                 case 0:
-                    a0->mUnk_ea = 0x67;
+                    a0->mState = 0x67;
                     return 1;
                 case 1:
-                    a0->mUnk_ea = 0x68;
+                    a0->mState = 0x68;
                     return 1;
                 case 2:
-                    a0->mUnk_ea = 0xa1;
+                    a0->mState = 0xa1;
                     return 1;
                 case 3:
-                    a0->mUnk_ea = 0xa2;
+                    a0->mState = 0xa2;
                     return 1;
                 case 4:
-                    a0->mUnk_ea = 0xa4;
+                    a0->mState = 0xa4;
                     return 1;
                 case 5:
-                    a0->mUnk_ea = 0xa5;
+                    a0->mState = 0xa5;
                     return 1;
                 case 6:
-                    a0->mUnk_ea = 0x9c;
+                    a0->mState = 0x9c;
                     return 1;
                 case 7:
-                    a0->mUnk_ea = 0x9d;
+                    a0->mState = 0x9d;
                     return 1;
             }
             break;
         case 1:
             switch (func_02039708_inline(3)) {
                 case 0:
-                    a0->mUnk_ea = 0xac;
+                    a0->mState = 0xac;
                     return 1;
                 case 1:
-                    a0->mUnk_ea = 0xad;
+                    a0->mState = 0xad;
                     return 1;
                 case 2:
-                    a0->mUnk_ea = 0xae;
+                    a0->mState = 0xae;
                     return 1;
             }
             break;
         case 2:
             switch (func_02039708_inline(2)) {
                 case 0:
-                    a0->mUnk_ea = 0xb2;
+                    a0->mState = 0xb2;
                     return 1;
                 case 1:
-                    a0->mUnk_ea = 0x6b;
+                    a0->mState = 0x6b;
                     return 1;
             }
             break;
         case 3:
             switch (func_02039708_inline(2)) {
                 case 0:
-                    a0->mUnk_ea = 0xb3;
+                    a0->mState = 0xb3;
                     return 1;
                 case 1:
-                    a0->mUnk_ea = 0x6c;
+                    a0->mState = 0x6c;
                     return 1;
             }
             break;
         case 4:
             switch (func_02039708_inline(3)) {
                 case 0:
-                    a0->mUnk_ea = 0xba;
+                    a0->mState = 0xba;
                     return 1;
                 case 1:
-                    a0->mUnk_ea = 0xbe;
+                    a0->mState = 0xbe;
                     return 1;
                 case 2:
-                    a0->mUnk_ea = 0xbf;
+                    a0->mState = 0xbf;
                     return 1;
             }
             break;
         case 5:
             switch (func_02039708_inline(2)) {
                 case 0:
-                    a0->mUnk_ea = 0xc0;
+                    a0->mState = 0xc0;
                     return 1;
                 case 1:
-                    a0->mUnk_ea = 0x6f;
+                    a0->mState = 0x6f;
                     return 1;
             }
             break;
         case 6:
             switch (func_02039708_inline(2)) {
                 case 0:
-                    a0->mUnk_ea = 0xc1;
+                    a0->mState = 0xc1;
                     return 1;
                 case 1:
-                    a0->mUnk_ea = 0x70;
+                    a0->mState = 0x70;
                     return 1;
             }
             break;
         case 7:
             switch (func_02039708_inline(5)) {
                 case 0:
-                    a0->mUnk_ea = 0xca;
+                    a0->mState = 0xca;
                     return 1;
                 case 1:
-                    a0->mUnk_ea = 0xce;
+                    a0->mState = 0xce;
                     return 1;
                 case 2:
-                    a0->mUnk_ea = 0xd2;
+                    a0->mState = 0xd2;
                     return 1;
                 case 3:
-                    a0->mUnk_ea = 0xd4;
+                    a0->mState = 0xd4;
                     return 1;
                 case 4:
-                    a0->mUnk_ea = 0x9e;
+                    a0->mState = 0x9e;
                     return 1;
             }
             break;
         case 8:
             switch (func_02039708_inline(5)) {
                 case 0:
-                    a0->mUnk_ea = 0xcb;
+                    a0->mState = 0xcb;
                     return 1;
                 case 1:
-                    a0->mUnk_ea = 0xcf;
+                    a0->mState = 0xcf;
                     return 1;
                 case 2:
-                    a0->mUnk_ea = 0xd3;
+                    a0->mState = 0xd3;
                     return 1;
                 case 3:
-                    a0->mUnk_ea = 0xd5;
+                    a0->mState = 0xd5;
                     return 1;
                 case 4:
-                    a0->mUnk_ea = 0x9f;
+                    a0->mState = 0x9f;
                     return 1;
             }
             break;
         case 9:
             switch (func_02039708_inline(2)) {
                 case 0:
-                    a0->mUnk_ea = 0xdc;
+                    a0->mState = 0xdc;
                     return 1;
                 case 1:
-                    a0->mUnk_ea = 0x9e;
+                    a0->mState = 0x9e;
                     return 1;
             }
             break;
         case 0xa:
             switch (func_02039708_inline(2)) {
                 case 0:
-                    a0->mUnk_ea = 0xdd;
+                    a0->mState = 0xdd;
                     return 1;
                 case 1:
-                    a0->mUnk_ea = 0x9f;
+                    a0->mState = 0x9f;
                     return 1;
             }
             break;
         case 0xb:
             switch (func_02039708_inline(2)) {
                 case 0:
-                    a0->mUnk_ea = 0xe0;
+                    a0->mState = 0xe0;
                     return 1;
                 case 1:
-                    a0->mUnk_ea = 0x9e;
+                    a0->mState = 0x9e;
                     return 1;
             }
             break;
         case 0xc:
             switch (func_02039708_inline(2)) {
                 case 0:
-                    a0->mUnk_ea = 0xe1;
+                    a0->mState = 0xe1;
                     return 1;
                 case 1:
-                    a0->mUnk_ea = 0x9f;
+                    a0->mState = 0x9f;
                     return 1;
             }
             break;
         case 0xd:
             switch (func_02039708_inline(2)) {
                 case 0:
-                    a0->mUnk_ea = 0xe4;
+                    a0->mState = 0xe4;
                     return 1;
                 case 1:
-                    a0->mUnk_ea = 0x7b;
+                    a0->mState = 0x7b;
                     return 1;
             }
             break;
         case 0xe:
             switch (func_02039708_inline(2)) {
                 case 0:
-                    a0->mUnk_ea = 0xe5;
+                    a0->mState = 0xe5;
                     return 1;
                 case 1:
-                    a0->mUnk_ea = 0x7c;
+                    a0->mState = 0x7c;
                     return 1;
             }
             break;
@@ -8520,37 +8520,37 @@ s32 func_02031854(struct Unk0202fa6c *a0, s32 a1) {
     return 0;
 }
 
-s32 func_020315a8(struct Unk0202fa6c *a0, s32 a1) {
+s32 func_020315a8(struct DogObject *a0, s32 a1) {
     switch (a1) {
         case 0:
             switch (func_02039708_inline(6)) {
                 case 0:
-                    a0->mUnk_ea = 0x5b;
+                    a0->mState = 0x5b;
                     return 1;
                 case 1:
-                    a0->mUnk_ea = 0xa1;
+                    a0->mState = 0xa1;
                     return 1;
                 case 2:
-                    a0->mUnk_ea = 0xa2;
+                    a0->mState = 0xa2;
                     return 1;
                 default:
-                    a0->mUnk_ea = 0x257;
+                    a0->mState = 0x257;
                     return 1;
             }
             break;
         case 1:
-            a0->mUnk_ea = 0xac;
+            a0->mState = 0xac;
             return 1;
         case 2:
             switch (func_02039708_inline(3)) {
                 case 0:
-                    a0->mUnk_ea = 0x83;
+                    a0->mState = 0x83;
                     return 1;
                 case 1:
-                    a0->mUnk_ea = 0x85;
+                    a0->mState = 0x85;
                     return 1;
                 case 2:
-                    a0->mUnk_ea = 0xb2;
+                    a0->mState = 0xb2;
                     return 1;
                 default:
                     break;
@@ -8559,50 +8559,50 @@ s32 func_020315a8(struct Unk0202fa6c *a0, s32 a1) {
         case 3:
             switch (func_02039708_inline(3)) {
                 case 0:
-                    a0->mUnk_ea = 0x84;
+                    a0->mState = 0x84;
                     return 1;
                 case 1:
-                    a0->mUnk_ea = 0x86;
+                    a0->mState = 0x86;
                     return 1;
                 case 2:
-                    a0->mUnk_ea = 0xb3;
+                    a0->mState = 0xb3;
                     return 1;
                 default:
                     break;
             }
             break;
         case 4:
-            a0->mUnk_ea = 0xba;
+            a0->mState = 0xba;
             return 1;
         case 5:
-            a0->mUnk_ea = 0xc0;
+            a0->mState = 0xc0;
             return 1;
         case 6:
-            a0->mUnk_ea = 0xc1;
+            a0->mState = 0xc1;
             return 1;
         case 7:
-            a0->mUnk_ea = 0xca;
+            a0->mState = 0xca;
             return 1;
         case 8:
-            a0->mUnk_ea = 0xcb;
+            a0->mState = 0xcb;
             return 1;
         case 9:
-            a0->mUnk_ea = 0xdc;
+            a0->mState = 0xdc;
             return 1;
         case 0xa:
-            a0->mUnk_ea = 0xdd;
+            a0->mState = 0xdd;
             return 1;
         case 0xb:
-            a0->mUnk_ea = 0xe0;
+            a0->mState = 0xe0;
             return 1;
         case 0xc:
-            a0->mUnk_ea = 0xe1;
+            a0->mState = 0xe1;
             return 1;
         case 0xd:
-            a0->mUnk_ea = 0xe4;
+            a0->mState = 0xe4;
             return 1;
         case 0xe:
-            a0->mUnk_ea = 0xe5;
+            a0->mState = 0xe5;
             return 1;
         default:
             break;
@@ -8610,41 +8610,41 @@ s32 func_020315a8(struct Unk0202fa6c *a0, s32 a1) {
     return 0;
 }
 
-s32 func_0203114c(struct Unk0202fa6c *a0, s32 a1) {
+s32 func_0203114c(struct DogObject *a0, s32 a1) {
     switch (a1) {
         case 0:
             switch (func_02039708_inline(0x64)) {
                 case 0:
-                    a0->mUnk_ea = 0xa0;
+                    a0->mState = 0xa0;
                     return 1;
                 case 1:
-                    a0->mUnk_ea = 0xa1;
+                    a0->mState = 0xa1;
                     return 1;
                 case 2:
-                    a0->mUnk_ea = 0xa2;
+                    a0->mState = 0xa2;
                     return 1;
                 case 3:
-                    a0->mUnk_ea = 0xa3;
+                    a0->mState = 0xa3;
                     return 1;
                 case 4:
-                    a0->mUnk_ea = 0xa4;
+                    a0->mState = 0xa4;
                     return 1;
                 case 5:
-                    a0->mUnk_ea = 0xa5;
+                    a0->mState = 0xa5;
                     return 1;
                 case 6:
-                    a0->mUnk_ea = 0xaa;
+                    a0->mState = 0xaa;
                     return 1;
                 case 7:
-                    a0->mUnk_ea = 0xab;
+                    a0->mState = 0xab;
                     return 1;
                 default:
                     switch (func_02039708_inline(4)) {
                         case 0:
-                            a0->mUnk_ea = 0x95;
+                            a0->mState = 0x95;
                             return 1;
                         default:
-                            a0->mUnk_ea = 0x96;
+                            a0->mState = 0x96;
                             return 1;
                     }
                     break;
@@ -8653,80 +8653,80 @@ s32 func_0203114c(struct Unk0202fa6c *a0, s32 a1) {
         case 1:
             switch (func_02039708_inline(4)) {
                 case 0:
-                    a0->mUnk_ea = 0xac;
+                    a0->mState = 0xac;
                     return 1;
                 default:
-                    a0->mUnk_ea = 0x97;
+                    a0->mState = 0x97;
                     return 1;
             }
             break;
         case 2:
             switch (func_02039708_inline(4)) {
                 case 0:
-                    a0->mUnk_ea = 0xb2;
+                    a0->mState = 0xb2;
                     return 1;
                 default:
-                    a0->mUnk_ea = 0x98;
+                    a0->mState = 0x98;
                     return 1;
             }
             break;
         case 3:
             switch (func_02039708_inline(4)) {
                 case 0:
-                    a0->mUnk_ea = 0xb3;
+                    a0->mState = 0xb3;
                     return 1;
                 default:
-                    a0->mUnk_ea = 0x99;
+                    a0->mState = 0x99;
                     return 1;
             }
             break;
         case 4:
             switch (func_02039708_inline(4)) {
                 case 0:
-                    a0->mUnk_ea = 0xba;
+                    a0->mState = 0xba;
                     return 1;
                 default:
-                    a0->mUnk_ea = 0x9a;
+                    a0->mState = 0x9a;
                     return 1;
             }
             break;
         case 5:
-            a0->mUnk_ea = 0xc0;
+            a0->mState = 0xc0;
             return 1;
         case 6:
-            a0->mUnk_ea = 0xc1;
+            a0->mState = 0xc1;
             return 1;
         case 7:
-            a0->mUnk_ea = 0xca;
+            a0->mState = 0xca;
             return 1;
         case 8:
-            a0->mUnk_ea = 0xcb;
+            a0->mState = 0xcb;
             return 1;
         case 9:
-            a0->mUnk_ea = 0xdc;
+            a0->mState = 0xdc;
             return 1;
         case 0xa:
-            a0->mUnk_ea = 0xdd;
+            a0->mState = 0xdd;
             return 1;
         case 0xb:
-            a0->mUnk_ea = 0xe0;
+            a0->mState = 0xe0;
             return 1;
         case 0xc:
-            a0->mUnk_ea = 0xe1;
+            a0->mState = 0xe1;
             return 1;
         case 0xd:
             switch (func_02039708_inline(4)) {
                 case 0:
-                    a0->mUnk_ea = 0xe4;
+                    a0->mState = 0xe4;
                     return 1;
                 case 1:
-                    a0->mUnk_ea = 0x73;
+                    a0->mState = 0x73;
                     return 1;
                 case 2:
-                    a0->mUnk_ea = 0x7f;
+                    a0->mState = 0x7f;
                     return 1;
                 case 3:
-                    a0->mUnk_ea = 0x81;
+                    a0->mState = 0x81;
                     return 1;
                 default:
                     break;
@@ -8735,16 +8735,16 @@ s32 func_0203114c(struct Unk0202fa6c *a0, s32 a1) {
         case 0xe:
             switch (func_02039708_inline(4)) {
                 case 0:
-                    a0->mUnk_ea = 0xe5;
+                    a0->mState = 0xe5;
                     return 1;
                 case 1:
-                    a0->mUnk_ea = 0x74;
+                    a0->mState = 0x74;
                     return 1;
                 case 2:
-                    a0->mUnk_ea = 0x80;
+                    a0->mState = 0x80;
                     return 1;
                 case 3:
-                    a0->mUnk_ea = 0x82;
+                    a0->mState = 0x82;
                     return 1;
                 default:
                     break;
@@ -8756,298 +8756,298 @@ s32 func_0203114c(struct Unk0202fa6c *a0, s32 a1) {
     return 0;
 }
 
-s32 func_02030d5c(struct Unk0202fa6c *a0, s32 a1) {
+s32 func_02030d5c(struct DogObject *a0, s32 a1) {
     switch (a1) {
         case 0:
             switch (func_02039708_inline(5)) {
                 case 0:
-                    a0->mUnk_ea = 0xa1;
+                    a0->mState = 0xa1;
                     return 1;
                 case 1:
-                    a0->mUnk_ea = 0xa2;
+                    a0->mState = 0xa2;
                     return 1;
                 case 2:
-                    a0->mUnk_ea = 0xa3;
+                    a0->mState = 0xa3;
                     return 1;
                 case 3:
-                    a0->mUnk_ea = 0xa4;
+                    a0->mState = 0xa4;
                     return 1;
                 case 4:
-                    a0->mUnk_ea = 0xa5;
+                    a0->mState = 0xa5;
                     return 1;
             }
             break;
         case 1:
             switch (func_02039708_inline(2)) {
                 case 0:
-                    a0->mUnk_ea = 0xad;
+                    a0->mState = 0xad;
                     return 1;
                 case 1:
-                    a0->mUnk_ea = 0xae;
+                    a0->mState = 0xae;
                     return 1;
             }
             break;
         case 2:
             switch (func_02039708_inline(3)) {
                 case 0:
-                    a0->mUnk_ea = 0xb6;
+                    a0->mState = 0xb6;
                     return 1;
                 case 1:
-                    a0->mUnk_ea = 0x83;
+                    a0->mState = 0x83;
                     return 1;
                 case 2:
-                    a0->mUnk_ea = 0x85;
+                    a0->mState = 0x85;
                     return 1;
             }
         case 3:
             switch (func_02039708_inline(3)) {
                 case 0:
-                    a0->mUnk_ea = 0xb7;
+                    a0->mState = 0xb7;
                     return 1;
                 case 1:
-                    a0->mUnk_ea = 0x84;
+                    a0->mState = 0x84;
                     return 1;
                 case 2:
-                    a0->mUnk_ea = 0x86;
+                    a0->mState = 0x86;
                     return 1;
             }
         case 4:
             switch (func_02039708_inline(2)) {
                 case 0:
-                    a0->mUnk_ea = 0xbc;
+                    a0->mState = 0xbc;
                     return 1;
                 case 1:
-                    a0->mUnk_ea = 0xbd;
+                    a0->mState = 0xbd;
                     return 1;
             }
             break;
         case 5:
             switch (func_02039708_inline(2)) {
                 case 0:
-                    a0->mUnk_ea = 0xc4;
+                    a0->mState = 0xc4;
                     return 1;
                 case 1:
-                    a0->mUnk_ea = 0x8b;
+                    a0->mState = 0x8b;
                     return 1;
             }
         case 6:
             switch (func_02039708_inline(2)) {
                 case 0:
-                    a0->mUnk_ea = 0xc5;
+                    a0->mState = 0xc5;
                     return 1;
                 case 1:
-                    a0->mUnk_ea = 0x8c;
+                    a0->mState = 0x8c;
                     return 1;
             }
         case 7:
-            a0->mUnk_ea = 0xd2;
+            a0->mState = 0xd2;
             return 1;
         case 8:
-            a0->mUnk_ea = 0xd3;
+            a0->mState = 0xd3;
             return 1;
         case 9:
-            a0->mUnk_ea = 0xdc;
+            a0->mState = 0xdc;
             return 1;
         case 10:
-            a0->mUnk_ea = 0xdd;
+            a0->mState = 0xdd;
             return 1;
         case 11:
-            a0->mUnk_ea = 0xe0;
+            a0->mState = 0xe0;
             return 1;
         case 12:
-            a0->mUnk_ea = 0xe1;
+            a0->mState = 0xe1;
             return 1;
         case 13:
-            a0->mUnk_ea = 0xe6;
+            a0->mState = 0xe6;
             return 1;
         case 14:
-            a0->mUnk_ea = 0xe7;
+            a0->mState = 0xe7;
             return 1;
     }
     return 0;
 }
 
-s32 func_020306f0(struct Unk0202fa6c *a0, s32 a1) {
+s32 func_020306f0(struct DogObject *a0, s32 a1) {
     switch (a1) {
         case 0:
             switch (func_02039708_inline(0xc)) {
                 case 0:
-                    a0->mUnk_ea = 0xa1;
+                    a0->mState = 0xa1;
                     return 1;
                 case 1:
-                    a0->mUnk_ea = 0xa2;
+                    a0->mState = 0xa2;
                     return 1;
                 case 2:
-                    a0->mUnk_ea = 0xa4;
+                    a0->mState = 0xa4;
                     return 1;
                 case 3:
-                    a0->mUnk_ea = 0xa5;
+                    a0->mState = 0xa5;
                     return 1;
                 case 4:
-                    a0->mUnk_ea = 0xa6;
+                    a0->mState = 0xa6;
                     return 1;
                 case 5:
-                    a0->mUnk_ea = 0xa7;
+                    a0->mState = 0xa7;
                     return 1;
                 case 6:
-                    a0->mUnk_ea = 0xa8;
+                    a0->mState = 0xa8;
                     return 1;
                 case 7:
-                    a0->mUnk_ea = 0xa9;
+                    a0->mState = 0xa9;
                     return 1;
                 case 8:
                 case 9:
-                    a0->mUnk_ea = 0x5e;
+                    a0->mState = 0x5e;
                     return 1;
                 case 0xa:
                 case 0xb:
-                    a0->mUnk_ea = 0x5f;
+                    a0->mState = 0x5f;
                     return 1;
             }
             break;
         case 1:
             switch (func_02039708_inline(2)) {
                 case 0:
-                    a0->mUnk_ea = 0xb0;
+                    a0->mState = 0xb0;
                     return 1;
                 case 1:
-                    a0->mUnk_ea = 0xb1;
+                    a0->mState = 0xb1;
                     return 1;
             }
             break;
         case 2:
             switch (func_02039708_inline(3)) {
                 case 0:
-                    a0->mUnk_ea = 0xb6;
+                    a0->mState = 0xb6;
                     return 1;
                 case 1:
-                    a0->mUnk_ea = 0x83;
+                    a0->mState = 0x83;
                     return 1;
                 case 2:
-                    a0->mUnk_ea = 0x85;
+                    a0->mState = 0x85;
                     return 1;
             }
             break;
         case 3:
             switch (func_02039708_inline(3)) {
                 case 0:
-                    a0->mUnk_ea = 0xb7;
+                    a0->mState = 0xb7;
                     return 1;
                 case 1:
-                    a0->mUnk_ea = 0x84;
+                    a0->mState = 0x84;
                     return 1;
                 case 2:
-                    a0->mUnk_ea = 0x86;
+                    a0->mState = 0x86;
                     return 1;
             }
             break;
         case 4:
             switch (func_02039708_inline(2)) {
                 case 0:
-                    a0->mUnk_ea = 0xbe;
+                    a0->mState = 0xbe;
                     return 1;
                 case 1:
-                    a0->mUnk_ea = 0xbf;
+                    a0->mState = 0xbf;
                     return 1;
             }
             break;
         case 5:
             switch (func_02039708_inline(3)) {
                 case 0:
-                    a0->mUnk_ea = 0xc6;
+                    a0->mState = 0xc6;
                     return 1;
                 case 1:
-                    a0->mUnk_ea = 0xc8;
+                    a0->mState = 0xc8;
                     return 1;
                 case 2:
-                    a0->mUnk_ea = 0x8b;
+                    a0->mState = 0x8b;
                     return 1;
             }
             break;
         case 6:
             switch (func_02039708_inline(3)) {
                 case 0:
-                    a0->mUnk_ea = 0xc7;
+                    a0->mState = 0xc7;
                     return 1;
                 case 1:
-                    a0->mUnk_ea = 0xc9;
+                    a0->mState = 0xc9;
                     return 1;
                 case 2:
-                    a0->mUnk_ea = 0x8c;
+                    a0->mState = 0x8c;
                     return 1;
             }
             break;
         case 7:
             switch (func_02039708_inline(2)) {
                 case 0:
-                    a0->mUnk_ea = 0xd2;
+                    a0->mState = 0xd2;
                     return 1;
                 case 1:
-                    a0->mUnk_ea = 0xd6;
+                    a0->mState = 0xd6;
                     return 1;
             }
             break;
         case 8:
             switch (func_02039708_inline(2)) {
                 case 0:
-                    a0->mUnk_ea = 0xd3;
+                    a0->mState = 0xd3;
                     return 1;
                 case 1:
-                    a0->mUnk_ea = 0xd7;
+                    a0->mState = 0xd7;
                     return 1;
             }
             break;
         case 9:
             switch (func_02039708_inline(2)) {
                 case 0:
-                    a0->mUnk_ea = 0xdc;
+                    a0->mState = 0xdc;
                     return 1;
                 case 1:
-                    a0->mUnk_ea = 0xde;
+                    a0->mState = 0xde;
                     return 1;
             }
             break;
         case 0xa:
             switch (func_02039708_inline(2)) {
                 case 0:
-                    a0->mUnk_ea = 0xdd;
+                    a0->mState = 0xdd;
                     return 1;
                 case 1:
-                    a0->mUnk_ea = 0xdf;
+                    a0->mState = 0xdf;
                     return 1;
             }
             break;
         case 0xb:
             switch (func_02039708_inline(2)) {
                 case 0:
-                    a0->mUnk_ea = 0xe0;
+                    a0->mState = 0xe0;
                     return 1;
                 case 1:
-                    a0->mUnk_ea = 0xe2;
+                    a0->mState = 0xe2;
                     return 1;
             }
             break;
         case 0xc:
             switch (func_02039708_inline(2)) {
                 case 0:
-                    a0->mUnk_ea = 0xe1;
+                    a0->mState = 0xe1;
                     return 1;
                 case 1:
-                    a0->mUnk_ea = 0xe3;
+                    a0->mState = 0xe3;
                     return 1;
             }
             break;
         case 0xd:
-            a0->mUnk_ea = 0xe6;
+            a0->mState = 0xe6;
             return 1;
         case 0xe:
-            a0->mUnk_ea = 0xe7;
+            a0->mState = 0xe7;
             return 1;
     }
     return 0;
 }
 
-s32 func_020300c0(struct Unk0202fa6c *a0, s32 a1) {
+s32 func_020300c0(struct DogObject *a0, s32 a1) {
     u16 v3;
     u16 v6;
     u16 v9;
@@ -9065,25 +9065,25 @@ s32 func_020300c0(struct Unk0202fa6c *a0, s32 a1) {
             v3 = func_02039708_inline(7);
             switch (v3) {
                 case 0:
-                    a0->mUnk_ea = 0xa3;
+                    a0->mState = 0xa3;
                     return 1;
                 case 1:
-                    a0->mUnk_ea = 0xa4;
+                    a0->mState = 0xa4;
                     return 1;
                 case 2:
-                    a0->mUnk_ea = 0xa5;
+                    a0->mState = 0xa5;
                     return 1;
                 case 3:
-                    a0->mUnk_ea = 0xa6;
+                    a0->mState = 0xa6;
                     return 1;
                 case 4:
-                    a0->mUnk_ea = 0xa7;
+                    a0->mState = 0xa7;
                     return 1;
                 case 5:
-                    a0->mUnk_ea = 0xa8;
+                    a0->mState = 0xa8;
                     return 1;
                 case 6:
-                    a0->mUnk_ea = 0xa9;
+                    a0->mState = 0xa9;
                     return 1;
             }
             break;
@@ -9091,30 +9091,30 @@ s32 func_020300c0(struct Unk0202fa6c *a0, s32 a1) {
             v6 = func_02039708_inline(2);
             switch (v6) {
                 case 0:
-                    a0->mUnk_ea = 0xb0;
+                    a0->mState = 0xb0;
                     return 1;
                 case 1:
-                    a0->mUnk_ea = 0xb1;
+                    a0->mState = 0xb1;
                     return 1;
             }
             break;
         case 2:
-            a0->mUnk_ea = 0xb6;
+            a0->mState = 0xb6;
             return 1;
         case 3:
-            a0->mUnk_ea = 0xb7;
+            a0->mState = 0xb7;
             return 1;
         case 4:
             v9 = func_02039708_inline(4);
             switch (v9) {
                 case 0:
-                    a0->mUnk_ea = 0xbe;
+                    a0->mState = 0xbe;
                     return 1;
                 case 1:
-                    a0->mUnk_ea = 0xbf;
+                    a0->mState = 0xbf;
                     return 1;
                 case 2:
-                    a0->mUnk_ea = 0x64;
+                    a0->mState = 0x64;
                     return 1;
             }
             break;
@@ -9122,13 +9122,13 @@ s32 func_020300c0(struct Unk0202fa6c *a0, s32 a1) {
             v12 = func_02039708_inline(3);
             switch (v12) {
                 case 0:
-                    a0->mUnk_ea = 0xc6;
+                    a0->mState = 0xc6;
                     return 1;
                 case 1:
-                    a0->mUnk_ea = 0xc8;
+                    a0->mState = 0xc8;
                     return 1;
                 case 2:
-                    a0->mUnk_ea = 0x65;
+                    a0->mState = 0x65;
                     return 1;
             }
             break;
@@ -9136,13 +9136,13 @@ s32 func_020300c0(struct Unk0202fa6c *a0, s32 a1) {
             v15 = func_02039708_inline(3);
             switch (v15) {
                 case 0:
-                    a0->mUnk_ea = 0xc7;
+                    a0->mState = 0xc7;
                     return 1;
                 case 1:
-                    a0->mUnk_ea = 0xc9;
+                    a0->mState = 0xc9;
                     return 1;
                 case 2:
-                    a0->mUnk_ea = 0x66;
+                    a0->mState = 0x66;
                     return 1;
             }
             break;
@@ -9150,16 +9150,16 @@ s32 func_020300c0(struct Unk0202fa6c *a0, s32 a1) {
             v18 = func_02039708_inline(0x28);
             switch (v18) {
                 case 0:
-                    a0->mUnk_ea = 0xd2;
+                    a0->mState = 0xd2;
                     return 1;
                 case 1:
-                    a0->mUnk_ea = 0xd4;
+                    a0->mState = 0xd4;
                     return 1;
                 case 2:
-                    a0->mUnk_ea = 0xd6;
+                    a0->mState = 0xd6;
                     return 1;
                 case 3:
-                    a0->mUnk_ea = 0xd8;
+                    a0->mState = 0xd8;
                     return 1;
                 default:
                     return 0;
@@ -9169,16 +9169,16 @@ s32 func_020300c0(struct Unk0202fa6c *a0, s32 a1) {
             v21 = func_02039708_inline(0x28);
             switch (v21) {
                 case 0:
-                    a0->mUnk_ea = 0xd3;
+                    a0->mState = 0xd3;
                     return 1;
                 case 1:
-                    a0->mUnk_ea = 0xd5;
+                    a0->mState = 0xd5;
                     return 1;
                 case 2:
-                    a0->mUnk_ea = 0xd7;
+                    a0->mState = 0xd7;
                     return 1;
                 case 3:
-                    a0->mUnk_ea = 0xd9;
+                    a0->mState = 0xd9;
                     return 1;
                 default:
                     return 0;
@@ -9188,10 +9188,10 @@ s32 func_020300c0(struct Unk0202fa6c *a0, s32 a1) {
             v24 = func_02039708_inline(0x14);
             switch (v24) {
                 case 0:
-                    a0->mUnk_ea = 0xdc;
+                    a0->mState = 0xdc;
                     return 1;
                 case 1:
-                    a0->mUnk_ea = 0xde;
+                    a0->mState = 0xde;
                     return 1;
                 default:
                     return 0;
@@ -9201,10 +9201,10 @@ s32 func_020300c0(struct Unk0202fa6c *a0, s32 a1) {
             v27 = func_02039708_inline(0x14);
             switch (v27) {
                 case 0:
-                    a0->mUnk_ea = 0xdd;
+                    a0->mState = 0xdd;
                     return 1;
                 case 1:
-                    a0->mUnk_ea = 0xdf;
+                    a0->mState = 0xdf;
                     return 1;
                 default:
                     return 0;
@@ -9214,10 +9214,10 @@ s32 func_020300c0(struct Unk0202fa6c *a0, s32 a1) {
             v30 = func_02039708_inline(0x14);
             switch (v30) {
                 case 0:
-                    a0->mUnk_ea = 0xe0;
+                    a0->mState = 0xe0;
                     return 1;
                 case 1:
-                    a0->mUnk_ea = 0xe2;
+                    a0->mState = 0xe2;
                     return 1;
                 default:
                     return 0;
@@ -9227,63 +9227,63 @@ s32 func_020300c0(struct Unk0202fa6c *a0, s32 a1) {
             v33 = func_02039708_inline(0x14);
             switch (v33) {
                 case 0:
-                    a0->mUnk_ea = 0xe1;
+                    a0->mState = 0xe1;
                     return 1;
                 case 1:
-                    a0->mUnk_ea = 0xe3;
+                    a0->mState = 0xe3;
                     return 1;
                 default:
                     return 0;
             }
             break;
         case 0xd:
-            a0->mUnk_ea = 0xe6;
+            a0->mState = 0xe6;
             return 1;
         case 0xe:
-            a0->mUnk_ea = 0xe7;
+            a0->mState = 0xe7;
             return 1;
     }
     return 0;
 }
 
-s32 func_0202fd60(struct Unk0202fa6c *a0, s32 a1) {
+s32 func_0202fd60(struct DogObject *a0, s32 a1) {
     switch (a1) {
         case 0:
             switch (func_02039708_inline(7)) {
                 case 0:
-                    a0->mUnk_ea = 0xa1;
+                    a0->mState = 0xa1;
                     return 1;
                 case 1:
-                    a0->mUnk_ea = 0xa2;
+                    a0->mState = 0xa2;
                     return 1;
                 case 2:
                 case 3:
-                    a0->mUnk_ea = 0x5e;
+                    a0->mState = 0x5e;
                     return 1;
                 case 4:
                 case 5:
-                    a0->mUnk_ea = 0x5f;
+                    a0->mState = 0x5f;
                     return 1;
                 case 6:
-                    a0->mUnk_ea = 0x60;
+                    a0->mState = 0x60;
                     return 1;
                 default:
                     break;
             }
             break;
         case 1:
-            a0->mUnk_ea = 0xac;
+            a0->mState = 0xac;
             return 1;
         case 2:
             switch (func_02039708_inline(3)) {
                 case 0:
-                    a0->mUnk_ea = 0xb2;
+                    a0->mState = 0xb2;
                     return 1;
                 case 1:
-                    a0->mUnk_ea = 0x83;
+                    a0->mState = 0x83;
                     return 1;
                 case 2:
-                    a0->mUnk_ea = 0x85;
+                    a0->mState = 0x85;
                     return 1;
                 default:
                     break;
@@ -9292,40 +9292,40 @@ s32 func_0202fd60(struct Unk0202fa6c *a0, s32 a1) {
         case 3:
             switch (func_02039708_inline(3)) {
                 case 0:
-                    a0->mUnk_ea = 0xb3;
+                    a0->mState = 0xb3;
                     return 1;
                 case 1:
-                    a0->mUnk_ea = 0x84;
+                    a0->mState = 0x84;
                     return 1;
                 case 2:
-                    a0->mUnk_ea = 0x86;
+                    a0->mState = 0x86;
                     return 1;
                 default:
                     break;
             }
             break;
         case 4:
-            a0->mUnk_ea = 0xba;
+            a0->mState = 0xba;
             return 1;
         case 5:
-            a0->mUnk_ea = 0xc0;
+            a0->mState = 0xc0;
             return 1;
         case 6:
-            a0->mUnk_ea = 0xc1;
+            a0->mState = 0xc1;
             return 1;
         case 7:
-            a0->mUnk_ea = 0xca;
+            a0->mState = 0xca;
             return 1;
         case 8:
-            a0->mUnk_ea = 0xcb;
+            a0->mState = 0xcb;
             return 1;
         case 9:
             switch (func_02039708_inline(2)) {
                 case 0:
-                    a0->mUnk_ea = 0xdc;
+                    a0->mState = 0xdc;
                     return 1;
                 case 1:
-                    a0->mUnk_ea = 0xde;
+                    a0->mState = 0xde;
                     return 1;
                 default:
                     break;
@@ -9334,26 +9334,26 @@ s32 func_0202fd60(struct Unk0202fa6c *a0, s32 a1) {
         case 0xa:
             switch (func_02039708_inline(2)) {
                 case 0:
-                    a0->mUnk_ea = 0xdd;
+                    a0->mState = 0xdd;
                     return 1;
                 case 1:
-                    a0->mUnk_ea = 0xdf;
+                    a0->mState = 0xdf;
                     return 1;
                 default:
                     break;
             }
             break;
         case 0xb:
-            a0->mUnk_ea = 0xe0;
+            a0->mState = 0xe0;
             return 1;
         case 0xc:
-            a0->mUnk_ea = 0xe1;
+            a0->mState = 0xe1;
             return 1;
         case 0xd:
-            a0->mUnk_ea = 0xe6;
+            a0->mState = 0xe6;
             return 1;
         case 0xe:
-            a0->mUnk_ea = 0xe7;
+            a0->mState = 0xe7;
             return 1;
         default:
             break;
@@ -9375,15 +9375,15 @@ s32 func_0202fa6c(void *a0, s32 a1) {
     s32 v8;
     struct Unk020cf098 *v9;
     struct Unk020cf098 *v14;
-    struct Unk0202fa6c *v15 = a0;
+    struct DogObject *v15 = a0;
 
-    if (v15->mUnk_104 != 0) {
+    if (v15->mCounters.mUnk_04 != 0) {
         func_0202fd60(v15, a1);
         return;
     }
-    v1 = v15->mUnk_152;
+    v1 = v15->mNextAnimIds[0];
     if (v1 >= 0x14 && v1 <= 0x16) {
-        v15->mUnk_ea = 0x260;
+        v15->mState = 0x260;
         v2 = 1;
     } else {
         v2 = 0;
@@ -9399,15 +9399,15 @@ s32 func_0202fa6c(void *a0, s32 a1) {
         v5 = v15->mUnk_f0 - 0xc;
         v6 = v15->mUnk_a5;
         v7 = (v5 >= 0x4f && v5 < 0x63) ? &data_02138ed4.mUnk_13c[v6] : &data_02138ed4.mUnk_00[v5][v6];
-        if (v7 != 0 && v15->mUnk_ea == v7->mUnk_08 && v15->mUnk_88 == gDogManager->mUnk_07 && v7->mUnk_04 == 0) {
-            v15->mUnk_ea = a1;
+        if (v7 != 0 && v15->mState == v7->mUnk_08 && v15->mDogIndex == gDogManager->mUnk_07 && v7->mUnk_04 == 0) {
+            v15->mState = a1;
             return 1;
         }
     }
-    v8 = v15->mUnk_8b;
+    v8 = v15->mConditionKind;
     switch (v8) {
         default:
-            v9 = v15->mUnk_9e8;
+            v9 = v15->mSaveData;
             if (v9->mUnk_18[7] < 0x3e8) {
                 func_02031854(v15, a1);
                 return;
@@ -9419,7 +9419,7 @@ s32 func_0202fa6c(void *a0, s32 a1) {
             func_02031f6c(v15, a1);
             return;
         case 3:
-            if (v15->mUnk_9e8->mUnk_18[6] > data_02139bbc[v15->mUnk_8d] + 0xf0) {
+            if (v15->mSaveData->mUnk_18[6] > data_02139bbc[v15->mUnk_8d] + 0xf0) {
                 if (func_02039708_inline(0x5dc) > (u32) data_02139be4[v15->mUnk_8d]) {
                     func_0203114c(v15, a1);
                     return;
@@ -9437,7 +9437,7 @@ s32 func_0202fa6c(void *a0, s32 a1) {
             func_02030d5c(v15, a1);
             return;
         case 5:
-            v14 = v15->mUnk_9e8;
+            v14 = v15->mSaveData;
             if (v14->mUnk_18[2] > data_02139acc[v14->mUnk_10[1] - 1] + 0x3e8) {
                 func_020300c0(v15, a1);
                 return;
@@ -9861,30 +9861,30 @@ s32 func_0202ed48(struct DogObject *a0, s32 a1, u32 a2) {
     return 0;
 }
 
-static inline BOOL func_0202e1e0_inline(struct Unk0202db08 *a0) {
+static inline BOOL func_0202e1e0_inline(struct DogObject *a0) {
     if (a0->mUnk_f0 >= 4 && a0->mUnk_f0 <= 8) {
         return TRUE;
     }
     if (a0->mUnk_f0 == 0x57) {
         return TRUE;
     }
-    if (a0->mUnk_ea >= 0xf && a0->mUnk_ea <= 0x4b) {
+    if (a0->mState >= 0xf && a0->mState <= 0x4b) {
         return TRUE;
     }
-    if (a0->mUnk_ea >= 0x119 && a0->mUnk_ea <= 0x13c) {
+    if (a0->mState >= 0x119 && a0->mState <= 0x13c) {
         return TRUE;
     }
     return FALSE;
 }
 
-static inline BOOL func_0202e1e0_inline2(struct Unk0202db08 *a0) {
+static inline BOOL func_0202e1e0_inline2(struct DogObject *a0) {
     if (func_0202e1e0_inline(a0)) {
         return FALSE;
     }
-    if (a0->mUnk_ea >= 0x478 && a0->mUnk_ea <= 0x47e) {
+    if (a0->mState >= 0x478 && a0->mState <= 0x47e) {
         return FALSE;
     }
-    if (a0->mUnk_ea >= 0x4c7 && a0->mUnk_ea <= 0x4ca) {
+    if (a0->mState >= 0x4c7 && a0->mState <= 0x4ca) {
         return FALSE;
     }
     if (a0->mUnk_f0 == 0x53) {
@@ -9896,139 +9896,139 @@ static inline BOOL func_0202e1e0_inline2(struct Unk0202db08 *a0) {
     return TRUE;
 }
 
-static inline void func_0202e1e0_inline3(struct Unk0202db08 *a0, s32 a1) {
+static inline void func_0202e1e0_inline3(struct DogObject *a0, s32 a1) {
     if (func_0202e1e0_inline2(a0)) {
         a0->mUnk_a8 = 0;
-        a0->mUnk_112 = 0;
+        a0->mCounters.mUnk_12 = 0;
         a0->mUnk_f0 = 0xb;
         a0->mUnk_a5 = a1;
     }
 }
 
-BOOL func_0202e1e0(struct Unk0202db08 *a0, s32 a1, u32 a2) {
+BOOL func_0202e1e0(struct DogObject *a0, s32 a1, u32 a2) {
     switch (a1) {
         case 0:
             if (a2 > 0x3000 && a2 <= 0x5000) {
-                if (data_02159e7c->mUnk_00 == 0x11 && a0->mUnk_9e8->mUnk_72 == 4) {
-                    a0->mUnk_ea = 0x1e1;
+                if (data_02159e7c->mUnk_00 == 0x11 && a0->mSaveData->mUnk_72 == 4) {
+                    a0->mState = 0x1e1;
                     return TRUE;
                 }
-                if (a0->mUnk_8b != 5) {
-                    a0->mUnk_ea = 0x225;
+                if (a0->mConditionKind != 5) {
+                    a0->mState = 0x225;
                     return TRUE;
                 }
-                a0->mUnk_ea = 0x224;
+                a0->mState = 0x224;
                 func_0202e1e0_inline3(a0, 5);
                 return TRUE;
             }
             if (a2 > 0x5000 && a2 <= 0xb000) {
-                if (data_02159e7c->mUnk_00 == 0x11 && a0->mUnk_9e8->mUnk_72 == 4) {
-                    a0->mUnk_ea = 0x224;
+                if (data_02159e7c->mUnk_00 == 0x11 && a0->mSaveData->mUnk_72 == 4) {
+                    a0->mState = 0x224;
                     func_0202e1e0_inline3(a0, 3);
                     return TRUE;
                 }
-                if (a0->mUnk_8b != 5) {
-                    a0->mUnk_ea = 0x224;
+                if (a0->mConditionKind != 5) {
+                    a0->mState = 0x224;
                     func_0202e1e0_inline3(a0, 3);
                     return TRUE;
                 }
-                a0->mUnk_ea = 0x224;
+                a0->mState = 0x224;
                 func_0202e1e0_inline3(a0, 4);
                 return TRUE;
             }
             if (a2 > 0xb000 && a2 <= 0xd000) {
-                if (data_02159e7c->mUnk_00 == 0x11 && a0->mUnk_9e8->mUnk_72 == 4) {
-                    a0->mUnk_ea = 0x1e2;
+                if (data_02159e7c->mUnk_00 == 0x11 && a0->mSaveData->mUnk_72 == 4) {
+                    a0->mState = 0x1e2;
                     return TRUE;
                 }
-                if (a0->mUnk_8b != 5) {
-                    a0->mUnk_ea = 0x226;
+                if (a0->mConditionKind != 5) {
+                    a0->mState = 0x226;
                     return TRUE;
                 }
-                a0->mUnk_ea = 0x224;
+                a0->mState = 0x224;
                 func_0202e1e0_inline3(a0, 6);
                 return TRUE;
             }
-            if ((data_02159e7c->mUnk_00 == 0x11 && a0->mUnk_9e8->mUnk_72 == 4) || a0->mUnk_9e8->mUnk_64e < 0x1f4) {
-                a0->mUnk_ea = 0x1df;
+            if ((data_02159e7c->mUnk_00 == 0x11 && a0->mSaveData->mUnk_72 == 4) || a0->mSaveData->mUnk_64e < 0x1f4) {
+                a0->mState = 0x1df;
                 return TRUE;
             }
-            if (a0->mUnk_8b != 5) {
+            if (a0->mConditionKind != 5) {
                 if (func_02039708_inline(5) == 0) {
-                    a0->mUnk_ea = 0x224;
+                    a0->mState = 0x224;
                     func_0202e1e0_inline3(a0, 1);
                     return TRUE;
                 }
-                a0->mUnk_ea = 0x1df;
+                a0->mState = 0x1df;
                 return TRUE;
             }
             return FALSE;
         case 1:
             if (a2 > 0x3000 && a2 <= 0x7000) {
-                a0->mUnk_ea = 0x230;
+                a0->mState = 0x230;
                 return TRUE;
             }
             if (a2 > 0x7000 && a2 <= 0x9000) {
-                a0->mUnk_ea = 0x22f;
+                a0->mState = 0x22f;
                 return TRUE;
             }
             if (a2 > 0x9000 && a2 <= 0xd000) {
-                a0->mUnk_ea = 0x231;
+                a0->mState = 0x231;
                 return TRUE;
             }
-            a0->mUnk_ea = 0x1e4;
+            a0->mState = 0x1e4;
             return TRUE;
         case 2:
-            a0->mUnk_ea = 0x233;
+            a0->mState = 0x233;
             return TRUE;
         case 3:
             if (a2 > 0x3000 && a2 <= 0x7000) {
-                if (data_02159e7c->mUnk_00 == 0x11 && a0->mUnk_9e8->mUnk_72 == 4) {
-                    a0->mUnk_ea = 0x1f0;
+                if (data_02159e7c->mUnk_00 == 0x11 && a0->mSaveData->mUnk_72 == 4) {
+                    a0->mState = 0x1f0;
                     return TRUE;
                 }
-                a0->mUnk_ea = 0x237;
+                a0->mState = 0x237;
                 return TRUE;
             }
             if (a2 > 0x7000 && a2 <= 0x9000) {
-                if (data_02159e7c->mUnk_00 == 0x11 && a0->mUnk_9e8->mUnk_72 == 4) {
-                    a0->mUnk_ea = 0x1ef;
+                if (data_02159e7c->mUnk_00 == 0x11 && a0->mSaveData->mUnk_72 == 4) {
+                    a0->mState = 0x1ef;
                     return TRUE;
                 }
-                a0->mUnk_ea = 0x236;
+                a0->mState = 0x236;
                 return TRUE;
             }
             if (a2 > 0x9000 && a2 <= 0xd000) {
-                if (data_02159e7c->mUnk_00 == 0x11 && a0->mUnk_9e8->mUnk_72 == 4) {
-                    a0->mUnk_ea = 0x1f1;
+                if (data_02159e7c->mUnk_00 == 0x11 && a0->mSaveData->mUnk_72 == 4) {
+                    a0->mState = 0x1f1;
                     return TRUE;
                 }
-                a0->mUnk_ea = 0x238;
+                a0->mState = 0x238;
                 return TRUE;
             }
-            if (data_02159e7c->mUnk_00 == 0x11 && a0->mUnk_9e8->mUnk_72 == 4) {
-                a0->mUnk_ea = 0x1ee;
+            if (data_02159e7c->mUnk_00 == 0x11 && a0->mSaveData->mUnk_72 == 4) {
+                a0->mState = 0x1ee;
                 return TRUE;
             }
-            if (a0->mUnk_8b != 5) {
-                a0->mUnk_ea = 0x235;
+            if (a0->mConditionKind != 5) {
+                a0->mState = 0x235;
                 return TRUE;
             }
             return FALSE;
         case 4:
             if (a2 > 0x3000 && a2 <= 0x7000) {
-                a0->mUnk_ea = 0x23b;
+                a0->mState = 0x23b;
                 return TRUE;
             }
             if (a2 > 0x7000 && a2 <= 0x9000) {
                 return FALSE;
             }
             if (a2 > 0x9000 && a2 <= 0xd000) {
-                a0->mUnk_ea = 0x23c;
+                a0->mState = 0x23c;
                 return TRUE;
             }
-            if (a0->mUnk_8b != 5) {
-                a0->mUnk_ea = 0x23a;
+            if (a0->mConditionKind != 5) {
+                a0->mState = 0x23a;
                 return TRUE;
             }
             return FALSE;
@@ -10037,21 +10037,21 @@ BOOL func_0202e1e0(struct Unk0202db08 *a0, s32 a1, u32 a2) {
                 return FALSE;
             }
             if (a2 > 0x9000 && a2 <= 0xe000) {
-                if (a0->mUnk_8b != 5) {
-                    a0->mUnk_ea = 0x241;
+                if (a0->mConditionKind != 5) {
+                    a0->mState = 0x241;
                     return TRUE;
                 }
                 return FALSE;
             }
-            if (a0->mUnk_8b != 5) {
-                a0->mUnk_ea = 0x243;
+            if (a0->mConditionKind != 5) {
+                a0->mState = 0x243;
                 return TRUE;
             }
             return FALSE;
         case 6:
             if (a2 > 0x2000 && a2 <= 0x7000) {
-                if (a0->mUnk_8b != 5) {
-                    a0->mUnk_ea = 0x242;
+                if (a0->mConditionKind != 5) {
+                    a0->mState = 0x242;
                     return TRUE;
                 }
                 return FALSE;
@@ -10059,8 +10059,8 @@ BOOL func_0202e1e0(struct Unk0202db08 *a0, s32 a1, u32 a2) {
             if (a2 > 0x7000 && a2 <= 0xd000) {
                 return FALSE;
             }
-            if (a0->mUnk_8b != 5) {
-                a0->mUnk_ea = 0x244;
+            if (a0->mConditionKind != 5) {
+                a0->mState = 0x244;
                 return TRUE;
             }
             return FALSE;
@@ -10069,20 +10069,20 @@ BOOL func_0202e1e0(struct Unk0202db08 *a0, s32 a1, u32 a2) {
                 return FALSE;
             }
             if (a2 > 0x8000 && a2 <= 0xd000) {
-                a0->mUnk_ea = 0x247;
+                a0->mState = 0x247;
                 return TRUE;
             }
-            a0->mUnk_ea = 0x251;
+            a0->mState = 0x251;
             return TRUE;
         case 8:
             if (a2 > 0x3000 && a2 <= 0x8000) {
-                a0->mUnk_ea = 0x248;
+                a0->mState = 0x248;
                 return TRUE;
             }
             if (a2 > 0x8000 && a2 <= 0xe000) {
                 return FALSE;
             }
-            a0->mUnk_ea = 0x252;
+            a0->mState = 0x252;
             return TRUE;
     }
     return FALSE;
@@ -10194,8 +10194,8 @@ static inline s32 func_0202dbc4_inline2(u32 a0) {
     return 0;
 }
 
-static inline s32 func_0202dbc4_inline3(struct Unk0202db08 *a0) {
-    switch (a0->mUnk_8b) {
+static inline s32 func_0202dbc4_inline3(struct DogObject *a0) {
+    switch (a0->mConditionKind) {
         case 0:
         case 1:
         case 3:
@@ -10225,17 +10225,17 @@ static inline s32 func_0202dbc4_inline3(struct Unk0202db08 *a0) {
     return 0;
 }
 
-static inline s32 func_0202dbc4_inline4(struct Unk0202db08 *a0) {
+static inline s32 func_0202dbc4_inline4(struct DogObject *a0) {
     s32 v1;
 
     v1 = 0;
-    if (data_02159e7c->mUnk_00 == 0x11 && a0->mUnk_9e8->mUnk_72 == 4) {
+    if (data_02159e7c->mUnk_00 == 0x11 && a0->mSaveData->mUnk_72 == 4) {
         v1 = 1;
     }
     return v1;
 }
 
-s32 func_0202dbc4(struct Unk0202db08 *a0) {
+s32 func_0202dbc4(struct DogObject *a0) {
     s32 v1;
 
     if (func_0202dbc4_inline4(a0)) {
@@ -10263,7 +10263,7 @@ static inline s32 func_0202db08_inline(u16 *a0) {
 }
 
 s32 func_0202db08(void *a0, s32 a1) {
-    struct Unk0202db08 *v3 = a0;
+    struct DogObject *v3 = a0;
     u16 v1;
     s32 v2;
 
@@ -10275,7 +10275,7 @@ s32 func_0202db08(void *a0, s32 a1) {
         if (v2 == 0) {
             return 0;
         }
-        v3->mUnk_ea = v2 + 0x1de + (s16) a1 * (s16) 5;
+        v3->mState = v2 + 0x1de + (s16) a1 * (s16) 5;
         return 1;
     }
     return 0;
@@ -11050,24 +11050,24 @@ void func_0202bc44(struct DogObject *a0) {
     a0->mPendingEventKind = 0;
 }
 
-void func_0202bc28(struct Unk0202bc28 *a0) {
+void func_0202bc28(struct DogObject *a0) {
     func_0204e83c(a0);
-    a0->mUnk_fa = 0;
+    a0->mPendingEventKind = 0;
 }
 
-void func_0202bc0c(struct Unk0202bc0c *a0) {
+void func_0202bc0c(struct DogObject *a0) {
     func_0204e818(a0);
-    a0->mUnk_fa = 0;
+    a0->mPendingEventKind = 0;
 }
 
-void func_0202bbf0(struct Unk0202bbf0 *a0) {
+void func_0202bbf0(struct DogObject *a0) {
     func_0204e7f4(a0);
-    a0->mUnk_fa = 0;
+    a0->mPendingEventKind = 0;
 }
 
-void func_0202bbd4(struct Unk0202bbd4 *a0) {
+void func_0202bbd4(struct DogObject *a0) {
     func_0204e7d0(a0);
-    a0->mUnk_fa = 0;
+    a0->mPendingEventKind = 0;
 }
 
 static inline void func_0202ba94_inline(struct DogObject *a0, u32 a1) {
@@ -11179,111 +11179,111 @@ void func_0202b904(struct DogObject *a0) {
     }
 }
 
-static inline BOOL func_0202b090_inline2(struct Unk0202b090 *a0) {
-    s32 v1 = data_0213b3e0[a0->mUnk_152].mUnk_07;
+static inline BOOL func_0202b090_inline2(struct DogObject *a0) {
+    s32 v1 = data_0213b3e0[a0->mNextAnimIds[0]].mUnk_07;
 
     return v1 >= 1 && v1 <= 3;
 }
 
-static inline void func_0202b090_inline3(struct Unk0202b090 *a0, s32 a1, s32 a2, s32 a3) {
+static inline void func_0202b090_inline3(struct DogObject *a0, s32 a1, s32 a2, s32 a3) {
     switch (func_02039708_inline(func_0202b090_inline2(a0) + 2)) {
         case 0:
-            a0->mUnk_ea = a1;
+            a0->mState = a1;
             break;
         case 1:
-            a0->mUnk_ea = a2;
+            a0->mState = a2;
             break;
         case 2:
-            a0->mUnk_ea = a3;
+            a0->mState = a3;
             break;
     }
 }
 
-void func_0202b090(struct Unk0202b090 *a0) {
-    struct Unk0202b090Z b0;
+void func_0202b090(struct DogObject *a0) {
+    Vec3 b0;
 
-    if (a0->mUnk_ea >= 0x264 && a0->mUnk_ea <= 0x26b) {
-        a0->mUnk_fa = 0;
+    if (a0->mState >= 0x264 && a0->mState <= 0x26b) {
+        a0->mPendingEventKind = 0;
         return;
     }
-    b0.mUnk_00 = a0->mUnk_490;
-    VEC_Subtract(&a0->mUnk_2a0, &b0.mUnk_00, &b0.mUnk_00);
-    switch (func_02009c1c(&b0.mUnk_00, &a0->mUnk_1a4, &a0->mUnk_18c)) {
+    b0 = a0->mUnk_490;
+    VEC_Subtract(&a0->mPos, &b0, &b0);
+    switch (func_02009c1c(&b0, &a0->mFrontAxis, &a0->mSideAxis)) {
         case 0:
             if (func_02039708_inline(3) == 0) {
                 func_0202b090_inline3(a0, 0x266, 0x268, 0x26a);
             } else {
-                a0->mUnk_ea = 0x264;
+                a0->mState = 0x264;
             }
-            a0->mUnk_fa = 0;
+            a0->mPendingEventKind = 0;
             break;
         case 1:
             if (func_02039708_inline(3) == 0) {
                 func_0202b090_inline3(a0, 0x267, 0x269, 0x26b);
             } else {
-                a0->mUnk_ea = 0x264;
+                a0->mState = 0x264;
             }
-            a0->mUnk_fa = 0;
+            a0->mPendingEventKind = 0;
             break;
         case 2:
             if (func_02039708_inline(3) == 0) {
                 func_0202b090_inline3(a0, 0x266, 0x268, 0x26a);
             } else {
-                a0->mUnk_ea = 0x265;
+                a0->mState = 0x265;
             }
-            a0->mUnk_fa = 0;
+            a0->mPendingEventKind = 0;
             break;
         case 3:
             if (func_02039708_inline(3) == 0) {
                 func_0202b090_inline3(a0, 0x267, 0x269, 0x26b);
             } else {
-                a0->mUnk_ea = 0x265;
+                a0->mState = 0x265;
             }
-            a0->mUnk_fa = 0;
+            a0->mPendingEventKind = 0;
             break;
         case 4:
             switch (func_02039708_inline(3)) {
                 case 0:
-                    a0->mUnk_ea = 0x264;
+                    a0->mState = 0x264;
                     break;
                 default:
                     func_0202b090_inline3(a0, 0x266, 0x268, 0x26a);
                     break;
             }
-            a0->mUnk_fa = 0;
+            a0->mPendingEventKind = 0;
             break;
         case 5:
             switch (func_02039708_inline(3)) {
                 case 0:
-                    a0->mUnk_ea = 0x265;
+                    a0->mState = 0x265;
                     break;
                 default:
                     func_0202b090_inline3(a0, 0x266, 0x268, 0x26a);
                     break;
             }
-            a0->mUnk_fa = 0;
+            a0->mPendingEventKind = 0;
             break;
         case 6:
             switch (func_02039708_inline(3)) {
                 case 0:
-                    a0->mUnk_ea = 0x264;
+                    a0->mState = 0x264;
                     break;
                 default:
                     func_0202b090_inline3(a0, 0x267, 0x269, 0x26b);
                     break;
             }
-            a0->mUnk_fa = 0;
+            a0->mPendingEventKind = 0;
             break;
         case 7:
             switch (func_02039708_inline(3)) {
                 case 0:
-                    a0->mUnk_ea = 0x265;
+                    a0->mState = 0x265;
                     break;
                 default:
                     func_0202b090_inline3(a0, 0x267, 0x269, 0x26b);
                     break;
             }
-            a0->mUnk_fa = 0;
+            a0->mPendingEventKind = 0;
             break;
     }
 }
@@ -11350,7 +11350,7 @@ void func_0202a9cc(struct DogObject *a0) {
     s32 v26;
     Vec3 b0;
     Vec3 b12;
-    struct Unk0202a9ccU b24;
+    Vec3 b24;
 
     if (func_0211e104() != 0) {
         func_0211cac0(0);
@@ -11430,10 +11430,10 @@ void func_0202a9cc(struct DogObject *a0) {
             v10 = data_02159e94->mUnk_7a;
             v12 = func_0202a9cc_inline3(v10);
             if (v12) {
-                b24.mUnk_00 = v12->mMotion.mPos;
+                b24 = v12->mMotion.mPos;
             }
-            if (v12 && func_0202a9cc_inline(v12) == 0 && v12->mStatus.mCategory == 0x13 &&
-                (v15 = b24.mUnk_00.x) < 0x6000 && v15 > -0xa000) {
+            if (v12 && func_0202a9cc_inline(v12) == 0 && v12->mStatus.mCategory == 0x13 && (v15 = b24.x) < 0x6000 &&
+                v15 > -0xa000) {
                 a0->mState = 0x4be;
             } else {
                 v16 = data_0213b3e0[a0->mNextAnimIds[0]].mUnk_07;
@@ -11495,15 +11495,14 @@ s32 func_0202a838(struct DogObject *a0) {
     s32 v3;
     u16 v6;
     u16 v9;
-    struct Unk0202a838Z b0;
+    Vec3 b0;
 
     v1 = NNS_G3dGlb.mCameraMtx.mRows[1].x;
     v2 = NNS_G3dGlb.mCameraMtx.mRows[2].x;
-    b0.mUnk_00 = NNS_G3dGlb.mCameraMtx.mRows[0].x;
-    b0.mUnk_04 = v1;
-    b0.mUnk_08 = v2;
-    v3 = VEC_DotProduct(&a0->mPos, (Vec3 *) (&b0)) > 0 ? VEC_DotProduct(&a0->mPos, (Vec3 *) (&b0))
-                                                       : -VEC_DotProduct(&a0->mPos, (Vec3 *) (&b0));
+    b0.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
+    b0.y = v1;
+    b0.z = v2;
+    v3 = VEC_DotProduct(&a0->mPos, &b0) > 0 ? VEC_DotProduct(&a0->mPos, &b0) : -VEC_DotProduct(&a0->mPos, &b0);
     if (v3 > 0x8000) {
         v6 = func_02039708_inline(3);
         switch (v6) {
@@ -11725,7 +11724,7 @@ s32 func_0202a3a0(struct DogObject *a0, s32 a1) {
     return 0;
 }
 
-s32 func_0202a350(s32 a0) {
+s32 func_0202a350(struct DogObject *a0) {
     s32 v1;
     s32 v2;
     Vec3 b0;
@@ -11735,10 +11734,10 @@ s32 func_0202a350(s32 a0) {
     b0.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
     b0.y = v1;
     b0.z = v2;
-    return func_02009f28(&b0, (Vec3 *) (a0 + 0x18c)) != 0 ? 1 : 2;
+    return func_02009f28(&b0, &a0->mSideAxis) != 0 ? 1 : 2;
 }
 
-s32 func_0202a308(s32 a0) {
+s32 func_0202a308(struct DogObject *a0) {
     s32 v1;
     s32 v2;
     Vec3 b0;
@@ -11748,7 +11747,7 @@ s32 func_0202a308(s32 a0) {
     b0.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
     b0.y = v1;
     b0.z = v2;
-    return func_02009dec(&b0, (Vec3 *) (a0 + 0x1a4), (Vec3 *) (a0 + 0x18c));
+    return func_02009dec(&b0, &a0->mFrontAxis, &a0->mSideAxis);
 }
 
 void func_0202a0bc(void *a0) {
@@ -12400,7 +12399,7 @@ void func_020285d8(struct DogObject *a0, Vec3 *a1, Vec3 *a2) {
     s32 v3;
     s32 v4;
     s32 v5;
-    struct Unk020285d8Z b0;
+    Vec3 b0;
 
     if (func_020dc3c8(data_0214da80, a0->mDogIndex) != -1) {
         func_020dc38c(data_0214da80, a1, a0->mDogIndex);
@@ -12410,8 +12409,8 @@ void func_020285d8(struct DogObject *a0, Vec3 *a1, Vec3 *a2) {
         func_020dc378(data_0214da80, a2);
         return;
     }
-    func_020a5c2c((Vec3 *) (&b0));
-    v1 = FX_Atan2Idx(b0.mUnk_00, b0.mUnk_08) >> 4 << 1;
+    func_020a5c2c(&b0);
+    v1 = FX_Atan2Idx(b0.x, b0.z) >> 4 << 1;
     v2 = data_02124e64;
     v3 = data_02159e78->mUnk_0c + 0xffffdff8;
     v4 = v2[v1];
@@ -12570,8 +12569,8 @@ s32 func_02028108(struct DogObject *a0) {
     return a0->mSaveData->mUnk_00;
 }
 
-s32 func_020280fc(struct Unk020280fc *a0) {
-    return a0->mUnk_9e8->mUnk_02;
+s32 func_020280fc(struct DogObject *a0) {
+    return a0->mSaveData->mUnk_02;
 }
 
 s32 func_020280f0(void *a0) {
@@ -12585,17 +12584,17 @@ void *func_020280e4(struct DogObject *a0) {
     return a0->mSaveData->mUnk_78;
 }
 
-void *func_020280d4(struct Unk020280d4Z *a0, s32 a1) {
-    return &a0->mUnk_9e8->mUnk_540[a1];
+void *func_020280d4(struct DogObject *a0, s32 a1) {
+    return &a0->mSaveData->mUnk_540[a1];
 }
 
 s32 func_020280c8(struct DogObject *a0) {
     return a0->mSaveData->mUnk_06;
 }
 
-void func_020280b0(struct Unk020280b0 *a0, s32 a1) {
-    a0->mUnk_d2 = 1;
-    a0->mUnk_9e8->mUnk_06 = a1;
+void func_020280b0(struct DogObject *a0, s32 a1) {
+    a0->mSaveDataPending = 1;
+    a0->mSaveData->mUnk_06 = a1;
 }
 
 s32 func_020280a0(struct DogObject *a0, s32 a1) {
@@ -12690,12 +12689,11 @@ void func_02027f30(struct DogObject *a0, s32 a1, s32 a2) {
     v1->mUnk_18[(s16) a1] = a2;
 }
 
-void func_02027ed0(void *a0, s32 a1, s32 a2) {
-    struct DogObject *v1 = a0;
+void func_02027ed0(struct DogObject *a0, s32 a1, s32 a2) {
     s16 v2;
 
-    v2 = v1->mSaveData->mUnk_18[(s16) a1] + a2;
-    v1->mSaveDataPending = 1;
+    v2 = a0->mSaveData->mUnk_18[(s16) a1] + a2;
+    a0->mSaveDataPending = 1;
     if (v2 < 0) {
         v2 = 0;
     }
@@ -12703,7 +12701,7 @@ void func_02027ed0(void *a0, s32 a1, s32 a2) {
         v2 = 0x2710;
     }
     a1 = (s16) a1;
-    v1->mSaveData->mUnk_18[a1] = v2;
+    a0->mSaveData->mUnk_18[a1] = v2;
 }
 
 s32 func_02027eb8(void *a0, s32 a1) {
@@ -12751,8 +12749,8 @@ void func_02027dd8(struct DogObject *a0, s32 a1, s32 a2) {
     a0->mSaveData->mUnk_18[v1] = v2;
 }
 
-s32 func_02027dcc(struct Unk02027dcc *a0) {
-    return a0->mUnk_9e8->mUnk_72;
+s32 func_02027dcc(struct DogObject *a0) {
+    return a0->mSaveData->mUnk_72;
 }
 
 static inline s32 func_02027cbc_inline(struct Unk020cf098 *a0, s32 a1) {
@@ -12812,19 +12810,19 @@ s32 func_02027c48(struct DogObject *a0) {
     return a0->mSaveData->mUnk_64e;
 }
 
-void func_02027bcc(struct Unk02027bcc *a0, s32 a1) {
+void func_02027bcc(struct DogObject *a0, s32 a1) {
     struct Unk020cf098 *v1;
     u16 v2;
 
-    a0->mUnk_d2 = 1;
-    v1 = a0->mUnk_9e8;
+    a0->mSaveDataPending = 1;
+    v1 = a0->mSaveData;
     v2 = a1 + v1->mUnk_64e;
     if (v2 < 0x2710) {
         v1->mUnk_64e = v2;
     } else {
         v1->mUnk_64e = 0x2710;
     }
-    if (gDogManager->mUnk_1c[a0->mUnk_88] != 0) {
+    if (gDogManager->mUnk_1c[a0->mDogIndex] != 0) {
         return;
     }
     func_020ce8e0(a1);
@@ -13036,21 +13034,21 @@ s32 func_020276f8(struct DogObject *a0) {
     return a0->mDogIndex;
 }
 
-void func_020276a4(struct Unk020276a4Z *a0, s32 a1) {
+void func_020276a4(struct DogObject *a0, s32 a1) {
     s32 v1;
 
     a0->mUnk_b3 = a1;
     if (a1 != 0) {
         return;
     }
-    v1 = data_0213aa1c[a0->mUnk_9e8->mUnk_00].mUnk_11;
+    v1 = data_0213aa1c[a0->mSaveData->mUnk_00].mUnk_11;
     if (v1 != 1 && v1 != 2 && v1 != 3) {
         return;
     }
-    a0->mUnk_158 = 0x10;
+    a0->mNextAnimIds[3] = 0x10;
 }
 
-void func_02027694(struct Unk02027694 *a0) {
+void func_02027694(struct DogObject *a0) {
     a0->mUnk_b4 = 1;
 }
 
@@ -13070,7 +13068,7 @@ void func_02027644(struct DogObject *a0, Vec3 *a1) {
     *a1 = a0->mUnk_2dc;
 }
 
-void func_02027630(struct Unk02036224B *a0, Vec3 *a1) {
+void func_02027630(struct DogObject *a0, Vec3 *a1) {
     *a1 = a0->mUnk_2e8;
 }
 
@@ -13094,16 +13092,16 @@ void func_020275cc(struct DogObject *a0, Vec3 *a1) {
     *a1 = a0->mUnk_348[1];
 }
 
-void func_020275b8(struct Unk020275b8Y *a0, Vec3 *a1) {
+void func_020275b8(struct DogObject *a0, Vec3 *a1) {
     *a1 = a0->mUnk_36c;
 }
 
-void func_020275a4(struct Unk020275a4 *a0, Vec3 *a1) {
-    *a1 = a0->mUnk_324;
+void func_020275a4(struct DogObject *a0, Vec3 *a1) {
+    *a1 = a0->mUnk_324[0];
 }
 
-void func_02027590(struct Unk02027590 *a0, Vec3 *a1) {
-    *a1 = a0->mUnk_330;
+void func_02027590(struct DogObject *a0, Vec3 *a1) {
+    *a1 = a0->mUnk_324[1];
 }
 
 void func_0202755c(struct DogObject *a0, MtxFx43 *a1) {
@@ -13114,8 +13112,8 @@ s32 func_02027554(struct DogObject *a0) {
     return a0->mUnk_8e;
 }
 
-void func_02027540(struct Unk02027540 *a0, Vec3 *a1) {
-    *a1 = a0->mUnk_260;
+void func_02027540(struct DogObject *a0, Vec3 *a1) {
+    *a1 = a0->mVelocity;
 }
 
 struct DogSoundEmitter *func_02027530(struct DogObject *a0) {
@@ -13126,10 +13124,10 @@ s32 func_02027528(struct DogObject *a0) {
     return a0->mCollisionRadius;
 }
 
-s32 func_020274f0(struct Unk020274f0 *a0) {
+s32 func_020274f0(struct DogObject *a0) {
     s32 v1;
 
-    v1 = a0->mUnk_9e8->mUnk_08;
+    v1 = a0->mSaveData->mUnk_08;
     return MUL_FIXED12_ROUNDED(v1, 0xcd0);
 }
 
@@ -13137,11 +13135,11 @@ void func_020274e8(struct DogObject *a0, s32 a1) {
     a0->mUnk_484 = a1;
 }
 
-void func_020274e0(struct Unk020274e0 *a0, s32 a1) {
+void func_020274e0(struct DogObject *a0, s32 a1) {
     a0->mUnk_484 = a1;
 }
 
-void func_020274d8(struct Unk020274d8 *a0, s32 a1) {
+void func_020274d8(struct DogObject *a0, s32 a1) {
     a0->mUnk_484 = a1;
 }
 
@@ -13161,7 +13159,7 @@ void func_0202749c(struct DogObject *a0, s32 a1) {
     a0->mUnk_89 = a1;
 }
 
-s32 func_02027494(struct Unk02027494 *a0) {
+s32 func_02027494(struct DogObject *a0) {
     return a0->mUnk_b1;
 }
 
@@ -13169,7 +13167,7 @@ void func_02027484(struct DogObject *a0, Vec3 *a1) {
     a0->mUnk_490 = *a1;
 }
 
-s32 func_02027478(struct Unk02027478 *a0) {
+s32 func_02027478(struct DogObject *a0) {
     return a0->mUnk_122;
 }
 
@@ -13177,19 +13175,19 @@ s32 func_02027458(struct DogObject *a0) {
     return data_0213aa1c[a0->mSaveData->mUnk_00].mUnk_10;
 }
 
-s32 func_02027438(struct Unk02027438 *a0) {
-    return data_0213aa1c[a0->mUnk_9e8->mUnk_00].mUnk_54;
+s32 func_02027438(struct DogObject *a0) {
+    return data_0213aa1c[a0->mSaveData->mUnk_00].mUnk_54;
 }
 
 s32 func_02027418(struct DogObject *a0) {
     return data_0213aa1c[a0->mSaveData->mUnk_00].mUnk_13;
 }
 
-s32 func_020273e0(struct Unk020273e0 *a0) {
+s32 func_020273e0(struct DogObject *a0) {
     struct Unk020cf098 *v1;
     s32 v2;
 
-    v1 = a0->mUnk_9e8;
+    v1 = a0->mSaveData;
     v2 = v1->mUnk_00;
     if (v2 == 2 && v1->mUnk_02 == 0) {
         return 0;
@@ -13323,16 +13321,16 @@ s32 func_02027050(struct DogObject *a0) {
     return a0->mState == 0x438;
 }
 
-s32 func_02026ff0(struct Unk02026ff0 *a0) {
+s32 func_02026ff0(struct DogObject *a0) {
     s16 v1;
     struct ItemObject *v3;
 
-    v1 = a0->mUnk_13e - 3;
+    v1 = a0->mTargetId - 3;
     v3 = v1 < 0 || gItemManager->mItemCount <= v1 ? 0 : gItemManager->mItems[v1];
     if (v3) {
         return 1;
     }
-    return a0->mUnk_94c != 0;
+    return a0->mHeldItem != 0;
 }
 
 s32 func_02026fd0(struct DogObject *a0) {
@@ -13349,7 +13347,7 @@ s32 func_02026fc8(void) {
     return 0;
 }
 
-void func_02026fb8(struct Unk02026fb8 *a0) {
+void func_02026fb8(struct DogObject *a0) {
     a0->mUnk_aa = 0;
 }
 
@@ -13403,7 +13401,7 @@ s32 func_02026db0(struct DogObject *a0, s32 a1) {
     return 0;
 }
 
-s32 func_02026da8(struct Unk02026da8 *a0) {
+s32 func_02026da8(struct DogObject *a0) {
     return a0->mUnk_b9;
 }
 

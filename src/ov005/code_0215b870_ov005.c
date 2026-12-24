@@ -79,7 +79,7 @@ void func_ov005_0215bac8(struct DogObject *a0, Vec3 *a1, s32 a2) {
 s32 func_ov005_0215b870(struct DogObject *a0) {
     s32 v5;
     u16 v8;
-    struct Unk0200c0d8 *v11;
+    struct Unk0200c360 *v11;
     s32 v14;
 
     func_020dc574(data_0214da80, &a0->mLookTargetPos);

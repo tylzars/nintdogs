@@ -444,7 +444,7 @@ u16 *func_0210a4f4(u32 a0, s32 a1) {
     v1 = 0;
     v2 = data_02159e7c;
     v3 = 0;
-    v4 = &v2->mUnk_20;
+    v4 = v2->mUnk_20;
     v5 = -1;
     do {
         v6 = v4->mUnk_00;

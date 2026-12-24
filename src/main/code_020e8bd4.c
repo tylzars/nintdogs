@@ -314,7 +314,7 @@ u16 *func_020e90bc(s32 a0, s32 a1) {
 
     v1 = 0;
     v3 = 0;
-    v4 = &data_02159e7c->mUnk_20;
+    v4 = data_02159e7c->mUnk_20;
     v5 = -1;
     do {
         v6 = v4->mUnk_00;
@@ -367,7 +367,7 @@ void func_020e8c40(struct Unk0203b934_108 *a0) {
     struct Unk0210ac00 b4;
 
     v1 = -1;
-    v2 = &data_02159e7c->mUnk_20;
+    v2 = data_02159e7c->mUnk_20;
     v3 = 0;
     do {
         v4 = v2->mUnk_00;
@@ -397,7 +397,7 @@ void func_020e8c40(struct Unk0203b934_108 *a0) {
                         return;
                     }
                     func_01ffdb08(v1);
-                    v7 = (&data_02159e7c->mUnk_20)[(s16) v1].mUnk_10;
+                    v7 = data_02159e7c->mUnk_20[(s16) v1].mUnk_10;
                     switch (v7) {
                         default:
                             if (v7 == 2) {

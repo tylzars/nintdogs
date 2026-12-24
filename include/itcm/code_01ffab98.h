@@ -80,7 +80,6 @@ extern s16 data_02139a5c[];
 void func_01ffb34c(void *a0);
 
 struct DogObject;
-struct Unk0200e1b4;
 struct Unk0204b710Y;
 struct Unk0204c264;
 struct Unk0204c448Y;

@@ -321,7 +321,7 @@ void func_ov005_02165080(struct ItemObject *a0) {
 
 void func_ov005_02164f14(struct ItemObject *a0) {
     s32 v1;
-    struct Unkov005_021639d8 *v2;
+    struct Unkov005_021650cc *v2;
     Vec3 b0;
 
     v1 = a0->mStatus.mKind;
@@ -363,12 +363,12 @@ void func_ov005_02164f14(struct ItemObject *a0) {
     }
 }
 
-static inline struct Unkov005_021639d8 *func_ov005_02164d60_inline(struct ItemObject *a0) {
+static inline struct Unkov005_021650cc *func_ov005_02164d60_inline(struct ItemObject *a0) {
     return a0->mWork;
 }
 
 void func_ov005_02164d60(struct ItemObject *a0) {
-    struct Unkov005_021639d8 *v1;
+    struct Unkov005_021650cc *v1;
     void *v2;
     void *v5;
     s32 v6;
@@ -441,7 +441,7 @@ static inline s32 func_ov005_02164b18_inline(s32 a0, void *a1) {
 
 void func_ov005_02164c20(struct ItemObject *a0) {
     s32 v1;
-    struct Unkov005_021639d8 *v2;
+    struct Unkov005_021650cc *v2;
     void *v3;
     void *v4;
     s32 v5;

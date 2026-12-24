@@ -1400,7 +1400,7 @@ void func_0200faec(void *a0, s32 a1) {
     s32 v10;
     s16 v11;
     s16 v15;
-    struct Unk0200faecZ *v16;
+    struct Unk02036164B *v16;
     s32 v17;
 
     v0 = a0;
@@ -2259,8 +2259,8 @@ void func_0200e1e0(struct DogObject *a0) {
     func_0202fa5c(a0);
 }
 
-void func_0200e1b4(struct Unk0200e1b4 *a0) {
-    if (a0->mUnk_fc <= 0x3c) {
+void func_0200e1b4(struct DogObject *a0) {
+    if (a0->mStateFrames <= 0x3c) {
         return;
     }
     func_0202fa5c(a0);
@@ -2774,15 +2774,15 @@ s32 func_0200ccc4(struct DogObject *a0) {
     s32 v5;
     Vec3 *v6;
     Vec3 *v7;
-    struct Unk020285d8Z b0;
+    Vec3 b0;
 
     if (data_02159e7c->mUnk_00 == 9) {
         a0->mMoveTargetPos.x = 0;
         a0->mMoveTargetPos.y = 0;
         a0->mMoveTargetPos.z = 0x2000;
     } else {
-        func_020a5c2c((Vec3 *) (&b0));
-        v1 = FX_Atan2Idx(b0.mUnk_00, b0.mUnk_08) >> 4 << 1;
+        func_020a5c2c(&b0);
+        v1 = FX_Atan2Idx(b0.x, b0.z) >> 4 << 1;
         v2 = data_02124e64;
         v3 = data_02159e78->mUnk_0c + 0xffffdff8;
         v4 = v2[v1];
@@ -3057,11 +3057,11 @@ void func_0200c0f4(struct Unk0200c360 *a0) {
                                                       (s32) ((((s64) func_0200c0f4_inline() << 8) + 0x800) >> 12));
 }
 
-s32 func_0200c0ec(struct Unk0200c0ec *a0) {
+s32 func_0200c0ec(struct Unk0200c360 *a0) {
     return a0->mUnk_1c;
 }
 
-void func_0200c0d8(struct Unk0200c0d8 *a0, Vec3 *a1) {
+void func_0200c0d8(struct Unk0200c360 *a0, Vec3 *a1) {
     *a1 = a0->mUnk_20;
 }
 
@@ -3809,19 +3809,19 @@ void func_02009688(struct DogObject *a0) {
     }
 }
 
-struct Unk021384d4 data_021384d4 = {{-4096, -1229, 0x1000}};
+Vec3 data_021384d4 = {-4096, -1229, 0x1000};
 void (*data_021384a4[3])(struct Unk02081174 *) = {func_02008904, func_020087e8, func_020086cc};
 void (*data_021384f8[3])(struct Unk02081174 *) = {func_02008ce4, func_02008c54, func_02008bc4};
 void (*data_0213845c[3])(struct Unk02081174 *) = {func_02008198, func_02008180, func_02008168};
 void (*data_02138504[3])(struct Unk02081174 *) = {func_02008e8c, func_02008e00, func_02008d74};
-struct Unk021384bc data_021384bc = {{0x1000, -1229, 0x1000}};
+Vec3 data_021384bc = {0x1000, -1229, 0x1000};
 void (*data_02138468[3])(struct Unk02081174 *) = {func_020081e0, func_020081c8, func_020081b0};
 void (*data_0213848c[3])(struct Unk02081174 *) = {func_020084b0, func_02008498, func_02008480};
 void (*data_02138450[3])(struct Unk02081174 *) = {func_020080c8, func_02008028, func_02007f88};
 void (*data_02138498[3])(struct Unk02081174 *) = {func_020084f8, func_020084e0, func_020084c8};
 void (*data_021384e0[3])(struct Unk02081174 *) = {func_02008b60, func_02008b4c, func_02008b38};
 void (*data_021384b0[3])(struct Unk02081174 *) = {func_02008a48, func_02008a34, func_02008a20};
-struct Unk021384ec data_021384ec = {{0, 0x1000, 0x1000}};
+Vec3 data_021384ec = {0, 0x1000, 0x1000};
 void (*data_021384c8[3])(struct Unk02081174 *) = {func_02008ad4, func_02008ac0, func_02008aac};
 void (*data_02138474[3])(struct Unk02081174 *) = {func_02008228, func_02008210, func_020081f8};
 void (*data_02138510[3])(struct Unk02081174 *) = {func_02009030, func_02008fa4, func_02008f18};
@@ -4102,7 +4102,7 @@ void func_02009220(struct DogObject *a0) {
     }
 }
 
-void func_020090bc(struct DogObject *a0, struct Unk02081174 *a1, Vec3 *a2, struct Unk020090bcB *a3) {
+void func_020090bc(struct DogObject *a0, struct Unk02081174 *a1, Vec3 *a2, Vec3 *a3) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -4120,7 +4120,7 @@ void func_020090bc(struct DogObject *a0, struct Unk02081174 *a1, Vec3 *a2, struc
     b24.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
     b24.y = NNS_G3dGlb.mCameraMtx.mRows[1].z;
     b24.z = NNS_G3dGlb.mCameraMtx.mRows[2].z;
-    v1 = a3->mUnk_00.mUnk_00;
+    v1 = a3->x;
     v2 = NNS_G3dGlb.mCameraMtx.mRows[0].x;
     v3 = NNS_G3dGlb.mCameraMtx.mRows[1].x;
     v4 = NNS_G3dGlb.mCameraMtx.mRows[2].x;
@@ -4128,9 +4128,9 @@ void func_020090bc(struct DogObject *a0, struct Unk02081174 *a1, Vec3 *a2, struc
     b0.y = MUL_FIXED12_ROUNDED_S64(v3, v1);
     b0.z = MUL_FIXED12_ROUNDED_S64(v4, v1);
     v5 = &b0;
-    func_01ff832c(a3->mUnk_00.mUnk_04, &b12, v5, v5);
+    func_01ff832c(a3->y, &b12, v5, v5);
     v6 = &b0;
-    func_01ff832c(a3->mUnk_00.mUnk_08, &b24, v6, v6);
+    func_01ff832c(a3->z, &b24, v6, v6);
     v7 = &b0;
     func_01ff832c(func_02028120(a0), v7, a2, v7);
     if (!a1) {
@@ -4226,69 +4226,69 @@ void func_02008d74(struct Unk02081174 *a0) {
 
 void func_02008ce4(struct Unk02081174 *a0) {
     struct DogObject *v1;
-    struct Unk02008bc4Z *v2;
+    Vec3 *v2;
 
     v1 = func_01ffdb08(0);
     if (!v1) {
         return;
     }
-    v2 = (void *) ((s32) ((u8 *) v1 + 0x324) + 0xc);
+    v2 = (Vec3 *) ((s32) v1->mUnk_324 + 0xc);
     if (!a0) {
         return;
     }
-    a0->mUnk_20.x = v2->mUnk_00 + a0->mUnk_18->mHeader->mPositionOffset.x;
-    a0->mUnk_20.y = v2->mUnk_04 + a0->mUnk_18->mHeader->mPositionOffset.y;
-    a0->mUnk_20.z = v2->mUnk_08 + a0->mUnk_18->mHeader->mPositionOffset.z;
+    a0->mUnk_20.x = v2->x + a0->mUnk_18->mHeader->mPositionOffset.x;
+    a0->mUnk_20.y = v2->y + a0->mUnk_18->mHeader->mPositionOffset.y;
+    a0->mUnk_20.z = v2->z + a0->mUnk_18->mHeader->mPositionOffset.z;
     a0->mUnk_54 = (s16) func_02028120(v1);
 }
 
 void func_02008c54(struct Unk02081174 *a0) {
     struct DogObject *v1;
-    struct Unk02008bc4Z *v2;
+    Vec3 *v2;
 
     v1 = func_01ffdb08(1);
     if (!v1) {
         return;
     }
-    v2 = (void *) ((s32) ((u8 *) v1 + 0x324) + 0xc);
+    v2 = (Vec3 *) ((s32) v1->mUnk_324 + 0xc);
     if (!a0) {
         return;
     }
-    a0->mUnk_20.x = v2->mUnk_00 + a0->mUnk_18->mHeader->mPositionOffset.x;
-    a0->mUnk_20.y = v2->mUnk_04 + a0->mUnk_18->mHeader->mPositionOffset.y;
-    a0->mUnk_20.z = v2->mUnk_08 + a0->mUnk_18->mHeader->mPositionOffset.z;
+    a0->mUnk_20.x = v2->x + a0->mUnk_18->mHeader->mPositionOffset.x;
+    a0->mUnk_20.y = v2->y + a0->mUnk_18->mHeader->mPositionOffset.y;
+    a0->mUnk_20.z = v2->z + a0->mUnk_18->mHeader->mPositionOffset.z;
     a0->mUnk_54 = (s16) func_02028120(v1);
 }
 
 void func_02008bc4(struct Unk02081174 *a0) {
     struct DogObject *v1;
-    struct Unk02008bc4Z *v2;
+    Vec3 *v2;
 
     v1 = func_01ffdb08(2);
     if (!v1) {
         return;
     }
-    v2 = (void *) ((s32) ((u8 *) v1 + 0x324) + 0xc);
+    v2 = (Vec3 *) ((s32) v1->mUnk_324 + 0xc);
     if (!a0) {
         return;
     }
-    a0->mUnk_20.x = v2->mUnk_00 + a0->mUnk_18->mHeader->mPositionOffset.x;
-    a0->mUnk_20.y = v2->mUnk_04 + a0->mUnk_18->mHeader->mPositionOffset.y;
-    a0->mUnk_20.z = v2->mUnk_08 + a0->mUnk_18->mHeader->mPositionOffset.z;
+    a0->mUnk_20.x = v2->x + a0->mUnk_18->mHeader->mPositionOffset.x;
+    a0->mUnk_20.y = v2->y + a0->mUnk_18->mHeader->mPositionOffset.y;
+    a0->mUnk_20.z = v2->z + a0->mUnk_18->mHeader->mPositionOffset.z;
     a0->mUnk_54 = (s16) func_02028120(v1);
 }
 
 void func_02008b74(s32 a0, struct Unk02081174 *a1) {
     struct DogObject *v1;
-    struct Unk020090bcB *v2;
-    struct Unk020090bcB b0;
+    Vec3 *v2;
+    Vec3 b0;
 
     v1 = func_01ffdb08(a0);
     if (v1 == 0) {
         return;
     }
     v2 = &b0;
-    v2->mUnk_00 = data_021384ec.mUnk_00;
+    *v2 = data_021384ec;
     func_020090bc(v1, a1, &v1->mUnk_2dc, v2);
 }
 
@@ -4306,15 +4306,15 @@ void func_02008b38(struct Unk02081174 *a0) {
 
 void func_02008ae8(s32 a0, struct Unk02081174 *a1) {
     struct DogObject *v1;
-    struct Unk020090bcB *v2;
-    struct Unk020090bcB b0;
+    Vec3 *v2;
+    Vec3 b0;
 
     v1 = func_01ffdb08(a0);
     if (v1 == 0) {
         return;
     }
     v2 = &b0;
-    v2->mUnk_00 = data_021384d4.mUnk_00;
+    *v2 = data_021384d4;
     func_020090bc(v1, a1, &v1->mUnk_2dc, v2);
 }
 
@@ -4332,15 +4332,15 @@ void func_02008aac(struct Unk02081174 *a0) {
 
 void func_02008a5c(s32 a0, struct Unk02081174 *a1) {
     struct DogObject *v1;
-    struct Unk020090bcB *v2;
-    struct Unk020090bcB b0;
+    Vec3 *v2;
+    Vec3 b0;
 
     v1 = func_01ffdb08(a0);
     if (v1 == 0) {
         return;
     }
     v2 = &b0;
-    v2->mUnk_00 = data_021384bc.mUnk_00;
+    *v2 = data_021384bc;
     func_020090bc(v1, a1, &v1->mUnk_2dc, v2);
 }
 
@@ -4607,7 +4607,7 @@ void func_02008168(struct Unk02081174 *a0) {
 
 void func_020080c8(struct Unk02081174 *a0) {
     struct DogObject *v1;
-    struct Unk02008028X b0;
+    Vec3 b0;
 
     v1 = func_01ffdb08(0);
     if (!v1) {
@@ -4616,16 +4616,16 @@ void func_020080c8(struct Unk02081174 *a0) {
     if (!a0) {
         return;
     }
-    b0.mUnk_00 = v1->mUnk_2e8;
-    b0.mUnk_00.y = 0;
-    a0->mUnk_20.x = b0.mUnk_00.x + a0->mUnk_18->mHeader->mPositionOffset.x;
-    a0->mUnk_20.y = b0.mUnk_00.y + a0->mUnk_18->mHeader->mPositionOffset.y;
-    a0->mUnk_20.z = b0.mUnk_00.z + a0->mUnk_18->mHeader->mPositionOffset.z;
+    b0 = v1->mUnk_2e8;
+    b0.y = 0;
+    a0->mUnk_20.x = b0.x + a0->mUnk_18->mHeader->mPositionOffset.x;
+    a0->mUnk_20.y = b0.y + a0->mUnk_18->mHeader->mPositionOffset.y;
+    a0->mUnk_20.z = b0.z + a0->mUnk_18->mHeader->mPositionOffset.z;
 }
 
 void func_02008028(struct Unk02081174 *a0) {
     struct DogObject *v1;
-    struct Unk02008028X b0;
+    Vec3 b0;
 
     v1 = func_01ffdb08(1);
     if (!v1) {
@@ -4634,16 +4634,16 @@ void func_02008028(struct Unk02081174 *a0) {
     if (!a0) {
         return;
     }
-    b0.mUnk_00 = v1->mUnk_2e8;
-    b0.mUnk_00.y = 0;
-    a0->mUnk_20.x = b0.mUnk_00.x + a0->mUnk_18->mHeader->mPositionOffset.x;
-    a0->mUnk_20.y = b0.mUnk_00.y + a0->mUnk_18->mHeader->mPositionOffset.y;
-    a0->mUnk_20.z = b0.mUnk_00.z + a0->mUnk_18->mHeader->mPositionOffset.z;
+    b0 = v1->mUnk_2e8;
+    b0.y = 0;
+    a0->mUnk_20.x = b0.x + a0->mUnk_18->mHeader->mPositionOffset.x;
+    a0->mUnk_20.y = b0.y + a0->mUnk_18->mHeader->mPositionOffset.y;
+    a0->mUnk_20.z = b0.z + a0->mUnk_18->mHeader->mPositionOffset.z;
 }
 
 void func_02007f88(struct Unk02081174 *a0) {
     struct DogObject *v1;
-    struct Unk02008028X b0;
+    Vec3 b0;
 
     v1 = func_01ffdb08(2);
     if (!v1) {
@@ -4652,11 +4652,11 @@ void func_02007f88(struct Unk02081174 *a0) {
     if (!a0) {
         return;
     }
-    b0.mUnk_00 = v1->mUnk_2e8;
-    b0.mUnk_00.y = 0;
-    a0->mUnk_20.x = b0.mUnk_00.x + a0->mUnk_18->mHeader->mPositionOffset.x;
-    a0->mUnk_20.y = b0.mUnk_00.y + a0->mUnk_18->mHeader->mPositionOffset.y;
-    a0->mUnk_20.z = b0.mUnk_00.z + a0->mUnk_18->mHeader->mPositionOffset.z;
+    b0 = v1->mUnk_2e8;
+    b0.y = 0;
+    a0->mUnk_20.x = b0.x + a0->mUnk_18->mHeader->mPositionOffset.x;
+    a0->mUnk_20.y = b0.y + a0->mUnk_18->mHeader->mPositionOffset.y;
+    a0->mUnk_20.z = b0.z + a0->mUnk_18->mHeader->mPositionOffset.z;
 }
 
 void func_02007efc(struct Unk02081174 *a0) {

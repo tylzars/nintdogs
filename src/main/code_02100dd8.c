@@ -715,7 +715,7 @@ s32 func_02100dd8(struct Unk020ffcb4 *a0, s32 a1) {
     s32 v2;
     struct Unk021482b8B *v3;
     s32 v4;
-    struct Unk020280b0 *v5;
+    struct DogObject *v5;
     s32 v6;
     s32 v7;
     s32 v8;

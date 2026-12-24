@@ -185,7 +185,7 @@ struct Unk02159e74B *func_020d7f64(void *a0, void *a1) {
             v1->mUnk_20 = 1;
             v1->mUnk_24[0] = func_020c69a0(a0, v7->mUnk_00);
             v8 = 0;
-            v9 = &data_02159e7c->mUnk_20;
+            v9 = data_02159e7c->mUnk_20;
             do {
                 v10 = v9->mUnk_00;
                 if ((v10 & 1) != 0 && (v10 & 2) != 0) {
@@ -208,7 +208,7 @@ struct Unk02159e74B *func_020d7f64(void *a0, void *a1) {
             } while (v4 < 2);
             v12 = 0;
             for (v13 = 0; v13 < 3; v13++) {
-                v16 = &(&data_02159e7c->mUnk_20)[v13];
+                v16 = &data_02159e7c->mUnk_20[v13];
                 v15 = v16->mUnk_00;
                 if ((v15 & 1) != 0 && (v15 & 2) != 0 && data_02159e80->mUnk_04[v12] >= 0) {
                     v16->mUnk_04 = v1->mUnk_24[v12];
@@ -239,7 +239,7 @@ struct Unk02159e74B *func_020d7f64(void *a0, void *a1) {
             v19 = 0;
             if (v18 > 0) {
                 do {
-                    v23 = &(&data_02159e7c->mUnk_20)[v19];
+                    v23 = &data_02159e7c->mUnk_20[v19];
                     v24 = v1->mUnk_24[v19];
                     if ((v23->mUnk_00 & 1) != 0 && (v23->mUnk_00 & 2) != 0) {
                         v23->mUnk_04 = v24;
@@ -255,7 +255,7 @@ struct Unk02159e74B *func_020d7f64(void *a0, void *a1) {
             if (v1->mUnk_20 > 0) {
                 v27 = 0;
                 do {
-                    v28 = &(&data_02159e7c->mUnk_20)[v25];
+                    v28 = &data_02159e7c->mUnk_20[v25];
                     b8 = v27;
                     func_020c6858(&v1->mUnk_24[v25], &b8, a0, v25);
                     v28->mUnk_04 = v1->mUnk_24[v25];
@@ -271,7 +271,7 @@ struct Unk02159e74B *func_020d7f64(void *a0, void *a1) {
             v29 = 0;
             if (v1->mUnk_20 > 0) {
                 do {
-                    v32 = &(&data_02159e7c->mUnk_20)[v29];
+                    v32 = &data_02159e7c->mUnk_20[v29];
                     v33 = v1->mUnk_24[v29];
                     if ((v32->mUnk_00 & 1) != 0 && (v32->mUnk_00 & 2) != 0) {
                         v32->mUnk_04 = v33;
@@ -472,7 +472,7 @@ void *func_020d7678(void *a0) {
             func_ov004_0216c85c(a0);
             func_ov004_0216c814(data_02159ea8->mUnk_02);
             v2 = 0;
-            v3 = &data_02159e7c->mUnk_20;
+            v3 = data_02159e7c->mUnk_20;
             do {
                 v4 = v3->mUnk_00;
                 if ((v4 & 1) != 0 && (v4 & 2) != 0) {
@@ -1030,7 +1030,7 @@ s32 func_020d6808(void *a0) {
             }
             break;
         case 0xc:
-            v18 = (&v15->mUnk_20)[v15->mUnk_1c].mUnk_10;
+            v18 = v15->mUnk_20[v15->mUnk_1c].mUnk_10;
             switch (v18) {
                 default:
                     if (v18 == 2) {

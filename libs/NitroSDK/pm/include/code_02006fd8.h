@@ -37,8 +37,6 @@ void func_02006fd8(TPData *a0, s32 a1);
 
 struct Unk0213b3e0;
 struct Unk02081174;
-struct Unk02008028X;
-struct Unk02008bc4Z;
 struct DogObject;
 struct Unk02027b28B;
 struct Unk020cf098;
@@ -161,17 +159,6 @@ extern struct Unk02023674B data_02138e70[10];
 extern struct Unk02138ed4 data_02138ed4;
 extern struct Unk0213b3e0 data_0213b3e0[612];
 
-struct Unk02008028X {
-    /* 0 */ Vec3 mUnk_00;
-    /* c */ s32 pad_0c[1];
-};
-
-struct Unk02008bc4Z {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-};
-
 struct Motion {
     /* 00 */ Vec3 mVelocity;
     /* 0c */ Vec3 mPos;
@@ -226,38 +213,9 @@ void func_02007d78(struct Unk0214d758 *a0);
 
 extern void (*data_02138450[])(struct Unk02081174 *);
 
-struct Unk020090bcB;
-struct Unk021384bc;
-struct Unk021384bcB;
-struct Unk021384d4;
-struct Unk021384ec;
-
-struct Unk021384bcB {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-};
-
-struct Unk020090bcB {
-    /* 0 */ struct Unk021384bcB mUnk_00;
-    /* c */ s32 pad_0c[1];
-};
-
-struct Unk021384bc {
-    /* 0 */ struct Unk021384bcB mUnk_00;
-};
-
-struct Unk021384d4 {
-    /* 0 */ struct Unk021384bcB mUnk_00;
-};
-
-struct Unk021384ec {
-    /* 0 */ struct Unk021384bcB mUnk_00;
-};
-
-extern struct Unk021384bc data_021384bc;
-extern struct Unk021384d4 data_021384d4;
-extern struct Unk021384ec data_021384ec;
+extern Vec3 data_021384bc;
+extern Vec3 data_021384d4;
+extern Vec3 data_021384ec;
 extern void (*data_021384c8[])(struct Unk02081174 *);
 extern void (*data_021384e0[])(struct Unk02081174 *);
 
@@ -603,8 +561,6 @@ extern struct Unk02159e78B *data_02159e78;
 #include "code_020742bc.h"
 #include "model_set_and_texture_getters.h"
 
-struct Unk0200c0d8;
-struct Unk0200c0ec;
 struct Unk0200c360;
 struct Unk0200c488;
 struct ItemStatus;
@@ -623,16 +579,6 @@ struct DogCounters;
 struct Unk0203e1d4;
 struct Unk0203e3b4;
 struct Unk020c7c48W;
-
-struct Unk0200c0d8 {
-    /* 00 */ u8 pad_00[0x20];
-    /* 20 */ Vec3 mUnk_20;
-};
-
-struct Unk0200c0ec {
-    /* 00 */ u8 pad_00[0x1c];
-    /* 1c */ s16 mUnk_1c;
-};
 
 struct Unk0200c360 {
     /* 00 */ struct ObjectNode mUnk_00;
@@ -721,7 +667,7 @@ struct DogObject {
         /* 0b7 */ s8 mUnk_b7B;
     };
     /* 0b8 */ u8 mUnk_b8;
-    /* 0b9 */ u8 mUnk_b9;
+    /* 0b9 */ s8 mUnk_b9;
     /* 0ba */ s8 mUnk_ba[4];
     /* 0be */ s8 mUnk_be[4];
     /* 0c2 */ s8 mUnk_c2[4];
@@ -1203,7 +1149,7 @@ struct DogManager {
     /* 0044 */ s32 mUnk_44;
     /* 0048 */ struct Unk020c7c48W *mDogLoaders[3];
     /* 0054 */ struct DogObject *mDogs[3];
-    /* 0060 */ void *mUnk_60;
+    /* 0060 */ struct Unk0200c360 *mUnk_60;
     /* 0064 */ struct Unk0203b934_108 *mUnk_64;
     /* 0068 */ Vec3 mUnk_68;
     /* 0074 */ Vec3 mUnk_74;
@@ -1250,22 +1196,13 @@ struct Unk02159e7cB {
     /* 1a */ s16 mUnk_1a;
     /* 1c */ s16 mUnk_1c;
     /* 1e */ u16 mUnk_1e;
-    /* 20 */ struct Unk020d9938C mUnk_20;
-    /* 34 */ u16 mUnk_34;
-    /* 36 */ u8 pad_36[0x12];
-    /* 48 */ u16 mUnk_48;
+    /* 20 */ struct Unk020d9938C mUnk_20[3];
 };
 
 extern struct Unk02159e7cB *data_02159e7c;
 
-struct Unk0200e1b4;
 struct Unk02036164B;
 struct Unk020aba98B;
-
-struct Unk0200e1b4 {
-    /* 00 */ u8 pad_00[0xfc];
-    /* fc */ u16 mUnk_fc;
-};
 
 struct Unk02036164B {
     /* 0 */ u8 pad_00[0x8];
@@ -1275,24 +1212,6 @@ struct Unk02036164B {
 struct Unk020aba98B {
     /* 00 */ u8 pad_00[0x10];
     /* 10 */ s32 mUnk_10;
-};
-
-struct Unk020351a0;
-
-struct Unk020351a0 {
-    /* 00 */ u8 pad_00[0x8b];
-    /* 8b */ s8 mUnk_8b;
-    /* 8c */ u8 pad_8c[0x5e];
-    /* ea */ s16 mUnk_ea;
-    /* ec */ u8 pad_ec[0x2];
-    /* ee */ s16 mUnk_ee;
-};
-
-struct Unk0200faecZ;
-
-struct Unk0200faecZ {
-    /* 0 */ u8 pad_00[0x8];
-    /* 8 */ Vec3 mUnk_08;
 };
 
 struct Unk02081174;

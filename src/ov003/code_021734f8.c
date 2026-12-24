@@ -2669,7 +2669,7 @@ void func_ov003_02175ff8(struct DogObject *a0) {
     if (v4 != 0x1e3 && v4 != 0x1e4) {
         if ((reg_GX_POWCNT & 0x8000) >> 0xf == 0 && a0->mDogIndex == func_020a5d54() &&
             a0->mDogIndex == func_0204496c() && func_02026e58(a0) != 0) {
-            if (func_0202a350((s32) a0) == 1) {
+            if (func_0202a350(a0) == 1) {
                 func_0203e5ac(a0, 0, 0x1e3);
             } else {
                 func_0203e5ac(a0, 0, 0x1e4);

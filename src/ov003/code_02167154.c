@@ -257,7 +257,7 @@ static inline void func_ov003_0216758c_inline(struct DogObject *a0) {
     s32 v1;
     s32 v2;
 
-    v1 = func_0202a308((s32) a0);
+    v1 = func_0202a308(a0);
     switch (v1) {
         case 1:
             v2 = 0x1e3;

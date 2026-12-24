@@ -1937,7 +1937,7 @@ static inline s32 func_ov003_021934f4_inline2(struct DogObject *a0, struct ItemO
 
 void func_ov003_021937f4(struct DogObject *a0) {
     struct ItemObject *v1;
-    struct Unk02036224B *v2;
+    struct DogObject *v2;
     Vec3 *v5;
     s32 v6;
     s32 v7;
@@ -2033,7 +2033,7 @@ void func_ov003_021937f4(struct DogObject *a0) {
 
 void func_ov003_021934f4(struct DogObject *a0) {
     struct ItemObject *v1;
-    struct Unk02036224B *v2;
+    struct DogObject *v2;
     s32 v5;
     s32 v9;
 
@@ -2048,7 +2048,7 @@ void func_ov003_021934f4(struct DogObject *a0) {
         }
     }
     func_02014188(a0, 1);
-    if (v2 && v2->mUnk_ea == 0x3de) {
+    if (v2 && v2->mState == 0x3de) {
         v5 = func_02028114(a0);
         func_0202507c(a0, 5, 0x11, ((s64) v5 * -0x276 + 0x800) >> 12);
     }

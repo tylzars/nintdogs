@@ -524,7 +524,7 @@ u16 *func_020df8dc(s32 a0, s32 a1) {
             switch (a1) {
                 case 0:
                     v3 = 0;
-                    v4 = &data_02159e7c->mUnk_20;
+                    v4 = data_02159e7c->mUnk_20;
                     do {
                         if ((v4->mUnk_00 & 4) != 0) {
                             v2 = v3;

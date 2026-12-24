@@ -12,7 +12,7 @@
 #include "ov005/code_02164b18.h"
 
 void func_ov005_02165bf0(struct ItemObject *a0, void *a1) {
-    struct Unkov005_021639d8 *v1;
+    struct Unkov005_021650cc *v1;
     s32 v2;
     s32 v3;
     s32 v4;

@@ -213,25 +213,8 @@ struct Unk01ffe160C;
 struct Unk01ffe160D;
 struct Unk01ffe160E;
 struct Unk01ffe160F;
-struct Unk02026da8;
-struct Unk02026fb8;
-struct Unk02026ff0;
-struct Unk020273e0;
 struct Unk02027418;
-struct Unk02027438;
-struct Unk02027478;
-struct Unk02027494;
-struct Unk020274d8;
-struct Unk020274e0;
-struct Unk020274f0;
 struct DogSoundEmitter;
-struct Unk02027540;
-struct Unk02027590;
-struct Unk020275a4;
-struct Unk020275b8Y;
-struct Unk02027694;
-struct Unk020276a4Z;
-struct Unk02036224B;
 struct Unk0210fff0;
 struct ItemObject;
 struct Unk021390a8;
@@ -333,28 +316,6 @@ struct Unk01ffe160C {
 
 struct Unk01ffe160D {
     /* 0 */ struct Unk01ffe160F mUnk_00[1];
-};
-
-struct Unk02026da8 {
-    /* 00 */ u8 pad_00[0xb9];
-    /* b9 */ s8 mUnk_b9;
-};
-
-struct Unk02026fb8 {
-    /* 00 */ u8 pad_00[0xaa];
-    /* aa */ u8 mUnk_aa;
-};
-
-struct Unk02026ff0 {
-    /* 000 */ u8 pad_00[0x13e];
-    /* 13e */ s16 mUnk_13e;
-    /* 140 */ u8 pad_140[0x80c];
-    /* 94c */ s32 mUnk_94c;
-};
-
-struct Unk020273e0 {
-    /* 000 */ u8 pad_00[0x9e8];
-    /* 9e8 */ struct Unk020cf098 *mUnk_9e8;
 };
 
 struct Unk02027418 {
@@ -464,79 +425,6 @@ struct Unk02027418 {
     /* 9e8 */ struct Unk020cf098 *mUnk_9e8;
 };
 
-struct Unk02027438 {
-    /* 000 */ u8 pad_00[0x9e8];
-    /* 9e8 */ struct Unk020cf098 *mUnk_9e8;
-};
-
-struct Unk02027478 {
-    /* 000 */ u8 pad_00[0x122];
-    /* 122 */ u16 mUnk_122;
-};
-
-struct Unk02027494 {
-    /* 00 */ u8 pad_00[0xb1];
-    /* b1 */ s8 mUnk_b1;
-};
-
-struct Unk020274d8 {
-    /* 000 */ u8 pad_00[0x484];
-    /* 484 */ s32 mUnk_484;
-};
-
-struct Unk020274e0 {
-    /* 000 */ u8 pad_00[0x484];
-    /* 484 */ s32 mUnk_484;
-};
-
-struct Unk020274f0 {
-    /* 000 */ u8 pad_00[0x9e8];
-    /* 9e8 */ struct Unk020cf098 *mUnk_9e8;
-};
-
-struct Unk02027540 {
-    /* 000 */ u8 pad_00[0x260];
-    /* 260 */ Vec3 mUnk_260;
-};
-
-struct Unk02027590 {
-    /* 000 */ u8 pad_00[0x330];
-    /* 330 */ Vec3 mUnk_330;
-};
-
-struct Unk020275a4 {
-    /* 000 */ u8 pad_00[0x324];
-    /* 324 */ Vec3 mUnk_324;
-};
-
-struct Unk020275b8Y {
-    /* 000 */ s32 pad_00[219];
-    /* 36c */ Vec3 mUnk_36c;
-};
-
-struct Unk02027694 {
-    /* 00 */ u8 pad_00[0xb4];
-    /* b4 */ u8 mUnk_b4;
-};
-
-struct Unk020276a4Z {
-    /* 000 */ u8 pad_00[0xb3];
-    /* 0b3 */ u8 mUnk_b3;
-    /* 0b4 */ s32 pad_b4[41];
-    /* 158 */ u16 mUnk_158;
-    /* 15a */ u8 pad_15a[0x88e];
-    /* 9e8 */ struct Unk020cf098 *mUnk_9e8;
-};
-
-struct Unk02036224B {
-    /* 000 */ u8 pad_00[0xea];
-    /* 0ea */ s16 mUnk_ea;
-    /* 0ec */ s32 pad_ec[127];
-    /* 2e8 */ Vec3 mUnk_2e8;
-    /* 2f4 */ s32 pad_2f4[405];
-    /* 948 */ s32 mUnk_948;
-};
-
 struct Unk0210fff0 {
     /* 0 */ u8 pad_00[0xc];
     /* c */ u16 mUnk_0c;
@@ -561,96 +449,60 @@ void func_02026bfc(struct DogObject *a0);
 void func_02026c14(struct DogObject *a0);
 s32 func_02026c30(struct DogObject *a0, struct ItemObject *a1);
 s32 func_02026d2c(struct DogObject *a0);
-s32 func_02026da8(struct Unk02026da8 *a0);
+s32 func_02026da8(struct DogObject *a0);
 s32 func_02026db0(struct DogObject *a0, s32 a1);
 s32 func_02026de0(struct DogObject *a0);
 s32 func_02026e58(void *a0);
-void func_02026fb8(struct Unk02026fb8 *a0);
+void func_02026fb8(struct DogObject *a0);
 s32 func_02026fc8(void);
 s32 func_02026fd0(struct DogObject *a0);
-s32 func_02026ff0(struct Unk02026ff0 *a0);
+s32 func_02026ff0(struct DogObject *a0);
 s32 func_02027050(struct DogObject *a0);
 void func_0202706c(struct DogObject *a0, s32 a1);
 void func_02027168(struct DogObject *a0, MtxFx43 *a1, s32 a2);
 void func_020271a8(struct DogObject *a0, MtxFx43 *a1, s32 a2);
 void func_020271d8(struct DogObject *a0, MtxFx43 *a1, s32 a2);
-s32 func_020273e0(struct Unk020273e0 *a0);
+s32 func_020273e0(struct DogObject *a0);
 s32 func_02027418(struct DogObject *a0);
-s32 func_02027438(struct Unk02027438 *a0);
+s32 func_02027438(struct DogObject *a0);
 s32 func_02027458(struct DogObject *a0);
-s32 func_02027478(struct Unk02027478 *a0);
+s32 func_02027478(struct DogObject *a0);
 void func_02027484(struct DogObject *a0, Vec3 *a1);
-s32 func_02027494(struct Unk02027494 *a0);
+s32 func_02027494(struct DogObject *a0);
 void func_0202749c(struct DogObject *a0, s32 a1);
 void func_020274a8(struct DogObject *a0, Vec3 *a1);
 void func_020274b8(struct DogObject *a0, Vec3 *a1);
 s32 func_020274c8(struct DogObject *a0);
-void func_020274d8(struct Unk020274d8 *a0, s32 a1);
-void func_020274e0(struct Unk020274e0 *a0, s32 a1);
+void func_020274d8(struct DogObject *a0, s32 a1);
+void func_020274e0(struct DogObject *a0, s32 a1);
 void func_020274e8(struct DogObject *a0, s32 a1);
-s32 func_020274f0(struct Unk020274f0 *a0);
+s32 func_020274f0(struct DogObject *a0);
 s32 func_02027528(struct DogObject *a0);
 struct DogSoundEmitter *func_02027530(struct DogObject *a0);
-void func_02027540(struct Unk02027540 *a0, Vec3 *a1);
+void func_02027540(struct DogObject *a0, Vec3 *a1);
 s32 func_02027554(struct DogObject *a0);
 void func_0202755c(struct DogObject *a0, MtxFx43 *a1);
-void func_02027590(struct Unk02027590 *a0, Vec3 *a1);
-void func_020275a4(struct Unk020275a4 *a0, Vec3 *a1);
-void func_020275b8(struct Unk020275b8Y *a0, Vec3 *a1);
+void func_02027590(struct DogObject *a0, Vec3 *a1);
+void func_020275a4(struct DogObject *a0, Vec3 *a1);
+void func_020275b8(struct DogObject *a0, Vec3 *a1);
 void func_020275cc(struct DogObject *a0, Vec3 *a1);
 void func_020275e0(struct DogObject *a0, Vec3 *a1);
 void func_020275f4(struct DogObject *a0, Vec3 *a1);
 void func_02027608(struct DogObject *a0, Vec3 *a1);
 void func_0202761c(struct DogObject *a0, Vec3 *a1);
-void func_02027630(struct Unk02036224B *a0, Vec3 *a1);
+void func_02027630(struct DogObject *a0, Vec3 *a1);
 void func_02027644(struct DogObject *a0, Vec3 *a1);
 void func_02027658(struct DogObject *a0, Vec3 *a1);
 void func_0202766c(struct DogObject *a0, struct Motion *a1);
 void func_02027680(struct DogObject *a0, struct Motion *a1);
-void func_02027694(struct Unk02027694 *a0);
-void func_020276a4(struct Unk020276a4Z *a0, s32 a1);
+void func_02027694(struct DogObject *a0);
+void func_020276a4(struct DogObject *a0, s32 a1);
 s32 func_020276f8(struct DogObject *a0);
 s32 func_02027700(void *a0, void *a1);
 s32 func_0202774c(struct DogObject *a0, struct DogObject *a1);
 
-struct Unk02027bcc;
-struct Unk02027dcc;
-struct Unk020280b0;
-struct Unk020280d4Z;
-struct Unk020280fc;
 struct Unk02139044;
 struct Unk0213942c;
-
-struct Unk02027bcc {
-    /* 000 */ u8 pad_00[0x88];
-    /* 088 */ s8 mUnk_88;
-    /* 089 */ u8 pad_89[0x49];
-    /* 0d2 */ u8 mUnk_d2;
-    /* 0d3 */ u8 pad_d3[0x915];
-    /* 9e8 */ struct Unk020cf098 *mUnk_9e8;
-};
-
-struct Unk02027dcc {
-    /* 000 */ u8 pad_00[0x9e8];
-    /* 9e8 */ struct Unk020cf098 *mUnk_9e8;
-};
-
-struct Unk020280b0 {
-    /* 000 */ u8 pad_00[0xd2];
-    /* 0d2 */ u8 mUnk_d2;
-    /* 0d3 */ u8 pad_d3[0x915];
-    /* 9e8 */ struct Unk020cf098 *mUnk_9e8;
-};
-
-struct Unk020280d4Z {
-    /* 000 */ s32 pad_00[634];
-    /* 9e8 */ struct Unk020cf098 *mUnk_9e8;
-};
-
-struct Unk020280fc {
-    /* 000 */ u8 pad_00[0x9e8];
-    /* 9e8 */ struct Unk020cf098 *mUnk_9e8;
-};
 
 struct Unk02139044 {
     /* 0 */ s32 mUnk_00[5];
@@ -665,28 +517,28 @@ extern u8 data_02139e0c[7][9];
 s32 func_02027884(struct DogObject *a0, struct DogObject *a1);
 void func_02027aac(struct DogObject *a0, s32 a1, s32 a2);
 void func_02027b28(struct DogObject *a0, s32 a1);
-void func_02027bcc(struct Unk02027bcc *a0, s32 a1);
+void func_02027bcc(struct DogObject *a0, s32 a1);
 s32 func_02027c48(struct DogObject *a0);
 s32 func_02027c58(void *a0, s32 a1);
 void func_02027cbc(struct DogObject *a0, s32 a1);
-s32 func_02027dcc(struct Unk02027dcc *a0);
+s32 func_02027dcc(struct DogObject *a0);
 void func_02027dd8(struct DogObject *a0, s32 a1, s32 a2);
 s32 func_02027e3c(struct DogObject *a0, s32 a1);
 void func_02027e54(struct DogObject *a0, s32 a1, s32 a2);
 s32 func_02027eb8(void *a0, s32 a1);
-void func_02027ed0(void *a0, s32 a1, s32 a2);
+void func_02027ed0(struct DogObject *a0, s32 a1, s32 a2);
 void func_02027f30(struct DogObject *a0, s32 a1, s32 a2);
 s32 func_02027f68(void *a0, s32 a1);
 void func_02027f7c(struct DogObject *a0, s32 a1, s32 a2);
 s32 func_02028004(struct DogObject *a0, s32 a1);
 void func_0202801c(struct DogObject *a0, s32 a1, s32 a2);
 s32 func_020280a0(struct DogObject *a0, s32 a1);
-void func_020280b0(struct Unk020280b0 *a0, s32 a1);
+void func_020280b0(struct DogObject *a0, s32 a1);
 s32 func_020280c8(struct DogObject *a0);
-void *func_020280d4(struct Unk020280d4Z *a0, s32 a1);
+void *func_020280d4(struct DogObject *a0, s32 a1);
 void *func_020280e4(struct DogObject *a0);
 s32 func_020280f0(void *a0);
-s32 func_020280fc(struct Unk020280fc *a0);
+s32 func_020280fc(struct DogObject *a0);
 s32 func_02028108(struct DogObject *a0);
 s32 func_02028114(void *a0);
 s32 func_02028120(struct DogObject *a0);
@@ -696,15 +548,6 @@ void func_02028174(struct DogObject *a0);
 void func_02028184();
 void func_02028188();
 void func_0202818c(struct DogObject *a0);
-
-struct Unk020285d8Z;
-
-struct Unk020285d8Z {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 pad_04[1];
-    /* 8 */ s32 mUnk_08;
-    /* c */ s32 pad_0c[1];
-};
 
 extern s16 data_0213a25c[][15];
 extern s16 data_0213a60c[][15];
@@ -739,27 +582,14 @@ struct Unkov003_0218e144 {
 };
 
 void func_0202a0bc(void *a0);
-s32 func_0202a308(s32 a0);
-s32 func_0202a350(s32 a0);
+s32 func_0202a308(struct DogObject *a0);
+s32 func_0202a350(struct DogObject *a0);
 s32 func_0202a3a0(struct DogObject *a0, s32 a1);
 s32 func_0202a520(struct DogObject *a0);
 s32 func_0202a5a8(struct DogObject *a0);
 s32 func_0202a5dc(struct DogObject *a0);
 
-struct Unk0202a838Z;
-struct Unk0202a9ccU;
 struct Unk02154330;
-
-struct Unk0202a838Z {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ s32 pad_0c[1];
-};
-
-struct Unk0202a9ccU {
-    /* 0 */ Vec3 mUnk_00;
-};
 
 struct Unk02154330 {
     /* 0 */ s32 mUnk_00;
@@ -777,67 +607,17 @@ void func_0202a9cc(struct DogObject *a0);
 void func_0202afa0(struct DogObject *a0, Vec3 *a1);
 s32 func_0202afd4(struct DogObject *a0);
 
-struct Unk0202b090;
-struct Unk0202b090Z;
-
-struct Unk0202b090 {
-    /* 000 */ u8 pad_00[0xea];
-    /* 0ea */ s16 mUnk_ea;
-    /* 0ec */ u8 pad_ec[0xe];
-    /* 0fa */ u16 mUnk_fa;
-    /* 0fc */ u8 pad_fc[0x56];
-    /* 152 */ s16 mUnk_152;
-    /* 154 */ u8 pad_154[0x38];
-    /* 18c */ Vec3 mUnk_18c;
-    /* 198 */ u8 pad_198[0xc];
-    /* 1a4 */ Vec3 mUnk_1a4;
-    /* 1b0 */ u8 pad_1b0[0xf0];
-    /* 2a0 */ Vec3 mUnk_2a0;
-    /* 2ac */ u8 pad_2ac[0x1e4];
-    /* 490 */ Vec3 mUnk_490;
-};
-
-struct Unk0202b090Z {
-    /* 0 */ Vec3 mUnk_00;
-    /* c */ s32 pad_0c[1];
-};
-
-void func_0202b090(struct Unk0202b090 *a0);
+void func_0202b090(struct DogObject *a0);
 
 void func_0202b904(struct DogObject *a0);
 void func_0202b9ec(struct DogObject *a0);
 void func_0202ba40(struct DogObject *a0);
 
-struct Unk0202bbd4;
-struct Unk0202bbf0;
-struct Unk0202bc0c;
-struct Unk0202bc28;
-
-struct Unk0202bbd4 {
-    /* 00 */ u8 pad_00[0xfa];
-    /* fa */ u16 mUnk_fa;
-};
-
-struct Unk0202bbf0 {
-    /* 00 */ u8 pad_00[0xfa];
-    /* fa */ u16 mUnk_fa;
-};
-
-struct Unk0202bc0c {
-    /* 00 */ u8 pad_00[0xfa];
-    /* fa */ u16 mUnk_fa;
-};
-
-struct Unk0202bc28 {
-    /* 00 */ u8 pad_00[0xfa];
-    /* fa */ u16 mUnk_fa;
-};
-
 void func_0202ba94(struct DogObject *a0);
-void func_0202bbd4(struct Unk0202bbd4 *a0);
-void func_0202bbf0(struct Unk0202bbf0 *a0);
-void func_0202bc0c(struct Unk0202bc0c *a0);
-void func_0202bc28(struct Unk0202bc28 *a0);
+void func_0202bbd4(struct DogObject *a0);
+void func_0202bbf0(struct DogObject *a0);
+void func_0202bc0c(struct DogObject *a0);
+void func_0202bc28(struct DogObject *a0);
 void func_0202bc44(struct DogObject *a0);
 void func_0202bc60(struct DogObject *a0);
 void func_0202bc7c(struct DogObject *a0);
@@ -870,27 +650,7 @@ void func_0202d6e0(struct DogObject *a0, s32 a1);
 void func_0202d804(struct DogObject *a0, s32 a1);
 s32 func_0202d930(void *a0, s32 a1, s32 a2, u32 a3, u8 a4, s32 a5);
 
-struct Unk0202db08;
 struct Unk02139dd0;
-
-struct Unk0202db08 {
-    /* 000 */ u8 pad_00[0x8b];
-    /* 08b */ s8 mUnk_8b;
-    /* 08c */ u8 pad_8c[0x2];
-    /* 08e */ s8 mUnk_8e;
-    /* 08f */ u8 pad_8f[0x16];
-    /* 0a5 */ u8 mUnk_a5;
-    /* 0a6 */ u8 pad_a6[0x2];
-    /* 0a8 */ u8 mUnk_a8;
-    /* 0a9 */ u8 pad_a9[0x41];
-    /* 0ea */ s16 mUnk_ea;
-    /* 0ec */ u8 pad_ec[0x4];
-    /* 0f0 */ s16 mUnk_f0;
-    /* 0f2 */ u8 pad_f2[0x20];
-    /* 112 */ u16 mUnk_112;
-    /* 114 */ u8 pad_114[0x8d4];
-    /* 9e8 */ struct Unk020cf098 *mUnk_9e8;
-};
 
 struct Unk02139dd0 {
     /* 00 */ s32 mUnk_00;
@@ -915,13 +675,13 @@ extern struct Unk02139dd0 data_02139dd0;
 s32 func_0202dabc(struct DogObject *a0);
 s32 func_0202daec(struct DogObject *a0);
 s32 func_0202db08(void *a0, s32 a1);
-s32 func_0202dbc4(struct Unk0202db08 *a0);
+s32 func_0202dbc4(struct DogObject *a0);
 s32 func_0202df7c(void *a0);
 s32 func_0202dfb0(struct DogObject *a0);
 s32 func_0202dfe4(struct DogObject *a0);
 s32 func_0202dff8(s32 a0, u32 a1);
 
-BOOL func_0202e1e0(struct Unk0202db08 *a0, s32 a1, u32 a2);
+BOOL func_0202e1e0(struct DogObject *a0, s32 a1, u32 a2);
 
 extern u16 data_02139a9c[];
 
@@ -929,30 +689,8 @@ s32 func_0202ed48(struct DogObject *a0, s32 a1, u32 a2);
 s32 func_0202eddc(struct DogObject *a0, s32 a1);
 s32 func_0202f024(struct DogObject *a0, s32 a1);
 
-struct Unk0202fa6c;
 struct Unk02135154;
 struct Unk02135154B;
-
-struct Unk0202fa6c {
-    /* 000 */ u8 pad_00[0x88];
-    /* 088 */ s8 mUnk_88;
-    /* 089 */ u8 pad_89[0x2];
-    /* 08b */ s8 mUnk_8b;
-    /* 08c */ u8 pad_8c[0x1];
-    /* 08d */ s8 mUnk_8d;
-    /* 08e */ u8 pad_8e[0x17];
-    /* 0a5 */ u8 mUnk_a5;
-    /* 0a6 */ u8 pad_a6[0x44];
-    /* 0ea */ s16 mUnk_ea;
-    /* 0ec */ u8 pad_ec[0x4];
-    /* 0f0 */ s16 mUnk_f0;
-    /* 0f2 */ u8 pad_f2[0x12];
-    /* 104 */ u16 mUnk_104;
-    /* 106 */ u8 pad_106[0x4c];
-    /* 152 */ s16 mUnk_152;
-    /* 154 */ u8 pad_154[0x894];
-    /* 9e8 */ struct Unk020cf098 *mUnk_9e8;
-};
 
 struct Unk02135154B {
     /* 0 */ s16 mUnk_00[4];
@@ -980,20 +718,20 @@ void func_0202fa18(void *a0);
 s32 func_0202fa5c(void *a0);
 s32 func_0202fa6c(void *a0, s32 a1);
 
-s32 func_0202fd60(struct Unk0202fa6c *a0, s32 a1);
+s32 func_0202fd60(struct DogObject *a0, s32 a1);
 
-s32 func_020300c0(struct Unk0202fa6c *a0, s32 a1);
+s32 func_020300c0(struct DogObject *a0, s32 a1);
 
-s32 func_020306f0(struct Unk0202fa6c *a0, s32 a1);
+s32 func_020306f0(struct DogObject *a0, s32 a1);
 
-s32 func_02030d5c(struct Unk0202fa6c *a0, s32 a1);
-s32 func_0203114c(struct Unk0202fa6c *a0, s32 a1);
+s32 func_02030d5c(struct DogObject *a0, s32 a1);
+s32 func_0203114c(struct DogObject *a0, s32 a1);
 
-s32 func_020315a8(struct Unk0202fa6c *a0, s32 a1);
+s32 func_020315a8(struct DogObject *a0, s32 a1);
 
-s32 func_02031854(struct Unk0202fa6c *a0, s32 a1);
+s32 func_02031854(struct DogObject *a0, s32 a1);
 
-s32 func_02031f6c(struct Unk0202fa6c *a0, s32 a1);
+s32 func_02031f6c(struct DogObject *a0, s32 a1);
 
 s32 func_020325d0(struct DogObject *a0);
 s32 func_020325e4(struct DogObject *a0);
@@ -1024,7 +762,6 @@ s32 func_02034430(void *a0, struct ItemObject *a1, s32 a2);
 s32 func_020344e8(struct DogObject *a0);
 
 struct Unk02034fc0Z;
-struct Unk020351a0;
 struct Unk02139b78;
 
 struct Unk02034fc0Z {
@@ -1052,8 +789,8 @@ s32 func_02034e8c(struct DogObject *a0);
 void func_02034f60(void);
 void func_02034fc0(struct DogObject *a0);
 void *func_020350fc(struct DogObject *a0);
-s32 func_02035104(struct Unk020351a0 *a0);
-s32 func_020351a0(struct Unk020351a0 *a0);
+s32 func_02035104(struct DogObject *a0);
+s32 func_020351a0(struct DogObject *a0);
 s32 func_0203523c(struct DogObject *a0);
 s32 func_02035250(struct DogObject *a0);
 s32 func_02035264(struct DogObject *a0, s32 a1);
@@ -2397,7 +2134,6 @@ void func_02043794(void);
 void func_020437e0(void *a0);
 struct DogManager *func_0204386c(s32 *a0);
 
-struct Unk0200c0d8;
 struct Unk02043bbcZ;
 struct Unk02043bbcB;
 struct Unk02043bbcC;
@@ -2451,7 +2187,7 @@ void func_02044710(s16 a0, struct Unk020cf098 *a1);
 struct Unk0204474c *func_0204474c(s32 a0, s32 a1);
 s32 func_02044788(s32 a0, s32 a1, s32 a2);
 void func_020447ac(void *a0);
-struct Unk0200c0d8 *func_02044824(void);
+struct Unk0200c360 *func_02044824(void);
 void func_02044838(s32 a0);
 s32 func_02044878(void);
 
