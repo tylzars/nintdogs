@@ -169,10 +169,6 @@ void func_0204d5d4(struct DogObject *a0, struct DogObject *a1) {
     Vec3 *v5;
     Vec3 *v6;
     Vec3 *v7;
-    struct DogManager *v8;
-    s32 v9;
-    struct DogManager *v10;
-    s32 v11;
 
     if (!a1) {
         return;
@@ -204,14 +200,8 @@ void func_0204d5d4(struct DogObject *a0, struct DogObject *a1) {
             func_01ff832c(-0x6000, &a0->mSideAxis, v7, v7);
             break;
     }
-    v8 = gDogManager;
-    v9 = v8->mRandomSeed * 0x10dcd + 1;
-    v8->mRandomSeed = v9;
-    if ((u16) ((u32) ((u16) v9 * 0x3c) >> 0x10) != 0) {
+    if (func_02039708_inline(0x3c) != 0) {
         return;
     }
-    v10 = gDogManager;
-    v11 = v10->mRandomSeed * 0x10dcd + 1;
-    v10->mRandomSeed = v11;
-    a0->mStep = (u16) ((u32) (v11 << 0x10) >> 0x1e);
+    a0->mStep = func_02039708_inline(4);
 }

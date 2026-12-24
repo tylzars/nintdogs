@@ -119,7 +119,6 @@ static inline BOOL func_020554bc_inline12(struct DogObject *a0) {
 s32 func_020554bc(struct DogObject *a0, struct DogObject *a1) {
     u32 v19;
     s16 v18;
-    s32 v20;
     struct DogManager *v21;
     struct DogObject *v25;
     struct DogObject *v29;
@@ -151,10 +150,7 @@ s32 func_020554bc(struct DogObject *a0, struct DogObject *a1) {
                 v18++;
             }
         }
-        v21 = gDogManager;
-        v20 = v21->mRandomSeed * 0x10dcd + 1;
-        v21->mRandomSeed = v20;
-        v18 = (u16) ((u32) ((u16) v18 * (u16) v20) >> 0x10);
+        v18 = func_02039708_inline((u16) v18);
         for (v19 = 1; v19 < 0x8000; v19 <<= 1) {
             if ((v19 & func_0204469c()) != 0) {
                 v18--;
@@ -168,10 +164,7 @@ s32 func_020554bc(struct DogObject *a0, struct DogObject *a1) {
                             if (!v25) {
                                 return 0;
                             }
-                            v21 = gDogManager;
-                            v20 = v21->mRandomSeed * 0x10dcd + 1;
-                            v21->mRandomSeed = v20;
-                            switch ((u16) ((u32) (v20 << 0x10) >> 0x1f)) {
+                            switch (func_02039708_inline(2)) {
                                 case 0:
                                     func_0203e5e8(a0, 0x278);
                                     return 1;
@@ -231,10 +224,7 @@ s32 func_020554bc(struct DogObject *a0, struct DogObject *a1) {
                             if (!v33) {
                                 return 0;
                             }
-                            v21 = gDogManager;
-                            v20 = v21->mRandomSeed * 0x10dcd + 1;
-                            v21->mRandomSeed = v20;
-                            switch ((u16) ((u32) (v20 << 0x10) >> 0x1f)) {
+                            switch (func_02039708_inline(2)) {
                                 case 0:
                                     func_0203e5e8(a0, 0x2cd);
                                     return 1;

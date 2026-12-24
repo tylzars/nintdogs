@@ -9,14 +9,8 @@
 #include "main/code_020554bc.h"
 
 void func_0204d40c(struct DogObject *a0) {
-    struct DogManager *v1;
-    s32 v2;
     u16 v3;
-
-    v1 = gDogManager;
-    v2 = v1->mRandomSeed * 0x10dcd + 1;
-    v3 = (u32) (v2 << 0x10) >> 0x1d;
-    v1->mRandomSeed = v2;
+    v3 = func_02039708_inline(8);
     switch (v3) {
         case 0:
             func_0203e5ac(a0, 0, 0x17f);
@@ -68,16 +62,6 @@ void func_0204d40c(struct DogObject *a0) {
     }
 }
 
-static inline u16 func_0204cfa8_inline(s32 a0) {
-    struct DogManager *v1;
-    s32 v2;
-
-    v1 = gDogManager;
-    v2 = v1->mRandomSeed * 0x10dcd + 1;
-    v1->mRandomSeed = v2;
-    return (u32) ((u16) v2 * a0) >> 0x10;
-}
-
 s32 func_0204cfa8(struct DogObject *a0, struct DogObject *a1) {
     s32 v1;
     s32 v4;
@@ -104,7 +88,7 @@ s32 func_0204cfa8(struct DogObject *a0, struct DogObject *a1) {
             case 2:
             case 9:
                 func_02027644(a1, &a0->mLookTargetPos);
-                if (func_0204cfa8_inline(0x50) == 0) {
+                if (func_02039708_inline(0x50) == 0) {
                     func_0204d40c(a0);
                 }
                 return 1;
@@ -251,14 +235,14 @@ s32 func_0204cc30(struct DogObject *a0) {
     v1 = a0->mStateFrames;
     if (v1 > 0xa && v1 < 0x1e && (v2 = a0->mNextAnimIds[0]) >= 0x14 && v2 <= 0x16 &&
         ((v3 = a0->mPrevState) < 0x25e || v3 > 0x25f)) {
-        if (func_0204cfa8_inline(0x78) == 0) {
+        if (func_02039708_inline(0x78) == 0) {
             func_0203e5e8(a0, 0x25e);
             return 1;
         }
     }
     if (a0->mStateFrames > 0x64 && (v6 = a0->mNextAnimIds[0]) >= 0x14 && v6 <= 0x16 && (v7 = a0->mUnk_a1) >= 1 &&
         v7 <= 2 && (v8 = a0->mUnk_468) >= 3 && v8 <= 4) {
-        if (func_0204cfa8_inline(6) == 0) {
+        if (func_02039708_inline(6) == 0) {
             func_0203e5e8(a0, 0x25f);
             return 1;
         }

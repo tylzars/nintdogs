@@ -9,14 +9,6 @@
 #include "code_02074848.h"
 #include "code_020142a4.h"
 
-static inline u16 func_ov003_0217d608_inline(s32 a0) {
-    struct DogManager *v1 = gDogManager;
-    s32 v2 = v1->mRandomSeed * 0x10dcd + 1;
-
-    v1->mRandomSeed = v2;
-    return (u32) (a0 * (u16) v2) >> 0x10;
-}
-
 s32 func_ov003_0217df20(struct DogObject *a0, s32 a1, s32 a2) {
     s32 v7;
     s32 v6;
@@ -99,7 +91,7 @@ s32 func_ov003_0217df20(struct DogObject *a0, s32 a1, s32 a2) {
     if (func_0203614c(a0) == 0 || func_0202a520(a0) != 0) {
         return func_ov003_0218c400(a0, a1);
     }
-    if (func_ov003_0217d608_inline(0x190) != 0) {
+    if (func_02039708_inline(0x190) != 0) {
         return 0;
     }
     func_0203e5e8(a0, (s16) (a0->mUnk_484 + 0x222));
@@ -161,10 +153,10 @@ void func_ov003_0217dc04(struct DogObject *a0) {
     if (func_0202958c(a0) != 0) {
         return;
     }
-    if (func_ov003_0217d608_inline(0x64) != 0) {
+    if (func_02039708_inline(0x64) != 0) {
         return;
     }
-    v5 = func_ov003_0217d608_inline(0xa);
+    v5 = func_02039708_inline(0xa);
     switch (v5) {
         case 0:
             func_0203e5e8(a0, 0x215);
@@ -224,7 +216,7 @@ static inline void func_ov003_0217d608_inline2(struct DogObject *a0) {
     if (func_0202938c(a0) != 0) {
         return;
     }
-    v3 = func_ov003_0217d608_inline(0x32);
+    v3 = func_02039708_inline(0x32);
     switch (v3) {
         default:
             return;
@@ -271,19 +263,19 @@ void func_ov003_0217d6fc(struct DogObject *a0, s32 a1) {
         return;
     }
     if (a0->mUnk_484 == 1 && func_0203547c(a0, 0x10) != 0) {
-        if (func_ov003_0217d608_inline(2) != 0 || a0->mUnk_f0 == 4) {
+        if (func_02039708_inline(2) != 0 || a0->mUnk_f0 == 4) {
             func_0203e5e8(a0, 0x212);
             return;
         }
     }
     if (a0->mUnk_484 == 1 && func_0203547c(a0, 0x2e) != 0) {
-        if (func_ov003_0217d608_inline(2) != 0) {
+        if (func_02039708_inline(2) != 0) {
             func_0203e5e8(a0, 0x20e);
             return;
         }
     }
     if (a0->mUnk_484 == 0 && func_0203547c(a0, 0x41) != 0) {
-        if (func_ov003_0217d608_inline(2) != 0 || a0->mUnk_f0 == 4) {
+        if (func_02039708_inline(2) != 0 || a0->mUnk_f0 == 4) {
             func_0203e5e8(a0, 0x211);
             return;
         }
@@ -294,7 +286,7 @@ void func_ov003_0217d6fc(struct DogObject *a0, s32 a1) {
     if (func_0203547c(a0, 0x5e) == 0) {
         return;
     }
-    if (func_ov003_0217d608_inline(2) == 0) {
+    if (func_02039708_inline(2) == 0) {
         return;
     }
     func_0203e5e8(a0, 0x20d);
@@ -312,7 +304,7 @@ void func_ov003_0217d608(struct DogObject *a0) {
     s32 v4;
     s32 v5;
 
-    v4 = func_ov003_0217d608_inline(0x32) == 0;
+    v4 = func_02039708_inline(0x32) == 0;
     v5 = (s16) (a0->mUnk_484 + 7);
     if (func_ov003_0217df20(a0, v5, 0) != 0) {
         return;

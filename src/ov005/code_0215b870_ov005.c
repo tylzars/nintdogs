@@ -78,14 +78,8 @@ void func_ov005_0215bac8(struct DogObject *a0, Vec3 *a1, s32 a2) {
 
 s32 func_ov005_0215b870(struct DogObject *a0) {
     s32 v5;
-    struct DogManager *v6;
-    s32 v7;
     u16 v8;
-    struct DogManager *v9;
-    s32 v10;
     struct Unk0200c0d8 *v11;
-    struct DogManager *v12;
-    s32 v13;
     s32 v14;
 
     func_020dc574(data_0214da80, &a0->mLookTargetPos);
@@ -101,10 +95,7 @@ s32 func_ov005_0215b870(struct DogObject *a0) {
         v5 = a0->mLookMode;
         switch (v5) {
             case 0:
-                v6 = gDogManager;
-                v7 = v6->mRandomSeed * 0x10dcd + 1;
-                v6->mRandomSeed = v7;
-                v8 = (u32) ((u16) v7 * 0x3c) >> 0x10;
+                v8 = func_02039708_inline(0x3c);
                 if (v8 != 0) {
                     if (v8 == 1) {
                         a0->mLookMode = 5;
@@ -114,10 +105,7 @@ s32 func_ov005_0215b870(struct DogObject *a0) {
                 }
                 break;
             case 3:
-                v9 = gDogManager;
-                v10 = v9->mRandomSeed * 0x10dcd + 1;
-                v9->mRandomSeed = v10;
-                if ((u16) ((u32) ((u16) v10 * 0x64) >> 0x10) == 0) {
+                if (func_02039708_inline(0x64) == 0) {
                     a0->mLookMode = 0;
                 }
                 break;
@@ -126,10 +114,7 @@ s32 func_ov005_0215b870(struct DogObject *a0) {
                 if (v11 != 0) {
                     func_0200c0d8(v11, &a0->mLookTargetPos);
                 }
-                v12 = gDogManager;
-                v13 = v12->mRandomSeed * 0x10dcd + 1;
-                v12->mRandomSeed = v13;
-                if ((u16) ((u32) ((u16) v13 * 0x64) >> 0x10) == 0) {
+                if (func_02039708_inline(0x64) == 0) {
                     a0->mLookMode = 0;
                 }
                 break;

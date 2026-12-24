@@ -16,8 +16,6 @@ void func_ov005_0215b76c(void *a0) {
     s32 v1;
     struct ItemObject *v3;
     s32 v4;
-    struct DogManager *v5;
-    s32 v6;
     u16 v7;
 
     if (func_ov005_0215b870(a0) != 0) {
@@ -37,10 +35,7 @@ void func_ov005_0215b76c(void *a0) {
     if (v4 != 0) {
         return;
     }
-    v5 = gDogManager;
-    v6 = v5->mRandomSeed * 0x10dcd + 1;
-    v5->mRandomSeed = v6;
-    v7 = (u32) ((u16) v6 * 0x64) >> 0x10;
+    v7 = func_02039708_inline(0x64);
     switch (v7) {
         default:
             return;
@@ -94,8 +89,6 @@ void func_ov005_0215b238(struct DogObject *a0, Vec3 *a1, s32 a2) {
     s32 v10;
     u32 v11;
     s32 v12;
-    struct DogManager *v13;
-    s32 v14;
     u32 v15;
     s32 v16;
     struct ItemObject *v18;
@@ -165,10 +158,7 @@ void func_ov005_0215b238(struct DogObject *a0, Vec3 *a1, s32 a2) {
         v12 = a0->mNextAnimIds[2];
         if (v12 != 0 && v12 != 3) {
             if (v12 == 4) {
-                v13 = gDogManager;
-                v14 = v13->mRandomSeed * 0x10dcd + 1;
-                v13->mRandomSeed = v14;
-                if ((u16) ((u32) ((u16) v14 * 0x3c) >> 0x10) == 0) {
+                if (func_02039708_inline(0x3c) == 0) {
                     func_0203e5ac(a0, 2, 3);
                 }
             }

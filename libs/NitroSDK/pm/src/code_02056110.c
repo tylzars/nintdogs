@@ -22,22 +22,15 @@ static inline s32 func_02056110_inline(struct DogObject *a0) {
 
 s32 func_02056110(struct DogObject *a0, struct DogObject *a1) {
     s32 v1;
-    struct DogManager *v2;
-    s32 v3;
     u16 v4;
     struct DogObject *v5;
     struct DogObject *v6;
-    struct DogManager *v8;
-    s32 v9;
     u16 v10;
 
     v1 = func_0202774c(a0, a1);
     switch (v1) {
         case 2:
-            v2 = gDogManager;
-            v3 = v2->mRandomSeed * 0x10dcd + 1;
-            v2->mRandomSeed = v3;
-            v4 = (u32) ((u16) v3 * 3) >> 0x10;
+            v4 = func_02039708_inline(3);
             switch (v4) {
                 case 0:
                     v5 = func_02036258(a0);
@@ -64,10 +57,7 @@ s32 func_02056110(struct DogObject *a0, struct DogObject *a1) {
             }
             break;
         case 1:
-            v8 = gDogManager;
-            v9 = v8->mRandomSeed * 0x10dcd + 1;
-            v8->mRandomSeed = v9;
-            v10 = (u32) (v9 << 0x10) >> 0x1f;
+            v10 = func_02039708_inline(2);
             switch (v10) {
                 case 0:
                     return func_02056110_inline(a0);

@@ -7,16 +7,11 @@
 #include "code_020142a4.h"
 
 void func_ov004_0216c050(struct DogObject *a0) {
-    struct DogManager *v1;
-    s32 v2;
 
     a0->mNextAnimIds[0] = 0x133;
     func_02026b9c(a0);
     func_02025538(a0);
-    v1 = gDogManager;
-    v2 = v1->mRandomSeed * 0x10dcd + 1;
-    v1->mRandomSeed = v2;
-    a0->mUnk_46c = (u16) ((u32) ((u16) v2 * 0x65) >> 0x10) + 0x64;
+    a0->mUnk_46c = func_02039708_inline(0x65) + 0x64;
 }
 
 void func_ov004_0216c028(struct DogObject *a0) {

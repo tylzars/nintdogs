@@ -13,8 +13,6 @@
 void func_ov004_02164254(struct DogObject *a0) {
     s32 v1;
     s32 v2;
-    struct DogManager *v3;
-    s32 v4;
     u16 v5;
 
     v1 = func_02028114(a0);
@@ -33,10 +31,7 @@ void func_ov004_02164254(struct DogObject *a0) {
         return;
     }
     func_0208dae8(1);
-    v3 = gDogManager;
-    v4 = v3->mRandomSeed * 0x10dcd + 1;
-    v3->mRandomSeed = v4;
-    v5 = (u32) (v4 << 0x10) >> 0x1f;
+    v5 = func_02039708_inline(2);
     switch (v5) {
         default:
             return;
@@ -50,8 +45,6 @@ void func_ov004_02164254(struct DogObject *a0) {
 }
 
 void func_ov004_02164160(struct DogObject *a0) {
-    struct DogManager *v1;
-    s32 v2;
     u16 v3;
 
     a0->mUnk_484 = 0;
@@ -66,10 +59,7 @@ void func_ov004_02164160(struct DogObject *a0) {
         return;
     }
     func_0208dae8(1);
-    v1 = gDogManager;
-    v2 = v1->mRandomSeed * 0x10dcd + 1;
-    v1->mRandomSeed = v2;
-    v3 = (u32) (v2 << 0x10) >> 0x1f;
+    v3 = func_02039708_inline(2);
     switch (v3) {
         default:
             return;
@@ -136,8 +126,6 @@ void func_ov004_02163fa0(struct DogObject *a0) {
 }
 
 void func_ov004_02163eac(struct DogObject *a0) {
-    struct DogManager *v1;
-    s32 v2;
     u16 v3;
 
     a0->mUnk_484 = 0;
@@ -152,10 +140,7 @@ void func_ov004_02163eac(struct DogObject *a0) {
         return;
     }
     func_0208dae8(1);
-    v1 = gDogManager;
-    v2 = v1->mRandomSeed * 0x10dcd + 1;
-    v1->mRandomSeed = v2;
-    v3 = (u32) (v2 << 0x10) >> 0x1f;
+    v3 = func_02039708_inline(2);
     switch (v3) {
         default:
             return;
@@ -174,8 +159,6 @@ void func_ov004_021638e0(struct DogObject *a0) {
     s32 v3;
     s32 v4;
     s32 v5;
-    struct DogManager *v6;
-    s32 v7;
     s32 v8;
     s32 v9;
     u32 v10;
@@ -232,10 +215,7 @@ void func_ov004_021638e0(struct DogObject *a0) {
             if (a0->mUnk_468 > 0x3c) {
                 a0->mStep = 2;
                 a0->mUnk_468 = 0;
-                v6 = gDogManager;
-                v7 = v6->mRandomSeed * 0x10dcd + 1;
-                v6->mRandomSeed = v7;
-                if ((u16) ((u32) (v7 << 0x10) >> 0x1f) != 0) {
+                if (func_02039708_inline(2) != 0) {
                     v8 = func_02028114(a0);
                     a0->mUnk_46c = ((s64) v8 * 0x120 + 0x800) >> 12;
                 } else {

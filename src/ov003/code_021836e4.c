@@ -95,16 +95,6 @@ static inline s32 func_ov003_02183c34_inline(struct DogObject *a0) {
     return func_020dc448(data_0214da80, &a0->mUnk_360, ((s64) v12 * 0x802 + 0x800) >> 12);
 }
 
-static inline u16 func_ov003_02183c34_inline2(s32 a0) {
-    struct DogManager *v1;
-    s32 v2;
-
-    v1 = gDogManager;
-    v2 = v1->mRandomSeed * 0x10dcd + 1;
-    v1->mRandomSeed = v2;
-    return (u32) ((u16) v2 * a0) >> 0x10;
-}
-
 static inline s32 func_ov003_02183c34_inline3(struct DogObject *a0) {
     s32 v1;
     u16 v2;
@@ -115,7 +105,7 @@ static inline s32 func_ov003_02183c34_inline3(struct DogObject *a0) {
         case 3:
         case 4:
         default:
-            v2 = func_ov003_02183c34_inline2(2);
+            v2 = func_02039708_inline(2);
             if (v2 != 0) {
                 if (v2 == 1) {
                     v1 = 1;
@@ -264,7 +254,7 @@ void func_ov003_02183c34(struct DogObject *a0) {
         case 3:
         case 4:
         default:
-            v27 = func_ov003_02183c34_inline2(2);
+            v27 = func_02039708_inline(2);
             if (v27 != 0) {
                 if (v27 == 1) {
                     v24 = 1;
@@ -405,8 +395,6 @@ void func_ov003_021836e4(struct DogObject *a0, s32 a1) {
     s32 v3;
     s32 v4;
     s32 v5;
-    struct DogManager *v6;
-    s32 v7;
 
     v1 = a1 == 1 ? -1 : 1;
     v2 = v1;
@@ -432,10 +420,7 @@ void func_ov003_021836e4(struct DogObject *a0, s32 a1) {
     if (func_0203535c(a0) == 0) {
         return;
     }
-    v6 = gDogManager;
-    v7 = v6->mRandomSeed * 0x10dcd + 1;
-    v6->mRandomSeed = v7;
-    if ((u16) ((u32) ((u16) v7 * 3) >> 0x10) == 0) {
+    if (func_02039708_inline(3) == 0) {
         func_0203e5e8(a0, (s16) (a1 + 0xf3));
         return;
     }

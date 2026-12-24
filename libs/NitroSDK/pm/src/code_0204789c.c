@@ -10,14 +10,8 @@ void func_02048350(struct DogObject *a0) {
 }
 
 static inline void func_020482ec_inline(struct DogObject *a0, s32 a1) {
-    struct DogManager *v1;
-    s32 v2;
     s32 v3;
-
-    v1 = gDogManager;
-    v2 = v1->mRandomSeed * 0x10dcd + 1;
-    v3 = (u16) ((u32) ((u16) v2 * 0x32) >> 0x10) == 0;
-    v1->mRandomSeed = v2;
+    v3 = func_02039708_inline(0x32) == 0;
     func_02048360(a0, a1, v3);
 }
 

@@ -4,16 +4,6 @@
 #include "main/code_020208f4.h"
 #include "code_020142a4.h"
 
-static inline u16 func_020523b4_inline(s32 a0) {
-    struct DogManager *v1;
-    s32 v2;
-
-    v1 = gDogManager;
-    v2 = v1->mRandomSeed * 0x10dcd + 1;
-    v1->mRandomSeed = v2;
-    return (u32) ((u16) v2 * a0) >> 0x10;
-}
-
 static inline s32 func_020523b4_inline2(struct DogObject *a0) {
     struct DogObject *v1;
 
@@ -24,7 +14,7 @@ static inline s32 func_020523b4_inline2(struct DogObject *a0) {
     if (!v1) {
         return 0;
     }
-    switch (func_020523b4_inline(2)) {
+    switch (func_02039708_inline(2)) {
         case 0:
             func_0203e5e8(a0, 0x2cd);
             return 1;
@@ -60,7 +50,7 @@ s32 func_020523b4(struct DogObject *a0) {
                     func_02035fd8(a0);
                     return func_0202fa5c(a0);
                 case -1:
-                    switch (func_020523b4_inline(2)) {
+                    switch (func_02039708_inline(2)) {
                         case 0:
                             func_02035fcc(v1, (s16) (s32) a0->mDogIndex);
                             func_0202706c(v1, 9);

@@ -26,16 +26,11 @@ void func_ov005_0215dacc(void *a0) {
 }
 
 void func_ov005_0215da50(struct DogObject *a0) {
-    struct DogManager *v1;
-    s32 v2;
 
     if (a0->mStateFrames <= 0x3c) {
         return;
     }
-    v1 = gDogManager;
-    v2 = v1->mRandomSeed * 0x10dcd + 1;
-    v1->mRandomSeed = v2;
-    if ((u16) ((u32) ((u16) v2 * 0x14) >> 0x10) != 0) {
+    if (func_02039708_inline(0x14) != 0) {
         return;
     }
     func_0203e5e8(a0, 0x460);
@@ -56,17 +51,12 @@ void func_ov005_0215d9f0(void *a0) {
 }
 
 void func_ov005_0215d974(struct DogObject *a0) {
-    struct DogManager *v1;
-    s32 v2;
 
     func_02012dc8(a0);
     if (a0->mStateFrames <= 0x3c) {
         return;
     }
-    v1 = gDogManager;
-    v2 = v1->mRandomSeed * 0x10dcd + 1;
-    v1->mRandomSeed = v2;
-    if ((u16) ((u32) ((u16) v2 * 0x14) >> 0x10) != 0) {
+    if (func_02039708_inline(0x14) != 0) {
         return;
     }
     func_0203e5e8(a0, 0x463);
@@ -144,10 +134,6 @@ void func_ov005_0215d444(struct DogObject *a0) {
     s32 v9;
     struct Unk0203b934_108 *v8;
     u16 v7;
-    s32 v6;
-    struct DogManager *v5;
-    s32 v4;
-    struct DogManager *v3;
     s32 v2;
     s32 v1;
 
@@ -158,14 +144,8 @@ void func_ov005_0215d444(struct DogObject *a0) {
     v2 = a0->mNextAnimIds[0];
     switch (v2) {
         case 0x2d:
-            v3 = gDogManager;
-            v4 = v3->mRandomSeed * 0x10dcd + 1;
-            v3->mRandomSeed = v4;
-            if ((u16) ((u32) ((u16) v4 * 0x2710) >> 0x10) < a0->mCounters.mUnk_1e) {
-                v5 = gDogManager;
-                v6 = v5->mRandomSeed * 0x10dcd + 1;
-                v7 = (u32) (v6 << 0x10) >> 0x1d;
-                v5->mRandomSeed = v6;
+            if (func_02039708_inline(0x2710) < a0->mCounters.mUnk_1e) {
+                v7 = func_02039708_inline(8);
                 switch (v7) {
                     case 0:
                     case 1:

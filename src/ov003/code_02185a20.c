@@ -12,17 +12,12 @@
 
 static inline void func_ov003_02186254_inline(struct DogObject *a0, s32 a1, s32 a2) {
     s32 v1;
-    struct DogManager *v2;
-    s32 v3;
     s32 v4;
     s32 v6;
 
     v1 = 0;
     if (a0->mStateFrames > 0x3c) {
-        v2 = gDogManager;
-        v3 = v2->mRandomSeed * 0x10dcd + 1;
-        v2->mRandomSeed = v3;
-        if ((u16) ((u32) ((u16) v3 * 0x1e) >> 0x10) == 0) {
+        if (func_02039708_inline(0x1e) == 0) {
             v1 = 1;
         }
     }

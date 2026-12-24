@@ -124,8 +124,6 @@ void func_02048a98(void *a0) {
 
 static inline void func_020489b8_inline(struct DogObject *a0) {
     struct DogObject *v1;
-    struct DogManager *v2;
-    s32 v3;
     u16 v4;
 
     if (func_0203535c(a0) == 0) {
@@ -139,10 +137,7 @@ static inline void func_020489b8_inline(struct DogObject *a0) {
     if (!v1) {
         return;
     }
-    v2 = gDogManager;
-    v3 = v2->mRandomSeed * 0x10dcd + 1;
-    v2->mRandomSeed = v3;
-    v4 = (u32) (v3 << 0x10) >> 0x1f;
+    v4 = func_02039708_inline(2);
     switch (v4) {
         default:
             return;

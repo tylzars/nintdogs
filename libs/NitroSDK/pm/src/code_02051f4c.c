@@ -64,12 +64,8 @@ static inline s32 func_02052090_inline4(struct DogObject *a0) {
 s32 func_02052090(struct DogObject *a0) {
     struct DogObject *v1;
     s32 v2;
-    struct DogManager *v3;
-    s32 v4;
     u16 v5;
     s32 v7;
-    struct DogManager *v14;
-    s32 v15;
 
     v1 = func_02036258(a0);
     if (!v1) {
@@ -85,10 +81,7 @@ s32 func_02052090(struct DogObject *a0) {
     v2 = func_02027884(a0, v1);
     switch (v2) {
         case 2:
-            v3 = gDogManager;
-            v4 = v3->mRandomSeed * 0x10dcd + 1;
-            v3->mRandomSeed = v4;
-            v5 = (u32) (v4 << 0x10) >> 0x1f;
+            v5 = func_02039708_inline(2);
             switch (v5) {
                 case 0:
                     func_0203e5e8(a0, 0x293);
@@ -103,10 +96,7 @@ s32 func_02052090(struct DogObject *a0) {
                 func_0203e5e8(a0, 0x291);
                 return 1;
             }
-            v14 = gDogManager;
-            v15 = v14->mRandomSeed * 0x10dcd + 1;
-            v14->mRandomSeed = v15;
-            if ((u16) ((u32) (v15 << 0x10) >> 0x1f) == 0) {
+            if (func_02039708_inline(2) == 0) {
                 return 0;
             }
             func_0203e5e8(a0, 0x292);

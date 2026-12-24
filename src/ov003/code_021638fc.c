@@ -82,13 +82,7 @@ void func_ov003_02163c28(struct DogObject *a0) {
 }
 
 void func_ov003_02163bc4(struct DogObject *a0) {
-    struct DogManager *v1;
-    s32 v2;
-
-    v1 = gDogManager;
-    v2 = v1->mRandomSeed * 0x10dcd + 1;
-    v1->mRandomSeed = v2;
-    a0->mNextAnimIds[0] = (u16) ((u32) (v2 << 0x10) >> 0x1e) + 0x9b;
+    a0->mNextAnimIds[0] = func_02039708_inline(4) + 0x9b;
     func_02026484(a0);
     func_02025850(a0);
     func_02033e78(a0);

@@ -157,8 +157,6 @@ void func_ov004_0216af88(struct DogObject *a0) {
 }
 
 void func_ov004_0216ae98(struct DogObject *a0, s32 a1) {
-    struct DogManager *v1;
-    s32 v2;
 
     switch (a1) {
         default:
@@ -169,10 +167,7 @@ void func_ov004_0216ae98(struct DogObject *a0, s32 a1) {
             return;
         case 2:
             if (func_020280f0(a0) == 0) {
-                v1 = gDogManager;
-                v2 = v1->mRandomSeed * 0x10dcd + 1;
-                v1->mRandomSeed = v2;
-                func_02028fd4(a0, 0x4e, (u16) ((u32) (v2 << 0x10) >> 0x1f) + 1 & 0xff);
+                func_02028fd4(a0, 0x4e, func_02039708_inline(2) + 1 & 0xff);
             } else {
                 func_02028fd4(a0, 0x4e, 3);
             }

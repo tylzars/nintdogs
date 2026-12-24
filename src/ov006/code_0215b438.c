@@ -64,15 +64,7 @@ void func_ov006_0215b438(struct DogObject *a0) {
     s32 v41;
     s32 v42;
     s32 v43;
-    struct DogManager *v48;
-    s32 v49;
     u16 v50;
-    struct DogManager *v51;
-    s32 v52;
-    struct DogManager *v53;
-    s32 v54;
-    struct DogManager *v55;
-    s32 v56;
     s32 v57;
     struct DogManager *v58;
     u8 *v59;
@@ -293,10 +285,7 @@ void func_ov006_0215b438(struct DogObject *a0) {
                 }
                 func_02037130(a0, 0x100);
                 if (func_0203535c(a0) != 0) {
-                    v48 = gDogManager;
-                    v49 = v48->mRandomSeed * 0x10dcd + 1;
-                    v50 = (u32) (v49 << 0x10) >> 0x1d;
-                    v48->mRandomSeed = v49;
+                    v50 = func_02039708_inline(8);
                     switch (v50) {
                         case 0:
                             func_0203e5ac(a0, 0, 0);
@@ -374,10 +363,7 @@ void func_ov006_0215b438(struct DogObject *a0) {
                     func_0203e5ac(a0, 0, 0x14);
                     func_02026928(a0);
                     a0->mLookMode = 0;
-                    v51 = gDogManager;
-                    v52 = v51->mRandomSeed * 0x10dcd + 1;
-                    v51->mRandomSeed = v52;
-                    a0->mUnk_46c = (u16) ((u32) (v52 << 0x10) >> 0x1f) + 7;
+                    a0->mUnk_46c = func_02039708_inline(2) + 7;
                 }
                 break;
             case 7:
@@ -404,14 +390,8 @@ void func_ov006_0215b438(struct DogObject *a0) {
     if (a0->mUnk_470 == 0 && func_ov006_021612f0((s16) v10->mUnk_2c) != 0) {
         a0->mUnk_470 = 1;
         func_02027dd8(a0, 2, 0x1e);
-        v53 = gDogManager;
-        v54 = v53->mRandomSeed * 0x10dcd + 1;
-        v53->mRandomSeed = v54;
-        if (v8 < (u16) ((u32) ((u16) v54 * 0x7d0) >> 0x10)) {
-            v55 = gDogManager;
-            v56 = v55->mRandomSeed * 0x10dcd + 1;
-            v55->mRandomSeed = v56;
-            func_0203e5ac(a0, 0, (s16) ((u16) ((u32) (v56 << 0x10) >> 0x1f) + 0xc3));
+        if (v8 < func_02039708_inline(0x7d0)) {
+            func_0203e5ac(a0, 0, (s16) (func_02039708_inline(2) + 0xc3));
             func_02026c14(a0);
             a0->mLookMode = 0;
             a0->mUnk_46c = 6;

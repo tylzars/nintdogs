@@ -578,3 +578,13 @@ s32 func_02020884(struct DogObject *a0);
 extern struct Unk0214da7c *data_0214da7c;
 extern struct Unk0203b934_108 *data_0214da80;
 extern struct DogManager *gDogManager;
+
+static inline u16 func_02039708_inline(u16 a0) {
+    struct DogManager *v1;
+    s32 v2;
+
+    v1 = gDogManager;
+    v2 = v1->mRandomSeed * 0x10dcd + 1;
+    v1->mRandomSeed = v2;
+    return (u16) ((u32) (a0 * (u16) v2) >> 0x10);
+}

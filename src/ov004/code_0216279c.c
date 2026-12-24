@@ -11,8 +11,6 @@
 #include "code_020142a4.h"
 
 static inline void func_ov004_02162890_inline(struct DogObject *a0) {
-    struct DogManager *v1;
-    s32 v2;
     struct Unkov004_021627ccX b0;
 
     a0->mUnk_484 = 0;
@@ -27,10 +25,7 @@ static inline void func_ov004_02162890_inline(struct DogObject *a0) {
     func_02039128(a0);
     VEC_Add(&a0->mPos, &b0.mUnk_00, &a0->mFaceTargetPos);
     func_02037130(a0, 0x300);
-    v1 = gDogManager;
-    v2 = v1->mRandomSeed * 0x10dcd + 1;
-    v1->mRandomSeed = v2;
-    if ((u16) ((u32) ((u16) v2 * 0x1e) >> 0x10) != 0) {
+    if (func_02039708_inline(0x1e) != 0) {
         return;
     }
     func_0203e5e8(a0, 0x49c);

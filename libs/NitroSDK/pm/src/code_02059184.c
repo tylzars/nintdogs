@@ -369,16 +369,11 @@ void func_0205949c(struct DogObject *a0) {
 }
 
 static inline void func_02059420_inline(struct DogObject *a0) {
-    struct DogManager *v1;
-    s32 v2;
 
     a0->mWinkKind = 1;
     func_02026468(a0);
     func_02025690(a0);
-    v1 = gDogManager;
-    v2 = v1->mRandomSeed * 0x10dcd + 1;
-    v1->mRandomSeed = v2;
-    a0->mStep = (u16) ((u32) (v2 << 0x10) >> 0x1f);
+    a0->mStep = func_02039708_inline(2);
 }
 
 void func_02059420(struct DogObject *a0) {

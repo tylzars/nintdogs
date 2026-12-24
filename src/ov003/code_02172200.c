@@ -12,16 +12,6 @@
 #include "registers.h"
 #include "ov003/code_0216fc78.h"
 
-static inline u16 func_ov003_021729a4_inline(s32 a0) {
-    struct DogManager *v1;
-    s32 v2;
-
-    v1 = gDogManager;
-    v2 = v1->mRandomSeed * 0x10dcd + 1;
-    v1->mRandomSeed = v2;
-    return (u32) ((u16) v2 * a0) >> 0x10;
-}
-
 s32 func_ov003_021729a4(struct DogObject *a0, s32 a1, s32 a2, s32 a3) {
     s32 v1;
     s32 v2;
@@ -64,7 +54,7 @@ s32 func_ov003_021729a4(struct DogObject *a0, s32 a1, s32 a2, s32 a3) {
             func_0203e5ac(a0, 2, 0x14);
         }
         if (a0->mUnk_468 == 0) {
-            if (func_ov003_021729a4_inline(5) == 0) {
+            if (func_02039708_inline(5) == 0) {
                 func_020239a4(a0, 0);
             }
             if (a0->mUnk_f0 == 8) {

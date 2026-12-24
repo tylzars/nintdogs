@@ -5,14 +5,6 @@
 #include "code_02050fb8.h"
 #include "code_020142a4.h"
 
-static inline u16 func_02050cbc_inline(s32 a0) {
-    s32 v1;
-
-    v1 = gDogManager->mRandomSeed * 0x10dcd + 1;
-    gDogManager->mRandomSeed = v1;
-    return (u32) (a0 * (u16) v1) >> 0x10;
-}
-
 static inline s32 func_02050cbc_inline2(s64 a0, s64 a1) {
     return (s32) ((a0 * a1 + 0x800) >> 12);
 }
@@ -58,7 +50,7 @@ s32 func_02050cbc(struct DogObject *a0, struct DogObject *a1) {
             func_0203e5e8(a0, 0x2c8);
             return 1;
         case 0:
-            switch (func_02050cbc_inline(2)) {
+            switch (func_02039708_inline(2)) {
                 case 0:
                     if (func_02050cbc_inline3(a0, a1) == 0) {
                         func_0203e5e8(a0, 0x2a8);

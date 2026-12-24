@@ -86,8 +86,6 @@ void func_ov005_0215c9ac(struct DogObject *a0) {
     struct Unk0203b934_108 *v31;
     struct Unk0203b934_108 *v34;
     s32 v37;
-    struct DogManager *v38;
-    s32 v39;
     u16 v40;
     Vec3 b0;
     Vec3 b12;
@@ -159,10 +157,7 @@ void func_ov005_0215c9ac(struct DogObject *a0) {
     if (v2 != 0) {
         return;
     }
-    v38 = gDogManager;
-    v39 = v38->mRandomSeed * 0x10dcd + 1;
-    v40 = (u32) ((u16) v39 * 6) >> 0x10;
-    v38->mRandomSeed = v39;
+    v40 = func_02039708_inline(6);
     switch (v40) {
         case 0:
             func_0203e5e8(a0, 0x461);

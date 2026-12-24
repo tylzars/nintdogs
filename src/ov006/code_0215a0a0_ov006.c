@@ -5,16 +5,6 @@
 #include "ov006/code_0215c4a4.h"
 #include "code_020142a4.h"
 
-static inline u16 func_ov006_0215a0a0_inline(s32 a0) {
-    struct DogManager *v1;
-    s32 v2;
-
-    v1 = gDogManager;
-    v2 = v1->mRandomSeed * 0x10dcd + 1;
-    v1->mRandomSeed = v2;
-    return (u32) (a0 * (u16) v2) >> 0x10;
-}
-
 void func_ov006_0215a8b4(void *a0) {
     func_ov006_0215dc14(a0, 3, 0x4ee, 1, 0, 1);
 }
@@ -38,7 +28,7 @@ void func_ov006_0215a63c(struct DogObject *a0) {
         return;
     }
     if (a0->mMoveState == 0) {
-        switch (func_ov006_0215a0a0_inline(4)) {
+        switch (func_02039708_inline(4)) {
             case 0:
                 func_0203e5e8(a0, 0x4d9);
                 return;
@@ -57,9 +47,9 @@ void func_ov006_0215a63c(struct DogObject *a0) {
             return;
         }
         func_02035fd8(a0);
-        func_02035fcc(a0, (s16) (func_ov006_0215a0a0_inline((u16) data_0214da7c->mUnk_20[11].mUnk_02) + 0xd));
+        func_02035fcc(a0, (s16) (func_02039708_inline((u16) data_0214da7c->mUnk_20[11].mUnk_02) + 0xd));
         if (func_02036164(a0) != 0) {
-            switch (func_ov006_0215a0a0_inline(4)) {
+            switch (func_02039708_inline(4)) {
                 case 0:
                     func_0203e5e8(a0, 0x4d5);
                     return;
@@ -103,7 +93,7 @@ void func_ov006_0215a3b0(struct DogObject *a0, s32 a1, s32 a2) {
         return;
     }
     if (a1 != 0 && a0->mStateFrames > 0x3c) {
-        switch (func_ov006_0215a0a0_inline(4)) {
+        switch (func_02039708_inline(4)) {
             case 0:
                 func_0203e5e8(a0, 0x4d9);
                 return;
@@ -125,9 +115,9 @@ void func_ov006_0215a3b0(struct DogObject *a0, s32 a1, s32 a2) {
             return;
         }
         func_02035fd8(a0);
-        func_02035fcc(a0, (s16) (func_ov006_0215a0a0_inline((u16) data_0214da7c->mUnk_20[11].mUnk_02) + 0xd));
+        func_02035fcc(a0, (s16) (func_02039708_inline((u16) data_0214da7c->mUnk_20[11].mUnk_02) + 0xd));
         if (func_02036164(a0) != 0) {
-            switch (func_ov006_0215a0a0_inline(4)) {
+            switch (func_02039708_inline(4)) {
                 case 0:
                     func_0203e5e8(a0, 0x4d5);
                     return;
@@ -147,11 +137,11 @@ void func_ov006_0215a3b0(struct DogObject *a0, s32 a1, s32 a2) {
 }
 
 void func_ov006_0215a320(void *a0) {
-    func_ov006_0215a3b0(a0, func_ov006_0215a0a0_inline(0xc8) == 0, func_ov006_0215a0a0_inline(0xc8) == 0);
+    func_ov006_0215a3b0(a0, func_02039708_inline(0xc8) == 0, func_02039708_inline(0xc8) == 0);
 }
 
 void func_ov006_0215a290(void *a0) {
-    func_ov006_0215a3b0(a0, func_ov006_0215a0a0_inline(0xc8) == 0, func_ov006_0215a0a0_inline(0xc8) == 0);
+    func_ov006_0215a3b0(a0, func_02039708_inline(0xc8) == 0, func_02039708_inline(0xc8) == 0);
 }
 
 void func_ov006_0215a130(struct DogObject *a0) {
@@ -170,13 +160,13 @@ void func_ov006_0215a130(struct DogObject *a0) {
     v4 = 0;
     v5 = v1 == 0;
     if (v5 != 0) {
-        if (func_ov006_0215a0a0_inline(0xc8) == 0) {
+        if (func_02039708_inline(0xc8) == 0) {
             v4 = 1;
         }
     }
     v8 = 0;
     if (v5 != 0) {
-        if (func_ov006_0215a0a0_inline(0xc8) == 0) {
+        if (func_02039708_inline(0xc8) == 0) {
             v8 = 1;
         }
     }
@@ -184,5 +174,5 @@ void func_ov006_0215a130(struct DogObject *a0) {
 }
 
 void func_ov006_0215a0a0(void *a0) {
-    func_ov006_0215a3b0(a0, func_ov006_0215a0a0_inline(0xc8) == 0, func_ov006_0215a0a0_inline(0xc8) == 0);
+    func_ov006_0215a3b0(a0, func_02039708_inline(0xc8) == 0, func_02039708_inline(0xc8) == 0);
 }

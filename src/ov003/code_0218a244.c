@@ -186,22 +186,12 @@ s32 func_ov003_0218a5a4(struct DogObject *a0, s32 a1) {
     return 1;
 }
 
-static inline u16 func_ov003_0218a480_inline(s32 a0) {
-    struct DogManager *v1;
-    s32 v2;
-
-    v1 = gDogManager;
-    v2 = v1->mRandomSeed * 0x10dcd + 1;
-    v1->mRandomSeed = v2;
-    return (u32) ((u16) v2 * a0) >> 0x10;
-}
-
 s32 func_ov003_0218a480(struct DogObject *a0, s32 a1, s32 a2) {
     u32 v4;
 
     if (a0->mConditionKind == 2) {
         if (a1 == 0) {
-            switch (func_ov003_0218a480_inline(4)) {
+            switch (func_02039708_inline(4)) {
                 case 0:
                     func_0203e5e8(a0, 0x356);
                     return 1;
@@ -232,8 +222,6 @@ void func_ov003_0218a244(struct DogObject *a0, s32 a1) {
     struct Unk0203b934_108 *v1;
     s32 v3;
     s32 v2;
-    struct DogManager *v4;
-    s32 v5;
     s32 v6;
 
     if ((reg_GX_POWCNT & 0x8000) >> 0xf != 0) {
@@ -277,10 +265,7 @@ void func_ov003_0218a244(struct DogObject *a0, s32 a1) {
         func_0202801c(a0, 2, 0x19);
         func_0202801c(a0, 3, 0x19);
         func_0202801c(a0, 4, 0x19);
-        v4 = gDogManager;
-        v5 = v4->mRandomSeed * 0x10dcd + 1;
-        v4->mRandomSeed = v5;
-        v6 = (u16) ((u32) ((u16) v5 * 0xa) >> 0x10) == 0;
+        v6 = func_02039708_inline(0xa) == 0;
         func_02022124(a0, a0->mDogIndex, a1, 0x14, v6);
     }
     func_02027ed0(a0, 1, -0xa);

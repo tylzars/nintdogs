@@ -5,16 +5,6 @@
 #include "code_02057764.h"
 #include "code_020142a4.h"
 
-static inline u16 func_020568c4_inline(s32 a0) {
-    struct DogManager *v1;
-    s32 v2;
-
-    v1 = gDogManager;
-    v2 = v1->mRandomSeed * 0x10dcd + 1;
-    v1->mRandomSeed = v2;
-    return (u32) ((u16) v2 * a0) >> 0x10;
-}
-
 static inline s32 func_020568c4_inline2(struct DogObject *a0) {
     struct DogObject *v5;
 
@@ -50,7 +40,7 @@ s32 func_020568c4(struct DogObject *a0, struct DogObject *a1) {
     v1 = func_0202774c(a0, a1);
     switch (v1) {
         case 2:
-            switch (func_020568c4_inline(3)) {
+            switch (func_02039708_inline(3)) {
                 case 0:
                     return func_020568c4_inline2(a0);
                 case 1:
@@ -87,7 +77,7 @@ static inline s32 func_02056404_inline(struct DogObject *a0) {
     if (!v6) {
         return 0;
     }
-    switch (func_020568c4_inline(2)) {
+    switch (func_02039708_inline(2)) {
         case 0:
             func_0203e5e8(a0, 0x2cd);
             return 1;
@@ -105,7 +95,7 @@ s32 func_02056404(struct DogObject *a0, struct DogObject *a1) {
     v1 = func_0202774c(a0, a1);
     switch (v1) {
         case 2:
-            switch (func_020568c4_inline(3)) {
+            switch (func_02039708_inline(3)) {
                 case 0:
                     return func_020568c4_inline2(a0);
                 case 1:
@@ -119,7 +109,7 @@ s32 func_02056404(struct DogObject *a0, struct DogObject *a1) {
         case 1:
             return func_02057764(a0, a1, 0);
         case 0:
-            switch (func_020568c4_inline(3)) {
+            switch (func_02039708_inline(3)) {
                 case 0:
                     return func_020568c4_inline2(a0);
                 case 1:

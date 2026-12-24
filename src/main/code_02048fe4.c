@@ -7,15 +7,6 @@
 #include "itcm/code_01ff8058.h"
 #include "code_020142a4.h"
 
-static inline u16 func_02048fe4_inline(u32 a0) {
-    struct DogManager *v1 = gDogManager;
-
-    u32 v2 = v1->mRandomSeed * 0x10dcd + 1;
-
-    v1->mRandomSeed = v2;
-    return (u16) (((u16) v2 * a0) >> 16);
-}
-
 static inline s32 func_02048fe4_inline2(s32 a0, s32 a1) {
     return MUL_FIXED12_ROUNDED(a0, a1);
 }
@@ -109,7 +100,7 @@ s32 func_02048fe4(struct DogObject *a0, s32 *a1, s32 a2, s32 a3, s16 a4, s32 a5)
         }
         v4 = func_02051220(v11, a0);
         if (v4 != 4) {
-            if (func_02048fe4_inline(2) != 0) {
+            if (func_02039708_inline(2) != 0) {
                 a5 = 0x29d;
             }
         }
@@ -193,18 +184,18 @@ s32 func_02048fe4(struct DogObject *a0, s32 *a1, s32 a2, s32 a3, s16 a4, s32 a5)
                 }
                 break;
             case 0:
-                if (func_02048fe4_inline(100) == 0) {
-                    func_0203e5ac(a0, 1, (s16) (func_02048fe4_inline(2) + 34));
+                if (func_02039708_inline(100) == 0) {
+                    func_0203e5ac(a0, 1, (s16) (func_02039708_inline(2) + 34));
                 }
                 break;
         }
-        if (func_02048fe4_inline(80) == 0) {
+        if (func_02039708_inline(80) == 0) {
             if (v9 == 1) {
                 a0->mUnk_12e = 0xf000;
             } else {
                 a0->mUnk_12e = 0x1000;
             }
-            a0->mUnk_12e += (u16) ((func_02048fe4_inline(7) << 11) + 0xe800);
+            a0->mUnk_12e += (u16) ((func_02039708_inline(7) << 11) + 0xe800);
         }
         v3 = func_02048fe4_inline2(func_02028114(a0), 0x10);
         if ((a0->mPosChange.x > 0 ? a0->mPosChange.x : -a0->mPosChange.x) +
@@ -229,7 +220,7 @@ s32 func_02048fe4(struct DogObject *a0, s32 *a1, s32 a2, s32 a3, s16 a4, s32 a5)
         return 1;
     }
     if (v11->mState == 0x2a9) {
-        if (func_02048fe4_inline(100) == 0) {
+        if (func_02039708_inline(100) == 0) {
             func_0203e5e8(a0, 0x29d);
             return 1;
         }

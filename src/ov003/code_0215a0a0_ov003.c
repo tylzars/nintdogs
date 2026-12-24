@@ -11,13 +11,7 @@
 #include "code_020142a4.h"
 
 void func_ov003_0215a9e8(struct DogObject *a0) {
-    struct DogManager *v1;
-    s32 v2;
-
-    v1 = gDogManager;
-    v2 = v1->mRandomSeed * 0x10dcd + 1;
-    v1->mRandomSeed = v2;
-    a0->mNextAnimIds[0] = (u16) ((u32) (v2 << 0x10) >> 0x1f) + 0x1f8;
+    a0->mNextAnimIds[0] = func_02039708_inline(2) + 0x1f8;
     a0->mWinkKind = 2;
     func_020264e4(a0);
     func_02025594(a0);
@@ -45,13 +39,7 @@ static inline void func_ov003_0215a8e0_inline(struct DogObject *a0, s32 a1) {
 }
 
 void func_ov003_0215a8e0(struct DogObject *a0) {
-    struct DogManager *v1;
-    s32 v2;
-
-    v1 = gDogManager;
-    v2 = v1->mRandomSeed * 0x10dcd + 1;
-    v1->mRandomSeed = v2;
-    a0->mNextAnimIds[0] = (u16) ((u32) (v2 << 0x10) >> 0x1f) + 0x1ee;
+    a0->mNextAnimIds[0] = func_02039708_inline(2) + 0x1ee;
     a0->mWinkKind = 2;
     func_020264e4(a0);
     func_02025594(a0);
@@ -59,14 +47,9 @@ void func_ov003_0215a8e0(struct DogObject *a0) {
 }
 
 void func_ov003_0215a7d4(struct DogObject *a0) {
-    struct DogManager *v1;
-    s32 v2;
 
     a0->mNextAnimIds[0] = 0x19;
-    v1 = gDogManager;
-    v2 = v1->mRandomSeed * 0x10dcd + 1;
-    v1->mRandomSeed = v2;
-    a0->mNextAnimIds[1] = (u16) ((u32) (v2 << 0x10) >> 0x1f) + 0x49;
+    a0->mNextAnimIds[1] = func_02039708_inline(2) + 0x49;
     a0->mWinkKind = 2;
     func_020264e4(a0);
     func_02025594(a0);
@@ -74,14 +57,9 @@ void func_ov003_0215a7d4(struct DogObject *a0) {
 }
 
 void func_ov003_0215a6c8(struct DogObject *a0) {
-    struct DogManager *v1;
-    s32 v2;
 
     a0->mNextAnimIds[0] = 0x1b;
-    v1 = gDogManager;
-    v2 = v1->mRandomSeed * 0x10dcd + 1;
-    v1->mRandomSeed = v2;
-    a0->mNextAnimIds[1] = (u16) ((u32) (v2 << 0x10) >> 0x1f) + 0x49;
+    a0->mNextAnimIds[1] = func_02039708_inline(2) + 0x49;
     a0->mWinkKind = 2;
     func_020264e4(a0);
     func_02025594(a0);
@@ -89,13 +67,7 @@ void func_ov003_0215a6c8(struct DogObject *a0) {
 }
 
 void func_ov003_0215a5c4(struct DogObject *a0) {
-    struct DogManager *v1;
-    s32 v2;
-
-    v1 = gDogManager;
-    v2 = v1->mRandomSeed * 0x10dcd + 1;
-    v1->mRandomSeed = v2;
-    a0->mNextAnimIds[0] = (u16) ((u32) (v2 << 0x10) >> 0x1f) + 0x1f0;
+    a0->mNextAnimIds[0] = func_02039708_inline(2) + 0x1f0;
     a0->mWinkKind = 2;
     func_020264e4(a0);
     func_02025594(a0);
@@ -103,14 +75,9 @@ void func_ov003_0215a5c4(struct DogObject *a0) {
 }
 
 void func_ov003_0215a4b8(struct DogObject *a0) {
-    struct DogManager *v1;
-    s32 v2;
 
     a0->mNextAnimIds[0] = 0x4f;
-    v1 = gDogManager;
-    v2 = v1->mRandomSeed * 0x10dcd + 1;
-    v1->mRandomSeed = v2;
-    a0->mNextAnimIds[1] = (u16) ((u32) (v2 << 0x10) >> 0x1f) + 0x49;
+    a0->mNextAnimIds[1] = func_02039708_inline(2) + 0x49;
     a0->mWinkKind = 2;
     func_020264e4(a0);
     func_02025594(a0);
@@ -118,13 +85,7 @@ void func_ov003_0215a4b8(struct DogObject *a0) {
 }
 
 void func_ov003_0215a3b0(struct DogObject *a0) {
-    struct DogManager *v1;
-    s32 v2;
-
-    v1 = gDogManager;
-    v2 = v1->mRandomSeed * 0x10dcd + 1;
-    v1->mRandomSeed = v2;
-    a0->mNextAnimIds[0] = (u16) ((u32) (v2 << 0x10) >> 0x1f) + 0x1f2;
+    a0->mNextAnimIds[0] = func_02039708_inline(2) + 0x1f2;
     a0->mWinkKind = 2;
     func_020264e4(a0);
     func_02025594(a0);
@@ -132,13 +93,7 @@ void func_ov003_0215a3b0(struct DogObject *a0) {
 }
 
 void func_ov003_0215a2ac(struct DogObject *a0) {
-    struct DogManager *v1;
-    s32 v2;
-
-    v1 = gDogManager;
-    v2 = v1->mRandomSeed * 0x10dcd + 1;
-    v1->mRandomSeed = v2;
-    a0->mNextAnimIds[0] = (u16) ((u32) (v2 << 0x10) >> 0x1f) + 0x1f4;
+    a0->mNextAnimIds[0] = func_02039708_inline(2) + 0x1f4;
     a0->mWinkKind = 2;
     func_020264e4(a0);
     func_02025594(a0);
@@ -146,13 +101,7 @@ void func_ov003_0215a2ac(struct DogObject *a0) {
 }
 
 void func_ov003_0215a1a4(struct DogObject *a0) {
-    struct DogManager *v1;
-    s32 v2;
-
-    v1 = gDogManager;
-    v2 = v1->mRandomSeed * 0x10dcd + 1;
-    v1->mRandomSeed = v2;
-    a0->mNextAnimIds[0] = (u16) ((u32) (v2 << 0x10) >> 0x1f) + 0x1f6;
+    a0->mNextAnimIds[0] = func_02039708_inline(2) + 0x1f6;
     a0->mWinkKind = 2;
     func_020264e4(a0);
     func_02025594(a0);
@@ -160,13 +109,7 @@ void func_ov003_0215a1a4(struct DogObject *a0) {
 }
 
 void func_ov003_0215a0a0(struct DogObject *a0) {
-    struct DogManager *v1;
-    s32 v2;
-
-    v1 = gDogManager;
-    v2 = v1->mRandomSeed * 0x10dcd + 1;
-    v1->mRandomSeed = v2;
-    a0->mNextAnimIds[0] = (u16) ((u32) (v2 << 0x10) >> 0x1f) + 0x1f8;
+    a0->mNextAnimIds[0] = func_02039708_inline(2) + 0x1f8;
     a0->mWinkKind = 2;
     func_020264e4(a0);
     func_02025594(a0);

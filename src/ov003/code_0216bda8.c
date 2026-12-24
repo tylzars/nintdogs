@@ -12,14 +12,6 @@
 #include "code_02099c68.h"
 #include "sin_cos_table.h"
 
-static inline u16 func_ov003_0216bda8_inline(u16 a0) {
-    struct DogManager *v1 = gDogManager;
-    s32 v2 = v1->mRandomSeed * 0x10dcd + 1;
-
-    v1->mRandomSeed = v2;
-    return (u32) (a0 * (u16) v2) >> 0x10;
-}
-
 void func_ov003_0216c940(struct DogObject *a0) {
     struct ItemObject *v1;
     s32 v2;
@@ -304,8 +296,8 @@ void func_ov003_0216bfc4(struct DogObject *a0) {
     void *v12;
     Vec3 b0;
 
-    v5 = func_ov003_0216bda8_inline(0x5a) + 0x1e;
-    if (func_ov003_0216bda8_inline(2) != 0) {
+    v5 = func_02039708_inline(0x5a) + 0x1e;
+    if (func_02039708_inline(2) != 0) {
         v5 = -v5;
     }
     b0.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
@@ -328,8 +320,8 @@ void func_ov003_0216bea0(struct DogObject *a0) {
     void *v12;
     Vec3 b0;
 
-    v5 = func_ov003_0216bda8_inline(0x14) + 0x32;
-    if (func_ov003_0216bda8_inline(2) != 0) {
+    v5 = func_02039708_inline(0x14) + 0x32;
+    if (func_02039708_inline(2) != 0) {
         v5 = -v5;
     }
     b0.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
@@ -352,8 +344,8 @@ void func_ov003_0216bda8(struct DogObject *a0) {
     Vec3 b0;
     Vec3 b12;
 
-    v5 = func_ov003_0216bda8_inline(0x78) + 0x1e;
-    if (func_ov003_0216bda8_inline(2) != 0) {
+    v5 = func_02039708_inline(0x78) + 0x1e;
+    if (func_02039708_inline(2) != 0) {
         v5 = -v5;
     }
     b0.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
