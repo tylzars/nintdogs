@@ -1057,7 +1057,7 @@ struct Unk0214da84 {
     /* 0028 */ u16 mUnk_28;
     /* 002a */ u16 mUnk_2a;
     /* 002c */ s16 mUnk_2c;
-    /* 002e */ u16 mUnk_2e;
+    /* 002e */ s16 mUnk_2e;
     /* 0030 */ s16 mUnk_30;
     /* 0032 */ s16 mUnk_32;
     /* 0034 */ s16 mUnk_34;

@@ -25,7 +25,9 @@ struct Unkov006_0215e870 {
     /* 04 */ u16 mUnk_04;
     /* 06 */ u8 pad_06[0x2];
     /* 08 */ struct Unk021399dc mUnk_08;
-    /* 14 */ u8 pad_14[0xc];
+    /* 14 */ s32 mUnk_14;
+    /* 18 */ s32 mUnk_18;
+    /* 1c */ s32 mUnk_1c;
     /* 20 */ s32 mUnk_20;
     /* 24 */ s32 mUnk_24;
     /* 28 */ u8 pad_28[0x4];
