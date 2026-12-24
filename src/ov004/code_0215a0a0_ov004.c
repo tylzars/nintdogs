@@ -93,6 +93,15 @@ s32 func_ov004_0215aaa4(u8 *a0, s32 *a1) {
     return v2;
 }
 
+void func_ov004_0215a9d8(s32 a0) {
+    struct Unkov004_0215a9d8 b0 = data_ov004_0216df50;
+    struct Unkov004_0215a948Z b1 = data_ov004_0216dfcc;
+    struct Unkov004_0215b5a4 *v1;
+
+    v1 = data_ov004_0216e3c0->mUnk_36c4;
+    v1->mUnk_2314 += b0.mUnk_00[b1.mUnk_00[data_ov004_0216ddf4[v1->mUnk_2305].mUnk_00[v1->mUnk_22a2]]][a0];
+}
+
 void func_ov004_0215a948(s32 a0, s8 *a1, s32 *a2) {
     struct Unkov004_0215b5a4 *v1;
     s32 v2;

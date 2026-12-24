@@ -92,8 +92,8 @@ struct Unkov004_0215b5a4 {
     /* 229e */ s8 mUnk_229e[4];
     /* 22a2 */ s8 mUnk_22a2;
     /* 22a3 */ s8 mUnk_22a3;
-    /* 22a4 */ u8 pad_22a4[0x1];
-    /* 22a5 */ s8 mUnk_22a5;
+    /* 22a4 */ u8 mUnk_22a4;
+    /* 22a5 */ u8 mUnk_22a5;
     /* 22a6 */ u8 pad_22a6[0x2];
     /* 22a8 */ s32 mUnk_22a8[7];
     /* 22c4 */ s8 mUnk_22c4;

@@ -2,6 +2,7 @@
 #include "code_02005a68.h"
 #include "code_0206906c.h"
 #include "code_0206cbc4.h"
+#include "ov004/code_02161208.h"
 #include "main/code_020e8bd4.h"
 #include "ov004/code_0215a0a0_ov004.h"
 #include "ov004/code_0215f9ec.h"
@@ -378,5 +379,67 @@ s32 func_ov004_021609c0(u8 a0, u8 a1) {
         }
         v13++;
     } while (v13 < 5);
+    return 1;
+}
+
+static inline s32 func_ov004_02160654_inline(u32 a0, u32 a1) {
+    return a0 < 0x20   ? a1 < 0x20 ? a0 + (a1 << 5) << 1 : (a0 + (a1 - 0x20 << 5) << 1) + 0x1000
+           : a1 < 0x20 ? (a0 - 0x20 + (a1 << 5) << 1) + 0x800
+                       : (a0 - 0x20 + (a1 - 0x20 << 5) << 1) + 0x1800;
+}
+
+static inline s32 func_ov004_02160654_inline2(u16 a0) {
+    s32 i;
+
+    for (i = 0; i < data_ov004_0216dde8.mUnk_00[0]; i++) {
+        if ((a0 & 0x3ff) == (data_ov004_0216e3c0->mUnk_c1a[0][i] & 0x3ff)) {
+            return 0;
+        }
+    }
+    return 1;
+}
+
+static inline void func_ov004_02160654_inline3(u16 a0, s32 a1) {
+    s32 v1 = a1 >> 1;
+
+    ((u16 *) &data_ov004_0216e3c0->mUnk_36c4->mUnk_264)[v1] = a0;
+}
+
+// non-matching: size: the and at +0x10c: ip vs lr; ldrb at +0x12c: lr vs r3; mla at +0x13c: r3 vs ip; bic at
+// +0x200, +0x28c, +0x324 vs asr; from +0x304: sub then mla vs mla by v2; 4 bytes smaller
+s32 func_ov004_02160654(s32 a0, s32 a1, s32 a2) {
+    struct Unkov004_02160654 b0 = data_ov004_0216e0f0;
+    s32 v2;
+    s32 i;
+    s32 k;
+    u16 v1;
+
+    v1 = *(u16 *) ((u8 *) G2S_GetBG2ScrPtr() + func_ov004_02160654_inline(a0, a1));
+    v2 = 10;
+    if (func_ov004_02160654_inline2(v1) == 0) {
+        return 0;
+    }
+    for (i = 1; i < 10; i++) {
+        s32 v3 = data_ov004_0216dde8.mUnk_00[i];
+
+        for (k = 0; k < v3; k++) {
+            if (((i == 1 || i == 6) && (v1 & 0x3ff) == (data_ov004_0216e3c0->mUnk_c1a[i][k] & 0x3ff)) ||
+                v1 == data_ov004_0216e3c0->mUnk_c1a[i][k]) {
+                v2 = i;
+                k = 72;
+            }
+        }
+        if (v2 != 10) {
+            i = 10;
+        }
+    }
+    if (v2 == 1) {
+        func_ov004_02160654_inline3(data_ov004_0216e3c0->mUnk_be0[a2], func_ov004_02160654_inline(a0, a1));
+    } else if (v2 == 6) {
+        func_ov004_02160654_inline3(data_ov004_0216e3c0->mUnk_c18, func_ov004_02160654_inline(a0, a1));
+    } else {
+        func_ov004_02160654_inline3(data_ov004_0216e3c0->mUnk_be0[b0.mUnk_00[v2 - 2][a2]],
+                                    func_ov004_02160654_inline(a0, a1));
+    }
     return 1;
 }

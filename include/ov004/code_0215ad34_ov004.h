@@ -53,11 +53,16 @@ struct Unkov004_0216e0ac {
 };
 
 extern struct Unkov004_0216df5c data_ov004_0216df5c;
+extern struct Unkov004_0216df5cB data_ov004_0216df6c;
+extern struct Unkov004_0216df5cB data_ov004_0216df7c;
+extern struct Unkov004_0216df5cB data_ov004_0216dfac;
+extern struct Unkov004_0216df5cB data_ov004_0216dfbc;
 extern struct Unkov004_0216df8c data_ov004_0216df8c;
 extern struct Unkov004_0216df9c data_ov004_0216df9c;
 extern struct Unkov004_0216e0ac data_ov004_0216e0ac;
 
-s32 func_ov004_0215ad34(void);
+void func_ov004_0215ad34(void);
 void func_ov004_0215af28(void);
 void func_ov004_0215b240(void);
 s32 func_ov004_0215b44c(void);
+void func_ov004_0215b5a4(void);
