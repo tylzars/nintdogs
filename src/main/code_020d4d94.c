@@ -429,7 +429,7 @@ void func_020d50a4(void) {
     }
 }
 
-s32 func_020d5068(void) {
+s64 func_020d5068(void) {
     u8 b0[16];
     u8 b16[12];
 

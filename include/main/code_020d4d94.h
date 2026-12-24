@@ -70,7 +70,7 @@ void func_020d4d94(struct Unk020d4d94 *a0);
 void func_020d4e8c(struct Unk020d4e8c *a0);
 s32 *func_020d5040(void);
 s32 *func_020d5054(void);
-s32 func_020d5068(void);
+s64 func_020d5068(void);
 void func_020d50a4(void);
 s32 func_020d5430(void);
 void func_020d5610(struct Unk0207d42cB **a0);
