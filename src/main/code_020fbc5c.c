@@ -74,7 +74,7 @@ void func_020fc27c(s32 a0, s32 a1, s32 a2, s32 a3) {
     }
 }
 
-s32 func_020fc0ec(Unk02085d14 *a0, struct Unk02006cb4 *a1, Unk02085e80 a2, Unk02085e80 a3, s32 a4, s32 a5, s32 a6,
+s32 func_020fc0ec(Unk02085d14 *a0, struct Unk02006cb4 *a1, LayoutAxis a2, LayoutAxis a3, s32 a4, s32 a5, s32 a6,
                   s32 a7) {
     s32 v3;
     s32 v10;
@@ -92,8 +92,8 @@ s32 func_020fc0ec(Unk02085d14 *a0, struct Unk02006cb4 *a1, Unk02085e80 a2, Unk02
     if (v3 == 0) {
         v3 = 0x100;
     }
-    v6 = func_02085ca0(a2, v3);
-    v7 = func_02085c58(a3, v4);
+    v6 = GetLayoutAxisStartX(a2, v3);
+    v7 = GetLayoutAxisStartY(a3, v4);
     if (v6 >= 0x100 || v7 >= 0xc0 || v6 + v3 < 0 || v7 + v4 < 0) {
         return 0;
     }
@@ -114,13 +114,13 @@ s32 func_020fc0ec(Unk02085d14 *a0, struct Unk02006cb4 *a1, Unk02085e80 a2, Unk02
 
 s32 func_020fbf44(void *a0, struct Unk020fbde0 *a1, void *a2, void *a3, s32 a4) {
     s32 v3;
-    Unk02085e80 b0;
+    LayoutAxis b0;
     s32 v2;
     struct Unk020fbf44B *v5;
     struct Unk020fbe04B *v4;
     s32 v1;
     struct Unk020fbf44B *v6;
-    Unk02085e80 b2;
+    LayoutAxis b2;
 
     v6 = a3;
     v1 = 0;
@@ -135,8 +135,8 @@ s32 func_020fbf44(void *a0, struct Unk020fbde0 *a1, void *a2, void *a3, s32 a4) 
                 if (v5->mUnk_00 == 0) {
                     continue;
                 }
-                b0.mUnk_00 += v5->mUnk_06 + v5->mUnk_0a;
-                b2.mUnk_00 += v5->mUnk_08 + v5->mUnk_0c;
+                b0.mPosition += v5->mUnk_06 + v5->mUnk_0a;
+                b2.mPosition += v5->mUnk_08 + v5->mUnk_0c;
                 v1 += func_020fc0ec(a0, a2, b0, b2, v4->mUnk_04, a4, v5->mUnk_04, 1);
             } else {
                 v1 += func_020fc0ec(a0, a2, b0, b2, v4->mUnk_04, a4, 0, 1);
@@ -150,8 +150,8 @@ s32 func_020fbe04(Unk02085d14 *a0, struct Unk020fbde0 *a1, void *a2, void *a3, s
     s32 v1;
     struct Unk020fbe04B *v2;
     struct Unk020fbf44B *v3;
-    Unk02085e80 b0;
-    Unk02085e80 b2;
+    LayoutAxis b0;
+    LayoutAxis b2;
 
     v1 = 0;
     if (a1 != 0) {
@@ -161,8 +161,8 @@ s32 func_020fbe04(Unk02085d14 *a0, struct Unk020fbde0 *a1, void *a2, void *a3, s
         v3 = a3;
         if (v3 != 0) {
             if (v3->mUnk_00 != 0) {
-                b0.mUnk_00 = v3->mUnk_06 + v3->mUnk_0a;
-                b2.mUnk_00 = v3->mUnk_08 + v3->mUnk_0c;
+                b0.mPosition = v3->mUnk_06 + v3->mUnk_0a;
+                b2.mPosition = v3->mUnk_08 + v3->mUnk_0c;
                 v1 += func_020fc0ec(a0, a2, b0, b2, v2[a5].mUnk_04, a4, v3->mUnk_04, 1);
             }
         } else {

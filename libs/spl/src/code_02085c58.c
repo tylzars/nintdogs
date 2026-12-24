@@ -13,31 +13,31 @@ struct Unk02085ce8B *func_02085ce8(struct Unk02085ce8 *a0, s32 a1) {
     return &v1[a1];
 }
 
-s32 func_02085ca0(Unk02085e80 a0, s32 a1) {
+s32 GetLayoutAxisStartX(LayoutAxis axis, s32 size) {
     s32 v1;
 
-    v1 = a0.mUnk_00;
-    switch (a0.mUnk_0c) {
+    v1 = axis.mPosition;
+    switch (axis.mAlign) {
         case 1:
-            v1 -= (a1 + 1) / 2;
+            v1 -= (size + 1) / 2;
             break;
         case 2:
-            v1 -= a1;
+            v1 -= size;
             break;
     }
     return v1;
 }
 
-s32 func_02085c58(Unk02085e80 a0, s32 a1) {
+s32 GetLayoutAxisStartY(LayoutAxis axis, s32 size) {
     s32 v1;
 
-    v1 = a0.mUnk_00;
-    switch (a0.mUnk_0c) {
+    v1 = axis.mPosition;
+    switch (axis.mAlign) {
         case 1:
-            v1 -= (a1 + 1) / 2;
+            v1 -= (size + 1) / 2;
             break;
         case 2:
-            v1 -= a1;
+            v1 -= size;
             break;
     }
     return v1;

@@ -1872,7 +1872,7 @@ void func_ov004_0215d640(void) {
         return;
     }
     if (v16->mUnk_02 & 1) {
-        v6 = func_02085d7c(data_ov004_0216e3c0->mUnk_33d0, v1, v4);
+        v6 = RectTableFindContaining(data_ov004_0216e3c0->mUnk_33d0, v1, v4);
     }
     if ((v16->mUnk_02 & 2) && v6 == 0) {
         func_ov004_02160f14();

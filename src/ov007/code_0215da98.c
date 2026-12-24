@@ -122,22 +122,22 @@ void func_ov007_0215de54(s32 *a0) {
         v19 = v16 + 1;
         v20 = v16 + 31;
         v21 = 0;
-        ((struct Unkov007_0215e8d4B *) v17)->mUnk_10 = v16->mUnk_00.mUnk_00;
-        data_ov007_0215e8d4->mUnk_12 = v16->mUnk_02.mUnk_00;
-        data_ov007_0215e8d4->mUnk_14 = v18->mUnk_00.mUnk_00;
-        data_ov007_0215e8d4->mUnk_16 = v18->mUnk_02.mUnk_00;
-        data_ov007_0215e8d4->mUnk_18 = v19->mUnk_00.mUnk_00;
-        data_ov007_0215e8d4->mUnk_1a = v19->mUnk_02.mUnk_00;
-        data_ov007_0215e8d4->mUnk_5c = v20->mUnk_00.mUnk_00;
-        data_ov007_0215e8d4->mUnk_5e = v20->mUnk_02.mUnk_00;
+        ((struct Unkov007_0215e8d4B *) v17)->mUnk_10 = v16->mUnk_00.mPosition;
+        data_ov007_0215e8d4->mUnk_12 = v16->mUnk_02.mPosition;
+        data_ov007_0215e8d4->mUnk_14 = v18->mUnk_00.mPosition;
+        data_ov007_0215e8d4->mUnk_16 = v18->mUnk_02.mPosition;
+        data_ov007_0215e8d4->mUnk_18 = v19->mUnk_00.mPosition;
+        data_ov007_0215e8d4->mUnk_1a = v19->mUnk_02.mPosition;
+        data_ov007_0215e8d4->mUnk_5c = v20->mUnk_00.mPosition;
+        data_ov007_0215e8d4->mUnk_5e = v20->mUnk_02.mPosition;
         do {
             v22 = b112[v21];
-            data_ov007_0215e8d4->mUnk_1c[v21].mUnk_00 = func_ov007_0215de54_inline(v2, v22)->mUnk_00.mUnk_00;
-            data_ov007_0215e8d4->mUnk_1c[v21].mUnk_02 = func_ov007_0215de54_inline(v2, v22)->mUnk_02.mUnk_00;
+            data_ov007_0215e8d4->mUnk_1c[v21].mUnk_00 = func_ov007_0215de54_inline(v2, v22)->mUnk_00.mPosition;
+            data_ov007_0215e8d4->mUnk_1c[v21].mUnk_02 = func_ov007_0215de54_inline(v2, v22)->mUnk_02.mPosition;
             v23 = b144[v21];
-            data_ov007_0215e8d4->mUnk_3c[v21].mUnk_00 = func_ov007_0215de54_inline(v2, v23)->mUnk_00.mUnk_00;
+            data_ov007_0215e8d4->mUnk_3c[v21].mUnk_00 = func_ov007_0215de54_inline(v2, v23)->mUnk_00.mPosition;
             v24 = data_ov007_0215e8d4;
-            v24->mUnk_3c[v21].mUnk_02 = func_ov007_0215de54_inline(v2, v23)->mUnk_02.mUnk_00;
+            v24->mUnk_3c[v21].mUnk_02 = func_ov007_0215de54_inline(v2, v23)->mUnk_02.mPosition;
             v21++;
         } while (v21 < 8);
     }

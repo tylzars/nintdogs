@@ -172,17 +172,17 @@ void func_02102a1c(s32 a0, u16 *a1, s32 a2, s32 a3) {
 }
 
 static inline s32 func_021028e4_inline(RectTable *a0, s32 a1, s32 a2, s32 a3) {
-    Unk02055a0cEntry *v2;
+    RectTableEntry *v2;
     s32 v3;
     s32 v4;
     s32 v5;
     s32 v6;
 
     for (v2 = &a0->mUnk_08[a1]; a1 < RectTableGetCount(a0); a1++, v2++) {
-        v3 = func_02085ca0(v2->mUnk_00, v2->mUnk_04);
-        v4 = func_02085c58(v2->mUnk_02, v2->mUnk_05);
-        v5 = v3 + v2->mUnk_04;
-        v6 = v4 + v2->mUnk_05;
+        v3 = GetLayoutAxisStartX(v2->mAxisX, v2->mWidth);
+        v4 = GetLayoutAxisStartY(v2->mAxisY, v2->mHeight);
+        v5 = v3 + v2->mWidth;
+        v6 = v4 + v2->mHeight;
         if (v3 <= a2 && a2 <= v5 && v4 <= a3 && a3 <= v6) {
             return a1;
         }
@@ -214,7 +214,7 @@ s32 func_021028e4(s32 a0, s32 a1, s32 a2, s32 a3) {
 
 static inline s32 func_021027bc_inline(RectTable *a0, s32 a1, s32 a2) {
     s32 v1;
-    Unk02055a0cEntry *v2;
+    RectTableEntry *v2;
     s32 v3;
     s32 v4;
     s32 v5;
@@ -222,10 +222,10 @@ static inline s32 func_021027bc_inline(RectTable *a0, s32 a1, s32 a2) {
 
     v2 = a0->mUnk_08;
     for (v1 = 0; v1 < RectTableGetCount(a0); v1++, v2++) {
-        v3 = func_02085ca0(v2->mUnk_00, v2->mUnk_04);
-        v4 = func_02085c58(v2->mUnk_02, v2->mUnk_05);
-        v5 = v3 + v2->mUnk_04;
-        v6 = v4 + v2->mUnk_05;
+        v3 = GetLayoutAxisStartX(v2->mAxisX, v2->mWidth);
+        v4 = GetLayoutAxisStartY(v2->mAxisY, v2->mHeight);
+        v5 = v3 + v2->mWidth;
+        v6 = v4 + v2->mHeight;
         if (v3 <= a1 && a1 <= v5 && v4 <= a2 && a2 <= v6) {
             return v1;
         }

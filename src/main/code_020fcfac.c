@@ -121,7 +121,7 @@ static inline struct Unk02102c34X *func_020fd6e4_inline2(s32 a0) {
 void func_020fd6e4(struct Unk020fd7f4 *a0, s32 a1, s32 a2) {
     struct Unk0215a028 *v1;
     struct Unk020ed370 *v2;
-    Unk02055a0cEntry *v3;
+    RectTableEntry *v3;
     s32 v4;
     s32 v5;
     s32 v7;
@@ -134,11 +134,11 @@ void func_020fd6e4(struct Unk020fd7f4 *a0, s32 a1, s32 a2) {
 
     v1 = data_02159eb4;
     v2 = &func_020fd6e4_inline2(2)->mUnk_24;
-    v3 = func_02085e3c(v1->mUnk_1dec[2].mUnk_04, a1);
-    v4 = v3->mUnk_00.mUnk_00;
-    v5 = v3->mUnk_02.mUnk_00;
-    v7 = ((u32) v3->mUnk_04 >> 3) + 1;
-    v6 = ((u32) v3->mUnk_05 >> 3) + 1;
+    v3 = RectTableGetEntry(v1->mUnk_1dec[2].mUnk_04, a1);
+    v4 = v3->mAxisX.mPosition;
+    v5 = v3->mAxisY.mPosition;
+    v7 = ((u32) v3->mWidth >> 3) + 1;
+    v6 = ((u32) v3->mHeight >> 3) + 1;
     v8 = v2->mUnk_10[2] + v4 / 8 + v5 / 8 * 0x20;
     v9 = (a2 & 0xf) << 0xc;
     func_020fd6e4_inline(v8, v7, v6, v9);

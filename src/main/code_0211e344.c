@@ -309,12 +309,12 @@ void func_0211f26c(void) {}
 
 void func_0211f268(void) {}
 
-static inline s32 func_0211e344_inline(Unk02055a0cEntry *a0, s32 a1, u32 a2, u32 a3) {
-    Unk02055a0cEntry *v4 = &a0[a1];
-    u32 v0 = func_02085ca0(a0[a1].mUnk_00, v4->mUnk_04);
-    u32 v1 = func_02085c58(v4->mUnk_02, v4->mUnk_05);
-    u32 v2 = v0 + v4->mUnk_04;
-    u32 v3 = v1 + v4->mUnk_05;
+static inline s32 func_0211e344_inline(RectTableEntry *a0, s32 a1, u32 a2, u32 a3) {
+    RectTableEntry *v4 = &a0[a1];
+    u32 v0 = GetLayoutAxisStartX(a0[a1].mAxisX, v4->mWidth);
+    u32 v1 = GetLayoutAxisStartY(v4->mAxisY, v4->mHeight);
+    u32 v2 = v0 + v4->mWidth;
+    u32 v3 = v1 + v4->mHeight;
 
     if (v0 <= a2 && a2 <= v2 && v1 <= a3 && a3 <= v3) {
         return 1;

@@ -238,7 +238,7 @@ void func_02115ea0(struct ItemObject *a0) {
             if (v2->mUnk_1c != 0) {
                 return;
             }
-            v4 = func_02085d7c(v2->mUnk_60, data_02159e94->mUnk_86 + 0x80, 0x60 - data_02159e94->mUnk_88);
+            v4 = RectTableFindContaining(v2->mUnk_60, data_02159e94->mUnk_86 + 0x80, 0x60 - data_02159e94->mUnk_88);
             if (data_02159e64->mUnk_6c != 2 || !func_02115ea0_inline()) {
                 v4 = -1;
             }

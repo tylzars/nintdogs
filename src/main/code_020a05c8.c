@@ -53,7 +53,7 @@ void func_020a05c8(struct Unk0209fea8 *a0) {
     s32 v6;
     s32 v7;
     struct Unk0215a028 *v8;
-    Unk02055a0cEntry *v9;
+    RectTableEntry *v9;
     s32 v13;
     s32 v39;
     s32 v17;
@@ -89,20 +89,20 @@ void func_020a05c8(struct Unk0209fea8 *a0) {
     v7 = v6 + func_02102eac(2, v2);
     v8 = data_02159eb4;
     if (v8->mUnk_4860 != 0 && (data_0214d624.mUnk_02 & 1) != 0) {
-        v9 = func_02085e3c(v8->mUnk_1dec[2].mUnk_04, (u16) (a0->mUnk_04.mUnk_04 + 2));
+        v9 = RectTableGetEntry(v8->mUnk_1dec[2].mUnk_04, (u16) (a0->mUnk_04.mUnk_04 + 2));
         v10 = 1;
-        v17 = (v9->mUnk_04 + 1) / 2;
-        v13 = v9->mUnk_00.mUnk_00;
-        v18 = (v9->mUnk_05 + 1) / 2;
+        v17 = (v9->mWidth + 1) / 2;
+        v13 = v9->mAxisX.mPosition;
+        v18 = (v9->mHeight + 1) / 2;
         v15 = 1;
         v16 = 1;
         if (v4 >= v13 - v17 - 0x1e && v4 <= v13 + v17 + 0x1e) {
             v16 = 0;
         }
-        if (v16 == 0 && v5 >= (v9->mUnk_02.mUnk_00) - v18 - 0x1e) {
+        if (v16 == 0 && v5 >= (v9->mAxisY.mPosition) - v18 - 0x1e) {
             v15 = 0;
         }
-        if (v15 == 0 && v5 <= v18 + (v9->mUnk_02.mUnk_00) + 0x1e) {
+        if (v15 == 0 && v5 <= v18 + (v9->mAxisY.mPosition) + 0x1e) {
             v10 = 0;
         }
         if (v10 == 0) {

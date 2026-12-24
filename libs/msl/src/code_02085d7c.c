@@ -2,31 +2,31 @@
 #include "code_02085c58.h"
 #include "code_02085e80.h"
 
-Unk02055a0cEntry *func_02085e3c(RectTable *a0, s32 a1) {
-    Unk02055a0cEntry *v1;
+RectTableEntry *RectTableGetEntry(RectTable *table, s32 index) {
+    RectTableEntry *v1;
 
-    v1 = a0->mUnk_08;
-    if (a1 < 0 || a1 >= RectTableGetCount(a0)) {
+    v1 = table->mUnk_08;
+    if (index < 0 || index >= RectTableGetCount(table)) {
         return 0;
     }
-    return &v1[a1];
+    return &v1[index];
 }
 
-s32 func_02085d7c(RectTable *a0, s32 a1, s32 a2) {
+s32 RectTableFindContaining(RectTable *table, s32 pointX, s32 pointY) {
     s32 v2;
-    Unk02055a0cEntry *v1;
+    RectTableEntry *v1;
     s32 v3;
     s32 v4;
     s32 v5;
     s32 v6;
 
-    v1 = a0->mUnk_08;
-    for (v2 = 0; v2 < RectTableGetCount(a0); v2++, v1++) {
-        v3 = func_02085ca0(v1->mUnk_00, v1->mUnk_04);
-        v4 = func_02085c58(v1->mUnk_02, v1->mUnk_05);
-        v5 = v3 + v1->mUnk_04;
-        v6 = v4 + v1->mUnk_05;
-        if (v3 <= a1 && a1 <= v5 && v4 <= a2 && a2 <= v6) {
+    v1 = table->mUnk_08;
+    for (v2 = 0; v2 < RectTableGetCount(table); v2++, v1++) {
+        v3 = GetLayoutAxisStartX(v1->mAxisX, v1->mWidth);
+        v4 = GetLayoutAxisStartY(v1->mAxisY, v1->mHeight);
+        v5 = v3 + v1->mWidth;
+        v6 = v4 + v1->mHeight;
+        if (v3 <= pointX && pointX <= v5 && v4 <= pointY && pointY <= v6) {
             return v2;
         }
     }

@@ -27,8 +27,8 @@ struct Unk020fbca0 {
 };
 
 struct Unk020fbe04B {
-    /* 0 */ Unk02085e80 mUnk_00;
-    /* 2 */ Unk02085e80 mUnk_02;
+    /* 0 */ LayoutAxis mUnk_00;
+    /* 2 */ LayoutAxis mUnk_02;
     /* 4 */ s32 mUnk_04;
 };
 

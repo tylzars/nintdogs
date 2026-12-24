@@ -55,11 +55,11 @@ void func_0210309c(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, u16 a6, s32 a
 }
 
 s32 func_0210306c(s32 a0, s32 a1) {
-    return data_02159eb4->mUnk_1dec[a0].mUnk_08->mUnk_08[a1].mUnk_00.mUnk_00;
+    return data_02159eb4->mUnk_1dec[a0].mUnk_08->mUnk_08[a1].mUnk_00.mPosition;
 }
 
 s32 func_0210303c(s32 a0, s32 a1) {
-    return data_02159eb4->mUnk_1dec[a0].mUnk_08->mUnk_08[a1].mUnk_02.mUnk_00;
+    return data_02159eb4->mUnk_1dec[a0].mUnk_08->mUnk_08[a1].mUnk_02.mPosition;
 }
 
 s32 func_02102ff0(s32 a0, s32 a1) {
@@ -125,6 +125,6 @@ void func_02102e30(s32 a0, u16 a1, s32 a2, s32 a3) {
     struct Unk020fbe04B *v1;
 
     v1 = data_02159eb4->mUnk_1dec[a0].mUnk_08->mUnk_08;
-    v1[a1].mUnk_00.mUnk_00 = (s16) a2;
-    v1[a1].mUnk_02.mUnk_00 = (s16) a3;
+    v1[a1].mUnk_00.mPosition = (s16) a2;
+    v1[a1].mUnk_02.mPosition = (s16) a3;
 }

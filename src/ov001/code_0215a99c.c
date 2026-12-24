@@ -37,7 +37,7 @@ void func_ov001_0215a99c(void) {
             x = data_0214d624.mUnk_00;
             y = data_0214d624.mUnk_01;
             if (data_0214d624.mUnk_02 & 2) {
-                v2 = func_02085d7c(data_ov001_0215c540->mUnk_c15c, x, y);
+                v2 = RectTableFindContaining(data_ov001_0215c540->mUnk_c15c, x, y);
             }
             if (v2 == 1 && data_ov001_0215c540->mUnk_0c > 0) {
                 data_ov001_0215c540->mUnk_18 = 0;
