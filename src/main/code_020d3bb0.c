@@ -22,10 +22,10 @@ struct Unk020d3bb0M {
     /* c */ u8 pad_0c[0x8];
 };
 
-const u8 data_02130f9c[4] = {0x48, 0x50, 0, 0};
-const u8 data_02130fa0[4] = {0x40, 0x50, 0, 0};
-const u8 data_02130fa4[4] = {8, 0x10, 0, 0};
 const u8 data_02130fa8[4] = {0x20, 0x50, 0, 0};
+const u8 data_02130fa4[4] = {8, 0x10, 0, 0};
+const u8 data_02130fa0[4] = {0x40, 0x50, 0, 0};
+const u8 data_02130f9c[4] = {0x48, 0x50, 0, 0};
 const u8 data_02130fac[4] = {8, 0x10, 0, 0};
 
 static inline void func_020d3bb0_inline(s32 a0, struct Unk0209b160B *a1, s32 a2) {

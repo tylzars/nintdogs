@@ -51,7 +51,7 @@
 #include "overlay_load_start_and_unload.h"
 #include "reset_interrupts_halt_5.h"
 
-s32 data_02143c58 = -1;
+char data_02143c60[] = "FTT";
 
 const struct Unk02130ea4 data_02130ea4[30] = {
     {8, func_ov008_0215a0a0},
@@ -86,13 +86,15 @@ const struct Unk02130ea4 data_02130ea4[30] = {
     {29, func_ov029_0215a0a0},
 };
 
-char *data_02143c64[2] = {"/Font/nitro_dog_s.narc", "/Font/nitro_dog_t.narc"};
-
-char *data_02143c6c[2] = {"FTS", "FTT"};
-
-char *data_02143c74[2] = {"nitro_dog_s", "nitro_dog_t"};
-
-u8 data_02143cc4[12] = "%s:%s.bnfr";
+char data_02143c5c[] = "FTS";
+s32 data_02143c58 = -1;
+char data_02143c7c[] = "nitro_dog_t";
+char data_02143c88[] = "nitro_dog_s";
+char data_02143c94[] = "/Font/nitro_dog_s.narc";
+char data_02143cac[] = "/Font/nitro_dog_t.narc";
+char *data_02143c64[2] = {data_02143c94, data_02143cac};
+char *data_02143c6c[2] = {data_02143c5c, data_02143c60};
+char *data_02143c74[2] = {data_02143c88, data_02143c7c};
 
 void func_020d2d20(void) {
     struct Unk0209d90cW *v1;
@@ -160,7 +162,7 @@ void func_020d2b80(struct Unk0207d42cB **a0) {
 
     v1 = func_020038a8((s32 *) a0, 0x20);
     func_020c78f4(a0, data_02143c6c[0], (u8 *) data_02143c64[0]);
-    func_0205ece8(b4, 0x40, data_02143cc4, data_02143c6c[0], data_02143c74[0]);
+    func_0205ece8(b4, 0x40, "%s:%s.bnfr", data_02143c6c[0], data_02143c74[0]);
     func_02086548(v1, func_0207e0d0(b4));
     data_02159e5c = v1;
 }

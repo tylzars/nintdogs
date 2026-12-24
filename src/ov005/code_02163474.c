@@ -33,9 +33,9 @@
 #include "ov005/code_02164100.h"
 
 s16 data_ov005_02165f10 = 4;
-s32 data_ov005_02165f14 = 0x4cd;
-s32 data_ov005_02165f18 = 0xb33;
 s32 data_ov005_02165f1c = 0x1000;
+s32 data_ov005_02165f18 = 0xb33;
+s32 data_ov005_02165f14 = 0x4cd;
 Vec3 data_ov005_02165f20 = {0x1000, 0, 0};
 Vec3 data_ov005_02165f2c = {0x1000, 0, 0};
 

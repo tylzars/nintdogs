@@ -89,16 +89,6 @@ struct Unk021317a8 {
 };
 
 extern const struct Unk021317a8 data_021317a8;
-extern u8 data_0214a25c[];
-extern u8 data_0214a26c[];
-extern u8 data_0214a27c[];
-extern u8 data_0214a294[];
-extern u8 data_0214a2a8[];
-extern u8 data_0214a2b8[];
-extern u8 data_0214a2cc[];
-extern u8 data_0214a2dc[];
-extern u8 data_0214a2ec[];
-extern u8 data_0214a300[];
 
 void func_02117310(struct Unk02117310 *a0, struct Unk0207d42cB **a1, s32 a2);
 void func_0211789c(struct Unk021178b0 *a0);

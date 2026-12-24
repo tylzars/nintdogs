@@ -23,13 +23,9 @@
 #include "main/code_020f8248.h"
 #include "main/code_020faa90.h"
 
-u8 data_02144dc8[16] = {0x5b, 0, 0xab, 0x30, 0xcd, 0x30, 0x61, 0x30, 0x83, 0x30, 0x93, 0x30, 0x5d, 0, 0, 0};
-u8 data_02144dd8[20] = {0x5b, 0,    0xa4, 0x30, 0xf3, 0x30, 0xbf, 0x30, 0xfc, 0x30,
-                        0xd0, 0x30, 0xeb, 0x30, 0x5d, 0,    0,    0,    0,    0};
-u8 data_02144dec[12] = {0x5b, 0, 0x3f, 0, 0x3f, 0, 0x3f, 0, 0x5d, 0, 0, 0};
 u8 data_02159ec0[24];
-u16 data_02159ed8[12];
 u16 data_02159ef0[12];
+u16 data_02159ed8[12];
 u16 data_02159f08[128];
 
 u16 *func_020f75b0(s32 a0) {
@@ -177,10 +173,10 @@ void *func_020f72ec(s32 a0) {
         case 3:
             return (void *) func_020f8c70();
         case 4:
-            return data_02144dd8;
+            return (u8 *) L"[\x30a4\x30f3\x30bf\x30fc\x30d0\x30eb]";
         case 0:
         default:
-            return data_02144dec;
+            return (u8 *) L"[???]";
     }
 }
 
@@ -265,7 +261,7 @@ void *func_020f6d34(s32 a0, s32 a1) {
     s32 v5;
     struct Unk020f6d34 *v6;
 
-    v1 = data_02144dc8;
+    v1 = (u8 *) L"[\x30ab\x30cd\x3061\x3083\x3093]";
     switch (a0) {
         case 0x30000:
             if (a1 == 0) {

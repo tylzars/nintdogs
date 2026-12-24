@@ -41,15 +41,6 @@ struct Unk0211bed4V {
 
 extern const u8 data_0213183c[];
 extern const u8 data_02131840[];
-extern u8 data_0214b418[];
-extern u8 data_0214b42c[];
-extern u8 data_0214b440[];
-extern u8 data_0214b45c[];
-extern u8 data_0214b470[];
-extern u8 data_0214b48c[];
-extern u8 data_0214b4a8[];
-extern u8 data_0214b4c4[];
-extern u8 data_0214b4e0[];
 extern struct Unk02145f98B data_0214b3e4;
 
 void func_0211becc(void);

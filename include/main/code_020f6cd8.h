@@ -2,9 +2,6 @@
 
 #include "types.h"
 
-extern u8 data_02144dc8[];
-extern u8 data_02144dd8[];
-extern u8 data_02144dec[];
 struct Unk020ecf08Z;
 struct Unk020ecffc;
 

@@ -117,7 +117,6 @@ extern s32 data_02143c58;
 extern char *data_02143c64[2];
 extern char *data_02143c6c[2];
 extern char *data_02143c74[2];
-extern u8 data_02143cc4[];
 extern struct Unk02085e88 *data_02159e5c;
 extern s32 data_02159e60;
 

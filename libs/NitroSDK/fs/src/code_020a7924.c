@@ -28,10 +28,10 @@
 #include "main/code_020ca3a8.h"
 #include "matrix_4x3_basic_2.h"
 
-s32 data_0213e8f0 = 0x3000;
-s32 data_0213e8f4 = 0xa000;
-s32 data_0213e8f8 = 0x6000;
 s32 data_0213e8fc = 0x6000;
+s32 data_0213e8f8 = 0x6000;
+s32 data_0213e8f4 = 0xa000;
+s32 data_0213e8f0 = 0x3000;
 struct Unk0213e900 data_0213e900 = {{0, 0x1000, 0}};
 struct Unk021555fcB *data_021555fc;
 

@@ -28,7 +28,6 @@
 #include "screen_data_unpack.h"
 #include "registers.h"
 
-u16 data_02146358[6] = {0, 1, 2, 3, 0xffff, 0};
 u16 data_02146364[6] = {0x10, 0xf, 0x11, 0x13, 0x12, 0xffff};
 struct Unk02144f7cB data_02146370 = {
     (s32(*)()) func_02104de0, (s32(*)()) func_02104c8c, (s32(*)()) func_02104c88, (s32(*)()) func_02104b50,
@@ -38,6 +37,11 @@ struct Unk02144f7cB data_02146390 = {
     (s32(*)()) func_02105214, (s32(*)()) func_02105160, (s32(*)()) func_0210515c, (s32(*)()) func_02104f2c,
     (s32(*)()) func_02104f28, (s32(*)()) func_02104f10, (s32(*)()) func_02104f0c, (s32(*)()) func_02104ef4,
 };
+u16 data_02146358[6] = {0, 1, 2, 3, 0xffff, 0};
+u8 data_021463c4[20] = "/showerMode.bncl";
+u8 data_021463b0[20] = "/showerMode.bnbl";
+u8 data_021463d8[24] = "/showerMode.nce.bncd";
+u8 data_021463f0[24] = "/showerMode_obj.NCLR";
 
 void func_021055c8(struct Unk02106454X *a0) {
     s32 v1;

@@ -51,12 +51,12 @@ struct Unk0203ec80K data_0213a47c[25] = {
     {0x1000, 0x10, 0x1000, 0x10}};
 
 s16 data_02139ab4[6] = {0, 0xa, 0x11, 0xd, 0xf, 0};
+u8 data_02139b48[] = "wink_e.nsbtp";
+u8 data_02139b38[] = "wink_d.nsbtp";
+u8 data_02139b28[] = "wink_c.nsbtp";
+u8 data_02139b58[] = "wink_f.nsbtp";
 u8 data_02139b08[] = "wink_a.nsbtp";
 u8 data_02139b18[] = "wink_b.nsbtp";
-u8 data_02139b28[] = "wink_c.nsbtp";
-u8 data_02139b38[] = "wink_d.nsbtp";
-u8 data_02139b48[] = "wink_e.nsbtp";
-u8 data_02139b58[] = "wink_f.nsbtp";
 u8 *data_02139ce4[6] = {
     data_02139b08, data_02139b18, data_02139b28, data_02139b38, data_02139b48, data_02139b58,
 };

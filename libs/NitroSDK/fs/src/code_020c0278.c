@@ -20,13 +20,13 @@ u8 data_02140b84[12] = "WM_Disable";
 u8 data_02140b90[12] = "WM_Enable";
 u8 data_021557a0[5888];
 u16 data_02156ea0;
-u16 data_02156ea4;
 s16 data_02156ea8;
+u16 data_02156ea4;
 s32 data_02156eac;
 s32 data_02156eb0;
 s32 data_02156eb4;
-s32 data_02156eb8;
 s32 data_02156ebc;
+s32 data_02156eb8;
 
 s32 func_020c0e70(u8 a0) {
     u8 v1;

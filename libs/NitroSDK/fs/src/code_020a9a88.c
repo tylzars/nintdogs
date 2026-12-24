@@ -32,11 +32,11 @@
 #include "main/code_0203ec80.h"
 #include "main/code_020dbb00.h"
 
-s32 data_0213e9dc = 0x4cd;
-s32 data_0213e9e0 = 0x333;
-s32 data_0213e9e4 = 0x21;
-s32 data_0213e9e8 = 0x21;
 s32 data_0213e9ec = 0x10;
+s32 data_0213e9e8 = 0x21;
+s32 data_0213e9e4 = 0x21;
+s32 data_0213e9e0 = 0x333;
+s32 data_0213e9dc = 0x4cd;
 s32 data_0213e9f4 = 0x19a;
 
 void func_020aa550(struct Unk021249c8 *a0) {
