@@ -26,7 +26,6 @@
 #include "ov006/code_02161f1c.h"
 #include "registers.h"
 
-// non-matching: order: ldr r1 at +0xa50, strh r0 at +0xa54 vs strh r0 at +0xa50, ldr r1 at +0xa54
 struct Unk021249c8 *func_020dcbf0(void *a0, s32 a1) {
     struct Unk0203b934_108 *v1;
     s16 i;
@@ -85,8 +84,8 @@ struct Unk021249c8 *func_020dcbf0(void *a0, s32 a1) {
     v1->mUnk_b8 = 0;
     v1->mUnk_bc = 0;
     for (i = 0; i < 3; i++) {
-        ((s16(*)[2]) & v1->mUnk_86)[i][0] = 0;
-        ((s16(*)[2]) & v1->mUnk_86)[i][1] = 0;
+        v1->mUnk_86B[i].mUnk_00 = 0;
+        v1->mUnk_86B[i].mUnk_02 = 0;
     }
     v1->mUnk_94 = 0;
     v1->mUnk_98 = 0;
@@ -396,11 +395,16 @@ struct Unk021249c8 *func_020dcbf0(void *a0, s32 a1) {
             v1->mUnk_4c = func_020de5c8;
             reg_GX_POWCNT &= ~0x8000;
             break;
+        l1:
+            if (a1 != 0) {
+                break;
+            }
+            break;
         case 0x8003:
             v1->mUnk_24 = 2;
             v1->mUnk_26 = 45;
             reg_GX_POWCNT &= ~0x8000;
-            break;
+            goto l1;
         case 7:
             v1->mUnk_24 = 0;
             v1->mUnk_26 = 34;

@@ -12,7 +12,8 @@ struct Unk02085e3c *func_02085e3c(struct Unk02085e3cZ *a0, s32 a1) {
     return &v1[a1];
 }
 
-// non-matching: size, frame: 8 bytes larger (0xc8 vs 0xc0); 28 words differ (first +0x4)
+// non-matching: size, frame: 28 bytes larger (0xdc vs 0xc0); 36 words differ (first +0x0); push with fp vs push without
+// fp
 s32 func_02085d7c(struct Unk02085d7c *a0, s32 a1, s32 a2) {
     struct Unk02085d7cB *v1;
     s32 v2;
@@ -20,8 +21,6 @@ s32 func_02085d7c(struct Unk02085d7c *a0, s32 a1, s32 a2) {
     s32 v4;
     s32 v5;
     s32 v6;
-    s32 x1;
-    s32 x2;
 
     v1 = &a0->mUnk_08;
     v2 = 0;
@@ -29,10 +28,8 @@ s32 func_02085d7c(struct Unk02085d7c *a0, s32 a1, s32 a2) {
         return -1;
     }
     do {
-        *(u16 *) &x1 = v1->mUnk_00;
-        v3 = func_02085ca0(x1, v1->mUnk_04);
-        *(u16 *) &x2 = v1->mUnk_02;
-        v4 = func_02085c58(x2, v1->mUnk_05, &x2);
+        v3 = func_02085ca0(v1->mUnk_00, v1->mUnk_04);
+        v4 = func_02085c58(v1->mUnk_02, v1->mUnk_05);
         v5 = v3 + v1->mUnk_04;
         v6 = v4 + v1->mUnk_05;
         if (v3 <= a1 && a1 <= v5 && v4 <= a2 && a2 <= v6) {

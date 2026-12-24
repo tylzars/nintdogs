@@ -134,14 +134,13 @@ void func_020fc27c(s32 a0, s32 a1, s32 a2, s32 a3) {
     }
 }
 
-// non-matching: size, frame: 4 bytes smaller (0x18c vs 0x190); 53 words differ (first +0x8)
+// non-matching: size, frame: 28 bytes larger (0x1ac vs 0x190); 82 words differ (first +0x8)
 s32 func_020fc0ec(Unk02085d14 *a0, struct Unk02006cb4 *a1, struct Unk020fbe04A a2, struct Unk020fbe04A a3, s32 a4,
                   s32 a5, s32 a6, s32 a7) {
     s32 v1;
     struct Unk020fc0ecY *v2;
     s32 v3;
     s32 v4;
-    s32 v5;
     s32 v6;
     s32 v7;
     s32 v8;
@@ -152,21 +151,16 @@ s32 func_020fc0ec(Unk02085d14 *a0, struct Unk02006cb4 *a1, struct Unk020fbe04A a
     s32 v13;
     s32 v14;
     struct Unk020fc0ecW b4;
-    s32 x1;
-    s32 x2;
 
     v1 = a5;
     v2 = GetLayoutEntry(a0, a4);
     v3 = v2->mUnk_00;
     v4 = v2->mUnk_01;
-    v5 = *(u16 *) &a2;
     if (v3 == 0) {
         v3 = 0x100;
     }
-    *(u16 *) &x1 = v5;
-    v6 = func_02085ca0(x1, v3);
-    *(u16 *) &x2 = *(u16 *) &a3;
-    v7 = func_02085c58(x2, v4, &x2);
+    v6 = func_02085ca0(*(Unk02085e80 *) &a2, v3);
+    v7 = func_02085c58(*(Unk02085e80 *) &a3, v4);
     if (v6 >= 0x100 || v7 >= 0xc0 || v6 + v3 < 0 || v7 + v4 < 0) {
         return 0;
     }

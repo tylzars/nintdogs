@@ -301,7 +301,8 @@ void func_02102a1c(s32 a0, s32 a1, s32 a2, s32 a3) {
     } while (v4 != 0xffff);
 }
 
-// non-matching: size, frame: 20 bytes larger (0x14c vs 0x138); 52 words differ (first +0x0)
+// non-matching: size, frame: 36 bytes larger (0x15c vs 0x138); 56 words differ (first +0x0); push with fp vs push
+// without fp
 s32 func_021028e4(s32 a0, s32 a1, s32 a2, s32 a3) {
     s32 v1;
     s32 v2;
@@ -311,8 +312,6 @@ s32 func_021028e4(s32 a0, s32 a1, s32 a2, s32 a3) {
     s32 v6;
     s32 v7;
     s32 v8;
-    s32 x1;
-    s32 x2;
 
     v1 = a1;
     v2 = 0;
@@ -333,10 +332,8 @@ s32 func_021028e4(s32 a0, s32 a1, s32 a2, s32 a3) {
     v4 = &v3->mUnk_08[v1];
     if (v1 < RectTableGetCount((RectTable *) v3)) {
         do {
-            *(u16 *) &x1 = v4->mUnk_00;
-            v5 = func_02085ca0(x1, v4->mUnk_04);
-            *(u16 *) &x2 = v4->mUnk_02;
-            v6 = func_02085c58(x2, v4->mUnk_05, &x2);
+            v5 = func_02085ca0(v4->mUnk_00, v4->mUnk_04);
+            v6 = func_02085c58(v4->mUnk_02, v4->mUnk_05);
             v7 = v5 + v4->mUnk_04;
             v8 = v6 + v4->mUnk_05;
             if (v5 <= a2 && a2 <= v7 && v6 <= a3 && a3 <= v8) {
@@ -352,7 +349,8 @@ s32 func_021028e4(s32 a0, s32 a1, s32 a2, s32 a3) {
     return v1;
 }
 
-// non-matching: size, frame: 32 bytes larger (0x148 vs 0x128); 53 words differ (first +0x0)
+// non-matching: size, frame: 48 bytes larger (0x158 vs 0x128); 57 words differ (first +0x0); push with fp vs push
+// without fp
 s32 func_021027bc(s32 a0, s32 a1, s32 a2) {
     s32 v1;
     s32 v2;
@@ -362,8 +360,6 @@ s32 func_021027bc(s32 a0, s32 a1, s32 a2) {
     s32 v6;
     s32 v7;
     s32 v8;
-    s32 x1;
-    s32 x2;
 
     v1 = 0;
     switch (a0) {
@@ -382,10 +378,8 @@ s32 func_021027bc(s32 a0, s32 a1, s32 a2) {
         v4 = &v3->mUnk_08;
         if (RectTableGetCount((RectTable *) v3) > 0) {
             do {
-                *(u16 *) &x1 = v4->mUnk_00;
-                v5 = func_02085ca0(x1, v4->mUnk_04);
-                *(u16 *) &x2 = v4->mUnk_02;
-                v6 = func_02085c58(x2, v4->mUnk_05, &x2);
+                v5 = func_02085ca0(v4->mUnk_00, v4->mUnk_04);
+                v6 = func_02085c58(v4->mUnk_02, v4->mUnk_05);
                 v7 = v5 + v4->mUnk_04;
                 v8 = v6 + v4->mUnk_05;
                 if (v5 <= a1 && a1 <= v7 && v6 <= a2 && a2 <= v8) {

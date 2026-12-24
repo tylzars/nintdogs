@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "code_02085d14.h"
+#include "code_02085e80.h"
 
 struct Unk020edc34;
 struct Unk020fbde0;
@@ -67,8 +68,8 @@ struct Unk021027bcW {
 };
 
 struct Unk021027bcZ {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
+    /* 0 */ Unk02085e80 mUnk_00;
+    /* 2 */ Unk02085e80 mUnk_02;
     /* 4 */ u8 mUnk_04;
     /* 5 */ u8 mUnk_05;
 };
@@ -92,8 +93,8 @@ struct Unk021028e4W {
 };
 
 struct Unk021028e4Z {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
+    /* 0 */ Unk02085e80 mUnk_00;
+    /* 2 */ Unk02085e80 mUnk_02;
     /* 4 */ u8 mUnk_04;
     /* 5 */ u8 mUnk_05;
 };
