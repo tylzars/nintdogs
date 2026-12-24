@@ -39,20 +39,6 @@
 #include "code_0209ea14.h"
 #include "code_0209f674.h"
 
-u8 data_0213dfe4[20] = "/recycle_group.bnbl";
-u8 data_0213dff8[20] = "/recycle_group.bncl";
-u8 data_0213e00c[20] = "/recycle_group.bnll";
-u8 data_0213e020[28] = "/item_group_obj.nce.bncd";
-u8 data_0213e03c[24] = "/item_group_obj.NCLR";
-u8 data_0213e054[24] = "/recycle_group_bg.NCLR";
-u8 data_0213e06c[24] = "/recycle_group_bg.NCGR";
-
-u8 data_0213e088[20] = "/recycle_group.NSCR";
-u8 data_0213e09c[24] = "/ht_shopUp_bg_02.NCLR";
-u8 data_0213e0b4[24] = "/ht_shopUp_bg_02.NCGR";
-u8 data_0213e0cc[24] = "/ht_shopUp_bg_02.NSCR";
-u8 data_0213e0e4[24] = "/ht_shopUp_bg_02.NSCR";
-
 void func_0209f9c0(struct Unk0209f9c0Z *a0) {
     s32 v7;
     s32 v16;
@@ -73,21 +59,23 @@ void func_0209f9c0(struct Unk0209f9c0Z *a0) {
 
     v1 = &a0->mUnk_1cdc;
     func_020ff1b4(0x22);
-    v2 = func_020ff0dc(0x22, data_0213dfe4);
-    v3 = func_020ff0dc(0x22, data_0213dff8);
-    v4 = func_020ff0dc(0x22, data_0213e00c);
-    v5 = func_020ff0dc(0x22, data_0213e020);
-    v6 = func_020ff0dc(0x22, data_0213e03c);
+    v2 = func_020ff0dc(0x22, (u8 *) "/recycle_group.bnbl");
+    v3 = func_020ff0dc(0x22, (u8 *) "/recycle_group.bncl");
+    v4 = func_020ff0dc(0x22, (u8 *) "/recycle_group.bnll");
+    v5 = func_020ff0dc(0x22, (u8 *) "/item_group_obj.nce.bncd");
+    v6 = func_020ff0dc(0x22, (u8 *) "/item_group_obj.NCLR");
     func_0210350c(2, v2);
     func_02103540(2, v3);
     func_021034d8(2, v4);
     func_0210334c(2, v5);
     func_021032f0(2, v6);
-    func_020ed458(0x22, data_0213e054, data_0213e06c, (u8 *) "", data_0213e088);
+    func_020ed458(0x22, (u8 *) "/recycle_group_bg.NCLR", (u8 *) "/recycle_group_bg.NCGR", (u8 *) "",
+                  (u8 *) "/recycle_group.NSCR");
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_838 = 5;
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 1;
     func_020ff1b4(0x33);
-    func_020ed370(0x33, data_0213e09c, data_0213e0b4, data_0213e0cc, data_0213e0e4);
+    func_020ed370(0x33, (u8 *) "/ht_shopUp_bg_02.NCLR", (u8 *) "/ht_shopUp_bg_02.NCGR", (u8 *) "/ht_shopUp_bg_02.NSCR",
+                  (u8 *) "/ht_shopUp_bg_02.NSCR");
     func_020ed59c(2, 0, 3);
     func_020f2774();
     v7 = 0;

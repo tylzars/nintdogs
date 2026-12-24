@@ -53,9 +53,64 @@
 #include "fixed_vector_operations.h"
 #include "code_020682a4.h"
 
+const u8 data_0212bf7c[16] = "joint01";
+const u8 data_0212bf8c[16] = "joint02";
+const u8 data_0212bf9c[16] = "joint04";
+const u8 data_0212bfac[16] = "joint05";
+const u8 data_0212bf6c[16] = "joint03";
+s32 data_0213e9d4 = 0x42;
+s32 data_0213eaa4 = 0x614;
+s32 data_0213ea2c = 0x40000;
+s32 data_0213ea9c = -119;
+s32 data_0213ea98 = -41;
+s32 data_0213ea94 = -115;
+s32 data_0213ea90 = 0x333;
+s32 data_0213ea8c = 0xe66;
+s32 data_0213ea88 = 0x4cd;
+s32 data_0213ea84 = 0xccd;
+s32 data_0213ea80 = 0x19a;
+s32 data_0213ea7c = 0x81;
+s32 data_0213ea78 = 0x7b;
+s32 data_0213ea74 = 0xb33;
+s32 data_0213ea14 = 0xccd;
+s32 data_0213ea6c = 0x666;
+s32 data_0213ea68 = 0x29;
+s32 data_0213ea64 = 8;
+s32 data_0213ea60 = 0x333;
+s32 data_0213ea5c = 0x75c;
+s32 data_0213ea58 = 0x333;
+s32 data_0213ea54 = 0x333;
+s32 data_0213ea50 = 0x4cd;
+s32 data_0213ea4c = 0x333;
+s32 data_0213ea48 = 0x733;
+s32 data_0213ea44 = 0x41000;
 s32 data_0213ea40 = 0x28000;
 s32 data_0213ea3c = 0xb33;
-s32 data_0213ea44 = 0x41000;
+s32 data_0213ea38 = 0x1800;
+s32 data_0213e9f8 = 0x19a;
+s32 data_0213ea34 = 0x52;
+s32 data_0213eaa0 = -410;
+s32 data_0213e9f0 = 0xccd;
+s32 data_0213ea28 = 0x2cd;
+s32 data_0213ea24 = 0xfd7;
+s32 data_0213ea20 = 0xf1f;
+s32 data_0213ea1c = 0xe66;
+s32 data_0213ea18 = 0xf85;
+s32 data_0213e9e4 = 0x21;
+s32 data_0213ea10 = 0x466;
+s32 data_0213ea0c = 0x333;
+s32 data_0213ea08 = 0x59a;
+s32 data_0213ea04 = 0x400;
+s32 data_0213ea00 = 0x7ae;
+s32 data_0213e9fc = 0xcd;
+s32 data_0213e9f4 = 0x19a;
+s32 data_0213ea70 = 0xe66;
+s32 data_0213ea30 = 0x29;
+s32 data_0213e9ec = 0x10;
+s32 data_0213e9e8 = 0x21;
+s32 data_0213e9d8 = 0xfd7;
+s32 data_0213e9e0 = 0x333;
+s32 data_0213e9dc = 0x4cd;
 
 void func_020ae5b4(struct Unk020aef68 *a0) {
     struct Unk020aef68B *v1;
@@ -325,27 +380,6 @@ s32 func_020ae108(s32 a0) {
                   12) -
            data_0213ea3c;
 }
-
-struct Unk0213eac0 data_0213eac0[15] = {
-    {0x19a, 0x59a, 0x1000, 0x1000}, {0x19a, 0x59a, 0x1000, 0x1000}, {0x19a, 0x59a, 0x1000, 0x1000},
-    {0x19a, 0x59a, 0x1000, 0x1000}, {0x19a, 0x59a, 0x1000, 0x1000}, {0x19a, 0x59a, 0x1000, 0x1000},
-    {0x19a, 0x59a, 0x1000, 0x1000}, {0x19a, 0x59a, 0x1000, 0x1000}, {0x19a, 0x59a, 0x1000, 0x1000},
-    {0x19a, 0x852, 0x1800, 0x1800}, {0x19a, 0x59a, 0x1000, 0x1000}, {0x19a, 0x59a, 0x1000, 0x1000},
-    {0x19a, 0x59a, 0x1000, 0x1000}, {0x19a, 0x59a, 0x1000, 0x1000}, {0x19a, 0x852, 0x1800, 0x1800},
-};
-
-s32 data_0213ea00 = 0x7ae;
-s32 data_0213ea04 = 0x400;
-s32 data_0213ea08 = 0x59a;
-s32 data_0213ea0c = 0x333;
-s32 data_0213ea10 = 0x466;
-s32 data_0213ea18 = 0xf85;
-s32 data_0213ea1c = 0xe66;
-s32 data_0213ea20 = 0xf1f;
-s32 data_0213ea24 = 0xfd7;
-s32 data_0213ea28 = 0x2cd;
-s32 data_0213ea6c = 0x666;
-s32 data_0213eaa4 = 0x614;
 
 void func_020adef0(struct Unk020adef0 *a0, struct Unk020adef0B *a1, struct Unk020adef0C *a2, s32 a3, s32 a4) {
     s32 v1;
@@ -733,22 +767,10 @@ void func_020ad4c8(struct Unk020ad4c8 *a0) {
     }
 }
 
-s32 data_0213ea30 = 0x29;
-s32 data_0213ea34 = 0x52;
-s32 data_0213ea64 = 8;
-s32 data_0213ea68 = 0x29;
-s32 data_0213ea70 = 0xe66;
-s32 data_0213ea78 = 0x7b;
-s32 data_0213ea7c = 0x81;
-s32 data_0213ea80 = 0x19a;
-s32 data_0213ea84 = 0xccd;
-s32 data_0213ea88 = 0x4cd;
-s16 data_02155604;
-s16 data_02155608;
+s16 data_02155600;
 s32 data_02155614;
+s32 data_0215560c;
 s32 data_02155618;
-
-s32 data_0213eaa0 = -410;
 
 static inline s32 func_020acf4c_inline(s32 a0, s32 a1) {
     return a0 > a1 ? a1 : a0;
@@ -1172,23 +1194,8 @@ void func_020ac754(struct Unk021249c8 *a0, s32 a1) {
     }
 }
 
-s32 data_0213ea14 = 0xccd;
-s32 data_0213ea38 = 0x1800;
-s32 data_0213ea48 = 0x733;
-s32 data_0213ea4c = 0x333;
-s32 data_0213ea50 = 0x4cd;
-s32 data_0213ea54 = 0x333;
-s32 data_0213ea58 = 0x333;
-s32 data_0213ea5c = 0x75c;
-s32 data_0213ea60 = 0x333;
-s32 data_0213ea74 = 0xb33;
-s32 data_0213ea8c = 0xe66;
-s32 data_0213ea90 = 0x333;
-s32 data_0213ea94 = -115;
-s32 data_0213ea98 = -41;
-s32 data_0213ea9c = -119;
-s32 data_0215560c;
 s32 data_02155610;
+s16 data_02155608;
 
 static inline s32 func_020ac014_inline(s32 a0, s32 a1) {
     return (s32) (((s64) a0 * a1 + 0x800) >> 12);
@@ -1400,8 +1407,7 @@ s32 func_020ac014(struct Unk020abcfc *a0) {
     return func_020afbc4((struct Unk021249c8 *) a0);
 }
 
-s32 data_0213ea2c = 0x40000;
-s16 data_02155600;
+s16 data_02155604;
 
 void func_020abf28(struct Unk020abcfc *a0) {
     void *v1;
@@ -1486,6 +1492,14 @@ void func_020abcfc(struct Unk020abcfc *a0) {
             return;
     }
 }
+
+struct Unk0213eac0 data_0213eac0[15] = {
+    {0x19a, 0x59a, 0x1000, 0x1000}, {0x19a, 0x59a, 0x1000, 0x1000}, {0x19a, 0x59a, 0x1000, 0x1000},
+    {0x19a, 0x59a, 0x1000, 0x1000}, {0x19a, 0x59a, 0x1000, 0x1000}, {0x19a, 0x59a, 0x1000, 0x1000},
+    {0x19a, 0x59a, 0x1000, 0x1000}, {0x19a, 0x59a, 0x1000, 0x1000}, {0x19a, 0x59a, 0x1000, 0x1000},
+    {0x19a, 0x852, 0x1800, 0x1800}, {0x19a, 0x59a, 0x1000, 0x1000}, {0x19a, 0x59a, 0x1000, 0x1000},
+    {0x19a, 0x59a, 0x1000, 0x1000}, {0x19a, 0x59a, 0x1000, 0x1000}, {0x19a, 0x852, 0x1800, 0x1800},
+};
 
 s32 func_020abcf0(s32 a0, s32 a1) {
     return (a1 + 2) & 0xff;
@@ -1776,17 +1790,6 @@ void func_020ab418(struct Unk020ab418 *a0) {
     }
     func_020ab454(a0);
 }
-
-const u8 data_0212bf6c[16] = "joint03";
-const u8 data_0212bf7c[16] = "joint01";
-const u8 data_0212bf8c[16] = "joint02";
-const u8 data_0212bf9c[16] = "joint04";
-const u8 data_0212bfac[16] = "joint05";
-s32 data_0213e9d4 = 0x42;
-s32 data_0213e9d8 = 0xfd7;
-s32 data_0213e9f0 = 0xccd;
-s32 data_0213e9f8 = 0x19a;
-s32 data_0213e9fc = 0xcd;
 
 void func_020ab3d4(struct Unk020ab3d4 *a0, Vec3 *a1) {
     struct Unk020ab3d4B *v1;
@@ -2169,13 +2172,6 @@ void func_020ab154(s32 a0, MtxFx43 *a1) {
         a1->mRows[3].z = v8;
     }
 }
-
-s32 data_0213e9ec = 0x10;
-s32 data_0213e9e8 = 0x21;
-s32 data_0213e9e4 = 0x21;
-s32 data_0213e9e0 = 0x333;
-s32 data_0213e9dc = 0x4cd;
-s32 data_0213e9f4 = 0x19a;
 
 void func_020aa550(struct Unk021249c8 *a0) {
     struct Unk020bcfb0 *v1;

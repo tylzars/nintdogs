@@ -57,11 +57,6 @@ struct Unk02156ec0 {
     /* 130 */ s16 mUnk_130;
 };
 
-extern u8 data_02140b64[];
-extern u8 data_02140b6c[];
-extern u8 data_02140b78[];
-extern u8 data_02140b84[];
-extern u8 data_02140b90[];
 extern u8 data_021557a0[];
 extern u16 data_02156ea0;
 extern u16 data_02156ea4;

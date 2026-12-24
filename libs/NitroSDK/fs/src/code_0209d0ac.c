@@ -56,14 +56,11 @@
 #include "main/code_021024a8.h"
 #include "registers.h"
 
-const struct Unk0209e17cC data_0212bf00 = {(u8 *) "/ht_shopUp_bg_00.NCLR", (u8 *) "/ht_shopUp_bg_00.NCGR",
-                                           (u8 *) "/ht_shopUp_bg_00.NSCR"};
-const struct Unk0209e17cC data_0212bf0c = {(u8 *) "/ht_shopUp_bg_02.NCLR", (u8 *) "/ht_shopUp_bg_02.NCGR",
-                                           (u8 *) "/ht_shopUp_bg_02.NSCR"};
-const struct Unk0209e17cC data_0212bf18 = {(u8 *) "/ht_shopUp_bg_03.NCLR", (u8 *) "/ht_shopUp_bg_03.NCGR",
-                                           (u8 *) "/ht_shopUp_bg_03.NSCR"};
-const struct Unk0209e17cC data_0212bf24 = {(u8 *) "/ht_shopUp_bg_05.NCLR", (u8 *) "/ht_shopUp_bg_05.NCGR",
-                                           (u8 *) "/ht_shopUp_bg_05.NSCR"};
+const struct Unk0209e17cC data_0212bf00[4] = {
+    {(u8 *) "/ht_shopUp_bg_00.NCLR", (u8 *) "/ht_shopUp_bg_00.NCGR", (u8 *) "/ht_shopUp_bg_00.NSCR"},
+    {(u8 *) "/ht_shopUp_bg_02.NCLR", (u8 *) "/ht_shopUp_bg_02.NCGR", (u8 *) "/ht_shopUp_bg_02.NSCR"},
+    {(u8 *) "/ht_shopUp_bg_03.NCLR", (u8 *) "/ht_shopUp_bg_03.NCGR", (u8 *) "/ht_shopUp_bg_03.NSCR"},
+    {(u8 *) "/ht_shopUp_bg_05.NCLR", (u8 *) "/ht_shopUp_bg_05.NCGR", (u8 *) "/ht_shopUp_bg_05.NSCR"}};
 const struct Unk0209e17cB data_0212bf30[5] = {
     {(u8 *) "/ht_shop_obj_00.NCLR", (u8 *) "/ht_shop_bg_00.NCLR", (u8 *) "/ht_shop_bg_00.NCGR"},
     {(u8 *) "/ht_shop_obj_00.NCLR", (u8 *) "/ht_shop_bg_05.NCLR", (u8 *) "/ht_shop_bg_05.NCGR"},
@@ -242,18 +239,18 @@ void func_0209e17c(struct Unk0209ff1cX *a0) {
         switch (v16) {
             case 0:
                 v17 = 0x2f;
-                v18 = &data_0212bf00;
+                v18 = &data_0212bf00[0];
                 break;
             case 2:
                 v17 = 0x33;
-                v18 = &data_0212bf0c;
+                v18 = &data_0212bf00[1];
                 break;
             case 3:
                 v17 = 0x35;
-                v18 = &data_0212bf18;
+                v18 = &data_0212bf00[2];
                 break;
             case 1:
-                v18 = &data_0212bf24;
+                v18 = &data_0212bf00[3];
                 v17 = 0x31;
                 break;
         }
@@ -560,8 +557,6 @@ void func_0209dc90(struct Unk0209dc90W *a0) {
     }
 }
 
-u8 data_0213ddc0[20] = "/ht_shop_bg_00.NSCR";
-
 void func_0209dc18(struct Unk0209ff1cX *a0) {
     s32 v1;
     s32 v2;
@@ -638,7 +633,7 @@ void func_0209da90(void) {
 void func_0209da34(struct Unk0209da34Z *a0) {
     s32 v1;
 
-    func_020ed2fc(a0->mUnk_934, data_0213ddc0, 2);
+    func_020ed2fc(a0->mUnk_934, (u8 *) "/ht_shop_bg_00.NSCR", 2);
     func_020d2c38();
     v1 = data_02159eb4->mUnk_b4;
     if (v1 != 0x19 && v1 != 0x1b) {

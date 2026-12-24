@@ -13,11 +13,6 @@
 #include "hash_digest_and_scan_match.h"
 #include "wireless_link_level_and_channels.h"
 
-u8 data_02140b64[8] = "WM_End";
-u8 data_02140b6c[12] = "WM_PowerOff";
-u8 data_02140b78[12] = "WM_PowerOn";
-u8 data_02140b84[12] = "WM_Disable";
-u8 data_02140b90[12] = "WM_Enable";
 u8 data_021557a0[5888];
 
 void func_020c0898(void) {}
@@ -114,7 +109,7 @@ s32 func_020c05c8(u8 *a0, s32 (*a1)(), void (*a2)(), u16 *a3) {
 }
 
 s32 func_020c05a4(void (*a0)(), void *a1) {
-    return func_020c05c8(data_02140b90, WM_Enable, a0, a1);
+    return func_020c05c8((u8 *) "WM_Enable", WM_Enable, a0, a1);
 }
 
 s32 func_020c056c(struct Unk020c056c *a0) {
@@ -127,7 +122,7 @@ s32 func_020c056c(struct Unk020c056c *a0) {
 }
 
 void func_020c0548(void (*a0)(), void *a1) {
-    func_020c05c8(data_02140b84, WM_Disable, a0, a1);
+    func_020c05c8((u8 *) "WM_Disable", WM_Disable, a0, a1);
 }
 
 s32 func_020c0514(struct Unk020c0514 *a0) {
@@ -140,7 +135,7 @@ s32 func_020c0514(struct Unk020c0514 *a0) {
 }
 
 s32 func_020c04f0(void (*a0)(), void *a1) {
-    return func_020c05c8(data_02140b78, WM_PowerOn, a0, a1);
+    return func_020c05c8((u8 *) "WM_PowerOn", WM_PowerOn, a0, a1);
 }
 
 static inline void func_020c046c_inline2(s32 a0, s32 a1) {
@@ -176,7 +171,7 @@ s32 func_020c046c(struct Unk020c046c *a0) {
 }
 
 void func_020c0448(void (*a0)(), void *a1) {
-    func_020c05c8(data_02140b6c, WM_PowerOff, a0, a1);
+    func_020c05c8((u8 *) "WM_PowerOff", WM_PowerOff, a0, a1);
 }
 
 s32 func_020c0410(struct Unk020c0410 *a0) {
@@ -227,7 +222,7 @@ s32 func_020c02d0(struct Unk020c02d0 *a0) {
 }
 
 s32 func_020c02ac(void (*a0)(), void *a1) {
-    return func_020c05c8(data_02140b64, WM_End, a0, a1);
+    return func_020c05c8((u8 *) "WM_End", WM_End, a0, a1);
 }
 
 s32 func_020c0278(struct Unk020c0278 *a0) {

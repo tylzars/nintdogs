@@ -30,6 +30,10 @@
 #include "code_02093754.h"
 #include "code_0207d6f4.h"
 
+#pragma explicit_zero_data on
+s32 data_027c07e0[32] = {0};
+#pragma explicit_zero_data off
+
 s32 data_0213d1a4 = 3;
 u8 data_0213d1a0 = 1;
 s32 data_02154628;

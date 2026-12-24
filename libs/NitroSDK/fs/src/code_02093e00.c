@@ -357,5 +357,5 @@ s32 data_027c00dc[65] = {0};
 s32 data_027c01e0[128] = {0};
 s32 data_027c03e0[128] = {0};
 s32 data_027c05e0[128] = {0};
-s32 data_027c07e0[32] = {0};
+
 #pragma explicit_zero_data reset

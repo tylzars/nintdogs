@@ -30,8 +30,6 @@
 
 const u8 data_0212bae4[8] = {0x53, 0x54, 0x57, 0x58, 0x55, 0x56, 0x55, 0x55};
 char *data_0213cf14[5] = {"musicbox_dog", "musicbox_mario", "musicbox_puppy", "musicbox_grain_rec", "musicbox_dummy"};
-u8 data_0213cf28[16] = "/Audio/%s.mbox";
-u8 data_0213cf38[16] = "/Audio/%s.mbox";
 
 const struct Unk0212baec data_0212baec[8] = {
     {{0x70, 0x70, 0x71, 0x71}}, {{0x72, 0x72, 0x73, 0x73}}, {{0x7a, 0x7a, 0x7b, 0x7b}}, {{0x76, 0x76, 0x77, 0x77}},
@@ -292,7 +290,7 @@ void func_02091aa8(struct Unk02091784 *a0, s32 a1) {
 
     v1 = &data_02154578;
     InitFile(&b0);
-    func_0205ece8(b68, 0x80, data_0213cf38, data_0213cf14[a1]);
+    func_0205ece8(b68, 0x80, "/Audio/%s.mbox", data_0213cf14[a1]);
     if (FS_OpenFile(&b0, b68) == 0) {
         return;
     }
@@ -444,7 +442,7 @@ s32 func_02091694(s32 a0) {
     u8 b68[0x80];
 
     InitFile(&b0);
-    func_0205ece8(b68, 0x80, data_0213cf28, data_0213cf14[a0]);
+    func_0205ece8(b68, 0x80, "/Audio/%s.mbox", data_0213cf14[a0]);
     return FS_OpenFile(&b0, b68) != 0 ? b0.mProp.w.mUnk_08 - b0.mProp.w.mUnk_04 : 0;
 }
 

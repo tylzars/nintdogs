@@ -46,8 +46,6 @@ extern const struct Unk0212baec data_0212bb8c[];
 extern const struct Unk0212baec data_0212bc0c[];
 extern const struct Unk0212baec data_0212bc8c[];
 extern char *data_0213cf14[];
-extern u8 data_0213cf28[];
-extern u8 data_0213cf38[];
 extern struct Unk02154578 data_02154578;
 extern struct Unk02091f0cZ data_021545bc;
 
