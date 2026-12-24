@@ -4,7 +4,7 @@
 #include "code_0200658c.h"
 #include "linked_list_add_remove_and_walk.h"
 
-u32 func_0207dc90(NNSFndHeapHandle a0, void *a1, u32 a2) {
+u32 ResizeFrameHeapHeadBlock(NNSFndHeapHandle a0, void *a1, u32 a2) {
     NNSiFndFrmHeapHead *v0;
     u32 v1;
     u8 *v2;

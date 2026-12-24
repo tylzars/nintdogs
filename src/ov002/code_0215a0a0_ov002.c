@@ -37,17 +37,17 @@ s32 func_ov002_0215a5ac(void *a0) {
     NNSG2dBinaryFileHeader *v6;
 
     v1 = func_020c78f4(a0, "ogW", "/2D/warning.narc");
-    v2 = func_0207e0d0("ogW:warning_title.NCLR");
-    v3 = func_0207e0d0("ogW:warning_title_bg.NCGR");
-    v6 = func_0207e0d0("ogW:warning_title_bg.NSCR");
+    v2 = ArchiveFileGetAddress("ogW:warning_title.NCLR");
+    v3 = ArchiveFileGetAddress("ogW:warning_title_bg.NCGR");
+    v6 = ArchiveFileGetAddress("ogW:warning_title_bg.NSCR");
     func_ov002_0215a5ac_inline(&data_ov002_0215a8e0->mUnk_0c, v2, v3, v6);
-    v2 = func_0207e0d0("ogW:warning.NCLR");
-    v3 = func_0207e0d0("ogW:warning_bg.NCGR");
-    v6 = func_0207e0d0("ogW:warning.NSCR");
+    v2 = ArchiveFileGetAddress("ogW:warning.NCLR");
+    v3 = ArchiveFileGetAddress("ogW:warning_bg.NCGR");
+    v6 = ArchiveFileGetAddress("ogW:warning.NSCR");
     func_ov002_0215a5ac_inline(&data_ov002_0215a8e0->mUnk_18, v2, v3, v6);
-    v2 = func_0207e0d0("ogW:rating.NCLR");
-    v3 = func_0207e0d0("ogW:rating.NCGR");
-    v6 = func_0207e0d0("ogW:rating.NSCR");
+    v2 = ArchiveFileGetAddress("ogW:rating.NCLR");
+    v3 = ArchiveFileGetAddress("ogW:rating.NCGR");
+    v6 = ArchiveFileGetAddress("ogW:rating.NSCR");
     func_ov002_0215a5ac_inline(&data_ov002_0215a8e0->mUnk_24, v2, v3, v6);
     ArchiveUnload(v1);
     NNS_GfdRegisterNewVramTransferTask(0xf, 0, data_ov002_0215a8e0->mUnk_0c.mUnk_00, 0x200);

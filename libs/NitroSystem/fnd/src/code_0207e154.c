@@ -7,7 +7,7 @@
 #include "code_02087708.h"
 #include "linked_list_add_remove_and_walk.h"
 
-s32 func_0207e154(void *a0, char *a1, NNSiFndArchiveHeader *a2) {
+s32 ArchiveLoadFromMemory(void *archive, char *name, NNSiFndArchiveHeader *header) {
     struct Unk0207e154Y *v1;
     struct Unk0207e154Y *v2;
     struct Unk0207e154Y *v3;
@@ -20,12 +20,12 @@ s32 func_0207e154(void *a0, char *a1, NNSiFndArchiveHeader *a2) {
     v1 = 0;
     v2 = 0;
     v3 = 0;
-    if (ArchiveHeaderMatches(a2) == 0) {
+    if (ArchiveHeaderMatches(header) == 0) {
         return (s32) v1;
     }
     v5 = 0;
-    v6 = OFFSET_PTR(struct Unk0207e154Y, a2, a2->mHeaderSize);
-    if ((s32) a2->mDataBlocks > 0) {
+    v6 = OFFSET_PTR(struct Unk0207e154Y, header, header->mHeaderSize);
+    if ((s32) header->mDataBlocks > 0) {
         do {
             v7 = v6->mUnk_00;
             switch (v7) {
@@ -45,15 +45,15 @@ s32 func_0207e154(void *a0, char *a1, NNSiFndArchiveHeader *a2) {
             }
             v5++;
             v6 = OFFSET_PTR(struct Unk0207e154Y, v6, v6->mUnk_04);
-        } while (v5 < a2->mDataBlocks);
+        } while (v5 < header->mDataBlocks);
     }
-    v9 = a0;
+    v9 = archive;
     InitArchive(&v9->mUnk_00);
-    v9->mUnk_50 = a2;
+    v9->mUnk_50 = header;
     v9->mUnk_54 = v1;
     v8 = (u8 *) (v3 + 1);
     v9->mUnk_58 = v8;
-    if (RegisterArchiveName(&v9->mUnk_00, a1, func_02062294(a1)) == 0) {
+    if (RegisterArchiveName(&v9->mUnk_00, name, func_02062294(name)) == 0) {
         return 0;
     }
     if (LoadArchive(&v9->mUnk_00, v8, (u8 *) v1 + 0xc - v8, v1->mUnk_04 - 0xc, (u8 *) (v2 + 1) - v8, v2->mUnk_04 - 8, 0,

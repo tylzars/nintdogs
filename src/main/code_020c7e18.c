@@ -215,16 +215,16 @@ s32 func_020c7e18(struct Unk020c7c48W *a0) {
     }
     v2 = (NNSiFndArchiveHeader *) ((u8 *) a0->mUnk_84 + 0x60);
     FS_CloseFile(&a0->mUnk_04);
-    func_0207e154(a0->mUnk_84, data_0214101c, v2);
+    ArchiveLoadFromMemory(a0->mUnk_84, data_0214101c, v2);
     func_020c729c(b4, 0x10, a0->mUnk_7a, a0->mUnk_7c);
     func_0205ece8(b20, 0x40, "%s:%s.nsbmd", data_0214101c, b4);
-    func_020ca1f8(&a0->mUnk_98, func_0207e0d0(b20));
+    func_020ca1f8(&a0->mUnk_98, ArchiveFileGetAddress(b20));
     func_0205ece8(b20, 0x40, "%s:%s.bncl", data_0214101c, b4);
-    a0->mUnk_88 = func_0207e0d0(b20);
+    a0->mUnk_88 = ArchiveFileGetAddress(b20);
     func_0205ece8(b20, 0x40, "%s:%s.nce.bncd", data_0214101c, b4);
-    a0->mUnk_8c = func_0207e0d0(b20);
+    a0->mUnk_8c = ArchiveFileGetAddress(b20);
     func_0205ece8(b20, 0x40, "%s:%s.NCLR", data_0214101c, b4);
-    a0->mUnk_90 = func_02006b68(func_0207e0d0(b20));
+    a0->mUnk_90 = func_02006b68(ArchiveFileGetAddress(b20));
     ArchiveUnload(a0->mUnk_84);
     a0->mUnk_84 = 0;
     a0->mUnk_b4 = 0;

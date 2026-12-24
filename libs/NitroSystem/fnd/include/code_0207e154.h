@@ -16,4 +16,4 @@ struct Unk0207e154Z {
     /* 58 */ u8 *mUnk_58;
 };
 
-s32 func_0207e154(void *a0, char *a1, NNSiFndArchiveHeader *a2);
+s32 ArchiveLoadFromMemory(void *archive, char *name, NNSiFndArchiveHeader *header);

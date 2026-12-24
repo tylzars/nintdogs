@@ -5,4 +5,4 @@
 
 extern NNSFndList gHeapList;
 
-void *func_0207d24c(const void *a0);
+void *NNS_FndFindContainHeap(const void *memBlock);

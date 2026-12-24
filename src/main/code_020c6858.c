@@ -129,7 +129,7 @@ void func_020c77e0(void *a0, s32 a1) {
         v6 = (s32) func_02003850(a0, ((v5 + 0xf) & ~0xf) + 0x60, 0x10);
         if (v6 != 0) {
             v7 = (NNSiFndArchiveHeader *) (v6 + 0x60);
-            if (v5 == func_02087e70(&b68, v7, v5) && func_0207e154((void *) v6, v3, v7) != 0) {
+            if (v5 == func_02087e70(&b68, v7, v5) && ArchiveLoadFromMemory((void *) v6, v3, v7) != 0) {
                 v4 = v6;
             }
         }
@@ -142,7 +142,7 @@ void *func_020c7790(char *a0) {
     char b4[64];
 
     func_0205ece8(b4, 0x40, "%s:%s", data_02140d40[data_02158ac8.mUnk_00->mUnk_08], a0);
-    return func_0207e0d0(b4);
+    return ArchiveFileGetAddress(b4);
 }
 
 struct Unk02140fe8 *func_020c7740(void) {
@@ -446,7 +446,7 @@ void func_020c6edc(s32 *a0) {
         v3 = (s32) func_02003850(a0, ((v2 + 0xf) & ~0xf) + 0x60, 0x10);
         if (v3 != 0) {
             v4 = (NNSiFndArchiveHeader *) (v3 + 0x60);
-            if (v2 == func_02087e70(&b0, v4, v2) && func_0207e154((void *) v3, (char *) v6, v4) != 0) {
+            if (v2 == func_02087e70(&b0, v4, v2) && ArchiveLoadFromMemory((void *) v3, (char *) v6, v4) != 0) {
                 v1 = v3;
             }
         }
@@ -459,7 +459,7 @@ void *func_020c6ea0(char *a0) {
     char b0[68];
 
     func_0205ece8(b0, 0x40, "DKP:%s", a0);
-    return GetFileEntryByIndex(func_0207e0d0(b0), 0);
+    return GetFileEntryByIndex(ArchiveFileGetAddress(b0), 0);
 }
 
 struct Unk02140fe8 *func_020c6e68(void) {
@@ -530,18 +530,18 @@ s32 func_020c6c18(NNSFndHeapHandle a0, s32 a1, struct Unk02123cfc_108 *a2) {
         v5 = func_02003850(a0, ((v4 + 0xf) & ~0xf) + 0x60, 0x10);
         if (v5 != 0) {
             v6 = (NNSiFndArchiveHeader *) (v5 + 0x60);
-            if (v4 == func_02087e70(&b68, v6, v4) && func_0207e154(v5, v2, v6) != 0) {
+            if (v4 == func_02087e70(&b68, v6, v4) && ArchiveLoadFromMemory(v5, v2, v6) != 0) {
                 v3 = (FSArchive *) v5;
             }
         }
         FS_CloseFile(&b68);
     }
     func_0205ece8(b4, 0x40, "%s:%s.bncl", v2, v1);
-    a2->mUnk_00 = func_0207e0d0(b4);
+    a2->mUnk_00 = ArchiveFileGetAddress(b4);
     func_0205ece8(b4, 0x40, "%s:fs_%s.nce.bncd", v2, v1);
-    a2->mUnk_04 = func_0207e0d0(b4);
+    a2->mUnk_04 = ArchiveFileGetAddress(b4);
     func_0205ece8(b4, 0x40, "%s:fs_%s.NCLR", v2, v1);
-    a2->mUnk_08 = func_02006b68(func_0207e0d0(b4));
+    a2->mUnk_08 = func_02006b68(ArchiveFileGetAddress(b4));
     return ArchiveUnload(v3);
 }
 
@@ -569,18 +569,18 @@ void func_020c6a7c(NNSFndHeapHandle a0, s32 a1, s32 a2, struct Unk02123cfc_108 *
         v4 = func_02003850(a0, ((v3 + 0xf) & ~0xf) + 0x60, 0x10);
         if (v4 != 0) {
             v5 = (NNSiFndArchiveHeader *) (v4 + 0x60);
-            if (v3 == func_02087e70(&b76.mUnk_00, v5, v3) && func_0207e154(v4, v1, v5) != 0) {
+            if (v3 == func_02087e70(&b76.mUnk_00, v5, v3) && ArchiveLoadFromMemory(v4, v1, v5) != 0) {
                 v2 = (FSArchive *) v4;
             }
         }
         FS_CloseFile(&b76.mUnk_00);
     }
     func_0205ece8(b10, 0x40, "%s:%s.bncl", v1, b4);
-    a3->mUnk_00 = func_0207e0d0(b10);
+    a3->mUnk_00 = ArchiveFileGetAddress(b10);
     func_0205ece8(b10, 0x40, "%s:%s.nce.bncd", v1, b4);
-    a3->mUnk_04 = func_0207e0d0(b10);
+    a3->mUnk_04 = ArchiveFileGetAddress(b10);
     func_0205ece8(b10, 0x40, "%s:%s.NCLR", v1, b4);
-    a3->mUnk_08 = func_02006b68(func_0207e0d0(b10));
+    a3->mUnk_08 = func_02006b68(ArchiveFileGetAddress(b10));
     ArchiveUnload(v2);
 }
 

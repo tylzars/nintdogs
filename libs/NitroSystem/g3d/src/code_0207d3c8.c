@@ -3,7 +3,7 @@
 #include "code_02005e68.h"
 #include "code_020033f8.h"
 
-void func_0207d3c8(struct Unk02003798 *a0, s32 (*a1)(), struct Unk02003798Z *a2) {
+void NNS_FndVisitAllocatedForExpHeap(struct Unk02003798 *a0, s32 (*a1)(), struct Unk02003798Z *a2) {
     struct Unk0207d3c8 *v1;
     struct Unk0207d3c8 *v2;
 

@@ -17,7 +17,7 @@ u32 SND_GetNextInstData(SNDBankData *bank, SNDInstData *inst, SNDInstPos *pos);
 void SND_GetFirstInstDataPos(SNDInstPos *pos);
 NNSFndHeapHandle NNS_FndCreateFrmHeapEx(void *startAddress, u32 size, u16 optFlag);
 BOOL InitHeap(NNSSndHeap *heap, void *handle);
-void func_0207dee4(NNSiFndHeapHead *a0);
+void NNS_FndDestroyFrmHeap(NNSiFndHeapHead *a0);
 
 void WaveArcTableDisposeCallback(void *mem, u32 size, void *data1, u32 data2) {
     DisposeCallback(mem, data1, data2);
@@ -108,11 +108,11 @@ NNSSndHeap *NNS_SndHeapCreate(void *startAddress, u32 size) {
     if (InitHeap(heap, handle) != 0) {
         return heap;
     }
-    func_0207dee4(handle);
+    NNS_FndDestroyFrmHeap(handle);
     return 0;
 }
 
 void NNS_SndHeapDestroy(NNSSndHeap *heap) {
     func_02072340(heap);
-    func_0207dee4(heap->mHandle);
+    NNS_FndDestroyFrmHeap(heap->mHandle);
 }

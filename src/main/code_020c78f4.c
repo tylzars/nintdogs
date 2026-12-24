@@ -244,7 +244,7 @@ FSArchive *func_020c78f4(void *a0, void *a1, char *a2) {
         v3 = func_02003850(a0, ((v2 + 0xf) & ~0xf) + 0x60, 0x10);
         if (v3 != 0) {
             v4 = (NNSiFndArchiveHeader *) (v3 + 0x60);
-            if (v2 == func_02087e70(&b0.mUnk_00, v4, v2) && func_0207e154(v3, a1, v4) != 0) {
+            if (v2 == func_02087e70(&b0.mUnk_00, v4, v2) && ArchiveLoadFromMemory(v3, a1, v4) != 0) {
                 v1 = (FSArchive *) v3;
             }
         }

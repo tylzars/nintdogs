@@ -40,9 +40,9 @@ void func_0211800c(struct Unk021249c8 *a0, struct Unk0207d42cB **a1) {
     v1 = (struct Unk02117e08 *) a0->mUnk_214;
     if (v1 != 0) {
         func_0205ece8(b0, 0x40, "%s:handle_a.nsbca", a0->mUnk_1ec);
-        v1->mUnk_14 = GetFileEntryByIndex(func_0207e0d0(b0), 0);
+        v1->mUnk_14 = GetFileEntryByIndex(ArchiveFileGetAddress(b0), 0);
         func_0205ece8(b0, 0x40, "%s:drum_a.nsbca", a0->mUnk_1ec);
-        v1->mUnk_18 = GetFileEntryByIndex(func_0207e0d0(b0), 0);
+        v1->mUnk_18 = GetFileEntryByIndex(ArchiveFileGetAddress(b0), 0);
         func_020ca9b8(&a0->mUnk_00, a1, 3);
         func_020ca7f0(
             &a0->mUnk_00, 1,

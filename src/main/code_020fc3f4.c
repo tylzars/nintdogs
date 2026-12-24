@@ -70,10 +70,10 @@ s32 func_020fc3f4(struct Unk020fc3f4 *a0, struct Unk0207d42cB **a1, s32 a2) {
     func_020ff29c(b64, 0x40, b0);
     v2 = func_020c78f4(a1, "ogC", b64);
     func_0205ece8(b128, 0x40, "ogC:%s.bncl", b0);
-    a0->mUnk_04 = func_0207e0d0(b128);
+    a0->mUnk_04 = ArchiveFileGetAddress(b128);
     func_0205ece8(b128, 0x40, "ogC:%s.nce.bncd", b0);
-    a0->mUnk_08 = func_0207e0d0(b128);
+    a0->mUnk_08 = ArchiveFileGetAddress(b128);
     func_0205ece8(b128, 0x40, "ogC:%s.NCLR", b0);
-    a0->mUnk_0c = func_0207e0d0(b128);
+    a0->mUnk_0c = ArchiveFileGetAddress(b128);
     return ArchiveUnload(v2);
 }

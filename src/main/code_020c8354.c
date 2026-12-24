@@ -99,7 +99,7 @@ void func_020c85d0(struct Unk02159e0c *a0) {
                 if (func_020c85d0_inline(&v4->mUnk_00) && !func_020c85d0_inline2(&v4->mUnk_00)) {
                     v15 = (u8 *) v4->mUnk_48 + 0x60;
                     FS_CloseFile(&v4->mUnk_00);
-                    func_0207e154(v4->mUnk_48, data_02141080[v3], (NNSiFndArchiveHeader *) v15);
+                    ArchiveLoadFromMemory(v4->mUnk_48, data_02141080[v3], (NNSiFndArchiveHeader *) v15);
                 } else {
                     v1 = 0;
                 }
@@ -112,7 +112,7 @@ void func_020c85d0(struct Unk02159e0c *a0) {
                 v5 = &a0->mUnk_168[v30];
                 if (v5->mUnk_04 != 0) {
                     func_0205ece8(b0, 0x40, "%s:%s.nsbmd", data_02141080[(u16) v5->mUnk_00], v5->mUnk_04);
-                    v5->mUnk_08 = func_0207e0d0(b0);
+                    v5->mUnk_08 = ArchiveFileGetAddress(b0);
                     v5->mUnk_0c = func_020ca23c(a0->mUnk_28, v5->mUnk_08);
                     func_020ca368(v5->mUnk_0c);
                     v2 = 1;

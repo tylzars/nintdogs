@@ -75,13 +75,13 @@ void func_020c4abc(struct Unk021249c8 *a0, struct Unk0207d42cB **a1) {
     func_0211a140(0x1f, a0);
     func_020ca9b8(&a0->mUnk_00, a1, 1);
     func_0205ece8(b0, 0x40, "%s:Tbird.nsbca", a0->mUnk_1ec);
-    v4 = GetFileEntryByIndex(func_0207e0d0(b0), 0);
+    v4 = GetFileEntryByIndex(ArchiveFileGetAddress(b0), 0);
     v2 = a0->mUnk_00.mUnk_74;
     func_020c95fc(v2, v4);
     func_020c4abc_inline((struct Unk020c93d4 *) &v2->mUnk_14);
     func_020ca970(&a0->mUnk_00, a1, 1);
     func_0205ece8(b64, 0x40, "%s:Tbird.nsbtp", a0->mUnk_1ec);
-    v4 = GetFileEntryByIndex(func_0207e0d0(b64), 0);
+    v4 = GetFileEntryByIndex(ArchiveFileGetAddress(b64), 0);
     v3 = a0->mUnk_00.mUnk_7c;
     func_020c93d4(v3, v4);
     func_020c4abc_inline(v3);

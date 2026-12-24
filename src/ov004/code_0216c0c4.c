@@ -61,13 +61,13 @@ void func_ov004_0216c85c(struct Unk0207d42cB **a0) {
 
     v1 = func_020c78f4(a0, "EBI", "/DogAcce/Lead.narc");
     func_0205ece8(b0, 0x40, "%s:lead_a.nsbmd", "EBI");
-    data_ov004_0216e3c4->mUnk_10 = func_020ca3a8(a0, func_0207e0d0(b0));
+    data_ov004_0216e3c4->mUnk_10 = func_020ca3a8(a0, ArchiveFileGetAddress(b0));
     func_0205ece8(b0, 0x40, "%s:lead_b.nsbmd", "EBI");
-    data_ov004_0216e3c4->mUnk_14 = func_020ca3a8(a0, func_0207e0d0(b0));
+    data_ov004_0216e3c4->mUnk_14 = func_020ca3a8(a0, ArchiveFileGetAddress(b0));
     ArchiveUnload(v1);
     v1 = func_020c78f4(a0, "EBI", "/DogAcce/CollerA.narc");
     func_0205ece8(b1, 0x40, "%s:coller_a.nsbmd", "EBI");
-    data_ov004_0216e3c4->mUnk_18 = func_020ca3a8(a0, func_0207e0d0(b1));
+    data_ov004_0216e3c4->mUnk_18 = func_020ca3a8(a0, ArchiveFileGetAddress(b1));
     ArchiveUnload(v1);
     data_ov004_0216e3c4->mUnk_00 = func_ov004_0216d79c(a0, data_ov004_0216e3c4->mUnk_10);
     func_020ca4f4(&data_ov004_0216e3c4->mUnk_1c, &data_ov004_0216e3c4->mUnk_00->mUnk_00.mUnk_00);
