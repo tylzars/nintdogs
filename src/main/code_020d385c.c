@@ -3,7 +3,6 @@
 #include "code_0209b160.h"
 #include "vram_transfer_queue.h"
 
-// non-matching: size: 4 bytes larger (0x5c vs 0x58); 2 words differ (first +0x0)
 s32 func_020d3b58(void) {
     s32 v1;
     u32 v2;
@@ -24,16 +23,14 @@ s32 func_020d3b58(void) {
     if (v3 >= 0x20 && v3 <= 0x6f) {
         return 0;
     }
-    if (v3 < 0x90) {
-        return v1;
-    }
-    if (v3 <= 0xdf) {
+    if (v3 >= 0x90 && v3 <= 0xdf) {
         v1 = 1;
     }
     return v1;
 }
 
-// non-matching: size: 4 bytes smaller (0x10c vs 0x110); 15 words differ (first +0x8c)
+// non-matching: regs: add r3 at +0xa0 vs add r2; add r2 at +0xa4 vs add r3; add r3 at +0xb4 vs add r2; lsl r2 at +0xb8
+// vs lsl r3 +0xbc
 void func_020d3a48(s32 a0, s32 a1, s32 a2) {
     s16 v1;
     s16 v2;
@@ -58,8 +55,9 @@ void func_020d3a48(s32 a0, s32 a1, s32 a2) {
     }
     v4 = data_02159e64;
     v5 = v1 | (v2 << 5) | (v3 << 0xa);
+    v7 = v4->mUnk_1c;
     v4->mUnk_1c[a0 + 0xd] = v5;
-    v4->mUnk_1c[a0 + 0x1d] = v5;
+    v7[a0 + 0x1d] = v5;
     v6 = data_02159e64;
     v7 = v6->mUnk_1c;
     if (v6->mUnk_74 != 0) {

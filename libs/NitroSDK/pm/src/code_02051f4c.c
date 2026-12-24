@@ -119,25 +119,12 @@ struct Unk02027f7c *func_02052090(struct Unk0200cf88 *a0) {
     return 0;
 }
 
-// non-matching: size: 4 bytes smaller (0x140 vs 0x144); 60 words differ (first +0x8)
 struct Unk02027f7c *func_02051f4c(void *a0, struct Unk02027f7c *a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-
-    v1 = a1->mUnk_ea;
-    switch (v1) {
+    switch (a1->mUnk_ea) {
         default:
-            v2 = func_02027700(a0, a1);
-            switch (v2) {
-                default:
-                    if (v2 == 1) {
-                        return 0;
-                    }
-                    return 0;
+            switch (func_02027700(a0, a1)) {
                 case -1:
+                case 1:
                     return 0;
                 case 0:
                     func_02035fd8(a0);
@@ -145,31 +132,28 @@ struct Unk02027f7c *func_02051f4c(void *a0, struct Unk02027f7c *a1) {
             }
             break;
         case 0x292:
-            v3 = func_02027700(a0, a1);
-            if (v3 == -1 || v3 == 0) {
-                func_02035fd8(a0);
-                return func_0202fa5c(a0);
-            }
-            if (v3 == 1) {
-                func_0203e5e8(a0, 0x290);
-                return (struct Unk02027f7c *) 1;
-            }
-            return 0;
-        case 0x293:
-            v4 = func_02027700(a0, a1);
-            if (v4 != -1 && v4 != 0 && v4 != 1) {
-                return 0;
-            }
-            return 0;
-        case 0x294:
-            v5 = func_02027700(a0, a1);
-            switch (v5) {
-                default:
-                    if (v5 == 1) {
-                        return 0;
-                    }
-                    return 0;
+            switch (func_02027700(a0, a1)) {
+                case 1:
+                    func_0203e5e8(a0, 0x290);
+                    return (struct Unk02027f7c *) 1;
                 case -1:
+                case 0:
+                    func_02035fd8(a0);
+                    return func_0202fa5c(a0);
+            }
+            break;
+        case 0x293:
+            switch (func_02027700(a0, a1)) {
+                case -1:
+                case 0:
+                case 1:
+                    return 0;
+            }
+            break;
+        case 0x294:
+            switch (func_02027700(a0, a1)) {
+                case -1:
+                case 1:
                     return 0;
                 case 0:
                     func_02035fd8(a0);
@@ -177,4 +161,5 @@ struct Unk02027f7c *func_02051f4c(void *a0, struct Unk02027f7c *a1) {
             }
             break;
     }
+    return 0;
 }

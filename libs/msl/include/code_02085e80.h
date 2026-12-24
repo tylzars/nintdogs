@@ -20,4 +20,4 @@ typedef struct RectTable {
     /* 08 */ Unk02055a0cEntry mUnk_08[1];
 } RectTable;
 
-u16 RectTableGetCount(RectTable *table);
+s32 RectTableGetCount(RectTable *table);

@@ -48,8 +48,6 @@ static inline s32 func_020c2fec_inline2(s32 a0) {
     return (s32) (((s64) a0 * 0xb60b60b60bLL + 0x80000000000) >> 44);
 }
 
-// non-matching: sched: mov r2, #0 after mla r5, r1, r0, r5 vs before mla r5, r3, r1, r5 in the last case; 4 words
-// differ (first +0x418)
 void func_020c2fec(struct Unk020c2d2c *a0, s32 a1) {
     a0->mUnk_2c = a1;
     if (data_02159e78->mUnk_06 != 0x12) {
@@ -92,7 +90,7 @@ void func_020c2fec(struct Unk020c2d2c *a0, s32 a1) {
                 a0->mUnk_38 = func_020c2fec_inline2(func_020c2fec_inline(data_02140bd0, data_02140bcc));
                 a0->mUnk_3c = data_02140c10;
                 a0->mUnk_40 = 0x1f4;
-                return;
+                break;
         }
     }
 }
@@ -237,21 +235,14 @@ void func_020c2be8(struct Unk020a7fdc *a0, const void *a1, s32 a2) {
     func_01ff810c(&b0, a0, a0);
 }
 
-// non-matching: size: 4 bytes larger (0x60 vs 0x5c); 6 words differ (first +0x4)
-s32 func_020c2b8c(s32 a0) {
-    s16 v1;
-
-    v1 = a0 + 1;
-    if (func_01ffdb08(v1) != 0) {
-        return v1;
-    }
-    do {
-        v1++;
-        if (v1 >= 3) {
+s32 func_020c2b8c(s16 a0) {
+    for (a0++; func_01ffdb08(a0) == 0;) {
+        a0++;
+        if (a0 >= 3) {
             return -1;
         }
-    } while (func_01ffdb08(v1) == 0);
-    return v1;
+    }
+    return a0;
 }
 
 s32 func_020c2b08(struct Unk0202755c *a0) {

@@ -71,16 +71,15 @@ s32 func_02009dec(struct Unk0206ab00 *a0, struct Unk02009c1c *a1, struct Unk0200
     return (s32) (((s64) v1 * v5 + 0x800) >> 12) + (s32) (((s64) v2 * v6 + 0x800) >> 12) > 0 ? 1 : 2;
 }
 
-// non-matching: regs, order: 13 words differ (first +0x7c)
 s32 func_02009d24(struct Unk0206ab00 *a0, struct Unk02009c1c *a1, struct Unk02009c1c *a2) {
     s32 v6;
-    s32 v10;
+    s32 v9;
     s32 v4;
     s32 v5;
     s32 v7;
     s32 v8;
     s32 v3;
-    s32 v9;
+    s32 v10;
     s32 v2;
     s32 v1;
 
@@ -104,10 +103,10 @@ s32 func_02009d24(struct Unk0206ab00 *a0, struct Unk02009c1c *a1, struct Unk0200
         v9 = -v9;
         v10 = 0;
     }
-    if (v6 <= v9) {
-        return v10 != 0 ? 1 : 2;
+    if (v6 > v9) {
+        return v8 != 0 ? 0 : 3;
     }
-    return v8 != 0 ? 0 : 3;
+    return v10 != 0 ? 1 : 2;
 }
 
 s32 func_02009c1c(struct Unk0206ab00 *a0, struct Unk02009c1c *a1, struct Unk02009c1c *a2) {

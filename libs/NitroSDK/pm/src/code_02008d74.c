@@ -79,11 +79,10 @@ s32 func_020093f8(void *a0, s32 a1, s32 a2, void *a3, s32 a4) {
     return func_02009434(a0, a1, 2, 0, a2, 0, 0, a3, a4);
 }
 
-// non-matching: regs: the pointer from mUnk_8fc: r2 vs r4; the list pointer: r4 vs r3; 23 words differ
 void func_020092e4(void *a0, s32 a1) {
     struct Unk02027b28 *p;
-    struct Unk02081b5c *q;
     struct Unk02081174 *n;
+    struct Unk02081b5c *q;
 
     p = a0;
     q = p->mUnk_8fc[a1];
@@ -143,48 +142,37 @@ void func_02009220(struct Unkov004_0216ae44 *a0) {
     }
 }
 
-// non-matching: frame, sched: 8 words differ (first +0x18)
 void func_020090bc(struct Unk02027b28 *a0, struct Unk02081b5c *a1, Vec3 *a2, struct Unk020090bcB *a3) {
     s32 v1;
     s32 v2;
     s32 v3;
     s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    Vec3 *v10;
-    Vec3 *v11;
-    Vec3 *v12;
+    Vec3 *v5;
+    Vec3 *v6;
+    Vec3 *v7;
     Vec3 b0;
     Vec3 b12;
     Vec3 b24;
 
-    v1 = NNS_G3dGlb.mUnk_5c;
-    v2 = NNS_G3dGlb.mUnk_68;
-    v3 = NNS_G3dGlb.mUnk_54;
-    v4 = NNS_G3dGlb.mUnk_60;
-    v5 = NNS_G3dGlb.mUnk_6c;
     b12.x = NNS_G3dGlb.mUnk_50;
-    b12.y = v1;
-    b24.y = v4;
-    b24.z = v5;
-    b12.z = v2;
-    b24.x = v3;
-    v6 = a3->mUnk_00.mUnk_00;
-    v7 = NNS_G3dGlb.mUnk_4c;
-    v8 = NNS_G3dGlb.mUnk_58;
-    v9 = NNS_G3dGlb.mUnk_64;
-    b0.x = (s32) (((s64) v7 * v6 + 0x800) >> 12);
-    b0.y = (s32) (((s64) v8 * v6 + 0x800) >> 12);
-    b0.z = (s32) (((s64) v9 * v6 + 0x800) >> 12);
-    v10 = &b0;
-    func_01ff832c(a3->mUnk_00.mUnk_04, &b12, v10, v10);
-    v11 = &b0;
-    func_01ff832c(a3->mUnk_00.mUnk_08, &b24, v11, v11);
-    v12 = &b0;
-    func_01ff832c(func_02028120(a0), v12, a2, v12);
+    b12.y = NNS_G3dGlb.mUnk_5c;
+    b12.z = NNS_G3dGlb.mUnk_68;
+    b24.x = NNS_G3dGlb.mUnk_54;
+    b24.y = NNS_G3dGlb.mUnk_60;
+    b24.z = NNS_G3dGlb.mUnk_6c;
+    v1 = a3->mUnk_00.mUnk_00;
+    v2 = NNS_G3dGlb.mUnk_4c;
+    v3 = NNS_G3dGlb.mUnk_58;
+    v4 = NNS_G3dGlb.mUnk_64;
+    b0.x = (s32) (((s64) v2 * v1 + 0x800) >> 12);
+    b0.y = (s32) (((s64) v3 * v1 + 0x800) >> 12);
+    b0.z = (s32) (((s64) v4 * v1 + 0x800) >> 12);
+    v5 = &b0;
+    func_01ff832c(a3->mUnk_00.mUnk_04, &b12, v5, v5);
+    v6 = &b0;
+    func_01ff832c(a3->mUnk_00.mUnk_08, &b24, v6, v6);
+    v7 = &b0;
+    func_01ff832c(func_02028120(a0), v7, a2, v7);
     if (!a1) {
         return;
     }

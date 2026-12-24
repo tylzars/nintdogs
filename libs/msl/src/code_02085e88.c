@@ -52,50 +52,30 @@ s32 func_02085fe4(struct Unk02085e88 *a0, s32 a1) {
     return a0->mUnk_0c[func_02086410(a0, a1)].mUnk_01;
 }
 
-// non-matching: size: 56 bytes larger (0xc8 vs 0x90); 25 words differ (first +0x20)
+static inline void func_02085f54_inline(s32 *a0, s32 a1, s32 a2) {
+    if (a0) {
+        if (a1 > a2) {
+            a1 -= a2;
+        }
+        *a0 = a1;
+    }
+}
+
 u16 *func_02085f54(struct Unk02085e88 *a0, u16 *a1, s32 *a2, s32 a3) {
-    u16 *v1;
     s32 v2;
     s32 v3;
 
-    v1 = a1;
-    v2 = *v1;
     v3 = 0;
-    if (v2 != 0) {
-        while (v2 != 0xa) {
-            if (v2 != 0xd) {
-                v3 += a3 + func_02085fe4(a0, v2);
-            }
-            v1++;
-            v2 = *v1;
-            if (v2 != 0) {
-                continue;
-            }
-            if (!a2) {
-                return 0;
-            }
-            if (v3 <= a3) {
-                *a2 = v3;
-                return 0;
-            }
-            v3 -= a3;
-            *a2 = v3;
-            return 0;
+    for (v2 = *a1; v2 != 0; v2 = *++a1) {
+        if (v2 == 0xa) {
+            func_02085f54_inline(a2, v3, a3);
+            return a1 + 1;
         }
-        if (a2) {
-            if (v3 > a3) {
-                v3 -= a3;
-            }
-            *a2 = v3;
+        if (v2 != 0xd) {
+            v3 += a3 + func_02085fe4(a0, v2);
         }
-        return v1 + 1;
     }
-    if (a2) {
-        if (v3 > a3) {
-            v3 -= a3;
-        }
-        *a2 = v3;
-    }
+    func_02085f54_inline(a2, v3, a3);
     return 0;
 }
 
@@ -118,7 +98,6 @@ s32 func_02085ef8(struct Unk02085e88 *a0, u16 *a1, s32 a2) {
     return v1;
 }
 
-// non-matching: sched: 2 words differ (first +0x14)
 s32 func_02085ecc(struct Unk02085e88 *a0, u16 *a1, s32 a2) {
     s32 v1;
     s32 v2;
@@ -131,11 +110,10 @@ s32 func_02085ecc(struct Unk02085e88 *a0, u16 *a1, s32 a2) {
     }
     v3 = a2 + v2;
     do {
-        a1++;
-        v1 = *a1;
         if (v1 == 0xa) {
             v2 += v3;
         }
+        v1 = *++a1;
     } while (v1 != 0);
     return v2;
 }

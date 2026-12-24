@@ -110,18 +110,17 @@ s32 func_01ffe3b8(struct Unk01ffde40C *a0, struct Unk01ffde40D *a1, s32 a2) {
     return 1;
 }
 
-// non-matching: regs, order: the ldr of the pool word at +0x8: r3 vs r4
 s32 func_01ffe32c(struct Unk01ffde40C *a0, struct Unk01ffde40D *a1, s32 a2) {
     struct Unk01ffdfe4 *v1;
     struct Unk02026bfcC *v2;
+    s32 v5;
     MtxFx43 *v3;
     s32 v4;
-    s32 v5;
 
     v1 = data_027c0b64->mUnk_1c;
-    v2 = v1->mUnk_5c[a2].mUnk_04;
-    v3 = &v1->mUnk_60[a2];
+    v2 = v1->mUnk_5c[(s16) a2].mUnk_04;
     v4 = v2->mUnk_08;
+    v3 = &v1->mUnk_60[a2];
     v5 = func_01ffe3b8(a0, a1, a2);
     if (v4 < 0x1000) {
         func_01ffe4a0(v3, a0, a0, v4);

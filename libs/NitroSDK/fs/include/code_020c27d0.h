@@ -35,7 +35,7 @@ void func_020c2a3c(struct Unk020a7924 *a0, s32 *a1);
 void func_020c2a4c(struct Unk020a7924 *a0, s32 *a1);
 void func_020c2a5c(struct Unk020a7924 *a0, s32 *a1, s32 a2);
 s32 func_020c2b08(struct Unk0202755c *a0);
-s32 func_020c2b8c(s32 a0);
+s32 func_020c2b8c(s16 a0);
 void func_020c2be8(struct Unk020a7fdc *a0, const void *a1, s32 a2);
 void func_020c2c3c(Vec3 *a0, s32 a1);
 void func_020c2cd0(void *a0, s32 a1);

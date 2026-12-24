@@ -2,8 +2,10 @@
 #include "code_02006724.h"
 #include "code_020681f8.h"
 
-// non-matching: size, frame: pool load at +0x54 vs ldr from sp #160; add r9 at +0x6c and add r2 at +0x84 vs add r8 at
-// +0x70 and add r9 at +0x74; str of the first ldrsh result at sp #20 vs sp #12; 4 bytes larger
+static inline s32 func_0200aa64_inline(s32 a0, s32 a1) {
+    return (s32) (((s64) a0 * a1 + 0x800) >> 12);
+}
+
 BOOL func_0200aa64(const Vec3 *a0, const Vec3 *a1, s32 a2, Vec3 *a3, const Vec3 *a4, u16 a5, s32 a6, s32 a7, s32 a8) {
     Vec3 v;
     s32 s;
@@ -11,10 +13,6 @@ BOOL func_0200aa64(const Vec3 *a0, const Vec3 *a1, s32 a2, Vec3 *a3, const Vec3 
     s32 m;
     s32 h1;
     s32 h2;
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
     s32 x0;
     s32 x1;
     s32 z0;
@@ -37,40 +35,36 @@ BOOL func_0200aa64(const Vec3 *a0, const Vec3 *a1, s32 a2, Vec3 *a3, const Vec3 
     s = data_02124e64->mUnk_00[(a5 >> 4) * 2];
     c = data_02124e64->mUnk_00[(a5 >> 4) * 2 + 1];
     m = -s;
-    v1 = (s32) (((s64) c * h1 + 0x800) >> 12);
-    v2 = (s32) (((s64) s * h2 + 0x800) >> 12);
-    v3 = (s32) (((s64) m * h1 + 0x800) >> 12);
-    v4 = (s32) (((s64) c * h2 + 0x800) >> 12);
-    x0 = a4->x + v1 + v2;
-    x1 = a4->x - v1 - v2;
-    z0 = a4->z + v3 + v4;
-    z1 = a4->z - v3 - v4;
-    e0 = (s32) (((s64) c * (x0 - v.x) + 0x800) >> 12) + (s32) (((s64) m * (z0 - v.z) + 0x800) >> 12);
-    e1 = (s32) (((s64) s * (x0 - v.x) + 0x800) >> 12) + (s32) (((s64) c * (z0 - v.z) + 0x800) >> 12);
-    e2 = (s32) (((s64) c * (x1 - v.x) + 0x800) >> 12) + (s32) (((s64) m * (z1 - v.z) + 0x800) >> 12);
-    e3 = (s32) (((s64) s * (x1 - v.x) + 0x800) >> 12) + (s32) (((s64) c * (z1 - v.z) + 0x800) >> 12);
-    if (e0 < 0 || e1 < 0 || e2 > 0 || e3 > 0) {
-        return FALSE;
+    x0 = a4->x + func_0200aa64_inline(c, h1) + func_0200aa64_inline(s, h2);
+    z0 = a4->z + func_0200aa64_inline(m, h1) + func_0200aa64_inline(c, h2);
+    x1 = a4->x - func_0200aa64_inline(c, h1) - func_0200aa64_inline(s, h2);
+    z1 = a4->z - func_0200aa64_inline(m, h1) - func_0200aa64_inline(c, h2);
+    e0 = func_0200aa64_inline(c, (x0 - v.x)) + func_0200aa64_inline(m, (z0 - v.z));
+    e1 = func_0200aa64_inline(s, (x0 - v.x)) + func_0200aa64_inline(c, (z0 - v.z));
+    e2 = func_0200aa64_inline(c, (x1 - v.x)) + func_0200aa64_inline(m, (z1 - v.z));
+    e3 = func_0200aa64_inline(s, (x1 - v.x)) + func_0200aa64_inline(c, (z1 - v.z));
+    if (e0 >= 0 && e1 >= 0 && e2 <= 0 && e3 <= 0) {
+        g0 = x0 - a1->x;
+        g2 = x1 - a1->x;
+        g3 = z1 - a1->z;
+        g1 = z0 - a1->z;
+        if (func_0200aa64_inline(c, g0) + func_0200aa64_inline(m, g1) <= 0x1000) {
+            a3->x += func_0200aa64_inline(c, e0);
+            a3->z += func_0200aa64_inline(m, e0);
+        }
+        if (func_0200aa64_inline(s, g0) + func_0200aa64_inline(c, g1) <= 0x1000) {
+            a3->x += func_0200aa64_inline(s, e1);
+            a3->z += func_0200aa64_inline(c, e1);
+        }
+        if (func_0200aa64_inline(c, g2) + func_0200aa64_inline(m, g3) >= -0x1000) {
+            a3->x += func_0200aa64_inline(c, e2);
+            a3->z += func_0200aa64_inline(m, e2);
+        }
+        if (func_0200aa64_inline(s, g2) + func_0200aa64_inline(c, g3) >= -0x1000) {
+            a3->x += func_0200aa64_inline(s, e3);
+            a3->z += func_0200aa64_inline(c, e3);
+        }
+        return TRUE;
     }
-    g0 = x0 - a1->x;
-    g2 = x1 - a1->x;
-    g3 = z1 - a1->z;
-    g1 = z0 - a1->z;
-    if ((s32) (((s64) c * g0 + 0x800) >> 12) + (s32) (((s64) m * g1 + 0x800) >> 12) <= 0x1000) {
-        a3->x += (s32) (((s64) c * e0 + 0x800) >> 12);
-        a3->z += (s32) (((s64) m * e0 + 0x800) >> 12);
-    }
-    if ((s32) (((s64) s * g0 + 0x800) >> 12) + (s32) (((s64) c * g1 + 0x800) >> 12) <= 0x1000) {
-        a3->x += (s32) (((s64) s * e1 + 0x800) >> 12);
-        a3->z += (s32) (((s64) c * e1 + 0x800) >> 12);
-    }
-    if ((s32) (((s64) c * g2 + 0x800) >> 12) + (s32) (((s64) m * g3 + 0x800) >> 12) >= -0x1000) {
-        a3->x += (s32) (((s64) c * e2 + 0x800) >> 12);
-        a3->z += (s32) (((s64) m * e2 + 0x800) >> 12);
-    }
-    if ((s32) (((s64) s * g2 + 0x800) >> 12) + (s32) (((s64) c * g3 + 0x800) >> 12) >= -0x1000) {
-        a3->x += (s32) (((s64) s * e3 + 0x800) >> 12);
-        a3->z += (s32) (((s64) c * e3 + 0x800) >> 12);
-    }
-    return TRUE;
+    return FALSE;
 }

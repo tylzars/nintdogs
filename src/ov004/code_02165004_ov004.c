@@ -64,12 +64,11 @@ static inline s32 func_ov004_02165840_inline(struct Unk0200cf88 *a0, s32 a1) {
     return 0;
 }
 
-// non-matching: regs: 14 words differ (first +0x8)
 void func_ov004_02165840(struct Unk0200cf88 *a0) {
     s32 v1;
-    struct Unk021249c8 *v3;
     s32 v4;
     s32 v5;
+    struct Unk021249c8 *v3;
     s32 v6;
     s32 v8;
     s32 v9;
@@ -79,7 +78,11 @@ void func_ov004_02165840(struct Unk0200cf88 *a0) {
     u16 b8[5];
 
     v1 = data_02159e94->mUnk_7a;
-    v3 = v1 < 0 || data_021555f8->mUnk_20 <= v1 ? 0 : data_021555f8->mUnk_04[v1];
+    if (v1 < 0 || data_021555f8->mUnk_20 <= v1) {
+        v3 = 0;
+    } else {
+        v3 = data_021555f8->mUnk_04[v1];
+    }
     v4 = 0;
     a0->mUnk_484 = v4;
     v5 = 0;

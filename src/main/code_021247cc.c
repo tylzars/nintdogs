@@ -118,20 +118,19 @@ void func_02124a64(struct Unk02124a64Y *a0) {
     }
 }
 
-// non-matching: size: 8 bytes smaller (0x5c vs 0x64); 8 words differ (first +0x10)
 void func_02124a00(struct Unk02124a00 *a0) {
-    s32 v1;
-
-    v1 = a0->mUnk_90;
-    if (v1 != 1) {
-        return;
+    switch (a0->mUnk_90) {
+        case 1:
+            a0->mUnk_bc = a0->mUnk_bc - func_0211c9e4();
+            if (a0->mUnk_bc >= -func_0211c9dc()) {
+                return;
+            }
+            func_020e0c84(data_02159e94);
+            func_ov004_0215a6b4();
+            return;
+        case 2:
+            return;
     }
-    a0->mUnk_bc = a0->mUnk_bc - func_0211c9e4();
-    if (a0->mUnk_bc >= -func_0211c9dc()) {
-        return;
-    }
-    func_020e0c84(data_02159e94);
-    func_ov004_0215a6b4();
 }
 
 void func_021249c8(struct Unk021249c8 *a0) {

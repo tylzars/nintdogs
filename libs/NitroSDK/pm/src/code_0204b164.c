@@ -27,11 +27,14 @@
 #include "main/code_02037130.h"
 #include "main/code_0204dd00.h"
 
-// non-matching: size: 32 bytes larger (0x114 vs 0xf4); 36 words differ (first +0x4)
-struct Unk02027f7c *func_0204bb68(struct Unk0200cf88 *a0, struct Unk02027f7c *a1, s32 a2) {
+static inline s32 func_0204bb68_inline(struct Unk02027f7c *a0) {
     s32 v1;
-    s32 v2;
 
+    v1 = a0->mUnk_ea;
+    return v1 >= 0x278 && v1 <= 0x27b;
+}
+
+struct Unk02027f7c *func_0204bb68(struct Unk0200cf88 *a0, struct Unk02027f7c *a1, s32 a2) {
     func_020358c8(a0);
     if (func_02028714(a0, 0, 1) != 0) {
         return (struct Unk02027f7c *) 1;
@@ -42,24 +45,13 @@ struct Unk02027f7c *func_0204bb68(struct Unk0200cf88 *a0, struct Unk02027f7c *a1
     if (func_020354a8(a0, 0) != 0) {
         return (struct Unk02027f7c *) 1;
     }
-    if (a0->mUnk_fa != 0x1b) {
-        if (!a1) {
-            func_02035fd8(a0);
-            return func_0202f9a0(a0);
-        }
-        if (a2 == 0) {
-            return 0;
-        }
-        v1 = a1->mUnk_ea;
-        v2 = v1 >= 0x278 && v1 <= 0x27b;
-        if (v2 == 0) {
-            func_02035fd8(a0);
-            return func_0202f9a0(a0);
-        }
-        return 0;
+    if (a0->mUnk_fa == 0x1b) {
+        func_0203e5e8(a0, 0x281);
+        a0->mUnk_fa = 0;
+    } else if (!a1 || (a2 != 0 && func_0204bb68_inline(a1) == 0)) {
+        func_02035fd8(a0);
+        return func_0202f9a0(a0);
     }
-    func_0203e5e8(a0, 0x281);
-    a0->mUnk_fa = 0;
     return 0;
 }
 

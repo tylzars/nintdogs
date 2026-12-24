@@ -50,7 +50,9 @@ struct Unk020828e8B {
     /* 38 */ u8 pad_38[0x2];
     /* 3a */ u16 mUnk_3a;
     /* 3c */ u8 pad_3c[0x4];
-    /* 40 */ u16 mUnk_40;
+    /* 40 */ u16 mUnk_40_0 : 5;
+    /* 40 */ u16 mUnk_40_5 : 5;
+    /* 40 */ u16 mUnk_40_10 : 6;
 };
 
 struct Unk020828e8C {
@@ -101,7 +103,9 @@ struct Unk02082b78B {
     /* 38 */ u8 pad_38[0x2];
     /* 3a */ u16 mUnk_3a;
     /* 3c */ u8 pad_3c[0x4];
-    /* 40 */ u16 mUnk_40;
+    /* 40 */ u16 mUnk_40_0 : 5;
+    /* 40 */ u16 mUnk_40_5 : 5;
+    /* 40 */ u16 mUnk_40_10 : 6;
 };
 
 struct Unk02082b78C {

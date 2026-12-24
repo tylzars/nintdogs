@@ -66,6 +66,7 @@ struct Unk0207b804X {
 struct Unk0207b804Y {
     /* 0 */ s32 mUnk_00;
     /* 4 */ s32 mUnk_04;
+    /* 8 */ struct Unk0207b804X mUnk_08;
 };
 
 struct Unk0207b804Z {

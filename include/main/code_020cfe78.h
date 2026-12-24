@@ -20,6 +20,16 @@ struct Unk020d049cZ {
     /* 8fe */ u16 mUnk_8fe;
 };
 
+struct Unk020d0108 {
+    /* 00 */ u8 pad_00[0x12];
+    /* 12 */ u16 mUnk_12[0xb];
+};
+
+struct Unk020d0174 {
+    /* 00 */ u8 pad_00[0x78];
+    /* 78 */ u16 mUnk_78[8];
+};
+
 extern u16 data_02159e34;
 
 s32 func_020cfe78(struct Unk020cf098 *a0, struct Unk020cfe48 *a1);

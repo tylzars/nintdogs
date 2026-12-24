@@ -298,7 +298,6 @@ static inline s32 func_0204c0a8_inline(struct Unk0200cf88 *a0, struct Unk0200cf8
     return 1;
 }
 
-// non-matching: regs, order: 14 words differ (first +0x12c)
 void func_0204c0a8(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1, s32 a2) {
     s32 v1;
     s32 v2;
@@ -325,16 +324,13 @@ void func_0204c0a8(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1, s32 a2) {
         return;
     }
     v4 = a0->mUnk_fa;
-    if (v4 != 0x19) {
-        if (v4 != 0x1a) {
-            return;
-        }
+    if (v4 == 0x19) {
+        func_0203e5e8(a0, 0x27a);
+        a0->mUnk_fa = 0;
+    } else if (v4 == 0x1a) {
         func_0203e5e8(a0, 0x27b);
         a0->mUnk_fa = 0;
-        return;
     }
-    func_0203e5e8(a0, 0x27a);
-    a0->mUnk_fa = 0;
 }
 
 void func_0204c084(struct Unk0200cf88 *a0) {

@@ -4,36 +4,21 @@
 #include "code_02079730.h"
 #include "fixed_divide_and_square_root.h"
 
-// non-matching: frame, regs, order: 97 words differ (first +0x8)
 void func_0207b2cc(struct Unk0207b2ccZ *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
     s32 v4;
     s32 v5;
     s32 v6;
     s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    s32 v14;
-    s32 v15;
     struct Unk0207b2ccY b0;
 
-    v1 = a0->mUnk_00 & 8;
-    if (v2 != 0 && (v1 = 0x101710) != 0) {
-        b0.mUnk_00 = v1;
+    if (a0->mUnk_00 & 8) {
+        b0.mUnk_00 = 0x101710;
     } else {
-        v1 = 0x101910;
+        b0.mUnk_00 = 0x101910;
     }
-    b0.mUnk_34 = 0;
-    if (v1 == 0) {
-        b0.mUnk_00 = v1;
-    }
+    b0.mUnk_04 = 3;
     b0.mUnk_38 = 2;
+    b0.mUnk_34 = 0;
     b0.mUnk_28 = 0;
     b0.mUnk_24 = 0;
     b0.mUnk_20 = 0;
@@ -41,9 +26,7 @@ void func_0207b2cc(struct Unk0207b2ccZ *a0) {
     b0.mUnk_14 = 0;
     b0.mUnk_10 = 0;
     b0.mUnk_0c = 0;
-    b0.mUnk_04 = 3;
-    v3 = a0->mUnk_00;
-    if ((v3 & 4) != 0) {
+    if ((a0->mUnk_00 & 4) != 0) {
         b0.mUnk_2c = 0;
         b0.mUnk_30 = 0;
         if ((a0->mUnk_00 & 1) != 0) {
@@ -53,7 +36,7 @@ void func_0207b2cc(struct Unk0207b2ccZ *a0) {
             b0.mUnk_08 = a0->mUnk_18;
             b0.mUnk_18 = a0->mUnk_1c;
         }
-    } else if ((v3 & 1) != 0) {
+    } else if ((a0->mUnk_00 & 1) != 0) {
         b0.mUnk_2c = -(a0->mUnk_24 << 4) * a0->mUnk_2c;
         b0.mUnk_30 = -(a0->mUnk_28 << 4) * a0->mUnk_2e;
         b0.mUnk_08 = 0x1000;
@@ -68,23 +51,15 @@ void func_0207b2cc(struct Unk0207b2ccZ *a0) {
         b0.mUnk_08 = a0->mUnk_18;
         b0.mUnk_18 = a0->mUnk_1c;
     }
-    v8 = a0->mUnk_30;
-    if (v8 != 0x1000) {
-        v9 = b0.mUnk_08;
-        v10 = b0.mUnk_2c;
-        b0.mUnk_08 = (s32) ((s64) v8 * v9 >> 12);
-        v11 = a0->mUnk_30;
-        b0.mUnk_2c = (s32) ((s64) v11 * v10 >> 12);
+    if (a0->mUnk_30 != 0x1000) {
+        b0.mUnk_08 = (s32) ((s64) a0->mUnk_30 * b0.mUnk_08 >> 12);
+        b0.mUnk_2c = (s32) ((s64) a0->mUnk_30 * b0.mUnk_2c >> 12);
     }
-    v12 = a0->mUnk_34;
-    if (v12 != 0x1000) {
-        v13 = b0.mUnk_18;
-        v14 = b0.mUnk_30;
-        b0.mUnk_18 = (s32) ((s64) v12 * v13 >> 12);
-        v15 = a0->mUnk_34;
-        b0.mUnk_30 = (s32) ((s64) v15 * v14 >> 12);
+    if (a0->mUnk_34 != 0x1000) {
+        b0.mUnk_18 = (s32) ((s64) a0->mUnk_34 * b0.mUnk_18 >> 12);
+        b0.mUnk_30 = (s32) ((s64) a0->mUnk_34 * b0.mUnk_30 >> 12);
     }
-    func_0207782c(b0.mUnk_00, &b0.mUnk_04, 0xe);
+    func_0207782c(b0.mUnk_00, (u32 *) &b0 + 1, 0xe);
 }
 
 void func_0207b1f0(s32 *a0) {
@@ -227,7 +202,6 @@ void func_0207aea8(struct Unk0207aea8 *a0, struct Unk0207aea8B *a1) {
     a0->mUnk_10 = a1->mUnk_20 * FX_GetDivResult() >> 0xc;
 }
 
-// non-matching: size: 4 bytes smaller (0x7c vs 0x80); 11 words differ (first +0x44)
 void func_0207ae28(struct Unk0207ae28 *a0, struct Unk0207ae28B *a1) {
     s32 v1;
     s32 v2;
@@ -244,6 +218,6 @@ void func_0207ae28(struct Unk0207ae28 *a0, struct Unk0207ae28B *a1) {
     v3 = a1->mUnk_1c;
     v4 = a1->mUnk_28;
     v5 = a1->mUnk_2e;
-    a0->mUnk_34 = v5 * (s32) ((s64) v3 * v4 >> 8) + (v5 * (-(v3 << 1) + 0x2000) << 3);
+    a0->mUnk_34 = v5 * (s32) ((s64) v3 * v4 >> 8) + (v5 * (-v3 - v3 + 0x2000) << 3);
     a0->mUnk_10 = 0;
 }
