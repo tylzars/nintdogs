@@ -17,7 +17,7 @@ struct Unk0209d90cY;
 struct Unk0209d90cZ;
 struct Unk0209da34Z;
 struct Unk0209dc90W;
-struct Unk020f240cT;
+struct Unk020fbde0;
 struct Unk020ff1b4Y;
 
 struct Unk0209d0acT {
@@ -70,7 +70,7 @@ struct Unk0209da34Z {
     /* 934 */ s32 mUnk_934;
 };
 
-void func_0209d0ac(struct Unk0209ba74 *a0, Unk02085d14 *a1, struct Unk020f240cT *a2, struct Unk02085ce8 *a3);
+void func_0209d0ac(struct Unk0209ba74 *a0, Unk02085d14 *a1, struct Unk020fbde0 *a2, struct Unk02085ce8 *a3);
 void func_0209d5f8(struct Unk0209ba74 *a0);
 s32 func_0209d6c4(struct Unk0209ba74 *a0);
 u16 *func_0209d824(s32 a0, s32 a1);

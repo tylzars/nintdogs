@@ -679,8 +679,8 @@ void func_02119c1c(struct Unk021249c8 *a0) {
 
 void func_02119b48(struct Unk021249c8 *a0) {
     s32 v1;
-    struct Unk020b23f4 *v2;
-    struct Unk020b23f4 b0;
+    struct Unk0213eaa8B *v2;
+    struct Unk0213eaa8B b0;
 
     v1 = a0->mUnk_8c.mUnk_04;
     switch (v1) {
@@ -695,7 +695,7 @@ void func_02119b48(struct Unk021249c8 *a0) {
             return;
         case 4:
             v2 = &b0;
-            v2->mUnk_00 = data_0214a3b8.mUnk_00;
+            *v2 = data_0214a3b8.mUnk_00;
             func_020b23f4(a0, (s32(*)()) func_02119c1c, v2);
             return;
         case 5:
@@ -1135,8 +1135,8 @@ void func_02118b8c(struct Unk021249c8 *a0) {
 void func_02118a30(struct Unk021249c8 *a0) {
     s32 v1;
     struct Unk020c38e4 *v2;
-    struct Unk020b23f4 *v3;
-    struct Unk020b23f4 b24;
+    struct Unk0213eaa8B *v3;
+    struct Unk0213eaa8B b24;
     struct Unk0210d178B *v4;
 
     v1 = a0->mUnk_8c.mUnk_04;
@@ -1157,7 +1157,7 @@ void func_02118a30(struct Unk021249c8 *a0) {
             return;
         case 4:
             v3 = &b24;
-            v3->mUnk_00 = data_0214a3a0.mUnk_00;
+            *v3 = data_0214a3a0.mUnk_00;
             func_020b23f4(a0, (s32(*)()) func_02118b8c, v3);
             return;
         case 5:

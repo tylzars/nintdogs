@@ -78,30 +78,31 @@ struct Unk0215a028 **func_020ed790(void) {
     return &data_02159eb4;
 }
 
-static inline s32 func_020ed688_inline(struct Unk020ed688Z *a0, struct Unk020ed688Z *a1) {
-    return (a0->mUnk_00[0] != a1->mUnk_00[0]) | (a0->mUnk_00[1] != a1->mUnk_00[1]) |
-           (a0->mUnk_00[2] != a1->mUnk_00[2]) | (a0->mUnk_00[3] != a1->mUnk_00[3]) | (a0->mUnk_00[4] != a1->mUnk_00[4]);
+static inline s32 func_020ed688_inline(struct Unk020eeac4B *a0, struct Unk020eeac4B *a1) {
+    return (a0->mUnk_00.mUnk_00 != a1->mUnk_00.mUnk_00) | (a0->mUnk_00.mUnk_04 != a1->mUnk_00.mUnk_04) |
+           (a0->mUnk_00.mUnk_08 != a1->mUnk_00.mUnk_08) | (a0->mUnk_00.mUnk_0c != a1->mUnk_00.mUnk_0c) |
+           (a0->mUnk_10 != a1->mUnk_10);
 }
 
 void func_020ed688(void) {
     struct Unk0215a028 *v6;
     struct Unk0214d750B *v1;
-    struct Unk020ed688Z *v5;
-    struct Unk020ed688Y *v2;
+    struct Unk020eeac4B *v5;
+    struct Unk0210759c *v2;
     struct RTCDate *v3;
     struct RTCTime *v4;
 
     v6 = data_02159eb4;
     v1 = data_0214d750;
-    v2 = (struct Unk020ed688Y *) &v6->mUnk_53f4;
+    v2 = &v6->mUnk_53f4;
     v3 = &v1->mUnk_1c;
     v4 = &v1->mUnk_2c;
     v5 = &v2->mUnk_14;
-    v2->mUnk_00.mUnk_00[0] = v3->mYear + 2000;
-    v2->mUnk_00.mUnk_00[1] = v3->mMonth;
-    v2->mUnk_00.mUnk_00[2] = v3->mDay;
-    v2->mUnk_00.mUnk_00[3] = v4->mHour;
-    v2->mUnk_00.mUnk_00[4] = v4->mMinute;
+    v2->mUnk_00.mUnk_00.mUnk_00 = v3->mYear + 2000;
+    v2->mUnk_00.mUnk_00.mUnk_04 = v3->mMonth;
+    v2->mUnk_00.mUnk_00.mUnk_08 = v3->mDay;
+    v2->mUnk_00.mUnk_00.mUnk_0c = v4->mHour;
+    v2->mUnk_00.mUnk_10 = v4->mMinute;
     if (func_020ed688_inline(&v2->mUnk_00, v5)) {
         v2->mUnk_28 = 1;
     } else {

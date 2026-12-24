@@ -93,7 +93,7 @@ void func_020c4ab0(struct Unk021249c8 *a0) {
 
 void func_020c4938(void *a0) {
     struct Unk021249c8 *v1 = a0;
-    struct Unk020c471cB *v2;
+    struct Unk020c93d4 *v2;
     struct Unk0210d178B *v3;
     s32 v4;
     s32 v5;
@@ -102,7 +102,7 @@ void func_020c4938(void *a0) {
     Vec3 b0;
     Vec3 b12;
     Vec3 b24;
-    struct Unk020c471c *v8;
+    struct Unk020c95fcV *v8;
 
     switch (v1->mUnk_8c.mUnk_04) {
         case 0:
@@ -199,10 +199,10 @@ void func_020c471c(struct Unk021249c8 *a0) {
     struct Unk0210d178B *v1;
     struct Unk020c38e4 *v2;
     s32 v5;
-    struct Unk020c471cB *v10;
+    struct Unk020c93d4 *v10;
     Vec3 b24;
     Vec3 b36;
-    struct Unk020c471c *v11;
+    struct Unk020c95fcV *v11;
 
     v1 = a0->mUnk_214;
     v2 = v1->mUnk_00;
@@ -330,7 +330,7 @@ void func_020c4408(struct Unk021249c8 *a0) {
         case 4:
             v9 = &b0;
             *v9 = data_02140c1c;
-            func_020b23f4(a0, (s32(*)()) func_020c454c, (struct Unk020b23f4 *) v9);
+            func_020b23f4(a0, (s32(*)()) func_020c454c, v9);
             return;
         case 5:
             func_020b2360(a0, 0x1000);

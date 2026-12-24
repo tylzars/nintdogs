@@ -175,7 +175,7 @@ u16 *func_020e9510(s32 a0) {
 
     v1 = 0;
     if (a0 == 0x30000) {
-        v1 = &func_020cf098(func_0202816c(func_01ffdb08(data_02159e7c->mUnk_1c)))->mUnk_0c;
+        v1 = &func_020cf098(func_0202816c(func_01ffdb08(data_02159e7c->mUnk_1c)))->mUnk_00.mUnk_0c;
     }
     return v1;
 }

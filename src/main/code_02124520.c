@@ -53,7 +53,7 @@ void func_02124520(struct Unk0212375c *a0) {
     NNSG2dBinaryFileHeader *v5;
     void *v6;
     void *v7;
-    NNSG2dBinaryFileHeader *v8;
+    struct Unk02085ce8 *v8;
     NNSG2dBinaryFileHeader *v9;
 
     a0->mUnk_08 = 0;
@@ -79,7 +79,7 @@ void func_02124520(struct Unk0212375c *a0) {
     func_02103540(2, v6);
     func_0210334c(2, v7);
     func_021032f0(2, v9);
-    a0->mUnk_b4 = (struct Unk02085ce8 *) v8;
+    a0->mUnk_b4 = v8;
     func_020f2774();
     for (v1 = 0; v1 < 4; v1++) {
         func_020f2314(0, v7, v6, data_02131a9c[v1], 0);

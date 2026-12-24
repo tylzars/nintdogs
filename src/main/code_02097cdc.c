@@ -174,9 +174,9 @@ void func_02097cdc(struct Unk02097cdcB *a0, s32 a1, s32 a2, s32 a3, u32 a4, u8 a
                     if (v78) {
                         func_020c629c(v78, a3, v63 & 0xff, &b288);
                         b288.mType = 4;
-                        b288.mWave.mFirst = (u32) v6 & 0xffff;
-                        b288.mWave.mSecond = (u32) v6 >> 0x10;
-                        b288.mKeyAndEnvelope.mUnk_00 = v63;
+                        b288.mSimple.mWave.mFirst = (u32) v6 & 0xffff;
+                        b288.mSimple.mWave.mSecond = (u32) v6 >> 0x10;
+                        b288.mSimple.mKeyAndEnvelope.mUnk_00 = v63;
                         func_020c608c(v78, a3, v63 & 0xff, &b288);
                     }
                 }
@@ -221,9 +221,9 @@ void func_02097cdc(struct Unk02097cdcB *a0, s32 a1, s32 a2, s32 a3, u32 a4, u8 a
             if (v78) {
                 func_020c629c(v78, a3, v13 & 0xff, &b300);
                 b300.mType = 4;
-                b300.mWave.mFirst = (u32) v6 & 0xffff;
-                b300.mWave.mSecond = (u32) v6 >> 0x10;
-                b300.mKeyAndEnvelope.mUnk_00 = v13;
+                b300.mSimple.mWave.mFirst = (u32) v6 & 0xffff;
+                b300.mSimple.mWave.mSecond = (u32) v6 >> 0x10;
+                b300.mSimple.mKeyAndEnvelope.mUnk_00 = v13;
                 func_020c608c(v78, a3, v13 & 0xff, &b300);
             }
         }

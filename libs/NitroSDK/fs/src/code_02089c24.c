@@ -1277,7 +1277,7 @@ s32 func_0208a7b8(s32 a0) {
         .mUnk_00[(s16) (u16) ((u32) ((v2->mSecond + (v1->mUnk_2c.mHour + v2->mMinute)) * 0x10dcd + 1 << 0x10) >> 0x1e)];
 }
 
-void func_0208a664(void *a0, s32 a1, struct Unk0208a664B *a2) {
+void func_0208a664(void *a0, s32 a1, struct Unk020cf098 *a2) {
     struct Unk0208a2b4 *v9;
     const u8 *v2;
     s16 v6;
@@ -1302,7 +1302,7 @@ void func_0208a664(void *a0, s32 a1, struct Unk0208a664B *a2) {
     }
     func_0207306c(v2[0], data_0215422c.mUnk_00);
     func_02089348(2);
-    func_02070b98(a1, a2->mUnk_64);
+    func_02070b98(a1, a2->mUnk_50[10]);
     func_02070b98(a1 + 4, 0x1000 - a2->mUnk_08 << 0xb >> 0x10);
     v9->mUnk_00 = 3;
     for (v6 = 0; v6 < v9->mUnk_00; v6++) {

@@ -4,7 +4,7 @@
 #include "code_02085e88.h"
 #include "main/code_020d2d84.h"
 
-struct Unk02086374;
+struct Unk02086528;
 struct Unk020cb2b0Z;
 struct Unk020cb784Y;
 struct Unk020cb784Z;
@@ -35,7 +35,7 @@ struct Unk020cb784Z {
     /* 08 */ s32 mUnk_08[3];
 };
 
-s32 func_020cad58(struct Unk020cb784Z *a0, struct Unk02085e88 *a1, struct Unk02086374 *a2, struct Unk020861a4Z a3,
+s32 func_020cad58(struct Unk020cb784Z *a0, struct Unk02085e88 *a1, struct Unk02086528 *a2, struct Unk020861a4Z a3,
                   struct Unk020861a4Z a4, s32 a5, s32 a6, u16 *a7, s32 a8, s32 (*a9)(), s32 a10);
 s32 func_020cb204(u32 a0);
 s32 func_020cb244(struct Unk02085e88 *a0, u16 *a1, s32 a2, void (*a3)());

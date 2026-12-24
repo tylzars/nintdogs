@@ -1,4 +1,5 @@
 #include "main/code_020f240c.h"
+#include "main/code_020fbab8.h"
 #include "main/code_020f2664.h"
 #include "code_02002e40.h"
 #include "code_02005e68.h"
@@ -32,14 +33,14 @@ struct Unk020f240c_109 data_02144ca0[16] = {
     {8, 8},    {0x10, 0x10}, {0x20, 0x20}, {0x40, 0x40}, {0x10, 8}, {0x20, 8}, {0x20, 0x10}, {0x40, 0x20},
     {8, 0x10}, {8, 0x20},    {0x10, 0x20}, {0x20, 0x40}, {0, 0},    {0, 0},    {0, 0},       {0, 0}};
 
-void func_020f240c(struct Unk020f240cV *a0, Unk02085d14 *a1, struct Unk020f240cT *a2, s32 a3, s32 a4, s32 a5) {
+void func_020f240c(struct Unk020f240cV *a0, Unk02085d14 *a1, struct Unk020fbde0 *a2, s32 a3, s32 a4, s32 a5) {
     s32 v14;
     s32 v10;
     s32 v11;
     u16 v26;
     u32 v24;
     u32 v25;
-    struct Unk020f2774 *v5;
+    u8 *v5;
     s32 v3;
     s32 v6;
     struct Unk020f240cW *v4;
@@ -51,7 +52,7 @@ void func_020f240c(struct Unk020f240cV *a0, Unk02085d14 *a1, struct Unk020f240cT
     s32 v23;
 
     v5 = data_02159eb8->mUnk_6b18.mUnk_830;
-    v3 = a2->mUnk_0c[a3].mUnk_00;
+    v3 = a2->mUnk_08[a3].mUnk_04;
     v4 = &a0->mUnk_18;
     v6 = GetLayoutEntryRecordCount(a1, v3);
     v7 = GetLayoutEntry(a1, v3);
@@ -81,9 +82,8 @@ void func_020f240c(struct Unk020f240cV *a0, Unk02085d14 *a1, struct Unk020f240cT
             v26 = (v24 >> 3) * (v25 >> 3);
             if (v26 != 0 && v26 <= 0x40) {
                 func_02086528((struct Unk02086528 *) ((u8 *) v18->mUnk_14 + v14 * 0x10),
-                              (struct Unk02007344 *) data_02159eb8->mUnk_6b18.mUnk_830, v24, v25, 0, 0);
-                data_02159eb8->mUnk_6b18.mUnk_830 =
-                    (struct Unk020f2774 *) ((u8 *) data_02159eb8->mUnk_6b18.mUnk_830 + (v26 << 5));
+                              data_02159eb8->mUnk_6b18.mUnk_830, v24, v25, 0, 0);
+                data_02159eb8->mUnk_6b18.mUnk_830 = data_02159eb8->mUnk_6b18.mUnk_830 + (v26 << 5);
             }
             v10 += v24;
             v9 += v26;

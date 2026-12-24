@@ -5042,7 +5042,7 @@ void func_ov003_0218c9d4(struct Unk0200cf88 *a0) {
     struct Unkov003_0218c9d4X *v1;
     struct Unk0214da7c *v2;
     struct Unk0200cfc8Z *v3;
-    struct Unkov003_0218c9d4Z *v4;
+    struct Unk0200cfc8X *v4;
     s32 v5;
     struct Unkov003_02198844B b0;
 
@@ -5050,7 +5050,7 @@ void func_ov003_0218c9d4(struct Unk0200cf88 *a0) {
     if (v1 != 0) {
         v2 = data_0214da7c;
         v3 = v2->mUnk_18 + (s16) v1->mUnk_20;
-        if (v3 != 0 && (v4 = (struct Unkov003_0218c9d4Z *) v2->mUnk_1c + (s16) (v3->mUnk_00 + a0->mUnk_464)) != 0) {
+        if (v3 != 0 && (v4 = v2->mUnk_1c + (s16) (v3->mUnk_00 + a0->mUnk_464)) != 0) {
             a0->mUnk_26c = v4->mUnk_00;
             func_0203910c(a0);
             v5 = func_02037130(a0, 0x102);

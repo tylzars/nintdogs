@@ -2,10 +2,11 @@
 
 #include "types.h"
 #include "main/code_020208f4.h"
+#include "code_02006fd8.h"
 
 struct Unk0207d42cB;
 struct Unk02089ccc;
-struct Unk0208a664B;
+struct Unk020cf098;
 struct Unk020c7c48W;
 struct Unk020c9f94;
 struct Unkov011_0215a8ccZ;
@@ -67,8 +68,7 @@ struct Unkov011_0215ad94 {
 struct Unkov011_0215b3c4B {
     /* 000 */ struct Unk02159e2c *mUnk_00;
     /* 004 */ struct Unk020c7c48W *mUnk_04;
-    /* 008 */ struct Unk0208a664B mUnk_08;
-    /* 070 */ u8 pad_70[0x7f4];
+    /* 008 */ struct Unk020cf098 mUnk_08;
     /* 864 */ u16 mUnk_864;
     /* 866 */ s16 mUnk_866;
     /* 868 */ s16 mUnk_868;

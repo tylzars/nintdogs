@@ -39,12 +39,16 @@ struct Unk020cf000B {
     /* 00 */ u16 mUnk_00[10];
 };
 
-struct Unk020cf000 {
+struct Unk020cf000H {
     /* 0 */ s32 mUnk_00;
     /* 4 */ s32 mUnk_04;
     /* 8 */ u8 pad_08[0x4];
     /* c */ u16 mUnk_0c;
     /* e */ u8 pad_0e[0x4e];
+};
+
+struct Unk020cf000 {
+    /* 00 */ struct Unk020cf000H mUnk_00;
     /* 5c */ u16 mUnk_5c;
     /* 5e */ u16 mUnk_5e;
     /* 60 */ u8 mUnk_60[0x8];

@@ -30,9 +30,9 @@ s32 func_020c629c(SNDBankData *a0, s32 a1, s32 a2, SNDInstData *a3) {
         case INSTRUMENT_KIND_SIMPLE_FOURTH:
         case INSTRUMENT_KIND_SIMPLE_FIFTH:
             v5 = PTR_AT(InstSimple, a0, (v3 >> 8));
-            a3->mWave = v5->mWave;
-            a3->mKeyAndEnvelope = v5->mKeyAndEnvelope;
-            a3->mReleaseAndPan = v5->mReleaseAndPan;
+            a3->mSimple.mWave = v5->mWave;
+            a3->mSimple.mKeyAndEnvelope = v5->mKeyAndEnvelope;
+            a3->mSimple.mReleaseAndPan = v5->mReleaseAndPan;
             break;
         case INSTRUMENT_KIND_DRUM_SET:
             v6 = PTR_AT(InstDrumSet, a0, (v3 >> 8));
@@ -91,7 +91,7 @@ s32 func_020c608c(SNDBankData *a0, s32 a1, s32 a2, SNDInstData *a3) {
         case INSTRUMENT_KIND_SIMPLE_FIFTH:
             a0->mInstOffset[a1] = (v3 & ~0xff) | a3->mType;
             v5 = PTR_AT(InstSimple, a0, (v3 >> 8));
-            *v5 = *(InstSimple *) &a3->mWave;
+            *v5 = a3->mSimple;
             break;
         case INSTRUMENT_KIND_DRUM_SET:
             v6 = PTR_AT(InstDrumSet, a0, (v3 >> 8));

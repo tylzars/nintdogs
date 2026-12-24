@@ -298,7 +298,7 @@ static inline void func_02101b7c_inline(s32 a0, s32 a1) {
 
 void func_02101b7c(void) {
     Unk02085d14 *v1;
-    struct Unk020f240cT *v2;
+    struct Unk020fbde0 *v2;
     s16 v3;
     struct Unk02085ce8 *v4;
     s32 v7;

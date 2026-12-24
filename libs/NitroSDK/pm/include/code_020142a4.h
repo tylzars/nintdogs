@@ -252,16 +252,6 @@ struct Unk02102340Z {
     /* 10 */ struct Unk02073888B *mUnk_10;
 };
 
-struct Unk020ed688Z {
-    /* 00 */ s32 mUnk_00[5];
-};
-
-struct Unk020ed688Y {
-    /* 00 */ struct Unk020ed688Z mUnk_00;
-    /* 14 */ struct Unk020ed688Z mUnk_14;
-    /* 28 */ s32 mUnk_28;
-};
-
 struct Unk020ff1b4Y {
     /* 00 */ s32 pad_00[20];
     /* 50 */ struct Unk020ff1b4Z *mUnk_50;

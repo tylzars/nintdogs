@@ -27,9 +27,9 @@ void func_02098bac(u32 a0, s32 a1, s32 a2) {
     func_020c629c(v2, a2, 0x3c, &b8);
     v3 = &b8;
     v3->mType = 4;
-    b8.mWave.mFirst = a0;
-    b8.mWave.mSecond = a0 >> 0x10;
-    b8.mKeyAndEnvelope.mUnk_00 = 0x3c;
+    b8.mSimple.mWave.mFirst = a0;
+    b8.mSimple.mWave.mSecond = a0 >> 0x10;
+    b8.mSimple.mKeyAndEnvelope.mUnk_00 = 0x3c;
     func_020c608c(v2, a2, 0x3c, v3);
 }
 
@@ -48,9 +48,9 @@ static inline void func_020986c8_inline(void *a0, s32 a1, s32 a2, s32 a3) {
     }
     func_020c629c(v2, a2, a3, &b0);
     b0.mType = 4;
-    b0.mWave.mFirst = (u32) a0 & 0xffff;
-    b0.mWave.mSecond = (u32) a0 >> 0x10;
-    b0.mKeyAndEnvelope.mUnk_00 = a3;
+    b0.mSimple.mWave.mFirst = (u32) a0 & 0xffff;
+    b0.mSimple.mWave.mSecond = (u32) a0 >> 0x10;
+    b0.mSimple.mKeyAndEnvelope.mUnk_00 = a3;
     func_020c608c(v2, a2, a3, &b0);
 }
 

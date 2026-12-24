@@ -141,7 +141,7 @@ static inline void func_ov014_0215a1b8_inline3(void *a0, u32 a1) {
     MIi_CpuClear16(b0, a0, a1);
 }
 
-static inline void func_ov014_0215a1b8_inline4(struct Unk02086374 *a0, struct Unk02085e88 *a1, struct Unk020861a4Z a2,
+static inline void func_ov014_0215a1b8_inline4(struct Unk02086528 *a0, struct Unk02085e88 *a1, struct Unk020861a4Z a2,
                                                struct Unk020861a4Z a3, s32 a4) {
     func_02086004(a1, a0, a2, a3, 1, 1, func_020cbc18((struct Unk020cb9f8 *) data_ov014_0215a840->mUnk_0c, a4),
                   data_ov014_0215a840->mUnk_4c);
@@ -185,7 +185,7 @@ void func_ov014_0215a1b8(void) {
             case 2:
             case 3:
                 v4 = data_ov014_0215a840->mUnk_398;
-                func_ov014_0215a1b8_inline3(v4->mUnk_00, v4->mUnk_10);
+                func_ov014_0215a1b8_inline3(v4->mUnk_00.mUnk_00, v4->mUnk_10);
                 break;
         }
     }
@@ -196,8 +196,8 @@ void func_ov014_0215a1b8(void) {
             b1.mUnk_00_0 = 0x40;
             b1.mUnk_00_12 = 0;
         }
-        func_02086004(data_02159e5c, (struct Unk02086374 *) data_ov014_0215a840->mUnk_398, b1,
-                      *(struct Unk020861a4Z *) &b2, 1, 1, data_ov014_0215a840->mUnk_92, data_ov014_0215a840->mUnk_4c);
+        func_02086004(data_02159e5c, &data_ov014_0215a840->mUnk_398->mUnk_00, b1, *(struct Unk020861a4Z *) &b2, 1, 1,
+                      data_ov014_0215a840->mUnk_92, data_ov014_0215a840->mUnk_4c);
     }
     if (data_ov014_0215a840->mUnk_3a == 5) {
         b3 = func_ov014_0215a1b8_inline();
@@ -206,7 +206,7 @@ void func_ov014_0215a1b8(void) {
             v1 = data_ov014_0215a840->mUnk_84[v2];
             b4.mUnk_00_0 = 0x40 + v2 * 0xc;
             if (v1 != -1) {
-                func_ov014_0215a1b8_inline4((struct Unk02086374 *) data_ov014_0215a840->mUnk_398, data_02159e5c, b3, b4,
+                func_ov014_0215a1b8_inline4(&data_ov014_0215a840->mUnk_398->mUnk_00, data_02159e5c, b3, b4,
                                             data_ov014_0215a840->mUnk_84[v2]);
             }
         }
@@ -217,7 +217,7 @@ void func_ov014_0215a170(void) {
     struct Unk02007344 *v1;
 
     v1 = data_ov014_0215a840->mUnk_398;
-    func_0208022c(v1->mUnk_00, v1->mUnk_10);
+    func_0208022c(v1->mUnk_00.mUnk_00, v1->mUnk_10);
     func_02007344(data_ov014_0215a840->mUnk_398, 0, 0);
 }
 

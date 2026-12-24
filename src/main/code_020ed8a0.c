@@ -49,7 +49,7 @@ static inline void func_020edfdc_inline(void) {
 }
 
 static inline void func_020edfdc_inline2(struct Unk0215a028 *a0) {
-    struct Unk020edfdcC *v1;
+    struct Unk02102c34X *v1;
     void *v2;
     void *v3;
     struct Unk020fbde0 *v4;
@@ -80,12 +80,12 @@ static inline void func_020edfdc_inline3(struct Unk0215a028 *a0) {
 
 static inline void func_020edfdc_inline4(struct Unk020edfdc *a0) {
     struct Unk02104164 *v1;
-    struct Unk021041e0Z *v2;
+    struct Unk02102c34X *v2;
     struct Unk02103848 *v3;
     s32 v4;
 
     v1 = &a0->mUnk_528;
-    v2 = (struct Unk021041e0Z *) &a0->mUnk_7bc;
+    v2 = &a0->mUnk_7bc;
     v3 = &v1->mUnk_24;
     if (a0->mUnk_7bc.mUnk_00 != 0) {
         func_021041e0(v2);
@@ -278,9 +278,9 @@ void func_020ed8a0(void) {
     struct Unk02102c34X *v2;
     struct Unk020edfdc *v4;
     struct Unk02103848 *v7;
-    struct Unk020edfdcC *v6;
+    struct Unk02102c34X *v6;
     struct Unk02104164 *v5;
-    struct Unk020edfdcC *v10;
+    struct Unk02102c34X *v10;
     s32 v8;
     struct Unk02102c34X *v11;
     struct Unk0215a028 *v9;
@@ -346,7 +346,7 @@ void func_020ed8a0(void) {
             return;
         }
         reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x300010) | 0x200010;
-        func_021041e0((struct Unk021041e0Z *) v10);
+        func_021041e0(v10);
         return;
     }
     v4 = (struct Unk020edfdc *) v9->mUnk_1dec;
@@ -379,7 +379,7 @@ void func_020ed8a0(void) {
     }
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_838 = 0;
     if (v6->mUnk_00 != 0) {
-        func_021041e0((struct Unk021041e0Z *) v6);
+        func_021041e0(v6);
     }
     switch (data_02159eb4->mUnk_b8) {
         case 0xa:

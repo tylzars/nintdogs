@@ -521,9 +521,9 @@ s32 func_020c6c18(NNSFndHeapHandle a0, s32 a1, struct Unk02123cfc_108 *a2) {
     v2 = "FCE";
     func_0205ece8(b4, 0x40, "/OwnerIcon/%s.narc", v1);
     v3 = 0;
-    a2->mUnk_00 = (NNSG2dBinaryFileHeader *) v3;
-    a2->mUnk_04 = (Unk02085d14 *) v3;
-    a2->mUnk_08 = (NNSG2dPaletteData *) v3;
+    a2->mUnk_00 = 0;
+    a2->mUnk_04 = 0;
+    a2->mUnk_08 = 0;
     InitFile(&b68);
     if (FS_OpenFile(&b68, b4) != 0) {
         v4 = b68.mProp.w.mUnk_08 - b68.mProp.w.mUnk_04;
@@ -560,9 +560,9 @@ void func_020c6a7c(NNSFndHeapHandle a0, s32 a1, s32 a2, struct Unk02123cfc_108 *
     b4[4] = b4[4] + a2;
     func_0205ece8(b10, 0x40, "/DogIconArc/%s.narc", b4);
     v2 = 0;
-    a3->mUnk_00 = (NNSG2dBinaryFileHeader *) v2;
-    a3->mUnk_04 = (Unk02085d14 *) v2;
-    a3->mUnk_08 = (NNSG2dPaletteData *) v2;
+    a3->mUnk_00 = 0;
+    a3->mUnk_04 = 0;
+    a3->mUnk_08 = 0;
     InitFile(&b76.mUnk_00);
     if (FS_OpenFile(&b76.mUnk_00, b10) != 0) {
         v3 = b76.mUnk_00.mProp.w.mUnk_08 - b76.mUnk_00.mProp.w.mUnk_04;

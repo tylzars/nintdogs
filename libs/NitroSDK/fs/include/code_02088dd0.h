@@ -145,7 +145,7 @@ extern NNSSndArc data_02154270;
 
 void func_02089a4c(struct Unk0207d42cB **a0);
 
-struct Unk0208a664B;
+struct Unk020cf098;
 struct Unk0208a824B;
 struct Unk0208a824C;
 struct Unk021293b0;

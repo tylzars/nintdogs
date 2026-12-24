@@ -6,7 +6,6 @@
 
 struct Unk0200cf88;
 struct Unkov006_0215a8e8T;
-struct Unkov006_0215a8e8U;
 
 struct Unkov006_0215a8e8T {
     /* 00 */ s32 pad_00[1];
@@ -14,12 +13,6 @@ struct Unkov006_0215a8e8T {
     /* 06 */ u8 pad_06[0x2];
     /* 08 */ u8 mUnk_08[0x18];
     /* 20 */ s32 mUnk_20;
-};
-
-struct Unkov006_0215a8e8U {
-    /* 00 */ Vec3 mUnk_00;
-    /* 0c */ s32 pad_0c[6];
-    /* 24 */ s32 mUnk_24;
 };
 
 void func_ov006_0215a8e8(struct Unk0200cf88 *a0);

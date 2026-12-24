@@ -79,7 +79,7 @@ void func_021076a4(struct Unk021076a4 *a0) {
     NNSG2dBinaryFileHeader *v6;
     s32 v9;
     Unk02085d14 *v7;
-    struct Unk020f240cT *v8;
+    struct Unk020fbde0 *v8;
     struct Unk02085ce8 *v10;
     s32 v11;
     s32 v12;
@@ -166,13 +166,13 @@ void func_021076a4(struct Unk021076a4 *a0) {
         v19++;
     } while (v19 < 3);
     v22 = data_02159eb4;
-    v23 = v22->mUnk_53f4.mUnk_00.mUnk_00;
+    v23 = v22->mUnk_53f4.mUnk_00.mUnk_00.mUnk_00;
     v24 = &v22->mUnk_53f4;
     func_020ecdcc(&v1->mUnk_08, 2, 0x15, 0x20, 4, v23, 0, 0);
-    func_020ecdcc(&v1->mUnk_30, 2, 0x15, 0x24, 2, v24->mUnk_00.mUnk_04, 0, 0);
-    func_020ecdcc(&v1->mUnk_58, 2, 0x15, 0x27, 2, v24->mUnk_00.mUnk_08, 0, 0);
-    func_020ecdcc(&v1->mUnk_80, 2, 0x15, 0x29, 2, v24->mUnk_00.mUnk_0c, 0, 0);
-    func_020ecdcc(&v1->mUnk_a8, 2, 0x15, 0x2c, 2, v24->mUnk_10, 0, 0);
+    func_020ecdcc(&v1->mUnk_30, 2, 0x15, 0x24, 2, v24->mUnk_00.mUnk_00.mUnk_04, 0, 0);
+    func_020ecdcc(&v1->mUnk_58, 2, 0x15, 0x27, 2, v24->mUnk_00.mUnk_00.mUnk_08, 0, 0);
+    func_020ecdcc(&v1->mUnk_80, 2, 0x15, 0x29, 2, v24->mUnk_00.mUnk_00.mUnk_0c, 0, 0);
+    func_020ecdcc(&v1->mUnk_a8, 2, 0x15, 0x2c, 2, v24->mUnk_00.mUnk_10, 0, 0);
     func_02102c14(2, 0x1f, 0);
     v25 = func_020fc51c();
     func_02102bc0(2, data_02146fb0, v25);
@@ -210,12 +210,12 @@ void func_0210759c(struct Unk021076a4 *a0) {
 
     v1 = &data_02159eb4->mUnk_53f4;
     if (v1->mUnk_28 != 0) {
-        func_020ecc78(&a0->mUnk_08, v1->mUnk_00.mUnk_00);
-        func_020ecc78(&a0->mUnk_30, v1->mUnk_00.mUnk_04);
-        func_020ecc78(&a0->mUnk_58, v1->mUnk_00.mUnk_08);
+        func_020ecc78(&a0->mUnk_08, v1->mUnk_00.mUnk_00.mUnk_00);
+        func_020ecc78(&a0->mUnk_30, v1->mUnk_00.mUnk_00.mUnk_04);
+        func_020ecc78(&a0->mUnk_58, v1->mUnk_00.mUnk_00.mUnk_08);
         if (func_020fc51c() == 0) {
-            func_020ecc78(&a0->mUnk_80, v1->mUnk_00.mUnk_0c);
-            func_020ecc78(&a0->mUnk_a8, v1->mUnk_10);
+            func_020ecc78(&a0->mUnk_80, v1->mUnk_00.mUnk_00.mUnk_0c);
+            func_020ecc78(&a0->mUnk_a8, v1->mUnk_00.mUnk_10);
         }
     }
     func_020fc27c(2, 0x11, 0x12, 0xffff);

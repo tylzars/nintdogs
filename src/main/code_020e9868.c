@@ -63,7 +63,7 @@ u16 *func_020ea260(s32 a0, s32 a1) {
     v2 = data_021445e8;
     switch ((u32) a0) {
         case 0x30000:
-            v2 = &func_020cf098(func_0202816c(func_01ffdb08(data_02159e7c->mUnk_1c)))->mUnk_0c;
+            v2 = &func_020cf098(func_0202816c(func_01ffdb08(data_02159e7c->mUnk_1c)))->mUnk_00.mUnk_0c;
             break;
         case 0x30002:
             if (a1 == 0) {
@@ -139,7 +139,7 @@ u16 *func_020ea1a0(s32 a0) {
         case 0x30000:
             v2 = func_020cf000(data_02159e94->mUnk_140);
             if (v2) {
-                v1 = &v2->mUnk_0c;
+                v1 = &v2->mUnk_00.mUnk_0c;
             }
             break;
         case 0x30003:

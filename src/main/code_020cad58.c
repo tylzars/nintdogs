@@ -349,7 +349,7 @@ static inline s32 func_020cad58_inline(struct Unk020861a4Z a0, s32 a1) {
     return a1;
 }
 
-s32 func_020cad58(struct Unk020cb784Z *a0, struct Unk02085e88 *a1, struct Unk02086374 *a2, struct Unk020861a4Z a3,
+s32 func_020cad58(struct Unk020cb784Z *a0, struct Unk02085e88 *a1, struct Unk02086528 *a2, struct Unk020861a4Z a3,
                   struct Unk020861a4Z a4, s32 a5, s32 a6, u16 *a7, s32 a8, s32 (*a9)(), s32 a10) {
     u16 *v1;
     s32 v2;

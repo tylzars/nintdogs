@@ -827,7 +827,7 @@ void func_0209d5f8(struct Unk0209ba74 *a0) {
     func_020d2c64(8, v3, v4, 0, 0);
 }
 
-void func_0209d0ac(struct Unk0209ba74 *a0, Unk02085d14 *a1, struct Unk020f240cT *a2, struct Unk02085ce8 *a3) {
+void func_0209d0ac(struct Unk0209ba74 *a0, Unk02085d14 *a1, struct Unk020fbde0 *a2, struct Unk02085ce8 *a3) {
     s32 v1;
     struct Unk0209ba74B *v2;
     s32 v3;

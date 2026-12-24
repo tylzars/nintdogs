@@ -9,7 +9,7 @@ struct Unk020b8774B;
 struct Unk0206ab00;
 struct Unk0208ad24;
 struct Unk021249c8;
-struct Unk020b23f4;
+struct Unk0213eaa8B;
 struct Unk020b257cZ;
 struct Unk020b2c40;
 struct Unk020b89fc;
@@ -33,7 +33,7 @@ extern s32 data_0213ec54;
 extern s32 data_0213ec58;
 extern s32 data_0213ec5c;
 
-void func_020b23f4(struct Unk021249c8 *a0, s32 (*a1)(), struct Unk020b23f4 *a2);
+void func_020b23f4(struct Unk021249c8 *a0, s32 (*a1)(), struct Unk0213eaa8B *a2);
 void func_020b257c(struct Unk021249c8 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
 void func_020b26f0(void *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 void func_020b2748(struct Unk021249c8 *a0, s32 a1);

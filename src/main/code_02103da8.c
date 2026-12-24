@@ -99,7 +99,7 @@ void func_02104240(struct Unk02104240 *a0) {
     data_02159eb4->mUnk_4868 = 1;
 }
 
-void func_021041e0(struct Unk021041e0Z *a0) {
+void func_021041e0(struct Unk02102c34X *a0) {
     struct Unk0215a028 *v1;
 
     v1 = data_02159eb4;

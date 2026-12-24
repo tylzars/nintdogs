@@ -433,7 +433,7 @@ static inline s32 func_020f30a4_inline(struct Unk02085e88 *a0, u16 a1) {
     return v7;
 }
 
-void func_020f30a4(struct Unk02085e88 *a0, struct Unk02086374 *a1, struct Unk020861a4Z a2, struct Unk020861a4Z a3,
+void func_020f30a4(struct Unk02085e88 *a0, struct Unk02086528 *a1, struct Unk020861a4Z a2, struct Unk020861a4Z a3,
                    s32 a4, s32 a5, u16 *a6, s32 a7, s32 a8) {
     u16 v7;
     s32 v6;

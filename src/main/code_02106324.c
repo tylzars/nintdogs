@@ -91,7 +91,7 @@ void func_02106454(struct Unk02106454X *a0) {
     s32 v10;
     s32 v13;
     Unk02085d14 *v11;
-    struct Unk020f240cT *v12;
+    struct Unk020fbde0 *v12;
     struct Unk02085ce8 *v14;
     s32 v15;
     s32 v16;

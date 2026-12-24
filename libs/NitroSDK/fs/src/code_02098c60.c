@@ -17,7 +17,7 @@
 #include "code_020c608c.h"
 #include "sound_archive_open_and_lookup.h"
 
-struct Unk02154e50 data_02154e50[40];
+struct Unk020978b8B data_02154e50[40];
 
 u32 data_0213d1ac = 0x9c40;
 s8 *data_02154e20;
@@ -56,7 +56,7 @@ void func_02099544(s32 a0) {
     v1 += 4;
     for (; v2 < data_0213d1ac; v2 += 2) {
         if (v2 % (data_0213d1ac / 0x28) == 0) {
-            ((struct Unk020978b8B *) data_02154e50)[v2 / (data_0213d1ac / 0x28)] = b0;
+            data_02154e50[v2 / (data_0213d1ac / 0x28)] = b0;
         }
         func_020977a0(v1++, b4, 2, &b0);
     }
@@ -68,11 +68,10 @@ static inline s32 func_02098c60_inline(u32 a0) {
 
     if (a0 % (data_0213d1ac / 0x28) == 0) {
         v2 = a0 / (data_0213d1ac / 0x28);
-        if (data_02154e24.mUnk_00 == ((struct Unk020978b8B *) data_02154e50)[v2].mUnk_00 &&
-            data_02154e24.mUnk_02 == ((struct Unk020978b8B *) data_02154e50)[v2].mUnk_02) {
+        if (data_02154e24.mUnk_00 == data_02154e50[v2].mUnk_00 && data_02154e24.mUnk_02 == data_02154e50[v2].mUnk_02) {
             return 1;
         }
-        ((struct Unk020978b8B *) data_02154e50)[v2] = data_02154e24;
+        data_02154e50[v2] = data_02154e24;
     }
     return 0;
 }
@@ -105,12 +104,12 @@ void func_020992dc(struct Unk02097a2c *a0, struct Unk02154228 *a1, s32 a2, s32 a
     }
     data_02154e24.mUnk_00 = ((struct Unk020992dcB *) q)->mUnk_00;
     data_02154e24.mUnk_02 = ((struct Unk020992dcB *) q)->mUnk_02;
-    func_020976e8((struct Unk020978b8B *) &data_02154e24, p[0]);
+    func_020976e8(&data_02154e24, p[0]);
     ((struct Unk020992dcB *) q)->mUnk_00 = data_02154e24.mUnk_00;
     ((struct Unk020992dcB *) q)->mUnk_02 = data_02154e24.mUnk_02;
     q += 4;
     i = (u32) v1 / (data_0213d1ac / 0x28);
-    data_02154e24 = ((struct Unk020978b8B *) data_02154e50)[i];
+    data_02154e24 = data_02154e50[i];
     i *= data_0213d1ac / 0x28;
     q += i >> 1;
     while (i < v1) {
@@ -225,9 +224,9 @@ static inline void func_02098c60_inline2(u32 a0, s32 a1, s32 a2, s32 a3) {
     }
     func_020c629c(v2, a2, a3, &b0);
     b0.mType = 4;
-    b0.mWave.mFirst = a0;
-    b0.mWave.mSecond = a0 >> 0x10;
-    b0.mKeyAndEnvelope.mUnk_00 = a3;
+    b0.mSimple.mWave.mFirst = a0;
+    b0.mSimple.mWave.mSecond = a0 >> 0x10;
+    b0.mSimple.mKeyAndEnvelope.mUnk_00 = a3;
     func_020c608c(v2, a2, a3, &b0);
 }
 

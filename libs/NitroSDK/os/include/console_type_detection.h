@@ -17,14 +17,6 @@
 
 #define HW_CHECK_DEBUGGER_BUF2 ((u16 *) 0x027ffc14)
 
-typedef struct OSThreadInfo {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ OSThread *mUnk_04;
-    /* 08 */ OSThread *mUnk_08;
-    /* 0c */ void (*mUnk_0c)(OSThread *, OSThread *);
-} OSThreadInfo;
-
 typedef struct CARDRomRegion {
     /* 00 */ u32 mOffset;
     /* 04 */ u32 mLength;
@@ -232,7 +224,7 @@ typedef struct OSSystemWork {
     /* 396 */ u16 mWmCallbackControl;
     /* 398 */ u16 mUnk_398;
     /* 39a */ u8 mUnk_39a[6];
-    /* 3a0 */ struct OSThreadInfo *mUnk_3a0;
+    /* 3a0 */ struct ThreadSystem *mUnk_3a0;
     /* 3a4 */ u8 mUnk_3a4[4];
     /* 3a8 */ vu16 mButtonXY;
     /* 3aa */ u16 mTouchPanel[2];

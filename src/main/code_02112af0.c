@@ -404,14 +404,14 @@ void func_02112dd0(struct Unk021249c8 *a0) {
 void func_02112cac(struct Unk021249c8 *a0) {
     s32 v1;
     struct Unk0210c990 *v2;
-    struct Unk02112cacZ *v3;
+    struct Unk0213eaa8B *v3;
     s32 v4;
     s32 v5;
     s32 v6;
     struct Unk020138fcB *v7;
     Vec3 b0;
     Vec3 b12;
-    struct Unk02112cacZ b24;
+    struct Unk0213eaa8B b24;
 
     v1 = a0->mUnk_8c.mUnk_04;
     v2 = (struct Unk0210c990 *) a0->mUnk_214;
@@ -421,8 +421,8 @@ void func_02112cac(struct Unk021249c8 *a0) {
             break;
         case 4:
             v3 = &b24;
-            v3->mUnk_00 = data_0214a098.mUnk_00;
-            func_020b23f4(a0, (s32(*)()) func_02112dd0, (struct Unk020b23f4 *) v3);
+            *v3 = data_0214a098.mUnk_00;
+            func_020b23f4(a0, (s32(*)()) func_02112dd0, v3);
             break;
         case 0:
         case 2:

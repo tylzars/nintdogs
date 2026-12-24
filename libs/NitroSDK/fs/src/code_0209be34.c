@@ -42,7 +42,7 @@
 #include "main/code_0211a420.h"
 #include "screen_data_unpack.h"
 
-void func_0209cfb4(struct Unk0209ba74 *a0, Unk02085d14 *a1, struct Unk020f240cT *a2) {
+void func_0209cfb4(struct Unk0209ba74 *a0, Unk02085d14 *a1, struct Unk020fbde0 *a2) {
     s32 v3;
     s32 v2;
     s32 v4;
@@ -462,7 +462,7 @@ void func_0209be50(struct Unk0209ba74 *a0) {
     s32 v9;
     const struct Unk0212bdd0 *v10;
     NNSG2dBinaryFileHeader *v12;
-    NNSG2dBinaryFileHeader *v13;
+    struct Unk020fbde0 *v13;
     void *v14;
     void *v15;
     NNSG2dBinaryFileHeader *v16;
@@ -598,9 +598,9 @@ void func_0209be50(struct Unk0209ba74 *a0) {
     a0->mUnk_08 = func_020cef48();
     func_020f2774();
     if (*v3 == 0) {
-        func_0209d0ac(a0, v15, (struct Unk020f240cT *) v13, v14);
+        func_0209d0ac(a0, v15, v13, v14);
     } else {
-        func_0209cfb4(a0, v15, (struct Unk020f240cT *) v13);
+        func_0209cfb4(a0, v15, v13);
     }
     v20 = v1->mUnk_00;
     v21 = v20 == 3 || v20 == 4;

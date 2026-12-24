@@ -58,8 +58,8 @@ struct Unk0214a200 data_0214a200 = {{0, 0, 0, 1, 1, 0x4cd}};
 
 void func_02114048(struct Unk021249c8 *a0) {
     s32 v1;
-    struct Unk020b23f4 *v2;
-    struct Unk020b23f4 b24;
+    struct Unk0213eaa8B *v2;
+    struct Unk0213eaa8B b24;
 
     v1 = a0->mUnk_8c.mUnk_04;
     switch (v1) {
@@ -77,7 +77,7 @@ void func_02114048(struct Unk021249c8 *a0) {
             return;
         case 4:
             v2 = &b24;
-            v2->mUnk_00 = data_0214a200.mUnk_00;
+            *v2 = data_0214a200.mUnk_00;
             func_020b23f4(a0, (s32(*)()) func_02114198, v2);
             return;
         case 5:

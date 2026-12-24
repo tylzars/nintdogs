@@ -104,7 +104,7 @@ void func_ov027_0215a308(void) {
     v3->mUnk_04 = func_020073e4(v1, 0x20, 0x18, 0);
     v4 = v3->mUnk_04;
     b16 = 0;
-    MIi_CpuClear16(b16, v4->mUnk_00, v4->mUnk_10);
+    MIi_CpuClear16(b16, v4->mUnk_00.mUnk_00, v4->mUnk_10);
     for (v5 = 0; v5 < 0x18; v5++) {
         v6 = 0;
         do {
@@ -143,7 +143,7 @@ void func_ov027_0215a204(void) {
     struct Unk02007344 *v1;
 
     v1 = data_ov027_0215a660->mUnk_04;
-    func_0208022c(v1->mUnk_00, v1->mUnk_10);
+    func_0208022c(v1->mUnk_00.mUnk_00, v1->mUnk_10);
     func_02007344(data_ov027_0215a660->mUnk_04, 0, 0);
 }
 
@@ -170,7 +170,7 @@ s32 func_ov027_0215a0a0(void) {
         }
         func_02003fa4();
         v7 = data_ov027_0215a660->mUnk_04;
-        func_0208022c(v7->mUnk_00, v7->mUnk_10);
+        func_0208022c(v7->mUnk_00.mUnk_00, v7->mUnk_10);
         func_02007344(data_ov027_0215a660->mUnk_04, 0, 0);
         func_02003eec();
     } while (v1 != 0);

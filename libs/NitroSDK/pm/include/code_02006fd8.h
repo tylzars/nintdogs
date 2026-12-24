@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "code_02093754.h"
 #include "code_02002e40.h"
 #include "code_02005e68.h"
 #include "code_020033f8.h"
@@ -41,7 +42,6 @@ struct Unk0200cf88;
 struct Unk02027b28B;
 struct Unk020cf098;
 struct Unk0206ab00;
-struct Unk02086528;
 struct NNSSndSeqPlayer;
 struct Unk0208a2b4;
 struct Unk0214d758;
@@ -202,15 +202,6 @@ struct Unk0208a2b4 {
     /* 84 */ s32 mUnk_84;
     /* 88 */ u16 mUnk_88;
     /* 8a */ u16 mUnk_8a;
-};
-
-struct Unk02086528 {
-    /* 0 */ struct Unk02007344 *mUnk_00;
-    /* 4 */ u16 mUnk_04;
-    /* 6 */ u16 mUnk_06;
-    /* 8 */ u16 mUnk_08;
-    /* a */ u8 pad_0a[0x2];
-    /* c */ s32 mUnk_0c;
 };
 
 extern NNSGfdVramTransferTask *data_0214d754;
@@ -1017,7 +1008,7 @@ struct Unk02041bfc {
 };
 
 struct Unk0204386cB {
-    /* 0 */ u8 mUnk_00[20][0x13c];
+    /* 0 */ struct Unk02093bc4 mUnk_00[20];
 };
 
 struct Unk0204386cC {
@@ -1193,9 +1184,9 @@ struct Unk021249c8 {
     /* 06e */ u16 mUnk_6e;
     /* 070 */ u16 mUnk_70;
     /* 072 */ u16 mUnk_72;
-    /* 074 */ void *mUnk_74;
+    /* 074 */ struct Unk020c95fcV *mUnk_74;
     /* 078 */ struct Unk020c93d4 *mUnk_78;
-    /* 07c */ void *mUnk_7c;
+    /* 07c */ struct Unk020c93d4 *mUnk_7c;
     /* 080 */ void *mUnk_80;
     /* 084 */ u16 mUnk_84;
     /* 086 */ u16 mUnk_86;
@@ -1316,7 +1307,7 @@ struct Unk020cf098 {
     /* 018 */ s16 mUnk_18[0x12];
     /* 03c */ s16 mUnk_3c[10];
     /* 050 */ s16 mUnk_50[11];
-    /* 066 */ u16 mUnk_66;
+    /* 066 */ s16 mUnk_66;
     /* 068 */ s16 mUnk_68;
     /* 06a */ s16 mUnk_6a;
     /* 06c */ s16 mUnk_6c;

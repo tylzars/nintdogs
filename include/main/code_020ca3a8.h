@@ -21,7 +21,7 @@ struct Unk020ca574;
 struct Unk020ca6f4;
 struct Unk020caa40;
 struct Unk02085e88;
-struct Unk02086374;
+struct Unk02086528;
 struct Unk02140fe8;
 struct Unk02159e2c;
 

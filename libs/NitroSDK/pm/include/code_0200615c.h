@@ -15,6 +15,7 @@ void func_020061f4(s32 a0);
 s32 func_0200615c(void);
 
 #include "code_02002e40.h"
+#include "code_020861e0.h"
 #include "code_02005e68.h"
 #include "code_020033f8.h"
 #include "screen_data_unpack.h"
@@ -23,10 +24,7 @@ s32 func_0200615c(void);
 
 struct Unk02003798;
 struct Unk020068b4Z;
-struct Unk02006c04;
-struct Unk02073accY;
 struct Unk02006c64B;
-struct Unk02006c64C;
 struct Unk02006cb4;
 struct Unk02007344;
 struct Unk02073a6cB;
@@ -42,30 +40,14 @@ struct Unk020068b4Z {
     /* 2 */ u16 mUnk_02;
 };
 
-struct Unk02006c04 {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ struct Unk02073accY *mUnk_04;
-};
-
 struct Unk02006c64B {
     /* 0 */ s32 mUnk_00;
     /* 4 */ u16 mUnk_04;
     /* 6 */ u8 pad_06[0x6];
 };
 
-struct Unk02006c64C {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ u16 mUnk_04;
-    /* 6 */ u8 pad_06[0x2];
-};
-
 struct Unk02007344 {
-    /* 00 */ u8 *mUnk_00;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u8 pad_0a[0x6];
+    /* 00 */ struct Unk02086528 mUnk_00;
     /* 10 */ u32 mUnk_10;
 };
 

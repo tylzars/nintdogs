@@ -30,9 +30,9 @@ u32 SND_GetNextInstData(SNDBankData *bank, SNDInstData *inst, SNDInstPos *pos) {
             case INSTRUMENT_KIND_SIMPLE_FOURTH:
             case INSTRUMENT_KIND_SIMPLE_FIFTH:
                 simple = PTR_AT(InstSimple, bank, (entry >> 8));
-                inst->mWave = simple->mWave;
-                inst->mKeyAndEnvelope = simple->mKeyAndEnvelope;
-                inst->mReleaseAndPan = simple->mReleaseAndPan;
+                inst->mSimple.mWave = simple->mWave;
+                inst->mSimple.mKeyAndEnvelope = simple->mKeyAndEnvelope;
+                inst->mSimple.mReleaseAndPan = simple->mReleaseAndPan;
                 pos->mPrgNo++;
                 return 1;
             case INSTRUMENT_KIND_DRUM_SET:

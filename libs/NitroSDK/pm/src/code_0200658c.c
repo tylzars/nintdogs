@@ -186,8 +186,8 @@ struct Unk02006cb4 *func_02006cb4(struct Unk0207d42cB **a0, s32 a1) {
 
 void func_02006c64(struct Unk02006cb4 *a0, struct Unk02006c64B *a1) {
     u32 v1;
-    struct Unk02006c64C *v2;
-    struct Unk02006c64C *a;
+    struct Unk02073accY *v2;
+    struct Unk02073accY *a;
 
     v1 = a0->mUnk_02;
     if (v1 >= a0->mUnk_00) {
@@ -195,12 +195,12 @@ void func_02006c64(struct Unk02006cb4 *a0, struct Unk02006c64B *a1) {
     }
     v2 = a0->mUnk_04;
     a = &v2[v1];
-    a->mUnk_00 = a1->mUnk_00;
+    a->mUnk_00B = a1->mUnk_00;
     a->mUnk_04 = a1->mUnk_04;
     a0->mUnk_02 = a0->mUnk_02 + 1;
 }
 
-void func_02006c04(struct Unk02006c04 *a0, void *a1, s32 *a2, void *a3, u16 a4, s32 a5) {
+void func_02006c04(struct Unk02006cb4 *a0, void *a1, s32 *a2, void *a3, u16 a4, s32 a5) {
     s32 v1;
 
     v1 = a0->mUnk_02;

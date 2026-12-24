@@ -263,7 +263,7 @@ void func_020fda08(struct Unk020fd7f4 *a0) {
     u16 *v2;
     s32 v3;
     Unk02085d14 *v4;
-    struct Unk020f240cT *v5;
+    struct Unk020fbde0 *v5;
     s32 v6;
     s32 v7;
     s32 v8;

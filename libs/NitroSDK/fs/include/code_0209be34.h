@@ -2,6 +2,7 @@
 
 #include "types.h"
 
+struct Unk020fbde0;
 struct Unk0209be34;
 struct Unk0212bdd0;
 struct Unk0212be60;
@@ -11,8 +12,6 @@ struct Unk020cb9f8;
 struct Unk020cba04;
 struct Unk020cba04B;
 struct Unk020cba74;
-struct Unk020f240cT;
-struct Unk020f240cU;
 struct Unk02159e30B;
 
 struct Unk0209be34 {
@@ -79,16 +78,6 @@ struct Unk020cba74 {
     /* b */ u8 mUnk_0b;
 };
 
-struct Unk020f240cU {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 pad_04[1];
-};
-
-struct Unk020f240cT {
-    /* 0 */ s32 pad_00[3];
-    /* c */ struct Unk020f240cU mUnk_0c[1];
-};
-
 struct Unk02159e30B {
     /* 00 */ s32 mUnk_00;
     /* 04 */ struct Unk020cb9f8 *mUnk_04[2];
@@ -148,4 +137,4 @@ struct Unk0209cfb4Y {
 };
 
 void func_0209cd9c(struct Unk0209ba74 *a0);
-void func_0209cfb4(struct Unk0209ba74 *a0, Unk02085d14 *a1, struct Unk020f240cT *a2);
+void func_0209cfb4(struct Unk0209ba74 *a0, Unk02085d14 *a1, struct Unk020fbde0 *a2);

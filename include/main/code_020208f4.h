@@ -2278,7 +2278,6 @@ void func_0203eb70(struct Unk0200cf88 *a0);
 
 struct Unk0206ccdc;
 struct Unk0206ccdcC;
-struct Unk0208a664B;
 struct Unk020aaa80;
 struct Unk020aaa80B;
 struct Unk020aaa80C;
@@ -2302,17 +2301,6 @@ struct Unk0206ccdcC {
 
 struct Unk0206ccdc {
     /* 0 */ struct Unk0206ccdcC mUnk_00;
-};
-
-struct Unk0208a664B {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u8 mUnk_02;
-    /* 03 */ u8 pad_03[0x5];
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u8 pad_10[0x54];
-    /* 64 */ s16 mUnk_64;
-    /* 66 */ s16 mUnk_66;
 };
 
 struct Unk020aaa80 {

@@ -95,7 +95,7 @@ void func_02086548(struct Unk02085e88 *a0, struct Unk02086548H *a1) {
     } while (v4 < v9);
 }
 
-void func_02086528(struct Unk02086528 *a0, struct Unk02007344 *a1, s32 a2, s32 a3, s32 a4, s32 a5) {
+void func_02086528(struct Unk02086528 *a0, u8 *a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     a0->mUnk_00 = a1;
     a0->mUnk_04 = a2;
     a0->mUnk_06 = a3;
@@ -135,20 +135,20 @@ s32 func_02086410(struct Unk02085e88 *a0, u32 a1) {
     return func_020864c4(a1, 0, a0->mUnk_18 - 1, a0->mUnk_04, v1, a0->mUnk_12);
 }
 
-void func_020863bc(struct Unk02085e88 *a0, struct Unk02086374 *a1, s32 a2, s32 a3, u16 a4, s32 a5) {
+void func_020863bc(struct Unk02085e88 *a0, struct Unk02086528 *a1, s32 a2, s32 a3, u16 a4, s32 a5) {
     func_020861e0(a0, a1, a2, a3, (u16) func_02086410(a0, a4), a5);
 }
 
-s32 func_02086374(struct Unk02086374 *a0, s32 a1, s32 a2) {
+s32 func_02086374(struct Unk02086528 *a0, s32 a1, s32 a2) {
     s32 v1;
     s32 v2;
 
     v1 = a0->mUnk_04 << 4;
-    v2 = a0->mUnk_00 + (v1 / 8 * (a2 >> 3) + (a1 >> 3 << 4) << 1);
+    v2 = (s32) a0->mUnk_00 + (v1 / 8 * (a2 >> 3) + (a1 >> 3 << 4) << 1);
     return v2 + ((a2 & 7) << 2);
 }
 
-void func_020861e0(struct Unk02085e88 *a0, struct Unk02086374 *a1, s32 a2, s32 a3, u16 a4, s32 a5) {
+void func_020861e0(struct Unk02085e88 *a0, struct Unk02086528 *a1, s32 a2, s32 a3, u16 a4, s32 a5) {
     struct Unk02085eb0 b0;
     s32 v1;
     s32 v2;

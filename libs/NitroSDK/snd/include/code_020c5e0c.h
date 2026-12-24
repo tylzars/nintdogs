@@ -6,13 +6,6 @@
 #define KEY_SPLIT_ENTRY_COUNT 8
 #define SOUND_COMMAND_ID_PASS_WORK_POINTER 0x1d
 
-// A simple instrument: mWave, then the pair mSecondPair and the halfword mLastHalfword, copied unchanged.
-typedef struct InstSimple {
-    /* 00 */ UnsignedHalfwordPair mWave;
-    /* 04 */ InstKeyAndEnvelope mKeyAndEnvelope;
-    /* 08 */ u16 mReleaseAndPan;
-} InstSimple;
-
 // Values of SNDInstData.mType. The five simple types share the InstSimple layout; the code does not tell them apart.
 enum {
     INSTRUMENT_KIND_SIMPLE_FIRST = 1,

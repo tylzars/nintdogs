@@ -383,9 +383,9 @@ s32 func_020ae108(s32 a0) {
            data_0213ea3c;
 }
 
-void func_020adef0(struct Unk020adef0 *a0, struct Unk0206ab00 *a1, struct Unk020adef0C *a2, s32 a3, s32 a4) {
+void func_020adef0(struct Unk021249c8 *a0, struct Unk0206ab00 *a1, Vec3 *a2, s32 a3, s32 a4) {
     s32 v1;
-    struct Unk020adef0D *v2;
+    struct Unk020ac97c *v2;
     s32 v3;
     s32 v4;
     s32 v5;
@@ -404,7 +404,7 @@ void func_020adef0(struct Unk020adef0 *a0, struct Unk0206ab00 *a1, struct Unk020
     } else if (a3 > data_0213ea00) {
         v4 = 0xc;
     } else {
-        v5 = a2->mUnk_04;
+        v5 = a2->y;
         v4 = v5 < data_0213ea1c   ? 0xb
              : v5 < data_0213ea20 ? v1 < data_0213ea0c   ? 0xa
                                     : v1 < data_0213ea08 ? 9
@@ -1375,7 +1375,7 @@ s32 func_020ac014(struct Unk021249c8 *a0) {
 
         func_020ac014_inline4(&b13, a0->mUnk_b0.mUnk_18.mRows[1].x, a0->mUnk_b0.mUnk_18.mRows[1].y,
                               a0->mUnk_b0.mUnk_18.mRows[1].z);
-        func_020adef0((struct Unk020adef0 *) a0, &a0->mUnk_b0, (struct Unk020adef0C *) &b13, v6, v7);
+        func_020adef0(a0, &a0->mUnk_b0, &b13, v6, v7);
     }
     if (func_020d8594() != 0) {
         if (v5 < data_0213ea90) {
@@ -1433,8 +1433,8 @@ void func_020abcfc(struct Unk021249c8 *a0) {
     s32 v1;
     s32 v2;
     void *v3;
-    struct Unk020b23f4 *v4;
-    struct Unk020b23f4 b24;
+    struct Unk0213eaa8B *v4;
+    struct Unk0213eaa8B b24;
 
     v1 = a0->mUnk_8c.mUnk_04;
     switch (v1) {
@@ -1480,7 +1480,7 @@ void func_020abcfc(struct Unk021249c8 *a0) {
             {
                 struct Unk0213eaa8B b25 = {-1, 0, 0, -1, 0, 0};
 
-                v4->mUnk_00 = b25;
+                *v4 = b25;
             }
             func_020b23f4(a0, (s32(*)()) func_020abf28, v4);
             return;

@@ -17,11 +17,16 @@ typedef struct InstKeyAndEnvelope {
     /* 02 */ u16 mUnk_02;
 } InstKeyAndEnvelope;
 
+// A simple instrument: mWave, then the pair mSecondPair and the halfword mLastHalfword, copied unchanged.
+typedef struct InstSimple {
+    /* 00 */ UnsignedHalfwordPair mWave;
+    /* 04 */ InstKeyAndEnvelope mKeyAndEnvelope;
+    /* 08 */ u16 mReleaseAndPan;
+} InstSimple;
+
 typedef struct SNDInstData {
     /* 00 */ u8 mType;
-    /* 02 */ UnsignedHalfwordPair mWave;
-    /* 06 */ InstKeyAndEnvelope mKeyAndEnvelope;
-    /* 0a */ u16 mReleaseAndPan;
+    /* 02 */ InstSimple mSimple;
 } SNDInstData;
 
 // Position in the entries of an SNDBankData, set by SND_GetFirstInstDataPos and advanced by SND_GetNextInstData.

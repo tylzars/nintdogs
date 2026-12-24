@@ -91,7 +91,7 @@ void func_0210c79c(struct Unk021249c8 *a0, s32 *a1) {
     a0->mUnk_1f0 = (s32(*)()) func_0210c790;
     a0->mUnk_214 = func_020038a8(a1, 0xb0);
     v1 = a0->mUnk_214;
-    v1->mUnk_00 = (struct Unk0210c360C *) func_0211a1e4(0x20);
+    v1->mUnk_00 = func_0211a1e4(0x20);
     func_0205ece8(b0, 0x40, "%s:Toy_a_walk.nsbca", a0->mUnk_1ec);
     v1->mUnk_a8 = GetFileEntryByIndex(func_0207e0d0(b0), 0);
     func_0205ece8(b0, 0x40, "%s:Toy_a_neji.nsbca", a0->mUnk_1ec);
@@ -503,7 +503,7 @@ static inline void func_0210bd2c_inline(struct Unk021249c8 *a0) {
 
 static inline void func_0210bd2c_inline2(struct Unk021249c8 *a0, struct Unk0210c360B *a1) {
     if (a1->mUnk_10 == 0) {
-        func_020a7ea0(a0, a1->mUnk_00->mUnk_5c);
+        func_020a7ea0(a0, a1->mUnk_00->mUnk_30[11]);
         func_0210bd2c_inline(a0);
     }
 }
@@ -524,7 +524,7 @@ void func_0210bd2c(struct Unk021249c8 *a0) {
     v17->x = 0;
     v17->y = 0;
     v17->z = 0;
-    a0->mUnk_b0.mUnk_00.y += v1->mUnk_00->mUnk_00;
+    a0->mUnk_b0.mUnk_00.y += v1->mUnk_00->mUnk_00[0];
     if (v1->mUnk_10 != 0 && v1->mUnk_14 != 0 && (v3 = v1->mUnk_04) > 0) {
         b48 = a0->mUnk_3c;
         {
@@ -566,7 +566,7 @@ void func_0210b9e8(struct Unk021249c8 *a0) {
     s32 v6;
     s32 v7;
     s32 v10;
-    struct Unk020b23f4 *v11;
+    struct Unk0213eaa8B *v11;
     struct Unk0210c360B *v16;
     s32 v17;
     s32 v18;
@@ -604,9 +604,9 @@ void func_0210b9e8(struct Unk021249c8 *a0) {
             func_0210bd2c(a0);
             break;
         case 4: {
-            s32 b0[6] = {0, 0, 0, 1, 1, 0x4ce};
+            struct Unk0213eaa8B b0 = {0, 0, 0, 1, 1, 0x4ce};
 
-            v11 = (struct Unk020b23f4 *) &b0;
+            v11 = &b0;
             func_020b23f4(a0, (s32(*)()) func_0210bcb8, v11);
             func_0210b9e8_inline(a0);
         } break;

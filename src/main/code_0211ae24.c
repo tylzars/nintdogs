@@ -69,7 +69,7 @@ void func_0211b2d8(struct Unk0211ae3c *a0) {
     v4 = func_020ff0dc(0x11, "/optionTop_obj.NCLR");
     func_0210350c(2, v1);
     func_02103540(2, v2);
-    func_0210334c(2, (Unk02085d14 *) v3);
+    func_0210334c(2, v3);
     func_021032f0(2, v4);
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_838 = 1;
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 1;

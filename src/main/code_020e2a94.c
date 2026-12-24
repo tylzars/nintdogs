@@ -279,7 +279,7 @@ void func_020e3018(void) {
 
 void func_020e2df4(void) {
     struct Unk02159e9cB *v1;
-    struct Unk02006c04 *v2;
+    struct Unk02006cb4 *v2;
     s32 v3;
     s32 b0[2];
     s32 b1[2];
@@ -288,7 +288,7 @@ void func_020e2df4(void) {
     if (v1 == 0) {
         return;
     }
-    v2 = (struct Unk02006c04 *) data_02159e74->mUnk_0c;
+    v2 = data_02159e74->mUnk_0c;
     if (v1->mUnk_00 == 1) {
         v1->mUnk_04++;
         if (data_02159e9c->mUnk_04 > 0) {

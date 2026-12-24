@@ -114,11 +114,11 @@ struct Unkov009_0215a47cU *func_ov009_0215ab00(s32 *a0) {
     return v1;
 }
 
-void *func_ov009_0215aaf4(struct Unkov009_0215a930 *a0) {
-    return (u8 *) a0 + a0->mUnk_04;
+void *func_ov009_0215aaf4(NNSG3dResMdl *a0) {
+    return (u8 *) a0 + a0->mOfsSbc;
 }
 
-void func_ov009_0215a930(struct Unkov009_0215a930 *a0, s32 a1, s32 a2) {
+void func_ov009_0215a930(NNSG3dResMdl *a0, s32 a1, s32 a2) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -135,13 +135,13 @@ void func_ov009_0215a930(struct Unkov009_0215a930 *a0, s32 a1, s32 a2) {
     u8 b436[0x80];
     u8 b564[0x80];
 
-    v2 = func_02077d30(b52, (u8 *) a0 + a0->mUnk_04, a1);
+    v2 = func_02077d30(b52, (u8 *) a0 + a0->mOfsSbc, a1);
     for (v1 = 0; v1 < v2; v1++) {
-        v4 = func_02077d30(b180, (u8 *) a0 + a0->mUnk_04, b52[v1]);
+        v4 = func_02077d30(b180, (u8 *) a0 + a0->mOfsSbc, b52[v1]);
         for (v3 = 0; v3 < v4; v3++) {
-            v6 = func_02077d30(b308, (u8 *) a0 + a0->mUnk_04, b180[v3]);
+            v6 = func_02077d30(b308, (u8 *) a0 + a0->mOfsSbc, b180[v3]);
             for (v5 = 0; v5 < v6; v5++) {
-                v8 = func_02077d30(b436, (u8 *) a0 + a0->mUnk_04, b308[v5]);
+                v8 = func_02077d30(b436, (u8 *) a0 + a0->mOfsSbc, b308[v5]);
                 for (v7 = 0; v7 < v8; v7++) {
                     v10 = func_02077d30(b564, func_ov009_0215aaf4(a0), b436[v7]);
                     for (v9 = 0; v9 < v10; v9++) {
@@ -225,7 +225,7 @@ s32 func_ov009_0215a47c(void) {
     func_020745a8((NNSG3dRenderObj *) data_ov009_0215ad80->mUnk_7c, v7);
     func_0205ece8(b36, 0x10, "chest");
     NNS_G3dGetResDictIdxByName(&v7->mNodeInfo, (u32 *) b36);
-    func_ov009_0215a930((struct Unkov009_0215a930 *) v7, 0, 0);
+    func_ov009_0215a930(v7, 0, 0);
     func_02003908(b20, v1, 4);
     v8 = 0;
     v9 = b20;

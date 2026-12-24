@@ -481,14 +481,14 @@ static inline struct Unk02102c34X *func_020a3908_inline(s32 a0) {
 void func_020a3908(void *a0) {
     struct Unk020a2428 *v0 = a0;
     Unk02085d14 *v1;
-    struct Unk020f240cT *v2;
+    struct Unk020fbde0 *v2;
     struct Unk02085ce8 *v3;
     struct Unk02102c34X *v4;
     s32 i;
 
     v4 = func_020a3908_inline(2);
     v1 = v4->mUnk_0c;
-    v2 = (struct Unk020f240cT *) v4->mUnk_08;
+    v2 = v4->mUnk_08;
     v3 = (struct Unk02085ce8 *) v4->mUnk_18;
     for (i = 0; i < v0->mUnk_04; i++) {
         struct Unk020cf098 *v6;

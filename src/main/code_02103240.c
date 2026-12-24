@@ -37,7 +37,7 @@ void func_02103614(s32 a0) {
     MIi_CpuClear16(b0, &data_02159eb4->mUnk_1dec[a0], sizeof(struct Unk02102c34X));
 }
 
-void func_02103540(s32 a0, NNSG2dBinaryFileHeader *a1) {
+void func_02103540(s32 a0, void *a1) {
     struct Unk02102c34X *v1;
     u16 v2;
 
@@ -49,7 +49,7 @@ void func_02103540(s32 a0, NNSG2dBinaryFileHeader *a1) {
         v1->mUnk_22 = 0;
         return;
     }
-    v1->mUnk_08 = (struct Unk020fbde0 *) a1;
+    v1->mUnk_08 = a1;
     v1->mUnk_00 = 1;
     v1->mUnk_20 = v1->mUnk_08->mUnk_06;
     v1->mUnk_22 = func_02102f08(v1);
@@ -58,25 +58,25 @@ void func_02103540(s32 a0, NNSG2dBinaryFileHeader *a1) {
     }
 }
 
-void func_0210350c(s32 a0, NNSG2dBinaryFileHeader *a1) {
+void func_0210350c(s32 a0, void *a1) {
     struct Unk02102c34X *v1;
 
     v1 = &data_02159eb4->mUnk_1dec[a0];
     if (a1 == 0) {
         v1->mUnk_04 = 0;
     } else {
-        v1->mUnk_04 = (struct RectTable *) a1;
+        v1->mUnk_04 = a1;
     }
 }
 
-void func_021034d8(s32 a0, NNSG2dBinaryFileHeader *a1) {
+void func_021034d8(s32 a0, void *a1) {
     struct Unk02102c34X *v1;
 
     v1 = &data_02159eb4->mUnk_1dec[a0];
     if (a1 == 0) {
         v1->mUnk_18 = 0;
     } else {
-        v1->mUnk_18 = (struct Unk02085ce8 *) a1;
+        v1->mUnk_18 = a1;
     }
 }
 
@@ -84,7 +84,7 @@ static inline s32 func_0210334c_inline(s32 a0, struct Unk0210334cW *a1) {
     return (a1->mUnk_04 & ~0xf000) | a0;
 }
 
-void func_0210334c(s32 a0, Unk02085d14 *a1) {
+void func_0210334c(s32 a0, void *a1) {
     struct Unk02102c34X *v1;
     u16 v2;
     struct Unk02102c34X *v3;
@@ -151,8 +151,8 @@ s32 func_021032f0(s32 a0, NNSG2dBinaryFileHeader *a1) {
     return 0;
 }
 
-struct Unk020f240cT *func_021032d0(s32 a0) {
-    return (struct Unk020f240cT *) data_02159eb4->mUnk_1dec[a0].mUnk_08;
+struct Unk020fbde0 *func_021032d0(s32 a0) {
+    return data_02159eb4->mUnk_1dec[a0].mUnk_08;
 }
 
 Unk02085d14 *func_021032b0(s32 a0) {

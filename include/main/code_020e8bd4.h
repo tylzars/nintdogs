@@ -82,8 +82,14 @@ struct Unkov004_0215b5a4 {
     /* 2268 */ struct Unkov004_0215b240 mUnk_2268[4];
     /* 2270 */ s8 mUnk_2270[5];
     /* 2275 */ struct Unkov004_0215b240B mUnk_2275[8];
-    /* 2285 */ s8 mUnk_2285[8];
-    /* 228d */ s8 mUnk_228d[9];
+    union {
+        /* 2285 */ s8 mUnk_2285[8];
+        /* 2285 */ s8 mUnk_2285B[4][2];
+    };
+    union {
+        /* 228d */ s8 mUnk_228d[9];
+        /* 228d */ s8 mUnk_228dB[4][2];
+    };
     /* 2296 */ struct Unkov004_0215ad34B mUnk_2296[4];
     /* 229e */ s8 mUnk_229e[4];
     /* 22a2 */ s8 mUnk_22a2;

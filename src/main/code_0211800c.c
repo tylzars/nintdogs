@@ -42,10 +42,10 @@ void func_0211800c(struct Unk021249c8 *a0, struct Unk0207d42cB **a1) {
         func_020ca9b8(a0, a1, 3);
         func_020ca7f0(a0, 1, (s16) NNS_G3dGetResDictIdxByName(&a0->mUnk_1c->mUnk_04.mResMdl->mNodeInfo, data_021317dc));
         func_020ca7f0(a0, 2, (s16) NNS_G3dGetResDictIdxByName(&a0->mUnk_1c->mUnk_04.mResMdl->mNodeInfo, data_021317ec));
-        func_020c95fc((struct Unk020c95fcV *) (a0->mUnk_74 + 0x24), v1->mUnk_14);
-        func_020c95fc((struct Unk020c95fcV *) (a0->mUnk_74 + 0x48), v1->mUnk_18);
-        v1->mUnk_0c = &((struct Unk02117fdcX *) (a0->mUnk_74 + 0x24))->mUnk_14;
-        v1->mUnk_10 = &((struct Unk02117fdcX *) (a0->mUnk_74 + 0x48))->mUnk_14;
+        func_020c95fc(&a0->mUnk_74[1], v1->mUnk_14);
+        func_020c95fc(&a0->mUnk_74[2], v1->mUnk_18);
+        v1->mUnk_0c = &((struct Unk02117fdcX *) &a0->mUnk_74[1])->mUnk_14;
+        v1->mUnk_10 = &((struct Unk02117fdcX *) &a0->mUnk_74[2])->mUnk_14;
         v1->mUnk_0c->mUnk_0c = 0;
         v1->mUnk_10->mUnk_0c = 0;
         v1->mUnk_0c->mUnk_08 = 0;

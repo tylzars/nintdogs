@@ -37,10 +37,10 @@ void func_02097b58(s32 a0, struct Unk02097a2c *a1, u32 a2, u32 a3, s32 a4) {
     u32 v12;
     u32 v7;
     struct Unk02097b58Z *v11;
-    struct Unk02154e50 *v9;
+    struct Unk020978b8B *v9;
     s16 *v13;
     u8 *v14;
-    struct Unk02154e50 b0;
+    struct Unk020978b8B b0;
     s16 b4[4];
 
     v1 = data_0213d1ac;
@@ -69,7 +69,7 @@ void func_02097b58(s32 a0, struct Unk02097a2c *a1, u32 a2, u32 a3, s32 a4) {
     v12 = a2 & ~1;
     v13 = b4;
     do {
-        func_020977a0(v2, v13, 2, (struct Unk020978b8B *) v9);
+        func_020977a0(v2, v13, 2, v9);
         v2++;
         if (v6 >= v12) {
             v11->mUnk_00 = b4[0] >> 8;
@@ -96,9 +96,9 @@ s32 func_02097ac0(s32 a0, s32 a1, s32 a2, const struct Unk02097a2c *a3) {
     }
     func_020c629c(v2, a1, a2, &b0);
     b0.mType = 4;
-    b0.mWave.mSecond = (u32) a3 >> 0x10;
-    b0.mKeyAndEnvelope.mUnk_00 = a2;
-    b0.mWave.mFirst = (u32) a3;
+    b0.mSimple.mWave.mSecond = (u32) a3 >> 0x10;
+    b0.mSimple.mKeyAndEnvelope.mUnk_00 = a2;
+    b0.mSimple.mWave.mFirst = (u32) a3;
     func_020c608c(v2, a1, a2, &b0);
     return 1;
 }

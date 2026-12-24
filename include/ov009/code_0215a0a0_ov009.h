@@ -7,9 +7,6 @@
 #include "code_02007de4.h"
 
 struct Unk0206ab00;
-struct Unk0207837c;
-struct Unk0207837cC;
-struct Unk0207837cD;
 struct Unk0214cf5cB;
 struct Unkov009_0215a14cX;
 struct Unkov009_0215a360;
@@ -17,25 +14,6 @@ struct Unkov009_0215a47cS;
 struct Unkov009_0215a47cT;
 struct Unkov009_0215a47cU;
 struct Unkov009_0215a47cY;
-struct Unkov009_0215a930;
-
-struct Unk0207837cD {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 mUnk_01[2];
-    /* 3 */ u8 mUnk_03;
-};
-
-struct Unk0207837cC {
-    /* 0 */ struct Unk0207837cD mUnk_00[1];
-};
-
-struct Unk0207837c {
-    /* 0 */ u8 pad_00[0x1];
-    /* 1 */ u8 mUnk_01;
-    /* 2 */ u8 pad_02[0x4];
-    /* 6 */ u16 mUnk_06;
-    /* 8 */ struct Unk0207837cC mUnk_08;
-};
 
 struct Unkov009_0215a360 {
     /* 00 */ s32 mUnk_00;
@@ -112,13 +90,6 @@ struct Unkov009_0215a47cY {
     /* e */ u16 mUnk_0e;
 };
 
-struct Unkov009_0215a930 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 pad_08[0x38];
-    /* 40 */ struct Unk0207837c mUnk_40;
-};
-
 extern struct Unkov009_0215a47cU *data_ov009_0215ad80;
 
 s32 func_ov009_0215a0a0(void);
@@ -126,8 +97,8 @@ void func_ov009_0215a148(void);
 void func_ov009_0215a14c(void);
 void func_ov009_0215a360(struct Unkov009_0215a360 *a0);
 s32 func_ov009_0215a47c(void);
-void func_ov009_0215a930(struct Unkov009_0215a930 *a0, s32 a1, s32 a2);
-void *func_ov009_0215aaf4(struct Unkov009_0215a930 *a0);
+void func_ov009_0215a930(NNSG3dResMdl *a0, s32 a1, s32 a2);
+void *func_ov009_0215aaf4(NNSG3dResMdl *a0);
 struct Unkov009_0215a47cU *func_ov009_0215ab00(s32 *a0);
 void func_ov009_0215abc0(struct Unkov009_0215a360 *a0);
 void func_ov009_0215ace4(void);

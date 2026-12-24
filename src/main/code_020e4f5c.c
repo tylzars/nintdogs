@@ -229,7 +229,7 @@ void func_020e565c(struct Unk020e565c *a0, s32 a1, struct Unk020e565cB *a2) {
     v5 = 0;
     v6 = &a0->mUnk_267c;
     do {
-        func_020cdee8(v6, (struct Unk020cdee8B *) func_020d049c(v5));
+        func_020cdee8(v6, func_020d049c(v5));
         v5++;
         v6++;
     } while (v5 < 3);

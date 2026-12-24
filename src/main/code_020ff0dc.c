@@ -47,7 +47,7 @@
 
 char *data_021456a4[10] = {"og0", "og1", "og2", "og3", "og4", "og5", "og6", "og7", "og8", "og9"};
 
-NNSG2dBinaryFileHeader *func_020ff0dc(s32 a0, char *a1) {
+void *func_020ff0dc(s32 a0, char *a1) {
     NNSG2dBinaryFileHeader *v1;
     NNSG2dBinaryFileHeader *v2;
     s32 v3;

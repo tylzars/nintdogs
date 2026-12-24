@@ -307,12 +307,6 @@ static inline u16 func_ov004_021615b0_inline3(const s32 *a0) {
     return (u32) ((u16) *a0 * (u16) v2) >> 0x10;
 }
 
-struct Unkov004_021615b0 {
-    u8 mUnk_00[0x2285];
-    s8 mUnk_2285[4][2];
-    s8 mUnk_228d[4][2];
-};
-
 static inline s32 func_ov004_021615b0_inline2(const s8 *a0, s32 a1) {
     s32 v1;
     s32 v2;
@@ -396,8 +390,8 @@ void func_ov004_021615b0(void) {
             b52[v1] = 1;
             (&data_ov004_0216e3c0->mUnk_36c4->mUnk_2275[i * 2])[k].mUnk_00 = b72[i][v1][0];
             (&data_ov004_0216e3c0->mUnk_36c4->mUnk_2275[i * 2])[k].mUnk_01[0] = b72[i][v1][1];
-            ((struct Unkov004_021615b0 *) data_ov004_0216e3c0->mUnk_36c4)->mUnk_2285[i][k] = 1;
-            ((struct Unkov004_021615b0 *) data_ov004_0216e3c0->mUnk_36c4)->mUnk_228d[i][k] = 0;
+            data_ov004_0216e3c0->mUnk_36c4->mUnk_2285B[i][k] = 1;
+            data_ov004_0216e3c0->mUnk_36c4->mUnk_228dB[i][k] = 0;
         }
         if (i < 8) {
             v1 = func_ov004_021615b0_inline2(b52, v9);

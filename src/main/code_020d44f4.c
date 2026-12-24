@@ -197,7 +197,7 @@ void func_020d467c(void *a0) {
     } while (v12 < 0xa);
     v16 = func_020073e4(a0, 0x12, 0xa, 0);
     b4 = 0xffff;
-    MIi_CpuClear16(b4, v16->mUnk_00, v16->mUnk_10);
+    MIi_CpuClear16(b4, v16->mUnk_00.mUnk_00, v16->mUnk_10);
     v17 = data_02130f94;
     v1->mUnk_5c = v16;
     v18 = 0;
@@ -206,7 +206,7 @@ void func_020d467c(void *a0) {
         v20 = *v17;
         v21 = func_020073e4(a0, 8, 2, v19);
         b6 = v20 | ((v20 << 0xc) | (v20 << 8) | (v20 << 4));
-        MIi_CpuClear16(b6, v21->mUnk_00, v21->mUnk_10);
+        MIi_CpuClear16(b6, v21->mUnk_00.mUnk_00, v21->mUnk_10);
         (&v1->mUnk_60)[v18] = v21;
         v18++;
         v17++;
@@ -214,7 +214,7 @@ void func_020d467c(void *a0) {
     v23 = func_020073e4(a0, 0x10, 2, 0);
     v24 = data_02130f94[0];
     b8 = v24 | ((v24 << 0xc) | (v24 << 8) | (v24 << 4));
-    MIi_CpuClear16(b8, v23->mUnk_00, v23->mUnk_10);
+    MIi_CpuClear16(b8, v23->mUnk_00.mUnk_00, v23->mUnk_10);
     v1->mUnk_68 = v23;
     v1->mUnk_6c = 0;
     v1->mUnk_6e = 0;

@@ -14,7 +14,7 @@ s32 func_020861a4(struct Unk020861a4Z a0, s32 a1) {
     return a1;
 }
 
-void func_02086004(struct Unk02085e88 *a0, struct Unk02086374 *a1, struct Unk020861a4Z a2, struct Unk020861a4Z a3,
+void func_02086004(struct Unk02085e88 *a0, struct Unk02086528 *a1, struct Unk020861a4Z a2, struct Unk020861a4Z a3,
                    s32 a4, s32 a5, u16 *a6, s32 a7) {
     s32 b0;
     s32 v1;

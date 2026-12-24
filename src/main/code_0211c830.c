@@ -130,7 +130,7 @@ s32 func_0211dae4(void *a0, s32 a1) {
     data_0215a080->mUnk_48 = func_020caa6c(a0, 0x88, v15);
     data_0215a080->mUnk_48->mUnk_30.y = -0x199;
     func_020ca4f4(&data_0215a080->mUnk_230, data_0215a080->mUnk_48);
-    func_020ca944((struct Unk021249c8 *) data_0215a080->mUnk_48, a0, 1);
+    func_020ca944(data_0215a080->mUnk_48, a0, 1);
     v17 = data_0215a080->mUnk_48->mUnk_78;
     func_020c93d4(v17, func_020c6f9c(a0, "/Field/RD_road_a.nsbta"));
     v17->mUnk_08 = 0;
@@ -157,8 +157,8 @@ s32 func_0211dae4(void *a0, s32 a1) {
                             break;
                     }
                     if (data_021318ac[v5][v7] != 0) {
-                        func_020ca918((struct Unk021249c8 *) data_0215a080->mUnk_50[v5][v7].mUnk_00[v12], a0, 1);
-                        v38 = (struct Unk020c93d4 *) data_0215a080->mUnk_50[v5][v7].mUnk_00[v12]->mUnk_80;
+                        func_020ca918(data_0215a080->mUnk_50[v5][v7].mUnk_00[v12], a0, 1);
+                        v38 = data_0215a080->mUnk_50[v5][v7].mUnk_00[v12]->mUnk_80;
                         func_020c93d4(v38, b232[v5][v7]);
                         v38->mUnk_08 = 0;
                         v38->mUnk_00 = 0;

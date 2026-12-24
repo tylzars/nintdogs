@@ -30,16 +30,16 @@
 
 struct Unkov007_0215e8d4B *data_ov007_0215e8d4;
 
-static inline struct Unkov007_0215de54B *func_ov007_0215de54_inline(struct Unkov007_0215de54 *a0, s32 a1) {
-    struct Unkov007_0215de54B *v1 = a0->mUnk_00;
+static inline struct Unk020fbe04B *func_ov007_0215de54_inline(struct Unk020fbde0 *a0, s32 a1) {
+    struct Unk020fbe04B *v1 = a0->mUnk_08;
     return &v1[a1];
 }
 
 void func_ov007_0215de54(s32 *a0) {
     s32 v21;
-    struct Unkov007_0215de54B *v16;
+    struct Unk020fbe04B *v16;
     struct Unkov007_0215e8d4B *v1;
-    struct Unk02085d28 *v2;
+    struct Unk020fbde0 *v2;
     Unk02085d14 *v3;
     NNSG2dBinaryFileHeader *v4;
     NNSG2dBinaryFileHeader *v5;
@@ -52,9 +52,9 @@ void func_ov007_0215de54(s32 *a0) {
     struct Unk0214cf5cB *v12;
     struct Unk0214cf5cB *v13;
     enum func_ov007_0215de54_enum { func_ov007_0215de54_enum_0 } v17;
-    struct Unkov007_0215de54B *v18;
-    struct Unkov007_0215de54B *v19;
-    struct Unkov007_0215de54B *v20;
+    struct Unk020fbe04B *v18;
+    struct Unk020fbe04B *v19;
+    struct Unk020fbe04B *v20;
     s32 v22;
     s32 v23;
     struct Unkov007_0215e8d4B *v24;
@@ -78,7 +78,7 @@ void func_ov007_0215de54(s32 *a0) {
     func_0205ece8(b48, 0x40, "%s:JPRelay_d_obj.NCLR", data_ov007_0215e698);
     v4 = func_0207e0d0(b48);
     data_ov007_0215e8d4->mUnk_60 = v3;
-    data_ov007_0215e8d4->mUnk_64 = (struct Unk020fbde0 *) v2;
+    data_ov007_0215e8d4->mUnk_64 = v2;
     func_0205ece8(b48, 0x40, "%s:JPRelay_u.NSCR", data_ov007_0215e698);
     v5 = func_0207e0d0(b48);
     func_0205ece8(b48, 0x40, "%s:JPRelay_u.NCGR", data_ov007_0215e698);
@@ -117,30 +117,27 @@ void func_ov007_0215de54(s32 *a0) {
         s32 b112[8] = {5, 6, 7, 8, 9, 0xa, 0xb, 0xc};
         s32 b144[8] = {0xd, 0xe, 0xf, 0x10, 0x11, 0x12, 0x13, 0x14};
 
-        v16 = v2->mUnk_08.mUnk_00;
+        v16 = v2->mUnk_08;
         v18 = v16 + 2;
         v19 = v16 + 1;
         v20 = v16 + 31;
         v21 = 0;
-        ((struct Unkov007_0215e8d4B *) v17)->mUnk_10 = v16->mUnk_00 << 0x14 >> 0x14;
-        data_ov007_0215e8d4->mUnk_12 = v16->mUnk_02 << 0x14 >> 0x14;
-        data_ov007_0215e8d4->mUnk_14 = v18->mUnk_00 << 0x14 >> 0x14;
-        data_ov007_0215e8d4->mUnk_16 = v18->mUnk_02 << 0x14 >> 0x14;
-        data_ov007_0215e8d4->mUnk_18 = v19->mUnk_00 << 0x14 >> 0x14;
-        data_ov007_0215e8d4->mUnk_1a = v19->mUnk_02 << 0x14 >> 0x14;
-        data_ov007_0215e8d4->mUnk_5c = v20->mUnk_00 << 0x14 >> 0x14;
-        data_ov007_0215e8d4->mUnk_5e = v20->mUnk_02 << 0x14 >> 0x14;
+        ((struct Unkov007_0215e8d4B *) v17)->mUnk_10 = v16->mUnk_00.mUnk_00;
+        data_ov007_0215e8d4->mUnk_12 = v16->mUnk_02.mUnk_00;
+        data_ov007_0215e8d4->mUnk_14 = v18->mUnk_00.mUnk_00;
+        data_ov007_0215e8d4->mUnk_16 = v18->mUnk_02.mUnk_00;
+        data_ov007_0215e8d4->mUnk_18 = v19->mUnk_00.mUnk_00;
+        data_ov007_0215e8d4->mUnk_1a = v19->mUnk_02.mUnk_00;
+        data_ov007_0215e8d4->mUnk_5c = v20->mUnk_00.mUnk_00;
+        data_ov007_0215e8d4->mUnk_5e = v20->mUnk_02.mUnk_00;
         do {
             v22 = b112[v21];
-            data_ov007_0215e8d4->mUnk_1c[v21].mUnk_00 =
-                func_ov007_0215de54_inline(&v2->mUnk_08, v22)->mUnk_00 << 0x14 >> 0x14;
-            data_ov007_0215e8d4->mUnk_1c[v21].mUnk_02 =
-                func_ov007_0215de54_inline(&v2->mUnk_08, v22)->mUnk_02 << 0x14 >> 0x14;
+            data_ov007_0215e8d4->mUnk_1c[v21].mUnk_00 = func_ov007_0215de54_inline(v2, v22)->mUnk_00.mUnk_00;
+            data_ov007_0215e8d4->mUnk_1c[v21].mUnk_02 = func_ov007_0215de54_inline(v2, v22)->mUnk_02.mUnk_00;
             v23 = b144[v21];
-            data_ov007_0215e8d4->mUnk_3c[v21].mUnk_00 =
-                func_ov007_0215de54_inline(&v2->mUnk_08, v23)->mUnk_00 << 0x14 >> 0x14;
+            data_ov007_0215e8d4->mUnk_3c[v21].mUnk_00 = func_ov007_0215de54_inline(v2, v23)->mUnk_00.mUnk_00;
             v24 = data_ov007_0215e8d4;
-            v24->mUnk_3c[v21].mUnk_02 = func_ov007_0215de54_inline(&v2->mUnk_08, v23)->mUnk_02 << 0x14 >> 0x14;
+            v24->mUnk_3c[v21].mUnk_02 = func_ov007_0215de54_inline(v2, v23)->mUnk_02.mUnk_00;
             v21++;
         } while (v21 < 8);
     }

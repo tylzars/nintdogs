@@ -44,10 +44,10 @@ struct Unk020cf000 *func_020cf098(struct Unk020cf098 *a0) {
     v4 = data_02159e38->mUnk_1434->mUnk_04;
     for (v2 = 0; v2 < 0x32; v2++, v4++) {
         v5 = 1;
-        if (v4->mUnk_00 == 0 && v4->mUnk_04 == 0) {
+        if (v4->mUnk_00.mUnk_00 == 0 && v4->mUnk_00.mUnk_04 == 0) {
             v5 = 0;
         }
-        if (v5 && v4->mUnk_00 == v3->mUnk_00 && v4->mUnk_04 == v3->mUnk_04) {
+        if (v5 && v4->mUnk_00.mUnk_00 == v3->mUnk_00 && v4->mUnk_00.mUnk_04 == v3->mUnk_04) {
             v1 = v4;
             break;
         }
@@ -65,10 +65,10 @@ struct Unk020cf000 *func_020cf000(struct Unk020ce1d4 *a0) {
     v3 = data_02159e38->mUnk_1434->mUnk_04;
     for (v2 = 0; v2 < 0x32; v2++, v3++) {
         v5 = 1;
-        if (v3->mUnk_00 == 0 && v3->mUnk_04 == 0) {
+        if (v3->mUnk_00.mUnk_00 == 0 && v3->mUnk_00.mUnk_04 == 0) {
             v5 = 0;
         }
-        if (v5 && v3->mUnk_00 == a0->mUnk_00.mUnk_00 && v3->mUnk_04 == a0->mUnk_00.mUnk_04) {
+        if (v5 && v3->mUnk_00.mUnk_00 == a0->mUnk_00.mUnk_00 && v3->mUnk_00.mUnk_04 == a0->mUnk_00.mUnk_04) {
             v1 = v3;
             break;
         }

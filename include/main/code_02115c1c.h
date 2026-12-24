@@ -15,7 +15,6 @@
 #include "main/code_02117310.h"
 
 struct Unk020fbde0;
-struct Unk02085d28;
 struct RectTable;
 struct Unk020fbf44B;
 struct Unk02115c1c;
