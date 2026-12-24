@@ -41,7 +41,7 @@ static inline s64 func_01ffe4a0_inline2(const Vec3 *a0) {
     v2 = a0->y;
     v3 = a0->x;
     v4 = a0->z;
-    v1 = (s64) v3 * v3 + (s64) v2 * v2;
+    v1 = SQUARE_SUM2(v3, v2);
     v1 += (s64) v4 * v4;
     return v1;
 }

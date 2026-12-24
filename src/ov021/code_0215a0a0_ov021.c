@@ -99,7 +99,7 @@ void func_ov021_0215a3bc(struct Unkov021_0215a624Z *a0, struct Unkov021_0215a624
                 v4 = a1->mUnk_00 - a2[0].mUnk_00;
                 v5 = a1->mUnk_04 - a2[0].mUnk_04;
             }
-            if ((s32) (((s64) v4 * v4 + 0x800) >> 12) + (s32) (((s64) v5 * v5 + 0x800) >> 12) > 0x1000) {
+            if (MUL_FIXED12_ROUNDED(v4, v4) + MUL_FIXED12_ROUNDED(v5, v5) > 0x1000) {
                 v1++;
                 a0->mUnk_00 = a0->mUnk_00 + v4;
                 a0->mUnk_04 = a0->mUnk_04 + v5;

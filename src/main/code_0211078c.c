@@ -66,11 +66,11 @@ void func_021107c8(struct Unk021249c8 *a0, Vec3 *a1, MtxFx43 *a2) {
         }
         func_0208b948(&a0->mUnk_190, 0, v2);
         v3 = a0->mUnk_b0.mUnk_00.y;
-        a0->mUnk_b0.mUnk_00.y = -(s32) (((s64) v3 * 0x668 + 0x800) >> 12);
+        a0->mUnk_b0.mUnk_00.y = -MUL_FIXED12_ROUNDED(v3, 0x668);
         v4 = a0->mUnk_b0.mUnk_00.x;
-        a0->mUnk_b0.mUnk_00.x = (s32) (((s64) v4 * 0xf37 + 0x800) >> 12);
+        a0->mUnk_b0.mUnk_00.x = MUL_FIXED12_ROUNDED(v4, 0xf37);
         v5 = a0->mUnk_b0.mUnk_00.z;
-        a0->mUnk_b0.mUnk_00.z = (s32) (((s64) v5 * 0xf37 + 0x800) >> 12);
+        a0->mUnk_b0.mUnk_00.z = MUL_FIXED12_ROUNDED(v5, 0xf37);
     }
     a0->mUnk_b0.mUnk_18 = *a2;
 }

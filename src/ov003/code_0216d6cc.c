@@ -284,7 +284,7 @@ void func_ov003_0216db24(struct Unk0200cf88 *a0) {
     a0->mUnk_97 = 4;
     a0->mUnk_98 = 1;
     v1 = func_02028114(a0);
-    a0->mUnk_240 = (s32) (((s64) v1 * -0x400 + 0x800) >> 12);
+    a0->mUnk_240 = MUL_FIXED12_ROUNDED(v1, -0x400);
     a0->mUnk_244 = 0x111;
     a0->mUnk_24c = 0x99c;
     func_02025538(a0);

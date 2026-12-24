@@ -98,11 +98,10 @@ void func_ov003_02186e50(struct Unk0200cf88 *a0, s32 a1, s32 a2) {
     v10 = b12.y;
     v11 = b12.z;
     v12 = b12.x;
-    v13 = (s32) (((s64) v11 * v11 + 0x800) >> 12) +
-          ((s32) (((s64) v12 * v12 + 0x800) >> 12) + (s32) (((s64) v10 * v10 + 0x800) >> 12));
+    v13 = MUL_FIXED12_ROUNDED(v11, v11) + (MUL_FIXED12_ROUNDED(v12, v12) + MUL_FIXED12_ROUNDED(v10, v10));
     v14 = func_02028120(a0);
-    v15 = ((s64) v14 * 0x19a0 + 0x800) >> 12;
-    if (v13 < (s32) (((s64) v15 * v15 + 0x800) >> 12)) {
+    v15 = MUL_FIXED12_ROUNDED(v14, 0x19a0);
+    if (v13 < MUL_FIXED12_ROUNDED(v15, v15)) {
         func_01ff832c(FX_Div(v15, FX_Sqrt(v13)), &b12, &a0->mUnk_2dc, &a0->mUnk_3c0[v5]);
     }
     v16 = func_02028120(a0);

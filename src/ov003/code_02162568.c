@@ -348,29 +348,28 @@ void func_ov003_021625f8(struct Unk0200cf88 *a0) {
         v3 = v2->mUnk_00 * 0x10dcd + 1;
         v2->mUnk_00 = v3;
         v4 = (s16) (u16) (v3 & 0xfff);
-        v5 = (s32) (((s64) v4 * 0x6000 + 0x800) >> 12) - 0x3000;
+        v5 = MUL_FIXED12_ROUNDED(v4, 0x6000) - 0x3000;
     } else {
         func_020285d8(a0, &a0->mUnk_26c, &a0->mUnk_3b4);
         v2 = data_0214da84;
         v3 = v2->mUnk_00 * 0x10dcd + 1;
         v2->mUnk_00 = v3;
         v4 = (s16) (u16) (v3 & 0xfff);
-        v5 = (s32) (((s64) v4 * 0xa000 + 0x800) >> 12) - 0x5000;
+        v5 = MUL_FIXED12_ROUNDED(v4, 0xa000) - 0x5000;
     }
     v6 = NNS_G3dGlb.mCameraMtx.mRows[0].x;
     v7 = NNS_G3dGlb.mCameraMtx.mRows[2].x;
-    a0->mUnk_26c.x += (s32) (((s64) v5 * v6 + 0x800) >> 12);
-    a0->mUnk_26c.z += (s32) (((s64) v5 * v7 + 0x800) >> 12);
+    a0->mUnk_26c.x += MUL_FIXED12_ROUNDED(v5, v6);
+    a0->mUnk_26c.z += MUL_FIXED12_ROUNDED(v5, v7);
     v8 = a0->mUnk_26c.z;
     v9 = a0->mUnk_26c.x;
-    v5 = data_02159e78->mUnk_0c - (s32) (((s64) func_02028120(a0) * 0x14cc + 0x800) >> 12);
-    if ((s32) (((s64) v9 * v9 + 0x800) >> 12) + (s32) (((s64) v8 * v8 + 0x800) >> 12) <=
-        (s32) (((s64) v5 * v5 + 0x800) >> 12)) {
+    v5 = data_02159e78->mUnk_0c - MUL_FIXED12_ROUNDED(func_02028120(a0), 0x14cc);
+    if (MUL_FIXED12_ROUNDED(v9, v9) + MUL_FIXED12_ROUNDED(v8, v8) <= MUL_FIXED12_ROUNDED(v5, v5)) {
         return;
     }
     v4 = FX_Atan2Idx(a0->mUnk_26c.x, a0->mUnk_26c.z) >> 4;
-    a0->mUnk_26c.x = (s32) (((s64) v5 * data_02124e64[v4 * 2] + 0x800) >> 12);
-    a0->mUnk_26c.z = (s32) (((s64) v5 * data_02124e64[v4 * 2 + 1] + 0x800) >> 12);
+    a0->mUnk_26c.x = MUL_FIXED12_ROUNDED(v5, data_02124e64[v4 * 2]);
+    a0->mUnk_26c.z = MUL_FIXED12_ROUNDED(v5, data_02124e64[v4 * 2 + 1]);
 }
 
 void func_ov003_021625b0(struct Unk0200cf88 *a0) {

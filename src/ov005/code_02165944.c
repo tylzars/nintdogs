@@ -90,8 +90,8 @@ void func_ov005_02165944(struct Unk02081174 *a0) {
     if (v1 != 0) {
         func_0202761c(v1, &b0);
         func_020275cc(v1, &b12);
-        b0.z += (s32) (((s64) func_02028120(v1) * 0x99a + 0x800) >> 12);
-        b12.z += (s32) (((s64) func_02028120(v1) * 0x99a + 0x800) >> 12);
+        b0.z += MUL_FIXED12_ROUNDED(func_02028120(v1), 0x99a);
+        b12.z += MUL_FIXED12_ROUNDED(func_02028120(v1), 0x99a);
         func_02081b5c(a0, &b0, &b12);
         a0->mUnk_44 = (s32) ((((s64) func_02028120(v1) << 0xb) + 0x800) >> 12);
         a0->mUnk_54 = (s16) func_02028120(v1);

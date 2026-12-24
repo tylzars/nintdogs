@@ -169,15 +169,15 @@ void func_ov006_021603b4(struct Unkov006_0216029c *a0) {
     for (v9 = 0; v9 < 3; v9++) {
         switch (v9) {
             case 0:
-                v14 = ((s64) func_02028120(v1) * 0xb33 + 0x800) >> 12;
+                v14 = MUL_FIXED12_ROUNDED(func_02028120(v1), 0xb33);
                 func_02027644(v1, &b20);
                 break;
             case 1:
-                v14 = ((s64) func_02028120(v1) * 0xccd + 0x800) >> 12;
+                v14 = MUL_FIXED12_ROUNDED(func_02028120(v1), 0xccd);
                 func_02027608(v1, &b20);
                 break;
             case 2:
-                v14 = ((s64) func_02028120(v1) * 0xccd + 0x800) >> 12;
+                v14 = MUL_FIXED12_ROUNDED(func_02028120(v1), 0xccd);
                 func_020275cc(v1, &b20);
                 break;
         }
@@ -218,9 +218,9 @@ void func_ov006_021603b4(struct Unkov006_0216029c *a0) {
     if (v2->mUnk_20 != 0) {
         return;
     }
-    func_0208f08c(0xe, FX_Sqrt((s32) (((s64) v2->mUnk_10.z * v2->mUnk_10.z + 0x800) >> 12) +
-                               ((s32) (((s64) v2->mUnk_10.x * v2->mUnk_10.x + 0x800) >> 12) +
-                                (s32) (((s64) v2->mUnk_10.y * v2->mUnk_10.y + 0x800) >> 12))));
+    func_0208f08c(0xe, FX_Sqrt(MUL_FIXED12_ROUNDED(v2->mUnk_10.z, v2->mUnk_10.z) +
+                               (MUL_FIXED12_ROUNDED(v2->mUnk_10.x, v2->mUnk_10.x) +
+                                MUL_FIXED12_ROUNDED(v2->mUnk_10.y, v2->mUnk_10.y))));
     v2->mUnk_20 = 1;
 }
 

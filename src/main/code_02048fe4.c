@@ -17,7 +17,7 @@ static inline u16 func_02048fe4_inline(u32 a0) {
 }
 
 static inline s32 func_02048fe4_inline2(s32 a0, s32 a1) {
-    return (s32) (((s64) a0 * a1 + 0x800) >> 12);
+    return MUL_FIXED12_ROUNDED(a0, a1);
 }
 
 static inline BOOL func_02048fe4_inline3(s16 a0) {

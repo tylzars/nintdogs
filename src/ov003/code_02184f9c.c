@@ -145,7 +145,7 @@ s32 func_ov003_02185208(struct Unk0200cf88 *a0, s32 a1, s32 a2) {
     if ((reg_GX_POWCNT & 0x8000) >> 0xf == 0) {
         v10 = func_02028120(a0);
         v11 = func_02028120(a0);
-        v12 = ((s64) v11 * v10 + 0x800) >> 12;
+        v12 = MUL_FIXED12_ROUNDED(v11, v10);
         if (func_020dc448(data_0214da80, &a0->mUnk_2f4[2] + v1, ((s64) v12 * 0x334 + 0x800) >> 12) != 0) {
             v9 = 1;
         }
@@ -179,7 +179,7 @@ void func_ov003_02184f9c(struct Unk0200cf88 *a0, s32 a1) {
         b0.z = v2;
         VEC_Subtract((Vec3 *) (&a0->mUnk_2a0.x), &a0->mUnk_2f4[2] + (s16) a1, &b12);
         v3 = func_02028120(a0);
-        b12.y = b12.y + (s32) (((s64) v3 * 0x1c00 + 0x800) >> 12);
+        b12.y = b12.y + MUL_FIXED12_ROUNDED(v3, 0x1c00);
         if (func_02009ea8(&b0, &b12) != 0) {
             v4 = a0->mUnk_a1;
             switch (v4) {

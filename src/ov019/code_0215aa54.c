@@ -950,7 +950,7 @@ void func_ov019_0215d7e8(void) {}
 void func_ov019_0215d7e4(void) {}
 
 static inline s32 func_ov019_0215cf7c_inline(s32 a0, s32 a1) {
-    return (s32) (((s64) a0 * a1 + 0x800) >> 12);
+    return MUL_FIXED12_ROUNDED(a0, a1);
 }
 
 static inline void func_ov019_0215cf7c_inline2(Vec3 *a0, s32 a1) {
@@ -1437,7 +1437,7 @@ static inline s32 func_ov019_0215c3a4_inline(s64 a0, s64 a1) {
 }
 
 static inline s32 func_ov019_0215c3a4_inline3(s32 a0, s32 a1) {
-    return (s32) (((s64) a0 * a1 + 0x800) >> 12);
+    return MUL_FIXED12_ROUNDED(a0, a1);
 }
 
 static inline void func_ov019_0215c3a4_inline2(s32 a0, struct Unkov019_0215c3a4B *a1) {
@@ -1645,22 +1645,22 @@ void func_ov019_0215c08c(MtxFx43 *a0, MtxFx43 *a1, MtxFx43 *a2, s32 a3) {
 
     v1 = a0->mRows[0].x;
     v2 = a1->mRows[0].x - v1;
-    b0.x = v1 + (s32) (((s64) v2 * a3 + 0x800) >> 12);
+    b0.x = v1 + MUL_FIXED12_ROUNDED(v2, a3);
     v3 = a0->mRows[0].y;
     v4 = a1->mRows[0].y - v3;
-    b0.y = v3 + (s32) (((s64) v4 * a3 + 0x800) >> 12);
+    b0.y = v3 + MUL_FIXED12_ROUNDED(v4, a3);
     v5 = a0->mRows[0].z;
     v6 = a1->mRows[0].z - v5;
-    b0.z = v5 + (s32) (((s64) v6 * a3 + 0x800) >> 12);
+    b0.z = v5 + MUL_FIXED12_ROUNDED(v6, a3);
     v7 = a0->mRows[1].x;
     v8 = a1->mRows[1].x - v7;
-    b12.x = v7 + (s32) (((s64) v8 * a3 + 0x800) >> 12);
+    b12.x = v7 + MUL_FIXED12_ROUNDED(v8, a3);
     v9 = a0->mRows[1].y;
     v10 = a1->mRows[1].y - v9;
-    b12.y = v9 + (s32) (((s64) v10 * a3 + 0x800) >> 12);
+    b12.y = v9 + MUL_FIXED12_ROUNDED(v10, a3);
     v11 = a0->mRows[1].z;
     v12 = a1->mRows[1].z - v11;
-    b12.z = v11 + (s32) (((s64) v12 * a3 + 0x800) >> 12);
+    b12.z = v11 + MUL_FIXED12_ROUNDED(v12, a3);
     VEC_CrossProduct(&b0, &b12, &b24);
     VEC_CrossProduct(&b24, &b0, &b12);
     func_01ff89d0(&b0);

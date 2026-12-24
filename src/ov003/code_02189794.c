@@ -273,7 +273,7 @@ void func_ov003_02189794(struct Unk0200cf88 *a0) {
     func_ov003_0218a0f0(a0, 1);
     v7 = func_02028120(a0);
     v8 = func_02028120(a0);
-    v9 = ((s64) v8 * v7 + 0x800) >> 12;
+    v9 = MUL_FIXED12_ROUNDED(v8, v7);
     if (func_020dc448(data_0214da80, &a0->mUnk_378, ((s64) v9 * 0x1004 + 0x800) >> 12) == 0) {
         a0->mUnk_100.mUnk_1c = a0->mUnk_100.mUnk_1c + 1;
     } else {

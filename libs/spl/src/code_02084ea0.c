@@ -13,9 +13,9 @@ void func_02085288(ParticleInstance *a0, ParticleResource *a1, s32 a2) {
 }
 
 static inline void func_02085000_inline(const Vec3s16 *a0, const Vec3s16 *a1, Vec3s16 *a2) {
-    a2->x = (s32) (((s64) a0->y * a1->z + 0x800) >> 12) - (s32) (((s64) a0->z * a1->y + 0x800) >> 12);
-    a2->y = (s32) (((s64) a0->z * a1->x + 0x800) >> 12) - (s32) (((s64) a0->x * a1->z + 0x800) >> 12);
-    a2->z = (s32) (((s64) a0->x * a1->y + 0x800) >> 12) - (s32) (((s64) a0->y * a1->x + 0x800) >> 12);
+    a2->x = MUL_FIXED12_ROUNDED(a0->y, a1->z) - MUL_FIXED12_ROUNDED(a0->z, a1->y);
+    a2->y = MUL_FIXED12_ROUNDED(a0->z, a1->x) - MUL_FIXED12_ROUNDED(a0->x, a1->z);
+    a2->z = MUL_FIXED12_ROUNDED(a0->x, a1->y) - MUL_FIXED12_ROUNDED(a0->y, a1->x);
 }
 
 void func_02085000(struct Unk02081174 *a0) {
@@ -88,22 +88,19 @@ void func_02084ea0(Vec3 *a0, Vec3 *a1, struct Unk02081174 *a2) {
     v5 = a2->mUnk_60.x;
     v6 = a1->y;
     v7 = a2->mUnk_66.x;
-    a0->x = (s32) (((s64) v2 * v3 + 0x800) >> 12) +
-            ((s32) (((s64) v4 * v5 + 0x800) >> 12) + (s32) (((s64) v6 * v7 + 0x800) >> 12));
+    a0->x = MUL_FIXED12_ROUNDED(v2, v3) + (MUL_FIXED12_ROUNDED(v4, v5) + MUL_FIXED12_ROUNDED(v6, v7));
     v8 = a1->z;
     v9 = b0.y;
     v10 = a1->x;
     v11 = a2->mUnk_60.y;
     v12 = a1->y;
     v13 = a2->mUnk_66.y;
-    a0->y = (s32) (((s64) v8 * v9 + 0x800) >> 12) +
-            ((s32) (((s64) v10 * v11 + 0x800) >> 12) + (s32) (((s64) v12 * v13 + 0x800) >> 12));
+    a0->y = MUL_FIXED12_ROUNDED(v8, v9) + (MUL_FIXED12_ROUNDED(v10, v11) + MUL_FIXED12_ROUNDED(v12, v13));
     v14 = a1->z;
     v15 = b0.z;
     v16 = a1->x;
     v17 = a2->mUnk_60.z;
     v18 = a1->y;
     v19 = a2->mUnk_66.z;
-    a0->z = (s32) (((s64) v14 * v15 + 0x800) >> 12) +
-            ((s32) (((s64) v16 * v17 + 0x800) >> 12) + (s32) (((s64) v18 * v19 + 0x800) >> 12));
+    a0->z = MUL_FIXED12_ROUNDED(v14, v15) + (MUL_FIXED12_ROUNDED(v16, v17) + MUL_FIXED12_ROUNDED(v18, v19));
 }

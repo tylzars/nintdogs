@@ -104,14 +104,14 @@ void func_0208573c(struct Unk0208573c *a0, ParticleInstance *a1) {
                 a1->mEmitterPosition.y = v4 - v5;
                 v6 = a1->mVelocity.y;
                 v7 = a0->mUnk_04;
-                a1->mVelocity.y = -(s32) (((s64) v6 * v7 + 0x800) >> 12);
+                a1->mVelocity.y = -MUL_FIXED12_ROUNDED(v6, v7);
                 return;
             }
             if (v5 >= v4 && v5 + a1->mEmitterPosition.y < v4) {
                 a1->mEmitterPosition.y = v4 - v5;
                 v8 = a1->mVelocity.y;
                 v9 = a0->mUnk_04;
-                a1->mVelocity.y = -(s32) (((s64) v8 * v9 + 0x800) >> 12);
+                a1->mVelocity.y = -MUL_FIXED12_ROUNDED(v8, v9);
             }
             return;
     }
@@ -131,13 +131,13 @@ void func_020856a8(struct Unk020856a8 *a0, ParticleInstance *a1) {
     v1 = a1->mEmitterPosition.x;
     v2 = a0->mUnk_0c;
     v3 = a0->mUnk_00 - v1;
-    a1->mEmitterPosition.x = v1 + (s32) (((s64) v2 * v3 + 0x800) >> 12);
+    a1->mEmitterPosition.x = v1 + MUL_FIXED12_ROUNDED(v2, v3);
     v4 = a1->mEmitterPosition.y;
     v5 = a0->mUnk_0c;
     v6 = a0->mUnk_04 - v4;
-    a1->mEmitterPosition.y = v4 + (s32) (((s64) v5 * v6 + 0x800) >> 12);
+    a1->mEmitterPosition.y = v4 + MUL_FIXED12_ROUNDED(v5, v6);
     v7 = a1->mEmitterPosition.z;
     v8 = a0->mUnk_0c;
     v9 = a0->mUnk_08 - v7;
-    a1->mEmitterPosition.z = v7 + (s32) (((s64) v8 * v9 + 0x800) >> 12);
+    a1->mEmitterPosition.z = v7 + MUL_FIXED12_ROUNDED(v8, v9);
 }

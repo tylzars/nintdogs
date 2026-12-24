@@ -128,7 +128,7 @@ void func_020c38e4(struct Unk021249c8 *a0) {
 }
 
 static inline s32 func_020c36c0_inline(s32 a0, s32 a1) {
-    return (s32) (((s64) a0 * a1 + 0x800) >> 12);
+    return MUL_FIXED12_ROUNDED(a0, a1);
 }
 
 static inline s32 func_020c36c0_inline2(s32 a0, s32 a1) {

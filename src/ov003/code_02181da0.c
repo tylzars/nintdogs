@@ -21,7 +21,7 @@ static inline s32 func_ov003_02182014_inline2(struct Unk0200cf88 *a0) {
 
     v1 = func_02028120(a0);
     v2 = func_02028120(a0);
-    return (s32) (((s64) v2 * v1 + 0x800) >> 12);
+    return MUL_FIXED12_ROUNDED(v2, v1);
 }
 
 static inline void func_ov003_02182014_inline3(struct Unk0200cf88 *a0) {

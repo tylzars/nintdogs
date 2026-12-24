@@ -59,7 +59,7 @@ static inline s32 func_ov006_0215a8e8_inline5(const struct Unk0200cfc8Z *a0) {
 }
 
 static inline s32 func_ov006_0215a8e8_inline4(s32 a0, s32 a1) {
-    return (s32) (((s64) a0 * a1 + 0x800) >> 12);
+    return MUL_FIXED12_ROUNDED(a0, a1);
 }
 
 void func_ov006_0215a8e8(struct Unk0200cf88 *a0) {

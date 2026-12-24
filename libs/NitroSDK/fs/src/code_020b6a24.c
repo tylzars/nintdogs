@@ -202,7 +202,7 @@ void func_020b6df0(Vec3 *a0, Vec3 *a1, Vec3 *a2, Vec3 *a3, Vec3 *a4, struct Unk0
         func_01ff832c(-v1, a4, &a5->mUnk_b0.mUnk_0c, a0);
         func_01ff832c(v1, a4, &a5->mUnk_b0.mUnk_0c, a1);
         v2 = VEC_DotProduct(&a5->mUnk_b0.mUnk_00, a4);
-        v3 = (s32) (((s64) v2 * 0x3c000 + 0x800) >> 12);
+        v3 = MUL_FIXED12_ROUNDED(v2, 0x3c000);
         if (v3 > 0) {
             func_01ff832c(v3, a4, a1, a1);
         } else {
@@ -227,7 +227,7 @@ void func_020b6df0(Vec3 *a0, Vec3 *a1, Vec3 *a2, Vec3 *a3, Vec3 *a4, struct Unk0
             func_01ff832c(-v10, a4, &b4, &b28);
             func_01ff832c(v10, a4, &b4, &b40);
             v11 = VEC_DotProduct(&b16, a4);
-            v12 = (s32) (((s64) v11 * 0x1e000 + 0x800) >> 12);
+            v12 = MUL_FIXED12_ROUNDED(v11, 0x1e000);
             if (v12 > 0) {
                 v13 = &b40;
                 func_01ff832c(v12, a4, v13, v13);
@@ -295,9 +295,9 @@ void func_020b6a24(struct Unk020b8774B *a0, struct Unk0206ab00 *a1, s32 a2, s32 
     }
     if (a3 != 0) {
         VEC_Add((Vec3 *) (a3 + 0xbc), &b8, &b8);
-        b8.x = (s32) (((s64) b8.x * 0x800 + 0x800) >> 12);
-        b8.y = (s32) (((s64) b8.y * 0x800 + 0x800) >> 12);
-        b8.z = (s32) (((s64) b8.z * 0x800 + 0x800) >> 12);
+        b8.x = MUL_FIXED12_ROUNDED(b8.x, 0x800);
+        b8.y = MUL_FIXED12_ROUNDED(b8.y, 0x800);
+        b8.z = MUL_FIXED12_ROUNDED(b8.z, 0x800);
     }
     b56 = a1->mUnk_00;
     func_020b7674(&b44, &b32, &b20, &b56, &b8);

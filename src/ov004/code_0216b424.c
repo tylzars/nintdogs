@@ -76,13 +76,13 @@ void func_ov004_0216be20(struct Unk0200cf88 *a0) {
     v2 = v1->mUnk_00 * 0x10dcd + 1;
     v3 = (u16) (v2 & 0xfff);
     v1->mUnk_00 = v2;
-    a0->mUnk_26c.x = (s32) (((s64) v3 * 0xa000 + 0x800) >> 12) - 0x5000;
+    a0->mUnk_26c.x = MUL_FIXED12_ROUNDED(v3, 0xa000) - 0x5000;
     a0->mUnk_26c.y = 0;
     v4 = data_0214da84;
     v5 = v4->mUnk_00 * 0x10dcd + 1;
     v6 = (u16) (v5 & 0xfff);
     v4->mUnk_00 = v5;
-    a0->mUnk_26c.z = (s32) (((s64) v6 * 0xa000 + 0x800) >> 12) - 0x5000;
+    a0->mUnk_26c.z = MUL_FIXED12_ROUNDED(v6, 0xa000) - 0x5000;
 }
 
 void func_ov004_0216bdf4(struct Unk0200cf88 *a0) {

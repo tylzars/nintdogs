@@ -52,7 +52,7 @@ void func_020a8ac8(struct Unk021249c8 *a0, void *a1, void *a2) {
     b72.z = v5;
     v6 = func_02028120(a1);
     v7 = func_02027438(a1);
-    v8 = (s32) (((s64) v7 * v6 + 0x800) >> 12);
+    v8 = MUL_FIXED12_ROUNDED(v7, v6);
     v9 = (s32) ((((s64) v8 << 0xb) + 0x800) >> 12);
     v10 = a0->mUnk_12c;
     switch (v10) {
@@ -60,15 +60,15 @@ void func_020a8ac8(struct Unk021249c8 *a0, void *a1, void *a2) {
             v11 = a0->mUnk_124;
             v12 = (1 - (s64) v11);
             func_01ff832c((s32) ((v12 << 11) >> 12), &b72, &b48, a2);
-            func_01ff832c((s32) (((s64) v9 * -0x400 + 0x800) >> 12), &b60, a2, a2);
+            func_01ff832c(MUL_FIXED12_ROUNDED(v9, -0x400), &b60, a2, a2);
             return;
         case 1:
             v13 = a0->mUnk_128;
             v14 = a0->mUnk_124;
-            func_01ff832c(-((s32) ((((s64) v14 << 0xb) + 0x800) >> 12) + (s32) (((s64) v13 * 0x333 + 0x800) >> 12)),
-                          &b72, &b48, a2);
+            func_01ff832c(-((s32) ((((s64) v14 << 0xb) + 0x800) >> 12) + MUL_FIXED12_ROUNDED(v13, 0x333)), &b72, &b48,
+                          a2);
             v15 = a0->mUnk_128;
-            func_01ff832c((s32) (((s64) v15 * 0xccd + 0x800) >> 12), &b60, a2, a2);
+            func_01ff832c(MUL_FIXED12_ROUNDED(v15, 0xccd), &b60, a2, a2);
             return;
         case 2:
             v16 = a0->mUnk_124;
@@ -77,12 +77,12 @@ void func_020a8ac8(struct Unk021249c8 *a0, void *a1, void *a2) {
             return;
         case 3:
             v17 = a0->mUnk_124;
-            func_01ff832c(-(s32) (((s64) v17 * 0xb33 + 0x800) >> 12), &b72, &b48, a2);
+            func_01ff832c(-MUL_FIXED12_ROUNDED(v17, 0xb33), &b72, &b48, a2);
             func_01ff832c(a0->mUnk_128, &b60, a2, a2);
             return;
         case 4:
             v18 = a0->mUnk_128;
-            func_01ff832c((s32) (((s64) v18 * -0x333 + 0x800) >> 12), &b72, &b48, a2);
+            func_01ff832c(MUL_FIXED12_ROUNDED(v18, -0x333), &b72, &b48, a2);
             func_01ff832c(a0->mUnk_128 - v9, &b60, a2, a2);
             return;
         default:

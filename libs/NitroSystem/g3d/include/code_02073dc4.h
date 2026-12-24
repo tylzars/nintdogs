@@ -5,7 +5,6 @@
 #include "model_set_and_texture_getters.h"
 
 // Whole number to fixed-point and back (12 fraction bits).
-#define TO_FIXED12(x) ((x) << 12)
 
 // Entry idx of a dictionary whose entries are all of type T, and the 16-byte name of entry idx.
 #define DICT_ENTRY(T, entries, idx) ((T *) ((entries)->mData + (entries)->mSizeUnit * (idx)))

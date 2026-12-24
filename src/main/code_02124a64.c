@@ -122,7 +122,7 @@ void func_02124a64(struct Unk021249c8 *a0) {
             if (v5 != 0) {
                 v3 = func_02028114(v5);
             }
-            a0->mUnk_b0.mUnk_0c.z = -(s32) (((s64) v3 * 0x6800 + 0x800) >> 12);
+            a0->mUnk_b0.mUnk_0c.z = -MUL_FIXED12_ROUNDED(v3, 0x6800);
             return;
     }
 }

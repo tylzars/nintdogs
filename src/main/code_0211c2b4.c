@@ -85,13 +85,13 @@ void func_0211c5e4(struct Unk021249c8 *a0, struct Unk020b1428 *a1) {
     v2->mUnk_00[0] = v3;
     v4 = a0->mUnk_b0.mUnk_00.y;
     v5 = ((s16) (u16) (v3 & 0xfff) << 1) - 0x1000;
-    a0->mUnk_b0.mUnk_00.x = a0->mUnk_b0.mUnk_00.x + (s32) (((s64) v4 * v5 + 0x800) >> 12);
+    a0->mUnk_b0.mUnk_00.x = a0->mUnk_b0.mUnk_00.x + MUL_FIXED12_ROUNDED(v4, v5);
     v6 = data_021555f8;
     v7 = v6->mUnk_00[0] * 0x10dcd + 1;
     v6->mUnk_00[0] = v7;
     v8 = a0->mUnk_b0.mUnk_00.y;
     v9 = ((s16) (u16) (v7 & 0xfff) << 1) - 0x1000;
-    a0->mUnk_b0.mUnk_00.z = a0->mUnk_b0.mUnk_00.z + (s32) (((s64) v8 * v9 + 0x800) >> 12);
+    a0->mUnk_b0.mUnk_00.z = a0->mUnk_b0.mUnk_00.z + MUL_FIXED12_ROUNDED(v8, v9);
     if (a0->mUnk_b0.mUnk_00.x > 0x99c) {
         a0->mUnk_b0.mUnk_00.x = 0x99c;
     }

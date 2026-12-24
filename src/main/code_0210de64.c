@@ -49,7 +49,7 @@ static inline s16 func_0210de64_inline2(void) {
 }
 
 static inline s32 func_0210de64_inline4(s32 a0, s32 a1) {
-    return (s32) (((s64) a0 * a1 + 0x800) >> 12);
+    return MUL_FIXED12_ROUNDED(a0, a1);
 }
 
 static inline void func_0210de64_inline3(struct Unk021249c8 *a0, struct Unk0210e4acC *a1) {
@@ -63,7 +63,7 @@ static inline void func_0210de64_inline3(struct Unk021249c8 *a0, struct Unk0210e
     Vec3 b12;
 
     i = 0;
-    v3 = (s32) (((s64) a1->mUnk_0c * 0x4cd + 0x800) >> 12);
+    v3 = MUL_FIXED12_ROUNDED(a1->mUnk_0c, 0x4cd);
     if (a0->mUnk_8c.mUnk_04 != 0 && a0->mUnk_8c.mUnk_04 != 2) {
         v4 = (Vec3 *) &b0.x;
         v4->x = i;
@@ -139,8 +139,8 @@ void func_0210de64(struct Unk021249c8 *a0) {
     if ((v1->mUnk_14 & 0xff) == 0) {
         v6 = func_0210de64_inline2();
         v7 = func_0210de64_inline2();
-        a0->mUnk_b0.mUnk_00.x += (s32) (((s64) v6 * 0x80 + 0x800) >> 12) - 0x40;
-        a0->mUnk_b0.mUnk_00.z += (s32) (((s64) v7 * 0x80 + 0x800) >> 12) - 0x40;
+        a0->mUnk_b0.mUnk_00.x += MUL_FIXED12_ROUNDED(v6, 0x80) - 0x40;
+        a0->mUnk_b0.mUnk_00.z += MUL_FIXED12_ROUNDED(v7, 0x80) - 0x40;
         v1->mUnk_18 = v1->mUnk_18 == 0;
     }
     if (v1->mUnk_18 != 0) {

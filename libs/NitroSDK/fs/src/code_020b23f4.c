@@ -165,9 +165,9 @@ void func_020b257c(struct Unk021249c8 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a
     func_020a9734(v1, &a0->mUnk_b0.mUnk_0c, a1, a2, a3, &a0->mUnk_b0);
     b8.mUnk_00 = data_02159e94->mUnk_1c->mUnk_00.mUnk_48;
     v2 = b8.mUnk_00.x;
-    a0->mUnk_b0.mUnk_00.x = a0->mUnk_b0.mUnk_00.x + (s32) (((s64) v2 * a4 + 0x800) >> 12);
+    a0->mUnk_b0.mUnk_00.x = a0->mUnk_b0.mUnk_00.x + MUL_FIXED12_ROUNDED(v2, a4);
     v3 = b8.mUnk_00.z;
-    a0->mUnk_b0.mUnk_00.z = a0->mUnk_b0.mUnk_00.z + (s32) (((s64) v3 * a4 + 0x800) >> 12);
+    a0->mUnk_b0.mUnk_00.z = a0->mUnk_b0.mUnk_00.z + MUL_FIXED12_ROUNDED(v3, a4);
     if (a0->mUnk_b0.mUnk_00.y > a5) {
         a0->mUnk_b0.mUnk_00.y = a5;
     }

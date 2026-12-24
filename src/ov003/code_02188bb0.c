@@ -224,7 +224,7 @@ void func_ov003_02188bb0(struct Unk0200cf88 *a0, s32 a1, s32 a2, Vec3 *a3, s32 a
     func_ov003_0218a0f0(a0, 1);
     v2 = func_02028120(a0);
     v3 = func_02028120(a0);
-    v4 = ((s64) v3 * v2 + 0x800) >> 12;
+    v4 = MUL_FIXED12_ROUNDED(v3, v2);
     if (func_020dc448(data_0214da80, a3, ((s64) v4 * a4 + 0x800) >> 12) == 0) {
         a0->mUnk_100.mUnk_1c = a0->mUnk_100.mUnk_1c + 1;
     } else {

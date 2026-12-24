@@ -65,11 +65,11 @@ void func_020e2924(void) {
     v2 = v1 * 0x10dcd + 1;
     v3 = (u16) (v2 & 0xfff);
     v4 = (u16) (v1 & 0xfff);
-    v7 = (s32) (((s64) v3 * 0x17000 + 0x800) >> 12) + 0xc000;
+    v7 = MUL_FIXED12_ROUNDED(v3, 0x17000) + 0xc000;
     v8 = data_02124e64[(u16) (v2 * 0x10dcd + 1) >> 4 << 1];
     v9 = data_02124e64[((u16) (v2 * 0x10dcd + 1) >> 4 << 1) + 1];
-    func_020e2924_inline(&b0, (s32) (((s64) v7 * v8 + 0x800) >> 12),
-                         (s32) ((((s64) v4 << 0x10) + 0x800) >> 12) + 0x16000, (s32) (((s64) v7 * v9 + 0x800) >> 12));
+    func_020e2924_inline(&b0, MUL_FIXED12_ROUNDED(v7, v8), (s32) ((((s64) v4 << 0x10) + 0x800) >> 12) + 0x16000,
+                         MUL_FIXED12_ROUNDED(v7, v9));
     v5 = func_020e2924_inline2();
     func_0208129c(v5, 0xc, (Vec3 *) (&b0));
     func_0208129c(v5, 0xb, (Vec3 *) (&b0));

@@ -54,9 +54,9 @@ void func_0210d51c(struct Unk021249c8 *a0, Vec3 *a1) {
         v5 = -v5;
     }
     v6 = v5 + v3;
-    v7 = (s32) (((s64) v6 * v4 + 0x800) >> 12);
+    v7 = MUL_FIXED12_ROUNDED(v6, v4);
     if (v2->mUnk_14 != 0) {
         return;
     }
-    func_0208b948(&a0->mUnk_190, 1, (s32) (((s64) v7 * v4 + 0x800) >> 12));
+    func_0208b948(&a0->mUnk_190, 1, MUL_FIXED12_ROUNDED(v7, v4));
 }

@@ -183,7 +183,7 @@ s32 func_02093760(struct Unk02093bc4 *a0, struct Unk02093bc4 *a1, s32 *a2) {
         if (v1 > 0) {
             v12 += v1;
         }
-        for (v16 = 0; v16 < 48 - (v1 < 0 ? -v1 : v1); v16++) {
+        for (v16 = 0; v16 < 48 - ABS(v1); v16++) {
             if (v1 + v16 >= 48) {
                 continue;
             }
@@ -231,7 +231,7 @@ s32 func_02093760(struct Unk02093bc4 *a0, struct Unk02093bc4 *a1, s32 *a2) {
         if (v1 > 0) {
             v22 += v1;
         }
-        for (v32 = 0; v32 < 48 - (v1 < 0 ? -v1 : v1); v32++) {
+        for (v32 = 0; v32 < 48 - ABS(v1); v32++) {
             if (v1 + v32 >= 48) {
                 continue;
             }

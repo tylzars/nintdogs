@@ -113,7 +113,7 @@ void func_ov005_02163ebc(struct Unk021249c8 *a0) {
     v4 = func_01ffdb08(v1->mUnk_00);
     v1->mUnk_08 = func_020c2b08(v4);
     v6 = func_02028120(v4);
-    v9 = ((s64) v6 * data_ov005_02165f18 + 0x800) >> 12;
+    v9 = MUL_FIXED12_ROUNDED(v6, data_ov005_02165f18);
     a0->mUnk_00.mUnk_24.x = v9;
     a0->mUnk_00.mUnk_24.y = v9;
     a0->mUnk_00.mUnk_24.z = v9;
@@ -164,7 +164,7 @@ void func_ov005_02163d34(struct Unk021249c8 *a0) {
     b0 = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
     v4 = VEC_Distance(&b0, &b12);
     v6 = func_02028120(v2);
-    v4 -= (s32) (((s64) data_ov005_02165f1c * v6 + 0x800) >> 12);
+    v4 -= MUL_FIXED12_ROUNDED(data_ov005_02165f1c, v6);
     func_020b2748(a0, v4);
     b24 = data_ov005_02165f20;
     func_020a7fdc(a0, &a0->mUnk_b0.mUnk_18);
@@ -220,7 +220,7 @@ void func_ov005_021639d8(struct Unk021249c8 *a0) {
     func_01ff832c(((s64) data_ov005_02165f1c * func_02028120(v2) + 0x800) >> 12, &b12, &b24, &b0);
     func_020dc4bc(func_02044980(0), &a0->mUnk_b0.mUnk_0c, &b0, &b12);
     v4 = func_02028120(func_01ffdb08(func_ov005_021639d8_inline(a0)->mUnk_00));
-    if (a0->mUnk_b0.mUnk_0c.y < (s32) (((s64) data_ov005_02165f14 * v4 + 0x800) >> 12)) {
+    if (a0->mUnk_b0.mUnk_0c.y < MUL_FIXED12_ROUNDED(data_ov005_02165f14, v4)) {
         v5 = func_02028120(func_01ffdb08(func_ov005_021639d8_inline(a0)->mUnk_00));
         a0->mUnk_b0.mUnk_0c.y = ((s64) data_ov005_02165f14 * v5 + 0x800) >> 12;
     }

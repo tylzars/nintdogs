@@ -132,11 +132,11 @@ void func_ov011_0215aecc(struct Unkov011_0215ac2cB *a0) {
     v35 = a0->mUnk_9c;
     v36 = -v35;
     v37 = a0->mUnk_98;
-    a0->mUnk_9c = v35 + (s32) (((s64) v36 * v37 + 0x800) >> 12);
+    a0->mUnk_9c = v35 + MUL_FIXED12_ROUNDED(v36, v37);
     v38 = a0->mUnk_a0;
     v39 = -v38;
     v40 = a0->mUnk_98;
-    a0->mUnk_a0 = v38 + (s32) (((s64) v39 * v40 + 0x800) >> 12);
+    a0->mUnk_a0 = v38 + MUL_FIXED12_ROUNDED(v39, v40);
     a0->mUnk_94 = a0->mUnk_94 + 1;
     a0->mUnk_00.mUnk_30.y = -data_ov011_0215b3c0;
     func_01ffe160(a0);

@@ -82,7 +82,7 @@ void func_02097004(s16 *a0, s32 a1, struct Unk021549e4 *a2) {
     }
     for (; v5 < a1; v5++) {
         v4 = *a0;
-        if (v4 >= 0 && *data_021549dc >= 0 && v4 > *data_021549dc && (v4 = v4 < 0 ? -v4 : v4) > 0x5dc0) {
+        if (v4 >= 0 && *data_021549dc >= 0 && v4 > *data_021549dc && (v4 = ABS(v4)) > 0x5dc0) {
             if (data_021549d4) {
                 u32 v6;
 

@@ -1,10 +1,13 @@
 #pragma once
 
 #define ABS(x) ((x) < 0 ? -(x) : (x))
+#define TO_FIXED12(x) ((x) << 12)
+#define FROM_FIXED12(x) ((x) >> 12)
 #define FIXED12_RATIO(num, den) ((s32) ((((num) * 0x2000) + (den)) / ((den) * 2)))
 #define MUL_FIXED12_NO_ROUND(a, b) ((s32) (((s64) (a) * (b)) >> 12))
 #define MUL_FIXED24_NO_ROUND(a, b) ((s32) (((s64) (a) * (b)) >> 24))
 #define SHIFT_LEFT_FROM_FIXED12(value, bits) (((s64) (value) << (bits)) >> 12)
+#define MUL_FIXED12_ROUNDED(a, b) ((s32) (((s64) (a) * (b) + 0x800) >> 12))
 #define MUL_FIXED12_ROUNDED_S64(a, b) ((s32) (((s64) (a) * (s64) (b) + 0x800) >> 12))
 #define CROSS2_FIXED12_ROUNDED_LAST_S64(leftFirst, rightFirst, leftSecond, rightSecond)                                \
     ((s32) (((s64) (leftFirst) * (rightFirst) - (leftSecond) * (s64) (rightSecond) + 0x800) >> 12))

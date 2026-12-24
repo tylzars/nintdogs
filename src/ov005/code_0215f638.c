@@ -37,11 +37,11 @@ void func_ov005_02160104(struct Unk02081174 *a0) {
         a0->mUnk_1c = a0->mUnk_1c | 2;
     } else {
         a0->mUnk_1c = a0->mUnk_1c & ~2;
-        a0->mUnk_5c = ((s32) (((s64) v3 * -0x5a000 + 0x800) >> 12) >> 0xc) + 0x64;
+        a0->mUnk_5c = (MUL_FIXED12_ROUNDED(v3, -0x5a000) >> 0xc) + 0x64;
     }
     a0->mUnk_54 = (s16) func_02028120(v1);
     v4 = func_02028120(v1);
-    a0->mUnk_44 = (s16) (s32) (((s64) v4 * 0x30a + 0x800) >> 12);
+    a0->mUnk_44 = (s16) MUL_FIXED12_ROUNDED(v4, 0x30a);
 }
 
 void func_ov005_0215ffbc(struct Unk02081174 *a0) {
@@ -246,8 +246,8 @@ s32 func_ov005_0215f6e4(s32 a0) {
     }
     if (a0 < 0x99a) {
         v1 = FX_Div(a0 - 0xcd, 0x8cd);
-        return (u16) (((s32) (((s64) v1 * 0xd000 + 0x800) >> 12) >> 0xc) + 0x12 & 0xff |
-                      (((s32) (((s64) v1 * 0xe000 + 0x800) >> 12) >> 0xc) + 0x11 & 0xff) << 5 |
+        return (u16) ((MUL_FIXED12_ROUNDED(v1, 0xd000) >> 0xc) + 0x12 & 0xff |
+                      ((MUL_FIXED12_ROUNDED(v1, 0xe000) >> 0xc) + 0x11 & 0xff) << 5 |
                       (((s32) ((((s64) v1 << 0x10) + 0x800) >> 12) >> 0xc) + 0xf & 0xff) << 0xa);
     }
     return 0x7fff;

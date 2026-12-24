@@ -41,7 +41,7 @@ void func_0204d744(struct Unk0200cf88 *a0, void *a1, s32 a2) {
             v4 = b0.z - a0->mUnk_2a0.z;
             v5 = a0->mUnk_18c.x;
             v6 = a0->mUnk_18c.z;
-            if ((s32) (((s64) v3 * v5 + 0x800) >> 12) + (s32) (((s64) v4 * v6 + 0x800) >> 12) > 0) {
+            if (MUL_FIXED12_ROUNDED(v3, v5) + MUL_FIXED12_ROUNDED(v4, v6) > 0) {
                 a0->mUnk_26c.x = v2 + (v3 << 1) - v4;
                 a0->mUnk_26c.y = a0->mUnk_2a0.y;
                 a0->mUnk_26c.z = v3 + (a0->mUnk_2a0.z + (v4 << 1));
@@ -59,8 +59,7 @@ void func_0204d744(struct Unk0200cf88 *a0, void *a1, s32 a2) {
             if ((u16) ((u32) ((u16) v8 * 0x64) >> 0x10) != 0 && func_020325d0(a0) == 0) {
                 return;
             }
-            if ((s32) (((s64) v3 * v3 + 0x800) >> 12) + (s32) (((s64) v4 * v4 + 0x800) >> 12) >
-                func_02028114(a0) * 0x19) {
+            if (MUL_FIXED12_ROUNDED(v3, v3) + MUL_FIXED12_ROUNDED(v4, v4) > func_02028114(a0) * 0x19) {
                 a0->mUnk_464 = 1;
                 func_0203e5ac(a0, 0, 0x11f);
             } else {
@@ -128,7 +127,7 @@ void func_0204d744(struct Unk0200cf88 *a0, void *a1, s32 a2) {
             break;
         case 1:
             v15 = func_02028114(a0);
-            func_0202507c(a0, 0x10, 0x26, (s32) (((s64) v15 * 0x117 + 0x800) >> 12));
+            func_0202507c(a0, 0x10, 0x26, MUL_FIXED12_ROUNDED(v15, 0x117));
         case 2:
             func_02027658(a1, &a0->mUnk_26c);
             func_0203910c(a0);

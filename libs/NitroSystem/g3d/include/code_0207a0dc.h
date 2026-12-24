@@ -4,8 +4,6 @@
 #include "code_020742bc.h"
 #include "code_02079fe8.h"
 
-#define FROM_FIXED12(x) ((x) >> 12)
-
 #define TEXCOORD_SOURCE_MASK 0xc0000000
 
 #define TEXCOORD_SOURCE_MODEL 0x40000000

@@ -45,7 +45,7 @@ void func_ov009_0215ace4(void) {
 }
 
 static inline s32 func_ov009_0215abc0_inline(s32 a0, s32 a1) {
-    return (s32) (((s64) a0 * a1 + 0x800) >> 12);
+    return MUL_FIXED12_ROUNDED(a0, a1);
 }
 
 void func_ov009_0215abc0(struct Unkov009_0215a360 *a0) {

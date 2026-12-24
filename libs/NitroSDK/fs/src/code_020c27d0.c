@@ -62,7 +62,7 @@ s32 data_02140bcc = 0xa000;
 s32 data_02140c10 = 0xa000;
 
 static inline s32 func_020c2fec_mul(s32 a0, s32 a1) {
-    return (s32) (((s64) a0 * a1 + 0x800) >> 12);
+    return MUL_FIXED12_ROUNDED(a0, a1);
 }
 
 static inline s32 func_020c2fec_inline(s32 a0, s32 a1) {
@@ -236,7 +236,7 @@ void func_020c2cd0(void *a0, s32 a1) {
 }
 
 static inline s32 func_020c2c3c_inline(s32 a0, s32 a1) {
-    return (s32) (((s64) a0 * a1 + 0x800) >> 12);
+    return MUL_FIXED12_ROUNDED(a0, a1);
 }
 
 void func_020c2c3c(Vec3 *a0, s32 a1) {

@@ -317,9 +317,9 @@ void func_ov015_0215a144(void) {
     if ((u16) (data_0214d5fc.mUnk_02 & 0x100) != 0) {
         v5 = 0x333;
     }
-    v10 = (s32) (((s64) v5 * v9->mUnk_48.z + 0x800) >> 12);
-    v11 = (s32) (((s64) v5 * v9->mUnk_48.y + 0x800) >> 12);
-    v12 = (s32) (((s64) v5 * v9->mUnk_48.x + 0x800) >> 12);
+    v10 = MUL_FIXED12_ROUNDED(v5, v9->mUnk_48.z);
+    v11 = MUL_FIXED12_ROUNDED(v5, v9->mUnk_48.y);
+    v12 = MUL_FIXED12_ROUNDED(v5, v9->mUnk_48.x);
     func_ov015_0215a144_inline(&v9->mUnk_30, v12, v11, v10);
     v6 = 0;
     if ((u16) (data_0214d5fc.mUnk_00 & 1) != 0) {

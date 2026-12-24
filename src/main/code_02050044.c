@@ -110,7 +110,7 @@ s32 func_02050044(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1, s32 a2) {
                         v21 = b0.z - a0->mUnk_2a0.z;
                         v22 = a0->mUnk_18c.z;
                         v23 = 0;
-                        if ((s32) (((s64) v19 * v20 + 0x800) >> 12) + (s32) (((s64) v21 * v22 + 0x800) >> 12) <= 0) {
+                        if (MUL_FIXED12_ROUNDED(v19, v20) + MUL_FIXED12_ROUNDED(v21, v22) <= 0) {
                             v23 = 1;
                         }
                         if ((s16) v23 == 0) {
@@ -134,7 +134,7 @@ s32 func_02050044(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1, s32 a2) {
                 v9 = b12.z - a0->mUnk_2a0.z;
                 v10 = a0->mUnk_18c.z;
                 v11 = 0;
-                if ((s32) (((s64) v7 * v8 + 0x800) >> 12) + (s32) (((s64) v9 * v10 + 0x800) >> 12) <= 0) {
+                if (MUL_FIXED12_ROUNDED(v7, v8) + MUL_FIXED12_ROUNDED(v9, v10) <= 0) {
                     v11 = 1;
                 }
                 if ((s16) v11 == 0) {
@@ -219,7 +219,7 @@ s32 func_02050044(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1, s32 a2) {
                         v46 = b24.z - a0->mUnk_2a0.z;
                         v47 = a0->mUnk_18c.z;
                         v48 = 0;
-                        if ((s32) (((s64) v44 * v45 + 0x800) >> 12) + (s32) (((s64) v46 * v47 + 0x800) >> 12) <= 0) {
+                        if (MUL_FIXED12_ROUNDED(v44, v45) + MUL_FIXED12_ROUNDED(v46, v47) <= 0) {
                             v48 = 1;
                         }
                         if ((s16) v48 == 0) {
@@ -261,7 +261,7 @@ s32 func_02050044(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1, s32 a2) {
                         v32 = b36.z - a0->mUnk_2a0.z;
                         v33 = a0->mUnk_18c.z;
                         v34 = 0;
-                        if ((s32) (((s64) v30 * v31 + 0x800) >> 12) + (s32) (((s64) v32 * v33 + 0x800) >> 12) <= 0) {
+                        if (MUL_FIXED12_ROUNDED(v30, v31) + MUL_FIXED12_ROUNDED(v32, v33) <= 0) {
                             v34 = 1;
                         }
                         if ((s16) v34 == 0) {

@@ -71,16 +71,16 @@ void func_ov005_0215e288(struct Unk0200cf88 *a0, Vec3 *a1, s32 a2, Vec3 *a3, s32
         if (a1 != 0) {
             v11 = func_02028120(a0);
             v12 = func_02028120(a0);
-            v13 = ((s64) v12 * v11 + 0x800) >> 12;
-            if (func_0200b890(a1, &b0, &b12) < (s32) (((s64) v13 * a2 + 0x800) >> 12)) {
+            v13 = MUL_FIXED12_ROUNDED(v12, v11);
+            if (func_0200b890(a1, &b0, &b12) < MUL_FIXED12_ROUNDED(v13, a2)) {
                 a0->mUnk_100.mUnk_1c = 0;
             }
         }
         if (a3 != 0) {
             v14 = func_02028120(a0);
             v15 = func_02028120(a0);
-            v16 = ((s64) v15 * v14 + 0x800) >> 12;
-            if (func_0200b890(a3, &b0, &b12) < (s32) (((s64) v16 * a4 + 0x800) >> 12)) {
+            v16 = MUL_FIXED12_ROUNDED(v15, v14);
+            if (func_0200b890(a3, &b0, &b12) < MUL_FIXED12_ROUNDED(v16, a4)) {
                 a0->mUnk_100.mUnk_1c = 0;
             }
         }

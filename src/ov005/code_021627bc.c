@@ -360,7 +360,7 @@ s32 func_ov005_02162878(void *a0, void *a1) {
     v3 = 0;
     do {
         func_ov005_02161768(v2, func_ov005_021629c0(v3, data_ov005_02165fa4->mUnk_28), &b4, &b0);
-        v5 = (s32) (((s64) b0 * b0 + 0x800) >> 12);
+        v5 = MUL_FIXED12_ROUNDED(b0, b0);
         if (func_0200b890(&b4, a0, a1) < v5) {
             v1 |= 1 << v3;
         }

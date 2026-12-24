@@ -96,10 +96,10 @@ void func_ov006_02160f94(struct Unkov006_02160774_109 *a0, s32 a1) {
     if (a1 == 0) {
         v2 = -v2;
     }
-    v3 = (s32) (((s64) v2 * data_02124e64[(v1->mUnk_00 >> 4 << 1) + 1] + 0x800) >> 12);
+    v3 = MUL_FIXED12_ROUNDED(v2, data_02124e64[(v1->mUnk_00 >> 4 << 1) + 1]);
     v4 = func_020446c4();
-    v1->mUnk_0c[a1].x = (s32) (((s64) v2 * data_02124e64[v1->mUnk_00 >> 4 << 1] + 0x800) >> 12);
-    v1->mUnk_0c[a1].y = (s32) (((s64) v4 * 0x1800 + 0x800) >> 12);
+    v1->mUnk_0c[a1].x = MUL_FIXED12_ROUNDED(v2, data_02124e64[v1->mUnk_00 >> 4 << 1]);
+    v1->mUnk_0c[a1].y = MUL_FIXED12_ROUNDED(v4, 0x1800);
     v1->mUnk_0c[a1].z = v3;
     VEC_Add(&v1->mUnk_54->mUnk_30, &v1->mUnk_0c[a1], &v1->mUnk_58[a1]->mUnk_30);
     v1->mUnk_24[a1].x = 0;
@@ -173,15 +173,15 @@ void func_ov006_02160b20(struct Unkov006_02160774_109 *a0) {
             for (v9 = 0; v9 < 3; v9++) {
                 switch (v9) {
                     case 0:
-                        v14 = ((s64) func_02028120(v1) * 0xb33 + 0x800) >> 12;
+                        v14 = MUL_FIXED12_ROUNDED(func_02028120(v1), 0xb33);
                         func_02027644(v1, &b20);
                         break;
                     case 1:
-                        v14 = ((s64) func_02028120(v1) * 0xccd + 0x800) >> 12;
+                        v14 = MUL_FIXED12_ROUNDED(func_02028120(v1), 0xccd);
                         func_02027608(v1, &b20);
                         break;
                     case 2:
-                        v14 = ((s64) func_02028120(v1) * 0xccd + 0x800) >> 12;
+                        v14 = MUL_FIXED12_ROUNDED(func_02028120(v1), 0xccd);
                         func_020275cc(v1, &b20);
                         break;
                 }
@@ -218,9 +218,9 @@ void func_ov006_02160b20(struct Unkov006_02160774_109 *a0) {
                 v2->mUnk_04[v6] = 1;
                 v2->mUnk_4c[v6] = 0x12c;
                 if (v2->mUnk_44[v6] == 0) {
-                    func_0208f08c(0xe, FX_Sqrt((s32) (((s64) v2->mUnk_24[v6].z * v2->mUnk_24[v6].z + 0x800) >> 12) +
-                                               ((s32) (((s64) v2->mUnk_24[v6].x * v2->mUnk_24[v6].x + 0x800) >> 12) +
-                                                (s32) (((s64) v2->mUnk_24[v6].y * v2->mUnk_24[v6].y + 0x800) >> 12))));
+                    func_0208f08c(0xe, FX_Sqrt(MUL_FIXED12_ROUNDED(v2->mUnk_24[v6].z, v2->mUnk_24[v6].z) +
+                                               (MUL_FIXED12_ROUNDED(v2->mUnk_24[v6].x, v2->mUnk_24[v6].x) +
+                                                MUL_FIXED12_ROUNDED(v2->mUnk_24[v6].y, v2->mUnk_24[v6].y))));
                     v2->mUnk_44[v6] = 1;
                 }
             }

@@ -350,7 +350,7 @@ void func_ov005_0215ce94(struct Unk0200cf88 *a0) {
                 if (func_ov005_0215ce94_inline4(a0, &b172, &b40, &b52, 0x2008)) {
                     VEC_Subtract(&b52, &b160, &b28);
                     v21 = func_02028120(a0);
-                    v22 = ((s64) v21 * -0x200 + 0x800) >> 12;
+                    v22 = MUL_FIXED12_ROUNDED(v21, -0x200);
                     if (b28.x > v22) {
                         b28.x = v22;
                     }

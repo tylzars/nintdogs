@@ -188,9 +188,9 @@ static inline void func_ov004_0216c22c_inline(Vec3 *a0, s32 x, s32 y, s32 z) {
 }
 
 static inline void func_ov004_0216c22c_inline2(Vec3 *a0, s32 a1) {
-    a0->x = (s32) (((s64) a0->x * a1 + 0x800) >> 12);
-    a0->y = (s32) (((s64) a0->y * a1 + 0x800) >> 12);
-    a0->z = (s32) (((s64) a0->z * a1 + 0x800) >> 12);
+    a0->x = MUL_FIXED12_ROUNDED(a0->x, a1);
+    a0->y = MUL_FIXED12_ROUNDED(a0->y, a1);
+    a0->z = MUL_FIXED12_ROUNDED(a0->z, a1);
 }
 
 void func_ov004_0216c22c(struct Unkov004_0216c680 *a0) {
@@ -229,16 +229,16 @@ void func_ov004_0216c22c(struct Unkov004_0216c680 *a0) {
             a0->mUnk_00.mUnk_24.z = v4;
         } else {
             v6 = &data_02132260[v5].mUnk_00[v3];
-            a0->mUnk_00.mUnk_24.x = (s32) (((s64) v6->mUnk_00 * v4 + 0x800) >> 12);
-            a0->mUnk_00.mUnk_24.y = (s32) (((s64) v6->mUnk_02 * v4 + 0x800) >> 12);
-            a0->mUnk_00.mUnk_24.z = (s32) (((s64) v6->mUnk_04 * v4 + 0x800) >> 12);
+            a0->mUnk_00.mUnk_24.x = MUL_FIXED12_ROUNDED(v6->mUnk_00, v4);
+            a0->mUnk_00.mUnk_24.y = MUL_FIXED12_ROUNDED(v6->mUnk_02, v4);
+            a0->mUnk_00.mUnk_24.z = MUL_FIXED12_ROUNDED(v6->mUnk_04, v4);
         }
         func_ov004_0216c22c_inline2(&b0[1], v7->mUnk_04[v3].mUnk_00);
         func_ov004_0216c22c_inline2(&b0[2], v7->mUnk_04[v3].mUnk_02);
         func_ov004_0216c22c_inline2(&b0[3], v7->mUnk_04[v3].mUnk_04);
-        a0->mUnk_00.mUnk_30.x = b0[0].x + (s32) (((s64) v4 * (b0[1].x + b0[2].x + b0[3].x) + 0x800) >> 12);
-        a0->mUnk_00.mUnk_30.y = b0[0].y + (s32) (((s64) v4 * (b0[1].y + b0[2].y + b0[3].y) + 0x800) >> 12);
-        a0->mUnk_00.mUnk_30.z = b0[0].z + (s32) (((s64) v4 * (b0[1].z + b0[2].z + b0[3].z) + 0x800) >> 12);
+        a0->mUnk_00.mUnk_30.x = b0[0].x + MUL_FIXED12_ROUNDED(v4, b0[1].x + b0[2].x + b0[3].x);
+        a0->mUnk_00.mUnk_30.y = b0[0].y + MUL_FIXED12_ROUNDED(v4, b0[1].y + b0[2].y + b0[3].y);
+        a0->mUnk_00.mUnk_30.z = b0[0].z + MUL_FIXED12_ROUNDED(v4, b0[1].z + b0[2].z + b0[3].z);
     } else {
         a0->mUnk_00.mUnk_20 = a0->mUnk_00.mUnk_20 | 1;
     }

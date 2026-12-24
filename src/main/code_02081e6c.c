@@ -117,7 +117,7 @@ void func_02081e6c(struct Unk0215a070 *a0, struct Unk02081174 *a1, s32 a2) {
             if (v17 != 0) {
                 v27 = v13->mLife << 0xc;
                 v28 = v3->mStartLifeRate << 0xc;
-                v29 = (v13->mAge << 0xc) - ((s32) (((s64) v27 * v28 + 0x800) >> 12) >> 8);
+                v29 = (v13->mAge << 0xc) - (MUL_FIXED12_ROUNDED(v27, v28) >> 8);
                 if (v29 >= 0 && (v29 >> 0xc) % v3->mInterval == 0) {
                     func_02083e9c(v13, a1, &a0->mUnk_14);
                 }

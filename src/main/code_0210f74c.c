@@ -207,11 +207,11 @@ static inline void func_0210f74c_inline2(Vec3 *a0, s32 a1, s32 a2, s32 a3) {
 }
 
 static inline s64 func_0210f74c_inline(const Vec3 *a0) {
-    return (s64) a0->x * a0->x + (s64) a0->y * a0->y + (s64) a0->z * a0->z;
+    return SQUARE_SUM3(a0->x, a0->y, a0->z);
 }
 
 static inline s32 func_0210f904_inline(s32 a0, s32 a1) {
-    return (s32) (((s64) a0 * a1 + 0x800) >> 12);
+    return MUL_FIXED12_ROUNDED(a0, a1);
 }
 
 static inline s32 func_0210f904_inline2(Vec3 *a0) {

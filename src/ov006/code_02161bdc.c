@@ -86,9 +86,9 @@ void func_ov006_021622ec(struct Unkov006_02160774_109 *a0, s32 *a1, struct Unkov
     for (v2 = 0; v2 < 8; v2++) {
         v6 = (v2 - 4) * 0x5666u + 0x2b33;
         v3 = a2->mUnk_04 >> 4 << 1;
-        v1->mUnk_04[v2].x = (s32) (((s64) v6 * data_02124e64[v3] + 0x800) >> 12);
+        v1->mUnk_04[v2].x = MUL_FIXED12_ROUNDED(v6, data_02124e64[v3]);
         v1->mUnk_04[v2].y = 0;
-        v1->mUnk_04[v2].z = (s32) (((s64) v6 * data_02124e64[v3 + 1] + 0x800) >> 12);
+        v1->mUnk_04[v2].z = MUL_FIXED12_ROUNDED(v6, data_02124e64[v3 + 1]);
         data_ov006_021640e0[v2] = v1->mUnk_c4->mUnk_3c;
         v1->mUnk_64[v2].x = 0;
         v1->mUnk_64[v2].y = 0;
@@ -112,7 +112,7 @@ static inline void func_ov006_02161f1c_inline2(Vec3 *a0, s32 a1, s32 a2, s32 a3)
 }
 
 static inline s32 func_ov006_02161f1c_inline3(s32 a0, s32 a1) {
-    return (s32) (((s64) a0 * a1 + 0x800) >> 12);
+    return MUL_FIXED12_ROUNDED(a0, a1);
 }
 
 void func_ov006_02161f1c(struct Unkov006_02160774_109 *a0) {
@@ -300,7 +300,7 @@ void func_ov006_02161c90(struct Unkov006_02160774_109 *a0) {
         v16 = v5->z;
         v17 = v15 >> 0x1f;
         v18 = &b28;
-        v5->z = v16 - (s32) (((s64) v15 * 0x29 + 0x800) >> 12);
+        v5->z = v16 - MUL_FIXED12_ROUNDED(v15, 0x29);
         VEC_Add(v5, v18, v18);
         v19 = v5->x;
         v5->x = ((s64) v19 * 0xe66 + 0x800) >> 12;

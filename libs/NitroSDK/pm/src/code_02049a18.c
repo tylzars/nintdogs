@@ -25,7 +25,7 @@ void func_0204a4c0(struct Unk0200cf88 *a0) {
     }
     if (a0->mUnk_152[0] == 0x167) {
         v2 = func_02028114(a0);
-        func_0202507c(a0, 9, 0x11, (s32) (((s64) v2 * -0x276 + 0x800) >> 12));
+        func_0202507c(a0, 9, 0x11, MUL_FIXED12_ROUNDED(v2, -0x276));
         if (func_0203535c(a0) != 0) {
             func_0203e5ac(a0, 0, 0x111);
             func_0203e5ac(a0, 3, func_02034e44(a0));
@@ -254,7 +254,7 @@ void func_02049e28(struct Unk0200cf88 *a0) {
     }
     if (a0->mUnk_152[0] == 0x167) {
         v2 = func_02028114(a0);
-        func_0202507c(a0, 9, 0x11, (s32) (((s64) v2 * -0x276 + 0x800) >> 12));
+        func_0202507c(a0, 9, 0x11, MUL_FIXED12_ROUNDED(v2, -0x276));
         if (func_0203535c(a0) != 0) {
             func_0203e5ac(a0, 0, 0x111);
             func_0203e5ac(a0, 3, func_02034e44(a0));
@@ -332,14 +332,14 @@ void func_02049a18(struct Unk0200cf88 *a0) {
             func_01ff832c(-0x4000, &b12, v4, v4);
             v3 = 0;
         }
-        v5 = (s32) (((s64) func_02028120(v1) * -0xc00 + 0x800) >> 12);
-        v6 = (s32) (((s64) func_02028120(v1) * 0x3c00 + 0x800) >> 12);
+        v5 = MUL_FIXED12_ROUNDED(func_02028120(v1), -0xc00);
+        v6 = MUL_FIXED12_ROUNDED(func_02028120(v1), 0x3c00);
         if (v3 == 0) {
-            a0->mUnk_26c.x += (s32) (((s64) b0.x * v5 + 0x800) >> 12) + (s32) (((s64) b12.x * v6 + 0x800) >> 12);
-            a0->mUnk_26c.z += (s32) (((s64) b0.z * v5 + 0x800) >> 12) + (s32) (((s64) b12.z * v6 + 0x800) >> 12);
+            a0->mUnk_26c.x += MUL_FIXED12_ROUNDED(b0.x, v5) + MUL_FIXED12_ROUNDED(b12.x, v6);
+            a0->mUnk_26c.z += MUL_FIXED12_ROUNDED(b0.z, v5) + MUL_FIXED12_ROUNDED(b12.z, v6);
         } else {
-            a0->mUnk_26c.x += (s32) (((s64) b0.x * v5 + 0x800) >> 12) - (s32) (((s64) b12.x * v6 + 0x800) >> 12);
-            a0->mUnk_26c.z += (s32) (((s64) b0.z * v5 + 0x800) >> 12) - (s32) (((s64) b12.z * v6 + 0x800) >> 12);
+            a0->mUnk_26c.x += MUL_FIXED12_ROUNDED(b0.x, v5) - MUL_FIXED12_ROUNDED(b12.x, v6);
+            a0->mUnk_26c.z += MUL_FIXED12_ROUNDED(b0.z, v5) - MUL_FIXED12_ROUNDED(b12.z, v6);
         }
         func_02037130(a0, 0x300);
     }

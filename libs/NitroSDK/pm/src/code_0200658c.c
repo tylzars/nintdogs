@@ -123,7 +123,7 @@ s32 func_02006e3c(s32 a0) {
     if (a0 >= 0x1000) {
         return 0x1000;
     }
-    return (s32) (((s64) a0 * a0 + 0x800) >> 12);
+    return MUL_FIXED12_ROUNDED(a0, a0);
 }
 
 s32 func_02006dfc(s32 a0) {
@@ -145,8 +145,8 @@ s32 func_02006db4(s32 a0) {
     if (a0 >= 0x1000) {
         return 0x1000;
     }
-    v1 = (s32) (((s64) a0 * a0 + 0x800) >> 12);
-    return (s32) (((s64) a0 * v1 + 0x800) >> 12);
+    v1 = MUL_FIXED12_ROUNDED(a0, a0);
+    return MUL_FIXED12_ROUNDED(a0, v1);
 }
 
 s32 func_02006d24(s32 a0) {
@@ -163,8 +163,8 @@ s32 func_02006d24(s32 a0) {
     }
     v1 = a0 - 0x800;
     v2 = (s32) ((((s64) v1 << 0xd) + 0x800) >> 12);
-    v3 = (s32) (((s64) v2 * v2 + 0x800) >> 12);
-    v4 = (s32) (((s64) v3 * v2 + 0x800) >> 12);
+    v3 = MUL_FIXED12_ROUNDED(v2, v2);
+    v4 = MUL_FIXED12_ROUNDED(v3, v2);
     return (s32) ((((s64) v4 << 0xb) + 0x800) >> 12) + 0x800;
 }
 

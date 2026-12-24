@@ -53,15 +53,15 @@ void func_020bc5e8(struct Unk020bcfb0 *a0) {
         v3 = VEC_Mag(&v6);
         if (v3 > v1) {
             v3 = FX_Div(v1, v3);
-            v6.x = (s32) (((s64) v6.x * v3 + 0x800) >> 12);
-            v6.y = (s32) (((s64) v6.y * v3 + 0x800) >> 12);
-            v6.z = (s32) (((s64) v6.z * v3 + 0x800) >> 12);
+            v6.x = MUL_FIXED12_ROUNDED(v6.x, v3);
+            v6.y = MUL_FIXED12_ROUNDED(v6.y, v3);
+            v6.z = MUL_FIXED12_ROUNDED(v6.z, v3);
             VEC_Add(v5, &v6, v4);
         } else if (v3 < v2) {
             v3 = FX_Div(v2, v3);
-            v6.x = (s32) (((s64) v6.x * v3 + 0x800) >> 12);
-            v6.y = (s32) (((s64) v6.y * v3 + 0x800) >> 12);
-            v6.z = (s32) (((s64) v6.z * v3 + 0x800) >> 12);
+            v6.x = MUL_FIXED12_ROUNDED(v6.x, v3);
+            v6.y = MUL_FIXED12_ROUNDED(v6.y, v3);
+            v6.z = MUL_FIXED12_ROUNDED(v6.z, v3);
             VEC_Add(v5, &v6, v4);
         }
     }

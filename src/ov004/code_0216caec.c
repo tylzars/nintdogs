@@ -32,7 +32,7 @@
 #include "code_02074848.h"
 
 static inline s32 func_ov004_0216caec_inline(s32 a0, s32 a1) {
-    return (s32) (((s64) a0 * a1 + 0x800) >> 12);
+    return MUL_FIXED12_ROUNDED(a0, a1);
 }
 
 static inline BOOL func_ov004_0216caec_inline2(Vec3 *a0) {
@@ -212,7 +212,7 @@ void func_ov004_0216caec(struct Unkov004_0216d678 *a0) {
         Vec3 b356;
         Vec3 b368;
 
-        v6 = (s32) (((s64) func_02028120(v1) * 0x99a + 0x800) >> 12);
+        v6 = MUL_FIXED12_ROUNDED(func_02028120(v1), 0x99a);
         v7 = data_02159e94->mUnk_94;
         v8 = data_02159e94->mUnk_98;
         func_ov004_0216caec_inline6(&b240);

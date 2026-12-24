@@ -67,7 +67,7 @@ void func_02092f14(struct Unk02093bc4 *a0, s16 *a1, u32 a2) {
         if (x > 42) {
             z = FX_Div(y << 12, x << 12);
             for (j = 0; j < 32; j++) {
-                data_027c005c.mUnk_00[j] = (s32) (((s64) z * (data_027c005c.mUnk_00[j] << 12) + 0x800) >> 12) >> 12;
+                data_027c005c.mUnk_00[j] = MUL_FIXED12_ROUNDED(z, data_027c005c.mUnk_00[j] << 12) >> 12;
                 if (data_027c005c.mUnk_00[j] > 255) {
                     data_027c005c.mUnk_00[j] = 255;
                 }

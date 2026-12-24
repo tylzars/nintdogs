@@ -55,7 +55,7 @@ u8 data_ov005_02165f5c[] = "%s:shower_a.nsbta";
 s32 data_ov005_02165fa8;
 
 static inline s32 func_ov005_0216483c_inline(s32 a0, s32 a1) {
-    return (s32) (((s64) a0 * a1 + 0x800) >> 12);
+    return MUL_FIXED12_ROUNDED(a0, a1);
 }
 
 static inline void func_ov005_021646c8_inline(struct Unk021249c8 *a0, s32 a1) {
@@ -73,7 +73,7 @@ static inline s32 func_ov005_02164b18_inline(s32 a0, void *a1) {
     s32 v1;
 
     v1 = func_02028120(a1);
-    return (s32) (((s64) v1 * a0 + 0x800) >> 12);
+    return MUL_FIXED12_ROUNDED(v1, a0);
 }
 
 static inline void func_ov005_02164a3c_inline(struct Unk020c93d4 *a0, struct NNSG3dResFileHeader *a1) {
@@ -143,7 +143,7 @@ static inline s32 func_ov005_0216483c_inline2(s32 a0, struct Unk0200cf88 *a1) {
     s32 v1;
 
     v1 = func_02028120(a1);
-    return (s32) (((s64) v1 * a0 + 0x800) >> 12);
+    return MUL_FIXED12_ROUNDED(v1, a0);
 }
 
 void func_ov005_0216483c(struct Unk021249c8 *a0) {

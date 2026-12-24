@@ -183,7 +183,7 @@ void func_ov006_0215b438(struct Unk0200cf88 *a0) {
             case 0:
                 v42 = func_02028114(a0);
                 v43 = func_02036c18(a0, 0x100, v39);
-                v4 = v43 < (s32) (((s64) v42 * 0x4000 + 0x800) >> 12) ? 1 : 0;
+                v4 = v43 < MUL_FIXED12_ROUNDED(v42, 0x4000) ? 1 : 0;
                 if (v8 < 0x3e8) {
                     a0->mUnk_93 = 5;
                     a0->mUnk_98 = 6;

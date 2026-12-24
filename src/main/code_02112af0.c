@@ -78,7 +78,7 @@ void func_0211361c(struct Unk020ab798 *a0, struct Unk020ab798B *a1) {
         v2 = -v2;
     }
     v3 = (v2 + v1 << 3) + 0x666;
-    a0->mUnk_b0.mUnk_00.y = a0->mUnk_b0.mUnk_00.y + (s32) (((s64) v3 * 0xcd + 0x800) >> 12);
+    a0->mUnk_b0.mUnk_00.y = a0->mUnk_b0.mUnk_00.y + MUL_FIXED12_ROUNDED(v3, 0xcd);
     if (a0->mUnk_b0.mUnk_00.y > 0x666) {
         a0->mUnk_b0.mUnk_00.y = 0x666;
     }

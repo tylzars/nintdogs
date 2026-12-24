@@ -99,19 +99,18 @@ void func_ov005_0215c9ac(struct Unk0200cf88 *a0) {
     if (func_ov005_0215c9ac_inline4(&b0, &b12) != 0) {
         v12 = func_02028120(a0);
         v13 = func_02028120(a0);
-        v14 = ((s64) v13 * v12 + 0x800) >> 12;
-        if (func_0200b890(a0->mUnk_2f4, &b0, &b12) < (s32) (((s64) v14 * 0x4ce + 0x800) >> 12)) {
+        v14 = MUL_FIXED12_ROUNDED(v13, v12);
+        if (func_0200b890(a0->mUnk_2f4, &b0, &b12) < MUL_FIXED12_ROUNDED(v14, 0x4ce)) {
             v15 = a0->mUnk_3c0;
             *v15 = b0;
             VEC_Subtract(v15, &a0->mUnk_2dc, &b24);
             v16 = b24.z;
             v17 = b24.x;
             v18 = b24.y;
-            v19 = (s32) (((s64) v16 * v16 + 0x800) >> 12) +
-                  ((s32) (((s64) v17 * v17 + 0x800) >> 12) + (s32) (((s64) v18 * v18 + 0x800) >> 12));
+            v19 = MUL_FIXED12_ROUNDED(v16, v16) + (MUL_FIXED12_ROUNDED(v17, v17) + MUL_FIXED12_ROUNDED(v18, v18));
             v20 = func_02028120(a0);
-            v21 = ((s64) v20 * 0x19a0 + 0x800) >> 12;
-            if (v19 < (s32) (((s64) v21 * v21 + 0x800) >> 12)) {
+            v21 = MUL_FIXED12_ROUNDED(v20, 0x19a0);
+            if (v19 < MUL_FIXED12_ROUNDED(v21, v21)) {
                 func_01ff832c(FX_Div(v21, FX_Sqrt(v19)), &b24, &a0->mUnk_2dc, a0->mUnk_3c0);
             }
             v2 = 1;
@@ -192,8 +191,8 @@ void func_ov005_0215c684(struct Unk0200cf88 *a0) {
     if (func_ov005_0215c9ac_inline4(&b0, &b12) != 0) {
         v11 = func_02028120(a0);
         v12 = func_02028120(a0);
-        v13 = ((s64) v12 * v11 + 0x800) >> 12;
-        if (func_0200b890(&a0->mUnk_360, &b0, &b12) < (s32) (((s64) v13 * 0x802 + 0x800) >> 12)) {
+        v13 = MUL_FIXED12_ROUNDED(v12, v11);
+        if (func_0200b890(&a0->mUnk_360, &b0, &b12) < MUL_FIXED12_ROUNDED(v13, 0x802)) {
             a0->mUnk_420 = b0;
             a0->mUnk_464 = 0;
         }

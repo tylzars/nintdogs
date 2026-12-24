@@ -493,11 +493,11 @@ void func_ov005_02161768(void *a0, s32 a1, Vec3 *a2, s32 *a3) {
     switch (a1) {
         case 0:
             func_02027608(a0, a2);
-            *a3 = (s32) (((s64) data_ov005_02165e9c * func_02028120(a0) + 0x800) >> 12);
+            *a3 = MUL_FIXED12_ROUNDED(data_ov005_02165e9c, func_02028120(a0));
             return;
         case 1:
             func_020275e0(a0, a2);
-            *a3 = (s32) (((s64) data_ov005_02165e98 * func_02028120(a0) + 0x800) >> 12);
+            *a3 = MUL_FIXED12_ROUNDED(data_ov005_02165e98, func_02028120(a0));
             return;
         case 2:
             v5 = func_02028120(a0);
@@ -510,7 +510,7 @@ void func_ov005_02161768(void *a0, s32 a1, Vec3 *a2, s32 *a3) {
             func_020275cc(a0, a2);
             v8 = data_ov005_02165e84;
             func_01ff832c(((s64) v8 * v5 + 0x800) >> 12, &b48, a2, a2);
-            *a3 = (s32) (((s64) data_ov005_02165e94 * func_02028120(a0) + 0x800) >> 12);
+            *a3 = MUL_FIXED12_ROUNDED(data_ov005_02165e94, func_02028120(a0));
             return;
         case 3:
             func_020271a8(a0, &b96, 3);
@@ -527,7 +527,7 @@ void func_ov005_02161768(void *a0, s32 a1, Vec3 *a2, s32 *a3) {
             b72.z = v14;
             VEC_Subtract(&b72, &b60, &b84);
             func_01ff832c(0x800, &b84, &b60, a2);
-            *a3 = (s32) (((s64) data_ov005_02165e90 * func_02028120(a0) + 0x800) >> 12);
+            *a3 = MUL_FIXED12_ROUNDED(data_ov005_02165e90, func_02028120(a0));
             return;
         case 4:
             func_020271a8(a0, &b228, 7);
@@ -544,7 +544,7 @@ void func_ov005_02161768(void *a0, s32 a1, Vec3 *a2, s32 *a3) {
             b204.z = v20;
             VEC_Subtract(&b204, &b192, &b216);
             func_01ff832c(0x800, &b216, &b192, a2);
-            *a3 = (s32) (((s64) data_ov005_02165e90 * func_02028120(a0) + 0x800) >> 12);
+            *a3 = MUL_FIXED12_ROUNDED(data_ov005_02165e90, func_02028120(a0));
             return;
         case 5:
             func_ov005_02161c68(a0, a2, a3);
@@ -563,7 +563,7 @@ void func_ov005_02161768(void *a0, s32 a1, Vec3 *a2, s32 *a3) {
             a2->x = b324.mRows[3].x;
             a2->y = v24;
             a2->z = v23;
-            *a3 = (s32) (((s64) data_ov005_02165e88 * func_02028120(a0) + 0x800) >> 12);
+            *a3 = MUL_FIXED12_ROUNDED(data_ov005_02165e88, func_02028120(a0));
             return;
         default:
             return;

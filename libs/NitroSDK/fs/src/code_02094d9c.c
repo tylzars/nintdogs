@@ -648,7 +648,7 @@ void func_020959b8(void) {
 s32 data_02154654;
 
 static inline s32 func_02095290_inline(s32 a0, s32 a1) {
-    return (s32) (((s64) a0 * a1 + 0x800) >> 12);
+    return MUL_FIXED12_ROUNDED(a0, a1);
 }
 
 static inline struct Unk02094bb8 *func_020958c8_inline(struct Unk02154664B **a0) {
@@ -806,10 +806,10 @@ static inline void func_02095290_inline2(s32 a0) {
                 v3 = data_027c05e0[v1];
                 v4 = data_027c05e0[v2];
                 v12 = data_027c03e0[v2];
-                v13 = (s32) (((s64) v11 * v12 + 0x800) >> 12) + (s32) (((s64) v10 * v4 + 0x800) >> 12);
+                v13 = MUL_FIXED12_ROUNDED(v11, v12) + MUL_FIXED12_ROUNDED(v10, v4);
                 data_027c05e0[v2] = v3 - v13;
                 data_027c05e0[v1] += v13;
-                v14 = (s32) (((s64) v10 * v12 + 0x800) >> 12) - (s32) (((s64) v11 * v4 + 0x800) >> 12);
+                v14 = MUL_FIXED12_ROUNDED(v10, v12) - MUL_FIXED12_ROUNDED(v11, v4);
                 v3 = data_027c03e0[v1];
                 data_027c03e0[v2] = v3 - v14;
                 data_027c03e0[v1] += v14;

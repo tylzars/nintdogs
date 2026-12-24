@@ -106,7 +106,7 @@ s32 func_0204fd10(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1) {
 }
 
 static inline s32 func_0204fb34_inline2(s32 a0, s32 a1) {
-    return (s32) (((s64) a0 * a1 + 0x800) >> 12);
+    return MUL_FIXED12_ROUNDED(a0, a1);
 }
 
 static inline s16 func_0204fb34_inline(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1) {

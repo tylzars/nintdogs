@@ -2092,8 +2092,8 @@ void func_ov004_0215d4b8(void) {
         v6 = FX_Div(v3 << 0xc, 0x1e000);
         v7 = data_ov004_0216e3c0;
         v4 = 0;
-        v10 = (s32) (((s64) v6 * (v7->mUnk_18 - v7->mUnk_14 << 0xc) + 0x800) >> 12) + (v7->mUnk_14 << 0xc);
-        v11 = (s32) (((s64) v6 * (v7->mUnk_16 - v7->mUnk_12 << 0xc) + 0x800) >> 12) + (v7->mUnk_12 << 0xc);
+        v10 = MUL_FIXED12_ROUNDED(v6, v7->mUnk_18 - v7->mUnk_14 << 0xc) + (v7->mUnk_14 << 0xc);
+        v11 = MUL_FIXED12_ROUNDED(v6, v7->mUnk_16 - v7->mUnk_12 << 0xc) + (v7->mUnk_12 << 0xc);
         v7->mUnk_36c4->mUnk_02 = v11 + 0x800 >> 0xc;
         data_ov004_0216e3c0->mUnk_36c4->mUnk_04 = v10 + 0x800 >> 0xc;
     }
@@ -2278,8 +2278,8 @@ void func_ov004_0215cc5c(void) {
         v6 = FX_Div(v3 << 0xc, 0x1e000);
         v7 = data_ov004_0216e3c0;
         v4 = 0;
-        v10 = (s32) (((s64) v6 * (v7->mUnk_18 - v7->mUnk_14 << 0xc) + 0x800) >> 12) + (v7->mUnk_14 << 0xc);
-        v11 = (s32) (((s64) v6 * (v7->mUnk_16 - v7->mUnk_12 << 0xc) + 0x800) >> 12) + (v7->mUnk_12 << 0xc);
+        v10 = MUL_FIXED12_ROUNDED(v6, v7->mUnk_18 - v7->mUnk_14 << 0xc) + (v7->mUnk_14 << 0xc);
+        v11 = MUL_FIXED12_ROUNDED(v6, v7->mUnk_16 - v7->mUnk_12 << 0xc) + (v7->mUnk_12 << 0xc);
         v7->mUnk_36c4->mUnk_02 = v11 + 0x800 >> 0xc;
         data_ov004_0216e3c0->mUnk_36c4->mUnk_04 = v10 + 0x800 >> 0xc;
     }

@@ -89,7 +89,7 @@ s32 func_02092a38(struct Unk02093bc4 *a0, struct Unk02093bc4 *a1) {
         v24 = -1;
         v25 = 0;
         v26 = 0;
-        v29 = 0x1e - (v9 < 0 ? -v9 : v9);
+        v29 = 0x1e - ABS(v9);
         v30 = 0;
         if (v29 > 0) {
             v32 = v29 / 2 - 1;

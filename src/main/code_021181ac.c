@@ -34,7 +34,7 @@ static inline s32 func_021181ac_inline2(s32 a0) {
 }
 
 static inline s32 func_021181ac_inline3(s32 a0, s32 a1) {
-    return (s32) (((s64) a0 * a1 + 0x800) >> 12);
+    return MUL_FIXED12_ROUNDED(a0, a1);
 }
 
 static inline void func_021181ac_inline4(Vec3 *a0, s32 a1, s32 a2, s32 a3) {

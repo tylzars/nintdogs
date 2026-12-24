@@ -9,7 +9,7 @@
 #include "sin_cos_table.h"
 
 static inline s32 func_0204dd00_inline(s32 a0, s32 a1) {
-    return (s32) (((s64) a0 * a1 + 0x800) >> 12);
+    return MUL_FIXED12_ROUNDED(a0, a1);
 }
 
 static inline s16 func_0204dd00_inline2(struct Unk0200cf88 *a0, void *a1) {

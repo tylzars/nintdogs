@@ -139,7 +139,7 @@ s32 func_020b9480(s32 a0) {
 }
 
 static inline s64 func_020b9384_inline(const Vec3 *a0) {
-    return (s64) a0->x * a0->x + (s64) a0->y * a0->y + (s64) a0->z * a0->z;
+    return SQUARE_SUM3(a0->x, a0->y, a0->z);
 }
 
 void func_020b9384(struct Unk020b8774B *a0, void *a1) {

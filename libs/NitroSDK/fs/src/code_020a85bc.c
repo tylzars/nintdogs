@@ -21,7 +21,7 @@ struct Unk0213e90c data_0213e90c[25] = {
     {0x199a, 0x24cd}, {0x199a, 0x24cd}, {0, 0},           {0, 0},           {0, 0}};
 
 static inline s32 func_020a883c_inline(s32 a0, s32 a1) {
-    return (s32) (((s64) a0 * a1 + 0x800) >> 12);
+    return MUL_FIXED12_ROUNDED(a0, a1);
 }
 
 void func_020a883c(struct Unk021249c8 *a0, Vec3 *a1) {
@@ -65,9 +65,9 @@ void func_020a883c(struct Unk021249c8 *a0, Vec3 *a1) {
             b120.y = b48.mRows[1].y;
             b120.z = b48.mRows[1].z;
             v6 = a0->mUnk_128;
-            func_01ff832c(-(s32) (((s64) v6 * 0xccd + 0x800) >> 12), &b120, &b96, a1);
+            func_01ff832c(-MUL_FIXED12_ROUNDED(v6, 0xccd), &b120, &b96, a1);
             v7 = a0->mUnk_128;
-            func_01ff832c((s32) (((s64) v7 * 0x333 + 0x800) >> 12), &b108, a1, a1);
+            func_01ff832c(MUL_FIXED12_ROUNDED(v7, 0x333), &b108, a1, a1);
             func_02027168(v1, &b132, 0xc);
             func_01ff810c(&a0->mUnk_130, &b132, &a0->mUnk_b0.mUnk_18);
             return;
@@ -128,21 +128,21 @@ void func_020a85bc(struct Unk021249c8 *a0) {
     b200.y = v4;
     b200.z = v5;
     v7 = func_02028120(v1);
-    func_01ff832c(v2 + (s32) (((s64) v3->mUnk_04 * v7 + 0x800) >> 12), &b200, &b140, &b8);
+    func_01ff832c(v2 + MUL_FIXED12_ROUNDED(v3->mUnk_04, v7), &b200, &b140, &b8);
     if (func_02034cf8(v1) != 0) {
         func_0202755c(v1, &b20);
         v8 = b20.mRows[2].x;
         v9 = b20.mRows[2].z;
         a0->mUnk_b0.mUnk_00.y = 0xcd;
-        a0->mUnk_b0.mUnk_00.x = (s32) (((s64) v8 * 0xcd + 0x800) >> 12);
-        a0->mUnk_b0.mUnk_00.z = (s32) (((s64) v9 * 0xcd + 0x800) >> 12);
+        a0->mUnk_b0.mUnk_00.x = MUL_FIXED12_ROUNDED(v8, 0xcd);
+        a0->mUnk_b0.mUnk_00.z = MUL_FIXED12_ROUNDED(v9, 0xcd);
     }
     v12 = &a0->mUnk_b0.mUnk_0c;
     a0->mUnk_b0.mUnk_00.y = a0->mUnk_b0.mUnk_00.y - 0x52;
     v13 = b8.x - a0->mUnk_b0.mUnk_0c.x;
-    a0->mUnk_b0.mUnk_00.x = a0->mUnk_b0.mUnk_00.x + (s32) (((s64) v13 * 0x333 + 0x800) >> 12);
+    a0->mUnk_b0.mUnk_00.x = a0->mUnk_b0.mUnk_00.x + MUL_FIXED12_ROUNDED(v13, 0x333);
     v14 = b8.z - a0->mUnk_b0.mUnk_0c.z;
-    a0->mUnk_b0.mUnk_00.z = a0->mUnk_b0.mUnk_00.z + (s32) (((s64) v14 * 0x333 + 0x800) >> 12);
+    a0->mUnk_b0.mUnk_00.z = a0->mUnk_b0.mUnk_00.z + MUL_FIXED12_ROUNDED(v14, 0x333);
     VEC_Add(v12, &a0->mUnk_b0.mUnk_00, v12);
     if (a0->mUnk_168 == 1) {
         v10 = (Vec3 *) &b68;

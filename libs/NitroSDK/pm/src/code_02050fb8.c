@@ -212,7 +212,7 @@ s32 func_02050fb8(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1) {
                     v7 = b0.z - a0->mUnk_2a0.z;
                     v8 = a0->mUnk_18c.z;
                     v9 = 0;
-                    if ((s32) (((s64) v5 * v6 + 0x800) >> 12) + (s32) (((s64) v7 * v8 + 0x800) >> 12) <= 0) {
+                    if (MUL_FIXED12_ROUNDED(v5, v6) + MUL_FIXED12_ROUNDED(v7, v8) <= 0) {
                         v9 = 1;
                     }
                     if ((s16) v9 == 0) {
