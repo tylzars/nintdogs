@@ -11,6 +11,4 @@ struct Unkov001_0215c2d8 {
     /* c */ struct Unk02085e88 *mUnk_0c;
 };
 
-extern struct Unkov001_0215c2d8 data_ov001_0215c2d8;
-
 void func_ov001_0215bb70(void);

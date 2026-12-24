@@ -14,8 +14,6 @@
 #include "ov001/code_0215ae1c.h"
 #include "vram_transfer_queue.h"
 
-struct Unkov001_0215c2d8 data_ov001_0215c2d8 = {NULL, 0xc00100, 0, NULL};
-
 static inline void func_ov001_0215bb70_inline(struct Unk020f240cX *a0, struct Unk020f240cX *a1,
                                               struct Unk02085ce8B *a2) {
     a0->mUnk_00 = a2->mUnk_00;
@@ -35,13 +33,12 @@ void func_ov001_0215bb70(void) {
     struct Unk020f240cX v6;
     volatile u16 v4;
     s32 b2[5];
-    struct Unkov001_0215c2d8 v1;
+    struct Unkov001_0215c2d8 v1 = {NULL, 0xc00100, 0, NULL};
     u16 b0[2][3];
     struct Unk02085ce8B *v2;
     u16 *v3;
     struct Unk02085e88 *v7;
 
-    v1 = data_ov001_0215c2d8;
     v1.mUnk_00 = &data_ov001_0215c540->mUnk_34;
     v1.mUnk_0c = data_02159e5c;
     v4 = 0;

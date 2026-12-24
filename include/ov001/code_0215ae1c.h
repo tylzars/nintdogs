@@ -16,7 +16,6 @@ struct Unkov001_0215c2e8 {
 
 extern u8 data_ov001_0215c1dc[];
 extern u8 data_ov001_0215c244[][14];
-extern struct Unkov001_0215c2e8 data_ov001_0215c2e8;
 extern u8 data_ov001_0215c300[16];
 extern u8 data_ov001_0215c310[8];
 extern u8 data_ov001_0215c318[20];

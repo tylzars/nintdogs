@@ -19,8 +19,6 @@
 #include "uncompress_to_halfwords.h"
 #include "vram_transfer_queue.h"
 
-struct Unkov001_0215c2e8 data_ov001_0215c2e8 = {{"disc_", "agility_", "contest_", "trick_", "care_", "net_"}};
-
 u8 data_ov001_0215c300[16] = "training.bnbl";
 u8 data_ov001_0215c310[8] = "Sub/";
 u8 data_ov001_0215c318[20] = "TrainingBook/%s%s";
@@ -178,7 +176,7 @@ void func_ov001_0215ae1c(struct Unk0207d42cB **a0, s32 a1) {
     for (i = 0; i < ((const u8 *) data_ov001_0215c1dc)[data_ov001_0215c540->mUnk_00]; i++) {
         for (j = 0; j < data_ov001_0215c1f0[data_ov001_0215c540->mUnk_00][i]; j++) {
             if ((data_ov001_0215c540->mUnk_c1a4 + data_ov001_0215c244[data_ov001_0215c540->mUnk_00][i])[j] == 0) {
-                struct Unkov001_0215c2e8 b116 = data_ov001_0215c2e8;
+                struct Unkov001_0215c2e8 b116 = {{"disc_", "agility_", "contest_", "trick_", "care_", "net_"}};
 
                 func_0205ece8(b52, 0x40, data_ov001_0215c4e0, b116.mUnk_00[data_ov001_0215c540->mUnk_00],
                               data_ov001_0215c244[data_ov001_0215c540->mUnk_00][i] + 1, j + 1);
