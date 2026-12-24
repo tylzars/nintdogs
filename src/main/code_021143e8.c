@@ -90,20 +90,20 @@ void func_02114e70(s32 *a0) {
     data_0215a074->mUnk_02 = -1;
 }
 
-// non-matching: size, frame: 20 bytes smaller (0x80 vs 0x94); 26 words differ (first +0x0)
+static inline BOOL func_02114ddc_inline(FSFile *a0) {
+    return (a0->mStat & 0x10) ? TRUE : FALSE;
+}
+
 void func_02114ddc(void) {
     s16 v1;
     FSArchive *v2;
     struct Unk02087e90 *v3;
-    s32 v4;
     FSArchive *v5;
 
-    v1 = 0;
     v2 = 0;
-    do {
+    for (v1 = 0; v1 < 3; v1++) {
         v3 = &data_0215a074->mUnk_30[v1];
-        v4 = (v3->mUnk_0c & 0x10) != 0;
-        if (v4 != 0) {
+        if (func_02114ddc_inline((FSFile *) v3)) {
             CancelFile((FSFile *) v3);
             func_02087edc((FSFile *) v3);
         }
@@ -112,12 +112,10 @@ void func_02114ddc(void) {
             ArchiveUnload(v5);
             v3->mUnk_4c = v2;
         }
-        v1++;
-    } while (v1 < 3);
+    }
     data_0215a074 = 0;
 }
 
-// non-matching: size: 8 bytes larger (0xa0 vs 0x98); 24 words differ (first +0xc)
 void func_02114d44(void) {
     s32 v1;
     s32 v3;
@@ -152,13 +150,13 @@ static inline void func_0211493c_inline3(struct Unk021249c8 *a0, struct Unk027c0
     }
 }
 
-// non-matching: regs: the ldr at +0x2f4: r9 vs r8; the mla at +0x300: r8 vs r9
 void func_0211493c(void) {
     s32 v1;
     s16 v2;
     struct Unk02114820 *v4;
     struct Unk02114698 *v5;
     struct Unk021249c8 *v6;
+    struct Unk02087e90 *v9;
     struct Unk02115084W *v7;
     struct Unk02087e90 *v3;
     struct Unk0215a074B *v8;
@@ -225,13 +223,13 @@ void func_0211493c(void) {
             data_0215a074->mUnk_174 = v2;
             data_0215a074->mUnk_00 = 0;
             v8 = data_0215a074;
-            v3 = &v8->mUnk_30[v2];
+            v9 = &v8->mUnk_30[v2];
             v7 = &data_02132514[v8->mUnk_184[v2].mUnk_00];
-            v3->mUnk_48 = v7->mUnk_90[v8->mUnk_184[v2].mUnk_03];
-            func_0205ece8(b136, 0x40, data_0214a248, v3->mUnk_48);
-            if (FS_OpenFile((FSFile *) v3, b136)) {
-                func_02087e80(v3, v3->mUnk_44 + 0x60,
-                              ((FSFile *) v3)->mProp.w.mUnk_08 - ((FSFile *) v3)->mProp.w.mUnk_04);
+            v9->mUnk_48 = v7->mUnk_90[v8->mUnk_184[v2].mUnk_03];
+            func_0205ece8(b136, 0x40, data_0214a248, v9->mUnk_48);
+            if (FS_OpenFile((FSFile *) v9, b136)) {
+                func_02087e80(v9, v9->mUnk_44 + 0x60,
+                              ((FSFile *) v9)->mProp.w.mUnk_08 - ((FSFile *) v9)->mProp.w.mUnk_04);
             }
             data_0215a074->mUnk_12c[v2].mUnk_00 = v7->mUnk_9c[data_0215a074->mUnk_184[v2].mUnk_03];
             v5 = data_0215a074->mUnk_150;
@@ -242,7 +240,6 @@ void func_0211493c(void) {
     }
 }
 
-// non-matching: regs: 3 words differ (first +0x90)
 void func_02114820(void) {
     struct Unk0215a074B *v1;
     s32 v2;
@@ -268,7 +265,7 @@ void func_02114820(void) {
             v8 = (data_0215a074->mUnk_1a8[v2] & 0xffff) << 3;
             data_0215a074->mUnk_19c[v2] =
                 (0xffff & (u32) ((data_0215a074->mUnk_19c[v2] & 0xffff) << 3) >> 3) | (v6 >> 4 << 0x10);
-            data_0215a074->mUnk_1a8[v2] = (0xffff & (v8 >> 3)) | (v7 >> 3 << 0x10);
+            data_0215a074->mUnk_1a8[v2] = (v7 >> 3 << 0x10) | (0xffff & (v8 >> 3));
             NNS_G3dTexSetTexKey((NNSG3dResTex *) v5, data_0215a074->mUnk_19c[v2], 0);
             func_020741cc(v5, data_0215a074->mUnk_1a8[v2]);
             NNS_G3dTexLoad((NNSG3dResTex *) v5, 1);
@@ -279,14 +276,13 @@ void func_02114820(void) {
     data_0215a074->mUnk_02 = -1;
 }
 
-// non-matching: sched: ldrb r3 then ldr ip at +0x38 vs ldr ip then ldrb r3
 s32 func_021147b8(struct Unk02114698B *a0) {
-    if (data_0215a074->mUnk_178[a0->mUnk_02] != 0) {
-        return 0;
+    if (data_0215a074->mUnk_178[a0->mUnk_02] == 0) {
+        data_0215a074->mUnk_178[a0->mUnk_02] = 1;
+        data_0215a074->mUnk_184[a0->mUnk_02] = *a0;
+        return 1;
     }
-    data_0215a074->mUnk_178[a0->mUnk_02] = 1;
-    data_0215a074->mUnk_184[a0->mUnk_02] = *a0;
-    return 1;
+    return 0;
 }
 
 s32 func_02114698(s32 a0) {

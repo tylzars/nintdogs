@@ -40,8 +40,8 @@ void func_0212375c(struct Unk0212375c *a0) {
     s32 v13;
     s32 v14;
     s32 v15;
-    s32 v16;
-    s32 v17;
+    u16 v16;
+    u16 v17;
     s32 v18;
     s32 v19;
     s32 v20;

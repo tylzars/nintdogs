@@ -190,7 +190,6 @@ void func_02111a30(struct Unk020a7400 *a0) {
                   (s32(*)()) func_02111bec, (s32(*)()) func_02111b8c);
 }
 
-// non-matching: order: 2 words differ (first +0x98)
 void func_0211194c(struct Unk020a7400 *a0) {
     s32 v1;
     struct Unk020c38e4 *v2;
@@ -199,30 +198,27 @@ void func_0211194c(struct Unk020a7400 *a0) {
     switch (v1) {
         case 1:
             func_02111a30(a0);
-            return;
+            break;
         case 2:
             func_020b27dc(a0);
-            return;
+            break;
         case 3:
             v2 = a0->mUnk_214->mUnk_00;
             func_020b26f0(a0, v2->mUnk_48, v2->mUnk_4c, v2->mUnk_50, v2->mUnk_54, v2->mUnk_58, 4);
             func_020aff08((struct Unk020aff08 *) a0, a0->mUnk_f8, &a0->mUnk_fc, a0->mUnk_108,
                           func_020b1d6c(a0->mUnk_a0, a0->mUnk_f8), (s32(*)()) func_02111c3c, 0,
                           (s32(*)()) func_02111c08, (s32(*)()) func_02111bec, (s32(*)()) func_02111b8c);
-            return;
+            break;
         case 0:
         default:
-            return;
+            break;
     }
 }
 
-// non-matching: regs, order: 10 words differ (first +0x58)
 void func_02111844(struct Unk020a7924 *a0, s32 *a1) {
     struct Unk020ad6fcB *v1;
     s32 v2;
     void *v3;
-    struct Unk02111844W *v4;
-    s32 v5;
     u8 *v6;
     struct Unk02111844W b0;
 
@@ -235,16 +231,14 @@ void func_02111844(struct Unk020a7924 *a0, s32 *a1) {
     if (a0) {
         v2 = 0;
         v3 = (void *) (a0->mUnk_1c->mUnk_08 + 0x40);
-        v4 = &b0;
-        v5 = 0;
         do {
             v6 = data_0214a068[v2];
-            b0.mUnk_00 = v5;
-            b0.mUnk_04 = v5;
-            b0.mUnk_08 = v5;
-            b0.mUnk_0c = v5;
-            func_0205ece8(v4, 0x10, v6);
-            v1->mUnk_04[v2] = NNS_G3dGetResDictIdxByName(v3, (u32 *) v4);
+            b0.mUnk_00 = 0;
+            b0.mUnk_04 = 0;
+            b0.mUnk_08 = 0;
+            b0.mUnk_0c = 0;
+            func_0205ece8(&b0, 0x10, v6);
+            v1->mUnk_04[v2] = NNS_G3dGetResDictIdxByName(v3, (u32 *) &b0);
             func_020ca7d8((struct Unk020aaa80 *) a0, (s16) v1->mUnk_04[v2], (s32(*)()) func_02110abc);
             v2++;
         } while (v2 < 7);
@@ -258,7 +252,6 @@ void func_02111838(struct Unk021249c8 *a0) {
     func_020a7460(a0);
 }
 
-// non-matching: regs, order: 6 words differ (first +0x4c)
 void func_02111798(void *a0) {
     s32 v1;
     struct Unk02110abcB *v2;
@@ -317,18 +310,10 @@ void func_02111724(struct Unk021249c8 *a0, s32 a1) {
     func_020b0e44(a0, a1);
 }
 
-// non-matching: size, frame: 24 bytes smaller (0xb8 vs 0xd0); 29 words differ (first +0x8)
 void func_02111654(struct Unk020a7400 *a0) {
     s32 v3;
     s32 v4;
     s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
     Vec3 b0;
     Vec3 b12;
     Vec3 b24;
@@ -339,24 +324,15 @@ void func_02111654(struct Unk020a7400 *a0) {
     v3 = a0->mUnk_b0.mUnk_18.mUnk_14;
     v4 = a0->mUnk_b0.mUnk_18.mUnk_10;
     v5 = a0->mUnk_b0.mUnk_18.mUnk_0c;
-    v6 = b0.x;
-    v7 = b0.y;
-    v8 = b0.z;
     b12.x = a0->mUnk_b0.mUnk_18.mUnk_18;
     b12.y = a0->mUnk_b0.mUnk_18.mUnk_1c;
-    v9 = a0->mUnk_b0.mUnk_18.mUnk_20;
-    b24.x = v6;
-    b24.y = v7;
-    b24.z = v8;
-    b12.z = v9;
+    b12.z = a0->mUnk_b0.mUnk_18.mUnk_20;
+    b24 = b0;
     b0 = b12;
-    v10 = -b24.y;
-    v11 = b24.z;
     b12.x = -b24.x;
-    v12 = b0.x;
-    b12.y = v10;
-    b12.z = -v11;
-    a0->mUnk_b0.mUnk_18.mUnk_00.mUnk_00 = v12;
+    b12.y = -b24.y;
+    b12.z = -b24.z;
+    a0->mUnk_b0.mUnk_18.mUnk_00.mUnk_00 = b0.x;
     a0->mUnk_b0.mUnk_18.mUnk_00.mUnk_04 = b0.y;
     a0->mUnk_b0.mUnk_18.mUnk_00.mUnk_08 = b0.z;
     a0->mUnk_b0.mUnk_18.mUnk_0c = v5;

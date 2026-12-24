@@ -51,8 +51,8 @@ void func_02107c68(struct Unk02107b64 *a0);
 void func_02107c74(struct Unk021054e4 *a0);
 struct Unk020f858c *func_02107d0c(struct Unk02107b64 *a0);
 s32 func_02107e14(struct Unk02107b64 *a0, s32 a1, s32 a2);
-void func_02107ebc(struct Unk02107b64 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9,
-                   s32 a10);
+void func_02107ebc(struct Unk02107b64 *a0, s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, s32 a6, s16 a7, s16 a8, s16 a9,
+                   s16 a10);
 void func_02107f2c(void *a0, s32 a1);
 void func_02108008(struct Unk02107f2c *a0, s32 a1, s32 a2);
 void func_021080b8(void *a0);

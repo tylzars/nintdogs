@@ -233,8 +233,8 @@ static inline s32 func_02106bcc_inline(s32 a0) {
 
 void func_02106bcc(struct Unk02106454X *a0) {
     s32 i;
-    s32 v2;
-    s32 v3;
+    u16 v2;
+    u16 v3;
 
     func_02107ebc(&a0->mUnk_18, 2, 0xffff, 0, 0, 0, 1, 2, 2, 0xa, 0xa);
     a0->mUnk_18.mUnk_28 = func_02106ff8;
