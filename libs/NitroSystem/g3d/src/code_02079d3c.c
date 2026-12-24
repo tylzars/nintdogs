@@ -55,7 +55,7 @@ void func_02079d3c(s32 *a0, struct Unk02079d3cB *a1, s32 a2) {
     if ((*a0 & 1) != 0) {
         v5 = 4;
     }
-    v6 = (struct Unk021510bcB *) NNS_G3dRS;
+    v6 = (struct Unk021510bcB *) &NNS_G3dRS;
     v7 = v6->mUnk_00;
     v8 = v6->mUnk_e8;
     if ((*a0 & 1) == 0) {

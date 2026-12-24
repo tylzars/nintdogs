@@ -1,4 +1,5 @@
 #include "code_020701bc.h"
+#include "code_02071254.h"
 
 extern u32 sCaptureLock;
 extern u32 sAlarmLock;
@@ -17,7 +18,6 @@ extern u32 sNnsSndInitialized;
 const SNDCommand *SND_RecvCommandReply(u32 flags);
 void func_02070984(void);
 BOOL SND_FlushCommand(u32 flags);
-void func_020718b8(void);
 void func_02073674(void);
 void func_02071404(void);
 s32 SND_GetCurrentCommandTag(void);

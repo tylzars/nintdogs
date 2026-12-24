@@ -364,11 +364,11 @@ void func_02076244(s32 a0, s32 a1) {
             }
             v12 = *(s32 *) ((u8 *) &NNS_G3dGlb + 0xfc);
             if ((v12 & 1) != 0) {
-                MTX_Copy43To44_(func_02074750(), (s32) b72);
+                MTX_Copy43To44_(func_02074750(), b72);
                 v14 = (MtxFx44 *) ((s32) b8);
                 MTX_Concat44(v14, (MtxFx44 *) ((s32) b72), v14);
             } else if ((v12 & 2) != 0) {
-                MTX_Copy43To44_((s32) &data_02150ea4, (s32) b136);
+                MTX_Copy43To44_(&data_02150ea4, b136);
                 v13 = (MtxFx44 *) ((s32) b8);
                 MTX_Concat44(v13, (MtxFx44 *) ((s32) b136), v13);
             }

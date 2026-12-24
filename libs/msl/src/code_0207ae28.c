@@ -1,4 +1,5 @@
 #include "code_0207ae28.h"
+#include "code_02076b9c.h"
 #include "code_0207782c.h"
 #include "code_02079730.h"
 #include "fixed_divide_and_square_root.h"
@@ -132,7 +133,7 @@ void func_0207b09c(s32 a0, s32 a1, s32 a2, s32 a3) {
         *(s32 *) ((u8 *) a0) |= 1;
         if ((v1 & 2) != 0) {
             v2 = *(u8 *) ((u8 *) a2 + 1);
-            v3 = *(s32 *) ((u8 *) NNS_G3dRS) + 0xc4;
+            v3 = *(s32 *) ((u8 *) &NNS_G3dRS) + 0xc4;
             v4 = v2 >> 5;
             *(s32 *) ((u8 *) v3 + (v4 << 2)) |= 1 << (v2 & 0x1f);
         }
@@ -142,7 +143,7 @@ void func_0207b09c(s32 a0, s32 a1, s32 a2, s32 a3) {
         *(s32 *) ((u8 *) a0 + 0xc) = *(s32 *) ((u8 *) a1 + 8);
         if ((v1 & 2) != 0) {
             v5 = *(u8 *) ((u8 *) a2 + 1);
-            v6 = *(s32 *) ((u8 *) NNS_G3dRS) + 0xc4;
+            v6 = *(s32 *) ((u8 *) &NNS_G3dRS) + 0xc4;
             v7 = v5 >> 5;
             *(s32 *) ((u8 *) v6 + (v7 << 2)) &= ~(1 << (v5 & 0x1f));
             *(s32 *) ((u8 *) data_02151ecc + v5 * 0x18) = *(s32 *) ((u8 *) a1 + 0xc);
@@ -153,7 +154,7 @@ void func_0207b09c(s32 a0, s32 a1, s32 a2, s32 a3) {
     if ((v1 & 1) != 0) {
         v8 = *(u8 *) ((u8 *) a2 + 2);
         *(s32 *) ((u8 *) a0) |= 0x20;
-        if (((1 << (v8 & 0x1f)) & *(s32 *) ((u8 *) *(s32 *) ((u8 *) NNS_G3dRS) + (v8 >> 5 << 2) + 0xc4)) != 0) {
+        if (((1 << (v8 & 0x1f)) & *(s32 *) ((u8 *) *(s32 *) ((u8 *) &NNS_G3dRS) + (v8 >> 5 << 2) + 0xc4)) != 0) {
             *(s32 *) ((u8 *) a0) |= 8;
         } else {
             *(struct Unk0207b09cZ *) ((u8 *) a0 + 0x10) = *(struct Unk0207b09cZ *) ((u8 *) data_02151ecc + v8 * 0x18);

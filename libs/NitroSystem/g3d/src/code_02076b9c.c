@@ -1,4 +1,5 @@
 #include "code_02076b9c.h"
+#include "code_02006724.h"
 #include "code_02008d74.h"
 #include "code_02026bfc.h"
 #include "code_0207782c.h"
@@ -72,7 +73,7 @@ void func_02077434(struct Unk021510bcB *a0, struct Unk020772c0 *a1) {
 }
 
 // non-matching: size, frame: 20 bytes larger (0x8c vs 0x78); 23 words differ (first +0x0)
-void func_020773bc(s32 a0, s32 a1) {
+void func_020773bc(void *a0, s32 a1) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -102,6 +103,42 @@ void func_020773bc(s32 a0, s32 a1) {
         }
         a1 = *(s32 *) ((u8 *) a1 + 0x10);
     } while (a1 != 0);
+}
+
+void func_020772c0(struct Unk020772c0 *a0) {
+    struct Unk021510bcB b;
+
+    if ((a0->mUnk_00 & 0x10) == 0x10) {
+        {
+            vu32 v1 = 0;
+            func_0206cbf8(v1, &a0->mUnk_3c, 8);
+        }
+        {
+            vu32 v2 = 0;
+            func_0206cbf8(v2, &a0->mUnk_44, 8);
+        }
+        {
+            vu32 v3 = 0;
+            func_0206cbf8(v3, &a0->mUnk_4c, 8);
+        }
+        if (a0->mUnk_08 != 0) {
+            func_020773bc(&a0->mUnk_3c, a0->mUnk_08);
+        }
+        if (a0->mUnk_10 != 0) {
+            func_020773bc(&a0->mUnk_44, a0->mUnk_10);
+        }
+        if (a0->mUnk_18 != 0) {
+            func_020773bc(&a0->mUnk_4c, a0->mUnk_18);
+        }
+        a0->mUnk_00 = a0->mUnk_00 & ~0x10;
+    }
+    if (NNS_G3dRS != 0) {
+        func_02077434(NNS_G3dRS, a0);
+    } else {
+        NNS_G3dRS = &b;
+        func_02077434(NNS_G3dRS, a0);
+        NNS_G3dRS = 0;
+    }
 }
 
 void func_02077294(struct Unk02077294 *a0) {

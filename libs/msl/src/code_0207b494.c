@@ -1,4 +1,6 @@
 #include "code_0207b494.h"
+#include "code_02076b9c.h"
+#include "code_0206b374.h"
 #include "code_0207782c.h"
 
 void func_0207b950(struct Unk0207b950 *a0) {
@@ -124,4 +126,40 @@ void func_0207b6cc(struct Unk0207b6ccZ *a0) {
         return;
     }
     func_0207782c(0x1b, a0->mUnk_04, 3);
+}
+
+void func_0207b494(struct Unk0207b494 *a0, const struct Unk0207b494B *a1, const u8 *a2, u32 a3) {
+    u32 v1;
+    u32 v2;
+
+    v1 = a2[1];
+    v2 = a2[2];
+    if ((a3 & 4) != 0) {
+        a0->mUnk_00 |= 1;
+        if ((NNS_G3dRS->mUnk_c4[v2 >> 5] & (1 << (v2 & 0x1f))) != 0) {
+            NNS_G3dRS->mUnk_c4[v1 >> 5] |= 1 << (v1 & 0x1f);
+            a0->mUnk_00 |= 0x18;
+        } else {
+            MIi_CpuCopy32(&data_02151ec0[v2], &data_02151ec0[v1], sizeof(struct Unk0207b494B));
+            MIi_CpuCopy32(&data_02151ec0[v2], &a0->mUnk_10, sizeof(struct Unk0207b494B));
+        }
+    } else {
+        a0->mUnk_04.x = a1->mUnk_00.x;
+        a0->mUnk_04.y = a1->mUnk_00.y;
+        a0->mUnk_04.z = a1->mUnk_00.z;
+        if ((NNS_G3dRS->mUnk_c4[v2 >> 5] & (1 << (v2 & 0x1f))) != 0) {
+            MIi_CpuCopy32(a1, &data_02151ec0[v1], sizeof(struct Unk0207b494B));
+            NNS_G3dRS->mUnk_c4[v1 >> 5] &= ~(1 << (v1 & 0x1f));
+            a0->mUnk_00 |= 0x18;
+        } else {
+            NNS_G3dRS->mUnk_c4[v1 >> 5] &= ~(1 << (v1 & 0x1f));
+            data_02151ec0[v1].mUnk_00.x = (s32) ((s64) a1->mUnk_00.x * data_02151ec0[v2].mUnk_00.x >> 12);
+            data_02151ec0[v1].mUnk_00.y = (s32) ((s64) a1->mUnk_00.y * data_02151ec0[v2].mUnk_00.y >> 12);
+            data_02151ec0[v1].mUnk_00.z = (s32) ((s64) a1->mUnk_00.z * data_02151ec0[v2].mUnk_00.z >> 12);
+            data_02151ec0[v1].mUnk_0c.x = (s32) ((s64) a1->mUnk_0c.x * data_02151ec0[v2].mUnk_0c.x >> 12);
+            data_02151ec0[v1].mUnk_0c.y = (s32) ((s64) a1->mUnk_0c.y * data_02151ec0[v2].mUnk_0c.y >> 12);
+            data_02151ec0[v1].mUnk_0c.z = (s32) ((s64) a1->mUnk_0c.z * data_02151ec0[v2].mUnk_0c.z >> 12);
+            MIi_CpuCopy32(&data_02151ec0[v2], &a0->mUnk_10, sizeof(struct Unk0207b494B));
+        }
+    }
 }

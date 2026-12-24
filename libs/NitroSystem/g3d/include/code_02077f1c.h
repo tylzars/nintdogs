@@ -23,7 +23,7 @@ struct Unk02078274 {
     /* 18 */ u8 mUnk_18;
 };
 
-s32 func_02077f1c(s32 (***a0)(), s32 a1);
+void *func_02077f1c(void *a0, NNSG3dResMdl *a1);
 struct Unkov009_0215a47cX *func_02077f34(void *a0, NNSG3dResAnmHeader *a1, void *a2);
 void func_02077f5c(struct Unk02078154 *a0, s32 a1);
 void func_02077fa4(struct Unk0207819c *a0, s32 a1);

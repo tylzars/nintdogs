@@ -8,6 +8,19 @@ struct Unk0207b804X;
 struct Unk0207b804Y;
 struct Unk0207b804Z;
 struct Unk0207b950;
+struct Unk0207b494;
+struct Unk0207b494B;
+
+struct Unk0207b494B {
+    /* 00 */ Vec3 mUnk_00;
+    /* 0c */ Vec3 mUnk_0c;
+};
+
+struct Unk0207b494 {
+    /* 00 */ u32 mUnk_00;
+    /* 04 */ Vec3 mUnk_04;
+    /* 10 */ struct Unk0207b494B mUnk_10;
+};
 
 struct Unk0207b6ccY {
     /* 0 */ s32 mUnk_00;
@@ -74,7 +87,9 @@ struct Unk0207b950 {
 };
 
 extern s32 (*data_0213cd30[])();
+extern struct Unk0207b494B data_02151ec0[];
 
+void func_0207b494(struct Unk0207b494 *a0, const struct Unk0207b494B *a1, const u8 *a2, u32 a3);
 void func_0207b6cc(struct Unk0207b6ccZ *a0);
 void func_0207b804(struct Unk0207b804Z *a0);
 void func_0207b950(struct Unk0207b950 *a0);

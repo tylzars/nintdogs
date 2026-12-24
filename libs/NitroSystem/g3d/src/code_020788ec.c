@@ -1,9 +1,8 @@
 #include "code_020788ec.h"
+#include "code_0207874c.h"
 #include "code_02067ef8.h"
 #include "linked_list_add_remove_and_walk.h"
 #include "code_0207a498.h"
-
-BOOL getRotDataByIdx_(MtxFx33 *out, const s16 *rot3, const s16 *rot5, u32 info);
 
 void getTransData_(s32 *out, s32 frame, const u32 *desc, const NNSG3dResJntAnm *jntAnm) {
     s32 sample0;

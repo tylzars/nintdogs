@@ -34,9 +34,9 @@ void func_02071988(s32 a0) {
         return;
     }
     if (a0 == 0) {
-        func_02071464(v2);
+        func_02071464();
         return;
     }
-    NNSi_SndFaderSet((NNSSndFader *) (&v1->mUnk_38), 0, a0);
+    NNSi_SndFaderSet(&v1->mUnk_38, 0, a0);
     v1->mUnk_48 = 1;
 }

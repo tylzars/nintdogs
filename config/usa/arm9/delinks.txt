@@ -1707,6 +1707,10 @@ libs/NitroSystem/snd/src/sound_heap_allocation_and_levels.c:
     .text       start:0x02072278 end:0x02072340
 
 // provisional: file name and boundaries
+libs/NitroSystem/snd/src/code_02072340.c:
+    .text       start:0x02072340 end:0x020723ec
+
+// provisional: file name and boundaries
 libs/NitroSystem/snd/src/code_020723ec.c:
     complete
     .text       start:0x020723ec end:0x020726e0
@@ -1986,6 +1990,10 @@ libs/NitroSystem/g3d/src/code_02078674.c:
 libs/NitroSystem/g3d/src/code_020786f4.c:
     complete
     .text       start:0x020786f4 end:0x0207874c
+
+// provisional: file name and boundaries
+libs/NitroSystem/g3d/src/code_0207874c.c:
+    .text       start:0x0207874c end:0x020788ec
 
 // provisional: file name and boundaries
 libs/NitroSystem/g3d/src/code_020788ec.c:

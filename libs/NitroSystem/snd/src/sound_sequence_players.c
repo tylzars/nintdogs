@@ -1,8 +1,8 @@
 #include "sound_sequence_players.h"
+#include "code_02072340.h"
 
 void NNS_FndRemoveListObject(NNSFndList *list, void *object);
 extern NNSSndPlayer sPlayer[32];
-void func_02072340(NNSSndHeap *a0);
 void *NNS_FndGetNextListObject(NNSFndList *list, void *object);
 
 // Takes a free player heap of index for seq, empties it and returns its heap.

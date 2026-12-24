@@ -2,6 +2,7 @@
 #include "code_0200c0d8.h"
 #include "code_020742bc.h"
 #include "code_020780c4.h"
+#include "code_0207e2f4.h"
 #include "main/code_0203ec80.h"
 
 // non-matching: order: 2 words differ (first +0x18)
@@ -72,4 +73,12 @@ void func_02077f5c(struct Unk02078154 *a0, s32 a1) {
         NNS_G3dMdlSetMdlLightEnableFlag((NNSG3dResMdl *) a0, v1, a1);
         v1++;
     } while (v1 < a0->mUnk_18);
+}
+
+struct Unkov009_0215a47cX *func_02077f34(void *a0, NNSG3dResAnmHeader *a1, void *a2) {
+    return func_0207e334(a0, NNS_G3dAnmObjCalcSizeRequired(a1, a2));
+}
+
+void *func_02077f1c(void *a0, NNSG3dResMdl *a1) {
+    return func_0207e334(a0, a1->mInfo.mNumMat * 0x38);
 }

@@ -270,14 +270,14 @@ struct Unk0207d3c8 {
 
 struct Unk0207e2f4 {
     /* 0 */ void *mUnk_00;
-    /* 4 */ s32 *mUnk_04;
+    /* 4 */ void *mUnk_04;
     /* 8 */ s32 mUnk_08;
     /* c */ s32 mUnk_0c;
 };
 
 struct Unk0207e314 {
     /* 0 */ void *mUnk_00;
-    /* 4 */ s32 *mUnk_04;
+    /* 4 */ void *mUnk_04;
     /* 8 */ s32 mUnk_08;
     /* c */ s32 mUnk_0c;
 };

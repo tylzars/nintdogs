@@ -1,6 +1,7 @@
 #include "code_020723ec.h"
 #include "code_02070f98.h"
 #include "code_02071e20.h"
+#include "code_02072340.h"
 #include "sound_archive_open_and_lookup.h"
 
 void DisposeCallback(void *mem, NNSSndArc *arc, u32 fileId);
@@ -17,7 +18,6 @@ void SND_GetFirstInstDataPos(SNDInstPos *pos);
 NNSFndHeapHandle NNS_FndCreateFrmHeapEx(void *startAddress, u32 size, u16 optFlag);
 BOOL InitHeap(NNSSndHeap *heap, void *handle);
 void func_0207dee4(NNSiFndHeapHead *a0);
-void func_02072340(NNSSndHeap *a0);
 
 void WaveArcTableDisposeCallback(void *mem, u32 size, void *data1, u32 data2) {
     DisposeCallback(mem, data1, data2);

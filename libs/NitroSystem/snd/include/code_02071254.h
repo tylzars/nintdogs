@@ -2,11 +2,11 @@
 
 #include "types.h"
 #include "code_0200c0d8.h"
+#include "code_020703a4.h"
 
 struct Unk02071254;
 struct Unk02071254Z;
 struct Unk020737fc;
-struct Unk02140fe8;
 struct Unk0215078c;
 
 struct Unk02071254 {
@@ -36,7 +36,7 @@ struct Unk0215078c {
     /* 08 */ s32 mUnk_08;
     /* 0c */ void *mUnk_0c;
     /* 10 */ void *mUnk_10;
-    /* 14 */ struct Unk02140fe8 *mUnk_14;
+    /* 14 */ u32 mUnk_14;
     /* 18 */ s32 mUnk_18;
     /* 1c */ s32 mUnk_1c;
     /* 20 */ s32 mUnk_20;
@@ -45,7 +45,7 @@ struct Unk0215078c {
     /* 2c */ s32 mUnk_2c;
     /* 30 */ s32 mUnk_30;
     /* 34 */ s32 mUnk_34;
-    /* 38 */ struct Unk020737fc mUnk_38;
+    /* 38 */ NNSSndFader mUnk_38;
     /* 48 */ s32 mUnk_48;
     /* 4c */ s32 mUnk_4c;
 };
@@ -55,9 +55,10 @@ extern u8 data_02150778[];
 extern u8 data_021507dc[];
 extern struct Unk0215078c sCapParam;
 
-void func_02071254(struct Unk02071254 *a0);
+void func_02071254(void *p);
 void func_02071364(void);
 void func_02071404(void);
-void func_02071464(s32 a0);
+void func_02071464(void);
+void func_020718b8(void);
 s32 func_02071560(s32 a0, void *a1, void *a2, u32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9, s32 a10, s32 a11,
                   u32 a12, s32 a13, s32 a14);

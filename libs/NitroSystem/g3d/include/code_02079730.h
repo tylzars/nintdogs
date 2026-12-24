@@ -78,7 +78,6 @@ struct Unk02079b0c_109 {
     /* 1 */ u8 pad_01[0x3];
 };
 
-extern u8 NNS_G3dRS[];
 extern struct Unk02079b0cT data_02129248[];
 extern struct Unk02079b0cS data_02129249[];
 extern struct Unk02079b0c_108 data_0212924a[];

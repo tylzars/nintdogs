@@ -2,6 +2,7 @@
 #include "animation_object_calc.h"
 #include "code_020742bc.h"
 #include "code_02076244.h"
+#include "code_02076b9c.h"
 #include "code_0207874c.h"
 #include "code_020788ec.h"
 #include "code_02079c6c.h"
@@ -21,7 +22,7 @@ void func_02079b0c(struct Unk02079b0cX *a0) {
     s32 v10;
     s32 v11;
 
-    v1 = (struct Unk02079b0cU *) NNS_G3dRS;
+    v1 = (struct Unk02079b0cU *) &NNS_G3dRS;
     v2 = v1->mUnk_d4;
     v3 = v2->mUnk_06;
     v4 = *(s32 *) ((u8 *) v2 + *(u16 *) ((u8 *) v2 + v3) * v1->mUnk_00->mUnk_01 + v3 + 4);

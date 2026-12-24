@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-s32 MTX_Copy43To44_(s32 a0, s32 a1);
+s32 MTX_Copy43To44_(const void *a0, void *a1);
 extern u8 data_0213cc48[];
 extern u8 data_0213cc4c[];
 extern u8 data_0213cc54[];
