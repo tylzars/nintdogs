@@ -93,7 +93,7 @@ void func_0210efa4(struct Unk0210efa4X *a0) {
         } else {
             v11 = (&a0->mUnk_1a8[v1] - 1)[(u32) v2].mUnk_08;
             func_020a78ac(v9, v11);
-            NNS_G3dMdlSetMdlAlpha((NNSG3dResMdl *) v11->mUnk_1c->mUnk_08, v5, 8);
+            NNS_G3dMdlSetMdlAlpha(v11->mUnk_1c->mUnk_04.mResMdl, v5, 8);
             func_020ca7ac(v11, 8);
         }
         func_020a67c0(v9);

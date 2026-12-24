@@ -219,7 +219,7 @@ void func_02112384(void) {
     func_021125cc_inline((u8 *) &b0, (u8 *) &b3, (u8 *) &data_027c0bbc, v3);
 }
 
-void func_02112290(struct Unk020c9f64 *a0) {
+void func_02112290(struct Unk020c9f94 *a0) {
     struct Unk02159e78B *v1;
     s32 v2;
     s32 v3;

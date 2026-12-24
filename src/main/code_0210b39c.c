@@ -97,9 +97,9 @@ void func_0210c79c(struct Unk021249c8 *a0, s32 *a1) {
     func_0205ece8(b0, 0x40, "%s:Toy_a_neji.nsbca", a0->mUnk_1ec);
     v1->mUnk_ac = GetFileEntryByIndex(func_0207e0d0(b0), 0);
     func_020ca9b8(a0, (struct Unk0207d42cB **) a1, 2);
-    func_020ca7f0(
-        a0, 1,
-        (s16) NNS_G3dGetResDictIdxByName((void *) ((u8 *) a0->mUnk_1c->mUnk_08 + 0x40), (u32 *) ((s32) data_02131664)));
+    func_020ca7f0(a0, 1,
+                  (s16) NNS_G3dGetResDictIdxByName((void *) ((u8 *) a0->mUnk_1c->mUnk_04.mResMdl + 0x40),
+                                                   (u32 *) ((s32) data_02131664)));
     func_020c95fc((struct Unk020c95fcV *) a0->mUnk_74, v1->mUnk_a8);
     func_020c95fc((struct Unk020c95fcV *) a0->mUnk_74 + 1, v1->mUnk_ac);
     v1->mUnk_a0 = (struct Unk0210c360D *) ((u8 *) a0->mUnk_74 + 0x14);

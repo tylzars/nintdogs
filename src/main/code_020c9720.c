@@ -53,7 +53,7 @@ void func_020ca368(void *a0) {
 void func_020ca2ec(void) {
     NNSFndList *v1;
     struct Unk020ca3a8 *v2;
-    struct Unk0207836c *v3;
+    NNSG3dResFileHeader *v3;
     s32 v4;
 
     v1 = data_02159e28->mUnk_00;
@@ -74,13 +74,13 @@ void func_020ca2ec(void) {
     } while (v2);
 }
 
-void func_020ca2bc(struct Unk020ca2bc *a0) {
+void func_020ca2bc(struct Unk020ca3a8 *a0) {
     a0->mUnk_00 = data_02142bf8;
     a0->mUnk_04 = 0;
     a0->mUnk_06 = 0;
     a0->mUnk_08 = 0;
     a0->mUnk_0c = 0;
-    func_0200657c((struct Unk0200657c *) a0->mUnk_10);
+    func_0200657c(&a0->mUnk_10);
 }
 
 static inline void *func_020ca23c_inline(NNSG3dResMdlSet *a0) {
@@ -90,8 +90,8 @@ static inline void *func_020ca23c_inline(NNSG3dResMdlSet *a0) {
     return OFFSET_PTR(void, a0, v1->mUnk_04);
 }
 
-struct Unk020ca23cZ *func_020ca23c(s32 *a0, NNSG3dResFileHeader *a1) {
-    struct Unk020ca23cZ *v1;
+struct Unk020ca3a8 *func_020ca23c(s32 *a0, NNSG3dResFileHeader *a1) {
+    struct Unk020ca3a8 *v1;
 
     v1 = func_020038a8(a0, 0x18);
     v1->mUnk_00 = data_02142bf0;
@@ -108,7 +108,7 @@ struct Unk020ca23cZ *func_020ca23c(s32 *a0, NNSG3dResFileHeader *a1) {
     return v1;
 }
 
-void func_020ca1f8(struct Unk020ca2bc *a0, NNSG3dResFileHeader *a1) {
+void func_020ca1f8(struct Unk020ca3a8 *a0, NNSG3dResFileHeader *a1) {
     a0->mUnk_08 = a1;
     a0->mUnk_0c = 0;
     if (a1 == 0) {
@@ -118,51 +118,51 @@ void func_020ca1f8(struct Unk020ca2bc *a0, NNSG3dResFileHeader *a1) {
 }
 
 struct Unk0210efa4B *func_020ca148(s32 *a0, struct Unk020ca3a8 *a1, s32 a2) {
-    s32 v1;
+    struct Unk0210efa4B *v1;
     NNSG3dResMdl *v2;
-    s32 v3;
+    NNSG3dResMdl *v3;
     s32 v4;
-    void *v5;
+    struct Unk020ca148 *v5;
     s16 v6;
-    s32 v7;
+    struct Unk020ca148 *v7;
     s32 v8;
 
-    v1 = (s32) func_020038a8(a0, 0x64);
-    *(s32 *) ((u8 *) v1) = (s32) a1;
+    v1 = func_020038a8(a0, 0x64);
+    v1->mUnk_00 = a1;
     v2 = 0;
     if (a1 != 0) {
-        v2 = (NNSG3dResMdl *) (*(s32 *) ((u8 *) a1 + 0xc));
+        v2 = a1->mUnk_0c;
     }
-    func_020745a8((NNSG3dRenderObj *) (v1 + 4), v2);
+    func_020745a8(&v1->mUnk_04, v2);
     v3 = 0;
-    *(u16 *) ((u8 *) v1 + 0x58) = v3;
+    v1->mUnk_58 = 0;
     if (a1 != 0) {
-        v3 = *(s32 *) ((u8 *) a1 + 0xc);
+        v3 = a1->mUnk_0c;
     }
-    v4 = *(u8 *) ((u8 *) v3 + 0x17);
+    v4 = v3->mInfo.mNumNode;
     v5 = 0;
     if (v4 > 0) {
         v5 = func_020038a8(a0, (v4 * 0xc));
         v6 = 0;
         if (v4 > 0) {
-            v7 = (s32) v5;
+            v7 = v5;
             v8 = 0;
             do {
-                *(s32 *) ((u8 *) v7) = v8;
-                *(s32 *) ((u8 *) v7 + 4) = v8;
+                v7->mUnk_00 = v8;
+                v7->mUnk_04 = v8;
                 v6++;
-                *(s32 *) ((u8 *) v7 + 8) = v8;
-                v7 += 0xc;
+                v7->mUnk_08 = v8;
+                v7++;
             } while (v6 < v4);
         }
     }
-    *(s32 *) ((u8 *) v1 + 0x5c) = (s32) v5;
-    *(s32 *) ((u8 *) v1 + 0x60) = 0;
-    return (struct Unk0210efa4B *) v1;
+    v1->mUnk_5c = v5;
+    v1->mUnk_60 = 0;
+    return v1;
 }
 
-static inline struct Unk020ca0b4C *func_020ca0b4_inline(struct Unk020ca0b4 *a0) {
-    struct Unk020ca0b4C *v1;
+static inline NNSG3dResMdl *func_020ca0b4_inline(struct Unk0210efa4B *a0) {
+    NNSG3dResMdl *v1;
 
     v1 = 0;
     if (a0->mUnk_00) {
@@ -171,12 +171,12 @@ static inline struct Unk020ca0b4C *func_020ca0b4_inline(struct Unk020ca0b4 *a0) 
     return v1;
 }
 
-void func_020ca0b4(struct Unk020ca0b4 *a0, s32 a1) {
+void func_020ca0b4(struct Unk0210efa4B *a0, s32 a1) {
     MtxFx43 *v1;
     s32 v2;
 
-    a0->mUnk_60 = func_020038a8((s32 *) a1, (func_020ca0b4_inline(a0)->mUnk_17 * 0x30));
-    for (v2 = 0; v2 < func_020ca0b4_inline(a0)->mUnk_17; v2++) {
+    a0->mUnk_60 = func_020038a8((s32 *) a1, (func_020ca0b4_inline(a0)->mInfo.mNumNode * 0x30));
+    for (v2 = 0; v2 < func_020ca0b4_inline(a0)->mInfo.mNumNode; v2++) {
         v1 = &a0->mUnk_60[v2];
         MTX_Identity33_(&v1->mAxes);
         v1->mRows[3].x = 0;
@@ -185,11 +185,11 @@ void func_020ca0b4(struct Unk020ca0b4 *a0, s32 a1) {
     }
 }
 
-void func_020ca070(struct Unk0207836c *a0, void *a1) {
+void func_020ca070(NNSG3dResFileHeader *a0, void *a1) {
     NNSG3dResTex *v1;
 
     func_02077ac8(a0);
-    v1 = NNS_G3dGetTex((NNSG3dResFileHeader *) a0);
+    v1 = NNS_G3dGetTex(a0);
     func_020036c0(a1, a0, (u8 *) v1 + v1->mTexInfo.mOfsTex - (s32) a0);
 }
 
@@ -221,7 +221,7 @@ void func_020c9f94(struct Unk020c9f94 *a0, s32 a1) {
     a0->mUnk_2e = 0;
 }
 
-void func_020c9f64(struct Unk020c9f64 *a0) {
+void func_020c9f64(struct Unk020c9f94 *a0) {
     NNS_G3dGlbLightVector(a0->mUnk_24, a0->mUnk_2a, a0->mUnk_2c, a0->mUnk_2e);
     NNS_G3dGlbLightColor(a0->mUnk_24, a0->mUnk_28);
 }
@@ -405,7 +405,7 @@ struct Unk020c9990X *func_020c9990(s32 *a0) {
 }
 
 void func_020c9820(void *a0) {
-    struct Unk020c9518B *v5;
+    struct Unk020c93d4 *v5;
     s32 v1;
     s32 v2;
     s32 v3;
@@ -456,14 +456,14 @@ void func_020c9820(void *a0) {
     }
 }
 
-static inline struct Unk020c9720B *func_020c9720_inline(struct Unk0207d42cB **a0, struct Unk020c9720 *a1) {
-    struct Unk020c9720B *v1;
+static inline struct Unk020c95fcW *func_020c9720_inline(struct Unk0207d42cB **a0, NNSG3dRenderObj *a1) {
+    struct Unk020c95fcW *v1;
     u32 v2;
     vu32 b0;
 
     v1 = 0;
-    if (a1->mUnk_04) {
-        v2 = ((a1->mUnk_04->mUnk_17 << 1) + 0x1c & ~3);
+    if (a1->mResMdl) {
+        v2 = ((a1->mResMdl->mInfo.mNumNode << 1) + 0x1c & ~3);
         v1 = func_020038a8((s32 *) a0, v2);
         b0 = 0;
         MIi_CpuClear32(b0, v1, v2);
@@ -471,7 +471,7 @@ static inline struct Unk020c9720B *func_020c9720_inline(struct Unk0207d42cB **a0
     return v1;
 }
 
-static inline void func_020c9720_inline2(struct Unk020c9720B *a0, struct Unk020c9720 *a1, struct Unk020c9720B *a2) {
+static inline void func_020c9720_inline2(struct Unk020c95fcV *a0, NNSG3dRenderObj *a1, struct Unk020c95fcW *a2) {
     a0->mUnk_00 = 0;
     a0->mUnk_04 = data_02142be8;
     a0->mUnk_06 = data_02142be8;
@@ -487,9 +487,9 @@ static inline void func_020c9720_inline2(struct Unk020c9720B *a0, struct Unk020c
     a0->mUnk_20 = 0;
 }
 
-struct Unk020c9720B *func_020c9720(struct Unk0207d42cB **a0, s32 a1, struct Unk020c9720 *a2) {
-    struct Unk020c9720B *v1;
-    struct Unk020c9720B *v2;
+struct Unk020c95fcV *func_020c9720(struct Unk0207d42cB **a0, s32 a1, NNSG3dRenderObj *a2) {
+    struct Unk020c95fcV *v1;
+    struct Unk020c95fcW *v2;
     s16 v3;
 
     v1 = func_020038a8((s32 *) a0, (a1 * 0x24));

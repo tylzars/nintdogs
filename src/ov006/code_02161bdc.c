@@ -94,7 +94,7 @@ void func_ov006_021622ec(struct Unkov006_02160774_109 *a0, s32 *a1, struct Unkov
         v1->mUnk_64[v2].x = 0;
         v1->mUnk_64[v2].y = 0;
         v1->mUnk_64[v2].z = 0;
-        v7 = (u8 *) v1->mUnk_c4->mUnk_1c->mUnk_08;
+        v7 = (u8 *) v1->mUnk_c4->mUnk_1c->mUnk_04.mResMdl;
         b64[0] = 0;
         b64[1] = 0;
         b64[2] = 0;

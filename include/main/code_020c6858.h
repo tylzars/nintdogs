@@ -32,7 +32,6 @@ void func_020c6858(struct Unk020cf098 **a0, u8 (**a1)[0x13c], s32 *a2, s32 a3);
 
 #include "main/code_020c665c.h"
 
-struct Unk0207836c;
 struct Unk0207d42cB;
 struct Unk02081174;
 struct Unk020bad7c;
@@ -64,7 +63,7 @@ extern char *data_02140d64[];
 void func_020c729c(u8 *a0, s32 a1, s32 a2, s32 a3);
 void *func_020c72e8(struct Unk0207d42cB **a0, s32 a1);
 void *func_020c739c(struct Unk0207d42cB **a0, s32 a1);
-struct Unk0207836c *func_020c744c(struct Unk0207d42cB **a0, s32 a1);
+NNSG3dResFileHeader *func_020c744c(struct Unk0207d42cB **a0, s32 a1);
 void *func_020c74f0(struct Unk0207d42cB **a0, s32 a1);
 struct Unk02140fe8 *func_020c75bc(void);
 struct Unk02140fe8 *func_020c75d0(s32 *a0);

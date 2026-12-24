@@ -388,7 +388,7 @@ struct Unk020c8b58C;
 struct Unk021249c8;
 struct Unk021555f8B;
 struct Unk02159e0c;
-struct Unk020ca23cZ;
+struct Unk020ca3a8;
 
 struct Unk020c8b58 {
     /* 00 */ FSFile mUnk_00;
@@ -401,7 +401,7 @@ struct Unk020c8b58B {
     /* 2 */ u16 mUnk_02;
     /* 4 */ s32 mUnk_04;
     /* 8 */ NNSG3dResFileHeader *mUnk_08;
-    /* c */ struct Unk020ca23cZ *mUnk_0c;
+    /* c */ struct Unk020ca3a8 *mUnk_0c;
 };
 
 struct Unk020c8b58C {

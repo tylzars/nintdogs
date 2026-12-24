@@ -64,7 +64,7 @@ struct Unk0209a128 *func_020ce084(s32 a0) {
     return &v1->mUnk_04;
 }
 
-void func_020ce03c(struct Unk020d5e78 *a0, s32 a1) {
+void func_020ce03c(struct Unk020cf098 *a0, s32 a1) {
     struct Unk020cdfd4Z *v1;
 
     v1 = data_02159e38->mUnk_14e4[(s16) a1].mUnk_10[0];

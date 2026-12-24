@@ -32,9 +32,14 @@ struct Unk02085eb0 {
 };
 
 struct Unk020861a4Z {
-    /* 0 */ s16 mUnk_00_0 : 12;
-    /* 0 */ u16 mUnk_00_12 : 2;
-    /* 0 */ u16 mUnk_00_14 : 2;
+    union {
+        /* 0 */ u16 mUnk_00;
+        struct {
+            /* 0 */ s16 mUnk_00_0 : 12;
+            /* 0 */ u16 mUnk_00_12 : 2;
+            /* 0 */ u16 mUnk_00_14 : 2;
+        };
+    };
 };
 
 struct Unk02086410 {

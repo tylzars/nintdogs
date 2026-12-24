@@ -191,7 +191,7 @@ void func_02116d70(struct Unk02115e58 *a0) {
 }
 
 void func_02116be0(void *a0) {
-    struct Unk02117310B *v1;
+    struct Unk02116be0 *v1;
     s32 v2;
 
     if (func_020f9c7c() == 0) {

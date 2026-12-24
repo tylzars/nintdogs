@@ -15,7 +15,7 @@ struct Unk020ce118;
 struct Unk020ce1a0;
 struct Unk020ce1d4;
 struct Unk020ce674;
-struct Unk020d5e78;
+struct Unk020cf098;
 struct Unk02131554;
 struct Unk02154228;
 
@@ -78,7 +78,7 @@ void func_020cdee8(struct Unk020cdee8 *a0, struct Unk020cdee8B *a1);
 s32 func_020cdf30(void);
 s32 func_020cdf80(void);
 void func_020cdfd4(s32 a0);
-void func_020ce03c(struct Unk020d5e78 *a0, s32 a1);
+void func_020ce03c(struct Unk020cf098 *a0, s32 a1);
 struct Unk0209a128 *func_020ce084(s32 a0);
 void func_020ce0a8(void *a0);
 void func_020ce0e8(struct Unk02154228 *a0);

@@ -80,7 +80,7 @@ s32 func_020d3bb0(struct Unk0209d90cW *a0) {
     u8 b30[2];
     u8 b34[2];
     u8 b36[2];
-    struct Unk020d2d84 b89;
+    struct Unk020861a4Z b89;
     struct Unk020d3bb0M b48;
     u8 b68[20];
     u8 b88[20];
@@ -193,8 +193,8 @@ s32 func_020d3bb0(struct Unk0209d90cW *a0) {
             v21 = b48.mUnk_04;
             switch (v21) {
                 case 1: {
-                    struct Unk020d2d84 b90;
-                    struct Unk020d2d84 b91;
+                    struct Unk020861a4Z b90;
+                    struct Unk020861a4Z b91;
 
                     a0->mUnk_94 = 4;
                     v22 = a0->mUnk_68;
@@ -218,8 +218,8 @@ s32 func_020d3bb0(struct Unk0209d90cW *a0) {
                 case 2:
                     a0->mUnk_94 = 3;
                     for (v31 = 0; v31 < 2; v31++) {
-                        struct Unk020d2d84 b92;
-                        struct Unk020d2d84 b93;
+                        struct Unk020861a4Z b92;
+                        struct Unk020861a4Z b93;
 
                         v34 = (&a0->mUnk_60)[v31];
                         v35 = func_020cbc18((struct Unk020cb9f8 *) (a0->mUnk_88), (&b48.mUnk_08)[v31]);
@@ -622,7 +622,7 @@ void func_020d2d84(void) {
         case 6: {
             struct Unk020d2d84B v2;
             volatile u16 v1;
-            struct Unk020d2d84 v3;
+            struct Unk020861a4Z v3;
             struct Unk0209d90cW *a0;
             s32 v9;
             u8 b1[24];

@@ -262,9 +262,7 @@ struct Unk020d5e78E {
 };
 
 struct Unk020d5e78 {
-    /* 000 */ u8 pad_00[0x6];
-    /* 006 */ s16 mUnk_06;
-    /* 008 */ u8 pad_08[0x854];
+    /* 000 */ struct Unk020cf098 mUnk_00;
     /* 85c */ struct Unk020d5e78B mUnk_85c;
     /* 85d */ u8 pad_85d[0x13b];
     /* 998 */ struct Unk020d5e78C mUnk_998;

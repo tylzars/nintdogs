@@ -1,3 +1,4 @@
+#include "main/code_020cd01c.h"
 #include "code_02099c68.h"
 #include "code_02099660.h"
 #include "code_02002e40.h"
@@ -97,7 +98,7 @@ void func_0209a3ac(s32 a0) {
 }
 
 s32 func_0209a348(struct Unk021482b8 *a0) {
-    struct Unk020cf4e4 *v3;
+    struct Unk020ceb98 *v3;
     s32 v2;
     s32 v1;
 

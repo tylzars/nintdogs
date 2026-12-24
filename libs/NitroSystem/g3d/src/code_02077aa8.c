@@ -78,7 +78,7 @@ s32 func_02077d30(u8 *a0, void *a1, s32 a2) {
     return v1;
 }
 
-s32 func_02077ac8(struct Unk0207836c *a0) {
+s32 func_02077ac8(NNSG3dResFileHeader *a0) {
     s32 v2;
     NNSG3dResTex *v5;
     s32 v6;
@@ -91,13 +91,13 @@ s32 func_02077ac8(struct Unk0207836c *a0) {
     s32 v11;
     NNSG3dResMdlSet *v12;
 
-    switch (a0->mUnk_00) {
+    switch (a0->mSigVal) {
         case 0x30444d42:
         case 0x30585442:
             v2 = 1;
             v3 = 1;
             v4 = 1;
-            v5 = NNS_G3dGetTex((NNSG3dResFileHeader *) a0);
+            v5 = NNS_G3dGetTex(a0);
             if (v5) {
                 v6 = NNS_G3dTexGetRequiredSize(v5);
                 v7 = NNS_G3dTex4x4GetRequiredSize(v5);
@@ -137,8 +137,8 @@ s32 func_02077ac8(struct Unk0207836c *a0) {
                 NNS_G3dTexLoad(v5, 1);
                 NNS_G3dPlttLoad(v5, 1);
             }
-            if (a0->mUnk_00 == 0x30444d42) {
-                v12 = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) a0);
+            if (a0->mSigVal == 0x30444d42) {
+                v12 = NNS_G3dGetMdlSet(a0);
                 if (v5) {
                     NNS_G3dBindMdlSet(v12, v5);
                 }

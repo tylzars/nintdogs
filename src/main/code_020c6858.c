@@ -248,7 +248,7 @@ void *func_020c74f0(struct Unk0207d42cB **a0, s32 a1) {
     return v1;
 }
 
-struct Unk0207836c *func_020c744c(struct Unk0207d42cB **a0, s32 a1) {
+NNSG3dResFileHeader *func_020c744c(struct Unk0207d42cB **a0, s32 a1) {
     const struct Unk02130fb0 *v3;
     u8 b0[64];
     u32 v2;

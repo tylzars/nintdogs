@@ -1,9 +1,9 @@
 #pragma once
 
 #include "types.h"
+#include "model_set_and_texture_getters.h"
 
 struct Unk02077d9c;
-struct Unk0207836c;
 
 struct Unk02077d9c {
     /* 0 */ u8 mUnk_00;
@@ -18,7 +18,7 @@ extern s32 (*data_0213cd78)();
 extern s32 (*data_0213cd7c)();
 
 void func_02077aa8(s32 *a0);
-s32 func_02077ac8(struct Unk0207836c *a0);
+s32 func_02077ac8(NNSG3dResFileHeader *a0);
 s32 func_02077d30(u8 *a0, void *a1, s32 a2);
 struct Unk02077d9c *func_02077d9c(struct Unk02077d9c *a0, s32 a1);
 s32 func_02077dfc(struct Unk02077d9c *a0);

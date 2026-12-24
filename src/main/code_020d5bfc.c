@@ -183,7 +183,7 @@ void func_020d62d8(s32 a0) {
     for (v2 = 0; v2 < data_02159e74->mUnk_20; v2++) {
         v4 = data_02159e74->mUnk_24[v2];
         v5 = func_020449ac(v2);
-        func_020d2394((struct Unk020d2394Z *) v4, &b0, a0);
+        func_020d2394(v4, &b0, a0);
         func_02044710(v2, v4);
         if (v5) {
             func_020c7b00(v5, v4->mUnk_00, v4->mUnk_02);
@@ -235,9 +235,9 @@ void func_020d60c8(s32 a0) {
     v1 = func_020cdf30();
     v2 = data_02159e74->mUnk_30;
     func_020d04c0(v2, a0);
-    v2->mUnk_06 = -1;
-    func_020ce03c(v2, v1);
-    func_020d054c((u16 *) v2);
+    v2->mUnk_00.mUnk_06 = -1;
+    func_020ce03c(&v2->mUnk_00, v1);
+    func_020d054c(&v2->mUnk_00.mUnk_00);
     func_020d0454(v2, a0);
     for (v3 = 0; v3 < 0x14; v3++) {
         func_020cf9d8(&v2->mUnk_85c, a0, v3);
@@ -264,8 +264,8 @@ void func_020d5f94(s32 a0) {
     v2 = data_02159e74->mUnk_30;
     MIi_CpuCopy16(func_020ce084(a0), v2, 0x85c);
     func_020d0454(v2, v1);
-    func_020d054c((u16 *) v2);
-    func_020ce03c(v2, a0);
+    func_020d054c(&v2->mUnk_00.mUnk_00);
+    func_020ce03c(&v2->mUnk_00, a0);
     for (v3 = 0; v3 < 0x14; v3++) {
         func_020cf980(&v2->mUnk_85c, a0, v3);
         func_020cf924(&v2->mUnk_85c, v1, v3);
@@ -286,9 +286,9 @@ void func_020d5e78(s32 a0, s32 a1) {
 
     v1 = data_02159e74->mUnk_30;
     func_020d04c0(v1, a0);
-    v1->mUnk_06 = -1;
+    v1->mUnk_00.mUnk_06 = -1;
     func_020d0454(func_020ce084(a1), a0);
-    func_020ce03c(v1, a1);
+    func_020ce03c(&v1->mUnk_00, a1);
     for (v2 = 0; v2 < 0x14; v2++) {
         func_020cf9d8(&v1->mUnk_85c, a0, v2);
         func_020cf980(&v1->mUnk_9d8, a1, v2);

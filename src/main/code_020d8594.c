@@ -1864,10 +1864,10 @@ struct Unk02159e78B **func_020d8a2c(void) {
 }
 
 void func_020d890c(struct Unk0207d42cB **a0) {
-    struct Unk0207836c *v1;
+    NNSG3dResFileHeader *v1;
     struct Unk02159e78B *v2;
     struct Unk020ca3a8 *v3;
-    struct Unk0207836c *v4;
+    NNSG3dResFileHeader *v4;
     struct Unk02159e78B *v5;
     struct Unk020ca3a8 *v6;
     struct Unk02159e78B *v7;
@@ -1877,7 +1877,7 @@ void func_020d890c(struct Unk0207d42cB **a0) {
     if (v1 != 0) {
         func_020ca070(v1, a0);
         v2 = data_02159e78;
-        v2->mUnk_18 = func_020ca3a8(a0, (NNSG3dResFileHeader *) v1);
+        v2->mUnk_18 = func_020ca3a8(a0, v1);
         v3 = data_02159e78->mUnk_18;
         v3->mUnk_04 = v3->mUnk_04 | 2;
     } else {
@@ -1887,7 +1887,7 @@ void func_020d890c(struct Unk0207d42cB **a0) {
     if (v4 != 0) {
         func_020ca070(v4, a0);
         v5 = data_02159e78;
-        v5->mUnk_1c = func_020ca3a8(a0, (NNSG3dResFileHeader *) v4);
+        v5->mUnk_1c = func_020ca3a8(a0, v4);
         v6 = data_02159e78->mUnk_1c;
         v6->mUnk_04 = v6->mUnk_04 | 2;
     } else {

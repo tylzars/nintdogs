@@ -1499,7 +1499,7 @@ void func_02003718(void *a0) {
     }
 }
 
-s32 func_020036c0(void *a0, struct Unk0207836c *a1, u8 *a2) {
+s32 func_020036c0(void *a0, void *a1, u8 *a2) {
     s32 v1;
     s32 v2;
     NNSiFndHeapHead *v3;

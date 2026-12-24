@@ -78,7 +78,7 @@ void func_020c85d0(struct Unk02159e0c *a0) {
     struct Unk020c8b58 *v4;
     struct Unk020c8b58B *v5;
     struct Unk020c8b58C *v6;
-    struct Unk020ca23cZ *v7;
+    struct Unk020ca3a8 *v7;
     NNSG3dResFileHeader *v8;
     NNSG3dResTex *v9;
     NNSG3dResMdlSet *v10;

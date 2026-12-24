@@ -182,7 +182,7 @@ struct Unk020ca3a8 *func_020ca3a8(void *a0, NNSG3dResFileHeader *a1) {
     v1 = data_02159e28->mUnk_00;
     v2 = 0;
     for (v3 = v1->mHead; v3 != 0; v3 = NNS_FndGetNextListObject(v1, v3)) {
-        if (v3->mUnk_08 == (struct Unk0207836c *) a1) {
+        if (v3->mUnk_08 == a1) {
             v2 = v3;
             break;
         }
@@ -194,8 +194,8 @@ struct Unk020ca3a8 *func_020ca3a8(void *a0, NNSG3dResFileHeader *a1) {
         v2->mUnk_06 = 0;
         v2->mUnk_08 = 0;
         v2->mUnk_0c = 0;
-        func_0200657c((struct Unk0200657c *) v2->mUnk_10);
-        v2->mUnk_08 = (struct Unk0207836c *) a1;
+        func_0200657c(&v2->mUnk_10);
+        v2->mUnk_08 = a1;
         v2->mUnk_0c = 0;
         if (a1 != 0) {
             v2->mUnk_0c = func_020ca3a8_inline(NNS_G3dGetMdlSet(a1));
