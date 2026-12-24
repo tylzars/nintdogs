@@ -1,4 +1,5 @@
 #include "main/code_020e0524.h"
+#include "main/code_020cd9f0.h"
 #include "code_02002e40.h"
 #include "code_02005e68.h"
 #include "code_020033f8.h"
@@ -209,7 +210,7 @@ void func_020e0cd8(struct Unk0203b934_108 *a0) {
 }
 
 void func_020e0cb0(s32 a0, s32 a1) {
-    struct Unk020e0cb0Z b0;
+    struct Unk02131554 b0;
 
     b0.mUnk_02 = a0;
     b0.mUnk_00 = 0;
@@ -244,7 +245,7 @@ s32 func_020e0c00(struct Unk0203b934_108 *a0) {
     s32 v2;
     struct Unk021249c8 *v4;
     s32 v5;
-    struct Unk020e0cb0Z b0;
+    struct Unk02131554 b0;
 
     v1 = a0->mUnk_7a;
     v2 = 0;
@@ -259,7 +260,7 @@ s32 func_020e0c00(struct Unk0203b934_108 *a0) {
     return v2;
 }
 
-static inline void func_020e0af4_inline2(struct Unk020e0cb0Z *a0, s32 a1, s32 a2) {
+static inline void func_020e0af4_inline2(struct Unk02131554 *a0, s32 a1, s32 a2) {
     a0->mUnk_00 = a1;
     a0->mUnk_02 = a2;
 }
@@ -270,8 +271,8 @@ void func_020e0af4(struct Unk0203b934_108 *a0) {
     s32 v3;
     struct Unk021249c8 *v5;
     s32 v6;
-    struct Unk020e0cb0Z b0;
-    struct Unk020e0cb0Z b4;
+    struct Unk02131554 b0;
+    struct Unk02131554 b4;
 
     v1 = a0->mUnk_7c;
     if (v1 != -1) {
@@ -315,7 +316,7 @@ void func_020e0abc(void) {
     func_020e0abc_inline();
 }
 
-static inline void func_020e0524_inline(struct Unk020e0cb0Z *a0, s32 a1, s32 a2) {
+static inline void func_020e0524_inline(struct Unk02131554 *a0, s32 a1, s32 a2) {
     a0->mUnk_00 = 0;
     a0->mUnk_02 = a1;
     func_020cf19c(a0, a2);
@@ -385,10 +386,10 @@ void func_020e0524(struct Unk0203b934_108 *a0) {
     s32 v20;
     s32 v21;
     s32 v26;
-    struct Unk020e0cb0Z b0;
-    struct Unk020e0cb0Z b4;
-    struct Unk020e0cb0Z b8;
-    struct Unk020e0cb0Z b12;
+    struct Unk02131554 b0;
+    struct Unk02131554 b4;
+    struct Unk02131554 b8;
+    struct Unk02131554 b12;
 
     if (a0->mUnk_10e >= 0) {
         func_020decd0(a0, 0x15);

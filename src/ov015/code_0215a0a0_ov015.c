@@ -133,7 +133,7 @@ void *func_ov015_0215a678(struct Unk0207d42cB **a0) {
     struct Unk020ca3a8 *v1;
     struct Unk020ca3a8 *v2;
     void *v3;
-    struct Unk020c9990X *v4;
+    struct Unk020c9e1c *v4;
     Vec3 *v5;
     struct Unk020c9f38 *v6;
     struct Unk020c4238 *v7;
@@ -247,9 +247,9 @@ static inline void func_ov015_0215a144_inline(Vec3 *a0, s32 a1, s32 a2, s32 a3) 
 }
 
 void func_ov015_0215a144(void) {
-    struct Unk020c9990X *v1;
-    struct Unk020c9990X *v8;
-    struct Unk020c9990X *v9;
+    struct Unk020c9e1c *v1;
+    struct Unk020c9e1c *v8;
+    struct Unk020c9e1c *v9;
     s32 v2;
     s32 v3;
     s32 v4;

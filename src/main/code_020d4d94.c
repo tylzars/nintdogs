@@ -241,7 +241,7 @@ void func_020d5610(struct Unk0207d42cB **a0) {
     v1->mUnk_08 = 0;
     v1->mUnk_0c = 0;
     b0 = 0;
-    MIi_CpuClear16(b0, v1->mUnk_10, 0x14);
+    MIi_CpuClear16(b0, &v1->mUnk_10, 0x14);
     data_02159e68 = v1;
 }
 
@@ -397,7 +397,7 @@ void func_020d50a4(void) {
             v7 = v6 == 0 ? 0xb4 : 0x3c;
             func_02089150(v7);
             v8 = data_0214d750;
-            func_020cd624((struct Unk020cd6bc *) &data_02159e68->mUnk_10[0], &v8->mUnk_1c, &v8->mUnk_2c);
+            func_020cd624(&data_02159e68->mUnk_10, &v8->mUnk_1c, &v8->mUnk_2c);
             if (data_0214da84 == 0) {
                 return;
             }
@@ -445,7 +445,7 @@ s64 func_020d5068(void) {
     struct RTCTime b16;
 
     func_0200718c(&b0, &b16);
-    return func_020cd01c((struct Unk020cd6bc *) data_02159e68->mUnk_10, &b0, &b16);
+    return func_020cd01c(&data_02159e68->mUnk_10, &b0, &b16);
 }
 
 s32 *func_020d5054(void) {

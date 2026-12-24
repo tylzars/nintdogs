@@ -13,7 +13,7 @@
 
 s32 func_020719e8(void *a0, u32 a1, s32 a2, s32 a3, s32 a4) {
     func_02071988(0);
-    if (sCapParam.mUnk_00 != 0) {
+    if (sCapParam.mActiveFlag != 0) {
         return 0;
     }
     {
@@ -25,14 +25,14 @@ s32 func_020719e8(void *a0, u32 a1, s32 a2, s32 a3, s32 a4) {
 }
 
 void func_02071988(s32 a0) {
-    struct Unk0215078c *v1;
+    CaptureParam *v1;
     s32 v2;
 
     v1 = &sCapParam;
-    if (v1->mUnk_00 == 0) {
+    if (v1->mActiveFlag == 0) {
         return;
     }
-    v2 = v1->mUnk_04;
+    v2 = v1->mType;
     if (v2 != 0) {
         return;
     }
@@ -40,6 +40,6 @@ void func_02071988(s32 a0) {
         func_02071464();
         return;
     }
-    NNSi_SndFaderSet(&v1->mUnk_38, 0, a0);
-    v1->mUnk_48 = 1;
+    NNSi_SndFaderSet(&v1->mFader, 0, a0);
+    v1->mFadeOutFlag = 1;
 }

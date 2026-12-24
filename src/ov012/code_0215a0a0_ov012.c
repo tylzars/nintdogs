@@ -115,7 +115,7 @@ void func_ov012_0215a570(void *a0, s32 a1) {
 
 struct Unk02159e2c *func_ov012_0215a4dc(struct Unk0207d42cB **a0) {
     struct Unk02159e2c *v1;
-    struct Unk020c9990X *v2;
+    struct Unk020c9e1c *v2;
     Vec3 *v3;
     struct Unk020c90bc b0;
 

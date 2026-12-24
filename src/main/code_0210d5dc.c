@@ -55,9 +55,9 @@ void func_0210de0c(struct Unk021249c8 *a0) {
     }
 }
 
-void func_0210ddd0(struct Unk0210ddd0 *a0) {
-    a0->mUnk_a8 = a0->mUnk_a8 + 0xc000;
-    func_02112bb8(&a0->mUnk_a8, &a0->mUnk_b0, 0, 0, 0);
+void func_0210ddd0(struct Unk021249c8 *a0) {
+    a0->mUnk_8c.mUnk_1c = a0->mUnk_8c.mUnk_1c + 0xc000;
+    func_02112bb8(&a0->mUnk_8c.mUnk_1c, &a0->mUnk_b0, 0, 0, 0);
 }
 
 void func_0210dd34(struct Unk021249c8 *a0, s32 *a1) {

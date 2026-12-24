@@ -39,11 +39,11 @@ s32 FreeTexVram_(void) {
     return -1;
 }
 
-static inline s32 func_0207c3dc_inline(struct Unk0207c3dcY *a0) {
-    return a0->mUnk_1c;
+static inline s32 func_0207c3dc_inline(NNSG3dMatAnmResult *a0) {
+    return a0->mScaleST[1];
 }
 
-void func_0207c3dc(struct Unk0207c3dcZ *a0, struct Unk0207c3dcY *a1) {
+void func_0207c3dc(MtxFx44 *a0, NNSG3dMatAnmResult *a1) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -57,29 +57,29 @@ void func_0207c3dc(struct Unk0207c3dcZ *a0, struct Unk0207c3dcY *a1) {
     s64 v11;
     s32 v12;
 
-    v1 = a1->mUnk_2c << 0xc;
-    v2 = a1->mUnk_2e << 0xc;
+    v1 = a1->mOrigWidth << 0xc;
+    v2 = a1->mOrigHeight << 0xc;
     FX_DivAsync(v2, v1);
-    v3 = a1->mUnk_22;
-    v4 = a1->mUnk_18;
-    v5 = a1->mUnk_20;
+    v3 = a1->mSinCosR[1];
+    v4 = a1->mScaleST[0];
+    v5 = a1->mSinCosR[0];
     v8 = (s32) ((s64) v4 * v5 >> 12);
-    v6 = a1->mUnk_1c;
-    a0->mUnk_00 = (s32) ((s64) v4 * v3 >> 12);
+    v6 = a1->mScaleST[1];
+    a0->mRows[0].x = (s32) ((s64) v4 * v3 >> 12);
     v7 = (s32) ((s64) v6 * v3 >> 12);
-    a0->mUnk_14 = v7;
-    a0->mUnk_04 = (s32) ((s64) v6 * v5 >> 12) * FX_GetDivResult() >> 0xc;
+    a0->mRows[1].y = v7;
+    a0->mRows[0].y = (s32) ((s64) v6 * v5 >> 12) * FX_GetDivResult() >> 0xc;
     FX_DivAsync(v1, v2);
-    v10 = ((s64) a1->mUnk_24 * a1->mUnk_20 - (s64) a1->mUnk_28 * a1->mUnk_22) >> 12;
-    v9 = (s64) a1->mUnk_24 * a1->mUnk_22;
-    v11 = ((s64) a1->mUnk_28 * a1->mUnk_20 + v9) >> 12;
+    v10 = ((s64) a1->mTransST[0] * a1->mSinCosR[0] - (s64) a1->mTransST[1] * a1->mSinCosR[1]) >> 12;
+    v9 = (s64) a1->mTransST[0] * a1->mSinCosR[1];
+    v11 = ((s64) a1->mTransST[1] * a1->mSinCosR[0] + v9) >> 12;
     v12 = v7 + (s32) (func_0207c3dc_inline(a1) * v10 >> 12);
-    a0->mUnk_30 = a1->mUnk_2c * (v8 - (s32) (v11 * a1->mUnk_18 >> 12)) << 4;
-    a0->mUnk_34 = -a1->mUnk_2e * (v12 - 0x1000) << 4;
-    a0->mUnk_10 = -v8 * FX_GetDivResult() >> 0xc;
+    a0->mRows[3].x = a1->mOrigWidth * (v8 - (s32) (v11 * a1->mScaleST[0] >> 12)) << 4;
+    a0->mRows[3].y = -a1->mOrigHeight * (v12 - 0x1000) << 4;
+    a0->mRows[1].x = -v8 * FX_GetDivResult() >> 0xc;
 }
 
-void func_0207c2f0(struct Unk0207c2f0 *a0, struct Unk0207c2f0B *a1) {
+void func_0207c2f0(MtxFx44 *a0, NNSG3dMatAnmResult *a1) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -87,51 +87,51 @@ void func_0207c2f0(struct Unk0207c2f0 *a0, struct Unk0207c2f0B *a1) {
     s32 v5;
     s32 v6;
 
-    v1 = a1->mUnk_2c << 0xc;
-    v2 = a1->mUnk_2e << 0xc;
+    v1 = a1->mOrigWidth << 0xc;
+    v2 = a1->mOrigHeight << 0xc;
     FX_DivAsync(v2, v1);
-    a0->mUnk_00 = a1->mUnk_22;
-    a0->mUnk_14 = a1->mUnk_22;
-    a0->mUnk_04 = a1->mUnk_20 * FX_GetDivResult() >> 0xc;
+    a0->mRows[0].x = a1->mSinCosR[1];
+    a0->mRows[1].y = a1->mSinCosR[1];
+    a0->mRows[0].y = a1->mSinCosR[0] * FX_GetDivResult() >> 0xc;
     FX_DivAsync(v1, v2);
-    v3 = a1->mUnk_20;
-    v4 = a1->mUnk_28;
-    v5 = a1->mUnk_22;
-    v6 = a1->mUnk_24;
-    a0->mUnk_30 = a1->mUnk_2c * (v3 - (s32) (((s64) v6 * v5 + (s64) v4 * v3) >> 12)) << 4;
-    a0->mUnk_34 = -a1->mUnk_2e * (a1->mUnk_22 + (s32) (((s64) v6 * v3 - (s64) v4 * v5) >> 12) - 0x1000) << 4;
-    a0->mUnk_10 = -a1->mUnk_20 * FX_GetDivResult() >> 0xc;
+    v3 = a1->mSinCosR[0];
+    v4 = a1->mTransST[1];
+    v5 = a1->mSinCosR[1];
+    v6 = a1->mTransST[0];
+    a0->mRows[3].x = a1->mOrigWidth * (v3 - (s32) (((s64) v6 * v5 + (s64) v4 * v3) >> 12)) << 4;
+    a0->mRows[3].y = -a1->mOrigHeight * (a1->mSinCosR[1] + (s32) (((s64) v6 * v3 - (s64) v4 * v5) >> 12) - 0x1000) << 4;
+    a0->mRows[1].x = -a1->mSinCosR[0] * FX_GetDivResult() >> 0xc;
 }
 
-void func_0207c268(struct Unk0207c268 *a0, struct Unk0207c268B *a1) {
+void func_0207c268(MtxFx44 *a0, NNSG3dMatAnmResult *a1) {
     s32 v1;
     s32 v2;
     s32 v3;
     s32 v4;
     s64 v5;
 
-    a0->mUnk_00 = a1->mUnk_18;
-    a0->mUnk_14 = a1->mUnk_1c;
-    a0->mUnk_04 = 0;
-    v1 = a1->mUnk_24;
-    v2 = a1->mUnk_18;
-    v3 = a1->mUnk_1c;
-    v4 = -a1->mUnk_28;
+    a0->mRows[0].x = a1->mScaleST[0];
+    a0->mRows[1].y = a1->mScaleST[1];
+    a0->mRows[0].y = 0;
+    v1 = a1->mTransST[0];
+    v2 = a1->mScaleST[0];
+    v3 = a1->mScaleST[1];
+    v4 = -a1->mTransST[1];
     v5 = (s64) v4 * v3 >> 12;
-    a0->mUnk_30 = a1->mUnk_2c * -(s32) ((s64) v1 * v2 >> 12) << 4;
-    a0->mUnk_34 = -a1->mUnk_2e * (a1->mUnk_1c + (s32) v5 - 0x1000) << 4;
-    a0->mUnk_10 = 0;
+    a0->mRows[3].x = a1->mOrigWidth * -(s32) ((s64) v1 * v2 >> 12) << 4;
+    a0->mRows[3].y = -a1->mOrigHeight * (a1->mScaleST[1] + (s32) v5 - 0x1000) << 4;
+    a0->mRows[1].x = 0;
 }
 
-void func_0207c208(struct Unk0207c208 *a0, struct Unk0207c208B *a1) {
+void func_0207c208(MtxFx44 *a0, NNSG3dMatAnmResult *a1) {
     s32 v1;
 
-    a0->mUnk_00 = 0x1000;
-    a0->mUnk_14 = 0x1000;
-    a0->mUnk_04 = 0;
-    v1 = a1->mUnk_28;
-    a0->mUnk_30 = a1->mUnk_2c * -a1->mUnk_24 << 4;
+    a0->mRows[0].x = 0x1000;
+    a0->mRows[1].y = 0x1000;
+    a0->mRows[0].y = 0;
+    v1 = a1->mTransST[1];
+    a0->mRows[3].x = a1->mOrigWidth * -a1->mTransST[0] << 4;
     v1 = -v1;
-    a0->mUnk_34 = -a1->mUnk_2e * v1 << 4;
-    a0->mUnk_10 = 0;
+    a0->mRows[3].y = -a1->mOrigHeight * v1 << 4;
+    a0->mRows[1].x = 0;
 }

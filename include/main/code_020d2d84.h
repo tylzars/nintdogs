@@ -3,11 +3,6 @@
 #include "types.h"
 #include "code_02085e88.h"
 
-struct Unk020d2d84B {
-    /* 0 */ s16 mUnk_00_0 : 12;
-    s16 mUnk_00_c : 4;
-};
-
 extern const u16 data_02130f98;
 
 void func_020d2d84(void);

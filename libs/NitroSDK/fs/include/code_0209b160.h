@@ -50,7 +50,7 @@ struct Unk0211e344K;
 struct Unk0211e344L;
 struct Unk0211e344M;
 struct Unk02144f7cB;
-struct Unk021482b8;
+struct Unk021482b8B;
 struct Unk02159e0c;
 struct Unk02159e2c;
 struct Unk02159e74B;
@@ -377,7 +377,7 @@ struct Unk0215a07c {
     /* 18 */ s32 mUnk_18;
     /* 1c */ struct Unk02159e0c *mUnk_1c;
     /* 20 */ void *mUnk_20;
-    /* 24 */ struct Unk021482b8 *mUnk_24;
+    /* 24 */ struct Unk021482b8B *mUnk_24;
 };
 
 extern struct Unk02145f98B data_0213d1d0;

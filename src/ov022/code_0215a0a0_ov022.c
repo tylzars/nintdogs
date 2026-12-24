@@ -55,14 +55,14 @@ struct Unk020c9990X *func_ov022_0215a608(s32 *a0) {
     struct Unk020c9990X *v1;
 
     v1 = func_020c9990(a0);
-    v1->mUnk_6c = data_02124e64[0x1c6];
-    v1->mUnk_6e = data_02124e64[0x1c7];
-    v1->mUnk_74 = 0x1000;
-    v1->mUnk_78 = 0x2bc000;
-    v1->mUnk_3c.x = 0;
-    v1->mUnk_3c.y = 0x2000;
-    v1->mUnk_3c.z = 0;
-    func_020ca4b0(&v1->mUnk_00, func_ov022_0215a670);
+    v1->mUnk_00.mUnk_6c = data_02124e64[0x1c6];
+    v1->mUnk_00.mUnk_6e = data_02124e64[0x1c7];
+    v1->mUnk_00.mUnk_74 = 0x1000;
+    v1->mUnk_00.mUnk_78 = 0x2bc000;
+    v1->mUnk_00.mUnk_3c.x = 0;
+    v1->mUnk_00.mUnk_3c.y = 0x2000;
+    v1->mUnk_00.mUnk_3c.z = 0;
+    func_020ca4b0(&v1->mUnk_00.mUnk_00, func_ov022_0215a670);
     v1->mUnk_7c = 0x19000;
     return v1;
 }

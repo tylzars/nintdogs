@@ -343,7 +343,7 @@ struct Unk02102d24W *func_0209ea14(s32 a0, s32 a1) {
     v15 = v13 == 3 || v13 == 4 ? func_020ed624(2, 1, v14->mUnk_06, 0) : func_020ed624(2, 0, v14->mUnk_06, 0);
     func_020f1d00(0, v10);
     func_020f1ba4(0, data_02159eb4->mUnk_1dec[2].mUnk_18, v10, v4, v15);
-    func_0209ac14(b44, 0xc, func_0209b034((struct Unk021482b8 *) v14, v7->mUnk_00));
+    func_0209ac14(b44, 0xc, func_0209b034(v14, v7->mUnk_00));
     func_020f1d00(0, v11);
     func_020f1a44(0, data_02159eb4->mUnk_1dec[2].mUnk_18, v11, v5, b44, 7);
     if (v7->mUnk_00 == 2) {

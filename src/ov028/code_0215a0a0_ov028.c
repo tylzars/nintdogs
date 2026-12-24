@@ -253,7 +253,7 @@ void func_ov028_0215a528(void) {
     struct Unk0200562c *v3;
     struct Unkov028_0215bfa8 *v4;
     void *v5;
-    struct Unk020c9990X *v6;
+    struct Unk020c9e1c *v6;
     Vec3 *v7;
     Vec3 *v8;
     Vec3 *v9;

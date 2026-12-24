@@ -111,7 +111,10 @@ struct Unk020bad7c {
 };
 
 struct Unk021555f4 {
-    /* 000 */ struct Unk020c9990X mUnk_00;
+    /* 000 */ struct Unk020c9e1c mUnk_00;
+    /* 07c */ s32 mUnk_7c;
+    /* 080 */ u16 mUnk_80;
+    /* 082 */ u16 mUnk_82;
     /* 084 */ s16 mUnk_84;
     /* 086 */ u16 mUnk_86;
     /* 088 */ struct Unk020b89fc mUnk_88;

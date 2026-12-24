@@ -78,8 +78,7 @@ u16 *func_020e8a10(s32 a0) {
             break;
         case 0x30006:
             v3 = data_02159eb4;
-            v1 =
-                func_020cbbe8(data_02159e30->mUnk_10, func_020ff59c(v3->mUnk_48b4, v3->mUnk_48b6)->mUnk_00.mUnk_06, v1);
+            v1 = func_020cbbe8(data_02159e30->mUnk_10, func_020ff59c(v3->mUnk_48b4, v3->mUnk_48b6)->mUnk_06, v1);
             break;
     }
     return v1;

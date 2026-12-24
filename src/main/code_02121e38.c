@@ -228,10 +228,9 @@ void func_02121e38(struct Unk02121e38Z *a0) {
             case 11:
                 if (v5->mUnk_70 != -1) {
                     struct Unk020cb9f8 *v112 = data_02159e30->mUnk_10;
-                    struct Unk021482b8 *v113 = func_020ff59c(0, v5->mUnk_70);
+                    struct Unk021482b8B *v113 = func_020ff59c(0, v5->mUnk_70);
 
-                    func_020f1ba4(0, v9, data_02131a38[i], data_02131a48[i],
-                                  func_020cbbe8(v112, v113->mUnk_00.mUnk_06, 0));
+                    func_020f1ba4(0, v9, data_02131a38[i], data_02131a48[i], func_020cbbe8(v112, v113->mUnk_06, 0));
                 }
                 break;
             case 12:

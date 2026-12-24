@@ -68,7 +68,7 @@ s32 func_020d3bb0(struct Unk0209d90cW *a0) {
     struct Unk02007344 *v42;
     struct Unk02007344 *v43;
     s32 v44;
-    struct Unk020d2d84B b1;
+    struct Unk020861a4Z b1;
     volatile u16 b30;
     volatile u16 b34;
     volatile u16 b36;
@@ -90,7 +90,7 @@ s32 func_020d3bb0(struct Unk0209d90cW *a0) {
     MIi_CpuClear16(b30, v3->mUnk_00.mUnk_00, v4->mUnk_10);
     b89.mUnk_00 = data_02130f9c;
     {
-        struct Unk020d2d84B b2 = {0};
+        struct Unk020861a4Z b2 = {0};
 
         b1 = b2;
     }
@@ -393,8 +393,8 @@ void func_020d385c(s32 a0, s32 a1) {
     NNS_GfdRegisterNewVramTransferTask(0x1f, 0x1c0, v19, 0x40);
 }
 
-static inline struct Unk020d2d84B func_020d2d84_inline(void) {
-    struct Unk020d2d84B v1 = {0};
+static inline struct Unk020861a4Z func_020d2d84_inline(void) {
+    struct Unk020861a4Z v1 = {0};
 
     return v1;
 }
@@ -612,7 +612,7 @@ void func_020d2d84(void) {
             data_02159e64->mUnk_6e = 0;
             break;
         case 6: {
-            struct Unk020d2d84B v2;
+            struct Unk020861a4Z v2;
             volatile u16 v1;
             struct Unk020861a4Z v3;
             struct Unk0209d90cW *a0;

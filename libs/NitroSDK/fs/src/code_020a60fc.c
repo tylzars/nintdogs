@@ -416,7 +416,7 @@ s32 func_020a6200(s32 a0, s32 a1) {
         v6 = (s16) v4->mUnk_22;
         v7 = func_020a6200_inline(v6);
         v8 = v6 - 0x4f;
-        v9 = func_020ff59c(0, v6)->mUnk_00.mUnk_0e;
+        v9 = func_020ff59c(0, v6)->mUnk_0e;
         switch (v8) {
             case 0:
             case 1:

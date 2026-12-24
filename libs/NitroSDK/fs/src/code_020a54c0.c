@@ -47,54 +47,54 @@ void func_020a5de0(s32 a0) {
     struct Unk021555f4 *v1;
     s32 v2;
 
-    data_021555f4->mUnk_00.mUnk_7c = a0;
+    data_021555f4->mUnk_7c = a0;
     v1 = data_021555f4;
-    v2 = v1->mUnk_00.mUnk_7c;
+    v2 = v1->mUnk_7c;
     switch (v2) {
         case 0:
         case 1:
         case 2:
         case 3:
         case 4:
-            v1->mUnk_00.mUnk_82 = 1;
+            v1->mUnk_82 = 1;
             break;
         case 5:
-            v1->mUnk_00.mUnk_82 = 4;
+            v1->mUnk_82 = 4;
             break;
         case 6:
         case 9:
         case 0xc:
         case 0xd:
-            v1->mUnk_00.mUnk_82 = 5;
+            v1->mUnk_82 = 5;
             break;
         case 7:
-            v1->mUnk_00.mUnk_82 = 1;
+            v1->mUnk_82 = 1;
             break;
         case 8:
-            v1->mUnk_00.mUnk_82 = 6;
+            v1->mUnk_82 = 6;
             break;
         case 0xa:
         case 0xb:
-            v1->mUnk_00.mUnk_82 = 7;
+            v1->mUnk_82 = 7;
             break;
         case 0xe:
-            v1->mUnk_00.mUnk_82 = 8;
+            v1->mUnk_82 = 8;
             break;
         case 0xf:
-            v1->mUnk_00.mUnk_82 = 9;
+            v1->mUnk_82 = 9;
             break;
         case 0x10:
-            v1->mUnk_00.mUnk_82 = 0xa;
+            v1->mUnk_82 = 0xa;
             break;
         case 0x11:
         case 0x12:
-            v1->mUnk_00.mUnk_82 = 0xb;
+            v1->mUnk_82 = 0xb;
             break;
     }
 }
 
 s32 func_020a5dcc(void) {
-    return data_021555f4->mUnk_00.mUnk_7c;
+    return data_021555f4->mUnk_7c;
 }
 
 s32 func_020a5d54(void) {
@@ -130,7 +130,7 @@ void func_020a5c2c(Vec3 *a0) {
     s32 v3;
 
     v1 = data_021555f4;
-    v2 = v1->mUnk_00.mUnk_7c;
+    v2 = v1->mUnk_7c;
     switch (v2) {
         case 0:
         case 4:
@@ -186,7 +186,7 @@ void func_020a5a1c(s32 a0, s32 a1) {
     s32 v4;
 
     v1 = data_021555f4;
-    v2 = v1->mUnk_00.mUnk_7c;
+    v2 = v1->mUnk_7c;
     if (v2 == 0 || v2 == 3 || v2 == 4) {
         switch (a0) {
             case 0:

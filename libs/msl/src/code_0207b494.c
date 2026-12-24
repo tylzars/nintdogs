@@ -33,27 +33,27 @@ void func_0207b804(NNSG3dMatAnmResult *a0) {
         b0.mUnk_00 = 0x101810;
     }
     b0.mUnk_04 = 3;
-    b0.mUnk_08.mUnk_40 = 2;
-    b0.mUnk_08.mUnk_38 = 0;
-    b0.mUnk_08.mUnk_2c = 0;
-    b0.mUnk_08.mUnk_28 = 0;
-    b0.mUnk_08.mUnk_24 = 0;
-    b0.mUnk_08.mUnk_20 = 0;
-    b0.mUnk_08.mUnk_1c = 0;
-    b0.mUnk_08.mUnk_18 = 0;
-    b0.mUnk_08.mUnk_0c = 0;
-    b0.mUnk_08.mUnk_08 = 0;
-    b0.mUnk_08.mUnk_3c = 0x1000;
+    b0.mUnk_48 = 2;
+    b0.mUnk_08.mRows[3].z = 0;
+    b0.mUnk_08.mRows[2].wComponent = 0;
+    b0.mUnk_08.mRows[2].z = 0;
+    b0.mUnk_08.mRows[2].y = 0;
+    b0.mUnk_08.mRows[2].x = 0;
+    b0.mUnk_08.mRows[1].wComponent = 0;
+    b0.mUnk_08.mRows[1].z = 0;
+    b0.mUnk_08.mRows[0].wComponent = 0;
+    b0.mUnk_08.mRows[0].z = 0;
+    b0.mUnk_08.mRows[3].wComponent = 0x1000;
     data_0213cd30[a0->mFlag & 7](&b0.mUnk_08, a0);
     if (a0->mMagW != 0x1000) {
-        b0.mUnk_08.mUnk_00 = (s32) ((s64) a0->mMagW * b0.mUnk_08.mUnk_00 >> 12);
-        b0.mUnk_08.mUnk_04 = (s32) ((s64) a0->mMagW * b0.mUnk_08.mUnk_04 >> 12);
-        b0.mUnk_08.mUnk_30 = (s32) ((s64) a0->mMagW * b0.mUnk_08.mUnk_30 >> 12);
+        b0.mUnk_08.mRows[0].x = (s32) ((s64) a0->mMagW * b0.mUnk_08.mRows[0].x >> 12);
+        b0.mUnk_08.mRows[0].y = (s32) ((s64) a0->mMagW * b0.mUnk_08.mRows[0].y >> 12);
+        b0.mUnk_08.mRows[3].x = (s32) ((s64) a0->mMagW * b0.mUnk_08.mRows[3].x >> 12);
     }
     if (a0->mMagH != 0x1000) {
-        b0.mUnk_08.mUnk_10 = (s32) ((s64) a0->mMagH * b0.mUnk_08.mUnk_10 >> 12);
-        b0.mUnk_08.mUnk_14 = (s32) ((s64) a0->mMagH * b0.mUnk_08.mUnk_14 >> 12);
-        b0.mUnk_08.mUnk_34 = (s32) ((s64) a0->mMagH * b0.mUnk_08.mUnk_34 >> 12);
+        b0.mUnk_08.mRows[1].x = (s32) ((s64) a0->mMagH * b0.mUnk_08.mRows[1].x >> 12);
+        b0.mUnk_08.mRows[1].y = (s32) ((s64) a0->mMagH * b0.mUnk_08.mRows[1].y >> 12);
+        b0.mUnk_08.mRows[3].y = (s32) ((s64) a0->mMagH * b0.mUnk_08.mRows[3].y >> 12);
     }
     func_0207782c(b0.mUnk_00, (u32 *) &b0 + 1, 0x12);
 }

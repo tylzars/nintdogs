@@ -97,11 +97,11 @@ struct Unk021555f4 *func_020a5ee4(struct Unk0207d42cB **a0) {
     data_021555f4->mUnk_00.mUnk_74 = 0x1000;
     data_021555f4->mUnk_00.mUnk_78 = 0x2bc000;
     data_021555f4->mUnk_00.mUnk_30.y = 0x8000;
-    data_021555f4->mUnk_00.mUnk_7c = 0;
-    data_021555f4->mUnk_00.mUnk_82 = 1;
+    data_021555f4->mUnk_7c = 0;
+    data_021555f4->mUnk_82 = 1;
     data_021555f4->mUnk_84 = 0;
     data_021555f4->mUnk_86 = 0;
-    data_021555f4->mUnk_00.mUnk_80 = 0;
+    data_021555f4->mUnk_80 = 0;
     func_020a7e78(a0);
     func_020066f0(data_0213e718, func_020a54c0);
     return data_021555f4;

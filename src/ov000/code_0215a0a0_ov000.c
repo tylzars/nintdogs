@@ -78,7 +78,7 @@ struct Unk0200562c *func_ov000_0215a538(struct Unk0207d42cB **a0) {
 void func_ov000_0215a328(s32 a0) {
     void *v1;
     struct Unk02159e2c *v2;
-    struct Unk020c9990X *v3;
+    struct Unk020c9e1c *v3;
     Vec3 *v4;
     Vec3 *v5;
     Vec3 *v6;

@@ -34,7 +34,7 @@ struct Unk020ceb98;
 struct Unk02027f7cD;
 struct Unk020d0010;
 struct Unk020d0298;
-struct Unk021482b8;
+struct Unk021482b8B;
 
 struct Unk0209a128 {
     /* 000 */ u16 mUnk_00;

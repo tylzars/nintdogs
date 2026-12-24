@@ -63,7 +63,7 @@ static inline u16 func_0209a3ac_inline(s32 a0) {
 }
 
 void func_0209a3ac(s32 a0) {
-    struct Unk021482b8 *v1 = data_021482b8;
+    struct Unk021482b8B *v1 = data_021482b8;
     s32 v19;
     s32 v18;
     s32 v20;
@@ -71,13 +71,13 @@ void func_0209a3ac(s32 a0) {
     s16 b10[3][3] = {{0, 0, 0}, {0xa, 5, 0}, {0x19, 0xa, 5}};
 
     data_021555ec = OS_GetTick();
-    if (data_021482b8[0].mUnk_00.mUnk_04 == -1) {
+    if (data_021482b8[0].mUnk_04 == -1) {
         return;
     }
     do {
-        if ((v1->mUnk_00.mUnk_14 & 0x3f) != 0) {
-            v1->mUnk_00.mUnk_16 = b0[func_0209a3ac_inline(5)];
-            v18 = v1->mUnk_00.mUnk_14;
+        if ((v1->mUnk_14 & 0x3f) != 0) {
+            v1->mUnk_16 = b0[func_0209a3ac_inline(5)];
+            v18 = v1->mUnk_14;
             if ((v18 & 0x38) != 0) {
                 v19 = 0;
                 v20 = a0 >= 0x2710 ? 2 : a0 >= 0x12c;
@@ -89,15 +89,15 @@ void func_0209a3ac(s32 a0) {
                     v19 = 0;
                 }
                 if (b10[v20][v19] <= func_0209a3ac_inline(0x64)) {
-                    v1->mUnk_00.mUnk_16 = 0;
+                    v1->mUnk_16 = 0;
                 }
             }
         }
         v1++;
-    } while (v1->mUnk_00.mUnk_04 != -1);
+    } while (v1->mUnk_04 != -1);
 }
 
-s32 func_0209a348(struct Unk021482b8 *a0) {
+s32 func_0209a348(struct Unk021482b8B *a0) {
     struct Unk020ceb98 *v3;
     s32 v2;
     s32 v1;
@@ -105,7 +105,7 @@ s32 func_0209a348(struct Unk021482b8 *a0) {
     v1 = 0;
     for (v2 = 0; v2 < 0xc8; v2++) {
         v3 = func_020cf4e4((s16) v2);
-        if (a0->mUnk_00.mUnk_00 == v3->mUnk_02 && a0->mUnk_00.mUnk_02 == v3->mUnk_00 && v3->mUnk_03 > 1) {
+        if (a0->mUnk_00 == v3->mUnk_02 && a0->mUnk_02 == v3->mUnk_00 && v3->mUnk_03 > 1) {
             v1 = 1;
             break;
         }

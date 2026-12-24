@@ -148,7 +148,7 @@ static inline s32 func_0209c42c_inline(struct Unk0209ba74 *a) {
 }
 
 void func_0209c42c(struct Unk0209ba74 *a0) {
-    struct Unk021482b8 *v2;
+    struct Unk021482b8B *v2;
     s32 v3;
     s32 v4;
     s32 v6;
@@ -161,7 +161,7 @@ void func_0209c42c(struct Unk0209ba74 *a0) {
     s32 l;
     struct Unk0209ba74B *v65;
     s32 *v66;
-    struct Unk021482b8 *v67;
+    struct Unk021482b8B *v67;
     s32 v72;
     struct Unk0209c42cX b8;
     u16 b16[14];
@@ -458,7 +458,7 @@ void func_0209be50(struct Unk0209ba74 *a0) {
     s16 *v5;
     const struct Unk0212be60 *v11;
     s32 v6;
-    struct Unk021482b8 *v8;
+    struct Unk021482b8B *v8;
     s32 v9;
     const struct Unk0212bdd0 *v10;
     NNSG2dBinaryFileHeader *v12;
@@ -482,7 +482,7 @@ void func_0209be50(struct Unk0209ba74 *a0) {
     s32 v37;
     s32 *v39;
     struct Unk0209ba74B *v38;
-    struct Unk021482b8 *v40;
+    struct Unk021482b8B *v40;
     s32 v41;
     s32 v42;
     s32 v43;
@@ -545,7 +545,7 @@ void func_0209be50(struct Unk0209ba74 *a0) {
             v10 = &data_0212bddc;
             break;
         case 3:
-            v18 = v8->mUnk_00.mUnk_02;
+            v18 = v8->mUnk_02;
             switch (v18) {
                 case 0x1f:
                     v10 = &data_0212be54;
@@ -604,8 +604,7 @@ void func_0209be50(struct Unk0209ba74 *a0) {
     }
     v20 = v1->mUnk_00;
     v21 = v20 == 3 || v20 == 4;
-    func_020f1ba4(0, v14, a0->mUnk_28[0].mUnk_00, a0->mUnk_28[0].mUnk_02,
-                  func_020ed624(2, v21, v8->mUnk_00.mUnk_06, 0));
+    func_020f1ba4(0, v14, a0->mUnk_28[0].mUnk_00, a0->mUnk_28[0].mUnk_02, func_020ed624(2, v21, v8->mUnk_06, 0));
     if (v1->mUnk_00 == 4) {
         struct Unk0213d2e0 b32 = {
             {{0x23be, 0x23c8}, {0x23bf, 0x23c9}, {0x23c0, 0x23ca}, {0x23c1, 0x23cb}, {0x23c2, 0x23cc}}};
@@ -616,7 +615,7 @@ void func_0209be50(struct Unk0209ba74 *a0) {
         v32 = func_020cbbe8(data_02159e30->mUnk_24, b32.mUnk_00[v30][func_020280f0(v29)],
                             (u16 *) (((struct Unk0209be50 *) v31)->mUnk_02[((struct Unk0209be50 *) v31)->mUnk_00]));
     } else {
-        v32 = func_020ed624(2, v21, v8->mUnk_00.mUnk_06, 1);
+        v32 = func_020ed624(2, v21, v8->mUnk_06, 1);
     }
     func_020f1ba4(0, v14, a0->mUnk_28[1].mUnk_00, a0->mUnk_28[1].mUnk_02, v32);
     v6 = func_0209b034(v8, a0->mUnk_1cc0.mUnk_00);

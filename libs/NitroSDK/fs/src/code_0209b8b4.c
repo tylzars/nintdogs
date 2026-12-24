@@ -50,7 +50,7 @@ void func_0209ba74(struct Unk0209ba74 *a0) {
     s16 *v4;
     s32 v5;
     s32 v6;
-    struct Unk021482b8 *v7;
+    struct Unk021482b8B *v7;
     s32 v8;
     s32 v9;
     s32 v10;

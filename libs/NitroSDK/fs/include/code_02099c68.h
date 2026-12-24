@@ -15,10 +15,9 @@ void *func_02099ff0(s32 a0);
 void func_02099d3c(u8 *a0, u16 *a1);
 s32 func_02099c68(void);
 
-struct Unk021482b8;
 struct Unk020cf098;
 struct Unk0209a128;
-s32 func_0209a348(struct Unk021482b8 *a0);
+s32 func_0209a348(struct Unk021482b8B *a0);
 s32 func_0209a2c8(s32 a0);
 struct Unk020cf098 *func_0209a238(s32 a0);
 s32 func_0209a1b8(s32 a0);

@@ -54,7 +54,7 @@ s32 func_020f4818(void) {
         } else {
             v5 = func_020ff880(0, v4);
             if (func_020ff0c8() != 0) {
-                v6 = func_020ff8a0(func_020ff59c(0, v4)->mUnk_00.mUnk_04);
+                v6 = func_020ff8a0(func_020ff59c(0, v4)->mUnk_04);
                 func_020ff1b4(v6);
                 func_020ff75c(v6, 1, 0x1b, v5, 2);
                 func_02102d24(v2, 0x1b, 2);

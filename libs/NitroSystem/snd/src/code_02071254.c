@@ -26,39 +26,39 @@
 s32 sCaptureClearedWord;
 s32 data_02150770;
 u8 data_02150778[20];
-struct Unk0215078c sCapParam;
+CaptureParam sCapParam;
 struct Unk02071254Z data_021507dc[8];
 
 void func_020718b8(void) {
-    struct Unk0215078c *v1;
+    CaptureParam *v1;
     NNSSndFader *v2;
     s32 v3;
 
     v1 = &sCapParam;
-    if (v1->mUnk_00 == 0) {
+    if (v1->mActiveFlag == 0) {
         return;
     }
-    if (v1->mUnk_04 != 0) {
+    if (v1->mType != 0) {
         return;
     }
-    v2 = &v1->mUnk_38;
+    v2 = &v1->mFader;
     NNSi_SndFaderUpdate(v2);
-    if (v1->mUnk_48 != 0 && NNSi_SndFaderIsFinished(v2) != 0) {
+    if (v1->mFadeOutFlag != 0 && NNSi_SndFaderIsFinished(v2) != 0) {
         func_02071464();
         return;
     }
     v3 = NNSi_SndFaderGet(v2) >> 8;
-    if (v3 == v1->mUnk_4c) {
+    if (v3 == v1->mVolume) {
         return;
     }
-    SND_SetChannelVolume(v1->mUnk_20, v3, 0);
-    v1->mUnk_4c = v3;
+    SND_SetChannelVolume(v1->mPlayChBitMask, v3, 0);
+    v1->mVolume = v3;
 }
 
 enum func_02071560_enum { func_02071560_enum0, func_02071560_enum1 };
 
 s32 func_02071560(s32 a0, void *a1, void *a2, u32 a3, s32 a4, u32 a5, u32 a6, u32 a7, s32 a8, u32 a9, s32 a10, s32 a11,
-                  u32 a12, s32 (*a13)(), s32 a14) {
+                  u32 a12, NNSSndCaptureCallback a13, void *a14) {
     s32 v2;
     u32 v7;
     s32 v9;
@@ -69,7 +69,7 @@ s32 func_02071560(s32 a0, void *a1, void *a2, u32 a3, s32 a4, u32 a5, u32 a6, u3
     s32 v6;
     u32 v11;
     s32 v4;
-    struct Unk0215078c *v1;
+    CaptureParam *v1;
 
     v2 = 0;
     v3 = -1;
@@ -127,38 +127,38 @@ s32 func_02071560(s32 a0, void *a1, void *a2, u32 a3, s32 a4, u32 a5, u32 a6, u3
         SND_SetOutputSelector(3, 3, 1, 1);
     }
     SND_StartTimer(v2, 3, v3 >= 0 ? 1 << v3 : 0, 0);
-    v1->mUnk_00 = 1;
-    v1->mUnk_04 = a0;
-    v1->mUnk_1c = 10;
-    v1->mUnk_20 = v2;
-    v1->mUnk_24 = 3;
-    v1->mUnk_28 = v3;
-    v1->mUnk_08 = a4;
-    v1->mUnk_0c = a1;
-    v1->mUnk_10 = a2;
-    v1->mUnk_14 = a3;
-    v1->mUnk_18 = 0;
-    v1->mUnk_2c = a12;
-    v1->mUnk_30 = a13;
-    v1->mUnk_34 = a14;
-    v1->mUnk_4c = a9;
-    NNSi_SndFaderInit(&v1->mUnk_38);
-    NNSi_SndFaderSet(&v1->mUnk_38, a9 << 8, 1);
-    v1->mUnk_48 = 0;
+    v1->mActiveFlag = 1;
+    v1->mType = a0;
+    v1->mChBitMask = 10;
+    v1->mPlayChBitMask = v2;
+    v1->mCapBitMask = 3;
+    v1->mAlarmNo = v3;
+    v1->mFormat = a4;
+    v1->mBufferL = a1;
+    v1->mBufferR = a2;
+    v1->mBufLen = a3;
+    v1->mCurBuffer = 0;
+    v1->mInterval = a12;
+    v1->mCallback = a13;
+    v1->mCallbackArg = a14;
+    v1->mVolume = a9;
+    NNSi_SndFaderInit(&v1->mFader);
+    NNSi_SndFaderSet(&v1->mFader, a9 << 8, 1);
+    v1->mFadeOutFlag = 0;
     return 1;
 }
 
 void func_02071464(void) {
-    struct Unk0215078c *v1;
+    CaptureParam *v1;
     s32 v2;
     u32 v3;
 
     v1 = &sCapParam;
-    if (v1->mUnk_00 == 0) {
+    if (v1->mActiveFlag == 0) {
         return;
     }
-    v2 = v1->mUnk_28 >= 0;
-    SND_StopTimer(v1->mUnk_20, v1->mUnk_24, v2 ? 1 << v1->mUnk_28 : 0, 0);
+    v2 = v1->mAlarmNo >= 0;
+    SND_StopTimer(v1->mPlayChBitMask, v1->mCapBitMask, v2 ? 1 << v1->mAlarmNo : 0, 0);
     if (v2) {
         v3 = SND_GetCurrentCommandTag();
         SND_FlushCommand(1);
@@ -166,58 +166,58 @@ void func_02071464(void) {
         while (ReceiveMessage((OSMessageQueue *) data_02150778, 0, 0) != 0) {
         }
     }
-    if (v1->mUnk_24 != 0) {
-        NNS_SndUnlockCapture(v1->mUnk_24);
+    if (v1->mCapBitMask != 0) {
+        NNS_SndUnlockCapture(v1->mCapBitMask);
     }
-    if (v1->mUnk_1c != 0) {
-        NNS_SndUnlockChannel(v1->mUnk_1c);
+    if (v1->mChBitMask != 0) {
+        NNS_SndUnlockChannel(v1->mChBitMask);
     }
     if (v2) {
-        NNS_SndFreeAlarm(v1->mUnk_28);
+        NNS_SndFreeAlarm(v1->mAlarmNo);
     }
-    if (v1->mUnk_04 == 1) {
+    if (v1->mType == 1) {
         SND_SetOutputSelector(0, 0, 0, 0);
     }
-    v1->mUnk_00 = 0;
+    v1->mActiveFlag = 0;
 }
 
 void func_02071404(void) {
-    struct Unk0215078c *v1;
+    CaptureParam *v1;
     u32 v5;
 
     v1 = &sCapParam;
-    if (v1->mUnk_00 == 0) {
+    if (v1->mActiveFlag == 0) {
         return;
     }
-    SND_StopTimer(v1->mUnk_20, v1->mUnk_24, v1->mUnk_28 >= 0 ? 1 << v1->mUnk_28 : 0, 0);
+    SND_StopTimer(v1->mPlayChBitMask, v1->mCapBitMask, v1->mAlarmNo >= 0 ? 1 << v1->mAlarmNo : 0, 0);
     v5 = SND_GetCurrentCommandTag();
     SND_FlushCommand(1);
     SND_WaitForCommandProc(v5);
 }
 
 void func_02071364(void) {
-    struct Unk0215078c *v1;
+    CaptureParam *v1;
 
     v1 = &sCapParam;
-    if (v1->mUnk_00 == 0) {
+    if (v1->mActiveFlag == 0) {
         return;
     }
-    v1->mUnk_18 = 0;
+    v1->mCurBuffer = 0;
     {
         vu32 v2 = 0;
-        MIi_CpuClear32(v2, v1->mUnk_0c, v1->mUnk_14);
+        MIi_CpuClear32(v2, v1->mBufferL, v1->mBufLen);
     }
     {
         vu32 v3 = 0;
-        MIi_CpuClear32(v3, v1->mUnk_10, v1->mUnk_14);
+        MIi_CpuClear32(v3, v1->mBufferR, v1->mBufLen);
     }
-    func_0208022c(v1->mUnk_0c, v1->mUnk_14);
-    func_0208022c(v1->mUnk_10, v1->mUnk_14);
-    SND_StartTimer(v1->mUnk_20, v1->mUnk_24, v1->mUnk_28 >= 0 ? 1 << v1->mUnk_28 : 0, 0);
+    func_0208022c(v1->mBufferL, v1->mBufLen);
+    func_0208022c(v1->mBufferR, v1->mBufLen);
+    SND_StartTimer(v1->mPlayChBitMask, v1->mCapBitMask, v1->mAlarmNo >= 0 ? 1 << v1->mAlarmNo : 0, 0);
 }
 
 void func_02071254(void *v8) {
-    struct Unk0215078c *a0 = v8;
+    CaptureParam *a0 = v8;
     s32 v1;
     s32 v2;
     void *v3;
@@ -225,10 +225,10 @@ void func_02071254(void *v8) {
     struct Unk02071254Z *v6;
     s32 v7;
 
-    v1 = a0->mUnk_14 / (u32) a0->mUnk_2c;
-    v2 = v1 * a0->mUnk_18;
-    v3 = a0->mUnk_0c + v2;
-    v4 = a0->mUnk_10 + v2;
+    v1 = a0->mBufLen / (u32) a0->mInterval;
+    v2 = v1 * a0->mCurBuffer;
+    v3 = a0->mBufferL + v2;
+    v4 = a0->mBufferR + v2;
     if (sCaptureClearedWord != 0) {
         v6 = &data_021507dc[data_02150770];
         v6->mUnk_00 = a0;
@@ -245,10 +245,10 @@ void func_02071254(void *v8) {
     } else {
         DC_InvalidateRange(v3, v1);
         DC_InvalidateRange(v4, v1);
-        a0->mUnk_30(v3, v4, v1, a0->mUnk_08, a0->mUnk_34);
+        a0->mCallback(v3, v4, v1, a0->mFormat, a0->mCallbackArg);
     }
-    a0->mUnk_18 = a0->mUnk_18 + 1;
-    if (a0->mUnk_18 >= a0->mUnk_2c) {
-        a0->mUnk_18 = 0;
+    a0->mCurBuffer = a0->mCurBuffer + 1;
+    if (a0->mCurBuffer >= a0->mInterval) {
+        a0->mCurBuffer = 0;
     }
 }

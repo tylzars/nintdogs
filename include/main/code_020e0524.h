@@ -4,13 +4,7 @@
 
 struct Unk0203b934_108;
 struct Unk0207d42cB;
-struct Unk020e0cb0Z;
 struct Unk020e0e90;
-
-struct Unk020e0cb0Z {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-};
 
 struct Unk020e0e90 {
     /* 00 */ u16 mUnk_00;

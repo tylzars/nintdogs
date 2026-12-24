@@ -58,7 +58,7 @@ static inline void func_020d6654_inline2(struct Unk02006cb4 *a0) {
 
 s32 func_020d6654(void) {
     s32 v5;
-    struct Unk020c9990X *v6;
+    struct Unk020c9e1c *v6;
     u16 v7;
     MtxFx43 b12;
 

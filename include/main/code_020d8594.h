@@ -164,7 +164,7 @@ struct Unk02159e84 {
     /* 028 */ s32 mUnk_28;
     /* 02c */ void *mUnk_2c;
     /* 030 */ u8 mUnk_30[0x13c];
-    /* 16c */ u8 mUnk_16c[0x4];
+    /* 16c */ u8 mUnk_16c[0x40];
 };
 
 extern struct Unk02159e84 *data_02159e84;

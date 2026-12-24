@@ -105,12 +105,12 @@ s32 func_020ff8a0(s32 a0) {
 
 char *func_020ff880(s32 a0, s32 a1) {
     char *v1;
-    struct Unk021482b8 *v2;
+    struct Unk021482b8B *v2;
 
     v1 = 0;
     v2 = func_020ff59c(a0, a1);
     if (v2) {
-        v1 = v2->mUnk_00.mUnk_08;
+        v1 = v2->mUnk_08;
     }
     return v1;
 }
@@ -194,53 +194,53 @@ struct Unk02102d24W *func_020ff5e8(s32 a0, s32 a1, s32 a2, NNSG2dBinaryFileHeade
     return func_02102d24(a0, a1, a2);
 }
 
-struct Unk021482b8 *func_020ff59c(s32 a0, s32 a1) {
-    struct Unk021482b8 *v1;
+struct Unk021482b8B *func_020ff59c(s32 a0, s32 a1) {
+    struct Unk021482b8B *v1;
 
     v1 = data_021482b8;
-    if (v1->mUnk_00.mUnk_04 == -1) {
+    if (v1->mUnk_04 == -1) {
         goto done;
     }
     do {
-        if (v1->mUnk_00.mUnk_02 == a1 && v1->mUnk_00.mUnk_00 == a0) {
+        if (v1->mUnk_02 == a1 && v1->mUnk_00 == a0) {
             return v1;
         }
         v1++;
-    } while (v1->mUnk_00.mUnk_04 != -1);
+    } while (v1->mUnk_04 != -1);
 done:
     return 0;
 }
 
-static inline struct Unk021482b8 *func_020ff59c_inline(s32 a0, s32 a1) {
-    struct Unk021482b8 *v1;
+static inline struct Unk021482b8B *func_020ff59c_inline(s32 a0, s32 a1) {
+    struct Unk021482b8B *v1;
 
     v1 = data_021482b8;
-    if (v1->mUnk_00.mUnk_04 != -1) {
+    if (v1->mUnk_04 != -1) {
         do {
-            if (v1->mUnk_00.mUnk_02 == a1 && v1->mUnk_00.mUnk_00 == a0) {
+            if (v1->mUnk_02 == a1 && v1->mUnk_00 == a0) {
                 return v1;
             }
             v1++;
-        } while (v1->mUnk_00.mUnk_04 != -1);
+        } while (v1->mUnk_04 != -1);
     }
     return 0;
 }
 
 void func_020ff4d4(void) {
-    struct Unk021482b8 *v1;
+    struct Unk021482b8B *v1;
     s16 v2;
     struct Unk020ff4d4Y *v3;
-    struct Unk021482b8 *v5;
+    struct Unk021482b8B *v5;
 
     v1 = data_021482b8;
-    switch (v1->mUnk_00.mUnk_04) {
+    switch (v1->mUnk_04) {
         case -1:
             break;
         default:
             do {
-                v1->mUnk_00.mUnk_0c = 0;
+                v1->mUnk_0c = 0;
                 v1++;
-            } while (v1->mUnk_00.mUnk_04 != -1);
+            } while (v1->mUnk_04 != -1);
             break;
     }
     for (v2 = 0; v2 < 0xc8; v2++) {
@@ -248,23 +248,23 @@ void func_020ff4d4(void) {
         if (v3->mUnk_00 != -1) {
             v5 = func_020ff59c_inline(v3->mUnk_02, v3->mUnk_00);
             if (v5) {
-                v5->mUnk_00.mUnk_0c = v3->mUnk_03;
+                v5->mUnk_0c = v3->mUnk_03;
             }
         }
     }
 }
 
 s32 func_020ff42c(s32 a0, void *a1, u16 a2) {
-    struct Unk021482b8 *v1;
+    struct Unk021482b8B *v1;
     u16 v2;
-    struct Unk021482b8 *v3;
+    struct Unk021482b8B *v3;
 
     v3 = a1;
     v1 = data_021482b8;
     v2 = 0;
     func_020ff4d4();
-    while (v1->mUnk_00.mUnk_04 != -1 && a2 - 1 > 0) {
-        if (v1->mUnk_00.mUnk_04 == a0 && v1->mUnk_00.mUnk_0c != 0) {
+    while (v1->mUnk_04 != -1 && a2 - 1 > 0) {
+        if (v1->mUnk_04 == a0 && v1->mUnk_0c != 0) {
             *v3 = *v1;
             v3++;
             a2--;
@@ -272,7 +272,7 @@ s32 func_020ff42c(s32 a0, void *a1, u16 a2) {
         }
         v1++;
     }
-    v3->mUnk_00.mUnk_04 = -1;
+    v3->mUnk_04 = -1;
     return v2;
 }
 

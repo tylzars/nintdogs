@@ -56,7 +56,7 @@ void func_020ca618(struct Unk02159e2c *a0) {
     data_02159e2c = 0;
 }
 
-struct Unk020c9990X *func_020ca604(void *a0) {
+struct Unk020c9e1c *func_020ca604(void *a0) {
     struct Unk020ca6f4 *v1;
 
     v1 = a0;

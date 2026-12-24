@@ -130,10 +130,10 @@ void func_0211aaf8(void) {
         func_020c83b8(v2->mUnk_1c, v2->mUnk_10, 1, 0x88);
         func_020c83a0(data_0215a07c->mUnk_1c);
         v3 = data_0215a07c;
-        v4 = v3->mUnk_24->mUnk_00.mUnk_13 << 0xc;
+        v4 = v3->mUnk_24->mUnk_13 << 0xc;
         v3->mUnk_08 = v4 / 10;
         v5 = data_0215a07c;
-        v6 = v5->mUnk_24->mUnk_00.mUnk_12 << 0xc;
+        v6 = v5->mUnk_24->mUnk_12 << 0xc;
         v5->mUnk_0c = v6 / 10;
         data_0215a07c->mUnk_14 = 0;
         data_0215a07c->mUnk_10 = 0xffff;
@@ -230,11 +230,11 @@ void func_0211a864(void) {
 
 void func_0211a4d0(struct Unk0211a4d0V *a0, s32 a1, s32 a2) {
     struct Unk0215a07c *v1;
-    struct Unk021482b8 *v2;
+    struct Unk021482b8B *v2;
     s32 v3;
     struct Unk020c4238 *v4;
     MtxFx43 *v5;
-    struct Unk020c9990X *v6;
+    struct Unk020c9e1c *v6;
     s32 v7;
     struct Unk0215a07c *v8;
     struct Unk0215a07c *v9;
@@ -249,7 +249,7 @@ void func_0211a4d0(struct Unk0211a4d0V *a0, s32 a1, s32 a2) {
             v1 = data_0215a07c;
             v2 = v1->mUnk_24;
             if (v2) {
-                v3 = v2->mUnk_00.mUnk_10;
+                v3 = v2->mUnk_10;
                 switch (v3) {
                     case 2:
                     case 0xe:
@@ -340,7 +340,7 @@ void func_0211a450(s32 a0, s32 a1) {
 
     data_0215a07c->mUnk_24 = func_020ff59c(a0, (s16) a1);
     v1 = data_0215a07c;
-    v1->mUnk_10 = v1->mUnk_24->mUnk_00.mUnk_10;
+    v1->mUnk_10 = v1->mUnk_24->mUnk_10;
     v2 = data_0215a07c;
     if (v2->mUnk_18 != 0) {
         return;

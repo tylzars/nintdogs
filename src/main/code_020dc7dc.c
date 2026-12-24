@@ -765,7 +765,7 @@ struct Unk021249c8 *func_020dcbf0(void *a0, s32 a1) {
     struct Unk0203b934_108 *v1;
     s16 i;
     s16 j;
-    struct Unk021482b8 *v4;
+    struct Unk021482b8B *v4;
     s32 v5;
     s32 v6;
     u32 v2;
@@ -888,7 +888,7 @@ struct Unk021249c8 *func_020dcbf0(void *a0, s32 a1) {
                     case 12:
                         v4 = func_020ff59c(0, data_02159e7c->mUnk_18);
                         v1->mUnk_26 = 5;
-                        func_020f8928(v4->mUnk_00.mUnk_04, data_02159e7c->mUnk_18);
+                        func_020f8928(v4->mUnk_04, data_02159e7c->mUnk_18);
                         break;
                     case 4:
                     case 5:
@@ -898,7 +898,7 @@ struct Unk021249c8 *func_020dcbf0(void *a0, s32 a1) {
                         } else {
                             v4 = func_020ff59c(0, data_02159e7c->mUnk_18);
                             v1->mUnk_26 = 5;
-                            func_020f8928(v4->mUnk_00.mUnk_04, data_02159e7c->mUnk_18);
+                            func_020f8928(v4->mUnk_04, data_02159e7c->mUnk_18);
                         }
                         break;
                     case 8:

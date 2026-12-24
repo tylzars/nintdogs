@@ -62,7 +62,7 @@ s32 func_0210f094(struct Unk020b35b4 *a0) {
     return a0->mUnk_214->mUnk_04 > 0;
 }
 
-void func_0210efa4(struct Unk0210efa4X *a0) {
+void func_0210efa4(struct Unk02159e0c *a0) {
     s16 v2;
     s32 v1;
     s32 v5;
