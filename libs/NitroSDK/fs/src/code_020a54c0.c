@@ -342,7 +342,7 @@ void func_020a5a00(void) {
 }
 
 void func_020a59e4(void) {
-    func_020b8968((s32) (&data_021555f4->mUnk_144));
+    func_020b8968(&data_021555f4->mUnk_144);
 }
 
 s32 func_020a59c8(void) {
@@ -371,7 +371,7 @@ void func_020a5920(void) {
 }
 
 void func_020a5900(s32 a0) {
-    func_020bd5f0((struct Unk020bd5f0 *) (&data_021555f4->mUnk_21c), a0);
+    func_020bd5f0(&data_021555f4->mUnk_21c, a0);
 }
 
 void func_020a58e4(void) {
@@ -418,7 +418,7 @@ void func_020a561c(struct Unk020a561c *a0) {
                 func_020b970c(&a0->mUnk_88, a0);
                 break;
             case 2:
-                func_020b86d8(&a0->mUnk_100, (s32) a0);
+                func_020b86d8(&a0->mUnk_100, a0);
                 break;
             case 3:
                 func_020ba058(a0->mUnk_108, a0);

@@ -351,7 +351,7 @@ void func_020ad578(struct Unk020ad4c8 *a0) {
     b24.y = v4;
     b24.z = v3;
     VEC_CrossProduct(&b12, &b24, &b0);
-    if ((s64) b0.x * b0.x + (s64) b0.y * b0.y + (s64) b0.z * b0.z >= *(s64 *) &data_02124d24) {
+    if ((s64) b0.x * b0.x + (s64) b0.y * b0.y + (s64) b0.z * b0.z >= data_02124d24) {
         func_02006a20(&b0, &b0);
     }
     VEC_CrossProduct(&b0, &b12, &b24);

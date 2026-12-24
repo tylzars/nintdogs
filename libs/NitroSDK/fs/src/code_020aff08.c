@@ -11,7 +11,7 @@
 // non-matching: size, frame: 8 bytes smaller (0x270 vs 0x278); 57 words differ (first +0x8)
 s32 func_020aff08(struct Unk020aff08 *a0, s32 a1, void *a2, u8 *a3, s32 a4, s32 (*a5)(), s32 (*a6)(), s32 (*a7)(),
                   s32 (*a8)(), s32 (*a9)()) {
-    struct Unk020aff08Z *v1;
+    Vec3 *v1;
     s32 v2;
     s32 v3;
     u8 *v4;
@@ -21,23 +21,23 @@ s32 func_020aff08(struct Unk020aff08 *a0, s32 a1, void *a2, u8 *a3, s32 a4, s32 
     void *v8;
     s32 v9;
     s32 v10;
-    struct Unk020aff08Y *v11;
+    Vec3 *v11;
     s32 v12;
     void *v13;
     s32 v14;
     s32 v15;
     struct Unk020aff08X *v16;
     s32 v17;
-    struct Unk020aff08Z b12;
-    struct Unk020aff08Y b24;
+    Vec3 b12;
+    Vec3 b24;
     u8 b36[48];
     struct Unk020aff08X b84;
 
     v1 = &b12;
     v2 = 0;
-    v1->mUnk_00 = v2;
-    v1->mUnk_04 = v2;
-    v1->mUnk_08 = v2;
+    v1->x = v2;
+    v1->y = v2;
+    v1->z = v2;
     v3 = a0->mUnk_90;
     v4 = a2;
     v5 = a3;
@@ -62,9 +62,9 @@ s32 func_020aff08(struct Unk020aff08 *a0, s32 a1, void *a2, u8 *a3, s32 a4, s32 
                     v2 = 1;
                 }
                 if (a0->mUnk_90 == 4 || a0->mUnk_8a == 4) {
-                    b12.mUnk_00 = v7;
-                    b12.mUnk_04 = v7;
-                    b12.mUnk_08 = v7;
+                    b12.x = v7;
+                    b12.y = v7;
+                    b12.z = v7;
                 }
             }
             v6++;
@@ -76,9 +76,9 @@ s32 func_020aff08(struct Unk020aff08 *a0, s32 a1, void *a2, u8 *a3, s32 a4, s32 
     if (a0->mUnk_90 == 1 && a0->mUnk_8a != 4) {
         v11 = &b24;
         v12 = 0;
-        v11->mUnk_00 = v12;
-        v11->mUnk_04 = v12;
-        v11->mUnk_08 = v12;
+        v11->x = v12;
+        v11->y = v12;
+        v11->z = v12;
         if (a7 != 0) {
             v13 = b36;
             if (func_020b0180(a0, v4, v5, v11, v13) != 0) {
@@ -87,7 +87,7 @@ s32 func_020aff08(struct Unk020aff08 *a0, s32 a1, void *a2, u8 *a3, s32 a4, s32 
         } else {
             v14 = a0->mUnk_bc.mUnk_00.mUnk_00.mUnk_00.mUnk_04;
             if (v14 < a1) {
-                b24.mUnk_04 = b24.mUnk_04 + (a1 - v14);
+                b24.y = b24.y + (a1 - v14);
                 v12 = 1;
             }
             if (v12 != 0) {

@@ -172,7 +172,7 @@ struct Unk0209f304_108 {
     /* 000bc */ s32 mUnk_bc;
     /* 000c0 */ struct Unk0201ca60B *mUnk_c0;
     /* 000c4 */ struct Unk020f107cY mUnk_c4;
-    /* 00150 */ s32 pad_150[106];
+    /* 00150 */ s16 mUnk_150[212];
     /* 002f8 */ s32 mUnk_2f8;
     /* 002fc */ s32 mUnk_2fc;
     /* 00300 */ s32 pad_300[13];

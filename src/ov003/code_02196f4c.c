@@ -154,7 +154,7 @@ s32 func_ov003_02196f4c(struct Unk0200cf88 *a0, s32 a1, s32 a2, struct Unk0202a6
                         v = func_02028114(a0);
                         v = ((s64) (a2 + 0x168f) * v + 0x800) >> 12;
                         if (a1 < (s32) (((s64) v * v + 0x800) >> 12)) {
-                            switch (func_020a7248((struct Unk02027f7c *) a0, (s32) a3)) {
+                            switch (func_020a7248((struct Unk02027f7c *) a0, a3)) {
                                 case 0:
                                     func_0203e5e8(a0, 0x3eb);
                                     return 1;
@@ -312,7 +312,7 @@ s32 func_ov003_02196f4c(struct Unk0200cf88 *a0, s32 a1, s32 a2, struct Unk0202a6
                                         v = func_02028114(a0);
                                         v = ((s64) (a2 + 0x168f) * v + 0x800) >> 12;
                                         if (a1 < (s32) (((s64) v * v + 0x800) >> 12)) {
-                                            switch (func_020a7248((struct Unk02027f7c *) a0, (s32) a3)) {
+                                            switch (func_020a7248((struct Unk02027f7c *) a0, a3)) {
                                                 case 0:
                                                     func_0203e5e8(a0, 0x3eb);
                                                     return 1;

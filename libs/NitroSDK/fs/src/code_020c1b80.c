@@ -263,7 +263,7 @@ void func_020c20c8(void *a0) {
 
 void func_020c2028(struct Unk020b89fcY *a0) {
     s32 v1;
-    struct Unk020a7d20 b0;
+    Vec3 b0;
 
     v1 = func_020b29bc(-1);
     if (v1 == -1) {
@@ -273,9 +273,9 @@ void func_020c2028(struct Unk020b89fcY *a0) {
     if (a0->mUnk_34 == 4) {
         return;
     }
-    b0.mUnk_00 = 0x1000;
-    b0.mUnk_04 = 0x5000;
-    b0.mUnk_08 = 0x1000;
+    b0.x = 0x1000;
+    b0.y = 0x5000;
+    b0.z = 0x1000;
     func_020a7d20(&b0);
     func_020a7de0(0);
     func_020b95c4((struct Unk020b89fc *) a0);

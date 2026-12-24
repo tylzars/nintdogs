@@ -150,11 +150,11 @@ void func_020c85d0(struct Unk02159e0c *a0) {
             a0->mUnk_00 = 3;
             for (v3 = 0; v3 < a0->mUnk_36; v3++) {
                 v6 = &(&a0->mUnk_1a8)[v3];
-                v6->mUnk_08 = (s32) func_020caa6c(a0->mUnk_28, v6->mUnk_04, &(&a0->mUnk_168)[v6->mUnk_02].mUnk_0c);
+                v6->mUnk_08 = func_020caa6c(a0->mUnk_28, v6->mUnk_04, &(&a0->mUnk_168)[v6->mUnk_02].mUnk_0c);
                 if (a0->mUnk_2c != 0) {
                     a0->mUnk_2c(a0, 0, v3);
                 }
-                func_020ca4f4((struct Unk020ca4f4 *) a0->mUnk_04, (struct Unk021249c8 *) v6->mUnk_08);
+                func_020ca4f4((struct Unk020ca4f4 *) a0->mUnk_04, v6->mUnk_08);
             }
             if (a0->mUnk_2c != 0) {
                 a0->mUnk_2c(a0, 1, -1);

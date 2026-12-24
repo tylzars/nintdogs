@@ -89,7 +89,7 @@ struct Unk020c8b58C {
     /* 0 */ u16 mUnk_00;
     /* 2 */ s16 mUnk_02;
     /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
+    /* 8 */ struct Unk021249c8 *mUnk_08;
 };
 
 struct Unk021555f8B {

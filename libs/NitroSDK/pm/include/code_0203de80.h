@@ -76,7 +76,7 @@ struct Unk02094e54 {
 
 struct Unk020a72f0B {
     /* 00 */ u8 pad_00[0x1c];
-    /* 1c */ s32 mUnk_1c;
+    /* 1c */ u32 mUnk_1c : 1;
 };
 
 struct Unk020c95fcV {

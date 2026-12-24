@@ -230,11 +230,11 @@ struct Unk0202a610 {
     /* 0b0 */ struct Unk021399dc mUnk_b0;
     /* 0bc */ struct Unk021399dc mUnk_bc;
     /* 0c8 */ u8 pad_c8[0x4];
-    /* 0cc */ struct Unk0202a610 *mUnk_cc;
+    /* 0cc */ s32 mUnk_cc;
     /* 0d0 */ u8 pad_d0[0x8];
-    /* 0d8 */ struct Unk0202a610 *mUnk_d8;
+    /* 0d8 */ s32 mUnk_d8;
     /* 0dc */ u8 pad_dc[0x8];
-    /* 0e4 */ struct Unk0202a610 *mUnk_e4;
+    /* 0e4 */ s32 mUnk_e4;
     /* 0e8 */ u8 pad_e8[0x78];
     /* 160 */ u8 mUnk_160;
     /* 161 */ u8 pad_161[0xb3];

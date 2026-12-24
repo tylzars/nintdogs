@@ -21,7 +21,6 @@ struct Unk020ab454E;
 struct Unk020ab454F;
 struct Unk020ab454G;
 struct Unk020ab454Y;
-struct Unk020ab454Z;
 struct Unk020ab798;
 struct Unk020ab798B;
 struct Unk020ab7a8;
@@ -117,12 +116,6 @@ struct Unk020ab454F {
 };
 
 struct Unk020ab454Y {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-};
-
-struct Unk020ab454Z {
     /* 0 */ s32 mUnk_00;
     /* 4 */ s32 mUnk_04;
     /* 8 */ s32 mUnk_08;

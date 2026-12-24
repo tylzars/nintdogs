@@ -611,7 +611,7 @@ struct Unk0203ec80E {
     /* 94 */ struct Unk0203ec80J *mUnk_94;
 };
 
-s32 MTX_Scale43_(u8 *a0, s32 a1, s32 a2, s32 a3);
+s32 MTX_Scale43_(void *a0, s32 a1, s32 a2, s32 a3);
 extern s32 (*data_02135cc4[])();
 extern s32 data_02139a48;
 extern s16 data_02139ab4[];

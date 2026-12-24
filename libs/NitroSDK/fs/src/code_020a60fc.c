@@ -169,7 +169,7 @@ struct Unk021555f8B *func_020a6854(s32 *a0) {
     do {
         v3 = &data_021555f8->mUnk_00[v1];
         v1++;
-        *(s32 *) ((u8 *) v3 + 4) = v2;
+        v3[1] = v2;
     } while (v1 < 7);
     data_021555f8->mUnk_20 = v2;
     data_021555f8->mUnk_22 = -1;
@@ -276,7 +276,7 @@ void func_020a6610(void) {
     do {
         v9 = (struct Unk020a6610Z *) (&data_021555f8->mUnk_00[v5]);
         v5++;
-        *(s32 *) ((u8 *) v9 + 4) = v8;
+        v9[1].pad_00[0] = v8;
     } while (v5 < 7);
     data_021555f8->mUnk_20 = v8;
 }

@@ -1,14 +1,10 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_0209e17c.h"
 
 struct Unk0209ff1cX;
 struct Unk020a4f9c;
-struct Unk020a4fbcT;
-struct Unk020a4fbcU;
-struct Unk020a4fbcV;
-struct Unk020a4fbcW;
-struct Unk020a4fbcX;
 struct Unk020a4fbcY;
 
 struct Unk020a4f9c {
@@ -21,39 +17,18 @@ struct Unk020a4f9c {
     /* f0 */ s32 mUnk_f0;
 };
 
-struct Unk020a4fbcX {
-    /* 0 */ s32 pad_00[4];
-};
-
-struct Unk020a4fbcT {
-    /* 0 */ struct Unk020a4fbcX mUnk_00;
-};
-
-struct Unk020a4fbcU {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ u16 mUnk_04;
-};
-
-struct Unk020a4fbcV {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ u16 mUnk_04;
-    /* 6 */ u8 pad_06[0x2];
-};
-
-struct Unk020a4fbcW {
-    /* 00 */ struct Unk020a4fbcX mUnk_00;
-    /* 10 */ s32 pad_10[1];
-};
-
 struct Unk020a4fbcY {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ u8 pad_08[0x4];
+    /* 0c */ u16 mUnk_0c[40];
+    /* 5c */ u16 mUnk_5c;
+    /* 5e */ u8 pad_5e[0x2];
+    /* 60 */ u8 mUnk_60[1];
 };
 
-extern struct Unk020a4fbcU data_0213e5f8;
-extern struct Unk020a4fbcT data_0213e600;
+extern u16 data_0213e5f8[];
+extern struct Unk0209ff1cW data_0213e600;
 extern u8 data_0213e644[];
 extern u8 data_0213e658[];
 extern u8 data_0213e66c[];

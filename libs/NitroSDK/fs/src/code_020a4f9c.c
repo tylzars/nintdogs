@@ -19,72 +19,25 @@
 #include "main/code_02103240.h"
 #include "screen_data_unpack.h"
 
-// non-matching: size, frame: 12 bytes larger (0x198 vs 0x18c); 72 words differ (first +0x0)
 void func_020a5334(s32 a0, s32 a1) {
-    s32 v1;
-    struct Unk02085ce8 *v2;
-    s32 v3;
-    u32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    u32 v14;
-    s32 v15;
-    s32 v16;
-    s32 v17;
-    s32 v18;
-    u8 b16[8];
-    u8 b24[44];
+    struct Unk02085ce8 *v2 = data_02159eb4->mUnk_232c;
+    struct Unk020a4fbcY *v3 = func_020cd9cc(data_02159eb4->mUnk_150[a1]);
+    s32 v4 = v3->mUnk_5c;
+    u16 b24[19] = {0};
+    u16 b16[4] = {0};
 
-    v1 = *(s32 *) ((u8 *) &data_02159eb4);
-    v2 = (struct Unk02085ce8 *) (*(s32 *) ((u8 *) v1 + 0x232c));
-    v3 = (s32) func_020cd9cc(*(s16 *) ((u8 *) v1 + (a1 << 1) + 0x150));
-    v4 = *(u16 *) ((u8 *) v3 + 0x5c);
-    v5 = (s32) b24;
-    for (v6 = 4; v6 != 0; v6--) {
-        *(u16 *) ((u8 *) v5) = 0;
-        v7 = v5 + 2;
-        *(u16 *) ((u8 *) v7) = 0;
-        v8 = v7 + 2;
-        *(u16 *) ((u8 *) v8) = 0;
-        v9 = v8 + 2;
-        *(u16 *) ((u8 *) v9) = 0;
-        v5 = v9 + 2;
-    }
-    *(u16 *) ((u8 *) v5) = 0;
-    v10 = v5 + 2;
-    *(u16 *) ((u8 *) v10) = 0;
-    v11 = v10 + 2;
-    *(u16 *) ((u8 *) v11) = 0;
-    v12 = (s32) b16;
-    *(u16 *) ((u8 *) v12) = 0;
-    *(u16 *) ((u8 *) v12 + 2) = 0;
-    *(u16 *) ((u8 *) v12 + 4) = 0;
-    *(u16 *) ((u8 *) v12 + 6) = 0;
     func_020f1d00(0, a0 + 0xc);
-    func_020f1758(0, v2, (s32) a0 + 0xc, a0, 0, 2, v3 + 0xc);
-    *(u16 *) ((u8 *) b16) = 0x78;
-    v13 = v4 >> 0x1f;
-    v14 = v13 + ((s32) ((s64) v4 * 0x66666667 >> 32) >> 2);
-    v15 = (v14 >> 0x1f) + ((s32) ((s64) v14 * 0x66666667 >> 32) >> 2);
-    *(u16 *) ((u8 *) b16 + 2) = v14 - 0xa * v15 + 0x30;
-    v16 = v13 + ((s32) ((s64) v4 * 0x66666667 >> 32) >> 2);
-    *(u16 *) ((u8 *) b16 + 4) = v4 - 0xa * v16 + 0x30;
-    *(u16 *) ((u8 *) b16 + 6) = 0;
-    v17 = (s32) b16;
-    v18 = (s32) a0 + 0xc;
-    func_020f15d0(0, v2, v18, v18, 7, -8, 2, v17);
-    func_02099d3c((u8 *) (v3 + 0x60), (u16 *) b24);
-    func_020f1758(0, v2, (s32) a0 + 0xc, a0 + 6, 0, -2, (s32) b24);
+    func_020f1758(0, v2, a0 + 0xc, a0, 0, 2, (s32) v3->mUnk_0c);
+    b16[0] = 0x78;
+    b16[1] = v4 / 10 % 10 + 0x30;
+    b16[2] = v4 % 10 + 0x30;
+    b16[3] = 0;
+    func_020f15d0(0, v2, a0 + 0xc, a0 + 0xc, 7, -8, 2, (s32) b16);
+    func_02099d3c(v3->mUnk_60, b24);
+    func_020f1758(0, v2, a0 + 0xc, a0 + 6, 0, -2, (s32) b24);
 }
 
-// non-matching: regs, order: 34 words differ (first +0x170)
+// non-matching: regs: 24 words differ (first +0x170)
 void func_020a4fbc(struct Unk0209ff1cX *a0) {
     s32 *v1;
     NNSG2dBinaryFileHeader *v2;
@@ -98,22 +51,21 @@ void func_020a4fbc(struct Unk0209ff1cX *a0) {
     s32 *v10;
     struct Unk020a4fbcY *v11;
     s32 v12;
-    struct Unk020a4fbcW *v13;
     s32 v14;
     s32 v15;
     s32 v16;
+    s16 v22;
     s32 v17;
     s32 v18;
     s32 v19;
     s32 v20;
     s32 v21;
-    s16 v22;
     s32 v23;
     s32 v24;
     s32 v25;
     s32 v26;
-    struct Unk020a4fbcV b24;
-    struct Unk020a4fbcW b32;
+    u16 b24[4];
+    struct Unk0209ff1cW b32;
 
     v1 = &a0->mUnk_1d18;
     func_020ff1b4(0x43);
@@ -149,19 +101,17 @@ void func_020a4fbc(struct Unk0209ff1cX *a0) {
         }
         v9++;
     } while (v9 < 0x32);
-    v13 = &b32;
     if (data_02159eb4->mUnk_bc != 0x14) {
         *v1 = 0;
     }
-    v14 = data_0213e5f8.mUnk_00;
-    v15 = data_0213e5f8.mUnk_02;
-    v16 = data_0213e5f8.mUnk_04;
-    v13->mUnk_00 = data_0213e600.mUnk_00;
-    b24.mUnk_00 = v14;
-    b24.mUnk_02 = v15;
-    b24.mUnk_04 = v16;
-    func_0209ff1c(a0, (s32(*)()) func_020a5334, (struct Unk0209ff1cW *) v13, (u16 *) (&b24), 3, 6, 0x28, a0->mUnk_68,
-                  *v1);
+    v14 = data_0213e5f8[0];
+    v15 = data_0213e5f8[1];
+    v16 = data_0213e5f8[2];
+    b32 = data_0213e600;
+    b24[0] = v14;
+    b24[1] = v15;
+    b24[2] = v16;
+    func_0209ff1c(a0, (s32(*)()) func_020a5334, &b32, b24, 3, 6, 0x28, a0->mUnk_68, *v1);
     v17 = 0;
     a0->mUnk_74 = -0x80;
     v18 = 0;

@@ -348,7 +348,7 @@ void func_020ab454(struct Unk020ab418 *a0) {
     struct Unk020ab454D *v1;
     s32 v2;
     s16 v3;
-    struct Unk020ab454Z *v4;
+    Vec3 *v4;
     s32 v5;
     s32 *v6;
     s32 *v7;
@@ -368,18 +368,18 @@ void func_020ab454(struct Unk020ab418 *a0) {
     s32 v21;
     s32 v22;
     s32 v23;
-    struct Unk020ab454Z b4;
+    Vec3 b4;
     struct Unk020ab454Y b16;
 
     v1 = a0->mUnk_214;
     v2 = 0;
     v3 = 0;
     v4 = &b4;
-    v4->mUnk_00 = 0;
+    v4->x = 0;
     v5 = 0;
     v6 = &a0->mUnk_16c;
-    v4->mUnk_04 = v5;
-    v4->mUnk_08 = v5;
+    v4->y = v5;
+    v4->z = v5;
     v7 = &a0->mUnk_bc;
     do {
         v8 = func_01ffdb08(v3);
@@ -401,7 +401,7 @@ void func_020ab454(struct Unk020ab418 *a0) {
         v3++;
     } while (v3 < 3);
     if (v2 != 0) {
-        b4.mUnk_04 = 0;
+        b4.y = 0;
         func_020ab798((struct Unk020ab798 *) a0, (struct Unk020ab798B *) (&b4));
     }
     v12 = &b16;

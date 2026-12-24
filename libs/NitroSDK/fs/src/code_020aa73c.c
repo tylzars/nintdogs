@@ -56,13 +56,13 @@ void func_020aaee8(s32 a0, struct Unk020aaee8Z *a1) {
     s32 v15;
     s32 v16;
     s32 v17;
-    struct Unk020285d8B *v18;
+    Vec3 *v18;
     s32 v19;
     s32 v20;
     s32 v21;
     s32 v22;
     s32 v23;
-    struct Unk020285d8B b0;
+    Vec3 b0;
     struct Unk020aaee8U b12;
     struct Unk020aaee8S b24;
     struct Unk020aaee8_108 b36;
@@ -116,7 +116,7 @@ void func_020aaee8(s32 a0, struct Unk020aaee8Z *a1) {
     v17 = b168.mUnk_0c;
     func_020a8ac8((struct Unk021249c8 *) v1, v5, &b0);
     v18 = &b0;
-    func_01ff832c(0xfffff666, (Vec3 *) &b12, (Vec3 *) v18, (Vec3 *) v18);
+    func_01ff832c(0xfffff666, (Vec3 *) &b12, v18, v18);
     b36.mUnk_00 = b12.mUnk_00;
     v19 = -b36.mUnk_00.mUnk_04;
     b36.mUnk_00.mUnk_00 = -b36.mUnk_00.mUnk_00;
@@ -139,9 +139,9 @@ void func_020aaee8(s32 a0, struct Unk020aaee8Z *a1) {
     a1->mUnk_20 = b36.mUnk_00.mUnk_08;
     MTX_Scale43_(b60, v9, v9, v9);
     func_01ff810c(b60, a1, a1);
-    v22 = b0.mUnk_08;
-    v23 = b0.mUnk_04;
-    a1->mUnk_24 = b0.mUnk_00;
+    v22 = b0.z;
+    v23 = b0.y;
+    a1->mUnk_24 = b0.x;
     a1->mUnk_28 = v23;
     a1->mUnk_2c = v22;
 }
@@ -156,14 +156,14 @@ void func_020aadf8(s32 a0, struct Unk020aadf8Z *a1) {
     s32 v6;
     u8 b0[48];
     struct Unk020aadf8Y b48;
-    u8 b60[12];
+    Vec3 b60;
 
     v1 = (s32) data_027c0b64->mUnk_214;
     func_020bd064((void *) v1, 0, &b48);
-    func_020bd064((void *) v1, 1, b60);
+    func_020bd064((void *) v1, 1, &b60);
     v2 = func_02067ca0(0x1000, 0x1000);
     v3 = (s32) (((s64) v2 * 0xb33 + 0x800) >> 12);
-    v4 = VEC_Distance((Vec3 *) b60, (Vec3 *) (&b48));
+    v4 = VEC_Distance(&b60, (Vec3 *) (&b48));
     MTX_Scale43_(b0, v3, v3, (s32) (((s64) v4 * v2 + 0x800) >> 12));
     MI_Copy48B((void *) (v1 + 0x20), a1);
     func_01ff810c(b0, a1, a1);
@@ -184,14 +184,14 @@ void func_020aad04(s32 a0, struct Unk020aad04Z *a1) {
     s32 v6;
     u8 b0[48];
     struct Unk020aad04Y b48;
-    u8 b60[12];
+    Vec3 b60;
 
     v1 = (s32) data_027c0b64->mUnk_214;
     func_020bd064((void *) v1, 1, &b48);
-    func_020bd064((void *) v1, 2, b60);
+    func_020bd064((void *) v1, 2, &b60);
     v2 = func_02067ca0(0x1000, 0x1000);
     v3 = (s32) (((s64) v2 * 0xb33 + 0x800) >> 12);
-    v4 = VEC_Distance((Vec3 *) b60, (Vec3 *) (&b48));
+    v4 = VEC_Distance(&b60, (Vec3 *) (&b48));
     MTX_Scale43_(b0, v3, v3, (s32) (((s64) v4 * v2 + 0x800) >> 12));
     MI_Copy48B((void *) (v1 + 0x50), a1);
     func_01ff810c(b0, a1, a1);
@@ -212,14 +212,14 @@ void func_020aac10(s32 a0, struct Unk020aac10Z *a1) {
     s32 v6;
     u8 b0[48];
     struct Unk020aac10Y b48;
-    u8 b60[12];
+    Vec3 b60;
 
     v1 = (s32) data_027c0b64->mUnk_214;
     func_020bd064((void *) v1, 2, &b48);
-    func_020bd064((void *) v1, 3, b60);
+    func_020bd064((void *) v1, 3, &b60);
     v2 = func_02067ca0(0x1000, 0x1000);
     v3 = (s32) (((s64) v2 * 0xb33 + 0x800) >> 12);
-    v4 = VEC_Distance((Vec3 *) b60, (Vec3 *) (&b48));
+    v4 = VEC_Distance(&b60, (Vec3 *) (&b48));
     MTX_Scale43_(b0, v3, v3, (s32) (((s64) v4 * v2 + 0x800) >> 12));
     MI_Copy48B((void *) (v1 + 0x80), a1);
     func_01ff810c(b0, a1, a1);
@@ -263,7 +263,7 @@ void func_020aaa7c(void) {}
 void func_020aa940(struct Unk020aa940X *a0) {
     s32 v1;
     struct Unk020bd080 *v2;
-    u8 b0[12];
+    Vec3 b0;
 
     v1 = a0->mUnk_90;
     switch (v1) {
@@ -274,8 +274,8 @@ void func_020aa940(struct Unk020aa940X *a0) {
             v2 = a0->mUnk_214;
             func_020a7470((struct Unk020a7470 *) a0);
             a0->mUnk_20 = a0->mUnk_20 | 0x10;
-            func_020a80bc(a0, b0, 0x8000);
-            func_020bd080(v2, (struct Unk020bd080B *) b0);
+            func_020a80bc(a0, &b0, 0x8000);
+            func_020bd080(v2, (struct Unk020bd080B *) &b0);
             v2->mUnk_1c = 0;
             return;
         case 3:
@@ -313,8 +313,8 @@ void func_020aa73c(struct Unk021249c8 *a0, u8 *a1, u8 *a2) {
     s16 v2;
     struct Unk020bcfb0 *v3;
     struct Unk020bcfb0 *v4;
-    u8 b0[12];
-    u8 b12[12];
+    Vec3 b0;
+    Vec3 b12;
 
     v1 = (struct Unk020bcfb0 *) a0->mUnk_214;
     for (v2 = 0; v2 < 4; v2++) {
@@ -336,15 +336,15 @@ void func_020aa73c(struct Unk021249c8 *a0, u8 *a1, u8 *a2) {
     if (func_020bcbb4(v1, data_0213e9f8, data_0213e9f0) != 0) {
         v3 = (struct Unk020bcfb0 *) a0->mUnk_214;
         if (a0->mUnk_8c.mUnk_04 == 1) {
-            func_020bd030(v3, 2, b0);
-            func_0208b948(&a0->mUnk_190, 0, VEC_Mag((Vec3 *) b0));
+            func_020bd030(v3, 2, &b0);
+            func_0208b948(&a0->mUnk_190, 0, VEC_Mag(&b0));
         }
     }
     if (func_020bcaf0(v1, data_0213e9f8, func_020b1d6c(a0->mUnk_8c.mUnk_14, 0x1000)) != 0) {
         v4 = (struct Unk020bcfb0 *) a0->mUnk_214;
         if (a0->mUnk_8c.mUnk_04 == 1) {
-            func_020bd030(v4, 2, b12);
-            func_0208b948(&a0->mUnk_190, 1, VEC_Mag((Vec3 *) b12));
+            func_020bd030(v4, 2, &b12);
+            func_0208b948(&a0->mUnk_190, 1, VEC_Mag(&b12));
         }
     }
     func_020bcdf0(v1, 0);
@@ -412,7 +412,7 @@ void func_020ab154(s32 a0, MtxFx43 *a1) {
         a1->mRows[2].x = b12[0].x;
         a1->mRows[2].y = b12[0].y;
         a1->mRows[2].z = b12[0].z;
-        MTX_Scale43_((u8 *) &b36, v5, v5, v5);
+        MTX_Scale43_(&b36, v5, v5, v5);
         func_01ff810c(&b36, a1, a1);
         v8 = b0.z;
         v9 = b0.y;
@@ -424,12 +424,12 @@ void func_020ab154(s32 a0, MtxFx43 *a1) {
         func_020bd064(v3, 0, &b84);
         func_020bd064(v3, 1, &b96);
         VEC_Subtract(&b96, &b84, &b108);
-        if ((s64) b108.x * b108.x + (s64) b108.y * b108.y + (s64) b108.z * b108.z >= *(s64 *) &data_02124d24) {
+        if ((s64) b108.x * b108.x + (s64) b108.y * b108.y + (s64) b108.z * b108.z >= data_02124d24) {
             func_02006a20(&b108, &b108);
         }
         func_01ff832c(-0x666, &b108, &b84, &b120);
         MI_Copy48B((u8 *) v3 + 0x20, a1);
-        MTX_Scale43_((u8 *) &b132, v5, v5, v5);
+        MTX_Scale43_(&b132, v5, v5, v5);
         func_01ff810c(&b132, a1, a1);
         v8 = b120.z;
         v9 = b120.y;
