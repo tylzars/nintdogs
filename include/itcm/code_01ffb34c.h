@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "main/code_020399e8.h"
+#include "main/code_0203b934.h"
 
 struct Unk020c93d4;
 struct Unk020c95fcV;
@@ -242,5 +243,4 @@ extern s16 data_02139aa8[];
 extern s16 data_02139a5c[];
 
 void func_0203b474(void *a0);
-void func_0203b934(void *a0);
 void func_01ffb34c(void *a0);

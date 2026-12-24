@@ -310,9 +310,9 @@ s32 func_02028714(void *a0, s32 a1, s32 a2) {
             }
         }
         if (data_02159e7c->mUnk_00 != 0xc) {
-            v1->mUnk_142 = v1->mUnk_140;
+            v1->mUnk_140[1] = v1->mUnk_140[0];
             v1->mUnk_146 = v1->mUnk_144;
-            v1->mUnk_140 = v1->mUnk_13e;
+            v1->mUnk_140[0] = v1->mUnk_13e;
             if (data_02159e7c->mUnk_00 == 3) {
                 v1->mUnk_144 = 0x14;
             } else {
