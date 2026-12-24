@@ -4,6 +4,9 @@
 #include "code_02004f00.h"
 #include "code_02005a68.h"
 #include "code_02006724.h"
+#include "code_0200412c.h"
+#include "code_0206b9f4.h"
+#include "vram_transfer_queue.h"
 #include "code_020073e4.h"
 #include "code_0200c0d8.h"
 #include "code_0200cb28.h"
@@ -125,6 +128,36 @@ void func_ov007_0215d790(void) {
     func_020058f0();
 }
 
+static inline struct Unk02006cb4 *func_ov007_0215d6e8_inline(void) {
+    return data_ov007_0215e8cc ? data_ov007_0215e8cc->mUnk_04 : 0;
+}
+
+void func_ov007_0215d6e8(void) {
+    struct Unk02006cb4 *v1;
+    u32 v2;
+    volatile u32 b0;
+
+    func_ov007_0215d790();
+    func_02003de8(0x1e);
+    for (;;) {
+        func_0200412c();
+        func_020ca618((struct Unk02159e2c *) data_ov007_0215e8cc->mUnk_00);
+        func_ov007_0215d11c();
+        func_ov007_0215da98();
+        func_02003fa4();
+        v2 = func_ov007_0215d6e8_inline()->mUnk_00 << 3;
+        GXS_LoadOAM(func_ov007_0215d6e8_inline()->mUnk_04, 0, v2);
+        v1 = data_ov007_0215e8cc->mUnk_04;
+        v1->mUnk_02 = 0;
+        b0 = 0xc0;
+        func_0206cbf8(b0, v1->mUnk_04, v1->mUnk_00 << 3);
+        func_02005fd4();
+        func_02005f74();
+        NNS_GfdDoVramTransfer();
+        func_02003eec();
+    }
+}
+
 struct Unk02006cb4 *func_ov007_0215d6cc(void) {
     struct Unkov007_0215e8ccB *v1;
 
@@ -157,6 +190,29 @@ void func_ov007_0215d5f8(struct Unk0207d42cB **a0) {
         return;
     }
     MIi_CpuCopy16(func_020c79a0(a0, data_ov007_0215e688), (void *) data_ov007_0215e8d0, 0x74f8);
+}
+
+void func_ov007_0215d548(s32 a0) {
+    data_ov007_0215e8bc = a0;
+    switch (a0) {
+        case 0:
+            func_ov007_0215bd24();
+            break;
+        case 1:
+            func_ov007_0215bda0();
+            break;
+        case 2:
+            func_ov007_0215ce38();
+            break;
+        case 3:
+            func_ov007_0215cf78(0);
+            func_ov007_0215cf5c(data_ov007_0215e8d0, 0x74f8);
+            data_ov007_0215e8c0 = 0;
+            break;
+        case 4:
+            func_ov007_0215ce38();
+            break;
+    }
 }
 
 // non-matching: size: 4 bytes smaller (0x1dc vs 0x1e0); 27 words differ (first +0x1c)
@@ -255,6 +311,53 @@ void func_ov007_0215d264(void) {
     func_020d0c6c(0, 0, 0, 1);
     data_ov007_0215e8b8 = data_ov007_0215e8b8 + 1;
     func_ov007_0215d548(0);
+}
+
+static inline s32 func_ov007_0215d11c_inline(void) {
+    if (func_ov007_0215cce0() == 5 && func_ov007_0215bab4() == 0x14) {
+        return 1;
+    }
+    return 0;
+}
+
+// non-matching: size: 4 bytes smaller (0x144 vs 0x148); moveq and beq at +0xac vs bne and b
+void func_ov007_0215d11c(void) {
+    switch (data_ov007_0215e8bc) {
+        case 0:
+            if (func_ov007_0215cda8() != 0 && func_020d08b8() != 0) {
+                func_020d2c38();
+                func_ov007_0215d548(1);
+            }
+            break;
+        case 1:
+            if (func_ov007_0215cdcc() != 0) {
+                func_ov007_0215d548(3);
+            }
+            break;
+        case 3:
+            func_ov007_0215d368();
+            break;
+        case 4:
+            func_ov007_0215d264();
+            break;
+        case 2:
+            if (func_ov007_0215cce0() == 1) {
+                func_ov007_0215d548(0);
+            } else {
+                if (func_ov007_0215d11c_inline() != 0) {
+                    func_ov007_0215ce38();
+                }
+            }
+            break;
+    }
+    if (data_ov007_0215e8c4 != 0) {
+        func_ov007_0215c0c0(3);
+    }
+    if ((u16) (data_0214d5fc.mUnk_02 & 0x200) != 0 && (u16) (data_0214d5fc.mUnk_00 & 8) != 0) {
+        data_ov007_0215e8c4 = data_ov007_0215e8c4 == 0;
+    }
+    func_ov007_0215ccb0();
+    func_ov007_0215cdf0();
 }
 
 void func_ov007_0215d0ec(void) {

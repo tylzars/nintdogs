@@ -293,11 +293,11 @@ s32 func_020bf97c(s32 a0) {
     return 0;
 }
 
-void *func_020bf960(u32 a0, s32 a1) {
+void *func_020bf960(u32 a0) {
     return a0 < 0x17 ? data_02140a34[a0] : data_02140b38;
 }
 
-void *func_020bf910(u32 a0, s32 a1) {
+void *func_020bf910(u32 a0) {
     if (a0 < 0x29) {
         return data_02140a90[a0];
     }

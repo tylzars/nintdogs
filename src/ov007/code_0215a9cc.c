@@ -1,5 +1,8 @@
 #include "ov007/code_0215a9cc.h"
+#include "code_02063de0.h"
 #include "code_02063fc0.h"
+#include "code_020645f0.h"
+#include "code_02064698.h"
 #include "code_0206b374.h"
 #include "code_020bd3bc.h"
 #include "code_020bde30.h"
@@ -201,7 +204,75 @@ void func_ov007_0215b0f4(struct Unk020bfbe8 *a0) {
         return;
     }
     data_ov007_0215e7e0->mUnk_58 = 0x384;
-    func_020c01fc(func_ov007_0215ae5c, b0);
+    func_020c01fc((s32(*)()) func_ov007_0215ae5c, b0);
+}
+
+void func_ov007_0215ae5c(struct Unk020be218 *a0) {
+    u16 b12;
+    s32 v1;
+
+    if (func_020c0178(a0) == 0) {
+        return;
+    }
+    switch (a0->mUnk_08) {
+        case 0:
+            switch (data_ov007_0215e7e0->mUnk_2c) {
+                case 1:
+                    if (data_ov007_0215e7e0->mUnk_38 == 0) {
+                        data_ov007_0215e7e0->mUnk_38 = 1;
+                    }
+                    break;
+                case 2:
+                    b12 = SetPortCallback(5, (WirelessMessageCallback) func_ov007_0215a2dc, 0);
+                    if (b12 != 0) {
+                        return;
+                    }
+                    func_020bfd2c(func_ov007_0215a480, data_ov007_0215e7e0->mUnk_10, (u16) data_ov007_0215e7e0->mUnk_0c,
+                                  data_ov007_0215e7e0->mUnk_08, (u16) data_ov007_0215e7e0->mUnk_04, 0, &b12);
+                    break;
+                case 3:
+                    if (data_ov007_0215e7e0->mUnk_38 == 0) {
+                        data_ov007_0215e7e0->mUnk_38 = 1;
+                    }
+                    break;
+            }
+            break;
+        case 2:
+            break;
+        case 7:
+            if (data_ov007_0215e7e0->mUnk_1c != 0 && data_ov007_0215e7e0->mUnk_1c(a0) == 0) {
+                v1 = func_02064698(0, a0->mUnk_10);
+                if (v1 == 2) {
+                    return;
+                }
+                if (data_ov007_0215e7e0->mUnk_34 == 1) {
+                    return;
+                }
+                data_ov007_0215e7e0->mUnk_34 = 1;
+                data_ov007_0215e7e0->mUnk_30 = v1;
+                data_ov007_0215e7e0->mUnk_32 = 0xd;
+                return;
+            }
+            if (data_ov007_0215e7e0->mUnk_18 != 0) {
+                data_ov007_0215e7e0->mUnk_18(a0);
+            }
+            func_020c07c8(a0->mUnk_10);
+            break;
+        case 9:
+            if (data_ov007_0215e7e0->mUnk_48 == 0) {
+                return;
+            }
+            if (func_020c07ec() != 0) {
+                return;
+            }
+            if (data_ov007_0215e7e0->mUnk_34 == 1) {
+                return;
+            }
+            data_ov007_0215e7e0->mUnk_34 = 1;
+            data_ov007_0215e7e0->mUnk_30 = 0x14;
+            data_ov007_0215e7e0->mUnk_32 = 8;
+            break;
+    }
 }
 
 // non-matching: size: 32 bytes larger (0x4b0 vs 0x490); 125 words differ (first +0x20)

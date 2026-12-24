@@ -79,7 +79,7 @@ void func_ov007_0215b960(s32 (*a0)());
 void func_ov007_0215b974(void *a0, u32 a1);
 void func_ov007_0215ba14(void *a0, u32 a1);
 s32 func_ov007_0215bab4(void);
-struct Unkov007_0215e7e0 *func_ov007_0215bac8(void);
+s32 func_ov007_0215bac8(void);
 s32 func_ov007_0215badc(void);
 s32 func_ov007_0215bb3c(void);
 s32 func_ov007_0215bb48(void);

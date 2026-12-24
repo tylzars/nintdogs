@@ -85,7 +85,7 @@ struct Unkov007_0215e7e0 {
     /* 2c */ s32 mUnk_2c;
     /* 30 */ u16 mUnk_30;
     /* 32 */ u16 mUnk_32;
-    /* 34 */ struct Unkov007_0215e7e0 *mUnk_34;
+    /* 34 */ s32 mUnk_34;
     /* 38 */ s16 mUnk_38;
     /* 3a */ u8 pad_3a[0x2];
     /* 3c */ s32 mUnk_3c;
@@ -102,10 +102,20 @@ struct Unkov007_0215e7e0 {
     /* 58 */ s16 mUnk_58;
 };
 
+extern char *data_ov007_0215e410[];
+extern u8 data_ov007_0215e428[];
+extern u8 data_ov007_0215e43c[];
+extern u8 data_ov007_0215e44c[];
+extern u8 data_ov007_0215e460[];
+extern u8 data_ov007_0215e464[];
+extern u8 data_ov007_0215e474[];
+extern u8 data_ov007_0215e480[];
+extern u8 data_ov007_0215e49c[];
+extern u8 data_ov007_0215e4b8[];
 extern struct Unkov007_0215e7e0 *data_ov007_0215e7e0;
 extern struct Unkov007_0215a7d8Y data_ov007_0215e7e4;
 
-s32 func_ov007_0215a0a0();
+u8 func_ov007_0215a0a0(u8 a0);
 void func_ov007_0215a2dc(struct Unkov007_0215a2dc *a0);
 void func_ov007_0215a43c(s32 a0);
 void func_ov007_0215a480(struct Unk020bd8fc *a0);

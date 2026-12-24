@@ -1,5 +1,8 @@
 #include "ov007/code_0215a0a0_ov007.h"
+#include "code_02005a68.h"
 #include "code_02063de0.h"
+#include "code_02064280.h"
+#include "code_02064584.h"
 #include "code_020645f0.h"
 #include "code_020bd3bc.h"
 #include "code_020bf6c4.h"
@@ -314,4 +317,45 @@ void func_ov007_0215a2dc(struct Unkov007_0215a2dc *a0) {
             }
             break;
     }
+}
+
+static inline s32 func_ov007_0215a0a0_inline(void) {
+    if (data_ov007_0215e7e0->mUnk_28 == 2) {
+        if (func_020c07ec() != 0) {
+            return 1;
+        }
+    } else if (data_ov007_0215e7e0->mUnk_28 == 3) {
+        return 1;
+    }
+    return 0;
+}
+
+u8 func_ov007_0215a0a0(u8 a0) {
+    u16 b8[0x7b8 / 2];
+
+    if (data_ov007_0215e7e0 == 0) {
+        return a0;
+    }
+    if (func_02064584((u8 *) b8) == 0) {
+        func_02005e68(0, a0, data_ov007_0215e428, b8[0], func_020bf960(b8[0]));
+        func_02005e68(1, a0 + 1, data_ov007_0215e43c, b8[1], func_020bf910(b8[1]));
+        a0 += 2;
+    } else {
+        func_02005e68(0, a0, data_ov007_0215e44c);
+        a0 += 1;
+    }
+    func_02005e68(0, a0, data_ov007_0215e460, func_020bf8cc());
+    func_02005e68(0, a0 + 2, data_ov007_0215e464, data_ov007_0215e410[data_ov007_0215e7e0->mUnk_28],
+                  data_ov007_0215e410[data_ov007_0215e7e0->mUnk_2c]);
+    func_02005e68(1, a0 + 3, data_ov007_0215e474, func_ov007_0215a0a0_inline());
+    func_02005e68(1, a0 + 4, data_ov007_0215e480, func_020c07fc(), data_ov007_0215e7e0->mUnk_44, GetLinkLevel());
+    func_02005e68(1, a0 + 5, data_ov007_0215e49c, data_ov007_0215e7e0->mUnk_34, data_ov007_0215e7e0->mUnk_30,
+                  data_ov007_0215e7e0->mUnk_32);
+    a0 += 6;
+    if (data_ov007_0215e7e0->mUnk_48 == 1 && data_ov007_0215e7e0->mUnk_28 == 2) {
+        func_02005e68(1, a0, data_ov007_0215e4b8, data_ov007_0215e7e0->mUnk_4c, data_ov007_0215e7e0->mUnk_56,
+                      data_ov007_0215e7e0->mUnk_54);
+        a0 += 1;
+    }
+    return a0;
 }

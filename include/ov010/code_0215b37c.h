@@ -68,7 +68,7 @@ struct Unkov010_0215b7a4Y {
     /* 6754 */ struct Unkov010_0215b7a4Z mUnk_6754;
 };
 
-s32 func_ov010_0215b37c(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4);
+void func_ov010_0215b37c(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4);
 void func_ov010_0215b598(void);
 struct Unkov010_0215b7a4Y *func_ov010_0215b7a4(s32 *a0);
 void func_ov010_0215ba60(void);

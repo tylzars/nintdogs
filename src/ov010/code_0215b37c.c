@@ -157,3 +157,74 @@ void func_ov010_0215b598(void) {
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
     func_020058f0();
 }
+
+static inline void func_ov010_0215b37c_inline(s32 a0, s32 a1) {
+    u32 *v1;
+    s32 v2;
+
+    v1 = (u32 *) data_ov010_0215ba80->mUnk_18 + (((a1 >> 3) << 8) + ((a0 >> 3) << 3) + (a1 & 7));
+    v2 = (a0 & 7) << 2;
+    *v1 = (*v1 & ~(0xf << v2)) | (data_ov010_0215ba80->mUnk_14 << v2);
+}
+
+// non-matching: size: 16 bytes larger (0x22c vs 0x21c); bic at +0xd8 vs asr and lsl; 73 words differ
+void func_ov010_0215b37c(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
+    s32 v1;
+    s32 v2;
+    s32 v3;
+    s32 v4;
+    s32 v5;
+    s32 v6;
+    s32 v7;
+    s32 v8;
+    s32 i;
+    s32 j;
+
+    v1 = data_ov010_0215ba80->mUnk_10;
+    v2 = data_ov010_0215ba80->mUnk_08;
+    v3 = data_ov010_0215ba80->mUnk_0c;
+    v4 = v2 + v1;
+    v2 = v2 + v3;
+    v5 = a0 - (v2 >> 1);
+    v6 = a0 + (v2 >> 1);
+    v7 = a1 - (v4 >> 1);
+    v8 = a1 + (v4 >> 1);
+    if ((v1 & 1) == 0 && v6 > v5) {
+        v6--;
+    } else if (v6 < v5) {
+        v5 = a0;
+        v6 = a0;
+    }
+    if ((v3 & 1) == 0 && v7 < v8) {
+        v8--;
+    } else if (v7 > v8) {
+        v8 = a1;
+        v7 = a1;
+    }
+    if (v5 < 0) {
+        v5 = 0;
+    }
+    if (v6 > 0xff) {
+        v6 = 0xff;
+    }
+    if (v7 < 0) {
+        v7 = 0;
+    }
+    if (v8 > 0xbf) {
+        v8 = 0xbf;
+    }
+    if (a2 != 0) {
+        for (i = v5; i <= v6; i++) {
+            for (j = v7; j <= v8; j++) {
+                func_ov010_0215b37c_inline(i, j);
+            }
+        }
+    } else {
+        for (i = v5; i <= v6; i++) {
+            func_ov010_0215b37c_inline(i, a4 != 0 ? v7 : v8);
+        }
+        for (j = v7; j <= v8; j++) {
+            func_ov010_0215b37c_inline(a3 != 0 ? v5 : v6, j);
+        }
+    }
+}

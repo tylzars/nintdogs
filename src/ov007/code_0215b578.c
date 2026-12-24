@@ -281,7 +281,7 @@ s32 func_ov007_0215badc(void) {
     return 0;
 }
 
-struct Unkov007_0215e7e0 *func_ov007_0215bac8(void) {
+s32 func_ov007_0215bac8(void) {
     return data_ov007_0215e7e0->mUnk_34;
 }
 
