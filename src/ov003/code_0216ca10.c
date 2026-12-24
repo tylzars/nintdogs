@@ -375,7 +375,6 @@ void func_ov003_0216cae0(struct Unk02025bfc *a0) {
     a0->mUnk_948 = a0->mUnk_948 | 0x10;
 }
 
-// non-matching: order: 23 words differ (first +0x38)
 void func_ov003_0216ca10(struct Unk02026b58 *a0) {
     struct Unkov003_0216c940X *v1;
     s32 v2;
@@ -385,18 +384,18 @@ void func_ov003_0216ca10(struct Unk02026b58 *a0) {
     func_0203b458(a0);
     func_02025ad0((struct Unk02025bfc *) a0);
     v1 = (struct Unkov003_0216c940X *) func_020361ac((struct Unk02027f7c *) a0);
-    if (!v1 || v1->mUnk_96 != 0) {
+    if (v1 && v1->mUnk_96 == 0) {
+        v2 = v1->mUnk_94;
+        func_02028174((struct Unkov003_02187774 *) a0);
+        a0->mUnk_9e8->mUnk_70 = v2;
+        if (func_02027f68(a0, 3) <= 0x7d0) {
+            return;
+        }
+        func_02027f30((struct Unk02027aac *) a0, 3, 0x7d0);
+    } else {
         if (func_02027f68(a0, 4) <= 0x3e8) {
             return;
         }
         func_02027f30((struct Unk02027aac *) a0, 4, 0x3e8);
-        return;
     }
-    v2 = v1->mUnk_94;
-    func_02028174((struct Unkov003_02187774 *) a0);
-    a0->mUnk_9e8->mUnk_70 = v2;
-    if (func_02027f68(a0, 3) <= 0x7d0) {
-        return;
-    }
-    func_02027f30((struct Unk02027aac *) a0, 3, 0x7d0);
 }

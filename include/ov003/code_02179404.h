@@ -4,14 +4,6 @@
 
 struct Unk0200cf88;
 struct Unk020138fc;
-struct Unkov003_021794dcZ;
-
-struct Unkov003_021794dcZ {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 pad_04[1];
-    /* 8 */ s32 mUnk_08;
-    /* c */ s32 pad_0c[1];
-};
 
 void func_ov003_02179404(struct Unk020138fc *a0);
 void func_ov003_02179494(void *a0);

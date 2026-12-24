@@ -32,6 +32,7 @@
 #include "ov003/code_02189794.h"
 #include "ov003/code_0218ac1c.h"
 #include "registers.h"
+#include "ov003/code_0216fc78.h"
 
 // non-matching: size, frame: 12 bytes smaller (0x7c8 vs 0x7d4); 236 words differ (first +0x14)
 void func_ov003_0217c568(struct Unk0202d3cc *a0) {
@@ -52,11 +53,11 @@ void func_ov003_0217c568(struct Unk0202d3cc *a0) {
     s32 v15;
     s16 v16;
     void *v17;
-    struct Unkov003_0217c568X *v18;
+    struct Unkov003_0216fc78Y *v18;
     s32 v19;
     s32 v20;
     s32 v21;
-    struct Unkov003_0217c568W b20;
+    Vec3 b20;
 
     v1 = 0;
     v2 = func_02022ddc((struct Unk0200cf88 *) a0, 1, 1);
@@ -97,10 +98,10 @@ void func_ov003_0217c568(struct Unk0202d3cc *a0) {
             v12 = &a0->mUnk_26c;
             v13 = NNS_G3dGlb.mUnk_60;
             v14 = NNS_G3dGlb.mUnk_6c;
-            b20.mUnk_00 = NNS_G3dGlb.mUnk_54;
-            b20.mUnk_04 = v13;
-            b20.mUnk_08 = v14;
-            func_01ff832c(-0x5000, (Vec3 *) &b20, (Vec3 *) v12, (Vec3 *) v12);
+            b20.x = NNS_G3dGlb.mUnk_54;
+            b20.y = v13;
+            b20.z = v14;
+            func_01ff832c(-0x5000, &b20, (Vec3 *) v12, (Vec3 *) v12);
         }
         func_0203910c((s32) a0);
         v15 = func_02037130((struct Unk02037130 *) a0, 0x313);
@@ -125,7 +126,7 @@ void func_ov003_0217c568(struct Unk0202d3cc *a0) {
     }
     if (v3 == 0 && func_020a5d54() == -1 && func_0204496c() == -1 && a0->mUnk_464 == 0) {
         a0->mUnk_464 = 1;
-        v18 = &((struct Unkov003_0217c568T *) func_020a5fcc())->mUnk_88;
+        v18 = &((struct Unkov003_0216fc78W *) func_020a5fcc())->mUnk_88;
         v18->mUnk_6c = 1;
         func_020a5a1c(0, -1);
     }

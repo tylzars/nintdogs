@@ -167,8 +167,7 @@ s32 func_ov003_021729a4(struct Unk0200cf88 *a0, s32 a1, s32 a2, s32 a3) {
     return v1;
 }
 
-// non-matching: order: 5 words differ (first +0x30)
-s32 func_ov003_021728e4(struct Unkov003_02170478Z *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
+s32 func_ov003_021728e4(struct Unkov003_02170478Z *a0, s32 a1, s32 a2, s32 a3, s16 a4, s16 a5, s16 a6) {
     s32 v1;
     s32 v2;
     s32 v3;

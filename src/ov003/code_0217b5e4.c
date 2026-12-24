@@ -46,7 +46,6 @@ void func_ov003_0217c158(struct Unk0200cf88 *a0) {
     func_0202f9a0(a0);
 }
 
-// non-matching: size: 80 bytes larger (0x408 vs 0x3b8); 41 words differ (first +0x28)
 void func_ov003_0217bda0(struct Unk0200cf88 *a0, s32 a1, s32 a2) {
     struct Unk0202a610 *v1;
     s32 v2;
@@ -68,26 +67,6 @@ void func_ov003_0217bda0(struct Unk0200cf88 *a0, s32 a1, s32 a2) {
         case 1:
         case 2:
             func_02029144((struct Unk02029144 *) a0);
-            if (a0->mUnk_8b != 2) {
-                v3 = a0->mUnk_8d;
-                switch (v3) {
-                    case 2:
-                    case 3:
-                    case 4:
-                    default:
-                        v4 = 0x12c;
-                        break;
-                    case 0:
-                    case 1:
-                    case 5:
-                    case 6:
-                        v4 = 0xc8;
-                        break;
-                }
-            } else {
-                v4 = 0x32;
-            }
-            break;
         case 3:
             if (a0->mUnk_8b != 2) {
                 v3 = a0->mUnk_8d;

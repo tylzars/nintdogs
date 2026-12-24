@@ -308,7 +308,6 @@ void func_ov003_02165b6c(struct Unk02025bfc *a0) {
     func_02025640(a0);
 }
 
-// non-matching: sched: 2 words differ (first +0x4c)
 void func_ov003_02165a78(struct Unk02025bfc *a0) {
     s32 v1;
     s32 v2;
@@ -323,8 +322,8 @@ void func_ov003_02165a78(struct Unk02025bfc *a0) {
     func_020266e8(a0);
     func_02025538(a0);
     func_020285d8(a0, (struct Unk020285d8B *) (&a0->mUnk_26c), 0);
-    v1 = a0->mUnk_26c.mUnk_00.mUnk_00.mUnk_00;
     v2 = a0->mUnk_26c.mUnk_00.mUnk_00.mUnk_08;
+    v1 = a0->mUnk_26c.mUnk_00.mUnk_00.mUnk_00;
     v3 = data_02159e78->mUnk_0c;
     v4 = func_01ff8958(v3 - 0x18000,
                        FX_Sqrt((s32) (((s64) v1 * v1 + 0x800) >> 12) + (s32) (((s64) v2 * v2 + 0x800) >> 12)));
@@ -335,7 +334,6 @@ void func_ov003_02165a78(struct Unk02025bfc *a0) {
     func_02033dd4(a0);
 }
 
-// non-matching: sched: 2 words differ (first +0x4c)
 void func_ov003_02165984(struct Unk02025bfc *a0) {
     s32 v1;
     s32 v2;
@@ -350,8 +348,8 @@ void func_ov003_02165984(struct Unk02025bfc *a0) {
     func_02026628((struct Unk0201e570 *) a0);
     func_02025538(a0);
     func_020285d8(a0, (struct Unk020285d8B *) (&a0->mUnk_26c), 0);
-    v1 = a0->mUnk_26c.mUnk_00.mUnk_00.mUnk_00;
     v2 = a0->mUnk_26c.mUnk_00.mUnk_00.mUnk_08;
+    v1 = a0->mUnk_26c.mUnk_00.mUnk_00.mUnk_00;
     v3 = data_02159e78->mUnk_0c;
     v4 = func_01ff8958(v3 - 0x18000,
                        FX_Sqrt((s32) (((s64) v1 * v1 + 0x800) >> 12) + (s32) (((s64) v2 * v2 + 0x800) >> 12)));
@@ -362,7 +360,6 @@ void func_ov003_02165984(struct Unk02025bfc *a0) {
     func_02033dd4(a0);
 }
 
-// non-matching: sched: 2 words differ (first +0x4c)
 void func_ov003_02165890(struct Unk02025bfc *a0) {
     s32 v1;
     s32 v2;
@@ -377,8 +374,8 @@ void func_ov003_02165890(struct Unk02025bfc *a0) {
     func_0202674c(a0);
     func_02025538(a0);
     func_020285d8(a0, (struct Unk020285d8B *) (&a0->mUnk_26c), 0);
-    v1 = a0->mUnk_26c.mUnk_00.mUnk_00.mUnk_00;
     v2 = a0->mUnk_26c.mUnk_00.mUnk_00.mUnk_08;
+    v1 = a0->mUnk_26c.mUnk_00.mUnk_00.mUnk_00;
     v3 = data_02159e78->mUnk_0c;
     v4 = func_01ff8958(v3 - 0x18000,
                        FX_Sqrt((s32) (((s64) v1 * v1 + 0x800) >> 12) + (s32) (((s64) v2 * v2 + 0x800) >> 12)));
@@ -389,7 +386,6 @@ void func_ov003_02165890(struct Unk02025bfc *a0) {
     func_02033dd4(a0);
 }
 
-// non-matching: sched: 2 words differ (first +0x4c)
 void func_ov003_0216579c(struct Unk02025bfc *a0) {
     s32 v1;
     s32 v2;
@@ -404,8 +400,8 @@ void func_ov003_0216579c(struct Unk02025bfc *a0) {
     func_02026a9c(a0);
     func_02025538(a0);
     func_020285d8(a0, (struct Unk020285d8B *) (&a0->mUnk_26c), 0);
-    v1 = a0->mUnk_26c.mUnk_00.mUnk_00.mUnk_00;
     v2 = a0->mUnk_26c.mUnk_00.mUnk_00.mUnk_08;
+    v1 = a0->mUnk_26c.mUnk_00.mUnk_00.mUnk_00;
     v3 = data_02159e78->mUnk_0c;
     v4 = func_01ff8958(v3 - 0x18000,
                        FX_Sqrt((s32) (((s64) v1 * v1 + 0x800) >> 12) + (s32) (((s64) v2 * v2 + 0x800) >> 12)));

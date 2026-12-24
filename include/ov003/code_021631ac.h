@@ -3,48 +3,6 @@
 #include "types.h"
 
 struct Unk02025bfc;
-struct Unkov003_021631acY;
-struct Unkov003_021631acZ;
-struct Unkov003_02163424Y;
-struct Unkov003_02163424Z;
-struct Unkov003_02163564Y;
-struct Unkov003_02163564Z;
-
-struct Unkov003_021631acY {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-};
-
-struct Unkov003_021631acZ {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-};
-
-struct Unkov003_02163424Y {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-};
-
-struct Unkov003_02163424Z {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-};
-
-struct Unkov003_02163564Y {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-};
-
-struct Unkov003_02163564Z {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-};
 
 void func_ov003_021631ac(struct Unk02025bfc *a0);
 void func_ov003_021632ec(struct Unk02025bfc *a0);

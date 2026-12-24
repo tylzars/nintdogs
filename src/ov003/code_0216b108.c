@@ -11,84 +11,57 @@
 #include "code_02038ce8.h"
 #include "itcm/code_01ff8058.h"
 
-// non-matching: frame, regs, order: 39 words differ (first +0x0)
-void func_ov003_0216bcb0(struct Unk0200cf88 *a0) {
-    struct Unk0214da84 *v1;
-    s32 v2;
-    struct Unk0214da84 *v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    void *v12;
-    struct Unkov003_0216bcb0Z b0;
-    struct Unkov003_0216bcb0Y b12;
+static inline u16 func_ov003_0216b108_inline(u16 a0) {
+    struct Unk0214da84 *a = data_0214da84;
+    s32 b = a->mUnk_00 * 0x10dcd + 1;
 
-    v1 = data_0214da84;
-    v2 = v1->mUnk_00 * 0x10dcd + 1;
-    v1->mUnk_00 = v2;
-    v3 = data_0214da84;
-    v4 = v3->mUnk_00 * 0x10dcd + 1;
-    v3->mUnk_00 = v4;
-    v5 = (u16) ((u32) ((u16) v2 * 0x78) >> 0x10) + 0x1e;
-    v6 = NNS_G3dGlb.mUnk_4c;
-    v7 = NNS_G3dGlb.mUnk_58;
-    v8 = NNS_G3dGlb.mUnk_64;
-    v9 = NNS_G3dGlb.mUnk_54;
-    v10 = NNS_G3dGlb.mUnk_60;
-    v11 = NNS_G3dGlb.mUnk_6c;
-    if ((u16) ((u32) (v4 << 0x10) >> 0x1f) != 0) {
-        v5 = -v5;
-    }
-    b0.mUnk_00 = v6;
-    b0.mUnk_04 = v7;
-    b0.mUnk_08 = v8;
-    b12.mUnk_00 = v9;
-    b12.mUnk_04 = v10;
-    b12.mUnk_08 = v11;
-    func_02039128((struct Unk02024f08 *) a0);
-    func_01ff832c(v5 * 0xfffffe66, (Vec3 *) &b0, (Vec3 *) &a0->mUnk_2a0, (Vec3 *) &a0->mUnk_278);
-    v12 = (void *) &a0->mUnk_278;
-    func_01ff832c(0xffff0fc4, (Vec3 *) &b12, v12, v12);
+    a->mUnk_00 = b;
+    return (u32) (a0 * (u16) b) >> 0x10;
 }
 
-// non-matching: order: 6 words differ (first +0x54)
-void func_ov003_0216bc10(struct Unk02025bfc *a0) {
-    struct Unk021399dc *v1;
-    struct Unk0200db3c *v2;
+void func_ov003_0216bcb0(struct Unk0200cf88 *a0) {
+    s32 v5;
+    void *v12;
+    Vec3 b0;
+    Vec3 b12;
 
+    v5 = func_ov003_0216b108_inline(0x78) + 0x1e;
+    if (func_ov003_0216b108_inline(2) != 0) {
+        v5 = -v5;
+    }
+    b0.x = NNS_G3dGlb.mUnk_4c;
+    b0.y = NNS_G3dGlb.mUnk_58;
+    b0.z = NNS_G3dGlb.mUnk_64;
+    b12.x = NNS_G3dGlb.mUnk_54;
+    b12.y = NNS_G3dGlb.mUnk_60;
+    b12.z = NNS_G3dGlb.mUnk_6c;
+    func_02039128((struct Unk02024f08 *) a0);
+    func_01ff832c(v5 * 0xfffffe66, &b0, (Vec3 *) &a0->mUnk_2a0, (Vec3 *) &a0->mUnk_278);
+    v12 = (void *) &a0->mUnk_278;
+    func_01ff832c(0xffff0fc4, &b12, v12, v12);
+}
+
+void func_ov003_0216bc10(struct Unk02025bfc *a0) {
     a0->mUnk_152 = 0x11;
     a0->mUnk_93 = 5;
     func_020266e8(a0);
     func_02025594(a0);
     func_01ff832c(0xfffff4ca, (Vec3 *) a0->mUnk_18c, (Vec3 *) &a0->mUnk_2a0, (Vec3 *) &a0->mUnk_26c);
     func_01ff832c(0x701c, (Vec3 *) a0->mUnk_18c, (Vec3 *) &a0->mUnk_2a0, (Vec3 *) &a0->mUnk_278);
-    v1 = &a0->mUnk_26c;
-    func_01ff832c(0xffffe7fa, (Vec3 *) &a0->mUnk_1a4, (Vec3 *) v1, (Vec3 *) v1);
-    v2 = &a0->mUnk_278;
-    func_01ff832c(0xffff0fc4, (Vec3 *) &a0->mUnk_1a4, (Vec3 *) v2, (Vec3 *) v2);
+    func_01ff832c(0xffffe7fa, (Vec3 *) &a0->mUnk_1a4, (Vec3 *) &a0->mUnk_26c, (Vec3 *) &a0->mUnk_26c);
+    func_01ff832c(0xffff0fc4, (Vec3 *) &a0->mUnk_1a4, (Vec3 *) &a0->mUnk_278, (Vec3 *) &a0->mUnk_278);
     func_0202d804(a0, 0);
 }
 
-// non-matching: order: 6 words differ (first +0x54)
 void func_ov003_0216bb70(struct Unk02025bfc *a0) {
-    struct Unk021399dc *v1;
-    struct Unk0200db3c *v2;
-
     a0->mUnk_152 = 0x11;
     a0->mUnk_93 = 5;
     func_020266e8(a0);
     func_02025594(a0);
     func_01ff832c(0xb36, (Vec3 *) a0->mUnk_18c, (Vec3 *) &a0->mUnk_2a0, (Vec3 *) &a0->mUnk_26c);
     func_01ff832c(0xffff8fe4, (Vec3 *) a0->mUnk_18c, (Vec3 *) &a0->mUnk_2a0, (Vec3 *) &a0->mUnk_278);
-    v1 = &a0->mUnk_26c;
-    func_01ff832c(0xffffe7fa, (Vec3 *) &a0->mUnk_1a4, (Vec3 *) v1, (Vec3 *) v1);
-    v2 = &a0->mUnk_278;
-    func_01ff832c(0xffff0fc4, (Vec3 *) &a0->mUnk_1a4, (Vec3 *) v2, (Vec3 *) v2);
+    func_01ff832c(0xffffe7fa, (Vec3 *) &a0->mUnk_1a4, (Vec3 *) &a0->mUnk_26c, (Vec3 *) &a0->mUnk_26c);
+    func_01ff832c(0xffff0fc4, (Vec3 *) &a0->mUnk_1a4, (Vec3 *) &a0->mUnk_278, (Vec3 *) &a0->mUnk_278);
     func_0202d804(a0, 0);
 }
 

@@ -296,16 +296,16 @@ void func_ov003_02179cf4(struct Unk0200cf88 *a0, s32 a1) {
     struct Unk0214da84 *v12;
     s32 v13;
     u16 v14;
-    u8 b0[12];
-    struct Unkov003_02179cf4Z b12;
+    Vec3 b0;
+    Vec3 b12;
 
     v1 = func_01ffdb08(func_0204496c());
     if (v1 != 0) {
         switch (a1) {
             case 0:
-                func_02027658(v1, (struct Unk02027658 *) b0);
+                func_02027658(v1, (struct Unk02027658 *) &b0);
                 func_02027644(v1, (struct Unk02027644X *) (&a0->mUnk_3b4));
-                v2 = func_02009bc0((struct Unk02009bc0 *) b0, (struct Unk020285d8B *) (&a0->mUnk_2a0));
+                v2 = func_02009bc0((struct Unk02009bc0 *) &b0, (struct Unk020285d8B *) (&a0->mUnk_2a0));
                 v3 = data_02159e78->mUnk_0c;
                 v4 = (s32) (((s64) v3 * v3 + 0x800) >> 12);
                 if (a0->mUnk_464 != 0) {
@@ -318,10 +318,10 @@ void func_ov003_02179cf4(struct Unk0200cf88 *a0, s32 a1) {
                 } else {
                     func_02027680(v1, (struct Unk0206ab00 *) (&b12));
                     v5 = (s32) (((s64) v3 * 0x99c + 0x800) >> 12);
-                    v6 = b12.mUnk_00;
+                    v6 = b12.x;
                     a0->mUnk_26c.mUnk_00.mUnk_00.mUnk_00 = (s32) (((s64) v6 * v5 + 0x800) >> 12);
                     a0->mUnk_26c.mUnk_00.mUnk_00.mUnk_04 = 0;
-                    v7 = b12.mUnk_08;
+                    v7 = b12.z;
                     a0->mUnk_26c.mUnk_00.mUnk_00.mUnk_08 = (s32) (((s64) v7 * v5 + 0x800) >> 12);
                     func_0203910c((s32) a0);
                     func_02037130((struct Unk02037130 *) a0, 0x392);

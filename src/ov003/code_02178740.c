@@ -290,9 +290,9 @@ void func_ov003_021787d0(struct Unk02025bfc *a0) {
     struct Unk0214da84 *v9;
     s32 v10;
     u16 v11;
-    struct Unkov003_021787d0Z b16;
+    struct Unk0200db3c b16;
 
-    b16.mUnk_00 = a0->mUnk_3b4;
+    b16 = a0->mUnk_3b4;
     v1 = 0;
     if (a0->mUnk_fc >= 0x3c) {
         v2 = data_0214da84;
@@ -344,7 +344,7 @@ void func_ov003_021787d0(struct Unk02025bfc *a0) {
                     a0->mUnk_97 = 0;
                 }
             }
-            a0->mUnk_3b4 = b16.mUnk_00;
+            a0->mUnk_3b4 = b16;
             func_02026c14(a0);
             return;
     }

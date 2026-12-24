@@ -7,12 +7,6 @@ struct Unk0200cf88;
 struct Unk0200db3c;
 struct Unk020138fc;
 struct Unk02025bfc;
-struct Unkov003_021787d0Z;
-
-struct Unkov003_021787d0Z {
-    /* 0 */ struct Unk0200db3c mUnk_00;
-    /* c */ s32 pad_0c[1];
-};
 
 void func_ov003_02178740(struct Unk020138fc *a0);
 void func_ov003_021787d0(struct Unk02025bfc *a0);
