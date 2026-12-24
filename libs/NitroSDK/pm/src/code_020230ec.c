@@ -186,8 +186,7 @@ s32 func_0202333c(struct Unk02027f7c *a0) {
     for (v4 = 0; v4 < 0x14; v4++) {
         v6 = (struct Unk0202333cY *) func_020234f8_inline(a0, v4);
         if (func_02023778_inline(a0, (struct Unk020208f4K *) v6) != 2 &&
-            ((b8.mUnk_00 == 0 && b8.mUnk_04 == 0) ||
-             func_020d058c((struct Unk020d058cZ *) (&v6->mUnk_08), (struct Unk0202333cX *) &b8) != 0)) {
+            ((b8.mUnk_00 == 0 && b8.mUnk_04 == 0) || func_020d058c((struct Unk020d0668 *) (&v6->mUnk_08), &b8) != 0)) {
             v3 = v4;
             b8 = *(struct Unk020d0668 *) &v6->mUnk_08;
         }

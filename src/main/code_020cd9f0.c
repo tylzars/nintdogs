@@ -357,7 +357,7 @@ void func_020cd9f0(void *a0) {
     s16 v6;
     struct Unk020cf000 *v5;
     struct Unk020cf000 *v7;
-    struct Unk020d058cZ b4;
+    struct Unk020d0668 b4;
 
     v1 = -1;
     v2 = -1;
@@ -373,10 +373,9 @@ void func_020cd9f0(void *a0) {
                 v1 = v4;
                 break;
             }
-            if ((b4.mUnk_00 == 0 && b4.mUnk_04 == 0) ||
-                func_020d058c((struct Unk020d058cZ *) v7->mUnk_60, (struct Unk0202333cX *) &b4) != 0) {
+            if ((b4.mUnk_00 == 0 && b4.mUnk_04 == 0) || func_020d058c((struct Unk020d0668 *) v7->mUnk_60, &b4) != 0) {
                 v6 = v4;
-                b4 = *(struct Unk020d058cZ *) v7->mUnk_60;
+                b4 = *(struct Unk020d0668 *) v7->mUnk_60;
             }
         } else if (v2 < 0) {
             v2 = v4;

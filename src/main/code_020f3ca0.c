@@ -53,7 +53,7 @@ s32 func_020f4818(void) {
     return v2;
 }
 
-void func_020f45a8(struct Unk020f3414 *a0) {
+void func_020f45a8(struct Unk020f48ecZ *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -144,7 +144,7 @@ void func_020f45a8(struct Unk020f3414 *a0) {
     func_02102c14(3, 0x1d, v8);
 }
 
-void func_020f434c(struct Unk020f3c6c *a0) {
+void func_020f434c(struct Unk020f48ecZ *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -276,7 +276,7 @@ void func_020f3fb0(void) {
     func_02102c14(3, 0xa, 0);
 }
 
-void func_020f3e10(struct Unk020f3c6c *a0, s32 a1) {
+void func_020f3e10(struct Unk020f48ecZ *a0, s32 a1) {
     s32 v1;
     volatile u16 b28;
 
@@ -305,7 +305,7 @@ void func_020f3e10(struct Unk020f3c6c *a0, s32 a1) {
     func_02107ebc(&a0->mUnk_15c, 1, 0x1e, 0, 0, 0, 1, 2, 2, 0xa, 0xa);
 }
 
-void func_020f3ca0(struct Unk020f3c6c *a0) {
+void func_020f3ca0(struct Unk020f48ecZ *a0) {
     if (a0->mUnk_00 != 0) {
         a0->mUnk_64 = 1;
         a0->mUnk_04 = 1;

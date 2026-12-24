@@ -92,7 +92,7 @@ u16 *func_020e8a10(s32 a0) {
         case 0x30002:
             v2 = func_01ffdb08(data_02159e7c->mUnk_0e);
             if (v2 != 0) {
-                v1 = &((struct Unk020cf098 *) func_0202816c(v2))->mUnk_78;
+                v1 = ((struct Unk020cf098 *) func_0202816c(v2))->mUnk_78;
             }
             break;
         case 0x30006:

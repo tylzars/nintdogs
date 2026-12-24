@@ -1986,9 +1986,9 @@ void func_020c6a7c(s32 *a0, s32 a1, s32 a2, struct Unk02123cfc_108 *a3) {
     ArchiveUnload(v2);
 }
 
-struct Unk020d01e0 *func_020c69a0(s32 *a0, s32 a1) {
+struct Unk020cf098 *func_020c69a0(s32 *a0, s32 a1) {
     const struct Unk020c69a0Z *v2;
-    struct Unk020d01e0 *v3;
+    struct Unk020cf098 *v3;
     u32 v4;
     u8 b4[64];
     FSFile b68;
@@ -2003,17 +2003,17 @@ struct Unk020d01e0 *func_020c69a0(s32 *a0, s32 a1) {
         func_02087e70(&b68, v3, v4);
         FS_CloseFile(&b68);
     }
-    func_020d0174((s32) v3, func_020cbbe8(data_02159e30->mUnk_38, v2->mUnk_08, 0));
+    func_020d0174(v3, func_020cbbe8(data_02159e30->mUnk_38, v2->mUnk_08, 0));
     v3->mUnk_66 = v2->mUnk_04;
     func_020d01e0(v3);
     return v3;
 }
 
-void func_020c6858(struct Unk020d01e0 **a0, struct Unk020d01e0 **a1, s32 *a2, s32 a3) {
-    struct Unk020d01e0 *v2;
+void func_020c6858(struct Unk020cf098 **a0, u8 (**a1)[0x13c], s32 *a2, s32 a3) {
+    struct Unk020cf098 *v2;
     u8 b0[64];
     FSFile b64;
-    struct Unk020d01e0 *v4;
+    u8(*v4)[0x13c];
     u32 v5;
     FSFile b132;
     u32 v3;
@@ -2029,7 +2029,7 @@ void func_020c6858(struct Unk020d01e0 **a0, struct Unk020d01e0 **a1, s32 *a2, s3
         func_02087e70(&b64, v2, v3);
         FS_CloseFile(&b64);
     }
-    func_020d0174((s32) v2, func_020cbbe8(data_02159e30->mUnk_38, v1->mUnk_08, 0));
+    func_020d0174(v2, func_020cbbe8(data_02159e30->mUnk_38, v1->mUnk_08, 0));
     v2->mUnk_66 = v1->mUnk_04;
     func_020d01e0(v2);
     *a0 = v2;

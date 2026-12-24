@@ -251,7 +251,7 @@ void func_020eb0d8(struct Unk0203b934_108 *a0) {
                     v12 = func_0202816c(v11);
                     a0->mUnk_118 = 0xe;
                     func_020d2c64(0, 0x4b0, 0, (s32(*)()) func_020ec610, 0);
-                    func_020d0174(v12, func_020fc670());
+                    func_020d0174((struct Unk020cf098 *) v12, func_020fc670());
                     if (func_020ce710() == 1) {
                         func_02027cbc(v11, 5);
                     } else {

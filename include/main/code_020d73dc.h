@@ -3,12 +3,13 @@
 #include "types.h"
 #include "code_02041bfc.h"
 #include "code_0206b374.h"
+#include "code_020219c8.h"
 
 struct Unk02081174;
 struct Unk02085d28;
 struct Unk020ca4b8;
 struct Unk020d467c;
-struct Unk0211c830B;
+struct Unk0208129c;
 struct Unk0211cac0;
 struct Unk0211cac0B;
 struct Unk0211cb24;
@@ -69,12 +70,6 @@ struct Unk02085d28 {
     /* 8 */ struct Unkov007_0215de54 mUnk_08;
 };
 
-struct Unk0211c830B {
-    /* 0 */ struct Unk02081174 *mUnk_00;
-    /* 4 */ struct Unk02081174 *mUnk_04;
-    /* 8 */ struct Unk02081174 *mUnk_08;
-};
-
 struct Unk0211cac0 {
     /* 00 */ u8 pad_00[0x78];
     /* 78 */ struct Unk0211cac0B *mUnk_78;
@@ -127,7 +122,7 @@ struct Unk0215a080 {
     /* 013 */ u8 pad_13[0x1];
     /* 014 */ s32 mUnk_14;
     /* 018 */ s32 mUnk_18;
-    /* 01c */ struct Unk0211c830B mUnk_1c;
+    /* 01c */ struct Unk0208129c mUnk_1c;
     /* 028 */ s16 mUnk_28;
     /* 02a */ u8 pad_2a[0x2];
     /* 02c */ struct Unk02081174 *mUnk_2c;

@@ -66,7 +66,7 @@ u16 *func_020ea260(s32 a0, s32 a1) {
             }
             v3 = func_01ffdb08(v1);
             if (v3 != 0) {
-                v2 = &((struct Unk020cf098 *) func_0202816c(v3))->mUnk_78;
+                v2 = ((struct Unk020cf098 *) func_0202816c(v3))->mUnk_78;
             }
             break;
         case 0x30005:

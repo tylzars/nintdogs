@@ -613,7 +613,7 @@ void func_0203ec80(struct Unk0203ec80E *a0, s32 a1) {
                                 n = 1;
                             }
                             if ((t.mUnk_00 == 0 && t.mUnk_04 == 0) ||
-                                func_020d058c((struct Unk020d058cZ *) h->mUnk_10, (struct Unk0202333cX *) &t) != 0) {
+                                func_020d058c((struct Unk020d0668 *) h->mUnk_10, &t) != 0) {
                                 m = l;
                                 t = *(struct Unk020d0668 *) h->mUnk_10;
                             }

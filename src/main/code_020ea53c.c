@@ -236,7 +236,7 @@ u16 *func_020eac04(s32 a0, s32 a1) {
     v1 = data_021445f0;
     switch (a0) {
         case 0x30002:
-            v1 = &((struct Unk020cf098 *) func_0202816c(func_01ffdb08(data_02159e94->mUnk_112)))->mUnk_78;
+            v1 = ((struct Unk020cf098 *) func_0202816c(func_01ffdb08(data_02159e94->mUnk_112)))->mUnk_78;
             break;
         case 0x30005:
             v2 = func_01ffdb08(data_02159e94->mUnk_112);
@@ -381,7 +381,7 @@ void func_020ea6dc(struct Unk0203b934_108 *a0) {
     s32 v3;
     void *v4;
     s32 v5;
-    s32 v6;
+    struct Unk020cfcd4B *v6;
     struct Unk0214d750B *v7;
     s32 v8;
     u16 v9;
@@ -410,7 +410,7 @@ void func_020ea6dc(struct Unk0203b934_108 *a0) {
                     }
                     v4 = func_01ffdb08(a0->mUnk_112);
                     v5 = func_0202816c(v4);
-                    v6 = *&a0->mUnk_114 * 0x3c + (v5 + 0x90);
+                    v6 = &((struct Unk020cf098 *) v5)->mUnk_90[*&a0->mUnk_114];
                     func_020d0108(v6, func_020fc670());
                     v7 = data_0214d750;
                     func_020cfb98((struct Unk020cf098 *) v5, &v7->mUnk_1c, &v7->mUnk_2c);

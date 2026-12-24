@@ -363,7 +363,7 @@ u16 *func_020ec610(u32 a0, s32 a1) {
             break;
         case 0x30002:
             v1 = a1 != 0 ? func_020fc670()
-                         : &((struct Unk020cf098 *) func_0202816c(func_01ffdb08(data_02159e94->mUnk_11c)))->mUnk_78;
+                         : ((struct Unk020cf098 *) func_0202816c(func_01ffdb08(data_02159e94->mUnk_11c)))->mUnk_78;
             break;
         case 0x3000d:
             v3 = &((struct Unk020cf098 *) func_0202816c(func_01ffdb08(data_02159e94->mUnk_11c)))

@@ -333,7 +333,7 @@ struct Unk021249c8 *func_020dcbf0(void *a0, s32 a1) {
                 case 2:
                     v1->mUnk_118 = 3;
                     v1->mUnk_11c = data_02159e7c->mUnk_0e;
-                    if (func_020d049c(v1->mUnk_11c)->mUnk_78 != 0) {
+                    if (func_020d049c(v1->mUnk_11c)->mUnk_78[0] != 0) {
                         v1->mUnk_128.mUnk_00 = 2;
                         v1->mUnk_128.mUnk_02 = 0;
                         v1->mUnk_128.mUnk_04 = 0xc45;

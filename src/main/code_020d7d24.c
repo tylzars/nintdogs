@@ -65,7 +65,7 @@ struct Unk02159e74B *func_020d7f64(void *a0, void *a1) {
     struct Unk020d9938C *v23;
     void *v24;
     s16 v25;
-    struct Unk020d01e0 *v27;
+    u8(*v27)[0x13c];
     struct Unk020d9938C *v28;
     s16 v29;
     struct Unk020d9938C *v32;
@@ -76,7 +76,7 @@ struct Unk02159e74B *func_020d7f64(void *a0, void *a1) {
     u16 b2;
     u16 b4;
     u16 b6;
-    struct Unk020d01e0 *b8;
+    u8(*b8)[0x13c];
 
     v1 = (func_020038a8(a0, 0x3c));
     v1->mUnk_00 = *(s16 *) &data_02159e7c->mUnk_08;
@@ -182,9 +182,9 @@ struct Unk02159e74B *func_020d7f64(void *a0, void *a1) {
                 do {
                     v28 = &(&data_02159e7c->mUnk_20)[v25];
                     b8 = v27;
-                    func_020c6858((struct Unk020d01e0 **) &v1->mUnk_24[v25], &b8, a0, v25);
+                    func_020c6858((struct Unk020cf098 **) &v1->mUnk_24[v25], &b8, a0, v25);
                     v28->mUnk_04 = v1->mUnk_24[v25];
-                    v28->mUnk_08 = (u8(*)[0x13c]) b8;
+                    v28->mUnk_08 = b8;
                     v25++;
                 } while (v25 < v1->mUnk_20);
             }

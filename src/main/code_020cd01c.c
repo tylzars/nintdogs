@@ -86,7 +86,7 @@ void func_020cd76c(struct Unk020cf098 *a0, s32 a1, s32 a2, s32 a3, s16 a4, s16 a
         v1->mUnk_04[i] = 0;
     }
     for (i = 0; i < 7; i++) {
-        v2 = (&a0->mUnk_78)[i];
+        v2 = a0->mUnk_78[i];
         if (v2 == 0) {
             break;
         }

@@ -259,7 +259,7 @@ static inline void func_020f49e0_inline(void) {
     v1->mUnk_1000.mUnk_d30 = v1->mUnk_b8;
 }
 
-void func_020f49e0(struct Unk020f3c6c *a0) {
+void func_020f49e0(struct Unk020f48ecZ *a0) {
     if (func_02107d0c(&a0->mUnk_6c) != 0) {
         data_02159eb4->mUnk_48bc = 1;
         return;
@@ -293,15 +293,15 @@ void func_020f48ec(struct Unk020f48ecZ *a0) {
     if (a0->mUnk_64 != 0 && a0->mUnk_08 == 0 && (v2 = a0->mUnk_14) == 0) {
         v1 = 1;
     }
-    if (a0->mUnk_c4 == 4) {
+    if (a0->mUnk_a8.mUnk_1c == 4) {
         func_02102c14(1, 0x17, v2);
     } else {
-        func_02107b64((struct Unk02107b64 *) a0->mUnk_a8, v2);
+        func_02107b64(&a0->mUnk_a8, v2);
     }
-    if (a0->mUnk_c4 == 4) {
+    if (a0->mUnk_a8.mUnk_1c == 4) {
         func_02102c14(3, 0x17, v1);
     } else {
-        func_02107b64((struct Unk02107b64 *) a0->mUnk_6c, v1);
+        func_02107b64(&a0->mUnk_6c, v1);
     }
     v3 = 0;
     v4 = data_02159eb4->mUnk_b8;

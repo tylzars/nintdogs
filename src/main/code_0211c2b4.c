@@ -257,7 +257,7 @@ void func_0211c830(struct Unk0208129c *a0, s32 a1) {
         v10 = a1;
         v9->mUnk_54 = v10;
         data_0215a080->mUnk_2c->mUnk_58 = 0xffff;
-        data_0215a080->mUnk_1c = *(struct Unk0211c830B *) a0;
+        data_0215a080->mUnk_1c = *a0;
         data_0215a080->mUnk_1c.mUnk_04 = (struct Unk02081174 *) 0x19a;
         data_0215a080->mUnk_28 = v10;
         data_0215a080->mUnk_40 = 0x28;

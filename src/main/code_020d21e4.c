@@ -464,7 +464,7 @@ void func_020d21e4(struct Unk020d21e4 *a0) {
     struct Unk020d21e4Z *v12;
     s32 v13;
     struct Unk020d21e4Y b0;
-    struct Unk020d058cZ b8;
+    struct Unk020d0668 b8;
     struct Unk020d21e4Z b16;
 
     OS_GetOwnerInfo((OwnerInfo *) &b16);
