@@ -28,55 +28,26 @@
 #include "main/code_0210a7a4.h"
 #include "screen_data_unpack.h"
 #include "registers.h"
+#include "main/code_02108e70.h"
 
 u16 data_021475ec[4] = {1, 2, 0xffff, 0};
-u8 data_02147628[20] = "/ht_title_03.bnbl";
-u8 data_0214763c[20] = "/ht_title_03.bncl";
-u8 data_02147650[28] = "/ht_title_obj_03.nce.bncd";
-u8 data_0214766c[20] = "/ht_title_03.bnll";
-u8 data_02147680[24] = "/ht_title_obj_03.NCLR";
-u8 data_02147698[20] = "/ht_title_00.bnbl";
-u8 data_021476ac[20] = "/ht_title_00.bncl";
-u8 data_021476c0[28] = "/ht_title_obj_00.nce.bncd";
-u8 data_021476dc[20] = "/ht_title_00.bnll";
-u8 data_021476f0[24] = "/ht_title_obj_00.NCLR";
-u8 data_02147708[20] = "/ht_title_01.bnbl";
-u8 data_0214771c[20] = "/ht_title_01.bncl";
-u8 data_02147730[28] = "/ht_title_obj_01.nce.bncd";
-u8 data_0214774c[20] = "/ht_title_01.bnll";
-u8 data_02147760[24] = "/ht_title_obj_01.NCLR";
-u8 data_02147778[20] = "/ht_title_02.bnbl";
-u8 data_0214778c[20] = "/ht_title_02.bncl";
-u8 data_021477a0[28] = "/ht_title_obj_02.nce.bncd";
-u8 data_021477bc[20] = "/ht_title_02.bnll";
-u8 data_021477d0[24] = "/ht_title_obj_02.NCLR";
-u8 data_021477e8[24] = "/ht_title_bg_03.NCLR";
-u8 data_02147800[24] = "/ht_title_bg_03.NCGR";
-#pragma explicit_zero_data on
-u8 data_02147818[4] = "";
-#pragma explicit_zero_data reset
-u8 data_0214781c[24] = "/ht_title_bg_03.NSCR";
-u8 data_02147834[24] = "/ht_title_bg_00.NCLR";
-u8 data_0214784c[24] = "/ht_title_bg_00.NCGR";
-#pragma explicit_zero_data on
-u8 data_02147864[4] = "";
-#pragma explicit_zero_data reset
-u8 data_02147868[24] = "/ht_title_bg_00.NSCR";
-u8 data_02147880[24] = "/ht_title_bg_01.NCLR";
-u8 data_02147898[24] = "/ht_title_bg_01.NCGR";
-#pragma explicit_zero_data on
-u8 data_021478b0[4] = "";
-#pragma explicit_zero_data reset
-u8 data_021478b4[24] = "/ht_title_bg_01.NSCR";
-u8 data_021478cc[24] = "/ht_title_bg_02.NCLR";
-u8 data_021478e4[24] = "/ht_title_bg_02.NCGR";
-#pragma explicit_zero_data on
-u8 data_021478fc[4] = "";
-#pragma explicit_zero_data reset
-u8 data_02147900[24] = "/ht_title_bg_02.NSCR";
 u16 data_02147918[4] = {0, 1, 0xffff, 0};
 u16 data_02147920[12] = {0xf, 0xe, 0x15, 0x10, 0x12, 0x11, 0x13, 0x14, 0x16, 0x17, 0xffff, 0};
 u8 data_0215a038[24];
+
+struct Unk02145f98B data_021475f4 = {0,
+                                     'e@@@',
+                                     'Titl',
+                                     (s32(*)()) func_02109b68,
+                                     (s32(*)()) func_02109b54,
+                                     (s32(*)()) func_02109b48,
+                                     (s32(*)()) func_02109a74,
+                                     (s32(*)()) func_02109a70,
+                                     (s32(*)()) func_02109a6c,
+                                     (s32(*)()) func_02109a5c,
+                                     (s32(*)()) func_02109a30,
+                                     (s32(*)()) func_02109a24,
+                                     (s32(*)()) func_021099f4};
 
 u16 *func_0210a4f4(u32 a0, s32 a1) {
     u16 *v1;
@@ -346,32 +317,32 @@ void func_02109b68(struct Unk02109b68 *a0) {
     v8 = 0;
     switch (v4) {
         case 3:
-            v3 = func_020ff0dc(v2, data_02147628);
-            v5 = func_020ff0dc(v2, data_0214763c);
-            v6 = func_020ff0dc(v2, data_02147650);
-            v7 = func_020ff0dc(v2, data_0214766c);
-            v8 = func_020ff0dc(v2, data_02147680);
+            v3 = func_020ff0dc(v2, (u8 *) "/ht_title_03.bnbl");
+            v5 = func_020ff0dc(v2, (u8 *) "/ht_title_03.bncl");
+            v6 = func_020ff0dc(v2, (u8 *) "/ht_title_obj_03.nce.bncd");
+            v7 = func_020ff0dc(v2, (u8 *) "/ht_title_03.bnll");
+            v8 = func_020ff0dc(v2, (u8 *) "/ht_title_obj_03.NCLR");
             break;
         case 0:
-            v3 = func_020ff0dc(v2, data_02147698);
-            v5 = func_020ff0dc(v2, data_021476ac);
-            v6 = func_020ff0dc(v2, data_021476c0);
-            v7 = func_020ff0dc(v2, data_021476dc);
-            v8 = func_020ff0dc(v2, data_021476f0);
+            v3 = func_020ff0dc(v2, (u8 *) "/ht_title_00.bnbl");
+            v5 = func_020ff0dc(v2, (u8 *) "/ht_title_00.bncl");
+            v6 = func_020ff0dc(v2, (u8 *) "/ht_title_obj_00.nce.bncd");
+            v7 = func_020ff0dc(v2, (u8 *) "/ht_title_00.bnll");
+            v8 = func_020ff0dc(v2, (u8 *) "/ht_title_obj_00.NCLR");
             break;
         case 1:
-            v3 = func_020ff0dc(v2, data_02147708);
-            v5 = func_020ff0dc(v2, data_0214771c);
-            v6 = func_020ff0dc(v2, data_02147730);
-            v7 = func_020ff0dc(v2, data_0214774c);
-            v8 = func_020ff0dc(v2, data_02147760);
+            v3 = func_020ff0dc(v2, (u8 *) "/ht_title_01.bnbl");
+            v5 = func_020ff0dc(v2, (u8 *) "/ht_title_01.bncl");
+            v6 = func_020ff0dc(v2, (u8 *) "/ht_title_obj_01.nce.bncd");
+            v7 = func_020ff0dc(v2, (u8 *) "/ht_title_01.bnll");
+            v8 = func_020ff0dc(v2, (u8 *) "/ht_title_obj_01.NCLR");
             break;
         case 2:
-            v3 = func_020ff0dc(v2, data_02147778);
-            v5 = func_020ff0dc(v2, data_0214778c);
-            v6 = func_020ff0dc(v2, data_021477a0);
-            v7 = func_020ff0dc(v2, data_021477bc);
-            v8 = func_020ff0dc(v2, data_021477d0);
+            v3 = func_020ff0dc(v2, (u8 *) "/ht_title_02.bnbl");
+            v5 = func_020ff0dc(v2, (u8 *) "/ht_title_02.bncl");
+            v6 = func_020ff0dc(v2, (u8 *) "/ht_title_obj_02.nce.bncd");
+            v7 = func_020ff0dc(v2, (u8 *) "/ht_title_02.bnll");
+            v8 = func_020ff0dc(v2, (u8 *) "/ht_title_obj_02.NCLR");
             break;
     }
     func_0210350c(2, v3);
@@ -384,16 +355,20 @@ void func_02109b68(struct Unk02109b68 *a0) {
     v9 = a0->mUnk_00;
     switch (v9) {
         case 3:
-            func_020ed458(v2, data_021477e8, data_02147800, data_02147818, data_0214781c);
+            func_020ed458(v2, (u8 *) "/ht_title_bg_03.NCLR", (u8 *) "/ht_title_bg_03.NCGR", (u8 *) "",
+                          (u8 *) "/ht_title_bg_03.NSCR");
             break;
         case 0:
-            func_020ed458(v2, data_02147834, data_0214784c, data_02147864, data_02147868);
+            func_020ed458(v2, (u8 *) "/ht_title_bg_00.NCLR", (u8 *) "/ht_title_bg_00.NCGR", (u8 *) "",
+                          (u8 *) "/ht_title_bg_00.NSCR");
             break;
         case 1:
-            func_020ed458(v2, data_02147880, data_02147898, data_021478b0, data_021478b4);
+            func_020ed458(v2, (u8 *) "/ht_title_bg_01.NCLR", (u8 *) "/ht_title_bg_01.NCGR", (u8 *) "",
+                          (u8 *) "/ht_title_bg_01.NSCR");
             break;
         case 2:
-            func_020ed458(v2, data_021478cc, data_021478e4, data_021478fc, data_02147900);
+            func_020ed458(v2, (u8 *) "/ht_title_bg_02.NCLR", (u8 *) "/ht_title_bg_02.NCGR", (u8 *) "",
+                          (u8 *) "/ht_title_bg_02.NSCR");
             break;
     }
     func_02108378(&a0->mUnk_08, 2, data_021475ec, 1, 0x11b, 0, 0xf);

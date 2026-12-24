@@ -30,19 +30,6 @@ struct Unk02130fb0 {
 extern const struct Unk02130fb0 data_02130fb0[];
 extern char *data_02140d40[];
 extern char *data_02140d64[];
-extern u8 data_02140f44[];
-extern u8 data_02140f48[];
-extern u8 data_02140f58[];
-extern u8 data_02140f70[];
-extern u8 data_02140f88[];
-extern u8 data_02140f98[];
-extern u8 data_02140fac[];
-extern u8 data_02140fbc[];
-extern u8 data_02140fd0[];
-extern u8 data_02140fe8[];
-extern u8 data_02140ff8[];
-extern u8 data_02141000[];
-extern u8 data_02141010[];
 
 void func_020c729c(u8 *a0, s32 a1, s32 a2, s32 a3);
 void *func_020c72e8(struct Unk0207d42cB **a0, s32 a1);

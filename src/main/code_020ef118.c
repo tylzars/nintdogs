@@ -20,6 +20,7 @@
 #include "main/code_0210759c.h"
 #include "main/code_021081f0.h"
 #include "screen_data_unpack.h"
+#include "main/code_020ee564.h"
 
 u16 data_02144874[2] = {4, 0xffff};
 u16 data_02144878[2] = {1, 0xffff};
@@ -28,15 +29,20 @@ u16 data_02144880[2] = {3, 0xffff};
 u16 data_02144884[2] = {2, 0xffff};
 u16 data_02144888[6] = {0, 1, 2, 3, 4, 0xffff};
 struct Unk021448c8 data_021448c8[5] = {{9, 4, 0x580}, {8, 3, 0x581}, {7, 2, 0x582}, {6, 1, 0x583}, {5, 0, 0x584}};
-u8 data_02144944[16] = "/ht_map_00.bnbl";
-u8 data_02144954[16] = "/ht_map_00.bncl";
-u8 data_02144964[16] = "/ht_map_00.bnll";
-u8 data_02144974[24] = "/ht_map_obj_00.nce.bncd";
-u8 data_0214498c[20] = "/ht_map_obj_00.NCLR";
-u8 data_021449fc[24] = "/fs_mainMenu_bg.NCLR";
-u8 data_02144a14[24] = "/fs_mainMenu_bg.NCGR";
-u8 data_02144a2c[4] = {0, 0, 0, 0};
-u8 data_02144a30[24] = "/fs_mainMenu_bg.NSCR";
+
+struct Unk02145f98B data_02144894 = {0,
+                                     '----',
+                                     'Map-',
+                                     (s32(*)()) func_020ef4fc,
+                                     (s32(*)()) func_020ef4f8,
+                                     (s32(*)()) func_020ef4f4,
+                                     (s32(*)()) func_020ef118,
+                                     (s32(*)()) func_020ef114,
+                                     (s32(*)()) func_020ef110,
+                                     (s32(*)()) func_020ef098,
+                                     (s32(*)()) func_020ef060,
+                                     (s32(*)()) func_020ef03c,
+                                     (s32(*)()) func_020eeffc};
 
 static inline void func_020ef118_inline(struct Unk020efe44 *a0, struct Unk02107b64 *a1) {
     if (a1 != &a0->mUnk_04) {
@@ -109,7 +115,8 @@ void func_020efa04(struct Unk020efe44 *a0) {
     a0->mUnk_00 = 0;
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_838 = 1;
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 1;
-    func_020ed458(0xd, data_021449fc, data_02144a14, data_02144a2c, data_02144a30);
+    func_020ed458(0xd, (u8 *) "/fs_mainMenu_bg.NCLR", (u8 *) "/fs_mainMenu_bg.NCGR", (u8 *) "",
+                  (u8 *) "/fs_mainMenu_bg.NSCR");
     if (data_02159eb4->mUnk_bc == 3) {
         func_021082b0(&a0->mUnk_130);
         func_021082b0(&a0->mUnk_150);
@@ -217,11 +224,11 @@ void func_020ef4fc(struct Unk020efe44 *a0) {
 
     v1 = a0;
     func_020ff1b4(0x2b);
-    v2 = func_020ff0dc(0x2b, data_02144944);
-    v3 = func_020ff0dc(0x2b, data_02144954);
-    v4 = func_020ff0dc(0x2b, data_02144964);
-    v5 = func_020ff0dc(0x2b, data_02144974);
-    v6 = func_020ff0dc(0x2b, data_0214498c);
+    v2 = func_020ff0dc(0x2b, (u8 *) "/ht_map_00.bnbl");
+    v3 = func_020ff0dc(0x2b, (u8 *) "/ht_map_00.bncl");
+    v4 = func_020ff0dc(0x2b, (u8 *) "/ht_map_00.bnll");
+    v5 = func_020ff0dc(0x2b, (u8 *) "/ht_map_obj_00.nce.bncd");
+    v6 = func_020ff0dc(0x2b, (u8 *) "/ht_map_obj_00.NCLR");
     func_0210350c(2, v2);
     func_02103540(2, v3);
     func_021034d8(2, v4);

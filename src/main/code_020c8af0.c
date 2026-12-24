@@ -40,13 +40,6 @@
 
 s32 (*data_02159e20)();
 
-u8 data_02142a0c[12] = "ITMPrint";
-u8 data_02142a18[12] = "EBIPrint";
-u8 data_02142a24[12] = "OGAPrint";
-u8 data_02142a30[12] = "AJIPrint";
-u8 data_02142a3c[12] = "NAKPrint";
-u8 data_02142a48[12] = "KANPrint";
-u8 data_02142a54[12] = "GKYPrint";
 struct Unk02159e0c *data_02159e0c;
 struct Unk02159e10 data_02159e10;
 struct Unk020c8d14 data_02159e18;
@@ -303,31 +296,31 @@ void func_020c8e10(u8 *a0) {
     if (v1 <= 0) {
         return;
     }
-    if (func_02061f3c((s32) b0[0], (s32) data_02142a0c) == 0) {
+    if (func_02061f3c((s32) b0[0], (s32) "ITMPrint") == 0) {
         func_020c8e10_inline(b0[1], 1);
         return;
     }
-    if (func_02061f3c((s32) b0[0], (s32) data_02142a18) == 0) {
+    if (func_02061f3c((s32) b0[0], (s32) "EBIPrint") == 0) {
         func_020c8e10_inline(b0[1], 2);
         return;
     }
-    if (func_02061f3c((s32) b0[0], (s32) data_02142a24) == 0) {
+    if (func_02061f3c((s32) b0[0], (s32) "OGAPrint") == 0) {
         func_020c8e10_inline(b0[1], 4);
         return;
     }
-    if (func_02061f3c((s32) b0[0], (s32) data_02142a30) == 0) {
+    if (func_02061f3c((s32) b0[0], (s32) "AJIPrint") == 0) {
         func_020c8e10_inline(b0[1], 8);
         return;
     }
-    if (func_02061f3c((s32) b0[0], (s32) data_02142a3c) == 0) {
+    if (func_02061f3c((s32) b0[0], (s32) "NAKPrint") == 0) {
         func_020c8e10_inline(b0[1], 0x10);
         return;
     }
-    if (func_02061f3c((s32) b0[0], (s32) data_02142a48) == 0) {
+    if (func_02061f3c((s32) b0[0], (s32) "KANPrint") == 0) {
         func_020c8e10_inline(b0[1], 0x20);
         return;
     }
-    if (func_02061f3c((s32) b0[0], (s32) data_02142a54) == 0) {
+    if (func_02061f3c((s32) b0[0], (s32) "GKYPrint") == 0) {
         func_020c8e10_inline(b0[1], 0x40);
     }
 }

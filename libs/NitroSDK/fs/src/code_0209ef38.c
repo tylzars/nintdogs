@@ -28,19 +28,24 @@
 #include "main/code_02102570.h"
 #include "main/code_02103240.h"
 #include "screen_data_unpack.h"
+#include "code_0209ea14.h"
+#include "code_0209f9c0.h"
 
-s16 data_0213de68[4] = {0, 0x58, 0xb0, 0};
-u8 data_0213deac[32] = "/ht_shopDogColorSelect_00.bnbl";
-u8 data_0213decc[32] = "/ht_shopDogColorSelect_00.bncl";
-u8 data_0213deec[28] = "/ht_shop_obj_00.nce.bncd";
-u8 data_0213df08[24] = "/ht_shop_obj_00.NCLR";
-u8 data_0213df20[32] = "/ht_shopDogColorSelect_00.bnll";
-u8 data_0213df40[36] = "/ht_shopDogColorSelect_bg_00.NCLR";
-u8 data_0213df64[36] = "/ht_shopDogColorSelect_bg_00.NCGR";
-#pragma explicit_zero_data on
-u8 data_0213df88[4] = "";
-#pragma explicit_zero_data reset
-u8 data_0213df8c[36] = "/ht_shopDogColorSelect_bg_00.NSCR";
+s16 data_0213de68[3] = {0, 0x58, 0xb0};
+
+struct Unk02145f98B data_0213de78 = {0,
+                                     'Chc-',
+                                     'Knnl',
+                                     (s32(*)()) func_0209f304,
+                                     (s32(*)()) func_0209f300,
+                                     (s32(*)()) func_0209f2e0,
+                                     (s32(*)()) func_0209ef38,
+                                     (s32(*)()) func_0209ef34,
+                                     (s32(*)()) func_0209ef30,
+                                     (s32(*)()) func_0209eec0,
+                                     (s32(*)()) func_0209ee7c,
+                                     (s32(*)()) func_0209ee40,
+                                     (s32(*)()) func_0209edb0};
 
 void func_0209f9bc(void) {}
 
@@ -206,17 +211,18 @@ void func_0209f304(struct Unk0209f304Y *a0) {
     v1 = &a0->mUnk_1cc0;
     v2 = (struct Unk0209f304X *) func_020ff59c(v1->mUnk_08, v1->mUnk_0a);
     func_020ff1b4(0x2a);
-    v3 = func_020ff0dc(0x2a, data_0213deac);
-    v4 = func_020ff0dc(0x2a, data_0213decc);
-    v5 = func_020ff0dc(0x2a, data_0213deec);
-    v6 = func_020ff0dc(0x2a, data_0213df08);
-    v7 = func_020ff0dc(0x2a, data_0213df20);
+    v3 = func_020ff0dc(0x2a, (u8 *) "/ht_shopDogColorSelect_00.bnbl");
+    v4 = func_020ff0dc(0x2a, (u8 *) "/ht_shopDogColorSelect_00.bncl");
+    v5 = func_020ff0dc(0x2a, (u8 *) "/ht_shop_obj_00.nce.bncd");
+    v6 = func_020ff0dc(0x2a, (u8 *) "/ht_shop_obj_00.NCLR");
+    v7 = func_020ff0dc(0x2a, (u8 *) "/ht_shopDogColorSelect_00.bnll");
     func_0210350c(2, v3);
     func_02103540(2, v4);
     func_0210334c(2, v5);
     func_021032f0(2, v6);
     func_021034d8(2, v7);
-    func_020ed458(0x2a, data_0213df40, data_0213df64, data_0213df88, data_0213df8c);
+    func_020ed458(0x2a, (u8 *) "/ht_shopDogColorSelect_bg_00.NCLR", (u8 *) "/ht_shopDogColorSelect_bg_00.NCGR",
+                  (u8 *) "", (u8 *) "/ht_shopDogColorSelect_bg_00.NSCR");
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_838 = 1;
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 1;
     func_020ed59c(2, 1, 8);

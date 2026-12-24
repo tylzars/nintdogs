@@ -68,19 +68,6 @@ const struct Unk02130fb0 data_02130fb0[32] = {
 char *data_02140d40[9] = {"HO0", "HO1", "HO2", "HO3", "HO4", "HO5", "HO6", "HO7", "HO8"};
 char *data_02140d64[9] = {"ninview.narc",  "gametitle.narc", "contact.narc", "compe.narc",  "ogtest.narc",
                           "eyecatch.narc", "objtest.narc",   "agility.narc", "dogshow.narc"};
-u8 data_02140f44[4] = "%s";
-u8 data_02140f48[16] = "/Field/%s.nsbma";
-u8 data_02140f58[24] = "/Field/Kennel_1.nsbca";
-u8 data_02140f70[24] = "/Field/Fld_Room9.nsbca";
-u8 data_02140f88[16] = "/Field/%s.nsbmd";
-u8 data_02140f98[20] = "/Field/%s_%s.nsbmd";
-u8 data_02140fac[16] = "/Field/%s.nsbmd";
-u8 data_02140fbc[20] = "/System/system.ini";
-u8 data_02140fd0[24] = "/System/buildtime.txt";
-u8 data_02140fe8[16] = "nazo version";
-u8 data_02140ff8[8] = "%s:%s";
-u8 data_02141000[16] = "/Scene/%s_%s";
-u8 data_02141010[12] = "/Scene/%s";
 
 static inline s32 func_020c7c48_inline(const struct Unk020c7c48Z *a0) {
     return (a0->mUnk_0c & 1) ? 1 : 0;
@@ -313,9 +300,9 @@ void func_020c77e0(s32 *a0, s32 a1) {
     v1 = (s32) data_02140d64[a1];
     v2 = K0;
     if (v2 != 0) {
-        func_0205ece8(b4, 0x40, data_02141000, v2, v1);
+        func_0205ece8(b4, 0x40, "/Scene/%s_%s", v2, v1);
     } else {
-        func_0205ece8(b4, 0x40, data_02141010, v1);
+        func_0205ece8(b4, 0x40, "/Scene/%s", v1);
     }
     v3 = (u8 *) data_02140d40[a1];
     v4 = 0;
@@ -337,7 +324,7 @@ void func_020c77e0(s32 *a0, s32 a1) {
 void *func_020c7790(u8 *a0) {
     u8 b4[64];
 
-    func_0205ece8(b4, 0x40, data_02140ff8, data_02140d40[data_02158ac8.mUnk_00->mUnk_08], a0);
+    func_0205ece8(b4, 0x40, "%s:%s", data_02140d40[data_02158ac8.mUnk_00->mUnk_08], a0);
     return func_0207e0d0(b4);
 }
 
@@ -383,7 +370,7 @@ struct Unk02140fe8 *func_020c75d0(s32 *a0) {
     v1->mUnk_14 = 0;
     v1->mUnk_18 = 0;
     FS_TryLoadTable((u32) v1->mUnk_04, (u32) v1->mUnk_00);
-    v9 = (s32) data_02140fbc;
+    v9 = (s32) "/System/system.ini";
     InitFile(&b0);
     FS_OpenFile(&b0, (u8 *) v9);
     v4 = (b0.mProp.w.mUnk_08 - b0.mProp.w.mUnk_04);
@@ -392,7 +379,7 @@ struct Unk02140fe8 *func_020c75d0(s32 *a0) {
     v1->mUnk_14 = v5;
     FS_CloseFile(&b0);
     InitFile(&b68);
-    if (FS_OpenFile(&b68, data_02140fd0) != 0) {
+    if (FS_OpenFile(&b68, (u8 *) "/System/buildtime.txt") != 0) {
         v6 = (b68.mProp.w.mUnk_08 - b68.mProp.w.mUnk_04);
         v7 = func_020038a8(a0, v6);
         func_02087e70(&b68, v7, v6);
@@ -404,7 +391,7 @@ struct Unk02140fe8 *func_020c75d0(s32 *a0) {
         }
         *v10 = 0;
     } else {
-        v1->mUnk_18 = data_02140fe8;
+        v1->mUnk_18 = (u8 *) "nazo version";
     }
     data_02158ac8.mUnk_00 = v1;
     return &data_02158ac8;
@@ -430,9 +417,9 @@ void *func_020c74f0(struct Unk0207d42cB **a0, s32 a1) {
     if (v2 != 0) {
         v3 = K0;
         if (v3 != 0) {
-            func_0205ece8(b4, 0x40, data_02140f98, v3, v2);
+            func_0205ece8(b4, 0x40, "/Field/%s_%s.nsbmd", v3, v2);
         } else {
-            func_0205ece8(b4, 0x40, data_02140fac, v2);
+            func_0205ece8(b4, 0x40, "/Field/%s.nsbmd", v2);
         }
         if (FS_OpenFile(&b68, b4) != 0) {
             v4 = (b68.mProp.w.mUnk_08 - b68.mProp.w.mUnk_04);
@@ -455,7 +442,7 @@ struct Unk0207836c *func_020c744c(struct Unk0207d42cB **a0, s32 a1) {
     InitFile(&b64.mUnk_00);
     v3 = &data_02130fb0[a1];
     if (v3->mUnk_08 != 0) {
-        func_0205ece8(b0, 0x40, data_02140f88, v3->mUnk_08);
+        func_0205ece8(b0, 0x40, "/Field/%s.nsbmd", v3->mUnk_08);
         if (FS_OpenFile(&b64.mUnk_00, b0) != 0) {
             v2 = (b64.mUnk_00.mProp.w.mUnk_08 - b64.mUnk_00.mProp.w.mUnk_04);
             v1 = func_020038a8((s32 *) a0, v2);
@@ -477,10 +464,10 @@ void *func_020c739c(struct Unk0207d42cB **a0, s32 a1) {
     v2 = 0;
     if (a1 != 0x1b) {
         if (a1 == 0x1f) {
-            v2 = data_02140f70;
+            v2 = "/Field/Fld_Room9.nsbca";
         }
     } else {
-        v2 = data_02140f58;
+        v2 = "/Field/Kennel_1.nsbca";
     }
     if (v2) {
         v1 = 0;
@@ -507,7 +494,7 @@ void *func_020c72e8(struct Unk0207d42cB **a0, s32 a1) {
     v1 = &data_02130fb0[a1];
     v2 = 0;
     if (v1->mUnk_19 != 0) {
-        func_0205ece8(b0, 0x40, data_02140f48, v1->mUnk_04);
+        func_0205ece8(b0, 0x40, "/Field/%s.nsbma", v1->mUnk_04);
         InitFile(&b64);
         if (FS_OpenFile(&b64, b0) != 0) {
             v3 = (b64.mProp.w.mUnk_08 - b64.mProp.w.mUnk_04);
@@ -521,6 +508,6 @@ void *func_020c72e8(struct Unk0207d42cB **a0, s32 a1) {
 }
 
 void func_020c729c(u8 *a0, s32 a1, s32 a2, s32 a3) {
-    func_0205ece8(a0, a1, data_02140f44, data_02130384[a2].mUnk_00);
+    func_0205ece8(a0, a1, "%s", data_02130384[a2].mUnk_00);
     a0[4] = a0[4] + a3;
 }

@@ -26,41 +26,23 @@ u16 data_02145394[28] = {
     0x0,    0x0,    0x0,    0x0,    0x0,    0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0,
 };
 
-u8 data_021452a0[20] = "/soft_keyboard_jp";
-u8 data_021452b4[20] = "/soft_keyboard_jp";
-u8 data_021452c8[20] = "/soft_keyboard_us";
-u8 data_021452dc[20] = "/soft_keyboard_us";
-u8 data_021452f0[20] = "/soft_keyboard_us";
-u8 data_02145304[20] = "/soft_keyboard_euro";
-u8 data_02145318[20] = "/soft_keyboard_mark";
-u8 data_0214532c[20] = "/soft_keyboard_mark";
-u8 *data_02145340[8] = {data_021452c8, data_021452dc, data_021452f0, data_021452a0,
-                        data_021452b4, data_02145304, data_02145318, data_0214532c};
-u8 data_021453cc[8] = "%s.bnbl";
-u8 data_021453d4[8] = "%s.bncl";
-u8 data_021453dc[8] = "%s.bnll";
-u8 data_021453e4[28] = "soft_keyboard_obj.nce.bncd";
-u8 data_02145400[24] = "soft_keyboard_obj.NCLR";
-u8 data_02145418[24] = "/soft_keyboard_bg.NCLR";
-u8 data_02145430[20] = "/soft_keyboard.NCGR";
-u8 data_02145444[4] = {0, 0, 0, 0};
-u8 data_02145448[28] = "/soft_keyboard_us_base.NSCR";
-u8 data_02145464[24] = "/soft_keyboard_bg.NCLR";
-u8 data_0214547c[20] = "/soft_keyboard.NCGR";
-u8 data_02145490[4] = {0, 0, 0, 0};
-u8 data_02145494[32] = "/soft_keyboard_jp_hiragana.NSCR";
-u8 data_021454b4[24] = "/soft_keyboard_bg.NCLR";
-u8 data_021454cc[20] = "/soft_keyboard.NCGR";
-u8 data_021454e0[4] = {0, 0, 0, 0};
-u8 data_021454e4[28] = "/soft_keyboard_euro.NSCR";
-u8 data_02145500[24] = "/soft_keyboard_bg.NCLR";
-u8 data_02145518[20] = "/soft_keyboard.NCGR";
-u8 data_0214552c[4] = {0, 0, 0, 0};
-u8 data_02145530[28] = "/soft_keyboard_mark.NSCR";
-u8 data_0214554c[24] = "/soft_keyboard_bg.NCLR";
-u8 data_02145564[20] = "/soft_keyboard.NCGR";
-u8 data_02145578[4] = {0, 0, 0, 0};
-u8 data_0214557c[28] = "/soft_keyboard_mark.NSCR";
+u8 *data_02145340[8] = {(u8 *) "/soft_keyboard_us",   (u8 *) "/soft_keyboard_us",  (u8 *) "/soft_keyboard_us",
+                        (u8 *) "/soft_keyboard_jp",   (u8 *) "/soft_keyboard_jp",  (u8 *) "/soft_keyboard_euro",
+                        (u8 *) "/soft_keyboard_mark", (u8 *) "/soft_keyboard_mark"};
+
+struct Unk02145f98B data_02145360 = {0,
+                                     'oard',
+                                     'keyb',
+                                     (s32(*)()) func_020fda08,
+                                     (s32(*)()) func_020fd94c,
+                                     (s32(*)()) func_020fd940,
+                                     (s32(*)()) func_020fc67c,
+                                     (s32(*)()) func_020fc584,
+                                     (s32(*)()) func_020fc580,
+                                     (s32(*)()) func_020fc574,
+                                     (s32(*)()) func_020fc568,
+                                     (s32(*)()) func_020fc55c,
+                                     (s32(*)()) func_020fc540};
 
 void func_020fdfd4(struct Unk020fd7f4 *a0, s32 a1, s32 a2) {
     struct Unk020fda08 *v1;
@@ -86,14 +68,14 @@ void func_020fdfd4(struct Unk020fd7f4 *a0, s32 a1, s32 a2) {
         func_020f4e40();
     }
     v2 = (s32) data_02145340[a1];
-    func_0205ece8(b4, 0x40, data_021453cc, v2);
-    func_0205ece8(b68, 0x40, data_021453d4, v2);
-    func_0205ece8(b132, 0x40, data_021453dc, v2);
+    func_0205ece8(b4, 0x40, "%s.bnbl", v2);
+    func_0205ece8(b68, 0x40, "%s.bncl", v2);
+    func_0205ece8(b132, 0x40, "%s.bnll", v2);
     v3 = func_020ff0dc(8, b132);
     v4 = func_020ff0dc(8, b4);
     v5 = func_020ff0dc(8, b68);
-    v6 = func_020ff0dc(8, data_021453e4);
-    v7 = func_020ff0dc(8, data_02145400);
+    v6 = func_020ff0dc(8, (u8 *) "soft_keyboard_obj.nce.bncd");
+    v7 = func_020ff0dc(8, (u8 *) "soft_keyboard_obj.NCLR");
     func_021034d8(2, v3);
     func_0210350c(2, v4);
     func_02103540(2, v5);
@@ -115,24 +97,29 @@ void func_020fdfd4(struct Unk020fd7f4 *a0, s32 a1, s32 a2) {
         case 0:
         case 1:
         case 2:
-            func_020ed458(8, data_02145418, data_02145430, data_02145444, data_02145448);
+            func_020ed458(8, (u8 *) "/soft_keyboard_bg.NCLR", (u8 *) "/soft_keyboard.NCGR", (u8 *) "",
+                          (u8 *) "/soft_keyboard_us_base.NSCR");
             func_02102d24(2, 0, 1);
             break;
         case 3:
         case 4:
-            func_020ed458(8, data_02145464, data_0214547c, data_02145490, data_02145494);
+            func_020ed458(8, (u8 *) "/soft_keyboard_bg.NCLR", (u8 *) "/soft_keyboard.NCGR", (u8 *) "",
+                          (u8 *) "/soft_keyboard_jp_hiragana.NSCR");
             func_02102d24(2, 1, 1);
             break;
         case 5:
-            func_020ed458(8, data_021454b4, data_021454cc, data_021454e0, data_021454e4);
+            func_020ed458(8, (u8 *) "/soft_keyboard_bg.NCLR", (u8 *) "/soft_keyboard.NCGR", (u8 *) "",
+                          (u8 *) "/soft_keyboard_euro.NSCR");
             func_02102d24(2, 2, 1);
             break;
         case 6:
-            func_020ed458(8, data_02145500, data_02145518, data_0214552c, data_02145530);
+            func_020ed458(8, (u8 *) "/soft_keyboard_bg.NCLR", (u8 *) "/soft_keyboard.NCGR", (u8 *) "",
+                          (u8 *) "/soft_keyboard_mark.NSCR");
             func_02102d24(2, 3, 1);
             break;
         case 7:
-            func_020ed458(8, data_0214554c, data_02145564, data_02145578, data_0214557c);
+            func_020ed458(8, (u8 *) "/soft_keyboard_bg.NCLR", (u8 *) "/soft_keyboard.NCGR", (u8 *) "",
+                          (u8 *) "/soft_keyboard_mark.NSCR");
             func_02102d24(2, 4, 1);
             break;
     }

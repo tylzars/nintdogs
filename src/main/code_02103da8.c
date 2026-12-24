@@ -22,25 +22,37 @@
 #include "vram_transfer_queue.h"
 #include "registers.h"
 
-u8 data_02145a94[16] = "/wallpaper.NCLR";
-u8 data_02145aa4[16] = "/wallpaper.NCGR";
-#pragma explicit_zero_data on
-u8 data_02145ab4[4] = "";
-#pragma explicit_zero_data reset
-u8 data_02145ab8[16] = "/wallpaper.NSCR";
 u16 data_0214628c[2] = {2, 0xffff};
 u16 data_02146290[2] = {1, 0xffff};
 u16 data_02146294[2] = {0, 0xffff};
-u8 data_021462cc[16] = "/ht_map_01.bnbl";
-u8 data_021462dc[16] = "/ht_map_01.bncl";
-u8 data_021462ec[24] = "/ht_map_obj_01.nce.bncd";
-u8 data_02146304[20] = "/ht_map_obj_01.NCLR";
-u8 data_02146318[20] = "/ht_map_bg_01.NCLR";
-u8 data_0214632c[20] = "/ht_map_bg_01.NCGR";
-#pragma explicit_zero_data on
-u8 data_02146340[4] = "";
-#pragma explicit_zero_data reset
-u8 data_02146344[20] = "/ht_map_bg_01.NSCR";
+
+struct Unk02145f98B data_02145a60 = {0,
+                                     'er--',
+                                     'WPap',
+                                     (s32(*)()) func_02104360,
+                                     (s32(*)()) func_0210435c,
+                                     (s32(*)()) func_02104358,
+                                     (s32(*)()) func_02104354,
+                                     (s32(*)()) func_02104350,
+                                     (s32(*)()) func_0210434c,
+                                     (s32(*)()) func_021042e4,
+                                     (s32(*)()) func_021042b8,
+                                     (s32(*)()) func_021042ac,
+                                     (s32(*)()) func_02104240};
+
+struct Unk02145f98B data_02146298 = {0,
+                                     'eSel',
+                                     'Comp',
+                                     (s32(*)()) func_02104720,
+                                     (s32(*)()) func_02104688,
+                                     (s32(*)()) func_0210467c,
+                                     (s32(*)()) func_02104450,
+                                     (s32(*)()) func_0210444c,
+                                     (s32(*)()) func_02104448,
+                                     (s32(*)()) func_02104410,
+                                     (s32(*)()) func_021043d8,
+                                     (s32(*)()) func_021043c0,
+                                     (s32(*)()) func_02104380};
 
 void func_02104720(struct Unk02104720Z *a0) {
     NNSG2dBinaryFileHeader *v1;
@@ -55,17 +67,18 @@ void func_02104720(struct Unk02104720Z *a0) {
     s16 v10;
 
     func_020ff1b4(0x2c);
-    v1 = func_020ff0dc(0x2c, data_021462cc);
-    v2 = func_020ff0dc(0x2c, data_021462dc);
-    v3 = func_020ff0dc(0x2c, data_021462ec);
-    v4 = func_020ff0dc(0x2c, data_02146304);
+    v1 = func_020ff0dc(0x2c, (u8 *) "/ht_map_01.bnbl");
+    v2 = func_020ff0dc(0x2c, (u8 *) "/ht_map_01.bncl");
+    v3 = func_020ff0dc(0x2c, (u8 *) "/ht_map_obj_01.nce.bncd");
+    v4 = func_020ff0dc(0x2c, (u8 *) "/ht_map_obj_01.NCLR");
     func_0210350c(2, v1);
     func_02103540(2, v2);
     func_0210334c(2, v3);
     func_021032f0(2, v4);
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_838 = 3;
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 0;
-    func_020ed458(0x2c, data_02146318, data_0214632c, data_02146340, data_02146344);
+    func_020ed458(0x2c, (u8 *) "/ht_map_bg_01.NCLR", (u8 *) "/ht_map_bg_01.NCGR", (u8 *) "",
+                  (u8 *) "/ht_map_bg_01.NSCR");
     a0->mUnk_00 = 0;
     a0->mUnk_1cac = -1;
     func_020f860c();
@@ -238,7 +251,7 @@ void func_0210434c(void) {}
 void func_021042e4(void) {
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_838 = 3;
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 0;
-    func_020ed458(0x10, data_02145a94, data_02145aa4, data_02145ab4, data_02145ab8);
+    func_020ed458(0x10, (u8 *) "/wallpaper.NCLR", (u8 *) "/wallpaper.NCGR", (u8 *) "", (u8 *) "/wallpaper.NSCR");
 }
 
 void func_021042b8(void) {

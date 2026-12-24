@@ -16,11 +16,11 @@
 #include "main/code_020ff1b4.h"
 #include "main/code_021232d0.h"
 
-const u8 data_02131a88[4] = {2, 3, 4, 5};
-const u8 data_02131a8c[4] = {20, 21, 22, 23};
-const u8 data_02131a90[4] = {16, 17, 18, 19};
-
 const u8 data_02131a94[4] = {0, 1, 2, 3};
+const u8 data_02131a90[4] = {16, 17, 18, 19};
+const u8 data_02131a8c[4] = {20, 21, 22, 23};
+
+const u8 data_02131a88[4] = {2, 3, 4, 5};
 const u8 data_02131a98[4] = {4, 5, 6, 7};
 
 static inline u16 *func_02123cfc_inline(s32 a0, s32 a1, s32 a2) {

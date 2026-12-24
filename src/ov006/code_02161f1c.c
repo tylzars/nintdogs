@@ -32,17 +32,11 @@
 #include "ov006/code_021613b4.h"
 #include "ov006/code_02162b8c.h"
 
-char data_ov006_02163f58[4] = "NAG";
-char *data_ov006_02163f54 = data_ov006_02163f58;
+char *data_ov006_02163f54 = "NAG";
 u8 *data_ov006_02163f9c[8] = {(u8 *) "Bar_b1", (u8 *) "Bar_b2", (u8 *) "Bar_b3", (u8 *) "Bar_b4",
                               (u8 *) "Bar_b5", (u8 *) "Bar_b6", (u8 *) "Bar_b7", (u8 *) "Bar_b8"};
-u8 data_ov006_02163fbc[20] = "%s:Ag_Bar_b.nsbmd";
-char data_ov006_02163fd0[4] = "NAG";
-char *data_ov006_02163fd4 = data_ov006_02163fd0;
-u8 data_ov006_02163fd8[24] = "%s:Ag_Tunnnel_a.nsbmd";
-char data_ov006_02163ff4[4] = "NAG";
-char *data_ov006_02163ff0 = data_ov006_02163ff4;
-u8 data_ov006_0216400c[24] = "/AgilityObj/Obj.narc";
+char *data_ov006_02163fd4 = "NAG";
+char *data_ov006_02163ff0 = "NAG";
 
 s32 func_ov006_02162a88(s32 a0) {
     switch (a0) {
@@ -119,7 +113,7 @@ s32 func_ov006_021627e8(s32 *a0) {
     data_ov006_02164260 = v1;
     *(s32 *) (v1) = (s32) a0;
     func_020c9f18((u8 *) data_ov006_02164260 + 4);
-    data_ov006_02164260->mUnk_28 = (FSArchive *) func_020c78f4(a0, data_ov006_02163ff0, data_ov006_0216400c);
+    data_ov006_02164260->mUnk_28 = (FSArchive *) func_020c78f4(a0, data_ov006_02163ff0, (u8 *) "/AgilityObj/Obj.narc");
     for (v2 = 0; v2 < 5; v2++) {
         struct Unkov006_021627e8Z b4 = {{1, 2, 3, 4, 5}};
 
@@ -204,7 +198,7 @@ void func_ov006_021625d0(struct Unkov006_02160774_109 *a0, s32 *a1, struct Unkov
     if (!v1) {
         return;
     }
-    func_0205ece8(b0, 0x40, data_ov006_02163fd8, data_ov006_02163fd4);
+    func_0205ece8(b0, 0x40, "%s:Ag_Tunnnel_a.nsbmd", data_ov006_02163fd4);
     *v1 = (struct Unkov006_021625d0V *) func_020caa6c(a1, 0x88, func_020ca3a8(a1, func_0207e0d0(b0)));
     func_020ca750(*v1, 0x39ce);
     func_020ca78c(*v1, 0x7fff);
@@ -238,7 +232,7 @@ void func_ov006_021622ec(struct Unkov006_02160774_109 *a0, s32 *a1, struct Unkov
     if (v1 == 0) {
         return;
     }
-    func_0205ece8(b0, 0x40, data_ov006_02163fbc, data_ov006_02163f54);
+    func_0205ece8(b0, 0x40, "%s:Ag_Bar_b.nsbmd", data_ov006_02163f54);
     v1->mUnk_c4 = func_020caa6c(a1, 0x88, func_020ca3a8(a1, func_0207e0d0(b0)));
     func_020ca750(v1->mUnk_c4, 0x39ce);
     func_020ca78c(v1->mUnk_c4, 0x7fff);

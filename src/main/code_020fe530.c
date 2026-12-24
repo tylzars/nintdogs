@@ -26,20 +26,22 @@
 #include "main/code_02103240.h"
 #include "screen_data_unpack.h"
 
-u8 data_021455cc[20] = "/item_group.bnbl";
-u8 data_021455e0[20] = "/item_group.bncl";
-u8 data_021455f4[20] = "/item_group.bnll";
-u8 data_02145608[28] = "/item_group_obj.nce.bncd";
-u8 data_02145624[24] = "/item_group_obj.NCLR";
-u8 data_0214563c[20] = "/item_group_bg.NCLR";
-u8 data_02145650[20] = "/item_group_bg.NCGR";
-#pragma explicit_zero_data on
-u8 data_02145664[4] = "";
-#pragma explicit_zero_data reset
-u8 data_02145668[20] = "/item_group_bg.NSCR";
 u8 *data_021456a4[10] = {(u8 *) "og0", (u8 *) "og1", (u8 *) "og2", (u8 *) "og3", (u8 *) "og4",
                          (u8 *) "og5", (u8 *) "og6", (u8 *) "og7", (u8 *) "og8", (u8 *) "og9"};
-u8 data_021456cc[8] = "%s:%s";
+
+struct Unk02145f98B data_02145598 = {0,
+                                     'Grp@',
+                                     'Item',
+                                     (s32(*)()) func_020fee80,
+                                     (s32(*)()) func_020fee7c,
+                                     (s32(*)()) func_020fee58,
+                                     (s32(*)()) func_020fec8c,
+                                     (s32(*)()) func_020fec88,
+                                     (s32(*)()) func_020fec84,
+                                     (s32(*)()) func_020febec,
+                                     (s32(*)()) func_020feb34,
+                                     (s32(*)()) func_020feafc,
+                                     (s32(*)()) func_020fea64};
 
 NNSG2dBinaryFileHeader *func_020ff0dc(s32 a0, u8 *a1) {
     NNSG2dBinaryFileHeader *v1;
@@ -56,7 +58,7 @@ NNSG2dBinaryFileHeader *func_020ff0dc(s32 a0, u8 *a1) {
     } else if (data_0215a028->mUnk_00) {
         for (v3 = 0; v3 < 10; v3++) {
             if ((void *) (&data_0215a028->mUnk_08)[v3].mUnk_00 == (void *) a0) {
-                func_0205ece8(b0, 0x40, data_021456cc, data_021456a4[v3], a1);
+                func_0205ece8(b0, 0x40, "%s:%s", data_021456a4[v3], a1);
                 v2 = func_0207e0d0(b0);
                 if (v2) {
                     return v2;
@@ -103,11 +105,11 @@ void func_020fee80(struct Unk020fec8c *a0) {
     v1 = a0;
     v1->mUnk_00 = 0;
     func_020ff1b4(0xa);
-    v2 = func_020ff0dc(0xa, data_021455cc);
-    v3 = func_020ff0dc(0xa, data_021455e0);
-    v4 = func_020ff0dc(0xa, data_021455f4);
-    v5 = func_020ff0dc(0xa, data_02145608);
-    v6 = func_020ff0dc(0xa, data_02145624);
+    v2 = func_020ff0dc(0xa, (u8 *) "/item_group.bnbl");
+    v3 = func_020ff0dc(0xa, (u8 *) "/item_group.bncl");
+    v4 = func_020ff0dc(0xa, (u8 *) "/item_group.bnll");
+    v5 = func_020ff0dc(0xa, (u8 *) "/item_group_obj.nce.bncd");
+    v6 = func_020ff0dc(0xa, (u8 *) "/item_group_obj.NCLR");
     func_0210350c(2, v2);
     func_02103540(2, v3);
     func_021034d8(2, v4);
@@ -115,7 +117,8 @@ void func_020fee80(struct Unk020fec8c *a0) {
     func_021032f0(2, v6);
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_838 = 5;
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 1;
-    func_020ed458(0xa, data_0214563c, data_02145650, data_02145664, data_02145668);
+    func_020ed458(0xa, (u8 *) "/item_group_bg.NCLR", (u8 *) "/item_group_bg.NCGR", (u8 *) "",
+                  (u8 *) "/item_group_bg.NSCR");
     v7 = 0;
     v8 = 0;
     do {

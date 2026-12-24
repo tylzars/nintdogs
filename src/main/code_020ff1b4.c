@@ -53,15 +53,19 @@
 #include "sound_archive_open_and_lookup.h"
 #include "registers.h"
 
-u8 data_021457c8[28] = "/item_list_accessories.bnbl";
-u8 data_021457e4[28] = "/item_list_accessories.bncl";
-u8 data_02145800[28] = "/item_list_accessories.bnll";
-u8 data_0214581c[32] = "/item_list_accessories.nce.bncd";
-u8 data_0214583c[28] = "/item_list_accessories.NCLR";
-u8 data_02145858[32] = "/item_list_accessories_bg.NCLR";
-u8 data_02145878[32] = "/item_list_accessories_bg.NCGR";
-u8 data_02145898[36] = "/item_list_accessories_mask_bg.NSCR";
-u8 data_021458bc[40] = "/item_list_accessories_scroll_bg.NSCR";
+struct Unk02145f98B data_0214575c = {0,
+                                     'st--',
+                                     'AcLi',
+                                     (s32(*)()) func_021005d8,
+                                     (s32(*)()) func_021005d4,
+                                     (s32(*)()) func_021005b0,
+                                     (s32(*)()) func_020ffcb4,
+                                     (s32(*)()) func_020ffb1c,
+                                     (s32(*)()) func_020ffab8,
+                                     (s32(*)()) func_020ffa70,
+                                     (s32(*)()) func_020ff994,
+                                     (s32(*)()) func_020ff950,
+                                     (s32(*)()) func_020ff908};
 
 void func_021005d8(struct Unk020ffcb4 *a0) {
     s16 *v1;
@@ -101,17 +105,18 @@ void func_021005d8(struct Unk020ffcb4 *a0) {
     v2 = &a0->mUnk_1c6c;
     func_020ff1b4(5);
     func_020ff1b4(0xe);
-    v3 = func_020ff0dc(0xe, data_021457c8);
-    v4 = func_020ff0dc(0xe, data_021457e4);
-    v5 = func_020ff0dc(0xe, data_02145800);
-    v6 = func_020ff0dc(0xe, data_0214581c);
-    v7 = func_020ff0dc(0xe, data_0214583c);
+    v3 = func_020ff0dc(0xe, (u8 *) "/item_list_accessories.bnbl");
+    v4 = func_020ff0dc(0xe, (u8 *) "/item_list_accessories.bncl");
+    v5 = func_020ff0dc(0xe, (u8 *) "/item_list_accessories.bnll");
+    v6 = func_020ff0dc(0xe, (u8 *) "/item_list_accessories.nce.bncd");
+    v7 = func_020ff0dc(0xe, (u8 *) "/item_list_accessories.NCLR");
     func_0210350c(2, v3);
     func_02103540(2, v4);
     func_021034d8(2, v5);
     func_0210334c(2, v6);
     func_021032f0(2, v7);
-    func_020ed458(0xe, data_02145858, data_02145878, data_02145898, data_021458bc);
+    func_020ed458(0xe, (u8 *) "/item_list_accessories_bg.NCLR", (u8 *) "/item_list_accessories_bg.NCGR",
+                  (u8 *) "/item_list_accessories_mask_bg.NSCR", (u8 *) "/item_list_accessories_scroll_bg.NSCR");
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_838 = 7;
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 1;
     a0->mUnk_1c = 0;
@@ -498,13 +503,6 @@ void func_020ffcb4(struct Unk020ffcb4 *a0) {
     }
 }
 
-u8 data_021456d4[12] = "/2D/%s.narc";
-u8 data_021456e0[12] = "/2D/%s.narc";
-u8 data_021456ec[12] = "/%s.bncl";
-u8 data_021456f8[16] = "/%s.nce.bncd";
-u8 data_02145708[12] = "/%s.nclr";
-u8 data_02145790[32] = "item_list_accessories_bg.NSCR";
-u8 data_021457b0[24] = "/item_detail_bg.NSCR";
 struct Unk020fbe04B *data_0215a02c;
 
 struct Unk020ff1b4X data_02146044[73] = {
@@ -653,7 +651,7 @@ void func_020ff994(struct Unk020ffcb4 *a0) {
     }
     func_020edc34();
     func_02101fd8();
-    func_020ed2fc(0xe, data_021457b0, 3);
+    func_020ed2fc(0xe, (u8 *) "/item_detail_bg.NSCR", 3);
     func_02103658(3, data_02159eb4->mUnk_1dec[2].mUnk_24.mUnk_1c, 0, 0x800);
     a0->mUnk_1c = -0xff;
     a0->mUnk_24 = 1;
@@ -664,7 +662,7 @@ void func_020ff950(struct Unk020ffcb4 *a0) {
     s32 v1;
 
     a0->mUnk_1c = 0;
-    func_020ed2fc(0xe, data_02145790, 2);
+    func_020ed2fc(0xe, (u8 *) "item_list_accessories_bg.NSCR", 2);
     for (v1 = 0; v1 < 3; v1++) {
         func_02041e98((s8) v1);
     }
@@ -735,9 +733,9 @@ struct Unk02102d24W *func_020ff788(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a
     u8 b144[68];
 
     v1 = 0;
-    func_0205ece8(b16, 0x40, data_021456ec);
-    func_0205ece8(b80, 0x40, data_021456f8, a3);
-    func_0205ece8(b144, 0x40, data_02145708, a3);
+    func_0205ece8(b16, 0x40, "/%s.bncl");
+    func_0205ece8(b80, 0x40, "/%s.nce.bncd", a3);
+    func_0205ece8(b144, 0x40, "/%s.nclr", a3);
     v2 = func_020ff0dc(a0, b16);
     v3 = func_020ff0dc(a0, b80);
     v4 = func_020ff0dc(a0, b144);
@@ -948,7 +946,7 @@ void func_020ff2b4(void) {
 }
 
 void func_020ff29c(u8 *a0, s32 a1, u8 *a2) {
-    func_0205ece8(a0, a1, data_021456e0, a2);
+    func_0205ece8(a0, a1, "/2D/%s.narc", a2);
 }
 
 void *func_020ff1b4(s32 a0) {
@@ -964,7 +962,7 @@ void *func_020ff1b4(s32 a0) {
     v1 = data_02146044;
     for (v2 = 0; v2 < 0x49; v2++, v1++) {
         if (a0 == v1->mUnk_00) {
-            func_0205ece8(b0, 0x40, data_021456d4, v1->mUnk_04);
+            func_0205ece8(b0, 0x40, "/2D/%s.narc", v1->mUnk_04);
             break;
         }
     }

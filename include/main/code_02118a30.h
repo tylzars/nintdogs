@@ -23,12 +23,6 @@ struct Unk0214a3a0 {
     /* 0 */ struct Unk0213eaa8B mUnk_00;
 };
 
-extern u8 data_0214a33c[];
-extern u8 data_0214a344[];
-extern u8 data_0214a34c[];
-extern u8 data_0214a354[];
-extern u8 data_0214a35c[];
-extern u8 data_0214a364[];
 extern u8 *data_0214a370[];
 extern struct Unk0214a388 data_0214a388[];
 extern struct Unk0214a3a0 data_0214a3a0;

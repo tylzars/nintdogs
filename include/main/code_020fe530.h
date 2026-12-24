@@ -34,15 +34,6 @@ struct Unk020fec8c {
     /* 1c1a */ s16 mUnk_1c1a;
 };
 
-extern u8 data_021455cc[];
-extern u8 data_021455e0[];
-extern u8 data_021455f4[];
-extern u8 data_02145608[];
-extern u8 data_02145624[];
-extern u8 data_0214563c[];
-extern u8 data_02145650[];
-extern u8 data_02145664[];
-extern u8 data_02145668[];
 extern struct Unk0215a028 *data_0215a028;
 extern struct Unk02145f98B data_02145598;
 

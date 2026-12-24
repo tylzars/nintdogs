@@ -110,13 +110,6 @@ struct Unk02159e28 {
     /* 40 */ struct Unk020ca3a8 *mUnk_40;
 };
 
-extern u8 data_02142a0c[];
-extern u8 data_02142a18[];
-extern u8 data_02142a24[];
-extern u8 data_02142a30[];
-extern u8 data_02142a3c[];
-extern u8 data_02142a48[];
-extern u8 data_02142a54[];
 extern struct Unk02159e0c *data_02159e0c;
 extern struct Unk02159e10 data_02159e10;
 extern struct Unk020c8d14 data_02159e18;

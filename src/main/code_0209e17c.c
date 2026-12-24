@@ -22,50 +22,38 @@
 #include "main/code_02102570.h"
 #include "main/code_02103240.h"
 #include "screen_data_unpack.h"
+#include "code_0209dc90.h"
+#include "code_0209d0ac.h"
 
-u8 data_0213db2c[20] = "/ht_shop_bg_02.NCGR";
-u8 data_0213db40[20] = "/ht_shop_bg_03.NCLR";
-u8 data_0213db54[20] = "/ht_shop_bg_03.NCGR";
-u8 data_0213db68[20] = "/ht_shop_bg_05.NCLR";
-u8 data_0213db7c[20] = "/ht_shop_bg_01.NCLR";
-u8 data_0213db90[20] = "/ht_shop_bg_00.NCGR";
-u8 data_0213dba4[20] = "/ht_shop_bg_01.NCGR";
-u8 data_0213dbb8[20] = "/ht_shop_bg_02.NCLR";
-u8 data_0213dbcc[20] = "/ht_shop_bg_00.NCLR";
-u8 data_0213dbe0[20] = "/ht_shop_bg_05.NCGR";
-u8 data_0213dbf4[24] = "/ht_shop_obj_03.NCLR";
-u8 data_0213dc0c[24] = "/ht_shop_obj_02.NCLR";
-u8 data_0213dc24[24] = "/ht_shop_obj_00.NCLR";
-u8 data_0213dc3c[24] = "/ht_shop_obj_01.NCLR";
-u8 data_0213dc54[24] = "/ht_shop_obj_00.NCLR";
-u8 data_0213dc6c[24] = "/ht_shopUp_bg_00.NCGR";
-u8 data_0213dc84[24] = "/ht_shopUp_bg_00.NSCR";
-u8 data_0213dc9c[24] = "/ht_shopUp_bg_05.NCLR";
-u8 data_0213dcb4[24] = "/ht_shopUp_bg_02.NCLR";
-u8 data_0213dccc[24] = "/ht_shopUp_bg_02.NCGR";
-u8 data_0213dce4[24] = "/ht_shopUp_bg_05.NCGR";
-u8 data_0213dcfc[24] = "/ht_shopUp_bg_02.NSCR";
-u8 data_0213dd14[24] = "/ht_shopUp_bg_03.NCLR";
-u8 data_0213dd2c[24] = "/ht_shopUp_bg_05.NSCR";
-u8 data_0213dd44[24] = "/ht_shopUp_bg_03.NCGR";
-u8 data_0213dd5c[24] = "/ht_shopUp_bg_03.NSCR";
-u8 data_0213dd74[24] = "/ht_shopUp_bg_00.NCLR";
-const struct Unk0209e17cC data_0212bf00 = {data_0213dd74, data_0213dc6c, data_0213dc84};
-const struct Unk0209e17cC data_0212bf0c = {data_0213dcb4, data_0213dccc, data_0213dcfc};
-const struct Unk0209e17cC data_0212bf18 = {data_0213dd14, data_0213dd44, data_0213dd5c};
-const struct Unk0209e17cC data_0212bf24 = {data_0213dc9c, data_0213dce4, data_0213dd2c};
-const struct Unk0209e17cB data_0212bf30[5] = {{data_0213dc54, data_0213dbcc, data_0213db90},
-                                              {data_0213dc24, data_0213db68, data_0213dbe0},
-                                              {data_0213dc0c, data_0213dbb8, data_0213db2c},
-                                              {data_0213dbf4, data_0213db40, data_0213db54},
-                                              {data_0213dc3c, data_0213db7c, data_0213dba4}};
+const struct Unk0209e17cC data_0212bf00 = {(u8 *) "/ht_shopUp_bg_00.NCLR", (u8 *) "/ht_shopUp_bg_00.NCGR",
+                                           (u8 *) "/ht_shopUp_bg_00.NSCR"};
+const struct Unk0209e17cC data_0212bf0c = {(u8 *) "/ht_shopUp_bg_02.NCLR", (u8 *) "/ht_shopUp_bg_02.NCGR",
+                                           (u8 *) "/ht_shopUp_bg_02.NSCR"};
+const struct Unk0209e17cC data_0212bf18 = {(u8 *) "/ht_shopUp_bg_03.NCLR", (u8 *) "/ht_shopUp_bg_03.NCGR",
+                                           (u8 *) "/ht_shopUp_bg_03.NSCR"};
+const struct Unk0209e17cC data_0212bf24 = {(u8 *) "/ht_shopUp_bg_05.NCLR", (u8 *) "/ht_shopUp_bg_05.NCGR",
+                                           (u8 *) "/ht_shopUp_bg_05.NSCR"};
+const struct Unk0209e17cB data_0212bf30[5] = {
+    {(u8 *) "/ht_shop_obj_00.NCLR", (u8 *) "/ht_shop_bg_00.NCLR", (u8 *) "/ht_shop_bg_00.NCGR"},
+    {(u8 *) "/ht_shop_obj_00.NCLR", (u8 *) "/ht_shop_bg_05.NCLR", (u8 *) "/ht_shop_bg_05.NCGR"},
+    {(u8 *) "/ht_shop_obj_02.NCLR", (u8 *) "/ht_shop_bg_02.NCLR", (u8 *) "/ht_shop_bg_02.NCGR"},
+    {(u8 *) "/ht_shop_obj_03.NCLR", (u8 *) "/ht_shop_bg_03.NCLR", (u8 *) "/ht_shop_bg_03.NCGR"},
+    {(u8 *) "/ht_shop_obj_01.NCLR", (u8 *) "/ht_shop_bg_01.NCLR", (u8 *) "/ht_shop_bg_01.NCGR"}};
 struct Unk0209ff1cY data_0213db0c = {0x2c, {0}, 0x4c, 0x8a};
-u8 data_0213ddd4[20] = "/ht_shop_00.bnbl";
-u8 data_0213dde8[20] = "/ht_shop_00.bncl";
-u8 data_0213ddfc[20] = "/ht_shop_00.bnll";
-u8 data_0213de10[28] = "/ht_shop_obj_00.nce.bncd";
-u8 data_0213de2c[24] = "/ht_shopMask_bg_00.NSCR";
-u8 data_0213de44[28] = "/ht_shopScroll_bg_00.NSCR";
+
+struct Unk02145f98B data_0213dd8c = {0,
+                                     '----',
+                                     'Shop',
+                                     (s32(*)()) func_0209e17c,
+                                     (s32(*)()) func_0209e178,
+                                     (s32(*)()) func_0209e134,
+                                     (s32(*)()) func_0209dc90,
+                                     (s32(*)()) func_0209dc18,
+                                     (s32(*)()) func_0209dc14,
+                                     (s32(*)()) func_0209db9c,
+                                     (s32(*)()) func_0209da90,
+                                     (s32(*)()) func_0209da34,
+                                     (s32(*)()) func_0209d90c};
 
 void func_0209e17c(struct Unk0209ff1cX *a0) {
     s32 v1;
@@ -205,17 +193,17 @@ void func_0209e17c(struct Unk0209ff1cX *a0) {
     }
     v10 = a0->mUnk_934;
     func_020ff1b4(v10);
-    v11 = func_020ff0dc(v10, data_0213ddd4);
-    v12 = func_020ff0dc(v10, data_0213dde8);
-    v13 = func_020ff0dc(v10, data_0213ddfc);
-    v14 = func_020ff0dc(v10, data_0213de10);
+    v11 = func_020ff0dc(v10, (u8 *) "/ht_shop_00.bnbl");
+    v12 = func_020ff0dc(v10, (u8 *) "/ht_shop_00.bncl");
+    v13 = func_020ff0dc(v10, (u8 *) "/ht_shop_00.bnll");
+    v14 = func_020ff0dc(v10, (u8 *) "/ht_shop_obj_00.nce.bncd");
     v15 = func_020ff0dc(v10, v3->mUnk_00);
     func_0210350c(2, v11);
     func_02103540(2, v12);
     func_021034d8(2, v13);
     func_0210334c(2, v14);
     func_021032f0(2, v15);
-    func_020ed458(v10, v3->mUnk_04, v3->mUnk_08, data_0213de2c, data_0213de44);
+    func_020ed458(v10, v3->mUnk_04, v3->mUnk_08, (u8 *) "/ht_shopMask_bg_00.NSCR", (u8 *) "/ht_shopScroll_bg_00.NSCR");
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_838 = 6;
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 1;
     v16 = v2->mUnk_00;

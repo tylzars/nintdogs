@@ -55,15 +55,6 @@ extern u16 data_02146e6c[];
 extern u16 data_02146eb0[];
 extern u16 data_02146ec0[];
 extern u16 data_02146ed0[];
-extern u8 data_02146f14[];
-extern u8 data_02146f20[];
-extern u8 data_02146f2c[];
-extern u8 data_02146f44[];
-extern u8 data_02146f58[];
-extern u8 data_02146f64[];
-extern u8 data_02146f78[];
-extern u8 data_02146f8c[];
-extern u8 data_02146f90[];
 extern struct Unk02145f98B data_02146ee0;
 
 void func_02106454(struct Unk02106454X *a0);

@@ -26,25 +26,30 @@
 #include "main/code_02106ae0.h"
 #include "screen_data_unpack.h"
 
-u16 data_02146fa4[2] = {0, 0xffff};
 u16 data_02146fa8[2] = {2, 0xffff};
+u16 data_02146fa4[2] = {0, 0xffff};
 u16 data_02146fac[2] = {1, 0xffff};
 u16 data_02146fb0[4] = {0x11, 0x12, 0x13, 0xffff};
-u16 data_02146fb8[6] = {5, 8, 0xb, 0xe, 0xffff};
 u16 data_02146fc4[6] = {6, 9, 0xc, 0xf, 0xffff};
-u16 data_02146fd0[6] = {4, 7, 0xa, 0xd, 0xffff};
+u16 data_02146fb8[6] = {5, 8, 0xb, 0xe, 0xffff};
 u16 *data_02146fdc[3] = {data_02146fd0, data_02146fb8, data_02146fc4};
 u16 *data_02146fe8[3] = {data_02146fa4, data_02146fac, data_02146fa8};
+u16 data_02146fd0[6] = {4, 7, 0xa, 0xd, 0xffff};
 u16 data_02146ff4[6] = {0x29, 0x2a, 0x2b, 0x2c, 0x2d, 0xffff};
-u8 data_02147034[12] = "/clock.bnbl";
-u8 data_02147040[12] = "/clock.bncl";
-u8 data_0214704c[28] = "/fs_home_clock_obj.nce.bncd";
-u8 data_02147068[24] = "/fs_home_clock_obj.NCLR";
-u8 data_02147080[12] = "/clock.bnll";
-u8 data_0214708c[20] = "/fs_home_bg.NCLR";
-u8 data_021470a0[20] = "/fs_home_bg.NCGR";
-u8 data_021470b4[4] = {0, 0, 0, 0};
-u8 data_021470b8[20] = "/fs_home_bg.NSCR";
+
+struct Unk02145f98B data_02147000 = {0,
+                                     'Clck',
+                                     'Home',
+                                     (s32(*)()) func_021076a4,
+                                     (s32(*)()) func_0210759c,
+                                     (s32(*)()) func_02107558,
+                                     (s32(*)()) func_02107554,
+                                     (s32(*)()) func_02107550,
+                                     (s32(*)()) func_0210754c,
+                                     (s32(*)()) func_02107540,
+                                     (s32(*)()) func_02107500,
+                                     (s32(*)()) func_021074f4,
+                                     (s32(*)()) func_021074c4};
 
 void func_02108154(struct Unk02107f2c *a0) {
     a0->mUnk_14 = 1;
@@ -335,11 +340,11 @@ void func_021076a4(struct Unk021076a4 *a0) {
     if (data_02159eb4->mUnk_a8 == 3) {
         func_020ff1b4(0x1a);
     }
-    v2 = func_020ff0dc(0x1c, data_02147034);
-    v3 = func_020ff0dc(0x1c, data_02147040);
-    v4 = func_020ff0dc(0x1c, data_0214704c);
-    v5 = func_020ff0dc(0x1c, data_02147068);
-    v6 = func_020ff0dc(0x1c, data_02147080);
+    v2 = func_020ff0dc(0x1c, (u8 *) "/clock.bnbl");
+    v3 = func_020ff0dc(0x1c, (u8 *) "/clock.bncl");
+    v4 = func_020ff0dc(0x1c, (u8 *) "/fs_home_clock_obj.nce.bncd");
+    v5 = func_020ff0dc(0x1c, (u8 *) "/fs_home_clock_obj.NCLR");
+    v6 = func_020ff0dc(0x1c, (u8 *) "/clock.bnll");
     func_0210350c(2, v2);
     func_02103540(2, v3);
     func_0210334c(2, v4);
@@ -347,7 +352,7 @@ void func_021076a4(struct Unk021076a4 *a0) {
     func_021034d8(2, v6);
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_838 = 1;
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 1;
-    func_020ed458(0x1c, data_0214708c, data_021470a0, data_021470b4, data_021470b8);
+    func_020ed458(0x1c, (u8 *) "/fs_home_bg.NCLR", (u8 *) "/fs_home_bg.NCGR", (u8 *) "", (u8 *) "/fs_home_bg.NSCR");
     func_02102608(2, 2);
     v1->mUnk_00 = 0;
     func_020f2774();

@@ -21,26 +21,31 @@
 #include "main/code_02102570.h"
 #include "main/code_02103240.h"
 #include "screen_data_unpack.h"
+#include "main/code_02121b98.h"
+#include "main/code_0212101c.h"
 
 const u8 data_02131a38[16] = {4, 5, 6, 7, 8, 9, 0xa, 0xb, 0xc, 0xd, 0xe, 0xf, 0x10, 0x11, 0, 0};
 const u8 data_02131a48[16] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0xa, 0xb, 0xc, 0xd, 0, 0};
 struct Unk02121e38S data_0214baa8 = {{1, 2, 3, 4}};
 struct Unk02121e38_108 data_0214baac = {{1, 2, 3, 4}};
 struct Unk02121e38_109 data_0214bab0 = {{5, 4, 3, 2, 1}};
-struct Unk02121e38_110 data_0214bab8 = {{0x96, 0x384, 0x270f, 0x2710}};
 struct Unk02121e38_111 data_0214bac0 = {{0x12c, 0x708, 0x270f, 0x2710}};
+struct Unk02121e38_110 data_0214bab8 = {{0x96, 0x384, 0x270f, 0x2710}};
 struct Unk02121e38_112 data_0214bac8 = {{0, 0xbb8, 0x1770, 0x2328, 0x2710}};
-u8 data_0214bb08[16] = "/dogInfo.bnbl";
-u8 data_0214bb18[16] = "/dogInfo.bncl";
-u8 data_0214bb28[28] = "/fs_dogInfo_obj.nce.bncd";
-u8 data_0214bb44[16] = "/dogInfo.bnll";
-u8 data_0214bb54[24] = "/fs_dogInfo_obj.NCLR";
-u8 data_0214bb6c[20] = "/fs_dogInfo_bg.NCLR";
-u8 data_0214bb80[20] = "/fs_dogInfo_bg.NCGR";
-#pragma explicit_zero_data on
-u8 data_0214bb94[4] = "";
-#pragma explicit_zero_data reset
-u8 data_0214bb98[20] = "/fs_dogInfo_bg.NSCR";
+
+struct Unk02145f98B data_0214bad4 = {0,
+                                     'oTop',
+                                     'DInf',
+                                     (s32(*)()) func_02121e38,
+                                     (s32(*)()) func_02121e34,
+                                     (s32(*)()) func_02121e30,
+                                     (s32(*)()) func_02121b98,
+                                     (s32(*)()) func_02121b94,
+                                     (s32(*)()) func_02121b90,
+                                     (s32(*)()) func_02121b70,
+                                     (s32(*)()) func_02121b44,
+                                     (s32(*)()) func_02121b40,
+                                     (s32(*)()) func_02121b24};
 
 void func_02121e38(struct Unk02121e38Z *a0) {
     s32 i;
@@ -61,11 +66,11 @@ void func_02121e38(struct Unk02121e38Z *a0) {
     a0->mUnk_04 = a0->mUnk_00;
     v11->mUnk_00 = -2;
     func_020ff1b4(0x40);
-    v6 = func_020ff0dc(0x40, data_0214bb08);
-    v7 = func_020ff0dc(0x40, data_0214bb18);
-    v8 = func_020ff0dc(0x40, data_0214bb28);
-    v9 = func_020ff0dc(0x40, data_0214bb44);
-    v10 = func_020ff0dc(0x40, data_0214bb54);
+    v6 = func_020ff0dc(0x40, (u8 *) "/dogInfo.bnbl");
+    v7 = func_020ff0dc(0x40, (u8 *) "/dogInfo.bncl");
+    v8 = func_020ff0dc(0x40, (u8 *) "/fs_dogInfo_obj.nce.bncd");
+    v9 = func_020ff0dc(0x40, (u8 *) "/dogInfo.bnll");
+    v10 = func_020ff0dc(0x40, (u8 *) "/fs_dogInfo_obj.NCLR");
     func_0210350c(2, v6);
     func_02103540(2, v7);
     func_0210334c(2, v8);
@@ -237,7 +242,8 @@ void func_02121e38(struct Unk02121e38Z *a0) {
     }
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_838 = 3;
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 0;
-    func_020ed458(0x40, data_0214bb6c, data_0214bb80, data_0214bb94, data_0214bb98);
+    func_020ed458(0x40, (u8 *) "/fs_dogInfo_bg.NCLR", (u8 *) "/fs_dogInfo_bg.NCGR", (u8 *) "",
+                  (u8 *) "/fs_dogInfo_bg.NSCR");
     if (func_020280f0(v1) == 0) {
         func_02102c14(2, 2, 0);
     } else {

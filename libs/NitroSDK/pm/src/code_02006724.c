@@ -36,8 +36,6 @@
 #include "vram_bank_display_setup.h"
 #include "vram_bank_display_setup_4.h"
 
-struct Unk0214d750B *data_0214d750;
-
 void (*const data_02124d2c[4])(void *, s32, u32) = {func_0206b64c, func_0206b57c, func_0206b4ac, func_0206b3dc};
 u8 data_02134f6c[12] = "UNKNOWN ";
 u8 data_02134f78[12] = "NONE    ";

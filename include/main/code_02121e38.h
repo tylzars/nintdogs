@@ -73,15 +73,6 @@ extern struct Unk02121e38_109 data_0214bab0;
 extern struct Unk02121e38_110 data_0214bab8;
 extern struct Unk02121e38_111 data_0214bac0;
 extern struct Unk02121e38_112 data_0214bac8;
-extern u8 data_0214bb08[];
-extern u8 data_0214bb18[];
-extern u8 data_0214bb28[];
-extern u8 data_0214bb44[];
-extern u8 data_0214bb54[];
-extern u8 data_0214bb6c[];
-extern u8 data_0214bb80[];
-extern u8 data_0214bb94[];
-extern u8 data_0214bb98[];
 extern struct Unk02145f98B data_0214bad4;
 
 void func_02121e38(struct Unk02121e38Z *a0);

@@ -55,21 +55,9 @@ struct Unk02104720Z {
     /* 1cac */ s32 mUnk_1cac;
 };
 
-extern u8 data_02145a94[];
-extern u8 data_02145aa4[];
-extern u8 data_02145ab4[];
-extern u8 data_02145ab8[];
 extern u16 data_0214628c[];
 extern u16 data_02146290[];
 extern u16 data_02146294[];
-extern u8 data_021462cc[];
-extern u8 data_021462dc[];
-extern u8 data_021462ec[];
-extern u8 data_02146304[];
-extern u8 data_02146318[];
-extern u8 data_0214632c[];
-extern u8 data_02146340[];
-extern u8 data_02146344[];
 extern struct Unk02145f98B data_02145a60;
 extern struct Unk02145f98B data_02146298;
 

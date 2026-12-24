@@ -24,23 +24,28 @@
 #include "main/code_0210759c.h"
 #include "main/code_021081f0.h"
 #include "screen_data_unpack.h"
+#include "main/code_021056b0.h"
+#include "main/code_021049f0.h"
 
 u16 data_02146e58[2] = {0x11, 0xffff};
 u16 data_02146e64[4] = {9, 0xa, 0xffff, 0};
 u16 data_02146eb0[8] = {4, 0x15, 7, 0x18, 0x1b, 0xd, 1, 0xffff};
 u16 data_02146ec0[8] = {5, 0x16, 8, 0x19, 0x1c, 0xe, 2, 0xffff};
 u16 data_02146ed0[8] = {3, 0x14, 6, 0x17, 0x1a, 0xc, 0, 0xffff};
-u8 data_02146f14[12] = "/home.bnbl";
-u8 data_02146f20[12] = "/home.bncl";
-u8 data_02146f2c[24] = "/fs_home_obj.nce.bncd";
-u8 data_02146f44[20] = "/fs_home_obj.NCLR";
-u8 data_02146f58[12] = "/home.bnll";
-u8 data_02146f64[20] = "/fs_home_bg.NCLR";
-u8 data_02146f78[20] = "/fs_home_bg.NCGR";
-#pragma explicit_zero_data on
-u8 data_02146f8c[4] = "";
-#pragma explicit_zero_data reset
-u8 data_02146f90[20] = "/fs_home_bg.NSCR";
+
+struct Unk02145f98B data_02146ee0 = {0,
+                                     '@@@@',
+                                     'Home',
+                                     (s32(*)()) func_02106454,
+                                     (s32(*)()) func_0210625c,
+                                     (s32(*)()) func_02106218,
+                                     (s32(*)()) func_02105c24,
+                                     (s32(*)()) func_02105ac0,
+                                     (s32(*)()) func_02105abc,
+                                     (s32(*)()) func_0210581c,
+                                     (s32(*)()) func_021056b0,
+                                     (s32(*)()) func_021055c8,
+                                     (s32(*)()) func_02105578};
 
 void func_02106454(struct Unk02106454X *a0) {
     struct Unk02106454Y *v1;
@@ -81,11 +86,11 @@ void func_02106454(struct Unk02106454X *a0) {
     if (data_02159eb4->mUnk_a8 == 3) {
         func_020ff1b4(0x1a);
     }
-    v2 = func_020ff0dc(0x1b, data_02146f14);
-    v3 = func_020ff0dc(0x1b, data_02146f20);
-    v4 = func_020ff0dc(0x1b, data_02146f2c);
-    v5 = func_020ff0dc(0x1b, data_02146f44);
-    v6 = func_020ff0dc(0x1b, data_02146f58);
+    v2 = func_020ff0dc(0x1b, (u8 *) "/home.bnbl");
+    v3 = func_020ff0dc(0x1b, (u8 *) "/home.bncl");
+    v4 = func_020ff0dc(0x1b, (u8 *) "/fs_home_obj.nce.bncd");
+    v5 = func_020ff0dc(0x1b, (u8 *) "/fs_home_obj.NCLR");
+    v6 = func_020ff0dc(0x1b, (u8 *) "/home.bnll");
     func_0210350c(2, v2);
     func_02103540(2, v3);
     func_0210334c(2, v4);
@@ -99,7 +104,7 @@ void func_02106454(struct Unk02106454X *a0) {
         v7->mUnk_54e8.mUnk_6b18.mUnk_838 = 1;
         data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 1;
     }
-    func_020ed458(0x1b, data_02146f64, data_02146f78, data_02146f8c, data_02146f90);
+    func_020ed458(0x1b, (u8 *) "/fs_home_bg.NCLR", (u8 *) "/fs_home_bg.NCGR", (u8 *) "", (u8 *) "/fs_home_bg.NSCR");
     func_02102608(2, 2);
     v8 = 0;
     a0->mUnk_00 = v8;

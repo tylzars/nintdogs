@@ -89,15 +89,6 @@ struct Unk0209f998 {
 };
 
 extern s16 data_0213de68[];
-extern u8 data_0213deac[];
-extern u8 data_0213decc[];
-extern u8 data_0213deec[];
-extern u8 data_0213df08[];
-extern u8 data_0213df20[];
-extern u8 data_0213df40[];
-extern u8 data_0213df64[];
-extern u8 data_0213df88[];
-extern u8 data_0213df8c[];
 extern struct Unk02145f98B data_0213de78;
 
 void func_0209ef38(struct Unk0209ef38 *a0);

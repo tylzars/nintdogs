@@ -558,14 +558,8 @@ void func_021194f0(struct Unk020c4238 *a0, struct Unk0207d42cB **a1) {
     func_0211a140(0xd, a0);
 }
 
-u8 data_0214a33c[] = "Rleg";
-u8 data_0214a344[] = "Lleg";
-u8 data_0214a34c[] = "Rarm";
-u8 data_0214a354[] = "Larm";
-u8 data_0214a35c[] = "neck";
-u8 data_0214a364[] = "skl_root";
 u8 *data_0214a370[6] = {
-    data_0214a364, data_0214a354, data_0214a34c, data_0214a344, data_0214a33c, data_0214a35c,
+    (u8 *) "skl_root", (u8 *) "Larm", (u8 *) "Rarm", (u8 *) "Lleg", (u8 *) "Rleg", (u8 *) "neck",
 };
 struct Unk0214a388 data_0214a388[2] = {
     {{0, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000}},
