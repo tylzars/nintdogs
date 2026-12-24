@@ -76,8 +76,8 @@ struct Unkov006_021613b4X {
     /* 20 */ s32 mUnk_20;
     /* 24 */ s32 mUnk_24;
     /* 28 */ s32 pad_28[12];
-    /* 58 */ struct Unk021249c8 *mUnk_58;
-    /* 5c */ struct Unk021249c8 *mUnk_5c;
+    /* 58 */ struct Unkov006_021610a8V *mUnk_58;
+    /* 5c */ struct Unkov006_021610a8V *mUnk_5c;
 };
 
 struct Unkov006_021613b4Z {
