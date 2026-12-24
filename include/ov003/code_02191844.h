@@ -21,7 +21,6 @@ struct Unkov003_02191cf4U {
 
 struct Unkov003_02191cf4X {
     /* 0 */ struct Unk021399dc mUnk_00;
-    /* c */ s32 pad_0c[6];
 };
 
 void func_ov003_02191844(struct Unk0200cf88 *a0);
