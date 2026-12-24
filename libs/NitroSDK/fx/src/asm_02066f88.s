@@ -47,3 +47,23 @@ MTX_Copy43To44_:
     ldmfd sp!, {r4}
     bx lr
     .size MTX_Copy43To44_, . - MTX_Copy43To44_
+
+// Writes the 3x3 matrix r0 to r1 with rows and columns swapped, then a fourth row of zeros.
+    .global func_02066fe4
+    .type func_02066fe4, @function
+func_02066fe4:
+    stmfd sp!, {r4, r5, r6, r7, r8, r9}
+    // all nine elements
+    ldmia r0, {r2, r3, r4, r5, r6, r7, r8, r9, ip}
+    // columns 0, 1 and 2 become rows 0, 1 and 2
+    stmia r1!, {r2, r5, r8}
+    stmia r1!, {r3, r6, r9}
+    stmia r1!, {r4, r7, ip}
+    // row 3 is zero
+    mov r0, #0
+    str r0, [r1]
+    str r0, [r1, #4]
+    str r0, [r1, #8]
+    ldmfd sp!, {r4, r5, r6, r7, r8, r9}
+    bx lr
+    .size func_02066fe4, . - func_02066fe4

@@ -35,4 +35,3 @@ extern struct Unk0206582cV gThreadSystem;
 
 void func_0205e3e8();
 void func_0205e51c(s32 a0);
-s32 func_0205e39c(u32 a0, u32 a1);

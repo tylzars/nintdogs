@@ -19,3 +19,18 @@ GX_SendFifo48B:
     stmia r1, {r2, r3, ip}
     bx lr
     .size GX_SendFifo48B, . - GX_SendFifo48B
+
+// Sends 64 bytes from r0 to the one address r1 (the geometry FIFO), eight words at a time.
+    .global GX_SendFifo64B
+    .type GX_SendFifo64B, @function
+GX_SendFifo64B:
+    stmfd sp!, {r4-r8}
+    // words 0 to 7
+    ldmia r0!, {r2-r8, ip}
+    stmia r1, {r2-r8, ip}
+    // words 8 to 15
+    ldmia r0!, {r2-r8, ip}
+    stmia r1, {r2-r8, ip}
+    ldmfd sp!, {r4-r8}
+    bx lr
+    .size GX_SendFifo64B, . - GX_SendFifo64B

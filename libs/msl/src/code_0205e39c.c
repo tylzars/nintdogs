@@ -68,17 +68,3 @@ void func_0205e3e8(void) {
     }
     func_020638e8(fflush(0));
 }
-
-// non-matching: size: push {r4, r5, lr} vs push {r0, r1, r2, ip, lr}; r5, r4 vs r0, r1; mvn, and vs bic; 16 bytes
-// larger (0x5c vs 0x4c)
-s32 func_0205e39c(u32 a0, u32 a1) {
-    s32 *v1;
-    u32 v2;
-
-    a0 = (a0 & 0x1f) | ((a0 & 0x1f0000) >> 8);
-    a1 = (a1 & 0x1f) | ((a1 & 0x1f0000) >> 8);
-    v1 = GetFloatStatus();
-    v2 = *v1;
-    *v1 = (v2 & ~a0) ^ a1;
-    return (v2 & 0x1f) | ((v2 & 0x1f00) << 8) | 0x40000000;
-}

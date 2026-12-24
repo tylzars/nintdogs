@@ -6,7 +6,7 @@
     .extern func_02000914
     .extern func_020009b8
     .extern func_02000afc
-    .extern func_0205e340
+    .extern _fp_init
     .extern init_cp15
     .extern main
     .arm
@@ -81,7 +81,7 @@ Entry_clear_bss:
     ldr r0, Entry_irq_handler
     str r0, [r1]
     // three start-up calls
-    bl func_0205e340
+    bl _fp_init
     bl func_02000afc
     bl __call_static_initializers
     // jump to main (Thumb) with lr = the return-address word

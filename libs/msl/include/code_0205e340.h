@@ -18,5 +18,6 @@ struct Unk0214dfb8 {
     /* 14 */ union Unk0205e340A (*mUnk_14)(union Unk0205e340A, union Unk0205e340A, s32);
 };
 
-struct Unk0214dfb8 *func_0205e340(void);
-s32 func_0205e374(s32 a0, s32 a1);
+void _fp_init(void);
+u32 FloatStatusClearXor(u32 a0, u32 a1);
+u32 FloatFlagsClearXor(u32 a0, u32 a1);

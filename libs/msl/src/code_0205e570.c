@@ -9,7 +9,7 @@ union Unk0205e340A func_0205e708(union Unk0205e340A a0, union Unk0205e340A a1, s
 
     v1 = GetFloatTrapTable();
     if ((a2 & 0xc00000) == 0) {
-        a2 |= func_0205e374(0, 0) & 0xc00000;
+        a2 |= FloatStatusClearXor(0, 0) & 0xc00000;
     }
     switch ((u32) (a2 & 0x7c000000)) {
         case 0x40000000:
