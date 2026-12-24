@@ -232,7 +232,7 @@ void func_ov007_0215c818(struct Unkov007_0215c818Z *a0) {
                 data_ov007_0215e7fc->mUnk_40[v2] = 0;
             }
             v3 = data_ov007_0215e7fc;
-            *(s32 *) &v3->mUnk_40[1] = v3->mUnk_120;
+            v3->mUnk_40[1] = v3->mUnk_120;
             v3 = data_ov007_0215e7fc;
             WBT_RegisterBlock((WBTBlockInfoList *) &v3->mUnk_08, 0x438, data_ov007_0215e5b8, v3->mUnk_118, v3->mUnk_11c,
                               0);
@@ -250,7 +250,7 @@ void func_ov007_0215c818(struct Unkov007_0215c818Z *a0) {
                 data_ov007_0215e7fc->mUnk_40[v2] = 0;
             }
             v3 = data_ov007_0215e7fc;
-            *(s32 *) &v3->mUnk_40[0] = v3->mUnk_120;
+            v3->mUnk_40[0] = v3->mUnk_120;
             v3 = data_ov007_0215e7fc;
             WBT_RegisterBlock((WBTBlockInfoList *) &v3->mUnk_08, 0x438, data_ov007_0215e5b8, v3->mUnk_118, v3->mUnk_11c,
                               0);

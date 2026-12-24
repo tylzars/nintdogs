@@ -4,6 +4,7 @@
 #include "code_02006fd8.h"
 #include "code_02007de4.h"
 #include "main/code_020208f4.h"
+#include "main/code_020c9720.h"
 
 struct Unk020ca4f4;
 struct Unk020ca73c;
@@ -141,11 +142,18 @@ struct Unkov006_02160774_109 {
     /* 20 */ struct Unkov006_02160774W *mUnk_20;
     /* 24 */ s32 pad_24[1];
     /* 28 */ s32 (*mUnk_28)();
-    /* 2c */ struct Unkov006_02160774_108 *mUnk_2c;
+    /* 2c */ void *mUnk_2c;
+};
+
+struct Unkov006_02164260 {
+    /* 00 */ s32 *mUnk_00;
+    /* 04 */ struct Unk020c9f38 mUnk_04;
+    /* 28 */ FSArchive *mUnk_28;
+    /* 2c */ struct Unkov006_02160774_109 *mUnk_2c[5][15];
 };
 
 extern char *data_ov006_02163eb8;
-extern struct Unk020ca4f4 *data_ov006_02164260;
+extern struct Unkov006_02164260 *data_ov006_02164260;
 
 void func_ov006_02160088(struct Unkov006_02160088 *a0);
 s32 func_ov006_021600ec(void);
@@ -194,8 +202,8 @@ struct Unkov006_021610a8U {
     /* 3c */ s32 mUnk_3c[2];
     /* 44 */ s32 mUnk_44[2];
     /* 4c */ s32 mUnk_4c[2];
-    /* 54 */ struct Unkov006_021610a8V *mUnk_54;
-    /* 58 */ struct Unkov006_021610a8V *mUnk_58[2];
+    /* 54 */ struct Unk020ca73c *mUnk_54;
+    /* 58 */ struct Unk020ca73c *mUnk_58[2];
 };
 
 struct Unkov006_021610a8V {
@@ -234,9 +242,9 @@ struct Unkov006_021613b4X {
     /* 1c */ s32 mUnk_1c;
     /* 20 */ s32 mUnk_20;
     /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 pad_28[12];
-    /* 58 */ struct Unkov006_021610a8V *mUnk_58;
-    /* 5c */ struct Unkov006_021610a8V *mUnk_5c;
+    /* 28 */ MtxFx43 mUnk_28;
+    /* 58 */ struct Unk020ca73c *mUnk_58;
+    /* 5c */ struct Unk020ca73c *mUnk_5c;
 };
 
 struct Unkov006_021613b4Z {
@@ -330,7 +338,7 @@ struct Unkov006_021640e0 {
 
 extern char *data_ov006_02163f20;
 extern s32 data_ov006_021640c0[];
-extern struct Unkov006_02161f1cV data_ov006_021640e0[8];
+extern MtxFx43 data_ov006_021640e0[8];
 
 struct Unkov006_02161c64;
 struct Unkov006_021640e0B;
@@ -370,10 +378,10 @@ struct Unkov006_02161f1cU {
 };
 
 struct Unkov006_02161f1cX {
-    /* 00 */ s32 pad_00[1];
+    /* 00 */ s32 mUnk_00;
     /* 04 */ Vec3 mUnk_04[8];
     /* 64 */ Vec3 mUnk_64[8];
-    /* c4 */ struct Unk021249c8 *mUnk_c4;
+    /* c4 */ struct Unk020ca73c *mUnk_c4;
     /* c8 */ MtxFx43 mUnk_c8;
 };
 
@@ -406,7 +414,7 @@ struct Unkov006_021627e8Z {
 };
 
 extern char *data_ov006_02163f54;
-extern u8 *data_ov006_02163f9c[];
+extern char *data_ov006_02163f9c[];
 extern char *data_ov006_02163fd4;
 extern char *data_ov006_02163ff0;
 extern struct Unkov006_02164264 *data_ov006_02164264;

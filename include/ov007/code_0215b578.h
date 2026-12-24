@@ -51,7 +51,7 @@ struct Unkov007_0215e7fcB {
     /* 114 */ s32 mUnk_114;
     /* 118 */ void *mUnk_118;
     /* 11c */ s32 mUnk_11c;
-    /* 120 */ s32 mUnk_120;
+    /* 120 */ void *mUnk_120;
     /* 124 */ s32 mUnk_124;
     /* 128 */ s32 mUnk_128;
     /* 12c */ s16 mUnk_12c;

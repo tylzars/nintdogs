@@ -183,11 +183,11 @@ void func_ov006_0216341c(s32 *a0) {
     data_ov006_02164264->mUnk_16c = func_0207e0d0(b0);
     ArchiveUnload(v1);
     v2 = data_ov006_02164264;
-    func_020739e8(v2->mUnk_160, (NNSG2dPaletteData **) &v2->mUnk_170);
+    func_020739e8(v2->mUnk_160, &v2->mUnk_170);
     v3 = data_ov006_02164264;
-    func_02073978(v3->mUnk_164, (struct Unk0214cf5cB **) &v3->mUnk_174);
+    func_02073978(v3->mUnk_164, &v3->mUnk_174);
     v4 = data_ov006_02164264;
-    func_020739e8(v4->mUnk_168, (NNSG2dPaletteData **) &v4->mUnk_178);
+    func_020739e8(v4->mUnk_168, &v4->mUnk_178);
     v5 = data_ov006_02164264;
     NNS_G2dGetUnpackedScreenData(v5->mUnk_16c, (NNSG2dBinaryBlockHeader **) &v5->mUnk_17c);
     data_ov006_02164264->mUnk_00 = 0;
@@ -267,8 +267,7 @@ void func_ov006_02163050(void) {
             b16.mUnk_0c = v14;
             b16.mUnk_04 = 1;
             b16.mUnk_08 = v18;
-            func_020fbe04((Unk02085d14 *) ((s32) v17->mUnk_15c), v17->mUnk_158,
-                          (void *) ((s32) data_02159eb4->mUnk_1de8), &b16, v14, 0x28);
+            func_020fbe04(v17->mUnk_15c, v17->mUnk_158, (void *) data_02159eb4->mUnk_1de8, &b16, v14, 0x28);
         }
         v4++;
     } while (v4 < 3);
@@ -291,8 +290,8 @@ void func_ov006_02163050(void) {
                     b16.mUnk_0a = 0;
                     b16.mUnk_0c = 0;
                     b16.mUnk_04 = 1;
-                    func_020fbe04((Unk02085d14 *) v24->mUnk_15c, v24->mUnk_158,
-                                  (void *) ((s32) data_02159eb4->mUnk_1de8), &b16, 0, v24->mUnk_11a[v19][v20]);
+                    func_020fbe04(v24->mUnk_15c, v24->mUnk_158, (void *) data_02159eb4->mUnk_1de8, &b16, 0,
+                                  v24->mUnk_11a[v19][v20]);
                 }
             }
             v19--;
@@ -315,35 +314,34 @@ void func_ov006_02163050(void) {
         b16.mUnk_0a = 0;
         b16.mUnk_0c = 0;
         b16.mUnk_04 = 1;
-        func_020fbe04((Unk02085d14 *) v31->mUnk_15c, v31->mUnk_158, (void *) ((s32) data_02159eb4->mUnk_1de8), &b16, 0,
-                      v31->mUnk_106[v28]);
+        func_020fbe04(v31->mUnk_15c, v31->mUnk_158, (void *) data_02159eb4->mUnk_1de8, &b16, 0, v31->mUnk_106[v28]);
         v28--;
     } while (v28 >= 0);
 }
 
 void func_ov006_02162ef8(void) {
     s32 v1;
-    struct Unkov006_02162ef8Z *v2;
-    struct Unkov006_02162ef8 *v3;
+    struct Unkov006_02162ef8C *v2;
+    struct Unk0214cf5cB *v3;
 
     if (data_ov006_02164264->mUnk_180 == 0) {
         return;
     }
     GXS_SetGraphicsMode(0);
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & 0x43) | 0x504;
-    v1 = GetLayoutObjDataSize((Unk02085d14 *) data_ov006_02164264->mUnk_15c);
-    NNS_GfdRegisterNewVramTransferTask(0x23, 0, GetLayoutObjData((Unk02085d14 *) data_ov006_02164264->mUnk_15c), v1);
-    v2 = (struct Unkov006_02162ef8Z *) data_ov006_02164264->mUnk_17c;
-    NNS_GfdRegisterNewVramTransferTask(0x19, 0, v2->mUnk_0c, v2->mUnk_08);
+    v1 = GetLayoutObjDataSize(data_ov006_02164264->mUnk_15c);
+    NNS_GfdRegisterNewVramTransferTask(0x23, 0, GetLayoutObjData(data_ov006_02164264->mUnk_15c), v1);
+    v2 = data_ov006_02164264->mUnk_17c;
+    NNS_GfdRegisterNewVramTransferTask(0x19, 0, &v2->mUnk_0c, v2->mUnk_08);
     v3 = data_ov006_02164264->mUnk_174;
     NNS_GfdRegisterNewVramTransferTask(0x15, 0, v3->mUnk_14, v3->mUnk_10);
-    NNS_GfdRegisterNewVramTransferTask(0x1e, 0, data_ov006_02164264->mUnk_170->mUnk_0c, 0x1c0);
-    NNS_GfdRegisterNewVramTransferTask(0x1f, 0, data_ov006_02164264->mUnk_178->mUnk_0c, 0x1c0);
+    NNS_GfdRegisterNewVramTransferTask(0x1e, 0, data_ov006_02164264->mUnk_170->mRawData, 0x1c0);
+    NNS_GfdRegisterNewVramTransferTask(0x1f, 0, data_ov006_02164264->mUnk_178->mRawData, 0x1c0);
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 1;
-    *(volatile s32 *) 0x4001000 = *(volatile s32 *) 0x4001000 | 0x1200;
-    *(volatile s32 *) 0x4001000 = *(volatile s32 *) 0x4001000 & ~0xc00;
+    reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT | 0x1200;
+    reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0xc00;
     reg_G2S_DB_BLDCNT = 0;
-    *(volatile s32 *) 0x4001014 = 0;
+    reg_G2S_DB_BG1OFS = 0;
 }
 
 void func_ov006_02162b8c(void) {

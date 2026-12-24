@@ -2,6 +2,8 @@
 
 #include "code_020742bc.h"
 #include "types.h"
+#include "code_02085d14.h"
+#include "graphic_resource_unpack.h"
 
 struct Unk020c93d4;
 struct Unk020ca3a8;
@@ -319,14 +321,14 @@ struct Unkov006_02164264 {
     /* 142 */ u8 mUnk_142[20];
     /* 156 */ u8 pad_156[0x2];
     /* 158 */ struct Unk020fbde0 *mUnk_158;
-    /* 15c */ struct Unk02085d28 *mUnk_15c;
+    /* 15c */ Unk02085d14 *mUnk_15c;
     /* 160 */ void *mUnk_160;
     /* 164 */ void *mUnk_164;
     /* 168 */ void *mUnk_168;
     /* 16c */ void *mUnk_16c;
-    /* 170 */ struct Unkov006_02162ef8B *mUnk_170;
-    /* 174 */ struct Unkov006_02162ef8 *mUnk_174;
-    /* 178 */ struct Unkov006_02162ef8B *mUnk_178;
+    /* 170 */ NNSG2dPaletteData *mUnk_170;
+    /* 174 */ struct Unk0214cf5cB *mUnk_174;
+    /* 178 */ NNSG2dPaletteData *mUnk_178;
     /* 17c */ struct Unkov006_02162ef8C *mUnk_17c;
     /* 180 */ s32 mUnk_180;
     /* 184 */ s32 mUnk_184;

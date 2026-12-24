@@ -132,7 +132,7 @@ void func_ov007_0215d790(void) {
     MIi_CpuClear32(b4, v9->mUnk_04, v9->mUnk_00 << 3);
     func_020075b8(v1);
     func_ov007_0215de54(v1);
-    *(volatile s32 *) 0x4000000 = *(volatile s32 *) 0x4000000 | 0x200;
+    reg_GX_DISPCNT = reg_GX_DISPCNT | 0x200;
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x400;
     reg_G2_BG1CNT = reg_G2_BG1CNT & ~3;
     reg_G2_BG1CNT = reg_G2_BG1CNT & ~0x40;
@@ -154,7 +154,7 @@ void func_ov007_0215d6e8(void) {
     func_02003de8(0x1e);
     for (;;) {
         func_0200412c();
-        func_020ca618((struct Unk02159e2c *) data_ov007_0215e8cc->mUnk_00);
+        func_020ca618(data_ov007_0215e8cc->mUnk_00);
         func_ov007_0215d11c();
         func_ov007_0215da98();
         func_02003fa4();

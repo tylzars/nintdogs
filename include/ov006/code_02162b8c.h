@@ -5,14 +5,7 @@
 
 struct Unk0200cf88;
 struct Unkov006_02162b8cW;
-struct Unkov006_02162ef8Z;
 struct Unkov006_02164264;
-
-struct Unkov006_02162ef8Z {
-    /* 0 */ s32 pad_00[2];
-    /* 8 */ s32 mUnk_08;
-    /* c */ u8 mUnk_0c[0x4];
-};
 
 struct Unkov006_02162b8cW {
     /* 0 */ s32 mUnk_00;

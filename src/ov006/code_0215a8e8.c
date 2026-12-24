@@ -13,14 +13,14 @@
 #include "sin_cos_table.h"
 
 static inline BOOL func_ov006_0215a8e8_inline(struct Unkov006_0215e870 *a0, struct Unkov006_0215a8e8T **a1,
-                                              struct Unkov006_0215a8e8Z **a2) {
+                                              struct Unk0200cfc8Z **a2) {
     struct Unkov006_0215a8e8T *v1;
 
     if (a0 != 0) {
         v1 = func_0200c488(a0->mUnk_30, (s16) a0->mUnk_2c);
         *a1 = v1;
         if (v1 != 0) {
-            *a2 = (struct Unkov006_0215a8e8Z *) ((u8 *) data_0214da7c->mUnk_18 + (s16) v1->mUnk_20 * (s16) 0x24);
+            *a2 = &data_0214da7c->mUnk_18[(s16) v1->mUnk_20];
             if (*a2 != 0) {
                 return TRUE;
             }
@@ -29,7 +29,7 @@ static inline BOOL func_ov006_0215a8e8_inline(struct Unkov006_0215e870 *a0, stru
     return FALSE;
 }
 
-static inline struct Unkov006_0215a8e8U *func_ov006_0215a8e8_inline2(struct Unkov006_0215a8e8Z *a0,
+static inline struct Unkov006_0215a8e8U *func_ov006_0215a8e8_inline2(struct Unk0200cfc8Z *a0,
                                                                      struct Unkov006_0215e870 *a1, s16 a2) {
     struct Unkov006_0215a8e8U *v1;
 
@@ -40,10 +40,9 @@ static inline struct Unkov006_0215a8e8U *func_ov006_0215a8e8_inline2(struct Unko
         a2 = a0->mUnk_02 - 1;
     }
     if (a1->mUnk_34 == 0) {
-        v1 = (struct Unkov006_0215a8e8U *) ((s16) (a0->mUnk_00 + a2) * (s16) 0x44 + (u8 *) data_0214da7c->mUnk_1c);
+        v1 = (struct Unkov006_0215a8e8U *) &data_0214da7c->mUnk_1c[(s16) (a0->mUnk_00 + a2)];
     } else if (a1->mUnk_34 == 1) {
-        v1 = (struct Unkov006_0215a8e8U *) ((s16) (a0->mUnk_00 + a0->mUnk_02 - 1 - a2) * (s16) 0x44 +
-                                            (u8 *) data_0214da7c->mUnk_1c);
+        v1 = (struct Unkov006_0215a8e8U *) &data_0214da7c->mUnk_1c[(s16) (a0->mUnk_00 + a0->mUnk_02 - 1 - a2)];
     }
     return v1;
 }
@@ -55,7 +54,7 @@ static inline u16 func_ov006_0215a8e8_inline3(u32 a0) {
     return ((u16) v1 * a0) >> 0x10;
 }
 
-static inline s32 func_ov006_0215a8e8_inline5(const struct Unkov006_0215a8e8Z *a0) {
+static inline s32 func_ov006_0215a8e8_inline5(const struct Unk0200cfc8Z *a0) {
     return a0->mUnk_02;
 }
 
@@ -69,7 +68,7 @@ void func_ov006_0215a8e8(struct Unk0200cf88 *a0) {
     s32 v3;
     struct Unkov006_0215e870 *v4;
     struct Unkov006_0215a8e8T *v5;
-    struct Unkov006_0215a8e8Z *v6;
+    struct Unk0200cfc8Z *v6;
     struct Unkov006_0215a8e8U *v7;
     struct Unkov006_0215a8e8U *v8;
     struct Unkov006_0215a8e8U *v9;
@@ -194,7 +193,7 @@ void func_ov006_0215a8e8(struct Unk0200cf88 *a0) {
         } else {
             v13 = func_ov006_0215a8e8_inline4(-v12, a0->mUnk_2b8.x) + func_ov006_0215a8e8_inline4(v11, a0->mUnk_2b8.z);
         }
-        VEC_Subtract(&a0->mUnk_2a0, (Vec3 *) &a0->mUnk_2b8.x, &b60);
+        VEC_Subtract(&a0->mUnk_2a0, &a0->mUnk_2b8, &b60);
         for (j = 0; j < func_ov006_0215a8e8_inline5(v6); j++) {
             if (j != a0->mUnk_474) {
                 v16 = func_ov006_0215a8e8_inline2(v6, v4, j);
@@ -205,7 +204,7 @@ void func_ov006_0215a8e8(struct Unk0200cf88 *a0) {
                     b84.z -= v12;
                     b72.x += v11;
                     b72.z += v12;
-                    if (func_0200b4c0(&b72, &b84, &a0->mUnk_2a0, (u8 *) &b60) != 0) {
+                    if (func_0200b4c0(&b72, &b84, &a0->mUnk_2a0, &b60) != 0) {
                         v14 = 1 << j;
                         if (a0->mUnk_470 > v14 || (a0->mUnk_470 & v14) != 0 || ((j & 1) != 0 ? -v13 : v13) > 0) {
                             a0->mUnk_470 |= 1 << v6->mUnk_02;
