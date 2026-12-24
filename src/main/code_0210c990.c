@@ -31,7 +31,7 @@
 #include "main/code_0210b39c.h"
 #include "main/code_0210d5dc.h"
 
-u8 data_0214a008[12] = {0, 0, 0, 0, 0x34, 3, 0, 0, 2, 8, 0, 0};
+struct Unk0210d3dcZ data_0214a008 = {{0, 0x334, 0x802}};
 
 void func_0210d51c(struct Unk020a7400 *a0, Vec3 *a1) {
     s32 v7;
@@ -91,7 +91,7 @@ void func_0210d3dc(struct Unk020a7400 *a0, s32 a1) {
     s32 v10;
     struct Unk0210d3dcZ b0;
 
-    b0 = *(struct Unk0210d3dcZ *) data_0214a008;
+    b0 = data_0214a008;
     v1 = 0;
     v2 = a0->mUnk_214->mUnk_10;
     if (v2 > 0x12c) {

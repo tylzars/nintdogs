@@ -109,7 +109,7 @@ void func_02115ea0(struct Unk02115e58 *a0) {
 
     v1 = func_02044980(a0->mUnk_9c);
     v2 = a0->mUnk_214;
-    if (data_02159eb4->mUnk_48b8 == 1 || data_02159eb4->mUnk_48b8 == 4) {
+    if (data_02159eb4->mUnk_4000.mUnk_8b8 == 1 || data_02159eb4->mUnk_4000.mUnk_8b8 == 4) {
         v2->mUnk_5c = 1;
         if (a0->mUnk_94 == 0x64) {
             func_020d2c38();

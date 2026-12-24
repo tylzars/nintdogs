@@ -7,7 +7,7 @@
 #include "main/code_020fbab8.h"
 
 void func_0210309c(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, u16 a6, s32 a7, s32 a8) {
-    struct Unk0210309cX *v1;
+    struct Unk02006cb4 *v1;
     struct Unk0210309cZ *v2;
     struct Unk02102c34X *v3;
     struct Unk0210309cT *v4;
@@ -32,7 +32,7 @@ void func_0210309c(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, u16 a6, s32 a
             v1 = data_02159eb4->mUnk_1de8;
             break;
     }
-    v2 = &v1->mUnk_04->mUnk_00[a7];
+    v2 = &((struct Unk0210309cY *) v1->mUnk_04)->mUnk_00[a7];
     func_02066718(&b0, ((s16 *) data_02124e64)[a6 >> 4 << 1], ((s16 *) data_02124e64)[(a6 >> 4 << 1) + 1]);
     func_0206670c(&b16, a4, a5);
     func_02066724(&b0, &b16, &b32);

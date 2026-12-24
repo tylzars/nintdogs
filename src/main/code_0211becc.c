@@ -70,8 +70,8 @@ void func_0211bed4(struct Unk0211bed4V *a0) {
         func_020f1ba4(0, v4, data_0213183c[v6], data_02131840[v6],
                       func_020cbbe8(data_02159e30->mUnk_30, 0xc9, (u16 *) v6));
     }
-    data_02159eb4->mUnk_c838 = 4;
-    data_02159eb4->mUnk_c83c = 0;
+    data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_838 = 4;
+    data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 0;
     func_020ed458(0x12, data_0214b48c, data_0214b4a8, data_0214b4c4, data_0214b4e0);
     for (v7 = 0; v7 < 0x12; v7++) {
         func_02102ecc(2, data_02131868[v7], a0->mUnk_14 << 4 >> 0x10, a0->mUnk_18 << 4 >> 0x10);

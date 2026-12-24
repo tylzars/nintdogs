@@ -34,7 +34,7 @@ s32 func_020f4818(void) {
     s32 v5;
     s32 v6;
 
-    v1 = (*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00;
+    v1 = data_02159eb4;
     v2 = 1;
     v3 = (struct Unk020ee564 *) ((u8 *) &v1->mUnk_1dec + 0x294);
     if (v1->mUnk_5028.mUnk_0c == 0 && (v4 = data_02159e94->mUnk_7e) >= 0) {
@@ -311,9 +311,9 @@ void func_020f3ca0(struct Unk020f3c6c *a0) {
         a0->mUnk_04 = 1;
         a0->mUnk_58 = 0;
         func_020f434c(a0);
-        func_020f4084((*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00->mUnk_11158);
+        func_020f4084(data_02159eb4->mUnk_11158);
         func_020f85c8();
-        (*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00->mUnk_5028.mUnk_0c = 1;
+        data_02159eb4->mUnk_5028.mUnk_0c = 1;
         func_02108378(&a0->mUnk_198, 3, data_02144ce0, 0x17, -0x40, 0, 0x10);
         func_02108378(&a0->mUnk_1b8, 1, data_02144ce0, 0x17, -0x40, 0, 0x10);
         func_021083fc(&a0->mUnk_1d8, 3, data_02144ce8, 0x1c, -0x61, 0x36, 0x10);

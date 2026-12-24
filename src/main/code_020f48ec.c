@@ -252,11 +252,11 @@ void func_020f4afc(void) {
 }
 
 static inline void func_020f49e0_inline(void) {
-    struct Unk0209f304_108 *v1;
+    struct Unk0215a028 *v1;
 
     data_02159eb4->mUnk_48bc = 4;
     v1 = data_02159eb4;
-    v1->mUnk_1d30 = v1->mUnk_b8;
+    v1->mUnk_1000.mUnk_d30 = v1->mUnk_b8;
 }
 
 void func_020f49e0(struct Unk020f3c6c *a0) {
@@ -277,7 +277,7 @@ void func_020f49e0(struct Unk020f3c6c *a0) {
         return;
     }
     if (func_02107d0c(&a0->mUnk_15c) != 0) {
-        data_02159eb4->mUnk_4858 = 0;
+        data_02159eb4->mUnk_4000.mUnk_858 = 0;
         data_02159eb4->mUnk_48bc = 3;
     }
 }

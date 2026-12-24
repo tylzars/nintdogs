@@ -206,8 +206,8 @@ void func_0211f270(struct Unk0211fa88 *a0) {
         func_02102c14(2, (u16) v68, v69);
         v68++;
     } while (v68 < 0x43);
-    data_02159eb4->mUnk_c838 = 4;
-    data_02159eb4->mUnk_c83c = 0;
+    data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_838 = 4;
+    data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 0;
     func_020ed458(0x13, data_0214b770, data_0214b788, data_0214b7a0, data_0214b7b8);
     if (data_02159eb4->mUnk_bc != 0xf) {
         if (v1->mUnk_04 != 0) {

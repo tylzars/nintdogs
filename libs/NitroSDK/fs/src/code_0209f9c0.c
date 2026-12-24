@@ -314,8 +314,8 @@ void func_0209f9c0(struct Unk0209f9c0Z *a0) {
     func_0210334c(2, v5);
     func_021032f0(2, v6);
     func_020ed458(0x22, data_0213e054, data_0213e06c, data_0213e084, data_0213e088);
-    data_02159eb4->mUnk_c838 = 5;
-    data_02159eb4->mUnk_c83c = 1;
+    data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_838 = 5;
+    data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 1;
     func_020ff1b4(0x33);
     func_020ed370(0x33, data_0213e09c, data_0213e0b4, data_0213e0cc, data_0213e0e4);
     func_020ed59c(2, 0, 3);

@@ -205,15 +205,15 @@ s32 func_021028e4(s32 a0, s32 a1, s32 a2, s32 a3) {
     switch (a0) {
         case 0:
         case 1:
-            v1 = data_02159eb4->mUnk_485c;
+            v1 = data_02159eb4->mUnk_4000.mUnk_85c;
             break;
         case 2:
         case 3:
-            v1 = data_02159eb4->mUnk_4860;
+            v1 = data_02159eb4->mUnk_4000.mUnk_860;
             break;
     }
     if (v1 != 0) {
-        v2 = func_021028e4_inline((RectTable *) data_02159eb4->mUnk_1dec[a0].mUnk_04, a1, a2, a3);
+        v2 = func_021028e4_inline(data_02159eb4->mUnk_1dec[a0].mUnk_04, a1, a2, a3);
         return v2;
     }
     return -1;
@@ -248,15 +248,15 @@ s32 func_021027bc(s32 a0, s32 a1, s32 a2) {
     switch (a0) {
         case 0:
         case 1:
-            v1 = data_02159eb4->mUnk_485c;
+            v1 = data_02159eb4->mUnk_4000.mUnk_85c;
             break;
         case 2:
         case 3:
-            v1 = data_02159eb4->mUnk_4860;
+            v1 = data_02159eb4->mUnk_4000.mUnk_860;
             break;
     }
     if (v1 != 0) {
-        v2 = func_021027bc_inline((RectTable *) data_02159eb4->mUnk_1dec[a0].mUnk_04, a1, a2);
+        v2 = func_021027bc_inline(data_02159eb4->mUnk_1dec[a0].mUnk_04, a1, a2);
     } else {
         v2 = -1;
     }
@@ -264,7 +264,7 @@ s32 func_021027bc(s32 a0, s32 a1, s32 a2) {
 }
 
 void func_02102770(s32 a0, s32 a1) {
-    struct Unk0209f304_108 *v1;
+    struct Unk0215a028 *v1;
 
     v1 = data_02159eb4;
     func_020fbde0((struct Unk020fbde0 *) v1->mUnk_1dec[a0].mUnk_08, v1->mUnk_283c[a0], a1);
@@ -276,7 +276,7 @@ void func_02102704(void) {
     s32 v3;
 
     for (v1 = 0; v1 < 4; v1++) {
-        v2 = &(*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00->mUnk_283c + ((u32) v1 << 7);
+        v2 = &data_02159eb4->mUnk_283c[0][0] + ((u32) v1 << 7);
         for (v3 = 0; v3 < 0x80; v3++, v2++) {
             v2->mUnk_00 = 0;
             v2->mUnk_06 = 0;

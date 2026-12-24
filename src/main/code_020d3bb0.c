@@ -11,6 +11,7 @@
 #include "main/code_020d21e4.h"
 #include "vram_transfer_queue.h"
 #include "registers.h"
+#include "code_02006724.h"
 
 struct Unk020d3bb0M {
     /* 0 */ s16 mUnk_00;
@@ -39,8 +40,8 @@ s32 func_020d3bb0(struct Unk0209d90cW *a0) {
     s32 v1;
     enum { func_020d3bb0_enum } v5;
     u16 *v2;
-    struct Unk020d467cX *v3;
-    struct Unk020d467cX *v4;
+    struct Unk02007344 *v3;
+    struct Unk02007344 *v4;
     s32 v9;
     struct Unk0209b160B *v10;
     struct Unk020d3bb0D *v11;
@@ -54,19 +55,19 @@ s32 func_020d3bb0(struct Unk0209d90cW *a0) {
     struct Unk020d3bb0D *v19;
     struct Unk0209b160B *v20;
     s32 v21;
-    struct Unk020d467cX *v22;
+    struct Unk02007344 *v22;
     u16 *v24;
-    struct Unk020d467cX *v28;
+    struct Unk02007344 *v28;
     struct Unk0209b160B *v29;
     s16 v31;
-    struct Unk020d467cX *v34;
+    struct Unk02007344 *v34;
     u16 *v35;
     s32 v37;
-    struct Unk020d467cX *v39;
-    struct Unk020d467cX *v40;
+    struct Unk02007344 *v39;
+    struct Unk02007344 *v40;
     struct Unk0209b160B *v41;
-    struct Unk020d467cX *v42;
-    struct Unk020d467cX *v43;
+    struct Unk02007344 *v42;
+    struct Unk02007344 *v43;
     s32 v44;
     struct Unk020d2d84B b1;
     u8 b30[2];

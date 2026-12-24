@@ -106,7 +106,7 @@ struct Unk020edc34 *func_02120804(struct Unk02120804 *a0) {
     if (a0->mUnk_64 == 0) {
         func_020cf134(a0->mUnk_b8);
     }
-    v1 = &(*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00->mUnk_4000;
+    v1 = &data_02159eb4->mUnk_4000;
     v1->mUnk_868 = 1;
     return v1;
 }
@@ -149,8 +149,8 @@ void func_0212041c(struct Unk0211ffc0Y *a0) {
         func_020f1ba4(0, v7, data_021319c8[v1], data_021319c4[v1],
                       func_020cbbe8(data_02159e30->mUnk_30, 0xc9, (u16 *) v1));
     }
-    data_02159eb4->mUnk_c838 = 4;
-    data_02159eb4->mUnk_c83c = 0;
+    data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_838 = 4;
+    data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 0;
     func_020ed458(0x14, data_0214b87c, data_0214b894, data_0214b8ac, data_0214b8c4);
     for (v1 = 0; v1 < 8; v1++) {
         func_020ff5e8(2, data_021319cc[v1], v1 + 6, (NNSG2dBinaryFileHeader *) a0->mUnk_d0[v1].mUnk_00,
@@ -223,7 +223,7 @@ void func_0211ffc0(struct Unk0211ffc0Y *a0) {
             }
             break;
         case 1:
-            if (data_02159eb4->mUnk_4860 != 0) {
+            if (data_02159eb4->mUnk_4000.mUnk_860 != 0) {
                 v6 = data_0214d624.mUnk_00;
                 v7 = data_0214d624.mUnk_01;
                 v8 = func_021027bc(2, v6, v7);

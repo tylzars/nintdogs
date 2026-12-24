@@ -423,7 +423,7 @@ void func_020e42f4(struct Unk0203b934_108 *a0) {
             if (a0->mUnk_100 != 0) {
                 return;
             }
-            v2 = (*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00;
+            v2 = data_02159eb4;
             if (v2->mUnk_48bc == 1) {
                 func_020decd0(a0, 4);
                 func_020dec04(a0, 0);

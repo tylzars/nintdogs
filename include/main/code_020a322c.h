@@ -2,20 +2,11 @@
 
 #include "types.h"
 
-struct Unk020a322cU;
 struct Unk020a322cW;
 struct Unk020a322cX;
 struct Unk020a322cY;
 struct Unk020a322cZ;
 struct Unk02145f98B;
-
-struct Unk020a322cU {
-    /* 0000 */ s32 pad_00[1932];
-    /* 1e30 */ s32 mUnk_1e30;
-    /* 1e34 */ s32 pad_1e34[10881];
-    /* c838 */ s32 mUnk_c838;
-    /* c83c */ s32 mUnk_c83c;
-};
 
 struct Unk020a322cV {
     /* 0 */ s32 mUnk_00;

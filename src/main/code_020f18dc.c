@@ -141,11 +141,11 @@ void func_020f20fc(void) {
         if (v2->mUnk_04 != 0 && v2->mUnk_08 != 0 && v5->mUnk_194 != 0) {
             v6 = v2->mUnk_00;
             if (v6 != 0) {
-                if (v6 == 1 && ((struct Unk020f20fcX *) data_02159eb4)->mUnk_1dec == 0) {
+                if (v6 == 1 && data_02159eb4->mUnk_1dec[0].mUnk_00 == 0) {
                     NNS_GfdRegisterNewVramTransferTask(0x13, v5->mUnk_19c, v2->mUnk_10, v2->mUnk_14);
                     v5->mUnk_194 = v4;
                 }
-            } else if (((struct Unk020f20fcX *) data_02159eb4)->mUnk_2314 == 0) {
+            } else if (data_02159eb4->mUnk_1dec[2].mUnk_00 == 0) {
                 NNS_GfdRegisterNewVramTransferTask(0x23, v5->mUnk_19c, v2->mUnk_10, v2->mUnk_14);
                 v5->mUnk_194 = v3;
             }

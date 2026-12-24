@@ -132,13 +132,13 @@ void func_020d49c8(struct Unk0209d90cW *a0) {
 
 void func_020d467c(void *a0) {
     s32 v24;
-    struct Unk020d467cX *v23;
-    struct Unk020d467cX *v21;
+    struct Unk02007344 *v23;
+    struct Unk02007344 *v21;
     struct Unk0209d90cW *v1;
     s32 v19;
     s16 v18;
     s32 v20;
-    struct Unk020d467cX *v16;
+    struct Unk02007344 *v16;
     s32 v15;
     u16 *v13;
     s32 v14;
@@ -195,7 +195,7 @@ void func_020d467c(void *a0) {
         } while (v14 < 0x12);
         v12++;
     } while (v12 < 0xa);
-    v16 = (struct Unk020d467cX *) func_020073e4(a0, 0x12, 0xa, 0);
+    v16 = func_020073e4(a0, 0x12, 0xa, 0);
     b4 = 0xffff;
     MIi_CpuClear16(b4, v16->mUnk_00, v16->mUnk_10);
     v17 = &data_02130f94;
@@ -204,14 +204,14 @@ void func_020d467c(void *a0) {
     v19 = 0;
     do {
         v20 = *v17;
-        v21 = (struct Unk020d467cX *) func_020073e4(a0, 8, 2, v19);
+        v21 = func_020073e4(a0, 8, 2, v19);
         b6 = v20 | ((v20 << 0xc) | (v20 << 8) | (v20 << 4));
         MIi_CpuClear16(b6, v21->mUnk_00, v21->mUnk_10);
         (&v1->mUnk_60)[v18] = v21;
         v18++;
         v17++;
     } while (v18 < 2);
-    v23 = (struct Unk020d467cX *) func_020073e4(a0, 0x10, 2, 0);
+    v23 = func_020073e4(a0, 0x10, 2, 0);
     v24 = data_02130f94;
     b8 = v24 | ((v24 << 0xc) | (v24 << 8) | (v24 << 4));
     MIi_CpuClear16(b8, v23->mUnk_00, v23->mUnk_10);

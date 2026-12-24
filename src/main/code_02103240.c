@@ -109,7 +109,7 @@ void func_021037dc(struct Unk021037dcZ *a0) {
     if (v1 == 0) {
         return;
     }
-    NNS_GfdRegisterNewVramTransferTask(0x13, data_02159eb4->mUnk_483c, v1, a0->mUnk_1c);
+    NNS_GfdRegisterNewVramTransferTask(0x13, data_02159eb4->mUnk_4000.mUnk_83c, v1, a0->mUnk_1c);
     NNS_GfdRegisterNewVramTransferTask(0xe, 0, a0->mUnk_10, 0x1c0);
     a0->mUnk_00 = 0;
 }
@@ -132,13 +132,13 @@ void func_02103718(struct Unk02103718Z *a0) {
 }
 
 void func_021036b8(struct Unk021036b8Z *a0) {
-    struct Unk0209f304_108 *v1;
+    struct Unk0215a028 *v1;
 
     v1 = data_02159eb4;
-    if ((v1->mUnk_4870 & 0x40000000) == 0) {
+    if ((v1->mUnk_4000.mUnk_870 & 0x40000000) == 0) {
         return;
     }
-    NNS_GfdRegisterNewVramTransferTask(0x13, v1->mUnk_4840, a0->mUnk_14, a0->mUnk_1c);
+    NNS_GfdRegisterNewVramTransferTask(0x13, v1->mUnk_4000.mUnk_840, a0->mUnk_14, a0->mUnk_1c);
     NNS_GfdRegisterNewVramTransferTask(0xe, 0x1c0, a0->mUnk_10, 0x40);
     a0->mUnk_00 = 0;
 }
@@ -186,7 +186,7 @@ void func_0210350c(s32 a0, NNSG2dBinaryFileHeader *a1) {
     if (a1 == 0) {
         v1->mUnk_04 = 0;
     } else {
-        v1->mUnk_04 = a1;
+        v1->mUnk_04 = (struct RectTable *) a1;
     }
 }
 
@@ -197,7 +197,7 @@ void func_021034d8(s32 a0, NNSG2dBinaryFileHeader *a1) {
     if (a1 == 0) {
         v1->mUnk_18 = 0;
     } else {
-        v1->mUnk_18 = a1;
+        v1->mUnk_18 = (struct Unk02085ce8 *) a1;
     }
 }
 
@@ -277,17 +277,17 @@ struct Unk020f240cT *func_021032d0(s32 a0) {
 }
 
 Unk02085d14 *func_021032b0(s32 a0) {
-    return ((struct Unk021032b0Y *) data_02159eb4)->mUnk_1df8[a0].mUnk_00;
+    return data_02159eb4->mUnk_1dec[a0].mUnk_0c;
 }
 
 struct Unk02085ce8 *func_02103290(s32 a0) {
-    return ((struct Unk02103290Y *) data_02159eb4)->mUnk_1e04[a0].mUnk_00;
+    return data_02159eb4->mUnk_1dec[a0].mUnk_18;
 }
 
 s32 func_02103268(s32 a0, s32 a1) {
-    return ((struct Unk02103268W *) data_02159eb4)->mUnk_1df4[a0].mUnk_00->mUnk_0c[a1].mUnk_00;
+    return data_02159eb4->mUnk_1dec[a0].mUnk_08->mUnk_0c[a1].mUnk_00;
 }
 
 void func_02103240(s32 a0, s32 a1, s32 a2) {
-    ((struct Unk02103240W *) data_02159eb4)->mUnk_1df4[a0].mUnk_00->mUnk_0c[a1].mUnk_00 = a2;
+    data_02159eb4->mUnk_1dec[a0].mUnk_08->mUnk_0c[a1].mUnk_00 = a2;
 }

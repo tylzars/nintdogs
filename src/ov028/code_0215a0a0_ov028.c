@@ -243,7 +243,7 @@ void func_ov028_0215a710(s32 a0) {}
 void func_ov028_0215a528(void) {
     void *v1;
     void *v2;
-    s32 v3;
+    struct Unk0200562c *v3;
     void *v4;
     void *v5;
     struct Unk020ca604 *v6;
@@ -276,8 +276,8 @@ void func_ov028_0215a528(void) {
     b20.mUnk_16 = 7;
     b20.mUnk_18 = 0x10;
     b20.mUnk_10 = 0x40;
-    v3 = (s32) func_0200562c(v1, &b20);
-    func_020055fc((struct Unk02005718 *) (v3 + 0x2c), 1, 0, 0, 1, 5, 1, 0);
+    v3 = func_0200562c(v1, &b20);
+    func_020055fc(&v3->mUnk_2c, 1, 0, 0, 1, 5, 1, 0);
     v4 = func_020038a8(v1, 4);
     *(s32 *) (v4) = 0;
     *(&data_ov028_0215bfac) = v4;

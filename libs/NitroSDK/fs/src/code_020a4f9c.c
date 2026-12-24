@@ -31,8 +31,8 @@ u8 data_0213e6e4[32] = "/fs_friendList_scroll_bg.NSCR";
 u8 data_0213e704[20] = "/fs_option_bg.NSCR";
 
 void func_020a5334(s32 a0, s32 a1) {
-    struct Unk02085ce8 *v2 = data_02159eb4->mUnk_232c;
-    struct Unk020a4fbcY *v3 = func_020cd9cc(data_02159eb4->mUnk_150[a1]);
+    struct Unk02085ce8 *v2 = data_02159eb4->mUnk_1dec[2].mUnk_18;
+    struct Unk020a4fbcY *v3 = func_020cd9cc(data_02159eb4->mUnk_c4.mUnk_8c[a1]);
     s32 v4 = v3->mUnk_5c;
     u16 b24[19] = {0};
     u16 b16[4] = {0};
@@ -88,8 +88,8 @@ void func_020a4fbc(struct Unk0209ff1cX *a0) {
     func_0210334c(2, v5);
     func_021032f0(2, v6);
     func_020ed458(0x43, data_0213e6b4, data_0213e6cc, data_0213e6e4, data_0213e704);
-    data_02159eb4->mUnk_c838 = 4;
-    data_02159eb4->mUnk_c83c = 0;
+    data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_838 = 4;
+    data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 0;
     func_020f2774();
     v7 = 0;
     v8 = 0;

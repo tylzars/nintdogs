@@ -11,16 +11,16 @@
 void func_020a16b4(void) {}
 
 void func_020a166c(void) {
-    struct Unk0209f304_108 *v1;
+    struct Unk0215a028 *v1;
 
     v1 = data_02159eb4;
     if (v1->mUnk_b4 == 0x1d) {
         if (v1->mUnk_11160 == 0) {
-            v1->mUnk_4868 = 1;
+            v1->mUnk_4000.mUnk_868 = 1;
         }
         return;
     }
-    v1->mUnk_4868 = 1;
+    v1->mUnk_4000.mUnk_868 = 1;
 }
 
 static inline s32 func_020a1514_inline(const struct Unk0209fea8 *a0) {
@@ -192,7 +192,7 @@ void func_020a0e0c(struct Unk0209fea8 *a0) {
         func_02102c14(2, (u16) a0->mUnk_04, 0);
         func_02102c14(2, (u16) (a0->mUnk_04 + 2), 1);
     }
-    if (data_02159eb4->mUnk_4860 == 0) {
+    if (data_02159eb4->mUnk_4000.mUnk_860 == 0) {
         return;
     }
     v2 = data_0214d624.mUnk_00;

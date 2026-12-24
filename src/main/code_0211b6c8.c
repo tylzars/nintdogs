@@ -83,7 +83,7 @@ void func_0211b6c8(struct Unk0211b6c8Y *a0) {
             }
             break;
         case 3:
-            if (data_02159eb4->mUnk_4860 == 0) {
+            if (data_02159eb4->mUnk_4000.mUnk_860 == 0) {
                 break;
             }
             a = data_0214d624.mUnk_00;

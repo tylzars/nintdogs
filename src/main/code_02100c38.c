@@ -30,7 +30,7 @@ void func_02100c38(s32 a0, s32 a1) {
     u16 b16[18];
 
     v1 = a1;
-    v2 = &(*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00->mUnk_c4;
+    v2 = &data_02159eb4->mUnk_c4;
     v3 = 0;
     func_021013cc((struct Unk02101258B *) b16, a0);
     if (v1 < 0 || v1 >= 0x46) {

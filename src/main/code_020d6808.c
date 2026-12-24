@@ -207,7 +207,7 @@ s32 func_020d6808(void *a0) {
             } else {
                 func_020eed44(7, v1);
                 func_020f8794(0x10);
-                data_02159eb4->mUnk_5030 = 1;
+                data_02159eb4->mUnk_5028.mUnk_08 = 1;
             }
             break;
         case 4:
@@ -229,7 +229,7 @@ s32 func_020d6808(void *a0) {
         case 7:
             func_020eed44(0, v1);
             func_020f87e4();
-            data_02159eb4->mUnk_5030 = 1;
+            data_02159eb4->mUnk_5028.mUnk_08 = 1;
             break;
         case 8:
             func_020eed44(3, v1);
@@ -247,7 +247,7 @@ s32 func_020d6808(void *a0) {
         case 0xc:
             func_020eed44(0xb, v1);
             func_020f9aec();
-            data_02159eb4->mUnk_5030 = 1;
+            data_02159eb4->mUnk_5028.mUnk_08 = 1;
             func_020f97b8();
             break;
         case 0xa:
@@ -273,14 +273,14 @@ s32 func_020d6808(void *a0) {
         case 0x11:
             func_020eed44(0, v1);
             func_020f87e4();
-            data_02159eb4->mUnk_5030 = 1;
-            data_02159eb4->mUnk_5034 = 1;
+            data_02159eb4->mUnk_5028.mUnk_08 = 1;
+            data_02159eb4->mUnk_5028.mUnk_0c = 1;
             break;
         case 0x8005:
             func_020eed44(0, v1);
             func_020f87e4();
-            data_02159eb4->mUnk_5030 = 1;
-            data_02159eb4->mUnk_5034 = 1;
+            data_02159eb4->mUnk_5028.mUnk_08 = 1;
+            data_02159eb4->mUnk_5028.mUnk_0c = 1;
             break;
         case 6:
             func_020eed44(0, v1);

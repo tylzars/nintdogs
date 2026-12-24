@@ -36,7 +36,7 @@ void func_020a4964(struct Unk0209fea8 *a0) {
     s32 v16;
     s16 v17;
     s32 v18;
-    struct Unk0209f304_108 *v23;
+    struct Unk0215a028 *v23;
     s32 v24;
     s32 v25;
     s32 v26;
@@ -110,11 +110,11 @@ void func_020a4964(struct Unk0209fea8 *a0) {
         case 2:
             func_0209fea8(a0);
             v23 = data_02159eb4;
-            if (v23->mUnk_48b8 == 1) {
+            if (v23->mUnk_4000.mUnk_8b8 == 1) {
                 a0->mUnk_f0 = 5;
                 return;
             }
-            if (v23->mUnk_4860 == 0) {
+            if (v23->mUnk_4000.mUnk_860 == 0) {
                 return;
             }
             v24 = func_021027bc(2, data_0214d624.mUnk_00, data_0214d624.mUnk_01);

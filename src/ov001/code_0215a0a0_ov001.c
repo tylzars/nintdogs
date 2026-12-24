@@ -106,11 +106,10 @@ void func_ov001_0215a660(void) {
     }
     func_ov001_0215a99c();
     func_ov001_0215a740();
-    func_ov001_0215a660_inline((*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00->mUnk_1de4);
-    func_ov001_0215a660_inline((*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00->mUnk_1de8);
+    func_ov001_0215a660_inline(data_02159eb4->mUnk_1de4);
+    func_ov001_0215a660_inline(data_02159eb4->mUnk_1de8);
     v6 = data_ov001_0215c540;
-    func_020fbf44(v6->mUnk_c164, v6->mUnk_c160, (*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00->mUnk_1de8,
-                  v6->mUnk_c034, 0);
+    func_020fbf44(v6->mUnk_c164, v6->mUnk_c160, data_02159eb4->mUnk_1de8, v6->mUnk_c034, 0);
 }
 
 void func_ov001_0215a448(void) {
@@ -144,10 +143,8 @@ void func_ov001_0215a448(void) {
     }
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 8, 4, data_ov001_0215c540->mUnk_c13c >> 12,
                        16 - (data_ov001_0215c540->mUnk_c13c >> 12));
-    GX_LoadOAM((*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00->mUnk_1de4->mUnk_04, 0,
-               (*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00->mUnk_1de4->mUnk_00 << 3);
-    GXS_LoadOAM((*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00->mUnk_1de8->mUnk_04, 0,
-                (*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00->mUnk_1de8->mUnk_00 << 3);
+    GX_LoadOAM(data_02159eb4->mUnk_1de4->mUnk_04, 0, data_02159eb4->mUnk_1de4->mUnk_00 << 3);
+    GXS_LoadOAM(data_02159eb4->mUnk_1de8->mUnk_04, 0, data_02159eb4->mUnk_1de8->mUnk_00 << 3);
 }
 
 s32 func_ov001_0215a434(void) {
@@ -157,7 +154,7 @@ s32 func_ov001_0215a434(void) {
 void func_ov001_0215a430(void) {}
 
 struct Unk02004270Z *func_ov001_0215a2d4(struct Unk0207d42cB **a0) {
-    s32 v1;
+    struct Unk0200562c *v1;
     struct Unk02005e08 b16;
 
     func_02005e08(&b16);
@@ -171,13 +168,13 @@ struct Unk02004270Z *func_ov001_0215a2d4(struct Unk0207d42cB **a0) {
     b16.mUnk_1c = 4;
     b16.mUnk_1e = 8;
     b16.mUnk_10 = 0x60;
-    v1 = (s32) func_0200562c(a0, &b16);
-    func_02005554((struct Unk02005718 *) (v1 + 0x2c), 2, 0, 1, 0, 4);
-    func_0200552c((struct Unk02005718 *) (v1 + 0x2c), 1, 0, 1, 0, 8);
-    func_020055cc((struct Unk02005718 *) (v1 + 0x78), 3, 0, 0, 0, 8, 2, 0);
-    func_020055a4((struct Unk02005718 *) (v1 + 0x78), 2, 0, 0, 0, 0xc, 4);
-    func_020054cc((struct Unk0200562c *) v1, 0x200010);
-    func_020054c4((struct Unk0200562c *) v1, 0x200010);
+    v1 = func_0200562c(a0, &b16);
+    func_02005554(&v1->mUnk_2c, 2, 0, 1, 0, 4);
+    func_0200552c(&v1->mUnk_2c, 1, 0, 1, 0, 8);
+    func_020055cc(&v1->mUnk_78, 3, 0, 0, 0, 8, 2, 0);
+    func_020055a4(&v1->mUnk_78, 2, 0, 0, 0, 0xc, 4);
+    func_020054cc(v1, 0x200010);
+    func_020054c4(v1, 0x200010);
     reg_G2S_DB_BLDCNT = 0;
     *(volatile s32 *) 0x4001000 = *(volatile s32 *) 0x4001000 & ~0xe000;
     func_020075b8(a0);

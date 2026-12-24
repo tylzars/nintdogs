@@ -31,7 +31,7 @@ struct Unk0210d3dcZ {
     /* 0 */ s32 mUnk_00[3];
 };
 
-extern u8 data_0214a008[];
+extern struct Unk0210d3dcZ data_0214a008;
 
 void func_0210c990(struct Unk020a7400 *a0);
 s32 func_0210cd5c(struct Unk0206ab00 *a0, s32 a1);

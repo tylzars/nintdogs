@@ -28,7 +28,7 @@ static inline void func_0208bad4_inline(struct Unk0208bad4V *a0) {
 }
 
 s32 func_0208bad4(struct Unk0208bad4Y *a0, s32 a1) {
-    struct Unk0208bad4X *v1;
+    struct Unk0208bad4D *v1;
     struct Unk02154300 *v2;
     struct Unk0208bad4V *v3;
     s16 v4;
@@ -58,7 +58,7 @@ s32 func_0208bad4(struct Unk0208bad4Y *a0, s32 a1) {
     struct Unk0208bad4U b12;
     enum { func_0208bad4_enum } v30;
 
-    v1 = (*(struct Unk0208bad4T *) data_0213cf48).mUnk_00[a1];
+    v1 = data_0213cf48[a1];
     v2 = &data_02154300;
     a0->mUnk_24 = a1;
     v2->mUnk_06 = a1;
@@ -121,7 +121,7 @@ s32 func_0208bad4(struct Unk0208bad4Y *a0, s32 a1) {
             } else {
                 v17 = data_0215422c.mUnk_04;
                 if (a1 == 0x33 && func_02088ecc() == 0 && data_0215422c.mUnk_30 == 0) {
-                    v1 = (*(struct Unk0208bad4T *) data_0213cf48).mUnk_d0;
+                    v1 = data_0213cf48[52];
                 }
                 v18 = v1->mUnk_02;
                 if (v2->mUnk_04 == a1 && v2->mUnk_08 != 0) {

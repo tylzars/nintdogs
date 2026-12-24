@@ -15,6 +15,7 @@
 #include "main/code_020d44f4.h"
 #include "main/code_020d4d94.h"
 #include "vram_transfer_queue.h"
+#include "code_02006724.h"
 
 static inline struct Unk020d2d84B func_020d2d84_inline(void) {
     struct Unk020d2d84B b = {0};
@@ -61,7 +62,7 @@ void func_020d2d84(void) {
     s32 r;
     struct Unk0209b160B *p;
     void *q;
-    struct Unk020d467cX *o;
+    struct Unk02007344 *o;
 
     if (data_02159e60 != 0) {
         return;

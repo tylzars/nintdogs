@@ -84,8 +84,8 @@ void func_020a322c(struct Unk020a322cW *a0) {
     func_0210334c(2, v5);
     func_021032f0(2, v6);
     func_020ed458(0x2e, data_0213e438, data_0213e458, data_0213e478, data_0213e47c);
-    data_02159eb4->mUnk_c838 = 5;
-    data_02159eb4->mUnk_c83c = 1;
+    data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_838 = 5;
+    data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 1;
     a0->mUnk_00[0].mUnk_04 = func_020d04f8();
     a0->mUnk_08 = func_020cdf80();
     a0->mUnk_10 = -1;
@@ -196,7 +196,7 @@ void func_020a322c(struct Unk020a322cW *a0) {
     func_020f9614(0);
     v30 = 0;
     v31 = &a0->mUnk_ec;
-    ((struct Unk020a322cU *) data_02159eb4)->mUnk_1e30 = 3;
+    data_02159eb4->mUnk_1dec[0].mUnk_44 = 3;
     v32 = 0;
     do {
         v33 = func_0209a238(v30);

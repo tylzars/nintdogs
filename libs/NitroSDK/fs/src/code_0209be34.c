@@ -209,8 +209,8 @@ void func_0209be50(struct Unk0209ba74 *a0) {
     func_0210334c(2, v15);
     func_021032f0(2, v16);
     func_020ed458(v6, v11->mUnk_14, v11->mUnk_18, data_0213db08, v11->mUnk_1c);
-    data_02159eb4->mUnk_c838 = 1;
-    data_02159eb4->mUnk_c83c = 1;
+    data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_838 = 1;
+    data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 1;
     v17 = v1->mUnk_00;
     switch (v17) {
         case 0:
@@ -307,7 +307,7 @@ void func_0209be50(struct Unk0209ba74 *a0) {
 
         func_0209ac14(b52, 0xc, v6 * a0->mUnk_04);
         func_020f1d00(0, a0->mUnk_28[2].mUnk_00);
-        func_020f1a44(0, data_02159eb4->mUnk_232c, a0->mUnk_28[2].mUnk_00, a0->mUnk_28[2].mUnk_02, b52, 7);
+        func_020f1a44(0, data_02159eb4->mUnk_1dec[2].mUnk_18, a0->mUnk_28[2].mUnk_00, a0->mUnk_28[2].mUnk_02, b52, 7);
     }
     v33 = v1->mUnk_00;
     switch (v33) {

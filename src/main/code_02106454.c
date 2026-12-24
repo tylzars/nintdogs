@@ -49,7 +49,7 @@ void func_02106454(struct Unk02106454X *a0) {
     void *v4;
     NNSG2dBinaryFileHeader *v5;
     NNSG2dBinaryFileHeader *v6;
-    struct Unk0209f304_108 *v7;
+    struct Unk0215a028 *v7;
     s32 v8;
     s32 *v9;
     s32 v10;
@@ -93,11 +93,11 @@ void func_02106454(struct Unk02106454X *a0) {
     func_021034d8(2, v6);
     v7 = data_02159eb4;
     if (v7->mUnk_bc == 0x22) {
-        v7->mUnk_c838 = 5;
-        data_02159eb4->mUnk_c83c = 1;
+        v7->mUnk_54e8.mUnk_6b18.mUnk_838 = 5;
+        data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 1;
     } else {
-        v7->mUnk_c838 = 1;
-        data_02159eb4->mUnk_c83c = 1;
+        v7->mUnk_54e8.mUnk_6b18.mUnk_838 = 1;
+        data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 1;
     }
     func_020ed458(0x1b, data_02146f64, data_02146f78, data_02146f8c, data_02146f90);
     func_02102608(2, 2);
@@ -125,7 +125,7 @@ void func_02106454(struct Unk02106454X *a0) {
     v16 = 0;
     v17 = 0;
     do {
-        v18 = func_020f2314(v15, v11, v12, v13 + 0x17, data_02159eb4->mUnk_4844);
+        v18 = func_020f2314(v15, v11, v12, v13 + 0x17, data_02159eb4->mUnk_4000.mUnk_844);
         func_020f2664(v18, v16);
         func_020f2254(v17, v18, 0xe);
         v13++;
@@ -204,19 +204,19 @@ void func_02106454(struct Unk02106454X *a0) {
             return;
         case 0:
             func_02107b64(&a0->mUnk_18, 0);
-            data_02159eb4->mUnk_5034 = 1;
+            data_02159eb4->mUnk_5028.mUnk_0c = 1;
             func_02102c14(2, 0x11, 0);
             func_02107b64(&a0->mUnk_54, 0);
             return;
         case 1:
             func_02107b64(&a0->mUnk_18, 1);
-            data_02159eb4->mUnk_5034 = 1;
+            data_02159eb4->mUnk_5028.mUnk_0c = 1;
             func_02102c14(2, 0x11, 0);
             func_02107b64(&a0->mUnk_54, 0);
             return;
         case 2:
             func_02107b64(&a0->mUnk_18, 1);
-            data_02159eb4->mUnk_5034 = 0;
+            data_02159eb4->mUnk_5028.mUnk_0c = 0;
             func_02102c14(2, 0x11, 1);
             func_02107b64(&a0->mUnk_54, 1);
             return;

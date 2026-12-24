@@ -51,11 +51,11 @@ void func_020a3e2c(struct Unk020a3e2c *a0) {
             if (data_02159e64->mUnk_a4 != 0) {
                 func_020d2c64(2, 0xf6f, 0, (s32(*)()) func_020a4704, (s32(*)()) 1);
             }
-            if (data_02159eb4->mUnk_48b8 == 1) {
+            if (data_02159eb4->mUnk_4000.mUnk_8b8 == 1) {
                 a0->mUnk_94 = 3;
                 return;
             }
-            if (data_02159eb4->mUnk_4860 == 0) {
+            if (data_02159eb4->mUnk_4000.mUnk_860 == 0) {
                 return;
             }
             v4 = func_021027bc(2, data_0214d624.mUnk_00, data_0214d624.mUnk_01);
@@ -193,7 +193,7 @@ struct Unk020edc34 *func_020a3d38(void) {
 
     v1 = func_02003a34();
     if (v1) {
-        v1 = &(*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00->mUnk_4000;
+        v1 = &data_02159eb4->mUnk_4000;
         v1->mUnk_868 = 1;
     }
     return v1;

@@ -54,7 +54,7 @@ void func_0209f75c(struct Unk0209f75c *a0) {
     s32 v8;
     s32 v7;
     s32 v6;
-    struct Unk0209f304_108 *v5;
+    struct Unk0215a028 *v5;
     s32 v4;
     s32 v3;
     struct Unk0209f75cB *v2;
@@ -75,11 +75,11 @@ void func_0209f75c(struct Unk0209f75c *a0) {
                 return;
             }
             v5 = data_02159eb4;
-            if (v5->mUnk_48b8 == 1) {
+            if (v5->mUnk_4000.mUnk_8b8 == 1) {
                 a0->mUnk_04 = 2;
                 return;
             }
-            if (v5->mUnk_4860 == 0) {
+            if (v5->mUnk_4000.mUnk_860 == 0) {
                 return;
             }
             v6 = data_0214d624.mUnk_01;
@@ -177,11 +177,11 @@ void func_0209f6a0(s32 *a0) {
 }
 
 void func_0209f674(void) {
-    struct Unk0209f304_108 *v1;
+    struct Unk0215a028 *v1;
 
     v1 = data_02159eb4;
     if (v1->mUnk_11160 == 0) {
-        v1->mUnk_4868 = 1;
+        v1->mUnk_4000.mUnk_868 = 1;
     }
 }
 
@@ -217,8 +217,8 @@ void func_0209f304(struct Unk0209f304Y *a0) {
     func_021032f0(2, v6);
     func_021034d8(2, v7);
     func_020ed458(0x2a, data_0213df40, data_0213df64, data_0213df88, data_0213df8c);
-    data_02159eb4->mUnk_c838 = 1;
-    data_02159eb4->mUnk_c83c = 1;
+    data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_838 = 1;
+    data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 1;
     func_020ed59c(2, 1, 8);
     {
         struct Unk0209f304T b28 = {{0, 1, 2}};
@@ -269,7 +269,7 @@ void func_0209f2e0(struct Unk0209f2e0 *a0) {
 void func_0209ef38(struct Unk0209ef38 *a0) {
     s32 v1;
     s16 *v2;
-    struct Unk0209f304_108 *v3;
+    struct Unk0215a028 *v3;
     s32 v5;
     s32 v4;
     s32 v6;
@@ -280,14 +280,14 @@ void func_0209ef38(struct Unk0209ef38 *a0) {
     switch (v1) {
         case 0:
             v3 = data_02159eb4;
-            if (v3->mUnk_48b8 == 1) {
+            if (v3->mUnk_4000.mUnk_8b8 == 1) {
                 a0->mUnk_04 = 3;
                 v7 = data_0214d624.mUnk_01;
                 a0->mUnk_1c18 = data_0214d624.mUnk_00;
                 a0->mUnk_1c1a = v7;
                 return;
             }
-            if (v3->mUnk_4860 == 0) {
+            if (v3->mUnk_4000.mUnk_860 == 0) {
                 return;
             }
             v4 = data_0214d624.mUnk_01;

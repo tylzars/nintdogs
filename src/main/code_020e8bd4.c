@@ -422,7 +422,7 @@ void func_020e8c40(struct Unk0203b934_108 *a0) {
                 case 2:
                     a0->mUnk_108 = 3;
                     a0->mUnk_30 = 0;
-                    (*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00->mUnk_5028.mUnk_08 = 0;
+                    data_02159eb4->mUnk_5028.mUnk_08 = 0;
                     func_020f9874();
                     return;
                 case 3:

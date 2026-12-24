@@ -66,8 +66,8 @@ void func_02124520(struct Unk0212375c *a0) {
         func_020f2314(0, v7, v6, data_02131a9c[v1], 0);
         func_020f2314(0, v7, v6, data_02131a90[v1], 0);
     }
-    data_02159eb4->mUnk_c838 = 4;
-    data_02159eb4->mUnk_c83c = 0;
+    data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_838 = 4;
+    data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 0;
     func_020ed458(0x17, data_0214bd68, data_0214bd80, data_0214bd98, data_0214bdb0);
     a0->mUnk_4c = func_0210303c(2, 0x1b) << 0xc;
     for (v1 = 0; v1 < 3; v1++) {

@@ -28,7 +28,7 @@ void func_02121b98(struct Unk02121b98 *a0) {
     switch (v1) {
         case 0:
             func_020f9614(1);
-            v2 = (*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00;
+            v2 = data_02159eb4;
             if (v2->mUnk_4000.mUnk_8b8 == 1) {
                 a0->mUnk_04 = 2;
                 return;
@@ -66,7 +66,7 @@ void func_02121b98(struct Unk02121b98 *a0) {
             a0->mUnk_04 = 3;
             return;
         case 2:
-            if ((*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00->mUnk_48bc != 1) {
+            if (data_02159eb4->mUnk_48bc != 1) {
                 return;
             }
             a0->mUnk_48 = -1;

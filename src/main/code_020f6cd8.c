@@ -356,10 +356,10 @@ void *func_020f6d34(s32 a0, s32 a1) {
             func_020ecffc(data_0215a008->mUnk_160.mUnk_18, (struct Unk020ecffc *) data_02159f08);
             return data_02159f08;
         case 0x3000b:
-            func_020ecffc(data_02159eb4->mUnk_2f8, (struct Unk020ecffc *) data_02159f08);
+            func_020ecffc(data_02159eb4->mUnk_c4.mUnk_234, (struct Unk020ecffc *) data_02159f08);
             return data_02159f08;
         case 0x30009:
-            func_020ecffc(data_02159eb4->mUnk_2fc, (struct Unk020ecffc *) data_02159f08);
+            func_020ecffc(data_02159eb4->mUnk_c4.mUnk_238, (struct Unk020ecffc *) data_02159f08);
             return data_02159f08;
         case 0x30013:
             return func_020f7178(a1);
@@ -368,7 +368,7 @@ void *func_020f6d34(s32 a0, s32 a1) {
 }
 
 void func_020f6cd8(void) {
-    func_020cce14(&(*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00->mUnk_4cc8);
-    (*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00->mUnk_4cc8.mUnk_24 = func_020f7694;
-    (*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00->mUnk_4cc8.mUnk_28 = (u16 * (*) (u32, u32)) func_020f6d34;
+    func_020cce14(&data_02159eb4->mUnk_4cc8);
+    data_02159eb4->mUnk_4cc8.mUnk_24 = func_020f7694;
+    data_02159eb4->mUnk_4cc8.mUnk_28 = (u16 * (*) (u32, u32)) func_020f6d34;
 }

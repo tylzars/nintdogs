@@ -2,19 +2,12 @@
 
 #include "types.h"
 
-struct Unk0208bad4T;
 struct Unk0208bad4U;
 struct Unk0208bad4V;
-struct Unk0208bad4X;
 struct Unk0208bad4Y;
 struct Unk0208bad4Z;
 struct Unk02091784;
 struct Unk02091784B;
-
-struct Unk0208bad4T {
-    /* 00 */ struct Unk0208bad4X *mUnk_00[52];
-    /* d0 */ struct Unk0208bad4X *mUnk_d0;
-};
 
 struct Unk0208bad4U {
     /* 00 */ s32 pad_00[8];
@@ -31,12 +24,6 @@ struct Unk0208bad4V {
     /* 40 */ s32 pad_40[5];
     /* 54 */ s32 mUnk_54;
     /* 58 */ s16 mUnk_58;
-};
-
-struct Unk0208bad4X {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 mUnk_01;
-    /* 2 */ s16 mUnk_02;
 };
 
 struct Unk0208bad4Z {

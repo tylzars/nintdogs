@@ -111,7 +111,7 @@ void func_0209e17c(struct Unk0209ff1cX *a0) {
     s32 v48;
     s32 v49;
     s32 v50;
-    struct Unk0209f304_108 *v51;
+    struct Unk0215a028 *v51;
 
     v1 = func_020ce8c4();
     v2 = (struct Unk0209e17c *) &a0->mUnk_8c[3610];
@@ -216,8 +216,8 @@ void func_0209e17c(struct Unk0209ff1cX *a0) {
     func_0210334c(2, v14);
     func_021032f0(2, v15);
     func_020ed458(v10, v3->mUnk_04, v3->mUnk_08, data_0213de2c, data_0213de44);
-    data_02159eb4->mUnk_c838 = 6;
-    data_02159eb4->mUnk_c83c = 1;
+    data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_838 = 6;
+    data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 1;
     v16 = v2->mUnk_00;
     if (v16 <= 3) {
         switch (v16) {

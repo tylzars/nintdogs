@@ -473,7 +473,7 @@ void func_020e9868(struct Unk0203b934_108 *a0) {
     s32 v3;
     s32 v4;
     s32 v5;
-    struct Unk0209f304_108 *v6;
+    struct Unk0215a028 *v6;
 
     v1 = a0->mUnk_2e;
     v2 = 0;
@@ -517,7 +517,7 @@ void func_020e9868(struct Unk0203b934_108 *a0) {
             v5 = 0;
             v6 = data_02159eb4;
             if (v6->mUnk_b8 == 3) {
-                v5 = v6->mUnk_3c4;
+                v5 = v6->mUnk_c4.mUnk_300;
             }
             if (v5 == 0) {
                 return;

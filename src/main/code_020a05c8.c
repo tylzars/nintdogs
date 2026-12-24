@@ -81,9 +81,9 @@ void func_020a05c8(struct Unk0209fea8 *a0) {
     v5 = data_0214d624.mUnk_01;
     v6 = func_0210303c(2, v2);
     v7 = v6 + func_02102eac(2, v2);
-    v8 = (*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00;
+    v8 = data_02159eb4;
     if (v8->mUnk_4000.mUnk_860 != 0 && (data_0214d624.mUnk_02 & 1) != 0) {
-        v9 = func_02085e3c((struct Unk02085e3cZ *) v8->mUnk_1dec.mUnk_528.mUnk_04, (u16) (a0->mUnk_08 + 2));
+        v9 = func_02085e3c((struct Unk02085e3cZ *) v8->mUnk_1dec[2].mUnk_04, (u16) (a0->mUnk_08 + 2));
         v10 = 1;
         v17 = (v9->mUnk_04 + 1) / 2;
         v13 = v9->mUnk_00 << 0x14 >> 0x14;

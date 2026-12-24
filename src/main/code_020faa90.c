@@ -40,24 +40,24 @@ void func_020fad68(void) {
 
 s32 func_020fad44(void) {
     s32 v1;
-    struct Unk0209f304_108 *v2;
+    struct Unk0215a028 *v2;
 
     v1 = 0;
     v2 = data_02159eb4;
     if (v2->mUnk_b8 == 2) {
-        v1 = v2->mUnk_1d0c.mUnk_00;
+        v1 = v2->mUnk_1000.mUnk_d0c.mUnk_00;
     }
     return v1;
 }
 
 s32 func_020fad20(void) {
     s32 v1;
-    struct Unk0209f304_108 *v2;
+    struct Unk0215a028 *v2;
 
     v1 = 0;
     v2 = data_02159eb4;
     if (v2->mUnk_b8 == 2) {
-        v1 = v2->mUnk_1d0c.mUnk_04;
+        v1 = v2->mUnk_1000.mUnk_d0c.mUnk_04;
     }
     return v1;
 }
@@ -156,15 +156,15 @@ void func_020faae0(struct Unk020f4f70 *a0) {
 }
 
 s32 func_020faabc(void) {
-    return (s16) (data_02159eb4->mUnk_334 - 1);
+    return (s16) (data_02159eb4->mUnk_c4.mUnk_270 - 1);
 }
 
 void func_020faa90(s32 a0) {
-    struct Unk0209f304_108 *v1;
+    struct Unk0215a028 *v1;
     struct Unk020f9c9c *v2;
 
     v1 = data_02159eb4;
-    v2 = (struct Unk020f9c9c *) &v1->mUnk_c4;
+    v2 = &v1->mUnk_c4;
     if (v1->mUnk_b8 == 2) {
         v2->mUnk_270 = 1;
         v2->mUnk_272 = a0;

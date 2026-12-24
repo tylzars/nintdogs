@@ -235,8 +235,8 @@ void func_02121e38(struct Unk02121e38Z *a0) {
             }
         }
     }
-    data_02159eb4->mUnk_c838 = 3;
-    data_02159eb4->mUnk_c83c = 0;
+    data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_838 = 3;
+    data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 0;
     func_020ed458(0x40, data_0214bb6c, data_0214bb80, data_0214bb94, data_0214bb98);
     if (func_020280f0(v1) == 0) {
         func_02102c14(2, 2, 0);
