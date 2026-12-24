@@ -214,7 +214,7 @@ void func_020b3ea4(struct Unk020b3ea4 *a0, void *a1, s32 a2, void *a3, s32 a4, s
 void func_020b410c(struct Unk020b2d2c *a0, s32 a1);
 void func_020b4230(void);
 void func_020b4310(struct Unk02067cbcB *a0, struct Unk0206ab00 *a1, s32 a2);
-void func_020b43d0(struct Unk020b43d0 *a0, struct Unk0206ab00 *a1, s32 a2, struct Unk020b89fc *a3);
+void func_020b43d0(struct Unk020b43d0 *a0, struct Unk0206ab00 *a1, s32 a2, s32 a3);
 void func_020b450c(struct Unk020b450c *a0, struct Unk0206ab00 *a1, s32 a2);
 void func_020b4754(struct Unk020b4754 *a0, struct Unk0206ab00 *a1);
 void func_020b47fc(struct Unk020b47fcX *a0, struct Unk020b47fcW *a1, struct Unk020b47fcV *a2);

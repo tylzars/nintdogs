@@ -34,24 +34,24 @@ static inline void func_0202c2b8_inline2(struct Unk02012dc8 *a0, s32 a1) {
     if (v2 != 0) {
         switch (a1) {
             default:
-                func_020a5a1c(5, (struct Unk020b89fc *) v1);
+                func_020a5a1c(5, v1);
                 break;
             case 1:
                 if (a0->mUnk_f2 == 0x1c) {
-                    func_020a5a1c(0xb, (struct Unk020b89fc *) v1);
+                    func_020a5a1c(0xb, v1);
                 } else {
-                    func_020a5a1c(7, (struct Unk020b89fc *) v1);
+                    func_020a5a1c(7, v1);
                 }
                 break;
             case 2:
-                func_020a5a1c(9, (struct Unk020b89fc *) v1);
+                func_020a5a1c(9, v1);
                 break;
             case 4:
             case 5:
             case 6:
             case 7:
             case 8:
-                func_020a5a1c(0xd, (struct Unk020b89fc *) v1);
+                func_020a5a1c(0xd, v1);
                 break;
         }
         if (a0->mUnk_88 == data_0214da84->mUnk_07) {

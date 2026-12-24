@@ -175,7 +175,7 @@ s32 func_020a5d54(void) {
         case 1:
             return v1->mUnk_88.mUnk_3e;
         case 8:
-            return (s32) func_020b29bc(-1);
+            return func_020b29bc(-1);
         default:
             return -1;
     }
@@ -245,7 +245,7 @@ void func_020a5bf0(void) {
     func_020b95e0((struct Unk020b95e0Y *) (&data_021555f4->mUnk_88));
 }
 
-void func_020a5a1c(s32 a0, struct Unk020b89fc *a1) {
+void func_020a5a1c(s32 a0, s32 a1) {
     struct Unk021555f4 *v1;
     s32 v2;
     s32 v3;
@@ -257,11 +257,11 @@ void func_020a5a1c(s32 a0, struct Unk020b89fc *a1) {
         switch (a0) {
             case 0:
                 v3 = 0x11;
-                a1 = (struct Unk020b89fc *) -1;
+                a1 = -1;
                 break;
             case 1:
                 v3 = 2;
-                a1 = (struct Unk020b89fc *) -1;
+                a1 = -1;
                 break;
             case 2:
                 v3 = 4;

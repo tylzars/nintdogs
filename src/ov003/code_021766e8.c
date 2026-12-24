@@ -313,7 +313,7 @@ void func_ov003_021766e8(struct Unk0200cf88 *a0) {
         if (func_020dc448((struct Unk020dc448 *) data_0214da80, a0->mUnk_2e8,
                           (s32) (((s64) v9 * 0x802 + 0x800) >> 12)) != 0) {
             if (func_020399a4(a0) != 0) {
-                func_020a5a1c(4, (struct Unk020b89fc *) a0->mUnk_88);
+                func_020a5a1c(4, a0->mUnk_88);
                 func_02039948(a0);
             }
             a0->mUnk_48c = 0;

@@ -1,9 +1,8 @@
 #include "code_020c5e0c.h"
+#include "code_020c52a8.h"
 #include "sound_archive_open_and_lookup.h"
 
 void DC_StoreRange(const void *startAddr, u32 nBytes);
-void func_020c52bc(void);
-void func_020c52a8(void);
 
 // Sets pos to the start of the instrument entries.
 void SND_GetFirstInstDataPos(SNDInstPos *pos) {

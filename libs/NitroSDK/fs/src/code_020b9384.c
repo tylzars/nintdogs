@@ -60,9 +60,9 @@ void func_020b95e0(struct Unk020b95e0Y *a0) {
     func_020bb8e0((struct Unk020b95e0 *) a0);
 }
 
-void func_020b95d0(struct Unk020b89fc *a0, s32 a1, struct Unk020b89fc *a2, s32 a3) {
+void func_020b95d0(struct Unk020b89fc *a0, s32 a1, s32 a2, s32 a3) {
     a0->mUnk_30 = a1;
-    a0->mUnk_3c = (s16) a2;
+    a0->mUnk_3c = a2;
     a0->mUnk_44 = a3;
 }
 

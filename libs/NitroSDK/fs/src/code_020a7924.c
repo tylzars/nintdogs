@@ -319,9 +319,8 @@ s32 func_020a7df4(void) {
     return data_0213e8f0;
 }
 
-struct Unk020b89fc *func_020a7de0(struct Unk020b89fc *a0) {
-    data_021555fc->mUnk_08 = (s16) a0;
-    return a0;
+void func_020a7de0(s32 a0) {
+    data_021555fc->mUnk_08 = a0;
 }
 
 // non-matching: size: 4 bytes larger (0x24 vs 0x20); 6 words differ (first +0x0)

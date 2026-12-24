@@ -318,7 +318,7 @@ void func_020b33ac(struct Unk020b33ac *a0, s32 a1) {
 }
 
 // non-matching: pool, regs, order: 33 words differ (first +0x8)
-void func_020b31c4(struct Unk020b31c4 *a0, struct Unk020b89fc *a1) {
+void func_020b31c4(struct Unk020b31c4 *a0, s32 a1) {
     void *v1;
     s32 v2;
     s32 v3;
@@ -336,7 +336,7 @@ void func_020b31c4(struct Unk020b31c4 *a0, struct Unk020b89fc *a1) {
     s32 v15;
     s32 v16;
 
-    v1 = func_01ffdb08((s32) a1);
+    v1 = func_01ffdb08(a1);
     v2 = data_0213ec9c;
     v3 = func_02028120(v1);
     v4 = data_0213eca4;
@@ -388,7 +388,7 @@ void func_020b313c(struct Unk020b313c *a0) {
     a0->mUnk_24 = data_0213ec70;
 }
 
-void func_020b300c(struct Unk02067cbcB *a0, struct Unk020b89fc *a1) {
+void func_020b300c(struct Unk02067cbcB *a0, s32 a1) {
     void *v1;
     s32 v2;
     s32 v3;
@@ -400,7 +400,7 @@ void func_020b300c(struct Unk02067cbcB *a0, struct Unk020b89fc *a1) {
     s32 v9;
     s32 v10;
 
-    v1 = func_01ffdb08((s32) a1);
+    v1 = func_01ffdb08(a1);
     func_020b2a54(v1, &a0->mUnk_0c);
     v2 = data_0213ec60;
     v3 = func_02028120(v1);

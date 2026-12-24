@@ -150,7 +150,7 @@ void func_020b450c(struct Unk020b450c *a0, struct Unk0206ab00 *a1, s32 a2) {
     a0->mUnk_24 = v21;
 }
 
-void func_020b43d0(struct Unk020b43d0 *a0, struct Unk0206ab00 *a1, s32 a2, struct Unk020b89fc *a3) {
+void func_020b43d0(struct Unk020b43d0 *a0, struct Unk0206ab00 *a1, s32 a2, s32 a3) {
     s32 v1;
     struct Unk020b43d0Z *v2;
     s32 v3;
@@ -180,7 +180,7 @@ void func_020b43d0(struct Unk020b43d0 *a0, struct Unk0206ab00 *a1, s32 a2, struc
     a0->mUnk_1c = 0x1000;
     a0->mUnk_20 = 0;
     v5 = func_020a7e48();
-    v6 = func_02028120((struct Unk02027b28 *) func_01ffdb08((s32) a3)) << 1;
+    v6 = func_02028120((struct Unk02027b28 *) func_01ffdb08(a3)) << 1;
     v7 = v6 / 2 << 1;
     v8 = data_0213ed14;
     a0->mUnk_00.mUnk_00.mUnk_00.mUnk_04 = data_0213ed18 + (s32) (((s64) v8 * v7 + 0x800) >> 12);

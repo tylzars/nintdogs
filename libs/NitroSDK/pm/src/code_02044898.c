@@ -259,7 +259,7 @@ void func_020449dc(struct Unk0200cf88 *a0) {
     }
     if (a0->mUnk_88 == func_0204496c()) {
         if (func_020399a4(a0) != 0) {
-            func_020a5a1c(1, (struct Unk020b89fc *) (-1));
+            func_020a5a1c(1, -1);
             v2 = &((struct Unk020449dcW *) func_020a5fcc())->mUnk_88;
             v2->mUnk_6c = 0;
         }

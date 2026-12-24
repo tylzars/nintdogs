@@ -259,8 +259,7 @@ void func_020b89fc(struct Unk020b89fcY *a0, struct Unk020a561c *a1) {
         case 0x12:
             func_020a7dc0(b280);
             v12 = ((struct Unk020b89fcS *) func_020a5fcc())->mUnk_70;
-            func_020b43d0((struct Unk020b43d0 *) (&b48), (struct Unk0206ab00 *) b280, v12,
-                          (struct Unk020b89fc *) func_020a5d54());
+            func_020b43d0((struct Unk020b43d0 *) (&b48), (struct Unk0206ab00 *) b280, v12, func_020a5d54());
             break;
         case 0x13:
             func_020a7dc0(b292);

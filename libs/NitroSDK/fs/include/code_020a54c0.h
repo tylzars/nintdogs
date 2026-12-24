@@ -428,7 +428,7 @@ void func_020a5960(s32 a0);
 s32 func_020a59c8(void);
 void func_020a59e4(void);
 void func_020a5a00(void);
-void func_020a5a1c(s32 a0, struct Unk020b89fc *a1);
+void func_020a5a1c(s32 a0, s32 a1);
 void func_020a5bf0(void);
 void func_020a5c0c(s32 a0);
 void func_020a5c2c(struct Unk0206ab00 *a0);

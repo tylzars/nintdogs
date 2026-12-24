@@ -76,24 +76,24 @@ static inline void func_0202cde8_inline5(struct Unk02027f7c *a0, s32 a1) {
         case 0:
         case 3:
         default:
-            func_020a5a1c(5, (struct Unk020b89fc *) v1);
+            func_020a5a1c(5, v1);
             break;
         case 1:
             if (a0->mUnk_f2 == 0x1c) {
-                func_020a5a1c(0xb, (struct Unk020b89fc *) v1);
+                func_020a5a1c(0xb, v1);
             } else {
-                func_020a5a1c(7, (struct Unk020b89fc *) v1);
+                func_020a5a1c(7, v1);
             }
             break;
         case 2:
-            func_020a5a1c(9, (struct Unk020b89fc *) v1);
+            func_020a5a1c(9, v1);
             break;
         case 4:
         case 5:
         case 6:
         case 7:
         case 8:
-            func_020a5a1c(0xd, (struct Unk020b89fc *) v1);
+            func_020a5a1c(0xd, v1);
             break;
     }
     if (a0->mUnk_88 == data_0214da84->mUnk_07) {
@@ -170,23 +170,23 @@ void func_0202d804(void *a0, s32 a1) {
         case 3:
         default:
             if (v2 == data_0214da84->mUnk_07) {
-                func_020a5a1c(3, (struct Unk020b89fc *) v2);
+                func_020a5a1c(3, v2);
             } else {
-                func_020a5a1c(2, (struct Unk020b89fc *) v2);
+                func_020a5a1c(2, v2);
             }
             break;
         case 1:
-            func_020a5a1c(6, (struct Unk020b89fc *) v2);
+            func_020a5a1c(6, v2);
             break;
         case 2:
-            func_020a5a1c(8, (struct Unk020b89fc *) v2);
+            func_020a5a1c(8, v2);
             break;
         case 4:
         case 5:
         case 6:
         case 7:
         case 8:
-            func_020a5a1c(0xc, (struct Unk020b89fc *) v2);
+            func_020a5a1c(0xc, v2);
             break;
     }
     if (v1->mUnk_88 == data_0214da84->mUnk_07) {
@@ -210,24 +210,24 @@ void func_0202d6e0(struct Unk02025bfc *a0, s32 a1) {
         case 0:
         case 3:
         default:
-            func_020a5a1c(5, (struct Unk020b89fc *) v1);
+            func_020a5a1c(5, v1);
             break;
         case 1:
             if (a0->mUnk_f2 == 0x1c) {
-                func_020a5a1c(0xb, (struct Unk020b89fc *) v1);
+                func_020a5a1c(0xb, v1);
             } else {
-                func_020a5a1c(7, (struct Unk020b89fc *) v1);
+                func_020a5a1c(7, v1);
             }
             break;
         case 2:
-            func_020a5a1c(9, (struct Unk020b89fc *) v1);
+            func_020a5a1c(9, v1);
             break;
         case 4:
         case 5:
         case 6:
         case 7:
         case 8:
-            func_020a5a1c(0xd, (struct Unk020b89fc *) v1);
+            func_020a5a1c(0xd, v1);
             break;
     }
     if (a0->mUnk_88 == data_0214da84->mUnk_07) {

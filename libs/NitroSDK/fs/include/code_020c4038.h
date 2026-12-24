@@ -113,7 +113,7 @@ extern struct Unk02140c1c data_02140c1c;
 extern u8 data_02140c34[];
 extern u8 data_02140c44[];
 
-s32 func_020c4038(struct Unk020c3f1c *a0);
+void func_020c4038(struct Unk020c3f1c *a0);
 void func_020c4234(void);
 void func_020c4238(struct Unk020c4238 *a0, struct Unk0207d42cB **a1);
 void func_020c42ac(struct Unk020c4238 *a0, struct Unk0207d42cB **a1);
@@ -130,5 +130,5 @@ void func_020c4920(struct Unk020ab798 *a0, struct Unk020b15c0 *a1);
 void func_020c4938(void *a0);
 void func_020c4ab0(struct Unk021249c8 *a0);
 void func_020c4abc(struct Unk020c4238 *a0, struct Unk0207d42cB **a1);
-struct Unk020b89fc *func_020c4be4(void *a0);
+void func_020c4be4(void *a0);
 void func_020c4c88(void *a0);

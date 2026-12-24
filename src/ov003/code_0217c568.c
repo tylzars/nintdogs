@@ -127,7 +127,7 @@ void func_ov003_0217c568(struct Unk0202d3cc *a0) {
         a0->mUnk_464 = 1;
         v18 = &((struct Unkov003_0217c568T *) func_020a5fcc())->mUnk_88;
         v18->mUnk_6c = 1;
-        func_020a5a1c(0, (struct Unk020b89fc *) (-1));
+        func_020a5a1c(0, -1);
     }
     if (v5 == 0) {
         func_02037d34((struct Unk020138fc *) a0);

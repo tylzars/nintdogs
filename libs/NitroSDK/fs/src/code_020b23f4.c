@@ -35,7 +35,7 @@
 #include "main/code_020dbb00.h"
 
 // non-matching: regs: 2 words differ (first +0x94)
-void func_020b2ea8(struct Unk02067cbcB *a0, struct Unk020b89fc *a1) {
+void func_020b2ea8(struct Unk02067cbcB *a0, s32 a1) {
     void *v1;
     s32 v2;
     s32 v3;
@@ -49,7 +49,7 @@ void func_020b2ea8(struct Unk02067cbcB *a0, struct Unk020b89fc *a1) {
     s32 v11;
     u8 b0[16];
 
-    v1 = func_01ffdb08((s32) a1);
+    v1 = func_01ffdb08(a1);
     v2 = data_0213ec58;
     v3 = data_0213ec5c;
     a0->mUnk_00.mUnk_00.mUnk_00.mUnk_00 = 0;
@@ -247,7 +247,7 @@ s32 func_020b2a08(void) {
     return 0;
 }
 
-struct Unk020b89fc *func_020b29bc(s32 a0) {
+s32 func_020b29bc(s32 a0) {
     s32 v1;
     void *v2;
 
@@ -256,10 +256,10 @@ struct Unk020b89fc *func_020b29bc(s32 a0) {
         v1 = (s16) (v1 + 1);
         v2 = func_01ffdb08(v1);
         if (v2 != 0 && func_02033edc(v2) == 0) {
-            return (struct Unk020b89fc *) v1;
+            return v1;
         }
     } while (v1 < 3);
-    return (struct Unk020b89fc *) (-1);
+    return -1;
 }
 
 s32 func_020b2970(void) {
@@ -275,30 +275,30 @@ s32 func_020b2970(void) {
     return 0;
 }
 
-struct Unk020b89fc *func_020b2924(void) {
+s32 func_020b2924(void) {
     s16 v1;
     void *v2;
 
     for (v1 = 0; v1 < 3; v1++) {
         v2 = func_01ffdb08(v1);
         if (v2 != 0 && func_02027494(v2) == 2) {
-            return (struct Unk020b89fc *) v1;
+            return v1;
         }
     }
-    return (struct Unk020b89fc *) (-1);
+    return -1;
 }
 
-struct Unk020b89fc *func_020b28d8(void) {
+s32 func_020b28d8(void) {
     s16 v1;
     void *v2;
 
     for (v1 = 0; v1 < 3; v1++) {
         v2 = func_01ffdb08(v1);
         if (v2 != 0 && func_02034d9c(v2) != 0) {
-            return (struct Unk020b89fc *) v1;
+            return v1;
         }
     }
-    return (struct Unk020b89fc *) (-1);
+    return -1;
 }
 
 s32 func_020b2874(void) {

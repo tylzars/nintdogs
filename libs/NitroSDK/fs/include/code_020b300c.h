@@ -204,9 +204,9 @@ extern s32 data_0213edfc;
 extern s32 data_02155628;
 extern s32 data_0215562c;
 
-void func_020b300c(struct Unk02067cbcB *a0, struct Unk020b89fc *a1);
+void func_020b300c(struct Unk02067cbcB *a0, s32 a1);
 void func_020b313c(struct Unk020b313c *a0);
-void func_020b31c4(struct Unk020b31c4 *a0, struct Unk020b89fc *a1);
+void func_020b31c4(struct Unk020b31c4 *a0, s32 a1);
 void func_020b33ac(struct Unk020b33ac *a0, s32 a1);
 void func_020b34c8(struct Unk020b34c8 *a0, s32 a1);
 void func_020b35b4(struct Unk020b31c4 *a0, struct Unk020b35b4 *a1);

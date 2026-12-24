@@ -144,12 +144,12 @@ void func_020bbd00(struct Unk020b89fc *a0) {
         default:
             return;
         case 0xb:
-            func_020a7de0((struct Unk020b89fc *) 1);
-            func_020b95d0(a0, 0x15, (struct Unk020b89fc *) (-1), 0);
+            func_020a7de0(1);
+            func_020b95d0(a0, 0x15, -1, 0);
             return;
         case 0xc:
-            func_020a7de0((struct Unk020b89fc *) 1);
-            func_020b95d0(a0, 3, (struct Unk020b89fc *) (-1), 0);
+            func_020a7de0(1);
+            func_020b95d0(a0, 3, -1, 0);
             return;
     }
 }
@@ -173,12 +173,12 @@ void func_020bbab0(struct Unk020b89fc *a0) {
             return;
         case 0:
         case 1:
-            func_020b95d0(a0, 3, (struct Unk020b89fc *) (-1), 0);
+            func_020b95d0(a0, 3, -1, 0);
             return;
         case 0xb:
-            func_020a7de0((struct Unk020b89fc *) 1);
+            func_020a7de0(1);
             if (*(s32 *) ((u8 *) a0 + 0x34) == 2) {
-                func_020b95d0(a0, 0x15, (struct Unk020b89fc *) (-1), 0);
+                func_020b95d0(a0, 0x15, -1, 0);
             }
             if ((u16) (*(u16 *) ((u8 *) &data_0214d5fc) & 0x200) == 0) {
                 return;
@@ -188,17 +188,17 @@ void func_020bbab0(struct Unk020b89fc *a0) {
                 if (v2 != 0x1c) {
                     return;
                 }
-                func_020b95d0(a0, 0x15, (struct Unk020b89fc *) (-1), 0);
+                func_020b95d0(a0, 0x15, -1, 0);
                 func_020b95c4(a0);
                 return;
             }
-            func_020b95d0(a0, 0x1c, (struct Unk020b89fc *) (-1), 0);
+            func_020b95d0(a0, 0x1c, -1, 0);
             func_020b95c4(a0);
             return;
         case 0xc:
-            func_020a7de0((struct Unk020b89fc *) 1);
+            func_020a7de0(1);
             if (*(s32 *) ((u8 *) a0 + 0x34) == 2) {
-                func_020b95d0(a0, 3, (struct Unk020b89fc *) (-1), 0);
+                func_020b95d0(a0, 3, -1, 0);
             }
             if ((u16) (*(u16 *) ((u8 *) &data_0214d5fc) & 0x200) == 0) {
                 return;
@@ -208,11 +208,11 @@ void func_020bbab0(struct Unk020b89fc *a0) {
                 if (v3 != 0x1b) {
                     return;
                 }
-                func_020b95d0(a0, 3, (struct Unk020b89fc *) (-1), 0);
+                func_020b95d0(a0, 3, -1, 0);
                 func_020b95c4(a0);
                 return;
             }
-            func_020b95d0(a0, 0x1b, (struct Unk020b89fc *) (-1), 0);
+            func_020b95d0(a0, 0x1b, -1, 0);
             func_020b95c4(a0);
             return;
         case 0xd:

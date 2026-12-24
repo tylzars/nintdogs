@@ -12,17 +12,17 @@
 #include "scan_text_random.h"
 
 void func_020bba84(void *a0) {
-    func_020a7de0((struct Unk020b89fc *) 1);
-    func_020b95d0(a0, 3, (struct Unk020b89fc *) (-1), 0);
+    func_020a7de0(1);
+    func_020b95d0(a0, 3, -1, 0);
 }
 
 // non-matching: order: 12 words differ (first +0x54)
 void func_020bb9d4(struct Unk020b89fc *a0) {
     s32 v1;
 
-    func_020a7de0((struct Unk020b89fc *) 1);
+    func_020a7de0(1);
     if (*(s32 *) ((u8 *) a0 + 0x34) == 2) {
-        func_020b95d0(a0, 3, (struct Unk020b89fc *) (-1), 0);
+        func_020b95d0(a0, 3, -1, 0);
     }
     if ((u16) (*(u16 *) ((u8 *) &data_0214d5fc) & 0x200) == 0) {
         return;
@@ -32,26 +32,26 @@ void func_020bb9d4(struct Unk020b89fc *a0) {
         if (v1 != 0x1b) {
             return;
         }
-        func_020b95d0(a0, 3, (struct Unk020b89fc *) (-1), 0);
+        func_020b95d0(a0, 3, -1, 0);
         func_020b95c4(a0);
         return;
     }
-    func_020b95d0(a0, 0x1b, (struct Unk020b89fc *) (-1), 0);
+    func_020b95d0(a0, 0x1b, -1, 0);
     func_020b95c4(a0);
 }
 
 void func_020bb9a8(void *a0) {
-    func_020a7de0((struct Unk020b89fc *) 1);
-    func_020b95d0(a0, 0x15, (struct Unk020b89fc *) (-1), 0);
+    func_020a7de0(1);
+    func_020b95d0(a0, 0x15, -1, 0);
 }
 
 // non-matching: order: 12 words differ (first +0x54)
 void func_020bb8f8(struct Unk020b89fc *a0) {
     s32 v1;
 
-    func_020a7de0((struct Unk020b89fc *) 1);
+    func_020a7de0(1);
     if (*(s32 *) ((u8 *) a0 + 0x34) == 2) {
-        func_020b95d0(a0, 0x15, (struct Unk020b89fc *) (-1), 0);
+        func_020b95d0(a0, 0x15, -1, 0);
     }
     if ((u16) (*(u16 *) ((u8 *) &data_0214d5fc) & 0x200) == 0) {
         return;
@@ -61,11 +61,11 @@ void func_020bb8f8(struct Unk020b89fc *a0) {
         if (v1 != 0x1c) {
             return;
         }
-        func_020b95d0(a0, 0x15, (struct Unk020b89fc *) (-1), 0);
+        func_020b95d0(a0, 0x15, -1, 0);
         func_020b95c4(a0);
         return;
     }
-    func_020b95d0(a0, 0x1c, (struct Unk020b89fc *) (-1), 0);
+    func_020b95d0(a0, 0x1c, -1, 0);
     func_020b95c4(a0);
 }
 
@@ -87,7 +87,7 @@ void func_020bb590(struct Unk020b89fc *a0) {
     s32 v8;
 
     v1 = (s32) a0 + 0x60;
-    func_020a7de0((struct Unk020b89fc *) 2);
+    func_020a7de0(2);
     *(u16 *) ((u8 *) v1 + 4) = *(s16 *) ((u8 *) v1 + 4) - 1;
     if (*(s16 *) ((u8 *) v1 + 4) <= 0) {
         v2 = rand();
@@ -103,7 +103,7 @@ void func_020bb590(struct Unk020b89fc *a0) {
         }
         v5 = func_020a6b10(*(s16 *) ((u8 *) *(s32 *) ((u8 *) &data_02159e94) + 0x7c));
         v6 = (v5 != 0 && v5 != 1) || func_020a6598() == 0 ? 2 : 3;
-        func_020b95d0(a0, v6, (struct Unk020b89fc *) (-1), 0);
+        func_020b95d0(a0, v6, -1, 0);
         func_020b95c4(a0);
         *(u16 *) ((u8 *) v1 + 4) = 0x4b0;
     }
@@ -118,7 +118,7 @@ void func_020bb590(struct Unk020b89fc *a0) {
     }
     v7 = func_020a6b10(*(s16 *) ((u8 *) *(s32 *) ((u8 *) &data_02159e94) + 0x7c));
     v8 = (v7 != 0 && v7 != 1) || func_020a6598() == 0 ? 2 : 3;
-    func_020b95d0(a0, v8, (struct Unk020b89fc *) (-1), 0);
+    func_020b95d0(a0, v8, -1, 0);
 }
 
 // non-matching: size: 4 bytes smaller (0xfc vs 0x100); 12 words differ (first +0x8)
@@ -133,14 +133,14 @@ void func_020bb490(struct Unk020b89fcY *a0) {
     if (a0->mUnk_70 != 0) {
         a0->mUnk_70 = 0;
         a0->mUnk_6c = 1;
-        func_020b95d0((struct Unk020b89fc *) a0, 0x14, (struct Unk020b89fc *) (-1), 0);
+        func_020b95d0((struct Unk020b89fc *) a0, 0x14, -1, 0);
         func_020b95c4((struct Unk020b89fc *) a0);
         func_020a7c84();
         return;
     }
     v1 = func_020a6b10(data_02159e94->mUnk_7c);
     v2 = ((v1 == 0 || v1 == 1) && func_020a6598() != 0) ? 3 : 2;
-    func_020b95d0((struct Unk020b89fc *) a0, v2, (struct Unk020b89fc *) (-1), 0);
+    func_020b95d0((struct Unk020b89fc *) a0, v2, -1, 0);
     a0->mUnk_6c = 0;
     if (func_020a6598() == 0) {
         return;

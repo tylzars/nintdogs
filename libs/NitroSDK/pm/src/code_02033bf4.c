@@ -296,7 +296,7 @@ void func_02033dd4(struct Unk02025bfc *a0) {
     if (v1 == 0) {
         return;
     }
-    func_020a5a1c(1, (struct Unk020b89fc *) (-1));
+    func_020a5a1c(1, -1);
     v3 = &((struct Unk02033dd4X *) func_020a5fcc())->mUnk_88;
     v3->mUnk_6c = 0;
 }

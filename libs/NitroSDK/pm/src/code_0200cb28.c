@@ -221,11 +221,11 @@ void func_0200d20c(struct Unk0200cfc8W *a0) {
                     case 1:
                         v12 = &((struct Unk0200cfc8S *) func_020a5fcc())->mUnk_88;
                         v12->mUnk_6c = 1;
-                        func_020a5a1c(0xf, (struct Unk020b89fc *) a0->mUnk_88);
+                        func_020a5a1c(0xf, a0->mUnk_88);
                         a0->mUnk_b5 = a0->mUnk_b5 | 1;
                         break;
                     case 2:
-                        func_020a5a1c(1, (struct Unk020b89fc *) (-1));
+                        func_020a5a1c(1, -1);
                         v16 = &((struct Unk0200cfc8S *) func_020a5fcc())->mUnk_88;
                         v16->mUnk_6c = v1;
                         break;
@@ -293,7 +293,7 @@ void func_0200cfc8(struct Unk0200cfc8W *a0) {
                 if (v5->mUnk_24 == 1) {
                     v12 = &((struct Unk0200cfc8S *) func_020a5fcc())->mUnk_88;
                     v12->mUnk_6c = 1;
-                    func_020a5a1c(0xf, (struct Unk020b89fc *) a0->mUnk_88);
+                    func_020a5a1c(0xf, a0->mUnk_88);
                 }
                 if (a0->mUnk_464 >= v4->mUnk_02) {
                     v1 = 1;
@@ -326,7 +326,7 @@ void func_0200cfc8(struct Unk0200cfc8W *a0) {
     *v15 = a0->mUnk_b5 & ~2;
     *v15 = a0->mUnk_b5 & ~4;
     func_020426b8(a0->mUnk_88);
-    func_020a5a1c(1, (struct Unk020b89fc *) (-1));
+    func_020a5a1c(1, -1);
     v16 = &((struct Unk0200cfc8S *) func_020a5fcc())->mUnk_88;
     v16->mUnk_6c = 0;
     func_0202f9a0((struct Unk0200cf88 *) a0);

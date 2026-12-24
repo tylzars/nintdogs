@@ -29,6 +29,8 @@
 #include "code_020b23f4.h"
 #include "code_020b9384.h"
 #include "code_020c348c.h"
+#include "tick_counter_and_alarm_init.h"
+#include "main/code_0208bad4.h"
 #include "itcm/code_01ff8058.h"
 #include "main/code_020a8df4.h"
 #include "main/code_020c8af0.h"
@@ -36,8 +38,33 @@
 #include "main/code_0211a140.h"
 
 void func_020c4c88(void *a0) {
-    func_020b95d0(a0, 2, (struct Unk020b89fc *) (-1), 0);
-    func_020a7de0((struct Unk020b89fc *) 1);
+    func_020b95d0(a0, 2, -1, 0);
+    func_020a7de0(1);
+}
+
+static inline struct Unk021249c8 *func_020c4be4_inline(s32 a0) {
+    if (a0 < 0 || data_021555f8->mUnk_20 <= a0) {
+        return 0;
+    }
+    return data_021555f8->mUnk_04[a0];
+}
+
+void func_020c4be4(void *a0) {
+    s32 v1;
+    struct Unk021249c8 *v4;
+
+    v4 = func_020c4be4_inline(data_02159e94->mUnk_7a);
+    v1 = func_020b28d8();
+    if (!v4) {
+        return;
+    }
+    if (v1 == -1) {
+        return;
+    }
+    if (v1 != v4->mUnk_8c.mUnk_0c) {
+        return;
+    }
+    func_020b95d0(a0, 0x12, v4->mUnk_8c.mUnk_0c, 4);
 }
 
 // non-matching: size: 4 bytes smaller (0x124 vs 0x128); 31 words differ (first +0x18)
@@ -386,3 +413,39 @@ void func_020c4238(struct Unk020c4238 *a0, struct Unk0207d42cB **a1) {
 }
 
 void func_020c4234(void) {}
+
+void func_020c4038(struct Unk020c3f1c *a0) {
+    struct Unk020c4038 *v1;
+    s16 v2;
+
+    v1 = a0->mUnk_214;
+    func_020a7470((struct Unk020a7470 *) a0);
+    v2 = OS_GetTick() % 100;
+    if (a0->mUnk_94 == 0x20) {
+        v1->mUnk_04 = v2 * 1900 / 99 + 100;
+        v1->mUnk_08 = 1;
+    } else if (v2 >= 99 && a0->mUnk_94 == 0x1f) {
+        v1->mUnk_04 = 1000000;
+        v1->mUnk_08 = 6;
+    } else if (v2 >= 99 && a0->mUnk_94 == 0x1e) {
+        v1->mUnk_04 = 300000;
+        v1->mUnk_08 = 5;
+    } else if (v2 >= 95 && a0->mUnk_94 == 0x1f) {
+        v1->mUnk_04 = (v2 - 95) * 20000 + 100000;
+        v1->mUnk_08 = 4;
+    } else if (v2 >= 90 && (u16) (s16) (a0->mUnk_94 - 0x1e) <= 1) {
+        v1->mUnk_04 = (v2 - 90) * 5000 + 50000;
+        v1->mUnk_08 = 3;
+    } else if (v2 >= 80) {
+        v1->mUnk_04 = (v2 - 80) * 500 + 10000;
+        v1->mUnk_08 = 2;
+    } else if (v2 >= 50) {
+        v1->mUnk_04 = (v2 - 50) * 50 + 500;
+        v1->mUnk_08 = 1;
+    } else {
+        v1->mUnk_04 = v2 * 400 / 49 + 100;
+        v1->mUnk_08 = 0;
+    }
+    v1->mUnk_04 /= 5;
+    func_0208bad4((struct Unk0208bad4Y *) &a0->mUnk_190, a0->mUnk_94);
+}

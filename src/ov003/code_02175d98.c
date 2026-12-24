@@ -218,7 +218,7 @@ void func_ov003_02175ff8(struct Unk0200cf88 *a0) {
     } else if (a0->mUnk_88 == func_020a5d54() && a0->mUnk_88 == func_0204496c() &&
                func_02035450((struct Unk02012dc8 *) a0, 0x1e) != 0) {
         if (func_020399a4(a0) != 0) {
-            func_020a5a1c(4, (struct Unk020b89fc *) a0->mUnk_88);
+            func_020a5a1c(4, a0->mUnk_88);
             func_02039948(a0);
         }
         a0->mUnk_48c = 0;
