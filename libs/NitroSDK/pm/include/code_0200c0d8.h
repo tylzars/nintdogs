@@ -1027,7 +1027,7 @@ struct Unk0214da84 {
     /* 000d */ s8 mUnk_0d;
     /* 000e */ s8 mUnk_0e;
     /* 000f */ s8 mUnk_0f;
-    /* 0010 */ u8 pad_10[0x1];
+    /* 0010 */ s8 mUnk_10;
     /* 0011 */ u8 mUnk_11;
     /* 0012 */ u8 mUnk_12;
     /* 0013 */ s8 mUnk_13;

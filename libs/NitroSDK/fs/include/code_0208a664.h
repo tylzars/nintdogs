@@ -28,9 +28,11 @@ struct Unk021293b0 {
 
 struct Unk0212c9dc {
     /* 0 */ s32 mUnk_00;
-    /* 4 */ u8 pad_04[0x2];
+    /* 4 */ u8 mUnk_04;
+    /* 5 */ u8 mUnk_05;
     /* 6 */ u8 mUnk_06;
-    /* 7 */ u8 pad_07[0x5];
+    /* 7 */ u8 pad_07;
+    /* 8 */ u8 mUnk_08[4];
     /* c */ struct Unk0208a824B *mUnk_0c[3];
 };
 

@@ -15,7 +15,7 @@ struct Unk02027f7c *func_01ffdb08(s32 a0) {
 }
 
 // non-matching: size, frame: 48 bytes larger (0x240 vs 0x210); 93 words differ (first +0x4)
-void func_01ffd8f8(s32 a0, s32 a1, void *a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8) {
+void func_01ffd8f8(void *a0, s32 a1, void *a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8) {
     struct Unk020c95fcV *v1;
     s32 v2;
     s32 v3;
