@@ -2,7 +2,7 @@
 #include "itcm/code_01ff8058.h"
 #include "fixed_divide_and_square_root.h"
 
-void func_0200baac(void *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9, s32 a10, s32 a11) {
+void func_0200baac(Vec3 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9, s32 a10, s32 a11) {
     s32 v6;
     s32 v7;
     s32 v8;
@@ -23,7 +23,7 @@ void func_0200baac(void *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32
     s32 v16;
     Vec3 *v20;
 
-    v20 = (Vec3 *) a0;
+    v20 = a0;
     v17 = a4 - a1;
     v18 = a5 - a2;
     v19 = a6 - a3;

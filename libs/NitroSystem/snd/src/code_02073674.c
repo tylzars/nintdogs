@@ -29,15 +29,15 @@ void func_02073674(void) {
                     v1->mUnk_10c = v1->mUnk_10c & ~4;
                 }
                 if (v1->mUnk_10c << 0x1e >> 0x1f != 0) {
-                    NNSi_SndFaderUpdate((NNSSndFader *) (&v1->mUnk_e4));
+                    NNSi_SndFaderUpdate(&v1->mUnk_e4);
                     v4 = gVolumeDecibelTable[v1->mUnk_150];
-                    v5 = gVolumeDecibelTable[NNSi_SndFaderGet((NNSSndFader *) (&v1->mUnk_e4)) >> 8];
+                    v5 = gVolumeDecibelTable[NNSi_SndFaderGet(&v1->mUnk_e4) >> 8];
                     v5 += v4;
                     if (v5 != v1->mUnk_154) {
                         NNS_SndStrmSetVolume((NNSSndStrm *) v1, v5);
                         v1->mUnk_154 = v5;
                     }
-                    if (v1->mUnk_10c << 0x1c >> 0x1f != 0 && NNSi_SndFaderIsFinished((NNSSndFader *) (&v1->mUnk_e4))) {
+                    if (v1->mUnk_10c << 0x1c >> 0x1f != 0 && NNSi_SndFaderIsFinished(&v1->mUnk_e4)) {
                         func_020735dc(v1);
                     }
                 }

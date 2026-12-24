@@ -21,19 +21,19 @@
 const u32 data_02129104[8] = {0, 0x7fff, 0x7fff0000, 0x7fff7fff, 0x8000, 0xffff, 0x7fff8000, 0x7fffffff};
 void (*data_0213cb68[3])(NNSG3dJntAnmResult *) = {
     (void (*)(NNSG3dJntAnmResult *)) NNSi_G3dSendJointSRTBasic,
-    (void (*)(NNSG3dJntAnmResult *)) func_0207b1f0,
+    func_0207b1f0,
     (void (*)(NNSG3dJntAnmResult *)) func_0207b6cc,
 };
 NNSG3dGetJointScale data_0213cb74[3] = {
     (NNSG3dGetJointScale) NNSi_G3dGetJointScaleBasic,
-    (NNSG3dGetJointScale) func_0207b09c,
+    func_0207b09c,
     (NNSG3dGetJointScale) func_0207b494,
 };
 void (*data_0213cb80[4])(NNSG3dMatAnmResult *) = {
-    (void (*)(NNSG3dMatAnmResult *)) func_0207aa7c,
-    (void (*)(NNSG3dMatAnmResult *)) func_0207b2cc,
+    func_0207aa7c,
+    func_0207b2cc,
     (void (*)(NNSG3dMatAnmResult *)) func_0207b804,
-    (void (*)(NNSG3dMatAnmResult *)) func_0207be8c,
+    func_0207be8c,
 };
 struct Unk0213cc90 data_0213cc90 = {
     {

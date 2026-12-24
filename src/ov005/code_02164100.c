@@ -165,7 +165,7 @@ void func_ov005_02164a3c(struct Unk020a7924 *a0, struct Unk0207d42cB **a1) {
     v1->mUnk_00 = -1;
     v1->mUnk_20 = 0;
     v1->mUnk_1c = 0;
-    func_020782bc((NNSG3dResMdl *) a0->mUnk_1c->mUnk_08, 1, 0x1f0000);
+    func_020782bc(a0->mUnk_1c->mUnk_08, 1, 0x1f0000);
     func_020ca944((struct Unk020ca944 *) a0, a1, 1);
     func_0205ece8(b0, 0x40, data_ov005_02165f5c, a0->mUnk_1ec);
     func_ov005_02164a3c_inline(a0->mUnk_78, GetFileEntryByIndex(func_0207e0d0(b0), 0));

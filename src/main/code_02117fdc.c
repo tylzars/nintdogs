@@ -34,8 +34,8 @@ void func_0211800c(struct Unk020a7924 *a0, s32 *a1) {
         func_0205ece8(b0, 0x40, "%s:drum_a.nsbca", a0->mUnk_1ec);
         v1->mUnk_18 = GetFileEntryByIndex(func_0207e0d0(b0), 0);
         func_020ca9b8(a0, (struct Unk0207d42cB **) a1, 3);
-        func_020ca7f0(a0, 1, (s16) NNS_G3dGetResDictIdxByName((void *) (a0->mUnk_1c->mUnk_08 + 0x40), data_021317dc));
-        func_020ca7f0(a0, 2, (s16) NNS_G3dGetResDictIdxByName((void *) (a0->mUnk_1c->mUnk_08 + 0x40), data_021317ec));
+        func_020ca7f0(a0, 1, (s16) NNS_G3dGetResDictIdxByName(&a0->mUnk_1c->mUnk_08->mNodeInfo, data_021317dc));
+        func_020ca7f0(a0, 2, (s16) NNS_G3dGetResDictIdxByName(&a0->mUnk_1c->mUnk_08->mNodeInfo, data_021317ec));
         func_020c95fc((struct Unk020c95fcV *) (a0->mUnk_74 + 0x24), v1->mUnk_14);
         func_020c95fc((struct Unk020c95fcV *) (a0->mUnk_74 + 0x48), v1->mUnk_18);
         v1->mUnk_0c = &((struct Unk02117fdcX *) (a0->mUnk_74 + 0x24))->mUnk_14;

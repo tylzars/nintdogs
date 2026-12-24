@@ -224,7 +224,7 @@ struct Unk020c3b7cB {
 
 struct Unk02111844Z {
     /* 0 */ s32 pad_00[2];
-    /* 8 */ s32 mUnk_08;
+    /* 8 */ NNSG3dResMdl *mUnk_08;
 };
 
 struct Unk0213e900 {

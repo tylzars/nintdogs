@@ -1,5 +1,6 @@
 #pragma once
 
+#include "code_020742bc.h"
 #include "types.h"
 #include "code_0200cb28.h"
 #include "code_020073e4.h"

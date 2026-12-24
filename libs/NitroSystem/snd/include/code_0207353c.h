@@ -3,6 +3,7 @@
 #include "types.h"
 #include "code_0200c0d8.h"
 #include "code_02041bfc.h"
+#include "code_020703a4.h"
 #include "sound_archive_open_and_lookup.h"
 
 struct Unk0207353cZ;
@@ -79,7 +80,7 @@ struct Unk021508e8 {
     /* 04c */ u8 mUnk_4c[16];
     /* 05c */ FSFile mUnk_5c;
     /* 0a0 */ u8 pad_a0[0x44];
-    /* 0e4 */ struct Unk020737fc mUnk_e4;
+    /* 0e4 */ NNSSndFader mUnk_e4;
     /* 0f4 */ u8 pad_f4[0x18];
     /* 10c */ s32 mUnk_10c;
     /* 110 */ s32 mUnk_110;

@@ -242,7 +242,7 @@ void func_02111844(struct Unk020a7924 *a0, s32 *a1) {
     v1 = a0->mUnk_214;
     if (a0) {
         v2 = 0;
-        v3 = (void *) (a0->mUnk_1c->mUnk_08 + 0x40);
+        v3 = &a0->mUnk_1c->mUnk_08->mNodeInfo;
         do {
             v6 = data_0214a068[v2];
             b0.mUnk_00 = 0;
