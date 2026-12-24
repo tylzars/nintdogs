@@ -111,23 +111,21 @@ struct Unk0214d758 data_0214d758;
 
 NNSGfdVramTransferTask *data_0214d754;
 
-void func_02007d78(struct Unk0214d758 *a0) {
+static inline s32 func_02007d78_inline(void) {
     u8 b0[1];
     u8 b1[3];
 
     *(u8 *) b1 = ((vu8 *) &reg_G2S_DB_WININ)[0];
     *(u8 *) b0 = *(u8 *) b1;
-    G2x_SetBlendBrightness_(&reg_G2S_DB_BLDCNT, (u32) (*(u8 *) b0 << 0x1b) >> 0x1b,
-                            -8 - -(a0->mUnk_06 << 3) / a0->mUnk_08);
+    return (u32) (*(u8 *) b0 << 0x1b) >> 0x1b;
+}
+
+void func_02007d78(struct Unk0214d758 *a0) {
+    G2x_SetBlendBrightness_(&reg_G2S_DB_BLDCNT, func_02007d78_inline(), -8 - -(a0->mUnk_06 << 3) / a0->mUnk_08);
 }
 
 void func_02007d14(struct Unk0214d758 *a0) {
-    u8 b0[1];
-    u8 b1[3];
-
-    *(u8 *) b1 = ((vu8 *) &reg_G2S_DB_WININ)[0];
-    *(u8 *) b0 = *(u8 *) b1;
-    G2x_SetBlendBrightness_(&reg_G2S_DB_BLDCNT, (u32) (*(u8 *) b0 << 0x1b) >> 0x1b, -(a0->mUnk_06 << 3) / a0->mUnk_08);
+    G2x_SetBlendBrightness_(&reg_G2S_DB_BLDCNT, func_02007d78_inline(), -(a0->mUnk_06 << 3) / a0->mUnk_08);
 }
 
 void func_02007c78(struct Unk0214d758 *a0, s32 a1) {
@@ -298,8 +296,6 @@ static inline void func_02007614_inline2(s32 a0, s32 a1) {
 void func_0200776c(struct Unk0214d758 *a0, s32 a1, s32 a2, s32 a3) {
     s32 v1;
     s32 v2;
-    u8 b0[1];
-    u8 b1[3];
 
     a0->mUnk_00 = 1;
     a0->mUnk_04 = 1;
@@ -311,16 +307,14 @@ void func_0200776c(struct Unk0214d758 *a0, s32 a1, s32 a2, s32 a3) {
         a0->mUnk_14 = 0;
     } else {
         a0->mUnk_10 = func_02007c78;
-        a0->mUnk_14 = (s32(*)()) func_02007d78;
+        a0->mUnk_14 = func_02007d78;
         reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0xe000) | 0x2000;
         func_02007614_inline(0x17, 1);
         func_02007614_inline2(0x1700, 1);
         reg_G2S_DB_WINOUT = (reg_G2S_DB_WINOUT & ~0x3f) | 8;
         reg_G2S_DB_WIN0H = (a1 << 8) & 0xff00 | (a1 & 0xff);
         reg_G2S_DB_WIN0V = (a2 << 8) & 0xff00 | (a2 & 0xff);
-        *(u8 *) b1 = ((vu8 *) &reg_G2S_DB_WININ)[0];
-        *(u8 *) b0 = *(u8 *) b1;
-        G2x_SetBlendBrightness_(&reg_G2S_DB_BLDCNT, (u32) (*(u8 *) b0 << 0x1b) >> 0x1b, -8);
+        G2x_SetBlendBrightness_(&reg_G2S_DB_BLDCNT, func_02007d78_inline(), -8);
     }
     a0->mUnk_18 = 0xff000;
     a0->mUnk_1c = a1;
@@ -339,8 +333,6 @@ void func_0200776c(struct Unk0214d758 *a0, s32 a1, s32 a2, s32 a3) {
 void func_02007614(struct Unk0214d758 *a0, s32 a1, s32 a2, s32 a3) {
     s32 v1;
     s32 v2;
-    u8 b0[1];
-    u8 b1[3];
 
     a0->mUnk_00 = 1;
     a0->mUnk_04 = 1;
@@ -365,11 +357,9 @@ void func_02007614(struct Unk0214d758 *a0, s32 a1, s32 a2, s32 a3) {
         reg_G2S_DB_WINOUT = (reg_G2S_DB_WINOUT & ~0x3f) | 0x17;
         reg_G2S_DB_WIN0H = 0xff;
         reg_G2S_DB_WIN0V = 0xc0;
-        *(u8 *) b1 = ((vu8 *) &reg_G2S_DB_WININ)[0];
-        *(u8 *) b0 = *(u8 *) b1;
-        G2x_SetBlendBrightness_(&reg_G2S_DB_BLDCNT, (u32) (*(u8 *) b0 << 0x1b) >> 0x1b, v2);
+        G2x_SetBlendBrightness_(&reg_G2S_DB_BLDCNT, func_02007d78_inline(), v2);
         a0->mUnk_10 = func_02007c78;
-        a0->mUnk_14 = (s32(*)()) func_02007d14;
+        a0->mUnk_14 = func_02007d14;
     }
     a0->mUnk_18 = 0xff000;
     a0->mUnk_1c = a1;
@@ -415,7 +405,7 @@ s32 func_020074e0(NNSG3dResTex *a0) {
     if (v2 != 0) {
         v3 = a0->mTex4x4Info.mVramKey & 0xffff;
         v4 = v3 << 3;
-        v5 = (void *) ((u8 *) a0 + a0->mTex4x4Info.mOfsTexPlttIdx);
+        v5 = (u8 *) a0 + a0->mTex4x4Info.mOfsTexPlttIdx;
         NNS_GfdRegisterNewVramTransferTask(0, v4, (u8 *) a0 + a0->mTex4x4Info.mOfsTex, v2);
         NNS_GfdRegisterNewVramTransferTask(
             0, ((u32) (0x1ffff & (v3 << 3)) >> 1) + 0x20000 + ((u32) (v4 & 0x40000) >> 2), v5, v2 >> 1);
@@ -437,7 +427,7 @@ struct Unk02007344 *func_020073e4(struct Unk0207d42cB **a0, s32 a1, s32 a2, s32 
     u32 v3;
     struct Unk02007344 *v4;
     struct Unk02007344 *v5;
-    u16 b8;
+    vu16 b8;
 
     v1 = a1 << 3;
     v2 = a2 << 3;
@@ -450,8 +440,8 @@ struct Unk02007344 *func_020073e4(struct Unk0207d42cB **a0, s32 a1, s32 a2, s32 
         v3 = (v1 * v2 >> 2 << 1);
     }
     v4 = func_020038a8(a0, v3);
-    *(u16 *) &b8 = 0;
-    MIi_CpuClear16(*(u16 *) &b8, v4, (s32) v3);
+    b8 = 0;
+    MIi_CpuClear16(b8, v4, v3);
     v5 = func_020038a8(a0, 0x14);
     func_02086528((struct Unk02086528 *) v5, v4, v1, v2, a3, 0);
     v5->mUnk_10 = v3;
@@ -559,18 +549,20 @@ static inline s32 func_020071e0_inline2(struct RTCTime *a0) {
     return 1;
 }
 
-void func_020071e0(s32 a0, struct Unk0214d750B *a1) {
+void func_020071e0(RTCResult a0, void *a1) {
+    struct Unk0214d750B *v1 = a1;
+
     if (a0 != 0) {
         return;
     }
-    if (func_020071e0_inline(&a1->mUnk_00) == 0) {
+    if (func_020071e0_inline(&v1->mUnk_00) == 0) {
         return;
     }
-    if (func_020071e0_inline2(&a1->mUnk_10) == 0) {
+    if (func_020071e0_inline2(&v1->mUnk_10) == 0) {
         return;
     }
-    a1->mUnk_1c = a1->mUnk_00;
-    a1->mUnk_2c = a1->mUnk_10;
+    v1->mUnk_1c = v1->mUnk_00;
+    v1->mUnk_2c = v1->mUnk_10;
 }
 
 s32 func_0200718c(struct RTCDate *a0, struct RTCTime *a1) {
@@ -634,7 +626,7 @@ s32 func_02007040(void) {
         v1->mUnk_3c = b0;
     }
     v4 = data_0214d750;
-    return GetDateAndTimeAsync(v4, &v4->mUnk_10, (RTCCallback) func_020071e0, v4);
+    return GetDateAndTimeAsync(v4, &v4->mUnk_10, func_020071e0, v4);
 }
 
 void func_02006fd8(TPData *a0, s32 a1) {

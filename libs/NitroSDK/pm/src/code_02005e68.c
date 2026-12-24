@@ -77,23 +77,23 @@ void func_02006074(s32 *a0, u8 *a1, u8 *a2) {
     NNSG2dBinaryFileHeader *v2;
     u32 v3;
     NNSG2dBinaryFileHeader *v4;
-    struct Unk02006074Z b0;
+    FSFile b0;
 
     if (data_0214cf5c != 0) {
         return;
     }
-    InitFile((FSFile *) (&b0));
-    FS_OpenFile((FSFile *) (&b0), a1);
-    v1 = (b0.mUnk_24 - b0.mUnk_20);
+    InitFile(&b0);
+    FS_OpenFile(&b0, a1);
+    v1 = (b0.mProp.p.mUnk_08 - b0.mProp.p.mUnk_04);
     v2 = func_020038a8(a0, v1);
-    func_02087e70((FSFile *) &b0, (void *) v2, (s32) v1);
-    FS_CloseFile((FSFile *) (&b0));
+    func_02087e70(&b0, v2, v1);
+    FS_CloseFile(&b0);
     data_0214cf5c = func_02006b9c(v2);
-    FS_OpenFile((FSFile *) (&b0), a2);
-    v3 = (b0.mUnk_24 - b0.mUnk_20);
+    FS_OpenFile(&b0, a2);
+    v3 = (b0.mProp.p.mUnk_08 - b0.mProp.p.mUnk_04);
     v4 = func_020038a8(a0, v3);
-    func_02087e70((FSFile *) &b0, (void *) v4, (s32) v3);
-    FS_CloseFile((FSFile *) (&b0));
+    func_02087e70(&b0, v4, v3);
+    FS_CloseFile(&b0);
     data_0214cf58 = func_02006b68(v4);
 }
 

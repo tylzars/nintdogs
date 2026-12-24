@@ -168,7 +168,7 @@ void func_ov000_0215a29c(void) {
 void func_ov000_0215a220(void) {
     struct Unkov000_0215a0a0 *v1;
     struct Unkov000_0215a0a0B *v2;
-    s32 (*v3)();
+    void (*v3)(struct Unk0214d758 *);
 
     v1 = data_ov000_0215a624->mUnk_00;
     GX_LoadOAM(v1->mUnk_04, 0, v1->mUnk_00 << 3);
@@ -187,7 +187,7 @@ s32 func_ov000_0215a0a0(s32 a0) {
     s32 v1;
     struct Unkov000_0215a0a0Z *v6;
     struct Unkov000_0215a0a0Y *v7;
-    s32 (*v8)();
+    void (*v8)(struct Unk0214d758 *);
 
     v1 = 1;
     func_ov000_0215a328(a0);

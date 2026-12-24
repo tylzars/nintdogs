@@ -131,7 +131,7 @@ void func_02006350(void) {
     if (data_0214d5fc.mUnk_24 != 0) {
         v1 = func_0200615c();
     } else {
-        v1 = (u16) (((reg_PAD_KEYINPUT | ((OSSystemWork *) 0x027ffc00)->mButtonXY) ^ 0x2fff) & 0x2fff);
+        v1 = (u16) (((reg_PAD_KEYINPUT | SYSTEM_WORK_PTR->mButtonXY) ^ 0x2fff) & 0x2fff);
     }
     func_02006410(v1, &data_0214d5fc);
 }
@@ -167,8 +167,8 @@ void func_020062a4(s32 a0, s32 a1) {
         v4 = v2;
     }
     v3 = data_0214d5e0.mUnk_04;
-    if (v3 < (u32) (v4 + v1)) {
-        v4 = v2 + v1 * ((u32) (v3 - v2) / v1);
+    if (v3 < v4 + v1) {
+        v4 = v2 + v1 * ((v3 - v2) / v1);
     }
     data_0214d5e0.mUnk_08 = v4;
 }
@@ -202,7 +202,7 @@ void func_020061f4(s32 a0) {
     u32 v2;
 
     v1 = data_0214d5e0.mUnk_14;
-    if ((u32) (data_0214d5e0.mUnk_08 + v1) > (u32) data_0214d5e0.mUnk_04) {
+    if (data_0214d5e0.mUnk_08 + v1 > data_0214d5e0.mUnk_04) {
         return;
     }
     if (v1 == 1) {
@@ -212,7 +212,7 @@ void func_020061f4(s32 a0) {
     }
     func_020062a4(1, 1);
     v2 = data_0214d5e0.mUnk_08;
-    if (v2 > (u32) data_0214d5e0.mUnk_0c) {
+    if (v2 > data_0214d5e0.mUnk_0c) {
         data_0214d5e0.mUnk_0c = v2;
     }
 }
@@ -248,7 +248,7 @@ s32 func_0200615c(void) {
 
     v1 = data_0214d5e0.mUnk_14;
     v2 = data_0214d5e0.mUnk_08;
-    if ((u32) (v2 + v1) > (u32) data_0214d5e0.mUnk_04) {
+    if (v2 + v1 > data_0214d5e0.mUnk_04) {
         return 0;
     }
     if (v1 == 1) {

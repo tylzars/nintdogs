@@ -5,6 +5,7 @@
 #include "code_020875f8.h"
 #include "code_02087670.h"
 #include "code_02087708.h"
+#include "linked_list_add_remove_and_walk.h"
 
 s32 func_0207e154(void *a0, u8 *a1, NNSiFndArchiveHeader *a2) {
     struct Unk0207e154Y *v1;
@@ -23,7 +24,7 @@ s32 func_0207e154(void *a0, u8 *a1, NNSiFndArchiveHeader *a2) {
         return (s32) v1;
     }
     v5 = 0;
-    v6 = (struct Unk0207e154Y *) ((u8 *) a2 + a2->mHeaderSize);
+    v6 = OFFSET_PTR(struct Unk0207e154Y, a2, a2->mHeaderSize);
     if ((s32) a2->mDataBlocks > 0) {
         do {
             v7 = v6->mUnk_00;
@@ -43,7 +44,7 @@ s32 func_0207e154(void *a0, u8 *a1, NNSiFndArchiveHeader *a2) {
                     break;
             }
             v5++;
-            v6 = (struct Unk0207e154Y *) ((u8 *) v6 + v6->mUnk_04);
+            v6 = OFFSET_PTR(struct Unk0207e154Y, v6, v6->mUnk_04);
         } while (v5 < a2->mDataBlocks);
     }
     v9 = a0;

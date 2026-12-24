@@ -52,7 +52,7 @@ void func_0207f83c(void) {
     gThreadSystem.mUnk_02 = 16;
     gThreadSystem.mIsNeedRescheduling = 0;
     gThreadSystem.mUnk_04 = 0;
-    ((OSSystemWork *) 0x027ffc00)->mUnk_3a0 = (struct OSThreadInfo *) &gThreadSystem;
+    SYSTEM_WORK_PTR->mUnk_3a0 = (struct OSThreadInfo *) &gThreadSystem;
     SetSwitchThreadCallback(0);
     CreateThread(&gIdleThread, func_0207f39c, 0, data_02153ff4 + 200 / 4, 200, 31);
     gIdleThread.mPriority = 32;

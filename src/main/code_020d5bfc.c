@@ -69,7 +69,7 @@
 void func_020d65a0(void) {
     struct Unk02006cb4 *v1;
     struct Unk02006cb4 *v2;
-    s32 (*v3)();
+    void (*v3)(struct Unk0214d758 *);
 
     v1 = data_02159e74->mUnk_0c;
     GX_LoadOAM(v1->mUnk_04, 0, v1->mUnk_00 << 3);
@@ -97,7 +97,7 @@ s32 func_020d63d4(void *a0) {
     struct Unk020e2080 *v1;
     struct Unk02006cb4 *v2;
     struct Unk02006cb4 *v3;
-    s32 (*v4)();
+    void (*v4)(struct Unk0214d758 *);
     s32 v5;
     s32 v6;
 

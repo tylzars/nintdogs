@@ -17,7 +17,7 @@ struct Unk020bc2ecB;
 struct Unk020b89fcU {
     /* 0 */ s32 (*mUnk_00)(s32);
     /* 4 */ s32 (*mUnk_04)(s32);
-    /* 8 */ s32 (*mUnk_08)();
+    /* 8 */ s32 (*mUnk_08)(s32);
     /* c */ s32 (*mUnk_0c)(s32);
     /* 10 */ s32 (*mUnk_10)(s32);
     /* 14 */ s32 (*mUnk_14)(s32);

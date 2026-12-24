@@ -19,7 +19,7 @@ void func_02046bfc(void *a0) {
 void func_02046a04(struct Unk0200cf88 *a0, s32 a1, s32 a2, s32 a3) {
     struct Unk0200cf88 *v1;
     s32 v2;
-    struct Unk02046a04Z *v3;
+    Vec3 *v3;
     struct Unk02046a04Z b0;
 
     if (a0->mUnk_152[0] == 0x113) {
@@ -31,9 +31,9 @@ void func_02046a04(struct Unk0200cf88 *a0, s32 a1, s32 a2, s32 a3) {
         if (v1 && func_02035450(a0, 0x12) != 0 && func_02035424(a0, 0x1c) != 0 &&
             func_0203278c(a0, func_020276f8(v1)) != 0 && a0->mUnk_464 == 0) {
             a0->mUnk_464 = 1;
-            func_02027658(v1, (Vec3 *) (&b0));
-            v3 = &b0;
-            VEC_Subtract((Vec3 *) v3, (Vec3 *) (&a0->mUnk_2a0.x), (Vec3 *) v3);
+            func_02027658(v1, &b0.mUnk_00);
+            v3 = &b0.mUnk_00;
+            VEC_Subtract(v3, &a0->mUnk_2a0, v3);
             b0.mUnk_00.x = (s32) ((((s64) b0.mUnk_00.x << 0xa) + 0x800) >> 12);
             b0.mUnk_00.y = (s32) ((((s64) b0.mUnk_00.y << 0xa) + 0x800) >> 12);
             b0.mUnk_00.z = (s32) ((((s64) b0.mUnk_00.z << 0xa) + 0x800) >> 12);

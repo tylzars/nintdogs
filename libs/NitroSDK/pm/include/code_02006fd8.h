@@ -22,7 +22,7 @@ void func_02006fd8(TPData *a0, s32 a1);
 s32 func_02007344(struct Unk02007344 *a0, s32 a1, s32 a2);
 s32 func_020072f4(struct RTCDate *a0);
 s32 func_020072c0(struct RTCTime *a0);
-void func_020071e0(s32 a0, struct Unk0214d750B *a1);
+void func_020071e0(RTCResult a0, void *a1);
 s32 func_0200718c(struct RTCDate *a0, struct RTCTime *a1);
 struct Unk0214d750B *func_020070b0(struct Unk0207d42cB **a0);
 s32 func_02007040(void);
