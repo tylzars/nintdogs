@@ -25,6 +25,7 @@
 #include "main/code_020dbb00.h"
 #include "main/code_02115084.h"
 #include "ov004/code_0216c0c4.h"
+#include "code_02074848.h"
 
 static inline s32 func_ov004_0216caec_inline(s32 a0, s32 a1) {
     return (s32) (((s64) a0 * a1 + 0x800) >> 12);
@@ -56,15 +57,15 @@ static inline void func_ov004_0216caec_inline5(Vec3 *a0, s32 a1) {
 }
 
 static inline void func_ov004_0216caec_inline6(Vec3 *a0) {
-    a0->x = NNS_G3dGlb.mUnk_4c;
-    a0->y = NNS_G3dGlb.mUnk_58;
-    a0->z = NNS_G3dGlb.mUnk_64;
+    a0->x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
+    a0->y = NNS_G3dGlb.mCameraMtx.mRows[1].x;
+    a0->z = NNS_G3dGlb.mCameraMtx.mRows[2].x;
 }
 
 static inline void func_ov004_0216caec_inline7(Vec3 *a0) {
-    a0->x = NNS_G3dGlb.mUnk_50;
-    a0->y = NNS_G3dGlb.mUnk_5c;
-    a0->z = NNS_G3dGlb.mUnk_68;
+    a0->x = NNS_G3dGlb.mCameraMtx.mRows[0].y;
+    a0->y = NNS_G3dGlb.mCameraMtx.mRows[1].y;
+    a0->z = NNS_G3dGlb.mCameraMtx.mRows[2].y;
 }
 
 void func_ov004_0216caec(struct Unkov004_0216d678 *a0) {
@@ -186,10 +187,12 @@ void func_ov004_0216caec(struct Unkov004_0216d678 *a0) {
     if (!func_ov004_0216caec_inline2(&a0->mUnk_cc)) {
         a0->mUnk_cc = data_02159e94->mUnk_1c->mUnk_48;
     }
-    func_ov004_0216caec_inline3(&a0->mUnk_c0, NNS_G3dGlb.mUnk_50, NNS_G3dGlb.mUnk_5c, NNS_G3dGlb.mUnk_68);
+    func_ov004_0216caec_inline3(&a0->mUnk_c0, NNS_G3dGlb.mCameraMtx.mRows[0].y, NNS_G3dGlb.mCameraMtx.mRows[1].y,
+                                NNS_G3dGlb.mCameraMtx.mRows[2].y);
     VEC_CrossProduct(&a0->mUnk_c0, &a0->mUnk_cc, &a0->mUnk_b4);
     if (!func_ov004_0216caec_inline2(&a0->mUnk_b4)) {
-        func_ov004_0216caec_inline3(&a0->mUnk_b4, NNS_G3dGlb.mUnk_4c, NNS_G3dGlb.mUnk_58, NNS_G3dGlb.mUnk_64);
+        func_ov004_0216caec_inline3(&a0->mUnk_b4, NNS_G3dGlb.mCameraMtx.mRows[0].x, NNS_G3dGlb.mCameraMtx.mRows[1].x,
+                                    NNS_G3dGlb.mCameraMtx.mRows[2].x);
         func_ov004_0216caec_inline4(&a0->mUnk_b4);
     }
     VEC_CrossProduct(&a0->mUnk_cc, &a0->mUnk_b4, &a0->mUnk_c0);

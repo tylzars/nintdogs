@@ -16,6 +16,7 @@
 #include "ov003/code_02184f9c.h"
 #include "ov003/code_02187360.h"
 #include "ov003/code_02189794.h"
+#include "code_02074848.h"
 
 void func_ov003_02184d6c(struct Unk02025bfc *a0, s32 a1) {
     s32 v1;
@@ -77,9 +78,9 @@ void func_ov003_02184c74(s32 a0, s32 a1, s32 a2) {
     Vec3 b12;
 
     if (func_ov003_02185208((struct Unk0200cf88 *) a0, a1, a2) != 0) {
-        v1 = NNS_G3dGlb.mUnk_58;
-        v2 = NNS_G3dGlb.mUnk_64;
-        b0.x = NNS_G3dGlb.mUnk_4c;
+        v1 = NNS_G3dGlb.mCameraMtx.mRows[1].x;
+        v2 = NNS_G3dGlb.mCameraMtx.mRows[2].x;
+        b0.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
         b0.y = v1;
         b0.z = v2;
         VEC_Subtract((Vec3 *) (a0 + 0x33c), (Vec3 *) ((s16) a2 * 0xc + (a0 + 0x30c)), &b12);

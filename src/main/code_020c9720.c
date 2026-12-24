@@ -267,8 +267,8 @@ void func_020c9e1c(struct Unk020c9990X *a0) {
     VEC_CrossProduct(&a0->mUnk_54, &a0->mUnk_48, &a0->mUnk_60);
     v2 = &a0->mUnk_60;
     func_02006a20(v2, v2);
-    a0->mUnk_6c = data_02125364.mUnk_54;
-    a0->mUnk_6e = data_02125364.mUnk_56;
+    a0->mUnk_6c = data_02124e64[0x2aa];
+    a0->mUnk_6e = data_02124e64[0x2ab];
     a0->mUnk_70 = (a0->mUnk_2c << 0xc) / a0->mUnk_2e;
     a0->mUnk_74 = 0x1000;
     a0->mUnk_78 = 0x190000;
@@ -283,16 +283,16 @@ struct Unk020c9990X *func_020c9dfc(struct Unk0207d42cB **a0) {
 }
 
 static inline void func_020c9c4c_inline(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
-    LoadOrWriteMatrix44(a0, a1, a2, a3, a4, 0x1000, 0, (MtxFx44 *) &data_02150e60);
-    NNS_G3dGlb.mUnk_fc &= ~0x50;
+    LoadOrWriteMatrix44(a0, a1, a2, a3, a4, 0x1000, 0, &NNS_G3dGlb.mProjMtx);
+    NNS_G3dGlb.mFlag &= ~0x50;
 }
 
 static inline void func_020c9c4c_inline2(const Vec3 *a0, const Vec3 *a1, const Vec3 *a2) {
-    *(Vec3 *) &NNS_G3dGlb.mUnk_240 = *a0;
-    *(Vec3 *) &NNS_G3dGlb.mUnk_24c = *a1;
-    *(Vec3 *) &NNS_G3dGlb.mUnk_258 = *a2;
-    G3i_LookAt_(a0, a1, a2, 0, (MtxFx43 *) &data_02150ea4);
-    NNS_G3dGlb.mUnk_fc &= ~0xe8;
+    NNS_G3dGlb.mCamPos = *a0;
+    NNS_G3dGlb.mCamUp = *a1;
+    NNS_G3dGlb.mCamTarget = *a2;
+    G3i_LookAt_(a0, a1, a2, 0, &NNS_G3dGlb.mCameraMtx);
+    NNS_G3dGlb.mFlag &= ~0xe8;
 }
 
 void func_020c9c4c(void *a0) {
@@ -310,12 +310,12 @@ void func_020c9c4c(void *a0) {
     }
     if (v1->mUnk_26 & 1) {
         v2 = data_02142bec;
-        NNS_G3dGlb.mUnk_1c = (s32) (((s64) NNS_G3dGlb.mUnk_1c * (v2 + 0x2000) + 0x800) >> 12);
-        NNS_G3dGlb.mUnk_2c = func_02067ca0(v2 + 0x1000, v2 - 0x1000);
+        NNS_G3dGlb.mProjMtx.mRows[1].y = (s32) (((s64) NNS_G3dGlb.mProjMtx.mRows[1].y * (v2 + 0x2000) + 0x800) >> 12);
+        NNS_G3dGlb.mProjMtx.mRows[2].y = func_02067ca0(v2 + 0x1000, v2 - 0x1000);
     } else {
         v2 = data_02142bec;
-        NNS_G3dGlb.mUnk_1c = (s32) (((s64) NNS_G3dGlb.mUnk_1c * (v2 + 0x2000) + 0x800) >> 12);
-        NNS_G3dGlb.mUnk_2c = func_02067ca0(v2 + 0x1000, 0x1000 - v2);
+        NNS_G3dGlb.mProjMtx.mRows[1].y = (s32) (((s64) NNS_G3dGlb.mProjMtx.mRows[1].y * (v2 + 0x2000) + 0x800) >> 12);
+        NNS_G3dGlb.mProjMtx.mRows[2].y = func_02067ca0(v2 + 0x1000, 0x1000 - v2);
     }
 }
 
@@ -343,13 +343,13 @@ void func_020c9ad4(struct Unkov020_0215a4a8 *a0) {
     v1 = a0->mUnk_80 >> 4 << 1;
     v2 = a0->mUnk_7c;
     v3 = a0->mUnk_82 >> 4 << 1;
-    v4 = ((s16 *) data_02124e64)[v1 + 1];
+    v4 = data_02124e64[v1 + 1];
     v5 = (s32) (((s64) v2 * v4 + 0x800) >> 12);
-    v6 = ((s16 *) data_02124e64)[v3];
+    v6 = data_02124e64[v3];
     a0->mUnk_30 = a0->mUnk_3c + (s32) (((s64) v5 * v6 + 0x800) >> 12);
-    v7 = ((s16 *) data_02124e64)[v1];
+    v7 = data_02124e64[v1];
     a0->mUnk_34 = a0->mUnk_40 + (s32) (((s64) v2 * v7 + 0x800) >> 12);
-    v8 = ((s16 *) data_02124e64)[v3 + 1];
+    v8 = data_02124e64[v3 + 1];
     a0->mUnk_38 = a0->mUnk_44 + (s32) (((s64) v5 * v8 + 0x800) >> 12);
     VEC_Subtract((Vec3 *) (&a0->mUnk_3c), (Vec3 *) (&a0->mUnk_30), &a0->mUnk_48);
     v9 = &a0->mUnk_48;
@@ -382,13 +382,13 @@ struct Unk020c9990X *func_020c9990(s32 *a0) {
     v2 = v1->mUnk_80 >> 4 << 1;
     v3 = v1->mUnk_82 >> 4 << 1;
     v4 = v1->mUnk_7c;
-    v5 = ((s16 *) data_02124e64)[v2 + 1];
+    v5 = data_02124e64[v2 + 1];
     v6 = (s32) (((s64) v4 * v5 + 0x800) >> 12);
-    v7 = ((s16 *) data_02124e64)[v3];
+    v7 = data_02124e64[v3];
     v1->mUnk_30 = v1->mUnk_3c + (s32) (((s64) v6 * v7 + 0x800) >> 12);
-    v8 = ((s16 *) data_02124e64)[v2];
+    v8 = data_02124e64[v2];
     v1->mUnk_34 = v1->mUnk_40 + (s32) (((s64) v4 * v8 + 0x800) >> 12);
-    v9 = ((s16 *) data_02124e64)[v3 + 1];
+    v9 = data_02124e64[v3 + 1];
     v1->mUnk_38 = v1->mUnk_44 + (s32) (((s64) v6 * v9 + 0x800) >> 12);
     VEC_Subtract((Vec3 *) (&v1->mUnk_3c), (Vec3 *) (&v1->mUnk_30), &v1->mUnk_48);
     v10 = &v1->mUnk_48;

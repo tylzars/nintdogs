@@ -54,7 +54,6 @@ struct Unk020b1314X {
     /* 190 */ struct Unk020b1314Y mUnk_190;
 };
 
-extern const s16 data_02128864[];
 extern s32 data_0213ea30;
 extern s32 data_0213ea34;
 extern s32 data_0213ea64;

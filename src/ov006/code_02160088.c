@@ -92,7 +92,7 @@ void func_ov006_02160774(struct Unkov006_02160774_109 *a0, s32 *a1, struct Unkov
     v1->mUnk_28->mUnk_24 = *v4;
     v1->mUnk_2c->mUnk_24 = *v4;
     v5 = a2->mUnk_04 >> 4 << 1;
-    MTX_RotY43_(&v1->mUnk_28->mUnk_3c, data_02124e64[0].mUnk_00[v5], data_02124e64[0].mUnk_00[v5 + 1]);
+    MTX_RotY43_(&v1->mUnk_28->mUnk_3c, data_02124e64[v5], data_02124e64[v5 + 1]);
     v1->mUnk_2c->mUnk_3c = v1->mUnk_28->mUnk_3c;
     func_ov006_0216029c_inline((struct Unkov006_0216029cB *) a0->mUnk_2c);
 }

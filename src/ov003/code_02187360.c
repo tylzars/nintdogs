@@ -26,6 +26,7 @@
 #include "ov003/code_02188bb0.h"
 #include "ov003/code_02189794.h"
 #include "registers.h"
+#include "code_02074848.h"
 
 void func_ov003_02187f90(struct Unk0200cf88 *a0) {
     func_ov003_0218012c(a0);
@@ -42,10 +43,10 @@ void func_ov003_02187ea0(struct Unk0200cf88 *a0) {
     Vec3 b20;
     struct Unkov003_02187ea0Z b32;
 
-    v1 = NNS_G3dGlb.mUnk_58;
-    v2 = NNS_G3dGlb.mUnk_64;
+    v1 = NNS_G3dGlb.mCameraMtx.mRows[1].x;
+    v2 = NNS_G3dGlb.mCameraMtx.mRows[2].x;
     v3 = data_0214da80;
-    b8.x = NNS_G3dGlb.mUnk_4c;
+    b8.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
     b8.y = v1;
     b8.z = v2;
     func_020dc53c(v3, &b20, &a0->mUnk_2c4);
@@ -75,10 +76,10 @@ void func_ov003_02187db0(struct Unk0200cf88 *a0) {
     Vec3 b20;
     struct Unkov003_02187db0Z b32;
 
-    v1 = NNS_G3dGlb.mUnk_58;
-    v2 = NNS_G3dGlb.mUnk_64;
+    v1 = NNS_G3dGlb.mCameraMtx.mRows[1].x;
+    v2 = NNS_G3dGlb.mCameraMtx.mRows[2].x;
     v3 = data_0214da80;
-    b8.x = NNS_G3dGlb.mUnk_4c;
+    b8.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
     b8.y = v1;
     b8.z = v2;
     func_020dc53c(v3, &b20, &a0->mUnk_2c4);

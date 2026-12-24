@@ -13,6 +13,7 @@
 #include "code_020a54c0.h"
 #include "main/code_020dbb00.h"
 #include "registers.h"
+#include "code_02074848.h"
 
 static inline void func_0202a0bc_inline(struct Unk02028ca0 *a0, s32 a1, s32 a2) {
     s16 v1;
@@ -137,9 +138,9 @@ s32 func_0202a350(s32 a0) {
     s32 v2;
     struct Unk02009f28 b0;
 
-    v1 = NNS_G3dGlb.mUnk_60;
-    v2 = NNS_G3dGlb.mUnk_6c;
-    b0.mUnk_00 = NNS_G3dGlb.mUnk_54;
+    v1 = NNS_G3dGlb.mCameraMtx.mRows[1].z;
+    v2 = NNS_G3dGlb.mCameraMtx.mRows[2].z;
+    b0.mUnk_00 = NNS_G3dGlb.mCameraMtx.mRows[0].z;
     b0.mUnk_04 = v1;
     b0.mUnk_08 = v2;
     return func_02009f28(&b0, (struct Unk0206ab00 *) (a0 + 0x18c)) != 0 ? 1 : 2;
@@ -150,9 +151,9 @@ s32 func_0202a308(s32 a0) {
     s32 v2;
     struct Unk0202a308Z b0;
 
-    v1 = NNS_G3dGlb.mUnk_60;
-    v2 = NNS_G3dGlb.mUnk_6c;
-    b0.mUnk_00 = NNS_G3dGlb.mUnk_54;
+    v1 = NNS_G3dGlb.mCameraMtx.mRows[1].z;
+    v2 = NNS_G3dGlb.mCameraMtx.mRows[2].z;
+    b0.mUnk_00 = NNS_G3dGlb.mCameraMtx.mRows[0].z;
     b0.mUnk_04 = v1;
     b0.mUnk_08 = v2;
     return func_02009dec((struct Unk0206ab00 *) (&b0), (Vec3 *) (a0 + 0x1a4), (Vec3 *) (a0 + 0x18c));

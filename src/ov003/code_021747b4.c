@@ -17,6 +17,7 @@
 #include "fixed_divide_and_square_root.h"
 #include "main/code_02037130.h"
 #include "main/code_020dbb00.h"
+#include "code_02074848.h"
 
 enum func_ov003_021747b4_enum { func_ov003_021747b4_enum_0 };
 
@@ -32,9 +33,9 @@ static inline void func_ov003_021747b4_inline(struct Unk0200cf88 *a0) {
     Vec3 v1;
 
     func_0202d804(a0, 0);
-    v1.x = NNS_G3dGlb.mUnk_4c;
-    v1.y = NNS_G3dGlb.mUnk_58;
-    v1.z = NNS_G3dGlb.mUnk_64;
+    v1.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
+    v1.y = NNS_G3dGlb.mCameraMtx.mRows[1].x;
+    v1.z = NNS_G3dGlb.mCameraMtx.mRows[2].x;
     if (VEC_DotProduct(&v1, &a0->mUnk_198) < 0) {
         a0->mUnk_488 = 0;
         func_0203e5e8(a0, 0x20b);
@@ -71,12 +72,12 @@ s32 func_ov003_021747b4(struct Unk0200cf88 *a0) {
     v12 = 0;
     v13 = MUL_FIXED12_ROUNDED_S64(func_02028120((struct Unk02027b28 *) a0), 0x2ca6);
     func_020447ac(&v2);
-    v3.x = NNS_G3dGlb.mUnk_50;
-    v3.y = NNS_G3dGlb.mUnk_5c;
-    v3.z = NNS_G3dGlb.mUnk_68;
-    v4.x = NNS_G3dGlb.mUnk_54;
-    v4.y = NNS_G3dGlb.mUnk_60;
-    v4.z = NNS_G3dGlb.mUnk_6c;
+    v3.x = NNS_G3dGlb.mCameraMtx.mRows[0].y;
+    v3.y = NNS_G3dGlb.mCameraMtx.mRows[1].y;
+    v3.z = NNS_G3dGlb.mCameraMtx.mRows[2].y;
+    v4.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
+    v4.y = NNS_G3dGlb.mCameraMtx.mRows[1].z;
+    v4.z = NNS_G3dGlb.mCameraMtx.mRows[2].z;
     v5 = *(Vec3 *) &data_02159e94->mUnk_1c->mUnk_3c;
     func_01ff832c(MUL_FIXED12_ROUNDED_S64(func_02028120((struct Unk02027b28 *) a0), 0x5000), &v4, &v5, &v6);
     func_01ff832c(MUL_FIXED12_ROUNDED_S64(func_02028120((struct Unk02027b28 *) a0), -0x2000), &v4, &v5, &v7);

@@ -220,8 +220,8 @@ void func_ov006_0215d798(void *a0) {
         v7 = func_0200c488(v2->mUnk_30, (s16) v2->mUnk_2c);
         if (v7 != 0) {
             v8 = (v7->mUnk_04 >> 4) * 2;
-            v9 = ((s16 *) data_02124e64)[v8];
-            v10 = ((s16 *) data_02124e64)[v8 + 1];
+            v9 = data_02124e64[v8];
+            v10 = data_02124e64[v8 + 1];
             if (v7->mUnk_00 == 2) {
                 s32 b56[6] = {0xa000, 0xa000, 0xa800, 0xa800, 0xb000, 0xb000};
 

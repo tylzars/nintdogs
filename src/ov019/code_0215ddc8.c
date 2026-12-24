@@ -38,7 +38,7 @@ void func_ov019_0215ddc8(struct Unkov019_0215ad78 *a0) {
             func_ov019_0215ddc8_inline(&b0, 0, 0x1000, 0);
             VEC_CrossProduct(&b0, &a0->mUnk_30, &b1);
             func_01ff89d0(&b1);
-            MTX_RotAxis43(&b2, &b1, data_02124e64->mUnk_00[(v2 >> 4) * 2], data_02124e64->mUnk_00[(v2 >> 4) * 2 + 1]);
+            MTX_RotAxis43(&b2, &b1, data_02124e64[(v2 >> 4) * 2], data_02124e64[(v2 >> 4) * 2 + 1]);
             func_01ff810c(&a0->mUnk_48, &b2, &a0->mUnk_48);
         }
     }
@@ -46,8 +46,8 @@ void func_ov019_0215ddc8(struct Unkov019_0215ad78 *a0) {
     v1 = 0;
     for (i = 0; i < 0x10; i++) {
         s32 v3 = i * 0x1000;
-        s32 x = MUL_FIXED12_ROUNDED_S64(data_02124e64->mUnk_00[(v3 >> 4) * 2], 0x1405);
-        s32 z = MUL_FIXED12_ROUNDED_S64(data_02124e64->mUnk_00[(v3 >> 4) * 2 + 1], 0x1405) - 0x1ea61;
+        s32 x = MUL_FIXED12_ROUNDED_S64(data_02124e64[(v3 >> 4) * 2], 0x1405);
+        s32 z = MUL_FIXED12_ROUNDED_S64(data_02124e64[(v3 >> 4) * 2 + 1], 0x1405) - 0x1ea61;
         s32 b3 = a0->mUnk_3c.y - 0x6000;
 
         if (b3 < 0xd9c) {

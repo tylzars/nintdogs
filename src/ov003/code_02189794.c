@@ -35,6 +35,7 @@
 #include "ov003/code_0218ac1c.h"
 #include "ov003/code_0218b5b8.h"
 #include "main/data_0213aa1c.h"
+#include "code_02074848.h"
 
 void func_ov003_0218a0f0(struct Unk0200cf88 *a0, s32 a1) {
     struct Unk020b89fc *v1;
@@ -272,10 +273,10 @@ void func_ov003_02189794(struct Unk0200cf88 *a0) {
     Vec3 b12;
     Vec3 b24;
 
-    v1 = NNS_G3dGlb.mUnk_58;
-    v2 = NNS_G3dGlb.mUnk_64;
+    v1 = NNS_G3dGlb.mCameraMtx.mRows[1].x;
+    v2 = NNS_G3dGlb.mCameraMtx.mRows[2].x;
     v3 = data_0214da80;
-    b0.x = NNS_G3dGlb.mUnk_4c;
+    b0.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
     b0.y = v1;
     b0.z = v2;
     func_020dc53c(v3, &b12, &a0->mUnk_2dc);

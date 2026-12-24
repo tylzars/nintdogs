@@ -25,6 +25,7 @@
 #include "ov003/code_0219687c.h"
 #include "ov003/code_02196f4c.h"
 #include "ov003/code_0219803c.h"
+#include "code_02074848.h"
 
 static inline s32 func_ov003_021947a4_inline(struct Unk0203560cB *v1) {
     s32 v2;
@@ -164,15 +165,15 @@ void func_ov003_02194c60(struct Unk0200cf88 *a0) {
     v3 = (struct Unk0203560cB *) func_020361ac((struct Unk02027f7c *) a0);
     if (v3) {
         b36 = a0->mUnk_2a0;
-        v4 = NNS_G3dGlb.mUnk_4c;
+        v4 = NNS_G3dGlb.mCameraMtx.mRows[0].x;
         b0 = data_02159e94->mUnk_1c->mUnk_30;
-        v5 = NNS_G3dGlb.mUnk_58;
-        v6 = NNS_G3dGlb.mUnk_54;
-        v7 = NNS_G3dGlb.mUnk_64;
+        v5 = NNS_G3dGlb.mCameraMtx.mRows[1].x;
+        v6 = NNS_G3dGlb.mCameraMtx.mRows[0].z;
+        v7 = NNS_G3dGlb.mCameraMtx.mRows[2].x;
         b12.x = v4;
-        v8 = NNS_G3dGlb.mUnk_60;
+        v8 = NNS_G3dGlb.mCameraMtx.mRows[1].z;
         b12.y = v5;
-        v9 = NNS_G3dGlb.mUnk_6c;
+        v9 = NNS_G3dGlb.mCameraMtx.mRows[2].z;
         b12.z = v7;
         b24.x = v6;
         b24.y = v8;

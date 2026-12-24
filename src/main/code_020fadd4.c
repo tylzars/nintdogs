@@ -29,6 +29,10 @@ u8 data_02145034[16] = "/count_txt.bncl";
 u8 data_02145044[20] = "/count_txt.nce.bncd";
 u8 data_02145058[16] = "/count_txt.NCLR";
 
+struct Unk02144f7cB data_02144f5c = {
+    (s32(*)()) func_020fadac, (s32(*)()) func_020fada8, (s32(*)()) func_020fad88, (s32(*)()) func_020fad84,
+    (s32(*)()) func_020fada4, (s32(*)()) func_020fad8c, (s32(*)()) func_020fad80, (s32(*)()) func_020fad68,
+};
 struct Unk02144f7cB *data_02144f7c[14] = {
     &data_02144f5c, &data_02144fb4, &data_02145068, &data_02145014, &data_02147998, &data_021450cc, &data_02146370,
     &data_02147938, &data_02146390, &data_021470dc, &data_02147294, &data_02147300, &data_02147390, &data_02147580};

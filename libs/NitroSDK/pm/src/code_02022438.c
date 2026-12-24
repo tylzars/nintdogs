@@ -13,6 +13,7 @@
 #include "code_020a54c0.h"
 #include "itcm/code_01ff8058.h"
 #include "main/code_020208f4.h"
+#include "code_02074848.h"
 
 Vec3 data_02139ae4 = {0, 0xe66, 0x1800};
 Vec3 data_02139af0 = {0, 0x1800, 0x1800};
@@ -328,15 +329,15 @@ void func_02022900(Vec3 *a0, Vec3 *a1) {
     Vec3 b12;
     Vec3 b24;
 
-    b0.x = NNS_G3dGlb.mUnk_4c;
-    b0.y = NNS_G3dGlb.mUnk_58;
-    b0.z = NNS_G3dGlb.mUnk_64;
-    b12.x = NNS_G3dGlb.mUnk_50;
-    b12.y = NNS_G3dGlb.mUnk_5c;
-    b12.z = NNS_G3dGlb.mUnk_68;
-    b24.x = NNS_G3dGlb.mUnk_54;
-    b24.y = NNS_G3dGlb.mUnk_60;
-    b24.z = NNS_G3dGlb.mUnk_6c;
+    b0.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
+    b0.y = NNS_G3dGlb.mCameraMtx.mRows[1].x;
+    b0.z = NNS_G3dGlb.mCameraMtx.mRows[2].x;
+    b12.x = NNS_G3dGlb.mCameraMtx.mRows[0].y;
+    b12.y = NNS_G3dGlb.mCameraMtx.mRows[1].y;
+    b12.z = NNS_G3dGlb.mCameraMtx.mRows[2].y;
+    b24.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
+    b24.y = NNS_G3dGlb.mCameraMtx.mRows[1].z;
+    b24.z = NNS_G3dGlb.mCameraMtx.mRows[2].z;
     v9 = (struct Unk020a5fcc *) func_020a5fcc();
     v11 = func_02067ca0(v9->mUnk_30.mUnk_18.mUnk_24, ((struct Unk020a5fcc *) func_020a5fcc())->mUnk_30.mUnk_18.mUnk_26);
     v10 = -a1->z;
@@ -353,9 +354,9 @@ void func_0202285c(struct Unk02027f7c *a0, Vec3 *a1, Vec3 *a2) {
     Vec3 b12 = {0, -262144, -16384};
 
     func_02022900(a1, &b12);
-    b0.x = NNS_G3dGlb.mUnk_50;
-    b0.y = NNS_G3dGlb.mUnk_5c;
-    b0.z = NNS_G3dGlb.mUnk_68;
+    b0.x = NNS_G3dGlb.mCameraMtx.mRows[0].y;
+    b0.y = NNS_G3dGlb.mCameraMtx.mRows[1].y;
+    b0.z = NNS_G3dGlb.mCameraMtx.mRows[2].y;
     func_01ff832c((s32) (((s64) a0->mUnk_9e8->mUnk_08 * -0xa4 + 0x800) >> 12), &b0, a1, a2);
 }
 
@@ -392,15 +393,15 @@ void func_02022438(struct Unk02027f7c *a0) {
     func_02022a80();
     func_02022438_inline((Vec3 *) &data_0214da84->mUnk_73c8, &b24, a0->mUnk_9e8->mUnk_08);
     func_02022438_inline((Vec3 *) &data_0214da84->mUnk_73d4, &b36, a0->mUnk_9e8->mUnk_08);
-    b68.x = NNS_G3dGlb.mUnk_4c;
-    b68.y = NNS_G3dGlb.mUnk_58;
-    b68.z = NNS_G3dGlb.mUnk_64;
-    b80.x = NNS_G3dGlb.mUnk_50;
-    b80.y = NNS_G3dGlb.mUnk_5c;
-    b80.z = NNS_G3dGlb.mUnk_68;
-    b92.x = NNS_G3dGlb.mUnk_54;
-    b92.y = NNS_G3dGlb.mUnk_60;
-    b92.z = NNS_G3dGlb.mUnk_6c;
+    b68.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
+    b68.y = NNS_G3dGlb.mCameraMtx.mRows[1].x;
+    b68.z = NNS_G3dGlb.mCameraMtx.mRows[2].x;
+    b80.x = NNS_G3dGlb.mCameraMtx.mRows[0].y;
+    b80.y = NNS_G3dGlb.mCameraMtx.mRows[1].y;
+    b80.z = NNS_G3dGlb.mCameraMtx.mRows[2].y;
+    b92.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
+    b92.y = NNS_G3dGlb.mCameraMtx.mRows[1].z;
+    b92.z = NNS_G3dGlb.mCameraMtx.mRows[2].z;
     b0 = a0->mUnk_2dc;
     b12 = b0;
     func_01ff832c(data_0214da84->mUnk_73c8, &b68, &b0, &b0);

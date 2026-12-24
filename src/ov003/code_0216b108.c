@@ -10,6 +10,7 @@
 #include "code_0202cde8.h"
 #include "code_02038ce8.h"
 #include "itcm/code_01ff8058.h"
+#include "code_02074848.h"
 
 static inline u16 func_ov003_0216b108_inline(u16 a0) {
     struct Unk0214da84 *a = data_0214da84;
@@ -29,12 +30,12 @@ void func_ov003_0216bcb0(struct Unk0200cf88 *a0) {
     if (func_ov003_0216b108_inline(2) != 0) {
         v5 = -v5;
     }
-    b0.x = NNS_G3dGlb.mUnk_4c;
-    b0.y = NNS_G3dGlb.mUnk_58;
-    b0.z = NNS_G3dGlb.mUnk_64;
-    b12.x = NNS_G3dGlb.mUnk_54;
-    b12.y = NNS_G3dGlb.mUnk_60;
-    b12.z = NNS_G3dGlb.mUnk_6c;
+    b0.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
+    b0.y = NNS_G3dGlb.mCameraMtx.mRows[1].x;
+    b0.z = NNS_G3dGlb.mCameraMtx.mRows[2].x;
+    b12.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
+    b12.y = NNS_G3dGlb.mCameraMtx.mRows[1].z;
+    b12.z = NNS_G3dGlb.mCameraMtx.mRows[2].z;
     func_02039128((struct Unk02024f08 *) a0);
     func_01ff832c(v5 * 0xfffffe66, &b0, &a0->mUnk_2a0, &a0->mUnk_278);
     v12 = (void *) &a0->mUnk_278;

@@ -67,21 +67,21 @@ void func_ov009_0215abc0(struct Unkov009_0215a360 *a0) {
     v1 = (Vec3 *) &a0->mUnk_14;
     v6 = a0->mUnk_6c;
     v7 = a0->mUnk_6e;
-    v5 = ((s16 *) data_02124e64)[(v6 >> 4) * 2 + 1];
-    v2 = ((s16 *) data_02124e64)[(v7 >> 4) * 2];
-    v3 = ((s16 *) data_02124e64)[(v7 >> 4) * 2 + 1];
+    v5 = data_02124e64[(v6 >> 4) * 2 + 1];
+    v2 = data_02124e64[(v7 >> 4) * 2];
+    v3 = data_02124e64[(v7 >> 4) * 2 + 1];
     v8 = a0->mUnk_70;
     v9 = (v8 >> 4) * 2;
     v1[0].x = (v5 * a0->mUnk_68) >> 12;
-    v4 = ((s16 *) data_02124e64)[(v6 >> 4) * 2];
+    v4 = data_02124e64[(v6 >> 4) * 2];
     v1[0].y = (v4 * a0->mUnk_68) >> 12;
     v1[0].z = (v5 * a0->mUnk_68) >> 12;
     v1[0].x = (v1[0].x * v2 + v1[1].x) >> 12;
     v1[0].y = v1[0].y + v1[1].y;
     v1[0].z = (v1[0].z * v3 + v1[1].z) >> 12;
-    v4 = ((s16 *) data_02124e64)[v9];
+    v4 = data_02124e64[v9];
     v1[2].x = func_ov009_0215abc0_inline(v4, v3);
-    v1[2].y = ((s16 *) data_02124e64)[v9 + 1];
+    v1[2].y = data_02124e64[v9 + 1];
     v1[2].z = -func_ov009_0215abc0_inline(v4, v2);
 }
 
@@ -330,16 +330,16 @@ void func_ov009_0215a360(struct Unkov009_0215a360 *a0) {
 }
 
 static inline void func_ov009_0215a14c_inline(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
-    LoadOrWriteMatrix44(a0, a1, a2, a3, a4, 0x1000, 0, (MtxFx44 *) &data_02150e60);
-    NNS_G3dGlb.mUnk_fc &= ~0x50;
+    LoadOrWriteMatrix44(a0, a1, a2, a3, a4, 0x1000, 0, &NNS_G3dGlb.mProjMtx);
+    NNS_G3dGlb.mFlag &= ~0x50;
 }
 
 static inline void func_ov009_0215a14c_inline2(const Vec3 *a0, const Vec3 *a1, const Vec3 *a2) {
-    *(Vec3 *) &NNS_G3dGlb.mUnk_240 = *a0;
-    *(Vec3 *) &NNS_G3dGlb.mUnk_24c = *a1;
-    *(Vec3 *) &NNS_G3dGlb.mUnk_258 = *a2;
-    G3i_LookAt_(a0, a1, a2, 0, (MtxFx43 *) &data_02150ea4);
-    NNS_G3dGlb.mUnk_fc &= ~0xe8;
+    NNS_G3dGlb.mCamPos = *a0;
+    NNS_G3dGlb.mCamUp = *a1;
+    NNS_G3dGlb.mCamTarget = *a2;
+    G3i_LookAt_(a0, a1, a2, 0, &NNS_G3dGlb.mCameraMtx);
+    NNS_G3dGlb.mFlag &= ~0xe8;
 }
 
 static inline void func_ov009_0215a14c_inline3(Vec3 *a0) {
@@ -391,9 +391,9 @@ void func_ov009_0215a14c(void) {
     {
         Vec3 b28 = {0x1000, 0x1000, 0x1000};
 
-        func_020748c0((struct Unk020748c0Y *) &b28);
+        func_020748c0((const Vec3 *) &b28);
     }
-    func_020748e8((struct Unk020748e8Y *) &b16);
+    func_020748e8((const Vec3 *) &b16);
     func_02074910();
     func_020772c0((NNSG3dRenderObj *) data_ov009_0215ad80->mUnk_7c);
     func_02077a28();

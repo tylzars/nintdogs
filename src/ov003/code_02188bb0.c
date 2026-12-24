@@ -29,6 +29,7 @@
 #include "ov003/code_0218c400.h"
 #include "registers.h"
 #include "main/data_0213aa1c.h"
+#include "code_02074848.h"
 
 struct Unkov003_021987f0 data_ov003_021987f0 = {{0x12c, 0xf0, 0x1e0, 0x168, 0x1a4}};
 struct Unkov003_021987fc data_ov003_021987fc = {{0x1518, 0x1518, 0x1c20, 0x1770, 0x19c8}};
@@ -87,8 +88,10 @@ void func_ov003_0218927c(struct Unk0200cf88 *a0, s32 a1, s32 a2, s32 a3, s32 a4)
         case 7:
         case 8:
             v7 = a1 == 8;
-            func_ov003_0218927c_inline(&b0, NNS_G3dGlb.mUnk_4c, NNS_G3dGlb.mUnk_58, NNS_G3dGlb.mUnk_64);
-            func_ov003_0218927c_inline(&b12, NNS_G3dGlb.mUnk_50, NNS_G3dGlb.mUnk_5c, NNS_G3dGlb.mUnk_68);
+            func_ov003_0218927c_inline(&b0, NNS_G3dGlb.mCameraMtx.mRows[0].x, NNS_G3dGlb.mCameraMtx.mRows[1].x,
+                                       NNS_G3dGlb.mCameraMtx.mRows[2].x);
+            func_ov003_0218927c_inline(&b12, NNS_G3dGlb.mCameraMtx.mRows[0].y, NNS_G3dGlb.mCameraMtx.mRows[1].y,
+                                       NNS_G3dGlb.mCameraMtx.mRows[2].y);
             a0->mUnk_3b4 = data_02159e94->mUnk_1c->mUnk_30;
             func_01ff832c(v7 != 0 ? -0x5000 : 0x5000, &b0, &a0->mUnk_3b4, &a0->mUnk_3b4);
             v11 = &a0->mUnk_3b4;

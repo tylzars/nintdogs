@@ -387,8 +387,7 @@ void func_021056b0(struct Unk02106454X *a0) {
         if (a0->mUnk_00 <= 0x19) {
             func_020ed280(2, 8, 1);
             v2 = (u32) (a0->mUnk_00 << 0x10) >> 1;
-            v3 = (((struct Unk021056b0Y *) data_02124e64)[(u16) (v2 / 0x19 + 0xc000) >> 4].mUnk_00 + 0x1000) * 0xc >>
-                 0xc;
+            v3 = (data_02124e64[((u16) (v2 / 0x19 + 0xc000) >> 4) * 2] + 0x1000) * 0xc >> 0xc;
             v4 = v3 << 7;
             v5 = v3 * -0xc8;
             a0->mUnk_2f8 = v4 / 0x19;

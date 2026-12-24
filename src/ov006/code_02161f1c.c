@@ -207,7 +207,7 @@ void func_ov006_021625d0(struct Unkov006_02160774_109 *a0, s32 *a1, struct Unkov
     (*v1)->mUnk_30 = a2->mUnk_08;
     (*v1)->mUnk_24 = a2->mUnk_14;
     v4 = a2->mUnk_04 >> 4 << 1;
-    MTX_RotY43_((*v1)->mUnk_3c, data_02124e64[0].mUnk_00[v4], data_02124e64[0].mUnk_00[v4 + 1]);
+    MTX_RotY43_((*v1)->mUnk_3c, data_02124e64[v4], data_02124e64[v4 + 1]);
 }
 
 void func_ov006_021625cc(void) {}
@@ -241,7 +241,7 @@ void func_ov006_021622ec(struct Unkov006_02160774_109 *a0, s32 *a1, struct Unkov
     *(Vec3 *) &v1->mUnk_c4->mUnk_30 = a2->mUnk_08;
     *(Vec3 *) &v1->mUnk_c4->mUnk_24 = a2->mUnk_14;
     v3 = a2->mUnk_04 >> 4 << 1;
-    MTX_RotY43_(v1->mUnk_c4->mUnk_3c, data_02124e64[0].mUnk_00[v3], data_02124e64[0].mUnk_00[v3 + 1]);
+    MTX_RotY43_(v1->mUnk_c4->mUnk_3c, data_02124e64[v3], data_02124e64[v3 + 1]);
     v1->mUnk_c8 = *(MtxFx43 *) v1->mUnk_c4->mUnk_3c;
     v3 = v1->mUnk_c8.mRows[0].y;
     v4 = v1->mUnk_c8.mRows[0].z;
@@ -255,9 +255,9 @@ void func_ov006_021622ec(struct Unkov006_02160774_109 *a0, s32 *a1, struct Unkov
     for (v2 = 0; v2 < 8; v2++) {
         v6 = (v2 - 4) * 0x5666u + 0x2b33;
         v3 = a2->mUnk_04 >> 4 << 1;
-        v1->mUnk_04[v2].x = (s32) (((s64) v6 * data_02124e64[0].mUnk_00[v3] + 0x800) >> 12);
+        v1->mUnk_04[v2].x = (s32) (((s64) v6 * data_02124e64[v3] + 0x800) >> 12);
         v1->mUnk_04[v2].y = 0;
-        v1->mUnk_04[v2].z = (s32) (((s64) v6 * data_02124e64[0].mUnk_00[v3 + 1] + 0x800) >> 12);
+        v1->mUnk_04[v2].z = (s32) (((s64) v6 * data_02124e64[v3 + 1] + 0x800) >> 12);
         ((MtxFx43 *) &data_ov006_021640e0)[v2] = *(MtxFx43 *) v1->mUnk_c4->mUnk_3c;
         v1->mUnk_64[v2].x = 0;
         v1->mUnk_64[v2].y = 0;

@@ -9,7 +9,6 @@
 void MTX_Identity43_(MtxFx43 *dst);
 void MTX_Identity44_(MtxFx44 *dst);
 void MTX_Identity33_(MtxFx33 *dst);
-extern NNSG3dGlb NNS_G3dGlb;
 
 // Sets the global state to its defaults: command words, identity matrices, lights, colors, viewport and base transform.
 void NNS_G3dGlbInit(void) {

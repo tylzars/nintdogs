@@ -241,7 +241,7 @@ void func_ov006_02161858(struct Unkov006_02160774_109 *a0, s32 *a1, struct Unkov
     v1->mUnk_58->mUnk_24 = *v6;
     v1->mUnk_5c->mUnk_24 = *v6;
     v7 = a2->mUnk_04 >> 4 << 1;
-    MTX_RotY43_(&v1->mUnk_58->mUnk_3c, data_02124e64[0].mUnk_00[v7], data_02124e64[0].mUnk_00[v7 + 1]);
+    MTX_RotY43_(&v1->mUnk_58->mUnk_3c, data_02124e64[v7], data_02124e64[v7 + 1]);
     v1->mUnk_5c->mUnk_3c = v1->mUnk_58->mUnk_3c;
     v1->mUnk_1c = 0;
     v8 = v1->mUnk_5c;

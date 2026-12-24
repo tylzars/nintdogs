@@ -353,7 +353,7 @@ s32 func_02028714(void *a0, s32 a1, s32 a2) {
 
 void func_020285d8(struct Unk02025bfc *a0, Vec3 *a1, Vec3 *a2) {
     s32 v1;
-    struct Unk02124e64 *v2;
+    const s16 *v2;
     s32 v3;
     s32 v4;
     s32 v5;
@@ -371,10 +371,10 @@ void func_020285d8(struct Unk02025bfc *a0, Vec3 *a1, Vec3 *a2) {
     v1 = FX_Atan2Idx(b0.mUnk_00, b0.mUnk_08) >> 4 << 1;
     v2 = data_02124e64;
     v3 = data_02159e78->mUnk_0c + 0xffffdff8;
-    v4 = v2->mUnk_00[v1];
+    v4 = v2[v1];
     a1->x = (s32) (((s64) v3 * v4 + 0x800) >> 12);
     a1->y = 0;
-    v5 = v2->mUnk_00[v1 + 1];
+    v5 = v2[v1 + 1];
     a1->z = (s32) (((s64) v3 * v5 + 0x800) >> 12);
     if (!a2) {
         return;

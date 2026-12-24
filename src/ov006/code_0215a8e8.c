@@ -124,8 +124,8 @@ void func_ov006_0215a8e8(struct Unk02027e3c *a0) {
                 if (a0->mUnk_464 >= 3 && a0->mUnk_464 < v6->mUnk_02 - 3) {
                     b48 = data_0214da84->mUnk_74;
                     if ((data_02159e94->mUnk_84 & 1) != 0 &&
-                        func_0200b270(&b48, v5->mUnk_08, data_02124e64->mUnk_00[(v5->mUnk_04 >> 4) * 2],
-                                      data_02124e64->mUnk_00[(v5->mUnk_04 >> 4) * 2 + 1], 0xa000, 0x32000) == 0) {
+                        func_0200b270(&b48, v5->mUnk_08, data_02124e64[(v5->mUnk_04 >> 4) * 2],
+                                      data_02124e64[(v5->mUnk_04 >> 4) * 2 + 1], 0xa000, 0x32000) == 0) {
                         a0->mUnk_46c = 1;
                     } else if (func_ov006_0215a8e8_inline3(100) == 0) {
                         if ((v3 < 5000 && v3 + 4000 < func_ov006_0215a8e8_inline3(10000)) ||
@@ -159,8 +159,8 @@ void func_ov006_0215a8e8(struct Unk02027e3c *a0) {
                     func_02037e08(a0, 1);
                 }
                 if (a0->mUnk_fc > 100 &&
-                    func_0200b270(a0->mUnk_2a0, v5->mUnk_08, data_02124e64->mUnk_00[(v5->mUnk_04 >> 4) * 2],
-                                  data_02124e64->mUnk_00[(v5->mUnk_04 >> 4) * 2 + 1], 0xf000, 0x32000) == 0) {
+                    func_0200b270(a0->mUnk_2a0, v5->mUnk_08, data_02124e64[(v5->mUnk_04 >> 4) * 2],
+                                  data_02124e64[(v5->mUnk_04 >> 4) * 2 + 1], 0xf000, 0x32000) == 0) {
                     v2 = 1;
                 }
                 if ((data_02159e94->mUnk_84 & 1) == 0) {
@@ -196,8 +196,8 @@ void func_ov006_0215a8e8(struct Unk02027e3c *a0) {
                 }
                 break;
         }
-        v11 = data_02124e64->mUnk_00[(v5->mUnk_04 >> 4) * 2] * (s16) 3;
-        v12 = data_02124e64->mUnk_00[(v5->mUnk_04 >> 4) * 2 + 1] * (s16) 3;
+        v11 = data_02124e64[(v5->mUnk_04 >> 4) * 2] * (s16) 3;
+        v12 = data_02124e64[(v5->mUnk_04 >> 4) * 2 + 1] * (s16) 3;
         if (v4->mUnk_34 != 0) {
             v13 = -(func_ov006_0215a8e8_inline4(-v12, a0->mUnk_2b8) + func_ov006_0215a8e8_inline4(v11, a0->mUnk_2c0));
         } else {

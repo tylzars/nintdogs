@@ -143,7 +143,7 @@ void func_ov003_021794dc(struct Unk0200cf88 *a0, s32 a1, s32 a2, s32 a3, s32 a4,
     s32 v7;
     s32 v8;
     s32 v9;
-    struct Unk02124e64 *v10;
+    const s16 *v10;
     s32 v11;
     s32 v12;
     s32 v13;
@@ -179,9 +179,9 @@ void func_ov003_021794dc(struct Unk0200cf88 *a0, s32 a1, s32 a2, s32 a3, s32 a4,
         } else {
             v9 = FX_Atan2Idx(v1, v2) >> 4 << 1;
             v10 = data_02124e64;
-            v11 = v10->mUnk_00[v9];
+            v11 = v10[v9];
             a0->mUnk_260.x = (s32) (((s64) v11 * v6 + 0x800) >> 12);
-            v12 = v10->mUnk_00[v9 + 1];
+            v12 = v10[v9 + 1];
             a0->mUnk_260.z = (s32) (((s64) v12 * v6 + 0x800) >> 12);
         }
     }

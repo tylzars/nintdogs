@@ -35,6 +35,7 @@
 #include "main/code_020dbb00.h"
 #include "main/code_0210d5dc.h"
 #include "main/code_0210f100.h"
+#include "code_02074848.h"
 
 void func_0210f0ac(struct Unk0210f0ac *a0) {
     s32 v1;
@@ -418,9 +419,9 @@ void func_0210e4ac(struct Unk0210de0c *a0) {
         a0->mUnk_b0 = MUL_FIXED12_ROUNDED_S64(b1.x, v6);
         a0->mUnk_b4 = MUL_FIXED12_ROUNDED_S64(b1.y, v6);
         a0->mUnk_b8 = MUL_FIXED12_ROUNDED_S64(b1.z, v6);
-        b2.x = NNS_G3dGlb.mUnk_4c;
-        b2.y = NNS_G3dGlb.mUnk_58;
-        b2.z = NNS_G3dGlb.mUnk_64;
+        b2.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
+        b2.y = NNS_G3dGlb.mCameraMtx.mRows[1].x;
+        b2.z = NNS_G3dGlb.mCameraMtx.mRows[2].x;
         func_01ff832c(v5, &b2, (Vec3 *) &a0->mUnk_b0, (Vec3 *) &a0->mUnk_b0);
         v4 = MUL_FIXED12_ROUNDED_S64((s16) func_0210e4ac_inline(), 0xcd);
         a0->mUnk_b4 = v4 + MUL_FIXED12_ROUNDED_S64(a0->mUnk_bc.y - 0x6000, 0x19a);

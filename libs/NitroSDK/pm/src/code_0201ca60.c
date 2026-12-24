@@ -41,9 +41,9 @@ void func_0201d580(void *a0) {
     v1 = func_0200c488(0xc, 0);
     if (v1 != 0) {
         v0->mUnk_2a0 = v1->mUnk_08;
-        v0->mUnk_1a4.x = data_02124e64->mUnk_00[v1->mUnk_04 >> 4 << 1];
+        v0->mUnk_1a4.x = data_02124e64[v1->mUnk_04 >> 4 << 1];
         v0->mUnk_1a4.y = 0;
-        v0->mUnk_1a4.z = data_02124e64->mUnk_00[(v1->mUnk_04 >> 4 << 1) + 1];
+        v0->mUnk_1a4.z = data_02124e64[(v1->mUnk_04 >> 4 << 1) + 1];
     }
     v0->mUnk_20 &= ~1;
     func_021153e4(v0->mUnk_88);

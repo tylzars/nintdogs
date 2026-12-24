@@ -1,4 +1,5 @@
 #include "code_020b81d8.h"
+#include "code_02006724.h"
 #include "code_02002e40.h"
 #include "code_020073e4.h"
 #include "code_020080c8.h"
@@ -216,8 +217,8 @@ void func_020b83ec(struct Unk020b777cB *a0, struct Unk020a561c *a1) {
     func_020b780c(&a1->mUnk_30, &a1->mUnk_30.mUnk_0c, a0->mUnk_04, a0->mUnk_00, a0->mUnk_02);
     func_020b7674(&a1->mUnk_60, (Vec3 *) &a1->mUnk_30.mUnk_24, &a1->mUnk_30.mUnk_18, &a1->mUnk_30.mUnk_00,
                   &a1->mUnk_30.mUnk_0c);
-    a1->mUnk_6c = data_02125364.mUnk_54;
-    a1->mUnk_6e = data_02125364.mUnk_56;
+    a1->mUnk_6c = data_02124e64[0x2aa];
+    a1->mUnk_6e = data_02124e64[0x2ab];
 }
 
 void func_020b83e8(void) {}

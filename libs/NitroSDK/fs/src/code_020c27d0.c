@@ -32,6 +32,7 @@
 #include "matrix_4x3_basic_2.h"
 #include "ov004/code_0215a0a0_ov004.h"
 #include "scan_text_random.h"
+#include "code_02074848.h"
 
 s32 data_02140bd8 = 0x32000;
 s32 data_02140bec = 0x14000;
@@ -244,11 +245,11 @@ void func_020c2c3c(Vec3 *a0, s32 a1) {
 }
 
 void func_020c2be8(struct Unk020a7fdc *a0, const void *a1, s32 a2) {
-    struct Unk02124e64 *v1;
+    const s16 *v1;
     MtxFx43 b0;
 
     v1 = data_02124e64;
-    MTX_RotAxis43(&b0, a1, v1->mUnk_00[a2 >> 4 << 1], v1->mUnk_00[(a2 >> 4 << 1) + 1]);
+    MTX_RotAxis43(&b0, a1, v1[a2 >> 4 << 1], v1[(a2 >> 4 << 1) + 1]);
     func_01ff810c(&b0, a0, a0);
 }
 
@@ -268,9 +269,9 @@ s32 func_020c2b08(struct Unk0202755c *a0) {
     Vec3 b60;
 
     func_0202755c(a0, &b0);
-    b60.x = NNS_G3dGlb.mUnk_4c;
-    b60.y = NNS_G3dGlb.mUnk_58;
-    b60.z = NNS_G3dGlb.mUnk_64;
+    b60.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
+    b60.y = NNS_G3dGlb.mCameraMtx.mRows[1].x;
+    b60.z = NNS_G3dGlb.mCameraMtx.mRows[2].x;
     b48.x = b0.mUnk_00.mUnk_18;
     b48.y = b0.mUnk_00.mUnk_1c;
     b48.z = b0.mUnk_00.mUnk_20;

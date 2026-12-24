@@ -484,19 +484,19 @@ void func_01ffb34c(void *a0) {
             switch (p->mUnk_98) {
                 case 1:
                     v14 = p->mUnk_fe + p->mUnk_88 * 2;
-                    v17 = func_01ffb34c_inline15(data_02124e64[((v14 % 24) * 0xaaa) >> 4].mUnk_00[0], 0x2000);
+                    v17 = func_01ffb34c_inline15(data_02124e64[(((v14 % 24) * 0xaaa) >> 4) * 2], 0x2000);
                     break;
                 case 2:
                     v14 = p->mUnk_fe + p->mUnk_88 * 2;
-                    v17 = func_01ffb34c_inline15(data_02124e64[((v14 % 16) << 12) >> 4].mUnk_00[0], 0x3000);
+                    v17 = func_01ffb34c_inline15(data_02124e64[(((v14 % 16) << 12) >> 4) * 2], 0x3000);
                     break;
                 case 3:
                     v14 = p->mUnk_fe + p->mUnk_88 * 2;
-                    v17 = func_01ffb34c_inline15(data_02124e64[((v14 % 8) << 13) >> 4].mUnk_00[0], 0x4000);
+                    v17 = func_01ffb34c_inline15(data_02124e64[(((v14 % 8) << 13) >> 4) * 2], 0x4000);
                     break;
                 case 4:
                     v14 = p->mUnk_fe + p->mUnk_88 * 2;
-                    v7[0] = func_01ffb34c_inline15(data_02124e64[((v14 % 32) << 11) >> 4].mUnk_00[0], 0x1000);
+                    v7[0] = func_01ffb34c_inline15(data_02124e64[(((v14 % 32) << 11) >> 4) * 2], 0x1000);
                     for (i = 1; i < 3; i++) {
                         v7[i] = v7[0];
                     }
@@ -527,15 +527,13 @@ void func_01ffb34c(void *a0) {
                             v16 = data_02139ba8[p->mUnk_8d];
                             if (v15 > v16) {
                                 v14 = p->mUnk_fe + p->mUnk_88 * 2;
-                                v17 = func_01ffb34c_inline15(data_02124e64[((v14 % 16) << 12) >> 4].mUnk_00[0], 0x3000);
+                                v17 = func_01ffb34c_inline15(data_02124e64[(((v14 % 16) << 12) >> 4) * 2], 0x3000);
                             } else if (v15 > v16 >> 1) {
                                 v14 = p->mUnk_fe + p->mUnk_88 * 2;
-                                v17 =
-                                    func_01ffb34c_inline15(data_02124e64[((v14 % 20) * 0xccc) >> 4].mUnk_00[0], 0x280a);
+                                v17 = func_01ffb34c_inline15(data_02124e64[(((v14 % 20) * 0xccc) >> 4) * 2], 0x280a);
                             } else if (v15 > v16 >> 2) {
                                 v14 = p->mUnk_fe + p->mUnk_88 * 2;
-                                v17 =
-                                    func_01ffb34c_inline15(data_02124e64[((v14 % 24) * 0xaaa) >> 4].mUnk_00[0], 0x2000);
+                                v17 = func_01ffb34c_inline15(data_02124e64[(((v14 % 24) * 0xaaa) >> 4) * 2], 0x2000);
                             }
                             break;
                     }
@@ -588,7 +586,7 @@ void func_01ffb34c(void *a0) {
                 v23 = &p->mUnk_74[2];
                 v25 = func_01ffb34c_inline15(data_0213aa1c[p->mUnk_9e8->mUnk_00].mUnk_54, p->mUnk_9e8->mUnk_08);
                 for (j = 0, v26 = 0; j < 9; j++) {
-                    if (v24 <= func_01ffb34c_inline15(v25, data_02124e64[v26 >> 4].mUnk_00[0])) {
+                    if (v24 <= func_01ffb34c_inline15(v25, data_02124e64[(v26 >> 4) * 2])) {
                         break;
                     }
                     v26 += 0x4bd;

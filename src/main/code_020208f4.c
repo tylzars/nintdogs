@@ -14,6 +14,7 @@
 #include "code_020a54c0.h"
 #include "itcm/code_01ff8058.h"
 #include "registers.h"
+#include "code_02074848.h"
 
 u8 data_02139a40[4] = {0, 0, 1, 0};
 
@@ -105,15 +106,15 @@ static inline void func_020208f4_inline9(struct Unk02027f7c *v1, Vec3 *v2, Vec3 
     Vec3 v5;
     Vec3 v6;
 
-    v4.x = NNS_G3dGlb.mUnk_4c;
-    v4.y = NNS_G3dGlb.mUnk_58;
-    v4.z = NNS_G3dGlb.mUnk_64;
-    v5.x = NNS_G3dGlb.mUnk_50;
-    v5.y = NNS_G3dGlb.mUnk_5c;
-    v5.z = NNS_G3dGlb.mUnk_68;
-    v6.x = NNS_G3dGlb.mUnk_54;
-    v6.y = NNS_G3dGlb.mUnk_60;
-    v6.z = NNS_G3dGlb.mUnk_6c;
+    v4.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
+    v4.y = NNS_G3dGlb.mCameraMtx.mRows[1].x;
+    v4.z = NNS_G3dGlb.mCameraMtx.mRows[2].x;
+    v5.x = NNS_G3dGlb.mCameraMtx.mRows[0].y;
+    v5.y = NNS_G3dGlb.mCameraMtx.mRows[1].y;
+    v5.z = NNS_G3dGlb.mCameraMtx.mRows[2].y;
+    v6.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
+    v6.y = NNS_G3dGlb.mCameraMtx.mRows[1].z;
+    v6.z = NNS_G3dGlb.mCameraMtx.mRows[2].z;
     *v2 = v1->mUnk_2dc;
     *v3 = *v2;
     func_01ff832c(data_0214da84->mUnk_73c8, &v4, v2, v2);

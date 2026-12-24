@@ -386,11 +386,11 @@ struct Unk021249c8 *func_02041bfc(struct Unk0207d42cB **a0) {
         v2 = func_020426ec_inline2(v3);
         if (v2) {
             v4 = data_0213aa1c[v2->mUnk_9e8->mUnk_00].mUnk_28 >> 4 << 1;
-            MTX_RotX43_(&b0, data_02124e64->mUnk_00[v4], data_02124e64->mUnk_00[v4 + 1]);
+            MTX_RotX43_(&b0, data_02124e64[v4], data_02124e64[v4 + 1]);
             v4 = data_0213aa1c[v2->mUnk_9e8->mUnk_00].mUnk_2a >> 4 << 1;
-            MTX_RotY43_(&b1, data_02124e64->mUnk_00[v4], data_02124e64->mUnk_00[v4 + 1]);
+            MTX_RotY43_(&b1, data_02124e64[v4], data_02124e64[v4 + 1]);
             v4 = data_0213aa1c[v2->mUnk_9e8->mUnk_00].mUnk_2c >> 4 << 1;
-            MTX_RotZ43_(&b2, data_02124e64->mUnk_00[v4], data_02124e64->mUnk_00[v4 + 1]);
+            MTX_RotZ43_(&b2, data_02124e64[v4], data_02124e64[v4 + 1]);
             func_01ff810c(&b1, &b0, &v5->mUnk_8c[v3]);
             func_01ff810c(&b2, &((MtxFx43 *) ((u8 *) v1 + 0x8c))[v3], &v5->mUnk_8c[v3]);
         }

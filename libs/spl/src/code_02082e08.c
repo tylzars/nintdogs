@@ -48,8 +48,8 @@ void func_02083668(struct Unk02083668 *a0, ParticleInstance *a1) {
     func_02067028(&b0, v8, &b0);
     v6 = a1->mAngle >> 4;
     {
-        s32 v9 = data_02124e64->mUnk_00[v6 * 2];
-        s32 v10 = data_02124e64->mUnk_00[v6 * 2 + 1];
+        s32 v9 = data_02124e64[v6 * 2];
+        s32 v10 = data_02124e64[v6 * 2 + 1];
 
         b12.mRows[0].x = MUL_FIXED12_ROUNDED(v10, v3);
         b12.mRows[1].x = MUL_FIXED12_ROUNDED(-v9, v5);

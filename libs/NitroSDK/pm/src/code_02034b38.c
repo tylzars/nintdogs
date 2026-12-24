@@ -270,7 +270,7 @@ void *func_020350fc(struct Unk0200cf88 *a0) {
 
 void func_02034fc0(struct Unk020138fc *a0) {
     s32 v1;
-    struct Unk02124e64 *v2;
+    const s16 *v2;
     s32 v3;
     struct Unk0202a610 *v4;
     struct Unk02034fc0Z b0;
@@ -278,8 +278,8 @@ void func_02034fc0(struct Unk020138fc *a0) {
     b0.mUnk_00 = data_02159e94->mUnk_1c->mUnk_48;
     v1 = FX_Atan2Idx(b0.mUnk_00.x, b0.mUnk_00.z) >> 4 << 1;
     v2 = data_02124e64;
-    a0->mUnk_2a0 = (s16) v2->mUnk_00[v1] * (s16) 0xc + a0->mUnk_2a0;
-    a0->mUnk_2a8 = (s16) v2->mUnk_00[v1 + 1] * (s16) 0xc + a0->mUnk_2a8;
+    a0->mUnk_2a0 = (s16) v2[v1] * (s16) 0xc + a0->mUnk_2a0;
+    a0->mUnk_2a8 = (s16) v2[v1 + 1] * (s16) 0xc + a0->mUnk_2a8;
     v3 = a0->mUnk_ea;
     if (v3 >= 0x35e && v3 <= 0x37b) {
         func_ov003_0218c730((struct Unk0200cf88 *) a0);

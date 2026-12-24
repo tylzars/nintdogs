@@ -49,8 +49,8 @@ static inline void func_02115ea0_inline3(struct Unk02115e58 *a) {
 static inline s32 func_02115ea0_inline4(struct Unk02115e58 *a, s32 x, s32 y, s32 n, s32 *x1, s32 *y1) {
     struct Unk02116be0 *b = a->mUnk_214;
     s32 i = b->mUnk_1c >> 4 << 1;
-    s32 s = data_02124e64->mUnk_00[i];
-    s32 c = data_02124e64->mUnk_00[i + 1];
+    s32 s = data_02124e64[i];
+    s32 c = data_02124e64[i + 1];
     s32 q = b->mUnk_24;
     s32 p = b->mUnk_20;
     s32 u = (data_021317ac.mUnk_02 - data_021317b4.mUnk_02) << 12;

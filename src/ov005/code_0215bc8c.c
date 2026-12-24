@@ -14,6 +14,7 @@
 #include "main/code_020dbb00.h"
 #include "ov005/code_0215b870_ov005.h"
 #include "ov005/code_02164100.h"
+#include "code_02074848.h"
 
 static inline struct Unk021249c8 *func_ov005_0215bc8c_inline(s32 a0) {
     if (a0 < 0 || data_021555f8->mUnk_20 <= a0) {
@@ -53,9 +54,9 @@ s32 func_ov005_0215bc8c(struct Unk02027b28 *a0, s32 a1) {
     Vec3 b12;
     u8 b24[16];
 
-    v1 = NNS_G3dGlb.mUnk_60;
-    v2 = NNS_G3dGlb.mUnk_6c;
-    b0.x = NNS_G3dGlb.mUnk_54;
+    v1 = NNS_G3dGlb.mCameraMtx.mRows[1].z;
+    v2 = NNS_G3dGlb.mCameraMtx.mRows[2].z;
+    b0.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
     b0.y = v1;
     b0.z = v2;
     v3 = func_02009dec((struct Unk0206ab00 *) &b0, (Vec3 *) (&a0->mUnk_1a4), (Vec3 *) a0->mUnk_18c);

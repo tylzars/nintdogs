@@ -162,8 +162,8 @@ static inline void func_02094204_inline2(s32 n) {
         v7 = n / v6;
         for (v8 = 0; v8 < v5; v8++) {
             v9 = v15 * (0x10000 / n);
-            v10 = ((s16 *) data_02124e64)[(v9 >> 4) * 2 + 1];
-            v11 = ((s16 *) data_02124e64)[(v9 >> 4) * 2];
+            v10 = data_02124e64[(v9 >> 4) * 2 + 1];
+            v11 = data_02124e64[(v9 >> 4) * 2];
             for (v1 = v8; v1 < n; v1 += v6) {
                 v2 = v1 + v5;
                 v3 = data_027c05e0[v1];

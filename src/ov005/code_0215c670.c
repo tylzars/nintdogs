@@ -16,6 +16,7 @@
 #include "fixed_divide_and_square_root.h"
 #include "itcm/code_01ff8058.h"
 #include "ov005/code_02164d60.h"
+#include "code_02074848.h"
 
 static inline struct Unk021249c8 *func_ov005_0215c9ac_inline(s32 a0) {
     return a0 < 0 || data_021555f8->mUnk_20 <= a0 ? 0 : data_021555f8->mUnk_04[a0];
@@ -46,7 +47,8 @@ static inline s32 func_ov005_0215c9ac_inline4(Vec3 *a0, Vec3 *a1) {
     if (func_ov005_0215c9ac_inline2(v3) != 0 && (v1->mUnk_84 & 1) != 0) {
         v3 = func_ov005_0215c9ac_inline(v2);
         if (v3 && func_ov005_02165308(v3, a0) != 0) {
-            func_ov005_0215c9ac_inline3(&b0, NNS_G3dGlb.mUnk_54, NNS_G3dGlb.mUnk_60, NNS_G3dGlb.mUnk_6c);
+            func_ov005_0215c9ac_inline3(&b0, NNS_G3dGlb.mCameraMtx.mRows[0].z, NNS_G3dGlb.mCameraMtx.mRows[1].z,
+                                        NNS_G3dGlb.mCameraMtx.mRows[2].z);
             VEC_Add(a0, &b0, a1);
             return 1;
         }
@@ -122,8 +124,10 @@ void func_ov005_0215c9ac(struct Unk020145e8 *a0) {
             v2 = 1;
         }
     }
-    func_ov005_0215c9ac_inline3(&b36, NNS_G3dGlb.mUnk_4c, NNS_G3dGlb.mUnk_58, NNS_G3dGlb.mUnk_64);
-    func_ov005_0215c9ac_inline3(&b48, NNS_G3dGlb.mUnk_54, NNS_G3dGlb.mUnk_60, NNS_G3dGlb.mUnk_6c);
+    func_ov005_0215c9ac_inline3(&b36, NNS_G3dGlb.mCameraMtx.mRows[0].x, NNS_G3dGlb.mCameraMtx.mRows[1].x,
+                                NNS_G3dGlb.mCameraMtx.mRows[2].x);
+    func_ov005_0215c9ac_inline3(&b48, NNS_G3dGlb.mCameraMtx.mRows[0].z, NNS_G3dGlb.mCameraMtx.mRows[1].z,
+                                NNS_G3dGlb.mCameraMtx.mRows[2].z);
     v27 = data_02159e94;
     v28 = v27->mUnk_86;
     func_01ff832c(func_ov005_0215c9ac_inline6(func_02028120((struct Unk02027b28 *) a0), v28 - 0x3c >> 3), &b48,

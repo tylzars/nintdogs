@@ -17,6 +17,7 @@
 #include "code_020b182c.h"
 #include "itcm/code_01ff8058.h"
 #include "itcm/code_01ffd8f8.h"
+#include "code_02074848.h"
 
 s32 data_0213ebb0 = 0x19a;
 s32 data_0213ebb4 = 0x19a;
@@ -35,9 +36,9 @@ void func_020af294(struct Unk020aef68 *a0) {
     a0->mUnk_20 |= 0x10;
     func_02044980(a0->mUnk_9c);
     func_020a80bc(a0, &b0, 0x1a000);
-    b12.x = NNS_G3dGlb.mUnk_4c;
-    b12.y = NNS_G3dGlb.mUnk_58;
-    b12.z = NNS_G3dGlb.mUnk_64;
+    b12.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
+    b12.y = NNS_G3dGlb.mCameraMtx.mRows[1].x;
+    b12.z = NNS_G3dGlb.mCameraMtx.mRows[2].x;
     func_01ff832c(0x3000, &b12, &b0, &b12);
     b12.y = 0;
     for (v2 = 0; v2 < 11; v2++) {

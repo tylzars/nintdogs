@@ -24,6 +24,7 @@
 #include "ov003/code_02185a20.h"
 #include "ov003/code_02189794.h"
 #include "registers.h"
+#include "code_02074848.h"
 
 void func_ov003_021859cc(struct Unk02027b28 *a0) {
     func_ov003_02185a20(a0, 0, 0xa, 1, 0x1f7, 1, 0, 0x16, 0x1a4, 0x1a6);
@@ -187,9 +188,9 @@ void func_ov003_02184f9c(struct Unk02025bfc *a0, s32 a1) {
     Vec3 b12;
 
     if (func_ov003_02185208((struct Unk0200cf88 *) a0, 1, a1) != 0) {
-        v1 = NNS_G3dGlb.mUnk_5c;
-        v2 = NNS_G3dGlb.mUnk_68;
-        b0.x = NNS_G3dGlb.mUnk_50;
+        v1 = NNS_G3dGlb.mCameraMtx.mRows[1].y;
+        v2 = NNS_G3dGlb.mCameraMtx.mRows[2].y;
+        b0.x = NNS_G3dGlb.mCameraMtx.mRows[0].y;
         b0.y = v1;
         b0.z = v2;
         VEC_Subtract((Vec3 *) (&a0->mUnk_2a0), &((struct Unk0200cf88 *) a0)->mUnk_2f4[2] + (s16) a1, &b12);

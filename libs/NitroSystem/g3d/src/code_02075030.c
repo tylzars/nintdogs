@@ -13,8 +13,6 @@
 #include "model_material_set.h"
 #include "registers.h"
 
-extern NNSG3dGlb NNS_G3dGlb;
-
 u32 data_0213cb90[2] = {0x2a, 0};
 u32 data_0213cb98[2] = {0x2a, 0};
 s32 data_0213cbc0[16] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0x10000, 0, 0, 0, 0, 0x10000};
@@ -156,11 +154,11 @@ void func_020753c4(NNSG3dRS *a0) {
             b3 = 3;
             func_0207782c(0x10, &b3, 1);
             if (NNS_G3dGlb.mFlag & RENDER_GLOBALS_APPLY_BASE_CAMERA) {
-                func_0207782c(0x1a, &data_02150ea4, 9);
-                func_0207782c(0x1a, data_02150f14, 9);
+                func_0207782c(0x1a, &NNS_G3dGlb.mCameraMtx, 9);
+                func_0207782c(0x1a, &NNS_G3dGlb.mPrmBaseRot, 9);
                 func_0207782c(0x1a, b5, 9);
             } else if (NNS_G3dGlb.mFlag & RENDER_GLOBALS_APPLY_CAMERA) {
-                func_0207782c(0x1a, &data_02150ea4, 9);
+                func_0207782c(0x1a, &NNS_G3dGlb.mCameraMtx, 9);
                 func_0207782c(0x1a, b5, 9);
             } else {
                 func_0207782c(0x1a, b5, 9);
@@ -256,8 +254,8 @@ void func_02075030(NNSG3dRS *a0) {
         }
         if (v5 == 0) {
             if (NNS_G3dGlb.mFlag & RENDER_GLOBALS_APPLY_BASE_CAMERA) {
-                func_0207782c(0x1c, &data_02150f38, 3);
-                func_0207782c(0x1a, data_02150f14, 9);
+                func_0207782c(0x1c, &NNS_G3dGlb.mPrmBaseTrans, 3);
+                func_0207782c(0x1a, &NNS_G3dGlb.mPrmBaseRot, 9);
                 func_0207782c(0x19, &b4, 0xc);
             } else if (NNS_G3dGlb.mFlag & RENDER_GLOBALS_APPLY_CAMERA) {
                 func_0207782c(0x19, &b4, 0xc);

@@ -9,7 +9,6 @@ struct Unkov019_0215ecf4;
 struct Unkov019_0215ee18Y;
 struct Unkov019_0215ee18Z;
 struct Unkov019_0215ef64U;
-struct Unkov019_0215ef64W;
 struct Unkov019_0215f6bc;
 
 struct Unkov019_0215ecf4 {
@@ -33,12 +32,6 @@ struct Unkov019_0215ef64U {
     /* cc */ void *mUnk_cc;
 };
 
-struct Unkov019_0215ef64W {
-    /* 0 */ s16 mUnk_00;
-    /* 2 */ s16 mUnk_02;
-};
-
-extern struct Unkov019_0215ef64W data_02125264;
 extern void (*data_ov019_0215f278[])();
 extern u8 data_ov019_0215f5f0[];
 extern u8 data_ov019_0215f608[];

@@ -32,8 +32,8 @@ BOOL func_0200aa64(const Vec3 *a0, const Vec3 *a1, s32 a2, Vec3 *a3, const Vec3 
     }
     h1 = a2 + (a7 >> 1);
     h2 = a2 + (a8 >> 1);
-    s = data_02124e64->mUnk_00[(a5 >> 4) * 2];
-    c = data_02124e64->mUnk_00[(a5 >> 4) * 2 + 1];
+    s = data_02124e64[(a5 >> 4) * 2];
+    c = data_02124e64[(a5 >> 4) * 2 + 1];
     m = -s;
     x0 = a4->x + func_0200aa64_inline(c, h1) + func_0200aa64_inline(s, h2);
     z0 = a4->z + func_0200aa64_inline(m, h1) + func_0200aa64_inline(c, h2);

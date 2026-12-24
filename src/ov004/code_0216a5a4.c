@@ -79,7 +79,7 @@ void func_ov004_0216a5a4(struct Unk0200cf88 *a0) {
     s32 v60;
     s32 v61;
     s32 v62;
-    struct Unk02124e64 *v63;
+    const s16 *v63;
     s32 v64;
     s32 v65;
     s32 v66;
@@ -236,9 +236,9 @@ void func_ov004_0216a5a4(struct Unk0200cf88 *a0) {
         (s32) (((s64) v61 * v61 + 0x800) >> 12)) {
         v62 = FX_Atan2Idx(a0->mUnk_26c.x, a0->mUnk_26c.z) >> 4 << 1;
         v63 = data_02124e64;
-        v64 = v63->mUnk_00[v62];
+        v64 = v63[v62];
         a0->mUnk_26c.x = ((s64) v61 * v64 + 0x800) >> 12;
-        v65 = v63->mUnk_00[v62 + 1];
+        v65 = v63[v62 + 1];
         a0->mUnk_26c.z = ((s64) v61 * v65 + 0x800) >> 12;
     }
     if (!func_020350fc(a0)) {

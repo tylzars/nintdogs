@@ -667,9 +667,9 @@ static inline void func_0203ec80_inline8(struct Unk0203ec80J *a0, s32 a1, s32 a2
 
     if (p != NULL) {
         a0->mUnk_2a0 = p->mUnk_08;
-        a0->mUnk_1a4.x = data_02124e64->mUnk_00[(p->mUnk_04 >> 4) * 2];
+        a0->mUnk_1a4.x = data_02124e64[(p->mUnk_04 >> 4) * 2];
         a0->mUnk_1a4.y = 0;
-        a0->mUnk_1a4.z = data_02124e64->mUnk_00[(p->mUnk_04 >> 4) * 2 + 1];
+        a0->mUnk_1a4.z = data_02124e64[(p->mUnk_04 >> 4) * 2 + 1];
     }
 }
 
@@ -1215,9 +1215,9 @@ void func_0203ec80(struct Unk0203ec80E *a0, s32 a1) {
                         func_020a5c2c((struct Unk0206ab00 *) &b);
                         n = FX_Atan2Idx(b.x, b.z) >> 4;
                         l = data_02159e78->mUnk_0c - 0x2008;
-                        v5->mUnk_2a0.x = func_0203ec80_inline2(l, data_02124e64->mUnk_00[n * 2]);
+                        v5->mUnk_2a0.x = func_0203ec80_inline2(l, data_02124e64[n * 2]);
                         v5->mUnk_2a0.y = 0;
-                        v5->mUnk_2a0.z = func_0203ec80_inline2(l, data_02124e64->mUnk_00[n * 2 + 1]);
+                        v5->mUnk_2a0.z = func_0203ec80_inline2(l, data_02124e64[n * 2 + 1]);
                         v5->mUnk_13e = 0xa;
                         func_020dc2bc(data_0214da80, v5->mUnk_88);
                         func_0203ec80_inline11(v5->mUnk_88);

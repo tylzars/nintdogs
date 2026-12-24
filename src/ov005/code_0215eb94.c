@@ -9,6 +9,7 @@
 #include "code_020681f8.h"
 #include "ov005/code_02164d60.h"
 #include "main/data_0213aa1c.h"
+#include "code_02074848.h"
 
 static inline struct Unk021249c8 *func_ov005_0215eb94_inline(s32 a0) {
     if (a0 < 0 || data_021555f8->mUnk_20 <= a0) {
@@ -39,9 +40,9 @@ static inline s32 func_ov005_0215eb94_inline3(Vec3 *a0, Vec3 *a1) {
     if (func_ov005_0215eb94_inline2(v2) != 0 && (v0->mUnk_84 & 1) != 0) {
         v1 = func_ov005_0215eb94_inline(v2);
         if (v1 != 0 && func_ov005_02165308(v1, a0) != 0) {
-            b0.x = NNS_G3dGlb.mUnk_54;
-            b0.y = NNS_G3dGlb.mUnk_60;
-            b0.z = NNS_G3dGlb.mUnk_6c;
+            b0.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
+            b0.y = NNS_G3dGlb.mCameraMtx.mRows[1].z;
+            b0.z = NNS_G3dGlb.mCameraMtx.mRows[2].z;
             VEC_Add(a0, &b0, a1);
             return 1;
         }

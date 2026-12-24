@@ -17,6 +17,7 @@
 #include "ov005/code_0215e51c.h"
 #include "ov005/code_02164d60.h"
 #include "main/data_0213aa1c.h"
+#include "code_02074848.h"
 
 static inline struct Unk021249c8 *func_ov005_0215e288_inline(s32 a0) {
     return a0 < 0 || data_021555f8->mUnk_20 <= a0 ? 0 : data_021555f8->mUnk_04[a0];
@@ -61,9 +62,9 @@ void func_ov005_0215e288(struct Unk02027b28 *a0, u8 *a1, s32 a2, u8 *a3, s32 a4)
     }
     if (v5 != 0 && (v1->mUnk_84 & 1) != 0 && (v7 = func_ov005_0215e288_inline(v2)) != 0 &&
         func_ov005_02165308(v7, &b0) != 0) {
-        v8 = NNS_G3dGlb.mUnk_60;
-        v9 = NNS_G3dGlb.mUnk_6c;
-        b24.x = NNS_G3dGlb.mUnk_54;
+        v8 = NNS_G3dGlb.mCameraMtx.mRows[1].z;
+        v9 = NNS_G3dGlb.mCameraMtx.mRows[2].z;
+        b24.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
         b24.y = v8;
         b24.z = v9;
         VEC_Add(&b0, &b24, &b12);

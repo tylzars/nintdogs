@@ -329,7 +329,7 @@ void func_02104f2c(struct Unk02105214 *a0) {
     }
     if (a0->mUnk_10 != 0) {
         a0->mUnk_18 =
-            func_02104f2c_inline(((float) data_02124e64[a0->mUnk_14 >> 4].mUnk_00[0] / 4096.0f + 4096.0f) / 2.0f) / 4 +
+            func_02104f2c_inline(((float) data_02124e64[(a0->mUnk_14 >> 4) * 2] / 4096.0f + 4096.0f) / 2.0f) / 4 +
             0x1000;
         if (a0->mUnk_14 == 0x8000) {
             func_020f4b1c();

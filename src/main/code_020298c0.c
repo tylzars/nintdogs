@@ -10,6 +10,7 @@
 #include "code_020a54c0.h"
 #include "main/code_020dbb00.h"
 #include "registers.h"
+#include "code_02074848.h"
 
 s32 func_020298c0(struct Unk020298c0 *a0, s32 a1, s32 a2, s32 a3) {
     s32 v1;
@@ -49,9 +50,9 @@ s32 func_020298c0(struct Unk020298c0 *a0, s32 a1, s32 a2, s32 a3) {
             v2 = 7;
             v3 = 7;
             if (a1 == 0) {
-                v4 = NNS_G3dGlb.mUnk_60;
-                v5 = NNS_G3dGlb.mUnk_6c;
-                b0.mUnk_00 = NNS_G3dGlb.mUnk_54;
+                v4 = NNS_G3dGlb.mCameraMtx.mRows[1].z;
+                v5 = NNS_G3dGlb.mCameraMtx.mRows[2].z;
+                b0.mUnk_00 = NNS_G3dGlb.mCameraMtx.mRows[0].z;
                 b0.mUnk_04 = v4;
                 b0.mUnk_08 = v5;
                 v2 = func_02009dec((struct Unk0206ab00 *) (&b0), (Vec3 *) a0->mUnk_1a4, (Vec3 *) a0->mUnk_18c);

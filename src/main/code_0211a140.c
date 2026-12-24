@@ -153,8 +153,8 @@ void func_0211a864(void) {
     s32 v1;
     struct Unk0211a4d0B *v3;
     s32 v4;
-    struct Unk02124e64 *v5;
-    struct Unk02124e64 *v6;
+    const s16 *v5;
+    const s16 *v6;
     s32 v7;
     s32 v8;
     s32 v9;
@@ -186,9 +186,9 @@ void func_0211a864(void) {
         v4 = 0x200;
     }
     v5 = data_02124e64;
-    MTX_RotX43_(&b48, v5->mUnk_00[(u16) v2 >> 4 << 1], v5->mUnk_00[((u16) v2 >> 4 << 1) + 1]);
+    MTX_RotX43_(&b48, v5[(u16) v2 >> 4 << 1], v5[((u16) v2 >> 4 << 1) + 1]);
     v6 = data_02124e64;
-    MTX_RotY43_(&b96, v6->mUnk_00[(u16) v4 >> 4 << 1], v6->mUnk_00[((u16) v4 >> 4 << 1) + 1]);
+    MTX_RotY43_(&b96, v6[(u16) v4 >> 4 << 1], v6[((u16) v4 >> 4 << 1) + 1]);
     func_01ff810c(&b96, v3, v3);
     b0.mUnk_00 = v3->mUnk_00;
     func_01ff810c(v3, &b48, v3);

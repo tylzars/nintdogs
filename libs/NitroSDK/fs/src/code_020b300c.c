@@ -71,13 +71,13 @@ s32 data_0215562c;
 
 void func_020b3b60(struct Unk020b3b60 *a0, s32 a1, s32 a2) {
     struct Unk020b3b60Z *v1;
-    struct Unk02124e64 *v2;
+    const s16 *v2;
     s32 v3;
     s32 v4;
     s32 v5;
-    struct Unk02124e64 *v6;
+    const s16 *v6;
     MtxFx43 *v7;
-    struct Unk02124e64 *v8;
+    const s16 *v8;
     MtxFx43 *v9;
     s32 v10;
     s32 v11;
@@ -94,13 +94,13 @@ void func_020b3b60(struct Unk020b3b60 *a0, s32 a1, s32 a2) {
     v3 = v1->mUnk_02 >> 4 << 1;
     v4 = v1->mUnk_04;
     v5 = v1->mUnk_06;
-    MTX_RotX43_(&b0, v2->mUnk_00[v3], v2->mUnk_00[v3 + 1]);
+    MTX_RotX43_(&b0, v2[v3], v2[v3 + 1]);
     v6 = data_02124e64;
-    MTX_RotY43_(&b48, v6->mUnk_00[v4 >> 4 << 1], v6->mUnk_00[(v4 >> 4 << 1) + 1]);
+    MTX_RotY43_(&b48, v6[v4 >> 4 << 1], v6[(v4 >> 4 << 1) + 1]);
     v7 = &b0;
     func_01ff810c(v7, &b48, v7);
     v8 = data_02124e64;
-    MTX_RotZ43_(&b48, v8->mUnk_00[v5 >> 4 << 1], v8->mUnk_00[(v5 >> 4 << 1) + 1]);
+    MTX_RotZ43_(&b48, v8[v5 >> 4 << 1], v8[(v5 >> 4 << 1) + 1]);
     v9 = &b0;
     func_01ff810c(v9, &b48, v9);
     v10 = b0.mRows[2].x;

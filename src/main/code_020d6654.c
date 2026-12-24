@@ -26,6 +26,7 @@
 #include "ov004/code_0215ad34_ov004.h"
 #include "ov004/code_0215b964_ov004.h"
 #include "ov006/code_02161f1c.h"
+#include "code_02074848.h"
 
 static inline void func_020d6654_inline(void *a0, u32 a1) {
     vu32 b0;
@@ -70,9 +71,9 @@ s32 func_020d6654(void) {
     func_020ca618(data_02159e74->mUnk_08);
     v6 = (s32) func_020ca604(data_02159e74->mUnk_08);
     func_02111f58();
-    if ((NNS_G3dGlb.mUnk_fc & 1) == 0) {
+    if ((NNS_G3dGlb.mFlag & 1) == 0) {
         *(volatile s32 *) 0x4000440 = 0;
-        G3_LoadMtx44(&data_02150e60);
+        G3_LoadMtx44(&NNS_G3dGlb.mProjMtx);
     }
     G3i_LookAt_((Vec3 *) (v6 + 0x30), (Vec3 *) (v6 + 0x54), (Vec3 *) (v6 + 0x3c), 1, &b12);
     func_02111f1c((u8 *) &b12);

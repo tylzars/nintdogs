@@ -12,7 +12,6 @@ struct Unkov020_0215a4a8;
 struct Unkov022_0215a180Z;
 struct Unkov022_0215a268X;
 struct Unkov022_0215a598;
-struct Unkov022_0215a608Y;
 struct Unkov022_0215a7c0B;
 
 struct Unkov022_0215a180Z {
@@ -29,12 +28,6 @@ struct Unkov022_0215a598 {
     /* 38 */ s32 mUnk_38;
 };
 
-struct Unkov022_0215a608Y {
-    /* 00 */ s32 pad_00[35];
-    /* 8c */ s16 mUnk_8c;
-    /* 8e */ s16 mUnk_8e;
-};
-
 struct Unkov022_0215a7c0B {
     /* 0 */ struct Unk02159e2c *mUnk_00;
     /* 4 */ struct Unk020c4238 *mUnk_04;
@@ -42,7 +35,6 @@ struct Unkov022_0215a7c0B {
     /* c */ void *mUnk_0c;
 };
 
-extern struct Unkov022_0215a608Y data_02125164;
 extern s32 data_ov022_0215a740;
 extern s32 data_ov022_0215a744;
 extern u8 data_ov022_0215a748[];

@@ -178,7 +178,7 @@ void func_020b78d4(Vec3 *a0, Vec3 *a1, Vec3 *a2, Vec3 *a3, s32 a4, Vec3 *a5) {
 }
 
 void func_020b780c(struct Unk020b2d2c *a0, Vec3 *a1, s32 a2, s32 a3, u16 a4) {
-    struct Unk02124e64 *v1;
+    const s16 *v1;
     s32 v2;
     s32 v3;
     s32 v4;
@@ -186,13 +186,13 @@ void func_020b780c(struct Unk020b2d2c *a0, Vec3 *a1, s32 a2, s32 a3, u16 a4) {
     s32 v6;
 
     v1 = data_02124e64;
-    v2 = v1->mUnk_00[(a3 >> 4 << 1) + 1];
+    v2 = v1[(a3 >> 4 << 1) + 1];
     v3 = (s32) (((s64) a2 * v2 + 0x800) >> 12);
-    v4 = v1->mUnk_00[a4 >> 4 << 1];
+    v4 = v1[a4 >> 4 << 1];
     a0->mUnk_00.x = a1->x + (s32) (((s64) v3 * v4 + 0x800) >> 12);
-    v5 = v1->mUnk_00[a3 >> 4 << 1];
+    v5 = v1[a3 >> 4 << 1];
     a0->mUnk_00.y = a1->y + (s32) (((s64) a2 * v5 + 0x800) >> 12);
-    v6 = v1->mUnk_00[(a4 >> 4 << 1) + 1];
+    v6 = v1[(a4 >> 4 << 1) + 1];
     a0->mUnk_00.z = a1->z + (s32) (((s64) v3 * v6 + 0x800) >> 12);
 }
 

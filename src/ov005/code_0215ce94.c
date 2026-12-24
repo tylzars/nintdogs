@@ -19,6 +19,7 @@
 #include "ov005/code_0215db2c.h"
 #include "ov005/code_0215e51c.h"
 #include "ov005/code_02164d60.h"
+#include "code_02074848.h"
 
 void func_ov005_0215dafc(void *a0) {
     if (func_0203535c(a0) == 0) {
@@ -105,8 +106,10 @@ void func_ov005_0215d77c(struct Unk02027b28 *a0) {
     Vec3 b4;
     Vec3 b16;
 
-    func_ov005_0215d77c_inline(&b4, NNS_G3dGlb.mUnk_4c, NNS_G3dGlb.mUnk_58, NNS_G3dGlb.mUnk_64);
-    func_ov005_0215d77c_inline(&b16, NNS_G3dGlb.mUnk_54, NNS_G3dGlb.mUnk_60, NNS_G3dGlb.mUnk_6c);
+    func_ov005_0215d77c_inline(&b4, NNS_G3dGlb.mCameraMtx.mRows[0].x, NNS_G3dGlb.mCameraMtx.mRows[1].x,
+                               NNS_G3dGlb.mCameraMtx.mRows[2].x);
+    func_ov005_0215d77c_inline(&b16, NNS_G3dGlb.mCameraMtx.mRows[0].z, NNS_G3dGlb.mCameraMtx.mRows[1].z,
+                               NNS_G3dGlb.mCameraMtx.mRows[2].z);
     v1 = data_02159e94->mUnk_86;
     v2 = func_02028120(a0);
     func_01ff832c(v2 * ((v1 - 0x3c) >> 3), &b16, a0->mUnk_2a0, &a0->mUnk_3b4);
@@ -351,7 +354,8 @@ void func_ov005_0215ce94(struct Unkov005_0215ce94 *a0) {
                 v14 = data_02159e94;
                 v15 = &b4;
                 v15->mUnk_00 = v14->mUnk_1c->mUnk_30;
-                func_ov005_0215d77c_inline(&b16, NNS_G3dGlb.mUnk_54, NNS_G3dGlb.mUnk_60, NNS_G3dGlb.mUnk_6c);
+                func_ov005_0215d77c_inline(&b16, NNS_G3dGlb.mCameraMtx.mRows[0].z, NNS_G3dGlb.mCameraMtx.mRows[1].z,
+                                           NNS_G3dGlb.mCameraMtx.mRows[2].z);
                 func_0200b634(&b52, v15, &b40, &b160, &b16);
                 if (func_ov005_0215ce94_inline4((struct Unk02027b28 *) a0, &b172, &b40, &b52, 0x2008)) {
                     VEC_Subtract(&b52, &b160, &b28);

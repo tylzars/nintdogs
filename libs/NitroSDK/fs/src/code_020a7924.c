@@ -267,7 +267,7 @@ void func_020a7ea0(struct Unk020a7400 *a0, s32 a1) {
     s64 *v10;
     s32 v11;
     Vec3 *v12;
-    struct Unk02124e64 *v13;
+    const s16 *v13;
     struct Unk020a7fdc *v14;
     Vec3 b0;
     Vec3 b12;
@@ -293,7 +293,7 @@ void func_020a7ea0(struct Unk020a7400 *a0, s32 a1) {
     v12 = &b12;
     func_02006a20(v12, v12);
     v13 = data_02124e64;
-    MTX_RotAxis43(&b24, &b12, v13->mUnk_00[v6 >> 4 << 1], v13->mUnk_00[(v6 >> 4 << 1) + 1]);
+    MTX_RotAxis43(&b24, &b12, v13[v6 >> 4 << 1], v13[(v6 >> 4 << 1) + 1]);
     v14 = &a0->mUnk_b0.mUnk_18;
     func_01ff810c(v14, &b24, v14);
 }

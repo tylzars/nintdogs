@@ -166,14 +166,14 @@ void func_ov006_0215b438(void *a0) {
         }
         if (v0->mUnk_464 >= v14->mUnk_02) {
             v0->mUnk_26c = v12->mUnk_08;
-            v0->mUnk_26c.x += *(s16 *) ((u8 *) data_02124e64 + (v12->mUnk_04 >> 4 << 2)) * 0x1e;
-            v0->mUnk_26c.z += *(s16 *) ((u8 *) data_02124e64 + ((v12->mUnk_04 >> 4 << 1) + 1 << 1)) * 0x1e;
+            v0->mUnk_26c.x += data_02124e64[v12->mUnk_04 >> 4 << 1] * 0x1e;
+            v0->mUnk_26c.z += data_02124e64[(v12->mUnk_04 >> 4 << 1) + 1] * 0x1e;
         }
         v0->mUnk_278.x =
-            *(s16 *) ((u8 *) data_02124e64 + (v12->mUnk_04 >> 4 << 2)) * 0xa + v0->mUnk_2a0.x;
+            data_02124e64[v12->mUnk_04 >> 4 << 1] * 0xa + v0->mUnk_2a0.x;
         v0->mUnk_278.y = v0->mUnk_2a0.y;
         v0->mUnk_278.z =
-            *(s16 *) ((u8 *) data_02124e64 + ((v12->mUnk_04 >> 4 << 1) + 1 << 1)) * 0xa + v0->mUnk_2a0.z;
+            data_02124e64[(v12->mUnk_04 >> 4 << 1) + 1] * 0xa + v0->mUnk_2a0.z;
         if (v2 == 0 && v3 == 0) {
             v0->mUnk_468 -= 0x14;
             if (v0->mUnk_464 > 1 && v0->mUnk_470 == 0 && (data_02159e94->mUnk_84 & 1) != 0) {
@@ -401,10 +401,10 @@ void func_ov006_0215b438(void *a0) {
             case 7:
                 v0->mUnk_26c = v12->mUnk_08;
                 v0->mUnk_26c.x =
-                    *(s16 *) ((u8 *) data_02124e64 + ((v12->mUnk_04 >> 4 << 1) + 1 << 1)) * (s16) 0x1e +
+                    data_02124e64[(v12->mUnk_04 >> 4 << 1) + 1] * (s16) 0x1e +
                     v0->mUnk_26c.x;
                 v0->mUnk_26c.z =
-                    -*(s16 *) ((u8 *) data_02124e64 + (v12->mUnk_04 >> 4 << 2)) * 0x1e +
+                    -data_02124e64[v12->mUnk_04 >> 4 << 1] * 0x1e +
                     v0->mUnk_26c.z;
                 func_0203910c(a0);
                 func_02037130(a0, 0x310);
@@ -412,10 +412,10 @@ void func_ov006_0215b438(void *a0) {
             case 8:
                 v0->mUnk_26c = v12->mUnk_08;
                 v0->mUnk_26c.x =
-                    *(s16 *) ((u8 *) data_02124e64 + ((v12->mUnk_04 >> 4 << 1) + 1 << 1)) * (s16) -0x1e +
+                    data_02124e64[(v12->mUnk_04 >> 4 << 1) + 1] * (s16) -0x1e +
                     v0->mUnk_26c.x;
                 v0->mUnk_26c.z =
-                    -*(s16 *) ((u8 *) data_02124e64 + (v12->mUnk_04 >> 4 << 2)) * -0x1e +
+                    -data_02124e64[v12->mUnk_04 >> 4 << 1] * -0x1e +
                     v0->mUnk_26c.z;
                 func_0203910c(a0);
                 func_02037130(a0, 0x310);

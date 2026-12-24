@@ -44,7 +44,6 @@ extern s32 data_0213ea24;
 extern s32 data_0213ea28;
 extern s32 data_0213ea6c;
 extern s32 data_0213eaa4;
-extern const s16 data_02125064[];
 extern struct Unk0213eac0 data_0213eac0[];
 
 void func_020ad4c8(struct Unk020ad4c8 *a0);

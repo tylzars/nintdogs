@@ -17,7 +17,7 @@ void (*data_0213ce40[2])(s32, s32, MtxFx43 *) = {SPLUtil_RotateY, SPLUtil_Rotate
 s32 func_02082b78(struct Unk02082b78 *a0, ParticleInstance *a1) {
     s32 v2;
     s32 v3;
-    struct Unk02124e64 *v4;
+    const s16 *v4;
     s32 v5;
     s32 v6;
     struct Unk02082b78E *v7;
@@ -43,7 +43,7 @@ s32 func_02082b78(struct Unk02082b78 *a0, ParticleInstance *a1) {
     }
     v4 = data_02124e64;
     v5 = a1->mAngle >> 4 << 1;
-    data_0213ce40[(u32) ((*a0->mUnk_34->mUnk_18)->mUnk_00 << 0xd) >> 0x1e](v4->mUnk_00[v5], v4->mUnk_00[v5 + 1], &b48);
+    data_0213ce40[(u32) ((*a0->mUnk_34->mUnk_18)->mUnk_00 << 0xd) >> 0x1e](v4[v5], v4[v5 + 1], &b48);
     v6 = a1->mSize;
     v7 = *a0->mUnk_34->mUnk_18;
     v8 = v7->mUnk_30;
@@ -84,7 +84,7 @@ s32 func_02082b78(struct Unk02082b78 *a0, ParticleInstance *a1) {
 void func_020828e8(struct Unk020828e8 *a0, ParticleInstance *a1) {
     s32 v2;
     s32 v3;
-    struct Unk02124e64 *v4;
+    const s16 *v4;
     s32 v5;
     s32 v6;
     struct Unk020828e8E *v7;
@@ -110,8 +110,7 @@ void func_020828e8(struct Unk020828e8 *a0, ParticleInstance *a1) {
     }
     v4 = data_02124e64;
     v5 = a1->mAngle >> 4 << 1;
-    data_0213ce40[(u32) (a0->mUnk_34->mUnk_18->mUnk_14->mUnk_00 << 0x15) >> 0x1e](v4->mUnk_00[v5], v4->mUnk_00[v5 + 1],
-                                                                                  &b48);
+    data_0213ce40[(u32) (a0->mUnk_34->mUnk_18->mUnk_14->mUnk_00 << 0x15) >> 0x1e](v4[v5], v4[v5 + 1], &b48);
     v6 = a1->mSize;
     v7 = a0->mUnk_34->mUnk_18->mUnk_00;
     v8 = v7->mUnk_30;

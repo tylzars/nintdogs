@@ -20,6 +20,7 @@
 #include "main/code_02031f6c.h"
 #include "main/code_02037130.h"
 #include "ov004/code_02169ec8.h"
+#include "code_02074848.h"
 
 static inline BOOL func_0202fa6c_inline(s32 v1) {
     return v1 > 0xc && v1 < 0x6f;
@@ -290,9 +291,9 @@ void func_0202f5a8(void *a0) {
     Vec3 b12;
 
     v1 = a0;
-    b0.x = NNS_G3dGlb.mUnk_4c;
-    b0.y = NNS_G3dGlb.mUnk_58;
-    b0.z = NNS_G3dGlb.mUnk_64;
+    b0.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
+    b0.y = NNS_G3dGlb.mCameraMtx.mRows[1].x;
+    b0.z = NNS_G3dGlb.mCameraMtx.mRows[2].x;
     if (data_0214da84->mUnk_64 == 0) {
         data_0214da84->mUnk_64 = data_0214da80;
         v2 = &data_0214da84->mUnk_68;
@@ -316,9 +317,9 @@ void func_0202f4b8(void *a0) {
     Vec3 b12;
 
     v1 = a0;
-    b0.x = NNS_G3dGlb.mUnk_4c;
-    b0.y = NNS_G3dGlb.mUnk_58;
-    b0.z = NNS_G3dGlb.mUnk_64;
+    b0.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
+    b0.y = NNS_G3dGlb.mCameraMtx.mRows[1].x;
+    b0.z = NNS_G3dGlb.mCameraMtx.mRows[2].x;
     if (data_0214da84->mUnk_64 == 0) {
         data_0214da84->mUnk_64 = data_0214da80;
         v2 = &data_0214da84->mUnk_68;
@@ -342,9 +343,9 @@ void func_0202f3cc(void *a0) {
     Vec3 b12;
 
     v1 = a0;
-    b0.x = NNS_G3dGlb.mUnk_4c;
-    b0.y = NNS_G3dGlb.mUnk_58;
-    b0.z = NNS_G3dGlb.mUnk_64;
+    b0.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
+    b0.y = NNS_G3dGlb.mCameraMtx.mRows[1].x;
+    b0.z = NNS_G3dGlb.mCameraMtx.mRows[2].x;
     if (data_0214da84->mUnk_64 == 0) {
         data_0214da84->mUnk_64 = data_0214da80;
         v2 = &data_0214da84->mUnk_68;
@@ -368,9 +369,9 @@ void func_0202f2dc(void *a0) {
     Vec3 b12;
 
     v1 = a0;
-    b0.x = NNS_G3dGlb.mUnk_4c;
-    b0.y = NNS_G3dGlb.mUnk_58;
-    b0.z = NNS_G3dGlb.mUnk_64;
+    b0.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
+    b0.y = NNS_G3dGlb.mCameraMtx.mRows[1].x;
+    b0.z = NNS_G3dGlb.mCameraMtx.mRows[2].x;
     if (data_0214da84->mUnk_64 == 0) {
         data_0214da84->mUnk_64 = data_0214da80;
         v2 = &data_0214da84->mUnk_68;

@@ -36,6 +36,7 @@
 #include "ov003/code_0216e3b0.h"
 #include "ov003/code_0218d518.h"
 #include "registers.h"
+#include "code_02074848.h"
 
 struct Unkov003_02198844 data_ov003_02198844 = {{{0, 0, 1, 2, 3}}};
 
@@ -193,12 +194,12 @@ void func_ov003_0218d07c(struct Unk0202a688 *a0) {
     if (v1) {
         v3 = &a0->mUnk_26c;
         *v3 = data_02159e94->mUnk_1c->mUnk_30;
-        v4 = NNS_G3dGlb.mUnk_60;
-        v5 = NNS_G3dGlb.mUnk_6c;
-        v6 = NNS_G3dGlb.mUnk_4c;
-        v7 = NNS_G3dGlb.mUnk_58;
-        v8 = NNS_G3dGlb.mUnk_64;
-        b12.x = NNS_G3dGlb.mUnk_54;
+        v4 = NNS_G3dGlb.mCameraMtx.mRows[1].z;
+        v5 = NNS_G3dGlb.mCameraMtx.mRows[2].z;
+        v6 = NNS_G3dGlb.mCameraMtx.mRows[0].x;
+        v7 = NNS_G3dGlb.mCameraMtx.mRows[1].x;
+        v8 = NNS_G3dGlb.mCameraMtx.mRows[2].x;
+        b12.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
         b12.y = v4;
         b12.z = v5;
         b0.x = v6;

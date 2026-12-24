@@ -103,7 +103,7 @@ void func_01ff92c0(s32 a0, MtxFx43 *a1) {
     s32 v2;
     s32 v5;
     s32 v6;
-    struct Unk02124e64 *v7;
+    const s16 *v7;
     s32 v8;
     s32 v9;
     s32 v10;
@@ -121,7 +121,7 @@ void func_01ff92c0(s32 a0, MtxFx43 *a1) {
     b0.z = v5;
     v7 = data_02124e64;
     v8 = (u16) v1->mUnk_818 >> 4 << 1;
-    MTX_RotAxis33(&b12, &b0, v7->mUnk_00[v8], v7->mUnk_00[v8 + 1]);
+    MTX_RotAxis33(&b12, &b0, v7[v8], v7[v8 + 1]);
     MTX_Concat33(&a1->mAxes, &b12, &a1->mAxes);
     a1->mRows[3].x = v4;
     a1->mRows[3].y = v3;
@@ -164,8 +164,8 @@ void func_01ff9184(struct Unk0203ec80J *a0, MtxFx43 *a1, s32 a2) {
     s32 v4;
     u16 v5;
     s32 v6;
-    struct Unk02124e64 *v7;
-    struct Unk02124e64 *v8;
+    const s16 *v7;
+    const s16 *v8;
     Vec3 b0;
     Vec3 b12;
     MtxFx33 b24;
@@ -187,9 +187,9 @@ void func_01ff9184(struct Unk0203ec80J *a0, MtxFx43 *a1, s32 a2) {
         v6 = (u32) (v6 << 0x10 >> 1) >> 0x10;
     }
     v7 = data_02124e64;
-    MTX_RotAxis33(&b24, &b0, v7->mUnk_00[v6 >> 4 << 1], v7->mUnk_00[(v6 >> 4 << 1) + 1]);
+    MTX_RotAxis33(&b24, &b0, v7[v6 >> 4 << 1], v7[(v6 >> 4 << 1) + 1]);
     v8 = data_02124e64;
-    MTX_RotAxis33(&b60, &b12, v8->mUnk_00[v5 >> 4 << 1], v8->mUnk_00[(v5 >> 4 << 1) + 1]);
+    MTX_RotAxis33(&b60, &b12, v8[v5 >> 4 << 1], v8[(v5 >> 4 << 1) + 1]);
     MTX_Concat33(&a1->mAxes, &b60, &a1->mAxes);
     MTX_Concat33(&a1->mAxes, &b24, &a1->mAxes);
 }

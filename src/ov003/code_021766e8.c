@@ -30,6 +30,7 @@
 #include "ov003/code_0216bda8.h"
 #include "ov003/code_02177c58.h"
 #include "registers.h"
+#include "code_02074848.h"
 
 static inline s32 func_ov003_021766e8_inline(s64 a, s64 b) {
     return (s32) ((a * b + 0x800) >> 12);
@@ -204,9 +205,9 @@ void func_ov003_02176bdc(struct Unk0200cf88 *a0) {
 
     func_02039128((struct Unk02024f08 *) a0);
     func_020dc574((struct Unk020dc574X *) data_0214da80, (struct Unk020dc574W *) (&a0->mUnk_3b4));
-    v1 = NNS_G3dGlb.mUnk_58;
-    v2 = NNS_G3dGlb.mUnk_64;
-    b32.x = NNS_G3dGlb.mUnk_4c;
+    v1 = NNS_G3dGlb.mCameraMtx.mRows[1].x;
+    v2 = NNS_G3dGlb.mCameraMtx.mRows[2].x;
+    b32.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
     b32.y = v1;
     b32.z = v2;
     func_01ff832c(0x1000, &b32, &a0->mUnk_3b4, &a0->mUnk_278);
@@ -256,9 +257,9 @@ void func_ov003_021766e8(struct Unk0200cf88 *a0) {
     v1 = 1;
     func_02039128((struct Unk02024f08 *) a0);
     if (func_020dc574((struct Unk020dc574X *) data_0214da80, (struct Unk020dc574W *) (&a0->mUnk_278)) != 0) {
-        v2 = NNS_G3dGlb.mUnk_60;
-        v3 = NNS_G3dGlb.mUnk_6c;
-        b32.x = NNS_G3dGlb.mUnk_54;
+        v2 = NNS_G3dGlb.mCameraMtx.mRows[1].z;
+        v3 = NNS_G3dGlb.mCameraMtx.mRows[2].z;
+        b32.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
         b32.y = v2;
         b32.z = v3;
         v4 = func_02028120((struct Unk02027b28 *) a0);

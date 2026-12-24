@@ -219,8 +219,8 @@ void func_01ffdfe4(void *a0) {
         if (!(v1->mUnk_20 & 8)) {
             v4 = &v1->mUnk_24;
             func_020748c0(v4);
-            MI_Copy36B(&v2, data_02150f14);
-            NNS_G3dGlb.mUnk_fc &= ~0xa4;
+            MI_Copy36B(&v2, &NNS_G3dGlb.mPrmBaseRot);
+            NNS_G3dGlb.mFlag &= ~0xa4;
             v4 = &v1->mUnk_30;
             func_020748e8(v4);
             NNS_G3dGlbPolygonAttr(15, 0, 2, v1->mUnk_22, v1->mUnk_23, 0);
@@ -232,7 +232,7 @@ void func_01ffdfe4(void *a0) {
             func_020772c0(&v1->mUnk_1c->mUnk_04);
         } else {
             v4 = v1->mUnk_1c->mUnk_04.mResMdl;
-            if (NNS_G3dGlb.mUnk_fc & 1) {
+            if (NNS_G3dGlb.mFlag & 1) {
                 func_020749f8();
             }
             v3 = v1->mUnk_3c;

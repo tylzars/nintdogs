@@ -7,15 +7,9 @@ struct Unk02106454X;
 #include "code_02085d14.h"
 #include "screen_data_unpack.h"
 
-struct Unk021056b0Y;
 struct Unk0210581cY;
 struct Unk02107b64;
 struct Unk0214cf5cB;
-
-struct Unk021056b0Y {
-    /* 0 */ s16 mUnk_00;
-    /* 2 */ u8 pad_02[0x2];
-};
 
 struct Unk0210581cY {
     /* 00 */ s32 pad_00[34];

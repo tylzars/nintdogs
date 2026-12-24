@@ -1,10 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "matrix_4x3_basic_2.h"
 
-struct Unk02150f88;
-
-extern u8 data_02150fb8[];
-
-void *func_0207470c(void);
-struct Unk02150f88 *func_02074750(void);
+MtxFx43 *func_0207470c(void);
+MtxFx43 *func_02074750(void);

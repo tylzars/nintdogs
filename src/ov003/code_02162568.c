@@ -17,6 +17,7 @@
 #include "code_02033bf4.h"
 #include "code_02034b38.h"
 #include "ov003/code_0216bda8.h"
+#include "code_02074848.h"
 
 void func_ov003_0216315c(struct Unk02025bfc *a0) {
     a0->mUnk_152 = 6;
@@ -364,8 +365,8 @@ void func_ov003_021625f8(struct Unk02025bfc *a0) {
         v4 = (s16) (u16) (v3 & 0xfff);
         v5 = (s32) (((s64) v4 * 0xa000 + 0x800) >> 12) - 0x5000;
     }
-    v6 = NNS_G3dGlb.mUnk_4c;
-    v7 = NNS_G3dGlb.mUnk_64;
+    v6 = NNS_G3dGlb.mCameraMtx.mRows[0].x;
+    v7 = NNS_G3dGlb.mCameraMtx.mRows[2].x;
     a0->mUnk_26c.x += (s32) (((s64) v5 * v6 + 0x800) >> 12);
     a0->mUnk_26c.z += (s32) (((s64) v5 * v7 + 0x800) >> 12);
     v8 = a0->mUnk_26c.z;
@@ -376,8 +377,8 @@ void func_ov003_021625f8(struct Unk02025bfc *a0) {
         return;
     }
     v4 = FX_Atan2Idx(a0->mUnk_26c.x, a0->mUnk_26c.z) >> 4;
-    a0->mUnk_26c.x = (s32) (((s64) v5 * ((const s16 *) data_02124e64)[v4 * 2] + 0x800) >> 12);
-    a0->mUnk_26c.z = (s32) (((s64) v5 * ((const s16 *) data_02124e64)[v4 * 2 + 1] + 0x800) >> 12);
+    a0->mUnk_26c.x = (s32) (((s64) v5 * data_02124e64[v4 * 2] + 0x800) >> 12);
+    a0->mUnk_26c.z = (s32) (((s64) v5 * data_02124e64[v4 * 2 + 1] + 0x800) >> 12);
 }
 
 void func_ov003_021625b0(struct Unk02025bfc *a0) {

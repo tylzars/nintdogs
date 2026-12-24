@@ -92,8 +92,8 @@ struct Unk02159e2c *func_ov019_0215ef64(void *a0) {
     VEC_Subtract(&v8->mUnk_3c, &v8->mUnk_30, &v8->mUnk_48);
     v9 = &v8->mUnk_48;
     func_02006a20(v9, v9);
-    v8->mUnk_6c = data_02125264.mUnk_00;
-    v8->mUnk_6e = data_02125264.mUnk_02;
+    v8->mUnk_6c = data_02124e64[0x200];
+    v8->mUnk_6e = data_02124e64[0x201];
     v10 = func_020034f0(a0, 0x7d000);
     data_ov019_0215f6bc.mUnk_cc = v10;
     NNS_FndRecordStateForFrmHeap(v10, 1);

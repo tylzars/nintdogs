@@ -20,6 +20,7 @@
 #include "ov005/code_0215b870_ov005.h"
 #include "ov005/code_0215bc8c.h"
 #include "main/data_0213aa1c.h"
+#include "code_02074848.h"
 
 static inline s32 func_ov005_0215ab98_inline(s32 a0) {
     return a0 > 0 ? a0 : -a0;
@@ -50,12 +51,12 @@ void func_ov005_0215ab98(struct Unk02027b28 *a0, u8 *a1, s32 a2) {
         }
     }
     func_ov005_0215bac8(a0, a1, a2);
-    b0.x = NNS_G3dGlb.mUnk_4c;
-    b0.y = NNS_G3dGlb.mUnk_58;
-    b0.z = NNS_G3dGlb.mUnk_64;
-    b12.x = NNS_G3dGlb.mUnk_54;
-    b12.y = NNS_G3dGlb.mUnk_60;
-    b12.z = NNS_G3dGlb.mUnk_6c;
+    b0.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
+    b0.y = NNS_G3dGlb.mCameraMtx.mRows[1].x;
+    b0.z = NNS_G3dGlb.mCameraMtx.mRows[2].x;
+    b12.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
+    b12.y = NNS_G3dGlb.mCameraMtx.mRows[1].z;
+    b12.z = NNS_G3dGlb.mCameraMtx.mRows[2].z;
     v9 = data_02159e94;
     v10 = v9->mUnk_86;
     func_ov005_0215ab98_inline2(a0, 0x28 - v10 >> 3, &b0, a0->mUnk_2a0);
@@ -91,9 +92,9 @@ void func_ov005_0215aabc(struct Unk02027b28 *a0) {
     struct Unkov005_0215aabcZ b0;
 
     if (a0->mUnk_fc > 0x64) {
-        v1 = NNS_G3dGlb.mUnk_60;
-        v2 = NNS_G3dGlb.mUnk_6c;
-        b0.mUnk_00.x = NNS_G3dGlb.mUnk_54;
+        v1 = NNS_G3dGlb.mCameraMtx.mRows[1].z;
+        v2 = NNS_G3dGlb.mCameraMtx.mRows[2].z;
+        b0.mUnk_00.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
         b0.mUnk_00.y = v1;
         b0.mUnk_00.z = v2;
         v3 = func_02009dec((struct Unk0206ab00 *) &b0.mUnk_00, (Vec3 *) (&a0->mUnk_1a4), (Vec3 *) a0->mUnk_18c);

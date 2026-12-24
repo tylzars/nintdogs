@@ -67,11 +67,11 @@ void func_ov019_0215a0a0(struct Unkov019_0215a0a0 *a0) {
     u32 v44;
     u32 v45;
     s32 v46;
-    struct Unk02124e64 *v47;
+    const s16 *v47;
     s32 v48;
-    struct Unk02124e64 *v49;
+    const s16 *v49;
     s32 v50;
-    struct Unk02124e64 *v51;
+    const s16 *v51;
     s32 v52;
     struct Unk0206a6fc *v53;
     struct Unk0206a6fc *v54;
@@ -109,7 +109,7 @@ void func_ov019_0215a0a0(struct Unkov019_0215a0a0 *a0) {
         a0->mUnk_68 = v1->mUnk_30;
         a0->mUnk_74 = v1->mUnk_3c;
         a0->mUnk_80 = v1->mUnk_48;
-        a0->mUnk_8c = data_02150ea4.mUnk_00;
+        a0->mUnk_8c = NNS_G3dGlb.mCameraMtx;
         v2 = v1->mUnk_6c;
         v3 = v1->mUnk_6e;
     }
@@ -136,23 +136,23 @@ void func_ov019_0215a0a0(struct Unkov019_0215a0a0 *a0) {
         }
     }
     if (a0) {
-        v12 = a0->mUnk_8c.mUnk_18;
-        v13 = a0->mUnk_8c.mUnk_0c;
-        b4.x = a0->mUnk_8c.mUnk_00;
+        v12 = a0->mUnk_8c.mRows[2].x;
+        v13 = a0->mUnk_8c.mRows[1].x;
+        b4.x = a0->mUnk_8c.mRows[0].x;
         b4.y = v13;
         b4.z = v12;
     }
     if (a0) {
-        v10 = a0->mUnk_8c.mUnk_1c;
-        v11 = a0->mUnk_8c.mUnk_10;
-        b16.x = a0->mUnk_8c.mUnk_04;
+        v10 = a0->mUnk_8c.mRows[2].y;
+        v11 = a0->mUnk_8c.mRows[1].y;
+        b16.x = a0->mUnk_8c.mRows[0].y;
         b16.y = v11;
         b16.z = v10;
     }
     if (a0) {
-        v14 = a0->mUnk_8c.mUnk_20;
-        v15 = a0->mUnk_8c.mUnk_14;
-        b28.x = a0->mUnk_8c.mUnk_08;
+        v14 = a0->mUnk_8c.mRows[2].z;
+        v15 = a0->mUnk_8c.mRows[1].z;
+        b28.x = a0->mUnk_8c.mRows[0].z;
         b28.y = v15;
         b28.z = v14;
     }
@@ -325,13 +325,13 @@ void func_ov019_0215a0a0(struct Unkov019_0215a0a0 *a0) {
             MTX_Identity43_((MtxFx43 *) &b88);
             v47 = data_02124e64;
             v48 = a0->mUnk_bc >> 4 << 1;
-            MTX_RotX43_(b136, v47->mUnk_00[v48], v47->mUnk_00[v48 + 1]);
+            MTX_RotX43_(b136, v47[v48], v47[v48 + 1]);
             v49 = data_02124e64;
             v50 = a0->mUnk_be >> 4 << 1;
-            MTX_RotY43_(b184, v49->mUnk_00[v50], v49->mUnk_00[v50 + 1]);
+            MTX_RotY43_(b184, v49[v50], v49[v50 + 1]);
             v51 = data_02124e64;
             v52 = a0->mUnk_c0 >> 4 << 1;
-            MTX_RotZ43_(b232, v51->mUnk_00[v52], v51->mUnk_00[v52 + 1]);
+            MTX_RotZ43_(b232, v51[v52], v51[v52 + 1]);
             v53 = &b88;
             func_020676f4(v53, v53, v1->mUnk_3c.x, v1->mUnk_3c.y, v1->mUnk_3c.z);
             v54 = &b88;

@@ -8,7 +8,6 @@
 #include "code_020748c0.h"
 
 struct Unk021249c8;
-struct Unk02150ea4B;
 struct Unkov019_0215a0a0;
 struct Unkov019_0215a0a0Y;
 struct Unkov019_0215ae38;
@@ -45,7 +44,7 @@ struct Unkov019_0215a0a0 {
     /* 68 */ Vec3 mUnk_68;
     /* 74 */ Vec3 mUnk_74;
     /* 80 */ Vec3 mUnk_80;
-    /* 8c */ struct Unk02150ea4B mUnk_8c;
+    /* 8c */ MtxFx43 mUnk_8c;
     /* bc */ u16 mUnk_bc;
     /* be */ u16 mUnk_be;
     /* c0 */ u16 mUnk_c0;

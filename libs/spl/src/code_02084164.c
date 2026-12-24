@@ -82,8 +82,8 @@ void func_02084164(struct Unk02081e6c_112 *a0, struct Unk02085b48Y *a1) {
                 s32 v14 = v5 / v4;
 
                 v5 += 0x10000;
-                v13.x = func_02084164_inline4(((s16 *) data_02124e64)[(v14 >> 4) * 2], a0->mUnk_44);
-                v13.y = func_02084164_inline4(((s16 *) data_02124e64)[(v14 >> 4) * 2 + 1], a0->mUnk_44);
+                v13.x = func_02084164_inline4(data_02124e64[(v14 >> 4) * 2], a0->mUnk_44);
+                v13.y = func_02084164_inline4(data_02124e64[(v14 >> 4) * 2 + 1], a0->mUnk_44);
                 v13.z = 0;
                 func_02084ea0(&v9->mUnk_14, &v13, a0);
                 break;

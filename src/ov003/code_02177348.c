@@ -23,6 +23,7 @@
 #include "ov003/code_02175210.h"
 #include "ov003/code_02177c58.h"
 #include "registers.h"
+#include "code_02074848.h"
 
 static inline s32 func_ov003_02177348_inline(s64 a, s64 b) {
     return (s32) ((a * b + 0x800) >> 12);
@@ -71,9 +72,9 @@ s32 func_ov003_02177a60(struct Unk0200cf88 *a0) {
     v1 = func_020dc574((struct Unk020dc574X *) data_0214da80, (struct Unk020dc574W *) (&b0));
     if (v1 != 0) {
         a0->mUnk_278 = b0;
-        v2 = NNS_G3dGlb.mUnk_60;
-        v3 = NNS_G3dGlb.mUnk_6c;
-        b12.x = NNS_G3dGlb.mUnk_54;
+        v2 = NNS_G3dGlb.mCameraMtx.mRows[1].z;
+        v3 = NNS_G3dGlb.mCameraMtx.mRows[2].z;
+        b12.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
         b12.y = v2;
         b12.z = v3;
         v4 = func_02028120((struct Unk02027b28 *) a0);
@@ -223,9 +224,9 @@ void func_ov003_02177408(struct Unk0200cf88 *a0) {
 
     func_02039128((struct Unk02024f08 *) a0);
     func_020dc574((struct Unk020dc574X *) data_0214da80, (struct Unk020dc574W *) &a0->mUnk_3b4);
-    b32.x = NNS_G3dGlb.mUnk_4c;
-    b32.y = NNS_G3dGlb.mUnk_58;
-    b32.z = NNS_G3dGlb.mUnk_64;
+    b32.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
+    b32.y = NNS_G3dGlb.mCameraMtx.mRows[1].x;
+    b32.z = NNS_G3dGlb.mCameraMtx.mRows[2].x;
     func_01ff832c(0x5000, &b32, &a0->mUnk_2a0, &a0->mUnk_278);
     func_02037130((struct Unk02037130 *) a0, 0x300);
     func_ov003_02177c58(a0, 0, 0x1ff, 1, 1, 1, 1, a0->mUnk_fc > 0xb4, 0x30, 0, 5, 5);
@@ -236,9 +237,9 @@ void func_ov003_02177348(struct Unk0200cf88 *a0) {
 
     func_02039128((struct Unk02024f08 *) a0);
     func_020dc574((struct Unk020dc574X *) data_0214da80, (struct Unk020dc574W *) &a0->mUnk_3b4);
-    b32.x = NNS_G3dGlb.mUnk_4c;
-    b32.y = NNS_G3dGlb.mUnk_58;
-    b32.z = NNS_G3dGlb.mUnk_64;
+    b32.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
+    b32.y = NNS_G3dGlb.mCameraMtx.mRows[1].x;
+    b32.z = NNS_G3dGlb.mCameraMtx.mRows[2].x;
     func_01ff832c(0x1000, &b32, &a0->mUnk_3b4, &a0->mUnk_278);
     func_02037130((struct Unk02037130 *) a0, 0x300);
     func_ov003_02177c58(a0, 0, 0x1ff, 1, 1, 1, 1, a0->mUnk_fc > 0x96, 0x30, 0, 5, 5);

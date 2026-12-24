@@ -33,6 +33,7 @@
 #include "main/code_020f8248.h"
 #include "main/code_020f8f04.h"
 #include "tick_counter_and_alarm_init.h"
+#include "code_02074848.h"
 
 const u16 data_021315a4[4] = {0x64, 0x46, 0x32, 0x1e};
 s32 data_021445f8[3] = {100000, 50000, 30000};
@@ -467,17 +468,17 @@ void func_020e11cc(void) {
     v1 = data_0214d624.mUnk_00 - 0x7f;
     v2 = -data_0214d624.mUnk_01;
     v3 = (struct Unk020a5fcc *) func_020a5fcc();
-    v4 = NNS_G3dGlb.mUnk_58;
-    v5 = NNS_G3dGlb.mUnk_64;
-    v6 = NNS_G3dGlb.mUnk_50;
-    v7 = NNS_G3dGlb.mUnk_5c;
-    v8 = NNS_G3dGlb.mUnk_68;
-    b24.mUnk_00 = NNS_G3dGlb.mUnk_4c;
-    v9 = NNS_G3dGlb.mUnk_54;
+    v4 = NNS_G3dGlb.mCameraMtx.mRows[1].x;
+    v5 = NNS_G3dGlb.mCameraMtx.mRows[2].x;
+    v6 = NNS_G3dGlb.mCameraMtx.mRows[0].y;
+    v7 = NNS_G3dGlb.mCameraMtx.mRows[1].y;
+    v8 = NNS_G3dGlb.mCameraMtx.mRows[2].y;
+    b24.mUnk_00 = NNS_G3dGlb.mCameraMtx.mRows[0].x;
+    v9 = NNS_G3dGlb.mCameraMtx.mRows[0].z;
     b24.mUnk_04 = v4;
-    v10 = NNS_G3dGlb.mUnk_60;
+    v10 = NNS_G3dGlb.mCameraMtx.mRows[1].z;
     b24.mUnk_08 = v5;
-    v11 = NNS_G3dGlb.mUnk_6c;
+    v11 = NNS_G3dGlb.mCameraMtx.mRows[2].z;
     b36.mUnk_00 = v6;
     b36.mUnk_04 = v7;
     b36.mUnk_08 = v8;

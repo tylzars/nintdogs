@@ -33,7 +33,7 @@ void func_ov006_0215d188(struct Unk02025e64 *a0) {
     s32 v10;
     s32 v11;
     struct Unkov006_0215d188Y *v12;
-    struct Unk02124e64 *v13;
+    const s16 *v13;
     s32 v14;
     s32 v15;
     s16 v20;
@@ -82,8 +82,8 @@ void func_ov006_0215d188(struct Unk02025e64 *a0) {
         v12 = v5;
         v13 = data_02124e64;
         v14 = v12->mUnk_04 >> 4 << 1;
-        v15 = v13->mUnk_00[v14] >> 1;
-        v16 = v13->mUnk_00[v14 + 1] >> 1;
+        v15 = v13[v14] >> 1;
+        v16 = v13[v14 + 1] >> 1;
         if (v12->mUnk_00 == 2) {
             b56[0] = 5;
             b56[1] = -5;

@@ -14,6 +14,7 @@
 #include "main/code_0211e104.h"
 #include "ov004/code_0216a5a4.h"
 #include "ov004/code_0216ae44.h"
+#include "code_02074848.h"
 
 s32 func_0202afd4(struct Unkov004_0216ae44 *a0) {
     s32 v1;
@@ -117,9 +118,9 @@ void func_0202a9cc(struct Unkov004_0216ae44 *a0) {
                     break;
                 case 0x4ce:
                 case 0x4cf:
-                    v5 = NNS_G3dGlb.mUnk_58;
-                    v6 = NNS_G3dGlb.mUnk_64;
-                    b12.mUnk_00 = NNS_G3dGlb.mUnk_4c;
+                    v5 = NNS_G3dGlb.mCameraMtx.mRows[1].x;
+                    v6 = NNS_G3dGlb.mCameraMtx.mRows[2].x;
+                    b12.mUnk_00 = NNS_G3dGlb.mCameraMtx.mRows[0].x;
                     b12.mUnk_04 = v5;
                     b12.mUnk_08 = v6;
                     if (func_02009f28((struct Unk02009f28 *) v3, (struct Unk0206ab00 *) (&b12)) != 0) {
@@ -236,9 +237,9 @@ s32 func_0202a838(struct Unk0202a688 *a0) {
     u16 v9;
     struct Unk0202a838Z b0;
 
-    v1 = NNS_G3dGlb.mUnk_58;
-    v2 = NNS_G3dGlb.mUnk_64;
-    b0.mUnk_00 = NNS_G3dGlb.mUnk_4c;
+    v1 = NNS_G3dGlb.mCameraMtx.mRows[1].x;
+    v2 = NNS_G3dGlb.mCameraMtx.mRows[2].x;
+    b0.mUnk_00 = NNS_G3dGlb.mCameraMtx.mRows[0].x;
     b0.mUnk_04 = v1;
     b0.mUnk_08 = v2;
     v3 = VEC_DotProduct((Vec3 *) (&a0->mUnk_2a0), (Vec3 *) (&b0)) > 0

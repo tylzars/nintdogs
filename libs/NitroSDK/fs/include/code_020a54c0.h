@@ -396,7 +396,6 @@ struct Unk021555f4 {
     /* 318 */ u8 mUnk_318[0x4];
 };
 
-extern const s16 data_02124f64[128];
 extern u16 data_0213e718;
 extern struct Unk021555f4 *data_021555f4;
 

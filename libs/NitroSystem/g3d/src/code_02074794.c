@@ -1,7 +1,6 @@
 #include "code_02074794.h"
 #include "code_02074848.h"
 
-extern NNSG3dGlb NNS_G3dGlb;
 void func_020670dc(const MtxFx43 *a0, const MtxFx43 *a1, MtxFx43 *a2);
 
 // Returns the inverse of the camera matrix, computing it when it is out of date.

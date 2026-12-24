@@ -397,7 +397,7 @@ void func_ov019_0215c3a4(struct Unkov019_0215b1dc *a0) {
 
     func_ov019_0215cd9c_inline(&b80, a0->mUnk_48.mRows[0].x, a0->mUnk_48.mRows[0].y, a0->mUnk_48.mRows[0].z);
     v3 = a0->mUnk_ac->mUnk_06 >> 4 << 1;
-    MTX_RotAxis43(&b92, &b80, ((s16 *) data_02124e64)[v3], ((s16 *) data_02124e64)[v3 + 1]);
+    MTX_RotAxis43(&b92, &b80, data_02124e64[v3], data_02124e64[v3 + 1]);
     func_01ff810c(&a0->mUnk_48, &b92, &a0->mUnk_48);
     a0->mUnk_ac->mUnk_04 += a0->mUnk_ac->mUnk_06;
     v2 = 0;
@@ -414,7 +414,7 @@ void func_ov019_0215c3a4(struct Unkov019_0215b1dc *a0) {
             func_ov019_0215cd9c_inline(&b176, 0, 0xc00, 0);
             func_01ff8058(&b176, &a0->mUnk_48, &b176);
             VEC_Add(&a0->mUnk_3c, &b176, &b176);
-            v5 = func_ov019_0215c3a4_inline(data_02124e64[a0->mUnk_ac->mUnk_04 >> 4].mUnk_00[0], 0x400) * 6;
+            v5 = func_ov019_0215c3a4_inline(data_02124e64[(a0->mUnk_ac->mUnk_04 >> 4) * 2], 0x400) * 6;
             if (v5 < 0) {
                 v5 = -v5;
             }

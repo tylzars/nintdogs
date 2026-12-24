@@ -33,6 +33,7 @@
 #include "ov003/code_0218ac1c.h"
 #include "registers.h"
 #include "ov003/code_0216fc78.h"
+#include "code_02074848.h"
 
 s8 data_ov003_021987e0[8] = {7, 7, 7, 7, 4, 4, 0, 0};
 
@@ -92,9 +93,9 @@ void func_ov003_0217c568(struct Unk0202d3cc *a0) {
         }
         if (v5 != 0) {
             v12 = &a0->mUnk_26c;
-            v13 = NNS_G3dGlb.mUnk_60;
-            v14 = NNS_G3dGlb.mUnk_6c;
-            b20.x = NNS_G3dGlb.mUnk_54;
+            v13 = NNS_G3dGlb.mCameraMtx.mRows[1].z;
+            v14 = NNS_G3dGlb.mCameraMtx.mRows[2].z;
+            b20.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
             b20.y = v13;
             b20.z = v14;
             func_01ff832c(-0x5000, &b20, (Vec3 *) v12, (Vec3 *) v12);

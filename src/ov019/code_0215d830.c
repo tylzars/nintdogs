@@ -163,11 +163,10 @@ void func_ov019_0215da74(struct Unkov019_0215ad78 *a0) {
         v2->mUnk_20 &= ~1;
         v2->mUnk_01 &= ~1;
     }
-    a0->mUnk_3c.x = func_ov019_0215da74_inline(data_02124e64[0].mUnk_00[(((a0->mUnk_1c - 3) << 12) >> 4) * 2], 0x1405);
+    a0->mUnk_3c.x = func_ov019_0215da74_inline(data_02124e64[(((a0->mUnk_1c - 3) << 12) >> 4) * 2], 0x1405);
     a0->mUnk_3c.y = 0x6000;
     a0->mUnk_3c.z =
-        func_ov019_0215da74_inline(data_02124e64[0].mUnk_00[(((a0->mUnk_1c - 3) << 12) >> 4) * 2 + 1], 0x1405) +
-        0xfffe159f;
+        func_ov019_0215da74_inline(data_02124e64[(((a0->mUnk_1c - 3) << 12) >> 4) * 2 + 1], 0x1405) + 0xfffe159f;
     MTX_Identity43_(&a0->mUnk_48);
 }
 

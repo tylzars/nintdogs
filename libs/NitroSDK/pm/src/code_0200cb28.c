@@ -317,7 +317,7 @@ void func_0200cdd4(struct Unk0200cbb4 *a0) {
 
 s32 func_0200ccc4(struct Unk0200cbb4 *a0) {
     s32 v1;
-    struct Unk02124e64 *v2;
+    const s16 *v2;
     s32 v3;
     s32 v4;
     s32 v5;
@@ -334,10 +334,10 @@ s32 func_0200ccc4(struct Unk0200cbb4 *a0) {
         v1 = FX_Atan2Idx(b0.mUnk_00, b0.mUnk_08) >> 4 << 1;
         v2 = data_02124e64;
         v3 = data_02159e78->mUnk_0c + 0xffffdff8;
-        v4 = v2->mUnk_00[v1];
+        v4 = v2[v1];
         a0->mUnk_26c = MUL_FIXED12_ROUNDED_S64(v3, v4);
         a0->mUnk_270 = 0;
-        v5 = v2->mUnk_00[v1 + 1];
+        v5 = v2[v1 + 1];
         a0->mUnk_274 = MUL_FIXED12_ROUNDED_S64(v3, v5);
     }
     v6 = &a0->mUnk_278;

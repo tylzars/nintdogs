@@ -197,8 +197,8 @@ void func_020387f0(struct Unk02037130 *a0, s32 *a1, s32 *a2, s32 *a3, s32 a4, s3
     if (a7 & 0x76) {
         v7 = FX_Atan2Idx(a4, a5);
         v1 = FX_Sqrt(a6);
-        v2 = data_02124e64->mUnk_00[(v7 >> 4) * 2];
-        v3 = data_02124e64->mUnk_00[(v7 >> 4) * 2 + 1];
+        v2 = data_02124e64[(v7 >> 4) * 2];
+        v3 = data_02124e64[(v7 >> 4) * 2 + 1];
         if (a7 & 2) {
             for (i = 0; i < 3; i++) {
                 if (i == a0->mUnk_88) {
@@ -244,8 +244,8 @@ void func_020387f0(struct Unk02037130 *a0, s32 *a1, s32 *a2, s32 *a3, s32 a4, s3
         if (MUL_FIXED12_ROUNDED_S64(b1.x, b1.x) + MUL_FIXED12_ROUNDED_S64(b1.z, b1.z) >
             MUL_FIXED12_ROUNDED_S64(v6, v6)) {
             v7 = FX_Atan2Idx(b1.x, b1.z);
-            b1.x = MUL_FIXED12_ROUNDED_S64(v6, data_02124e64->mUnk_00[(v7 >> 4) * 2]);
-            b1.z = MUL_FIXED12_ROUNDED_S64(v6, data_02124e64->mUnk_00[(v7 >> 4) * 2 + 1]);
+            b1.x = MUL_FIXED12_ROUNDED_S64(v6, data_02124e64[(v7 >> 4) * 2]);
+            b1.z = MUL_FIXED12_ROUNDED_S64(v6, data_02124e64[(v7 >> 4) * 2 + 1]);
         }
     }
     func_02038ce8(a0, &b1, a1, a2, a3);

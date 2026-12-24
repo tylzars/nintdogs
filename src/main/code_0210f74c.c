@@ -45,24 +45,24 @@ void func_021100c0(struct Unk021100c0 *a0) {
 }
 
 void func_02110058(s32 a0, void *a1) {
-    struct Unk02124e64 *v1;
+    const s16 *v1;
     s32 v2;
     MtxFx43 b0;
 
     v1 = data_02124e64;
     v2 = data_027c0b64->mUnk_214->mUnk_0c >> 4 << 1;
-    MTX_RotY43_(&b0, v1->mUnk_00[v2], v1->mUnk_00[v2 + 1]);
+    MTX_RotY43_(&b0, v1[v2], v1[v2 + 1]);
     func_01ff810c(&b0, a1, a1);
 }
 
 void func_0210fff0(s32 a0, void *a1) {
-    struct Unk02124e64 *v1;
+    const s16 *v1;
     s32 v2;
     MtxFx43 b0;
 
     v1 = data_02124e64;
     v2 = data_027c0b64->mUnk_214->mUnk_0c >> 4 << 1;
-    MTX_RotX43_(&b0, v1->mUnk_00[v2], v1->mUnk_00[v2 + 1]);
+    MTX_RotX43_(&b0, v1[v2], v1[v2 + 1]);
     func_01ff810c(&b0, a1, a1);
 }
 

@@ -21,6 +21,7 @@
 #include "ov003/code_02193124.h"
 #include "ov003/code_02195e78.h"
 #include "ov003/code_021985b0.h"
+#include "code_02074848.h"
 
 static inline s32 func_ov003_021734f8_inline(struct Unk021249c8 *a0) {
     if (a0->mUnk_8c.mUnk_04 == 0 || a0->mUnk_8c.mUnk_04 == 2) {
@@ -84,7 +85,7 @@ s32 func_ov003_021734f8(struct Unk0200cf88 *a0, s32 a1, s32 a2, s32 a3, s32 a4, 
     v2 = 0;
     v3 = 0;
     if (v5 != 0 && !func_ov003_021734f8_inline(v5)) {
-        s32 v6 = NNS_G3dGlb.mUnk_5c;
+        s32 v6 = NNS_G3dGlb.mCameraMtx.mRows[1].y;
 
         func_020447ac(&b52);
         if (v5->mUnk_8c.mUnk_0a == 6) {
@@ -258,8 +259,8 @@ s32 func_ov003_021734f8(struct Unk0200cf88 *a0, s32 a1, s32 a2, s32 a3, s32 a4, 
             func_0203e5e8(a0, (s16) (a1 + 1));
             return 1;
         }
-        if (MUL_FIXED12_ROUNDED_S64(NNS_G3dGlb.mUnk_4c, a0->mUnk_2a0.x - b40.x) +
-                MUL_FIXED12_ROUNDED_S64(NNS_G3dGlb.mUnk_64, a0->mUnk_2a0.z - b40.z) >
+        if (MUL_FIXED12_ROUNDED_S64(NNS_G3dGlb.mCameraMtx.mRows[0].x, a0->mUnk_2a0.x - b40.x) +
+                MUL_FIXED12_ROUNDED_S64(NNS_G3dGlb.mCameraMtx.mRows[2].x, a0->mUnk_2a0.z - b40.z) >
             0) {
             func_0203e5e8(a0, (s16) (a1 + 6));
             return 1;

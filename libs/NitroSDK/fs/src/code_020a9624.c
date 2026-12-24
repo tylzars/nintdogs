@@ -8,6 +8,7 @@
 #include "code_020681f8.h"
 #include "code_020a7924.h"
 #include "itcm/code_01ff8058.h"
+#include "code_02074848.h"
 
 s32 func_020a9a80(void) {
     return 0x5000;
@@ -27,9 +28,9 @@ void func_020a99c0(s32 a0, Vec3 *a1, struct Unk020a99c0 *a2, struct Unk020a99c0B
     a3->mUnk_00 = 0;
     a3->mUnk_04 = 0x1000;
     a3->mUnk_08 = 0;
-    v2 = NNS_G3dGlb.mUnk_64;
-    v3 = NNS_G3dGlb.mUnk_58;
-    a2->mUnk_00 = NNS_G3dGlb.mUnk_4c;
+    v2 = NNS_G3dGlb.mCameraMtx.mRows[2].x;
+    v3 = NNS_G3dGlb.mCameraMtx.mRows[1].x;
+    a2->mUnk_00 = NNS_G3dGlb.mCameraMtx.mRows[0].x;
     a2->mUnk_04 = v3;
     a2->mUnk_08 = v2;
     a2->mUnk_00 = -a2->mUnk_00;
@@ -85,9 +86,9 @@ static inline void func_020a9734_inline(Vec3 *a2) {
     s32 v2;
     s32 v3;
 
-    v2 = NNS_G3dGlb.mUnk_64;
-    v3 = NNS_G3dGlb.mUnk_58;
-    a2->x = NNS_G3dGlb.mUnk_4c;
+    v2 = NNS_G3dGlb.mCameraMtx.mRows[2].x;
+    v3 = NNS_G3dGlb.mCameraMtx.mRows[1].x;
+    a2->x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
     a2->y = v3;
     a2->z = v2;
     a2->x = -a2->x;

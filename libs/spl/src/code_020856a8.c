@@ -37,11 +37,11 @@ void func_02085918(struct Unk02085918 *a0, struct Unk02085918B *a1, struct Unk02
 
 void func_02085840(struct Unk02085840 *a0, s32 a1) {
     s32 v1;
-    struct Unk02124e64 *v2;
+    const s16 *v2;
     s32 v3;
-    struct Unk02124e64 *v4;
+    const s16 *v4;
     s32 v5;
-    struct Unk02124e64 *v6;
+    const s16 *v6;
     s32 v7;
     Vec3 *v8;
     u8 b0[40];
@@ -51,17 +51,17 @@ void func_02085840(struct Unk02085840 *a0, s32 a1) {
         case 0:
             v2 = data_02124e64;
             v3 = a0->mUnk_00 >> 4 << 1;
-            MTX_RotX33_(b0, v2->mUnk_00[v3], v2->mUnk_00[v3 + 1]);
+            MTX_RotX33_(b0, v2[v3], v2[v3 + 1]);
             break;
         case 1:
             v4 = data_02124e64;
             v5 = a0->mUnk_00 >> 4 << 1;
-            MTX_RotY33_(b0, v4->mUnk_00[v5], v4->mUnk_00[v5 + 1]);
+            MTX_RotY33_(b0, v4[v5], v4[v5 + 1]);
             break;
         case 2:
             v6 = data_02124e64;
             v7 = a0->mUnk_00 >> 4 << 1;
-            MTX_RotZ33_(b0, v6->mUnk_00[v7], v6->mUnk_00[v7 + 1]);
+            MTX_RotZ33_(b0, v6[v7], v6[v7 + 1]);
             break;
     }
     v8 = (Vec3 *) (a1 + 0x14);

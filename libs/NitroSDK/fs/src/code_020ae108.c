@@ -25,6 +25,7 @@
 #include "main/code_020344e8.h"
 #include "main/code_020ae7b8.h"
 #include "main/code_020dbb00.h"
+#include "code_02074848.h"
 
 s32 data_0213ea40 = 0x28000;
 s32 data_0213ea3c = 0xb33;
@@ -72,10 +73,10 @@ void func_020ae5b4(struct Unk020aef68 *a0) {
         v1->mUnk_84[10].z = 0;
     } else {
         func_020a80bc(a0, &b12, 0x1a000);
-        v4 = NNS_G3dGlb.mUnk_58;
-        b24.x = NNS_G3dGlb.mUnk_4c;
+        v4 = NNS_G3dGlb.mCameraMtx.mRows[1].x;
+        b24.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
         b24.y = v4;
-        b24.z = NNS_G3dGlb.mUnk_64;
+        b24.z = NNS_G3dGlb.mCameraMtx.mRows[2].x;
         func_01ff832c(0x3000, &b24, &b12, &v1->mUnk_00[10]);
         v1->mUnk_00[10].y = 0;
         v1->mUnk_84[10].x = 0;

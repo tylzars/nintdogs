@@ -24,6 +24,7 @@
 #include "ov005/code_0215ef18.h"
 #include "ov005/code_0215f638.h"
 #include "ov005/code_02160ecc.h"
+#include "code_02074848.h"
 
 const Vec3 data_ov005_02165d40[22] = {{0, -532, 512}, {0, 123, 246},  {0, -492, 369}, {0, -492, 369}, {0, -410, 410},
                                       {0, -410, 512}, {0, -61, 336},  {0, 41, 651},   {0, -696, 614}, {0, 82, 573},
@@ -168,17 +169,17 @@ void func_ov005_0216231c(void) {
     }
     v18 = &b0;
     *v18 = data_02159e94->mUnk_1c->mUnk_30;
-    v19 = NNS_G3dGlb.mUnk_60;
-    v20 = NNS_G3dGlb.mUnk_6c;
-    b12.x = NNS_G3dGlb.mUnk_54;
+    v19 = NNS_G3dGlb.mCameraMtx.mRows[1].z;
+    v20 = NNS_G3dGlb.mCameraMtx.mRows[2].z;
+    b12.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
     b12.y = v19;
     b12.z = v20;
-    v21 = NNS_G3dGlb.mUnk_64;
-    v22 = NNS_G3dGlb.mUnk_58;
-    v23 = NNS_G3dGlb.mUnk_4c;
-    v24 = NNS_G3dGlb.mUnk_68;
-    v25 = NNS_G3dGlb.mUnk_5c;
-    v26 = NNS_G3dGlb.mUnk_50;
+    v21 = NNS_G3dGlb.mCameraMtx.mRows[2].x;
+    v22 = NNS_G3dGlb.mCameraMtx.mRows[1].x;
+    v23 = NNS_G3dGlb.mCameraMtx.mRows[0].x;
+    v24 = NNS_G3dGlb.mCameraMtx.mRows[2].y;
+    v25 = NNS_G3dGlb.mCameraMtx.mRows[1].y;
+    v26 = NNS_G3dGlb.mCameraMtx.mRows[0].y;
     func_01ff832c(-0x2000, &b12, v18, &data_ov005_02165fa4->mUnk_84->mUnk_30);
     v27 = data_ov005_02165fa4->mUnk_84;
     v27->mUnk_3c.mUnk_00 = v23;

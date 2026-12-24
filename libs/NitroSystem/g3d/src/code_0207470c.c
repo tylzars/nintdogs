@@ -1,19 +1,19 @@
 #include "code_0207470c.h"
-#include "code_02008d74.h"
+#include "code_02074848.h"
 #include "code_02074794.h"
 
-struct Unk02150f88 *func_02074750(void) {
-    if ((NNS_G3dGlb.mUnk_fc & 0x80) == 0) {
+MtxFx43 *func_02074750(void) {
+    if ((NNS_G3dGlb.mFlag & 0x80) == 0) {
         calcSrtCameraMtx_();
-        NNS_G3dGlb.mUnk_fc = NNS_G3dGlb.mUnk_fc | 0x80;
+        NNS_G3dGlb.mFlag = NNS_G3dGlb.mFlag | 0x80;
     }
-    return &data_02150f88;
+    return &NNS_G3dGlb.mSrtCameraMtx;
 }
 
-void *func_0207470c(void) {
-    if ((NNS_G3dGlb.mUnk_fc & 0x80) == 0) {
+MtxFx43 *func_0207470c(void) {
+    if ((NNS_G3dGlb.mFlag & 0x80) == 0) {
         calcSrtCameraMtx_();
-        NNS_G3dGlb.mUnk_fc = NNS_G3dGlb.mUnk_fc | 0x80;
+        NNS_G3dGlb.mFlag = NNS_G3dGlb.mFlag | 0x80;
     }
-    return data_02150fb8;
+    return &NNS_G3dGlb.mInvSrtCameraMtx;
 }

@@ -9,6 +9,7 @@
 #include "code_02009688.h"
 #include "itcm/code_01ff8058.h"
 #include "itcm/code_01ffd8f8.h"
+#include "code_02074848.h"
 
 s32 func_0200962c(struct Unk02027b28 *a0, s32 a1, s32 a2) {
     s16 v1;
@@ -154,16 +155,16 @@ void func_020090bc(struct Unk02027b28 *a0, struct Unk020138fcB *a1, Vec3 *a2, st
     Vec3 b12;
     Vec3 b24;
 
-    b12.x = NNS_G3dGlb.mUnk_50;
-    b12.y = NNS_G3dGlb.mUnk_5c;
-    b12.z = NNS_G3dGlb.mUnk_68;
-    b24.x = NNS_G3dGlb.mUnk_54;
-    b24.y = NNS_G3dGlb.mUnk_60;
-    b24.z = NNS_G3dGlb.mUnk_6c;
+    b12.x = NNS_G3dGlb.mCameraMtx.mRows[0].y;
+    b12.y = NNS_G3dGlb.mCameraMtx.mRows[1].y;
+    b12.z = NNS_G3dGlb.mCameraMtx.mRows[2].y;
+    b24.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
+    b24.y = NNS_G3dGlb.mCameraMtx.mRows[1].z;
+    b24.z = NNS_G3dGlb.mCameraMtx.mRows[2].z;
     v1 = a3->mUnk_00.mUnk_00;
-    v2 = NNS_G3dGlb.mUnk_4c;
-    v3 = NNS_G3dGlb.mUnk_58;
-    v4 = NNS_G3dGlb.mUnk_64;
+    v2 = NNS_G3dGlb.mCameraMtx.mRows[0].x;
+    v3 = NNS_G3dGlb.mCameraMtx.mRows[1].x;
+    v4 = NNS_G3dGlb.mCameraMtx.mRows[2].x;
     b0.x = (s32) (((s64) v2 * v1 + 0x800) >> 12);
     b0.y = (s32) (((s64) v3 * v1 + 0x800) >> 12);
     b0.z = (s32) (((s64) v4 * v1 + 0x800) >> 12);

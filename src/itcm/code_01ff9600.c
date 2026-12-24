@@ -187,7 +187,7 @@ void func_01ff9b1c(s32 a0, MtxFx43 *a1) {
         b36.z = v45;
         b36.y = v46;
         v47 = v1->mUnk_12e >> 4 << 1;
-        MTX_RotAxis33(&b48, &b36, data_02124e64->mUnk_00[v47], data_02124e64->mUnk_00[v47 + 1]);
+        MTX_RotAxis33(&b48, &b36, data_02124e64[v47], data_02124e64[v47 + 1]);
         MTX_Concat33(&a1->mAxes, &b48, &a1->mAxes);
     }
     v48 = v1->mUnk_454;

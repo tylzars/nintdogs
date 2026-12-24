@@ -17,8 +17,6 @@
 #include "matrix_concat_and_fixed_division.h"
 #include "registers.h"
 
-extern NNSG3dGlb NNS_G3dGlb;
-
 const u8 data_02129124[9][4] = {{4, 5, 7, 8}, {3, 5, 6, 8}, {3, 4, 6, 7}, {1, 2, 7, 8}, {0, 2, 6, 8},
                                 {0, 1, 6, 7}, {1, 2, 4, 5}, {0, 2, 3, 5}, {0, 1, 3, 4}};
 struct Unk0213cc00 data_0213cc00 = {
@@ -296,7 +294,7 @@ void func_02076244(NNSG3dRS *a0, u32 a1) {
             MTX_Copy43To44_(func_02074750(), &b3);
             MTX_Concat44(&b2, &b3, &b2);
         } else if (NNS_G3dGlb.mFlag & RENDER_GLOBALS_APPLY_CAMERA) {
-            MTX_Copy43To44_(&data_02150ea4, &b4);
+            MTX_Copy43To44_(&NNS_G3dGlb.mCameraMtx, &b4);
             MTX_Concat44(&b2, &b4, &b2);
         }
         v2->x = b2.mRows[3].x;

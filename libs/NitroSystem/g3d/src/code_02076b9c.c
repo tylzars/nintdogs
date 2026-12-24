@@ -16,6 +16,7 @@
 #include "linked_list_add_remove_and_walk.h"
 #include "texture_pattern_anim_lookup.h"
 #include "main/code_020042d8.h"
+#include "code_02074848.h"
 
 const u32 data_02129104[8] = {0, 0x7fff, 0x7fff0000, 0x7fff7fff, 0x8000, 0xffff, 0x7fff8000, 0x7fffffff};
 void (*data_0213cb68[3])(NNSG3dJntAnmResult *) = {
@@ -267,11 +268,11 @@ void func_02076b9c(NNSG3dRS *a0, u32 a1, const NNSG3dResMatData *a2, u32 a3) {
                 v2->mFlag |= 0x20;
             }
             v1 = data_02129104[(a2->mFlag >> 6) & 7];
-            v2->mPrmMatColor0 = (NNS_G3dGlb.mUnk_94 & ~v1) | (a2->mDiffAmb & v1);
+            v2->mPrmMatColor0 = (NNS_G3dGlb.mPrmMatColor0 & ~v1) | (a2->mDiffAmb & v1);
             v1 = data_02129104[(a2->mFlag >> 9) & 7];
-            v2->mPrmMatColor1 = (NNS_G3dGlb.mUnk_98 & ~v1) | (a2->mSpecEmi & v1);
+            v2->mPrmMatColor1 = (NNS_G3dGlb.mPrmMatColor1 & ~v1) | (a2->mSpecEmi & v1);
             v1 = a2->mPolyAttrMask;
-            v2->mPrmPolygonAttr = (NNS_G3dGlb.mUnk_9c & ~v1) | (a2->mPolyAttr & v1);
+            v2->mPrmPolygonAttr = (NNS_G3dGlb.mPrmPolygonAttr & ~v1) | (a2->mPolyAttr & v1);
             v2->mPrmTexImage = a2->mTexImageParam;
             v2->mPrmTexPltt = a2->mTexPlttBase;
             if ((a2->mFlag & MATERIAL_HAS_TEX_MATRIX) != 0) {

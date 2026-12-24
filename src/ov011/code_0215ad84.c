@@ -156,8 +156,8 @@ void func_ov011_0215ad94(s32 a0, struct Unkov011_0215ad94 *a1, s32 a2) {
     s32 v3;
     s32 v1;
     struct Unkov011_0215b3c4B *v2;
-    struct Unk02124e64 *v12;
-    struct Unk02124e64 *v13;
+    const s16 *v12;
+    const s16 *v13;
     Vec3 b0;
     Vec3 b12;
     MtxFx43 b24;
@@ -176,9 +176,9 @@ void func_ov011_0215ad94(s32 a0, struct Unkov011_0215ad94 *a1, s32 a2) {
         v10 = (u32) (v10 << 0x10 >> 1) >> 0x10;
     }
     v12 = data_02124e64;
-    MTX_RotAxis43(&b24, &b0, v12->mUnk_00[v10 >> 4 << 1], v12->mUnk_00[(v10 >> 4 << 1) + 1]);
+    MTX_RotAxis43(&b24, &b0, v12[v10 >> 4 << 1], v12[(v10 >> 4 << 1) + 1]);
     v13 = data_02124e64;
-    MTX_RotAxis43(&b72, &b12, v13->mUnk_00[v11 >> 4 << 1], v13->mUnk_00[(v11 >> 4 << 1) + 1]);
+    MTX_RotAxis43(&b72, &b12, v13[v11 >> 4 << 1], v13[(v11 >> 4 << 1) + 1]);
     v5 = a1;
     func_020670dc(v5, &b72, v5);
     func_020670dc(v5, &b24, v5);

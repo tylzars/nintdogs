@@ -17,6 +17,7 @@
 #include "ov005/code_0215b870_ov005.h"
 #include "ov005/code_0215bc8c.h"
 #include "registers.h"
+#include "code_02074848.h"
 
 void func_ov005_0215b76c(void *a0) {
     s32 v1;
@@ -237,9 +238,9 @@ void func_ov005_0215b14c(struct Unk02027b28 *a0) {
 
     b0 = data_02159e94->mUnk_1c->mUnk_30;
     func_020dc53c(data_0214da80, &b12, a0->mUnk_2dc);
-    v1 = NNS_G3dGlb.mUnk_58;
-    v2 = NNS_G3dGlb.mUnk_64;
-    b24.x = NNS_G3dGlb.mUnk_4c;
+    v1 = NNS_G3dGlb.mCameraMtx.mRows[1].x;
+    v2 = NNS_G3dGlb.mCameraMtx.mRows[2].x;
+    b24.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
     b24.y = v1;
     b24.z = v2;
     VEC_Subtract(&b12, a0->mUnk_2dcB, &b36);
@@ -275,10 +276,10 @@ void func_ov005_0215af78(struct Unk02027b28 *a0) {
     Vec3 b36;
 
     b0 = data_02159e94->mUnk_1c->mUnk_30;
-    v1 = NNS_G3dGlb.mUnk_58;
-    v2 = NNS_G3dGlb.mUnk_64;
+    v1 = NNS_G3dGlb.mCameraMtx.mRows[1].x;
+    v2 = NNS_G3dGlb.mCameraMtx.mRows[2].x;
     v3 = data_0214da80;
-    b12.x = NNS_G3dGlb.mUnk_4c;
+    b12.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
     b12.y = v1;
     b12.z = v2;
     func_020dc53c(v3, &b36, a0->mUnk_384);
@@ -291,9 +292,9 @@ void func_ov005_0215af78(struct Unk02027b28 *a0) {
     } else {
         a0->mUnk_12e = 0xf000;
     }
-    b24.x = NNS_G3dGlb.mUnk_54;
-    b24.y = NNS_G3dGlb.mUnk_60;
-    b24.z = NNS_G3dGlb.mUnk_6c;
+    b24.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
+    b24.y = NNS_G3dGlb.mCameraMtx.mRows[1].z;
+    b24.z = NNS_G3dGlb.mCameraMtx.mRows[2].z;
     v7 = data_02159e94;
     v10 = func_ov005_0215af78_inline(v7->mUnk_7a);
     if (v10 && v10->mUnk_8c.mUnk_0a == 9 && v10->mUnk_8c.mUnk_04 == 3) {
@@ -334,10 +335,10 @@ void func_ov005_0215ad5c(struct Unk02027b28 *a0) {
     Vec3 b24;
     Vec3 b36;
 
-    v1 = NNS_G3dGlb.mUnk_58;
-    v2 = NNS_G3dGlb.mUnk_64;
+    v1 = NNS_G3dGlb.mCameraMtx.mRows[1].x;
+    v2 = NNS_G3dGlb.mCameraMtx.mRows[2].x;
     v3 = data_0214da80;
-    b0.x = NNS_G3dGlb.mUnk_4c;
+    b0.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
     b0.y = v1;
     b0.z = v2;
     func_020dc53c(v3, &b24, a0->mUnk_2c4);
@@ -353,9 +354,9 @@ void func_ov005_0215ad5c(struct Unk02027b28 *a0) {
     } else {
         a0->mUnk_12e = 0xf000;
     }
-    b12.x = NNS_G3dGlb.mUnk_54;
-    b12.y = NNS_G3dGlb.mUnk_60;
-    b12.z = NNS_G3dGlb.mUnk_6c;
+    b12.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
+    b12.y = NNS_G3dGlb.mCameraMtx.mRows[1].z;
+    b12.z = NNS_G3dGlb.mCameraMtx.mRows[2].z;
     v9 = data_02159e94;
     v12 = func_ov005_0215af78_inline(v9->mUnk_7a);
     if (v12 && v12->mUnk_8c.mUnk_0a == 9 && v12->mUnk_8c.mUnk_04 == 3) {
