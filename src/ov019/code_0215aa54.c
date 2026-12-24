@@ -2325,7 +2325,7 @@ struct Unkov019_0215b1dc *func_ov019_0215b1dc(s32 *a0, s32 a1) {
             if (v10) {
                 func_020ca750(v10, 0x5294);
                 func_020ca764(v2->mUnk_78[v7], 0x7fff);
-                func_020ca73c((struct Unk020ca73c *) v2->mUnk_78[v7], 3);
+                func_020ca73c(v2->mUnk_78[v7], 3);
                 v11 = v2->mUnk_78[v7];
                 v11->mUnk_20 = v11->mUnk_20 | 1;
                 v12 = v2->mUnk_78[v7];

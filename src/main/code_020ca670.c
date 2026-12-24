@@ -263,8 +263,11 @@ void func_020ca750(void *a0, s32 a1) {
     func_02077fa4(v1->mUnk_1c->mUnk_04.mResMdl, a1);
 }
 
-void func_020ca73c(struct Unk020ca73c *a0, s32 a1) {
-    func_02077f5c(a0->mUnk_1c->mUnk_08, a1);
+void func_020ca73c(void *a0, s32 a1) {
+    struct Unk020ca73c *v1;
+
+    v1 = a0;
+    func_02077f5c(v1->mUnk_1c->mUnk_08, a1);
 }
 
 void func_020ca6f4(struct Unk020ca6f4 *a0) {

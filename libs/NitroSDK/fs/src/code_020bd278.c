@@ -41,7 +41,7 @@ void func_020bd278(struct Unk020bd200 *a0, struct Unk020b8774B *a1) {
     void *v10;
     struct Unk020b8774B b8;
     Vec3 b48;
-    struct Unk020b31c4 b60;
+    struct Unk020b8774B b60;
 
     a0->mUnk_5c = (u16) func_020b29bc(-1);
     v1 = func_01ffdb08(a0->mUnk_5c);
@@ -57,9 +57,9 @@ void func_020bd278(struct Unk020bd200 *a0, struct Unk020b8774B *a1) {
     if (a0->mUnk_58 == 0) {
         *a1 = a0->mUnk_08;
     } else if (a0->mUnk_58 == 1) {
-        func_020b33ac(&b60.mUnk_00, a0->mUnk_5c);
+        func_020b33ac(&b60, a0->mUnk_5c);
         v10 = &a0->mUnk_30;
-        func_020ba16c(v10, v10, &b60.mUnk_00, 0x1000, 0x1000, 0x20);
+        func_020ba16c(v10, v10, &b60, 0x1000, 0x1000, 0x20);
         *a1 = a0->mUnk_30;
     }
 }

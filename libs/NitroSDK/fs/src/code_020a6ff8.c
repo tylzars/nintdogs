@@ -359,14 +359,14 @@ s32 func_020a7248(struct Unk0200cf88 *a0, struct Unk021249c8 *a1) {
         switch (v1) {
             case 1:
             case 4:
-                v2 = a1->mUnk_b0.mUnk_18.mUnk_00.mUnk_04;
+                v2 = a1->mUnk_b0.mUnk_18.mRows[0].y;
                 break;
             case 2:
             case 5:
-                v2 = a1->mUnk_b0.mUnk_18.mUnk_10;
+                v2 = a1->mUnk_b0.mUnk_18.mRows[1].y;
                 break;
             case 3:
-                v2 = a1->mUnk_b0.mUnk_18.mUnk_1c;
+                v2 = a1->mUnk_b0.mUnk_18.mRows[2].y;
                 break;
         }
         if (v2 > 0xccd || v2 < (s32) 0xfffff333) {

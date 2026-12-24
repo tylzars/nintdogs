@@ -235,8 +235,7 @@ void func_ov007_0215c818(struct Unk020c1388Z *a0) {
             v3 = data_ov007_0215e7fc;
             v3->mUnk_40[1] = v3->mUnk_120;
             v3 = data_ov007_0215e7fc;
-            WBT_RegisterBlock((WBTBlockInfoList *) &v3->mUnk_08, 0x438, data_ov007_0215e5b8, v3->mUnk_118, v3->mUnk_11c,
-                              0);
+            WBT_RegisterBlock(&v3->mUnk_08, 0x438, data_ov007_0215e5b8, v3->mUnk_118, v3->mUnk_11c, 0);
             if (a0->mUnk_08 != 7) {
                 return;
             }
@@ -253,8 +252,7 @@ void func_ov007_0215c818(struct Unk020c1388Z *a0) {
             v3 = data_ov007_0215e7fc;
             v3->mUnk_40[0] = v3->mUnk_120;
             v3 = data_ov007_0215e7fc;
-            WBT_RegisterBlock((WBTBlockInfoList *) &v3->mUnk_08, 0x438, data_ov007_0215e5b8, v3->mUnk_118, v3->mUnk_11c,
-                              0);
+            WBT_RegisterBlock(&v3->mUnk_08, 0x438, data_ov007_0215e5b8, v3->mUnk_118, v3->mUnk_11c, 0);
             func_02070008(func_ov007_0215bb3c());
             return;
         case 1:

@@ -30,7 +30,7 @@ struct Unk0210eb1c {
     /* 0bc */ Vec3 mUnk_bc;
     /* 0c8 */ u8 pad_c8[0xc8];
     /* 190 */ struct Unk0208ad24 mUnk_190;
-    /* 1d4 */ u8 pad_1d4[0x40];
+    /* 1dc */ u8 pad_1dc[0x38];
     /* 214 */ struct Unk0210eb1cB *mUnk_214;
 };
 
@@ -78,7 +78,7 @@ struct Unk0210f0ac {
     /* 0f8 */ s32 mUnk_f8;
     /* 0fc */ u8 pad_fc[0x94];
     /* 190 */ struct Unk0208ad24 mUnk_190;
-    /* 1d4 */ u8 pad_1d4[0x40];
+    /* 1dc */ u8 pad_1dc[0x38];
     /* 214 */ struct Unk0210f100B *mUnk_214;
 };
 

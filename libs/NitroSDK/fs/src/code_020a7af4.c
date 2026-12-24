@@ -213,7 +213,7 @@ void func_020a80bc(void *a0, void *a1, s32 a2) {
     func_01ff832c(a2, v1, v3, a1);
 }
 
-void func_020a7fdc(void *a0, struct Unk020a7fdc *a1) {
+void func_020a7fdc(void *a0, MtxFx43 *a1) {
     struct Unk020a7fdcZ *v1;
     Vec3 b0;
     Vec3 b12;
@@ -230,15 +230,15 @@ void func_020a7fdc(void *a0, struct Unk020a7fdc *a1) {
     b12.z = 0;
     VEC_CrossProduct(&b12, (Vec3 *) v1, &b0);
     VEC_CrossProduct(&b0, &b12, (Vec3 *) (&b24));
-    a1->mUnk_00.mUnk_00 = b0.x;
-    a1->mUnk_00.mUnk_04 = b0.y;
-    a1->mUnk_00.mUnk_08 = b0.z;
-    a1->mUnk_0c = b12.x;
-    a1->mUnk_10 = b12.y;
-    a1->mUnk_14 = b12.z;
-    a1->mUnk_18 = b24.mUnk_00.x;
-    a1->mUnk_1c = b24.mUnk_00.y;
-    a1->mUnk_20 = b24.mUnk_00.z;
+    a1->mRows[0].x = b0.x;
+    a1->mRows[0].y = b0.y;
+    a1->mRows[0].z = b0.z;
+    a1->mRows[1].x = b12.x;
+    a1->mRows[1].y = b12.y;
+    a1->mRows[1].z = b12.z;
+    a1->mRows[2].x = b24.mUnk_00.x;
+    a1->mRows[2].y = b24.mUnk_00.y;
+    a1->mRows[2].z = b24.mUnk_00.z;
 }
 
 static inline s32 func_020a7ea0_inline(struct Unk021249c8 *a0) {
@@ -268,7 +268,7 @@ void func_020a7ea0(struct Unk021249c8 *a0, s32 a1) {
     s32 v11;
     Vec3 *v12;
     const s16 *v13;
-    struct Unk020a7fdc *v14;
+    MtxFx43 *v14;
     Vec3 b0;
     Vec3 b12;
     MtxFx43 b24;

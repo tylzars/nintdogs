@@ -59,7 +59,7 @@ struct Unk021100c0 {
     /* 108 */ u8 mUnk_108[0x84];
     /* 18c */ struct Unk02110104D *mUnk_18c;
     /* 190 */ struct Unk0208ad24 mUnk_190;
-    /* 1d4 */ u8 pad_1d4[0x40];
+    /* 1dc */ u8 pad_1dc[0x38];
     /* 214 */ struct Unk02110104E *mUnk_214;
 };
 

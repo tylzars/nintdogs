@@ -13,7 +13,7 @@
 const u8 data_02130dbc[9][4] = {{4, 5, 7, 8}, {3, 5, 6, 8}, {3, 4, 6, 7}, {1, 2, 7, 8}, {0, 2, 6, 8},
                                 {0, 1, 6, 7}, {1, 2, 4, 5}, {0, 2, 3, 5}, {0, 1, 3, 4}};
 
-static inline struct Unk01ffe698I *func_01ffe698_inline(struct Unk01ffe698I *a0, s32 a1) {
+static inline struct Unk02026bfcB *func_01ffe698_inline(struct Unk02026bfcB *a0, s32 a1) {
     return &a0[(s16) a1];
 }
 
@@ -47,7 +47,7 @@ void func_01ffe698(NNSG3dRS *a0, u32 a1) {
     s32 v23;
     s32 v24;
     s32 v25;
-    struct Unk01ffe698I *v27;
+    struct Unk02026bfcB *v27;
     MtxFx43 *v29;
     NNSG3dResNodeData *v17;
     s32 b4;
@@ -168,7 +168,7 @@ void func_01ffe698(NNSG3dRS *a0, u32 a1) {
         a0->mFuncJntMtx(a0->mJntAnmResult);
     }
     a0->mJntAnmResult = 0;
-    v27 = func_01ffe698_inline((struct Unk01ffe698I *) data_027c0b64->mUnk_1c->mUnk_5c, a0->mC[1]);
+    v27 = func_01ffe698_inline(data_027c0b64->mUnk_1c->mUnk_5c, a0->mC[1]);
     if (v27->mUnk_08 != 0) {
         v29 = &data_027c0b68[0].mUnk_0c;
         func_02077a28();

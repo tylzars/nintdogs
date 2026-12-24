@@ -114,19 +114,19 @@ void func_020bc45c(struct Unk020b3b60 *a0, struct Unk020a561c *a1) {
         default:
             return;
         case 0:
-            func_020b3b60(a0, 0, 0xa000);
-            func_020ba364((struct Unk020b8774B *) a0, a1);
+            func_020b3b60(&a0->mUnk_00, 0, 0xa000);
+            func_020ba364(&a0->mUnk_00, a1);
             if (!v3) {
                 return;
             }
             a0->mUnk_28 = 1;
-            func_020b3b60(a0, 1, 0xa000);
+            func_020b3b60(&a0->mUnk_00, 1, 0xa000);
             return;
         case 1:
             func_020b29bc(-1);
-            func_020b3b60((struct Unk020b3b60 *) &b8, 2, 0xa000);
-            func_020ba16c((struct Unk020b8774B *) a0, (struct Unk020b8774B *) a0, &b8, 0x80, 0x20, 0x40);
-            func_020ba364((struct Unk020b8774B *) a0, a1);
+            func_020b3b60(&b8, 2, 0xa000);
+            func_020ba16c(&a0->mUnk_00, &a0->mUnk_00, &b8, 0x80, 0x20, 0x40);
+            func_020ba364(&a0->mUnk_00, a1);
             return;
     }
 }

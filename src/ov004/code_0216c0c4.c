@@ -176,7 +176,7 @@ struct Unk021249c8 *func_ov004_0216c550(struct Unk0207d42cB **a0, void *a1) {
     v1 = func_020caa6c(a0, 0x8c, a1);
     func_020ca750(v1, 0x39ce);
     func_020ca78c(v1, 0x7fff);
-    func_020ca73c((struct Unk020ca73c *) v1, 3);
+    func_020ca73c(v1, 3);
     func_020ca4b0(v1, func_ov004_0216c22c);
     return v1;
 }

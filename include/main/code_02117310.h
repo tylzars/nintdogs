@@ -45,7 +45,7 @@ struct Unk021178b0 {
     /* 0c8 */ struct Unk02117c60Z mUnk_c8;
     /* 0ec */ u8 pad_ec[0xa4];
     /* 190 */ struct Unk0208ad24 mUnk_190;
-    /* 1d4 */ u8 pad_1d4[0x40];
+    /* 1dc */ u8 pad_1dc[0x38];
     /* 214 */ struct Unk02117e08 *mUnk_214;
 };
 

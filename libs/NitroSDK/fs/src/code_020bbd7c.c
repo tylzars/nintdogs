@@ -77,13 +77,13 @@ void func_020bc328(struct Unk02155638 *a0, s32 a1) {
     func_020bac9c(a0);
 }
 
-void func_020bc2ec(struct Unk020bc2ec *a0) {
+void func_020bc2ec(struct Unk020b89fc *a0) {
     struct Unk020bc2ecB *v1;
 
-    v1 = &a0->mUnk_60;
+    v1 = (struct Unk020bc2ecB *) &a0->mUnk_60;
     func_02044980(0);
-    func_020b95c4((struct Unk020b89fc *) a0);
-    a0->mUnk_60.mUnk_00 = 2;
+    func_020b95c4(a0);
+    v1->mUnk_00 = 2;
     v1->mUnk_02 = 2;
     v1->mUnk_04 = 2;
 }

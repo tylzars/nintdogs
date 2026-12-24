@@ -496,15 +496,15 @@ struct Unk02154300 *func_0208c130(void) {
 
 u8 data_0213ce98[] = "/Audio/PitchCent.tbl";
 
-static inline void func_0208bad4_inline(struct Unk0208bad4V *a0) {
+static inline void func_0208bad4_inline(struct Unk02154350 *a0) {
     a0->mUnk_32 = 0;
     a0->mUnk_3c = -1;
 }
 
-s32 func_0208bad4(struct Unk0208bad4Y *a0, s32 a1) {
+s32 func_0208bad4(struct Unk0208ad24 *a0, s32 a1) {
     const struct Unk0208bad4D *v1;
     struct Unk02154300 *v2;
-    struct Unk0208bad4V *v3;
+    struct Unk02154350 *v3;
     s16 v4;
     s32 v5;
     s32 v7;
@@ -516,7 +516,7 @@ s32 func_0208bad4(struct Unk0208bad4Y *a0, s32 a1) {
     void *v14;
     void *v15;
     void *v16;
-    struct Unk0208bad4Z *v27;
+    NNSSndSeqPlayer **v27;
     s32 v18;
     s32 v19;
     u32 v20;
@@ -529,7 +529,7 @@ s32 func_0208bad4(struct Unk0208bad4Y *a0, s32 a1) {
     void *v17;
     s32 v28;
     u32 v29;
-    struct Unk0208bad4U b12;
+    FSFile b12;
     enum { func_0208bad4_enum } v30;
 
     v1 = data_0213cf48[a1];
@@ -538,7 +538,7 @@ s32 func_0208bad4(struct Unk0208bad4Y *a0, s32 a1) {
     v2->mUnk_06 = a1;
     data_0215422c.mUnk_16 = -1;
     if (v1) {
-        v3 = (struct Unk0208bad4V *) (&data_02154350);
+        v3 = &data_02154350;
         if (a1 != v2->mUnk_00) {
             v4 = 0;
             v5 = 0;
@@ -553,15 +553,15 @@ s32 func_0208bad4(struct Unk0208bad4Y *a0, s32 a1) {
                 v8 = data_0215422c.mUnk_00;
                 v30 = (s32) data_0213ce98;
                 func_0208927c(2);
-                func_0208bad4_inline((struct Unk0208bad4V *) &data_02154350);
+                func_0208bad4_inline(&data_02154350);
                 data_02154300.mUnk_00 = a1;
                 v3->mUnk_58 = -1;
-                InitFile((FSFile *) (&b12));
-                if (FS_OpenFile((FSFile *) (&b12), (char *) v30) != 0) {
-                    v10 = (struct Unk02140fe8 *) (b12.mUnk_24 - b12.mUnk_20);
+                InitFile(&b12);
+                if (FS_OpenFile(&b12, (char *) v30) != 0) {
+                    v10 = (struct Unk02140fe8 *) (b12.mProp.w.mUnk_08 - b12.mProp.w.mUnk_04);
                     v11 = NNS_SndHeapAlloc(v8, (u32) v10, 0, 0, 0);
-                    func_02087e70((FSFile *) &b12, v11, (s32) v10);
-                    FS_CloseFile((FSFile *) (&b12));
+                    func_02087e70(&b12, v11, (s32) v10);
+                    FS_CloseFile(&b12);
                     data_02154350.mUnk_54 = v11;
                 }
                 func_0207306c(v1->mUnk_00, v8);
@@ -673,18 +673,18 @@ s32 func_0208bad4(struct Unk0208bad4Y *a0, s32 a1) {
             func_0208deb4(0x7f, 0x1e);
             v3->mUnk_58 = -1;
         }
-        a0->mUnk_00[0] = 3;
+        a0->mUnk_00 = 3;
         v26 = 0;
-        if (a0->mUnk_00[0] > 0) {
-            v27 = &a0->mUnk_18;
+        if (a0->mUnk_00 > 0) {
+            v27 = a0->mUnk_18;
             v28 = 0;
             do {
-                func_02070efc((NNSSndSeqPlayer **) v27);
+                func_02070efc(v27);
                 a0->mUnk_12[v26] = v28;
                 a0->mUnk_0c[v26] = v1->mUnk_01;
                 v26++;
                 v27++;
-            } while (v26 < a0->mUnk_00[0]);
+            } while (v26 < a0->mUnk_00);
         }
         a0->mUnk_04 = 0;
         a0->mUnk_06 = 0;

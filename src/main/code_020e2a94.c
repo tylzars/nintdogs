@@ -252,12 +252,12 @@ struct Unk02159e9cB *func_020e3078(void *a0, s32 a1, s32 a2) {
     v9 = (enum func_020e3078_enum)(s32) "nclr";
     func_0205ece8(b8, 0x40, "/%s%02d.%s", func_020e3078_inline(a1), v3, (u8 *) v9);
     v1->mUnk_10 = func_02006b68((NNSG2dBinaryFileHeader *) func_020c7790(b8));
-    v1->mUnk_14 = NNS_G2dGetCellDataByIdx((NNSG2dCellDataBank *) v1->mUnk_08, 0);
+    v1->mUnk_14 = NNS_G2dGetCellDataByIdx(v1->mUnk_08, 0);
     v1->mUnk_18 = 0x80000;
     v1->mUnk_1c = 0x52000;
     v1->mUnk_20 = -0x100000;
     v1->mUnk_24 = 0;
-    v1->mUnk_28 = NNS_G2dGetCellDataByIdx((NNSG2dCellDataBank *) v1->mUnk_08, 1);
+    v1->mUnk_28 = NNS_G2dGetCellDataByIdx(v1->mUnk_08, 1);
     v1->mUnk_2c = 0x80000;
     v1->mUnk_30 = 0x82000;
     v1->mUnk_34 = 0x100000;

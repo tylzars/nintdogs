@@ -68,7 +68,7 @@ struct Unk02115e58 {
     /* 0bc */ Vec3 mUnk_bc;
     /* 0c8 */ u8 pad_c8[0xc8];
     /* 190 */ struct Unk0208ad24 mUnk_190;
-    /* 1d4 */ u8 pad_1d4[0x40];
+    /* 1dc */ u8 pad_1dc[0x38];
     /* 214 */ struct Unk02116be0 *mUnk_214;
 };
 

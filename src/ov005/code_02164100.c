@@ -285,14 +285,14 @@ void func_ov005_02164100(struct Unk020b2748 *a0) {
     v20 = (v19 * 0xb60b60b60bLL + 0x80000000000);
     func_020c2be8(&a0->mUnk_c8, &b56, (u16) ((v20 >> 32) >> 0xc));
     if ((data_02159e94->mUnk_82.mUnk_02 & 1) != 0) {
-        func_ov005_02164100_inline(&b68, a0->mUnk_c8.mUnk_18, a0->mUnk_c8.mUnk_1c, a0->mUnk_c8.mUnk_20);
+        func_ov005_02164100_inline(&b68, a0->mUnk_c8.mRows[2].x, a0->mUnk_c8.mRows[2].y, a0->mUnk_c8.mRows[2].z);
         v29 = &v1->mUnk_04;
         v30 = &v1->mUnk_10;
         v32 = func_ov005_02164b18_inline(data_ov005_02165f48, v2);
         func_01ff832c((((s64) v32 << 0xc) + 0x800) >> 12, &b68, (Vec3 *) a0->mUnk_bc, v29);
-        v34 = a0->mUnk_c8.mUnk_14;
-        v33 = a0->mUnk_c8.mUnk_10;
-        v35 = a0->mUnk_c8.mUnk_0c;
+        v34 = a0->mUnk_c8.mRows[1].z;
+        v33 = a0->mUnk_c8.mRows[1].y;
+        v35 = a0->mUnk_c8.mRows[1].x;
         b80.y = v33;
         b80.y = -v33;
         b80.x = v35;

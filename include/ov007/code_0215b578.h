@@ -1,10 +1,10 @@
 #pragma once
 
 #include "types.h"
+#include "code_0206dc00.h"
 #include "code_0206f6c4.h"
 
 struct Unk020c1388Z;
-struct Unk0206fe14;
 struct Unk020c0278;
 struct Unk020c046c;
 struct Unk020c056c;
@@ -39,7 +39,7 @@ struct Unkov007_0215e370 {
 struct Unkov007_0215e7fcB {
     /* 000 */ struct Unkov007_0215e7fcB *mUnk_00[1];
     /* 004 */ s32 mUnk_04;
-    /* 008 */ struct Unk0206fe14 mUnk_08;
+    /* 008 */ WBTBlockInfoList mUnk_08;
     /* 03c */ u8 *mUnk_3c;
     /* 040 */ u8 *mUnk_40[16];
     /* 080 */ struct Unkov007_0215c54cB *mUnk_80[16];

@@ -589,10 +589,10 @@ void func_020ff994(struct Unk020ffcb4 *a0) {
     func_020edc34();
     func_02101fd8();
     func_020ed2fc(0xe, "/item_detail_bg.NSCR", 3);
-    func_02103658(3, data_02159eb4->mUnk_1dec[2].mUnk_24.mUnk_1c, 0, 0x800);
+    func_02103658(3, data_02159eb4->mUnk_1dec[2].mUnk_24.mUnk_10[3], 0, 0x800);
     a0->mUnk_1c = -0xff;
     a0->mUnk_24 = 1;
-    a0->mUnk_20 = func_020f1f90(0, 3, data_02159eb4->mUnk_1dec[2].mUnk_24.mUnk_1c, 5, 0xa, 0x16, 8, 0xe0, 0, 0xe0);
+    a0->mUnk_20 = func_020f1f90(0, 3, data_02159eb4->mUnk_1dec[2].mUnk_24.mUnk_10[3], 5, 0xa, 0x16, 8, 0xe0, 0, 0xe0);
 }
 
 void func_020ff950(struct Unk020ffcb4 *a0) {

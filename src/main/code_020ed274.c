@@ -141,14 +141,14 @@ static inline struct Unk02102c34X *func_020ed2fc_inline(s32 a0) {
 
 s32 func_020ed458(s32 a0, char *a1, char *a2, char *a3, char *a4) {
     s32 v5;
-    struct Unk020ed2fcZ *v1;
+    struct Unk020ed370 *v1;
     NNSG2dBinaryFileHeader *v2;
     NNSG2dBinaryFileHeader *v3;
     struct Unk0214cf5cB *v4;
     s32 b0;
     NNSG2dBinaryFileHeader *b4[5];
 
-    v1 = (struct Unk020ed2fcZ *) &func_020ed2fc_inline(2)->mUnk_24;
+    v1 = &func_020ed2fc_inline(2)->mUnk_24;
     v2 = func_020ff0dc(a0, a1);
     v3 = func_020ff0dc(a0, a2);
     b4[0] = 0;
@@ -162,7 +162,7 @@ s32 func_020ed458(s32 a0, char *a1, char *a2, char *a3, char *a4) {
     for (v5 = 0; v5 < 4; v5++) {
         if (b4[v5] != 0) {
             if (NNS_G2dGetUnpackedScreenData(b4[v5], (NNSG2dBinaryBlockHeader **) &b0) != 0) {
-                v1->mUnk_10[v5] = b0 + 0xc;
+                v1->mUnk_10[v5] = (u16 *) (b0 + 0xc);
             }
         } else {
             v1->mUnk_10[v5] = 0;
@@ -178,7 +178,7 @@ s32 func_020ed370(s32 a0, char *a1, char *a2, char *a3, char *a4) {
     struct Unk0214cf5cB *v4;
     s32 v5;
     struct Unk020ed370 *v1;
-    NNSG2dBinaryFileHeader *v8;
+    u16 *v8;
     NNSG2dBinaryFileHeader *b0[2];
     s32 b8;
 
@@ -192,13 +192,13 @@ s32 func_020ed370(s32 a0, char *a1, char *a2, char *a3, char *a4) {
     v1->mUnk_04 = v4->mUnk_10;
     v1->mUnk_0c = func_02006b68(v2)->mRawData;
     v5 = 0;
-    v1->mUnk_18 = v5;
-    v1->mUnk_1c = (void *) v5;
+    v1->mUnk_10[2] = 0;
+    v1->mUnk_10[3] = 0;
     do {
         if (NNS_G2dGetUnpackedScreenData(b0[v5], (NNSG2dBinaryBlockHeader **) &b8) != 0) {
             b0[v5] = (NNSG2dBinaryFileHeader *) (b8 + 0xc);
         }
-        v8 = b0[v5];
+        v8 = (u16 *) b0[v5];
         v1->mUnk_10[v5] = v8;
         v5++;
     } while (v5 < 2);
@@ -207,12 +207,12 @@ s32 func_020ed370(s32 a0, char *a1, char *a2, char *a3, char *a4) {
 }
 
 s32 func_020ed2fc(s32 a0, char *a1, s32 a2) {
-    struct Unk020ed2fcZ *v1;
+    struct Unk020ed370 *v1;
     s32 b0;
 
-    v1 = (struct Unk020ed2fcZ *) &func_020ed2fc_inline(2)->mUnk_24;
+    v1 = &func_020ed2fc_inline(2)->mUnk_24;
     if (NNS_G2dGetUnpackedScreenData(func_020ff0dc(a0, a1), (NNSG2dBinaryBlockHeader **) (&b0)) != 0) {
-        v1->mUnk_10[a2] = b0 + 0xc;
+        v1->mUnk_10[a2] = (u16 *) (b0 + 0xc);
     } else {
         v1->mUnk_10[a2] = 0;
     }

@@ -7,16 +7,11 @@
 #include "code_020703a4.h"
 #include "sound_archive_open_and_lookup.h"
 #include "code_02071050.h"
+#include "code_02073090.h"
 
-struct Unk0207353cZ;
 struct Unk02087e90;
 struct Unk02087f84;
 struct Unk021508e8;
-
-struct Unk0207353cZ {
-    /* 0 */ s32 pad_00[2];
-    /* 8 */ struct Unk021508e8 *mUnk_08;
-};
 
 struct Unk02087e90 {
     /* 00 */ FSFile mUnk_00;

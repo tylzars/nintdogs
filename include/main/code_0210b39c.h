@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "matrix_4x3_basic_2.h"
 #include "code_02006fd8.h"
 #include "code_02007de4.h"
 
@@ -8,8 +9,6 @@ struct Unk0206ab00;
 struct Unk021249c8;
 struct Unk0210b39c;
 struct Unk0210b39cB;
-struct Unk0210b580;
-struct Unk0210b7f8;
 struct Unk0210b9e8X;
 struct Unk0210c360B;
 struct Unk0210c360C;
@@ -47,8 +46,8 @@ struct Unk0210c360B {
     /* 34 */ s32 mUnk_34;
     /* 38 */ s32 mUnk_38;
     /* 3c */ s32 mUnk_3c;
-    /* 40 */ struct Unk020a7fdc mUnk_40;
-    /* 70 */ struct Unk020a7fdc mUnk_70;
+    /* 40 */ MtxFx43 mUnk_40;
+    /* 70 */ MtxFx43 mUnk_70;
     /* a0 */ struct Unk0210c360D *mUnk_a0;
     /* a4 */ struct Unk0210c360D *mUnk_a4;
     /* a8 */ void *mUnk_a8;
@@ -56,8 +55,8 @@ struct Unk0210c360B {
 };
 
 void func_0210b39c(struct Unk0210b39c *a0, struct Unk0210b39c *a1, struct Unk0210b39cB *a2, s32 a3);
-void func_0210b580(struct Unk0210b39cB *a0, struct Unk0210b580 *a1);
-void func_0210b7f8(struct Unk0210b39c *a0, struct Unk0210b7f8 *a1);
+void func_0210b580(struct Unk0210b39cB *a0, MtxFx43 *a1);
+void func_0210b7f8(struct Unk0210b39c *a0, MtxFx33 *a1);
 s32 func_0210b9e0(void);
 void func_0210b9e8(struct Unk021249c8 *a0);
 void func_0210bcb8(struct Unk021249c8 *a0);

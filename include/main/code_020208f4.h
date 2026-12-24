@@ -315,7 +315,7 @@ struct Unk02026bfcC {
 struct Unk02026bfcB {
     /* 0 */ s32 mUnk_00;
     /* 4 */ struct Unk02026bfcC *mUnk_04;
-    /* 8 */ s32 mUnk_08;
+    /* 8 */ s32 (*mUnk_08)();
 };
 
 struct Unk01ffdfe4 {

@@ -3,7 +3,7 @@
 #include "types.h"
 
 struct Unk0206ab00;
-struct Unk020b31c4;
+struct Unk020b8774B;
 struct Unk020b89fc;
 struct Unk020b95e0Y;
 struct Unk020b95e0Z;
@@ -12,7 +12,7 @@ struct Unk020b9644Z;
 
 extern s32 data_0213eedc;
 
-void func_020b9384(struct Unk020b31c4 *a0, void *a1);
+void func_020b9384(struct Unk020b8774B *a0, void *a1);
 s32 func_020b9480(s32 a0);
 void func_020b95a0(struct Unk020b89fc *a0, s32 a1);
 void func_020b95a8(struct Unk020b89fc *a0);

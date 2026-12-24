@@ -367,9 +367,7 @@ struct Unk020ed370 {
     /* 04 */ s32 mUnk_04;
     /* 08 */ void *mUnk_08;
     /* 0c */ struct Unk02073888B *mUnk_0c;
-    /* 10 */ NNSG2dBinaryFileHeader *mUnk_10[2];
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ void *mUnk_1c;
+    /* 10 */ u16 *mUnk_10[4];
 };
 
 struct Unk020fbf44B {

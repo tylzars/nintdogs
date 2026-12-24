@@ -78,7 +78,7 @@ void func_020fdfd4(struct Unk020fd7f4 *a0, s32 a1, s32 a2) {
     NNSG2dBinaryFileHeader *v5;
     void *v6;
     NNSG2dBinaryFileHeader *v7;
-    struct Unk020ed2fcZ *v8;
+    struct Unk020ed370 *v8;
     s32 v9;
     s32 v10;
     s32 v11;
@@ -146,8 +146,8 @@ void func_020fdfd4(struct Unk020fd7f4 *a0, s32 a1, s32 a2) {
     }
     func_020f1da8(0, a0->mUnk_14, 0);
     func_020fe530(a0);
-    v8 = (struct Unk020ed2fcZ *) &func_020fdfd4_inline(2)->mUnk_24;
-    v8->mUnk_14 = a0->mUnk_64;
+    v8 = &func_020fdfd4_inline(2)->mUnk_24;
+    v8->mUnk_10[1] = a0->mUnk_64;
     v8->mUnk_00 = 1;
     switch (a1) {
         case 3:

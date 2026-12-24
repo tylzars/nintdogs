@@ -196,7 +196,7 @@ void func_020b1314(struct Unk020b1314X *a0, struct Unk020b1314V *a1, s32 a2, s32
     s32 v6;
     s32 v7;
     s32 v8;
-    struct Unk020b1314Y *v9;
+    struct Unk0208ad24 *v9;
     struct Unk020b1314U b0;
 
     v1 = &b0;
@@ -230,7 +230,7 @@ void func_020b1314(struct Unk020b1314X *a0, struct Unk020b1314V *a1, s32 a2, s32
     if (v8 <= 0) {
         v8 = -v8;
     }
-    func_0208b948((struct Unk0208ad24 *) v9, 0, v8);
+    func_0208b948(v9, 0, v8);
 }
 
 void func_020b114c(struct Unk020a85bc *a0, struct Unk020b114c *a1, struct Unk020b114cB *a2, s32 a3, s32 a4, s32 a5) {

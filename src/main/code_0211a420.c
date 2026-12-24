@@ -316,7 +316,7 @@ void func_0211a4d0(struct Unk0211a4d0V *a0, s32 a1, s32 a2) {
             v8->mUnk_00->mUnk_34 = v8->mUnk_08;
             func_020ca750(data_0215a07c->mUnk_00, 0x39ce);
             func_020ca78c(data_0215a07c->mUnk_00, 0x7fff);
-            func_020ca73c((struct Unk020ca73c *) data_0215a07c->mUnk_00, 3);
+            func_020ca73c(data_0215a07c->mUnk_00, 3);
             v9 = data_0215a07c;
             if (v9->mUnk_10 == 0xffff) {
                 v9->mUnk_18 = 0;

@@ -173,7 +173,7 @@ void func_020c1d04(struct Unk020ba16cB *a0, struct Unk020a561c *a1) {
     func_01ffdb08(v1);
     switch (a0->mUnk_28) {
         case 0:
-            func_020b31c4((struct Unk020b31c4 *) &b8, v1);
+            func_020b31c4(&b8, v1);
             func_020ba16c(&a0->mUnk_00, &a0->mUnk_00, &b8, 0x100, 0x100, 0x80);
             break;
         case 1:

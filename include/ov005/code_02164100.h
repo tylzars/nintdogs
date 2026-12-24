@@ -15,7 +15,6 @@ struct Unkov005_02164100E;
 struct Unkov005_0216483cB;
 struct Unkov005_021649e0;
 struct Unkov005_021649e0B;
-struct Unkov005_02164b18Y;
 
 struct Unkov005_02164100B {
     /* 00 */ s16 mUnk_00;
@@ -54,10 +53,6 @@ struct Unkov005_021649e0 {
 struct Unkov005_021649e0B {
     /* 00 */ u8 pad_00[0x20];
     /* 20 */ struct Unk02081174 *mUnk_20;
-};
-
-struct Unkov005_02164b18Y {
-    /* 0 */ s32 mUnk_00[12];
 };
 
 extern const u8 data_ov005_02165e48[];

@@ -72,7 +72,7 @@ void func_020a7924(struct Unk021249c8 *a0, s32 a1) {
     a0->mUnk_17c.y = 0;
     a0->mUnk_17c.z = 0;
     a0->mUnk_188 = 0;
-    func_0208bad4((struct Unk0208bad4Y *) (&a0->mUnk_190), a0->mUnk_8c.mUnk_08);
+    func_0208bad4(&a0->mUnk_190, a0->mUnk_8c.mUnk_08);
     a0->mUnk_1dc = 0;
     a0->mUnk_1e0 = 0;
     a0->mUnk_1f4 = 0;
@@ -94,7 +94,7 @@ void func_020a7924(struct Unk021249c8 *a0, s32 a1) {
                       (u16) (data_027c0bbc.mUnk_00 | (data_027c0bbc.mUnk_01 << 5) | (data_027c0bbc.mUnk_02 << 0xa)));
     }
     func_020ca78c(a0, 0x7fff);
-    func_020ca73c((struct Unk020ca73c *) a0, 3);
+    func_020ca73c(a0, 3);
     a0->mUnk_24 = 0x1000;
     a0->mUnk_28 = 0x1000;
     a0->mUnk_2c = 0x1000;

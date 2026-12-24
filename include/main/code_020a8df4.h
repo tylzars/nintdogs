@@ -6,7 +6,6 @@
 #include "matrix_4x3_basic_2.h"
 
 struct Unk0208ad24;
-struct Unk020a7fdc;
 struct Unk021249c8;
 struct Unk020ad578;
 

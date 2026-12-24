@@ -4,6 +4,7 @@
 #include "code_02002e40.h"
 #include "code_02005e68.h"
 #include "code_020033f8.h"
+#include "cell_data_unpack.h"
 #include "screen_data_unpack.h"
 #include "graphic_resource_unpack.h"
 #include "touch_panel_calibration_and_sampling.h"
@@ -38,7 +39,7 @@ s32 func_02006d24(s32 a0);
 struct Unk02006cb4 *func_02006cb4(struct Unk0207d42cB **a0, s32 a1);
 void func_02006c64(struct Unk02006cb4 *a0, struct Unk02006c64B *a1);
 void func_02006c04(struct Unk02006c04 *a0, void *a1, s32 *a2, void *a3, u16 a4, s32 a5);
-struct Unk0214cf5cB *func_02006bd0(NNSG2dBinaryFileHeader *a0);
+NNSG2dCellDataBank *func_02006bd0(NNSG2dBinaryFileHeader *a0);
 struct Unk0214cf5cB *func_02006b9c(NNSG2dBinaryFileHeader *a0);
 NNSG2dPaletteData *func_02006b68(NNSG2dBinaryFileHeader *a0);
 s32 func_02006a20(void *a0, void *a1);

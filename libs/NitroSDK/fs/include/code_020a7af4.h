@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "matrix_4x3_basic_2.h"
 #include "code_02006fd8.h"
 #include "code_02007de4.h"
 #include "code_020a54c0.h"
@@ -11,14 +12,13 @@
 struct Unk021249c8;
 struct Unk020a826c;
 struct Unk020a8190;
-struct Unk020a7fdc;
 struct Unk0207d42cB;
 void func_020a83c0(struct Unk021249c8 *a0);
 void func_020a826c(struct Unk020a826c *a0, s32 a1, s32 a2, s32 a3);
 void func_020a8190(struct Unk020a8190 *a0, s32 a1, s32 a2, s32 a3);
 void func_020a8128(struct Unk021249c8 *a0, void *a1);
 void func_020a80bc(void *a0, void *a1, s32 a2);
-void func_020a7fdc(void *a0, struct Unk020a7fdc *a1);
+void func_020a7fdc(void *a0, MtxFx43 *a1);
 void func_020a7ea0(struct Unk021249c8 *a0, s32 a1);
 void func_020a7e78(struct Unk0207d42cB **a0);
 void func_020a7e64(void);

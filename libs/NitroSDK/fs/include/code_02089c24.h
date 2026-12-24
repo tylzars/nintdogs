@@ -6,12 +6,11 @@
 #include "data_0212941c.h"
 #include "code_02070c3c.h"
 
-struct Unk0208bad4Y;
 struct Unk0208ad24;
 struct Unk02089ccc;
 struct Unk0208a2b4;
 struct Unk0208a664B;
-s32 func_0208bad4(struct Unk0208bad4Y *a0, s32 a1);
+s32 func_0208bad4(struct Unk0208ad24 *a0, s32 a1);
 s32 func_0208b9c8(struct Unk0208ad24 *a0, s32 a1);
 s32 func_0208b948(struct Unk0208ad24 *a0, s32 a1, s32 a2);
 s32 func_0208b908(struct Unk0208ad24 *a0, s32 a1, void *a2);

@@ -1,10 +1,10 @@
 #pragma once
 
 #include "types.h"
+#include "matrix_4x3_basic_2.h"
 #include "code_02006fd8.h"
 #include "code_02007de4.h"
 
-struct Unk020a7fdc;
 struct Unk020a85bc;
 struct Unk020a85bcU;
 struct Unk020b114c;
@@ -33,7 +33,7 @@ struct Unk020b114c {
 };
 
 struct Unk020b114cB {
-    /* 0 */ struct Unk020a7fdc mUnk_00;
+    /* 0 */ MtxFx43 mUnk_00;
 };
 
 struct Unk020b1428B {

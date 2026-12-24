@@ -32,8 +32,8 @@ void func_020735dc(struct Unk021508e8 *a0) {
 
 void func_0207353c(struct Unk021508e8 *a0) {
     s32 v1;
-    struct Unk0207353cZ *v2;
-    struct Unk0207353cZ *v4;
+    LoadCommand *v2;
+    LoadCommand *v4;
     void *v3;
 
     if (a0->mUnk_10c << 0x1f >> 0x1f == 0) {
@@ -47,9 +47,9 @@ void func_0207353c(struct Unk021508e8 *a0) {
         v3 = data_021508c8;
         do {
             v4 = NNS_FndGetNextListObject(v3, v2);
-            if (v2->mUnk_08 == a0) {
+            if (v2->mPlayer == (NNSSndStrmPlayer *) a0) {
                 NNS_FndRemoveListObject(v3, v2);
-                FreeCommandBuffer((LoadCommand *) v2);
+                FreeCommandBuffer(v2);
             }
             v2 = v4;
         } while (v4);

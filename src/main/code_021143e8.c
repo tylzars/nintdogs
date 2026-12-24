@@ -107,14 +107,14 @@ void func_021143e8(void *a0) {
             v8->mUnk_8c.mUnk_1c = 0;
             return;
         case 1:
-            v2 = v8->mUnk_b0.mUnk_18.mUnk_00.mUnk_08;
-            v3 = v8->mUnk_b0.mUnk_18.mUnk_00.mUnk_04;
-            b0.x = v8->mUnk_b0.mUnk_18.mUnk_00.mUnk_00;
+            v2 = v8->mUnk_b0.mUnk_18.mRows[0].z;
+            v3 = v8->mUnk_b0.mUnk_18.mRows[0].y;
+            b0.x = v8->mUnk_b0.mUnk_18.mRows[0].x;
             b0.y = v3;
             b0.z = v2;
-            v4 = v8->mUnk_b0.mUnk_18.mUnk_14;
-            v5 = v8->mUnk_b0.mUnk_18.mUnk_10;
-            b12.x = v8->mUnk_b0.mUnk_18.mUnk_0c;
+            v4 = v8->mUnk_b0.mUnk_18.mRows[1].z;
+            v5 = v8->mUnk_b0.mUnk_18.mRows[1].y;
+            b12.x = v8->mUnk_b0.mUnk_18.mRows[1].x;
             b12.y = v5;
             b12.z = v4;
             VEC_CrossProduct(&b0, &b12, &b24);
@@ -123,15 +123,15 @@ void func_021143e8(void *a0) {
             v7 = &b24;
             func_02006a20(v7, v7);
             VEC_CrossProduct(&b24, &b0, &b12);
-            v8->mUnk_b0.mUnk_18.mUnk_00.mUnk_00 = b0.x;
-            v8->mUnk_b0.mUnk_18.mUnk_00.mUnk_04 = b0.y;
-            v8->mUnk_b0.mUnk_18.mUnk_00.mUnk_08 = b0.z;
-            v8->mUnk_b0.mUnk_18.mUnk_0c = b12.x;
-            v8->mUnk_b0.mUnk_18.mUnk_10 = b12.y;
-            v8->mUnk_b0.mUnk_18.mUnk_14 = b12.z;
-            v8->mUnk_b0.mUnk_18.mUnk_18 = b24.x;
-            v8->mUnk_b0.mUnk_18.mUnk_1c = b24.y;
-            v8->mUnk_b0.mUnk_18.mUnk_20 = b24.z;
+            v8->mUnk_b0.mUnk_18.mRows[0].x = b0.x;
+            v8->mUnk_b0.mUnk_18.mRows[0].y = b0.y;
+            v8->mUnk_b0.mUnk_18.mRows[0].z = b0.z;
+            v8->mUnk_b0.mUnk_18.mRows[1].x = b12.x;
+            v8->mUnk_b0.mUnk_18.mRows[1].y = b12.y;
+            v8->mUnk_b0.mUnk_18.mRows[1].z = b12.z;
+            v8->mUnk_b0.mUnk_18.mRows[2].x = b24.x;
+            v8->mUnk_b0.mUnk_18.mRows[2].y = b24.y;
+            v8->mUnk_b0.mUnk_18.mRows[2].z = b24.z;
             return;
         case 4:
             func_020a8df4(a0);

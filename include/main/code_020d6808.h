@@ -2,6 +2,7 @@
 
 #include "code_020742bc.h"
 #include "types.h"
+#include "cell_data_unpack.h"
 #include "code_02085d14.h"
 #include "graphic_resource_unpack.h"
 #include "main/code_020c9720.h"
@@ -152,7 +153,7 @@ struct Unk02159e9cB {
     /* 00 */ s16 mUnk_00;
     /* 02 */ s16 mUnk_02;
     /* 04 */ s32 mUnk_04;
-    /* 08 */ struct Unk0214cf5cB *mUnk_08;
+    /* 08 */ NNSG2dCellDataBank *mUnk_08;
     /* 0c */ struct Unk0214cf5cB *mUnk_0c;
     /* 10 */ NNSG2dPaletteData *mUnk_10;
     /* 14 */ void *mUnk_14;
@@ -315,7 +316,6 @@ struct Unk020cdee8;
 struct Unk020e565c;
 struct Unk020e565cC;
 struct Unk020e565cD;
-struct Unk020e58c4;
 struct Unk02159e74B;
 
 struct Unk020e565cC {
@@ -342,18 +342,6 @@ struct Unk020e565c {
     /* 26b8 */ u8 mUnk_26b8[0x4e38];
     /* 74f0 */ s16 mUnk_74f0;
     /* 74f2 */ u8 mUnk_74f2[0x4];
-};
-
-struct Unk020e58c4 {
-    /* 0000 */ u16 mUnk_00;
-    /* 0002 */ u16 mUnk_02;
-    /* 0004 */ u8 mUnk_04[0x85c];
-    /* 0860 */ u8 mUnk_860[0x18b0];
-    /* 2110 */ u8 mUnk_2110[0x500];
-    /* 2610 */ s16 mUnk_2610;
-    /* 2612 */ s16 mUnk_2612;
-    /* 2614 */ u8 mUnk_2614[0x4edc];
-    /* 74f0 */ s16 mUnk_74f0;
 };
 
 extern s16 data_021442f0;

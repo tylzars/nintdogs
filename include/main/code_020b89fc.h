@@ -11,7 +11,6 @@ struct Unk020b89fcV;
 struct Unk020b89fcX;
 struct Unk020b89fc;
 struct Unk020b8774B;
-struct Unk020bc2ec;
 struct Unk020bc2ecB;
 
 struct Unk020b89fcU {
@@ -38,11 +37,6 @@ struct Unk020bc2ecB {
     /* 0 */ s16 mUnk_00;
     /* 2 */ s16 mUnk_02;
     /* 4 */ s16 mUnk_04;
-};
-
-struct Unk020bc2ec {
-    /* 00 */ u8 pad_00[0x60];
-    /* 60 */ struct Unk020bc2ecB mUnk_60;
 };
 
 extern struct Unk020b89fcU data_02134f84;

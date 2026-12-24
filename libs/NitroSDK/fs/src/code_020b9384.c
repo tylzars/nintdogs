@@ -142,7 +142,7 @@ static inline s64 func_020b9384_inline(const Vec3 *a0) {
     return (s64) a0->x * a0->x + (s64) a0->y * a0->y + (s64) a0->z * a0->z;
 }
 
-void func_020b9384(struct Unk020b31c4 *a0, void *a1) {
+void func_020b9384(struct Unk020b8774B *a0, void *a1) {
     Vec3 b0;
     s32 v1;
 
@@ -159,10 +159,10 @@ void func_020b9384(struct Unk020b31c4 *a0, void *a1) {
     if (data_0213eedc <= 0) {
         return;
     }
-    VEC_Subtract(&a0->mUnk_00.mUnk_0c, (Vec3 *) a0, &b0);
+    VEC_Subtract(&a0->mUnk_0c, &a0->mUnk_00, &b0);
     if (func_020b9384_inline((Vec3 *) &b0) >= data_02124d24) {
         func_02006a20(&b0, &b0);
     }
     v1 = data_0213eedc;
-    func_01ff832c(v1 > 5 ? -((10 - v1) << 11) : -(v1 << 11), &b0, (Vec3 *) a0, a1);
+    func_01ff832c(v1 > 5 ? -((10 - v1) << 11) : -(v1 << 11), &b0, &a0->mUnk_00, a1);
 }

@@ -45,13 +45,13 @@ struct Unk02144f7cB data_02147998 = {(s32(*)()) func_0210b284, (s32(*)()) func_0
                                      (s32(*)()) func_0210b278, (s32(*)()) func_0210b274, (s32(*)()) func_0210b1f0,
                                      (s32(*)()) func_0210b1d8, (s32(*)()) func_0210b1c0};
 
-void func_0210b340(struct Unk0210b7f8 *a0, struct Unk0210b7f8 *a1, struct Unk0210b580 *a2, s32 a3) {
+void func_0210b340(MtxFx43 *a0, MtxFx43 *a1, MtxFx43 *a2, s32 a3) {
     struct Unk0210b39c b0;
     struct Unk0210b39c b16;
     struct Unk0210b39cB b32;
 
-    func_0210b7f8(&b0, a0);
-    func_0210b7f8(&b16, a1);
+    func_0210b7f8(&b0, &a0->mAxes);
+    func_0210b7f8(&b16, &a1->mAxes);
     func_0210b39c(&b0, &b16, &b32, a3);
     func_0210b580(&b32, a2);
 }

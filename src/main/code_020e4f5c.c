@@ -147,7 +147,7 @@ s32 func_020e5984(struct Unk020e5984 *a0) {
     return v9;
 }
 
-static inline void func_020e58c4_inline(struct Unk020e58c4 *a0) {
+static inline void func_020e58c4_inline(struct Unk020e565c *a0) {
     volatile u16 b0;
     volatile u16 b2;
     volatile u16 b4;
@@ -159,9 +159,9 @@ static inline void func_020e58c4_inline(struct Unk020e58c4 *a0) {
     a0->mUnk_02 = 0;
     func_020d054c((u16 *) a0->mUnk_04);
     b2 = 0;
-    MIi_CpuClear16(b2, a0->mUnk_860, 0x18b0);
+    MIi_CpuClear16(b2, &a0->mUnk_860, 0x18b0);
     b4 = 0;
-    MIi_CpuClear16(b4, a0->mUnk_2110, 0x500);
+    MIi_CpuClear16(b4, &a0->mUnk_2110, 0x500);
     a0->mUnk_2610 = -1;
     a0->mUnk_2612 = -1;
     b6 = 0;
@@ -169,7 +169,7 @@ static inline void func_020e58c4_inline(struct Unk020e58c4 *a0) {
     a0->mUnk_74f0 = -1;
 }
 
-void func_020e58c4(struct Unk020e58c4 *a0) {
+void func_020e58c4(struct Unk020e565c *a0) {
     func_020e58c4_inline(a0);
 }
 
@@ -212,7 +212,7 @@ void func_020e565c(struct Unk020e565c *a0, s32 a1, struct Unk020e565cB *a2) {
     s16 v5;
     struct Unk020cdee8 *v6;
 
-    func_020e58c4_inline((struct Unk020e58c4 *) a0);
+    func_020e58c4_inline(a0);
     func_020d04c0(a0->mUnk_04, a1);
     v1 = 0;
     v2 = &a0->mUnk_860;

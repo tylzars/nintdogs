@@ -11,7 +11,6 @@ struct Unk0207d42cB;
 struct Unk020a561c;
 struct Unk020b8774B;
 struct Unk020b3b60;
-struct Unk020b3b60B;
 struct Unk020b777cB;
 struct Unk020b8774;
 struct Unk020b89fc;
@@ -41,21 +40,8 @@ struct Unk020b8774 {
     /* 6c */ s32 mUnk_6c;
 };
 
-struct Unk020b3b60B {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-};
-
 struct Unk020b3b60 {
-    /* 00 */ struct Unk020b3b60B mUnk_00;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
+    /* 00 */ struct Unk020b8774B mUnk_00;
     /* 28 */ s32 mUnk_28;
 };
 

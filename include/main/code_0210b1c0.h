@@ -1,12 +1,11 @@
 #pragma once
 
 #include "types.h"
+#include "matrix_4x3_basic_2.h"
 
-struct Unk0210b7f8;
-struct Unk0210b580;
 struct Unk0210b284;
 struct Unk0210b1f0;
-void func_0210b340(struct Unk0210b7f8 *a0, struct Unk0210b7f8 *a1, struct Unk0210b580 *a2, s32 a3);
+void func_0210b340(MtxFx43 *a0, MtxFx43 *a1, MtxFx43 *a2, s32 a3);
 void func_0210b284(struct Unk0210b284 *a0);
 void func_0210b280(void);
 void func_0210b27c(void);

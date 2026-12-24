@@ -207,12 +207,12 @@ void func_02006c04(struct Unk02006c04 *a0, void *a1, s32 *a2, void *a3, u16 a4, 
     a0->mUnk_02 = a0->mUnk_02 + func_02073acc(a0->mUnk_04 + v1, (u16) (a0->mUnk_00 - v1), a1, a2, a3, a4, a5);
 }
 
-struct Unk0214cf5cB *func_02006bd0(NNSG2dBinaryFileHeader *a0) {
-    struct Unk0214cf5cB *v1;
+NNSG2dCellDataBank *func_02006bd0(NNSG2dBinaryFileHeader *a0) {
+    NNSG2dCellDataBank *v1;
 
-    v1 = &((struct Unk02073a6cB *) FindPartByTag(a0, 0x4345424b))->mUnk_08;
-    if (((s32) v1->mUnk_04 & 0xf000000) == 0) {
-        NNS_G2dUnpackNCE((NNSG2dCellDataBank *) v1);
+    v1 = (NNSG2dCellDataBank *) &((struct Unk02073a6cB *) FindPartByTag(a0, 0x4345424b))->mUnk_08;
+    if ((v1->mPCellDataArrayHead & 0xf000000) == 0) {
+        NNS_G2dUnpackNCE(v1);
     }
     return v1;
 }

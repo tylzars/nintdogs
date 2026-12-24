@@ -44,9 +44,7 @@ struct Unk0206ab00;
 struct Unk02086528;
 struct NNSSndSeqPlayer;
 struct Unk0208a2b4;
-struct Unk020a7fdc;
 struct Unk0214d758;
-struct Unk021510a4B;
 
 struct Unk02138ed4 {
     /* 000 */ struct Unk02023674B *mUnk_00[79];
@@ -173,30 +171,10 @@ struct Unk02008bc4Z {
     /* 8 */ s32 mUnk_08;
 };
 
-struct Unk021510a4B {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-};
-
-struct Unk020a7fdc {
-    /* 00 */ struct Unk021510a4B mUnk_00;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s16 mUnk_24;
-    /* 26 */ s16 mUnk_26;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-};
-
 struct Unk0206ab00 {
     /* 00 */ Vec3 mUnk_00;
     /* 0c */ Vec3 mUnk_0c;
-    /* 18 */ struct Unk020a7fdc mUnk_18;
+    /* 18 */ MtxFx43 mUnk_18;
 };
 
 struct Unk0208a2b4 {
@@ -605,7 +583,7 @@ struct Unk020c4238 {
     /* 080 */ struct Unk020c93d4 *mUnk_80;
     /* 084 */ u8 pad_84[0x4];
     /* 088 */ s32 mUnk_88;
-    /* 08c */ s32 mUnk_8c;
+    /* 08c */ void *mUnk_8c;
     /* 090 */ u8 pad_90[0x4];
     /* 094 */ u16 mUnk_94;
     /* 096 */ u8 pad_96[0x2];
@@ -665,9 +643,9 @@ struct Unk020ca970 {
 struct Unk020d8674 {
     /* 00 */ struct Unk020ca970 *mUnk_00;
     /* 04 */ u8 pad_04[0x4];
-    /* 08 */ s32 mUnk_08;
+    /* 08 */ NNSG3dResMdl *mUnk_08;
     /* 0c */ u8 pad_0c[0x30];
-    /* 3c */ s32 mUnk_3c;
+    /* 3c */ void *mUnk_3c;
 };
 
 struct Unk0210c79c {
@@ -1127,7 +1105,7 @@ struct Unk0208ad24 {
     /* 26 */ u16 mUnk_26;
     /* 28 */ s32 mUnk_28[3];
     /* 34 */ s32 mUnk_34[3];
-    /* 40 */ s32 mUnk_40[1];
+    /* 40 */ s32 mUnk_40[3];
 };
 
 struct Unk020c93d4 {
@@ -1264,7 +1242,6 @@ struct Unk021249c8 {
     /* 188 */ s32 mUnk_188;
     /* 18c */ struct Unk021249c8 *mUnk_18c;
     /* 190 */ struct Unk0208ad24 mUnk_190;
-    /* 1d4 */ s32 pad_1d4[2];
     /* 1dc */ u16 mUnk_1dc;
     /* 1de */ u8 pad_1de[0x2];
     /* 1e0 */ s32 mUnk_1e0;

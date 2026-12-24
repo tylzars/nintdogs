@@ -41,7 +41,7 @@ void func_020ca78c(void *a0, s32 a1);
 void func_020ca778(struct Unk021249c8 *a0, s32 a1);
 void func_020ca764(struct Unk021249c8 *a0, s32 a1);
 void func_020ca750(void *a0, s32 a1);
-void func_020ca73c(struct Unk020ca73c *a0, s32 a1);
+void func_020ca73c(void *a0, s32 a1);
 void func_020ca6f4(struct Unk020ca6f4 *a0);
 void func_020ca6c8(void *a0, struct Unk021249c8 *a1);
 void func_020ca69c(void *a0, struct Unk021249c8 *a1);

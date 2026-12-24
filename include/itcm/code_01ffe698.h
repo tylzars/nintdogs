@@ -5,11 +5,6 @@
 #include "matrix_concat_and_fixed_division.h"
 #include "code_020742bc.h"
 
-struct Unk01ffe698I {
-    /* 0 */ u8 pad_00[0x8];
-    /* 8 */ s32 (*mUnk_08)();
-};
-
 void MTX_Copy44To43_(const MtxFx44 *a0, MtxFx43 *a1);
 extern const u8 data_02130dbc[][4];
 struct Unk027c0b68 {
