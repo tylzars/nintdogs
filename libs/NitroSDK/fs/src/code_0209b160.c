@@ -46,16 +46,16 @@
 struct SceneHandlers data_0213d1d0 = {0,
                                       'Ptl-',
                                       'Knnl',
-                                      (s32(*)()) func_0209b748,
-                                      (s32(*)()) func_0209b744,
-                                      (s32(*)()) func_0209b724,
-                                      (s32(*)()) func_0209b43c,
-                                      (s32(*)()) func_0209b3ec,
+                                      func_0209b748,
+                                      func_0209b744,
+                                      func_0209b724,
+                                      func_0209b43c,
+                                      func_0209b3ec,
                                       (s32(*)()) func_0209b3e8,
-                                      (s32(*)()) func_0209b2cc,
-                                      (s32(*)()) func_0209b160,
-                                      (s32(*)()) func_0209b15c,
-                                      (s32(*)()) func_0209b114};
+                                      func_0209b2cc,
+                                      func_0209b160,
+                                      func_0209b15c,
+                                      func_0209b114};
 
 s32 data_021555f0;
 

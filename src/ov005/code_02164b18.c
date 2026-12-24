@@ -135,10 +135,10 @@ void func_ov005_021654d0(struct ItemObject *a0, s32 *a1, s32 a2) {
     struct Unkov005_021650cc *v1;
 
     func_020a7924(a0, (s16) a2);
-    a0->mEnterStateCallback = (s32(*)()) func_ov005_02165080;
-    a0->mUpdateStateCallback = (s32(*)()) func_ov005_02164c20;
-    a0->mPlaceCallback = (s32(*)()) func_ov005_02164b18;
-    a0->mRemoveCallback = (s32(*)()) func_ov005_02165430;
+    a0->mEnterStateCallback = func_ov005_02165080;
+    a0->mUpdateStateCallback = func_ov005_02164c20;
+    a0->mPlaceCallback = func_ov005_02164b18;
+    a0->mRemoveCallback = func_ov005_02165430;
     a0->mWork = func_020038a8(a1, 0x1c);
     v1 = (struct Unkov005_021650cc *) a0->mWork;
     v1->mUnk_00 = -1;

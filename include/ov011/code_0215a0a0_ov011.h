@@ -5,6 +5,7 @@
 #include "main/code_020208f4.h"
 #include "code_02006fd8.h"
 
+struct NNSG3dRS;
 struct Unk0207d42cB;
 struct DogSoundEmitter;
 struct Unk020cf098;
@@ -58,5 +59,5 @@ void *func_ov011_0215a8cc(struct Unk0207d42cB **a0);
 struct Unk020c9f94 *func_ov011_0215aa9c(struct Unk0207d42cB **a0, s32 a1);
 struct Unkov011_0215b3c4B *func_ov011_0215ab48(struct Unk0207d42cB **a0);
 void func_ov011_0215ac2c(struct Unk020c7c48W *a0, s32 a1);
-void func_ov011_0215ad64(s32 a0, MtxFx43 *a1);
-void func_ov011_0215ad74(s32 a0, MtxFx43 *a1);
+void func_ov011_0215ad64(struct NNSG3dRS *a0, MtxFx43 *a1);
+void func_ov011_0215ad74(struct NNSG3dRS *a0, MtxFx43 *a1);

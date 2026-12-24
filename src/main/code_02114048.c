@@ -68,9 +68,8 @@ void func_02114048(struct ItemObject *a0) {
             return;
         case 3:
             func_020b26f0(a0, 0x50, 0x50, 0x70, 0x1ec, 0x800, 4);
-            func_020aff08(a0, a0->mRadius, 0, 0, func_020b1d6c(a0->mStatus.mActiveFrames, a0->mRadius),
-                          (s32(*)()) func_021143d8, (s32(*)()) func_02114374, 0, (s32(*)()) func_02114360,
-                          (s32(*)()) func_02114354);
+            func_020aff08(a0, a0->mRadius, 0, 0, func_020b1d6c(a0->mStatus.mActiveFrames, a0->mRadius), func_021143d8,
+                          func_02114374, 0, (s32(*)()) func_02114360, func_02114354);
             return;
         case 1:
             func_02114208(a0);
@@ -78,7 +77,7 @@ void func_02114048(struct ItemObject *a0) {
         case 4:
             v2 = &b24;
             *v2 = data_0214a200.mUnk_00;
-            func_020b23f4(a0, (s32(*)()) func_02114198, v2);
+            func_020b23f4(a0, func_02114198, v2);
             return;
         case 5:
             func_020b2360(a0, 0x1000);

@@ -32,7 +32,7 @@ void func_0210eb1c(struct ItemObject *a0);
 void func_0210ebdc(struct Unk02081174 *a0);
 void func_0210ec74(struct Unk02081174 *a0);
 void func_0210ed0c(struct ItemObject *a0);
-void func_0210edfc(struct ItemObject *a0, s32 a1, s32 a2);
+void func_0210edfc(struct ItemObject *a0);
 void func_0210ee70(struct ItemObject *a0, struct Unk0207d42cB **a1);
 void func_0210ef0c(void);
 void func_0210ef28(struct Unk02159e0c *a0);

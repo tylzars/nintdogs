@@ -17,7 +17,6 @@
 struct Unk020fbde0;
 struct RectTable;
 struct CellState;
-struct Unk02116be0;
 struct ItemObject;
 struct Unkov006_02162ef8C;
 struct Unk021317ac;

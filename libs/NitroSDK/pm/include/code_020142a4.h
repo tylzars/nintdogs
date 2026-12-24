@@ -6,12 +6,12 @@ struct DogObject;
 struct Unk02139a24;
 
 struct Unk02139a24 {
-    /* 00 */ s32 (*mUnk_00)();
-    /* 04 */ s32 (*mUnk_04)();
-    /* 08 */ s32 (*mUnk_08)();
-    /* 0c */ s32 (*mUnk_0c)();
-    /* 10 */ s32 (*mUnk_10)();
-    /* 14 */ s32 (*mUnk_14)();
+    /* 00 */ void (*mUnk_00)();
+    /* 04 */ s32 (*mUnk_04)(void *);
+    /* 08 */ void (*mUnk_08)();
+    /* 0c */ void (*mUnk_0c)();
+    /* 10 */ void (*mUnk_10)();
+    /* 14 */ void (*mUnk_14)();
 };
 
 void func_02014f54(struct DogObject *a0, s32 a1);
@@ -266,13 +266,13 @@ void func_0201cd0c(struct DogObject *a0);
 void func_0201cdd4(struct DogObject *a0);
 void func_0201cea4(struct DogObject *a0);
 void func_0201cf28(struct DogObject *a0);
-void func_0201cfb0(void *a0);
-void func_0201d030(void *a0);
-void func_0201d0b0(void *a0);
-void func_0201d0ec(void *a0);
-void func_0201d128(void *a0);
-void func_0201d164(void *a0);
-void func_0201d1a0(void *a0);
+void func_0201cfb0(struct DogObject *a0);
+void func_0201d030(struct DogObject *a0);
+void func_0201d0b0(struct DogObject *a0);
+void func_0201d0ec(struct DogObject *a0);
+void func_0201d128(struct DogObject *a0);
+void func_0201d164(struct DogObject *a0);
+void func_0201d1a0(struct DogObject *a0);
 void func_0201d1dc(void);
 void func_0201d1e0(struct DogObject *a0);
 void func_0201d370(struct DogObject *a0);
@@ -281,7 +281,7 @@ void func_0201d424(struct DogObject *a0);
 void func_0201d474(struct DogObject *a0);
 void func_0201d4c4(struct DogObject *a0);
 void func_0201d528(struct DogObject *a0);
-void func_0201d580(void *a0);
+void func_0201d580(struct DogObject *a0);
 void func_0201d630(struct DogObject *a0);
 
 #include "sound_archive_open_and_lookup.h"
@@ -325,8 +325,8 @@ struct ItemManager {
     /* 28 */ struct Unk02159e0c *mUnk_28;
     /* 2c */ s16 mUnk_2c;
     /* 2e */ u8 pad_2e[0x2];
-    /* 30 */ s32 (*mUnk_30)();
-    /* 34 */ s32 (*mUnk_34)();
+    /* 30 */ void (*mUnk_30)(struct Unk02159e0c *);
+    /* 34 */ void (*mUnk_34)(struct Unk02159e0c *);
 };
 
 struct Unk02159e0c {
@@ -334,7 +334,7 @@ struct Unk02159e0c {
     /* 002 */ u16 mUnk_02;
     /* 004 */ struct Unk020c9f38 mUnk_04;
     /* 028 */ void *mUnk_28;
-    /* 02c */ s32 (*mUnk_2c)();
+    /* 02c */ void (*mUnk_2c)();
     /* 030 */ u8 pad_30[0x2];
     /* 032 */ s16 mUnk_32;
     /* 034 */ s16 mUnk_34;
@@ -393,7 +393,7 @@ void func_0201e320(struct DogObject *a0);
 
 void func_0201e354(struct DogObject *a0);
 void func_0201e38c(struct DogObject *a0);
-void func_0201e3c4(void *a0);
+void func_0201e3c4(struct DogObject *a0);
 void func_0201e570(struct DogObject *a0);
 void func_0201e67c(struct DogObject *a0);
 void func_0201e6d8(struct DogObject *a0);

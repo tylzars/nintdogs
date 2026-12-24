@@ -7,7 +7,7 @@
 #include "itcm/code_01ffab98.h"
 #include "main/code_020dbb00.h"
 
-u16 *func_020df894(s32 a0) {
+u16 *func_020df894(s32 a0, s32 a1) {
     u16 *v1;
 
     v1 = 0;

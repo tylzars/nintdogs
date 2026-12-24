@@ -62,29 +62,29 @@ void func_ov003_02184d6c(struct DogObject *a0, s32 a1) {
     func_0203e5e8(a0, 0xef);
 }
 
-void func_ov003_02184c74(s32 a0, s32 a1, s32 a2) {
+void func_ov003_02184c74(struct DogObject *a0, s32 a1, s32 a2) {
     s32 v1;
     s32 v2;
     s32 v3;
     Vec3 b0;
     Vec3 b12;
 
-    if (func_ov003_02185208((struct DogObject *) a0, a1, a2) != 0) {
+    if (func_ov003_02185208(a0, a1, a2) != 0) {
         v1 = NNS_G3dGlb.mCameraMtx.mRows[1].x;
         v2 = NNS_G3dGlb.mCameraMtx.mRows[2].x;
         b0.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
         b0.y = v1;
         b0.z = v2;
-        VEC_Subtract((Vec3 *) (a0 + 0x33c), (Vec3 *) ((s16) a2 * 0xc + (a0 + 0x30c)), &b12);
+        VEC_Subtract(&a0->mUnk_33c, &a0->mUnk_30c[(s16) a2], &b12);
         v3 = a2 != 0 ? func_02009ea8(&b0, &b12) == 0 : func_02009ea8(&b0, &b12);
         if (v3 != 0) {
-            func_0203e5ac((struct DogObject *) a0, 0, (s16) (0x83 - a2));
+            func_0203e5ac(a0, 0, (s16) (0x83 - a2));
             return;
         }
-        func_0203e5ac((struct DogObject *) a0, 0, (s16) (0x7f - a2));
+        func_0203e5ac(a0, 0, (s16) (0x7f - a2));
         return;
     }
-    func_0203e5e8((struct DogObject *) a0, (s16) (a1 + 0xec));
+    func_0203e5e8(a0, (s16) (a1 + 0xec));
 }
 
 void func_ov003_02184c30(struct DogObject *a0, s32 a1, s32 a2) {
@@ -120,7 +120,7 @@ void func_ov003_02184b94(struct DogObject *a0) {
     func_ov003_021851a8(a0, 4, 0);
 }
 
-void func_ov003_02184b80(s32 a0) {
+void func_ov003_02184b80(struct DogObject *a0) {
     func_ov003_02184c74(a0, 5, 0);
 }
 
@@ -128,7 +128,7 @@ void func_ov003_02184b48(struct DogObject *a0) {
     if (a0->mStateFrames > 0x1e) {
         func_02023644(a0, 0xe, 1);
     }
-    func_ov003_02184c74((s32) a0, 6, 0);
+    func_ov003_02184c74(a0, 6, 0);
 }
 
 void func_ov003_02184b10(struct DogObject *a0) {
@@ -175,10 +175,10 @@ void func_ov003_02184a04(struct DogObject *a0) {
     if (a0->mStateFrames > 0x1e) {
         func_02023644(a0, 0xd, 1);
     }
-    func_ov003_02184c74((s32) a0, 5, 1);
+    func_ov003_02184c74(a0, 5, 1);
 }
 
-void func_ov003_021849f0(s32 a0) {
+void func_ov003_021849f0(struct DogObject *a0) {
     func_ov003_02184c74(a0, 6, 1);
 }
 
@@ -212,21 +212,21 @@ void func_ov003_0218490c(struct DogObject *a0) {
     func_ov003_0218012c(a0);
 }
 
-void func_ov003_021848e8(struct DogObject *a0, s32 a1, s32 a2, s32 a3) {
+void func_ov003_021848e8(struct DogObject *a0) {
     s32 v1;
 
     v1 = a0->mStateFrames > 0x28;
     func_ov003_0218758c(a0, 3, 0x1f, v1);
 }
 
-void func_ov003_021848c4(struct DogObject *a0, s32 a1, s32 a2, s32 a3) {
+void func_ov003_021848c4(struct DogObject *a0) {
     s32 v1;
 
     v1 = a0->mStateFrames > 0x28;
     func_ov003_0218758c(a0, 4, 0x1f, v1);
 }
 
-void func_ov003_021848a0(struct DogObject *a0, s32 a1, s32 a2, s32 a3) {
+void func_ov003_021848a0(struct DogObject *a0) {
     s32 v1;
 
     v1 = a0->mStateFrames > 0x28;
@@ -273,14 +273,14 @@ void func_ov003_02184778(struct DogObject *a0) {
     func_ov003_0218012c(a0);
 }
 
-void func_ov003_02184754(struct DogObject *a0, s32 a1, s32 a2, s32 a3) {
+void func_ov003_02184754(struct DogObject *a0) {
     s32 v1;
 
     v1 = a0->mStateFrames > 0x28;
     func_ov003_0218758c(a0, 3, 0x1f, v1);
 }
 
-void func_ov003_02184730(struct DogObject *a0, s32 a1, s32 a2, s32 a3) {
+void func_ov003_02184730(struct DogObject *a0) {
     s32 v1;
 
     v1 = a0->mStateFrames > 0x28;
@@ -295,7 +295,7 @@ void func_ov003_021846f4(struct DogObject *a0) {
     func_ov003_0218758c(a0, 5, 0x57, v1);
 }
 
-void func_ov003_021846d0(struct DogObject *a0, s32 a1, s32 a2, s32 a3) {
+void func_ov003_021846d0(struct DogObject *a0) {
     s32 v1;
 
     v1 = a0->mStateFrames > 0x28;

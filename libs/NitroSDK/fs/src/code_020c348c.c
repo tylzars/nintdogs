@@ -89,8 +89,8 @@ void func_020c39f8(struct ItemObject *a0) {
     a0->mMotion.mRotation.mRows[2].y = b48.y;
     a0->mMotion.mRotation.mRows[2].z = b48.z;
     func_020aff08(a0, a0->mRadius, &a0->mHalfExtents, &a0->mFaceWeights,
-                  func_020b1d6c(a0->mStatus.mActiveFrames, a0->mRadius), (s32(*)()) func_020c3f04, 0,
-                  (s32(*)()) func_020c3b7c, (s32(*)()) func_020c3b60, (s32(*)()) func_020c3b54);
+                  func_020b1d6c(a0->mStatus.mActiveFrames, a0->mRadius), func_020c3f04, 0, func_020c3b7c,
+                  (s32(*)()) func_020c3b60, func_020c3b54);
 }
 
 void func_020c38e4(struct ItemObject *a0) {
@@ -114,8 +114,8 @@ void func_020c38e4(struct ItemObject *a0) {
             v3 = v2->mUnk_00;
             func_020b26f0(a0, v3->mUnk_48, v3->mUnk_4c, v3->mUnk_50, v3->mUnk_54, v3->mUnk_58, 4);
             func_020aff08(a0, a0->mRadius, &a0->mHalfExtents, &a0->mFaceWeights,
-                          func_020b1d6c(a0->mStatus.mActiveFrames, a0->mRadius), (s32(*)()) func_020c3f04, 0,
-                          (s32(*)()) func_020c3b7c, (s32(*)()) func_020c3b60, (s32(*)()) func_020c3b54);
+                          func_020b1d6c(a0->mStatus.mActiveFrames, a0->mRadius), func_020c3f04, 0, func_020c3b7c,
+                          (s32(*)()) func_020c3b60, func_020c3b54);
             v4 = data_02159e94;
             v5 = v4->mUnk_98;
             v6 = v4->mUnk_94;

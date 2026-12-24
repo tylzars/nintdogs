@@ -237,6 +237,6 @@ struct Unk020dc008 *func_020e91bc(struct Unk0207d42cB **a0);
 void func_020e9204(struct Unk020e9204 *a0);
 void func_020e93d8(void);
 void func_020e93dc(struct Unk0203b934_108 *a0);
-u16 *func_020e9510(s32 a0);
+u16 *func_020e9510(s32 a0, s32 a1);
 void func_020e9558(struct Unk0203b934_108 *a0);
 void func_020e95bc(struct Unk0203b934_108 *a0);

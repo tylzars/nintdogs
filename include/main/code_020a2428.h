@@ -20,7 +20,7 @@ struct Unk020a2428B {
 };
 
 struct Unk020a3cacZ {
-    /* 0 */ s32 pad_00[4];
+    /* 0 */ u16 mUnk_00[8];
 };
 
 struct Unk020a2428 {

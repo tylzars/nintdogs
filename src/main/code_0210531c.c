@@ -56,30 +56,30 @@
 struct SceneHandlers data_02146dec = {0,
                                       't@@@',
                                       'Figh',
-                                      (s32(*)()) func_021053a0,
-                                      (s32(*)()) func_0210539c,
-                                      (s32(*)()) func_02105398,
-                                      (s32(*)()) func_02105394,
-                                      (s32(*)()) func_02105390,
+                                      func_021053a0,
+                                      func_0210539c,
+                                      func_02105398,
+                                      func_02105394,
+                                      func_02105390,
                                       (s32(*)()) func_0210538c,
-                                      (s32(*)()) func_02105388,
-                                      (s32(*)()) func_02105350,
-                                      (s32(*)()) func_0210534c,
-                                      (s32(*)()) func_0210531c};
+                                      func_02105388,
+                                      func_02105350,
+                                      func_0210534c,
+                                      func_0210531c};
 
 struct SceneHandlers data_02146e20 = {0,
                                       'ap@@',
                                       'AgiM',
-                                      (s32(*)()) func_021054c4,
-                                      (s32(*)()) func_021054b8,
-                                      (s32(*)()) func_021054b4,
-                                      (s32(*)()) func_021054b0,
-                                      (s32(*)()) func_021054a4,
+                                      func_021054c4,
+                                      func_021054b8,
+                                      func_021054b4,
+                                      func_021054b0,
+                                      func_021054a4,
                                       (s32(*)()) func_021054a0,
-                                      (s32(*)()) func_02105438,
-                                      (s32(*)()) func_0210540c,
-                                      (s32(*)()) func_021053e0,
-                                      (s32(*)()) func_021053ac};
+                                      func_02105438,
+                                      func_0210540c,
+                                      func_021053e0,
+                                      func_021053ac};
 
 s32 func_02105560(void) {
     return data_02159eb4->mHomeChoice;

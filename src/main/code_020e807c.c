@@ -59,11 +59,11 @@
 #include "main/code_020ff908.h"
 
 #pragma explicit_zero_data on
-u8 data_021445e0[] = "";
+u16 data_021445e0[2] = L"";
 
 #pragma explicit_zero_data reset
 
-u16 *func_020e8a10(s32 a0) {
+u16 *func_020e8a10(s32 a0, s32 a1) {
     u16 *v1;
     void *v2;
     struct Console *v3;
@@ -95,7 +95,7 @@ void func_020e88d4(struct Unk0203b934_108 *a0) {
             if (func_020dec84(a0) == 0) {
                 return;
             }
-            func_020d2c64(9, 0x2711, 0, (s32(*)()) func_020e8a10, 0);
+            func_020d2c64(9, 0x2711, 0, func_020e8a10, 0);
             return;
         case 1:
             v2 = data_02159e64;
@@ -166,7 +166,7 @@ void func_020e86b4(struct Unk0203b934_108 *a0) {
                             func_020d2c38();
                             return;
                         case 2:
-                            func_020d2c64(9, 0x2713, 0, (s32(*)()) func_020e8a10, 0);
+                            func_020d2c64(9, 0x2713, 0, func_020e8a10, 0);
                             a0->mUnk_2a = 1;
                             return;
                     }
@@ -257,8 +257,8 @@ struct Unk020dc008 *func_020e859c(struct Unk0207d42cB **a0, void *a1) {
     v1 = func_020038a8(a0, 0x20);
     func_020dc008(v1);
     v1->mUnk_00 = 0xd;
-    v1->mUnk_10 = (s32(*)()) func_020e85f4;
-    v1->mUnk_14 = (s32(*)()) func_020e86b0;
+    v1->mUnk_10 = func_020e85f4;
+    v1->mUnk_14 = func_020e86b0;
     v1->mUnk_02 = 0;
     v1->mUnk_1c = a1;
     return v1;
@@ -292,8 +292,8 @@ struct Unk020dc008 *func_020e8504(struct Unk0207d42cB **a0) {
     v1 = func_020038a8(a0, 0x20);
     func_020dc008(v1);
     v1->mUnk_00 = 0xc;
-    v1->mUnk_14 = (s32(*)()) func_020e8598;
-    v1->mUnk_10 = (s32(*)()) func_020e8544;
+    v1->mUnk_14 = func_020e8598;
+    v1->mUnk_10 = func_020e8544;
     return v1;
 }
 
@@ -386,7 +386,7 @@ void func_020e8324(struct Unk0203b934_108 *a0) {
     }
 }
 
-void *func_020e8318(void) {
+u16 *func_020e8318(s32 a0, s32 a1) {
     return data_021445e0;
 }
 
@@ -415,7 +415,7 @@ void func_020e81fc(struct Unk0203b934_108 *a0) {
                         v5 = 1;
                     }
                     if (v5 != 0) {
-                        func_020d2c64(2, 0xc3a, 0, (s32(*)()) func_020e8318, 0);
+                        func_020d2c64(2, 0xc3a, 0, func_020e8318, 0);
                         func_020fe9f4();
                     } else {
                         func_020ce7e8(func_020fc670());

@@ -61,9 +61,9 @@ void func_ov005_02164024(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     struct Unkov005_02164024B *v1;
 
     func_020a7924(a0, 0x6e);
-    a0->mEnterStateCallback = (s32(*)()) func_ov005_02163e70;
-    a0->mUpdateStateCallback = (s32(*)()) func_ov005_02163980;
-    a0->mRemoveCallback = (s32(*)()) func_ov005_02163fc4;
+    a0->mEnterStateCallback = func_ov005_02163e70;
+    a0->mUpdateStateCallback = func_ov005_02163980;
+    a0->mRemoveCallback = func_ov005_02163fc4;
     a0->mWork = func_020038a8((s32 *) a1, 0xc);
     v1 = (struct Unkov005_02164024B *) a0->mWork;
     v1->mUnk_00 = -1;

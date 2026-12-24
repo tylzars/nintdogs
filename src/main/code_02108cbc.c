@@ -42,9 +42,8 @@
 #include "main/code_02107b64.h"
 #include "screen_data_unpack.h"
 
-struct Unk02144f7cB data_02147300 = {(s32(*)()) func_02108d4c, (s32(*)()) func_02108d48, (s32(*)()) func_02108d3c,
-                                     (s32(*)()) func_02108cf4, (s32(*)()) func_02108cf0, (s32(*)()) func_02108cd8,
-                                     (s32(*)()) func_02108cd4, (s32(*)()) func_02108cbc};
+struct Unk02144f7cB data_02147300 = {func_02108d4c, func_02108d48, func_02108d3c, func_02108cf4,
+                                     func_02108cf0, func_02108cd8, func_02108cd4, func_02108cbc};
 
 void func_02108d4c(struct Unk02108d4c *a0) {
     NNSG2dBinaryFileHeader *v1;

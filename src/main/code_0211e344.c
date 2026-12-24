@@ -294,16 +294,16 @@ void func_0211f270(struct Unk0211fa88 *a0) {
 struct SceneHandlers data_0214b6a8 = {0,
                                       'nfo@',
                                       'OpPI',
-                                      (s32(*)()) func_0211f270,
-                                      (s32(*)()) func_0211f26c,
-                                      (s32(*)()) func_0211f268,
-                                      (s32(*)()) func_0211e344,
-                                      (s32(*)()) func_0211e1ac,
+                                      func_0211f270,
+                                      func_0211f26c,
+                                      func_0211f268,
+                                      func_0211e344,
+                                      func_0211e1ac,
                                       (s32(*)()) func_0211e1a8,
-                                      (s32(*)()) func_0211e1a4,
-                                      (s32(*)()) func_0211e178,
-                                      (s32(*)()) func_0211e174,
-                                      (s32(*)()) func_0211e158};
+                                      func_0211e1a4,
+                                      func_0211e178,
+                                      func_0211e174,
+                                      func_0211e158};
 
 void func_0211f26c(void) {}
 

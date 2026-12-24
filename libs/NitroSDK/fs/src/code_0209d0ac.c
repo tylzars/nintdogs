@@ -74,16 +74,16 @@ static char data_0213db54[] = "/ht_shop_bg_03.NCGR";
 struct SceneHandlers data_0213dd8c = {0,
                                       '----',
                                       'Shop',
-                                      (s32(*)()) func_0209e17c,
-                                      (s32(*)()) func_0209e178,
-                                      (s32(*)()) func_0209e134,
-                                      (s32(*)()) func_0209dc90,
-                                      (s32(*)()) func_0209dc18,
+                                      func_0209e17c,
+                                      func_0209e178,
+                                      func_0209e134,
+                                      func_0209dc90,
+                                      func_0209dc18,
                                       (s32(*)()) func_0209dc14,
-                                      (s32(*)()) func_0209db9c,
-                                      (s32(*)()) func_0209da90,
-                                      (s32(*)()) func_0209da34,
-                                      (s32(*)()) func_0209d90c};
+                                      func_0209db9c,
+                                      func_0209da90,
+                                      func_0209da34,
+                                      func_0209d90c};
 const struct Unk0209e17cC data_0212bf00 = {data_0213dd74, data_0213dc6c, data_0213dc84};
 static char data_0213dd14[] = "/ht_shopUp_bg_03.NCLR";
 const struct Unk0209e17cC data_0212bf0c = {data_0213dcb4, data_0213dccc, data_0213dcfc};
@@ -310,7 +310,8 @@ void func_0209e17c(struct Unk0209dc90W *a0) {
 
         v31 = &b56;
         *v31 = data_0213db0c;
-        func_0209ff1c(&a0->mUnk_00, (s32(*)())(func_0209ea14), v31, b40, 8, 5, 0x30, a0->mUnk_928, v2->mUnk_0c);
+        func_0209ff1c(&a0->mUnk_00, (void (*)(s32, s32)) func_0209ea14, v31, b40, 8, 5, 0x30, a0->mUnk_928,
+                      v2->mUnk_0c);
     }
     v32 = v2->mUnk_00;
     if (v32 == 1) {

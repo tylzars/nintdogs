@@ -938,7 +938,7 @@ struct Unk020d9938C {
 struct Unk020ca148 {
     /* 0 */ struct Unk020c95fcV *mUnk_00;
     /* 4 */ struct Unk020c95fcV *mUnk_04;
-    /* 8 */ s32 (*mUnk_08)();
+    /* 8 */ void (*mUnk_08)(struct NNSG3dRS *, MtxFx43 *);
 };
 
 struct Unk0210efa4B {
@@ -980,14 +980,14 @@ struct ItemObject {
     /* 1e0 */ s32 mUnk_1e0;
     /* 1e4 */ s32 pad_1e4[2];
     /* 1ec */ s32 mArcName;
-    /* 1f0 */ s32 (*mRemoveCallback)();
-    /* 1f4 */ s32 (*mEnterStateCallback)();
-    /* 1f8 */ s32 (*mUpdateStateCallback)();
-    /* 1fc */ s32 (*mPlaceCallback)();
-    /* 200 */ s32 (*mMoveLevelCallback)();
-    /* 204 */ s32 (*mSoundCallback)();
-    /* 208 */ s32 (*mDisplayCallback)();
-    /* 20c */ s32 (*mPreDrawCallback)();
+    /* 1f0 */ void (*mRemoveCallback)(struct ItemObject *);
+    /* 1f4 */ void (*mEnterStateCallback)(struct ItemObject *);
+    /* 1f8 */ void (*mUpdateStateCallback)(struct ItemObject *);
+    /* 1fc */ void (*mPlaceCallback)(struct ItemObject *);
+    /* 200 */ void (*mMoveLevelCallback)(struct ItemObject *);
+    /* 204 */ void (*mSoundCallback)(struct ItemObject *);
+    /* 208 */ void (*mDisplayCallback)(struct ItemObject *);
+    /* 20c */ void (*mPreDrawCallback)(struct ItemObject *);
     /* 210 */ s32 (*mUnk_210)();
     /* 214 */ void *mWork;
 };
@@ -1213,8 +1213,6 @@ struct Unk020aba98B {
     /* 00 */ u8 pad_00[0x10];
     /* 10 */ s32 mUnk_10;
 };
-
-struct Unk02081174;
 struct ParticleList;
 struct Unk02111fc4;
 struct Unk021444acB;

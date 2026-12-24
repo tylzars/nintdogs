@@ -8,7 +8,7 @@
 
 extern struct SceneHandlers data_02144c2c;
 
-void func_020f1300(s32 a0, s32 a1);
+u16 *func_020f1300(s32 a0, s32 a1);
 void func_020f1294(void);
 void func_020f1290(void);
 void func_020f128c(void);

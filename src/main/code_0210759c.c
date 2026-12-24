@@ -59,16 +59,16 @@ u16 data_02146ff4[6] = {0x29, 0x2a, 0x2b, 0x2c, 0x2d, 0xffff};
 struct SceneHandlers data_02147000 = {0,
                                       'Clck',
                                       'Home',
-                                      (s32(*)()) func_021076a4,
-                                      (s32(*)()) func_0210759c,
-                                      (s32(*)()) func_02107558,
-                                      (s32(*)()) func_02107554,
-                                      (s32(*)()) func_02107550,
+                                      func_021076a4,
+                                      func_0210759c,
+                                      func_02107558,
+                                      func_02107554,
+                                      func_02107550,
                                       (s32(*)()) func_0210754c,
-                                      (s32(*)()) func_02107540,
-                                      (s32(*)()) func_02107500,
-                                      (s32(*)()) func_021074f4,
-                                      (s32(*)()) func_021074c4};
+                                      func_02107540,
+                                      func_02107500,
+                                      func_021074f4,
+                                      func_021074c4};
 
 void func_021076a4(struct Unk021076a4 *a0) {
     struct Unk021076a4 *v1;

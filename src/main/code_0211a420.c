@@ -86,7 +86,7 @@ struct ItemView3d *func_0211ac68(struct Unk0207d42cB **a0, struct Unk02159e2c *a
 
     data_0215a07c = func_020038a8(a0, 0x28);
     data_0215a07c->mLoader = func_020c8b58(a0);
-    data_0215a07c->mLoader->mUnk_2c = (s32(*)()) func_0211a4d0;
+    data_0215a07c->mLoader->mUnk_2c = func_0211a4d0;
     data_0215a07c->mModel = 0;
     data_0215a07c->mVisible = 1;
     data_0215a07c->mModelId = 0xffff;

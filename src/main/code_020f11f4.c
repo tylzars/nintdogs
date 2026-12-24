@@ -64,19 +64,19 @@
 struct SceneHandlers data_02144c2c = {0,
                                       '----',
                                       'Info',
-                                      (s32(*)()) func_020f1294,
-                                      (s32(*)()) func_020f1290,
-                                      (s32(*)()) func_020f128c,
-                                      (s32(*)()) func_020f1214,
-                                      (s32(*)()) func_020f1210,
+                                      func_020f1294,
+                                      func_020f1290,
+                                      func_020f128c,
+                                      func_020f1214,
+                                      func_020f1210,
                                       (s32(*)()) func_020f120c,
-                                      (s32(*)()) func_020f1208,
-                                      (s32(*)()) func_020f11fc,
-                                      (s32(*)()) func_020f11f8,
-                                      (s32(*)()) func_020f11f4};
+                                      func_020f1208,
+                                      func_020f11fc,
+                                      func_020f11f8,
+                                      func_020f11f4};
 
-void func_020f1300(s32 a0, s32 a1) {
-    func_020f6d34(a0, a1);
+u16 *func_020f1300(s32 a0, s32 a1) {
+    return func_020f6d34(a0, a1);
 }
 
 void func_020f1294(void) {

@@ -127,7 +127,7 @@ void func_020a4fbc(struct Unk020a4f9c *a0) {
         b24[0] = v14;
         b24[1] = v15;
         b24[2] = v16;
-        func_0209ff1c(&a0->mUnk_00, (s32(*)()) func_020a5334, &b32, b24, 3, 6, 0x28, a0->mUnk_68, *v1);
+        func_0209ff1c(&a0->mUnk_00, func_020a5334, &b32, b24, 3, 6, 0x28, a0->mUnk_68, *v1);
     }
     v7 = 0;
     a0->mUnk_74 = -0x80;
@@ -390,21 +390,19 @@ void func_020a4964(struct Unk020a4f9c *a0) {
     }
 }
 
-struct SceneHandlers data_0213e610 = {
-    0,
-    'List',
-    'Frnd',
-    (s32(*)()) func_020a4fbc,
-    (s32(*)()) func_020a4fb8,
-    (s32(*)()) func_020a4f9c,
-    (s32(*)()) func_020a4964,
-    (s32(*)()) func_020a47d0,
-    (s32(*)()) func_020a47cc,
-    (s32(*)()) func_020a47c8,
-    (s32(*)()) func_020a47bc,
-    (s32(*)()) func_020a47b8,
-    (s32(*)()) func_020a479c,
-};
+struct SceneHandlers data_0213e610 = {0,
+                                      'List',
+                                      'Frnd',
+                                      func_020a4fbc,
+                                      func_020a4fb8,
+                                      func_020a4f9c,
+                                      func_020a4964,
+                                      func_020a47d0,
+                                      (s32(*)()) func_020a47cc,
+                                      func_020a47c8,
+                                      func_020a47bc,
+                                      func_020a47b8,
+                                      func_020a479c};
 
 static inline void func_020a47d0_inline(vu16 *a0, s32 a1, BOOL a2) {
     u32 v1;

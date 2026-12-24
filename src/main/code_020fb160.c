@@ -45,9 +45,8 @@
 #include "main/code_02108e70.h"
 #include "main/code_02109614.h"
 
-struct Unk02144f7cB data_02144fb4 = {(s32(*)()) func_020fb42c, (s32(*)()) func_020fb428, (s32(*)()) func_020fb424,
-                                     (s32(*)()) func_020fb220, (s32(*)()) func_020fb21c, (s32(*)()) func_020fb204,
-                                     (s32(*)()) func_020fb200, (s32(*)()) func_020fb160};
+struct Unk02144f7cB data_02144fb4 = {func_020fb42c, func_020fb428, func_020fb424, func_020fb220,
+                                     func_020fb21c, func_020fb204, func_020fb200, func_020fb160};
 
 void func_020fb42c(struct Unk020fb42c *a0) {
     NNSG2dBinaryFileHeader *v1;

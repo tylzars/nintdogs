@@ -20,7 +20,7 @@ struct Unk020f240cY {
 };
 
 void func_020f18dc(s32 a0, struct Unk02085ce8 *a1, s32 a2, s32 a3, struct Unk020cb9f8 *a4, s32 a5, u16 *a6,
-                   void (*a7)());
+                   u16 *(*a7)(s32, s32));
 void func_020f1a44(s32 a0, struct Unk02085ce8 *a1, s32 a2, s32 a3, void *a4, s32 a5);
 void func_020f1ba4(s32 a0, struct Unk02085ce8 *a1, s32 a2, s32 a3, void *a4);
 void func_020f1d00(s32 a0, s32 a1);

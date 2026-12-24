@@ -5,4 +5,4 @@
 #include "code_0209b8b4.h"
 #include "screen_data_unpack.h"
 
-void *func_020ed0ac(s32 a0);
+u16 *func_020ed0ac(s32 a0, s32 a1);

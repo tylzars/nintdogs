@@ -222,26 +222,26 @@ void func_020ae4c0(struct ItemObject *a0) {
     }
 }
 
-void func_020ae464(struct Unk020ae464 *a0) {
-    struct Unk020ae464B *v1;
-    struct Unk020ae464B *v2;
+void func_020ae464(struct ItemObject *a0) {
+    struct ItemObject *v1;
+    struct ItemObject *v2;
 
     if (a0) {
-        a0->mUnk_30 = 0;
-        a0->mUnk_34 = 0;
-        a0->mUnk_38 = 0;
-        MTX_Identity43_((MtxFx43 *) a0->mUnk_3c);
+        a0->mModelObject.mPos.x = 0;
+        a0->mModelObject.mPos.y = 0;
+        a0->mModelObject.mPos.z = 0;
+        MTX_Identity43_(&a0->mModelObject.mModelMtx);
     }
-    v1 = a0->mUnk_18c;
+    v1 = a0->mShadow;
     if (!v1) {
         return;
     }
-    v1->mUnk_20 = v1->mUnk_20 | 1;
-    v2 = a0->mUnk_18c;
-    v2->mUnk_01 = v2->mUnk_01 | 1;
+    v1->mModelObject.mModelFlags = v1->mModelObject.mModelFlags | 1;
+    v2 = a0->mShadow;
+    v2->mModelObject.mNode.mListFlags = v2->mModelObject.mNode.mListFlags | 1;
 }
 
-void func_020ae350(struct Unk020ae350 *a0) {
+void func_020ae350(struct ItemObject *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -251,10 +251,12 @@ void func_020ae350(struct Unk020ae350 *a0) {
     s32 v6;
     s32 v9;
     s32 v10;
+    struct Unk020aef68B *v5;
     struct Unk020ae350Z b0;
 
-    func_02044980(a0->mUnk_9c);
-    b0.mUnk_00 = a0->mUnk_214->mUnk_84[5];
+    func_02044980(a0->mStatus.mUnk_10);
+    v5 = a0->mWork;
+    b0.mUnk_00 = v5->mUnk_84[5];
     v1 = b0.mUnk_00.x;
     if (v1 > 0x2000) {
         v2 = 1;
@@ -285,15 +287,15 @@ void func_020ae350(struct Unk020ae350 *a0) {
             v8 = -v8;
         }
         v9 = v7 + v6;
-        v10 = a0->mUnk_90 == 3;
-        a0->mUnk_a8 = a0->mUnk_a8 + (v8 + v9 << v10 + 6);
+        v10 = a0->mStatus.mState == 3;
+        a0->mStatus.mMoveLevel = a0->mStatus.mMoveLevel + (v8 + v9 << v10 + 6);
     }
-    a0->mUnk_a8 = a0->mUnk_a8 - 0xa000;
-    if (a0->mUnk_a8 > 0x7530000) {
-        a0->mUnk_a8 = 0x7530000;
+    a0->mStatus.mMoveLevel = a0->mStatus.mMoveLevel - 0xa000;
+    if (a0->mStatus.mMoveLevel > 0x7530000) {
+        a0->mStatus.mMoveLevel = 0x7530000;
     }
-    if (a0->mUnk_a8 < 0x3e8000) {
-        a0->mUnk_a8 = 0x3e8000;
+    if (a0->mStatus.mMoveLevel < 0x3e8000) {
+        a0->mStatus.mMoveLevel = 0x3e8000;
     }
 }
 
@@ -460,9 +462,9 @@ void func_020ade6c(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     struct Unk020ad6fcB *v1;
 
     func_020a7924(a0, 0x21);
-    a0->mEnterStateCallback = (s32(*)()) func_020ad4c8;
-    a0->mUpdateStateCallback = (s32(*)()) func_020abcfc;
-    a0->mRemoveCallback = (s32(*)()) func_020ad6f8;
+    a0->mEnterStateCallback = func_020ad4c8;
+    a0->mUpdateStateCallback = func_020abcfc;
+    a0->mRemoveCallback = func_020ad6f8;
     a0->mUnk_210 = func_020abcf0;
     a0->mWork = func_020038a8((s32 *) a1, 0x18);
     v1 = a0->mWork;
@@ -475,9 +477,9 @@ void func_020adde4(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     struct Unk020ad6fcB *v1;
 
     func_020a7924(a0, 0x22);
-    a0->mEnterStateCallback = (s32(*)()) func_020ad4c8;
-    a0->mUpdateStateCallback = (s32(*)()) func_020abcfc;
-    a0->mRemoveCallback = (s32(*)()) func_020ad6f8;
+    a0->mEnterStateCallback = func_020ad4c8;
+    a0->mUpdateStateCallback = func_020abcfc;
+    a0->mRemoveCallback = func_020ad6f8;
     a0->mUnk_210 = func_020abcf0;
     a0->mWork = func_020038a8((s32 *) a1, 0x18);
     v1 = a0->mWork;
@@ -490,9 +492,9 @@ void func_020add5c(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     struct Unk020ad6fcB *v1;
 
     func_020a7924(a0, 0x23);
-    a0->mEnterStateCallback = (s32(*)()) func_020ad4c8;
-    a0->mUpdateStateCallback = (s32(*)()) func_020abcfc;
-    a0->mRemoveCallback = (s32(*)()) func_020ad6f8;
+    a0->mEnterStateCallback = func_020ad4c8;
+    a0->mUpdateStateCallback = func_020abcfc;
+    a0->mRemoveCallback = func_020ad6f8;
     a0->mUnk_210 = func_020abcf0;
     a0->mWork = func_020038a8((s32 *) a1, 0x18);
     v1 = a0->mWork;
@@ -505,9 +507,9 @@ void func_020adcd4(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     struct Unk020ad6fcB *v1;
 
     func_020a7924(a0, 0x24);
-    a0->mEnterStateCallback = (s32(*)()) func_020ad4c8;
-    a0->mUpdateStateCallback = (s32(*)()) func_020abcfc;
-    a0->mRemoveCallback = (s32(*)()) func_020ad6f8;
+    a0->mEnterStateCallback = func_020ad4c8;
+    a0->mUpdateStateCallback = func_020abcfc;
+    a0->mRemoveCallback = func_020ad6f8;
     a0->mUnk_210 = func_020abcf0;
     a0->mWork = func_020038a8((s32 *) a1, 0x18);
     v1 = a0->mWork;
@@ -520,9 +522,9 @@ void func_020adc4c(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     struct Unk020ad6fcB *v1;
 
     func_020a7924(a0, 0x25);
-    a0->mEnterStateCallback = (s32(*)()) func_020ad4c8;
-    a0->mUpdateStateCallback = (s32(*)()) func_020abcfc;
-    a0->mRemoveCallback = (s32(*)()) func_020ad6f8;
+    a0->mEnterStateCallback = func_020ad4c8;
+    a0->mUpdateStateCallback = func_020abcfc;
+    a0->mRemoveCallback = func_020ad6f8;
     a0->mUnk_210 = func_020abcf0;
     a0->mWork = func_020038a8((s32 *) a1, 0x18);
     v1 = a0->mWork;
@@ -535,9 +537,9 @@ void func_020adbc4(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     struct Unk020ad6fcB *v1;
 
     func_020a7924(a0, 0x26);
-    a0->mEnterStateCallback = (s32(*)()) func_020ad4c8;
-    a0->mUpdateStateCallback = (s32(*)()) func_020abcfc;
-    a0->mRemoveCallback = (s32(*)()) func_020ad6f8;
+    a0->mEnterStateCallback = func_020ad4c8;
+    a0->mUpdateStateCallback = func_020abcfc;
+    a0->mRemoveCallback = func_020ad6f8;
     a0->mUnk_210 = func_020abcf0;
     a0->mWork = func_020038a8((s32 *) a1, 0x18);
     v1 = a0->mWork;
@@ -550,9 +552,9 @@ void func_020adb3c(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     struct Unk020ad6fcB *v1;
 
     func_020a7924(a0, 0x27);
-    a0->mEnterStateCallback = (s32(*)()) func_020ad4c8;
-    a0->mUpdateStateCallback = (s32(*)()) func_020abcfc;
-    a0->mRemoveCallback = (s32(*)()) func_020ad6f8;
+    a0->mEnterStateCallback = func_020ad4c8;
+    a0->mUpdateStateCallback = func_020abcfc;
+    a0->mRemoveCallback = func_020ad6f8;
     a0->mUnk_210 = func_020abcf0;
     a0->mWork = func_020038a8((s32 *) a1, 0x18);
     v1 = a0->mWork;
@@ -565,9 +567,9 @@ void func_020adab4(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     struct Unk020ad6fcB *v1;
 
     func_020a7924(a0, 0x28);
-    a0->mEnterStateCallback = (s32(*)()) func_020ad4c8;
-    a0->mUpdateStateCallback = (s32(*)()) func_020abcfc;
-    a0->mRemoveCallback = (s32(*)()) func_020ad6f8;
+    a0->mEnterStateCallback = func_020ad4c8;
+    a0->mUpdateStateCallback = func_020abcfc;
+    a0->mRemoveCallback = func_020ad6f8;
     a0->mUnk_210 = func_020abcf0;
     a0->mWork = func_020038a8((s32 *) a1, 0x18);
     v1 = a0->mWork;
@@ -580,9 +582,9 @@ void func_020ada2c(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     struct Unk020ad6fcB *v1;
 
     func_020a7924(a0, 0x29);
-    a0->mEnterStateCallback = (s32(*)()) func_020ad4c8;
-    a0->mUpdateStateCallback = (s32(*)()) func_020abcfc;
-    a0->mRemoveCallback = (s32(*)()) func_020ad6f8;
+    a0->mEnterStateCallback = func_020ad4c8;
+    a0->mUpdateStateCallback = func_020abcfc;
+    a0->mRemoveCallback = func_020ad6f8;
     a0->mUnk_210 = func_020abcf0;
     a0->mWork = func_020038a8((s32 *) a1, 0x18);
     v1 = a0->mWork;
@@ -595,9 +597,9 @@ void func_020ad9a4(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     struct Unk020ad6fcB *v1;
 
     func_020a7924(a0, 0x2a);
-    a0->mEnterStateCallback = (s32(*)()) func_020ad4c8;
-    a0->mUpdateStateCallback = (s32(*)()) func_020abcfc;
-    a0->mRemoveCallback = (s32(*)()) func_020ad6f8;
+    a0->mEnterStateCallback = func_020ad4c8;
+    a0->mUpdateStateCallback = func_020abcfc;
+    a0->mRemoveCallback = func_020ad6f8;
     a0->mUnk_210 = func_020abcf0;
     a0->mWork = func_020038a8((s32 *) a1, 0x18);
     v1 = a0->mWork;
@@ -610,9 +612,9 @@ void func_020ad91c(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     struct Unk020ad6fcB *v1;
 
     func_020a7924(a0, 0x2b);
-    a0->mEnterStateCallback = (s32(*)()) func_020ad4c8;
-    a0->mUpdateStateCallback = (s32(*)()) func_020abcfc;
-    a0->mRemoveCallback = (s32(*)()) func_020ad6f8;
+    a0->mEnterStateCallback = func_020ad4c8;
+    a0->mUpdateStateCallback = func_020abcfc;
+    a0->mRemoveCallback = func_020ad6f8;
     a0->mUnk_210 = func_020abcf0;
     a0->mWork = func_020038a8((s32 *) a1, 0x18);
     v1 = a0->mWork;
@@ -625,9 +627,9 @@ void func_020ad894(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     struct Unk020ad6fcB *v1;
 
     func_020a7924(a0, 0x2c);
-    a0->mEnterStateCallback = (s32(*)()) func_020ad4c8;
-    a0->mUpdateStateCallback = (s32(*)()) func_020abcfc;
-    a0->mRemoveCallback = (s32(*)()) func_020ad6f8;
+    a0->mEnterStateCallback = func_020ad4c8;
+    a0->mUpdateStateCallback = func_020abcfc;
+    a0->mRemoveCallback = func_020ad6f8;
     a0->mUnk_210 = func_020abcf0;
     a0->mWork = func_020038a8((s32 *) a1, 0x18);
     v1 = a0->mWork;
@@ -640,9 +642,9 @@ void func_020ad80c(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     struct Unk020ad6fcB *v1;
 
     func_020a7924(a0, 0x2d);
-    a0->mEnterStateCallback = (s32(*)()) func_020ad4c8;
-    a0->mUpdateStateCallback = (s32(*)()) func_020abcfc;
-    a0->mRemoveCallback = (s32(*)()) func_020ad6f8;
+    a0->mEnterStateCallback = func_020ad4c8;
+    a0->mUpdateStateCallback = func_020abcfc;
+    a0->mRemoveCallback = func_020ad6f8;
     a0->mUnk_210 = func_020abcf0;
     a0->mWork = func_020038a8((s32 *) a1, 0x18);
     v1 = a0->mWork;
@@ -655,9 +657,9 @@ void func_020ad784(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     struct Unk020ad6fcB *v1;
 
     func_020a7924(a0, 0x2e);
-    a0->mEnterStateCallback = (s32(*)()) func_020ad4c8;
-    a0->mUpdateStateCallback = (s32(*)()) func_020abcfc;
-    a0->mRemoveCallback = (s32(*)()) func_020ad6f8;
+    a0->mEnterStateCallback = func_020ad4c8;
+    a0->mUpdateStateCallback = func_020abcfc;
+    a0->mRemoveCallback = func_020ad6f8;
     a0->mUnk_210 = func_020abcf0;
     a0->mWork = func_020038a8((s32 *) a1, 0x18);
     v1 = a0->mWork;
@@ -670,9 +672,9 @@ void func_020ad6fc(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     struct Unk020ad6fcB *v1;
 
     func_020a7924(a0, 0x2f);
-    a0->mEnterStateCallback = (s32(*)()) func_020ad4c8;
-    a0->mUpdateStateCallback = (s32(*)()) func_020abcfc;
-    a0->mRemoveCallback = (s32(*)()) func_020ad6f8;
+    a0->mEnterStateCallback = func_020ad4c8;
+    a0->mUpdateStateCallback = func_020abcfc;
+    a0->mRemoveCallback = func_020ad6f8;
     a0->mUnk_210 = func_020abcf0;
     a0->mWork = func_020038a8((s32 *) a1, 0x18);
     v1 = a0->mWork;
@@ -681,7 +683,7 @@ void func_020ad6fc(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     func_020ae298(6, a0);
 }
 
-void func_020ad6f8(void) {}
+void func_020ad6f8(struct ItemObject *a0) {}
 
 void func_020ad578(struct ItemObject *a0) {
     Vec3 b0;
@@ -1353,12 +1355,12 @@ s32 func_020ac014(struct ItemObject *a0) {
         v3 = func_01ffdb08(func_020c2b8c(-1));
         if (v3 != 0 && func_02033ee8(v3) != 0) {
             return func_020afc84(a0, a0->mRadius, &a0->mHalfExtents, &a0->mFaceWeights,
-                                 func_020b1d6c(a0->mStatus.mActiveFrames, a0->mRadius), (s32(*)()) func_020ac96c, 0,
-                                 (s32(*)()) func_020ac8bc, (s32(*)()) func_020ac82c, (s32(*)()) func_020ac754);
+                                 func_020b1d6c(a0->mStatus.mActiveFrames, a0->mRadius), func_020ac96c, 0, func_020ac8bc,
+                                 (s32(*)()) func_020ac82c, func_020ac754);
         }
         return func_020aff08(a0, a0->mRadius, &a0->mHalfExtents, &a0->mFaceWeights,
-                             func_020b1d6c(a0->mStatus.mActiveFrames, a0->mRadius), (s32(*)()) func_020ac96c, 0,
-                             (s32(*)()) func_020ac8bc, (s32(*)()) func_020ac82c, (s32(*)()) func_020ac754);
+                             func_020b1d6c(a0->mStatus.mActiveFrames, a0->mRadius), func_020ac96c, 0, func_020ac8bc,
+                             (s32(*)()) func_020ac82c, func_020ac754);
     }
     if (func_020d8594() != 0) {
         func_020ac014_inline7(a0, v1, &v6, &v7);
@@ -1411,13 +1413,13 @@ void func_020abf28(struct ItemObject *a0) {
     v1 = func_01ffdb08(func_020c2b8c(-1));
     if (v1 != 0 && func_02033ee8(v1) != 0) {
         func_020afc84(a0, a0->mRadius, &a0->mHalfExtents, &a0->mFaceWeights,
-                      func_020b1d6c(a0->mStatus.mActiveFrames, a0->mRadius), (s32(*)()) func_020ac96c, 0,
-                      (s32(*)()) func_020ac8bc, (s32(*)()) func_020ac82c, (s32(*)()) func_020ac754);
+                      func_020b1d6c(a0->mStatus.mActiveFrames, a0->mRadius), func_020ac96c, 0, func_020ac8bc,
+                      (s32(*)()) func_020ac82c, func_020ac754);
         return;
     }
     func_020aff08(a0, a0->mRadius, &a0->mHalfExtents, &a0->mFaceWeights,
-                  func_020b1d6c(a0->mStatus.mActiveFrames, a0->mRadius), (s32(*)()) func_020ac96c, 0,
-                  (s32(*)()) func_020ac8bc, (s32(*)()) func_020ac82c, (s32(*)()) func_020ac754);
+                  func_020b1d6c(a0->mStatus.mActiveFrames, a0->mRadius), func_020ac96c, 0, func_020ac8bc,
+                  (s32(*)()) func_020ac82c, func_020ac754);
 }
 
 static inline struct Unk020ac97c *func_020abcfc_inline(struct ItemObject *a0) {
@@ -1452,12 +1454,12 @@ void func_020abcfc(struct ItemObject *a0) {
             v3 = func_01ffdb08(func_020c2b8c(-1));
             if (v3 != 0 && func_02033ee8(v3) != 0) {
                 func_020afc84(a0, a0->mRadius, &a0->mHalfExtents, &a0->mFaceWeights,
-                              func_020b1d6c(a0->mStatus.mActiveFrames, a0->mRadius), (s32(*)()) func_020ac96c, 0,
-                              (s32(*)()) func_020ac8bc, (s32(*)()) func_020ac82c, (s32(*)()) func_020ac754);
+                              func_020b1d6c(a0->mStatus.mActiveFrames, a0->mRadius), func_020ac96c, 0, func_020ac8bc,
+                              (s32(*)()) func_020ac82c, func_020ac754);
             } else {
                 func_020aff08(a0, a0->mRadius, &a0->mHalfExtents, &a0->mFaceWeights,
-                              func_020b1d6c(a0->mStatus.mActiveFrames, a0->mRadius), (s32(*)()) func_020ac96c, 0,
-                              (s32(*)()) func_020ac8bc, (s32(*)()) func_020ac82c, (s32(*)()) func_020ac754);
+                              func_020b1d6c(a0->mStatus.mActiveFrames, a0->mRadius), func_020ac96c, 0, func_020ac8bc,
+                              (s32(*)()) func_020ac82c, func_020ac754);
             }
             if (data_02159e7c->mUnk_00 != 1) {
                 return;
@@ -1477,7 +1479,7 @@ void func_020abcfc(struct ItemObject *a0) {
 
                 *v4 = b25;
             }
-            func_020b23f4(a0, (s32(*)()) func_020abf28, v4);
+            func_020b23f4(a0, func_020abf28, v4);
             return;
         case 5:
             func_020b2360(a0, 0x1000);
@@ -1553,7 +1555,7 @@ void func_020abb70(struct Unk020abb70 *a0) {
 
 void func_020abb48(s32 a0) {
     data_02155600 = a0;
-    func_020a7108((s32(*)()) func_020abbcc, func_020abb70);
+    func_020a7108(func_020abbcc, func_020abb70);
 }
 
 s32 func_020abb3c(struct ItemObject *a0) {
@@ -1593,9 +1595,9 @@ void func_020ab968(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     s32 v8;
 
     func_020a7924(a0, data_02155600);
-    a0->mEnterStateCallback = (s32(*)()) func_020ab7a8;
-    a0->mUpdateStateCallback = (s32(*)()) func_020ab418;
-    a0->mRemoveCallback = (s32(*)()) func_020ab948;
+    a0->mEnterStateCallback = func_020ab7a8;
+    a0->mUpdateStateCallback = func_020ab418;
+    a0->mRemoveCallback = func_020ab948;
     a0->mWork = func_020038a8((s32 *) a1, 0x20);
     v1 = 0;
     v2 = (struct Unk020ab968B *) a0->mWork;
@@ -1719,7 +1721,7 @@ s32 func_020ab664(s32 a0, s32 a1) {
     return MUL_FIXED12_ROUNDED(a0, a1);
 }
 
-void func_020ab454(struct Unk020ab418 *a0) {
+void func_020ab454(struct ItemObject *a0) {
     struct Unk020ab454D *v1;
     s32 v2;
     s16 v3;
@@ -1735,7 +1737,7 @@ void func_020ab454(struct Unk020ab418 *a0) {
     Vec3 b4;
     Vec3 b16;
 
-    v1 = a0->mUnk_214;
+    v1 = a0->mWork;
     v2 = 0;
     v3 = 0;
     v4 = (Vec3 *) &b4.x;
@@ -1745,9 +1747,9 @@ void func_020ab454(struct Unk020ab418 *a0) {
     do {
         v8 = func_01ffdb08(v3);
         if (v8 != 0 && func_02034b38(v8) == 0) {
-            v9 = func_020b1f88(v8, &a0->mUnk_bc, v1->mUnk_14[v3], &b4);
+            v9 = func_020b1f88(v8, &a0->mMotion.mPos.x, v1->mUnk_14[v3], &b4);
             if (v9 != 0) {
-                a0->mUnk_16c |= 1 << (v3 + 3);
+                a0->mContactFlags |= 1 << (v3 + 3);
                 v2 = 1;
             }
             v11 = func_020ab664(v1->mUnk_10, 0x1000);
@@ -1766,10 +1768,10 @@ void func_020ab454(struct Unk020ab418 *a0) {
     v12->x = 0;
     v12->y = 0;
     v12->z = 0;
-    if (func_020ab680(&a0->mUnk_bc, &b16) != 0) {
+    if (func_020ab680(&a0->mMotion.mPos.x, &b16) != 0) {
         func_020ab784(a0, &b16);
     }
-    v13 = a0->mUnk_214;
+    v13 = a0->mWork;
     v14 = v13->mUnk_00;
     v15 = FX_Div(v13->mUnk_08, v13->mUnk_04);
     v16 = MUL_FIXED12_ROUNDED_S64(v15, 0xb33) + 0x4cd;
@@ -1778,19 +1780,19 @@ void func_020ab454(struct Unk020ab418 *a0) {
     } else {
         v14->mModelFlags &= ~1;
     }
-    func_020ab804_inline(&v14->mPos, a0->mUnk_bc, 0xfffffe66, a0->mUnk_c4);
+    func_020ab804_inline(&v14->mPos, a0->mMotion.mPos.x, 0xfffffe66, a0->mMotion.mPos.z);
     v14->mScale.y = v16;
-    v14->mModelMtx = a0->mUnk_c8;
+    v14->mModelMtx = a0->mMotion.mRotation;
     if (v14) {
         func_020ca750(v14,
                       (u16) (data_027c0bbc.mUnk_00 | (data_027c0bbc.mUnk_01 << 5) | (data_027c0bbc.mUnk_02 << 0xa)));
     }
 }
 
-void func_020ab418(struct Unk020ab418 *a0) {
+void func_020ab418(struct ItemObject *a0) {
     s32 v1;
 
-    v1 = a0->mUnk_90;
+    v1 = a0->mStatus.mState;
     if (v1 == 0) {
         return;
     }
@@ -1811,7 +1813,7 @@ void func_020ab3d4(struct ItemObject *a0, Vec3 *a1) {
     func_020bd064(v1, 3, a1);
 }
 
-void func_020ab154(s32 a0, MtxFx43 *a1) {
+void func_020ab154(struct NNSG3dRS *a0, MtxFx43 *a1) {
     Vec3 b0;
     Vec3 b12[2];
     MtxFx43 b36;
@@ -1893,7 +1895,7 @@ void func_020ab154(s32 a0, MtxFx43 *a1) {
     }
 }
 
-void func_020aaee8(s32 a0, MtxFx43 *a1) {
+void func_020aaee8(struct NNSG3dRS *a0, MtxFx43 *a1) {
     Vec3 b0;
     Vec3 b12[2];
     Vec3 b36;
@@ -1976,7 +1978,7 @@ void func_020aaee8(s32 a0, MtxFx43 *a1) {
     }
 }
 
-void func_020aadf8(s32 a0, MtxFx43 *a1) {
+void func_020aadf8(struct NNSG3dRS *a0, MtxFx43 *a1) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -2003,7 +2005,7 @@ void func_020aadf8(s32 a0, MtxFx43 *a1) {
     a1->mRows[3].z = v5;
 }
 
-void func_020aad04(s32 a0, MtxFx43 *a1) {
+void func_020aad04(struct NNSG3dRS *a0, MtxFx43 *a1) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -2030,7 +2032,7 @@ void func_020aad04(s32 a0, MtxFx43 *a1) {
     a1->mRows[3].z = v5;
 }
 
-void func_020aac10(s32 a0, MtxFx43 *a1) {
+void func_020aac10(struct NNSG3dRS *a0, MtxFx43 *a1) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -2061,10 +2063,10 @@ void func_020aaa80(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     struct Unk020bcfb0 *v1;
 
     func_020a7924(a0, 0x30);
-    a0->mEnterStateCallback = (s32(*)()) func_020aa940;
-    a0->mUpdateStateCallback = (s32(*)()) func_020a9ae4;
-    a0->mRemoveCallback = (s32(*)()) func_020aaa7c;
-    a0->mPlaceCallback = (s32(*)()) func_020a9a88;
+    a0->mEnterStateCallback = func_020aa940;
+    a0->mUpdateStateCallback = func_020a9ae4;
+    a0->mRemoveCallback = func_020aaa7c;
+    a0->mPlaceCallback = func_020a9a88;
     a0->mGripThickness = 0x333;
     a0->mGripLength = 0x800;
     a0->mGripOffsetKind = 3;
@@ -2075,26 +2077,26 @@ void func_020aaa80(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     func_020ca7d8(
         &a0->mModelObject,
         (s16) NNS_G3dGetResDictIdxByName(&a0->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, (u32 *) data_0212bf7c),
-        (s32(*)()) func_020ab154);
+        func_020ab154);
     func_020ca7d8(
         &a0->mModelObject,
         (s16) NNS_G3dGetResDictIdxByName(&a0->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, (u32 *) data_0212bf8c),
-        (s32(*)()) func_020aadf8);
+        func_020aadf8);
     func_020ca7d8(
         &a0->mModelObject,
         (s16) NNS_G3dGetResDictIdxByName(&a0->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, (u32 *) data_0212bf6c),
-        (s32(*)()) func_020aad04);
+        func_020aad04);
     func_020ca7d8(
         &a0->mModelObject,
         (s16) NNS_G3dGetResDictIdxByName(&a0->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, (u32 *) data_0212bf9c),
-        (s32(*)()) func_020aac10);
+        func_020aac10);
     func_020ca7d8(
         &a0->mModelObject,
         (s16) NNS_G3dGetResDictIdxByName(&a0->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, (u32 *) data_0212bfac),
-        (s32(*)()) func_020aaee8);
+        func_020aaee8);
 }
 
-void func_020aaa7c(void) {}
+void func_020aaa7c(struct ItemObject *a0) {}
 
 static inline struct Unk020bcfb0 *func_020aa940_inline(struct ItemObject *a0) {
     return a0->mWork;

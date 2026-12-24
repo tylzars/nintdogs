@@ -87,9 +87,9 @@ void func_ov005_02164a3c(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     char b0[68];
 
     func_020a7924(a0, 0x6f);
-    a0->mEnterStateCallback = (s32(*)()) func_ov005_0216483c;
-    a0->mUpdateStateCallback = (s32(*)()) func_ov005_021640a8;
-    a0->mRemoveCallback = (s32(*)()) func_ov005_021649e0;
+    a0->mEnterStateCallback = func_ov005_0216483c;
+    a0->mUpdateStateCallback = func_ov005_021640a8;
+    a0->mRemoveCallback = func_ov005_021649e0;
     a0->mWork = func_020038a8((s32 *) a1, 0x24);
     v1 = (struct Unkov005_0216483cB *) a0->mWork;
     v1->mUnk_00 = -1;
@@ -101,14 +101,14 @@ void func_ov005_02164a3c(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     func_ov005_02164a3c_inline(a0->mModelObject.mNsbtaAnims, GetFileEntryByIndex(ArchiveFileGetAddress(b0), 0));
 }
 
-void func_ov005_021649e0(struct Unkov005_021649e0 *a0, s32 a1, s32 a2) {
+void func_ov005_021649e0(struct ItemObject *a0) {
     struct Unkov005_021649e0B *v1;
     struct Unk02081174 *v2;
     struct Unk02111fc4 *v3;
     struct Unk0215a070 *v4;
     struct Unk0215a070 *v5;
 
-    v1 = a0->mUnk_214;
+    v1 = a0->mWork;
     v2 = v1->mUnk_20;
     if (v2 == 0) {
         return;

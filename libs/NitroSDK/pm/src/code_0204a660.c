@@ -38,7 +38,7 @@ static inline s32 func_0204b020_inline3(struct DogObject *a0) {
     return 0;
 }
 
-void func_0204b020(void *a0) {
+void func_0204b020(struct DogObject *a0) {
     struct DogObject *v1;
 
     v1 = func_02036258(a0);
@@ -102,7 +102,7 @@ void func_0204ae80(struct DogObject *a0) {
     func_0202f9a0(a0);
 }
 
-void func_0204ad38(void *a0) {
+void func_0204ad38(struct DogObject *a0) {
     struct DogObject *v1;
 
     v1 = func_02036258(a0);

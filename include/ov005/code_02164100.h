@@ -10,7 +10,6 @@ struct ItemObject;
 struct Unk0215a070;
 struct Unkov005_02164100B;
 struct Unkov005_0216483cB;
-struct Unkov005_021649e0;
 struct Unkov005_021649e0B;
 
 struct Unkov005_02164100B {
@@ -29,11 +28,6 @@ struct Unkov005_0216483cB {
     /* 1c */ u16 mUnk_1c;
     /* 1e */ u8 pad_1e[0x2];
     /* 20 */ struct Unk02081174 *mUnk_20;
-};
-
-struct Unkov005_021649e0 {
-    /* 000 */ u8 pad_00[0x214];
-    /* 214 */ struct Unkov005_021649e0B *mUnk_214;
 };
 
 struct Unkov005_021649e0B {
@@ -61,5 +55,5 @@ void func_ov005_02164100(struct ItemObject *a0);
 void func_ov005_021646c8(struct ItemObject *a0);
 void func_ov005_0216483c(struct ItemObject *a0);
 s32 func_ov005_02164960(struct ItemObject *a0, Vec3 *a1, Vec3 *a2);
-void func_ov005_021649e0(struct Unkov005_021649e0 *a0, s32 a1, s32 a2);
+void func_ov005_021649e0(struct ItemObject *a0);
 void func_ov005_02164a3c(struct ItemObject *a0, struct Unk0207d42cB **a1);

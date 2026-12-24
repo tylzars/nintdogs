@@ -50,16 +50,16 @@
 struct SceneHandlers data_0213e0fc = {0,
                                       'lPtl',
                                       'Hote',
-                                      (s32(*)()) func_020a1e88,
-                                      (s32(*)()) func_020a1e84,
-                                      (s32(*)()) func_020a1e54,
-                                      (s32(*)()) func_020a1a3c,
-                                      (s32(*)()) func_020a19cc,
+                                      func_020a1e88,
+                                      func_020a1e84,
+                                      func_020a1e54,
+                                      func_020a1a3c,
+                                      func_020a19cc,
                                       (s32(*)()) func_020a19c8,
-                                      (s32(*)()) func_020a18e0,
-                                      (s32(*)()) func_020a16b8,
-                                      (s32(*)()) func_020a16b4,
-                                      (s32(*)()) func_020a166c};
+                                      func_020a18e0,
+                                      func_020a16b8,
+                                      func_020a16b4,
+                                      func_020a166c};
 
 void func_020a1e88(void) {
     NNSG2dBinaryFileHeader *v1;

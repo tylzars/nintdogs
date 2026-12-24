@@ -61,12 +61,12 @@ void func_02113e44(struct ItemObject *a0, s32 *a1) {
     char b0[68];
 
     func_020a7924(a0, 0x4f);
-    a0->mEnterStateCallback = (s32(*)()) func_02113e04;
-    a0->mUpdateStateCallback = (s32(*)()) func_02113840;
-    a0->mRemoveCallback = (s32(*)()) func_02113e40;
-    a0->mPreDrawCallback = (s32(*)()) func_021137ec;
-    a0->mDisplayCallback = (s32(*)()) func_02113760;
-    a0->mSoundCallback = (s32(*)()) func_0211374c;
+    a0->mEnterStateCallback = func_02113e04;
+    a0->mUpdateStateCallback = func_02113840;
+    a0->mRemoveCallback = func_02113e40;
+    a0->mPreDrawCallback = func_021137ec;
+    a0->mDisplayCallback = func_02113760;
+    a0->mSoundCallback = func_0211374c;
     a0->mWork = func_020038a8(a1, 0x2bc);
     v1 = (struct Unk02113760B *) a0->mWork;
     snprintf(b0, 0x40, "%s:piano.bnbl", a0->mArcName);
@@ -102,7 +102,7 @@ void func_02113e44(struct ItemObject *a0, s32 *a1) {
     v1->mUnk_08 = -1;
 }
 
-void func_02113e40(void) {}
+void func_02113e40(struct ItemObject *a0) {}
 
 void func_02113e04(struct ItemObject *a0) {
     s32 v1;

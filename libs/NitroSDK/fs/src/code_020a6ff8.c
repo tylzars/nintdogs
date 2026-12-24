@@ -121,19 +121,19 @@ void func_020a74b8(struct ItemObject *a0) {
     s32 v6;
     Vec3 *v7;
     s32 v8;
-    s32 (*v9)();
-    s32 (*v10)();
+    void (*v9)(struct ItemObject *);
+    void (*v10)(struct ItemObject *);
     s32 v11;
     u32 v12;
     s32 v13;
     s32 v14;
     s16 v15;
-    s32 (*v17)();
+    void (*v17)(struct ItemObject *);
     Vec3 *v18;
     struct ItemObject *v19;
-    s32 (*v20)();
+    void (*v20)(struct ItemObject *);
     struct Unk021555f4 *v21;
-    s32 (*v24)();
+    void (*v24)(struct ItemObject *);
     s32 v25;
     Vec3 b4;
     Vec3 b16;
@@ -250,7 +250,7 @@ void func_020a74b8(struct ItemObject *a0) {
 }
 
 void func_020a7490(struct ItemObject *a0) {
-    s32 (*v1)();
+    void (*v1)(struct ItemObject *);
 
     v1 = a0->mPreDrawCallback;
     if (v1 != 0) {
@@ -446,13 +446,13 @@ s32 func_020a7124(struct ItemObject *a0, s32 a1) {
     return a1;
 }
 
-void func_020a7108(s32 (*a0)(), void (*a1)()) {
+void func_020a7108(void (*a0)(struct Unk02159e0c *), void (*a1)()) {
     gItemManager->mUnk_30 = a0;
-    gItemManager->mUnk_34 = (s32(*)()) a1;
+    gItemManager->mUnk_34 = a1;
 }
 
-void func_020a6ff8(struct Unk02159e0c *a0, s32 (*a1)()) {
-    s32 (*v2)();
+void func_020a6ff8(struct Unk02159e0c *a0, void (*a1)()) {
+    void (*v2)();
     s16 v6;
     s32 v3;
     s16 v4;

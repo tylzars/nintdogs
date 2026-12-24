@@ -28,8 +28,8 @@ static inline void func_020aff08_inline2(void *a0, s32 a1) {
     v1[2] = a1;
 }
 
-s32 func_020aff08(struct ItemObject *a0, s32 a1, void *a2, void *a3, s32 a4, s32 (*a5)(), s32 (*a6)(), s32 (*a7)(),
-                  s32 (*a8)(), s32 (*a9)()) {
+s32 func_020aff08(struct ItemObject *a0, s32 a1, void *a2, void *a3, s32 a4, void (*a5)(), void (*a6)(), void (*a7)(),
+                  s32 (*a8)(), void (*a9)()) {
     s16 v6;
     Vec3 *v1;
     s32 v2;

@@ -100,7 +100,7 @@ void func_020f2e84(struct Unk02085e88 *a0, struct Unk02086528 *a1, struct Unk020
         v1 = wcslen(a6);
         v2 = v1 * a8 + (v1 - 1) * a5;
     } else {
-        v2 = func_020cb244(a0, a6, a5, (void (*)()) func_020f1300);
+        v2 = func_020cb244(a0, a6, a5, func_020f1300);
     }
     v3 = func_02085ecc(a0, a6, a5);
     v7 = func_020866b4(a2, v2);
@@ -124,12 +124,12 @@ void func_020f2e84(struct Unk02085e88 *a0, struct Unk02086528 *a1, struct Unk020
 }
 
 void func_020f2a18(s32 a0, struct Unk020f1e64 *a1, s32 a2, struct Unk020861a4Z a3, struct Unk020861a4Z a4, s32 a5,
-                   s32 a6, u16 *a7, s32 a8, s32 a9, s32 a10, void (*a11)()) {
+                   s32 a6, u16 *a7, s32 a8, s32 a9, s32 a10, u16 *(*a11)(s32, s32)) {
     struct Unk02086528 *v26;
     struct Unk02085e88 *v1;
     struct Unk020f1e64 *v2;
     s32 v3;
-    void (*v4)();
+    u16 *(*v4)(s32, s32);
     s32 v5;
     s32 v6;
     u16 *v7;
@@ -163,7 +163,7 @@ void func_020f2a18(s32 a0, struct Unk020f1e64 *a1, s32 a2, struct Unk020861a4Z a
     v7 = a7;
     v8 = a10;
     if (v4 == 0) {
-        a11 = (void (*)()) func_020f1300;
+        a11 = func_020f1300;
     }
     v9 = 0;
     do {
@@ -234,7 +234,7 @@ void func_020f2a18(s32 a0, struct Unk020f1e64 *a1, s32 a2, struct Unk020861a4Z a
     (&data_02159eb8->mBoxes)[v5].mUnk_18.mUnk_194 = 1;
 }
 
-void func_020f2944(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, u16 *a6, s32 a7, void (*a8)()) {
+void func_020f2944(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, u16 *a6, s32 a7, u16 *(*a8)(s32, s32)) {
     struct Unk020861a4Z b32;
     struct Unk020861a4Z b34;
     struct Unk020861a4Z b36;

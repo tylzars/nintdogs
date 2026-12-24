@@ -51,8 +51,8 @@
 #include "main/code_02109614.h"
 
 struct Unk02144f7cB data_02144f5c = {
-    (s32(*)()) func_020fadac, (s32(*)()) func_020fada8, (s32(*)()) func_020fad88, (s32(*)()) func_020fad84,
-    (s32(*)()) func_020fada4, (s32(*)()) func_020fad8c, (s32(*)()) func_020fad80, (s32(*)()) func_020fad68,
+    func_020fadac, func_020fada8, func_020fad88, func_020fad84,
+    func_020fada4, func_020fad8c, func_020fad80, func_020fad68,
 };
 
 s32 func_020fadb0(s32 a0) {

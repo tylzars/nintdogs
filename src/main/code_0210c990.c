@@ -331,9 +331,8 @@ void func_0210c990(struct ItemObject *a0) {
         a0->mHalfExtents.x = v8;
         a0->mHalfExtents.y = v8;
         a0->mHalfExtents.z = v8;
-        func_020aff08(a0, a0->mRadius, 0, 0, func_020b1d6c(a0->mStatus.mActiveFrames, a0->mRadius),
-                      (s32(*)()) func_0210d688, (s32(*)()) func_0210d5dc, 0, (s32(*)()) func_0210d51c,
-                      (s32(*)()) func_0210d3dc);
+        func_020aff08(a0, a0->mRadius, 0, 0, func_020b1d6c(a0->mStatus.mActiveFrames, a0->mRadius), func_0210d688,
+                      func_0210d5dc, 0, (s32(*)()) func_0210d51c, func_0210d3dc);
     }
     v9 = a0->mMotion.mVelocity.x;
     if (v9 > 0x10) {

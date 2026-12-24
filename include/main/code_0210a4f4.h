@@ -8,7 +8,7 @@
 #include "main/code_020ec1ec.h"
 #include "main/code_020e8bd4.h"
 
-u16 *func_0210a4f4(u32 a0, s32 a1);
+u16 *func_0210a4f4(s32 a0, s32 a1);
 
 struct DogObject;
 struct Unk0210a860;

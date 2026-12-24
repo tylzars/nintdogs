@@ -62,16 +62,16 @@
 struct SceneHandlers data_0214b8d8 = {0,
                                       'rthD',
                                       'OpBi',
-                                      (s32(*)()) func_0212101c,
-                                      (s32(*)()) func_02121018,
-                                      (s32(*)()) func_02121014,
-                                      (s32(*)()) func_02120a10,
-                                      (s32(*)()) func_02120888,
+                                      func_0212101c,
+                                      func_02121018,
+                                      func_02121014,
+                                      func_02120a10,
+                                      func_02120888,
                                       (s32(*)()) func_02120884,
-                                      (s32(*)()) func_02120874,
-                                      (s32(*)()) func_02120848,
-                                      (s32(*)()) func_02120844,
-                                      (s32(*)()) func_02120804};
+                                      func_02120874,
+                                      func_02120848,
+                                      func_02120844,
+                                      func_02120804};
 
 static inline void func_02120888_inline3(s32 a0, s32 a1, s32 a2, s32 a3) {
     reg_G2S_DB_WIN1H = (u16) (((a0 << 8) & 0xff00) | (a2 & 0xff));

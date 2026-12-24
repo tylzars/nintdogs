@@ -29,7 +29,7 @@ extern s32 data_02140c10;
 
 void func_020c27d0(struct ItemObject *a0);
 void func_020c2890(struct ItemObject *a0);
-void func_020c2a38(void);
+void func_020c2a38(struct ItemObject *a0);
 void func_020c2a3c(struct ItemObject *a0, s32 *a1);
 void func_020c2a4c(struct ItemObject *a0, s32 *a1);
 void func_020c2a5c(struct ItemObject *a0, s32 *a1, s32 a2);

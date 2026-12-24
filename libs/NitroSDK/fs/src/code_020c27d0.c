@@ -294,9 +294,9 @@ void func_020c2a5c(struct ItemObject *a0, s32 *a1, s32 a2) {
     struct Unk020ad6fcB *v1;
 
     func_020a7924(a0, (s16) a2);
-    a0->mEnterStateCallback = (s32(*)()) func_020c27d0;
-    a0->mUpdateStateCallback = (s32(*)()) func_020c26bc;
-    a0->mRemoveCallback = (s32(*)()) func_020c2a38;
+    a0->mEnterStateCallback = func_020c27d0;
+    a0->mUpdateStateCallback = func_020c26bc;
+    a0->mRemoveCallback = func_020c2a38;
     a0->mWork = func_020038a8(a1, 4);
     if (a0->mWork) {
         v1 = a0->mWork;
@@ -321,7 +321,7 @@ void func_020c2a3c(struct ItemObject *a0, s32 *a1) {
     func_020c2a5c(a0, a1, 0x71);
 }
 
-void func_020c2a38(void) {}
+void func_020c2a38(struct ItemObject *a0) {}
 
 void func_020c2890(struct ItemObject *a0) {
     struct DogObject *v1;

@@ -5,7 +5,7 @@
 #include "code_020681f8.h"
 #include "code_020142a4.h"
 
-void func_02046bfc(void *a0) {
+void func_02046bfc(struct DogObject *a0) {
     s32 v1;
 
     v1 = func_02028114(a0);
@@ -162,7 +162,7 @@ s32 func_020466b0(struct DogObject *a0, s32 a1, s32 a2) {
     return 1;
 }
 
-void func_02046664(void *a0) {
+void func_02046664(struct DogObject *a0) {
     if (func_020466b0(a0, 0, 0) != 0) {
         return;
     }
@@ -172,7 +172,7 @@ void func_02046664(void *a0) {
     func_0203e5e8(a0, 0x2e6);
 }
 
-void func_02046618(void *a0) {
+void func_02046618(struct DogObject *a0) {
     if (func_020466b0(a0, 1, 0) != 0) {
         return;
     }
@@ -234,7 +234,7 @@ void func_02046428(struct DogObject *a0) {
     func_020464a0(a0);
 }
 
-void func_020463d8(void *a0) {
+void func_020463d8(struct DogObject *a0) {
     if (func_020466b0(a0, 0, 0) != 0) {
         return;
     }
@@ -244,7 +244,7 @@ void func_020463d8(void *a0) {
     func_0203e5e8(a0, 0x2ea);
 }
 
-void func_02046388(void *a0) {
+void func_02046388(struct DogObject *a0) {
     if (func_020466b0(a0, 1, 0) != 0) {
         return;
     }
@@ -300,7 +300,7 @@ void func_020461f0(struct DogObject *a0) {
     }
 }
 
-void func_020461a0(void *a0) {
+void func_020461a0(struct DogObject *a0) {
     if (func_020466b0(a0, 0, 0) != 0) {
         return;
     }
@@ -310,7 +310,7 @@ void func_020461a0(void *a0) {
     func_0203e5e8(a0, 0x2e6);
 }
 
-void func_02046150(void *a0) {
+void func_02046150(struct DogObject *a0) {
     if (func_020466b0(a0, 1, 0) != 0) {
         return;
     }

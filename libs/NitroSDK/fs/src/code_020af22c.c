@@ -17,7 +17,7 @@
 #include "itcm/code_01ffab98.h"
 #include "code_02074848.h"
 
-void func_020af38c(void) {}
+void func_020af38c(struct ItemObject *a0) {}
 
 void func_020af294(struct ItemObject *a0) {
     struct Unk020aef68B *v1;

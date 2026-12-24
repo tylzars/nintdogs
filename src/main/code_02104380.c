@@ -49,16 +49,16 @@ u16 data_0214628c[2] = {2, 0xffff};
 struct SceneHandlers data_02146298 = {0,
                                       'eSel',
                                       'Comp',
-                                      (s32(*)()) func_02104720,
-                                      (s32(*)()) func_02104688,
-                                      (s32(*)()) func_0210467c,
-                                      (s32(*)()) func_02104450,
-                                      (s32(*)()) func_0210444c,
+                                      func_02104720,
+                                      func_02104688,
+                                      func_0210467c,
+                                      func_02104450,
+                                      func_0210444c,
                                       (s32(*)()) func_02104448,
-                                      (s32(*)()) func_02104410,
-                                      (s32(*)()) func_021043d8,
-                                      (s32(*)()) func_021043c0,
-                                      (s32(*)()) func_02104380};
+                                      func_02104410,
+                                      func_021043d8,
+                                      func_021043c0,
+                                      func_02104380};
 
 void func_02104720(struct Unk02104720Z *a0) {
     NNSG2dBinaryFileHeader *v1;

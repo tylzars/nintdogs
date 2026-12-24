@@ -5,11 +5,11 @@
 #include "main/code_020208f4.h"
 #include "ov003/code_021734f8.h"
 
-void func_ov003_021734bc(void *a0) {
+void func_ov003_021734bc(struct DogObject *a0) {
     func_ov003_021734f8(a0, 0x3b0, 0, 0x300, 1, 1, 1, 1, 0);
 }
 
-void func_ov003_021733f4(void *a0) {
+void func_ov003_021733f4(struct DogObject *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -35,7 +35,7 @@ void func_ov003_021733f4(void *a0) {
     func_0203e5e8(a0, 0x3b0);
 }
 
-void func_ov003_021733b8(void *a0) {
+void func_ov003_021733b8(struct DogObject *a0) {
     func_ov003_021734f8(a0, 0x3b0, 1, 0x200, 0, 0, 0, 0, 1);
 }
 
@@ -66,11 +66,11 @@ void func_ov003_021731b0(struct DogObject *a0) {
     func_ov003_021731b0_inline(a0);
 }
 
-void func_ov003_02173170(void *a0) {
+void func_ov003_02173170(struct DogObject *a0) {
     func_ov003_021734f8(a0, 0x3b0, 2, 0x300, 1, 0, 0, 0, 0);
 }
 
-void func_ov003_021730b8(void *a0) {
+void func_ov003_021730b8(struct DogObject *a0) {
     s32 v1;
 
     v1 = func_02028114(a0);
@@ -84,7 +84,7 @@ void func_ov003_021730b8(void *a0) {
     func_0203e5e8(a0, 0x3b0);
 }
 
-void func_ov003_02172ffc(void *a0) {
+void func_ov003_02172ffc(struct DogObject *a0) {
     s32 v1;
 
     v1 = func_02028114(a0);

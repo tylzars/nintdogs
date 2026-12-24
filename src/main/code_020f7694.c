@@ -65,16 +65,16 @@
 struct SceneHandlers data_02144df8 = {0,
                                       'Test',
                                       'Live',
-                                      (s32(*)()) func_020f8248,
-                                      (s32(*)()) func_020f8244,
-                                      (s32(*)()) func_020f8240,
-                                      (s32(*)()) func_020f7c7c,
-                                      (s32(*)()) func_020f7c78,
+                                      func_020f8248,
+                                      func_020f8244,
+                                      func_020f8240,
+                                      func_020f7c7c,
+                                      func_020f7c78,
                                       (s32(*)()) func_020f7c74,
-                                      (s32(*)()) func_020f7c5c,
-                                      (s32(*)()) func_020f7c24,
-                                      (s32(*)()) func_020f7c18,
-                                      (s32(*)()) func_020f7be8};
+                                      func_020f7c5c,
+                                      func_020f7c24,
+                                      func_020f7c18,
+                                      func_020f7be8};
 
 void func_020f8244(void) {}
 
@@ -252,7 +252,7 @@ void func_020f7c7c(struct Unk020f8248Z *a0) {
         a0->mUnk_1c16 = 0;
     }
     func_020f2664(func_020f21e4(0, 4), 0);
-    func_020f2944(0, 4, 2, 2, 1, 3, v14, 1, (void (*)()) func_020ed0ac);
+    func_020f2944(0, 4, 2, 2, 1, 3, v14, 1, func_020ed0ac);
     if (a0->mUnk_1c10 != 0) {
         func_020f9bd4(1);
         return;

@@ -44,7 +44,7 @@ void func_021100c0(struct ItemObject *a0) {
     }
 }
 
-void func_02110058(s32 a0, void *a1) {
+void func_02110058(struct NNSG3dRS *a0, MtxFx43 *a1) {
     const s16 *v1;
     s32 v2;
     MtxFx43 b0;
@@ -55,7 +55,7 @@ void func_02110058(s32 a0, void *a1) {
     func_01ff810c(&b0, a1, a1);
 }
 
-void func_0210fff0(s32 a0, void *a1) {
+void func_0210fff0(struct NNSG3dRS *a0, MtxFx43 *a1) {
     const s16 *v1;
     s32 v2;
     MtxFx43 b0;
@@ -72,8 +72,8 @@ void func_0210fe90(struct ItemObject *a0, struct Unk0207d42cB **a1, s32 a2) {
 
     func_020a7924(a0, (s16) a2);
     a0->mWork = func_020038a8(a1, 0x3c);
-    a0->mEnterStateCallback = (s32(*)()) func_0210fe08;
-    a0->mUpdateStateCallback = (s32(*)()) func_0210f0ac;
+    a0->mEnterStateCallback = func_0210fe08;
+    a0->mUpdateStateCallback = func_0210f0ac;
     v1 = a0->mWork;
     v1->mUnk_00 = 0;
     v1->mUnk_04 = 0;

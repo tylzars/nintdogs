@@ -59,9 +59,9 @@ void func_02111844(struct ItemObject *a0, s32 *a1) {
     struct Unk02111844W b0;
 
     func_020a7924(a0, 0x32);
-    a0->mEnterStateCallback = (s32(*)()) func_02111798;
-    a0->mUpdateStateCallback = (s32(*)()) func_021112e8;
-    a0->mRemoveCallback = (s32(*)()) func_02111838;
+    a0->mEnterStateCallback = func_02111798;
+    a0->mUpdateStateCallback = func_021112e8;
+    a0->mRemoveCallback = func_02111838;
     a0->mWork = func_020038a8(a1, 0x234);
     v1 = a0->mWork;
     if (a0) {
@@ -75,7 +75,7 @@ void func_02111844(struct ItemObject *a0, s32 *a1) {
             b0.mUnk_0c = 0;
             snprintf(&b0, 0x10, v6);
             v1->mUnk_04[v2] = NNS_G3dGetResDictIdxByName(v3, (u32 *) &b0);
-            func_020ca7d8(&a0->mModelObject, (s16) v1->mUnk_04[v2], (s32(*)()) func_02110abc);
+            func_020ca7d8(&a0->mModelObject, (s16) v1->mUnk_04[v2], func_02110abc);
             v2++;
         } while (v2 < 7);
     }
@@ -88,7 +88,7 @@ void func_02111838(struct ItemObject *a0) {
     func_020a7460(a0);
 }
 
-void func_02111798(void *a0) {
+void func_02111798(struct ItemObject *a0) {
     s32 v1;
     struct Unk02110abcB *v2;
     s32 v3;
@@ -197,8 +197,8 @@ void func_0211158c(struct ItemObject *a0) {
     func_020b26f0(a0, v1->mUnk_48, v1->mUnk_4c, v1->mUnk_50, v1->mUnk_54, v1->mUnk_58, 4);
     func_02111654(a0);
     func_020aff08(a0, a0->mRadius, &a0->mHalfExtents, &a0->mFaceWeights,
-                  func_020b1d6c(a0->mStatus.mActiveFrames, a0->mRadius), (s32(*)()) func_02111780, 0,
-                  (s32(*)()) func_0211174c, (s32(*)()) func_02111730, (s32(*)()) func_02111724);
+                  func_020b1d6c(a0->mStatus.mActiveFrames, a0->mRadius), func_02111780, 0, func_0211174c,
+                  (s32(*)()) func_02111730, func_02111724);
 }
 
 void func_02111430(struct ItemObject *a0) {
@@ -245,14 +245,14 @@ void func_02111430(struct ItemObject *a0) {
     a0->mMotion.mRotation.mRows[2].y = b48.y;
     a0->mMotion.mRotation.mRows[2].z = b48.z;
     func_020aff08(a0, a0->mRadius, &a0->mHalfExtents, &a0->mFaceWeights,
-                  func_020b1d6c(a0->mStatus.mActiveFrames, a0->mRadius), (s32(*)()) func_02111780, 0,
-                  (s32(*)()) func_0211174c, (s32(*)()) func_02111730, (s32(*)()) func_02111724);
+                  func_020b1d6c(a0->mStatus.mActiveFrames, a0->mRadius), func_02111780, 0, func_0211174c,
+                  (s32(*)()) func_02111730, func_02111724);
 }
 
 void func_021113bc(struct ItemObject *a0) {
     func_020aff08(a0, a0->mRadius, &a0->mHalfExtents, &a0->mFaceWeights,
-                  func_020b1d6c(a0->mStatus.mActiveFrames, a0->mRadius), (s32(*)()) func_02111780, 0,
-                  (s32(*)()) func_0211174c, (s32(*)()) func_02111730, (s32(*)()) func_02111724);
+                  func_020b1d6c(a0->mStatus.mActiveFrames, a0->mRadius), func_02111780, 0, func_0211174c,
+                  (s32(*)()) func_02111730, func_02111724);
 }
 
 void func_021112e8(struct ItemObject *a0) {
@@ -274,7 +274,7 @@ void func_021112e8(struct ItemObject *a0) {
         case 4:
             v2 = &b0;
             *v2 = data_0214a050.mUnk_00;
-            func_020b23f4(a0, (s32(*)()) func_021113bc, v2);
+            func_020b23f4(a0, func_021113bc, v2);
             return;
         case 5:
             func_020b2360(a0, 0x1000);

@@ -8,15 +8,15 @@
 #include "vram_alloc_joint_srt.h"
 #include "data_02151ec0.h"
 
-s32 (*data_0213cd30[8])() = {
-    (s32(*)()) FillTexMtxNoResetScaleRotateTranslate,
-    (s32(*)()) FillTexMtxNoResetRotateTranslate,
-    (s32(*)()) FillTexMtxNoResetScaleTranslate,
-    (s32(*)()) FillTexMtxNoResetTranslate,
-    (s32(*)()) FillTexMtxNoResetScaleRotate,
-    (s32(*)()) FillTexMtxNoResetRotate,
-    (s32(*)()) FillTexMtxNoResetScale,
-    (s32(*)()) FillTexMtxNoResetIdentity,
+void (*data_0213cd30[8])() = {
+    FillTexMtxNoResetScaleRotateTranslate,
+    FillTexMtxNoResetRotateTranslate,
+    FillTexMtxNoResetScaleTranslate,
+    FillTexMtxNoResetTranslate,
+    FillTexMtxNoResetScaleRotate,
+    FillTexMtxNoResetRotate,
+    FillTexMtxNoResetScale,
+    FillTexMtxNoResetIdentity,
 };
 
 void FillTexMtxNoResetIdentity(MtxFx44 *a0) {

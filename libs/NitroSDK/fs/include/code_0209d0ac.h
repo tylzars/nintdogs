@@ -69,7 +69,7 @@ struct Unk0209ff1cY {
 };
 
 struct Unk0209fea8 {
-    /* 00 */ s32 (*mUnk_00)();
+    /* 00 */ void (*mUnk_00)(s32, s32);
     /* 04 */ struct Unk0209ff1cY mUnk_04;
     /* 14 */ s32 mUnk_14;
     /* 18 */ u16 mUnk_18[16];

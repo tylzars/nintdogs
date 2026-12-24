@@ -37,16 +37,16 @@
 struct SceneHandlers data_0214bcbc = {0,
                                       'c@@@',
                                       'OpRe',
-                                      (s32(*)()) func_02124520,
-                                      (s32(*)()) func_02123cf8,
-                                      (s32(*)()) func_02123cf4,
-                                      (s32(*)()) func_0212375c,
-                                      (s32(*)()) func_021235a0,
+                                      func_02124520,
+                                      func_02123cf8,
+                                      func_02123cf4,
+                                      func_0212375c,
+                                      func_021235a0,
                                       (s32(*)()) func_0212359c,
-                                      (s32(*)()) func_02123598,
-                                      (s32(*)()) func_0212358c,
-                                      (s32(*)()) func_02123588,
-                                      (s32(*)()) func_0212356c};
+                                      func_02123598,
+                                      func_0212358c,
+                                      func_02123588,
+                                      func_0212356c};
 
 void func_02124520(struct Unk0212375c *a0) {
     s32 v1;

@@ -414,16 +414,16 @@ void func_021018d0(struct Unk021018d0Y *a0) {
 struct SceneHandlers data_021458fc = {0,
                                       'elct',
                                       'DogS',
-                                      (s32(*)()) func_021018d0,
-                                      (s32(*)()) func_02101844,
-                                      (s32(*)()) func_02101840,
-                                      (s32(*)()) func_0210165c,
-                                      (s32(*)()) func_02101658,
+                                      func_021018d0,
+                                      func_02101844,
+                                      func_02101840,
+                                      func_0210165c,
+                                      func_02101658,
                                       (s32(*)()) func_02101654,
-                                      (s32(*)()) func_021015f0,
-                                      (s32(*)()) func_021014a8,
-                                      (s32(*)()) func_02101478,
-                                      (s32(*)()) func_02101448};
+                                      func_021015f0,
+                                      func_021014a8,
+                                      func_02101478,
+                                      func_02101448};
 
 void func_02101844(struct Unk021018d0Y *a0) {
     s32 v3;

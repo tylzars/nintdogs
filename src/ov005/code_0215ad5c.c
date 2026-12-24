@@ -12,7 +12,7 @@
 #include "code_02074848.h"
 #include "code_020a54c0.h"
 
-void func_ov005_0215b76c(void *a0) {
+void func_ov005_0215b76c(struct DogObject *a0) {
     s32 v1;
     struct ItemObject *v3;
     s32 v4;
@@ -48,7 +48,7 @@ void func_ov005_0215b76c(void *a0) {
     }
 }
 
-void func_ov005_0215b728(void *a0) {
+void func_ov005_0215b728(struct DogObject *a0) {
     if (func_ov005_0215b870(a0) != 0) {
         return;
     }
@@ -58,7 +58,7 @@ void func_ov005_0215b728(void *a0) {
     func_0203e5e8(a0, 0x43d);
 }
 
-void func_ov005_0215b6e4(void *a0) {
+void func_ov005_0215b6e4(struct DogObject *a0) {
     if (func_ov005_0215b870(a0) != 0) {
         return;
     }

@@ -51,16 +51,16 @@ struct Unk02121e38_112 data_0214bac8 = {{0, 0xbb8, 0x1770, 0x2328, 0x2710}};
 struct SceneHandlers data_0214bad4 = {0,
                                       'oTop',
                                       'DInf',
-                                      (s32(*)()) func_02121e38,
-                                      (s32(*)()) func_02121e34,
-                                      (s32(*)()) func_02121e30,
-                                      (s32(*)()) func_02121b98,
-                                      (s32(*)()) func_02121b94,
+                                      func_02121e38,
+                                      func_02121e34,
+                                      func_02121e30,
+                                      func_02121b98,
+                                      func_02121b94,
                                       (s32(*)()) func_02121b90,
-                                      (s32(*)()) func_02121b70,
-                                      (s32(*)()) func_02121b44,
-                                      (s32(*)()) func_02121b40,
-                                      (s32(*)()) func_02121b24};
+                                      func_02121b70,
+                                      func_02121b44,
+                                      func_02121b40,
+                                      func_02121b24};
 
 void func_02121e38(struct Unk02121e38Z *a0) {
     s32 i;

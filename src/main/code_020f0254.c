@@ -64,16 +64,16 @@
 struct SceneHandlers data_02144b1c = {0,
                                       '----',
                                       'Item',
-                                      (s32(*)()) func_020f0cb4,
-                                      (s32(*)()) func_020f0cb0,
-                                      (s32(*)()) func_020f0c8c,
-                                      (s32(*)()) func_020f05e0,
-                                      (s32(*)()) func_020f0448,
+                                      func_020f0cb4,
+                                      func_020f0cb0,
+                                      func_020f0c8c,
+                                      func_020f05e0,
+                                      func_020f0448,
                                       (s32(*)()) func_020f03e4,
-                                      (s32(*)()) func_020f039c,
-                                      (s32(*)()) func_020f02c0,
-                                      (s32(*)()) func_020f029c,
-                                      (s32(*)()) func_020f0254};
+                                      func_020f039c,
+                                      func_020f02c0,
+                                      func_020f029c,
+                                      func_020f0254};
 
 static inline void func_020f107c_inline(struct Unk020f107cX *a0) {
     u16 *v1 = (u16 *) a0;
@@ -187,8 +187,7 @@ void func_020f0cb4(struct Unk020f05e0 *a0) {
     {
         u16 b20[4] = {0xf, 7, 0, 0x15};
         struct Unk0209ff1cY b28 = {0x1e, 0, 0x4c, 0x8a};
-        func_0209ff1c(&a0->mUnk_04, (s32(*)()) func_020f107c, &b28, b20, 4, 6, 0x24, a0->mUnk_938,
-                      (s16) v2->mUnk_04[v1->mUnk_00]);
+        func_0209ff1c(&a0->mUnk_04, func_020f107c, &b28, b20, 4, 6, 0x24, a0->mUnk_938, (s16) v2->mUnk_04[v1->mUnk_00]);
     }
     func_02102c14(2, 0xd, 0);
     func_02102c14(2, 0xe, 0);

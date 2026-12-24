@@ -40,7 +40,7 @@ struct Unk0215a074B {
     /* 002 */ s16 mUnk_02;
     /* 004 */ struct Unk020c9f38 mUnk_04;
     /* 028 */ s32 *mUnk_28;
-    /* 02c */ s32 (*mUnk_2c)();
+    /* 02c */ void (*mUnk_2c)();
     /* 030 */ struct Unk02087e90 mUnk_30[3];
     /* 12c */ struct Unk02114820 mUnk_12c[3];
     /* 150 */ struct Unk02114698 mUnk_150[3];
@@ -61,7 +61,7 @@ extern u8 data_0214a23c[];
 extern u8 data_0214a248[];
 extern struct Unk0215a074B *data_0215a074;
 
-void func_021143e8(void *a0);
+void func_021143e8(struct ItemObject *a0);
 void func_02114528(struct ItemObject *a0);
 void func_02114534(struct ItemObject *a0, struct Unk0207d42cB **a1);
 void func_021145d4(struct ItemObject *a0, struct Unk0207d42cB **a1);

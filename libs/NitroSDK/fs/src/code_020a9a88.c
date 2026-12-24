@@ -270,21 +270,21 @@ void func_020a9ae4(struct ItemObject *a0) {
     }
 }
 
-void func_020a9a88(struct Unk020a9a88 *a0) {
-    struct Unk020a9a88B *v1;
-    struct Unk020a9a88B *v2;
+void func_020a9a88(struct ItemObject *a0) {
+    struct ItemObject *v1;
+    struct ItemObject *v2;
 
     if (a0) {
-        a0->mUnk_30 = 0;
-        a0->mUnk_34 = 0;
-        a0->mUnk_38 = 0;
-        MTX_Identity43_((MtxFx43 *) a0->mUnk_3c);
+        a0->mModelObject.mPos.x = 0;
+        a0->mModelObject.mPos.y = 0;
+        a0->mModelObject.mPos.z = 0;
+        MTX_Identity43_(&a0->mModelObject.mModelMtx);
     }
-    v1 = a0->mUnk_18c;
+    v1 = a0->mShadow;
     if (!v1) {
         return;
     }
-    v1->mUnk_20 = v1->mUnk_20 | 1;
-    v2 = a0->mUnk_18c;
-    v2->mUnk_01 = v2->mUnk_01 | 1;
+    v1->mModelObject.mModelFlags = v1->mModelObject.mModelFlags | 1;
+    v2 = a0->mShadow;
+    v2->mModelObject.mNode.mListFlags = v2->mModelObject.mNode.mListFlags | 1;
 }

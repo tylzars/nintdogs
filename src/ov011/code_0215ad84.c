@@ -148,7 +148,7 @@ static inline void func_ov011_0215ad94_inline(Vec3 *a0, s32 a1, s32 a2, s32 a3) 
     a0->z = a3;
 }
 
-void func_ov011_0215ad94(s32 a0, MtxFx43 *a1, s32 a2) {
+void func_ov011_0215ad94(struct NNSG3dRS *a0, MtxFx43 *a1, s32 a2) {
     s32 v10;
     void *v5;
     u16 v11;
@@ -187,7 +187,7 @@ void func_ov011_0215ad94(s32 a0, MtxFx43 *a1, s32 a2) {
     a1->mRows[3].z = v1;
 }
 
-void func_ov011_0215ad84(s32 a0, MtxFx43 *a1) {
+void func_ov011_0215ad84(struct NNSG3dRS *a0, MtxFx43 *a1) {
     func_ov011_0215ad94(a0, a1, 0);
 }
 

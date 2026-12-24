@@ -10,9 +10,9 @@ struct Unkov004_02164850Z {
 };
 
 void func_ov004_021643d4(struct DogObject *a0);
-void func_ov004_02164550(void *a0);
-void func_ov004_02164560(void *a0);
-void func_ov004_02164570(void *a0);
+void func_ov004_02164550(struct DogObject *a0);
+void func_ov004_02164560(struct DogObject *a0);
+void func_ov004_02164570(struct DogObject *a0);
 void func_ov004_02164580(struct DogObject *a0);
 void func_ov004_02164614(struct DogObject *a0);
 void func_ov004_02164734(struct DogObject *a0);
@@ -73,7 +73,7 @@ void func_ov004_0216786c(struct DogObject *a0, s32 a1, s32 a2, s32 a3);
 void func_ov004_02167b10(struct DogObject *a0);
 void func_ov004_02167b24(struct DogObject *a0);
 void func_ov004_02167b38(struct DogObject *a0);
-void func_ov004_02167b4c(void *a0);
+void func_ov004_02167b4c(struct DogObject *a0);
 void func_ov004_02167b74(struct DogObject *a0);
 
 struct Unkov004_02167b88Z;

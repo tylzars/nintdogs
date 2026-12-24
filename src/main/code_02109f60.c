@@ -54,9 +54,8 @@
 #include "main/code_02109614.h"
 #include "main/data_02131330.h"
 
-struct Unk02144f7cB data_02147938 = {(s32(*)()) func_0210a3d0, (s32(*)()) func_0210a23c, (s32(*)()) func_0210a238,
-                                     (s32(*)()) func_0210a0e0, (s32(*)()) func_0210a038, (s32(*)()) func_0210a020,
-                                     (s32(*)()) func_0210a01c, (s32(*)()) func_02109f60};
+struct Unk02144f7cB data_02147938 = {func_0210a3d0, func_0210a23c, func_0210a238, func_0210a0e0,
+                                     func_0210a038, func_0210a020, func_0210a01c, func_02109f60};
 
 u16 data_02147918[4] = {0, 1, 0xffff, 0};
 u16 data_02147920[12] = {0xf, 0xe, 0x15, 0x10, 0x12, 0x11, 0x13, 0x14, 0x16, 0x17, 0xffff, 0};

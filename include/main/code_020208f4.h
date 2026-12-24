@@ -272,7 +272,7 @@ struct Unk02026bfcC {
 struct Unk02026bfcB {
     /* 0 */ s32 mUnk_00;
     /* 4 */ struct Unk02026bfcC *mUnk_04;
-    /* 8 */ s32 (*mUnk_08)();
+    /* 8 */ void (*mUnk_08)(struct NNSG3dRS *, MtxFx43 *);
 };
 
 struct Unk01ffdfe4 {
@@ -864,7 +864,7 @@ struct Unk02037130Z {
     /* c */ s32 pad_0c[1];
 };
 
-extern s32 (*data_02139cb4[])();
+extern void (*data_02139cb4[])(struct DogObject *);
 extern s32 data_02139cfc[];
 extern s32 data_02139d18[];
 extern s32 data_02139d34[];
@@ -939,7 +939,7 @@ struct Unk02135274 {
 s32 func_0203b0ac(struct DogObject *a0);
 void func_0203b0dc(struct DogObject *a0);
 void func_0203b384(struct DogObject *a0);
-void func_0203b3c4(struct DogObject *a0, s32 a1, s32 a2, s32 a3);
+void func_0203b3c4(struct DogObject *a0);
 void func_0203b40c(struct DogObject *a0);
 void func_0203b458(struct DogObject *a0);
 void func_0203b474(struct DogObject *a0);

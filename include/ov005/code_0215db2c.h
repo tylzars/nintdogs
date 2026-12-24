@@ -5,14 +5,13 @@
 struct DogObject;
 
 void func_ov005_0215db2c(struct DogObject *a0);
-void func_ov005_0215dbac(void *a0);
-void func_ov005_0215dbdc(void *a0);
+void func_ov005_0215dbdc(struct DogObject *a0);
 void func_ov005_0215dc0c(struct DogObject *a0);
-void func_ov005_0215dc50(void *a0);
-void func_ov005_0215dc80(void *a0);
-void func_ov005_0215dcb0(void *a0);
-void func_ov005_0215dce0(void *a0);
-void func_ov005_0215dd10(void *a0);
+void func_ov005_0215dc50(struct DogObject *a0);
+void func_ov005_0215dc80(struct DogObject *a0);
+void func_ov005_0215dcb0(struct DogObject *a0);
+void func_ov005_0215dce0(struct DogObject *a0);
+void func_ov005_0215dd10(struct DogObject *a0);
 void func_ov005_0215dd40(struct DogObject *a0);
 void func_ov005_0215de54(struct DogObject *a0);
 void func_ov005_0215df68(struct DogObject *a0);

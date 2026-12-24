@@ -157,16 +157,16 @@ void func_020efccc(struct Unk020efe44 *a0) {
 struct SceneHandlers data_021449c8 = {0,
                                       'Menu',
                                       'Main',
-                                      (s32(*)()) func_020efe44,
-                                      (s32(*)()) func_020efc00,
-                                      (s32(*)()) func_020efbfc,
-                                      (s32(*)()) func_020efaf0,
-                                      (s32(*)()) func_020efaec,
+                                      func_020efe44,
+                                      func_020efc00,
+                                      func_020efbfc,
+                                      func_020efaf0,
+                                      func_020efaec,
                                       (s32(*)()) func_020efae8,
-                                      (s32(*)()) func_020efa04,
-                                      (s32(*)()) func_020ef9cc,
-                                      (s32(*)()) func_020ef944,
-                                      (s32(*)()) func_020ef8e4};
+                                      func_020efa04,
+                                      func_020ef9cc,
+                                      func_020ef944,
+                                      func_020ef8e4};
 
 void func_020efc00(struct Unk020efe44 *a0) {
     s32 v2;

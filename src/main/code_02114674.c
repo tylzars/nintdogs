@@ -331,7 +331,7 @@ s32 func_02114698(s32 a0) {
 }
 
 void *func_02114684(void (*a0)()) {
-    data_0215a074->mUnk_2c = (s32(*)()) a0;
+    data_0215a074->mUnk_2c = a0;
     return a0;
 }
 

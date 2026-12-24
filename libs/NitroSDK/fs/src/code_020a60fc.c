@@ -183,7 +183,7 @@ struct ItemManager *func_020a6854(s32 *a0) {
     gItemManager->mUnk_2c = v2;
     gItemManager->mUnk_24 = v2;
     gItemManager->mUnk_28 = func_020c8b58(a0);
-    gItemManager->mUnk_28->mUnk_2c = (s32(*)()) func_020a6920;
+    gItemManager->mUnk_28->mUnk_2c = func_020a6920;
     func_020c8aa0(gItemManager->mUnk_28);
     func_020066f0(8, func_020a5fdc);
     return gItemManager;
@@ -347,7 +347,7 @@ s32 func_020a63dc(void) {
     s32 v1;
     s32 v2;
     struct ItemObject *v4;
-    s32 (*v5)();
+    void (*v5)(struct ItemObject *);
 
     for (v1 = 0; v1 < 7; v1 = v2 >> 0x10) {
         if (v1 < 0 || gItemManager->mItemCount <= v1) {
@@ -376,7 +376,7 @@ s32 func_020a6200(s32 a0, s32 a1) {
     struct ItemManager *v2;
     s32 v3;
     struct ItemManager *v4;
-    s32 (*v5)();
+    void (*v5)(struct Unk02159e0c *);
     s16 v6;
     u16 v7;
     s32 v8;

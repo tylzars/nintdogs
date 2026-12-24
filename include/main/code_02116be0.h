@@ -11,7 +11,6 @@
 #include "main/code_020d6808.h"
 
 struct Unk0214cf5cB;
-struct Unk0207d42cB;
 struct ItemObject;
 struct Unk02116be0;
 struct Unkov006_02162ef8C;
@@ -20,8 +19,8 @@ extern const u16 data_021317bc[][4];
 
 void func_02116be0(struct ItemObject *a0);
 void func_02116d70(struct ItemObject *a0);
-void func_02116ec4(void);
-void func_02116ec8(void);
+void func_02116ec4(struct ItemObject *a0);
+void func_02116ec8(struct ItemObject *a0);
 void func_02116ecc(struct ItemObject *a0, struct Unk0207d42cB **a1);
 void func_02116f00(struct ItemObject *a0, struct Unk0207d42cB **a1);
 void func_02116f34(struct ItemObject *a0, struct Unk0207d42cB **a1);

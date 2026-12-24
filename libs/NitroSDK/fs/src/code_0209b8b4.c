@@ -158,7 +158,7 @@ void func_0209ba74(struct Unk0209ba74 *a0) {
                     } else if (v12 == 3) {
                         v14 = 0x24b9;
                     }
-                    func_020d2c64(8, v14, v13, (s32(*)()) func_0209d824, 0);
+                    func_020d2c64(8, v14, v13, func_0209d824, 0);
                     a0->mUnk_1c = 3;
                     return;
                 case 1:

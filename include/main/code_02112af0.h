@@ -64,7 +64,7 @@ void func_02112fb8(struct ItemObject *a0, s32 a1);
 void func_02113030(struct Unk020c3b60 *a0, Vec3 *a1);
 void func_02113048(struct ItemObject *a0, struct Unk020b114c *a1, struct Unk020b114cB *a2);
 void func_02113074(struct Unk020ab798 *a0, struct Unk02113074 *a1);
-void func_021130b0(void *a0);
+void func_021130b0(struct ItemObject *a0);
 void func_02113124(struct ItemObject *a0);
 void func_02113184(struct ItemObject *a0, s32 *a1);
 void func_02113194(struct ItemObject *a0, s32 *a1);

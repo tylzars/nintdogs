@@ -244,8 +244,8 @@ void func_02110104(struct ItemObject *a0) {
     a0->mMotion.mRotation.mRows[2].z = b48.z;
     VEC_Add(v51, &a0->mMotion.mVelocity, v51);
     func_020aff08(a0, a0->mRadius, &a0->mHalfExtents, &a0->mFaceWeights,
-                  func_020b1d6c(a0->mStatus.mActiveFrames, a0->mRadius), (s32(*)()) func_021108b8, 0,
-                  (s32(*)()) func_021107c8, (s32(*)()) func_021107b4, (s32(*)()) func_0211078c);
+                  func_020b1d6c(a0->mStatus.mActiveFrames, a0->mRadius), func_021108b8, 0, func_021107c8,
+                  (s32(*)()) func_021107b4, func_0211078c);
     if (a0->mMotion.mPos.y >= 0x9f80) {
         a0->mMotion.mPos.y = 0x9f80;
         a0->mMotion.mVelocity.y = 0;

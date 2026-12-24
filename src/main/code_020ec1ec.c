@@ -166,8 +166,8 @@ struct Unk020ecadc *func_020ecadc(struct Unk0207d42cB **a0) {
     v1 = func_020038a8((s32 *) a0, 0x20);
     func_020dc008((struct Unk020dc008 *) v1);
     v1->mUnk_00 = 0x11;
-    v1->mUnk_10 = (s32(*)()) func_020ecb28;
-    v1->mUnk_14 = (s32(*)()) func_020ecbf4;
+    v1->mUnk_10 = func_020ecb28;
+    v1->mUnk_14 = func_020ecbf4;
     v1->mUnk_02 = 0;
     v1->mUnk_1c = 0;
     return v1;
@@ -346,19 +346,21 @@ struct Unk020dc008 *func_020ec730(struct Unk0207d42cB **a0) {
     v1 = func_020038a8((s32 *) a0, 0x1c);
     func_020dc008(v1);
     v1->mUnk_00 = 0x10;
-    v1->mUnk_10 = (s32(*)()) func_020ec778;
-    v1->mUnk_14 = (s32(*)()) func_020ec7e8;
+    v1->mUnk_10 = func_020ec778;
+    v1->mUnk_14 = func_020ec7e8;
     v1->mUnk_02 = 0;
     return v1;
 }
 
-u16 *func_020ec610(u32 a0, s32 a1) {
+u16 *func_020ec610(s32 a0, s32 a1) {
     u16 *v1;
+    u32 v4;
     struct DogObject *v2;
     struct Unk020208f4K *v3;
 
     v1 = data_021445f4;
-    switch (a0) {
+    v4 = a0;
+    switch (v4) {
         case 0x30000:
             v1 = func_020ce86c();
             break;

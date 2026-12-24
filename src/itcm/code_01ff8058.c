@@ -13,7 +13,7 @@
 #include "itcm/code_01ff8aa0.h"
 #include "sin_cos_table.h"
 
-void func_01ff8a30(s32 a0, MtxFx43 *a1) {
+void func_01ff8a30(struct NNSG3dRS *a0, MtxFx43 *a1) {
     struct DogObject *v1;
     s32 v4;
     s32 v3;

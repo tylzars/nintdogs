@@ -64,8 +64,7 @@
 #include "rom_archive_init_and_callbacks.h"
 #include "system_startup_init_calls.h"
 
-struct Unk02003fa4X data_02134f5c = {(s32(*)()) func_02005e64, (s32(*)()) func_02005e64, (s32(*)()) func_02005e64,
-                                     (s32(*)()) func_02005e64};
+struct Unk02003fa4X data_02134f5c = {(s32(*)()) func_02005e64, func_02005e64, (s32(*)()) func_02005e64, func_02005e64};
 
 void func_02005e64(void) {}
 
@@ -292,9 +291,9 @@ void func_020059f8(struct Unk02005988 *a0) {
     a0->mUnk_0e = 5;
     v2 = 0x10;
     if (a0->mUnk_0c == 0) {
-        a0->mUnk_14 = (s32(*)()) func_02005de4;
+        a0->mUnk_14 = func_02005de4;
     } else {
-        a0->mUnk_14 = (s32(*)()) func_02005dc0;
+        a0->mUnk_14 = func_02005dc0;
     }
     for (v1 = 0; v1 < 0xc0; v1++) {
         a0->mUnk_1a[v1] = v2;
@@ -313,9 +312,9 @@ void func_02005988(struct Unk02005988 *a0) {
     a0->mUnk_10 = func_02005a68;
     v2 = 0;
     if (a0->mUnk_0c == 0) {
-        a0->mUnk_14 = (s32(*)()) func_02005de4;
+        a0->mUnk_14 = func_02005de4;
     } else {
-        a0->mUnk_14 = (s32(*)()) func_02005dc0;
+        a0->mUnk_14 = func_02005dc0;
     }
     for (v1 = v2; v1 < 0xc0; v1++) {
         a0->mUnk_1a[v1] = v2;

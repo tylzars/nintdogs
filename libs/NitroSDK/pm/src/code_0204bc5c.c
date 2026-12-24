@@ -24,7 +24,7 @@ void func_0204c8d4(struct DogObject *a0) {
     func_0204c904(a0, 2);
 }
 
-void func_0204c8a8(void *a0) {
+void func_0204c8a8(struct DogObject *a0) {
     if (func_0204cc30(a0) != 0) {
         return;
     }
@@ -195,7 +195,7 @@ void func_0204c40c(struct DogObject *a0) {
     func_0204c448(a0, 0, 0);
 }
 
-void func_0204c3dc(void *a0) {
+void func_0204c3dc(struct DogObject *a0) {
     if (func_0204cc30(a0) != 0) {
         return;
     }

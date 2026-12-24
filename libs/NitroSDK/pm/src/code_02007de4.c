@@ -1511,11 +1511,11 @@ void func_0200f988(struct DogObject *a0) {
     func_0203e5e8(a0, 0x256);
 }
 
-void func_0200f978(void *a0) {
+void func_0200f978(struct DogObject *a0) {
     func_0200faec(a0, 1);
 }
 
-void func_0200f968(void *a0) {
+void func_0200f968(struct DogObject *a0) {
     func_0200faec(a0, 0);
 }
 
@@ -2347,7 +2347,7 @@ void func_0200dec0(struct DogObject *a0) {
     func_0202fa5c(a0);
 }
 
-void func_0200ddd8(void *a0) {
+void func_0200ddd8(struct DogObject *a0) {
     s16 v1;
 
     v1 = 0;
@@ -2482,7 +2482,7 @@ void func_0200d930(struct DogObject *a0) {
     func_0200da50(a0, func_02039708_inline(0xc8) == 0, func_02039708_inline(0xc8) == 0);
 }
 
-void func_0200d7d0(void *a0) {
+void func_0200d7d0(struct DogObject *a0) {
     s32 v1;
 
     v1 = 0;

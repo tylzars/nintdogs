@@ -43,9 +43,9 @@ void func_02111dac(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     struct Unk0210c79c *v1;
 
     func_020a7924(a0, 0x3b);
-    a0->mEnterStateCallback = (s32(*)()) func_02111c54;
-    a0->mUpdateStateCallback = (s32(*)()) func_0211194c;
-    a0->mRemoveCallback = (s32(*)()) func_02111da8;
+    a0->mEnterStateCallback = func_02111c54;
+    a0->mUpdateStateCallback = func_0211194c;
+    a0->mRemoveCallback = func_02111da8;
     a0->mWork = func_020038a8((s32 *) a1, 4);
     v1 = a0->mWork;
     v1->mUnk_00 = func_0211a1e4(0x1a);
@@ -53,7 +53,7 @@ void func_02111dac(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     a0->mStatus.mReactionOverride = 2;
 }
 
-void func_02111da8(void) {}
+void func_02111da8(struct ItemObject *a0) {}
 
 void func_02111c54(struct ItemObject *a0) {
     s32 v1;
@@ -196,8 +196,8 @@ void func_02111a30(struct ItemObject *a0) {
     a0->mMotion.mRotation.mRows[2].y = b48.y;
     a0->mMotion.mRotation.mRows[2].z = b48.z;
     func_020aff08(a0, a0->mRadius, &a0->mHalfExtents, &a0->mFaceWeights,
-                  func_020b1d6c(a0->mStatus.mActiveFrames, a0->mRadius), (s32(*)()) func_02111c3c, 0,
-                  (s32(*)()) func_02111c08, (s32(*)()) func_02111bec, (s32(*)()) func_02111b8c);
+                  func_020b1d6c(a0->mStatus.mActiveFrames, a0->mRadius), func_02111c3c, 0, func_02111c08,
+                  (s32(*)()) func_02111bec, func_02111b8c);
 }
 
 void func_0211194c(struct ItemObject *a0) {
@@ -218,8 +218,8 @@ void func_0211194c(struct ItemObject *a0) {
             v2 = v3->mUnk_00;
             func_020b26f0(a0, v2->mUnk_48, v2->mUnk_4c, v2->mUnk_50, v2->mUnk_54, v2->mUnk_58, 4);
             func_020aff08(a0, a0->mRadius, &a0->mHalfExtents, &a0->mFaceWeights,
-                          func_020b1d6c(a0->mStatus.mActiveFrames, a0->mRadius), (s32(*)()) func_02111c3c, 0,
-                          (s32(*)()) func_02111c08, (s32(*)()) func_02111bec, (s32(*)()) func_02111b8c);
+                          func_020b1d6c(a0->mStatus.mActiveFrames, a0->mRadius), func_02111c3c, 0, func_02111c08,
+                          (s32(*)()) func_02111bec, func_02111b8c);
             break;
         case 0:
         default:

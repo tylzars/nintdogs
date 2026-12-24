@@ -3897,11 +3897,11 @@ void func_ov003_0218ecd8(struct DogObject *a0) {
     func_ov003_0218ed04(a0, 0, 0, 0, 1);
 }
 
-void func_ov003_0218eca4(void *a0) {
+void func_ov003_0218eca4(struct DogObject *a0) {
     func_ov003_0218ed04(a0, 1, 0, 1, func_0203535c(a0));
 }
 
-void func_ov003_0218ec30(void *a0) {
+void func_ov003_0218ec30(struct DogObject *a0) {
     s32 v1;
     s32 v2;
 
@@ -3910,7 +3910,7 @@ void func_ov003_0218ec30(void *a0) {
     func_ov003_0218ed04(a0, 0, v2, v1, func_0203535c(a0));
 }
 
-void func_ov003_0218ebbc(void *a0) {
+void func_ov003_0218ebbc(struct DogObject *a0) {
     s32 v1;
     s32 v2;
 

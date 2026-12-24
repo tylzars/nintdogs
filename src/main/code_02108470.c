@@ -42,9 +42,8 @@
 #include "main/code_02107b64.h"
 #include "screen_data_unpack.h"
 
-struct Unk02144f7cB data_021470dc = {(s32(*)()) func_021086a4, (s32(*)()) func_02108514, (s32(*)()) func_02108510,
-                                     (s32(*)()) func_0210850c, (s32(*)()) func_02108508, (s32(*)()) func_021084f0,
-                                     (s32(*)()) func_021084c8, (s32(*)()) func_02108470};
+struct Unk02144f7cB data_021470dc = {func_021086a4, func_02108514, func_02108510, func_0210850c,
+                                     func_02108508, func_021084f0, func_021084c8, func_02108470};
 
 u16 data_021470cc[4] = {3, 4, 0xffff, 0};
 u16 data_021470d4[4] = {0, 1, 2, 0xffff};

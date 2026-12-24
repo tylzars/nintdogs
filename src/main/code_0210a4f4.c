@@ -68,16 +68,16 @@
 struct SceneHandlers data_02147964 = {0,
                                       '@@@@',
                                       'Test',
-                                      (s32(*)()) func_0210b1a4,
-                                      (s32(*)()) func_0210b1a0,
-                                      (s32(*)()) func_0210b19c,
-                                      (s32(*)()) func_0210af98,
-                                      (s32(*)()) func_0210af94,
+                                      func_0210b1a4,
+                                      func_0210b1a0,
+                                      func_0210b19c,
+                                      func_0210af98,
+                                      func_0210af94,
                                       (s32(*)()) func_0210af90,
-                                      (s32(*)()) func_0210af8c,
-                                      (s32(*)()) func_0210af54,
-                                      (s32(*)()) func_0210af48,
-                                      (s32(*)()) func_0210af18};
+                                      func_0210af8c,
+                                      func_0210af54,
+                                      func_0210af48,
+                                      func_0210af18};
 
 s32 data_02147960 = -1;
 s32 data_0214795c = -1;
@@ -172,7 +172,7 @@ void func_0210af98(struct Unk0210b1a4 *a0) {
     if ((u16) (gKeyState.mPressed & 1) == 0) {
         return;
     }
-    func_020d2c64(7, a0->mUnk_08, a0->mUnk_0a, (s32(*)()) func_020ed0ac, 0);
+    func_020d2c64(7, a0->mUnk_08, a0->mUnk_0a, func_020ed0ac, 0);
 }
 
 void func_0210af94(void) {}
@@ -426,8 +426,9 @@ u16 *func_0210a7a4(void) {
 
 u16 data_0215a038[12];
 
-u16 *func_0210a4f4(u32 a0, s32 a1) {
+u16 *func_0210a4f4(s32 a0, s32 a1) {
     u16 *v1;
+    u32 v14;
     struct Unk02159e7cB *v2;
     struct Unk020d9938C *v4;
     s32 v5;
@@ -455,7 +456,8 @@ u16 *func_0210a4f4(u32 a0, s32 a1) {
         v3++;
         v4++;
     } while (v3 < 3);
-    switch (a0) {
+    v14 = a0;
+    switch (v14) {
         case 0x30002:
             v7 = 0;
             switch (a1) {

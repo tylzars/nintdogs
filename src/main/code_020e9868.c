@@ -130,7 +130,7 @@ u16 *func_020ea260(s32 a0, s32 a1) {
     return v2;
 }
 
-u16 *func_020ea1a0(s32 a0) {
+u16 *func_020ea1a0(s32 a0, s32 a1) {
     u16 *v1;
     struct Unk020cf000 *v2;
 
@@ -213,10 +213,10 @@ s32 func_020e9f10(struct Unk0203b934_108 *a0) {
                         v5 = v3->mUnk_00;
                         switch (v5) {
                             case 3:
-                                func_020d2c64(2, 0xd23, 0, (s32(*)())(func_020ea1a0), 0);
+                                func_020d2c64(2, 0xd23, 0, func_020ea1a0, 0);
                                 break;
                             case 4:
-                                func_020d2c64(2, 0xd22, 0, (s32(*)())(func_020ea1a0), 0);
+                                func_020d2c64(2, 0xd22, 0, func_020ea1a0, 0);
                                 break;
                         }
                     }
@@ -225,10 +225,10 @@ s32 func_020e9f10(struct Unk0203b934_108 *a0) {
                     v6 = v3->mUnk_00;
                     switch (v6) {
                         case 3:
-                            func_020d2c64(2, 0xd2b, 0, (s32(*)())(func_020ea1a0), 0);
+                            func_020d2c64(2, 0xd2b, 0, func_020ea1a0, 0);
                             break;
                         case 4:
-                            func_020d2c64(2, 0xd2a, 0, (s32(*)())(func_020ea1a0), 0);
+                            func_020d2c64(2, 0xd2a, 0, func_020ea1a0, 0);
                             break;
                     }
                     break;

@@ -17,7 +17,7 @@ extern s32 data_02140c18;
 extern struct Unk0213eaa8B data_02140c1c;
 
 void func_020c4038(struct ItemObject *a0);
-void func_020c4234(void);
+void func_020c4234(struct ItemObject *a0);
 void func_020c4238(struct ItemObject *a0, struct Unk0207d42cB **a1);
 void func_020c42ac(struct ItemObject *a0, struct Unk0207d42cB **a1);
 void func_020c4320(struct ItemObject *a0, struct Unk0207d42cB **a1);
@@ -30,6 +30,6 @@ void func_020c48c4(struct ItemObject *a0, s32 a1);
 void func_020c48d0(struct Unk020c3b60 *a0, Vec3 *a1);
 void func_020c48ec(struct ItemObject *a0, struct Unk020b114c *a1, struct Unk020b114cB *a2);
 void func_020c4920(struct Unk020ab798 *a0, Vec3 *a1);
-void func_020c4938(void *a0);
+void func_020c4938(struct ItemObject *a0);
 void func_020c4ab0(struct ItemObject *a0);
 void func_020c4abc(struct ItemObject *a0, struct Unk0207d42cB **a1);

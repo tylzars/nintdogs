@@ -2249,47 +2249,47 @@ void func_0203ec80(struct Unk0203ec80E *a0, s32 a1) {
         v5 = a0->mUnk_94;
         v5->mSaveData = func_0203ec80_inline3(a0->mUnk_78);
         func_020ca4b0(&v5->mModelObject.mNode, func_01ffb34c);
-        func_020ca7d8(&v5->mModelObject, 2, (s32(*)()) func_01ffb034);
-        func_020ca7d8(&v5->mModelObject, 3, (s32(*)()) func_01ffad94);
-        func_020ca7d8(&v5->mModelObject, 4, (s32(*)()) func_01ffabf4);
-        func_020ca7d8(&v5->mModelObject, 5, (s32(*)()) func_01ffabc0);
-        func_020ca7d8(&v5->mModelObject, 6, (s32(*)()) func_01ffb024);
-        func_020ca7d8(&v5->mModelObject, 7, (s32(*)()) func_01ffad84);
-        func_020ca7d8(&v5->mModelObject, 8, (s32(*)()) func_01ffabe4);
-        func_020ca7d8(&v5->mModelObject, 9, (s32(*)()) func_01ffab98);
-        func_020ca7d8(&v5->mModelObject, 0xa, (s32(*)()) func_01ffa590);
-        func_020ca7d8(&v5->mModelObject, 0xb, (s32(*)()) func_01ffa10c);
-        func_020ca7d8(&v5->mModelObject, 0xc, (s32(*)()) func_01ff9b1c);
+        func_020ca7d8(&v5->mModelObject, 2, func_01ffb034);
+        func_020ca7d8(&v5->mModelObject, 3, func_01ffad94);
+        func_020ca7d8(&v5->mModelObject, 4, func_01ffabf4);
+        func_020ca7d8(&v5->mModelObject, 5, func_01ffabc0);
+        func_020ca7d8(&v5->mModelObject, 6, func_01ffb024);
+        func_020ca7d8(&v5->mModelObject, 7, func_01ffad84);
+        func_020ca7d8(&v5->mModelObject, 8, func_01ffabe4);
+        func_020ca7d8(&v5->mModelObject, 9, func_01ffab98);
+        func_020ca7d8(&v5->mModelObject, 0xa, func_01ffa590);
+        func_020ca7d8(&v5->mModelObject, 0xb, func_01ffa10c);
+        func_020ca7d8(&v5->mModelObject, 0xc, func_01ff9b1c);
         switch (data_0213aa1c[v5->mSaveData->mUnk_00].mUnk_11) {
             case 0:
-                func_020ca7d8(&v5->mModelObject, 0xd, (s32(*)()) func_01ff9418);
-                func_020ca7d8(&v5->mModelObject, 0xe, (s32(*)()) func_01ff93f8);
-                func_020ca7d8(&v5->mModelObject, 0xf, (s32(*)()) func_01ff9408);
-                func_020ca7d8(&v5->mModelObject, 0x10, (s32(*)()) func_01ff93e8);
+                func_020ca7d8(&v5->mModelObject, 0xd, func_01ff9418);
+                func_020ca7d8(&v5->mModelObject, 0xe, func_01ff93f8);
+                func_020ca7d8(&v5->mModelObject, 0xf, func_01ff9408);
+                func_020ca7d8(&v5->mModelObject, 0x10, func_01ff93e8);
                 break;
             case 1:
             case 2:
             case 3:
-                func_020ca7d8(&v5->mModelObject, 0xd, (s32(*)()) func_01ff9418);
-                func_020ca7d8(&v5->mModelObject, 0xf, (s32(*)()) func_01ff9408);
+                func_020ca7d8(&v5->mModelObject, 0xd, func_01ff9418);
+                func_020ca7d8(&v5->mModelObject, 0xf, func_01ff9408);
                 break;
         }
-        func_020ca7d8(&v5->mModelObject, 0x11, (s32(*)()) func_01ff93c0);
-        func_020ca7d8(&v5->mModelObject, 0x12, (s32(*)()) func_01ff92c0);
-        func_020ca7d8(&v5->mModelObject, 0x16, (s32(*)()) func_01ff929c);
-        func_020ca7d8(&v5->mModelObject, 0x1a, (s32(*)()) func_01ff9274);
+        func_020ca7d8(&v5->mModelObject, 0x11, func_01ff93c0);
+        func_020ca7d8(&v5->mModelObject, 0x12, func_01ff92c0);
+        func_020ca7d8(&v5->mModelObject, 0x16, func_01ff929c);
+        func_020ca7d8(&v5->mModelObject, 0x1a, func_01ff9274);
         switch (data_0213aa1c[v5->mSaveData->mUnk_00].mUnk_13) {
             case 0:
-                func_020ca7d8(&v5->mModelObject, 0x1b, (s32(*)()) func_01ff8e40);
+                func_020ca7d8(&v5->mModelObject, 0x1b, func_01ff8e40);
                 break;
             case 1:
-                func_020ca7d8(&v5->mModelObject, 0x1b, (s32(*)()) func_01ff8e40);
-                func_020ca7d8(&v5->mModelObject, 0x1c, (s32(*)()) func_01ff8aa0);
+                func_020ca7d8(&v5->mModelObject, 0x1b, func_01ff8e40);
+                func_020ca7d8(&v5->mModelObject, 0x1c, func_01ff8aa0);
                 break;
             case 2:
-                func_020ca7d8(&v5->mModelObject, 0x1b, (s32(*)()) func_01ff8e40);
-                func_020ca7d8(&v5->mModelObject, 0x1c, (s32(*)()) func_01ff8aa0);
-                func_020ca7d8(&v5->mModelObject, 0x1d, (s32(*)()) func_01ff8a30);
+                func_020ca7d8(&v5->mModelObject, 0x1b, func_01ff8e40);
+                func_020ca7d8(&v5->mModelObject, 0x1c, func_01ff8aa0);
+                func_020ca7d8(&v5->mModelObject, 0x1d, func_01ff8a30);
                 break;
         }
         v5->mModelObject.mModelFlags |= 4;
@@ -3199,32 +3199,32 @@ static inline u8 func_0203dfa0_inline(struct DogObject *a0, s16 a1) {
 
 s16 data_02139c70[5][2] = {{2, 1}, {-1, -1}, {0, -1}, {-1, -1}, {-1, -1}};
 s32 data_02139cfc[7] = {0x10000, 0x10000, 0x10000, 0x10000, 0x20000, 0x20000, 0x1000};
-void (*data_02139ea8[25])(void *) = {
-    (void (*)(void *)) func_0203b40c,
-    (void (*)(void *)) func_0203b40c,
-    (void (*)(void *)) func_0203b3c4,
-    (void (*)(void *)) func_0203b384,
-    (void (*)(void *)) func_02033c98,
-    (void (*)(void *)) func_02033c98,
-    (void (*)(void *)) func_02033c98,
-    (void (*)(void *)) func_02033c98,
-    (void (*)(void *)) func_02033c98,
-    (void (*)(void *)) func_02033c98,
+void (*data_02139ea8[25])(struct DogObject *) = {
+    func_0203b40c,
+    func_0203b40c,
+    func_0203b3c4,
+    func_0203b384,
+    func_02033c98,
+    func_02033c98,
+    func_02033c98,
+    func_02033c98,
+    func_02033c98,
+    func_02033c98,
     0,
     0,
     0,
     0,
-    (void (*)(void *)) func_02033c98,
-    (void (*)(void *)) func_02033c98,
-    (void (*)(void *)) func_02033c98,
-    (void (*)(void *)) func_02033c98,
-    (void (*)(void *)) func_02033c98,
+    func_02033c98,
+    func_02033c98,
+    func_02033c98,
+    func_02033c98,
+    func_02033c98,
     0,
     0,
     0,
     0,
-    (void (*)(void *)) func_0203b40c,
-    (void (*)(void *)) func_0203b40c,
+    func_0203b40c,
+    func_0203b40c,
 };
 s32 data_02139d18[7] = {0x24000, 0x24000, 0x24000, 0x24000, 0x48000, 0x48000, 0x4000};
 struct Unk01ffada4_108 data_02139b98[2] = {{0x73b, 0x5b6}, {0x37b, 0x35a}};
@@ -3249,8 +3249,8 @@ s16 data_0213a60c[15][15] = {{-1, 172, 178, 179, 186, 192, 193, 202, 203, 220, 2
                              {167, 177, 184, 185, 191, 198, 199, 212, 217, 222, 223, 226, -1, 230, 231},
                              {170, 176, 184, 185, 190, 198, 199, 218, 213, 222, 223, 226, 227, -1, 231},
                              {171, 177, 184, 185, 191, 198, 199, 212, 219, 222, 223, 226, 227, 230, -1}};
-s32 (*data_02139cb4[6])() = {(s32(*)()) func_020266e8, (s32(*)()) func_0202674c, (s32(*)()) func_02026a9c,
-                             (s32(*)()) func_02026928, (s32(*)()) func_020268cc, (s32(*)()) func_0202686c};
+void (*data_02139cb4[6])(struct DogObject *) = {func_020266e8, func_0202674c, func_02026a9c,
+                                                func_02026928, func_020268cc, func_0202686c};
 u16 data_02139ba8[9] = {0x7d0, 0x7d0, 0x1770, 0x1770, 0x1770, 0x7d0, 0x7d0, 0x1770, 0x1770};
 s32 data_02139d34[7] = {0x40000, 0x40000, 0x40000, 0x40000, 0x80000, 0x80000, 0x9000};
 char data_02139c5c[] = "Tan_breath_a.nsbca";
@@ -4171,7 +4171,7 @@ void func_0203b40c(struct DogObject *a0) {
     a0->mUnk_12e = 0;
 }
 
-void func_0203b3c4(struct DogObject *a0, s32 a1, s32 a2, s32 a3) {
+void func_0203b3c4(struct DogObject *a0) {
     if (a0->mMoveState == 1) {
         a0->mLookTargetPos = a0->mMoveTargetPos;
     } else {
@@ -16403,32 +16403,32 @@ struct Unk0213aa1c data_0213aa1c[25] = {
 };
 s16 data_02139d94[5][6] = {
     {1, -1, 0, 0, 0, 0}, {2, 3, 4, -1, 0, 0}, {-1, 0, 0, 0, 0, 0}, {-1, 0, 0, 0, 0, 0}, {-1, 0, 0, 0, 0, 0}};
-void (*data_0213a1a4[46])(void *) = {
+void (*data_0213a1a4[46])() = {
     0,
-    (void (*)(void *)) func_0202ba94,
-    (void (*)(void *)) func_0202ba40,
-    (void (*)(void *)) func_0202b9ec,
-    (void (*)(void *)) func_0202b904,
-    (void (*)(void *)) func_0202b090,
-    (void (*)(void *)) func_0202a9cc,
-    (void (*)(void *)) func_0202bdb0,
-    (void (*)(void *)) func_0202bd94,
-    (void (*)(void *)) func_0202bd78,
-    (void (*)(void *)) func_0202bd5c,
-    (void (*)(void *)) func_0202bd40,
-    (void (*)(void *)) func_0202bd24,
-    (void (*)(void *)) func_0202bd08,
-    (void (*)(void *)) func_0202bcec,
-    (void (*)(void *)) func_0202bcd0,
-    (void (*)(void *)) func_0202bcb4,
-    (void (*)(void *)) func_0202bc98,
-    (void (*)(void *)) func_0202bc7c,
-    (void (*)(void *)) func_0202bc60,
-    (void (*)(void *)) func_0202bc44,
-    (void (*)(void *)) func_0202bc28,
-    (void (*)(void *)) func_0202bc0c,
-    (void (*)(void *)) func_0202bbf0,
-    (void (*)(void *)) func_0202bbd4,
+    func_0202ba94,
+    func_0202ba40,
+    func_0202b9ec,
+    func_0202b904,
+    func_0202b090,
+    func_0202a9cc,
+    func_0202bdb0,
+    func_0202bd94,
+    func_0202bd78,
+    func_0202bd5c,
+    func_0202bd40,
+    func_0202bd24,
+    func_0202bd08,
+    func_0202bcec,
+    func_0202bcd0,
+    func_0202bcb4,
+    func_0202bc98,
+    func_0202bc7c,
+    func_0202bc60,
+    func_0202bc44,
+    func_0202bc28,
+    func_0202bc0c,
+    func_0202bbf0,
+    func_0202bbd4,
     0,
     0,
     0,
@@ -17798,7 +17798,7 @@ void func_01ffb34c(void *a0) {
     func_01ffe160(a0);
 }
 
-void func_01ffb044(s32 a0, MtxFx43 *a1, s32 a2) {
+void func_01ffb044(struct NNSG3dRS *a0, MtxFx43 *a1, s32 a2) {
     struct DogObject *v1;
     s8 *v2;
     s32 v3;
@@ -17905,15 +17905,15 @@ void func_01ffb044(s32 a0, MtxFx43 *a1, s32 a2) {
     MI_Copy48B(a1, &v1->mUnk_64c[a2]);
 }
 
-void func_01ffb034(s32 a0, MtxFx43 *a1) {
+void func_01ffb034(struct NNSG3dRS *a0, MtxFx43 *a1) {
     func_01ffb044(a0, a1, 0);
 }
 
-void func_01ffb024(s32 a0, MtxFx43 *a1) {
+void func_01ffb024(struct NNSG3dRS *a0, MtxFx43 *a1) {
     func_01ffb044(a0, a1, 1);
 }
 
-void func_01ffada4(s32 a0, MtxFx43 *a1, s32 a2) {
+void func_01ffada4(struct NNSG3dRS *a0, MtxFx43 *a1, s32 a2) {
     struct DogObject *v1;
     s32 v2;
     s32 v5;
@@ -17993,15 +17993,15 @@ void func_01ffada4(s32 a0, MtxFx43 *a1, s32 a2) {
     MI_Copy48B(a1, &v1->mUnk_6ac[a2]);
 }
 
-void func_01ffad94(s32 a0, MtxFx43 *a1) {
+void func_01ffad94(struct NNSG3dRS *a0, MtxFx43 *a1) {
     func_01ffada4(a0, a1, 0);
 }
 
-void func_01ffad84(s32 a0, MtxFx43 *a1) {
+void func_01ffad84(struct NNSG3dRS *a0, MtxFx43 *a1) {
     func_01ffada4(a0, a1, 1);
 }
 
-void func_01ffac04(s32 a0, MtxFx43 *a1, s32 a2) {
+void func_01ffac04(struct NNSG3dRS *a0, MtxFx43 *a1, s32 a2) {
     struct DogObject *v1;
     s32 v2;
     s32 v5;
@@ -18052,22 +18052,22 @@ void func_01ffac04(s32 a0, MtxFx43 *a1, s32 a2) {
     MI_Copy48B(a1, &v1->mUnk_70c[a2]);
 }
 
-void func_01ffabf4(s32 a0, MtxFx43 *a1) {
+void func_01ffabf4(struct NNSG3dRS *a0, MtxFx43 *a1) {
     func_01ffac04(a0, a1, 0);
 }
 
-void func_01ffabe4(s32 a0, MtxFx43 *a1) {
+void func_01ffabe4(struct NNSG3dRS *a0, MtxFx43 *a1) {
     func_01ffac04(a0, a1, 1);
 }
 
-void func_01ffabc0(s32 a0, MtxFx43 *a1) {
+void func_01ffabc0(struct NNSG3dRS *a0, MtxFx43 *a1) {
     struct DogObject *v1;
 
     v1 = (struct DogObject *) data_027c0b64;
     func_01ff8894(a1, &v1->mWorldMtx, &v1->mUnk_30c[0]);
 }
 
-void func_01ffab98(s32 a0, MtxFx43 *a1) {
+void func_01ffab98(struct NNSG3dRS *a0, MtxFx43 *a1) {
     struct DogObject *v1;
     s32 v2;
 

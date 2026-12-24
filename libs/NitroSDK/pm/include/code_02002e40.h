@@ -213,9 +213,9 @@ struct Unk02003970 {
 
 struct Unk02003fa4X {
     /* 0 */ s32 (*mUnk_00)();
-    /* 4 */ s32 (*mUnk_04)();
+    /* 4 */ void (*mUnk_04)();
     /* 8 */ s32 (*mUnk_08)();
-    /* c */ s32 (*mUnk_0c)();
+    /* c */ void (*mUnk_0c)();
 };
 
 struct Unk020042d8Z {
@@ -273,7 +273,7 @@ struct Unk02005988 {
     /* 0c */ u16 mUnk_0c;
     /* 0e */ s16 mUnk_0e;
     /* 10 */ void (*mUnk_10)(struct Unk02005988 *);
-    /* 14 */ s32 (*mUnk_14)();
+    /* 14 */ void (*mUnk_14)();
     /* 18 */ s16 mUnk_18;
     /* 1a */ s8 mUnk_1a[0xc0];
 };
@@ -640,16 +640,16 @@ struct SceneHandlers {
     /* 00 */ u32 mUnk_00;
     /* 04 */ u32 mUnk_04;
     /* 08 */ u32 mUnk_08;
-    /* 0c */ s32 (*mInit)();
-    /* 10 */ s32 (*mUpdate)();
-    /* 14 */ s32 (*mSetupMain)();
-    /* 18 */ s32 (*mUpdateMain)();
-    /* 1c */ s32 (*mBeforeTransfer)();
+    /* 0c */ void (*mInit)();
+    /* 10 */ void (*mUpdate)();
+    /* 14 */ void (*mSetupMain)();
+    /* 18 */ void (*mUpdateMain)();
+    /* 1c */ void (*mBeforeTransfer)();
     /* 20 */ s32 (*mAfterTransfer)();
-    /* 24 */ s32 (*mSetupEnter)();
-    /* 28 */ s32 (*mUpdateEnter)();
-    /* 2c */ s32 (*mSetupLeave)();
-    /* 30 */ s32 (*mUpdateLeave)();
+    /* 24 */ void (*mSetupEnter)();
+    /* 28 */ void (*mUpdateEnter)();
+    /* 2c */ void (*mSetupLeave)();
+    /* 30 */ void (*mUpdateLeave)();
 };
 
 struct Unk0214d758 {

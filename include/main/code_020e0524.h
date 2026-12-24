@@ -13,8 +13,8 @@ struct Unk020e0e90 {
     /* 06 */ s16 mUnk_06;
     /* 08 */ u8 pad_08[0x4];
     /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 (*mUnk_10)();
-    /* 14 */ s32 (*mUnk_14)();
+    /* 10 */ void (*mUnk_10)();
+    /* 14 */ void (*mUnk_14)();
     /* 18 */ s32 mUnk_18;
     /* 1c */ s16 mUnk_1c;
     /* 1e */ s16 mUnk_1e;

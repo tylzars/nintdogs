@@ -38,9 +38,8 @@
 #include "ov006/code_021609f4.h"
 #include "screen_data_unpack.h"
 
-struct Unk02144f7cB data_02147390 = {(s32(*)()) func_021091d4, (s32(*)()) func_021090ac, (s32(*)()) func_02109098,
-                                     (s32(*)()) func_02108fc8, (s32(*)()) func_02108f0c, (s32(*)()) func_02108ee0,
-                                     (s32(*)()) func_02108e70, (s32(*)()) func_02108e44};
+struct Unk02144f7cB data_02147390 = {func_021091d4, func_021090ac, func_02109098, func_02108fc8,
+                                     func_02108f0c, func_02108ee0, func_02108e70, func_02108e44};
 
 u16 data_0214736c[2] = {0, 0xffff};
 u16 data_02147370[8] = {0xb, 0xc, 0xd, 0xe, 0xf, 0x10, 0xffff, 0};

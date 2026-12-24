@@ -53,16 +53,16 @@
 struct SceneHandlers data_0214b3e4 = {0,
                                       'stem',
                                       'OpSy',
-                                      (s32(*)()) func_0211bed4,
-                                      (s32(*)()) func_0211bed0,
-                                      (s32(*)()) func_0211becc,
-                                      (s32(*)()) func_0211b6c8,
-                                      (s32(*)()) func_0211b548,
+                                      func_0211bed4,
+                                      func_0211bed0,
+                                      func_0211becc,
+                                      func_0211b6c8,
+                                      func_0211b548,
                                       (s32(*)()) func_0211b544,
-                                      (s32(*)()) func_0211b540,
-                                      (s32(*)()) func_0211b534,
-                                      (s32(*)()) func_0211b530,
-                                      (s32(*)()) func_0211b514};
+                                      func_0211b540,
+                                      func_0211b534,
+                                      func_0211b530,
+                                      func_0211b514};
 const u8 data_02131868[18] = {0, 1, 4, 5, 6, 7, 2, 3, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17};
 const struct Unk0211b6c8T data_02131854[4] = {{{0, 1}}, {{4, 5}}, {{6, 7}}, {{2, 3}}};
 const struct Unk0211b6c8U data_0213184c[4] = {{0, 1}, {4, 5}, {6, 7}, {2, 3}};

@@ -37,12 +37,12 @@
 #include "code_020742bc.h"
 
 s32 func_020cacf0(struct Unk020cb784Z *a0, struct Unk02085e88 *a1, struct Unk02086528 *a2, struct Unk020861a4Z a3,
-                  struct Unk020861a4Z a4, s32 a5, s32 a6, u16 *a7, s32 a8, s32 (*a9)()) {
+                  struct Unk020861a4Z a4, s32 a5, s32 a6, u16 *a7, s32 a8, u16 *(*a9)(s32, s32)) {
     return func_020cad58(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, 0);
 }
 
 s32 func_020cac88(struct Unk020cb784Z *a0, struct Unk02085e88 *a1, struct Unk02086528 *a2, struct Unk020861a4Z a3,
-                  struct Unk020861a4Z a4, s32 a5, s32 a6, u16 *a7, s32 a8, s32 (*a9)(), s32 a10) {
+                  struct Unk020861a4Z a4, s32 a5, s32 a6, u16 *a7, s32 a8, u16 *(*a9)(s32, s32), s32 a10) {
     return func_020cad58(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10);
 }
 
@@ -213,7 +213,7 @@ void func_020ca7f0(struct ModelObject *a0, s32 a1, s32 a2) {
     func_020ca864(a0, 0, a0->mNsbcaAnims);
 }
 
-void func_020ca7d8(struct ModelObject *a0, s32 a1, s32 (*a2)()) {
+void func_020ca7d8(struct ModelObject *a0, s32 a1, void (*a2)(struct NNSG3dRS *, MtxFx43 *)) {
     a0->mModel->mUnk_5c[(s16) a1].mUnk_08 = a2;
 }
 

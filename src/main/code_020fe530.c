@@ -48,16 +48,16 @@
 struct SceneHandlers data_02145598 = {0,
                                       'Grp@',
                                       'Item',
-                                      (s32(*)()) func_020fee80,
-                                      (s32(*)()) func_020fee7c,
-                                      (s32(*)()) func_020fee58,
-                                      (s32(*)()) func_020fec8c,
-                                      (s32(*)()) func_020fec88,
+                                      func_020fee80,
+                                      func_020fee7c,
+                                      func_020fee58,
+                                      func_020fec8c,
+                                      func_020fec88,
                                       (s32(*)()) func_020fec84,
-                                      (s32(*)()) func_020febec,
-                                      (s32(*)()) func_020feb34,
-                                      (s32(*)()) func_020feafc,
-                                      (s32(*)()) func_020fea64};
+                                      func_020febec,
+                                      func_020feb34,
+                                      func_020feafc,
+                                      func_020fea64};
 
 s32 func_020ff0c8(void) {
     return data_0215a028->mHeapStateRecorded;

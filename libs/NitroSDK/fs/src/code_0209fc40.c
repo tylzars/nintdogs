@@ -99,8 +99,8 @@ void func_020a0378(struct Unk0209fea8 *a0) {
     } while (v9 < a0->mUnk_3c);
 }
 
-void func_0209ff1c(struct Unk0209fea8 *a0, s32 (*a1)(), struct Unk0209ff1cY *a2, u16 *a3, s32 a4, s32 a5, s32 a6,
-                   s32 a7, s32 a8) {
+void func_0209ff1c(struct Unk0209fea8 *a0, void (*a1)(s32, s32), struct Unk0209ff1cY *a2, u16 *a3, s32 a4, s32 a5,
+                   s32 a6, s32 a7, s32 a8) {
     s32 v2;
     s32 v8;
     s32 v7;

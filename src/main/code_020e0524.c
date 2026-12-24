@@ -145,8 +145,8 @@ struct Unk020e0e90 *func_020e0e38(struct Unk0207d42cB **a0) {
     v1 = func_020038a8(a0, 0x28);
     func_020dc008((struct Unk020dc008 *) v1);
     v1->mUnk_00 = 1;
-    v1->mUnk_10 = (s32(*)()) func_020e0e90;
-    v1->mUnk_14 = (s32(*)()) func_020e1324;
+    v1->mUnk_10 = func_020e0e90;
+    v1->mUnk_14 = func_020e1324;
     v1->mUnk_1c = 0;
     v1->mUnk_1e = 0;
     v1->mUnk_20 = 0;

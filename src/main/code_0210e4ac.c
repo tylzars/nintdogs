@@ -116,17 +116,17 @@ void func_0210ef28(struct Unk02159e0c *a0) {
 }
 
 void func_0210ef0c(void) {
-    func_020a7108((s32(*)()) func_0210ef28, func_0210efa4);
+    func_020a7108(func_0210ef28, func_0210efa4);
 }
 
 void func_0210ee70(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     struct Unk0210e4acC *v1;
 
     func_020a7924(a0, 0x45);
-    a0->mEnterStateCallback = (s32(*)()) func_0210ed0c;
-    a0->mUpdateStateCallback = (s32(*)()) func_0210de0c;
-    a0->mRemoveCallback = (s32(*)()) func_0210edfc;
-    a0->mMoveLevelCallback = (s32(*)()) func_0210ddd0;
+    a0->mEnterStateCallback = func_0210ed0c;
+    a0->mUpdateStateCallback = func_0210de0c;
+    a0->mRemoveCallback = func_0210edfc;
+    a0->mMoveLevelCallback = func_0210ddd0;
     a0->mWork = func_020038a8((s32 *) a1, 0x20);
     a0->mModelObject.mScale.x = 0x6000;
     a0->mModelObject.mScale.y = 0x6000;
@@ -140,7 +140,7 @@ void func_0210ee70(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     a0->mStatus.mShadowScale = 0x3e8;
 }
 
-void func_0210edfc(struct ItemObject *a0, s32 a1, s32 a2) {
+void func_0210edfc(struct ItemObject *a0) {
     struct Unk0210e4acC *v1;
     struct Unk02081174 *v2;
     struct Unk02111fc4 *v3;

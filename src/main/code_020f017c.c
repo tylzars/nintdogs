@@ -64,16 +64,16 @@
 struct SceneHandlers data_02144a9c = {0,
                                       'h---',
                                       'Touc',
-                                      (s32(*)()) func_020f01a8,
-                                      (s32(*)()) func_020f01a4,
-                                      (s32(*)()) func_020f01a0,
-                                      (s32(*)()) func_020f019c,
-                                      (s32(*)()) func_020f0198,
+                                      func_020f01a8,
+                                      func_020f01a4,
+                                      func_020f01a0,
+                                      func_020f019c,
+                                      func_020f0198,
                                       (s32(*)()) func_020f0194,
-                                      (s32(*)()) func_020f0190,
-                                      (s32(*)()) func_020f0184,
-                                      (s32(*)()) func_020f0180,
-                                      (s32(*)()) func_020f017c};
+                                      func_020f0190,
+                                      func_020f0184,
+                                      func_020f0180,
+                                      func_020f017c};
 
 static inline struct Unk020f05e0 *func_020f01e8_inline(struct Console *a0) {
     return (struct Unk020f05e0 *) a0->mSceneWork;

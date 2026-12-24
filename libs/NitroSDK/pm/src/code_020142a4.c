@@ -1259,7 +1259,7 @@ void func_0201e570(struct DogObject *a0) {
     a0->mMoveTargetPos.z = MUL_FIXED12_ROUNDED(v6, 0x14000) - 0xa000;
 }
 
-void func_0201e3c4(void *a0) {
+void func_0201e3c4(struct DogObject *a0) {
     struct DogObject *v0;
     s32 v1;
     s16 v4;
@@ -1725,7 +1725,7 @@ void func_0201d630(struct DogObject *a0) {
     *v1 = a0->mUnk_b5 | 4;
 }
 
-void func_0201d580(void *a0) {
+void func_0201d580(struct DogObject *a0) {
     struct DogObject *v0;
     struct Unk0201d580Z *v1;
 
@@ -1894,7 +1894,7 @@ void func_0201d1e0(struct DogObject *a0) {
 
 void func_0201d1dc(void) {}
 
-void func_0201d1a0(void *a0) {
+void func_0201d1a0(struct DogObject *a0) {
     func_0201d1e0(a0);
     func_02035978(a0, 1);
     if (func_0203535c(a0) == 0) {
@@ -1903,7 +1903,7 @@ void func_0201d1a0(void *a0) {
     func_0202f9a0(a0);
 }
 
-void func_0201d164(void *a0) {
+void func_0201d164(struct DogObject *a0) {
     func_0201d1e0(a0);
     func_02035978(a0, 1);
     if (func_0203535c(a0) == 0) {
@@ -1912,7 +1912,7 @@ void func_0201d164(void *a0) {
     func_0202f9a0(a0);
 }
 
-void func_0201d128(void *a0) {
+void func_0201d128(struct DogObject *a0) {
     func_0201d1e0(a0);
     func_02035978(a0, 1);
     if (func_0203535c(a0) == 0) {
@@ -1921,7 +1921,7 @@ void func_0201d128(void *a0) {
     func_0202f9a0(a0);
 }
 
-void func_0201d0ec(void *a0) {
+void func_0201d0ec(struct DogObject *a0) {
     func_0201d1e0(a0);
     func_02035978(a0, 1);
     if (func_0203535c(a0) == 0) {
@@ -1930,7 +1930,7 @@ void func_0201d0ec(void *a0) {
     func_0202f9a0(a0);
 }
 
-void func_0201d0b0(void *a0) {
+void func_0201d0b0(struct DogObject *a0) {
     func_0201d1e0(a0);
     func_02035978(a0, 1);
     if (func_0203535c(a0) == 0) {
@@ -1939,7 +1939,7 @@ void func_0201d0b0(void *a0) {
     func_0202f9a0(a0);
 }
 
-void func_0201d030(void *a0) {
+void func_0201d030(struct DogObject *a0) {
     s32 v1;
 
     v1 = func_02028114(a0);
@@ -1952,7 +1952,7 @@ void func_0201d030(void *a0) {
     func_0202f9a0(a0);
 }
 
-void func_0201cfb0(void *a0) {
+void func_0201cfb0(struct DogObject *a0) {
     s32 v1;
 
     v1 = func_02028114(a0);
@@ -4956,15 +4956,15 @@ void func_020142a4(struct DogObject *a0, s32 a1) {
 
 struct Unk0203b934_108 *data_0214da80 = 0;
 struct DogManager *gDogManager = 0;
-struct Unk02139a24 data_02139a24 = {(s32(*)()) func_0201d1dc, (s32(*)()) func_0202f694, (s32(*)()) func_0202f5a8,
-                                    (s32(*)()) func_0202f4b8, (s32(*)()) func_0202f3cc, (s32(*)()) func_0202f2dc};
+struct Unk02139a24 data_02139a24 = {func_0201d1dc, func_0202f694, func_0202f5a8,
+                                    func_0202f4b8, func_0202f3cc, func_0202f2dc};
 void (*data_02139a0c[6])() = {func_02015184, func_02015184, func_02015184, func_02014f54, func_02014da4, func_02014ba0};
 struct Unk0214da7c *data_0214da7c = 0;
 
 #pragma define_section ITCM ".itcm" abs32 RWX
 #pragma section ITCM begin
 
-void func_01ffa590(s32 a0, MtxFx43 *a1) {
+void func_01ffa590(struct NNSG3dRS *a0, MtxFx43 *a1) {
     struct DogObject *v1;
     s32 v2;
     s32 v3;
@@ -5225,7 +5225,7 @@ void func_01ffa590(s32 a0, MtxFx43 *a1) {
     }
 }
 
-void func_01ffa10c(s32 a0, MtxFx43 *a1) {
+void func_01ffa10c(struct NNSG3dRS *a0, MtxFx43 *a1) {
     struct DogObject *v1;
     s32 v2;
     s32 v3;
@@ -5394,7 +5394,7 @@ void func_01ffa10c(s32 a0, MtxFx43 *a1) {
     }
 }
 
-void func_01ff9b1c(s32 a0, MtxFx43 *a1) {
+void func_01ff9b1c(struct NNSG3dRS *a0, MtxFx43 *a1) {
     struct DogObject *v1;
     s32 v5;
     s32 v3;
@@ -5594,7 +5594,7 @@ static inline s32 func_01ff9600_inline(s32 a0, s32 a1) {
     return MUL_FIXED12_ROUNDED(a0, a1);
 }
 
-void func_01ff9600(s32 a0, MtxFx43 *a1, s32 a2) {
+void func_01ff9600(struct NNSG3dRS *a0, MtxFx43 *a1, s32 a2) {
     struct DogObject *v1;
     s32 v2;
     s32 v5;
@@ -5769,7 +5769,7 @@ void func_01ff9600(s32 a0, MtxFx43 *a1, s32 a2) {
     func_01ff8058(&b236, &b248, &v1->mTouchPoints[a2]);
 }
 
-void func_01ff9428(s32 a0, MtxFx43 *a1, s32 a2) {
+void func_01ff9428(struct NNSG3dRS *a0, MtxFx43 *a1, s32 a2) {
     struct DogObject *v1;
     s32 v4;
     s32 v3;
@@ -5828,27 +5828,27 @@ void func_01ff9428(s32 a0, MtxFx43 *a1, s32 a2) {
     func_01ff8058(&b36, &b48, &v1->mTouchPoints[a2]);
 }
 
-void func_01ff9418(s32 a0, MtxFx43 *a1) {
+void func_01ff9418(struct NNSG3dRS *a0, MtxFx43 *a1) {
     func_01ff9600(a0, a1, 0);
 }
 
-void func_01ff9408(s32 a0, MtxFx43 *a1) {
+void func_01ff9408(struct NNSG3dRS *a0, MtxFx43 *a1) {
     func_01ff9600(a0, a1, 1);
 }
 
-void func_01ff93f8(s32 a0, MtxFx43 *a1) {
+void func_01ff93f8(struct NNSG3dRS *a0, MtxFx43 *a1) {
     func_01ff9428(a0, a1, 0);
 }
 
-void func_01ff93e8(s32 a0, MtxFx43 *a1) {
+void func_01ff93e8(struct NNSG3dRS *a0, MtxFx43 *a1) {
     func_01ff9428(a0, a1, 1);
 }
 
-void func_01ff93c0(s32 a0, MtxFx43 *a1) {
+void func_01ff93c0(struct NNSG3dRS *a0, MtxFx43 *a1) {
     MI_Copy48B(a1, &((struct DogObject *) data_027c0b64)->mUnk_52c);
 }
 
-void func_01ff92c0(s32 a0, MtxFx43 *a1) {
+void func_01ff92c0(struct NNSG3dRS *a0, MtxFx43 *a1) {
     struct DogObject *v1;
     s32 v4;
     s32 v3;
@@ -5893,14 +5893,14 @@ void func_01ff92c0(s32 a0, MtxFx43 *a1) {
     }
 }
 
-void func_01ff929c(s32 a0, MtxFx43 *a1) {
+void func_01ff929c(struct NNSG3dRS *a0, MtxFx43 *a1) {
     struct DogObject *v1;
 
     v1 = (struct DogObject *) data_027c0b64;
     func_01ff8894(a1, &v1->mWorldMtx, &v1->mUnk_324[0]);
 }
 
-void func_01ff9274(s32 a0, MtxFx43 *a1) {
+void func_01ff9274(struct NNSG3dRS *a0, MtxFx43 *a1) {
     struct DogObject *v1;
     s32 v2;
 
@@ -5946,7 +5946,7 @@ void func_01ff9184(struct DogObject *a0, MtxFx43 *a1, s32 a2) {
     MTX_Concat33(&a1->mAxes, &b24, &a1->mAxes);
 }
 
-void func_01ff8e40(s32 a0, MtxFx43 *a1) {
+void func_01ff8e40(struct NNSG3dRS *a0, MtxFx43 *a1) {
     struct DogObject *v1;
     s32 v2;
     s32 v5;
@@ -6038,7 +6038,7 @@ void func_01ff8e40(s32 a0, MtxFx43 *a1) {
                                                              a1->mRows[3].z, v1->mModelObject.mModelMtx.mRows[2].y);
 }
 
-void func_01ff8aa0(s32 a0, MtxFx43 *a1) {
+void func_01ff8aa0(struct NNSG3dRS *a0, MtxFx43 *a1) {
     struct DogObject *v1;
     s32 v2;
     s32 v5;

@@ -32,10 +32,10 @@ void func_0211800c(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     struct Unk02117e08 *v1;
     char b0[64];
 
-    a0->mEnterStateCallback = (s32(*)()) func_02117eb4;
-    a0->mUpdateStateCallback = (s32(*)()) func_021178b0;
-    a0->mRemoveCallback = (s32(*)()) func_02117f10;
-    a0->mSoundCallback = (s32(*)()) func_0211789c;
+    a0->mEnterStateCallback = func_02117eb4;
+    a0->mUpdateStateCallback = func_021178b0;
+    a0->mRemoveCallback = func_02117f10;
+    a0->mSoundCallback = func_0211789c;
     a0->mWork = func_020038a8(a1, 0x1c);
     v1 = (struct Unk02117e08 *) a0->mWork;
     if (v1 != 0) {

@@ -79,12 +79,12 @@ void func_02117310(struct ItemObject *a0, struct Unk0207d42cB **a1, s32 a2) {
     s32 v21;
     char b4[68];
 
-    a0->mEnterStateCallback = (s32(*)()) func_02116ec4;
-    a0->mUpdateStateCallback = (s32(*)()) func_02115e58;
-    a0->mRemoveCallback = (s32(*)()) func_02116ec8;
-    a0->mPreDrawCallback = (s32(*)()) func_02115e04;
-    a0->mDisplayCallback = (s32(*)()) func_02115c1c;
-    a0->mSoundCallback = (s32(*)()) func_02115c08;
+    a0->mEnterStateCallback = func_02116ec4;
+    a0->mUpdateStateCallback = func_02115e58;
+    a0->mRemoveCallback = func_02116ec8;
+    a0->mPreDrawCallback = func_02115e04;
+    a0->mDisplayCallback = func_02115c1c;
+    a0->mSoundCallback = func_02115c08;
     a0->mWork = func_020038a8(a1, 0x158);
     v1 = a0->mWork;
     snprintf(b4, 0x40, "%s:record.bnbl", a0->mArcName);

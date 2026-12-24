@@ -66,9 +66,9 @@ extern void (*data_02138450[])(struct Unk02081174 *);
 
 void func_ov003_0218e274(struct DogObject *a0, const s16 *a1, s32 a2);
 
-void func_ov003_0218ebbc(void *a0);
-void func_ov003_0218ec30(void *a0);
-void func_ov003_0218eca4(void *a0);
+void func_ov003_0218ebbc(struct DogObject *a0);
+void func_ov003_0218ec30(struct DogObject *a0);
+void func_ov003_0218eca4(struct DogObject *a0);
 void func_ov003_0218ecd8(struct DogObject *a0);
 void func_ov003_0218ed04(struct DogObject *a0, s32 a1, s32 a2, s32 a3, s32 a4);
 void func_ov003_0218f2dc(struct DogObject *a0);

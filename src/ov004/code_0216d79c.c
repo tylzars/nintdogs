@@ -33,7 +33,7 @@ const u8 data_ov004_0216de34[16] = "joint04";
 const u8 data_ov004_0216de24[16] = "joint05";
 const u8 data_ov004_0216de94[16] = "joint07";
 
-void func_ov004_0216dd10(s32 a0, MtxFx43 *a1) {
+void func_ov004_0216dd10(struct NNSG3dRS *a0, MtxFx43 *a1) {
     struct Unk02027418 *v1;
     s32 v2;
     s32 v3;
@@ -71,7 +71,7 @@ static inline s32 func_ov004_0216da84_inline2(s32 a0, s32 a1) {
     return (v1 + 0x800) >> 12;
 }
 
-void func_ov004_0216da84(s32 a0, MtxFx43 *a1, s32 a2) {
+void func_ov004_0216da84(struct NNSG3dRS *a0, MtxFx43 *a1, s32 a2) {
     struct Unk02027418 *v1;
     struct DogObject *v2;
     s32 v3;
@@ -125,31 +125,31 @@ s32 func_ov004_0216da70(struct Unkov004_0216d678 *a0) {
     return a0->mUnk_a4 != 0;
 }
 
-void func_ov004_0216da60(s32 a0, MtxFx43 *a1) {
+void func_ov004_0216da60(struct NNSG3dRS *a0, MtxFx43 *a1) {
     func_ov004_0216da84(a0, a1, 1);
 }
 
-void func_ov004_0216da50(s32 a0, MtxFx43 *a1) {
+void func_ov004_0216da50(struct NNSG3dRS *a0, MtxFx43 *a1) {
     func_ov004_0216da84(a0, a1, 2);
 }
 
-void func_ov004_0216da40(s32 a0, MtxFx43 *a1) {
+void func_ov004_0216da40(struct NNSG3dRS *a0, MtxFx43 *a1) {
     func_ov004_0216da84(a0, a1, 3);
 }
 
-void func_ov004_0216da30(s32 a0, MtxFx43 *a1) {
+void func_ov004_0216da30(struct NNSG3dRS *a0, MtxFx43 *a1) {
     func_ov004_0216da84(a0, a1, 4);
 }
 
-void func_ov004_0216da20(s32 a0, MtxFx43 *a1) {
+void func_ov004_0216da20(struct NNSG3dRS *a0, MtxFx43 *a1) {
     func_ov004_0216da84(a0, a1, 5);
 }
 
-void func_ov004_0216da10(s32 a0, MtxFx43 *a1) {
+void func_ov004_0216da10(struct NNSG3dRS *a0, MtxFx43 *a1) {
     func_ov004_0216da84(a0, a1, 6);
 }
 
-void func_ov004_0216da00(s32 a0, MtxFx43 *a1) {
+void func_ov004_0216da00(struct NNSG3dRS *a0, MtxFx43 *a1) {
     func_ov004_0216da84(a0, a1, 7);
 }
 
@@ -177,34 +177,34 @@ struct Unkov004_0216d678 *func_ov004_0216d79c(struct Unk0207d42cB **a0, void *a1
     func_020ca7d8(
         &v1->mUnk_00,
         (s16) NNS_G3dGetResDictIdxByName(&v1->mUnk_00.mModel->mUnk_04.mResMdl->mNodeInfo, (u32 *) data_ov004_0216de54),
-        (s32(*)()) func_ov004_0216dd10);
+        func_ov004_0216dd10);
     func_020ca7d8(
         &v1->mUnk_00,
         (s16) NNS_G3dGetResDictIdxByName(&v1->mUnk_00.mModel->mUnk_04.mResMdl->mNodeInfo, (u32 *) data_ov004_0216de74),
-        (s32(*)()) func_ov004_0216da60);
+        func_ov004_0216da60);
     func_020ca7d8(
         &v1->mUnk_00,
         (s16) NNS_G3dGetResDictIdxByName(&v1->mUnk_00.mModel->mUnk_04.mResMdl->mNodeInfo, (u32 *) data_ov004_0216de84),
-        (s32(*)()) func_ov004_0216da50);
+        func_ov004_0216da50);
     func_020ca7d8(
         &v1->mUnk_00,
         (s16) NNS_G3dGetResDictIdxByName(&v1->mUnk_00.mModel->mUnk_04.mResMdl->mNodeInfo, (u32 *) data_ov004_0216de34),
-        (s32(*)()) func_ov004_0216da40);
+        func_ov004_0216da40);
     func_020ca7d8(
         &v1->mUnk_00,
         (s16) NNS_G3dGetResDictIdxByName(&v1->mUnk_00.mModel->mUnk_04.mResMdl->mNodeInfo, (u32 *) data_ov004_0216de24),
-        (s32(*)()) func_ov004_0216da30);
+        func_ov004_0216da30);
     func_020ca7d8(
         &v1->mUnk_00,
         (s16) NNS_G3dGetResDictIdxByName(&v1->mUnk_00.mModel->mUnk_04.mResMdl->mNodeInfo, (u32 *) data_ov004_0216de64),
-        (s32(*)()) func_ov004_0216da20);
+        func_ov004_0216da20);
     func_020ca7d8(
         &v1->mUnk_00,
         (s16) NNS_G3dGetResDictIdxByName(&v1->mUnk_00.mModel->mUnk_04.mResMdl->mNodeInfo, (u32 *) data_ov004_0216de94),
-        (s32(*)()) func_ov004_0216da10);
+        func_ov004_0216da10);
     func_020ca7d8(
         &v1->mUnk_00,
         (s16) NNS_G3dGetResDictIdxByName(&v1->mUnk_00.mModel->mUnk_04.mResMdl->mNodeInfo, (u32 *) data_ov004_0216de44),
-        (s32(*)()) func_ov004_0216da00);
+        func_ov004_0216da00);
     return v1;
 }

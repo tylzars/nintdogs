@@ -45,9 +45,9 @@
 
 void func_021145d4(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     func_020a7924(a0, 0);
-    a0->mEnterStateCallback = (s32(*)()) func_021143e8;
-    a0->mUpdateStateCallback = (s32(*)()) func_02114048;
-    a0->mRemoveCallback = (s32(*)()) func_02114528;
+    a0->mEnterStateCallback = func_021143e8;
+    a0->mUpdateStateCallback = func_02114048;
+    a0->mRemoveCallback = func_02114528;
     a0->mWork = func_020038a8((s32 *) a1, 2);
     a0->mStatus.mShadowScale = 0x2bc;
     a0->mRadius = 0x666;
@@ -62,9 +62,9 @@ void func_021145d4(struct ItemObject *a0, struct Unk0207d42cB **a1) {
 
 void func_02114534(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     func_020a7924(a0, 2);
-    a0->mEnterStateCallback = (s32(*)()) func_021143e8;
-    a0->mUpdateStateCallback = (s32(*)()) func_02114048;
-    a0->mRemoveCallback = (s32(*)()) func_02114528;
+    a0->mEnterStateCallback = func_021143e8;
+    a0->mUpdateStateCallback = func_02114048;
+    a0->mRemoveCallback = func_02114528;
     a0->mWork = func_020038a8((s32 *) a1, 2);
     a0->mStatus.mShadowScale = 0x2bc;
     a0->mRadius = 0x666;
@@ -81,7 +81,7 @@ void func_02114528(struct ItemObject *a0) {
     func_020a7460(a0);
 }
 
-void func_021143e8(void *a0) {
+void func_021143e8(struct ItemObject *a0) {
     s32 v1;
     struct ItemObject *v8;
     s32 v2;

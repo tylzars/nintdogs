@@ -6,7 +6,7 @@
 #include "main/code_02050044.h"
 #include "code_020142a4.h"
 
-void func_02048e88(void *a0) {
+void func_02048e88(struct DogObject *a0) {
     s32 v1;
     s32 v2;
     s32 b8;
@@ -35,7 +35,7 @@ void func_02048e88(void *a0) {
     func_0203e5e8(a0, 0x298);
 }
 
-void func_02048d78(void *a0) {
+void func_02048d78(struct DogObject *a0) {
     s32 v1;
     s32 v2;
     s32 b8;
@@ -56,7 +56,7 @@ void func_02048d78(void *a0) {
     func_0203e5e8(a0, 0x298);
 }
 
-void func_02048ccc(void *a0) {
+void func_02048ccc(struct DogObject *a0) {
     s32 v1;
     s32 b8;
 
@@ -71,7 +71,7 @@ void func_02048ccc(void *a0) {
     func_0203e5e8(a0, 0x297);
 }
 
-void func_02048c24(void *a0) {
+void func_02048c24(struct DogObject *a0) {
     s32 v1;
     s32 b8;
 
@@ -94,7 +94,7 @@ static inline void func_02048b68_inline(void *a0) {
     func_0202f9a0(a0);
 }
 
-void func_02048b68(void *a0) {
+void func_02048b68(struct DogObject *a0) {
     s32 v1;
     s32 v2;
 
@@ -106,7 +106,7 @@ void func_02048b68(void *a0) {
     func_02048b68_inline(a0);
 }
 
-void func_02048af8(void *a0) {
+void func_02048af8(struct DogObject *a0) {
     s32 v1;
 
     v1 = func_02028114(a0);
@@ -114,11 +114,11 @@ void func_02048af8(void *a0) {
     func_02048b68_inline(a0);
 }
 
-void func_02048ac8(void *a0) {
+void func_02048ac8(struct DogObject *a0) {
     func_02048b68_inline(a0);
 }
 
-void func_02048a98(void *a0) {
+void func_02048a98(struct DogObject *a0) {
     func_02048b68_inline(a0);
 }
 

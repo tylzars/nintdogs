@@ -6,6 +6,7 @@
 #include "code_020a7af4.h"
 #include "code_020aa218.h"
 #include "itcm/code_01ff8058.h"
+#include "code_020742bc.h"
 
 const s32 data_02131694[7] = {0, 1, 1, 1, 1, 1, 0};
 const s32 data_021316b0[7] = {0, 0x1000, 0x1000, 0x1000, 0x1000, 0x2000, 0};

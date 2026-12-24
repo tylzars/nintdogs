@@ -28,7 +28,7 @@
 #include "screen_data_unpack.h"
 #include "registers.h"
 
-void *func_020ed0ac(s32 a0) {
+u16 *func_020ed0ac(s32 a0, s32 a1) {
     void *v1;
 
     v1 = L"mmmmmmmmmm";

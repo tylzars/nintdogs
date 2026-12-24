@@ -9,11 +9,11 @@
 #include "main/code_0204f168.h"
 #include "code_020142a4.h"
 
-void func_02045fa4(void *a0) {
+void func_02045fa4(struct DogObject *a0) {
     func_02045fb4(a0, 0);
 }
 
-void func_02045f94(void *a0) {
+void func_02045f94(struct DogObject *a0) {
     func_02045fb4(a0, 1);
 }
 
@@ -103,7 +103,7 @@ void func_02045adc(struct DogObject *a0) {
     func_02045da4(a0, 1, 0xd, &a0->mUnk_324[1], func_02035450(a0, 0x22), 0x2eb);
 }
 
-void func_02045aa8(void *a0) {
+void func_02045aa8(struct DogObject *a0) {
     if (func_02035450(a0, 0x32) == 0) {
         return;
     }
@@ -111,7 +111,7 @@ void func_02045aa8(void *a0) {
     func_0202f9a0(a0);
 }
 
-void func_02045a74(void *a0) {
+void func_02045a74(struct DogObject *a0) {
     if (func_02035450(a0, 0x32) == 0) {
         return;
     }

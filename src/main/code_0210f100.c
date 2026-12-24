@@ -246,7 +246,6 @@ void func_0210f100(struct ItemObject *a0) {
         }
         func_0208b3dc(v50, v48, v49);
     }
-    func_020aff08(a0, a0->mRadius, 0, 0, func_020b1d6c(a0->mStatus.mActiveFrames, a0->mRadius),
-                  (s32(*)()) func_0210f904, (s32(*)()) func_0210f8f8, 0, (s32(*)()) func_0210f74c,
-                  (s32(*)()) func_0210f748);
+    func_020aff08(a0, a0->mRadius, 0, 0, func_020b1d6c(a0->mStatus.mActiveFrames, a0->mRadius), func_0210f904,
+                  func_0210f8f8, 0, (s32(*)()) func_0210f74c, func_0210f748);
 }

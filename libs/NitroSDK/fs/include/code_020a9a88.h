@@ -4,26 +4,8 @@
 #include "main/code_020208f4.h"
 
 struct Unk0206ccdc;
-struct Unk020a9a88;
-struct Unk020a9a88B;
 struct Unk020bcfb0;
 struct ItemObject;
-
-struct Unk020a9a88 {
-    /* 000 */ u8 pad_00[0x30];
-    /* 030 */ s32 mUnk_30;
-    /* 034 */ s32 mUnk_34;
-    /* 038 */ s32 mUnk_38;
-    /* 03c */ u8 mUnk_3c[0x150];
-    /* 18c */ struct Unk020a9a88B *mUnk_18c;
-};
-
-struct Unk020a9a88B {
-    /* 00 */ u8 pad_00[0x1];
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 pad_02[0x1e];
-    /* 20 */ u16 mUnk_20;
-};
 
 struct Unk020bcfb0 {
     /* 00 */ s32 mUnk_00;
@@ -47,7 +29,7 @@ extern s32 data_0213e9e8;
 extern s32 data_0213e9ec;
 extern s32 data_0213e9f4;
 
-void func_020a9a88(struct Unk020a9a88 *a0);
+void func_020a9a88(struct ItemObject *a0);
 void func_020a9ae4(struct ItemObject *a0);
 void func_020a9d9c(struct ItemObject *a0);
 s32 func_020a9f20(struct ItemObject *a0);

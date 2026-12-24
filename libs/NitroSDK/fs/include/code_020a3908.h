@@ -27,8 +27,8 @@ extern struct SceneHandlers data_0213e4f4;
 void func_020a3908(struct Unk020a2428 *a0);
 s32 func_020a3b78(struct Unk020a2428 *a0, s32 a1);
 s32 func_020a3c0c(struct Unk020a2428 *a0, s32 a1);
-struct Unk020a3cacZ *func_020a3c68(s32 a0, s32 a1);
-struct Unk020a3cacZ *func_020a3cac(s32 a0);
+u16 *func_020a3c68(s32 a0, s32 a1);
+u16 *func_020a3cac(s32 a0, s32 a1);
 void func_020a3d38(void);
 void func_020a3d6c(void);
 void func_020a3d8c(void);
@@ -62,5 +62,5 @@ extern u16 data_0213e4dc[];
 
 void func_020a42e4(struct Unk020a3e2c *a0);
 void func_020a4680(s32 a0, s32 a1);
-void *func_020a4704(s32 a0);
+u16 *func_020a4704(s32 a0, s32 a1);
 void func_020a42e4(struct Unk020a3e2c *a0);

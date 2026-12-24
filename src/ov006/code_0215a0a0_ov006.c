@@ -5,7 +5,7 @@
 #include "ov006/code_0215c4a4.h"
 #include "code_020142a4.h"
 
-void func_ov006_0215a8b4(void *a0) {
+void func_ov006_0215a8b4(struct DogObject *a0) {
     func_ov006_0215dc14(a0, 3, 0x4ee, 1, 0, 1);
 }
 
@@ -68,19 +68,19 @@ void func_ov006_0215a63c(struct DogObject *a0) {
     }
 }
 
-void func_ov006_0215a630(void *a0) {
+void func_ov006_0215a630(struct DogObject *a0) {
     func_ov006_0215a63c(a0);
 }
 
-void func_ov006_0215a624(void *a0) {
+void func_ov006_0215a624(struct DogObject *a0) {
     func_ov006_0215a63c(a0);
 }
 
-void func_ov006_0215a618(void *a0) {
+void func_ov006_0215a618(struct DogObject *a0) {
     func_ov006_0215a63c(a0);
 }
 
-void func_ov006_0215a60c(void *a0) {
+void func_ov006_0215a60c(struct DogObject *a0) {
     func_ov006_0215a63c(a0);
 }
 
@@ -136,11 +136,11 @@ void func_ov006_0215a3b0(struct DogObject *a0, s32 a1, s32 a2) {
     }
 }
 
-void func_ov006_0215a320(void *a0) {
+void func_ov006_0215a320(struct DogObject *a0) {
     func_ov006_0215a3b0(a0, func_02039708_inline(0xc8) == 0, func_02039708_inline(0xc8) == 0);
 }
 
-void func_ov006_0215a290(void *a0) {
+void func_ov006_0215a290(struct DogObject *a0) {
     func_ov006_0215a3b0(a0, func_02039708_inline(0xc8) == 0, func_02039708_inline(0xc8) == 0);
 }
 
@@ -173,6 +173,6 @@ void func_ov006_0215a130(struct DogObject *a0) {
     func_ov006_0215a3b0(a0, v8, v4);
 }
 
-void func_ov006_0215a0a0(void *a0) {
+void func_ov006_0215a0a0(struct DogObject *a0) {
     func_ov006_0215a3b0(a0, func_02039708_inline(0xc8) == 0, func_02039708_inline(0xc8) == 0);
 }

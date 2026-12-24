@@ -52,16 +52,16 @@
 struct SceneHandlers data_0214b7e4 = {0,
                                       'Icon',
                                       'OpPl',
-                                      (s32(*)()) func_0212041c,
-                                      (s32(*)()) func_02120418,
-                                      (s32(*)()) func_02120414,
-                                      (s32(*)()) func_0211ffc0,
-                                      (s32(*)()) func_0211fe38,
+                                      func_0212041c,
+                                      func_02120418,
+                                      func_02120414,
+                                      func_0211ffc0,
+                                      func_0211fe38,
                                       (s32(*)()) func_0211fe34,
-                                      (s32(*)()) func_0211fe24,
-                                      (s32(*)()) func_0211fdf8,
-                                      (s32(*)()) func_0211fdf4,
-                                      (s32(*)()) func_0211fdb4};
+                                      func_0211fe24,
+                                      func_0211fdf8,
+                                      func_0211fdf4,
+                                      func_0211fdb4};
 
 const u8 data_021319c8[4] = {2, 3, 0, 0};
 const u8 data_021319c4[4] = {0, 1, 0, 0};

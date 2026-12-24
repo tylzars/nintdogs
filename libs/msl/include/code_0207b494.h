@@ -28,7 +28,7 @@ struct Unk0207b804Y {
     /* 4c */ s32 pad_4c[1];
 };
 
-extern s32 (*data_0213cd30[8])();
+extern void (*data_0213cd30[])();
 
 void NNSi_G3dGetJointScaleSi3d(NNSG3dJntAnmResult *a0, void *a1, u8 *a2, u32 a3);
 void NNSi_G3dSendJointSRTSi3d(NNSG3dJntAnmResult *a0);

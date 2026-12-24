@@ -55,13 +55,13 @@
 #include "sin_cos_table.h"
 
 struct Unk02144f7cB data_02146390 = {
-    (s32(*)()) func_02105214, (s32(*)()) func_02105160, (s32(*)()) func_0210515c, (s32(*)()) func_02104f2c,
-    (s32(*)()) func_02104f28, (s32(*)()) func_02104f10, (s32(*)()) func_02104f0c, (s32(*)()) func_02104ef4,
+    func_02105214, func_02105160, func_0210515c, func_02104f2c,
+    func_02104f28, func_02104f10, func_02104f0c, func_02104ef4,
 };
 
 struct Unk02144f7cB data_02146370 = {
-    (s32(*)()) func_02104de0, (s32(*)()) func_02104c8c, (s32(*)()) func_02104c88, (s32(*)()) func_02104b50,
-    (s32(*)()) func_02104ab8, (s32(*)()) func_02104aa0, (s32(*)()) func_02104a9c, (s32(*)()) func_021049f0,
+    func_02104de0, func_02104c8c, func_02104c88, func_02104b50,
+    func_02104ab8, func_02104aa0, func_02104a9c, func_021049f0,
 };
 
 u16 data_02146364[6] = {0x10, 0xf, 0x11, 0x13, 0x12, 0xffff};

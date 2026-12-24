@@ -167,16 +167,16 @@ void func_02109b54(struct Unk02109b68 *a0) {
 struct SceneHandlers data_021475f4 = {0,
                                       'e@@@',
                                       'Titl',
-                                      (s32(*)()) func_02109b68,
-                                      (s32(*)()) func_02109b54,
-                                      (s32(*)()) func_02109b48,
-                                      (s32(*)()) func_02109a74,
-                                      (s32(*)()) func_02109a70,
+                                      func_02109b68,
+                                      func_02109b54,
+                                      func_02109b48,
+                                      func_02109a74,
+                                      func_02109a70,
                                       (s32(*)()) func_02109a6c,
-                                      (s32(*)()) func_02109a5c,
-                                      (s32(*)()) func_02109a30,
-                                      (s32(*)()) func_02109a24,
-                                      (s32(*)()) func_021099f4};
+                                      func_02109a5c,
+                                      func_02109a30,
+                                      func_02109a24,
+                                      func_021099f4};
 
 void func_02109b48(struct Unk02109b68 *a0) {
     a0->mUnk_28 = 0;

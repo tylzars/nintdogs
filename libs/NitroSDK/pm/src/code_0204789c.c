@@ -19,7 +19,7 @@ void func_020482ec(struct DogObject *a0) {
     func_020482ec_inline(a0, 0);
 }
 
-void func_0204828c(void *a0) {
+void func_0204828c(struct DogObject *a0) {
     s32 v1;
 
     v1 = func_02028114(a0);
@@ -27,7 +27,7 @@ void func_0204828c(void *a0) {
     func_02048360(a0, 0, func_0203535c(a0));
 }
 
-void func_02048228(void *a0) {
+void func_02048228(struct DogObject *a0) {
     s32 v1;
 
     v1 = func_02028114(a0);
@@ -51,27 +51,27 @@ static inline void func_0204815c_inline(void *a0, s32 a1) {
     func_02048360(a0, a1, func_0203535c(a0));
 }
 
-void func_020481c4(void *a0) {
+void func_020481c4(struct DogObject *a0) {
     func_020481c4_inline(a0, 0);
 }
 
-void func_0204815c(void *a0) {
+void func_0204815c(struct DogObject *a0) {
     func_0204815c_inline(a0, 0);
 }
 
-void func_02048138(void *a0) {
+void func_02048138(struct DogObject *a0) {
     func_02048360(a0, 0, func_0203535c(a0));
 }
 
-void func_02048114(void *a0) {
+void func_02048114(struct DogObject *a0) {
     func_02048360(a0, 0, func_0203535c(a0));
 }
 
-void func_020480f0(void *a0) {
+void func_020480f0(struct DogObject *a0) {
     func_02048360(a0, 0, func_0203535c(a0));
 }
 
-void func_020480cc(void *a0) {
+void func_020480cc(struct DogObject *a0) {
     func_02048360(a0, 0, func_0203535c(a0));
 }
 
@@ -83,7 +83,7 @@ static inline void func_02048060_inline(void *a0) {
     func_0202f9a0(a0);
 }
 
-void func_02048060(void *a0) {
+void func_02048060(struct DogObject *a0) {
     s32 v1;
 
     v1 = func_02028114(a0);
@@ -103,11 +103,11 @@ void func_02047fdc(struct DogObject *a0) {
     func_020482ec_inline(a0, 1);
 }
 
-void func_02047f78(void *a0) {
+void func_02047f78(struct DogObject *a0) {
     func_020481c4_inline(a0, 1);
 }
 
-void func_02047f10(void *a0) {
+void func_02047f10(struct DogObject *a0) {
     func_0204815c_inline(a0, 1);
 }
 
@@ -139,7 +139,7 @@ static inline void func_02047cc0_inline(void *a0, s32 a1, s32 a2, s32 a3, s32 a4
     func_02048060_inline(a0);
 }
 
-void func_02047cc0(void *a0) {
+void func_02047cc0(struct DogObject *a0) {
     func_02047cc0_inline(a0, 0x11, 0x25, 0x2c, 0x46);
 }
 
@@ -195,6 +195,6 @@ void func_0204795c(struct DogObject *a0) {
     func_020482ec_inline(a0, 4);
 }
 
-void func_0204789c(void *a0) {
+void func_0204789c(struct DogObject *a0) {
     func_02047cc0_inline(a0, 0x1a, 0x2e, 0x35, 0x4f);
 }

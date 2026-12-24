@@ -6,7 +6,6 @@ struct Unk0207d42cB;
 struct ItemObject;
 struct Unk021247cc;
 struct Unk021247ccB;
-struct Unk02124a00;
 struct Unk02131aa0;
 
 struct Unk021247ccB {
@@ -24,13 +23,6 @@ struct Unk021247cc {
     /* 8c */ s32 mUnk_8c[1];
 };
 
-struct Unk02124a00 {
-    /* 00 */ u8 pad_00[0x90];
-    /* 90 */ s16 mUnk_90;
-    /* 92 */ u8 pad_92[0x2a];
-    /* bc */ s32 mUnk_bc;
-};
-
 struct Unk02131aa0 {
     /* 0 */ u8 mUnk_00[3];
 };
@@ -41,4 +33,4 @@ extern const s32 data_02131acc[3];
 void func_021247cc(void *a0);
 void func_021248fc(struct Unk021247cc *a0);
 void func_021249c8(struct ItemObject *a0);
-void func_02124a00(struct Unk02124a00 *a0);
+void func_02124a00(struct ItemObject *a0);

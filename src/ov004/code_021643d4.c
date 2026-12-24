@@ -1428,8 +1428,8 @@ void func_ov004_02167b74(struct DogObject *a0) {
     func_ov004_02167b88(a0, 0, 0);
 }
 
-void func_ov004_02167b4c(void *a0) {
-    func_0201408c(a0, func_ov004_02167b88((struct DogObject *) a0, 0, 1));
+void func_ov004_02167b4c(struct DogObject *a0) {
+    func_0201408c(a0, func_ov004_02167b88(a0, 0, 1));
 }
 
 void func_ov004_02167b38(struct DogObject *a0) {
@@ -2672,15 +2672,15 @@ void func_ov004_02164580(struct DogObject *a0) {
     func_0203e5e8(a0, 0x485);
 }
 
-void func_ov004_02164570(void *a0) {
+void func_ov004_02164570(struct DogObject *a0) {
     func_ov004_02164850(a0, 0);
 }
 
-void func_ov004_02164560(void *a0) {
+void func_ov004_02164560(struct DogObject *a0) {
     func_ov004_02164850(a0, 1);
 }
 
-void func_ov004_02164550(void *a0) {
+void func_ov004_02164550(struct DogObject *a0) {
     func_ov004_02164850(a0, 2);
 }
 

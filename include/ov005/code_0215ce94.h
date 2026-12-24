@@ -13,13 +13,13 @@ struct Unkov005_0215ce94Z {
 
 void func_ov005_0215ce94(struct DogObject *a0);
 void func_ov005_0215d34c(struct DogObject *a0);
-void func_ov005_0215d3c0(struct DogObject *a0, s32 a1, s32 a2, s32 a3);
+void func_ov005_0215d3c0(struct DogObject *a0);
 void func_ov005_0215d444(struct DogObject *a0);
 void func_ov005_0215d77c(struct DogObject *a0);
-void func_ov005_0215d944(void *a0);
+void func_ov005_0215d944(struct DogObject *a0);
 void func_ov005_0215d974(struct DogObject *a0);
-void func_ov005_0215d9f0(void *a0);
-void func_ov005_0215da20(void *a0);
+void func_ov005_0215d9f0(struct DogObject *a0);
+void func_ov005_0215da20(struct DogObject *a0);
 void func_ov005_0215da50(struct DogObject *a0);
-void func_ov005_0215dacc(void *a0);
-void func_ov005_0215dafc(void *a0);
+void func_ov005_0215dacc(struct DogObject *a0);
+void func_ov005_0215dafc(struct DogObject *a0);

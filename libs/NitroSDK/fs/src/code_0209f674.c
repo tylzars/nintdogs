@@ -52,16 +52,16 @@
 struct SceneHandlers data_0213dfb0 = {0,
                                       'Grp-',
                                       'Shop',
-                                      (s32(*)()) func_0209f9c0,
-                                      (s32(*)()) func_0209f9bc,
-                                      (s32(*)()) func_0209f998,
-                                      (s32(*)()) func_0209f75c,
-                                      (s32(*)()) func_0209f758,
+                                      func_0209f9c0,
+                                      func_0209f9bc,
+                                      func_0209f998,
+                                      func_0209f75c,
+                                      func_0209f758,
                                       (s32(*)()) func_0209f754,
-                                      (s32(*)()) func_0209f70c,
-                                      (s32(*)()) func_0209f6b4,
-                                      (s32(*)()) func_0209f6a0,
-                                      (s32(*)()) func_0209f674};
+                                      func_0209f70c,
+                                      func_0209f6b4,
+                                      func_0209f6a0,
+                                      func_0209f674};
 
 void func_0209f9bc(void) {}
 

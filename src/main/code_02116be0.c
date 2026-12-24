@@ -132,9 +132,9 @@ void func_02116ecc(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     func_02117310(a0, a1, 3);
 }
 
-void func_02116ec8(void) {}
+void func_02116ec8(struct ItemObject *a0) {}
 
-void func_02116ec4(void) {}
+void func_02116ec4(struct ItemObject *a0) {}
 
 void func_02116d70(struct ItemObject *a0) {
     struct Unk02116be0 *v1;

@@ -237,16 +237,16 @@ void func_0209ef38(struct Unk0209ef38 *a0) {
 struct SceneHandlers data_0213de78 = {0,
                                       'Chc-',
                                       'Knnl',
-                                      (s32(*)()) func_0209f304,
-                                      (s32(*)()) func_0209f300,
-                                      (s32(*)()) func_0209f2e0,
-                                      (s32(*)()) func_0209ef38,
-                                      (s32(*)()) func_0209ef34,
+                                      func_0209f304,
+                                      func_0209f300,
+                                      func_0209f2e0,
+                                      func_0209ef38,
+                                      func_0209ef34,
                                       (s32(*)()) func_0209ef30,
-                                      (s32(*)()) func_0209eec0,
-                                      (s32(*)()) func_0209ee7c,
-                                      (s32(*)()) func_0209ee40,
-                                      (s32(*)()) func_0209edb0};
+                                      func_0209eec0,
+                                      func_0209ee7c,
+                                      func_0209ee40,
+                                      func_0209edb0};
 
 void func_0209ef34(void) {}
 

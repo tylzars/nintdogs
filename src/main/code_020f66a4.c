@@ -41,16 +41,16 @@
 struct SceneHandlers data_02144d1c = {0,
                                       'ing@',
                                       'Open',
-                                      (s32(*)()) func_020f6bec,
-                                      (s32(*)()) func_020f6acc,
-                                      (s32(*)()) func_020f6ac8,
-                                      (s32(*)()) func_020f6ac4,
-                                      (s32(*)()) func_020f6ac0,
+                                      func_020f6bec,
+                                      func_020f6acc,
+                                      func_020f6ac8,
+                                      func_020f6ac4,
+                                      func_020f6ac0,
                                       (s32(*)()) func_020f6abc,
-                                      (s32(*)()) func_020f6ab8,
-                                      (s32(*)()) func_020f6a80,
-                                      (s32(*)()) func_020f6a7c,
-                                      (s32(*)()) func_020f6a4c};
+                                      func_020f6ab8,
+                                      func_020f6a80,
+                                      func_020f6a7c,
+                                      func_020f6a4c};
 
 void func_020f6bec(struct Unk020f6becZ *a0) {
     NNSG2dBinaryFileHeader *v1;

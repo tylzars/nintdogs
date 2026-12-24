@@ -82,10 +82,10 @@ void func_020e95bc(struct Unk0203b934_108 *a0) {
             }
             a0->mUnk_102 = 1;
             if (data_02159e7c->mUnk_00 != 0xb) {
-                func_020d2c64(2, 0xce5, 0, (s32(*)())(func_020ea260), 0);
+                func_020d2c64(2, 0xce5, 0, func_020ea260, 0);
                 return;
             }
-            func_020d2c64(2, 0xcfa, 0, (s32(*)())(func_020ea260), 0);
+            func_020d2c64(2, 0xcfa, 0, func_020ea260, 0);
             return;
         case 1:
             if (data_02159e64->mUnk_a4 == 0) {
@@ -112,7 +112,7 @@ void func_020e95bc(struct Unk0203b934_108 *a0) {
                     break;
             }
             a0->mUnk_102 = 2;
-            func_020d2c64(2, 0xce7, 0, (s32(*)())(func_020ea260), 0);
+            func_020d2c64(2, 0xce7, 0, func_020ea260, 0);
             func_020c2648((struct ItemObject *) v3);
             func_020e0c84(a0);
             func_0208d438(0x1d, 0x7f);
@@ -170,7 +170,7 @@ void func_020e9558(struct Unk0203b934_108 *a0) {
     }
 }
 
-u16 *func_020e9510(s32 a0) {
+u16 *func_020e9510(s32 a0, s32 a1) {
     u16 *v1;
 
     v1 = 0;
@@ -201,7 +201,7 @@ void func_020e93dc(struct Unk0203b934_108 *a0) {
                         return;
                     }
                     a0->mUnk_2a = 1;
-                    func_020d2c64(2, 0xcfc, 0, (s32(*)()) func_020e9510, 0);
+                    func_020d2c64(2, 0xcfc, 0, func_020e9510, 0);
                     func_02088e24();
                     return;
                 case 1:
@@ -297,8 +297,8 @@ struct Unk020dc008 *func_020e91bc(struct Unk0207d42cB **a0) {
     v1 = func_020038a8((s32 *) a0, 0x1c);
     func_020dc008(v1);
     v1->mUnk_00 = 0xe;
-    v1->mUnk_10 = (s32(*)()) func_020e9204;
-    v1->mUnk_14 = (s32(*)()) func_020e93d8;
+    v1->mUnk_10 = func_020e9204;
+    v1->mUnk_14 = func_020e93d8;
     v1->mUnk_02 = 0;
     return v1;
 }
@@ -387,7 +387,7 @@ void func_020e8c40(struct Unk0203b934_108 *a0) {
             if (func_020dec84(a0) == 0) {
                 return;
             }
-            func_020d2c64(2, 0xd48, 0, (s32(*)()) func_020e90bc, 0);
+            func_020d2c64(2, 0xd48, 0, func_020e90bc, 0);
             return;
         case 1:
             v6 = a0->mUnk_108;
@@ -401,21 +401,21 @@ void func_020e8c40(struct Unk0203b934_108 *a0) {
                     switch (v7) {
                         default:
                             if (v7 == 2) {
-                                func_020d2c64(2, 0xd49, 0, (s32(*)()) func_020e90bc, 0);
+                                func_020d2c64(2, 0xd49, 0, func_020e90bc, 0);
                             }
                             break;
                         case 1:
-                            func_020d2c64(2, 0xd4a, 0, (s32(*)()) func_020e90bc, 0);
+                            func_020d2c64(2, 0xd4a, 0, func_020e90bc, 0);
                             break;
                         case 0:
-                            func_020d2c64(2, 0xd4b, 0, (s32(*)()) func_020e90bc, 0);
+                            func_020d2c64(2, 0xd4b, 0, func_020e90bc, 0);
                             break;
                     }
                     a0->mUnk_108 = 1;
                     a0->mUnk_30 = 0;
                     v8 = data_02159e80->mUnk_04[0];
                     func_0210ac00(&b4, v8, func_01ffdb08(data_02159e7c->mUnk_0e));
-                    func_020d2c64(7, b4.mUnk_00, b4.mUnk_02, (s32(*)()) func_0210a4f4, 0);
+                    func_020d2c64(7, b4.mUnk_00, b4.mUnk_02, func_0210a4f4, 0);
                     return;
                 case 1:
                     if (data_02159e64->mUnk_a4 == 0) {
@@ -487,13 +487,13 @@ void func_020e8c40(struct Unk0203b934_108 *a0) {
                         default:
                             return;
                         case 2:
-                            func_020d2c64(2, 0xd4c, 0, (s32(*)()) func_020e90bc, 0);
+                            func_020d2c64(2, 0xd4c, 0, func_020e90bc, 0);
                             return;
                         case 1:
-                            func_020d2c64(2, 0xd4d, 0, (s32(*)()) func_020e90bc, 0);
+                            func_020d2c64(2, 0xd4d, 0, func_020e90bc, 0);
                             return;
                         case 0:
-                            func_020d2c64(2, 0xd4e, 0, (s32(*)()) func_020e90bc, 0);
+                            func_020d2c64(2, 0xd4e, 0, func_020e90bc, 0);
                             return;
                     }
                     break;

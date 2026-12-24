@@ -55,16 +55,16 @@ u8 *data_02145340[8] = {data_021452c8, data_021452dc, data_021452f0, data_021452
 struct SceneHandlers data_02145360 = {0,
                                       'oard',
                                       'keyb',
-                                      (s32(*)()) func_020fda08,
-                                      (s32(*)()) func_020fd94c,
-                                      (s32(*)()) func_020fd940,
-                                      (s32(*)()) func_020fc67c,
-                                      (s32(*)()) func_020fc584,
+                                      func_020fda08,
+                                      func_020fd94c,
+                                      func_020fd940,
+                                      func_020fc67c,
+                                      func_020fc584,
                                       (s32(*)()) func_020fc580,
-                                      (s32(*)()) func_020fc574,
-                                      (s32(*)()) func_020fc568,
-                                      (s32(*)()) func_020fc55c,
-                                      (s32(*)()) func_020fc540};
+                                      func_020fc574,
+                                      func_020fc568,
+                                      func_020fc55c,
+                                      func_020fc540};
 
 static inline struct CellLayer *func_020fdfd4_inline(s32 a0) {
     return &data_02159eb4->mLayers[a0];

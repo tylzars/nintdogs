@@ -73,7 +73,7 @@ void func_0210c938(struct ItemObject *a0) {
     }
 }
 
-void func_0210c8ec(struct ItemObject *a0, s32 a1, s32 a2) {
+void func_0210c8ec(struct ItemObject *a0) {
     s32 v1;
 
     a0->mStatus.mMoveLevel = a0->mStatus.mMoveLevel + 0xc000;
@@ -86,9 +86,9 @@ void func_0210c79c(struct ItemObject *a0, s32 *a1) {
     char b0[64];
 
     func_020a7924(a0, 0x4b);
-    a0->mEnterStateCallback = (s32(*)()) func_0210c568;
-    a0->mUpdateStateCallback = (s32(*)()) func_0210b9e8;
-    a0->mRemoveCallback = (s32(*)()) func_0210c790;
+    a0->mEnterStateCallback = func_0210c568;
+    a0->mUpdateStateCallback = func_0210b9e8;
+    a0->mRemoveCallback = func_0210c790;
     a0->mWork = func_020038a8(a1, 0xb0);
     v1 = a0->mWork;
     v1->mUnk_00 = func_0211a1e4(0x20);
@@ -180,7 +180,7 @@ void func_0210c620(struct ItemObject *a0) {
     v1->mUnk_1c.z = 0;
 }
 
-void func_0210c568(void *a0) {
+void func_0210c568(struct ItemObject *a0) {
     s32 v1;
     struct Unk0210c360B *v2;
     struct ItemObject *v3;
@@ -545,16 +545,16 @@ void func_0210bd2c(struct ItemObject *a0) {
     func_0210c360(a0);
     func_0210b9e8_inline(a0);
     func_020aff08(a0, a0->mRadius, &a0->mHalfExtents, &a0->mFaceWeights,
-                  func_020b1d6c(a0->mStatus.mActiveFrames, a0->mRadius), (s32(*)()) func_0210c558, 0,
-                  (s32(*)()) func_0210c4f0, (s32(*)()) func_0210c4d4, (s32(*)()) func_0210c4b4);
+                  func_020b1d6c(a0->mStatus.mActiveFrames, a0->mRadius), func_0210c558, 0, func_0210c4f0,
+                  (s32(*)()) func_0210c4d4, func_0210c4b4);
 }
 
 const u8 data_02131664[16] = "Toy_a_neji";
 
 void func_0210bcb8(struct ItemObject *a0) {
     func_020aff08(a0, a0->mRadius, &a0->mHalfExtents, &a0->mFaceWeights,
-                  func_020b1d6c(a0->mStatus.mActiveFrames, a0->mRadius), (s32(*)()) func_0210c558, 0,
-                  (s32(*)()) func_0210c4f0, (s32(*)()) func_0210c4d4, (s32(*)()) func_0210c4b4);
+                  func_020b1d6c(a0->mStatus.mActiveFrames, a0->mRadius), func_0210c558, 0, func_0210c4f0,
+                  (s32(*)()) func_0210c4d4, func_0210c4b4);
 }
 
 void func_0210b9e8(struct ItemObject *a0) {
@@ -607,7 +607,7 @@ void func_0210b9e8(struct ItemObject *a0) {
             struct Unk0213eaa8B b0 = {0, 0, 0, 1, 1, 0x4ce};
 
             v11 = &b0;
-            func_020b23f4(a0, (s32(*)()) func_0210bcb8, v11);
+            func_020b23f4(a0, func_0210bcb8, v11);
             func_0210b9e8_inline(a0);
         } break;
         case 5:

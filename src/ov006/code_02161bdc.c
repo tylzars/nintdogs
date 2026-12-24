@@ -37,6 +37,7 @@
 #include "fixed_divide_and_square_root.h"
 #include "code_020b2a54.h"
 #include "sin_cos_table.h"
+#include "code_020742bc.h"
 
 char *data_ov006_02163f54 = "NAG";
 char *data_ov006_02163f9c[8] = {"Bar_b1", "Bar_b2", "Bar_b3", "Bar_b4", "Bar_b5", "Bar_b6", "Bar_b7", "Bar_b8"};
@@ -100,7 +101,7 @@ void func_ov006_021622ec(struct Unkov006_02160774_109 *a0, s32 *a1, struct Unkov
         b64[3] = 0;
         snprintf(b64, 0x10, data_ov006_02163f9c[v2]);
         data_ov006_021640c0[v2] = NNS_G3dGetResDictIdxByName(&v7->mNodeInfo, b64);
-        func_020ca7d8(v1->mUnk_c4, (s16) data_ov006_021640c0[v2], (s32(*)()) func_ov006_02161bdc);
+        func_020ca7d8(v1->mUnk_c4, (s16) data_ov006_021640c0[v2], func_ov006_02161bdc);
     }
     v1->mUnk_00 = 0;
 }
@@ -370,14 +371,15 @@ void func_ov006_02161c64(struct Unkov006_02160774_109 *a0) {
     func_ov006_02161c90(a0);
 }
 
-void func_ov006_02161bdc(u8 **a0, MtxFx43 *a1, s32 a2, s32 a3) {
+void func_ov006_02161bdc(struct NNSG3dRS *a0, MtxFx43 *a1) {
     s32 v2;
+    s32 a3;
     s32 v1;
     s32 v3;
     s32 v4;
     s32 v5;
 
-    v1 = (*a0)[1];
+    v1 = a0->mC[1];
     for (v2 = 0; v2 < 8; v2++) {
         if (v1 == data_ov006_021640c0[v2]) {
             a3 = v2;

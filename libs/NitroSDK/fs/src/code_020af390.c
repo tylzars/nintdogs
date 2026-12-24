@@ -59,8 +59,8 @@ static inline void func_020afc84_inline2(void *a0, s32 a1) {
     v1[2] = a1;
 }
 
-s32 func_020afc84(struct ItemObject *a0, s32 a1, void *a2, void *a3, s32 a4, s32 (*a5)(), s32 (*a6)(), s32 (*a7)(),
-                  s32 (*a8)(), s32 (*a9)()) {
+s32 func_020afc84(struct ItemObject *a0, s32 a1, void *a2, void *a3, s32 a4, void (*a5)(), void (*a6)(), void (*a7)(),
+                  s32 (*a8)(), void (*a9)()) {
     s16 v7;
     s32 v1;
     void *v9;
@@ -240,7 +240,7 @@ s32 func_020af930(struct ItemObject *a0, s32 a1, s32 a2) {
     return 0;
 }
 
-void func_020af708(s32 a0, MtxFx43 *a1, s32 a2) {
+void func_020af708(struct NNSG3dRS *a0, MtxFx43 *a1, s32 a2) {
     Vec3 *v1;
     s32 v3;
     s32 v12;
@@ -287,43 +287,43 @@ void func_020af708(s32 a0, MtxFx43 *a1, s32 a2) {
     a1->mRows[3].z = b12.z;
 }
 
-void func_020af6f8(s32 a0, MtxFx43 *a1) {
+void func_020af6f8(struct NNSG3dRS *a0, MtxFx43 *a1) {
     func_020af708(a0, a1, 0);
 }
 
-void func_020af6e8(s32 a0, MtxFx43 *a1) {
+void func_020af6e8(struct NNSG3dRS *a0, MtxFx43 *a1) {
     func_020af708(a0, a1, 1);
 }
 
-void func_020af6d8(s32 a0, MtxFx43 *a1) {
+void func_020af6d8(struct NNSG3dRS *a0, MtxFx43 *a1) {
     func_020af708(a0, a1, 2);
 }
 
-void func_020af6c8(s32 a0, MtxFx43 *a1) {
+void func_020af6c8(struct NNSG3dRS *a0, MtxFx43 *a1) {
     func_020af708(a0, a1, 3);
 }
 
-void func_020af6b8(s32 a0, MtxFx43 *a1) {
+void func_020af6b8(struct NNSG3dRS *a0, MtxFx43 *a1) {
     func_020af708(a0, a1, 4);
 }
 
-void func_020af6a8(s32 a0, MtxFx43 *a1) {
+void func_020af6a8(struct NNSG3dRS *a0, MtxFx43 *a1) {
     func_020af708(a0, a1, 5);
 }
 
-void func_020af698(s32 a0, MtxFx43 *a1) {
+void func_020af698(struct NNSG3dRS *a0, MtxFx43 *a1) {
     func_020af708(a0, a1, 6);
 }
 
-void func_020af688(s32 a0, MtxFx43 *a1) {
+void func_020af688(struct NNSG3dRS *a0, MtxFx43 *a1) {
     func_020af708(a0, a1, 7);
 }
 
-void func_020af678(s32 a0, MtxFx43 *a1) {
+void func_020af678(struct NNSG3dRS *a0, MtxFx43 *a1) {
     func_020af708(a0, a1, 8);
 }
 
-void func_020af668(s32 a0, MtxFx43 *a1) {
+void func_020af668(struct NNSG3dRS *a0, MtxFx43 *a1) {
     func_020af708(a0, a1, 9);
 }
 
@@ -340,11 +340,11 @@ void func_020af390(struct ItemObject *a0, s32 *a1) {
     Vec3 *v1;
 
     func_020a7924(a0, 0x4e);
-    a0->mEnterStateCallback = (s32(*)()) func_020af22c;
-    a0->mUpdateStateCallback = (s32(*)()) func_020ae4c0;
-    a0->mRemoveCallback = (s32(*)()) func_020af38c;
-    a0->mPlaceCallback = (s32(*)()) func_020ae464;
-    a0->mMoveLevelCallback = (s32(*)()) func_020ae350;
+    a0->mEnterStateCallback = func_020af22c;
+    a0->mUpdateStateCallback = func_020ae4c0;
+    a0->mRemoveCallback = func_020af38c;
+    a0->mPlaceCallback = func_020ae464;
+    a0->mMoveLevelCallback = func_020ae350;
     a0->mGripThickness = 0x19a;
     a0->mStatus.mReactionOverride = 2;
     a0->mWork = func_020038a8(a1, 0x124);
@@ -368,41 +368,41 @@ void func_020af390(struct ItemObject *a0, s32 *a1) {
     func_020ca7d8(
         &a0->mModelObject,
         (s16) NNS_G3dGetResDictIdxByName(&a0->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, (u32 *) data_0212c00c),
-        (s32(*)()) func_020af6f8);
+        func_020af6f8);
     func_020ca7d8(
         &a0->mModelObject,
         (s16) NNS_G3dGetResDictIdxByName(&a0->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, (u32 *) data_0212bffc),
-        (s32(*)()) func_020af6e8);
+        func_020af6e8);
     func_020ca7d8(
         &a0->mModelObject,
         (s16) NNS_G3dGetResDictIdxByName(&a0->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, (u32 *) data_0212c02c),
-        (s32(*)()) func_020af6d8);
+        func_020af6d8);
     func_020ca7d8(
         &a0->mModelObject,
         (s16) NNS_G3dGetResDictIdxByName(&a0->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, (u32 *) data_0212bfdc),
-        (s32(*)()) func_020af6c8);
+        func_020af6c8);
     func_020ca7d8(
         &a0->mModelObject,
         (s16) NNS_G3dGetResDictIdxByName(&a0->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, (u32 *) data_0212bfcc),
-        (s32(*)()) func_020af6b8);
+        func_020af6b8);
     func_020ca7d8(
         &a0->mModelObject,
         (s16) NNS_G3dGetResDictIdxByName(&a0->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, (u32 *) data_0212c01c),
-        (s32(*)()) func_020af6a8);
+        func_020af6a8);
     func_020ca7d8(
         &a0->mModelObject,
         (s16) NNS_G3dGetResDictIdxByName(&a0->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, (u32 *) data_0212c03c),
-        (s32(*)()) func_020af698);
+        func_020af698);
     func_020ca7d8(
         &a0->mModelObject,
         (s16) NNS_G3dGetResDictIdxByName(&a0->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, (u32 *) data_0212bfbc),
-        (s32(*)()) func_020af688);
+        func_020af688);
     func_020ca7d8(
         &a0->mModelObject,
         (s16) NNS_G3dGetResDictIdxByName(&a0->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, (u32 *) data_0212bfec),
-        (s32(*)()) func_020af678);
+        func_020af678);
     func_020ca7d8(
         &a0->mModelObject,
         (s16) NNS_G3dGetResDictIdxByName(&a0->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, (u32 *) data_0212c04c),
-        (s32(*)()) func_020af668);
+        func_020af668);
 }

@@ -45,7 +45,7 @@ struct Unk02159eb0B {
 };
 
 extern const u8 data_02131644[8];
-extern u8 data_021445e0[];
+extern u16 data_021445e0[];
 extern struct Unk02159eb0B *data_02159eb0;
 
 void func_020e7f0c(void);

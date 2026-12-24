@@ -68,14 +68,14 @@ s32 func_ov003_0218758c(struct DogObject *a0, s32 a1, s32 a2, s32 a3) {
     return 0;
 }
 
-void func_ov003_02187564(struct DogObject *a0, s32 a1, s32 a2, s32 a3) {
+void func_ov003_02187564(struct DogObject *a0) {
     s32 v1;
 
     v1 = a0->mStateFrames > 0x3c;
     func_ov003_0218758c(a0, 0, 0x1ff, v1);
 }
 
-void func_ov003_02187540(struct DogObject *a0, s32 a1, s32 a2, s32 a3) {
+void func_ov003_02187540(struct DogObject *a0) {
     s32 v1;
 
     v1 = a0->mStateFrames > 0x3c;
@@ -86,42 +86,42 @@ void func_ov003_02187534(struct DogObject *a0) {
     func_ov003_0218012c(a0);
 }
 
-void func_ov003_02187510(struct DogObject *a0, s32 a1, s32 a2, s32 a3) {
+void func_ov003_02187510(struct DogObject *a0) {
     s32 v1;
 
     v1 = a0->mStateFrames > 0x3c;
     func_ov003_0218758c(a0, 3, 0x1f, v1);
 }
 
-void func_ov003_021874ec(struct DogObject *a0, s32 a1, s32 a2, s32 a3) {
+void func_ov003_021874ec(struct DogObject *a0) {
     s32 v1;
 
     v1 = a0->mStateFrames > 0x3c;
     func_ov003_0218758c(a0, 4, 0x1f, v1);
 }
 
-void func_ov003_021874c8(struct DogObject *a0, s32 a1, s32 a2, s32 a3) {
+void func_ov003_021874c8(struct DogObject *a0) {
     s32 v1;
 
     v1 = a0->mStateFrames > 0x3c;
     func_ov003_0218758c(a0, 5, 0x57, v1);
 }
 
-void func_ov003_021874a4(struct DogObject *a0, s32 a1, s32 a2, s32 a3) {
+void func_ov003_021874a4(struct DogObject *a0) {
     s32 v1;
 
     v1 = a0->mStateFrames > 0x3c;
     func_ov003_0218758c(a0, 6, 0x2f, v1);
 }
 
-void func_ov003_02187480(struct DogObject *a0, s32 a1, s32 a2, s32 a3) {
+void func_ov003_02187480(struct DogObject *a0) {
     s32 v1;
 
     v1 = a0->mStateFrames > 0x3c;
     func_ov003_0218758c(a0, 7, 0x7f, v1);
 }
 
-void func_ov003_0218745c(struct DogObject *a0, s32 a1, s32 a2, s32 a3) {
+void func_ov003_0218745c(struct DogObject *a0) {
     s32 v1;
 
     v1 = a0->mStateFrames > 0x3c;

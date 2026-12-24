@@ -5,6 +5,7 @@
 #include "code_02007de4.h"
 #include "main/code_0210f100.h"
 
+struct NNSG3dRS;
 struct Unk0207d42cB;
 struct SoundEmitter;
 struct ItemObject;
@@ -44,6 +45,6 @@ void func_0210fe60(struct ItemObject *a0, struct Unk0207d42cB **a1);
 void func_0210fe70(struct ItemObject *a0, struct Unk0207d42cB **a1);
 void func_0210fe80(struct ItemObject *a0, struct Unk0207d42cB **a1);
 void func_0210fe90(struct ItemObject *a0, struct Unk0207d42cB **a1, s32 a2);
-void func_0210fff0(s32 a0, void *a1);
-void func_02110058(s32 a0, void *a1);
+void func_0210fff0(struct NNSG3dRS *a0, MtxFx43 *a1);
+void func_02110058(struct NNSG3dRS *a0, MtxFx43 *a1);
 void func_021100c0(struct ItemObject *a0);

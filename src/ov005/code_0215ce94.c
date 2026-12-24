@@ -11,14 +11,14 @@
 #include "code_02074848.h"
 #include "code_020a54c0.h"
 
-void func_ov005_0215dafc(void *a0) {
+void func_ov005_0215dafc(struct DogObject *a0) {
     if (func_0203535c(a0) == 0) {
         return;
     }
     func_0203e5e8(a0, 0x452);
 }
 
-void func_ov005_0215dacc(void *a0) {
+void func_ov005_0215dacc(struct DogObject *a0) {
     if (func_0203535c(a0) == 0) {
         return;
     }
@@ -36,14 +36,14 @@ void func_ov005_0215da50(struct DogObject *a0) {
     func_0203e5e8(a0, 0x460);
 }
 
-void func_ov005_0215da20(void *a0) {
+void func_ov005_0215da20(struct DogObject *a0) {
     if (func_0203535c(a0) == 0) {
         return;
     }
     func_0203e5e8(a0, 0x453);
 }
 
-void func_ov005_0215d9f0(void *a0) {
+void func_ov005_0215d9f0(struct DogObject *a0) {
     if (func_0203535c(a0) == 0) {
         return;
     }
@@ -62,7 +62,7 @@ void func_ov005_0215d974(struct DogObject *a0) {
     func_0203e5e8(a0, 0x463);
 }
 
-void func_ov005_0215d944(void *a0) {
+void func_ov005_0215d944(struct DogObject *a0) {
     if (func_0203535c(a0) == 0) {
         return;
     }
@@ -214,7 +214,7 @@ void func_ov005_0215d444(struct DogObject *a0) {
     func_ov005_0215e51c(a0, 1);
 }
 
-void func_ov005_0215d3c0(struct DogObject *a0, s32 a1, s32 a2, s32 a3) {
+void func_ov005_0215d3c0(struct DogObject *a0) {
     s32 v1;
     s32 v2;
 

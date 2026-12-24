@@ -504,7 +504,7 @@ void func_0211cf40(void) {
                 SPLManager_DeleteEmitter(v2, v18);
                 data_0215a080->mUnk_3c = 0;
             }
-            func_ov000_0215a29c();
+            func_ov004_0215a29c();
             func_0208f350(4);
             data_0215a080->mUnk_42 = 1;
         }

@@ -66,7 +66,7 @@ void func_020e4f5c(struct Unk020e4f08 *a0);
 void func_020e5184(void);
 void func_020e5188(struct Unk0203b934_108 *a0);
 void func_020e5300(struct Unk0203b934_108 *a0);
-u16 *func_020e54bc(s32 a0);
+u16 *func_020e54bc(s32 a0, s32 a1);
 struct Unk020dc008 *func_020e5504(struct Unk0207d42cB **a0);
 void func_020e5544(struct Unk020e5544 *a0);
 void func_020e5598(void);

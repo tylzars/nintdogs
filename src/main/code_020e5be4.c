@@ -136,7 +136,7 @@ void *func_020e6438(s32 *a0, s32 a1, struct Unk020d9b88 *a2) {
     v1 = (func_020038a8(a0, 0x74));
     func_020dc008((struct Unk020dc008 *) v1);
     v1->mUnk_00 = 6;
-    v1->mUnk_10 = (s32(*)()) func_020e67e4;
+    v1->mUnk_10 = func_020e67e4;
     v1->mUnk_02 = 0;
     v1->mUnk_08 = 0xb4;
     v1->mUnk_1c = a2;

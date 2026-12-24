@@ -108,16 +108,16 @@ struct Unk021448c8 data_021448c8[5] = {{9, 4, 0x580}, {8, 3, 0x581}, {7, 2, 0x58
 struct SceneHandlers data_02144894 = {0,
                                       '----',
                                       'Map-',
-                                      (s32(*)()) func_020ef4fc,
-                                      (s32(*)()) func_020ef4f8,
-                                      (s32(*)()) func_020ef4f4,
-                                      (s32(*)()) func_020ef118,
-                                      (s32(*)()) func_020ef114,
+                                      func_020ef4fc,
+                                      func_020ef4f8,
+                                      func_020ef4f4,
+                                      func_020ef118,
+                                      func_020ef114,
                                       (s32(*)()) func_020ef110,
-                                      (s32(*)()) func_020ef098,
-                                      (s32(*)()) func_020ef060,
-                                      (s32(*)()) func_020ef03c,
-                                      (s32(*)()) func_020eeffc};
+                                      func_020ef098,
+                                      func_020ef060,
+                                      func_020ef03c,
+                                      func_020eeffc};
 
 static inline void func_020ef118_inline(struct Unk020efe44 *a0, struct TouchButton *a1) {
     if (a1 != &a0->mUnk_04) {

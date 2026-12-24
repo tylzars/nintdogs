@@ -39,16 +39,16 @@
 struct SceneHandlers data_0214b324 = {0,
                                       'oup@',
                                       'OpGr',
-                                      (s32(*)()) func_0211b2d8,
-                                      (s32(*)()) func_0211b2d4,
-                                      (s32(*)()) func_0211b2d0,
-                                      (s32(*)()) func_0211ae3c,
-                                      (s32(*)()) func_0211ae28,
+                                      func_0211b2d8,
+                                      func_0211b2d4,
+                                      func_0211b2d0,
+                                      func_0211ae3c,
+                                      func_0211ae28,
                                       (s32(*)()) func_0211ae24,
-                                      (s32(*)()) func_0211ade8,
-                                      (s32(*)()) func_0211ad94,
-                                      (s32(*)()) func_0211ad90,
-                                      (s32(*)()) func_0211ad1c};
+                                      func_0211ade8,
+                                      func_0211ad94,
+                                      func_0211ad90,
+                                      func_0211ad1c};
 
 const u16 data_02131820[4] = {0, 1, 2, 3};
 const s32 data_02131828[4] = {2, 4, 6, 8};

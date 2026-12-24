@@ -53,16 +53,16 @@
 struct SceneHandlers data_0213e26c = {0,
                                       'lSct',
                                       'Hote',
-                                      (s32(*)()) func_020a322c,
-                                      (s32(*)()) func_020a3228,
-                                      (s32(*)()) func_020a31f4,
-                                      (s32(*)()) func_020a2428,
-                                      (s32(*)()) func_020a2424,
+                                      func_020a322c,
+                                      func_020a3228,
+                                      func_020a31f4,
+                                      func_020a2428,
+                                      func_020a2424,
                                       (s32(*)()) func_020a2420,
-                                      (s32(*)()) func_020a237c,
-                                      (s32(*)()) func_020a21bc,
-                                      (s32(*)()) func_020a21b0,
-                                      (s32(*)()) func_020a2184};
+                                      func_020a237c,
+                                      func_020a21bc,
+                                      func_020a21b0,
+                                      func_020a2184};
 
 void func_020a322c(struct Unk020a2428 *a0) {
     s32 *v1;
@@ -308,7 +308,7 @@ void func_020a2428(struct Unk020a2428 *a0, s32 a1) {
     s32 v22;
     s32 v23;
     s32 v24;
-    s32 (*v25)();
+    u16 *(*v25)(s32, s32);
     s32 v26;
     s32 v27;
     s32 v28;
@@ -448,10 +448,10 @@ void func_020a2428(struct Unk020a2428 *a0, s32 a1) {
                         v17 = 0x2523;
                         a0->mUnk_20 = 4;
                     }
-                    func_020d2c64(8, v17, 0, (s32(*)()) func_020a3cac, 0);
+                    func_020d2c64(8, v17, 0, func_020a3cac, 0);
                     return;
                 case 1:
-                    func_020d2c64(8, 0x2531, 0, (s32(*)()) func_020a3cac, 0);
+                    func_020d2c64(8, 0x2531, 0, func_020a3cac, 0);
                     func_02003c48(0xa);
                     a0->mUnk_20 = 0xb;
                     return;
@@ -468,7 +468,7 @@ void func_020a2428(struct Unk020a2428 *a0, s32 a1) {
                         v17 = 0x2545;
                         func_02003c48(0xa);
                     }
-                    func_020d2c64(8, v17, 0, (s32(*)()) func_020a3cac, 0);
+                    func_020d2c64(8, v17, 0, func_020a3cac, 0);
                     return;
             }
             break;
@@ -494,7 +494,7 @@ void func_020a2428(struct Unk020a2428 *a0, s32 a1) {
                             a0->mUnk_20 = 9;
                             return;
                         case 3:
-                            func_020d2c64(8, 0x2546, 0, (s32(*)()) func_020a3cac, 0);
+                            func_020d2c64(8, 0x2546, 0, func_020a3cac, 0);
                             a0->mUnk_20 = 3;
                             return;
                         default:
@@ -585,19 +585,19 @@ void func_020a2428(struct Unk020a2428 *a0, s32 a1) {
             switch (v24) {
                 case 1:
                     v26 = 0x2528;
-                    v25 = (s32(*)()) func_020a3cac;
+                    v25 = func_020a3cac;
                     break;
                 case 3:
                     v26 = 0x2547;
-                    v25 = (s32(*)()) func_020a3cac;
+                    v25 = func_020a3cac;
                     break;
                 case 2:
                     v26 = 0x2532;
-                    v25 = (s32(*)()) func_020a3cac;
+                    v25 = func_020a3cac;
                     break;
                 case 0:
                     v26 = 0x253a;
-                    v25 = (s32(*)()) func_020a3c68;
+                    v25 = func_020a3c68;
                     break;
             }
             func_020d2c64(8, v26, 0, v25, 0);

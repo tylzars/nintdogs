@@ -70,5 +70,5 @@ void func_021137ec(struct ItemObject *a0);
 void func_02113840(struct ItemObject *a0);
 void func_02113938(struct ItemObject *a0);
 void func_02113e04(struct ItemObject *a0);
-void func_02113e40(void);
+void func_02113e40(struct ItemObject *a0);
 void func_02113e44(struct ItemObject *a0, s32 *a1);

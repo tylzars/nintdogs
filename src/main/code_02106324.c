@@ -59,16 +59,16 @@ u16 *data_02146e8c[3] = {data_02146e60, data_02146e5c, data_02146e54};
 struct SceneHandlers data_02146ee0 = {0,
                                       '@@@@',
                                       'Home',
-                                      (s32(*)()) func_02106454,
-                                      (s32(*)()) func_0210625c,
-                                      (s32(*)()) func_02106218,
-                                      (s32(*)()) func_02105c24,
-                                      (s32(*)()) func_02105ac0,
+                                      func_02106454,
+                                      func_0210625c,
+                                      func_02106218,
+                                      func_02105c24,
+                                      func_02105ac0,
                                       (s32(*)()) func_02105abc,
-                                      (s32(*)()) func_0210581c,
-                                      (s32(*)()) func_021056b0,
-                                      (s32(*)()) func_021055c8,
-                                      (s32(*)()) func_02105578};
+                                      func_0210581c,
+                                      func_021056b0,
+                                      func_021055c8,
+                                      func_02105578};
 u16 data_02146e6c[4] = {0x10, 0xf, 0xffff, 0};
 u16 data_02146eb0[8] = {4, 0x15, 7, 0x18, 0x1b, 0xd, 1, 0xffff};
 u16 data_02146ec0[8] = {5, 0x16, 8, 0x19, 0x1c, 0xe, 2, 0xffff};

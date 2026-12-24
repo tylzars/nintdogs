@@ -33,11 +33,11 @@ const u8 data_02131ab8[20] = {
     0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19,
 };
 
-void func_02124a00(struct Unk02124a00 *a0) {
-    switch (a0->mUnk_90) {
+void func_02124a00(struct ItemObject *a0) {
+    switch (a0->mStatus.mState) {
         case 1:
-            a0->mUnk_bc = a0->mUnk_bc - func_0211c9e4();
-            if (a0->mUnk_bc >= -func_0211c9dc()) {
+            a0->mMotion.mPos.x = a0->mMotion.mPos.x - func_0211c9e4();
+            if (a0->mMotion.mPos.x >= -func_0211c9dc()) {
                 return;
             }
             func_020e0c84(data_02159e94);
