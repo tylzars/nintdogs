@@ -775,7 +775,7 @@ void NNSi_G3dFuncSbc_BBY(NNSG3dRS *state, u32 mode) {
     state->mC += v1;
 }
 
-static inline void SbcMI_CpuClearFast(void *dest, u32 size) {
+static inline void ClearSbcMemory(void *dest, u32 size) {
     volatile u32 data = 0;
     MIi_CpuClearFast(data, dest, size);
 }
@@ -800,7 +800,7 @@ void NNSi_G3dFuncSbc_NODEMIX(NNSG3dRS *a0, u32 a1) {
     n = a0->mC[2];
     w = 0;
     h = a0->mC + 3;
-    SbcMI_CpuClearFast(&s, sizeof(s));
+    ClearSbcMemory(&s, sizeof(s));
     NNS_G3dGeFlushBuffer();
     reg_G3_MTX_MODE = 0;
     reg_G3_MTX_STORE = 1;

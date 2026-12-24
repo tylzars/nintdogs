@@ -26,7 +26,7 @@ static inline s32 AdvanceUnitEmitRandom(void) {
     return ((s32) (0x1000 * (AdvanceEmitRandom() >> 0x17) - 0x100000) >> 9) + 0x800;
 }
 
-static inline s32 EmitFX_Mul(s32 value, s32 factor) {
+static inline s32 MultiplyEmitValue(s32 value, s32 factor) {
     return MUL_FIXED12_ROUNDED_S64(value, factor);
 }
 
@@ -85,8 +85,8 @@ void SPLEmitter_EmitParticles(struct Unk02081174 *a0, struct ParticleList *a1) {
                 s32 v14 = v5 / v4;
 
                 v5 += 0x10000;
-                v13.x = EmitFX_Mul(data_02124e64[(v14 >> 4) * 2], a0->mUnk_44);
-                v13.y = EmitFX_Mul(data_02124e64[(v14 >> 4) * 2 + 1], a0->mUnk_44);
+                v13.x = MultiplyEmitValue(data_02124e64[(v14 >> 4) * 2], a0->mUnk_44);
+                v13.y = MultiplyEmitValue(data_02124e64[(v14 >> 4) * 2 + 1], a0->mUnk_44);
                 v13.z = 0;
                 SPLUtil_TiltCoordinates(&v9->mEmitterPosition, &v13, a0);
                 break;
