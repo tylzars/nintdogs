@@ -41,6 +41,82 @@ u8 data_02145790[32] = "item_list_accessories_bg.NSCR";
 u8 data_021457b0[24] = "/item_detail_bg.NSCR";
 struct Unk020fbe04B *data_0215a02c;
 
+struct Unk020ff1b4X data_02146044[73] = {
+    {1, "icon_item_toy"},
+    {2, "icon_item_care"},
+    {3, "icon_item_music"},
+    {4, "icon_item_sports"},
+    {5, "icon_item_accessories"},
+    {6, "icon_item_clock"},
+    {7, "icon_item_dust"},
+    {8, "keyboard"},
+    {9, "script"},
+    {10, "cns_item_group"},
+    {11, "cns_item_list"},
+    {12, "cns_item_detail"},
+    {13, "cns_main_menu"},
+    {14, "cns_item_list_accessories"},
+    {15, "dog_select"},
+    {16, "wallpaper"},
+    {17, "cns_option_group"},
+    {18, "cns_option_system"},
+    {19, "cns_op_p_info"},
+    {20, "cns_op_p_icon"},
+    {21, "cns_op_birth"},
+    {22, "cns_friend_info"},
+    {23, "cns_op_rec"},
+    {24, "keep"},
+    {25, "faith"},
+    {26, "showerMode"},
+    {27, "cns_home"},
+    {28, "cns_home_clock"},
+    {29, "shop_normal"},
+    {30, "shop_discount"},
+    {31, "shop_recycle"},
+    {32, "shop_reform"},
+    {33, "shop_kennel"},
+    {34, "shop_group"},
+    {35, "shop_detail"},
+    {36, "shop_detail_normal"},
+    {37, "shop_detail_discount"},
+    {38, "shop_detail_recycle"},
+    {39, "shop_detail_reform"},
+    {40, "shop_detail_kennel"},
+    {41, "kennel_portal"},
+    {42, "kennel_choice"},
+    {43, "map_00"},
+    {44, "map_01"},
+    {45, "hotel_portal"},
+    {46, "hotel_select"},
+    {47, "shop_mainbg_normal"},
+    {48, "shop_mainbg_normal_blur"},
+    {49, "shop_mainbg_discount"},
+    {50, "shop_mainbg_discount_blur"},
+    {51, "shop_mainbg_recycle"},
+    {52, "shop_mainbg_recycle_blur"},
+    {53, "shop_mainbg_reform"},
+    {54, "hotel_mainbg"},
+    {55, "hotel_mainbg_blur"},
+    {56, "reform_mainbg_north"},
+    {57, "reform_mainbg_country"},
+    {58, "reform_mainbg_one_room_j"},
+    {59, "reform_mainbg_japanese"},
+    {60, "reform_mainbg_one_room_n"},
+    {61, "reform_mainbg_american"},
+    {62, "reform_mainbg_space"},
+    {63, "reform_mainbg_desk"},
+    {64, "cns_dog_info_top"},
+    {65, "cns_dog_info_compe"},
+    {66, "trick_list"},
+    {67, "friend_list"},
+    {68, "title_00"},
+    {69, "title_01"},
+    {70, "title_02"},
+    {71, "title_03"},
+    {72, "reform_mainbg_beach"},
+    {0, "???"},
+};
+
 void func_020ffb1c(struct Unk020ffcb4 *a0) {
     s32 v1;
     s32 v2;
@@ -419,7 +495,7 @@ void *func_020ff1b4(s32 a0) {
     struct Unk020ff1b4Y *v7;
     u8 b0[68];
 
-    v1 = &data_02146044;
+    v1 = data_02146044;
     for (v2 = 0; v2 < 0x49; v2++, v1++) {
         if (a0 == v1->mUnk_00) {
             func_0205ece8(b0, 0x40, data_021456d4, v1->mUnk_04);

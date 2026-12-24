@@ -17,6 +17,7 @@
 #include "main/code_020ca3a8.h"
 
 s16 data_ov024_0215a400;
+s32 *data_ov024_0215a404;
 
 void func_ov024_0215a258(void) {
     void *v1;

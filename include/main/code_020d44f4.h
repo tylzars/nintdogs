@@ -7,12 +7,12 @@ struct Unk0209d90cW;
 
 extern void *data_02143cd4;
 extern u8 *data_02143cd8;
-extern s32 data_02143cf0[];
-extern u8 data_02143d84[];
-extern u8 data_02143da0[];
-extern u8 data_02143da8[];
-extern u8 data_02143dc0[];
-extern u8 data_02143dc8[];
+extern char *data_02143cf0[5];
+extern u8 data_02143d84[28];
+extern u8 data_02143da0[8];
+extern u8 data_02143da8[24];
+extern u8 data_02143dc0[8];
+extern u8 data_02143dc8[8];
 
 void func_020d44f4(void);
 void func_020d45fc(s32 a0);

@@ -19,6 +19,45 @@
 #include "uncompress_to_halfwords.h"
 #include "vram_transfer_queue.h"
 
+struct Unkov001_0215c2e8 data_ov001_0215c2e8 = {{"disc_", "agility_", "contest_", "trick_", "care_", "net_"}};
+
+u8 data_ov001_0215c300[16] = "training.bnbl";
+u8 data_ov001_0215c310[8] = "Sub/";
+u8 data_ov001_0215c318[20] = "TrainingBook/%s%s";
+u8 data_ov001_0215c32c[16] = "training.bncl";
+u8 data_ov001_0215c33c[8] = "Sub/";
+u8 data_ov001_0215c344[20] = "TrainingBook/%s%s";
+u8 data_ov001_0215c358[24] = "training_obj.nce.bncd";
+u8 data_ov001_0215c370[8] = "Sub/";
+u8 data_ov001_0215c378[20] = "TrainingBook/%s%s";
+u8 data_ov001_0215c38c[16] = "training.bnll";
+u8 data_ov001_0215c39c[8] = "Sub/";
+u8 data_ov001_0215c3a4[20] = "TrainingBook/%s%s";
+u8 data_ov001_0215c3b8[20] = "training_obj.NCLR";
+u8 data_ov001_0215c3cc[8] = "Sub/";
+u8 data_ov001_0215c3d4[20] = "TrainingBook/%s%s";
+u8 data_ov001_0215c3e8[20] = "training_bg.NCLR";
+u8 data_ov001_0215c3fc[8] = "Sub/";
+u8 data_ov001_0215c404[20] = "TrainingBook/%s%s";
+u8 data_ov001_0215c418[20] = "training_bg.NCGR";
+u8 data_ov001_0215c42c[8] = "Sub/";
+u8 data_ov001_0215c434[20] = "TrainingBook/%s%s";
+u8 data_ov001_0215c448[24] = "training_txt_bg.NCGR";
+u8 data_ov001_0215c460[8] = "Sub/";
+u8 data_ov001_0215c468[20] = "TrainingBook/%s%s";
+u8 data_ov001_0215c47c[20] = "training_bg.NSCR";
+u8 data_ov001_0215c490[8] = "Sub/";
+u8 data_ov001_0215c498[20] = "TrainingBook/%s%s";
+u8 data_ov001_0215c4ac[24] = "training_txt_bg.NSCR";
+u8 data_ov001_0215c4c4[8] = "Sub/";
+u8 data_ov001_0215c4cc[20] = "TrainingBook/%s%s";
+u8 data_ov001_0215c4e0[20] = "%s%02d_%02d_LZ.bin";
+u8 data_ov001_0215c4f4[8] = "Main/";
+u8 data_ov001_0215c4fc[20] = "TrainingBook/%s%s";
+u8 data_ov001_0215c510[20] = "%s%02d_%02d.ntfp";
+u8 data_ov001_0215c524[8] = "Main/";
+u8 data_ov001_0215c52c[20] = "TrainingBook/%s%s";
+
 static inline struct Unk02081174 *func_ov001_0215ae1c_inline(struct Unk0207d42cB **a0, u8 *a1, u8 *a2, u8 *a3) {
     u8 b0[10];
     u8 b1[64];

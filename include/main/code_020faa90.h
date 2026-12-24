@@ -4,7 +4,7 @@
 
 struct Unk020f4f70;
 
-extern u16 data_02144ea4;
+extern u16 data_02144ea4[6];
 
 void func_020faa90(s32 a0);
 s32 func_020faabc(void);

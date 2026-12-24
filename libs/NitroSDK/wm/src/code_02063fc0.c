@@ -10,6 +10,7 @@
 #include "wireless_library_init_and_messaging.h"
 
 u8 data_0214dfec[40];
+struct Unk02063fc0U data_0214e060[10];
 
 s32 func_020641a8(void *a0, u16 a1) {
     s32 v1;
@@ -71,7 +72,7 @@ s32 func_02063fc0(struct Unk02063fc0V *a0, u32 a1, s32 a2) {
         v4++;
     } while (v4 < 0x10);
     InitMessageQueue((OSMessageQueue *) gWirelessRequestQueue, (OSMessage *) data_0214dfec, 0xa);
-    v6 = &data_0214e060;
+    v6 = data_0214e060;
     v7 = 0;
     do {
         v6->mUnk_00 = 0x8000;

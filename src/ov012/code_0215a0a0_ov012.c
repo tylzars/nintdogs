@@ -30,6 +30,9 @@
 #include "vram_transfer_queue.h"
 #include "registers.h"
 
+u16 data_ov012_0215a7a0[16] = {0x30c6, 0x30b9, 0x30c8};
+struct Unkov012_0215a7c0B *data_ov012_0215a7c0;
+
 void func_ov012_0215a790(void) {}
 
 struct Unk02004270Z *func_ov012_0215a6a0(struct Unk0207d42cB **a0) {
@@ -166,7 +169,7 @@ void func_ov012_0215a308(void) {
             func_020f8a40();
             break;
         case 5:
-            func_020f94a4(7, 1, data_ov012_0215a7a0);
+            func_020f94a4(7, 1, (u8 *) data_ov012_0215a7a0);
             break;
         case 6:
             func_020f95d8();

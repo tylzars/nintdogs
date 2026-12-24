@@ -49,7 +49,7 @@ struct Unk02063fc0V {
 void DC_InvalidateRange(void *a0, u32 a1);
 void DC_StoreRange(const void *a0, u32 a1);
 extern u8 data_0214dfec[];
-extern struct Unk02063fc0U data_0214e060;
+extern struct Unk02063fc0U data_0214e060[10];
 extern u8 gWirelessRequestQueue[];
 
 s32 func_02063fc0(struct Unk02063fc0V *a0, u32 a1, s32 a2);

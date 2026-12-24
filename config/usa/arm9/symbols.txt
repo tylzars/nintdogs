@@ -10681,6 +10681,7 @@ data_02153e80 kind:bss addr:0x02153e80
 data_02153e8c kind:bss addr:0x02153e8c
 gIdleThread kind:bss addr:0x02153ecc
 data_02153f60 kind:bss addr:0x02153f60
+data_02153ff4 kind:bss addr:0x02153ff4
 OSi_Initialized kind:bss addr:0x021540bc
 data_021540c0 kind:bss addr:0x021540c0
 data_021540c4 kind:bss addr:0x021540c4

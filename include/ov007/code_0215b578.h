@@ -58,14 +58,14 @@ struct Unkov007_0215e7fcB {
 };
 
 extern const struct Unkov007_0215e370 data_ov007_0215e370[];
-extern s32 data_ov007_0215e4d4[];
-extern s32 data_ov007_0215e5a0[];
+extern char *data_ov007_0215e4d4[3];
+extern char *data_ov007_0215e5a0[6];
 extern u8 data_ov007_0215e5d8[];
 extern u8 data_ov007_0215e5dc[];
-extern u8 data_ov007_0215e5ec[];
+extern u8 data_ov007_0215e5ec[28];
 extern u8 data_ov007_0215e608[];
 extern struct Unkov007_0215e7fcB *data_ov007_0215e7fc;
-extern u16 data_ov007_0215e848;
+extern u16 data_ov007_0215e848[0x38];
 
 void func_ov007_0215b578(struct Unk020c046c *a0);
 void func_ov007_0215b88c(struct Unk020c0278 *a0);

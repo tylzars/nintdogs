@@ -550,7 +550,7 @@ void func_020e7f0c(void) {
     v3->mUnk_02 = 0;
     v3->mUnk_04 = 0;
     v3->mUnk_08 = 0;
-    v3->mUnk_0c = data_02131644;
+    v3->mUnk_0c = data_02131644[0];
     data_02159eac = v3;
     func_020042d8(v2);
     func_020d44f4();
@@ -564,3 +564,5 @@ void func_020e7f0c(void) {
     }
     func_020058f0();
 }
+
+const u8 data_02131644[8] = "FEEL MIE";

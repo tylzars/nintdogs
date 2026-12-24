@@ -21,6 +21,8 @@
 #include "ov004/code_0216d62c.h"
 #include "ov004/code_0216d79c.h"
 
+struct Unkov004_0216e3c4B *data_ov004_0216e3c4;
+
 struct Unkov004_0216e3c4B *func_ov004_0216cadc(void) {
     return data_ov004_0216e3c4;
 }

@@ -17,6 +17,11 @@
 #include "ov028/code_0215a0a0_ov028.h"
 #include "ov028/code_0215b9a4.h"
 
+u16 data_ov028_0215bfc0[0x38];
+
+const struct Unkov028_0215be08 data_ov028_0215bf24 = {
+    data_ov028_0215bfc0, 0x70, 0x3fff1d, 0, 1, 8, {0}, 200, {0}, 0x80, 0x20};
+
 s32 func_ov028_0215b964(void) {
     if (data_ov028_0215c030->mUnk_1c != 1) {
         return 0;
@@ -338,7 +343,7 @@ void func_ov028_0215ae88(s32 *a0, void *a1, s32 a2) {
     struct Unkov028_0215bfb4 *v1;
     s32 v2;
 
-    func_ov028_0215be08(a0, (struct Unkov028_0215be08 *) data_ov028_0215bf24);
+    func_ov028_0215be08(a0, (struct Unkov028_0215be08 *) &data_ov028_0215bf24);
     v1 = func_020038a8(a0, 0x120);
     data_ov028_0215bfb4.mUnk_00 = v1;
     v1->mUnk_11c = a1;

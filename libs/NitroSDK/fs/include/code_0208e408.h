@@ -50,7 +50,6 @@ extern const s16 data_0212ba64[];
 extern u16 data_0213ceb0;
 extern s32 data_0213ceb4;
 extern struct Unk0215446c data_0215446c;
-extern struct Unk02154350 data_02154474;
 extern struct Unk0215449c data_0215449c;
 extern struct Unk02070c84B *data_021544d4[];
 

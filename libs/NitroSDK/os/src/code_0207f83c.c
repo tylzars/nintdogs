@@ -8,6 +8,8 @@
 #include "code_0207f734.h"
 
 u32 data_02153e70;
+OSThread data_02153f60;
+u32 data_02153ff4[200 / 4];
 
 void func_0207f83c(void) {
     s32 i;
@@ -49,7 +51,7 @@ void func_0207f83c(void) {
     gThreadSystem.mUnk_04 = 0;
     ((OSSystemWork *) 0x027ffc00)->mUnk_3a0 = (struct OSThreadInfo *) &gThreadSystem;
     SetSwitchThreadCallback(0);
-    CreateThread(&gIdleThread, func_0207f39c, 0, &OSi_Initialized, 200, 31);
+    CreateThread(&gIdleThread, func_0207f39c, 0, data_02153ff4 + 200 / 4, 200, 31);
     gIdleThread.mPriority = 32;
     gIdleThread.mState = 1;
 }

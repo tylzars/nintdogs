@@ -62,6 +62,8 @@ s32 func_020fad20(void) {
     return v1;
 }
 
+u16 data_02144ea4[6] = {3, 4, 5, 6, 0xffff};
+
 void func_020fac74(struct Unk020f4f70 *a0) {
     u16 *v3;
     struct Unk020ecc60 *v4;
@@ -78,7 +80,7 @@ void func_020fac74(struct Unk020f4f70 *a0) {
         v1->mUnk_04 = 0xffff;
         v1++;
     } while (v2 < 0x14);
-    v3 = &data_02144ea4;
+    v3 = data_02144ea4;
     v4 = &a0->mUnk_f0;
     v5 = 0;
     v6 = 0;

@@ -9,6 +9,19 @@
 #include "code_020c0278.h"
 #include "ov007/code_0215a9cc.h"
 
+struct Unkov007_0215a7d8Y data_ov007_0215e7e4;
+
+char *data_ov007_0215e410[6] = {"HW_OFF", "HW_ON", "PARENT", "CHILD", "BUSY", "ERROR"};
+u8 data_ov007_0215e428[20] = "WM_STAT = %d, %s\n";
+u8 data_ov007_0215e43c[16] = "API = %d, %s\n";
+u8 data_ov007_0215e44c[20] = "WM not Initialized\n";
+u8 data_ov007_0215e460[4] = "%s";
+u8 data_ov007_0215e464[16] = "CUR:%s TAR:%s";
+u8 data_ov007_0215e474[12] = "CNCT:%1d ";
+u8 data_ov007_0215e480[28] = "AID:%02d CHAN:%02d LNK:%1d";
+u8 data_ov007_0215e49c[28] = "ERR:%1d CODE:%2d API:%2d";
+u8 data_ov007_0215e4b8[28] = "BEACON:%2d PTN:%1d SEQ:%1d";
+
 void func_ov007_0215a7d8(struct Unk020bfff4 *a0) {
     struct Unkov007_0215a7d8Z *v1;
     s32 v2;

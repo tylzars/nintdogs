@@ -40,6 +40,8 @@ u8 data_0213ce60[24] = "/Audio/sound_data.sdat";
 u8 data_0213ce78[24] = "/Audio/sound_data.sdat";
 u16 data_0213ce90 = 0xf;
 
+NNSSndArc data_02154270;
+
 s32 func_0208a56c(struct Unk0208a2b4 *a0, s32 a1) {
     s32 v2;
     s16 v3;

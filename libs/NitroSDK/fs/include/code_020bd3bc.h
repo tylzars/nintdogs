@@ -129,6 +129,7 @@ struct Unkov007_0215a7d8Y {
     /* 0 */ u8 mUnk_00;
     /* 1 */ u8 mUnk_01;
     /* 2 */ u8 mUnk_02;
+    /* 3 */ u8 pad_03[0x15];
 };
 
 extern struct Unk02155660 *data_02155660;

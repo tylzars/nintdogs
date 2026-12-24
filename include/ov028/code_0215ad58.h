@@ -46,7 +46,8 @@ struct Unkov028_0215b32cZ {
     /* a */ u16 mUnk_0a;
 };
 
-extern u8 data_ov028_0215bf24[];
+extern const struct Unkov028_0215be08 data_ov028_0215bf24;
+extern u16 data_ov028_0215bfc0[0x38];
 extern struct Unkov028_0215c030 *data_ov028_0215c030;
 
 void func_ov028_0215ad58(void);

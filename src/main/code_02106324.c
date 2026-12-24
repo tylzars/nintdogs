@@ -5,6 +5,22 @@
 #include "itcm/code_01ffd8f8.h"
 #include "main/code_02102570.h"
 
+u16 data_02146e54[2] = {2, 0xffff};
+
+u16 data_02146e5c[2] = {1, 0xffff};
+
+u16 data_02146e60[2] = {0, 0xffff};
+
+u16 data_02146e74[6] = {5, 22, 8, 25, 14, 0xffff};
+
+u16 *data_02146e80[3] = {data_02146e98, data_02146ea4, data_02146e74};
+
+u16 *data_02146e8c[3] = {data_02146e60, data_02146e5c, data_02146e54};
+
+u16 data_02146e98[6] = {3, 20, 6, 23, 12, 0xffff};
+
+u16 data_02146ea4[6] = {4, 21, 7, 24, 13, 0xffff};
+
 void func_021063a0(struct Unk021063a0Z *a0) {
     s32 v1;
     s32 v2;

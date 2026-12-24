@@ -14,6 +14,8 @@ s32 (*data_0213cd30[8])() = {
     (s32(*)()) FillTexMtxNoResetScale, (s32(*)()) func_0207b950,
 };
 
+struct Unk0207b494B data_02151ec0[64];
+
 void func_0207b950(struct Unk0207b950 *a0) {
     a0->mUnk_00 = 0x1000;
     a0->mUnk_04 = 0;

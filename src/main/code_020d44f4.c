@@ -20,6 +20,25 @@
 #include "screen_data_unpack.h"
 #include "registers.h"
 
+void *data_02143cd4 = "MSW";
+
+u8 *data_02143cd8 = (u8 *) "/MsgWin/msgwin.narc";
+
+char *data_02143cf0[5] = {
+    "/ht_txt_system_00.NSCR", "/ht_txt_system_01_02.NSCR", "/ht_txt_system_03.NSCR",
+    "/ht_txt_system_04.NSCR", "/ht_txt_system_05_07.NSCR",
+};
+
+u8 data_02143d84[28] = "/ht_txt_system_00_01.NCGR";
+
+u8 data_02143da0[8] = "%s:%s";
+
+u8 data_02143da8[24] = "/ht_txt_system_00.NCLR";
+
+u8 data_02143dc0[8] = "%s:%s";
+
+u8 data_02143dc8[8] = "%s:%s";
+
 void func_020d4cd8(struct Unk0209d90cW *a0) {
     if ((a0->mUnk_78 & 1) != 0) {
         *(volatile s32 *) 0x4000000 = *(volatile s32 *) 0x4000000 & ~0xe000;

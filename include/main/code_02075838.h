@@ -27,7 +27,11 @@ struct Unk02075838D {
     /* 30 */ MtxFx33 mUnk_30;
 };
 
-extern s32 data_021524c0[][25];
-extern s32 data_02152500[][25];
+struct Unk021524c0 {
+    /* 00 */ s32 mUnk_00[16];
+    /* 40 */ s32 mUnk_40[9];
+};
+
+extern struct Unk021524c0 data_021524c0[64];
 
 void func_02075838(struct Unk02075838 *a0);

@@ -5,6 +5,8 @@
 #include "background_pointer_getters.h"
 #include "geometry_clear_fog_and_matrix_stack.h"
 
+struct Unk021524c0 data_021524c0[64];
+
 static inline void func_02075838_inline(void *a0, u32 a1) {
     volatile u32 v0 = 0;
     MIi_CpuClearFast(v0, a0, a1);
@@ -39,7 +41,7 @@ void func_02075838(struct Unk02075838 *a0) {
     for (i = 0; i < n; i++) {
         j = h[1];
         m = a0->mUnk_cc[j >> 5] & (1 << (j & 31));
-        c = data_021524c0[j];
+        c = data_021524c0[j].mUnk_00;
         if (!m) {
             a0->mUnk_cc[j >> 5] |= 1 << (j & 31);
             reg_G3_MTX_RESTORE = h[0];
@@ -63,7 +65,7 @@ void func_02075838(struct Unk02075838 *a0) {
             reg_G3_MTX_MODE = 2;
             G3_MultMtx33(&e[j].mUnk_30);
         }
-        v = data_02152500[j];
+        v = ((struct Unk021524c0 *) data_021524c0[0].mUnk_40)[j].mUnk_00;
         p = h[2] << 4;
         s.m.mRows[0].x += ((s64) p * c[0]) >> 12;
         s.m.mRows[0].y += ((s64) p * c[1]) >> 12;

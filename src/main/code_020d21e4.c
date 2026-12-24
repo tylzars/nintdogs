@@ -23,8 +23,72 @@
 #include "main/code_020cd01c.h"
 #include "main/code_020cfe78.h"
 #include "main/code_020d154c.h"
+#include "ov000/code_0215a0a0_ov000.h"
+#include "ov001/code_0215a0a0_ov001.h"
+#include "ov002/code_0215a0a0_ov002.h"
+#include "ov007/code_0215ceb4.h"
+#include "ov008/code_0215a0a0_ov008.h"
+#include "ov009/code_0215a0a0_ov009.h"
+#include "ov010/code_0215a0a0_ov010.h"
+#include "ov011/code_0215a0a0_ov011.h"
+#include "ov012/code_0215a0a0_ov012.h"
+#include "ov013/code_0215a0a0_ov013.h"
+#include "ov014/code_0215a0a0_ov014.h"
+#include "ov015/code_0215a0a0_ov015.h"
+#include "ov016/code_0215a0a0_ov016.h"
+#include "ov017/code_0215a0a0_ov017.h"
+#include "ov018/code_0215a0a0_ov018.h"
+#include "ov019/code_0215ecf4.h"
+#include "ov020/code_0215a0a0_ov020.h"
+#include "ov021/code_0215a0a0_ov021.h"
+#include "ov022/code_0215a0a0_ov022.h"
+#include "ov024/code_0215a0a0_ov024.h"
+#include "ov025/code_0215a0a0_ov025.h"
+#include "ov026/code_0215a0a0_ov026.h"
+#include "ov027/code_0215a0a0_ov027.h"
+#include "ov028/code_0215a0a0_ov028.h"
+#include "ov029/code_0215a0a0_ov029.h"
 #include "overlay_load_start_and_unload.h"
 #include "reset_interrupts_halt_5.h"
+
+const struct Unk02130ea4 data_02130ea4[30] = {
+    {8, func_ov008_0215a0a0},
+    {9, func_ov009_0215a0a0},
+    {10, func_ov010_0215a0a0},
+    {11, func_ov011_0215a0a0},
+    {12, func_ov012_0215a0a0},
+    {13, func_ov013_0215a0a0},
+    {14, func_ov014_0215a0a0},
+    {15, func_ov015_0215a0a0},
+    {16, func_ov016_0215a6a8},
+    {19, (s32(*)()) func_ov019_0215ed38},
+    {20, func_ov020_0215a0a0},
+    {21, func_ov021_0215a0a0},
+    {22, func_ov022_0215a0a0},
+    {23, 0},
+    {26, func_ov026_0215a0a0},
+    {17, func_ov017_0215a0a0},
+    {18, func_ov018_0215a0a0},
+    {24, func_ov024_0215a0a0},
+    {25, func_ov025_0215a4d0},
+    {27, func_ov027_0215a0a0},
+    {28, func_ov028_0215a428},
+    {0, func_ov000_0215a0a0},
+    {4, 0},
+    {5, 0},
+    {6, 0},
+    {1, func_ov001_0215a0a0},
+    {3, 0},
+    {7, (s32(*)()) func_ov007_0215d6e8},
+    {2, func_ov002_0215a0a0},
+    {29, func_ov029_0215a0a0},
+};
+
+char *data_02143c64[2] = {"/Font/nitro_dog_s.narc", "/Font/nitro_dog_t.narc"};
+
+char *data_02143c6c[2] = {"FTS", "FTT"};
+
+char *data_02143c74[2] = {"nitro_dog_s", "nitro_dog_t"};
 
 u8 data_02143cc4[12] = "%s:%s.bnfr";
 
@@ -93,14 +157,14 @@ void func_020d2b80(struct Unk0207d42cB **a0) {
     u8 b4[64];
 
     v1 = func_020038a8((s32 *) a0, 0x20);
-    func_020c78f4(a0, data_02143c6c, data_02143c64);
-    func_0205ece8(b4, 0x40, data_02143cc4, data_02143c6c, data_02143c74);
+    func_020c78f4(a0, data_02143c6c[0], (u8 *) data_02143c64[0]);
+    func_0205ece8(b4, 0x40, data_02143cc4, data_02143c6c[0], data_02143c74[0]);
     func_02086548((struct Unk02086548Y *) v1, func_0207e0d0(b4));
     data_02159e5c = v1;
 }
 
 s32 func_020d2b28(s32 a0, void *a1) {
-    struct Unk02130ea4 *v3;
+    const struct Unk02130ea4 *v3;
     s32 v1;
     s32 v2;
     u8 b0[32];

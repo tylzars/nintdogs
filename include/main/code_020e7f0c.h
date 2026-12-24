@@ -43,7 +43,7 @@ struct Unk02159eb0B {
     /* 260c */ struct Unk020e85f4B mUnk_260c;
 };
 
-extern u8 data_02131644;
+extern const u8 data_02131644[8];
 extern u8 data_021445e0[];
 extern struct Unk02159eb0B *data_02159eb0;
 

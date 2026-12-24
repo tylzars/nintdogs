@@ -55,13 +55,13 @@ struct Unk020e477c {
     /* 8 */ s16 mUnk_08;
 };
 
-extern void *data_021402d4;
-extern void *data_02140328[];
-extern s32 data_02140a04[];
-extern void *data_02140a34[];
-extern void *data_02140a90[];
-extern u8 data_02140b34[];
-extern u8 data_02140b38[];
+extern char *data_021402d4;
+extern char *data_02140328[4];
+extern char *data_02140a04[12];
+extern char *data_02140a34[23];
+extern char *data_02140a90[41];
+extern char data_02140b34[4];
+extern char data_02140b38[4];
 extern u8 data_02140b3c[];
 extern u8 data_02140b48[];
 extern u8 data_02140b54[];

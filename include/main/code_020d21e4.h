@@ -126,11 +126,11 @@ struct Unk02159e5cB {
     /* 1a */ u16 mUnk_1a;
 };
 
-extern struct Unk02130ea4 data_02130ea4[];
+extern const struct Unk02130ea4 data_02130ea4[30];
 extern s32 data_02143c58;
-extern u8 *data_02143c64;
-extern void *data_02143c6c;
-extern s32 data_02143c74;
+extern char *data_02143c64[2];
+extern char *data_02143c6c[2];
+extern char *data_02143c74[2];
 extern u8 data_02143cc4[];
 extern struct Unk02159e5cB *data_02159e5c;
 extern s32 data_02159e60;
