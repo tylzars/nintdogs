@@ -16,7 +16,7 @@ struct Unk02110abcB {
     /* 1e0 */ Vec3 mUnk_1e0[7];
 };
 
-extern s32 data_02131694[];
-extern s32 data_021316b0[];
+extern const s32 data_02131694[];
+extern const s32 data_021316b0[];
 
 void func_02110abc(struct Unk02110abc *a0, MtxFx43 *a1);

@@ -6,6 +6,9 @@
 #include "code_020aa73c.h"
 #include "itcm/code_01ff8058.h"
 
+const s32 data_02131694[7] = {0, 1, 1, 1, 1, 1, 0};
+const s32 data_021316b0[7] = {0, 0x1000, 0x1000, 0x1000, 0x1000, 0x2000, 0};
+
 static inline void func_02110abc_inline(Vec3 *v1, s32 a0, s32 a1, s32 a2) {
     v1->x = a0;
     v1->y = a1;

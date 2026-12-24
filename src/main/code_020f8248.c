@@ -26,6 +26,15 @@
 #include "main/code_021049f0.h"
 #include "screen_data_unpack.h"
 
+u8 data_02144e2c[16] = "/script.bnbl";
+u8 data_02144e3c[16] = "/script.bncl";
+u8 data_02144e4c[20] = "/script.nce.bncd";
+u8 data_02144e60[16] = "/script.NCLR";
+u8 data_02144e70[16] = "/script.NCLR";
+u8 data_02144e80[16] = "/bg_script.NCGR";
+u8 data_02144e90[4] = {0, 0, 0, 0};
+u8 data_02144e94[16] = "/bg_script.NSCR";
+
 void func_020f8e28(s32 a0, s32 a1) {
     struct Unk0209f304_108 *v1;
     s32 v2;

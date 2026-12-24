@@ -11,6 +11,9 @@
 #include "main/code_0210f74c.h"
 #include "main/code_0211078c.h"
 
+const u8 data_02131674[16] = "Heli_pr_a";
+const u8 data_02131684[16] = "Heli_pr_b";
+
 void func_02110960(struct Unk020aaa80 *a0, struct Unk0207d42cB **a1, s32 a2) {
     struct Unk020aaa80C *v1;
 

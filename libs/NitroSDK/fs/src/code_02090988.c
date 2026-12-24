@@ -32,6 +32,11 @@ struct Unk021544dc *func_02091590(void) {
     return &data_021544dc;
 }
 
+s16 data_0213ceb8 = 0x1e;
+s16 data_0213cebc = 0x42;
+struct Unk0204474c *data_021544d8;
+struct Unk021544e0 data_021544e0[16];
+
 void func_02091578(void) {
     func_02091d1c(0x4f, 2, 0);
 }

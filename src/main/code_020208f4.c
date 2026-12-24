@@ -15,6 +15,8 @@
 #include "itcm/code_01ff8058.h"
 #include "registers.h"
 
+u8 data_02139a40[4] = {0, 0, 1, 0};
+
 static inline struct Unk02027f7c *func_020208f4_inline(s32 i) {
     if (i < 0 || i >= 3) {
         return NULL;

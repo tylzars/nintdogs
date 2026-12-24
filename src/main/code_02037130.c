@@ -10,6 +10,10 @@
 #include "code_02038ce8.h"
 #include "code_02054b30.h"
 
+s32 data_02139cfc[7] = {0x10000, 0x10000, 0x10000, 0x10000, 0x20000, 0x20000, 0x1000};
+s32 data_02139d18[7] = {0x24000, 0x24000, 0x24000, 0x24000, 0x48000, 0x48000, 0x4000};
+s32 data_02139d34[7] = {0x40000, 0x40000, 0x40000, 0x40000, 0x80000, 0x80000, 0x9000};
+
 static inline s32 func_02037130_inline(struct Unk02037130 *a0) {
     if (a0->mUnk_162 == a0->mUnk_152 && a0->mUnk_74) {
         if (a0->mUnk_be > 0) {

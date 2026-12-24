@@ -37,6 +37,12 @@
 #include "main/code_020ca3a8.h"
 #include "main/code_0211a140.h"
 
+s32 data_02140c14 = 0x119a;
+s32 data_02140c18 = -410;
+struct Unk0213eaa8B data_02140c1c = {0, 0, 0, 1, 1, 0x4cd};
+u8 data_02140c34[16] = "%s:Tbird.nsbca";
+u8 data_02140c44[16] = "%s:Tbird.nsbtp";
+
 void func_020c4c88(void *a0) {
     func_020b95d0(a0, 2, -1, 0);
     func_020a7de0(1);

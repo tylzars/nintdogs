@@ -53,7 +53,7 @@ struct Unk0211b6c8Y {
     /* 1c94 */ s32 mUnk_1c94;
 };
 
-extern u8 data_02131838[];
+extern const u8 data_02131838[];
 extern u8 data_02131844[];
 extern u8 data_02131848[];
 extern struct Unk0211b6c8U data_0213184c[];

@@ -26,6 +26,20 @@
 #include "screen_data_unpack.h"
 #include "registers.h"
 
+u8 data_0213e130[24] = "/ht_dogHotelTop_00.bnbl";
+u8 data_0213e148[24] = "/ht_dogHotelTop_00.bncl";
+u8 data_0213e160[24] = "/ht_dogHotelTop_00.bnll";
+u8 data_0213e178[32] = "/ht_dogHotelTop_obj_00.nce.bncd";
+u8 data_0213e198[28] = "/ht_dogHotelTop_obj_00.NCLR";
+u8 data_0213e1b4[28] = "/ht_dogHotelTop_bg_00.NCLR";
+u8 data_0213e1d0[28] = "/ht_dogHotelTop_bg_00.NCGR";
+u8 data_0213e1ec[4] = {0, 0, 0, 0};
+u8 data_0213e1f0[28] = "/ht_dogHotelTop_bg_00.NSCR";
+u8 data_0213e20c[24] = "/ht_shopUp_bg_04.NCLR";
+u8 data_0213e224[24] = "/ht_shopUp_bg_04.NCGR";
+u8 data_0213e23c[24] = "/ht_shopUp_bg_04.NSCR";
+u8 data_0213e254[24] = "/ht_shopUp_bg_04.NSCR";
+
 void func_020a21bc(struct Unk020a2428 *a0) {
     s32 i;
     s32 v1;

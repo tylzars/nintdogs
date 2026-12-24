@@ -26,6 +26,18 @@
 #include "main/code_02106ae0.h"
 #include "screen_data_unpack.h"
 
+u16 data_02146fb0[4] = {0x11, 0x12, 0x13, 0xffff};
+u16 data_02146ff4[6] = {0x29, 0x2a, 0x2b, 0x2c, 0x2d, 0xffff};
+u8 data_02147034[12] = "/clock.bnbl";
+u8 data_02147040[12] = "/clock.bncl";
+u8 data_0214704c[28] = "/fs_home_clock_obj.nce.bncd";
+u8 data_02147068[24] = "/fs_home_clock_obj.NCLR";
+u8 data_02147080[12] = "/clock.bnll";
+u8 data_0214708c[20] = "/fs_home_bg.NCLR";
+u8 data_021470a0[20] = "/fs_home_bg.NCGR";
+u8 data_021470b4[4] = {0, 0, 0, 0};
+u8 data_021470b8[20] = "/fs_home_bg.NSCR";
+
 void func_02108154(struct Unk02107f2c *a0) {
     a0->mUnk_14 = 1;
     a0->mUnk_1c = 0;

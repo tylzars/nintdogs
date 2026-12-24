@@ -2,6 +2,9 @@
 #include "code_02070178.h"
 #include "code_0206dc00.h"
 
+s16 data_0214f57c;
+s16 data_0214f580;
+
 void func_02070164(void) {
     gRequestId = 0;
 }

@@ -31,6 +31,8 @@
 #include "main/code_0210c014.h"
 #include "main/code_0210d5dc.h"
 
+u8 data_0214a008[12] = {0, 0, 0, 0, 0x34, 3, 0, 0, 2, 8, 0, 0};
+
 void func_0210d51c(struct Unk020a7400 *a0, Vec3 *a1) {
     s32 v7;
     s32 v6;

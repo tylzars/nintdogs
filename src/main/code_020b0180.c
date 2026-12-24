@@ -8,6 +8,9 @@
 #include "code_020a7924.h"
 #include "itcm/code_01ff8058.h"
 
+Vec3 data_0213ebe4 = {0, -4096, 0};
+Vec3 data_0213ebf0 = {0, 0x1000, 0};
+
 static inline s32 func_020b0180_inline(Vec3 *v) {
     if ((s64) v->x * v->x + (s64) v->y * v->y + (s64) v->z * v->z < *(s64 *) &data_02124d24) {
         return 0;

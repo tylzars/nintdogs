@@ -25,6 +25,8 @@
 #include "main/code_02102570.h"
 #include "registers.h"
 
+u8 data_0213ddc0[20] = "/ht_shop_bg_00.NSCR";
+
 void func_0209dc18(struct Unk0209dc18 *a0) {
     s32 v1;
     s32 v2;

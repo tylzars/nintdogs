@@ -29,6 +29,17 @@
 #include "screen_data_unpack.h"
 #include "registers.h"
 
+u8 data_0213d204[24] = "/ht_kennelTop_00.bnbl";
+u8 data_0213d21c[24] = "/ht_kennelTop_00.bncl";
+u8 data_0213d234[24] = "/ht_kennelTop_00.bnll";
+u8 data_0213d24c[32] = "/ht_kennelTop_obj_00.nce.bncd";
+u8 data_0213d26c[28] = "/ht_kennelTop_obj_00.NCLR";
+u8 data_0213d288[28] = "/ht_kennelTop_bg_00.NCLR";
+u8 data_0213d2a4[28] = "/ht_kennelTop_bg_00.NCGR";
+u8 data_0213d2c0[4] = {0, 0, 0, 0};
+u8 data_0213d2c4[28] = "/ht_kennelTop_bg_00.NSCR";
+s32 data_021555f0;
+
 void func_0209ba74(struct Unk0209ba74 *a0) {
     s32 v1;
     s32 *v2;

@@ -15,6 +15,11 @@
 #include "main/code_020ca3a8.h"
 #include "main/code_02117310.h"
 
+const u32 data_021317dc[4] = {0x646e6168, 0x656c, 0, 0};
+const u32 data_021317ec[4] = {0x6d757264, 0, 0, 0};
+u8 data_0214a318[20] = "%s:handle_a.nsbca";
+u8 data_0214a32c[16] = "%s:drum_a.nsbca";
+
 void func_0211800c(struct Unk020a7924 *a0, s32 *a1) {
     struct Unk02117e08 *v1;
     u8 b0[64];

@@ -7,6 +7,8 @@
 #include "code_0207f4a0.h"
 #include "code_0207f734.h"
 
+u32 data_02153e70;
+
 void func_0207f83c(void) {
     s32 i;
     u8 *v1;

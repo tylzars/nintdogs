@@ -4,6 +4,8 @@
 #include "fixed_vector_math_4.h"
 #include "main/code_02081e6c.h"
 
+Vec3s16 data_0213ce48 = {0, 0x1000, 0};
+
 void func_02085288(struct Unk02085288 *a0, s32 a1, s32 a2) {
     s32 v1;
 

@@ -32,6 +32,15 @@
 #include "sound_archive_open_and_lookup.h"
 #include "registers.h"
 
+u8 data_021456d4[12] = "/2D/%s.narc";
+u8 data_021456e0[12] = "/2D/%s.narc";
+u8 data_021456ec[12] = "/%s.bncl";
+u8 data_021456f8[16] = "/%s.nce.bncd";
+u8 data_02145708[12] = "/%s.nclr";
+u8 data_02145790[32] = "item_list_accessories_bg.NSCR";
+u8 data_021457b0[24] = "/item_detail_bg.NSCR";
+struct Unk020fbe04B *data_0215a02c;
+
 void func_020ffb1c(struct Unk020ffcb4 *a0) {
     s32 v1;
     s32 v2;

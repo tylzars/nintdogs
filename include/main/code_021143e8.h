@@ -62,7 +62,7 @@ struct Unk0215a074B {
     /* 1b4 */ s32 mUnk_1b4;
 };
 
-extern u32 data_02131744[];
+extern const u32 data_02131744[];
 extern s32 data_02131750[];
 extern s32 data_0214a224[];
 extern u8 data_0214a230[];

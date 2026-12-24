@@ -38,6 +38,12 @@
 #include "render_object_resources_2.h"
 #include "sound_archive_open_and_lookup.h"
 
+const u32 data_02131744[3] = {0x41434830, 0x41434831, 0x41434832};
+u8 data_0214a230[12] = "%s:%s.nkbsd";
+u8 data_0214a23c[12] = "%s:%s.nsbmd";
+u8 data_0214a248[20] = "/DogAcce/%s.narc";
+struct Unk0215a074B *data_0215a074;
+
 s32 func_02115060(struct Unk02028108 *a0) {
     return data_02131750[func_02028108(a0)];
 }

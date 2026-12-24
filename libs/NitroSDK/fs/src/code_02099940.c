@@ -22,6 +22,14 @@
 #include "thread_creation_and_scheduling.h"
 #include "tick_counter_and_alarm_init.h"
 
+struct Unk0213d1b0 data_0213d1b0 = {{0x32, 0x3c, 0x46, 0x50, 0x5a}};
+struct Unk0213d1bc data_0213d1bc = {{{0, 0, 0}, {0xa, 5, 0}, {0x19, 0xa, 5}}};
+s32 data_02154f0c;
+OSMessageQueue data_02154f2c;
+OSMessageQueue data_02154f40;
+u32 data_021555e8;
+u32 data_021555ec;
+
 s32 func_0209a558(void *a0, s32 a1, s32 a2) {
     s32 v1;
     s32 v2;

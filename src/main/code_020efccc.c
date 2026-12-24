@@ -23,6 +23,22 @@
 #include "screen_data_unpack.h"
 #include "registers.h"
 
+u16 data_021449a0[4] = {1, 6, 0xffff, 0};
+u16 data_021449a8[4] = {0, 5, 0xffff, 0};
+u16 data_021449b0[4] = {4, 9, 0xffff, 0};
+u16 data_021449b8[4] = {2, 7, 0xffff, 0};
+u16 data_021449c0[4] = {3, 8, 0xffff, 0};
+u8 data_02144a48[16] = "/mainMenu.bnbl";
+u8 data_02144a58[16] = "/mainMenu.bncl";
+u8 data_02144a68[28] = "/fs_mainMenu_obj.nce.bncd";
+u8 data_02144a84[24] = "/fs_mainMenu_obj.NCLR";
+u8 data_02144ad0[16] = "/note01.NCLR";
+u8 data_02144ae0[16] = "/note01.NCGR";
+u8 data_02144af0[4] = {0, 0, 0, 0};
+u8 data_02144af4[16] = "/note01_nsc.bin";
+u8 data_02144b50[20] = "/item_list_bg.NSCR";
+u8 data_02144b64[24] = "/item_detail_bg.NSCR";
+
 void func_020f0448(struct Unk020f05e0 *a0) {
     s32 v1;
     s32 v2;

@@ -7,6 +7,8 @@
 #include "code_02070074.h"
 #include "code_0207010c.h"
 
+s32 data_0213caec = 1;
+
 s32 BuildParentPacketUnchecked(u8 *a0, s32 a1) {
     void *v1;
     s32 v2;

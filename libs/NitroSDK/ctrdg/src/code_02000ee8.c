@@ -10,6 +10,9 @@
 #include "fifo_callback_and_command_translation.h"
 #include "registers.h"
 
+u32 data_0214cbc4;
+u32 data_0214cbc8;
+
 void InitCartridge(void) {
     if (data_0214cbc8 != 0) {
         return;

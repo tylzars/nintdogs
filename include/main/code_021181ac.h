@@ -27,6 +27,6 @@ struct Unk021181acC {
     /* 0 */ u8 *mUnk_00;
 };
 
-extern s32 data_021317fc[];
+extern const s32 data_021317fc[];
 
 void func_021181ac(struct Unk021181acC *a0, MtxFx43 *a1);

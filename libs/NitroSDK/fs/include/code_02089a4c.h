@@ -37,7 +37,7 @@ struct Unk021544dc {
 
 extern u8 data_0213ce60[];
 extern u8 data_0213ce78[];
-extern s16 data_02129378[];
+extern const s16 data_02129378[];
 extern u16 data_0213ce90;
 extern NNSSndArc data_02154270;
 

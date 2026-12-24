@@ -2,6 +2,8 @@
 #include "code_020073e4.h"
 #include "code_0200c0d8.h"
 
+u16 data_02139a9c[6] = {0x258, 0x384, 0x1e0, 0x12c, 0x384, 0};
+
 static inline BOOL func_0202ed48_inline(struct Unk0202ed48 *a0) {
     s32 v1;
     s32 v2;

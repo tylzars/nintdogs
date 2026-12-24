@@ -8,7 +8,7 @@ struct Unk0213cc90 {
     /* 18 */ s32 (*mUnk_18)();
 };
 
-extern u32 data_02129104[];
+extern const u32 data_02129104[];
 extern void (*data_0213cb68[])(NNSG3dJntAnmResult *);
 extern NNSG3dGetJointScale data_0213cb74[];
 extern struct Unk0213cc90 data_0213cc90;

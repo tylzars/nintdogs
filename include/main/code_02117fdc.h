@@ -10,8 +10,8 @@ struct Unk02117fdcX {
     /* 14 */ struct Unk02117e08B mUnk_14;
 };
 
-extern u32 data_021317dc[];
-extern u32 data_021317ec[];
+extern const u32 data_021317dc[];
+extern const u32 data_021317ec[];
 extern u8 data_0214a318[];
 extern u8 data_0214a32c[];
 

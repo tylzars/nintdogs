@@ -22,6 +22,24 @@
 #include "main/code_02103240.h"
 #include "screen_data_unpack.h"
 
+const u8 data_02131a38[16] = {4, 5, 6, 7, 8, 9, 0xa, 0xb, 0xc, 0xd, 0xe, 0xf, 0x10, 0x11, 0, 0};
+const u8 data_02131a48[16] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0xa, 0xb, 0xc, 0xd, 0, 0};
+struct Unk02121e38S data_0214baa8 = {{1, 2, 3, 4}};
+struct Unk02121e38_108 data_0214baac = {{1, 2, 3, 4}};
+struct Unk02121e38_109 data_0214bab0 = {{5, 4, 3, 2, 1}};
+struct Unk02121e38_110 data_0214bab8 = {{0x96, 0x384, 0x270f, 0x2710}};
+struct Unk02121e38_111 data_0214bac0 = {{0x12c, 0x708, 0x270f, 0x2710}};
+struct Unk02121e38_112 data_0214bac8 = {{0, 0xbb8, 0x1770, 0x2328, 0x2710}};
+u8 data_0214bb08[16] = "/dogInfo.bnbl";
+u8 data_0214bb18[16] = "/dogInfo.bncl";
+u8 data_0214bb28[28] = "/fs_dogInfo_obj.nce.bncd";
+u8 data_0214bb44[16] = "/dogInfo.bnll";
+u8 data_0214bb54[24] = "/fs_dogInfo_obj.NCLR";
+u8 data_0214bb6c[20] = "/fs_dogInfo_bg.NCLR";
+u8 data_0214bb80[20] = "/fs_dogInfo_bg.NCGR";
+u8 data_0214bb94[4] = {0, 0, 0, 0};
+u8 data_0214bb98[20] = "/fs_dogInfo_bg.NSCR";
+
 void func_02121e38(struct Unk02121e38Z *a0) {
     s32 i;
     void *v1;

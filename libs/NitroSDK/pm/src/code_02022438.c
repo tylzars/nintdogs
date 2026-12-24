@@ -14,6 +14,11 @@
 #include "itcm/code_01ff8058.h"
 #include "main/code_020208f4.h"
 
+Vec3 data_02139ad8 = {0, -262144, -16384};
+Vec3 data_02139ae4 = {0, 0xe66, 0x1800};
+Vec3 data_02139af0 = {0, 0x1800, 0x1800};
+struct Unk02139c20 data_02139c20 = {{0x1f, 0x1c, 0x1d, 0x1e, 0x1b, 0x20, 0x21, 0x22, 0x23}};
+
 static inline struct Unk020208f4K *func_02022bac_inline2(struct Unk02027f7c *a0, s32 a1) {
     if (a1 < 0 || a1 >= 0x14) {
         return 0;

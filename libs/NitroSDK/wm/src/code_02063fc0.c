@@ -9,6 +9,8 @@
 #include "fifo_callback_and_command_translation.h"
 #include "wireless_library_init_and_messaging.h"
 
+u8 data_0214dfec[40];
+
 s32 func_020641a8(void *a0, u16 a1) {
     s32 v1;
 

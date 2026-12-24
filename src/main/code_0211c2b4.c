@@ -32,6 +32,8 @@
 #include "main/code_0211d8f4.h"
 #include "ov004/code_0215a0a0_ov004.h"
 
+struct Unk0214b4f4 data_0214b4f4 = {{0, 0, 0, 1, 1, 0x4ce}};
+
 void func_0211ceec(void) {
     struct Unk0215a080 *v1;
 

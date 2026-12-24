@@ -30,6 +30,19 @@
 #include "rom_archive_init_and_callbacks.h"
 #include "sound_archive_open_and_lookup.h"
 
+u8 data_02140f44[4] = "%s";
+u8 data_02140f48[16] = "/Field/%s.nsbma";
+u8 data_02140f58[24] = "/Field/Kennel_1.nsbca";
+u8 data_02140f70[24] = "/Field/Fld_Room9.nsbca";
+u8 data_02140f88[16] = "/Field/%s.nsbmd";
+u8 data_02140f98[20] = "/Field/%s_%s.nsbmd";
+u8 data_02140fac[16] = "/Field/%s.nsbmd";
+u8 data_02140fbc[20] = "/System/system.ini";
+u8 data_02140fd0[24] = "/System/buildtime.txt";
+u8 data_02140ff8[8] = "%s:%s";
+u8 data_02141000[16] = "/Scene/%s_%s";
+u8 data_02141010[12] = "/Scene/%s";
+
 static inline s32 func_020c7c48_inline(const struct Unk020c7c48Z *a0) {
     return (a0->mUnk_0c & 1) ? 1 : 0;
 }

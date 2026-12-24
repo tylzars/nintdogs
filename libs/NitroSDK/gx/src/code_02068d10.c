@@ -3,6 +3,10 @@
 #include "code_02068b0c.h"
 #include "code_02068e8c.h"
 
+u16 data_0214f452[1];
+u16 data_0214f454[1];
+u16 data_0214f456[1];
+
 s32 func_02068e78(void) {
     return disableBankForX_(data_0214f452);
 }

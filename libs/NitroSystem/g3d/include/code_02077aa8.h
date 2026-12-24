@@ -11,7 +11,7 @@ struct Unk02077d9c {
     /* 2 */ u8 mUnk_02;
 };
 
-extern s8 data_02129148[];
+extern const s8 data_02129148[];
 extern s32 (*data_0213cd70)();
 extern s32 (*data_0213cd74)();
 extern s32 (*data_0213cd78)();

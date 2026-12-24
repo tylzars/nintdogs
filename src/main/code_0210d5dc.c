@@ -30,6 +30,9 @@
 #include "main/code_0210e4ac.h"
 #include "main/code_02112af0.h"
 
+s16 data_0215a050;
+struct Unk0215a054B data_0215a054;
+
 void func_0210de0c(struct Unk0210de0c *a0) {
     s32 v1;
 

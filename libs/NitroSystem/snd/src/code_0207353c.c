@@ -14,6 +14,9 @@
 #include "sound_archive_stream_player.h"
 #include "thread_creation_and_scheduling.h"
 
+u8 data_021508c8[12];
+u8 data_021508d4[20];
+
 void func_020735dc(struct Unk021508e8 *a0) {
     LockMutex((OSMutex *) data_021508d4);
     if (a0->mUnk_10c << 0x1e >> 0x1f != 0) {

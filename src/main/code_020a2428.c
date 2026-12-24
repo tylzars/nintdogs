@@ -18,6 +18,16 @@
 #include "main/code_020f8f04.h"
 #include "main/code_02102570.h"
 
+u8 data_0213e2a0[32] = "/ht_dogHotelSelect_bg_02.NSCR";
+u8 data_0213e2c0[32] = "/ht_shopUp_bokasi_bg_04.NCLR";
+u8 data_0213e2e0[32] = "/ht_shopUp_bokasi_bg_04.NCGR";
+u8 data_0213e300[32] = "/ht_shopUp_bokasi_bg_04.NSCR";
+u8 data_0213e320[32] = "/ht_shopUp_bokasi_bg_04.NSCR";
+u8 data_0213e340[24] = "/ht_shopUp_bg_04.NCLR";
+u8 data_0213e358[24] = "/ht_shopUp_bg_04.NCGR";
+u8 data_0213e370[24] = "/ht_shopUp_bg_04.NSCR";
+u8 data_0213e388[24] = "/ht_shopUp_bg_04.NSCR";
+
 static inline void func_020a2428_inline(u16 a0) {
     u16 i;
 

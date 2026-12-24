@@ -20,6 +20,22 @@
 #include "main/code_021081f0.h"
 #include "screen_data_unpack.h"
 
+u16 data_02144874[2] = {4, 0xffff};
+u16 data_02144878[2] = {1, 0xffff};
+u16 data_0214487c[2] = {0, 0xffff};
+u16 data_02144880[2] = {3, 0xffff};
+u16 data_02144884[2] = {2, 0xffff};
+u16 data_02144888[6] = {0, 1, 2, 3, 4, 0xffff};
+u8 data_02144944[16] = "/ht_map_00.bnbl";
+u8 data_02144954[16] = "/ht_map_00.bncl";
+u8 data_02144964[16] = "/ht_map_00.bnll";
+u8 data_02144974[24] = "/ht_map_obj_00.nce.bncd";
+u8 data_0214498c[20] = "/ht_map_obj_00.NCLR";
+u8 data_021449fc[24] = "/fs_mainMenu_bg.NCLR";
+u8 data_02144a14[24] = "/fs_mainMenu_bg.NCGR";
+u8 data_02144a2c[4] = {0, 0, 0, 0};
+u8 data_02144a30[24] = "/fs_mainMenu_bg.NSCR";
+
 static inline void func_020ef118_inline(struct Unk020efe44 *a0, struct Unk02107b64 *a1) {
     if (a1 != &a0->mUnk_04) {
         func_02107c68(&a0->mUnk_04);

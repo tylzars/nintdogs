@@ -26,6 +26,13 @@
 #include "screen_data_unpack.h"
 #include "tick_counter_and_alarm_init.h"
 
+s32 data_0214795c = -1;
+u8 data_021479b8[16] = "/count_txt.bncl";
+u8 data_021479c8[20] = "/count_txt.nce.bncd";
+u8 data_021479dc[16] = "/count_txt.NCLR";
+s32 data_0215a030;
+s32 data_0215a034;
+
 void func_0210b340(struct Unk0210b7f8 *a0, struct Unk0210b7f8 *a1, struct Unk0210b580 *a2, s32 a3) {
     struct Unk0210b39c b0;
     struct Unk0210b39c b16;

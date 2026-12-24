@@ -4,6 +4,9 @@
 #include "code_0207f59c.h"
 #include "thread_creation_and_scheduling.h"
 
+s32 data_02153e68;
+SwitchThreadCallback data_02153e74;
+
 void func_0207f4bc(void) {
     OSThread *v2;
     OSThread *v3;

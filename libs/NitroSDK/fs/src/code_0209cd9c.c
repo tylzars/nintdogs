@@ -12,6 +12,8 @@
 #include "main/code_020ff1b4.h"
 #include "main/code_02102570.h"
 
+struct Unk0209cfb4Z data_0213daac = {{{7, 0, 0}, {8, 1, 1}, {9, 2, 2}, {0xa, 3, 6}, {0xb, 4, 7}}};
+
 void func_0209cfb4(struct Unk0209ba74 *a0, Unk02085d14 *a1, struct Unk020f240cT *a2) {
     s32 v3;
     s32 v2;

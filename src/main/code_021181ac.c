@@ -5,6 +5,8 @@
 #include "code_020aa73c.h"
 #include "itcm/code_01ff8058.h"
 
+const s32 data_021317fc[6] = {0, 1, 1, 1, 1, 1};
+
 static inline s32 func_021181ac_inline(Vec3 *a0) {
     if (a0->x > 40) {
         return 1;

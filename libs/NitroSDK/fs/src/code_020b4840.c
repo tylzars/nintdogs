@@ -11,6 +11,40 @@
 #include "fixed_vector_operations.h"
 #include "itcm/code_01ffd8f8.h"
 
+s32 data_0213ed40 = 0x2333;
+s32 data_0213ed44 = 0x1333;
+s32 data_0213ed48 = 0x2800;
+s32 data_0213ed4c = 0x2800;
+s32 data_0213ed50 = 0x1800;
+s32 data_0213ed54 = 0x3000;
+s32 data_0213ed58 = 0x3000;
+s32 data_0213ed5c = 0x2000;
+s32 data_0213ed60 = 0x2b33;
+s32 data_0213ed64 = 0x34cd;
+s32 data_0213ed68 = 0x299a;
+s32 data_0213ed6c = 0x2b33;
+s32 data_0213ed70 = 0x3000;
+s32 data_0213ed74 = 0x2ccd;
+s32 data_0213ed78 = 0x3000;
+s32 data_0213ed7c = 0x3000;
+s32 data_0213ed80 = 0x2800;
+s32 data_0213ed84 = 0x5000;
+s32 data_0213ed88 = 0x2800;
+s32 data_0213ed8c = 0x2666;
+s32 data_0213ed90 = 0x3000;
+s32 data_0213ed94 = 0x3000;
+s32 data_0213ed98 = 0x299a;
+s32 data_0213ed9c = 0x3000;
+s32 data_0213eda0 = 0x2333;
+s32 data_0213eda4 = 0x1800;
+s32 data_0213eda8 = 0x2000;
+s32 data_0213edac = 0x2800;
+s32 data_0213edb0 = 0x1e66;
+s32 data_0213edb4 = 0x2666;
+s32 data_0213edb8 = 0x3000;
+s32 data_0213edbc = 0x3800;
+s32 data_0213edc0 = 0x8000;
+
 void func_020b52f4(struct Unk02067cbcB *a0, struct Unk0206ab00 *a1, s32 a2) {
     s32 v7;
     s32 v6;

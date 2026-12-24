@@ -2,6 +2,8 @@
 #include "code_0206f6c4.h"
 #include "code_0206dc00.h"
 
+WBTBlockInfoList *data_0214f584;
+
 WBTBlockInfoList *func_02070064(void) {
     return data_0214f584;
 }

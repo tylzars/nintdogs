@@ -64,8 +64,8 @@ struct Unk02121e38_112 {
     /* 0 */ u16 mUnk_00[5];
 };
 
-extern u8 data_02131a38[];
-extern u8 data_02131a48[];
+extern const u8 data_02131a38[];
+extern const u8 data_02131a48[];
 extern struct Unk02121e38S data_0214baa8;
 extern struct Unk02121e38_108 data_0214baac;
 extern struct Unk02121e38_109 data_0214bab0;

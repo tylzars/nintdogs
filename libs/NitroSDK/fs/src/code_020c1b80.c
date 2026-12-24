@@ -39,6 +39,8 @@
 #include "ov004/code_0215a0a0_ov004.h"
 #include "scan_text_random.h"
 
+struct Unk02140bbc data_02140bbc = {-2, -2, -2, -2};
+
 void func_020c26bc(struct Unk021249c8 *a0) {
     struct Unk02027f7c *v1;
     Vec3 b0;
