@@ -12,7 +12,7 @@
 #include "main/code_020a8df4.h"
 
 // non-matching: size: 4 bytes larger (0x21c vs 0x218); 14 words differ (first +0x8)
-s32 func_020adef0(struct Unk020adef0 *a0, struct Unk020adef0B *a1, struct Unk020adef0C *a2, s32 a3) {
+s32 func_020adef0(struct Unk020adef0 *a0, struct Unk020adef0B *a1, struct Unk020adef0C *a2, s32 a3, s32 a4) {
     s32 v1;
     struct Unk020adef0D *v2;
     s32 v3;

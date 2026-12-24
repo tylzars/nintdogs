@@ -78,4 +78,4 @@ void func_020adcd4(struct Unk020a7924 *a0, struct Unk0207d42cB **a1);
 void func_020add5c(struct Unk020a7924 *a0, struct Unk0207d42cB **a1);
 void func_020adde4(struct Unk020a7924 *a0, struct Unk0207d42cB **a1);
 void func_020ade6c(struct Unk020a7924 *a0, struct Unk0207d42cB **a1);
-s32 func_020adef0(struct Unk020adef0 *a0, struct Unk020adef0B *a1, struct Unk020adef0C *a2, s32 a3);
+s32 func_020adef0(struct Unk020adef0 *a0, struct Unk020adef0B *a1, struct Unk020adef0C *a2, s32 a3, s32 a4);
