@@ -1,33 +1,17 @@
 #pragma once
 
 #include "types.h"
+#include "code_02009688.h"
 
 struct Unk02004270Z;
 struct Unk0203b934_108;
 struct Unk0207d42cB;
 struct Unk020dc008;
-struct Unk020e807cZ;
 struct Unk020e8544;
 struct Unk020e85f4;
 struct Unk020e85f4C;
-struct Unk020e86b4X;
 struct Unk020e8aac;
 struct Unk02159eb0B;
-
-struct Unk020e807cZ {
-    /* 00 */ u8 pad_00[0x2];
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u16 mUnk_0a;
-    /* 0c */ u16 mUnk_0c;
-    /* 0e */ u16 mUnk_0e;
-    /* 10 */ u16 mUnk_10;
-    /* 12 */ u8 pad_12[0xa];
-    /* 1c */ u16 mUnk_1c;
-    /* 1e */ u8 pad_1e[0xe];
-};
 
 struct Unk020e8544 {
     /* 0 */ u8 pad_00[0x4];
@@ -53,16 +37,11 @@ struct Unk020e85f4C {
     /* a */ u16 mUnk_0a;
 };
 
-struct Unk020e86b4X {
-    /* 000 */ s32 pad_00[65];
-    /* 104 */ u16 mUnk_104;
-    /* 106 */ u16 mUnk_106;
-};
-
 struct Unk02159eb0B {
-    /* 0000 */ u8 pad_00[0x260c];
-    /* 260c */ u16 mUnk_260c;
-    /* 260e */ u16 mUnk_260e;
+    /* 0000 */ u8 mUnk_00[0x85c];
+    /* 085c */ u8 mUnk_85c[0x18b0];
+    /* 210c */ u8 mUnk_210c[0x500];
+    /* 260c */ struct Unk020e85f4B mUnk_260c;
 };
 
 extern u8 data_02131644;

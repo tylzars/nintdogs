@@ -1,6 +1,8 @@
 #pragma once
 
 #include "types.h"
+
+struct Unk020dc574Y;
 #include "code_020073e4.h"
 #include "matrix_4x3_basic_2.h"
 
@@ -704,7 +706,7 @@ struct Unk02079c6c {
 
 struct Unk020dc448 {
     /* 00 */ u8 pad_00[0x1c];
-    /* 1c */ s32 mUnk_1c;
+    /* 1c */ struct Unk020dc574Y *mUnk_1c;
 };
 
 struct Unk0210fff0 {

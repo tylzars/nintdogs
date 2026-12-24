@@ -105,9 +105,8 @@ void func_020e2820(struct Unk020e2820 *a0) {
     }
 }
 
-// non-matching: size: 4 bytes larger (0x4c vs 0x48); 4 words differ (first +0x28)
-struct Unk020e27d8 *func_020e27d8(struct Unk0207d42cB **a0) {
-    struct Unk020e27d8 *v1;
+struct Unk020e2820 *func_020e27d8(struct Unk0207d42cB **a0) {
+    struct Unk020e2820 *v1;
 
     v1 = func_020038a8((s32 *) a0, 0x20);
     func_020dc008((struct Unk020dc008 *) v1);
@@ -226,7 +225,7 @@ void func_020e2284(struct Unk0203b934_108 *a0) {
     s32 v2;
     s16 v3;
     s16 v4;
-    struct Unk02159e64 *v5;
+    struct Unk0209d90cW *v5;
     s32 v6;
     s16 v7;
     s16 v8;
@@ -236,7 +235,7 @@ void func_020e2284(struct Unk0203b934_108 *a0) {
         default:
             return;
         case 0:
-            if ((*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00->mUnk_48bc != 1) {
+            if (data_02159eb4->mUnk_48bc != 1) {
                 if (func_020f87c0() < 0) {
                     return;
                 }
@@ -247,7 +246,8 @@ void func_020e2284(struct Unk0203b934_108 *a0) {
                                   (s32(*)()) func_020e279c, 0);
                 } else {
                     a0->mUnk_2a = 2;
-                    func_020d2c64(0, 0x44d, func_020e2080(data_02159e74->mUnk_04), (s32(*)()) func_020e279c, 0);
+                    func_020d2c64(0, 0x44d, (s32(*)()) func_020e2080(data_02159e74->mUnk_04), (s32(*)()) func_020e279c,
+                                  0);
                 }
                 func_020a5c0c(func_020f87c0());
                 return;
@@ -257,7 +257,7 @@ void func_020e2284(struct Unk0203b934_108 *a0) {
             a0->mUnk_30 = 0;
             return;
         case 1:
-            if ((*(struct Unk02159e64 *) &data_02159e64).mUnk_00->mUnk_a4 == 0) {
+            if (data_02159e64->mUnk_a4 == 0) {
                 return;
             }
             v3 = 0;
@@ -277,7 +277,7 @@ void func_020e2284(struct Unk0203b934_108 *a0) {
             func_020a5bf0();
             return;
         case 2:
-            v5 = (*(struct Unk02159e64 *) &data_02159e64).mUnk_00;
+            v5 = data_02159e64;
             if (v5->mUnk_a4 == 0) {
                 return;
             }
@@ -400,8 +400,8 @@ void func_020e20ec(struct Unk020e20ec *a0) {
 }
 
 // non-matching: size: 16 bytes larger (0x7c vs 0x6c); 10 words differ (first +0x0)
-void *func_020e2080(struct Unk020e2080 *a0) {
-    void *v1;
+s32 func_020e2080(struct Unk020e2080 *a0) {
+    s32 v1;
     s32 v2;
 
     v1 = 0;
@@ -412,20 +412,20 @@ void *func_020e2080(struct Unk020e2080 *a0) {
         case 0:
             return v1;
         case 1:
-            return (void *) 3;
+            return 3;
         case 2:
-            return (void *) 4;
+            return 4;
         case 3:
-            return (void *) 2;
+            return 2;
         case 4:
-            return (void *) 6;
+            return 6;
         case 5:
-            v1 = (void *) 5;
+            v1 = 5;
             return v1;
         case 6:
             return v1;
         case 7:
-            return (void *) 1;
+            return 1;
     }
 }
 

@@ -100,9 +100,9 @@ s32 func_020e1be0(struct Unk020d9b88 *a0, s32 a1) {
     s16 v4;
     s32 v3;
     s16 v2;
-    struct Unk020e3a7c *v1;
+    struct Unk020e3708B *v1;
 
-    v1 = &a0->mUnk_36;
+    v1 = &a0->mUnk_18[3];
     v2 = 1;
     v3 = 0;
     v4 = 3;
@@ -124,7 +124,7 @@ s32 func_020e1be0(struct Unk020d9b88 *a0, s32 a1) {
     a0->mUnk_06 = 0;
     a0->mUnk_08 = a1;
     if (v2 <= 1) {
-        func_020d9bb0((struct Unk020d9bb0X *) a0, v2, a1, 0, v3);
+        func_020d9bb0(a0, v2, a1, 0, v3);
     } else if (v2 < 4) {
         func_020d9b88(a0, v2, a1, 0);
     }
@@ -297,7 +297,7 @@ void func_020e16d8(struct Unk020e16d8Z *a0) {
 }
 
 // non-matching: size, frame: 16 bytes larger (0xc0 vs 0xb0); 35 words differ (first +0x0)
-void func_020e1628(u16 *a0, u32 a1, s32 *a2) {
+void func_020e1628(s16 *a0, u32 a1, s32 *a2) {
     s16 v1;
     u32 v2;
     s32 v3;
@@ -319,10 +319,10 @@ void func_020e1628(u16 *a0, u32 a1, s32 *a2) {
     do {
         v3 = *a2 * 0x10dcd + 1;
         *a2 = v3;
-        v4 = (s16) a0[v2];
+        v4 = a0[v2];
         v5 = v2 + (u16) v3 % (u32) (a1 - v2);
         if (v4 != 0x1f) {
-            v6 = (s16) a0[v5];
+            v6 = a0[v5];
             if (v6 != 0x1f) {
                 a0[v2] = v6;
                 a0[v5] = v4;
@@ -333,21 +333,21 @@ void func_020e1628(u16 *a0, u32 a1, s32 *a2) {
 }
 
 // non-matching: size, frame: 52 bytes smaller (0x25c vs 0x290); 96 words differ (first +0x0)
-void func_020e1398(struct Unk020e1398 *a0, s32 a1) {
+void func_020e1398(struct Unk020d9b88 *a0, s32 a1) {
     s32 v1;
     s16 v2;
-    u16 *v3;
+    s16 *v3;
     u32 v4;
-    u16 *v5;
+    s16 *v5;
     s32 v6;
     s16 v7;
     s32 v8;
     s16 v9;
-    struct Unk020e1398B *v10;
+    struct Unk020e3708B *v10;
     s16 v11;
-    u16 *v12;
+    s16 *v12;
     s16 v13;
-    u16 b0[34];
+    s16 b0[34];
 
     v1 = OS_GetTick();
     v2 = 0;
@@ -360,10 +360,10 @@ void func_020e1398(struct Unk020e1398 *a0, s32 a1) {
     v5 = b0;
     do {
         v1 = v1 * 0x10dcd + 1;
-        v6 = (s16) v5[v4];
+        v6 = v5[v4];
         v7 = v4 + (u16) v1 % (u32) (0x20 - v4);
         if (v6 != 0x1f) {
-            v8 = (s16) v5[v7];
+            v8 = v5[v7];
             if (v8 != 0x1f) {
                 v5[v4] = v8;
                 v5[v7] = v6;
@@ -394,14 +394,14 @@ void func_020e1398(struct Unk020e1398 *a0, s32 a1) {
             v9 = (u16) ((u32) ((u16) v1 * 6) >> 0x10) + 0x2d;
             break;
     }
-    v10 = &a0->mUnk_18;
+    v10 = a0->mUnk_18;
     v11 = 0;
     v12 = b0;
     do {
         if (v11 > 0) {
             v10->mUnk_00 = v11;
             v10->mUnk_04 = v9;
-            v10->mUnk_02 = (s16) v12[v11];
+            v10->mUnk_02 = v12[v11];
             if (v10->mUnk_00 == 1) {
                 v1 = v1 * 0x10dcd + 1;
                 v13 = (u16) ((u32) (v1 << 0x10) >> 0x1f) + 2;
@@ -416,9 +416,9 @@ void func_020e1398(struct Unk020e1398 *a0, s32 a1) {
     } while (v11 < 4);
 }
 
-struct Unk020dc008 *func_020e1328(struct Unk0207d42cB **a0, s32 a1, struct Unk020e1398 *a2) {
+struct Unk020dc008 *func_020e1328(struct Unk0207d42cB **a0, s32 a1, struct Unk020d9b88 *a2) {
     struct Unk020dc008 *v1;
-    struct Unk020e1398 *v2;
+    struct Unk020d9b88 *v2;
 
     v1 = func_020038a8((s32 *) a0, 0x20);
     func_020dc008(v1);

@@ -195,7 +195,7 @@ s32 func_020e9f10(struct Unk0203b934_108 *a0) {
         v2 = func_020ce1f0();
         if (v2 != 0) {
             v3 = func_020ce1d4(v2);
-            *(s32 *) &a0->mUnk_13c = (s32) v3;
+            a0->mUnk_13c = (struct Unk020ea1a0 *) v3;
             a0->mUnk_140 = v2;
             v4 = v2->mUnk_0e;
             switch (v4) {
@@ -246,7 +246,7 @@ void func_020e9d88(struct Unk0203b934_108 *a0) {
         a0->mUnk_30 = 0;
         return;
     }
-    v1 = (*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00->mUnk_48bc;
+    v1 = data_02159eb4->mUnk_48bc;
     if (v1 == 1) {
         func_020decd0(a0, 0xa);
         func_020dec04(a0, 0);
@@ -302,7 +302,7 @@ void func_020e9b70(struct Unk0203b934_108 *a0) {
             func_020dcb40(a0);
             return;
         case 1:
-            if ((*(struct Unk02159e64 *) &data_02159e64).mUnk_00->mUnk_6c != 0) {
+            if (data_02159e64->mUnk_6c != 0) {
                 return;
             }
             v2 = 0;
@@ -369,7 +369,7 @@ void func_020e9b70(struct Unk0203b934_108 *a0) {
 
 void func_020e9a9c(struct Unk0203b934_108 *a0) {
     s32 v1;
-    struct Unk02159e64 *v2;
+    struct Unk0209d90cW *v2;
     s32 v3;
 
     v1 = a0->mUnk_2e;
@@ -378,7 +378,7 @@ void func_020e9a9c(struct Unk0203b934_108 *a0) {
             func_020dec84(a0);
             return;
         case 1:
-            v2 = (*(struct Unk02159e64 *) &data_02159e64).mUnk_00;
+            v2 = data_02159e64;
             if (v2->mUnk_a4 == 0) {
                 return;
             }
@@ -413,7 +413,7 @@ void func_020e9a9c(struct Unk0203b934_108 *a0) {
 
 void func_020e99ac(struct Unk0203b934_108 *a0) {
     s32 v1;
-    struct Unk02159e64 *v2;
+    struct Unk0209d90cW *v2;
     s32 v3;
     s32 v4;
 
@@ -423,7 +423,7 @@ void func_020e99ac(struct Unk0203b934_108 *a0) {
             func_020dec84(a0);
             return;
         case 1:
-            v2 = (*(struct Unk02159e64 *) &data_02159e64).mUnk_00;
+            v2 = data_02159e64;
             if (v2->mUnk_a4 == 0) {
                 return;
             }

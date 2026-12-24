@@ -4,18 +4,8 @@
 #include "code_020073e4.h"
 
 struct Unk0203b934_108;
-struct Unk020dc7dcZ;
-struct Unk020dc900Z;
 struct Unk020ff4d4Y;
 struct Unk021399dc;
-
-struct Unk020dc7dcZ {
-    /* 0 */ struct Unk021399dc mUnk_00;
-};
-
-struct Unk020dc900Z {
-    /* 0 */ struct Unk021399dc mUnk_00;
-};
 
 struct Unk020ff4d4Y {
     /* 0 */ s16 mUnk_00;

@@ -179,7 +179,7 @@ static inline s16 func_020e3a7c_inline(s16 a0, s16 a1) {
 }
 
 s32 func_020e3a7c(struct Unk020d9b88 *a0, s16 a1, s16 a2) {
-    struct Unk020e3a7c *v1;
+    struct Unk020e3708B *v1;
     s16 v7;
     s16 v2;
     s32 v3;
@@ -192,7 +192,7 @@ s32 func_020e3a7c(struct Unk020d9b88 *a0, s16 a1, s16 a2) {
     v5 = (s16) func_ov006_021600ec() * 60;
     v6 = func_020e3a7c_inline(a1, a2 - v5);
     for (v4 = 3; v4 >= 1; v4--) {
-        v1 = &((struct Unk020e3a7c *) &a0->mUnk_18)[v4];
+        v1 = &a0->mUnk_18[v4];
         v7 = func_020e3a7c_inline(v1->mUnk_04, v1->mUnk_06 - v5);
         if (v6 < v7) {
             v2 = v1->mUnk_00 + 1;
@@ -216,7 +216,7 @@ s32 func_020e3a7c(struct Unk020d9b88 *a0, s16 a1, s16 a2) {
     a0->mUnk_0e = v6;
     a0->mUnk_0c = a2;
     if (v2 <= 1) {
-        func_020d9bb0((struct Unk020d9bb0X *) a0, v2, a1, a2, v3);
+        func_020d9bb0(a0, v2, a1, a2, v3);
     } else if (v2 < 4) {
         func_020d9b88(a0, v2, a1, a2);
     }
@@ -246,7 +246,7 @@ void func_020e3708(struct Unk020e3708 *a0) {
             if (v1 == 0) {
                 return;
             }
-            func_020e3708_inline(&v1->mUnk_18, (s16) func_ov006_021600ec() * 60);
+            func_020e3708_inline(v1->mUnk_18, (s16) func_ov006_021600ec() * 60);
             break;
         }
         case 0x700:

@@ -175,7 +175,7 @@ void func_020e4a84(struct Unk020e4538 *a0) {
     s32 v4;
     struct Unk020cfe48 *v1;
     struct Unk020e4a84 *v5;
-    s16 *v2;
+    struct Unk020e85f4B *v2;
     s32 v10;
     void *v3;
 
@@ -187,15 +187,15 @@ void func_020e4a84(struct Unk020e4538 *a0) {
         func_02028174(v3);
     }
     func_020cfe48(v1, v4);
-    func_020e8bfc(v1, (struct Unk020e8bfc *) v2);
-    if (*v2 != -1) {
+    func_020e8bfc(v1, v2);
+    if (v2->mUnk_00 != -1) {
         func_020cf19c(v2, 1);
     }
-    func_020cd9f0(func_020e5634((s32) data_02159e74->mUnk_1c));
+    func_020cd9f0(func_020e5634(data_02159e74->mUnk_1c));
     v5 = data_02159e74->mUnk_1c;
     if (v5->mUnk_74e8 != 0) {
         v6 = data_02154224;
-        func_020c8d14(func_020e5634((s32) v5));
+        func_020c8d14(func_020e5634(v5));
         func_020e55fc(v6, v5);
         func_02088f90();
     }
@@ -203,8 +203,8 @@ void func_020e4a84(struct Unk020e4538 *a0) {
     if (v7) {
         v7->mUnk_04 = v5->mUnk_74e8;
     }
-    v8 = func_020e5634((s32) data_02159e74->mUnk_1c);
-    v9 = func_020e5624((s32) data_02159e74->mUnk_1c);
+    v8 = func_020e5634(data_02159e74->mUnk_1c);
+    v9 = func_020e5624(data_02159e74->mUnk_1c);
     if (func_020ce510(v8, v9) != 0) {
         v10 = func_020e5654(data_02159e74->mUnk_1c)->mUnk_00;
         v11 = data_02159e74->mUnk_1c->mUnk_74f0;
@@ -222,12 +222,12 @@ void func_020e4a84(struct Unk020e4538 *a0) {
 // non-matching: order: 23 words differ (first +0x1f8)
 void func_020e477c(struct Unk020e4538 *a0) {
     s32 v1;
-    struct Unk02159e64 *v2;
+    struct Unk0209d90cW *v2;
     s32 v3;
     struct Unk020e477c *v4;
     s16 *v5;
     struct Unk02159e6c *v6;
-    struct Unk02159e64 *v7;
+    struct Unk0209d90cW *v7;
 
     v1 = a0->mUnk_20;
     switch (v1) {
@@ -244,7 +244,7 @@ void func_020e477c(struct Unk020e4538 *a0) {
             func_020d2c64(9, 0x27d8, 0, (s32(*)()) func_020e4c84, 0);
             return;
         case 1:
-            v2 = (*(struct Unk02159e64 *) &data_02159e64).mUnk_00;
+            v2 = data_02159e64;
             if (v2->mUnk_a4 == 0) {
                 return;
             }
@@ -270,7 +270,7 @@ void func_020e477c(struct Unk020e4538 *a0) {
             }
             return;
         case 3:
-            if ((*(struct Unk02159e64 *) &data_02159e64).mUnk_00->mUnk_a4 == 0) {
+            if (data_02159e64->mUnk_a4 == 0) {
                 return;
             }
             a0->mUnk_04 = 0x904;
@@ -290,7 +290,7 @@ void func_020e477c(struct Unk020e4538 *a0) {
                 return;
             }
             if (v6->mUnk_00 != 4) {
-                v7 = (*(struct Unk02159e64 *) &data_02159e64).mUnk_00;
+                v7 = data_02159e64;
                 if (v7->mUnk_a4 == 0) {
                     return;
                 }
@@ -340,14 +340,14 @@ void func_020e4538(struct Unk020e4538 *a0) {
             func_020e477c(a0);
             return;
         case 1:
-            if ((*(struct Unk02159e64 *) &data_02159e64).mUnk_00->mUnk_a4 == 0) {
+            if (data_02159e64->mUnk_a4 == 0) {
                 return;
             }
             a0->mUnk_04 = 0x903;
             func_020d2c64(0, 0x4b0, 0, (s32(*)()) func_020e4c84, 0);
             return;
         case 2:
-            if ((*(struct Unk02159e64 *) &data_02159e64).mUnk_00->mUnk_a4 == 0) {
+            if (data_02159e64->mUnk_a4 == 0) {
                 return;
             }
             a0->mUnk_04 = 0x904;
@@ -355,7 +355,7 @@ void func_020e4538(struct Unk020e4538 *a0) {
             a0->mUnk_18 = 9;
             return;
         case 3:
-            if ((*(struct Unk02159e64 *) &data_02159e64).mUnk_00->mUnk_6c != 2) {
+            if (data_02159e64->mUnk_6c != 2) {
                 return;
             }
             func_020d1bc4(0, 0, 0);
@@ -418,7 +418,7 @@ void func_020e42f4(struct Unk0203b934_108 *a0) {
                 return;
             }
             if (a0->mUnk_2a == 1) {
-                if ((*(struct Unk02159e64 *) &data_02159e64).mUnk_00->mUnk_a4 == 0) {
+                if (data_02159e64->mUnk_a4 == 0) {
                     return;
                 }
                 a0->mUnk_2a = 0;

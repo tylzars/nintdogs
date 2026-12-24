@@ -411,7 +411,7 @@ void func_020dfb3c(struct Unk0203b934_108 *a0) {
                 func_020dfbf0(a0);
                 return;
             }
-            if ((*(struct Unk02159e64 *) &data_02159e64).mUnk_00->mUnk_a4 == 0) {
+            if (data_02159e64->mUnk_a4 == 0) {
                 return;
             }
             a0->mUnk_2a = 0;
@@ -478,13 +478,13 @@ u16 *func_020df9f4(s32 a0, s32 a1) {
     v1 = 0;
     switch (a0) {
         case 0x30002:
-            v2 = func_01ffdb08((s32) v1);
+            v2 = func_01ffdb08(0);
             if (v2 != 0) {
                 v1 = &((struct Unk020cf098 *) func_0202816c(v2))->mUnk_78;
             }
             break;
         case 0x30005:
-            v3 = func_01ffdb08((s32) v1);
+            v3 = func_01ffdb08(0);
             if (v3 != 0) {
                 v1 = func_020cabcc(func_020280f0(v3), a1);
             }

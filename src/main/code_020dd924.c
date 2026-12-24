@@ -70,7 +70,7 @@ void func_020dd924(struct Unk0203b934_108 *a0) {
 
     v1 = a0->mUnk_1c;
     v2 = a0->mUnk_86B;
-    func_020dc074((struct Unk020dc074 *) a0);
+    func_020dc074(a0);
     a0->mUnk_70 = 1;
     if ((a0->mUnk_20 & 1) != 0) {
         *(struct Unk0214d624 *) &a0->mUnk_82 = data_0214d624;
@@ -155,7 +155,7 @@ void func_020dd924(struct Unk0203b934_108 *a0) {
                 a0->mUnk_40 = 0;
             }
         } else {
-            func_020de854((struct Unk020de854 *) a0);
+            func_020de854(a0);
         }
     }
     if (a0->mUnk_130 >= 0) {
@@ -310,7 +310,7 @@ void func_020dd924(struct Unk0203b934_108 *a0) {
             break;
     }
     if ((a0->mUnk_20 & 8) != 0) {
-        func_020de73c((struct Unk020de73c *) a0);
+        func_020de73c(a0);
     }
     if (a0->mUnk_70 != 0) {
         Vec3 b4;

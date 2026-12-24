@@ -2,4 +2,6 @@
 
 #include "types.h"
 
-void func_020dedf8(void *a0);
+struct Unk0203b934_108;
+
+void func_020dedf8(struct Unk0203b934_108 *a0);

@@ -24,10 +24,10 @@
 #include "screen_data_unpack.h"
 
 void func_020dafd8(struct Unk02159e84 *a0) {
-    struct Unk02159e64 *v1;
+    struct Unk0209d90cW *v1;
     s32 v2;
 
-    v1 = (*(struct Unk02159e64 *) &data_02159e64).mUnk_00;
+    v1 = data_02159e64;
     if (v1->mUnk_a4 == 0) {
         return;
     }
@@ -54,24 +54,24 @@ void func_020dafd8(struct Unk02159e84 *a0) {
 }
 
 struct Unk02004270Z *func_020daf08(struct Unk0207d42cB **a0) {
-    s32 v1;
-    struct Unk020daf08Z b12;
+    struct Unk0200562c *v1;
+    struct Unk02005e08 b12;
 
-    func_02005e08((struct Unk02005e08 *) (&b12));
+    func_02005e08(&b12);
     b12.mUnk_02 = 4;
     b12.mUnk_04 = 4;
     b12.mUnk_06 = 1;
     b12.mUnk_08 = 0;
     b12.mUnk_0a = 0;
     b12.mUnk_0c = 0;
-    func_020d4660((struct Unk02005e08 *) (&b12));
+    func_020d4660(&b12);
     b12.mUnk_0e = 3;
     b12.mUnk_1c = 4;
     b12.mUnk_10 = 0x40;
-    v1 = (s32) func_0200562c(a0, &b12);
-    func_020055a4((struct Unk020055a4 *) (v1 + 0x2c), 3, 0, 0, 0, 6, 1);
-    func_020055a4((struct Unk020055a4 *) (v1 + 0x78), 3, 0, 0, 0, 6, 1);
-    func_020d45fc(v1);
+    v1 = func_0200562c(a0, &b12);
+    func_020055a4(&v1->mUnk_2c, 3, 0, 0, 0, 6, 1);
+    func_020055a4(&v1->mUnk_78, 3, 0, 0, 0, 6, 1);
+    func_020d45fc((s32) v1);
     return (struct Unk02004270Z *) v1;
 }
 

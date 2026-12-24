@@ -934,7 +934,9 @@ struct Unk020ca530 {
 struct Unk020d9938C {
     /* 0 */ u16 mUnk_00;
     /* 2 */ u16 mUnk_02;
-    /* 4 */ u8 pad_04[0xc];
+    /* 4 */ void *mUnk_04;
+    /* 8 */ void *mUnk_08;
+    /* c */ void *mUnk_0c;
     /* 10 */ s16 mUnk_10;
     /* 12 */ u8 pad_12[0x2];
 };

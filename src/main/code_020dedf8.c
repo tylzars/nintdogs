@@ -30,7 +30,7 @@
 #include "ov006/code_02161f1c.h"
 #include "registers.h"
 
-void func_020dedf8(void *a0) {
+void func_020dedf8(struct Unk0203b934_108 *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -44,13 +44,13 @@ void func_020dedf8(void *a0) {
     s32 v11;
     u32 v12;
 
-    v1 = *(s16 *) ((u8 *) a0 + 0x26);
-    *(u16 *) ((u8 *) a0 + 0x26) = *(s16 *) ((u8 *) a0 + 0x28);
-    *(u16 *) ((u8 *) a0 + 0x28) = 0;
-    *(u16 *) ((u8 *) a0 + 0x2a) = 0;
-    *(u16 *) ((u8 *) a0 + 0x2e) = 0;
-    *(u16 *) ((u8 *) a0 + 0x30) = 0;
-    v2 = *(s16 *) ((u8 *) a0 + 0x26);
+    v1 = a0->mUnk_26;
+    a0->mUnk_26 = a0->mUnk_28;
+    a0->mUnk_28 = 0;
+    a0->mUnk_2a = 0;
+    a0->mUnk_2e = 0;
+    a0->mUnk_30 = 0;
+    v2 = a0->mUnk_26;
     switch (v2) {
         case 2:
             reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
@@ -66,31 +66,31 @@ void func_020dedf8(void *a0) {
             func_020d2c64(0, 0x4c4, 0, 0, 0);
             break;
         case 0xa:
-            v3 = *(u16 *) ((u8 *) *(s32 *) ((u8 *) &data_02159e7c));
+            v3 = data_02159e7c->mUnk_00;
             switch (v3) {
                 case 0xa:
-                    if (*(s32 *) ((u8 *) a0 + 0x134) != -3) {
+                    if (a0->mUnk_134 != -3) {
                         func_020d2c64(2, 0xd50, 0, 0, 0);
                     } else if ((reg_GX_POWCNT & 0x8000) >> 0xf == 1) {
-                        func_020d2c64(2, 0xd50, (s32(*)()) 1, (s32(*)())((s32) func_020df894), 0);
+                        func_020d2c64(2, 0xd50, (s32(*)()) 1, (s32(*)()) func_020df894, 0);
                     } else {
-                        func_020d2c64(2, 0xd50, (s32(*)()) 1, (s32(*)())((s32) func_020df894), (s32(*)()) 1);
+                        func_020d2c64(2, 0xd50, (s32(*)()) 1, (s32(*)()) func_020df894, (s32(*)()) 1);
                     }
                     break;
                 case 3:
-                    if (*(s32 *) ((u8 *) a0 + 0x134) != -3) {
+                    if (a0->mUnk_134 != -3) {
                         func_020d2c64(6, 0x1edd, 0, 0, (s32(*)()) 1);
                     } else if ((reg_GX_POWCNT & 0x8000) >> 0xf == 1) {
-                        func_020d2c64(6, 0x1ede, 0, (s32(*)())((s32) func_020df894), 0);
+                        func_020d2c64(6, 0x1ede, 0, (s32(*)()) func_020df894, 0);
                     } else {
-                        func_020d2c64(6, 0x1ede, 0, (s32(*)())((s32) func_020df894), (s32(*)()) 1);
+                        func_020d2c64(6, 0x1ede, 0, (s32(*)()) func_020df894, (s32(*)()) 1);
                     }
                     break;
                 case 0xb:
-                    if (*(s32 *) ((u8 *) a0 + 0x130) != -3) {
+                    if (a0->mUnk_130 != -3) {
                         func_020d2c64(2, 0xd16, 0, 0, 0);
                     } else {
-                        func_020d2c64(2, 0xd17, 0, (s32(*)())((s32) func_020df8dc), 0);
+                        func_020d2c64(2, 0xd17, 0, (s32(*)()) func_020df8dc, 0);
                     }
                     break;
                 case 0x12:
@@ -99,14 +99,14 @@ void func_020dedf8(void *a0) {
             }
             break;
         case 0x10:
-            v4 = *(u16 *) ((u8 *) *(s32 *) ((u8 *) &data_02159e7c));
+            v4 = data_02159e7c->mUnk_00;
             switch (v4) {
                 case 9:
-                    if (*(s16 *) ((u8 *) a0 + 0x7c) == -1) {
-                        *(u16 *) ((u8 *) a0 + 0x7c) = 0x70;
-                        if (*(s16 *) ((u8 *) a0 + 0x7c) != -1) {
-                            if (*(s16 *) ((u8 *) a0 + 0x76) == 0) {
-                                *(u16 *) ((u8 *) a0 + 0x76) = 1;
+                    if (a0->mUnk_7c == -1) {
+                        a0->mUnk_7c = 0x70;
+                        if (a0->mUnk_7c != -1) {
+                            if (a0->mUnk_76 == 0) {
+                                a0->mUnk_76 = 1;
                             } else {
                                 func_020dc1e8(a0);
                             }
@@ -114,49 +114,49 @@ void func_020dedf8(void *a0) {
                     }
                     break;
                 case 0xb:
-                    func_020d2c64(2, 0xcf9, 0, (s32(*)())((s32) func_020ea260), 0);
+                    func_020d2c64(2, 0xcf9, 0, (s32(*)()) func_020ea260, 0);
                     func_020b95a0((struct Unk020b89fc *) (func_020a5fcc() + 0x88), 2);
-                    *(u16 *) ((u8 *) a0 + 0x7c) = 0x71;
-                    if (*(s16 *) ((u8 *) a0 + 0x7c) != -1) {
-                        if (*(s16 *) ((u8 *) a0 + 0x76) == 0) {
-                            *(u16 *) ((u8 *) a0 + 0x76) = 1;
+                    a0->mUnk_7c = 0x71;
+                    if (a0->mUnk_7c != -1) {
+                        if (a0->mUnk_76 == 0) {
+                            a0->mUnk_76 = 1;
                         } else {
                             func_020dc1e8(a0);
                         }
                     }
                     break;
                 default:
-                    func_020d2c64(2, 0xce4, 0, (s32(*)())((s32) func_020ea260), 0);
+                    func_020d2c64(2, 0xce4, 0, (s32(*)()) func_020ea260, 0);
                     func_020426ec();
                     func_020b95a0((struct Unk020b89fc *) (func_020a5fcc() + 0x88), 2);
-                    *(u16 *) ((u8 *) a0 + 0x7c) = 0x70;
-                    if (*(s16 *) ((u8 *) a0 + 0x7c) != -1) {
-                        if (*(s16 *) ((u8 *) a0 + 0x76) == 0) {
-                            *(u16 *) ((u8 *) a0 + 0x76) = 1;
+                    a0->mUnk_7c = 0x70;
+                    if (a0->mUnk_7c != -1) {
+                        if (a0->mUnk_76 == 0) {
+                            a0->mUnk_76 = 1;
                         } else {
                             func_020dc1e8(a0);
                         }
                     }
                     break;
             }
-            *(u16 *) ((u8 *) a0 + 0x102) = 0;
+            a0->mUnk_102 = 0;
             break;
         case 0x11:
-            func_020d2c64(2, 0xcfb, 0, (s32(*)())((s32) func_020e9510), 0);
+            func_020d2c64(2, 0xcfb, 0, (s32(*)()) func_020e9510, 0);
             break;
         case 0x12:
             reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
-            v5 = *(s16 *) ((u8 *) a0 + 0x118);
+            v5 = a0->mUnk_118;
             switch (v5) {
                 case 0:
                     if (func_020ce710() >= 1) {
-                        func_020d2c64(2, 0xc26, (s32(*)()) 1, (s32(*)())((s32) func_020ec610), 0);
+                        func_020d2c64(2, 0xc26, (s32(*)()) 1, (s32(*)()) func_020ec610, 0);
                     } else {
-                        func_020d2c64(2, 0xc26, 0, (s32(*)())((s32) func_020ec610), 0);
+                        func_020d2c64(2, 0xc26, 0, (s32(*)()) func_020ec610, 0);
                     }
                     break;
                 case 0x18:
-                    func_020d2c64(2, 0xc54, 0, (s32(*)())((s32) func_020ec610), 0);
+                    func_020d2c64(2, 0xc54, 0, (s32(*)()) func_020ec610, 0);
                     break;
                 case 0x19:
                     func_020f87e4();
@@ -174,16 +174,16 @@ void func_020dedf8(void *a0) {
             break;
         case 0x14:
             reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
-            v6 = *(s16 *) ((u8 *) a0 + 0x118);
+            v6 = a0->mUnk_118;
             switch (v6) {
                 case 0x11:
-                    func_020d2c64(2, 0xc4e, (s32(*)()) 1, (s32(*)())((s32) func_020ec610), 0);
+                    func_020d2c64(2, 0xc4e, (s32(*)()) 1, (s32(*)()) func_020ec610, 0);
                     break;
                 case 0x16:
-                    func_020d2c64(2, 0xc52, 0, (s32(*)())((s32) func_020ec610), 0);
+                    func_020d2c64(2, 0xc52, 0, (s32(*)()) func_020ec610, 0);
                     break;
                 case 0x1a:
-                    func_020d2c64(2, 0xc58, 0, (s32(*)())((s32) func_020ec610), 0);
+                    func_020d2c64(2, 0xc58, 0, (s32(*)()) func_020ec610, 0);
                     break;
             }
             break;
@@ -203,7 +203,7 @@ void func_020dedf8(void *a0) {
         case 5:
             reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
             func_020f8ab8();
-            v7 = *(u16 *) ((u8 *) *(s32 *) ((u8 *) &data_02159e7c));
+            v7 = data_02159e7c->mUnk_00;
             if (v7 == 0xa || v7 == 0xb || v7 == 0x12) {
                 func_020f83fc(2);
             } else {
@@ -215,7 +215,7 @@ void func_020dedf8(void *a0) {
             if (v1 == 2) {
                 func_02034f60();
             }
-            v8 = *(s16 *) ((u8 *) a0 + 0x7c) - 0x4f;
+            v8 = a0->mUnk_7c - 0x4f;
             switch (v8) {
                 case 0:
                 case 1:
@@ -254,7 +254,7 @@ void func_020dedf8(void *a0) {
                 func_020f9aec();
                 func_020f8ac8();
             }
-            *(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_021555f8) + 0x24) = 0;
+            data_021555f8->mUnk_24 = 0;
             break;
         case 3:
             reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
@@ -283,7 +283,7 @@ void func_020dedf8(void *a0) {
             func_020f94a4(0xb, 0, 0);
             break;
         case 0x19:
-            func_020d2c64(2, 0xc20, 0, (s32(*)())((s32) func_020eac04), 0);
+            func_020d2c64(2, 0xc20, 0, (s32(*)()) func_020eac04, 0);
             break;
         case 0x28:
             func_ov004_0215a8bc();
@@ -305,26 +305,26 @@ void func_020dedf8(void *a0) {
         case 0x2b:
             v10 = func_020ce8c4();
             if (v10 <= 0x77) {
-                func_020d2c64(7, 0x1f5e, 0, (s32(*)())((s32) func_020e5f6c), 0);
+                func_020d2c64(7, 0x1f5e, 0, (s32(*)()) func_020e5f6c, 0);
             } else if (v10 <= 0x12b) {
-                func_020d2c64(7, 0x1f5f, 0, (s32(*)())((s32) func_020e5f6c), 0);
+                func_020d2c64(7, 0x1f5f, 0, (s32(*)()) func_020e5f6c, 0);
             } else if (v10 <= 0x1f3) {
-                func_020d2c64(7, 0x1f60, 0, (s32(*)())((s32) func_020e5f6c), 0);
+                func_020d2c64(7, 0x1f60, 0, (s32(*)()) func_020e5f6c, 0);
             } else {
                 v11 = func_ov004_0215a0c8();
                 if (v11 != 0) {
                     v12 = func_ov000_0215a0a0(v11);
                     if (v12 >= 6) {
-                        func_020d2c64(7, 0x1f57, 0, (s32(*)())((s32) func_020e5f6c), 0);
+                        func_020d2c64(7, 0x1f57, 0, (s32(*)()) func_020e5f6c, 0);
                     } else if (v12 >= 5) {
-                        func_020d2c64(7, 0x1f56, 0, (s32(*)())((s32) func_020e5f6c), 0);
+                        func_020d2c64(7, 0x1f56, 0, (s32(*)()) func_020e5f6c, 0);
                     } else if (v12 >= 1) {
-                        func_020d2c64(7, 0x1f55, 0, (s32(*)())((s32) func_020e5f6c), 0);
+                        func_020d2c64(7, 0x1f55, 0, (s32(*)()) func_020e5f6c, 0);
                     } else {
-                        func_020d2c64(7, 0x1f58, 0, (s32(*)())((s32) func_020e5f6c), 0);
+                        func_020d2c64(7, 0x1f58, 0, (s32(*)()) func_020e5f6c, 0);
                     }
                 } else {
-                    func_020d2c64(7, 0x1f59, 0, (s32(*)())((s32) func_020e5f6c), 0);
+                    func_020d2c64(7, 0x1f59, 0, (s32(*)()) func_020e5f6c, 0);
                 }
             }
             break;
@@ -344,5 +344,5 @@ void func_020dedf8(void *a0) {
     } else if (func_02003a34() != 0) {
         func_02003d80(0x14);
     }
-    *(u16 *) ((u8 *) a0 + 0x2c) = 0;
+    a0->mUnk_2c = 0;
 }

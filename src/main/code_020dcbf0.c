@@ -368,7 +368,7 @@ struct Unk021249c8 *func_020dcbf0(void *a0, s32 a1) {
         case 1:
             v1->mUnk_20 |= 0x10;
             v1->mUnk_24 = 2;
-            func_020e0dfc((struct Unk020e0dfc *) v1);
+            func_020e0dfc(v1);
             v1->mUnk_48 = func_020deb00;
             v1->mUnk_4c = func_020de614;
             break;

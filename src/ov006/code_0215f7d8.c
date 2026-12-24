@@ -163,7 +163,7 @@ void func_ov006_0215f7d8(void) {
         v3 = func_02027e3c((struct Unk02027e3c *) v2, 0) << 12;
         {
             Vec3 b40 = data_ov006_02163e48;
-            func_020dc4f0((struct Unk020dc4f0 *) data_0214da80, &data_0214da84->mUnk_74, &b40);
+            func_020dc4f0((struct Unk020dc4bc *) data_0214da80, &data_0214da84->mUnk_74, &b40);
         }
         func_ov006_0215f7d8_inline3(data_02159e78->mUnk_0c, ((Vec3 *) &data_0214da84->mUnk_74)->x,
                                     ((Vec3 *) &data_0214da84->mUnk_74)->z);

@@ -4,6 +4,7 @@
 #include "code_02085d14.h"
 #include "screen_data_unpack.h"
 #include "code_0200347c.h"
+#include "code_020080c8.h"
 
 struct Unk0200cf88;
 struct Unk020145e8;
@@ -16,6 +17,7 @@ struct Unk02085ce8B;
 struct Unk0209d824Y;
 struct Unk0209f304_108;
 struct Unk020dc250;
+struct Unk020dc574Y;
 struct Unk020ed2fcZ;
 struct Unk020f107cY;
 struct Unk020fd6e4Y;
@@ -281,7 +283,7 @@ struct Unk0209f304_108 {
 
 struct Unk020dc250 {
     /* 00 */ u8 pad_00[0x1c];
-    /* 1c */ void *mUnk_1c;
+    /* 1c */ struct Unk020dc574Y *mUnk_1c;
     /* 20 */ u8 pad_20[0x7c];
     /* 9c */ u8 mUnk_9c[0x4];
     /* a0 */ u8 pad_a0[0x18];
@@ -290,7 +292,8 @@ struct Unk020dc250 {
     /* c6 */ s16 mUnk_c6[1];
     /* c8 */ u8 pad_c8[0x4];
     /* cc */ s16 mUnk_cc;
-    /* ce */ u8 pad_ce[0x26];
+    /* ce */ u8 pad_ce[0x2];
+    /* d0 */ struct Unk020285d8B mUnk_d0[3];
     /* f4 */ s32 mUnk_f4;
     /* f8 */ s32 mUnk_f8;
     /* fc */ s32 mUnk_fc;

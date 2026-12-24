@@ -2,42 +2,11 @@
 
 #include "types.h"
 
-struct Unk020d9d10T;
-struct Unk020da228Z;
-struct Unk020da2f8Z;
-struct Unk020da3c8Z;
 struct Unk020e5984;
 struct Unk020e8aac;
 struct Unk0214cf5cB;
 struct Unk02159e84;
 struct Unkov006_02162ef8C;
-
-struct Unk020d9d10T {
-    /* 0 */ u8 pad_00[0x6];
-    /* 6 */ s16 mUnk_06;
-    /* 8 */ s32 pad_08[19];
-};
-
-struct Unk020da228Z {
-    /* 0 */ u8 pad_00[0x6];
-    /* 6 */ s16 mUnk_06;
-    /* 8 */ s16 mUnk_08;
-    /* a */ u8 pad_0a[0x42];
-};
-
-struct Unk020da2f8Z {
-    /* 0 */ u8 pad_00[0x6];
-    /* 6 */ s16 mUnk_06;
-    /* 8 */ s16 mUnk_08;
-    /* a */ u8 pad_0a[0x42];
-};
-
-struct Unk020da3c8Z {
-    /* 0 */ u8 pad_00[0x6];
-    /* 6 */ s16 mUnk_06;
-    /* 8 */ s16 mUnk_08;
-    /* a */ u8 pad_0a[0x42];
-};
 
 struct Unk020e5984 {
     /* 0 */ u8 pad_00[0x6];

@@ -560,10 +560,10 @@ void func_020f8f04(struct Unk020f8f04 *a0, s32 a1) {
     v4 = data_0215a008;
     v4->mUnk_160.mUnk_00 = 1;
     v5 = &v4->mUnk_160;
-    v5->mUnk_04 = a0->mUnk_00;
-    v5->mUnk_08 = a0->mUnk_00;
-    v5->mUnk_0c = a0->mUnk_04;
-    v5->mUnk_10 = a0->mUnk_08;
+    v5->mUnk_04 = a0->mUnk_00[0];
+    v5->mUnk_08 = a0->mUnk_00[0];
+    v5->mUnk_0c = a0->mUnk_00[1];
+    v5->mUnk_10 = a0->mUnk_00[2];
     v5->mUnk_14 = a1;
     if (a1 == 2) {
         v5->mUnk_1c = func_020ed5e4(0, 0, 0x1af4, 0);

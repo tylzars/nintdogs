@@ -141,8 +141,11 @@ struct Unk0200562c {
     /* 03 */ u8 mUnk_03;
     /* 04 */ u8 pad_04[0x6];
     /* 0a */ u16 mUnk_0a;
-    /* 0c */ u8 pad_0c[0x68];
+    /* 0c */ u8 pad_0c[0x20];
+    /* 2c */ struct Unk020055a4 mUnk_2c;
+    /* 5c */ u8 pad_5c[0x18];
     /* 74 */ struct Unk0200562c *mUnk_74;
+    /* 78 */ struct Unk020055a4 mUnk_78;
 };
 
 struct Unk02005718 {

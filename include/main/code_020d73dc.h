@@ -96,12 +96,12 @@ struct Unk02159e9cB {
     /* 08 */ struct Unk0214cf5cB *mUnk_08;
     /* 0c */ struct Unk0214cf5cB *mUnk_0c;
     /* 10 */ struct Unk0214cf5cB *mUnk_10;
-    /* 14 */ struct Unk0214cf5cB *mUnk_14;
+    /* 14 */ void *mUnk_14;
     /* 18 */ s32 mUnk_18;
     /* 1c */ s32 mUnk_1c;
     /* 20 */ s32 mUnk_20;
     /* 24 */ s32 mUnk_24;
-    /* 28 */ struct Unk0214cf5cB *mUnk_28;
+    /* 28 */ void *mUnk_28;
     /* 2c */ s32 mUnk_2c;
     /* 30 */ s32 mUnk_30;
     /* 34 */ s32 mUnk_34;

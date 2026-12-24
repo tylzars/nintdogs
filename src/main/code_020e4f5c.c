@@ -37,6 +37,7 @@
 #include "main/code_020df848.h"
 #include "main/code_020e0524.h"
 #include "main/code_020e42f4.h"
+#include "main/code_020e7f0c.h"
 #include "main/code_020f8248.h"
 #include "main/code_0210a7a4.h"
 #include "ov004/code_0215a0a0_ov004.h"
@@ -52,7 +53,7 @@ void func_020e5b50(struct Unk0203b934_108 *a0) {
             func_020dec84(a0);
             return;
         case 1:
-            if ((*(struct Unk02159e64 *) &data_02159e64).mUnk_00->mUnk_a4 == 0) {
+            if (data_02159e64->mUnk_a4 == 0) {
                 return;
             }
             a0->mUnk_2e = 2;
@@ -246,31 +247,31 @@ struct Unk020cfe48 *func_020e5654(struct Unk020e4a84 *a0) {
     return &a0->mUnk_04;
 }
 
-s16 *func_020e5644(struct Unk020e4a84 *a0) {
+struct Unk020e85f4B *func_020e5644(struct Unk020e4a84 *a0) {
     return &a0->mUnk_2610;
 }
 
-struct Unk020c8d14 *func_020e5634(s32 a0) {
-    return (struct Unk020c8d14 *) (a0 + 0x2614);
+struct Unk020c8d14 *func_020e5634(struct Unk020e4a84 *a0) {
+    return (struct Unk020c8d14 *) a0->mUnk_2614;
 }
 
-u8 *func_020e5624(s32 a0) {
-    return (u8 *) (a0 + 0x74f2);
+u8 *func_020e5624(struct Unk020e4a84 *a0) {
+    return a0->mUnk_74f2;
 }
 
 void func_020e55fc(struct Unk02154224B *a0, struct Unk020e4a84 *a1) {
-    MIi_CpuCopy16((u8 *) a1 + 0x26b8, a0, 0x4e38);
+    MIi_CpuCopy16(a1->mUnk_26b8, a0, 0x4e38);
 }
 
-void func_020e559c(void *a0) {
+void func_020e559c(struct Unk02159eb0B *a0) {
     u8 b0[2];
     u8 b2[6];
 
-    func_020d054c(a0);
-    *(u16 *) (b0) = 0;
-    MIi_CpuClear16(*(u16 *) b0, (void *) ((s32) a0 + 0x85c), 0x18b0);
-    *(u16 *) (b2) = 0;
-    MIi_CpuClear16(*(u16 *) b2, (void *) ((s32) a0 + 0x210c), 0x500);
+    func_020d054c((u16 *) a0->mUnk_00);
+    *(u16 *) b0 = 0;
+    MIi_CpuClear16(*(u16 *) b0, a0->mUnk_85c, 0x18b0);
+    *(u16 *) b2 = 0;
+    MIi_CpuClear16(*(u16 *) b2, a0->mUnk_210c, 0x500);
 }
 
 void func_020e5598(void) {}
@@ -339,7 +340,7 @@ void func_020e5300(struct Unk0203b934_108 *a0) {
                 default:
                     return;
                 case 0:
-                    if ((*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00->mUnk_48bc != 1) {
+                    if (data_02159eb4->mUnk_48bc != 1) {
                         if (func_ov005_0216294c() == 0) {
                             v3 = func_020f8674();
                             v4 = -1;
@@ -373,7 +374,7 @@ void func_020e5300(struct Unk0203b934_108 *a0) {
                     a0->mUnk_100 = 7;
                     return;
                 case 1:
-                    if ((*(struct Unk02159e64 *) &data_02159e64).mUnk_00->mUnk_a4 == 0) {
+                    if (data_02159e64->mUnk_a4 == 0) {
                         return;
                     }
                     a0->mUnk_2e = 2;
@@ -389,7 +390,7 @@ void func_020e5300(struct Unk0203b934_108 *a0) {
 void func_020e5188(struct Unk0203b934_108 *a0) {
     s32 v1;
     s32 v2;
-    struct Unk020e5188Y *v3;
+    struct Unk021555f8B *v3;
     struct Unkov005_021652cc *v4;
     struct Unk0203b934_108 *v5;
 
@@ -408,8 +409,8 @@ void func_020e5188(struct Unk0203b934_108 *a0) {
                 default:
                     return;
                 case 0:
-                    v3 = (struct Unk020e5188Y *) data_021555f8;
-                    v4 = (struct Unkov005_021652cc *) (v3->mUnk_20 <= 0 ? 0 : v3->mUnk_04);
+                    v3 = data_021555f8;
+                    v4 = (struct Unkov005_021652cc *) (v3->mUnk_20 <= 0 ? 0 : v3->mUnk_04[0]);
                     if (data_02159eb4->mUnk_48bc != 1) {
                         if (func_ov005_021652cc(v4) == 0) {
                             return;
@@ -440,7 +441,7 @@ void func_020e5188(struct Unk0203b934_108 *a0) {
 
 void func_020e5184(void) {}
 
-// non-matching: size, frame: 16 bytes larger (0x234 vs 0x228); 82 words differ (first +0x0)
+// non-matching: size, frame: 82 words differ (first +0x0)
 void func_020e4f5c(struct Unk020e4f08 *a0) {
     s32 v1;
     s32 v2;

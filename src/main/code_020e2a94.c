@@ -134,12 +134,10 @@ s32 func_020e3474(s32 *a0, s32 a1, s32 a2) {
     return v1;
 }
 
-// non-matching: frame, regs, order: 22 words differ (first +0x28)
-void func_020e32fc(struct Unk020e32fc *a0, s32 a1) {
-    struct Unk020e32fcB *v1;
+// non-matching: regs: 20 words differ (first +0x28)
+void func_020e32fc(struct Unk020d9b88 *a0, s32 a1) {
+    struct Unk020e3708B *v1;
     s16 v2;
-    s16 *v3;
-    s32 *v4;
     s32 v5;
     s32 v6;
     s32 v7;
@@ -147,16 +145,14 @@ void func_020e32fc(struct Unk020e32fc *a0, s32 a1) {
     s16 b4[32];
 
     b0 = OS_GetTick();
-    func_020e1628((u16 *) b4, 0x20, &b0);
-    v1 = &a0->mUnk_18;
+    func_020e1628(b4, 0x20, &b0);
+    v1 = a0->mUnk_18;
     v2 = 0;
-    v3 = b4;
-    v4 = &b0;
     do {
         if (v2 > 0) {
             v1->mUnk_00 = v2;
-            v1->mUnk_02 = v3[v2];
-            v1->mUnk_04 = func_020e3474(v4, a1, v2);
+            v1->mUnk_02 = b4[v2];
+            v1->mUnk_04 = func_020e3474(&b0, a1, v2);
             switch (v2) {
                 case 1:
                     v5 = b0 * 0x10dcd + 1;
@@ -181,9 +177,9 @@ void func_020e32fc(struct Unk020e32fc *a0, s32 a1) {
     } while (v2 < 4);
 }
 
-struct Unk020dc008 *func_020e328c(struct Unk0207d42cB **a0, s32 a1, struct Unk020e32fc *a2) {
+struct Unk020dc008 *func_020e328c(struct Unk0207d42cB **a0, s32 a1, struct Unk020d9b88 *a2) {
     struct Unk020dc008 *v1;
-    struct Unk020e32fc *v2;
+    struct Unk020d9b88 *v2;
 
     v1 = func_020038a8((s32 *) a0, 0x20);
     func_020dc008(v1);
@@ -192,96 +188,97 @@ struct Unk020dc008 *func_020e328c(struct Unk0207d42cB **a0, s32 a1, struct Unk02
     v1->mUnk_14 = (s32(*)()) func_020e3c2c;
     v1->mUnk_02 = 0;
     v1->mUnk_08 = 0xb4;
-    v1->mUnk_1c = (struct Unk020e1398 *) a2;
-    v2 = (struct Unk020e32fc *) v1->mUnk_1c;
+    v1->mUnk_1c = a2;
+    v2 = v1->mUnk_1c;
     if (v2 != 0) {
         func_020e32fc(v2, a1);
     }
     return v1;
 }
 
-// non-matching: frame, pool, regs, order: 80 words differ (first +0x0)
-void func_020e3078(s32 *a0, s32 a1, s32 a2) {
-    void *v1;
-    s32 v2;
+// non-matching: regs, order: 37 words differ (first +0x0)
+struct Unk02159e9cB *func_020e3078(s32 *a0, s32 a1, s32 a2) {
+    struct Unk02159e9cB *v1;
+    u8 *v2;
     s32 v3;
-    s32 v4;
-    s32 v5;
+    u8 *v4;
+    u8 *v5;
     u8 b8[64];
 
     v1 = func_020038a8(a0, 0x3c);
     v2 = 0;
-    *(u16 *) ((u8 *) v1) = v2;
-    *(u16 *) ((u8 *) v1 + 2) = a1;
-    *(s32 *) ((u8 *) v1 + 4) = v2;
-    *(s32 *) ((u8 *) v1 + 8) = v2;
-    *(s32 *) ((u8 *) v1 + 0xc) = v2;
-    *(s32 *) ((u8 *) v1 + 0x10) = v2;
-    *(s32 *) ((u8 *) v1 + 0x14) = v2;
-    *(s32 *) ((u8 *) v1 + 0x18) = v2;
-    *(s32 *) ((u8 *) v1 + 0x1c) = v2;
-    *(s32 *) ((u8 *) v1 + 0x28) = v2;
-    *(s32 *) ((u8 *) v1 + 0x2c) = v2;
-    *(s32 *) ((u8 *) v1 + 0x30) = v2;
+    v1->mUnk_00 = 0;
+    v1->mUnk_02 = a1;
+    v1->mUnk_04 = 0;
+    v1->mUnk_08 = 0;
+    v1->mUnk_0c = 0;
+    v1->mUnk_10 = 0;
+    v1->mUnk_14 = 0;
+    v1->mUnk_18 = 0;
+    v1->mUnk_1c = 0;
+    v1->mUnk_28 = 0;
+    v1->mUnk_2c = 0;
+    v1->mUnk_30 = 0;
     switch (a1) {
         default:
             if (a1 == 2) {
-                v2 = (s32) data_021444e8;
+                v2 = data_021444e8;
             }
             break;
         case 0:
-            v2 = (s32) data_021444c0;
+            v2 = data_021444c0;
             break;
         case 1:
-            v2 = (s32) data_021444d4;
+            v2 = data_021444d4;
             break;
     }
     v3 = a2 - 1;
-    func_0205ece8((void *) ((s32) b8), 0x40, (u8 *) ((s32) data_021444fc), v2, v3, (s32) data_021444b8);
-    *(s32 *) ((u8 *) v1 + 8) = (s32) func_02006bd0((NNSG2dBinaryFileHeader *) func_020c7790((u8 *) ((s32) b8)));
+    func_0205ece8(b8, 0x40, (data_021444fc), v2, v3, data_021444b8);
+    v1->mUnk_08 = func_02006bd0((NNSG2dBinaryFileHeader *) func_020c7790(b8));
     v4 = 0;
     switch (a1) {
         default:
             if (a1 == 2) {
-                v4 = (s32) data_02144538;
+                v4 = data_02144538;
             }
             break;
         case 0:
-            v4 = (s32) data_02144510;
+            v4 = data_02144510;
             break;
         case 1:
-            v4 = (s32) data_02144524;
+            v4 = data_02144524;
             break;
     }
-    func_0205ece8((void *) ((s32) b8), 0x40, (u8 *) ((s32) data_0214454c), v4, v3, (s32) data_02144508);
-    *(s32 *) ((u8 *) v1 + 0xc) = (s32) func_02006b9c((NNSG2dBinaryFileHeader *) func_020c7790((u8 *) ((s32) b8)));
+    func_0205ece8(b8, 0x40, (data_0214454c), v4, v3, data_02144508);
+    v1->mUnk_0c = func_02006b9c((NNSG2dBinaryFileHeader *) func_020c7790(b8));
     v5 = 0;
     switch (a1) {
         default:
             if (a1 == 2) {
-                v5 = (s32) data_02144588;
+                v5 = data_02144588;
             }
             break;
         case 0:
-            v5 = (s32) data_02144560;
+            v5 = data_02144560;
             break;
         case 1:
-            v5 = (s32) data_02144574;
+            v5 = data_02144574;
             break;
     }
-    func_0205ece8((void *) ((s32) b8), 0x40, (u8 *) ((s32) data_0214459c), v5, v3, (s32) data_02144558);
-    *(s32 *) ((u8 *) v1 + 0x10) = (s32) func_02006b68((NNSG2dBinaryFileHeader *) func_020c7790((u8 *) ((s32) b8)));
-    *(s32 *) ((u8 *) v1 + 0x14) = (s32) NNS_G2dGetCellDataByIdx((NNSG2dCellDataBank *) (*(s32 *) ((u8 *) v1 + 8)), 0);
-    *(s32 *) ((u8 *) v1 + 0x18) = 0x80000;
-    *(s32 *) ((u8 *) v1 + 0x1c) = 0x52000;
-    *(s32 *) ((u8 *) v1 + 0x20) = -0x100000;
-    *(s32 *) ((u8 *) v1 + 0x24) = 0;
-    *(s32 *) ((u8 *) v1 + 0x28) = (s32) NNS_G2dGetCellDataByIdx((NNSG2dCellDataBank *) (*(s32 *) ((u8 *) v1 + 8)), 1);
-    *(s32 *) ((u8 *) v1 + 0x2c) = 0x80000;
-    *(s32 *) ((u8 *) v1 + 0x30) = 0x82000;
-    *(s32 *) ((u8 *) v1 + 0x34) = 0x100000;
-    *(s32 *) ((u8 *) v1 + 0x38) = 0;
-    *(s32 *) ((u8 *) &data_02159e9c) = (s32) v1;
+    func_0205ece8(b8, 0x40, (data_0214459c), v5, v3, data_02144558);
+    v1->mUnk_10 = func_02006b68((NNSG2dBinaryFileHeader *) func_020c7790(b8));
+    v1->mUnk_14 = NNS_G2dGetCellDataByIdx((NNSG2dCellDataBank *) v1->mUnk_08, 0);
+    v1->mUnk_18 = 0x80000;
+    v1->mUnk_1c = 0x52000;
+    v1->mUnk_20 = -0x100000;
+    v1->mUnk_24 = 0;
+    v1->mUnk_28 = NNS_G2dGetCellDataByIdx((NNSG2dCellDataBank *) v1->mUnk_08, 1);
+    v1->mUnk_2c = 0x80000;
+    v1->mUnk_30 = 0x82000;
+    v1->mUnk_34 = 0x100000;
+    v1->mUnk_38 = 0;
+    data_02159e9c = v1;
+    return v1;
 }
 
 void func_020e3018(void) {

@@ -2,6 +2,8 @@
 
 #include "types.h"
 
+struct Unk020dc574Y;
+
 struct Unk0200cf88;
 struct Unk02012dc8;
 struct Unk02029144;
@@ -71,7 +73,7 @@ struct Unk0203de80 {
 
 struct Unk020dc3d4 {
     /* 00 */ u8 pad_00[0x1c];
-    /* 1c */ s32 mUnk_1c;
+    /* 1c */ struct Unk020dc574Y *mUnk_1c;
 };
 
 extern u16 data_02139c48[];

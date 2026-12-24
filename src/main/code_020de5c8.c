@@ -29,7 +29,7 @@
 #include "registers.h"
 
 // non-matching: size: 8 bytes smaller (0x110 vs 0x118); 14 words differ (first +0x10)
-void func_020dece0(struct Unk020dece0 *a0, s32 a1, s32 a2) {
+void func_020dece0(struct Unk0203b934_108 *a0, s32 a1, s32 a2) {
     s32 v1;
 
     a0->mUnk_28 = a1;
@@ -82,11 +82,11 @@ void func_020dece0(struct Unk020dece0 *a0, s32 a1, s32 a2) {
     }
 }
 
-void func_020decd0(void *a0, s32 a1) {
+void func_020decd0(struct Unk0203b934_108 *a0, s32 a1) {
     func_020dece0(a0, a1, -1);
 }
 
-void func_020decbc(void *a0, s32 a1) {
+void func_020decbc(struct Unk0203b934_108 *a0, s32 a1) {
     func_020dece0(a0, 0xb, a1);
 }
 
@@ -169,7 +169,7 @@ s32 func_020deb00(void) {
 }
 
 // non-matching: size: 4 bytes larger (0x2b0 vs 0x2ac); 35 words differ (first +0x38)
-void func_020de854(struct Unk020de854 *a0) {
+void func_020de854(struct Unk0203b934_108 *a0) {
     s32 v1;
     struct Unk0215a028 *v2;
     s32 v3;
@@ -263,7 +263,7 @@ void func_020de854(struct Unk020de854 *a0) {
 }
 
 // non-matching: order: 6 words differ (first +0xa8)
-void func_020de73c(struct Unk020de73c *a0) {
+void func_020de73c(struct Unk0203b934_108 *a0) {
     s16 v1;
     s16 v2;
     void *v3;
@@ -309,7 +309,7 @@ s32 func_020de734(void) {
     return 0;
 }
 
-s32 func_020de630(struct Unk020de630 *a0) {
+s32 func_020de630(struct Unk0203b934_108 *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -348,7 +348,7 @@ s32 func_020de628(void) {
     return 1;
 }
 
-s32 func_020de614(struct Unk020de614 *a0) {
+s32 func_020de614(struct Unk0203b934_108 *a0) {
     return (a0->mUnk_20 & 1) != 0;
 }
 
