@@ -13783,8 +13783,8 @@ s32 func_020274c8(struct Unk0200cf88 *a0) {
     return (s16) a0->mUnk_484;
 }
 
-void func_020274b8(struct Unk020274b8 *a0, struct Unk0206ab00 *a1) {
-    a0->mUnk_490 = a1->mUnk_00;
+void func_020274b8(struct Unk020274b8 *a0, Vec3 *a1) {
+    a0->mUnk_490 = *a1;
 }
 
 void func_020274a8(struct Unk0200cf88 *a0, Vec3 *a1) {

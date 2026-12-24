@@ -68,11 +68,11 @@ void *func_020c90bc(struct Unk0207d42cB **a0, struct Unk020c90bc *a1) {
 
 void func_020c9060(void) {
     s32 v1;
-    u8 b0[2];
+    volatile u16 b0;
     OwnerInfo b2;
 
-    *(u16 *) b0 = 0;
-    v1 = *(u16 *) b0;
+    b0 = 0;
+    v1 = b0;
     data_02159e10.mUnk_00 = 0;
     data_02159e10.mUnk_02 = 0;
     data_02159e10.mUnk_04 = 1;
@@ -105,7 +105,7 @@ void func_020c8e10(u8 *a0) {
                 v2 = 0;
             } else if (v2 == 0) {
                 v2 = 1;
-                ((u8 **) &b0)[v1] = a0;
+                b0[v1] = a0;
                 v1++;
             }
             a0++;

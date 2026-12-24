@@ -151,15 +151,15 @@ NNSG3dResMdlSet *func_020c7bb0(struct Unk020c7c48W *a0) {
 s32 func_020c7b00(struct Unk020c7c48W *a0, s32 a1, s32 a2) {
     s32 v1;
     s32 v2;
-    s32 v3;
+    u8 *v3;
     u8 b0[64];
 
     v1 = 0;
     func_020c722c(b0, 0x40, a1, a2);
     if (FS_OpenFile(&a0->mUnk_04, b0) != 0) {
         v2 = a0->mUnk_04.mProp.w.mUnk_08 - a0->mUnk_04.mProp.w.mUnk_04;
-        v3 = (s32) func_02003850((s32 *) a0->mUnk_6c, ((v2 + 0xf) & ~0xf) + 0x60, 0x10);
-        func_02087e80(&a0->mUnk_04, (void *) (v3 + 0x60), v2);
+        v3 = func_02003850(a0->mUnk_6c, ((v2 + 0xf) & ~0xf) + 0x60, 0x10);
+        func_02087e80(&a0->mUnk_04, v3 + 0x60, v2);
         a0->mUnk_84 = (FSArchive *) v3;
         a0->mUnk_7a = a1;
         a0->mUnk_7c = a2;
@@ -223,7 +223,7 @@ void *func_020c79a0(struct Unk0207d42cB **a0, u8 *a1) {
     InitFile(&b0.mUnk_00);
     if (FS_OpenFile(&b0.mUnk_00, a1) != 0) {
         v2 = (b0.mUnk_00.mProp.w.mUnk_08 - b0.mUnk_00.mProp.w.mUnk_04);
-        v1 = func_020038a8((s32 *) a0, v2);
+        v1 = func_020038a8(a0, v2);
         func_02087e70(&b0.mUnk_00, v1, v2);
         FS_CloseFile(&b0.mUnk_00);
     }

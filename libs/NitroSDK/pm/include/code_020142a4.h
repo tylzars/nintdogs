@@ -378,7 +378,7 @@ struct Unk020c8b58 {
 struct Unk020c8b58B {
     /* 0 */ s16 mUnk_00;
     /* 2 */ u16 mUnk_02;
-    /* 4 */ s32 mUnk_04;
+    /* 4 */ char *mUnk_04;
     /* 8 */ NNSG3dResFileHeader *mUnk_08;
     /* c */ struct Unk020ca3a8 *mUnk_0c;
 };

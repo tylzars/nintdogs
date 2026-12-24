@@ -45,8 +45,8 @@ static inline void func_02082b78_inline2(ParticleInstance *a0, s32 a1) {
     s32 v1;
 
     v1 = a0->mColor;
-    *(volatile s32 *) 0x4000480 = (u16) ((v1 & 0x1f) * (a1 & 0x1f) >> 5 | (v1 & 0x3e0) * (a1 & 0x3e0) >> 0xf << 5 |
-                                         (v1 & 0x7c00) * (a1 & 0x7c00) >> 0x19 << 0xa);
+    reg_G3_COLOR = (u16) ((v1 & 0x1f) * (a1 & 0x1f) >> 5 | (v1 & 0x3e0) * (a1 & 0x3e0) >> 0xf << 5 |
+                          (v1 & 0x7c00) * (a1 & 0x7c00) >> 0x19 << 0xa);
 }
 
 s32 func_02082b78(struct Unk02082b78 *a0, ParticleInstance *a1) {

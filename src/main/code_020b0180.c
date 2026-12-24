@@ -15,7 +15,7 @@ Vec3 data_0213ebe4 = {0, -4096, 0};
 Vec3 data_0213ebf0 = {0, 0x1000, 0};
 
 static inline s32 func_020b0180_inline(Vec3 *a0) {
-    if ((s64) a0->x * a0->x + (s64) a0->y * a0->y + (s64) a0->z * a0->z < *(s64 *) &data_02124d24) {
+    if ((s64) a0->x * a0->x + (s64) a0->y * a0->y + (s64) a0->z * a0->z < data_02124d24) {
         return 0;
     }
     return func_02006a20(a0, a0);

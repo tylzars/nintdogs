@@ -256,7 +256,7 @@ void func_ov011_0215a184(void) {
     v2 = data_ov011_0215b3c4->mUnk_864;
     if (data_ov011_0215b3c4->mUnk_874 != 0 && (u16) (data_0214d5fc.mUnk_00 & 1) != 0) {
         if (v1->mUnk_94 != 0) {
-            func_020c7f84(&v1->mUnk_00);
+            func_020c7f84(v1);
         } else {
             v3 = data_ov011_0215b3c4->mUnk_08.mUnk_00;
             v9 = &data_02130384[v3];

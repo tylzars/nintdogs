@@ -213,7 +213,7 @@ s32 func_020d626c(void) {
 
 void func_020d61fc(void) {
     s16 v1;
-    s16 *v2;
+    struct Unk020c7c48W *v2;
 
     for (v1 = 0; v1 < data_02159e74->mUnk_20; v1++) {
         v2 = func_020449ac(v1);
@@ -371,7 +371,7 @@ void func_020d5cb8(void) {
         do {
             v2 = func_020449ac(v1);
             if (v2) {
-                func_020c7f84((s16 *) v2);
+                func_020c7f84(v2);
                 func_02044990((s8) v1);
             }
             v1++;

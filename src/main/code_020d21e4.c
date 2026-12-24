@@ -141,7 +141,7 @@ struct Unk0209d90cW *func_020d2c64(s32 a0, s32 a1, s32 (*a2)(), s32 (*a3)(), s32
     data_02159e64->mUnk_7c = a1;
     data_02159e64->mUnk_80 = (s32) a2;
     data_02159e64->mUnk_84 = a3;
-    data_02159e64->mUnk_88 = v2;
+    data_02159e64->mUnk_88 = 0;
     data_02159e64->mUnk_94 = v3;
     data_02159e64->mUnk_96 = v3;
     data_02159e64->mUnk_98 = v2;

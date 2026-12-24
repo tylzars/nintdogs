@@ -33,7 +33,7 @@ extern s32 data_02158ad0;
 extern FSFileID data_02158ad4[];
 
 s32 func_020c7e18(struct Unk020c7c48W *a0);
-s32 func_020c7f84(s16 *a0);
+s32 func_020c7f84(struct Unk020c7c48W *a0);
 s32 func_020c7fa4(struct Unk020c7c48W *a0, s32 a1, s32 a2);
 s32 func_020c8000(struct Unk020c7c48W *a0);
 void func_020c8050(void *a0, struct Unk0200cf88 *a1);

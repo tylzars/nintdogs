@@ -101,7 +101,7 @@ void func_020b2274(struct Unk021249c8 *a0) {
     func_0208b9c8((struct Unk0208ad24 *) (&a0->mUnk_190), 6);
 }
 
-s32 func_020b2188(struct Unk020275e0B *a0, s32 a1, struct Unk020b2188 *a2, s32 a3) {
+s32 func_020b2188(Vec3 *a0, s32 a1, struct Unk020b2188 *a2, s32 a3) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -111,13 +111,13 @@ s32 func_020b2188(struct Unk020275e0B *a0, s32 a1, struct Unk020b2188 *a2, s32 a
     s32 v7;
 
     v1 = a1 + a3;
-    v2 = a0->mUnk_00.mUnk_04 - a2->mUnk_00.y;
+    v2 = a0->y - a2->mUnk_00.y;
     v3 = v2 > 0 ? v2 : -v2;
     if (v3 < v1) {
-        v4 = a0->mUnk_00.mUnk_00 - a2->mUnk_00.x;
+        v4 = a0->x - a2->mUnk_00.x;
         v5 = v4 > 0 ? v4 : -v4;
         if (v5 < v1) {
-            v6 = a0->mUnk_00.mUnk_08 - a2->mUnk_00.z;
+            v6 = a0->z - a2->mUnk_00.z;
             v7 = v6 > 0 ? v6 : -v6;
             if (v7 < v1 && (s32) (((s64) v6 * v6 + 0x800) >> 12) +
                                    ((s32) (((s64) v4 * v4 + 0x800) >> 12) + (s32) (((s64) v2 * v2 + 0x800) >> 12)) <

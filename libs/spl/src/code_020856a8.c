@@ -38,7 +38,7 @@ void func_02085918(struct Unk02085918 *a0, struct Unk02085918B *a1, struct Unk02
     a2->mUnk_08 = a2->mUnk_08 + (a0->mUnk_0c * (a0->mUnk_08 - a1->mUnk_1c - a1->mUnk_28) >> 0xc);
 }
 
-void func_02085840(struct Unk02085840 *a0, s32 a1) {
+void func_02085840(struct Unk02085840 *a0, ParticleInstance *a1) {
     s32 v1;
     const s16 *v2;
     s32 v3;
@@ -47,28 +47,28 @@ void func_02085840(struct Unk02085840 *a0, s32 a1) {
     const s16 *v6;
     s32 v7;
     Vec3 *v8;
-    u8 b0[40];
+    MtxFx33 b0;
 
     v1 = a0->mUnk_02;
     switch (v1) {
         case 0:
             v2 = data_02124e64;
             v3 = a0->mUnk_00 >> 4 << 1;
-            MTX_RotX33_(b0, v2[v3], v2[v3 + 1]);
+            MTX_RotX33_(&b0, v2[v3], v2[v3 + 1]);
             break;
         case 1:
             v4 = data_02124e64;
             v5 = a0->mUnk_00 >> 4 << 1;
-            MTX_RotY33_(b0, v4[v5], v4[v5 + 1]);
+            MTX_RotY33_(&b0, v4[v5], v4[v5 + 1]);
             break;
         case 2:
             v6 = data_02124e64;
             v7 = a0->mUnk_00 >> 4 << 1;
-            MTX_RotZ33_(b0, v6[v7], v6[v7 + 1]);
+            MTX_RotZ33_(&b0, v6[v7], v6[v7 + 1]);
             break;
     }
-    v8 = (Vec3 *) (a1 + 0x14);
-    MTX_MultVec33(v8, (MtxFx33 *) b0, v8);
+    v8 = &a1->mEmitterPosition;
+    MTX_MultVec33(v8, &b0, v8);
 }
 
 void func_0208573c(struct Unk0208573c *a0, struct Unk0208573cB *a1) {

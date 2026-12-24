@@ -148,10 +148,10 @@ struct Unk0210efa4B *func_020ca148(s32 *a0, struct Unk020ca3a8 *a1, s32 a2) {
             v7 = v5;
             v8 = 0;
             do {
-                v7->mUnk_00 = v8;
-                v7->mUnk_04 = v8;
+                v7->mUnk_00 = 0;
+                v7->mUnk_04 = 0;
                 v6++;
-                v7->mUnk_08 = v8;
+                v7->mUnk_08 = 0;
                 v7++;
             } while (v6 < v4);
         }

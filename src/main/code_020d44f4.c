@@ -38,12 +38,12 @@ struct Unk0209d90cW *data_02159e64;
 
 void func_020d4cd8(struct Unk0209d90cW *a0) {
     if ((a0->mUnk_78 & 1) != 0) {
-        *(volatile s32 *) 0x4000000 = *(volatile s32 *) 0x4000000 & ~0xe000;
-        *(volatile s32 *) 0x400001c = 0x1ff0000 & (a0->mUnk_92 << 0x10);
+        reg_GX_DISPCNT = reg_GX_DISPCNT & ~0xe000;
+        reg_G2_BG3OFS = 0x1ff0000 & (a0->mUnk_92 << 0x10);
     }
     if ((a0->mUnk_78 & 2) != 0) {
-        *(volatile s32 *) 0x4001000 = *(volatile s32 *) 0x4001000 & ~0xe000;
-        *(volatile s32 *) 0x4001010 = 0x1ff0000 & (a0->mUnk_92 << 0x10);
+        reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0xe000;
+        reg_G2S_DB_BG0OFS = 0x1ff0000 & (a0->mUnk_92 << 0x10);
     }
     if (a0->mUnk_74 != 0) {
         G2x_ChangeBlendBrightness_(&reg_G2_BLDCNT, a0->mUnk_90);
@@ -64,20 +64,20 @@ static inline u32 func_020d4b70_inline(u32 a0, u32 a1, s32 a2) {
 
 void func_020d4b70(struct Unk0209d90cW *a0) {
     if ((a0->mUnk_78 & 1) != 0) {
-        *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0xe000) | 0x2000;
+        reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0xe000) | 0x2000;
         reg_G2_WININ = func_020d4b70_inline(reg_G2_WININ, 0x1f, 1);
         reg_G2_WINOUT = func_020d4b70_inline(reg_G2_WINOUT, 0x17, 1);
         reg_G2_WIN0H = 0xff;
         reg_G2_WIN0V = 0xbf;
-        *(volatile s32 *) 0x400001c = 0x1ff0000 & (a0->mUnk_92 << 0x10);
+        reg_G2_BG3OFS = 0x1ff0000 & (a0->mUnk_92 << 0x10);
     }
     if ((a0->mUnk_78 & 2) != 0) {
-        *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0xe000) | 0x2000;
+        reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0xe000) | 0x2000;
         reg_G2S_DB_WININ = func_020d4b70_inline(reg_G2S_DB_WININ, 0x1f, 1);
         reg_G2S_DB_WINOUT = func_020d4b70_inline(reg_G2S_DB_WINOUT, 0x1e, 1);
         reg_G2S_DB_WIN0H = 0xff;
         reg_G2S_DB_WIN0V = 0xbf;
-        *(volatile s32 *) 0x4001010 = 0x1ff0000 & (a0->mUnk_92 << 0x10);
+        reg_G2S_DB_BG0OFS = 0x1ff0000 & (a0->mUnk_92 << 0x10);
     }
     if (a0->mUnk_74 != 0) {
         G2x_ChangeBlendBrightness_(&reg_G2_BLDCNT, a0->mUnk_90);
@@ -94,13 +94,13 @@ void func_020d4a88(struct Unk0209d90cW *a0) {
         v1 = 0xc0 - a0->mUnk_92;
         reg_G2_WIN0H = 0xff;
         reg_G2_WIN0V = v1 & 0xff;
-        *(volatile s32 *) 0x400001c = 0x1ff0000 & (a0->mUnk_92 << 0x10);
+        reg_G2_BG3OFS = 0x1ff0000 & (a0->mUnk_92 << 0x10);
     }
     if ((a0->mUnk_78 & 2) != 0) {
         v2 = 0xc0 - a0->mUnk_92;
         reg_G2S_DB_WIN0H = 0xff;
         reg_G2S_DB_WIN0V = v2 & 0xff;
-        *(volatile s32 *) 0x4001010 = 0x1ff0000 & (a0->mUnk_92 << 0x10);
+        reg_G2S_DB_BG0OFS = 0x1ff0000 & (a0->mUnk_92 << 0x10);
     }
     if (a0->mUnk_74 != 0) {
         G2x_ChangeBlendBrightness_(&reg_G2_BLDCNT, a0->mUnk_90);
@@ -111,14 +111,14 @@ void func_020d4a88(struct Unk0209d90cW *a0) {
 
 void func_020d49c8(struct Unk0209d90cW *a0) {
     if ((a0->mUnk_78 & 1) != 0) {
-        *(volatile s32 *) 0x4000000 = *(volatile s32 *) 0x4000000 & ~0x800;
-        *(volatile s32 *) 0x4000000 = *(volatile s32 *) 0x4000000 & ~0xe000;
-        *(volatile s32 *) 0x400001c = 0;
+        reg_GX_DISPCNT = reg_GX_DISPCNT & ~0x800;
+        reg_GX_DISPCNT = reg_GX_DISPCNT & ~0xe000;
+        reg_G2_BG3OFS = 0;
     }
     if ((a0->mUnk_78 & 2) != 0) {
-        *(volatile s32 *) 0x4001000 = *(volatile s32 *) 0x4001000 & ~0x100;
-        *(volatile s32 *) 0x4001000 = *(volatile s32 *) 0x4001000 & ~0xe000;
-        *(volatile s32 *) 0x4001010 = 0;
+        reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0x100;
+        reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0xe000;
+        reg_G2S_DB_BG0OFS = 0;
     }
     if (a0->mUnk_74 != 0) {
         G2x_ChangeBlendBrightness_(&reg_G2_BLDCNT, a0->mUnk_90);
@@ -261,7 +261,7 @@ void func_020d44f4(void) {
     func_0206b5e4(data_02159e64->mUnk_00->mUnk_14, 0x1800, 0x800);
     func_0206b71c(data_02159e64->mUnk_04->mUnk_0c, 0, 0x800);
     func_0206b924(data_02159e64->mUnk_04->mUnk_0c, 0, 0x800);
-    *(volatile s32 *) 0x4000000 = *(volatile s32 *) 0x4000000 & ~0x800;
-    *(volatile s32 *) 0x4001000 = *(volatile s32 *) 0x4001000 & ~0x100;
+    reg_GX_DISPCNT = reg_GX_DISPCNT & ~0x800;
+    reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0x100;
     data_02159e64->mUnk_a8 = 1;
 }

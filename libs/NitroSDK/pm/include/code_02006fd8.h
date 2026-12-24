@@ -1311,10 +1311,12 @@ struct Unk020d9938C {
     /* 12 */ u8 pad_12[0x2];
 };
 
+struct Unk020c95fcV;
+
 struct Unk020ca148 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
+    /* 0 */ struct Unk020c95fcV *mUnk_00;
+    /* 4 */ struct Unk020c95fcV *mUnk_04;
+    /* 8 */ s32 (*mUnk_08)();
 };
 
 struct Unk0210efa4B {

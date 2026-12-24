@@ -191,13 +191,13 @@ s32 func_020c7fa4(struct Unk020c7c48W *a0, s32 a1, s32 a2) {
     return v1;
 }
 
-s32 func_020c7f84(s16 *a0) {
+s32 func_020c7f84(struct Unk020c7c48W *a0) {
     s32 v1;
 
     v1 = 0;
-    if (*a0 == 4) {
+    if (a0->mUnk_00 == 4) {
         v1 = 1;
-        *a0 = 5;
+        a0->mUnk_00 = 5;
     }
     return v1;
 }

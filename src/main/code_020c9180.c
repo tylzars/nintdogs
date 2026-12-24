@@ -207,13 +207,13 @@ void func_020c9220(s32 a0, s32 a1, s32 a2) {
 }
 
 s32 func_020c91d0(s32 a0) {
-    s32 v1;
     s32 v2;
     s32 v3;
+    struct Unk020c9250B *v1;
 
-    v1 = (s32) data_02159e28->mUnk_08;
-    v3 = (*((u8 *) v1 + (a0 << 2)) + (v2 = *((u8 *) v1 + (a0 << 2) + 1))) & 0xff;
-    *((u8 *) v1 + (a0 << 2) + 1) = (v2 + 1) % *((u8 *) v1 + (a0 << 2) + 2);
+    v1 = &data_02159e28->mUnk_08->mUnk_00[a0];
+    v3 = (v1->mUnk_00 + (v2 = v1->mUnk_01)) & 0xff;
+    v1->mUnk_01 = (v2 + 1) % v1->mUnk_02;
     return v3;
 }
 

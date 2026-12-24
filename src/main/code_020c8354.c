@@ -262,7 +262,7 @@ s32 func_020c83b8(struct Unk02159e0c *a0, u16 a1, s32 a2, s32 a3) {
     a0->mUnk_34 = v16 + 1;
     v17 = &a0->mUnk_168[v16];
     v17->mUnk_00 = v6;
-    v17->mUnk_04 = (s32) v4->mUnk_04;
+    v17->mUnk_04 = v4->mUnk_04;
     for (v18 = a0->mUnk_36; v18 < a0->mUnk_36 + a2; v18++) {
         v19 = &a0->mUnk_1a8[v18];
         v19->mUnk_00 = a1;

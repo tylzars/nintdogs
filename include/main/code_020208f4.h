@@ -863,7 +863,7 @@ void func_02027484(struct Unk02027484Y *a0, Vec3 *a1);
 s32 func_02027494(struct Unk02027494 *a0);
 void func_0202749c(struct Unk0200cf88 *a0, s32 a1);
 void func_020274a8(struct Unk0200cf88 *a0, Vec3 *a1);
-void func_020274b8(struct Unk020274b8 *a0, struct Unk0206ab00 *a1);
+void func_020274b8(struct Unk020274b8 *a0, Vec3 *a1);
 s32 func_020274c8(struct Unk0200cf88 *a0);
 void func_020274d8(struct Unk020274d8 *a0, s32 a1);
 void func_020274e0(struct Unk020274e0 *a0, s32 a1);
