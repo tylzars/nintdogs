@@ -4,6 +4,68 @@
 #include "reentrant_thread_mutex.h"
 #include "thread_creation_and_scheduling.h"
 
+// non-matching: size: strb vs ldr, and, bic, orr, and, rsb, lsl, ror, str; 140 bytes smaller (0xd8 vs 0x164)
+char *func_02062130(char *a0, const char *a1) {
+    u8 *p;
+    u8 *q;
+    u32 w;
+    u32 a;
+
+    q = (u8 *) a1;
+    p = (u8 *) a0;
+    a = (u32) q & 3;
+    if (((u32) p & 3) == a) {
+        if (a != 0) {
+            if ((*p = *q) == 0) {
+                return a0;
+            }
+            for (a = 3 - a; a != 0; a--) {
+                if ((*++p = *++q) == 0) {
+                    return a0;
+                }
+            }
+            p++;
+            q++;
+        }
+        w = *(u32 *) q;
+        if (!((w + 0xfefefeff) & 0x80808080)) {
+            p -= 4;
+            do {
+                *(u32 *) (p += 4) = w;
+                q += 4;
+                w = *(u32 *) q;
+            } while (!((w + 0xfefefeff) & 0x80808080));
+            p += 4;
+        }
+    }
+    if ((*p = *q) == 0) {
+        return a0;
+    }
+    while ((*++p = *++q) != 0) {
+    }
+    return a0;
+}
+
+// non-matching: size: strb vs ldr, and, bic, orr, and, rsb, lsl, ror, str; 52 bytes smaller (0x74 vs 0xa8)
+char *func_02062088(void *a0, const void *a1, u32 a2) {
+    u8 *p;
+    const u8 *q;
+
+    q = (const u8 *) a1;
+    p = (u8 *) a0;
+    if (a2 != 0) {
+        do {
+            if ((*p++ = *q++) == 0) {
+                while (--a2 != 0) {
+                    *p++ = 0;
+                }
+                break;
+            }
+        } while (--a2 != 0);
+    }
+    return a0;
+}
+
 // non-matching: size: 20 bytes larger (0x160 vs 0x14c); 16 words differ (first +0x8)
 s32 func_02061f3c(s32 a0, s32 a1) {
     s32 v1;

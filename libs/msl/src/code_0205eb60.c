@@ -42,6 +42,23 @@ done:
     return 0;
 }
 
+// non-matching: size: ldrb vs ldr, and #255; 16 bytes smaller (0x40 vs 0x50)
+s32 func_0205ebd4(void *a0, void *a1, s32 a2) {
+    u8 *p;
+    u8 *q;
+
+    p = a0;
+    q = a1;
+    if (a2 != 0) {
+        do {
+            if (*p++ != *q++) {
+                return p[-1] < q[-1] ? -1 : 1;
+            }
+        } while (--a2 != 0);
+    }
+    return 0;
+}
+
 s32 func_0205eb98(u16 *a0, s32 *a1, s32 a2) {
     if (!a1) {
         return 0;

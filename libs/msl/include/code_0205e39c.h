@@ -1,26 +1,11 @@
 #pragma once
 
 #include "types.h"
+#include "code_0205e340.h"
 #include "thread_creation_and_scheduling.h"
 
-struct Unk0205e708Y;
-struct Unk0205e708Z;
 struct Unk0206582cV;
 struct Unk0207ffb4Z;
-
-struct Unk0205e708Y {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-};
-
-struct Unk0205e708Z {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-};
 
 struct Unk0206582cV {
     /* 00 */ u16 mUnk_00;
@@ -50,4 +35,10 @@ extern struct Unk0206582cV gThreadSystem;
 
 void func_0205e3e8();
 void func_0205e51c(s32 a0);
-void func_0205e708();
+union Unk0205e340A func_0205e708(union Unk0205e340A a0, union Unk0205e340A a1, s32 a2);
+float func_0205e6c0(float a0, s32 a1);
+double func_0205e670(double a0, s32 a1);
+float func_0205e624(float a0, float a1, s32 a2);
+double func_0205e5c8(double a0, double a1, s32 a2);
+float func_0205e570(double a0, double a1, s32 a2);
+s32 func_0205e39c(u32 a0, u32 a1);

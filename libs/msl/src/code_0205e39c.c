@@ -8,51 +8,85 @@
 #include "reentrant_thread_mutex.h"
 #include "thread_creation_and_scheduling.h"
 
-// non-matching: size, frame: 24 bytes larger (0x118 vs 0x100); 40 words differ (first +0x4)
-void func_0205e708(s32 a0, struct Unk0205e708Z a1) {
-    s32 v1;
-    struct Unk0214dfb8 *v2;
-    s32 v3;
-    s32 (*v4)();
-    s32 v5;
-    struct Unk0205e708Z *v6;
-    struct Unk0205e708Y x1;
+// non-matching: size, frame: mov fp, sp vs no mov; 12 bytes larger (0x10c vs 0x100)
+union Unk0205e340A func_0205e708(union Unk0205e340A a0, union Unk0205e340A a1, s32 a2) {
+    struct Unk0214dfb8 *v1;
+    union Unk0205e340A (*v2)(union Unk0205e340A, union Unk0205e340A, s32);
 
-    v1 = a1.mUnk_10;
-    v2 = func_020638dc();
-    if ((v1 & 0xc00000) == 0) {
-        v1 |= func_0205e374(0, 0) & 0xc00000;
+    v1 = func_020638dc();
+    if ((a2 & 0xc00000) == 0) {
+        a2 |= func_0205e374(0, 0) & 0xc00000;
     }
-    v3 = v1 & 0x7c000000;
-    switch (v3) {
+    switch ((u32) (a2 & 0x7c000000)) {
         case 0x40000000:
-            v4 = v2->mUnk_14;
+            v2 = v1->mUnk_14;
             break;
         case 0x4000000:
-            v4 = v2->mUnk_04;
+            v2 = v1->mUnk_04;
             break;
         case 0x10000000:
-            v4 = v2->mUnk_0c;
+            v2 = v1->mUnk_0c;
             break;
         case 0x20000000:
-            v4 = v2->mUnk_10;
+            v2 = v1->mUnk_10;
             break;
         case 0x8000000:
-            v4 = v2->mUnk_08;
+            v2 = v1->mUnk_08;
             break;
         default:
-            v4 = 0;
+            v2 = 0;
             break;
     }
-    if (v4 == 0) {
+    if (v2 == 0) {
         func_02061db0(2);
     }
-    x1.mUnk_08 = v1;
-    v5 = a1.mUnk_0c;
-    x1.mUnk_00 = a1.mUnk_08;
-    x1.mUnk_04 = v5;
-    v6 = &a1;
-    v4(a0, v6->mUnk_00, v6->mUnk_04, x1);
+    return v2(a0, a1, a2);
+}
+
+// non-matching: size, frame: mov fp, sp vs no mov; push {fp, lr} vs stmfd sp!, {lr}; 12 bytes larger (0x54 vs 0x48)
+float func_0205e6c0(float a0, s32 a1) {
+    union Unk0205e340A x1;
+
+    x1.mUnk_00 = a0;
+    return func_0205e708(x1, x1, a1).mUnk_00;
+}
+
+// non-matching: size, frame: mov fp, sp vs no mov; push {fp, lr} vs stmfd sp!, {lr}; 12 bytes larger (0x5c vs 0x50)
+double func_0205e670(double a0, s32 a1) {
+    union Unk0205e340A x1;
+
+    x1.mUnk_00d = a0;
+    return func_0205e708(x1, x1, a1).mUnk_00d;
+}
+
+// non-matching: size, frame: mov fp, sp vs no mov; push {fp, lr} vs stmfd sp!, {lr}; 12 bytes larger (0x58 vs 0x4c)
+float func_0205e624(float a0, float a1, s32 a2) {
+    union Unk0205e340A x1;
+    union Unk0205e340A x2;
+
+    x1.mUnk_00 = a0;
+    x2.mUnk_00 = a1;
+    return func_0205e708(x1, x2, a2).mUnk_00;
+}
+
+// non-matching: size, frame: mov fp, sp vs no mov; push {fp, lr} vs stmfd sp!, {lr}; 12 bytes larger (0x68 vs 0x5c)
+double func_0205e5c8(double a0, double a1, s32 a2) {
+    union Unk0205e340A x1;
+    union Unk0205e340A x2;
+
+    x1.mUnk_00d = a0;
+    x2.mUnk_00d = a1;
+    return func_0205e708(x1, x2, a2).mUnk_00d;
+}
+
+// non-matching: size, frame: mov fp, sp vs no mov; push {fp, lr} vs stmfd sp!, {lr}; 12 bytes larger (0x64 vs 0x58)
+float func_0205e570(double a0, double a1, s32 a2) {
+    union Unk0205e340A x1;
+    union Unk0205e340A x2;
+
+    x1.mUnk_00d = a0;
+    x2.mUnk_00d = a1;
+    return func_0205e708(x1, x2, a2).mUnk_00;
 }
 
 void func_0205e51c(s32 a0) {
@@ -103,4 +137,18 @@ void func_0205e3e8(void) {
         *(s32 *) ((u8 *) data_0214da88) = 0;
     }
     func_020638e8(fflush(0));
+}
+
+// non-matching: size: push {r4, r5, lr} vs push {r0, r1, r2, ip, lr}; r5, r4 vs r0, r1; mvn, and vs bic; 16 bytes
+// larger (0x5c vs 0x4c)
+s32 func_0205e39c(u32 a0, u32 a1) {
+    s32 *v1;
+    u32 v2;
+
+    a0 = (a0 & 0x1f) | ((a0 & 0x1f0000) >> 8);
+    a1 = (a1 & 0x1f) | ((a1 & 0x1f0000) >> 8);
+    v1 = func_020638d0();
+    v2 = *v1;
+    *v1 = (v2 & ~a0) ^ a1;
+    return (v2 & 0x1f) | ((v2 & 0x1f00) << 8) | 0x40000000;
 }

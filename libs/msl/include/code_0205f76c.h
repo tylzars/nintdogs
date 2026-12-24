@@ -1,6 +1,8 @@
 #pragma once
 
 #include "types.h"
+#include "code_02060124.h"
+#include "code_02061db0.h"
 #include "code_0205ee34.h"
 #include "code_020622f4.h"
 
@@ -14,6 +16,4 @@ extern char data_0213c9e8[];
 extern char data_0213c9f0[];
 extern char data_0213c9f4[];
 
-void func_02060124(struct Unk02063494Z *a0, s32 a1);
-char *func_02062130(char *a0, const char *a1);
 char *func_0205f76c(double a0, char *a1, Unk0205ee34 a2);
