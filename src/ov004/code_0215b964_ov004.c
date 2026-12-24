@@ -17,7 +17,7 @@ void func_ov004_0215b964(void) {
     s32 v6;
     s32 v7;
     s32 v8;
-    struct Unkov004_0215b964Z *v9;
+    struct Unkov004_0216e3c0B *v9;
     s32 v10;
 
     v1 = data_ov004_0216e3c0;
@@ -52,11 +52,11 @@ void func_ov004_0215b964(void) {
     }
     v8 = 0;
     do {
-        v9 = (struct Unkov004_0215b964Z *) ((u8 *) data_ov004_0216e3c0 + v8);
-        v10 = v9->mUnk_33bb;
-        v8++;
+        v9 = data_ov004_0216e3c0;
+        v10 = v9->mUnk_33bb[v8];
         if (v10 > 0) {
-            v9->mUnk_33bb = v10 - 1;
+            v9->mUnk_33bb[v8] = v10 - 1;
         }
+        v8++;
     } while (v8 < 6);
 }

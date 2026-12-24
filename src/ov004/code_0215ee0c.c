@@ -25,7 +25,7 @@ static inline s32 func_ov004_0215ee0c_inline(u8 a0, u8 a1) {
 
 static inline BOOL func_ov004_0215ee0c_inline2(u8 a0, u8 a1, s32 a2) {
     s32 v1 = func_ov004_0215ee0c_inline(a0, a1);
-    u16 v2 = *(u16 *) ((u8 *) G2S_GetBG2ScrPtr() + v1);
+    u16 v2 = *(u16 *) (G2S_GetBG2ScrPtr() + v1);
     s32 i;
 
     for (i = 0; i < a2; i++) {

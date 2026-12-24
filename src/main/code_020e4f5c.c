@@ -447,8 +447,8 @@ void func_020e4f5c(struct Unk020e4f08 *a0) {
     void *v3;
     s32 v4;
     s16 v5;
-    s32 v6;
-    s32 v7;
+    s8 *v6;
+    s32 *v7;
     s32 v8;
     s32 v9;
     s8 b0;
@@ -500,8 +500,8 @@ void func_020e4f5c(struct Unk020e4f08 *a0) {
             a0->mUnk_0c = 1;
             a0->mUnk_18 = 0xe;
             v5 = 0;
-            v6 = (s32) &b0;
-            v7 = (s32) &b4;
+            v6 = &b0;
+            v7 = &b4;
             do {
                 func_ov004_0215a948(v5, v6, v7);
                 v8 = b4;

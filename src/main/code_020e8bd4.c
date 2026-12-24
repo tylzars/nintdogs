@@ -54,7 +54,7 @@ void func_020e95bc(struct Unk0203b934_108 *a0) {
     struct Unk020c260cZ *v3;
     s32 v4;
     s32 v5;
-    struct Unkov004_0216e3c0B *v6;
+    struct Unkov004_0215ad34 *v6;
     s32 v7;
     struct Unk02159eb0B *v8;
     s32 v9;
@@ -90,7 +90,7 @@ void func_020e95bc(struct Unk0203b934_108 *a0) {
                 case 9:
                     v6 = func_ov004_0215a8a0();
                     v7 = v6->mUnk_01;
-                    a0->mUnk_104.mUnk_00 = *(u8 *) &v6->mUnk_00;
+                    a0->mUnk_104.mUnk_00 = v6->mUnk_00;
                     a0->mUnk_104.mUnk_02 = v7;
                     func_ov004_0215a788();
                     break;

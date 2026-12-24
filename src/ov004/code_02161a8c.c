@@ -117,28 +117,20 @@ void func_ov004_02161a8c(s32 *a0) {
     }
     NNS_G2dGetUnpackedScreenData(data_ov004_0216e3c0->mUnk_33f8,
                                  (NNSG2dBinaryBlockHeader **) &data_ov004_0216e3c0->mUnk_3418);
-    func_02073978(data_ov004_0216e3c0->mUnk_33e0, (struct Unk0214cf5cB **) &data_ov004_0216e3c0->mUnk_3400);
+    func_02073978(data_ov004_0216e3c0->mUnk_33e0, &data_ov004_0216e3c0->mUnk_3400);
     func_020739e8(data_ov004_0216e3c0->mUnk_33e4, (s32 *) &data_ov004_0216e3c0->mUnk_3404);
     i = GetLayoutObjDataSize(data_ov004_0216e3c0->mUnk_33d8);
     NNS_GfdRegisterNewVramTransferTask(0x23, 0, GetLayoutObjData(data_ov004_0216e3c0->mUnk_33d8), i);
-    NNS_GfdRegisterNewVramTransferTask(0x1a, 0, ((struct Unkov004_0216e3c0D *) data_ov004_0216e3c0->mUnk_3408)->mUnk_0c,
-                                       0x600);
-    NNS_GfdRegisterNewVramTransferTask(0x1a, 0x800,
-                                       ((struct Unkov004_0216e3c0D *) data_ov004_0216e3c0->mUnk_340c)->mUnk_0c, 0x600);
-    NNS_GfdRegisterNewVramTransferTask(0x1a, 0x600,
-                                       ((struct Unkov004_0216e3c0D *) data_ov004_0216e3c0->mUnk_3410)->mUnk_0c, 0x200);
-    NNS_GfdRegisterNewVramTransferTask(
-        0x1a, 0x1000, (u8 *) ((struct Unkov004_0216e3c0D *) data_ov004_0216e3c0->mUnk_3410)->mUnk_0c + 0x200, 0x400);
-    NNS_GfdRegisterNewVramTransferTask(0x1a, 0xe00,
-                                       ((struct Unkov004_0216e3c0D *) data_ov004_0216e3c0->mUnk_3414)->mUnk_0c, 0x200);
-    NNS_GfdRegisterNewVramTransferTask(
-        0x1a, 0x1800, (u8 *) ((struct Unkov004_0216e3c0D *) data_ov004_0216e3c0->mUnk_3414)->mUnk_0c + 0x200, 0x400);
-    NNS_GfdRegisterNewVramTransferTask(0x16, 0, ((struct Unk0214cf5cB *) data_ov004_0216e3c0->mUnk_3400)->mUnk_14,
-                                       ((struct Unk0214cf5cB *) data_ov004_0216e3c0->mUnk_3400)->mUnk_10);
-    NNS_GfdRegisterNewVramTransferTask(0x1e, 0, ((struct Unk0214cf5cB *) data_ov004_0216e3c0->mUnk_33fc)->mUnk_0c,
-                                       0x1c0);
-    NNS_GfdRegisterNewVramTransferTask(0x1f, 0, ((struct Unk0214cf5cB *) data_ov004_0216e3c0->mUnk_3404)->mUnk_0c,
-                                       0x1c0);
+    NNS_GfdRegisterNewVramTransferTask(0x1a, 0, data_ov004_0216e3c0->mUnk_3408->mUnk_0c, 0x600);
+    NNS_GfdRegisterNewVramTransferTask(0x1a, 0x800, data_ov004_0216e3c0->mUnk_340c->mUnk_0c, 0x600);
+    NNS_GfdRegisterNewVramTransferTask(0x1a, 0x600, data_ov004_0216e3c0->mUnk_3410->mUnk_0c, 0x200);
+    NNS_GfdRegisterNewVramTransferTask(0x1a, 0x1000, (u8 *) data_ov004_0216e3c0->mUnk_3410->mUnk_0c + 0x200, 0x400);
+    NNS_GfdRegisterNewVramTransferTask(0x1a, 0xe00, data_ov004_0216e3c0->mUnk_3414->mUnk_0c, 0x200);
+    NNS_GfdRegisterNewVramTransferTask(0x1a, 0x1800, (u8 *) data_ov004_0216e3c0->mUnk_3414->mUnk_0c + 0x200, 0x400);
+    NNS_GfdRegisterNewVramTransferTask(0x16, 0, data_ov004_0216e3c0->mUnk_3400->mUnk_14,
+                                       data_ov004_0216e3c0->mUnk_3400->mUnk_10);
+    NNS_GfdRegisterNewVramTransferTask(0x1e, 0, data_ov004_0216e3c0->mUnk_33fc->mUnk_0c, 0x1c0);
+    NNS_GfdRegisterNewVramTransferTask(0x1f, 0, data_ov004_0216e3c0->mUnk_3404->mUnk_0c, 0x1c0);
     for (i = 0; i < 29; i++) {
         data_ov004_0216e3c0->mUnk_be0[i] = data_ov004_0216e3c0->mUnk_3418->mUnk_0c[i];
     }
@@ -160,7 +152,7 @@ void func_ov004_02161a8c(s32 *a0) {
         }
     }
     if (data_02159ea8->mUnk_00 != 0) {
-        data_ov004_0216e3c0->mUnk_36c4->mUnk_2305 = (u32) * (s32 *) &data_0214d750->mUnk_2c >> 2;
+        data_ov004_0216e3c0->mUnk_36c4->mUnk_2305 = (u32) data_0214d750->mUnk_2c.mUnk_00 >> 2;
         if (data_ov004_0216e3c0->mUnk_36c4->mUnk_2305 >= 6) {
             data_ov004_0216e3c0->mUnk_36c4->mUnk_2305 = 5;
         }

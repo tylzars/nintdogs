@@ -24,7 +24,6 @@ s32 func_ov004_0215e258(void) {
     u32 v16;
     s32 v17;
     u32 v18;
-    struct Unkov004_0215e258X *v19;
     s32 v20;
     u8 *v21;
     u16 v22;
@@ -46,7 +45,7 @@ s32 func_ov004_0215e258(void) {
     u32 v38;
     s32 v39;
     u16 v40;
-    struct Unkov004_0215e258W *v41;
+    struct Unkov004_0216e3c0B *v41;
     s32 v42;
     s32 v43;
     s32 v44;
@@ -92,7 +91,6 @@ s32 func_ov004_0215e258(void) {
                         v17 = v18 < 0x20 ? (v15 - 0x20 + (v18 << 5) << 1) + 0x800
                                          : (v15 - 0x20 + (v18 - 0x20 << 5) << 1) + 0x1800;
                     }
-                    v19 = &((struct Unkov004_0215e258W *) data_ov004_0216e3c0)->mUnk_48;
                     v20 = v7;
                     v21 = &data_ov004_0216ddd6;
                     v22 = *(u16 *) (G2S_GetBG2ScrPtr() + v17) & 0x3ff;
@@ -101,14 +99,13 @@ s32 func_ov004_0215e258(void) {
                         v24 = *v21;
                         if (v24 > 0) {
                             do {
-                                v25 = *(u16 *) ((u8 *) v19 + (v23 << 1) + 0x11ba);
+                                v25 = data_ov004_0216e3c0->mUnk_11ba[v20][v23];
                                 v23++;
                                 if (v22 == (v25 & 0x3ff)) {
                                     v5->mUnk_00[v20] = 1;
                                 }
                             } while (v23 < v24);
                         }
-                        v19++;
                         v21++;
                         v20++;
                     } while (v20 < 8);
@@ -143,9 +140,9 @@ s32 func_ov004_0215e258(void) {
                     v39 = 0;
                     v40 = *(u16 *) (G2S_GetBG2ScrPtr() + v37) & 0x3ff;
                     if (v27 > 0) {
-                        v41 = (struct Unkov004_0215e258W *) data_ov004_0216e3c0;
+                        v41 = data_ov004_0216e3c0;
                         do {
-                            v42 = v41->mUnk_11de[v39];
+                            v42 = v41->mUnk_11ba[1][v39];
                             v39++;
                             if (v40 == (v42 & 0x3ff)) {
                                 v35 = 1;
@@ -257,7 +254,7 @@ s32 func_ov004_0215e258(void) {
     return 1;
 }
 
-// non-matching: size: 52 bytes larger (0x32c vs 0x2f8); 154 words differ (first +0x4)
+// non-matching: size: 52 bytes larger (0x32c vs 0x2f8); 154 words differ (first +0x8)
 void func_ov004_0215df60(s32 a0) {
     struct Unkov004_0216e3c0B *v1;
     struct Unkov004_0215b5a4 *v2;
@@ -275,7 +272,7 @@ void func_ov004_0215df60(s32 a0) {
     u32 v14;
     s32 v15;
     s32 v16;
-    s32 v17;
+    u16 *v17;
     s32 v18;
     s32 v19;
     u32 v20;
@@ -283,7 +280,7 @@ void func_ov004_0215df60(s32 a0) {
     u32 v22;
     s32 v23;
     s32 v24;
-    s32 v25;
+    u16 *v25;
     s32 v26;
 
     v1 = data_ov004_0216e3c0;
@@ -325,11 +322,9 @@ void func_ov004_0215df60(s32 a0) {
                     v9 = v8 < 0x20 ? (v8 << 6) + 0x800 : (v8 - 0x20 << 6) + 0x1800;
                     v10 = 0x1800;
                 }
-                NNS_GfdRegisterNewVramTransferTask(0x19, v9, (void *) ((s32) v2 + 0x264 + (v9 >> 1 << 1)),
-                                                   0x20 - v8 << 6);
-                NNS_GfdRegisterNewVramTransferTask(
-                    0x19, v10, (void *) ((s32) data_ov004_0216e3c0->mUnk_36c4 + 0x264 + (v10 >> 1 << 1)),
-                    v5 - 0x1f << 6);
+                NNS_GfdRegisterNewVramTransferTask(0x19, v9, &v2->mUnk_264[v9 >> 1], 0x20 - v8 << 6);
+                NNS_GfdRegisterNewVramTransferTask(0x19, v10, &data_ov004_0216e3c0->mUnk_36c4->mUnk_264[v10 >> 1],
+                                                   v5 - 0x1f << 6);
                 return;
             }
             v11 = v8 < 0x20 ? v8 << 6 : (v8 - 0x20 << 6) + 0x1000;
@@ -339,7 +334,7 @@ void func_ov004_0215df60(s32 a0) {
         if (v6 >= 0x20) {
             v11 = v8 < 0x20 ? (v8 << 6) + 0x800 : (v8 - 0x20 << 6) + 0x1800;
         }
-        NNS_GfdRegisterNewVramTransferTask(0x19, v11, (void *) ((s32) v2 + 0x264 + (v11 >> 1 << 1)), v5 - v8 + 1 << 6);
+        NNS_GfdRegisterNewVramTransferTask(0x19, v11, &v2->mUnk_264[v11 >> 1], v5 - v8 + 1 << 6);
         return;
     }
     if (v8 < 0x20) {
@@ -356,19 +351,16 @@ void func_ov004_0215df60(s32 a0) {
             if (v8 >= 0x20) {
             }
             v16 = v15 << 6;
-            v17 = (s32) v2 + 0x264;
+            v17 = v2->mUnk_264;
             v18 = v12 >> 1;
             if (v8 >= 0x20) {
                 v14 = (v13 << 6) + 0x1800;
             }
-            NNS_GfdRegisterNewVramTransferTask(0x19, v12, (void *) (v17 + (v18 << 1)), v16);
-            NNS_GfdRegisterNewVramTransferTask(
-                0x19, v14, (void *) ((s32) data_ov004_0216e3c0->mUnk_36c4 + 0x264 + (v14 >> 1 << 1)), v16);
+            NNS_GfdRegisterNewVramTransferTask(0x19, v12, &v17[v18], v16);
+            NNS_GfdRegisterNewVramTransferTask(0x19, v14, &data_ov004_0216e3c0->mUnk_36c4->mUnk_264[v14 >> 1], v16);
             v19 = v5 - 0x1f << 6;
-            NNS_GfdRegisterNewVramTransferTask(0x19, 0x1000, (void *) ((s32) data_ov004_0216e3c0->mUnk_36c4 + 0x1264),
-                                               v19);
-            NNS_GfdRegisterNewVramTransferTask(0x19, 0x1800, (void *) ((s32) data_ov004_0216e3c0->mUnk_36c4 + 0x1a64),
-                                               v19);
+            NNS_GfdRegisterNewVramTransferTask(0x19, 0x1000, data_ov004_0216e3c0->mUnk_36c4->mUnk_1264, v19);
+            NNS_GfdRegisterNewVramTransferTask(0x19, 0x1800, data_ov004_0216e3c0->mUnk_36c4->mUnk_1a64, v19);
             return;
         }
         if (v8 < 0x20) {
@@ -397,12 +389,11 @@ void func_ov004_0215df60(s32 a0) {
     if (v8 >= 0x20) {
     }
     v24 = v23 << 6;
-    v25 = (s32) v2 + 0x264;
+    v25 = v2->mUnk_264;
     v26 = v20 >> 1;
     if (v8 >= 0x20) {
         v22 = (v21 << 6) + 0x1800;
     }
-    NNS_GfdRegisterNewVramTransferTask(0x19, v20, (void *) (v25 + (v26 << 1)), v24);
-    NNS_GfdRegisterNewVramTransferTask(0x19, v22,
-                                       (void *) ((s32) data_ov004_0216e3c0->mUnk_36c4 + 0x264 + (v22 >> 1 << 1)), v24);
+    NNS_GfdRegisterNewVramTransferTask(0x19, v20, &v25[v26], v24);
+    NNS_GfdRegisterNewVramTransferTask(0x19, v22, &data_ov004_0216e3c0->mUnk_36c4->mUnk_264[v22 >> 1], v24);
 }

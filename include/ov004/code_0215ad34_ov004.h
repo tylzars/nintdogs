@@ -3,8 +3,6 @@
 #include "types.h"
 
 struct Unkov001_0215c540;
-struct Unkov004_0215af28;
-struct Unkov004_0215af28Z;
 struct Unkov004_0215b240Y;
 struct Unkov004_0215b240Z;
 struct Unkov004_0215b44cZ;
@@ -13,16 +11,6 @@ struct Unkov004_0216df5cB;
 struct Unkov004_0216df8c;
 struct Unkov004_0216df9c;
 struct Unkov004_0216e0ac;
-struct Unkov004_0216e0acB;
-
-struct Unkov004_0216e0acB {
-    /* 0 */ struct Unkov004_0215af28 *mUnk_00[4];
-};
-
-struct Unkov004_0215af28Z {
-    /* 00 */ struct Unkov004_0216e0acB mUnk_00;
-    /* 10 */ s32 pad_10[13];
-};
 
 struct Unkov004_0216df5cB {
     /* 0 */ s32 mUnk_00;
@@ -61,7 +49,7 @@ struct Unkov004_0216df9c {
 };
 
 struct Unkov004_0216e0ac {
-    /* 0 */ struct Unkov004_0216e0acB mUnk_00;
+    /* 0 */ s32 mUnk_00[17];
 };
 
 extern struct Unkov004_0216df5c data_ov004_0216df5c;

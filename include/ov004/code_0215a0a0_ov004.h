@@ -2,28 +2,11 @@
 
 #include "types.h"
 
-struct Unkov004_0215a1d0Z;
-struct Unkov004_0215a61cZ;
 struct Unkov004_0215a948Z;
 struct Unkov004_0215ab2cX;
+struct Unkov004_0215ad34;
 struct Unkov004_0216ddf4;
 struct Unkov004_0216e3c0B;
-
-struct Unkov004_0215a1d0Z {
-    /* 0000 */ u8 pad_00[0x228d];
-    /* 228d */ u8 mUnk_228d[8];
-    /* 2295 */ s8 mUnk_2295;
-    /* 2296 */ u8 pad_2296[0x7e];
-    /* 2314 */ s8 mUnk_2314;
-};
-
-struct Unkov004_0215a61cZ {
-    /* 0000 */ u8 pad_00[0x229e];
-    /* 229e */ u8 mUnk_229e[4];
-    /* 22a2 */ s8 mUnk_22a2;
-    /* 22a3 */ u8 pad_22a3[0x72];
-    /* 2315 */ u8 mUnk_2315;
-};
 
 struct Unkov004_0215a948Z {
     /* 0 */ s32 mUnk_00[8];
@@ -42,8 +25,8 @@ struct Unkov004_0216ddf4 {
 
 extern s8 data_ov004_0216ddc4[];
 extern struct Unkov004_0216ddf4 data_ov004_0216ddf4[];
-extern s8 data_ov004_0216de0c[];
-extern u8 data_ov004_0216dfcc[];
+extern s8 data_ov004_0216de0c[][2][2];
+extern struct Unkov004_0215a948Z data_ov004_0216dfcc;
 extern struct Unkov004_0216e3c0B *data_ov004_0216e3c0;
 
 s32 func_ov004_0215a0a0(void);
@@ -65,12 +48,12 @@ void func_ov004_0215a6b4(void);
 s32 func_ov004_0215a758(void);
 s32 func_ov004_0215a770(void);
 void func_ov004_0215a788(void);
-struct Unkov004_0216e3c0B *func_ov004_0215a8a0(void);
+struct Unkov004_0215ad34 *func_ov004_0215a8a0(void);
 void func_ov004_0215a8bc(void);
 void func_ov004_0215a8ec(void);
 s32 func_ov004_0215a91c(void);
 s32 func_ov004_0215a93c(void);
-void func_ov004_0215a948(s32 a0, s32 a1, s32 a2);
+void func_ov004_0215a948(s32 a0, s8 *a1, s32 *a2);
 s32 func_ov004_0215a9d8(s32 a0);
 s32 func_ov004_0215aaa4(u8 *a0, s32 *a1);
 s32 func_ov004_0215ab08(void);
