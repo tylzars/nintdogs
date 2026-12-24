@@ -50,6 +50,62 @@ u8 data_02144c60[20] = "/consoleStat.bnbl";
 u8 data_02144c74[20] = "/consoleStat.bncl";
 u8 data_02144c88[24] = "/consoleStat.nce.bncd";
 
+struct Unk02145f98B data_021449c8 = {0,
+                                     'Menu',
+                                     'Main',
+                                     (s32(*)()) func_020efe44,
+                                     (s32(*)()) func_020efc00,
+                                     (s32(*)()) func_020efbfc,
+                                     (s32(*)()) func_020efaf0,
+                                     (s32(*)()) func_020efaec,
+                                     (s32(*)()) func_020efae8,
+                                     (s32(*)()) func_020efa04,
+                                     (s32(*)()) func_020ef9cc,
+                                     (s32(*)()) func_020ef944,
+                                     (s32(*)()) func_020ef8e4};
+
+struct Unk02145f98B data_02144a9c = {0,
+                                     'h---',
+                                     'Touc',
+                                     (s32(*)()) func_020f01a8,
+                                     (s32(*)()) func_020f01a4,
+                                     (s32(*)()) func_020f01a0,
+                                     (s32(*)()) func_020f019c,
+                                     (s32(*)()) func_020f0198,
+                                     (s32(*)()) func_020f0194,
+                                     (s32(*)()) func_020f0190,
+                                     (s32(*)()) func_020f0184,
+                                     (s32(*)()) func_020f0180,
+                                     (s32(*)()) func_020f017c};
+
+struct Unk02145f98B data_02144b1c = {0,
+                                     '----',
+                                     'Item',
+                                     (s32(*)()) func_020f0cb4,
+                                     (s32(*)()) func_020f0cb0,
+                                     (s32(*)()) func_020f0c8c,
+                                     (s32(*)()) func_020f05e0,
+                                     (s32(*)()) func_020f0448,
+                                     (s32(*)()) func_020f03e4,
+                                     (s32(*)()) func_020f039c,
+                                     (s32(*)()) func_020f02c0,
+                                     (s32(*)()) func_020f029c,
+                                     (s32(*)()) func_020f0254};
+
+struct Unk02145f98B data_02144c2c = {0,
+                                     '----',
+                                     'Info',
+                                     (s32(*)()) func_020f1294,
+                                     (s32(*)()) func_020f1290,
+                                     (s32(*)()) func_020f128c,
+                                     (s32(*)()) func_020f1214,
+                                     (s32(*)()) func_020f1210,
+                                     (s32(*)()) func_020f120c,
+                                     (s32(*)()) func_020f1208,
+                                     (s32(*)()) func_020f11fc,
+                                     (s32(*)()) func_020f11f8,
+                                     (s32(*)()) func_020f11f4};
+
 void func_020f1758(s32 a0, struct Unk02085ce8 *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
     struct Unk02085ce8B *v1;
     struct Unk020f240cX b32;

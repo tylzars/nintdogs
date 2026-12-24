@@ -25,9 +25,24 @@
 #include "main/code_02103240.h"
 #include "screen_data_unpack.h"
 #include "registers.h"
+#include "code_020a0bf0.h"
 
 #pragma explicit_zero_data on
 #pragma explicit_zero_data reset
+
+struct Unk02145f98B data_0213e0fc = {0,
+                                     'lPtl',
+                                     'Hote',
+                                     (s32(*)()) func_020a1e88,
+                                     (s32(*)()) func_020a1e84,
+                                     (s32(*)()) func_020a1e54,
+                                     (s32(*)()) func_020a1a3c,
+                                     (s32(*)()) func_020a19cc,
+                                     (s32(*)()) func_020a19c8,
+                                     (s32(*)()) func_020a18e0,
+                                     (s32(*)()) func_020a16b8,
+                                     (s32(*)()) func_020a16b4,
+                                     (s32(*)()) func_020a166c};
 
 void func_020a21bc(struct Unk020a2428 *a0) {
     s32 i;

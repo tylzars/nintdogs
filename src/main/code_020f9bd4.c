@@ -30,6 +30,20 @@
 #pragma explicit_zero_data on
 #pragma explicit_zero_data reset
 
+struct Unk02145f98B data_02144eb0 = {0,
+                                     'pt@@',
+                                     'Scri',
+                                     (s32(*)()) func_020f9f54,
+                                     (s32(*)()) func_020f9f34,
+                                     (s32(*)()) func_020f9f30,
+                                     (s32(*)()) func_020f9e90,
+                                     (s32(*)()) func_020f9e8c,
+                                     (s32(*)()) func_020f9e88,
+                                     (s32(*)()) func_020f9e70,
+                                     (s32(*)()) func_020f9e24,
+                                     (s32(*)()) func_020f9e18,
+                                     (s32(*)()) func_020f9db8};
+
 void func_020fa340(void) {
     s32 v1;
 

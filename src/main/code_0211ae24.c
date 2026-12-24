@@ -17,6 +17,7 @@
 #include "main/code_0210759c.h"
 #include "main/code_020ed8a0.h"
 #include "registers.h"
+#include "main/code_0211a140.h"
 
 const u16 data_02131820[4] = {0, 1, 2, 3};
 const s32 data_02131828[4] = {2, 4, 6, 8};
@@ -29,6 +30,20 @@ u8 data_0214b3b8[20] = "/optionTop_bg.NCGR";
 #pragma explicit_zero_data on
 #pragma explicit_zero_data off
 u8 data_0214b3d0[20] = "/optionTop_bg.NSCR";
+
+struct Unk02145f98B data_0214b324 = {0,
+                                     'oup@',
+                                     'OpGr',
+                                     (s32(*)()) func_0211b2d8,
+                                     (s32(*)()) func_0211b2d4,
+                                     (s32(*)()) func_0211b2d0,
+                                     (s32(*)()) func_0211ae3c,
+                                     (s32(*)()) func_0211ae28,
+                                     (s32(*)()) func_0211ae24,
+                                     (s32(*)()) func_0211ade8,
+                                     (s32(*)()) func_0211ad94,
+                                     (s32(*)()) func_0211ad90,
+                                     (s32(*)()) func_0211ad1c};
 
 static inline void func_0211b548_inline3(s32 a0, s32 a1, s32 a2, s32 a3) {
     reg_G2S_DB_WIN1H = (u16) (((a0 << 8) & 0xff00) | (a2 & 0xff));

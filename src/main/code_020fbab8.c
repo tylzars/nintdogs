@@ -32,6 +32,10 @@
 
 struct Unk02145210 data_02145210[8] = {{1, 0}, {1, 1}, {1, 2}, {1, 3}, {1, 4}, {0, 0}, {0, 1}, {0, 2}};
 
+struct Unk02144f7cB data_021450cc = {(s32(*)()) func_020fbca0, (s32(*)()) func_020fbc9c, (s32(*)()) func_020fbc98,
+                                     (s32(*)()) func_020fbc94, (s32(*)()) func_020fbc90, (s32(*)()) func_020fbc78,
+                                     (s32(*)()) func_020fbc74, (s32(*)()) func_020fbc5c};
+
 u16 *func_020fc670(void) {
     return data_02145394;
 }

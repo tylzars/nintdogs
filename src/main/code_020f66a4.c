@@ -25,6 +25,20 @@
 #pragma explicit_zero_data on
 #pragma explicit_zero_data reset
 
+struct Unk02145f98B data_02144d1c = {0,
+                                     'ing@',
+                                     'Open',
+                                     (s32(*)()) func_020f6bec,
+                                     (s32(*)()) func_020f6acc,
+                                     (s32(*)()) func_020f6ac8,
+                                     (s32(*)()) func_020f6ac4,
+                                     (s32(*)()) func_020f6ac0,
+                                     (s32(*)()) func_020f6abc,
+                                     (s32(*)()) func_020f6ab8,
+                                     (s32(*)()) func_020f6a80,
+                                     (s32(*)()) func_020f6a7c,
+                                     (s32(*)()) func_020f6a4c};
+
 void func_020f6bec(struct Unk020f6becZ *a0) {
     NNSG2dBinaryFileHeader *v1;
     NNSG2dBinaryFileHeader *v2;

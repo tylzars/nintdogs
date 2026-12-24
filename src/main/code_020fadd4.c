@@ -29,6 +29,18 @@ u8 data_02145034[16] = "/count_txt.bncl";
 u8 data_02145044[20] = "/count_txt.nce.bncd";
 u8 data_02145058[16] = "/count_txt.NCLR";
 
+struct Unk02144f7cB data_02144fb4 = {(s32(*)()) func_020fb42c, (s32(*)()) func_020fb428, (s32(*)()) func_020fb424,
+                                     (s32(*)()) func_020fb220, (s32(*)()) func_020fb21c, (s32(*)()) func_020fb204,
+                                     (s32(*)()) func_020fb200, (s32(*)()) func_020fb160};
+
+struct Unk02144f7cB data_02145014 = {(s32(*)()) func_020fb590, (s32(*)()) func_020fb58c, (s32(*)()) func_020fb588,
+                                     (s32(*)()) func_020fb584, (s32(*)()) func_020fb580, (s32(*)()) func_020fb568,
+                                     (s32(*)()) func_020fb550, (s32(*)()) func_020fb538};
+
+struct Unk02144f7cB data_02145068 = {(s32(*)()) func_020fb6e4, (s32(*)()) func_020fb6e0, (s32(*)()) func_020fb6dc,
+                                     (s32(*)()) func_020fb66c, (s32(*)()) func_020fb668, (s32(*)()) func_020fb650,
+                                     (s32(*)()) func_020fb64c, (s32(*)()) func_020fb634};
+
 struct Unk02144f7cB data_02144f5c = {
     (s32(*)()) func_020fadac, (s32(*)()) func_020fada8, (s32(*)()) func_020fad88, (s32(*)()) func_020fad84,
     (s32(*)()) func_020fada4, (s32(*)()) func_020fad8c, (s32(*)()) func_020fad80, (s32(*)()) func_020fad68,

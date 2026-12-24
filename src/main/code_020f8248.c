@@ -25,6 +25,7 @@
 #include "main/code_02103da8.h"
 #include "main/code_021049f0.h"
 #include "screen_data_unpack.h"
+#include "main/code_020f7694.h"
 
 u8 data_02144e2c[16] = "/script.bnbl";
 u8 data_02144e3c[16] = "/script.bncl";
@@ -35,6 +36,20 @@ u8 data_02144e80[16] = "/bg_script.NCGR";
 #pragma explicit_zero_data on
 #pragma explicit_zero_data off
 u8 data_02144e94[16] = "/bg_script.NSCR";
+
+struct Unk02145f98B data_02144df8 = {0,
+                                     'Test',
+                                     'Live',
+                                     (s32(*)()) func_020f8248,
+                                     (s32(*)()) func_020f8244,
+                                     (s32(*)()) func_020f8240,
+                                     (s32(*)()) func_020f7c7c,
+                                     (s32(*)()) func_020f7c78,
+                                     (s32(*)()) func_020f7c74,
+                                     (s32(*)()) func_020f7c5c,
+                                     (s32(*)()) func_020f7c24,
+                                     (s32(*)()) func_020f7c18,
+                                     (s32(*)()) func_020f7be8};
 
 void func_020f8e28(s32 a0, s32 a1) {
     struct Unk0215a028 *v1;

@@ -17,9 +17,24 @@
 #include "main/code_02103240.h"
 #include "main/code_0211b6c8.h"
 #include "screen_data_unpack.h"
+#include "main/code_0211ae24.h"
 
 const u8 data_0213183c[4] = {0x14, 0x15, 0, 0};
 const u8 data_02131840[4] = {0, 1, 0, 0};
+
+struct Unk02145f98B data_0214b3e4 = {0,
+                                     'stem',
+                                     'OpSy',
+                                     (s32(*)()) func_0211bed4,
+                                     (s32(*)()) func_0211bed0,
+                                     (s32(*)()) func_0211becc,
+                                     (s32(*)()) func_0211b6c8,
+                                     (s32(*)()) func_0211b548,
+                                     (s32(*)()) func_0211b544,
+                                     (s32(*)()) func_0211b540,
+                                     (s32(*)()) func_0211b534,
+                                     (s32(*)()) func_0211b530,
+                                     (s32(*)()) func_0211b514};
 
 void func_0211bed4(struct Unk0211bed4V *a0) {
     s32 v6;

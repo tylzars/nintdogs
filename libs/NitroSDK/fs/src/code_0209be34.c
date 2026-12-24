@@ -133,6 +133,20 @@ const struct Unk0212be60 data_0212be60[5] = {{data_0213d474, data_0213d39c, data
 u8 data_0213db08[4] = "";
 #pragma explicit_zero_data off
 
+struct Unk02145f98B data_0213dad4 = {0,
+                                     'Dtl-',
+                                     'Shop',
+                                     (s32(*)()) func_0209be50,
+                                     (s32(*)()) func_0209be4c,
+                                     (s32(*)()) func_0209be34,
+                                     (s32(*)()) func_0209ba74,
+                                     (s32(*)()) func_0209ba70,
+                                     (s32(*)()) func_0209ba6c,
+                                     (s32(*)()) func_0209b9fc,
+                                     (s32(*)()) func_0209b9b8,
+                                     (s32(*)()) func_0209b97c,
+                                     (s32(*)()) func_0209b8b4};
+
 void func_0209be50(struct Unk0209ba74 *a0) {
     struct Unk0209ba74B *v1;
     s32 v2;

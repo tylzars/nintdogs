@@ -19,9 +19,26 @@
 #include "main/code_02102570.h"
 #include "main/code_02103240.h"
 #include "screen_data_unpack.h"
+#include "code_020a31f4.h"
+#include "code_020a237c.h"
+#include "code_020a16b8.h"
 
 #pragma explicit_zero_data on
 #pragma explicit_zero_data reset
+
+struct Unk02145f98B data_0213e26c = {0,
+                                     'lSct',
+                                     'Hote',
+                                     (s32(*)()) func_020a322c,
+                                     (s32(*)()) func_020a3228,
+                                     (s32(*)()) func_020a31f4,
+                                     (s32(*)()) func_020a2428,
+                                     (s32(*)()) func_020a2424,
+                                     (s32(*)()) func_020a2420,
+                                     (s32(*)()) func_020a237c,
+                                     (s32(*)()) func_020a21bc,
+                                     (s32(*)()) func_020a21b0,
+                                     (s32(*)()) func_020a2184};
 
 void func_020a322c(struct Unk020a322cW *a0) {
     s32 *v1;

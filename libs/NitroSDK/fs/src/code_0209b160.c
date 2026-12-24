@@ -33,6 +33,20 @@
 #pragma explicit_zero_data reset
 s32 data_021555f0;
 
+struct Unk02145f98B data_0213d1d0 = {0,
+                                     'Ptl-',
+                                     'Knnl',
+                                     (s32(*)()) func_0209b748,
+                                     (s32(*)()) func_0209b744,
+                                     (s32(*)()) func_0209b724,
+                                     (s32(*)()) func_0209b43c,
+                                     (s32(*)()) func_0209b3ec,
+                                     (s32(*)()) func_0209b3e8,
+                                     (s32(*)()) func_0209b2cc,
+                                     (s32(*)()) func_0209b160,
+                                     (s32(*)()) func_0209b15c,
+                                     (s32(*)()) func_0209b114};
+
 void func_0209ba74(struct Unk0209ba74 *a0) {
     s32 v1;
     s32 *v2;

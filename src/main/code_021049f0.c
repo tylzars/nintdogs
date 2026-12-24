@@ -43,6 +43,34 @@ u8 data_021463b0[20] = "/showerMode.bnbl";
 u8 data_021463d8[24] = "/showerMode.nce.bncd";
 u8 data_021463f0[24] = "/showerMode_obj.NCLR";
 
+struct Unk02145f98B data_02146dec = {0,
+                                     't@@@',
+                                     'Figh',
+                                     (s32(*)()) func_021053a0,
+                                     (s32(*)()) func_0210539c,
+                                     (s32(*)()) func_02105398,
+                                     (s32(*)()) func_02105394,
+                                     (s32(*)()) func_02105390,
+                                     (s32(*)()) func_0210538c,
+                                     (s32(*)()) func_02105388,
+                                     (s32(*)()) func_02105350,
+                                     (s32(*)()) func_0210534c,
+                                     (s32(*)()) func_0210531c};
+
+struct Unk02145f98B data_02146e20 = {0,
+                                     'ap@@',
+                                     'AgiM',
+                                     (s32(*)()) func_021054c4,
+                                     (s32(*)()) func_021054b8,
+                                     (s32(*)()) func_021054b4,
+                                     (s32(*)()) func_021054b0,
+                                     (s32(*)()) func_021054a4,
+                                     (s32(*)()) func_021054a0,
+                                     (s32(*)()) func_02105438,
+                                     (s32(*)()) func_0210540c,
+                                     (s32(*)()) func_021053e0,
+                                     (s32(*)()) func_021053ac};
+
 void func_021055c8(struct Unk02106454X *a0) {
     s32 v1;
     s32 v2;

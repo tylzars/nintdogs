@@ -29,6 +29,7 @@
 #include "screen_data_unpack.h"
 #include "vram_transfer_queue.h"
 #include "registers.h"
+#include "main/code_02100dd8.h"
 
 u16 data_021458e4[4] = {1, 4, 8, 0xffff};
 u16 data_021458ec[4] = {0, 3, 7, 0xffff};
@@ -47,6 +48,20 @@ u8 data_02145a0c[12] = "/keep.bnbl";
 u8 data_02145a18[12] = "/keep.bncl";
 u8 data_02145a24[16] = "/keep.nce.bncd";
 u8 data_02145a34[12] = "/keep.NCLR";
+
+struct Unk02145f98B data_021458fc = {0,
+                                     'elct',
+                                     'DogS',
+                                     (s32(*)()) func_021018d0,
+                                     (s32(*)()) func_02101844,
+                                     (s32(*)()) func_02101840,
+                                     (s32(*)()) func_0210165c,
+                                     (s32(*)()) func_02101658,
+                                     (s32(*)()) func_02101654,
+                                     (s32(*)()) func_021015f0,
+                                     (s32(*)()) func_021014a8,
+                                     (s32(*)()) func_02101478,
+                                     (s32(*)()) func_02101448};
 
 static inline void func_021024a8_inline(struct Unk020fbf44B *a0, s32 a1) {
     s32 v1;

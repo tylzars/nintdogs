@@ -24,6 +24,8 @@
 #include "main/code_02102e30.h"
 #include "main/code_02103240.h"
 #include "screen_data_unpack.h"
+#include "main/code_02121014.h"
+#include "main/code_0211fe38.h"
 
 const u8 data_021319f8[4] = {0, 1, 0, 0};
 const u8 data_021319fc[4] = {0x1c, 0x1d, 0, 0};
@@ -54,6 +56,34 @@ u8 data_0214ba74[24] = "/fs_dogReport_bg.NCGR";
 #pragma explicit_zero_data on
 #pragma explicit_zero_data off
 u8 data_0214ba90[24] = "/fs_dogReport_bg.NSCR";
+
+struct Unk02145f98B data_0214b8d8 = {0,
+                                     'rthD',
+                                     'OpBi',
+                                     (s32(*)()) func_0212101c,
+                                     (s32(*)()) func_02121018,
+                                     (s32(*)()) func_02121014,
+                                     (s32(*)()) func_02120a10,
+                                     (s32(*)()) func_02120888,
+                                     (s32(*)()) func_02120884,
+                                     (s32(*)()) func_02120874,
+                                     (s32(*)()) func_02120848,
+                                     (s32(*)()) func_02120844,
+                                     (s32(*)()) func_02120804};
+
+struct Unk02145f98B data_0214b9c4 = {0,
+                                     'oCmp',
+                                     'DInf',
+                                     (s32(*)()) func_0212172c,
+                                     (s32(*)()) func_02121728,
+                                     (s32(*)()) func_02121724,
+                                     (s32(*)()) func_0212166c,
+                                     (s32(*)()) func_02121668,
+                                     (s32(*)()) func_02121664,
+                                     (s32(*)()) func_02121654,
+                                     (s32(*)()) func_02121628,
+                                     (s32(*)()) func_02121624,
+                                     (s32(*)()) func_02121608};
 
 void func_02121b94(void) {}
 

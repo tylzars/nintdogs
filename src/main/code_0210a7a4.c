@@ -172,6 +172,24 @@ char data_02147e28[] = "Clock07";
 s32 data_0215a030;
 s32 data_0215a034;
 
+struct Unk02145f98B data_02147964 = {0,
+                                     '@@@@',
+                                     'Test',
+                                     (s32(*)()) func_0210b1a4,
+                                     (s32(*)()) func_0210b1a0,
+                                     (s32(*)()) func_0210b19c,
+                                     (s32(*)()) func_0210af98,
+                                     (s32(*)()) func_0210af94,
+                                     (s32(*)()) func_0210af90,
+                                     (s32(*)()) func_0210af8c,
+                                     (s32(*)()) func_0210af54,
+                                     (s32(*)()) func_0210af48,
+                                     (s32(*)()) func_0210af18};
+
+struct Unk02144f7cB data_02147998 = {(s32(*)()) func_0210b284, (s32(*)()) func_0210b280, (s32(*)()) func_0210b27c,
+                                     (s32(*)()) func_0210b278, (s32(*)()) func_0210b274, (s32(*)()) func_0210b1f0,
+                                     (s32(*)()) func_0210b1d8, (s32(*)()) func_0210b1c0};
+
 void func_0210b340(struct Unk0210b7f8 *a0, struct Unk0210b7f8 *a1, struct Unk0210b580 *a2, s32 a3) {
     struct Unk0210b39c b0;
     struct Unk0210b39c b16;
