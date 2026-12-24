@@ -421,7 +421,7 @@ void func_020f0448(struct Unk020f05e0 *a0) {
         reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 1;
         a0->mUnk_948 = 0;
     }
-    *(volatile s32 *) 0x400101c = -a0->mUnk_940 & 0x1ff;
+    reg_G2S_DB_BG3OFS = -a0->mUnk_940 & 0x1ff;
     v3 = a0->mUnk_94c;
     switch (v3) {
         case 4:

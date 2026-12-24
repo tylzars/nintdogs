@@ -47,7 +47,7 @@ s32 func_020ed7b8(void) {
     if (v2 != 0) {
         return v2;
     }
-    func_02101df8((struct Unk02101df8Z *) &v1->mUnk_54e8.mUnk_6b18.mUnk_840);
+    func_02101df8(&v1->mUnk_54e8.mUnk_6b18.mUnk_840);
     v3 = data_02159eb4;
     v4 = v3->mUnk_b8;
     if (v4 == 1) {

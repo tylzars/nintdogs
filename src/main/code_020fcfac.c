@@ -139,7 +139,7 @@ void func_020fd6e4(struct Unk020fd7f4 *a0, s32 a1, s32 a2) {
     v5 = v3->mUnk_02.mUnk_00;
     v7 = ((u32) v3->mUnk_04 >> 3) + 1;
     v6 = ((u32) v3->mUnk_05 >> 3) + 1;
-    v8 = (u16 *) v2->mUnk_18 + v4 / 8 + v5 / 8 * 0x20;
+    v8 = v2->mUnk_18 + v4 / 8 + v5 / 8 * 0x20;
     v9 = (a2 & 0xf) << 0xc;
     func_020fd6e4_inline(v8, v7, v6, v9);
     v2->mUnk_00 = 1;

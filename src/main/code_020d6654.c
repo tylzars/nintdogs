@@ -40,6 +40,8 @@
 #include "ov006/code_021627e8.h"
 #include "ov006/code_021625d0.h"
 #include "code_02074848.h"
+#include "main/code_020ca3a8.h"
+#include "registers.h"
 
 static inline void func_020d6654_inline(void *a0, u32 a1) {
     vu32 b0;
@@ -55,7 +57,7 @@ static inline void func_020d6654_inline2(struct Unk02006cb4 *a0) {
 
 s32 func_020d6654(void) {
     s32 v5;
-    s32 v6;
+    struct Unk020ca604 *v6;
     u16 v7;
     MtxFx43 b12;
 
@@ -82,14 +84,14 @@ s32 func_020d6654(void) {
         func_ov006_021627e4();
     }
     func_020ca618(data_02159e74->mUnk_08);
-    v6 = (s32) func_020ca604(data_02159e74->mUnk_08);
+    v6 = func_020ca604(data_02159e74->mUnk_08);
     func_02111f58();
     if ((NNS_G3dGlb.mFlag & 1) == 0) {
-        *(volatile s32 *) 0x4000440 = 0;
+        reg_G3_MTX_MODE = 0;
         G3_LoadMtx44(&NNS_G3dGlb.mProjMtx);
     }
-    G3i_LookAt_((Vec3 *) (v6 + 0x30), (Vec3 *) (v6 + 0x54), (Vec3 *) (v6 + 0x3c), 1, &b12);
-    func_02111f1c((u8 *) &b12);
+    G3i_LookAt_(&v6->mUnk_30, &v6->mUnk_54, &v6->mUnk_3c, 1, &b12);
+    func_02111f1c(&b12);
     if ((data_02159e88->mUnk_04 & 1) != 0) {
         func_020db9a8();
     }

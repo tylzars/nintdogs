@@ -188,7 +188,7 @@ struct Unk02159ea0B {
     /* 04 */ u16 mUnk_04;
     /* 06 */ u16 mUnk_06;
     /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
+    /* 0c */ void *mUnk_0c;
     /* 10 */ u16 mUnk_10;
 };
 

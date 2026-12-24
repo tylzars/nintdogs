@@ -132,7 +132,7 @@ void func_02102298(s32 a0, s32 a1) {
     func_02102ecc(v2, 0x21, a0, a1);
 }
 
-struct Unk020fbf44B *func_02102100(s32 a0) {
+void func_02102100(s32 a0) {
     struct Unk0215a028 *v1;
     s32 v2;
     s32 v3;
@@ -146,7 +146,7 @@ struct Unk020fbf44B *func_02102100(s32 a0) {
 
     v1 = data_02159eb4;
     if (!v1) {
-        return (struct Unk020fbf44B *) a0;
+        return;
     }
     v2 = 0;
     v3 = 0;
@@ -213,9 +213,9 @@ void func_021020d0(struct Unk02101df8 *a0) {
 }
 
 void func_02102080(s32 a0, s32 a1, s32 a2) {
-    struct Unk02102080Z *v1;
+    struct Unk02101df8 *v1;
 
-    v1 = &((struct Unk02102080Y *) data_02159eb4)->mUnk_c840;
+    v1 = &data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_840;
     v1->mUnk_04 = 2;
     v1->mUnk_08 = a0;
     v1->mUnk_0a = a1;
@@ -224,9 +224,9 @@ void func_02102080(s32 a0, s32 a1, s32 a2) {
 }
 
 void func_02102030(s32 a0, s32 a1, s32 a2) {
-    struct Unk02102080Z *v1;
+    struct Unk02101df8 *v1;
 
-    v1 = &((struct Unk02102080Y *) data_02159eb4)->mUnk_c840;
+    v1 = &data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_840;
     v1->mUnk_04 = 3;
     v1->mUnk_08 = a0;
     v1->mUnk_0a = a1;
@@ -245,7 +245,7 @@ void func_02101fd8(void) {
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_840.mUnk_04 = 4;
 }
 
-void func_02101df8(struct Unk02101df8Z *a0) {
+void func_02101df8(struct Unk02101df8 *a0) {
     s32 v1;
     struct Unk0215a028 *v2;
     s32 v3;
@@ -259,7 +259,7 @@ void func_02101df8(struct Unk02101df8Z *a0) {
             MIi_CpuCopyFast((void *) (HW_DB_BG_VRAM + 0x3000), a0->mUnk_14, 0x800);
             MIi_CpuCopy16((void *) HW_DB_BG_PLTT, a0->mUnk_481c, 0xe0);
             reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x708;
-            func_020eced8((u16 *) a0->mUnk_14, 0x400, 7);
+            func_020eced8(a0->mUnk_14, 0x400, 7);
             NNS_GfdRegisterNewVramTransferTask(0x1f, 0xe0, a0->mUnk_481c, 0xe0);
             func_02103688(3, a0->mUnk_818, 0, 0x4000);
             func_02103658(3, a0->mUnk_14, 0, 0x800);
@@ -276,7 +276,7 @@ void func_02101df8(struct Unk02101df8Z *a0) {
             break;
         case 4:
             func_020ed280(2, 8, 0);
-            *(volatile s32 *) 0x4001000 = *(volatile s32 *) 0x4001000 & ~0xe000;
+            reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0xe000;
             a0->mUnk_00 = 0;
             break;
         case 0:

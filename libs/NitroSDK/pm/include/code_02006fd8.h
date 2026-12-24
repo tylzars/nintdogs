@@ -1831,7 +1831,7 @@ struct Unk0215a070 {
     /* 2c */ s32 mUnk_2c;
     /* 30 */ s32 mUnk_30;
     /* 34 */ struct Unk02081174 *mUnk_34;
-    /* 38 */ u8 *mUnk_38;
+    /* 38 */ MtxFx43 *mUnk_38;
 };
 
 extern s32 (*data_021384f8[])();

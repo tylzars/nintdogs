@@ -303,7 +303,7 @@ void func_02081380(struct Unk0215a070 *a0) {
     } while (v6);
 }
 
-void func_02081310(struct Unk0215a070 *a0, u8 *a1) {
+void func_02081310(struct Unk0215a070 *a0, MtxFx43 *a1) {
     struct Unk02081174 *v1;
 
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 8;

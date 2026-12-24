@@ -31,7 +31,7 @@
 void *func_020ed0ac(s32 a0) {
     void *v1;
 
-    v1 = (u8 *) L"mmmmmmmmmm";
+    v1 = L"mmmmmmmmmm";
     switch (a0) {
         default:
         case 0x30001:
@@ -41,55 +41,55 @@ void *func_020ed0ac(s32 a0) {
         case 0x30014:
             break;
         case 0x30000:
-            v1 = (u8 *) L"mmmmmmmmmm";
+            v1 = L"mmmmmmmmmm";
             break;
         case 0x30002:
-            v1 = (u8 *) L"mmmmmmm";
+            v1 = L"mmmmmmm";
             break;
         case 0x30003:
-            v1 = (u8 *) L"mmmmmm";
+            v1 = L"mmmmmm";
             break;
         case 0x30004:
-            v1 = (u8 *) L"mmmmmmmmmmmmmmm";
+            v1 = L"mmmmmmmmmmmmmmm";
             break;
         case 0x30005:
-            v1 = (u8 *) L"mmmm";
+            v1 = L"mmmm";
             break;
         case 0x30006:
-            v1 = (u8 *) L"mmmmmmmmmm";
+            v1 = L"mmmmmmmmmm";
             break;
         case 0x30008:
-            v1 = (u8 *) L"444";
+            v1 = L"444";
             break;
         case 0x30009:
-            v1 = (u8 *) L"44";
+            v1 = L"44";
             break;
         case 0x3000b:
-            v1 = (u8 *) L"44";
+            v1 = L"44";
             break;
         case 0x3000d:
-            v1 = (u8 *) L"mmmmmmmmmm";
+            v1 = L"mmmmmmmmmm";
             break;
         case 0x3000e:
-            v1 = (u8 *) L"mmmmmmmm";
+            v1 = L"mmmmmmmm";
             break;
         case 0x3000f:
-            v1 = (u8 *) L"mmmmmmmmm";
+            v1 = L"mmmmmmmmm";
             break;
         case 0x30010:
-            v1 = (u8 *) L"44:44";
+            v1 = L"44:44";
             break;
         case 0x30011:
-            v1 = (u8 *) L"mm";
+            v1 = L"mm";
             break;
         case 0x30012:
-            v1 = (u8 *) L"444444444";
+            v1 = L"444444444";
             break;
         case 0x30013:
-            v1 = (u8 *) L"44";
+            v1 = L"44";
             break;
         case 0x30015:
-            v1 = (u8 *) L"mmmmmm";
+            v1 = L"mmmmmm";
             break;
     }
     return v1;

@@ -269,7 +269,7 @@ void func_ov015_0215a144(void) {
     func_020ca618(data_ov015_0215ab8c->mUnk_00);
     v8 = func_020ca604(data_ov015_0215ab88);
     G3i_LookAt_(&v8->mUnk_30, &v8->mUnk_54, &v8->mUnk_3c, 1, &b5);
-    func_02111f1c((u8 *) &b5);
+    func_02111f1c(&b5);
     v1 = func_020ca604(data_ov015_0215ab88);
     {
         Vec3 b1 = {0, 0x1000, 0};

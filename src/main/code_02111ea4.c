@@ -348,7 +348,7 @@ void func_02111f58(void) {
     func_02081380(v1->mUnk_00);
 }
 
-void func_02111f1c(u8 *a0) {
+void func_02111f1c(MtxFx43 *a0) {
     struct Unk02111fc4 *v1;
 
     v1 = data_0215a070;

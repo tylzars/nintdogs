@@ -157,10 +157,10 @@ void func_021036b8(struct Unk02102c34X *a0) {
     a0->mUnk_00 = 0;
 }
 
-void func_02103688(s32 a0, u8 *a1, s32 a2, s32 a3) {
+void func_02103688(s32 a0, void *a1, s32 a2, s32 a3) {
     NNS_GfdRegisterNewVramTransferTask(data_02145a40[a0], a2, a1, a3);
 }
 
-void func_02103658(s32 a0, u8 *a1, s32 a2, s32 a3) {
+void func_02103658(s32 a0, void *a1, s32 a2, s32 a3) {
     NNS_GfdRegisterNewVramTransferTask(data_02145a50[a0], a2, a1, a3);
 }

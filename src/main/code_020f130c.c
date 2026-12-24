@@ -61,7 +61,7 @@
 #include "main/code_02108470.h"
 #include "registers.h"
 
-void func_020f1758(s32 a0, struct Unk02085ce8 *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
+void func_020f1758(s32 a0, struct Unk02085ce8 *a1, s32 a2, s32 a3, s32 a4, s32 a5, u16 *a6) {
     struct Unk02085ce8B *v1;
     struct Unk020f240cX b32;
     struct Unk020f240cX b34;
@@ -76,10 +76,10 @@ void func_020f1758(s32 a0, struct Unk02085ce8 *a1, s32 a2, s32 a3, s32 a4, s32 a
     b34.mUnk_00_c = v1->mUnk_02_c;
     b34.mUnk_00_e = v1->mUnk_02_e;
     func_020f2254(a0, func_020f21e4(a0, a2), v1->mUnk_06_8);
-    func_020f2a18(a0, v2, a2, b32, b34, v1->mUnk_04, v1->mUnk_05, (u16 *) a6, v1->mUnk_06, -1, -1, 0);
+    func_020f2a18(a0, v2, a2, b32, b34, v1->mUnk_04, v1->mUnk_05, a6, v1->mUnk_06, -1, -1, 0);
 }
 
-void func_020f15d0(s32 a0, struct Unk02085ce8 *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
+void func_020f15d0(s32 a0, struct Unk02085ce8 *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, u16 *a7) {
     struct Unk02085ce8B *v1;
     struct Unk020f240cX b32;
     struct Unk020f240cX b34;
@@ -94,7 +94,7 @@ void func_020f15d0(s32 a0, struct Unk02085ce8 *a1, s32 a2, s32 a3, s32 a4, s32 a
     b34.mUnk_00_c = v1->mUnk_02_c;
     b34.mUnk_00_e = v1->mUnk_02_e;
     func_020f2254(a0, func_020f21e4(a0, a2), v1->mUnk_06_8);
-    func_020f2a18(a0, v2, a2, b32, b34, v1->mUnk_04, v1->mUnk_05, (u16 *) a7, v1->mUnk_06, -1, a4, 0);
+    func_020f2a18(a0, v2, a2, b32, b34, v1->mUnk_04, v1->mUnk_05, a7, v1->mUnk_06, -1, a4, 0);
 }
 
 void func_020f130c(s32 a0, struct Unk02085ce8 *a1, s32 a2, s32 a3, void *a4) {
@@ -112,7 +112,7 @@ void func_020f130c(s32 a0, struct Unk02085ce8 *a1, s32 a2, s32 a3, void *a4) {
 
     v1 = &(&data_02159eb8->mUnk_04)[a2];
     v2 = &v1->mUnk_18;
-    v3 = (u8 *) v2 + 0xc;
+    v3 = &v2->mUnk_0c;
     v4 = func_02085ce8(a1, a3);
     v5 = v4->mUnk_04;
     v6 = v4->mUnk_05;
@@ -141,5 +141,5 @@ void func_020f130c(s32 a0, struct Unk02085ce8 *a1, s32 a2, s32 a3, void *a4) {
             break;
     }
     func_020cacf0(b32, v9, v3, b28, b30, v5, v6, a4, v7, func_020f1300);
-    *(s32 *) ((u8 *) v2 + 0x20) = 1;
+    v2->mUnk_20 = 1;
 }

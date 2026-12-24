@@ -78,10 +78,10 @@ static inline s32 func_020f2e84_inline(struct Unk02085e88 *a0, u16 a1) {
 }
 
 static inline void func_020f2808_inline(void *a0, s32 a1) {
-    u16 b0;
+    volatile u16 b0;
 
     b0 = 0;
-    MIi_CpuClear16(*(u16 *) &b0, a0, a1);
+    MIi_CpuClear16(b0, a0, a1);
 }
 
 void func_020f2e84(struct Unk02085e88 *a0, struct Unk02086374 *a1, struct Unk020f240cX a2, struct Unk020f240cX a3,
@@ -304,7 +304,7 @@ void func_020f2664(s32 a0, s32 a1) {
     u16 v2;
     u8 *v4;
     s32 v5;
-    u16 b0;
+    volatile u16 b0;
 
     v1 = a1 & 0xf;
     v2 = 0;
@@ -313,8 +313,8 @@ void func_020f2664(s32 a0, s32 a1) {
         for (v5 = 0; v5 < 8; v5++) {
             v2 |= v1 << v5 * 4;
         }
-        *(u16 *) &b0 = v2;
-        MIi_CpuClear16(*(u16 *) &b0, v4, v3->mUnk_14);
+        b0 = v2;
+        MIi_CpuClear16(b0, v4, v3->mUnk_14);
     }
     (&data_02159eb8->mUnk_04)[a0].mUnk_18.mUnk_194 = 1;
 }

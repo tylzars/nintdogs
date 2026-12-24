@@ -198,7 +198,7 @@ void func_020fde04(struct Unk020fd7f4 *a0) {
     s32 v1;
     u16 *v2;
     u16 v3;
-    u16 b24;
+    volatile u16 b24;
 
     v1 = a0->mUnk_1c5c.mUnk_04;
     switch (v1) {
@@ -229,8 +229,8 @@ void func_020fde04(struct Unk020fd7f4 *a0) {
     }
     v2 = a0->mUnk_64;
     v3 = a0->mUnk_87c * a0->mUnk_87e;
-    *(u16 *) &b24 = 0x1ff;
-    MIi_CpuClear16(*(u16 *) &b24, v2, 0x800);
+    b24 = 0x1ff;
+    MIi_CpuClear16(b24, v2, 0x800);
     func_020f2774();
     a0->mUnk_10 = func_020f1f90(0, 1, v2, a0->mUnk_878, a0->mUnk_87a, a0->mUnk_87c, a0->mUnk_87e, 0x232, 2, 0x32);
     a0->mUnk_14 = func_020f1f90(0, 1, v2, 6, 9, 0x18, 0xa, (u16) (v3 + 0x232), 2, (u16) (v3 + 0x32));

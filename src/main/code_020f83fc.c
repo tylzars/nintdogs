@@ -337,19 +337,19 @@ void func_020f8850(void) {
 }
 
 void func_020f87f4(void) {
-    struct Unk020f87f4Y *v1;
+    struct Unk0215a028 *v1;
     struct Unk020f87f4X *v4;
-    struct Unk020f87f4Y *v2;
-    struct Unk020f87f4Z *v3;
+    struct Unk0215a028 *v2;
+    struct Unk020f48ecZ *v3;
 
-    v1 = (struct Unk020f87f4Y *) data_02159eb4;
+    v1 = data_02159eb4;
     if (v1->mUnk_b8 != 0xd) {
         return;
     }
-    v4 = &v1->mUnk_1d48;
+    v4 = (struct Unk020f87f4X *) &v1->mUnk_1000.mUnk_d48;
     v4->mUnk_00 = 1;
     v4->mUnk_04 = -1;
-    v2 = (struct Unk020f87f4Y *) data_02159eb4;
+    v2 = data_02159eb4;
     v3 = &v2->mUnk_5028;
     if (v2->mUnk_5028.mUnk_00 != 0) {
         v3->mUnk_04 = 1;

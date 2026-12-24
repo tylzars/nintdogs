@@ -232,7 +232,7 @@ void func_0211a4d0(struct Unk0211a4d0V *a0, s32 a1, s32 a2) {
     s32 v3;
     struct Unk0211a4d0 *v4;
     struct Unk0211a4d0B *v5;
-    struct Unk0211a4d0Z *v6;
+    struct Unk020ca604 *v6;
     s32 v7;
     struct Unk0215a07c *v8;
     struct Unk0215a07c *v9;
@@ -308,9 +308,9 @@ void func_0211a4d0(struct Unk0211a4d0V *a0, s32 a1, s32 a2) {
             v5->mUnk_00.mUnk_20 = b24.mUnk_00.mUnk_08;
             v6 = func_020ca604(data_0215a07c->mUnk_20);
             v7 = data_0215a07c->mUnk_0c;
-            v6->mUnk_30 = 0;
-            v6->mUnk_34 = 0;
-            v6->mUnk_38 = v7;
+            v6->mUnk_30.x = 0;
+            v6->mUnk_30.y = 0;
+            v6->mUnk_30.z = v7;
             v8 = data_0215a07c;
             v8->mUnk_00->mUnk_34 = v8->mUnk_08;
             func_020ca750(data_0215a07c->mUnk_00, 0x39ce);

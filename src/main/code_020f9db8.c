@@ -492,8 +492,8 @@ void func_020f9f54(struct Unk020f4f70 *a0) {
     struct Unk020f9f54 *v2;
     s32 v13;
     s32 v14;
-    u8 b4[2];
-    u8 b6[2];
+    volatile u16 b4;
+    volatile u16 b6;
 
     v1 = data_02159eb4;
     v2 = &a0->mUnk_1c48;
@@ -512,10 +512,10 @@ void func_020f9f54(struct Unk020f4f70 *a0) {
     a0->mUnk_24c = 0;
     a0->mUnk_250 = 0;
     a0->mUnk_23c = 0;
-    *(u16 *) b4 = 0;
-    MIi_CpuClear16(*(u16 *) b4, &a0->mUnk_254, 0x14);
-    *(u16 *) b6 = 0;
-    MIi_CpuClear16(*(u16 *) b6, &a0->mUnk_268, 8);
+    b4 = 0;
+    MIi_CpuClear16(b4, &a0->mUnk_254, 0x14);
+    b6 = 0;
+    MIi_CpuClear16(b6, &a0->mUnk_268, 8);
     v3 = 0;
     if (v2->mUnk_0c != v2->mUnk_08) {
         v3 = 1;
