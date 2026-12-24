@@ -19,6 +19,20 @@ static inline BOOL func_0202b090_inline2(struct Unk0202b090 *a0) {
     return a >= 1 && a <= 3;
 }
 
+static inline void func_0202b090_inline3(struct Unk0202b090 *a0, s32 a1, s32 a2, s32 a3) {
+    switch (func_0202b090_inline(func_0202b090_inline2(a0) + 2)) {
+        case 0:
+            a0->mUnk_ea = a1;
+            break;
+        case 1:
+            a0->mUnk_ea = a2;
+            break;
+        case 2:
+            a0->mUnk_ea = a3;
+            break;
+    }
+}
+
 void func_0202b090(struct Unk0202b090 *a0) {
     struct Unk0202b090Z b0;
 
@@ -31,17 +45,7 @@ void func_0202b090(struct Unk0202b090 *a0) {
     switch (func_02009c1c((struct Unk0206ab00 *) &b0, &a0->mUnk_1a4, &a0->mUnk_18c)) {
         case 0:
             if (func_0202b090_inline(3) == 0) {
-                switch (func_0202b090_inline(func_0202b090_inline2(a0) + 2)) {
-                    case 0:
-                        a0->mUnk_ea = 0x266;
-                        break;
-                    case 1:
-                        a0->mUnk_ea = 0x268;
-                        break;
-                    case 2:
-                        a0->mUnk_ea = 0x26a;
-                        break;
-                }
+                func_0202b090_inline3(a0, 0x266, 0x268, 0x26a);
             } else {
                 a0->mUnk_ea = 0x264;
             }
@@ -49,17 +53,7 @@ void func_0202b090(struct Unk0202b090 *a0) {
             break;
         case 1:
             if (func_0202b090_inline(3) == 0) {
-                switch (func_0202b090_inline(func_0202b090_inline2(a0) + 2)) {
-                    case 0:
-                        a0->mUnk_ea = 0x267;
-                        break;
-                    case 1:
-                        a0->mUnk_ea = 0x269;
-                        break;
-                    case 2:
-                        a0->mUnk_ea = 0x26b;
-                        break;
-                }
+                func_0202b090_inline3(a0, 0x267, 0x269, 0x26b);
             } else {
                 a0->mUnk_ea = 0x264;
             }
@@ -67,17 +61,7 @@ void func_0202b090(struct Unk0202b090 *a0) {
             break;
         case 2:
             if (func_0202b090_inline(3) == 0) {
-                switch (func_0202b090_inline(func_0202b090_inline2(a0) + 2)) {
-                    case 0:
-                        a0->mUnk_ea = 0x266;
-                        break;
-                    case 1:
-                        a0->mUnk_ea = 0x268;
-                        break;
-                    case 2:
-                        a0->mUnk_ea = 0x26a;
-                        break;
-                }
+                func_0202b090_inline3(a0, 0x266, 0x268, 0x26a);
             } else {
                 a0->mUnk_ea = 0x265;
             }
@@ -85,17 +69,7 @@ void func_0202b090(struct Unk0202b090 *a0) {
             break;
         case 3:
             if (func_0202b090_inline(3) == 0) {
-                switch (func_0202b090_inline(func_0202b090_inline2(a0) + 2)) {
-                    case 0:
-                        a0->mUnk_ea = 0x267;
-                        break;
-                    case 1:
-                        a0->mUnk_ea = 0x269;
-                        break;
-                    case 2:
-                        a0->mUnk_ea = 0x26b;
-                        break;
-                }
+                func_0202b090_inline3(a0, 0x267, 0x269, 0x26b);
             } else {
                 a0->mUnk_ea = 0x265;
             }
@@ -107,17 +81,7 @@ void func_0202b090(struct Unk0202b090 *a0) {
                     a0->mUnk_ea = 0x264;
                     break;
                 default:
-                    switch (func_0202b090_inline(func_0202b090_inline2(a0) + 2)) {
-                        case 0:
-                            a0->mUnk_ea = 0x266;
-                            break;
-                        case 1:
-                            a0->mUnk_ea = 0x268;
-                            break;
-                        case 2:
-                            a0->mUnk_ea = 0x26a;
-                            break;
-                    }
+                    func_0202b090_inline3(a0, 0x266, 0x268, 0x26a);
                     break;
             }
             a0->mUnk_fa = 0;
@@ -128,17 +92,7 @@ void func_0202b090(struct Unk0202b090 *a0) {
                     a0->mUnk_ea = 0x265;
                     break;
                 default:
-                    switch (func_0202b090_inline(func_0202b090_inline2(a0) + 2)) {
-                        case 0:
-                            a0->mUnk_ea = 0x266;
-                            break;
-                        case 1:
-                            a0->mUnk_ea = 0x268;
-                            break;
-                        case 2:
-                            a0->mUnk_ea = 0x26a;
-                            break;
-                    }
+                    func_0202b090_inline3(a0, 0x266, 0x268, 0x26a);
                     break;
             }
             a0->mUnk_fa = 0;
@@ -149,17 +103,7 @@ void func_0202b090(struct Unk0202b090 *a0) {
                     a0->mUnk_ea = 0x264;
                     break;
                 default:
-                    switch (func_0202b090_inline(func_0202b090_inline2(a0) + 2)) {
-                        case 0:
-                            a0->mUnk_ea = 0x267;
-                            break;
-                        case 1:
-                            a0->mUnk_ea = 0x269;
-                            break;
-                        case 2:
-                            a0->mUnk_ea = 0x26b;
-                            break;
-                    }
+                    func_0202b090_inline3(a0, 0x267, 0x269, 0x26b);
                     break;
             }
             a0->mUnk_fa = 0;
@@ -170,17 +114,7 @@ void func_0202b090(struct Unk0202b090 *a0) {
                     a0->mUnk_ea = 0x265;
                     break;
                 default:
-                    switch (func_0202b090_inline(func_0202b090_inline2(a0) + 2)) {
-                        case 0:
-                            a0->mUnk_ea = 0x267;
-                            break;
-                        case 1:
-                            a0->mUnk_ea = 0x269;
-                            break;
-                        case 2:
-                            a0->mUnk_ea = 0x26b;
-                            break;
-                    }
+                    func_0202b090_inline3(a0, 0x267, 0x269, 0x26b);
                     break;
             }
             a0->mUnk_fa = 0;

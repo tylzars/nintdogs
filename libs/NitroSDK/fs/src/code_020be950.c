@@ -11,9 +11,26 @@
 
 const struct Unk0212c5b8 data_0212c5b8[4] = {{{0, 1, 1, 1}}, {{1, 0, 1, 1}}, {{1, 1, 0, 1}}, {{1, 1, 1, 0}}};
 
-void func_020bf3e0(s32 a0) {
-    u8 b0[4];
+static inline void func_020bf3e0_inline(void) {
+    func_020bf8c0();
+    switch (func_020c080c()) {
+        case 3:
+        case 4:
+        case 5:
+        case 6:
+        case 7:
+        case 8:
+        case 9:
+        case 0xa:
+        case 0xb:
+            data_02155660->mUnk_20 = 4;
+            data_02155660->mUnk_24 = 1;
+            func_020bd9bc_inline2();
+            break;
+    }
+}
 
+static inline void func_020bf3e0_inline2(void) {
     if (data_02155660->mUnk_2c != 0) {
         data_02155660->mUnk_2c = 0;
         data_02155660->mUnk_28 = 0;
@@ -24,43 +41,19 @@ void func_020bf3e0(s32 a0) {
         case 1:
             break;
         case 4:
-            func_020bf8c0();
-            switch (func_020c080c()) {
-                case 3:
-                case 4:
-                case 5:
-                case 6:
-                case 7:
-                case 8:
-                case 9:
-                case 0xa:
-                case 0xb:
-                    data_02155660->mUnk_20 = 4;
-                    data_02155660->mUnk_24 = 1;
-                    func_020bd9bc_inline2();
-                    break;
-            }
+            func_020bf3e0_inline();
             break;
         case 2:
         case 3:
-            func_020bf8c0();
-            switch (func_020c080c()) {
-                case 3:
-                case 4:
-                case 5:
-                case 6:
-                case 7:
-                case 8:
-                case 9:
-                case 0xa:
-                case 0xb:
-                    data_02155660->mUnk_20 = 4;
-                    data_02155660->mUnk_24 = 1;
-                    func_020bd9bc_inline2();
-                    break;
-            }
+            func_020bf3e0_inline();
             break;
     }
+}
+
+void func_020bf3e0(s32 a0) {
+    u8 b0[4];
+
+    func_020bf3e0_inline2();
     if (data_02155660->mUnk_20 != 1) {
         return;
     }
@@ -160,53 +153,7 @@ s32 func_020bf090(void) {
 }
 
 void func_020bef34(void) {
-    if (data_02155660->mUnk_2c != 0) {
-        data_02155660->mUnk_2c = 0;
-        data_02155660->mUnk_28 = 0;
-        data_02155660->mUnk_2a = 0;
-    }
-    switch (data_02155660->mUnk_20) {
-        case 0:
-        case 1:
-            break;
-        case 4:
-            func_020bf8c0();
-            switch (func_020c080c()) {
-                case 3:
-                case 4:
-                case 5:
-                case 6:
-                case 7:
-                case 8:
-                case 9:
-                case 0xa:
-                case 0xb:
-                    data_02155660->mUnk_20 = 4;
-                    data_02155660->mUnk_24 = 1;
-                    func_020bd9bc_inline2();
-                    break;
-            }
-            break;
-        case 2:
-        case 3:
-            func_020bf8c0();
-            switch (func_020c080c()) {
-                case 3:
-                case 4:
-                case 5:
-                case 6:
-                case 7:
-                case 8:
-                case 9:
-                case 0xa:
-                case 0xb:
-                    data_02155660->mUnk_20 = 4;
-                    data_02155660->mUnk_24 = 1;
-                    func_020bd9bc_inline2();
-                    break;
-            }
-            break;
-    }
+    func_020bf3e0_inline2();
 }
 
 s32 func_020bef20(void) {
@@ -240,10 +187,7 @@ s32 func_020bee78(void) {
     return data_02155660->mUnk_54;
 }
 
-void func_020bedd8(void *a0, u16 a1) {
-    if (a1 > func_020c0834()->mUnk_34) {
-        return;
-    }
+static inline void func_020bedd8_inline(void *a0, u16 a1) {
     if (data_02155660->mUnk_34 == 0) {
         return;
     }
@@ -253,17 +197,18 @@ void func_020bedd8(void *a0, u16 a1) {
     }
 }
 
+void func_020bedd8(void *a0, u16 a1) {
+    if (a1 > func_020c0834()->mUnk_34) {
+        return;
+    }
+    func_020bedd8_inline(a0, a1);
+}
+
 void func_020bed38(void *a0, u16 a1) {
     if (a1 > func_020c081c()->mUnk_4e) {
         return;
     }
-    if (data_02155660->mUnk_34 == 0) {
-        return;
-    }
-    data_02155660->mUnk_34 = 0;
-    if (SetMPDataToPortEx((WirelessMessageCallback) func_020bd8b8, 0, a0, a1, 0xffff, 5, 2) != 2) {
-        data_02155660->mUnk_34 = 1;
-    }
+    func_020bedd8_inline(a0, a1);
 }
 
 void func_020bed24(void (*a0)()) {

@@ -9,37 +9,73 @@
 #include "code_0203de80.h"
 #include "code_02043bbc.h"
 
+static inline u16 func_020517c0_inline(void) {
+    struct Unk0214da84 *v1;
+    s32 v2;
+
+    v1 = data_0214da84;
+    v2 = v1->mUnk_00 * 0x10dcd + 1;
+    v1->mUnk_00 = v2;
+    return (u32) (v2 << 0x10) >> 0x1f;
+}
+
+static inline u16 func_020517c0_inline2(void) {
+    struct Unk0214da84 *v1;
+    s32 v2;
+
+    v1 = data_0214da84;
+    v2 = v1->mUnk_00 * 0x10dcd + 1;
+    v1->mUnk_00 = v2;
+    return (u32) ((u16) v2 * 3) >> 0x10;
+}
+
+static inline s32 func_020517c0_inline3(struct Unk0200cf88 *a0) {
+    struct Unk02027f7c *v1;
+
+    v1 = func_02036258(a0);
+    if ((func_0204469c() & 0x20) == 0) {
+        return func_0202fa5c(a0);
+    }
+    if (!v1) {
+        return 0;
+    }
+    switch (func_020517c0_inline()) {
+        case 0:
+            func_0203e5e8(a0, 0x2cd);
+            return 1;
+        case 1:
+            func_0203e5e8(a0, 0x2ce);
+            return 1;
+    }
+    return 0;
+}
+
+static inline s32 func_020517c0_inline4(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1, s32 a2, s32 a3) {
+    if ((func_0204469c() & 0x80) == 0) {
+        return func_0202fa5c(a0);
+    }
+    if ((u32) ((s8) (a0->mUnk_8b - 4) & 0xff) <= 1 || (u32) ((s8) (a1->mUnk_8b - 4) & 0xff) <= 1) {
+        return 0;
+    }
+    func_02035fcc(a0, (s16) (s32) a1->mUnk_88);
+    func_0203e5e8(a0, a2);
+    func_02035fcc(a1, (s16) (s32) a0->mUnk_88);
+    func_0202706c(a1, a3);
+    return 1;
+}
+
+static inline s32 func_020517c0_inline5(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1, s32 a2) {
+    func_02035fcc(a1, (s16) (s32) a0->mUnk_88);
+    func_0202706c(a1, a2);
+    return 1;
+}
+
 s32 func_020517c0(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1) {
     s32 v1;
     s32 v2;
-    struct Unk02027f7c *v3;
-    struct Unk0214da84 *v4;
-    s32 v5;
-    u16 v6;
     s32 v7;
-    struct Unk0214da84 *v8;
-    s32 v9;
-    u16 v10;
     struct Unk02027f7c *v11;
-    struct Unk02027f7c *v12;
-    struct Unk0214da84 *v13;
-    s32 v14;
-    u16 v15;
-    struct Unk0214da84 *v16;
-    s32 v17;
-    u16 v18;
     s32 v19;
-    struct Unk02027f7c *v20;
-    struct Unk0214da84 *v21;
-    s32 v22;
-    u16 v23;
-    struct Unk0214da84 *v24;
-    s32 v25;
-    u16 v26;
-    struct Unk02027f7c *v27;
-    struct Unk0214da84 *v28;
-    s32 v29;
-    u16 v30;
 
     v1 = a1->mUnk_ea;
     switch (v1) {
@@ -47,44 +83,19 @@ s32 func_020517c0(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1) {
             v2 = func_02027700(a0, a1);
             switch (v2) {
                 case 1:
-                    v3 = func_02036258(a0);
-                    if ((func_0204469c() & 0x20) == 0) {
-                        return func_0202fa5c(a0);
-                    }
-                    if (!v3) {
-                        return 0;
-                    }
-                    v4 = data_0214da84;
-                    v5 = v4->mUnk_00 * 0x10dcd + 1;
-                    v4->mUnk_00 = v5;
-                    v6 = (u32) (v5 << 0x10) >> 0x1f;
-                    switch (v6) {
-                        case 0:
-                            func_0203e5e8(a0, 0x2cd);
-                            return 1;
-                        case 1:
-                            func_0203e5e8(a0, 0x2ce);
-                            return 1;
-                    }
-                    return 0;
+                    return func_020517c0_inline3(a0);
                 case 0:
                     func_02035fd8(a0);
                     return func_0202fa5c(a0);
                 case -1:
-                    func_02035fcc(a1, (s16) (s32) a0->mUnk_88);
-                    func_0202706c(a1, 0x11);
-                    return 1;
+                    return func_020517c0_inline5(a0, a1, 0x11);
             }
             break;
         case 0x293:
             v7 = func_02027700(a0, a1);
             switch (v7) {
                 case 1:
-                    v8 = data_0214da84;
-                    v9 = v8->mUnk_00 * 0x10dcd + 1;
-                    v8->mUnk_00 = v9;
-                    v10 = (u32) ((u16) v9 * 3) >> 0x10;
-                    switch (v10) {
+                    switch (func_020517c0_inline2()) {
                         case 0:
                             v11 = func_02036258(a0);
                             if ((func_0204469c() & 0x10) == 0) {
@@ -97,69 +108,20 @@ s32 func_020517c0(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1) {
                             func_0203e5e8(a0, 0x295);
                             return 1;
                         case 1:
-                            v12 = func_02036258(a0);
-                            if ((func_0204469c() & 0x20) == 0) {
-                                return func_0202fa5c(a0);
-                            }
-                            if (!v12) {
-                                return 0;
-                            }
-                            v13 = data_0214da84;
-                            v14 = v13->mUnk_00 * 0x10dcd + 1;
-                            v13->mUnk_00 = v14;
-                            v15 = (u32) (v14 << 0x10) >> 0x1f;
-                            switch (v15) {
-                                case 0:
-                                    func_0203e5e8(a0, 0x2cd);
-                                    return 1;
-                                case 1:
-                                    func_0203e5e8(a0, 0x2ce);
-                                    return 1;
-                            }
-                            return 0;
+                            return func_020517c0_inline3(a0);
                         case 2:
-                            if ((func_0204469c() & 0x80) == 0) {
-                                return func_0202fa5c(a0);
-                            }
-                            if ((u32) ((s8) (a0->mUnk_8b - 4) & 0xff) <= 1 ||
-                                (u32) ((s8) (a1->mUnk_8b - 4) & 0xff) <= 1) {
-                                return 0;
-                            }
-                            func_02035fcc(a0, (s16) (s32) a1->mUnk_88);
-                            func_0203e5e8(a0, 0x26e);
-                            func_02035fcc(a1, (s16) (s32) a0->mUnk_88);
-                            func_0202706c(a1, 0x17);
-                            return 1;
+                            return func_020517c0_inline4(a0, a1, 0x26e, 0x17);
                     }
                     break;
                 case -1:
                 case 0:
-                    v16 = data_0214da84;
-                    v17 = v16->mUnk_00 * 0x10dcd + 1;
-                    v16->mUnk_00 = v17;
-                    v18 = (u32) ((u16) v17 * 3) >> 0x10;
-                    switch (v18) {
+                    switch (func_020517c0_inline2()) {
                         case 0:
-                            func_02035fcc(a1, (s16) (s32) a0->mUnk_88);
-                            func_0202706c(a1, 0xf);
-                            return 1;
+                            return func_020517c0_inline5(a0, a1, 0xf);
                         case 1:
-                            func_02035fcc(a1, (s16) (s32) a0->mUnk_88);
-                            func_0202706c(a1, 0x11);
-                            return 1;
+                            return func_020517c0_inline5(a0, a1, 0x11);
                         case 2:
-                            if ((func_0204469c() & 0x80) == 0) {
-                                return func_0202fa5c(a0);
-                            }
-                            if ((u32) ((s8) (a0->mUnk_8b - 4) & 0xff) <= 1 ||
-                                (u32) ((s8) (a1->mUnk_8b - 4) & 0xff) <= 1) {
-                                return 0;
-                            }
-                            func_02035fcc(a0, (s16) (s32) a1->mUnk_88);
-                            func_0203e5e8(a0, 0x272);
-                            func_02035fcc(a1, (s16) (s32) a0->mUnk_88);
-                            func_0202706c(a1, 0x15);
-                            return 1;
+                            return func_020517c0_inline4(a0, a1, 0x272, 0x15);
                     }
             }
             break;
@@ -167,62 +129,16 @@ s32 func_020517c0(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1) {
             v19 = func_02027700(a0, a1);
             switch (v19) {
                 case 1:
-                    v20 = func_02036258(a0);
-                    if ((func_0204469c() & 0x20) == 0) {
-                        return func_0202fa5c(a0);
-                    }
-                    if (!v20) {
-                        return 0;
-                    }
-                    v21 = data_0214da84;
-                    v22 = v21->mUnk_00 * 0x10dcd + 1;
-                    v21->mUnk_00 = v22;
-                    v23 = (u32) (v22 << 0x10) >> 0x1f;
-                    switch (v23) {
-                        case 0:
-                            func_0203e5e8(a0, 0x2cd);
-                            return 1;
-                        case 1:
-                            func_0203e5e8(a0, 0x2ce);
-                            return 1;
-                    }
-                    return 0;
+                    return func_020517c0_inline3(a0);
                 case 0:
-                    v24 = data_0214da84;
-                    v25 = v24->mUnk_00 * 0x10dcd + 1;
-                    v24->mUnk_00 = v25;
-                    v26 = (u32) (v25 << 0x10) >> 0x1f;
-                    switch (v26) {
+                    switch (func_020517c0_inline()) {
                         case 0:
-                            v27 = func_02036258(a0);
-                            if ((func_0204469c() & 0x20) == 0) {
-                                return func_0202fa5c(a0);
-                            }
-                            if (!v27) {
-                                return 0;
-                            }
-                            v28 = data_0214da84;
-                            v29 = v28->mUnk_00 * 0x10dcd + 1;
-                            v28->mUnk_00 = v29;
-                            v30 = (u32) (v29 << 0x10) >> 0x1f;
-                            switch (v30) {
-                                case 0:
-                                    func_0203e5e8(a0, 0x2cd);
-                                    return 1;
-                                case 1:
-                                    func_0203e5e8(a0, 0x2ce);
-                                    return 1;
-                            }
-                            return 0;
+                            return func_020517c0_inline3(a0);
                         case 1:
-                            func_02035fcc(a1, (s16) (s32) a0->mUnk_88);
-                            func_0202706c(a1, 0x11);
-                            return 1;
+                            return func_020517c0_inline5(a0, a1, 0x11);
                     }
                 case -1:
-                    func_02035fcc(a1, (s16) (s32) a0->mUnk_88);
-                    func_0202706c(a1, 0x11);
-                    return 1;
+                    return func_020517c0_inline5(a0, a1, 0x11);
             }
             break;
     }
