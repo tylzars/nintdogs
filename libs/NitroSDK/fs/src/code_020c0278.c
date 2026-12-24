@@ -13,7 +13,7 @@
 #include "hash_digest_and_scan_match.h"
 #include "wireless_link_level_and_channels.h"
 
-s32 func_020c0e70(s32 a0) {
+s32 func_020c0e70(u8 a0) {
     s32 v1;
     s32 v2;
 

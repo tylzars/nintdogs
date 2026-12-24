@@ -54,6 +54,36 @@ s32 func_020c1a70(void) {
     return func_020bf090();
 }
 
+s32 func_020c19f4(void) {
+    s32 v1;
+    s32 v2;
+
+    CancelRequestForAids(0xffff);
+    func_0206f6c4();
+    v1 = 0;
+    data_02156ec0->mUnk_04 = v1;
+    v2 = 0;
+    do {
+        data_02156ecc[v1] = v2;
+        v1++;
+    } while (v1 < 0x10);
+    data_02156ec0->mUnk_10c = v2;
+    data_02156ec0->mUnk_110 = v2;
+    data_02156ec0->mUnk_124 = v2;
+    data_02156ec0->mUnk_128 = v2;
+    func_020bef34();
+}
+
+struct Unk02156ec0 *func_020c19ac(void) {
+    if (data_02156ec0 == 0) {
+        return data_02156ec0;
+    }
+    if (data_02156ec0->mUnk_12c > 0) {
+        data_02156ec0->mUnk_12c--;
+    }
+    func_020bf254();
+}
+
 s32 func_020c1988(void) {
     return func_020bef20() != 0;
 }

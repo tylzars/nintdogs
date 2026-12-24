@@ -204,7 +204,8 @@ s32 func_020bf090(void) {
 }
 
 // non-matching: size: 12 bytes larger (0x168 vs 0x15c); 10 words differ (first +0x8)
-void func_020bef34(s32 a0, s32 a1, s32 a2) {
+void func_020bef34(void) {
+    s32 a2;
     s32 v1;
     void *v2;
     s32 v3;

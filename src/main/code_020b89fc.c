@@ -131,7 +131,7 @@ void func_020b89fc(struct Unk020b89fcY *a0, struct Unk020a561c *a1) {
             func_020c4be4(a0);
             break;
         case 3:
-            func_020bc1c8(a0);
+            func_020bc1c8((struct Unk020b89fc *) a0);
             break;
         case 4:
             func_020c20f8(a0);

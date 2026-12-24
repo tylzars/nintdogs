@@ -6,6 +6,7 @@
 #include "code_02009688.h"
 #include "code_0200cb28.h"
 #include "code_02026bfc.h"
+#include "code_02067c84.h"
 #include "code_02067ef8.h"
 #include "code_020681f8.h"
 #include "code_020a54c0.h"
@@ -311,6 +312,25 @@ void func_020bcdf0(struct Unk020bcfb0 *a0, s32 a1) {
     } while (v1 < *(s32 *) ((u8 *) a0));
 }
 
+static inline void func_020bccdc_inline(Vec3 *a0, s64 a1) {
+    a0->x = (s32) ((a0->x * a1 + 0x800) >> 12);
+    a0->y = (s32) ((a0->y * a1 + 0x800) >> 12);
+    a0->z = (s32) ((a0->z * a1 + 0x800) >> 12);
+}
+
+void func_020bccdc(struct Unk020bcfb0 *a0, s32 a1, s32 a2) {
+    s32 i;
+
+    for (i = 0; i < a0->mUnk_00; i++) {
+        if (a0->mUnk_0c[i] == 1) {
+            continue;
+        }
+        func_020bccdc_inline(&((Vec3 *) a0->mUnk_08)[i], a1);
+        ((Vec3 *) a0->mUnk_08)[i].y -= a2;
+        VEC_Add(&((Vec3 *) a0->mUnk_04)[i], &((Vec3 *) a0->mUnk_08)[i], &((Vec3 *) a0->mUnk_04)[i]);
+    }
+}
+
 // non-matching: size, frame: 52 bytes larger (0x15c vs 0x128); 55 words differ (first +0x4)
 s32 func_020bcbb4(struct Unk020bcfb0 *a0, s32 a1, s32 a2) {
     s32 v1;
@@ -502,4 +522,41 @@ s32 func_020bc938(struct Unk020bc938 *a0, s32 a1, s32 a2) {
         } while (v3 < v5);
     }
     return v1;
+}
+
+// non-matching: regs, order: mla for the second element pointer vs sub of r4-12; str r4 to [sp] at +0x30 vs str of 99;
+// sl vs r9 for mUnk_18
+void func_020bc788(struct Unk020bc580 *a0) {
+    s32 i;
+    s32 v1;
+    s32 v2;
+    s32 v3;
+    Vec3 *v4;
+    Vec3 *v5;
+    Vec3 d;
+
+    for (i = 1; i <= a0->mUnk_00 - 1; i++) {
+        if (a0->mUnk_0c[i] == 1) {
+            continue;
+        }
+        v1 = a0->mUnk_18;
+        v4 = &a0->mUnk_04[i];
+        v5 = &a0->mUnk_04[i - 1];
+        v2 = v1 * 99 / 100;
+        VEC_Subtract(v4, v5, &d);
+        v3 = VEC_Mag(&d);
+        if (v3 > v1) {
+            v3 = func_02067ca0(v1, v3);
+            d.x = (s32) (((s64) d.x * v3 + 0x800) >> 12);
+            d.y = (s32) (((s64) d.y * v3 + 0x800) >> 12);
+            d.z = (s32) (((s64) d.z * v3 + 0x800) >> 12);
+            VEC_Add(v5, &d, v4);
+        } else if (v3 < v2) {
+            v3 = func_02067ca0(v2, v3);
+            d.x = (s32) (((s64) d.x * v3 + 0x800) >> 12);
+            d.y = (s32) (((s64) d.y * v3 + 0x800) >> 12);
+            d.z = (s32) (((s64) d.z * v3 + 0x800) >> 12);
+            VEC_Add(v5, &d, v4);
+        }
+    }
 }

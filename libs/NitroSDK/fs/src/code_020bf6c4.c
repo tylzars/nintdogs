@@ -2,6 +2,7 @@
 #include "code_02063de0.h"
 #include "code_020641dc.h"
 #include "code_02064280.h"
+#include "code_02064584.h"
 #include "code_020647a0.h"
 #include "code_020649bc.h"
 #include "code_020649cc.h"
@@ -10,6 +11,7 @@
 #include "code_020bd3bc.h"
 #include "code_020bde30.h"
 #include "code_020c0278.h"
+#include "tick_counter_and_alarm_init.h"
 
 // non-matching: order: 12 words differ (first +0x2c)
 s32 func_020c01fc(s32 (*a0)(), void *a1) {
@@ -239,6 +241,18 @@ s32 func_020bfba4(u32 a0) {
     return a0;
 }
 
+s32 func_020bfb6c(void) {
+    return (u16) ((u16) (OS_GetTick() % 10) + 90);
+}
+
+s32 func_020bfb34(void) {
+    return (u16) ((u16) (OS_GetTick() % 10) + 150);
+}
+
+s32 func_020bfafc(void) {
+    return (u16) ((u16) (OS_GetTick() % 10) + 300);
+}
+
 // non-matching: size: 4 bytes larger (0x8c vs 0x88); 9 words differ (first +0x8)
 s32 func_020bfa74(void (*a0)(), s32 a1, u16 *a2) {
     s32 v1;
@@ -305,6 +319,12 @@ void *func_020bf910(u32 a0) {
         return data_02140328[a0 - 0x80];
     }
     return a0 == 0xff ? data_021402d4 : data_02140b34;
+}
+
+s32 func_020bf8e8(s32 a0, void *a1, s32 a2, s32 a3) {
+    u8 b0[0x7b8];
+
+    return func_02064584(b0);
 }
 
 s32 func_020bf8cc(void) {

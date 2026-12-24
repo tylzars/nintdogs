@@ -188,7 +188,7 @@ void func_020bd5e4(struct Unk020bd5e4 *a0);
 void func_020bd5f0();
 void func_020bd634(struct Unk020bd1d8 *a0, struct Unk0206ab00 *a1);
 void func_020bd648(struct Unk020bd648 *a0, s32 a1);
-s32 func_020bd6c4();
+u8 func_020bd6c4(u8 a0);
 void func_020bd758(struct Unk020bd758 *a0);
 void func_020bd8b8(s32 a0);
 void func_020bd8fc(struct Unk020bd8fc *a0);

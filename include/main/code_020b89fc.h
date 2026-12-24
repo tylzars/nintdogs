@@ -42,9 +42,9 @@ struct Unk020b89fcX {
 };
 
 struct Unk020bc2ecB {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ u16 mUnk_04;
+    /* 0 */ s16 mUnk_00;
+    /* 2 */ s16 mUnk_02;
+    /* 4 */ s16 mUnk_04;
 };
 
 struct Unk020bc2ec {

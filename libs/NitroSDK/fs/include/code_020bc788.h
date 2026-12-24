@@ -76,12 +76,12 @@ extern u8 data_021402c4[];
 extern u8 data_021402c8[];
 extern u8 data_021402cc[];
 
-s32 func_020bc788(struct Unk020bc580 *a0);
+void func_020bc788(struct Unk020bc580 *a0);
 s32 func_020bc938(struct Unk020bc938 *a0, s32 a1, s32 a2);
 s32 func_020bc9d4(s32 a0, s32 a1, s32 a2);
 s32 func_020bcaf0(struct Unk020bcaf0 *a0, s32 a1, s32 a2);
 s32 func_020bcbb4(struct Unk020bcfb0 *a0, s32 a1, s32 a2);
-s32 func_020bccdc(struct Unk020bcfb0 *a0, s32 a1, s32 a2);
+void func_020bccdc(struct Unk020bcfb0 *a0, s32 a1, s32 a2);
 void func_020bcdf0(struct Unk020bcfb0 *a0, s32 a1);
 void func_020bcf5c(struct Unk020bcfb0 *a0);
 void func_020bcfb0(struct Unk020bcfb0 *a0, s32 a1);

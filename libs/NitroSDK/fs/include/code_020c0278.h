@@ -110,4 +110,4 @@ void func_020c0db0(struct Unk020c0514 *a0);
 void func_020c0ddc(struct Unk020c056c *a0);
 s32 func_020c0e08(void);
 void func_020c0e24(void);
-s32 func_020c0e70(s32 a0);
+s32 func_020c0e70(u8 a0);

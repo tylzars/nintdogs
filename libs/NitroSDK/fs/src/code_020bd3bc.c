@@ -8,6 +8,7 @@
 #include "code_02038ce8.h"
 #include "code_02041bfc.h"
 #include "code_02063de0.h"
+#include "code_02064584.h"
 #include "code_020645f0.h"
 #include "code_02067d44.h"
 #include "code_020a54c0.h"
@@ -328,6 +329,24 @@ void func_020bd758(struct Unk020bd758 *a0) {
             }
             break;
     }
+}
+
+u8 func_020bd6c4(u8 a0) {
+    u8 b0[0x7b8];
+
+    if (data_02155660 == 0) {
+        return a0;
+    }
+    if (func_02064584(b0) == 0) {
+        a0 += 2;
+    } else {
+        a0 += 1;
+    }
+    a0 += 6;
+    if (data_02155660->mUnk_40 == 1 && data_02155660->mUnk_20 == 2) {
+        a0 += 1;
+    }
+    return a0 + 1;
 }
 
 void func_020bd648(struct Unk020bd648 *a0, s32 a1) {
