@@ -1,5 +1,6 @@
 #include "main/code_021049f0.h"
 #include "code_0200347c.h"
+#include "code_02006724.h"
 #include "code_02005a68.h"
 #include "code_0201ca60.h"
 #include "code_0206b374.h"
@@ -9,6 +10,7 @@
 #include "main/code_020e67e4.h"
 #include "main/code_020ec1ec.h"
 #include "main/code_020ed8a0.h"
+#include "main/code_020f48ec.h"
 #include "main/code_020f8f04.h"
 #include "main/code_020faa90.h"
 #include "main/code_020fbab8.h"
@@ -268,6 +270,65 @@ void func_02105160(struct Unk02105160 *a0) {
 }
 
 void func_0210515c(void) {}
+
+static inline s32 func_02104f2c_inline(float a0) {
+    return (s32) (a0 > 0 ? a0 * 4096.0f + 0.5f : a0 * 4096.0f - 0.5f);
+}
+
+void func_02104f2c(struct Unk02105214 *a0) {
+    s32 v1;
+    s32 v2;
+
+    v1 = func_021027bc(0, data_0214d624.mUnk_00, data_0214d624.mUnk_01);
+    v2 = (data_0214d624.mUnk_02 & 2) != 0;
+    a0->mUnk_00 = 0;
+    if (v2) {
+        switch (v1) {
+            case 0:
+                a0->mUnk_04 = 2;
+                a0->mUnk_00 = 2;
+                func_02102df4(0, 0, 2, 2);
+                func_02102d24(0, 0, 0);
+                a0->mUnk_0c = 10;
+                func_020f4b2c();
+                break;
+            case 1:
+                a0->mUnk_04 = 1;
+                a0->mUnk_00 = 1;
+                func_02102df4(0, 1, 2, 2);
+                func_02102d24(0, 0, 1);
+                a0->mUnk_0c = 10;
+                func_020f4b2c();
+                break;
+        }
+    }
+    if (a0->mUnk_0c > 0) {
+        a0->mUnk_0c--;
+        if (a0->mUnk_0c <= 0) {
+            func_02102df4(0, 0, 0, 0);
+            func_02102df4(0, 1, 0, 0);
+        }
+    }
+    if (a0->mUnk_04 == 1) {
+        a0->mUnk_10 = 0;
+    } else if (a0->mUnk_10 == 0) {
+        if (func_ov005_0216297c()) {
+            a0->mUnk_10 = 1;
+        }
+    }
+    if (a0->mUnk_10 != 0) {
+        a0->mUnk_18 =
+            func_02104f2c_inline(((float) data_02124e64[a0->mUnk_14 >> 4].mUnk_00[0] / 4096.0f + 4096.0f) / 2.0f) / 4 +
+            0x1000;
+        if (a0->mUnk_14 == 0x8000) {
+            func_020f4b1c();
+        }
+        a0->mUnk_14 += 0x800;
+    } else {
+        a0->mUnk_18 = 0x1000;
+        a0->mUnk_14 = 0;
+    }
+}
 
 void func_02104f28(void) {}
 

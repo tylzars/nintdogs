@@ -108,7 +108,8 @@ struct Unk02102c34X {
     /* 18 */ NNSG2dBinaryFileHeader *mUnk_18;
     /* 1c */ s32 mUnk_1c;
     /* 20 */ u16 mUnk_20;
-    /* 22 */ u8 pad_22[0x272];
+    /* 22 */ u16 mUnk_22;
+    /* 24 */ u8 pad_24[0x270];
 };
 
 struct Unk02102340Y {
@@ -287,7 +288,9 @@ struct Unk02102c34Z {
 };
 
 struct Unk02102c34Y {
-    /* 0 */ s32 pad_00[3];
+    /* 0 */ u8 pad_00[0x6];
+    /* 6 */ u16 mUnk_06;
+    /* 8 */ u8 pad_08[0x4];
     /* c */ struct Unk02102c34Z mUnk_0c[1];
 };
 

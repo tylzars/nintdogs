@@ -78,6 +78,7 @@ void func_02104ef4(void);
 void func_02104f0c(void);
 void func_02104f10(void);
 void func_02104f28(void);
+void func_02104f2c(struct Unk02105214 *a0);
 void func_0210515c(void);
 void func_02105160(struct Unk02105160 *a0);
 void func_02105214(struct Unk02105214 *a0);

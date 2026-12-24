@@ -4,6 +4,7 @@
 #include "code_02006724.h"
 #include "code_0201ca60.h"
 #include "code_02068744.h"
+#include "code_0206cbc4.h"
 #include "code_02085d14.h"
 #include "code_0209be34.h"
 #include "code_0209ea14.h"
@@ -149,31 +150,38 @@ void func_02103658(s32 a0, u8 *a1, s32 a2, s32 a3) {
     NNS_GfdRegisterNewVramTransferTask(((s32 *) &data_02145a50)[a0], a2, a1, a3);
 }
 
+void func_02103614(s32 a0) {
+    volatile u16 b0;
+
+    b0 = 0;
+    MIi_CpuClear16(b0, &data_02159eb4->mUnk_1dec[a0], 0x294);
+}
+
 // non-matching: order: 36 words differ (first +0x28)
 void func_02103540(s32 a0, NNSG2dBinaryFileHeader *a1) {
-    s32 v1;
+    struct Unk02102c34X *v1;
     u16 v2;
 
-    v1 = a0 * 0x294 + (*(s32 *) ((u8 *) &data_02159eb4) + 0x1dec);
+    v1 = &data_02159eb4->mUnk_1dec[a0];
     if (a1 != 0) {
-        *(s32 *) ((u8 *) v1 + 8) = (s32) a1;
-        *(s32 *) ((u8 *) v1) = 1;
-        *(u16 *) ((u8 *) v1 + 0x20) = *(u16 *) ((u8 *) *(s32 *) ((u8 *) v1 + 8) + 6);
-        *(u16 *) ((u8 *) v1 + 0x22) = func_02102f08(v1);
+        v1->mUnk_08 = (struct Unk02102c34Y *) a1;
+        v1->mUnk_00 = 1;
+        v1->mUnk_20 = v1->mUnk_08->mUnk_06;
+        v1->mUnk_22 = func_02102f08(v1);
         v2 = 0;
-        if ((u32) * (u16 *) ((u8 *) v1 + 0x20) <= 0) {
+        if ((u32) v1->mUnk_20 <= 0) {
             return;
         }
         do {
             *(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_02159eb4) + (a0 << 0xb) + (v2 << 4) + 0x283c) = 1;
             v2++;
-        } while (v2 < (u32) * (u16 *) ((u8 *) v1 + 0x20));
+        } while (v2 < (u32) v1->mUnk_20);
         return;
     }
-    *(s32 *) ((u8 *) v1 + 8) = 0;
-    *(s32 *) ((u8 *) v1) = 0;
-    *(u16 *) ((u8 *) v1 + 0x20) = 0;
-    *(u16 *) ((u8 *) v1 + 0x22) = 0;
+    v1->mUnk_08 = 0;
+    v1->mUnk_00 = 0;
+    v1->mUnk_20 = 0;
+    v1->mUnk_22 = 0;
 }
 
 void func_0210350c(s32 a0, NNSG2dBinaryFileHeader *a1) {

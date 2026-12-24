@@ -48,9 +48,9 @@ void func_02104720(struct Unk02104720Z *a0) {
     a0->mUnk_00 = 0;
     a0->mUnk_1cac = -1;
     func_020f860c();
-    func_02107ebc((struct Unk02107b64 *) a0->mUnk_08, 2, 0, 1, 0, 3, 0, 2, 2, 0xa, 0xa);
-    func_02107ebc((struct Unk02107b64 *) a0->mUnk_44, 2, 1, 1, 1, 4, 0, 2, 2, 0xa, 0xa);
-    func_02107ebc((struct Unk02107b64 *) a0->mUnk_80, 2, 2, 1, 2, 5, 0, 2, 2, 0xa, 0xa);
+    func_02107ebc(&a0->mUnk_08, 2, 0, 1, 0, 3, 0, 2, 2, 0xa, 0xa);
+    func_02107ebc(&a0->mUnk_44, 2, 1, 1, 1, 4, 0, 2, 2, 0xa, 0xa);
+    func_02107ebc(&a0->mUnk_80, 2, 2, 1, 2, 5, 0, 2, 2, 0xa, 0xa);
     v5 = func_0210306c(2, 0) - 0x100;
     v6 = func_0210306c(2, 1) + 0x100;
     v7 = func_0210306c(2, 2) - 0x100;
@@ -97,6 +97,69 @@ void func_02104630(void) {
     func_02107c74((struct Unk021054e4 *) v2->mUnk_44);
     func_02107c74((struct Unk021054e4 *) v2->mUnk_80);
     func_020f9614(1);
+}
+
+static inline void func_02104450_inline(struct Unk02104720Z *a0, struct Unk02107b64 *a1) {
+    if (a1 != &a0->mUnk_08) {
+        func_02107c68(&a0->mUnk_08);
+    }
+    if (a1 != &a0->mUnk_44) {
+        func_02107c68(&a0->mUnk_44);
+    }
+    if (a1 != &a0->mUnk_80) {
+        func_02107c68(&a0->mUnk_80);
+    }
+    func_020f9614(0);
+}
+
+void func_02104450(struct Unk02104720Z *a0) {
+    s32 v1;
+    s32 v2;
+    s32 v3;
+    s32 v4;
+    s32 v5;
+
+    if (data_02159eb4->mUnk_48b8 == 1) {
+        func_02107c68(&a0->mUnk_08);
+        func_02107c68(&a0->mUnk_44);
+        func_02107c68(&a0->mUnk_80);
+        return;
+    }
+    if (data_02159eb4->mUnk_4860 == 0) {
+        return;
+    }
+    if ((data_0214d624.mUnk_02 & 2) == 0) {
+        return;
+    }
+    v4 = data_0214d624.mUnk_00;
+    v5 = data_0214d624.mUnk_01;
+    v1 = (s16) v4;
+    v2 = (s16) v5;
+    v3 = func_021027bc(2, v1, v2);
+    if (v3 < 0) {
+        data_02159eb4->mUnk_1d70 = -1;
+        return;
+    }
+    switch (v3) {
+        case 0:
+            if (func_02107e14(&a0->mUnk_08, v1, v2)) {
+                func_020f4e10();
+                func_02104450_inline(a0, &a0->mUnk_08);
+            }
+            break;
+        case 1:
+            if (func_02107e14(&a0->mUnk_44, v1, v2)) {
+                func_020f4e10();
+                func_02104450_inline(a0, &a0->mUnk_44);
+            }
+            break;
+        case 2:
+            if (func_02107e14(&a0->mUnk_80, v1, v2)) {
+                func_020f4e10();
+                func_02104450_inline(a0, &a0->mUnk_80);
+            }
+            break;
+    }
 }
 
 void func_0210444c(void) {}

@@ -134,7 +134,7 @@ void *func_020c74f0(struct Unk0207d42cB **a0, s32 a1);
 struct Unk02140fe8 *func_020c75bc(void);
 struct Unk02140fe8 *func_020c75d0(s32 *a0);
 struct Unk02140fe8 *func_020c7740(void);
-struct Unk020bae4c *func_020c7790(u8 *a0);
+void *func_020c7790(u8 *a0);
 void func_020c77e0(s32 *a0, s32 a1);
 struct Unk020ff1b4Y *func_020c78f4(void *a0, void *a1, u8 *a2);
 struct Unk02081174 *func_020c79a0(struct Unk0207d42cB **a0, u8 *a1);

@@ -1,2 +1,8 @@
 # place / alias / inner edits for the linker script, see tools/lcf_force_active.py.
 alias gOverlayDigests SDK_OVERLAY_DIGEST_END 0
+
+alias _fadd func_0205bb08 0
+alias _fdiv func_0205cae0 0
+alias _ffix func_0205d1d0 0
+alias _fmul func_0205d414 0
+alias _fsub func_0205d900 0

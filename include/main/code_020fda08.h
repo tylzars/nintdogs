@@ -60,6 +60,7 @@ extern u8 data_02145564[];
 extern u8 data_02145578[];
 extern u8 data_0214557c[];
 
+void func_020fda08(struct Unk020fd7f4 *a0);
 void func_020fdd04(struct Unk020fd7f4 *a0);
 void func_020fde04(struct Unk020fd7f4 *a0);
 void func_020fdfd4(struct Unk020fdfd4X *a0, s32 a1, s32 a2);

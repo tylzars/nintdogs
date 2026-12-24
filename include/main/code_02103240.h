@@ -189,7 +189,7 @@ void func_0210334c(s32 a0, Unk02085d14 *a1);
 void func_021034d8(s32 a0, NNSG2dBinaryFileHeader *a1);
 void func_0210350c(s32 a0, NNSG2dBinaryFileHeader *a1);
 void func_02103540(s32 a0, NNSG2dBinaryFileHeader *a1);
-s32 func_02103614(s32 a0);
+void func_02103614(s32 a0);
 void func_02103658(s32 a0, u8 *a1, s32 a2, s32 a3);
 void func_02103688(s32 a0, u8 *a1, s32 a2, s32 a3);
 void func_021036b8(struct Unk021036b8Z *a0);

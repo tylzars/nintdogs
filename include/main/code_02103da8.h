@@ -45,9 +45,9 @@ struct Unk02104630Y {
 struct Unk02104720Z {
     /* 0000 */ s32 mUnk_00;
     /* 0004 */ s32 pad_04[1];
-    /* 0008 */ u8 mUnk_08[0x3c];
-    /* 0044 */ u8 mUnk_44[0x3c];
-    /* 0080 */ u8 mUnk_80[0x3c];
+    /* 0008 */ struct Unk02107b64 mUnk_08;
+    /* 0044 */ struct Unk02107b64 mUnk_44;
+    /* 0080 */ struct Unk02107b64 mUnk_80;
     /* 00bc */ u8 mUnk_bc[0x20];
     /* 00dc */ u8 mUnk_dc[0x20];
     /* 00fc */ u8 mUnk_fc[0x1bb0];
@@ -92,6 +92,7 @@ void func_021043d8(s32 *a0);
 void func_02104410(struct Unk02104410 *a0);
 void func_02104448(void);
 void func_0210444c(void);
+void func_02104450(struct Unk02104720Z *a0);
 void func_02104630(void);
 void func_0210467c(void);
 void func_02104688(s32 a0);

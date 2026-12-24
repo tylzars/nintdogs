@@ -325,6 +325,28 @@ void func_020ff4d4(void) {
     }
 }
 
+s32 func_020ff42c(s32 a0, void *a1, u16 a2) {
+    struct Unk021482b8 *v1;
+    u16 v2;
+    struct Unk021482b8 *v3;
+
+    v3 = a1;
+    v1 = data_021482b8;
+    v2 = 0;
+    func_020ff4d4();
+    while (v1->mUnk_00.mUnk_04 != -1 && a2 - 1 > 0) {
+        if (v1->mUnk_00.mUnk_04 == a0 && v1->mUnk_00.mUnk_0c != 0) {
+            *v3 = *v1;
+            v3++;
+            a2--;
+            v2++;
+        }
+        v1++;
+    }
+    v3->mUnk_00.mUnk_04 = -1;
+    return v2;
+}
+
 // non-matching: size: 16 bytes smaller (0x70 vs 0x80); 10 words differ (first +0x4)
 void func_020ff3ac(struct Unk0215a028 *a0, struct Unk0207d42cB **a1) {
     s32 v1;

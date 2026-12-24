@@ -280,7 +280,7 @@ void func_020c77e0(s32 *a0, s32 a1) {
     *(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_02158ac8) + 0xc) = v4;
 }
 
-struct Unk020bae4c *func_020c7790(u8 *a0) {
+void *func_020c7790(u8 *a0) {
     u8 b4[64];
 
     func_0205ece8(b4, 0x40, data_02140ff8, data_02140d40[data_02158ac8.mUnk_00->mUnk_08], a0);

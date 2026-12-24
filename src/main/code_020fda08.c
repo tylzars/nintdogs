@@ -10,6 +10,9 @@
 #include "main/code_020f18dc.h"
 #include "main/code_020f240c.h"
 #include "main/code_020f48ec.h"
+#include "main/code_020fbab8.h"
+#include "main/code_020f8f04.h"
+#include "main/code_020ff1b4.h"
 #include "main/code_020fc67c.h"
 #include "main/code_020fcfac.h"
 #include "main/code_020fe530.h"
@@ -206,4 +209,79 @@ void func_020fdd04(struct Unk020fd7f4 *a0) {
     func_02102dd4(2, 0xb, 3);
     func_02102dd4(2, 0xc, 3);
     func_02102dd4(2, 0xd, 3);
+}
+
+void func_020fda08(struct Unk020fd7f4 *a0) {
+    struct Unk020fda08 *v1;
+    u16 *v2;
+    s32 v3;
+    Unk02085d14 *v4;
+    struct Unk020f240cT *v5;
+    s32 v6;
+    s32 v7;
+    s32 v8;
+    s32 v9;
+    s32 v10;
+    volatile u16 b0;
+
+    a0->mUnk_04 = 0;
+    a0->mUnk_08 = 0;
+    a0->mUnk_32 = 0;
+    a0->mUnk_00 = 0;
+    v1 = &a0->mUnk_1c5c;
+    b0 = 0;
+    MIi_CpuClear16(b0, &a0->mUnk_38, 0x28);
+    a0->mUnk_86c = 0;
+    a0->mUnk_870 = 0;
+    a0->mUnk_20 = 8;
+    a0->mUnk_22 = 7;
+    a0->mUnk_24 = 10;
+    a0->mUnk_874 = 0x1b;
+    a0->mUnk_886 = 0;
+    a0->mUnk_30 = 0;
+    data_02145394[0] = 0;
+    func_020ff1b4((struct Unk020ff1b4Y *) 8);
+    func_020f9a28();
+    func_020ed59c(2, 0, 0);
+    func_020fde04(a0);
+    func_020fdfd4((struct Unk020fdfd4X *) a0, data_02159eb4->mUnk_1d20, 0);
+    v2 = v1->mUnk_0c;
+    if (v2) {
+        for (v3 = 0; *v2 != 0 && v3 < a0->mUnk_874 - 1; v3++, v2++) {
+            data_02145394[v3] = *v2;
+        }
+        data_02145394[v3] = 0;
+        a0->mUnk_30 = v3;
+        func_020fd7f4(a0);
+    }
+    v4 = func_021032b0(2);
+    v5 = func_021032d0(2);
+    v6 = data_02159eb4->mUnk_4844;
+    a0->mUnk_18 = func_020f2314(0, v4, v5, a0->mUnk_20, v6);
+    func_020f2664(a0->mUnk_18, 0);
+    func_020f2254(0, a0->mUnk_18, 0xe);
+    a0->mUnk_1c = func_020f2314(0, v4, v5, a0->mUnk_22, v6);
+    func_020f2664(a0->mUnk_1c, 0);
+    func_020f2254(0, a0->mUnk_1c, 0xe);
+    v7 = v1->mUnk_08;
+    func_02102c14(2, 5, (struct Unk020edc34 *) v7);
+    func_02102c14(2, 7, (struct Unk020edc34 *) v7);
+    func_02102c14(2, 6, (struct Unk020edc34 *) v7);
+    func_02102c14(2, 8, (struct Unk020edc34 *) v7);
+    v7 = v7 == 0;
+    func_02102c14(2, 9, (struct Unk020edc34 *) v7);
+    func_02102c14(2, 10, (struct Unk020edc34 *) v7);
+    func_02102d24(2, 5, 0);
+    func_02102d24(2, 6, 0);
+    func_02102d24(2, 9, 0);
+    v8 = a0->mUnk_30;
+    v9 = a0->mUnk_874 - 2;
+    if (v8 >= v9) {
+        v8 = v9;
+    }
+    v10 = a0->mUnk_880;
+    a0->mUnk_882 = (a0->mUnk_878 << 3) + ((u16) (v8 % v10) << 4);
+    a0->mUnk_884 = (a0->mUnk_87a << 3) + ((u16) (v8 / v10) << 4) + 3;
+    func_02102e30(2, 0xe, 0, 0);
+    func_02102df4(2, 0xe, a0->mUnk_882, a0->mUnk_884);
 }

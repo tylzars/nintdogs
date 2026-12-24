@@ -65,6 +65,7 @@ struct Unk020ffb1cZ {
 };
 
 extern struct Unk020ff1b4Y *data_021456a4[];
+extern u8 data_021456cc[];
 extern u8 data_021456d4[];
 extern u8 data_021456e0[];
 extern u8 data_021456ec[];
@@ -80,7 +81,7 @@ void func_020ff29c(u8 *a0, s32 a1, u8 *a2);
 void func_020ff2b4(void);
 struct Unk0215a028 *func_020ff358(void);
 void func_020ff3ac(struct Unk0215a028 *a0, struct Unk0207d42cB **a1);
-s32 func_020ff42c(s32 a0, u8 *a1, s32 a2);
+s32 func_020ff42c(s32 a0, void *a1, u16 a2);
 void func_020ff4d4(void);
 struct Unk021482b8 *func_020ff59c(s32 a0, s32 a1);
 struct Unk02102d24W *func_020ff5e8(u16 *a0, s32 a1, s32 a2, NNSG2dBinaryFileHeader *a3, Unk02085d14 *a4,

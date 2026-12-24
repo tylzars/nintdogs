@@ -233,6 +233,17 @@ void func_02102080(s32 a0, s32 a1, s32 a2) {
     func_020ed280(2, 8, 1);
 }
 
+void func_02102030(s32 a0, s32 a1, s32 a2) {
+    struct Unk02102080Z *v1;
+
+    v1 = &((struct Unk02102080Y *) data_02159eb4)->mUnk_c840;
+    v1->mUnk_04 = 3;
+    v1->mUnk_08 = a0;
+    v1->mUnk_0a = a1;
+    v1->mUnk_0c = a2;
+    func_020ed280(2, 8, 1);
+}
+
 struct Unk020edc34 *func_02101ff4(void) {
     if (data_02159eb4->mUnk_c844 == 0 && data_0214d758.mUnk_04 == 2) {
         return (struct Unk020edc34 *) 1;

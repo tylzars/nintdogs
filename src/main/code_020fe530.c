@@ -6,6 +6,9 @@
 #include "code_0209b160.h"
 #include "code_0209be34.h"
 #include "code_0209ea14.h"
+#include "code_0205ece8.h"
+#include "code_0207e0d0.h"
+#include "main/code_020c729c.h"
 #include "main/code_020ece5c.h"
 #include "main/code_020ed8a0.h"
 #include "main/code_020f18dc.h"
@@ -22,6 +25,32 @@
 #include "main/code_02102570.h"
 #include "main/code_02103240.h"
 #include "screen_data_unpack.h"
+
+NNSG2dBinaryFileHeader *func_020ff0dc(struct Unk020ff1b4Y *a0, u8 *a1) {
+    NNSG2dBinaryFileHeader *v1;
+    NNSG2dBinaryFileHeader *v2;
+    s32 v3;
+    u8 b0[68];
+
+    v1 = 0;
+    if (*a1 == 0) {
+        return v1;
+    }
+    if (a0 == 0) {
+        v1 = func_020c7790(a1);
+    } else if (data_0215a028->mUnk_00) {
+        for (v3 = 0; v3 < 10; v3++) {
+            if ((&data_0215a028->mUnk_08)[v3].mUnk_00 == a0) {
+                func_0205ece8(b0, 0x40, data_021456cc, data_021456a4[v3], a1);
+                v2 = func_0207e0d0(b0);
+                if (v2) {
+                    return v2;
+                }
+            }
+        }
+    }
+    return v1;
+}
 
 struct Unk0215a028 *func_020ff0c8(void) {
     return data_0215a028->mUnk_00;
