@@ -171,20 +171,12 @@ void func_0200c4d4(s32 a0) {
     }
 }
 
-// non-matching: size: 4 bytes smaller (0x48 vs 0x4c); 10 words differ (first +0x4)
 void *func_0200c488(s32 a0, s32 a1) {
-    struct Unk0214da7c *v1;
-    struct Unk0200c488 *v2;
 
-    if (a1 < 0) {
+    if (a1 < 0 || a1 >= data_0214da7c->mUnk_20[a0].mUnk_02) {
         return 0;
     }
-    v1 = data_0214da7c;
-    v2 = v1->mUnk_20;
-    if (a1 >= v2[a0].mUnk_02) {
-        return 0;
-    }
-    return (u8 *) v1->mUnk_14 + (a1 + v2[a0].mUnk_00 << 0x10 >> 0xa);
+    return (u8 *) data_0214da7c->mUnk_14 + (a1 + data_0214da7c->mUnk_20[a0].mUnk_00 << 0x10 >> 0xa);
 }
 
 struct Unk0200c360 *func_0200c360(struct Unk0207d42cB **a0) {

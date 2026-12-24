@@ -4,14 +4,10 @@
 #include "code_0207782c.h"
 #include "main/code_020042d8.h"
 
-// non-matching: order: 2 words differ (first +0x8)
 void func_020775c8(struct Unk021510bcB *a0) {
-    s32 *v1;
     s32 v2;
-
-    v1 = &a0->mUnk_08;
     do {
-        *v1 = *v1 & ~0x40;
+        a0->mUnk_08 = a0->mUnk_08 & ~0x40;
         v2 = a0->mUnk_00->mUnk_00;
         data_0213cc90.mUnk_00[v2 & 0x1f](a0, v2 & 0xe0);
     } while ((a0->mUnk_08 & 0x20) == 0);

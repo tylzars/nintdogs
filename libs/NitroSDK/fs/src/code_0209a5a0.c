@@ -58,12 +58,10 @@ s32 func_0209b034(struct Unk021482b8 *a0, s32 a1) {
     return v1 / 0xa * 0xa;
 }
 
-// non-matching: regs: 9 words differ (first +0x4)
 s32 func_0209afe4(s32 a0, s32 a1) {
-    s32 v4;
     s32 v3;
-    s32 v2;
     s32 v1;
+    s32 v2;
 
     v1 = 1;
     v2 = 0;
@@ -73,12 +71,11 @@ s32 func_0209afe4(s32 a0, s32 a1) {
         v3 = 0;
         if (a1 > 0) {
             do {
-                v4 = v1 * 0xa;
                 v3++;
                 if (a0 >= v1) {
                     v2++;
                 }
-                v1 = v4;
+                v1 = v1 * 0xa;
             } while (v3 < a1);
         }
     }

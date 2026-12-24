@@ -292,12 +292,11 @@ s32 func_02089098(void) {
     return NNS_SndPlayerWriteVariable((NNSSndSeqPlayer **) v1, 8, data_0215422c.mUnk_24);
 }
 
-// non-matching: size: 4 bytes smaller (0x44 vs 0x48); 7 words differ (first +0x10)
 s32 func_02089050(void) {
-    if (func_0208fe68() == 0 && data_0215422c.mUnk_20 == 0) {
-        return 0;
+    if (func_0208fe68() != 0 || data_0215422c.mUnk_20 != 0) {
+        return 1;
     }
-    return 1;
+    return 0;
 }
 
 void func_02088fdc(s32 a0) {

@@ -199,15 +199,14 @@ s32 func_0208fe68(void) {
     return 0;
 }
 
-// non-matching: size: 4 bytes smaller (0x48 vs 0x4c); 7 words differ (first +0x8)
 s32 func_0208fe1c(void) {
     s32 v1;
 
     v1 = func_02070c3c(&data_02154464);
-    if (v1 != 4 && v1 != 5 && v1 != 0x3e) {
-        return 0;
+    if (v1 == 4 || v1 == 5 || v1 == 0x3e) {
+        return 1;
     }
-    return 1;
+    return 0;
 }
 
 s32 func_0208fda4(s32 a0) {

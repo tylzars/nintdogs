@@ -117,16 +117,15 @@ void func_020ff950(struct Unk020ff950 *a0) {
     }
 }
 
-// non-matching: size: 4 bytes smaller (0x44 vs 0x48); 7 words differ (first +0x0)
 void func_020ff908(void) {
     struct Unk0209f304_108 *v1;
 
     v1 = data_02159eb4;
-    if (v1->mUnk_b4 != 0xb) {
-        v1->mUnk_4868 = 1;
-        return;
-    }
-    if (v1->mUnk_11160 == 0) {
+    if (v1->mUnk_b4 == 0xb) {
+        if (v1->mUnk_11160 == 0) {
+            v1->mUnk_4868 = 1;
+        }
+    } else {
         v1->mUnk_4868 = 1;
     }
 }
@@ -263,13 +262,12 @@ struct Unk02102d24W *func_020ff5e8(u16 *a0, s32 a1, s32 a2, NNSG2dBinaryFileHead
     return func_02102d24((s32) a0, a1, a2);
 }
 
-// non-matching: size: 8 bytes larger (0x54 vs 0x4c); 8 words differ (first +0x0)
 struct Unk021482b8 *func_020ff59c(s32 a0, s32 a1) {
     struct Unk021482b8 *v1;
 
     v1 = data_021482b8;
     if (v1->mUnk_00.mUnk_04 == -1) {
-        return 0;
+        goto done;
     }
     do {
         if (v1->mUnk_00.mUnk_02 == a1 && v1->mUnk_00.mUnk_00 == a0) {
@@ -277,6 +275,7 @@ struct Unk021482b8 *func_020ff59c(s32 a0, s32 a1) {
         }
         v1++;
     } while (v1->mUnk_00.mUnk_04 != -1);
+done:
     return 0;
 }
 

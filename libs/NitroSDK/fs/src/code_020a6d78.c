@@ -362,19 +362,16 @@ s32 func_020a7248(struct Unk02027f7c *a0, s32 a1) {
     return 1;
 }
 
-// non-matching: regs, sched: 4 words differ (first +0x14)
 s32 func_020a71f0(void *a0, struct Unk0202a610 *a1) {
     s32 v1;
     s32 v2;
     s32 v3;
-    struct Unk0212c170 *v4;
 
     v1 = 0;
     v2 = func_02028120(a0);
     v3 = 0;
-    v4 = &data_0212c170[a1->mUnk_94];
     do {
-        if (v2 > v4->mUnk_00[v3]) {
+        if (v2 > data_0212c170[a1->mUnk_94].mUnk_00[v3]) {
             v1 += 1 << v3;
         }
         v3++;

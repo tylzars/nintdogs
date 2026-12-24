@@ -63,17 +63,19 @@ s32 func_02004170(s32 a0) {
     return v11;
 }
 
-// non-matching: size, frame: 4 bytes larger (0x48 vs 0x44); 13 words differ (first +0x0)
 s32 func_0200412c(void) {
     s32 v1;
     s64 v2;
-    s32 v3;
-
-    v1 = *(s32 *) ((u8 *) &data_0214cd98);
+    u32 a;
+    u32 b;
+    v1 = *((s32 *) ((u8 *) (&data_0214cd98)));
     v2 = OS_GetTick();
-    *(s64 *) ((u8 *) v1 + 0xc4) = v2;
-    if (*(u16 *) ((u8 *) v1 + 0xa) == 1) {
+    *((s64 *) ((u8 *) v1 + 0xc4)) = v2;
+    if (*((u16 *) ((u8 *) v1 + 0xa)) == 1) {
         G3X_Reset();
     }
-    return ((s32(*)()) * (s32 *) ((u8 *) &data_02134f5c))(v3);
+    v1 = *((s32 *) ((u8 *) (&data_02134f5c)));
+    b = v1;
+    a = b;
+    return ((s32(*)()) a)(v1);
 }

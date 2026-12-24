@@ -107,12 +107,13 @@ u16 *func_020ed5e4(s32 a0, s32 a1, s32 a2, u16 *a3) {
     return func_020cbbe8(((struct Unk020ed5e4Y *) data_02159eb4)->mUnk_2074[a0].mUnk_00[a1], a2, a3);
 }
 
-// non-matching: regs: 5 words differ (first +0x1c)
 s32 func_020ed59c(s32 a0, s32 a1, s32 a2) {
     s32 v1;
-
-    v1 = a0 * 0x294 + *(s32 *) ((u8 *) &data_02159eb4) + (a1 << 2) + 0x2000;
-    *(s32 *) ((u8 *) v1 + 0x74) = *(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_02159e30) + (a2 << 2) + 4);
+    u8 *a;
+    a = (u8 *) (*((s32 *) ((u8 *) (&data_02159e30))));
+    a += a2 << 2;
+    *((s32 *) ((u8 *) (v1 = a0 * 0x294 + *((s32 *) ((u8 *) (&data_02159eb4))) + (a1 << 2) + 0x2000) + 0x74)) =
+        *((s32 *) (a + 4));
     return v1;
 }
 

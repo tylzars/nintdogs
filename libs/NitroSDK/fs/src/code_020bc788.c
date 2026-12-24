@@ -193,15 +193,14 @@ void func_020bd010(struct Unk020bd010 *a0, s32 a1) {
     a0->mUnk_14 = a1;
 }
 
-// non-matching: regs: 6 words differ (first +0x24)
 void func_020bcfc0(void *a0, s32 a1, void *a2) {
     s32 v1;
     s32 v2;
 
     *(struct Unk020bcfc0Z *) ((u8 *) *(s32 *) ((u8 *) a0 + 4) + a1 * 0xc) = *(struct Unk020bcfc0Z *) ((u8 *) a2);
     v1 = *(s32 *) ((u8 *) a0 + 8);
-    *(s32 *) ((u8 *) v1 + a1 * 0xc) = 0;
     v2 = v1 + a1 * 0xc;
+    *(s32 *) ((u8 *) v1 + a1 * 0xc) = 0;
     *(s32 *) ((u8 *) v2 + 4) = 0;
     *(s32 *) ((u8 *) v2 + 8) = 0;
     *(s32 *) ((u8 *) *(s32 *) ((u8 *) a0 + 0xc) + (a1 << 2)) = 1;

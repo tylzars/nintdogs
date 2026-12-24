@@ -67,7 +67,6 @@ s32 func_02007344(struct Unk02007344 *a0, s32 a1, s32 a2) {
     return v9;
 }
 
-// non-matching: size: 4 bytes smaller (0x4c vs 0x50); 3 words differ (first +0x34)
 s32 func_020072f4(struct Unk020072f4 *a0) {
     u32 v1;
     u32 v2;
@@ -80,10 +79,10 @@ s32 func_020072f4(struct Unk020072f4 *a0) {
         return 0;
     }
     v2 = a0->mUnk_08;
-    if (v2 >= 1 && v2 <= 0x1f) {
-        return 1;
+    if (v2 < 1 || v2 > 0x1f) {
+        return 0;
     }
-    return 0;
+    return 1;
 }
 
 s32 func_020072c0(struct Unk020072c0 *a0) {
@@ -350,18 +349,19 @@ struct Unk02006cb4 *func_02006cb4(struct Unk0207d42cB **a0, s32 a1) {
     return v1;
 }
 
-// non-matching: regs: 5 words differ (first +0x20)
 void func_02006c64(struct Unk02006cb4 *a0, struct Unk02006c64B *a1) {
     u32 v1;
     struct Unk02006c64C *v2;
+    struct Unk02006c64C *a;
 
     v1 = a0->mUnk_02;
     if (v1 >= a0->mUnk_00) {
         return;
     }
     v2 = (struct Unk02006c64C *) a0->mUnk_04;
-    v2[v1].mUnk_00 = a1->mUnk_00;
-    v2[v1].mUnk_04 = a1->mUnk_04;
+    a = &v2[v1];
+    a->mUnk_00 = a1->mUnk_00;
+    a->mUnk_04 = a1->mUnk_04;
     a0->mUnk_02 = a0->mUnk_02 + 1;
 }
 

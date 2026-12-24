@@ -41,17 +41,12 @@ struct Unk02027f7c *func_020361f0(struct Unk0200cf88 *a0) {
     return data_0214da84->mUnk_54[v1];
 }
 
-// non-matching: size: 4 bytes smaller (0x40 vs 0x44); 7 words differ (first +0x14)
 struct Unk021249c8 *func_020361ac(struct Unk02027f7c *a0) {
     s16 v1;
     struct Unk021555f8B *v2;
 
     v1 = a0->mUnk_13e - 3;
-    if (v1 < 0) {
-        return 0;
-    }
-    v2 = data_021555f8;
-    if (v2->mUnk_20 <= v1) {
+    if (v1 < 0 || ((v2 = data_021555f8, v2->mUnk_20 <= v1))) {
         return 0;
     }
     return v2->mUnk_04[v1];

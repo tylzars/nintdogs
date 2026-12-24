@@ -104,16 +104,15 @@ void func_020f029c(struct Unk020f029c *a0) {
     func_020ed2fc((struct Unk020ff1b4Y *) 0xb, data_02144b50, 2);
 }
 
-// non-matching: size: 4 bytes smaller (0x44 vs 0x48); 7 words differ (first +0x0)
 void func_020f0254(void) {
     struct Unk0209f304_108 *v1;
 
     v1 = data_02159eb4;
-    if (v1->mUnk_b4 != 0xb) {
-        v1->mUnk_4868 = 1;
-        return;
-    }
-    if (v1->mUnk_11160 == 0) {
+    if (v1->mUnk_b4 == 0xb) {
+        if (v1->mUnk_11160 == 0) {
+            v1->mUnk_4868 = 1;
+        }
+    } else {
         v1->mUnk_4868 = 1;
     }
 }

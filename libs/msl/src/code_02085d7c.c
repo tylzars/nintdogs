@@ -2,15 +2,14 @@
 #include "code_02085c58.h"
 #include "code_02085e80.h"
 
-// non-matching: size: 4 bytes smaller (0x40 vs 0x44); 7 words differ (first +0x10)
 struct Unk02085e3c *func_02085e3c(struct Unk02085e3cZ *a0, s32 a1) {
     struct Unk02085e3c *v1;
 
     v1 = &a0->mUnk_08;
-    if (a1 >= 0 && a1 < RectTableGetCount((RectTable *) a0)) {
-        return &v1[a1];
+    if (a1 < 0 || a1 >= RectTableGetCount((RectTable *) a0)) {
+        return 0;
     }
-    return 0;
+    return &v1[a1];
 }
 
 // non-matching: size, frame: 8 bytes larger (0xc8 vs 0xc0); 28 words differ (first +0x4)

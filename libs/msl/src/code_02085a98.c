@@ -21,13 +21,12 @@ void func_02085b48(struct Unk02085b48Y *a0, struct Unk02081174 *a1) {
     a0->mUnk_04 = a0->mUnk_04 + 1;
 }
 
-// non-matching: regs: 8 words differ (first +0x0)
 struct Unk02081174 *func_02085b04(struct Unk02085b04 *a0) {
     struct Unk02081174 *v1;
     struct Unk02081174 *v2;
+    v2 = 0;
 
     v1 = *(struct Unk02081174 **) ((u8 *) a0);
-    v2 = 0;
     if (v1) {
         v2 = v1;
         *(struct Unk02081174 **) ((u8 *) a0) = *(struct Unk02081174 **) ((u8 *) v1);

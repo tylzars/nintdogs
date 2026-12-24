@@ -10,13 +10,12 @@
 #include "main/code_020dbb00.h"
 #include "registers.h"
 
-// non-matching: order: 14 words differ (first +0x8)
 s32 func_02029874(struct Unk0200cf88 *a0, s32 a1) {
     s32 v1;
     s32 v2;
 
     if (*(s8 *) ((u8 *) a0 + 0x8b) != 2) {
-        return 0;
+        goto done;
     }
     v1 = *(u16 *) ((u8 *) data_02139c48 + (*(s8 *) ((u8 *) a0 + 0x8d) << 1));
     v2 = *(s16 *) ((u8 *) *(s32 *) ((u8 *) a0 + 0x9e8) + 0x22);
@@ -24,6 +23,7 @@ s32 func_02029874(struct Unk0200cf88 *a0, s32 a1) {
         *(u16 *) ((u8 *) a0 + 0xea) = a1 + 0x1d5;
         return 1;
     }
+done:
     return 0;
 }
 
