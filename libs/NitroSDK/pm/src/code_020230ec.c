@@ -7,6 +7,7 @@
 #include "code_02095290.h"
 #include "main/code_020208f4.h"
 #include "main/code_020cfe78.h"
+#include "data_02134fa8.h"
 
 static inline struct Unk020208f4K *func_020234f8_inline(struct Unk0200cf88 *a0, s32 a1) {
     if (a1 < 0 || a1 >= 0x14) {

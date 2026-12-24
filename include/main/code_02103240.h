@@ -34,9 +34,6 @@ struct Unk02103718Z {
     /* 20 */ s32 mUnk_20;
 };
 
-extern s32 data_02145a40[4];
-extern s32 data_02145a50[4];
-
 void func_02103240(s32 a0, s32 a1, s32 a2);
 s32 func_02103268(s32 a0, s32 a1);
 struct Unk02085ce8 *func_02103290(s32 a0);

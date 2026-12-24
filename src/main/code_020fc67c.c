@@ -8,6 +8,7 @@
 #include "main/code_020fcfac.h"
 #include "main/code_020fda08.h"
 #include "main/code_02102570.h"
+#include "main/data_02146408.h"
 
 static inline void func_020fcc54_inline(struct Unk020fd7f4 *a0) {
     s32 v1;

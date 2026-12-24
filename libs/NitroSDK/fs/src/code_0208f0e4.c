@@ -21,6 +21,8 @@
 #include "main/code_0208ad24.h"
 #include "fixed_vector_operations.h"
 #include "data_02129424.h"
+#include "data_0212941c.h"
+#include "data_0213cf48.h"
 
 u16 data_02154460;
 

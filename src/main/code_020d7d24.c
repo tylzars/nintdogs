@@ -19,6 +19,7 @@
 #include "main/code_020dbb00.h"
 #include "main/code_020e4f5c.h"
 #include "tick_counter_and_alarm_init.h"
+#include "main/data_02130fb0.h"
 
 s16 data_021442f0 = -1;
 s16 data_02159e70;

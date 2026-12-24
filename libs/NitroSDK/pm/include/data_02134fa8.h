@@ -1,0 +1,17 @@
+#pragma once
+
+#include "types.h"
+#include "code_02043bbc.h"
+#include "code_0202f2dc.h"
+#include "code_0203b0ac.h"
+
+extern u8 data_02134fa8[][5];
+extern struct Unk02043bbcC data_02134fc4[];
+extern s16 data_02135014[][3][6];
+extern u8 data_021350a4[4][2][22];
+extern struct Unk02135154 data_02135154[];
+extern struct Unk02135274 data_02135274[];
+extern struct Unk02043bbcB data_02135464[][5];
+extern s8 data_021357d4[];
+extern s32 (*data_02135cc4[])();
+extern void (*data_02137084[])(void *);

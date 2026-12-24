@@ -15,6 +15,7 @@
 #include "main/code_020208f4.h"
 #include "code_02074848.h"
 #include "code_02099940.h"
+#include "data_02134fa8.h"
 
 Vec3 data_02139ae4 = {0, 0xe66, 0x1800};
 Vec3 data_02139af0 = {0, 0x1800, 0x1800};

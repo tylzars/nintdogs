@@ -61,7 +61,4 @@ struct Unk020208f4M {
     /* 0 */ u8 mUnk_00[3];
 };
 
-extern u8 data_02134fa8[][5];
-extern struct Unk02138ed4 data_02138ed4;
-
 void func_020208f4(void);

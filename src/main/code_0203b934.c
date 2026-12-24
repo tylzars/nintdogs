@@ -9,6 +9,8 @@
 #include "main/code_020208f4.h"
 #include "main/code_0203d4b0.h"
 #include "code_02099940.h"
+#include "data_02134fa8.h"
+#include "code_020073e4.h"
 
 static inline u16 func_0203b934_inline(u16 a0) {
     struct Unk0214da84 *a = data_0214da84;

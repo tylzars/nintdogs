@@ -22,6 +22,7 @@
 #include "main/code_020f7694.h"
 #include "main/code_020f8248.h"
 #include "main/code_020faa90.h"
+#include "main/data_02131330.h"
 
 u16 data_02144dc8[8] = L"[\x30ab\x30cd\x3061\x3083\x3093]";
 u16 data_02144dd8[10] = L"[\x30a4\x30f3\x30bf\x30fc\x30d0\x30eb]";

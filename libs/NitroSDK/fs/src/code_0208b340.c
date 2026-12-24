@@ -21,6 +21,7 @@
 #include "code_02098c60.h"
 #include "code_020a54c0.h"
 #include "itcm/code_01ffd8f8.h"
+#include "data_0213cf48.h"
 
 s32 func_0208b908(struct Unk0208ad24 *a0, s32 a1, void *a2) {
     if (func_020969e4() == -0xb) {

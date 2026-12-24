@@ -19,6 +19,7 @@
 #include "main/code_020920d4.h"
 #include "code_0208fda4.h"
 #include "code_02065508.h"
+#include "data_0213cf48.h"
 
 const struct Unk0208bad4D data_0212aec4 = {114, 48, 9, 3900};
 

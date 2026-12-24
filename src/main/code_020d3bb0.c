@@ -85,11 +85,7 @@ s32 func_020d3bb0(struct Unk0209d90cW *a0) {
     v4 = v3;
     *(u16 *) (b30) = 0xffff;
     MIi_CpuClear16(*(u16 *) b30, v3->mUnk_00, v4->mUnk_10);
-    {
-        struct Unk020d2d84 b94 = {0x5048};
-
-        b89 = b94;
-    }
+    b89.mUnk_00 = data_02130f9c;
     {
         struct Unk020d2d84B b2 = {0};
 
@@ -192,16 +188,8 @@ s32 func_020d3bb0(struct Unk0209d90cW *a0) {
                     a0->mUnk_94 = 4;
                     v22 = a0->mUnk_68;
                     v24 = func_020cbc18((struct Unk020cb9f8 *) (a0->mUnk_88), b48.mUnk_08);
-                    {
-                        struct Unk020d2d84 b95 = {0x5040};
-
-                        b90 = b95;
-                    }
-                    {
-                        struct Unk020d2d84 b96 = {0x1008};
-
-                        b91 = b96;
-                    }
+                    b90.mUnk_00 = data_02130fa0;
+                    b91.mUnk_00 = data_02130fa4;
                     *(u16 *) b34 = data_02130f94[0] |
                                    ((data_02130f94[0] << 0xc) | (data_02130f94[0] << 8) | (data_02130f94[0] << 4));
                     MIi_CpuClear16(*(u16 *) b34, v22->mUnk_00, v22->mUnk_10);
@@ -286,3 +274,7 @@ s32 func_020d3bb0(struct Unk0209d90cW *a0) {
     a0->mUnk_7a = 0xffff;
     return 1;
 }
+
+const u16 data_02130f9c = 0x5048;
+const u16 data_02130fa0 = 0x5040;
+const u16 data_02130fa4 = 0x1008;

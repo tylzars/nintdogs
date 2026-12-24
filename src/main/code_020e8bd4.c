@@ -46,6 +46,7 @@
 #include "main/code_02109b54.h"
 #include "main/code_0210a7a4.h"
 #include "ov004/code_0215a0a0_ov004.h"
+#include "main/data_02131330.h"
 
 static inline struct Unk020c260cZ *func_020e95bc_inline(s32 a0) {
     return (struct Unk020c260cZ *) (a0 < 0 || data_021555f8->mUnk_20 <= a0 ? 0 : data_021555f8->mUnk_04[a0]);

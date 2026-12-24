@@ -3,6 +3,7 @@
 #include "types.h"
 #include "code_02070c3c.h"
 #include "data_02129424.h"
+#include "data_0212941c.h"
 
 struct NNSSndSeqPlayer;
 struct Unk02154350;

@@ -39,6 +39,7 @@
 #include "main/code_020dbb00.h"
 #include "main/code_02115084.h"
 #include "main/data_0213aa1c.h"
+#include "data_02134fa8.h"
 
 struct Unk0203ec80K data_0213a47c[25] = {
     {0x1000, 0x40, 0x1000, 0x40}, {0x1000, 0x10, 0x1000, 0x10}, {0x200, 0x80, 0x200, 0x80},

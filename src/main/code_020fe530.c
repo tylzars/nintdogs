@@ -25,6 +25,7 @@
 #include "main/code_02102570.h"
 #include "main/code_02103240.h"
 #include "screen_data_unpack.h"
+#include "main/data_02146408.h"
 
 u8 *data_021456a4[10] = {(u8 *) "og0", (u8 *) "og1", (u8 *) "og2", (u8 *) "og3", (u8 *) "og4",
                          (u8 *) "og5", (u8 *) "og6", (u8 *) "og7", (u8 *) "og8", (u8 *) "og9"};

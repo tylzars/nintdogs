@@ -1,0 +1,170 @@
+#include "main/data_02145ac8.h"
+#include "main/code_020ff1b4.h"
+#include "code_0200347c.h"
+#include "code_02005a68.h"
+#include "code_020073e4.h"
+#include "code_020080c8.h"
+#include "code_0200c0d8.h"
+#include "code_0201ca60.h"
+#include "code_02026bfc.h"
+#include "code_02027884.h"
+#include "code_02033bf4.h"
+#include "code_02044898.h"
+#include "code_02085d14.h"
+#include "code_02099940.h"
+#include "code_0209be34.h"
+#include "code_0209f9c0.h"
+#include "itcm/code_01ffd8f8.h"
+#include "main/code_0209e17c.h"
+#include "main/code_020cfe78.h"
+#include "main/code_020ece5c.h"
+#include "main/code_020f18dc.h"
+#include "main/code_020f240c.h"
+#include "main/code_020f8f04.h"
+#include "main/code_020fe530.h"
+#include "code_02041bfc.h"
+#include "main/code_02100c38.h"
+#include "main/code_02102570.h"
+#include "main/code_02103240.h"
+#include "screen_data_unpack.h"
+#include "code_0208fda4.h"
+#include "code_0209b160.h"
+#include "code_0209dc90.h"
+#include "main/code_020a2428.h"
+#include "main/code_020d0928.h"
+#include "main/code_020d154c.h"
+#include "main/code_020d21e4.h"
+#include "main/code_020efccc.h"
+#include "main/code_020f8248.h"
+#include "main/code_02100dd8.h"
+#include "code_02002e40.h"
+#include "code_02006724.h"
+#include "code_0205ece8.h"
+#include "code_0206cbc4.h"
+#include "code_02071e20.h"
+#include "code_0207e124.h"
+#include "code_0209d0ac.h"
+#include "code_0209ea14.h"
+#include "frame_heap_create_allocate_and_free.h"
+#include "main/code_020c729c.h"
+#include "main/code_020dc7dc.h"
+#include "main/code_020ed8a0.h"
+#include "main/code_020fbab8.h"
+#include "main/code_021018d0.h"
+#include "sound_archive_open_and_lookup.h"
+#include "registers.h"
+#include "main/code_020ee564.h"
+#include "main/code_020ce6d0.h"
+#include "main/code_020f3ca0.h"
+#include "main/code_020f48ec.h"
+#include "main/code_020f6cd8.h"
+#include "main/code_020fadd4.h"
+#include "vram_transfer_queue.h"
+#include "main/code_020f9bd4.h"
+#include "main/code_02106454.h"
+#include "main/code_0210759c.h"
+#include "main/code_020ef118.h"
+#include "main/code_02103da8.h"
+#include "main/code_0211ae24.h"
+#include "main/code_0211becc.h"
+#include "main/code_0211f270.h"
+#include "main/code_0211fe38.h"
+#include "main/code_0212101c.h"
+#include "main/code_021228f4.h"
+#include "main/code_02124520.h"
+#include "code_0209ef38.h"
+#include "code_020a16b8.h"
+#include "main/code_020a322c.h"
+#include "main/code_02121e38.h"
+#include "code_020a42e4.h"
+#include "code_020a4f9c.h"
+#include "main/code_02109b54.h"
+#include "main/code_020f66a4.h"
+#include "main/code_0210a7a4.h"
+#include "main/code_020fda08.h"
+#include "main/code_021049f0.h"
+
+struct Unk020ff1b4X data_02146044[73] = {
+    {1, "icon_item_toy"},
+    {2, "icon_item_care"},
+    {3, "icon_item_music"},
+    {4, "icon_item_sports"},
+    {5, "icon_item_accessories"},
+    {6, "icon_item_clock"},
+    {7, "icon_item_dust"},
+    {8, "keyboard"},
+    {9, "script"},
+    {10, "cns_item_group"},
+    {11, "cns_item_list"},
+    {12, "cns_item_detail"},
+    {13, "cns_main_menu"},
+    {14, "cns_item_list_accessories"},
+    {15, "dog_select"},
+    {16, "wallpaper"},
+    {17, "cns_option_group"},
+    {18, "cns_option_system"},
+    {19, "cns_op_p_info"},
+    {20, "cns_op_p_icon"},
+    {21, "cns_op_birth"},
+    {22, "cns_friend_info"},
+    {23, "cns_op_rec"},
+    {24, "keep"},
+    {25, "faith"},
+    {26, "showerMode"},
+    {27, "cns_home"},
+    {28, "cns_home_clock"},
+    {29, "shop_normal"},
+    {30, "shop_discount"},
+    {31, "shop_recycle"},
+    {32, "shop_reform"},
+    {33, "shop_kennel"},
+    {34, "shop_group"},
+    {35, "shop_detail"},
+    {36, "shop_detail_normal"},
+    {37, "shop_detail_discount"},
+    {38, "shop_detail_recycle"},
+    {39, "shop_detail_reform"},
+    {40, "shop_detail_kennel"},
+    {41, "kennel_portal"},
+    {42, "kennel_choice"},
+    {43, "map_00"},
+    {44, "map_01"},
+    {45, "hotel_portal"},
+    {46, "hotel_select"},
+    {47, "shop_mainbg_normal"},
+    {48, "shop_mainbg_normal_blur"},
+    {49, "shop_mainbg_discount"},
+    {50, "shop_mainbg_discount_blur"},
+    {51, "shop_mainbg_recycle"},
+    {52, "shop_mainbg_recycle_blur"},
+    {53, "shop_mainbg_reform"},
+    {54, "hotel_mainbg"},
+    {55, "hotel_mainbg_blur"},
+    {56, "reform_mainbg_north"},
+    {57, "reform_mainbg_country"},
+    {58, "reform_mainbg_one_room_j"},
+    {59, "reform_mainbg_japanese"},
+    {60, "reform_mainbg_one_room_n"},
+    {61, "reform_mainbg_american"},
+    {62, "reform_mainbg_space"},
+    {63, "reform_mainbg_desk"},
+    {64, "cns_dog_info_top"},
+    {65, "cns_dog_info_compe"},
+    {66, "trick_list"},
+    {67, "friend_list"},
+    {68, "title_00"},
+    {69, "title_01"},
+    {70, "title_02"},
+    {71, "title_03"},
+    {72, "reform_mainbg_beach"},
+    {0, "???"},
+};
+
+struct Unk02145f98B *data_02145f98[43] = {
+    &data_021447d8, &data_02144840, &data_02144eb0, &data_02146ee0, &data_02147000, &data_021449c8, &data_02144894,
+    &data_02144b1c, &data_02144c2c, &data_02144a9c, &data_0214480c, &data_02145598, &data_0214575c, &data_021458fc,
+    &data_02145a60, &data_0214b324, &data_0214b3e4, &data_0214b6a8, &data_0214b7e4, &data_0214b8d8, &data_0214bbbc,
+    &data_0214bcbc, &data_02146298, &data_0213dd8c, &data_0213dfb0, &data_0213dad4, &data_0213d1d0, &data_0213de78,
+    &data_0213e0fc, &data_0213e26c, &data_0214bad4, &data_0214b9c4, &data_0213e4f4, &data_0213e610, &data_021475f4,
+    &data_02144d1c, &data_02147964, &data_02144df8, &data_02145360, &data_02146dec, &data_02146e20, &data_02144840,
+    &data_02144840};

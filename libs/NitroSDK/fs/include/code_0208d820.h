@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "data_02129424.h"
+#include "data_0212941c.h"
 
 struct Unk0215433c;
 

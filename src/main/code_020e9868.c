@@ -37,6 +37,7 @@
 #include "main/code_020f8f04.h"
 #include "main/code_020ff1b4.h"
 #include "main/code_021049f0.h"
+#include "main/data_02130fb0.h"
 
 #pragma explicit_zero_data on
 u16 data_021445e8[2] = L"";

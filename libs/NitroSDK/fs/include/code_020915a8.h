@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "data_02129424.h"
+#include "data_0212941c.h"
 
 struct Unk0200cf88;
 struct NNSSndSeqPlayer;
@@ -38,7 +39,6 @@ struct Unk02154578 {
     /* 40 */ s32 mUnk_40;
 };
 
-extern const u8 data_0212941c[];
 extern const u8 data_0212bae4[];
 extern const struct Unk0212baec data_0212baec[];
 extern const struct Unk0212baec data_0212bb0c[];

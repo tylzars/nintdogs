@@ -21,6 +21,7 @@
 #include "screen_data_unpack.h"
 #include "vram_transfer_queue.h"
 #include "registers.h"
+#include "main/data_02145a40.h"
 
 u16 data_0214628c[2] = {2, 0xffff};
 u16 data_02146290[2] = {1, 0xffff};

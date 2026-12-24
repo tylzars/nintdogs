@@ -13,6 +13,7 @@
 #include "code_0203574c.h"
 #include "code_0203de80.h"
 #include "ov003/code_02195e78.h"
+#include "code_020142a4.h"
 
 static inline u16 func_02015b08_inline2(u16 a0) {
     struct Unk0214da84 *v1 = data_0214da84;

@@ -12,6 +12,7 @@
 #include "code_020362a8.h"
 #include "code_020ab418.h"
 #include "code_02099940.h"
+#include "code_02027884.h"
 
 s16 data_02139a90[6] = {2400, 2000, 1600, 1200, 600, 0};
 
@@ -26,8 +27,6 @@ struct Unk0200cf88 *func_02036258(struct Unk0200cf88 *a0) {
     }
     return 0;
 }
-
-u8 data_02139e42[10] = {3, 3, 3, 3, 3, 3, 3, 0, 0, 0};
 
 void *func_02036224(struct Unk02014188 *a0) {
     s32 v1;
@@ -293,7 +292,7 @@ void func_02035978(struct Unk02035780 *a0, s32 a1) {
         func_02035b44(a0, &b0, 1, a1);
         v3 = data_0214da84->mUnk_60;
         if (v3 != 0 && func_0200c0ec(v3) == 1) {
-            v4 = data_02139e42[a0->mUnk_8d];
+            v4 = data_02139e0c[6][a0->mUnk_8d];
             func_0200c0d8(v3, &b4);
             v5 = func_02009bc0(&b4, (Vec3 *) a0->mUnk_2a0) - v4 * (v4 << 0xe);
             if (v5 < b0) {
@@ -371,7 +370,7 @@ void func_02035780(struct Unk02035780 *a0) {
         func_02035b44(a0, &b0, 0, 1);
         v2 = data_0214da84->mUnk_60;
         if (v2 != 0 && func_0200c0ec(v2) == 1) {
-            v3 = data_02139e42[a0->mUnk_8d];
+            v3 = data_02139e0c[6][a0->mUnk_8d];
             func_0200c0d8(v2, &b4);
             v4 = func_02009bc0(&b4, (Vec3 *) a0->mUnk_2a0) - v3 * (v3 << 0xe);
             if (v4 < b0) {

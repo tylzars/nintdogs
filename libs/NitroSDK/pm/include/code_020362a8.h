@@ -28,8 +28,6 @@ struct Unk02036768Y {
     /* c */ s32 pad_0c[1];
 };
 
-extern s8 data_0213f5ec[][12];
-
 s32 func_020362a8(void *a0, void *a1);
 void func_0203647c(struct Unk0200cf88 *a0);
 s32 func_02036768(struct Unk0200cf88 *a0, struct Unk02036768 *a1, Vec3 *a2, Vec3 *a3, s16 *a4);

@@ -150,10 +150,7 @@ struct Unk0213942c {
     /* 0 */ s32 mUnk_00[19];
 };
 
-extern u8 data_02139014[];
-extern struct Unk02139044 data_02139044[];
-extern struct Unk0213942c data_0213942c[];
-extern u8 data_02139e0c[6][9];
+extern u8 data_02139e0c[7][9];
 
 s32 func_02027884(struct Unk02027884 *a0, struct Unk0200cf88 *a1);
 void func_02027aac(struct Unk0200cf88 *a0, s32 a1, s32 a2);

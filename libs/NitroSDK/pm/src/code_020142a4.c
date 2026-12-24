@@ -19,6 +19,25 @@
 #include "code_0203de80.h"
 #include "code_02041914.h"
 #include "ov003/code_02195e78.h"
+#include "code_0200347c.h"
+#include "code_02008d74.h"
+#include "code_02009688.h"
+#include "code_0202fd60.h"
+#include "code_02030d5c.h"
+#include "code_020315a8.h"
+#include "itcm/code_01ff8058.h"
+#include "main/code_020208f4.h"
+#include "main/code_020300c0.h"
+#include "main/code_020306f0.h"
+#include "main/code_02031854.h"
+#include "main/code_02031f6c.h"
+#include "main/code_02037130.h"
+#include "ov004/code_02169ec8.h"
+#include "code_02074848.h"
+#include "code_02099940.h"
+
+struct Unk02139a24 data_02139a24 = {(s32(*)()) func_0201d1dc, (s32(*)()) func_0202f694, (s32(*)()) func_0202f5a8,
+                                    (s32(*)()) func_0202f4b8, (s32(*)()) func_0202f3cc, (s32(*)()) func_0202f2dc};
 
 void (*data_02139a0c[6])() = {func_02015184, func_02015184, func_02015184, func_02014f54, func_02014da4, func_02014ba0};
 

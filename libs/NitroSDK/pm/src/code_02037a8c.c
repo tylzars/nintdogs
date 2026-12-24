@@ -12,6 +12,7 @@
 #include "code_0203820c.h"
 #include "main/code_02037130.h"
 #include "code_02099940.h"
+#include "data_02134fa8.h"
 
 static inline s32 func_02038094_inline2(s32 a0) {
     if (a0 < 0xccd) {

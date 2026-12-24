@@ -4,6 +4,7 @@
 #include "code_02070c3c.h"
 #include "data_02129424.h"
 #include "code_02088dd0.h"
+#include "data_0212941c.h"
 
 struct Unk02097a2c;
 struct Unk020992dcV;

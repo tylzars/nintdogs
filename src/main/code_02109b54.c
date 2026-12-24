@@ -29,6 +29,7 @@
 #include "screen_data_unpack.h"
 #include "registers.h"
 #include "main/code_02108e70.h"
+#include "main/data_02131330.h"
 
 u16 data_021475ec[4] = {1, 2, 0xffff, 0};
 u16 data_02147918[4] = {0, 1, 0xffff, 0};

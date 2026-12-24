@@ -25,6 +25,7 @@
 #include "main/code_020e7f0c.h"
 #include "main/code_02111e28.h"
 #include "model_set_and_texture_getters.h"
+#include "main/data_02130fb0.h"
 
 struct Unk02159e78B *data_02159e78;
 

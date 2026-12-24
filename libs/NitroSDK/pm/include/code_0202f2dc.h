@@ -37,7 +37,6 @@ struct Unk02135154 {
     /* 0 */ struct Unk02135154B mUnk_00[9];
 };
 
-extern struct Unk02135154 data_02135154[];
 extern u16 data_02139acc[];
 extern u16 data_02139bbc[];
 extern u16 data_02139be4[];

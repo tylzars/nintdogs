@@ -9,7 +9,6 @@ struct Unk0215a028;
 extern u8 data_02144904[];
 extern u8 data_02144918[];
 extern u8 data_02144930[];
-extern struct Unk02145f98B *data_02145f98[];
 
 void func_020ee564(void);
 void func_020ee6cc(void);

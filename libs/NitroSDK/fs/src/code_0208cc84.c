@@ -25,6 +25,8 @@
 #include "code_0209649c.h"
 #include "itcm/code_01ffd8f8.h"
 #include "data_02129424.h"
+#include "data_0212941c.h"
+#include "data_0213cf48.h"
 
 static inline s32 func_0208d540_inline(s32 a0, s32 a1) {
     struct Unk02154350 *v1;

@@ -213,7 +213,6 @@ struct Unk01ffb34cI {
 };
 
 extern void (*data_0213a1a4[])(void *);
-extern void (*data_02137084[])(void *);
 extern struct Unk01ffb34cG data_02139f0c[];
 extern void (*data_02139ea8[])(void *);
 extern struct Unk01ffb34cI data_02139d50[8];

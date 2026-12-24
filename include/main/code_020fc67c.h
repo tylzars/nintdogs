@@ -56,13 +56,6 @@ struct Unk020fd7f4 {
     /* 1c5c */ struct Unk020fda08 mUnk_1c5c;
 };
 
-extern u16 data_02146708[];
-extern u16 data_02146778[];
-extern u16 data_021467e8[];
-extern u16 data_02146960[];
-extern u16 data_021469e4[];
-extern u16 data_02146a68[];
-
 void func_020fc67c(struct Unk020fd7f4 *a0, s32 a1, s32 a2);
 void func_020fc804(struct Unk020fd7f4 *a0, s32 a1, s32 a2);
 void func_020fcc54(struct Unk020fd7f4 *a0, s32 a1, s32 a2);

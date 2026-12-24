@@ -35,6 +35,7 @@
 #include "ov005/code_021627bc.h"
 #include "ov006/code_02161f1c.h"
 #include "ov006/code_02162b8c.h"
+#include "main/data_02130fb0.h"
 
 void *func_020d7678(void *a0) {
     s32 v1;

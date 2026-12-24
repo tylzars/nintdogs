@@ -23,8 +23,6 @@ struct Unk0208bad4D {
     /* 8 */ struct Unk0208c298 mUnk_08[];
 };
 
-extern const struct Unk0208bad4D *data_0213cf48[];
-
 s32 func_0208b340(struct Unk0208ad24 *a0);
 s32 func_0208b39c(struct Unk0208ad24 *a0);
 s32 func_0208b3dc(struct Unk0208ad24 *a0, s32 a1, s32 a2);

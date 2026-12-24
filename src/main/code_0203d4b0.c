@@ -2,6 +2,8 @@
 #include "code_0203de80.h"
 #include "main/code_020208f4.h"
 #include "code_02099940.h"
+#include "data_02134fa8.h"
+#include "code_020073e4.h"
 
 static inline struct Unk020208f4K *func_0203d4b0_inline(struct Unk02028ca0 *a0, s32 a1) {
     if (a1 < 0 || a1 >= 0x14) {

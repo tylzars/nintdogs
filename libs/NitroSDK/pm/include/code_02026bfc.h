@@ -652,7 +652,6 @@ struct Unk02139e4c {
 
 void MI_Copy48B(const void *a0, void *a1);
 void MTX_Identity43_(MtxFx43 *a0);
-extern struct Unk021390a8 data_021390a8[];
 extern struct Unk02139e4c data_02139e4c;
 extern u16 data_ov003_02198808[];
 

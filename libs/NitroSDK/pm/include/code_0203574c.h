@@ -30,7 +30,6 @@ struct Unkov006_0215e870 {
 };
 
 extern s16 data_02139a90[];
-extern u8 data_02139e42[];
 
 s32 func_0203574c(struct Unk0200cf88 *a0);
 void func_02035780(struct Unk02035780 *a0);

@@ -8,12 +8,6 @@ struct Unk0206ab00;
 struct Unk02081174;
 struct Unk0214da84;
 
-extern s32 (*data_0213845c[])();
-extern s32 (*data_02138468[])();
-extern s32 (*data_02138474[])();
-extern s32 (*data_02138480[])();
-extern s32 (*data_0213848c[])();
-extern s32 (*data_02138498[])();
 extern u8 data_02139a44[3];
 extern u16 data_02139a54[3];
 

@@ -14,8 +14,6 @@ struct Unk02139a24 {
     /* 14 */ s32 (*mUnk_14)();
 };
 
-extern struct Unk02139a24 data_02139a24;
-
 void func_02014f54(struct Unk0200cf88 *a0, s32 a1);
 void func_02015184(struct Unk0200cf88 *a0, s32 a1);
 void func_02015328(struct Unk0200cf88 *a0);

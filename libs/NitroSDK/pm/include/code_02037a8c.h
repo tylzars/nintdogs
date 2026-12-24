@@ -45,8 +45,6 @@ struct Unk02037ed0 {
     /* 488 */ s32 mUnk_488;
 };
 
-extern s16 data_02135014[][3][6];
-
 void func_02037a8c(struct Unk0200cf88 *a0, s32 a1);
 void func_02037b2c(struct Unk0200cf88 *a0);
 void func_02037c00(struct Unk0200cf88 *a0, s32 a1);

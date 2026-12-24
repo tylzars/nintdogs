@@ -17,9 +17,7 @@
 #include "screen_data_unpack.h"
 #include "vram_transfer_queue.h"
 #include "registers.h"
-
-s32 data_02145a40[4] = {0x14, 0x15, 0x16, 0x17};
-s32 data_02145a50[4] = {0x18, 0x19, 0x1a, 0x1b};
+#include "main/data_02145a40.h"
 
 void func_02103d4c(struct Unk02103848 *a0) {
     func_02103da8(a0);

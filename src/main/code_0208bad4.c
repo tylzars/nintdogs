@@ -19,6 +19,7 @@
 #include "code_02098c60.h"
 #include "sound_archive_open_and_lookup.h"
 #include "sound_heap_allocation_and_levels.h"
+#include "data_0213cf48.h"
 
 u8 data_0213ce98[24] = "/Audio/PitchCent.tbl";
 

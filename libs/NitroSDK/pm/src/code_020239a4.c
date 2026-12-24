@@ -8,6 +8,7 @@
 #include "code_02094890.h"
 #include "main/code_020208f4.h"
 #include "main/code_020cfe78.h"
+#include "data_02134fa8.h"
 
 void func_02024144(void) {}
 

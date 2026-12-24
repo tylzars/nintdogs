@@ -40,10 +40,6 @@ struct Unk02043bbcC {
     /* 8 */ u16 mUnk_08[4];
 };
 
-extern struct Unk02043bbcB data_02135464[][5];
-extern struct Unk02043bbcC data_02134fc4[];
-extern u8 data_021350a4[];
-extern u8 data_021350ba[];
 extern s16 data_02139b88[];
 
 void func_02043bbc(void);

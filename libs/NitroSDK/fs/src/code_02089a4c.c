@@ -35,6 +35,7 @@
 #include "registers.h"
 #include "code_02044898.h"
 #include "data_02129424.h"
+#include "data_0212941c.h"
 
 const s16 data_02129378[10] = {0x78, 0x7f, 0x6e, 0x64, 0x5f, 0x64, 0x69, 0x5a, 0x5f, 0};
 u16 data_0213ce90 = 0xf;

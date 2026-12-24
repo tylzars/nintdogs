@@ -31,6 +31,7 @@
 #include "tick_counter_and_alarm_init.h"
 #include "vram_transfer_queue.h"
 #include "registers.h"
+#include "main/data_02131330.h"
 
 u8 data_ov004_0216e1d8[36] = "TakeWalk/Map2D/block_map_obj.bnbl";
 u8 data_ov004_0216e1fc[36] = "TakeWalk/Map2D/block_map_obj.bncl";

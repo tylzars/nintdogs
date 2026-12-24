@@ -32,7 +32,6 @@ struct Unk020ff1b4X {
 };
 
 extern u8 *data_021456a4[];
-extern struct Unk020ff1b4X data_02146044[73];
 extern struct Unk020fbe04B *data_0215a02c;
 
 void *func_020ff1b4(s32 a0);

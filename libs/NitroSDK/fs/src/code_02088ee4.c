@@ -29,6 +29,7 @@
 #include "code_02098c60.h"
 #include "itcm/code_01ffd8f8.h"
 #include "sound_heap_allocation_and_levels.h"
+#include "data_0212941c.h"
 
 enum func_02089348_enum { func_02089348_enum_0 };
 

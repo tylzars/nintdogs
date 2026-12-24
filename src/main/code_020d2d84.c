@@ -248,10 +248,7 @@ void func_020d2d84(void) {
             MIi_CpuClear16(v1, o->mUnk_00, o->mUnk_10);
             a0 = data_02159e64;
             t = a0->mUnk_a0;
-            {
-                struct Unk020d2d84 b2 = {0x5048};
-                c2 = b2;
-            }
+            c2.mUnk_00 = data_02130f98;
             b = func_020d2d84_inline();
             b.mUnk_00_0 = (0x50 - func_020cb534(data_02159e5c, (u16 *) t, 5, a0->mUnk_84)) / 2;
             a0->mUnk_a0 = func_020cacf0(b1, data_02159e5c, a0->mUnk_5c, c2, b, 1, 5, t, 9, a0->mUnk_84);
@@ -304,3 +301,5 @@ void func_020d2d84(void) {
             break;
     }
 }
+
+const u16 data_02130f98 = 0x5048;
