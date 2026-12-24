@@ -119,7 +119,15 @@ struct Unk020c95fcZ {
 struct Unk021153a0 {
     /* 00 */ s32 pad_00[8];
     /* 20 */ u16 mUnk_20;
-    /* 22 */ u8 pad_22[0x66];
+    /* 22 */ u8 pad_22[0x2];
+    /* 24 */ s32 mUnk_24;
+    /* 28 */ s32 mUnk_28;
+    /* 2c */ s32 mUnk_2c;
+    /* 30 */ s32 mUnk_30;
+    /* 34 */ s32 mUnk_34;
+    /* 38 */ s32 mUnk_38;
+    /* 3c */ u8 mUnk_3c[0x24];
+    /* 60 */ u8 pad_60[0x28];
     /* 88 */ s32 mUnk_88;
     /* 8c */ s16 mUnk_8c;
     /* 8e */ u8 pad_8e[0x2];

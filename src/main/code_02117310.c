@@ -1,4 +1,7 @@
 #include "main/code_02117310.h"
+#include "code_02006724.h"
+#include "code_0206810c.h"
+#include "code_020681f8.h"
 #include "code_02002e40.h"
 #include "code_0200347c.h"
 #include "code_02005a68.h"
@@ -115,6 +118,51 @@ void func_02117e08(struct Unk021178b0 *a0) {
     }
     func_0208b3dc(&a0->mUnk_190, 0, v8 >> 5);
     v1->mUnk_04 = v1->mUnk_00;
+}
+
+static inline void func_02117c60_inline(Vec3 *v, s64 s) {
+    if ((s64) v->x * v->x + (s64) v->y * v->y + (s64) v->z * v->z >= s) {
+        func_02006a20(v, v);
+    }
+}
+
+void func_02117c60(struct Unk021178b0 *a0, struct Unk02117c60Z *a1) {
+    Vec3 b0;
+    Vec3 b12;
+    Vec3 b24;
+    Vec3 b36;
+    s64 v1;
+
+    func_02044980(a0->mUnk_9c);
+    b0.x = NNS_G3dGlb.mUnk_4c;
+    b0.y = NNS_G3dGlb.mUnk_58;
+    b0.z = NNS_G3dGlb.mUnk_64;
+    b0.x >>= 2;
+    b0.y >>= 2;
+    b0.z >>= 2;
+    b24 = *(Vec3 *) &data_02159e94->mUnk_1c->mUnk_48;
+    b36.x = b24.x >> 2;
+    b36.y = b24.y >> 2;
+    b36.z = b24.z >> 1;
+    VEC_Add(&b24, &b0, &b24);
+    v1 = *(s64 *) &data_02124d24;
+    func_02117c60_inline(&b24, v1);
+    b12.x = 0;
+    b12.y = 0x1000;
+    b12.z = 0;
+    VEC_Subtract(&b12, &b36, &b12);
+    func_02117c60_inline(&b12, v1);
+    VEC_CrossProduct(&b12, &b24, &b0);
+    VEC_CrossProduct(&b0, &b12, &b24);
+    a1->mUnk_00 = b0.x;
+    a1->mUnk_04 = b0.y;
+    a1->mUnk_08 = b0.z;
+    a1->mUnk_0c = b12.x;
+    a1->mUnk_10 = b12.y;
+    a1->mUnk_14 = b12.z;
+    a1->mUnk_18 = b24.x;
+    a1->mUnk_1c = b24.y;
+    a1->mUnk_20 = b24.z;
 }
 
 // non-matching: size, frame: 20 bytes larger (0x180 vs 0x16c); 61 words differ (first +0x0)

@@ -74,9 +74,11 @@ struct Unk02087e90 {
     /* 2c */ s32 mUnk_2c;
     /* 30 */ s32 mUnk_30;
     /* 34 */ s32 mUnk_34;
-    /* 38 */ u8 pad_38[0x14];
+    /* 38 */ u8 pad_38[0xc];
+    /* 44 */ u8 *mUnk_44;
+    /* 48 */ s32 mUnk_48;
     /* 4c */ FSArchive *mUnk_4c;
-    /* 50 */ u8 pad_50[0x4];
+    /* 50 */ s32 *mUnk_50;
 };
 
 struct Unk021508e8 {
