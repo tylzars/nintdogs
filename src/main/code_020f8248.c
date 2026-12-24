@@ -33,7 +33,6 @@ u8 data_02144e60[16] = "/script.NCLR";
 u8 data_02144e70[16] = "/script.NCLR";
 u8 data_02144e80[16] = "/bg_script.NCGR";
 #pragma explicit_zero_data on
-u8 data_02144e90[4] = {0, 0, 0, 0};
 #pragma explicit_zero_data off
 u8 data_02144e94[16] = "/bg_script.NSCR";
 
@@ -564,7 +563,7 @@ void func_020f8248(struct Unk020f8248Z *a0) {
     func_020fa340();
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_838 = 1;
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 1;
-    func_020ed458(9, data_02144e70, data_02144e80, data_02144e90, data_02144e94);
+    func_020ed458(9, data_02144e70, data_02144e80, (u8 *) "", data_02144e94);
     func_020fa2b0(1);
     func_020ed59c(2, 2, 5);
     a0->mUnk_00 = 0;

@@ -21,13 +21,4 @@ struct Unkov004_02161a8cY {
     /* 4 */ struct Unkov004_02161a8cX mUnk_04[8];
 };
 
-extern u8 data_ov004_0216e1d8[];
-extern u8 data_ov004_0216e1fc[];
-extern u8 data_ov004_0216e220[];
-extern u8 data_ov004_0216e248[];
-extern u8 data_ov004_0216e26c[];
-extern u8 data_ov004_0216e28c[];
-extern u8 data_ov004_0216e2b0[];
-extern u8 data_ov004_0216e2d0[];
-
 void func_ov004_02161a8c(s32 *a0);

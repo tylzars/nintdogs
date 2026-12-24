@@ -41,7 +41,6 @@ u8 data_02145998[28] = "/ht_dogSelect_obj_00.NCLR";
 u8 data_021459b4[28] = "/ht_dogSelect_bg_00.NCLR";
 u8 data_021459d0[28] = "/ht_dogSelect_bg_00.NCGR";
 #pragma explicit_zero_data on
-u8 data_021459ec[4] = {0, 0, 0, 0};
 #pragma explicit_zero_data off
 u8 data_021459f0[28] = "/ht_dogSelect_bg_00.NSCR";
 u8 data_02145a0c[12] = "/keep.bnbl";
@@ -392,7 +391,7 @@ void func_021018d0(struct Unk021018d0Y *a0) {
     func_021032f0(2, v5);
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_838 = 3;
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 0;
-    func_020ed458(0xf, data_021459b4, data_021459d0, data_021459ec, data_021459f0);
+    func_020ed458(0xf, data_021459b4, data_021459d0, (u8 *) "", data_021459f0);
     v6 = 0;
     v7 = a0->mUnk_04;
     v8 = 0;

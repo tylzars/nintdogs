@@ -16,7 +16,6 @@
 #include "registers.h"
 #include "code_02074848.h"
 
-u8 data_02139a40[4] = {0, 0, 1, 0};
 
 static inline struct Unk02027f7c *func_020208f4_inline(s32 i) {
     if (i < 0 || i >= 3) {
@@ -374,7 +373,7 @@ void func_020208f4(void) {
                 }
                 {
                     s16 j;
-                    struct Unk020208f4M v17 = *(struct Unk020208f4M *) data_02139a40;
+                    struct Unk020208f4M v17 = {{0, 0, 1}};
                     Vec3 v18[2];
 
                     func_0202285c(v2, &v18[0], &v18[1]);

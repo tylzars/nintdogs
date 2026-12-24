@@ -522,7 +522,6 @@ u8 data_02144a84[24] = "/fs_mainMenu_obj.NCLR";
 u8 data_02144ad0[16] = "/note01.NCLR";
 u8 data_02144ae0[16] = "/note01.NCGR";
 #pragma explicit_zero_data on
-u8 data_02144af0[4] = {0, 0, 0, 0};
 #pragma explicit_zero_data off
 u8 data_02144af4[16] = "/note01_nsc.bin";
 u8 data_02144b50[20] = "/item_list_bg.NSCR";
@@ -630,7 +629,7 @@ void func_020f01e8(void) {
 }
 
 void func_020f01a8(void) {
-    func_020ed458(0, data_02144ad0, data_02144ae0, data_02144af0, data_02144af4);
+    func_020ed458(0, data_02144ad0, data_02144ae0, (u8 *) "", data_02144af4);
 }
 
 void func_020f01a4(void) {}

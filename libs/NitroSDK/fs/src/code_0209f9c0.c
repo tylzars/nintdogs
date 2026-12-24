@@ -32,7 +32,6 @@ u8 data_0213e03c[24] = "/item_group_obj.NCLR";
 u8 data_0213e054[24] = "/recycle_group_bg.NCLR";
 u8 data_0213e06c[24] = "/recycle_group_bg.NCGR";
 #pragma explicit_zero_data on
-u8 data_0213e084[4] = {0, 0, 0, 0};
 #pragma explicit_zero_data off
 u8 data_0213e088[20] = "/recycle_group.NSCR";
 u8 data_0213e09c[24] = "/ht_shopUp_bg_02.NCLR";
@@ -315,7 +314,7 @@ void func_0209f9c0(struct Unk0209f9c0Z *a0) {
     func_021034d8(2, v4);
     func_0210334c(2, v5);
     func_021032f0(2, v6);
-    func_020ed458(0x22, data_0213e054, data_0213e06c, data_0213e084, data_0213e088);
+    func_020ed458(0x22, data_0213e054, data_0213e06c, (u8 *) "", data_0213e088);
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_838 = 5;
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 1;
     func_020ff1b4(0x33);

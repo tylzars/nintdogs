@@ -33,7 +33,6 @@
 #include "main/code_020ca3a8.h"
 
 s32 data_0213ea2c = 0x40000;
-struct Unk0213eaa8 data_0213eaa8 = {{-1, 0, 0, -1, 0, 0}};
 s16 data_02155600;
 
 void func_020abf28(struct Unk020abcfc *a0) {
@@ -99,7 +98,11 @@ void func_020abcfc(struct Unk020abcfc *a0) {
             return;
         case 4:
             v4 = &b24;
-            v4->mUnk_00 = data_0213eaa8.mUnk_00;
+            {
+                struct Unk0213eaa8B b25 = {-1, 0, 0, -1, 0, 0};
+
+                v4->mUnk_00 = b25;
+            }
             func_020b23f4((struct Unk021249c8 *) a0, (s32(*)()) func_020abf28, v4);
             return;
         case 5:

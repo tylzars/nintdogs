@@ -26,11 +26,11 @@
 #include "main/code_0203ec80.h"
 #include "main/code_020ca3a8.h"
 
-const u8 data_0212bf6c[16] = {0x6a, 0x6f, 0x69, 0x6e, 0x74, 0x30, 0x33, 0, 0, 0, 0, 0, 0, 0, 0, 0};
-const u8 data_0212bf7c[16] = {0x6a, 0x6f, 0x69, 0x6e, 0x74, 0x30, 0x31, 0, 0, 0, 0, 0, 0, 0, 0, 0};
-const u8 data_0212bf8c[16] = {0x6a, 0x6f, 0x69, 0x6e, 0x74, 0x30, 0x32, 0, 0, 0, 0, 0, 0, 0, 0, 0};
-const u8 data_0212bf9c[16] = {0x6a, 0x6f, 0x69, 0x6e, 0x74, 0x30, 0x34, 0, 0, 0, 0, 0, 0, 0, 0, 0};
-const u8 data_0212bfac[16] = {0x6a, 0x6f, 0x69, 0x6e, 0x74, 0x30, 0x35, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+const u8 data_0212bf6c[16] = "joint03";
+const u8 data_0212bf7c[16] = "joint01";
+const u8 data_0212bf8c[16] = "joint02";
+const u8 data_0212bf9c[16] = "joint04";
+const u8 data_0212bfac[16] = "joint05";
 s32 data_0213e9d4 = 0x42;
 s32 data_0213e9d8 = 0xfd7;
 s32 data_0213e9f0 = 0xccd;

@@ -33,12 +33,6 @@ struct Unkov019_0215f6bc *func_ov019_0215f240(void) {
 
 void (*data_ov019_0215f278[6])() = {func_ov019_0215ed30, func_ov019_0215ed2c, func_ov019_0215ed28,
                                     func_ov019_0215ed24, func_ov019_0215ed20, func_ov019_0215ed1c};
-u8 data_ov019_0215f5f0[24] = "/Field/Test_Room.nsbmd";
-u8 data_ov019_0215f608[28] = "/Item/Model/Bwlg_b_a.nsbmd";
-u8 data_ov019_0215f624[28] = "/Item/Model/cube_a.nsbmd";
-u8 data_ov019_0215f640[28] = "/Item/Model/domino_a.nsbmd";
-u8 data_ov019_0215f65c[28] = "/Item/Model/hoop_a.nsbmd";
-u8 data_ov019_0215f678[24] = "/Shadow/Dg_shadow.nsbmd";
 struct Unk020ca3a8 *data_ov019_0215f6b4;
 struct Unkov019_0215ee18Z *data_ov019_0215f6b8;
 struct Unkov019_0215ef64U data_ov019_0215f6bc;
@@ -66,12 +60,12 @@ struct Unk02159e2c *func_ov019_0215ef64(void *a0) {
     struct Unk020ca604 *v8;
     struct Unk020c90bc b0;
 
-    v1 = func_020c7020(a0, data_ov019_0215f5f0);
-    v2 = func_020c7020(a0, data_ov019_0215f608);
-    v3 = func_020c7020(a0, data_ov019_0215f624);
-    v4 = func_020c7020(a0, data_ov019_0215f640);
-    v5 = func_020c7020(a0, data_ov019_0215f65c);
-    v6 = func_020c7020(a0, data_ov019_0215f678);
+    v1 = func_020c7020(a0, (u8 *) "/Field/Test_Room.nsbmd");
+    v2 = func_020c7020(a0, (u8 *) "/Item/Model/Bwlg_b_a.nsbmd");
+    v3 = func_020c7020(a0, (u8 *) "/Item/Model/cube_a.nsbmd");
+    v4 = func_020c7020(a0, (u8 *) "/Item/Model/domino_a.nsbmd");
+    v5 = func_020c7020(a0, (u8 *) "/Item/Model/hoop_a.nsbmd");
+    v6 = func_020c7020(a0, (u8 *) "/Shadow/Dg_shadow.nsbmd");
     func_020c9304(a0);
     data_ov019_0215f6b4 = func_020ca3a8(a0, v1);
     data_ov019_0215f6b0 = func_020ca3a8(a0, v2);

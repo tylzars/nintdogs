@@ -49,7 +49,7 @@ struct Unk020e58c4 {
     /* 74f0 */ s16 mUnk_74f0;
 };
 
-extern u8 data_021442f0[];
+extern s16 data_021442f0;
 extern s16 data_02159e70;
 
 void func_020d7d24(struct Unk0207d42cB **a0, s32 a1, s32 a2);

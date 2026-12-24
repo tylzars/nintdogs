@@ -24,12 +24,6 @@ struct Unk020d3bb0M {
     /* c */ u8 pad_0c[0x8];
 };
 
-const u8 data_02130fa8[4] = {0x20, 0x50, 0, 0};
-const u8 data_02130fa4[4] = {8, 0x10, 0, 0};
-const u8 data_02130fa0[4] = {0x40, 0x50, 0, 0};
-const u8 data_02130f9c[4] = {0x48, 0x50, 0, 0};
-const u8 data_02130fac[4] = {8, 0x10, 0, 0};
-
 static inline void func_020d3bb0_inline(s32 a0, struct Unk0209b160B *a1, s32 a2) {
     if (a0 != 0) {
         NNS_GfdRegisterNewVramTransferTask(0xb, 0x480, a1->mUnk_0c[0] + a2, 0x180);
@@ -91,7 +85,11 @@ s32 func_020d3bb0(struct Unk0209d90cW *a0) {
     v4 = v3;
     *(u16 *) (b30) = 0xffff;
     MIi_CpuClear16(*(u16 *) b30, v3->mUnk_00, v4->mUnk_10);
-    b89 = *(struct Unk020d2d84 *) data_02130f9c;
+    {
+        struct Unk020d2d84 b94 = {0x5048};
+
+        b89 = b94;
+    }
     {
         struct Unk020d2d84B b2 = {0};
 
@@ -194,8 +192,16 @@ s32 func_020d3bb0(struct Unk0209d90cW *a0) {
                     a0->mUnk_94 = 4;
                     v22 = a0->mUnk_68;
                     v24 = func_020cbc18((struct Unk020cb9f8 *) (a0->mUnk_88), b48.mUnk_08);
-                    b90 = *(struct Unk020d2d84 *) data_02130fa0;
-                    b91 = *(struct Unk020d2d84 *) data_02130fa4;
+                    {
+                        struct Unk020d2d84 b95 = {0x5040};
+
+                        b90 = b95;
+                    }
+                    {
+                        struct Unk020d2d84 b96 = {0x1008};
+
+                        b91 = b96;
+                    }
                     *(u16 *) b34 = data_02130f94[0] |
                                    ((data_02130f94[0] << 0xc) | (data_02130f94[0] << 8) | (data_02130f94[0] << 4));
                     MIi_CpuClear16(*(u16 *) b34, v22->mUnk_00, v22->mUnk_10);
@@ -218,8 +224,16 @@ s32 func_020d3bb0(struct Unk0209d90cW *a0) {
 
                         v34 = (&a0->mUnk_60)[v31];
                         v35 = func_020cbc18((struct Unk020cb9f8 *) (a0->mUnk_88), (&b48.mUnk_08)[v31]);
-                        b92 = *(struct Unk020d2d84 *) data_02130fa8;
-                        b93 = *(struct Unk020d2d84 *) data_02130fac;
+                        {
+                            struct Unk020d2d84 b97 = {0x5020};
+
+                            b92 = b97;
+                        }
+                        {
+                            struct Unk020d2d84 b98 = {0x1008};
+
+                            b93 = b98;
+                        }
                         v37 = data_02130f94[v31];
                         *(u16 *) (b36) = v37 | ((v37 << 0xc) | (v37 << 8) | (v37 << 4));
                         MIi_CpuClear16(*(u16 *) b36, v34->mUnk_00, v34->mUnk_10);

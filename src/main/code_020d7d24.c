@@ -20,7 +20,7 @@
 #include "main/code_020e4f5c.h"
 #include "tick_counter_and_alarm_init.h"
 
-u8 data_021442f0[4] = {0xff, 0xff, 0, 0};
+s16 data_021442f0 = -1;
 s16 data_02159e70;
 
 void func_020d8568(void) {
@@ -80,7 +80,7 @@ struct Unk02159e74B *func_020d7f64(void *a0, void *a1) {
 
     v1 = (func_020038a8(a0, 0x3c));
     v1->mUnk_00 = *(s16 *) &data_02159e7c->mUnk_08;
-    v2 = *(s16 *) data_021442f0;
+    v2 = data_021442f0;
     if (v2 != -1) {
         v1->mUnk_00 = v2;
     }

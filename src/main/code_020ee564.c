@@ -52,7 +52,6 @@
 
 u8 data_02144904[20] = "/ht_map_bg_00.NCLR";
 u8 data_02144918[20] = "/ht_map_bg_00.NCGR";
-u8 data_0214492c[4] = {0, 0, 0, 0};
 u8 data_02144930[20] = "/ht_map_bg_00.NSCR";
 
 struct Unk02145f98B *data_02145f98[43] = {
@@ -72,7 +71,7 @@ void func_020ef098(s32 *a0) {
     *a0 = 0;
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_838 = 3;
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 0;
-    func_020ed458(0x2b, data_02144904, data_02144918, data_0214492c, data_02144930);
+    func_020ed458(0x2b, data_02144904, data_02144918, (u8 *) "", data_02144930);
     func_020f4b0c();
     func_02003d80(0x10);
 }

@@ -38,7 +38,6 @@ extern u8 data_02144a68[];
 extern u8 data_02144a84[];
 extern u8 data_02144ad0[];
 extern u8 data_02144ae0[];
-extern u8 data_02144af0[];
 extern u8 data_02144af4[];
 extern u8 data_02144b50[];
 extern u8 data_02144b64[];

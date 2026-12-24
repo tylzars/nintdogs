@@ -52,7 +52,6 @@ u8 data_0214ba44[24] = "/fs_dogReport_obj.NCLR";
 u8 data_0214ba5c[24] = "/fs_dogReport_bg.NCLR";
 u8 data_0214ba74[24] = "/fs_dogReport_bg.NCGR";
 #pragma explicit_zero_data on
-u8 data_0214ba8c[4] = {0, 0, 0, 0};
 #pragma explicit_zero_data off
 u8 data_0214ba90[24] = "/fs_dogReport_bg.NSCR";
 
@@ -222,7 +221,7 @@ void func_0212172c(struct Unk02120a10 *a0) {
     } while (v34 < 3);
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_838 = 3;
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 0;
-    func_020ed458(0x41, data_0214ba5c, data_0214ba74, data_0214ba8c, data_0214ba90);
+    func_020ed458(0x41, data_0214ba5c, data_0214ba74, (u8 *) "", data_0214ba90);
 }
 
 void func_02121728(void) {}

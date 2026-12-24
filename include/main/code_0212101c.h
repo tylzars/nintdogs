@@ -42,7 +42,6 @@ extern u8 data_0214ba34[];
 extern u8 data_0214ba44[];
 extern u8 data_0214ba5c[];
 extern u8 data_0214ba74[];
-extern u8 data_0214ba8c[];
 extern u8 data_0214ba90[];
 extern struct Unk02145f98B data_0214b8d8;
 extern struct Unk02145f98B data_0214b9c4;

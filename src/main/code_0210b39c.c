@@ -47,7 +47,7 @@
 #include "code_020b23f4.h"
 #include "fixed_divide_and_square_root.h"
 
-const u8 data_02131664[16] = {0x54, 0x6f, 0x79, 0x5f, 0x61, 0x5f, 0x6e, 0x65, 0x6a, 0x69, 0, 0, 0, 0, 0, 0};
+const u8 data_02131664[16] = "Toy_a_neji";
 u8 data_02149fe0[20] = "%s:Toy_a_walk.nsbca";
 u8 data_02149ff4[20] = "%s:Toy_a_neji.nsbca";
 

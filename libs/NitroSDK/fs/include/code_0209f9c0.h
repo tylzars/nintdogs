@@ -21,7 +21,6 @@ extern u8 data_0213e020[];
 extern u8 data_0213e03c[];
 extern u8 data_0213e054[];
 extern u8 data_0213e06c[];
-extern u8 data_0213e084[];
 extern u8 data_0213e088[];
 extern u8 data_0213e09c[];
 extern u8 data_0213e0b4[];

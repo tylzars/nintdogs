@@ -52,7 +52,6 @@ struct Unk020c3b60C;
 struct Unk020c3f04;
 struct Unk0210d688;
 struct Unk021249c8;
-struct Unk0213eaa8;
 struct Unk0213eaa8B;
 struct Unk02159e0c;
 struct Unkov005_021639d8;
@@ -389,10 +388,6 @@ struct Unk0210d688 {
     /* 14 */ s32 mUnk_14;
 };
 
-struct Unk0213eaa8 {
-    /* 0 */ struct Unk0213eaa8B mUnk_00;
-};
-
 struct Unkov005_021639d8 {
     /* 00 */ s16 mUnk_00;
     /* 02 */ u8 pad_02[0x2];
@@ -424,7 +419,6 @@ struct Unkov005_02164100 {
 };
 
 extern s32 data_0213ea2c;
-extern struct Unk0213eaa8 data_0213eaa8;
 extern s16 data_02155600;
 
 void func_020ab418(struct Unk020ab418 *a0);

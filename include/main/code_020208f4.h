@@ -71,6 +71,5 @@ struct Unk020208f4M {
 
 extern u8 data_02134fa8[][5];
 extern struct Unk02138ed4 data_02138ed4;
-extern u8 data_02139a40[];
 
 void func_020208f4(void);

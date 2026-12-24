@@ -27,7 +27,6 @@ u8 data_0214b390[20] = "/optionTop_obj.NCLR";
 u8 data_0214b3a4[20] = "/optionTop_bg.NCLR";
 u8 data_0214b3b8[20] = "/optionTop_bg.NCGR";
 #pragma explicit_zero_data on
-u8 data_0214b3cc[4] = {0, 0, 0, 0};
 #pragma explicit_zero_data off
 u8 data_0214b3d0[20] = "/optionTop_bg.NSCR";
 
@@ -110,7 +109,7 @@ void func_0211b2d8(struct Unk0211ae3c *a0) {
     func_021032f0(2, v4);
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_838 = 1;
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 1;
-    func_020ed458(0x11, data_0214b3a4, data_0214b3b8, data_0214b3cc, data_0214b3d0);
+    func_020ed458(0x11, data_0214b3a4, data_0214b3b8, (u8 *) "", data_0214b3d0);
     a0->mUnk_04 = 0;
     a0->mUnk_00 = 0;
     a0->mUnk_14c = func_0210303c(2, 4);

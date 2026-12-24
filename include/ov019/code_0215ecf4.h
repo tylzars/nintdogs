@@ -33,12 +33,6 @@ struct Unkov019_0215ef64U {
 };
 
 extern void (*data_ov019_0215f278[])();
-extern u8 data_ov019_0215f5f0[];
-extern u8 data_ov019_0215f608[];
-extern u8 data_ov019_0215f624[];
-extern u8 data_ov019_0215f640[];
-extern u8 data_ov019_0215f65c[];
-extern u8 data_ov019_0215f678[];
 extern struct Unk020ca3a8 *data_ov019_0215f6b4;
 extern struct Unkov019_0215ee18Z *data_ov019_0215f6b8;
 extern struct Unkov019_0215ef64U data_ov019_0215f6bc;
