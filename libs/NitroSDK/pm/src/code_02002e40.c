@@ -100,9 +100,7 @@ void func_02003250(struct Unk02003250Z *a0) {
     } while (v1 == 0);
     if (func_02068d30() == 0) {
         GX_SetBankForBG(4);
-        goto l40;
     }
-l40:;
     GX_DispOn();
     GXx_SetMasterBrightness_(&reg_GX_MASTER_BRIGHT, 0);
     GX_SetGraphicsMode(1, 0, 1);

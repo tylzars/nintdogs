@@ -9,10 +9,15 @@ struct Unk0207e154Y {
     /* 4 */ u32 mUnk_04;
 };
 
+struct Unk0207e154X {
+    /* 0 */ struct Unk0207e154Y mUnk_00;
+    /* 8 */ u32 mUnk_08;
+};
+
 struct Unk0207e154Z {
     /* 00 */ FSArchive mUnk_00;
     /* 50 */ NNSiFndArchiveHeader *mUnk_50;
-    /* 54 */ struct Unk0207e154Y *mUnk_54;
+    /* 54 */ struct Unk0207e154X *mUnk_54;
     /* 58 */ u8 *mUnk_58;
 };
 

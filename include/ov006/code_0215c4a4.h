@@ -68,7 +68,7 @@ void func_ov006_0215e148(struct DogObject *a0);
 
 struct Unkov006_0215e870;
 
-s32 func_ov006_0215e870(void *a0, struct Unkov006_0215e870 *a1, s32 a2, s32 a3);
+s32 func_ov006_0215e870(struct DogObject *a0, struct Unkov006_0215e870 *a1, s32 a2, s32 a3);
 void func_ov006_0215ea88(void *a0);
 void func_ov006_0215ea94(void *a0);
 void func_ov006_0215eaa0(void *a0);

@@ -29,6 +29,8 @@
 #include "code_02074a80.h"
 #include "code_02077a28.h"
 #include "itcm/code_01ffde40.h"
+#include "linked_list_add_remove_and_walk.h"
+#include "texture_pattern_anim_lookup.h"
 #include "registers.h"
 #include "sin_cos_table.h"
 
@@ -159,7 +161,8 @@ s32 func_ov009_0215a47c(void) {
     void *v3;
     void *v4;
     struct Unk020bad7c *v5;
-    struct Unkov009_0215a47cY *v6;
+    NNSG3dResMdlSet *v6;
+    NNSG3dResDictEntryHeader *v20;
     s32 v8;
     NNSG3dResMdl *v7;
     void *v9;
@@ -215,8 +218,9 @@ s32 func_ov009_0215a47c(void) {
     NNS_GfdInitFrmPlttVramManager(0x8000, 1);
     v19 = func_ov009_0215a47c_enum;
     NNS_G3dResDefaultSetup((NNSG3dResFileHeader *) v19);
-    v6 = (struct Unkov009_0215a47cY *) NNS_G3dGetMdlSet((NNSG3dResFileHeader *) v19);
-    v7 = (NNSG3dResMdl *) ((u8 *) v6 + *(s32 *) ((u8 *) v6 + v6->mUnk_0e + 0xc));
+    v6 = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) v19);
+    v20 = OFFSET_PTR(NNSG3dResDictEntryHeader, &v6->mDict, v6->mDict.mOfsEntry);
+    v7 = OFFSET_PTR(NNSG3dResMdl, v6, v20->mUnk_04);
     func_020c6edc(v1);
     data_ov009_0215ad80->mUnk_dc[0] = func_020c7184(v1, v19);
     data_ov009_0215ad80->mUnk_dc[1] = func_020c7184(v1, 4);

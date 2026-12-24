@@ -45,14 +45,9 @@ s32 CTRDG_IsExisting(void) {
     CTRDGi_LockByProcessor(CTRDGi_Work[1], &lock);
     CTRDGi_ChangeLatestAccessCycle(&savedCycle);
     cartridge = (CartridgeHeaderBuffer *) HW_CTRDG_ROM;
-    if (cartridge->mUnk_b2[0] == 0x96 && moduleInfo->mIdHalfword != cartridge->mIdHalfword) {
-        goto bad;
-    }
-    if (cartridge->mUnk_b2[0] != 0x96 && moduleInfo->mIdHalfword != *(u16 *) (HW_CTRDG_ROM + 0x1fffe)) {
-        goto bad;
-    }
-    if (moduleInfo->mIdWord != cartridge->mIdWord && moduleInfo->mIsAgbCartridge != 0) {
-    bad:
+    if ((cartridge->mUnk_b2[0] == 0x96 && moduleInfo->mIdHalfword != cartridge->mIdHalfword) ||
+        (cartridge->mUnk_b2[0] != 0x96 && moduleInfo->mIdHalfword != *(u16 *) (HW_CTRDG_ROM + 0x1fffe)) ||
+        (moduleInfo->mIdWord != cartridge->mIdWord && moduleInfo->mIsAgbCartridge != 0)) {
         result = 0;
         moduleInfo->mDetectPullOut = 1;
     }

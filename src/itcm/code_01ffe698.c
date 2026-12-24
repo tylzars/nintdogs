@@ -132,7 +132,7 @@ void func_01ffe698(NNSG3dRS *a0, u32 a1) {
             } else if ((v20 & 8) != 0) {
                 v21 = (v20 & 0xf0) >> 4;
                 v22 = *(s16 *) v18;
-                v23 = *(s16 *) (v18 + 2);
+                v23 = ((const s16 *) v18)[1];
                 MI_Zero36B(v4->mRot.mElements);
                 v18 += 4;
                 v24 = (v17->mFlag & 0x100) != 0 ? -0x1000 : 0x1000;
@@ -149,14 +149,14 @@ void func_01ffe698(NNSG3dRS *a0, u32 a1) {
                 v4->mRot.mElements[data_02130dbc[v21][3]] = v22;
             } else {
                 v4->mRot.mElements[0] = v17->mRotFirst;
-                v4->mRot.mElements[1] = *(s16 *) v18;
-                v4->mRot.mElements[2] = *(s16 *) (v18 + 2);
-                v4->mRot.mElements[3] = *(s16 *) (v18 + 4);
-                v4->mRot.mElements[4] = *(s16 *) (v18 + 6);
-                v4->mRot.mElements[5] = *(s16 *) (v18 + 8);
-                v4->mRot.mElements[6] = *(s16 *) (v18 + 0xa);
-                v4->mRot.mElements[7] = *(s16 *) (v18 + 0xc);
-                v25 = *(s16 *) (v18 + 0xe);
+                v4->mRot.mElements[1] = ((const s16 *) v18)[0];
+                v4->mRot.mElements[2] = ((const s16 *) v18)[1];
+                v4->mRot.mElements[3] = ((const s16 *) v18)[2];
+                v4->mRot.mElements[4] = ((const s16 *) v18)[3];
+                v4->mRot.mElements[5] = ((const s16 *) v18)[4];
+                v4->mRot.mElements[6] = ((const s16 *) v18)[5];
+                v4->mRot.mElements[7] = ((const s16 *) v18)[6];
+                v25 = ((const s16 *) v18)[7];
                 v18 += 0x10;
                 v4->mRot.mElements[8] = v25;
             }

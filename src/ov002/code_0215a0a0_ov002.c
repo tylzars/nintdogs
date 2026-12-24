@@ -12,6 +12,7 @@
 #include "code_0207e124.h"
 #include "main/code_020c6858.h"
 #include "main/code_020c78f4.h"
+#include "main/code_020d6808.h"
 #include "screen_data_unpack.h"
 #include "sound_archive_open_and_lookup.h"
 #include "vram_transfer_queue.h"
@@ -21,12 +22,12 @@ struct Unkov002_0215a300Y *data_ov002_0215a8e0;
 
 static inline void func_ov002_0215a5ac_inline(struct Unkov002_0215a5ac *a0, NNSG2dBinaryFileHeader *a1,
                                               NNSG2dBinaryFileHeader *a2, NNSG2dBinaryFileHeader *a3) {
-    NNSG2dBinaryBlockHeader *b0;
+    struct Unkov006_02162ef8C *b0;
 
     a0->mUnk_00 = func_02006b68(a1)->mRawData;
     a0->mUnk_04 = func_02006b9c(a2)->mUnk_14;
-    if (NNS_G2dGetUnpackedScreenData(a3, &b0) != 0) {
-        a0->mUnk_08 = (u8 *) b0 + 0xc;
+    if (NNS_G2dGetUnpackedScreenData(a3, (NNSG2dBinaryBlockHeader **) &b0) != 0) {
+        a0->mUnk_08 = &b0->mUnk_0c;
     }
 }
 

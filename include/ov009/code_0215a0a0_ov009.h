@@ -11,8 +11,6 @@ struct Unk0214cf5cB;
 struct Unkov009_0215a14cX;
 struct Unkov009_0215a360;
 struct Unkov009_0215a47cU;
-struct Unkov009_0215a47cY;
-
 struct Unkov009_0215a360 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
@@ -46,11 +44,6 @@ struct Unkov009_0215a47cU {
 struct Unkov009_0215a14cX {
     /* 0 */ u8 pad_00[0x4];
     /* 4 */ u16 mUnk_04;
-};
-
-struct Unkov009_0215a47cY {
-    /* 0 */ u8 pad_00[0xe];
-    /* e */ u16 mUnk_0e;
 };
 
 extern struct Unkov009_0215a47cU *data_ov009_0215ad80;

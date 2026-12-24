@@ -223,7 +223,7 @@ void func_ov014_0215a170(void) {
 
 s32 func_ov014_0215a0a0(void) {
     s32 v1;
-    s32 v2;
+    struct Unk02007344 *v2;
 
     v1 = 1;
     func_ov014_0215a4c4();
@@ -235,9 +235,9 @@ s32 func_ov014_0215a0a0(void) {
             v1 = 0;
         }
         func_02003fa4();
-        v2 = (s32) data_ov014_0215a840->mUnk_398;
-        func_0208022c((void *) (*(s32 *) v2), *(s32 *) (v2 + 0x10));
-        func_02007344((struct Unk02007344 *) data_ov014_0215a840->mUnk_398, 0, 0);
+        v2 = data_ov014_0215a840->mUnk_398;
+        func_0208022c(v2->mUnk_00.mUnk_00, v2->mUnk_10);
+        func_02007344(data_ov014_0215a840->mUnk_398, 0, 0);
         func_02003eec();
     } while (v1 != 0);
     func_02003cf0(0x3c);

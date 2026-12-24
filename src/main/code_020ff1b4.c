@@ -198,16 +198,14 @@ struct Unk021482b8B *func_020ff59c(s32 a0, s32 a1) {
     struct Unk021482b8B *v1;
 
     v1 = data_021482b8;
-    if (v1->mUnk_04 == -1) {
-        goto done;
+    if (v1->mUnk_04 != -1) {
+        do {
+            if (v1->mUnk_02 == a1 && v1->mUnk_00 == a0) {
+                return v1;
+            }
+            v1++;
+        } while (v1->mUnk_04 != -1);
     }
-    do {
-        if (v1->mUnk_02 == a1 && v1->mUnk_00 == a0) {
-            return v1;
-        }
-        v1++;
-    } while (v1->mUnk_04 != -1);
-done:
     return 0;
 }
 

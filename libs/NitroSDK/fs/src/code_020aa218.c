@@ -1556,8 +1556,11 @@ void func_020abb48(s32 a0) {
     func_020a7108((s32(*)()) func_020abbcc, func_020abb70);
 }
 
-s32 func_020abb3c(void *a0) {
-    return *(s32 *) ((u8 *) *(s32 *) ((u8 *) a0 + 0x214) + 8);
+s32 func_020abb3c(struct ItemObject *a0) {
+    struct Unk020abaa4B *v1;
+
+    v1 = a0->mWork;
+    return v1->mUnk_08;
 }
 
 void func_020abaa4(struct ItemObject *a0, s32 a1) {
@@ -1879,7 +1882,7 @@ void func_020ab154(s32 a0, MtxFx43 *a1) {
             func_02006a20(&b108, &b108);
         }
         func_01ff832c(-0x666, &b108, &b84, &b120);
-        MI_Copy48B((u8 *) v3 + 0x20, a1);
+        MI_Copy48B(&v3->mUnk_20, a1);
         MTX_Scale43_(&b132, v5, v5, v5);
         func_01ff810c(&b132, a1, a1);
         v8 = b120.z;
@@ -1962,7 +1965,7 @@ void func_020aaee8(s32 a0, MtxFx43 *a1) {
     } else {
         v5 = FX_Div(0xb33, 0x1000);
         func_020bd064(v3, 3, &b108);
-        MI_Copy48B((u8 *) v3 + 0x80, a1);
+        MI_Copy48B(&v3->mUnk_80, a1);
         MTX_Scale43_(&b120, v5, v5, v5);
         func_01ff810c(&b120, a1, a1);
         v8 = b108.z;

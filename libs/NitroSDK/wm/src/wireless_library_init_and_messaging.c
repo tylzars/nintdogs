@@ -187,16 +187,14 @@ s32 WMi_CheckStateEx(s32 paramNum, ...) {
     state = wm9buf->mStatusArea->mState;
     args = (char *) (((u32) (&paramNum) & ~3) + 4);
     result = 3;
-    if (paramNum == 0) {
-        goto done;
+    if (paramNum != 0) {
+        success = 0;
+        do {
+            if (*((s32 *) ((args += 4) - 4)) == state) {
+                result = success;
+            }
+        } while (--paramNum != 0);
     }
-    success = 0;
-    do {
-        if (*((s32 *) ((args += 4) - 4)) == state) {
-            result = success;
-        }
-    } while (--paramNum != 0);
-done:
     return result;
 }
 

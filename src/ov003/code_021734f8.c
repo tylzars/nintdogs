@@ -1169,7 +1169,7 @@ void func_ov003_02179cf4(struct DogObject *a0, s32 a1) {
                 func_0203e5e8(a0, 0x30e);
                 return;
             default:
-                goto done;
+                break;
         }
     } else {
         if (a0->mUnk_470 != 0) {
@@ -1194,7 +1194,6 @@ void func_ov003_02179cf4(struct DogObject *a0, s32 a1) {
                 return;
         }
     }
-done:;
 }
 
 void func_ov003_02179ce4(struct DogObject *a0) {

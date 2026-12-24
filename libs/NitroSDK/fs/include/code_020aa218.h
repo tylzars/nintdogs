@@ -23,6 +23,9 @@ struct Unk020bcfb0;
 struct Unk020ab3d4B {
     /* 00 */ u8 pad_00[0x1c];
     /* 1c */ s32 mUnk_1c;
+    /* 20 */ MtxFx43 mUnk_20;
+    /* 50 */ u8 pad_50[0x30];
+    /* 80 */ MtxFx43 mUnk_80;
 };
 
 extern const u8 data_0212bf6c[];
@@ -291,7 +294,7 @@ void func_020ab948(struct ItemObject *a0);
 void func_020ab968(struct ItemObject *a0, struct Unk0207d42cB **a1);
 s32 func_020aba98(struct ItemObject *a0);
 void func_020abaa4(struct ItemObject *a0, s32 a1);
-s32 func_020abb3c(void *a0);
+s32 func_020abb3c(struct ItemObject *a0);
 void func_020abb48(s32 a0);
 void func_020abb70(struct Unk020abb70 *a0);
 void func_020abbcc(struct Unk02159e0c *a0);

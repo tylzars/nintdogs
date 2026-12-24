@@ -8,7 +8,7 @@
 #include "linked_list_add_remove_and_walk.h"
 
 s32 ArchiveLoadFromMemory(void *archive, char *name, NNSiFndArchiveHeader *header) {
-    struct Unk0207e154Y *v1;
+    struct Unk0207e154X *v1;
     struct Unk0207e154Y *v2;
     struct Unk0207e154Y *v3;
     s32 v5;
@@ -37,7 +37,7 @@ s32 ArchiveLoadFromMemory(void *archive, char *name, NNSiFndArchiveHeader *heade
                     }
                     break;
                 case 0x46415442:
-                    v1 = v6;
+                    v1 = (struct Unk0207e154X *) v6;
                     break;
                 case 0x46494d47:
                     v3 = v6;
@@ -56,8 +56,8 @@ s32 ArchiveLoadFromMemory(void *archive, char *name, NNSiFndArchiveHeader *heade
     if (RegisterArchiveName(&v9->mUnk_00, name, strlen(name)) == 0) {
         return 0;
     }
-    if (LoadArchive(&v9->mUnk_00, v8, (u8 *) v1 + 0xc - v8, v1->mUnk_04 - 0xc, (u8 *) (v2 + 1) - v8, v2->mUnk_04 - 8, 0,
-                    0) != 0) {
+    if (LoadArchive(&v9->mUnk_00, v8, (u8 *) (v1 + 1) - v8, v1->mUnk_00.mUnk_04 - sizeof(*v1), (u8 *) (v2 + 1) - v8,
+                    v2->mUnk_04 - 8, 0, 0) != 0) {
         return 1;
     }
     func_02087670(&v9->mUnk_00);

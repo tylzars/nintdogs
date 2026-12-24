@@ -11933,16 +11933,14 @@ s32 func_02029874(struct DogObject *a0, s32 a1) {
     s32 v1;
     s32 v2;
 
-    if (a0->mConditionKind != 2) {
-        goto done;
+    if (a0->mConditionKind == 2) {
+        v1 = data_02139c48[a0->mUnk_8d];
+        v2 = a0->mSaveData->mUnk_18[5];
+        if (v2 > v1) {
+            a0->mState = a1 + 0x1d5;
+            return 1;
+        }
     }
-    v1 = data_02139c48[a0->mUnk_8d];
-    v2 = a0->mSaveData->mUnk_18[5];
-    if (v2 > v1) {
-        a0->mState = a1 + 0x1d5;
-        return 1;
-    }
-done:
     return 0;
 }
 
@@ -12703,7 +12701,8 @@ void func_02027ed0(void *a0, s32 a1, s32 a2) {
     if (v2 > 0x2710) {
         v2 = 0x2710;
     }
-    *(s16 *) ((u8 *) v1->mSaveData + (s16) a1 * 2 + 0x18) = v2;
+    a1 = (s16) a1;
+    v1->mSaveData->mUnk_18[a1] = v2;
 }
 
 s32 func_02027eb8(void *a0, s32 a1) {
@@ -12726,7 +12725,8 @@ void func_02027e54(struct DogObject *a0, s32 a1, s32 a2) {
     if (v2 > 0x2710) {
         v2 = 0x2710;
     }
-    *(s16 *) ((u8 *) a0->mSaveData + (s16) v1 * 2 + 0x18) = v2;
+    v1 = (s16) v1;
+    a0->mSaveData->mUnk_18[v1] = v2;
 }
 
 s32 func_02027e3c(struct DogObject *a0, s32 a1) {
@@ -12746,7 +12746,8 @@ void func_02027dd8(struct DogObject *a0, s32 a1, s32 a2) {
     if (v2 > 0x2710) {
         v2 = 0x2710;
     }
-    *(s16 *) ((u8 *) a0->mSaveData + (s16) v1 * 2 + 0x18) = v2;
+    v1 = (s16) v1;
+    a0->mSaveData->mUnk_18[v1] = v2;
 }
 
 s32 func_02027dcc(struct Unk02027dcc *a0) {

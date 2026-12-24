@@ -185,14 +185,14 @@ s32 func_020f20b4(void) {
 }
 
 void func_020f2038(s32 a0, s32 a1, s32 a2, s32 a3, u16 a4, s32 a5) {
-    s32 v2;
+    struct Unk020f1e64 *v2;
     struct Unk02085e88 *v1;
 
-    v2 = a1 * 0x1b8 + (*(s32 *) ((u8 *) &data_02159eb8) + 4);
+    v2 = &(&data_02159eb8->mUnk_04)[a1];
     v1 = data_02159e5c;
     func_02085e88(v1, 0xe011);
-    func_020863bc(v1, (struct Unk02086528 *) (v2 + 0x24), a2, a3, a4, a5);
-    *(s32 *) ((u8 *) v2 + 0x38) = 1;
+    func_020863bc(v1, (struct Unk02086528 *) &v2->mUnk_18.mUnk_0c, a2, a3, a4, a5);
+    v2->mUnk_18.mUnk_20 = 1;
 }
 
 s32 func_020f1f90(s32 a0, s32 a1, u16 *a2, u16 a3, u16 a4, u16 a5, u16 a6, u16 a7, u16 a8, u16 a9) {

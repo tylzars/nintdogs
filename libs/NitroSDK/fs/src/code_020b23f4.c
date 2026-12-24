@@ -99,7 +99,7 @@ s32 func_020b2874(void) {
     s16 v1;
 
     for (v1 = 0; v1 < 3; v1++) {
-        if (func_01ffdb08(v1) != 0 && (*(u16 *) ((u8 *) *(s32 *) (&data_02159e7c) + v1 * 0x14 + 0x20) & 4) != 0) {
+        if (func_01ffdb08(v1) != 0 && ((&data_02159e7c->mUnk_20)[v1].mUnk_00 & 4) != 0) {
             return 1;
         }
     }

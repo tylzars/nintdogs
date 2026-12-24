@@ -496,7 +496,7 @@ void func_ov005_02164b18(struct ItemObject *a0) {
     if (a0->mShadow == 0) {
         return;
     }
-    b0 = *(Vec3 *) ((u8 *) data_02159e94->mUnk_1c + 0x48);
+    b0 = data_02159e94->mUnk_1c->mUnk_00.mUnk_48;
     func_01ff832c(data_ov005_02165f7c - data_ov005_02165f78, &b0, &a0->mMotion.mPos, &a0->mShadow->mModelObject.mPos);
     a0->mShadow->mModelObject.mPos.y = 0;
     v8 = func_ov005_02164b18_inline(data_ov005_02165f70, v2);

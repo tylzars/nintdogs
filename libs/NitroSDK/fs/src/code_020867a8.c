@@ -70,56 +70,50 @@ s32 func_02086b68(FSFile *v1) {
     v2 = v1->mFindDirectory;
     v4 = v1->mPath;
     func_020870e4(v1, ARCHIVE_COMMAND_MOVE_DIR_CURSOR);
-    v7 = *v4;
-    if (v7 != 0) {
+    for (v7 = *v4; v7 != 0; v4 += (*v4 != 0) ? 1 : 0, v7 = *v4) {
+        for (v6 = 0; v5 = v4[v6], func_02086b68_inline(v5); v6++) {
+        }
+        if (v5 != 0 || v2 != 0) {
+            v5 = 1;
+        }
+        if (v6 == 0) {
+            return ARCHIVE_RESULT_FAILED;
+        }
+        if (v7 == '.') {
+            if (v6 == 1) {
+                v4 += 1;
+                continue;
+            }
+            if ((v6 == 2) & (v4[1] == '.')) {
+                if (v1->mProp.h.mOwnId != 0) {
+                    SetFileDirectoryByNumber(v1, v1->mParentId);
+                }
+                v4 += 2;
+                continue;
+            }
+        }
+        if (v6 > FS_NAME_MAX) {
+            return ARCHIVE_RESULT_FAILED;
+        }
+        v1->mArg.e.mEntry = (struct FSDirEntry *) &v3;
+        v1->mArg.e.mSkipString = 0;
         do {
-            for (v6 = 0; v5 = v4[v6], func_02086b68_inline(v5); v6++) {
-            }
-            if (v5 != 0 || v2 != 0) {
-                v5 = 1;
-            }
-            if (v6 == 0) {
+            if (func_020870e4(v1, ARCHIVE_COMMAND_LIST_DIR_ENTRY) != ARCHIVE_RESULT_SUCCESS) {
                 return ARCHIVE_RESULT_FAILED;
             }
-            if (v7 == '.') {
-                if (v6 == 1) {
-                    v4 += 1;
-                    goto next;
-                }
-                if ((v6 == 2) & (v4[1] == '.')) {
-                    if (v1->mProp.h.mOwnId != 0) {
-                        SetFileDirectoryByNumber(v1, v1->mParentId);
-                    }
-                    v4 += 2;
-                    goto next;
-                }
-            }
-            if (v6 > FS_NAME_MAX) {
+        } while (v5 != v3.mUnk_0c || v6 != v3.mUnk_10 || func_02086f9c((u8 *) v4, v3.mUnk_14, v6) != 0);
+        if (v5 != 0) {
+            v1->mArg = v3.mUnk_00;
+            v4 += v6;
+            func_020870e4(v1, ARCHIVE_COMMAND_MOVE_DIR_CURSOR);
+        } else {
+            if (v2 != 0) {
                 return ARCHIVE_RESULT_FAILED;
             }
-            v1->mArg.e.mEntry = (struct FSDirEntry *) &v3;
-            v1->mArg.e.mSkipString = 0;
-            do {
-                if (func_020870e4(v1, ARCHIVE_COMMAND_LIST_DIR_ENTRY) != ARCHIVE_RESULT_SUCCESS) {
-                    return ARCHIVE_RESULT_FAILED;
-                }
-            } while (v5 != v3.mUnk_0c || v6 != v3.mUnk_10 || func_02086f9c((u8 *) v4, v3.mUnk_14, v6) != 0);
-            if (v5 != 0) {
-                v1->mArg = v3.mUnk_00;
-                v4 += v6;
-                func_020870e4(v1, ARCHIVE_COMMAND_MOVE_DIR_CURSOR);
-            } else {
-                if (v2 != 0) {
-                    return ARCHIVE_RESULT_FAILED;
-                }
-                v8 = v1->mResult;
-                v8->d.mId = v3.mUnk_00.d.mId;
-                return ARCHIVE_RESULT_SUCCESS;
-            }
-        next:
-            v4 += (*v4 != 0) ? 1 : 0;
-            v7 = *v4;
-        } while (v7 != 0);
+            v8 = v1->mResult;
+            v8->d.mId = v3.mUnk_00.d.mId;
+            return ARCHIVE_RESULT_SUCCESS;
+        }
     }
     if (v2 == 0) {
         return ARCHIVE_RESULT_FAILED;

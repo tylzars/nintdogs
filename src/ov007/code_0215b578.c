@@ -296,7 +296,7 @@ void func_ov007_0215c54c(struct Unkov007_0215c54c *a0) {
     v2 = a0->mUnk_04;
     switch (v2) {
         case 0xa:
-            v3 = *((u8 *) a0 + 0x14);
+            v3 = *(u8 *) &a0->mUnk_14;
             switch (v3) {
                 case 1:
                     data_ov007_0215e7fc->mUnk_124 = 1;
