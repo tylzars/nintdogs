@@ -7,7 +7,8 @@
 void getTransData_(s32 *out, s32 frame, const u32 *desc, const NNSG3dResJntAnm *jntAnm) {
     s32 sample0;
     u32 lastStep;
-    const u8 *values;
+    const s16 *values16;
+    const s32 *values32;
     u32 info;
     u32 indexA;
     u32 frameIndex;
@@ -15,7 +16,8 @@ void getTransData_(s32 *out, s32 frame, const u32 *desc, const NNSG3dResJntAnm *
     u32 indexB;
 
     frameIndex = FROM_FIXED12(frame);
-    values = (const u8 *) jntAnm + desc[1];
+    values16 = OFFSET_PTR(const s16, jntAnm, desc[1]);
+    values32 = OFFSET_PTR(const s32, jntAnm, desc[1]);
     info = desc[0];
     if (info & 0xc0000000) {
         lastStep = (info & 0x1fff0000) >> 16;
@@ -45,12 +47,12 @@ void getTransData_(s32 *out, s32 frame, const u32 *desc, const NNSG3dResJntAnm *
                         indexB = indexA + 1;
                     }
                     if (info & 0x20000000) {
-                        sample0 = ((const s16 *) values)[indexA];
-                        sample1 = ((const s16 *) values)[indexB];
+                        sample0 = values16[indexA];
+                        sample1 = values16[indexB];
                         *out = (sample0 + sample0 + sample0 + sample1) >> 2;
                     } else {
-                        sample0 = ((const s32 *) values)[indexA];
-                        sample1 = ((const s32 *) values)[indexB];
+                        sample0 = values32[indexA];
+                        sample1 = values32[indexB];
                         *out = ((s64) sample0 + sample0 + sample0 + sample1) >> 2;
                     }
                     return;
@@ -62,21 +64,21 @@ void getTransData_(s32 *out, s32 frame, const u32 *desc, const NNSG3dResJntAnm *
             }
         }
         if (info & 0x20000000) {
-            sample0 = ((const s16 *) values)[indexA];
-            sample1 = (&((const s16 *) values)[indexA])[1];
+            sample0 = values16[indexA];
+            sample1 = (&values16[indexA])[1];
             *out = (sample0 + sample1) >> 1;
         } else {
-            sample0 = ((const s32 *) values)[indexA];
-            sample1 = (&((const s32 *) values)[indexA])[1];
+            sample0 = values32[indexA];
+            sample1 = (&values32[indexA])[1];
             *out = (sample0 >> 1) + (sample1 >> 1);
         }
         return;
     }
 single:
     if (info & 0x20000000) {
-        *out = ((const s16 *) values)[frameIndex];
+        *out = values16[frameIndex];
     } else {
-        *out = ((const s32 *) values)[frameIndex];
+        *out = values32[frameIndex];
     }
 }
 
@@ -93,7 +95,8 @@ static inline u32 func_02079428_inline(u32 a0, u32 a1) {
 
 void getTransDataEx_(s32 *out, s32 frame, const u32 *desc, const NNSG3dResJntAnm *jntAnm) {
     u32 lastStep;
-    const u8 *values;
+    const s16 *values16;
+    const s32 *values32;
     s32 fraction;
     s32 sample1;
     s32 stepBits;
@@ -103,25 +106,26 @@ void getTransDataEx_(s32 *out, s32 frame, const u32 *desc, const NNSG3dResJntAnm
     s32 sample0;
 
     frameIndex = FROM_FIXED12(frame);
-    values = (const u8 *) jntAnm + desc[1];
+    values16 = OFFSET_PTR(const s16, jntAnm, desc[1]);
+    values32 = OFFSET_PTR(const s32, jntAnm, desc[1]);
     info = desc[0];
     if (frameIndex == jntAnm->mNumFrame - 1) {
         frameIndex = func_02079428_inline(info, frameIndex);
         if (jntAnm->mFlag & JOINT_ANIM_WRAP_AROUND) {
             stepBits = frame & FIXED12_FRACTION_MASK;
             if (info & 0x20000000) {
-                sample0 = ((const s16 *) values)[frameIndex];
-                fraction = ((const s16 *) values)[0];
+                sample0 = values16[frameIndex];
+                fraction = values16[0];
             } else {
-                sample0 = ((const s32 *) values)[frameIndex];
-                fraction = ((const s32 *) values)[0];
+                sample0 = values32[frameIndex];
+                fraction = values32[0];
             }
             *out = sample0 + ((stepBits * (fraction - sample0)) >> 12);
         } else {
             if (info & 0x20000000) {
-                *out = ((const s16 *) values)[frameIndex];
+                *out = values16[frameIndex];
             } else {
-                *out = ((const s32 *) values)[frameIndex];
+                *out = values32[frameIndex];
             }
         }
         return;
@@ -154,11 +158,11 @@ void getTransDataEx_(s32 *out, s32 frame, const u32 *desc, const NNSG3dResJntAnm
         stepBits = 0;
     }
     if (info & 0x20000000) {
-        sample0 = ((const s16 *) values)[frameIndex];
-        sample1 = (&((const s16 *) values)[frameIndex])[1];
+        sample0 = values16[frameIndex];
+        sample1 = (&values16[frameIndex])[1];
     } else {
-        sample0 = ((const s32 *) values)[frameIndex];
-        sample1 = (&((const s32 *) values)[frameIndex])[1];
+        sample0 = values32[frameIndex];
+        sample1 = (&values32[frameIndex])[1];
     }
     *out = (sample0 * step + ((fraction * (sample1 - sample0)) >> 12)) >> stepBits;
 }
