@@ -2821,6 +2821,10 @@ libs/NitroSDK/fs/src/code_0208a664.c:
     .text       start:0x0208a664 end:0x0208ad24
 
 // provisional: file name and boundaries
+src/main/code_0208ad24.c:
+    .text       start:0x0208ad24 end:0x0208b340
+
+// provisional: file name and boundaries
 libs/NitroSDK/fs/src/code_0208b340.c:
     .text       start:0x0208b340 end:0x0208b948
 

@@ -210,7 +210,8 @@ struct Unk020a74b8U {
     /* 170 */ struct Unk020a74b8X mUnk_170;
     /* 17c */ s32 pad_17c[4];
     /* 18c */ struct Unk020a74b8V *mUnk_18c;
-    /* 190 */ u8 mUnk_190[0x64];
+    /* 190 */ struct Unk0208ad24 mUnk_190;
+    /* 1d4 */ u8 pad_1d4[0x20];
     /* 1f4 */ s32 (*mUnk_1f4)();
     /* 1f8 */ s32 (*mUnk_1f8)();
     /* 1fc */ s32 (*mUnk_1fc)();

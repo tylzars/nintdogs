@@ -69,7 +69,7 @@ void func_020a74b8(struct Unk020a74b8U *a0) {
     s32 v23;
     s32 (*v24)();
     s32 v25;
-    u8 b4[12];
+    struct Unk02089c24 b4;
     u8 b16[12];
 
     if (a0->mUnk_94 == -1) {
@@ -196,13 +196,13 @@ void func_020a74b8(struct Unk020a74b8U *a0) {
                     break;
             }
             if (v23 != 0 && a0->mUnk_88 == 0) {
-                func_020c9bf0(v21, &a0->mUnk_bc, (struct Unk02089c24 *) b4);
-                func_0208ad24(a0->mUnk_190, b4);
+                func_020c9bf0(v21, &a0->mUnk_bc, &b4);
+                func_0208ad24(&a0->mUnk_190, &b4);
             } else {
-                func_0208ad24(a0->mUnk_190, 0);
+                func_0208ad24(&a0->mUnk_190, 0);
             }
         } else {
-            func_0208ad24(a0->mUnk_190, 0);
+            func_0208ad24(&a0->mUnk_190, 0);
         }
     }
     a0->mUnk_16c = 0;
