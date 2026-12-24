@@ -5,7 +5,6 @@
 #include "code_02041bfc.h"
 #include "sound_archive_open_and_lookup.h"
 
-struct Unk020734f4;
 struct Unk0207353cZ;
 struct Unk020737fc;
 struct Unk0207e154;
@@ -17,23 +16,9 @@ struct Unk02087f84;
 struct Unk021508e8;
 struct Unk021541a8;
 
-struct Unk020734f4 {
-    /* 000 */ u8 pad_00[0x44];
-    /* 044 */ s32 mUnk_44;
-    /* 048 */ s32 mUnk_48;
-    /* 04c */ u8 pad_4c[0x10];
-    /* 05c */ struct Unk02087f84 mUnk_5c;
-    /* 0a8 */ u8 pad_a8[0x64];
-    /* 10c */ s32 mUnk_10c;
-    /* 110 */ u8 pad_110[0xc];
-    /* 11c */ s32 mUnk_11c;
-    /* 120 */ u8 pad_120[0x28];
-    /* 148 */ s32 *mUnk_148;
-};
-
 struct Unk0207353cZ {
     /* 0 */ s32 pad_00[2];
-    /* 8 */ struct Unk020734f4 *mUnk_08;
+    /* 8 */ struct Unk021508e8 *mUnk_08;
 };
 
 struct Unk0207e154B {
@@ -92,14 +77,18 @@ struct Unk021508e8 {
     /* 044 */ s32 mUnk_44;
     /* 048 */ s32 mUnk_48;
     /* 04c */ u8 mUnk_4c[16];
-    /* 05c */ struct Unk02087e90 mUnk_5c;
-    /* 0b0 */ u8 pad_b0[0x34];
+    /* 05c */ FSFile mUnk_5c;
+    /* 0a0 */ u8 pad_a0[0x44];
     /* 0e4 */ struct Unk020737fc mUnk_e4;
     /* 0f4 */ u8 pad_f4[0x18];
     /* 10c */ s32 mUnk_10c;
     /* 110 */ s32 mUnk_110;
     /* 114 */ s32 mUnk_114;
-    /* 118 */ u8 pad_118[0x38];
+    /* 118 */ u8 pad_118[0x4];
+    /* 11c */ s32 mUnk_11c;
+    /* 120 */ u8 pad_120[0x28];
+    /* 148 */ s32 *mUnk_148;
+    /* 14c */ u8 pad_14c[0x4];
     /* 150 */ s32 mUnk_150;
     /* 154 */ s32 mUnk_154;
     /* 158 */ u8 pad_158[0x4];
@@ -136,5 +125,5 @@ struct Unk021541a8 {
 extern u8 data_021508c8[];
 extern u8 data_021508d4[];
 
-void func_0207353c(struct Unk020734f4 *a0);
+void func_0207353c(struct Unk021508e8 *a0);
 void func_020735dc(struct Unk021508e8 *a0);

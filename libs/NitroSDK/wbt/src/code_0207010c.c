@@ -7,11 +7,11 @@ void func_02070164(void) {
 }
 
 s16 func_02070154(void) {
-    return (s16) (data_0214f57c);
+    return data_0214f57c;
 }
 
 s16 func_02070144(void) {
-    return (s16) (data_0214f580);
+    return data_0214f580;
 }
 
 void func_02070134(s32 a0) {
@@ -23,9 +23,9 @@ void func_02070124(s32 a0) {
 }
 
 void *func_02070118(void) {
-    return gBlockTransfer;
+    return &gBlockTransfer;
 }
 
 Unk0206dc00E *func_0207010c(void) {
-    return (Unk0206dc00E *) (&data_0214f624);
+    return &data_0214f624;
 }

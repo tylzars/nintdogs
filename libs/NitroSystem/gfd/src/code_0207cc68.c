@@ -26,7 +26,7 @@ void func_0207cf4c(void *a0, s32 a1, s32 a2) {
 
 void func_0207cf1c(u8 *a0, s32 a1, s32 a2) {
     GX_BeginLoadTexPltt();
-    func_0206bf68((const void *) a0, (u32) a1, (u32) a2);
+    func_0206bf68(a0, a1, a2);
     func_0206bf10();
 }
 
@@ -181,8 +181,7 @@ void func_0207ccac(void *a0, s32 a1, s32 a2) {
 void DoTransfer_(NNSGfdVramTransferTask *a0) {
     s32 (*v1)();
 
-    v1 = data_0212926c[((struct Unk0207cc68 *) a0)->mUnk_00];
-    func_0208022c((const void *) ((struct Unk0207cc68 *) a0)->mUnk_04, (u32) ((struct Unk0207cc68 *) a0)->mUnk_0c);
-    v1(((struct Unk0207cc68 *) a0)->mUnk_04, ((struct Unk0207cc68 *) a0)->mUnk_08,
-       ((struct Unk0207cc68 *) a0)->mUnk_0c);
+    v1 = data_0212926c[a0->mType];
+    func_0208022c(a0->mPSrc, a0->mSzByte);
+    v1(a0->mPSrc, a0->mDstAddr, a0->mSzByte);
 }

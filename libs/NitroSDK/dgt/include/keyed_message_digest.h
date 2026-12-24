@@ -13,7 +13,8 @@ typedef struct DGTHash2Context {
     /* 18 */ u32 mBitCountHigh;
     /* 1c */ int mBufferLen;
     /* 20 */ u8 mMessageBlock[0x40];
-    /* 60 */ u8 mUnk_60[8];
+    /* 60 */ int mUnk_60;
+    /* 64 */ int mUnk_64;
 } DGTHash2Context;
 
 void DGT_Hash2CalcHmac(u8 *digest, const u8 *binPtr, u32 binLen, const u8 *keyPtr, s32 keyLen);

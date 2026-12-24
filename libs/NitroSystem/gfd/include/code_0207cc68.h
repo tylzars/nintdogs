@@ -3,16 +3,7 @@
 #include "types.h"
 #include "code_0207cf7c.h"
 
-struct Unk0207cc68;
 struct Unk020d467c;
-struct Unk02140fe8;
-
-struct Unk0207cc68 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ void *mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ struct Unk02140fe8 *mUnk_0c;
-};
 
 extern s32 (*data_0212926c[])();
 

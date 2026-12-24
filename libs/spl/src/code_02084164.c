@@ -43,7 +43,7 @@ void func_02084164(struct Unk02081e6c_112 *a0, struct Unk02085b04 *a1) {
     v4 = v3 >> 0xc;
     v8 = (u32) (v2->mUnk_00 << 0x1c) >> 0x1c;
     if (v8 == 2 || v8 == 3 || (u32) (v8 - 5) <= 4) {
-        func_02085000((struct Unk02085000 *) a0);
+        func_02085000(a0);
     }
     v6 = 0;
     if (v4 <= 0) {
@@ -74,8 +74,7 @@ void func_02084164(struct Unk02081e6c_112 *a0, struct Unk02085b04 *a1) {
                 v13.x = MUL_FIXED12_ROUNDED_S64(v13.x, a0->mUnk_44);
                 v13.y = MUL_FIXED12_ROUNDED_S64(v13.y, a0->mUnk_44);
                 v13.z = 0;
-                func_02084ea0((struct Unk02084ea0 *) &v9->mUnk_14, (struct Unk02084ea0B *) &v13,
-                              (struct Unk02084ea0C *) a0);
+                func_02084ea0(&v9->mUnk_14, &v13, a0);
                 break;
             }
             case 3: {
@@ -86,8 +85,7 @@ void func_02084164(struct Unk02081e6c_112 *a0, struct Unk02085b04 *a1) {
                 v13.x = func_02084164_inline4(((s16 *) data_02124e64)[(v14 >> 4) * 2], a0->mUnk_44);
                 v13.y = func_02084164_inline4(((s16 *) data_02124e64)[(v14 >> 4) * 2 + 1], a0->mUnk_44);
                 v13.z = 0;
-                func_02084ea0((struct Unk02084ea0 *) &v9->mUnk_14, (struct Unk02084ea0B *) &v13,
-                              (struct Unk02084ea0C *) a0);
+                func_02084ea0(&v9->mUnk_14, &v13, a0);
                 break;
             }
             case 4:
@@ -107,8 +105,7 @@ void func_02084164(struct Unk02081e6c_112 *a0, struct Unk02085b04 *a1) {
                     MUL_FIXED12_ROUNDED_S64(MUL_FIXED12_ROUNDED_S64(v13.x, a0->mUnk_44), func_02084164_inline2(0x1000));
                 v13.y =
                     MUL_FIXED12_ROUNDED_S64(MUL_FIXED12_ROUNDED_S64(v13.y, a0->mUnk_44), func_02084164_inline2(0x1000));
-                func_02084ea0((struct Unk02084ea0 *) &v9->mUnk_14, (struct Unk02084ea0B *) &v13,
-                              (struct Unk02084ea0C *) a0);
+                func_02084ea0(&v9->mUnk_14, &v13, a0);
                 break;
             }
             case 8: {
@@ -159,8 +156,7 @@ void func_02084164(struct Unk02081e6c_112 *a0, struct Unk02085b04 *a1) {
                 v13.x = MUL_FIXED12_ROUNDED_S64(v9->mUnk_20.x, a0->mUnk_44);
                 v13.y = MUL_FIXED12_ROUNDED_S64(v9->mUnk_20.y, a0->mUnk_44);
                 v13.z = (s32) (a0->mUnk_48 * (func_02084164_inline() >> 0x17) - (a0->mUnk_48 << 8)) >> 8;
-                func_02084ea0((struct Unk02084ea0 *) &v9->mUnk_14, (struct Unk02084ea0B *) &v13,
-                              (struct Unk02084ea0C *) a0);
+                func_02084ea0(&v9->mUnk_14, &v13, a0);
                 break;
             }
             case 7: {
@@ -172,8 +168,7 @@ void func_02084164(struct Unk02081e6c_112 *a0, struct Unk02085b04 *a1) {
                 v13.y = MUL_FIXED12_ROUNDED_S64(MUL_FIXED12_ROUNDED_S64(v9->mUnk_20.y, a0->mUnk_44),
                                                 func_02084164_inline2(0x1000));
                 v13.z = (s32) (a0->mUnk_48 * (func_02084164_inline() >> 0x17) - (a0->mUnk_48 << 8)) >> 8;
-                func_02084ea0((struct Unk02084ea0 *) &v9->mUnk_14, (struct Unk02084ea0B *) &v13,
-                              (struct Unk02084ea0C *) a0);
+                func_02084ea0(&v9->mUnk_14, &v13, a0);
                 break;
             }
         }

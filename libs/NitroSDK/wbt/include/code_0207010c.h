@@ -5,8 +5,8 @@
 
 extern s16 data_0214f57c;
 extern s16 data_0214f580;
-extern s32 data_0214f624;
-extern u8 gBlockTransfer[];
+extern Unk0206dc00E data_0214f624;
+extern Unk0206dc00F gBlockTransfer;
 
 Unk0206dc00E *func_0207010c(void);
 void *func_02070118(void);

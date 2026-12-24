@@ -20,7 +20,7 @@ void func_0207f83c(void) {
     for (i = 0; i < 16; i++) {
         gThreadSystem.mThreadTable[i] = 0;
     }
-    gCurrentThreadRef = (struct Unk02153e8c **) &gThreadSystem.mCurrent;
+    gCurrentThreadRef = &gThreadSystem.mCurrent;
     data_02153f60.mPriority = 16;
     data_02153f60.mId = 0;
     data_02153f60.mState = 1;

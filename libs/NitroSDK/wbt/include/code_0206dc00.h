@@ -2,8 +2,18 @@
 
 #include "types.h"
 
+typedef struct Unk0206dc00C {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ s32 mUnk_0c;
+    /* 10 */ s32 mUnk_10;
+    /* 14 */ u32 *mUnk_14;
+    /* 18 */ u8 *mUnk_18;
+} Unk0206dc00C;
+
 typedef struct Unk0206dc00 {
-    /* 00 */ u8 mUnk_00[0x1c];
+    /* 00 */ Unk0206dc00C mUnk_00;
     /* 1c */ u32 mUnk_1c[19];
 } Unk0206dc00;
 
@@ -29,16 +39,6 @@ typedef struct Unk0206dc00B {
     /* a0 */ u8 mUnk_a0[0x158];
     /* 1f8 */ Unk0206dc00 mUnk_1f8[16];
 } Unk0206dc00B;
-
-typedef struct Unk0206dc00C {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ u32 *mUnk_14;
-    /* 18 */ u8 *mUnk_18;
-} Unk0206dc00C;
 
 typedef struct Unk0206dc00D {
     /* 00 */ u8 mUnk_00;

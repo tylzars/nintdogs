@@ -1,9 +1,9 @@
+#include "code_0207f4a0.h"
 #include "code_0207f59c.h"
 
 u32 OS_DisableInterrupts(void);
 void func_0207f4bc(void);
 u32 OS_RestoreInterrupts(u32 a);
-extern OSThread **gCurrentThreadRef;
 extern ThreadSystem gThreadSystem;
 
 void SleepThread(u16 *queue) {

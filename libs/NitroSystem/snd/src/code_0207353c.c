@@ -20,13 +20,13 @@ void func_020735dc(struct Unk021508e8 *a0) {
         NNS_SndStrmStop((NNSSndStrm *) a0);
     }
     if (a0->mUnk_10c << 0x1f >> 0x1f != 0) {
-        CancelFile((FSFile *) (&a0->mUnk_5c));
+        CancelFile(&a0->mUnk_5c);
     }
-    func_0207353c((struct Unk020734f4 *) a0);
+    func_0207353c(a0);
     UnlockMutex((OSMutex *) data_021508d4);
 }
 
-void func_0207353c(struct Unk020734f4 *a0) {
+void func_0207353c(struct Unk021508e8 *a0) {
     s32 v1;
     struct Unk0207353cZ *v2;
     struct Unk0207353cZ *v4;
@@ -36,7 +36,7 @@ void func_0207353c(struct Unk020734f4 *a0) {
         return;
     }
     FreeChannel((NNSSndStrmPlayer *) a0);
-    FS_CloseFile((FSFile *) (&a0->mUnk_5c));
+    FS_CloseFile(&a0->mUnk_5c);
     v1 = OS_DisableInterrupts();
     v2 = NNS_FndGetNextListObject((NNSFndList *) data_021508c8, 0);
     if (v2) {

@@ -7,17 +7,16 @@
 #include "code_02071254.h"
 #include "code_020737fc.h"
 
-// non-matching: size, frame: 8 bytes smaller (0xb4 vs 0xbc); 22 words differ (first +0x4)
 s32 func_020719e8(s32 a0, u32 a1, s32 a2, s32 a3, s32 a4) {
-    s32 v1;
-
     func_02071988(0);
     if (sCapParam.mUnk_00 != 0) {
         return 0;
     }
-    v1 = 0;
-    func_0206cbf8((u32) v1, (void *) a0, (u32) ((struct Unk02140fe8 *) a1));
-    func_0208022c((const void *) ((void *) a0), (u32) ((struct Unk02140fe8 *) a1));
+    {
+        vu32 v1 = 0;
+        func_0206cbf8(v1, (void *) a0, a1);
+    }
+    func_0208022c((const void *) a0, a1);
     return func_02071560(0, (void *) a0, (void *) (a0 + (a1 >> 1)), a1 >> 1, a2, 0, 0, 1, a3, a4, 0, 0x7f, 0, 0, 0);
 }
 

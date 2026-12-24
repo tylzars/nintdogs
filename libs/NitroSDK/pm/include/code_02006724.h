@@ -7,6 +7,7 @@
 struct Unk02003798;
 struct Unk020068b4Z;
 struct Unk02006c04;
+struct Unk02073accY;
 struct Unk02006c64B;
 struct Unk02006c64C;
 struct Unk02006cb4;
@@ -44,7 +45,7 @@ struct Unk020068b4Z {
 struct Unk02006c04 {
     /* 0 */ u16 mUnk_00;
     /* 2 */ u16 mUnk_02;
-    /* 4 */ s32 mUnk_04;
+    /* 4 */ struct Unk02073accY *mUnk_04;
 };
 
 struct Unk02006c64B {
@@ -216,7 +217,7 @@ s32 func_02006a20(void *a0, void *a1);
 struct Unk0214cf5cB *func_02006b68(NNSG2dBinaryFileHeader *a0);
 struct Unk0214cf5cB *func_02006b9c(NNSG2dBinaryFileHeader *a0);
 struct Unk0214cf5cB *func_02006bd0(NNSG2dBinaryFileHeader *a0);
-void func_02006c04(struct Unk02006c04 *a0, void *a1, s32 a2, void *a3, s32 a4, s32 a5);
+void func_02006c04(struct Unk02006c04 *a0, void *a1, s32 *a2, void *a3, s32 a4, s32 a5);
 void func_02006c64(struct Unk02006cb4 *a0, struct Unk02006c64B *a1);
 struct Unk02006cb4 *func_02006cb4(struct Unk0207d42cB **a0, s32 a1);
 s32 func_02006d24(s32 a0);

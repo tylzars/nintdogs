@@ -9,7 +9,7 @@
 // non-matching: size: 4 bytes smaller (0x138 vs 0x13c); 14 words differ (first +0x14)
 s32 func_02066388(struct Unk0214ec20 *a0, s32 a1, s32 a2) {
     s32 v1;
-    struct Unk0214ea80 *v2;
+    CardCommandArg *v2;
     s32 v3;
     s32 v4;
 
@@ -21,7 +21,7 @@ s32 func_02066388(struct Unk0214ec20 *a0, s32 a1, s32 a2) {
         }
         func_02066388(a0, 0, 1);
     }
-    func_0208022c((const void *) a0->mUnk_00, (u32) ((struct Unk02140fe8 *) 0x40));
+    func_0208022c(a0->mUnk_00, 0x40);
     DC_WaitWriteBufferEmpty();
     do {
         a0->mUnk_04 = a1;
@@ -38,7 +38,7 @@ s32 func_02066388(struct Unk0214ec20 *a0, s32 a1, s32 a2) {
             SleepThread(0);
         }
         OS_RestoreInterrupts((u32) v3);
-        v4 = a0->mUnk_00->mUnk_00;
+        v4 = a0->mUnk_00->mResult;
         if (v4 != 4) {
             break;
         }

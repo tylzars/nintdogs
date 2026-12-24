@@ -6,13 +6,13 @@
 #include "code_020703a4.h"
 
 void func_02070e4c(NNSSndSeqPlayer **a0, int a1) {
-    struct Unk02070e4cB *v1;
+    NNSSndSeqPlayer *v1;
 
-    v1 = *((struct Unk02070e4cB **) a0);
+    v1 = *a0;
     if (!v1) {
         return;
     }
-    SND_SetPlayerChannelPriority(v1->mUnk_3c, ((s32) a1));
+    SND_SetPlayerChannelPriority(v1->mPlayerNo, a1);
 }
 
 void func_02070e1c(struct Unk02154350 *a0, s32 a1, s32 a2) {

@@ -12,63 +12,61 @@
 #include "code_02083954.h"
 #include "fixed_vector_operations.h"
 #include "code_02084164.h"
+#include "code_020852e0.h"
+#include "code_020827fc.h"
 
-// non-matching: size: 4 bytes smaller (0xc4 vs 0xc8); 27 words differ (first +0x4)
+// non-matching: regs: 18 words differ (first +0x18)
 void func_02081da4(struct Unk02081c64 *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
+    struct Unk02081da4 *v1;
+    ParticleResourceHeader *v2;
+    void (*v3)();
+    ParticleInstance *v5;
+    void (*v6)();
     s32 v7;
 
-    v1 = *(s32 *) ((u8 *) a0 + 0x34);
-    v2 = *(s32 *) ((u8 *) *(s32 *) ((u8 *) v1 + 0x18));
+    v1 = a0->mUnk_34;
+    v2 = v1->mUnk_18->mHeader;
     v3 = 0;
-    SPLUtil_SetTexture((ParticleTexture *) (*(u8 *) ((u8 *) v2 + 0x43) * 0x14 + *(s32 *) ((u8 *) a0 + 0x20)));
-    v4 = (u32) (*(s32 *) ((u8 *) v2) << 0x1a) >> 0x1e;
-    switch (v4) {
-        default:
-            if (v4 == 2) {
-                v3 = (s32) func_02082b78;
-            }
+    SPLUtil_SetTexture(&a0->mUnk_20[v2->mUnk_43]);
+    switch (v2->mFlags.mDrawKind) {
+        case 2:
+            v3 = (void (*)()) func_02082b78;
             break;
         case 0:
-            v3 = (s32) func_02083954;
+            v3 = func_02083954;
             break;
         case 1:
-            v3 = (s32) func_02083238;
+            v3 = func_02083238;
             break;
     }
-    v5 = *(s32 *) ((u8 *) v1 + 8);
-    v6 = (u32) (*(s32 *) ((u8 *) v2) << 0x14) >> 0x1f != 0 ? (s32) SPLUtil_SetTexture : (s32) func_020827f8;
+    v5 = v1->mUnk_08;
+    v6 = v2->mFlags.mHasTextureAnim ? (void (*)()) SPLUtil_SetTexture : (void (*)()) func_020827f8;
     if (v5 == 0) {
         return;
     }
     do {
-        v7 = *(u8 *) ((u8 *) v5 + 0x42);
-        ((s32(*)()) v6)(v7 * 0x14 + *(s32 *) ((u8 *) a0 + 0x20), v7);
-        ((s32(*)()) v3)(a0, v5);
-        v5 = *(s32 *) ((u8 *) v5);
+        v7 = v5->mTextureIndex;
+        v6(&a0->mUnk_20[v7], v7);
+        v3(a0, v5);
+        v5 = v5->mNext;
     } while (v5 != 0);
 }
 
 void func_02081ce0(struct Unk02081c64 *a0) {
     struct Unk02081da4 *v1;
-    struct Unk02081ce0B *v3;
+    struct ParticleResource *v3;
     s32 v4;
-    struct Unk02081ce0 *v5;
+    ParticleInstance *v5;
     void (*v2)();
 
     v1 = a0->mUnk_34;
     v2 = 0;
     v3 = v1->mUnk_18;
-    if ((u32) (v3->mUnk_00->mUnk_00 << 0xf) >> 0x1f == 0) {
+    if (!v3->mHeader->mFlags.mHasChildAnim) {
         return;
     }
-    SPLUtil_SetTexture((ParticleTexture *) (v3->mUnk_14->mUnk_0f * 0x14 + a0->mUnk_20));
-    v4 = (u32) (v3->mUnk_14->mUnk_00 << 0x17) >> 0x1e;
+    SPLUtil_SetTexture(&a0->mUnk_20[v3->mChildAnim->mTextureIndex]);
+    v4 = v3->mChildAnim->mDrawKind;
     switch (v4) {
         default:
             if (v4 == 2) {
@@ -88,29 +86,25 @@ void func_02081ce0(struct Unk02081c64 *a0) {
     }
     do {
         v2(a0, v5);
-        v5 = v5->mUnk_00;
+        v5 = v5->mNext;
     } while (v5);
 }
 
-// non-matching: regs, order: 17 words differ (first +0x18)
 void func_02081c64(struct Unk02081c64 *a0) {
-    struct Unk02081da4C *v1;
-    s32 v2;
+    ParticleResourceHeader *v1;
 
-    v1 = a0->mUnk_34->mUnk_18->mUnk_00;
-    v2 = v1->mUnk_00;
-    if ((u32) (v2 << 0xa) >> 0x1f == 0) {
-        if ((u32) (v2 << 9) >> 0x1f == 0) {
+    v1 = a0->mUnk_34->mUnk_18->mHeader;
+    if (v1->mFlags.mChildrenFirst) {
+        func_02081ce0(a0);
+        if (!v1->mFlags.mHideParticles) {
+            func_02081da4(a0);
+        }
+    } else {
+        if (!v1->mFlags.mHideParticles) {
             func_02081da4(a0);
         }
         func_02081ce0(a0);
-        return;
     }
-    func_02081ce0(a0);
-    if ((u32) (v1->mUnk_00 << 9) >> 0x1f != 0) {
-        return;
-    }
-    func_02081da4(a0);
 }
 
 void func_02081c58(struct Unk02081e6c_112 *a0, struct Unk02085b04 *a1) {
@@ -122,8 +116,8 @@ void func_02081b5c(struct Unk02081b5c *a0, struct Unk02067cbc *a1, struct Unk020
     s32 v2;
     s32 v3;
     s32 v4;
-    struct Unk02081b5cZ *v5;
-    struct Unk02081b5cZ b0;
+    Vec3 *v5;
+    Vec3 b0;
 
     if ((u32) (((u32) (*(*a0->mUnk_18) << 0x1c) >> 0x1c) - 6) > 1) {
         return;
@@ -137,13 +131,13 @@ void func_02081b5c(struct Unk02081b5c *a0, struct Unk02067cbc *a1, struct Unk020
     v4 = VEC_Distance((Vec3 *) a1, (Vec3 *) a2);
     a0->mUnk_48 = v4 / 2;
     v5 = &b0;
-    b0.mUnk_00 = a2->mUnk_00.mUnk_00.mUnk_00.mUnk_00 - a1->mUnk_00.mUnk_00.mUnk_00.mUnk_00;
-    b0.mUnk_04 = a2->mUnk_00.mUnk_00.mUnk_00.mUnk_04 - a1->mUnk_00.mUnk_00.mUnk_00.mUnk_04;
-    b0.mUnk_08 = a2->mUnk_00.mUnk_00.mUnk_00.mUnk_08 - a1->mUnk_00.mUnk_00.mUnk_00.mUnk_08;
-    VEC_Normalize((Vec3 *) v5, (Vec3 *) v5);
-    a0->mUnk_3c = b0.mUnk_00;
-    a0->mUnk_3e = b0.mUnk_04;
-    a0->mUnk_40 = b0.mUnk_08;
+    b0.x = a2->mUnk_00.mUnk_00.mUnk_00.mUnk_00 - a1->mUnk_00.mUnk_00.mUnk_00.mUnk_00;
+    b0.y = a2->mUnk_00.mUnk_00.mUnk_00.mUnk_04 - a1->mUnk_00.mUnk_00.mUnk_00.mUnk_04;
+    b0.z = a2->mUnk_00.mUnk_00.mUnk_00.mUnk_08 - a1->mUnk_00.mUnk_00.mUnk_00.mUnk_08;
+    VEC_Normalize(v5, v5);
+    a0->mUnk_3c = b0.x;
+    a0->mUnk_3e = b0.y;
+    a0->mUnk_40 = b0.z;
 }
 
 s32 func_02081b24(s32 a0, s32 a1) {

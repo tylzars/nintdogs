@@ -106,7 +106,7 @@ void func_0200313c(void) {
     InitOs();
     data_0214cd5c.mUnk_04 = OS_GetTick();
     data_0214cd5c.mUnk_00 = gThreadSystem.mCurrent;
-    func_0207f4a0((struct Unk0207f4a0 *) data_0214cd5c.mUnk_00, 0x100);
+    func_0207f4a0(data_0214cd5c.mUnk_00, 0x100);
     func_020808b0((s32) func_02003250, 0);
     func_020801ac();
     OS_InitTick();

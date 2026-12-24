@@ -2,40 +2,7 @@
 
 #include "types.h"
 
-struct Unk0206f6c4Z;
-struct Unk0206f788Z;
-struct Unk0206f850Z;
 struct Unk0206fe14;
-
-struct Unk0206f6c4Z {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 pad_04[1];
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u16 mUnk_0a;
-    /* 0c */ s32 pad_0c[1];
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 pad_14[21];
-};
-
-struct Unk0206f788Z {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 pad_04[1];
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u16 mUnk_0a;
-    /* 0c */ s32 pad_0c[1];
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 pad_14[21];
-};
-
-struct Unk0206f850Z {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 pad_04[1];
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u16 mUnk_0a;
-    /* 0c */ s32 pad_0c[1];
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 pad_14[21];
-};
 
 struct Unk0206fe14 {
     /* 00 */ s32 mUnk_00;

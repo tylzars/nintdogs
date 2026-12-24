@@ -16,7 +16,7 @@ s32 func_02064584(u8 *a0) {
     if (a0 == 0) {
         return 6;
     }
-    DC_InvalidateRange((void *) v1->mUnk_04, (u32) 0x7b8);
+    DC_InvalidateRange(v1->mUnk_04, 0x7b8);
     func_0206cc88(v1->mUnk_04, a0, 0x7b8);
     return 0;
 }

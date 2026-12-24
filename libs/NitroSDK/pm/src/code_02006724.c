@@ -366,11 +366,11 @@ void func_02006c64(struct Unk02006cb4 *a0, struct Unk02006c64B *a1) {
 }
 
 // non-matching: order: 1 word differs (first +0x10)
-void func_02006c04(struct Unk02006c04 *a0, void *a1, s32 a2, void *a3, s32 a4, s32 a5) {
+void func_02006c04(struct Unk02006c04 *a0, void *a1, s32 *a2, void *a3, s32 a4, s32 a5) {
     s32 v1;
 
     v1 = a0->mUnk_02;
-    a0->mUnk_02 = a0->mUnk_02 + func_02073acc(a0->mUnk_04 + (v1 << 3), (u16) (a0->mUnk_00 - v1), a1, a2, a3, a4, a5);
+    a0->mUnk_02 = a0->mUnk_02 + func_02073acc(a0->mUnk_04 + v1, (u16) (a0->mUnk_00 - v1), a1, a2, a3, a4, a5);
 }
 
 struct Unk0214cf5cB *func_02006bd0(NNSG2dBinaryFileHeader *a0) {
@@ -388,7 +388,7 @@ struct Unk0214cf5cB *func_02006b9c(NNSG2dBinaryFileHeader *a0) {
 
     v1 = &((struct Unk02073a6cB *) FindPartByTag(a0, 0x43484152))->mUnk_08;
     if (((s32) v1->mUnk_14 & 0xf000000) == 0) {
-        func_020739c8((s32) v1);
+        func_020739c8(v1);
     }
     return v1;
 }

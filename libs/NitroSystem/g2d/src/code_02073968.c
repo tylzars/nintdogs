@@ -3,8 +3,8 @@
 #include "code_02006724.h"
 #include "screen_data_unpack.h"
 
-void func_020739c8(s32 a0) {
-    *(s32 *) ((u8 *) a0 + 0x14) += a0;
+void func_020739c8(struct Unk0214cf5cB *a0) {
+    a0->mUnk_14 = (void *) ((s32) a0->mUnk_14 + (s32) a0);
 }
 
 s32 func_02073978(NNSG2dBinaryFileHeader *a0, struct Unk0214cf5cB **a1) {
@@ -15,11 +15,11 @@ s32 func_02073978(NNSG2dBinaryFileHeader *a0, struct Unk0214cf5cB **a1) {
         *a1 = 0;
         return 0;
     }
-    func_02073968((s32) (&v1->mUnk_08));
+    func_02073968(&v1->mUnk_08);
     *a1 = &v1->mUnk_08;
     return 1;
 }
 
-void func_02073968(s32 a0) {
-    *(s32 *) ((u8 *) a0 + 0x14) += a0;
+void func_02073968(struct Unk0214cf5cB *a0) {
+    a0->mUnk_14 = (void *) ((s32) a0->mUnk_14 + (s32) a0);
 }

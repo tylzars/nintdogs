@@ -2,5 +2,18 @@
 
 #include "types.h"
 #include "archive_memory_load.h"
+#include "sound_archive_open_and_lookup.h"
+
+struct Unk0207e154Y {
+    /* 0 */ u32 mUnk_00;
+    /* 4 */ u32 mUnk_04;
+};
+
+struct Unk0207e154Z {
+    /* 00 */ FSArchive mUnk_00;
+    /* 50 */ NNSiFndArchiveHeader *mUnk_50;
+    /* 54 */ struct Unk0207e154Y *mUnk_54;
+    /* 58 */ u8 *mUnk_58;
+};
 
 s32 func_0207e154(void *a0, u8 *a1, NNSiFndArchiveHeader *a2);

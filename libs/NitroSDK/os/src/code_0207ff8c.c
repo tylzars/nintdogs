@@ -27,15 +27,15 @@ s32 func_0207ffb4(struct Unk0207ffb4Z *a0) {
 }
 
 void func_0207ff8c(OSThread *a0, OSMutex *a1) {
-    struct Unk0207ff8cB *v1;
+    OSMutex *v1;
 
-    v1 = ((struct Unk0207ff8c *) a0)->mUnk_80;
+    v1 = a0->mMutexQueue.mTail;
     if (!v1) {
-        ((struct Unk0207ff8c *) a0)->mUnk_7c = ((struct Unk0207ff8cB *) a1);
+        a0->mMutexQueue.mHead = a1;
     } else {
-        ((struct Unk0207ff8c *) a0)->mUnk_7c->mUnk_10 = ((struct Unk0207ff8cB *) a1);
+        a0->mMutexQueue.mHead->mPrev = a1;
     }
-    ((struct Unk0207ff8cB *) a1)->mUnk_0c = v1;
-    ((struct Unk0207ff8cB *) a1)->mUnk_10 = 0;
-    ((struct Unk0207ff8c *) a0)->mUnk_80 = ((struct Unk0207ff8cB *) a1);
+    a1->mNext = v1;
+    a1->mPrev = 0;
+    a0->mMutexQueue.mTail = a1;
 }

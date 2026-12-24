@@ -4,13 +4,13 @@
 
 void *func_0207e0d0(u8 *a0) {
     void *v1;
-    struct Unk0207e0d0Y b0;
+    FSFile b0;
 
     v1 = 0;
-    InitFile((FSFile *) (&b0));
-    if (FS_OpenFile((FSFile *) (&b0), a0) != 0) {
-        v1 = (void *) (b0.mUnk_08->mUnk_58 + b0.mUnk_20);
-        FS_CloseFile((FSFile *) (&b0));
+    InitFile(&b0);
+    if (FS_OpenFile(&b0, a0) != 0) {
+        v1 = ((struct Unk0207e154Z *) b0.mArc)->mUnk_58 + b0.mProp.w.mUnk_04;
+        FS_CloseFile(&b0);
     }
     return v1;
 }

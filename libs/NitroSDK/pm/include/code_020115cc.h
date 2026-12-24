@@ -10,6 +10,8 @@ struct Unk020814a8B;
 struct Unk02085b04;
 struct Unk021444acB;
 struct Unk0215a070;
+struct ParticleResource;
+struct ParticleTexture;
 
 struct Unk020814a8 {
     /* 0 */ struct Unk020814a8B *mUnk_00;
@@ -42,13 +44,14 @@ struct Unk0215a070 {
     /* 00 */ struct Unk021444acB mUnk_00;
     /* 0c */ struct Unk02085b04 mUnk_0c;
     /* 14 */ struct Unk02085b04 mUnk_14;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ struct Unk020814a8 *mUnk_20;
-    /* 24 */ u8 pad_24[0x2];
+    /* 1c */ struct ParticleResource *mUnk_1c;
+    /* 20 */ struct ParticleTexture *mUnk_20;
+    /* 24 */ u16 mUnk_24;
     /* 26 */ u16 mUnk_26;
-    /* 28 */ u8 pad_28[0x4];
+    /* 28 */ u16 mUnk_28;
+    /* 2a */ u16 mUnk_2a;
     /* 2c */ s32 mUnk_2c;
-    /* 30 */ u8 pad_30[0x4];
+    /* 30 */ s32 mUnk_30;
     /* 34 */ struct Unk02081174 *mUnk_34;
     /* 38 */ u8 *mUnk_38;
 };

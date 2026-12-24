@@ -2,8 +2,8 @@
 
 #include "types.h"
 
-struct Unk02153e8c;
+#include "thread_creation_and_scheduling.h"
 
-extern struct Unk02153e8c *data_02153e8c[];
+extern OSThread *data_02153e8c[];
 
 void func_0207f6d8(void);

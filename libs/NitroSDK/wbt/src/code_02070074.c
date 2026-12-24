@@ -1,10 +1,9 @@
 #include "code_02070074.h"
+#include "code_0207010c.h"
 
 u32 OS_DisableInterrupts(void);
-Unk0206dc00E *func_0207010c(void);
 extern u32 gBlockTransferSetupFlag;
 u32 OS_RestoreInterrupts(u32 a);
-extern Unk0206dc00F gBlockTransfer;
 void MIi_CpuCopy32(const void *srcp, void *destp, u32 size);
 
 s32 TrySetNextRequest(Unk0206dc00E *a) {

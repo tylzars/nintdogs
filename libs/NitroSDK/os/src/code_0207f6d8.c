@@ -8,15 +8,15 @@
 #include "thread_creation_and_scheduling.h"
 
 void func_0207f6d8(void) {
-    struct Unk02153e8c *v1;
+    OSThread *v1;
 
     OS_DisableInterrupts();
     v1 = *gCurrentThreadRef;
-    UnlockAllMutex((OSThread *) v1);
-    RemoveThreadFromList((OSThread *) v1);
-    data_02153e8c[v1->mUnk_6c] = 0;
-    v1->mUnk_64 = 2;
-    WakeupThread(&v1->mUnk_90);
+    UnlockAllMutex(v1);
+    RemoveThreadFromList(v1);
+    data_02153e8c[v1->mId] = 0;
+    v1->mState = 2;
+    WakeupThread(&v1->mExitQueue);
     func_0207f4bc();
     func_02080ca4();
 }

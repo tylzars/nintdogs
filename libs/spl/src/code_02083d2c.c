@@ -55,7 +55,7 @@ void func_02083e9c(struct Unk02083e9c *a0, struct Unk02083e9cB *a1, struct Unk02
         if (!v12) {
             return;
         }
-        func_02085b48((struct Unk02085b48Y *) (&v1->mUnk_10), v12);
+        func_02085b48((struct Unk02085b48Y *) &v1->mUnk_10, v12);
         v12->mUnk_14 = a0->mUnk_14;
         v13 = func_02067ca0(v2->mUnk_08 << 0xc, v6);
         v14 = a0->mUnk_20;

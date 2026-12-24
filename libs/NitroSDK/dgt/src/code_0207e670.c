@@ -41,62 +41,58 @@ void func_0207eb80(s32 a0, s32 a1) {
 }
 
 s32 func_0207eb18(DGTHash2Context *a0) {
-    if (!((struct Unk0207e524 *) a0)) {
+    if (!a0) {
         return 1;
     }
-    ((struct Unk0207e524 *) a0)->mUnk_14 = 0;
-    ((struct Unk0207e524 *) a0)->mUnk_18 = 0;
-    ((struct Unk0207e524 *) a0)->mUnk_1c = 0;
-    ((struct Unk0207e524 *) a0)->mUnk_00 = 0x67452301;
-    ((struct Unk0207e524 *) a0)->mUnk_04 = 0xefcdab89;
-    ((struct Unk0207e524 *) a0)->mUnk_08 = 0x98badcfe;
-    ((struct Unk0207e524 *) a0)->mUnk_0c = 0x10325476;
-    ((struct Unk0207e524 *) a0)->mUnk_10 = 0xc3d2e1f0;
-    ((struct Unk0207e524 *) a0)->mUnk_60 = 0;
-    ((struct Unk0207e524 *) a0)->mUnk_64 = 0;
+    a0->mBitCountLow = 0;
+    a0->mBitCountHigh = 0;
+    a0->mBufferLen = 0;
+    a0->mWords[0] = 0x67452301;
+    a0->mWords[1] = 0xefcdab89;
+    a0->mWords[2] = 0x98badcfe;
+    a0->mWords[3] = 0x10325476;
+    a0->mWords[4] = 0xc3d2e1f0;
+    a0->mUnk_60 = 0;
+    a0->mUnk_64 = 0;
     return 0;
 }
 
-// non-matching: size, frame: 4 bytes larger (0xcc vs 0xbc); 18 words differ (first +0x4c)
+// non-matching: size, frame: 12 bytes larger (0xc8 vs 0xbc); 12 words differ
 void func_0207ea5c(DGTHash2Context *a0, u8 *a1, ...) {
     s32 v1;
     s32 v2;
     s32 v3;
-    struct Unk0207ea5cZ *v4;
     s32 v5;
 
-    if (!((struct Unk0207ea5cY *) a0) || !a1) {
+    if (!a0 || !a1) {
         return;
     }
-    v1 = ((struct Unk0207ea5cY *) a0)->mUnk_64;
+    v1 = a0->mUnk_64;
     if (v1 != 0) {
         return;
     }
-    if (((struct Unk0207ea5cY *) a0)->mUnk_60 == 0) {
-        func_0207e524((struct Unk0207e524 *) ((struct Unk0207ea5cY *) a0));
+    if (a0->mUnk_60 == 0) {
+        func_0207e524(a0);
         v2 = 0;
         v3 = 0;
         do {
-            v4 = (struct Unk0207ea5cZ *) ((u8 *) ((struct Unk0207ea5cY *) a0) + v2);
+            a0->mMessageBlock[v2] = v3;
             v2++;
-            v4->mUnk_20 = v3;
         } while (v2 < 0x40);
-        ((struct Unk0207ea5cY *) a0)->mUnk_14 = v3;
-        ((struct Unk0207ea5cY *) a0)->mUnk_18 = v3;
-        ((struct Unk0207ea5cY *) a0)->mUnk_60 = 1;
+        a0->mBitCountLow = v3;
+        a0->mBitCountHigh = v3;
+        a0->mUnk_60 = 1;
     }
     for (v5 = 0; v5 < 0x14; v5++) {
-        a1[v5] = ((struct Unk0207ea5cY *) a0)->mUnk_00[v5 >> 2] >> (3 - (v5 & 3) << 3);
+        a1[v5] = a0->mWords[v5 >> 2] >> (3 - (v5 & 3) << 3);
     }
 }
 
-s32 func_0207e970(DGTHash2Context *v1, const u8 *v2, u32 v3) {
-    struct Unk0207e524 *a0 = (struct Unk0207e524 *) v1;
-
-    if (!v3) {
+s32 func_0207e970(DGTHash2Context *a0, const u8 *a1, u32 a2) {
+    if (!a2) {
         return 0;
     }
-    if (!a0 || !v2) {
+    if (!a0 || !a1) {
         return 1;
     }
     if (a0->mUnk_60) {
@@ -106,27 +102,27 @@ s32 func_0207e970(DGTHash2Context *v1, const u8 *v2, u32 v3) {
     if (a0->mUnk_64) {
         return a0->mUnk_64;
     }
-    while (v3-- && !a0->mUnk_64) {
-        a0->mUnk_20[a0->mUnk_1c++] = *v2;
-        a0->mUnk_14 += 8;
-        if (a0->mUnk_14 == 0) {
-            a0->mUnk_18++;
-            if (a0->mUnk_18 == 0) {
+    while (a2-- && !a0->mUnk_64) {
+        a0->mMessageBlock[a0->mBufferLen++] = *a1;
+        a0->mBitCountLow += 8;
+        if (a0->mBitCountLow == 0) {
+            a0->mBitCountHigh++;
+            if (a0->mBitCountHigh == 0) {
                 a0->mUnk_64 = 1;
             }
         }
-        if (a0->mUnk_1c == 0x40) {
-            func_0207e670((struct Unk0207e670Y *) a0);
+        if (a0->mBufferLen == 0x40) {
+            func_0207e670(a0);
         }
-        v2++;
+        a1++;
     }
     return 0;
 }
 
-// non-matching: size: 28 bytes smaller (0x2e4 vs 0x300); 137 words differ (first +0x8)
-void func_0207e670(struct Unk0207e670Y *a0) {
+// non-matching: size: 8 bytes smaller (0x2f8 vs 0x300); 135 words differ
+void func_0207e670(DGTHash2Context *a0) {
     s32 v1;
-    struct Unk0207e670Z *v2;
+    s32 *v2;
     s32 v3;
     s32 v4;
     s32 v5;
@@ -164,12 +160,12 @@ void func_0207e670(struct Unk0207e670Y *a0) {
 
     v1 = data_02153e00;
     b8.mUnk_00 = data_0213ce14.mUnk_00;
-    v2 = &a0->mUnk_20[0];
+    v2 = (s32 *) a0->mMessageBlock;
     if (v1 != 0) {
-        v3 = *(s32 *) ((u8 *) v2 + 0x18);
-        v4 = *(s32 *) ((u8 *) v2 + 0x38);
-        *(s32 *) ((u8 *) v2 + 0x18) = 0;
-        *(s32 *) ((u8 *) v2 + 0x38) = 0;
+        v3 = v2[6];
+        v4 = v2[14];
+        v2[6] = 0;
+        v2[14] = 0;
     }
     v5 = 0;
     v6 = 1;
@@ -177,11 +173,11 @@ void func_0207e670(struct Unk0207e670Y *a0) {
     v8 = 3;
     v9 = b24;
     do {
-        v9[v5] = a0->mUnk_20[v5].mUnk_00 << 0x18;
-        v9[v5] = v9[v5] | (*(u8 *) ((u8 *) a0 + v6 + 0x20) << 0x10);
-        v9[v5] = v9[v5] | (*(u8 *) ((u8 *) a0 + v7 + 0x20) << 8);
+        v9[v5] = a0->mMessageBlock[v5 * 4] << 0x18;
+        v9[v5] = v9[v5] | (a0->mMessageBlock[v6] << 0x10);
+        v9[v5] = v9[v5] | (a0->mMessageBlock[v7] << 8);
         v6 += 4;
-        v9[v5] = v9[v5] | *(u8 *) ((u8 *) a0 + v8 + 0x20);
+        v9[v5] = v9[v5] | a0->mMessageBlock[v8];
         v5++;
         v7 += 4;
         v8 += 4;
@@ -193,11 +189,11 @@ void func_0207e670(struct Unk0207e670Y *a0) {
         v11[v10] = (v12 << 1) | (v12 >> 0x1f);
         v10++;
     } while (v10 < 0x50);
-    v13 = a0->mUnk_00;
-    v14 = a0->mUnk_04;
-    v15 = a0->mUnk_08;
-    v16 = a0->mUnk_0c;
-    v17 = a0->mUnk_10;
+    v13 = a0->mWords[0];
+    v14 = a0->mWords[1];
+    v15 = a0->mWords[2];
+    v16 = a0->mWords[3];
+    v17 = a0->mWords[4];
     v18 = 0;
     v19 = b24;
     do {
@@ -247,14 +243,14 @@ void func_0207e670(struct Unk0207e670Y *a0) {
         v14 = v13;
         v13 = v34;
     } while (v31 < 0x50);
-    a0->mUnk_00 = a0->mUnk_00 + v34;
-    a0->mUnk_04 = a0->mUnk_04 + v14;
-    a0->mUnk_08 = a0->mUnk_08 + v15;
-    a0->mUnk_0c = a0->mUnk_0c + v16;
-    a0->mUnk_10 = a0->mUnk_10 + v17;
-    a0->mUnk_1c = 0;
+    a0->mWords[0] = a0->mWords[0] + v34;
+    a0->mWords[1] = a0->mWords[1] + v14;
+    a0->mWords[2] = a0->mWords[2] + v15;
+    a0->mWords[3] = a0->mWords[3] + v16;
+    a0->mWords[4] = a0->mWords[4] + v17;
+    a0->mBufferLen = 0;
     if (data_02153e00 != 0) {
-        *(s32 *) ((u8 *) v2 + 0x18) = v3;
-        *(s32 *) ((u8 *) v2 + 0x38) = v4;
+        v2[6] = v3;
+        v2[14] = v4;
     }
 }

@@ -6,7 +6,6 @@
 
 struct Unk02071254;
 struct Unk02071254Z;
-struct Unk020737fc;
 struct Unk0215078c;
 
 struct Unk02071254 {
@@ -23,7 +22,7 @@ struct Unk02071254 {
 };
 
 struct Unk02071254Z {
-    /* 00 */ s32 pad_00[1];
+    /* 00 */ struct Unk02071254 *mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ void *mUnk_0c;
@@ -52,7 +51,7 @@ struct Unk0215078c {
 
 extern s32 data_02150770;
 extern u8 data_02150778[];
-extern u8 data_021507dc[];
+extern struct Unk02071254Z data_021507dc[];
 extern struct Unk0215078c sCapParam;
 
 void func_02071254(void *p);
