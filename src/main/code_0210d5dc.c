@@ -216,7 +216,7 @@ void func_0210d788(struct Unk021249c8 *a0, s32 a1) {
     s32 v12;
     s32 v13;
     Vec3 *v14;
-    struct Unk0206ab00 *v15;
+    Vec3 *v15;
     Vec3 *v1;
     Vec3 b0;
     Vec3 b12;
@@ -285,11 +285,11 @@ void func_0210d788(struct Unk021249c8 *a0, s32 a1) {
     }
     v14 = &a0->mUnk_b0.mUnk_0c;
     VEC_Add(v14, &b0, v14);
-    v15 = &a0->mUnk_b0;
+    v15 = &a0->mUnk_b0.mUnk_00;
     b0.x = b0.x >> 3;
     b0.y = b0.y >> 3;
     b0.z = b0.z >> 3;
-    VEC_Add((Vec3 *) v15, &b0, (Vec3 *) v15);
+    VEC_Add(v15, &b0, v15);
 }
 
 static inline s32 func_0210d688_inline(s32 a0) {

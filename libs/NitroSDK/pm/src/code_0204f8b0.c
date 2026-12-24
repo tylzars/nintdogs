@@ -39,7 +39,7 @@ s32 func_0204fd10(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1) {
 
     func_02027644(a1, &b0);
     VEC_Subtract(&b0, &a0->mUnk_2a0, &b0);
-    switch (func_02009c1c((struct Unk0206ab00 *) &b0, &a0->mUnk_1a4, &a0->mUnk_18c)) {
+    switch (func_02009c1c(&b0, &a0->mUnk_1a4, &a0->mUnk_18c)) {
         case 0:
         case 4:
             switch (func_0202daec(a0)) {

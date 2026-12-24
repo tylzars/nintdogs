@@ -91,7 +91,7 @@ s32 func_020f2314(s32 a0, Unk02085d14 *a1, struct Unk020fbde0 *a2, s32 a3, s32 a
             v3++;
             v6++;
         } while (v3 < 0x18);
-        func_020f240c((struct Unk020f240cV *) (&v4[v1]), a1, a2, a3, a0, a4);
+        func_020f240c(&v4[v1], a1, a2, a3, a0, a4);
         v3 = 0;
         v9 = 0;
         v6 = &data_02159eb8->mUnk_04;
@@ -107,19 +107,19 @@ s32 func_020f2314(s32 a0, Unk02085d14 *a1, struct Unk020fbde0 *a2, s32 a3, s32 a
 }
 
 void func_020f2254(s32 a0, s32 a1, s32 a2) {
-    struct Unk020f240cV *v1;
+    struct Unk020f1e64 *v1;
     s32 v3;
     struct Unk020f240cW *v2;
     struct Unk020f240cZ *v5;
 
-    v1 = (struct Unk020f240cV *) (&data_02159eb8->mUnk_04);
+    v1 = &data_02159eb8->mUnk_04;
     if (a2 < 0 || a2 > 0xf) {
         return;
     }
     if (a1 < 0 || a1 > 0x18) {
         return;
     }
-    v2 = &v1[a1].mUnk_18;
+    v2 = &v1[a1].mUnk_18B;
     v3 = 0;
     if (v2->mUnk_08 > 0) {
         do {

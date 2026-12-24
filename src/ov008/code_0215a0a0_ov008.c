@@ -129,11 +129,11 @@ void func_ov008_0215a444(struct Unk020c4238 *a0) {
     b24.z = v9;
     if (v6 >> 0x10 != 0) {
         v11 = &b0;
-        func_02067d44(-0x200, (struct Unk0206ab00 *) (&b24), (struct Unk0206ab00 *) v11, (struct Unk0206ab00 *) v11);
+        func_02067d44(-0x200, &b24, v11, v11);
     }
     if ((u16) (data_0214d5fc.mUnk_02 & 0x100) != 0) {
         v12 = &b0;
-        func_02067d44(0x200, (struct Unk0206ab00 *) (&b24), (struct Unk0206ab00 *) v12, (struct Unk0206ab00 *) v12);
+        func_02067d44(0x200, &b24, v12, v12);
     }
     VEC_CrossProduct(&b12, &b0, &b24);
     v13 = &b24;

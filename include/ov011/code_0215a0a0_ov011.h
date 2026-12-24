@@ -5,7 +5,7 @@
 #include "code_02006fd8.h"
 
 struct Unk0207d42cB;
-struct Unk02089ccc;
+struct Unk0208a2b4;
 struct Unk020cf098;
 struct Unk020c7c48W;
 struct Unk020c9f94;
@@ -79,7 +79,7 @@ struct Unkov011_0215b3c4B {
     /* 874 */ s32 mUnk_874;
     /* 878 */ s16 mUnk_878;
     /* 87a */ s16 mUnk_87a;
-    /* 87c */ struct Unk02089ccc mUnk_87c;
+    /* 87c */ struct Unk0208a2b4 mUnk_87c;
 };
 
 extern const u8 data_ov011_0215b328[];

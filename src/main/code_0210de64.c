@@ -168,7 +168,7 @@ void func_0210de64(struct Unk021249c8 *a0) {
     if ((v5 > 0 ? v5 : -v5) > 0x29) {
         a0->mUnk_b0.mUnk_00.z -= v5 >> 5;
     }
-    VEC_Add(&a0->mUnk_b0.mUnk_0c, (Vec3 *) &a0->mUnk_b0, &a0->mUnk_b0.mUnk_0c);
+    VEC_Add(&a0->mUnk_b0.mUnk_0c, &a0->mUnk_b0.mUnk_00, &a0->mUnk_b0.mUnk_0c);
     if ((a0->mUnk_88 & 1) == (data_0214cd98->mUnk_28 & 1) && (u32) (0x12c0 - v1->mUnk_14) > 0x1e) {
         func_0210de64_inline3(a0, v1);
     }

@@ -309,7 +309,7 @@ void func_020a72f0(struct Unk020a72f0 *a0) {
     if (!a0) {
         return;
     }
-    v1 = a0->mUnk_190.mUnk_60;
+    v1 = a0->mUnk_190B.mUnk_60;
     if (v1 != 0) {
         v1(a0);
     }
@@ -330,20 +330,20 @@ void func_020a72f0(struct Unk020a72f0 *a0) {
     a0->mUnk_8e = -1;
     a0->mUnk_9c = -1;
     a0->mUnk_9e = 0;
-    a0->mUnk_190.mUnk_64 = 0;
-    a0->mUnk_190.mUnk_68 = 0;
-    a0->mUnk_190.mUnk_6c = 0;
-    a0->mUnk_190.mUnk_60 = 0;
-    a0->mUnk_208 = 0;
-    a0->mUnk_20c = 0;
-    a0->mUnk_214 = 0;
+    a0->mUnk_190B.mUnk_64 = 0;
+    a0->mUnk_190B.mUnk_68 = 0;
+    a0->mUnk_190B.mUnk_6c = 0;
+    a0->mUnk_190B.mUnk_60 = 0;
+    a0->mUnk_190.mUnk_74[1] = 0;
+    a0->mUnk_190.mUnk_74[2] = 0;
+    a0->mUnk_190.mUnk_84 = 0;
     func_0208abf8(&a0->mUnk_190);
-    v4 = a0->mUnk_190.mUnk_50[0];
+    v4 = a0->mUnk_190B.mUnk_50[0];
     if (!v4) {
         return;
     }
     v4->mUnk_1c = 1;
-    a0->mUnk_190.mUnk_50[0] = 0;
+    a0->mUnk_190B.mUnk_50[0] = 0;
 }
 
 s32 func_020a72bc(void *a0, struct Unk021249c8 *a1) {

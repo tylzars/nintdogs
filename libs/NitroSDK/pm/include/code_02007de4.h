@@ -142,7 +142,7 @@ s32 func_02009f28(Vec3 *a0, Vec3 *a1);
 s32 func_02009ea8(Vec3 *a0, Vec3 *a1);
 s32 func_02009dec(Vec3 *a0, Vec3 *a1, Vec3 *a2);
 s32 func_02009d24(Vec3 *a0, Vec3 *a1, Vec3 *a2);
-s32 func_02009c1c(struct Unk0206ab00 *a0, Vec3 *a1, Vec3 *a2);
+s32 func_02009c1c(Vec3 *a0, Vec3 *a1, Vec3 *a2);
 s32 func_02009bc0(Vec3 *a0, Vec3 *a1);
 void func_02009b0c(void *a0);
 void func_02009688(struct Unk0200cf88 *a0);

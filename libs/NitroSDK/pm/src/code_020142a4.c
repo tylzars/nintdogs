@@ -6087,7 +6087,7 @@ void func_01ff8e40(s32 a0, MtxFx43 *a1) {
         func_01ff810c(a1, &v1->mUnk_1e0, &b112);
         func_01ff8058(&b100, &b112, &v1->mUnk_348[1]);
     }
-    if (func_02027418((struct Unk02027418 *) v1) == 0) {
+    if (func_02027418(v1) == 0) {
         func_01ff8894(a1, &v1->mUnk_1e0, &v1->mUnk_360);
     }
     v1->mUnk_284 = v1->mUnk_3c.mRows[3].y +
@@ -6159,7 +6159,7 @@ void func_01ff8aa0(s32 a0, MtxFx43 *a1) {
     a1->mRows[3].y = v4;
     a1->mRows[3].z = v58;
     MI_Copy48B(a1, &v1->mUnk_79c);
-    if (func_02027418((struct Unk02027418 *) v1) != 1) {
+    if (func_02027418(v1) != 1) {
         return;
     }
     func_01ff8894(a1, &v1->mUnk_1e0, &v1->mUnk_360);

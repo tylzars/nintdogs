@@ -7,7 +7,6 @@
 #include "code_02070c3c.h"
 
 struct Unk0208ad24;
-struct Unk02089ccc;
 struct Unk0208a2b4;
 struct Unk020cf098;
 s32 func_0208bad4(struct Unk0208ad24 *a0, s32 a1);
@@ -22,7 +21,7 @@ s32 func_0208b3dc(struct Unk0208ad24 *a0, s32 a1, s32 a2);
 s32 func_0208b39c(struct Unk0208ad24 *a0);
 s32 func_0208b340(struct Unk0208ad24 *a0);
 void func_0208ad24(struct Unk0208ad24 *a0, Vec3 *a1);
-void func_0208abf8(struct Unk02089ccc *a0);
+void func_0208abf8(struct Unk0208a2b4 *a0);
 void func_0208aa98(s32 a0);
 void func_0208aa80(struct Unk0208a2b4 *a0, s32 a1, s32 a2, s32 a3);
 void func_0208a824(struct Unk0208a2b4 *a0, Vec3 *a1, s32 *a2, s32 a3);
@@ -34,11 +33,11 @@ s32 func_0208a418(struct Unk0208a2b4 *a0, s32 a1);
 s32 func_0208a3cc(struct Unk0208a2b4 *a0, s32 a1, s32 a2);
 s32 func_0208a2b4(struct Unk0208a2b4 *a0, s32 a1, s32 a2);
 void func_02089e28(struct Unk0208a2b4 *a0, Vec3 *a1);
-void func_02089e1c(struct Unk02089ccc *a0);
+void func_02089e1c(struct Unk0208a2b4 *a0);
 void func_02089dd0(void);
 s32 func_02089d60(void *a0);
 s32 func_02089d38(struct Unk0208ad24 *a0, s32 a1, s32 a2);
-void func_02089ccc(struct Unk02089ccc *a0);
+void func_02089ccc(struct Unk0208a2b4 *a0);
 s32 func_02089c5c(Vec3 *a0);
 s32 func_02089c24(Vec3 *a0);
 

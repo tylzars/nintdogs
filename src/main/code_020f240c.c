@@ -33,7 +33,7 @@ struct Unk020f240c_109 data_02144ca0[16] = {
     {8, 8},    {0x10, 0x10}, {0x20, 0x20}, {0x40, 0x40}, {0x10, 8}, {0x20, 8}, {0x20, 0x10}, {0x40, 0x20},
     {8, 0x10}, {8, 0x20},    {0x10, 0x20}, {0x20, 0x40}, {0, 0},    {0, 0},    {0, 0},       {0, 0}};
 
-void func_020f240c(struct Unk020f240cV *a0, Unk02085d14 *a1, struct Unk020fbde0 *a2, s32 a3, s32 a4, s32 a5) {
+void func_020f240c(struct Unk020f1e64 *a0, Unk02085d14 *a1, struct Unk020fbde0 *a2, s32 a3, s32 a4, s32 a5) {
     s32 v14;
     s32 v10;
     s32 v11;
@@ -53,7 +53,7 @@ void func_020f240c(struct Unk020f240cV *a0, Unk02085d14 *a1, struct Unk020fbde0 
 
     v5 = data_02159eb8->mUnk_6b18.mUnk_830;
     v3 = a2->mUnk_08[a3].mUnk_04;
-    v4 = &a0->mUnk_18;
+    v4 = &a0->mUnk_18B;
     v6 = GetLayoutEntryRecordCount(a1, v3);
     v7 = GetLayoutEntry(a1, v3);
     v4->mUnk_10 = GetLayoutEntryFirstRecord(a1, v3);
@@ -66,12 +66,12 @@ void func_020f240c(struct Unk020f240cV *a0, Unk02085d14 *a1, struct Unk020fbde0 
     a0->mUnk_10 = v5;
     a0->mUnk_00 = a4;
     v4->mUnk_04 = v3;
-    a0->mUnk_18.mUnk_00 = a3;
+    a0->mUnk_18B.mUnk_00 = a3;
     v4->mUnk_08 = v6;
     v4->mUnk_19c = a5 + (v15 << 7);
     v14 = 0;
     if (v6 > 0) {
-        v18 = &a0->mUnk_18;
+        v18 = &a0->mUnk_18B;
         for (; v14 < v6; v14++) {
             v22 = v4->mUnk_10->mUnk_00[v14].mUnk_00;
             v23 = (v22 >> 0x1e) + ((u32) (v22 << 0x10) >> 0x1e << 2);

@@ -21,7 +21,7 @@ struct Unk020bd3bcZ {
     /* 2 */ u16 mUnk_02;
     /* 4 */ u16 mUnk_04;
     /* 6 */ u16 mUnk_06;
-    /* 8 */ u8 mUnk_08[0x4];
+    /* 8 */ Vec3 mUnk_08;
 };
 
 struct Unk020bd758 {

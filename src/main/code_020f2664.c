@@ -127,7 +127,7 @@ void func_020f2a18(s32 a0, struct Unk020f1e64 *a1, s32 a2, struct Unk020861a4Z a
                    s32 a6, u16 *a7, s32 a8, s32 a9, s32 a10, void (*a11)()) {
     struct Unk02086528 *v26;
     struct Unk02085e88 *v1;
-    struct Unk020f240cV *v2;
+    struct Unk020f1e64 *v2;
     s32 v3;
     void (*v4)();
     s32 v5;
@@ -154,7 +154,7 @@ void func_020f2a18(s32 a0, struct Unk020f1e64 *a1, s32 a2, struct Unk020861a4Z a
     v1 = data_02159e5c;
     func_020f2944_inline(&b40, sizeof(b40));
     func_020f2944_inline(&b42, sizeof(b42));
-    v2 = (struct Unk020f240cV *) a1;
+    v2 = a1;
     b40.mUnk_00_14 = a3.mUnk_00_14;
     v3 = a5;
     v4 = a11;
@@ -167,7 +167,7 @@ void func_020f2a18(s32 a0, struct Unk020f1e64 *a1, s32 a2, struct Unk020861a4Z a
     }
     v9 = 0;
     do {
-        if (v2->mUnk_00 == a0 && v2->mUnk_04 != 0 && v2->mUnk_08 != 0 && a2 == v2->mUnk_18.mUnk_00) {
+        if (v2->mUnk_00 == a0 && v2->mUnk_04 != 0 && v2->mUnk_08 != 0 && a2 == v2->mUnk_18B.mUnk_00) {
             v5 = v9;
             break;
         }
@@ -177,7 +177,7 @@ void func_020f2a18(s32 a0, struct Unk020f1e64 *a1, s32 a2, struct Unk020861a4Z a
     if (v5 < 0) {
         return;
     }
-    v10 = &v2->mUnk_18;
+    v10 = &v2->mUnk_18B;
     v11 = a3.mUnk_00_12;
     switch (v11) {
         case 0:

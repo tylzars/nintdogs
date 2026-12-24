@@ -431,7 +431,7 @@ void func_0210e4ac(struct Unk021249c8 *a0) {
         b2.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
         b2.y = NNS_G3dGlb.mCameraMtx.mRows[1].x;
         b2.z = NNS_G3dGlb.mCameraMtx.mRows[2].x;
-        func_01ff832c(v5, &b2, (Vec3 *) &a0->mUnk_b0, (Vec3 *) &a0->mUnk_b0);
+        func_01ff832c(v5, &b2, &a0->mUnk_b0.mUnk_00, &a0->mUnk_b0.mUnk_00);
         v4 = MUL_FIXED12_ROUNDED_S64((s16) func_0210e4ac_inline(), 0xcd);
         a0->mUnk_b0.mUnk_00.y = v4 + MUL_FIXED12_ROUNDED_S64(a0->mUnk_b0.mUnk_0c.y - 0x6000, 0x19a);
         func_020afbc4(a0);

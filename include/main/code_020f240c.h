@@ -5,7 +5,6 @@
 #include "code_02085d14.h"
 
 struct Unk020fbde0;
-struct Unk020f240cV;
 struct Unk020f1e64;
 struct Unk020f240c_108;
 struct Unk020f240c_109;
@@ -25,4 +24,4 @@ struct Unk020f240c_109 {
 
 extern struct Unk020f240c_109 data_02144ca0[];
 
-void func_020f240c(struct Unk020f240cV *a0, Unk02085d14 *a1, struct Unk020fbde0 *a2, s32 a3, s32 a4, s32 a5);
+void func_020f240c(struct Unk020f1e64 *a0, Unk02085d14 *a1, struct Unk020fbde0 *a2, s32 a3, s32 a4, s32 a5);

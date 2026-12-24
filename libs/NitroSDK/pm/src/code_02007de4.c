@@ -3834,7 +3834,7 @@ s32 func_02009d24(Vec3 *a0, Vec3 *a1, Vec3 *a2) {
     return v10 != 0 ? 1 : 2;
 }
 
-s32 func_02009c1c(struct Unk0206ab00 *a0, Vec3 *a1, Vec3 *a2) {
+s32 func_02009c1c(Vec3 *a0, Vec3 *a1, Vec3 *a2) {
     s32 v11;
     s32 v4;
     s32 v5;
@@ -3847,8 +3847,8 @@ s32 func_02009c1c(struct Unk0206ab00 *a0, Vec3 *a1, Vec3 *a2) {
     s32 v2;
     s32 v1;
 
-    v1 = a0->mUnk_00.z;
-    v2 = a0->mUnk_00.x;
+    v1 = a0->z;
+    v2 = a0->x;
     v3 = a1->x;
     v4 = a1->z;
     v5 = a2->x;

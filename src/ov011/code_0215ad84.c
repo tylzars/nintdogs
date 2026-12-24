@@ -58,7 +58,7 @@ struct Unk020c9990X *func_ov011_0215b214(s32 *a0) {
 
 static inline void func_ov011_0215aecc_inline(s32 a0) {
     struct Unkov011_0215b3c4B *v1;
-    struct Unk02089ccc *v3;
+    struct Unk0208a2b4 *v3;
     s32 v2;
     s32 v4;
     s32 v5;
@@ -74,7 +74,7 @@ static inline void func_ov011_0215aecc_inline(s32 a0) {
         if (v6 < 3 && v4 != v6) {
             v5 = 0;
         }
-        func_0208aa80((struct Unk0208a2b4 *) v3, v4, v5, a0);
+        func_0208aa80(v3, v4, v5, a0);
         v4++;
     } while (v4 < 3);
 }

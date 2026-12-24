@@ -451,11 +451,11 @@ void func_020e11cc(void) {
     s32 v11;
     s32 v12;
     s32 v14;
-    u8 b0[12];
-    u8 b12[12];
+    Vec3 b0;
+    Vec3 b12;
     Vec3 b24;
     Vec3 b36;
-    struct Unk020e11ccX b48;
+    Vec3 b48;
 
     v1 = data_0214d624.mUnk_00 - 0x7f;
     v2 = -data_0214d624.mUnk_01;
@@ -474,17 +474,14 @@ void func_020e11cc(void) {
     b36.x = v6;
     b36.y = v7;
     b36.z = v8;
-    b48.mUnk_00 = v9;
-    b48.mUnk_04 = v10;
-    b48.mUnk_08 = v11;
+    b48.x = v9;
+    b48.y = v10;
+    b48.z = v11;
     v14 = (s32) (((s64) v3->mUnk_74 * func_02067ca0(v3->mUnk_6c, v3->mUnk_6e) + 0x800) >> 12);
     v12 = (s32) (((s64) v14 * v3->mUnk_70 + 0x800) >> 12);
-    func_02067d44(-0x12000, (struct Unk0206ab00 *) (&b48), (struct Unk0206ab00 *) &v3->mUnk_30,
-                  (struct Unk0206ab00 *) b0);
-    func_02067d44(v12 * v1 * 0x14 / 0x80, (struct Unk0206ab00 *) (&b24), (struct Unk0206ab00 *) b0,
-                  (struct Unk0206ab00 *) b0);
-    func_02067d44(v14 * v2 * 0x14 / 0xc0, (struct Unk0206ab00 *) (&b36), (struct Unk0206ab00 *) b0,
-                  (struct Unk0206ab00 *) b0);
-    func_020c9bf0(v3, b0, (Vec3 *) b12);
-    func_0208fc74(0x31, 0, b12);
+    func_02067d44(-0x12000, &b48, &v3->mUnk_30, &b0);
+    func_02067d44(v12 * v1 * 0x14 / 0x80, &b24, &b0, &b0);
+    func_02067d44(v14 * v2 * 0x14 / 0xc0, &b36, &b0, &b0);
+    func_020c9bf0(v3, &b0, &b12);
+    func_0208fc74(0x31, 0, &b12);
 }

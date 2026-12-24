@@ -1104,7 +1104,7 @@ const struct Unk021293b0 data_021293b0[25] = {
     {{0, 1, 2, 3}},      {{0, 1, 2, 3}},      {{0x10, 8, 9, 4}},     {{0, 1, 0xa, 0xb}},  {{0, 5, 0xc, 6}},
     {{4, 8, 0xb, 0xd}},  {{1, 5, 0xc, 6}},    {{0, 1, 2, 3}},        {{0, 1, 2, 3}},      {{0, 1, 2, 3}}};
 
-void func_0208abf8(struct Unk02089ccc *a0) {
+void func_0208abf8(struct Unk0208a2b4 *a0) {
     s16 v1;
     struct Unk02154300 *const v4 = &data_02154300;
     s32 v3;
@@ -1113,7 +1113,7 @@ void func_0208abf8(struct Unk02089ccc *a0) {
 
     v1 = 0;
     if (a0->mUnk_00 > 0) {
-        v2 = &a0->mUnk_18;
+        v2 = a0->mUnk_18;
         v3 = 0;
         do {
             v7 = 1 << v1;
@@ -1575,7 +1575,7 @@ void func_02089e28(struct Unk0208a2b4 *a0, Vec3 *a1) {
     func_0208c2e4(func_02027f68(func_01ffdb08(a0->mUnk_24), 7));
 }
 
-void func_02089e1c(struct Unk02089ccc *a0) {
+void func_02089e1c(struct Unk0208a2b4 *a0) {
     func_02089ccc(a0);
 }
 
@@ -1607,14 +1607,14 @@ s32 func_02089d38(struct Unk0208ad24 *a0, s32 a1, s32 a2) {
     return -1;
 }
 
-void func_02089ccc(struct Unk02089ccc *a0) {
+void func_02089ccc(struct Unk0208a2b4 *a0) {
     s16 v1;
     NNSSndSeqPlayer **v2;
     s32 v3;
 
     v1 = 0;
     if (a0->mUnk_00 > 0) {
-        v2 = &a0->mUnk_18;
+        v2 = a0->mUnk_18;
         v3 = 0;
         do {
             if (*v2 != 0) {

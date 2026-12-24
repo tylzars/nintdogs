@@ -19,7 +19,6 @@ struct Unk020ca3a8;
 struct Unk020ca530;
 struct Unk020ca574;
 struct Unk020ca6f4;
-struct Unk020caa40;
 struct Unk02085e88;
 struct Unk02086528;
 struct Unk02140fe8;

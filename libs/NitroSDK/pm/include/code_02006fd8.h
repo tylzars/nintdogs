@@ -747,7 +747,8 @@ struct Unkov003_02177c58 {
 };
 
 struct Unk0200cf88 {
-    /* 000 */ u8 pad_00[0x20];
+    /* 000 */ u8 pad_00[0x1c];
+    /* 01c */ struct Unk0210efa4B *mUnk_1c;
     /* 020 */ u16 mUnk_20;
     /* 022 */ u8 pad_22[0x2];
     /* 024 */ Vec3 mUnk_24;

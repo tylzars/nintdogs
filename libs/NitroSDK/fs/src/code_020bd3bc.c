@@ -319,7 +319,7 @@ void func_020bd3bc(struct Unk020bd200 *a0, struct Unk020b8774B *a1) {
     v11 = b24.mRows[2].z;
     b12.y = v10;
     b12.z = v11;
-    func_02067d44(0x1e000, (struct Unk0206ab00 *) &b12, (struct Unk0206ab00 *) v1->mUnk_08, (struct Unk0206ab00 *) &b0);
+    func_02067d44(0x1e000, &b12, &v1->mUnk_08, &b0);
     b0.y = 0x5000;
-    func_020b6964(a1, (Vec3 *) &b0, a0->mUnk_5c);
+    func_020b6964(a1, &b0, a0->mUnk_5c);
 }

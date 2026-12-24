@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "code_020861e0.h"
 #include "graphic_resource_unpack.h"
 #include "code_0207d6f4.h"
 #include "thread_creation_and_scheduling.h"
@@ -159,6 +160,8 @@ struct Unk020eeac4;
 struct Unk020eeac4B;
 struct Unk020f1e64;
 struct Unk020f1f90;
+struct Unk020f240cW;
+struct Unk020f240cY;
 struct Unk020f48ecZ;
 struct Unk020f858c;
 struct Unk020f8c2c;
@@ -446,6 +449,19 @@ struct Unk020f1f90 {
     /* 19c */ s32 mUnk_19c;
 };
 
+struct Unk020f240cW {
+    /* 000 */ s32 mUnk_00;
+    /* 004 */ s32 mUnk_04;
+    /* 008 */ s32 mUnk_08;
+    /* 00c */ s32 mUnk_0c;
+    /* 010 */ struct Unk020f240cY *mUnk_10;
+    /* 014 */ struct Unk02086528 mUnk_14[16];
+    /* 114 */ s32 mUnk_114[16];
+    /* 154 */ s32 mUnk_154[17];
+    /* 198 */ s32 mUnk_198;
+    /* 19c */ s32 mUnk_19c;
+};
+
 struct Unk020f1e64 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
@@ -454,7 +470,10 @@ struct Unk020f1e64 {
     /* 0e */ u16 mUnk_0e;
     /* 10 */ u8 *mUnk_10;
     /* 14 */ s32 mUnk_14;
-    /* 18 */ struct Unk020f1f90 mUnk_18;
+    union {
+        /* 18 */ struct Unk020f1f90 mUnk_18;
+        /* 18 */ struct Unk020f240cW mUnk_18B;
+    };
 };
 
 struct Unk02107b64 {

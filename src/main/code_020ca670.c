@@ -134,7 +134,7 @@ struct Unk021249c8 *func_020caa6c(void *a0, u32 a1, void *a2) {
     return v1;
 }
 
-void func_020caa40(struct Unk020caa40 *a0, s32 a1) {
+void func_020caa40(struct Unk0200cf88 *a0, s32 a1) {
     a0->mUnk_20 = a0->mUnk_20 | 2;
     a0->mUnk_1c->mUnk_04.mFuncBlendJnt = (NNSG3dFuncAnmBlendJnt) func_01ffe32c;
     func_020ca0b4(a0->mUnk_1c, a1);

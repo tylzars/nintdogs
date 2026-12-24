@@ -29,7 +29,7 @@ void func_01ff8a30(s32 a0, MtxFx43 *a1) {
         a1->mRows[3].y = v3;
         a1->mRows[3].z = v2;
     }
-    if (func_02027418((struct Unk02027418 *) v1) != 2) {
+    if (func_02027418(v1) != 2) {
         return;
     }
     func_01ff8894(a1, &v1->mUnk_1e0, &v1->mUnk_360);

@@ -229,8 +229,8 @@ struct Unkov005_02165fa4 *func_ov005_02162d60(s32 *a0) {
     data_ov005_02165fa4->mUnk_84 = (struct Unkov005_0216231c *) func_020caa6c(a0, 0x88, data_ov005_02165fa4->mUnk_7c);
     v9 = data_ov005_02165fa4;
     func_020ca4f4(&v9->mUnk_00, (struct Unk021249c8 *) v9->mUnk_84);
-    func_020782bc(data_ov005_02165fa4->mUnk_84->mUnk_1c->mUnk_08, 1, 0x1f0000);
-    func_020782bc(data_ov005_02165fa4->mUnk_84->mUnk_1c->mUnk_08, 1, 0x3f000000);
+    func_020782bc(data_ov005_02165fa4->mUnk_84->mUnk_1c->mUnk_04.mResMdl, 1, 0x1f0000);
+    func_020782bc(data_ov005_02165fa4->mUnk_84->mUnk_1c->mUnk_04.mResMdl, 1, 0x3f000000);
     func_020ca944((struct Unk021249c8 *) data_ov005_02165fa4->mUnk_84, (struct Unk0207d42cB **) a0, 1);
     v10 = data_ov005_02165fa4;
     v11 = v10->mUnk_84->mUnk_78;
