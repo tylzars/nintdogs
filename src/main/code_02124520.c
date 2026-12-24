@@ -8,6 +8,7 @@
 #include "code_020142a4.h"
 #include "code_02071e20.h"
 #include "code_0208e408.h"
+#include "code_0208e824.h"
 #include "code_0209be34.h"
 #include "frame_heap_create_allocate_and_free.h"
 #include "main/code_020ece5c.h"

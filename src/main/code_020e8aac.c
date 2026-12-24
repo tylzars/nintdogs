@@ -13,6 +13,7 @@
 #include "code_02088dd0.h"
 #include "code_02088ee4.h"
 #include "code_0208e408.h"
+#include "code_0208e824.h"
 #include "code_02099940.h"
 #include "code_0209a3ac.h"
 #include "code_0209a094.h"

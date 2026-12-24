@@ -16,6 +16,7 @@
 #include "code_020b23f4.h"
 #include "code_020b2a54.h"
 #include "code_0208e408.h"
+#include "code_0208e824.h"
 #include "main/code_02112af0.h"
 #include "code_020142a4.h"
 #include "main/code_020208f4.h"

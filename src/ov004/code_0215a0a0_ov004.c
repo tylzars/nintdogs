@@ -38,6 +38,7 @@
 #include "code_0206906c.h"
 #include "code_0206cbc4.h"
 #include "code_0208e408.h"
+#include "code_0208e824.h"
 #include "code_02085d7c.h"
 #include "code_02067c84.h"
 #include "main/code_0210b39c.h"

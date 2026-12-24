@@ -3,6 +3,7 @@
 #include "code_02007de4.h"
 #include "main/code_020208f4.h"
 #include "code_0208e408.h"
+#include "code_0208e824.h"
 #include "ov003/code_0215b7e4.h"
 
 static inline void func_ov003_02160ac4_inline(struct Unk0200cf88 *a0) {

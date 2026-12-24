@@ -63,17 +63,12 @@ extern struct Unk02154664B *data_0215467c[];
 extern struct Unk02154688 data_02154688;
 
 struct Unk02094bb8 *func_02094890(struct Unk021545d8 *a0, struct Unk02154664B *a1);
-void func_02094bb4();
+void func_02094bb4(s32 a0);
 void func_02094bb8(struct Unk02094bb8 *a0);
 void func_02094bf0(struct Unk02154664B **a0, u32 a1);
 void func_02094c80(struct Unk02154664B **a0);
 s32 func_02094c90(struct Unk02154664B **a0, u32 a1);
 void func_02094d24(void *a0, u32 a1);
-s32 func_02094d9c(s32 a0);
-s32 func_02094db4(s32 a0);
-s32 func_02094e54(s32 a0, struct Unk02093bc4 *a1);
-void func_02094f1c(s32 a0, s32 a1);
-s32 func_02094f74(s16 *a0, s32 *a1, s32 a2);
 
 struct Unk02094bb8;
 
@@ -84,14 +79,6 @@ extern struct Unk02094bb8 data_021546a4[];
 extern s32 data_027c00dc[];
 extern s32 data_027c03e0[];
 extern s32 data_027c05e0[];
-
-void func_02095290(s16 *a0);
-s32 func_020956d0(u32 a0, s32 a1);
-s32 func_0209572c(s32 a0);
-void func_020957b8(s32 a0, s32 a1);
-void func_02095800(s32 a0, s32 a1, s32 a2);
-void func_0209582c(s32 a0, s32 a1);
-s32 func_020958c8(struct Unk02094bb8 *a0, s32 a1, s32 a2);
 
 struct Unk02094bb8;
 
@@ -107,8 +94,6 @@ extern s16 data_021545f8;
 extern s16 data_021545fc;
 extern struct Unk02094bb8 data_0215483c[];
 
-void func_020959b8(void);
-
 struct NNSSndSeqPlayer;
 
 struct Unk02097a2c;
@@ -122,12 +107,6 @@ extern struct Unk02097a2c *data_02154608;
 extern struct NNSSndSeqPlayer *data_0215460c;
 extern s32 data_02154638;
 extern u32 data_0215464c;
-
-void func_0209649c(void);
-s32 func_02096518(void);
-void func_020968e8(void);
-s32 func_02096930(void);
-s32 func_020969e4(void);
 
 #include "code_02001fb8.h"
 
@@ -172,28 +151,14 @@ extern s32 data_02154a10;
 extern MICAutoParam data_02154a14;
 extern struct Unk02154a30 data_02154a30;
 
-void func_02096a2c(void);
-void func_02096a6c(void);
-void func_02096b1c(s32 a0);
-void func_02096c3c(void);
-void func_02096cf8(void);
-void func_02096d50(void);
-void func_02096dd0(void);
-void func_02096e4c(s32 a0);
-void func_02096eac(struct Unk02158ac4 *a0, s32 a1, s32 a2);
-s32 func_02096ff4(struct Unk021549e4 *a0);
-s32 func_02096ffc(struct Unk021549e4 *a0);
-void func_02097004(s16 *a0, s32 a1, struct Unk021549e4 *a2);
-struct Unk021549e4 *func_02097278(void);
-s32 func_020972d4(void);
-void func_020972e4(s32 a0);
-struct Unk02154a30 *func_02097328(void);
-struct Unk02154a30 *func_02097334(void);
-void func_02097508(void);
-void func_0209752c(void);
-void func_02097550(void);
-void func_020975ac(void);
-s32 func_02097624(u32 a0);
-MICAutoParam *func_02097654(s16 *a0, s32 a1);
-
 extern s32 data_027c07e0[32];
+struct Unk02154664B;
+struct Unk02094bb8;
+struct Unk021545d8;
+void func_02094d24(void *a0, u32 a1);
+s32 func_02094c90(struct Unk02154664B **a0, u32 a1);
+void func_02094c80(struct Unk02154664B **a0);
+void func_02094bf0(struct Unk02154664B **a0, u32 a1);
+void func_02094bb8(struct Unk02094bb8 *a0);
+void func_02094bb4(s32 a0);
+struct Unk02094bb8 *func_02094890(struct Unk021545d8 *a0, struct Unk02154664B *a1);

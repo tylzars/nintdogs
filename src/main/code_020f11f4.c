@@ -47,6 +47,7 @@
 #include "main/code_02103658.h"
 #include "screen_data_unpack.h"
 #include "code_0208e408.h"
+#include "code_0208e824.h"
 #include "code_0209ea14.h"
 #include "main/code_020eeffc.h"
 #include "main/code_020f48ec.h"

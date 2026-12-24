@@ -10,6 +10,7 @@
 #include "code_02077aa8.h"
 #include "code_02080f80.h"
 #include "code_0208e408.h"
+#include "code_0208e824.h"
 #include "code_020a6d78.h"
 #include "code_020a6ff8.h"
 #include "code_020a7924.h"

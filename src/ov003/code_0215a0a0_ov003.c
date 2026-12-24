@@ -7,6 +7,7 @@
 #include "main/code_020208f4.h"
 #include "code_02080f80.h"
 #include "code_0208e408.h"
+#include "code_0208e824.h"
 #include "code_020142a4.h"
 
 void func_ov003_0215a9e8(struct Unk0200cf88 *a0) {

@@ -11,6 +11,7 @@
 #include "code_0209b8b4.h"
 #include "color_blend_and_background_affine.h"
 #include "code_0208e408.h"
+#include "code_0208e824.h"
 #include "main/code_020ece5c.h"
 #include "main/code_020ed274.h"
 #include "main/code_020ed1e8.h"

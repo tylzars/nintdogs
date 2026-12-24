@@ -12,6 +12,7 @@
 #include "code_02067c84.h"
 #include "code_0208d820.h"
 #include "code_0208e408.h"
+#include "code_0208e824.h"
 #include "code_02099940.h"
 #include "code_0209a3ac.h"
 #include "code_0209a094.h"
@@ -31,6 +32,9 @@
 #include "main/code_020f83fc.h"
 #include "main/code_020f8f04.h"
 #include "ov006/code_02160088.h"
+#include "ov006/code_02161bdc.h"
+#include "ov006/code_021612f0.h"
+#include "ov006/code_021609f4.h"
 
 void func_020e4110(struct Unk0203b934_108 *a0) {
     switch (a0->mUnk_2e) {

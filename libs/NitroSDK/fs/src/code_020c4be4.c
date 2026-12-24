@@ -16,6 +16,7 @@
 #include "code_0207e0d0.h"
 #include "code_02089a4c.h"
 #include "code_02098c60.h"
+#include "code_02099660.h"
 #include "code_020a6d78.h"
 #include "code_020a6ff8.h"
 #include "code_020a7924.h"

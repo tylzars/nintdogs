@@ -41,6 +41,7 @@
 #include "screen_data_unpack.h"
 #include "code_02088ee4.h"
 #include "code_0208e408.h"
+#include "code_0208e824.h"
 #include "tick_counter_and_alarm_init.h"
 #include "code_02080ba4.h"
 #include "code_02080b4c.h"

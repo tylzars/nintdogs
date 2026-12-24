@@ -1,6 +1,28 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_020208f4.h"
+#include "code_02089a4c.h"
+
+struct Unk021544dc;
+struct Unk0200cf88;
+struct Unk0208a2b4;
+struct Unk02154520;
+struct Unk021544dc *func_02091590(void);
+void func_02091578(void);
+void func_0209150c(struct Unk0200cf88 *a0, s32 a1);
+s32 func_020914bc(void *a0, s32 a1);
+s32 func_02091344(void *a0, s32 a1, s32 a2);
+void func_020911e8(struct Unk0208a2b4 *a0);
+void func_02091170(void);
+void func_0209114c(void);
+void func_02091138(s16 a0);
+void func_02090fbc(s32 a0, s32 a1);
+void func_02090e7c(void);
+s32 func_02090da0(s32 a0, s32 a1);
+struct Unk02154520 *func_02090d94(void);
+s32 func_02090d30(struct Unk0200cf88 *a0);
+
 #include "data_02129424.h"
 #include "data_0212941c.h"
 
@@ -51,15 +73,3 @@ extern struct Unk02091f0cZ data_021545bc;
 
 s32 func_020915a8(s32 a0, s32 a1);
 s32 func_02091694(s32 a0);
-void func_020916f4(void);
-void func_02091710(void);
-void func_02091784(s32 a0);
-void func_02091aa8(struct Unk02091784 *a0, s32 a1);
-void func_02091b4c(void);
-s32 func_02091bb8(void);
-s32 func_02091c0c(s32 a0);
-void func_02091ce4(void);
-void func_02091d1c(s32 a0, s32 a1, s32 a2);
-void func_02091e0c(s32 a0);
-void func_02091e84(struct Unk0200cf88 *a0);
-void func_02091f0c(void);

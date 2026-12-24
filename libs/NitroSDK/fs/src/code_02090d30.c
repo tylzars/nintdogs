@@ -1,4 +1,6 @@
-#include "code_02090988.h"
+#include "code_02090d30.h"
+#include "code_02091bb8.h"
+#include "code_020916f4.h"
 #include "code_02002e40.h"
 #include "code_02005e68.h"
 #include "code_020033f8.h"
@@ -7,20 +9,81 @@
 #include "code_0200658c.h"
 #include "code_02007de4.h"
 #include "main/code_020208f4.h"
+#include "code_0205ece8.h"
 #include "code_020703a4.h"
-#include "code_02070798.h"
 #include "code_02070bb4.h"
-#include "code_02070c3c.h"
+#include "code_02070cec.h"
+#include "code_02070e7c.h"
 #include "code_02070efc.h"
-#include "code_02073034.h"
 #include "code_02073090.h"
+#include "code_02087e70.h"
+#include "code_02087f84.h"
 #include "code_02088dd0.h"
 #include "code_02088ee4.h"
-#include "code_02089a4c.h"
 #include "code_0208e408.h"
-#include "code_020915a8.h"
+#include "code_0208e824.h"
+#include "code_020927e0.h"
+#include "code_0209295c.h"
 #include "code_02094890.h"
+#include "code_02097004.h"
+#include "code_020972d4.h"
+#include "code_02094d9c.h"
 #include "itcm/code_01ffab98.h"
+#include "code_02089a4c.h"
+#include "sound_archive_open_and_lookup.h"
+#include "data_0212941c.h"
+#include "code_02070798.h"
+#include "code_02070c3c.h"
+#include "code_02073034.h"
+
+s16 data_0213ceb8 = 0x1e;
+char *data_0213cf14[5] = {"musicbox_dog", "musicbox_mario", "musicbox_puppy", "musicbox_grain_rec", "musicbox_dummy"};
+s16 data_0213cebc = 0x42;
+
+s32 func_02091694(s32 a0) {
+    FSFile b0;
+    u8 b68[0x80];
+
+    InitFile(&b0);
+    func_0205ece8(b68, 0x80, "/Audio/%s.mbox", data_0213cf14[a0]);
+    return FS_OpenFile(&b0, b68) != 0 ? b0.mProp.w.mUnk_08 - b0.mProp.w.mUnk_04 : 0;
+}
+
+s32 func_020915a8(s32 a0, s32 a1) {
+    s32 v6;
+    struct Unk02154520 *v7;
+    s32 v5;
+    s16 v3;
+    s32 v4;
+    struct Unk0204474c *v2;
+    s16 v1;
+
+    v7 = (struct Unk02154520 *) data_021544dc.mUnk_44;
+    v1 = 0;
+    v2 = func_0204474c(a0, a1);
+    for (v3 = 0; v3 < 0x10; v3++) {
+        v4 = v2[v3].mUnk_02;
+        v5 = v7[v3].mUnk_02;
+        if (v5 != v4) {
+            if (v4 == -1 && v5 != -1) {
+                v1++;
+            } else if (v5 == -1 && v4 != -1) {
+                v1++;
+            } else {
+                v6 = v4 - v5;
+                if (v6 <= 2 && v6 >= -2) {
+                    v1++;
+                } else if (v6 > 2 || v6 < -2) {
+                    return 0;
+                }
+            }
+        }
+        if (v1 > 1) {
+            return 0;
+        }
+    }
+    return 1;
+}
 
 struct Unk021544dc *func_02091590(void) {
     data_021544dc.mUnk_00 = -1;
@@ -28,8 +91,6 @@ struct Unk021544dc *func_02091590(void) {
     return &data_021544dc;
 }
 
-s16 data_0213ceb8 = 0x1e;
-s16 data_0213cebc = 0x42;
 struct Unk0204474c *data_021544d8;
 struct Unk021544dc data_021544dc;
 
@@ -344,118 +405,4 @@ s32 func_02090d30(struct Unk0200cf88 *a0) {
         return 1;
     }
     return 0;
-}
-
-s32 func_02090c1c(void) {
-    struct Unk0215449c *v1;
-    struct Unk0215446c *v2;
-    s16 v4;
-    s32 v5;
-
-    v1 = &data_0215449c;
-    v2 = &data_0215446c;
-    func_02070efc(&data_02154464);
-    func_02070efc(data_02154468);
-    data_02154460 = 0x64;
-    v4 = 0;
-    v5 = 0;
-    do {
-        v1->mUnk_00[v4] = v5;
-        v1->mUnk_08[v4] = v5;
-        v1->mUnk_10[v4] = 0x7f;
-        func_02070efc(&v1->mUnk_28[v4]);
-        v4++;
-    } while (v4 < 4);
-    v1->mUnk_18 = 0;
-    v1->mUnk_1a = 0;
-    v1->mUnk_1c = 0;
-    v1->mUnk_1e = 0;
-    v1->mUnk_20 = 0;
-    v1->mUnk_24 = 0;
-    func_02070efc(&v1->mUnk_38);
-    func_02070efc(&v2->mUnk_08);
-    v2->mUnk_00 = 1;
-    v2->mUnk_14 = -1;
-    v2->mUnk_18 = 0;
-    v2->mUnk_1c = 0;
-    v2->mUnk_20 = 0;
-    v2->mUnk_24 = 0;
-    v2->mUnk_28 = 0;
-    v2->mUnk_2c = 0;
-    for (v4 = 0; v4 < 2; v4++) {
-        func_02070efc(&v2->mUnk_0c[v4]);
-    }
-    v2->mUnk_02 = -1;
-    return -1;
-}
-
-s32 func_02090ac0(void) {
-    struct Unk0215449c *v1;
-    u16 v9;
-    s16 v2;
-    s32 v13;
-    s32 v14;
-
-    v1 = &data_0215449c;
-    for (v2 = 0; v2 < 4; v2++) {
-        v9 = 1 << v2;
-        if (v1->mUnk_1c != 0 && (v1->mUnk_1c & v9) != 0) {
-            if ((v1->mUnk_1e & v9) == 0) {
-                func_02070f88(&v1->mUnk_28[v2], 0);
-                v1->mUnk_18 &= ~v9;
-                v1->mUnk_1c &= ~v9;
-            }
-            v1->mUnk_1e &= ~v9;
-        }
-        if (v1->mUnk_28[v2] == 0) {
-            if ((v1->mUnk_18 & v9) != 0) {
-                v1->mUnk_18 &= ~v9;
-                v1->mUnk_1c &= ~v9;
-                v1->mUnk_1a &= ~v9;
-            }
-        }
-    }
-    func_0208ea64();
-    v13 = (s32) v1->mUnk_38;
-    if (v13 == 0) {
-        return v13;
-    }
-    v14 = v1->mUnk_24;
-    if (v14 == 0) {
-        return v14;
-    }
-    v1->mUnk_20 = v1->mUnk_20 + 1;
-    if (v1->mUnk_20 <= 0xf) {
-        return v1->mUnk_20;
-    }
-    func_02070f18(0x43, 0, 0);
-    v1->mUnk_24 = 0;
-    v1->mUnk_20 = 0;
-    return 0;
-}
-
-static inline u16 func_02090988_inline(u32 *a0, s32 a1) {
-    *a0 = *a0 * 0x10dcd + 1;
-    return (u32) ((u16) *a0 * a1) >> 0x10;
-}
-
-void func_02090988(void) {
-    struct Unk0214d750B *v1;
-    NNSSndHeap *v3;
-    struct RTCTime *v2;
-    u32 v4;
-    s16 v7;
-
-    v3 = data_0215422c.mUnk_00;
-    v1 = data_0214d750;
-    v2 = &v1->mUnk_2c;
-    func_0208927c(0);
-    func_0207306c(0x1c, v3);
-    v4 = v2->mSecond + (v1->mUnk_2c.mHour + v2->mMinute);
-    NNS_SndArcPlayerStartSeqArc(&data_02154464, 0x12, 0);
-    NNS_SndPlayerWriteVariable(&data_02154464, 0, (s16) func_02090988_inline(&v4, 6));
-    NNS_SndPlayerWriteVariable(&data_02154464, 1, (s16) func_02090988_inline(&v4, 0xa));
-    for (v7 = 1; v7 < 5; v7++) {
-        NNS_SndPlayerWriteVariable(&data_02154464, v7 + 1, (s16) func_02090988_inline(&v4, 9));
-    }
 }

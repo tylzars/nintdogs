@@ -159,7 +159,6 @@ s32 func_ov006_02160264(s32 a0);
 void func_ov006_0216029c(struct Unkov006_0216029c *a0);
 void func_ov006_021603b4(struct Unkov006_0216029c *a0);
 void func_ov006_02160774(struct Unkov006_02160774_109 *a0, s32 *a1, struct Unkov006_02160774W *a2);
-s32 func_ov006_021609f4(s32 a0, s32 a1);
 
 #include "matrix_4x3_basic_2.h"
 
@@ -254,14 +253,6 @@ struct Unkov006_021613b4Z {
 
 extern char *data_ov006_02163eec;
 
-void func_ov006_02160a3c(struct Unkov006_02160a3c *a0);
-void func_ov006_02160b20(struct Unkov006_02160a3c *a0);
-void func_ov006_02160f94(void *a0, s32 a1);
-void func_ov006_021610a8(struct Unkov006_02160774_109 *a0, s32 *a1, struct Unkov006_021610a8X *a2);
-s32 func_ov006_021612f0(s32 a0);
-struct Unkov006_02161328 *func_ov006_02161328(s32 a0);
-void func_ov006_021613a8(struct Unkov006_021613b4W *a0);
-
 struct Unkov006_02160774W;
 struct Unkov006_02160774_109;
 struct Unkov006_021613b4U;
@@ -341,14 +332,8 @@ extern char *data_ov006_02163f20;
 extern s32 data_ov006_021640c0[];
 extern struct Unkov006_02161f1cV data_ov006_021640e0[8];
 
-void func_ov006_021613b4(struct Unkov006_021613b4W *a0);
-void func_ov006_02161858(struct Unkov006_02160774_109 *a0, s32 *a1, struct Unkov006_02160774W *a2, s32 a3);
-
 struct Unkov006_02161c64;
 struct Unkov006_021640e0B;
-void func_ov006_02161c90(struct Unkov006_02161c64 *a0);
-void func_ov006_02161c64(struct Unkov006_02161c64 *a0);
-void func_ov006_02161bdc(u8 **a0, struct Unkov006_021640e0B *a1, s32 a2, s32 a3);
 
 struct Unk021249c8;
 struct Unk0200cf88;
@@ -425,7 +410,3 @@ extern u8 *data_ov006_02163f9c[];
 extern char *data_ov006_02163fd4;
 extern char *data_ov006_02163ff0;
 extern struct Unkov006_02164264 *data_ov006_02164264;
-
-void func_ov006_02161f1c(struct Unkov006_02161c64 *a0);
-void func_ov006_021622ec(struct Unkov006_02160774_109 *a0, s32 *a1, struct Unkov006_02160774W *a2);
-void func_ov006_021625cc(void);

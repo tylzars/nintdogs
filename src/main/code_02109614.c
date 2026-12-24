@@ -33,6 +33,9 @@
 #include "main/code_02108968.h"
 #include "main/code_02108470.h"
 #include "ov006/code_02160088.h"
+#include "ov006/code_02161bdc.h"
+#include "ov006/code_021612f0.h"
+#include "ov006/code_021609f4.h"
 #include "screen_data_unpack.h"
 
 struct Unk02144f7cB data_02147580 = {(s32(*)()) func_021098ac, (s32(*)()) func_021098a8, (s32(*)()) func_0210989c,

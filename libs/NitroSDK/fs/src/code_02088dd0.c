@@ -3,6 +3,7 @@
 #include "code_02007de4.h"
 #include "code_02070efc.h"
 #include "code_0208e408.h"
+#include "code_0208e824.h"
 #include "code_020985d0.h"
 
 struct Unk02154228 *data_02154228;

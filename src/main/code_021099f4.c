@@ -56,6 +56,9 @@
 #include "main/code_020ed8a0.h"
 #include "main/code_020f48ec.h"
 #include "ov006/code_02160088.h"
+#include "ov006/code_02161bdc.h"
+#include "ov006/code_021612f0.h"
+#include "ov006/code_021609f4.h"
 
 u16 data_021475ec[4] = {1, 2, 0xffff, 0};
 
