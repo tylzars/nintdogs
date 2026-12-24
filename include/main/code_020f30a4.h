@@ -19,7 +19,7 @@ struct Unk020f48ecZ {
     /* 00 */ s32 pad_00[2];
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 pad_0c[2];
-    /* 14 */ struct Unk020edc34 *mUnk_14;
+    /* 14 */ s32 mUnk_14;
     /* 18 */ s32 pad_18[19];
     /* 64 */ s32 mUnk_64;
     /* 68 */ s32 mUnk_68;

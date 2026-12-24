@@ -46,7 +46,7 @@ void func_0210625c(s32 a0) {
             return;
         case 4:
             v1->mUnk_5028.mUnk_0c = 0;
-            func_02102c14(2, 0x11, (struct Unk020edc34 *) 1);
+            func_02102c14(2, 0x11, 1);
             return;
         default:
             func_02102c14(2, 0x11, 0);

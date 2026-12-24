@@ -284,7 +284,7 @@ void func_020fc67c(struct Unk020fc67cY *a0, s32 a1, s32 a2) {
     s32 v2;
     s32 v3;
     s32 v4;
-    struct Unk020edc34 *v5;
+    s32 v5;
     s32 v6;
     s32 *v7;
     s32 v8;
@@ -305,7 +305,7 @@ void func_020fc67c(struct Unk020fc67cY *a0, s32 a1, s32 a2) {
         v2++;
         v1++;
     } while (v2 < 0xa);
-    v5 = (struct Unk020edc34 *) (a0->mUnk_886 < 0x1e);
+    v5 = (a0->mUnk_886 < 0x1e);
     func_02102c14(2, 0xe, v5);
     a0->mUnk_886 = a0->mUnk_886 + 1;
     if (a0->mUnk_886 >= 0x3c) {

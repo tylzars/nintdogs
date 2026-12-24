@@ -37,7 +37,7 @@ void func_020fa340(void) {
 
 void func_020fa2b0(s32 a0) {
     s32 v1;
-    struct Unk020edc34 *v2;
+    s32 v2;
 
     v1 = 0;
     v2 = 0;
@@ -49,10 +49,10 @@ void func_020fa2b0(s32 a0) {
         default:
             return;
         case 1:
-            func_02102c14(2, 5, (struct Unk020edc34 *) 1);
+            func_02102c14(2, 5, 1);
             return;
         case 2:
-            func_02102c14(2, 6, (struct Unk020edc34 *) 1);
+            func_02102c14(2, 6, 1);
             return;
     }
 }
@@ -71,7 +71,7 @@ void func_020f9f54(struct Unk020f4f70 *a0) {
     s32 v10;
     s32 v11;
     s32 v12;
-    struct Unk020edc34 *v13;
+    s32 v13;
     s32 v14;
     u16 b4;
     u16 b6;
@@ -137,10 +137,10 @@ void func_020f9f54(struct Unk020f4f70 *a0) {
     } while (v12 < 2);
     switch (v11) {
         case 1:
-            func_02102c14(2, 5, (struct Unk020edc34 *) 1);
+            func_02102c14(2, 5, 1);
             break;
         case 2:
-            func_02102c14(2, 6, (struct Unk020edc34 *) 1);
+            func_02102c14(2, 6, 1);
             break;
     }
     func_020fac74(a0);

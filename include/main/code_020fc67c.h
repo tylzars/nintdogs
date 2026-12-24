@@ -87,7 +87,7 @@ struct Unk020fdfd4Z {
 
 struct Unk020fdfd4Y {
     /* 0 */ s32 pad_00[2];
-    /* 8 */ struct Unk020edc34 *mUnk_08;
+    /* 8 */ s32 mUnk_08;
 };
 
 struct Unk020fdfd4X {

@@ -110,7 +110,7 @@ void func_0212041c(s32 a0) {
     s32 v23;
     s32 v24;
     s32 v25;
-    struct Unk020edc34 *v26;
+    s32 v26;
     s32 v27;
     s32 v28;
     s32 v29;
@@ -199,14 +199,14 @@ void func_0212041c(s32 a0) {
     v28 = 0;
     v29 = 0;
     do {
-        func_02102c14(2, *(u8 *) ((u8 *) v27), (struct Unk020edc34 *) 1);
+        func_02102c14(2, *(u8 *) ((u8 *) v27), 1);
         func_02102ecc(2, *(u8 *) ((u8 *) v27), v29, *(s32 *) ((u8 *) a0 + 0xc) << 4 >> 0x10);
         v28++;
         v27++;
     } while (v28 < 0x14);
     v30 = *(u16 *) ((u8 *) a0 + 0xcc);
     if (v30 >= 1 && v30 <= 8) {
-        func_02102c14(2, 0x14, (struct Unk020edc34 *) 1);
+        func_02102c14(2, 0x14, 1);
         v31 = v30 - 1;
         func_02102ecc(2, 0x14, *(s16 *) ((u8 *) a0 + (v31 << 2) + 0x14),
                       (s16) (*(s16 *) ((u8 *) a0 + (v31 << 2) + 0x16) + (*(s32 *) ((u8 *) a0 + 0xc) >> 0xc)));
@@ -360,7 +360,7 @@ void func_0211ffc0(struct Unk0211ffc0Y *a0) {
     v17 = 0;
     v18 = 0;
     do {
-        func_02102c14(2, *v16, (struct Unk020edc34 *) 1);
+        func_02102c14(2, *v16, 1);
         func_02102ecc(2, *v16, v18, a0->mUnk_0c << 4 >> 0x10);
         v17++;
         v16++;
@@ -370,7 +370,7 @@ void func_0211ffc0(struct Unk0211ffc0Y *a0) {
         func_02102c14(2, 0x14, 0);
         return;
     }
-    func_02102c14(2, 0x14, (struct Unk020edc34 *) 1);
+    func_02102c14(2, 0x14, 1);
     v20 = v19 - 1;
     func_02102ecc(2, 0x14, a0->mUnk_14[v20].mUnk_00, (s16) (a0->mUnk_14[v20].mUnk_02 + (a0->mUnk_0c >> 0xc)));
     func_02102ecc(2, data_021319cc[v20], 2, (s16) ((a0->mUnk_0c >> 0xc) + 2));

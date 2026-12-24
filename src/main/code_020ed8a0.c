@@ -116,7 +116,7 @@ void func_020edfdc(void) {
         if (v1 != 0xa && v1 != 0x29) {
             if ((*(u16 *) ((u8 *) &data_0214d624 + 2) & 1) != 0) {
                 func_02102298(*(u8 *) ((u8 *) &data_0214d624), *(u8 *) ((u8 *) &data_0214d624 + 1));
-                func_02102100((struct Unk020edc34 *) 1);
+                func_02102100(1);
             } else {
                 func_02102100(0);
             }
@@ -183,7 +183,7 @@ void func_020edfdc(void) {
         }
         if ((*(u16 *) ((u8 *) &data_0214d624 + 2) & 1) != 0) {
             func_02102298(*(u8 *) ((u8 *) &data_0214d624), *(u8 *) ((u8 *) &data_0214d624 + 1));
-            func_02102100((struct Unk020edc34 *) 1);
+            func_02102100(1);
         } else {
             func_02102100(0);
         }

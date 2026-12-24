@@ -3,34 +3,12 @@
 #include "types.h"
 
 struct Unk0207d42cB;
-struct Unk02116d70;
-struct Unk02116d70B;
+struct Unk02115e58;
 struct Unk02117310;
 struct Unk02117310B;
 struct Unk02117310D;
 struct Unkov006_02162ef8B;
 struct Unkov006_02162ef8C;
-
-struct Unk02116d70 {
-    /* 000 */ u8 pad_00[0x94];
-    /* 094 */ s16 mUnk_94;
-    /* 096 */ u8 pad_96[0x17e];
-    /* 214 */ struct Unk02116d70B *mUnk_214;
-};
-
-struct Unk02116d70B {
-    /* 00 */ u8 pad_00[0x2];
-    /* 02 */ s16 mUnk_02;
-    /* 04 */ u8 pad_04[0x2];
-    /* 06 */ s16 mUnk_06;
-    /* 08 */ u8 pad_08[0xc];
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ u8 pad_18[0x4];
-    /* 1c */ u16 mUnk_1c;
-    /* 1e */ u8 pad_1e[0x36];
-    /* 54 */ s32 mUnk_54;
-    /* 58 */ s32 mUnk_58;
-};
 
 struct Unk02117310 {
     /* 000 */ u8 pad_00[0x94];
@@ -101,7 +79,7 @@ struct Unk02117310D {
 extern u8 data_021317bc[];
 
 void func_02116be0(void *a0);
-void func_02116d70(struct Unk02116d70 *a0);
+void func_02116d70(struct Unk02115e58 *a0);
 void func_02116ec4(void);
 void func_02116ec8(void);
 void func_02116ecc(void *a0, struct Unk0207d42cB **a1);

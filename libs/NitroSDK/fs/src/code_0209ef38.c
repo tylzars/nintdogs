@@ -112,7 +112,7 @@ void func_0209f75c(struct Unk0209f75c *a0) {
             a0->mUnk_1c18 = v7;
             a0->mUnk_1c1a = v6;
             a0->mUnk_04 = 1;
-            func_02102c14(2, a0->mUnk_0c, (struct Unk020edc34 *) 1);
+            func_02102c14(2, a0->mUnk_0c, 1);
             func_0208ff8c(0x17);
             func_020f9614(0);
             return;
@@ -199,8 +199,8 @@ void func_0209f304(struct Unk0209f304Y *a0) {
     void *v22;
     struct Unk0209f304V *v23;
     s32 v24;
-    struct Unk020edc34 *v25;
-    struct Unk020edc34 *v26;
+    s32 v25;
+    s32 v26;
     u32 v27;
     struct Unk0209f304W b28;
     struct Unk0209f304U b34;
@@ -257,10 +257,10 @@ void func_0209f304(struct Unk0209f304Y *a0) {
             v23 = func_020449ac(func_020276f8(v22));
             v24 = b34.mUnk_00[v15];
             func_020ff5e8((u16 *) 2, v24, func_02102cd0(2, v24), v23->mUnk_88, v23->mUnk_8c, v23->mUnk_90, 1, 1);
-            v25 = (struct Unk020edc34 *) (func_020280f0(v22) == 0);
+            v25 = (func_020280f0(v22) == 0);
             func_02102c14(2, (u16) v18, v25);
             if (v25 == 0) {
-                v26 = (struct Unk020edc34 *) 1;
+                v26 = 1;
             }
             v27 = v19 << 0x10;
             if (v25 != 0) {
@@ -339,9 +339,9 @@ void func_0209ef38(struct Unk0209ef38 *a0) {
                 a0->mUnk_00 = 0;
                 a0->mUnk_04 = 1;
                 func_0208ff8c(3);
-                func_02102c14(2, 0x12, (struct Unk020edc34 *) 1);
+                func_02102c14(2, 0x12, 1);
                 func_02102c14(2, (u16) (*v2 + 3), 0);
-                func_02102c14(2, (u16) (*v2 + 6), (struct Unk020edc34 *) 1);
+                func_02102c14(2, (u16) (*v2 + 6), 1);
                 func_02102df4(2, 0x12, data_0213de68[*v2], 0);
                 func_02102df4(2, (u16) (*v2 + 9), 2, 2);
                 func_02102df4(2, (u16) ((*v2 << 1) + 0xc), 2, 2);
@@ -364,7 +364,7 @@ void func_0209ef38(struct Unk0209ef38 *a0) {
             a0->mUnk_00 = 0;
             a0->mUnk_04 = 2;
             func_02102c14(2, 0x12, 0);
-            func_02102c14(2, (u16) (*v2 + 3), (struct Unk020edc34 *) 1);
+            func_02102c14(2, (u16) (*v2 + 3), 1);
             func_02102c14(2, (u16) (*v2 + 6), 0);
             func_02102df4(2, (u16) (*v2 + 9), 0, 0);
             func_02102df4(2, (u16) ((*v2 << 1) + 0xc), 0, 0);

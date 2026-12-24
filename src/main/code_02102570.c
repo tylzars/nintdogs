@@ -204,11 +204,11 @@ void func_02102c34(s32 a0, s32 a1, s32 a2) {
     } while (v5 < v3);
 }
 
-s32 func_02102c14(s32 a0, s32 a1, struct Unk020edc34 *a2) {
+s32 func_02102c14(s32 a0, s32 a1, s32 a2) {
     s32 v1;
 
     v1 = *(s32 *) ((u8 *) &data_02159eb4) + (a0 << 0xb) + (a1 << 4) + 0x2000;
-    *(s32 *) ((u8 *) v1 + 0x83c) = (s32) a2;
+    *(s32 *) ((u8 *) v1 + 0x83c) = a2;
     return v1;
 }
 

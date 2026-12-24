@@ -339,7 +339,7 @@ void func_02104f10(void) {
 void func_02104f0c(void) {}
 
 void func_02104ef4(void) {
-    data_0215a008->mUnk_19c = (struct Unk020edc34 *) 1;
+    data_0215a008->mUnk_19c = 1;
 }
 
 s32 func_02104ec4(void) {
@@ -401,9 +401,9 @@ void func_02104c88(void) {}
 // non-matching: size, frame: 12 bytes larger (0x144 vs 0x138); 49 words differ (first +0x0)
 void func_02104b50(void) {
     s32 v1;
-    struct Unk020edc34 *v2;
+    s32 v2;
     s32 v3;
-    struct Unk020edc34 *v4;
+    s32 v4;
 
     if ((reg_GX_POWCNT & 0x8000) >> 0xf != 0) {
         func_02102bc0(0, (s32) data_02146358, 1);
@@ -413,7 +413,7 @@ void func_02104b50(void) {
         v1 = 0;
         v2 = 0;
         do {
-            func_02102c14((s32) v2, (u16) (v1 + 4), v2);
+            func_02102c14(v2, (u16) (v1 + 4), v2);
             v1++;
         } while (v1 < 0xa);
         func_02102c14(0, 0xe, 0);
@@ -426,7 +426,7 @@ void func_02104b50(void) {
     v3 = 0;
     v4 = 0;
     do {
-        func_02102c14((s32) v4, (u16) (v3 + 4), v4);
+        func_02102c14(v4, (u16) (v3 + 4), v4);
         v3++;
     } while (v3 < 0xa);
     func_02102c14(0, 0xe, 0);
@@ -435,7 +435,7 @@ void func_02104b50(void) {
 // non-matching: size, frame: 4 bytes smaller (0x94 vs 0x98); 16 words differ (first +0x0)
 void func_02104ab8(void) {
     s32 v1;
-    struct Unk020edc34 *v2;
+    s32 v2;
 
     func_02102bc0(0, (s32) data_02146358, 1);
     func_02102bc0(0, (s32) data_02146364, 1);
@@ -444,7 +444,7 @@ void func_02104ab8(void) {
     v1 = 0;
     v2 = 0;
     do {
-        func_02102c14((s32) v2, (u16) (v1 + 4), v2);
+        func_02102c14(v2, (u16) (v1 + 4), v2);
         v1++;
     } while (v1 < 0xa);
     func_02102c14(0, 0xe, 0);
@@ -459,7 +459,7 @@ void func_02104a9c(void) {}
 // non-matching: size, frame: 4 bytes smaller (0xa8 vs 0xac); 17 words differ (first +0x0)
 void func_021049f0(void) {
     s32 v1;
-    struct Unk020edc34 *v2;
+    s32 v2;
 
     func_02102bc0(0, (s32) data_02146358, 0);
     func_02102bc0(0, (s32) data_02146364, 0);
@@ -468,9 +468,9 @@ void func_021049f0(void) {
     v1 = 0;
     v2 = 0;
     do {
-        func_02102c14((s32) v2, (u16) (v1 + 4), v2);
+        func_02102c14(v2, (u16) (v1 + 4), v2);
         v1++;
     } while (v1 < 0xa);
     func_02102c14(0, 0xe, 0);
-    data_0215a008->mUnk_19c = (struct Unk020edc34 *) 1;
+    data_0215a008->mUnk_19c = 1;
 }

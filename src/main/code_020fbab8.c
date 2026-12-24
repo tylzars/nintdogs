@@ -325,7 +325,7 @@ void func_020fbc78(void) {
 void func_020fbc74(void) {}
 
 void func_020fbc5c(void) {
-    data_0215a008->mUnk_19c = (struct Unk020edc34 *) 1;
+    data_0215a008->mUnk_19c = 1;
 }
 
 // non-matching: regs, sched: 8 words differ (first +0x94)

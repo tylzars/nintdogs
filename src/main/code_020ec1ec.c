@@ -34,7 +34,7 @@
 void func_020ecdcc(struct Unk020ecc78 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
     s32 v1;
     s32 v2;
-    struct Unk020edc34 *v3;
+    s32 v3;
 
     a0->mUnk_00 = a1;
     a0->mUnk_18 = a3;
@@ -62,7 +62,7 @@ s32 func_020ecc78(struct Unk020ecc78 *a0, u32 a1) {
     u32 v4;
     s32 v5;
     u32 v6;
-    struct Unk020edc34 *v7;
+    s32 v7;
     u16 v8;
     s32 v9;
     s32 v10;
@@ -77,7 +77,7 @@ s32 func_020ecc78(struct Unk020ecc78 *a0, u32 a1) {
         v5 = 0;
         do {
             v6 = a1 / v4;
-            v7 = (struct Unk020edc34 *) 1;
+            v7 = 1;
             v8 = v6 % 0xa;
             if (a0->mUnk_24 != 0 && v3 > 0 && v6 == 0) {
                 v7 = 0;

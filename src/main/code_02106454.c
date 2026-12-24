@@ -54,8 +54,8 @@ void func_02106454(struct Unk02106454X *a0) {
     struct Unk02106454V *v25;
     s32 v26;
     struct Unk02107b64 *v27;
-    struct Unk020edc34 *v28;
-    struct Unk020edc34 *v29;
+    s32 v28;
+    s32 v29;
     s32 v30;
     void *v31;
     struct Unk02106454V *v32;
@@ -149,7 +149,7 @@ void func_02106454(struct Unk02106454X *a0) {
     func_02108154((struct Unk02107f2c *) a0->mUnk_294);
     func_02108154((struct Unk02107f2c *) a0->mUnk_2b4);
     func_02108154((struct Unk02107f2c *) a0->mUnk_2d4);
-    func_02102c14(2, 9, (struct Unk020edc34 *) 1);
+    func_02102c14(2, 9, 1);
     func_02102c14(2, 0xa, 0);
     func_021063a0((struct Unk021063a0Z *) a0);
     v26 = 0;
@@ -194,16 +194,16 @@ void func_02106454(struct Unk02106454X *a0) {
             func_02107b64(&a0->mUnk_54, 0);
             return;
         case 1:
-            func_02107b64(&a0->mUnk_18, (struct Unk020edc34 *) 1);
+            func_02107b64(&a0->mUnk_18, 1);
             data_02159eb4->mUnk_5034 = 1;
             func_02102c14(2, 0x11, 0);
             func_02107b64(&a0->mUnk_54, 0);
             return;
         case 2:
-            func_02107b64(&a0->mUnk_18, (struct Unk020edc34 *) 1);
+            func_02107b64(&a0->mUnk_18, 1);
             data_02159eb4->mUnk_5034 = 0;
-            func_02102c14(2, 0x11, (struct Unk020edc34 *) 1);
-            func_02107b64(&a0->mUnk_54, (struct Unk020edc34 *) 1);
+            func_02102c14(2, 0x11, 1);
+            func_02107b64(&a0->mUnk_54, 1);
             return;
     }
 }

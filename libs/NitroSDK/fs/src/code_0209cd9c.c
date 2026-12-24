@@ -76,7 +76,7 @@ void func_0209cd9c(struct Unk0209cd9cY *a0) {
         a0->mUnk_24 = 1;
         a0->mUnk_1c = 1;
         v5 = a0->mUnk_1ce0 == 0 ? a0->mUnk_24 == 0 ? 9 : 0xc : a0->mUnk_24 == 0 ? 2 : 5;
-        func_02102c14(2, v5, (struct Unk020edc34 *) 1);
+        func_02102c14(2, v5, 1);
         func_0208ff8c(0x1e);
         a0->mUnk_1c18 = v3;
         a0->mUnk_1c1a = v2;
@@ -87,7 +87,7 @@ void func_0209cd9c(struct Unk0209cd9cY *a0) {
     }
     v6 = 0;
     v7 = a0->mUnk_1ce0 == 0 ? a0->mUnk_24 == 0 ? 9 : 0xc : a0->mUnk_24 == 0 ? 2 : 5;
-    func_02102c14(2, v7, (struct Unk020edc34 *) 1);
+    func_02102c14(2, v7, 1);
     a0->mUnk_1c18 = v3;
     a0->mUnk_1c1a = v2;
     a0->mUnk_24 = 0;

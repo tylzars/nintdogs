@@ -13,6 +13,7 @@
 #include "code_020af390.h"
 #include "main/code_020d73dc.h"
 #include "main/code_020f9bd4.h"
+#include "main/code_02115c1c.h"
 #include "main/code_02117310.h"
 #include "vram_transfer_queue.h"
 
@@ -126,8 +127,8 @@ void func_02116ec8(void) {}
 void func_02116ec4(void) {}
 
 // non-matching: regs, order: 61 words differ (first +0x14)
-void func_02116d70(struct Unk02116d70 *a0) {
-    struct Unk02116d70B *v1;
+void func_02116d70(struct Unk02115e58 *a0) {
+    struct Unk02116be0 *v1;
     u32 v2;
     s32 v3;
     s32 v4;

@@ -284,15 +284,15 @@ void func_020f49e0(s32 a0) {
 }
 
 void func_020f48ec(struct Unk020f48ecZ *a0) {
-    struct Unk020edc34 *v1;
-    struct Unk020edc34 *v2;
+    s32 v1;
+    s32 v2;
     s32 v3;
     s32 v4;
 
     v1 = 0;
     v2 = 0;
     if (a0->mUnk_64 != 0 && a0->mUnk_08 == 0 && (v2 = a0->mUnk_14) == 0) {
-        v1 = (struct Unk020edc34 *) 1;
+        v1 = 1;
     }
     if (a0->mUnk_c4 == 4) {
         func_02102c14(1, 0x17, v2);

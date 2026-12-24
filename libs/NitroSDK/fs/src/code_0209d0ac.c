@@ -441,10 +441,10 @@ void func_0209d0ac(struct Unk0209d0acX *a0, Unk02085d14 *a1, struct Unk020f240cT
         }
     }
     if (v23 == 0) {
-        func_02102c14(2, 6, (struct Unk020edc34 *) 1);
+        func_02102c14(2, 6, 1);
     }
     if (a0->mUnk_04 <= 0) {
-        func_02102c14(2, 7, (struct Unk020edc34 *) 1);
+        func_02102c14(2, 7, 1);
     }
     func_02102c14(2, 9, 0);
     func_02102c14(2, 0xa, 0);

@@ -51,7 +51,7 @@ void func_0210b284(struct Unk0210b284 *a0) {
     func_02103540(0, v1);
     func_0210334c(0, v2);
     func_021032f0(0, v3);
-    func_02102c14(0, 1, (struct Unk020edc34 *) 1);
+    func_02102c14(0, 1, 1);
     func_02102c14(0, 0, 0);
     func_02102640();
     func_02102df4(0, 1, -0x100, 0);
@@ -84,7 +84,7 @@ void func_0210b1d8(void) {
 }
 
 void func_0210b1c0(void) {
-    data_0215a008->mUnk_19c = (struct Unk020edc34 *) 1;
+    data_0215a008->mUnk_19c = 1;
 }
 
 void func_0210b1a4(struct Unk0210b1a4 *a0) {

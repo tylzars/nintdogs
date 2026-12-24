@@ -144,7 +144,7 @@ void func_0210969c(struct Unk0210969cZ *a0) {
     if (a0->mUnk_04 <= 0x32) {
         if (a0->mUnk_44 == 0) {
             func_02102c14(0, 0, 0);
-            func_02102c14(0, 3, (struct Unk020edc34 *) 1);
+            func_02102c14(0, 3, 1);
             func_02102c14(0, 1, 0);
             func_02102c14(0, 2, 0);
             return;
@@ -152,11 +152,11 @@ void func_0210969c(struct Unk0210969cZ *a0) {
         func_02102c14(0, 0, 0);
         func_02102c14(0, 3, 0);
         func_02102c14(0, 1, 0);
-        func_02102c14(0, 2, (struct Unk020edc34 *) 1);
+        func_02102c14(0, 2, 1);
         return;
     }
     if (a0->mUnk_44 == 0) {
-        func_02102c14(0, 0, (struct Unk020edc34 *) 1);
+        func_02102c14(0, 0, 1);
         func_02102c14(0, 3, 0);
         func_02102c14(0, 1, 0);
         func_02102c14(0, 2, 0);
@@ -164,7 +164,7 @@ void func_0210969c(struct Unk0210969cZ *a0) {
     }
     func_02102c14(0, 0, 0);
     func_02102c14(0, 3, 0);
-    func_02102c14(0, 1, (struct Unk020edc34 *) 1);
+    func_02102c14(0, 1, 1);
     func_02102c14(0, 2, 0);
 }
 
@@ -182,7 +182,7 @@ void func_0210962c(void) {
 }
 
 void func_02109614(void) {
-    data_0215a008->mUnk_19c = (struct Unk020edc34 *) 1;
+    data_0215a008->mUnk_19c = 1;
 }
 
 // non-matching: order: 7 words differ (first +0x44)
@@ -342,7 +342,7 @@ void func_02108f0c(struct Unk02108f0c *a0) {
     }
     a0->mUnk_04 = 0x3c;
     if ((*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00->mUnk_a8 == 7) {
-        func_02102c14(0, 0, (struct Unk020edc34 *) 1);
+        func_02102c14(0, 0, 1);
     }
     a0->mUnk_08 = 0x4c;
     if ((*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00->mUnk_a8 != 7) {

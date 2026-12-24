@@ -15,7 +15,7 @@
 void func_02100c38(s32 a0, s32 a1) {
     s32 v16;
     s32 v15;
-    struct Unk020edc34 *v14;
+    s32 v14;
     s32 v13;
     s32 v12;
     s32 v11;
@@ -64,7 +64,7 @@ void func_02100c38(s32 a0, s32 a1) {
     v12 = 0;
     v13 = 0x2a;
     do {
-        v14 = (struct Unk020edc34 *) (v4->mUnk_02 == v2->mUnk_954[func_0209a094(v10)]);
+        v14 = (v4->mUnk_02 == v2->mUnk_954[func_0209a094(v10)]);
         if (v14 != 0) {
             v15 = 0x29;
         } else {

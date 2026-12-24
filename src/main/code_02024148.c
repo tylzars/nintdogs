@@ -22,19 +22,18 @@ static inline void func_02024148_inline2(Vec3 *v, s32 x, s32 y, s32 z) {
     v->z = z;
 }
 
-// non-matching: frame, regs, order: +0xe4 to +0x3b4: r6, r7, r5, r4 vs r7, r4, r6, r5; +0x83c to +0x9c4: r7, r5, r8, r5
-// vs r8, r7, r5, r8; loads and adds from +0x9cc to +0xa70: y, z, x vs x, y, z
 void func_02024148(void) {
     s16 i;
     s16 j;
     s16 k;
-    s16 k1;
     struct Unk02027f7c *v13;
     struct Unk02027f7c *v1;
     struct Unk02027f7c *v2;
     struct Unk02027f7c *v14;
     struct Unk02024148B *v3;
+    struct Unk02024148B *v24;
     struct Unkov006_02161328 *v4;
+    s16 k1;
     s32 v22;
     s32 v21;
     s32 v23;
@@ -42,6 +41,7 @@ void func_02024148(void) {
     s32 v7;
     s32 v8;
     s32 v5;
+    s32 v25;
     s32 v9;
     s32 v10;
     s32 v12;
@@ -91,7 +91,7 @@ void func_02024148(void) {
                 continue;
             }
             v10 = FX_Sqrt(v9);
-            v5 = func_01ff8958(v5 - v10, v10);
+            v25 = func_01ff8958(v5 - v10, v10);
             if (v1->mUnk_af == v2->mUnk_af) {
                 v9 = func_01ff8930(v1->mUnk_9e8->mUnk_08 + v2->mUnk_9e8->mUnk_08);
                 v12 = MUL_FIXED12_ROUNDED_S64(v9, -v2->mUnk_9e8->mUnk_08);
@@ -105,9 +105,9 @@ void func_02024148(void) {
             } else {
                 v11 = v12 = 0;
             }
-            v6 = MUL_FIXED12_ROUNDED_S64(v6, v5);
+            v6 = MUL_FIXED12_ROUNDED_S64(v6, v25);
             v1->mUnk_934.mUnk_00.x += MUL_FIXED12_ROUNDED_S64(v6, v12);
-            v8 = MUL_FIXED12_ROUNDED_S64(v8, v5);
+            v8 = MUL_FIXED12_ROUNDED_S64(v8, v25);
             v1->mUnk_934.mUnk_00.z += MUL_FIXED12_ROUNDED_S64(v8, v12);
             v2->mUnk_934.mUnk_00.x += MUL_FIXED12_ROUNDED_S64(v6, v11);
             v2->mUnk_934.mUnk_00.z += MUL_FIXED12_ROUNDED_S64(v8, v11);
@@ -190,19 +190,19 @@ void func_02024148(void) {
             b4.y += v14->mUnk_91c;
             v14->mUnk_484 = -1;
             for (k1 = 0; k1 < data_0214da7c->mUnk_20[8].mUnk_02; k1++) {
-                v3 = func_0200c488(8, k1);
-                if (!v3) {
+                v24 = func_0200c488(8, k1);
+                if (!v24) {
                     continue;
                 }
-                v4 = func_ov006_02161328((s16) v3->mUnk_20);
-                switch (func_02009f80(&b3, &b4, v14->mUnk_91c, &v14->mUnk_934.mUnk_00, v4, v3->mUnk_18, v3->mUnk_14,
-                                      v3->mUnk_1c, v14->mUnk_ea == 0x4ec ? 1 : 0)) {
+                v4 = func_ov006_02161328((s16) v24->mUnk_20);
+                switch (func_02009f80(&b3, &b4, v14->mUnk_91c, &v14->mUnk_934.mUnk_00, v4, v24->mUnk_18, v24->mUnk_14,
+                                      v24->mUnk_1c, v14->mUnk_ea == 0x4ec ? 1 : 0)) {
                     case 1:
                         v14->mUnk_924 |= 0x20000000;
                         v14->mUnk_924 |= 0x40000000;
                         v14->mUnk_924 |= 0x10000000;
                         v14->mUnk_9e = 3;
-                        v14->mUnk_484 = (s16) v3->mUnk_20;
+                        v14->mUnk_484 = (s16) v24->mUnk_20;
                         func_02024148_inline2((Vec3 *) &v14->mUnk_378[0x18], v4->mUnk_00.mUnk_0c.x,
                                               v4->mUnk_00.mUnk_0c.y, v4->mUnk_00.mUnk_0c.z);
                         break;
@@ -217,9 +217,12 @@ void func_02024148(void) {
                 }
             }
         }
-        v21 = ((Vec3 *) &v14->mUnk_2a0)->x + v14->mUnk_934.mUnk_00.x;
-        v22 = ((Vec3 *) &v14->mUnk_2a0)->y + v14->mUnk_934.mUnk_00.y;
-        v23 = ((Vec3 *) &v14->mUnk_2a0)->z + v14->mUnk_934.mUnk_00.z;
+        v21 = ((Vec3 *) &v14->mUnk_2a0)->x;
+        v21 += v14->mUnk_934.mUnk_00.x;
+        v22 = ((Vec3 *) &v14->mUnk_2a0)->y;
+        v22 += v14->mUnk_934.mUnk_00.y;
+        v23 = ((Vec3 *) &v14->mUnk_2a0)->z;
+        v23 += v14->mUnk_934.mUnk_00.z;
         v19 = MUL_FIXED12_ROUNDED_S64(v21, v21) + MUL_FIXED12_ROUNDED_S64(v23, v23);
         v15 = data_02159e78->mUnk_0c - MUL_FIXED12_ROUNDED_S64(v14->mUnk_9e8->mUnk_08, 0x14cc);
         if ((v14->mUnk_b0 & 0x10) && v19 > MUL_FIXED12_ROUNDED_S64(v15, v15)) {

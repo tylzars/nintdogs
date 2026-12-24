@@ -136,7 +136,7 @@ void func_020a42e4(struct Unk0209ff1cX *a0) {
     s32 v16;
     s32 v17;
     s32 v18;
-    struct Unk020edc34 *v19;
+    s32 v19;
     s32 (*v20)();
     u8 b20[8];
     u8 b28[16];

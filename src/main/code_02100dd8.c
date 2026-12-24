@@ -381,7 +381,7 @@ s32 func_02100dd8(struct Unk02100dd8 *a0, s32 a1) {
                 func_021154b4(v4, v8);
                 func_020280b0(v5, v3->mUnk_02);
                 func_0208e718(v3->mUnk_02);
-                func_02102c14(2, (u16) (a1 + data_0213164c[a0->mUnk_14]), (struct Unk020edc34 *) 1);
+                func_02102c14(2, (u16) (a1 + data_0213164c[a0->mUnk_14]), 1);
                 func_02103240(2, a1 + data_02131654[a0->mUnk_14], func_02103268(2, 0x29));
                 a0->mUnk_954[v4] = v3->mUnk_02;
                 func_02101258(a0, (struct Unk02101258Y *) b8, v3);

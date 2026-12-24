@@ -51,9 +51,9 @@ void func_021005d8(s32 a0) {
     s32 v20;
     s32 v21;
     s32 v22;
-    struct Unk020edc34 *v23;
-    struct Unk020edc34 *v24;
-    struct Unk020edc34 *v25;
+    s32 v23;
+    s32 v24;
+    s32 v25;
     s32 v26;
     s32 v27;
     s32 v28;

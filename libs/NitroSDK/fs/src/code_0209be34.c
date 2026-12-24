@@ -71,7 +71,7 @@ void func_0209be50(struct Unk0209d0acX *a0) {
     s32 v41;
     s32 v42;
     s32 v43;
-    struct Unk020edc34 *v44;
+    s32 v44;
     s32 v45;
     u8 b32[20];
     u8 b52[24];
@@ -264,7 +264,7 @@ void func_0209be50(struct Unk0209d0acX *a0) {
         v43 = *(s32 *) ((u8 *) a0 + 8) < func_0209b034(v40, v42);
         v6 |= v43;
     }
-    v44 = (struct Unk020edc34 *) v6;
+    v44 = v6;
     v45 = *(s32 *) ((u8 *) v39) == 0 ? 0xa : 3;
     func_02102c14(2, v45, v44);
     func_020f9a28();

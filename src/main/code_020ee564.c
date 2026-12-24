@@ -240,7 +240,7 @@ void func_020eeac4(struct Unk0215a028 *a0) {
     a0->mUnk_4000.mUnk_88c = 0x8c;
     a0->mUnk_4000.mUnk_890 = 0;
     a0->mUnk_4000.mUnk_894 = 0;
-    a0->mUnk_4000.mUnk_898 = (struct Unk020edc34 *) 1;
+    a0->mUnk_4000.mUnk_898 = 1;
     a0->mUnk_11158 = func_020cef48();
     func_02102704();
     func_021026b4();

@@ -30,8 +30,8 @@ void func_020fdfd4(struct Unk020fdfd4X *a0, s32 a1, s32 a2) {
     void *v6;
     NNSG2dBinaryFileHeader *v7;
     struct Unk020fdfd4W *v8;
-    struct Unk020edc34 *v9;
-    struct Unk020edc34 *v10;
+    s32 v9;
+    s32 v10;
     s32 v11;
     s32 v12;
     s32 v13;
@@ -122,7 +122,7 @@ void func_020fdfd4(struct Unk020fdfd4X *a0, s32 a1, s32 a2) {
     func_02102c14(2, 7, v9);
     func_02102c14(2, 6, v9);
     func_02102c14(2, 8, v9);
-    v10 = (struct Unk020edc34 *) (v9 == 0);
+    v10 = (v9 == 0);
     func_02102c14(2, 9, v10);
     func_02102c14(2, 0xa, v10);
     func_02102d24(2, 5, 0);
@@ -192,16 +192,16 @@ void func_020fdd04(struct Unk020fd7f4 *a0) {
     switch (v1) {
         case 0:
             func_02102c14(2, 0xb, 0);
-            func_02102c14(2, 0xc, (struct Unk020edc34 *) 1);
+            func_02102c14(2, 0xc, 1);
             func_02102c14(2, 0xd, 0);
             break;
         case 1:
             func_02102c14(2, 0xb, 0);
             func_02102c14(2, 0xc, 0);
-            func_02102c14(2, 0xd, (struct Unk020edc34 *) 1);
+            func_02102c14(2, 0xd, 1);
             break;
         case 2:
-            func_02102c14(2, 0xb, (struct Unk020edc34 *) 1);
+            func_02102c14(2, 0xb, 1);
             func_02102c14(2, 0xc, 0);
             func_02102c14(2, 0xd, 0);
             break;
@@ -264,13 +264,13 @@ void func_020fda08(struct Unk020fd7f4 *a0) {
     func_020f2664(a0->mUnk_1c, 0);
     func_020f2254(0, a0->mUnk_1c, 0xe);
     v7 = v1->mUnk_08;
-    func_02102c14(2, 5, (struct Unk020edc34 *) v7);
-    func_02102c14(2, 7, (struct Unk020edc34 *) v7);
-    func_02102c14(2, 6, (struct Unk020edc34 *) v7);
-    func_02102c14(2, 8, (struct Unk020edc34 *) v7);
+    func_02102c14(2, 5, v7);
+    func_02102c14(2, 7, v7);
+    func_02102c14(2, 6, v7);
+    func_02102c14(2, 8, v7);
     v7 = v7 == 0;
-    func_02102c14(2, 9, (struct Unk020edc34 *) v7);
-    func_02102c14(2, 10, (struct Unk020edc34 *) v7);
+    func_02102c14(2, 9, v7);
+    func_02102c14(2, 10, v7);
     func_02102d24(2, 5, 0);
     func_02102d24(2, 6, 0);
     func_02102d24(2, 9, 0);

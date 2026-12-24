@@ -100,7 +100,7 @@ void func_0211f270(struct Unk0211fa88 *a0) {
     s32 v66;
     s32 v67;
     s32 v68;
-    struct Unk020edc34 *v69;
+    s32 v69;
     s32 v70;
     s32 v71;
     s32 v72;

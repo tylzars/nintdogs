@@ -176,7 +176,7 @@ struct Unk0209c42cY {
     /* 000c */ s32 pad_0c[3];
     /* 0018 */ s32 mUnk_18;
     /* 001c */ s32 pad_1c[1];
-    /* 0020 */ struct Unk020edc34 *mUnk_20;
+    /* 0020 */ s32 mUnk_20;
     /* 0024 */ s32 pad_24[3];
     /* 0030 */ u16 mUnk_30;
     /* 0032 */ u16 mUnk_32;

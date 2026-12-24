@@ -191,7 +191,7 @@ void func_0211b6c8(struct Unk0211b6c8Y *a0) {
                                 v25 = (struct Unk0211b6c8Z *) ((u8 *) a0 + v21);
                                 do {
                                     if (v23 == v25->mUnk_68) {
-                                        func_02102c14(2, (u16) v19->mUnk_00[v23], (struct Unk020edc34 *) 1);
+                                        func_02102c14(2, (u16) v19->mUnk_00[v23], 1);
                                     } else {
                                         func_02102c14(2, (u16) v19->mUnk_00[v23], 0);
                                     }

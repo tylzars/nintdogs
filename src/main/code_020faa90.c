@@ -35,7 +35,7 @@ void func_020fad84(void) {}
 void func_020fad80(void) {}
 
 void func_020fad68(void) {
-    data_0215a008->mUnk_19c = (struct Unk020edc34 *) 1;
+    data_0215a008->mUnk_19c = 1;
 }
 
 s32 func_020fad44(void) {

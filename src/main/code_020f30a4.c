@@ -79,10 +79,10 @@ void func_020f3abc(struct Unk020f3414 *a0) {
             func_02102c14(1, 0x1e, 0);
             break;
         case 2:
-            func_02102c14(1, 0x1e, (struct Unk020edc34 *) 1);
+            func_02102c14(1, 0x1e, 1);
             break;
         case 3:
-            func_02102c14(1, 0x1e, (struct Unk020edc34 *) 1);
+            func_02102c14(1, 0x1e, 1);
             break;
     }
     switch (v2) {
@@ -93,10 +93,10 @@ void func_020f3abc(struct Unk020f3414 *a0) {
             func_02102c14(3, 0x1e, 0);
             break;
         case 2:
-            func_02102c14(3, 0x1e, (struct Unk020edc34 *) 1);
+            func_02102c14(3, 0x1e, 1);
             break;
         case 3:
-            func_02102c14(3, 0x1e, (struct Unk020edc34 *) 1);
+            func_02102c14(3, 0x1e, 1);
             break;
     }
     a0->mUnk_5c = v1;
@@ -153,8 +153,8 @@ void func_020f39a4(struct Unk020f3414 *a0) {
             v2 = 0;
         }
     }
-    func_02102c14(3, 0x23, (struct Unk020edc34 *) v1);
-    func_02102c14(1, 0x23, (struct Unk020edc34 *) v2);
+    func_02102c14(3, 0x23, v1);
+    func_02102c14(1, 0x23, v2);
 }
 
 // non-matching: regs, sched: 17 words differ (first +0xc)
@@ -335,7 +335,7 @@ void func_020f3414(struct Unk020f3414 *a0) {
         func_020f4d30();
     }
     if (a0->mUnk_21c < 0x1e) {
-        func_02102c14(a0->mUnk_224, a0->mUnk_228, (struct Unk020edc34 *) 1);
+        func_02102c14(a0->mUnk_224, a0->mUnk_228, 1);
         return;
     }
     func_02102c14(a0->mUnk_224, a0->mUnk_228, 0);

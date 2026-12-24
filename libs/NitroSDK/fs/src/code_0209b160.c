@@ -308,7 +308,7 @@ void func_0209b43c(struct Unk0209b43c *a0) {
                 case 0:
                     a0->mUnk_1c18 = v6;
                     a0->mUnk_1c1a = v5;
-                    func_02102c14(2, 1, (struct Unk020edc34 *) 1);
+                    func_02102c14(2, 1, 1);
                     func_020f9614(0);
                     func_0208ff8c(0x22);
                     a0->mUnk_0c = 3;
@@ -317,7 +317,7 @@ void func_0209b43c(struct Unk0209b43c *a0) {
                 case 1:
                     a0->mUnk_1c18 = v6;
                     a0->mUnk_1c1a = v5;
-                    func_02102c14(2, 3, (struct Unk020edc34 *) 1);
+                    func_02102c14(2, 3, 1);
                     func_020f9614(0);
                     func_0208ff8c(0x22);
                     a0->mUnk_0c = 3;
@@ -418,8 +418,8 @@ void func_0209b160(struct Unk0209b160Z *a0) {
         a0->mUnk_0c = 6;
         func_02102c34(2, 0, 0);
         func_02102c34(2, 2, 0);
-        func_02102c14(2, 0, (struct Unk020edc34 *) 1);
-        func_02102c14(2, 2, (struct Unk020edc34 *) 1);
+        func_02102c14(2, 0, 1);
+        func_02102c14(2, 2, 1);
         func_020edc34();
         return;
     }
@@ -427,7 +427,7 @@ void func_0209b160(struct Unk0209b160Z *a0) {
         return;
     }
     func_02101fd8();
-    func_02102c14(2, 2, (struct Unk020edc34 *) 1);
+    func_02102c14(2, 2, 1);
     v1 = a0->mUnk_0c;
     switch (v1) {
         default:
@@ -439,7 +439,7 @@ void func_0209b160(struct Unk0209b160Z *a0) {
             }
             func_02102c34(2, 2, 0);
             func_02102c34(2, 0, 1);
-            func_02102c14(2, 0, (struct Unk020edc34 *) 1);
+            func_02102c14(2, 0, 1);
             a0->mUnk_00 = 0;
             a0->mUnk_0c = 1;
             return;

@@ -98,7 +98,7 @@ void func_0209dc90(struct Unk0209dc90W *a0) {
                 func_0208ff8c(0x21);
                 func_02103240(2, v9 + 0x14, func_02103268(2, 0x19));
                 func_02102df4(2, a0->mUnk_93c, 0, (s16) (v7 * 0x30));
-                func_02102c14(2, a0->mUnk_93c, (struct Unk020edc34 *) 1);
+                func_02102c14(2, a0->mUnk_93c, 1);
                 a0->mUnk_1c18 = v5;
                 a0->mUnk_1c1a = v4;
                 func_020f9614(0);

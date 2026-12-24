@@ -211,7 +211,7 @@ void func_02102a1c(s32 a0, s32 a1, s32 a2, s32 a3);
 void func_02102a8c(s32 a0, s32 a1, s32 a2, s32 a3);
 void func_02102aec(s32 a0, u16 *a1, s32 a2);
 s32 func_02102bc0(s32 a0, s32 a1, s32 a2);
-s32 func_02102c14(s32 a0, s32 a1, struct Unk020edc34 *a2);
+s32 func_02102c14(s32 a0, s32 a1, s32 a2);
 void func_02102c34(s32 a0, s32 a1, s32 a2);
 s32 func_02102cd0(s32 a0, s32 a1);
 struct Unk02102d24W *func_02102d24(s32 a0, s32 a1, s32 a2);

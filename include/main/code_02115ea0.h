@@ -4,4 +4,4 @@
 
 struct Unk02115e58;
 
-s32 func_02115ea0(struct Unk02115e58 *a0);
+void func_02115ea0(struct Unk02115e58 *a0);

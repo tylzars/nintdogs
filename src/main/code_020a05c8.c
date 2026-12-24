@@ -183,18 +183,18 @@ void func_020a05c8(struct Unk0209fea8 *a0) {
             }
             if (v5 == a0->mUnk_10) {
                 func_02102c14(2, (u16) a0->mUnk_04, 0);
-                func_02102c14(2, (u16) (a0->mUnk_04 + 2), (struct Unk020edc34 *) 1);
+                func_02102c14(2, (u16) (a0->mUnk_04 + 2), 1);
             } else {
-                func_02102c14(2, (u16) a0->mUnk_04, (struct Unk020edc34 *) 1);
+                func_02102c14(2, (u16) a0->mUnk_04, 1);
                 func_02102c14(2, (u16) (a0->mUnk_04 + 2), 0);
             }
             if (v5 != a0->mUnk_0c) {
-                func_02102c14(2, (u16) (a0->mUnk_04 + 3), (struct Unk020edc34 *) 1);
+                func_02102c14(2, (u16) (a0->mUnk_04 + 3), 1);
                 func_02102c14(2, (u16) (a0->mUnk_04 + 5), 0);
                 return;
             }
             func_02102c14(2, (u16) (a0->mUnk_04 + 3), 0);
-            func_02102c14(2, (u16) (a0->mUnk_04 + 5), (struct Unk020edc34 *) 1);
+            func_02102c14(2, (u16) (a0->mUnk_04 + 5), 1);
             return;
         }
     }

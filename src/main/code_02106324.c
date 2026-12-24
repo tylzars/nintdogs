@@ -55,7 +55,7 @@ void func_02106324(s32 a0) {
     v6 = 0;
     v7 = b0;
     do {
-        func_02102c14(2, (u16) v1, (struct Unk020edc34 *) v7[v6]);
+        func_02102c14(2, (u16) v1, v7[v6]);
         v6++;
         v1++;
     } while (v6 < 3);

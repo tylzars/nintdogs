@@ -142,7 +142,7 @@ void func_0211bed4(struct Unk0211bed4V *a0) {
             v27 = (struct Unk0211bed4Z *) ((u8 *) a0 + v23);
             do {
                 if (v25 == v27->mUnk_68) {
-                    func_02102c14(2, (u16) v21->mUnk_00[v25], (struct Unk020edc34 *) 1);
+                    func_02102c14(2, (u16) v21->mUnk_00[v25], 1);
                 } else {
                     func_02102c14(2, (u16) v21->mUnk_00[v25], 0);
                 }

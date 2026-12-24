@@ -307,7 +307,7 @@ void func_0211e344(struct Unk0211e344X *a0) {
                         v43 = a0->mUnk_50;
                         if (v43 == 0) {
                             func_02107ebc((struct Unk02107b64 *) a0->mUnk_54, 2, 7, 0, 0, 0, 1, 2, 2, 0xa, 0xa);
-                            func_02102c14(2, 0x42, (struct Unk020edc34 *) 1);
+                            func_02102c14(2, 0x42, 1);
                         } else {
                             func_02107ebc((struct Unk02107b64 *) a0->mUnk_54, 2,
                                           ((struct Unk0211e344_114 *) data_021319ac)[v43].mUnk_00, 1, 4, 5, 0, 0, 0,
