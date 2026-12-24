@@ -52,7 +52,7 @@ void func_02092f14(struct Unk02093bc4 *a0, s16 *a1, u32 a2) {
             func_02080ca4();
         }
         if (a2 - p >= 128) {
-            func_02094204((s32) a1);
+            func_02094204(a1);
         }
         for (i = 1; i < 17; i++) {
             if (x < data_027c005c.mUnk_00[i]) {

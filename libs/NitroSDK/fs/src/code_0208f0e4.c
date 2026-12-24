@@ -28,12 +28,12 @@ void func_0208fd08(s32 a0) {
     data_02154460 = a0;
 }
 
-struct Unk0215433c *func_0208f2fc(s32 a0, s32 a1, s32 a2) {
+s32 func_0208f2fc(s32 a0, s32 a1, s32 a2) {
     s32 v1;
 
     v1 = ((struct Unk0208f2fcZ *) data_02129425)[data_0215422c.mUnk_18].mUnk_00;
     if (v1 == 0xff) {
-        return (struct Unk0215433c *) (-1);
+        return -1;
     }
     return func_020906e8(v1, a0, a1, a2);
 }

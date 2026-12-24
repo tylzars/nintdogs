@@ -186,9 +186,9 @@ struct Unk0215433c *func_020893f8(s32 a0) {
             data_02154234.mUnk_0a = 1;
             func_0208e084(0x17, 0x7f, 0x12c);
             if (v2 >= 7 && v2 <= 0x13) {
-                return func_020906e8(0x44, 0, 0x7f, 0x3c);
+                return (struct Unk0215433c *) func_020906e8(0x44, 0, 0x7f, 0x3c);
             }
-            return func_020906e8(0x44, 1, 0x7f, 0x3c);
+            return (struct Unk0215433c *) func_020906e8(0x44, 1, 0x7f, 0x3c);
         case 4:
             func_020721a0(data_0215422c.mUnk_04, data_0215422c.mUnk_14);
             data_0215422c.mUnk_16 = -1;

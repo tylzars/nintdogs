@@ -140,6 +140,117 @@ s32 func_02093b94(struct Unk02093b94 *a0, struct Unk02093b94B *a1) {
     return v1;
 }
 
+static inline s32 func_02093760_inline(u16 *a0, u16 *a1, s32 a2) {
+    s32 v1;
+    s32 v2;
+    s32 v3;
+    s32 v4;
+    s32 v5;
+    s32 v6;
+    s32 v7;
+    s32 v8;
+    s32 v9;
+    s32 v10;
+    s32 v11;
+    s32 v12;
+    s32 v13;
+    s32 v14;
+    s16 v15;
+    s32 v16;
+
+    v1 = 0;
+    if (a2 < 0) {
+        v1 -= a2;
+    }
+    v2 = 0;
+    v14 = 0;
+    if (a2 > 0) {
+        v2 += a2;
+    }
+    v3 = 0;
+    v4 = 0;
+    v5 = 0;
+    v6 = 0;
+    v7 = 0;
+    v9 = 0;
+    v8 = 0;
+    for (v10 = 0; v10 < 48 - (a2 >= 0 ? a2 : -a2); v10++) {
+        if (a2 + v10 >= 48) {
+            continue;
+        }
+        v11 = a0[v1++];
+        v12 = a1[v2++];
+        v8 = v11 - v8;
+        v13 = v11 - v12;
+        if (v13 < 0) {
+            v13 = -v13;
+        }
+        v16 = (v11 > v12 ? v11 : v12) / 4 + 2000;
+        if (v13 < v16 || (v13 < v16 + v8 && (v8 - (v12 - v9) >= 0 ? v8 - (v12 - v9) : -(v8 - (v12 - v9))) < 3200)) {
+            v3++;
+            if (v1 != 0 && v7 == v1 - 1) {
+                v4 += 2;
+                v5++;
+            }
+            if (v6 > 10) {
+                v4 -= v6 * 2;
+            }
+            if (v14 < v6) {
+                v14 = v6;
+            }
+            v7 = v1;
+            v6 = 0;
+        } else {
+            if (v11 > v12) {
+                v15 = v11 / v12;
+            } else {
+                v15 = v12 / v11;
+            }
+            if (v15 >= 5) {
+                v6++;
+                if (v15 > 10) {
+                    v15 = v15 >= 30 ? 30 : v15;
+                    v4 -= v15 - 10;
+                }
+            }
+            if (v5 > 4) {
+                v4 += v5;
+            }
+            v5 = 0;
+        }
+        v8 = v11;
+        v9 = v12;
+    }
+    if (v5 > 4) {
+        v4 += v5;
+    }
+    if (v6 > 10) {
+        v4 -= v6 * 2;
+    }
+    return v3 + v4;
+}
+
+// non-matching: size, frame: 0x448 vs 0x434 bytes; sub sp #100 vs #92; str r0 at +0x18, +0x1c, +0x20: sp+0x40, sp+0x4c,
+// sp+0x44 vs sp+0x48, sp+0x40, sp+0x4c; ldr r9 of a zero at +0x54 vs mov r9, r0 at +0x50; subs into r0 vs subs into r2
+// at the first absolute value
+s32 func_02093760(struct Unk02093bc4 *a0, struct Unk02093bc4 *a1, s32 *a2) {
+    s32 v1;
+    s32 v2;
+    s32 v3;
+
+    v1 = 0;
+    for (v2 = -12; v2 < 12; v2 += 2) {
+        v3 = func_02093760_inline(a0->mUnk_04, a1->mUnk_04, v2);
+        v3 += func_02093760_inline(a0->mUnk_64, a1->mUnk_64, v2);
+        v3 = func_02067ca0(v3, (48 - (v2 >= 0 ? v2 : -v2)) * 2);
+        if (v3 > v1) {
+            v1 = v3;
+            *a2 = v2;
+        }
+    }
+    return v1;
+}
+
 void func_02093754(struct Unk02093bc4 *a0, s16 *a1, s32 a2) {
     func_02092f14(a0, a1, a2);
 }

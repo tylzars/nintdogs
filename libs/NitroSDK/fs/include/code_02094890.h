@@ -71,6 +71,7 @@ extern u32 data_0213d190[];
 extern u32 data_0213d198[];
 extern NNSFndHeapHandle data_021545e0;
 extern struct Unk021545d8 *data_021545d8;
+extern s32 data_021545dc;
 extern s16 data_021545f4;
 extern s16 *data_02154604;
 extern s32 data_02154610;

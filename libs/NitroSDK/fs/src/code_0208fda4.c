@@ -14,6 +14,138 @@
 #include "code_0208f0e4.h"
 #include "code_0209649c.h"
 
+static inline s16 func_02090460_inline(void) {
+    struct Unk0215449c *v1;
+    s16 v2;
+    u16 v3;
+
+    v1 = &data_0215449c;
+    for (v2 = 0; v2 < 4; v2++) {
+        v3 = 1 << v2;
+        if ((v1->mUnk_18 & v3) == 0) {
+            v1->mUnk_18 |= v3;
+            return v2;
+        }
+    }
+    return -1;
+}
+
+s32 func_020907d0(s32 a0, s32 a1) {
+    struct Unk0215449c *v1;
+    s16 v2;
+
+    v1 = &data_0215449c;
+    for (v2 = 0; v2 < 4; v2++) {
+        if (v1->mUnk_28[v2] && a0 == v1->mUnk_00[v2] && a1 == v1->mUnk_08[v2]) {
+            if (a0 == 0x37) {
+                if (a1 != 0 && a1 != 1 && a1 != 2) {
+                    return -1;
+                }
+            } else if (a0 >= 0x38 && a0 <= 0x3c) {
+                if (a1 != 8 && a1 != 9 && a1 != 0xa) {
+                    return -1;
+                }
+            } else if (a0 >= 0x3d && a0 <= 0x41) {
+                switch (a1) {
+                    case 9:
+                    case 0xa:
+                    case 0xb:
+                    case 0xc:
+                        break;
+                    default:
+                        return -1;
+                }
+            } else {
+                return -1;
+            }
+        }
+    }
+    v2 = func_02090460_inline();
+    if (v2 != -1) {
+        NNS_SndArcPlayerStartSeqArc((NNSSndSeqPlayer **) (&v1->mUnk_28[v2]), a0, a1);
+        v1->mUnk_00[v2] = a0;
+        v1->mUnk_08[v2] = a1;
+        v1->mUnk_10[v2] = 0x7f;
+        if (data_0215422c.mUnk_1c != 0) {
+            NNS_SndPlayerMoveVolume((NNSSndSeqPlayer **) (&v1->mUnk_28[v2]), 0, 0);
+        }
+    }
+    return v2;
+}
+
+s32 func_020906e8(s32 a0, s32 a1, s32 a2, s32 a3) {
+    struct Unk0215449c *v1;
+    s16 v2;
+
+    v1 = &data_0215449c;
+    v2 = func_02090460_inline();
+    if (v2 != -1) {
+        NNS_SndArcPlayerStartSeqArc((NNSSndSeqPlayer **) (&v1->mUnk_28[v2]), a0, a1);
+        NNS_SndPlayerMoveVolume((NNSSndSeqPlayer **) (&v1->mUnk_28[v2]), a2, a3);
+        v1->mUnk_00[v2] = a0;
+        v1->mUnk_08[v2] = a1;
+        v1->mUnk_1a |= 1 << v2;
+        v1->mUnk_10[v2] = a2;
+        if (data_0215422c.mUnk_1c != 0) {
+            NNS_SndPlayerMoveVolume((NNSSndSeqPlayer **) (&v1->mUnk_28[v2]), 0, 0);
+        }
+    }
+    return v2;
+}
+
+s32 func_02090578(s32 a0, s32 a1, s32 a2, s32 a3) {
+    struct Unk0215449c *v1;
+    s16 v2;
+    u16 v3;
+
+    v1 = &data_0215449c;
+    for (v2 = 0; v2 < 4; v2++) {
+        v3 = 1 << v2;
+        if ((v1->mUnk_1c & v3) != 0 && a1 == v1->mUnk_08[v2] && v1->mUnk_28[v2]) {
+            v1->mUnk_1e |= v3;
+            return v2;
+        }
+    }
+    v2 = func_02090460_inline();
+    if (v2 != -1) {
+        v3 = 1 << v2;
+        NNS_SndArcPlayerStartSeqArc((NNSSndSeqPlayer **) (&v1->mUnk_28[v2]), a0, a1);
+        NNS_SndPlayerMoveVolume((NNSSndSeqPlayer **) (&v1->mUnk_28[v2]), a2, a3);
+        v1->mUnk_00[v2] = a0;
+        v1->mUnk_08[v2] = a1;
+        v1->mUnk_1c |= v3;
+        v1->mUnk_1e |= v3;
+        v1->mUnk_10[v2] = a2;
+        if (data_0215422c.mUnk_1c != 0) {
+            NNS_SndPlayerMoveVolume((NNSSndSeqPlayer **) (&v1->mUnk_28[v2]), 0, 0);
+        }
+    }
+    return v2;
+}
+
+s32 func_02090460(s32 a0, s32 a1) {
+    struct Unk0215449c *v1;
+    s16 v2;
+
+    v1 = &data_0215449c;
+    for (v2 = 0; v2 < 4; v2++) {
+        if (v1->mUnk_28[v2] && a0 == v1->mUnk_00[v2] && a1 == v1->mUnk_08[v2]) {
+            return -1;
+        }
+    }
+    v2 = func_02090460_inline();
+    if (v2 != -1) {
+        NNS_SndArcPlayerStartSeqArc((NNSSndSeqPlayer **) (&v1->mUnk_28[v2]), a0, a1);
+        v1->mUnk_00[v2] = a0;
+        v1->mUnk_08[v2] = a1;
+        v1->mUnk_10[v2] = 0x7f;
+        if (data_0215422c.mUnk_1c != 0) {
+            NNS_SndPlayerMoveVolume((NNSSndSeqPlayer **) (&v1->mUnk_28[v2]), 0, 0);
+        }
+    }
+    return v2;
+}
+
 void func_02090454(s32 a0, s32 a1, s32 a2) {
     func_02070f18(a0, a1, a2);
 }
@@ -173,6 +305,14 @@ s32 func_0208ff8c(s32 a0) {
         NNS_SndArcPlayerStartSeqArc((NNSSndSeqPlayer **) (&data_02154464), 0x13, a0);
     }
     return 0;
+}
+
+void func_0208ff28(s32 a0, s32 a1) {
+    if (a0 == 0x43 && data_0215422c.mUnk_18 == 0x1e) {
+        func_0208dd94(0x64, 0x3c);
+        data_02154350.mUnk_10 = 0x64;
+    }
+    func_02070f18(0x13, a0, a1);
 }
 
 // non-matching: order: 13 words differ (first +0x20)

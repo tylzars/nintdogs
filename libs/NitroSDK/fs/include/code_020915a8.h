@@ -59,6 +59,7 @@ struct Unk02154578 {
     /* 40 */ s32 mUnk_40;
 };
 
+extern u8 data_0212941c[];
 extern struct Unk02129426 data_02129426[];
 extern u8 data_0212bae4[];
 extern struct Unk0212baec data_0212baec[];
@@ -76,9 +77,9 @@ s32 func_020915a8(s32 a0, s32 a1);
 s32 func_02091694(s32 a0);
 void func_020916f4(void);
 void func_02091710(void);
-s32 func_02091784(s32 a0);
+void func_02091784(s32 a0);
 void func_02091aa8(struct Unk02091784 *a0, s32 a1);
-s32 func_02091b4c(void);
+void func_02091b4c(void);
 s32 func_02091bb8(void);
 s32 func_02091c0c(s32 a0);
 void func_02091ce4(void);

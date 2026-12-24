@@ -14,8 +14,11 @@
 #include "code_02043bbc.h"
 #include "code_0205ece8.h"
 #include "code_020703a4.h"
+#include "code_02070bb4.h"
+#include "code_02070cec.h"
 #include "code_02070e7c.h"
 #include "code_02070efc.h"
+#include "code_02073090.h"
 #include "code_02087e70.h"
 #include "code_02087f84.h"
 #include "code_02088dd0.h"
@@ -244,6 +247,24 @@ s32 func_02091bb8(void) {
     return data_0212bae4[func_0208ee68()];
 }
 
+void func_02091b4c(void) {
+    struct Unk02154578 *v1;
+    s16 v2;
+
+    v1 = &data_02154578;
+    v1->mUnk_04 = 0;
+    v1->mUnk_34 = 0;
+    v1->mUnk_38 = 0;
+    func_02070efc((s32 *) (&data_02154578.mUnk_08));
+    v1->mUnk_00 = 0;
+    v1->mUnk_3c = 0;
+    v1->mUnk_40 = 0;
+    for (v2 = 0; v2 < 5; v2++) {
+        v1->mUnk_0c[v2] = 0x28;
+        v1->mUnk_20[v2] = 0;
+    }
+}
+
 // non-matching: frame: 5 words differ (first +0x4)
 void func_02091aa8(struct Unk02091784 *a0, s32 a1) {
     struct Unk02154578 *v1;
@@ -263,6 +284,113 @@ void func_02091aa8(struct Unk02091784 *a0, s32 a1) {
     v1->mUnk_3c = 0;
     v1->mUnk_40 = 0;
     FS_CloseFile((FSFile *) (&b0));
+}
+
+// non-matching: regs, sched: ldrsh at +0x1c: r5 vs r7; add r1, #12 at +0x20: r4 vs r5; add r1, #8 at +0x24 vs add r1,
+// #32; add r3, r0 at +0x44 vs cmp r0; add r1, #32 at +0x4c vs add r3, r0; cmp r0 at +0x5c vs add r1, #8
+void func_02091784(s32 a0) {
+    struct Unk02154578 *v1;
+    struct Unk02091784 *v2;
+    struct Unk02091784B *v3;
+    s32 v4;
+    s32 *v5;
+    s32 *v6;
+    struct Unk02070c84B **v7;
+    s16 *v8;
+    s32 *v9;
+    s32 v10;
+    s32 v11;
+
+    if (a0 == 0) {
+        return;
+    }
+    v1 = &data_02154578;
+    v4 = v1->mUnk_04;
+    if (v4 == 3) {
+        v1->mUnk_38 = 1;
+    }
+    v11 = data_0212941c[v4];
+    v2 = v1->mUnk_00;
+    v1->mUnk_0c[v4] = v1->mUnk_0c[v4] + a0;
+    v5 = &v1->mUnk_0c[v4];
+    v6 = &v1->mUnk_20[v4];
+    v7 = &v1->mUnk_08;
+    v8 = &v1->mUnk_3c;
+    v9 = &v1->mUnk_40;
+    if (a0 > 0) {
+        v3 = &v2->mUnk_04[*v6];
+        if (*v5 >= v3->mUnk_00 << 5) {
+            do {
+                NNS_SndArcPlayerStartSeqArc((NNSSndSeqPlayer **) v7, 0x1e, v11);
+                NNS_SndPlayerSetVolume((NNSSndSeqPlayer **) v7, v3->mUnk_04);
+                NNS_SndPlayerWriteVariable((NNSSndSeqPlayer **) v7, 4, v3->mUnk_02);
+                NNS_SndPlayerWriteVariable((NNSSndSeqPlayer **) v7, 2, v3->mUnk_06);
+                *v8 = 0;
+                if (*v9 != 0) {
+                    *v9 = 0;
+                } else {
+                    *v9 = 1;
+                }
+                *v5 -= v3->mUnk_00 << 5;
+                (*v6)++;
+                if (*v6 >= v2->mUnk_00) {
+                    *v6 = 0;
+                }
+                v3 = &v2->mUnk_04[*v6];
+            } while (*v5 >= v3->mUnk_00 << 5);
+        }
+        if (*v9 == 0) {
+            *v8 += 0xf;
+            if (*v8 > 0x3f) {
+                *v8 = 0x3f;
+                *v9 = 1;
+            }
+        } else {
+            *v8 -= 0xf;
+            if (*v8 < -0x40) {
+                *v8 = -0x40;
+                *v9 = 0;
+            }
+        }
+        func_02070d7c(v7, 0xffff, *v8);
+    } else if (a0 < 0) {
+        if (*v5 <= 0) {
+            do {
+                if (*v6 > 0) {
+                    v10 = *v6 - 1;
+                } else {
+                    v10 = v2->mUnk_00 - 1;
+                }
+                v3 = &v2->mUnk_04[v10];
+                NNS_SndArcPlayerStartSeqArc((NNSSndSeqPlayer **) v7, 0x1e, v11);
+                NNS_SndPlayerSetVolume((NNSSndSeqPlayer **) v7, v3->mUnk_04);
+                NNS_SndPlayerWriteVariable((NNSSndSeqPlayer **) v7, 4, v3->mUnk_02);
+                NNS_SndPlayerWriteVariable((NNSSndSeqPlayer **) v7, 2, v3->mUnk_06);
+                *v8 = 0;
+                if (*v9 != 0) {
+                    *v9 = 0;
+                } else {
+                    *v9 = 1;
+                }
+                *v5 += v3->mUnk_00 << 5;
+                *v6 = v10;
+            } while (*v5 <= 0);
+        }
+        if (*v9 == 0) {
+            *v8 -= 0xf;
+            if (*v8 < -0x40) {
+                *v8 = 0;
+                *v9 = 1;
+            }
+        } else {
+            *v8 += 0xf;
+            if (*v8 > 0x3f) {
+                *v8 = 0x3f;
+                *v9 = 0;
+            }
+        }
+        func_02070d7c(v7, 0xffff, *v8);
+    }
 }
 
 void func_02091710(void) {

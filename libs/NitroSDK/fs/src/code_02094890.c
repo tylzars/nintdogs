@@ -6,6 +6,8 @@
 #include "code_02093e00.h"
 #include "code_02095290.h"
 #include "code_02096a2c.h"
+#include "code_0207d4dc.h"
+#include "code_0207d6f4.h"
 
 // non-matching: size: 720 bytes larger (0x5ec vs 0x31c); 279 words differ (first +0x8)
 s32 func_02094f74(s16 *a0, s32 *a1, s32 a2) {
@@ -257,6 +259,33 @@ s32 func_02094db4(s32 a0) {
 
 s32 func_02094d9c(s32 a0) {
     return func_020946d0((struct Unk020946d0Y **) data_02154664, a0);
+}
+
+void func_02094d24(void *a0, u32 a1) {
+    data_021545e0 = NNS_FndCreateExpHeapEx(a0, a1, 0);
+    data_021545d8 = NNS_FndAllocFromExpHeapEx(data_021545e0, 0x18, 4);
+    func_0209417c(data_021545d8);
+    data_021545d8->mUnk_14 = NNS_FndAllocFromExpHeapEx(data_021545e0, 0x13c, 4);
+    data_021545dc = 1;
+    func_0209419c();
+}
+
+s32 func_02094c90(struct Unk02154664B **a0, u32 a1) {
+    struct Unk02154664B *v1;
+    u32 v2;
+
+    if (a0) {
+        v1 = NNS_FndAllocFromExpHeapEx(data_021545e0, a1 * 0x18 + 0x94, 4);
+        v1->mUnk_00 = a1;
+        for (v2 = 0; v2 < a1; v2++) {
+            func_0209417c(&(&v1->mUnk_94)[v2]);
+        }
+        v1->mUnk_90 = (s32) data_021545d8;
+        v1->mUnk_04 = 0;
+        *a0 = v1;
+        return 1;
+    }
+    return 0;
 }
 
 void func_02094c80(struct Unk02154664B **a0) {
