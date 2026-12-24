@@ -19,15 +19,13 @@
 #include "itcm/code_01ff8058.h"
 #include "itcm/code_01ffd8f8.h"
 
-// non-matching: size: 60 bytes larger (0x124 vs 0xe8); 35 words differ (first +0x20)
+// non-matching: size: 48 bytes larger (0x118 vs 0xe8); 27 words differ
 void func_020b758c(struct Unk020b758cZ *a0, struct Unk020b758cY *a1, struct Unk020b758cX *a2, void *a3, void *a4,
                    void *a5) {
     s32 v1;
     s32 v2;
     s64 v3;
     s64 v4;
-    s32 v5;
-    s32 v6;
     s32 v7;
     s64 v8;
     s32 v9;
@@ -48,11 +46,9 @@ void func_020b758c(struct Unk020b758cZ *a0, struct Unk020b758cY *a1, struct Unk0
     v2 = a2->mUnk_00;
     v3 = (s64) v1 * v1;
     v4 = (((s64) (s32) (v3 >> 32) << 32 | (u32) (s32) v3) + (s64) v2 * v2);
-    v5 = *(s32 *) &data_02124d24.mUnk_00;
-    v6 = *(s32 *) ((u8 *) &data_02124d24 + 4);
     v7 = a2->mUnk_08;
     v8 = (((s64) (s32) (v4 >> 32) << 32 | (u32) (s32) v4) + (s64) v7 * v7);
-    if ((v8) >= (data_02124d24.mUnk_00)) {
+    if ((v8) >= data_02124d24) {
         func_02006a20(a2, a2);
     }
     VEC_CrossProduct(a5, (Vec3 *) a2, (Vec3 *) a0);
@@ -62,7 +58,7 @@ void func_020b758c(struct Unk020b758cZ *a0, struct Unk020b758cY *a1, struct Unk0
     v12 = (((s64) (s32) (v11 >> 32) << 32 | (u32) (s32) v11) + (s64) v10 * v10);
     v13 = a0->mUnk_08;
     v14 = (((s64) (s32) (v12 >> 32) << 32 | (u32) (s32) v12) + (s64) v13 * v13);
-    if ((v14) >= (((s64) v6 << 32 | (u32) v5))) {
+    if ((v14) >= data_02124d24) {
         func_02006a20(a0, a0);
     }
     VEC_CrossProduct((Vec3 *) a2, (Vec3 *) a0, (Vec3 *) a1);
@@ -72,7 +68,7 @@ void func_020b758c(struct Unk020b758cZ *a0, struct Unk020b758cY *a1, struct Unk0
     v18 = (((s64) (s32) (v17 >> 32) << 32 | (u32) (s32) v17) + (s64) v16 * v16);
     v19 = a1->mUnk_08;
     v20 = (((s64) (s32) (v18 >> 32) << 32 | (u32) (s32) v18) + (s64) v19 * v19);
-    if ((v20) < (((s64) v6 << 32 | (u32) v5))) {
+    if ((v20) < data_02124d24) {
         return;
     }
     func_02006a20(a1, a1);

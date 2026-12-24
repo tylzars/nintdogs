@@ -11,5 +11,5 @@ struct Unkov004_0216dddc {
 
 extern struct Unkov004_0216dddc data_ov004_0216dddc[];
 
-void func_ov004_0215f9ec(s32 a0, s32 a1);
+void func_ov004_0215f9ec(u8 a0, u8 a1);
 void func_ov004_0215fb1c(void);

@@ -204,7 +204,7 @@ s32 func_0210fcf4(struct Unk0210f0ac *a0, s32 a1) {
     return v11;
 }
 
-// non-matching: size: 40 bytes larger (0x418 vs 0x3f0); 75 words differ (first +0x9c)
+// non-matching: size, frame: 32 bytes larger (0x410 vs 0x3f0); 69 words differ
 void func_0210f904(struct Unk0210f904Y *a0, struct Unk0210f904W *a1) {
     struct Unk0210f904Z *v1;
     s32 v2;
@@ -223,8 +223,6 @@ void func_0210f904(struct Unk0210f904Y *a0, struct Unk0210f904W *a1) {
     struct Unk0210f904V *v15;
     s32 v16;
     s32 v17;
-    s32 v18;
-    s32 v19;
     s32 v20;
     s32 v21;
     s32 v22;
@@ -312,8 +310,6 @@ void func_0210f904(struct Unk0210f904Y *a0, struct Unk0210f904W *a1) {
     if (a0->mUnk_b8 < 0xfffff664) {
         a0->mUnk_b8 = 0xfffff664;
     }
-    v18 = data_02124d24.mUnk_00;
-    v19 = data_02124d24.mUnk_04;
     v20 = 0x800;
     v21 = -0x800;
     v22 = 2;
@@ -335,7 +331,7 @@ void func_0210f904(struct Unk0210f904Y *a0, struct Unk0210f904W *a1) {
                 v33 = (((s64) (s32) (v32 >> 32) << 32 | (u32) (s32) v32) + (s64) v31 * v31);
                 v34 = b72.mUnk_08;
                 v35 = (((s64) (s32) (v33 >> 32) << 32 | (u32) (s32) v33) + (s64) v34 * v34);
-                v36 = (v35) < (((s64) v19 << 32 | (u32) v18)) ? 0 : func_02006a20(v15, v15);
+                v36 = (v35) < data_02124d24 ? 0 : func_02006a20(v15, v15);
                 if (v36 == 0) {
                     return;
                 }
@@ -391,7 +387,7 @@ void func_0210f8f8(struct Unk0210f8f8 *a0) {
     a0->mUnk_c0 = 0;
 }
 
-// non-matching: size, frame: 24 bytes larger (0x1c4 vs 0x1ac); 22 words differ (first +0x10)
+// non-matching: size, frame: 16 bytes larger (0x1bc vs 0x1ac); 17 words differ
 void func_0210f74c(struct Unk0210f74cX *a0, Vec3 *a1) {
     struct Unk0210f74cY *v1;
     struct Unk0210f74cW *v2;
@@ -404,9 +400,7 @@ void func_0210f74c(struct Unk0210f74cX *a0, Vec3 *a1) {
     s32 v9;
     s32 v10;
     s32 v11;
-    s32 v12;
     s64 v13;
-    s32 v14;
     s32 v15;
     s32 v16;
     s32 v17;
@@ -434,9 +428,7 @@ void func_0210f74c(struct Unk0210f74cX *a0, Vec3 *a1) {
     v9 = a0->mUnk_d0;
     v10 = a0->mUnk_cc;
     v11 = a0->mUnk_c8;
-    v12 = data_02124d24.mUnk_00;
     v13 = (((s64) (s32) (v8 >> 32) << 32 | (u32) (s32) v8) + (s64) v7 * v7);
-    v14 = data_02124d24.mUnk_04;
     b0.mUnk_00 = v11;
     b0.mUnk_04 = v10;
     b0.mUnk_08 = v9;
@@ -450,7 +442,7 @@ void func_0210f74c(struct Unk0210f74cX *a0, Vec3 *a1) {
     b12.mUnk_00 = a0->mUnk_d4;
     b12.mUnk_04 = v18;
     b12.mUnk_08 = v17;
-    if ((v13) >= (((s64) v14 << 32 | (u32) v12))) {
+    if ((v13) >= data_02124d24) {
         func_02006a20(v2, v2);
     }
     if (v1->mUnk_08 > 0) {

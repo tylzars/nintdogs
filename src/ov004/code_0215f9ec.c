@@ -92,7 +92,7 @@ void func_ov004_0215fb1c(void) {
 }
 
 // non-matching: size: 8 bytes larger (0x138 vs 0x130); 42 words differ (first +0x4)
-void func_ov004_0215f9ec(s32 a0, s32 a1) {
+void func_ov004_0215f9ec(u8 a0, u8 a1) {
     s32 v1;
     s32 v2;
     s32 v3;

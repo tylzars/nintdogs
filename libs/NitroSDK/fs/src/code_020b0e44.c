@@ -200,7 +200,7 @@ void func_020b114c(struct Unk020a85bc *a0, struct Unk020b114c *a1, struct Unk020
     a0->mUnk_b0.mUnk_00.mUnk_00.mUnk_00.mUnk_04 = -(s32) (((s64) v9 * a3 + 0x800) >> 12);
 }
 
-// non-matching: size: 24 bytes larger (0x128 vs 0x110); 28 words differ (first +0x24)
+// non-matching: size, frame: 16 bytes larger (0x120 vs 0x110); 22 words differ
 void func_020b103c(struct Unk020c3b60 *a0, Vec3 *a1, s32 a2, s32 a3) {
     s32 v1;
     s32 v2;
@@ -209,12 +209,10 @@ void func_020b103c(struct Unk020c3b60 *a0, Vec3 *a1, s32 a2, s32 a3) {
     s32 v5;
     s32 v6;
     s32 v7;
-    s32 v8;
     s64 v9;
     s32 v10;
     s64 v11;
     s32 v12;
-    s32 v13;
     s64 v14;
     struct Unk020b103cX *v15;
     struct Unk020285d8B *v16;
@@ -243,16 +241,14 @@ void func_020b103c(struct Unk020c3b60 *a0, Vec3 *a1, s32 a2, s32 a3) {
     v6 = -a0->mUnk_bc;
     b12.mUnk_00 = v6;
     v7 = -a0->mUnk_c0;
-    v8 = data_02124d24.mUnk_00;
     b12.mUnk_04 = v7;
     v9 = (s64) v7 * v7;
     v10 = a0->mUnk_c4;
     v11 = (((s64) (s32) (v9 >> 32) << 32 | (u32) (s32) v9) + (s64) v6 * v6);
     v12 = -v10;
-    v13 = data_02124d24.mUnk_04;
     b12.mUnk_08 = v12;
     v14 = (((s64) (s32) (v11 >> 32) << 32 | (u32) (s32) v11) + (s64) v12 * v12);
-    if ((v14) >= (((s64) v13 << 32 | (u32) v8))) {
+    if ((v14) >= data_02124d24) {
         v15 = &b12;
         func_02006a20(v15, v15);
     }

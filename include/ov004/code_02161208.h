@@ -9,7 +9,7 @@ struct Unkov004_02161208Y;
 struct Unkov004_02161208Z;
 
 struct Unkov004_02161208V {
-    /* 0 */ s32 pad_00[2];
+    /* 0 */ u8 mUnk_00[8];
     /* 8 */ u8 mUnk_08;
 };
 

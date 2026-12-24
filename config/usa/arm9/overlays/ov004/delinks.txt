@@ -33,6 +33,10 @@ src/ov004/code_0215e750.c:
     .text       start:0x0215e750 end:0x0215ee0c
 
 // provisional: file name and boundaries
+src/ov004/code_0215ee0c.c:
+    .text       start:0x0215ee0c end:0x0215f9ec
+
+// provisional: file name and boundaries
 src/ov004/code_0215f9ec.c:
     .text       start:0x0215f9ec end:0x0215fd54
 
@@ -115,6 +119,10 @@ src/ov004/code_0216b424.c:
 // provisional: file name and boundaries
 src/ov004/code_0216c0c4.c:
     .text       start:0x0216c0c4 end:0x0216caec
+
+// provisional: file name and boundaries
+src/ov004/code_0216caec.c:
+    .text       start:0x0216caec end:0x0216d62c
 
 // provisional: file name and boundaries
 src/ov004/code_0216d62c.c:

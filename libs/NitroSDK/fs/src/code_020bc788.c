@@ -177,7 +177,7 @@ void func_020bd064(void *a0, s32 a1, void *a2) {
     *(struct Unk020bd064Z *) ((u8 *) a2) = *(struct Unk020bd064Z *) ((u8 *) *(s32 *) ((u8 *) a0 + 4) + a1 * 0xc);
 }
 
-void func_020bd04c(s32 a0, s32 a1, s32 a2) {
+void func_020bd04c(void *a0, s32 a1, void *a2) {
     *(struct Unk020bd04cZ *) ((u8 *) *(s32 *) ((u8 *) a0 + 4) + a1 * 0xc) = *(struct Unk020bd04cZ *) ((u8 *) a2);
 }
 

@@ -285,14 +285,12 @@ void func_020b777c(void *a0, void *a1, s32 *a2, struct Unk020b777cB *a3, u16 *a4
     *a4 = FX_Atan2Idx(b0.mUnk_00, b0.mUnk_08);
 }
 
-// non-matching: size: 60 bytes larger (0x144 vs 0x108); 35 words differ (first +0x34)
+// non-matching: size: 48 bytes larger (0x138 vs 0x108); 26 words differ
 void func_020b7674(struct Unk020b7674Z *a0, struct Unk020b7674Y *a1, struct Unk020b7674X *a2, void *a3, void *a4) {
     s32 v1;
     s32 v2;
     s64 v3;
     s64 v4;
-    s32 v5;
-    s32 v6;
     s32 v7;
     s64 v8;
     s32 v9;
@@ -317,11 +315,9 @@ void func_020b7674(struct Unk020b7674Z *a0, struct Unk020b7674Y *a1, struct Unk0
     v2 = a2->mUnk_00;
     v3 = (s64) v1 * v1;
     v4 = (((s64) (s32) (v3 >> 32) << 32 | (u32) (s32) v3) + (s64) v2 * v2);
-    v5 = *(s32 *) &data_02124d24.mUnk_00;
-    v6 = *(s32 *) ((u8 *) &data_02124d24 + 4);
     v7 = a2->mUnk_08;
     v8 = (((s64) (s32) (v4 >> 32) << 32 | (u32) (s32) v4) + (s64) v7 * v7);
-    if ((v8) >= (data_02124d24.mUnk_00)) {
+    if ((v8) >= data_02124d24) {
         func_02006a20(a2, a2);
     }
     VEC_CrossProduct((Vec3 *) (&b0), (Vec3 *) a2, (Vec3 *) a0);
@@ -331,7 +327,7 @@ void func_020b7674(struct Unk020b7674Z *a0, struct Unk020b7674Y *a1, struct Unk0
     v12 = (((s64) (s32) (v11 >> 32) << 32 | (u32) (s32) v11) + (s64) v10 * v10);
     v13 = a0->mUnk_08;
     v14 = (((s64) (s32) (v12 >> 32) << 32 | (u32) (s32) v12) + (s64) v13 * v13);
-    if ((v14) >= (((s64) v6 << 32 | (u32) v5))) {
+    if ((v14) >= data_02124d24) {
         func_02006a20(a0, a0);
     }
     VEC_CrossProduct((Vec3 *) a2, (Vec3 *) a0, (Vec3 *) a1);
@@ -341,7 +337,7 @@ void func_020b7674(struct Unk020b7674Z *a0, struct Unk020b7674Y *a1, struct Unk0
     v18 = (((s64) (s32) (v17 >> 32) << 32 | (u32) (s32) v17) + (s64) v16 * v16);
     v19 = a1->mUnk_08;
     v20 = (((s64) (s32) (v18 >> 32) << 32 | (u32) (s32) v18) + (s64) v19 * v19);
-    if ((v20) < (((s64) v6 << 32 | (u32) v5))) {
+    if ((v20) < data_02124d24) {
         return;
     }
     func_02006a20(a1, a1);

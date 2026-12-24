@@ -188,11 +188,16 @@ struct Unkov004_0216d678B {
 struct Unkov004_0216d678 {
     /* 00 */ u8 pad_00[0x20];
     /* 20 */ u16 mUnk_20;
-    /* 22 */ u8 pad_22[0x82];
+    /* 22 */ u8 pad_22[0x66];
+    /* 88 */ u8 mUnk_88[0x18];
+    /* a0 */ s32 mUnk_a0;
     /* a4 */ u8 mUnk_a4;
     /* a5 */ u8 pad_a5[0x3];
     /* a8 */ struct Unkov004_0216d678B mUnk_a8;
-    /* b4 */ u8 pad_b4[0x28];
+    /* b4 */ Vec3 mUnk_b4;
+    /* c0 */ Vec3 mUnk_c0;
+    /* cc */ Vec3 mUnk_cc;
+    /* d8 */ s32 mUnk_d8;
     /* dc */ s16 mUnk_dc;
     /* de */ u8 pad_de[0x2];
     /* e0 */ s32 mUnk_e0;
