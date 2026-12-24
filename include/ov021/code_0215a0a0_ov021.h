@@ -17,7 +17,6 @@ struct Unkov021_0215a624Z;
 struct Unkov021_0215a3bc {
     /* 0 */ s32 mUnk_00;
     /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
 };
 
 struct Unkov021_0215a3bcB {
@@ -46,8 +45,7 @@ struct Unkov021_0215a4b4V {
     /* 10 */ struct Unk0214cf5cB *mUnk_10;
     /* 14 */ struct Unk0214cf5cB *mUnk_14;
     /* 18 */ NNSG2dCellDataWithBR *mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
+    /* 1c */ struct Unkov021_0215a624Z mUnk_1c[6];
 };
 
 struct Unkov021_0215a4b4Y {
@@ -75,7 +73,7 @@ extern struct Unkov021_0215a4b4V *data_ov021_0215a740;
 
 s32 func_ov021_0215a0a0(void);
 void func_ov021_0215a184(void);
-s32 func_ov021_0215a1b0(void);
+void func_ov021_0215a1b0(void);
 void func_ov021_0215a3bc(struct Unkov021_0215a3bc *a0, struct Unkov021_0215a3bcB *a1, struct Unkov021_0215a3bcC *a2,
                          s32 a3);
 void func_ov021_0215a4b4(void);

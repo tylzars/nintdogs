@@ -61,7 +61,7 @@ struct Unkov028_0215b4b4Z {
 extern u8 data_ov028_0215bf24[];
 extern struct Unkov028_0215c030 *data_ov028_0215c030;
 
-s32 func_ov028_0215ad58(void);
+void func_ov028_0215ad58(void);
 void func_ov028_0215ad8c(void);
 s32 func_ov028_0215add8(void);
 void func_ov028_0215ae28(struct Unkov028_0215bfa8 *a0, s32 a1);

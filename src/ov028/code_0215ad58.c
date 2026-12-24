@@ -548,3 +548,10 @@ void func_ov028_0215ad8c(void) {
     v2->mUnk_10c = 0;
     func_ov028_0215b80c(v2, v1, 0);
 }
+
+void func_ov028_0215ad58(void) {
+    if (!data_ov028_0215bfb4.mUnk_00) {
+        return;
+    }
+    func_ov028_0215bc1c();
+}

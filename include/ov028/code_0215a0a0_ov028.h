@@ -76,14 +76,14 @@ extern struct Unkov028_0215bfa8 *data_ov028_0215bfb0;
 extern struct Unkov028_0215bfb4 data_ov028_0215bfb4;
 extern s64 data_ov028_0215bfb8;
 
-s32 func_ov028_0215a0a0(void);
+void func_ov028_0215a0a0(void);
 void func_ov028_0215a240(void);
 void func_ov028_0215a380(s32 a0);
 void func_ov028_0215a428(void);
 void func_ov028_0215a4f4(void);
 void func_ov028_0215a4f8(void);
 void func_ov028_0215a528(void);
-void func_ov028_0215a710();
+void func_ov028_0215a710(s32 a0);
 void func_ov028_0215a714(struct Unkov028_0215a714 *a0);
 void func_ov028_0215a8f8(s32 a0);
 void func_ov028_0215ab24(s32 a0, u8 *a1, s32 a2);

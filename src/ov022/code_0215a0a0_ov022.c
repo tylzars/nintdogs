@@ -23,6 +23,28 @@
 
 void func_ov022_0215a728(void) {}
 
+void func_ov022_0215a670(struct Unkov020_0215a4a8 *a0) {
+    if ((u16) (data_0214d5fc.mUnk_02 & 0x40) != 0) {
+        a0->mUnk_80 += 0x100;
+        if (a0->mUnk_80 == 0x4000) {
+            a0->mUnk_80 = 0x3f00;
+        }
+    }
+    if ((u16) (data_0214d5fc.mUnk_02 & 0x80) != 0) {
+        a0->mUnk_80 -= 0x100;
+        if (a0->mUnk_80 == 0xc000) {
+            a0->mUnk_80 = 0xc100;
+        }
+    }
+    if ((u16) (data_0214d5fc.mUnk_02 & 0x20) != 0) {
+        a0->mUnk_82 -= 0x200;
+    }
+    if ((u16) (data_0214d5fc.mUnk_02 & 0x10) != 0) {
+        a0->mUnk_82 += 0x200;
+    }
+    func_020c9ad4(a0);
+}
+
 struct Unk020c9990X *func_ov022_0215a608(s32 *a0) {
     struct Unk020c9990X *v1;
 
