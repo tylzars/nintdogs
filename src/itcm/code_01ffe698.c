@@ -6,6 +6,7 @@
 #include "code_02077a28.h"
 #include "code_020aa73c.h"
 #include "geometry_clear_fog_and_matrix_stack.h"
+#include "registers.h"
 
 // non-matching: size, frame: 76 bytes larger (0x4a8 vs 0x45c); 142 words differ (first +0x4)
 void func_01ffe698(struct Unk01ffe698 *a0, s32 a1) {
@@ -169,7 +170,7 @@ void func_01ffe698(struct Unk01ffe698 *a0, s32 a1) {
             }
             MTX_Copy44To43_((const MtxFx44 *) ((s32) b16), (MtxFx43 *) ((s32) data_027c0b74));
             ((s32(*)()) * (s32 *) (v27 + 8))(a0, (s32) data_027c0b74, v29);
-            func_0206cc24(data_027c0b68, 0x4000400, 0x48);
+            func_0206cc24(data_027c0b68, &reg_G3X_GXFIFO, 0x48);
         }
         if (a1 == 0x20 || a1 == 0x60) {
             v2++;

@@ -225,7 +225,7 @@ s32 func_ov009_0215a47c(void) {
     void *v4;
     struct Unk020bae4c *v5;
     struct Unkov009_0215a47cY *v6;
-    struct Unkov009_0215a47cZ *v7;
+    NNSG3dResMdl *v7;
     s32 v8;
     void *v9;
     void *v10;
@@ -279,15 +279,15 @@ s32 func_ov009_0215a47c(void) {
     func_0207ca44(0x8000, 1);
     func_02077ac8(0);
     v6 = (struct Unkov009_0215a47cY *) NNS_G3dGetMdlSet(0);
-    v7 = (struct Unkov009_0215a47cZ *) ((u8 *) v6 + *(s32 *) ((u8 *) v6 + v6->mUnk_0e + 0xc));
+    v7 = (NNSG3dResMdl *) ((u8 *) v6 + *(s32 *) ((u8 *) v6 + v6->mUnk_0e + 0xc));
     func_020c6edc(v1);
     data_ov009_0215ad80->mUnk_dc[0] = func_020c7184(v1, 0);
     data_ov009_0215ad80->mUnk_e0 = func_020c7184(v1, 4);
     data_ov009_0215ad80->mUnk_e4 = func_020c7184(v1, 0x1e2);
     data_ov009_0215ad80->mUnk_ec = func_020c6ea0(data_ov009_0215ad60);
-    func_020745a8((struct Unk020745a8 *) data_ov009_0215ad80->mUnk_7c, v7);
+    func_020745a8((NNSG3dRenderObj *) data_ov009_0215ad80->mUnk_7c, v7);
     func_0205ece8(b36, 0x10, data_ov009_0215ad70);
-    NNS_G3dGetResDictIdxByName(v7->mUnk_40, (u32 *) b36);
+    NNS_G3dGetResDictIdxByName(&v7->mNodeInfo, (u32 *) b36);
     func_ov009_0215a930((struct Unkov009_0215a930 *) v7, 0, 0);
     func_02003908(b20, v1, 4);
     v8 = 0;
@@ -295,8 +295,7 @@ s32 func_ov009_0215a47c(void) {
     v10 = 0;
     do {
         data_ov009_0215ad80->mUnk_d0[v8] = func_02077f34(v9, data_ov009_0215ad80->mUnk_dc[0], v7);
-        NNS_G3dAnmObjInit((NNSG3dAnmObj *) data_ov009_0215ad80->mUnk_d0[v8], data_ov009_0215ad80->mUnk_dc[v8],
-                          (NNSG3dResMdl *) v7, v10);
+        NNS_G3dAnmObjInit((NNSG3dAnmObj *) data_ov009_0215ad80->mUnk_d0[v8], data_ov009_0215ad80->mUnk_dc[v8], v7, v10);
         v11 = 0;
         v12 = data_ov009_0215ad80->mUnk_d0[v8];
         v13 = v12->mUnk_19;
@@ -348,7 +347,7 @@ s32 func_ov009_0215a47c(void) {
     } while (v8 < 3);
     data_ov009_0215ad80->mUnk_e8 = func_02077f34(b20, data_ov009_0215ad80->mUnk_ec, v7);
     v17 = data_ov009_0215ad80;
-    NNS_G3dAnmObjInit((NNSG3dAnmObj *) v17->mUnk_e8, v17->mUnk_ec, (NNSG3dResMdl *) v7, NNS_G3dGetTex(0));
+    NNS_G3dAnmObjInit((NNSG3dAnmObj *) v17->mUnk_e8, v17->mUnk_ec, v7, NNS_G3dGetTex(0));
     v18 = data_ov009_0215ad80;
     NNS_G3dRenderObjAddAnmObj((NNSG3dRenderObj *) v18->mUnk_7c, (NNSG3dAnmObj *) v18->mUnk_e8);
     GX_LoadBGPltt(data_ov009_0215ad80->mUnk_f8->mUnk_0c, 0, 0x200);

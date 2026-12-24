@@ -54,11 +54,11 @@ typedef struct NNSG3dResDictPlttData {
     /* 02 */ u16 mFlag;
 } NNSG3dResDictPlttData;
 
-u32 NNS_G3dBindMdlSet(NNSG3dResMdlSet *mdlSet, NNSG3dResTex *tex);
-u32 NNS_G3dBindMdlPltt(NNSG3dResMdl *mdl, NNSG3dResTex *tex);
-void bindMdlPltt_Internal_(NNSG3dResMat *mat, NNSG3dResDictTexToMatIdxData *data, NNSG3dResTex *tex,
-                           NNSG3dResDictPlttData *plttData);
-int NNS_G3dBindMdlTex(NNSG3dResMdl *mdl, NNSG3dResTex *tex);
-void bindMdlTex_Internal_(NNSG3dResMat *mat, NNSG3dResDictTexToMatIdxData *data, NNSG3dResTex *tex,
-                          NNSG3dResDictTexData *texData);
-void NNS_G3dPlttLoad(NNSG3dResTex *pTex, BOOL execBeginEnd);
+u32 NNS_G3dBindMdlSet(NNSG3dResMdlSet *a0, NNSG3dResTex *a1);
+u32 NNS_G3dBindMdlPltt(NNSG3dResMdl *a0, NNSG3dResTex *a1);
+void bindMdlPltt_Internal_(NNSG3dResMat *a0, NNSG3dResDictTexToMatIdxData *a1, NNSG3dResTex *a2,
+                           NNSG3dResDictPlttData *a3);
+int NNS_G3dBindMdlTex(NNSG3dResMdl *a0, NNSG3dResTex *a1);
+void bindMdlTex_Internal_(NNSG3dResMat *a0, NNSG3dResDictTexToMatIdxData *a1, NNSG3dResTex *a2,
+                          NNSG3dResDictTexData *a3);
+void NNS_G3dPlttLoad(NNSG3dResTex *a0, BOOL a1);

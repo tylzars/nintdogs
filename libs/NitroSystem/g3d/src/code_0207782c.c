@@ -6,6 +6,7 @@
 #include "code_02075eac.h"
 #include "code_02077a28.h"
 #include "geometry_flush_and_node_opcodes.h"
+#include "registers.h"
 
 void func_02077a04(s32 *a0) {
     *a0 = 0;
@@ -52,7 +53,7 @@ s32 func_0207782c(s32 a0, void *a1, s32 a2) {
             NNS_G3dGeWaitSendDL();
         }
         *(volatile s32 *) 0x4000400 = a0;
-        return func_0206cc24(a1, 0x4000400, a2 << 2);
+        return func_0206cc24(a1, &reg_G3X_GXFIFO, a2 << 2);
     }
     if (*(s32 *) ((u8 *) &NNS_G3dFlagGXDmaAsync) != 0) {
         v2 = *(s32 *) ((u8 *) v1);
@@ -79,5 +80,5 @@ s32 func_0207782c(s32 a0, void *a1, s32 a2) {
         NNS_G3dGeWaitSendDL();
     }
     *(volatile s32 *) 0x4000400 = a0;
-    return func_0206cc24(a1, 0x4000400, a2 << 2);
+    return func_0206cc24(a1, &reg_G3X_GXFIFO, a2 << 2);
 }

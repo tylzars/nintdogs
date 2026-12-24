@@ -105,7 +105,7 @@ void func_020ca1f8(struct Unk020ca1f8Z *a0, NNSG3dResFileHeader *a1) {
 
 struct Unk0210efa4B *func_020ca148(s32 *a0, void *a1) {
     s32 v1;
-    struct Unkov009_0215a47cZ *v2;
+    NNSG3dResMdl *v2;
     s32 v3;
     s32 v4;
     void *v5;
@@ -117,9 +117,9 @@ struct Unk0210efa4B *func_020ca148(s32 *a0, void *a1) {
     *(s32 *) ((u8 *) v1) = (s32) a1;
     v2 = 0;
     if (a1 != 0) {
-        v2 = (struct Unkov009_0215a47cZ *) (*(s32 *) ((u8 *) a1 + 0xc));
+        v2 = (NNSG3dResMdl *) (*(s32 *) ((u8 *) a1 + 0xc));
     }
-    func_020745a8((struct Unk020745a8 *) (v1 + 4), v2);
+    func_020745a8((NNSG3dRenderObj *) (v1 + 4), v2);
     v3 = 0;
     *(u16 *) ((u8 *) v1 + 0x58) = v3;
     if (a1 != 0) {

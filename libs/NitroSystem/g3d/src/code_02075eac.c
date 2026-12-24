@@ -1,148 +1,119 @@
 #include "code_02075eac.h"
-#include "code_02008d74.h"
 #include "code_02067ef8.h"
+#include "code_020742bc.h"
 #include "code_0207470c.h"
 #include "code_02074794.h"
+#include "code_02074848.h"
 #include "code_020748c0.h"
 #include "code_0207782c.h"
 #include "code_02077a28.h"
 #include "geometry_clear_fog_and_matrix_stack.h"
 #include "matrix_concat_and_fixed_division.h"
+#include "registers.h"
 
-// non-matching: size, frame: 52 bytes larger (0x3cc vs 0x398); 132 words differ (first +0x0)
-void func_02075eac(s32 a0, s32 a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    void *v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    void *v11;
-    s32 v12;
-    MtxFx44 *v13;
-    MtxFx44 *v14;
-    s32 v15;
-    s32 v16;
-    s32 v17;
-    u8 b0[4];
-    u8 b4[4];
-    u8 b8[16];
-    u8 b24[16];
-    u8 b40[32];
-    u8 b72[64];
-    u8 b136[68];
+extern NNSG3dGlb NNS_G3dGlb;
 
-    v1 = *(s32 *) ((u8 *) a0 + 8);
-    v2 = 2;
-    if ((v1 & 0x200) == 0) {
+void func_02075eac(NNSG3dRS *a0, u32 a1) {
+    u32 b0;
+    u32 b1;
+    MtxFx44 b2;
+    MtxFx44 b3;
+    MtxFx44 b4;
+    u32 v1 = 2;
+    Vec3 *v2 = &data_0213cc78;
+    Vec3 *v3 = &data_0213cc84;
+    MtxFx33 *v6 = &data_0213cc54;
+    u32 v4;
+    u32 v5;
+
+    if (a0->mFlag & RENDER_STATE_SKIP_DRAW) {
         if (a1 == 0x40 || a1 == 0x60) {
-            v2++;
-            if ((v1 & 0x100) == 0) {
-                if (a1 == 0x40) {
-                    v3 = *(s32 *) ((u8 *) a0);
-                }
-                v4 = (void *) ((s32) b0);
-                if (a1 == 0x40) {
-                    v5 = *(u8 *) ((u8 *) v3 + 2);
-                    *(s32 *) ((u8 *) b0) = v5;
-                } else {
-                    *(s32 *) ((u8 *) b0) = *(u8 *) ((u8 *) *(s32 *) ((u8 *) a0) + 3);
-                }
-                func_0207782c(0x14, v4, 1);
-            }
-        }
-        v6 = *(s32 *) ((u8 *) a0 + 0x2c) != 0 ? *(u8 *) ((u8 *) a0 + 0x94) : 0;
-        if (v6 == 1) {
-            *(s32 *) ((u8 *) a0 + 8) &= ~0x40;
-            ((s32(*)()) * (s32 *) ((u8 *) a0 + 0x2c))(a0, v7);
-            v8 = *(s32 *) ((u8 *) a0 + 0x2c);
-            if (v8 != 0) {
-                v6 = *(u8 *) ((u8 *) a0 + 0x94);
-            }
-            v9 = *(s32 *) ((u8 *) a0 + 8);
-            if (v8 == 0) {
-                v6 = 0;
-            }
-            v10 = v9 & 0x40;
-        } else {
-            v10 = 0;
-        }
-        if ((*(s32 *) ((u8 *) a0 + 8) & 0x100) == 0 && v10 == 0) {
-            func_02077a28();
-            *(volatile s32 *) 0x4000400 = 0x151110;
-            *(volatile s32 *) 0x4000400 = 0;
-            *(volatile s32 *) 0x4000400 = 0;
-            v11 = (void *) ((s32) b8);
-            while (G3X_GetClipMtx(v11) != 0) {
-            }
-            v12 = *(s32 *) ((u8 *) &NNS_G3dGlb + 0xfc);
-            if ((v12 & 1) != 0) {
-                MTX_Copy43To44_(func_02074750(), b72);
-                v14 = (MtxFx44 *) ((s32) b8);
-                MTX_Concat44(v14, (MtxFx44 *) ((s32) b72), v14);
-            } else if ((v12 & 2) != 0) {
-                MTX_Copy43To44_(&data_02150ea4, b136);
-                v13 = (MtxFx44 *) ((s32) b8);
-                MTX_Concat44(v13, (MtxFx44 *) ((s32) b136), v13);
-            }
-            *(s32 *) ((u8 *) data_0213cc78) = *(s32 *) ((u8 *) b40 + 0x10);
-            *(s32 *) ((u8 *) data_0213cc78 + 4) = *(s32 *) ((u8 *) b40 + 0x14);
-            *(s32 *) ((u8 *) data_0213cc78 + 8) = *(s32 *) ((u8 *) b40 + 0x18);
-            *(s32 *) ((u8 *) data_0213cc84) = VEC_Mag((Vec3 *) ((s32) b8));
-            *(s32 *) ((u8 *) data_0213cc84 + 4) = VEC_Mag((Vec3 *) ((s32) b24));
-            *(s32 *) ((u8 *) data_0213cc84 + 8) = VEC_Mag((Vec3 *) ((s32) b40));
-            if (*(s32 *) ((u8 *) b24 + 4) == 0 && *(s32 *) ((u8 *) b24 + 8) == 0) {
-                VEC_Normalize((Vec3 *) ((s32) b40), (Vec3 *) ((s32) data_0213cc54 + 0x18));
-                *(s32 *) ((u8 *) data_0213cc54 + 0x14) = -*(s32 *) ((u8 *) data_0213cc54 + 0x1c);
-                *(s32 *) ((u8 *) data_0213cc54 + 0x10) = *(s32 *) ((u8 *) data_0213cc54 + 0x20);
-            } else {
-                VEC_Normalize((Vec3 *) ((s32) b24), (Vec3 *) ((s32) data_0213cc54 + 0xc));
-                *(s32 *) ((u8 *) data_0213cc54 + 0x1c) = -*(s32 *) ((u8 *) data_0213cc54 + 0x14);
-                *(s32 *) ((u8 *) data_0213cc54 + 0x20) = *(s32 *) ((u8 *) data_0213cc54 + 0x10);
-            }
-            v15 = *(s32 *) ((u8 *) &NNS_G3dGlb + 0xfc);
-            if ((v15 & 1) != 0) {
-                *(volatile s32 *) 0x4000400 = 0x171012;
-                func_0206cc24((void *) ((s32) data_0213cc4c), 0x4000400, 8);
-                func_0206cc24(func_0207470c(), 0x4000400, 0x30);
-                *(volatile s32 *) 0x4000400 = 0x1b19;
-                func_0206cc24((void *) ((s32) data_0213cc54), 0x4000400, 0x3c);
-            } else if ((v15 & 2) != 0) {
-                *(volatile s32 *) 0x4000400 = 0x171012;
-                func_0206cc24((void *) ((s32) data_0213cc4c), 0x4000400, 8);
-                func_0206cc24(NNS_G3dGlbGetInvV(), 0x4000400, 0x30);
-                *(volatile s32 *) 0x4000400 = 0x1b19;
-                func_0206cc24((void *) ((s32) data_0213cc54), 0x4000400, 0x3c);
-            } else {
-                func_0206cc24((void *) ((s32) data_0213cc48), 0x4000400, 0x48);
-            }
-        }
-        if (v6 != 3) {
-            v16 = 0;
-        } else {
-            *(s32 *) ((u8 *) a0 + 8) &= ~0x40;
-            ((s32(*)()) * (s32 *) ((u8 *) a0 + 0x2c))(a0, v17);
-            v16 = *(s32 *) ((u8 *) a0 + 8) & 0x40;
+            v1++;
         }
         if (a1 == 0x20 || a1 == 0x60) {
-            v2++;
-            if (v16 == 0 && (*(s32 *) ((u8 *) a0 + 8) & 0x100) == 0) {
-                *(s32 *) ((u8 *) b4) = *(u8 *) ((u8 *) *(s32 *) ((u8 *) a0) + 2);
-                func_0207782c(0x13, (void *) ((s32) b4), 1);
-            }
+            v1++;
         }
-        *(s32 *) ((u8 *) a0) += v2;
+        a0->mC += v1;
         return;
     }
     if (a1 == 0x40 || a1 == 0x60) {
-        v2++;
+        v1++;
+        if (!(a0->mFlag & RENDER_STATE_NO_GE_COMMANDS)) {
+            if (a1 == 0x40) {
+                b0 = a0->mC[2];
+            } else {
+                b0 = a0->mC[3];
+            }
+            func_0207782c(0x14, &b0, 1);
+        }
+    }
+    v4 = a0->mCbVecFunc[8] ? a0->mCbVecTiming[8] : 0;
+    if (v4 == 1) {
+        a0->mFlag &= ~RENDER_STATE_SKIP_COMMAND;
+        a0->mCbVecFunc[8](a0);
+        v4 = a0->mCbVecFunc[8] ? a0->mCbVecTiming[8] : 0;
+        v5 = a0->mFlag & RENDER_STATE_SKIP_COMMAND;
+    } else {
+        v5 = 0;
+    }
+    if (!(a0->mFlag & RENDER_STATE_NO_GE_COMMANDS) && v5 == 0) {
+        func_02077a28();
+        reg_G3X_GXFIFO = 0x151110;
+        reg_G3X_GXFIFO = 0;
+        reg_G3X_GXFIFO = 0;
+        while (G3X_GetClipMtx(&b2) != 0) {
+        }
+        if (NNS_G3dGlb.mFlag & RENDER_GLOBALS_APPLY_BASE_CAMERA) {
+            MTX_Copy43To44_(func_02074750(), &b3);
+            MTX_Concat44(&b2, &b3, &b2);
+        } else if (NNS_G3dGlb.mFlag & RENDER_GLOBALS_APPLY_CAMERA) {
+            MTX_Copy43To44_(&data_02150ea4, &b4);
+            MTX_Concat44(&b2, &b4, &b2);
+        }
+        v2->x = b2.mRows[3].x;
+        v2->y = b2.mRows[3].y;
+        v2->z = b2.mRows[3].z;
+        v3->x = VEC_Mag((const Vec3 *) &b2.mRows[0]);
+        v3->y = VEC_Mag((const Vec3 *) &b2.mRows[1]);
+        v3->z = VEC_Mag((const Vec3 *) &b2.mRows[2]);
+        if (b2.mRows[1].y != 0 || b2.mRows[1].z != 0) {
+            VEC_Normalize((const Vec3 *) &b2.mRows[1], &v6->mRows[1]);
+            v6->mRows[2].y = -v6->mRows[1].z;
+            v6->mRows[2].z = v6->mRows[1].y;
+        } else {
+            VEC_Normalize((const Vec3 *) &b2.mRows[2], &v6->mRows[2]);
+            v6->mRows[1].z = -v6->mRows[2].y;
+            v6->mRows[1].y = v6->mRows[2].z;
+        }
+        if (NNS_G3dGlb.mFlag & RENDER_GLOBALS_APPLY_BASE_CAMERA) {
+            reg_G3X_GXFIFO = 0x171012;
+            func_0206cc24(data_0213cc4c, &reg_G3X_GXFIFO, 8);
+            func_0206cc24(func_0207470c(), &reg_G3X_GXFIFO, 0x30);
+            reg_G3X_GXFIFO = 0x1b19;
+            func_0206cc24(&data_0213cc54, &reg_G3X_GXFIFO, 0x3c);
+        } else if (NNS_G3dGlb.mFlag & RENDER_GLOBALS_APPLY_CAMERA) {
+            reg_G3X_GXFIFO = 0x171012;
+            func_0206cc24(data_0213cc4c, &reg_G3X_GXFIFO, 8);
+            func_0206cc24(NNS_G3dGlbGetInvV(), &reg_G3X_GXFIFO, 0x30);
+            reg_G3X_GXFIFO = 0x1b19;
+            func_0206cc24(&data_0213cc54, &reg_G3X_GXFIFO, 0x3c);
+        } else {
+            func_0206cc24(data_0213cc48, &reg_G3X_GXFIFO, 0x48);
+        }
+    }
+    if (v4 != 3) {
+        v5 = 0;
+    } else {
+        a0->mFlag &= ~RENDER_STATE_SKIP_COMMAND;
+        a0->mCbVecFunc[8](a0);
+        v5 = a0->mFlag & RENDER_STATE_SKIP_COMMAND;
     }
     if (a1 == 0x20 || a1 == 0x60) {
-        v2++;
+        v1++;
+        if (v5 == 0 && !(a0->mFlag & RENDER_STATE_NO_GE_COMMANDS)) {
+            b1 = a0->mC[2];
+            func_0207782c(0x13, &b1, 1);
+        }
     }
-    *(s32 *) ((u8 *) a0) += v2;
+    a0->mC += v1;
 }
