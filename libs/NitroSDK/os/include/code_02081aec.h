@@ -9,6 +9,7 @@ struct Unk02081b5c;
 struct Unk02081b5cZ;
 struct Unk02081c64;
 struct Unk02081e6c_112;
+struct Unk02085b04;
 struct Unk020828e8;
 struct Unk020828e8B;
 struct Unk020828e8C;
@@ -220,7 +221,7 @@ struct Unk02083954E {
 s32 func_02081aec(s32 a0, s32 a1);
 s32 func_02081b24(s32 a0, s32 a1);
 void func_02081b5c(struct Unk02081b5c *a0, struct Unk02067cbc *a1, struct Unk02067cbcB *a2);
-s32 func_02081c58(struct Unk02081e6c_112 *a0, u8 *a1);
+void func_02081c58(struct Unk02081e6c_112 *a0, struct Unk02085b04 *a1);
 void func_02081c64(struct Unk02081c64 *a0);
 void func_02081ce0(struct Unk02081c64 *a0);
 void func_02081da4(struct Unk02081c64 *a0);

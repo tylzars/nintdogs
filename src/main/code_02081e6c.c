@@ -10,7 +10,7 @@
 #include "code_0208546c.h"
 #include "code_02085618.h"
 #include "code_02085a98.h"
-#include "main/code_02084164.h"
+#include "code_02084164.h"
 
 // non-matching: size, frame: 72 bytes smaller (0x7dc vs 0x824); 158 words differ (first +0x4)
 void func_02081e6c(struct Unk02081e6cZ *a0, struct Unk02081e6c_112 *a1, s32 a2) {
@@ -81,7 +81,7 @@ void func_02081e6c(struct Unk02081e6cZ *a0, struct Unk02081e6c_112 *a1, s32 a2) 
     if ((v5 == 0 || a1->mUnk_38 < v5) && a1->mUnk_38 % a1->mUnk_5c == 0) {
         v8 = a1->mUnk_1c;
         if ((u32) (v8 << 0x1f) >> 0x1f == 0 && (u32) (v8 << 0x1e) >> 0x1f == 0 && (u32) (v8 << 0x1b) >> 0x1f != 0) {
-            func_02084164(a1, a0->mUnk_14);
+            func_02084164(a1, &a0->mUnk_14);
         }
     }
     if ((u32) (b32.mUnk_04 << 0x17) >> 0x1f != 0) {
@@ -163,7 +163,7 @@ void func_02081e6c(struct Unk02081e6cZ *a0, struct Unk02081e6c_112 *a1, s32 a2) 
                 v28 = v3->mUnk_0d << 0xc;
                 v29 = (v13->mUnk_2e << 0xc) - ((s32) (((s64) v27 * v28 + 0x800) >> 12) >> 8);
                 if (v29 >= 0 && (v29 >> 0xc) % v3->mUnk_0e == 0) {
-                    func_02083e9c((struct Unk02083e9c *) v13, (struct Unk02083e9cB *) a1, a0->mUnk_14);
+                    func_02083e9c((struct Unk02083e9c *) v13, (struct Unk02083e9cB *) a1, &a0->mUnk_14);
                 }
             }
             if ((u32) (a1->mUnk_18->mUnk_00->mUnk_00 << 1) >> 0x1f != 0) {
@@ -180,7 +180,7 @@ void func_02081e6c(struct Unk02081e6cZ *a0, struct Unk02081e6c_112 *a1, s32 a2) 
             }
             v13->mUnk_2e = v13->mUnk_2e + 1;
             if (v13->mUnk_2e > v13->mUnk_2c) {
-                func_02085b48((struct Unk02085b48Y *) a0->mUnk_14, func_02085a98(&a1->mUnk_08, v13));
+                func_02085b48((struct Unk02085b48Y *) &a0->mUnk_14, func_02085a98(&a1->mUnk_08, v13));
             }
             v33 = v20;
             v13 = v33;
@@ -245,7 +245,7 @@ void func_02081e6c(struct Unk02081e6cZ *a0, struct Unk02081e6c_112 *a1, s32 a2) 
                 v36->mUnk_14 = v36->mUnk_14 + (v36->mUnk_20 + a1->mUnk_2c);
                 v36->mUnk_18 = v36->mUnk_18 + (v36->mUnk_24 + a1->mUnk_30);
                 v36->mUnk_1c = v36->mUnk_1c + (v36->mUnk_28 + a1->mUnk_34);
-                if (a1->mUnk_18->mUnk_00->mUnk_00 >> 0x1f != 0) {
+                if ((u32) a1->mUnk_18->mUnk_00->mUnk_00 >> 0x1f != 0) {
                     v36->mUnk_40 = (v36->mUnk_40 & ~0xfc00) | ((u16) ((u32) (a0->mUnk_2c << 8) >> 0x1a) & 0x3f) << 0xa;
                 } else {
                     v36->mUnk_40 = (v36->mUnk_40 & ~0xfc00) | ((u16) ((u32) (a0->mUnk_2c << 0xe) >> 0x1a) & 0x3f)
@@ -260,7 +260,7 @@ void func_02081e6c(struct Unk02081e6cZ *a0, struct Unk02081e6c_112 *a1, s32 a2) 
                 }
                 v36->mUnk_2e = v36->mUnk_2e + 1;
                 if (v36->mUnk_2e > v36->mUnk_2c) {
-                    func_02085b48((struct Unk02085b48Y *) a0->mUnk_14, func_02085a98(&a1->mUnk_10, v36));
+                    func_02085b48((struct Unk02085b48Y *) &a0->mUnk_14, func_02085a98(&a1->mUnk_10, v36));
                 }
                 v36 = v40;
             } while (v36);

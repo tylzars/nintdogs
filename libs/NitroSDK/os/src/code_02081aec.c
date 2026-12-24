@@ -11,7 +11,7 @@
 #include "code_02082e08.h"
 #include "code_02083954.h"
 #include "fixed_vector_operations.h"
-#include "main/code_02084164.h"
+#include "code_02084164.h"
 
 // non-matching: size: 4 bytes smaller (0xc4 vs 0xc8); 27 words differ (first +0x4)
 void func_02081da4(struct Unk02081c64 *a0) {
@@ -113,8 +113,8 @@ void func_02081c64(struct Unk02081c64 *a0) {
     func_02081da4(a0);
 }
 
-s32 func_02081c58(struct Unk02081e6c_112 *a0, u8 *a1) {
-    return func_02084164(a0, a1);
+void func_02081c58(struct Unk02081e6c_112 *a0, struct Unk02085b04 *a1) {
+    func_02084164(a0, a1);
 }
 
 void func_02081b5c(struct Unk02081b5c *a0, struct Unk02067cbc *a1, struct Unk02067cbcB *a2) {

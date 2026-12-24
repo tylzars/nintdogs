@@ -2596,6 +2596,10 @@ libs/spl/src/code_02083d2c.c:
     .text       start:0x02083d2c end:0x02084164
 
 // provisional: file name and boundaries
+libs/spl/src/code_02084164.c:
+    .text       start:0x02084164 end:0x02084ea0
+
+// provisional: file name and boundaries
 libs/spl/src/code_02084ea0.c:
     .text       start:0x02084ea0 end:0x020852e0
 

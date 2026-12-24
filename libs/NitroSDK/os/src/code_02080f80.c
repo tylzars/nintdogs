@@ -488,8 +488,8 @@ void func_02081130(struct Unk0215a070 *a0) {
     } while (v2);
 }
 
-s32 func_02081118(s32 a0, struct Unk02081174 *a1) {
-    return func_02081c58((struct Unk02081e6c_112 *) a1, (u8 *) (a0 + 0x14));
+void func_02081118(s32 a0, struct Unk02081174 *a1) {
+    func_02081c58((struct Unk02081e6c_112 *) a1, (struct Unk02085b04 *) (a0 + 0x14));
 }
 
 // non-matching: size, frame: 16 bytes larger (0x144 vs 0x134); 46 words differ (first +0x8)

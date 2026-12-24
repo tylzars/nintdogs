@@ -8,7 +8,7 @@
 #include "main/code_02081e6c.h"
 
 // non-matching: size, frame: 8 bytes smaller (0x2c0 vs 0x2c8); 104 words differ (first +0x14)
-void func_02083e9c(struct Unk02083e9c *a0, struct Unk02083e9cB *a1, u8 *a2) {
+void func_02083e9c(struct Unk02083e9c *a0, struct Unk02083e9cB *a1, struct Unk02085b04 *a2) {
     struct Unk02083e9cB *v1;
     struct Unk02083e9cF *v2;
     struct Unk02085b04 *v3;
@@ -38,7 +38,7 @@ void func_02083e9c(struct Unk02083e9c *a0, struct Unk02083e9cB *a1, u8 *a2) {
 
     v1 = a1;
     v2 = a1->mUnk_18->mUnk_14;
-    v3 = (struct Unk02085b04 *) a2;
+    v3 = a2;
     v4 = 0;
     v5 = v2->mUnk_0c;
     if (v5 <= 0) {

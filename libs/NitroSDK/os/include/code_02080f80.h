@@ -1,6 +1,8 @@
 #pragma once
 
 #include "types.h"
+#include "code_020115cc.h"
+#include "fixed_vector_math_4.h"
 
 struct Unk02080fe4Y;
 struct Unk02080fe4Z;
@@ -114,7 +116,9 @@ struct Unk02081e6cS {
 };
 
 struct Unk02081e6cT {
-    /* 0 */ s32 pad_00[2];
+    /* 0 */ u16 mUnk_00;
+    /* 2 */ u16 mUnk_02;
+    /* 4 */ s32 pad_04[1];
     /* 8 */ u16 mUnk_08;
 };
 
@@ -124,11 +128,23 @@ struct Unk02081e6cU {
 };
 
 struct Unk02081e6cV {
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ s32 pad_04[13];
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 pad_04[3];
+    /* 10 */ s32 mUnk_10;
+    /* 14 */ u8 pad_14[0xe];
+    /* 22 */ u16 mUnk_22;
+    /* 24 */ u8 pad_24[0x10];
+    /* 34 */ s16 mUnk_34;
+    /* 36 */ s16 mUnk_36;
     /* 38 */ u16 mUnk_38;
-    /* 3a */ u8 pad_3a[0x8];
+    /* 3a */ u8 pad_3a[0x2];
+    /* 3c */ u8 mUnk_3c;
+    /* 3d */ u8 mUnk_3d;
+    /* 3e */ u8 mUnk_3e;
+    /* 3f */ u8 pad_3f[0x3];
     /* 42 */ u8 mUnk_42;
+    /* 43 */ u8 mUnk_43;
+    /* 44 */ u8 mUnk_44;
 };
 
 struct Unk02081e6cY {
@@ -179,12 +195,13 @@ struct Unk02081e6cX {
 
 struct Unk02081e6cZ {
     /* 00 */ s32 pad_00[5];
-    /* 14 */ u8 mUnk_14[0x18];
+    /* 14 */ struct Unk02085b04 mUnk_14;
+    /* 1c */ u8 pad_1c[0x10];
     /* 2c */ s32 mUnk_2c;
 };
 
 struct Unk02081e6c_108 {
-    /* 0 */ s32 pad_00[2];
+    /* 0 */ u8 mUnk_00[8];
     /* 8 */ s32 mUnk_08;
 };
 
@@ -224,9 +241,21 @@ struct Unk02081e6c_112 {
     /* 30 */ s32 mUnk_30;
     /* 34 */ s32 mUnk_34;
     /* 38 */ u16 mUnk_38;
-    /* 3a */ u8 pad_3a[0x22];
+    /* 3a */ s16 mUnk_3a;
+    /* 3c */ Vec3s16 mUnk_3c;
+    /* 42 */ u8 pad_42[0x2];
+    /* 44 */ s32 mUnk_44;
+    /* 48 */ s32 mUnk_48;
+    /* 4c */ s32 mUnk_4c;
+    /* 50 */ s32 mUnk_50;
+    /* 54 */ s32 mUnk_54;
+    /* 58 */ u16 mUnk_58;
+    /* 5a */ u8 pad_5a[0x2];
     /* 5c */ u8 mUnk_5c;
-    /* 5d */ u8 pad_5d[0xf];
+    /* 5d */ u8 mUnk_5d;
+    /* 5e */ u8 pad_5e[0x2];
+    /* 60 */ Vec3s16 mUnk_60;
+    /* 66 */ Vec3s16 mUnk_66;
     /* 6c */ s32 (*mUnk_6c)();
 };
 
@@ -382,7 +411,7 @@ extern u8 data_0212930c[];
 
 s32 func_02080f80(s32 a0, s32 a1, void *a2);
 s32 func_02080fe4();
-s32 func_02081118(s32 a0, struct Unk02081174 *a1);
+void func_02081118(s32 a0, struct Unk02081174 *a1);
 void func_02081130(struct Unk0215a070 *a0);
 void func_02081174(s32 a0, s32 a1);
 struct Unk02081174 *func_02081208(struct Unk0215a070 *a0, s32 a1, s32 (*a2)());

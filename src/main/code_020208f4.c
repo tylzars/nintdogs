@@ -122,7 +122,6 @@ static inline void func_020208f4_inline9(struct Unk02027f7c *v1, struct Unk02020
     func_01ff832c(data_0214da84->mUnk_73dc, (Vec3 *) &v6, (Vec3 *) v3, (Vec3 *) v3);
 }
 
-// non-matching: regs: vec[order] reads of the last loop in r1, r0, r2 vs r0, r2, r1; 17 words differ (first +0xf24)
 void func_020208f4(void) {
     s32 v1;
     s16 i;
@@ -377,8 +376,8 @@ void func_020208f4(void) {
 
                     func_0202285c(v2, &v18[0], (struct Unk020285d8B *) &v18[1]);
                     for (j = 0; j < 3; j++) {
-                        struct Unk020208f4L *v15 = ((struct Unk020208f4L **) &data_0214da84->mUnk_73e0)[j];
                         struct Unk020208f4Q *v = &v18[v17.mUnk_00[j]];
+                        struct Unk020208f4L *v15 = ((struct Unk020208f4L **) &data_0214da84->mUnk_73e0)[j];
 
                         v15->mUnk_20.x = v->x + v15->mUnk_18->mUnk_00->mUnk_04.x;
                         v15->mUnk_20.y = v->y + v15->mUnk_18->mUnk_00->mUnk_04.y;
