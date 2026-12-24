@@ -265,8 +265,8 @@ void func_02101df8(struct Unk02101df8Z *a0) {
     v2 = data_02159eb4;
     switch (v1) {
         case 1:
-            func_0206cc88((void *) (HW_DB_BG_VRAM + 0x4000), a0->mUnk_818, 0x4000);
-            func_0206cc88((void *) (HW_DB_BG_VRAM + 0x3000), a0->mUnk_14, 0x800);
+            MIi_CpuCopyFast((void *) (HW_DB_BG_VRAM + 0x4000), a0->mUnk_818, 0x4000);
+            MIi_CpuCopyFast((void *) (HW_DB_BG_VRAM + 0x3000), a0->mUnk_14, 0x800);
             MIi_CpuCopy16((void *) HW_DB_BG_PLTT, a0->mUnk_481c, 0xe0);
             reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x708;
             func_020eced8((u16 *) a0->mUnk_14, 0x400, 7);

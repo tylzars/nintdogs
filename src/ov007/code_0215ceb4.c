@@ -116,7 +116,7 @@ void func_ov007_0215d790(void) {
     v9 = data_ov007_0215e8cc->mUnk_04;
     v9->mUnk_02 = 0;
     b0.mUnk_04 = 0xc0;
-    func_0206cbf8(b0.mUnk_04, v9->mUnk_04, v9->mUnk_00 << 3);
+    MIi_CpuClear32(b0.mUnk_04, v9->mUnk_04, v9->mUnk_00 << 3);
     func_020075b8(v1);
     func_ov007_0215de54(v1);
     *(volatile s32 *) 0x4000000 = *(volatile s32 *) 0x4000000 | 0x200;
@@ -150,7 +150,7 @@ void func_ov007_0215d6e8(void) {
         v1 = data_ov007_0215e8cc->mUnk_04;
         v1->mUnk_02 = 0;
         b0 = 0xc0;
-        func_0206cbf8(b0, v1->mUnk_04, v1->mUnk_00 << 3);
+        MIi_CpuClear32(b0, v1->mUnk_04, v1->mUnk_00 << 3);
         func_02005fd4();
         func_02005f74();
         NNS_GfdDoVramTransfer();

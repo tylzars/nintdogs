@@ -1,7 +1,7 @@
 #include "code_0207def0.h"
 
 void NNSi_FndInitHeapHead(NNSiFndHeapHead *heap, u32 signature, void *heapStart, void *heapEnd, u16 optFlag);
-void func_0206cbf8(u32 a0, void *a1, u32 a2);
+void MIi_CpuClear32(u32 a0, void *a1, u32 a2);
 
 // Sets up a frame heap over startAddress to endAddress with nothing allocated.
 NNSiFndHeapHead *InitFrameHeap(void *startAddress, void *endAddress, u16 optFlag) {
@@ -38,7 +38,7 @@ void *AllocFromHead_(NNSiFndFrmHeapHead *frmHeap, u32 size, int alignment) {
 
         if ((u16) (((NNSiFndHeapHead *) frmHeap - 1)->mAttribute & HEAP_OPTION_FLAG_MASK) & 1) {
             zero = 0;
-            func_0206cbf8(zero, (void *) oldHead, clearSize);
+            MIi_CpuClear32(zero, (void *) oldHead, clearSize);
         }
     }
     frmHeap->mHeadAllocator = (u8 *) end;
@@ -64,7 +64,7 @@ void *AllocFromTail_(NNSiFndFrmHeapHead *frmHeap, u32 size, int alignment) {
 
         if ((u16) (((NNSiFndHeapHead *) frmHeap - 1)->mAttribute & HEAP_OPTION_FLAG_MASK) & 1) {
             zero = 0;
-            func_0206cbf8(zero, start, clearSize);
+            MIi_CpuClear32(zero, start, clearSize);
         }
     }
     frmHeap->mTailAllocator = start;

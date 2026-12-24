@@ -5,7 +5,7 @@ extern VramBankMasks gVramBankMasks;
 void MI_DmaFill32(u32 dmaNo, void *dest, u32 data, u32 size);
 s32 OS_GetLockID(void);
 void func_02080ca4(void);
-void func_0206cbf8(u32 a0, void *a1, u32 a2);
+void MIi_CpuClear32(u32 a0, void *a1, u32 a2);
 extern u32 GXi_DmaId;
 
 void GX_InitGXState(void) {
@@ -53,10 +53,10 @@ void GX_Init(void) {
         volatile u32 zeroFirst = 0;
         volatile u32 zeroSecond;
 
-        func_0206cbf8(zeroFirst, (void *) 0x4000008, 0x60);
+        MIi_CpuClear32(zeroFirst, (void *) 0x4000008, 0x60);
         reg_GX_MASTER_BRIGHT = 0;
         zeroSecond = 0;
-        func_0206cbf8(zeroSecond, (void *) 0x4001000, 0x70);
+        MIi_CpuClear32(zeroSecond, (void *) 0x4001000, 0x70);
     }
     reg_G2_BG2PA = 0x100;
     reg_G2_BG2PD = 0x100;

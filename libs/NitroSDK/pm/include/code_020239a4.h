@@ -19,7 +19,7 @@ struct Unk02154520 {
     /* 2 */ s16 mUnk_02;
 };
 
-s32 func_0206cc88(void *a0, u8 *a1, s32 a2);
+s32 MIi_CpuCopyFast(void *a0, u8 *a1, s32 a2);
 
 void func_020239a4(struct Unk0202321c *a0, s32 a1);
 void func_02023e90(struct Unk02027f7c *a0);

@@ -5,8 +5,24 @@
     .bss        start:0x0214cbc0 end:0x0215a0a0 kind:bss align:32
 
 // provisional: file name and boundaries
-src/main/code_020009b8.c:
-    .text       start:0x020009b8 end:0x02000a14
+src/main/bios_calls.s:
+    .text       start:0x02000000 end:0x02000800
+
+// provisional: file name and boundaries
+src/main/entry.s:
+    .text       start:0x02000800 end:0x02000900
+
+// provisional: file name and boundaries
+src/main/init_cpu_clear32.s:
+    .text       start:0x02000900 end:0x02000914
+
+// provisional: file name and boundaries
+src/main/backward_decompress_and_autoload.s:
+    .text       start:0x02000914 end:0x02000a10
+
+// provisional: file name and boundaries
+src/main/code_02000a10.c:
+    .text       start:0x02000a10 end:0x02000a14
 
 // provisional: file name and boundaries
 src/main/cp15_init.s:
@@ -67,6 +83,11 @@ libs/NitroSDK/tp/src/touch_panel_init_and_replies.c:
 libs/NitroSDK/tp/src/code_0200196c.c:
     complete
     .text       start:0x0200196c end:0x02001c2c
+
+// provisional: file name and boundaries
+libs/NitroSDK/mic/src/microphone_request_wait.s:
+    complete
+    .text       start:0x02001c2c end:0x02001c44
 
 // provisional: file name and boundaries
 libs/msl/src/microphone_result_store_callback.c:
@@ -775,6 +796,38 @@ libs/NitroSDK/pm/src/code_02059e54.c:
     .text       start:0x02059e54 end:0x0205a790
 
 // provisional: file name and boundaries
+libs/msl/src/double_add.s:
+    .text       start:0x0205a790 end:0x0205ad2c
+
+// provisional: file name and boundaries
+libs/msl/src/double_to_unsigned.s:
+    .text       start:0x0205ad2c end:0x0205ae98
+
+// provisional: file name and boundaries
+libs/msl/src/double_multiply.s:
+    .text       start:0x0205ae98 end:0x0205b588
+
+// provisional: file name and boundaries
+libs/msl/src/double_subtract_float_add.s:
+    .text       start:0x0205b588 end:0x0205bf68
+
+// provisional: file name and boundaries
+libs/msl/src/float_compare.s:
+    .text       start:0x0205bf68 end:0x0205cad4
+
+// provisional: file name and boundaries
+libs/msl/src/float_divide.s:
+    .text       start:0x0205cad4 end:0x0205d1d0
+
+// provisional: file name and boundaries
+libs/msl/src/float_int_convert_multiply.s:
+    .text       start:0x0205d1d0 end:0x0205d900
+
+// provisional: file name and boundaries
+libs/msl/src/float_subtract.s:
+    .text       start:0x0205d900 end:0x0205dd48
+
+// provisional: file name and boundaries
 libs/msl/src/integer_multiply_and_divide.s:
     .text       start:0x0205dd48 end:0x0205e340
 
@@ -1121,6 +1174,10 @@ libs/NitroSDK/fx/src/asm_02066f88.s:
 // provisional: file name and boundaries
 libs/NitroSDK/fx/src/code_02066fe4.c:
     .text       start:0x02066fe4 end:0x02067010
+
+// provisional: file name and boundaries
+libs/NitroSDK/fx/src/matrix_4x3_scale.s:
+    .text       start:0x02067010 end:0x02067028
 
 // provisional: file name and boundaries
 libs/NitroSDK/fx/src/code_02067028.c:
@@ -1486,12 +1543,24 @@ libs/NitroSDK/mi/src/code_0206cbc4.c:
     .text       start:0x0206cbc4 end:0x0206cbf8
 
 // provisional: file name and boundaries
+libs/NitroSDK/mi/src/clear_words.s:
+    .text       start:0x0206cbf8 end:0x0206cc0c
+
+// provisional: file name and boundaries
 libs/NitroSDK/mi/src/processor_copy_and_fill_loops.s:
     .text       start:0x0206cc0c end:0x0206cc24
 
 // provisional: file name and boundaries
+libs/NitroSDK/mi/src/cpu_send32.s:
+    .text       start:0x0206cc24 end:0x0206cc3c
+
+// provisional: file name and boundaries
 libs/NitroSDK/mi/src/asm_0206cc3c.s:
     .text       start:0x0206cc3c end:0x0206cc88
+
+// provisional: file name and boundaries
+libs/NitroSDK/mi/src/cpu_copy_fill.s:
+    .text       start:0x0206cc88 end:0x0206cd2c
 
 // provisional: file name and boundaries
 libs/NitroSDK/mi/src/asm_0206cd2c.s:
@@ -1532,6 +1601,11 @@ libs/NitroSDK/pxi/src/arm_fifo_messaging.c:
 libs/NitroSDK/pxi/src/fifo_callback_and_command_translation.c:
     complete
     .text       start:0x0206d29c end:0x0206d414
+
+// provisional: file name and boundaries
+libs/NitroSDK/rtc/src/real_time_clock_request_wait.s:
+    complete
+    .text       start:0x0206d414 end:0x0206d42c
 
 // provisional: file name and boundaries
 libs/NitroSDK/rtc/src/real_time_clock_requests.c:
@@ -2571,8 +2645,16 @@ libs/NitroSDK/dc/src/cache_flush_and_invalidate.s:
     .text       start:0x02080180 end:0x020801ac
 
 // provisional: file name and boundaries
+libs/NitroSDK/dc/src/asm_020801ac.s:
+    .text       start:0x020801ac end:0x020801f4
+
+// provisional: file name and boundaries
 libs/NitroSDK/dc/src/asm_020801f4.s:
     .text       start:0x020801f4 end:0x0208022c
+
+// provisional: file name and boundaries
+libs/NitroSDK/dc/src/asm_0208022c.s:
+    .text       start:0x0208022c end:0x0208025c
 
 // provisional: file name and boundaries
 libs/NitroSDK/dc/src/asm_0208025c.s:
@@ -2605,6 +2687,10 @@ libs/NitroSDK/os/src/code_02080534.c:
 libs/NitroSDK/os/src/code_020805c8.c:
     complete
     .text       start:0x020805c8 end:0x020806e0
+
+// provisional: file name and boundaries
+libs/NitroSDK/os/src/memory_protection.s:
+    .text       start:0x020806e0 end:0x0208072c
 
 // provisional: file name and boundaries
 libs/NitroSDK/os/src/asm_0208072c.s:

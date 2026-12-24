@@ -113,7 +113,7 @@ void func_02023e90(struct Unk02027f7c *a0) {
     if (v2 >= 0x4f && v2 < 0x63) {
         v8 = a0->mUnk_88;
         v9 = func_02090d94();
-        func_0206cc88(v9, func_02023e90_inline2(v8, v1), 0x40);
+        MIi_CpuCopyFast(v9, func_02023e90_inline2(v8, v1), 0x40);
     }
     func_02023e90_inline3(func_02023e90_inline(a0, v1));
     func_02023e90_inline4(func_02023e90_inline(a0, v1), v3);
@@ -239,7 +239,7 @@ void func_020239a4(struct Unk0202321c *a0, s32 a1) {
         v0->mUnk_d3[v1] = 1;
         v14 = v0->mUnk_88;
         v15 = func_02090d94();
-        func_0206cc88(v15, func_02023e90_inline2(v14, v1), 0x40);
+        MIi_CpuCopyFast(v15, func_02023e90_inline2(v14, v1), 0x40);
     }
     func_02023e90_inline4(func_02023e90_inline(v0, v1), v3);
     if (func_020239a4_inline3(v0, v4) == 2) {

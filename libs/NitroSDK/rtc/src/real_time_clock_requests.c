@@ -2,13 +2,13 @@
 
 extern RTCWork rtcWork;
 s32 GetDateAndTimeAsync(void *date, void *time, RTCCallback callback, void *callbackArg);
-void func_0206d414(void);
+void RtcWaitBusy(void);
 BOOL RTCi_WriteRawStatus2Async(void);
 
 s32 GetDateAndTime(void *date, void *time) {
     rtcWork.mCommonResult = GetDateAndTimeAsync(date, time, RtcGetResultCallback, 0);
     if (rtcWork.mCommonResult == 0) {
-        func_0206d414();
+        RtcWaitBusy();
     }
     return rtcWork.mCommonResult;
 }

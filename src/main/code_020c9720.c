@@ -495,7 +495,7 @@ struct Unk020c9720B *func_020c9720(struct Unk0207d42cB **a0, s32 a1, struct Unk0
                 v10 = ((v8->mUnk_17 << 1) + 0x1c & ~3);
                 v9 = func_020038a8((s32 *) v1, v10);
                 v11 = 0;
-                func_0206cbf8((u32) v11, v9, v10);
+                MIi_CpuClear32((u32) v11, v9, v10);
             }
             v5->mUnk_00 = v6;
             v5->mUnk_04 = data_02142be8;

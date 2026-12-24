@@ -7,7 +7,7 @@ void func_0207f6d8(void);
 u32 OS_DisableInterrupts(void);
 void ThreadInitContext(OSThread *a, void (*b)(void *), u8 *c);
 s32 FindFreeThreadId(void);
-void func_0206cbf8(u32 a0, void *a1, u32 a2);
+void MIi_CpuClear32(u32 a0, void *a1, u32 a2);
 
 void CreateThread(OSThread *thread, void (*proc)(void *), void *arg, void *stackTop, u32 stackSize, u32 priority) {
     u32 enabled = OS_DisableInterrupts();
@@ -37,7 +37,7 @@ void CreateThread(OSThread *thread, void (*proc)(void *), void *arg, void *stack
     thread->mR0 = (u32) arg;
     thread->mLr = func_0207f6d8;
     z = 0;
-    func_0206cbf8(z, stackBottom + 4, stackSize - 8);
+    MIi_CpuClear32(z, stackBottom + 4, stackSize - 8);
     thread->mQueue = 0;
     thread->mMutexQueue.mHead = 0;
     thread->mMutexQueue.mTail = 0;

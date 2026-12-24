@@ -89,15 +89,15 @@ void func_020772c0(NNSG3dRenderObj *a0) {
     if ((a0->mFlag & 0x10) == 0x10) {
         {
             vu32 v1 = 0;
-            func_0206cbf8(v1, a0->mHintMatAnmExist, sizeof(a0->mHintMatAnmExist));
+            MIi_CpuClear32(v1, a0->mHintMatAnmExist, sizeof(a0->mHintMatAnmExist));
         }
         {
             vu32 v2 = 0;
-            func_0206cbf8(v2, a0->mHintJntAnmExist, sizeof(a0->mHintJntAnmExist));
+            MIi_CpuClear32(v2, a0->mHintJntAnmExist, sizeof(a0->mHintJntAnmExist));
         }
         {
             vu32 v3 = 0;
-            func_0206cbf8(v3, a0->mHintVisAnmExist, sizeof(a0->mHintVisAnmExist));
+            MIi_CpuClear32(v3, a0->mHintVisAnmExist, sizeof(a0->mHintVisAnmExist));
         }
         if (a0->mAnmMat != 0) {
             func_020773bc(a0->mHintMatAnmExist, a0->mAnmMat);

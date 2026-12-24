@@ -23,7 +23,7 @@ u32 func_0207dc90(NNSFndHeapHandle a0, void *a1, u32 a2) {
         }
         if (((u16) (a0->mAttribute & 0xff) & 1) != 0) {
             vu32 v3 = 0;
-            func_0206cbf8(v3, v0->mHeadAllocator, a2 - v1);
+            MIi_CpuClear32(v3, v0->mHeadAllocator, a2 - v1);
         }
     }
     v0->mHeadAllocator = v2;

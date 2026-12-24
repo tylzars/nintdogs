@@ -189,11 +189,11 @@ void func_02071364(void) {
     v1->mUnk_18 = 0;
     {
         vu32 v2 = 0;
-        func_0206cbf8(v2, v1->mUnk_0c, v1->mUnk_14);
+        MIi_CpuClear32(v2, v1->mUnk_0c, v1->mUnk_14);
     }
     {
         vu32 v3 = 0;
-        func_0206cbf8(v3, v1->mUnk_10, v1->mUnk_14);
+        MIi_CpuClear32(v3, v1->mUnk_10, v1->mUnk_14);
     }
     func_0208022c(v1->mUnk_0c, v1->mUnk_14);
     func_0208022c(v1->mUnk_10, v1->mUnk_14);

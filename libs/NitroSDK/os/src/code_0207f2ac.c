@@ -8,7 +8,7 @@
 
 void OSi_WaitByLoop(void);
 extern s32 gLockInitialized;
-void func_0206cbf8(u32 a0, void *a1, u32 a2);
+void MIi_CpuClear32(u32 a0, void *a1, u32 a2);
 
 void OS_InitLock(void) {
     OSLockWord *lockWord;
@@ -29,7 +29,7 @@ void OS_InitLock(void) {
     SYSTEM_WORK->mLockIdFlagMain[0] = 0xffffffff;
     SYSTEM_WORK->mLockIdFlagMain[1] = 0xffff0000;
     zero = 0;
-    func_0206cbf8(zero, &SYSTEM_WORK->mLockVramC, 0x28);
+    MIi_CpuClear32(zero, &SYSTEM_WORK->mLockVramC, 0x28);
     reg_MI_EXMEMCNT |= 0x800;
     reg_MI_EXMEMCNT |= 0x80;
     func_0207f1a4(0x7e, &SYSTEM_WORK->mLockInit, 0);

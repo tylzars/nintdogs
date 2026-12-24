@@ -7,7 +7,7 @@ s32 func_0205e374(s32 a0, s32 a1) {
     s32 *v1;
     s32 v2;
 
-    v1 = func_020638d0();
+    v1 = GetFloatStatus();
     v2 = *v1;
     *v1 = (v2 & ~a0) ^ a1;
     return v2;
@@ -17,8 +17,8 @@ s32 func_0205e374(s32 a0, s32 a1) {
 struct Unk0214dfb8 *func_0205e340(void) {
     struct Unk0214dfb8 *v1;
 
-    *func_020638d0() = 0;
-    v1 = func_020638dc();
+    *GetFloatStatus() = 0;
+    v1 = GetFloatTrapTable();
     v1->mUnk_04 = 0;
     v1->mUnk_08 = 0;
     v1->mUnk_0c = 0;

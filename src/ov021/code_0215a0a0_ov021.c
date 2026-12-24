@@ -123,7 +123,7 @@ static inline void func_ov021_0215a1b0_inline(struct Unk02006c04 *a0) {
 
     a0->mUnk_02 = 0;
     v1 = 0xc0;
-    func_0206cbf8(v1, (void *) a0->mUnk_04, a0->mUnk_00 << 3);
+    MIi_CpuClear32(v1, (void *) a0->mUnk_04, a0->mUnk_00 << 3);
 }
 
 // non-matching: size, frame: add r2, r3, #8 vs add r2, r3, ip, lsl #3 at +0x168; add r2, r2, #8 at +0x184 vs no add; 4

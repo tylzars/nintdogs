@@ -38,10 +38,10 @@ extern u8 data_0213cac8[];
 extern u8 data_0213cacc[];
 extern u8 data_0213cad0[];
 extern u8 data_0213cad4[];
-double func_0205a790(double a0, double a1);
-u64 func_0205ad2c(double a0);
-double func_0205ae98(double a0, double a1);
-double func_0205b5a0(double a0, double a1);
+double _dadd(double a0, double a1);
+u64 _ll_ufrom_d(double a0);
+double _dmul(double a0, double a1);
+double _dsub(double a0, double a1);
 
 double func_020622f4(double a0);
 double func_02062318(double a0, s32 *a1);

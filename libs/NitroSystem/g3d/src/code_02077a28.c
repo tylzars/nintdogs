@@ -19,6 +19,6 @@ void func_02077a28(void) {
     if (v2 == 0) {
         return;
     }
-    func_0206cc24(v1 + 1, &reg_G3X_GXFIFO, v2 << 2);
+    MIi_CpuSend32(v1 + 1, &reg_G3X_GXFIFO, v2 << 2);
     *data_02153dc0 = 0;
 }

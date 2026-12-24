@@ -105,7 +105,7 @@ struct Unk020c9518B *func_020c9518(struct Unk0207d42cB **a0, s32 a1, s32 a2, str
                 v11 = func_020038a8((s32 *) v2, v10);
                 v12 = 0;
                 v9 = v11;
-                func_0206cbf8(v12, v9, v10);
+                MIi_CpuClear32(v12, v9, v10);
             }
             v13 = &v3[v4];
             v13->mUnk_00 = v6;

@@ -5,7 +5,7 @@
 void *AllocFromHead(NNSiFndHeapHead *heap, u32 size, int alignment);
 void *AllocFromTail(NNSiFndHeapHead *heap, u32 size, int alignment);
 BOOL RecycleRegion(NNSiFndExpHeapHead *expHeap, const NNSiMemRegion *region);
-void func_0206cbf8(u32 a0, void *a1, u32 a2);
+void MIi_CpuClear32(u32 a0, void *a1, u32 a2);
 
 // Allocates size bytes, rounded up to a multiple of 4 and at least 4, from the front of the heap, or from the back when
 // alignment is negative.
@@ -73,7 +73,7 @@ u32 NNS_FndResizeForMBlockExpHeap(NNSFndHeapHandle heap, void *memBlock, u32 siz
 
             if ((u16) (heap->mAttribute & HEAP_OPTION_FLAG_MASK) & 1) {
                 zero = 0;
-                func_0206cbf8(zero, (void *) freeStart, clearSize);
+                MIi_CpuClear32(zero, (void *) freeStart, clearSize);
             }
         }
     } else {

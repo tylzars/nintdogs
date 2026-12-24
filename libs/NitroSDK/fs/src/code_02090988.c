@@ -282,7 +282,7 @@ void func_02090e7c(void) {
     if (v1->mUnk_8c != 0) {
         v1->mUnk_84 = v1->mUnk_84 + 1;
         if (v1->mUnk_84 > 0x78) {
-            func_0206cc88(v1->mUnk_04, v1->mUnk_44, 0x40);
+            MIi_CpuCopyFast(v1->mUnk_04, v1->mUnk_44, 0x40);
             v2 = v1->mUnk_00;
             v3 = func_02022fdc(func_01ffdb08(v2));
             v4 = func_02090da0_inline(v3, v2);

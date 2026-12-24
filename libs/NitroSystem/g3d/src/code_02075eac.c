@@ -87,18 +87,18 @@ void func_02075eac(NNSG3dRS *a0, u32 a1) {
         }
         if (NNS_G3dGlb.mFlag & RENDER_GLOBALS_APPLY_BASE_CAMERA) {
             reg_G3X_GXFIFO = 0x171012;
-            func_0206cc24(data_0213cc4c, &reg_G3X_GXFIFO, 8);
-            func_0206cc24(func_0207470c(), &reg_G3X_GXFIFO, 0x30);
+            MIi_CpuSend32(data_0213cc4c, &reg_G3X_GXFIFO, 8);
+            MIi_CpuSend32(func_0207470c(), &reg_G3X_GXFIFO, 0x30);
             reg_G3X_GXFIFO = 0x1b19;
-            func_0206cc24(&data_0213cc54, &reg_G3X_GXFIFO, 0x3c);
+            MIi_CpuSend32(&data_0213cc54, &reg_G3X_GXFIFO, 0x3c);
         } else if (NNS_G3dGlb.mFlag & RENDER_GLOBALS_APPLY_CAMERA) {
             reg_G3X_GXFIFO = 0x171012;
-            func_0206cc24(data_0213cc4c, &reg_G3X_GXFIFO, 8);
-            func_0206cc24(NNS_G3dGlbGetInvV(), &reg_G3X_GXFIFO, 0x30);
+            MIi_CpuSend32(data_0213cc4c, &reg_G3X_GXFIFO, 8);
+            MIi_CpuSend32(NNS_G3dGlbGetInvV(), &reg_G3X_GXFIFO, 0x30);
             reg_G3X_GXFIFO = 0x1b19;
-            func_0206cc24(&data_0213cc54, &reg_G3X_GXFIFO, 0x3c);
+            MIi_CpuSend32(&data_0213cc54, &reg_G3X_GXFIFO, 0x3c);
         } else {
-            func_0206cc24(data_0213cc48, &reg_G3X_GXFIFO, 0x48);
+            MIi_CpuSend32(data_0213cc48, &reg_G3X_GXFIFO, 0x48);
         }
     }
     if (v4 != 3) {

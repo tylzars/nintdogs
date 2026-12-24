@@ -2,7 +2,7 @@
 #include "common_heap_header_and_child_lists.h"
 #include "code_0207d4dc.h"
 
-void func_0206cbf8(u32 a0, void *a1, u32 a2);
+void MIi_CpuClear32(u32 a0, void *a1, u32 a2);
 
 NNSiFndHeapHead *InitExpHeap(void *startAddress, void *endAddress, u16 optFlag) {
     NNSiFndHeapHead *heap;
@@ -59,7 +59,7 @@ void *AllocUsedBlockFromFreeBlock(NNSiFndExpHeapHead *expHeap, NNSiFndExpHeapMBl
 
         if ((u16) (((NNSiFndHeapHead *) expHeap - 1)->mAttribute & HEAP_OPTION_FLAG_MASK) & 1) {
             zero = 0;
-            func_0206cbf8(zero, freeRegion.mEnd, clearSize);
+            MIi_CpuClear32(zero, freeRegion.mEnd, clearSize);
         }
     }
     usedRegion.mStart = usedBlock;

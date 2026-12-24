@@ -43,7 +43,7 @@ s32 func_0207782c(s32 a0, void *a1, s32 a2) {
             NNS_G3dGeWaitSendDL();
         }
         *(volatile s32 *) 0x4000400 = a0;
-        return func_0206cc24(a1, &reg_G3X_GXFIFO, a2 << 2);
+        return MIi_CpuSend32(a1, &reg_G3X_GXFIFO, a2 << 2);
     }
     if (NNS_G3dFlagGXDmaAsync != 0) {
         v0 = data_02153dc0[0];
@@ -53,7 +53,7 @@ s32 func_0207782c(s32 a0, void *a1, s32 a2) {
             if (a2 == 0) {
                 return;
             }
-            func_0206cc88(a1, (u8 *) &data_02153dc0[data_02153dc0[0] + 1], a2 << 2);
+            MIi_CpuCopyFast(a1, (u8 *) &data_02153dc0[data_02153dc0[0] + 1], a2 << 2);
             data_02153dc0[0] += a2;
             return;
         }
@@ -64,5 +64,5 @@ s32 func_0207782c(s32 a0, void *a1, s32 a2) {
         NNS_G3dGeWaitSendDL();
     }
     *(volatile s32 *) 0x4000400 = a0;
-    return func_0206cc24(a1, &reg_G3X_GXFIFO, a2 << 2);
+    return MIi_CpuSend32(a1, &reg_G3X_GXFIFO, a2 << 2);
 }

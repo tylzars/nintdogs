@@ -13,7 +13,7 @@ union Unk0205e340A func_0205e708(union Unk0205e340A a0, union Unk0205e340A a1, s
     struct Unk0214dfb8 *v1;
     union Unk0205e340A (*v2)(union Unk0205e340A, union Unk0205e340A, s32);
 
-    v1 = func_020638dc();
+    v1 = GetFloatTrapTable();
     if ((a2 & 0xc00000) == 0) {
         a2 |= func_0205e374(0, 0) & 0xc00000;
     }
@@ -44,7 +44,7 @@ union Unk0205e340A func_0205e708(union Unk0205e340A a0, union Unk0205e340A a1, s
 }
 
 // non-matching: size, frame: mov fp, sp vs no mov; push {fp, lr} vs stmfd sp!, {lr}; 12 bytes larger (0x54 vs 0x48)
-float func_0205e6c0(float a0, s32 a1) {
+float FloatTrapWordToWord(float a0, s32 a1) {
     union Unk0205e340A x1;
 
     x1.mUnk_00 = a0;
@@ -52,7 +52,7 @@ float func_0205e6c0(float a0, s32 a1) {
 }
 
 // non-matching: size, frame: mov fp, sp vs no mov; push {fp, lr} vs stmfd sp!, {lr}; 12 bytes larger (0x5c vs 0x50)
-double func_0205e670(double a0, s32 a1) {
+double FloatTrapPairToPair(double a0, s32 a1) {
     union Unk0205e340A x1;
 
     x1.mUnk_00d = a0;
@@ -60,7 +60,7 @@ double func_0205e670(double a0, s32 a1) {
 }
 
 // non-matching: size, frame: mov fp, sp vs no mov; push {fp, lr} vs stmfd sp!, {lr}; 12 bytes larger (0x58 vs 0x4c)
-float func_0205e624(float a0, float a1, s32 a2) {
+float FloatTrapWordWordToWord(float a0, float a1, s32 a2) {
     union Unk0205e340A x1;
     union Unk0205e340A x2;
 
@@ -70,7 +70,7 @@ float func_0205e624(float a0, float a1, s32 a2) {
 }
 
 // non-matching: size, frame: mov fp, sp vs no mov; push {fp, lr} vs stmfd sp!, {lr}; 12 bytes larger (0x68 vs 0x5c)
-double func_0205e5c8(double a0, double a1, s32 a2) {
+double FloatTrapPairPairToPair(double a0, double a1, s32 a2) {
     union Unk0205e340A x1;
     union Unk0205e340A x2;
 
@@ -80,7 +80,7 @@ double func_0205e5c8(double a0, double a1, s32 a2) {
 }
 
 // non-matching: size, frame: mov fp, sp vs no mov; push {fp, lr} vs stmfd sp!, {lr}; 12 bytes larger (0x64 vs 0x58)
-float func_0205e570(double a0, double a1, s32 a2) {
+float FloatTrapPairPairToWord(double a0, double a1, s32 a2) {
     union Unk0205e340A x1;
     union Unk0205e340A x2;
 
@@ -147,7 +147,7 @@ s32 func_0205e39c(u32 a0, u32 a1) {
 
     a0 = (a0 & 0x1f) | ((a0 & 0x1f0000) >> 8);
     a1 = (a1 & 0x1f) | ((a1 & 0x1f0000) >> 8);
-    v1 = func_020638d0();
+    v1 = GetFloatStatus();
     v2 = *v1;
     *v1 = (v2 & ~a0) ^ a1;
     return (v2 & 0x1f) | ((v2 & 0x1f00) << 8) | 0x40000000;

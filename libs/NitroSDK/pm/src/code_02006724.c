@@ -344,7 +344,7 @@ struct Unk02006cb4 *func_02006cb4(struct Unk0207d42cB **a0, s32 a1) {
         v1->mUnk_04 = func_020038a8(a0, (a1 << 3));
         v1->mUnk_02 = 0;
         v2 = 0xc0;
-        func_0206cbf8(v2, v1->mUnk_04, v1->mUnk_00 << 3);
+        MIi_CpuClear32(v2, v1->mUnk_04, v1->mUnk_00 << 3);
     }
     return v1;
 }

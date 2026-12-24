@@ -172,7 +172,7 @@ void func_01ffe698(struct Unk01ffe698 *a0, s32 a1) {
             }
             MTX_Copy44To43_(&b16, &data_027c0b74);
             v27->mUnk_08(a0, &data_027c0b74, v29);
-            func_0206cc24(data_027c0b68, &reg_G3X_GXFIFO, 0x48);
+            MIi_CpuSend32(data_027c0b68, &reg_G3X_GXFIFO, 0x48);
         }
         if (a1 == 0x20 || a1 == 0x60) {
             v2++;

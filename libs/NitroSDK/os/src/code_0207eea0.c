@@ -5,7 +5,7 @@ void (*func_0207eea0(u32 a0))(u32) {
     void (**v1)(u32);
     s32 v2;
 
-    v1 = (void (**)(u32)) data_027c0004;
+    v1 = (void (**)(u32)) OS_IRQTable;
     v2 = 0;
     while ((a0 & 1) == 0) {
         v2++;

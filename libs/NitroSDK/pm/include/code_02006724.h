@@ -172,7 +172,7 @@ extern struct Unk02003798 *data_0214d62c;
 extern struct Unk0214d630 data_0214d630[];
 extern struct Unk0214d670 data_0214d670[];
 extern struct Unk0214d750B *data_0214d750;
-void func_0206cbf8(u32 a0, void *a1, u32 a2);
+void MIi_CpuClear32(u32 a0, void *a1, u32 a2);
 
 void func_02006724(void);
 void func_020067c8(void);

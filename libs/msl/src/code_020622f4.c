@@ -136,12 +136,12 @@ void func_02062808(struct Unk02063494Z *a0, double a1) {
         return;
     }
     if (v1) {
-        a1 = func_0205b5a0(0.0, a1);
+        a1 = _dsub(0.0, a1);
     }
     v3 = func_02062318(a1, &e);
     v2 = 53 - func_02062808_inline(v3);
     func_02062b50(&b2, e - v2);
-    func_020632e8(&b1, func_0205ad2c(func_020623d8(v3, v2)));
+    func_020632e8(&b1, _ll_ufrom_d(func_020623d8(v3, v2)));
     func_0206306c(a0, &b1, &b2);
     a0->mUnk_00 = v1;
 }
@@ -183,19 +183,19 @@ double func_020623d8(double a0, s32 a1) {
         if ((l | (h & 0x7fffffff)) == 0) {
             return a0;
         }
-        a0 = func_0205ae98(*(double *) &a0, 18014398509481984.0);
+        a0 = _dmul(*(double *) &a0, 18014398509481984.0);
         h = __HI(a0);
         k = ((h & DOUBLE_EXPONENT_MASK) >> 20) - 54;
         if (a1 < -50000) {
-            return func_0205ae98(1.0e-300, a0);
+            return _dmul(1.0e-300, a0);
         }
     }
     if (k == 0x7ff) {
-        return func_0205a790(a0, a0);
+        return _dadd(a0, a0);
     }
     k += a1;
     if (k > 0x7fe) {
-        return func_0205ae98(1.0e+300, copysign(1.0e+300, a0));
+        return _dmul(1.0e+300, copysign(1.0e+300, a0));
     }
     if (k > 0) {
         __HI(a0) = (h & 0x800fffff) | (k << 20);
@@ -203,13 +203,13 @@ double func_020623d8(double a0, s32 a1) {
     }
     if (k <= -54) {
         if (a1 > 50000) {
-            return func_0205ae98(1.0e+300, copysign(1.0e+300, a0));
+            return _dmul(1.0e+300, copysign(1.0e+300, a0));
         }
-        return func_0205ae98(1.0e-300, copysign(1.0e-300, a0));
+        return _dmul(1.0e-300, copysign(1.0e-300, a0));
     }
     k += 54;
     __HI(a0) = (h & 0x800fffff) | (k << 20);
-    return func_0205ae98(5.55111512312578270212e-17, a0);
+    return _dmul(5.55111512312578270212e-17, a0);
 }
 
 double func_02062318(double a0, s32 *a1) {
@@ -225,7 +225,7 @@ double func_02062318(double a0, s32 *a1) {
         return a0;
     }
     if (v < 0x00100000) {
-        a0 = func_0205ae98(a0, 18014398509481984.0);
+        a0 = _dmul(a0, 18014398509481984.0);
         h = __HI(a0);
         v = h & 0x7fffffff;
         *a1 = -54;

@@ -1,5 +1,5 @@
 OSi_IrqThreadQueue kind:data(any) addr:0x027c0000
-data_027c0004 kind:data(any) addr:0x027c0004
+OS_IRQTable kind:data(any) addr:0x027c0004
 data_027c005c kind:data(any) addr:0x027c005c
 data_027c00dc kind:data(any) addr:0x027c00dc
 data_027c01e0 kind:data(any) addr:0x027c01e0

@@ -8,10 +8,10 @@ void func_020638e8(s32 a0) {
     SwiCall24(a0);
 }
 
-struct Unk0214dfb8 *func_020638dc(void) {
+struct Unk0214dfb8 *GetFloatTrapTable(void) {
     return &data_0214dfb8;
 }
 
-s32 *func_020638d0(void) {
+s32 *GetFloatStatus(void) {
     return &data_0214dfb4;
 }

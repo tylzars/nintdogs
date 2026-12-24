@@ -6,7 +6,7 @@ u32 OS_DisableInterrupts(void);
 u32 OS_RestoreInterrupts(u32 a);
 BOOL MicStopAutoSampling(void);
 extern MICWork micWork;
-void func_02001c2c(void);
+void MicWaitBusy(void);
 
 u32 MIC_StopAutoSamplingAsync(void (*callback)(u32, u32), u32 arg) {
     OSIntrMode c;
@@ -32,7 +32,7 @@ u32 MIC_StopAutoSampling(void) {
     a = MIC_StopAutoSamplingAsync(MicGetResultCallback, 0);
     micWork.mCommonResult = a;
     if (a == 0) {
-        func_02001c2c();
+        MicWaitBusy();
     }
     return micWork.mCommonResult;
 }

@@ -106,11 +106,11 @@ void func_ov001_0215a660(void) {
     v2 = (*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00->mUnk_1de4;
     v2->mUnk_02 = 0;
     v3 = 0xc0;
-    func_0206cbf8(v3, v2->mUnk_04, v2->mUnk_00 << 3);
+    MIi_CpuClear32(v3, v2->mUnk_04, v2->mUnk_00 << 3);
     v4 = (*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00->mUnk_1de8;
     v4->mUnk_02 = 0;
     v5 = 0xc0;
-    func_0206cbf8(v5, v4->mUnk_04, v4->mUnk_00 << 3);
+    MIi_CpuClear32(v5, v4->mUnk_04, v4->mUnk_00 << 3);
     v6 = data_ov001_0215c540;
     func_020fbf44(v6->mUnk_c164, v6->mUnk_c160, (*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00->mUnk_1de8,
                   v6->mUnk_c034, 0);
@@ -214,10 +214,10 @@ void func_ov001_0215a170(s32 a0) {
     v3 = func_02006cb4(v1, 0x80);
     v2->mUnk_02 = 0;
     b0.mUnk_04 = 0xc0;
-    func_0206cbf8(b0.mUnk_04, v2->mUnk_04, v2->mUnk_00 << 3);
+    MIi_CpuClear32(b0.mUnk_04, v2->mUnk_04, v2->mUnk_00 << 3);
     v3->mUnk_02 = 0;
     b0.mUnk_08 = 0xc0;
-    func_0206cbf8(b0.mUnk_08, v3->mUnk_04, v3->mUnk_00 << 3);
+    MIi_CpuClear32(b0.mUnk_08, v3->mUnk_04, v3->mUnk_00 << 3);
     func_020ed584(v2);
     func_020ed56c(v3);
     func_ov001_0215ae1c(v1, (s16) a0);

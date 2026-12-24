@@ -148,11 +148,11 @@ void func_ov000_0215a29c(void) {
     v1 = data_ov000_0215a624->mUnk_00;
     v1->mUnk_02 = 0;
     v2 = 0xc0;
-    func_0206cbf8(v2, v1->mUnk_04, v1->mUnk_00 << 3);
+    MIi_CpuClear32(v2, v1->mUnk_04, v1->mUnk_00 << 3);
     v3 = data_ov000_0215a624->mUnk_04;
     v3->mUnk_02 = 0;
     v4 = 0xc0;
-    func_0206cbf8(v4, v3->mUnk_04, v3->mUnk_00 << 3);
+    MIi_CpuClear32(v4, v3->mUnk_04, v3->mUnk_00 << 3);
     func_020edc68();
 }
 
@@ -196,11 +196,11 @@ s32 func_ov000_0215a0a0(s32 a0) {
         v2 = data_ov000_0215a624->mUnk_00;
         v2->mUnk_02 = 0;
         v3 = 0xc0;
-        func_0206cbf8(v3, v2->mUnk_04, v2->mUnk_00 << 3);
+        MIi_CpuClear32(v3, v2->mUnk_04, v2->mUnk_00 << 3);
         v4 = data_ov000_0215a624->mUnk_04;
         v4->mUnk_02 = 0;
         v5 = 0xc0;
-        func_0206cbf8(v5, v4->mUnk_04, v4->mUnk_00 << 3);
+        MIi_CpuClear32(v5, v4->mUnk_04, v4->mUnk_00 << 3);
         func_020edc68();
         func_020ca618(data_ov000_0215a620);
         if (data_02159eb4->mUnk_1d9c != 0) {

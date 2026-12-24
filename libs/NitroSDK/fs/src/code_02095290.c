@@ -154,7 +154,7 @@ void func_02095290(s16 *a0) {
         data_027c05e0[i] = (a0[i] >> 8) << 12;
     }
     b0 = 0;
-    func_0206cbf8(b0, data_027c03e0, 0x80);
+    MIi_CpuClear32(b0, data_027c03e0, 0x80);
     for (i = 0; i < 32; i++) {
         v1 = data_027c07e0[i];
         if (i < v1) {
