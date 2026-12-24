@@ -4,6 +4,8 @@
 #include "code_020742bc.h"
 #include "matrix_4x3_basic_2.h"
 
+struct Unk02027f7c;
+struct Unk021249c8;
 struct Unk0200cf88;
 struct Unk02025bfc;
 struct Unk0202644c;

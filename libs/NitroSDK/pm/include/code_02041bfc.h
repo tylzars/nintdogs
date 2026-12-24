@@ -1,12 +1,13 @@
 #pragma once
 
 #include "types.h"
+#include "matrix_4x3_basic_2.h"
 #include "code_02085d14.h"
 #include "model_set_and_texture_getters.h"
 #include "screen_data_unpack.h"
 #include "sound_archive_open_and_lookup.h"
 
-struct Unk020421c4Z;
+struct Unk02041bfcB;
 struct Unk02072054;
 struct Unk0207d42cB;
 struct Unk0207e0d0;
@@ -25,6 +26,8 @@ struct Unk020ca4b8C;
 struct Unk020ca4f4;
 struct Unk020ca574;
 struct Unk021249c8;
+struct Unk02139a64;
+struct Unk0213aa1c;
 struct Unk02140fe8;
 struct Unk0214cf5cB;
 struct Unk0214da84;
@@ -38,9 +41,13 @@ struct Unkov006_02161328B;
 struct Unkov006_02161328C;
 struct Unkov006_02161328D;
 
-struct Unk020421c4Z {
-    /* 00 */ u8 pad_00[0x16];
-    /* 16 */ s8 mUnk_16;
+struct Unk02041bfcB {
+    /* 00 */ u8 pad_00[0x8c];
+    /* 8c */ MtxFx43 mUnk_8c[3];
+};
+
+struct Unk02139a64 {
+    /* 0 */ u16 mUnk_00[3];
 };
 
 struct Unk02072054 {
@@ -246,23 +253,23 @@ struct Unkov006_02161328D {
 
 s32 MTX_RotX43_(void *a0, s32 a1, s32 a2);
 s32 MTX_RotZ43_(void *a0, s32 a1, s32 a2);
-extern u8 data_02139a64[];
-extern u8 data_0213aa1c[];
+extern struct Unk02139a64 data_02139a64;
+extern struct Unk0213aa1c data_0213aa1c[];
 
-void *func_02041bfc(struct Unk0207d42cB **a0);
+struct Unk021249c8 *func_02041bfc(struct Unk0207d42cB **a0);
 struct Unk0214da84 **func_02041de0(void);
-s32 func_02041e98(s32 a0);
+void func_02041e98(s32 a0);
 void func_02041ffc(struct Unk0207d42cB **a0, struct Unk020ca4f4 *a1);
 void func_02042120(struct Unk0207d42cB **a0, struct Unk020ca4f4 *a1);
 void func_020421c4(s32 a0);
 s32 func_02042268(s32 a0);
 s32 func_020422c0(s32 a0);
 void func_020422d8(void);
-s32 func_02042324(void);
+void func_02042324(void);
 s32 func_02042618(void);
 void func_0204262c(void);
 void func_020426b8(s32 a0);
 void func_020426ec(void);
 void func_020427d4(s32 a0);
 void func_02042834(s32 a0);
-void func_02042864(s32 a0);
+s32 func_02042864(s32 a0);

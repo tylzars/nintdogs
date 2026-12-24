@@ -5,6 +5,7 @@
 #include "code_020073e4.h"
 #include "code_020080c8.h"
 #include "code_020742bc.h"
+#include "model_set_and_texture_getters.h"
 
 struct Unk020138fcB;
 struct Unk0200c0d8;
@@ -34,6 +35,7 @@ struct Unk0202d3cc;
 struct Unk0203535cB;
 struct Unk02041bfc;
 struct Unk0204386c;
+struct Unk020ca3a8;
 struct Unk0204386cB;
 struct Unk0204386cC;
 struct Unk0206ab00;
@@ -671,7 +673,8 @@ struct Unk02041bfc {
 
 struct Unk0204386c {
     /* 000 */ u16 mUnk_00;
-    /* 002 */ u8 pad_02[0xa];
+    /* 002 */ u8 mUnk_02;
+    /* 003 */ u8 pad_03[0x9];
     /* 00c */ s32 mUnk_0c;
     /* 010 */ u8 pad_10[0x84c];
 };
@@ -922,8 +925,8 @@ struct Unk020d9938C {
     /* 0 */ u16 mUnk_00;
     /* 2 */ u16 mUnk_02;
     /* 4 */ void *mUnk_04;
-    /* 8 */ void *mUnk_08;
-    /* c */ void *mUnk_0c;
+    /* 8 */ u8 (*mUnk_08)[0x13c];
+    /* c */ u8 (*mUnk_0c)[0x40];
     /* 10 */ s16 mUnk_10;
     /* 12 */ u8 pad_12[0x2];
 };
@@ -1050,12 +1053,12 @@ struct Unk0214da84 {
     /* 000e */ s8 mUnk_0e;
     /* 000f */ s8 mUnk_0f;
     /* 0010 */ s8 mUnk_10;
-    /* 0011 */ u8 mUnk_11;
-    /* 0012 */ u8 mUnk_12;
+    /* 0011 */ s8 mUnk_11;
+    /* 0012 */ s8 mUnk_12;
     /* 0013 */ s8 mUnk_13;
     /* 0014 */ s8 mUnk_14;
     /* 0015 */ s8 mUnk_15;
-    /* 0016 */ u8 mUnk_16[3];
+    /* 0016 */ s8 mUnk_16[3];
     /* 0019 */ s8 mUnk_19[3];
     /* 001c */ s8 mUnk_1c[4];
     /* 0020 */ s16 mUnk_20;
@@ -1106,11 +1109,11 @@ struct Unk0214da84 {
     /* 73f4 */ struct Unk020208f4G *mUnk_73f4;
     /* 73f8 */ struct Unk020208f4H *mUnk_73f8;
     /* 73fc */ u8 pad_73fc[0x8];
-    /* 7404 */ s32 mUnk_7404;
-    /* 7408 */ s32 mUnk_7408;
+    /* 7404 */ NNSG3dResFileHeader *mUnk_7404;
+    /* 7408 */ struct Unk020ca3a8 *mUnk_7408;
     /* 740c */ struct Unk021249c8 *mUnk_740c[3];
-    /* 7418 */ s32 mUnk_7418;
-    /* 741c */ s32 mUnk_741c;
+    /* 7418 */ NNSG3dResFileHeader *mUnk_7418;
+    /* 741c */ struct Unk020ca3a8 *mUnk_741c;
     /* 7420 */ struct Unk0203e1d4 *mUnk_7420;
 };
 

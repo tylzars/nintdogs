@@ -39,8 +39,8 @@ struct Unk020e85f4C {
 
 struct Unk02159eb0B {
     /* 0000 */ u8 mUnk_00[0x85c];
-    /* 085c */ u8 mUnk_85c[0x18b0];
-    /* 210c */ u8 mUnk_210c[0x500];
+    /* 085c */ u8 mUnk_85c[20][0x13c];
+    /* 210c */ u8 mUnk_210c[20][0x40];
     /* 260c */ struct Unk020e85f4B mUnk_260c;
 };
 

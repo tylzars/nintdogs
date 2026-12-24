@@ -370,7 +370,7 @@ void func_020d2394(struct Unk020d2394Z *a0, s32 *a1, s32 a2) {
         v9++;
         *(u16 *) ((u8 *) v10 + 0x50) = *(s16 *) ((u8 *) v10 + 0x3c);
     } while (v9 < 0xa);
-    a0->mUnk_64 = func_020419ec((struct Unk020419ec *) a0);
+    a0->mUnk_64 = func_020419ec(a0);
     a0->mUnk_66 = func_0208a7b8(a0->mUnk_00[0], 0);
     a0->mUnk_68 = 1;
     a0->mUnk_6a = 0;
