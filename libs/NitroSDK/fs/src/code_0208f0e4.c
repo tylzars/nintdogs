@@ -22,6 +22,8 @@
 #include "fixed_vector_operations.h"
 #include "data_02129424.h"
 
+u16 data_02154460;
+
 void func_0208fd18(s32 a0, s32 a1) {
     const struct Unk0208bad4D *v1;
 

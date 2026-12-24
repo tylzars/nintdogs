@@ -7,7 +7,7 @@ void RtcCommonCallback(u32 tag, u32 data, BOOL err);
 BOOL PXI_IsCallbackReady(s32 fifotag, s32 proc);
 void func_0206d090(void);
 extern u16 gRtcInitialized;
-extern RTCWork rtcWork;
+RTCWork rtcWork;
 u32 OS_RestoreInterrupts(u32 a);
 u32 OS_DisableInterrupts(void);
 

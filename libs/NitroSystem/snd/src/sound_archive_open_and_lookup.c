@@ -1,6 +1,6 @@
 #include "sound_archive_open_and_lookup.h"
 
-extern NNSSndArc *sCurrent;
+NNSSndArc *sCurrent;
 u32 SeekFile(FSFile *file, s32 offset, s32 mode);
 s32 func_02087e70(FSFile *a0, void *a1, s32 a2);
 

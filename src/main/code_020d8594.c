@@ -30,6 +30,8 @@ struct Unk02159e78B *data_02159e78;
 
 s32 data_02144414 = 0x199;
 
+struct Unk02159e7cB *data_02159e7c;
+
 static inline const struct Unk02130fb0 *func_020d8594_inline(s32 i) {
     return &data_02130fb0[i];
 }

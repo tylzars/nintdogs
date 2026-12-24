@@ -2,7 +2,7 @@
 #include "code_020653c8.h"
 
 extern CARDiCommon gAccessState;
-extern RomStat gCardRomStat;
+RomStat gCardRomStat;
 void MIi_CardDmaCopy32(u32 dmaNo, const void *src, void *dest, u32 size);
 void CARDi_SetRomOp(u32 cmd1, u32 cmd2);
 

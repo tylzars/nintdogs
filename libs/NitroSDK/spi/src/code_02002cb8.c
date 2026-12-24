@@ -6,16 +6,23 @@
 #include "code_02002a28.h"
 #include "code_02063de0.h"
 #include "fifo_callback_and_command_translation.h"
+#include "code_020021f8.h"
 
 void PMi_CommonCallback(u32 tag, u32 data, u32 err);
-extern PMData16 PMi_RegisterBuffer[4];
+PMData16 PMi_RegisterBuffer[4];
 void func_0206d090(void);
-extern u16 gPowerInitialized;
-extern u32 PMi_LCDCount;
+u16 gPowerInitialized;
+volatile s32 PMi_SyncFlag;
 BOOL PXI_IsCallbackReady(s32 fifotag, s32 proc);
 void InitMutex(OSMutex *mutex);
-extern PMiWork PMi_Work;
-extern OSMutex gPowerMutex;
+PMiWork PMi_Work;
+OSMutex gPowerMutex;
+
+u32 PMi_LCDCount;
+PMSleepCallbackInfo *data_0214cd10;
+
+PMSleepCallbackInfo *data_0214cd08;
+volatile s32 PMi_SleepEndFlag;
 
 void InitPower(void) {
     s32 i;

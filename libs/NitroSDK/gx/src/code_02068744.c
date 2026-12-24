@@ -8,7 +8,10 @@ void MIi_CpuClear32(u32 a0, void *a1, u32 a2);
 
 u16 gDispOn = 1;
 u32 GXi_DmaId = 3;
+u16 gVramLockId;
+
 u16 gSavedDispMode;
+VramBankMasks gVramBankMasks;
 
 void GX_InitGXState(void) {
     gVramBankMasks.mLcdc = 0;

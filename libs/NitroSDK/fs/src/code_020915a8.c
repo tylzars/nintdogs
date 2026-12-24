@@ -92,6 +92,8 @@ const struct Unk0212baec data_0212bc8c[32] = {
     {{0xff, 0xff, 0xff, 0xff}}, {{0x6c, 0x6d, 0x6e, 0x6f}}, {{0xff, 0xff, 0xff, 0xff}}, {{0x60, 0x61, 0x62, 0x63}}};
 struct Unk02154578 data_02154578;
 
+struct Unk02091f0cZ data_021545bc;
+
 void func_02091f0c(void) {
     struct Unk02091f0cZ *v1;
     s32 *v2;

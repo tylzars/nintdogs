@@ -47,6 +47,8 @@ char *data_02143b9c[14] = {"stat.bmg",    "etc.bmg",     "main.bmg",    "item.bm
                            "dogshow.bmg", "agility.bmg", "walking.bmg", "shop.bmg",  "net.bmg",
                            "video.bmg",   "option.bmg",  "test.bmg",    "npcdog.bmg"};
 
+struct Unk02159e30B *data_02159e30;
+
 s32 func_020cc404(struct Unk020cbf5c *a0, u16 a1) {
     struct Unk020cc510 *v2;
     s32 v1;

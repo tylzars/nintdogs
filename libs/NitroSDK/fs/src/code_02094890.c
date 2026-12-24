@@ -22,6 +22,12 @@ u32 data_0213d198[2] = {6, 5};
 s32 data_021545dc;
 s32 data_02154610;
 
+struct Unk021545d8 *data_021545d8;
+NNSFndHeapHandle data_021545e0;
+struct Unk02154664B *data_02154664[3];
+struct Unk02154664B *data_0215467c[3];
+struct Unk02154688 data_02154688;
+
 static inline void func_02094bb8_inline(struct Unk02094bb8 *a0) {
     s32 v1;
     s32 v2;

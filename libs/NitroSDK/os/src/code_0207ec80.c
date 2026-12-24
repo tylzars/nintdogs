@@ -1,7 +1,7 @@
 #include "code_0207ec80.h"
 
 OSIrqMask OS_DisableIrqMask(OSIrqMask intr);
-extern OSIrqCallbackInfo OSi_IrqCallbackInfo[8];
+OSIrqCallbackInfo OSi_IrqCallbackInfo[8];
 extern u32 OSi_IrqThreadQueue;
 extern u16 OSi_IrqCallbackInfoIndex[8];
 

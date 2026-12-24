@@ -14,6 +14,9 @@
 #include "code_0208f0e4.h"
 #include "code_0209649c.h"
 
+struct NNSSndSeqPlayer *data_02154464;
+struct NNSSndSeqPlayer *data_02154468[1];
+
 static inline s16 func_02090460_inline(void) {
     struct Unk0215449c *v1;
     s16 v2;

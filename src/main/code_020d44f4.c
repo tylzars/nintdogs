@@ -38,6 +38,8 @@ char *data_02143cf0[5] = {
     data_02143d04, data_02143d4c, data_02143d1c, data_02143d34, data_02143d68,
 };
 
+struct Unk0209d90cW *data_02159e64;
+
 void func_020d4cd8(struct Unk0209d90cW *a0) {
     if ((a0->mUnk_78 & 1) != 0) {
         *(volatile s32 *) 0x4000000 = *(volatile s32 *) 0x4000000 & ~0xe000;

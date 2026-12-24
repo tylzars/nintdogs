@@ -8,7 +8,7 @@ void TPi_TpCallback(u32 tag, u32 data, BOOL err);
 void func_0206d090(void);
 BOOL PXI_IsCallbackReady(s32 fifotag, s32 proc);
 extern u16 gTouchPanelInitialized;
-extern TouchPanelState gTouchPanelState;
+TouchPanelState gTouchPanelState;
 
 u16 gTouchPanelInitialized;
 

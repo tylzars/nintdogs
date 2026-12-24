@@ -490,3 +490,5 @@ struct Unk021249c8 *func_020dcbf0(void *a0, s32 a1) {
     func_020066f0(9, func_020dfaf8);
     return (struct Unk021249c8 *) v1;
 }
+
+s32 data_02159e98;

@@ -32,6 +32,11 @@
 
 enum func_02089348_enum { func_02089348_enum_0 };
 
+struct Unk020992dcX *data_021542fc;
+struct Unk02154300 data_02154300;
+struct Unk0215433c data_0215433c;
+struct Unk02154350 data_02154350;
+
 static inline void func_02089348_inline(s32 a0) {
     enum func_02089348_enum v1;
     void *v2;

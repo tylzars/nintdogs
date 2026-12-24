@@ -11,6 +11,8 @@ u32 data_02153e70;
 OSThread data_02153f60;
 u32 data_02153ff4[200 / 4];
 
+u32 OSi_Initialized;
+
 void func_0207f83c(void) {
     s32 i;
     u8 *v1;

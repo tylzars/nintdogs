@@ -3,6 +3,8 @@
 #include "code_020bd3bc.h"
 #include "code_020c0278.h"
 
+struct Unk02155660 *data_02155660;
+
 void func_020bf57c(s32 *a0, struct Unk020bf57c *a1) {
     struct Unk02155660 *v1;
     s32 v2;

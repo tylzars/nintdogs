@@ -37,6 +37,9 @@
 #include "main/code_0210f100.h"
 #include "code_02074848.h"
 
+s16 data_0215a060;
+struct Unk0215a064 data_0215a064;
+
 void func_0210f0ac(struct Unk0210f0ac *a0) {
     s32 v1;
 

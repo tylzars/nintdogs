@@ -3,7 +3,7 @@
 #include "code_0207ed20.h"
 #include "dma_and_halfword_copy_and_fill.h"
 
-extern MIiGXDmaParams MIi_GXDmaParams;
+MIiGXDmaParams MIi_GXDmaParams;
 
 void MI_SendGXCommandAsyncFast(u32 dmaNo, void *src, u32 commandLength, void (*callback)(u32), u32 arg) {
     if (commandLength == 0) {

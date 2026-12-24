@@ -23,6 +23,27 @@ u32 data_0215464c;
 s32 data_02154650;
 s32 data_02154654;
 
+s8 data_021545e4;
+u8 data_021545e8;
+s8 data_021545ec;
+s16 data_021545f0;
+s16 data_021545f4;
+s16 data_021545fc;
+s16 data_02154600;
+s16 *data_02154604;
+struct Unk02097a2c *data_02154608;
+struct NNSSndSeqPlayer *data_0215460c;
+s16 *data_0215461c;
+s32 data_02154620;
+s32 data_02154624;
+s32 data_02154634;
+s32 data_02154638;
+s32 data_02154658;
+s16 *data_0215465c;
+s32 data_02154660;
+struct Unk02094bb8 data_021546a4[3];
+struct Unk02094bb8 data_0215483c[3];
+
 static inline void func_020959b8_inline2(void) {
     data_02154604 = data_0215465c;
     data_021545e8 = 2;

@@ -2,6 +2,8 @@
 #include "console_type_detection.h"
 #include "code_0207ed20.h"
 
+s32 data_021540c0;
+
 void *func_020803e0(s32 a0) {
     switch (a0) {
         case 0:

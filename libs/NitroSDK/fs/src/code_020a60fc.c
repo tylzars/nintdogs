@@ -15,6 +15,8 @@
 #include "main/code_0210e4ac.h"
 #include "tick_counter_and_alarm_init.h"
 
+struct Unk021555f8B *data_021555f8;
+
 s32 func_020a6d60(s32 a0) {
     switch (a0) {
         case 0x45:

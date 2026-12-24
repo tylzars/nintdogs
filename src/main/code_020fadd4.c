@@ -49,6 +49,8 @@ struct Unk02144f7cB *data_02144f7c[14] = {
     &data_02144f5c, &data_02144fb4, &data_02145068, &data_02145014, &data_02147998, &data_021450cc, &data_02146370,
     &data_02147938, &data_02146390, &data_021470dc, &data_02147294, &data_02147300, &data_02147390, &data_02147580};
 
+struct Unk0215a008 *data_0215a008;
+
 void func_020fb770(struct Unk020fb66c *a0) {
     struct Unk020fb770 *v1;
     s32 v2;

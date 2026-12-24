@@ -44,6 +44,8 @@ struct Unk02145f98B data_02144840 = {0,
                                      (s32(*)()) func_020ed204,
                                      (s32(*)()) func_020ed1e8};
 
+struct Unk0215a028 *data_02159eb4;
+
 s32 func_020ed7b8(void) {
     struct Unk0215a028 *v1;
     s32 v2;

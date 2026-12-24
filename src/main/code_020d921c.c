@@ -6,6 +6,8 @@
 #include "main/code_020d8594.h"
 #include "main/code_020e11cc.h"
 
+struct Unk02159e80B *data_02159e80;
+
 void func_020d9cb4(void) {
     s16 v2;
 

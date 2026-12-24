@@ -9,6 +9,8 @@ struct Unk0209582c {
     s32 mUnk_00;
 };
 
+s32 data_02154670[3];
+
 static inline s32 func_02095290_inline(s32 a0, s32 a1) {
     return (s32) (((s64) a0 * a1 + 0x800) >> 12);
 }

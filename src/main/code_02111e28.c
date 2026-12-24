@@ -35,6 +35,8 @@ const struct Unk027c0bbc data_021316fc[2][4][3] = {
 };
 u8 *data_0214a084[1] = {(u8 *) "Effect/all.spa"};
 
+struct Unk02111fc4 *data_0215a070;
+
 void func_0211296c(void) {
     struct Unk0214d750B *v1;
     u32 v3;

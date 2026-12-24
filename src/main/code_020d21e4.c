@@ -96,6 +96,9 @@ char *data_02143c64[2] = {data_02143c94, data_02143cac};
 char *data_02143c6c[2] = {data_02143c5c, data_02143c60};
 char *data_02143c74[2] = {data_02143c88, data_02143c7c};
 
+struct Unk02085e88 *data_02159e5c;
+s32 data_02159e60;
+
 void func_020d2d20(void) {
     struct Unk0209d90cW *v1;
     void (*v2)(struct Unk0209d90cW *);

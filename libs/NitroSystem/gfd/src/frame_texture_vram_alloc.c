@@ -12,6 +12,8 @@ NNSGfdFrmTexRegionState *texNrmSearchArray_[5] = {&vramRegions_[4], &vramRegions
 NNSGfdFrmTexRegionState *tex4x4SearchArray_[2] = {&vramRegions_[FRM_TEX_REGION_4X4_FIRST],
                                                   &vramRegions_[FRM_TEX_REGION_4X4_SECOND]};
 
+u16 frmExVramMan_;
+
 void NNS_GfdResetFrmTexVramState(void) {
     u32 numBanks;
     s32 regionIndex;

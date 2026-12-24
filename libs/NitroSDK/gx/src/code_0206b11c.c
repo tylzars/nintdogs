@@ -10,10 +10,10 @@ void MIi_CpuCopy32(const void *srcp, void *destp, u32 size);
 void MI_WaitDma(u32 dmaNo);
 void GX_SetBankForBGExtPltt(s32 bgExtPltt);
 u32 func_02069024(void);
-extern u32 sOBJExtPltt;
-extern u32 gObjExtPaletteLoadBase;
-
 u32 sBGExtPltt;
+u32 gObjExtPaletteLoadBase;
+
+u32 sOBJExtPltt;
 u32 gBgExtPaletteLoadBaseOffset;
 u32 gBgExtPaletteLoadBase;
 

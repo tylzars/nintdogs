@@ -44,6 +44,8 @@ struct Unk0215a080 **func_0211da1c(void) {
     return &data_0215a080;
 }
 
+struct Unk0215a080 *data_0215a080;
+
 static inline u16 func_0211d8f4_inline(u16 a0) {
     struct Unk0215a080 *v1;
     s32 v2;

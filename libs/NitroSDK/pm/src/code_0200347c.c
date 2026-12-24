@@ -30,6 +30,10 @@
 
 struct Unk0207d42cB **data_0214cd94;
 
+struct Unk02004270Z *data_0214cd98;
+struct Unk02005988 data_0214cd9c;
+struct Unk02005988 data_0214ce78;
+
 s32 func_02003fa4(void) {
     s32 v1;
     s32 v2;

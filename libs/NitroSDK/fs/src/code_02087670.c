@@ -2,6 +2,9 @@
 #include "code_02065194.h"
 #include "sound_archive_open_and_lookup.h"
 
+FSArchive *arc_list;
+FileCommandData gCurrentDirectory;
+
 void func_02087670(FSArchive *a0) {
     u32 v1;
     FSArchive *v2;

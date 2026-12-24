@@ -55,6 +55,7 @@ struct Unk020b89fcU data_02134f84 = {
     (s32(*)(s32)) func_02006fc0, (s32(*)(s32)) func_02006f44, (s32(*)()) func_02006f88,
     (s32(*)(s32)) func_02006e3c, (s32(*)(s32)) func_02006dfc, (s32(*)(s32)) func_02006db4,
     (s32(*)(s32)) func_02006ed8, (s32(*)(s32)) func_02006e70, (s32(*)(s32)) func_02006d24};
+struct Unk0214d628B *data_0214d628;
 
 s32 func_02007344(struct Unk02007344 *a0, s32 a1, s32 a2) {
     s32 v7;

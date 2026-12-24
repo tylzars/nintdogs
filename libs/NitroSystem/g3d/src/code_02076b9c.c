@@ -18,6 +18,8 @@
 #include "main/code_020042d8.h"
 #include "code_02074848.h"
 
+NNSG3dRS *NNS_G3dRS;
+
 const u32 data_02129104[8] = {0, 0x7fff, 0x7fff0000, 0x7fff7fff, 0x8000, 0xffff, 0x7fff8000, 0x7fffffff};
 void (*data_0213cb68[3])(NNSG3dJntAnmResult *) = {
     (void (*)(NNSG3dJntAnmResult *)) NNSi_G3dSendJointSRTBasic,

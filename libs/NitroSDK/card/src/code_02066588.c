@@ -1,10 +1,10 @@
 #include "code_02066588.h"
 #include "fifo_callback_and_command_translation.h"
 
-extern CARDPulledOutCallback gRemovalCallback;
+CARDPulledOutCallback gRemovalCallback;
 void func_0206d090(void);
 void func_02080ca4(void);
-extern u32 gRemovalSeen;
+u32 gRemovalSeen;
 void CARD_TerminateForPulledOut(void);
 
 // Installs CARDi_PulledOutCallback on tag 14 and clears the user callback.

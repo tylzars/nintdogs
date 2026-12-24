@@ -9,7 +9,7 @@ extern SNDCommand *sFreeList;
 extern u32 sSndInitialized;
 void SND_CommandInit(void);
 void InitMutex(OSMutex *mutex);
-extern OSMutex sSndMutex;
+OSMutex sSndMutex;
 void SND_AlarmInit(void);
 
 u32 sSndInitialized;

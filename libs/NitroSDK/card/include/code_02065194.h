@@ -36,7 +36,8 @@ struct Unk0214ec20 {
     /* d0 */ OSThread *mUnk_d0;
     /* d4 */ u16 mUnk_d4;
     /* d6 */ u8 pad_d6[0xa];
-    /* e0 */ u8 mUnk_e0[1];
+    /* e0 */ u8 mUnk_e0[0x100];
+    /* 1e0 */ u8 mUnk_1e0[0x400];
 };
 
 struct Unk02066104 {

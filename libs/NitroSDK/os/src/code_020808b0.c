@@ -2,6 +2,9 @@
 #include "console_type_detection.h"
 
 Unk021540d0 OSi_ExContext;
+s32 data_021540c4;
+s32 OSi_UserExceptionHandlerArg;
+s32 data_021540cc;
 
 s32 InitException(void) {
     u32 v1;

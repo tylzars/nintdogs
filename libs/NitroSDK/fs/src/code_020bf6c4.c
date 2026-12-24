@@ -94,6 +94,12 @@ char *data_02140a90[41] = {
     "WM_APIID_KICK_MP_RESUME",
 };
 
+s32 gMultiBootParentActive;
+s32 data_0215567c;
+struct Unk02155680 data_02155680;
+struct Unk021556a0 data_021556a0;
+struct Unk021556e0 data_021556e0;
+
 s32 func_020c01fc(void (*a0)(), void *a1) {
     s32 v1;
 

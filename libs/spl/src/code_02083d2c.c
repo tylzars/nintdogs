@@ -7,6 +7,8 @@
 #include "code_02085a98.h"
 #include "main/code_02081e6c.h"
 
+u32 gSplRandomState;
+
 static inline u32 func_02083e9c_inline(void) {
     gSplRandomState = gSplRandomState * 0x5eedf715 + 0x1b0cb173;
     return gSplRandomState >> 0x17;

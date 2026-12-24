@@ -4,7 +4,7 @@
 
 u32 OS_RestoreInterrupts(u32 a);
 u32 OS_DisableInterrupts(void);
-extern u32 gBlockTransferSetupFlag;
+u32 gBlockTransferSetupFlag;
 
 s32 CancelRequestForAids(u16 targetBitmap) {
     u32 s;

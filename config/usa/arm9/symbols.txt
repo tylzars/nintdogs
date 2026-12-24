@@ -6910,10 +6910,6 @@ data_0213cd7c kind:data(any) addr:0x0213cd7c
 tex4x4SearchArray_ kind:data(any) addr:0x0213cd80
 texNrmSearchArray_ kind:data(any) addr:0x0213cd88
 vramRegions_ kind:data(any) addr:0x0213cd9c
-data_0213cdb4 kind:data(any) addr:0x0213cdb4
-data_0213cdcc kind:data(any) addr:0x0213cdcc
-data_0213cde4 kind:data(any) addr:0x0213cde4
-data_0213cdfc kind:data(any) addr:0x0213cdfc
 @191 kind:data(any) addr:0x0213ce14 local
 OSi_IrqCallbackInfoIndex kind:data(any) addr:0x0213ce24
 OSi_ConsoleTypeCache kind:data(any) addr:0x0213ce34
@@ -10487,7 +10483,6 @@ data_0214cbe0 kind:bss addr:0x0214cbe0
 data_0214cbe4 kind:bss addr:0x0214cbe4
 gTouchPanelInitialized kind:bss addr:0x0214cca0
 gTouchPanelState kind:bss addr:0x0214cca4
-data_0214ccbc kind:bss addr:0x0214ccbc
 micInitialized kind:bss addr:0x0214ccdc
 micWork kind:bss addr:0x0214cce0
 gPowerInitialized kind:bss addr:0x0214ccfc
@@ -10499,7 +10494,6 @@ data_0214cd10 kind:bss addr:0x0214cd10
 PMi_Work kind:bss addr:0x0214cd14
 gPowerMutex kind:bss addr:0x0214cd24
 PMi_RegisterBuffer kind:bss addr:0x0214cd38
-data_0214cd3c kind:bss addr:0x0214cd3c
 data_0214cd58 kind:bss addr:0x0214cd58
 data_0214cd5c kind:bss addr:0x0214cd5c
 data_0214cd74 kind:bss addr:0x0214cd74
@@ -10561,18 +10555,6 @@ gRemovalCallback kind:bss addr:0x0214f444
 gVramLockId kind:bss addr:0x0214f448
 gSavedDispMode kind:bss addr:0x0214f44c
 gVramBankMasks kind:bss addr:0x0214f450
-data_0214f452 kind:bss addr:0x0214f452
-data_0214f454 kind:bss addr:0x0214f454
-data_0214f456 kind:bss addr:0x0214f456
-data_0214f458 kind:bss addr:0x0214f458
-data_0214f45a kind:bss addr:0x0214f45a
-data_0214f45c kind:bss addr:0x0214f45c
-data_0214f45e kind:bss addr:0x0214f45e
-data_0214f460 kind:bss addr:0x0214f460
-data_0214f462 kind:bss addr:0x0214f462
-data_0214f464 kind:bss addr:0x0214f464
-data_0214f466 kind:bss addr:0x0214f466
-data_0214f468 kind:bss addr:0x0214f468
 data_0214f46c kind:bss addr:0x0214f46c
 gObjExtPaletteLoadBase kind:bss addr:0x0214f470
 sOBJExtPltt kind:bss addr:0x0214f474
@@ -10667,11 +10649,6 @@ gHeapListInitialized kind:bss addr:0x02153df0
 gHeapList kind:bss addr:0x02153df4
 data_02153e00 kind:bss addr:0x02153e00
 OSi_IrqCallbackInfo kind:bss addr:0x02153e04
-data_02153e08 kind:bss addr:0x02153e08
-data_02153e0c kind:bss addr:0x02153e0c
-data_02153e34 kind:bss addr:0x02153e34
-data_02153e38 kind:bss addr:0x02153e38
-data_02153e3c kind:bss addr:0x02153e3c
 gLockInitialized kind:bss addr:0x02153e64
 data_02153e68 kind:bss addr:0x02153e68
 gCurrentThreadRef kind:bss addr:0x02153e6c

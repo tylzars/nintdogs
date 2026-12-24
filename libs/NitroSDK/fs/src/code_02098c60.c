@@ -37,6 +37,7 @@ u8 *data_02154efc;
 s32 data_02154f00;
 
 u32 data_0213d1ac = 0x9c40;
+s32 data_02154f04;
 
 void func_020998f8(void) {
     s32 b0;

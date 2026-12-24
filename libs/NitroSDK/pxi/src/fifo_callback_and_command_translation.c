@@ -10,6 +10,8 @@ void PXIi_HandlerRecvFifoNotEmpty(void);
 
 u16 FifoCtrlInit;
 
+PXIFifoCallback FifoRecvCallbackTable[32];
+
 void PXI_InitFifo(void) {
     u32 s;
     s32 i;

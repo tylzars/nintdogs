@@ -47,6 +47,8 @@
 u8 data_021445e0[4] = "";
 #pragma explicit_zero_data reset
 
+struct Unk02159eb0B *data_02159eb0;
+
 s32 func_020e8aac(struct Unk020e8aac *a0) {
     struct Unk02159eb0B *v1;
     enum { func_020e8aac_enum } v3;

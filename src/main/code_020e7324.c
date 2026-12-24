@@ -37,6 +37,8 @@ const s16 data_021315fc[6] = {1, 4, 0x10, 0x20, 8, 0};
 const s16 data_02131608[6] = {1, 2, 4, 0x10, 0x20, 0};
 const s16 data_02131614[8] = {1, 2, 4, 0x10, 0x20, 0x40, 8, 0};
 
+struct Unk02159eacB *data_02159eac;
+
 void func_020e7d7c(void) {
     struct Unk02159eacB *v1;
     s32 v2;

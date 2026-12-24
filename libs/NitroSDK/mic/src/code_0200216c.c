@@ -7,7 +7,7 @@
 
 void func_0206d090(void);
 extern u16 micInitialized;
-extern MICWork micWork;
+MICWork micWork;
 
 u16 micInitialized;
 

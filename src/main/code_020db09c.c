@@ -32,6 +32,8 @@
 
 struct Unk02159e74B *data_02159e74;
 
+struct Unk02159e88B *data_02159e88;
+
 s32 func_020dbab8(void) {
     s32 v1;
 

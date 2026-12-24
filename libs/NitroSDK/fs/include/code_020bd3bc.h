@@ -127,7 +127,7 @@ struct Unk021556e0 {
     /* 4b */ u8 mUnk_4b;
     /* 4c */ u8 pad_4c[0x2];
     /* 4e */ u16 mUnk_4e;
-    /* 50 */ u8 mUnk_50[0x4];
+    /* 50 */ u8 mUnk_50[0x70];
 };
 
 struct Unkov007_0215a7d8Y {

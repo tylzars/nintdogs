@@ -13,6 +13,10 @@
 CardCommandArg data_0214ea80;
 u8 data_0214eac0[352];
 
+struct Unk0214ec20 gAccessState;
+s32 data_0214ea60;
+s32 data_0214f200;
+
 void func_020652b4(void) {
     struct Unk0214ec20 *const v1 = &gAccessState;
     s32 v5;

@@ -28,6 +28,8 @@
 #include "main/code_021049f0.h"
 #include "registers.h"
 
+s16 data_02159e90;
+
 void func_020dece0(struct Unk0203b934_108 *a0, s32 a1, s32 a2) {
     a0->mUnk_28 = a1;
     a0->mUnk_80 = a0->mUnk_26;

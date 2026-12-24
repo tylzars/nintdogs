@@ -4,6 +4,8 @@
 #include "code_0206ae88.h"
 #include "dma_and_halfword_copy_and_fill.h"
 
+s32 data_0214f46c;
+
 void func_0206af6c(void) {
     s32 v1;
 

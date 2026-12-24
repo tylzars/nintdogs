@@ -9,12 +9,15 @@
 #include "console_type_detection.h"
 #include "fifo_callback_and_command_translation.h"
 #include "registers.h"
+#include "code_02000b48.h"
 
 u32 data_0214cbc4;
 
 s32 (*data_0214cbcc)(s32);
 u32 data_0214cbc8;
 CartridgeHeaderBuffer data_0214cbe0 __attribute__((aligned(32)));
+
+u16 CTRDGi_Work[2];
 
 void InitCartridge(void) {
     if (data_0214cbc8 != 0) {

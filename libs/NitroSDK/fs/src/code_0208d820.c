@@ -21,6 +21,8 @@
 #include "code_0208f0e4.h"
 #include "code_0208fda4.h"
 
+struct Unk02154330 data_02154330;
+
 static inline s32 func_0208df28_inline(s32 a0, s32 a1) {
     struct Unk02154350 *v1;
     s32 v3;

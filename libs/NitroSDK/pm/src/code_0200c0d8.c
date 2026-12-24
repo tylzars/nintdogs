@@ -19,6 +19,11 @@
 #include "code_0208d820.h"
 #include "main/code_020ca3a8.h"
 #include "code_02074848.h"
+#include "code_0201ca60.h"
+
+struct Unk0214da7c *data_0214da7c;
+struct Unk020dc250 *data_0214da80;
+struct Unk0214da84 *data_0214da84;
 
 void func_0200c958(struct Unk0200cf88 *a0) {
     s32 v1;

@@ -1,5 +1,6 @@
 #include "wireless_library_init_and_messaging.h"
 #include "console_type_detection.h"
+#include "code_02063fc0.h"
 
 void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);
 PortRecvCallback gWirelessPortEvent;
@@ -9,7 +10,10 @@ void DC_StoreRange(const void *startAddr, u32 nBytes);
 s32 WM_Finish(void);
 void DC_InvalidateRange(void *startAddr, u32 nBytes);
 void MIi_CpuClear16(u16 data, void *destp, s32 size);
-extern WMArm9Buf *wm9buf;
+WMArm9Buf *wm9buf;
+
+u16 wmInitialized;
+OSMessageQueue gWirelessRequestQueue;
 
 void ReceiveWirelessFifo(u32 tag, WirelessMessage *message, s32 error) {
     WirelessMessageCallback callback;

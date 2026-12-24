@@ -17,6 +17,9 @@ struct RTCDate data_02159e4c;
 s32 data_02143c0c = 1;
 void *data_02159e3c;
 
+u16 data_02159e34;
+struct Unk02159e38B *data_02159e38;
+
 static inline void func_020d135c_inline(struct Unk020d0cc8B *p) {
     s16 i;
 

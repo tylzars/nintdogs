@@ -38,6 +38,8 @@ struct Unk02159e68B *data_02159e68;
 
 s32 data_0214427c = 1;
 
+struct Unk02159e6c *data_02159e6c;
+
 void func_020d59e0(void) {
     void *b0;
     u8 b4[32];

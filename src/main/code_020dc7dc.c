@@ -22,6 +22,8 @@ struct Unk020ff4d4Y *func_020dcbd0(s32 a0) {
     return func_020cf4e4(a0);
 }
 
+struct Unk0203b934_108 *data_02159e94;
+
 void func_020dcb40(struct Unk0203b934_108 *a0) {
     struct Unk020dcb40 *v1;
     s32 v2;

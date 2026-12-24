@@ -24,6 +24,8 @@
 #include "main/code_020ea53c.h"
 #include "vram_transfer_queue.h"
 
+struct Unk02159e84 *data_02159e84;
+
 void func_020da54c(void) {
     NNS_GfdDoVramTransfer();
 }

@@ -1,7 +1,7 @@
 #include "common_heap_header_and_child_lists.h"
 
 void *NNS_FndGetNextListObject(NNSFndList *list, void *object);
-extern NNSFndList gHeapList;
+NNSFndList gHeapList;
 extern u32 gHeapListInitialized;
 void NNS_FndInitList(NNSFndList *list, u16 offset);
 void NNS_FndAppendListObject(NNSFndList *list, void *object);

@@ -6,6 +6,8 @@ extern ThreadSystem gThreadSystem;
 u32 OS_RestoreInterrupts(u32 a);
 u32 OS_DisableInterrupts(void);
 
+OSThread gIdleThread;
+
 s32 SetThreadPriority(OSThread *thread, u32 priority) {
     OSThread *entry = gThreadSystem.mList;
     OSThread *prev = 0;
