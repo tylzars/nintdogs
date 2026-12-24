@@ -589,13 +589,13 @@ void func_ov005_021616d0(s32 *a0) {
 
 void func_ov005_0216165c(struct Unk02081174 *a0) {
     struct Unkov005_02165fa0B *v1;
-    struct Unkov005_02161530C *v2;
+    Vec3 *v2;
 
     v1 = data_ov005_02165fa0;
     v2 = &v1->mUnk_74;
-    a0->mUnk_20.x = v1->mUnk_74.mUnk_00 + a0->mUnk_18->mHeader->mPositionOffset.x;
-    a0->mUnk_20.y = v2->mUnk_04 + a0->mUnk_18->mHeader->mPositionOffset.y;
-    a0->mUnk_20.z = v2->mUnk_08 + a0->mUnk_18->mHeader->mPositionOffset.z;
+    a0->mUnk_20.x = v1->mUnk_74.x + a0->mUnk_18->mHeader->mPositionOffset.x;
+    a0->mUnk_20.y = v2->y + a0->mUnk_18->mHeader->mPositionOffset.y;
+    a0->mUnk_20.z = v2->z + a0->mUnk_18->mHeader->mPositionOffset.z;
     a0->mUnk_54 = data_ov005_02165fa0->mUnk_08;
     a0->mUnk_5a = data_ov005_02165fa0->mUnk_80;
 }
@@ -606,7 +606,7 @@ void func_ov005_02161530(struct Unk02081174 *a0, s32 a1) {
     ParticleInstance *v3;
     struct Unkov005_02165fa0B *v4;
     ParticleInstance *v5;
-    struct Unkov005_02161530C *v6;
+    Vec3 *v6;
     struct Unkov005_02165fa0B *v7;
     struct Unk02111fc4 *v8;
     struct Unk0215a070 *v9;
@@ -628,10 +628,10 @@ void func_ov005_02161530(struct Unk02081174 *a0, s32 a1) {
     while (v1 > 0 && v2) {
         v4 = data_ov005_02165fa0;
         v5 = v2->mPrev;
-        v4->mUnk_74.mUnk_00 = v2->mEmitterPosition.x + v2->mOffset.x;
+        v4->mUnk_74.x = v2->mEmitterPosition.x + v2->mOffset.x;
         v6 = &v4->mUnk_74;
-        v6->mUnk_04 = v2->mEmitterPosition.y + v2->mOffset.y;
-        v6->mUnk_08 = v2->mEmitterPosition.z + v2->mOffset.z;
+        v6->y = v2->mEmitterPosition.y + v2->mOffset.y;
+        v6->z = v2->mEmitterPosition.z + v2->mOffset.z;
         v7 = data_ov005_02165fa0;
         v7->mUnk_80 = v7->mUnk_64[a1];
         v8 = data_0215a070;

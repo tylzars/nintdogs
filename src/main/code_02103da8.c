@@ -157,14 +157,14 @@ void func_02103fc8(void) {
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 1;
 }
 
-void func_02103f64(struct Unk02103848 *a0) {
+void func_02103f64(struct Unk020ed370 *a0) {
     NNS_GfdRegisterNewVramTransferTask(0x1f, 0, a0->mUnk_0c, 0xe0);
     NNS_GfdRegisterNewVramTransferTask(data_02145a40[2], 0, a0->mUnk_08, 0x4000);
-    NNS_GfdRegisterNewVramTransferTask(data_02145a50[2], 0, a0->mUnk_18, 0x800);
+    NNS_GfdRegisterNewVramTransferTask(data_02145a50[2], 0, a0->mUnk_10[2], 0x800);
     a0->mUnk_00 = 0;
 }
 
-void func_02103da8(struct Unk02103848 *a0) {
+void func_02103da8(struct Unk020ed370 *a0) {
     GXS_SetGraphicsMode(0);
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & 0x43) | 0x504;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x604;
@@ -174,9 +174,9 @@ void func_02103da8(struct Unk02103848 *a0) {
     func_020ed280(2, 0x10, 1);
     NNS_GfdRegisterNewVramTransferTask(0x1f, 0, a0->mUnk_0c, 0xe0);
     NNS_GfdRegisterNewVramTransferTask(data_02145a40[1], 0, a0->mUnk_08, 0x4000);
-    NNS_GfdRegisterNewVramTransferTask(data_02145a50[1], 0, a0->mUnk_14, 0x800);
+    NNS_GfdRegisterNewVramTransferTask(data_02145a50[1], 0, a0->mUnk_10[1], 0x800);
     NNS_GfdRegisterNewVramTransferTask(data_02145a40[2], 0, a0->mUnk_08, 0x4000);
-    NNS_GfdRegisterNewVramTransferTask(data_02145a50[2], 0, a0->mUnk_18, 0x800);
+    NNS_GfdRegisterNewVramTransferTask(data_02145a50[2], 0, a0->mUnk_10[2], 0x800);
     reg_G2S_DB_WIN0H = 0xff;
     reg_G2S_DB_WIN0V = 0xbf;
     reg_G2S_DB_WIN1H = 0xff;

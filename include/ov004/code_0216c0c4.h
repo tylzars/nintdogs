@@ -3,9 +3,9 @@
 #include "types.h"
 
 struct DogObject;
-struct Unk0202818cU;
 struct Unk0207d42cB;
 struct ItemObject;
+struct Unkov004_0216d678;
 struct Unkov004_0216c680;
 struct Unkov004_0216e3c4B;
 
@@ -22,7 +22,7 @@ struct DogObject *func_ov004_0216c5a8(s32 a0);
 s32 func_ov004_0216c5e0(void);
 s32 func_ov004_0216c5f4(s32 a0);
 s32 func_ov004_0216c608(void);
-struct Unk0202818cU *func_ov004_0216c650(s32 a0);
+struct Unkov004_0216d678 *func_ov004_0216c650(s32 a0);
 void func_ov004_0216c680(void);
 s32 func_ov004_0216c78c(void);
 s32 func_ov004_0216c7e8(s32 a0);

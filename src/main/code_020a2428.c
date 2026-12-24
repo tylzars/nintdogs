@@ -227,7 +227,7 @@ void func_020a322c(struct Unk020a2428 *a0) {
     func_020f9614(0);
     v30 = 0;
     v31 = a0->mUnk_ec;
-    data_02159eb4->mUnk_1dec[0].mUnk_44 = 3;
+    data_02159eb4->mUnk_1dec[0].mUnk_24.mUnk_20 = 3;
     v32 = 0;
     do {
         v33 = func_0209a238(v30);

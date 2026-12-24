@@ -662,7 +662,7 @@ void func_0209be50(struct Unk0209ba74 *a0) {
     func_02102c14(2, v45, v44);
     func_020f9a28();
     func_020f860c();
-    data_02159eb4->mUnk_1dec[0].mUnk_44 = 3;
+    data_02159eb4->mUnk_1dec[0].mUnk_24.mUnk_20 = 3;
 }
 
 void func_0209be4c(void) {}

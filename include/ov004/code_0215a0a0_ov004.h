@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "code_02002e40.h"
+#include "main/code_020cd9f0.h"
 
 struct Unk020fbf44B;
 struct Unkov004_0215a948Z;
@@ -191,7 +192,6 @@ void func_ov004_02161208(void);
 void func_ov004_02161380(void);
 void func_ov004_021615b0(void);
 
-struct Unkov004_02161a8cX;
 struct Unkov004_02161a8cY;
 struct Unkov004_02161a8cZ;
 
@@ -199,15 +199,9 @@ struct Unkov004_02161a8cZ {
     /* 0 */ char *mUnk_00[4][4];
 };
 
-struct Unkov004_02161a8cX {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u8 pad_02[0x2];
-    /* 4 */ s32 pad_04[1];
-};
-
 struct Unkov004_02161a8cY {
     /* 0 */ s8 mUnk_00[4];
-    /* 4 */ struct Unkov004_02161a8cX mUnk_04[8];
+    /* 4 */ struct Unk020ce154B mUnk_04[8];
 };
 
 void func_ov004_02161a8c(void *a0);

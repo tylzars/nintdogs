@@ -33,29 +33,29 @@ const u8 data_ov004_0216de34[16] = "joint04";
 const u8 data_ov004_0216de24[16] = "joint05";
 const u8 data_ov004_0216de94[16] = "joint07";
 
-void func_ov004_0216dd10(s32 a0, struct Unkov004_0216dd10 *a1) {
+void func_ov004_0216dd10(s32 a0, MtxFx43 *a1) {
     struct Unk02027418 *v1;
     s32 v2;
     s32 v3;
     u8 b0[52];
 
     v1 = data_027c0b64;
-    a1->mUnk_00 = v1->mUnk_b4;
-    a1->mUnk_04 = v1->mUnk_b8;
-    a1->mUnk_08 = v1->mUnk_bc;
-    a1->mUnk_0c = v1->mUnk_c0;
-    a1->mUnk_10 = v1->mUnk_c4;
-    a1->mUnk_14 = v1->mUnk_c8;
-    a1->mUnk_18 = v1->mUnk_cc;
-    a1->mUnk_1c = v1->mUnk_d0;
-    a1->mUnk_20 = v1->mUnk_d4;
+    a1->mRows[0].x = v1->mUnk_b4;
+    a1->mRows[0].y = v1->mUnk_b8;
+    a1->mRows[0].z = v1->mUnk_bc;
+    a1->mRows[1].x = v1->mUnk_c0;
+    a1->mRows[1].y = v1->mUnk_c4;
+    a1->mRows[1].z = v1->mUnk_c8;
+    a1->mRows[2].x = v1->mUnk_cc;
+    a1->mRows[2].y = v1->mUnk_d0;
+    a1->mRows[2].z = v1->mUnk_d4;
     MTX_Scale43_(b0, 0x666, 0x666, 0x666);
     func_01ff810c(b0, a1, a1);
     v2 = v1->mUnk_b0;
     v3 = v1->mUnk_ac;
-    a1->mUnk_24 = v1->mUnk_a8;
-    a1->mUnk_28 = v3;
-    a1->mUnk_2c = v2;
+    a1->mRows[3].x = v1->mUnk_a8;
+    a1->mRows[3].y = v3;
+    a1->mRows[3].z = v2;
 }
 
 static inline void func_ov004_0216da84_inline(Vec3 *a0, s32 a1, s32 a2, s32 a3) {

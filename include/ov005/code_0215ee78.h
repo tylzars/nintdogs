@@ -3,14 +3,7 @@
 #include "types.h"
 
 struct Unk02081174;
-struct Unkov005_02161530C;
 struct Unkov005_02165fa0B;
-
-struct Unkov005_02161530C {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-};
 
 struct Unkov005_02165fa0B {
     /* 00 */ s16 mUnk_00;
@@ -43,7 +36,7 @@ struct Unkov005_02165fa0B {
     /* 64 */ u16 mUnk_64[6];
     /* 70 */ u16 mUnk_70;
     /* 72 */ u8 pad_72[0x2];
-    /* 74 */ struct Unkov005_02161530C mUnk_74;
+    /* 74 */ Vec3 mUnk_74;
     /* 80 */ u16 mUnk_80;
 };
 

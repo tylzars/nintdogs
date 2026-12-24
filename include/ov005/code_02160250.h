@@ -3,24 +3,6 @@
 #include "types.h"
 
 struct Unk02081174;
-struct Unkov005_02160250Z;
-struct Unkov005_021603b8Z;
-struct Unkov005_021604fcZ;
-
-struct Unkov005_02160250Z {
-    /* 0 */ Vec3 mUnk_00;
-    /* c */ s32 pad_0c[1];
-};
-
-struct Unkov005_021603b8Z {
-    /* 0 */ Vec3 mUnk_00;
-    /* c */ s32 pad_0c[1];
-};
-
-struct Unkov005_021604fcZ {
-    /* 0 */ Vec3 mUnk_00;
-    /* c */ s32 pad_0c[1];
-};
 
 void func_ov005_02160250(struct Unk02081174 *a0);
 void func_ov005_021603b8(struct Unk02081174 *a0);

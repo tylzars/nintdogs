@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "matrix_4x3_basic_2.h"
 #include "main/code_020208f4.h"
 #include "code_02006fd8.h"
 
@@ -9,27 +10,9 @@ struct DogSoundEmitter;
 struct Unk020cf098;
 struct Unk020c7c48W;
 struct Unk020c9f94;
-struct Unkov011_0215a8ccZ;
-struct Unkov011_0215ac2c;
 struct Unkov011_0215ac2cB;
-struct Unkov011_0215ad94;
 struct Unkov011_0215b3c4B;
 struct Unk02159e2c;
-
-struct Unkov011_0215a8ccZ {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u8 pad_02[0x2];
-    /* 4 */ s32 (*mUnk_04)();
-    /* 8 */ s32 (*mUnk_08)();
-    /* c */ s32 pad_0c[1];
-};
-
-struct Unkov011_0215ac2c {
-    /* 00 */ u8 pad_00[0x6c];
-    /* 6c */ struct Unk0207d42cB **mUnk_6c;
-    /* 70 */ u8 pad_70[0x24];
-    /* 94 */ struct Unkov011_0215ac2cB *mUnk_94;
-};
 
 struct Unkov011_0215ac2cB {
     /* 00 */ struct ModelObject mUnk_00;
@@ -41,19 +24,6 @@ struct Unkov011_0215ac2cB {
     /* 98 */ s32 mUnk_98;
     /* 9c */ s32 mUnk_9c;
     /* a0 */ s32 mUnk_a0;
-};
-
-struct Unkov011_0215ad94 {
-    /* 00 */ u8 pad_00[0xc];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
 };
 
 struct Unkov011_0215b3c4B {
@@ -87,6 +57,6 @@ void func_ov011_0215a76c(void);
 void *func_ov011_0215a8cc(struct Unk0207d42cB **a0);
 struct Unk020c9f94 *func_ov011_0215aa9c(struct Unk0207d42cB **a0, s32 a1);
 struct Unkov011_0215b3c4B *func_ov011_0215ab48(struct Unk0207d42cB **a0);
-void func_ov011_0215ac2c(struct Unkov011_0215ac2c *a0, s32 a1);
-void func_ov011_0215ad64(s32 a0, struct Unkov011_0215ad94 *a1);
-void func_ov011_0215ad74(s32 a0, struct Unkov011_0215ad94 *a1);
+void func_ov011_0215ac2c(struct Unk020c7c48W *a0, s32 a1);
+void func_ov011_0215ad64(s32 a0, MtxFx43 *a1);
+void func_ov011_0215ad74(s32 a0, MtxFx43 *a1);

@@ -9,13 +9,13 @@ struct ModelObject;
 #include "code_02006fd8.h"
 #include "code_02007de4.h"
 #include "main/code_020d5a70.h"
+#include "main/code_020e11cc.h"
 #include "main/code_020d5bfc.h"
 #include "code_02002e40.h"
 #include "code_02005e68.h"
 #include "code_020033f8.h"
 
 struct Unk020cf098;
-struct Unk01ffdf78;
 struct Unk02006cb4;
 struct Unk0209b2ccZ;
 struct Unk0209ba74;
@@ -58,16 +58,6 @@ struct Unk02159e2c;
 struct Unk02159e74B;
 struct Unk0215a07c;
 struct Unk02145f98B;
-
-struct Unk01ffdf78 {
-    /* 00 */ u8 pad_00[0x1];
-    /* 01 */ u8 mUnk_01;
-    /* 02 */ u8 pad_02[0xa];
-    /* 0c */ struct Unk01ffdf78 *mUnk_0c;
-    /* 10 */ u8 pad_10[0x4];
-    /* 14 */ struct Unk02159e2c *(*mUnk_14)();
-    /* 18 */ struct Unk02159e2c *(*mUnk_18)();
-};
 
 struct Unk0209b2ccZ {
     /* 0000 */ s32 mUnk_00;
@@ -242,18 +232,18 @@ struct Unk020e4a84 {
 };
 
 struct Unk020f6d34 {
-    /* 00 */ u8 pad_00[0x4];
+    /* 00 */ s32 mUnk_00;
     /* 04 */ s16 mUnk_04;
     /* 06 */ s16 mUnk_06;
     /* 08 */ s16 mUnk_08;
-    /* 0a */ u8 pad_0a[0x2];
+    /* 0a */ s16 mUnk_0a;
     /* 0c */ s16 mUnk_0c;
     /* 0e */ s16 mUnk_0e;
     /* 10 */ s16 mUnk_10;
     /* 12 */ s16 mUnk_12;
     /* 14 */ s16 mUnk_14;
     /* 16 */ s16 mUnk_16;
-    /* 18 */ struct Unk020f73ecY mUnk_18[4];
+    /* 18 */ struct Unk020e3708B mUnk_18[4];
 };
 
 struct Unk0211e344F {
@@ -341,9 +331,7 @@ struct Unk02144f7cB {
 };
 
 struct Unk02159e2c {
-    /* 00 */ u8 pad_00[0x10];
-    /* 10 */ struct Unk01ffdf78 *mUnk_10;
-    /* 14 */ u8 pad_14[0x8];
+    /* 00 */ struct ObjectNode mUnk_00;
     /* 1c */ s32 mUnk_1c;
     /* 20 */ s32 mUnk_20;
 };

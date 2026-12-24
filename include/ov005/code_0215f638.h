@@ -3,18 +3,6 @@
 #include "types.h"
 
 struct Unk02081174;
-struct Unkov005_0215fe98Y;
-struct Unkov005_0215ffbcY;
-
-struct Unkov005_0215fe98Y {
-    /* 0 */ Vec3 mUnk_00;
-    /* c */ s32 pad_0c[1];
-};
-
-struct Unkov005_0215ffbcY {
-    /* 0 */ Vec3 mUnk_00;
-    /* c */ s32 pad_0c[1];
-};
 
 extern s32 data_ov005_02165e80;
 

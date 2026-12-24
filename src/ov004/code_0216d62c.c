@@ -29,23 +29,23 @@ void func_ov004_0216d6c0(struct Unkov004_0216d678 *a0) {
 }
 
 void func_ov004_0216d678(struct Unkov004_0216d678 *a0) {
-    struct Unkov004_0216d678Z b0;
+    Vec3 b0;
 
-    b0.mUnk_00.x = -0x8000;
-    b0.mUnk_00.y = 0x4800;
-    b0.mUnk_00.z = 0x1000;
+    b0.x = -0x8000;
+    b0.y = 0x4800;
+    b0.z = 0x1000;
     a0->mUnk_e0 = 0;
     a0->mUnk_a4 = 0;
-    a0->mUnk_a8 = b0.mUnk_00;
+    a0->mUnk_a8 = b0;
 }
 
-void func_ov004_0216d62c(struct Unkov004_0216d62c *a0) {
-    struct Unkov004_0216d62cZ b0;
+void func_ov004_0216d62c(struct Unkov004_0216d678 *a0) {
+    Vec3 b0;
 
-    b0.mUnk_00.x = 0x8000;
-    b0.mUnk_00.y = 0x5000;
-    b0.mUnk_00.z = -0xa000;
+    b0.x = 0x8000;
+    b0.y = 0x5000;
+    b0.z = -0xa000;
     a0->mUnk_e0 = 1;
     a0->mUnk_a4 = 0;
-    a0->mUnk_a8 = b0.mUnk_00;
+    a0->mUnk_a8 = b0;
 }

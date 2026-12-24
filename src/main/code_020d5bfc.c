@@ -301,12 +301,12 @@ void func_020d5e78(s32 a0, s32 a1) {
     }
 }
 
-struct Unk020f73ecY *func_020d5df4(s32 a0, s32 a1) {
-    struct Unk020f73ecY *v1;
+struct Unk020e3708B *func_020d5df4(s32 a0, s32 a1) {
+    struct Unk020e3708B *v1;
     s16 v3;
     s32 v5;
     s32 v2;
-    struct Unk020f73ecY *v4;
+    struct Unk020e3708B *v4;
     s32 v6;
 
     v1 = 0;

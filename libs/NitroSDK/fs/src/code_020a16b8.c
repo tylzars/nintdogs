@@ -122,7 +122,7 @@ void func_020a1e88(void) {
     func_02102c14(2, 7, 0);
     func_020f9aec();
     func_020f9614(0);
-    data_02159eb4->mUnk_1dec[0].mUnk_44 = 3;
+    data_02159eb4->mUnk_1dec[0].mUnk_24.mUnk_20 = 3;
 }
 
 void func_020a1e84(void) {}

@@ -402,7 +402,7 @@ void func_0209e17c(struct Unk0209dc90W *a0) {
             v51->mUnk_11160 = 0x10;
         }
     }
-    data_02159eb4->mUnk_1dec[0].mUnk_44 = 3;
+    data_02159eb4->mUnk_1dec[0].mUnk_24.mUnk_20 = 3;
 }
 
 void func_0209e178(void) {}

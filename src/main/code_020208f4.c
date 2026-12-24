@@ -35,6 +35,7 @@
 #include "main/code_020c8af0.h"
 #include "main/code_020c9180.h"
 #include "main/code_020dc7dc.h"
+#include "main/code_020d6808.h"
 #include "ov004/code_0216c0c4.h"
 #include "ov006/code_0215c4a4.h"
 #include "main/code_020d21e4.h"
@@ -12471,7 +12472,7 @@ static inline BOOL func_0202818c_inline2(struct DogObject *a0) {
 }
 
 void func_0202818c(struct DogObject *a0) {
-    struct Unk0202818cU *v2;
+    struct Unkov004_0216d678 *v2;
     s32 v7;
     s32 v9;
     s32 v10;

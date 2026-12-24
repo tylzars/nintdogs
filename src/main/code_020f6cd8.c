@@ -93,7 +93,7 @@ void *func_020f73ec(s32 a0) {
     struct Unk020f6d34 *v5;
     s16 v6;
     s32 v7;
-    struct Unk020f73ecY *v8;
+    struct Unk020e3708B *v8;
     s32 v9;
     s16 v10;
     s32 v11;

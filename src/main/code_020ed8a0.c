@@ -81,7 +81,7 @@ static inline void func_020edfdc_inline3(struct Unk0215a028 *a0) {
 static inline void func_020edfdc_inline4(struct Unk020edfdc *a0) {
     struct Unk02104164 *v1;
     struct Unk02102c34X *v2;
-    struct Unk02103848 *v3;
+    struct Unk020ed370 *v3;
     s32 v4;
 
     v1 = &a0->mUnk_528;
@@ -274,10 +274,10 @@ void func_020edc34(void) {
 
 void func_020ed8a0(void) {
     struct Unk0215a028 *v1;
-    s32 *v3;
+    struct Unk020ed370 *v3;
     struct Unk02102c34X *v2;
     struct Unk020edfdc *v4;
-    struct Unk02103848 *v7;
+    struct Unk020ed370 *v7;
     struct Unk02102c34X *v6;
     struct Unk02104164 *v5;
     struct Unk02102c34X *v10;
@@ -295,15 +295,15 @@ void func_020ed8a0(void) {
     v2 = v1->mUnk_1dec;
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x300010) | 0x200010;
     v11 = &v2[1];
-    v3 = &v1->mUnk_1dec[0].mUnk_24.mUnk_00;
+    v3 = &v1->mUnk_1dec[0].mUnk_24;
     if (v11->mUnk_00 != 0) {
         func_021036b8(v11);
     }
     if (v2->mUnk_00 != 0) {
         func_021037dc(v2);
     }
-    if (*v3 != 0) {
-        func_02103718((struct Unk02103718Z *) v3);
+    if (v3->mUnk_00 != 0) {
+        func_02103718(v3);
     }
     if (data_02159eb4->mUnk_1115c != 0) {
         switch (data_02159eb4->mUnk_ac) {

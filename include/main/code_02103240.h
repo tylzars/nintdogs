@@ -8,18 +8,6 @@
 struct Unk02085ce8;
 struct Unk020fbde0;
 struct Unk02102c34X;
-struct Unk02103718Z;
-struct Unk02103848;
-
-struct Unk02103718Z {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ void *mUnk_08;
-    /* 0c */ void *mUnk_0c;
-    /* 10 */ void *mUnk_10;
-    /* 14 */ s32 pad_14[3];
-    /* 20 */ s32 mUnk_20;
-};
 
 void func_02103240(s32 a0, s32 a1, s32 a2);
 s32 func_02103268(s32 a0, s32 a1);

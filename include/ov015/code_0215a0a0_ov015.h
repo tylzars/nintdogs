@@ -9,9 +9,6 @@ struct Unk0207d42cB;
 struct ModelObject;
 struct Unkov015_0215a51cZ;
 struct Unkov015_0215ab50;
-struct Unkov015_0215ab90;
-struct Unkov015_0215ab9c;
-struct Unkov015_0215aba8;
 
 struct Unkov015_0215a51cZ {
     /* 00 */ void *mUnk_00;
@@ -27,24 +24,6 @@ struct Unkov015_0215ab50 {
     /* 8 */ s32 mUnk_08;
 };
 
-struct Unkov015_0215ab90 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-};
-
-struct Unkov015_0215ab9c {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-};
-
-struct Unkov015_0215aba8 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-};
-
 extern const u8 data_ov015_0215ab28[];
 extern Vec3s16 data_ov015_0215ab40;
 extern Vec3s16 data_ov015_0215ab48;
@@ -54,9 +33,9 @@ extern Vec3 data_ov015_0215ab68;
 extern struct Unkov008_0215a444 *data_ov015_0215ab84;
 extern void *data_ov015_0215ab88;
 extern struct Unkov015_0215a51cZ *data_ov015_0215ab8c;
-extern struct Unkov015_0215ab90 data_ov015_0215ab90;
-extern struct Unkov015_0215ab9c data_ov015_0215ab9c;
-extern struct Unkov015_0215aba8 data_ov015_0215aba8;
+extern struct Unkov015_0215ab50 data_ov015_0215ab90;
+extern struct Unkov015_0215ab50 data_ov015_0215ab9c;
+extern struct Unkov015_0215ab50 data_ov015_0215aba8;
 
 s32 func_ov015_0215a0a0(void);
 void func_ov015_0215a140(void);

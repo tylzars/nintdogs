@@ -340,7 +340,7 @@ void func_020ee910(s32 a0) {
     }
     func_02103614(2);
     func_021024a8();
-    data_02159eb4->mUnk_1dec[0].mUnk_44 = 1;
+    data_02159eb4->mUnk_1dec[0].mUnk_24.mUnk_20 = 1;
     v1->mUnk_0c(&data_02159eb4->mUnk_c4);
     data_02159eb4->mUnk_ac = 1;
     data_02159eb4->mUnk_487c = 1;

@@ -189,14 +189,14 @@ void func_ov005_021604fc(struct Unk02081174 *a0) {
     struct Unkov005_02165fa0B *v2;
     s32 v3;
     s32 v4;
-    struct Unkov005_021604fcZ b0;
+    Vec3 b0;
 
     v1 = func_01ffdb08(data_ov005_02165fa0->mUnk_00);
     v2 = data_ov005_02165fa0;
-    func_020275e0(v1, &b0.mUnk_00);
-    a0->mUnk_20.x = b0.mUnk_00.x + a0->mUnk_18->mHeader->mPositionOffset.x;
-    a0->mUnk_20.y = b0.mUnk_00.y + a0->mUnk_18->mHeader->mPositionOffset.y;
-    a0->mUnk_20.z = b0.mUnk_00.z + a0->mUnk_18->mHeader->mPositionOffset.z;
+    func_020275e0(v1, &b0);
+    a0->mUnk_20.x = b0.x + a0->mUnk_18->mHeader->mPositionOffset.x;
+    a0->mUnk_20.y = b0.y + a0->mUnk_18->mHeader->mPositionOffset.y;
+    a0->mUnk_20.z = b0.z + a0->mUnk_18->mHeader->mPositionOffset.z;
     v3 = v2->mUnk_54;
     if (v3 == 0) {
         a0->mUnk_1c = a0->mUnk_1c | 2;
@@ -214,14 +214,14 @@ void func_ov005_021603b8(struct Unk02081174 *a0) {
     struct Unkov005_02165fa0B *v2;
     s32 v3;
     s32 v4;
-    struct Unkov005_021603b8Z b0;
+    Vec3 b0;
 
     v1 = func_01ffdb08(data_ov005_02165fa0->mUnk_00);
     v2 = data_ov005_02165fa0;
-    func_0202761c(v1, &b0.mUnk_00);
-    a0->mUnk_20.x = b0.mUnk_00.x + a0->mUnk_18->mHeader->mPositionOffset.x;
-    a0->mUnk_20.y = b0.mUnk_00.y + a0->mUnk_18->mHeader->mPositionOffset.y;
-    a0->mUnk_20.z = b0.mUnk_00.z + a0->mUnk_18->mHeader->mPositionOffset.z;
+    func_0202761c(v1, &b0);
+    a0->mUnk_20.x = b0.x + a0->mUnk_18->mHeader->mPositionOffset.x;
+    a0->mUnk_20.y = b0.y + a0->mUnk_18->mHeader->mPositionOffset.y;
+    a0->mUnk_20.z = b0.z + a0->mUnk_18->mHeader->mPositionOffset.z;
     v3 = v2->mUnk_58;
     if (v3 == 0) {
         a0->mUnk_1c = a0->mUnk_1c | 2;
@@ -240,19 +240,19 @@ void func_ov005_02160250(struct Unk02081174 *a0) {
     s32 *v3;
     s32 v4;
     s32 v5;
-    struct Unkov005_02160250Z b0;
+    Vec3 b0;
 
     v1 = func_01ffdb08(data_ov005_02165fa0->mUnk_00);
     v2 = data_ov005_02165fa0;
     v3 = &v2->mUnk_5c;
     if (v2->mUnk_04 != 0) {
-        func_ov005_02161dec(v1, 2, &b0.mUnk_00);
+        func_ov005_02161dec(v1, 2, &b0);
     } else {
-        func_ov005_02161dec(v1, 3, &b0.mUnk_00);
+        func_ov005_02161dec(v1, 3, &b0);
     }
-    a0->mUnk_20.x = b0.mUnk_00.x + a0->mUnk_18->mHeader->mPositionOffset.x;
-    a0->mUnk_20.y = b0.mUnk_00.y + a0->mUnk_18->mHeader->mPositionOffset.y;
-    a0->mUnk_20.z = b0.mUnk_00.z + a0->mUnk_18->mHeader->mPositionOffset.z;
+    a0->mUnk_20.x = b0.x + a0->mUnk_18->mHeader->mPositionOffset.x;
+    a0->mUnk_20.y = b0.y + a0->mUnk_18->mHeader->mPositionOffset.y;
+    a0->mUnk_20.z = b0.z + a0->mUnk_18->mHeader->mPositionOffset.z;
     v4 = *v3;
     if (v4 == 0) {
         a0->mUnk_1c = a0->mUnk_1c | 2;

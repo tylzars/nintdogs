@@ -40,15 +40,15 @@ const u16 data_ov011_0215b358[32] = {0x24, 0x24, 0x24, 0x24, 0x24, 0x24, 0x24,  
                                      0x24, 0x24, 0x24, 0x24, 0x24, 0x24, 0x444, 0x865, 0xc86, 0x10a7};
 char data_ov011_0215b3a0[32] = "/%s.nsbca";
 
-void func_ov011_0215ad74(s32 a0, struct Unkov011_0215ad94 *a1) {
+void func_ov011_0215ad74(s32 a0, MtxFx43 *a1) {
     func_ov011_0215ad94(a0, a1, 1);
 }
 
-void func_ov011_0215ad64(s32 a0, struct Unkov011_0215ad94 *a1) {
+void func_ov011_0215ad64(s32 a0, MtxFx43 *a1) {
     func_ov011_0215ad94(a0, a1, 2);
 }
 
-void func_ov011_0215ac2c(struct Unkov011_0215ac2c *a0, s32 a1) {
+void func_ov011_0215ac2c(struct Unk020c7c48W *a0, s32 a1) {
     struct Unkov011_0215ac2cB *v1;
     struct Unk0207d42cB **v2;
 
@@ -144,7 +144,7 @@ void *func_ov011_0215a8cc(struct Unk0207d42cB **a0) {
     s32 v10;
     s32 v7;
     s32 v12;
-    struct Unkov011_0215a8ccZ b0;
+    struct Unk020c90bc b0;
 
     func_020c9304(a0);
     func_020ca368(&data_ov011_0215b3c4->mUnk_04->mUnk_98);
@@ -152,11 +152,11 @@ void *func_ov011_0215a8cc(struct Unk0207d42cB **a0) {
     v2 = func_020ca3a8(a0, func_020c710c(a0));
     func_020c8000(data_ov011_0215b3c4->mUnk_04);
     func_020ca2ec();
-    func_020c9154((struct Unk020c90bc *) (&b0));
-    b0.mUnk_04 = (s32(*)()) func_ov011_0215b214;
+    func_020c9154(&b0);
+    b0.mUnk_04 = (struct ObjectNode * (*) ()) func_ov011_0215b214;
     b0.mUnk_00 = 3;
-    b0.mUnk_08 = (s32(*)()) func_ov011_0215aa9c;
-    v3 = func_020c90bc(a0, (struct Unk020c90bc *) (&b0));
+    b0.mUnk_08 = (struct ObjectNode * (*) ()) func_ov011_0215aa9c;
+    v3 = func_020c90bc(a0, &b0);
     v4 = func_020ca5d4(v3, 0);
     func_020ca4f4(v4, func_020caa6c(a0, 0x88, v1));
     v5 = func_020caa6c(a0, 0x88, v2);
