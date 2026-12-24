@@ -2,6 +2,7 @@
 #include "code_020073e4.h"
 #include "code_0200c0d8.h"
 #include "code_0202dabc.h"
+#include "code_02099940.h"
 
 static inline BOOL func_0202e1e0_inline(struct Unk0202db08 *a0) {
     if (a0->mUnk_f0 >= 4 && a0->mUnk_f0 <= 8) {

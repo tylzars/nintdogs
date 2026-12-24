@@ -5,6 +5,7 @@
 #include "code_0200e3f4.h"
 #include "code_0201e354.h"
 #include "code_02025254.h"
+#include "code_02099940.h"
 
 void func_02026bdc(struct Unk02025bfc *a0) {
     a0->mUnk_240 = 0;

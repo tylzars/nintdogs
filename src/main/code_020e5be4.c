@@ -344,7 +344,7 @@ u16 *func_020e5f6c(s32 a0, s32 a1) {
     switch (a0) {
         case 0x30002:
             if (a1 == 0 && (v2 = func_01ffdb08(data_02159e7c->mUnk_0e)) != 0) {
-                v1 = ((struct Unk020cf098 *) func_0202816c(v2))->mUnk_78;
+                v1 = func_0202816c(v2)->mUnk_78;
             }
             break;
         case 0x30005:

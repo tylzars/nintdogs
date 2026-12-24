@@ -6,7 +6,7 @@ struct Unk0200cf88;
 struct Unk020138fc;
 struct Unk0202a308Z;
 struct Unk0202a5dc;
-struct Unk02027f7cB;
+struct Unk020cf098;
 struct Unkov003_0218e144;
 
 struct Unk0202a308Z {
@@ -29,7 +29,7 @@ struct Unk0202a5dc {
     /* 3c0 */ u8 pad_3c0[0xc8];
     /* 488 */ s32 mUnk_488;
     /* 48c */ u8 pad_48c[0x55c];
-    /* 9e8 */ struct Unk02027f7cB *mUnk_9e8;
+    /* 9e8 */ struct Unk020cf098 *mUnk_9e8;
 };
 
 void func_0202a0bc(void *a0);

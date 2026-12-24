@@ -14,6 +14,7 @@
 #include "main/code_020dbb00.h"
 #include "registers.h"
 #include "code_02074848.h"
+#include "code_02099940.h"
 
 static inline void func_0202a0bc_inline(struct Unk02028ca0 *a0, s32 a1, s32 a2) {
     s16 v1;

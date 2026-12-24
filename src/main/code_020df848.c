@@ -12,7 +12,7 @@ u16 *func_020df894(s32 a0) {
 
     v1 = 0;
     if (a0 == 0x30002) {
-        v1 = ((struct Unk020cf098 *) func_0202816c(func_01ffdb08(data_02159e7c->mUnk_0e)))->mUnk_78;
+        v1 = func_0202816c(func_01ffdb08(data_02159e7c->mUnk_0e))->mUnk_78;
     }
     return v1;
 }

@@ -17,7 +17,7 @@ static inline void func_02085000_inline(const Vec3s16 *a0, const Vec3s16 *a1, Ve
     a2->z = (s32) (((s64) a0->x * a1->y + 0x800) >> 12) - (s32) (((s64) a0->y * a1->x + 0x800) >> 12);
 }
 
-void func_02085000(struct Unk02081e6c_112 *a0) {
+void func_02085000(struct Unk02083e9cB *a0) {
     s32 v1;
     s32 v2;
     Vec3s16 b0 = {0, 0x1000, 0};
@@ -56,7 +56,7 @@ void func_02085000(struct Unk02081e6c_112 *a0) {
     VEC_Fx16Normalize(&a0->mUnk_66, &a0->mUnk_66);
 }
 
-void func_02084ea0(Vec3 *a0, Vec3 *a1, struct Unk02081e6c_112 *a2) {
+void func_02084ea0(Vec3 *a0, Vec3 *a1, struct Unk02083e9cB *a2) {
     Vec3s16 *v1;
     s32 v2;
     s32 v3;

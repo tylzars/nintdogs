@@ -21,6 +21,7 @@
 #include "main/code_02037130.h"
 #include "ov004/code_02169ec8.h"
 #include "code_02074848.h"
+#include "code_02099940.h"
 #include "code_02014f54.h"
 
 struct Unk02135154 data_02135154[4] = {{{{{30, 35, 35, 0}},
@@ -84,12 +85,12 @@ s32 func_0202fa6c(void *a0, s32 a1) {
     s32 v6;
     struct Unk02023674B *v7;
     s32 v8;
-    struct Unk02027f7cB *v9;
+    struct Unk020cf098 *v9;
     struct Unk0214da84 *v10;
     s32 v11;
     struct Unk0214da84 *v12;
     s32 v13;
-    struct Unk02027f7cB *v14;
+    struct Unk020cf098 *v14;
     struct Unk0202fa6c *v15 = a0;
 
     if (v15->mUnk_104 != 0) {

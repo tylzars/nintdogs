@@ -14,6 +14,7 @@
 #include "itcm/code_01ff8058.h"
 #include "main/code_020ce6d0.h"
 #include "ov004/code_0216c0c4.h"
+#include "code_02099940.h"
 
 u8 data_02139014[48] = {0xa, 0,    0x5a, 0,   0xa, 0x5a, 5,   5, 0x5a, 0xa, 0,   0x5a, 0,    0xa, 0x5a, 5,
                         5,   0x5a, 0x5a, 5,   5,   0x5a, 0xa, 0, 0x5a, 0,   0xa, 0xa,  0x5a, 0,   5,    0x5a,
@@ -142,12 +143,12 @@ void func_02028174(struct Unkov003_02187774 *a0) {
     a0->mUnk_d2 = 1;
 }
 
-s32 func_0202816c(struct Unk02027f7c *a0) {
-    return (s32) a0->mUnk_9e8;
+struct Unk020cf098 *func_0202816c(struct Unk02027f7c *a0) {
+    return a0->mUnk_9e8;
 }
 
 void func_0202812c(struct Unk0202812c *a0) {
-    struct Unk02027f7cB *v1;
+    struct Unk020cf098 *v1;
     u8 *v2;
     u8 *v3;
 
@@ -215,7 +216,7 @@ void func_0202801c(struct Unkov003_02187774 *a0, s32 a1, s32 a2) {
     s16 v1;
     s32 v2;
     s32 v3;
-    struct Unk02027f7cB *v4;
+    struct Unk020cf098 *v4;
     s32 v5;
     s32 v6;
     s32 v7;
@@ -251,7 +252,7 @@ void func_02027f7c(struct Unk02027f7c *a0, s32 a1, s32 a2) {
     s16 v1;
     s32 v2;
     s32 v3;
-    struct Unk02027f7cB *v4;
+    struct Unk020cf098 *v4;
     s32 v5;
     s32 v6;
     s32 v7;
@@ -287,7 +288,7 @@ s32 func_02027f68(void *a0, s32 a1) {
 }
 
 void func_02027f30(struct Unk02027aac *a0, s32 a1, s32 a2) {
-    struct Unk02027f7cB *a;
+    struct Unk020cf098 *a;
     a0->mUnk_d2 = 1;
     if (a2 < 0) {
         a2 = 0;
@@ -361,12 +362,12 @@ s32 func_02027dcc(struct Unk02027dcc *a0) {
     return a0->mUnk_9e8->mUnk_72;
 }
 
-static inline s32 func_02027cbc_inline(struct Unk02027f7cB *a0, s32 a1) {
+static inline s32 func_02027cbc_inline(struct Unk020cf098 *a0, s32 a1) {
     return a0->mUnk_50[(s16) a1];
 }
 
 void func_02027cbc(struct Unk02027cbc *a0, s32 a1) {
-    struct Unk02027f7cB *v4;
+    struct Unk020cf098 *v4;
     s32 v5;
     s8 v3;
     s32 v1;
@@ -424,7 +425,7 @@ s32 func_02027c48(struct Unk0200cf88 *a0) {
 }
 
 void func_02027bcc(struct Unk02027bcc *a0, s32 a1) {
-    struct Unk02027f7cB *v1;
+    struct Unk020cf098 *v1;
     u16 v2;
 
     a0->mUnk_d2 = 1;
@@ -442,7 +443,7 @@ void func_02027bcc(struct Unk02027bcc *a0, s32 a1) {
 }
 
 void func_02027b28(struct Unk02027b28 *a0, s32 a1) {
-    struct Unk02027f7cB *v1;
+    struct Unk020cf098 *v1;
     s16 v2;
     s32 v3;
     s32 v4;
@@ -519,8 +520,8 @@ static inline u16 func_02027884_inline(s32 a0) {
 
 s32 func_02027884(struct Unk02027884 *a0, struct Unk02027f7c *a1) {
     s16 v4;
-    struct Unk02027f7cB *v1;
-    struct Unk02027f7cB *v2;
+    struct Unk020cf098 *v1;
+    struct Unk020cf098 *v2;
     s32 v3;
     s32 v5;
     s32 v6;

@@ -104,7 +104,7 @@ void func_02081c64(struct Unk02081c64 *a0) {
     }
 }
 
-void func_02081c58(struct Unk02081e6c_112 *a0, struct Unk02085b48Y *a1) {
+void func_02081c58(struct Unk02083e9cB *a0, struct Unk02085b48Y *a1) {
     func_02084164(a0, a1);
 }
 

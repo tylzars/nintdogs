@@ -194,7 +194,7 @@ u16 *func_020f71f8(s32 a0) {
         a0 = (s32) &data_02159e74;
         v1 = *(s16 *) ((u8 *) *(s32 *) ((u8 *) a0));
     } else if (a0 == 1) {
-        v2 = (struct Unk020cf098 *) func_0202816c(func_01ffdb08(data_02159e7c->mUnk_0e));
+        v2 = func_0202816c(func_01ffdb08(data_02159e7c->mUnk_0e));
         v3 = data_02159e7c->mUnk_06;
         switch (v3) {
             default:
@@ -236,7 +236,7 @@ void *func_020f7178(s32 a0) {
     struct Unk020d0010 *v2;
     s32 v3;
 
-    v1 = (struct Unk020cf098 *) func_0202816c(func_01ffdb08(data_02159e7c->mUnk_0e));
+    v1 = func_0202816c(func_01ffdb08(data_02159e7c->mUnk_0e));
     v2 = 0;
     v3 = data_02159e7c->mUnk_06;
     switch (v3) {

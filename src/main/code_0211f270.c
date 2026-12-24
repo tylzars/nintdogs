@@ -76,7 +76,7 @@ void func_0211f270(struct Unk0211fa88 *a0) {
     s32 v47;
     s32 v50;
     void *v51;
-    struct Unk020c7b00 *v52;
+    struct Unk020c7c48W *v52;
     s32 v53;
     s32 v61;
     s32 v63;

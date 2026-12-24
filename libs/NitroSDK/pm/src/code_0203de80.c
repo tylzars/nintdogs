@@ -21,6 +21,7 @@
 #include "main/code_020c8af0.h"
 #include "main/code_02115084.h"
 #include "main/data_0213aa1c.h"
+#include "code_02099940.h"
 
 u8 data_02139a4c[8] = "dummy";
 u8 data_02139bf8[20] = "Tan_taste_a.nsbca";
@@ -46,7 +47,7 @@ void func_0203e6b8(struct Unk02027f7c *a0) {
     struct Unk02027f7c *v4;
     s16 v5;
     struct Unk02027f7cD *v6;
-    struct Unk02027f7cC *v8;
+    struct Unk020d0304 *v8;
     struct Unk0214d750B *v9;
     struct RTCDate *v10;
     struct RTCTime *v11;
@@ -67,9 +68,10 @@ void func_0203e6b8(struct Unk02027f7c *a0) {
             v6 = a0->mUnk_9e8->mUnk_650;
             do {
                 if (v6 != 0) {
-                    v8 = &v4->mUnk_9e8->mUnk_640;
-                    if (v6->mUnk_00.mUnk_00 == v4->mUnk_9e8->mUnk_640.mUnk_00 && v6->mUnk_00.mUnk_04 == v8->mUnk_04 &&
-                        v6->mUnk_00.mUnk_08 == v8->mUnk_08 && v6->mUnk_00.mUnk_0a == v8->mUnk_0a) {
+                    v8 = &v4->mUnk_9e8->mUnk_640B;
+                    if (v6->mUnk_00.mUnk_00.mUnk_00 == v4->mUnk_9e8->mUnk_640B.mUnk_00.mUnk_00 &&
+                        v6->mUnk_00.mUnk_00.mUnk_04 == v8->mUnk_00.mUnk_04 && v6->mUnk_00.mUnk_08 == v8->mUnk_08 &&
+                        v6->mUnk_00.mUnk_0a == v8->mUnk_0a) {
                         v9 = data_0214d750;
                         v6->mUnk_10[5] = v9->mUnk_1c.mYear;
                         v10 = &v9->mUnk_1c;
@@ -96,7 +98,7 @@ void func_0203e6b8(struct Unk02027f7c *a0) {
 
 void func_0203e5f0(struct Unk0203e5f0 *a0) {
     s8 v1;
-    struct Unk020c8068 *v2;
+    struct Unk020c7c48W *v2;
     s32 v3;
 
     v1 = 0;
@@ -297,7 +299,7 @@ static inline u8 func_0203dfa0_inline(struct Unk02025bfc *a0, s16 a1) {
 
 void func_0203dfa0(struct Unk02025bfc *a0, s32 a1) {
     s8 b0[2] = {1, 3};
-    struct Unk02027f7cB *v10;
+    struct Unk020cf098 *v10;
     s32 v8;
     s32 v11;
     s32 v9;

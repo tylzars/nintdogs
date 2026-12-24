@@ -2,6 +2,7 @@
 #include "code_02006724.h"
 #include "code_0203b0ac.h"
 #include "code_02041914.h"
+#include "code_02099940.h"
 
 static inline s16 func_020412ec_inline(s64 a0) {
     if (a0 < -20000) {
@@ -52,7 +53,7 @@ static inline s32 func_020412ec_inline7(struct Unk02040ea8 *a0, s32 a1, s64 a2) 
     return v3;
 }
 
-static inline void func_020412ec_inline8(struct Unk02027f7cB *a0, s16 a1) {
+static inline void func_020412ec_inline8(struct Unk020cf098 *a0, s16 a1) {
     a0->mUnk_88 = a1;
     if (a0->mUnk_88 < 0) {
         a0->mUnk_88 = 0;
@@ -61,7 +62,7 @@ static inline void func_020412ec_inline8(struct Unk02027f7cB *a0, s16 a1) {
     }
 }
 
-static inline s32 func_020412ec_inline9(struct RTCTime *a0, struct Unk02027f7cB *a1) {
+static inline s32 func_020412ec_inline9(struct RTCTime *a0, struct Unk020cf098 *a1) {
     s32 v1;
 
     v1 = a1->mUnk_74;
@@ -95,7 +96,7 @@ void func_020412ec(struct Unk02040ea8 *a0, s64 a1) {
 
     {
         struct RTCTime *v5 = &data_0214d750->mUnk_2c;
-        struct Unk02027f7cB *v6 = a0->mUnk_9e8;
+        struct Unk020cf098 *v6 = a0->mUnk_9e8;
         s16 v7 = v5->mHour - v6->mUnk_75;
         s16 v8 = func_020412ec_inline9(v5, v6);
         struct Unk02139a78 b9 = data_02139a78;

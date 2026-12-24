@@ -164,7 +164,7 @@ void func_021014a8(s32 *a0) {
     s32 v2;
     void *v3;
     u16 v4;
-    struct Unk020c7b00 *v5;
+    struct Unk020c7c48W *v5;
 
     v1 = *a0;
     if (v1 == 1) {

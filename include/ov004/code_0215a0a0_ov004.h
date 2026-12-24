@@ -5,7 +5,7 @@
 struct Unkov004_0215a948Z;
 struct Unkov004_0215a9d8;
 struct Unkov004_0215ab2cX;
-struct Unkov004_0215ad34;
+struct Unk02131b48;
 struct Unkov004_0216ddf4;
 struct Unkov004_0216e3c0B;
 
@@ -54,7 +54,7 @@ void func_ov004_0215a6b4(void);
 s32 func_ov004_0215a758(void);
 s32 func_ov004_0215a770(void);
 void func_ov004_0215a788(void);
-struct Unkov004_0215ad34 *func_ov004_0215a8a0(void);
+struct Unk02131b48 *func_ov004_0215a8a0(void);
 void func_ov004_0215a8bc(void);
 void func_ov004_0215a8ec(void);
 s32 func_ov004_0215a91c(void);

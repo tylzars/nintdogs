@@ -232,7 +232,7 @@ static inline s16 func_020d0304_inline(void) {
     return v3;
 }
 
-void func_020d0304(struct Unk020d62d8 *a0, s32 a1) {
+void func_020d0304(struct Unk020cf098 *a0, s32 a1) {
     struct Unk020d049cZ *v1;
     struct Unk020cf098 *v2;
     struct Unk020d0304 *v3;
@@ -338,7 +338,7 @@ struct Unk020cf098 *func_020d0174(struct Unk020cf098 *a0, u16 *a1) {
     return a0;
 }
 
-void func_020d0108(struct Unk020cfcd4B *a0, u16 *a1) {
+void func_020d0108(struct Unk020208f4K *a0, u16 *a1) {
     s16 v1;
     s16 v2;
     u16 v4;

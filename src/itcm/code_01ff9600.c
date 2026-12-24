@@ -17,6 +17,7 @@
 #include "matrix_3x3_basic_3.h"
 #include "vector_by_matrix_multiply.h"
 #include "main/data_0213aa1c.h"
+#include "code_02099940.h"
 
 void func_01ff9b1c(s32 a0, MtxFx43 *a1) {
     struct Unk0203ec80J *v1;

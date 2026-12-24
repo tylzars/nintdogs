@@ -16,6 +16,7 @@
 #include "code_0208d820.h"
 #include "main/code_021247cc.h"
 #include "ov004/code_0215a0a0_ov004.h"
+#include "code_02099940.h"
 
 void func_ov004_0216b3e4(struct Unk02025bfc *a0) {
     a0->mUnk_152 = 0x150;

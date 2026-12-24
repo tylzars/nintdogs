@@ -634,8 +634,8 @@ static inline s32 func_0203ec80_inline2(s32 a, s32 b) {
     return (s32) (((s64) a * b + 0x800) >> 12);
 }
 
-static inline struct Unk02027f7cB *func_0203ec80_inline3(s32 i) {
-    return (s8) data_0214da84->mUnk_19[i] != 0 ? (struct Unk02027f7cB *) &data_0214da84->mUnk_1a4[(u32) i] : NULL;
+static inline struct Unk020cf098 *func_0203ec80_inline3(s32 i) {
+    return (s8) data_0214da84->mUnk_19[i] != 0 ? (struct Unk020cf098 *) &data_0214da84->mUnk_1a4[(u32) i] : NULL;
 }
 
 static inline s32 func_0203ec80_inline4(void) {
@@ -718,7 +718,7 @@ static inline void func_0203ec80_inline13(s8 a0) {
     }
 }
 
-static inline void func_0203ec80_inline14(struct Unk02027f7cB *a0, s32 n) {
+static inline void func_0203ec80_inline14(struct Unk020cf098 *a0, s32 n) {
     s16 v1 = a0->mUnk_88 + n;
 
     if (v1 < 0) {
@@ -745,11 +745,11 @@ static inline void func_0203ec80_inline14(struct Unk02027f7cB *a0, s32 n) {
     }
 }
 
-static inline s16 func_0203ec80_inline18(struct Unk02027f7cB *a0, s32 i) {
+static inline s16 func_0203ec80_inline18(struct Unk020cf098 *a0, s32 i) {
     return a0->mUnk_50[(s16) i];
 }
 
-static inline s8 func_0203ec80_inline15(struct Unk02027f7cB *a0) {
+static inline s8 func_0203ec80_inline15(struct Unk020cf098 *a0) {
     s8 i;
     s8 v1 = 0;
     s32 v2 = 0;
@@ -1147,20 +1147,21 @@ void func_0203ec80(struct Unk0203ec80E *a0, s32 a1) {
                 s16 l;
                 s16 m;
                 s32 n;
-                struct Unk02027f7cB *q;
-                struct Unk02027f7cC *w;
+                struct Unk020cf098 *q;
+                struct Unk020d0304 *w;
 
                 n = 0;
                 q = func_0203ec80_inline3(i);
                 if (func_0203ec80_inline3(i) != NULL) {
-                    w = &q->mUnk_640;
+                    w = &q->mUnk_640B;
                     func_020d0668(&t);
                     for (l = 0; l < 0x10; l++) {
                         struct Unk02027f7cD *h = &v5->mUnk_9e8->mUnk_650[l];
 
                         if (h != NULL) {
-                            if (h->mUnk_00.mUnk_00 == w->mUnk_00 && h->mUnk_00.mUnk_04 == w->mUnk_04 &&
-                                h->mUnk_00.mUnk_08 == w->mUnk_08 && h->mUnk_00.mUnk_0a == w->mUnk_0a) {
+                            if (h->mUnk_00.mUnk_00.mUnk_00 == w->mUnk_00.mUnk_00 &&
+                                h->mUnk_00.mUnk_00.mUnk_04 == w->mUnk_00.mUnk_04 && h->mUnk_00.mUnk_08 == w->mUnk_08 &&
+                                h->mUnk_00.mUnk_0a == w->mUnk_0a) {
                                 func_0203ec80_inline(h);
                                 v5->mUnk_132[i] = h->mUnk_0e;
                                 v5->mUnk_138[i] = h->mUnk_0c;

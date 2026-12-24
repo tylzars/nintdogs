@@ -164,7 +164,7 @@ void func_020e198c(void *a0, struct Unk020d9b88 *a1) {
     struct Unk0214d750B *v8;
 
     v1 = func_01ffdb08(data_02159e7c->mUnk_0e);
-    v2 = (struct Unk020cf098 *) func_0202816c(v1);
+    v2 = func_0202816c(v1);
     v3 = a1->mUnk_04;
     v4 = data_02159e74->mUnk_00;
     v5 = v4;

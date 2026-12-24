@@ -4,7 +4,7 @@
 
 struct Unk0200cf88;
 struct Unk0202db08;
-struct Unk02027f7cB;
+struct Unk020cf098;
 struct Unk02139dd0;
 
 struct Unk0202db08 {
@@ -23,7 +23,7 @@ struct Unk0202db08 {
     /* 0f2 */ u8 pad_f2[0x20];
     /* 112 */ u16 mUnk_112;
     /* 114 */ u8 pad_114[0x8d4];
-    /* 9e8 */ struct Unk02027f7cB *mUnk_9e8;
+    /* 9e8 */ struct Unk020cf098 *mUnk_9e8;
 };
 
 struct Unk02139dd0 {

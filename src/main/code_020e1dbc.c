@@ -128,7 +128,7 @@ u16 *func_020e279c(s32 a0) {
 
     v1 = 0;
     if (a0 == 0x30002) {
-        v1 = ((struct Unk020cf098 *) func_0202816c(func_01ffdb08(func_020f87c0())))->mUnk_78;
+        v1 = func_0202816c(func_01ffdb08(func_020f87c0()))->mUnk_78;
     }
     return v1;
 }
@@ -145,7 +145,7 @@ s32 func_020e251c(s32 a0) {
     struct Unk0214d750B *v9;
 
     v1 = func_01ffdb08(a0);
-    v2 = (struct Unk020cf098 *) func_0202816c(v1);
+    v2 = func_0202816c(v1);
     v3 = -1;
     v4 = data_02159e74->mUnk_04;
     v5 = v4->mUnk_00 != 7 ? 0 : v4->mUnk_1c->mUnk_04;
@@ -361,7 +361,7 @@ void func_020e2140(struct Unk020e20ec *a0) {
     v1->mUnk_06 = data_02159e94->mUnk_6c;
     v2 = data_02159e94->mUnk_6c;
     if (v2 >= 0) {
-        v3 = (struct Unk020cf098 *) func_0202816c(func_01ffdb08(v2));
+        v3 = func_0202816c(func_01ffdb08(v2));
         v4 = v1->mUnk_04;
         switch (v4) {
             case 1:

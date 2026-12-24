@@ -20,6 +20,7 @@
 #include "main/code_020f8248.h"
 #include "main/code_020f8f04.h"
 #include "main/code_021081f0.h"
+#include "code_02099940.h"
 
 void func_020e70f8(struct Unk020e67e4 *a0, s32 a1) {
     s16 v4;
@@ -168,7 +169,7 @@ void func_020e6d60(struct Unk020e67e4 *a0) {
         a0->mUnk_28 = 0;
         if (v3 != 0) {
             v6 = func_02022cc8(v2);
-            func_020e74d8(a0, v1->mUnk_00, v3, v4, (s16) v6 * 0x3c + (u32) (func_0202816c(v2) + 0x90) + 0x12);
+            func_020e74d8(a0, v1->mUnk_00, v3, v4, (s16) v6 * 0x3c + (u32) func_0202816c(v2)->mUnk_90 + 0x12);
         } else {
             v7 = func_0203b8e8(a0->mUnk_24, a0->mUnk_26 & 0xff);
             v8 = v1->mUnk_00;

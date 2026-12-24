@@ -6,7 +6,7 @@
 #include "main/code_020c7e18.h"
 #include "code_02076b9c.h"
 
-struct Unk020c7b00;
+struct Unk020c7c48W;
 struct Unk02159e2c;
 struct Unk020772c0;
 struct Unk01ffde40C;
@@ -39,7 +39,7 @@ struct Unk01ffde40D {
     /* 1a */ u16 mUnk_1a[1];
 };
 
-s32 func_01ffde40(struct Unk020c7b00 *a0, s16 a1, s32 a2);
+s32 func_01ffde40(struct Unk020c7c48W *a0, s16 a1, s32 a2);
 struct Unk02159e2c *func_01ffdf78(struct Unk02159e2c *a0);
 void func_01ffdfe4(void *a0);
 void func_01ffe160(void *a0);

@@ -14,6 +14,7 @@
 #include "code_0202dabc.h"
 #include "main/code_0203ec80.h"
 #include "main/code_020208f4.h"
+#include "code_02099940.h"
 
 struct Unk02135274 data_02135274[62] = {
     {0, 0, 0, 0},       {0, -5, 0, 0},       {0, 3, 0, 0},       {-2, -5, 0, 0},     {-3, 3, 0, 0},
@@ -742,7 +743,7 @@ void func_0203b0dc(struct Unk02040ea8 *a0) {
     s32 v2;
     s16 v3;
     struct Unk02027f7c *v4;
-    struct Unk02027f7cB *v5;
+    struct Unk020cf098 *v5;
 
     v4 = (struct Unk02027f7c *) a0;
     v5 = v4->mUnk_9e8;
@@ -785,7 +786,7 @@ void func_0203b0dc(struct Unk02040ea8 *a0) {
 }
 
 s32 func_0203b0ac(struct Unk0200cf88 *a0) {
-    struct Unk02027f7cB *v1;
+    struct Unk020cf098 *v1;
 
     v1 = a0->mUnk_9e8;
     if (v1->mUnk_18[3] >= 0x2710) {

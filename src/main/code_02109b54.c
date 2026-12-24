@@ -92,7 +92,7 @@ u16 *func_0210a4f4(u32 a0, s32 a1) {
                     v7 = func_01ffdb08(v5);
                     break;
             }
-            v1 = (u16 *) (func_0202816c(v7) + 0x78);
+            v1 = func_0202816c(v7)->mUnk_78;
             break;
         case 0x30005:
             v1 = 0;
@@ -117,7 +117,7 @@ u16 *func_0210a4f4(u32 a0, s32 a1) {
                     v10 = func_01ffdb08(v5);
                     break;
             }
-            v1 = func_020cac38(*(u16 *) ((u8 *) func_0202816c(v10)));
+            v1 = func_020cac38(func_0202816c(v10)->mUnk_00);
             break;
         case 0x3000e:
             v11 = data_02147960;

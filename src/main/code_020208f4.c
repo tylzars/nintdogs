@@ -15,6 +15,7 @@
 #include "itcm/code_01ff8058.h"
 #include "registers.h"
 #include "code_02074848.h"
+#include "code_02099940.h"
 
 
 u8 data_02134fa8[5][5] = {

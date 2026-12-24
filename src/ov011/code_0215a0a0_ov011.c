@@ -82,7 +82,7 @@ struct Unkov011_0215ab48 *func_ov011_0215ab48(struct Unk0207d42cB **a0) {
 
     v1 = func_020038a8(a0, 0x908);
     v1->mUnk_00 = 0;
-    v1->mUnk_04 = (struct Unk020c8068 *) func_020c8068(a0, 0, 0xa4, 0);
+    v1->mUnk_04 = func_020c8068(a0, 0, 0xa4, 0);
     v1->mUnk_04->mUnk_74 = (s32(*)()) func_ov011_0215ac2c;
     b0 = 0;
     MIi_CpuClear16(*(u16 *) &b0, &v1->mUnk_08, 0x85c);
@@ -146,7 +146,7 @@ void *func_ov011_0215a8cc(struct Unk0207d42cB **a0) {
     struct Unkov011_0215a8ccZ b0;
 
     func_020c9304(a0);
-    func_020ca368(data_ov011_0215b3c4->mUnk_04->mUnk_98);
+    func_020ca368(&data_ov011_0215b3c4->mUnk_04->mUnk_98);
     v1 = func_020ca3a8(a0, func_020c74f0(a0, 0));
     v2 = func_020ca3a8(a0, func_020c710c(a0));
     func_020c8000(data_ov011_0215b3c4->mUnk_04);
@@ -240,7 +240,7 @@ static inline void func_ov011_0215a184_inline(s32 a0) {
 }
 
 void func_ov011_0215a184(void) {
-    struct Unk020c7b00 *v1;
+    struct Unk020c7c48W *v1;
     u16 v2;
     u16 v3;
     s16 *v4;
@@ -355,7 +355,8 @@ void func_ov011_0215a184(void) {
     G3X_SetToonTable(data_ov011_0215b358);
     func_020ca618(data_ov011_0215b3c4->mUnk_00);
     if (v1->mUnk_94 != 0) {
-        v10 = v1->mUnk_94->mUnk_74;
+        v6 = v1->mUnk_94;
+        v10 = v6->mUnk_74;
         for (v8 = 0; v8 < 3; v8++) {
             b1[v8] = v10->mUnk_20;
         }
@@ -380,7 +381,7 @@ s32 func_ov011_0215a0a0(void) {
             v1 = 0;
         }
         func_02003fa4();
-        func_020c7bb0((struct Unk020c7b00 *) data_ov011_0215b3c4->mUnk_04);
+        func_020c7bb0(data_ov011_0215b3c4->mUnk_04);
         func_02003eec();
     } while (v1 != 0);
     func_02003cf0(0x3c);

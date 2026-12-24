@@ -10,6 +10,7 @@
 #include "main/code_02037130.h"
 #include "ov003/code_021947a4.h"
 #include "itcm/code_01ff8058.h"
+#include "code_02099940.h"
 
 s8 data_0213f5ec[137][12] = {{0x64, 0x64, 0x64, 0x64, 0x64, 0x64, 0x64, -100, -100, 0, 0, 0},
                              {0x64, -100, 0x64, 0x64, -100, 0x64, -100, -100, 0x64, 0, 0, 0},

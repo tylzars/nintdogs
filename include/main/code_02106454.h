@@ -3,19 +3,10 @@
 #include "types.h"
 #include "code_0200347c.h"
 
-struct Unk02106454V;
 struct Unk02106454X;
 struct Unk02106454Y;
 struct Unk02107b64;
 struct Unk02145f98B;
-
-struct Unk02106454V {
-    /* 000 */ s32 pad_00[30];
-    /* 078 */ u16 mUnk_78;
-    /* 07a */ u8 pad_7a[0x5c6];
-    /* 640 */ s32 mUnk_640;
-    /* 644 */ s32 mUnk_644;
-};
 
 struct Unk02106454Y {
     /* 0 */ s16 mUnk_00;

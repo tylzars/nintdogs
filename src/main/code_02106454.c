@@ -72,14 +72,14 @@ void func_02106454(struct Unk02106454X *a0) {
     s32 v22;
     void *v23;
     void *v24;
-    struct Unk02106454V *v25;
+    struct Unk020cf098 *v25;
     s32 v26;
     s32 v28;
     s32 v29;
     s32 v30;
     struct Unk02107b64 *v27;
     void *v31;
-    struct Unk02106454V *v32;
+    struct Unk020cf098 *v32;
     s32 v33;
 
     v1 = &a0->mUnk_1cb8;
@@ -143,10 +143,10 @@ void func_02106454(struct Unk02106454X *a0) {
     do {
         v23 = func_01ffdb08((s16) v13);
         if (v23 != 0 && (v24 = func_020280e4(v23)) != 0) {
-            v25 = (struct Unk02106454V *) func_0202816c(v23);
-            if (v25->mUnk_640 == 0xffff && v25->mUnk_644 == 0xffff) {
+            v25 = func_0202816c(v23);
+            if (v25->mUnk_640.mUnk_00 == 0xffff && v25->mUnk_640.mUnk_04 == 0xffff) {
                 func_020f1ba4(v22, v14, v13 + 0x17, v13 + 3, v24);
-            } else if (func_020d0298((struct Unk020cf098 *) v25) != 0) {
+            } else if (func_020d0298(v25) != 0) {
                 func_020f1ba4(v21, v14, v13 + 0x17, v13, v24);
             } else {
                 func_020f1ba4(v20, v14, v13 + 0x17, v13 + 6, v24);
@@ -181,11 +181,11 @@ void func_02106454(struct Unk02106454X *a0) {
         v30 = 0;
         v31 = func_01ffdb08((s16) v26);
         if (v31 != 0) {
-            v32 = (struct Unk02106454V *) func_0202816c(v31);
-            if (v32->mUnk_78 != 0) {
-                if (func_020d0298((struct Unk020cf098 *) v32) != 0) {
+            v32 = func_0202816c(v31);
+            if (v32->mUnk_78[0] != 0) {
+                if (func_020d0298(v32) != 0) {
                     v30 = 1;
-                } else if (v32->mUnk_640 != 0xffff || v32->mUnk_644 != 0xffff) {
+                } else if (v32->mUnk_640.mUnk_00 != 0xffff || v32->mUnk_640.mUnk_04 != 0xffff) {
                     v30 = 1;
                 }
             }

@@ -25,7 +25,7 @@ struct Unkov005_0215a408Y {
     /* 3b4 */ Vec3 mUnk_3b4;
     /* 3c0 */ Vec3 mUnk_3c0[16];
     /* 480 */ u8 pad_480[0x568];
-    /* 9e8 */ struct Unk02027f7cB *mUnk_9e8;
+    /* 9e8 */ struct Unk020cf098 *mUnk_9e8;
 };
 
 struct Unkov005_0215aabcZ {

@@ -92,7 +92,7 @@ void func_021005d8(struct Unk020ffcb4 *a0) {
     s32 v31;
     s32 v32;
     void *v33;
-    struct Unk020c7b00 *v34;
+    struct Unk020c7c48W *v34;
     s32 v35;
     s32 v30;
     struct Unk020cf098 *v37;

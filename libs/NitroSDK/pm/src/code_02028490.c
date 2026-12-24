@@ -19,6 +19,7 @@
 #include "itcm/code_01ff8058.h"
 #include "main/code_020dbb00.h"
 #include "registers.h"
+#include "code_02099940.h"
 
 struct Unk02139dd0 data_02139dd0 = {0, 3, 3, 3, 4, 4, 4, 5, 6, 5, 6, 5, 6, 7, 8};
 

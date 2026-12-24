@@ -6,9 +6,8 @@
 #include "matrix_4x3_basic_2.h"
 #include "code_020742bc.h"
 
-struct Unk02027f7cC;
 struct Unk0204103c;
-struct Unk02027f7cB;
+struct Unk020cf098;
 struct Unk02041288;
 struct Unk0206ccdc;
 struct Unk0206ccdcC;
@@ -32,14 +31,14 @@ struct Unk0204103c {
     /* 138 */ u16 mUnk_138[424];
     /* 488 */ s32 mUnk_488;
     /* 48c */ u8 pad_48c[0x55c];
-    /* 9e8 */ struct Unk02027f7cB *mUnk_9e8;
+    /* 9e8 */ struct Unk020cf098 *mUnk_9e8;
 };
 
 struct Unk02041288 {
     /* 000 */ u8 pad_00[0xd2];
     /* 0d2 */ u8 mUnk_d2;
     /* 0d3 */ u8 pad_d3[0x915];
-    /* 9e8 */ struct Unk02027f7cB *mUnk_9e8;
+    /* 9e8 */ struct Unk020cf098 *mUnk_9e8;
 };
 
 struct Unk0206ccdcC {
@@ -405,7 +404,7 @@ struct Unk0203ec80J {
     /* 950 */ Vec3 mUnk_950;
     /* 95c */ struct Unk0208aa80Z mUnk_95c;
     /* 9d4 */ u8 pad_9d4[0x14];
-    /* 9e8 */ struct Unk02027f7cB *mUnk_9e8;
+    /* 9e8 */ struct Unk020cf098 *mUnk_9e8;
 };
 
 struct Unk0203ec80K {

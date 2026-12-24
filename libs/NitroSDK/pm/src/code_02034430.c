@@ -4,6 +4,7 @@
 #include "code_02009688.h"
 #include "code_0200d7d0.h"
 #include "code_020a54c0.h"
+#include "code_02099940.h"
 
 s32 func_02034430(void *a0, struct Unk0202a610 *a1, s32 a2) {
     struct Unk02027f7c *v0;

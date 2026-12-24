@@ -305,7 +305,7 @@ s32 func_020db208(struct Unk02159e84 *a0) {
             for (v26 = 0; v26 < 3; v26++) {
                 v27 = func_020d049c(v26);
                 if (v25->mUnk_640 == v27->mUnk_640.mUnk_00 && v25->mUnk_644 == v27->mUnk_640.mUnk_04) {
-                    if (v25->mUnk_648 == v27->mUnk_648 && v25->mUnk_64a == v27->mUnk_64a) {
+                    if (v25->mUnk_648 == v27->mUnk_640B.mUnk_08 && v25->mUnk_64a == v27->mUnk_640B.mUnk_0a) {
                         func_020cdfd4(v22);
                         v1 = 0;
                     }

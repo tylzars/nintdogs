@@ -7,6 +7,7 @@
 #include "code_0202a610.h"
 #include "fixed_arctangent.h"
 #include "main/code_0202e1e0.h"
+#include "code_02099940.h"
 
 s32 func_0202dff8(s32 a0, u32 a1) {
     switch (a0) {

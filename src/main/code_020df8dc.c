@@ -456,7 +456,7 @@ u16 *func_020dfa74(s32 a0, s32 a1) {
         case 0x30002:
             v2 = func_01ffdb08(func_020a5d54());
             if (v2 != 0) {
-                v1 = ((struct Unk020cf098 *) func_0202816c(v2))->mUnk_78;
+                v1 = func_0202816c(v2)->mUnk_78;
             }
             break;
         case 0x30005:
@@ -479,7 +479,7 @@ u16 *func_020df9f4(s32 a0, s32 a1) {
         case 0x30002:
             v2 = func_01ffdb08(0);
             if (v2 != 0) {
-                v1 = ((struct Unk020cf098 *) func_0202816c(v2))->mUnk_78;
+                v1 = func_0202816c(v2)->mUnk_78;
             }
             break;
         case 0x30005:
@@ -505,8 +505,7 @@ u16 *func_020df8dc(s32 a0, s32 a1) {
     switch (a0) {
         case 0x30000:
             if (a1 == 1) {
-                v1 = &func_020cf098((struct Unk020cf098 *) func_0202816c(func_01ffdb08(data_02159e7c->mUnk_1c)))
-                          ->mUnk_0c;
+                v1 = &func_020cf098(func_0202816c(func_01ffdb08(data_02159e7c->mUnk_1c)))->mUnk_0c;
             }
             break;
         case 0x30002:
@@ -530,7 +529,7 @@ u16 *func_020df8dc(s32 a0, s32 a1) {
                     }
                     break;
             }
-            v1 = ((struct Unk020cf098 *) func_0202816c(func_01ffdb08(v2)))->mUnk_78;
+            v1 = func_0202816c(func_01ffdb08(v2))->mUnk_78;
             break;
         case 0x30005:
             v6 = func_01ffdb08(func_020a5d54());

@@ -180,7 +180,7 @@ void func_020de854(struct Unk0203b934_108 *a0) {
         v7 = func_020a5d54();
         if (v7 >= 0) {
             v8 = func_01ffdb08(v7);
-            v12 = (struct Unk020cf098 *) func_0202816c(v8);
+            v12 = func_0202816c(v8);
             v9 = data_0214d750;
             v10 = func_020cfcd4(v12, &v9->mUnk_1c, &v9->mUnk_2c);
             func_02028174(v8);

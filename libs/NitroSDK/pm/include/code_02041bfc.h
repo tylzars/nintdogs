@@ -6,26 +6,22 @@
 #include "model_set_and_texture_getters.h"
 #include "screen_data_unpack.h"
 #include "sound_archive_open_and_lookup.h"
+#include "code_0200c0d8.h"
 
 struct Unk02041bfcB;
 struct Unk02072054;
 struct Unk0207d42cB;
 struct Unk0207e0d0;
 struct Unk02087f84;
-struct Unk020c7b00;
 struct Unk020c7c48;
 struct Unk020c7c48B;
 struct Unk020c7c48W;
 struct Unk02158accB;
-struct Unk020c7c48X;
-struct Unk020c7c48Y;
-struct Unk020c7c48Z;
 struct Unk020ca4b8;
 struct Unk020ca4b8B;
 struct Unk020ca4b8C;
 struct Unk020ca4f4;
 struct Unk020ca574;
-struct Unk021249c8;
 struct Unk02140fe8;
 struct Unk0214cf5cB;
 struct Unk0214da84;
@@ -76,84 +72,37 @@ struct Unk020c7c48 {
     /* 4 */ struct Unk02158accB *mUnk_04[2];
 };
 
-struct Unk020c7b00 {
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u8 mUnk_04[0x20];
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 pad_2c[7];
-    /* 48 */ struct Unk020ca4b8 mUnk_48;
-    /* 5c */ s32 pad_5c[4];
-    /* 6c */ struct Unk0207d42cB **mUnk_6c;
-    /* 70 */ struct Unk0207d42cB **mUnk_70;
-    /* 74 */ s32 (*mUnk_74)();
-    /* 78 */ u8 pad_78[0x2];
-    /* 7a */ s16 mUnk_7a;
-    /* 7c */ u16 mUnk_7c;
-    /* 7e */ u8 pad_7e[0x2];
-    /* 80 */ s32 mUnk_80;
-    /* 84 */ s32 mUnk_84;
-    /* 88 */ NNSG2dBinaryFileHeader *mUnk_88;
-    /* 8c */ Unk02085d14 *mUnk_8c;
-    /* 90 */ struct Unk0214cf5cB *mUnk_90;
-    /* 94 */ struct Unk020c4238 *mUnk_94;
-    /* 98 */ u8 mUnk_98[0x8];
-    /* a0 */ NNSG3dResFileHeader *mUnk_a0;
-    /* a4 */ s32 pad_a4[3];
-    /* b0 */ s32 mUnk_b0;
-    /* b4 */ s32 pad_b4[1];
-    /* b8 */ s32 mUnk_b8;
-    /* bc */ s32 pad_bc[1];
-    /* c0 */ struct Unk020c7c48 mUnk_c0;
-};
-
 struct Unk020c7c48B {
     /* 0000 */ u8 pad_00[0x5000];
     /* 5000 */ struct Unk02087f84 mUnk_5000;
 };
 
-struct Unk020c7c48X {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ s16 mUnk_02;
-    /* 4 */ struct Unk020c7c48Y *mUnk_04[2];
-};
-
 struct Unk020c7c48W {
     /* 00 */ s16 mUnk_00;
     /* 02 */ u16 mUnk_02;
-    /* 04 */ u8 mUnk_04[0xc];
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 pad_14[13];
-    /* 48 */ u8 mUnk_48[0x24];
-    /* 6c */ void *mUnk_6c;
-    /* 70 */ void *mUnk_70;
+    /* 04 */ FSFile mUnk_04;
+    /* 48 */ struct Unk020ca4b8 mUnk_48;
+    /* 5c */ u8 pad_5c[0x10];
+    /* 6c */ struct Unk0207d42cB **mUnk_6c;
+    /* 70 */ struct Unk0207d42cB **mUnk_70;
     /* 74 */ s32 (*mUnk_74)();
-    /* 78 */ u8 pad_78[0x2];
+    /* 78 */ u16 mUnk_78;
     /* 7a */ u16 mUnk_7a;
     /* 7c */ u16 mUnk_7c;
     /* 7e */ u8 pad_7e[0x2];
     /* 80 */ u32 mUnk_80;
     /* 84 */ FSArchive *mUnk_84;
-    /* 88 */ void *mUnk_88;
-    /* 8c */ void *mUnk_8c;
+    /* 88 */ NNSG2dBinaryFileHeader *mUnk_88;
+    /* 8c */ Unk02085d14 *mUnk_8c;
     /* 90 */ struct Unk0214cf5cB *mUnk_90;
     /* 94 */ void *mUnk_94;
-    /* 98 */ u8 mUnk_98[0x1c];
+    /* 98 */ struct Unk020ca2bc mUnk_98;
+    /* ac */ u8 pad_ac[0x4];
+    /* b0 */ s32 mUnk_b0;
     /* b4 */ s32 mUnk_b4;
-    /* b8 */ s32 pad_b8[1];
+    /* b8 */ s32 mUnk_b8;
     /* bc */ s32 mUnk_bc;
-    /* c0 */ struct Unk020c7c48X mUnk_c0;
-};
-
-struct Unk020c7c48Z {
-    /* 0 */ s32 pad_00[3];
-    /* c */ s32 mUnk_0c;
-};
-
-struct Unk020c7c48Y {
-    /* 0000 */ s32 pad_00[5120];
-    /* 5000 */ struct Unk020c7c48Z mUnk_5000;
+    /* c0 */ struct Unk020c7c48 mUnk_c0[6];
 };
 
 struct Unk020ca4b8B {

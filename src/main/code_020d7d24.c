@@ -108,7 +108,7 @@ struct Unk02159e74B *func_020d7f64(void *a0, void *a1) {
         case 0xc:
             v7 = func_020ce154(data_02159e80->mUnk_04[0]);
             v1->mUnk_20 = 1;
-            v1->mUnk_24[0] = (struct Unk020d62d8 *) func_020c69a0(a0, v7->mUnk_00);
+            v1->mUnk_24[0] = func_020c69a0(a0, v7->mUnk_00);
             v8 = 0;
             v9 = &data_02159e7c->mUnk_20;
             do {
@@ -127,7 +127,7 @@ struct Unk02159e74B *func_020d7f64(void *a0, void *a1) {
             do {
                 v11 = data_02159e80->mUnk_04[v4];
                 if (v11 >= 0) {
-                    v1->mUnk_24[v4] = (struct Unk020d62d8 *) func_020c69a0(a0, func_020ce154(v11)->mUnk_00);
+                    v1->mUnk_24[v4] = func_020c69a0(a0, func_020ce154(v11)->mUnk_00);
                 }
                 v4++;
             } while (v4 < 2);
@@ -182,7 +182,7 @@ struct Unk02159e74B *func_020d7f64(void *a0, void *a1) {
                 do {
                     v28 = &(&data_02159e7c->mUnk_20)[v25];
                     b8 = v27;
-                    func_020c6858((struct Unk020cf098 **) &v1->mUnk_24[v25], &b8, a0, v25);
+                    func_020c6858(&v1->mUnk_24[v25], &b8, a0, v25);
                     v28->mUnk_04 = v1->mUnk_24[v25];
                     v28->mUnk_08 = b8;
                     v25++;

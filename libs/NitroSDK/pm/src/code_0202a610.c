@@ -15,6 +15,7 @@
 #include "ov004/code_0216a5a4.h"
 #include "ov004/code_0216ae44.h"
 #include "code_02074848.h"
+#include "code_02099940.h"
 
 s32 func_0202afd4(struct Unkov004_0216ae44 *a0) {
     s32 v1;

@@ -14,6 +14,7 @@
 #include "code_02038ce8.h"
 #include "fixed_arctangent.h"
 #include "fixed_divide_and_square_root.h"
+#include "code_02099940.h"
 
 static inline s32 func_02038588_inline(s32 a0) {
     if (a0 < 0xccd) {

@@ -8,6 +8,7 @@
 #include "code_02026bfc.h"
 #include "code_02034b38.h"
 #include "main/data_0213aa1c.h"
+#include "code_02099940.h"
 
 s32 func_02020884(struct Unk02025bfc *a0) {
     s32 v1;

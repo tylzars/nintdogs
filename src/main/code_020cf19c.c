@@ -58,11 +58,11 @@ s32 func_020cfcd4(struct Unk020cf098 *a0, struct RTCDate *a1, struct RTCTime *a2
     s32 v2;
     s16 v3;
     s16 v4;
-    struct Unk020cfcd4B *v5;
+    struct Unk020208f4K *v5;
     s32 v6;
     s16 v7;
     s16 v8;
-    struct Unk020cfcd4B *v9;
+    struct Unk020208f4K *v9;
     s32 v10;
 
     v1 = &a0->mUnk_848;

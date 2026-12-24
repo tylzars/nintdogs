@@ -50,7 +50,7 @@ struct Unk02145f98B data_0214bad4 = {0,
 void func_02121e38(struct Unk02121e38Z *a0) {
     s32 i;
     void *v1;
-    struct Unk02121e38Y *v5;
+    struct Unk020cf098 *v5;
     NNSG2dBinaryFileHeader *v6;
     void *v7;
     void *v8;
@@ -60,7 +60,7 @@ void func_02121e38(struct Unk02121e38Z *a0) {
 
     v11 = &a0->mUnk_1d00;
     v1 = func_01ffdb08((s16) v11->mUnk_04);
-    v5 = (struct Unk02121e38Y *) func_0202816c(v1);
+    v5 = func_0202816c(v1);
     a0->mUnk_08 = 0;
     a0->mUnk_00 = 0;
     a0->mUnk_04 = a0->mUnk_00;
@@ -108,13 +108,13 @@ void func_02121e38(struct Unk02121e38Z *a0) {
                               func_020cbbe8(data_02159e30->mUnk_0c, 0xf46, 0));
                 break;
             case 7:
-                if (func_020d0298((struct Unk020cf098 *) v5) != 0) {
+                if (func_020d0298(v5) != 0) {
                     struct Unk02121e38T b292;
 
                     func_020cf170(&b292);
                     func_020f1ba4(0, v9, data_02131a38[i], data_02131a48[i], b292.mUnk_0c);
                 } else {
-                    struct Unk020cf000 *v61 = func_020cf098((struct Unk020cf098 *) v5);
+                    struct Unk020cf000 *v61 = func_020cf098(v5);
 
                     if (v61 != NULL) {
                         func_020f1ba4(0, v9, data_02131a38[i], data_02131a48[i], &v61->mUnk_0c);

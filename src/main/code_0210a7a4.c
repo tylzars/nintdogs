@@ -25,6 +25,7 @@
 #include "ov004/code_0215a0a0_ov004.h"
 #include "screen_data_unpack.h"
 #include "tick_counter_and_alarm_init.h"
+#include "code_02099940.h"
 
 s32 data_02147958 = -1;
 s32 data_0214795c = -1;
@@ -510,7 +511,7 @@ void func_0210aa68(struct Unk0210a860 *a0) {
 
 void func_0210a860(struct Unk0210a860 *a0) {
     struct Unk0210a860B b0[3];
-    s16 *v1;
+    struct Unk020cf098 *v1;
     s32 i;
     s32 v2;
     s32 v4;
@@ -519,11 +520,11 @@ void func_0210a860(struct Unk0210a860 *a0) {
     s32 v6;
     struct Unk0210a860B *v7;
 
-    v1 = (s16 *) func_0202816c((struct Unk02027f7c *) a0->mUnk_04);
+    v1 = func_0202816c((struct Unk02027f7c *) a0->mUnk_04);
     v2 = 0;
-    b0[0].mUnk_00 = v1 + 0x3e8;
-    b0[1].mUnk_00 = v1 + 0x3ec;
-    b0[2].mUnk_00 = v1 + 0x3f0;
+    b0[0].mUnk_00 = &v1->mUnk_7d0.mUnk_00;
+    b0[1].mUnk_00 = &v1->mUnk_7d8.mUnk_00;
+    b0[2].mUnk_00 = &v1->mUnk_7e0.mUnk_00;
     v3 = 0;
     v4 = -1;
     for (i = 0; i < 3; i++) {

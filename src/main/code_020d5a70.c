@@ -171,8 +171,8 @@ s32 func_020d6384(void) {
 
 void func_020d62d8(s32 a0) {
     s16 v2;
-    struct Unk020d62d8 *v4;
-    struct Unk020c7b00 *v5;
+    struct Unk020cf098 *v4;
+    struct Unk020c7c48W *v5;
     s32 b0;
 
     b0 = OS_GetTick();
@@ -190,7 +190,7 @@ void func_020d62d8(s32 a0) {
 s32 func_020d626c(void) {
     s32 v1;
     s16 v2;
-    struct Unk020c7b00 *v3;
+    struct Unk020c7c48W *v3;
 
     v1 = 1;
     v2 = 0;
@@ -331,8 +331,8 @@ struct Unk020f73ecY *func_020d5df4(s32 a0, s32 a1) {
 }
 
 void func_020d5d94(s32 a0) {
-    struct Unk020d62d8 *v1;
-    struct Unk020c7b00 *v2;
+    struct Unk020cf098 *v1;
+    struct Unk020c7c48W *v2;
 
     v1 = data_02159e74->mUnk_24[0];
     v2 = func_020449ac(0);
@@ -345,8 +345,8 @@ void func_020d5d94(s32 a0) {
 }
 
 void func_020d5d28(s32 a0) {
-    struct Unk020d62d8 *v1;
-    struct Unk020c7b00 *v2;
+    struct Unk020cf098 *v1;
+    struct Unk020c7c48W *v2;
 
     v1 = data_02159e74->mUnk_24[0];
     v2 = func_020449ac(0);
@@ -360,7 +360,7 @@ void func_020d5d28(s32 a0) {
 
 void func_020d5cb8(void) {
     s16 v1;
-    struct Unk020c7b00 *v2;
+    struct Unk020c7c48W *v2;
 
     v1 = 0;
     if (data_02159e74->mUnk_20 > 0) {

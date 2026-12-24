@@ -3,13 +3,13 @@
 #include "types.h"
 #include "code_02099940.h"
 
+struct Unk0202333cX;
+struct Unk020208f4K;
 struct Unk020cf098;
 struct Unk020cfe48;
-struct Unk020cfcd4B;
 struct Unk020d049cZ;
 struct Unk020d0668;
 struct Unk020d154c;
-struct Unk020d62d8;
 
 struct Unk020d049cZ {
     /* 000 */ s32 pad_00[1];
@@ -24,13 +24,13 @@ s32 func_020cfe78(struct Unk020cf098 *a0, struct Unk020cfe48 *a1);
 void func_020cffa8(struct Unk020cf098 *a0, s32 a1);
 s32 func_020d0010(struct Unk020cf098 *a0, s32 a1, s32 a2, s32 a3);
 void func_020d00dc(struct Unk020cf098 *a0, s32 a1, s32 a2);
-void func_020d0108(struct Unk020cfcd4B *a0, u16 *a1);
+void func_020d0108(struct Unk020208f4K *a0, u16 *a1);
 struct Unk020cf098 *func_020d0174(struct Unk020cf098 *a0, u16 *a1);
 void func_020d01e0(struct Unk020cf098 *a0);
 s32 func_020d01f8(void);
 s32 func_020d0248(void);
 s32 func_020d0298(struct Unk020cf098 *a0);
-void func_020d0304(struct Unk020d62d8 *a0, s32 a1);
+void func_020d0304(struct Unk020cf098 *a0, s32 a1);
 void func_020d03b4(s32 a0);
 void func_020d03ec(s32 a0);
 void func_020d0454(void *a0, s32 a1);

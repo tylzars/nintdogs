@@ -10,7 +10,7 @@ struct Unkov003_02170478Z;
 
 struct Unk020240d0Z {
     /* 000 */ s32 pad_00[634];
-    /* 9e8 */ struct Unk02027f7cB *mUnk_9e8;
+    /* 9e8 */ struct Unk020cf098 *mUnk_9e8;
 };
 
 struct Unk02154520 {

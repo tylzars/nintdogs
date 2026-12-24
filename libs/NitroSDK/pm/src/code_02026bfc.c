@@ -16,6 +16,7 @@
 #include "itcm/code_01ff8058.h"
 #include "main/code_020dbb00.h"
 #include "main/data_0213aa1c.h"
+#include "code_02099940.h"
 
 struct Unk021390a8 data_021390a8[15] = {
     {{-1, 1, -1, -1, 1, -1, 1, 1, 1, 1, 1, 0, 1, 1, -1}}, {{-1, 0, -1, -1, 0, -1, -1, 0, 0, 0, 0, 0, 0, 0, 0}},
@@ -236,7 +237,7 @@ s32 func_02027418(struct Unk02027418 *a0) {
 }
 
 s32 func_020273e0(struct Unk020273e0 *a0) {
-    struct Unk02027f7cB *v1;
+    struct Unk020cf098 *v1;
     s32 v2;
 
     v1 = a0->mUnk_9e8;

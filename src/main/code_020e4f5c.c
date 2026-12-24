@@ -300,7 +300,7 @@ u16 *func_020e54bc(s32 a0) {
 
     v1 = 0;
     if (a0 == 0x30002) {
-        v1 = ((struct Unk020cf098 *) func_0202816c(func_01ffdb08(data_02159e7c->mUnk_0e)))->mUnk_78;
+        v1 = func_0202816c(func_01ffdb08(data_02159e7c->mUnk_0e))->mUnk_78;
     }
     return v1;
 }
@@ -460,7 +460,7 @@ void func_020e4f5c(struct Unk020e4f08 *a0) {
             a0->mUnk_0c = 1;
             a0->mUnk_18 = 9;
             v3 = func_01ffdb08(data_02159e7c->mUnk_0e);
-            func_020e4f5c_inline2((struct Unk020cd6bc *) (func_0202816c(v3) + 0x834));
+            func_020e4f5c_inline2(&func_0202816c(v3)->mUnk_834);
             func_02028174(v3);
             return;
         case 0xb:

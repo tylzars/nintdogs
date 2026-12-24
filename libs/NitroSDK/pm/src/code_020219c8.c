@@ -12,6 +12,7 @@
 #include "code_02096a2c.h"
 #include "code_020a54c0.h"
 #include "main/code_020208f4.h"
+#include "code_02099940.h"
 
 s32 (*data_0213845c[3])() = {(s32(*)()) func_02008198, (s32(*)()) func_02008180, (s32(*)()) func_02008168};
 s32 (*data_02138468[3])() = {(s32(*)()) func_020081e0, (s32(*)()) func_020081c8, (s32(*)()) func_020081b0};

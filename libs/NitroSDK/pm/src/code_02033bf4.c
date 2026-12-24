@@ -11,6 +11,7 @@
 #include "code_020a54c0.h"
 #include "itcm/code_01ff8058.h"
 #include "main/code_020dbb00.h"
+#include "code_02099940.h"
 
 static inline struct Unk021249c8 *func_02034208_inline(s16 a0) {
     if (a0 < 0 || data_021555f8->mUnk_20 <= a0) {

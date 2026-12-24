@@ -43,7 +43,7 @@ void func_020eb0d8(struct Unk0203b934_108 *a0) {
     struct Unk0209d90cW *v9;
     s32 v10;
     void *v11;
-    s32 v12;
+    struct Unk020cf098 *v12;
     s32 v13;
     u16 v15;
     s32 v14;

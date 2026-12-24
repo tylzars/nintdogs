@@ -72,7 +72,7 @@ void func_0210717c(void) {
     s32 v1;
     void *v2;
     u16 v3;
-    struct Unk020c7b00 *v4;
+    struct Unk020c7c48W *v4;
     struct Unk0214cf5cB *v6;
     struct Unk020fc3f4 *v5;
     s32 v7;
@@ -223,7 +223,7 @@ static inline s32 func_02106bcc_inline(s32 a0) {
     v1 = 0;
     v2 = func_01ffdb08((s16) a0);
     if (v2 != 0) {
-        v3 = (struct Unk020cf098 *) func_0202816c(v2);
+        v3 = func_0202816c(v2);
         if ((v3->mUnk_640.mUnk_00 == 0xffff && v3->mUnk_640.mUnk_04 == 0xffff) || func_020d0298(v3) == 0) {
             v1 = 1;
         }
@@ -271,7 +271,7 @@ s32 func_02106e6c(s32 a0) {
     v1 = 0;
     v2 = func_01ffdb08((s16) a0);
     if (v2 != 0) {
-        v3 = (struct Unk020cf098 *) func_0202816c(v2);
+        v3 = func_0202816c(v2);
         if ((v3->mUnk_640.mUnk_00 == 0xffff && v3->mUnk_640.mUnk_04 == 0xffff) || func_020d0298(v3) == 0) {
             v1 = 1;
         }

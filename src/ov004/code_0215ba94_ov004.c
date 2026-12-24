@@ -17,6 +17,7 @@
 #include "ov004/code_0215e750.h"
 #include "ov004/code_0216ae44.h"
 #include "vram_transfer_queue.h"
+#include "code_02099940.h"
 
 static inline u16 func_ov004_0215ba94_inline(u16 a0) {
     s32 v1 = data_ov004_0216e3c0->mUnk_36c0 * 0x10dcd + 1;
@@ -165,12 +166,11 @@ void func_ov004_0215ba94(void) {
                         if (data_ov004_0216e3c0->mUnk_36c4->mUnk_2319 < 0) {
                             func_020ce8e0(-0xa);
                         }
-                        j = data_ov004_0216e3c0->mUnk_36c4->mUnk_2314 +
-                            ((struct Unk02027f7cB *) func_0202816c(v2))->mUnk_76;
+                        j = data_ov004_0216e3c0->mUnk_36c4->mUnk_2314 + func_0202816c(v2)->mUnk_76;
                         if (j >= 0x12c) {
                             j = 0x12c;
                         }
-                        ((struct Unk02027f7cB *) func_0202816c(v2))->mUnk_76 = j;
+                        func_0202816c(v2)->mUnk_76 = j;
                         func_02028174(v2);
                         func_0208df98(0xb4);
                         v1 = 1;
@@ -214,10 +214,9 @@ void func_ov004_0215ba94(void) {
                             func_ov004_0215ba94_inline3(data_ov004_0216e3c0->mUnk_1d -
                                                         data_ov004_0216e3c0->mUnk_36c4->mUnk_2268[i].mUnk_01[0]) <
                                 0xd) {
-                            *(struct Unk02131b48 *) data_ov004_0216e3c0->mUnk_33a0 = *func_0211a1f8(0, 0, 0);
+                            data_ov004_0216e3c0->mUnk_33a0 = *func_0211a1f8(0, 0, 0);
                         } else {
-                            *(struct Unk02131b48 *) data_ov004_0216e3c0->mUnk_33a0 =
-                                *func_0211a1f8(func_02027c48(v2), 0, 0);
+                            data_ov004_0216e3c0->mUnk_33a0 = *func_0211a1f8(func_02027c48(v2), 0, 0);
                         }
                         func_02028fd4(v2, 0x53, 1);
                         func_0208deb4(0, 0x96);
@@ -249,9 +248,9 @@ void func_ov004_0215ba94(void) {
                                 func_ov004_0215ba94_inline3(data_ov004_0216e3c0->mUnk_1d -
                                                             data_ov004_0216e3c0->mUnk_36c4->mUnk_2275[i].mUnk_01[0]) <
                                     0xd) {
-                                *(struct Unk02131b48 *) v9->mUnk_33a0 = *func_0211a1f8(0, 0, 2);
+                                v9->mUnk_33a0 = *func_0211a1f8(0, 0, 2);
                             } else {
-                                *(struct Unk02131b48 *) v9->mUnk_33a0 = *func_0211a1f8(func_02027c48(v2), 0, 2);
+                                v9->mUnk_33a0 = *func_0211a1f8(func_02027c48(v2), 0, 2);
                             }
                             v9->mUnk_33ac = 0x70;
                         } else {

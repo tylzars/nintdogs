@@ -39,6 +39,7 @@
 #include "code_0202ba94.h"
 #include "code_02033bf4.h"
 #include "main/data_0213aa1c.h"
+#include "code_02099940.h"
 
 s16 data_02139a84[5] = {0, 1, 2, 3, 3};
 
@@ -887,7 +888,7 @@ void func_01ffb34c(void *a0) {
     s32 v30;
     s32 v29;
     const struct Unk0212c9dc *v28;
-    struct Unk020c8068 *v27;
+    struct Unk020c7c48W *v27;
 
     v1 = p->mUnk_98;
     v4 = p->mUnk_93;

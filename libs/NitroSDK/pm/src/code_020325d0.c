@@ -3,6 +3,7 @@
 #include "code_020080c8.h"
 #include "code_0200c0d8.h"
 #include "main/code_02037130.h"
+#include "code_02099940.h"
 
 s32 func_0203278c(struct Unk0200cf88 *a0, s32 a1) {
     s32 v1;

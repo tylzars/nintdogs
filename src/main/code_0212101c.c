@@ -112,7 +112,7 @@ struct Unk020edc34 *func_02121b24(void) {
 }
 
 void func_0212172c(struct Unk02120a10 *a0) {
-    s32 v1;
+    struct Unk020cf098 *v1;
     NNSG2dBinaryFileHeader *v2;
     void *v3;
     void *v4;
@@ -152,9 +152,9 @@ void func_0212172c(struct Unk02120a10 *a0) {
 
     v35 = (s32) &a0->mUnk_1d08;
     v1 = func_0202816c(func_01ffdb08((s16) ((s32 *) v35)[1]));
-    b48[0] = &((struct Unk020cf098 *) v1)->mUnk_7d0;
-    b48[1] = &((struct Unk020cf098 *) v1)->mUnk_7d8;
-    b48[2] = &((struct Unk020cf098 *) v1)->mUnk_7e0;
+    b48[0] = &v1->mUnk_7d0;
+    b48[1] = &v1->mUnk_7d8;
+    b48[2] = &v1->mUnk_7e0;
     a0->mUnk_08 = 0;
     a0->mUnk_00 = 0;
     a0->mUnk_04 = a0->mUnk_00;

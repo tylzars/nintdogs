@@ -4,6 +4,7 @@
 #include "code_0200c0d8.h"
 #include "code_020142a4.h"
 #include "itcm/code_01ff8058.h"
+#include "code_02099940.h"
 
 static inline void func_0202532c_inline(struct Unk0202532c *a0, s32 a1) {
     if (a0->mUnk_ac != 0) {

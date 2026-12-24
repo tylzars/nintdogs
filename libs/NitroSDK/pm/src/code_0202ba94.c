@@ -17,6 +17,7 @@
 #include "code_02053508.h"
 #include "code_02054b30.h"
 #include "itcm/code_01ff8058.h"
+#include "code_02099940.h"
 
 static inline void func_0202c2b8_inline(struct Unk020b89fc *a0, s32 a1) {
     a0->mUnk_6c = a1;

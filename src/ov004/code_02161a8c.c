@@ -196,7 +196,7 @@ void func_ov004_02161a8c(void *a0) {
     data_ov004_0216e3c0->mUnk_1c = 0x20;
     data_ov004_0216e3c0->mUnk_1d = 0x17;
     data_ov004_0216e3c0->mUnk_00 = 0;
-    data_ov004_0216e3c0->mUnk_24 = *(u16 *) ((u8 *) func_0202816c(v1) + 0x76);
+    data_ov004_0216e3c0->mUnk_24 = func_0202816c(v1)->mUnk_76;
     data_ov004_0216e3c0->mUnk_04 = 0;
     data_ov004_0216e3c0->mUnk_08 = 0;
     data_ov004_0216e3c0->mUnk_0c = 0;

@@ -5,6 +5,7 @@
 #include "code_02038ce8.h"
 #include "fixed_divide_and_square_root.h"
 #include "itcm/code_01ff8058.h"
+#include "code_02099940.h"
 
 s32 func_02036c18(void *a0, s32 a1, s32 a2) {
     struct Unk02037130 *v1;

@@ -276,14 +276,14 @@ struct Unk02159e2c *func_01ffdf78(struct Unk02159e2c *a0) {
     return v3;
 }
 
-s32 func_01ffde40(struct Unk020c7b00 *a0, s16 a1, s32 a2) {
+s32 func_01ffde40(struct Unk020c7c48W *a0, s16 a1, s32 a2) {
     struct Unk020c7c48 *v1;
     struct Unk02158accB *v2;
     struct Unk02158accB *v4;
     s16 v3;
     s16 v5;
 
-    v1 = &(&a0->mUnk_c0)[a1];
+    v1 = &a0->mUnk_c0[a1];
     v2 = 0;
     for (v3 = 0; v3 < data_02158acc->mUnk_00; v3++) {
         v4 = &data_02158acc->mUnk_04[v3];

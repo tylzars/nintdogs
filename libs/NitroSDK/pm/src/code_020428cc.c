@@ -7,6 +7,7 @@
 #include "code_0203b0ac.h"
 #include "code_02040e48.h"
 #include "main/code_020d4d94.h"
+#include "code_02099940.h"
 
 static inline struct Unk02027f7c *func_02043124_inline(s32 a0) {
     if (a0 < 0 || a0 >= 3) {

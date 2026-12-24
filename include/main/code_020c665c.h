@@ -6,12 +6,12 @@
 #include "model_set_and_texture_getters.h"
 #include "sound_archive_open_and_lookup.h"
 
+struct Unk020cf098;
 struct Unk0207d42cB;
 struct Unk020c6858Z;
 struct Unk020c69a0Z;
 struct Unk020c6c18Z;
 struct Unk020c7020Z;
-struct Unk020cf098;
 struct Unk020d7f64;
 struct Unk020e565cB;
 struct Unk02123cfc_108;

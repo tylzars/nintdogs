@@ -7,6 +7,7 @@
 #include "code_0202f2dc.h"
 #include "code_0203b0ac.h"
 #include "main/code_020d21e4.h"
+#include "code_02099940.h"
 
 u16 data_02139c48[10] = {0xbb8, 0xbb8, 0x2328, 0x2328, 0x2328, 0xbb8, 0xbb8, 0x2328, 0x2328, 0x0};
 
@@ -25,7 +26,7 @@ static inline s32 func_02041a2c_inline(s32 a0) {
 }
 
 void func_02041a2c(struct Unk02040ea8 *a0) {
-    struct Unk02027f7cB *v1;
+    struct Unk020cf098 *v1;
 
     if (a0->mUnk_8d >= 5) {
         a0->mUnk_d2 = 1;
@@ -75,7 +76,7 @@ s32 func_020419ec(struct Unk020d2394Z *a0) {
     return v1;
 }
 
-static inline s32 func_02041914_inline(struct RTCTime *a0, struct Unk02027f7cB *a1) {
+static inline s32 func_02041914_inline(struct RTCTime *a0, struct Unk020cf098 *a1) {
     s32 v1;
 
     v1 = a1->mUnk_74;
@@ -85,7 +86,7 @@ static inline s32 func_02041914_inline(struct RTCTime *a0, struct Unk02027f7cB *
 
 s32 func_02041914(struct Unk0200cf88 *a0) {
     struct RTCTime *v1;
-    struct Unk02027f7cB *v2;
+    struct Unk020cf098 *v2;
     s16 v3;
     s16 v4;
     struct Unk02139a78 b0;

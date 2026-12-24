@@ -7,6 +7,7 @@
 #include "code_0203de80.h"
 #include "main/code_020208f4.h"
 #include "main/code_020ce6d0.h"
+#include "code_02099940.h"
 
 s8 data_0213fc58[137][12] = {{0x19, 0x19, 0x19, 0x19, 0x19, 0x19, 0x19, -25, -25, 0, 0, 0},
                              {0x19, -25, 0x19, 0x19, -25, 0x19, -25, -25, 0x19, 0, 0, 0},
@@ -246,7 +247,7 @@ static inline struct Unk021249c8 *func_020399e8_inline11(struct Unk02028ca0 *a0)
     return func_020399e8_inline10(a0->mUnk_13e - 3);
 }
 
-static inline s16 func_020399e8_inline12(struct Unk02027f7cB *p, s32 i) {
+static inline s16 func_020399e8_inline12(struct Unk020cf098 *p, s32 i) {
     return p->mUnk_50[(s16) i];
 }
 
@@ -282,7 +283,7 @@ static inline void func_020399e8_inline14(struct Unk02028ca0 *a0, s32 i, s32 v) 
     a0->mUnk_9e8->mUnk_50[(s16) i] = v;
 }
 
-static inline void func_020399e8_inline15(struct Unk02027f7cB *p, s16 v) {
+static inline void func_020399e8_inline15(struct Unk020cf098 *p, s16 v) {
     p->mUnk_88 = v;
     if (p->mUnk_88 < 0) {
         p->mUnk_88 = 0;
@@ -291,7 +292,7 @@ static inline void func_020399e8_inline15(struct Unk02027f7cB *p, s16 v) {
     }
 }
 
-static inline BOOL func_020399e8_inline16(struct Unk02027f7cB *p) {
+static inline BOOL func_020399e8_inline16(struct Unk020cf098 *p) {
     return p->mUnk_18[3] >= 0x2710 ? 1 : p->mUnk_18[4] >= 0x2710;
 }
 
@@ -299,7 +300,7 @@ static inline s16 func_020399e8_inline17(struct Unk020208f4K *p) {
     return p->mUnk_02;
 }
 
-static inline s32 func_020399e8_inline18(struct Unk02027f7cB *p) {
+static inline s32 func_020399e8_inline18(struct Unk020cf098 *p) {
     s8 i;
     s32 v1 = 0;
     s32 v2 = 0;
@@ -313,7 +314,7 @@ static inline s32 func_020399e8_inline18(struct Unk02027f7cB *p) {
     return v1;
 }
 
-static inline u16 func_020399e8_inline19(struct Unk02027f7cB *p, s16 i) {
+static inline u16 func_020399e8_inline19(struct Unk020cf098 *p, s16 i) {
     return p->mUnk_7e8[i];
 }
 
@@ -325,7 +326,7 @@ static inline u16 func_020399e8_inline21(struct Unk02028ca0 *a0, s16 i) {
     return func_020399e8_inline20(a0, i);
 }
 
-static inline s32 func_020399e8_inline22(struct RTCTime *a, struct Unk02027f7cB *b) {
+static inline s32 func_020399e8_inline22(struct RTCTime *a, struct Unk020cf098 *b) {
     s32 v;
 
     v = b->mUnk_74;
@@ -353,7 +354,7 @@ void func_020399e8(struct Unk02028ca0 *a0) {
     }
     {
         struct RTCTime *q = &data_0214d750->mUnk_2c;
-        struct Unk02027f7cB *p = a0->mUnk_9e8;
+        struct Unk020cf098 *p = a0->mUnk_9e8;
         s16 h = q->mHour - p->mUnk_75;
         s16 m = func_020399e8_inline22(q, p);
         struct Unk02139a78 t = data_02139a78;
@@ -372,7 +373,7 @@ void func_020399e8(struct Unk02028ca0 *a0) {
         }
     }
     if (func_020399e8_inline16(a0->mUnk_9e8)) {
-        struct Unk02027f7cB *p;
+        struct Unk020cf098 *p;
         s16 v;
 
         a0->mUnk_d2 = 1;

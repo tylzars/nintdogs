@@ -331,8 +331,8 @@ void func_020c85d0(struct Unk02159e0c *a0) {
                         func_020741cc(v9, v13);
                         a0->mUnk_26c += v11;
                         a0->mUnk_274 += v12;
-                        func_020074e0((struct Unk020074e0Z *) v9);
-                        func_02007494((struct Unk02007494Z *) v9);
+                        func_020074e0(v9);
+                        func_02007494(v9);
                     }
                     v10 = NNS_G3dGetMdlSet(v8);
                     if (v9 != 0) {
@@ -545,20 +545,20 @@ struct Unk02158accB **func_020c81a4(void) {
     return &data_02158acc;
 }
 
-struct Unk020c8068X *func_020c8068(void *a0, s32 *a1, s32 a2, s32 a3) {
-    struct Unk020c8068X *v1;
+struct Unk020c7c48W *func_020c8068(void *a0, s32 *a1, s32 a2, s32 a3) {
+    struct Unk020c7c48W *v1;
     s16 v2;
     s32 v4;
     s32 v5;
     s32 v6;
     void *v8;
-    struct Unk020c8068Y *v3;
+    struct Unk020c7c48 *v3;
 
     v1 = func_020038a8(a0, 0x108);
     v1->mUnk_00 = 0;
     v1->mUnk_02 = 0;
     InitFile(&v1->mUnk_04);
-    func_020c9f18(v1->mUnk_48);
+    func_020c9f18(&v1->mUnk_48);
     v1->mUnk_6c = func_020034f0(a0, 0x12800);
     if (a1 == 0) {
         v1->mUnk_70 = v1->mUnk_6c;
@@ -580,15 +580,15 @@ struct Unk020c8068X *func_020c8068(void *a0, s32 *a1, s32 a2, s32 a3) {
     v1->mUnk_b4 = v2;
     v1->mUnk_b8 = v2;
     v1->mUnk_bc = v2;
-    v3 = &v1->mUnk_c0;
+    v3 = v1->mUnk_c0;
     v4 = 0;
     v5 = 0;
     do {
-        v3->mUnk_00.mUnk_00 = 1;
+        v3->mUnk_00 = 1;
         v6 = 0;
-        v3->mUnk_00.mUnk_02 = v5;
+        v3->mUnk_02 = v5;
         do {
-            v3->mUnk_04[v6] = v4;
+            ((s32 *) v3->mUnk_04)[v6] = v4;
             v6++;
         } while (v6 < 2);
         v2++;
@@ -603,13 +603,13 @@ struct Unk020c8068X *func_020c8068(void *a0, s32 *a1, s32 a2, s32 a3) {
 }
 
 void func_020c8050(void *a0, struct Unk02025bfc *a1) {
-    struct Unk020c7b00 *v1;
+    struct Unk020c7c48W *v1;
 
     v1 = a0;
     func_020ca670(a1, &v1->mUnk_48);
 }
 
-s32 func_020c8000(struct Unk020c7b00 *a0) {
+s32 func_020c8000(struct Unk020c7c48W *a0) {
     s32 v1;
 
     a0->mUnk_b0 = data_0213cd70(0x4a00, 1, 0);
@@ -618,14 +618,14 @@ s32 func_020c8000(struct Unk020c7b00 *a0) {
     return v1;
 }
 
-s32 func_020c7fa4(struct Unk020c7b00 *a0, s32 a1, s32 a2) {
+s32 func_020c7fa4(struct Unk020c7c48W *a0, s32 a1, s32 a2) {
     s32 v1;
 
     v1 = 0;
     if (a1 != 0xffff) {
         v1 = func_020c7b00(a0, a1, a2);
         do {
-            func_020c7c48((struct Unk020c7c48W *) a0);
+            func_020c7c48(a0);
             func_0207eb80(1, 1);
             func_020c7bb0(a0);
         } while (a0->mUnk_00 != 4);
@@ -651,16 +651,16 @@ s32 func_020c7e18(struct Unk020c7c48W *a0) {
     u8 b4[16];
     u8 b20[64];
 
-    v1 = (a0->mUnk_10 & 1) != 0;
+    v1 = (a0->mUnk_04.mStat & 1) != 0;
     if (v1 != 0) {
         return v1;
     }
     v2 = (NNSiFndArchiveHeader *) ((u8 *) a0->mUnk_84 + 0x60);
-    FS_CloseFile((FSFile *) a0->mUnk_04);
+    FS_CloseFile(&a0->mUnk_04);
     func_0207e154(a0->mUnk_84, data_0214101c, v2);
     func_020c729c(b4, 0x10, a0->mUnk_7a, a0->mUnk_7c);
     func_0205ece8(b20, 0x40, "%s:%s.nsbmd", data_0214101c, b4);
-    func_020ca1f8((struct Unk020ca1f8Z *) a0->mUnk_98, func_0207e0d0(b20));
+    func_020ca1f8(&a0->mUnk_98, func_0207e0d0(b20));
     func_0205ece8(b20, 0x40, "%s:%s.bncl", data_0214101c, b4);
     a0->mUnk_88 = func_0207e0d0(b20);
     func_0205ece8(b20, 0x40, "%s:%s.nce.bncd", data_0214101c, b4);

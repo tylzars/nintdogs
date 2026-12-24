@@ -123,7 +123,7 @@ struct Unk0204474c *func_0204474c(s32 a0, s32 a1) {
     return (struct Unk0204474c *) v1->mUnk_64c8[a0].mUnk_00[a1];
 }
 
-void func_02044710(s16 a0, struct Unk020d62d8 *a1) {
+void func_02044710(s16 a0, struct Unk020cf098 *a1) {
     MIi_CpuCopy16(a1, &data_0214da84->mUnk_1a4[a0], 0x85c);
 }
 

@@ -171,7 +171,7 @@ void func_ov011_0215ad94(s32 a0, struct Unkov011_0215ad94 *a1, s32 a2) {
     func_ov011_0215ad94_inline(&b0, a1->mUnk_0c, a1->mUnk_10, a1->mUnk_14);
     func_ov011_0215ad94_inline(&b12, a1->mUnk_18, a1->mUnk_1c, a1->mUnk_20);
     v10 = (u16) ((struct Unk02027418 *) v5)->mUnk_9c;
-    v11 = ((struct Unk02027418 *) v5)->mUnk_a0 + func_02044788(v2->mUnk_04->mUnk_7a, v2->mUnk_878, a2);
+    v11 = ((struct Unk02027418 *) v5)->mUnk_a0 + func_02044788((s16) v2->mUnk_04->mUnk_7a, v2->mUnk_878, a2);
     if (a2 == 0) {
         v10 = (u32) (v10 << 0x10 >> 1) >> 0x10;
     }

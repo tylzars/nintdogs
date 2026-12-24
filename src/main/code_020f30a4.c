@@ -312,7 +312,7 @@ void func_020f3568(struct Unk020f48ecZ *a0) {
     data_02159eb4->mUnk_4000.mUnk_8b8 = 5;
 }
 
-void func_020f34fc(void *a0) {
+void func_020f34fc(struct Unk020f48ecZ *a0) {
     struct Unk020f48ecZ *v1;
 
     v1 = a0;

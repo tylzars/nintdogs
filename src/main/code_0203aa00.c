@@ -9,6 +9,7 @@
 #include "code_0203de80.h"
 #include "main/code_020ce6d0.h"
 #include "registers.h"
+#include "code_02099940.h"
 
 static inline s32 func_0203aa00_inline(struct Unk02029144 *a0) {
     if (a0->mUnk_f0 >= 4 && a0->mUnk_f0 <= 8) {
@@ -53,7 +54,7 @@ static inline s32 func_0203aa00_inline4(const struct Unk02029144 *a0) {
     return a0->mUnk_8d;
 }
 
-static inline s32 func_0203aa00_inline5(struct Unk02027f7cB *a0) {
+static inline s32 func_0203aa00_inline5(struct Unk020cf098 *a0) {
     if (a0->mUnk_18[3] >= 0x2710) {
         return 1;
     }
@@ -63,11 +64,11 @@ static inline s32 func_0203aa00_inline5(struct Unk02027f7cB *a0) {
 void func_0203aa00(struct Unk02029144 *a0) {
     s32 v1;
     s32 v2;
-    struct Unk02027f7cB *v3;
+    struct Unk020cf098 *v3;
     u16 v4;
-    struct Unk02027f7cB *v5;
+    struct Unk020cf098 *v5;
     s16 v6;
-    struct Unk02027f7cB *v7;
+    struct Unk020cf098 *v7;
     s16 v9;
     s32 v10;
     struct Unk0214da84 *v11;

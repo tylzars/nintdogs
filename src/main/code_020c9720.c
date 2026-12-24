@@ -104,7 +104,7 @@ struct Unk020ca23cZ *func_020ca23c(s32 *a0, NNSG3dResFileHeader *a1) {
     return v1;
 }
 
-void func_020ca1f8(struct Unk020ca1f8Z *a0, NNSG3dResFileHeader *a1) {
+void func_020ca1f8(struct Unk020ca2bc *a0, NNSG3dResFileHeader *a1) {
     a0->mUnk_08 = a1;
     a0->mUnk_0c = 0;
     if (a1 == 0) {
@@ -182,11 +182,11 @@ void func_020ca0b4(struct Unk020ca0b4 *a0, s32 a1) {
 }
 
 void func_020ca070(struct Unk0207836c *a0, void *a1) {
-    struct Unk020741d4 *v1;
+    NNSG3dResTex *v1;
 
     func_02077ac8(a0);
-    v1 = (struct Unk020741d4 *) NNS_G3dGetTex((NNSG3dResFileHeader *) a0);
-    func_020036c0(a1, a0, (u8 *) v1 + v1->mUnk_14 - (s32) a0);
+    v1 = NNS_G3dGetTex((NNSG3dResFileHeader *) a0);
+    func_020036c0(a1, a0, (u8 *) v1 + v1->mTexInfo.mOfsTex - (s32) a0);
 }
 
 struct Unk020c9f94 *func_020c9ffc(struct Unk0207d42cB **a0, s32 a1) {

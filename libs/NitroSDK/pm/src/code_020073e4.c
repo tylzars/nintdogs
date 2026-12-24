@@ -396,34 +396,36 @@ NNSGfdVramTransferTask **func_020075a4(void) {
     return &data_0214d754;
 }
 
-s32 func_020074e0(struct Unk020074e0Z *a0) {
+s32 func_020074e0(NNSG3dResTex *a0) {
     s32 v1;
     u32 v2;
     s32 v3;
     s32 v4;
     void *v5;
 
-    v1 = a0->mUnk_0c << 3;
+    v1 = a0->mTexInfo.mSizeTex << 3;
     if (v1 != 0) {
-        NNS_GfdRegisterNewVramTransferTask(0, (a0->mUnk_08 & 0xffff) << 3, (u8 *) a0 + a0->mUnk_14, v1);
-        a0->mUnk_10 = a0->mUnk_10 | 1;
+        NNS_GfdRegisterNewVramTransferTask(0, (a0->mTexInfo.mVramKey & 0xffff) << 3, (u8 *) a0 + a0->mTexInfo.mOfsTex,
+                                           v1);
+        a0->mTexInfo.mFlag = a0->mTexInfo.mFlag | 1;
     }
-    v2 = a0->mUnk_1c << 3;
+    v2 = a0->mTex4x4Info.mSizeTex << 3;
     if (v2 != 0) {
-        v3 = a0->mUnk_18 & 0xffff;
+        v3 = a0->mTex4x4Info.mVramKey & 0xffff;
         v4 = v3 << 3;
-        v5 = (void *) ((u8 *) a0 + a0->mUnk_28);
-        NNS_GfdRegisterNewVramTransferTask(0, v4, (u8 *) a0 + a0->mUnk_24, v2);
+        v5 = (void *) ((u8 *) a0 + a0->mTex4x4Info.mOfsTexPlttIdx);
+        NNS_GfdRegisterNewVramTransferTask(0, v4, (u8 *) a0 + a0->mTex4x4Info.mOfsTex, v2);
         NNS_GfdRegisterNewVramTransferTask(
             0, ((u32) (0x1ffff & (v3 << 3)) >> 1) + 0x20000 + ((u32) (v4 & 0x40000) >> 2), v5, v2 >> 1);
-        a0->mUnk_20 = a0->mUnk_20 | 1;
+        a0->mTex4x4Info.mFlag = a0->mTex4x4Info.mFlag | 1;
     }
     return 1;
 }
 
-s32 func_02007494(struct Unk02007494Z *a0) {
-    NNS_GfdRegisterNewVramTransferTask(1, (a0->mUnk_2c & 0xffff) << 3, (u8 *) a0 + a0->mUnk_38, a0->mUnk_30 << 3);
-    a0->mUnk_32 = a0->mUnk_32 | 1;
+s32 func_02007494(NNSG3dResTex *a0) {
+    NNS_GfdRegisterNewVramTransferTask(1, (a0->mPlttInfo.mVramKey & 0xffff) << 3,
+                                       (u8 *) a0 + a0->mPlttInfo.mOfsPlttData, a0->mPlttInfo.mSizePltt << 3);
+    a0->mPlttInfo.mFlag = a0->mPlttInfo.mFlag | 1;
     return 1;
 }
 

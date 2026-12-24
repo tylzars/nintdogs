@@ -321,7 +321,7 @@ s32 func_020f7694(s32 a0, s32 a1) {
             }
             break;
         case 7:
-            v2 = (struct Unk020cf098 *) func_0202816c(func_01ffdb08(data_02159e7c->mUnk_0e));
+            v2 = func_0202816c(func_01ffdb08(data_02159e7c->mUnk_0e));
             v3 = 0;
             v4 = data_02159e7c->mUnk_06;
             switch (v4) {

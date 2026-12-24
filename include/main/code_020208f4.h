@@ -18,7 +18,8 @@ struct Unk020208f4K {
     /* 0d */ u8 mUnk_0d;
     /* 0e */ u8 mUnk_0e;
     /* 0f */ u8 mUnk_0f;
-    /* 10 */ u8 pad_10[0x18];
+    /* 10 */ u8 pad_10[0x2];
+    /* 12 */ u16 mUnk_12[0xb];
     /* 28 */ u8 mUnk_28;
     /* 29 */ u8 pad_29[0x13];
 };

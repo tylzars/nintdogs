@@ -14,7 +14,7 @@ static inline u32 func_02083e9c_inline(void) {
     return gSplRandomState >> 0x17;
 }
 
-static inline s32 func_02083e9c_inline2(s32 a0, const struct Unk02083e9cF *a1) {
+static inline s32 func_02083e9c_inline2(s32 a0, const struct Unk02081e6c_109 *a1) {
     return a0 + ((s32) (a1->mUnk_02 * func_02083e9c_inline() - (a1->mUnk_02 << 8)) >> 8);
 }
 
@@ -24,7 +24,7 @@ static inline s32 func_02083e9c_inline3(s32 a0, s32 a1) {
 
 void func_02083e9c(struct Unk02083e9c *a0, struct Unk02083e9cB *a1, struct Unk02085b48Y *a2) {
     struct Unk02081174 *v12;
-    struct Unk02083e9cF *v2;
+    struct Unk02081e6c_109 *v2;
     s32 v4;
     s32 v5;
     s32 v13;
@@ -40,7 +40,7 @@ void func_02083e9c(struct Unk02083e9c *a0, struct Unk02083e9cB *a1, struct Unk02
         if (!v12) {
             return;
         }
-        func_02085b48(&a1->mUnk_10, v12);
+        func_02085b48(&a1->mUnk_10B, v12);
         v12->mUnk_14 = a0->mUnk_14;
         v13 = func_02067ca0(v2->mUnk_08 << 0xc, 0xff000);
         v12->mUnk_20 = func_02083e9c_inline2(MUL_FIXED12_ROUNDED_S64(a0->mUnk_20, v13), v2);

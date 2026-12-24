@@ -4,7 +4,6 @@
 
 struct Unk02121e38S;
 struct Unk02121e38T;
-struct Unk02121e38Y;
 struct Unk02121e38Z;
 struct Unk02121e38_108;
 struct Unk02121e38_109;
@@ -21,15 +20,6 @@ struct Unk02121e38S {
 struct Unk02121e38T {
     /* 00 */ s32 mUnk_00[3];
     /* 0c */ u8 mUnk_0c[80];
-};
-
-struct Unk02121e38Y {
-    /* 000 */ u16 mUnk_00;
-    /* 002 */ u8 pad_02[0x6e];
-    /* 070 */ s16 mUnk_70;
-    /* 072 */ u8 pad_72[0x6];
-    /* 078 */ u8 mUnk_78[0x5d4];
-    /* 64c */ u16 mUnk_64c;
 };
 
 struct Unk02121e38X {

@@ -145,8 +145,8 @@ void func_ov004_0215a8bc(void) {
     }
 }
 
-struct Unkov004_0215ad34 *func_ov004_0215a8a0(void) {
-    return data_ov004_0216e3c0->mUnk_33a0;
+struct Unk02131b48 *func_ov004_0215a8a0(void) {
+    return &data_ov004_0216e3c0->mUnk_33a0;
 }
 
 void func_ov004_0215a788(void) {

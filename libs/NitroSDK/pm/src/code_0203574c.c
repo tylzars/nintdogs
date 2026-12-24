@@ -11,6 +11,7 @@
 #include "code_0203820c.h"
 #include "code_020362a8.h"
 #include "code_020ab418.h"
+#include "code_02099940.h"
 
 s16 data_02139a90[6] = {2400, 2000, 1600, 1200, 600, 0};
 
@@ -389,7 +390,7 @@ void func_02035780(struct Unk02035780 *a0) {
 }
 
 s32 func_0203574c(struct Unk020145e8 *a0) {
-    struct Unk02027f7cB *v1;
+    struct Unk020cf098 *v1;
 
     v1 = a0->mUnk_9e8;
     return v1->mUnk_18[2] > data_02139acc[v1->mUnk_10[1] - 1] + 0x3e8;

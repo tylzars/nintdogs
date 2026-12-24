@@ -3,10 +3,11 @@
 #include "code_02009688.h"
 #include "code_0202a610.h"
 #include "code_020681f8.h"
+#include "code_02099940.h"
 
 void func_0202ba40(struct Unk02027f7c *a0) {
     s16 v1;
-    struct Unk02027f7cB *v2;
+    struct Unk020cf098 *v2;
 
     v1 = a0->mUnk_9e8->mUnk_18[2] - 0x7d0;
     a0->mUnk_d2 = 1;
@@ -24,7 +25,7 @@ void func_0202ba40(struct Unk02027f7c *a0) {
 
 void func_0202b9ec(struct Unk02027f7c *a0) {
     s16 v1;
-    struct Unk02027f7cB *v2;
+    struct Unk020cf098 *v2;
 
     v1 = a0->mUnk_9e8->mUnk_18[2] - 0x3e8;
     a0->mUnk_d2 = 1;

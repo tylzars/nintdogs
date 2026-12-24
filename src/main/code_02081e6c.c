@@ -12,7 +12,7 @@
 #include "code_02085a98.h"
 #include "code_02084164.h"
 
-void func_02081e6c(struct Unk02081e6cZ *a0, struct Unk02081e6c_112 *a1, s32 a2) {
+void func_02081e6c(struct Unk02081e6cZ *a0, struct Unk02083e9cB *a1, s32 a2) {
     struct Unk02081e6cX *v20;
     struct Unk02081e6c_111 *v1;
     struct Unk02081e6cV *v2;
@@ -119,7 +119,7 @@ void func_02081e6c(struct Unk02081e6cZ *a0, struct Unk02081e6c_112 *a1, s32 a2) 
                 v28 = v3->mUnk_0d << 0xc;
                 v29 = (v13->mUnk_2e << 0xc) - ((s32) (((s64) v27 * v28 + 0x800) >> 12) >> 8);
                 if (v29 >= 0 && (v29 >> 0xc) % v3->mUnk_0e == 0) {
-                    func_02083e9c((struct Unk02083e9c *) v13, (struct Unk02083e9cB *) a1, &a0->mUnk_14);
+                    func_02083e9c((struct Unk02083e9c *) v13, a1, &a0->mUnk_14);
                 }
             }
             if ((u32) (a1->mUnk_18->mUnk_00->mUnk_00 << 1) >> 0x1f != 0) {

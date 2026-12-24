@@ -1,6 +1,7 @@
 #include "main/code_0203d4b0.h"
 #include "code_0203de80.h"
 #include "main/code_020208f4.h"
+#include "code_02099940.h"
 
 static inline struct Unk020208f4K *func_0203d4b0_inline(struct Unk02028ca0 *a0, s32 a1) {
     if (a1 < 0 || a1 >= 0x14) {
@@ -45,7 +46,7 @@ static inline s16 func_0203d4b0_inline4(struct Unk02028ca0 *a0, u16 a1, u8 a2) {
 }
 
 static inline void func_0203d4b0_inline5(struct Unk02028ca0 *a0, s32 a1, s32 a2) {
-    struct Unk02027f7cB *v1;
+    struct Unk020cf098 *v1;
     s32 v2;
     s32 v3;
 
