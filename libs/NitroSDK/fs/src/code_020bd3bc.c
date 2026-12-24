@@ -212,7 +212,7 @@ u8 func_020bd6c4(u8 a0) {
     if (data_02155660 == 0) {
         return a0;
     }
-    if (func_02064584(b0) == 0) {
+    if (WM_ReadStatus(b0) == 0) {
         a0 += 2;
     } else {
         a0 += 1;

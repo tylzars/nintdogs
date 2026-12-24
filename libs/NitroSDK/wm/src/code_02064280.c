@@ -3,12 +3,12 @@
 #include "wireless_library_init_and_messaging.h"
 
 void DC_InvalidateRange(void *startAddr, u32 nBytes);
-WMArm9Buf *func_02063dd0(void);
+WMArm9Buf *WMi_GetSystemWork(void);
 s32 WMi_CheckInitialized(void);
 void OS_GetMacAddress(void *macAddress);
 
 u16 GetLinkLevel(void) {
-    WMArm9Buf *work = func_02063dd0();
+    WMArm9Buf *work = WMi_GetSystemWork();
     u16 state;
 
     if (WMi_CheckInitialized() != 0) {

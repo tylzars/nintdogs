@@ -10,10 +10,10 @@
 OSMessage data_0214dfec[10];
 WirelessRequestBlock data_0214e060[10] __attribute__((aligned(32)));
 
-s32 func_020641a8(void *a0, u16 a1) {
+s32 WM_Init(void *wmSysBuf, u16 dmaNo) {
     s32 v1;
 
-    v1 = func_02063fc0(a0, a1, 0x1700);
+    v1 = func_02063fc0(wmSysBuf, dmaNo, 0x1700);
     if (v1 == 0) {
         wm9buf->mScanOnlyFlag = 0;
     }
@@ -144,7 +144,7 @@ s32 SendWirelessCommand(u32 id, u16 paramNum, ...) {
     return 2;
 }
 
-WMArm9Buf *func_02063dd0(void) {
+WMArm9Buf *WMi_GetSystemWork(void) {
     return wm9buf;
 }
 

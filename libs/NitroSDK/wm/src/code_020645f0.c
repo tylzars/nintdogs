@@ -1,6 +1,6 @@
 #include "code_020645f0.h"
 
-WMArm9Buf *func_02063dd0(void);
+WMArm9Buf *WMi_GetSystemWork(void);
 u32 OS_RestoreInterrupts(u32 a);
 s32 WMi_CheckInitialized(void);
 u32 OS_DisableInterrupts(void);
@@ -13,7 +13,7 @@ s32 SetIndCallback(WirelessMessageCallback callback) {
         OS_RestoreInterrupts(enabled);
         return result;
     }
-    func_02063dd0()->mIndicationCallback = (void (*)(void *)) callback;
+    WMi_GetSystemWork()->mIndicationCallback = (void (*)(void *)) callback;
     OS_RestoreInterrupts(enabled);
     return 0;
 }
@@ -27,7 +27,7 @@ s32 SetPortCallback(u16 port, WirelessMessageCallback callback, void *arg) {
         OS_RestoreInterrupts(enabled);
         return result;
     }
-    work = func_02063dd0();
+    work = WMi_GetSystemWork();
     work->mPortCallbacks[port] = (WirelessPortCallback) callback;
     work->mPortCallbackArgs[port] = arg;
     OS_RestoreInterrupts(enabled);

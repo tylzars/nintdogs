@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-s32 func_02064584(u8 *a0);
+s32 WM_ReadStatus(u8 *statusBuf);

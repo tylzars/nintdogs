@@ -264,7 +264,7 @@ u8 func_ov007_0215a0a0(u8 a0) {
     if (data_ov007_0215e7e0 == 0) {
         return a0;
     }
-    if (func_02064584((u8 *) b8) == 0) {
+    if (WM_ReadStatus((u8 *) b8) == 0) {
         func_02005e68(0, a0, "WM_STAT = %d, %s\n", b8[0], func_020bf960(b8[0]));
         func_02005e68(1, a0 + 1, "API = %d, %s\n", b8[1], func_020bf910(b8[1]));
         a0 += 2;

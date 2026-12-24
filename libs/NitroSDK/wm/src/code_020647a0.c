@@ -1,6 +1,6 @@
 #include "code_020647a0.h"
 
-WMArm9Buf *func_02063dd0(void);
+WMArm9Buf *WMi_GetSystemWork(void);
 s32 WMi_CheckStateEx(s32 paramNum, ...);
 void WMi_SetCallbackTable(u32 id, WirelessMessageCallback callback);
 s32 SendWirelessCommand(u32 id, u16 paramNum, ...);
@@ -27,7 +27,7 @@ s32 StartScan(WirelessMessageCallback callback, void *param) {
         return 6;
     }
     WMi_SetCallbackTable(WIRELESS_REQUEST_ID_BEGIN_SEARCH, callback);
-    request = func_02063dd0()->mRequestArea;
+    request = WMi_GetSystemWork()->mRequestArea;
     request->mRequestId = WIRELESS_REQUEST_ID_BEGIN_SEARCH;
     request->mChannel = scanParam->mChannel;
     request->mScanBuf = scanParam->mScanBuf;
@@ -73,7 +73,7 @@ s32 StartConnectEx(WirelessMessageCallback callback, void *info, void *ssid, s32
     }
     DC_StoreRange(infoWords, *infoWords << 1);
     WMi_SetCallbackTable(WIRELESS_REQUEST_ID_ENTER_HOST, callback);
-    request = func_02063dd0()->mRequestArea;
+    request = WMi_GetSystemWork()->mRequestArea;
     request->mRequestId = WIRELESS_REQUEST_ID_ENTER_HOST;
     request->mInfo = infoWords;
     if (ssid != NULL) {

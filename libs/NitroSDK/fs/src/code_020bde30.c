@@ -113,7 +113,7 @@ void func_020be218(struct Unk020be218 *a0) {
             if (data_02155660->mUnk_50 > 0) {
                 v1 = a0->mUnk_14 == 3 && a0->mUnk_15 == 6 && a0->mUnk_16 == 0;
                 if (v1 == 0) {
-                    v2 = func_02064698(0, a0->mUnk_10);
+                    v2 = WM_Disconnect(0, a0->mUnk_10);
                     if (v2 == 2) {
                         return;
                     }

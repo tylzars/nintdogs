@@ -4,12 +4,12 @@
 void WMi_SetCallbackTable(u32 id, WirelessMessageCallback callback);
 s32 SendWirelessCommand(u32 id, u16 paramNum, ...);
 s32 WMi_CheckStateEx(s32 paramNum, ...);
-WMArm9Buf *func_02063dd0(void);
+WMArm9Buf *WMi_GetSystemWork(void);
 s32 GetMPReceiveBufferSize(void);
 void DC_InvalidateRange(void *startAddr, u32 nBytes);
 s32 GetMPSendBufferSize(void);
 void DC_StoreRange(const void *startAddr, u32 nBytes);
-s32 func_020641a8(void *a0, u16 a1);
+s32 WM_Init(void *a0, u16 a1);
 s32 WMi_CheckIdle(void);
 
 s32 MeasureChannel(WirelessMessageCallback callback, u16 b, u16 c, u16 channel, u16 e) {
@@ -17,7 +17,7 @@ s32 MeasureChannel(WirelessMessageCallback callback, u16 b, u16 c, u16 channel, 
     u16 *request;
     s32 result;
 
-    work = func_02063dd0();
+    work = WMi_GetSystemWork();
     result = WMi_CheckStateEx(1, 2);
     if (result != 0) {
         return result;
@@ -41,7 +41,7 @@ s32 StartMPEx(WirelessMessageCallback callback, void *recvBuffer, s32 recvSize, 
     WMArm9Buf *work;
     s32 result;
 
-    work = func_02063dd0();
+    work = WMi_GetSystemWork();
     result = WMi_CheckStateEx(2, 7, 8);
     if (result != 0) {
         return result;
@@ -87,7 +87,7 @@ s32 SetMPDataToPortEx(WirelessMessageCallback callback, void *b, void *data, u16
     WMStatus *status;
 
     v5 = 1;
-    work = func_02063dd0();
+    work = WMi_GetSystemWork();
     status = work->mStatusArea;
     result = WMi_CheckStateEx(2, 9, 10);
     if (result != 0) {
@@ -136,7 +136,7 @@ s32 WM_Enable(WirelessMessageCallback callback) {
         return result;
     }
     WMi_SetCallbackTable(WIRELESS_REQUEST_ID_ACTIVATE, callback);
-    work = func_02063dd0();
+    work = WMi_GetSystemWork();
     result = SendWirelessCommand(WIRELESS_REQUEST_ID_ACTIVATE, 3, work->mWM7, work->mStatusArea, work->mMessageArea);
     if (result == 0) {
         return 2;
@@ -188,17 +188,17 @@ s32 WM_PowerOff(WirelessMessageCallback callback) {
     return result;
 }
 
-// Sets up the system buffer with func_020641a8, then starts the wireless hardware (command 0).
+// Sets up the system buffer with WM_Init, then starts the wireless hardware (command 0).
 s32 WM_Initialize(void *wmSysBuf, WirelessMessageCallback callback, u16 dmaNo) {
     WMArm9Buf *work;
     s32 result;
 
-    result = func_020641a8(wmSysBuf, dmaNo);
+    result = WM_Init(wmSysBuf, dmaNo);
     if (result != 0) {
         return result;
     }
     WMi_SetCallbackTable(WIRELESS_REQUEST_ID_POWER_UP_STACK, callback);
-    work = func_02063dd0();
+    work = WMi_GetSystemWork();
     result =
         SendWirelessCommand(WIRELESS_REQUEST_ID_POWER_UP_STACK, 3, work->mWM7, work->mStatusArea, work->mMessageArea);
     if (result == 0) {

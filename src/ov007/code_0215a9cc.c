@@ -164,7 +164,7 @@ void func_ov007_0215ae5c(struct Unk020be218 *a0) {
             break;
         case 7:
             if (data_ov007_0215e7e0->mUnk_1c != 0 && data_ov007_0215e7e0->mUnk_1c(a0) == 0) {
-                v1 = func_02064698(0, a0->mUnk_10);
+                v1 = WM_Disconnect(0, a0->mUnk_10);
                 if (v1 == 2) {
                     return;
                 }

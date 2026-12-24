@@ -3,11 +3,11 @@
 #include "code_020647a0.h"
 
 void DC_InvalidateRange(void *startAddr, u32 nBytes);
-WMArm9Buf *func_02063dd0(void);
+WMArm9Buf *WMi_GetSystemWork(void);
 s32 WMi_CheckStateEx(s32 paramNum, ...);
 
 s32 GetMPSendBufferSize(void) {
-    WMArm9Buf *work = func_02063dd0();
+    WMArm9Buf *work = WMi_GetSystemWork();
 
     if (WMi_CheckStateEx(2, WIRELESS_UNIT_PHASE_PARENT_STARTED, WIRELESS_UNIT_PHASE_CHILD_CONNECTED) != 0) {
         return 0;
@@ -21,7 +21,7 @@ s32 GetMPSendBufferSize(void) {
 }
 
 s32 GetMPReceiveBufferSize(void) {
-    WMArm9Buf *work = func_02063dd0();
+    WMArm9Buf *work = WMi_GetSystemWork();
     u32 isParent;
     u32 recvSize;
 

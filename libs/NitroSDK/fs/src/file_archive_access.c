@@ -69,7 +69,7 @@ s32 func_020c0720(u16 a0, u16 *a1) {
         *a1 = 0x17;
         return 0;
     }
-    *a1 = func_020641a8(data_021557a0, a0);
+    *a1 = WM_Init(data_021557a0, a0);
     if (*a1 == 0) {
         gMultiBootParentActive = 1;
         OS_RestoreInterrupts(v1);
@@ -370,7 +370,7 @@ s32 func_020c01fc(void (*a0)(), void *a1) {
     s32 v1;
 
     v1 = OS_DisableInterrupts();
-    if (func_020c05c8("WM_StartParent", (s32(*)()) func_020649bc, a0, a1) != 0) {
+    if (func_020c05c8("WM_StartParent", (s32(*)()) WM_StartParent, a0, a1) != 0) {
         data_02155670 = 0;
         data_02155664 = 0;
         OS_RestoreInterrupts(v1);
@@ -664,7 +664,7 @@ void *func_020bf910(u32 a0) {
 s32 func_020bf8e8(s32 a0, void *a1, s32 a2, s32 a3) {
     u8 b0[0x7b8];
 
-    return func_02064584(b0);
+    return WM_ReadStatus(b0);
 }
 
 s32 func_020bf8cc(void) {

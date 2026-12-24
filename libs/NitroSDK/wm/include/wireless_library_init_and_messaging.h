@@ -240,7 +240,7 @@ extern u16 wmInitialized;
 
 extern WMArm9Buf *wm9buf;
 
-WMArm9Buf *func_02063dd0(void);
+WMArm9Buf *WMi_GetSystemWork(void);
 
 struct Unk02063fc0V;
 
@@ -257,4 +257,4 @@ extern WirelessRequestBlock data_0214e060[10];
 extern OSMessageQueue gWirelessRequestQueue;
 
 s32 func_02063fc0(struct Unk02063fc0V *a0, u32 a1, s32 a2);
-s32 func_020641a8(void *a0, u16 a1);
+s32 WM_Init(void *wmSysBuf, u16 dmaNo);
