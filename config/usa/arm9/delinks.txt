@@ -3468,6 +3468,10 @@ src/main/code_020dc7dc.c:
     .text       start:0x020dc7dc end:0x020dcbf0
 
 // provisional: file name and boundaries
+src/main/code_020dcbf0.c:
+    .text       start:0x020dcbf0 end:0x020dd924
+
+// provisional: file name and boundaries
 src/main/code_020dd924.c:
     .text       start:0x020dd924 end:0x020de5c8
 
