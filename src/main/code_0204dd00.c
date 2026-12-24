@@ -80,9 +80,9 @@ void func_0204dd00(struct Unk0200cf88 *a0, void *a1, s32 a2, s32 a3, s32 a4) {
             if (v3 > v5) {
                 v6 = FX_Atan2Idx(v1, v2);
                 a0->mUnk_260.mUnk_00.mUnk_00.mUnk_00 += func_0204dd00_inline(
-                    func_0204dd00_inline((((s16 *) data_02124e64)[(v6 >> 4) * 2] * (s16) 3), func_02028114(a0)), 0x29);
+                    func_0204dd00_inline((data_02124e64->mUnk_00[(v6 >> 4) * 2] * (s16) 3), func_02028114(a0)), 0x29);
                 a0->mUnk_260.mUnk_00.mUnk_00.mUnk_08 += func_0204dd00_inline(
-                    func_0204dd00_inline((((s16 *) data_02124e64)[(v6 >> 4) * 2 + 1] * (s16) 3), func_02028114(a0)),
+                    func_0204dd00_inline((data_02124e64->mUnk_00[(v6 >> 4) * 2 + 1] * (s16) 3), func_02028114(a0)),
                     0x29);
             } else {
                 a0->mUnk_260.mUnk_00.mUnk_00.mUnk_00 += func_0204dd00_inline(v1, 0x29);

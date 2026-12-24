@@ -86,7 +86,7 @@ void func_02081e6c(struct Unk02081e6cZ *a0, struct Unk02081e6c_112 *a1, s32 a2) 
     }
     if ((u32) (b32.mUnk_04 << 0x17) >> 0x1f != 0) {
         v4++;
-        *(s32(**)())((u8 *) b40) = (s32(*)()) SPLAnim_Scale;
+        b40[0].mUnk_00 = (s32(*)()) SPLAnim_Scale;
         b44.mUnk_00[0].mUnk_00 = (u32) (v1->mUnk_04->mUnk_08 << 0x1f) >> 0x1f;
     }
     if ((u32) (b32.mUnk_04 << 0x16) >> 0x1f != 0) {
@@ -95,14 +95,14 @@ void func_02081e6c(struct Unk02081e6cZ *a0, struct Unk02081e6c_112 *a1, s32 a2) 
             b40[v4].mUnk_00 = func_0208546c;
             v10 = v4 << 3;
             v4++;
-            *(s32 *) ((u8 *) &b44.mUnk_00[0] + v10) = (u32) (v9->mUnk_08 << 0x1e) >> 0x1f;
+            *(s32 *) ((u8 *) b44.mUnk_00 + v10) = (u32) (v9->mUnk_08 << 0x1e) >> 0x1f;
         }
     }
     if ((u32) (b32.mUnk_04 << 0x15) >> 0x1f != 0) {
         b40[v4].mUnk_00 = (s32(*)()) func_02085390;
         v11 = v4 << 3;
         v4++;
-        *(s32 *) ((u8 *) &b44.mUnk_00[0] + v11) = (u32) (v1->mUnk_0c->mUnk_02 << 0x17) >> 0x1f;
+        *(s32 *) ((u8 *) b44.mUnk_00 + v11) = (u32) (v1->mUnk_0c->mUnk_02 << 0x17) >> 0x1f;
     }
     if ((u32) (b32.mUnk_04 << 0x14) >> 0x1f != 0) {
         v12 = v1->mUnk_10;

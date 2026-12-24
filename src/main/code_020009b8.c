@@ -12,9 +12,9 @@ void func_020009b8(void) {
     u32 *v6;
     u32 v5;
 
-    v1 = (u32 *) BuildInfo[0];
-    v2 = (u32 *) BuildInfo[1];
-    v3 = (u32 *) BuildInfo[2];
+    v1 = BuildInfo[0];
+    v2 = BuildInfo[1];
+    v3 = BuildInfo[2];
     while (v1 != v2) {
         v4 = (u32 *) *v1++;
         v5 = *v1++;

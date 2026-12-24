@@ -27,7 +27,7 @@ void func_0202b090(struct Unk0202b090 *a0) {
         return;
     }
     b0.mUnk_00 = a0->mUnk_490;
-    VEC_Subtract((Vec3 *) a0->mUnk_2a0, (Vec3 *) &b0, (Vec3 *) &b0);
+    VEC_Subtract(&a0->mUnk_2a0, &b0.mUnk_00, &b0.mUnk_00);
     switch (func_02009c1c((struct Unk0206ab00 *) &b0, &a0->mUnk_1a4, &a0->mUnk_18c)) {
         case 0:
             if (func_0202b090_inline(3) == 0) {

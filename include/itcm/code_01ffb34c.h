@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "matrix_4x3_basic_2.h"
 #include "main/code_020399e8.h"
 #include "main/code_0203b934.h"
 #include "code_0203b0ac.h"
@@ -13,7 +14,7 @@ struct Unk01ffb34cB;
 struct Unk01ffb34c {
     /* 000 */ u8 pad_00[0x30];
     /* 030 */ Vec3 mUnk_30;
-    /* 03c */ Vec3 mUnk_3c[4];
+    /* 03c */ MtxFx43 mUnk_3c;
     /* 06c */ u8 pad_6c[0x8];
     /* 074 */ struct Unk020c95fcV *mUnk_74;
     /* 078 */ u8 pad_78[0x4];
@@ -101,11 +102,9 @@ struct Unk01ffb34c {
     /* 18c */ Vec3 mUnk_18c;
     /* 198 */ Vec3 mUnk_198;
     /* 1a4 */ Vec3 mUnk_1a4;
-    /* 1b0 */ u8 mUnk_1b0[48];
-    /* 1e0 */ u8 mUnk_1e0[36];
-    /* 204 */ Vec3 mUnk_204;
-    /* 210 */ u8 mUnk_210[36];
-    /* 234 */ Vec3 mUnk_234;
+    /* 1b0 */ MtxFx43 mUnk_1b0;
+    /* 1e0 */ MtxFx43 mUnk_1e0;
+    /* 210 */ MtxFx43 mUnk_210;
     /* 240 */ s32 mUnk_240;
     /* 244 */ s32 mUnk_244;
     /* 248 */ s32 mUnk_248;

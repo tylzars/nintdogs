@@ -27,8 +27,8 @@ static inline s32 func_0203d4b0_inline2(struct Unk02028ca0 *a0, struct Unk020284
     return a1->mUnk_02 < data_02134fa8[v1->mUnk_02 - 1][a0->mUnk_9e8->mUnk_13 - 1] ? 1 : 2;
 }
 
-static inline BOOL func_0203d4b0_inline3(struct Unk02028ca0 *a0, u16 a1, u8 a2) {
-    return a0->mUnk_f0 == (s16) a1 + 0xc && a0->mUnk_a5 == a2;
+static inline BOOL func_0203d4b0_inline3(struct Unk02028ca0 *a0, s16 a1, u8 a2) {
+    return a0->mUnk_f0 == a1 + 0xc && a0->mUnk_a5 == a2;
 }
 
 static inline s16 func_0203d4b0_inline4(struct Unk02028ca0 *a0, u16 a1, u8 a2) {

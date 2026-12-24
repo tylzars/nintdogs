@@ -99,9 +99,9 @@ static inline s32 func_020208f4_inline8(s32 v1) {
 }
 
 static inline void func_020208f4_inline9(struct Unk02027f7c *v1, struct Unk020208f4Z *v2, struct Unk020208f4Z *v3) {
-    struct Unk020208f4Q v4;
-    struct Unk020208f4Q v5;
-    struct Unk020208f4Q v6;
+    Vec3 v4;
+    Vec3 v5;
+    Vec3 v6;
 
     v4.x = NNS_G3dGlb.mUnk_4c;
     v4.y = NNS_G3dGlb.mUnk_58;
@@ -114,12 +114,12 @@ static inline void func_020208f4_inline9(struct Unk02027f7c *v1, struct Unk02020
     v6.z = NNS_G3dGlb.mUnk_6c;
     *v2 = *(struct Unk020208f4Z *) &v1->mUnk_2dc;
     *v3 = *v2;
-    func_01ff832c(data_0214da84->mUnk_73c8, (Vec3 *) &v4, (Vec3 *) v2, (Vec3 *) v2);
-    func_01ff832c(data_0214da84->mUnk_73cc, (Vec3 *) &v5, (Vec3 *) v2, (Vec3 *) v2);
-    func_01ff832c(data_0214da84->mUnk_73d0, (Vec3 *) &v6, (Vec3 *) v2, (Vec3 *) v2);
-    func_01ff832c(data_0214da84->mUnk_73d4, (Vec3 *) &v4, (Vec3 *) v3, (Vec3 *) v3);
-    func_01ff832c(data_0214da84->mUnk_73d8, (Vec3 *) &v5, (Vec3 *) v3, (Vec3 *) v3);
-    func_01ff832c(data_0214da84->mUnk_73dc, (Vec3 *) &v6, (Vec3 *) v3, (Vec3 *) v3);
+    func_01ff832c(data_0214da84->mUnk_73c8, &v4, (Vec3 *) v2, (Vec3 *) v2);
+    func_01ff832c(data_0214da84->mUnk_73cc, &v5, (Vec3 *) v2, (Vec3 *) v2);
+    func_01ff832c(data_0214da84->mUnk_73d0, &v6, (Vec3 *) v2, (Vec3 *) v2);
+    func_01ff832c(data_0214da84->mUnk_73d4, &v4, (Vec3 *) v3, (Vec3 *) v3);
+    func_01ff832c(data_0214da84->mUnk_73d8, &v5, (Vec3 *) v3, (Vec3 *) v3);
+    func_01ff832c(data_0214da84->mUnk_73dc, &v6, (Vec3 *) v3, (Vec3 *) v3);
 }
 
 void func_020208f4(void) {

@@ -242,31 +242,31 @@ void func_01ffdfe4(void *a0) {
 }
 
 struct Unk02159e2c *func_01ffdf78(struct Unk02159e2c *a0) {
-    s32 v1;
+    struct Unk01ffdf78B *v1;
     struct Unk01ffdf78B *v2;
     struct Unk02159e2c *v3;
-    s32 v4;
-    s32 v5;
+    struct Unk02159e2c *(*v4)();
+    struct Unk02159e2c *(*v5)();
 
-    v1 = (s32) a0->mUnk_10;
+    v1 = (struct Unk01ffdf78B *) a0->mUnk_10;
     if (v1 == 0) {
         return a0;
     }
-    v2 = (struct Unk01ffdf78B *) (v1);
+    v2 = v1;
     do {
         v3 = (struct Unk02159e2c *) (v2->mUnk_01 & 1);
         if (v3 == 0) {
             v4 = v2->mUnk_14;
             if (v4 != 0) {
-                v3 = (struct Unk02159e2c *) ((s32(*)()) v4)(v2);
+                v3 = v4(v2);
             }
             v5 = v2->mUnk_18;
             if (v5 != 0) {
-                v3 = (struct Unk02159e2c *) ((s32(*)()) v5)(v2);
+                v3 = v5(v2);
             }
         }
-        v2 = (struct Unk01ffdf78B *) (v2->mUnk_0c);
-    } while ((s32) v2 != v1);
+        v2 = v2->mUnk_0c;
+    } while (v2 != v1);
     return v3;
 }
 

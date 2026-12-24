@@ -4,7 +4,6 @@
 #include "code_02085d14.h"
 #include "screen_data_unpack.h"
 
-struct Unk0209e17cZ;
 struct Unk0209ff1cW;
 struct Unk0209ff1cX;
 struct Unk0209ff1cY;
@@ -14,15 +13,15 @@ struct Unk02123cfc_108;
 struct Unk0214cf5cB;
 
 struct Unk0209e17cC {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
+    /* 0 */ u8 *mUnk_00;
+    /* 4 */ u8 *mUnk_04;
+    /* 8 */ u8 *mUnk_08;
 };
 
 struct Unk0209e17cB {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
+    /* 0 */ u8 *mUnk_00;
+    /* 4 */ u8 *mUnk_04;
+    /* 8 */ u8 *mUnk_08;
 };
 
 struct Unk0209e17c {
@@ -32,10 +31,6 @@ struct Unk0209e17c {
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 mUnk_14;
-};
-
-struct Unk0209e17cZ {
-    /* 0 */ s32 mUnk_00[4];
 };
 
 struct Unk0209ff1cY {
@@ -101,13 +96,13 @@ struct Unk02123cfc_108 {
     /* 8 */ struct Unk0214cf5cB *mUnk_08;
 };
 
-extern u8 data_0212bf00[];
-extern u8 data_0212bf0c[];
-extern u8 data_0212bf18[];
-extern u8 data_0212bf24[];
-extern u8 data_0212bf30[];
-extern u8 data_0213db0c[];
-extern u8 data_0213db1c[];
+extern struct Unk0209e17cC data_0212bf00;
+extern struct Unk0209e17cC data_0212bf0c;
+extern struct Unk0209e17cC data_0212bf18;
+extern struct Unk0209e17cC data_0212bf24;
+extern struct Unk0209e17cB data_0212bf30[];
+extern struct Unk0209ff1cY data_0213db0c;
+extern u16 data_0213db1c[];
 extern u8 data_0213ddd4[];
 extern u8 data_0213dde8[];
 extern u8 data_0213ddfc[];

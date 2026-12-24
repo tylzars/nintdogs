@@ -24,9 +24,9 @@ struct Unk02027f7c *func_02057d5c(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1
     s32 v11;
     u16 v12;
     s32 v13;
-    u8 b0[12];
-    u8 b12[12];
-    u8 b24[16];
+    struct Unk02027658 b0;
+    struct Unk02027658 b12;
+    struct Unk02027658 b24;
 
     v1 = func_0202774c(a0, a1);
     switch (v1) {
@@ -80,8 +80,8 @@ struct Unk02027f7c *func_02057d5c(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1
                     if (!a1) {
                         return 0;
                     }
-                    func_02027658(a1, (struct Unk02027658 *) b0);
-                    return func_0203913c(a0, b0, func_020276f8(a1));
+                    func_02027658(a1, &b0);
+                    return func_0203913c(a0, &b0, func_020276f8(a1));
             }
             break;
         case 1:
@@ -131,8 +131,8 @@ struct Unk02027f7c *func_02057d5c(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1
                     if (!a1) {
                         return 0;
                     }
-                    func_02027658(a1, (struct Unk02027658 *) b12);
-                    return func_0203913c(a0, b12, func_020276f8(a1));
+                    func_02027658(a1, &b12);
+                    return func_0203913c(a0, &b12, func_020276f8(a1));
             }
             break;
         case 0:
@@ -196,8 +196,8 @@ struct Unk02027f7c *func_02057d5c(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1
                     if (!a1) {
                         return 0;
                     }
-                    func_02027658(a1, (struct Unk02027658 *) b24);
-                    return func_0203913c(a0, b24, func_020276f8(a1));
+                    func_02027658(a1, &b24);
+                    return func_0203913c(a0, &b24, func_020276f8(a1));
             }
             break;
     }

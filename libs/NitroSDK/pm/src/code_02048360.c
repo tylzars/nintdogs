@@ -319,7 +319,7 @@ void func_020485c4(struct Unk0200cf88 *a0, s32 a1) {
                 if (func_0203535c((struct Unk02025bfc *) a0) == 0) {
                     return;
                 }
-                func_02050044((struct Unk02050044 *) a0, (struct Unk0200cf88 *) v1, a1);
+                func_02050044(a0, (struct Unk0200cf88 *) v1, a1);
                 return;
             }
         }
@@ -428,7 +428,7 @@ void func_02048360(struct Unk0200cf88 *a0, s32 a1, s32 a2) {
                 if (a2 == 0) {
                     return;
                 }
-                func_02050044((struct Unk02050044 *) a0, (struct Unk0200cf88 *) v1, a1);
+                func_02050044(a0, (struct Unk0200cf88 *) v1, a1);
                 return;
             }
         }

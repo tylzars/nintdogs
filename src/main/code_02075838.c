@@ -39,7 +39,7 @@ void func_02075838(struct Unk02075838 *a0) {
     for (i = 0; i < n; i++) {
         j = h[1];
         m = a0->mUnk_cc[j >> 5] & (1 << (j & 31));
-        c = (s32 *) ((u8 *) data_021524c0 + j * 100);
+        c = data_021524c0[j];
         if (!m) {
             a0->mUnk_cc[j >> 5] |= 1 << (j & 31);
             reg_G3_MTX_RESTORE = h[0];
@@ -63,7 +63,7 @@ void func_02075838(struct Unk02075838 *a0) {
             reg_G3_MTX_MODE = 2;
             G3_MultMtx33(&e[j].mUnk_30);
         }
-        v = (s32 *) (data_02152500 + j * 100);
+        v = data_02152500[j];
         p = h[2] << 4;
         s.m.mRows[0].x += ((s64) p * c[0]) >> 12;
         s.m.mRows[0].y += ((s64) p * c[1]) >> 12;

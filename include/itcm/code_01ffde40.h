@@ -16,10 +16,10 @@ struct Unk01ffdf78B {
     /* 00 */ u8 pad_00[0x1];
     /* 01 */ u8 mUnk_01;
     /* 02 */ u8 pad_02[0xa];
-    /* 0c */ s32 mUnk_0c;
+    /* 0c */ struct Unk01ffdf78B *mUnk_0c;
     /* 10 */ u8 pad_10[0x4];
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
+    /* 14 */ struct Unk02159e2c *(*mUnk_14)();
+    /* 18 */ struct Unk02159e2c *(*mUnk_18)();
 };
 
 struct Unk01ffde40C {

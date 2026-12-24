@@ -360,7 +360,7 @@ void func_020a2428(struct Unk020a2428 *a0, s32 a1) {
                 return;
             }
             a0->mUnk_20 = -1;
-            *(s32 *) ((u8 *) data_02159e74->mUnk_04 + 0x20) = 1;
+            *(s32 *) &data_02159e74->mUnk_04->mUnk_20 = 1;
             return;
         case 9:
             v27 = *v2;
