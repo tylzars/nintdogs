@@ -161,7 +161,7 @@ void func_ov028_0215b4b4(struct Unk020bfe18 *a0) {
     }
 }
 
-void func_ov028_0215b32c(struct Unkov028_0215b32cZ *a0) {
+void func_ov028_0215b32c(struct Unk020bd9bc *a0) {
     u16 v1;
     u16 v2;
     u16 v3;
@@ -288,7 +288,7 @@ void func_ov028_0215b088(s32 a0) {
     v1(a0);
 }
 
-void func_ov028_0215afa0(struct Unkov028_0215afa0 *a0) {
+void func_ov028_0215afa0(struct Unk020bd758 *a0) {
     s32 v1;
     struct Unkov028_0215c030 *v2;
     void (*v3)();

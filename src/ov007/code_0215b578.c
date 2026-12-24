@@ -30,6 +30,7 @@
 #include "code_020bde30.h"
 #include "code_020be950.h"
 #include "ov007/code_0215a9cc.h"
+#include "code_020c0ec0.h"
 
 const struct Unkov007_0215e370 data_ov007_0215e370[4] = {
     {{0, 1, 1, 1}}, {{1, 0, 1, 1}}, {{1, 1, 0, 1}}, {{1, 1, 1, 0}}};
@@ -213,7 +214,7 @@ static inline void func_ov007_0215c818_inline3(s32 a0) {
     func_ov007_0215c818_inline2();
 }
 
-void func_ov007_0215c818(struct Unkov007_0215c818Z *a0) {
+void func_ov007_0215c818(struct Unk020c1388Z *a0) {
     s32 v1;
     s32 v2;
     struct Unkov007_0215e7fcB *v3;

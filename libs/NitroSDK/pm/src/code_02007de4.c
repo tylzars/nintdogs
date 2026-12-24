@@ -2935,7 +2935,7 @@ s32 func_0200ccc4(struct Unk0200cf88 *a0) {
     s32 v5;
     Vec3 *v6;
     Vec3 *v7;
-    struct Unk0200ccc4Z b0;
+    struct Unk020285d8Z b0;
 
     if (data_02159e7c->mUnk_00 == 9) {
         a0->mUnk_26c.x = 0;

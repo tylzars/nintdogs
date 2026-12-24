@@ -84,11 +84,11 @@ void func_020bd108(struct Unk020bcfb0 *a0, struct Unk0207d42cB **a1, s32 a2, s32
     a0->mUnk_18 = a3;
 }
 
-void func_020bd080(struct Unk020bcfb0 *a0, struct Unk020bd080B *a1) {
+void func_020bd080(struct Unk020bcfb0 *a0, Vec3 *a1) {
     s32 i;
 
     for (i = 0; i < a0->mUnk_00; i++) {
-        func_020bd108_inline(&a0->mUnk_04[i], a1->mUnk_00, a1->mUnk_04 - i * a0->mUnk_18, a1->mUnk_08);
+        func_020bd108_inline(&a0->mUnk_04[i], a1->x, a1->y - i * a0->mUnk_18, a1->z);
         func_020bd108_inline(&a0->mUnk_08[i], 0, 0, 0);
     }
 }

@@ -18,13 +18,13 @@ void func_020676f4(struct Unk0206a6fc *a0, struct Unk0206a6fc *a1, s32 a2, s32 a
     v1 = a0->mUnk_00.mUnk_0c;
     v2 = a0->mUnk_00.mUnk_00;
     v3 = a0->mUnk_00.mUnk_18;
-    a1->mUnk_24.mUnk_00 = a0->mUnk_24.mUnk_00 + (s32) ((((s64) a2 * v2 + (s64) a3 * v1) + (s64) a4 * v3) >> 12);
+    a1->mUnk_24.x = a0->mUnk_24.x + (s32) ((((s64) a2 * v2 + (s64) a3 * v1) + (s64) a4 * v3) >> 12);
     v4 = a0->mUnk_00.mUnk_10;
     v5 = a0->mUnk_00.mUnk_04;
     v6 = a0->mUnk_00.mUnk_1c;
-    a1->mUnk_24.mUnk_04 = a0->mUnk_24.mUnk_04 + (s32) ((((s64) a2 * v5 + (s64) a3 * v4) + (s64) a4 * v6) >> 12);
+    a1->mUnk_24.y = a0->mUnk_24.y + (s32) ((((s64) a2 * v5 + (s64) a3 * v4) + (s64) a4 * v6) >> 12);
     v7 = a0->mUnk_00.mUnk_14;
     v8 = a0->mUnk_00.mUnk_08;
     v9 = a0->mUnk_00.mUnk_20;
-    a1->mUnk_24.mUnk_08 = a0->mUnk_24.mUnk_08 + (s32) ((((s64) a2 * v8 + (s64) a3 * v7) + (s64) a4 * v9) >> 12);
+    a1->mUnk_24.z = a0->mUnk_24.z + (s32) ((((s64) a2 * v8 + (s64) a3 * v7) + (s64) a4 * v9) >> 12);
 }

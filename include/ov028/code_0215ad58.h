@@ -4,35 +4,17 @@
 #include "file_archive_access.h"
 #include "ov028/code_0215a0a0_ov028.h"
 
+struct Unk020bd758;
+struct Unk020bd9bc;
 struct Unk020bd8fc;
 struct Unk020be218;
 struct Unk020bfbe8;
 struct Unk020bfe18;
 struct Unk020c0278;
 struct Unk020c02d0;
-struct Unkov028_0215afa0;
-struct Unkov028_0215b32cZ;
 struct Unkov028_0215bfa8;
 struct Unkov028_0215bfb4;
 struct Unkov028_0215c030;
-
-struct Unkov028_0215afa0 {
-    /* 00 */ u8 pad_00[0x2];
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u8 pad_06[0x6];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u16 mUnk_10;
-    /* 12 */ u16 mUnk_12;
-};
-
-struct Unkov028_0215b32cZ {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ s32 pad_04[1];
-    /* 8 */ u16 mUnk_08;
-    /* a */ u16 mUnk_0a;
-};
 
 extern const struct Unkov028_0215be08 data_ov028_0215bf24;
 extern u16 data_ov028_0215bfc0[0x38];
@@ -45,12 +27,12 @@ void func_ov028_0215ae28(struct Unkov028_0215bfa8 *a0, s32 a1);
 void *func_ov028_0215ae44(void);
 void func_ov028_0215ae88(s32 *a0, void *a1, s32 a2);
 void func_ov028_0215af9c(void);
-void func_ov028_0215afa0(struct Unkov028_0215afa0 *a0);
+void func_ov028_0215afa0(struct Unk020bd758 *a0);
 void func_ov028_0215b088(s32 a0);
 void func_ov028_0215b0cc(struct Unk020bd8fc *a0);
 void func_ov028_0215b180(struct Unk020be218 *a0);
 void func_ov028_0215b2f4(struct Unk020bfbe8 *a0);
-void func_ov028_0215b32c(struct Unkov028_0215b32cZ *a0);
+void func_ov028_0215b32c(struct Unk020bd9bc *a0);
 void func_ov028_0215b4b4(struct Unk020bfe18 *a0);
 void func_ov028_0215b650(void);
 void func_ov028_0215b654(struct Unk020c0278 *a0);

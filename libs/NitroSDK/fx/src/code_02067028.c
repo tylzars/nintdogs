@@ -53,7 +53,7 @@ void func_020670dc(const MtxFx43 *a0, const MtxFx43 *a1, MtxFx43 *a2) {
     }
 }
 
-void func_02067028(struct Unk02067028 *a0, struct Unk02067028B *a1, struct Unk02067028 *a2) {
+void func_02067028(Vec3 *a0, struct Unk02067028B *a1, Vec3 *a2) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -67,22 +67,22 @@ void func_02067028(struct Unk02067028 *a0, struct Unk02067028B *a1, struct Unk02
     s32 v11;
     s32 v12;
 
-    v1 = a0->mUnk_04;
-    v2 = a0->mUnk_00;
+    v1 = a0->y;
+    v2 = a0->x;
     v3 = a1->mUnk_0c;
-    v4 = a0->mUnk_08;
+    v4 = a0->z;
     v5 = a1->mUnk_00;
     v6 = a1->mUnk_18;
-    a2->mUnk_00 = (s32) ((((s64) v2 * v5 + (s64) v1 * v3) + (s64) v4 * v6) >> 12);
-    a2->mUnk_00 = a2->mUnk_00 + a1->mUnk_24;
+    a2->x = (s32) ((((s64) v2 * v5 + (s64) v1 * v3) + (s64) v4 * v6) >> 12);
+    a2->x = a2->x + a1->mUnk_24;
     v7 = a1->mUnk_10;
     v8 = a1->mUnk_04;
     v9 = a1->mUnk_1c;
-    a2->mUnk_04 = (s32) ((((s64) v2 * v8 + (s64) v1 * v7) + (s64) v4 * v9) >> 12);
-    a2->mUnk_04 = a2->mUnk_04 + a1->mUnk_28;
+    a2->y = (s32) ((((s64) v2 * v8 + (s64) v1 * v7) + (s64) v4 * v9) >> 12);
+    a2->y = a2->y + a1->mUnk_28;
     v10 = a1->mUnk_14;
     v11 = a1->mUnk_08;
     v12 = a1->mUnk_20;
-    a2->mUnk_08 = (s32) ((((s64) v2 * v11 + (s64) v1 * v10) + (s64) v4 * v12) >> 12);
-    a2->mUnk_08 = a2->mUnk_08 + a1->mUnk_2c;
+    a2->z = (s32) ((((s64) v2 * v11 + (s64) v1 * v10) + (s64) v4 * v12) >> 12);
+    a2->z = a2->z + a1->mUnk_2c;
 }

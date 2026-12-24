@@ -409,7 +409,7 @@ void func_02112cac(struct Unk020a7400 *a0) {
     s32 v4;
     s32 v5;
     s32 v6;
-    struct Unk02112cac *v7;
+    struct Unk020138fcB *v7;
     Vec3 b0;
     Vec3 b12;
     struct Unk02112cacZ b24;

@@ -11635,9 +11635,9 @@ void func_0202ba94(struct Unk0202ba94 *a0) {
     struct Unk0202ba94Z b0;
 
     b0.mUnk_00 = a0->mUnk_490;
-    a0->mUnk_260 = a0->mUnk_2a0 - b0.mUnk_00.mUnk_00;
+    a0->mUnk_260 = a0->mUnk_2a0 - b0.mUnk_00.x;
     a0->mUnk_264 = 0;
-    a0->mUnk_268 = a0->mUnk_2a8 - b0.mUnk_00.mUnk_08;
+    a0->mUnk_268 = a0->mUnk_2a8 - b0.mUnk_00.z;
     func_01ff8980((Vec3 *) (&a0->mUnk_260));
     a0->mUnk_260 = a0->mUnk_260 >> 3;
     a0->mUnk_264 = 0x668;

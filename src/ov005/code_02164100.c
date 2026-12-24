@@ -195,16 +195,16 @@ void func_ov005_021646c8(struct Unk020b2748 *a0) {
     v4 -= func_ov005_0216483c_inline(data_ov005_02165f38, func_02028120(v2));
     func_020b2748(a0, v4);
     {
-        struct Unkov005_02165f50B b32 = {0x1000, 0, 0};
+        Vec3 b32 = {0x1000, 0, 0};
 
         func_020a7fdc(a0, &a0->mUnk_c8);
-        b32.mUnk_00 = 0x1000;
-        b32.mUnk_04 = 0;
-        b32.mUnk_08 = 0;
+        b32.x = 0x1000;
+        b32.y = 0;
+        b32.z = 0;
         func_020c2be8(&a0->mUnk_c8, &b32, 0xc000);
-        b32.mUnk_00 = 0;
-        b32.mUnk_04 = 0;
-        b32.mUnk_08 = 0x1000;
+        b32.x = 0;
+        b32.y = 0;
+        b32.z = 0x1000;
         func_020c2be8(&a0->mUnk_c8, &b32, 0x8000);
     }
     v1->mUnk_1c = 0;

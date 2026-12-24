@@ -322,7 +322,7 @@ s32 func_ov006_021600ec(void) {
     return 0;
 }
 
-void func_ov006_02160088(struct Unkov006_02160088 *a0) {
+void func_ov006_02160088(struct Unk020138fcB *a0) {
     struct Unk0214da84 *v1;
     Vec3 *v2;
 

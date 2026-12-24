@@ -3,6 +3,7 @@
 #include "types.h"
 #include "code_0206f6c4.h"
 
+struct Unk020c1388Z;
 struct Unk0206fe14;
 struct Unk020c0278;
 struct Unk020c046c;
@@ -90,7 +91,6 @@ s32 func_ov007_0215c0c0(u8 a0);
 struct Unkov007_0215c54c;
 struct Unkov007_0215c818X;
 struct Unkov007_0215c818Y;
-struct Unkov007_0215c818Z;
 
 struct Unkov007_0215c54c {
     /* 00 */ u8 pad_00[0x4];
@@ -122,14 +122,6 @@ struct Unkov007_0215c818X {
     /* 120 */ s32 mUnk_120;
 };
 
-struct Unkov007_0215c818Z {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u8 pad_02[0x2];
-    /* 4 */ u16 mUnk_04;
-    /* 6 */ u8 pad_06[0x2];
-    /* 8 */ u16 mUnk_08;
-};
-
 extern u8 data_ov007_0215e5b8[32];
 extern s64 data_ov007_0215e800;
 extern s32 data_ov007_0215e808[];
@@ -139,7 +131,7 @@ u8 func_ov007_0215c39c(u8 a0);
 void func_ov007_0215c54c(struct Unkov007_0215c54c *a0);
 void func_ov007_0215c7b8(void);
 s32 func_ov007_0215c7d4(void);
-void func_ov007_0215c818(struct Unkov007_0215c818Z *a0);
+void func_ov007_0215c818(struct Unk020c1388Z *a0);
 void func_ov007_0215cb40(s32 a0, u8 *a1, s32 a2);
 s32 func_ov007_0215cbe0(void);
 s32 func_ov007_0215cc10(void);

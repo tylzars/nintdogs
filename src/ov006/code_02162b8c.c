@@ -224,7 +224,7 @@ void func_ov006_02163050(void) {
     s32 v28;
     s32 v30;
     struct Unkov006_02164264 *v31;
-    struct Unkov006_02162b8cW b16;
+    struct Unk020fbf44B b16;
     Vec3 b32;
 
     v1 = data_ov006_02164264;

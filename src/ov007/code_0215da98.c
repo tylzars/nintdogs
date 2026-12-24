@@ -181,7 +181,7 @@ s32 func_ov007_0215da98(void) {
     struct Unkov007_0215e8d4B *v25;
     struct Unkov007_0215e8d4B *v26;
     struct Unkov007_0215e8d4B *v27;
-    struct Unkov004_0216df5cB b8 = {1, 1, 0, 0, 0};
+    struct Unk020fbf44B b8 = {1, 1, 0, 0, 0};
 
     v1 = data_ov007_0215e8d4;
     v1->mUnk_00 = v1->mUnk_00 + 1;

@@ -8,6 +8,7 @@
 #include "code_020aa218.h"
 #include "screen_data_unpack.h"
 
+struct Unk0214cf5cB;
 struct Unk020fbde0;
 struct Unk020a7400;
 struct Unk020a7924;
@@ -20,7 +21,6 @@ struct Unk020fbf44B;
 struct Unk02113760B;
 struct Unk02113840W;
 struct Unk02113840X;
-struct Unk02113840Y;
 struct Unk02113840Z;
 struct Unk021249c8;
 struct Unk0213eaa8B;
@@ -40,7 +40,7 @@ struct Unk02113760B {
     /* 020 */ NNSG2dBinaryFileHeader *mUnk_20;
     /* 024 */ NNSG2dBinaryFileHeader *mUnk_24;
     /* 028 */ struct Unk02113840Z *mUnk_28;
-    /* 02c */ struct Unk02113840Y *mUnk_2c;
+    /* 02c */ struct Unk0214cf5cB *mUnk_2c;
     /* 030 */ struct Unk02113840X *mUnk_30;
     /* 034 */ struct Unk02113840W *mUnk_34;
     /* 038 */ struct Unk020fbf44B mUnk_38[40];
@@ -56,12 +56,6 @@ struct Unk02113840W {
 struct Unk02113840X {
     /* 0 */ s32 pad_00[3];
     /* c */ void *mUnk_0c;
-};
-
-struct Unk02113840Y {
-    /* 00 */ s32 pad_00[4];
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ void *mUnk_14;
 };
 
 struct Unk02113840Z {

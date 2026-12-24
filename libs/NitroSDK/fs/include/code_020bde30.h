@@ -2,9 +2,9 @@
 
 #include "types.h"
 
+struct Unk020bd9bc;
 struct Unk020bde30;
 struct Unk020be218;
-struct Unk020be518Z;
 struct Unk020bfbe8;
 struct Unk020bfe18;
 struct Unk020c0410;
@@ -57,7 +57,7 @@ struct Unk02155680 {
 void func_020bde30(struct Unk020bde30 *a0);
 void func_020be218(struct Unk020be218 *a0);
 void func_020be4cc(struct Unk020bfbe8 *a0);
-void func_020be518(struct Unk020be518Z *a0);
+void func_020be518(struct Unk020bd9bc *a0);
 void func_020be6c4(struct Unk020bfe18 *a0);
 void func_020be91c(void);
 void func_020be920(struct Unk020c0410 *a0);

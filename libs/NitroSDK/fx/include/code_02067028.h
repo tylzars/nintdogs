@@ -3,14 +3,7 @@
 #include "types.h"
 #include "matrix_4x3_basic_2.h"
 
-struct Unk02067028;
 struct Unk02067028B;
-
-struct Unk02067028 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-};
 
 struct Unk02067028B {
     /* 00 */ s32 mUnk_00;
@@ -27,5 +20,5 @@ struct Unk02067028B {
     /* 2c */ s32 mUnk_2c;
 };
 
-void func_02067028(struct Unk02067028 *a0, struct Unk02067028B *a1, struct Unk02067028 *a2);
+void func_02067028(Vec3 *a0, struct Unk02067028B *a1, Vec3 *a2);
 void func_020670dc(const MtxFx43 *a0, const MtxFx43 *a1, MtxFx43 *a2);

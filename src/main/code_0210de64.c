@@ -100,7 +100,7 @@ static inline void func_0210de64_inline3(struct Unk0210de0c *a0, struct Unk0210e
 }
 
 static inline void func_0210de64_inline5(struct Unk0210ed0cB *a0, s32 a1) {
-    struct Unk0210ed0cD *v1;
+    struct Unk0210d178C *v1;
 
     v1 = &a0->mUnk_24;
     v1->mUnk_00 = a1;

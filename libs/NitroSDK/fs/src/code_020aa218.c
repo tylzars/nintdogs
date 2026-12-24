@@ -2013,7 +2013,7 @@ void func_020aa940(struct Unk020aa940X *a0) {
             func_020a7470((struct Unk020a7470 *) a0);
             a0->mUnk_20 = a0->mUnk_20 | 0x10;
             func_020a80bc(a0, &b0, 0x8000);
-            func_020bd080(v2, (struct Unk020bd080B *) &b0);
+            func_020bd080(v2, &b0);
             v2->mUnk_1c = 0;
             return;
         case 3:

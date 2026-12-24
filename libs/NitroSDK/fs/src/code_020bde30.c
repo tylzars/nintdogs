@@ -39,7 +39,7 @@ void func_020be6c4(struct Unk020bfe18 *a0) {
     }
 }
 
-void func_020be518(struct Unk020be518Z *a0) {
+void func_020be518(struct Unk020bd9bc *a0) {
     u16 v1;
     u16 v2;
     u16 v3;

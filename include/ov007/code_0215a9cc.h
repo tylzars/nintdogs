@@ -4,6 +4,7 @@
 #include "ov007/code_0215a0a0_ov007.h"
 #include "file_archive_access.h"
 
+struct Unk020bd9bc;
 struct Unk020bde30;
 struct Unk020be218;
 struct Unk020bfbe8;
@@ -11,7 +12,6 @@ struct Unk020bfe18;
 struct Unk020c0410;
 struct Unkov007_0215a9ccY;
 struct Unkov007_0215b140Y;
-struct Unkov007_0215b140Z;
 struct Unkov007_0215b2ecZ;
 
 struct Unkov007_0215a9ccY {
@@ -59,7 +59,7 @@ struct Unkov007_0215b2ecZ {
     /* 48 */ s32 mUnk_48;
 };
 
-void func_ov007_0215b140(struct Unkov007_0215b140Z *a0);
+void func_ov007_0215b140(struct Unk020bd9bc *a0);
 
 static inline u16 func_ov007_0215b140_inline(u16 a0) {
     u16 v1;
@@ -101,7 +101,7 @@ static inline void func_ov007_0215a9cc_inline(u16 a0, u16 a1) {
 void func_ov007_0215a9cc(struct Unk020bde30 *a0);
 void func_ov007_0215ae5c(struct Unk020be218 *a0);
 void func_ov007_0215b0f4(struct Unk020bfbe8 *a0);
-void func_ov007_0215b140(struct Unkov007_0215b140Z *a0);
+void func_ov007_0215b140(struct Unk020bd9bc *a0);
 void func_ov007_0215b2ec(struct Unk020bfe18 *a0);
 void func_ov007_0215b544(void);
 void func_ov007_0215b548(struct Unk020c0410 *a0);

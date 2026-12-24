@@ -27,6 +27,8 @@
 #include "main/code_020e4f5c.h"
 #include "ov028/code_0215ad58.h"
 #include "ov028/code_0215b9a4.h"
+#include "ov007/code_0215b578.h"
+#include "code_020c0ec0.h"
 #include "tick_counter_and_alarm_init.h"
 #include "code_02080ba4.h"
 #include "code_02080b4c.h"
@@ -127,7 +129,7 @@ static inline void func_ov028_0215a8f8_inline(void) {
     func_ov028_0215b6dc(data_ov028_0215bfb4.mUnk_00->mUnk_38, v1);
 }
 
-void func_ov028_0215a8f8(struct Unkov028_0215a8f8 *a0) {
+void func_ov028_0215a8f8(struct Unk020c1388Z *a0) {
     s32 v1;
     s32 v2;
 
@@ -177,7 +179,7 @@ void func_ov028_0215a8f8(struct Unkov028_0215a8f8 *a0) {
     }
 }
 
-void func_ov028_0215a714(struct Unkov028_0215a714 *a0) {
+void func_ov028_0215a714(struct Unkov007_0215c54c *a0) {
     s32 v1;
     s32 v2;
     struct Unkov028_0215bfb4 *v3;

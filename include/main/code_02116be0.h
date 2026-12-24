@@ -9,6 +9,7 @@
 #include "code_0200658c.h"
 #include "main/code_020d6808.h"
 
+struct Unk0214cf5cB;
 struct Unk0207d42cB;
 struct Unk02115e58;
 struct Unk02117310;

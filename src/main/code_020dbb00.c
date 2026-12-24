@@ -157,11 +157,11 @@ void func_020dc53c(struct Unk020dc250 *a0, void *a1, void *a2) {
 }
 
 void func_020dc4f0(struct Unk020dc4bc *a0, void *a1, void *a2) {
-    struct Unk020dc4f0Z b4;
+    Vec3 b4;
 
-    b4.mUnk_00 = 0;
-    b4.mUnk_04 = 0x1000;
-    b4.mUnk_08 = 0;
+    b4.x = 0;
+    b4.y = 0x1000;
+    b4.z = 0;
     func_0200b634(a1, &a0->mUnk_1c->mUnk_30, a0->mUnk_9c, a2, &b4);
 }
 

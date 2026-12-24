@@ -2717,7 +2717,7 @@ const struct Unkov004_0216ddf4 data_ov004_0216ddf4[6] = {
 };
 
 void func_ov004_0215b5a4(void) {
-    struct Unkov004_0216df5cB b0 = {1, 1, 0, 0, 0};
+    struct Unk020fbf44B b0 = {1, 1, 0, 0, 0};
     u32 v4;
     s32 v2;
     u32 v3;
@@ -2763,7 +2763,7 @@ void func_ov004_0215b5a4(void) {
     b0.mUnk_06 = (data_ov004_0216e3c0->mUnk_36c4->mUnk_00 << 3) - data_ov004_0216e3c0->mUnk_36c4->mUnk_02 + 0xe;
     b0.mUnk_08 = (data_ov004_0216e3c0->mUnk_36c4->mUnk_01 << 3) - data_ov004_0216e3c0->mUnk_36c4->mUnk_04 - 3;
     if (data_ov004_0216e3c0->mUnk_36c4->mUnk_08 == 0) {
-        struct Unkov004_0216df5cB b1 = {1, 1, 0, 0, 0};
+        struct Unk020fbf44B b1 = {1, 1, 0, 0, 0};
 
         v3 = data_ov004_0216e3c0->mUnk_04;
         v4 = v3 % 60 * 4 / 30;
@@ -2813,7 +2813,7 @@ void func_ov004_0215b44c(void) {
         for (j = 0; j < 2; j++) {
             v6 = data_ov004_0216de0c[data_ov004_0216e3c0->mUnk_36c4->mUnk_2305][i][j];
             if (v6 != -1) {
-                struct Unkov004_0216df5cB b16 = {1, 1, 0, 0, 0};
+                struct Unk020fbf44B b16 = {1, 1, 0, 0, 0};
 
                 v11 = 5;
                 if (data_ov004_0216e3c0->mUnk_0c != 0) {
@@ -2882,7 +2882,7 @@ void func_ov004_0215b240(void) {
     do {
         v13 = data_ov004_0216e3c0;
         if (v13->mUnk_36c4->mUnk_2285[v10] != -1) {
-            struct Unkov004_0216df5cB b24 = {1, 1, 0, 0, 0};
+            struct Unk020fbf44B b24 = {1, 1, 0, 0, 0};
 
             v14 = v13->mUnk_36c4;
             v15 = 2;
@@ -3007,7 +3007,7 @@ void func_ov004_0215ad34(void) {
     func_ov004_0215af28();
     func_ov004_0215b5a4();
     for (i = 0; i < 6; i++) {
-        struct Unkov004_0216df5cB b0 = {1, 1, 0, 0, 0};
+        struct Unk020fbf44B b0 = {1, 1, 0, 0, 0};
 
         if (data_ov004_0216e3c0->mUnk_33bb[i] > 0) {
             v1 = 0x30 - data_ov004_0216e3c0->mUnk_33bb[i] >> 3;
@@ -3022,7 +3022,7 @@ void func_ov004_0215ad34(void) {
     }
     for (i = 0; i < 4; i++) {
         if (data_ov004_0216e3c0->mUnk_36c4->mUnk_229e[i] != -1) {
-            struct Unkov004_0216df5cB b1 = {1, 1, 0, 0, 0};
+            struct Unk020fbf44B b1 = {1, 1, 0, 0, 0};
 
             v1 = 0;
             if (data_ov004_0216e3c0->mUnk_0c != 0) {

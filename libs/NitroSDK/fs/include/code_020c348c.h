@@ -6,6 +6,7 @@
 #include "code_020a6d78.h"
 #include "code_020a6ff8.h"
 
+struct Unk020138fcB;
 struct Unk0208bad4;
 struct Unk020a7400;
 struct Unk020a85bc;
@@ -18,8 +19,6 @@ struct Unk020c3b60;
 struct Unk020c3f1c;
 struct Unk020c4038;
 struct Unk0210c990;
-struct Unk02112cac;
-struct Unk02112cacC;
 struct Unk021249c8;
 
 struct Unk020c3f1c {
@@ -53,26 +52,10 @@ struct Unk020c4038 {
 
 struct Unk0210c990 {
     /* 00 */ struct Unk020c38e4 *mUnk_00;
-    /* 04 */ struct Unk02112cac *mUnk_04;
+    /* 04 */ struct Unk020138fcB *mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ u8 pad_0c[0x4];
     /* 10 */ u16 mUnk_10;
-};
-
-struct Unk02112cac {
-    /* 00 */ u8 pad_00[0x18];
-    /* 18 */ struct Unk02112cacC **mUnk_18;
-    /* 1c */ u8 pad_1c[0x4];
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-};
-
-struct Unk02112cacC {
-    /* 0 */ u8 pad_00[0x4];
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ s32 mUnk_0c;
 };
 
 extern s32 data_02156f7c;

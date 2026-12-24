@@ -1,7 +1,9 @@
 #pragma once
 
 #include "types.h"
+#include "code_02002e40.h"
 
+struct Unk020fbf44B;
 struct Unkov004_0215a948Z;
 struct Unkov004_0215a9d8;
 struct Unkov004_0215ab2cX;
@@ -68,20 +70,9 @@ s32 func_ov004_0215ac8c(void);
 
 struct Unkov001_0215c540;
 struct Unkov004_0215b240Z;
-struct Unkov004_0216df5cB;
-
-struct Unkov004_0216df5cB {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s16 mUnk_04;
-    /* 6 */ s16 mUnk_06;
-    /* 8 */ s16 mUnk_08;
-    /* a */ s16 mUnk_0a;
-    /* c */ s16 mUnk_0c;
-    /* e */ u8 pad_0e[0x2];
-};
 
 struct Unkov004_0215b240Z {
-    /* 0 */ struct Unkov004_0216df5cB mUnk_00;
+    /* 0 */ struct Unk020fbf44B mUnk_00;
 };
 
 void func_ov004_0215ad34(void);

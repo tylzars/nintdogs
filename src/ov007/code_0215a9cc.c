@@ -72,7 +72,7 @@ void func_ov007_0215b2ec(struct Unk020bfe18 *a0) {
     }
 }
 
-void func_ov007_0215b140(struct Unkov007_0215b140Z *a0) {
+void func_ov007_0215b140(struct Unk020bd9bc *a0) {
     s32 v1;
     u32 v2;
     struct Unkov007_0215b140Y *v3;

@@ -6,14 +6,7 @@
 struct Unk0207d42cB;
 struct Unk020aaa80;
 struct Unkov004_0216d678;
-struct Unkov004_0216d79cX;
 struct Unkov004_0216dd10;
-
-struct Unkov004_0216d79cX {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-};
 
 struct Unkov004_0216dd10 {
     /* 00 */ s32 mUnk_00;

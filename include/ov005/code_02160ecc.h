@@ -2,12 +2,12 @@
 
 #include "types.h"
 
+struct Unk02008d74C;
 struct Unk020138fcB;
 struct Unkov005_02160eccW;
 struct Unk02081174;
 struct Unkov005_02161530B;
 struct Unkov005_0216165c;
-struct Unkov005_0216165cC;
 struct Unkov005_02161768S;
 struct Unkov005_02161768W;
 
@@ -32,7 +32,7 @@ struct Unkov005_02161530B {
 
 struct Unkov005_0216165c {
     /* 00 */ u8 pad_00[0x18];
-    /* 18 */ struct Unkov005_0216165cC **mUnk_18;
+    /* 18 */ struct Unk02008d74C **mUnk_18;
     /* 1c */ u8 pad_1c[0x4];
     /* 20 */ s32 mUnk_20;
     /* 24 */ s32 mUnk_24;
@@ -41,13 +41,6 @@ struct Unkov005_0216165c {
     /* 54 */ s32 mUnk_54;
     /* 58 */ u8 pad_58[0x2];
     /* 5a */ u16 mUnk_5a;
-};
-
-struct Unkov005_0216165cC {
-    /* 0 */ u8 pad_00[0x4];
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ s32 mUnk_0c;
 };
 
 struct Unkov005_02161768S {

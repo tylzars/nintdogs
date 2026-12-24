@@ -42,9 +42,9 @@ void func_ov004_0216d678(struct Unkov004_0216d678 *a0) {
 void func_ov004_0216d62c(struct Unkov004_0216d62c *a0) {
     struct Unkov004_0216d62cZ b0;
 
-    b0.mUnk_00.mUnk_00 = 0x8000;
-    b0.mUnk_00.mUnk_04 = 0x5000;
-    b0.mUnk_00.mUnk_08 = -0xa000;
+    b0.mUnk_00.x = 0x8000;
+    b0.mUnk_00.y = 0x5000;
+    b0.mUnk_00.z = -0xa000;
     a0->mUnk_e0 = 1;
     a0->mUnk_a4 = 0;
     a0->mUnk_a8 = b0.mUnk_00;

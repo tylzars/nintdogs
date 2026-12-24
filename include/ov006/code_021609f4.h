@@ -6,6 +6,7 @@
 #include "main/code_020208f4.h"
 #include "matrix_4x3_basic_2.h"
 
+struct Unkov006_02160774W;
 struct Unkov006_02160774_109;
 struct Unkov006_02160774W;
 void func_ov006_021610a8(struct Unkov006_02160774_109 *a0, s32 *a1, struct Unkov006_02160774W *a2);

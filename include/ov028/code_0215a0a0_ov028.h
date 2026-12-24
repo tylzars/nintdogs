@@ -3,35 +3,18 @@
 #include "types.h"
 #include "code_0206dc00.h"
 
-struct Unkov028_0215a714;
+struct Unk020c1388Z;
+struct Unkov007_0215c54c;
 struct Unkov028_0215a714B;
-struct Unkov028_0215a8f8;
 struct Unkov028_0215be08;
 struct Unkov028_0215bfa8;
 struct Unkov028_0215bfb4;
 struct Unkov028_0215bfb4P;
 struct Unkov028_0215c030;
 
-struct Unkov028_0215a714 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u16 mUnk_0a;
-    /* 0c */ u8 pad_0c[0x8];
-    /* 14 */ u32 mUnk_14;
-};
-
 struct Unkov028_0215a714B {
     /* 0 */ s32 mUnk_00;
     /* 4 */ s32 mUnk_04;
-};
-
-struct Unkov028_0215a8f8 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u8 pad_02[0x2];
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u8 pad_06[0x2];
-    /* 08 */ u16 mUnk_08;
 };
 
 struct Unkov028_0215be08 {
@@ -108,8 +91,8 @@ void func_ov028_0215a4f4(void);
 void func_ov028_0215a4f8(void);
 void func_ov028_0215a528(void);
 void func_ov028_0215a710(s32 a0);
-void func_ov028_0215a714(struct Unkov028_0215a714 *a0);
-void func_ov028_0215a8f8(struct Unkov028_0215a8f8 *a0);
+void func_ov028_0215a714(struct Unkov007_0215c54c *a0);
+void func_ov028_0215a8f8(struct Unk020c1388Z *a0);
 void func_ov028_0215ab24(s32 a0, u8 *a1, s32 a2);
 s32 func_ov028_0215ab68(void);
 s32 func_ov028_0215ab98(void);

@@ -165,7 +165,7 @@ void func_0210edfc(struct Unk021249c8 *a0, s32 a1, s32 a2) {
     v1->mUnk_1c = 0;
 }
 
-static inline void func_0210ed0c_inline(struct Unk0210ed0cD *a0, s32 a1) {
+static inline void func_0210ed0c_inline(struct Unk0210d178C *a0, s32 a1) {
     a0->mUnk_00 = a1;
     a0->mUnk_04 = a1;
     a0->mUnk_08 = a1;

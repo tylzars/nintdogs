@@ -48,7 +48,7 @@ void func_02083954(struct Unk02083954 *a0, ParticleInstance *v1) {
     v2.x = v1->mEmitterPosition.x + v1->mOffset.x;
     v2.y = v1->mEmitterPosition.y + v1->mOffset.y;
     v2.z = v1->mEmitterPosition.z + v1->mOffset.z;
-    func_02067028((struct Unk02067028 *) &v2, v12, (struct Unk02067028 *) &v2);
+    func_02067028(&v2, v12, &v2);
     v7 = data_02124e64[(v1->mAngle >> 4) * 2];
     v8 = data_02124e64[(v1->mAngle >> 4) * 2 + 1];
     v3.mRows[0].x = MUL_FIXED12_ROUNDED(v8, v5);

@@ -37,6 +37,7 @@
 #include "fixed_divide_and_square_root.h"
 #include "code_020b2a54.h"
 #include "sin_cos_table.h"
+#include "code_020a7924.h"
 
 char *data_ov006_02163f20 = "NAG";
 

@@ -4,18 +4,7 @@
 #include "screen_data_unpack.h"
 
 struct Unk0200cf88;
-struct Unkov006_02162b8cW;
 struct Unkov006_02164264;
-
-struct Unkov006_02162b8cW {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ u16 mUnk_04;
-    /* 6 */ u16 mUnk_06;
-    /* 8 */ u16 mUnk_08;
-    /* a */ u16 mUnk_0a;
-    /* c */ u16 mUnk_0c;
-    /* e */ u8 pad_0e[0x2];
-};
 
 extern const u8 data_ov006_02163d5c[][8];
 extern const s8 data_ov006_02163d84[][8][2][2];

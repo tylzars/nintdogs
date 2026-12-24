@@ -14,7 +14,7 @@
 #include "sin_cos_table.h"
 
 static inline void func_02083668_inline(struct Unk02083668 *a0, ParticleInstance *a1, s32 *a2, s32 *a3, s32 a4,
-                                        struct Unk02067028 *a5) {
+                                        Vec3 *a5) {
     *a3 = a1->mSize;
     *a2 = MUL_FIXED12_ROUNDED(*a3, a4);
     switch (a0->mUnk_34->mUnk_18->mUnk_00->mUnk_44_28) {
@@ -29,24 +29,24 @@ static inline void func_02083668_inline(struct Unk02083668 *a0, ParticleInstance
             *a3 = MUL_FIXED12_ROUNDED(*a3, a1->mScale);
             break;
     }
-    a5->mUnk_00 = a1->mEmitterPosition.x + a1->mOffset.x;
-    a5->mUnk_04 = a1->mEmitterPosition.y + a1->mOffset.y;
-    a5->mUnk_08 = a1->mEmitterPosition.z + a1->mOffset.z;
+    a5->x = a1->mEmitterPosition.x + a1->mOffset.x;
+    a5->y = a1->mEmitterPosition.y + a1->mOffset.y;
+    a5->z = a1->mEmitterPosition.z + a1->mOffset.z;
 }
 
-static inline void func_02083238_inline(MtxFx43 *a0, const struct Unk02067028 *a1, s32 a2, s32 a3, const Vec3 *a4) {
+static inline void func_02083238_inline(MtxFx43 *a0, const Vec3 *a1, s32 a2, s32 a3, const Vec3 *a4) {
     a0->mRows[0].x = MUL_FIXED12_ROUNDED(a4->x, a2);
     a0->mRows[1].x = MUL_FIXED12_ROUNDED(-a4->y, a3);
     a0->mRows[2].x = 0;
-    a0->mRows[3].x = a1->mUnk_00;
+    a0->mRows[3].x = a1->x;
     a0->mRows[0].y = MUL_FIXED12_ROUNDED(a4->y, a2);
     a0->mRows[1].y = MUL_FIXED12_ROUNDED(a4->x, a3);
     a0->mRows[2].y = 0;
-    a0->mRows[3].y = a1->mUnk_04;
+    a0->mRows[3].y = a1->y;
     a0->mRows[0].z = 0;
     a0->mRows[1].z = 0;
     a0->mRows[2].z = 0x1000;
-    a0->mRows[3].z = a1->mUnk_08;
+    a0->mRows[3].z = a1->z;
 }
 
 static inline void func_02083668_inline2(struct Unk02083668 *a0, ParticleInstance *a1) {
@@ -58,7 +58,7 @@ static inline void func_02083668_inline2(struct Unk02083668 *a0, ParticleInstanc
 }
 
 void func_02083668(struct Unk02083668 *a0, ParticleInstance *a1) {
-    struct Unk02067028 b0;
+    Vec3 b0;
     MtxFx43 b12;
     struct Unk02067028B *v8;
     s32 v2;
@@ -85,15 +85,15 @@ void func_02083668(struct Unk02083668 *a0, ParticleInstance *a1) {
         b12.mRows[0].x = MUL_FIXED12_ROUNDED(v10, v3);
         b12.mRows[1].x = MUL_FIXED12_ROUNDED(-v9, v5);
         b12.mRows[2].x = 0;
-        b12.mRows[3].x = b0.mUnk_00;
+        b12.mRows[3].x = b0.x;
         b12.mRows[0].y = MUL_FIXED12_ROUNDED(v9, v3);
         b12.mRows[1].y = MUL_FIXED12_ROUNDED(v10, v5);
         b12.mRows[2].y = 0;
-        b12.mRows[3].y = b0.mUnk_04;
+        b12.mRows[3].y = b0.y;
         b12.mRows[0].z = 0;
         b12.mRows[1].z = 0;
         b12.mRows[2].z = 0x1000;
-        b12.mRows[3].z = b0.mUnk_08;
+        b12.mRows[3].z = b0.z;
     }
     reg_G3_MTX_IDENTITY = 0;
     G3_MultMtx43(&b12);
@@ -107,7 +107,7 @@ void func_02083668(struct Unk02083668 *a0, ParticleInstance *a1) {
 
 void func_02083238(struct Unk02083668 *a0, ParticleInstance *a1) {
     Vec3 b1;
-    struct Unk02067028 b0;
+    Vec3 b0;
     Vec3 b2;
     Vec3 b3;
     MtxFx33 b4;
@@ -141,9 +141,9 @@ void func_02083238(struct Unk02083668 *a0, ParticleInstance *a1) {
             v5 = MUL_FIXED12_ROUNDED(v5, a1->mScale);
             break;
     }
-    b0.mUnk_00 = a1->mEmitterPosition.x + a1->mOffset.x;
-    b0.mUnk_04 = a1->mEmitterPosition.y + a1->mOffset.y;
-    b0.mUnk_08 = a1->mEmitterPosition.z + a1->mOffset.z;
+    b0.x = a1->mEmitterPosition.x + a1->mOffset.x;
+    b0.y = a1->mEmitterPosition.y + a1->mOffset.y;
+    b0.z = a1->mEmitterPosition.z + a1->mOffset.z;
     b2 = a1->mVelocity;
     b3.x = v8->mUnk_08;
     b3.y = v8->mUnk_14;
@@ -178,7 +178,7 @@ void func_02083238(struct Unk02083668 *a0, ParticleInstance *a1) {
 
 void func_02082e08(struct Unk02083668 *a0, ParticleInstance *a1) {
     Vec3 b1;
-    struct Unk02067028 b0;
+    Vec3 b0;
     Vec3 b2;
     Vec3 b3;
     MtxFx33 b4;
@@ -212,9 +212,9 @@ void func_02082e08(struct Unk02083668 *a0, ParticleInstance *a1) {
             v5 = MUL_FIXED12_ROUNDED(v5, a1->mScale);
             break;
     }
-    b0.mUnk_00 = a1->mEmitterPosition.x + a1->mOffset.x;
-    b0.mUnk_04 = a1->mEmitterPosition.y + a1->mOffset.y;
-    b0.mUnk_08 = a1->mEmitterPosition.z + a1->mOffset.z;
+    b0.x = a1->mEmitterPosition.x + a1->mOffset.x;
+    b0.y = a1->mEmitterPosition.y + a1->mOffset.y;
+    b0.z = a1->mEmitterPosition.z + a1->mOffset.z;
     b2 = a1->mVelocity;
     b3.x = v8->mUnk_08;
     b3.y = v8->mUnk_14;

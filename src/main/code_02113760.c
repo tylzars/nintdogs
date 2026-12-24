@@ -84,7 +84,7 @@ void func_02113e44(struct Unk020a7924 *a0, s32 *a1) {
     func_0205ece8(b0, 0x40, "%s:bg_piano.NSCR", a0->mUnk_1ec);
     v1->mUnk_24 = func_0207e0d0(b0);
     func_020739e8(v1->mUnk_18, (NNSG2dPaletteData **) &v1->mUnk_28);
-    func_02073978(v1->mUnk_1c, (struct Unk0214cf5cB **) &v1->mUnk_2c);
+    func_02073978(v1->mUnk_1c, &v1->mUnk_2c);
     func_020739e8(v1->mUnk_20, (NNSG2dPaletteData **) &v1->mUnk_30);
     NNS_G2dGetUnpackedScreenData(v1->mUnk_24, (NNSG2dBinaryBlockHeader **) &v1->mUnk_34);
     v3 = 0;
@@ -326,7 +326,7 @@ void func_02113840(struct Unk021249c8 *a0) {
     struct Unk02113760B *v2;
     s32 v3;
     struct Unk02113840W *v4;
-    struct Unk02113840Y *v5;
+    struct Unk0214cf5cB *v5;
 
     v1 = a0->mUnk_8c.mUnk_04;
     switch (v1) {

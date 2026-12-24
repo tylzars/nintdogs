@@ -17,7 +17,7 @@
 
 s32 data_ov005_02165e80 = 0x1800;
 
-void func_ov005_02160104(struct Unkov005_02160104 *a0) {
+void func_ov005_02160104(struct Unk020138fcB *a0) {
     void *v1;
     struct Unkov005_02165fa0B *v2;
     s32 v3;

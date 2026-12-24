@@ -2,6 +2,7 @@
 
 #include "types.h"
 
+struct Unk02008d74C;
 struct Unk02081174;
 #include "code_02006fd8.h"
 #include "code_02007de4.h"
@@ -17,7 +18,6 @@ struct Unk0210de0c;
 struct Unk0210eb1c;
 struct Unk0210eb1cB;
 struct Unk0210ebdc;
-struct Unk0210ebdcC;
 struct Unk0210edfcB;
 struct Unk0210efa4X;
 struct Unk0210efa4Y;
@@ -48,7 +48,7 @@ struct Unk0210eb1cB {
 
 struct Unk0210ebdc {
     /* 00 */ u8 pad_00[0x18];
-    /* 18 */ struct Unk0210ebdcC **mUnk_18;
+    /* 18 */ struct Unk02008d74C **mUnk_18;
     /* 1c */ u8 pad_1c[0x4];
     /* 20 */ s32 mUnk_20;
     /* 24 */ s32 mUnk_24;
@@ -57,13 +57,6 @@ struct Unk0210ebdc {
     /* 4c */ s32 mUnk_4c;
     /* 50 */ u8 pad_50[0x4];
     /* 54 */ s32 mUnk_54;
-};
-
-struct Unk0210ebdcC {
-    /* 0 */ u8 pad_00[0x4];
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ s32 mUnk_0c;
 };
 
 struct Unk0210edfcB {

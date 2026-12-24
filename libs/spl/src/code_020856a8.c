@@ -7,7 +7,7 @@
 #include "vector_by_matrix_multiply.h"
 #include "sin_cos_table.h"
 
-void func_0208599c(struct Unk0208599c *a0, struct Unk0208599cB *a1, struct Unk0208599cC *a2) {
+void func_0208599c(struct Unk0208599c *a0, struct Unk0208599cB *a1, Vec3 *a2) {
     u32 v1;
     s32 v2;
     u32 v3;
@@ -21,21 +21,21 @@ void func_0208599c(struct Unk0208599c *a0, struct Unk0208599cB *a1, struct Unk02
     v1 = gSplRandomState * 0x5eedf715 + 0x1b0cb173;
     gSplRandomState = v1;
     v2 = a0->mUnk_00;
-    a2->mUnk_00 = a2->mUnk_00 + ((s32) (v2 * (v1 >> 0x17) - (v2 << 8)) >> 8);
+    a2->x = a2->x + ((s32) (v2 * (v1 >> 0x17) - (v2 << 8)) >> 8);
     v3 = gSplRandomState * 0x5eedf715 + 0x1b0cb173;
     gSplRandomState = v3;
     v4 = a0->mUnk_02;
-    a2->mUnk_04 = a2->mUnk_04 + ((s32) (v4 * (v3 >> 0x17) - (v4 << 8)) >> 8);
+    a2->y = a2->y + ((s32) (v4 * (v3 >> 0x17) - (v4 << 8)) >> 8);
     v5 = gSplRandomState * 0x5eedf715 + 0x1b0cb173;
     gSplRandomState = v5;
     v6 = a0->mUnk_04;
-    a2->mUnk_08 = a2->mUnk_08 + ((s32) (v6 * (v5 >> 0x17) - (v6 << 8)) >> 8);
+    a2->z = a2->z + ((s32) (v6 * (v5 >> 0x17) - (v6 << 8)) >> 8);
 }
 
-void func_02085918(struct Unk02085918 *a0, struct Unk02085918B *a1, struct Unk02085918C *a2) {
-    a2->mUnk_00 = a2->mUnk_00 + (a0->mUnk_0c * (a0->mUnk_00 - a1->mUnk_14 - a1->mUnk_20) >> 0xc);
-    a2->mUnk_04 = a2->mUnk_04 + (a0->mUnk_0c * (a0->mUnk_04 - a1->mUnk_18 - a1->mUnk_24) >> 0xc);
-    a2->mUnk_08 = a2->mUnk_08 + (a0->mUnk_0c * (a0->mUnk_08 - a1->mUnk_1c - a1->mUnk_28) >> 0xc);
+void func_02085918(struct Unk02085918 *a0, struct Unk02085918B *a1, Vec3 *a2) {
+    a2->x = a2->x + (a0->mUnk_0c * (a0->mUnk_00 - a1->mUnk_14 - a1->mUnk_20) >> 0xc);
+    a2->y = a2->y + (a0->mUnk_0c * (a0->mUnk_04 - a1->mUnk_18 - a1->mUnk_24) >> 0xc);
+    a2->z = a2->z + (a0->mUnk_0c * (a0->mUnk_08 - a1->mUnk_1c - a1->mUnk_28) >> 0xc);
 }
 
 void func_02085840(struct Unk02085840 *a0, ParticleInstance *a1) {

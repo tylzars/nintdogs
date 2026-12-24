@@ -453,8 +453,8 @@ void func_020e11cc(void) {
     s32 v14;
     u8 b0[12];
     u8 b12[12];
-    struct Unk020e11ccZ b24;
-    struct Unk020e11ccY b36;
+    Vec3 b24;
+    Vec3 b36;
     struct Unk020e11ccX b48;
 
     v1 = data_0214d624.mUnk_00 - 0x7f;
@@ -465,15 +465,15 @@ void func_020e11cc(void) {
     v6 = NNS_G3dGlb.mCameraMtx.mRows[0].y;
     v7 = NNS_G3dGlb.mCameraMtx.mRows[1].y;
     v8 = NNS_G3dGlb.mCameraMtx.mRows[2].y;
-    b24.mUnk_00 = NNS_G3dGlb.mCameraMtx.mRows[0].x;
+    b24.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
     v9 = NNS_G3dGlb.mCameraMtx.mRows[0].z;
-    b24.mUnk_04 = v4;
+    b24.y = v4;
     v10 = NNS_G3dGlb.mCameraMtx.mRows[1].z;
-    b24.mUnk_08 = v5;
+    b24.z = v5;
     v11 = NNS_G3dGlb.mCameraMtx.mRows[2].z;
-    b36.mUnk_00 = v6;
-    b36.mUnk_04 = v7;
-    b36.mUnk_08 = v8;
+    b36.x = v6;
+    b36.y = v7;
+    b36.z = v8;
     b48.mUnk_00 = v9;
     b48.mUnk_04 = v10;
     b48.mUnk_08 = v11;

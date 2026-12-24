@@ -344,9 +344,9 @@ void func_ov019_0215a0a0(struct Unkov019_0215a0a0 *a0) {
             func_01ff810c(&b232, v56, v56);
             v57 = &b88;
             func_020676f4(v57, v57, 0, 0, 0x8000);
-            v58 = b88.mUnk_24.mUnk_08;
-            v59 = b88.mUnk_24.mUnk_04;
-            v1->mUnk_30.x = b88.mUnk_24.mUnk_00;
+            v58 = b88.mUnk_24.z;
+            v59 = b88.mUnk_24.y;
+            v1->mUnk_30.x = b88.mUnk_24.x;
             v1->mUnk_30.y = v59;
             v1->mUnk_30.z = v58;
             VEC_Subtract(&v1->mUnk_3c, &v1->mUnk_30, &v1->mUnk_48);
