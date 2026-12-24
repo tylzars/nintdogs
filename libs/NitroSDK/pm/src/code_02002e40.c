@@ -143,13 +143,12 @@ void func_02003110(void) {
     }
 }
 
-// non-matching: size: mov r2 vs ldr r2 of a pool word; 4 bytes smaller
 void func_0200303c(void) {
     u32 n;
 
     func_0200313c();
     func_02005928();
-    data_0214cd5c.mUnk_0c = 0x02000000;
+    data_0214cd5c.mUnk_0c = (u32) data_02000000;
     data_0214cd5c.mUnk_10 = OS_GetArenaLo(0);
     func_02003110();
     n = (u32) OS_GetArenaLo(0);

@@ -30,7 +30,7 @@ struct Unk02159e88B {
     /* 06 */ u16 mUnk_06;
     /* 08 */ s16 mUnk_08;
     /* 0a */ u16 mUnk_0a;
-    /* 0c */ u16 mUnk_0c;
+    /* 0c */ s16 mUnk_0c;
     /* 0e */ u8 pad_0e[0x2];
     /* 10 */ s32 mUnk_10;
 };

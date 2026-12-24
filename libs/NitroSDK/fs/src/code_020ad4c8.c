@@ -20,8 +20,7 @@
 #include "matrix_4x3_basic_2.h"
 #include "main/code_020a8df4.h"
 
-// non-matching: size: 4 bytes larger (0x21c vs 0x218); 14 words differ (first +0x8)
-s32 func_020adef0(struct Unk020adef0 *a0, struct Unk020adef0B *a1, struct Unk020adef0C *a2, s32 a3, s32 a4) {
+void func_020adef0(struct Unk020adef0 *a0, struct Unk020adef0B *a1, struct Unk020adef0C *a2, s32 a3, s32 a4) {
     s32 v1;
     struct Unk020adef0D *v2;
     s32 v3;
@@ -56,47 +55,45 @@ s32 func_020adef0(struct Unk020adef0 *a0, struct Unk020adef0B *a1, struct Unk020
                                   : 3;
     }
     switch (v4) {
-        default:
-            return v4;
         case 0:
             v2->mUnk_10 = 0;
-            return 0;
+            return;
         case 1:
             v2->mUnk_10 = 3;
-            return 3;
+            return;
         case 2:
             v2->mUnk_10 = 5;
-            return 5;
+            return;
         case 3:
             v2->mUnk_10 = 6;
-            return 6;
+            return;
         case 4:
             v2->mUnk_10 = 5;
-            return 5;
+            return;
         case 5:
             v2->mUnk_10 = 7;
-            return 7;
+            return;
         case 6:
             v2->mUnk_10 = 4;
-            return 4;
+            return;
         case 7:
             v2->mUnk_10 = 2;
-            return 2;
+            return;
         case 8:
             v2->mUnk_10 = 8;
-            return 8;
+            return;
         case 9:
             v2->mUnk_10 = 9;
-            return 9;
+            return;
         case 0xa:
             v2->mUnk_10 = 2;
-            return 2;
+            return;
         case 0xb:
             v2->mUnk_10 = 1;
-            return 1;
+            return;
         case 0xc:
             v2->mUnk_10 = 2;
-            return 2;
+            return;
     }
 }
 

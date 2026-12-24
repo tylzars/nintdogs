@@ -82,19 +82,24 @@ struct Unk020815fc {
 
 struct Unk02081e6cS {
     /* 0 */ u8 pad_00[0x2];
-    /* 2 */ u16 mUnk_02;
+    /* 2 */ u16 mUnk_02_0 : 8;
+    /* 3 */ u16 mUnk_03_0 : 1;
+    /* 3 */ u16 mUnk_03_1 : 7;
 };
 
 struct Unk02081e6cT {
     /* 0 */ u16 mUnk_00;
     /* 2 */ u16 mUnk_02;
     /* 4 */ s32 pad_04[1];
-    /* 8 */ u16 mUnk_08;
+    /* 8 */ u16 mUnk_08_0 : 1;
+    /* 8 */ u16 mUnk_08_1 : 1;
+    /* 8 */ u16 mUnk_08_2 : 14;
 };
 
 struct Unk02081e6cU {
     /* 0 */ s32 pad_00[2];
-    /* 8 */ u16 mUnk_08;
+    /* 8 */ u16 mUnk_08_0 : 1;
+    /* 8 */ u16 mUnk_08_1 : 15;
 };
 
 struct Unk02081e6cV {
@@ -137,7 +142,8 @@ struct Unk02081e6cW {
     /* 36 */ u16 mUnk_36;
     /* 38 */ s16 mUnk_38;
     /* 3a */ u8 pad_3a[0x6];
-    /* 40 */ u16 mUnk_40;
+    /* 40 */ u16 mUnk_40_0 : 10;
+    /* 41 */ u16 mUnk_41_2 : 6;
 };
 
 struct Unk02081e6cX {
@@ -158,7 +164,8 @@ struct Unk02081e6cX {
     /* 3a */ u8 pad_3a[0x2];
     /* 3c */ u16 mUnk_3c;
     /* 3e */ u16 mUnk_3e;
-    /* 40 */ u16 mUnk_40;
+    /* 40 */ u16 mUnk_40_0 : 10;
+    /* 41 */ u16 mUnk_41_2 : 6;
     /* 42 */ u8 pad_42[0x1];
     /* 43 */ u8 mUnk_43;
 };
@@ -167,16 +174,29 @@ struct Unk02081e6cZ {
     /* 00 */ s32 pad_00[5];
     /* 14 */ struct Unk02085b04 mUnk_14;
     /* 1c */ u8 pad_1c[0x10];
-    /* 2c */ s32 mUnk_2c;
+    /* 2c */ u32 mUnk_2c_0 : 6;
+    /* 2c */ u32 mUnk_2c_6 : 6;
+    /* 2d */ u32 mUnk_2d_4 : 6;
+    /* 2e */ u32 mUnk_2e_2 : 6;
+    /* 2f */ u32 mUnk_2f_0 : 8;
 };
 
 struct Unk02081e6c_108 {
     /* 0 */ u8 mUnk_00[8];
-    /* 8 */ s32 mUnk_08;
+    /* 8 */ u32 mUnk_08_0 : 8;
+    /* 9 */ u32 mUnk_09_0 : 8;
+    /* a */ u32 mUnk_0a_0 : 1;
+    /* a */ u32 mUnk_0a_1 : 1;
+    /* a */ u32 mUnk_0a_2 : 14;
 };
 
 struct Unk02081e6c_109 {
-    /* 0 */ u16 mUnk_00;
+    /* 0 */ u16 mUnk_00_0 : 1;
+    /* 0 */ u16 mUnk_00_1 : 1;
+    /* 0 */ u16 mUnk_00_2 : 1;
+    /* 0 */ u16 mUnk_00_3 : 2;
+    /* 0 */ u16 mUnk_00_5 : 1;
+    /* 0 */ u16 mUnk_00_6 : 10;
     /* 2 */ u8 pad_02[0xb];
     /* d */ u8 mUnk_0d;
     /* e */ u8 mUnk_0e;

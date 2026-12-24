@@ -31,23 +31,17 @@
 #include "main/code_0211fa88.h"
 #include "screen_data_unpack.h"
 
-// non-matching: size, frame: 12 bytes smaller (0x80c vs 0x818); 103 words differ (first +0x4)
 void func_0211f270(struct Unk0211fa88 *a0) {
-    struct Unk0211e344Y *v1;
     NNSG2dBinaryFileHeader *v2;
     void *v3;
     void *v4;
+    struct Unk0211e344Y *v1;
     void *v5;
     NNSG2dBinaryFileHeader *v6;
-    s32 v10;
-    u8 *v24;
     s32 v25;
-    struct Unk02027f7c *v26;
+    s32 v10;
     s32 v27;
     s32 v28;
-    u8 *v29;
-    u8 *v30;
-    u8 *v31;
     u16 *v32;
     s32 v33;
     u16 *v34;
@@ -62,10 +56,7 @@ void func_0211f270(struct Unk0211fa88 *a0) {
     s32 v43;
     s32 v44;
     struct Unk020cb9f8 *v45;
-    s32 v46;
     s32 v47;
-    u8 *v48;
-    s32 v49;
     s32 v50;
     void *v51;
     struct Unk020c7b00 *v52;
@@ -112,24 +103,13 @@ void func_0211f270(struct Unk0211fa88 *a0) {
     v10 = 0;
     b75 = data_0214b698;
     b82 = data_0214b690;
-    v24 = b72.mUnk_00;
-    v25 = 0;
-    do {
-        v26 = func_01ffdb08((s16) v25);
-        if (v26 != 0) {
-            *v24 = v25;
-        }
-        v25++;
-        if (v26 != 0) {
-            v24++;
+    for (v25 = 0; v25 < 3; v25++) {
+        if (func_01ffdb08((s16) v25) != 0) {
+            b72.mUnk_00[v10] = v25;
             v10++;
         }
-    } while (v25 < 3);
-    v27 = 0;
+    }
     v28 = 0xa;
-    v29 = b75.mUnk_00;
-    v30 = b72.mUnk_00;
-    v31 = b82.mUnk_00;
     v32 = 0;
     v33 = 0;
     v34 = 0;
@@ -139,22 +119,23 @@ void func_0211f270(struct Unk0211fa88 *a0) {
     v38 = 0;
     v39 = 0;
     v40 = 0;
-    do {
+    for (v27 = 0; v27 < 7; v27++) {
         v41 = 0;
-        func_020f2314(v41, v4, v3, *v29, v41);
-        func_020f1d00(v40, *v29);
-        v42 = *v29;
+        func_020f2314(v41, v4, v3, b75.mUnk_00[v27], v41);
+        func_020f1d00(v40, b75.mUnk_00[v27]);
+        v42 = b75.mUnk_00[v27];
         switch (v42) {
             case 0x10:
             case 0x11:
             case 0x12:
-                v43 = *(s8 *) v30;
+                v43 = ((s8 *) b72.mUnk_00)[v27];
                 if (v43 != -1) {
-                    func_020f1ba4(v38, v5, *v29, *v31, func_020280e4((struct Unk020280e4 *) func_01ffdb08(v43)));
+                    func_020f1ba4(v38, v5, b75.mUnk_00[v27], b82.mUnk_00[v27],
+                                  func_020280e4((struct Unk020280e4 *) func_01ffdb08(v43)));
                 }
                 break;
             case 0x13:
-                func_020f1ba4(v37, v5, v42, *v31, a0->mUnk_12c);
+                func_020f1ba4(v37, v5, v42, b82.mUnk_00[v27], a0->mUnk_12c);
                 break;
             case 0x14:
                 MIi_CpuCopy16(a0->mUnk_142, b98, 0x1a);
@@ -165,39 +146,32 @@ void func_0211f270(struct Unk0211fa88 *a0) {
                 if (v44 == 0) {
                     b98[13] = 0;
                 }
-                func_020f1ba4(v36, v5, *v29, *v31, b98);
+                func_020f1ba4(v36, v5, b75.mUnk_00[v27], b82.mUnk_00[v27], b98);
                 break;
             case 0x15:
                 v45 = data_02159e30->mUnk_30;
-                func_020f1ba4(v35, v5, *v29, *v31, func_020cbbe8(v45, func_020ce888(a0->mUnk_128) + 0x2f45, v34));
+                func_020f1ba4(v35, v5, b75.mUnk_00[v27], b82.mUnk_00[v27],
+                              func_020cbbe8(v45, func_020ce888(a0->mUnk_128) + 0x2f45, v34));
                 break;
             case 0x3a:
-                func_020f1ba4(v33, v5, *v29, *v31, func_020cbbe8(data_02159e30->mUnk_30, 0x2f78, v32));
+                func_020f1ba4(v33, v5, b75.mUnk_00[v27], b82.mUnk_00[v27],
+                              func_020cbbe8(data_02159e30->mUnk_30, 0x2f78, v32));
                 break;
         }
-        v29++;
-        v46 = v27 + 1;
-        v30++;
-        v31++;
-        v27 = v46;
-    } while (v46 < 7);
+    }
     func_020ff5e8(2, 7, 0xa, (NNSG2dBinaryFileHeader *) a0->mUnk_17c.mUnk_00, (Unk02085d14 *) a0->mUnk_17c.mUnk_04,
                   a0->mUnk_17c.mUnk_08, 0, 0);
     v47 = 0;
-    v48 = data_02131990;
-    v49 = 0;
     v50 = 0;
-    do {
-        v51 = func_01ffdb08((s16) v49);
+    for (v25 = 0; v25 < 3; v25++) {
+        v51 = func_01ffdb08((s16) v25);
         if (v51 != 0) {
             v52 = func_020449ac(func_020276f8(v51));
-            v53 = *v48;
+            v53 = data_02131990[v47];
             func_020ff5e8(2, v53, func_02102cd0(2, v53), v52->mUnk_88, v52->mUnk_8c, v52->mUnk_90, v50, v50);
-            v48++;
             v47++;
         }
-        v49++;
-    } while (v49 < 3);
+    }
     func_020ecdcc(&a0->mUnk_90, 2, 0x2d, 0x16, 2, a0->mUnk_17a, 1, 0);
     func_020ecdcc(&a0->mUnk_b8, 2, 0x2d, 0x19, 2, a0->mUnk_17b, 1, 0);
     func_020ecdcc(&a0->mUnk_e0, 2, 0x21, 0x1b, 5, a0->mUnk_128, 1, 0);

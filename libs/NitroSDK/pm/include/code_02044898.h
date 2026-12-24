@@ -35,6 +35,6 @@ void func_02044e78(struct Unk0200cf88 *a0);
 void func_02044f5c(struct Unk0200cf88 *a0);
 void func_02045040(struct Unk0200cf88 *a0);
 void func_020450d8(struct Unk02026b58 *a0);
-struct Unk02027f7c *func_020451d4(struct Unk0200cf88 *a0);
-struct Unk02027f7c *func_0204527c(struct Unk0200cf88 *a0);
+void func_020451d4(struct Unk0200cf88 *a0);
+void func_0204527c(struct Unk0200cf88 *a0);
 void func_02045354(struct Unk0200cf88 *a0);

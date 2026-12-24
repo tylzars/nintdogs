@@ -14,7 +14,6 @@
 #include "itcm/code_01ffd8f8.h"
 #include "main/code_020b0180.h"
 
-// non-matching: frame, regs, order: 37 words differ (first +0x4)
 void func_020a8ac8(struct Unk021249c8 *a0, void *a1, void *a2) {
     s32 v1;
     s32 v2;
@@ -34,20 +33,20 @@ void func_020a8ac8(struct Unk021249c8 *a0, void *a1, void *a2) {
     s32 v16;
     s32 v17;
     s32 v18;
-    struct Unk020a8ac8Z b0;
+    MtxFx43 b0;
     Vec3 b48;
     Vec3 b60;
     Vec3 b72;
 
     func_02027630(a1, (struct Unk02027630X *) &b48);
-    func_02027168((s32) a1, (struct Unk02027168 *) (&b0), 0xc);
-    v1 = b0.mUnk_04;
-    v2 = b0.mUnk_08;
-    v3 = b0.mUnk_0c;
-    b60.x = b0.mUnk_00;
-    v4 = b0.mUnk_10;
+    func_02027168((s32) a1, (struct Unk02027168 *) &b0, 0xc);
+    v1 = b0.mRows[0].y;
+    v2 = b0.mRows[0].z;
+    v3 = b0.mRows[1].x;
+    b60.x = b0.mRows[0].x;
+    v4 = b0.mRows[1].y;
     b60.y = v1;
-    v5 = b0.mUnk_14;
+    v5 = b0.mRows[1].z;
     b60.z = v2;
     b72.x = v3;
     b72.y = v4;
@@ -61,7 +60,7 @@ void func_020a8ac8(struct Unk021249c8 *a0, void *a1, void *a2) {
         case 0:
             v11 = a0->mUnk_124;
             v12 = (1 - (s64) v11);
-            func_01ff832c((u32) ((s32) v12 << 0xb) >> 0xc | (s32) (v12 >> 21) << 0x14, &b72, &b48, a2);
+            func_01ff832c((s32) ((v12 << 11) >> 12), &b72, &b48, a2);
             func_01ff832c((s32) (((s64) v9 * -0x400 + 0x800) >> 12), &b60, a2, a2);
             return;
         case 1:

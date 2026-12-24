@@ -12,7 +12,6 @@
 #include "fixed_arctangent.h"
 #include "fixed_divide_and_square_root.h"
 
-// non-matching: frame, regs, order: 140 words differ (first +0x34)
 void func_020b7f2c(Vec3 *a0, Vec3 *a1, Vec3 *a2, Vec3 *a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, Vec3 *a9) {
     Vec3 *v1;
     Vec3 *v2;
@@ -31,22 +30,19 @@ void func_020b7f2c(Vec3 *a0, Vec3 *a1, Vec3 *a2, Vec3 *a3, s32 a4, s32 a5, s32 a
 
     v1 = a0;
     v2 = a3;
-    if (a5 != a4) {
-        if (a6 != a7) {
-            a9->x = func_020b81d8(a0->x, a1->x, a2->x, a3->x, a4, a5, a6, a7, a8);
-            a9->y = func_020b81d8(v1->y, a1->y, a2->y, v2->y, a4, a5, a6, a7, a8);
-            a9->z = func_020b81d8(v1->z, a1->z, a2->z, v2->z, a4, a5, a6, a7, a8);
+    if (a5 == a4) {
+        if (a6 == a7) {
+            v9 = a2->x;
+            v10 = a1->x;
+            a9->x = func_020b81d8(v10, v10, v9, v9, a5, a5, a6, a6, a8);
+            v11 = a2->y;
+            v12 = a1->y;
+            a9->y = func_020b81d8(v12, v12, v11, v11, a5, a5, a6, a6, a8);
+            v13 = a2->z;
+            v14 = a1->z;
+            a9->z = func_020b81d8(v14, v14, v13, v13, a5, a5, a6, a6, a8);
             return;
         }
-        v3 = a2->x;
-        a9->x = func_020b81d8(a0->x, a1->x, v3, v3, a4, a5, a6, a6, a8);
-        v4 = a2->y;
-        a9->y = func_020b81d8(v1->y, a1->y, v4, v4, a4, a5, a6, a6, a8);
-        v5 = a2->z;
-        a9->z = func_020b81d8(v1->z, a1->z, v5, v5, a4, a5, a6, a6, a8);
-        return;
-    }
-    if (a6 != a7) {
         v6 = a1->x;
         a9->x = func_020b81d8(v6, v6, a2->x, a3->x, a5, a5, a6, a7, a8);
         v7 = a1->y;
@@ -55,15 +51,18 @@ void func_020b7f2c(Vec3 *a0, Vec3 *a1, Vec3 *a2, Vec3 *a3, s32 a4, s32 a5, s32 a
         a9->z = func_020b81d8(v8, v8, a2->z, v2->z, a5, a5, a6, a7, a8);
         return;
     }
-    v9 = a2->x;
-    v10 = a1->x;
-    a9->x = func_020b81d8(v10, v10, v9, v9, a5, a5, a6, a6, a8);
-    v11 = a2->y;
-    v12 = a1->y;
-    a9->y = func_020b81d8(v12, v12, v11, v11, a5, a5, a6, a6, a8);
-    v13 = a2->z;
-    v14 = a1->z;
-    a9->z = func_020b81d8(v14, v14, v13, v13, a5, a5, a6, a6, a8);
+    if (a6 == a7) {
+        v3 = a2->x;
+        a9->x = func_020b81d8(a0->x, a1->x, v3, v3, a4, a5, a6, a6, a8);
+        v4 = a2->y;
+        a9->y = func_020b81d8(v1->y, a1->y, v4, v4, a4, a5, a6, a6, a8);
+        v5 = a2->z;
+        a9->z = func_020b81d8(v1->z, a1->z, v5, v5, a4, a5, a6, a6, a8);
+        return;
+    }
+    a9->x = func_020b81d8(a0->x, a1->x, a2->x, a3->x, a4, a5, a6, a7, a8);
+    a9->y = func_020b81d8(v1->y, a1->y, a2->y, v2->y, a4, a5, a6, a7, a8);
+    a9->z = func_020b81d8(v1->z, a1->z, a2->z, v2->z, a4, a5, a6, a7, a8);
 }
 
 s32 func_020b7e28(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {

@@ -36,14 +36,13 @@
 #include "ov006/code_02161f1c.h"
 #include "ov006/code_02162b8c.h"
 
-// non-matching: regs: 26 words differ (first +0x2ec)
 void *func_020d7678(void *a0) {
     s32 v1;
     s16 v2;
     struct Unk020d9938C *v3;
     s32 v4;
-    struct Unk0207d42cB **v5;
     struct Unk02025bfc *v6;
+    struct Unk0207d42cB **v5;
     struct Unk02159e7cB *v7;
     s32 v8;
     s32 v9;

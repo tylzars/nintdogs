@@ -134,25 +134,20 @@ void func_020fc27c(s32 a0, s32 a1, s32 a2, s32 a3) {
     }
 }
 
-// non-matching: size, frame: 28 bytes larger (0x1ac vs 0x190); 82 words differ (first +0x8)
+// non-matching: size: fp frame with mov sp around the calls to func_02085ca0 and func_02085c58 vs no mov fp, sp;
+// 28 bytes larger
 s32 func_020fc0ec(Unk02085d14 *a0, struct Unk02006cb4 *a1, Unk02085e80 a2, Unk02085e80 a3, s32 a4, s32 a5, s32 a6,
                   s32 a7) {
-    s32 v1;
-    struct Unk020fc0ecY *v2;
     s32 v3;
-    s32 v4;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    struct Unk02102d24W *v9;
     s32 v10;
-    struct Unk020fc0ecW *v11;
-    s32 v12;
-    s32 v13;
-    s32 v14;
+    s32 v8;
+    struct Unk020fc0ecY *v2;
     struct Unk020fc0ecW b4;
+    s32 v6;
+    s32 v4;
+    s32 v7;
+    struct Unk02102d24W *v9;
 
-    v1 = a5;
     v2 = GetLayoutEntry(a0, a4);
     v3 = v2->mUnk_00;
     v4 = v2->mUnk_01;
@@ -166,25 +161,15 @@ s32 func_020fc0ec(Unk02085d14 *a0, struct Unk02006cb4 *a1, Unk02085e80 a2, Unk02
     }
     v8 = GetLayoutEntryRecordCount(a0, a4);
     v9 = GetLayoutEntryFirstRecord(a0, a4);
-    v10 = 0;
-    if (v8 > 0) {
-        v11 = &b4;
-        v12 = a6 << 0xa;
-        do {
-            v13 = v9->mUnk_04;
-            b4.mUnk_00 = v9->mUnk_00;
-            b4.mUnk_04 = v13;
-            *(u16 *) &b4.mUnk_04 = (*(u16 *) &b4.mUnk_04 & ~0x3ff) | (v9->mUnk_08 + v1);
-            *(u16 *) &b4.mUnk_04 = (*(u16 *) &b4.mUnk_04 & ~0xc00) | v12;
-            v14 = v11->mUnk_00;
-            v11->mUnk_00 = (v14 & 0xfe00ffff) | ((v6 + ((u32) (v14 << 7) >> 0x17)) & 0x1ff) << 0x10;
-            *(u8 *) &v11->mUnk_00 = *(u8 *) &b4.mUnk_00 + v7;
-            if (a1->mUnk_02 <= 0x78) {
-                func_02006c64(a1, (struct Unk02006c64B *) v11);
-            }
-            v10++;
-            v9++;
-        } while (v10 < v8);
+    for (v10 = 0; v10 < v8; v10++, v9++) {
+        b4 = *(struct Unk020fc0ecW *) v9;
+        b4.mUnk_04 = (b4.mUnk_04 & ~0x3ff) | (v9->mUnk_08 + a5);
+        b4.mUnk_04 = (b4.mUnk_04 & ~0xc00) | a6 << 0xa;
+        b4.mUnk_02 += v6;
+        b4.mUnk_00 += v7;
+        if (a1->mUnk_02 <= 0x78) {
+            func_02006c64(a1, (struct Unk02006c64B *) &b4);
+        }
     }
     return v8;
 }
@@ -192,13 +177,13 @@ s32 func_020fc0ec(Unk02085d14 *a0, struct Unk02006cb4 *a1, Unk02085e80 a2, Unk02
 // non-matching: size, frame: mov sp after each sub sp #4 around the calls to func_020fc0ec vs no mov sp; 52 bytes
 // larger
 s32 func_020fbf44(void *a0, s32 a1, void *a2, void *a3, s32 a4) {
-    s32 v1;
-    s32 v2;
     s32 v3;
-    struct Unk020fbe04B *v4;
-    struct Unk020fbf44B *v5;
-    struct Unk020fbf44B *v6;
     Unk02085e80 b0;
+    s32 v2;
+    struct Unk020fbf44B *v5;
+    struct Unk020fbe04B *v4;
+    s32 v1;
+    struct Unk020fbf44B *v6;
     Unk02085e80 b2;
 
     v6 = a3;

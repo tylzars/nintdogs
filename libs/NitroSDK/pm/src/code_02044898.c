@@ -44,8 +44,7 @@ void func_02045354(struct Unk0200cf88 *a0) {
     func_0202f9a0(a0);
 }
 
-// non-matching: regs: 2 words differ (first +0x60)
-struct Unk02027f7c *func_0204527c(struct Unk0200cf88 *a0) {
+void func_0204527c(struct Unk0200cf88 *a0) {
     void *v1;
     u32 v2;
     struct Unk02027658 b0;
@@ -60,22 +59,22 @@ struct Unk02027f7c *func_0204527c(struct Unk0200cf88 *a0) {
     func_02035780((struct Unk02035780 *) a0);
     if (func_02028714(a0, 0, 1) != 0) {
         a0->mUnk_8a = -1;
-        return (struct Unk02027f7c *) (-1);
+        return;
     }
     if (v1 == 0) {
         a0->mUnk_8a = -1;
-        return func_0202f9a0(a0);
+        func_0202f9a0(a0);
+        return;
     }
     v2 = a0->mUnk_fc;
     if (v2 <= 0x78) {
-        return (struct Unk02027f7c *) v2;
+        return;
     }
     a0->mUnk_8a = -1;
-    return func_0202f9a0(a0);
+    func_0202f9a0(a0);
 }
 
-// non-matching: regs: 2 words differ (first +0x34)
-struct Unk02027f7c *func_020451d4(struct Unk0200cf88 *a0) {
+void func_020451d4(struct Unk0200cf88 *a0) {
     void *v1;
     u32 v2;
 
@@ -85,18 +84,19 @@ struct Unk02027f7c *func_020451d4(struct Unk0200cf88 *a0) {
     }
     if (func_02028714(a0, 0, 1) != 0) {
         a0->mUnk_8a = -1;
-        return (struct Unk02027f7c *) (-1);
+        return;
     }
     if (v1 == 0) {
         a0->mUnk_8a = -1;
-        return func_0202f9a0(a0);
+        func_0202f9a0(a0);
+        return;
     }
     v2 = a0->mUnk_fc;
     if (v2 <= 0x78) {
-        return (struct Unk02027f7c *) v2;
+        return;
     }
     a0->mUnk_8a = -1;
-    return func_0202f9a0(a0);
+    func_0202f9a0(a0);
 }
 
 void func_020450d8(struct Unk02026b58 *a0) {

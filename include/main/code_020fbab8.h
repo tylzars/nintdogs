@@ -42,8 +42,12 @@ struct Unk020fbde0 {
 };
 
 struct Unk020fc0ecW {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
+    /* 0 */ u32 mUnk_00 : 8;
+    /* 1 */ u32 mUnk_01 : 8;
+    /* 2 */ u32 mUnk_02 : 9;
+    /* 3 */ u32 mUnk_03_2 : 7;
+    /* 4 */ u16 mUnk_04;
+    /* 6 */ u16 mUnk_06;
 };
 
 struct Unk020fc0ecY {

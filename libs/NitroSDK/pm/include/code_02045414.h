@@ -40,7 +40,7 @@ struct Unk0204d5d4 {
 void func_02045414(struct Unk02025bfc *a0);
 void func_020455bc(struct Unk0200cf88 *a0);
 void func_0204567c(struct Unk0200cf88 *a0);
-struct Unk02027f7c *func_0204573c(struct Unk0200cf88 *a0);
+void func_0204573c(struct Unk0200cf88 *a0);
 void func_020458ac(struct Unk0200cf88 *a0);
 void func_02045990(struct Unk0200cf88 *a0);
 void func_02045a74(void *a0);
@@ -54,6 +54,6 @@ void func_02045c38(struct Unk0200cf88 *a0);
 void func_02045c84(struct Unk0200cf88 *a0);
 void func_02045cd0(struct Unk0200cf88 *a0);
 void func_02045d1c(struct Unk0200cf88 *a0);
-void func_02045da4(struct Unk0200cf88 *a0, s32 a1, s32 a2, Vec3 *a3, s32 a4, s32 a5);
+void func_02045da4(struct Unk0200cf88 *a0, s32 a1, s32 a2, Vec3 *a3, s32 a4, s16 a5);
 void func_02045f94(void *a0);
 void func_02045fa4(void *a0);

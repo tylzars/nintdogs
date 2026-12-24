@@ -172,7 +172,8 @@ static inline void func_02039294_inline2(Vec3 *a0, s32 a1, s32 a2) {
     a0->z += a2;
 }
 
-// non-matching: size: 4 bytes larger (0x24c vs 0x248); 36 words differ
+// non-matching: size: r8, r7 and r6 for the x difference, the z difference and the fifth argument, then ldr of the
+// fifth argument again in the else arm vs r7, r6 and r8 with no reload; 4 bytes larger (0x24c vs 0x248)
 void func_02039294(Vec3 *a0, Vec3 *a1, Vec3 *a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
     s32 v3;
     s32 v4;
@@ -227,7 +228,8 @@ static inline u16 func_0203913c_inline(s32 *a0, u16 a1) {
     return (u16) ((u32) ((u16) v1 * a1) >> 16);
 }
 
-// non-matching: size: 8 bytes smaller (0x124 vs 0x12c); 35 words differ
+// non-matching: size: mov r1, #0 and movpl r1, #1 for the flag after the random product, no lsl/asr #16 vs mov r3, #0
+// before the mul, movpl r3, #1, lsl #16 and asr r5; 8 bytes smaller (0x124 vs 0x12c)
 struct Unk02027f7c *func_0203913c(void *a0, void *a1, s32 a2) {
     struct Unk02027f7c *v1;
     Vec3 *v4;

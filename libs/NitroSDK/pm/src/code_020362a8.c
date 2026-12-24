@@ -265,7 +265,12 @@ void func_0203647c(struct Unk02027f7c *a0) {
     }
 }
 
-// non-matching: size: 4 bytes smaller (0x1d0 vs 0x1d4); 23 words differ
+static inline void func_020362a8_inline(struct Unk02027f7c *a0, s32 *a1, s32 a2, s32 a3) {
+    if (a2 != 0) {
+        *a1 += a2 * 0x29 * a0->mUnk_9e8->mUnk_50[(s16) a3];
+    }
+}
+
 s32 func_020362a8(void *a0, void *a1) {
     struct Unk02027f7c *v12;
     struct Unk021249c8 *v13;
@@ -273,10 +278,6 @@ s32 func_020362a8(void *a0, void *a1) {
     s32 v2;
     s32 v3;
     struct Unk02027f7c *v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s8 *v8;
     s16 v9;
     s32 v10;
     s32 v11;
@@ -288,50 +289,41 @@ s32 func_020362a8(void *a0, void *a1) {
     v3 = 0;
     v4 = func_02036b54_inline(v1);
     if (v4 != 0 && v4 != v12 && v4->mUnk_ea == 0x3d5) {
-        v5 = v12->mUnk_8e;
-        switch (v5) {
+        switch (v12->mUnk_8e) {
             case 0:
                 v2 = 2;
-            l45:;
-                if (v2 == 0) {
-                    return 0;
-                }
-                if (v2 == 1) {
-                    return 1;
-                }
-                if (v2 == 2) {
-                    return 2;
-                }
-                v6 = v12->mUnk_8e;
-                v7 = data_0213f5ec[v13->mUnk_8c.mUnk_08][v6];
-                if (v7 != 0) {
-                    v3 += v7 * 0x29 * v12->mUnk_9e8->mUnk_50[(s16) v6];
-                }
-                v8 = data_0213f5ec[v13->mUnk_8c.mUnk_08];
-                for (v9 = 5; v9 < 0xc; v9++) {
-                    v10 = v8[v9];
-                    if (v10 != 0) {
-                        v3 += v10 * 0x29 * v12->mUnk_9e8->mUnk_50[(s16) ((s16) (v9 - 5) + 5)];
-                    }
-                }
-                if (v3 >= 0x7d0000) {
-                    return 2;
-                }
-                v11 = v3 >= -0x7d0000;
-                return (s16) v11;
+                break;
             case 1:
                 return 2;
             case 2:
                 v2 = 0;
-                goto l45;
+                break;
             case 3:
                 return 0;
             case 4:
                 v2 = 1;
-                goto l45;
-            default:
-                goto l45;
+                break;
         }
     }
-    goto l45;
+    if (v2 == 0) {
+        return 0;
+    }
+    if (v2 == 1) {
+        return 1;
+    }
+    if (v2 == 2) {
+        return 2;
+    }
+    func_020362a8_inline(v12, &v3, data_0213f5ec[v13->mUnk_8c.mUnk_08][v12->mUnk_8e], v12->mUnk_8e);
+    for (v9 = 5; v9 < 0xc; v9++) {
+        v10 = data_0213f5ec[((struct Unk021249c8 *) a1)->mUnk_8c.mUnk_08][(u32) v9];
+        if (v10 != 0) {
+            v3 += v10 * 0x29 * v12->mUnk_9e8->mUnk_50[(s16) ((s16) (v9 - 5) + 5)];
+        }
+    }
+    if (v3 >= 0x7d0000) {
+        return 2;
+    }
+    v11 = v3 >= -0x7d0000;
+    return (s16) v11;
 }

@@ -105,7 +105,6 @@ void func_0210efa4(struct Unk0210efa4X *a0) {
     } while (v2 < v1);
 }
 
-// non-matching: regs, order: 8 words differ (first +0x34)
 void func_0210ef28(struct Unk02159e0c *a0) {
     s32 v1;
     s32 v2;
@@ -330,7 +329,6 @@ void func_0210e99c(struct Unk0210de0c *a0) {
     func_0208b9c8((struct Unk0208ad24 *) (&a0->mUnk_190), 6);
 }
 
-// non-matching: order: 22 words differ (first +0x38)
 void func_0210e8dc(struct Unk0210de0c *a0) {
     void *v1;
     struct Unk0210e4acC *v2;
@@ -341,21 +339,21 @@ void func_0210e8dc(struct Unk0210de0c *a0) {
     if (v1 == 0) {
         return;
     }
-    if (a0->mUnk_88 != 0) {
-        if (v2->mUnk_08 == 0) {
-            return;
+    if (a0->mUnk_88 == 0) {
+        func_020a80bc(a0, &a0->mUnk_bc, 0x4010);
+        if (func_020dc448(v1, &a0->mUnk_bc, 0x333) != 0) {
+            func_0208b9c8((struct Unk0208ad24 *) (&a0->mUnk_190), 5);
+            func_020afbf4((struct Unk021249c8 *) a0);
         }
-        func_020afbf4((struct Unk021249c8 *) a0);
-        v2->mUnk_08 = 0;
-        v2->mUnk_04 = 1;
+        func_0210e99c(a0);
         return;
     }
-    func_020a80bc(a0, &a0->mUnk_bc, 0x4010);
-    if (func_020dc448(v1, &a0->mUnk_bc, 0x333) != 0) {
-        func_0208b9c8((struct Unk0208ad24 *) (&a0->mUnk_190), 5);
-        func_020afbf4((struct Unk021249c8 *) a0);
+    if (v2->mUnk_08 == 0) {
+        return;
     }
-    func_0210e99c(a0);
+    func_020afbf4((struct Unk021249c8 *) a0);
+    v2->mUnk_08 = 0;
+    v2->mUnk_04 = 1;
 }
 
 static inline u16 func_0210e4ac_inline(void) {

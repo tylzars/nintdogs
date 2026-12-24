@@ -200,7 +200,7 @@ void func_02084164(struct Unk02081e6c_112 *a0, struct Unk02085b04 *a1) {
         v9->mUnk_30 =
             a0->mUnk_54 * (0xff + v2->mUnk_3c - ((s32) (v2->mUnk_3c * (func_02084164_inline() >> 0x18)) >> 7)) >> 8;
         v9->mUnk_34 = 0x1000;
-        if ((u32) (v2->mUnk_00 << 0x16) >> 0x1f != 0 && (u32) (v1->mUnk_08->mUnk_08 << 0x1f) >> 0x1f != 0) {
+        if ((u32) (v2->mUnk_00 << 0x16) >> 0x1f != 0 && v1->mUnk_08->mUnk_08_0 != 0) {
             u32 v14 = (func_02084164_inline() >> 0x14) % 3;
             u16 v13[3];
 
@@ -226,13 +226,13 @@ void func_02084164(struct Unk02081e6c_112 *a0, struct Unk02085b04 *a1) {
         }
         v9->mUnk_2c = (a0->mUnk_58 * (0xff - ((s32) (v2->mUnk_3d * (func_02084164_inline() >> 0x18)) >> 8)) >> 8) + 1;
         v9->mUnk_2e = 0;
-        if ((u32) (v2->mUnk_00 << 0x14) >> 0x1f != 0 && (u32) (v1->mUnk_10->mUnk_08 << 0xf) >> 0x1f != 0) {
+        if ((u32) (v2->mUnk_00 << 0x14) >> 0x1f != 0 && v1->mUnk_10->mUnk_0a_0 != 0) {
             struct Unk02081e6c_108 *v13;
             u32 v14 = func_02084164_inline() >> 0x14;
 
             v13 = v1->mUnk_10;
-            v9->mUnk_42 = v13->mUnk_00[v14 % *(u8 *) &v13->mUnk_08];
-        } else if ((u32) (v2->mUnk_00 << 0x14) >> 0x1f != 0 && (u32) (v1->mUnk_10->mUnk_08 << 0xf) >> 0x1f == 0) {
+            v9->mUnk_42 = v13->mUnk_00[v14 % v13->mUnk_08_0];
+        } else if ((u32) (v2->mUnk_00 << 0x14) >> 0x1f != 0 && v1->mUnk_10->mUnk_0a_0 == 0) {
             v9->mUnk_42 = v1->mUnk_10->mUnk_00[0];
         } else {
             v9->mUnk_42 = v2->mUnk_43;

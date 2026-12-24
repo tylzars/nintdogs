@@ -28,10 +28,9 @@
 #include "main/code_021049f0.h"
 #include "registers.h"
 
-// non-matching: size: 8 bytes smaller (0x110 vs 0x118); 14 words differ (first +0x10)
+// non-matching: size: 8 bytes smaller (0x110 vs 0x118); addgt, ldmfdgt, bxgt after cmp r1, #0x23 vs bgt to a
+// cmp r1, #0x24 after the jump table
 void func_020dece0(struct Unk0203b934_108 *a0, s32 a1, s32 a2) {
-    s32 v1;
-
     a0->mUnk_28 = a1;
     a0->mUnk_80 = a0->mUnk_26;
     a0->mUnk_2e = 4;
@@ -53,9 +52,7 @@ void func_020dece0(struct Unk0203b934_108 *a0, s32 a1, s32 a2) {
             func_020f888c(a2);
             return;
         case 0x15:
-            v1 = a0->mUnk_110;
-            a0->mUnk_112 = a0->mUnk_10e;
-            a0->mUnk_114 = v1;
+            *(struct Unk020e85f4B *) &a0->mUnk_112 = *(struct Unk020e85f4B *) &a0->mUnk_10e;
             func_020e0af4(a0);
             return;
         case 0:
@@ -116,7 +113,7 @@ void func_020dec04(struct Unk0203b934_108 *a0, s32 a1) {
     }
 }
 
-// non-matching: regs, sched: 3 words differ (first +0x4c)
+// non-matching: regs: cmp r1, r0 vs cmp r0, r1 at +0x54
 s32 func_020deb98(struct Unk0203b934_108 *a0) {
     s32 v1;
     s32 v2;
@@ -134,7 +131,7 @@ s32 func_020deb98(struct Unk0203b934_108 *a0) {
         }
     } else {
         v3 = (*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00;
-        if (v3 && v3->mUnk_b8 == v3->mUnk_bc) {
+        if (v3 && v3->mUnk_bc == v3->mUnk_b8) {
             v2 = 0;
         }
     }
@@ -168,7 +165,8 @@ s32 func_020deb00(void) {
     return v1;
 }
 
-// non-matching: size: 4 bytes larger (0x2b0 vs 0x2ac); 35 words differ (first +0x38)
+// non-matching: size: 4 bytes larger (0x2b0 vs 0x2ac); ldr through data_0214d750 before the call at +0x6c vs after it;
+// mvn r0, #0 and moveq r3, r2 at +0x1a0 vs mvneq r1, #0
 void func_020de854(struct Unk0203b934_108 *a0) {
     s32 v1;
     struct Unk0215a028 *v2;

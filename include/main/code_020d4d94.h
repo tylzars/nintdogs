@@ -9,7 +9,7 @@ struct Unk02159e6c;
 
 struct Unk02159e68B {
     /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
+    /* 02 */ s16 mUnk_02;
     /* 04 */ s16 mUnk_04;
     /* 06 */ s16 mUnk_06;
     /* 08 */ s32 mUnk_08;
@@ -38,7 +38,7 @@ s32 *func_020d5040(void);
 s32 *func_020d5054(void);
 s64 func_020d5068(void);
 void func_020d50a4(void);
-s32 func_020d5430(void);
+void func_020d5430(void);
 void func_020d5610(struct Unk0207d42cB **a0);
 void func_020d5698(void);
 void func_020d569c(s32 *a0, s32 a1);

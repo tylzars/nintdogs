@@ -231,24 +231,23 @@ void func_021042ac(s32 *a0) {
     *a0 = 0;
 }
 
-// non-matching: size: 12 bytes smaller (0x60 vs 0x6c); 12 words differ (first +0x10)
 struct Unk020edc34 *func_02104240(struct Unk02104240 *a0) {
     struct Unk020edc34 *v1;
     struct Unk020edc34 *v2;
     struct Unk020edc34 *v3;
 
-    if (a0->mUnk_08 == 0) {
-        v1 = &(*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00->mUnk_4000;
-        v1->mUnk_868 = 1;
-        return v1;
+    if (a0->mUnk_08 != 0) {
+        v2 = func_02003a34();
+        if (!v2) {
+            return v2;
+        }
+        v3 = &(*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00->mUnk_4000;
+        v3->mUnk_868 = 1;
+        return v3;
     }
-    v2 = func_02003a34();
-    if (!v2) {
-        return v2;
-    }
-    v3 = &(*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00->mUnk_4000;
-    v3->mUnk_868 = 1;
-    return v3;
+    v1 = &(*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00->mUnk_4000;
+    v1->mUnk_868 = 1;
+    return v1;
 }
 
 void func_021041e0(struct Unk021041e0Z *a0) {

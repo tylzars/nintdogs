@@ -202,7 +202,7 @@ void func_020c85b4(struct Unk02159e0c *a0) {
 }
 
 // non-matching: size, frame: 68 bytes smaller (0x1b8 vs 0x1fc); 85 words differ (first +0x4)
-void func_020c83b8(struct Unk02159e0c *a0, s32 a1, s32 a2, s32 a3) {
+void func_020c83b8(struct Unk02159e0c *a0, s32 a1, s16 a2, s32 a3) {
     s32 v1;
     s32 v2;
     s16 v3;

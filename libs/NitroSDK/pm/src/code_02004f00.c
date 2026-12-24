@@ -9,9 +9,9 @@
 #include "main/code_020042d8.h"
 #include "registers.h"
 
-// non-matching: size: 4 bytes smaller (0x6c vs 0x70); 12 words differ (first +0xc)
 void func_020059f8(struct Unk02005988 *a0) {
     s32 v1;
+    s32 v2;
 
     a0->mUnk_00 = 1;
     a0->mUnk_04 = 1;
@@ -19,19 +19,17 @@ void func_020059f8(struct Unk02005988 *a0) {
     a0->mUnk_0a = 0;
     a0->mUnk_10 = (s32(*)()) func_02005a68;
     a0->mUnk_0e = 5;
-    v1 = 0;
+    v2 = 0x10;
     if (a0->mUnk_0c == 0) {
         a0->mUnk_14 = (s32(*)()) func_02005de4;
     } else {
         a0->mUnk_14 = (s32(*)()) func_02005dc0;
     }
-    do {
-        a0->mUnk_1a[v1] = 0x10;
-        v1++;
-    } while (v1 < 0xc0);
+    for (v1 = 0; v1 < 0xc0; v1++) {
+        a0->mUnk_1a[v1] = v2;
+    }
 }
 
-// non-matching: size: 4 bytes smaller (0x6c vs 0x70); 12 words differ (first +0x14)
 void func_02005988(struct Unk02005988 *a0) {
     s32 v1;
     s32 v2;
@@ -42,17 +40,15 @@ void func_02005988(struct Unk02005988 *a0) {
     a0->mUnk_08 = 0;
     a0->mUnk_0a = 0;
     a0->mUnk_10 = (s32(*)()) func_02005a68;
-    v1 = 0;
     v2 = 0;
     if (a0->mUnk_0c == 0) {
         a0->mUnk_14 = (s32(*)()) func_02005de4;
     } else {
         a0->mUnk_14 = (s32(*)()) func_02005dc0;
     }
-    do {
+    for (v1 = v2; v1 < 0xc0; v1++) {
         a0->mUnk_1a[v1] = v2;
-        v1++;
-    } while (v1 < 0xc0);
+    }
 }
 
 void func_02005928(void) {
@@ -299,7 +295,8 @@ void func_020054c4(struct Unk0200562c *a0, s32 a1) {
     a0->mUnk_78.mUnk_40 = a1;
 }
 
-// non-matching: regs, order: 167 words differ (first +0x50)
+// non-matching: regs: ldrh r3 and ldrh r4 for +0x8 and +0x6 of r4 (orr lsl #8, lsl #13) from +0x2d4 in the six
+// three-field writes vs ldrh ip and ldrh r3
 void func_02004f00(struct Unk02004f00 *a0, s32 a1) {
     s32 v1;
     struct Unk02004f00B *v2;
@@ -313,118 +310,119 @@ void func_02004f00(struct Unk02004f00 *a0, s32 a1) {
     v2 = &a0->mUnk_04;
     switch (v1) {
         case 1:
-            if (a1 == 0) {
-                reg_G2S_DB_BG2OFS = 0;
-                reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | v2->mUnk_00;
+            if (a1 != 0) {
+                *(volatile s32 *) 0x4000018 = 0;
+                reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | v2->mUnk_00;
                 if (v2->mUnk_02 != 0) {
-                    reg_G2S_DB_BG2CNT = reg_G2S_DB_BG2CNT | 0x40;
+                    reg_G2_BG2CNT = reg_G2_BG2CNT | 0x40;
                 } else {
-                    reg_G2S_DB_BG2CNT = reg_G2S_DB_BG2CNT & ~0x40;
+                    reg_G2_BG2CNT = reg_G2_BG2CNT & ~0x40;
                 }
-                reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | (v2->mUnk_04 << 0xe) | (v2->mUnk_06 << 7) |
-                                    (v2->mUnk_08 << 8) | (v2->mUnk_0a << 2);
+                reg_G2_BG2CNT = (v2->mUnk_04 << 0xe) | (reg_G2_BG2CNT & 0x43) | (v2->mUnk_06 << 7) |
+                                (v2->mUnk_08 << 8) | (v2->mUnk_0a << 2);
                 return;
             }
-            *(volatile s32 *) 0x4000018 = 0;
-            reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | v2->mUnk_00;
+            reg_G2S_DB_BG2OFS = 0;
+            reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | v2->mUnk_00;
             if (v2->mUnk_02 != 0) {
-                reg_G2_BG2CNT = reg_G2_BG2CNT | 0x40;
+                reg_G2S_DB_BG2CNT = reg_G2S_DB_BG2CNT | 0x40;
             } else {
-                reg_G2_BG2CNT = reg_G2_BG2CNT & ~0x40;
+                reg_G2S_DB_BG2CNT = reg_G2S_DB_BG2CNT & ~0x40;
             }
-            reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | (v2->mUnk_04 << 0xe) | (v2->mUnk_06 << 7) | (v2->mUnk_08 << 8) |
-                            (v2->mUnk_0a << 2);
+            reg_G2S_DB_BG2CNT = (v2->mUnk_04 << 0xe) | (reg_G2S_DB_BG2CNT & 0x43) | (v2->mUnk_06 << 7) |
+                                (v2->mUnk_08 << 8) | (v2->mUnk_0a << 2);
             return;
         case 2:
-            if (a1 == 0) {
-                G2x_SetBGyAffine_(&reg_G2S_DB_BG2PA, b8, 0, 0, 0, 0);
-                reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | v2->mUnk_00;
+            if (a1 != 0) {
+                G2x_SetBGyAffine_(&reg_G2_BG2PA, b8, 0, 0, 0, 0);
+                reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | v2->mUnk_00;
                 if (v2->mUnk_02 != 0) {
-                    reg_G2S_DB_BG2CNT = reg_G2S_DB_BG2CNT | 0x40;
+                    reg_G2_BG2CNT = reg_G2_BG2CNT | 0x40;
                 } else {
-                    reg_G2S_DB_BG2CNT = reg_G2S_DB_BG2CNT & ~0x40;
+                    reg_G2_BG2CNT = reg_G2_BG2CNT & ~0x40;
                 }
-                reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | (v2->mUnk_04 << 0xe) | (v2->mUnk_08 << 8) |
-                                    (v2->mUnk_0a << 2) | (v2->mUnk_06 << 0xd);
+                reg_G2_BG2CNT = (v2->mUnk_04 << 0xe) | (reg_G2_BG2CNT & 0x43) | (v2->mUnk_08 << 8) |
+                                (v2->mUnk_0a << 2) | (v2->mUnk_06 << 0xd);
                 return;
             }
-            G2x_SetBGyAffine_(&reg_G2_BG2PA, b8, 0, 0, 0, 0);
-            reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | v2->mUnk_00;
+            G2x_SetBGyAffine_(&reg_G2S_DB_BG2PA, b8, 0, 0, 0, 0);
+            reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | v2->mUnk_00;
             if (v2->mUnk_02 != 0) {
-                reg_G2_BG2CNT = reg_G2_BG2CNT | 0x40;
+                reg_G2S_DB_BG2CNT = reg_G2S_DB_BG2CNT | 0x40;
             } else {
-                reg_G2_BG2CNT = reg_G2_BG2CNT & ~0x40;
+                reg_G2S_DB_BG2CNT = reg_G2S_DB_BG2CNT & ~0x40;
             }
-            reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | (v2->mUnk_04 << 0xe) | (v2->mUnk_08 << 8) | (v2->mUnk_0a << 2) |
-                            (v2->mUnk_06 << 0xd);
+            reg_G2S_DB_BG2CNT = (v2->mUnk_04 << 0xe) | (reg_G2S_DB_BG2CNT & 0x43) | (v2->mUnk_08 << 8) |
+                                (v2->mUnk_0a << 2) | (v2->mUnk_06 << 0xd);
             return;
         case 3:
-            if (a1 == 0) {
-                G2x_SetBGyAffine_(&reg_G2S_DB_BG2PA, b8, 0, 0, 0, 0);
-                reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | v2->mUnk_00;
+            if (a1 != 0) {
+                G2x_SetBGyAffine_(&reg_G2_BG2PA, b8, 0, 0, 0, 0);
+                reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | v2->mUnk_00;
                 if (v2->mUnk_02 != 0) {
-                    reg_G2S_DB_BG2CNT = reg_G2S_DB_BG2CNT | 0x40;
+                    reg_G2_BG2CNT = reg_G2_BG2CNT | 0x40;
                 } else {
-                    reg_G2S_DB_BG2CNT = reg_G2S_DB_BG2CNT & ~0x40;
+                    reg_G2_BG2CNT = reg_G2_BG2CNT & ~0x40;
                 }
-                reg_G2S_DB_BG2CNT =
-                    (reg_G2S_DB_BG2CNT & 0x43) | (v2->mUnk_04 << 0xe) | (v2->mUnk_08 << 8) | (v2->mUnk_06 << 0xd);
+                reg_G2_BG2CNT =
+                    (v2->mUnk_04 << 0xe) | (reg_G2_BG2CNT & 0x43) | (v2->mUnk_08 << 8) | (v2->mUnk_06 << 0xd);
                 return;
             }
-            G2x_SetBGyAffine_(&reg_G2_BG2PA, b8, 0, 0, 0, 0);
-            reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | v2->mUnk_00;
+            G2x_SetBGyAffine_(&reg_G2S_DB_BG2PA, b8, 0, 0, 0, 0);
+            reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | v2->mUnk_00;
             if (v2->mUnk_02 != 0) {
-                reg_G2_BG2CNT = reg_G2_BG2CNT | 0x40;
+                reg_G2S_DB_BG2CNT = reg_G2S_DB_BG2CNT | 0x40;
             } else {
-                reg_G2_BG2CNT = reg_G2_BG2CNT & ~0x40;
+                reg_G2S_DB_BG2CNT = reg_G2S_DB_BG2CNT & ~0x40;
             }
-            reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | (v2->mUnk_04 << 0xe) | (v2->mUnk_08 << 8) | (v2->mUnk_06 << 0xd);
+            reg_G2S_DB_BG2CNT =
+                (v2->mUnk_04 << 0xe) | (reg_G2S_DB_BG2CNT & 0x43) | (v2->mUnk_08 << 8) | (v2->mUnk_06 << 0xd);
             return;
         case 4:
-            if (a1 == 0) {
-                G2x_SetBGyAffine_(&reg_G2S_DB_BG2PA, b8, 0, 0, 0, 0);
-                reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | v2->mUnk_00;
+            if (a1 != 0) {
+                G2x_SetBGyAffine_(&reg_G2_BG2PA, b8, 0, 0, 0, 0);
+                reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | v2->mUnk_00;
                 if (v2->mUnk_02 != 0) {
-                    reg_G2S_DB_BG2CNT = reg_G2S_DB_BG2CNT | 0x40;
+                    reg_G2_BG2CNT = reg_G2_BG2CNT | 0x40;
                 } else {
-                    reg_G2S_DB_BG2CNT = reg_G2S_DB_BG2CNT & ~0x40;
+                    reg_G2_BG2CNT = reg_G2_BG2CNT & ~0x40;
                 }
-                reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | (v2->mUnk_04 << 0xe) | 0x80 | (v2->mUnk_08 << 8) |
-                                    (v2->mUnk_06 << 0xd);
+                reg_G2_BG2CNT =
+                    (v2->mUnk_04 << 0xe) | (reg_G2_BG2CNT & 0x43) | 0x80 | (v2->mUnk_08 << 8) | (v2->mUnk_06 << 0xd);
                 return;
             }
-            G2x_SetBGyAffine_(&reg_G2_BG2PA, b8, 0, 0, 0, 0);
-            reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | v2->mUnk_00;
+            G2x_SetBGyAffine_(&reg_G2S_DB_BG2PA, b8, 0, 0, 0, 0);
+            reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | v2->mUnk_00;
             if (v2->mUnk_02 != 0) {
-                reg_G2_BG2CNT = reg_G2_BG2CNT | 0x40;
+                reg_G2S_DB_BG2CNT = reg_G2S_DB_BG2CNT | 0x40;
             } else {
-                reg_G2_BG2CNT = reg_G2_BG2CNT & ~0x40;
+                reg_G2S_DB_BG2CNT = reg_G2S_DB_BG2CNT & ~0x40;
             }
-            reg_G2_BG2CNT =
-                (reg_G2_BG2CNT & 0x43) | (v2->mUnk_04 << 0xe) | 0x80 | (v2->mUnk_08 << 8) | (v2->mUnk_06 << 0xd);
+            reg_G2S_DB_BG2CNT =
+                (v2->mUnk_04 << 0xe) | (reg_G2S_DB_BG2CNT & 0x43) | 0x80 | (v2->mUnk_08 << 8) | (v2->mUnk_06 << 0xd);
             return;
         case 5:
-            if (a1 == 0) {
-                G2x_SetBGyAffine_(&reg_G2S_DB_BG2PA, b8, 0, 0, 0, 0);
-                reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | v2->mUnk_00;
+            if (a1 != 0) {
+                G2x_SetBGyAffine_(&reg_G2_BG2PA, b8, 0, 0, 0, 0);
+                reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | v2->mUnk_00;
                 if (v2->mUnk_02 != 0) {
-                    reg_G2S_DB_BG2CNT = reg_G2S_DB_BG2CNT | 0x40;
+                    reg_G2_BG2CNT = reg_G2_BG2CNT | 0x40;
                 } else {
-                    reg_G2S_DB_BG2CNT = reg_G2S_DB_BG2CNT & ~0x40;
+                    reg_G2_BG2CNT = reg_G2_BG2CNT & ~0x40;
                 }
-                reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | (v2->mUnk_04 << 0xe) | 0x84 | (v2->mUnk_08 << 8) |
-                                    (v2->mUnk_06 << 0xd);
+                reg_G2_BG2CNT =
+                    (v2->mUnk_04 << 0xe) | (reg_G2_BG2CNT & 0x43) | 0x84 | (v2->mUnk_08 << 8) | (v2->mUnk_06 << 0xd);
                 return;
             }
-            G2x_SetBGyAffine_(&reg_G2_BG2PA, b8, 0, 0, 0, 0);
-            reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | v2->mUnk_00;
+            G2x_SetBGyAffine_(&reg_G2S_DB_BG2PA, b8, 0, 0, 0, 0);
+            reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | v2->mUnk_00;
             if (v2->mUnk_02 != 0) {
-                reg_G2_BG2CNT = reg_G2_BG2CNT | 0x40;
+                reg_G2S_DB_BG2CNT = reg_G2S_DB_BG2CNT | 0x40;
             } else {
-                reg_G2_BG2CNT = reg_G2_BG2CNT & ~0x40;
+                reg_G2S_DB_BG2CNT = reg_G2S_DB_BG2CNT & ~0x40;
             }
-            reg_G2_BG2CNT =
-                (reg_G2_BG2CNT & 0x43) | (v2->mUnk_04 << 0xe) | 0x84 | (v2->mUnk_08 << 8) | (v2->mUnk_06 << 0xd);
+            reg_G2S_DB_BG2CNT =
+                (v2->mUnk_04 << 0xe) | (reg_G2S_DB_BG2CNT & 0x43) | 0x84 | (v2->mUnk_08 << 8) | (v2->mUnk_06 << 0xd);
             return;
         case 0:
         default:

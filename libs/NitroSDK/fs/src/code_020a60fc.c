@@ -377,7 +377,8 @@ s32 func_020a63dc(void) {
     return v2;
 }
 
-// non-matching: size: 8 bytes smaller (0x1d4 vs 0x1dc); 27 words differ (first +0x4)
+// non-matching: regs, order: `v7` picked with moveq/movne and narrowed vs a branch with two moves; `v7` in r5 and `v9`
+// in r4 vs r4 and r5
 s32 func_020a6200(s32 a0, s32 a1) {
     struct Unk021555f8B *v1;
     struct Unk021555f8B *v2;
@@ -385,7 +386,7 @@ s32 func_020a6200(s32 a0, s32 a1) {
     struct Unk021555f8B *v4;
     s32 (*v5)();
     s32 v6;
-    s32 v7;
+    s16 v7;
     s32 v8;
     s32 v9;
     s32 v10;

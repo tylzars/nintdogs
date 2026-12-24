@@ -30,20 +30,18 @@
 #include "ov006/code_02161f1c.h"
 #include "tick_counter_and_alarm_init.h"
 
-// non-matching: regs, order: 24 words differ (first +0x8)
 void func_020e6568(struct Unk020d9b88 *a0, s32 a1) {
     s32 v12;
     s16 v11;
     s32 v10;
-    s16 *v9;
     s16 v8;
-    struct Unk020e3708B *v7;
     s32 v6;
     s32 v5;
     s32 v4;
     s32 v3;
     s32 v2;
     s16 v1;
+    struct Unk020e3708B *v7;
     s32 b0;
     s16 b4[32];
 
@@ -79,12 +77,11 @@ void func_020e6568(struct Unk020d9b88 *a0, s32 a1) {
     }
     v7 = a0->mUnk_18;
     v8 = 0;
-    v9 = b4;
     do {
         if (v8 > 0) {
             v7->mUnk_00 = v8;
             v7->mUnk_04 = v1;
-            v7->mUnk_02 = v9[v8];
+            v7->mUnk_02 = b4[v8];
             if (v7->mUnk_00 == 1) {
                 v10 = b0 * 0x10dcd + 1;
                 b0 = v10;

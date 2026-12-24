@@ -122,7 +122,6 @@ void func_020db7fc(struct Unk02159e88B *a0) {
     reg_G2S_DB_BG3CNT = reg_G2S_DB_BG3CNT & ~0x40;
 }
 
-// non-matching: order: 73 words differ (first +0x18)
 s32 func_020db69c(void) {
     struct Unk02159e88B *v1;
     s32 v2;
@@ -134,44 +133,44 @@ s32 func_020db69c(void) {
     struct Unk020a5fcc *v8;
 
     v1 = data_02159e88;
-    if (v1->mUnk_08 == 0) {
-        v2 = v1->mUnk_0a;
-        if (v2 == 0) {
-            return v2;
+    if (v1->mUnk_08 != 0) {
+        func_020db7fc(v1);
+        v5 = data_02159e88;
+        v6 = v5->mUnk_08;
+        if (v6 <= 0) {
+            return (s32) &data_02159e88;
         }
-        GX_SetBankForSubOBJ(8);
-        v3 = data_02159e88->mUnk_0c;
-        switch (v3) {
-            case 1:
-                reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1300;
-                reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0xc00;
-                break;
-            case 2:
-                reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x300;
-                reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1800;
-                break;
+        v5->mUnk_08 = v6 - 1;
+        v7 = data_02159e88->mUnk_08;
+        if (v7 != 0) {
+            return v7;
         }
-        reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | 2;
-        reg_G2S_DB_BG2CNT = reg_G2S_DB_BG2CNT & ~0x40;
-        reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0xf00;
-        v4 = data_02159e88;
-        v4->mUnk_0a = 0;
-        return (s32) v4;
+        v8 = (struct Unk020a5fcc *) func_020a5fcc();
+        v8->mUnk_26 ^= 1;
+        return (s32) v8;
     }
-    func_020db7fc(v1);
-    v5 = data_02159e88;
-    v6 = v5->mUnk_08;
-    if (v6 <= 0) {
-        return (s32) &data_02159e88;
+    v2 = v1->mUnk_0a;
+    if (v2 == 0) {
+        return v2;
     }
-    v5->mUnk_08 = v6 - 1;
-    v7 = data_02159e88->mUnk_08;
-    if (v7 != 0) {
-        return v7;
+    GX_SetBankForSubOBJ(8);
+    v3 = data_02159e88->mUnk_0c;
+    switch (v3) {
+        case 1:
+            reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1300;
+            reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0xc00;
+            break;
+        case 2:
+            reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x300;
+            reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1800;
+            break;
     }
-    v8 = (struct Unk020a5fcc *) func_020a5fcc();
-    v8->mUnk_26 ^= 1;
-    return (s32) v8;
+    reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | 2;
+    reg_G2S_DB_BG2CNT = reg_G2S_DB_BG2CNT & ~0x40;
+    reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0xf00;
+    v4 = data_02159e88;
+    v4->mUnk_0a = 0;
+    return (s32) v4;
 }
 
 void func_020db638(s32 a0) {

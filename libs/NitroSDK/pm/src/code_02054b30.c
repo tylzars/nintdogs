@@ -195,36 +195,35 @@ s32 func_02054eac(struct Unk0200cf88 *a0) {
     return 0;
 }
 
+static inline u16 func_02054b30_inline(s32 a0) {
+    struct Unk0214da84 *v1;
+    s32 v2;
+
+    v1 = data_0214da84;
+    v2 = v1->mUnk_00 * 0x10dcd + 1;
+    v1->mUnk_00 = v2;
+    return (u32) ((u16) v2 * a0) >> 0x10;
+}
+
 // non-matching: size: 12 bytes larger (0x388 vs 0x37c); 34 words differ (first +0x10)
 struct Unk02027f7c *func_02054b30(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1) {
     s32 v1;
     s32 v2;
-    struct Unk0214da84 *v3;
-    s32 v4;
-    u16 v5;
     struct Unk02027f7c *v6;
     struct Unk02027f7c *v7;
     struct Unk02027f7c *v8;
     struct Unk02027f7c *v9;
-    struct Unk0214da84 *v10;
-    s32 v11;
-    u16 v12;
 
     v1 = a1->mUnk_ea;
-    if (v1 != 0x27e && v1 != 0x27f) {
-        return 0;
+    if (v1 != 0x27e) {
+        if (v1 != 0x27f) {
+            return 0;
+        }
     }
     v2 = func_02027700(a0, a1);
     switch (v2) {
-        default:
-            if (v2 != 1) {
-                return 0;
-            }
-            v3 = data_0214da84;
-            v4 = v3->mUnk_00 * 0x10dcd + 1;
-            v5 = (u32) (v4 << 0x10) >> 0x1e;
-            v3->mUnk_00 = v4;
-            switch (v5) {
+        case 1:
+            switch (func_02054b30_inline(4)) {
                 case 0:
                     v6 = func_02036258(a0);
                     if ((func_0204469c() & 2) == 0) {
@@ -272,11 +271,7 @@ struct Unk02027f7c *func_02054b30(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1
             func_02035fd8(a0);
             return func_0202f9a0(a0);
         case -1:
-            v10 = data_0214da84;
-            v11 = v10->mUnk_00 * 0x10dcd + 1;
-            v12 = (u32) (v11 << 0x10) >> 0x1e;
-            v10->mUnk_00 = v11;
-            switch (v12) {
+            switch (func_02054b30_inline(4)) {
                 case 0:
                     func_02035fcc(a1, (s16) (s32) a0->mUnk_88);
                     func_0202706c(a1, 9);

@@ -43,12 +43,11 @@ static inline void func_ov019_0215cf7c_inline6(Vec3 *a0, s32 a1, s32 a2, s32 a3)
     a0->z = a3;
 }
 
-// non-matching: regs: at +0x1c, +0x54, +0x60: r3 vs r5; at +0x20, +0x2c, +0x4c: r5 vs r4; at +0x3c, +0x44: r4 vs r3
 void func_ov019_0215cf7c(struct Unkov019_0215ad78 *a0) {
     s16 v0;
-    void *v1;
     s16 i;
     s16 j;
+    void *v1;
     Vec3 c0;
     Vec3 c1;
     s32 v3;
