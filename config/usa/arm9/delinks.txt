@@ -233,14 +233,13 @@ libs/NitroSDK/pm/src/code_0200615c.c:
 // provisional: file name and boundaries
 libs/NitroSDK/pm/src/code_0200658c.c:
     .text       start:0x0200658c end:0x02006fd8
-    .data       start:0x02134f6c end:0x02134f84
+    .data       start:0x02134f6c end:0x02134fa8
     .bss        start:0x0214d624 end:0x0214d750
 
 // provisional: file name and boundaries
 libs/NitroSDK/pm/src/code_02006fd8.c:
     .text       start:0x02006fd8 end:0x02007de4
     .rodata     start:0x02124d24 end:0x02124d64
-    .data       start:0x02134f84 end:0x02134fa8
     .bss        start:0x0214d750 end:0x0214da7c
 
 // provisional: file name and boundaries

@@ -6,7 +6,7 @@
 #include "sound_archive_open_and_lookup.h"
 #include "code_02086f9c.h"
 
-u8 data_0213ce50[4] = ":/";
+u8 data_0213ce50[] = ":/";
 
 s32 func_02086d84(FSFile *a0) {
     struct Unk02086b68 *v1;

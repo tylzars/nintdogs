@@ -60,7 +60,7 @@
 #include "main/code_020ff908.h"
 
 #pragma explicit_zero_data on
-u8 data_021445e0[4] = "";
+u8 data_021445e0[] = "";
 
 #pragma explicit_zero_data reset
 

@@ -53,7 +53,7 @@ char data_0214a21c[4] = "NA1";
 u8 data_0214a230[12] = "%s:%s.nkbsd";
 u8 data_0214a23c[12] = "%s:%s.nsbmd";
 char *data_0214a224[3] = {data_0214a220, data_0214a21c, data_0214a218};
-u8 data_0214a248[20] = "/DogAcce/%s.narc";
+u8 data_0214a248[] = "/DogAcce/%s.narc";
 struct Unk0215a074B *data_0215a074;
 
 s32 func_02115060(struct Unk02028108 *a0) {

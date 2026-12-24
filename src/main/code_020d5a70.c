@@ -71,8 +71,8 @@ u8 data_021442a0[8] = "DBGFONT";
 u8 data_02144298[8] = "AUDIO  ";
 u8 data_02144290[8] = "SNDCOL ";
 u8 data_02144288[8] = "BACKUP ";
-u8 data_021442c0[24] = "/Kernel/dbgfont.NCGR";
-u8 data_021442d8[24] = "/Kernel/dbgfont.NCLR";
+u8 data_021442c0[] = "/Kernel/dbgfont.NCGR";
+u8 data_021442d8[] = "/Kernel/dbgfont.NCLR";
 
 void func_020d5a70(void) {
     struct Unk0207d42cB **v1;

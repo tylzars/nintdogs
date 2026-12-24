@@ -2,7 +2,7 @@
 
 #include "code_020609e8.h"
 
-char data_0213c9f8[8] = "0x0p0";
+char data_0213c9f8[] = "0x0p0";
 
 char *func_0206033c(double a0, char *a1, Unk0205ee34 a2) {
     s32 v4;

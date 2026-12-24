@@ -498,9 +498,9 @@ struct Unk02159e84 *func_020dae68(struct Unk0207d42cB **a0, s32 *a1) {
 
 u8 data_02144458[16] = "/ninlogo_d.NCLR";
 u8 data_02144448[16] = "/ninlogo_d.NCGR";
-u8 data_02144438[16] = "/ninlogo.NSCR";
-u8 data_02144428[16] = "/ninlogo.NCLR";
-u8 data_02144418[16] = "/ninlogo.NCGR";
+u8 data_02144438[] = "/ninlogo.NSCR";
+u8 data_02144428[] = "/ninlogo.NCLR";
+u8 data_02144418[] = "/ninlogo.NCGR";
 u8 data_02144468[16] = "/ninlogo_d.NSCR";
 
 void func_020dac24(s32 *a0) {
