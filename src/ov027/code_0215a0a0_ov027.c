@@ -53,7 +53,7 @@ void *func_ov027_0215a52c(struct Unk0207d42cB **a0) {
     v4 = &v3->mUnk_48;
     func_02006a20(v4, v4);
     v5 = func_020ca5d4((s32) v2, 0);
-    func_020ca4f4(v5, func_020caa6c(a0, (struct Unk02140fe8 *) 0x88, v1));
+    func_020ca4f4(v5, func_020caa6c(a0, 0x88, v1));
     return v2;
 }
 
@@ -92,7 +92,7 @@ void func_ov027_0215a308(void) {
     v2 = (s32) func_0200562c(v1, &b22);
     func_020055fc((struct Unk020055fc *) (v2 + 0x2c), 2, 0, 0, 1, 5, 1, 0);
     func_020055a4((struct Unk020055a4 *) (v2 + 0x2c), 1, 0, 0, 0, 0x18, 1);
-    v3 = func_020038a8(v1, (struct Unk02140fe8 *) 0x608);
+    v3 = func_020038a8(v1, 0x608);
     v3->mUnk_00 = 0;
     v3->mUnk_04 = (struct Unkov027_0215a308Z *) func_020073e4(v1, 0x20, 0x18, 0);
     v4 = v3->mUnk_04;

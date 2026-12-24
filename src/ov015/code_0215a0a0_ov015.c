@@ -152,11 +152,11 @@ void *func_ov015_0215a678(struct Unk0207d42cB **a0) {
     v5 = &v4->mUnk_48;
     func_02006a20(v5, v5);
     v6 = func_020ca5d4((s32) data_ov015_0215ab88, 0);
-    v7 = (struct Unkov015_0215a678X *) func_020caa6c(a0, (struct Unk02140fe8 *) 0x88, v1);
+    v7 = (struct Unkov015_0215a678X *) func_020caa6c(a0, 0x88, v1);
     NNS_G3dRenderObjSetCallBack((NNSG3dRenderObj *) (v7->mUnk_1c + 4), (NNSG3dSbcCallBackFunc) func_ov015_0215aa40, 0,
                                 4, 2);
     func_020ca4f4(v6, (struct Unk021249c8 *) v7);
-    v8 = (struct Unkov015_0215a678X *) func_020caa6c(a0, (struct Unk02140fe8 *) 0x8c, v2);
+    v8 = (struct Unkov015_0215a678X *) func_020caa6c(a0, 0x8c, v2);
     v8->mUnk_88 = 1;
     data_ov015_0215ab8c->mUnk_04 = v8;
     func_020ca4f4(v6, (struct Unk021249c8 *) v8);
@@ -210,7 +210,7 @@ void func_ov015_0215a51c(void) {
     b20.mUnk_10 = 0x40;
     v2 = (s32) func_0200562c(v1, &b20);
     func_020055fc((struct Unk020055fc *) (v2 + 0x2c), 1, 0, 0, 1, 5, 1, 0);
-    v3 = func_020038a8(v1, (struct Unk02140fe8 *) 0x14);
+    v3 = func_020038a8(v1, 0x14);
     v3->mUnk_00 = 0;
     v3->mUnk_04 = 0;
     v3->mUnk_08 = 0;

@@ -16,7 +16,7 @@ void func_ov028_0215be08(s32 *a0, struct Unkov028_0215be08 *a1) {
     u32 v4;
     u32 v5;
 
-    v1 = func_020038a8(a0, (struct Unk02140fe8 *) 0x3c);
+    v1 = func_020038a8(a0, 0x3c);
     data_ov028_0215c030 = v1;
     v1->mUnk_1c = 0;
     data_ov028_0215c030->mUnk_00 = a1;

@@ -29,7 +29,7 @@ void func_ov016_0215ac04(void) {
     func_020066f0(3, (s32(*)()) func_ov016_0215ae40);
     func_020042d8(func_ov016_0215ad08((struct Unk0207d42cB **) v1));
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
-    v2 = func_020038a8(v1, (struct Unk02140fe8 *) 0xe10);
+    v2 = func_020038a8(v1, 0xe10);
     data_ov016_0215b260 = v2;
     v2->mUnk_00 = v1;
     data_ov016_0215b260->mUnk_d04 = 8;

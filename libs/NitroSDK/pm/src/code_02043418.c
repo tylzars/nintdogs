@@ -48,7 +48,7 @@ s32 func_0204386c(s32 *a0) {
     s8 v23;
 
     v1 = (struct Unk0207d42cB **) a0;
-    *(s32 *) ((u8 *) &data_0214da84) = (s32) func_020038a8(a0, (struct Unk02140fe8 *) 0x7424);
+    *(s32 *) ((u8 *) &data_0214da84) = (s32) func_020038a8(a0, 0x7424);
     *(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_0214da84)) = OS_GetTick();
     func_02043bbc();
     v2 = 0;

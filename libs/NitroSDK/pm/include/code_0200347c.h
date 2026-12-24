@@ -955,7 +955,7 @@ void func_02003718(s32 *a0);
 s32 func_02003798(struct Unk02003798 *a0, s32 a1);
 s32 func_020037f4(s32 *a0);
 u8 *func_02003850(s32 *a0, s32 a1, s32 a2);
-void *func_020038a8(s32 *a0, struct Unk02140fe8 *a1);
+void *func_020038a8(s32 *a0, u32 a1);
 void func_02003908(void *a0, s32 *a1, s32 a2);
 void func_02003970(NNSFndList *a0, s32 a1, struct Unk02003970 *a2);
 void func_020039b8(s32 a0, void (*a1)());

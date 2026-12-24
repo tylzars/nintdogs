@@ -131,7 +131,7 @@ void func_0210ee70(struct Unk021249c8 *a0, struct Unk0207d42cB **a1) {
     a0->mUnk_1f8 = (s32(*)()) func_0210de0c;
     a0->mUnk_1f0 = (s32(*)()) func_0210edfc;
     a0->mUnk_200 = (s32(*)()) func_0210ddd0;
-    a0->mUnk_214 = func_020038a8((s32 *) a1, (struct Unk02140fe8 *) 0x20);
+    a0->mUnk_214 = func_020038a8((s32 *) a1, 0x20);
     a0->mUnk_24 = 0x6000;
     a0->mUnk_28 = 0x6000;
     a0->mUnk_2c = 0x6000;

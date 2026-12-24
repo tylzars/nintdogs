@@ -121,7 +121,7 @@ void func_ov002_0215a38c(void) {
     func_020055a4((struct Unk020055a4 *) (v2 + 0x2c), 2, 0, 0, 0, 0, 1);
     func_020055a4((struct Unk020055a4 *) (v2 + 0x78), 2, 0, 0, 0, 2, 1);
     func_020c77e0(v1, 2);
-    v3 = func_020038a8(v1, (struct Unk02140fe8 *) 0x58);
+    v3 = func_020038a8(v1, 0x58);
     b12 = 0;
     MIi_CpuClear16(b12, v3, 0x58);
     v3->mUnk_00 = 0;

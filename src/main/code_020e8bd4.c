@@ -288,7 +288,7 @@ void func_020e9204(struct Unk020e9204 *a0) {
 struct Unk020dc008 *func_020e91bc(struct Unk0207d42cB **a0) {
     struct Unk020dc008 *v1;
 
-    v1 = func_020038a8((s32 *) a0, (struct Unk02140fe8 *) 0x1c);
+    v1 = func_020038a8((s32 *) a0, 0x1c);
     func_020dc008(v1);
     v1->mUnk_00 = 0xe;
     v1->mUnk_10 = (s32(*)()) func_020e9204;

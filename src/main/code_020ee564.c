@@ -93,7 +93,7 @@ struct Unk0215a028 *func_020eed44(s32 a0, struct Unk0207d42cB **a1) {
     struct Unk0215a028 *v8;
     u16 b0;
 
-    v1 = func_020038a8((s32 *) a1, (struct Unk02140fe8 *) 0x1116c);
+    v1 = func_020038a8((s32 *) a1, 0x1116c);
     b0 = 0;
     v2 = b0;
     (*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00 = v1;

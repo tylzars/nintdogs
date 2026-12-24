@@ -105,7 +105,7 @@ void func_020bd1d8(struct Unk020bd1d8 *a0, s32 a1) {
 
 // non-matching: size: 8 bytes larger (0xd8 vs 0xd0); 18 words differ (first +0x64)
 void func_020bd108(struct Unk020bd108 *a0, struct Unk0207d42cB **a1, s32 a2, s32 a3) {
-    struct Unk02140fe8 *v1;
+    u32 v1;
     s32 v2;
     s32 v3;
     s32 v4;
@@ -113,11 +113,11 @@ void func_020bd108(struct Unk020bd108 *a0, struct Unk0207d42cB **a1, s32 a2, s32
     s32 v6;
     s32 v7;
 
-    v1 = (struct Unk02140fe8 *) (a2 * 0xc);
+    v1 = (a2 * 0xc);
     *(s32 *) ((u8 *) a0 + 4) = (s32) func_020038a8((s32 *) a1, v1);
     *(s32 *) ((u8 *) a0 + 0x10) = (s32) func_020038a8((s32 *) a1, v1);
     *(s32 *) ((u8 *) a0 + 8) = (s32) func_020038a8((s32 *) a1, v1);
-    *(s32 *) ((u8 *) a0 + 0xc) = (s32) func_020038a8((s32 *) a1, (struct Unk02140fe8 *) (a2 << 2));
+    *(s32 *) ((u8 *) a0 + 0xc) = (s32) func_020038a8((s32 *) a1, (a2 << 2));
     *(s32 *) ((u8 *) a0) = a2;
     v2 = 0;
     if (a2 > 0) {

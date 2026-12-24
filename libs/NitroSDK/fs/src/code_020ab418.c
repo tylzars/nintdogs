@@ -204,7 +204,7 @@ void func_020ab968(struct Unk020a7924 *a0, struct Unk0207d42cB **a1) {
     a0->mUnk_1f4 = (s32(*)()) func_020ab7a8;
     a0->mUnk_1f8 = (s32(*)()) func_020ab418;
     a0->mUnk_1f0 = (s32(*)()) func_020ab948;
-    a0->mUnk_214 = func_020038a8((s32 *) a1, (struct Unk02140fe8 *) 0x20);
+    a0->mUnk_214 = func_020038a8((s32 *) a1, 0x20);
     v1 = 0;
     v2 = (struct Unk020ab968B *) a0->mUnk_214;
     v3 = 0;

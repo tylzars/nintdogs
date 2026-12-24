@@ -399,7 +399,7 @@ void func_020075e4(s32 a0, s32 a1, s32 a2) {
 s32 *func_020075b8(struct Unk0207d42cB **a0) {
     NNSGfdVramTransferTask *v1;
 
-    v1 = func_020038a8((s32 *) a0, (struct Unk02140fe8 *) 0x300);
+    v1 = func_020038a8((s32 *) a0, 0x300);
     NNS_GfdInitVramTransferManager(v1, 0x30);
     data_0214d754 = v1;
     return (s32 *) (&data_0214d754);
@@ -445,7 +445,7 @@ s32 func_02007494(struct Unk02007494Z *a0) {
 struct Unk02007344 *func_020073e4(struct Unk0207d42cB **a0, s32 a1, s32 a2, s32 a3) {
     u16 v1;
     u16 v2;
-    struct Unk02140fe8 *v3;
+    u32 v3;
     struct Unk02007344 *v4;
     struct Unk02007344 *v5;
     u16 b8;
@@ -455,16 +455,16 @@ struct Unk02007344 *func_020073e4(struct Unk0207d42cB **a0, s32 a1, s32 a2, s32 
     v3 = 0;
     if (a3 != 0) {
         if (a3 == 1) {
-            v3 = (struct Unk02140fe8 *) (v1 * v2 >> 1 << 1);
+            v3 = (v1 * v2 >> 1 << 1);
         }
     } else {
-        v3 = (struct Unk02140fe8 *) (v1 * v2 >> 2 << 1);
+        v3 = (v1 * v2 >> 2 << 1);
     }
     v4 = func_020038a8((s32 *) a0, v3);
     b8 = 0;
     MIi_CpuClear16(b8, v4, (s32) v3);
-    v5 = func_020038a8((s32 *) a0, (struct Unk02140fe8 *) 0x14);
+    v5 = func_020038a8((s32 *) a0, 0x14);
     func_02086528((struct Unk02086528 *) v5, v4, v1, v2, a3, 0);
-    v5->mUnk_10 = (u32) v3;
+    v5->mUnk_10 = v3;
     return v5;
 }

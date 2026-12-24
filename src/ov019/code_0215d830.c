@@ -222,7 +222,7 @@ void func_ov019_0215d830(struct Unkov019_0215ad78 *a0, s32 *a1) {
     struct Unkov019_0215d830S *v17;
     s32 v18;
 
-    a0->mUnk_ac = func_020038a8(a1, (struct Unk02140fe8 *) 0x150);
+    a0->mUnk_ac = func_020038a8(a1, 0x150);
     if (a0->mUnk_ac) {
         v1 = 0;
         v2 = 0;

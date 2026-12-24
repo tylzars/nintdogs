@@ -103,4 +103,4 @@ void func_ov005_02161dec(void *a0, s32 a1, void *a2);
 struct Unkov005_02165fa4 *func_ov005_02162308(void);
 void func_ov005_0216231c(void);
 s32 func_ov005_021626c4(void);
-s32 func_ov005_021626fc(s32 a0);
+void func_ov005_021626fc(s32 a0);

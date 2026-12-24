@@ -150,8 +150,8 @@ void func_020c85d0(struct Unk02159e0c *a0) {
             a0->mUnk_00 = 3;
             for (v3 = 0; v3 < a0->mUnk_36; v3++) {
                 v6 = &(&a0->mUnk_1a8)[v3];
-                v6->mUnk_08 = (s32) func_020caa6c(a0->mUnk_28, (struct Unk02140fe8 *) v6->mUnk_04,
-                                                  (void *) (&a0->mUnk_168)[v6->mUnk_02].mUnk_0c);
+                v6->mUnk_08 =
+                    (s32) func_020caa6c(a0->mUnk_28, v6->mUnk_04, (void *) (&a0->mUnk_168)[v6->mUnk_02].mUnk_0c);
                 if (a0->mUnk_2c != 0) {
                     a0->mUnk_2c(a0, 0, v3);
                 }
@@ -341,9 +341,9 @@ void func_020c81b8(struct Unk0207d42cB **a0, s32 a1) {
     s32 v5;
     struct Unk02158accB *v6;
 
-    v1 = func_020038a8((s32 *) a0, (struct Unk02140fe8 *) 8);
+    v1 = func_020038a8((s32 *) a0, 8);
     v1->mUnk_00 = (a1 << 2) + 1;
-    v1->mUnk_04 = func_020038a8((s32 *) a0, (struct Unk02140fe8 *) (v1->mUnk_00 * 0x5048));
+    v1->mUnk_04 = func_020038a8((s32 *) a0, (v1->mUnk_00 * 0x5048));
     v2 = 0;
     if (v1->mUnk_00 > 0) {
         v3 = 0;
@@ -378,7 +378,7 @@ struct Unk020c8068X *func_020c8068(void *a0, s32 *a1, s32 a2, s32 a3) {
     struct Unk020c8068Z *v7;
     void *v8;
 
-    v1 = func_020038a8(a0, (struct Unk02140fe8 *) 0x108);
+    v1 = func_020038a8(a0, 0x108);
     v1->mUnk_00 = 0;
     v1->mUnk_02 = 0;
     InitFile((FSFile *) v1->mUnk_04);

@@ -56,7 +56,7 @@ void func_020d59e0(void) {
 void func_020d5978(struct Unk0207d42cB **a0, s32 *a1, s32 a2) {
     struct Unk02159e6c *v1;
 
-    v1 = func_020038a8((s32 *) a0, (struct Unk02140fe8 *) 0x14);
+    v1 = func_020038a8((s32 *) a0, 0x14);
     v1->mUnk_00 = 0;
     v1->mUnk_02 = 0;
     v1->mUnk_04 = 0;
@@ -220,7 +220,7 @@ void func_020d5610(struct Unk0207d42cB **a0) {
     if (PM_GetBackLight((u32 *) (&b4), 0) == 0) {
         data_0214427c = b4;
     }
-    v1 = func_020038a8((s32 *) a0, (struct Unk02140fe8 *) 0x24);
+    v1 = func_020038a8((s32 *) a0, 0x24);
     v1->mUnk_00 = 0;
     v1->mUnk_02 = 1;
     v1->mUnk_04 = 0;

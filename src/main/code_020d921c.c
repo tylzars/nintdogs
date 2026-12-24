@@ -33,7 +33,7 @@ s32 func_020d9c50(struct Unk0207d42cB **a0) {
     s32 v3;
     s32 v4;
 
-    v1 = func_020038a8((s32 *) a0, (struct Unk02140fe8 *) 0x10);
+    v1 = func_020038a8((s32 *) a0, 0x10);
     *(s32 *) ((u8 *) &data_02159e80) = (s32) v1;
     *(s32 *) ((u8 *) v1) = -1;
     v2 = 0;
@@ -152,7 +152,7 @@ void func_020d9a6c(struct Unk020d9a6c *a0, s32 a1) {
 struct Unk02159e7cB *func_020d9a3c(struct Unk0207d42cB **a0) {
     struct Unk02159e7cB *v1;
 
-    v1 = func_020038a8((s32 *) a0, (struct Unk02140fe8 *) 0x5c);
+    v1 = func_020038a8((s32 *) a0, 0x5c);
     func_020d9a6c((struct Unk020d9a6c *) v1, 0);
     data_02159e7c = v1;
     return v1;

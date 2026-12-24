@@ -42,7 +42,7 @@ void func_021136a0(struct Unk020a7924 *a0, struct Unk0207d42cB **a1) {
     a0->mUnk_1f4 = (s32(*)()) func_021143e8;
     a0->mUnk_1f8 = (s32(*)()) func_02113334;
     a0->mUnk_1f0 = (s32(*)()) func_02114528;
-    a0->mUnk_214 = func_020038a8((s32 *) a1, (struct Unk02140fe8 *) 2);
+    a0->mUnk_214 = func_020038a8((s32 *) a1, 2);
     a0->mUnk_ac = 0x6a4;
     func_020a7470((struct Unk020a7470 *) a0);
     MTX_Identity43_((MtxFx43 *) a0->mUnk_c8);
@@ -186,7 +186,7 @@ void func_021131b4(struct Unk021131b4X *a0, s32 *a1, s32 a2) {
     a0->mUnk_1f4 = (s32(*)()) func_021130b0;
     a0->mUnk_1f8 = (s32(*)()) func_02112cac;
     a0->mUnk_1f0 = (s32(*)()) func_02113124;
-    a0->mUnk_214 = func_020038a8(a1, (struct Unk02140fe8 *) 8);
+    a0->mUnk_214 = func_020038a8(a1, 8);
     v1 = a0->mUnk_214;
     if (v1) {
         v2 = 0;

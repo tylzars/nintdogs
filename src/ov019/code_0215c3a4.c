@@ -82,7 +82,7 @@ void func_ov019_0215cd9c(struct Unkov019_0215ad78 *a0, s32 *a1) {
     struct Unkov019_0215ad78B *v10;
 
     v1 = (struct Unkov019_0215b1dc *) a0;
-    v1->mUnk_ac = func_020038a8(a1, (struct Unk02140fe8 *) 0x3c);
+    v1->mUnk_ac = func_020038a8(a1, 0x3c);
     if (v1->mUnk_ac != 0) {
         v2 = 0;
         v1->mUnk_ac->mUnk_00 = v2;

@@ -38,7 +38,7 @@ void func_020c722c(u8 *a0, s32 a1, s32 a2, s32 a3) {
 
 void *func_020c7184(struct Unk0207d42cB **a0, s32 a1) {
     void *v1;
-    struct Unk02140fe8 *v2;
+    u32 v2;
     NNSG3dResFileHeader *v3;
     u8 b0[128];
     struct Unk020c7184Z b128;
@@ -47,7 +47,7 @@ void *func_020c7184(struct Unk0207d42cB **a0, s32 a1) {
     v1 = 0;
     InitFile((FSFile *) (&b128));
     if (FS_OpenFile((FSFile *) (&b128), b0) != 0) {
-        v2 = (struct Unk02140fe8 *) (b128.mUnk_24 - b128.mUnk_20);
+        v2 = (b128.mUnk_24 - b128.mUnk_20);
         v3 = func_020038a8((s32 *) a0, v2);
         func_02087e70((FSFile *) &b128, (void *) v3, (s32) v2);
         FS_CloseFile((FSFile *) (&b128));
@@ -59,13 +59,13 @@ void *func_020c7184(struct Unk0207d42cB **a0, s32 a1) {
 // non-matching: size, frame: 4 bytes smaller (0x74 vs 0x78); 13 words differ (first +0x0)
 NNSG3dResFileHeader *func_020c710c(struct Unk0207d42cB **a0) {
     void *v1;
-    struct Unk02140fe8 *v2;
+    u32 v2;
     struct Unk020c710cZ b0;
 
     v1 = 0;
     InitFile((FSFile *) (&b0));
     if (FS_OpenFile((FSFile *) (&b0), data_02140f00) != 0) {
-        v2 = (struct Unk02140fe8 *) (b0.mUnk_24 - b0.mUnk_20);
+        v2 = (b0.mUnk_24 - b0.mUnk_20);
         v1 = func_020038a8((s32 *) a0, v2);
         func_02087e70((FSFile *) &b0, v1, (s32) v2);
         FS_CloseFile((FSFile *) (&b0));
@@ -76,13 +76,13 @@ NNSG3dResFileHeader *func_020c710c(struct Unk0207d42cB **a0) {
 // non-matching: size, frame: 4 bytes smaller (0x74 vs 0x78); 13 words differ (first +0x0)
 void *func_020c7094(struct Unk0207d42cB **a0) {
     void *v1;
-    struct Unk02140fe8 *v2;
+    u32 v2;
     struct Unk020c7094Z b0;
 
     v1 = 0;
     InitFile((FSFile *) (&b0));
     if (FS_OpenFile((FSFile *) (&b0), data_02140ee4) != 0) {
-        v2 = (struct Unk02140fe8 *) (b0.mUnk_24 - b0.mUnk_20);
+        v2 = (b0.mUnk_24 - b0.mUnk_20);
         v1 = func_020038a8((s32 *) a0, v2);
         func_02087e70((FSFile *) &b0, v1, (s32) v2);
         FS_CloseFile((FSFile *) (&b0));
@@ -92,13 +92,13 @@ void *func_020c7094(struct Unk0207d42cB **a0) {
 
 NNSG3dResFileHeader *func_020c7020(struct Unk0207d42cB **a0, u8 *a1) {
     void *v1;
-    struct Unk02140fe8 *v2;
+    u32 v2;
     struct Unk020c7020Z b0;
 
     v1 = 0;
     InitFile((FSFile *) (&b0));
     if (FS_OpenFile((FSFile *) (&b0), a1) != 0) {
-        v2 = (struct Unk02140fe8 *) (b0.mUnk_24 - b0.mUnk_20);
+        v2 = (b0.mUnk_24 - b0.mUnk_20);
         v1 = func_020038a8((s32 *) a0, v2);
         func_02087e70((FSFile *) &b0, v1, (s32) v2);
         FS_CloseFile((FSFile *) (&b0));
@@ -108,14 +108,14 @@ NNSG3dResFileHeader *func_020c7020(struct Unk0207d42cB **a0, u8 *a1) {
 
 void *func_020c6f9c(struct Unk0207d42cB **a0, u8 *a1) {
     void *v1;
-    struct Unk02140fe8 *v2;
+    u32 v2;
     NNSG3dResFileHeader *v3;
     struct Unk020c6f9cZ b0;
 
     v1 = 0;
     InitFile((FSFile *) (&b0));
     if (FS_OpenFile((FSFile *) (&b0), a1) != 0) {
-        v2 = (struct Unk02140fe8 *) (b0.mUnk_24 - b0.mUnk_20);
+        v2 = (b0.mUnk_24 - b0.mUnk_20);
         v3 = func_020038a8((s32 *) a0, v2);
         func_02087e70((FSFile *) &b0, (void *) v3, (s32) v2);
         FS_CloseFile((FSFile *) (&b0));
@@ -168,13 +168,13 @@ struct Unk02140fe8 *func_020c6e68(void) {
 // non-matching: size, frame: 4 bytes smaller (0x74 vs 0x78); 13 words differ (first +0x0)
 NNSG3dResFileHeader *func_020c6df0(struct Unk0207d42cB **a0) {
     void *v1;
-    struct Unk02140fe8 *v2;
+    u32 v2;
     struct Unk020c6df0Z b0;
 
     v1 = 0;
     InitFile((FSFile *) (&b0));
     if (FS_OpenFile((FSFile *) (&b0), data_02140eb0) != 0) {
-        v2 = (struct Unk02140fe8 *) (b0.mUnk_24 - b0.mUnk_20);
+        v2 = (b0.mUnk_24 - b0.mUnk_20);
         v1 = func_020038a8((s32 *) a0, v2);
         func_02087e70((FSFile *) &b0, v1, (s32) v2);
         FS_CloseFile((FSFile *) (&b0));
@@ -185,13 +185,13 @@ NNSG3dResFileHeader *func_020c6df0(struct Unk0207d42cB **a0) {
 // non-matching: size, frame: 4 bytes smaller (0x74 vs 0x78); 13 words differ (first +0x0)
 NNSG3dResFileHeader *func_020c6d78(struct Unk0207d42cB **a0) {
     void *v1;
-    struct Unk02140fe8 *v2;
+    u32 v2;
     struct Unk020c6d78Z b0;
 
     v1 = 0;
     InitFile((FSFile *) (&b0));
     if (FS_OpenFile((FSFile *) (&b0), data_02140e9c) != 0) {
-        v2 = (struct Unk02140fe8 *) (b0.mUnk_24 - b0.mUnk_20);
+        v2 = (b0.mUnk_24 - b0.mUnk_20);
         v1 = func_020038a8((s32 *) a0, v2);
         func_02087e70((FSFile *) &b0, v1, (s32) v2);
         FS_CloseFile((FSFile *) (&b0));
@@ -286,7 +286,7 @@ struct Unk020d01e0 *func_020c69a0(s32 *a0, s32 a1) {
     s32 v1;
     struct Unk020c69a0Z *v2;
     struct Unk020d01e0 *v3;
-    struct Unk02140fe8 *v4;
+    u32 v4;
     u8 b4[64];
     struct Unk020c69a0X b68;
 
@@ -296,7 +296,7 @@ struct Unk020d01e0 *func_020c69a0(s32 *a0, s32 a1) {
     v3 = 0;
     InitFile((FSFile *) (&b68));
     if (FS_OpenFile((FSFile *) (&b68), b4) != 0) {
-        v4 = (struct Unk02140fe8 *) (b68.mUnk_24 - b68.mUnk_20);
+        v4 = (b68.mUnk_24 - b68.mUnk_20);
         v3 = func_020038a8(a0, v4);
         func_02087e70((FSFile *) &b68, (void *) v3, (s32) v4);
         FS_CloseFile((FSFile *) (&b68));
@@ -311,9 +311,9 @@ struct Unk020d01e0 *func_020c69a0(s32 *a0, s32 a1) {
 void func_020c6858(struct Unk020d01e0 **a0, struct Unk020d01e0 **a1, s32 *a2, s32 a3) {
     struct Unk020c6858Z *v1;
     struct Unk020d01e0 *v2;
-    struct Unk02140fe8 *v3;
+    u32 v3;
     struct Unk020d01e0 *v4;
-    struct Unk02140fe8 *v5;
+    u32 v5;
     u8 b0[64];
     struct Unk020c6858X b64;
     struct Unk020c6858W b132;
@@ -323,7 +323,7 @@ void func_020c6858(struct Unk020d01e0 **a0, struct Unk020d01e0 **a1, s32 *a2, s3
     v2 = 0;
     InitFile((FSFile *) (&b64));
     if (FS_OpenFile((FSFile *) (&b64), b0) != 0) {
-        v3 = (struct Unk02140fe8 *) (b64.mUnk_24 - b64.mUnk_20);
+        v3 = (b64.mUnk_24 - b64.mUnk_20);
         v2 = func_020038a8(a2, v3);
         func_02087e70((FSFile *) &b64, (void *) v2, (s32) v3);
         FS_CloseFile((FSFile *) (&b64));
@@ -336,7 +336,7 @@ void func_020c6858(struct Unk020d01e0 **a0, struct Unk020d01e0 **a1, s32 *a2, s3
     v4 = 0;
     InitFile((FSFile *) (&b132));
     if (FS_OpenFile((FSFile *) (&b132), b0) != 0) {
-        v5 = (struct Unk02140fe8 *) (b132.mUnk_24 - b132.mUnk_20);
+        v5 = (b132.mUnk_24 - b132.mUnk_20);
         v4 = func_020038a8(a2, v5);
         func_02087e70((FSFile *) &b132, (void *) v4, (s32) v5);
         FS_CloseFile((FSFile *) (&b132));
@@ -349,8 +349,8 @@ struct Unk02158ac4 *func_020c67e4(struct Unk0207d42cB **a0) {
     struct Unk02158ac4 *v1;
     struct Unk02158ac4 *v2;
 
-    v1 = func_020038a8((s32 *) a0, (struct Unk02140fe8 *) 0xe800);
-    v2 = func_020038a8((s32 *) a0, (struct Unk02140fe8 *) 0x14);
+    v1 = func_020038a8((s32 *) a0, 0xe800);
+    v2 = func_020038a8((s32 *) a0, 0x14);
     if (v2) {
         v2->mUnk_00 = -1;
         v2->mUnk_04 = -1;

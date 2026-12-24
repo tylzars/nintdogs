@@ -49,7 +49,7 @@ void func_ov001_0215ae1c(struct Unk0207d42cB **a0, s32 a1) {
     struct Unkov001_0215ae1cZ *b44;
     struct Unkov001_0215ae1cZ *b48;
 
-    data_ov001_0215c540 = func_020038a8((s32 *) a0, (struct Unk02140fe8 *) 0xc1e4);
+    data_ov001_0215c540 = func_020038a8((s32 *) a0, 0xc1e4);
     data_ov001_0215c540->mUnk_c1e0 = a0;
     if (a1 == 0x65) {
         data_ov001_0215c540->mUnk_00 = 0;

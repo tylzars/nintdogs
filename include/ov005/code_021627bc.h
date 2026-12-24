@@ -19,7 +19,7 @@ s32 func_ov005_02162938(void);
 s32 func_ov005_0216294c(void);
 s32 func_ov005_0216297c(void);
 s32 func_ov005_021629c0(s32 a0, s32 a1);
-s32 func_ov005_02162a24(s32 a0, s32 a1);
+void func_ov005_02162a24(s32 a0, s32 a1);
 void func_ov005_02162d34(s32 a0);
 void func_ov005_02162d4c(void);
 struct Unkov005_02162d60V *func_ov005_02162d60(s32 *a0);

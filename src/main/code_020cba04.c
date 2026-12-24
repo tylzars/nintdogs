@@ -356,7 +356,7 @@ struct Unk02159e30B *func_020cbea0(void *a0, s32 a1) {
     if (*(s32 *) ((u8 *) data_02159e30 + (a1 << 2) + 4) != 0) {
         return a0;
     }
-    v1 = func_020038a8(a0, (struct Unk02140fe8 *) 0x2c);
+    v1 = func_020038a8(a0, 0x2c);
     v2 = data_02143b9c[a1];
     v3 = 0;
     if (v3 != 0) {
@@ -381,7 +381,7 @@ void func_020cbdac(void *a0) {
     s32 v8;
     u8 b4[64];
 
-    v1 = (s32) func_020038a8(a0, (struct Unk02140fe8 *) 0x3c);
+    v1 = (s32) func_020038a8(a0, 0x3c);
     v2 = 0;
     *(s32 *) ((u8 *) v1) = v2;
     v3 = 0;
@@ -394,7 +394,7 @@ void func_020cbdac(void *a0) {
     if (*(s32 *) ((u8 *) v1 + 4) != 0) {
         return;
     }
-    v5 = func_020038a8(a0, (struct Unk02140fe8 *) 0x2c);
+    v5 = func_020038a8(a0, 0x2c);
     v6 = *(s32 *) ((u8 *) data_02143b9c);
     v7 = 0;
     if (v7 != 0) {

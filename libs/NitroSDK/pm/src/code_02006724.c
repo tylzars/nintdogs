@@ -148,7 +148,7 @@ struct Unk0214d750B *func_020070b0(struct Unk0207d42cB **a0) {
     struct Unk020070b0B *v2;
     u8 b0[12];
 
-    v1 = func_020038a8((s32 *) a0, (struct Unk02140fe8 *) 0x44);
+    v1 = func_020038a8((s32 *) a0, 0x44);
     TP_Init();
     if (TP_GetUserInfo((TPCalibrateParam *) b0) != 0) {
         TP_SetCalibrateParam((TPCalibrateParam *) b0);
@@ -337,11 +337,11 @@ struct Unk02006cb4 *func_02006cb4(struct Unk0207d42cB **a0, s32 a1) {
     struct Unk02006cb4 *v1;
     s32 v2;
 
-    v1 = func_020038a8((s32 *) a0, (struct Unk02140fe8 *) 8);
+    v1 = func_020038a8((s32 *) a0, 8);
     if (v1) {
         v1->mUnk_00 = a1;
         v1->mUnk_02 = 0;
-        v1->mUnk_04 = func_020038a8((s32 *) a0, (struct Unk02140fe8 *) (a1 << 3));
+        v1->mUnk_04 = func_020038a8((s32 *) a0, (a1 << 3));
         v1->mUnk_02 = 0;
         v2 = 0xc0;
         func_0206cbf8((u32) v2, (void *) v1->mUnk_04, (u32) ((struct Unk02140fe8 *) (v1->mUnk_00 << 3)));
@@ -477,7 +477,7 @@ struct Unk0214d628B *func_020068b4(s32 *a0, struct Unk020068b4Z *a1) {
         b0.mUnk_02 = 0;
     }
     v1 = NNS_FndSetGroupIDForExpHeap((NNSFndHeapHandle) a0, a1->mUnk_00);
-    v2 = func_020038a8(a0, (struct Unk02140fe8 *) 0x3c);
+    v2 = func_020038a8(a0, 0x3c);
     v2->mUnk_00 = 2;
     v2->mUnk_04 = 0;
     v2->mUnk_06 = 0;

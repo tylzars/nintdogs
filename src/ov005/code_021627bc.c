@@ -12,6 +12,8 @@
 #include "code_02025f1c.h"
 #include "code_02026bfc.h"
 #include "code_02034b38.h"
+#include "code_020c27d0.h"
+#include "code_02027884.h"
 #include "code_02041bfc.h"
 #include "code_0205ece8.h"
 #include "code_020782bc.h"
@@ -27,6 +29,7 @@
 #include "main/code_020d7678.h"
 #include "ov005/code_02160ecc.h"
 #include "ov005/code_02161ae0.h"
+#include "ov005/code_0215f638.h"
 #include "sound_archive_open_and_lookup.h"
 
 void func_ov005_02163428(struct Unk02025bfc *a0) {
@@ -214,7 +217,7 @@ struct Unkov005_02162d60V *func_ov005_02162d60(s32 *a0) {
     if (v1) {
         return v1;
     }
-    v2 = func_020038a8(a0, (struct Unk02140fe8 *) 0x90);
+    v2 = func_020038a8(a0, 0x90);
     data_ov005_02165fa4 = (struct Unkov005_02165fa4 *) v2;
     func_020c9f18((s32) v2);
     func_020ca4b0((struct Unk021249c8 *) data_ov005_02165fa4, (s32(*)()) func_ov005_0216231c);
@@ -235,7 +238,7 @@ struct Unkov005_02162d60V *func_ov005_02162d60(s32 *a0) {
     data_ov005_02165fa4->mUnk_80 = GetFileEntryByIndex(func_0207e0d0(b0), 0);
     ArchiveUnload(v7);
     v8 = (struct Unkov005_02162d60V **) (&data_ov005_02165fa4);
-    (*v8)->mUnk_84 = func_020caa6c(a0, (struct Unk02140fe8 *) 0x88, data_ov005_02165fa4->mUnk_7c);
+    (*v8)->mUnk_84 = func_020caa6c(a0, 0x88, data_ov005_02165fa4->mUnk_7c);
     v9 = *v8;
     func_020ca4f4((struct Unk020ca4f4 *) v9, v9->mUnk_84);
     func_020782bc(data_ov005_02165fa4->mUnk_84->mUnk_1c->mUnk_08, 1, 0x1f0000);
@@ -256,6 +259,58 @@ void func_ov005_02162d4c(void) {
 
 void func_ov005_02162d34(s32 a0) {
     func_020ca670(a0, data_ov005_02165fa4);
+}
+
+void func_ov005_02162a24(s32 a0, s32 a1) {
+    void *v1;
+    s16 v2;
+    s16 v3;
+    s16 v4;
+
+    data_ov005_02165fa4->mUnk_24 = a0;
+    v1 = func_01ffdb08(a0);
+    data_ov005_02165fa4->mUnk_28 = func_020c2b08((struct Unk0202755c *) v1);
+    func_ov005_0215f7cc();
+    func_ov005_0215f950(a0);
+    data_ov005_02165fa4->mUnk_2c = func_02027f68(v1, 7);
+    if (data_ov005_02165fa4->mUnk_2c > 0x2328) {
+        data_ov005_02165fa4->mUnk_2c = 0x2328;
+    }
+    for (v2 = 0; v2 < 6; v2++) {
+        data_ov005_02165fa4->mUnk_30[v2] = data_ov005_02165fa4->mUnk_2c * ((s16 *) data_ov005_02165eb8)[v2] / 100;
+    }
+    v3 = 0;
+    for (v2 = 0; v2 < 6; v2++) {
+        v3 += data_ov005_02165fa4->mUnk_30[v2];
+    }
+    data_ov005_02165fa4->mUnk_30[1] += (s16) (data_ov005_02165fa4->mUnk_2c - v3);
+    if ((a1 == 0x3c && func_020273e0((struct Unk020273e0 *) v1) == 0) ||
+        (a1 == 0x3d && func_020273e0((struct Unk020273e0 *) v1) == 1)) {
+        data_ov005_02165fa4->mUnk_2e = 0x251c;
+    } else {
+        data_ov005_02165fa4->mUnk_2e = 0x2134;
+    }
+    for (v2 = 0; v2 < 6; v2++) {
+        data_ov005_02165fa4->mUnk_3c[v2] = data_ov005_02165fa4->mUnk_2e * ((s16 *) data_ov005_02165eb8)[v2] / 100;
+    }
+    v4 = 0;
+    for (v2 = 0; v2 < 6; v2++) {
+        v4 += data_ov005_02165fa4->mUnk_3c[v2];
+    }
+    data_ov005_02165fa4->mUnk_3c[1] += (s16) (data_ov005_02165fa4->mUnk_2e - v4);
+    if (data_ov005_02165fa4->mUnk_2c > data_ov005_02165fa4->mUnk_2e) {
+        for (v2 = 0; v2 < 6; v2++) {
+            data_ov005_02165fa4->mUnk_3c[v2] = data_ov005_02165fa4->mUnk_30[v2];
+        }
+    }
+    for (v2 = 0; v2 < 6; v2++) {
+        data_ov005_02165fa4->mUnk_48[v2] = data_ov005_02165fa4->mUnk_30[v2] * 20 / 100;
+        data_ov005_02165fa4->mUnk_30[v2] -= data_ov005_02165fa4->mUnk_48[v2];
+        (&data_ov005_02165fa4->mUnk_48[6])[v2] = data_ov005_02165fa4->mUnk_3c[v2] * 20 / 100;
+        data_ov005_02165fa4->mUnk_3c[v2] -= (&data_ov005_02165fa4->mUnk_48[6])[v2];
+    }
+    data_ov005_02165fa4->mUnk_88 = 0;
+    data_ov005_02165fa4->mUnk_8c = 0;
 }
 
 // non-matching: size: 4 bytes larger (0x68 vs 0x64); 2 words differ (first +0x8)

@@ -26,7 +26,7 @@ void func_ov019_0215c2d4(struct Unkov019_0215ad78 *a0, struct Unk0207d42cB **a1)
     struct Unkov019_0215ad78B *v2;
     struct Unkov019_0215ad78B *v3;
 
-    a0->mUnk_ac = func_020038a8((s32 *) a1, (struct Unk02140fe8 *) 0x3c);
+    a0->mUnk_ac = func_020038a8((s32 *) a1, 0x3c);
     v1 = a0->mUnk_ac;
     if (v1) {
         v1->mUnk_00.mUnk_00 = 0;
@@ -237,7 +237,7 @@ void func_ov019_0215bc7c(struct Unkov019_0215ad78 *a0, struct Unk0207d42cB **a1)
     struct Unkov019_0215b1dc *v15;
     s32 v16;
 
-    a0->mUnk_ac = func_020038a8((s32 *) a1, (struct Unk02140fe8 *) 0xc);
+    a0->mUnk_ac = func_020038a8((s32 *) a1, 0xc);
     v1 = a0->mUnk_ac;
     if (v1) {
         v1->mUnk_00.mUnk_00 = 0;

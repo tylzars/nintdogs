@@ -45,8 +45,8 @@ void func_ov025_0215a5d0(void) {
     func_020066f0(1, (s32(*)()) func_02006890);
     func_020066f0(2, (s32(*)()) func_020067c8);
     func_020066f0(3, (s32(*)()) func_02006724);
-    data_ov025_0215a7f4 = func_020038a8(v1, (struct Unk02140fe8 *) 0x74f8);
-    v2 = func_020038a8(v1, (struct Unk02140fe8 *) 0x74f8);
+    data_ov025_0215a7f4 = func_020038a8(v1, 0x74f8);
+    v2 = func_020038a8(v1, 0x74f8);
     data_ov025_0215a7ec = v2;
     func_020c1b80(v1, v2, 0x74f8);
     func_02005e08((struct Unk02005e08 *) (&b20));
@@ -60,7 +60,7 @@ void func_ov025_0215a5d0(void) {
     b20.mUnk_10 = 0x40;
     v3 = (s32) func_0200562c(v1, &b20);
     func_020055fc((struct Unk020055fc *) (v3 + 0x2c), 1, 0, 0, 1, 5, 1, 0);
-    v4 = func_020038a8(v1, (struct Unk02140fe8 *) 4);
+    v4 = func_020038a8(v1, 4);
     *v4 = 0;
     data_ov025_0215a7f0 = v4;
     func_020042d8((struct Unk02004270Z *) v3);

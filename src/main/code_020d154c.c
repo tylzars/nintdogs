@@ -434,7 +434,7 @@ s32 func_020d17a8(struct Unk020d154c *a0, s32 *a1, s32 a2, s32 a3) {
     v1 = &data_02130e50[a2];
     v2 = v1->mUnk_04 * v1->mUnk_08;
     v3 = 0;
-    v4 = (s32) func_020038a8(a1, (struct Unk02140fe8 *) (v2 << 1));
+    v4 = (s32) func_020038a8(a1, (v2 << 1));
     func_02065144(data_02159e34);
     a0->mUnk_00 = a2;
     v5 = 0;

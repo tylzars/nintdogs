@@ -119,7 +119,7 @@ s32 func_020caae0(struct Unk021249c8 *a0) {
     return 0;
 }
 
-struct Unk021249c8 *func_020caa6c(void *a0, struct Unk02140fe8 *a1, void *a2) {
+struct Unk021249c8 *func_020caa6c(void *a0, u32 a1, void *a2) {
     struct Unk021249c8 *v1;
 
     v1 = func_020038a8(a0, a1);
@@ -322,7 +322,7 @@ void *func_020ca5d4(s32 a0, s32 a1) {
 struct Unk020ca574 *func_020ca574(struct Unk0207d42cB **a0) {
     struct Unk020ca574 *v1;
 
-    v1 = func_020038a8((s32 *) a0, (struct Unk02140fe8 *) 0x1c);
+    v1 = func_020038a8((s32 *) a0, 0x1c);
     v1->mUnk_00 = 0xff;
     v1->mUnk_01 = 0;
     v1->mUnk_02 = 0;
@@ -401,7 +401,7 @@ void func_020ca4a8(struct Unk020a7924 *a0, void (*a1)()) {
 struct Unk0207d1a0 *func_020ca484(struct Unk0207d42cB **a0) {
     NNSFndList *v1;
 
-    v1 = func_020038a8((s32 *) a0, (struct Unk02140fe8 *) 0xc);
+    v1 = func_020038a8((s32 *) a0, 0xc);
     NNS_FndInitList(v1, 0x10);
     return (struct Unk0207d1a0 *) v1;
 }
@@ -421,7 +421,7 @@ struct Unk020ca3a8 *func_020ca3a8(void *a0, NNSG3dResFileHeader *a1) {
         }
     }
     if (v2 == 0) {
-        v2 = func_020038a8(a0, (struct Unk02140fe8 *) 0x18);
+        v2 = func_020038a8(a0, 0x18);
         v2->mUnk_00 = data_02142c00;
         v2->mUnk_04 = 0;
         v2->mUnk_06 = 0;

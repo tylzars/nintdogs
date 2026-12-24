@@ -132,7 +132,7 @@ struct Unk020c7c48W {
     /* 7a */ u16 mUnk_7a;
     /* 7c */ u16 mUnk_7c;
     /* 7e */ u8 pad_7e[0x2];
-    /* 80 */ struct Unk02140fe8 *mUnk_80;
+    /* 80 */ u32 mUnk_80;
     /* 84 */ s32 mUnk_84;
     /* 88 */ void *mUnk_88;
     /* 8c */ void *mUnk_8c;

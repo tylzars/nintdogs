@@ -81,7 +81,7 @@ struct Unk02159e84 *func_020dae68(struct Unk0207d42cB **a0, s32 *a1) {
     u16 b0;
     u16 b2;
 
-    v1 = func_020038a8((s32 *) a0, (struct Unk02140fe8 *) 0x1ac);
+    v1 = func_020038a8((s32 *) a0, 0x1ac);
     v1->mUnk_00 = a1;
     v1->mUnk_04 = 0;
     v1->mUnk_06 = 0;

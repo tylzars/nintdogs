@@ -162,7 +162,7 @@ struct Unk021555f8B *func_020a6854(s32 *a0) {
     s32 v2;
     s32 *v3;
 
-    data_021555f8 = func_020038a8(a0, (struct Unk02140fe8 *) 0x38);
+    data_021555f8 = func_020038a8(a0, 0x38);
     v1 = 0;
     data_021555f8->mUnk_00[0] = OS_GetTick();
     v2 = 0;

@@ -353,8 +353,7 @@ void func_02041ffc(struct Unk0207d42cB **a0, struct Unk020ca4f4 *a1) {
     v3 = 0;
     v4 = 0;
     do {
-        v5 = func_020caa6c(a0, (struct Unk02140fe8 *) 0x8c,
-                           (void *) (*(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_0214da84) + 0x7408)));
+        v5 = func_020caa6c(a0, 0x8c, (void *) (*(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_0214da84) + 0x7408)));
         *(u16 *) ((u8 *) v5 + 0x20) |= 8;
         *(u16 *) ((u8 *) v5 + 0x84) = v3;
         *(u16 *) ((u8 *) v5 + 0x86) = v3;
@@ -458,7 +457,7 @@ void *func_02041bfc(struct Unk0207d42cB **a0) {
 
     v1 = *(s32 *) ((u8 *) &data_0214da84);
     v2 = a0;
-    v3 = (s32) func_020caa6c(a0, (struct Unk02140fe8 *) 0x11c, (void *) (*(s32 *) ((u8 *) v1 + 0x741c)));
+    v3 = (s32) func_020caa6c(a0, 0x11c, (void *) (*(s32 *) ((u8 *) v1 + 0x741c)));
     v4 = v3 + 0x8c;
     v5 = 0;
     *(u16 *) ((u8 *) v3 + 0x88) = -1;

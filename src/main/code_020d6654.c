@@ -43,11 +43,11 @@ s32 func_020d6654(void) {
     v1 = data_02159e74->mUnk_0c;
     v1->mUnk_02 = 0;
     v2 = 0xc0;
-    func_0206cbf8((u32) v2, (void *) v1->mUnk_04, (u32) ((struct Unk02140fe8 *) (v1->mUnk_00 << 3)));
+    func_0206cbf8((u32) v2, (void *) v1->mUnk_04, v1->mUnk_00 << 3);
     v3 = data_02159e74->mUnk_10;
     v3->mUnk_02 = 0;
     v4 = 0xc0;
-    func_0206cbf8((u32) v4, (void *) v3->mUnk_04, (u32) ((struct Unk02140fe8 *) (v3->mUnk_00 << 3)));
+    func_0206cbf8((u32) v4, (void *) v3->mUnk_04, v3->mUnk_00 << 3);
     if ((*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00) {
         func_020edc68();
     }

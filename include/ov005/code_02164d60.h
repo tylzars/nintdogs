@@ -47,6 +47,8 @@ struct Unkov005_021650cc {
     /* 0c */ struct Unk02081174 *mUnk_0c;
     /* 10 */ struct Unk02081174 *mUnk_10;
     /* 14 */ struct Unk02081174 *mUnk_14;
+    /* 18 */ s16 mUnk_18;
+    /* 1a */ u8 pad_1a[0x2];
 };
 
 struct Unkov005_02165308Z {

@@ -81,7 +81,7 @@ struct Unkov009_0215a47cU *func_ov009_0215ab00(s32 *a0) {
     void *v3;
     s32 *v4;
 
-    v1 = func_020038a8(a0, (struct Unk02140fe8 *) 0x100);
+    v1 = func_020038a8(a0, 0x100);
     v1->mUnk_00[0] = 0;
     v1->mUnk_04 = 0;
     v1->mUnk_08 = 0x800;

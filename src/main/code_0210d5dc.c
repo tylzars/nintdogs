@@ -65,7 +65,7 @@ void func_0210dd34(struct Unk020a7924 *a0, s32 *a1) {
     a0->mUnk_1f8 = (s32(*)()) func_0210c938;
     a0->mUnk_1f0 = (s32(*)()) func_0210dd28;
     a0->mUnk_200 = (s32(*)()) func_0210c8ec;
-    a0->mUnk_214 = func_020038a8(a1, (struct Unk02140fe8 *) 0x1c);
+    a0->mUnk_214 = func_020038a8(a1, 0x1c);
     v1 = a0->mUnk_214;
     if (!v1) {
         return;

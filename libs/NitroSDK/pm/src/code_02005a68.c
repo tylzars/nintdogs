@@ -319,9 +319,9 @@ s32 func_0200615c(void) {
 }
 
 void func_02006074(s32 *a0, u8 *a1, u8 *a2) {
-    struct Unk02140fe8 *v1;
+    u32 v1;
     NNSG2dBinaryFileHeader *v2;
-    struct Unk02140fe8 *v3;
+    u32 v3;
     NNSG2dBinaryFileHeader *v4;
     struct Unk02006074Z b0;
 
@@ -330,13 +330,13 @@ void func_02006074(s32 *a0, u8 *a1, u8 *a2) {
     }
     InitFile((FSFile *) (&b0));
     FS_OpenFile((FSFile *) (&b0), a1);
-    v1 = (struct Unk02140fe8 *) (b0.mUnk_24 - b0.mUnk_20);
+    v1 = (b0.mUnk_24 - b0.mUnk_20);
     v2 = func_020038a8(a0, v1);
     func_02087e70((FSFile *) &b0, (void *) v2, (s32) v1);
     FS_CloseFile((FSFile *) (&b0));
     data_0214cf5c = func_02006b9c(v2);
     FS_OpenFile((FSFile *) (&b0), a2);
-    v3 = (struct Unk02140fe8 *) (b0.mUnk_24 - b0.mUnk_20);
+    v3 = (b0.mUnk_24 - b0.mUnk_20);
     v4 = func_020038a8(a0, v3);
     func_02087e70((FSFile *) &b0, (void *) v4, (s32) v3);
     FS_CloseFile((FSFile *) (&b0));

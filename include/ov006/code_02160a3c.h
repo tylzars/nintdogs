@@ -98,7 +98,7 @@ extern u8 data_ov006_02163f08[];
 
 void func_ov006_02160a3c(struct Unkov006_02160a3c *a0);
 void func_ov006_02160b20(struct Unkov006_02160a3c *a0);
-s32 func_ov006_02160f94(void *a0, s32 a1);
+void func_ov006_02160f94(void *a0, s32 a1);
 void func_ov006_021610a8(struct Unkov006_02160774_109 *a0, s32 *a1, struct Unkov006_021610a8X *a2);
 s32 func_ov006_021612f0(s32 a0);
 struct Unkov006_02161328 *func_ov006_02161328(s32 a0);

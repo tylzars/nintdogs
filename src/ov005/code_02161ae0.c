@@ -20,9 +20,35 @@
 #include "itcm/code_01ffd8f8.h"
 #include "main/code_020d6808.h"
 #include "ov005/code_0215c670.h"
+#include "ov005/code_0215ee78.h"
 #include "ov005/code_0215ef18.h"
 #include "ov005/code_0215f638.h"
 #include "ov005/code_02160ecc.h"
+
+// non-matching: size, frame: the ldr through data_ov005_02165fa4: ip vs lr; v1: r3 vs ip; the add at +0x38: r4, r3, lsl
+// #2 vs r4, #96; sub sp #4 vs no sub sp; 4 bytes larger
+void func_ov005_021626fc(s32 a0) {
+    s16 v1;
+
+    if (a0 == 0) {
+        return;
+    }
+    for (v1 = 0; v1 < 6; v1++) {
+        if (a0 & (1 << v1)) {
+            data_ov005_02165fa4->mUnk_60[v1] -= 0x52;
+            if (data_ov005_02165fa4->mUnk_60[v1] >= 0) {
+                data_ov005_02165fa4->mUnk_48[v1] += 2;
+            } else {
+                data_ov005_02165fa4->mUnk_60[v1] = 0;
+                data_ov005_02165fa4->mUnk_48[v1] += 2;
+            }
+            if (data_ov005_02165fa4->mUnk_48[v1] > (&data_ov005_02165fa4->mUnk_48[6])[v1]) {
+                data_ov005_02165fa4->mUnk_48[v1] = (&data_ov005_02165fa4->mUnk_48[6])[v1];
+            }
+        }
+    }
+    func_ov005_0215ee78(a0);
+}
 
 s32 func_ov005_021626c4(void) {
     s32 v1;

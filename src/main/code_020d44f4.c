@@ -135,7 +135,7 @@ void func_020d467c(void *a0) {
     u8 b74[64];
     u8 b138[66];
 
-    v1 = func_020038a8(a0, (struct Unk02140fe8 *) 0xb0);
+    v1 = func_020038a8(a0, 0xb0);
     func_020c78f4(a0, data_02143cd4, data_02143cd8);
     func_0205ece8(b10, 0x40, data_02143da0, data_02143cd4, data_02143d84);
     v2 = func_0207e0d0(b10);

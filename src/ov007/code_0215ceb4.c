@@ -89,7 +89,7 @@ void func_ov007_0215d790(void) {
     func_020066f0(0, (s32(*)()) func_02006890);
     func_ov007_0215d5f8(v1);
     v2 = func_ov007_0215d954(v1);
-    v3 = func_020038a8(v1, (struct Unk02140fe8 *) 8);
+    v3 = func_020038a8(v1, 8);
     v3->mUnk_00 = 0;
     data_ov007_0215e8cc = v3;
     func_020042d8(v2);
@@ -172,8 +172,8 @@ void func_ov007_0215d5f8(struct Unk0207d42cB **a0) {
     struct Unkov007_0215e8c8B *v3;
     s16 v4;
 
-    data_ov007_0215e8d0 = (s32) func_020038a8((s32 *) a0, (struct Unk02140fe8 *) 0x74f8);
-    v1 = func_020038a8((s32 *) a0, (struct Unk02140fe8 *) 0x74f8);
+    data_ov007_0215e8d0 = (s32) func_020038a8((s32 *) a0, 0x74f8);
+    v1 = func_020038a8((s32 *) a0, 0x74f8);
     data_ov007_0215e8c8 = v1;
     func_ov007_0215cf8c(a0, v1, 0x74f8);
     data_ov007_0215e8b8 = 0;
@@ -379,7 +379,7 @@ void func_ov007_0215cf8c(void *a0, struct Unkov007_0215e8c8B *a1, s32 a2) {
     struct Unkov007_0215cf8cZ *v10;
 
     func_ov007_0215bf84(a0, &data_ov007_0215e380);
-    v1 = func_020038a8(a0, (struct Unk02140fe8 *) 0x134);
+    v1 = func_020038a8(a0, 0x134);
     data_ov007_0215e7fc = (struct Unkov007_0215e7fcB *) v1;
     v1->mUnk_120 = a1;
     v2 = 0;
@@ -391,7 +391,7 @@ void func_ov007_0215cf8c(void *a0, struct Unkov007_0215e8c8B *a1, s32 a2) {
     do {
         *(s32 *) &(&data_ov007_0215e7fc->mUnk_40)[v2] = v3;
         v4 = 0;
-        data_ov007_0215e7fc->mUnk_80[v2] = func_020038a8(a0, (struct Unk02140fe8 *) 0x28);
+        data_ov007_0215e7fc->mUnk_80[v2] = func_020038a8(a0, 0x28);
         v5 = data_ov007_0215e7fc->mUnk_114;
         v6 = v5 + 0x1f1;
         v7 = (v6 / 0x1f2 + 0x1f) & ~3;
@@ -408,7 +408,7 @@ void func_ov007_0215cf8c(void *a0, struct Unkov007_0215e8c8B *a1, s32 a2) {
         }
         v10 = (struct Unkov007_0215cf8cZ *) (&data_ov007_0215e7fc->mUnk_00[v2]);
         v2++;
-        ((struct Unkov007_0215e7fcB *) v10)->mUnk_c0[0] = func_020038a8(a0, (struct Unk02140fe8 *) v4);
+        ((struct Unkov007_0215e7fcB *) v10)->mUnk_c0[0] = func_020038a8(a0, v4);
     } while (v2 < 2);
     data_ov007_0215e7fc->mUnk_3c = func_02003850(a0, 0x200, 0x20);
     func_020066f0(0xb, (s32(*)()) func_ov007_0215d0ec);

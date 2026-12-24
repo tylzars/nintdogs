@@ -37,7 +37,7 @@ s32 func_0211dae4(void *a0, s32 a1) {
     struct Unk0215a080 *v18;
     s32 v19;
     u8 *v20;
-    struct Unk02140fe8 *v21;
+    u32 v21;
     s32 v22;
     s32 v23;
     struct Unk021249c8 *v24;
@@ -63,7 +63,7 @@ s32 func_0211dae4(void *a0, s32 a1) {
     void *b232[3][8];
 
     v1 = a1;
-    data_0215a080 = (struct Unk0215a080 *) func_020038a8(a0, (struct Unk02140fe8 *) 0x258);
+    data_0215a080 = (struct Unk0215a080 *) func_020038a8(a0, 0x258);
     data_0215a080->mUnk_254 = OS_GetTick();
     v2 = func_020ca3a8(a0, func_020c7020(a0, data_0214b5fc));
     v3 = data_021318c4[v1].mUnk_00[0];
@@ -117,7 +117,7 @@ s32 func_0211dae4(void *a0, s32 a1) {
     } while (v5 >= 0);
     v15 = func_020ca3a8(a0, func_020c7020(a0, data_0214b65c));
     func_020c9f18((s32) &data_0215a080->mUnk_230);
-    data_0215a080->mUnk_48 = (struct Unk0211cac0 *) func_020caa6c(a0, (struct Unk02140fe8 *) 0x88, v15);
+    data_0215a080->mUnk_48 = (struct Unk0211cac0 *) func_020caa6c(a0, 0x88, v15);
     ((struct Unk021249c8 *) data_0215a080->mUnk_48)->mUnk_34 = -0x199;
     v16 = data_0215a080;
     func_020ca4f4((struct Unk020ca4f4 *) &v16->mUnk_230, (struct Unk021249c8 *) v16->mUnk_48);
@@ -126,12 +126,12 @@ s32 func_0211dae4(void *a0, s32 a1) {
     func_020c93d4(v17, func_020c6f9c(a0, data_0214b674));
     v17->mUnk_08 = 0;
     v17->mUnk_00 = 0;
-    data_0215a080->mUnk_4c = (struct Unk021249c8 *) func_020caa6c(a0, (struct Unk02140fe8 *) 0x88, v4);
+    data_0215a080->mUnk_4c = (struct Unk021249c8 *) func_020caa6c(a0, 0x88, v4);
     v18 = data_0215a080;
     func_020ca4f4((struct Unk020ca4f4 *) &v18->mUnk_230, v18->mUnk_4c);
     v19 = 0;
     v20 = data_0213187c.mUnk_00;
-    v21 = (struct Unk02140fe8 *) 0x88;
+    v21 = 0x88;
     v22 = -0x199;
     v23 = 0;
     v24 = 0;

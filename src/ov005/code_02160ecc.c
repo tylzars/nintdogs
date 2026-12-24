@@ -160,7 +160,7 @@ void func_ov005_021616d0(s32 *a0) {
     s32 v4;
 
     v1 = 0;
-    data_ov005_02165fa0 = func_020038a8(a0, (struct Unk02140fe8 *) 0x84);
+    data_ov005_02165fa0 = func_020038a8(a0, 0x84);
     v2 = 0;
     do {
         v3 = (s32) data_ov005_02165fa0 + (v1 << 2);

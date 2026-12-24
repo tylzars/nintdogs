@@ -23,7 +23,7 @@ struct Unkov021_0215a4b4V *func_ov021_0215a624(void *a0) {
     struct Unkov021_0215a624Z *v3;
     s32 v4;
 
-    v1 = func_020038a8(a0, (struct Unk02140fe8 *) 0x4c);
+    v1 = func_020038a8(a0, 0x4c);
     v1->mUnk_00[0].mUnk_00 = 1;
     v1->mUnk_00[0].mUnk_04 = 0;
     v1->mUnk_08 = func_02006cb4(a0, 0x80);

@@ -113,7 +113,7 @@ void *func_020e6438(s32 *a0, s32 a1, void *a2) {
     s16 v8;
     s32 v9;
 
-    v1 = (func_020038a8(a0, (struct Unk02140fe8 *) 0x74));
+    v1 = (func_020038a8(a0, 0x74));
     func_020dc008((struct Unk020dc008 *) v1);
     v1->mUnk_00 = 6;
     v1->mUnk_10 = (s32) func_020e67e4;

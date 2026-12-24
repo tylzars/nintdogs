@@ -392,7 +392,7 @@ void func_020c2a5c(struct Unk020a7924 *a0, struct Unk0207d42cB **a1, s32 a2) {
     a0->mUnk_1f4 = (s32(*)()) func_020c27d0;
     a0->mUnk_1f8 = (s32(*)()) func_020c26bc;
     a0->mUnk_1f0 = (s32(*)()) func_020c2a38;
-    a0->mUnk_214 = func_020038a8((s32 *) a1, (struct Unk02140fe8 *) 4);
+    a0->mUnk_214 = func_020038a8((s32 *) a1, 4);
     v1 = (s32 *) a0->mUnk_214;
     if (v1) {
         *v1 = 0;

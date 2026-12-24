@@ -112,7 +112,7 @@ void func_ov000_0215a328(s32 a0) {
     func_0211abf8();
     func_020cbea0(v1, 3);
     func_020cbea0(v1, 8);
-    v8 = func_020038a8(v1, (struct Unk02140fe8 *) 8);
+    v8 = func_020038a8(v1, 8);
     v8->mUnk_00 = func_02006cb4(v1, 0x80);
     v8->mUnk_04 = func_02006cb4(v1, 0x80);
     data_ov000_0215a624 = v8;

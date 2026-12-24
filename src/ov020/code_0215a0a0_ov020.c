@@ -92,8 +92,8 @@ struct Unk02159e2c *func_ov020_0215a2bc(struct Unk0207d42cB **a0) {
     *(s32 *) (b0 + 4) = (s32) func_ov020_0215a468;
     v3 = func_020c90bc(a0, (struct Unk020c90bc *) ((s32) b0));
     v4 = func_020ca5d4((s32) v3, 0);
-    func_020ca4f4(v4, func_020caa6c(a0, (struct Unk02140fe8 *) 0x88, v2));
-    v5 = func_020caa6c(a0, (struct Unk02140fe8 *) 0x8c, v1);
+    func_020ca4f4(v4, func_020caa6c(a0, 0x88, v2));
+    v5 = func_020caa6c(a0, 0x8c, v1);
     *(s32 *) (v5 + 0x88) = 0;
     data_ov020_0215a600->mUnk_04 = (s32) v5;
     func_020ca4f4(v4, v5);
@@ -134,7 +134,7 @@ void func_ov020_0215a170(void) {
     b20.mUnk_10 = 0x40;
     v2 = (s32) func_0200562c(v1, &b20);
     func_020055fc((struct Unk020055fc *) (v2 + 0x2c), 1, 0, 0, 1, 5, 1, 0);
-    v3 = func_020038a8(v1, (struct Unk02140fe8 *) 0x14);
+    v3 = func_020038a8(v1, 0x14);
     v3->mUnk_00 = 0;
     v3->mUnk_04 = 0;
     v3->mUnk_08 = 0;

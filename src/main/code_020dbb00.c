@@ -458,7 +458,7 @@ void func_020dbb00(void *a0) {
     s32 v8;
     u8 b16[44];
 
-    v1 = func_020038a8(a0, (struct Unk02140fe8 *) 0x14);
+    v1 = func_020038a8(a0, 0x14);
     v1->mUnk_00 = 0;
     v1->mUnk_04 = 0;
     v1->mUnk_06 = 0;

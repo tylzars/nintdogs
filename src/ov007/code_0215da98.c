@@ -53,7 +53,7 @@ void func_ov007_0215de54(s32 *a0) {
     struct Unkov007_0215de54Y b144;
 
     func_020c78f4(a0, data_ov007_0215e698, data_ov007_0215e6f0);
-    v1 = func_020038a8(a0, (struct Unk02140fe8 *) 0x68);
+    v1 = func_020038a8(a0, 0x68);
     data_ov007_0215e8d4 = v1;
     v1->mUnk_0c = a0;
     func_0205ece8(b48, 0x40, data_ov007_0215e700, data_ov007_0215e698);

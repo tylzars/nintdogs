@@ -10,7 +10,7 @@ void func_020bf57c(s32 *a0, struct Unk020bf57c *a1) {
     u32 v4;
     u32 v5;
 
-    v1 = func_020038a8(a0, (struct Unk02140fe8 *) 0x74);
+    v1 = func_020038a8(a0, 0x74);
     data_02155660 = v1;
     v1->mUnk_20 = 0;
     data_02155660->mUnk_00 = a1;

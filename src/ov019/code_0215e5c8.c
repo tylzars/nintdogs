@@ -46,7 +46,7 @@ void func_ov019_0215eb0c(struct Unkov019_0215ad78 *a0, s32 *a1) {
     struct Unkov019_0215b1dc *v15;
     s32 v16;
 
-    a0->mUnk_ac = func_020038a8(a1, (struct Unk02140fe8 *) 0x18);
+    a0->mUnk_ac = func_020038a8(a1, 0x18);
     v1 = (Vec3 *) a0->mUnk_ac;
     if (v1 != 0) {
         v1->x = 0;

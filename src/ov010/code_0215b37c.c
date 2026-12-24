@@ -38,7 +38,7 @@ struct Unkov010_0215b7a4Y *func_ov010_0215b7a4(s32 *a0) {
     s32 v13;
     s32 *v14;
 
-    v1 = func_020038a8(a0, (struct Unk02140fe8 *) 0xb164);
+    v1 = func_020038a8(a0, 0xb164);
     MI_DmaFill32(3, v1->mUnk_18, 0x11111111, 0x6000);
     func_0206c6d8(3, v1->mUnk_6018, 0xffff, 0x20);
     v1->mUnk_601a = 0xffff;

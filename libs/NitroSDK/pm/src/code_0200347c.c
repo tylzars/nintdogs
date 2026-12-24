@@ -343,7 +343,7 @@ void func_02003908(void *a0, s32 *a1, s32 a2) {
     }
 }
 
-void *func_020038a8(s32 *a0, struct Unk02140fe8 *a1) {
+void *func_020038a8(s32 *a0, u32 a1) {
     s32 v1;
     void *v2;
 
@@ -351,10 +351,10 @@ void *func_020038a8(s32 *a0, struct Unk02140fe8 *a1) {
     v2 = 0;
     switch (v1) {
         case 0x45585048:
-            v2 = NNS_FndAllocFromExpHeapEx((NNSFndHeapHandle) a0, (u32) a1, 4);
+            v2 = NNS_FndAllocFromExpHeapEx((NNSFndHeapHandle) a0, a1, 4);
             break;
         case 0x46524d48:
-            v2 = NNS_FndAllocFromFrmHeapEx((NNSFndHeapHandle) a0, (u32) a1, 4);
+            v2 = NNS_FndAllocFromFrmHeapEx((NNSFndHeapHandle) a0, a1, 4);
             break;
     }
     return v2;

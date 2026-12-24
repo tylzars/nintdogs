@@ -381,7 +381,7 @@ void func_020af390(struct Unk020aaa80 *a0, s32 *a1) {
     a0->mUnk_200 = (s32(*)()) func_020ae350;
     a0->mUnk_124 = 0x19a;
     a0->mUnk_a6 = 2;
-    a0->mUnk_214 = func_020038a8(a1, (struct Unk02140fe8 *) 0x124);
+    a0->mUnk_214 = func_020038a8(a1, 0x124);
     v1 = (struct Unk020af390Y *) a0->mUnk_214;
     v2 = 0;
     v3 = 0;

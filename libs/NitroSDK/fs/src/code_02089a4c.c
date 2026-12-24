@@ -414,8 +414,8 @@ void func_02089a4c(struct Unk0207d42cB **a0) {
     s16 v3;
     struct Unk0215422c *v4;
 
-    v1 = func_020038a8((s32 *) a0, (struct Unk02140fe8 *) 0xa0000);
-    v2 = func_020038a8((s32 *) a0, (struct Unk02140fe8 *) 0x1b800);
+    v1 = func_020038a8((s32 *) a0, 0xa0000);
+    v2 = func_020038a8((s32 *) a0, 0x1b800);
     NNS_SndInit();
     *(s32 *) ((u8 *) &data_0215422c) = (s32) NNS_SndHeapCreate(v1, 0xa0000);
     *(s32 *) ((u8 *) &data_0215422c + 4) = (s32) NNS_SndHeapCreate(v2, 0x1b800);

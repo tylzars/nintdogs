@@ -109,7 +109,7 @@ void func_020e2820(struct Unk020e2820 *a0) {
 struct Unk020e27d8 *func_020e27d8(struct Unk0207d42cB **a0) {
     struct Unk020e27d8 *v1;
 
-    v1 = func_020038a8((s32 *) a0, (struct Unk02140fe8 *) 0x20);
+    v1 = func_020038a8((s32 *) a0, 0x20);
     func_020dc008((struct Unk020dc008 *) v1);
     v1->mUnk_00 = 3;
     v1->mUnk_10 = (s32(*)()) func_020e2820;
@@ -432,7 +432,7 @@ void *func_020e2080(struct Unk020e2080 *a0) {
 struct Unk020dc008 *func_020e2030(struct Unk0207d42cB **a0, void *a1) {
     struct Unk020dc008 *v1;
 
-    v1 = func_020038a8((s32 *) a0, (struct Unk02140fe8 *) 0x20);
+    v1 = func_020038a8((s32 *) a0, 0x20);
     func_020dc008(v1);
     v1->mUnk_00 = 7;
     v1->mUnk_14 = (s32(*)()) func_020e221c;

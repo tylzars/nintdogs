@@ -413,7 +413,7 @@ void func_02117310(struct Unk02117310 *a0, struct Unk0207d42cB **a1, s32 a2) {
     *(s32(**)())((u8 *) a0 + 0x20c) = (s32(*)()) func_02115e04;
     *(s32(**)())((u8 *) a0 + 0x208) = (s32(*)()) func_02115c1c;
     *(s32(**)())((u8 *) a0 + 0x204) = (s32(*)()) func_02115c08;
-    a0->mUnk_214 = (struct Unk02117310B *) func_020038a8((s32 *) a1, (struct Unk02140fe8 *) 0x158);
+    a0->mUnk_214 = (struct Unk02117310B *) func_020038a8((s32 *) a1, 0x158);
     v1 = a0->mUnk_214;
     func_0205ece8(b4, 0x40, data_0214a25c, a0->mUnk_1ec);
     v1->mUnk_60 = (struct Unk02117310D *) func_0207e0d0(b4);

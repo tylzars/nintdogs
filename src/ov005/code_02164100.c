@@ -141,7 +141,7 @@ void func_ov005_02164a3c(struct Unk020a7924 *a0, struct Unk0207d42cB **a1) {
     a0->mUnk_1f4 = (s32(*)()) func_ov005_0216483c;
     a0->mUnk_1f8 = (s32(*)()) func_ov005_021640a8;
     a0->mUnk_1f0 = (s32(*)()) func_ov005_021649e0;
-    a0->mUnk_214 = func_020038a8((s32 *) a1, (struct Unk02140fe8 *) 0x24);
+    a0->mUnk_214 = func_020038a8((s32 *) a1, 0x24);
     v1 = (struct Unkov005_02164a3cC *) a0->mUnk_214;
     v1->mUnk_00 = -1;
     v1->mUnk_20 = 0;

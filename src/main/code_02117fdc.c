@@ -24,7 +24,7 @@ void func_0211800c(struct Unk020a7924 *a0, s32 *a1) {
     a0->mUnk_1f8 = (s32(*)()) func_021178b0;
     a0->mUnk_1f0 = (s32(*)()) func_02117f10;
     a0->mUnk_204 = (s32(*)()) func_0211789c;
-    a0->mUnk_214 = (void *) func_020038a8(a1, (struct Unk02140fe8 *) 0x1c);
+    a0->mUnk_214 = (void *) func_020038a8(a1, 0x1c);
     v1 = (struct Unk02117e08 *) a0->mUnk_214;
     if (v1 != 0) {
         func_0205ece8((void *) ((s32) b0), 0x40, data_0214a318, a0->mUnk_1ec);

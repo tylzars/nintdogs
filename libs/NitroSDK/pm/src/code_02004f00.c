@@ -224,10 +224,10 @@ struct Unk0200562c *func_0200562c(struct Unk0207d42cB **a0, void *a1) {
     struct Unk0200562c *v1;
     struct Unk0200562c *v2;
 
-    v1 = func_020038a8((s32 *) a0, (struct Unk02140fe8 *) 0xe0);
+    v1 = func_020038a8((s32 *) a0, 0xe0);
     func_02005690((s32) v1, a1);
     if (v1->mUnk_0a == 1) {
-        v2 = func_020038a8((s32 *) a0, (struct Unk02140fe8 *) 8);
+        v2 = func_020038a8((s32 *) a0, 8);
         v2->mUnk_00 = 0x5000;
         v2->mUnk_02 = 1;
         v2->mUnk_03 = 1;

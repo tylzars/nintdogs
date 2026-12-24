@@ -97,7 +97,7 @@ struct Unk02159e74B *func_020d7f64(void *a0, void *a1) {
     struct Unk020d7f64G b6;
     s32 b8;
 
-    v1 = (func_020038a8(a0, (struct Unk02140fe8 *) 0x3c));
+    v1 = (func_020038a8(a0, 0x3c));
     v1->mUnk_00 = *(s16 *) &data_02159e7c->mUnk_08;
     v2 = *(s16 *) data_021442f0;
     if (v2 != -1) {
@@ -112,8 +112,8 @@ struct Unk02159e74B *func_020d7f64(void *a0, void *a1) {
         v1->mUnk_18 = 0;
         v1->mUnk_1c = 0;
     } else {
-        v1->mUnk_18 = (s32) func_020038a8(a0, (struct Unk02140fe8 *) 0x74f8);
-        v1->mUnk_1c = (s32) func_020038a8(a0, (struct Unk02140fe8 *) 0x74f8);
+        v1->mUnk_18 = (s32) func_020038a8(a0, 0x74f8);
+        v1->mUnk_1c = (s32) func_020038a8(a0, 0x74f8);
         func_020e565c((struct Unk020e565c *) (v1->mUnk_18), data_02159e7c->mUnk_0e, a1 + 8);
         func_020e58c4((struct Unk020e58c4 *) (v1->mUnk_1c));
     }
@@ -171,7 +171,7 @@ struct Unk02159e74B *func_020d7f64(void *a0, void *a1) {
             v18 = v1->mUnk_20;
             if (v18 > 0) {
                 do {
-                    *(s32 *) ((u8 *) v1 + (v4 << 2) + 0x24) = (s32) func_020038a8(a0, (struct Unk02140fe8 *) 0x85c);
+                    *(s32 *) ((u8 *) v1 + (v4 << 2) + 0x24) = (s32) func_020038a8(a0, 0x85c);
                     v18 = v1->mUnk_20;
                     v4++;
                 } while (v4 < v18);
@@ -218,7 +218,7 @@ struct Unk02159e74B *func_020d7f64(void *a0, void *a1) {
             break;
         case 0xe:
             v1->mUnk_20 = 1;
-            v1->mUnk_24 = (s32) func_020038a8(a0, (struct Unk02140fe8 *) 0x85c);
+            v1->mUnk_24 = (s32) func_020038a8(a0, 0x85c);
             func_020d054c((u16 *) (v1->mUnk_24));
             v29 = 0;
             if (v1->mUnk_20 > 0) {
@@ -237,7 +237,7 @@ struct Unk02159e74B *func_020d7f64(void *a0, void *a1) {
     }
     v1->mUnk_30 = 0;
     if (data_02159e7c->mUnk_00 == 0xe) {
-        v1->mUnk_30 = (s32) func_020038a8(a0, (struct Unk02140fe8 *) 0xb54);
+        v1->mUnk_30 = (s32) func_020038a8(a0, 0xb54);
         v34 = v1->mUnk_30;
         func_020d054c((u16 *) v34);
         b0.mUnk_00 = 0;

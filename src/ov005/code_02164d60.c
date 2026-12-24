@@ -1,5 +1,6 @@
 #include "ov005/code_02164d60.h"
 #include "code_02002e40.h"
+#include "code_0200347c.h"
 #include "code_020073e4.h"
 #include "code_020080c8.h"
 #include "code_02009688.h"
@@ -121,6 +122,25 @@ void func_ov005_02165578(struct Unk02081174 *a0) {
     }
     a0->mUnk_14.mUnk_08 &= ~2;
     a0->mUnk_5c = 1;
+}
+
+void func_ov005_021654d0(struct Unk020a7924 *a0, s32 *a1, s32 a2) {
+    s16 v2;
+    struct Unkov005_021650cc *v1;
+
+    func_020a7924(a0, (s16) a2);
+    a0->mUnk_1f4 = (s32(*)()) func_ov005_02165080;
+    a0->mUnk_1f8 = (s32(*)()) func_ov005_02164c20;
+    a0->mUnk_1fc = (s32(*)()) func_ov005_02164b18;
+    a0->mUnk_1f0 = (s32(*)()) func_ov005_02165430;
+    a0->mUnk_214 = func_020038a8(a1, 0x1c);
+    v1 = (struct Unkov005_021650cc *) a0->mUnk_214;
+    v1->mUnk_00 = -1;
+    v1->mUnk_18 = 0;
+    for (v2 = 0; v2 < 4; v2++) {
+        (&v1->mUnk_08)[v2] = 0;
+    }
+    data_ov005_02165fac = (struct Unk021249c8 *) a0;
 }
 
 void func_ov005_021654c0(struct Unk020a7924 *a0, s32 *a1) {

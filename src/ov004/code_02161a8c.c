@@ -55,7 +55,7 @@ void func_ov004_02161a8c(s32 *a0) {
     long m;
 
     v1 = func_01ffdb08(data_02159ea8->mUnk_02);
-    data_ov004_0216e3c0 = func_020038a8(a0, (struct Unk02140fe8 *) 0x36d0);
+    data_ov004_0216e3c0 = func_020038a8(a0, 0x36d0);
     data_ov004_0216e3c0->mUnk_36bc = a0;
     GXS_SetGraphicsMode(0);
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & 0x43) | 0xc808;
