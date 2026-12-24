@@ -61,7 +61,10 @@ struct Unk020b777cB {
 };
 
 struct Unk020ba42cB {
-    /* 0 */ u8 pad_00[0x28];
+    /* 00 */ Vec3 mUnk_00;
+    /* 0c */ Vec3 mUnk_0c;
+    /* 18 */ Vec3 mUnk_18;
+    /* 24 */ s32 mUnk_24;
 };
 
 struct Unk02155638 {
@@ -272,7 +275,7 @@ struct Unk020b96d8 {
 };
 
 struct Unk020bad7cB {
-    /* 00 */ u8 pad_00[0x28];
+    /* 00 */ struct Unk020ba42cB mUnk_00;
     /* 28 */ s32 mUnk_28;
 };
 

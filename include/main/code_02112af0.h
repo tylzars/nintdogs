@@ -214,5 +214,5 @@ void func_02113570(struct Unk02113570 *a0, Vec3 *a1);
 void func_021135b4(struct Unk020a85bc *a0, struct Unk020b1428 *a1);
 void func_0211361c(struct Unk020ab798 *a0, struct Unk020ab798B *a1);
 void func_021136a0(struct Unk020a7924 *a0, struct Unk0207d42cB **a1);
-struct Unk020b89fc *func_02113740(struct Unk02113740 *a0);
+s32 func_02113740(struct Unk02113740 *a0);
 void func_0211374c(s32 a0);

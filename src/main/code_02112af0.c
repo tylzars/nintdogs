@@ -33,8 +33,8 @@ void func_0211374c(s32 a0) {
     func_0208ad24((void *) (a0 + 0x190), 0);
 }
 
-struct Unk020b89fc *func_02113740(struct Unk02113740 *a0) {
-    return (struct Unk020b89fc *) a0->mUnk_214->mUnk_08;
+s32 func_02113740(struct Unk02113740 *a0) {
+    return a0->mUnk_214->mUnk_08;
 }
 
 void func_021136a0(struct Unk020a7924 *a0, struct Unk0207d42cB **a1) {

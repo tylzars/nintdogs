@@ -13,10 +13,9 @@
 #include "fixed_divide_and_square_root.h"
 
 // non-matching: frame, regs, order: 140 words differ (first +0x34)
-void func_020b7f2c(struct Unk020b7f2c *a0, struct Unk020b7f2cB *a1, struct Unk020b7f2cC *a2, struct Unk020b7f2cD *a3,
-                   s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, struct Unk020b7f2cE *a9) {
-    struct Unk020b7f2c *v1;
-    struct Unk020b7f2cD *v2;
+void func_020b7f2c(Vec3 *a0, Vec3 *a1, Vec3 *a2, Vec3 *a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, Vec3 *a9) {
+    Vec3 *v1;
+    Vec3 *v2;
     s32 v3;
     s32 v4;
     s32 v5;
@@ -34,37 +33,37 @@ void func_020b7f2c(struct Unk020b7f2c *a0, struct Unk020b7f2cB *a1, struct Unk02
     v2 = a3;
     if (a5 != a4) {
         if (a6 != a7) {
-            a9->mUnk_00 = func_020b81d8(a0->mUnk_00, a1->mUnk_00, a2->mUnk_00, a3->mUnk_00, a4, a5, a6, a7, a8);
-            a9->mUnk_04 = func_020b81d8(v1->mUnk_04, a1->mUnk_04, a2->mUnk_04, v2->mUnk_04, a4, a5, a6, a7, a8);
-            a9->mUnk_08 = func_020b81d8(v1->mUnk_08, a1->mUnk_08, a2->mUnk_08, v2->mUnk_08, a4, a5, a6, a7, a8);
+            a9->x = func_020b81d8(a0->x, a1->x, a2->x, a3->x, a4, a5, a6, a7, a8);
+            a9->y = func_020b81d8(v1->y, a1->y, a2->y, v2->y, a4, a5, a6, a7, a8);
+            a9->z = func_020b81d8(v1->z, a1->z, a2->z, v2->z, a4, a5, a6, a7, a8);
             return;
         }
-        v3 = a2->mUnk_00;
-        a9->mUnk_00 = func_020b81d8(a0->mUnk_00, a1->mUnk_00, v3, v3, a4, a5, a6, a6, a8);
-        v4 = a2->mUnk_04;
-        a9->mUnk_04 = func_020b81d8(v1->mUnk_04, a1->mUnk_04, v4, v4, a4, a5, a6, a6, a8);
-        v5 = a2->mUnk_08;
-        a9->mUnk_08 = func_020b81d8(v1->mUnk_08, a1->mUnk_08, v5, v5, a4, a5, a6, a6, a8);
+        v3 = a2->x;
+        a9->x = func_020b81d8(a0->x, a1->x, v3, v3, a4, a5, a6, a6, a8);
+        v4 = a2->y;
+        a9->y = func_020b81d8(v1->y, a1->y, v4, v4, a4, a5, a6, a6, a8);
+        v5 = a2->z;
+        a9->z = func_020b81d8(v1->z, a1->z, v5, v5, a4, a5, a6, a6, a8);
         return;
     }
     if (a6 != a7) {
-        v6 = a1->mUnk_00;
-        a9->mUnk_00 = func_020b81d8(v6, v6, a2->mUnk_00, a3->mUnk_00, a5, a5, a6, a7, a8);
-        v7 = a1->mUnk_04;
-        a9->mUnk_04 = func_020b81d8(v7, v7, a2->mUnk_04, v2->mUnk_04, a5, a5, a6, a7, a8);
-        v8 = a1->mUnk_08;
-        a9->mUnk_08 = func_020b81d8(v8, v8, a2->mUnk_08, v2->mUnk_08, a5, a5, a6, a7, a8);
+        v6 = a1->x;
+        a9->x = func_020b81d8(v6, v6, a2->x, a3->x, a5, a5, a6, a7, a8);
+        v7 = a1->y;
+        a9->y = func_020b81d8(v7, v7, a2->y, v2->y, a5, a5, a6, a7, a8);
+        v8 = a1->z;
+        a9->z = func_020b81d8(v8, v8, a2->z, v2->z, a5, a5, a6, a7, a8);
         return;
     }
-    v9 = a2->mUnk_00;
-    v10 = a1->mUnk_00;
-    a9->mUnk_00 = func_020b81d8(v10, v10, v9, v9, a5, a5, a6, a6, a8);
-    v11 = a2->mUnk_04;
-    v12 = a1->mUnk_04;
-    a9->mUnk_04 = func_020b81d8(v12, v12, v11, v11, a5, a5, a6, a6, a8);
-    v13 = a2->mUnk_08;
-    v14 = a1->mUnk_08;
-    a9->mUnk_08 = func_020b81d8(v14, v14, v13, v13, a5, a5, a6, a6, a8);
+    v9 = a2->x;
+    v10 = a1->x;
+    a9->x = func_020b81d8(v10, v10, v9, v9, a5, a5, a6, a6, a8);
+    v11 = a2->y;
+    v12 = a1->y;
+    a9->y = func_020b81d8(v12, v12, v11, v11, a5, a5, a6, a6, a8);
+    v13 = a2->z;
+    v14 = a1->z;
+    a9->z = func_020b81d8(v14, v14, v13, v13, a5, a5, a6, a6, a8);
 }
 
 s32 func_020b7e28(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
@@ -91,7 +90,7 @@ s32 func_020b7e28(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
 }
 
 // non-matching: size, frame: 80 bytes larger (0x2b0 vs 0x260); 159 words differ (first +0x4)
-void func_020b7bc8(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
+void func_020b7bc8(Vec3 *a0, Vec3 *a1, Vec3 *a2, Vec3 *a3, s32 a4, Vec3 *a5) {
     s64 v1;
     s32 v2;
     s32 v3;

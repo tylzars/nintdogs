@@ -76,7 +76,7 @@ void func_020b95a8(struct Unk020b89fc *a0) {
     a0->mUnk_54 = a0->mUnk_00.mUnk_0c;
 }
 
-void func_020b95a0(struct Unk020b95a0 *a0, s32 a1) {
+void func_020b95a0(struct Unk020b89fc *a0, s32 a1) {
     a0->mUnk_2c = a1;
 }
 

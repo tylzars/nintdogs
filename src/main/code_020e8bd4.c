@@ -135,7 +135,7 @@ void func_020e95bc(struct Unk0203b934_108 *a0) {
             if (*(u16 *) ((u8 *) *(s32 *) ((u8 *) &data_02159e7c)) == 9) {
                 return;
             }
-            func_020b95a0((struct Unk020b95a0 *) (func_020a5fcc() + 0x88), 1);
+            func_020b95a0((struct Unk020b89fc *) (func_020a5fcc() + 0x88), 1);
             return;
         default:
             return;

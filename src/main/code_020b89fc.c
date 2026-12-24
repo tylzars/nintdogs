@@ -125,7 +125,7 @@ void func_020b89fc(struct Unk020b89fcY *a0, struct Unk020a561c *a1) {
     v3 = a0->mUnk_28;
     switch (v3) {
         case 1:
-            func_020bb12c(a0);
+            func_020bb12c((struct Unk020b89fc *) a0);
             break;
         case 2:
             func_020c4be4(a0);
