@@ -7,7 +7,43 @@
 #include "code_0207e670.h"
 #include "code_0208050c.h"
 #include "overlay_load_start_and_unload.h"
+#include "code_02000ee8.h"
+#include "code_02002754.h"
+#include "code_0200273c.h"
+#include "code_02002cb8.h"
+#include "code_02004f00.h"
+#include "code_02068654.h"
+#include "code_0206ae88.h"
+#include "code_0206da94.h"
+#include "code_02087f84.h"
+#include "code_0207d6f4.h"
+#include "code_0207ec80.h"
+#include "code_0207ed20.h"
+#include "code_0207ef2c.h"
+#include "code_0207f39c.h"
+#include "code_0207f4a0.h"
+#include "code_0207f83c.h"
+#include "code_020808b0.h"
+#include "rom_archive_init_and_callbacks.h"
+#include "system_startup_init_calls.h"
+#include "tick_counter_and_alarm_init.h"
 #include "registers.h"
+
+void func_020033f8(void) {
+    u16 v;
+
+    v = reg_GX_VCOUNT;
+    if (data_0214ce78.mUnk_14 != 0) {
+        data_0214ce78.mUnk_14(&data_0214ce78, v);
+    }
+    if (data_0214cd9c.mUnk_14 != 0) {
+        data_0214cd9c.mUnk_14(&data_0214cd9c, v);
+    }
+    if (data_0214d758.mUnk_10 != 0) {
+        data_0214d758.mUnk_10(&data_0214d758, v);
+    }
+    IRQ_CHECK_FLAGS |= 2;
+}
 
 void func_02003250(struct Unk02003250Z *a0) {
     s32 v1;
@@ -66,6 +102,38 @@ l40:;
     }
 }
 
+void func_0200313c(void) {
+    InitOs();
+    data_0214cd5c.mUnk_04 = OS_GetTick();
+    data_0214cd5c.mUnk_00 = gThreadSystem.mCurrent;
+    func_0207f4a0((struct Unk0207f4a0 *) data_0214cd5c.mUnk_00, 0x100);
+    func_020808b0((s32) func_02003250, 0);
+    func_020801ac();
+    OS_InitTick();
+    OS_InitAlarm();
+    func_02068740();
+    GXi_DmaId = 3;
+    GX_Init();
+    GX_DispOff();
+    reg_GXS_DB_DISPCNT &= ~0x10000;
+    OS_SetIrqFunction(1, (void (*)(u32)) func_0200347c);
+    OS_SetIrqFunction(2, (void (*)(u32)) func_020033f8);
+    OS_EnableIrqMask(1);
+    OS_EnableIrqMask(2);
+    reg_OS_IME;
+    reg_OS_IME = 1;
+    OS_EnableInterrupts();
+    GX_VBlankIntr(1);
+    GX_HBlankIntr(1);
+    InitPower();
+    PM_SetAmp(1);
+    PM_SetAmpGain(2);
+    RTC_Init();
+    FS_Init(-1);
+    SetDefaultFsDma(-1);
+    func_02006678();
+}
+
 void func_02003110(void) {
     s32 v1;
 
@@ -73,6 +141,30 @@ void func_02003110(void) {
         OS_GetArenaLo(v1);
         OS_GetArenaHi(v1);
     }
+}
+
+// non-matching: size: mov r2 vs ldr r2 of a pool word; 4 bytes smaller
+void func_0200303c(void) {
+    u32 n;
+
+    func_0200313c();
+    func_02005928();
+    data_0214cd5c.mUnk_0c = 0x02000000;
+    data_0214cd5c.mUnk_10 = OS_GetArenaLo(0);
+    func_02003110();
+    n = (u32) OS_GetArenaLo(0);
+    n = (u32) OS_GetArenaHi(0) - n;
+    data_0214cd5c.mUnk_14 = func_02003960(OS_GetArenaLo(0), n);
+    n = (u32) OS_GetArenaLo(4);
+    n = (u32) OS_GetArenaHi(4) - n;
+    if (n == 0) {
+        data_0214cd5c.mUnk_34 = 0;
+    } else {
+        data_0214cd5c.mUnk_34 = (s32 *) NNS_FndCreateExpHeapEx(OS_GetArenaLo(4), n, 1);
+    }
+    func_02002fc0(&data_0214cd74, 0);
+    data_0214cd5c.mUnk_18 = data_02134f20;
+    func_020063bc();
 }
 
 void func_02003008(void (*a0)()) {

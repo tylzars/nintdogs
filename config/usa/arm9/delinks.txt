@@ -31,6 +31,10 @@ libs/NitroSDK/ctrdg/src/cartridge_init_and_removal_handling.c:
     .text       start:0x02000eac end:0x02000ee8
 
 // provisional: file name and boundaries
+libs/NitroSDK/ctrdg/src/code_02000ee8.c:
+    .text       start:0x02000ee8 end:0x02001140
+
+// provisional: file name and boundaries
 libs/NitroSDK/tp/src/touch_panel_calibration_and_sampling.c:
     complete
     .text       start:0x02001140 end:0x020015c8
@@ -116,6 +120,10 @@ libs/NitroSDK/pm/src/power_management_commands.c:
 libs/NitroSDK/pm/src/code_0200231c.c:
     complete
     .text       start:0x0200231c end:0x0200245c
+
+// provisional: file name and boundaries
+libs/NitroSDK/pm/src/code_0200245c.c:
+    .text       start:0x0200245c end:0x02002694
 
 // provisional: file name and boundaries
 libs/NitroSDK/pm/src/code_02002694.c:

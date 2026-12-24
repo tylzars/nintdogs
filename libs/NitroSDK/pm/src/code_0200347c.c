@@ -23,6 +23,9 @@
 #include "heap_frame_allocator.h"
 #include "heap_list_common_head.h"
 #include "tick_counter_and_alarm_init.h"
+#include "code_0207d6f4.h"
+#include "code_0207ec80.h"
+#include "code_0207ed20.h"
 #include "registers.h"
 
 // non-matching: regs, order: 19 words differ (first +0x24)
@@ -177,6 +180,11 @@ s32 func_02003d80(s32 a0) {
     return a0;
 }
 
+void func_02003d54(void) {
+    func_020059f8((struct Unk020059f8 *) &data_0214ce78);
+    func_020059f8((struct Unk020059f8 *) &data_0214cd9c);
+}
+
 // non-matching: size: 8 bytes larger (0x6c vs 0x64); 5 words differ (first +0x8)
 void func_02003cf0(s32 a0) {
     data_0214ce78.mUnk_00 = 0;
@@ -315,6 +323,10 @@ void func_02003970(NNSFndList *a0, s32 a1, struct Unk02003970 *a2) {
     a2->mUnk_04 = a2->mUnk_04 + NNS_FndGetSizeForMBlockExpHeap(a0);
 }
 
+NNSFndHeapHandle func_02003960(void *a0, u32 a1) {
+    return NNS_FndCreateExpHeapEx(a0, a1, 1);
+}
+
 void func_02003908(void *a0, s32 *a1, s32 a2) {
     s32 v1;
 
@@ -442,6 +454,35 @@ s32 func_020036c0(struct Unk020036c0 *a0, struct Unk0207836c *a1, u8 *a2) {
     return v2;
 }
 
+s32 func_0200360c(s32 *a0) {
+    s32 v1;
+    s32 v2;
+    s32 v3;
+    void *v4;
+
+    v1 = *a0;
+    v2 = 0;
+    switch (v1) {
+        case 0x45585048:
+            v2 = NNS_FndGetAllocatableSizeForExpHeapEx((NNSFndHeapHandle) a0, 4);
+            break;
+        case 0x46524d48:
+            v2 = NNS_FndGetAllocatableSizeForFrmHeapEx((NNSFndHeapHandle) a0, 4);
+            break;
+    }
+    v3 = *a0;
+    v4 = 0;
+    switch (v3) {
+        case 0x45585048:
+            v4 = NNS_FndAllocFromExpHeapEx((NNSFndHeapHandle) a0, v2, 4);
+            break;
+        case 0x46524d48:
+            v4 = NNS_FndAllocFromFrmHeapEx((NNSFndHeapHandle) a0, v2, 4);
+            break;
+    }
+    return (s32) NNS_FndCreateExpHeapEx(v4, v2, 1);
+}
+
 struct Unk0207d42cB **func_02003558(s32 *a0) {
     s32 v1;
     s32 v2;
@@ -501,4 +542,8 @@ void func_020034ac(struct Unk0207d42cB **a0) {
 
 void func_02003498(void) {
     data_0214cd94 = 0;
+}
+
+void func_0200347c(void) {
+    IRQ_CHECK_FLAGS |= 1;
 }

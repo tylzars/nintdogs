@@ -5,6 +5,7 @@
 
 #define reg_GX_DISPCNT (*(vu32 *) 0x04000000)
 #define reg_GX_DISPSTAT (*(vu16 *) 0x04000004)
+#define reg_GX_VCOUNT (*(vu16 *) 0x04000006)
 #define reg_G2_BG0CNT (*(vu16 *) 0x04000008)
 #define reg_G2_BG1CNT (*(vu16 *) 0x0400000a)
 #define reg_G2_BG2CNT (*(vu16 *) 0x0400000c)
@@ -28,6 +29,7 @@
 #define reg_MI_DMA0_CLR_DATA (*(vu32 *) 0x040000e0)
 #define reg_OS_TM0CNT_L (*(vu16 *) 0x04000100)
 #define reg_OS_TM0CNT_H (*(vu16 *) 0x04000102)
+#define reg_PAD_KEYINPUT (*(vu16 *) 0x04000130)
 #define reg_PXI_SUBPINTF (*(vu16 *) 0x04000180)
 #define reg_PXI_SUBP_FIFO_CNT (*(vu16 *) 0x04000184)
 #define reg_PXI_SEND_FIFO (*(vu32 *) 0x04000188)
@@ -63,6 +65,7 @@
 #define reg_CP_SQRTCNT (*(vu16 *) 0x040002b0)
 #define reg_CP_SQRT_RESULT (*(vu32 *) 0x040002b4)
 #define reg_CP_SQRT_PARAM (*(vu64 *) 0x040002b8)
+#define reg_OS_PAUSE (*(vu16 *) 0x04000300)
 #define reg_GX_POWCNT (*(vu16 *) 0x04000304)
 #define reg_G3X_ALPHA_TEST_REF (*(vu16 *) 0x04000340)
 #define reg_G3X_CLEAR_COLOR (*(vu32 *) 0x04000350)

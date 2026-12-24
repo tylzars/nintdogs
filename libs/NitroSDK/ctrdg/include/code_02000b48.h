@@ -27,6 +27,8 @@ typedef union CartridgeHeaderBuffer {
     };
 } CartridgeHeaderBuffer;
 
+extern u16 CTRDGi_Work[2];
+
 void CTRDGi_SendtoPxi(u32 data);
 void CTRDGi_UnlockByProcessor(u16 lockID, CTRDGLockByProc *info);
 void CTRDGi_LockByProcessor(u16 lockID, CTRDGLockByProc *info);

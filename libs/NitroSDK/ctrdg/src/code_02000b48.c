@@ -1,15 +1,14 @@
 #include "code_02000b48.h"
+#include "code_02000ee8.h"
 #include "console_type_detection.h"
 #include "lock_word_and_bus_ownership.h"
 
 void func_02080ca4(void);
 s32 OS_GetLockID(void);
 void CpuSet(void *a, void *b, u32 c);
-extern u16 CTRDGi_Work[2];
 u32 OS_DisableInterrupts(void);
 s32 func_0207f0e4(u16 a0);
 u32 OS_RestoreInterrupts(u32 a);
-void WaitByLoop(s32 a);
 u16 OS_ReadOwnerOfLockWord(OSLockWord *lockp);
 s32 OS_UnLockCartridge(u16 a);
 s32 PXI_SendWordByFifo(s32 fifotag, u32 data, BOOL err);

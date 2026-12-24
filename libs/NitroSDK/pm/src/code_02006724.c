@@ -403,6 +403,33 @@ struct Unk0214cf5cB *func_02006b68(NNSG2dBinaryFileHeader *a0) {
     return v1;
 }
 
+s32 func_02006a20(void *a0, void *a1) {
+    const Vec3 *v1 = a0;
+    Vec3 *v2 = a1;
+    s64 t;
+    s32 v;
+
+    t = (s64) v1->x * v1->x;
+    t += (s64) v1->y * v1->y;
+    t += (s64) v1->z * v1->z;
+    reg_CP_DIVCNT = 2;
+    reg_CP_DIV_NUMER = (u64) 1 << 56;
+    reg_CP_DIV_DENOM = t;
+    reg_CP_SQRTCNT = 1;
+    reg_CP_SQRT_PARAM = t << 2;
+    while (reg_CP_SQRTCNT & 0x8000) {
+    }
+    v = reg_CP_SQRT_RESULT;
+    while (reg_CP_DIVCNT & 0x8000) {
+    }
+    t = reg_CP_DIV_RESULT;
+    t = t * v;
+    v2->x = (s32) ((t * v1->x + ((s64) 1 << 44)) >> 45);
+    v2->y = (s32) ((t * v1->y + ((s64) 1 << 44)) >> 45);
+    v2->z = (s32) ((t * v1->z + ((s64) 1 << 44)) >> 45);
+    return (v + 1) >> 1;
+}
+
 // non-matching: size: 4 bytes larger (0xa0 vs 0x9c); 26 words differ (first +0x0)
 void func_02006984(void *a0) {
     s32 v1;

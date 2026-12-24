@@ -1,6 +1,8 @@
 #pragma once
 
 #include "types.h"
+#include "code_0207d6f4.h"
+#include "thread_creation_and_scheduling.h"
 
 struct Unk02002e40;
 struct Unk02002e48;
@@ -28,7 +30,13 @@ struct Unk02002e48 {
 };
 
 struct Unk02002fe8Z {
-    /* 00 */ s32 pad_00[13];
+    /* 00 */ OSThread *mUnk_00;
+    /* 04 */ u64 mUnk_04;
+    /* 0c */ u32 mUnk_0c;
+    /* 10 */ void *mUnk_10;
+    /* 14 */ NNSFndHeapHandle mUnk_14;
+    /* 18 */ u8 *mUnk_18;
+    /* 1c */ u8 pad_1c[0x18];
     /* 34 */ s32 *mUnk_34;
 };
 
@@ -78,6 +86,7 @@ struct Unk0214d5fc {
 
 s32 DC_StoreAll(void);
 extern u16 data_02124d10[];
+extern u8 data_02134f20[];
 extern u8 data_02134f2c[];
 extern u8 data_02134f38[];
 extern u8 data_02134f44[];
@@ -100,3 +109,5 @@ void func_02003008(void (*a0)());
 void func_0200303c(void);
 void func_02003110(void);
 void func_02003250(struct Unk02003250Z *a0);
+void func_0200313c(void);
+void func_020033f8(void);

@@ -10,6 +10,10 @@
 #include "code_02087f84.h"
 #include "screen_data_unpack.h"
 #include "sound_archive_open_and_lookup.h"
+#include "code_0206b7ec.h"
+#include "code_0206cbc4.h"
+#include "console_type_detection.h"
+#include "formatted_print_to_buffer_and_stream.h"
 #include "registers.h"
 
 s32 func_020066f0(u32 a0, s32 (*a1)()) {
@@ -172,6 +176,17 @@ void func_020063bc(void) {
     data_0214d5fc.mUnk_1c = 0;
     data_0214d5fc.mUnk_20 = 0;
     data_0214d5fc.mUnk_24 = 0;
+}
+
+void func_02006350(void) {
+    s32 v;
+
+    if (data_0214d5fc.mUnk_24 != 0) {
+        v = func_0200615c();
+    } else {
+        v = (u16) (((reg_PAD_KEYINPUT | ((OSSystemWork *) 0x027ffc00)->mButtonXY) ^ 0x2fff) & 0x2fff);
+    }
+    func_02006410(v, &data_0214d5fc);
 }
 
 void func_02006338(s32 a0, s32 a1, s32 a2) {
@@ -337,6 +352,62 @@ s32 *func_02006018(void) {
 
 void func_02005fc0(void) {
     data_0214cf54 = 0;
+}
+
+void func_02005fd4(void) {
+    if (data_0214cf54 == 0) {
+        return;
+    }
+    func_0206b8bc(data_0214cfe0, 0, 0x600);
+}
+
+void func_02005f74(void) {
+    vu16 v;
+
+    if (data_0214cf54 == 0) {
+        return;
+    }
+    v = 0xf000;
+    MIi_CpuClear16(v, data_0214cfe0, 0x600);
+}
+
+static inline void func_02005e68_inline(s32 a0, s32 a1, u32 a2) {
+    if (data_0214cf54 != 0 && (u32) a0 < 32 && (u32) a1 < 24) {
+        ((u16(*)[0x400]) data_0214cfe0)[(a0 >> 5) + (a1 >> 5) * 2][(a0 & 31) + (a1 & 31) * 32] =
+            ((a2 - 32) & 0x3fff) | 0xf000;
+    }
+}
+
+static inline void func_02005e68_inline2(u8 a0, u8 a1, const u8 *a2) {
+    u8 x;
+
+    x = a0;
+    if (data_0214cf54 == 0) {
+        return;
+    }
+    while (*a2 != 0) {
+        if (*a2 == '\n') {
+            a1++;
+            x = a0;
+        } else {
+            func_02005e68_inline(x, a1, *a2);
+            x++;
+        }
+        a2++;
+    }
+}
+
+// non-matching: regs: and at +0xc0 and +0xc4: lr from r1, ip from r4 vs lr from r4, ip from r1; the add at +0xc8: add
+// ip, lr, ip, lsl #5 vs add ip, ip, lr, lsl #5
+void func_02005e68(u8 a0, u8 a1, const u8 *a2, ...) {
+    u8 *v;
+
+    if (data_0214cf54 == 0) {
+        return;
+    }
+    v = (u8 *) (((int) &a2 & ~3) + 4);
+    func_0205ed18((char *) data_0214cf60, 0x80, (const char *) a2, v);
+    func_02005e68_inline2(a0, a1, data_0214cf60);
 }
 
 void func_02005e64(void) {}

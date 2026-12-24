@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "code_0207d6f4.h"
 #include "code_020703a4.h"
 #include "code_02085d14.h"
 #include "screen_data_unpack.h"
@@ -941,12 +942,14 @@ extern struct Unk02005988 data_0214cd9c;
 extern struct Unk02005988 data_0214ce78;
 extern struct Unk0214d758 data_0214d758;
 
+void func_0200347c(void);
 void func_02003498(void);
 void func_020034ac(struct Unk0207d42cB **a0);
 s32 func_020034bc(void *a0);
 void *func_020034f0(s32 *a0, s32 a1);
 struct Unk0207d42cB **func_02003558(s32 *a0);
 s32 func_0200360c(s32 *a0);
+NNSFndHeapHandle func_02003960(void *a0, u32 a1);
 s32 func_020036c0(struct Unk020036c0 *a0, struct Unk0207836c *a1, u8 *a2);
 void func_02003718(s32 *a0);
 s32 func_02003798(struct Unk02003798 *a0, s32 a1);
@@ -968,7 +971,7 @@ void func_02003c00(s32 a0);
 void func_02003c48(s32 a0);
 void func_02003c90(s32 a0);
 void func_02003cf0(s32 a0);
-s32 func_02003d54(void);
+void func_02003d54(void);
 s32 func_02003d80(s32 a0);
 s32 func_02003db4(s32 a0);
 s32 func_02003de8(s32 a0);
