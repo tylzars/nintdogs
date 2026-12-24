@@ -15,7 +15,7 @@ struct Unk0206fe14 {
 };
 
 extern s32 data_0213caec;
-extern s32 gBlockTransferSetupFlag;
+extern u32 gBlockTransferSetupFlag;
 
 s32 func_0206f6c4(void);
 void func_0206f788(void (*a0)());

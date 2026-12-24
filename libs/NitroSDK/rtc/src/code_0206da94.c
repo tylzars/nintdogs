@@ -1,5 +1,5 @@
 #include "code_0206da94.h"
-#include "code_02063de0.h"
+#include "wireless_library_init_and_messaging.h"
 #include "fifo_callback_and_command_translation.h"
 
 s32 PXI_SendWordByFifo(s32 fifotag, u32 data, BOOL err);

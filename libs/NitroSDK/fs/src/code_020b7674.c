@@ -9,7 +9,7 @@
 #include "code_020a5ee4.h"
 #include "code_020a7924.h"
 #include "code_020a7af4.h"
-#include "code_020b3cd8.h"
+#include "code_020b2a54.h"
 #include "code_020b81d8.h"
 #include "fixed_arctangent.h"
 #include "fixed_divide_and_square_root.h"

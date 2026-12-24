@@ -8,7 +8,7 @@
 #include "itcm/code_01ffd8f8.h"
 #include "ov005/code_0215ee78.h"
 #include "ov005/code_0215f638.h"
-#include "ov005/code_02161ae0.h"
+#include "ov005/code_02160ecc.h"
 
 void func_ov005_02160e24(struct Unk020138fcB *a0) {
     void *v1;

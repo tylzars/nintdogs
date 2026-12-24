@@ -8,7 +8,7 @@
 #include "code_02026bfc.h"
 #include "code_02027884.h"
 #include "main/code_0211e104.h"
-#include "ov004/code_0216a5a4.h"
+#include "ov004/code_021643d4.h"
 
 void func_ov004_0216c050(struct Unk0200cf88 *a0) {
     struct Unk0214da84 *v1;

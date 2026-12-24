@@ -6,7 +6,7 @@
 #include "code_02085d14.h"
 #include "code_0209be34.h"
 #include "frame_heap_create_allocate_and_free.h"
-#include "main/code_0209e17c.h"
+#include "code_0209d0ac.h"
 #include "main/code_020c665c.h"
 #include "main/code_020c6858.h"
 #include "main/code_020cba04.h"

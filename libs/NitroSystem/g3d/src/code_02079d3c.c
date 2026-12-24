@@ -1,9 +1,10 @@
 #include "code_02079d3c.h"
 #include "code_02026bfc.h"
 #include "code_0206cbc4.h"
-#include "code_02076b9c.h"
+#include "code_02075030.h"
 #include "code_02079730.h"
 #include "linked_list_add_remove_and_walk.h"
+#include "code_020745a8.h"
 
 void func_02079dc0(NNSG3dAnmObj *a0, NNSG3dResJntAnm *a1, const NNSG3dResMdl *a2) {
     u32 v0;
@@ -40,5 +41,3 @@ void func_02079d3c(NNSG3dJntAnmResult *a0, NNSG3dAnmObj *a1, u32 a2) {
     func_02079730(v0, a2, v1, a0, b0);
     NNS_G3dRS->mFuncJntScale(a0, b0, NNS_G3dRS->mC, (a0->mFlag & 1) != 0 ? 4 : 0);
 }
-
-NNSG3dFuncAnm data_0213cafc = (NNSG3dFuncAnm) func_02079d3c;

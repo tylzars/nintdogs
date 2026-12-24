@@ -1,6 +1,6 @@
 #include "code_0206ee38.h"
 #include "code_0206dc00.h"
-#include "code_0207010c.h"
+#include "code_02070054.h"
 
 extern u32 gLastSentBlockId;
 extern s32 gLastSentChunkIndex;

@@ -102,9 +102,6 @@ struct Unk02131ad8 {
 };
 
 extern const struct Unk02131814 data_02131814[];
-extern const struct Unk02131ad8 data_02131ad8;
-extern const struct Unk02131b24 data_02131b24[];
-extern const struct Unk02131b48 data_02131b48[227];
 extern struct Unk0215a07c *data_0215a07c;
 
 void func_0211a140(s32 a0, struct Unk020c4238 *a1);

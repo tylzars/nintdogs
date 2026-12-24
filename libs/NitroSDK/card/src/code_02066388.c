@@ -4,7 +4,7 @@
 #include "code_02065194.h"
 #include "code_020652a4.h"
 #include "code_02065508.h"
-#include "code_0207f59c.h"
+#include "code_0207f3ec.h"
 
 s32 func_02066388(struct Unk0214ec20 *a0, s32 a1, s32 a2) {
     s32 v1;

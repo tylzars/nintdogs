@@ -7,7 +7,7 @@
 #include "code_02070c3c.h"
 #include "code_02085d7c.h"
 #include "code_02088ee4.h"
-#include "code_0208b948.h"
+#include "code_02089a4c.h"
 #include "code_0208c130.h"
 #include "code_0209b160.h"
 #include "code_0209b8b4.h"
@@ -16,6 +16,7 @@
 #include "main/code_020f8f04.h"
 #include "main/code_02115c1c.h"
 #include "main/code_02116be0.h"
+#include "main/data_021317a8.h"
 
 static inline s32 func_02115ea0_inline(void) {
     return data_02159e64->mUnk_6c != 0 && data_02159e64->mUnk_74 != 0;

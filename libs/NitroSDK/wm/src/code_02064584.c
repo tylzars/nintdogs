@@ -1,8 +1,6 @@
 #include "code_02064584.h"
 #include "code_020239a4.h"
-#include "code_02063cb0.h"
-#include "code_02063dd0.h"
-#include "code_02063fc0.h"
+#include "wireless_library_init_and_messaging.h"
 
 s32 func_02064584(u8 *a0) {
     WMArm9Buf *v1;

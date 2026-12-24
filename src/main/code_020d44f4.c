@@ -16,9 +16,9 @@
 #include "code_0209b160.h"
 #include "code_0209b8b4.h"
 #include "display_blend_affine_setup.h"
-#include "main/code_020c729c.h"
+#include "main/code_020c6858.h"
 #include "main/code_020c78f4.h"
-#include "main/code_020d3bb0.h"
+#include "main/code_020d2d84.h"
 #include "screen_data_unpack.h"
 #include "registers.h"
 

@@ -16,7 +16,6 @@
 #include "main/code_020ed0ac.h"
 #include "main/code_020ee564.h"
 #include "main/code_020eeffc.h"
-#include "main/code_020ef118.h"
 #include "main/code_020ef7b8.h"
 #include "main/code_020f18dc.h"
 #include "main/code_020f240c.h"
@@ -26,7 +25,6 @@
 #include "main/code_020f8f04.h"
 #include "main/code_020f9bd4.h"
 #include "main/code_020f9db8.h"
-#include "main/code_020faa90.h"
 #include "main/code_020fad68.h"
 #include "main/code_020fadd4.h"
 #include "main/code_020fb634.h"
@@ -54,7 +52,6 @@ u8 data_02144e60[16] = "/script.NCLR";
 u8 data_02144e70[16] = "/script.NCLR";
 u8 data_02144e80[16] = "/bg_script.NCGR";
 
-#pragma explicit_zero_data off
 u8 data_02144e94[16] = "/bg_script.NSCR";
 
 void func_020f8248(struct Unk020f8248Z *a0) {

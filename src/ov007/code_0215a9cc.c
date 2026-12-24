@@ -1,6 +1,5 @@
 #include "ov007/code_0215a9cc.h"
-#include "code_02063de0.h"
-#include "code_02063fc0.h"
+#include "wireless_library_init_and_messaging.h"
 #include "code_020645f0.h"
 #include "code_02064698.h"
 #include "code_0206b374.h"

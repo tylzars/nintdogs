@@ -12,8 +12,7 @@
 #include "code_02038ce8.h"
 #include "code_0203de80.h"
 #include "main/code_02037130.h"
-#include "ov006/code_0215d798.h"
-#include "ov006/code_0215e870.h"
+#include "ov006/code_0215c4a4.h"
 
 static inline u16 func_ov006_0215a0a0_inline(s32 a0) {
     struct Unk0214da84 *v1;

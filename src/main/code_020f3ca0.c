@@ -11,7 +11,7 @@
 #include "code_0209b160.h"
 #include "code_0209b8b4.h"
 #include "code_0209ea14.h"
-#include "main/code_0209e17c.h"
+#include "code_0209d0ac.h"
 #include "main/code_020dbb00.h"
 #include "main/code_020f30a4.h"
 #include "main/code_020f8248.h"

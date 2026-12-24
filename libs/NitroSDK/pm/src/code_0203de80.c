@@ -18,7 +18,6 @@
 #include "itcm/code_01ffde40.h"
 #include "main/code_020c665c.h"
 #include "main/code_020c6858.h"
-#include "main/code_020c729c.h"
 #include "main/code_020c78f4.h"
 #include "main/code_020c8af0.h"
 #include "main/code_020c9180.h"

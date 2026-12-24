@@ -8,7 +8,7 @@
 #include "code_0209b8b4.h"
 #include "color_blend_and_background_affine.h"
 #include "main/code_020d21e4.h"
-#include "main/code_020d73dc.h"
+#include "main/code_020d6808.h"
 #include "main/code_020ed8a0.h"
 #include "main/code_0211c2b4.h"
 #include "main/code_0211c830.h"

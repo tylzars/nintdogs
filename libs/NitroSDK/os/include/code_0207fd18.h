@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "thread_creation_and_scheduling.h"
-#include "code_02063de0.h"
+#include "wireless_library_init_and_messaging.h"
 
 s32 JamMessage(OSMessageQueue *queue, OSMessage message, s32 flags);
 s32 ReceiveMessage(OSMessageQueue *queue, OSMessage *message, s32 flags);

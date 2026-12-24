@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "code_02085d14.h"
-#include "code_0209dc90.h"
+#include "code_0209d0ac.h"
 #include "screen_data_unpack.h"
 
 struct Unk0207d42cB;
@@ -97,8 +97,6 @@ struct Unk021005b0 {
     /* 0c */ u8 pad_0c[0x1c];
     /* 28 */ s32 mUnk_28;
 };
-
-#include "main/code_0209e17c.h"
 
 struct Unk020ffcb4;
 struct Unk021005d8B;

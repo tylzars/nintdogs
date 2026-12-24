@@ -12,18 +12,15 @@
 #include "code_02044898.h"
 #include "code_020681f8.h"
 #include "code_02089a4c.h"
-#include "code_0208a664.h"
 #include "code_020a54c0.h"
 #include "code_020a5ee4.h"
 #include "code_020a60fc.h"
-#include "code_020aa73c.h"
-#include "code_020ad4c8.h"
+#include "code_020aa218.h"
 #include "code_020af390.h"
 #include "code_020c27d0.h"
 #include "code_020c4038.h"
 #include "code_020c4be4.h"
 #include "itcm/code_01ffde40.h"
-#include "main/code_0208ad24.h"
 #include "main/code_020c7e18.h"
 #include "main/code_020c8354.h"
 #include "main/code_020c8af0.h"
@@ -58,7 +55,6 @@
 #include "ov005/code_02163474.h"
 #include "ov005/code_02164100.h"
 #include "ov005/code_02164b18.h"
-#include "ov005/code_02164d60.h"
 
 enum func_020a7400_inline_enum { func_020a7400_inline_enum_0, func_020a7400_inline_enum_1 };
 

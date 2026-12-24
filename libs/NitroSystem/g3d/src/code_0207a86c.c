@@ -3,8 +3,7 @@
 #include "animation_lookup.h"
 #include "code_0206cbc4.h"
 #include "linked_list_add_remove_and_walk.h"
-
-NNSG3dFuncAnm data_0213cb04 = (NNSG3dFuncAnm) NNSi_G3dAnmCalcNsBtp;
+#include "code_020745a8.h"
 
 void func_0207a86c(NNSG3dAnmObj *a0, NNSG3dResTexPatAnm *a1, const NNSG3dResMdl *a2) {
     u32 v0;

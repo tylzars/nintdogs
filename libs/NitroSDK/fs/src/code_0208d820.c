@@ -15,11 +15,9 @@
 #include "code_02073090.h"
 #include "code_02088dd0.h"
 #include "code_02088ee4.h"
-#include "code_0208b340.h"
+#include "code_02089a4c.h"
 #include "code_0208c130.h"
 #include "code_0208e408.h"
-#include "code_0208f0e4.h"
-#include "code_0208fda4.h"
 #include "data_0212941c.h"
 
 struct Unk02154330 data_02154330;

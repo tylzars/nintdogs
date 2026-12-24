@@ -1,7 +1,6 @@
 #include "code_0207a970.h"
 #include "code_0207a92c.h"
-
-NNSG3dFuncAnm NNS_G3dFuncAnmVisNsBvaDefault = (NNSG3dFuncAnm) NNSi_G3dAnmCalcNsBva;
+#include "code_020745a8.h"
 
 void NNSi_G3dGetJointScaleBasic(NNSG3dJntAnmResult *pResult, const s32 *scale, const u8 *cmd, u32 srtflag) {
     if (srtflag & 4) {

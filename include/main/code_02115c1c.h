@@ -5,7 +5,8 @@
 #include "code_0200c0d8.h"
 #include "code_0200347c.h"
 #include "code_020073e4.h"
-#include "code_0208b340.h"
+#include "code_02089a4c.h"
+#include "main/code_02117310.h"
 
 struct Unk020fbde0;
 struct Unk02085d28;
@@ -153,7 +154,6 @@ struct Unk021317b4 {
     /* 5 */ s8 mUnk_05;
 };
 
-extern const struct Unk021317ac data_021317ac;
 extern const struct Unk021317b4 data_021317b4;
 
 void func_02115c1c(struct Unk02115c1c *a0);

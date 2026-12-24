@@ -16,7 +16,6 @@
 #include "main/code_020ed0ac.h"
 #include "main/code_020ee564.h"
 #include "main/code_020eeffc.h"
-#include "main/code_020ef118.h"
 #include "main/code_020ef7b8.h"
 #include "main/code_020f18dc.h"
 #include "main/code_020f240c.h"
@@ -26,7 +25,6 @@
 #include "main/code_020f8f04.h"
 #include "main/code_020f9bd4.h"
 #include "main/code_020f9db8.h"
-#include "main/code_020faa90.h"
 #include "main/code_020fad68.h"
 #include "main/code_020fadd4.h"
 #include "main/code_020fb634.h"
@@ -46,8 +44,6 @@
 #include "main/code_0210531c.h"
 #include "screen_data_unpack.h"
 #include "main/code_020f7694.h"
-
-#pragma explicit_zero_data off
 
 void func_020f8e28(s32 a0, s32 a1) {
     struct Unk0215a028 *v1;

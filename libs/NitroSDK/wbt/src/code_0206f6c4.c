@@ -4,8 +4,6 @@
 #include "code_0206f4a8.h"
 #include "code_0206fff8.h"
 #include "code_02070054.h"
-#include "code_02070074.h"
-#include "code_0207010c.h"
 
 s32 data_0213caec = 1;
 

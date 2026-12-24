@@ -1,5 +1,5 @@
 #include "code_0206ff0c.h"
-#include "code_0207010c.h"
+#include "code_02070054.h"
 
 s32 func_0206ff0c(s32 a0, s32 a1, s32 *a2, s32 *a3) {
     struct Unk0206ff0cY *v1;

@@ -15,13 +15,12 @@
 #include "code_0207e0d0.h"
 #include "code_02080df4.h"
 #include "code_020861e0.h"
-#include "code_0208a664.h"
+#include "code_02089a4c.h"
 #include "code_0209b160.h"
 #include "code_0209b8b4.h"
 #include "main/code_020a2428.h"
 #include "main/code_020c665c.h"
 #include "main/code_020c6858.h"
-#include "main/code_020c729c.h"
 #include "main/code_020c78f4.h"
 #include "main/code_020cd01c.h"
 #include "main/code_020cfe78.h"
@@ -42,7 +41,7 @@
 #include "ov016/code_0215a0a0_ov016.h"
 #include "ov017/code_0215a0a0_ov017.h"
 #include "ov018/code_0215a0a0_ov018.h"
-#include "ov019/code_0215ecf4.h"
+#include "ov019/code_0215aa54.h"
 #include "ov020/code_0215a0a0_ov020.h"
 #include "ov021/code_0215a0a0_ov021.h"
 #include "ov022/code_0215a0a0_ov022.h"
@@ -54,6 +53,7 @@
 #include "ov029/code_0215a0a0_ov029.h"
 #include "overlay_load_start_and_unload.h"
 #include "reset_interrupts_halt_5.h"
+#include "main/data_02130384.h"
 
 char data_02143c60[] = "FTT";
 

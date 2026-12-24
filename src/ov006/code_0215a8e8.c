@@ -20,7 +20,7 @@
 #include "main/code_02037130.h"
 #include "main/code_020dbb00.h"
 #include "main/code_020f8f04.h"
-#include "ov006/code_0215e870.h"
+#include "ov006/code_0215c4a4.h"
 
 static inline BOOL func_ov006_0215a8e8_inline(struct Unkov006_0215e870 *a0, struct Unkov006_0215a8e8T **a1,
                                               struct Unkov006_0215a8e8Z **a2) {

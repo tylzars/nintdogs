@@ -5,7 +5,7 @@
 #include "vector_by_matrix_multiply.h"
 #include "main/code_020c7e18.h"
 #include "main/code_020c8354.h"
-#include "code_02076b9c.h"
+#include "code_02075030.h"
 
 struct Unk020c7c48W;
 struct Unk02159e2c;

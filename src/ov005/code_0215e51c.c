@@ -9,7 +9,7 @@
 #include "code_02027884.h"
 #include "code_0203de80.h"
 #include "code_020681f8.h"
-#include "ov005/code_02164d60.h"
+#include "ov005/code_02164b18.h"
 #include "code_02074848.h"
 
 static inline struct Unk021249c8 *func_ov005_0215e51c_inline(s32 a0) {

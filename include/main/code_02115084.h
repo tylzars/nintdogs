@@ -65,8 +65,6 @@ struct Unk02115084_110 {
     /* 00 */ struct Unk02115084X mUnk_00[23];
 };
 
-extern const struct Unk02115084_110 data_02132260[];
-extern const struct Unk02115084W data_02132514[];
 extern struct Unk0215a078B *data_0215a078;
 
 void func_02115084(Vec3 *a0, void *a1, s32 a2);

@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "code_0200347c.h"
-#include "code_02063de0.h"
+#include "wireless_library_init_and_messaging.h"
 #include "thread_creation_and_scheduling.h"
 #include "main/code_020208f4.h"
 

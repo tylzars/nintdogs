@@ -1,7 +1,5 @@
 #include "code_02064698.h"
-#include "code_02063cb0.h"
-#include "code_02063dd0.h"
-#include "code_02063fc0.h"
+#include "wireless_library_init_and_messaging.h"
 
 s32 func_02064698(WirelessMessageCallback a0, u32 a1) {
     WMArm9Buf *w;

@@ -3,7 +3,7 @@
 #include "code_02005a68.h"
 #include "code_0201ca60.h"
 #include "code_0208d820.h"
-#include "code_0208f0e4.h"
+#include "code_0208e408.h"
 #include "code_0209b160.h"
 #include "code_0209b8b4.h"
 #include "code_020a54c0.h"
@@ -33,9 +33,6 @@
 #include "main/code_02103240.h"
 #include "main/code_02103658.h"
 #include "screen_data_unpack.h"
-
-#pragma explicit_zero_data on
-#pragma explicit_zero_data reset
 
 struct Unk02145f98B data_02144d1c = {0,
                                      'ing@',

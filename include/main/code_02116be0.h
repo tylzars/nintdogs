@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "code_02005a68.h"
-#include "main/code_020d73dc.h"
+#include "main/code_020d6808.h"
 
 struct Unk0207d42cB;
 struct Unk02115e58;

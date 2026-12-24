@@ -3,11 +3,10 @@
 #include "code_020742bc.h"
 #include "texture_pattern_anim_lookup.h"
 #include "animation_object_calc.h"
-#include "code_02075eac.h"
-#include "code_02076244.h"
+#include "code_02075030.h"
 #include "code_0207782c.h"
 #include "code_02077a28.h"
-#include "code_020aa73c.h"
+#include "code_020aa218.h"
 #include "geometry_clear_fog_and_matrix_stack.h"
 #include "registers.h"
 

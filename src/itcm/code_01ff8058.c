@@ -8,7 +8,7 @@
 #include "code_0206810c.h"
 #include "code_020a7924.h"
 #include "code_020a7af4.h"
-#include "code_020aa73c.h"
+#include "code_020aa218.h"
 #include "fixed_arctangent.h"
 #include "itcm/code_01ff8aa0.h"
 #include "main/code_0203ec80.h"

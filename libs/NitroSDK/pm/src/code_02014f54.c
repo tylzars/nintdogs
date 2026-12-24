@@ -12,7 +12,7 @@
 #include "code_02034b38.h"
 #include "code_0203574c.h"
 #include "code_0203de80.h"
-#include "ov003/code_02195e78.h"
+#include "ov003/code_0218c834.h"
 #include "code_020142a4.h"
 
 static inline u16 func_02015b08_inline2(u16 a0) {

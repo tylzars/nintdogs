@@ -4,7 +4,7 @@
 #include "code_0206810c.h"
 #include "code_020a7924.h"
 #include "code_020a7af4.h"
-#include "code_020aa73c.h"
+#include "code_020aa218.h"
 #include "itcm/code_01ff8058.h"
 
 const s32 data_02131694[7] = {0, 1, 1, 1, 1, 1, 0};

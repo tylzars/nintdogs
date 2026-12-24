@@ -1,0 +1,45 @@
+#include "main/data_02131ad8.h"
+#include "main/code_0211a140.h"
+#include "main/code_0211a420.h"
+#include "code_02002e40.h"
+#include "code_0200347c.h"
+#include "code_02005a68.h"
+#include "code_02006724.h"
+#include "code_020073e4.h"
+#include "code_0200c0d8.h"
+#include "code_0200cb28.h"
+#include "code_0201ca60.h"
+#include "code_0201d674.h"
+#include "code_02038ce8.h"
+#include "code_02041bfc.h"
+#include "code_0206810c.h"
+#include "code_0209b160.h"
+#include "code_0209b8b4.h"
+#include "code_020a60fc.h"
+#include "code_020c1b80.h"
+#include "code_020c2124.h"
+#include "code_020c1ce0.h"
+#include "code_020c4038.h"
+#include "code_020c4be4.h"
+#include "itcm/code_01ff8058.h"
+#include "main/code_0203ec80.h"
+#include "main/code_020c7e18.h"
+#include "main/code_020c8354.h"
+#include "main/code_020c8af0.h"
+#include "main/code_020c9180.h"
+#include "main/code_020ca3a8.h"
+#include "main/code_020ca670.h"
+#include "main/code_020ce6d0.h"
+#include "main/code_020ed8a0.h"
+#include "main/code_020ff1b4.h"
+#include "main/code_020ff908.h"
+#include "main/code_02118a30.h"
+#include "tick_counter_and_alarm_init.h"
+
+const struct Unk02131ad8 data_02131ad8 = {
+    227,
+    {
+        355, 385, 515, 440, 2505, 2680, 250, 280, 395, 335, 2100, 2230, 145, 175, 275, 230, 1695, 1780,
+        355, 385, 515, 440, 2505, 2680, 250, 280, 395, 335, 2100, 2230, 145, 175, 275, 230, 1695, 1780,
+    },
+};

@@ -2,7 +2,7 @@
 #include "code_02065194.h"
 #include "sound_archive_open_and_lookup.h"
 #include "code_0207353c.h"
-#include "code_0207f59c.h"
+#include "code_0207f3ec.h"
 
 static inline s32 func_02087354_inline(FSArchive *a0, u32 a1) {
     return (a0->mFlag & a1) ? 1 : 0;

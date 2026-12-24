@@ -1,5 +1,5 @@
 #include "code_020c608c.h"
-#include "code_02063fc0.h"
+#include "wireless_library_init_and_messaging.h"
 #include "code_020c52a8.h"
 #include "code_020c5e0c.h"
 #include "sound_archive_open_and_lookup.h"

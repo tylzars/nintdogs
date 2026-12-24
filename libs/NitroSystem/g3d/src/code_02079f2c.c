@@ -4,8 +4,7 @@
 #include "texture_pattern_anim_lookup.h"
 #include "code_0206cbc4.h"
 #include "linked_list_add_remove_and_walk.h"
-
-NNSG3dFuncAnm data_0213cb08 = (NNSG3dFuncAnm) NNSi_G3dAnmCalcNsBma;
+#include "code_020745a8.h"
 
 void func_02079f2c(NNSG3dAnmObj *a0, NNSG3dResMatCAnm *a1, const NNSG3dResMdl *a2) {
     u32 v0;

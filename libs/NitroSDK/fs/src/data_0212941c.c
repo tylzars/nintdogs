@@ -28,9 +28,9 @@
 #include "code_02090988.h"
 #include "code_020927e0.h"
 #include "code_0209295c.h"
-#include "code_0209649c.h"
+#include "code_02094890.h"
 #include "itcm/code_01ffd8f8.h"
-#include "main/code_0208bad4.h"
+#include "code_02089a4c.h"
 #include "sound_archive_open_and_lookup.h"
 
 const struct Unk02129424 data_02129424[32] = {

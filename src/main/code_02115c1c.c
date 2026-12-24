@@ -6,7 +6,7 @@
 #include "code_0209b160.h"
 #include "code_0209b8b4.h"
 #include "color_blend_and_background_affine.h"
-#include "main/code_020d73dc.h"
+#include "main/code_020d6808.h"
 #include "main/code_020ed8a0.h"
 #include "main/code_020fbab8.h"
 #include "main/code_020fc540.h"
@@ -15,6 +15,8 @@
 #include "main/code_02115ea0.h"
 #include "main/code_02116be0.h"
 #include "registers.h"
+#include "main/code_02117310.h"
+#include "main/data_021317a8.h"
 
 const struct Unk021317b4 data_021317b4 = {10, 32, -90, 22, 0, 0};
 

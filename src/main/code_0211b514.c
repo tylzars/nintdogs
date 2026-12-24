@@ -6,7 +6,7 @@
 #include "code_0209b160.h"
 #include "code_0209b8b4.h"
 #include "color_blend_and_background_affine.h"
-#include "code_0208fda4.h"
+#include "code_0208e408.h"
 #include "main/code_020ece5c.h"
 #include "main/code_020ed274.h"
 #include "main/code_020ed1e8.h"
@@ -30,8 +30,6 @@
 #include "registers.h"
 #include "main/code_0211a140.h"
 #include "main/code_0211a420.h"
-
-#pragma explicit_zero_data off
 
 static inline void func_0211b548_inline3(s32 a0, s32 a1, s32 a2, s32 a3) {
     reg_G2S_DB_WIN1H = (u16) (((a0 << 8) & 0xff00) | (a2 & 0xff));

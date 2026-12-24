@@ -4,7 +4,7 @@
 #include "thread_creation_and_scheduling.h"
 #include "code_0200296c.h"
 #include "code_02002a28.h"
-#include "code_02063de0.h"
+#include "wireless_library_init_and_messaging.h"
 #include "fifo_callback_and_command_translation.h"
 #include "code_020021f8.h"
 

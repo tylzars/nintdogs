@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_0209e17c.h"
+#include "code_0209d0ac.h"
 #include "code_0200347c.h"
 #include "main/code_020c665c.h"
 #include "main/code_020c6858.h"
@@ -66,3 +66,14 @@ struct Unk021319ac {
 extern const struct Unk021319ac data_021319ac[];
 
 void func_0211e344(struct Unk0211fa88 *a0);
+
+void func_0211f268(void);
+void func_0211f26c(void);
+
+struct Unk0211fa88;
+struct Unk02145f98B;
+
+extern const u8 data_02131990[];
+extern struct Unk02145f98B data_0214b6a8;
+
+void func_0211f270(struct Unk0211fa88 *a0);

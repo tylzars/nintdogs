@@ -9,7 +9,7 @@
 #include "code_0202c55c.h"
 #include "code_02034b38.h"
 #include "code_0203de80.h"
-#include "ov003/code_02195e78.h"
+#include "ov003/code_0218c834.h"
 
 void func_02011450(struct Unk0200cf88 *a0) {
     s32 v1;

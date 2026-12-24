@@ -1,5 +1,5 @@
 #include "main/code_021024a8.h"
-#include "main/code_021018d0.h"
+#include "main/code_02100dd8.h"
 #include "code_0200347c.h"
 #include "code_02005a68.h"
 #include "code_02006724.h"
@@ -45,9 +45,6 @@
 #include "screen_data_unpack.h"
 #include "vram_transfer_queue.h"
 #include "registers.h"
-#include "main/code_02100dd8.h"
-
-#pragma explicit_zero_data off
 
 static inline void func_021024a8_inline(struct Unk020fbf44B *a0, s32 a1) {
     s32 v1;

@@ -24,19 +24,20 @@
 #include "code_0207e670.h"
 #include "code_02087e70.h"
 #include "code_02087f84.h"
-#include "code_0208a664.h"
+#include "code_02089a4c.h"
 #include "code_020a6d78.h"
 #include "code_020a6ff8.h"
 #include "frame_heap_create_allocate_and_free.h"
 #include "model_set_and_texture_getters.h"
 #include "render_object_resources_2.h"
 #include "main/code_020042d8.h"
-#include "main/code_020c729c.h"
+#include "main/code_020c6858.h"
 #include "main/code_020c78f4.h"
 #include "main/code_020c9720.h"
 #include "main/code_020ca3a8.h"
 #include "main/code_020ca670.h"
 #include "sound_archive_open_and_lookup.h"
+#include "main/data_0212c9dc.h"
 
 u8 *data_0214101c = (u8 *) "DFC";
 

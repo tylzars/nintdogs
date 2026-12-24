@@ -23,8 +23,7 @@
 #include "code_020786f4.h"
 #include "code_0207e0d0.h"
 #include "code_02080f80.h"
-#include "code_0208b340.h"
-#include "code_0208b948.h"
+#include "code_02089a4c.h"
 #include "code_0208e408.h"
 #include "code_020a6d78.h"
 #include "code_020a6ff8.h"
@@ -32,7 +31,6 @@
 #include "code_020a7af4.h"
 #include "code_020a9a88.h"
 #include "code_020aa218.h"
-#include "code_020ab418.h"
 #include "code_020b23f4.h"
 #include "code_020b2a54.h"
 #include "code_020c27d0.h"
@@ -46,10 +44,9 @@
 #include "main/code_020ca670.h"
 #include "main/code_020dbb00.h"
 #include "ov005/code_0215b870_ov005.h"
-#include "ov005/code_02161ae0.h"
+#include "ov005/code_02160ecc.h"
 #include "ov005/code_021627bc.h"
 #include "ov005/code_02163474.h"
-#include "ov005/code_02164d60.h"
 
 const u8 data_ov005_02165e48[16] = "shwater_in";
 const u8 data_ov005_02165e58[16] = "shwater_out";

@@ -1,6 +1,204 @@
 #include "wireless_library_init_and_messaging.h"
+#include "arm_fifo_messaging.h"
+#include "code_020645f0.h"
+#include "code_0206c768.h"
+#include "code_0206d090.h"
+#include "code_0207fd18.h"
+#include "fifo_callback_and_command_translation.h"
 #include "console_type_detection.h"
-#include "code_02063fc0.h"
+
+OSMessage data_0214dfec[10];
+WirelessRequestBlock data_0214e060[10];
+
+s32 func_020641a8(void *a0, u16 a1) {
+    s32 v1;
+
+    v1 = func_02063fc0(a0, a1, 0x1700);
+    if (v1 == 0) {
+        wm9buf->mScanOnlyFlag = 0;
+    }
+    return v1;
+}
+
+s32 func_02063fc0(struct Unk02063fc0V *a0, u32 a1, s32 a2) {
+    s32 v7;
+    WirelessRequestBlock *v6;
+    void *v5;
+    s32 v4;
+
+    if (wmInitialized != 0) {
+        return 3;
+    }
+    wmInitialized = 1;
+    if (!a0) {
+        wmInitialized = 0;
+        return 6;
+    }
+    if (a1 > 3) {
+        wmInitialized = 0;
+        return 6;
+    }
+    if (((s32) a0 & 0x1f) != 0) {
+        wmInitialized = 0;
+        return 6;
+    }
+    func_0206d090();
+    if (PXI_IsCallbackReady(0xa, 1) == 0) {
+        wmInitialized = 0;
+        return 4;
+    }
+    DC_InvalidateRange(a0, a2);
+    MI_DmaFill32(a1, a0, 0, a2);
+    wm9buf = &a0->mUnk_000;
+    a0->mUnk_000.mWM7 = a0->mUnk_a00;
+    wm9buf->mStatusArea = (WMStatus *) (wm9buf->mWM7 + 0x300);
+    wm9buf->mRequestArea = (u8 *) wm9buf->mStatusArea + 0x800;
+    wm9buf->mMessageArea = (WirelessMessage *) ((u8 *) wm9buf->mRequestArea + 0x100);
+    WmClearFifoRecvFlag();
+    v4 = 0;
+    wm9buf->mDmaNo = a1;
+    wm9buf->mUnk_15c = v4;
+    v5 = 0;
+    do {
+        SetPortCallback((u16) v4, (WirelessMessageCallback) v5, v5);
+        v4++;
+    } while (v4 < 0x10);
+    InitMessageQueue(&gWirelessRequestQueue, data_0214dfec, 0xa);
+    v6 = data_0214e060;
+    v7 = 0;
+    do {
+        v6->mId = 0x8000;
+        DC_StoreRange(v6, 2);
+        SendMessage(&gWirelessRequestQueue, (OSMessage) v6, 1);
+        v7++;
+        v6++;
+    } while (v7 < 0xa);
+    PXI_SetFifoRecvCallback(0xa, (PXIFifoCallback) ReceiveWirelessFifo);
+    return 0;
+}
+
+extern u16 wmInitialized;
+void WmClearFifoRecvFlag(void);
+s32 WMi_CheckInitialized(void);
+extern WMArm9Buf *wm9buf;
+s32 WMi_CheckStateEx(s32 paramNum, ...);
+extern OSMessageQueue gWirelessRequestQueue;
+void DC_StoreRange(const void *startAddr, u32 nBytes);
+void DC_InvalidateRange(void *startAddr, u32 nBytes);
+
+s32 WM_Finish(void) {
+    s32 result;
+
+    if (WMi_CheckInitialized() != 0) {
+        return 3;
+    }
+    result = WMi_CheckStateEx(1, 0);
+    if (result != 0) {
+        return result;
+    }
+    WmClearFifoRecvFlag();
+    PXI_SetFifoRecvCallback(10, NULL);
+    wm9buf = NULL;
+    wmInitialized = 0;
+    return 0;
+}
+
+void WMi_SetCallbackTable(u32 id, WirelessMessageCallback callback) {
+    wm9buf->mCommandCallbacks[id] = callback;
+}
+
+s32 SendWirelessCommand(u32 id, u16 paramNum, ...) {
+    WirelessRequestBlock *request;
+    char *args;
+    s32 sendResult;
+    s32 paramIndex;
+
+    if (ReceiveMessage(&gWirelessRequestQueue, (OSMessage *) &request, 0) == 0) {
+        return 8;
+    }
+    DC_InvalidateRange(request, 2);
+    if ((request->mId & 0x8000) == 0) {
+        JamMessage(&gWirelessRequestQueue, request, 1);
+        return 8;
+    }
+    if (paramNum == 0) {
+        DC_StoreRange(wm9buf->mRequestArea, 0x100);
+        DC_InvalidateRange(request, 0x100);
+        MI_DmaCopy32(wm9buf->mDmaNo, wm9buf->mRequestArea, request, 0x100);
+    }
+    request->mId = id;
+    args = (char *) (((u32) (&paramNum) & ~3) + 4);
+    paramIndex = 0;
+    if ((s32) paramNum > 0) {
+        do {
+            request->mParams[paramIndex] = *((u32 *) ((args += 4) - 4));
+            paramIndex++;
+        } while (paramIndex < paramNum);
+    }
+    DC_StoreRange(request, 0x100);
+    sendResult = PXI_SendWordByFifo(10, (u32) request, 0);
+    SendMessage(&gWirelessRequestQueue, request, 1);
+    if (sendResult < 0) {
+        return 8;
+    }
+    return 2;
+}
+
+WMArm9Buf *func_02063dd0(void) {
+    return wm9buf;
+}
+
+extern u16 wmInitialized;
+void DC_InvalidateRange(void *startAddr, u32 nBytes);
+extern WMArm9Buf *wm9buf;
+
+s32 WMi_CheckInitialized(void) {
+    if (wmInitialized != 0) {
+        return 0;
+    }
+    return 3;
+}
+
+// Returns 3 when the library is not set up or the state is 0 or 1, otherwise 0.
+s32 WMi_CheckIdle(void) {
+    s32 result;
+
+    result = WMi_CheckInitialized();
+    if (result != 0) {
+        return result;
+    }
+    DC_InvalidateRange(wm9buf->mStatusArea, 2);
+    if (wm9buf->mStatusArea->mState <= 1) {
+        return 3;
+    }
+    return 0;
+}
+
+s32 WMi_CheckStateEx(s32 paramNum, ...) {
+    char *args;
+    s32 result;
+    s32 state;
+    s32 success;
+    result = WMi_CheckInitialized();
+    if (result != 0) {
+        return result;
+    }
+    DC_InvalidateRange(wm9buf->mStatusArea, 2);
+    state = wm9buf->mStatusArea->mState;
+    args = (char *) (((u32) (&paramNum) & ~3) + 4);
+    result = 3;
+    if (paramNum == 0) {
+        goto done;
+    }
+    success = 0;
+    do {
+        if (*((s32 *) ((args += 4) - 4)) == state) {
+            result = success;
+        }
+    } while (--paramNum != 0);
+done:
+    return result;
+}
 
 void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);
 PortRecvCallback gWirelessPortEvent;

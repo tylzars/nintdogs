@@ -1,6 +1,6 @@
 #include "code_02065fb0.h"
 #include "card_rom_read_and_dma.h"
-#include "code_02063fc0.h"
+#include "wireless_library_init_and_messaging.h"
 #include "code_02065194.h"
 #include "code_02065508.h"
 #include "code_02066270.h"

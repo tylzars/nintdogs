@@ -23,8 +23,8 @@
 #include "main/code_02009f80.h"
 #include "main/code_02037130.h"
 #include "main/code_020f8f04.h"
-#include "ov006/code_0215e870.h"
-#include "ov006/code_02160a3c.h"
+#include "ov006/code_0215c4a4.h"
+#include "ov006/code_02160088.h"
 
 static inline void func_ov006_0215b438_inline(Vec3 *v, s32 x, s32 y, s32 z) {
     v->x = x;

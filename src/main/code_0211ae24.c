@@ -6,7 +6,7 @@
 #include "code_0209b160.h"
 #include "code_0209b8b4.h"
 #include "color_blend_and_background_affine.h"
-#include "code_0208fda4.h"
+#include "code_0208e408.h"
 #include "main/code_020ece5c.h"
 #include "main/code_020ed274.h"
 #include "main/code_020ed1e8.h"
@@ -54,7 +54,6 @@ u8 data_0214b390[20] = "/optionTop_obj.NCLR";
 u8 data_0214b3a4[20] = "/optionTop_bg.NCLR";
 u8 data_0214b3b8[20] = "/optionTop_bg.NCGR";
 
-#pragma explicit_zero_data off
 u8 data_0214b3d0[20] = "/optionTop_bg.NSCR";
 
 void func_0211b2d8(struct Unk0211ae3c *a0) {

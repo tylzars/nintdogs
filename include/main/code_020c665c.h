@@ -71,7 +71,6 @@ struct Unk02158ac4 {
     /* 10 */ s32 mUnk_10;
 };
 
-extern const struct Unk02130384 data_02130384[];
 extern char *data_02140d88[];
 extern u8 data_02140dc8[];
 extern u8 data_02140de0[];

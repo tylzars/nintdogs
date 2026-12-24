@@ -2,7 +2,7 @@
 #include "registers.h"
 #include "types.h"
 #include "arm_fifo_messaging.h"
-#include "code_02063de0.h"
+#include "wireless_library_init_and_messaging.h"
 #include "fifo_callback_and_command_translation.h"
 
 u32 OS_RestoreInterrupts(u32 a);

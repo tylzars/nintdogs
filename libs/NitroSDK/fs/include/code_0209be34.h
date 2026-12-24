@@ -202,3 +202,30 @@ extern struct Unk02145f98B data_0213dad4;
 void func_0209be34(struct Unk0209be34 *a0);
 void func_0209be4c(void);
 void func_0209be50(struct Unk0209ba74 *a0);
+
+struct Unk0209c42cX;
+struct Unk0209ba74;
+
+struct Unk0209c42cX {
+    /* 0 */ u16 mUnk_00;
+    /* 2 */ u16 mUnk_02;
+    /* 4 */ u16 mUnk_04;
+    /* 6 */ u16 mUnk_06;
+};
+
+void func_0209c42c(struct Unk0209ba74 *a0);
+
+#include "code_02085d14.h"
+
+struct Unk0209ba74;
+struct Unk0209cfb4Y;
+struct Unk020f240cT;
+
+struct Unk0209cfb4Y {
+    /* 0 */ u16 mUnk_00;
+    /* 2 */ u16 mUnk_02;
+    /* 4 */ s32 mUnk_04;
+};
+
+void func_0209cd9c(struct Unk0209ba74 *a0);
+void func_0209cfb4(struct Unk0209ba74 *a0, Unk02085d14 *a1, struct Unk020f240cT *a2);

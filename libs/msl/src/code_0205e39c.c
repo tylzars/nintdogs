@@ -7,6 +7,7 @@
 #include "code_0207ff8c.h"
 #include "reentrant_thread_mutex.h"
 #include "thread_creation_and_scheduling.h"
+#include "code_0207f3ec.h"
 
 void (*data_0214da88)(void);
 s32 (*data_0214da8c)();
@@ -36,18 +37,18 @@ void func_0205e51c(s32 a0) {
 }
 
 static inline u32 func_0205e3e8_inline(void) {
-    return gThreadSystem.mUnk_08->mId;
+    return gThreadSystem.mCurrent->mId;
 }
 
 static inline void func_0205e3e8_inline2(s32 a0) {
     if (func_0207ffb4(&data_0214dbe0[a0]) == 0) {
-        data_0214db98[a0] = gThreadSystem.mUnk_08->mId;
+        data_0214db98[a0] = gThreadSystem.mCurrent->mId;
         data_0214dbbc[a0] = 1;
     } else if (data_0214db98[a0] == func_0205e3e8_inline()) {
         data_0214dbbc[a0]++;
     } else {
         LockMutex(&data_0214dbe0[a0]);
-        data_0214db98[a0] = gThreadSystem.mUnk_08->mId;
+        data_0214db98[a0] = gThreadSystem.mCurrent->mId;
         data_0214dbbc[a0] = 1;
     }
 }

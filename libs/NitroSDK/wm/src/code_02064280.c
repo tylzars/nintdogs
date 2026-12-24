@@ -1,6 +1,6 @@
 #include "code_02064280.h"
 #include "console_type_detection.h"
-#include "code_02063de0.h"
+#include "wireless_library_init_and_messaging.h"
 
 void DC_InvalidateRange(void *startAddr, u32 nBytes);
 WMArm9Buf *func_02063dd0(void);

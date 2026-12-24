@@ -22,7 +22,7 @@
 #include "code_020428cc.h"
 #include "itcm/code_01ff8058.h"
 #include "main/code_02037130.h"
-#include "ov003/code_02195e78.h"
+#include "ov003/code_0218c834.h"
 
 static inline u16 func_0200faec_inline(u16 a0) {
     struct Unk0214da84 *v1 = data_0214da84;

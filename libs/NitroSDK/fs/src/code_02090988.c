@@ -20,10 +20,8 @@
 #include "code_02088ee4.h"
 #include "code_02089a4c.h"
 #include "code_0208e408.h"
-#include "code_0208f0e4.h"
-#include "code_0208fda4.h"
 #include "code_020915a8.h"
-#include "code_0209649c.h"
+#include "code_02094890.h"
 #include "itcm/code_01ffd8f8.h"
 
 struct Unk021544dc *func_02091590(void) {

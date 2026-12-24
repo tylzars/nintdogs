@@ -14,7 +14,6 @@
 #include "code_020682a4.h"
 #include "code_020a9a88.h"
 #include "code_020aa218.h"
-#include "code_020aa73c.h"
 #include "code_020bc788.h"
 #include "code_020bd278.h"
 #include "fixed_divide_and_square_root.h"
@@ -22,7 +21,7 @@
 #include "main/code_0203ec80.h"
 #include "main/code_020ca3a8.h"
 #include "main/code_020ca670.h"
-#include "main/code_020d73dc.h"
+#include "main/code_020d6808.h"
 #include "ov004/code_0216c0c4.h"
 #include "ov004/code_0216caec.h"
 

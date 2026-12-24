@@ -27,8 +27,6 @@
 #include "main/code_020f8248.h"
 #include "main/code_020f83fc.h"
 #include "main/code_020f8f04.h"
-#include "main/code_020fa374.h"
-#include "main/code_020faa90.h"
 #include "main/code_020fad68.h"
 #include "main/code_020fadd4.h"
 #include "main/code_020fb634.h"

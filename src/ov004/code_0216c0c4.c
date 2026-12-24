@@ -12,9 +12,9 @@
 #include "main/code_020c9720.h"
 #include "main/code_020ca3a8.h"
 #include "main/code_020ca670.h"
-#include "main/code_020d73dc.h"
+#include "main/code_020d6808.h"
 #include "main/code_02115084.h"
-#include "main/code_020c729c.h"
+#include "main/code_020c6858.h"
 #include "main/code_020c78f4.h"
 #include "code_0205ece8.h"
 #include "code_0207e0d0.h"
@@ -22,6 +22,7 @@
 #include "itcm/code_01ffde40.h"
 #include "ov004/code_0216d62c.h"
 #include "ov004/code_0216d79c.h"
+#include "main/data_02132260.h"
 
 struct Unkov004_0216e3c4B *data_ov004_0216e3c4;
 

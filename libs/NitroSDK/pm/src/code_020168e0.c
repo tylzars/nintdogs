@@ -13,7 +13,7 @@
 #include "code_02034b38.h"
 #include "code_0203574c.h"
 #include "code_0203de80.h"
-#include "ov003/code_02195e78.h"
+#include "ov003/code_0218c834.h"
 #include "code_020142a4.h"
 
 static inline s32 func_02017384_inline(struct Unk0200cf88 *a0) {

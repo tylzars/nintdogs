@@ -14,7 +14,7 @@
 #include "code_02090988.h"
 #include "code_020915a8.h"
 #include "code_020927e0.h"
-#include "code_0209649c.h"
+#include "code_02094890.h"
 #include "itcm/code_01ffd8f8.h"
 
 static inline s32 func_020920d4_inline(void) {

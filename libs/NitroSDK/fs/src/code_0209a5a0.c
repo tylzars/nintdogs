@@ -11,6 +11,7 @@
 #include "main/code_020cfe78.h"
 #include "main/code_020ff1b4.h"
 #include "main/code_020ff908.h"
+#include "main/data_021479ec.h"
 
 void func_0209b15c(void) {}
 

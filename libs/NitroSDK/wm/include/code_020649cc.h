@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "code_02063de0.h"
+#include "wireless_library_init_and_messaging.h"
 
 #define WIRELESS_DATA_SHARING_MAX_SET_LENGTH 0x1fc
 #define WIRELESS_DATA_SHARING_RING_LAST_INDEX 3

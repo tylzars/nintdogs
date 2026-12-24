@@ -22,63 +22,11 @@ src/ov006/code_0215b438.c:
 
 // provisional: file name and boundaries
 src/ov006/code_0215c4a4.c:
-    .text       start:0x0215c4a4 end:0x0215c720
-
-// provisional: file name and boundaries
-src/ov006/code_0215c720.c:
-    .text       start:0x0215c720 end:0x0215cdc8
-
-// provisional: file name and boundaries
-src/ov006/code_0215cdc8.c:
-    .text       start:0x0215cdc8 end:0x0215cfa8
-
-// provisional: file name and boundaries
-src/ov006/code_0215cfa8.c:
-    .text       start:0x0215cfa8 end:0x0215d188
-
-// provisional: file name and boundaries
-src/ov006/code_0215d188.c:
-    .text       start:0x0215d188 end:0x0215d798
-
-// provisional: file name and boundaries
-src/ov006/code_0215d798.c:
-    .text       start:0x0215d798 end:0x0215e148
-
-// provisional: file name and boundaries
-src/ov006/code_0215e148.c:
-    .text       start:0x0215e148 end:0x0215e870
-
-// provisional: file name and boundaries
-src/ov006/code_0215e870.c:
-    .text       start:0x0215e870 end:0x0215f524
-
-// provisional: file name and boundaries
-src/ov006/code_0215f524.c:
-    .text       start:0x0215f524 end:0x0215f7d8
-
-// provisional: file name and boundaries
-src/ov006/code_0215f7d8.c:
-    .text       start:0x0215f7d8 end:0x02160088
+    .text       start:0x0215c4a4 end:0x02160088
 
 // provisional: file name and boundaries
 src/ov006/code_02160088.c:
-    .text       start:0x02160088 end:0x02160a3c
-
-// provisional: file name and boundaries
-src/ov006/code_02160a3c.c:
-    .text       start:0x02160a3c end:0x021613b4
-
-// provisional: file name and boundaries
-src/ov006/code_021613b4.c:
-    .text       start:0x021613b4 end:0x02161bdc
-
-// provisional: file name and boundaries
-src/ov006/code_02161bdc.c:
-    .text       start:0x02161bdc end:0x02161f1c
-
-// provisional: file name and boundaries
-src/ov006/code_02161f1c.c:
-    .text       start:0x02161f1c end:0x021625d0
+    .text       start:0x02160088 end:0x021625d0
 
 // provisional: file name and boundaries
 src/ov006/code_021625d0.c:

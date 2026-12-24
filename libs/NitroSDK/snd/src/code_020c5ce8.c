@@ -1,5 +1,5 @@
 #include "code_020c5ce8.h"
-#include "code_02063fc0.h"
+#include "wireless_library_init_and_messaging.h"
 #include "code_020c5464.h"
 
 s32 func_020c5d64(void) {

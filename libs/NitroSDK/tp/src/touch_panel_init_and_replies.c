@@ -1,7 +1,7 @@
 #include "touch_panel_init_and_replies.h"
 #include "types.h"
 #include "touch_panel_calibration_and_sampling.h"
-#include "code_02063de0.h"
+#include "wireless_library_init_and_messaging.h"
 #include "fifo_callback_and_command_translation.h"
 
 void TPi_TpCallback(u32 tag, u32 data, BOOL err);

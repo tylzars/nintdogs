@@ -5,13 +5,11 @@
 #include "code_0201ca60.h"
 #include "code_02085d7c.h"
 #include "code_0208d820.h"
-#include "code_0208fda4.h"
+#include "code_0208e408.h"
 #include "main/code_020ed8a0.h"
 #include "main/code_020f8f04.h"
 #include "ov001/code_0215a0a0_ov001.h"
 #include "ov001/code_0215ae1c.h"
-#include "ov001/code_0215b958.h"
-#include "ov001/code_0215bb70.h"
 
 void func_ov001_0215a99c(void) {
     s32 v;

@@ -22,7 +22,7 @@
 #include "code_020a7af4.h"
 #include "code_020a85bc.h"
 #include "code_020a8a94.h"
-#include "code_020ab418.h"
+#include "code_020aa218.h"
 #include "code_020aff08.h"
 #include "code_020b0e44.h"
 #include "code_020b182c.h"
@@ -33,12 +33,9 @@
 #include "code_020c3b7c.h"
 #include "main/code_020ca3a8.h"
 #include "main/code_020ca670.h"
-#include "main/code_020d73dc.h"
+#include "main/code_020d6808.h"
 #include "main/code_021143e8.h"
 #include "main/code_02114674.h"
-#include "main/code_0211cf40.h"
-#include "main/code_0211d2d8.h"
-#include "main/code_0211d8f4.h"
 #include "ov004/code_0215a0a0_ov004.h"
 
 struct Unk0214b4f4 data_0214b4f4 = {{0, 0, 0, 1, 1, 0x4ce}};

@@ -18,7 +18,7 @@
 #include "itcm/code_01ff8058.h"
 #include "ov005/code_0215db2c.h"
 #include "ov005/code_0215e51c.h"
-#include "ov005/code_02164d60.h"
+#include "ov005/code_02164b18.h"
 #include "code_02074848.h"
 
 void func_ov005_0215dafc(void *a0) {

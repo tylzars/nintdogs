@@ -7,7 +7,7 @@
 #include "code_0200cb28.h"
 #include "code_020681f8.h"
 #include "fixed_divide_and_square_root.h"
-#include "ov006/code_02160a3c.h"
+#include "ov006/code_02160088.h"
 #include "code_02099940.h"
 #include "code_0209a3ac.h"
 #include "code_0209a094.h"

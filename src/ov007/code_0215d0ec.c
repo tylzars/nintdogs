@@ -24,7 +24,7 @@
 #include "code_020c089c.h"
 #include "main/code_020042d8.h"
 #include "main/code_020a2428.h"
-#include "main/code_020c729c.h"
+#include "main/code_020c6858.h"
 #include "main/code_020c78f4.h"
 #include "main/code_020c8af0.h"
 #include "main/code_020c9180.h"
@@ -41,7 +41,6 @@
 #include "main/code_020d44f4.h"
 #include "ov007/code_0215a0a0_ov007.h"
 #include "ov007/code_0215b578.h"
-#include "ov007/code_0215c1e8.h"
 #include "ov007/code_0215da98.h"
 #include "registers.h"
 

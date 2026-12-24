@@ -2,7 +2,7 @@
 #include "code_0206810c.h"
 #include "code_020681f8.h"
 #include "code_02067ef8.h"
-#include "code_020aa73c.h"
+#include "code_020aa218.h"
 #include "itcm/code_01ff8058.h"
 
 const s32 data_021317fc[6] = {0, 1, 1, 1, 1, 1};

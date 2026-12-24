@@ -13,7 +13,7 @@
 #include "code_02041bfc.h"
 #include "code_02043418.h"
 #include "code_0206cbc4.h"
-#include "code_02076b9c.h"
+#include "code_02075030.h"
 #include "code_0205ece8.h"
 #include "code_0206a6b4.h"
 #include "itcm/code_01ffb34c.h"
@@ -21,12 +21,10 @@
 #include "code_02088dd0.h"
 #include "code_02088ee4.h"
 #include "code_02089a4c.h"
-#include "code_0208a664.h"
 #include "main/code_020042d8.h"
 #include "main/code_0203ec80.h"
 #include "main/code_020c665c.h"
 #include "main/code_020c6858.h"
-#include "main/code_020c729c.h"
 #include "main/code_020c78f4.h"
 #include "main/code_020c7e18.h"
 #include "main/code_020c8354.h"
@@ -38,6 +36,8 @@
 #include "ov008/code_0215a0a0_ov008.h"
 #include "ov011/code_0215ad84.h"
 #include "main/data_0213aa1c.h"
+#include "main/data_02130384.h"
+#include "main/data_0212c9dc.h"
 
 const u8 data_ov011_0215b328[16] = "tail2";
 const u8 data_ov011_0215b348[16] = "tail3";

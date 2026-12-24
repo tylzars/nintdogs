@@ -4,15 +4,13 @@
 #include "code_02005a68.h"
 #include "code_0201ca60.h"
 #include "code_0206cbc4.h"
-#include "code_0208fda4.h"
+#include "code_0208e408.h"
 #include "code_0209b160.h"
 #include "code_0209b8b4.h"
 #include "code_0209be34.h"
 #include "code_0209d0ac.h"
-#include "code_0209dc90.h"
 #include "code_020a0bf0.h"
 #include "code_020a166c.h"
-#include "main/code_0209e17c.h"
 #include "main/code_020a05c8.h"
 #include "main/code_020d21e4.h"
 #include "main/code_020ece5c.h"
@@ -34,7 +32,7 @@
 #include "main/code_02103240.h"
 #include "main/code_02103658.h"
 #include "screen_data_unpack.h"
-#include "code_0209ef38.h"
+#include "code_0209ea14.h"
 #include "code_0209f674.h"
 
 u8 data_0213dfe4[20] = "/recycle_group.bnbl";
@@ -45,7 +43,6 @@ u8 data_0213e03c[24] = "/item_group_obj.NCLR";
 u8 data_0213e054[24] = "/recycle_group_bg.NCLR";
 u8 data_0213e06c[24] = "/recycle_group_bg.NCGR";
 
-#pragma explicit_zero_data off
 u8 data_0213e088[20] = "/recycle_group.NSCR";
 u8 data_0213e09c[24] = "/ht_shopUp_bg_02.NCLR";
 u8 data_0213e0b4[24] = "/ht_shopUp_bg_02.NCGR";

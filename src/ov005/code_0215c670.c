@@ -15,7 +15,7 @@
 #include "code_020681f8.h"
 #include "fixed_divide_and_square_root.h"
 #include "itcm/code_01ff8058.h"
-#include "ov005/code_02164d60.h"
+#include "ov005/code_02164b18.h"
 #include "code_02074848.h"
 
 static inline struct Unk021249c8 *func_ov005_0215c9ac_inline(s32 a0) {

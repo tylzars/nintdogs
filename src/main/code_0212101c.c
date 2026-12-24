@@ -9,7 +9,7 @@
 #include "code_02099940.h"
 #include "code_0209a3ac.h"
 #include "code_0209a094.h"
-#include "code_0208fda4.h"
+#include "code_0208e408.h"
 #include "code_0209b160.h"
 #include "code_0209b8b4.h"
 #include "code_0209be34.h"
@@ -57,8 +57,6 @@ u8 data_0214b968[24] = "/fs_optionBirth_bg.NCLR";
 u8 data_0214b980[24] = "/fs_optionBirth_bg.NCGR";
 u8 data_0214b998[24] = "/fs_optionBirth_bg.NSCR";
 u8 data_0214b9b0[20] = "/fs_option_bg.NSCR";
-
-#pragma explicit_zero_data off
 
 void func_02121430(struct Unk02120a10 *a0) {
     s32 v2;

@@ -16,7 +16,7 @@
 #include "code_02038ce8.h"
 #include "code_0203de80.h"
 #include "main/code_02037130.h"
-#include "ov003/code_0219687c.h"
+#include "ov003/code_0218c834.h"
 
 s32 func_ov003_0218c730(struct Unk0200cf88 *a0) {
     s32 v1;

@@ -2,6 +2,7 @@
 #include "code_0205e39c.h"
 #include "code_02065194.h"
 #include "thread_creation_and_scheduling.h"
+#include "code_0207f3ec.h"
 
 s32 func_0207ffb4(OSMutex *a0) {
     s32 v1;
@@ -11,7 +12,7 @@ s32 func_0207ffb4(OSMutex *a0) {
 
     v1 = OS_DisableInterrupts();
     v2 = a0->mHolder;
-    v3 = gThreadSystem.mUnk_08;
+    v3 = gThreadSystem.mCurrent;
     if (v2 == 0) {
         a0->mHolder = v3;
         v4 = 1;

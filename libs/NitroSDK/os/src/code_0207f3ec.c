@@ -1,7 +1,215 @@
 #include "code_0207f3ec.h"
-#include "code_0207f4a0.h"
+#include "console_type_detection.h"
+#include "code_020802f8.h"
+#include "code_0207ed20.h"
+#include "code_0207f39c.h"
+#include "code_02065194.h"
+#include "code_0207f9bc.h"
+#include "code_02080ca4.h"
+#include "reentrant_thread_mutex.h"
+#include "thread_creation_and_scheduling.h"
 
-void InsertThreadToList(OSThread *thread);
+u32 data_02153e70;
+OSThread data_02153f60;
+u32 data_02153ff4[200 / 4];
+
+u32 OSi_Initialized;
+
+void func_0207f83c(void) {
+    s32 i;
+    u8 *v1;
+    s32 v2;
+    u8 *v3;
+
+    if (data_02153e70 != 0) {
+        return;
+    }
+    data_02153e70 = 1;
+    for (i = 0; i < 16; i++) {
+        gThreadSystem.mThreadTable[i] = 0;
+    }
+    gCurrentThreadRef = &gThreadSystem.mCurrent;
+    data_02153f60.mPriority = 16;
+    data_02153f60.mId = 0;
+    data_02153f60.mState = 1;
+    data_02153f60.mNext = 0;
+    data_02153f60.mProfiler = 0;
+    gThreadSystem.mThreadTable[0] = &data_02153f60;
+    gThreadSystem.mList = &data_02153f60;
+    gThreadSystem.mCurrent = &data_02153f60;
+    v2 = (s32) SDK_SYS_STACKSIZE;
+    if (v2 == 0) {
+        v1 = (u8 *) (0x27c0be0 - v2);
+    } else {
+        v1 = DTCM_STACKS_END - (u32) SDK_IRQ_STACKSIZE - v2;
+    }
+    v3 = DTCM_STACKS_END - (u32) SDK_IRQ_STACKSIZE;
+    data_02153f60.mStackTop = v3;
+    data_02153f60.mStackBottom = v1;
+    data_02153f60.mStackWarningOffset = 0;
+    *(u32 *) (v3 - 4) = 0xfddb597d;
+    *(u32 *) data_02153f60.mStackBottom = 0x7bf9dd5b;
+    data_02153f60.mExitQueue = 0;
+    gThreadSystem.mUnk_02 = 16;
+    gThreadSystem.mIsNeedRescheduling = 0;
+    gThreadSystem.mUnk_04 = 0;
+    ((OSSystemWork *) 0x027ffc00)->mUnk_3a0 = (struct OSThreadInfo *) &gThreadSystem;
+    SetSwitchThreadCallback(0);
+    CreateThread(&gIdleThread, func_0207f39c, 0, data_02153ff4 + 200 / 4, 200, 31);
+    gIdleThread.mPriority = 32;
+    gIdleThread.mState = 1;
+}
+
+extern ThreadSystem gThreadSystem;
+u32 OS_RestoreInterrupts(u32 a);
+void func_0207f6d8(void);
+u32 OS_DisableInterrupts(void);
+void ThreadInitContext(OSThread *a, void (*b)(void *), u8 *c);
+void MIi_CpuClear32(u32 a0, void *a1, u32 a2);
+
+void CreateThread(OSThread *thread, void (*proc)(void *), void *arg, void *stackTop, u32 stackSize, u32 priority) {
+    u32 enabled = OS_DisableInterrupts();
+    s32 i = FindFreeThreadId();
+    u8 *top = stackTop;
+    u8 *stackBottom;
+    volatile u32 z;
+
+    if (i < 0) {
+        OS_RestoreInterrupts(enabled);
+        return;
+    }
+    thread->mPriority = priority;
+    thread->mId = i;
+    thread->mState = 0;
+    thread->mProfiler = 0;
+    gThreadSystem.mThreadTable[i] = thread;
+    InsertThreadToList(thread);
+    thread->mStackTop = top;
+    stackBottom = top - stackSize;
+    thread->mStackBottom = stackBottom;
+    thread->mStackWarningOffset = 0;
+    *(u32 *) (thread->mStackTop - 4) = 0xfddb597d;
+    *(u32 *) thread->mStackBottom = 0x7bf9dd5b;
+    thread->mExitQueue = 0;
+    ThreadInitContext(thread, proc, top - 4);
+    thread->mR0 = (u32) arg;
+    thread->mLr = func_0207f6d8;
+    z = 0;
+    MIi_CpuClear32(z, stackBottom + 4, stackSize - 8);
+    thread->mQueue = 0;
+    thread->mMutexQueue.mHead = 0;
+    thread->mMutexQueue.mTail = 0;
+    OS_RestoreInterrupts(enabled);
+}
+
+extern ThreadSystem gThreadSystem;
+
+void func_0207f6d8(void) {
+    OSThread *v1;
+
+    OS_DisableInterrupts();
+    v1 = *gCurrentThreadRef;
+    UnlockAllMutex(v1);
+    RemoveThreadFromList(v1);
+    gThreadSystem.mThreadTable[v1->mId] = 0;
+    v1->mState = 2;
+    WakeupThread(&v1->mExitQueue);
+    func_0207f4bc();
+    func_02080ca4();
+}
+
+u32 OS_DisableInterrupts(void);
+void func_0207f4bc(void);
+u32 OS_RestoreInterrupts(u32 a);
+extern ThreadSystem gThreadSystem;
+
+void SleepThread(u16 *queue) {
+    u32 enabled = OS_DisableInterrupts();
+    OSThread *thread = *gCurrentThreadRef;
+
+    if (queue != 0) {
+        *queue |= (u16) (1 << thread->mId);
+    }
+    thread->mState = 0;
+    func_0207f4bc();
+    OS_RestoreInterrupts(enabled);
+}
+
+void WakeupThread(u16 *queue) {
+    u32 enabled = OS_DisableInterrupts();
+    u32 waiting = *queue;
+
+    if (waiting != 0) {
+        OSThread *thread = gThreadSystem.mList;
+
+        while (thread != 0) {
+            if (waiting & (1 << thread->mId)) {
+                thread->mState = 1;
+            }
+            thread = thread->mNext;
+        }
+        *queue = 0;
+        func_0207f4bc();
+    }
+    OS_RestoreInterrupts(enabled);
+}
+
+void OS_WakeupThreadDirect(OSThread *thread) {
+    u32 enabled = OS_DisableInterrupts();
+
+    thread->mState = 1;
+    func_0207f4bc();
+    OS_RestoreInterrupts(enabled);
+}
+
+OSThread *SelectThread(void) {
+    OSThread *thread;
+
+    for (thread = gThreadSystem.mList; thread != 0 && thread->mState != 1; thread = thread->mNext) {
+    }
+    return thread;
+}
+
+s32 data_02153e68;
+SwitchThreadCallback data_02153e74;
+
+OSThread **gCurrentThreadRef;
+
+void func_0207f4bc(void) {
+    OSThread *v2;
+    OSThread *v3;
+    ThreadSystem *v1 = &gThreadSystem;
+
+    if (data_02153e68 != 0) {
+        return;
+    }
+    if (v1->mUnk_04 != 0 || OS_GetProcMode() == 0x12) {
+        v1->mIsNeedRescheduling = 1;
+        return;
+    }
+    v2 = *gCurrentThreadRef;
+    v3 = SelectThread();
+    if (v2 == v3 || v3 == 0) {
+        return;
+    }
+    if (OS_SaveContext(v2) != 0) {
+        return;
+    }
+    if (data_02153e74 != 0) {
+        data_02153e74(v2, v3);
+    }
+    if (v1->mSwitchCallback != 0) {
+        v1->mSwitchCallback(v2, v3);
+    }
+    gThreadSystem.mCurrent = v3;
+    OS_LoadContext(v3);
+}
+
+void func_0207f4a0(OSThread *a0, s32 a1) {
+    a0->mStackWarningOffset = a1;
+    *(u32 *) (a0->mStackBottom + a0->mStackWarningOffset) = 0x597dfbd9;
+}
+
 extern ThreadSystem gThreadSystem;
 u32 OS_RestoreInterrupts(u32 a);
 u32 OS_DisableInterrupts(void);

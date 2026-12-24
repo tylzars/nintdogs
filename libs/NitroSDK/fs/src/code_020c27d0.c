@@ -23,8 +23,6 @@
 #include "code_020af390.h"
 #include "code_020b23f4.h"
 #include "code_020b2a54.h"
-#include "code_020b300c.h"
-#include "code_020b4840.h"
 #include "code_020b81d8.h"
 #include "code_020b970c.h"
 #include "code_020ba0b0.h"

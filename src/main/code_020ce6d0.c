@@ -14,16 +14,10 @@
 #include "main/code_020c8af0.h"
 #include "main/code_020c9180.h"
 #include "reset_interrupts_halt_5.h"
-
-const struct Unk02131554 data_02131554[20] = {
-    {-1, -1}, {4, 6}, {4, 7}, {3, 7},  {4, 11}, {4, 20}, {3, 31}, {4, 0}, {4, 17}, {3, 6},
-    {4, 14},  {4, 8}, {3, 1}, {4, 21}, {4, 12}, {3, 0},  {4, 1},  {4, 2}, {4, 19}, {4, 18},
-};
+#include "main/data_021314d4.h"
 
 const s32 data_02130e14[15] = {0x63,   0x12b,  0x3e7,  0x7cf,  0xbb7,   0x1387,  0x1b57, 0x270f,
                                0x3a97, 0x4e1f, 0x752f, 0xc34f, 0x1116f, 0x1869e, 0x1869f};
-const s32 data_02131504[20] = {0,      0x7d0,  0xfa0,  0x1770, 0x1f40, 0x2710, 0x2ee0, 0x36b0, 0x3e80, 0x4650,
-                               0x4e20, 0x55f0, 0x61a8, 0x7530, 0x88b8, 0x9c40, 0xafc8, 0xc350, -1,     -1};
 
 void func_020cf170(void *a0) {
     MIi_CpuCopy16(data_02159e38->mUnk_141c->mUnk_04, a0, 0x5c);
@@ -102,8 +96,6 @@ s32 func_020cef64(void) {
     }
     return v1;
 }
-
-const s32 data_021314ec = 100000;
 
 s32 func_020cef48(void) {
     return data_02159e38->mUnk_141c->mUnk_60.mUnk_18;

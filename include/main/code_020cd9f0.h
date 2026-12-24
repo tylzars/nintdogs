@@ -74,11 +74,6 @@ struct Unk02131554 {
     /* 2 */ s16 mUnk_02;
 };
 
-extern const u16 data_021314d8;
-extern const u16 data_021314e4;
-extern const u16 data_021314e8;
-extern const struct Unk02131554 data_02131554[];
-
 void func_020cd9f0(void *a0);
 void func_020cdee8(struct Unk020cdee8 *a0, struct Unk020cdee8B *a1);
 s32 func_020cdf30(void);

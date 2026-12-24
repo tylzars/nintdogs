@@ -1,5 +1,5 @@
 #include "wireless_state_connection_and_data_requests.h"
-#include "code_02063de0.h"
+#include "wireless_library_init_and_messaging.h"
 #include "code_020647a0.h"
 
 void DC_InvalidateRange(void *startAddr, u32 nBytes);

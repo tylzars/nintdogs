@@ -25,7 +25,7 @@
 #include "code_02085c58.h"
 #include "code_02085d14.h"
 #include "code_02088ee4.h"
-#include "code_0208b340.h"
+#include "code_02089a4c.h"
 #include "code_0208c130.h"
 #include "code_0209b160.h"
 #include "code_0209b8b4.h"
@@ -36,9 +36,8 @@
 #include "code_020af390.h"
 #include "fixed_arctangent.h"
 #include "itcm/code_01ff8058.h"
-#include "main/code_0208ad24.h"
 #include "main/code_020d21e4.h"
-#include "main/code_020d73dc.h"
+#include "main/code_020d6808.h"
 #include "main/code_02115084.h"
 #include "main/code_02115c1c.h"
 #include "main/code_02116be0.h"
@@ -46,10 +45,7 @@
 #include "main/code_0211800c.h"
 #include "screen_data_unpack.h"
 #include "code_02074848.h"
-
-const struct Unk021317ac data_021317ac = {0x80, 0x80, 0x80, 0x40};
-
-const struct Unk021317a8 data_021317a8 = {0x7a, 0xac};
+#include "main/data_021317a8.h"
 
 static inline s32 func_02117310_inline(const struct Unk02117310B *a0) {
     return a0->mUnk_38;

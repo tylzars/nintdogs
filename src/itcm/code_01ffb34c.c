@@ -18,7 +18,7 @@
 #include "code_02066fe4.h"
 #include "code_0206810c.h"
 #include "code_020681f8.h"
-#include "code_0208a664.h"
+#include "code_02089a4c.h"
 #include "code_020a54c0.h"
 #include "code_020a5ee4.h"
 #include "code_020a60fc.h"
@@ -31,7 +31,6 @@
 #include "main/code_0203ec80.h"
 #include "main/code_020c665c.h"
 #include "main/code_020c6858.h"
-#include "main/code_020c729c.h"
 #include "main/code_020c78f4.h"
 #include "main/code_020c8af0.h"
 #include "main/code_020c9180.h"
@@ -49,6 +48,7 @@
 #include "code_0209a3ac.h"
 #include "code_0209a094.h"
 #include "data_02134fa8.h"
+#include "main/data_0212c9dc.h"
 
 s16 data_02139a84[5] = {0, 1, 2, 3, 3};
 

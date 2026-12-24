@@ -3,6 +3,7 @@
 #include "code_0207ff8c.h"
 #include "reentrant_thread_mutex.h"
 #include "thread_creation_and_scheduling.h"
+#include "code_0207f3ec.h"
 
 void (*data_0214df94[7])(s32);
 
@@ -148,18 +149,18 @@ char *func_02061f00(const char *a0, s32 a1) {
 }
 
 static inline u32 func_02061db0_inline(void) {
-    return gThreadSystem.mUnk_08->mId;
+    return gThreadSystem.mCurrent->mId;
 }
 
 static inline void func_02061db0_inline2(s32 a0) {
     if (func_0207ffb4(&data_0214dbe0[a0]) == 0) {
-        data_0214db98[a0] = gThreadSystem.mUnk_08->mId;
+        data_0214db98[a0] = gThreadSystem.mCurrent->mId;
         data_0214dbbc[a0] = 1;
     } else if (data_0214db98[a0] == func_02061db0_inline()) {
         data_0214dbbc[a0]++;
     } else {
         LockMutex(&data_0214dbe0[a0]);
-        data_0214db98[a0] = gThreadSystem.mUnk_08->mId;
+        data_0214db98[a0] = gThreadSystem.mCurrent->mId;
         data_0214dbbc[a0] = 1;
     }
 }

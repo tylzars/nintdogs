@@ -7,11 +7,11 @@
 #include "code_02026bfc.h"
 #include "code_02027884.h"
 #include "code_02081aec.h"
-#include "code_020ab418.h"
+#include "code_020aa218.h"
 #include "fixed_vector_math_4.h"
 #include "itcm/code_01ffd8f8.h"
 #include "ov005/code_0215eb94.h"
-#include "ov005/code_02164d60.h"
+#include "ov005/code_02164b18.h"
 
 void func_ov005_02165bf0(struct Unk020b2748 *a0, void *a1) {
     struct Unkov005_021639d8 *v1;

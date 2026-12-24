@@ -8,8 +8,6 @@ struct Unk020cf000;
 struct Unk020cf098;
 
 extern const s32 data_02130e14[];
-extern const s32 data_021314ec;
-extern const s32 data_02131504[];
 
 void func_020ce6d0(s32 a0);
 s32 func_020ce710(void);

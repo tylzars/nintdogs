@@ -1,5 +1,5 @@
 #include "code_0206ed14.h"
-#include "code_0207010c.h"
+#include "code_02070054.h"
 
 WBTBlockInfoList *func_02070064(void);
 s32 WBT_CalcPacketbitmapSize(s32 a);

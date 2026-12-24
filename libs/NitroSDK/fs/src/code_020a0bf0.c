@@ -4,8 +4,8 @@
 #include "code_0200347c.h"
 #include "code_02005a68.h"
 #include "code_0201ca60.h"
-#include "code_0208fda4.h"
-#include "code_0209dc90.h"
+#include "code_0208e408.h"
+#include "code_0209d0ac.h"
 #include "main/code_02102570.h"
 #include "main/code_02102e30.h"
 

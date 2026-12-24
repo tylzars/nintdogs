@@ -1,6 +1,5 @@
 #include "code_0206fc80.h"
-#include "code_02070074.h"
-#include "code_0207010c.h"
+#include "code_02070054.h"
 
 u32 OS_RestoreInterrupts(u32 a);
 u32 OS_DisableInterrupts(void);

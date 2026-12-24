@@ -37,9 +37,6 @@
 #include "code_0200d7d0.h"
 #include "ov006/code_0215b438.h"
 #include "ov006/code_0215c4a4.h"
-#include "ov006/code_0215c720.h"
-#include "ov006/code_0215cdc8.h"
-#include "ov006/code_0215d798.h"
 
 struct Unk020c93d4;
 struct Unk020c95fcV;

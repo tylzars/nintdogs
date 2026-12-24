@@ -88,6 +88,4 @@ struct Unk021317a8 {
     /* 1 */ u8 mUnk_01;
 };
 
-extern const struct Unk021317a8 data_021317a8;
-
 void func_02117310(struct Unk02117310 *a0, struct Unk0207d42cB **a1, s32 a2);

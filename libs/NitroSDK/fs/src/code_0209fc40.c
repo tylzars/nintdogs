@@ -4,15 +4,13 @@
 #include "code_02005a68.h"
 #include "code_0201ca60.h"
 #include "code_0206cbc4.h"
-#include "code_0208fda4.h"
+#include "code_0208e408.h"
 #include "code_0209b160.h"
 #include "code_0209b8b4.h"
 #include "code_0209be34.h"
 #include "code_0209d0ac.h"
-#include "code_0209dc90.h"
 #include "code_020a0bf0.h"
 #include "code_020a166c.h"
-#include "main/code_0209e17c.h"
 #include "main/code_020a05c8.h"
 #include "main/code_020d21e4.h"
 #include "main/code_020ece5c.h"
@@ -34,10 +32,8 @@
 #include "main/code_02103240.h"
 #include "main/code_02103658.h"
 #include "screen_data_unpack.h"
-#include "code_0209ef38.h"
+#include "code_0209ea14.h"
 #include "code_0209f674.h"
-
-#pragma explicit_zero_data off
 
 void func_020a0378(struct Unk0209fea8 *a0) {
     s32 v1;

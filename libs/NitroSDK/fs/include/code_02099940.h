@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "code_0200347c.h"
-#include "code_02063de0.h"
+#include "wireless_library_init_and_messaging.h"
 #include "thread_creation_and_scheduling.h"
 #include "main/code_020208f4.h"
 
@@ -137,7 +137,6 @@ struct Unk020cf4e4 {
     /* 3 */ s8 mUnk_03;
 };
 
-extern struct Unk021482b8 data_021482b8[];
 extern OSMessage data_02154f08[];
 extern s32 data_02154f0c;
 extern OSMessage data_02154f10[];

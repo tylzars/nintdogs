@@ -43,6 +43,7 @@
 #include "render_object_resources.h"
 #include "render_object_resources_2.h"
 #include "sound_archive_open_and_lookup.h"
+#include "main/data_02132260.h"
 
 const s32 data_02131750[22] = {0, 1, 2, 0, 2, 0, 0, 2, 0, 2, 2, 0, 2, 1, 0, 2, 0, 2, 2, 0, 2, 2};
 

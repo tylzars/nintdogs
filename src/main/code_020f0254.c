@@ -1,5 +1,5 @@
 #include "main/code_020f0254.h"
-#include "main/code_020efccc.h"
+#include "main/code_020ef7b8.h"
 #include "main/code_020f130c.h"
 #include "main/code_020f11f4.h"
 #include "main/code_020f017c.h"
@@ -17,7 +17,7 @@
 #include "code_0209be34.h"
 #include "code_0209f9c0.h"
 #include "code_0209fc40.h"
-#include "main/code_0209e17c.h"
+#include "code_0209d0ac.h"
 #include "main/code_020ca3a8.h"
 #include "main/code_020ca670.h"
 #include "main/code_020cad58.h"
@@ -42,15 +42,11 @@
 #include "main/code_02103240.h"
 #include "main/code_02103658.h"
 #include "screen_data_unpack.h"
-#include "code_0208f0e4.h"
-#include "code_0208fda4.h"
-#include "code_0209dc90.h"
-#include "code_0209d0ac.h"
+#include "code_0208e408.h"
 #include "code_0209ea14.h"
-#include "main/code_020ef118.h"
-#include "main/code_020ef7b8.h"
+#include "main/code_020eeffc.h"
 #include "main/code_020f48ec.h"
-#include "main/code_021018d0.h"
+#include "main/code_02100dd8.h"
 #include "main/code_021024a8.h"
 #include "main/code_0210759c.h"
 #include "main/code_02107b64.h"
@@ -413,8 +409,6 @@ void func_020f05e0(struct Unk020f05e0 *a0) {
             return;
     }
 }
-
-#pragma explicit_zero_data off
 
 u8 data_02144b50[20] = "/item_list_bg.NSCR";
 u8 data_02144b64[24] = "/item_detail_bg.NSCR";

@@ -9,7 +9,7 @@
 #include "code_02099940.h"
 #include "code_0209a3ac.h"
 #include "code_0209a094.h"
-#include "code_0208fda4.h"
+#include "code_0208e408.h"
 #include "code_0209b160.h"
 #include "code_0209b8b4.h"
 #include "code_0209be34.h"
@@ -42,8 +42,6 @@
 #include "main/code_02121014.h"
 #include "main/code_0211fe38.h"
 #include "main/code_02120804.h"
-
-#pragma explicit_zero_data off
 
 void func_02121b94(void) {}
 

@@ -3,7 +3,7 @@
 #include "card_rom_read_and_dma.h"
 #include "code_0200347c.h"
 #include "code_0205e39c.h"
-#include "code_02063fc0.h"
+#include "wireless_library_init_and_messaging.h"
 #include "code_02065194.h"
 #include "code_02065278.h"
 #include "code_020652a4.h"
@@ -15,7 +15,6 @@
 #include "code_02065fb0.h"
 #include "code_02066588.h"
 #include "code_0207f3ec.h"
-#include "code_0207f59c.h"
 #include "thread_creation_and_scheduling.h"
 #include "thread_scheduler_2.h"
 
@@ -65,7 +64,7 @@ void func_02065d54(u32 a0, u32 a1, u8 *a2, u32 a3, void (*a4)(void *), void *a5,
         func_02065508(func_02065e7c);
         return;
     }
-    v1->mUnk_d0 = gThreadSystem.mUnk_08;
+    v1->mUnk_d0 = gThreadSystem.mCurrent;
     func_02065e7c(v1);
 }
 
@@ -182,7 +181,7 @@ s32 func_020659e4(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5) {
         func_02065508(func_02065b94);
         return 1;
     }
-    gAccessState.mUnk_d0 = gThreadSystem.mUnk_08;
+    gAccessState.mUnk_d0 = gThreadSystem.mCurrent;
     func_02065b94(v1);
     return v1->mUnk_00->mResult == 0;
 }
@@ -206,7 +205,7 @@ s32 func_02065914(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
         func_02065508(func_02065ab4);
         return 1;
     }
-    gAccessState.mUnk_d0 = gThreadSystem.mUnk_08;
+    gAccessState.mUnk_d0 = gThreadSystem.mCurrent;
     func_02065ab4(v1);
     return v1->mUnk_00->mResult == 0;
 }
@@ -225,7 +224,7 @@ s32 func_0206582c(s32 a0) {
     func_0206563c(a0);
     v1->mUnk_28 = 0;
     v1->mUnk_2c = 0;
-    gAccessState.mUnk_d0 = gThreadSystem.mUnk_08;
+    gAccessState.mUnk_d0 = gThreadSystem.mCurrent;
     func_02066388(v1, 2, 1);
     v1->mUnk_00->mUnk_0c = 0;
     v1->mUnk_00->mUnk_10 = v1->mUnk_e0;
@@ -348,13 +347,13 @@ void func_02065508(void (*a0)()) {
     v2 = v1->mUnk_38;
     switch (v2) {
         case 0x20:
-            v2 = OS_GetThreadPriority(gThreadSystem.mUnk_08);
+            v2 = OS_GetThreadPriority(gThreadSystem.mCurrent);
             if (v2 != 0) {
                 v2--;
             }
             break;
         case 0x21:
-            v2 = OS_GetThreadPriority(gThreadSystem.mUnk_08);
+            v2 = OS_GetThreadPriority(gThreadSystem.mCurrent);
             if (v2 < 0x1f) {
                 v2++;
             }

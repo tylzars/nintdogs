@@ -9,7 +9,7 @@
 #include "code_02099940.h"
 #include "code_0209a3ac.h"
 #include "code_0209a094.h"
-#include "code_0208fda4.h"
+#include "code_0208e408.h"
 #include "code_0209b160.h"
 #include "code_0209b8b4.h"
 #include "code_0209be34.h"
@@ -72,7 +72,6 @@ u8 data_0214ba44[24] = "/fs_dogReport_obj.NCLR";
 u8 data_0214ba5c[24] = "/fs_dogReport_bg.NCLR";
 u8 data_0214ba74[24] = "/fs_dogReport_bg.NCGR";
 
-#pragma explicit_zero_data off
 u8 data_0214ba90[24] = "/fs_dogReport_bg.NSCR";
 
 void func_0212172c(struct Unk02120a10 *a0) {

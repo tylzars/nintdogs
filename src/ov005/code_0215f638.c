@@ -17,7 +17,6 @@
 #include "ov005/code_0215ee78.h"
 #include "ov005/code_02160250.h"
 #include "ov005/code_02160ecc.h"
-#include "ov005/code_02161ae0.h"
 
 s32 data_ov005_02165e80 = 0x1800;
 

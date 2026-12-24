@@ -24,7 +24,7 @@
 #include "main/code_0211c830.h"
 #include "main/code_0211e104.h"
 #include "ov004/code_0215a0a0_ov004.h"
-#include "ov004/code_02167b88.h"
+#include "ov004/code_021643d4.h"
 
 void func_ov004_02164254(struct Unk0200cf88 *a0) {
     s32 v1;

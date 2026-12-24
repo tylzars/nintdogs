@@ -21,7 +21,7 @@
 #include "itcm/code_01ffd8f8.h"
 #include "main/code_02037130.h"
 #include "main/code_020554bc.h"
-#include "ov003/code_02195e78.h"
+#include "ov003/code_0218c834.h"
 
 void func_0200e2ec(struct Unk0200cf88 *a0) {
     s32 v1;

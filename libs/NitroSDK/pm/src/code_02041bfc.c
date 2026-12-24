@@ -20,7 +20,6 @@
 #include "main/code_0203ec80.h"
 #include "main/code_020c665c.h"
 #include "main/code_020c6858.h"
-#include "main/code_020c729c.h"
 #include "main/code_020c78f4.h"
 #include "main/code_020c8af0.h"
 #include "main/code_020c9180.h"
@@ -28,9 +27,9 @@
 #include "main/code_020ca670.h"
 #include "main/code_020cf19c.h"
 #include "main/code_020cfe78.h"
-#include "main/code_020dcbf0.h"
+#include "main/code_020dc7dc.h"
 #include "ov004/code_0216c0c4.h"
-#include "ov006/code_0215f7d8.h"
+#include "ov006/code_0215c4a4.h"
 #include "main/data_0213aa1c.h"
 
 s32 data_02139a48 = 1;

@@ -14,6 +14,7 @@
 #include "main/code_020cd01c.h"
 #include "main/code_020cf19c.h"
 #include "main/code_020cfe78.h"
+#include "main/data_021314d4.h"
 
 s32 func_020ce6b4(void) {
     return data_02159e38->mUnk_141c->mUnk_60.mUnk_2a;
@@ -208,7 +209,3 @@ const struct Unk02131554 *func_020ce1d4(struct Unk020ce1d4 *a0) {
     }
     return v2;
 }
-
-const u16 data_021314d8 = 1;
-const u16 data_021314e4 = 4;
-const u16 data_021314e8 = 0;
