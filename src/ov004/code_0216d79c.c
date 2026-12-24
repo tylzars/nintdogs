@@ -72,7 +72,7 @@ static inline s32 func_ov004_0216da84_inline2(s32 a0, s32 a1) {
 
 void func_ov004_0216da84(s32 a0, MtxFx43 *a1, s32 a2) {
     struct Unk02027418 *v1;
-    struct Unk02027b28 *v2;
+    struct Unk0200cf88 *v2;
     s32 v3;
     enum { func_ov004_0216da84_enum } v4;
     u16 v7;
@@ -88,7 +88,7 @@ void func_ov004_0216da84(s32 a0, MtxFx43 *a1, s32 a2) {
     MtxFx43 b228;
 
     v1 = data_027c0b64;
-    v2 = (struct Unk02027b28 *) func_ov004_0216c5a8(v1->mUnk_dc);
+    v2 = func_ov004_0216c5a8(v1->mUnk_dc);
     func_020bd064(&v1->mUnk_88, a2, &b108);
     func_020bd064(&v1->mUnk_88, a2 + 1, &b120);
     VEC_Subtract(&b120, &b108, &b0);

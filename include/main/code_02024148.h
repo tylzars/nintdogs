@@ -3,7 +3,7 @@
 #include "types.h"
 #include "code_0200a638.h"
 
-struct Unk02027f7c;
+struct Unk0200cf88;
 
 struct Unk02024148B {
     /* 00 */ u8 pad_00[0x4];

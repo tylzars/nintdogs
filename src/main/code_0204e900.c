@@ -29,7 +29,7 @@ static inline u16 func_0204e900_inline2(void) {
 }
 
 static inline s32 func_0204e900_inline3(struct Unk0200cf88 *a0) {
-    struct Unk02027f7c *v1;
+    struct Unk0200cf88 *v1;
 
     v1 = func_02036258(a0);
     if ((func_0204469c() & 2) == 0) {
@@ -43,7 +43,7 @@ static inline s32 func_0204e900_inline3(struct Unk0200cf88 *a0) {
 }
 
 static inline s32 func_0204e900_inline4(struct Unk0200cf88 *a0) {
-    struct Unk02027f7c *v1;
+    struct Unk0200cf88 *v1;
 
     v1 = func_02036258(a0);
     if ((func_0204469c() & 0x20) == 0) {

@@ -2,6 +2,7 @@
 #include "code_02002e40.h"
 #include "code_0200347c.h"
 #include "code_02006724.h"
+#include "code_0200c0d8.h"
 #include "code_02027884.h"
 #include "code_02009688.h"
 #include "code_0206cbc4.h"
@@ -20,7 +21,7 @@ NNSGfdVramTransferTask *data_0214d754;
 s32 (*data_02138450[3])() = {(s32(*)()) func_020080c8, (s32(*)()) func_02008028, (s32(*)()) func_02007f88};
 
 void func_02008028(struct Unk020138fcB *a0) {
-    struct Unk02027f7c *v1;
+    struct Unk0200cf88 *v1;
     struct Unk02008028X b0;
 
     v1 = func_01ffdb08(1);
@@ -30,7 +31,7 @@ void func_02008028(struct Unk020138fcB *a0) {
     if (!a0) {
         return;
     }
-    b0.mUnk_00 = v1->mUnk_2e8B;
+    b0.mUnk_00 = v1->mUnk_2e8;
     b0.mUnk_00.y = 0;
     a0->mUnk_20 = b0.mUnk_00.x + (*a0->mUnk_18)->mUnk_04;
     a0->mUnk_24 = b0.mUnk_00.y + (*a0->mUnk_18)->mUnk_08;
@@ -38,7 +39,7 @@ void func_02008028(struct Unk020138fcB *a0) {
 }
 
 void func_02007f88(struct Unk020138fcB *a0) {
-    struct Unk02027f7c *v1;
+    struct Unk0200cf88 *v1;
     struct Unk02008028X b0;
 
     v1 = func_01ffdb08(2);
@@ -48,7 +49,7 @@ void func_02007f88(struct Unk020138fcB *a0) {
     if (!a0) {
         return;
     }
-    b0.mUnk_00 = v1->mUnk_2e8B;
+    b0.mUnk_00 = v1->mUnk_2e8;
     b0.mUnk_00.y = 0;
     a0->mUnk_20 = b0.mUnk_00.x + (*a0->mUnk_18)->mUnk_04;
     a0->mUnk_24 = b0.mUnk_00.y + (*a0->mUnk_18)->mUnk_08;
@@ -56,7 +57,7 @@ void func_02007f88(struct Unk020138fcB *a0) {
 }
 
 void func_02007efc(struct Unk020138fcB *a0) {
-    struct Unk02027f7c *v1;
+    struct Unk0200cf88 *v1;
     Vec3 *v2;
 
     v1 = func_01ffdb08(0);
@@ -70,11 +71,11 @@ void func_02007efc(struct Unk020138fcB *a0) {
     a0->mUnk_20 = v2->x + (*a0->mUnk_18)->mUnk_04;
     a0->mUnk_24 = v2->y + (*a0->mUnk_18)->mUnk_08;
     a0->mUnk_28 = v2->z + (*a0->mUnk_18)->mUnk_0c;
-    a0->mUnk_54 = (s16) func_02028120((struct Unk02027b28 *) v1);
+    a0->mUnk_54 = (s16) func_02028120(v1);
 }
 
 void func_02007e70(struct Unk020138fcB *a0) {
-    struct Unk02027f7c *v1;
+    struct Unk0200cf88 *v1;
     Vec3 *v2;
 
     v1 = func_01ffdb08(1);
@@ -88,11 +89,11 @@ void func_02007e70(struct Unk020138fcB *a0) {
     a0->mUnk_20 = v2->x + (*a0->mUnk_18)->mUnk_04;
     a0->mUnk_24 = v2->y + (*a0->mUnk_18)->mUnk_08;
     a0->mUnk_28 = v2->z + (*a0->mUnk_18)->mUnk_0c;
-    a0->mUnk_54 = (s16) func_02028120((struct Unk02027b28 *) v1);
+    a0->mUnk_54 = (s16) func_02028120(v1);
 }
 
 void func_02007de4(struct Unk020138fcB *a0) {
-    struct Unk02027f7c *v1;
+    struct Unk0200cf88 *v1;
     Vec3 *v2;
 
     v1 = func_01ffdb08(2);
@@ -106,7 +107,7 @@ void func_02007de4(struct Unk020138fcB *a0) {
     a0->mUnk_20 = v2->x + (*a0->mUnk_18)->mUnk_04;
     a0->mUnk_24 = v2->y + (*a0->mUnk_18)->mUnk_08;
     a0->mUnk_28 = v2->z + (*a0->mUnk_18)->mUnk_0c;
-    a0->mUnk_54 = (s16) func_02028120((struct Unk02027b28 *) v1);
+    a0->mUnk_54 = (s16) func_02028120(v1);
 }
 
 void func_02007d78(struct Unk0214d758 *a0) {

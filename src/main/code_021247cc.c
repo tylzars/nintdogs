@@ -94,7 +94,7 @@ void func_02124a64(struct Unk02124a64Y *a0) {
     struct Unk02124a64Z *v2;
     s32 v3;
     struct Unk02124a64Z *v4;
-    struct Unk02027f7c *v5;
+    struct Unk0200cf88 *v5;
 
     v1 = a0->mUnk_90;
     switch (v1) {

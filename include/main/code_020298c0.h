@@ -4,7 +4,6 @@
 
 struct Unk020298c0;
 struct Unk020cf098;
-struct Unk020298c0Z;
 
 struct Unk020298c0 {
     /* 000 */ u8 pad_00[0x88];
@@ -33,13 +32,6 @@ struct Unk020298c0 {
     /* 464 */ s32 mUnk_464;
     /* 468 */ u8 pad_468[0x580];
     /* 9e8 */ struct Unk020cf098 *mUnk_9e8;
-};
-
-struct Unk020298c0Z {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ s32 pad_0c[1];
 };
 
 s32 func_020298c0(struct Unk020298c0 *a0, s32 a1, s32 a2, s32 a3);

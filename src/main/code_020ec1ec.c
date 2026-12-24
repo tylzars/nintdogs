@@ -353,7 +353,7 @@ struct Unk020dc008 *func_020ec730(struct Unk0207d42cB **a0) {
 
 u16 *func_020ec610(u32 a0, s32 a1) {
     u16 *v1;
-    struct Unk02027f7c *v2;
+    struct Unk0200cf88 *v2;
     struct Unk020208f4K *v3;
 
     v1 = data_021445f4;

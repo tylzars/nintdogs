@@ -4,7 +4,6 @@
 
 struct Unk0200cf88;
 struct Unk02026b58;
-struct Unk02027f7c;
 struct Unk020dc250;
 
 s32 func_02044898(void);

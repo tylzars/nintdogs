@@ -44,7 +44,7 @@ const struct Unk020bf57c data_0212c5c8 = {data_02156f0c, 0x70, 0x58, 0x40, 0x100
 struct Unk02140bbc data_02140bbc = {-2, -2, -2, -2};
 
 void func_020c26bc(struct Unk021249c8 *a0) {
-    struct Unk02027f7c *v1;
+    struct Unk0200cf88 *v1;
     Vec3 b0;
 
     switch (a0->mUnk_8c.mUnk_04) {
@@ -83,12 +83,12 @@ void func_020c2648(struct Unk021249c8 *a0) {
 
 s32 func_020c260c(struct Unk021249c8 *a0) {
     s32 *v1;
-    struct Unk02027f7c *v2;
+    struct Unk0200cf88 *v2;
 
     v1 = a0->mUnk_214;
     v2 = func_01ffdb08(a0->mUnk_8c.mUnk_0c);
     if (*v1 == 0) {
-        *v1 = (s32) func_0211a1f8(func_02027c48((struct Unk0200cf88 *) v2), 1, 0);
+        *v1 = (s32) func_0211a1f8(func_02027c48(v2), 1, 0);
     }
     return *v1;
 }

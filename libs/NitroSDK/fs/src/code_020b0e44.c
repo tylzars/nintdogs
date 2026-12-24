@@ -32,7 +32,7 @@ void func_020b15c0(struct Unk020ab798 *a0, Vec3 *a1, s32 a2) {
     Vec3 b0;
     Vec3 b12;
     s16 v1;
-    struct Unk02027f7c *v2;
+    struct Unk0200cf88 *v2;
     s32 v3;
     s32 v5;
     s32 v4;
@@ -61,7 +61,7 @@ void func_020b15c0(struct Unk020ab798 *a0, Vec3 *a1, s32 a2) {
         if (a0->mUnk_16c & (1 << (v1 + 3))) {
             v2 = func_01ffdb08(v1);
             if (v2) {
-                func_020b1ad0((struct Unk0200cf88 *) v2, a0);
+                func_020b1ad0(v2, a0);
             }
         }
     }

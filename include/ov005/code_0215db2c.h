@@ -3,8 +3,6 @@
 #include "types.h"
 
 struct Unk0200cf88;
-struct Unk0202644c;
-struct Unk02027b28;
 struct Unkov005_0215dc0cY;
 struct Unkov005_0215dc0cZ;
 
@@ -28,8 +26,8 @@ void func_ov005_0215dc80(void *a0);
 void func_ov005_0215dcb0(void *a0);
 void func_ov005_0215dce0(void *a0);
 void func_ov005_0215dd10(void *a0);
-void func_ov005_0215dd40(struct Unk02027b28 *a0);
-void func_ov005_0215de54(struct Unk02027b28 *a0);
-void func_ov005_0215df68(struct Unk02027b28 *a0);
-s32 func_ov005_0215e07c(struct Unk0202644c *a0, s32 a1, s32 a2, s32 a3);
-void func_ov005_0215e288(struct Unk02027b28 *a0, u8 *a1, s32 a2, u8 *a3, s32 a4);
+void func_ov005_0215dd40(struct Unk0200cf88 *a0);
+void func_ov005_0215de54(struct Unk0200cf88 *a0);
+void func_ov005_0215df68(struct Unk0200cf88 *a0);
+s32 func_ov005_0215e07c(struct Unk0200cf88 *a0, s32 a1, s32 a2, s32 a3);
+void func_ov005_0215e288(struct Unk0200cf88 *a0, Vec3 *a1, s32 a2, Vec3 *a3, s32 a4);

@@ -20,7 +20,7 @@
 #include "ov006/code_0215e870.h"
 #include "ov006/code_02160088.h"
 
-void func_ov006_0215d188(struct Unk02025e64 *a0) {
+void func_ov006_0215d188(struct Unk0200cf88 *a0) {
     s32 v1;
     struct Unkov006_0215e870 *v2;
     struct Unkov006_0215e870 *v3;
@@ -68,17 +68,17 @@ void func_ov006_0215d188(struct Unk02025e64 *a0) {
     if (v6 != 0) {
         if ((data_02159e94->mUnk_82.mUnk_02 & 1) != 0) {
             b64.mUnk_00 = data_0214da84->mUnk_74;
-            v7 = a0->mUnk_26c;
+            v7 = a0->mUnk_26c.x;
             v8 = b64.mUnk_00.x - v7;
-            a0->mUnk_26c = v7 + (s32) ((((s64) v8 << 8) + 0x800) >> 12);
-            v9 = a0->mUnk_274;
+            a0->mUnk_26c.x = v7 + (s32) ((((s64) v8 << 8) + 0x800) >> 12);
+            v9 = a0->mUnk_26c.z;
             v10 = b64.mUnk_00.z - v9;
-            a0->mUnk_274 = v9 + (s32) ((((s64) v10 << 8) + 0x800) >> 12);
+            a0->mUnk_26c.z = v9 + (s32) ((((s64) v10 << 8) + 0x800) >> 12);
         }
         func_0203910c(a0);
-        func_02037130((struct Unk02037130 *) a0, 0x300);
+        func_02037130(a0, 0x300);
         v11 = v3->mUnk_34;
-        VEC_Subtract((Vec3 *) a0->mUnk_2a0, (Vec3 *) (&a0->mUnk_2b8), (Vec3 *) b124);
+        VEC_Subtract(&a0->mUnk_2a0, (Vec3 *) (&a0->mUnk_2b8.x), (Vec3 *) b124);
         v12 = v5;
         v13 = data_02124e64;
         v14 = v12->mUnk_04 >> 4 << 1;
@@ -119,9 +119,9 @@ void func_ov006_0215d188(struct Unk02025e64 *a0) {
             b76[v20].mUnk_00.mUnk_08 += (v15 << 3) + v16 * b56[v20];
             b100[v20].mUnk_00.mUnk_00 += (v16 << 3) + v15 * b56[v20];
             b100[v20].mUnk_00.mUnk_08 += v16 * b56[v20] - (v15 << 3);
-            if (func_0200b4c0(&b76[(long) v20], &b100[(long) v20], a0->mUnk_2a0, b124) != 0) {
-                v40 =
-                    (s32) (((s64) v15 * a0->mUnk_2b8 + 0x800) >> 12) + (s32) (((s64) v16 * a0->mUnk_2c0 + 0x800) >> 12);
+            if (func_0200b4c0(&b76[(long) v20], &b100[(long) v20], &a0->mUnk_2a0, b124) != 0) {
+                v40 = (s32) (((s64) v15 * a0->mUnk_2b8.x + 0x800) >> 12) +
+                      (s32) (((s64) v16 * a0->mUnk_2b8.z + 0x800) >> 12);
                 v40 = v40 > 0 ? 1 : 0;
                 if (data_02159e74->mUnk_00 == 0 || (v11 == 0 && v40 != 0) || (v11 == 1 && v40 == 0)) {
                     a0->mUnk_464 = a0->mUnk_464 + 1;
@@ -131,13 +131,13 @@ void func_ov006_0215d188(struct Unk02025e64 *a0) {
             }
         }
     }
-    func_02029248((struct Unk0202d3cc *) a0);
+    func_02029248(a0);
     v43 = a0->mUnk_468;
     if (v43 >= v1) {
         a0->mUnk_468 = v43 + 1;
     }
-    if (a0->mUnk_46c == 0 && (a0->mUnk_468 > v1 + 7 || func_0203535c((struct Unk02025bfc *) a0) != 0 ||
-                              (a0->mUnk_470 != 0 && a0->mUnk_fc > 0x1e))) {
+    if (a0->mUnk_46c == 0 &&
+        (a0->mUnk_468 > v1 + 7 || func_0203535c(a0) != 0 || (a0->mUnk_470 != 0 && a0->mUnk_fc > 0x1e))) {
         v44 = v3;
         a0->mUnk_46c = 1;
         v45 = func_ov006_0215e870(a0, v44, 1, 1);
@@ -177,10 +177,10 @@ void func_ov006_0215d188(struct Unk02025e64 *a0) {
                 break;
         }
     }
-    if (func_0203535c((struct Unk02025bfc *) a0) == 0) {
+    if (func_0203535c(a0) == 0) {
         return;
     }
     func_ov006_0215e870(a0, v3, 0, 0);
     a0->mUnk_b0 = a0->mUnk_b0 | 4;
-    func_ov006_0215f3e4((struct Unk020384a0 *) a0);
+    func_ov006_0215f3e4(a0);
 }

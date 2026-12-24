@@ -4,13 +4,9 @@
 #include "code_020742bc.h"
 #include "matrix_4x3_basic_2.h"
 
-struct Unk02027f7c;
-struct Unk021249c8;
 struct Unk0200cf88;
-struct Unk02025bfc;
-struct Unk0202644c;
+struct Unk021249c8;
 struct Unk02029144;
-struct Unk02027f7c;
 struct Unk0203e1d4;
 struct Unk0203e5f0;
 struct NNSSndSeqPlayer;
@@ -140,11 +136,11 @@ extern u8 *data_02139ccc[];
 
 void func_0203de80(struct Unk02029144 *a0);
 void func_0203df68(struct Unk0200cf88 *a0, s32 a1);
-void func_0203dfa0(struct Unk02025bfc *a0, s32 a1);
+void func_0203dfa0(struct Unk0200cf88 *a0, s32 a1);
 void func_0203e138(struct Unk0203e1d4 *a0, s32 a1);
 void func_0203e1d4(struct Unk0203e1d4 *a0);
 void func_0203e3b4(struct Unk0203e1d4 *a0);
-void func_0203e5ac(struct Unk0202644c *a0, s32 a1, s32 a2);
+void func_0203e5ac(struct Unk0200cf88 *a0, s32 a1, s32 a2);
 void func_0203e5e8(struct Unk0200cf88 *a0, s32 a1);
 void func_0203e5f0(struct Unk0203e5f0 *a0);
-void func_0203e6b8(struct Unk02027f7c *a0);
+void func_0203e6b8(struct Unk0200cf88 *a0);

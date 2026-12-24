@@ -177,7 +177,7 @@ static inline s32 func_02091e84_inline(void) {
     return 0;
 }
 
-void func_02091e84(struct Unk02027f7c *a0) {
+void func_02091e84(struct Unk0200cf88 *a0) {
     if (func_02091e84_inline() == 0) {
         return;
     }

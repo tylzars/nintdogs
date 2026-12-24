@@ -9,14 +9,14 @@
 #include "main/code_020d4d94.h"
 #include "code_02099940.h"
 
-static inline struct Unk02027f7c *func_02043124_inline(s32 a0) {
+static inline struct Unk0200cf88 *func_02043124_inline(s32 a0) {
     if (a0 < 0 || a0 >= 3) {
         return 0;
     }
     return data_0214da84->mUnk_54[a0];
 }
 
-static inline s32 func_02043124_inline2(struct Unk02027f7c *a0) {
+static inline s32 func_02043124_inline2(struct Unk0200cf88 *a0) {
     if (a0->mUnk_f0 >= 4 && a0->mUnk_f0 <= 8) {
         return 1;
     }
@@ -32,7 +32,7 @@ static inline s32 func_02043124_inline2(struct Unk02027f7c *a0) {
     return 0;
 }
 
-static inline s32 func_02043124_inline3(struct Unk02027f7c *a0) {
+static inline s32 func_02043124_inline3(struct Unk0200cf88 *a0) {
     if (func_02043124_inline2(a0)) {
         return 0;
     }
@@ -53,7 +53,7 @@ static inline s32 func_02043124_inline3(struct Unk02027f7c *a0) {
 
 static inline s32 func_02043124_inline4(void) {
     s8 v1;
-    struct Unk02027f7c *v2;
+    struct Unk0200cf88 *v2;
 
     for (v1 = 0; v1 < 3; v1++) {
         v2 = func_02043124_inline(v1);
@@ -64,7 +64,7 @@ static inline s32 func_02043124_inline4(void) {
     return 1;
 }
 
-static inline void func_02043124_inline5(struct Unk02027f7c *a0, s32 a1, s16 a2) {
+static inline void func_02043124_inline5(struct Unk0200cf88 *a0, s32 a1, s16 a2) {
     a0->mUnk_d2 = 1;
     if (a2 < 0) {
         a2 = 0;
@@ -77,7 +77,7 @@ static inline void func_02043124_inline5(struct Unk02027f7c *a0, s32 a1, s16 a2)
 
 void func_02043124(void) {
     s8 v1;
-    struct Unk02027f7c *v2;
+    struct Unk0200cf88 *v2;
 
     if (data_02159e7c->mUnk_00 == 0) {
         if (func_02043124_inline4()) {
@@ -88,7 +88,7 @@ void func_02043124(void) {
                     func_02043124_inline5(v2, 6, 0x2710);
                     if (func_02043124_inline3(v2)) {
                         v2->mUnk_a8 = 1;
-                        v2->mUnk_112 = 0;
+                        v2->mUnk_100.mUnk_12 = 0;
                         v2->mUnk_f0 = 1;
                         v2->mUnk_a5 = 0;
                     }
@@ -101,7 +101,7 @@ void func_02043124(void) {
 
 void func_02042f1c(void) {
     s8 v1;
-    struct Unk02027f7c *v2;
+    struct Unk0200cf88 *v2;
 
     if (data_02159e7c->mUnk_00 != 0) {
         return;
@@ -133,7 +133,7 @@ static inline u16 func_02042a40_inline(u16 a0) {
 
 void func_02042a40(void) {
     s8 v1;
-    struct Unk02027f7c *v2;
+    struct Unk0200cf88 *v2;
     s16 v3;
     struct Unk0214da84 *v4;
 
@@ -196,7 +196,7 @@ s32 func_020429fc(void) {
 s32 func_020429a4(void) {
     struct Unk0214da84 *v1;
     s32 v2;
-    struct Unk02027f7c *v3;
+    struct Unk0200cf88 *v3;
 
     v1 = data_0214da84;
     v2 = v1->mUnk_09;
@@ -210,7 +210,7 @@ s32 func_020429a4(void) {
 s32 func_020428cc(s32 a0) {
     s32 v2;
     struct Unk0203b934_108 *v3;
-    struct Unk02027f7c *v1;
+    struct Unk0200cf88 *v1;
 
     if (data_0214da84->mUnk_09 == -1) {
         v2 = 0;
@@ -227,10 +227,10 @@ s32 func_020428cc(s32 a0) {
                 v1->mUnk_a4 = 0;
                 v1->mUnk_f2 = 0;
                 v1->mUnk_a6 = 0;
-                v1->mUnk_116 = 0;
+                v1->mUnk_100.mUnk_16 = 0;
                 v1->mUnk_a3 = 0;
                 v1->mUnk_f8 = -1;
-                v1->mUnk_118 = 0;
+                v1->mUnk_100.mUnk_18 = 0;
                 return 1;
             }
         }

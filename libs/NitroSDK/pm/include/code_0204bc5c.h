@@ -4,12 +4,10 @@
 #include "code_0200e3f4.h"
 
 struct Unk0200cf88;
-struct Unk02025bfc;
-struct Unk02027644X;
 struct Unk0203260c;
 
 void func_0204bc5c(struct Unk0200cf88 *a0);
-void func_0204bec0(struct Unk02025bfc *a0);
+void func_0204bec0(struct Unk0200cf88 *a0);
 void func_0204c060(struct Unk0200cf88 *a0);
 void func_0204c084(struct Unk0200cf88 *a0);
 void func_0204c0a8(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1, s32 a2);

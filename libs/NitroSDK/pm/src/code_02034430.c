@@ -1,3 +1,4 @@
+#include "code_0200c0d8.h"
 #include "code_02034430.h"
 #include "code_020073e4.h"
 #include "code_020080c8.h"
@@ -7,7 +8,7 @@
 #include "code_02099940.h"
 
 s32 func_02034430(void *a0, struct Unk0202a610 *a1, s32 a2) {
-    struct Unk02027f7c *v0;
+    struct Unk0200cf88 *v0;
     Vec3 *v1;
     s32 v2;
     s32 v3;

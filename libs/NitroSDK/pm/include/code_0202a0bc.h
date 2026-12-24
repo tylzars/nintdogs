@@ -3,17 +3,9 @@
 #include "types.h"
 
 struct Unk0200cf88;
-struct Unk020138fc;
-struct Unk0202a308Z;
 struct Unk0202a5dc;
 struct Unk020cf098;
 struct Unkov003_0218e144;
-
-struct Unk0202a308Z {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-};
 
 struct Unkov003_0218e144 {
     /* 0 */ u8 pad_00[0xc];
@@ -35,7 +27,7 @@ struct Unk0202a5dc {
 void func_0202a0bc(void *a0);
 s32 func_0202a308(s32 a0);
 s32 func_0202a350(s32 a0);
-s32 func_0202a3a0(struct Unk020138fc *a0, s32 a1);
+s32 func_0202a3a0(struct Unk0200cf88 *a0, s32 a1);
 s32 func_0202a520(struct Unk0200cf88 *a0);
-s32 func_0202a5a8(struct Unk020138fc *a0);
+s32 func_0202a5a8(struct Unk0200cf88 *a0);
 s32 func_0202a5dc(struct Unk0202a5dc *a0);

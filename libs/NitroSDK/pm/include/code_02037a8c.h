@@ -3,11 +3,6 @@
 #include "types.h"
 
 struct Unk0200cf88;
-struct Unk020138fc;
-struct Unk02025bfc;
-struct Unk02027e3c;
-struct Unk02027f7c;
-struct Unk02037130;
 struct Unk02037ed0;
 struct Unkov004_02167384;
 
@@ -52,17 +47,17 @@ struct Unk02037ed0 {
 
 extern s16 data_02135014[][3][6];
 
-void func_02037a8c(struct Unk02037130 *a0, s32 a1);
-void func_02037b2c(struct Unk02027f7c *a0);
-void func_02037c00(struct Unk02027f7c *a0, s32 a1);
-void func_02037c80(struct Unk02027f7c *a0, s32 a1);
-void func_02037d34(struct Unk020138fc *a0);
-void func_02037e08(struct Unk02027e3c *a0, s32 a1);
+void func_02037a8c(struct Unk0200cf88 *a0, s32 a1);
+void func_02037b2c(struct Unk0200cf88 *a0);
+void func_02037c00(struct Unk0200cf88 *a0, s32 a1);
+void func_02037c80(struct Unk0200cf88 *a0, s32 a1);
+void func_02037d34(struct Unk0200cf88 *a0);
+void func_02037e08(struct Unk0200cf88 *a0, s32 a1);
 void func_02037e18(struct Unk0200cf88 *a0, s32 a1);
 void func_02037ed0(struct Unk02037ed0 *a0);
 s32 func_02037f28(void);
 s32 func_02037f70(void);
-s32 func_02037fb8(struct Unk02025bfc *a0);
+s32 func_02037fb8(struct Unk0200cf88 *a0);
 s32 func_0203801c(void);
-s32 func_02038060(struct Unk02027f7c *a0);
-s32 func_02038094(struct Unk02027f7c *a0);
+s32 func_02038060(struct Unk0200cf88 *a0);
+s32 func_02038094(struct Unk0200cf88 *a0);

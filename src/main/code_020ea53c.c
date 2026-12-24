@@ -233,7 +233,7 @@ s32 func_020eacb8(s32 a0) {
 
 u16 *func_020eac04(s32 a0, s32 a1) {
     u16 *v1;
-    struct Unk02027f7c *v2;
+    struct Unk0200cf88 *v2;
 
     v1 = data_021445f0;
     switch (a0) {

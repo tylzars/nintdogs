@@ -8,9 +8,7 @@
 #include "code_020080c8.h"
 
 struct Unk0200cf88;
-struct Unk020145e8;
 struct Unk0201d580Z;
-struct Unk02025bfc;
 struct Unk02073888B;
 struct Unk02085ce8;
 struct Unk02085ce8B;
@@ -173,12 +171,12 @@ void func_0201d128(void *a0);
 void func_0201d164(void *a0);
 void func_0201d1a0(void *a0);
 void func_0201d1dc(void);
-void func_0201d1e0(void *a0);
-void func_0201d370(struct Unk02025bfc *a0);
-void func_0201d3f0(struct Unk02025bfc *a0);
-void func_0201d424(struct Unk02025bfc *a0);
-void func_0201d474(struct Unk02025bfc *a0);
-void func_0201d4c4(struct Unk02025bfc *a0);
-void func_0201d528(struct Unk02025bfc *a0);
+void func_0201d1e0(struct Unk0200cf88 *a0);
+void func_0201d370(struct Unk0200cf88 *a0);
+void func_0201d3f0(struct Unk0200cf88 *a0);
+void func_0201d424(struct Unk0200cf88 *a0);
+void func_0201d474(struct Unk0200cf88 *a0);
+void func_0201d4c4(struct Unk0200cf88 *a0);
+void func_0201d528(struct Unk0200cf88 *a0);
 void func_0201d580(void *a0);
-void func_0201d630(struct Unk02025bfc *a0);
+void func_0201d630(struct Unk0200cf88 *a0);

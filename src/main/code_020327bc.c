@@ -1,5 +1,6 @@
 #include "main/code_020327bc.h"
 #include "code_020073e4.h"
+#include "code_0200c0d8.h"
 #include "code_020080c8.h"
 #include "code_02026bfc.h"
 #include "code_02050fb8.h"
@@ -12,7 +13,7 @@ static inline void func_020327bc_inline(Vec3 *v, s32 x, s32 y, s32 z) {
     v->z = z;
 }
 
-void func_020327bc(struct Unk02027f7c *a0, Vec3 *a1, s32 a2) {
+void func_020327bc(struct Unk0200cf88 *a0, Vec3 *a1, s32 a2) {
     switch (a2) {
         case 0: {
             MtxFx43 m;
@@ -56,8 +57,8 @@ void func_020327bc(struct Unk02027f7c *a0, Vec3 *a1, s32 a2) {
             s32 v = (s32) (((s64) a0->mUnk_9e8->mUnk_08 * 0xe6a + 0x800) >> 12);
             Vec3 b;
 
-            *a1 = a0->mUnk_2dcB;
-            b = *(Vec3 *) &a0->mUnk_18c;
+            *a1 = a0->mUnk_2dc;
+            b = a0->mUnk_18c;
             func_01ff832c(v >> 1, &b, a1, a1);
             if (func_02051444(a0)) {
                 b = *(Vec3 *) &a0->mUnk_1a4;
@@ -70,8 +71,8 @@ void func_020327bc(struct Unk02027f7c *a0, Vec3 *a1, s32 a2) {
             s32 v = (s32) (((s64) a0->mUnk_9e8->mUnk_08 * 0xe6a + 0x800) >> 12);
             Vec3 b;
 
-            *a1 = a0->mUnk_2dcB;
-            b = *(Vec3 *) &a0->mUnk_18c;
+            *a1 = a0->mUnk_2dc;
+            b = a0->mUnk_18c;
             func_01ff832c(-(v >> 1), &b, a1, a1);
             if (func_02051444(a0)) {
                 b = *(Vec3 *) &a0->mUnk_1a4;
@@ -131,7 +132,7 @@ void func_020327bc(struct Unk02027f7c *a0, Vec3 *a1, s32 a2) {
             Vec3 b;
 
             *a1 = a0->mUnk_2d0;
-            b = *(Vec3 *) &a0->mUnk_18c;
+            b = a0->mUnk_18c;
             func_01ff832c(v >> 1, &b, a1, a1);
             if (func_02051444(a0)) {
                 b = *(Vec3 *) &a0->mUnk_1a4;
@@ -147,7 +148,7 @@ void func_020327bc(struct Unk02027f7c *a0, Vec3 *a1, s32 a2) {
             Vec3 b;
 
             *a1 = a0->mUnk_2d0;
-            b = *(Vec3 *) &a0->mUnk_18c;
+            b = a0->mUnk_18c;
             func_01ff832c(-(v >> 1), &b, a1, a1);
             if (func_02051444(a0)) {
                 b = *(Vec3 *) &a0->mUnk_1a4;
@@ -424,7 +425,7 @@ void func_020327bc(struct Unk02027f7c *a0, Vec3 *a1, s32 a2) {
             func_020271d8(a0, &m, 0x15);
             func_01ff810c(&m, &a0->mUnk_1e0, &m);
             func_020327bc_inline(a1, m.mRows[3].x, m.mRows[3].y, m.mRows[3].z);
-            b = *(Vec3 *) &a0->mUnk_18c;
+            b = a0->mUnk_18c;
             func_01ff832c(v >> 1, &b, a1, a1);
             a1->y += v;
             break;
@@ -437,7 +438,7 @@ void func_020327bc(struct Unk02027f7c *a0, Vec3 *a1, s32 a2) {
             func_020271d8(a0, &m, 0x19);
             func_01ff810c(&m, &a0->mUnk_1e0, &m);
             func_020327bc_inline(a1, m.mRows[3].x, m.mRows[3].y, m.mRows[3].z);
-            b = *(Vec3 *) &a0->mUnk_18c;
+            b = a0->mUnk_18c;
             func_01ff832c(-(v >> 1), &b, a1, a1);
             a1->y += v;
             break;

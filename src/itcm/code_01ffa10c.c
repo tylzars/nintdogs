@@ -83,7 +83,7 @@ void func_01ffa10c(s32 a0, MtxFx43 *a1) {
             switch (v7) {
                 case 0:
                     v8 = VEC_DotProduct(&v1->mUnk_1a4, &b56);
-                    v9 = func_02028120((struct Unk02027b28 *) v1);
+                    v9 = func_02028120((struct Unk0200cf88 *) v1);
                     if (v8 < v9) {
                         v10 = &b56;
                         func_01ff832c(v9 - v8, &v1->mUnk_1a4, v10, v10);
@@ -91,7 +91,7 @@ void func_01ffa10c(s32 a0, MtxFx43 *a1) {
                     break;
                 case 4:
                     v11 = VEC_DotProduct(&v1->mUnk_1a4, &b56);
-                    v12 = func_02028120((struct Unk02027b28 *) v1) << 2;
+                    v12 = func_02028120((struct Unk0200cf88 *) v1) << 2;
                     if (v11 < v12) {
                         v13 = &b56;
                         func_01ff832c(v12 - v11, &v1->mUnk_1a4, v13, v13);
@@ -99,13 +99,13 @@ void func_01ffa10c(s32 a0, MtxFx43 *a1) {
                     break;
                 case 5:
                     v14 = VEC_DotProduct(&v1->mUnk_18c, &b56);
-                    v15 = func_02028120((struct Unk02027b28 *) v1);
+                    v15 = func_02028120((struct Unk0200cf88 *) v1);
                     if (v14 < v15) {
                         v16 = &b56;
                         func_01ff832c(v15 - v14, &v1->mUnk_18c, v16, v16);
                     }
                     v17 = VEC_DotProduct(&v1->mUnk_1a4, &b56);
-                    v18 = func_02028120((struct Unk02027b28 *) v1) << 2;
+                    v18 = func_02028120((struct Unk0200cf88 *) v1) << 2;
                     if (v17 < v18) {
                         v19 = &b56;
                         func_01ff832c(v18 - v17, &v1->mUnk_1a4, v19, v19);
@@ -113,13 +113,13 @@ void func_01ffa10c(s32 a0, MtxFx43 *a1) {
                     break;
                 case 6:
                     v20 = VEC_DotProduct(&v1->mUnk_18c, &b56);
-                    v21 = func_02028120((struct Unk02027b28 *) v1);
+                    v21 = func_02028120((struct Unk0200cf88 *) v1);
                     if (v20 > -v21) {
                         v22 = &b56;
                         func_01ff832c(-(v20 + v21), &v1->mUnk_18c, v22, v22);
                     }
                     v23 = VEC_DotProduct(&v1->mUnk_1a4, &b56);
-                    v24 = func_02028120((struct Unk02027b28 *) v1) << 2;
+                    v24 = func_02028120((struct Unk0200cf88 *) v1) << 2;
                     if (v23 < v24) {
                         v25 = &b56;
                         func_01ff832c(v24 - v23, &v1->mUnk_1a4, v25, v25);
@@ -128,13 +128,13 @@ void func_01ffa10c(s32 a0, MtxFx43 *a1) {
                 case 1:
                     if (func_02009ea8(&v1->mUnk_18c, &b56) != 0) {
                         v26 = &b56;
-                        func_01ff832c(func_02028120((struct Unk02027b28 *) v1) << 3, &v1->mUnk_18c, v26, v26);
+                        func_01ff832c(func_02028120((struct Unk0200cf88 *) v1) << 3, &v1->mUnk_18c, v26, v26);
                     }
                     break;
                 case 2:
                     if (func_02009ea8(&v1->mUnk_18c, &b56) == 0) {
                         v27 = &b56;
-                        func_01ff832c(-(func_02028120((struct Unk02027b28 *) v1) << 3), &v1->mUnk_18c, v27, v27);
+                        func_01ff832c(-(func_02028120((struct Unk0200cf88 *) v1) << 3), &v1->mUnk_18c, v27, v27);
                     }
                     break;
             }

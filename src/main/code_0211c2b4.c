@@ -66,7 +66,7 @@ void func_0211ceec(void) {
     func_0211cf40();
 }
 
-void func_0211ced0(struct Unk02025bfc *a0) {
+void func_0211ced0(struct Unk0200cf88 *a0) {
     func_020ca670(a0, &data_0215a080->mUnk_230);
 }
 

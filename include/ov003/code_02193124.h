@@ -5,7 +5,6 @@
 
 struct Unk0200cf88;
 struct Unk02014188;
-struct Unk02025bfc;
 
 void func_ov003_02193124(struct Unk0200cf88 *a0);
 void func_ov003_02193260(struct Unk0200cf88 *a0);

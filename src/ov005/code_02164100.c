@@ -209,7 +209,7 @@ s32 func_ov005_02164960(struct Unk021249c8 *a0, struct Unkov005_02164960 *a1, st
     return 0;
 }
 
-static inline s32 func_ov005_0216483c_inline2(s32 a0, struct Unk02027b28 *a1) {
+static inline s32 func_ov005_0216483c_inline2(s32 a0, struct Unk0200cf88 *a1) {
     s32 v1;
 
     v1 = func_02028120(a1);
@@ -232,10 +232,10 @@ void func_ov005_0216483c(struct Unk020a7470 *a0) {
             v2 = (struct Unkov005_0216483cB *) a0->mUnk_214;
             func_020a7470(a0);
             v2->mUnk_00 = func_020c2b8c(-1);
-            a0->mUnk_120 = func_ov005_0216483c_inline(data_ov005_02165f3c,
-                                                      func_02028120((struct Unk02027b28 *) func_01ffdb08(
-                                                          ((struct Unkov005_0216483cB *) a0->mUnk_214)->mUnk_00)));
-            v8 = func_ov005_0216483c_inline2(data_ov005_02165f48, (struct Unk02027b28 *) func_01ffdb08(v2->mUnk_00));
+            a0->mUnk_120 = func_ov005_0216483c_inline(
+                data_ov005_02165f3c,
+                func_02028120(func_01ffdb08(((struct Unkov005_0216483cB *) a0->mUnk_214)->mUnk_00)));
+            v8 = func_ov005_0216483c_inline2(data_ov005_02165f48, func_01ffdb08(v2->mUnk_00));
             a0->mUnk_24 = v8;
             a0->mUnk_28 = v8;
             a0->mUnk_2c = v8;
@@ -327,10 +327,9 @@ void func_ov005_02164100(struct Unk020b2748 *a0) {
     func_01ff832c(func_ov005_0216483c_inline(data_ov005_02165f38, func_02028120(v2)), &b32, &b44, &b20);
     func_020dc4bc((struct Unk020dc4bc *) func_02044980(0), a0->mUnk_bc, &b20, &b32);
     if (a0->mUnk_c0 <
-        func_ov005_0216483c_inline(data_ov005_02165f3c,
-                                   func_02028120((struct Unk02027b28 *) func_01ffdb08(a0->mUnk_214->mUnk_00)))) {
-        a0->mUnk_c0 = func_ov005_0216483c_inline(
-            data_ov005_02165f3c, func_02028120((struct Unk02027b28 *) func_01ffdb08(a0->mUnk_214->mUnk_00)));
+        func_ov005_0216483c_inline(data_ov005_02165f3c, func_02028120(func_01ffdb08(a0->mUnk_214->mUnk_00)))) {
+        a0->mUnk_c0 =
+            func_ov005_0216483c_inline(data_ov005_02165f3c, func_02028120(func_01ffdb08(a0->mUnk_214->mUnk_00)));
     }
     if ((data_02159e94->mUnk_82.mUnk_02 & 2) != 0) {
         func_0208b9c8((struct Unk0208ad24 *) (&a0->mUnk_190), 5);

@@ -69,7 +69,7 @@ static inline BOOL func_ov004_0215cdc0_inline3(s32 a0) {
 
 void func_ov004_0215cdc0(void) {
     if (data_ov004_0216e3c0->mUnk_36cc == 1) {
-        struct Unk02027f7c *v1;
+        struct Unk0200cf88 *v1;
         s32 v2;
 
         data_ov004_0216e3c0->mUnk_36c8 = -1;

@@ -37,7 +37,7 @@ static inline s32 func_ov003_02195e78_inline2(struct Unk0200cf88 *a0, struct Unk
         func_02035fd8(a0);
         return 1;
     }
-    if (func_02026c30((struct Unk02027f7c *) a0, (struct Unk021249c8 *) v1) == 0) {
+    if (func_02026c30(a0, (struct Unk021249c8 *) v1) == 0) {
         return 0;
     }
     func_0202fa5c(a0);
@@ -287,7 +287,7 @@ s32 func_ov003_02195e78(struct Unk0200cf88 *a0) {
     struct Unk0203560cB *v1;
     s32 v5;
 
-    v1 = (struct Unk0203560cB *) func_020361ac((struct Unk02027f7c *) a0);
+    v1 = (struct Unk0203560cB *) func_020361ac(a0);
     a0->mUnk_488 = a0->mUnk_488 + 1;
     if (func_ov003_02195e78_inline2(a0, v1) != 0) {
         return 1;

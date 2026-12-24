@@ -108,7 +108,7 @@ static inline u16 func_ov004_0215e860_inline(s32 a0) {
 
 void func_ov004_0215e860(void) {
     s32 v1;
-    struct Unk02027f7c *v4;
+    struct Unk0200cf88 *v4;
     s32 v5;
     s32 v6;
     u16 v7;

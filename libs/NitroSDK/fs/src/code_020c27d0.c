@@ -317,7 +317,7 @@ void func_020c2a3c(struct Unk020a7924 *a0, s32 *a1) {
 void func_020c2a38(void) {}
 
 void func_020c2890(struct Unk021249c8 *a0) {
-    struct Unk02027f7c *v1;
+    struct Unk0200cf88 *v1;
     Vec3 b0;
     Vec3 b12;
     Vec3 b24;

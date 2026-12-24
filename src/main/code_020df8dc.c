@@ -449,7 +449,7 @@ void func_020dfaf8(void) {
 u16 *func_020dfa74(s32 a0, s32 a1) {
     u16 *v1;
     void *v2;
-    struct Unk02027f7c *v3;
+    struct Unk0200cf88 *v3;
 
     v1 = data_02144480;
     switch (a0) {
@@ -472,7 +472,7 @@ u16 *func_020dfa74(s32 a0, s32 a1) {
 u16 *func_020df9f4(s32 a0, s32 a1) {
     u16 *v1;
     void *v2;
-    struct Unk02027f7c *v3;
+    struct Unk0200cf88 *v3;
 
     v1 = 0;
     switch (a0) {
@@ -495,7 +495,7 @@ u16 *func_020df9f4(s32 a0, s32 a1) {
 u16 *func_020df8dc(s32 a0, s32 a1) {
     s16 v3;
     struct Unk020d9938C *v4;
-    struct Unk02027f7c *v6;
+    struct Unk0200cf88 *v6;
     u16 *v1;
     struct Unk02159e7cB *v5;
     s32 v2;

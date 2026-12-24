@@ -34,7 +34,7 @@ static inline s32 func_020526c4_inline2(struct Unk0200cf88 *a0, struct Unk0200cf
 }
 
 static inline s32 func_020526c4_inline3(struct Unk0200cf88 *a0) {
-    struct Unk02027f7c *v7;
+    struct Unk0200cf88 *v7;
 
     v7 = func_02036258(a0);
     if ((func_0204469c() & 0x10) == 0) {
@@ -51,8 +51,8 @@ static inline s32 func_020526c4_inline3(struct Unk0200cf88 *a0) {
 s32 func_020526c4(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1) {
     s32 v1;
     s32 v2;
-    struct Unk02027f7c *v6;
-    struct Unk02027f7c *v8;
+    struct Unk0200cf88 *v6;
+    struct Unk0200cf88 *v8;
     s32 v12;
     s32 v20;
 

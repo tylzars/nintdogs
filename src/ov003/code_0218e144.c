@@ -43,7 +43,7 @@ void func_ov003_0218e244(struct Unk0200cf88 *a0) {
 void func_ov003_0218e144(struct Unk0200cf88 *a0) {
     struct Unk0203560cB *v1;
 
-    v1 = (struct Unk0203560cB *) func_020361ac((struct Unk02027f7c *) a0);
+    v1 = (struct Unk0203560cB *) func_020361ac(a0);
     if (v1 != 0) {
         a0->mUnk_3b4 = v1->mUnk_bc;
     }
@@ -51,7 +51,7 @@ void func_ov003_0218e144(struct Unk0200cf88 *a0) {
     if (func_ov003_0218e144_inline2(a0, v1) != 0) {
         return;
     }
-    if (func_0203535c((struct Unk02025bfc *) a0) == 0) {
+    if (func_0203535c(a0) == 0) {
         return;
     }
     func_0202a5dc((struct Unk0202a5dc *) a0);

@@ -285,7 +285,7 @@ s32 func_020bcaf0(struct Unk020bcfb0 *a0, s32 a1, s32 a2) {
 
 s32 func_020bc9d4(struct Unk020bcfb0 *a0, s32 a1, s32 a2) {
     s32 v1;
-    struct Unk02027f7c *v2;
+    struct Unk0200cf88 *v2;
     s32 i;
     Vec3 d;
 
@@ -313,7 +313,7 @@ s32 func_020bc9d4(struct Unk020bcfb0 *a0, s32 a1, s32 a2) {
 s32 func_020bc938(struct Unk020bcfb0 *a0, s32 a1, s32 a2) {
     s32 v1;
     s32 i;
-    struct Unk02027f7c *v2;
+    struct Unk0200cf88 *v2;
     Vec3 d;
 
     v1 = 0;

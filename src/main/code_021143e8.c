@@ -144,7 +144,7 @@ void func_02114d44(void) {
     data_0215a074->mUnk_1b4 = 1;
 }
 
-void func_02114d28(struct Unk02025bfc *a0) {
+void func_02114d28(struct Unk0200cf88 *a0) {
     func_020ca670(a0, &data_0215a074->mUnk_04);
 }
 

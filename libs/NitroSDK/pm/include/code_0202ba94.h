@@ -4,8 +4,6 @@
 #include "code_020073e4.h"
 
 struct Unk0200cf88;
-struct Unk02012dc8;
-struct Unk02025bfc;
 struct Unk0202ba94;
 struct Unk0202ba94B;
 struct Unk020cf098;
@@ -89,7 +87,7 @@ void func_0202bd5c(struct Unk0200cf88 *a0);
 void func_0202bd78(struct Unk0200cf88 *a0);
 void func_0202bd94(struct Unk0200cf88 *a0);
 void func_0202bdb0(struct Unk0200cf88 *a0);
-void func_0202bdcc(struct Unk02025bfc *a0);
-s32 func_0202bdf0(struct Unk02012dc8 *a0, s32 a1, s32 a2);
-s32 func_0202c0c0(void *a0, s32 a1);
-s32 func_0202c2b8(void *a0, s32 a1);
+void func_0202bdcc(struct Unk0200cf88 *a0);
+s32 func_0202bdf0(struct Unk0200cf88 *a0, s32 a1, s32 a2);
+s32 func_0202c0c0(struct Unk0200cf88 *a0, s32 a1);
+s32 func_0202c2b8(struct Unk0200cf88 *a0, s32 a1);

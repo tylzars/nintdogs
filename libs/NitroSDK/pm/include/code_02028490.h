@@ -4,12 +4,9 @@
 #include "code_020073e4.h"
 #include "code_020080c8.h"
 
-struct Unk020138fc;
-struct Unk02025bfc;
-struct Unk02027f7c;
+struct Unk0200cf88;
 struct Unk020285d8Z;
 struct Unk02028ca0;
-struct Unk0200cf88;
 struct Unk020cf098;
 struct Unk020dc378;
 struct Unkov003_0218927c;
@@ -84,12 +81,12 @@ struct Unk020dc378 {
 extern s16 data_0213a25c[][15];
 extern s16 data_0213a60c[][15];
 
-void func_02028490(struct Unk020138fc *a0, Vec3 *a1);
-void func_020285d8(struct Unk02025bfc *a0, Vec3 *a1, Vec3 *a2);
+void func_02028490(struct Unk0200cf88 *a0, Vec3 *a1);
+void func_020285d8(struct Unk0200cf88 *a0, Vec3 *a1, Vec3 *a2);
 s32 func_02028714(void *a0, s32 a1, s32 a2);
 s32 func_02028af4(struct Unk02028ca0 *a0, s32 a1);
 void func_02028ca0(struct Unk02028ca0 *a0, s32 a1, s32 a2);
 void func_02028ec4(struct Unk0200cf88 *a0, s32 a1, s32 a2);
 void func_02028fd4(void *a0, s32 a1, s32 a2);
-void func_02029008(struct Unk02027f7c *a0, s32 a1, s32 a2);
-void func_0202911c(struct Unk02027f7c *a0, s32 a1, s32 a2);
+void func_02029008(struct Unk0200cf88 *a0, s32 a1, s32 a2);
+void func_0202911c(struct Unk0200cf88 *a0, s32 a1, s32 a2);

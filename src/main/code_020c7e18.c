@@ -237,7 +237,7 @@ void func_020c8aa0(struct Unk02159e0c *a0) {
     a0->mUnk_270 = data_0213cd78(0xc00, 0, 0);
 }
 
-void func_020c8a88(struct Unk02159e0c *a0, struct Unk02025bfc *a1) {
+void func_020c8a88(struct Unk02159e0c *a0, struct Unk0200cf88 *a1) {
     func_020ca670(a1, a0->mUnk_04);
 }
 
@@ -602,7 +602,7 @@ struct Unk020c7c48W *func_020c8068(void *a0, s32 *a1, s32 a2, s32 a3) {
     return v1;
 }
 
-void func_020c8050(void *a0, struct Unk02025bfc *a1) {
+void func_020c8050(void *a0, struct Unk0200cf88 *a1) {
     struct Unk020c7c48W *v1;
 
     v1 = a0;

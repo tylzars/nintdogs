@@ -70,7 +70,7 @@ s32 func_ov003_021747b4(struct Unk0200cf88 *a0) {
 
     v11 = 0;
     v12 = 0;
-    v13 = MUL_FIXED12_ROUNDED_S64(func_02028120((struct Unk02027b28 *) a0), 0x2ca6);
+    v13 = MUL_FIXED12_ROUNDED_S64(func_02028120(a0), 0x2ca6);
     func_020447ac(&v2);
     v3.x = NNS_G3dGlb.mCameraMtx.mRows[0].y;
     v3.y = NNS_G3dGlb.mCameraMtx.mRows[1].y;
@@ -79,23 +79,21 @@ s32 func_ov003_021747b4(struct Unk0200cf88 *a0) {
     v4.y = NNS_G3dGlb.mCameraMtx.mRows[1].z;
     v4.z = NNS_G3dGlb.mCameraMtx.mRows[2].z;
     v5 = *(Vec3 *) &data_02159e94->mUnk_1c->mUnk_3c;
-    func_01ff832c(MUL_FIXED12_ROUNDED_S64(func_02028120((struct Unk02027b28 *) a0), 0x5000), &v4, &v5, &v6);
-    func_01ff832c(MUL_FIXED12_ROUNDED_S64(func_02028120((struct Unk02027b28 *) a0), -0x2000), &v4, &v5, &v7);
+    func_01ff832c(MUL_FIXED12_ROUNDED_S64(func_02028120(a0), 0x5000), &v4, &v5, &v6);
+    func_01ff832c(MUL_FIXED12_ROUNDED_S64(func_02028120(a0), -0x2000), &v4, &v5, &v7);
     v8.x = 0;
     v8.y = 0x10000;
     v8.z = 0;
     func_01ff832c(-0x1000, &v2, &v8, &v8);
     func_020dc4bc((struct Unk020dc4bc *) data_0214da80, &v1, &v6, &v8);
     func_020dc4bc((struct Unk020dc4bc *) data_0214da80, &a0->mUnk_3b4, &v7, &v8);
-    func_01ff832c(MUL_FIXED12_ROUNDED_S64(func_02028120((struct Unk02027b28 *) a0), -0x3800), &v4, &v1, &v1);
-    func_01ff832c((s32) (((1 - (s64) func_02028120((struct Unk02027b28 *) a0)) * 0x800) >> 12), &v2, &v1, &v1);
-    func_01ff832c(MUL_FIXED12_ROUNDED_S64(func_02028120((struct Unk02027b28 *) a0), 0xf000), &v4, &a0->mUnk_3b4,
-                  &a0->mUnk_3b4);
-    func_01ff832c(MUL_FIXED12_ROUNDED_S64(func_02028120((struct Unk02027b28 *) a0), 0x1000), &v3, &a0->mUnk_3b4,
-                  &a0->mUnk_3b4);
-    func_01ff832c(MUL_FIXED12_ROUNDED_S64(func_02028120((struct Unk02027b28 *) a0), -0x1800), &v2, &v1, &a0->mUnk_26c);
+    func_01ff832c(MUL_FIXED12_ROUNDED_S64(func_02028120(a0), -0x3800), &v4, &v1, &v1);
+    func_01ff832c((s32) (((1 - (s64) func_02028120(a0)) * 0x800) >> 12), &v2, &v1, &v1);
+    func_01ff832c(MUL_FIXED12_ROUNDED_S64(func_02028120(a0), 0xf000), &v4, &a0->mUnk_3b4, &a0->mUnk_3b4);
+    func_01ff832c(MUL_FIXED12_ROUNDED_S64(func_02028120(a0), 0x1000), &v3, &a0->mUnk_3b4, &a0->mUnk_3b4);
+    func_01ff832c(MUL_FIXED12_ROUNDED_S64(func_02028120(a0), -0x1800), &v2, &v1, &a0->mUnk_26c);
     func_0203910c(a0);
-    func_02037130((struct Unk02037130 *) a0, 0x200);
+    func_02037130(a0, 0x200);
     a0->mUnk_390 = v1;
     v14 = a0->mUnk_48c < 8 ? a0->mUnk_48c << 9 : 0x1000;
     VEC_Subtract(&v1, &a0->mUnk_2a0, &v9);
@@ -131,7 +129,7 @@ s32 func_ov003_021747b4(struct Unk0200cf88 *a0) {
         v20 = v10.z;
         v21 = MUL_FIXED12_ROUNDED_S64(v10.x, v10.x) + MUL_FIXED12_ROUNDED_S64(v10.y, v10.y) +
               MUL_FIXED12_ROUNDED_S64(v20, v20);
-        if (v21 > MUL_FIXED12_ROUNDED_S64(func_02028120((struct Unk02027b28 *) a0), 0x200)) {
+        if (v21 > MUL_FIXED12_ROUNDED_S64(func_02028120(a0), 0x200)) {
             if (VEC_DotProduct(&a0->mUnk_18c, &v10) > 0) {
                 v11 = 1;
             } else {
@@ -139,25 +137,25 @@ s32 func_ov003_021747b4(struct Unk0200cf88 *a0) {
             }
         }
     }
-    switch (a0->mUnk_152) {
+    switch (a0->mUnk_152[0]) {
         case 0x120:
             if (func_ov003_021747b4_inline2((u32 *) data_0214da84, 0x28) == 0) {
                 break;
             }
         case 0:
-            func_0203e5ac((struct Unk0202644c *) a0, 0, 0x121);
+            func_0203e5ac(a0, 0, 0x121);
             break;
         case 1:
-            func_0203e5ac((struct Unk0202644c *) a0, 0, 0x122);
+            func_0203e5ac(a0, 0, 0x122);
             break;
         case 0x121:
-            if (func_0203535c((struct Unk02025bfc *) a0) != 0) {
-                func_0203e5ac((struct Unk0202644c *) a0, 0, 0x122);
+            if (func_0203535c(a0) != 0) {
+                func_0203e5ac(a0, 0, 0x122);
             }
             break;
         case 0x122:
-            if (func_0203535c((struct Unk02025bfc *) a0) != 0) {
-                func_0203e5ac((struct Unk0202644c *) a0, 0, 0x121);
+            if (func_0203535c(a0) != 0) {
+                func_0203e5ac(a0, 0, 0x121);
             }
             break;
     }

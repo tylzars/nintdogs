@@ -225,7 +225,7 @@ void func_01ff8e40(s32 a0, MtxFx43 *a1) {
         func_01ff9184(v1, a1, 0);
     } else {
         v9 = MUL_FIXED12_ROUNDED_S64(data_0213aa1c[v1->mUnk_9e8->mUnk_00].mUnk_0c,
-                                     func_02028120((struct Unk02027b28 *) v1));
+                                     func_02028120((struct Unk0200cf88 *) v1));
         func_01ff810c(a1, &v1->mUnk_1e0, a1);
         v10 = a1->mRows[3].z;
         v11 = a1->mRows[3].y;

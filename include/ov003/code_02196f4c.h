@@ -5,7 +5,6 @@
 #include "code_0200d7d0.h"
 
 struct Unk0200cf88;
-struct Unk02027f7c;
 struct Unk0202a610;
 struct Unkov003_02196f4c;
 struct Unkov003_02196f4cX;

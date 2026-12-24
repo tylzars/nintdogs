@@ -79,7 +79,7 @@ s32 func_02044878(void) {
 
 void func_02044838(s32 a0) {
     s8 v1;
-    struct Unk02027f7c *v2;
+    struct Unk0200cf88 *v2;
 
     for (v1 = 0; v1 < 3; v1 = v1 + 1) {
         v2 = data_0214da84->mUnk_54[v1];

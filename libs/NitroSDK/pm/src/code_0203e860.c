@@ -4,7 +4,7 @@
 #include "code_0209b160.h"
 #include "code_02099940.h"
 
-static inline void func_0203eb70_inline(struct Unk02027f7c *a0, s32 a1, s16 a2) {
+static inline void func_0203eb70_inline(struct Unk0200cf88 *a0, s32 a1, s16 a2) {
     a0->mUnk_d2 = 1;
     if (a2 < 0) {
         a2 = 0;
@@ -15,7 +15,7 @@ static inline void func_0203eb70_inline(struct Unk02027f7c *a0, s32 a1, s16 a2) 
     a0->mUnk_9e8->mUnk_18[a1] = a2;
 }
 
-void func_0203eb70(struct Unk02027f7c *a0) {
+void func_0203eb70(struct Unk0200cf88 *a0) {
     func_0203eb70_inline(a0, 0, 0x1388);
     func_0203eb70_inline(a0, 2, 0x7d0);
     func_0203eb70_inline(a0, 3, a0->mUnk_9e8->mUnk_18[3] + 0xc8);
@@ -26,7 +26,7 @@ void func_0203eb70(struct Unk02027f7c *a0) {
     func_0203eb70_inline(a0, 7, a0->mUnk_9e8->mUnk_18[7] - 0x1f4);
 }
 
-void func_0203e860(struct Unk02027f7c *a0) {
+void func_0203e860(struct Unk0200cf88 *a0) {
     switch (data_02159e7c->mUnk_00) {
         case 3:
             if (data_02159e74->mUnk_00 == 0) {

@@ -63,7 +63,7 @@ s32 func_02050044(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1, s32 a2) {
     Vec3 b24;
     Vec3 b36;
 
-    if (func_02027884((struct Unk02027884 *) a0, (struct Unk02027f7c *) a1) >= 1 && func_0202dfe4(a0) == 0) {
+    if (func_02027884((struct Unk02027884 *) a0, a1) >= 1 && func_0202dfe4(a0) == 0) {
         v1 = 1;
     } else {
         v1 = 0;

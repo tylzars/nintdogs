@@ -137,7 +137,7 @@ void func_020a4680(s32 a0, s32 a1) {
     v1 = (struct Unk020a4704Y *) data_02159eb4;
     v3 = (s32) &v1->mUnk_c4;
     v4 = func_01ffdb08((s16) v1->mUnk_1dd4);
-    v2 = func_02024104((struct Unkov003_02170478Z *) v4, ((struct Unk020a4704Z *) v3)->mUnk_68[a1]);
+    v2 = func_02024104((struct Unk0200cf88 *) v4, ((struct Unk020a4704Z *) v3)->mUnk_68[a1]);
     func_020f1d00(0, a0 + 0x16);
     func_020f1ba4(0, data_02159eb4->mUnk_1dec[2].mUnk_18, a0 + 0x16, a0 + 1, (void *) (v2 + 0x12));
 }

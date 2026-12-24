@@ -43,7 +43,7 @@ s32 func_020298c0(struct Unk020298c0 *a0, s32 a1, s32 a2, s32 a3) {
     s32 v27;
     s32 v28;
     s32 v29;
-    struct Unk020298c0Z b0;
+    Vec3 b0;
 
     if ((reg_GX_POWCNT & 0x8000) >> 0xf == 0) {
         v1 = a0->mUnk_88;
@@ -53,11 +53,11 @@ s32 func_020298c0(struct Unk020298c0 *a0, s32 a1, s32 a2, s32 a3) {
             if (a1 == 0) {
                 v4 = NNS_G3dGlb.mCameraMtx.mRows[1].z;
                 v5 = NNS_G3dGlb.mCameraMtx.mRows[2].z;
-                b0.mUnk_00 = NNS_G3dGlb.mCameraMtx.mRows[0].z;
-                b0.mUnk_04 = v4;
-                b0.mUnk_08 = v5;
-                v2 = func_02009dec((struct Unk0206ab00 *) (&b0), (Vec3 *) a0->mUnk_1a4, (Vec3 *) a0->mUnk_18c);
-                v3 = func_02009d24((struct Unk0206ab00 *) (&b0), (Vec3 *) a0->mUnk_1a4, (Vec3 *) a0->mUnk_18c);
+                b0.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
+                b0.y = v4;
+                b0.z = v5;
+                v2 = func_02009dec(&b0, (Vec3 *) a0->mUnk_1a4, (Vec3 *) a0->mUnk_18c);
+                v3 = func_02009d24(&b0, (Vec3 *) a0->mUnk_1a4, (Vec3 *) a0->mUnk_18c);
             }
             if (a2 != 0) {
                 if ((a2 & 1) != 0 && v3 != 3) {

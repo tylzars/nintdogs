@@ -74,10 +74,10 @@ static inline u16 func_0204e4c4_inline(s32 a0) {
     return (u32) (a0 * (u16) v1) >> 0x10;
 }
 
-static inline s32 func_0204e4c4_inline2(struct Unk0200cf88 *a0, struct Unk02027f7c *a1) {
+static inline s32 func_0204e4c4_inline2(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1) {
     func_02035fd8(a0);
     if (func_02039268(a0) == 0 && a1) {
-        a0->mUnk_8a = func_020276f8((struct Unk0200cf88 *) a1);
+        a0->mUnk_8a = func_020276f8(a1);
         func_0203e5e8(a0, 0x303);
         return 1;
     }
@@ -86,8 +86,8 @@ static inline s32 func_0204e4c4_inline2(struct Unk0200cf88 *a0, struct Unk02027f
 
 s32 func_0204e4c4(struct Unk0200cf88 *a0, s32 a1) {
     u32 v1;
-    struct Unk02027f7c *v2;
-    struct Unk02027f7c *v4;
+    struct Unk0200cf88 *v2;
+    struct Unk0200cf88 *v4;
 
     v2 = func_02036258(a0);
     v1 = a0->mUnk_fc;
@@ -125,8 +125,8 @@ s32 func_0204e4c4(struct Unk0200cf88 *a0, s32 a1) {
             case 0:
                 return func_0204e4c4_inline2(a0, v2);
             case -1:
-                func_02035fcc((struct Unk0200cf88 *) v2, (s16) (s32) a0->mUnk_88);
-                func_0202706c((struct Unk0200cf88 *) v2, 0x11);
+                func_02035fcc(v2, (s16) (s32) a0->mUnk_88);
+                func_0202706c(v2, 0x11);
                 return 1;
             default:
                 return 0;

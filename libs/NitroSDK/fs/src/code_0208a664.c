@@ -82,7 +82,7 @@ void func_0208abf8(struct Unk02089ccc *a0) {
 }
 
 void func_0208aa98(s32 a0) {
-    struct Unk02027f7c *v8;
+    struct Unk0200cf88 *v8;
     s16 v7;
     s32 v6;
     s16 v5;

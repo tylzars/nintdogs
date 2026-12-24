@@ -120,7 +120,7 @@ void func_ov004_0216a5a4(struct Unk0200cf88 *a0) {
     v11 = (u16) (v10 & 0xfff);
     v9->mUnk_00 = v10;
     a0->mUnk_26c.x = (s32) (((s64) v11 * 0x5000 + 0x800) >> 12) + 0x5000;
-    v12 = a0->mUnk_152 - 0x12;
+    v12 = a0->mUnk_152[0] - 0x12;
     switch (v12) {
         default:
             v13 = func_02028114(a0);
@@ -230,7 +230,7 @@ void func_ov004_0216a5a4(struct Unk0200cf88 *a0) {
     a0->mUnk_26c.z = ((s64) v57 * v54 + 0x800) >> 12;
     v58 = a0->mUnk_26c.z;
     v59 = a0->mUnk_26c.x;
-    v60 = func_02028120((struct Unk02027b28 *) a0);
+    v60 = func_02028120(a0);
     v61 = data_02159e78->mUnk_0c - (s32) (((s64) v60 * 0x14cc + 0x800) >> 12);
     if ((s32) (((s64) v59 * v59 + 0x800) >> 12) + (s32) (((s64) v58 * v58 + 0x800) >> 12) >
         (s32) (((s64) v61 * v61 + 0x800) >> 12)) {

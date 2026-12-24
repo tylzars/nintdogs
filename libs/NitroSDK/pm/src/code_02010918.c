@@ -28,7 +28,7 @@ void func_02011450(struct Unk0200cf88 *a0) {
     }
     v2 = func_020350fc(a0);
     if (v2) {
-        func_0203e5ac((struct Unk0202644c *) a0, 2, 1);
+        func_0203e5ac(a0, 2, 1);
         v3 = v2->mUnk_90;
         switch (v3) {
             case 4:
@@ -72,7 +72,7 @@ static inline s32 func_02011218_inline(struct Unk0200cf88 *a0) {
 
     v1 = func_020350fc(a0);
     if (v1) {
-        func_0203e5ac((struct Unk0202644c *) a0, 2, 1);
+        func_0203e5ac(a0, 2, 1);
         v2 = v1->mUnk_90;
         switch (v2) {
             case 4:
@@ -106,12 +106,12 @@ void func_02011218(struct Unk0200cf88 *a0) {
     s32 v12;
     s32 v13;
 
-    if (a0->mUnk_152 == 0x15c) {
-        if (func_0203535c((struct Unk02025bfc *) a0) != 0) {
-            func_0203e5ac((struct Unk0202644c *) a0, 0, 0x15d);
+    if (a0->mUnk_152[0] == 0x15c) {
+        if (func_0203535c(a0) != 0) {
+            func_0203e5ac(a0, 0, 0x15d);
         }
     } else {
-        v2 = func_02028120((struct Unk02027b28 *) a0) >> 5;
+        v2 = func_02028120(a0) >> 5;
         a0->mUnk_3b4.x += v2 * (func_02011218_inline2(0xa) - 5);
         a0->mUnk_3b4.y += v2 * (func_02011218_inline2(0xa) - 5);
         a0->mUnk_3b4.z += v2 * (func_02011218_inline2(0xa) - 5);
@@ -148,7 +148,7 @@ void func_02011098(struct Unk0200cf88 *a0) {
     }
     v2 = func_020350fc(a0);
     if (v2) {
-        func_0203e5ac((struct Unk0202644c *) a0, 2, 1);
+        func_0203e5ac(a0, 2, 1);
         v3 = v2->mUnk_90;
         switch (v3) {
             case 4:
@@ -202,7 +202,7 @@ void func_02010f18(struct Unk0200cf88 *a0) {
     }
     v2 = func_020350fc(a0);
     if (v2) {
-        func_0203e5ac((struct Unk0202644c *) a0, 2, 1);
+        func_0203e5ac(a0, 2, 1);
         v3 = v2->mUnk_90;
         switch (v3) {
             case 4:
@@ -256,7 +256,7 @@ void func_02010d98(struct Unk0200cf88 *a0) {
     }
     v2 = func_020350fc(a0);
     if (v2) {
-        func_0203e5ac((struct Unk0202644c *) a0, 2, 1);
+        func_0203e5ac(a0, 2, 1);
         v3 = v2->mUnk_90;
         switch (v3) {
             case 4:
@@ -310,7 +310,7 @@ void func_02010c18(struct Unk0200cf88 *a0) {
     }
     v2 = func_020350fc(a0);
     if (v2) {
-        func_0203e5ac((struct Unk0202644c *) a0, 2, 1);
+        func_0203e5ac(a0, 2, 1);
         v3 = v2->mUnk_90;
         switch (v3) {
             case 4:
@@ -364,7 +364,7 @@ void func_02010a98(struct Unk0200cf88 *a0) {
     }
     v2 = func_020350fc(a0);
     if (v2) {
-        func_0203e5ac((struct Unk0202644c *) a0, 2, 1);
+        func_0203e5ac(a0, 2, 1);
         v3 = v2->mUnk_90;
         switch (v3) {
             case 4:
@@ -418,7 +418,7 @@ void func_02010918(struct Unk0200cf88 *a0) {
     }
     v2 = func_020350fc(a0);
     if (v2) {
-        func_0203e5ac((struct Unk0202644c *) a0, 2, 1);
+        func_0203e5ac(a0, 2, 1);
         v3 = v2->mUnk_90;
         switch (v3) {
             case 4:

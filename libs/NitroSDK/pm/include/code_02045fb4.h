@@ -4,7 +4,6 @@
 #include "code_020073e4.h"
 
 struct Unk0200cf88;
-struct Unk02025bfc;
 struct Unk02046a04Z;
 
 struct Unk02046a04Z {
@@ -26,15 +25,15 @@ void func_02046618(void *a0);
 void func_02046664(void *a0);
 s32 func_020466b0(struct Unk0200cf88 *a0, s32 a1, s32 a2);
 void func_020467fc(struct Unk0200cf88 *a0);
-void func_02046908(struct Unk02025bfc *a0);
-void func_02046924(struct Unk02025bfc *a0);
-void func_0204693c(struct Unk02025bfc *a0);
-void func_02046954(struct Unk02025bfc *a0);
-void func_0204696c(struct Unk02025bfc *a0);
-void func_02046988(struct Unk02025bfc *a0);
-void func_020469a0(struct Unk02025bfc *a0);
-void func_020469bc(struct Unk02025bfc *a0);
-void func_020469d4(struct Unk02025bfc *a0);
-void func_020469ec(struct Unk02025bfc *a0);
-void func_02046a04(struct Unk02025bfc *a0, s32 a1, s32 a2, s32 a3);
+void func_02046908(struct Unk0200cf88 *a0);
+void func_02046924(struct Unk0200cf88 *a0);
+void func_0204693c(struct Unk0200cf88 *a0);
+void func_02046954(struct Unk0200cf88 *a0);
+void func_0204696c(struct Unk0200cf88 *a0);
+void func_02046988(struct Unk0200cf88 *a0);
+void func_020469a0(struct Unk0200cf88 *a0);
+void func_020469bc(struct Unk0200cf88 *a0);
+void func_020469d4(struct Unk0200cf88 *a0);
+void func_020469ec(struct Unk0200cf88 *a0);
+void func_02046a04(struct Unk0200cf88 *a0, s32 a1, s32 a2, s32 a3);
 void func_02046bfc(void *a0);

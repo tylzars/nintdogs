@@ -1,6 +1,7 @@
 #include "code_02009688.h"
 #include "code_020073e4.h"
 #include "code_020080c8.h"
+#include "code_0200c0d8.h"
 #include "code_020219c8.h"
 #include "code_02008d74.h"
 #include "code_02027884.h"
@@ -10,7 +11,7 @@
 #include "itcm/code_01ff8058.h"
 #include "code_02074848.h"
 
-s32 func_02009f28(struct Unk02009f28 *a0, struct Unk0206ab00 *a1) {
+s32 func_02009f28(struct Unk02009f28 *a0, Vec3 *a1) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -18,9 +19,9 @@ s32 func_02009f28(struct Unk02009f28 *a0, struct Unk0206ab00 *a1) {
     s32 v5;
 
     v1 = a0->mUnk_00;
-    v2 = a1->mUnk_00.x;
+    v2 = a1->x;
     v3 = a0->mUnk_08;
-    v4 = a1->mUnk_00.z;
+    v4 = a1->z;
     v5 = 0;
     if ((s32) (((s64) v1 * v2 + 0x800) >> 12) + (s32) (((s64) v3 * v4 + 0x800) >> 12) > 0) {
         v5 = 1;
@@ -52,7 +53,7 @@ s32 func_02009ea8(Vec3 *a0, Vec3 *a1) {
     return v7;
 }
 
-s32 func_02009dec(struct Unk0206ab00 *a0, Vec3 *a1, Vec3 *a2) {
+s32 func_02009dec(Vec3 *a0, Vec3 *a1, Vec3 *a2) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -60,8 +61,8 @@ s32 func_02009dec(struct Unk0206ab00 *a0, Vec3 *a1, Vec3 *a2) {
     s32 v5;
     s32 v6;
 
-    v1 = a0->mUnk_00.x;
-    v2 = a0->mUnk_00.z;
+    v1 = a0->x;
+    v2 = a0->z;
     v3 = a1->x;
     v4 = a1->z;
     if ((s32) (((s64) v1 * v3 + 0x800) >> 12) + (s32) (((s64) v2 * v4 + 0x800) >> 12) > 0) {
@@ -72,7 +73,7 @@ s32 func_02009dec(struct Unk0206ab00 *a0, Vec3 *a1, Vec3 *a2) {
     return (s32) (((s64) v1 * v5 + 0x800) >> 12) + (s32) (((s64) v2 * v6 + 0x800) >> 12) > 0 ? 1 : 2;
 }
 
-s32 func_02009d24(struct Unk0206ab00 *a0, Vec3 *a1, Vec3 *a2) {
+s32 func_02009d24(Vec3 *a0, Vec3 *a1, Vec3 *a2) {
     s32 v6;
     s32 v9;
     s32 v4;
@@ -84,8 +85,8 @@ s32 func_02009d24(struct Unk0206ab00 *a0, Vec3 *a1, Vec3 *a2) {
     s32 v2;
     s32 v1;
 
-    v1 = a0->mUnk_00.z;
-    v2 = a0->mUnk_00.x;
+    v1 = a0->z;
+    v2 = a0->x;
     v3 = a1->x;
     v4 = a1->z;
     v5 = a2->x;
@@ -166,7 +167,7 @@ s32 func_02009bc0(Vec3 *a0, Vec3 *a1) {
 }
 
 void func_02009b0c(void *a0) {
-    struct Unk02027b28 *p;
+    struct Unk0200cf88 *p;
     s16 i;
 
     p = a0;
@@ -193,7 +194,7 @@ static inline void func_02009688_inline(struct Unk020138fcB *a0, Vec3 *a1) {
     a0->mUnk_28 = a1->z + (*a0->mUnk_18)->mUnk_0c;
 }
 
-void func_02009688(struct Unk02027b28 *a0) {
+void func_02009688(struct Unk0200cf88 *a0) {
     s16 i;
     struct Unk020138fcB *v1;
     s32 v2;
@@ -238,26 +239,26 @@ void func_02009688(struct Unk02027b28 *a0) {
                     v1->mUnk_28 = b36.z + (*v1->mUnk_18)->mUnk_0c;
                     break;
                 case 2:
-                    func_02009688_inline(v1, &a0->mUnk_330B[1]);
+                    func_02009688_inline(v1, &a0->mUnk_33c);
                     break;
                 case 3:
-                    func_02009688_inline(v1, &a0->mUnk_2dcB[1]);
+                    func_02009688_inline(v1, &a0->mUnk_2e8);
                     break;
                 case 4:
-                    func_02009688_inline(v1, &a0->mUnk_354B);
+                    func_02009688_inline(v1, &a0->mUnk_348[1]);
                     break;
                 case 5:
-                    func_02081b5c(v1, &a0->mUnk_2c4B[0], &a0->mUnk_354B);
+                    func_02081b5c(v1, &a0->mUnk_2c4, &a0->mUnk_348[1]);
                     a0->mUnk_8fc[i]->mUnk_44 = (s16) func_02028120(a0);
                     break;
             }
             if (a0->mUnk_831[i] == 1) {
                 v5 = a0->mUnk_854[i].x;
-                b48.x = (s32) (((s64) a0->mUnk_1a4.mUnk_00.x * v5 + 0x800) >> 12);
-                b48.y = (s32) (((s64) a0->mUnk_1a4.mUnk_00.y * v5 + 0x800) >> 12);
-                b48.z = (s32) (((s64) a0->mUnk_1a4.mUnk_00.z * v5 + 0x800) >> 12);
-                func_01ff832c(a0->mUnk_854[i].y, &a0->mUnk_18cB[1], &b48, &b48);
-                func_01ff832c(a0->mUnk_854[i].z, &a0->mUnk_18cB[0], &b48, &b48);
+                b48.x = (s32) (((s64) a0->mUnk_1a4.x * v5 + 0x800) >> 12);
+                b48.y = (s32) (((s64) a0->mUnk_1a4.y * v5 + 0x800) >> 12);
+                b48.z = (s32) (((s64) a0->mUnk_1a4.z * v5 + 0x800) >> 12);
+                func_01ff832c(a0->mUnk_854[i].y, &a0->mUnk_198, &b48, &b48);
+                func_01ff832c(a0->mUnk_854[i].z, &a0->mUnk_18c, &b48, &b48);
                 b60.mUnk_00 = b48.x;
                 b60.mUnk_02 = b48.y;
                 b60.mUnk_04 = b48.z;

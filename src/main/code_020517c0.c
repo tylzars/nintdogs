@@ -30,7 +30,7 @@ static inline u16 func_020517c0_inline2(void) {
 }
 
 static inline s32 func_020517c0_inline3(struct Unk0200cf88 *a0) {
-    struct Unk02027f7c *v1;
+    struct Unk0200cf88 *v1;
 
     v1 = func_02036258(a0);
     if ((func_0204469c() & 0x20) == 0) {
@@ -74,7 +74,7 @@ s32 func_020517c0(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1) {
     s32 v1;
     s32 v2;
     s32 v7;
-    struct Unk02027f7c *v11;
+    struct Unk0200cf88 *v11;
     s32 v19;
 
     v1 = a1->mUnk_ea;

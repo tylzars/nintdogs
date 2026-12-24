@@ -287,7 +287,7 @@ s32 func_020f7694(s32 a0, s32 a1) {
     struct Unk020cf098 *v2;
     struct Unk020d0010 *v3;
     s32 v4;
-    struct Unk02027f7c *v5;
+    struct Unk0200cf88 *v5;
     u32 v6;
     s32 v10;
     u16 v11;
@@ -346,7 +346,7 @@ s32 func_020f7694(s32 a0, s32 a1) {
         case 0x7d0:
             v5 = func_01ffdb08(data_02159e7c->mUnk_0e);
             if (v5 != 0) {
-                v6 = func_02027c48((struct Unk0200cf88 *) v5);
+                v6 = func_02027c48(v5);
                 v1 = v6 <= 0x3c ? 2 : v6 <= 0x78;
             }
             break;

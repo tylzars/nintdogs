@@ -209,7 +209,7 @@ void func_020b2b3c(s16 *a0, s16 *a1, Vec3 *a2, Vec3 *a3, Vec3 *a4) {
 s32 func_020b2af4(s32 a0) {
     s32 v1;
 
-    v1 = func_02028120((struct Unk02027b28 *) func_01ffdb08(a0));
+    v1 = func_02028120(func_01ffdb08(a0));
     return (s32) (((s64) v1 * 0x3000 + 0x800) >> 12);
 }
 
@@ -221,12 +221,12 @@ void func_020b2a54(struct Unk0200cf88 *a0, Vec3 *a1) {
     u8 b0[16];
 
     func_02027658(a0, a1);
-    func_02027680((struct Unk02027f7c *) a0, (struct Unk0206ab00 *) b0);
+    func_02027680(a0, (struct Unk0206ab00 *) b0);
     v1 = data_0213ec38;
-    v2 = func_02028120((struct Unk02027b28 *) a0);
+    v2 = func_02028120(a0);
     a1->y = a1->y + (s32) (((s64) v2 * v1 + 0x800) >> 12);
     v3 = data_0213ec3c;
-    v4 = func_02028120((struct Unk02027b28 *) a0);
+    v4 = func_02028120(a0);
     func_01ff832c((s32) (((s64) v4 * v3 + 0x800) >> 12), (Vec3 *) b0, a1, a1);
 }
 

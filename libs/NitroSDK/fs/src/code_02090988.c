@@ -340,7 +340,7 @@ struct Unk02154520 *func_02090d94(void) {
     return (struct Unk02154520 *) data_021544dc.mUnk_44;
 }
 
-s32 func_02090d30(struct Unk02027f7c *a0) {
+s32 func_02090d30(struct Unk0200cf88 *a0) {
     struct Unk021544dc *v1;
 
     v1 = &data_021544dc;

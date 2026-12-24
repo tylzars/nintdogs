@@ -30,11 +30,11 @@ s32 func_020325e4(struct Unk0200cf88 *a0) {
     return (a0->mUnk_924 & 0x40000000) != 0;
 }
 
-s32 func_020325d0(struct Unk0202644c *a0) {
+s32 func_020325d0(struct Unk0200cf88 *a0) {
     return (a0->mUnk_924 & 0x20000000) != 0;
 }
 
-static inline struct Unk02027f7c *func_0203260c_inline(s32 i) {
+static inline struct Unk0200cf88 *func_0203260c_inline(s32 i) {
     if (i < 0 || i >= 3) {
         return 0;
     }
@@ -56,7 +56,7 @@ static inline s32 func_0203260c_inline2(struct Unk0203260c *a0, s32 i) {
 }
 
 s32 func_0203260c(struct Unk0203260c *a0) {
-    struct Unk02027f7c *v2;
+    struct Unk0200cf88 *v2;
     s8 i;
     Vec3 v3;
     s32 v4;

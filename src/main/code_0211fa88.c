@@ -59,7 +59,7 @@ void func_0211fa88(struct Unk0211fa88 *a0) {
     s32 v18;
     s32 v19;
     s32 v20;
-    struct Unk02027f7c *v21;
+    struct Unk0200cf88 *v21;
     s32 v23;
     s32 v24;
 

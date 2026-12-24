@@ -24,7 +24,7 @@ static inline s32 func_02018af8_inline(struct Unk0200cf88 *a0) {
 
     v1 = func_020350fc(a0);
     if (v1) {
-        func_0203e5ac((struct Unk0202644c *) a0, 2, 1);
+        func_0203e5ac(a0, 2, 1);
         v2 = v1->mUnk_90;
         switch (v2) {
             case 4:
@@ -64,7 +64,7 @@ void func_02018af8(struct Unk0200cf88 *a0) {
     if (v7 != 0) {
         return;
     }
-    if (func_0203535c((struct Unk02025bfc *) a0) == 0) {
+    if (func_0203535c(a0) == 0) {
         return;
     }
     func_0203e5e8(a0, 6);
@@ -85,7 +85,7 @@ void func_020189bc(struct Unk0200cf88 *a0) {
     if (v6 != 0) {
         return;
     }
-    if (func_0203535c((struct Unk02025bfc *) a0) == 0) {
+    if (func_0203535c(a0) == 0) {
         return;
     }
     func_0203e5e8(a0, 8);
@@ -106,7 +106,7 @@ void func_0201887c(struct Unk0200cf88 *a0) {
     if (v6 != 0) {
         return;
     }
-    if (func_0203535c((struct Unk02025bfc *) a0) == 0) {
+    if (func_0203535c(a0) == 0) {
         return;
     }
     func_0203e5e8(a0, 7);
@@ -124,7 +124,7 @@ void func_02018780(struct Unk0200cf88 *a0) {
     if (v5 != 0) {
         return;
     }
-    if (func_0203535c((struct Unk02025bfc *) a0) == 0) {
+    if (func_0203535c(a0) == 0) {
         return;
     }
     func_0203e5e8(a0, 9);
@@ -142,7 +142,7 @@ void func_02018684(struct Unk0200cf88 *a0) {
     if (v5 != 0) {
         return;
     }
-    if (func_0203535c((struct Unk02025bfc *) a0) == 0) {
+    if (func_0203535c(a0) == 0) {
         return;
     }
     func_0203e5e8(a0, 0xa);
@@ -167,7 +167,7 @@ void func_020184fc(struct Unk0200cf88 *a0) {
     if (v7 != 0) {
         return;
     }
-    if (func_0203535c((struct Unk02025bfc *) a0) == 0) {
+    if (func_0203535c(a0) == 0) {
         return;
     }
     func_0203e5e8(a0, 0xb);
@@ -192,7 +192,7 @@ void func_0201836c(struct Unk0200cf88 *a0) {
     if (v7 != 0) {
         return;
     }
-    if (func_0203535c((struct Unk02025bfc *) a0) == 0) {
+    if (func_0203535c(a0) == 0) {
         return;
     }
     func_0203e5e8(a0, 0xc);
@@ -213,7 +213,7 @@ void func_02018234(struct Unk0200cf88 *a0) {
     if (v6 != 0) {
         return;
     }
-    if (func_0203535c((struct Unk02025bfc *) a0) == 0) {
+    if (func_0203535c(a0) == 0) {
         return;
     }
     func_0203e5e8(a0, 0xd);
@@ -234,7 +234,7 @@ void func_020180f8(struct Unk0200cf88 *a0) {
     if (v6 != 0) {
         return;
     }
-    if (func_0203535c((struct Unk02025bfc *) a0) == 0) {
+    if (func_0203535c(a0) == 0) {
         return;
     }
     func_0203e5e8(a0, 0xe);

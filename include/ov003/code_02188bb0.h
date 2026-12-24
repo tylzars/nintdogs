@@ -4,7 +4,6 @@
 #include "code_020080c8.h"
 
 struct Unk0200cf88;
-struct Unk02025bfc;
 struct Unkov003_0218927c;
 struct Unkov003_021987f0;
 struct Unkov003_021987fc;

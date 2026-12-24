@@ -10,7 +10,7 @@
 #include "ov006/code_02160a3c.h"
 #include "code_02099940.h"
 
-static inline struct Unk02027f7c *func_02024148_inline(s32 i) {
+static inline struct Unk0200cf88 *func_02024148_inline(s32 i) {
     if (i < 0 || i >= 3) {
         return NULL;
     }
@@ -27,10 +27,10 @@ void func_02024148(void) {
     s16 i;
     s16 j;
     s16 k;
-    struct Unk02027f7c *v13;
-    struct Unk02027f7c *v1;
-    struct Unk02027f7c *v2;
-    struct Unk02027f7c *v14;
+    struct Unk0200cf88 *v13;
+    struct Unk0200cf88 *v1;
+    struct Unk0200cf88 *v2;
+    struct Unk0200cf88 *v14;
     struct Unk02024148B *v3;
     struct Unk02024148B *v24;
     struct Unkov006_02161328 *v4;

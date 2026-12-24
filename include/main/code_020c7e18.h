@@ -4,7 +4,7 @@
 #include "model_set_and_texture_getters.h"
 #include "sound_archive_open_and_lookup.h"
 
-struct Unk02025bfc;
+struct Unk0200cf88;
 struct Unk0207d42cB;
 struct Unk020c7c48W;
 struct Unk02158accB;
@@ -37,7 +37,7 @@ s32 func_020c7e18(struct Unk020c7c48W *a0);
 s32 func_020c7f84(s16 *a0);
 s32 func_020c7fa4(struct Unk020c7c48W *a0, s32 a1, s32 a2);
 s32 func_020c8000(struct Unk020c7c48W *a0);
-void func_020c8050(void *a0, struct Unk02025bfc *a1);
+void func_020c8050(void *a0, struct Unk0200cf88 *a1);
 struct Unk020c7c48W *func_020c8068(void *a0, s32 *a1, s32 a2, s32 a3);
 struct Unk02158accB **func_020c81a4(void);
 void func_020c81b8(struct Unk0207d42cB **a0, s32 a1);
@@ -49,5 +49,5 @@ void func_020c83a0(struct Unk02159e0c *a0);
 s32 func_020c83b8(struct Unk02159e0c *a0, u16 a1, s32 a2, s32 a3);
 void func_020c85b4(struct Unk02159e0c *a0);
 void func_020c85d0(struct Unk02159e0c *a0);
-void func_020c8a88(struct Unk02159e0c *a0, struct Unk02025bfc *a1);
+void func_020c8a88(struct Unk02159e0c *a0, struct Unk0200cf88 *a1);
 void func_020c8aa0(struct Unk02159e0c *a0);

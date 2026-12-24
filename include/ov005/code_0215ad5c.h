@@ -4,12 +4,11 @@
 #include "code_020073e4.h"
 
 struct Unk0200cf88;
-struct Unk02027b28;
 
-void func_ov005_0215ad5c(struct Unk02027b28 *a0);
-void func_ov005_0215af78(struct Unk02027b28 *a0);
-void func_ov005_0215b14c(struct Unk02027b28 *a0);
-void func_ov005_0215b238(struct Unk02027b28 *a0, u8 *a1, s32 a2);
+void func_ov005_0215ad5c(struct Unk0200cf88 *a0);
+void func_ov005_0215af78(struct Unk0200cf88 *a0);
+void func_ov005_0215b14c(struct Unk0200cf88 *a0);
+void func_ov005_0215b238(struct Unk0200cf88 *a0, Vec3 *a1, s32 a2);
 void func_ov005_0215b6a8(struct Unk0200cf88 *a0);
 void func_ov005_0215b6e4(void *a0);
 void func_ov005_0215b728(void *a0);

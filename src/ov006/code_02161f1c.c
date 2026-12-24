@@ -163,7 +163,7 @@ void func_ov006_021627a8(void) {
     data_ov006_02164260 = 0;
 }
 
-void func_ov006_0216278c(struct Unk02025bfc *a0) {
+void func_ov006_0216278c(struct Unk0200cf88 *a0) {
     func_020ca670(a0, (u8 *) data_ov006_02164260 + 4);
 }
 
@@ -344,7 +344,7 @@ void func_ov006_02161f1c(struct Unkov006_02161c64 *a0) {
             switch (v7) {
                 case 0:
                     v8 = func_ov006_02161f1c_inline3(func_02028120(v1), 0xb33);
-                    func_02027644(v1, (struct Unk02027644X *) &b44);
+                    func_02027644(v1, &b44);
                     break;
                 case 1:
                     v8 = func_ov006_02161f1c_inline3(func_02028120(v1), 0xccd);

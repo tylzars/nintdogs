@@ -446,7 +446,7 @@ void func_020399e8(struct Unk02028ca0 *a0) {
             for (i = 0; i < 4; i++) {
                 func_020399e8_inline14(a0, i + 5, func_020399e8_inline13(a0, p, i + 5));
             }
-            func_0203dfa0((struct Unk02025bfc *) a0, 0);
+            func_0203dfa0((struct Unk0200cf88 *) a0, 0);
         }
     }
     {

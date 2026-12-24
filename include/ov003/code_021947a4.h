@@ -4,7 +4,6 @@
 #include "code_020073e4.h"
 
 struct Unk0200cf88;
-struct Unk02027f7c;
 struct Unkov003_021949dcY;
 
 struct Unkov003_021949dcY {
@@ -33,10 +32,10 @@ void func_ov003_02194c3c(struct Unk0200cf88 *a0);
 void func_ov003_02194c48(struct Unk0200cf88 *a0);
 void func_ov003_02194c54(struct Unk0200cf88 *a0);
 void func_ov003_02194c60(struct Unk0200cf88 *a0);
-void func_ov003_021950a8(struct Unk02027f7c *a0);
-void func_ov003_021952e4(struct Unk02027f7c *a0);
-void func_ov003_021952f0(struct Unk02027f7c *a0);
-void func_ov003_021952fc(struct Unk02027f7c *a0);
-void func_ov003_02195308(struct Unk02027f7c *a0);
-void func_ov003_02195314(struct Unk02027f7c *a0);
-void func_ov003_02195320(struct Unk02027f7c *a0);
+void func_ov003_021950a8(struct Unk0200cf88 *a0);
+void func_ov003_021952e4(struct Unk0200cf88 *a0);
+void func_ov003_021952f0(struct Unk0200cf88 *a0);
+void func_ov003_021952fc(struct Unk0200cf88 *a0);
+void func_ov003_02195308(struct Unk0200cf88 *a0);
+void func_ov003_02195314(struct Unk0200cf88 *a0);
+void func_ov003_02195320(struct Unk0200cf88 *a0);

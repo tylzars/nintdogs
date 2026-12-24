@@ -36,7 +36,7 @@ s32 func_ov003_021986f8(struct Unk0200cf88 *a0) {
     return 1;
 }
 
-s32 func_ov003_021985b0(struct Unk02027f7c *a0, struct Unk021249c8 *a1, s32 a2) {
+s32 func_ov003_021985b0(struct Unk0200cf88 *a0, struct Unk021249c8 *a1, s32 a2) {
     s32 v1;
     s32 v2;
     s32 v3;

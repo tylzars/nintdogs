@@ -58,9 +58,9 @@ void func_020aaee8(s32 a0, MtxFx43 *a1) {
     MtxFx43 b120;
     MtxFx43 b168;
     struct Unk021249c8 *v1;
-    struct Unk02027f7c *v2;
+    struct Unk0200cf88 *v2;
     struct Unk020ab3d4B *v3;
-    struct Unk02027f7c *v4;
+    struct Unk0200cf88 *v4;
     s32 v5;
     s32 v6;
     s32 v7;
@@ -244,7 +244,7 @@ void func_020aaa7c(void) {}
 void func_020aa940(struct Unk020aa940X *a0) {
     s32 v1;
     struct Unk020bd080 *v2;
-    struct Unk02027f7c *v3;
+    struct Unk0200cf88 *v3;
     Vec3 b0;
 
     v1 = a0->mUnk_90;
@@ -348,9 +348,9 @@ void func_020ab154(s32 a0, MtxFx43 *a1) {
     MtxFx43 b132;
     MtxFx43 b180;
     struct Unk021249c8 *v1;
-    struct Unk02027f7c *v2;
+    struct Unk0200cf88 *v2;
     struct Unk020ab3d4B *v3;
-    struct Unk02027f7c *v4;
+    struct Unk0200cf88 *v4;
     s32 v5;
     s32 v6;
     s32 v7;

@@ -49,9 +49,9 @@ s16 data_0213a60c[15][15] = {{-1, 172, 178, 179, 186, 192, 193, 202, 203, 220, 2
                              {170, 176, 184, 185, 190, 198, 199, 218, 213, 222, 223, 226, 227, -1, 231},
                              {171, 177, 184, 185, 191, 198, 199, 212, 219, 222, 223, 226, 227, 230, -1}};
 
-static inline void func_0202c9f0_inline(struct Unk02027f7c *a0) {
+static inline void func_0202c9f0_inline(struct Unk0200cf88 *a0) {
     a0->mUnk_a8 = 0;
-    a0->mUnk_112 = 0;
+    a0->mUnk_100.mUnk_12 = 0;
     a0->mUnk_f0 = 0x6f;
     a0->mUnk_a5 = 0;
     a0->mUnk_a3 = 0;
@@ -66,7 +66,7 @@ static inline s32 func_0202c9f0_inline2(s32 a0) {
     return v1;
 }
 
-static inline void func_0202c9f0_inline3(struct Unk02027f7c *a0, s32 a1) {
+static inline void func_0202c9f0_inline3(struct Unk0200cf88 *a0, s32 a1) {
     s8 v1 = a0->mUnk_88;
     struct Unk020b89fc *v2;
 
@@ -80,7 +80,7 @@ static inline void func_0202c9f0_inline3(struct Unk02027f7c *a0, s32 a1) {
             func_020a5a1c(5, v1);
             break;
         case 1:
-            if (a0->mUnk_f2 == 0x1c) {
+            if (a0->mUnk_f2B == 0x1c) {
                 func_020a5a1c(0xb, v1);
             } else {
                 func_020a5a1c(7, v1);
@@ -114,7 +114,7 @@ static inline s16 func_0202c9f0_inline6(s16 a0[][9], s32 a1, s32 a2) {
     return a0[(s16) a1][a2];
 }
 
-static inline s32 func_0202c9f0_inline4(struct Unk02027f7c *a0, s16 a1) {
+static inline s32 func_0202c9f0_inline4(struct Unk0200cf88 *a0, s16 a1) {
     if (a1 != -1) {
         a0->mUnk_ea = a1;
         return 1;
@@ -122,14 +122,14 @@ static inline s32 func_0202c9f0_inline4(struct Unk02027f7c *a0, s16 a1) {
     return 0;
 }
 
-s32 func_0202c9f0(void *a0, s32 a1) {
-    struct Unk02027f7c *v1 = a0;
+s32 func_0202c9f0(struct Unk0200cf88 *a0, s32 a1) {
+    struct Unk0200cf88 *v1 = a0;
     s32 v2;
 
-    if (v1->mUnk_112 != 0) {
+    if (v1->mUnk_100.mUnk_12 != 0) {
         return 0;
     }
-    switch (((struct Unk0202d3cc *) a0)->mUnk_f0) {
+    switch (((struct Unk0200cf88 *) a0)->mUnk_f0) {
         case 111:
             return 0;
         case 4:
@@ -174,14 +174,14 @@ s32 func_0202c9f0(void *a0, s32 a1) {
     return 0;
 }
 
-s32 func_0202c55c(void *a0, s32 a1) {
-    struct Unk02027f7c *v1 = a0;
+s32 func_0202c55c(struct Unk0200cf88 *a0, s32 a1) {
+    struct Unk0200cf88 *v1 = a0;
     s32 v2;
 
-    if (v1->mUnk_112 != 0) {
+    if (v1->mUnk_100.mUnk_12 != 0) {
         return 0;
     }
-    switch (((struct Unk0202d3cc *) a0)->mUnk_f0) {
+    switch (((struct Unk0200cf88 *) a0)->mUnk_f0) {
         case 111:
             return 0;
         case 1:

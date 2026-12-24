@@ -213,9 +213,9 @@ s32 func_0202db08(void *a0, s32 a1) {
 }
 
 s32 func_0202daec(struct Unk0200cf88 *a0) {
-    return data_0213b3e0[a0->mUnk_152].mUnk_07;
+    return data_0213b3e0[a0->mUnk_152[0]].mUnk_07;
 }
 
 s32 func_0202dabc(struct Unk0200cf88 *a0) {
-    return (s16) ((s32 *) &data_02139dd0)[data_0213b3e0[a0->mUnk_152].mUnk_07];
+    return (s16) ((s32 *) &data_02139dd0)[data_0213b3e0[a0->mUnk_152[0]].mUnk_07];
 }

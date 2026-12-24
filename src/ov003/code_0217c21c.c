@@ -16,7 +16,7 @@ static inline void func_ov003_0217c21c_inline(struct Unk0200cf88 *a0) {
     s32 v1;
 
     func_0203910c(a0);
-    v1 = func_02037130((struct Unk02037130 *) a0, 0x392);
+    v1 = func_02037130(a0, 0x392);
     func_02035978((struct Unk02035780 *) a0, 1);
     if (a0->mUnk_fc > 0x28 && func_02028714(a0, 0, 1) != 0) {
         return;
@@ -34,23 +34,23 @@ static inline void func_ov003_0217c21c_inline(struct Unk0200cf88 *a0) {
     func_0202f9a0(a0);
 }
 
-void func_ov003_0217c55c(struct Unk0202d3cc *a0) {
+void func_ov003_0217c55c(struct Unk0200cf88 *a0) {
     func_ov003_0217c568(a0);
 }
 
-void func_ov003_0217c550(struct Unk0202d3cc *a0) {
+void func_ov003_0217c550(struct Unk0200cf88 *a0) {
     func_ov003_0217c568(a0);
 }
 
-void func_ov003_0217c544(struct Unk0202d3cc *a0) {
+void func_ov003_0217c544(struct Unk0200cf88 *a0) {
     func_ov003_0217c568(a0);
 }
 
-void func_ov003_0217c538(struct Unk0202d3cc *a0) {
+void func_ov003_0217c538(struct Unk0200cf88 *a0) {
     func_ov003_0217c568(a0);
 }
 
-void func_ov003_0217c52c(struct Unk0202d3cc *a0) {
+void func_ov003_0217c52c(struct Unk0200cf88 *a0) {
     func_ov003_0217c568(a0);
 }
 

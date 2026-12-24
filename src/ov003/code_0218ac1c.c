@@ -16,71 +16,71 @@ static inline s32 func_ov003_0218b2f8_inline(s64 a0, s64 a1) {
     return (s32) ((a0 * a1 + 0x800) >> 12);
 }
 
-s32 func_ov003_0218b2f8(struct Unk0201f49c *a0) {
+s32 func_ov003_0218b2f8(struct Unk0200cf88 *a0) {
     s32 v2;
     s32 v3;
     s32 v4;
 
     switch (a0->mUnk_8e) {
         case 2:
-            v2 = a0->mUnk_2e0;
+            v2 = a0->mUnk_2dc.y;
             v3 = 0;
-            v4 = a0->mUnk_3b8;
+            v4 = a0->mUnk_3b4.y;
             if (v4 <= func_ov003_0218b2f8_inline(v2, 0x2008)) {
-                v3 = v4 > a0->mUnk_388 + v2 ? 4 : v4 > a0->mUnk_2c8 ? 5 : 6;
+                v3 = v4 > a0->mUnk_384.y + v2 ? 4 : v4 > a0->mUnk_2c4.y ? 5 : 6;
             }
             switch (v3) {
                 case 0:
-                    func_0203e5e8((struct Unk0200cf88 *) a0, 0x367);
+                    func_0203e5e8(a0, 0x367);
                     return 1;
                 case 4:
                 case 5:
-                    func_0203e5e8((struct Unk0200cf88 *) a0, 0x362);
+                    func_0203e5e8(a0, 0x362);
                     return 1;
                 case 6:
-                    func_0203e5e8((struct Unk0200cf88 *) a0, 0x36b);
+                    func_0203e5e8(a0, 0x36b);
                     return 1;
             }
             break;
         case 0:
         case 1:
-            v2 = a0->mUnk_2e0;
+            v2 = a0->mUnk_2dc.y;
             v3 = 0;
-            v4 = a0->mUnk_3b8;
+            v4 = a0->mUnk_3b4.y;
             if (v4 <= func_ov003_0218b2f8_inline(v2, 0x2008)) {
-                v3 = v4 > a0->mUnk_388 + v2 ? 4 : v4 > a0->mUnk_2c8 ? 5 : 6;
+                v3 = v4 > a0->mUnk_384.y + v2 ? 4 : v4 > a0->mUnk_2c4.y ? 5 : 6;
             }
             switch (v3) {
                 case 0:
-                    func_0203e5e8((struct Unk0200cf88 *) a0, 0x365);
+                    func_0203e5e8(a0, 0x365);
                     return 1;
                 case 4:
                 case 5:
-                    func_0203e5e8((struct Unk0200cf88 *) a0, 0x362);
+                    func_0203e5e8(a0, 0x362);
                     return 1;
                 case 6:
-                    func_0203e5e8((struct Unk0200cf88 *) a0, 0x36b);
+                    func_0203e5e8(a0, 0x36b);
                     return 1;
             }
             break;
         case 3:
         case 4:
-            v2 = a0->mUnk_2e0;
+            v2 = a0->mUnk_2dc.y;
             v3 = 0;
-            v4 = a0->mUnk_3b8;
+            v4 = a0->mUnk_3b4.y;
             if (v4 <= func_ov003_0218b2f8_inline(v2, 0x2008)) {
-                v3 = v4 > a0->mUnk_388 + v2 ? 4 : v4 > a0->mUnk_2c8 ? 5 : 6;
+                v3 = v4 > a0->mUnk_384.y + v2 ? 4 : v4 > a0->mUnk_2c4.y ? 5 : 6;
             }
             switch (v3) {
                 case 0:
-                    func_0203e5e8((struct Unk0200cf88 *) a0, 0x36c);
+                    func_0203e5e8(a0, 0x36c);
                     return 1;
                 case 4:
                 case 5:
-                    func_0203e5e8((struct Unk0200cf88 *) a0, 0x362);
+                    func_0203e5e8(a0, 0x362);
                     return 1;
                 case 6:
-                    func_0203e5e8((struct Unk0200cf88 *) a0, 0x36b);
+                    func_0203e5e8(a0, 0x36b);
                     return 1;
             }
             break;
@@ -99,7 +99,7 @@ static inline u16 func_ov003_0218b17c_inline(s32 a0) {
 }
 
 s32 func_ov003_0218b17c(struct Unk0200cf88 *a0) {
-    if (func_0203571c((struct Unk0201f49c *) a0) != 0) {
+    if (func_0203571c(a0) != 0) {
         switch (func_ov003_0218b17c_inline(3)) {
             case 0:
                 func_0203e5e8(a0, 0x375);
@@ -139,7 +139,7 @@ static inline s32 func_ov003_0218ac1c_inline(struct Unk0200cf88 *a0) {
     v2 = 0;
     v3 = a0->mUnk_3b4.y;
     if (v3 <= func_ov003_0218b2f8_inline(v1, 0x2008)) {
-        v2 = v3 > ((struct Unk0201f49c *) a0)->mUnk_388 + v1 ? 4 : v3 > a0->mUnk_2c4.y ? 5 : 6;
+        v2 = v3 > a0->mUnk_384.y + v1 ? 4 : v3 > a0->mUnk_2c4.y ? 5 : 6;
     }
     switch (v2) {
         case 0:
@@ -194,7 +194,7 @@ s32 func_ov003_0218ac1c(struct Unk0200cf88 *a0) {
     if ((data_02159e94->mUnk_82.mUnk_02 & 1) != 0) {
         switch (a0->mUnk_8b) {
             case 0:
-                return func_ov003_0218b2f8((struct Unk0201f49c *) a0);
+                return func_ov003_0218b2f8(a0);
             case 1:
                 return func_ov003_0218ac1c_inline(a0);
             case 2:

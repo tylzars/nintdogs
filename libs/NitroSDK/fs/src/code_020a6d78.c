@@ -496,7 +496,7 @@ s32 func_020a72bc(void *a0, struct Unk021249c8 *a1) {
     return func_02028120(a0) > data_0212c05c[a1->mUnk_8c.mUnk_08];
 }
 
-s32 func_020a7248(struct Unk02027f7c *a0, struct Unk0202a610 *a1) {
+s32 func_020a7248(struct Unk0200cf88 *a0, struct Unk0202a610 *a1) {
     s32 v1;
     s32 v2;
 

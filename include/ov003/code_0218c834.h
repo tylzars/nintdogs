@@ -4,8 +4,6 @@
 #include "code_020073e4.h"
 
 struct Unk0200cf88;
-struct Unk02025bfc;
-struct Unk02027f7c;
 struct Unk0202a688;
 struct Unk0200cfc8Z;
 struct Unkov003_02198844;
@@ -36,7 +34,7 @@ extern struct Unkov003_02198844 data_ov003_02198844;
 void func_ov003_0218c834(struct Unk0200cf88 *a0);
 void func_ov003_0218c9d4(struct Unk0200cf88 *a0);
 void func_ov003_0218cb50(struct Unk0200cf88 *a0);
-void func_ov003_0218cbd4(struct Unk02027f7c *a0);
+void func_ov003_0218cbd4(struct Unk0200cf88 *a0);
 void func_ov003_0218cfd8(struct Unk0200cf88 *a0);
 void func_ov003_0218d07c(struct Unk0202a688 *a0);
 void func_ov003_0218d268(struct Unk0202a688 *a0);

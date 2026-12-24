@@ -21,16 +21,16 @@ static inline u16 func_ov003_02178740_inline(s32 a0) {
     return (u32) (a0 * (u16) v2) >> 0x10;
 }
 
-void func_ov003_0217935c(struct Unk02025bfc *a0) {
+void func_ov003_0217935c(struct Unk0200cf88 *a0) {
     s32 v1;
 
-    func_ov003_021794dc((struct Unk0200cf88 *) a0, 2, 0x26, 1, 1, func_0203535c(a0), 0x13, 0x13);
-    if (func_0203547c((struct Unk02012dc8 *) a0, 1) == 0) {
+    func_ov003_021794dc(a0, 2, 0x26, 1, 1, func_0203535c(a0), 0x13, 0x13);
+    if (func_0203547c(a0, 1) == 0) {
         return;
     }
     v1 = func_02028114(a0);
     a0->mUnk_25c = (s32) (((s64) v1 * -0x1e + 0x800) >> 12);
-    a0->mUnk_264 = a0->mUnk_25c * -0x12;
+    a0->mUnk_260.y = a0->mUnk_25c * -0x12;
 }
 
 void func_ov003_02179318(void *a0) {
@@ -41,16 +41,16 @@ void func_ov003_021792d0(void *a0) {
     func_ov003_021794dc(a0, -1, -1, 0, 1, func_0203535c(a0), 0x13, 0x13);
 }
 
-void func_ov003_02179224(struct Unk02025bfc *a0) {
+void func_ov003_02179224(struct Unk0200cf88 *a0) {
     s32 v1;
 
-    func_ov003_021794dc((struct Unk0200cf88 *) a0, 0x18, 0x38, 1, 0, func_0203535c(a0), 0x13, 0x13);
-    if (func_0203547c((struct Unk02012dc8 *) a0, 0x18) == 0) {
+    func_ov003_021794dc(a0, 0x18, 0x38, 1, 0, func_0203535c(a0), 0x13, 0x13);
+    if (func_0203547c(a0, 0x18) == 0) {
         return;
     }
     v1 = func_02028114(a0);
     a0->mUnk_25c = (s32) (((s64) v1 * -0x40 + 0x800) >> 12);
-    a0->mUnk_264 = -(a0->mUnk_25c << 4);
+    a0->mUnk_260.y = -(a0->mUnk_25c << 4);
 }
 
 void func_ov003_02179074(struct Unk0200cf88 *a0) {
@@ -65,7 +65,7 @@ void func_ov003_02179074(struct Unk0200cf88 *a0) {
         }
     }
     func_ov003_021794dc(a0, -1, -1, 0, 1, v1, 0x17, 0x17);
-    v4 = a0->mUnk_154;
+    v4 = a0->mUnk_152[1];
     switch (v4) {
         default:
             return;
@@ -75,24 +75,24 @@ void func_ov003_02179074(struct Unk0200cf88 *a0) {
                 default:
                     return;
                 case 0:
-                    func_0203e5ac((struct Unk0202644c *) a0, 1, 0x28);
+                    func_0203e5ac(a0, 1, 0x28);
                     return;
                 case 1:
-                    func_0203e5ac((struct Unk0202644c *) a0, 1, 0x29);
+                    func_0203e5ac(a0, 1, 0x29);
                     return;
             }
             break;
         case 0x28:
-            if (func_02035264((struct Unk02035264Y *) a0, 1) == 0) {
+            if (func_02035264(a0, 1) == 0) {
                 return;
             }
-            func_0203e5ac((struct Unk0202644c *) a0, 1, 0x2a);
+            func_0203e5ac(a0, 1, 0x2a);
             return;
         case 0x29:
-            if (func_02035264((struct Unk02035264Y *) a0, 1) == 0) {
+            if (func_02035264(a0, 1) == 0) {
                 return;
             }
-            func_0203e5ac((struct Unk0202644c *) a0, 1, 0x2b);
+            func_0203e5ac(a0, 1, 0x2b);
             return;
     }
 }
@@ -122,7 +122,7 @@ void func_ov003_02178f50(struct Unk0200cf88 *a0) {
 }
 
 void func_ov003_02178f04(struct Unk0200cf88 *a0) {
-    func_ov003_021794dc(a0, -1, -1, 0, 1, func_02035264((struct Unk02035264Y *) a0, 2), 0x13, 0x13);
+    func_ov003_021794dc(a0, -1, -1, 0, 1, func_02035264(a0, 2), 0x13, 0x13);
 }
 
 void func_ov003_02178e74(struct Unk0200cf88 *a0) {
@@ -186,7 +186,7 @@ void func_ov003_02178c30(struct Unk0200cf88 *a0) {
 }
 
 void func_ov003_02178be4(struct Unk0200cf88 *a0) {
-    func_ov003_021794dc(a0, -1, -1, 0, 1, func_02035264((struct Unk02035264Y *) a0, 2), 0x13, 0x13);
+    func_ov003_021794dc(a0, -1, -1, 0, 1, func_02035264(a0, 2), 0x13, 0x13);
 }
 
 void func_ov003_02178b18(void *a0) {
@@ -226,7 +226,7 @@ void func_ov003_021789f8(struct Unk0200cf88 *a0) {
     func_ov003_021794dc(a0, -1, -1, 0, 1, v1, 0x17, 0x17);
 }
 
-void func_ov003_021787d0(struct Unk02025bfc *a0) {
+void func_ov003_021787d0(struct Unk0200cf88 *a0) {
     s32 v1;
     s32 v4;
     u16 v11;
@@ -239,7 +239,7 @@ void func_ov003_021787d0(struct Unk02025bfc *a0) {
             v1 = 1;
         }
     }
-    func_ov003_021794dc((struct Unk0200cf88 *) a0, -1, -1, 0, 1, v1, 0x14, 0x14);
+    func_ov003_021794dc(a0, -1, -1, 0, 1, v1, 0x14, 0x14);
     v4 = a0->mUnk_97;
     switch (v4) {
         default:

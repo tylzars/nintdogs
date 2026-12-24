@@ -8,16 +8,16 @@
 #include "code_02038ce8.h"
 #include "code_0203de80.h"
 
-void func_02058494(struct Unk02025bfc *a0) {
-    a0->mUnk_152 = 0;
-    a0->mUnk_154 = 1;
+void func_02058494(struct Unk0200cf88 *a0) {
+    a0->mUnk_152[0] = 0;
+    a0->mUnk_152[1] = 1;
     a0->mUnk_93 = 5;
     func_02026b9c(a0);
     func_020254dc(a0);
 }
 
-void func_0205846c(struct Unk02025bfc *a0) {
-    a0->mUnk_152 = 0;
+void func_0205846c(struct Unk0200cf88 *a0) {
+    a0->mUnk_152[0] = 0;
     func_02026b9c(a0);
     func_020254dc(a0);
 }

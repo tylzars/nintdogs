@@ -20,7 +20,7 @@ static inline u16 func_020568c4_inline(s32 a0) {
 }
 
 static inline s32 func_020568c4_inline2(struct Unk0200cf88 *a0) {
-    struct Unk02027f7c *v5;
+    struct Unk0200cf88 *v5;
 
     v5 = func_02036258(a0);
     if ((func_0204469c() & 2) == 0) {
@@ -49,7 +49,7 @@ static inline s32 func_020568c4_inline3(struct Unk0200cf88 *a0, struct Unk0200cf
 
 s32 func_020568c4(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1) {
     s32 v1;
-    struct Unk02027f7c *v6;
+    struct Unk0200cf88 *v6;
 
     v1 = func_0202774c(a0, a1);
     switch (v1) {
@@ -82,7 +82,7 @@ s32 func_020568c4(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1) {
 }
 
 static inline s32 func_02056404_inline(struct Unk0200cf88 *a0) {
-    struct Unk02027f7c *v6;
+    struct Unk0200cf88 *v6;
 
     v6 = func_02036258(a0);
     if ((func_0204469c() & 0x20) == 0) {

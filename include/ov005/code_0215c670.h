@@ -3,7 +3,6 @@
 #include "types.h"
 #include "code_020073e4.h"
 
-struct Unk020145e8;
 struct Unk0200cf88;
 struct Unkov005_0215c684Y;
 struct Unkov005_0215c684Z;
@@ -31,5 +30,5 @@ struct Unkov005_0215c9acZ {
 };
 
 s32 func_ov005_0215c670(struct Unk0200cf88 *a0);
-void func_ov005_0215c684(struct Unk020145e8 *a0);
-void func_ov005_0215c9ac(struct Unk020145e8 *a0);
+void func_ov005_0215c684(struct Unk0200cf88 *a0);
+void func_ov005_0215c9ac(struct Unk0200cf88 *a0);

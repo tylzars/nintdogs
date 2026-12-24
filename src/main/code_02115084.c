@@ -792,7 +792,7 @@ void func_0211576c(struct Unk021153a0 *a0) {
         func_0202761c(v2, &b0[0]);
     }
     if (v4 == 0xc) {
-        func_02027644(v2, (struct Unk02027644X *) &b0[0]);
+        func_02027644(v2, &b0[0]);
     }
     func_02027168(v2, &v1->mUnk_3c, v4);
     func_0211576c_inline(&b0[1], v1->mUnk_3c.mRows[0].x, v1->mUnk_3c.mRows[0].y, v1->mUnk_3c.mRows[0].z);
@@ -859,7 +859,7 @@ struct Unk0215a078B **func_02115630(void) {
     return &data_0215a078;
 }
 
-void func_02115624(struct Unk02025bfc *a0) {
+void func_02115624(struct Unk0200cf88 *a0) {
     func_02114d28(a0);
 }
 

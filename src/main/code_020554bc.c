@@ -129,13 +129,13 @@ s32 func_020554bc(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1) {
     s16 v18;
     s32 v20;
     struct Unk0214da84 *v21;
-    struct Unk02027f7c *v25;
-    struct Unk02027f7c *v29;
-    struct Unk02027f7c *v30;
-    struct Unk02027f7c *v31;
-    struct Unk02027f7c *v32;
-    struct Unk02027f7c *v33;
-    struct Unk02027f7c *v37;
+    struct Unk0200cf88 *v25;
+    struct Unk0200cf88 *v29;
+    struct Unk0200cf88 *v30;
+    struct Unk0200cf88 *v31;
+    struct Unk0200cf88 *v32;
+    struct Unk0200cf88 *v33;
+    struct Unk0200cf88 *v37;
     Vec3 b0;
 
     if (!a1) {

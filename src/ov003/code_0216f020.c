@@ -39,8 +39,8 @@ static inline void func_ov003_0216f2f4_inline(struct Unk0200cf88 *a0, s32 a1, s3
 }
 
 static inline void func_ov003_0216f7f8_inline(struct Unk0200cf88 *a0, s32 a1) {
-    if (func_02035264((struct Unk02035264Y *) a0, 1) != 0) {
-        func_0203e5ac((struct Unk0202644c *) a0, 1, 0);
+    if (func_02035264(a0, 1) != 0) {
+        func_0203e5ac(a0, 1, 0);
     }
     if (a0->mUnk_fc <= 0x64) {
         return;

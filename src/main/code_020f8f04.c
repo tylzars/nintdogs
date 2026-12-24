@@ -50,7 +50,7 @@ void *func_020f9b80(s32 a0) {
 
 s32 func_020f9b58(s32 a0) {
     s32 v1;
-    struct Unk02027f7c *v2;
+    struct Unk0200cf88 *v2;
 
     v1 = 0;
     v2 = func_01ffdb08(a0);

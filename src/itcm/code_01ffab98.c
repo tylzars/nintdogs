@@ -68,7 +68,7 @@ void func_01ffb044(s32 a0, MtxFx43 *a1, s32 a2) {
         v13 = *v4;
         if (v13 != 6 && v13 != 7) {
             v14 = VEC_DotProduct(&v1->mUnk_7f0, &b0);
-            v15 = func_02028120((struct Unk02027b28 *) v1);
+            v15 = func_02028120((struct Unk0200cf88 *) v1);
             v16 = (s32) (((s64) v15 * 0x1806 + 0x800) >> 12);
             if (v14 < v16) {
                 v17 = &b0;
@@ -76,7 +76,7 @@ void func_01ffb044(s32 a0, MtxFx43 *a1, s32 a2) {
             }
             if (a2 == 0) {
                 v18 = VEC_DotProduct(&v1->mUnk_7fc, &b0);
-                v19 = func_02028120((struct Unk02027b28 *) v1);
+                v19 = func_02028120((struct Unk0200cf88 *) v1);
                 v20 = (s32) (((s64) v19 * 0x19a + 0x800) >> 12);
                 if (v18 < v20) {
                     v21 = &b0;
@@ -84,7 +84,7 @@ void func_01ffb044(s32 a0, MtxFx43 *a1, s32 a2) {
                 }
             } else {
                 v22 = VEC_DotProduct(&v1->mUnk_7fc, &b0);
-                v23 = func_02028120((struct Unk02027b28 *) v1);
+                v23 = func_02028120((struct Unk0200cf88 *) v1);
                 v24 = (s32) (((s64) v23 * 0x19a + 0x800) >> 12);
                 if (v22 > -v24) {
                     v25 = &b0;
@@ -171,9 +171,9 @@ void func_01ffada4(s32 a0, MtxFx43 *a1, s32 a2) {
         b60.x = a1->mRows[2].x;
         b60.y = v11;
         b60.z = v10;
-        v12 = func_02028120((struct Unk02027b28 *) v1);
+        v12 = func_02028120((struct Unk0200cf88 *) v1);
         v13 = data_02139b98[func_02027458((struct Unk02027458 *) v1)].mUnk_04;
-        v14 = func_02028120((struct Unk02027b28 *) v1);
+        v14 = func_02028120((struct Unk0200cf88 *) v1);
         v15 = data_02139b98[func_02027458((struct Unk02027458 *) v1)].mUnk_00;
         v16 = v14;
         v17 = ((s64) v13 * v12 + 0x800);

@@ -23,12 +23,12 @@ s32 func_0204f168(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1) {
     s32 v1;
     s32 v2;
     s32 v3;
-    struct Unk02027f7c *v7;
-    struct Unk02027f7c *v11;
-    struct Unk02027f7c *v12;
-    struct Unk02027f7c *v13;
-    struct Unk02027f7c *v14;
-    struct Unk02027f7c *v15;
+    struct Unk0200cf88 *v7;
+    struct Unk0200cf88 *v11;
+    struct Unk0200cf88 *v12;
+    struct Unk0200cf88 *v13;
+    struct Unk0200cf88 *v14;
+    struct Unk0200cf88 *v15;
     s32 v22;
 
     v1 = a1->mUnk_ea;

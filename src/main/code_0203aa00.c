@@ -111,7 +111,7 @@ void func_0203aa00(struct Unk02029144 *a0) {
         if (v5->mUnk_64c > 0xea5f) {
             v5->mUnk_64c = 0xea5f;
         }
-        func_0203dfa0((struct Unk02025bfc *) a0, 0);
+        func_0203dfa0((struct Unk0200cf88 *) a0, 0);
     }
     if ((reg_GX_POWCNT & 0x8000) >> 0xf == 0) {
         func_0203de80(a0);

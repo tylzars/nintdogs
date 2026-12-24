@@ -313,7 +313,7 @@ void func_020e3708(struct Unk020e3708 *a0) {
             data_02159e94->mUnk_20 &= ~2;
             break;
         case 0x706: {
-            struct Unk02027f7c *v5;
+            struct Unk0200cf88 *v5;
             struct Unk020cf098 *v6;
 
             if (data_02159e94->mUnk_100 == 0) {
@@ -323,7 +323,7 @@ void func_020e3708(struct Unk020e3708 *a0) {
             v6 = func_0202816c(v5);
             if (v6->mUnk_6a == 0) {
                 func_020d00dc(v6, 1, 1);
-                func_02028174((struct Unkov003_02187774 *) v5);
+                func_02028174(v5);
             }
             a0->mUnk_04 = 1;
             a0->mUnk_0c = 1;

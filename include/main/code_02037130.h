@@ -4,10 +4,9 @@
 #include "code_020073e4.h"
 #include "code_0200e3f4.h"
 
-struct Unk02027644X;
 struct Unk0203260c;
 struct Unk020cf098;
-struct Unk02037130;
+struct Unk0200cf88;
 struct Unk02037130Z;
 
 struct Unk0203260c {
@@ -22,13 +21,13 @@ struct Unk0203260c {
     /* 1a8 */ s32 pad_1a8[1];
     /* 1ac */ s32 mUnk_1ac;
     /* 1b0 */ s32 pad_1b0[47];
-    /* 26c */ struct Unk02027644X mUnk_26c;
+    /* 26c */ Vec3 mUnk_26c;
     /* 278 */ s32 pad_278[10];
     /* 2a0 */ s32 mUnk_2a0;
     /* 2a4 */ s32 pad_2a4[1];
     /* 2a8 */ s32 mUnk_2a8;
     /* 2ac */ s32 pad_2ac[66];
-    /* 3b4 */ struct Unk02027644X mUnk_3b4;
+    /* 3b4 */ Vec3 mUnk_3b4;
     /* 3c0 */ s32 pad_3c0[345];
     /* 924 */ s32 mUnk_924;
     /* 928 */ s32 pad_928[48];
@@ -45,4 +44,4 @@ extern s32 data_02139cfc[];
 extern s32 data_02139d18[];
 extern s32 data_02139d34[];
 
-s32 func_02037130(struct Unk02037130 *a0, s32 a1);
+s32 func_02037130(struct Unk0200cf88 *a0, s32 a1);

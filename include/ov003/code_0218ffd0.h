@@ -4,10 +4,9 @@
 #include "code_020073e4.h"
 
 struct Unk0200cf88;
-struct Unk02025bfc;
 struct Unk02026b58;
 
-void func_ov003_0218ffd0(struct Unk02025bfc *a0, s32 a1);
+void func_ov003_0218ffd0(struct Unk0200cf88 *a0, s32 a1);
 void func_ov003_021902c8(struct Unk0200cf88 *a0);
 void func_ov003_02190550(struct Unk0200cf88 *a0);
 void func_ov003_02190834(struct Unk0200cf88 *a0);

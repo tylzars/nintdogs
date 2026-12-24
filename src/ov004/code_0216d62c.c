@@ -5,12 +5,12 @@
 #include "ov004/code_0216c0c4.h"
 
 void func_ov004_0216d6c0(struct Unkov004_0216d678 *a0) {
-    struct Unk02027b28 *v1;
+    struct Unk0200cf88 *v1;
     s32 v2;
     s32 v3;
     Vec3 b0;
 
-    v1 = (struct Unk02027b28 *) func_ov004_0216c5a8(a0->mUnk_dc);
+    v1 = func_ov004_0216c5a8(a0->mUnk_dc);
     if (v1 != 0) {
         v2 = func_02028120(v1);
         b0.x = ((s64) v2 * -0x6000 + 0x800) >> 12;

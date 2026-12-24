@@ -5,7 +5,6 @@
 #include "code_02089a4c.h"
 
 struct Unk0200cf88;
-struct Unk02027f7c;
 struct Unk0204474c;
 struct Unk0208a2b4;
 struct Unk021544dc;
@@ -25,7 +24,7 @@ extern struct Unk021544dc data_021544dc;
 void func_02090988(void);
 s32 func_02090ac0(void);
 s32 func_02090c1c(void);
-s32 func_02090d30(struct Unk02027f7c *a0);
+s32 func_02090d30(struct Unk0200cf88 *a0);
 struct Unk02154520 *func_02090d94(void);
 s32 func_02090da0(s32 a0, s32 a1);
 void func_02090e7c(void);

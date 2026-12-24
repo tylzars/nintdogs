@@ -6,7 +6,7 @@
 
 struct Unk02008d74C;
 struct Unk02009f28;
-struct Unk02027b28;
+struct Unk0200cf88;
 struct Unk0203b934_108;
 struct Unk020b8774B;
 struct Unk0206ab00;
@@ -213,11 +213,11 @@ struct Unkov005_021639d8B {
 
 extern struct Unk0203b934_108 *data_02159e94;
 
-void func_02009688(struct Unk02027b28 *a0);
+void func_02009688(struct Unk0200cf88 *a0);
 void func_02009b0c(void *a0);
 s32 func_02009bc0(Vec3 *a0, Vec3 *a1);
 s32 func_02009c1c(struct Unk0206ab00 *a0, Vec3 *a1, Vec3 *a2);
-s32 func_02009d24(struct Unk0206ab00 *a0, Vec3 *a1, Vec3 *a2);
-s32 func_02009dec(struct Unk0206ab00 *a0, Vec3 *a1, Vec3 *a2);
+s32 func_02009d24(Vec3 *a0, Vec3 *a1, Vec3 *a2);
+s32 func_02009dec(Vec3 *a0, Vec3 *a1, Vec3 *a2);
 s32 func_02009ea8(Vec3 *a0, Vec3 *a1);
-s32 func_02009f28(struct Unk02009f28 *a0, struct Unk0206ab00 *a1);
+s32 func_02009f28(struct Unk02009f28 *a0, Vec3 *a1);

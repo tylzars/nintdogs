@@ -5,7 +5,6 @@
 #include "code_0200d7d0.h"
 
 struct Unk0200cf88;
-struct Unk02025bfc;
 struct Unkov003_02191cf4U;
 struct Unkov003_02191cf4Z;
 
@@ -19,6 +18,6 @@ struct Unkov003_02191cf4U {
 void func_ov003_02191844(struct Unk0200cf88 *a0);
 void func_ov003_021918f4(struct Unk0200cf88 *a0);
 void func_ov003_02191b1c(struct Unk0200cf88 *a0);
-void func_ov003_02191bcc(struct Unk02025bfc *a0);
+void func_ov003_02191bcc(struct Unk0200cf88 *a0);
 void func_ov003_02191cf4(struct Unk0200cf88 *a0);
 void func_ov003_0219219c(struct Unk0200cf88 *a0);

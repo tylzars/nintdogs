@@ -55,13 +55,13 @@ static inline struct Unk021249c8 *func_02038094_inline(s16 a0) {
     return data_021555f8->mUnk_04[a0];
 }
 
-static inline s16 *func_02038094_inline3(struct Unk02027f7c *a0, s32 a1) {
+static inline s16 *func_02038094_inline3(struct Unk0200cf88 *a0, s32 a1) {
     s32 v1 = func_02038094_inline2(a0->mUnk_9e8->mUnk_0c);
 
     return data_02135014[a1][(s16) v1];
 }
 
-s32 func_02038094(struct Unk02027f7c *a0) {
+s32 func_02038094(struct Unk0200cf88 *a0) {
     struct Unk021249c8 *v3;
     s32 v5;
     s16 *v8;
@@ -113,7 +113,7 @@ s32 func_02038094(struct Unk02027f7c *a0) {
     return 0;
 }
 
-s32 func_02038060(struct Unk02027f7c *a0) {
+s32 func_02038060(struct Unk0200cf88 *a0) {
     s32 v1;
 
     v1 = a0->mUnk_9e8->mUnk_0c;
@@ -124,7 +124,7 @@ s32 func_0203801c(void) {
     return (s16) ((u16) ((u32) (func_0203801c_inline() << 0x10) >> 0x1f) + 0x154);
 }
 
-s32 func_02037fb8(struct Unk02025bfc *a0) {
+s32 func_02037fb8(struct Unk0200cf88 *a0) {
     return func_02037fb8_inline(a0->mUnk_9e8->mUnk_0c);
 }
 
@@ -171,11 +171,11 @@ void func_02037e18(struct Unk0200cf88 *a0, s32 a1) {
     }
 }
 
-void func_02037e08(struct Unk02027e3c *a0, s32 a1) {
+void func_02037e08(struct Unk0200cf88 *a0, s32 a1) {
     a0->mUnk_148 = a1 + 0x11;
 }
 
-void func_02037d34(struct Unk020138fc *a0) {
+void func_02037d34(struct Unk0200cf88 *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -209,7 +209,7 @@ static inline s16 *func_02037c80_inline(s32 a0) {
     return data_02135014[v1][(s16) v2];
 }
 
-void func_02037c80(struct Unk02027f7c *a0, s32 a1) {
+void func_02037c80(struct Unk0200cf88 *a0, s32 a1) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -228,7 +228,7 @@ void func_02037c80(struct Unk02027f7c *a0, s32 a1) {
     a0->mUnk_148 = v5 + 0x11;
 }
 
-void func_02037c00(struct Unk02027f7c *a0, s32 a1) {
+void func_02037c00(struct Unk0200cf88 *a0, s32 a1) {
     s32 v5;
     s16 v4;
     s32 v2;
@@ -245,7 +245,7 @@ void func_02037c00(struct Unk02027f7c *a0, s32 a1) {
     a0->mUnk_148 = v4 + 0x11;
 }
 
-void func_02037b2c(struct Unk02027f7c *a0) {
+void func_02037b2c(struct Unk0200cf88 *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -270,7 +270,7 @@ void func_02037b2c(struct Unk02027f7c *a0) {
     }
 }
 
-void func_02037a8c(struct Unk02037130 *a0, s32 a1) {
+void func_02037a8c(struct Unk0200cf88 *a0, s32 a1) {
     s32 v1;
     s32 v3;
     s32 v5;

@@ -21,7 +21,7 @@ static inline void func_ov003_0217a910_inline(struct Unk0200cf88 *a0) {
     if (func_0200f8d0(a0) != 0) {
         return;
     }
-    if (func_0203535c((struct Unk02025bfc *) a0) == 0) {
+    if (func_0203535c(a0) == 0) {
         return;
     }
     v1 = func_020350fc(a0);

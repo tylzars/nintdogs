@@ -158,7 +158,7 @@ void func_ov006_021603b4(struct Unkov006_0216029c *a0) {
         switch (v9) {
             case 0:
                 v14 = ((s64) func_02028120(v1) * 0xb33 + 0x800) >> 12;
-                func_02027644(v1, (struct Unk02027644X *) &b20);
+                func_02027644(v1, &b20);
                 break;
             case 1:
                 v14 = ((s64) func_02028120(v1) * 0xccd + 0x800) >> 12;

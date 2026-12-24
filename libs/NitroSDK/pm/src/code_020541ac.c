@@ -31,7 +31,7 @@ static inline u16 func_020545d0_inline2(s32 a0) {
 }
 
 static inline s32 func_020545d0_inline3(struct Unk0200cf88 *a0) {
-    struct Unk02027f7c *v1;
+    struct Unk0200cf88 *v1;
 
     v1 = func_02036258(a0);
     if ((func_0204469c() & 2) == 0) {
@@ -45,7 +45,7 @@ static inline s32 func_020545d0_inline3(struct Unk0200cf88 *a0) {
 }
 
 static inline s32 func_020545d0_inline4(struct Unk0200cf88 *a0) {
-    struct Unk02027f7c *v1;
+    struct Unk0200cf88 *v1;
 
     v1 = func_02036258(a0);
     if ((func_0204469c() & 4) == 0) {
@@ -59,7 +59,7 @@ static inline s32 func_020545d0_inline4(struct Unk0200cf88 *a0) {
 }
 
 static inline s32 func_020545d0_inline5(struct Unk0200cf88 *a0) {
-    struct Unk02027f7c *v1;
+    struct Unk0200cf88 *v1;
 
     v1 = func_02036258(a0);
     if ((func_0204469c() & 8) == 0) {
@@ -73,7 +73,7 @@ static inline s32 func_020545d0_inline5(struct Unk0200cf88 *a0) {
 }
 
 static inline s32 func_020545d0_inline6(struct Unk0200cf88 *a0) {
-    struct Unk02027f7c *v1;
+    struct Unk0200cf88 *v1;
 
     v1 = func_02036258(a0);
     if ((func_0204469c() & 0x10) == 0) {
@@ -88,7 +88,7 @@ static inline s32 func_020545d0_inline6(struct Unk0200cf88 *a0) {
 }
 
 static inline s32 func_020545d0_inline7(struct Unk0200cf88 *a0) {
-    struct Unk02027f7c *v1;
+    struct Unk0200cf88 *v1;
 
     v1 = func_02036258(a0);
     if ((func_0204469c() & 0x20) == 0) {

@@ -28,7 +28,7 @@ s32 func_ov003_02196c40(struct Unk0200cf88 *a0, s32 a1, s32 a2, struct Unk020356
 
     if (a3) {
         v1 = func_020362a8(a0, a3);
-        if (func_02035250((struct Unk02027f7c *) a0) != 0 || func_0203523c((struct Unk02027f7c *) a0) != 0) {
+        if (func_02035250(a0) != 0 || func_0203523c(a0) != 0) {
             return 0;
         }
         v2 = a3->mUnk_96;

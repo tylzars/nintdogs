@@ -199,7 +199,7 @@ s32 func_0209a094(s32 a0) {
 }
 
 void *func_02099ff0(s32 a0) {
-    struct Unk02027f7c *v1;
+    struct Unk0200cf88 *v1;
     s16 v2;
     s16 v3;
     void *v4;

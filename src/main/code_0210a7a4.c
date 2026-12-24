@@ -383,7 +383,7 @@ static inline u16 func_0210a860_inline(u16 a0) {
     return (u32) (a0 * (u16) v1) >> 0x10;
 }
 
-void func_0210ac00(struct Unk0210ac00 *a0, s32 a1, struct Unk02027f7c *a2) {
+void func_0210ac00(struct Unk0210ac00 *a0, s32 a1, struct Unk0200cf88 *a2) {
     u16 v1;
     struct Unk0210a860 *v2;
     s32 v4;
@@ -396,7 +396,7 @@ void func_0210ac00(struct Unk0210ac00 *a0, s32 a1, struct Unk02027f7c *a2) {
     b0.mUnk_02 = 0;
     v1 = a1 * 0x64 + 0x1fa4;
     b0.mUnk_00 = 0x1fa4;
-    b0.mUnk_04 = (struct Unk0200cf88 *) a2;
+    b0.mUnk_04 = a2;
     b0.mUnk_00 = v1;
     b0.mUnk_02 = 0;
     data_02147960 = -1;
@@ -419,7 +419,7 @@ void func_0210ac00(struct Unk0210ac00 *a0, s32 a1, struct Unk02027f7c *a2) {
             v2->mUnk_00 = v1 + 4;
             switch (a1) {
                 case 0:
-                    v4 = func_020280a0((struct Unk02027b28 *) b0.mUnk_04, 3);
+                    v4 = func_020280a0(b0.mUnk_04, 3);
                     v5 = v4 < 2 ? 0 : v4 < 4 ? 1 : 2;
                     b0.mUnk_02 = v5;
                     break;
@@ -439,7 +439,7 @@ void func_0210ac00(struct Unk0210ac00 *a0, s32 a1, struct Unk02027f7c *a2) {
                     func_0210a860(&b0);
                     break;
                 case 6:
-                    v6 = func_02028120((struct Unk02027b28 *) b0.mUnk_04);
+                    v6 = func_02028120(b0.mUnk_04);
                     v7 = v6 < 0xccc ? 2 : v6 < 0x1199;
                     b0.mUnk_02 = v7;
                     break;
@@ -520,7 +520,7 @@ void func_0210a860(struct Unk0210a860 *a0) {
     s32 v6;
     struct Unk0210a860B *v7;
 
-    v1 = func_0202816c((struct Unk02027f7c *) a0->mUnk_04);
+    v1 = func_0202816c((struct Unk0200cf88 *) a0->mUnk_04);
     v2 = 0;
     b0[0].mUnk_00 = &v1->mUnk_7d0.mUnk_00;
     b0[1].mUnk_00 = &v1->mUnk_7d8.mUnk_00;

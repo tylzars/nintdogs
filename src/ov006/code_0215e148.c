@@ -5,7 +5,7 @@
 #include "code_02034b38.h"
 #include "code_0203de80.h"
 
-void func_ov006_0215e148(struct Unk02025bfc *a0) {
+void func_ov006_0215e148(struct Unk0200cf88 *a0) {
     s32 v1;
     struct Unk0214da84 *v2;
     s32 v3;
@@ -35,29 +35,29 @@ void func_ov006_0215e148(struct Unk02025bfc *a0) {
             v2->mUnk_00 = v3;
             switch (v4) {
                 case 0:
-                    func_0203e5ac((struct Unk0202644c *) a0, 0, 0);
-                    func_0203e5ac((struct Unk0202644c *) a0, 3, 0);
+                    func_0203e5ac(a0, 0, 0);
+                    func_0203e5ac(a0, 3, 0);
                     func_02026b9c(a0);
                     a0->mUnk_93 = 3;
                     a0->mUnk_97 = 0;
                     return;
                 case 1:
-                    func_0203e5ac((struct Unk0202644c *) a0, 0, 0x154);
-                    func_0203e5ac((struct Unk0202644c *) a0, 3, 0);
+                    func_0203e5ac(a0, 0, 0x154);
+                    func_0203e5ac(a0, 3, 0);
                     func_02026b9c(a0);
                     a0->mUnk_93 = 2;
                     a0->mUnk_97 = 0;
                     return;
                 case 2:
-                    func_0203e5ac((struct Unk0202644c *) a0, 0, 0x155);
-                    func_0203e5ac((struct Unk0202644c *) a0, 3, 0);
+                    func_0203e5ac(a0, 0, 0x155);
+                    func_0203e5ac(a0, 3, 0);
                     func_02026b9c(a0);
                     a0->mUnk_93 = 2;
                     a0->mUnk_97 = 0;
                     return;
                 case 3:
-                    func_0203e5ac((struct Unk0202644c *) a0, 0, 0x111);
-                    func_0203e5ac((struct Unk0202644c *) a0, 3, func_02034e44(a0));
+                    func_0203e5ac(a0, 0, 0x111);
+                    func_0203e5ac(a0, 3, func_02034e44(a0));
                     func_02026b9c(a0);
                     a0->mUnk_93 = 0;
                     a0->mUnk_97 = 1;
@@ -71,29 +71,29 @@ void func_ov006_0215e148(struct Unk02025bfc *a0) {
             v5->mUnk_00 = v6;
             switch (v7) {
                 case 0:
-                    func_0203e5ac((struct Unk0202644c *) a0, 0, 0);
-                    func_0203e5ac((struct Unk0202644c *) a0, 3, 0);
+                    func_0203e5ac(a0, 0, 0);
+                    func_0203e5ac(a0, 3, 0);
                     func_02026b9c(a0);
                     a0->mUnk_93 = 3;
                     a0->mUnk_97 = 2;
                     return;
                 case 1:
-                    func_0203e5ac((struct Unk0202644c *) a0, 0, 0x162);
-                    func_0203e5ac((struct Unk0202644c *) a0, 3, func_02034e44(a0));
+                    func_0203e5ac(a0, 0, 0x162);
+                    func_0203e5ac(a0, 3, func_02034e44(a0));
                     func_02026b9c(a0);
                     a0->mUnk_93 = 0;
                     a0->mUnk_97 = 2;
                     return;
                 case 2:
-                    func_0203e5ac((struct Unk0202644c *) a0, 0, 6);
-                    func_0203e5ac((struct Unk0202644c *) a0, 3, 0);
+                    func_0203e5ac(a0, 0, 6);
+                    func_0203e5ac(a0, 3, 0);
                     func_02026b9c(a0);
                     a0->mUnk_93 = 2;
                     a0->mUnk_97 = 2;
                     return;
                 case 3:
-                    func_0203e5ac((struct Unk0202644c *) a0, 0, 0x155);
-                    func_0203e5ac((struct Unk0202644c *) a0, 3, 0);
+                    func_0203e5ac(a0, 0, 0x155);
+                    func_0203e5ac(a0, 3, 0);
                     func_02026b9c(a0);
                     a0->mUnk_93 = 3;
                     a0->mUnk_97 = 2;
@@ -107,29 +107,29 @@ void func_ov006_0215e148(struct Unk02025bfc *a0) {
             v8->mUnk_00 = v9;
             switch (v10) {
                 case 0:
-                    func_0203e5ac((struct Unk0202644c *) a0, 0, 0);
-                    func_0203e5ac((struct Unk0202644c *) a0, 3, 0);
+                    func_0203e5ac(a0, 0, 0);
+                    func_0203e5ac(a0, 3, 0);
                     func_02026b9c(a0);
                     a0->mUnk_93 = 3;
                     a0->mUnk_97 = 2;
                     return;
                 case 1:
-                    func_0203e5ac((struct Unk0202644c *) a0, 0, 0x162);
-                    func_0203e5ac((struct Unk0202644c *) a0, 3, func_02034e44(a0));
+                    func_0203e5ac(a0, 0, 0x162);
+                    func_0203e5ac(a0, 3, func_02034e44(a0));
                     func_02026b9c(a0);
                     a0->mUnk_93 = 0;
                     a0->mUnk_97 = 2;
                     return;
                 case 2:
-                    func_0203e5ac((struct Unk0202644c *) a0, 0, 0x163);
-                    func_0203e5ac((struct Unk0202644c *) a0, 3, func_02034e44(a0));
+                    func_0203e5ac(a0, 0, 0x163);
+                    func_0203e5ac(a0, 3, func_02034e44(a0));
                     func_02026b9c(a0);
                     a0->mUnk_93 = 0;
                     a0->mUnk_97 = 2;
                     return;
                 case 3:
-                    func_0203e5ac((struct Unk0202644c *) a0, 0, 6);
-                    func_0203e5ac((struct Unk0202644c *) a0, 3, 0);
+                    func_0203e5ac(a0, 0, 6);
+                    func_0203e5ac(a0, 3, 0);
                     func_02026b9c(a0);
                     a0->mUnk_93 = 2;
                     a0->mUnk_97 = 2;
@@ -143,29 +143,29 @@ void func_ov006_0215e148(struct Unk02025bfc *a0) {
             v11->mUnk_00 = v12;
             switch (v13) {
                 case 0:
-                    func_0203e5ac((struct Unk0202644c *) a0, 0, 0x84);
-                    func_0203e5ac((struct Unk0202644c *) a0, 3, 0);
+                    func_0203e5ac(a0, 0, 0x84);
+                    func_0203e5ac(a0, 3, 0);
                     func_02026b9c(a0);
                     a0->mUnk_93 = 0;
                     a0->mUnk_97 = 0;
                     return;
                 case 1:
-                    func_0203e5ac((struct Unk0202644c *) a0, 0, 0x111);
-                    func_0203e5ac((struct Unk0202644c *) a0, 3, func_02034e44(a0));
+                    func_0203e5ac(a0, 0, 0x111);
+                    func_0203e5ac(a0, 3, func_02034e44(a0));
                     func_02026b9c(a0);
                     a0->mUnk_93 = 0;
                     a0->mUnk_97 = 0;
                     return;
                 case 2:
-                    func_0203e5ac((struct Unk0202644c *) a0, 0, 6);
-                    func_0203e5ac((struct Unk0202644c *) a0, 3, 0);
+                    func_0203e5ac(a0, 0, 6);
+                    func_0203e5ac(a0, 3, 0);
                     func_02026b9c(a0);
                     a0->mUnk_93 = 2;
                     a0->mUnk_97 = 0;
                     return;
                 case 3:
-                    func_0203e5ac((struct Unk0202644c *) a0, 0, 0x8d);
-                    func_0203e5ac((struct Unk0202644c *) a0, 3, 0);
+                    func_0203e5ac(a0, 0, 0x8d);
+                    func_0203e5ac(a0, 3, 0);
                     func_02026b9c(a0);
                     a0->mUnk_93 = 2;
                     a0->mUnk_97 = 0;
@@ -179,22 +179,22 @@ void func_ov006_0215e148(struct Unk02025bfc *a0) {
             v16 = (u32) (v15 << 0x10) >> 0x1d;
             switch (v16) {
                 case 0:
-                    func_0203e5ac((struct Unk0202644c *) a0, 0, 0);
-                    func_0203e5ac((struct Unk0202644c *) a0, 3, 0);
+                    func_0203e5ac(a0, 0, 0);
+                    func_0203e5ac(a0, 3, 0);
                     func_02026b9c(a0);
                     a0->mUnk_93 = 3;
                     a0->mUnk_97 = 2;
                     return;
                 case 1:
-                    func_0203e5ac((struct Unk0202644c *) a0, 0, 6);
-                    func_0203e5ac((struct Unk0202644c *) a0, 3, 0);
+                    func_0203e5ac(a0, 0, 6);
+                    func_0203e5ac(a0, 3, 0);
                     func_02026b9c(a0);
                     a0->mUnk_93 = 2;
                     a0->mUnk_97 = 2;
                     return;
                 case 2:
-                    func_0203e5ac((struct Unk0202644c *) a0, 0, 0x84);
-                    func_0203e5ac((struct Unk0202644c *) a0, 3, 0);
+                    func_0203e5ac(a0, 0, 0x84);
+                    func_0203e5ac(a0, 3, 0);
                     func_02026b9c(a0);
                     a0->mUnk_93 = 0;
                     a0->mUnk_97 = 2;

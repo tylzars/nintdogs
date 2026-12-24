@@ -43,7 +43,7 @@ void func_020aa550(struct Unk021249c8 *a0) {
     struct Unk020bcfb0 *v1;
     s16 v2;
     s32 v3;
-    struct Unk02027f7c *v4;
+    struct Unk0200cf88 *v4;
     s32 v5;
     struct Unk020bcfb0 *v6;
     Vec3 b0;
@@ -61,7 +61,7 @@ void func_020aa550(struct Unk021249c8 *a0) {
                     v5 = -v5;
                 }
                 if (v5 > data_0213e9e0) {
-                    func_020b19f8((struct Unk020b19f8 *) a0, (struct Unk0200cf88 *) v4, 1);
+                    func_020b19f8((struct Unk020b19f8 *) a0, v4, 1);
                 }
             }
         }
@@ -76,7 +76,7 @@ void func_020aa550(struct Unk021249c8 *a0) {
     for (v2 = 0; v2 < 3; v2++) {
         v4 = func_01ffdb08(v2);
         if (v4 && v2 != a0->mUnk_8c.mUnk_0c && func_020bc938(v1, v2, data_0213e9dc) &&
-            func_020344e8((struct Unk020344e8 *) v4) && func_02034208((struct Unk02027f7c *) v4)) {
+            func_020344e8((struct Unk020344e8 *) v4) && func_02034208(v4)) {
             switch (a0->mUnk_8c.mUnk_04) {
                 case 3:
                     func_020af9d8(a0, 0x2ccc, v2);

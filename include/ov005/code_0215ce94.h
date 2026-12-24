@@ -4,9 +4,6 @@
 #include "code_020073e4.h"
 
 struct Unk0200cf88;
-struct Unk02012dc8;
-struct Unk02025bfc;
-struct Unk02027b28;
 struct Unkov005_0215ce94;
 struct Unkov005_0215ce94Z;
 struct Unkov005_0215d3c0;
@@ -44,12 +41,12 @@ struct Unkov005_0215d3c0 {
 };
 
 void func_ov005_0215ce94(struct Unkov005_0215ce94 *a0);
-void func_ov005_0215d34c(struct Unk02025bfc *a0);
+void func_ov005_0215d34c(struct Unk0200cf88 *a0);
 void func_ov005_0215d3c0(struct Unkov005_0215d3c0 *a0, s32 a1, s32 a2, s32 a3);
-void func_ov005_0215d444(struct Unk02027b28 *a0);
-void func_ov005_0215d77c(struct Unk02027b28 *a0);
+void func_ov005_0215d444(struct Unk0200cf88 *a0);
+void func_ov005_0215d77c(struct Unk0200cf88 *a0);
 void func_ov005_0215d944(void *a0);
-void func_ov005_0215d974(struct Unk02012dc8 *a0);
+void func_ov005_0215d974(struct Unk0200cf88 *a0);
 void func_ov005_0215d9f0(void *a0);
 void func_ov005_0215da20(void *a0);
 void func_ov005_0215da50(struct Unk0200cf88 *a0);

@@ -187,7 +187,7 @@ struct Unk021555f8B **func_020a6818(void) {
     return &data_021555f8;
 }
 
-void func_020a67f8(struct Unk02025bfc *a0) {
+void func_020a67f8(struct Unk0200cf88 *a0) {
     func_020c8a88(data_021555f8->mUnk_28, a0);
 }
 

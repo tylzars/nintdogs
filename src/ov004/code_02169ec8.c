@@ -207,16 +207,16 @@ static inline s32 func_ov004_02169ec8_inline(s32 a0) {
     return a0 == 0x4d0 ? 1 : a0 >= 0x4ce && a0 <= 0x4cf;
 }
 
-s32 func_ov004_02169ec8(struct Unk02027aac *a0, struct Unk0200cf88 *a1) {
+s32 func_ov004_02169ec8(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1) {
     s32 v1;
 
-    if (a1 && func_0203278c((struct Unk0200cf88 *) a0, func_020276f8(a1)) != 0) {
+    if (a1 && func_0203278c(a0, func_020276f8(a1)) != 0) {
         if (func_ov004_02169ec8_inline(a0->mUnk_ea) || func_ov004_02169ec8_inline(a1->mUnk_ea)) {
             if (func_0204467c() != 0) {
                 v1 = a0->mUnk_488;
                 a0->mUnk_488 = v1 - 1;
             }
-            func_0203e5e8((struct Unk0200cf88 *) a0, 0x4d0);
+            func_0203e5e8(a0, 0x4d0);
             return 1;
         }
         if (func_0204467c() != 0) {
@@ -231,21 +231,21 @@ s32 func_ov004_02169ec8(struct Unk02027aac *a0, struct Unk0200cf88 *a1) {
                 func_02027f30(a0, 5, 0x2710);
                 func_02027f30(a0, 1, 0);
                 func_02027aac(a0, func_020276f8(a1), 0);
-                func_02027f30((struct Unk02027aac *) a1, 0, 0x2710);
-                func_02027f30((struct Unk02027aac *) a1, 6, 0);
-                func_02027f30((struct Unk02027aac *) a1, 2, 0);
-                func_02027f30((struct Unk02027aac *) a1, 5, 0x2710);
-                func_02027f30((struct Unk02027aac *) a1, 1, 0);
-                func_02027aac((struct Unk02027aac *) a1, a0->mUnk_88, 0);
+                func_02027f30(a1, 0, 0x2710);
+                func_02027f30(a1, 6, 0);
+                func_02027f30(a1, 2, 0);
+                func_02027f30(a1, 5, 0x2710);
+                func_02027f30(a1, 1, 0);
+                func_02027aac(a1, a0->mUnk_88, 0);
                 func_020446b0(0x120);
                 func_0204462c(0);
-                func_0204e704((struct Unk0200cf88 *) a0, a1);
+                func_0204e704(a0, a1);
                 return 1;
             }
-            func_0203e5e8((struct Unk0200cf88 *) a0, 0x4d1);
+            func_0203e5e8(a0, 0x4d1);
             return 1;
         }
-        func_0203e5e8((struct Unk0200cf88 *) a0, 0x4d2);
+        func_0203e5e8(a0, 0x4d2);
         return 1;
     }
     return 0;

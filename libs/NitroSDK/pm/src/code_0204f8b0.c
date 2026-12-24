@@ -15,7 +15,7 @@
 #include "code_020681f8.h"
 
 s32 func_0204ff68(struct Unk0200cf88 *a0) {
-    struct Unk02027f7c *v1;
+    struct Unk0200cf88 *v1;
     struct Unk0214da84 *v2;
     s32 v3;
     u16 v4;
@@ -43,12 +43,12 @@ s32 func_0204ff68(struct Unk0200cf88 *a0) {
     }
 }
 
-s32 func_0204fd10(struct Unk0200cf88 *a0, struct Unk02027f7c *a1) {
+s32 func_0204fd10(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1) {
     Vec3 b0;
 
-    func_02027644((struct Unk02027644Y *) a1, (struct Unk02027644X *) &b0);
+    func_02027644(a1, &b0);
     VEC_Subtract(&b0, &a0->mUnk_2a0, &b0);
-    switch (func_02009c1c((struct Unk0206ab00 *) &b0, (Vec3 *) &a0->mUnk_1a4, &a0->mUnk_18c)) {
+    switch (func_02009c1c((struct Unk0206ab00 *) &b0, &a0->mUnk_1a4, &a0->mUnk_18c)) {
         case 0:
         case 4:
             switch (func_0202daec(a0)) {
@@ -118,7 +118,7 @@ static inline s32 func_0204fb34_inline2(s32 a, s32 b) {
     return (s32) (((s64) a * b + 0x800) >> 12);
 }
 
-static inline s16 func_0204fb34_inline(struct Unk0200cf88 *a0, struct Unk02027f7c *a1) {
+static inline s16 func_0204fb34_inline(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1) {
     Vec3 b0;
 
     func_02027658(a0, &b0);
@@ -128,7 +128,7 @@ static inline s16 func_0204fb34_inline(struct Unk0200cf88 *a0, struct Unk02027f7
 }
 
 s32 func_0204fb34(struct Unk0200cf88 *a0) {
-    struct Unk02027f7c *v1;
+    struct Unk0200cf88 *v1;
 
     v1 = func_02036258(a0);
     if (!v1) {
@@ -162,7 +162,7 @@ s32 func_0204f918(struct Unk0200cf88 *a0) {
     struct Unk0214da84 *v1;
     s32 v2;
     u16 v3;
-    struct Unk02027f7c *v4;
+    struct Unk0200cf88 *v4;
     struct Unk0214da84 *v5;
     s32 v6;
     u16 v7;
@@ -223,7 +223,7 @@ s32 func_0204f918(struct Unk0200cf88 *a0) {
 }
 
 s32 func_0204f8b0(struct Unk0200cf88 *a0) {
-    struct Unk02027f7c *v1;
+    struct Unk0200cf88 *v1;
 
     v1 = func_02036258(a0);
     if ((func_0204469c() & 0x40) == 0) {

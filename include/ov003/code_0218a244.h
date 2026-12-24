@@ -4,9 +4,6 @@
 #include "code_020073e4.h"
 
 struct Unk0200cf88;
-struct Unk020138fc;
-struct Unkov003_02187774;
-struct Unkov003_0218a5a4;
 struct Unkov003_0218a5a4Z;
 
 struct Unkov003_0218a5a4Z {
@@ -14,7 +11,7 @@ struct Unkov003_0218a5a4Z {
     /* c */ s32 pad_0c[1];
 };
 
-void func_ov003_0218a244(struct Unkov003_02187774 *a0, s32 a1);
+void func_ov003_0218a244(struct Unk0200cf88 *a0, s32 a1);
 s32 func_ov003_0218a480(struct Unk0200cf88 *a0, s32 a1, s32 a2);
-s32 func_ov003_0218a5a4(struct Unkov003_0218a5a4 *a0, s32 a1);
-s32 func_ov003_0218a6e4(struct Unk020138fc *a0);
+s32 func_ov003_0218a5a4(struct Unk0200cf88 *a0, s32 a1);
+s32 func_ov003_0218a6e4(struct Unk0200cf88 *a0);

@@ -22,7 +22,7 @@ static inline u16 func_ov003_0215e600_inline(s32 a0) {
     return (u32) ((u16) v2 * a0) >> 0x10;
 }
 
-static inline void func_ov003_0215e600_inline2(struct Unk02025bfc *a0) {
+static inline void func_ov003_0215e600_inline2(struct Unk0200cf88 *a0) {
     func_02081208(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0x3f, data_021384e0[a0->mUnk_88]);
     func_02081208(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0x40, data_021384e0[a0->mUnk_88]);
     func_02081208(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0x41, data_021384e0[a0->mUnk_88]);
@@ -36,9 +36,9 @@ static inline void func_ov003_0215e600_inline2(struct Unk02025bfc *a0) {
     func_0208ff8c(0x51);
 }
 
-void func_ov003_0215e600(struct Unk02025bfc *a0) {
-    a0->mUnk_152 = 0x6c;
-    a0->mUnk_154 = func_ov003_0215e600_inline(2) + 0x51;
+void func_ov003_0215e600(struct Unk0200cf88 *a0) {
+    a0->mUnk_152[0] = 0x6c;
+    a0->mUnk_152[1] = func_ov003_0215e600_inline(2) + 0x51;
     a0->mUnk_97 = 4;
     func_02026c14(a0);
     func_02025538(a0);
@@ -46,9 +46,9 @@ void func_ov003_0215e600(struct Unk02025bfc *a0) {
     func_ov003_0215e600_inline2(a0);
 }
 
-void func_ov003_0215e3f4(struct Unk02025bfc *a0) {
-    a0->mUnk_152 = 0x6d;
-    a0->mUnk_154 = func_ov003_0215e600_inline(2) + 0x55;
+void func_ov003_0215e3f4(struct Unk0200cf88 *a0) {
+    a0->mUnk_152[0] = 0x6d;
+    a0->mUnk_152[1] = func_ov003_0215e600_inline(2) + 0x55;
     a0->mUnk_97 = 4;
     func_02026c14(a0);
     func_02025538(a0);
@@ -56,8 +56,8 @@ void func_ov003_0215e3f4(struct Unk02025bfc *a0) {
     func_ov003_0215e600_inline2(a0);
 }
 
-void func_ov003_0215e1ec(struct Unk02025bfc *a0) {
-    a0->mUnk_152 = func_ov003_0215e600_inline(2) + 0x1f6;
+void func_ov003_0215e1ec(struct Unk0200cf88 *a0) {
+    a0->mUnk_152[0] = func_ov003_0215e600_inline(2) + 0x1f6;
     a0->mUnk_97 = 4;
     func_02026c14(a0);
     func_02025538(a0);
@@ -65,8 +65,8 @@ void func_ov003_0215e1ec(struct Unk02025bfc *a0) {
     func_ov003_0215e600_inline2(a0);
 }
 
-void func_ov003_0215dfe8(struct Unk02025bfc *a0) {
-    a0->mUnk_152 = func_ov003_0215e600_inline(2) + 0x1f8;
+void func_ov003_0215dfe8(struct Unk0200cf88 *a0) {
+    a0->mUnk_152[0] = func_ov003_0215e600_inline(2) + 0x1f8;
     a0->mUnk_97 = 4;
     func_02026c14(a0);
     func_02025538(a0);
@@ -74,7 +74,7 @@ void func_ov003_0215dfe8(struct Unk02025bfc *a0) {
     func_ov003_0215e600_inline2(a0);
 }
 
-static inline void func_ov003_0215ded8_inline(struct Unk02025bfc *a0) {
+static inline void func_ov003_0215ded8_inline(struct Unk0200cf88 *a0) {
     func_02081208(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0x73, data_021384e0[a0->mUnk_88]);
     func_02081208(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0x72, data_021384e0[a0->mUnk_88]);
     func_02081208(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0x74, data_021384e0[a0->mUnk_88]);
@@ -82,8 +82,8 @@ static inline void func_ov003_0215ded8_inline(struct Unk02025bfc *a0) {
     func_0208ff8c(0x51);
 }
 
-void func_ov003_0215ded8(struct Unk02025bfc *a0) {
-    a0->mUnk_152 = func_ov003_0215e600_inline(2) + 0x1ee;
+void func_ov003_0215ded8(struct Unk0200cf88 *a0) {
+    a0->mUnk_152[0] = func_ov003_0215e600_inline(2) + 0x1ee;
     a0->mUnk_97 = 4;
     func_02026c14(a0);
     func_02025538(a0);
@@ -91,8 +91,8 @@ void func_ov003_0215ded8(struct Unk02025bfc *a0) {
     func_ov003_0215ded8_inline(a0);
 }
 
-void func_ov003_0215ddcc(struct Unk02025bfc *a0) {
-    a0->mUnk_152 = func_ov003_0215e600_inline(2) + 0x1f0;
+void func_ov003_0215ddcc(struct Unk0200cf88 *a0) {
+    a0->mUnk_152[0] = func_ov003_0215e600_inline(2) + 0x1f0;
     a0->mUnk_97 = 4;
     func_02026c14(a0);
     func_02025a74(a0);
@@ -100,9 +100,9 @@ void func_ov003_0215ddcc(struct Unk02025bfc *a0) {
     func_ov003_0215ded8_inline(a0);
 }
 
-void func_ov003_0215dcb8(struct Unk02025bfc *a0) {
-    a0->mUnk_152 = 0x28;
-    a0->mUnk_154 = func_ov003_0215e600_inline(2) + 0x4d;
+void func_ov003_0215dcb8(struct Unk0200cf88 *a0) {
+    a0->mUnk_152[0] = 0x28;
+    a0->mUnk_152[1] = func_ov003_0215e600_inline(2) + 0x4d;
     a0->mUnk_97 = 4;
     func_02026c14(a0);
     func_02025a74(a0);

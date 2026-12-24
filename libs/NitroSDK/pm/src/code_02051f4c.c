@@ -11,7 +11,7 @@
 #include "code_02043bbc.h"
 
 s32 func_0205234c(struct Unk0200cf88 *a0) {
-    struct Unk02027f7c *v1;
+    struct Unk0200cf88 *v1;
 
     v1 = func_02036258(a0);
     if ((func_0204469c() & 8) == 0) {
@@ -54,7 +54,7 @@ static inline s32 func_02052090_inline3(struct Unk0200cf88 *a0, s32 a1) {
 }
 
 static inline s32 func_02052090_inline4(struct Unk0200cf88 *a0) {
-    struct Unk02027f7c *v1;
+    struct Unk0200cf88 *v1;
 
     v1 = func_02036258(a0);
     if ((func_0204469c() & 4) == 0) {
@@ -68,7 +68,7 @@ static inline s32 func_02052090_inline4(struct Unk0200cf88 *a0) {
 }
 
 s32 func_02052090(struct Unk0200cf88 *a0) {
-    struct Unk02027f7c *v1;
+    struct Unk0200cf88 *v1;
     s32 v2;
     struct Unk0214da84 *v3;
     s32 v4;
@@ -104,7 +104,7 @@ s32 func_02052090(struct Unk0200cf88 *a0) {
             }
             break;
         case 1:
-            v7 = func_020276f8((struct Unk0200cf88 *) v1);
+            v7 = func_020276f8(v1);
             if (func_02052090_inline3(a0, v7) != 0) {
                 func_0203e5e8(a0, 0x291);
                 return 1;
@@ -124,7 +124,7 @@ s32 func_02052090(struct Unk0200cf88 *a0) {
     return 0;
 }
 
-s32 func_02051f4c(void *a0, struct Unk02027f7c *a1) {
+s32 func_02051f4c(void *a0, struct Unk0200cf88 *a1) {
     switch (a1->mUnk_ea) {
         default:
             switch (func_02027700(a0, a1)) {

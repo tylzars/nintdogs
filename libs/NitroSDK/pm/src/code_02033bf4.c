@@ -30,7 +30,7 @@ static inline s32 func_02033ff0_inline(u16 a0) {
     return (u16) ((u32) ((u16) v2 * a0) >> 0x10);
 }
 
-s32 func_02034208(struct Unk02027f7c *a0) {
+s32 func_02034208(struct Unk0200cf88 *a0) {
     s32 v2;
     struct Unk021249c8 *v4;
     Vec3 *v5;
@@ -57,7 +57,7 @@ s32 func_02034208(struct Unk02027f7c *a0) {
     return 0;
 }
 
-s32 func_02033ff0(struct Unk02027f7c *a0) {
+s32 func_02033ff0(struct Unk0200cf88 *a0) {
     s32 v2;
     struct Unk021249c8 *v4;
     Vec3 *v5;
@@ -84,23 +84,23 @@ s32 func_02033ff0(struct Unk02027f7c *a0) {
     return 0;
 }
 
-s32 func_02033f30(struct Unk02027f7c *a0) {
+s32 func_02033f30(struct Unk0200cf88 *a0) {
     switch (a0->mUnk_ea) {
         case 0x3e3:
         case 0x3e4:
-            if (a0->mUnk_162 == a0->mUnk_152 && a0->mUnk_14e >= 0xf) {
+            if (a0->mUnk_162[0] == a0->mUnk_152[0] && a0->mUnk_14e >= 0xf) {
                 return 1;
             }
             return 0;
         case 0x3e5:
         case 0x3e6:
-            if (a0->mUnk_162 == a0->mUnk_152 && a0->mUnk_14e >= 1) {
+            if (a0->mUnk_162[0] == a0->mUnk_152[0] && a0->mUnk_14e >= 1) {
                 return 1;
             }
             return 0;
         case 0x3e7:
         case 0x3e8:
-            if (a0->mUnk_162 == a0->mUnk_152 && a0->mUnk_14e >= 1) {
+            if (a0->mUnk_162[0] == a0->mUnk_152[0] && a0->mUnk_14e >= 1) {
                 return 1;
             }
             return 0;
@@ -109,9 +109,9 @@ s32 func_02033f30(struct Unk02027f7c *a0) {
     }
 }
 
-s32 func_02033ee8(struct Unk02027f7c *a0) {
+s32 func_02033ee8(struct Unk0200cf88 *a0) {
     if (a0->mUnk_ea == 0x3e9) {
-        if (a0->mUnk_162 == a0->mUnk_152 && a0->mUnk_14e >= 1) {
+        if (a0->mUnk_162[0] == a0->mUnk_152[0] && a0->mUnk_14e >= 1) {
             return 1;
         }
         return 0;
@@ -119,39 +119,39 @@ s32 func_02033ee8(struct Unk02027f7c *a0) {
     return 0;
 }
 
-s32 func_02033edc(struct Unk02027f7c *a0) {
+s32 func_02033edc(struct Unk0200cf88 *a0) {
     return a0->mUnk_b5 & 1;
 }
 
-s32 func_02033ed0(struct Unk02027f7c *a0) {
+s32 func_02033ed0(struct Unk0200cf88 *a0) {
     return a0->mUnk_b5 & 2;
 }
 
-s32 func_02033ec4(struct Unk02027f7c *a0) {
+s32 func_02033ec4(struct Unk0200cf88 *a0) {
     return a0->mUnk_948 & 1;
 }
 
-s32 func_02033eb8(struct Unk02027f7c *a0) {
+s32 func_02033eb8(struct Unk0200cf88 *a0) {
     return a0->mUnk_948 & 2;
 }
 
-s32 func_02033eac(struct Unk02027f7c *a0) {
+s32 func_02033eac(struct Unk0200cf88 *a0) {
     return a0->mUnk_948 & 4;
 }
 
-s32 func_02033ea0(struct Unk02027f7c *a0) {
+s32 func_02033ea0(struct Unk0200cf88 *a0) {
     return a0->mUnk_948 & 8;
 }
 
-s32 func_02033e94(struct Unk02027f7c *a0) {
+s32 func_02033e94(struct Unk0200cf88 *a0) {
     return a0->mUnk_948 & 0x10;
 }
 
-void func_02033e78(struct Unk02025bfc *a0) {
+void func_02033e78(struct Unk0200cf88 *a0) {
     func_020dc2bc(data_0214da80, a0->mUnk_88);
 }
 
-void func_02033dd4(struct Unk02025bfc *a0) {
+void func_02033dd4(struct Unk0200cf88 *a0) {
     s8 v2;
     struct Unk020b89fc *v3;
     s32 v1;
@@ -175,7 +175,7 @@ void func_02033dd4(struct Unk02025bfc *a0) {
     v3->mUnk_6c = 0;
 }
 
-void func_02033c98(struct Unk02027f7c *a0) {
+void func_02033c98(struct Unk0200cf88 *a0) {
     s32 v1;
     Vec3 *v2;
     MtxFx43 *v3;
@@ -219,7 +219,7 @@ void func_02033c98(struct Unk02027f7c *a0) {
     func_01ff832c(-0x400, &b12, v10, v10);
 }
 
-static inline struct Unk02027f7c *func_02033bf4_inline(s32 a0) {
+static inline struct Unk0200cf88 *func_02033bf4_inline(s32 a0) {
     if (a0 < 0 || a0 >= 3) {
         return 0;
     }
@@ -229,7 +229,7 @@ static inline struct Unk02027f7c *func_02033bf4_inline(s32 a0) {
 s32 func_02033bf4(void) {
     s32 v1;
     s16 v3;
-    struct Unk02027f7c *v6;
+    struct Unk0200cf88 *v6;
     s32 v7;
 
     v1 = 0;

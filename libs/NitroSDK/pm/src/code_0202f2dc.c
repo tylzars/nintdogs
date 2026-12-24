@@ -225,7 +225,7 @@ s32 func_0202f818(struct Unk0200cf88 *a0) {
     s16 v6;
     s32 v9;
 
-    v1 = a0->mUnk_152;
+    v1 = a0->mUnk_152[0];
     if (v1 >= 0x14 && v1 <= 0x16) {
         a0->mUnk_ea = 0x260;
         v2 = 1;

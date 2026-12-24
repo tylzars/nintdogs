@@ -11,7 +11,7 @@
 #include "main/code_02057148.h"
 
 static inline s32 func_02056110_inline(struct Unk0200cf88 *a0) {
-    struct Unk02027f7c *v1;
+    struct Unk0200cf88 *v1;
 
     v1 = func_02036258(a0);
     if ((func_0204469c() & 0x10) == 0) {
@@ -30,8 +30,8 @@ s32 func_02056110(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1) {
     struct Unk0214da84 *v2;
     s32 v3;
     u16 v4;
-    struct Unk02027f7c *v5;
-    struct Unk02027f7c *v6;
+    struct Unk0200cf88 *v5;
+    struct Unk0200cf88 *v6;
     struct Unk0214da84 *v8;
     s32 v9;
     u16 v10;

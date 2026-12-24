@@ -5,7 +5,6 @@
 
 struct Unk0200cf88;
 struct Unk0200e890;
-struct Unk02025bfc;
 struct Unkov004_02163fa0;
 
 struct Unkov004_02163fa0 {
@@ -28,7 +27,7 @@ struct Unkov004_02163fa0 {
     /* 488 */ s32 mUnk_488;
 };
 
-void func_ov004_02163850(struct Unk02025bfc *a0);
+void func_ov004_02163850(struct Unk0200cf88 *a0);
 void func_ov004_021638e0(struct Unk0200e890 *a0);
 void func_ov004_02163eac(struct Unk0200cf88 *a0);
 void func_ov004_02163fa0(struct Unkov004_02163fa0 *a0);
