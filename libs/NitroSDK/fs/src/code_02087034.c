@@ -1,6 +1,5 @@
 #include "code_02087034.h"
 #include "code_02065194.h"
-#include "code_0207353c.h"
 #include "code_0207f59c.h"
 #include "code_02088380.h"
 #include "sound_archive_open_and_lookup.h"
@@ -20,7 +19,7 @@ void func_02087274(FSFile *a0, FSResult a1) {
     u32 v1;
 
     v1 = OS_DisableInterrupts();
-    func_020883c8((struct Unk02087e90 *) a0);
+    func_020883c8(a0);
     a0->mStat = a0->mStat & ~0xf;
     a0->mError = a1;
     WakeupThread(&a0->mQueue);
@@ -63,7 +62,7 @@ s32 func_020870e4(FSFile *v1, u32 v2) {
         if (((v1->mStat & FILE_STAT_SYNC) ? 1 : 0) != 0) {
             v6 = OS_DisableInterrupts();
             while (((v4->mFlag & FS_ARCHIVE_SYNC_BUSY) ? 1 : 0) != 0) {
-                SleepThread((u16 *) &v4->mSyncQ);
+                SleepThread(&v4->mSyncQ);
             }
             v3 = v1->mError;
             OS_RestoreInterrupts(v6);
@@ -94,7 +93,7 @@ void func_02087034(SyncReadParam *v1, void *v2, u32 v3) {
         case ARCHIVE_RESULT_RUNNING_IN_BACKGROUND:
             v6 = OS_DisableInterrupts();
             while (((v4->mFlag & FS_ARCHIVE_SYNC_BUSY) ? 1 : 0) != 0) {
-                SleepThread((u16 *) &v4->mSyncQ);
+                SleepThread(&v4->mSyncQ);
             }
             OS_RestoreInterrupts(v6);
             break;

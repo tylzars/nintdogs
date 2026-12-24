@@ -26,9 +26,11 @@ void MI_DmaCopy32Async(u32 dmaNo, const void *src, void *dest, u32 size, void (*
 void MI_WaitDma(u32 dmaNo) {
     u32 enabled;
     vu32 *dmaRegs;
+    vu32 *dmaCnt;
 
     enabled = OS_DisableInterrupts();
-    while (*(vu32 *) (0x40000b0 + (dmaNo * 3 + 2) * 4) & 0x80000000) {
+    dmaCnt = &(&reg_MI_DMA0SAD)[dmaNo * 3 + 2];
+    while (*dmaCnt & 0x80000000) {
     }
     if (dmaNo == 0) {
         *(vu32 *) (0x4000000 + dmaNo * 12 + 0xb0) = 0;
@@ -42,12 +44,14 @@ void MI_WaitDma(u32 dmaNo) {
 void MI_StopDma(u32 dmaNo) {
     u32 enabled;
     vu32 *dmaRegs;
+    vu16 *dmaCnt;
 
     enabled = OS_DisableInterrupts();
-    *(vu16 *) (0x4000000 + (dmaNo * 6 + 5) * 2 + 0xb0) &= ~0x3a00;
-    *(vu16 *) (0x4000000 + (dmaNo * 6 + 5) * 2 + 0xb0) &= ~0x8000;
-    *(vu16 *) (0x4000000 + (dmaNo * 6 + 5) * 2 + 0xb0);
-    *(vu16 *) (0x4000000 + (dmaNo * 6 + 5) * 2 + 0xb0);
+    dmaCnt = &((vu16 *) &reg_MI_DMA0SAD)[dmaNo * 6 + 5];
+    *dmaCnt &= ~0x3a00;
+    *dmaCnt &= ~0x8000;
+    *dmaCnt;
+    *dmaCnt;
     if (dmaNo == 0) {
         *(vu32 *) (0x4000000 + dmaNo * 12 + 0xb0) = 0;
         dmaRegs = (vu32 *) (0x40000b0 + dmaNo * 12);

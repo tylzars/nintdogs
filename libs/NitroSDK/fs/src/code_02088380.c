@@ -1,39 +1,38 @@
 #include "code_02088380.h"
-#include "code_0207353c.h"
 
-void func_020883c8(struct Unk02087e90 *a0) {
-    struct Unk02087e90 *v1;
-    struct Unk02087e90 *v2;
+void func_020883c8(FSFile *a0) {
+    FSFile *v1;
+    FSFile *v2;
 
-    v1 = a0->mUnk_00;
-    v2 = a0->mUnk_04;
+    v1 = a0->mLink.mPrev;
+    v2 = a0->mLink.mNext;
     if (v1) {
-        v1->mUnk_04 = v2;
+        v1->mLink.mNext = v2;
     }
     if (v2) {
-        v2->mUnk_00 = v1;
+        v2->mLink.mPrev = v1;
     }
-    a0->mUnk_00 = 0;
-    a0->mUnk_04 = a0->mUnk_00;
+    a0->mLink.mPrev = 0;
+    a0->mLink.mNext = a0->mLink.mPrev;
 }
 
-void func_02088380(struct Unk02087e90 *a0, struct Unk02087e90 *a1) {
-    struct Unk02087e90 *v1;
-    struct Unk02087e90 *v2;
-    struct Unk02087e90 *v3;
+void func_02088380(FSFile *a0, FSFile *a1) {
+    FSFile *v1;
+    FSFile *v2;
+    FSFile *v3;
 
-    v1 = a0->mUnk_00;
-    v2 = a0->mUnk_04;
+    v1 = a0->mLink.mPrev;
+    v2 = a0->mLink.mNext;
     if (v1) {
-        v1->mUnk_04 = v2;
+        v1->mLink.mNext = v2;
     }
     if (v2) {
-        v2->mUnk_00 = v1;
+        v2->mLink.mPrev = v1;
     }
-    for (v3 = a1->mUnk_04; v3; v3 = v3->mUnk_04) {
+    for (v3 = a1->mLink.mNext; v3; v3 = v3->mLink.mNext) {
         a1 = v3;
     }
-    a1->mUnk_04 = a0;
-    a0->mUnk_00 = a1;
-    a0->mUnk_04 = 0;
+    a1->mLink.mNext = a0;
+    a0->mLink.mPrev = a1;
+    a0->mLink.mNext = 0;
 }

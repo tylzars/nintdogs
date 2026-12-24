@@ -36,7 +36,7 @@ u32 func_02087880(FSFile *a0, u32 a1) {
     if (v2 & ARCHIVE_SYNC_COMMAND_BITS_MASK) {
         a0->mStat |= FILE_STAT_SYNC;
     }
-    func_02088380((struct Unk02087e90 *) a0, (struct Unk02087e90 *) &v1->mList);
+    func_02088380(a0, (FSFile *) &v1->mList);
     if (!func_02087880_inline(v1, FS_ARCHIVE_STOPPED) && !func_02087880_inline(v1, ARCHIVE_FLAG_RUNNING)) {
         v1->mFlag |= ARCHIVE_FLAG_RUNNING;
         OS_RestoreInterrupts(v3);

@@ -226,7 +226,7 @@ typedef struct OSSystemWork {
     /* 200 */ CARDRomHeader mRomHeader;
     /* 360 */ u8 mUnk_360[0x28];
     /* 388 */ u32 mPxiHandleChecker[2];
-    /* 390 */ u32 mMicLastAddress;
+    /* 390 */ void *volatile mMicLastAddress;
     /* 394 */ u16 mMicSamplingData;
     /* 396 */ u16 mWmCallbackControl;
     /* 398 */ u16 mUnk_398;
