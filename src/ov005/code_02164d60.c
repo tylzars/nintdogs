@@ -30,6 +30,8 @@
 #include "ov005/code_02164100.h"
 #include "ov005/code_02165944.h"
 
+s32 data_ov005_02165f74 = 0x99a;
+
 static inline s32 func_ov005_02165764_inline(s64 a0, s64 a1) {
     return (s32) ((a0 * a1 + 0x800) >> 12);
 }

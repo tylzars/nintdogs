@@ -4,6 +4,8 @@
 #include "ov004/code_0215a0a0_ov004.h"
 #include "vram_transfer_queue.h"
 
+struct Unkov004_0215e258S data_ov004_0216dfec = {{1, 1, 1, 1, 1, 1, 1, 1}};
+
 static inline s32 func_ov004_0215e258_inline(u32 a0, u32 a1) {
     return a0 < 0x20   ? a1 < 0x20 ? a0 + (a1 << 5) << 1 : (a0 + (a1 - 0x20 << 5) << 1) + 0x1000
            : a1 < 0x20 ? (a0 - 0x20 + (a1 << 5) << 1) + 0x800

@@ -8,6 +8,8 @@
 #include "main/code_020e8bd4.h"
 #include "ov004/code_0215a0a0_ov004.h"
 
+const u8 data_ov004_0216ddbc[8] = {0, 3, 5, 7, 9, 0xb, 0xd, 0};
+
 s32 func_ov004_0215ecdc(void) {
     s32 v1;
     s32 v2;

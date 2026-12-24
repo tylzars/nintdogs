@@ -11,6 +11,9 @@
 #include "ov004/code_0215f9ec.h"
 #include "vram_transfer_queue.h"
 
+struct Unkov004_0215cdc0 data_ov004_0216e00c = {{{4, 7}, {3, 6}, {2, 5}, {1, 4}, {0, 3}, {0, 3}}};
+struct Unkov004_0215cdc0 data_ov004_0216e03c = {{{1, 5}, {1, 4}, {1, 3}, {0, 2}, {0, 1}, {0, 1}}};
+
 static inline u16 func_ov004_0215cdc0_inline(u16 a0) {
     s32 v1 = data_ov004_0216e3c0->mUnk_36c0 * 0x10dcd + 1;
 

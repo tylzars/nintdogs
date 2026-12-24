@@ -103,10 +103,10 @@ struct Unkov011_0215b3c4B {
     /* 87c */ struct Unk02089ccc mUnk_87c;
 };
 
-extern u8 data_ov011_0215b328[];
-extern u8 data_ov011_0215b338[];
-extern u8 data_ov011_0215b348[];
-extern u16 data_ov011_0215b358[];
+extern const u8 data_ov011_0215b328[];
+extern const u8 data_ov011_0215b338[];
+extern const u8 data_ov011_0215b348[];
+extern const u16 data_ov011_0215b358[];
 extern char data_ov011_0215b3a0[];
 extern struct Unkov011_0215b3c4B *data_ov011_0215b3c4;
 

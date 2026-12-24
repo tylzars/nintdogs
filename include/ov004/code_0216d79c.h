@@ -30,14 +30,14 @@ struct Unkov004_0216dd10 {
     /* 2c */ s32 mUnk_2c;
 };
 
-extern u8 data_ov004_0216de24[];
-extern u8 data_ov004_0216de34[];
-extern u8 data_ov004_0216de44[];
-extern u8 data_ov004_0216de54[];
-extern u8 data_ov004_0216de64[];
-extern u8 data_ov004_0216de74[];
-extern u8 data_ov004_0216de84[];
-extern u8 data_ov004_0216de94[];
+extern const u8 data_ov004_0216de24[];
+extern const u8 data_ov004_0216de34[];
+extern const u8 data_ov004_0216de44[];
+extern const u8 data_ov004_0216de54[];
+extern const u8 data_ov004_0216de64[];
+extern const u8 data_ov004_0216de74[];
+extern const u8 data_ov004_0216de84[];
+extern const u8 data_ov004_0216de94[];
 
 struct Unk020aaa80 *func_ov004_0216d79c(struct Unk0207d42cB **a0, void *a1);
 void func_ov004_0216da00(s32 a0, MtxFx43 *a1);

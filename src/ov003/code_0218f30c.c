@@ -33,6 +33,8 @@
 #include "ov003/code_02195e78.h"
 #include "ov003/code_0219803c.h"
 
+u16 data_ov003_02198830[10] = {0xb4, 0xb4, 0x3c, 0x78, 0x3c, 0xf0, 0xf0, 0xb4, 0xb4, 0};
+
 static inline s32 func_ov003_0218fd34_inline(struct Unk0203560cB *v1) {
     s32 v2;
 

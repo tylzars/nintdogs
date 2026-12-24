@@ -32,6 +32,12 @@
 #include "ov005/code_0215f638.h"
 #include "sound_archive_open_and_lookup.h"
 
+u8 data_ov005_02165ec4[4] = "EBI";
+u8 data_ov005_02165ec8[24] = "/Item/bath_steam.narc";
+u8 data_ov005_02165ee0[20] = "%s:bath_steam.nsbmd";
+u8 data_ov005_02165ef4[4] = "EBI";
+u8 data_ov005_02165f0c[4] = "EBI";
+
 void func_ov005_02163428(struct Unk02025bfc *a0) {
     a0->mUnk_152 = 0x21c;
     a0->mUnk_93 = 5;

@@ -17,6 +17,13 @@
 #include "vram_transfer_queue.h"
 #include "registers.h"
 
+u8 data_ov002_0215a800[4] = "ogW";
+u8 data_ov002_0215a804[20] = "/2D/warning.narc";
+u8 data_ov002_0215a818[24] = "ogW:warning_title.NCLR";
+u8 data_ov002_0215a87c[20] = "ogW:warning_bg.NCGR";
+u8 data_ov002_0215a8a4[16] = "ogW:rating.NCLR";
+u8 data_ov002_0215a8c4[20] = "ogW:rating.NSCR";
+
 static inline void func_ov002_0215a5ac_inline(struct Unkov002_0215a5ac *a0, NNSG2dBinaryFileHeader *a1,
                                               NNSG2dBinaryFileHeader *a2, NNSG2dBinaryFileHeader *a3) {
     NNSG2dBinaryBlockHeader *b0;

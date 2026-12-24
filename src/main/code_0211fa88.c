@@ -13,6 +13,13 @@
 #include "main/code_0211e344.h"
 #include "main/code_0211f270.h"
 
+const u8 data_02131984 = 0x20;
+const u8 data_02131988 = 7;
+const u8 data_0213198c[4] = "9:";
+const u8 data_02131994[4] = {1, 2, 6, 2};
+const struct Unk02131998 data_02131998[4] = {{0xa, 0xb}, {0xc, 0xd}, {0xe, 0xf}, {0, 0}};
+const u8 data_021319a0[12] = {4, 5, 0x10, 0x11, 0x12, 0x15, 0x1b, 0x1c, 0x1d, 0x1e, 0x1f, 0};
+
 void func_0211fe34(void) {}
 
 void func_0211fe24(void) {

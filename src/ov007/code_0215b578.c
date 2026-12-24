@@ -17,6 +17,12 @@
 #include "ov007/code_0215c1e8.h"
 #include "tick_counter_and_alarm_init.h"
 
+const struct Unkov007_0215e370 data_ov007_0215e370[4] = {
+    {{0, 1, 1, 1}}, {{1, 0, 1, 1}}, {{1, 1, 0, 1}}, {{1, 1, 1, 0}}};
+u8 data_ov007_0215e5d8[4] = "%s";
+u8 data_ov007_0215e5dc[16] = "%s ,IsFin:%1d ";
+u8 data_ov007_0215e608[20] = "UsrInfo:%d PICT:%d";
+
 s32 func_ov007_0215c0c0(u8 a0) {
     s32 v1;
     struct Unkov007_0215e7fcB *v2;

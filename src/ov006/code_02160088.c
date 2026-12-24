@@ -26,6 +26,9 @@
 #include "main/code_020ca3a8.h"
 #include "ov006/code_02161f1c.h"
 
+u8 data_ov006_02163ebc[24] = "%s:Ag_Hurdle_a.nsbmd";
+u8 data_ov006_02163ed4[20] = "%s:Ag_Bar_a.nsbmd";
+
 s32 func_ov006_021609f4(s32 a0, s32 a1) {
     func_0200c488(2, a0);
     return data_ov006_02164260->mUnk_68[a0]->mUnk_2c->mUnk_3c[a1];

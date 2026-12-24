@@ -41,6 +41,18 @@
 #include "main/code_02117fdc.h"
 #include "screen_data_unpack.h"
 
+const struct Unk021317a8 data_021317a8 = {0x7a, 0xac};
+u8 data_0214a25c[16] = "%s:record.bnbl";
+u8 data_0214a26c[16] = "%s:record.bncl";
+u8 data_0214a27c[24] = "%s:record_obj.nce.bncd";
+u8 data_0214a294[20] = "%s:record_obj.NCLR";
+u8 data_0214a2a8[16] = "%s:record.NCGR";
+u8 data_0214a2b8[20] = "%s:record_base.NCGR";
+u8 data_0214a2cc[16] = "%s:record.NCLR";
+u8 data_0214a2dc[16] = "%s:record.NSCR";
+u8 data_0214a2ec[20] = "%s:record_bar.NSCR";
+u8 data_0214a300[24] = "%s:bg_record_base.NSCR";
+
 void func_02117fac(struct Unk020a7924 *a0, s32 *a1) {
     func_020a7924(a0, 0x47);
     func_0211800c(a0, a1);

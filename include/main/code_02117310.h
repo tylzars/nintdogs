@@ -89,7 +89,7 @@ struct Unk021317a8 {
     /* 1 */ u8 mUnk_01;
 };
 
-extern struct Unk021317a8 data_021317a8;
+extern const struct Unk021317a8 data_021317a8;
 extern u8 data_0214a25c[];
 extern u8 data_0214a26c[];
 extern u8 data_0214a27c[];

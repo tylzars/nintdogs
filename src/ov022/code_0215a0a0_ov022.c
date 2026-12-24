@@ -21,6 +21,14 @@
 #include "main/code_020d44f4.h"
 #include "vram_transfer_queue.h"
 
+s32 data_ov022_0215a740 = -1024;
+s32 data_ov022_0215a744 = -128;
+u8 data_ov022_0215a748[24] = "/Field/RD_road_a.nsbmd";
+u8 data_ov022_0215a760[24] = "/Field/RD_road_vr.nsbmd";
+u8 data_ov022_0215a778[24] = "/Field/RD_block_a.nsbmd";
+u8 data_ov022_0215a790[24] = "/Field/RD_block_b.nsbmd";
+u8 data_ov022_0215a7a8[24] = "/Field/RD_road_a.nsbta";
+
 void func_ov022_0215a728(void) {}
 
 void func_ov022_0215a670(struct Unkov020_0215a4a8 *a0) {

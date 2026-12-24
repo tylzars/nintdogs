@@ -32,6 +32,13 @@
 #include "ov005/code_021627bc.h"
 #include "ov005/code_02164100.h"
 
+s16 data_ov005_02165f10 = 4;
+s32 data_ov005_02165f14 = 0x4cd;
+s32 data_ov005_02165f18 = 0xb33;
+s32 data_ov005_02165f1c = 0x1000;
+struct Unkov005_02165f20 data_ov005_02165f20 = {{0x1000, 0, 0}};
+struct Unkov005_02165f2c data_ov005_02165f2c = {{0x1000, 0, 0}};
+
 void func_ov005_021640a8(struct Unk020b2748 *a0) {
     s32 v1;
 

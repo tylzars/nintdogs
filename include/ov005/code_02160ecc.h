@@ -91,7 +91,7 @@ struct Unkov005_02161768W {
     /* c */ s32 pad_0c[3];
 };
 
-extern s32 data_ov005_02165ce8[];
+extern const s32 data_ov005_02165ce8[];
 extern s32 data_ov005_02165e84;
 extern s32 data_ov005_02165e88;
 extern s32 data_ov005_02165e90;

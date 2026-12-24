@@ -17,6 +17,21 @@
 #include "ov007/code_0215b578.h"
 #include "tick_counter_and_alarm_init.h"
 
+u8 data_ov007_0215e5b8[32] = "NintendogsBlockData";
+u8 data_ov007_0215e61c[20] = "DLProg:  %d / %d";
+u8 data_ov007_0215e630[16] = "AID: RecvData";
+u8 data_ov007_0215e640[4] = "%d";
+u8 data_ov007_0215e644[4] = "%c";
+u8 data_ov007_0215e648[4] = "...";
+u8 data_ov007_0215e64c[4] = "%c";
+u8 data_ov007_0215e650[20] = "DLProg:  %d / %d";
+u8 data_ov007_0215e664[16] = "AID: RecvData";
+u8 data_ov007_0215e674[4] = "%d";
+u8 data_ov007_0215e678[4] = "%c";
+u8 data_ov007_0215e67c[4] = "...";
+u8 data_ov007_0215e680[4] = "%c";
+s64 data_ov007_0215e800;
+
 void func_ov007_0215ce38(void) {
     s32 v1;
     s32 v2;

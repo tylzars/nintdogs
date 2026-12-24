@@ -18,6 +18,15 @@
 #include "ov005/code_02161ae0.h"
 #include "scan_text_random.h"
 
+const s32 data_ov005_02165ce8[12] = {0xc00, 0xa14, 0xb33, 0xc52, 0xbd7, 0xca4,
+                                     0xc7b, 0xa3d, 0xc29, 0xa14, 0xa3d, 0xdec};
+s32 data_ov005_02165e84 = 0xc7b;
+s32 data_ov005_02165e88 = 0xb33;
+s32 data_ov005_02165e90 = 0xccd;
+s32 data_ov005_02165e94 = 0x8cd;
+s32 data_ov005_02165e98 = 0xc7b;
+s32 data_ov005_02165e9c = 0xa8f;
+
 void func_ov005_02161768(void *a0, s32 a1, Vec3 *a2, s32 *a3) {
     s32 v5;
     s32 v6;

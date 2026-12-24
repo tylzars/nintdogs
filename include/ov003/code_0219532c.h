@@ -79,8 +79,8 @@ struct Unkov003_02195b4cY {
     /* 88 */ struct Unkov003_02195b4cZ mUnk_88;
 };
 
-extern s32 data_ov003_021987c0[];
-extern s32 data_ov003_021987c8[];
+extern const s32 data_ov003_021987c0[];
+extern const s32 data_ov003_021987c8[];
 
 void func_ov003_0219532c(struct Unk02027f7c *a0);
 void func_ov003_0219569c(struct Unk02025bfc *a0, struct Unk02036768 *a1);

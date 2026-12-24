@@ -38,6 +38,8 @@
 #include "sound_archive_open_and_lookup.h"
 #include "texture_vram_key_and_range_save.h"
 
+s32 (*data_02159e20)();
+
 u8 data_02142a0c[12] = "ITMPrint";
 u8 data_02142a18[12] = "EBIPrint";
 u8 data_02142a24[12] = "OGAPrint";

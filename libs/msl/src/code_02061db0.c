@@ -6,6 +6,8 @@
 
 void (*data_0214df94[7])(s32);
 
+void (*data_0214df94[7])(s32);
+
 char *func_02062130(char *a0, const char *a1) {
     u8 *v1;
     u8 *v2;

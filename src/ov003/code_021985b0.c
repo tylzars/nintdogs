@@ -10,6 +10,8 @@
 #include "code_0203de80.h"
 #include "code_020a6d78.h"
 
+u16 data_ov003_0219881c[10] = {0xf0, 0x12c, 0x3c, 0xb4, 0x78, 0xf0, 0xf0, 0xb4, 0xb4, 0};
+
 s32 func_ov003_02198730(struct Unk0200cf88 *a0, struct Unk0202a610 *a1) {
     s32 v2;
 

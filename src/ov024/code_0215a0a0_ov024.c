@@ -16,6 +16,8 @@
 #include "main/code_020c9720.h"
 #include "main/code_020ca3a8.h"
 
+s16 data_ov024_0215a400;
+
 void func_ov024_0215a258(void) {
     void *v1;
     s32 v2;

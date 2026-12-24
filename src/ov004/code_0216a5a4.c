@@ -10,6 +10,8 @@
 #include "code_0203b0ac.h"
 #include "fixed_arctangent.h"
 
+u16 data_ov004_0216e2f0[5] = {0x50, 0x64, 0xa, 0xa, 0x3c};
+
 static inline u16 func_ov004_0216a5a4_inline(s32 v8) {
     return (u16) v8;
 }

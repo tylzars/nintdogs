@@ -72,7 +72,7 @@ struct Unk02091784 {
     /* 4 */ struct Unk02091784B mUnk_04[1];
 };
 
-extern s32 data_02129374;
+extern const s32 data_02129374;
 extern u8 data_0213ce98[];
 
 s32 func_0208bad4(struct Unk0208bad4Y *a0, s32 a1);

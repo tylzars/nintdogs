@@ -51,6 +51,17 @@ struct Unkov004_0216e3c4B **func_ov004_0216ca30(void) {
     return &data_ov004_0216e3c4;
 }
 
+u8 data_ov004_0216e32c[4] = "EBI";
+u8 data_ov004_0216e330[20] = "/DogAcce/Lead.narc";
+u8 data_ov004_0216e344[16] = "%s:lead_a.nsbmd";
+u8 data_ov004_0216e354[4] = "EBI";
+u8 data_ov004_0216e358[16] = "%s:lead_b.nsbmd";
+u8 data_ov004_0216e368[4] = "EBI";
+u8 data_ov004_0216e36c[4] = "EBI";
+u8 data_ov004_0216e370[24] = "/DogAcce/CollerA.narc";
+u8 data_ov004_0216e388[20] = "%s:coller_a.nsbmd";
+u8 data_ov004_0216e39c[4] = "EBI";
+
 void func_ov004_0216c85c(struct Unk0207d42cB **a0) {
     struct Unk020ff1b4Y *v1;
     u8 b0[0x40];

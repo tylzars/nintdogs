@@ -27,6 +27,8 @@
 #include "main/code_020ca3a8.h"
 #include "main/code_020cc580.h"
 
+u8 data_ov014_0215a820[24] = "/event.bmg";
+
 void func_ov014_0215a7ec(void) {}
 
 void *func_ov014_0215a71c(struct Unk0207d42cB **a0) {

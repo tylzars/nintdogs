@@ -16,6 +16,8 @@
 #include "main/code_02037130.h"
 #include "ov006/code_0215e870.h"
 
+struct Unkov006_0215cdc8Z data_ov006_02163e84 = {{0x3000, 0x4000, 0x5000, 0x6000, 0x7000, 0x8000}};
+
 static inline s32 func_ov006_0215cdc8_inline(struct Unk0200cf88 *a0) {
     struct Unkov006_0215cdc8Z b0 = data_ov006_02163e84;
 

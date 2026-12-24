@@ -25,6 +25,14 @@
 #include "ov005/code_0215f638.h"
 #include "ov005/code_02160ecc.h"
 
+s32 data_ov005_02165e8c = 0xccd;
+s32 data_ov005_02165ea0 = 0x666;
+s32 data_ov005_02165ea4 = -3686;
+s32 data_ov005_02165ea8 = 0x800;
+s32 data_ov005_02165eac = 0x99a;
+s32 data_ov005_02165eb0 = -2048;
+s32 data_ov005_02165eb4 = 0x800;
+
 void func_ov005_021626fc(s32 a0) {
     s16 v1;
     s32 *v2;

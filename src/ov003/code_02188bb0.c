@@ -29,6 +29,9 @@
 #include "ov003/code_0218c400.h"
 #include "registers.h"
 
+struct Unkov003_021987f0 data_ov003_021987f0 = {0x12c, 0xf0, 0x1e0, 0x168, 0x1a4};
+struct Unkov003_021987fc data_ov003_021987fc = {0x1518, 0x1518, 0x1c20, 0x1770, 0x19c8};
+
 void func_ov003_02189788(struct Unk0200cf88 *a0) {
     func_ov003_02189794(a0);
 }

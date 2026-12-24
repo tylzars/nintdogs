@@ -19,12 +19,12 @@ struct Unk02131998 {
     /* 1 */ u8 mUnk_01;
 };
 
-extern u8 data_02131984;
-extern u8 data_02131988;
-extern u8 data_0213198c[];
-extern u8 data_02131994[];
-extern struct Unk02131998 data_02131998[];
-extern u8 data_021319a0[];
+extern const u8 data_02131984;
+extern const u8 data_02131988;
+extern const u8 data_0213198c[];
+extern const u8 data_02131994[];
+extern const struct Unk02131998 data_02131998[];
+extern const u8 data_021319a0[];
 
 void func_0211fa88(struct Unk0211fa88 *a0);
 struct Unk020edc34 *func_0211fdb4(struct Unk0211fdb4 *a0);

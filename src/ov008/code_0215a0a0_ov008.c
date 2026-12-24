@@ -22,6 +22,8 @@
 #include "main/code_020c9720.h"
 #include "main/code_020ca3a8.h"
 
+u8 data_ov008_0215a760[32] = "wink_a.nsbtp";
+
 void func_ov008_0215a754(void) {}
 
 void func_ov008_0215a69c(struct Unkov020_0215a4a8 *a0) {

@@ -34,6 +34,8 @@
 #include "registers.h"
 #include "ov003/code_0216fc78.h"
 
+s8 data_ov003_021987e0[8] = {7, 7, 7, 7, 4, 4, 0, 0};
+
 void func_ov003_0217c568(struct Unk0202d3cc *a0) {
     s32 v1;
     s32 v11;

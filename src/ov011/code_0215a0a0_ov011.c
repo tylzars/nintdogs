@@ -33,6 +33,14 @@
 #include "ov008/code_0215a0a0_ov008.h"
 #include "ov011/code_0215ad84.h"
 
+const u8 data_ov011_0215b328[16] = "tail2";
+const u8 data_ov011_0215b338[16] = "tail1";
+const u8 data_ov011_0215b348[16] = "tail3";
+const u16 data_ov011_0215b358[32] = {0x24, 0x24, 0x24, 0x24, 0x24, 0x24, 0x24,  0x24,  0x24,  0x24,  0x24,
+                                     0x24, 0x24, 0x24, 0x24, 0x24, 0x24, 0x24,  0x24,  0x24,  0x24,  0x24,
+                                     0x24, 0x24, 0x24, 0x24, 0x24, 0x24, 0x444, 0x865, 0xc86, 0x10a7};
+char data_ov011_0215b3a0[32] = "/%s.nsbca";
+
 void func_ov011_0215ad74(s32 a0, struct Unkov011_0215ad94 *a1) {
     func_ov011_0215ad94(a0, a1, 1);
 }

@@ -28,6 +28,9 @@
 #include "ov006/code_02160088.h"
 #include "ov006/code_02160a3c.h"
 
+s8 data_ov006_02163e40[8] = {0, 0, 0, 1, 2, 3, 0, 0};
+Vec3 data_ov006_02163e48 = {0, 0x2000, 0};
+
 static inline s32 func_ov006_0215f7d8_inline(s32 a0, s32 a1) {
     return (s32) (((s64) a0 * a1 + 0x800) >> 12);
 }

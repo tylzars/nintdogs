@@ -10,6 +10,10 @@
 
 void (*data_0214da88)(void);
 s32 (*data_0214da8c)();
+void (*data_0214da88)(void);
+s32 (*data_0214da8c)();
+void (*data_0214da98[64])(void);
+
 s32 data_0214da90;
 s32 data_0214da94;
 void (*data_0214da98[64])(void);

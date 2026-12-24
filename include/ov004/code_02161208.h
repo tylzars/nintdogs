@@ -15,7 +15,7 @@ struct Unkov004_02161208W {
     /* 1 */ u8 mUnk_01;
 };
 
-extern struct Unkov004_02161208W data_ov004_0216ddcc[];
+extern const struct Unkov004_02161208W data_ov004_0216ddcc[];
 extern struct Unkov004_02161208V data_ov004_0216dde8;
 
 void func_ov004_02161208(void);

@@ -30,6 +30,9 @@
 #include "ov003/code_0219803c.h"
 #include "registers.h"
 
+const s32 data_ov003_021987c0[2] = {0x1e000, 0x2d000};
+const s32 data_ov003_021987c8[2] = {0x28000, 0x32000};
+
 static inline s32 func_ov003_02195d1c_inline(struct Unk0203560cB *v1) {
     s32 v2;
 

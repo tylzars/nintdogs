@@ -67,6 +67,16 @@ struct Unk02004270Z *func_ov007_0215d954(struct Unk0207d42cB **a0) {
     return (struct Unk02004270Z *) v1;
 }
 
+u8 data_ov007_0215e684[4] = "P2P";
+u8 data_ov007_0215e688[16] = "/NPC/utada.net";
+s16 data_ov007_0215e8b8;
+s16 data_ov007_0215e8bc;
+s32 data_ov007_0215e8c0;
+s32 data_ov007_0215e8c4;
+struct Unkov007_0215e8c8B *data_ov007_0215e8c8;
+struct Unkov007_0215e8ccB *data_ov007_0215e8cc;
+s32 data_ov007_0215e8d0;
+
 void func_ov007_0215d790(void) {
     void *v1;
     struct Unk02004270Z *v2;

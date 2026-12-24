@@ -394,3 +394,7 @@ void func_020cd9f0(void *a0) {
     }
     v3->mUnk_2012 |= 1;
 }
+
+const u16 data_021314d8 = 1;
+const u16 data_021314e4 = 4;
+const u16 data_021314e8 = 0;

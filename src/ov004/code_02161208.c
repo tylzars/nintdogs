@@ -7,6 +7,8 @@
 #include "main/code_020e8bd4.h"
 #include "ov004/code_0215a0a0_ov004.h"
 
+const struct Unkov004_02161208W data_ov004_0216ddcc[4] = {{0, 0}, {0x20, 0}, {0, 0x18}, {0x20, 0x18}};
+
 static inline u16 func_ov004_021615b0_inline(s32 a0) {
     struct Unkov004_0216e3c0B *v1;
     s32 v2;

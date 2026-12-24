@@ -22,6 +22,8 @@
 #include "ov008/code_0215a0a0_ov008.h"
 #include "ov011/code_0215a0a0_ov011.h"
 
+s32 data_ov011_0215b3c0;
+
 void func_ov011_0215b324(void) {}
 
 void func_ov011_0215b254(struct Unkov020_0215a4a8 *a0) {

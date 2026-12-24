@@ -27,6 +27,14 @@
 #include "ov028/code_0215b9a4.h"
 #include "tick_counter_and_alarm_init.h"
 
+u8 data_ov028_0215bf80[32] = "JoyTestBlockData";
+s16 data_ov028_0215bfa0;
+s32 data_ov028_0215bfa4;
+u8 data_ov028_0215bfa8[4];
+struct Unkov028_0215bfa8 *data_ov028_0215bfac;
+struct Unkov028_0215bfa8 *data_ov028_0215bfb0;
+s64 data_ov028_0215bfb8;
+
 s32 func_ov028_0215ad34(void) {
     return func_ov028_0215b7f8() != 0;
 }

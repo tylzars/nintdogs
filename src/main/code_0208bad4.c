@@ -226,3 +226,5 @@ s32 func_0208bad4(struct Unk0208bad4Y *a0, s32 a1) {
     }
     return 0;
 }
+
+const s32 data_02129374 = 0x7fff00;

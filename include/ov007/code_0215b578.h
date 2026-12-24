@@ -57,7 +57,7 @@ struct Unkov007_0215e7fcB {
     /* 12c */ s16 mUnk_12c;
 };
 
-extern struct Unkov007_0215e370 data_ov007_0215e370[];
+extern const struct Unkov007_0215e370 data_ov007_0215e370[];
 extern s32 data_ov007_0215e4d4[];
 extern s32 data_ov007_0215e5a0[];
 extern u8 data_ov007_0215e5d8[];

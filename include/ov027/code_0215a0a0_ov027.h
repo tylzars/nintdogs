@@ -54,8 +54,8 @@ struct Unkov027_0215a308Z {
     /* 10 */ s32 mUnk_10;
 };
 
-extern u8 data_ov027_0215a600[];
-extern u8 data_ov027_0215a604[];
+extern const u8 data_ov027_0215a600[];
+extern const u8 data_ov027_0215a604[];
 extern u8 data_ov027_0215a620[];
 extern u8 data_ov027_0215a624[];
 extern u8 data_ov027_0215a628[];
