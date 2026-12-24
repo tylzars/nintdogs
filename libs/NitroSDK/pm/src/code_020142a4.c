@@ -5,6 +5,7 @@
 #include "code_0200cb28.h"
 #include "code_0200d7d0.h"
 #include "code_0200e3f4.h"
+#include "code_02014f54.h"
 #include "code_020135fc.h"
 #include "code_0201ca60.h"
 #include "code_020219c8.h"
@@ -18,6 +19,8 @@
 #include "code_0203de80.h"
 #include "code_02041914.h"
 #include "ov003/code_02195e78.h"
+
+void (*data_02139a0c[6])() = {func_02015184, func_02015184, func_02015184, func_02014f54, func_02014da4, func_02014ba0};
 
 void func_02014da4(struct Unk0202644c *a0, s32 a1) {
     struct Unk02014da4Y *v1;

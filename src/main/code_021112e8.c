@@ -33,6 +33,18 @@
 #include "main/code_02110abc.h"
 #include "main/code_0211a140.h"
 
+u8 data_0214a014[] = "Lleg";
+u8 data_0214a01c[] = "Rleg";
+u8 data_0214a024[] = "Larm";
+u8 data_0214a02c[] = "tail";
+u8 data_0214a034[] = "Rarm";
+u8 data_0214a03c[] = "neck";
+u8 data_0214a044[] = "skl_root";
+struct Unk0214a050 data_0214a050 = {{0, 0, 0, 1, 1, 0x4ce}};
+u8 *data_0214a068[7] = {
+    data_0214a044, data_0214a024, data_0214a034, data_0214a014, data_0214a01c, data_0214a03c, data_0214a02c,
+};
+
 void func_02111dac(struct Unk020c4238 *a0, struct Unk0207d42cB **a1) {
     struct Unk0210c79c *v1;
 

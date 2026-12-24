@@ -9,6 +9,8 @@
 #include "code_020c0278.h"
 #include "tick_counter_and_alarm_init.h"
 
+const struct Unk0212c5b8 data_0212c5b8[4] = {{{0, 1, 1, 1}}, {{1, 0, 1, 1}}, {{1, 1, 0, 1}}, {{1, 1, 1, 0}}};
+
 void func_020bf3e0(s32 a0) {
     u8 b0[4];
 

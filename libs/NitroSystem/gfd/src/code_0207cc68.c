@@ -18,6 +18,15 @@
 #include "vram_load_3d_graphics.h"
 #include "code_0207cf7c.h"
 
+void (*const data_0212926c[36])() = {
+    func_0207cf4c, func_0207cf1c, func_0207ceec, func_0207cebc, func_0207ceb0, func_0207cea4,
+    func_0207ce98, func_0207ce8c, func_0207ce80, func_0207ce74, func_0207ce68, func_0207ce5c,
+    func_0207ce50, func_0207ce44, func_0207ce38, func_0207ce2c, func_0207cdfc, func_0207cdcc,
+    func_0207cdc0, func_0207cdb4, func_0207cda8, func_0207cd9c, func_0207cd90, func_0207cd84,
+    func_0207cd78, func_0207cd6c, func_0207cd60, func_0207cd54, func_0207cd48, func_0207cd3c,
+    func_0207cd30, func_0207cd24, func_0207ccf4, func_0207ccc4, func_0207ccb8, func_0207ccac,
+};
+
 void func_0207cf4c(void *a0, s32 a1, s32 a2) {
     GX_BeginLoadTex();
     GX_LoadTex(a0, a1, a2);
@@ -179,7 +188,7 @@ void func_0207ccac(void *a0, s32 a1, s32 a2) {
 }
 
 void DoTransfer_(NNSGfdVramTransferTask *a0) {
-    s32 (*v1)();
+    void (*v1)();
 
     v1 = data_0212926c[a0->mType];
     func_0208022c(a0->mPSrc, a0->mSzByte);

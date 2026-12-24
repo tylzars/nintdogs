@@ -115,9 +115,9 @@ struct Unk0214b318 {
     /* 0 */ struct Unk0214b318B mUnk_00;
 };
 
-extern struct Unk02131814 data_02131814[];
+extern const struct Unk02131814 data_02131814[];
 extern s32 data_02131ad8;
-extern struct Unk02131b24 data_02131b24[];
+extern const struct Unk02131b24 data_02131b24[];
 extern struct Unk02131b48 data_02131b48[];
 extern struct Unk02131b49 data_02131b49[];
 extern struct Unk0214b300 data_0214b300;

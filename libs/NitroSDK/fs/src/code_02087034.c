@@ -6,6 +6,15 @@
 #include "sound_archive_open_and_lookup.h"
 #include "code_020886b0.h"
 #include "code_02087f84.h"
+#include "code_020861e0.h"
+#include "code_020867a8.h"
+#include "code_02086e94.h"
+#include "code_02086f2c.h"
+#include "file_command_handlers.h"
+
+s32 (*const data_02129310[9])(FSFile *file) = {ReadAtFilePosition,  WriteAtFilePosition,   SetFileDirectory,
+                                               func_02086d84,       func_02086b68,         func_020867a8,
+                                               OpenFileFastCommand, OpenFileDirectCommand, func_020866fc};
 
 void func_02087274(FSFile *a0, FSResult a1) {
     u32 v1;

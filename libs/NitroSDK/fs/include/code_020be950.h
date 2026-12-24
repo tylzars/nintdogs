@@ -26,7 +26,7 @@ struct Unk0212c5b8 {
     /* 0 */ u8 mUnk_00[4];
 };
 
-extern struct Unk0212c5b8 data_0212c5b8[];
+extern const struct Unk0212c5b8 data_0212c5b8[];
 
 void func_020be950(struct Unk020c046c *a0);
 void func_020bec64(struct Unk020c0278 *a0);

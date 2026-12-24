@@ -3,6 +3,7 @@
 #include "types.h"
 #include "code_02085e88.h"
 
+struct FSFile;
 struct Unk02007344;
 struct Unk02085e88;
 struct Unk02086374;
@@ -51,4 +52,4 @@ void func_02086528(struct Unk02086528 *a0, struct Unk02007344 *a1, s32 a2, s32 a
 void func_02086548(struct Unk02086548Y *a0, struct Unk02086548Z *a1);
 s32 func_0208666c();
 s32 func_020866b4();
-s32 func_020866fc(void);
+s32 func_020866fc(struct FSFile *a0);

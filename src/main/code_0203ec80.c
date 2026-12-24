@@ -39,6 +39,17 @@
 #include "main/code_020dbb00.h"
 #include "main/code_02115084.h"
 
+s16 data_02139ab4[6] = {0, 0xa, 0x11, 0xd, 0xf, 0};
+u8 data_02139b08[] = "wink_a.nsbtp";
+u8 data_02139b18[] = "wink_b.nsbtp";
+u8 data_02139b28[] = "wink_c.nsbtp";
+u8 data_02139b38[] = "wink_d.nsbtp";
+u8 data_02139b48[] = "wink_e.nsbtp";
+u8 data_02139b58[] = "wink_f.nsbtp";
+u8 *data_02139ce4[6] = {
+    data_02139b08, data_02139b18, data_02139b28, data_02139b38, data_02139b48, data_02139b58,
+};
+
 static inline void func_0203ec80_inline(struct Unk0203ec80H *a0) {
     struct Unk0214d750B *p = data_0214d750;
     struct Unk020070b0B *v4 = &p->mUnk_2c;

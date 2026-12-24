@@ -3,7 +3,7 @@
 #include "code_020073e4.h"
 #include "code_02085e88.h"
 
-s32 func_020866fc(void) {
+s32 func_020866fc(struct FSFile *v1) {
     return 0;
 }
 

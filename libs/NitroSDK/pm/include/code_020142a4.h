@@ -118,7 +118,7 @@ struct Unkov003_02187774 {
     /* 9e8 */ struct Unk02025908B *mUnk_9e8;
 };
 
-extern s32 (*data_02139a0c[])();
+extern void (*data_02139a0c[])();
 
 void func_020142a4(struct Unkov003_02187774 *a0, s32 a1);
 void func_02014394(struct Unk02035780 *a0);

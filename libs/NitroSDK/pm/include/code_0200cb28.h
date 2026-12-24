@@ -408,11 +408,11 @@ struct Unk0210c79c {
 };
 
 struct Unk0214a388 {
-    /* 0 */ u8 pad_00[0xc];
+    /* 0 */ s16 mUnk_00[6];
 };
 
 struct Unk0214a3d0 {
-    /* 00 */ u8 pad_00[0x14];
+    /* 00 */ s32 mUnk_00[5];
     /* 14 */ s32 mUnk_14;
     /* 18 */ s32 mUnk_18;
     /* 1c */ s32 mUnk_1c;

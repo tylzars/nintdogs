@@ -243,7 +243,7 @@ void func_01ffb34c(void *a0) {
     s32 v39;
     s32 v30;
     s32 v29;
-    struct Unk0212c9dc *v28;
+    const struct Unk0212c9dc *v28;
     struct Unk020c8068 *v27;
 
     v1 = p->mUnk_98;

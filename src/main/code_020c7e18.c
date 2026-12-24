@@ -306,7 +306,7 @@ s32 func_020c8354(struct Unk02159e0c *a0, s32 a1) {
 void func_020c82a0(void) {
     u16 v1;
     void *v2;
-    struct Unk0212c9dc *v3;
+    const struct Unk0212c9dc *v3;
     FSFileID *v4;
     u8 b0[132];
 

@@ -26,6 +26,17 @@
 #include "main/code_021194f0.h"
 #include "tick_counter_and_alarm_init.h"
 
+const struct Unk02131814 data_02131814[4] = {{0x32, 0x14, 5}, {0x23, 0x14, 5}, {0x14, 0x14, 5}, {0, 0, 0}};
+const struct Unk02131b24 data_02131b24[3] = {
+    {{0x163, 0x181, 0x203, 0x1b8, 0x9c9, 0xa78}},
+    {{0xfa, 0x118, 0x18b, 0x14f, 0x834, 0x8b6}},
+    {{0x91, 0xaf, 0x113, 0xe6, 0x69f, 0x6f4}},
+};
+struct Unk0214b300 data_0214b300 = {{0xc36, -1543, 0x865}};
+struct Unk0214b30c data_0214b30c = {{0, 0xcff, 0x954}};
+struct Unk0214b318 data_0214b318 = {{-2646, -1823, 0x9ec}};
+struct Unk0215a07c *data_0215a07c;
+
 void func_0211ade8(void) {
     if (data_02159eb4->mUnk_bc != 5) {
         return;

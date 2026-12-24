@@ -119,7 +119,7 @@ void func_0208aa80(struct Unk0208aa80Z *a0, s32 a1, s32 a2, s32 a3) {
 
 void func_0208a824(struct Unk0208a2b4 *a0, struct Unk02089c24 *a1, s32 *a2, s32 a3) {
     s32 v1;
-    struct Unk0208a824B *v2;
+    const struct Unk0208a824B *v2;
     s32 v3;
     s32 v4;
     s32 v5;
@@ -127,7 +127,7 @@ void func_0208a824(struct Unk0208a2b4 *a0, struct Unk02089c24 *a1, s32 *a2, s32 
     v1 = data_0215422c.mUnk_1a;
     a0->mUnk_26 = a3;
     {
-        struct Unk0212c9dc *v6 = &data_0212c9dc[(u16) a0->mUnk_50[v1]];
+        const struct Unk0212c9dc *v6 = &data_0212c9dc[(u16) a0->mUnk_50[v1]];
 
         v2 = v6->mUnk_0c[v1];
     }

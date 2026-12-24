@@ -5,7 +5,7 @@
 
 struct Unk020d467c;
 
-extern s32 (*data_0212926c[])();
+extern void (*const data_0212926c[])();
 
 void DoTransfer_(NNSGfdVramTransferTask *a0);
 void func_0207ccac(void *a0, s32 a1, s32 a2);
