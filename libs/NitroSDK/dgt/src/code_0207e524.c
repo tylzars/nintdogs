@@ -21,7 +21,7 @@ void func_0207e524(DGTHash2Context *a0) {
             a0->mMessageBlock[v2] = 0;
             v2 = a0->mBufferLen;
         }
-        func_0207e670(a0);
+        HashMessageBlock(a0);
         v4 = a0->mBufferLen;
         if (v4 < 0x38) {
             v5 = &a0->mBufferLen;
@@ -50,5 +50,5 @@ void func_0207e524(DGTHash2Context *a0) {
     a0->mMessageBlock[0x3d] = a0->mBitCountLow >> 0x10;
     a0->mMessageBlock[0x3e] = a0->mBitCountLow >> 8;
     a0->mMessageBlock[0x3f] = a0->mBitCountLow;
-    func_0207e670(a0);
+    HashMessageBlock(a0);
 }

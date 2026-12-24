@@ -20,10 +20,10 @@ struct Unk0207e670W {
 extern s32 data_02153e00;
 extern char HW_DTCM[];
 
-void func_0207e670(DGTHash2Context *a0);
-s32 func_0207e970(DGTHash2Context *a0, const u8 *a1, u32 a2);
-s32 func_0207ea5c(DGTHash2Context *a0, u8 *a1);
-s32 func_0207eb18(DGTHash2Context *a0);
+void HashMessageBlock(DGTHash2Context *a0);
+s32 DGT_Hash2SetSource(DGTHash2Context *ctx, const u8 *input, u32 length);
+s32 DGT_Hash2GetDigest(DGTHash2Context *ctx, u8 *digest);
+s32 DGT_Hash2Reset(DGTHash2Context *ctx);
 void OS_WaitIrq(s32 clear, s32 irqFlags);
 void OSi_IrqTimer3(void);
 void OSi_IrqTimer2(void);

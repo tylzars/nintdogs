@@ -47,84 +47,84 @@ void OS_WaitIrq(s32 clear, s32 irqFlags) {
     } while ((irqFlags & *v2) == 0);
 }
 
-s32 func_0207eb18(DGTHash2Context *a0) {
-    if (!a0) {
+s32 DGT_Hash2Reset(DGTHash2Context *ctx) {
+    if (!ctx) {
         return 1;
     }
-    a0->mBitCountLow = 0;
-    a0->mBitCountHigh = 0;
-    a0->mBufferLen = 0;
-    a0->mWords[0] = 0x67452301;
-    a0->mWords[1] = 0xefcdab89;
-    a0->mWords[2] = 0x98badcfe;
-    a0->mWords[3] = 0x10325476;
-    a0->mWords[4] = 0xc3d2e1f0;
-    a0->mUnk_60 = 0;
-    a0->mUnk_64 = 0;
+    ctx->mBitCountLow = 0;
+    ctx->mBitCountHigh = 0;
+    ctx->mBufferLen = 0;
+    ctx->mWords[0] = 0x67452301;
+    ctx->mWords[1] = 0xefcdab89;
+    ctx->mWords[2] = 0x98badcfe;
+    ctx->mWords[3] = 0x10325476;
+    ctx->mWords[4] = 0xc3d2e1f0;
+    ctx->mUnk_60 = 0;
+    ctx->mUnk_64 = 0;
     return 0;
 }
 
-s32 func_0207ea5c(DGTHash2Context *a0, u8 *a1) {
+s32 DGT_Hash2GetDigest(DGTHash2Context *ctx, u8 *digest) {
     s32 v2;
     s32 v3;
     s32 v5;
 
-    if (!a0 || !a1) {
+    if (!ctx || !digest) {
         return 1;
     }
-    if (a0->mUnk_64 != 0) {
-        return a0->mUnk_64;
+    if (ctx->mUnk_64 != 0) {
+        return ctx->mUnk_64;
     }
-    if (a0->mUnk_60 == 0) {
-        func_0207e524(a0);
+    if (ctx->mUnk_60 == 0) {
+        func_0207e524(ctx);
         v2 = 0;
         v3 = 0;
         do {
-            a0->mMessageBlock[v2] = v3;
+            ctx->mMessageBlock[v2] = v3;
             v2++;
         } while (v2 < 0x40);
-        a0->mBitCountLow = v3;
-        a0->mBitCountHigh = v3;
-        a0->mUnk_60 = 1;
+        ctx->mBitCountLow = v3;
+        ctx->mBitCountHigh = v3;
+        ctx->mUnk_60 = 1;
     }
     for (v5 = 0; v5 < 0x14; v5++) {
-        a1[v5] = a0->mWords[v5 >> 2] >> (3 - (v5 & 3) << 3);
+        digest[v5] = ctx->mWords[v5 >> 2] >> (3 - (v5 & 3) << 3);
     }
     return 0;
 }
 
-s32 func_0207e970(DGTHash2Context *a0, const u8 *a1, u32 a2) {
-    if (!a2) {
+s32 DGT_Hash2SetSource(DGTHash2Context *ctx, const u8 *input, u32 length) {
+    if (!length) {
         return 0;
     }
-    if (!a0 || !a1) {
+    if (!ctx || !input) {
         return 1;
     }
-    if (a0->mUnk_60) {
-        a0->mUnk_64 = 3;
+    if (ctx->mUnk_60) {
+        ctx->mUnk_64 = 3;
         return 3;
     }
-    if (a0->mUnk_64) {
-        return a0->mUnk_64;
+    if (ctx->mUnk_64) {
+        return ctx->mUnk_64;
     }
-    while (a2-- && !a0->mUnk_64) {
-        a0->mMessageBlock[a0->mBufferLen++] = *a1;
-        a0->mBitCountLow += 8;
-        if (a0->mBitCountLow == 0) {
-            a0->mBitCountHigh++;
-            if (a0->mBitCountHigh == 0) {
-                a0->mUnk_64 = 1;
+    while (length-- && !ctx->mUnk_64) {
+        ctx->mMessageBlock[ctx->mBufferLen++] = *input;
+        ctx->mBitCountLow += 8;
+        if (ctx->mBitCountLow == 0) {
+            ctx->mBitCountHigh++;
+            if (ctx->mBitCountHigh == 0) {
+                ctx->mUnk_64 = 1;
             }
         }
-        if (a0->mBufferLen == 0x40) {
-            func_0207e670(a0);
+        if (ctx->mBufferLen == 0x40) {
+            HashMessageBlock(ctx);
         }
-        a1++;
+        input++;
     }
     return 0;
 }
 
-void func_0207e670(DGTHash2Context *a0) {
+void HashMessageBlock(DGTHash2Context *a0) {
     s32 v1 = data_02153e00;
     s32 v3;
     s32 v4;
