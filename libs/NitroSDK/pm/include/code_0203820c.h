@@ -10,7 +10,7 @@ struct Unk020384a0;
 struct Unk020384a0B;
 struct Unk020384a0Z;
 struct Unk02038514Z;
-struct Unk020387f0X;
+struct Unk02037130;
 struct Unkov006_0215c720;
 struct Unkov006_0215c720B;
 
@@ -65,4 +65,4 @@ s32 func_020384a0(struct Unk020384a0 *a0, s32 a1);
 s32 func_02038514(struct Unk02027e3c *a0, s32 a1);
 s32 func_02038588(void *a0, s32 a1);
 s32 func_02038620(struct Unk02027f7c *a0, void *a1);
-void func_020387f0(struct Unk020387f0X *a0, s32 *a1, s32 *a2, s32 *a3, s32 a4, s32 a5, s32 a6, s32 a7);
+void func_020387f0(struct Unk02037130 *a0, s32 *a1, s32 *a2, s32 *a3, s32 a4, s32 a5, s32 a6, s32 a7);

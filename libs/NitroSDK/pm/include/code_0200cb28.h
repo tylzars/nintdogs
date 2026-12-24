@@ -204,7 +204,10 @@ struct Unk02037130 {
     /* 250 */ s32 mUnk_250;
     /* 254 */ s32 mUnk_254;
     /* 258 */ s32 mUnk_258;
-    /* 25c */ u8 pad_25c[0x10];
+    /* 25c */ u8 pad_25c[0x4];
+    /* 260 */ s32 mUnk_260;
+    /* 264 */ u8 pad_264[0x4];
+    /* 268 */ s32 mUnk_268;
     /* 26c */ struct Unk020387f0 mUnk_26c;
     /* 278 */ struct Unk02038ce8 mUnk_278;
     /* 284 */ u8 pad_284[0x1c];

@@ -101,7 +101,7 @@ s32 func_02037130(struct Unk02037130 *a0, s32 a1) {
             }
             break;
         case 1:
-            func_020387f0((struct Unk020387f0X *) a0, &b16, &b20, &b24, v3, v4, v6, a1);
+            func_020387f0(a0, &b16, &b20, &b24, v3, v4, v6, a1);
             if (v1 != 0) {
                 v9 = a0->mUnk_9e8->mUnk_0c;
                 v10 = data_02159e7c->mUnk_00 == 3 ? 6 : a0->mUnk_8b;

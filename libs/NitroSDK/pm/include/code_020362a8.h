@@ -80,5 +80,5 @@ void func_0203647c(struct Unk0203647c *a0);
 s32 func_02036768(struct Unk02027f7c *a0, struct Unk02036768 *a1, struct Unk02036768B *a2, struct Unk02036768B *a3,
                   s16 *a4);
 s32 func_02036874(s32 a0, void *a1);
-s32 func_0203688c(struct Unk02027f7c *a0, struct Unkov003_021949dcX *a1, struct Unkov003_021949dcW *a2);
+void func_0203688c(void *a0, struct Unkov003_021949dcX *a1, struct Unkov003_021949dcW *a2);
 void func_02036b54(struct Unk020258ac *a0, s32 a1);

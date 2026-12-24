@@ -59,6 +59,7 @@ s32 MTX_RotY43_(void *a0, s32 a1, s32 a2);
 extern struct Unk0213b3e6 data_0213b3e6[];
 
 void func_02038ce8(struct Unk02037130 *a0, struct Unk02038ce8 *a1, s32 *a2, s32 *a3, s32 *a4);
+void func_02039294(void *a0, void *a1, void *a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
 void func_020390b8(s32 a0, s32 a1);
 void func_0203910c(s32 a0);
 void func_02039128(struct Unk02024f08 *a0);
