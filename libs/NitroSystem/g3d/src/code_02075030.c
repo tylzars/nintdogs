@@ -15,6 +15,10 @@
 
 extern NNSG3dGlb NNS_G3dGlb;
 
+u32 data_0213cb90[2] = {0x2a, 0};
+u32 data_0213cb98[2] = {0x2a, 0};
+s32 data_0213cbc0[16] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0x10000, 0, 0, 0, 0, 0x10000};
+
 void func_02075754(NNSG3dRS *a0) {
     u32 v1;
     u32 v2;

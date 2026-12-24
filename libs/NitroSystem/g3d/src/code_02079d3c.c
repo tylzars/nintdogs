@@ -40,3 +40,5 @@ void func_02079d3c(NNSG3dJntAnmResult *a0, NNSG3dAnmObj *a1, u32 a2) {
     func_02079730(v0, a2, v1, a0, b0);
     NNS_G3dRS->mFuncJntScale(a0, b0, NNS_G3dRS->mC, (a0->mFlag & 1) != 0 ? 4 : 0);
 }
+
+NNSG3dFuncAnm data_0213cafc = (NNSG3dFuncAnm) func_02079d3c;

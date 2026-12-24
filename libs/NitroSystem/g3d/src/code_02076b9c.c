@@ -1,11 +1,28 @@
 #include "code_02076b9c.h"
 #include "code_02006724.h"
 #include "code_02008d74.h"
+#include "code_0207a970.h"
+#include "code_0207a9f8.h"
+#include "code_0207ae28.h"
+#include "code_0207b494.h"
 #include "code_02077618.h"
 #include "code_0207782c.h"
 #include "linked_list_add_remove_and_walk.h"
 #include "texture_pattern_anim_lookup.h"
 #include "main/code_020042d8.h"
+
+const u32 data_02129104[8] = {0, 0x7fff, 0x7fff0000, 0x7fff7fff, 0x8000, 0xffff, 0x7fff8000, 0x7fffffff};
+void (*data_0213cb68[3])(NNSG3dJntAnmResult *) = {
+    (void (*)(NNSG3dJntAnmResult *)) NNSi_G3dSendJointSRTBasic,
+    (void (*)(NNSG3dJntAnmResult *)) func_0207b1f0,
+    (void (*)(NNSG3dJntAnmResult *)) func_0207b6cc,
+};
+NNSG3dGetJointScale data_0213cb74[3] = {
+    (NNSG3dGetJointScale) NNSi_G3dGetJointScaleBasic,
+    (NNSG3dGetJointScale) func_0207b09c,
+    (NNSG3dGetJointScale) func_0207b494,
+};
+NNSG3dMatAnmResult data_021510c0[64];
 
 static inline u32 func_02076b9c_inline(NNSG3dRS *a0, u32 a1, u32 *a2, u32 a3) {
     if (*a2 == a3) {

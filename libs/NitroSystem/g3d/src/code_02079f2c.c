@@ -1,8 +1,11 @@
 #include "code_02079f2c.h"
+#include "code_02079e5c.h"
 #include "animation_lookup.h"
 #include "texture_pattern_anim_lookup.h"
 #include "code_0206cbc4.h"
 #include "linked_list_add_remove_and_walk.h"
+
+NNSG3dFuncAnm data_0213cb08 = (NNSG3dFuncAnm) NNSi_G3dAnmCalcNsBma;
 
 void func_02079f2c(NNSG3dAnmObj *a0, NNSG3dResMatCAnm *a1, const NNSG3dResMdl *a2) {
     u32 v0;

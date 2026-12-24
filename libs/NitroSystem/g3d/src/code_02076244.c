@@ -8,6 +8,7 @@
 #include "code_02074848.h"
 #include "code_020748c0.h"
 #include "code_02075eac.h"
+#include "code_02076b9c.h"
 #include "code_02077618.h"
 #include "code_0207782c.h"
 #include "code_02077a28.h"
@@ -38,7 +39,7 @@ void func_02076b18(NNSG3dRS *a0, u32 a1) {
     a0->mC += 2;
 }
 
-void func_02076a3c(NNSG3dRS *a0, u32 a1, NNSG3dResShpData *a2) {
+void func_02076a3c(NNSG3dRS *a0, u32 a1, NNSG3dResShpData *a2, u32 a3) {
     u32 v1;
     u32 v2;
 
@@ -64,6 +65,9 @@ void func_02076a3c(NNSG3dRS *a0, u32 a1, NNSG3dResShpData *a2) {
         a0->mCbVecFunc[5](a0);
     }
 }
+
+void (*data_0213cba0[4])(NNSG3dRS *, u32, const NNSG3dResMatData *, u32) = {func_02076b9c, NULL, NULL, NULL};
+void (*data_0213cbb0[4])(NNSG3dRS *, u32, NNSG3dResShpData *, u32) = {func_02076a3c, NULL, NULL, NULL};
 
 void func_020769c4(NNSG3dRS *a0, u32 a1) {
     u32 v1;
