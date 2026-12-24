@@ -276,7 +276,7 @@ void func_0200db3c(struct Unk0200cf88 *a0) {
         return;
     }
     if (a0->mUnk_a0 == 0) {
-        func_0202f6e8((struct Unk0202f6e8 *) a0);
+        func_0202f6e8(a0);
         return;
     }
     if (a0->mUnk_fc <= 0x190) {
@@ -314,7 +314,7 @@ void func_0200da50(struct Unk02025bfc *a0, s32 a1, s32 a2) {
         return;
     }
     if (a1 != 0 && a0->mUnk_fc > 0x3c) {
-        func_0202f6e8((struct Unk0202f6e8 *) a0);
+        func_0202f6e8((struct Unk0200cf88 *) a0);
         return;
     }
     if (a2 == 0) {

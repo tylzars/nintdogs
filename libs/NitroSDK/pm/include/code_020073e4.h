@@ -508,7 +508,9 @@ struct Unk02027f7cD {
 };
 
 struct Unk02027f7c {
-    /* 000 */ s32 pad_00[15];
+    /* 000 */ s32 pad_00[8];
+    /* 020 */ u16 mUnk_20;
+    /* 022 */ u8 pad_22[0x1a];
     /* 03c */ MtxFx43 mUnk_3c;
     /* 06c */ s32 pad_6c[2];
     /* 074 */ void *mUnk_74;

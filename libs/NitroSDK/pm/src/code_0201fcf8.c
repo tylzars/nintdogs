@@ -49,7 +49,7 @@ s32 func_02020814(struct Unk02025bfc *a0) {
 s32 func_020207bc(struct Unk02025bfc *a0) {
     s32 v1;
 
-    v1 = *(s8 *) ((u8 *) data_0213aa2d + *(u16 *) ((u8 *) *(s32 *) ((u8 *) a0 + 0x9e8)) * 0x64);
+    v1 = data_0213aa2d[*(u16 *) a0->mUnk_9e8].mUnk_00;
     switch (v1) {
         case 0:
             return 3;
@@ -63,19 +63,12 @@ s32 func_020207bc(struct Unk02025bfc *a0) {
     }
 }
 
-// non-matching: order: 6 words differ (first +0x10)
 void func_02020758(struct Unk02025bfc *a0) {
     s32 v1;
-    struct Unk021555f8B *v2;
     struct Unk021249c8 *v3;
 
     v1 = data_02159e94->mUnk_7a;
-    if (v1 >= 0) {
-        v2 = data_021555f8;
-        v3 = v2->mUnk_20 <= v1 ? 0 : v2->mUnk_04[v1];
-    } else {
-        v3 = 0;
-    }
+    v3 = v1 < 0 || data_021555f8->mUnk_20 <= v1 ? 0 : data_021555f8->mUnk_04[v1];
     if (!v3) {
         return;
     }

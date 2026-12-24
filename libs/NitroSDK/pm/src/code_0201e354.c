@@ -1,4 +1,5 @@
 #include "code_0201e354.h"
+#include "code_0201ca60.h"
 #include "code_020073e4.h"
 #include "code_0200c0d8.h"
 #include "code_02025254.h"
@@ -378,7 +379,7 @@ void func_0201e3c4(void *a0) {
     struct Unk0214da84 *v2;
     s32 v3;
     s16 v4;
-    void *v5;
+    struct Unk0201d580Z *v5;
     struct Unk0214da84 *v6;
     s32 v7;
     s16 v8;
@@ -391,18 +392,18 @@ void func_0201e3c4(void *a0) {
     v0 = a0;
     v0->mUnk_152 = 0x11;
     v0->mUnk_93 = 5;
-    *(u8 *) ((u8 *) v0 + 0x98) = 9;
+    v0->mUnk_98 = 9;
     func_020266e8(a0);
     func_02025ba0(a0);
     v1 = data_02159e7c->mUnk_00;
     if (v1 == 0xc || v1 == 0x8003) {
         v2 = data_0214da84;
         v3 = v2->mUnk_00 * 0x10dcd + 1;
-        v4 = (u16) ((u32) (*(u16 *) ((u8 *) data_0214da7c->mUnk_20 + 0x2e) * (u16) v3) >> 0x10);
+        v4 = (u16) ((u32) ((u16) data_0214da7c->mUnk_20[0xb].mUnk_02 * (u16) v3) >> 0x10);
         v2->mUnk_00 = v3;
         v5 = func_0200c488(0xb, v4);
         if (v5 != 0) {
-            *(struct Unk0201e3c4Z *) ((u8 *) v0 + 0x26c) = *(struct Unk0201e3c4Z *) ((u8 *) v5 + 8);
+            v0->mUnk_26c.mUnk_00.mUnk_00 = v5->mUnk_08;
         }
         return;
     }

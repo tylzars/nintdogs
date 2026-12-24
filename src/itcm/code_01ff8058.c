@@ -46,15 +46,15 @@ s32 func_01ff89d0(Vec3 *a0) {
     return func_01ff89d0_inline(a0) != 0;
 }
 
-void func_01ff8980(struct Unk01ff8980 *a0) {
+void func_01ff8980(Vec3 *a0) {
     s32 v1;
     struct Unk02124e64 *v2;
 
-    v1 = FX_Atan2Idx(a0->mUnk_00, a0->mUnk_08) >> 4 << 1;
+    v1 = FX_Atan2Idx(a0->x, a0->z) >> 4 << 1;
     v2 = data_02124e64;
-    a0->mUnk_00 = v2->mUnk_00[v1];
-    a0->mUnk_04 = 0;
-    a0->mUnk_08 = v2->mUnk_00[v1 + 1];
+    a0->x = v2->mUnk_00[v1];
+    a0->y = 0;
+    a0->z = v2->mUnk_00[v1 + 1];
 }
 
 s32 func_01ff8958(s32 a0, s32 a1) {

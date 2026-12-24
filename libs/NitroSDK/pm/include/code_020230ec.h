@@ -33,6 +33,8 @@ struct Unk0202405cY {
     /* 4 */ u16 mUnk_04;
     /* 6 */ u8 pad_06[0x2];
     /* 8 */ u8 mUnk_08[0x4];
+    /* c */ u8 pad_0c[0x1c];
+    /* 28 */ u8 mUnk_28[0x14];
 };
 
 struct Unk020d058cZ {

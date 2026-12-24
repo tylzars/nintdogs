@@ -374,7 +374,7 @@ void func_020208f4(void) {
                     struct Unk020208f4M v17 = *(struct Unk020208f4M *) data_02139a40;
                     struct Unk020208f4Q v18[2];
 
-                    func_0202285c(v2, &v18[0], (struct Unk020285d8B *) &v18[1]);
+                    func_0202285c(v2, (Vec3 *) &v18[0], (Vec3 *) &v18[1]);
                     for (j = 0; j < 3; j++) {
                         struct Unk020208f4Q *v = &v18[v17.mUnk_00[j]];
                         struct Unk020208f4L *v15 = ((struct Unk020208f4L **) &data_0214da84->mUnk_73e0)[j];
@@ -396,7 +396,7 @@ void func_020208f4(void) {
                     struct Unk020208f4Q v19;
                     struct Unk020208f4L *v15;
 
-                    func_02022810(&v19);
+                    func_02022810((Vec3 *) &v19);
                     v15 = (struct Unk020208f4L *) data_0214da84->mUnk_73e0;
                     v15->mUnk_20.x = v19.x + v15->mUnk_18->mUnk_00->mUnk_04.x;
                     v15->mUnk_20.y = v19.y + v15->mUnk_18->mUnk_00->mUnk_04.y;

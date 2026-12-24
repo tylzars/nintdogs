@@ -2,14 +2,9 @@
 
 #include "types.h"
 
-struct Unk0201e3c4Z;
 struct Unk0201e570;
 struct Unk02025bfc;
 struct Unk02026628B;
-
-struct Unk0201e3c4Z {
-    /* 0 */ s32 mUnk_00[3];
-};
 
 struct Unk0201e570 {
     /* 000 */ u8 pad_00[0x93];

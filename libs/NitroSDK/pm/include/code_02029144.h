@@ -80,7 +80,7 @@ extern u16 data_02139c48[];
 
 void func_02029144(struct Unk02029144 *a0);
 void func_02029190(struct Unk02029144 *a0, s32 a1, s32 a2, s32 a3);
-struct Unk0202d3cc *func_02029248(struct Unk0202d3cc *a0);
+void func_02029248(struct Unk0202d3cc *a0);
 s32 func_02029278(struct Unk02029144 *a0, s32 a1, s32 a2);
 s32 func_0202937c(struct Unk0200cf88 *a0, s32 a1);
 s32 func_0202938c(struct Unk02012dc8 *a0);

@@ -90,7 +90,7 @@ s32 func_0202a520(struct Unk0200cf88 *a0) {
     return 0;
 }
 
-// non-matching: regs, order: 75 words differ (first +0x1c)
+// non-matching: size: 32 words differ (first +0x1c)
 s32 func_0202a3a0(struct Unk020138fc *a0, s32 a1) {
     s32 v1;
     s32 v2;

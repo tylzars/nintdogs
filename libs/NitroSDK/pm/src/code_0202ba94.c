@@ -137,6 +137,7 @@ s32 func_0202c0c0(void *a0, s32 a1) {
 }
 
 // non-matching: size: cmp r0, #12, ble, cmp, addlt vs mov r1, #0, cmp, movlt r1, #1, cmp r1, #0; 16 bytes smaller
+// (0x2c0 vs 0x2d0)
 s32 func_0202bdf0(struct Unk02012dc8 *a0, s32 a1, s32 a2) {
     if (a0->mUnk_112 != 0) {
         return 0;
@@ -293,7 +294,7 @@ void func_0202bbd4(struct Unk0202bbd4 *a0) {
     a0->mUnk_fa = 0;
 }
 
-// non-matching: size: 8 bytes smaller (0x138 vs 0x140); 31 words differ (first +0x50)
+// non-matching: order: 4 words differ (first +0x50)
 void func_0202ba94(struct Unk0202ba94 *a0) {
     s16 v1;
     struct Unk0202ba94C *v2;
@@ -305,7 +306,7 @@ void func_0202ba94(struct Unk0202ba94 *a0) {
     a0->mUnk_260 = a0->mUnk_2a0 - b0.mUnk_00.mUnk_00;
     a0->mUnk_264 = 0;
     a0->mUnk_268 = a0->mUnk_2a8 - b0.mUnk_00.mUnk_08;
-    func_01ff8980((struct Unk01ff8980 *) (&a0->mUnk_260));
+    func_01ff8980((Vec3 *) (&a0->mUnk_260));
     a0->mUnk_260 = a0->mUnk_260 >> 3;
     a0->mUnk_264 = 0x668;
     a0->mUnk_268 = a0->mUnk_268 >> 3;

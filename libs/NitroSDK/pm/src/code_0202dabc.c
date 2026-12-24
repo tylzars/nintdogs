@@ -92,16 +92,16 @@ s32 func_0202dfe4(struct Unk0200cf88 *a0) {
 }
 
 s32 func_0202dfb0(struct Unk02028ec4 *a0) {
-    if (*(u16 *) ((u8 *) *(s32 *) ((u8 *) &data_02159e7c)) == 0x11 &&
-        *(u8 *) ((u8 *) *(s32 *) ((u8 *) a0 + 0x9e8) + 0x72) == 2) {
+    if (data_02159e7c->mUnk_00 == 0x11 && a0->mUnk_9e8->mUnk_72 == 2) {
         return 1;
     }
     return 0;
 }
 
 s32 func_0202df7c(void *a0) {
-    if (*(u16 *) ((u8 *) *(s32 *) ((u8 *) &data_02159e7c)) == 0x11 &&
-        *(u8 *) ((u8 *) *(s32 *) ((u8 *) a0 + 0x9e8) + 0x72) == 4) {
+    struct Unk02028ca0 *v1 = a0;
+
+    if (data_02159e7c->mUnk_00 == 0x11 && v1->mUnk_9e8->mUnk_72 == 4) {
         return 1;
     }
     return 0;

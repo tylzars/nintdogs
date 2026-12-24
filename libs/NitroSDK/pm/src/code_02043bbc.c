@@ -32,12 +32,12 @@ struct Unk0200c0d8 *func_02044824(void) {
 
 void func_020447ac(void *a0) {
     s32 v1;
-    struct Unk01ff8980 *v2;
+    Vec3 *v2;
 
     v1 = *(s32 *) ((u8 *) &data_0214da84);
     if (*(s32 *) ((u8 *) v1 + 0x64) == 0) {
         *(s32 *) ((u8 *) v1 + 0x64) = *(s32 *) ((u8 *) &data_0214da80);
-        v2 = (struct Unk01ff8980 *) (*(s32 *) ((u8 *) &data_0214da84) + 0x68);
+        v2 = (Vec3 *) (*(s32 *) ((u8 *) &data_0214da84) + 0x68);
         *(struct Unk020447acZ *) ((u8 *) v2) =
             *(struct Unk020447acZ *) ((u8 *) *(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_02159e94) + 0x1c) + 0x48);
         func_01ff8980(v2);

@@ -4,15 +4,12 @@
 #include "code_020073e4.h"
 #include "code_020080c8.h"
 
-struct Unk01ff8980;
 struct Unk020138fc;
 struct Unk02025bfc;
 struct Unk02027f7c;
 struct Unk02028490B;
-struct Unk02028490Z;
 struct Unk020285d8B;
 struct Unk020285d8Z;
-struct Unk02028af4;
 struct Unk02028ca0;
 struct Unk02028ec4;
 struct Unk020399e8C;
@@ -20,36 +17,11 @@ struct Unk020dc378;
 struct Unk021399dc;
 struct Unkov003_0218927c;
 
-struct Unk01ff8980 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-};
-
-struct Unk02028490Z {
-    /* 0 */ s32 mUnk_00[3];
-};
-
 struct Unk020285d8Z {
     /* 0 */ s32 mUnk_00;
     /* 4 */ s32 pad_04[1];
     /* 8 */ s32 mUnk_08;
     /* c */ s32 pad_0c[1];
-};
-
-struct Unk02028af4 {
-    /* 000 */ u8 pad_00[0xa3];
-    /* 0a3 */ u8 mUnk_a3;
-    /* 0a4 */ u8 pad_a4[0x1];
-    /* 0a5 */ u8 mUnk_a5;
-    /* 0a6 */ u8 pad_a6[0x2];
-    /* 0a8 */ u8 mUnk_a8;
-    /* 0a9 */ u8 pad_a9[0x41];
-    /* 0ea */ u16 mUnk_ea;
-    /* 0ec */ u8 pad_ec[0x4];
-    /* 0f0 */ s16 mUnk_f0;
-    /* 0f2 */ u8 pad_f2[0x20];
-    /* 112 */ u16 mUnk_112;
 };
 
 struct Unk02028ca0 {
@@ -150,7 +122,7 @@ struct Unk02028ec4 {
     /* 3c0 */ u8 pad_3c0[0xc8];
     /* 488 */ s32 mUnk_488;
     /* 48c */ u8 pad_48c[0x55c];
-    /* 9e8 */ u16 *mUnk_9e8;
+    /* 9e8 */ struct Unk020399e8C *mUnk_9e8;
 };
 
 struct Unk02028490B {
@@ -200,9 +172,9 @@ extern s16 data_0213a60c[][15];
 void func_02028490(struct Unk020138fc *a0, struct Unk021399dc *a1);
 void func_020285d8(struct Unk02025bfc *a0, struct Unk020285d8B *a1, struct Unk021399dc *a2);
 s32 func_02028714(void *a0, s32 a1, s32 a2);
-s32 func_02028af4(struct Unk02028af4 *a0, s32 a1);
+s32 func_02028af4(struct Unk02028ca0 *a0, s32 a1);
 void func_02028ca0(struct Unk02028ca0 *a0, s32 a1, s32 a2);
 void func_02028ec4(struct Unk02028ec4 *a0, s32 a1, s32 a2);
 void func_02028fd4(void *a0, s32 a1, s32 a2);
 void func_02029008(struct Unk02027f7c *a0, s32 a1, s32 a2);
-struct Unk02027f7c *func_0202911c(struct Unk02027f7c *a0, s32 a1, s32 a2);
+void func_0202911c(struct Unk02027f7c *a0, s32 a1, s32 a2);

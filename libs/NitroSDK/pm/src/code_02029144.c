@@ -14,13 +14,13 @@ s32 func_02029874(struct Unk0200cf88 *a0, s32 a1) {
     s32 v1;
     s32 v2;
 
-    if (*(s8 *) ((u8 *) a0 + 0x8b) != 2) {
+    if (a0->mUnk_8b != 2) {
         goto done;
     }
-    v1 = *(u16 *) ((u8 *) data_02139c48 + (*(s8 *) ((u8 *) a0 + 0x8d) << 1));
-    v2 = *(s16 *) ((u8 *) *(s32 *) ((u8 *) a0 + 0x9e8) + 0x22);
+    v1 = data_02139c48[a0->mUnk_8d];
+    v2 = a0->mUnk_9e8->mUnk_18[5];
     if (v2 > v1) {
-        *(u16 *) ((u8 *) a0 + 0xea) = a1 + 0x1d5;
+        a0->mUnk_ea = a1 + 0x1d5;
         return 1;
     }
 done:
@@ -180,14 +180,12 @@ s32 func_02029278(struct Unk02029144 *a0, s32 a1, s32 a2) {
     return a0->mUnk_9e8->mUnk_2a + (data_02159e94->mUnk_50 >> 0xd) > 0x3e8;
 }
 
-// non-matching: size: 12 bytes smaller (0x24 vs 0x30); 8 words differ (first +0x0)
-struct Unk0202d3cc *func_02029248(struct Unk0202d3cc *a0) {
+void func_02029248(struct Unk0202d3cc *a0) {
     a0->mUnk_a8 = 0;
     a0->mUnk_112 = 0;
     a0->mUnk_f0 = 0x6f;
     a0->mUnk_a5 = 0;
     a0->mUnk_a3 = 0;
-    return a0;
 }
 
 void func_02029190(struct Unk02029144 *a0, s32 a1, s32 a2, s32 a3) {

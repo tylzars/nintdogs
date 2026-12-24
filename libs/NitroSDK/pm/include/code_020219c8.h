@@ -36,7 +36,7 @@ extern u16 data_02139a54[3];
 
 s32 func_020219c8(struct Unk02027f7c *a0);
 void func_02021f98(void);
-struct Unk0214da84 *func_02021fb4(void);
+void func_02021fb4(void);
 s32 func_02021fd0(s32 a0);
 s32 func_02021ff0(s32 a0);
 void func_02022020(s32 a0, s32 a1);

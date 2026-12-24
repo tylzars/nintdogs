@@ -406,14 +406,14 @@ s32 func_0202a688(struct Unk0202a688 *a0) {
 }
 
 s32 func_0202a610(struct Unk02027f7c *a0, void *a1) {
-    struct Unk02027f7c *v0;
+    struct Unk0202a610 *v0;
     s32 v1;
 
     v0 = a1;
     if (a1 == 0) {
         return 0;
     }
-    v1 = *(s16 *) ((u8 *) v0 + 0x96);
+    v1 = v0->mUnk_96;
     if (v1 == 0 && a0->mUnk_9e8->mUnk_18[3] > 0x708) {
         a0->mUnk_ea = 0x41d;
         return 1;

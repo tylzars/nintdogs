@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "code_020073e4.h"
 #include "code_02085d14.h"
 #include "screen_data_unpack.h"
 #include "code_0200347c.h"
@@ -8,7 +9,6 @@
 
 struct Unk0200cf88;
 struct Unk020145e8;
-struct Unk0201d370Y;
 struct Unk0201d580Z;
 struct Unk02025bfc;
 struct Unk02073888B;
@@ -36,15 +36,11 @@ struct Unk0210309cY;
 struct Unk0210309cZ;
 struct RectTable;
 
-struct Unk0201d370Y {
-    /* 00 */ s32 pad_00[46];
-    /* b8 */ s32 mUnk_b8;
-    /* bc */ s32 pad_bc[9];
-    /* e0 */ s32 mUnk_e0;
-};
-
 struct Unk0201d580Z {
-    /* 0 */ s32 mUnk_00[3];
+    /* 00 */ u8 pad_00[0x4];
+    /* 04 */ u16 mUnk_04;
+    /* 06 */ u8 pad_06[0x2];
+    /* 08 */ struct Unk0200db3c mUnk_08;
 };
 
 struct Unk02085ce8B {
@@ -85,7 +81,7 @@ struct Unk020f107cZ {
 
 struct Unk020f107cY {
     /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 pad_04[5];
+    /* 04 */ u8 pad_04[0x14];
     /* 18 */ s32 mUnk_18;
     /* 1c */ s32 mUnk_1c;
     /* 20 */ s32 mUnk_20;
@@ -361,7 +357,7 @@ void func_0201d128(void *a0);
 void func_0201d164(void *a0);
 void func_0201d1a0(void *a0);
 void func_0201d1dc(void);
-void func_0201d1e0(struct Unk020145e8 *a0);
+void func_0201d1e0(void *a0);
 void func_0201d370(struct Unk02025bfc *a0);
 void func_0201d3f0(struct Unk02025bfc *a0);
 void func_0201d424(struct Unk02025bfc *a0);

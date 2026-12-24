@@ -65,11 +65,11 @@ static inline void func_0202c9f0_inline3(struct Unk02027f7c *a0, s32 a1) {
 }
 
 static inline s16 func_0202c9f0_inline5(s16 a0[][15], s32 a1, s32 a2) {
-    return ((s16 *) ((u8 *) a0 + (s16) a1 * (s16) 0x1e))[a2];
+    return a0[(s16) a1][a2];
 }
 
 static inline s16 func_0202c9f0_inline6(s16 a0[][9], s32 a1, s32 a2) {
-    return ((s16 *) ((u8 *) a0 + (s16) a1 * (s16) 0x12))[a2];
+    return a0[(s16) a1][a2];
 }
 
 static inline s32 func_0202c9f0_inline4(struct Unk02027f7c *a0, s16 a1) {
