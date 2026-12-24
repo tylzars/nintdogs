@@ -40,6 +40,7 @@
 #include "ov005/code_02160ecc.h"
 #include "ov005/code_021627bc.h"
 #include "ov005/code_02163474.h"
+#include "code_020852e0.h"
 
 const u8 data_ov005_02165e48[16] = "shwater_in";
 const u8 data_ov005_02165e58[16] = "shwater_out";
@@ -239,7 +240,7 @@ void func_ov005_02164100(struct Unk021249c8 *a0) {
     s32 v34;
     s32 v35;
     s32 v36;
-    struct Unkov005_02164100E *v44;
+    struct Unk02081174 *v44;
     Vec3 b20;
     Vec3 b32;
     Vec3 b44;
@@ -326,9 +327,9 @@ void func_ov005_02164100(struct Unk021249c8 *a0) {
         func_0200b634(&b92, v29, v30, &b104, &b116);
         v1->mUnk_20->mUnk_1c &= ~2;
         v44 = v1->mUnk_20;
-        v44->mUnk_20 = b92.x + (*v44->mUnk_18)->mUnk_04;
-        v44->mUnk_24 = b92.y + (*v44->mUnk_18)->mUnk_08;
-        v44->mUnk_28 = b92.z + (*v44->mUnk_18)->mUnk_0c;
+        v44->mUnk_20.x = b92.x + v44->mUnk_18->mHeader->mPositionOffset.x;
+        v44->mUnk_20.y = b92.y + v44->mUnk_18->mHeader->mPositionOffset.y;
+        v44->mUnk_20.z = b92.z + v44->mUnk_18->mHeader->mPositionOffset.z;
         v1->mUnk_20->mUnk_54 = (s16) func_02028120(v2);
         func_0208f034(2, &b92);
     } else {

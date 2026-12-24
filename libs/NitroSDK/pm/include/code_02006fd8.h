@@ -36,7 +36,7 @@ void func_02006fd8(TPData *a0, s32 a1);
 #include "code_0207cf7c.h"
 
 struct Unk0213b3e0;
-struct Unk020138fcB;
+struct Unk02081174;
 struct Unk02008028X;
 struct Unk02008bc4Z;
 struct Unk0200cf88;
@@ -271,9 +271,7 @@ extern s32 (*data_021384f8[])();
 #include "code_0200615c.h"
 #include "code_0200658c.h"
 
-struct Unk02008d74C;
 struct Unk020b8774B;
-struct Unk02081b5cW;
 struct Unk020ce1d4;
 struct Unk020dcb40;
 struct Unk020e85f4B;
@@ -387,55 +385,6 @@ struct Unk0203b934_108 {
     /* 13a */ u8 pad_13a[0x2];
     /* 13c */ struct Unk020ea1a0 *mUnk_13c;
     /* 140 */ struct Unk020ce1d4 *mUnk_140;
-};
-
-struct Unk02008d74C {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ s32 mUnk_0c;
-};
-
-struct Unk02081b5cW {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ u16 mUnk_04;
-};
-
-struct Unk020138fcB {
-    /* 00 */ u8 pad_00[0x8];
-    /* 08 */ struct ParticleInstance *mUnk_08;
-    /* 0c */ u8 pad_0c[0x4];
-    /* 10 */ struct ParticleInstance *mUnk_10;
-    /* 14 */ u8 pad_14[0x4];
-    /* 18 */ struct Unk02008d74C **mUnk_18;
-    union {
-        /* 1c */ s32 mUnk_1c;
-        struct {
-            /* 1c */ u32 mUnk_1c_0 : 1;
-            /* 1c */ u32 mUnk_1c_1 : 31;
-        };
-    };
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ u8 pad_2c[0x10];
-    union {
-        struct {
-            /* 3c */ u16 mUnk_3c;
-            /* 3e */ u16 mUnk_3e;
-            /* 40 */ u16 mUnk_40;
-        };
-        /* 3c */ struct Unk02081b5cW mUnk_3cB;
-    };
-    /* 42 */ u8 pad_42[0x2];
-    /* 44 */ s32 mUnk_44;
-    /* 48 */ s32 mUnk_48;
-    /* 4c */ s32 mUnk_4c;
-    /* 50 */ s32 mUnk_50;
-    /* 54 */ s32 mUnk_54;
-    /* 58 */ u8 pad_58[0x4];
-    /* 5c */ u8 mUnk_5c;
 };
 
 struct Unk020c8d14 {
@@ -968,7 +917,7 @@ struct Unk0200cf88 {
     /* 846 */ s16 mUnk_846[7];
     /* 854 */ Vec3 mUnk_854[7];
     /* 8a8 */ Vec3 mUnk_8a8[7];
-    /* 8fc */ struct Unk020138fcB *mUnk_8fc[7];
+    /* 8fc */ struct Unk02081174 *mUnk_8fc[7];
     /* 918 */ s32 mUnk_918;
     /* 91c */ s32 mUnk_91c;
     /* 920 */ s32 mUnk_920;
@@ -1449,6 +1398,9 @@ struct Unk02081174 {
         struct {
             /* 1c */ u32 mUnk_1c_0 : 1;
             /* 1c */ u32 mUnk_1c_1 : 1;
+            /* 1c */ u32 mUnk_1c_2 : 1;
+            /* 1c */ u32 mUnk_1c_3 : 1;
+            /* 1c */ u32 mUnk_1c_4 : 1;
         };
     };
     /* 20 */ Vec3 mUnk_20;
@@ -1475,7 +1427,7 @@ struct Unk02081174 {
 };
 
 struct Unk021444acB {
-    /* 0 */ struct Unk0215a070 *mUnk_00;
+    /* 0 */ void *(*mUnk_00)(u32);
     /* 4 */ struct Unk02085b48Y mUnk_04;
 };
 

@@ -18,13 +18,11 @@ s32 (*data_0213ce38[2])() = {
 void (*data_0213ce40[2])(s32, s32, MtxFx43 *) = {SPLUtil_RotateY, SPLUtil_RotateXYZ};
 
 static inline void func_02082b78_inline(ParticleInstance *a0, s32 a1, s32 *a2, s32 *a3) {
-    s32 v1;
     s32 v2;
     s32 v3;
     s32 v4;
 
-    v1 = (u32) (a1 << 1) >> 0x1d;
-    switch (v1) {
+    switch (a1) {
         case 0:
             v2 = a0->mScale;
             *a3 = MUL_FIXED12_ROUNDED_S64(*a3, v2);
@@ -49,17 +47,16 @@ static inline void func_02082b78_inline2(ParticleInstance *a0, s32 a1) {
                           (v1 & 0x7c00) * (a1 & 0x7c00) >> 0x19 << 0xa);
 }
 
-s32 func_02082b78(struct Unk02082b78 *a0, ParticleInstance *a1) {
+s32 func_02082b78(struct Unk0215a070 *a0, ParticleInstance *a1) {
     s32 v2;
     s32 v3;
     const s16 *v4;
     s32 v5;
     s32 v6;
-    struct Unk02082b78E *v7;
+    ParticleResourceHeader *v7;
     s32 v8;
     s32 v9;
-    struct Unk02082b78E *v16;
-    s32 v17;
+    ParticleResourceHeader *v16;
     MtxFx43 b0;
     MtxFx43 b48;
     MtxFx43 b96;
@@ -72,12 +69,12 @@ s32 func_02082b78(struct Unk02082b78 *a0, ParticleInstance *a1) {
     }
     v4 = data_02124e64;
     v5 = a1->mAngle >> 4 << 1;
-    data_0213ce40[(u32) ((*a0->mUnk_34->mUnk_18)->mUnk_00 << 0xd) >> 0x1e](v4[v5], v4[v5 + 1], &b48);
+    data_0213ce40[a0->mUnk_34->mUnk_18->mHeader->mFlags.mRotateKind](v4[v5], v4[v5 + 1], &b48);
     v6 = a1->mSize;
-    v7 = *a0->mUnk_34->mUnk_18;
-    v8 = v7->mUnk_30;
+    v7 = a0->mUnk_34->mUnk_18->mHeader;
+    v8 = v7->mBaseScale;
     v9 = MUL_FIXED12_ROUNDED_S64(v6, v8);
-    func_02082b78_inline(a1, v7->mUnk_44, &v6, &v9);
+    func_02082b78_inline(a1, v7->mUnk_44.mScaleMode, &v6, &v9);
     MTX_Scale43_(&b96, v9, v6, v6);
     func_020670dc(&b96, &b48, &b0);
     b0.mRows[3].x = a1->mEmitterPosition.x + a1->mOffset.x;
@@ -86,23 +83,21 @@ s32 func_02082b78(struct Unk02082b78 *a0, ParticleInstance *a1) {
     G3_LoadMtx43(a0->mUnk_38);
     G3_MultMtx43(&b0);
     func_02082b78_inline2(a1, a0->mUnk_34->mUnk_5a);
-    v16 = *a0->mUnk_34->mUnk_18;
-    v17 = v16->mUnk_44;
-    return data_0213ce38[(u32) (v16->mUnk_00 << 0xc) >> 0x1f]((u32) (v17 << 6) >> 0x1e & 0xff,
-                                                              (u32) (v17 << 4) >> 0x1e & 0xff);
+    v16 = a0->mUnk_34->mUnk_18->mHeader;
+    return data_0213ce38[v16->mFlags.mPlaneKind](v16->mUnk_44.mTexCoordUShift & 0xff,
+                                                 v16->mUnk_44.mTexCoordVShift & 0xff);
 }
 
-void func_020828e8(struct Unk020828e8 *a0, ParticleInstance *a1) {
+void func_020828e8(struct Unk0215a070 *a0, ParticleInstance *a1) {
     s32 v2;
     s32 v3;
     const s16 *v4;
     s32 v5;
     s32 v6;
-    struct Unk020828e8E *v7;
+    ParticleResourceHeader *v7;
     s32 v8;
     s32 v9;
-    struct Unk020828e8F *v16;
-    s32 v17;
+    ParticleChildAnim *v16;
     MtxFx43 b0;
     MtxFx43 b48;
     MtxFx43 b96;
@@ -115,12 +110,12 @@ void func_020828e8(struct Unk020828e8 *a0, ParticleInstance *a1) {
     }
     v4 = data_02124e64;
     v5 = a1->mAngle >> 4 << 1;
-    data_0213ce40[(u32) (a0->mUnk_34->mUnk_18->mUnk_14->mUnk_00 << 0x15) >> 0x1e](v4[v5], v4[v5 + 1], &b48);
+    data_0213ce40[a0->mUnk_34->mUnk_18->mChildAnim->mRotateKind](v4[v5], v4[v5 + 1], &b48);
     v6 = a1->mSize;
-    v7 = a0->mUnk_34->mUnk_18->mUnk_00;
-    v8 = v7->mUnk_30;
+    v7 = a0->mUnk_34->mUnk_18->mHeader;
+    v8 = v7->mBaseScale;
     v9 = MUL_FIXED12_ROUNDED_S64(v6, v8);
-    func_02082b78_inline(a1, v7->mUnk_44, &v6, &v9);
+    func_02082b78_inline(a1, v7->mUnk_44.mScaleMode, &v6, &v9);
     MTX_Scale43_(&b96, v9, v6, v6);
     func_020670dc(&b48, &b96, &b0);
     b0.mRows[3].x = a1->mEmitterPosition.x + a1->mOffset.x;
@@ -129,8 +124,6 @@ void func_020828e8(struct Unk020828e8 *a0, ParticleInstance *a1) {
     G3_LoadMtx43(a0->mUnk_38);
     G3_MultMtx43(&b0);
     func_02082b78_inline2(a1, a0->mUnk_34->mUnk_5a);
-    v16 = a0->mUnk_34->mUnk_18->mUnk_14;
-    v17 = v16->mUnk_10;
-    data_0213ce38[(u32) (v16->mUnk_00 << 0x14) >> 0x1f]((u32) (v17 << 0x1e) >> 0x1e & 0xff,
-                                                        (u32) (v17 << 0x1c) >> 0x1e & 0xff);
+    v16 = a0->mUnk_34->mUnk_18->mChildAnim;
+    data_0213ce38[v16->mPlaneKind](v16->mTexParams.mTexCoordUShift & 0xff, v16->mTexParams.mTexCoordVShift & 0xff);
 }

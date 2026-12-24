@@ -5,11 +5,11 @@
 #include "fixed_vector_math_4.h"
 #include "main/code_02081e6c.h"
 
-void func_02085288(struct Unk02085288 *a0, s32 a1, s32 a2) {
+void func_02085288(ParticleInstance *a0, ParticleResource *a1, s32 a2) {
     s32 v1;
 
     v1 = (0xff - a2) * 0x1f;
-    a0->mUnk_40 = (a0->mUnk_40 & ~0x3e0) | ((u16) (v1 / 0xff) & 0x1f) << 5;
+    a0->mAnimAlpha = (u16) (v1 / 0xff);
 }
 
 static inline void func_02085000_inline(const Vec3s16 *a0, const Vec3s16 *a1, Vec3s16 *a2) {

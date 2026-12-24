@@ -108,7 +108,7 @@ void func_02081c58(struct Unk02081174 *a0, struct Unk02085b48Y *a1) {
     func_02084164(a0, a1);
 }
 
-void func_02081b5c(struct Unk020138fcB *a0, Vec3 *a1, Vec3 *a2) {
+void func_02081b5c(struct Unk02081174 *a0, Vec3 *a1, Vec3 *a2) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -116,15 +116,15 @@ void func_02081b5c(struct Unk020138fcB *a0, Vec3 *a1, Vec3 *a2) {
     Vec3 *v5;
     Vec3 b0;
 
-    if ((u32) (((u32) ((*a0->mUnk_18)->mUnk_00 << 0x1c) >> 0x1c) - 6) > 1) {
+    if ((u32) (a0->mUnk_18->mHeader->mFlags.mEmitShape - 6) > 1) {
         return;
     }
     v1 = a2->x + a1->x;
-    a0->mUnk_20 = v1 / 2;
+    a0->mUnk_20.x = v1 / 2;
     v2 = a2->y + a1->y;
-    a0->mUnk_24 = v2 / 2;
+    a0->mUnk_20.y = v2 / 2;
     v3 = a2->z + a1->z;
-    a0->mUnk_28 = v3 / 2;
+    a0->mUnk_20.z = v3 / 2;
     v4 = VEC_Distance(a1, a2);
     a0->mUnk_48 = v4 / 2;
     v5 = &b0;
@@ -132,9 +132,9 @@ void func_02081b5c(struct Unk020138fcB *a0, Vec3 *a1, Vec3 *a2) {
     b0.y = a2->y - a1->y;
     b0.z = a2->z - a1->z;
     VEC_Normalize(v5, v5);
-    a0->mUnk_3c = b0.x;
-    a0->mUnk_3e = b0.y;
-    a0->mUnk_40 = b0.z;
+    a0->mUnk_3c.x = b0.x;
+    a0->mUnk_3c.y = b0.y;
+    a0->mUnk_3c.z = b0.z;
 }
 
 s32 func_02081b24(s32 a0, s32 a1) {

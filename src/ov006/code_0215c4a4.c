@@ -31,6 +31,7 @@
 #include "code_0209b8b4.h"
 #include "main/code_020f8f04.h"
 #include "sin_cos_table.h"
+#include "code_020852e0.h"
 
 s8 data_ov006_02163e40[8] = {0, 0, 0, 1, 2, 3, 0, 0};
 Vec3 data_ov006_02163e48 = {0, 0x2000, 0};
@@ -125,30 +126,30 @@ static inline void func_ov006_0215f7d8_inline12(Vec3 *a0, s32 a1, s32 a2, s32 a3
 
 static inline void func_ov006_0215f7d8_inline13(void) {
     struct Unk0214da84 *v1 = data_0214da84;
-    struct Unk020138fcB *v2 = v1->mUnk_9c;
+    struct Unk02081174 *v2 = v1->mUnk_9c;
     Vec3 *v3;
 
     if (!v2) {
         return;
     }
     v3 = (Vec3 *) &v1->mUnk_80;
-    v2->mUnk_20 = v1->mUnk_80 + (*v2->mUnk_18)->mUnk_04;
-    v2->mUnk_24 = v3->y + (*v2->mUnk_18)->mUnk_08;
-    v2->mUnk_28 = v3->z + (*v2->mUnk_18)->mUnk_0c;
+    v2->mUnk_20.x = v1->mUnk_80 + v2->mUnk_18->mHeader->mPositionOffset.x;
+    v2->mUnk_20.y = v3->y + v2->mUnk_18->mHeader->mPositionOffset.y;
+    v2->mUnk_20.z = v3->z + v2->mUnk_18->mHeader->mPositionOffset.z;
 }
 
 static inline void func_ov006_0215f7d8_inline14(void) {
     struct Unk0214da84 *v1 = data_0214da84;
-    struct Unk020138fcB *v2 = v1->mUnk_a0;
+    struct Unk02081174 *v2 = v1->mUnk_a0;
     Vec3 *v3;
 
     if (!v2) {
         return;
     }
     v3 = &v1->mUnk_8c;
-    v2->mUnk_20 = v1->mUnk_8c.x + (*v2->mUnk_18)->mUnk_04;
-    v2->mUnk_24 = v3->y + (*v2->mUnk_18)->mUnk_08;
-    v2->mUnk_28 = v3->z + (*v2->mUnk_18)->mUnk_0c;
+    v2->mUnk_20.x = v1->mUnk_8c.x + v2->mUnk_18->mHeader->mPositionOffset.x;
+    v2->mUnk_20.y = v3->y + v2->mUnk_18->mHeader->mPositionOffset.y;
+    v2->mUnk_20.z = v3->z + v2->mUnk_18->mHeader->mPositionOffset.z;
 }
 
 void func_ov006_0215f7d8(void) {

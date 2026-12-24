@@ -22,7 +22,6 @@ void func_02081e6c(struct Unk0215a070 *a0, struct Unk02081174 *a1, s32 a2) {
     u32 v5;
     s32 v6;
     s32 v7;
-    s32 v8;
     ParticleColorAnim *v9;
     ParticleTextureAnim *v12;
     ParticleInstance *v13;
@@ -56,31 +55,30 @@ void func_02081e6c(struct Unk0215a070 *a0, struct Unk02081174 *a1, s32 a2) {
     v7 = v2->mSpeedRandom + 0x180;
     v5 = v2->mAngle;
     if ((v5 == 0 || a1->mUnk_38 < v5) && a1->mUnk_38 % a1->mUnk_5c == 0) {
-        v8 = a1->mUnk_1c;
-        if ((u32) (v8 << 0x1f) >> 0x1f == 0 && (u32) (v8 << 0x1e) >> 0x1f == 0 && (u32) (v8 << 0x1b) >> 0x1f != 0) {
+        if (a1->mUnk_1c_0 == 0 && a1->mUnk_1c_1 == 0 && a1->mUnk_1c_4 != 0) {
             func_02084164(a1, &a0->mUnk_14);
         }
     }
     if (b36.mHasScaleAnim != 0) {
         v4++;
-        b40[0].mUnk_00 = (s32(*)()) SPLAnim_Scale;
+        b40[0].mUnk_00 = SPLAnim_Scale;
         b40[0].mUnk_04 = v1->mScaleAnim->mTimeIndex;
     }
     if (b36.mHasColorAnim != 0) {
         v9 = v1->mColorAnim;
         if (v9->mRandomColor == 0) {
-            b40[v4].mUnk_00 = (s32(*)()) func_0208546c;
+            b40[v4].mUnk_00 = func_0208546c;
             b40[v4++].mUnk_04 = v9->mTimeIndex;
         }
     }
     if (b36.mHasAlphaAnim != 0) {
-        b40[v4].mUnk_00 = (s32(*)()) func_02085390;
+        b40[v4].mUnk_00 = func_02085390;
         b40[v4++].mUnk_04 = v1->mAlphaAnim->mTimeIndex;
     }
     if (b36.mHasTextureAnim != 0) {
         v12 = v1->mTextureAnim;
         if (v12->mRandomTexture == 0) {
-            b40[v4].mUnk_00 = (s32(*)()) func_0208532c;
+            b40[v4].mUnk_00 = func_0208532c;
             b40[v4].mUnk_04 = v12->mTimeIndex;
             v4++;
         }
@@ -143,12 +141,12 @@ void func_02081e6c(struct Unk0215a070 *a0, struct Unk02081174 *a1, s32 a2) {
     if (b36.mHasChildAnim != 0) {
         v34 = 0;
         if (v3->mHasScaleAnim != 0) {
-            b72[v34].mUnk_00 = (s32(*)()) SPLAnim_ChildScale;
+            b72[v34].mUnk_00 = SPLAnim_ChildScale;
             b72[v34].mUnk_04 = 0;
             v34++;
         }
         if (v3->mHasAlphaAnim != 0) {
-            b72[v34].mUnk_00 = (s32(*)()) func_02085288;
+            b72[v34].mUnk_00 = func_02085288;
             b72[v34].mUnk_04 = 0;
             v34++;
         }

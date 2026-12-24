@@ -1,148 +1,14 @@
 #pragma once
 
 #include "types.h"
-#include "code_020852e0.h"
 
-struct Unk02067028B;
-struct Unk020138fcB;
 struct Unk0215a070;
 struct Unk02081174;
 struct Unk02085b48Y;
-struct Unk020828e8;
-struct Unk020828e8C;
-struct Unk020828e8D;
-struct Unk020828e8E;
-struct Unk020828e8F;
-struct Unk02082b78;
-struct Unk02082b78C;
-struct Unk02082b78E;
-struct Unk02083668;
-struct Unk02083668C;
-struct Unk02083668D;
-struct Unk02083668E;
-struct Unk02083668F;
-struct Unk02083954;
-struct Unk02083954C;
-struct Unk02083954E;
-
-struct Unk020828e8 {
-    /* 00 */ u8 pad_00[0x30];
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ struct Unk020828e8C *mUnk_34;
-    /* 38 */ void *mUnk_38;
-};
-
-struct Unk020828e8C {
-    /* 00 */ u8 pad_00[0x18];
-    /* 18 */ struct Unk020828e8D *mUnk_18;
-    /* 1c */ u8 pad_1c[0x3e];
-    /* 5a */ u16 mUnk_5a;
-};
-
-struct Unk020828e8D {
-    /* 00 */ struct Unk020828e8E *mUnk_00;
-    /* 04 */ u8 pad_04[0x10];
-    /* 14 */ struct Unk020828e8F *mUnk_14;
-};
-
-struct Unk020828e8E {
-    /* 00 */ u8 pad_00[0x30];
-    /* 30 */ s16 mUnk_30;
-    /* 32 */ u8 pad_32[0x12];
-    /* 44 */ s32 mUnk_44;
-};
-
-struct Unk020828e8F {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u8 pad_02[0xe];
-    /* 10 */ s32 mUnk_10;
-};
-
-struct Unk02082b78 {
-    /* 00 */ u8 pad_00[0x30];
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ struct Unk02082b78C *mUnk_34;
-    /* 38 */ void *mUnk_38;
-};
-
-struct Unk02082b78C {
-    /* 00 */ u8 pad_00[0x18];
-    /* 18 */ struct Unk02082b78E **mUnk_18;
-    /* 1c */ u8 pad_1c[0x3e];
-    /* 5a */ u16 mUnk_5a;
-};
-
-struct Unk02082b78E {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 pad_04[0x2c];
-    /* 30 */ s16 mUnk_30;
-    /* 32 */ u8 pad_32[0x12];
-    /* 44 */ s32 mUnk_44;
-};
-
-struct Unk02083668 {
-    /* 00 */ u8 pad_00[0x30];
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ struct Unk02083668C *mUnk_34;
-    /* 38 */ struct Unk02067028B *mUnk_38;
-};
-
-struct Unk02083668C {
-    /* 00 */ u8 pad_00[0x18];
-    /* 18 */ struct Unk02083668D *mUnk_18;
-    /* 1c */ u8 pad_1c[0x3e];
-    /* 5a */ u16 mUnk_5a;
-};
-
-struct Unk02083668D {
-    /* 00 */ struct Unk02083668E *mUnk_00;
-    /* 04 */ u8 pad_04[0x10];
-    /* 14 */ struct Unk02083668F *mUnk_14;
-};
-
-struct Unk02083668E {
-    /* 00 */ u8 pad_00[0x30];
-    /* 30 */ s16 mUnk_30;
-    /* 32 */ u8 pad_32[0x12];
-    /* 44 */ u32 mUnk_44_0 : 8;
-    /* 44 */ u32 mUnk_44_8 : 16;
-    /* 44 */ u32 mUnk_44_24 : 2;
-    /* 44 */ u32 mUnk_44_26 : 2;
-    /* 44 */ u32 mUnk_44_28 : 3;
-    /* 44 */ u32 mUnk_44_31 : 1;
-};
-
-struct Unk02083668F {
-    /* 00 */ u8 pad_00[0x10];
-    /* 10 */ u32 mUnk_10_0 : 2;
-    /* 10 */ u32 mUnk_10_2 : 2;
-    /* 10 */ u32 mUnk_10_4 : 28;
-};
-
-struct Unk02083954 {
-    /* 00 */ u8 pad_00[0x30];
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ struct Unk02083954C *mUnk_34;
-    /* 38 */ struct Unk02067028B *mUnk_38;
-};
-
-struct Unk02083954C {
-    /* 00 */ u8 pad_00[0x18];
-    /* 18 */ struct Unk02083954E **mUnk_18;
-    /* 1c */ u8 pad_1c[0x3e];
-    /* 5a */ u16 mUnk_5a;
-};
-
-struct Unk02083954E {
-    /* 00 */ u8 pad_00[0x30];
-    /* 30 */ s16 mUnk_30;
-    /* 32 */ u8 pad_32[0x12];
-    /* 44 */ ParticleResourceDrawParams mUnk_44;
-};
 
 s32 func_02081aec(s32 a0, s32 a1);
 s32 func_02081b24(s32 a0, s32 a1);
-void func_02081b5c(struct Unk020138fcB *a0, Vec3 *a1, Vec3 *a2);
+void func_02081b5c(struct Unk02081174 *a0, Vec3 *a1, Vec3 *a2);
 void func_02081c58(struct Unk02081174 *a0, struct Unk02085b48Y *a1);
 void func_02081c64(struct Unk0215a070 *a0);
 void func_02081ce0(struct Unk0215a070 *a0);

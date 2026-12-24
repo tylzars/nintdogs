@@ -3,6 +3,6 @@
 #include "types.h"
 #include "code_020852e0.h"
 
-struct Unk02083954;
+struct Unk0215a070;
 
-void func_02083954(struct Unk02083954 *a0, ParticleInstance *a1);
+void func_02083954(struct Unk0215a070 *a0, ParticleInstance *a1);

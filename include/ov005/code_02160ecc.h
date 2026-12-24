@@ -2,8 +2,6 @@
 
 #include "types.h"
 
-struct Unk02008d74C;
-struct Unk020138fcB;
 struct Unkov005_02160eccW;
 struct Unk02081174;
 
@@ -20,9 +18,9 @@ extern s32 data_ov005_02165e94;
 extern s32 data_ov005_02165e98;
 extern s32 data_ov005_02165e9c;
 
-void func_ov005_02160ecc(struct Unk020138fcB *a0);
-void func_ov005_0216107c(struct Unk020138fcB *a0);
-void func_ov005_02161220(struct Unk020138fcB *a0);
+void func_ov005_02160ecc(struct Unk02081174 *a0);
+void func_ov005_0216107c(struct Unk02081174 *a0);
+void func_ov005_02161220(struct Unk02081174 *a0);
 void func_ov005_02161394(void);
 void func_ov005_02161530(struct Unk02081174 *a0, s32 a1);
 void func_ov005_0216165c(struct Unk02081174 *a0);

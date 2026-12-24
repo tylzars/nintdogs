@@ -14,7 +14,7 @@ void func_02112290(struct Unk020c9f94 *a0);
 struct Unk020c9f94 *func_02112180(struct Unk0207d42cB **a0, s32 a1);
 void func_02112170(s32 a0);
 s32 func_02112160(void);
-void func_02112140(u32 a0);
+void *func_02112140(u32 a0);
 s32 func_02112108(s32 a0, s32 a1);
 s32 func_021120d0(s32 a0, s32 a1);
 void func_02111fc4(void *a0);

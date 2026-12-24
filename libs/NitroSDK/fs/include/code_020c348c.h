@@ -6,7 +6,7 @@
 #include "code_020a6d78.h"
 #include "code_020a6ff8.h"
 
-struct Unk020138fcB;
+struct Unk02081174;
 struct Unk021249c8;
 struct Unk020ab798;
 struct Unk020b114c;
@@ -25,7 +25,7 @@ struct Unk020c4038 {
 
 struct Unk0210c990 {
     /* 00 */ struct Unk020c38e4 *mUnk_00;
-    /* 04 */ struct Unk020138fcB *mUnk_04;
+    /* 04 */ struct Unk02081174 *mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ u8 pad_0c[0x4];
     /* 10 */ u16 mUnk_10;

@@ -14,10 +14,11 @@
 #include "ov005/code_0215ee78.h"
 #include "ov005/code_02160250.h"
 #include "ov005/code_02160ecc.h"
+#include "code_020852e0.h"
 
 s32 data_ov005_02165e80 = 0x1800;
 
-void func_ov005_02160104(struct Unk020138fcB *a0) {
+void func_ov005_02160104(struct Unk02081174 *a0) {
     void *v1;
     struct Unkov005_02165fa0B *v2;
     s32 v3;
@@ -28,9 +29,9 @@ void func_ov005_02160104(struct Unk020138fcB *a0) {
     v1 = func_01ffdb08(data_ov005_02165fa0->mUnk_00);
     v2 = data_ov005_02165fa0;
     func_ov005_02161768(v1, 7, &b4, &b0);
-    a0->mUnk_20 = b4.x + (*a0->mUnk_18)->mUnk_04;
-    a0->mUnk_24 = b4.y + (*a0->mUnk_18)->mUnk_08;
-    a0->mUnk_28 = b4.z + (*a0->mUnk_18)->mUnk_0c;
+    a0->mUnk_20.x = b4.x + a0->mUnk_18->mHeader->mPositionOffset.x;
+    a0->mUnk_20.y = b4.y + a0->mUnk_18->mHeader->mPositionOffset.y;
+    a0->mUnk_20.z = b4.z + a0->mUnk_18->mHeader->mPositionOffset.z;
     v3 = v2->mUnk_60;
     if (v3 == 0) {
         a0->mUnk_1c = a0->mUnk_1c | 2;
@@ -43,7 +44,7 @@ void func_ov005_02160104(struct Unk020138fcB *a0) {
     a0->mUnk_44 = (s16) (s32) (((s64) v4 * 0x30a + 0x800) >> 12);
 }
 
-void func_ov005_0215ffbc(struct Unk020138fcB *a0) {
+void func_ov005_0215ffbc(struct Unk02081174 *a0) {
     void *v1;
     s32 v2;
     s32 v3;
@@ -74,7 +75,7 @@ void func_ov005_0215ffbc(struct Unk020138fcB *a0) {
     a0->mUnk_54 = (s16) func_02028120(v1);
 }
 
-void func_ov005_0215fe98(struct Unk020138fcB *a0) {
+void func_ov005_0215fe98(struct Unk02081174 *a0) {
     void *v1;
     s32 v2;
     s32 v3;

@@ -2381,7 +2381,6 @@ s32 func_02041be4(struct Unk0200cf88 *a0);
 #include "code_02059184.h"
 #include "code_020584d0.h"
 #include "code_02058408.h"
-struct Unk02008d74C;
 
 struct Unk02041bfcB;
 struct Unk02072054;

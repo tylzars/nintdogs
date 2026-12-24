@@ -34,6 +34,7 @@
 #include "main/code_020a8df4.h"
 #include "main/code_021143e8.h"
 #include "main/code_02114674.h"
+#include "code_020852e0.h"
 
 struct Unk0214a098 data_0214a098 = {{-1, 0, 0x19a, 0, 0, 0x334}};
 
@@ -408,7 +409,7 @@ void func_02112cac(struct Unk021249c8 *a0) {
     s32 v4;
     s32 v5;
     s32 v6;
-    struct Unk020138fcB *v7;
+    struct Unk02081174 *v7;
     Vec3 b0;
     Vec3 b12;
     struct Unk0213eaa8B b24;
@@ -444,9 +445,9 @@ void func_02112cac(struct Unk021249c8 *a0) {
     b12.z = v5;
     func_01ff832c(0xc03, &b12, &a0->mUnk_b0.mUnk_0c, &b0);
     v7 = v2->mUnk_04;
-    v7->mUnk_20 = b0.x + (*v7->mUnk_18)->mUnk_04;
-    v7->mUnk_24 = b0.y + (*v7->mUnk_18)->mUnk_08;
-    v7->mUnk_28 = b0.z + (*v7->mUnk_18)->mUnk_0c;
+    v7->mUnk_20.x = b0.x + v7->mUnk_18->mHeader->mPositionOffset.x;
+    v7->mUnk_20.y = b0.y + v7->mUnk_18->mHeader->mPositionOffset.y;
+    v7->mUnk_20.z = b0.z + v7->mUnk_18->mHeader->mPositionOffset.z;
 }
 
 static inline s32 func_02112bb8_inline(struct Unk0206ab00 *a1) {

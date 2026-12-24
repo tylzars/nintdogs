@@ -37,6 +37,7 @@
 #include "fixed_divide_and_square_root.h"
 #include "code_020b2a54.h"
 #include "sin_cos_table.h"
+#include "code_020852e0.h"
 
 static inline s32 func_ov006_02161f1c_inline(s64 a0, s64 a1) {
     return (s32) ((a0 * a1 + 0x800) >> 12);
@@ -322,7 +323,7 @@ s32 func_ov006_021600ec(void) {
     return 0;
 }
 
-void func_ov006_02160088(struct Unk020138fcB *a0) {
+void func_ov006_02160088(struct Unk02081174 *a0) {
     struct Unk0214da84 *v1;
     Vec3 *v2;
 
@@ -331,7 +332,7 @@ void func_ov006_02160088(struct Unk020138fcB *a0) {
     }
     v1 = data_0214da84;
     v2 = &v1->mUnk_8c;
-    a0->mUnk_20 = v1->mUnk_8c.x + (*a0->mUnk_18)->mUnk_04;
-    a0->mUnk_24 = v2->y + (*a0->mUnk_18)->mUnk_08;
-    a0->mUnk_28 = v2->z + (*a0->mUnk_18)->mUnk_0c;
+    a0->mUnk_20.x = v1->mUnk_8c.x + a0->mUnk_18->mHeader->mPositionOffset.x;
+    a0->mUnk_20.y = v2->y + a0->mUnk_18->mHeader->mPositionOffset.y;
+    a0->mUnk_20.z = v2->z + a0->mUnk_18->mHeader->mPositionOffset.z;
 }

@@ -2,7 +2,6 @@
 
 #include "types.h"
 
-struct Unk0208546c;
-struct Unk0208546cB;
+#include "code_020852e0.h"
 
-void func_0208546c(struct Unk0208546c *a0, struct Unk0208546cB *a1, s32 a2);
+void func_0208546c(ParticleInstance *a0, ParticleResource *a1, s32 a2);

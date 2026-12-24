@@ -6,7 +6,7 @@
 #include "main/code_020208f4.h"
 #include "main/code_020c9720.h"
 
-struct Unk020138fcB;
+struct Unk02081174;
 struct Unk021249c8;
 struct Unkov006_021600ecZ;
 struct Unkov006_0216018c;
@@ -105,7 +105,7 @@ struct Unkov006_02164260 {
 extern char *data_ov006_02163eb8;
 extern struct Unkov006_02164260 *data_ov006_02164260;
 
-void func_ov006_02160088(struct Unk020138fcB *a0);
+void func_ov006_02160088(struct Unk02081174 *a0);
 s32 func_ov006_021600ec(void);
 void func_ov006_0216018c(struct Unkov006_0216018c *a0);
 s32 func_ov006_021601ac(void);

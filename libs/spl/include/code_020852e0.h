@@ -102,10 +102,15 @@ typedef struct ParticleResourceHeader {
     /* 41 */ u8 mLifeRandom;
     /* 42 */ u8 mSpeedRandom;
     /* 43 */ u8 mUnk_43;
-    /* 44 */ u8 mEmitInterval;
-    /* 45 */ u8 mAlpha;
-    /* 46 */ u8 mDragFactor;
-    /* 47 */ u8 mTextureIndex;
+    union {
+        struct {
+            /* 44 */ u8 mEmitInterval;
+            /* 45 */ u8 mAlpha;
+            /* 46 */ u8 mDragFactor;
+            /* 47 */ u8 mTextureIndex;
+        };
+        /* 44 */ ParticleResourceDrawParams mUnk_44;
+    };
     /* 48 */ ParticleResourceDrawParams mDrawParams;
     /* 4c */ u32 mFlipU : 1;
     /* 4c */ u32 mFlipV : 1;

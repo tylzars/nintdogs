@@ -21,7 +21,7 @@
 
 const u8 data_0212930c[4] = {0xf, 0, 0, 0};
 
-s32 func_02081974(s32 a0, s32 a1, s32 a2, s32 a3, u16 a4, u16 a5) {
+struct Unk0215a070 *func_02081974(void *(*a0)(u32), s32 a1, s32 a2, s32 a3, u16 a4, u16 a5) {
     struct Unk0215a070 *v1;
     s32 v3;
     void *v4;
@@ -34,7 +34,7 @@ s32 func_02081974(s32 a0, s32 a1, s32 a2, s32 a3, u16 a4, u16 a5) {
     s32 v11;
     struct Unk02085b48Y *v12;
 
-    v1 = (struct Unk0215a070 *) ((s32(*)()) a0)(0x3c);
+    v1 = a0(0x3c);
     MI_CpuFill8(v1, 0, 0x3c);
     v1->mUnk_28 = a1;
     v1->mUnk_2a = a2;
@@ -44,7 +44,7 @@ s32 func_02081974(s32 a0, s32 a1, s32 a2, s32 a3, u16 a4, u16 a5) {
     v1->mUnk_2e_2 = a3;
     v1->mUnk_2f_0 = 0;
     v3 = a1 * 0x78;
-    *(s32 *) &v1->mUnk_00 = a0;
+    v1->mUnk_00.mUnk_00 = a0;
     v1->mUnk_00.mUnk_04.mUnk_04 = 0;
     v1->mUnk_0c.mUnk_04 = 0;
     v1->mUnk_14.mUnk_04 = 0;
@@ -52,7 +52,7 @@ s32 func_02081974(s32 a0, s32 a1, s32 a2, s32 a3, u16 a4, u16 a5) {
     v1->mUnk_0c.mUnk_00 = 0;
     v1->mUnk_14.mUnk_00 = 0;
     v1->mUnk_30 = 0;
-    v4 = (void *) ((s32(*)()) a0)(v3);
+    v4 = a0(v3);
     v5 = v4;
     MI_CpuFill8(v4, 0, v3);
     v6 = 0;
@@ -65,7 +65,7 @@ s32 func_02081974(s32 a0, s32 a1, s32 a2, s32 a3, u16 a4, u16 a5) {
         } while (v6 < a1);
     }
     v8 = a2 * 0x44;
-    v9 = (void *) ((s32(*)()) a0)(v8);
+    v9 = a0(v8);
     v10 = v9;
     MI_CpuFill8(v9, 0, v8);
     v11 = 0;
@@ -81,7 +81,7 @@ s32 func_02081974(s32 a0, s32 a1, s32 a2, s32 a3, u16 a4, u16 a5) {
     v1->mUnk_20 = 0;
     v1->mUnk_26 = 0;
     v1->mUnk_24 = v1->mUnk_26;
-    return (s32) v1;
+    return v1;
 }
 
 void func_020815fc(struct Unk0215a070 *a0, void *a1) {
@@ -100,7 +100,7 @@ void func_020815fc(struct Unk0215a070 *a0, void *a1) {
     v3 = 0x20;
     a0->mUnk_24 = v1->mUnk_08;
     a0->mUnk_26 = v1->mUnk_0a;
-    a0->mUnk_1c = (struct ParticleResource *) ((s32(*)()) a0->mUnk_00.mUnk_00)(a0->mUnk_24 << 5);
+    a0->mUnk_1c = a0->mUnk_00.mUnk_00(a0->mUnk_24 << 5);
     MI_CpuFill8(a0->mUnk_1c, 0, a0->mUnk_24 << 5);
     for (v4 = 0; v4 < a0->mUnk_24; v4++) {
         v5 = &a0->mUnk_1c[v4];
@@ -140,7 +140,7 @@ void func_020815fc(struct Unk0215a070 *a0, void *a1) {
         v5->mBehaviorCount =
             b0.mHasGravity + b0.mHasRandom + b0.mHasMagnet + b0.mHasSpin + b0.mHasCollisionPlane + b0.mHasConvergence;
         if (v5->mBehaviorCount != 0) {
-            v5->mBehaviors = (ParticleBehaviorEntry *) ((s32(*)()) a0->mUnk_00.mUnk_00)(v5->mBehaviorCount << 3);
+            v5->mBehaviors = a0->mUnk_00.mUnk_00(v5->mBehaviorCount << 3);
             v6 = v5->mBehaviors;
             if (b0.mHasGravity) {
                 v6->mData = v2 + v3;
@@ -181,7 +181,7 @@ void func_020815fc(struct Unk0215a070 *a0, void *a1) {
             v5->mBehaviors = 0;
         }
     }
-    a0->mUnk_20 = (struct ParticleTexture *) ((s32(*)()) a0->mUnk_00.mUnk_00)(a0->mUnk_26 * 0x14);
+    a0->mUnk_20 = a0->mUnk_00.mUnk_00(a0->mUnk_26 * 0x14);
     MI_CpuFill8(a0->mUnk_20, 0, a0->mUnk_26 * 0x14);
     for (v4 = 0; v4 < a0->mUnk_26; v4++) {
         v13 = &a0->mUnk_20[v4];
@@ -290,12 +290,11 @@ void func_02081380(struct Unk0215a070 *a0) {
             v1->mUnk_1c = v4 | 0x10;
             v1->mUnk_38 = 0;
         }
-        if ((u32) (v1->mUnk_1c << 0x1d) >> 0x1f == 0) {
+        if (v1->mUnk_1c_2 == 0) {
             func_02081e6c(a0, v1, v4);
         }
-        if (((v5->mFlags.mEndAfterEmit && (v7 = v5->mAngle) != 0 && (u32) (v1->mUnk_1c << 0x1b) >> 0x1f != 0 &&
-              v1->mUnk_38 > v7) ||
-             (u32) (v1->mUnk_1c << 0x1f) >> 0x1f != 0) &&
+        if (((v5->mFlags.mEndAfterEmit && (v7 = v5->mAngle) != 0 && v1->mUnk_1c_4 != 0 && v1->mUnk_38 > v7) ||
+             v1->mUnk_1c_0 != 0) &&
             v1->mUnk_08.mUnk_04 == 0 && v1->mUnk_10.mUnk_04 == 0) {
             func_02085b48(&a0->mUnk_0c, func_02085a98(&a0->mUnk_00.mUnk_04, v1));
         }
@@ -314,7 +313,7 @@ void func_02081310(struct Unk0215a070 *a0, MtxFx43 *a1) {
     }
     do {
         a0->mUnk_34 = v1;
-        if ((u32) (v1->mUnk_1c << 0x1c) >> 0x1f == 0) {
+        if (v1->mUnk_1c_3 == 0) {
             func_02081c64(a0);
         }
         v1 = v1->mUnk_00;

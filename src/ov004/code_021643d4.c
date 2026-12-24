@@ -2808,7 +2808,7 @@ void func_ov004_02164850(struct Unk0200cf88 *a0, s32 a1) {
     s32 v2;
     s16 v6;
     s16 v7;
-    struct Unk020138fcB *v8;
+    struct Unk02081174 *v8;
     s32 v9;
 
     a0->mUnk_484 = 0;

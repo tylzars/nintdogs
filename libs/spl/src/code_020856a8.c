@@ -7,7 +7,7 @@
 #include "vector_by_matrix_multiply.h"
 #include "sin_cos_table.h"
 
-void func_0208599c(struct Unk0208599c *a0, struct Unk0208599cB *a1, Vec3 *a2) {
+void func_0208599c(struct Unk0208599c *a0, ParticleInstance *a1, Vec3 *a2) {
     u32 v1;
     s32 v2;
     u32 v3;
@@ -15,7 +15,7 @@ void func_0208599c(struct Unk0208599c *a0, struct Unk0208599cB *a1, Vec3 *a2) {
     u32 v5;
     s32 v6;
 
-    if (a1->mUnk_2e % a0->mUnk_06 != 0) {
+    if (a1->mAge % a0->mUnk_06 != 0) {
         return;
     }
     v1 = gSplRandomState * 0x5eedf715 + 0x1b0cb173;
@@ -32,10 +32,10 @@ void func_0208599c(struct Unk0208599c *a0, struct Unk0208599cB *a1, Vec3 *a2) {
     a2->z = a2->z + ((s32) (v6 * (v5 >> 0x17) - (v6 << 8)) >> 8);
 }
 
-void func_02085918(struct Unk02085918 *a0, struct Unk02085918B *a1, Vec3 *a2) {
-    a2->x = a2->x + (a0->mUnk_0c * (a0->mUnk_00 - a1->mUnk_14 - a1->mUnk_20) >> 0xc);
-    a2->y = a2->y + (a0->mUnk_0c * (a0->mUnk_04 - a1->mUnk_18 - a1->mUnk_24) >> 0xc);
-    a2->z = a2->z + (a0->mUnk_0c * (a0->mUnk_08 - a1->mUnk_1c - a1->mUnk_28) >> 0xc);
+void func_02085918(struct Unk02085918 *a0, ParticleInstance *a1, Vec3 *a2) {
+    a2->x = a2->x + (a0->mUnk_0c * (a0->mUnk_00 - a1->mEmitterPosition.x - a1->mVelocity.x) >> 0xc);
+    a2->y = a2->y + (a0->mUnk_0c * (a0->mUnk_04 - a1->mEmitterPosition.y - a1->mVelocity.y) >> 0xc);
+    a2->z = a2->z + (a0->mUnk_0c * (a0->mUnk_08 - a1->mEmitterPosition.z - a1->mVelocity.z) >> 0xc);
 }
 
 void func_02085840(struct Unk02085840 *a0, ParticleInstance *a1) {
@@ -71,7 +71,7 @@ void func_02085840(struct Unk02085840 *a0, ParticleInstance *a1) {
     MTX_MultVec33(v8, &b0, v8);
 }
 
-void func_0208573c(struct Unk0208573c *a0, struct Unk0208573cB *a1) {
+void func_0208573c(struct Unk0208573c *a0, ParticleInstance *a1) {
     s32 v9;
     s32 v8;
     s32 v7;
@@ -88,36 +88,36 @@ void func_0208573c(struct Unk0208573c *a0, struct Unk0208573cB *a1) {
             return;
         case 0:
             v2 = a0->mUnk_00;
-            v3 = a1->mUnk_0c;
-            if (v3 < v2 && v3 + a1->mUnk_18 > v2) {
-                a1->mUnk_2e = a1->mUnk_2c;
+            v3 = a1->mOffset.y;
+            if (v3 < v2 && v3 + a1->mEmitterPosition.y > v2) {
+                a1->mAge = a1->mLife;
                 return;
             }
-            if (v3 >= v2 && v3 + a1->mUnk_18 < v2) {
-                a1->mUnk_2e = a1->mUnk_2c;
+            if (v3 >= v2 && v3 + a1->mEmitterPosition.y < v2) {
+                a1->mAge = a1->mLife;
             }
             return;
         case 1:
             v4 = a0->mUnk_00;
-            v5 = a1->mUnk_0c;
-            if (v5 < v4 && v5 + a1->mUnk_18 > v4) {
-                a1->mUnk_18 = v4 - v5;
-                v6 = a1->mUnk_24;
+            v5 = a1->mOffset.y;
+            if (v5 < v4 && v5 + a1->mEmitterPosition.y > v4) {
+                a1->mEmitterPosition.y = v4 - v5;
+                v6 = a1->mVelocity.y;
                 v7 = a0->mUnk_04;
-                a1->mUnk_24 = -(s32) (((s64) v6 * v7 + 0x800) >> 12);
+                a1->mVelocity.y = -(s32) (((s64) v6 * v7 + 0x800) >> 12);
                 return;
             }
-            if (v5 >= v4 && v5 + a1->mUnk_18 < v4) {
-                a1->mUnk_18 = v4 - v5;
-                v8 = a1->mUnk_24;
+            if (v5 >= v4 && v5 + a1->mEmitterPosition.y < v4) {
+                a1->mEmitterPosition.y = v4 - v5;
+                v8 = a1->mVelocity.y;
                 v9 = a0->mUnk_04;
-                a1->mUnk_24 = -(s32) (((s64) v8 * v9 + 0x800) >> 12);
+                a1->mVelocity.y = -(s32) (((s64) v8 * v9 + 0x800) >> 12);
             }
             return;
     }
 }
 
-void func_020856a8(struct Unk020856a8 *a0, struct Unk020856a8B *a1) {
+void func_020856a8(struct Unk020856a8 *a0, ParticleInstance *a1) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -128,16 +128,16 @@ void func_020856a8(struct Unk020856a8 *a0, struct Unk020856a8B *a1) {
     s32 v8;
     s32 v9;
 
-    v1 = a1->mUnk_14;
+    v1 = a1->mEmitterPosition.x;
     v2 = a0->mUnk_0c;
     v3 = a0->mUnk_00 - v1;
-    a1->mUnk_14 = v1 + (s32) (((s64) v2 * v3 + 0x800) >> 12);
-    v4 = a1->mUnk_18;
+    a1->mEmitterPosition.x = v1 + (s32) (((s64) v2 * v3 + 0x800) >> 12);
+    v4 = a1->mEmitterPosition.y;
     v5 = a0->mUnk_0c;
     v6 = a0->mUnk_04 - v4;
-    a1->mUnk_18 = v4 + (s32) (((s64) v5 * v6 + 0x800) >> 12);
-    v7 = a1->mUnk_1c;
+    a1->mEmitterPosition.y = v4 + (s32) (((s64) v5 * v6 + 0x800) >> 12);
+    v7 = a1->mEmitterPosition.z;
     v8 = a0->mUnk_0c;
     v9 = a0->mUnk_08 - v7;
-    a1->mUnk_1c = v7 + (s32) (((s64) v8 * v9 + 0x800) >> 12);
+    a1->mEmitterPosition.z = v7 + (s32) (((s64) v8 * v9 + 0x800) >> 12);
 }

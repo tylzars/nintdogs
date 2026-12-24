@@ -7,8 +7,9 @@
 #include "ov005/code_0215ee78.h"
 #include "ov005/code_0215f638.h"
 #include "ov005/code_02160ecc.h"
+#include "code_020852e0.h"
 
-void func_ov005_02160e24(struct Unk020138fcB *a0) {
+void func_ov005_02160e24(struct Unk02081174 *a0) {
     void *v1;
     s32 v2;
     Vec3 b0;
@@ -23,12 +24,12 @@ void func_ov005_02160e24(struct Unk020138fcB *a0) {
     a0->mUnk_54 = data_ov005_02165fa0->mUnk_08;
 }
 
-static inline void func_ov005_02160be8_inline(struct Unk020138fcB *a0, s32 a1, s32 a2, s32 a3) {
-    a0->mUnk_20 = a1 + (*a0->mUnk_18)->mUnk_04;
-    a0->mUnk_24 = a2 + (*a0->mUnk_18)->mUnk_08;
-    a0->mUnk_28 = a3 + (*a0->mUnk_18)->mUnk_0c;
+static inline void func_ov005_02160be8_inline(struct Unk02081174 *a0, s32 a1, s32 a2, s32 a3) {
+    a0->mUnk_20.x = a1 + a0->mUnk_18->mHeader->mPositionOffset.x;
+    a0->mUnk_20.y = a2 + a0->mUnk_18->mHeader->mPositionOffset.y;
+    a0->mUnk_20.z = a3 + a0->mUnk_18->mHeader->mPositionOffset.z;
 }
-void func_ov005_02160d18(struct Unk020138fcB *a0) {
+void func_ov005_02160d18(struct Unk02081174 *a0) {
     void *v1;
     s32 v3;
     s32 v2;
@@ -47,7 +48,7 @@ void func_ov005_02160d18(struct Unk020138fcB *a0) {
     a0->mUnk_54 = data_ov005_02165fa0->mUnk_08;
 }
 
-void func_ov005_02160be8(struct Unk020138fcB *a0) {
+void func_ov005_02160be8(struct Unk02081174 *a0) {
     void *v1;
     s32 v3;
     s32 v2;
@@ -70,7 +71,7 @@ void func_ov005_02160be8(struct Unk020138fcB *a0) {
     a0->mUnk_54 = data_ov005_02165fa0->mUnk_08;
 }
 
-void func_ov005_02160b00(struct Unk020138fcB *a0) {
+void func_ov005_02160b00(struct Unk02081174 *a0) {
     void *v1;
     s32 v2;
     s32 v3;
@@ -85,15 +86,15 @@ void func_ov005_02160b00(struct Unk020138fcB *a0) {
     }
     v2 = b0.mRows[3].z;
     v3 = b0.mRows[3].y;
-    a0->mUnk_20 = b0.mRows[3].x + (*a0->mUnk_18)->mUnk_04;
-    a0->mUnk_24 = v3 + (*a0->mUnk_18)->mUnk_08;
-    a0->mUnk_28 = v2 + (*a0->mUnk_18)->mUnk_0c;
+    a0->mUnk_20.x = b0.mRows[3].x + a0->mUnk_18->mHeader->mPositionOffset.x;
+    a0->mUnk_20.y = v3 + a0->mUnk_18->mHeader->mPositionOffset.y;
+    a0->mUnk_20.z = v2 + a0->mUnk_18->mHeader->mPositionOffset.z;
     v4 = func_02028120(v1);
     a0->mUnk_44 = (((s64) v4 << 0xb) + 0x800) >> 12;
     a0->mUnk_54 = data_ov005_02165fa0->mUnk_08;
 }
 
-void func_ov005_021609d0(struct Unk020138fcB *a0) {
+void func_ov005_021609d0(struct Unk02081174 *a0) {
     void *v1;
     s32 v3;
     s32 v2;
@@ -116,7 +117,7 @@ void func_ov005_021609d0(struct Unk020138fcB *a0) {
     a0->mUnk_54 = data_ov005_02165fa0->mUnk_08;
 }
 
-void func_ov005_021608a4(struct Unk020138fcB *a0) {
+void func_ov005_021608a4(struct Unk02081174 *a0) {
     void *v1;
     s32 v3;
     s32 v2;
@@ -139,7 +140,7 @@ void func_ov005_021608a4(struct Unk020138fcB *a0) {
     a0->mUnk_54 = data_ov005_02165fa0->mUnk_08;
 }
 
-void func_ov005_0216076c(struct Unk020138fcB *a0) {
+void func_ov005_0216076c(struct Unk02081174 *a0) {
     void *v1;
     s32 v2;
     s32 v3;
@@ -153,15 +154,15 @@ void func_ov005_0216076c(struct Unk020138fcB *a0) {
     }
     v2 = func_02028120(v1);
     b0.z = b0.z + (s32) (((s64) v2 * 0x4cd + 0x800) >> 12);
-    a0->mUnk_20 = b0.x + (*a0->mUnk_18)->mUnk_04;
-    a0->mUnk_24 = b0.y + (*a0->mUnk_18)->mUnk_08;
-    a0->mUnk_28 = b0.z + (*a0->mUnk_18)->mUnk_0c;
+    a0->mUnk_20.x = b0.x + a0->mUnk_18->mHeader->mPositionOffset.x;
+    a0->mUnk_20.y = b0.y + a0->mUnk_18->mHeader->mPositionOffset.y;
+    a0->mUnk_20.z = b0.z + a0->mUnk_18->mHeader->mPositionOffset.z;
     v3 = func_02028120(v1);
     a0->mUnk_44 = ((s64) v3 * 0x59a + 0x800) >> 12;
     a0->mUnk_54 = data_ov005_02165fa0->mUnk_08;
 }
 
-void func_ov005_02160640(struct Unk020138fcB *a0) {
+void func_ov005_02160640(struct Unk02081174 *a0) {
     void *v1;
     s32 v2;
     s32 v3;
@@ -175,15 +176,15 @@ void func_ov005_02160640(struct Unk020138fcB *a0) {
     }
     v2 = func_02028120(v1);
     b0.z = b0.z + (s32) (((s64) v2 * 0x4cd + 0x800) >> 12);
-    a0->mUnk_20 = b0.x + (*a0->mUnk_18)->mUnk_04;
-    a0->mUnk_24 = b0.y + (*a0->mUnk_18)->mUnk_08;
-    a0->mUnk_28 = b0.z + (*a0->mUnk_18)->mUnk_0c;
+    a0->mUnk_20.x = b0.x + a0->mUnk_18->mHeader->mPositionOffset.x;
+    a0->mUnk_20.y = b0.y + a0->mUnk_18->mHeader->mPositionOffset.y;
+    a0->mUnk_20.z = b0.z + a0->mUnk_18->mHeader->mPositionOffset.z;
     v3 = func_02028120(v1);
     a0->mUnk_44 = ((s64) v3 * 0x4cd + 0x800) >> 12;
     a0->mUnk_54 = data_ov005_02165fa0->mUnk_08;
 }
 
-void func_ov005_021604fc(struct Unk020138fcB *a0) {
+void func_ov005_021604fc(struct Unk02081174 *a0) {
     void *v1;
     struct Unkov005_02165fa0B *v2;
     s32 v3;
@@ -193,9 +194,9 @@ void func_ov005_021604fc(struct Unk020138fcB *a0) {
     v1 = func_01ffdb08(data_ov005_02165fa0->mUnk_00);
     v2 = data_ov005_02165fa0;
     func_020275e0(v1, &b0.mUnk_00);
-    a0->mUnk_20 = b0.mUnk_00.x + (*a0->mUnk_18)->mUnk_04;
-    a0->mUnk_24 = b0.mUnk_00.y + (*a0->mUnk_18)->mUnk_08;
-    a0->mUnk_28 = b0.mUnk_00.z + (*a0->mUnk_18)->mUnk_0c;
+    a0->mUnk_20.x = b0.mUnk_00.x + a0->mUnk_18->mHeader->mPositionOffset.x;
+    a0->mUnk_20.y = b0.mUnk_00.y + a0->mUnk_18->mHeader->mPositionOffset.y;
+    a0->mUnk_20.z = b0.mUnk_00.z + a0->mUnk_18->mHeader->mPositionOffset.z;
     v3 = v2->mUnk_54;
     if (v3 == 0) {
         a0->mUnk_1c = a0->mUnk_1c | 2;
@@ -208,7 +209,7 @@ void func_ov005_021604fc(struct Unk020138fcB *a0) {
     a0->mUnk_44 = (s16) (s32) (((s64) v4 * 0xb85 + 0x800) >> 12);
 }
 
-void func_ov005_021603b8(struct Unk020138fcB *a0) {
+void func_ov005_021603b8(struct Unk02081174 *a0) {
     void *v1;
     struct Unkov005_02165fa0B *v2;
     s32 v3;
@@ -218,9 +219,9 @@ void func_ov005_021603b8(struct Unk020138fcB *a0) {
     v1 = func_01ffdb08(data_ov005_02165fa0->mUnk_00);
     v2 = data_ov005_02165fa0;
     func_0202761c(v1, &b0.mUnk_00);
-    a0->mUnk_20 = b0.mUnk_00.x + (*a0->mUnk_18)->mUnk_04;
-    a0->mUnk_24 = b0.mUnk_00.y + (*a0->mUnk_18)->mUnk_08;
-    a0->mUnk_28 = b0.mUnk_00.z + (*a0->mUnk_18)->mUnk_0c;
+    a0->mUnk_20.x = b0.mUnk_00.x + a0->mUnk_18->mHeader->mPositionOffset.x;
+    a0->mUnk_20.y = b0.mUnk_00.y + a0->mUnk_18->mHeader->mPositionOffset.y;
+    a0->mUnk_20.z = b0.mUnk_00.z + a0->mUnk_18->mHeader->mPositionOffset.z;
     v3 = v2->mUnk_58;
     if (v3 == 0) {
         a0->mUnk_1c = a0->mUnk_1c | 2;
@@ -233,7 +234,7 @@ void func_ov005_021603b8(struct Unk020138fcB *a0) {
     a0->mUnk_44 = (s16) (s32) (((s64) v4 * 0xa66 + 0x800) >> 12);
 }
 
-void func_ov005_02160250(struct Unk020138fcB *a0) {
+void func_ov005_02160250(struct Unk02081174 *a0) {
     void *v1;
     struct Unkov005_02165fa0B *v2;
     s32 *v3;
@@ -249,9 +250,9 @@ void func_ov005_02160250(struct Unk020138fcB *a0) {
     } else {
         func_ov005_02161dec(v1, 3, &b0.mUnk_00);
     }
-    a0->mUnk_20 = b0.mUnk_00.x + (*a0->mUnk_18)->mUnk_04;
-    a0->mUnk_24 = b0.mUnk_00.y + (*a0->mUnk_18)->mUnk_08;
-    a0->mUnk_28 = b0.mUnk_00.z + (*a0->mUnk_18)->mUnk_0c;
+    a0->mUnk_20.x = b0.mUnk_00.x + a0->mUnk_18->mHeader->mPositionOffset.x;
+    a0->mUnk_20.y = b0.mUnk_00.y + a0->mUnk_18->mHeader->mPositionOffset.y;
+    a0->mUnk_20.z = b0.mUnk_00.z + a0->mUnk_18->mHeader->mPositionOffset.z;
     v4 = *v3;
     if (v4 == 0) {
         a0->mUnk_1c = a0->mUnk_1c | 2;

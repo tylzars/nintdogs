@@ -25,6 +25,7 @@
 #include "ov005/code_021627bc.h"
 #include "ov005/code_02164100.h"
 #include "ov005/code_02164b18.h"
+#include "code_020852e0.h"
 
 s16 data_ov005_02165f10 = 4;
 s32 data_ov005_02165f1c = 0x1000;
@@ -194,13 +195,13 @@ void func_ov005_021639d8(struct Unk021249c8 *a0) {
     s32 v10;
     s32 v15;
     s32 v18;
-    struct Unkov005_021639d8C *v19;
-    struct Unkov005_021639d8C *v20;
+    struct Unk02081174 *v19;
+    struct Unk02081174 *v20;
     struct Unk0203b934_108 *v21;
     s32 v22;
     s32 v23;
-    struct Unkov005_021639d8C *v24;
-    struct Unkov005_021639d8C *v25;
+    struct Unk02081174 *v24;
+    struct Unk02081174 *v25;
     Vec3 b0;
     Vec3 b12;
     Vec3 b24;
@@ -255,9 +256,9 @@ void func_ov005_021639d8(struct Unk021249c8 *a0) {
                 v19 = v1->mUnk_04;
                 v19->mUnk_1c = v19->mUnk_1c & ~2;
                 v20 = v1->mUnk_04;
-                v20->mUnk_20 = b72.x + (*v20->mUnk_18)->mUnk_04;
-                v20->mUnk_24 = b72.y + (*v20->mUnk_18)->mUnk_08;
-                v20->mUnk_28 = b72.z + (*v20->mUnk_18)->mUnk_0c;
+                v20->mUnk_20.x = b72.x + v20->mUnk_18->mHeader->mPositionOffset.x;
+                v20->mUnk_20.y = b72.y + v20->mUnk_18->mHeader->mPositionOffset.y;
+                v20->mUnk_20.z = b72.z + v20->mUnk_18->mHeader->mPositionOffset.z;
                 v21 = data_02159e94;
                 v22 = v21->mUnk_98;
                 v23 = v21->mUnk_94;
