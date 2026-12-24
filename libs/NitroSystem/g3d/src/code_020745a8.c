@@ -4,8 +4,8 @@
 #include "code_02074c60.h"
 #include "code_02074fd4.h"
 
-NNSG3dFuncAnmBlendVis data_0213cb0c = NNSi_G3dAnmBlendVis;
 NNSG3dFuncAnmBlendJnt data_0213cb10 = (NNSG3dFuncAnmBlendJnt) func_02074c60;
+NNSG3dFuncAnmBlendVis data_0213cb0c = NNSi_G3dAnmBlendVis;
 NNSG3dFuncAnmBlendMat data_0213cb14 = NNSi_G3dAnmBlendMat;
 
 void func_020745a8(NNSG3dRenderObj *a0, NNSG3dResMdl *a1) {

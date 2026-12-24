@@ -37,11 +37,9 @@
 #include "main/code_020ca3a8.h"
 #include "main/code_0211a140.h"
 
-s32 data_02140c14 = 0x119a;
 s32 data_02140c18 = -410;
+s32 data_02140c14 = 0x119a;
 struct Unk0213eaa8B data_02140c1c = {0, 0, 0, 1, 1, 0x4cd};
-u8 data_02140c34[16] = "%s:Tbird.nsbca";
-u8 data_02140c44[16] = "%s:Tbird.nsbtp";
 
 void func_020c4c88(void *a0) {
     func_020b95d0(a0, 2, -1, 0);
@@ -96,13 +94,13 @@ void func_020c4abc(struct Unk020c4238 *a0, struct Unk0207d42cB **a1) {
     v1->mUnk_00 = func_0211a1e4(0x1f);
     func_0211a140(0x1f, a0);
     func_020ca9b8(a0, a1, 1);
-    func_0205ece8(b0, 0x40, data_02140c34, a0->mUnk_1ec);
+    func_0205ece8(b0, 0x40, "%s:Tbird.nsbca", a0->mUnk_1ec);
     v4 = GetFileEntryByIndex(func_0207e0d0(b0), 0);
     v2 = a0->mUnk_74;
     func_020c95fc((struct Unk020c95fcV *) v2, v4);
     func_020c4abc_inline((struct Unk020c93d4 *) &v2->mUnk_14);
     func_020ca970(a0, a1, 1);
-    func_0205ece8(b64, 0x40, data_02140c44, a0->mUnk_1ec);
+    func_0205ece8(b64, 0x40, "%s:Tbird.nsbtp", a0->mUnk_1ec);
     v4 = GetFileEntryByIndex(func_0207e0d0(b64), 0);
     v3 = a0->mUnk_7c;
     func_020c93d4(v3, v4);

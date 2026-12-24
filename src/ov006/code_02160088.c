@@ -27,8 +27,6 @@
 #include "ov006/code_02161f1c.h"
 
 char *data_ov006_02163eb8 = "NAG";
-u8 data_ov006_02163ebc[24] = "%s:Ag_Hurdle_a.nsbmd";
-u8 data_ov006_02163ed4[20] = "%s:Ag_Bar_a.nsbmd";
 
 s32 func_ov006_021609f4(s32 a0, s32 a1) {
     func_0200c488(2, a0);
@@ -75,9 +73,9 @@ void func_ov006_02160774(struct Unkov006_02160774_109 *a0, s32 *a1, struct Unkov
     if (!v1) {
         return;
     }
-    func_0205ece8(b0, 0x40, data_ov006_02163ebc, data_ov006_02163eb8);
+    func_0205ece8(b0, 0x40, "%s:Ag_Hurdle_a.nsbmd", data_ov006_02163eb8);
     v2 = func_020ca3a8(a1, func_0207e0d0(b0));
-    func_0205ece8(b0, 0x40, data_ov006_02163ed4, data_ov006_02163eb8);
+    func_0205ece8(b0, 0x40, "%s:Ag_Bar_a.nsbmd", data_ov006_02163eb8);
     v3 = func_020ca3a8(a1, func_0207e0d0(b0));
     v1->mUnk_28 = (struct Unk020ca73c *) func_020caa6c(a1, 0x88, v2);
     v1->mUnk_2c = (struct Unk020ca73c *) func_020caa6c(a1, 0x88, v3);

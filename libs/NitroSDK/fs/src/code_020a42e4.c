@@ -30,15 +30,6 @@
 #include "registers.h"
 
 u16 data_0213e4dc[4] = {0x16, 9, 0xf, 0};
-u8 data_0213e528[16] = "/trickList.bnbl";
-u8 data_0213e538[16] = "/trickList.bncl";
-u8 data_0213e548[16] = "/trickList.bnll";
-u8 data_0213e558[28] = "/fs_trickList_obj.nce.bncd";
-u8 data_0213e574[24] = "/fs_trickList_obj.NCLR";
-u8 data_0213e58c[24] = "/fs_trickList_bg.NCLR";
-u8 data_0213e5a4[24] = "/fs_trickList_bg.NCGR";
-u8 data_0213e5bc[28] = "/fs_trickList_mask_bg.NSCR";
-u8 data_0213e5d8[32] = "/fs_trickList_scroll_bg.NSCR";
 
 static inline void func_020a47d0_inline(vu16 *a0, s32 a1, BOOL a2) {
     u32 v1;
@@ -162,17 +153,18 @@ void func_020a42e4(struct Unk020a42e4X *a0) {
 
     v1 = a0->mUnk_1d10;
     func_020ff1b4(0x42);
-    v2 = func_020ff0dc(0x42, data_0213e528);
-    v3 = func_020ff0dc(0x42, data_0213e538);
-    v4 = func_020ff0dc(0x42, data_0213e548);
-    v5 = func_020ff0dc(0x42, data_0213e558);
-    v6 = func_020ff0dc(0x42, data_0213e574);
+    v2 = func_020ff0dc(0x42, (u8 *) "/trickList.bnbl");
+    v3 = func_020ff0dc(0x42, (u8 *) "/trickList.bncl");
+    v4 = func_020ff0dc(0x42, (u8 *) "/trickList.bnll");
+    v5 = func_020ff0dc(0x42, (u8 *) "/fs_trickList_obj.nce.bncd");
+    v6 = func_020ff0dc(0x42, (u8 *) "/fs_trickList_obj.NCLR");
     func_0210350c(2, v2);
     func_02103540(2, v3);
     func_021034d8(2, v4);
     func_0210334c(2, v5);
     func_021032f0(2, v6);
-    func_020ed458(0x42, data_0213e58c, data_0213e5a4, data_0213e5bc, data_0213e5d8);
+    func_020ed458(0x42, (u8 *) "/fs_trickList_bg.NCLR", (u8 *) "/fs_trickList_bg.NCGR",
+                  (u8 *) "/fs_trickList_mask_bg.NSCR", (u8 *) "/fs_trickList_scroll_bg.NSCR");
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_838 = 4;
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 0;
     func_02102608(1, 1);

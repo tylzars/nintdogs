@@ -44,15 +44,6 @@ struct Unk020a4704Y {
 };
 
 extern u16 data_0213e4dc[];
-extern u8 data_0213e528[];
-extern u8 data_0213e538[];
-extern u8 data_0213e548[];
-extern u8 data_0213e558[];
-extern u8 data_0213e574[];
-extern u8 data_0213e58c[];
-extern u8 data_0213e5a4[];
-extern u8 data_0213e5bc[];
-extern u8 data_0213e5d8[];
 extern struct Unk02145f98B data_0213e4f4;
 
 void func_020a42e4(struct Unk020a42e4X *a0);

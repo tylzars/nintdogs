@@ -93,8 +93,6 @@ struct Unkov006_021613b4Z {
 };
 
 extern char *data_ov006_02163eec;
-extern u8 data_ov006_02163ef0[];
-extern u8 data_ov006_02163f08[];
 
 void func_ov006_02160a3c(struct Unkov006_02160a3c *a0);
 void func_ov006_02160b20(struct Unkov006_02160a3c *a0);

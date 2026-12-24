@@ -25,8 +25,8 @@
 #include "itcm/code_01ffd8f8.h"
 #include "main/code_0203ec80.h"
 
-s32 data_021402c4 = 0x19a;
 s32 data_021402c8 = 0x52;
+s32 data_021402c4 = 0x19a;
 s32 data_021402cc = 0x800;
 
 static inline void func_020bd108_inline(Vec3 *a0, s32 a1, s32 a2, s32 a3) {

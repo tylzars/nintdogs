@@ -49,8 +49,6 @@ struct Unk0211a140X {
 extern s32 data_02140c14;
 extern s32 data_02140c18;
 extern struct Unk0213eaa8B data_02140c1c;
-extern u8 data_02140c34[];
-extern u8 data_02140c44[];
 
 void func_020c4038(struct Unk020c3f1c *a0);
 void func_020c4234(void);
