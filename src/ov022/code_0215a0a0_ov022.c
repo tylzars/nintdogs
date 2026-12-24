@@ -130,10 +130,10 @@ struct Unk02159e2c *func_ov022_0215a268(struct Unk0207d42cB **a0) {
     data_ov022_0215a7c0->mUnk_0c = func_020c7184(a0, 4);
     func_020ca2ec();
     func_020c9154(&b16);
-    b16.mUnk_04 = (s32(*)()) func_ov022_0215a608;
+    b16.mUnk_04 = (struct Unk021249c8 * (*) ()) func_ov022_0215a608;
     v4 = func_020c90bc(a0, &b16);
     v5 = v4;
-    v6 = func_020ca5d4((s32) v4, 0);
+    v6 = func_020ca5d4(v4, 0);
     func_020ca4f4(v6, func_020caa6c(a0, 0x88, v3));
     v7 = func_020caa6c(a0, 0x88, v2);
     func_020ca4b0(v7, (s32(*)()) func_ov022_0215a5dc);

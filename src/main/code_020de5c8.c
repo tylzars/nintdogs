@@ -197,7 +197,7 @@ void func_020de854(struct Unk020de854 *a0) {
         if (v7 >= 0) {
             v8 = func_01ffdb08(v7);
             v9 = data_0214d750;
-            v10 = func_020cfcd4((struct Unk020cfcd4 *) func_0202816c(v8), &v9->mUnk_1c, &v9->mUnk_2c);
+            v10 = func_020cfcd4((struct Unk020cf098 *) func_0202816c(v8), &v9->mUnk_1c, &v9->mUnk_2c);
             func_02028174(v8);
             if (v10 == -1) {
                 if (func_020219c8(v8) != 0) {

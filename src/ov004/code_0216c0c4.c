@@ -35,7 +35,7 @@ struct Unkov004_0216e3c4B *func_ov004_0216ca44(struct Unk0207d42cB **a0) {
     }
     v2 = func_020038a8((s32 *) a0, 0x48);
     data_ov004_0216e3c4 = v2;
-    func_020c9f18((s32) v2->mUnk_1c);
+    func_020c9f18(v2->mUnk_1c);
     data_ov004_0216e3c4->mUnk_00 = 0;
     data_ov004_0216e3c4->mUnk_04 = 0;
     data_ov004_0216e3c4->mUnk_08 = 0;
@@ -81,7 +81,7 @@ void func_ov004_0216c85c(struct Unk0207d42cB **a0) {
 }
 
 void func_ov004_0216c840(struct Unk02025bfc *a0) {
-    func_020ca670((s32) a0, data_ov004_0216e3c4->mUnk_1c);
+    func_020ca670(a0, data_ov004_0216e3c4->mUnk_1c);
 }
 
 void func_ov004_0216c814(s32 a0) {

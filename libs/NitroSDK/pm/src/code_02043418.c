@@ -168,7 +168,7 @@ s32 func_020436d8(struct Unk02025bfc *a0) {
     for (v1 = 0; v1 < 3; v1++) {
         v2 = data_0214da84->mUnk_48[v1];
         if (v2 != 0) {
-            func_020c8050((s32) v2, a0);
+            func_020c8050(v2, a0);
         }
     }
     for (v3 = 0; v3 < 3; v3 = v4 >> 0x10) {

@@ -9,295 +9,103 @@
 #include "code_020ae108.h"
 #include "fixed_divide_and_square_root.h"
 
-// non-matching: size, frame: 136 bytes larger (0x6cc vs 0x644); 338 words differ (first +0x4)
+// non-matching: frame, regs, order: 312 words differ (first +0x4)
 void func_020ae7b8(struct Unk020aef68 *a0) {
-    struct Unk020aef68 *v1;
+    struct Unk020ae7b8Z *v1;
     s32 v2;
     s32 v3;
     s32 v4;
     s32 v5;
     s32 v6;
-    s16 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s64 v12;
-    s32 v13;
-    s32 v14;
-    s64 v15;
-    s32 v16;
-    s32 v17;
-    s16 v18;
-    s32 v19;
-    s16 v20;
-    Vec3 *v21;
-    Vec3 *v22;
-    s32 v23;
-    s32 v24;
-    s32 v25;
-    s64 v26;
-    s64 v27;
-    s64 v28;
-    s32 v29;
-    s32 v30;
-    s32 v31;
-    s64 v32;
-    s32 v33;
-    s32 v34;
-    s64 v35;
-    s32 v36;
-    s64 v37;
-    s32 v38;
-    s32 v39;
-    s64 v40;
-    s32 v41;
-    s32 v42;
-    s64 v43;
-    s32 v44;
-    s64 v45;
-    s32 v46;
-    s16 v47;
-    Vec3 *v48;
-    Vec3 *v49;
-    s32 v50;
-    s32 v51;
-    s32 v52;
-    s64 v53;
-    s64 v54;
-    s64 v55;
-    s32 v56;
-    s32 v57;
-    s32 v58;
-    s64 v59;
-    s32 v60;
-    s32 v61;
-    s64 v62;
-    s32 v63;
-    s64 v64;
-    s32 v65;
-    s32 v66;
-    s64 v67;
-    s32 v68;
-    s32 v69;
-    s64 v70;
-    s32 v71;
-    s64 v72;
-    s32 v73;
-    s32 v74;
-    s32 v75;
-    s32 v76;
-    s16 v77;
-    struct Unk0203b934_108 *v78;
-    s32 v79;
-    s32 v80;
-    s32 v81;
-    s32 v82;
-    s32 v83;
-    s32 v84;
-    s64 v85;
-    s32 v86;
-    s32 v87;
-    s32 v88;
-    s64 v89;
-    s32 v90;
-    s64 v91;
-    s32 v92;
-    s32 v93;
-    s64 v94;
-    s64 v95;
+    s32 v7;
+    s16 v8;
     Vec3 b4;
     Vec3 b16;
     Vec3 b28;
-    u8 b40[12];
-    u8 b52[120];
+    Vec3 b40[11];
 
-    v1 = a0;
-    v2 = (s32) v1->mUnk_214;
+    v1 = (struct Unk020ae7b8Z *) a0->mUnk_214;
     func_02044980();
-    v3 = v2 + 0x90;
-    v4 = v2 + 0xc;
-    v5 = v3;
-    v6 = v4;
-    v7 = 1;
-    do {
-        v8 = *(s32 *) (v3);
-        *(s32 *) (v4 + 0x84) = (u32) ((v8 << 0xc) + 0x800) >> 0xc | ((((s64) v8 << 0xc) + 0x800) >> 32) << 0x14;
-        v9 = *(s32 *) (v3 + 4);
-        *(s32 *) (v4 + 0x88) = (u32) ((v9 << 0xc) + 0x800) >> 0xc | ((((s64) v9 << 0xc) + 0x800) >> 32) << 0x14;
-        v10 = *(s32 *) (v3 + 8);
-        *(s32 *) (v4 + 0x8c) = (u32) ((v10 << 0xc) + 0x800) >> 0xc | ((((s64) v10 << 0xc) + 0x800) >> 32) << 0x14;
-        *(s32 *) (v4 + 0x88) -= 0x42;
-        VEC_Add((Vec3 *) v6, (Vec3 *) v5, (Vec3 *) v4);
-        if (*(s32 *) ((u8 *) v4 + 4) < 0) {
-            *(s32 *) (v4 + 4) = 0;
-            if (*(s32 *) ((u8 *) v4 + 0x88) < 0) {
-                *(s32 *) (v4 + 0x88) = 0;
+    for (v8 = 1; v8 < 0xa; v8++) {
+        v1->mUnk_90[v8 - 1].x = MUL_FIXED12_ROUNDED_S64(v1->mUnk_90[v8 - 1].x, 0x1000);
+        v1->mUnk_90[v8 - 1].y = MUL_FIXED12_ROUNDED_S64(v1->mUnk_90[v8 - 1].y, 0x1000);
+        v1->mUnk_90[v8 - 1].z = MUL_FIXED12_ROUNDED_S64(v1->mUnk_90[v8 - 1].z, 0x1000);
+        v1->mUnk_90[v8 - 1].y -= 0x42;
+        VEC_Add(&v1->mUnk_00[v8], &v1->mUnk_90[v8 - 1], &v1->mUnk_00[v8]);
+        if (v1->mUnk_00[v8].y < 0) {
+            v1->mUnk_00[v8].y = 0;
+            if (v1->mUnk_90[v8 - 1].y < 0) {
+                v1->mUnk_90[v8 - 1].y = 0;
             }
-            v11 = *(s32 *) (v4 + 0x84);
-            v12 = (u64) v11 * 0xe66;
-            *(s32 *) (v4 + 0x84) =
-                (u32) ((s32) v12 + 0x800) >> 0xc |
-                ((((s64) ((v11 >> 0x1f) * 0xe66 + (v11 * 0 + (s32) (v12 >> 32))) << 32 | (u32) (s32) v12) + 0x800) >>
-                 32) << 0x14;
-            v13 = *(s32 *) (v4 + 0x8c);
-            v14 = v13 >> 0x1f;
-            v15 = (u64) v13 * 0xe66;
-            *(s32 *) (v4 + 0x8c) =
-                (u32) ((s32) v15 + 0x800) >> 0xc |
-                ((((s64) (v14 * 0xe66 + (v13 * 0 + (s32) (v15 >> 32))) << 32 | (u32) (s32) v15) + 0x800) >> 32) << 0x14;
+            v1->mUnk_90[v8 - 1].x = MUL_FIXED12_ROUNDED_S64(v1->mUnk_90[v8 - 1].x, 0xe66);
+            v1->mUnk_90[v8 - 1].z = MUL_FIXED12_ROUNDED_S64(v1->mUnk_90[v8 - 1].z, 0xe66);
         }
-        v7++;
-        v3 += 0xc;
-        v4 += 0xc;
-        v5 += 0xc;
-        v6 += 0xc;
-    } while (v7 < 0xa);
-    v16 = (s32) b40;
-    v17 = v2;
-    v18 = 0;
-    do {
-        v18++;
-        *(struct Unk020ae7b8Z *) (v16) = *(struct Unk020ae7b8Z *) (v17);
-        v17 += 0xc;
-        v16 += 0xc;
-    } while (v18 < 0xb);
-    v19 = v2 + 0xc;
-    v20 = 1;
-    v21 = &b4;
-    do {
-        v22 = (Vec3 *) (v2 + (v20 - 1) * 0xc);
-        VEC_Subtract((Vec3 *) v19, v22, v21);
-        v23 = b4.x;
-        v24 = b4.y;
-        v25 = b4.z;
-        v26 = (s64) v23 * v23;
-        v27 = (s64) v25 * v25;
-        v28 = (s64) v24 * v24;
-        v29 = ((u32) ((s32) v27 + 0x800) >> 0xc | (s32) ((v27 + 0x800) >> 32) << 0x14) +
-              (((u32) ((s32) v26 + 0x800) >> 0xc | (s32) ((v26 + 0x800) >> 32) << 0x14) +
-               ((u32) ((s32) v28 + 0x800) >> 0xc | (s32) ((v28 + 0x800) >> 32) << 0x14));
-        if (v29 > 0x585e) {
-            v38 = func_02067ca0(0x259a, FX_Sqrt(v29));
-            v39 = b4.x;
-            v40 = (s64) v39 * v38;
-            b4.x = (u32) ((s32) v40 + 0x800) >> 0xc | ((v40 + 0x800) >> 32) << 0x14;
-            v41 = b4.y;
-            v42 = b4.z;
-            v43 = (s64) v41 * v38;
-            v44 = (u32) ((s32) v43 + 0x800) >> 0xc | ((v43 + 0x800) >> 32) << 0x14;
-            v45 = (s64) v42 * v38;
-            b4.z = (u32) ((s32) v45 + 0x800) >> 0xc | ((v45 + 0x800) >> 32) << 0x14;
-            b4.y = v44;
-            VEC_Add(v22, v21, (Vec3 *) v19);
-        } else if (v29 < 0x4792) {
-            v30 = func_02067ca0(0x21d7, FX_Sqrt(v29));
-            v31 = b4.x;
-            v32 = (s64) v31 * v30;
-            b4.x = (u32) ((s32) v32 + 0x800) >> 0xc | ((v32 + 0x800) >> 32) << 0x14;
-            v33 = b4.y;
-            v34 = b4.z;
-            v35 = (s64) v33 * v30;
-            v36 = (u32) ((s32) v35 + 0x800) >> 0xc | ((v35 + 0x800) >> 32) << 0x14;
-            v37 = (s64) v34 * v30;
-            b4.z = (u32) ((s32) v37 + 0x800) >> 0xc | ((v37 + 0x800) >> 32) << 0x14;
-            b4.y = v36;
-            VEC_Add(v22, v21, (Vec3 *) v19);
+    }
+    for (v8 = 0; v8 < 0xb; v8++) {
+        b40[v8] = v1->mUnk_00[v8];
+    }
+    for (v8 = 1; v8 < 0xa; v8++) {
+        VEC_Subtract(&v1->mUnk_00[v8], &v1->mUnk_00[v8 - 1], &b4);
+        v2 = MUL_FIXED12_ROUNDED_S64(b4.z, b4.z) +
+             (MUL_FIXED12_ROUNDED_S64(b4.x, b4.x) + MUL_FIXED12_ROUNDED_S64(b4.y, b4.y));
+        if (v2 > 0x585e) {
+            v3 = func_02067ca0(0x259a, FX_Sqrt(v2));
+            b4.x = MUL_FIXED12_ROUNDED_S64(b4.x, v3);
+            v4 = MUL_FIXED12_ROUNDED_S64(b4.y, v3);
+            b4.z = MUL_FIXED12_ROUNDED_S64(b4.z, v3);
+            b4.y = v4;
+            VEC_Add(&v1->mUnk_00[v8 - 1], &b4, &v1->mUnk_00[v8]);
+        } else if (v2 < 0x4792) {
+            v3 = func_02067ca0(0x21d7, FX_Sqrt(v2));
+            b4.x = MUL_FIXED12_ROUNDED_S64(b4.x, v3);
+            v4 = MUL_FIXED12_ROUNDED_S64(b4.y, v3);
+            b4.z = MUL_FIXED12_ROUNDED_S64(b4.z, v3);
+            b4.y = v4;
+            VEC_Add(&v1->mUnk_00[v8 - 1], &b4, &v1->mUnk_00[v8]);
         }
-        v20++;
-        v19 += 0xc;
-    } while (v20 < 0xa);
-    v46 = v2 + 0x6c;
-    v47 = 9;
-    v48 = &b16;
-    do {
-        v49 = (Vec3 *) (v2 + (v47 + 1) * 0xc);
-        VEC_Subtract((Vec3 *) v46, v49, v48);
-        v50 = b16.x;
-        v51 = b16.y;
-        v52 = b16.z;
-        v53 = (s64) v50 * v50;
-        v54 = (s64) v52 * v52;
-        v55 = (s64) v51 * v51;
-        v56 = ((u32) ((s32) v54 + 0x800) >> 0xc | (s32) ((v54 + 0x800) >> 32) << 0x14) +
-              (((u32) ((s32) v53 + 0x800) >> 0xc | (s32) ((v53 + 0x800) >> 32) << 0x14) +
-               ((u32) ((s32) v55 + 0x800) >> 0xc | (s32) ((v55 + 0x800) >> 32) << 0x14));
-        if (v56 > 0x585e) {
-            v65 = func_02067ca0(0x259a, FX_Sqrt(v56));
-            v66 = b16.x;
-            v67 = (s64) v66 * v65;
-            b16.x = (u32) ((s32) v67 + 0x800) >> 0xc | ((v67 + 0x800) >> 32) << 0x14;
-            v68 = b16.y;
-            v69 = b16.z;
-            v70 = (s64) v68 * v65;
-            v71 = (u32) ((s32) v70 + 0x800) >> 0xc | ((v70 + 0x800) >> 32) << 0x14;
-            v72 = (s64) v69 * v65;
-            b16.z = (u32) ((s32) v72 + 0x800) >> 0xc | ((v72 + 0x800) >> 32) << 0x14;
-            b16.y = v71;
-            VEC_Add(v49, v48, (Vec3 *) v46);
-        } else if (v56 < 0x4792) {
-            v57 = func_02067ca0(0x21d7, FX_Sqrt(v56));
-            v58 = b16.x;
-            v59 = (s64) v58 * v57;
-            b16.x = (u32) ((s32) v59 + 0x800) >> 0xc | ((v59 + 0x800) >> 32) << 0x14;
-            v60 = b16.y;
-            v61 = b16.z;
-            v62 = (s64) v60 * v57;
-            v63 = (u32) ((s32) v62 + 0x800) >> 0xc | ((v62 + 0x800) >> 32) << 0x14;
-            v64 = (s64) v61 * v57;
-            b16.z = (u32) ((s32) v64 + 0x800) >> 0xc | ((v64 + 0x800) >> 32) << 0x14;
-            b16.y = v63;
-            VEC_Add(v49, v48, (Vec3 *) v46);
+    }
+    for (v8 = 9; v8 >= 1; v8--) {
+        VEC_Subtract(&v1->mUnk_00[v8], &v1->mUnk_00[v8 + 1], &b16);
+        v2 = MUL_FIXED12_ROUNDED_S64(b16.z, b16.z) +
+             (MUL_FIXED12_ROUNDED_S64(b16.x, b16.x) + MUL_FIXED12_ROUNDED_S64(b16.y, b16.y));
+        if (v2 > 0x585e) {
+            v3 = func_02067ca0(0x259a, FX_Sqrt(v2));
+            b16.x = MUL_FIXED12_ROUNDED_S64(b16.x, v3);
+            v4 = MUL_FIXED12_ROUNDED_S64(b16.y, v3);
+            b16.z = MUL_FIXED12_ROUNDED_S64(b16.z, v3);
+            b16.y = v4;
+            VEC_Add(&v1->mUnk_00[v8 + 1], &b16, &v1->mUnk_00[v8]);
+        } else if (v2 < 0x4792) {
+            v3 = func_02067ca0(0x21d7, FX_Sqrt(v2));
+            b16.x = MUL_FIXED12_ROUNDED_S64(b16.x, v3);
+            v4 = MUL_FIXED12_ROUNDED_S64(b16.y, v3);
+            b16.z = MUL_FIXED12_ROUNDED_S64(b16.z, v3);
+            b16.y = v4;
+            VEC_Add(&v1->mUnk_00[v8 + 1], &b16, &v1->mUnk_00[v8]);
         }
-        v47--;
-        v46 -= 0xc;
-    } while (v47 >= 1);
-    v73 = v2 + 0x90;
-    v74 = (s32) b52;
-    v75 = v73;
-    v76 = v2 + 0xc;
-    v77 = 1;
-    do {
-        v78 = data_02159e94;
-        v79 = v78->mUnk_98;
-        v80 = v78->mUnk_94;
-        if (v79 <= 0) {
-            v79 = -v79;
+    }
+    for (v8 = 1; v8 < 0xa; v8++) {
+        v5 = data_02159e94->mUnk_98;
+        v6 = data_02159e94->mUnk_94;
+        if (v5 <= 0) {
+            v5 = -v5;
         }
-        if (v80 <= 0) {
-            v80 = -v80;
+        if (v6 <= 0) {
+            v6 = -v6;
         }
-        v81 = v80 + 2 + v79;
-        v82 = v1->mUnk_90;
-        if (v81 > 0x10) {
-            v81 = 0x10;
+        v7 = v6 + 2 + v5;
+        if (v7 > 0x10) {
+            v7 = 0x10;
         }
-        if (v82 == 2) {
-            v83 = *(s32 *) (data_0213ebb8 + (v77 << 2));
-            v84 = v81 << 6;
-            v85 = (s64) v83 * v84;
-            v86 = (u32) ((s32) v85 + 0x800) >> 0xc | ((v85 + 0x800) >> 32) << 0x14;
+        if (a0->mUnk_90 == 2) {
+            v3 = MUL_FIXED12_ROUNDED_S64(data_0213ebb8[v8], v7 << 6);
         } else {
-            v87 = *(s32 *) (data_0213ebb8 + (v77 << 2));
-            v88 = v81 << 8;
-            v89 = (s64) v87 * v88;
-            v86 = (u32) ((s32) v89 + 0x800) >> 0xc | ((v89 + 0x800) >> 32) << 0x14;
+            v3 = MUL_FIXED12_ROUNDED_S64(data_0213ebb8[v8], v7 << 8);
         }
-        VEC_Subtract((Vec3 *) v76, (Vec3 *) v74, &b28);
-        v90 = b28.x;
-        v91 = (s64) v90 * v86;
-        v92 = b28.y;
-        b28.x = (u32) ((s32) v91 + 0x800) >> 0xc | ((v91 + 0x800) >> 32) << 0x14;
-        v93 = b28.z;
-        v94 = (s64) v92 * v86;
-        b28.y = (u32) ((s32) v94 + 0x800) >> 0xc | ((v94 + 0x800) >> 32) << 0x14;
-        v95 = (s64) v93 * v86;
-        b28.z = (u32) ((s32) v95 + 0x800) >> 0xc | ((v95 + 0x800) >> 32) << 0x14;
-        VEC_Add((Vec3 *) v75, &b28, (Vec3 *) v73);
-        v77++;
-        v74 += 0xc;
-        v76 += 0xc;
-        v73 += 0xc;
-        v75 += 0xc;
-    } while (v77 < 0xa);
+        VEC_Subtract(&v1->mUnk_00[v8], &b40[v8], &b28);
+        b28.x = MUL_FIXED12_ROUNDED_S64(b28.x, v3);
+        b28.y = MUL_FIXED12_ROUNDED_S64(b28.y, v3);
+        b28.z = MUL_FIXED12_ROUNDED_S64(b28.z, v3);
+        VEC_Add(&v1->mUnk_90[v8 - 1], &b28, &v1->mUnk_90[v8 - 1]);
+    }
 }

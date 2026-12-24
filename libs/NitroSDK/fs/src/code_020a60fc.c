@@ -190,7 +190,7 @@ struct Unk021555f8B **func_020a6818(void) {
 }
 
 void func_020a67f8(struct Unk02025bfc *a0) {
-    func_020c8a88((s32) data_021555f8->mUnk_28, a0);
+    func_020c8a88(data_021555f8->mUnk_28, a0);
 }
 
 void func_020a67c0(struct Unk021249c8 *a0) {

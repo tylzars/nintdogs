@@ -14,31 +14,10 @@ struct Unk020b114cB;
 struct Unk020b15c0;
 struct Unk020c3b60;
 struct Unk020c4238;
-struct Unk02119c90X;
-struct Unk02119c90Y;
-struct Unk02119c90Z;
 struct Unk021249c8;
 struct Unk0213eaa8B;
 struct Unk0214a3b8;
 struct Unk0214a3d0;
-
-struct Unk02119c90X {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-};
-
-struct Unk02119c90Y {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-};
-
-struct Unk02119c90Z {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-};
 
 struct Unk0214a3b8 {
     /* 0 */ struct Unk0213eaa8B mUnk_00;

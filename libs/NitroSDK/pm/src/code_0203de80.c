@@ -92,7 +92,7 @@ void func_0203e5f0(struct Unk0203e5f0 *a0) {
     do {
         v4 = (struct Unk0203e5f0Z *) ((u8 *) a0 + v1);
         if (v4->mUnk_ba != 0) {
-            func_020c7a6c((s32) v2, v1);
+            func_020c7a6c(v2, v1);
             v4->mUnk_ba = v3;
         }
         if (v4->mUnk_c2 == 1) {

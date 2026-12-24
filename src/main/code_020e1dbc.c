@@ -150,7 +150,7 @@ s32 func_020e251c(s32 a0) {
                 v3 = 0;
             } else {
                 v6 = data_0214d750;
-                if (func_020cfdc0((s32) v2, &v6->mUnk_1c, &v6->mUnk_2c) == 0) {
+                if (func_020cfdc0(v2, &v6->mUnk_1c, &v6->mUnk_2c) == 0) {
                     v3 = 1;
                 }
             }

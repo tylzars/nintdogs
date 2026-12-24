@@ -103,7 +103,7 @@ void func_ov019_0215a0a0(struct Unkov019_0215a0a0 *a0) {
     if (!a0) {
         return;
     }
-    v1 = func_020ca604((s32) data_02159e2c);
+    v1 = func_020ca604(data_02159e2c);
     v2 = 0;
     v3 = 0x1000;
     if (v1) {

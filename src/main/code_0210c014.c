@@ -95,7 +95,7 @@ void func_0210c79c(struct Unk021249c8 *a0, s32 *a1) {
     v1->mUnk_a0 = (struct Unk0210c360D *) ((u8 *) a0->mUnk_74 + 0x14);
     v1->mUnk_a4 = (struct Unk0210c360D *) ((u8 *) a0->mUnk_74 + 0x38);
     v1->mUnk_08 = v1->mUnk_a4->mUnk_04 << 0xc;
-    func_0211a140(0x20, (struct Unk0211a140X *) a0);
+    func_0211a140(0x20, (struct Unk020c4238 *) a0);
 }
 
 void func_0210c790(struct Unk021249c8 *a0) {

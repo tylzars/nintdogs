@@ -24,7 +24,7 @@ void func_0211b548(struct Unk0211b548 *a0) {
     s32 v3;
     s32 v4;
 
-    *(volatile s32 *) 0x4001014 = 0x1ff0000 & (-a0->mUnk_0c >> 0xc << 0x10);
+    reg_G2S_DB_BG1OFS = 0x1ff0000 & (-a0->mUnk_0c >> 0xc << 0x10);
     v1 = a0->mUnk_00;
     if (v1 != 0 && v1 != 7) {
         if (v1 == 1) {
@@ -46,7 +46,7 @@ void func_0211b548(struct Unk0211b548 *a0) {
     reg_G2S_DB_WIN0V = (a0->mUnk_0c >> 0xc << 8) & 0xff00 | 0xc0;
     reg_G2S_DB_WIN1H = 0x6400;
     reg_G2S_DB_WIN1V = (a0->mUnk_0c >> 0xc << 8) & 0xff00 | 0xc0;
-    *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0xe000) | 0x6000;
+    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0xe000) | 0x6000;
 }
 
 void func_0211b544(void) {}
@@ -63,7 +63,7 @@ struct Unk020edc34 *func_0211b514(void) {
     struct Unk020edc34 *v1;
 
     v1 = &(*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00->mUnk_4000;
-    v1->mUnk_868 = (struct Unk02159eb4 *) 0x1;
+    v1->mUnk_868 = 1;
     return v1;
 }
 

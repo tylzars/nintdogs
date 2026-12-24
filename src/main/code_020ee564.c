@@ -55,7 +55,7 @@ struct Unk020edc34 *func_020eeffc(s32 *a0) {
     v1 = func_02003a34();
     if (v1) {
         v1 = &(*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00->mUnk_4000;
-        v1->mUnk_868 = (struct Unk02159eb4 *) 0x1;
+        v1->mUnk_868 = 1;
     }
     return v1;
 }

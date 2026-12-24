@@ -739,21 +739,21 @@ void func_01ffb34c(void *a0) {
                     if (p->mUnk_c2[j] == 3 || p->mUnk_c2[j] == 2 || func_020c7ae4((void *) v27, j)) {
                         if (p->mUnk_c2[j] == 3) {
                             if (p->mUnk_ba[j]) {
-                                func_020c7a6c((s32) v27, j);
+                                func_020c7a6c(v27, j);
                             }
                             p->mUnk_ba[j] = 0;
                             p->mUnk_17c[j] = 0;
                         } else if (p->mUnk_c2[j] == 2) {
                             if (p->mUnk_ba[j]) {
-                                func_020c7a6c((s32) v27, j);
+                                func_020c7a6c(v27, j);
                             }
                             p->mUnk_ba[j] = 0;
                         } else {
                             if (p->mUnk_ba[j]) {
-                                func_020c7a6c((s32) v27, j);
+                                func_020c7a6c(v27, j);
                             }
                             p->mUnk_ba[j] = 1;
-                            p->mUnk_17c[j] = func_020c7a3c((s32) v27, j);
+                            p->mUnk_17c[j] = func_020c7a3c(v27, j);
                             func_020c7ab8(v27, j);
                             data_0214da84->mUnk_10 = 0;
                         }

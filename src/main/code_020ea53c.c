@@ -385,7 +385,7 @@ void func_020ea6dc(struct Unk0203b934_108 *a0) {
     void *v4;
     s32 v5;
     s32 v6;
-    s32 v7;
+    struct Unk0214d750B *v7;
     s32 v8;
     u16 v9;
     u16 v10;
@@ -415,9 +415,8 @@ void func_020ea6dc(struct Unk0203b934_108 *a0) {
                     v5 = func_0202816c(v4);
                     v6 = *&a0->mUnk_114 * 0x3c + (v5 + 0x90);
                     func_020d0108(v6, func_020fc670());
-                    v7 = (s32) data_0214d750;
-                    func_020cfb98((struct Unk020cfb98 *) v5, (struct Unk020cfb98B *) (v7 + 0x1c),
-                                  (struct Unk020cfb98C *) (v7 + 0x2c));
+                    v7 = data_0214d750;
+                    func_020cfb98((struct Unk020cf098 *) v5, &v7->mUnk_1c, &v7->mUnk_2c);
                     func_02028174(v4);
                     return;
                 case 1:

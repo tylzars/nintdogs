@@ -81,7 +81,7 @@ struct Unk021555f4 *func_020a5ee4(struct Unk0207d42cB **a0) {
 
     data_021555f4 = func_020038a8((s32 *) a0, 0x340);
     func_020a7e78(a0);
-    func_020c9e1c((struct Unk020c9e1cX *) data_021555f4);
+    func_020c9e1c((struct Unk020c9990X *) data_021555f4);
     func_020ca4b0((struct Unk021249c8 *) data_021555f4, (s32(*)()) func_020a561c);
     v1 = data_021555f4;
     v1->mUnk_6c = data_02124f64.mUnk_c4;

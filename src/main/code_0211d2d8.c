@@ -9,25 +9,16 @@
 #include "main/code_0211c2b4.h"
 #include "main/code_0211d8f4.h"
 
-// non-matching: size, frame: 88 bytes larger (0x63c vs 0x61c); 258 words differ (first +0x4)
+// non-matching: size, frame: 24 bytes larger (0x634 vs 0x61c); 241 words differ
 s32 func_0211d2d8(void) {
     s32 v1;
     s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s64 v8;
     u8 *v9;
     s32 v10;
-    s32 v11;
-    s32 v12;
     s32 v13;
     s32 v14;
     s32 v15;
     s32 v16;
-    s32 v17;
     struct Unk021249c8 *v18;
     s32 v19;
     s32 v20;
@@ -68,9 +59,7 @@ s32 func_0211d2d8(void) {
     s32 v55;
     s32 v56;
     s32 v57;
-    s32 v58;
     s32 v59;
-    s32 v60;
     s32 v61;
     struct Unk021249c8 *v62;
     s32 v63;
@@ -95,35 +84,21 @@ s32 func_0211d2d8(void) {
 
     v1 = 0;
     v2 = data_0215a080->mUnk_0c;
-    v3 = v2 >> 0x1f;
-    v4 = (s32) b32;
-    v5 = 0;
     do {
-        v6 = data_021318a0[v1];
-        v7 = v6 >> 0x1f;
-        v8 = (u64) v2 * v6;
-        ((s32 *) v4)[v1] = (u32) ((s32) v8 + 0x800) >> 0xc |
-                           (s32) ((((s64) (v3 * v6 + (v2 * v7 + (s32) (v8 >> 32))) << 32 | (u32) (s32) v8) +
-                                   ((s64) v5 << 32 | (u32) 0x800)) >>
-                                  32)
-                               << 0x14;
+        b32[v1] = (s32) (((s64) v2 * data_021318a0[v1] + 0x800) >> 12);
         v1++;
     } while (v1 <= 1);
-    v9 = (u8 *) &data_0213187c;
+    v9 = data_0213187c.mUnk_00;
     v10 = 0;
-    v11 = 0;
-    v12 = (s32) b32;
     v13 = 0;
     do {
         for (v14 = 0; v14 < 8; v14++) {
             v15 = 0;
             v16 = *v9;
             if (v16 > 0) {
-                v17 = v11 + v14 * 0x14;
                 do {
-                    v18 = *(struct Unk021249c8 **) ((u8 *) v17 + (s32) data_0215a080 + (v15 << 2) + 0x50);
-                    if (v18 != 0 && (v18->mUnk_01 & 1) == 0 &&
-                        (v18->mUnk_30 -= ((s32 *) v12)[v10]) < -data_02131894[v10]) {
+                    v18 = data_0215a080->mUnk_50[v10][v14].mUnk_00[v15];
+                    if (v18 != 0 && (v18->mUnk_01 & 1) == 0 && (v18->mUnk_30 -= b32[v10]) < -data_02131894[v10]) {
                         v18->mUnk_01 |= 1;
                     }
                     v15++;
@@ -131,7 +106,6 @@ s32 func_0211d2d8(void) {
                 } while (v15 < v19);
             }
         }
-        v11 += 0xa0;
         v20 = v10 + 1;
         v10 = v20;
         v9++;
@@ -154,7 +128,7 @@ s32 func_0211d2d8(void) {
                     if (v27 > 0) {
                         do {
                             v28 = data_0215a080;
-                            v29 = (struct Unk021249c8 *) v28->mUnk_190[v28->mUnk_12].mUnk_00[v26];
+                            v29 = v28->mUnk_190[v28->mUnk_12].mUnk_00[v26];
                             v26++;
                             v29->mUnk_01 |= 1;
                         } while (v26 < v27);
@@ -180,8 +154,8 @@ s32 func_0211d2d8(void) {
                     v38 = -(0xf000 - v33);
                     do {
                         v39 = data_0215a080;
-                        v40 = (struct Unk021249c8 *) v39->mUnk_190[v39->mUnk_12].mUnk_00[v35];
-                        v41 = (struct Unk021249c8 *) v39->mUnk_190[data_021318c4[v39->mUnk_14].mUnk_10].mUnk_00[v35];
+                        v40 = v39->mUnk_190[v39->mUnk_12].mUnk_00[v35];
+                        v41 = v39->mUnk_190[data_021318c4[v39->mUnk_14].mUnk_10].mUnk_00[v35];
                         v40->mUnk_01 &= ~1;
                         func_020ca7ac(v41, (0x1f - ((s16) data_0215a080->mUnk_10 >> 2)) & 0xff);
                         func_020ca7ac(v40, ((s16) data_0215a080->mUnk_10 >> 2) & 0xff);
@@ -198,8 +172,8 @@ s32 func_0211d2d8(void) {
                     v44 = 0;
                     do {
                         v45 = data_0215a080;
-                        v46 = (struct Unk021249c8 *) v45->mUnk_190[data_021318c4[v45->mUnk_14].mUnk_10].mUnk_00[v42];
-                        v47 = (struct Unk021249c8 *) v45->mUnk_190[v45->mUnk_12].mUnk_00[v42];
+                        v46 = v45->mUnk_190[data_021318c4[v45->mUnk_14].mUnk_10].mUnk_00[v42];
+                        v47 = v45->mUnk_190[v45->mUnk_12].mUnk_00[v42];
                         v42++;
                         v46->mUnk_01 |= 1;
                         v47->mUnk_38 = v44;
@@ -214,7 +188,7 @@ s32 func_0211d2d8(void) {
         }
     }
     v49 = 0;
-    v50 = (u8 *) &data_0213187c;
+    v50 = data_0213187c.mUnk_00;
     v51 = 0;
     v52 = 0;
     v53 = -0x64000;
@@ -224,28 +198,25 @@ s32 func_0211d2d8(void) {
         if (v54 >= 0 && (v55 = b28) >= 0) {
             v56 = *v50;
             v57 = -0x64000;
-            v58 = (s32) data_0215a080 + v51;
             v59 = 0;
-            v60 = v58;
             do {
                 v61 = 0;
                 if (v56 > 0) {
                     do {
-                        v62 = *(struct Unk021249c8 **) ((u8 *) v60 + (v61 << 2) + 0x50);
+                        v62 = data_0215a080->mUnk_50[v49][v59].mUnk_00[v61];
                         if (v62 != 0 && (v62->mUnk_01 & 1) == 0 && (v63 = v62->mUnk_30) > v57) {
                             v57 = v63;
                         }
                         v61++;
                     } while (v61 < v56);
                 }
-                v60 += 0x14;
                 v59++;
             } while (v59 < 8);
             if (v49 == 0) {
                 v64 = data_02131888[v49];
                 v65 = v64 >> 1;
                 if (v57 <= v64 + (v64 >> 1)) {
-                    v66 = *(struct Unk021249c8 **) ((u8 *) v58 + v54 * 0x14 + (v55 << 2) + 0x50);
+                    v66 = data_0215a080->mUnk_50[v49][v54].mUnk_00[v55];
                     v66->mUnk_01 &= ~1;
                     v67 = data_0215a080;
                     v68 = v67->mUnk_254 * 0x10dcd + 1;
@@ -259,7 +230,7 @@ s32 func_0211d2d8(void) {
                 v71 = data_02131888[v49];
                 v72 = v71 >> 1;
                 if (v57 <= v72) {
-                    v73 = *(struct Unk021249c8 **) ((u8 *) v58 + v54 * 0x14 + (v55 << 2) + 0x50);
+                    v73 = data_0215a080->mUnk_50[v49][v54].mUnk_00[v55];
                     v73->mUnk_01 &= ~1;
                     v74 = data_0215a080;
                     v75 = v74->mUnk_254 * 0x10dcd + 1;

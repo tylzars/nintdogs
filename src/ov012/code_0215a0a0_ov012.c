@@ -112,7 +112,7 @@ struct Unk02159e2c *func_ov012_0215a4dc(struct Unk0207d42cB **a0) {
     func_020ca2ec();
     func_020c9154((struct Unk020c90bc *) b0);
     v1 = func_020c90bc(a0, (struct Unk020c90bc *) b0);
-    v2 = func_020ca604((s32) v1);
+    v2 = func_020ca604(v1);
     v2->mUnk_3c = 0;
     v2->mUnk_40 = 0x400;
     v2->mUnk_44 = 0;

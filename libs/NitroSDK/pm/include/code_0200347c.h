@@ -364,7 +364,7 @@ struct Unk020edc34 {
     /* 85c */ s32 mUnk_85c;
     /* 860 */ s32 mUnk_860;
     /* 864 */ s32 mUnk_864;
-    /* 868 */ struct Unk02159eb4 *mUnk_868;
+    /* 868 */ s32 mUnk_868;
     /* 86c */ s32 mUnk_86c;
     /* 870 */ s32 mUnk_870;
     /* 874 */ s32 mUnk_874;

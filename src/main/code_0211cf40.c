@@ -14,9 +14,9 @@
 #include "main/code_0211c2b4.h"
 #include "ov000/code_0215a0a0_ov000.h"
 
-// non-matching: size: 24 bytes larger (0x3b0 vs 0x398); 112 words differ (first +0x4)
+// non-matching: size: 12 bytes larger (0x3a4 vs 0x398); 111 words differ (first +0x4)
 void func_0211cf40(void) {
-    s32 v1;
+    struct Unk0215a070 *v1;
     struct Unk0215a070 *v2;
     struct Unk0215a080 *v3;
     s32 v4;
@@ -28,9 +28,9 @@ void func_0211cf40(void) {
     struct Unk0215a080 *v10;
     s16 v11;
     void *v12;
-    s32 v13;
+    struct Unk0215a070 *v13;
     struct Unk0215a080 *v14;
-    s32 v15;
+    struct Unk0215a070 *v15;
     struct Unk0215a080 *v16;
     struct Unk02081174 *v17;
     s32 v18;
@@ -42,14 +42,9 @@ void func_0211cf40(void) {
     s32 v24;
     s32 v25;
 
-    v1 = (s32) data_0215a070;
-    if (v1 != 0) {
-        v2 = (struct Unk0215a070 *) (*(s32 *) v1);
-    }
+    v1 = data_0215a070;
+    v2 = v1 ? v1->mUnk_00.mUnk_00 : 0;
     v3 = data_0215a080;
-    if (v1 == 0) {
-        v2 = 0;
-    }
     if (v3->mUnk_2c == 0) {
         return;
     }
@@ -65,7 +60,7 @@ void func_0211cf40(void) {
     v8 = data_0215a080;
     v9 = v8->mUnk_3c;
     if (v9 != 0) {
-        *(s32 *) ((u8 *) v9 + 0x20) = ((Vec3 *) &v8->mUnk_1c)->x + (*v9->mUnk_14.mUnk_04)->mUnk_04;
+        v9->mUnk_20 = ((Vec3 *) &v8->mUnk_1c)->x + (*v9->mUnk_14.mUnk_04)->mUnk_04;
     }
     v10 = data_0215a080;
     if (((Vec3 *) &v10->mUnk_1c)->x >= -0x1e000 || v10->mUnk_42 != 0) {
@@ -77,16 +72,10 @@ void func_0211cf40(void) {
                 }
             }
             if (func_020dc3d4(v12, &data_0215a080->mUnk_1c, 0x1000) != 0) {
-                v13 = (s32) data_0215a070;
+                v13 = data_0215a070;
                 v14 = data_0215a080;
-                if (v13 != 0) {
-                    v13 = *(s32 *) v13;
-                }
-                v15 = (s32) v14->mUnk_2c;
-                if (v13 == 0) {
-                    v13 = 0;
-                }
-                func_02081174(v13, v15);
+                v15 = v13 ? v13->mUnk_00.mUnk_00 : 0;
+                func_02081174((s32) v15, (s32) v14->mUnk_2c);
                 ((Vec3 *) &data_0215a080->mUnk_1c)->y = 0;
                 data_0215a080->mUnk_2c = func_0208129c(v2, 0x30, (struct Unk0208129c *) &data_0215a080->mUnk_1c);
                 v16 = data_0215a080;

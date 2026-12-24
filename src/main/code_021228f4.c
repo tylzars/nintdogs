@@ -32,7 +32,7 @@
 #include "screen_data_unpack.h"
 #include "registers.h"
 
-// non-matching: size, frame: 40 bytes larger (0x578 vs 0x57c); 108 words differ (first +0x4)
+// non-matching: size, frame: 4 bytes smaller (0x578 vs 0x57c); 99 words differ (first +0x4)
 void func_02122d54(struct Unk021229f8 *a0) {
     struct Unk021229f8 *v1;
     struct Unk02122d54 *v2;
@@ -42,17 +42,8 @@ void func_02122d54(struct Unk021229f8 *a0) {
     void *v7;
     void *v8;
     NNSG2dBinaryFileHeader *v9;
-    s32 v10;
     s32 v11;
-    s32 v12;
-    s32 v13;
-    s32 v14;
-    s32 v15;
-    s32 v16;
     s32 v17;
-    struct Unk02122d54B *v18;
-    struct Unk02122d54B **v19;
-    s32 v20;
     s32 v21;
     u8 *v22;
     u8 *v23;
@@ -80,8 +71,8 @@ void func_02122d54(struct Unk021229f8 *a0) {
     s32 v45;
     struct Unk021229f8 *v46;
     struct Unk021229f8 *v47;
-    u8 b60[6];
-    u8 b66[6];
+    struct Unk0214bbac b60;
+    struct Unk0214bbac b66;
     struct Unk020c6c18Z b72;
     struct Unk02122d54B *b84[3];
     u16 b96[14];
@@ -89,8 +80,8 @@ void func_02122d54(struct Unk021229f8 *a0) {
     struct Unk02123cfc_108 b152;
 
     v1 = a0;
-    v2 = (struct Unk02122d54 *) func_020cd9cc(a0->mUnk_1ca8);
-    v3 = (struct Unk02122d54 *) func_020cd9cc(v1->mUnk_1ca8);
+    v2 = func_020cd9cc(a0->mUnk_1ca8);
+    v3 = func_020cd9cc(v1->mUnk_1ca8);
     b84[0] = 0;
     b84[1] = 0;
     b84[2] = 0;
@@ -107,41 +98,18 @@ void func_02122d54(struct Unk021229f8 *a0) {
     func_0210334c(2, v7);
     func_021032f0(2, v9);
     func_020f2774();
-    v10 = data_0214bbac[1];
-    b60[0] = data_0214bbac[0];
-    b60[1] = v10;
+    b60 = data_0214bbac;
     v11 = 0;
-    v12 = data_0214bbac[3];
-    b60[2] = data_0214bbac[2];
-    b60[3] = v12;
-    v13 = data_0214bbac[5];
-    b60[4] = data_0214bbac[4];
-    b60[5] = v13;
-    v14 = data_0214bbb4[1];
-    b66[0] = data_0214bbb4[0];
-    b66[1] = v14;
-    v15 = data_0214bbb4[3];
-    b66[2] = data_0214bbb4[2];
-    b66[3] = v15;
-    v16 = data_0214bbb4[5];
-    b66[4] = data_0214bbb4[4];
+    b66 = data_0214bbb4;
     v17 = 0;
-    b66[5] = v16;
-    v18 = v3->mUnk_68;
-    v19 = b84;
-    do {
-        v17++;
-        v20 = v3->mUnk_68[0].mUnk_00;
-        v3 = (struct Unk02122d54 *) ((u8 *) v3 + 0x14);
-        if (v20 != 0xffff) {
-            v19[v11] = v18;
-            v11++;
+    for (v17 = 0; v17 < 3; v17++) {
+        if (v3->mUnk_68[v17].mUnk_00 != 0xffff) {
+            b84[v11++] = &v3->mUnk_68[v17];
         }
-        v18++;
-    } while (v17 < 3);
+    }
     v21 = 0;
-    v22 = b60;
-    v23 = b66;
+    v22 = b60.mUnk_00;
+    v23 = b66.mUnk_00;
     v24 = 0;
     v25 = 0;
     v26 = 0xa;
@@ -412,6 +380,6 @@ struct Unk020edc34 *func_021228f4(void) {
     struct Unk020edc34 *v1;
 
     v1 = &(*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00->mUnk_4000;
-    v1->mUnk_868 = (struct Unk02159eb4 *) 0x1;
+    v1->mUnk_868 = 1;
     return v1;
 }

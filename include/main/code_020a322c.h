@@ -16,6 +16,18 @@ struct Unk020a322cU {
     /* c83c */ s32 mUnk_c83c;
 };
 
+struct Unk020a322cV {
+    /* 0 */ s32 mUnk_00;
+    /* 4 */ s32 mUnk_04;
+};
+
+struct Unk020a322cT {
+    /* 0 */ u16 mUnk_00;
+    /* 2 */ u16 mUnk_02;
+    /* 4 */ u16 mUnk_04;
+    /* 6 */ u16 mUnk_06;
+};
+
 struct Unk020a322cZ {
     /* 0 */ s32 pad_00[1];
     /* 4 */ s32 mUnk_04;
@@ -36,7 +48,10 @@ struct Unk020a322cW {
     /* 0010 */ s32 mUnk_10;
     /* 0014 */ s32 pad_14[2];
     /* 001c */ s32 mUnk_1c;
-    /* 0020 */ s32 pad_20[51];
+    /* 0020 */ s32 pad_20[1];
+    /* 0024 */ struct Unk020a322cV mUnk_24[5];
+    /* 004c */ struct Unk020a322cT mUnk_4c[8];
+    /* 008c */ s32 pad_8c[24];
     /* 00ec */ struct Unk020a322cY mUnk_ec;
     /* 00fc */ s32 pad_fc[8];
     /* 011c */ struct Unk020a322cX mUnk_11c;

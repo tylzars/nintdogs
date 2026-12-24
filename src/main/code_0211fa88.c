@@ -34,7 +34,7 @@ struct Unk020edc34 *func_0211fdb4(struct Unk0211fdb4 *a0) {
         func_020cf134(a0->mUnk_74);
     }
     v1 = &(*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00->mUnk_4000;
-    v1->mUnk_868 = (struct Unk02159eb4 *) 0x1;
+    v1->mUnk_868 = 1;
     return v1;
 }
 
@@ -95,7 +95,7 @@ void func_0211fa88(struct Unk0211fa88 *a0) {
         v8++;
     } while (v9 < 0xb);
     v11 = 0;
-    v12 = &data_02131990;
+    v12 = data_02131990;
     for (v13 = 0; v13 < 3; v13++) {
         func_02102c14(2, *v12, v11);
         v14 = data_02131998[v13].mUnk_00;
@@ -106,7 +106,7 @@ void func_0211fa88(struct Unk0211fa88 *a0) {
         func_02102ecc(2, v15, v11, a0->mUnk_3c << 4 >> 0x10);
         v12++;
     }
-    v16 = &data_02131990;
+    v16 = data_02131990;
     v17 = 0;
     v18 = 0;
     v19 = 0;

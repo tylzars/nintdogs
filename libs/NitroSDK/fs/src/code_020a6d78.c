@@ -489,7 +489,7 @@ void func_020a6ff8(s32 a0, s32 (*a1)()) {
 void func_020a6df8(void) {
     s32 v1;
     s16 v2;
-    struct Unk020c8354 *v3;
+    struct Unk02159e0c *v3;
     s32 v4;
     s32 v5;
     s32 v6;
@@ -514,7 +514,7 @@ void func_020a6df8(void) {
     v2 = 0;
     if (v1 > 0) {
         do {
-            v3 = (struct Unk020c8354 *) (*(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_021555f8) + 0x28));
+            v3 = (struct Unk02159e0c *) (*(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_021555f8) + 0x28));
             v4 = *(s32 *) ((u8 *) v3 + v2 * 0xc + 0x1b0);
             v5 = func_020c8354(v3, v2);
             v2++;

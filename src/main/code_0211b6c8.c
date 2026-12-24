@@ -139,9 +139,8 @@ void func_0211b6c8(struct Unk0211b6c8Y *a0) {
                         }
                         break;
                 }
-                func_02107ebc((struct Unk02107b64 *) a0->mUnk_2c, 2, data_02131854[d].mUnk_00[e + 1 >> 1], 1, 1, 2, 0,
-                              0, 0, 0xa, 0);
-                func_02107e14((struct Unk02107b64 *) a0->mUnk_2c, (s16) a, (s16) b);
+                func_02107ebc(&a0->mUnk_2c, 2, data_02131854[d].mUnk_00[e + 1 >> 1], 1, 1, 2, 0, 0, 0, 0xa, 0);
+                func_02107e14(&a0->mUnk_2c, (s16) a, (s16) b);
                 a0->mUnk_28 = d;
                 a0->mUnk_29 = f;
                 a0->mUnk_68[a0->mUnk_28] = a0->mUnk_29;
@@ -167,8 +166,8 @@ void func_0211b6c8(struct Unk0211b6c8Y *a0) {
                     func_0208ff8c(g);
                 }
                 if (g != -1) {
-                    func_02107ebc((struct Unk02107b64 *) a0->mUnk_2c, 2, data_02131838[g], 1, 4, 5, 0, 0, 0, 0xa, 0xa);
-                    func_02107e14((struct Unk02107b64 *) a0->mUnk_2c, (s16) a, (s16) b);
+                    func_02107ebc(&a0->mUnk_2c, 2, data_02131838[g], 1, 4, 5, 0, 0, 0, 0xa, 0xa);
+                    func_02107e14(&a0->mUnk_2c, (s16) a, (s16) b);
                     a0->mUnk_2a = g;
                     a0->mUnk_04 = 4;
                 }
@@ -176,7 +175,7 @@ void func_0211b6c8(struct Unk0211b6c8Y *a0) {
             break;
         case 4:
             if (a0->mUnk_2a != -1) {
-                if (func_02107d0c((struct Unk02107b64 *) a0->mUnk_2c) != 0) {
+                if (func_02107d0c(&a0->mUnk_2c) != 0) {
                     if (a0->mUnk_2a == 0 && a0->mUnk_e8 == 0 && (u32) ((s8) (a0->mUnk_94 - 1) & 0xff) <= 1) {
                         if (func_020c8d30() != 0 && func_020c0ab8() != 0) {
                             func_020d2c64(0xb, 0x30a2, 0, 0, 0);
@@ -194,7 +193,7 @@ void func_0211b6c8(struct Unk0211b6c8Y *a0) {
                         func_0208ff8c(0x3d);
                     }
                 }
-            } else if (func_02107d0c((struct Unk02107b64 *) a0->mUnk_2c) != 0) {
+            } else if (func_02107d0c(&a0->mUnk_2c) != 0) {
                 a0->mUnk_04 = 3;
             }
             break;

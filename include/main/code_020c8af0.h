@@ -3,15 +3,15 @@
 #include "types.h"
 #include "model_set_and_texture_getters.h"
 #include "render_object_resources_2.h"
+#include "code_020703a4.h"
 
 struct Unk0207c8e0;
-struct Unk0207d1a0;
 struct Unk0207d42cB;
 struct Unk020c8b58W;
-struct Unk020c8cb8;
 struct Unk020c8d14;
 struct Unk020c8e10Z;
 struct Unk020c90bc;
+struct Unk021249c8;
 struct Unk020c9250;
 struct Unk020c9250B;
 struct Unk020c93d4;
@@ -19,21 +19,14 @@ struct Unk020c9518;
 struct Unk020c9518B;
 struct Unk020c9518C;
 struct Unk020c95fcV;
-struct Unk020c9ffcZ;
 struct Unk020ca3a8;
 struct Unk020ca6f4;
 struct Unk0213cc90;
 struct Unk02159e0c;
 struct Unk02159e10;
-struct Unk02159e18;
 struct Unk02159e28;
 
 struct Unk0207c8e0 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-};
-
-struct Unk020c8cb8 {
     /* 0 */ s32 mUnk_00;
     /* 4 */ s32 mUnk_04;
 };
@@ -51,8 +44,8 @@ struct Unk020c8e10Z {
 struct Unk020c90bc {
     /* 0 */ u16 mUnk_00;
     /* 2 */ u16 mUnk_02;
-    /* 4 */ s32 (*mUnk_04)();
-    /* 8 */ s32 (*mUnk_08)();
+    /* 4 */ struct Unk021249c8 *(*mUnk_04)();
+    /* 8 */ struct Unk021249c8 *(*mUnk_08)();
 };
 
 struct Unk020c9250B {
@@ -91,25 +84,13 @@ struct Unk020c9518C {
     /* 18 */ u8 mUnk_18;
 };
 
-struct Unk020c9ffcZ {
-    /* 00 */ s32 pad_00[5];
-    /* 14 */ s32 (*mUnk_14)();
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ u8 mUnk_1c[0x8];
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ u16 mUnk_28;
-    /* 2a */ u16 mUnk_2a;
-    /* 2c */ u16 mUnk_2c;
-    /* 2e */ u16 mUnk_2e;
-};
-
 struct Unk020ca6f4 {
     /* 00 */ u8 pad_00[0x1c];
     /* 1c */ s32 mUnk_1c;
     /* 20 */ s32 mUnk_20;
-    /* 24 */ u8 mUnk_24[0xc];
-    /* 30 */ u8 mUnk_30[0xc];
-    /* 3c */ u8 mUnk_3c[0x4];
+    /* 24 */ NNSFndList mUnk_24;
+    /* 30 */ NNSFndList mUnk_30;
+    /* 3c */ NNSFndList mUnk_3c;
 };
 
 struct Unk02159e10 {
@@ -118,13 +99,8 @@ struct Unk02159e10 {
     /* 4 */ u16 mUnk_04;
 };
 
-struct Unk02159e18 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-};
-
 struct Unk02159e28 {
-    /* 00 */ struct Unk0207d1a0 *mUnk_00;
+    /* 00 */ NNSFndList *mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ struct Unk020c9250 *mUnk_08;
     /* 0c */ s32 mUnk_0c;
@@ -143,7 +119,7 @@ extern u8 data_02142a48[];
 extern u8 data_02142a54[];
 extern struct Unk02159e0c *data_02159e0c;
 extern struct Unk02159e10 data_02159e10;
-extern struct Unk02159e18 data_02159e18;
+extern struct Unk020c8d14 data_02159e18;
 extern s32 (*data_02159e20)();
 extern struct Unk02159e28 *data_02159e28;
 extern u8 data_027c0860[];
@@ -151,7 +127,7 @@ extern u8 data_027c0860[];
 void func_020c8af0(struct Unk02159e0c *a0);
 struct Unk020c8b58W *func_020c8b58(void *a0);
 void func_020c8c80(void);
-s32 func_020c8cb8(struct Unk020c8cb8 *a0);
+s32 func_020c8cb8(struct Unk020c8d14 *a0);
 void func_020c8d14(struct Unk020c8d14 *a0);
 s32 func_020c8d30(void);
 void func_020c8d3c(void *a0);

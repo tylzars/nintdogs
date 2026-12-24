@@ -141,7 +141,7 @@ void *func_ov015_0215a678(struct Unk0207d42cB **a0) {
     b4.mUnk_08 = (s32(*)()) func_02112180;
     v3 = func_020c90bc(a0, (struct Unk020c90bc *) (&b4));
     data_ov015_0215ab88 = v3;
-    v4 = func_020ca604((s32) v3);
+    v4 = func_020ca604(v3);
     v4->mUnk_3c = 0;
     v4->mUnk_40 = -0x400;
     v4->mUnk_44 = 0;
@@ -151,7 +151,7 @@ void *func_ov015_0215a678(struct Unk0207d42cB **a0) {
     VEC_Subtract((Vec3 *) (&v4->mUnk_3c), (Vec3 *) (&v4->mUnk_30), (Vec3 *) (&v4->mUnk_48));
     v5 = &v4->mUnk_48;
     func_02006a20(v5, v5);
-    v6 = func_020ca5d4((s32) data_ov015_0215ab88, 0);
+    v6 = func_020ca5d4(data_ov015_0215ab88, 0);
     v7 = (struct Unkov015_0215a678X *) func_020caa6c(a0, 0x88, v1);
     NNS_G3dRenderObjSetCallBack((NNSG3dRenderObj *) (v7->mUnk_1c + 4), (NNSG3dSbcCallBackFunc) func_ov015_0215aa40, 0,
                                 4, 2);
@@ -249,10 +249,10 @@ void func_ov015_0215a144(void) {
     Vec3 b2;
 
     func_020ca618(data_ov015_0215ab8c->mUnk_00);
-    v8 = func_020ca604((s32) data_ov015_0215ab88);
+    v8 = func_020ca604(data_ov015_0215ab88);
     G3i_LookAt_((Vec3 *) &v8->mUnk_30, &v8->mUnk_54, (Vec3 *) &v8->mUnk_3c, 1, &b5);
     func_02111f1c((u8 *) &b5);
-    v1 = func_020ca604((s32) data_ov015_0215ab88);
+    v1 = func_020ca604(data_ov015_0215ab88);
     b1 = data_ov015_0215ab5c;
     v3 = 0;
     v2 = 0;
@@ -280,7 +280,7 @@ void func_ov015_0215a144(void) {
     VEC_CrossProduct(&v1->mUnk_48, &v1->mUnk_60, &v1->mUnk_54);
     VEC_Subtract((Vec3 *) &v1->mUnk_30, (Vec3 *) &v1->mUnk_3c, &b0);
     func_01ff832c(-VEC_Mag(&b0), &v1->mUnk_48, (Vec3 *) &v1->mUnk_3c, (Vec3 *) &v1->mUnk_30);
-    v9 = func_020ca604((s32) data_ov015_0215ab88);
+    v9 = func_020ca604(data_ov015_0215ab88);
     v4 = 0;
     if ((u16) (data_0214d5fc.mUnk_02 & 2) != 0) {
         v4 = -0x333;
@@ -290,7 +290,7 @@ void func_ov015_0215a144(void) {
     }
     v9->mUnk_34 += v4;
     v9->mUnk_40 += v4;
-    v9 = func_020ca604((s32) data_ov015_0215ab88);
+    v9 = func_020ca604(data_ov015_0215ab88);
     v5 = 0;
     if ((u16) (data_0214d5fc.mUnk_02 & 0x200) != 0) {
         v5 = -0x333;
@@ -319,8 +319,8 @@ void func_ov015_0215a144(void) {
         }
     }
     func_02111f58();
-    func_020ca5ec((s32) data_ov015_0215ab88, 0);
-    func_020ca5ec((s32) data_ov015_0215ab88, 1);
+    func_020ca5ec(data_ov015_0215ab88, 0);
+    func_020ca5ec(data_ov015_0215ab88, 1);
     if (data_ov015_0215ab40.x != 0 || data_ov015_0215ab40.y != 0 || data_ov015_0215ab40.z != 0) {
         VEC_Fx16Normalize(&data_ov015_0215ab40, &b6);
     }

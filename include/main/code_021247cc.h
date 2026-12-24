@@ -11,7 +11,6 @@ struct Unk02124a00;
 struct Unk02124a64Y;
 struct Unk02124a64Z;
 struct Unk02131aa0;
-struct Unk02131acc;
 
 struct Unk021247ccB {
     /* 0 */ s32 mUnk_00;
@@ -57,14 +56,8 @@ struct Unk02131aa0 {
     /* 0 */ u8 mUnk_00[3];
 };
 
-struct Unk02131acc {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-};
-
 extern struct Unk02131aa0 data_02131aa0;
-extern struct Unk02131acc data_02131acc;
+extern s32 data_02131acc[3];
 
 void func_021247cc(void *a0);
 void func_021248fc(struct Unk021247cc *a0);

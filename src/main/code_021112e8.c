@@ -43,7 +43,7 @@ void func_02111dac(struct Unk020c4238 *a0, struct Unk0207d42cB **a1) {
     a0->mUnk_214 = func_020038a8((s32 *) a1, 4);
     v1 = a0->mUnk_214;
     v1->mUnk_00 = func_0211a1e4(0x1a);
-    func_0211a140(0x1a, (struct Unk0211a140X *) a0);
+    func_0211a140(0x1a, a0);
     a0->mUnk_a6 = 2;
 }
 
@@ -250,7 +250,7 @@ void func_02111844(struct Unk020a7924 *a0, s32 *a1) {
         } while (v2 < 7);
     }
     v1->mUnk_00 = func_0211a1e4(0x21);
-    func_0211a140(0x21, (struct Unk0211a140X *) a0);
+    func_0211a140(0x21, (struct Unk020c4238 *) a0);
     a0->mUnk_20 = a0->mUnk_20 | 0x10;
 }
 

@@ -42,7 +42,7 @@ void *func_ov027_0215a52c(struct Unk0207d42cB **a0) {
     func_020ca2ec();
     func_020c9154((struct Unk020c90bc *) b0);
     v2 = func_020c90bc(a0, (struct Unk020c90bc *) b0);
-    v3 = func_020ca604((s32) v2);
+    v3 = func_020ca604(v2);
     v3->mUnk_3c = 0;
     v3->mUnk_40 = 0x400;
     v3->mUnk_44 = 0;
@@ -52,7 +52,7 @@ void *func_ov027_0215a52c(struct Unk0207d42cB **a0) {
     VEC_Subtract((Vec3 *) (&v3->mUnk_3c), (Vec3 *) (&v3->mUnk_30), (Vec3 *) (&v3->mUnk_48));
     v4 = &v3->mUnk_48;
     func_02006a20(v4, v4);
-    v5 = func_020ca5d4((s32) v2, 0);
+    v5 = func_020ca5d4(v2, 0);
     func_020ca4f4(v5, func_020caa6c(a0, 0x88, v1));
     return v2;
 }

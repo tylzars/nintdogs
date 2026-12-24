@@ -251,8 +251,8 @@ void func_020c9180(void *a0, NNSG3dResFileHeader *a1) {
 void func_020c9154(struct Unk020c90bc *a0) {
     a0->mUnk_00 = 1;
     a0->mUnk_02 = 0;
-    a0->mUnk_04 = (s32(*)()) func_020c9dfc;
-    a0->mUnk_08 = (s32(*)()) func_020c9ffc;
+    a0->mUnk_04 = (struct Unk021249c8 * (*) ()) func_020c9dfc;
+    a0->mUnk_08 = (struct Unk021249c8 * (*) ()) func_020c9ffc;
 }
 
 // non-matching: order: 1 word differs (first +0x44)
@@ -262,15 +262,15 @@ void *func_020c90bc(struct Unk0207d42cB **a0, struct Unk020c90bc *a1) {
 
     v1 = func_020038a8((s32 *) a0, 0x48);
     func_020ca6f4(v1);
-    func_020ca6c8((s32) v1, (struct Unk021249c8 *) a1->mUnk_04(a0));
+    func_020ca6c8(v1, a1->mUnk_04(a0));
     v2 = 0;
     if (a1->mUnk_00 > 0) {
         do {
-            func_020ca69c((s32) v1, (struct Unk021249c8 *) a1->mUnk_08(a0, v2));
+            func_020ca69c(v1, a1->mUnk_08(a0, v2));
             v2++;
         } while (v2 < a1->mUnk_00);
     }
-    func_020ca670((s32) v1, func_020c9f38(a0));
+    func_020ca670(v1, func_020c9f38(a0));
     return v1;
 }
 
@@ -278,7 +278,7 @@ void *func_020c90bc(struct Unk0207d42cB **a0, struct Unk020c90bc *a1) {
 void func_020c9060(void) {
     s32 v1;
     u16 b0;
-    u8 b2[82];
+    OwnerInfo b2;
 
     b0 = 0;
     v1 = b0;
@@ -286,7 +286,7 @@ void func_020c9060(void) {
     data_02159e10.mUnk_02 = 0;
     data_02159e10.mUnk_04 = 1;
     MIi_CpuClear16(v1, &data_02159e18, 8);
-    OS_GetOwnerInfo((OwnerInfo *) b2);
+    OS_GetOwnerInfo(&b2);
     data_02159e10.mUnk_04 = 1;
 }
 
@@ -433,17 +433,12 @@ s32 func_020c8d30(void) {
     return func_020643cc();
 }
 
-// non-matching: regs, sched: 4 words differ (first +0x0)
 void func_020c8d14(struct Unk020c8d14 *a0) {
-    s32 v1;
-
-    v1 = a0->mUnk_04;
-    data_02159e18.mUnk_00 = a0->mUnk_00;
-    data_02159e18.mUnk_04 = v1;
+    data_02159e18 = *a0;
 }
 
 // non-matching: size: 4 bytes smaller (0x58 vs 0x5c); 6 words differ (first +0x0)
-s32 func_020c8cb8(struct Unk020c8cb8 *a0) {
+s32 func_020c8cb8(struct Unk020c8d14 *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -483,7 +478,7 @@ struct Unk020c8b58W *func_020c8b58(void *a0) {
     v1 = func_020038a8(a0, 0x278);
     v1->mUnk_00 = 0;
     v1->mUnk_02 = 0;
-    func_020c9f18((s32) v1->mUnk_04);
+    func_020c9f18(v1->mUnk_04);
     v1->mUnk_28 = func_020034f0(a0, 0xc800);
     NNS_FndRecordStateForFrmHeap(v1->mUnk_28, 0x49464348);
     v2 = 0;

@@ -2,7 +2,9 @@
 
 #include "types.h"
 
-extern u8 data_02131ab8;
+struct Unk0212375c;
+
+extern u8 data_02131ab8[];
 extern u8 data_0214bcf0[];
 extern u8 data_0214bd04[];
 extern u8 data_0214bd18[];
@@ -13,4 +15,4 @@ extern u8 data_0214bd80[];
 extern u8 data_0214bd98[];
 extern u8 data_0214bdb0[];
 
-void func_02124520(s32 a0);
+void func_02124520(struct Unk0212375c *a0);

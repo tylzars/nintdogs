@@ -91,7 +91,7 @@ struct Unk02159e2c *func_ov020_0215a2bc(struct Unk0207d42cB **a0) {
     func_020c9154((struct Unk020c90bc *) ((s32) b0));
     *(s32 *) (b0 + 4) = (s32) func_ov020_0215a468;
     v3 = func_020c90bc(a0, (struct Unk020c90bc *) ((s32) b0));
-    v4 = func_020ca5d4((s32) v3, 0);
+    v4 = func_020ca5d4(v3, 0);
     func_020ca4f4(v4, func_020caa6c(a0, 0x88, v2));
     v5 = func_020caa6c(a0, 0x8c, v1);
     *(s32 *) (v5 + 0x88) = 0;

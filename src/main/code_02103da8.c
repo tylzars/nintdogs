@@ -194,7 +194,7 @@ struct Unk020edc34 *func_02104380(s32 *a0) {
     v1 = func_02003a34();
     if (v1) {
         v1 = &(*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00->mUnk_4000;
-        v1->mUnk_868 = (struct Unk02159eb4 *) 0x1;
+        v1->mUnk_868 = 1;
     }
     return v1;
 }
@@ -239,7 +239,7 @@ struct Unk020edc34 *func_02104240(struct Unk02104240 *a0) {
 
     if (a0->mUnk_08 == 0) {
         v1 = &(*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00->mUnk_4000;
-        v1->mUnk_868 = (struct Unk02159eb4 *) 0x1;
+        v1->mUnk_868 = 1;
         return v1;
     }
     v2 = func_02003a34();
@@ -247,7 +247,7 @@ struct Unk020edc34 *func_02104240(struct Unk02104240 *a0) {
         return v2;
     }
     v3 = &(*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00->mUnk_4000;
-    v3->mUnk_868 = (struct Unk02159eb4 *) 0x1;
+    v3->mUnk_868 = 1;
     return v3;
 }
 

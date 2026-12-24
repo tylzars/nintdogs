@@ -232,7 +232,7 @@ struct Unk02081b5c {
 struct Unk020ce1d4 {
     /* 0 */ s32 mUnk_00;
     /* 4 */ s32 mUnk_04;
-    /* 8 */ u8 pad_08[0x6];
+    /* 8 */ u8 mUnk_08[0x6];
     /* e */ s8 mUnk_0e;
     /* f */ s8 mUnk_0f;
 };

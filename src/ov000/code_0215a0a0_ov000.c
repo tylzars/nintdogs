@@ -90,10 +90,10 @@ void func_ov000_0215a328(s32 a0) {
     func_020c9154(&b4);
     func_02112170(2);
     b4.mUnk_00 = 3;
-    b4.mUnk_08 = (s32(*)()) func_02112180;
+    b4.mUnk_08 = (struct Unk021249c8 * (*) ()) func_02112180;
     v2 = func_020c90bc(v1, &b4);
     data_ov000_0215a620 = v2;
-    v3 = func_020ca604((s32) v2);
+    v3 = func_020ca604(v2);
     v4 = &v3->mUnk_3c;
     v3->mUnk_3c.mUnk_00 = 0;
     v4->mUnk_04 = 0;

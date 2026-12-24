@@ -772,7 +772,7 @@ void func_0203ec80(struct Unk0203ec80E *a0, s32 a1) {
         v5->mUnk_454 = *(s32 *) &data_0213a484[v5->mUnk_93 << 4];
         func_020ca9b8(v5, (struct Unk0207d42cB **) a0->mUnk_6c, 5);
         func_020caa40((struct Unk020caa40 *) v5, a0->mUnk_6c);
-        v5->mUnk_17c[0] = func_020c7a3c((s32) a0, 0);
+        v5->mUnk_17c[0] = func_020c7a3c(a0, 0);
         v3 = v5->mUnk_74;
         func_020c95fc(v3, v5->mUnk_17c[0]);
         func_020c7ab8(a0, 0);

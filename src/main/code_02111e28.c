@@ -481,6 +481,6 @@ void func_02111e28(struct Unk020c4238 *a0, struct Unk0207d42cB **a1) {
     a0->mUnk_214 = func_020038a8((s32 *) a1, 4);
     v1 = a0->mUnk_214;
     v1->mUnk_00 = func_0211a1e4(0x19);
-    func_0211a140(0x19, (struct Unk0211a140X *) a0);
+    func_0211a140(0x19, a0);
     a0->mUnk_a6 = 2;
 }

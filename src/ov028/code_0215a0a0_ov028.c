@@ -313,7 +313,7 @@ void func_ov028_0215a528(void) {
     func_020ca2ec();
     func_020c9154((struct Unk020c90bc *) ((s32) b60));
     v5 = func_020c90bc(v1, (struct Unk020c90bc *) ((s32) b60));
-    v6 = (s32) func_020ca604((s32) v5);
+    v6 = (s32) func_020ca604(v5);
     v7 = (Vec3 *) (v6 + 0x3c);
     *(s32 *) (v6 + 0x3c) = 0;
     *(s32 *) ((u8 *) v7 + 4) = 0x400;

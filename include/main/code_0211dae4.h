@@ -3,7 +3,7 @@
 #include "types.h"
 
 extern u8 data_02131880[];
-extern u8 data_021318ac[];
+extern u8 data_021318ac[][8];
 extern char *data_0214b59c[3][8];
 extern u8 data_0214b5fc[];
 extern u8 data_0214b614[];

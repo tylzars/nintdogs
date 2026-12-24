@@ -92,7 +92,7 @@ void func_0211d8f4(s32 a0, s32 a1, s32 *a2, s32 *a3) {
     }
     v11 = &data_0213187c.mUnk_00[a1];
     do {
-        v12 = (struct Unk021249c8 *) data_0215a080->mUnk_50[a1][*a2].mUnk_00[v9];
+        v12 = data_0215a080->mUnk_50[a1][*a2].mUnk_00[v9];
         if (v12 != 0 && (v12->mUnk_01 & 1) != 0) {
             *a3 = v9;
             v9 = *v11;

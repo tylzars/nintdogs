@@ -6,7 +6,6 @@ struct Unk0211bed4V;
 struct Unk0211bed4W;
 struct Unk0211bed4X;
 struct Unk0211bed4Y;
-struct Unk0211bed4Z;
 
 struct Unk0211bed4Y {
     /* 0 */ s32 mUnk_00;
@@ -36,7 +35,7 @@ struct Unk0211bed4V {
     /* 0029 */ u8 pad_29[0x1];
     /* 002a */ u8 mUnk_2a;
     /* 002b */ u8 pad_2b[0x3d];
-    /* 0068 */ u8 mUnk_68[4];
+    /* 0068 */ s8 mUnk_68[4];
     /* 006c */ struct Unk0211bed4X mUnk_6c;
     /* 007c */ s32 pad_7c[5];
     /* 0090 */ u8 mUnk_90;
@@ -49,11 +48,6 @@ struct Unk0211bed4V {
     /* 00c0 */ struct Unk0211bed4W mUnk_c0;
     /* 00d0 */ s32 pad_d0[1777];
     /* 1c94 */ s32 mUnk_1c94;
-};
-
-struct Unk0211bed4Z {
-    /* 00 */ s32 pad_00[26];
-    /* 68 */ s8 mUnk_68;
 };
 
 extern u8 data_0213183c;

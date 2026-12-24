@@ -296,7 +296,7 @@ struct Unk020ca0b4 {
     /* 04 */ u8 pad_04[0x14];
     /* 18 */ s32 (*mUnk_18)();
     /* 1c */ u8 pad_1c[0x44];
-    /* 60 */ s32 mUnk_60;
+    /* 60 */ MtxFx43 *mUnk_60;
 };
 
 struct Unk020ca0b4B {

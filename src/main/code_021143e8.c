@@ -50,7 +50,7 @@ void func_02114e70(s32 *a0) {
     s32 v1;
 
     data_0215a074 = func_020038a8(a0, 0x1b8);
-    func_020c9f18((s32) &data_0215a074->mUnk_04);
+    func_020c9f18(&data_0215a074->mUnk_04);
     data_0215a074->mUnk_28 = func_020034f0(a0, 0xa000);
     for (v1 = 0; v1 < 3; v1++) {
         data_0215a074->mUnk_30[v1].mUnk_50 = func_020034f0(data_0215a074->mUnk_28, 0x2800);
@@ -142,7 +142,7 @@ s32 func_02114d44(void) {
 }
 
 void func_02114d28(struct Unk02025bfc *a0) {
-    func_020ca670((s32) a0, &data_0215a074->mUnk_04);
+    func_020ca670(a0, &data_0215a074->mUnk_04);
 }
 
 static inline BOOL func_0211493c_inline(FSFile *a0) {

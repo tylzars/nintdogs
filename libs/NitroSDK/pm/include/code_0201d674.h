@@ -72,13 +72,13 @@ struct Unk0201db2c {
 };
 
 struct Unk020c8b58 {
-    /* 00 */ u8 pad_00[0x44];
+    /* 00 */ FSFile mUnk_00;
     /* 44 */ s32 mUnk_44;
     /* 48 */ FSArchive *mUnk_48;
 };
 
 struct Unk020c8b58B {
-    /* 0 */ u16 mUnk_00;
+    /* 0 */ s16 mUnk_00;
     /* 2 */ u16 mUnk_02;
     /* 4 */ s32 mUnk_04;
     /* 8 */ s32 mUnk_08;

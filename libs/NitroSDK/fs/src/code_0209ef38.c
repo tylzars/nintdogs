@@ -169,7 +169,7 @@ void func_0209f674(void) {
 
     v1 = (*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00;
     if (v1->mUnk_11160 == 0) {
-        v1->mUnk_4000.mUnk_868 = (struct Unk02159eb4 *) 0x1;
+        v1->mUnk_4000.mUnk_868 = 1;
     }
 }
 

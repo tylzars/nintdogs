@@ -62,7 +62,7 @@ struct Unk02159e74B *func_020d7f64(void *a0, void *a1) {
     s16 v4;
     s32 v5;
     s32 v6;
-    struct Unk020ce118 *v7;
+    struct Unk020ce154B *v7;
     s16 v8;
     s32 v9;
     s32 v10;

@@ -2,12 +2,12 @@
 
 #include "types.h"
 #include "code_020a54c0.h"
+#include "code_0201d674.h"
 
 struct Unk020a561c;
 struct Unk020b89fcS;
 struct Unk020b89fcU;
 struct Unk020b89fcV;
-struct Unk020b89fcW;
 struct Unk020b89fcX;
 struct Unk020b89fcY;
 struct Unk020b89fcZ;
@@ -28,12 +28,6 @@ struct Unk020b89fcU {
 
 struct Unk020b89fcV {
     /* 0 */ struct Unk020b89fcZ mUnk_00;
-};
-
-struct Unk020b89fcW {
-    /* 00 */ s32 pad_00[1];
-    /* 04 */ s32 mUnk_04[7];
-    /* 20 */ s16 mUnk_20;
 };
 
 struct Unk020b89fcX {

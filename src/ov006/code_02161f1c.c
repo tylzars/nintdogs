@@ -111,7 +111,7 @@ s32 func_ov006_021627e8(s32 *a0) {
     v1 = func_020038a8(a0, 0x158);
     data_ov006_02164260 = v1;
     *(s32 *) (v1) = (s32) a0;
-    func_020c9f18((s32) data_ov006_02164260 + 4);
+    func_020c9f18((u8 *) data_ov006_02164260 + 4);
     v2 = 0;
     data_ov006_02164260->mUnk_28 = (FSArchive *) func_020c78f4(a0, data_ov006_02163ff0, data_ov006_0216400c);
     v4 = 0;
@@ -169,7 +169,7 @@ void func_ov006_021627a8(void) {
 
 // non-matching: order: 1 word differs (first +0xc)
 void func_ov006_0216278c(struct Unk02025bfc *a0) {
-    func_020ca670((s32) a0, data_ov006_02164260 + 4);
+    func_020ca670(a0, data_ov006_02164260 + 4);
 }
 
 // non-matching: order: 1 word differs (first +0x30)

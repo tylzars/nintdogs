@@ -68,7 +68,7 @@ void func_ov025_0215a5d0(void) {
     func_020ca2ec();
     func_020c9154((struct Unk020c90bc *) b60);
     v5 = func_020c90bc(v1, (struct Unk020c90bc *) b60);
-    v6 = func_020ca604((s32) v5);
+    v6 = func_020ca604(v5);
     v7 = &v6->mUnk_3c;
     v6->mUnk_3c.mUnk_00 = 0;
     v7->mUnk_04 = 0x400;

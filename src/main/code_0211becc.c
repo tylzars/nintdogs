@@ -45,7 +45,6 @@ void func_0211bed4(struct Unk0211bed4V *a0) {
     s32 v24;
     s32 v25;
     s32 v26;
-    struct Unk0211bed4Z *v27;
     s32 v28;
     s32 v29;
 
@@ -139,9 +138,8 @@ void func_0211bed4(struct Unk0211bed4V *a0) {
         v25 = 0;
         v26 = *v22;
         if (v26 > 0) {
-            v27 = (struct Unk0211bed4Z *) ((u8 *) a0 + v23);
             do {
-                if (v25 == v27->mUnk_68) {
+                if (v25 == a0->mUnk_68[v23]) {
                     func_02102c14(2, (u16) v21->mUnk_00[v25], 1);
                 } else {
                     func_02102c14(2, (u16) v21->mUnk_00[v25], 0);

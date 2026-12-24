@@ -70,7 +70,7 @@ struct Unk02159e2c *func_ov019_0215ef64(void *a0) {
     func_020ca2ec();
     func_020c9154((struct Unk020c90bc *) b0);
     v7 = func_020c90bc(a0, (struct Unk020c90bc *) b0);
-    v8 = func_020ca604((s32) v7);
+    v8 = func_020ca604(v7);
     v8->mUnk_30 = 0;
     v8->mUnk_34 = 0x4812;
     v8->mUnk_38 = 0x8000;
@@ -85,7 +85,7 @@ struct Unk02159e2c *func_ov019_0215ef64(void *a0) {
     v10 = func_020034f0(a0, 0x7d000);
     data_ov019_0215f6bc.mUnk_cc = v10;
     NNS_FndRecordStateForFrmHeap(v10, 1);
-    v11 = func_020ca5d4((s32) v7, 0);
+    v11 = func_020ca5d4(v7, 0);
     v12 = func_ov019_0215ac70(a0, 0);
     data_ov019_0215f6bc.mUnk_00 = v12;
     func_020ca4f4(v11, v12);

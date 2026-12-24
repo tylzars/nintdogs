@@ -1,11 +1,17 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_02117310.h"
 
 struct Unk020a7924;
 
-extern u8 data_021317dc[];
-extern u8 data_021317ec[];
+struct Unk02117fdcX {
+    /* 00 */ u8 pad_00[0x14];
+    /* 14 */ struct Unk02117e08B mUnk_14;
+};
+
+extern u32 data_021317dc[];
+extern u32 data_021317ec[];
 extern u8 data_0214a318[];
 extern u8 data_0214a32c[];
 

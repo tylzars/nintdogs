@@ -67,7 +67,7 @@ s32 func_020d6654(void) {
         func_ov006_021627e4();
     }
     func_020ca618(data_02159e74->mUnk_08);
-    v6 = (s32) func_020ca604((s32) data_02159e74->mUnk_08);
+    v6 = (s32) func_020ca604(data_02159e74->mUnk_08);
     func_02111f58();
     if ((NNS_G3dGlb.mUnk_fc & 1) == 0) {
         *(volatile s32 *) 0x4000440 = 0;

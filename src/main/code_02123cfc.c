@@ -16,7 +16,7 @@
 #include "main/code_020ff1b4.h"
 #include "main/code_021232d0.h"
 
-// non-matching: size, frame: 120 bytes larger (0x89c vs 0x824); 409 words differ (first +0x4)
+// non-matching: size, frame: 120 bytes larger (0x89c vs 0x824); 386 words differ (first +0x4)
 void func_02123cfc(struct Unk0212375c *a0) {
     u8 *v1;
     u8 *v2;
@@ -102,13 +102,13 @@ void func_02123cfc(struct Unk0212375c *a0) {
 
     NNS_FndFreeByStateToFrmHeap((NNSFndHeapHandle) func_020ff0ac(), 0x4e464948);
     NNS_FndRecordStateForFrmHeap((NNSFndHeapHandle) func_020ff0ac(), 0x4e464948);
-    v1 = &data_02131a9c;
-    v2 = &data_02131a88;
+    v1 = data_02131a9c;
+    v2 = data_02131a88;
     v3 = &b176;
-    v4 = &data_02131a90;
-    v5 = &data_02131a94;
-    v6 = &data_02131a98;
-    v7 = &data_02131a8c;
+    v4 = data_02131a90;
+    v5 = data_02131a94;
+    v6 = data_02131a98;
+    v7 = data_02131a8c;
     v8 = 0;
     v9 = (u16 *) 2;
     v10 = (u16 *) 1;
