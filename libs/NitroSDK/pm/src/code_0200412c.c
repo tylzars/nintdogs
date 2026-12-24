@@ -43,9 +43,9 @@ s32 func_02004170(s32 a0) {
         if (v2->mUnk_0a == 1) {
             G3X_Reset();
         }
-        (*(struct Unk02004170Y *) &data_02134f5c).mUnk_00();
+        data_02134f5c.mUnk_00();
         func_02003fa4();
-        (*(struct Unk02004170Y *) &data_02134f5c).mUnk_0c();
+        data_02134f5c.mUnk_0c();
         v3 = OS_GetTick();
         v4 = data_0214cd98;
         v4->mUnk_28 = v4->mUnk_28 + 1;
@@ -64,18 +64,14 @@ s32 func_02004170(s32 a0) {
 }
 
 s32 func_0200412c(void) {
-    s32 v1;
-    s64 v2;
-    u32 a;
-    u32 b;
-    v1 = *((s32 *) ((u8 *) (&data_0214cd98)));
-    v2 = OS_GetTick();
-    *((s64 *) ((u8 *) v1 + 0xc4)) = v2;
-    if (*((u16 *) ((u8 *) v1 + 0xa)) == 1) {
+    struct Unk02004270Z *v1;
+    s32 (*v2)();
+
+    v1 = data_0214cd98;
+    v1->mUnk_c4 = OS_GetTick();
+    if (v1->mUnk_0a == 1) {
         G3X_Reset();
     }
-    v1 = *((s32 *) ((u8 *) (&data_02134f5c)));
-    b = v1;
-    a = b;
-    return ((s32(*)()) a)(v1);
+    v2 = data_02134f5c.mUnk_00;
+    return v2(v2);
 }

@@ -60,7 +60,7 @@ void func_ov006_0215cdc8(void *a0) {
         b0.y = v1;
         b12.y = v1;
         VEC_Subtract(v10, (Vec3 *) &v0->mUnk_2a0, &b24);
-        if (func_02009d24((struct Unk0206ab00 *) &b24, (struct Unk02009d24 *) &b0, (struct Unk02009d24B *) &b12) == 0) {
+        if (func_02009d24((struct Unk0206ab00 *) &b24, (struct Unk02009c1c *) &b0, (struct Unk02009c1c *) &b12) == 0) {
             v5 = 1;
         }
         if ((data_02159e94->mUnk_84 & 1) != 0) {

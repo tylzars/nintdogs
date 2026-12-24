@@ -97,7 +97,7 @@ struct Unk02004270Z *func_ov022_0215a4e8(struct Unk0207d42cB **a0) {
     b16.mUnk_0a = 1;
     b16.mUnk_1c = 4;
     v1 = (s32) func_0200562c(a0, &b16);
-    func_020055fc((struct Unk020055fc *) (v1 + 0x2c), 1, 0, 0, 1, 5, 1, 0);
+    func_020055fc((struct Unk02005718 *) (v1 + 0x2c), 1, 0, 0, 1, 5, 1, 0);
     func_020d45fc(v1);
     return (struct Unk02004270Z *) v1;
 }

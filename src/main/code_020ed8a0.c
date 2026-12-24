@@ -227,7 +227,7 @@ void func_020eddbc(void) {
     s32 v5;
     s32 v6;
     s32 v7;
-    void *v8;
+    s32 v8;
     s32 v9;
     s32 v10;
     s32 v11;

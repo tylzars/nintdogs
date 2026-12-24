@@ -133,7 +133,7 @@ void func_ov020_0215a170(void) {
     b20.mUnk_18 = 0x10;
     b20.mUnk_10 = 0x40;
     v2 = (s32) func_0200562c(v1, &b20);
-    func_020055fc((struct Unk020055fc *) (v2 + 0x2c), 1, 0, 0, 1, 5, 1, 0);
+    func_020055fc((struct Unk02005718 *) (v2 + 0x2c), 1, 0, 0, 1, 5, 1, 0);
     v3 = func_020038a8(v1, 0x14);
     v3->mUnk_00 = 0;
     v3->mUnk_04 = 0;

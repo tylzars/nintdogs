@@ -139,9 +139,9 @@ void func_ov010_0215b598(void) {
     b20.mUnk_0e = 3;
     b20.mUnk_10 = 0x40;
     v2 = (s32) func_0200562c(v1, &b20);
-    func_020054dc((struct Unk020054dc *) v2, 0, 0);
-    func_020055fc((struct Unk020055fc *) (v2 + 0x2c), 1, 0, 0, 1, 0, 0, 0);
-    func_020055a4((struct Unk020055a4 *) (v2 + 0x2c), 0, 0, 0, 0, 5, 1);
+    func_020054dc((struct Unk0200562c *) v2, 0, 0);
+    func_020055fc((struct Unk02005718 *) (v2 + 0x2c), 1, 0, 0, 1, 0, 0, 0);
+    func_020055a4((struct Unk02005718 *) (v2 + 0x2c), 0, 0, 0, 0, 5, 1);
     for (v3 = 0; v3 < 3; v3++) {
         func_020d1164(v1, 1, (u16) v3);
     }

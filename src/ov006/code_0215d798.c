@@ -295,9 +295,9 @@ void func_ov006_0215d798(void *a0) {
             b20.y = v33;
             b32.y = v33;
             VEC_Subtract(v29, (Vec3 *) &v0->mUnk_2a0, &b44);
-            v34 = func_02009d24((struct Unk0206ab00 *) &b44, (struct Unk02009d24 *) &b20, (struct Unk02009d24B *) &b32);
+            v34 = func_02009d24((struct Unk0206ab00 *) &b44, (struct Unk02009c1c *) &b20, (struct Unk02009c1c *) &b32);
             if ((v34 == 0 || v34 == 3) &&
-                ((v35 = func_02009d24(&v0->mUnk_1a4, (struct Unk02009d24 *) &b20, (struct Unk02009d24B *) &b32)) == 0 ||
+                ((v35 = func_02009d24(&v0->mUnk_1a4, (struct Unk02009c1c *) &b20, (struct Unk02009c1c *) &b32)) == 0 ||
                  v35 == 3)) {
                 v5 = 1;
             }

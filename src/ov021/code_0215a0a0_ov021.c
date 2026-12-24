@@ -68,8 +68,8 @@ void func_ov021_0215a4b4(void) {
     b20.mUnk_0e = 0xf;
     b20.mUnk_10 = 0x70;
     v2 = (s32) func_0200562c(v1, &b20);
-    func_020054cc((struct Unk020054cc *) v2, 0x200010);
-    func_020055fc((struct Unk020055fc *) (v2 + 0x2c), 1, 0, 0, 1, 5, 1, 0);
+    func_020054cc((struct Unk0200562c *) v2, 0x200010);
+    func_020055fc((struct Unk02005718 *) (v2 + 0x2c), 1, 0, 0, 1, 5, 1, 0);
     data_ov021_0215a740 = func_ov021_0215a624(v1);
     func_020042d8((struct Unk02004270Z *) v2);
     GX_LoadOBJ(data_ov021_0215a740->mUnk_10->mUnk_14, 0, 0x4000);
@@ -182,10 +182,10 @@ void func_ov021_0215a1b0(void) {
 }
 
 void func_ov021_0215a184(void) {
-    struct Unk02006c04 *v1;
+    struct Unk02006cb4 *v1;
 
-    v1 = (struct Unk02006c04 *) data_ov021_0215a740->mUnk_08;
-    GX_LoadOAM((void *) v1->mUnk_04, 0, v1->mUnk_00 << 3);
+    v1 = data_ov021_0215a740->mUnk_08;
+    GX_LoadOAM(v1->mUnk_04, 0, v1->mUnk_00 << 3);
 }
 
 s32 func_ov021_0215a0a0(void) {

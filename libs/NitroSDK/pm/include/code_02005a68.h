@@ -3,12 +3,6 @@
 #include "types.h"
 
 struct Unk02005988;
-struct Unk02005a68;
-struct Unk02005a68Y;
-struct Unk02005a68Z;
-struct Unk02005c84;
-struct Unk02005dc0;
-struct Unk02005de4;
 struct Unk02005e08;
 struct Unk02006074Z;
 struct Unk020062a4Z;
@@ -22,16 +16,6 @@ struct Unk0214cf5cB;
 struct Unk0214d5fc;
 struct Unk0214d624;
 struct Unk0214d628B;
-
-struct Unk02005a68Y {
-    /* 00 */ u8 pad_00[0x1a];
-    /* 1a */ s8 mUnk_1a;
-};
-
-struct Unk02005a68Z {
-    /* 00 */ u8 pad_00[0x1a];
-    /* 1a */ s8 mUnk_1a;
-};
 
 struct Unk02005e08 {
     /* 00 */ u16 mUnk_00;
@@ -70,6 +54,7 @@ struct Unk020062a4Z {
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 pad_10[1];
     /* 14 */ s32 mUnk_14;
+    /* 18 */ u16 mUnk_18;
 };
 
 struct Unk0200657c {
@@ -163,11 +148,11 @@ extern struct Unk020062a4Z data_0214d5e0;
 extern struct Unk0214d624 data_0214d624;
 extern struct Unk0214d628B *data_0214d628;
 
-void func_02005a68(struct Unk02005a68 *a0);
-void func_02005c84(struct Unk02005c84 *a0);
+void func_02005a68(struct Unk02005988 *a0);
+void func_02005c84(struct Unk02005988 *a0);
 struct Unk02005988 *func_02005d68(struct Unk02005988 *a0, s32 a1);
-void func_02005dc0(struct Unk02005dc0 *a0, s32 a1);
-void func_02005de4(struct Unk02005de4 *a0, s32 a1);
+void func_02005dc0(struct Unk02005988 *a0, s32 a1);
+void func_02005de4(struct Unk02005988 *a0, s32 a1);
 void func_02005e08(struct Unk02005e08 *a0);
 void func_02005e64(void);
 void func_02005e68(u8 a0, u8 a1, const u8 *a2, ...);

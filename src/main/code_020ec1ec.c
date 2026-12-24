@@ -199,7 +199,7 @@ s32 func_020ec9bc(void) {
     b20.mUnk_10 = 0x70;
     v4 = 1;
     v5 = (struct Unk02004270Z *) func_0200562c(v2, &b20);
-    func_020055fc((struct Unk020055fc *) &v5->mUnk_2c, v4, 0, 0, v4, 5, v4, 0);
+    func_020055fc((struct Unk02005718 *) &v5->mUnk_2c, v4, 0, 0, v4, 5, v4, 0);
     func_020042d8(v5);
     func_020058f0();
     func_020c0aec();

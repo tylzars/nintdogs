@@ -82,10 +82,10 @@ s32 func_ov005_0215bc8c(struct Unk02027b28 *a0, s32 a1) {
     b0.mUnk_00.x = NNS_G3dGlb.mUnk_54;
     b0.mUnk_00.y = v1;
     b0.mUnk_00.z = v2;
-    v3 = func_02009dec((struct Unk0206ab00 *) &b0.mUnk_00, (struct Unk02009dec *) (&a0->mUnk_1a4),
-                       (struct Unk02009decB *) a0->mUnk_18c);
-    v4 = func_02009d24((struct Unk0206ab00 *) &b0.mUnk_00, (struct Unk02009d24 *) (&a0->mUnk_1a4),
-                       (struct Unk02009d24B *) a0->mUnk_18c);
+    v3 = func_02009dec((struct Unk0206ab00 *) &b0.mUnk_00, (struct Unk02009c1c *) (&a0->mUnk_1a4),
+                       (struct Unk02009c1c *) a0->mUnk_18c);
+    v4 = func_02009d24((struct Unk0206ab00 *) &b0.mUnk_00, (struct Unk02009c1c *) (&a0->mUnk_1a4),
+                       (struct Unk02009c1c *) a0->mUnk_18c);
     v5 = data_02159e94->mUnk_7a;
     if (v5 >= 0) {
         v6 = data_021555f8;

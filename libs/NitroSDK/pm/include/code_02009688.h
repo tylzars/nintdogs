@@ -3,14 +3,9 @@
 #include "types.h"
 #include "code_020073e4.h"
 
-struct Unk02009688Z;
+struct Unk02008d74C;
 struct Unk02009bc0;
 struct Unk02009c1c;
-struct Unk02009c1cB;
-struct Unk02009d24;
-struct Unk02009d24B;
-struct Unk02009dec;
-struct Unk02009decB;
 struct Unk02009ea8;
 struct Unk02009f28;
 struct Unk0200db3c;
@@ -20,7 +15,9 @@ struct Unk0203b934_108;
 struct Unk02067cbc;
 struct Unk02067cbcB;
 struct Unk0206ab00;
+struct Unk02081174;
 struct Unk02081b5c;
+struct Unk02081b5cW;
 struct Unk020ce1d4;
 struct Unk020dcb40;
 struct Unk020e85f4B;
@@ -30,10 +27,6 @@ struct Unk0215a054;
 struct Unkov003_021747b4C;
 struct Unkov005_021639d8B;
 
-struct Unk02009688Z {
-    /* 0 */ s32 mUnk_00[3];
-};
-
 struct Unk02009bc0 {
     /* 0 */ s32 mUnk_00;
     /* 4 */ u8 pad_04[0x4];
@@ -41,36 +34,6 @@ struct Unk02009bc0 {
 };
 
 struct Unk02009c1c {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ u8 pad_04[0x4];
-    /* 8 */ s32 mUnk_08;
-};
-
-struct Unk02009c1cB {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ u8 pad_04[0x4];
-    /* 8 */ s32 mUnk_08;
-};
-
-struct Unk02009d24 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ u8 pad_04[0x4];
-    /* 8 */ s32 mUnk_08;
-};
-
-struct Unk02009d24B {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ u8 pad_04[0x4];
-    /* 8 */ s32 mUnk_08;
-};
-
-struct Unk02009dec {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ u8 pad_04[0x4];
-    /* 8 */ s32 mUnk_08;
-};
-
-struct Unk02009decB {
     /* 0 */ s32 mUnk_00;
     /* 4 */ u8 pad_04[0x4];
     /* 8 */ s32 mUnk_08;
@@ -198,6 +161,13 @@ struct Unk0203b934_108 {
     /* 140 */ struct Unk020ce1d4 *mUnk_140;
 };
 
+struct Unk02008d74C {
+    /* 0 */ s32 mUnk_00;
+    /* 4 */ s32 mUnk_04;
+    /* 8 */ s32 mUnk_08;
+    /* c */ s32 mUnk_0c;
+};
+
 struct Unk02067cbc {
     /* 0 */ struct Unk021399dc mUnk_00;
 };
@@ -211,21 +181,43 @@ struct Unk02067cbcB {
     /* 24 */ s32 mUnk_24;
 };
 
+struct Unk02081b5cW {
+    /* 0 */ u16 mUnk_00;
+    /* 2 */ u16 mUnk_02;
+    /* 4 */ u16 mUnk_04;
+};
+
 struct Unk02081b5c {
-    /* 00 */ u8 pad_00[0x18];
-    /* 18 */ s32 **mUnk_18;
-    /* 1c */ s32 mUnk_1c;
+    /* 00 */ u8 pad_00[0x8];
+    /* 08 */ struct Unk02081174 *mUnk_08;
+    /* 0c */ u8 pad_0c[0x4];
+    /* 10 */ struct Unk02081174 *mUnk_10;
+    /* 14 */ u8 pad_14[0x4];
+    /* 18 */ struct Unk02008d74C **mUnk_18;
+    union {
+        /* 1c */ s32 mUnk_1c;
+        struct {
+            /* 1c */ u32 mUnk_1c_0 : 1;
+            /* 1c */ u32 mUnk_1c_1 : 31;
+        };
+    };
     /* 20 */ s32 mUnk_20;
     /* 24 */ s32 mUnk_24;
     /* 28 */ s32 mUnk_28;
     /* 2c */ u8 pad_2c[0x10];
-    /* 3c */ u16 mUnk_3c;
-    /* 3e */ u16 mUnk_3e;
-    /* 40 */ u16 mUnk_40;
+    union {
+        struct {
+            /* 3c */ u16 mUnk_3c;
+            /* 3e */ u16 mUnk_3e;
+            /* 40 */ u16 mUnk_40;
+        };
+        /* 3c */ struct Unk02081b5cW mUnk_3cB;
+    };
     /* 42 */ u8 pad_42[0x2];
     /* 44 */ s32 mUnk_44;
     /* 48 */ s32 mUnk_48;
-    /* 4c */ u8 pad_4c[0x8];
+    /* 4c */ s32 mUnk_4c;
+    /* 50 */ s32 mUnk_50;
     /* 54 */ s32 mUnk_54;
 };
 
@@ -248,7 +240,10 @@ struct Unkov003_021747b4C {
 
 struct Unkov005_021639d8B {
     /* 00 */ u8 pad_00[0x30];
-    /* 30 */ struct Unk021399dc mUnk_30;
+    union {
+        /* 30 */ struct Unk021399dc mUnk_30;
+        /* 30 */ Vec3 mUnk_30B;
+    };
     /* 3c */ struct Unkov003_021747b4C mUnk_3c;
     /* 48 */ struct Unk0200db3c mUnk_48;
     /* 54 */ u8 pad_54[0x18];
@@ -261,8 +256,8 @@ extern struct Unk0203b934_108 *data_02159e94;
 void func_02009688(struct Unk02027b28 *a0);
 void func_02009b0c(void *a0);
 s32 func_02009bc0(struct Unk02009bc0 *a0, struct Unk020285d8B *a1);
-s32 func_02009c1c(struct Unk0206ab00 *a0, struct Unk02009c1c *a1, struct Unk02009c1cB *a2);
-s32 func_02009d24(struct Unk0206ab00 *a0, struct Unk02009d24 *a1, struct Unk02009d24B *a2);
-s32 func_02009dec(struct Unk0206ab00 *a0, struct Unk02009dec *a1, struct Unk02009decB *a2);
+s32 func_02009c1c(struct Unk0206ab00 *a0, struct Unk02009c1c *a1, struct Unk02009c1c *a2);
+s32 func_02009d24(struct Unk0206ab00 *a0, struct Unk02009c1c *a1, struct Unk02009c1c *a2);
+s32 func_02009dec(struct Unk0206ab00 *a0, struct Unk02009c1c *a1, struct Unk02009c1c *a2);
 s32 func_02009ea8(struct Unk02009ea8 *a0, struct Unk0206ab00 *a1);
 s32 func_02009f28(struct Unk02009f28 *a0, struct Unk0206ab00 *a1);

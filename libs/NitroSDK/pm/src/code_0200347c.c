@@ -40,7 +40,7 @@ s32 func_02003fa4(void) {
     s64 v8;
     s64 v9;
     u16 v10;
-    s32 (*v11)();
+    void (*v11)();
     struct Unk02004270Z *v12;
     s32 v13;
     s32 v14;
@@ -101,7 +101,7 @@ s32 func_02003eec(void) {
     s64 v8;
     s32 v9;
 
-    (*(struct Unk02003eecY *) &data_02134f5c).mUnk_0c();
+    data_02134f5c.mUnk_0c();
     v1 = OS_GetTick();
     v2 = data_0214cd98;
     v2->mUnk_28 = v2->mUnk_28 + 1;
@@ -181,8 +181,8 @@ s32 func_02003d80(s32 a0) {
 }
 
 void func_02003d54(void) {
-    func_020059f8((struct Unk020059f8 *) &data_0214ce78);
-    func_020059f8((struct Unk020059f8 *) &data_0214cd9c);
+    func_020059f8(&data_0214ce78);
+    func_020059f8(&data_0214cd9c);
 }
 
 // non-matching: size: 8 bytes larger (0x6c vs 0x64); 5 words differ (first +0x8)
@@ -260,13 +260,13 @@ s32 func_02003aa0(s32 (*a0)(), s32 (*a1)()) {
         if (v2->mUnk_0a == 1) {
             G3X_Reset();
         }
-        (*(struct Unk02003aa0Y *) &data_02134f5c).mUnk_00();
+        data_02134f5c.mUnk_00();
         v1();
         func_02003fa4();
         if (a1 != 0) {
             a1();
         }
-        (*(struct Unk02003aa0Y *) &data_02134f5c).mUnk_0c();
+        data_02134f5c.mUnk_0c();
         v3 = OS_GetTick();
         v4 = data_0214cd98;
         v4->mUnk_28 = v4->mUnk_28 + 1;
@@ -297,9 +297,9 @@ struct Unk020edc34 *func_02003a34(void) {
     return (struct Unk020edc34 *) (data_0214cd9c.mUnk_04 == 0);
 }
 
-void *func_02003a00(void) {
+s32 func_02003a00(void) {
     if (data_0214ce78.mUnk_04 == 2 && data_0214cd9c.mUnk_04 == 2) {
-        return (void *) 1;
+        return 1;
     }
     return 0;
 }
@@ -327,10 +327,12 @@ NNSFndHeapHandle func_02003960(void *a0, u32 a1) {
     return NNS_FndCreateExpHeapEx(a0, a1, 1);
 }
 
-void func_02003908(void *a0, s32 *a1, s32 a2) {
+void func_02003908(void *a0, void *a1, s32 a2) {
     s32 v1;
+    NNSiFndHeapHead *p;
 
-    v1 = *a1;
+    p = a1;
+    v1 = p->mSignature;
     switch (v1) {
         default:
             return;
@@ -343,52 +345,58 @@ void func_02003908(void *a0, s32 *a1, s32 a2) {
     }
 }
 
-void *func_020038a8(s32 *a0, u32 a1) {
+void *func_020038a8(void *a0, u32 a1) {
     s32 v1;
     void *v2;
+    NNSiFndHeapHead *p;
 
-    v1 = *a0;
+    p = a0;
+    v1 = p->mSignature;
     v2 = 0;
     switch (v1) {
         case 0x45585048:
-            v2 = NNS_FndAllocFromExpHeapEx((NNSFndHeapHandle) a0, a1, 4);
+            v2 = NNS_FndAllocFromExpHeapEx(a0, a1, 4);
             break;
         case 0x46524d48:
-            v2 = NNS_FndAllocFromFrmHeapEx((NNSFndHeapHandle) a0, a1, 4);
+            v2 = NNS_FndAllocFromFrmHeapEx(a0, a1, 4);
             break;
     }
     return v2;
 }
 
-u8 *func_02003850(s32 *a0, s32 a1, s32 a2) {
+u8 *func_02003850(void *a0, s32 a1, s32 a2) {
     s32 v1;
     void *v2;
+    NNSiFndHeapHead *p;
 
-    v1 = *a0;
+    p = a0;
+    v1 = p->mSignature;
     v2 = 0;
     switch (v1) {
         case 0x45585048:
-            v2 = NNS_FndAllocFromExpHeapEx((NNSFndHeapHandle) a0, a1, a2);
+            v2 = NNS_FndAllocFromExpHeapEx(a0, a1, a2);
             break;
         case 0x46524d48:
-            v2 = NNS_FndAllocFromFrmHeapEx((NNSFndHeapHandle) a0, a1, a2);
+            v2 = NNS_FndAllocFromFrmHeapEx(a0, a1, a2);
             break;
     }
     return v2;
 }
 
-s32 func_020037f4(s32 *a0) {
+s32 func_020037f4(void *a0) {
     s32 v1;
     s32 v2;
+    NNSiFndHeapHead *p;
 
-    v1 = *a0;
+    p = a0;
+    v1 = p->mSignature;
     v2 = 0;
     switch (v1) {
         case 0x45585048:
-            v2 = NNS_FndGetTotalFreeSizeForExpHeap((NNSFndHeapHandle) a0);
+            v2 = NNS_FndGetTotalFreeSizeForExpHeap(a0);
             break;
         case 0x46524d48:
-            v2 = NNS_FndGetAllocatableSizeForFrmHeapEx((NNSFndHeapHandle) a0, 4);
+            v2 = NNS_FndGetAllocatableSizeForFrmHeapEx(a0, 4);
             break;
     }
     return v2;
@@ -412,18 +420,20 @@ s32 func_02003798(struct Unk02003798 *a0, s32 a1) {
 }
 
 // non-matching: size: 12 bytes smaller (0x74 vs 0x80); 12 words differ (first +0xc)
-void func_02003718(s32 *a0) {
+void func_02003718(void *a0) {
     s32 v1;
     s32 *v2;
     s32 v3;
+    NNSiFndHeapHead *p;
 
-    v1 = *a0;
+    p = a0;
+    v1 = p->mSignature;
     switch (v1) {
         case 0x45585048:
             func_0207d6e8(a0);
             break;
         case 0x46524d48:
-            func_0207dee4((NNSiFndHeapHead *) a0);
+            func_0207dee4(a0);
             break;
     }
     v2 = func_0207d24c(a0);
@@ -437,15 +447,17 @@ void func_02003718(s32 *a0) {
     NNS_FndFreeToExpHeap((NNSFndHeapHandle) v2, a0);
 }
 
-s32 func_020036c0(struct Unk020036c0 *a0, struct Unk0207836c *a1, u8 *a2) {
+s32 func_020036c0(void *a0, struct Unk0207836c *a1, u8 *a2) {
     s32 v1;
     s32 v2;
+    NNSiFndHeapHead *p;
 
-    v1 = a0->mUnk_00;
+    p = a0;
+    v1 = p->mSignature;
     v2 = 0;
     switch (v1) {
         case 0x45585048:
-            v2 = NNS_FndResizeForMBlockExpHeap((NNSFndHeapHandle) a0, a1, (u32) a2);
+            v2 = NNS_FndResizeForMBlockExpHeap(a0, a1, (u32) a2);
             break;
         case 0x46524d48:
             v2 = func_0207dc90((NNSFndHeapHandle) a0, a1, (u32) a2);
@@ -454,85 +466,91 @@ s32 func_020036c0(struct Unk020036c0 *a0, struct Unk0207836c *a1, u8 *a2) {
     return v2;
 }
 
-s32 func_0200360c(s32 *a0) {
+NNSFndHeapHandle func_0200360c(void *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
     void *v4;
+    NNSiFndHeapHead *p;
 
-    v1 = *a0;
+    p = a0;
+    v1 = p->mSignature;
     v2 = 0;
     switch (v1) {
         case 0x45585048:
-            v2 = NNS_FndGetAllocatableSizeForExpHeapEx((NNSFndHeapHandle) a0, 4);
+            v2 = NNS_FndGetAllocatableSizeForExpHeapEx(a0, 4);
             break;
         case 0x46524d48:
-            v2 = NNS_FndGetAllocatableSizeForFrmHeapEx((NNSFndHeapHandle) a0, 4);
+            v2 = NNS_FndGetAllocatableSizeForFrmHeapEx(a0, 4);
             break;
     }
-    v3 = *a0;
+    v3 = p->mSignature;
     v4 = 0;
     switch (v3) {
         case 0x45585048:
-            v4 = NNS_FndAllocFromExpHeapEx((NNSFndHeapHandle) a0, v2, 4);
+            v4 = NNS_FndAllocFromExpHeapEx(a0, v2, 4);
             break;
         case 0x46524d48:
-            v4 = NNS_FndAllocFromFrmHeapEx((NNSFndHeapHandle) a0, v2, 4);
+            v4 = NNS_FndAllocFromFrmHeapEx(a0, v2, 4);
             break;
     }
-    return (s32) NNS_FndCreateExpHeapEx(v4, v2, 1);
+    return NNS_FndCreateExpHeapEx(v4, v2, 1);
 }
 
-struct Unk0207d42cB **func_02003558(s32 *a0) {
+struct Unk0207d42cB **func_02003558(void *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
     void *v4;
+    NNSiFndHeapHead *p;
 
-    v1 = *a0;
+    p = a0;
+    v1 = p->mSignature;
     v2 = 0;
     switch (v1) {
         case 0x45585048:
-            v2 = NNS_FndGetAllocatableSizeForExpHeapEx((NNSFndHeapHandle) a0, 4);
+            v2 = NNS_FndGetAllocatableSizeForExpHeapEx(a0, 4);
             break;
         case 0x46524d48:
-            v2 = NNS_FndGetAllocatableSizeForFrmHeapEx((NNSFndHeapHandle) a0, 4);
+            v2 = NNS_FndGetAllocatableSizeForFrmHeapEx(a0, 4);
             break;
     }
-    v3 = *a0;
+    v3 = p->mSignature;
     v4 = 0;
     switch (v3) {
         case 0x45585048:
-            v4 = NNS_FndAllocFromExpHeapEx((NNSFndHeapHandle) a0, v2, 4);
+            v4 = NNS_FndAllocFromExpHeapEx(a0, v2, 4);
             break;
         case 0x46524d48:
-            v4 = NNS_FndAllocFromFrmHeapEx((NNSFndHeapHandle) a0, v2, 4);
+            v4 = NNS_FndAllocFromFrmHeapEx(a0, v2, 4);
             break;
     }
     return (struct Unk0207d42cB **) NNS_FndCreateFrmHeapEx(v4, v2, 1);
 }
 
-void *func_020034f0(s32 *a0, s32 a1) {
+void *func_020034f0(void *a0, s32 a1) {
     s32 v1;
     void *v2;
+    NNSiFndHeapHead *p;
 
-    v1 = *a0;
+    p = a0;
+    v1 = p->mSignature;
     v2 = 0;
     switch (v1) {
         case 0x45585048:
-            v2 = NNS_FndAllocFromExpHeapEx((NNSFndHeapHandle) a0, a1, 4);
+            v2 = NNS_FndAllocFromExpHeapEx(a0, a1, 4);
             break;
         case 0x46524d48:
-            v2 = NNS_FndAllocFromFrmHeapEx((NNSFndHeapHandle) a0, a1, 4);
+            v2 = NNS_FndAllocFromFrmHeapEx(a0, a1, 4);
             break;
     }
-    return (void *) NNS_FndCreateFrmHeapEx(v2, a1, 1);
+    return NNS_FndCreateFrmHeapEx(v2, a1, 1);
 }
 
 s32 func_020034bc(void *a0) {
     s32 v1;
 
-    v1 = NNS_FndAdjustFrmHeap((NNSFndHeapHandle) a0);
+    v1 = NNS_FndAdjustFrmHeap(a0);
     return NNS_FndResizeForMBlockExpHeap((NNSFndHeapHandle) func_0207d24c(a0), a0, v1);
 }
 

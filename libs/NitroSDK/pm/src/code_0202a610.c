@@ -227,8 +227,8 @@ void func_0202a9cc(struct Unkov004_0216ae44 *a0) {
                                 a0->mUnk_ea = 0x492;
                             }
                         } else {
-                            v25 = func_02009d24((struct Unk0206ab00 *) (&b0), (struct Unk02009d24 *) a0->mUnk_1a4,
-                                                (struct Unk02009d24B *) a0->mUnk_18c);
+                            v25 = func_02009d24((struct Unk0206ab00 *) (&b0), (struct Unk02009c1c *) a0->mUnk_1a4,
+                                                (struct Unk02009c1c *) a0->mUnk_18c);
                             if (data_02159e94->mUnk_94 > 0xc && ((v26 = a0->mUnk_ea) < 0x480 || v26 > 0x48b)) {
                                 func_ov004_0216a5a4((struct Unk0200cf88 *) a0);
                                 a0->mUnk_ea = 0x4b8;
@@ -240,8 +240,8 @@ void func_0202a9cc(struct Unkov004_0216ae44 *a0) {
                     case 1:
                     case 2:
                     case 3:
-                        a0->mUnk_ea = func_02009d24((struct Unk0206ab00 *) (&b0), (struct Unk02009d24 *) a0->mUnk_1a4,
-                                                    (struct Unk02009d24B *) a0->mUnk_18c) +
+                        a0->mUnk_ea = func_02009d24((struct Unk0206ab00 *) (&b0), (struct Unk02009c1c *) a0->mUnk_1a4,
+                                                    (struct Unk02009c1c *) a0->mUnk_18c) +
                                       0x493;
                         break;
                     default:

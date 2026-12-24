@@ -167,8 +167,8 @@ s32 func_ov003_0218a5a4(struct Unkov003_0218a5a4 *a0, s32 a1) {
     v1 = &b0;
     v1->mUnk_00 = data_02159e94->mUnk_1c->mUnk_30;
     VEC_Subtract((Vec3 *) v1, (Vec3 *) &a0->mUnk_2a0, (Vec3 *) v1);
-    v2 = func_02009dec((struct Unk0206ab00 *) &b0, (struct Unk02009dec *) a0->mUnk_1a4,
-                       (struct Unk02009decB *) a0->mUnk_18c);
+    v2 = func_02009dec((struct Unk0206ab00 *) &b0, (struct Unk02009c1c *) a0->mUnk_1a4,
+                       (struct Unk02009c1c *) a0->mUnk_18c);
     a0->mUnk_a9 = a1;
     if (func_02039268((struct Unk0200cf88 *) a0) != 0) {
         return 1;

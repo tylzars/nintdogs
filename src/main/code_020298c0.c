@@ -54,10 +54,10 @@ s32 func_020298c0(struct Unk020298c0 *a0, s32 a1, s32 a2, s32 a3) {
                 b0.mUnk_00 = NNS_G3dGlb.mUnk_54;
                 b0.mUnk_04 = v4;
                 b0.mUnk_08 = v5;
-                v2 = func_02009dec((struct Unk0206ab00 *) (&b0), (struct Unk02009dec *) a0->mUnk_1a4,
-                                   (struct Unk02009decB *) a0->mUnk_18c);
-                v3 = func_02009d24((struct Unk0206ab00 *) (&b0), (struct Unk02009d24 *) a0->mUnk_1a4,
-                                   (struct Unk02009d24B *) a0->mUnk_18c);
+                v2 = func_02009dec((struct Unk0206ab00 *) (&b0), (struct Unk02009c1c *) a0->mUnk_1a4,
+                                   (struct Unk02009c1c *) a0->mUnk_18c);
+                v3 = func_02009d24((struct Unk0206ab00 *) (&b0), (struct Unk02009c1c *) a0->mUnk_1a4,
+                                   (struct Unk02009c1c *) a0->mUnk_18c);
             }
             if (a2 != 0) {
                 if ((a2 & 1) != 0 && v3 != 3) {

@@ -103,7 +103,7 @@ s32 func_ov003_021729a4(struct Unk0200cf88 *a0, s32 a1, s32 a2, s32 a3) {
                                 0x800) >>
                                32)
                             << 0x14) != 0) {
-                v11 = func_0200962c((struct Unk0200962c *) a0, 0x13, 0);
+                v11 = func_0200962c((struct Unk02027b28 *) a0, 0x13, 0);
                 v12 = &b4;
                 func_020dc53c(data_0214da80, v12, v12);
                 v13 = &b4;

@@ -59,7 +59,7 @@ void func_ov025_0215a5d0(void) {
     b20.mUnk_18 = 0x10;
     b20.mUnk_10 = 0x40;
     v3 = (s32) func_0200562c(v1, &b20);
-    func_020055fc((struct Unk020055fc *) (v3 + 0x2c), 1, 0, 0, 1, 5, 1, 0);
+    func_020055fc((struct Unk02005718 *) (v3 + 0x2c), 1, 0, 0, 1, 5, 1, 0);
     v4 = func_020038a8(v1, 4);
     *v4 = 0;
     data_ov025_0215a7f0 = v4;

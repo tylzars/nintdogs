@@ -39,7 +39,7 @@ s32 func_02007344(struct Unk02007344 *a0, s32 a1, s32 a2) {
     s32 v7;
     s32 v1;
     s32 v4;
-    s32 v2;
+    u8 *v2;
     s32 v3;
     s32 v9;
     s32 v6;
@@ -47,7 +47,7 @@ s32 func_02007344(struct Unk02007344 *a0, s32 a1, s32 a2) {
     s32 (*v8)();
 
     v1 = a1 + (a2 << 5);
-    v2 = (s32) a0->mUnk_00;
+    v2 = a0->mUnk_00;
     v3 = a0->mUnk_08 == 0 ? 0x20 : 0x40;
     v4 = v3 * v1;
     v5 = a0->mUnk_06 >> 3;
@@ -146,12 +146,12 @@ s32 func_0200718c(struct Unk020070b0 *a0, struct Unk020070b0B *a1) {
 struct Unk0214d750B *func_020070b0(struct Unk0207d42cB **a0) {
     struct Unk0214d750B *v1;
     struct Unk020070b0B *v2;
-    u8 b0[12];
+    TPCalibrateParam b0;
 
-    v1 = func_020038a8((s32 *) a0, 0x44);
+    v1 = func_020038a8(a0, 0x44);
     TP_Init();
-    if (TP_GetUserInfo((TPCalibrateParam *) b0) != 0) {
-        TP_SetCalibrateParam((TPCalibrateParam *) b0);
+    if (TP_GetUserInfo(&b0) != 0) {
+        TP_SetCalibrateParam(&b0);
     }
     SendTouchCommand3(3, 0x1e);
     TP_WaitBusy(8);
@@ -241,7 +241,7 @@ s32 func_02006f88(s32 a0) {
     if (a0 >= 0x1000) {
         return 0x1000;
     }
-    return ((struct Unk02006f88Z *) data_02124e64)[(u16) (a0 << 2) >> 4].mUnk_00;
+    return data_02124e64[(u16) (a0 << 2) >> 4].mUnk_00[0];
 }
 
 s32 func_02006f44(s32 a0) {
@@ -251,7 +251,7 @@ s32 func_02006f44(s32 a0) {
     if (a0 >= 0x1000) {
         return 0x1000;
     }
-    return 0x1000 - ((s16 *) data_02124e64)[((u16) (a0 << 2) >> 4 << 1) + 1];
+    return 0x1000 - data_02124e64->mUnk_00[((u16) (a0 << 2) >> 4 << 1) + 1];
 }
 
 s32 func_02006ed8(s32 a0) {
@@ -263,7 +263,7 @@ s32 func_02006ed8(s32 a0) {
     if (a0 >= 0x1000) {
         return 0x1000;
     }
-    v1 = ((struct Unk02006ed8Z *) data_02124e64)[(u16) ((a0 << 0xf >> 0xc) - 0x4000) >> 4].mUnk_00;
+    v1 = data_02124e64[(u16) ((a0 << 0xf >> 0xc) - 0x4000) >> 4].mUnk_00[0];
     return (s32) ((((s64) v1 << 0xb) + 0x800) >> 12) + 0x800;
 }
 
@@ -276,7 +276,7 @@ s32 func_02006e70(s32 a0) {
     if (a0 >= 0x1000) {
         return 0x1000;
     }
-    v1 = ((s16 *) data_02124e64)[((u16) (a0 << 3) >> 4 << 1) + 1];
+    v1 = data_02124e64->mUnk_00[((u16) (a0 << 3) >> 4 << 1) + 1];
     return 0x800 - (s32) ((((s64) v1 << 0xb) + 0x800) >> 12);
 }
 
@@ -337,14 +337,14 @@ struct Unk02006cb4 *func_02006cb4(struct Unk0207d42cB **a0, s32 a1) {
     struct Unk02006cb4 *v1;
     s32 v2;
 
-    v1 = func_020038a8((s32 *) a0, 8);
+    v1 = func_020038a8(a0, 8);
     if (v1) {
         v1->mUnk_00 = a1;
         v1->mUnk_02 = 0;
-        v1->mUnk_04 = func_020038a8((s32 *) a0, (a1 << 3));
+        v1->mUnk_04 = func_020038a8(a0, (a1 << 3));
         v1->mUnk_02 = 0;
         v2 = 0xc0;
-        func_0206cbf8((u32) v2, (void *) v1->mUnk_04, (u32) ((struct Unk02140fe8 *) (v1->mUnk_00 << 3)));
+        func_0206cbf8(v2, v1->mUnk_04, v1->mUnk_00 << 3);
     }
     return v1;
 }
@@ -358,7 +358,7 @@ void func_02006c64(struct Unk02006cb4 *a0, struct Unk02006c64B *a1) {
     if (v1 >= a0->mUnk_00) {
         return;
     }
-    v2 = (struct Unk02006c64C *) a0->mUnk_04;
+    v2 = a0->mUnk_04;
     a = &v2[v1];
     a->mUnk_00 = a1->mUnk_00;
     a->mUnk_04 = a1->mUnk_04;
@@ -466,7 +466,7 @@ void func_02006984(void *a0) {
 }
 
 // non-matching: size: 4 bytes larger (0xd4 vs 0xd0); 11 words differ (first +0xc)
-struct Unk0214d628B *func_020068b4(s32 *a0, struct Unk020068b4Z *a1) {
+struct Unk0214d628B *func_020068b4(void *a0, struct Unk020068b4Z *a1) {
     s32 v1;
     struct Unk0214d628B *v2;
     struct Unk020068b4Z b0;
@@ -476,7 +476,7 @@ struct Unk0214d628B *func_020068b4(s32 *a0, struct Unk020068b4Z *a1) {
         b0.mUnk_00 = 0;
         b0.mUnk_02 = 0;
     }
-    v1 = NNS_FndSetGroupIDForExpHeap((NNSFndHeapHandle) a0, a1->mUnk_00);
+    v1 = NNS_FndSetGroupIDForExpHeap(a0, a1->mUnk_00);
     v2 = func_020038a8(a0, 0x3c);
     v2->mUnk_00 = 2;
     v2->mUnk_04 = 0;
@@ -501,7 +501,7 @@ struct Unk0214d628B *func_020068b4(s32 *a0, struct Unk020068b4Z *a1) {
     v2->mUnk_38 = 0;
     func_02005f74();
     data_0214d628 = v2;
-    NNS_FndSetGroupIDForExpHeap((NNSFndHeapHandle) a0, v1);
+    NNS_FndSetGroupIDForExpHeap(a0, v1);
     return v2;
 }
 
@@ -522,7 +522,7 @@ void func_0200688c(void) {}
 
 // non-matching: regs, order: 18 words differ (first +0x10)
 void func_020067c8(void) {
-    void *v1;
+    struct Unk02002e48 *v1;
     void *v2;
     u16 v3;
     u16 v4;
@@ -549,8 +549,8 @@ void func_020067c8(void) {
 }
 
 void func_02006724(void) {
-    u8 b0[8];
-    u8 b8[44];
+    u32 b0[2];
+    s32 b8[11];
 
     func_02068bb4();
     GX_GetBankForTex();
@@ -577,10 +577,10 @@ void func_02006724(void) {
     func_02068b0c();
     func_02068cc0();
     if (GX_GetBankForTex() != 0) {
-        func_0207c55c((s32 *) b8);
+        func_0207c55c(b8);
     }
     if (func_02068ce0() == 0) {
         return;
     }
-    NNS_GfdGetFrmPlttVramState((u32 *) b0);
+    NNS_GfdGetFrmPlttVramState(b0);
 }

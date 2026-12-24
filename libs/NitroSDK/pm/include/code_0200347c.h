@@ -13,8 +13,6 @@ struct Unk020036c0;
 struct Unk02003798;
 struct Unk02003798Z;
 struct Unk02003970;
-struct Unk02003aa0Y;
-struct Unk02003eecY;
 struct Unk02003fa4X;
 struct Unk02003fa4Z;
 struct Unk02004270Z;
@@ -23,7 +21,7 @@ struct Unk020042d8W;
 struct Unk020042d8Y;
 struct Unk020042d8Z;
 struct Unk02005988;
-struct Unk02005c84;
+struct Unk02006c64C;
 struct Unk02006cb4;
 struct Unk0207836c;
 struct Unk0207d3c8;
@@ -118,21 +116,11 @@ struct Unk02003970 {
     /* 4 */ s32 mUnk_04;
 };
 
-struct Unk02003aa0Y {
-    /* 0 */ s32 (*mUnk_00)();
-    /* 4 */ s32 pad_04[2];
-    /* c */ s32 (*mUnk_0c)();
-};
-
-struct Unk02003eecY {
-    /* 0 */ s32 pad_00[3];
-    /* c */ s32 (*mUnk_0c)();
-};
-
 struct Unk02003fa4X {
-    /* 0 */ s32 pad_00[1];
+    /* 0 */ s32 (*mUnk_00)();
     /* 4 */ s32 (*mUnk_04)();
     /* 8 */ s32 (*mUnk_08)();
+    /* c */ s32 (*mUnk_0c)();
 };
 
 struct Unk02003fa4Z {
@@ -233,30 +221,20 @@ struct Unk02005988 {
     /* 02 */ u16 mUnk_02;
     /* 04 */ u16 mUnk_04;
     /* 06 */ u16 mUnk_06;
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u16 mUnk_0a;
+    /* 08 */ s16 mUnk_08;
+    /* 0a */ s16 mUnk_0a;
     /* 0c */ u16 mUnk_0c;
-    /* 0e */ u16 mUnk_0e;
+    /* 0e */ s16 mUnk_0e;
     /* 10 */ s32 (*mUnk_10)();
     /* 14 */ s32 (*mUnk_14)();
     /* 18 */ s16 mUnk_18;
-    /* 1a */ u8 pad_1a[0x2];
-};
-
-struct Unk02005c84 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ s16 mUnk_08;
-    /* 0a */ s16 mUnk_0a;
-    /* 0c */ u8 pad_0c[0xc];
-    /* 18 */ s16 mUnk_18;
+    /* 1a */ s8 mUnk_1a[0xc0];
 };
 
 struct Unk02006cb4 {
     /* 0 */ u16 mUnk_00;
     /* 2 */ u16 mUnk_02;
-    /* 4 */ struct Unk02006cb4 *mUnk_04;
+    /* 4 */ struct Unk02006c64C *mUnk_04;
 };
 
 struct Unk0207836c {
@@ -839,12 +817,22 @@ struct Unk02145f98B {
 };
 
 struct Unk0214d758 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u8 pad_06[0x6];
-    /* 0c */ s32 (*mUnk_0c)();
-    /* 10 */ s32 (*mUnk_10)();
-    /* 14 */ s32 (*mUnk_14)();
+    /* 000 */ u16 mUnk_00;
+    /* 002 */ u16 mUnk_02;
+    /* 004 */ u16 mUnk_04;
+    /* 006 */ s16 mUnk_06;
+    /* 008 */ s16 mUnk_08;
+    /* 00a */ u16 mUnk_0a;
+    /* 00c */ void (*mUnk_0c)();
+    /* 010 */ s32 (*mUnk_10)();
+    /* 014 */ s32 (*mUnk_14)();
+    /* 018 */ s32 mUnk_18;
+    /* 01c */ s16 mUnk_1c;
+    /* 01e */ s16 mUnk_1e;
+    /* 020 */ u16 mUnk_20;
+    /* 022 */ u16 mUnk_22;
+    /* 024 */ s16 mUnk_24[192];
+    /* 1a4 */ s16 mUnk_1a4[192];
 };
 
 struct Unk02159eb4 {
@@ -964,22 +952,22 @@ void func_0200347c(void);
 void func_02003498(void);
 void func_020034ac(struct Unk0207d42cB **a0);
 s32 func_020034bc(void *a0);
-void *func_020034f0(s32 *a0, s32 a1);
-struct Unk0207d42cB **func_02003558(s32 *a0);
-s32 func_0200360c(s32 *a0);
+void *func_020034f0(void *a0, s32 a1);
+struct Unk0207d42cB **func_02003558(void *a0);
+NNSFndHeapHandle func_0200360c(void *a0);
 NNSFndHeapHandle func_02003960(void *a0, u32 a1);
-s32 func_020036c0(struct Unk020036c0 *a0, struct Unk0207836c *a1, u8 *a2);
-void func_02003718(s32 *a0);
+s32 func_020036c0(void *a0, struct Unk0207836c *a1, u8 *a2);
+void func_02003718(void *a0);
 s32 func_02003798(struct Unk02003798 *a0, s32 a1);
-s32 func_020037f4(s32 *a0);
-u8 *func_02003850(s32 *a0, s32 a1, s32 a2);
-void *func_020038a8(s32 *a0, u32 a1);
-void func_02003908(void *a0, s32 *a1, s32 a2);
+s32 func_020037f4(void *a0);
+u8 *func_02003850(void *a0, s32 a1, s32 a2);
+void *func_020038a8(void *a0, u32 a1);
+void func_02003908(void *a0, void *a1, s32 a2);
 void func_02003970(NNSFndList *a0, s32 a1, struct Unk02003970 *a2);
 void func_020039b8(s32 a0, void (*a1)());
 s32 func_020039c8(void);
 s32 func_020039e4(void);
-void *func_02003a00(void);
+s32 func_02003a00(void);
 struct Unk020edc34 *func_02003a34(void);
 s32 func_02003a50(void);
 s32 func_02003a6c(void);

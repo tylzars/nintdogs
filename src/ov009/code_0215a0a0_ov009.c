@@ -264,9 +264,9 @@ s32 func_ov009_0215a47c(void) {
     b52.mUnk_18 = 0x10;
     b52.mUnk_10 = 0x40;
     v2 = (s32) func_0200562c(v1, &b52);
-    func_020055fc((struct Unk020055fc *) (v2 + 0x2c), 1, 0, 0, 1, 5, 1, 0);
-    func_020055a4((struct Unk020055a4 *) (v2 + 0x2c), 1, 0, 0, 0, 5, 1);
-    func_020054f8((struct Unk020054f8 *) v2, 0xfc00);
+    func_020055fc((struct Unk02005718 *) (v2 + 0x2c), 1, 0, 0, 1, 5, 1, 0);
+    func_020055a4((struct Unk02005718 *) (v2 + 0x2c), 1, 0, 0, 0, 5, 1);
+    func_020054f8((struct Unk0200562c *) v2, 0xfc00);
     data_ov009_0215ad80 = func_ov009_0215ab00(v1);
     v3 = func_020c7790(data_ov009_0215ad2c);
     v4 = func_020c7790(data_ov009_0215ad3c);

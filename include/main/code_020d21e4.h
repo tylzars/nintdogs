@@ -138,7 +138,7 @@ struct Unk020d29f4Z {
 };
 
 struct Unk02130ea4 {
-    /* 0 */ void *mUnk_00;
+    /* 0 */ s32 mUnk_00;
     /* 4 */ s32 (*mUnk_04)();
 };
 

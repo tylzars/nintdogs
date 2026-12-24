@@ -70,7 +70,7 @@ void func_ov005_0215ffbc(struct Unk02081b5c *a0) {
     func_01ff832c(((s64) v4 * 0xe66 + 0x800) >> 12, &b84.mUnk_00, &b0, &b12);
     v5 = func_02028120(v1);
     func_01ff832c(((s64) v5 * -0xe66 + 0x800) >> 12, &b84.mUnk_00, &b0, &b24);
-    func_02081b5c(a0, (struct Unk02067cbc *) &b12, (struct Unk02067cbcB *) &b24);
+    func_02081b5c(a0, &b12, &b24);
     v6 = func_02028120(v1);
     a0->mUnk_44 = ((s64) v6 * 0xe66 + 0x800) >> 12;
     a0->mUnk_54 = (s16) func_02028120(v1);
@@ -100,7 +100,7 @@ void func_ov005_0215fe98(struct Unk02081b5c *a0) {
     func_01ff832c(((s64) v4 * 0xc00 + 0x800) >> 12, &b84.mUnk_00, &b0, &b12);
     v5 = func_02028120(v1);
     func_01ff832c(((s64) v5 * -0xc00 + 0x800) >> 12, &b84.mUnk_00, &b0, &b24);
-    func_02081b5c(a0, (struct Unk02067cbc *) &b12, (struct Unk02067cbcB *) &b24);
+    func_02081b5c(a0, &b12, &b24);
     a0->mUnk_44 = (s16) func_02028120(v1);
     a0->mUnk_54 = (s16) func_02028120(v1);
 }

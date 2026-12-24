@@ -57,12 +57,12 @@ struct Unk02004270Z *func_ov007_0215d954(struct Unk0207d42cB **a0) {
     b16.mUnk_1c = 0x180;
     b16.mUnk_1e = 8;
     v1 = (s32) func_0200562c(a0, &b16);
-    func_020054dc((struct Unk020054dc *) v1, 1, 1);
-    func_020055fc((struct Unk020055fc *) (v1 + 0x2c), 2, 0, 0, 1, 0, 0, 0);
-    func_020055a4((struct Unk020055a4 *) (v1 + 0x2c), 2, 0, 0, 0, 5, 4);
-    func_020055cc((struct Unk020055cc *) (v1 + 0x78), 2, 0, 0, 0, 5, 1, 0);
-    func_020054cc((struct Unk020054cc *) v1, 0x10);
-    func_020054c4((struct Unk020054c4 *) v1, 0x200010);
+    func_020054dc((struct Unk0200562c *) v1, 1, 1);
+    func_020055fc((struct Unk02005718 *) (v1 + 0x2c), 2, 0, 0, 1, 0, 0, 0);
+    func_020055a4((struct Unk02005718 *) (v1 + 0x2c), 2, 0, 0, 0, 5, 4);
+    func_020055cc((struct Unk02005718 *) (v1 + 0x78), 2, 0, 0, 0, 5, 1, 0);
+    func_020054cc((struct Unk0200562c *) v1, 0x10);
+    func_020054c4((struct Unk0200562c *) v1, 0x200010);
     func_020d45fc(v1);
     return (struct Unk02004270Z *) v1;
 }

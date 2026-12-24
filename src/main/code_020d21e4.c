@@ -105,12 +105,12 @@ void func_020d2b80(struct Unk0207d42cB **a0) {
 
 // non-matching: size: 4 bytes larger (0x5c vs 0x58); 9 words differ (first +0x8)
 s32 func_020d2b28(s32 a0, void *a1) {
-    void *v1;
+    s32 v1;
     s32 v2;
     u8 b0[32];
 
     v1 = data_02130ea4[a0].mUnk_00;
-    data_02143c58 = (s32) v1;
+    data_02143c58 = v1;
     func_02002f94((struct Unk02002e48 *) b0, data_02130ea4[a0].mUnk_04, v1);
     v2 = func_02002e60(b0, a1);
     data_02143c58 = -1;
@@ -118,11 +118,11 @@ s32 func_020d2b28(s32 a0, void *a1) {
 }
 
 void func_020d2afc(s32 a0) {
-    void *v1;
+    s32 v1;
 
     v1 = data_02130ea4[a0].mUnk_00;
     data_02143c58 = a0;
-    FS_LoadOverlay(0, (u32) v1);
+    FS_LoadOverlay(0, v1);
 }
 
 void func_020d2aa8(void) {
@@ -132,7 +132,7 @@ void func_020d2aa8(void) {
     if (v1 == -1) {
         return;
     }
-    FS_UnloadOverlay(0, (u32) data_02130ea4[v1].mUnk_00);
+    FS_UnloadOverlay(0, data_02130ea4[v1].mUnk_00);
     data_02143c58 = -1;
 }
 

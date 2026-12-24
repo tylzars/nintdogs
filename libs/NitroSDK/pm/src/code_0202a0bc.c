@@ -154,8 +154,8 @@ s32 func_0202a308(s32 a0) {
     b0.mUnk_00 = NNS_G3dGlb.mUnk_54;
     b0.mUnk_04 = v1;
     b0.mUnk_08 = v2;
-    return func_02009dec((struct Unk0206ab00 *) (&b0), (struct Unk02009dec *) (a0 + 0x1a4),
-                         (struct Unk02009decB *) (a0 + 0x18c));
+    return func_02009dec((struct Unk0206ab00 *) (&b0), (struct Unk02009c1c *) (a0 + 0x1a4),
+                         (struct Unk02009c1c *) (a0 + 0x18c));
 }
 
 // non-matching: regs, order: asrs r4 at +0x28 and +0x64 vs asrs lr and asrs ip; ldr ip from the pool at +0x54 vs no

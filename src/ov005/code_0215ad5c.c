@@ -325,8 +325,8 @@ void func_ov005_0215af78(struct Unk02027b28 *a0) {
         v11 = 0;
     }
     if (v11 != 0 && a0->mUnk_fc > 0x64) {
-        v12 = func_02009dec((struct Unk0206ab00 *) (&b24), (struct Unk02009dec *) (&a0->mUnk_1a4),
-                            (struct Unk02009decB *) a0->mUnk_18c);
+        v12 = func_02009dec((struct Unk0206ab00 *) (&b24), (struct Unk02009c1c *) (&a0->mUnk_1a4),
+                            (struct Unk02009c1c *) a0->mUnk_18c);
         switch (v12) {
             case 1:
                 func_0203e5ac((struct Unk0202644c *) a0, 0, 0x19e);
@@ -405,8 +405,8 @@ void func_ov005_0215ad5c(struct Unk02027b28 *a0) {
         v13 = 0;
     }
     if (v13 != 0 && a0->mUnk_fc > 0x64) {
-        v14 = func_02009dec((struct Unk0206ab00 *) (&b12), (struct Unk02009dec *) (&a0->mUnk_1a4),
-                            (struct Unk02009decB *) a0->mUnk_18c);
+        v14 = func_02009dec((struct Unk0206ab00 *) (&b12), (struct Unk02009c1c *) (&a0->mUnk_1a4),
+                            (struct Unk02009c1c *) a0->mUnk_18c);
         switch (v14) {
             case 1:
                 func_0203e5ac((struct Unk0202644c *) a0, 0, 0x1e1);

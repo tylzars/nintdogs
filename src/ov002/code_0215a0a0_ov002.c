@@ -118,8 +118,8 @@ void func_ov002_0215a38c(void) {
     b14.mUnk_1c = 4;
     v2 = (s32) func_0200562c(v1, &b14);
     func_020075b8(v1);
-    func_020055a4((struct Unk020055a4 *) (v2 + 0x2c), 2, 0, 0, 0, 0, 1);
-    func_020055a4((struct Unk020055a4 *) (v2 + 0x78), 2, 0, 0, 0, 2, 1);
+    func_020055a4((struct Unk02005718 *) (v2 + 0x2c), 2, 0, 0, 0, 0, 1);
+    func_020055a4((struct Unk02005718 *) (v2 + 0x78), 2, 0, 0, 0, 2, 1);
     func_020c77e0(v1, 2);
     v3 = func_020038a8(v1, 0x58);
     b12 = 0;

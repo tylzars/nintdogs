@@ -4,8 +4,6 @@
 #include "code_020852e0.h"
 
 struct Unk02067028B;
-struct Unk02067cbc;
-struct Unk02067cbcB;
 struct Unk02081b5c;
 struct Unk02081c64;
 struct Unk02081e6c_112;
@@ -204,7 +202,7 @@ struct Unk02083954E {
 
 s32 func_02081aec(s32 a0, s32 a1);
 s32 func_02081b24(s32 a0, s32 a1);
-void func_02081b5c(struct Unk02081b5c *a0, struct Unk02067cbc *a1, struct Unk02067cbcB *a2);
+void func_02081b5c(struct Unk02081b5c *a0, Vec3 *a1, Vec3 *a2);
 void func_02081c58(struct Unk02081e6c_112 *a0, struct Unk02085b04 *a1);
 void func_02081c64(struct Unk02081c64 *a0);
 void func_02081ce0(struct Unk02081c64 *a0);

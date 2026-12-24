@@ -107,8 +107,8 @@ void func_ov005_0215aabc(struct Unk02027b28 *a0) {
         b0.mUnk_00.x = NNS_G3dGlb.mUnk_54;
         b0.mUnk_00.y = v1;
         b0.mUnk_00.z = v2;
-        v3 = func_02009dec((struct Unk0206ab00 *) &b0.mUnk_00, (struct Unk02009dec *) (&a0->mUnk_1a4),
-                           (struct Unk02009decB *) a0->mUnk_18c);
+        v3 = func_02009dec((struct Unk0206ab00 *) &b0.mUnk_00, (struct Unk02009c1c *) (&a0->mUnk_1a4),
+                           (struct Unk02009c1c *) a0->mUnk_18c);
         switch (v3) {
             case 1:
                 func_0203e5e8((struct Unk0200cf88 *) a0, 0x44b);

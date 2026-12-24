@@ -233,8 +233,8 @@ void func_020d4660(struct Unk02005e08 *a0) {
 }
 
 void func_020d45fc(s32 a0) {
-    func_0200557c((struct Unk0200557c *) (a0 + 0x2c), 0, 0, 0, 0, 4, 0);
-    func_020055fc((struct Unk020055fc *) (a0 + 0x78), 0, 0, 0, 0, 4, 0, 0);
+    func_0200557c((struct Unk02005718 *) (a0 + 0x2c), 0, 0, 0, 0, 4, 0);
+    func_020055fc((struct Unk02005718 *) (a0 + 0x78), 0, 0, 0, 0, 4, 0, 0);
 }
 
 void func_020d44f4(void) {

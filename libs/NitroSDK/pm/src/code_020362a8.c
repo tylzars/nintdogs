@@ -171,8 +171,8 @@ void func_0203647c(struct Unk02027f7c *a0) {
     if (a0->mUnk_93 >= 0xa) {
         a0->mUnk_96 = 0;
     } else {
-        a0->mUnk_96 = func_02009dec((struct Unk0206ab00 *) &b48, (struct Unk02009dec *) &a0->mUnk_1a4,
-                                    (struct Unk02009decB *) &a0->mUnk_18c);
+        a0->mUnk_96 = func_02009dec((struct Unk0206ab00 *) &b48, (struct Unk02009c1c *) &a0->mUnk_1a4,
+                                    (struct Unk02009c1c *) &a0->mUnk_18c);
     }
     v4 = a0->mUnk_96;
     switch (v4) {
@@ -188,8 +188,8 @@ void func_0203647c(struct Unk02027f7c *a0) {
                     a0->mUnk_95 = 6;
                     return;
                 case 4:
-                    if (func_02009d24((struct Unk0206ab00 *) (&b60), (struct Unk02009d24 *) &a0->mUnk_1a4,
-                                      (struct Unk02009d24B *) &a0->mUnk_18c) == 0) {
+                    if (func_02009d24((struct Unk0206ab00 *) (&b60), (struct Unk02009c1c *) &a0->mUnk_1a4,
+                                      (struct Unk02009c1c *) &a0->mUnk_18c) == 0) {
                         a0->mUnk_95 = 0;
                     }
                     return;
@@ -223,8 +223,8 @@ void func_0203647c(struct Unk02027f7c *a0) {
                     a0->mUnk_95 = 1;
                     return;
                 case 6:
-                    if (func_02009d24((struct Unk0206ab00 *) (&b60), (struct Unk02009d24 *) &a0->mUnk_1a4,
-                                      (struct Unk02009d24B *) &a0->mUnk_18c) == 0) {
+                    if (func_02009d24((struct Unk0206ab00 *) (&b60), (struct Unk02009c1c *) &a0->mUnk_1a4,
+                                      (struct Unk02009c1c *) &a0->mUnk_18c) == 0) {
                         a0->mUnk_95 = 4;
                     }
                     return;
@@ -249,8 +249,8 @@ void func_0203647c(struct Unk02027f7c *a0) {
                     }
                     return;
                 case 5:
-                    if (func_02009d24((struct Unk0206ab00 *) (&b60), (struct Unk02009d24 *) &a0->mUnk_1a4,
-                                      (struct Unk02009d24B *) &a0->mUnk_18c) == 0) {
+                    if (func_02009d24((struct Unk0206ab00 *) (&b60), (struct Unk02009c1c *) &a0->mUnk_1a4,
+                                      (struct Unk02009c1c *) &a0->mUnk_18c) == 0) {
                         a0->mUnk_95 = 4;
                     }
                     return;
