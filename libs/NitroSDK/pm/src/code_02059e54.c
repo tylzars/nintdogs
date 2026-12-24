@@ -163,7 +163,7 @@ void func_0205a288(struct Unk0200cf88 *a0) {
 
 void func_0205a240(struct Unk0200cf88 *a0) {
     a0->mUnk_152[0] = 0x11f;
-    a0->mUnk_158 = func_02034e44(a0);
+    a0->mUnk_152[3] = func_02034e44(a0);
     a0->mUnk_97 = 1;
     func_02026b9c(a0);
     func_02025538(a0);
@@ -226,7 +226,7 @@ void func_0205a084(struct Unk0200cf88 *a0) {
 
 void func_0205a03c(struct Unk0200cf88 *a0) {
     a0->mUnk_152[0] = 0x11f;
-    a0->mUnk_158 = func_02034e44(a0);
+    a0->mUnk_152[3] = func_02034e44(a0);
     a0->mUnk_97 = 1;
     func_02026b9c(a0);
     func_02025538(a0);

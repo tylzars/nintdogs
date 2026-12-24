@@ -6,11 +6,11 @@
 #include "main/code_020208f4.h"
 #include "matrix_4x3_basic_2.h"
 
-struct Unk0203ec80J;
+struct Unk0200cf88;
 
 void func_01ff8aa0(s32 a0, MtxFx43 *a1);
 void func_01ff8e40(s32 a0, MtxFx43 *a1);
-void func_01ff9184(struct Unk0203ec80J *a0, MtxFx43 *a1, s32 a2);
+void func_01ff9184(struct Unk0200cf88 *a0, MtxFx43 *a1, s32 a2);
 void func_01ff9274(s32 a0, MtxFx43 *a1);
 void func_01ff929c(s32 a0, MtxFx43 *a1);
 void func_01ff92c0(s32 a0, MtxFx43 *a1);

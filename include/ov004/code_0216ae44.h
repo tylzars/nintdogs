@@ -3,9 +3,8 @@
 #include "types.h"
 
 struct Unk0200cf88;
-struct Unkov004_0216ae44;
 
-void func_ov004_0216ae44(struct Unkov004_0216ae44 *a0, s32 a1);
+void func_ov004_0216ae44(struct Unk0200cf88 *a0, s32 a1);
 void func_ov004_0216ae98(struct Unk0200cf88 *a0, s32 a1);
 void func_ov004_0216af88(struct Unk0200cf88 *a0);
 void func_ov004_0216afd0(struct Unk0200cf88 *a0);

@@ -233,23 +233,23 @@ void func_ov005_0215d444(struct Unk0200cf88 *a0) {
     func_ov005_0215e51c(a0, 1);
 }
 
-void func_ov005_0215d3c0(struct Unkov005_0215d3c0 *a0, s32 a1, s32 a2, s32 a3) {
+void func_ov005_0215d3c0(struct Unk0200cf88 *a0, s32 a1, s32 a2, s32 a3) {
     s32 v1;
     s32 v2;
 
     v1 = data_02159e94->mUnk_82.mUnk_02;
     v2 = a0->mUnk_fc > 0x3c;
     if ((v1 & 1) == 0) {
-        a0->mUnk_11a = a0->mUnk_11a + 1;
+        a0->mUnk_100.mUnk_1a = a0->mUnk_100.mUnk_1a + 1;
     } else {
-        a0->mUnk_11a = 0;
+        a0->mUnk_100.mUnk_1a = 0;
     }
-    a0->mUnk_11c = 1;
-    a0->mUnk_11e = 0;
+    a0->mUnk_100.mUnk_1c = 1;
+    a0->mUnk_100.mUnk_1e = 0;
     if (v2 == 0) {
         return;
     }
-    func_0203e5e8((struct Unk0200cf88 *) a0, 0x451);
+    func_0203e5e8(a0, 0x451);
 }
 
 void func_ov005_0215d34c(struct Unk0200cf88 *a0) {

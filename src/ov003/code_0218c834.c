@@ -1726,8 +1726,8 @@ void func_ov003_021947a4(struct Unk0200cf88 *a0) {
     v1 = func_02036224(a0);
     v2 = func_020361ac(a0);
     if (v1 != 0) {
-        func_02027658((struct Unk0200cf88 *) v1, &b0);
-        func_02027680((struct Unk0200cf88 *) v1, (struct Unk0206ab00 *) &b12);
+        func_02027658(v1, &b0);
+        func_02027680(v1, (struct Unk0206ab00 *) &b12);
         func_0203688c(a0, &b0, &b12);
     } else {
         b24.x = 0;
@@ -4019,25 +4019,25 @@ void func_ov003_0218ecd8(struct Unk0200cf88 *a0) {
 }
 
 void func_ov003_0218eca4(void *a0) {
-    func_ov003_0218ed04((struct Unk0200cf88 *) a0, 1, 0, 1, func_0203535c((struct Unk0200cf88 *) a0));
+    func_ov003_0218ed04(a0, 1, 0, 1, func_0203535c(a0));
 }
 
 void func_ov003_0218ec30(void *a0) {
     s32 v1;
     s32 v2;
 
-    v1 = func_02035450((struct Unk0200cf88 *) a0, 7) != 0 && func_02035424((struct Unk0200cf88 *) a0, 0x19) != 0;
-    v2 = func_0203547c((struct Unk0200cf88 *) a0, 7);
-    func_ov003_0218ed04((struct Unk0200cf88 *) a0, 0, v2, v1, func_0203535c((struct Unk0200cf88 *) a0));
+    v1 = func_02035450(a0, 7) != 0 && func_02035424(a0, 0x19) != 0;
+    v2 = func_0203547c(a0, 7);
+    func_ov003_0218ed04(a0, 0, v2, v1, func_0203535c(a0));
 }
 
 void func_ov003_0218ebbc(void *a0) {
     s32 v1;
     s32 v2;
 
-    v1 = func_02035450((struct Unk0200cf88 *) a0, 7) != 0 && func_02035424((struct Unk0200cf88 *) a0, 0x19) != 0;
-    v2 = func_0203547c((struct Unk0200cf88 *) a0, 7);
-    func_ov003_0218ed04((struct Unk0200cf88 *) a0, 0, v2, v1, func_0203535c((struct Unk0200cf88 *) a0));
+    v1 = func_02035450(a0, 7) != 0 && func_02035424(a0, 0x19) != 0;
+    v2 = func_0203547c(a0, 7);
+    func_ov003_0218ed04(a0, 0, v2, v1, func_0203535c(a0));
 }
 
 static inline s32 func_ov003_0218e274_inline(struct Unk021249c8 *v1) {
@@ -4322,7 +4322,7 @@ void func_ov003_0218e144(struct Unk0200cf88 *a0) {
     if (func_0203535c(a0) == 0) {
         return;
     }
-    func_0202a5dc((struct Unk0202a5dc *) a0);
+    func_0202a5dc(a0);
 }
 
 static inline s32 func_ov003_0218d95c_inline(struct Unk021249c8 *v1) {

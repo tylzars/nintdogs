@@ -99,7 +99,7 @@ void func_ov014_0215a4c4(void) {
     v3->mUnk_00 = -1;
     v3->mUnk_04 = 0;
     v3->mUnk_08 = func_020c7790("/event.bmg");
-    func_020cbc38(v3->mUnk_0c, (struct Unk02081174 *) v3->mUnk_08);
+    func_020cbc38(v3->mUnk_0c, v3->mUnk_08);
     func_020cce14((struct Unk020cbf5c *) &v3->mUnk_38);
     func_020ccd00((struct Unk020cbf5c *) &v3->mUnk_38, (struct Unk020cb9f8 *) v3->mUnk_0c, 0x13f5, 1);
     v3->mUnk_398 = func_020073e4(v1, 0x20, 0x18, 0);

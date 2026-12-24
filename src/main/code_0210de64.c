@@ -110,7 +110,7 @@ static inline void func_0210de64_inline5(struct Unk021249c8 *a0, s32 a1) {
 
 void func_0210de64(struct Unk0210de0c *a0) {
     struct Unk0210e4acC *v1;
-    struct Unk0210ebdc *v2;
+    struct Unk02081174 *v2;
     s32 v5;
     s16 v6;
     s16 v7;
@@ -171,11 +171,11 @@ void func_0210de64(struct Unk0210de0c *a0) {
     if ((a0->mUnk_88 & 1) == (data_0214cd98->mUnk_28 & 1) && (u32) (0x12c0 - v1->mUnk_14) > 0x1e) {
         func_0210de64_inline3(a0, v1);
     }
-    v2 = (struct Unk0210ebdc *) v1->mUnk_1c;
+    v2 = v1->mUnk_1c;
     if (v2 != 0) {
-        v2->mUnk_20 = a0->mUnk_bc.x + (*v2->mUnk_18)->mUnk_04;
-        v2->mUnk_24 = a0->mUnk_bc.y + (*v2->mUnk_18)->mUnk_08;
-        v2->mUnk_28 = a0->mUnk_bc.z + (*v2->mUnk_18)->mUnk_0c;
+        v2->mUnk_20 = a0->mUnk_bc.x + (*v2->mUnk_14.mUnk_04)->mUnk_04;
+        v2->mUnk_24 = a0->mUnk_bc.y + (*v2->mUnk_14.mUnk_04)->mUnk_08;
+        v2->mUnk_28 = a0->mUnk_bc.z + (*v2->mUnk_14.mUnk_04)->mUnk_0c;
     } else {
         return;
     }

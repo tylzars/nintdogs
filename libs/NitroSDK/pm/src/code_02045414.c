@@ -70,43 +70,43 @@ void func_02045d1c(struct Unk0200cf88 *a0) {
     v2 = v1->mUnk_00 * 0x10dcd + 1;
     v1->mUnk_00 = v2;
     v3 = (u16) ((u32) ((u16) v2 * 0x32) >> 0x10) == 0;
-    func_02045da4(a0, 1, 0xc, &a0->mUnk_2f4[5], v3, 0x2e7);
+    func_02045da4(a0, 1, 0xc, &a0->mUnk_324[1], v3, 0x2e7);
 }
 
 void func_02045cd0(struct Unk0200cf88 *a0) {
     a0->mUnk_12e = 0x8000;
-    func_02045da4(a0, 0, 0xd, &a0->mUnk_2f4[2], func_0203535c(a0), 0x2e6);
+    func_02045da4(a0, 0, 0xd, &a0->mUnk_30c[0], func_0203535c(a0), 0x2e6);
 }
 
 void func_02045c84(struct Unk0200cf88 *a0) {
     a0->mUnk_12e = 0x8000;
-    func_02045da4(a0, 1, 0xd, &a0->mUnk_2f4[3], func_0203535c(a0), 0x2e7);
+    func_02045da4(a0, 1, 0xd, &a0->mUnk_30c[1], func_0203535c(a0), 0x2e7);
 }
 
 void func_02045c38(struct Unk0200cf88 *a0) {
     a0->mUnk_12e = 0x8000;
-    func_02045da4(a0, 0, 0xd, &a0->mUnk_2f4[4], func_0203535c(a0), 0x2e6);
+    func_02045da4(a0, 0, 0xd, &a0->mUnk_324[0], func_0203535c(a0), 0x2e6);
 }
 
 void func_02045bec(struct Unk0200cf88 *a0) {
     a0->mUnk_12e = 0x8000;
-    func_02045da4(a0, 1, 0xd, &a0->mUnk_2f4[5], func_0203535c(a0), 0x2e7);
+    func_02045da4(a0, 1, 0xd, &a0->mUnk_324[1], func_0203535c(a0), 0x2e7);
 }
 
 void func_02045ba8(struct Unk0200cf88 *a0) {
-    func_02045da4(a0, 0, 0xd, &a0->mUnk_2f4[2], func_02035450(a0, 0x1c), 0x2ea);
+    func_02045da4(a0, 0, 0xd, &a0->mUnk_30c[0], func_02035450(a0, 0x1c), 0x2ea);
 }
 
 void func_02045b64(struct Unk0200cf88 *a0) {
-    func_02045da4(a0, 1, 0xd, &a0->mUnk_2f4[3], func_02035450(a0, 0x1c), 0x2eb);
+    func_02045da4(a0, 1, 0xd, &a0->mUnk_30c[1], func_02035450(a0, 0x1c), 0x2eb);
 }
 
 void func_02045b20(struct Unk0200cf88 *a0) {
-    func_02045da4(a0, 0, 0xd, &a0->mUnk_2f4[4], func_02035450(a0, 0x22), 0x2ea);
+    func_02045da4(a0, 0, 0xd, &a0->mUnk_324[0], func_02035450(a0, 0x22), 0x2ea);
 }
 
 void func_02045adc(struct Unk0200cf88 *a0) {
-    func_02045da4(a0, 1, 0xd, &a0->mUnk_2f4[5], func_02035450(a0, 0x22), 0x2eb);
+    func_02045da4(a0, 1, 0xd, &a0->mUnk_324[1], func_02035450(a0, 0x22), 0x2eb);
 }
 
 void func_02045aa8(void *a0) {

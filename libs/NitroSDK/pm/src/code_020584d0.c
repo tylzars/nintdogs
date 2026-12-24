@@ -8,7 +8,7 @@ static inline void func_020590fc_inline(struct Unk0200cf88 *a0) {
     struct Unk0214da84 *v1;
     s32 v2;
 
-    a0->mUnk_158 = func_02034e44(a0);
+    a0->mUnk_152[3] = func_02034e44(a0);
     a0->mUnk_93 = 5;
     a0->mUnk_97 = 1;
     func_02026468(a0);

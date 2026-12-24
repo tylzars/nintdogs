@@ -39,7 +39,7 @@ static inline void *func_020cbc38_inline(u8 *a0, s32 a1) {
     return a0 + a1;
 }
 
-void func_020cbc38(void *a0, struct Unk02081174 *a1) {
+void func_020cbc38(void *a0, void *a1) {
     u32 v3;
     u8 *v2;
     struct Unk020cb9f8 *v1;

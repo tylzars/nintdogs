@@ -210,7 +210,7 @@ void func_ov004_0216c22c(struct Unk021249c8 *a0) {
         v3 = func_02028108(v1);
         v4 = func_02028120(v1);
         if (v2 == 0xb) {
-            func_0202761c((struct Unk0202761cY *) v1, &b0[0]);
+            func_0202761c(v1, &b0[0]);
         }
         if (v2 == 0xc) {
             func_02027644(v1, &b0[0]);

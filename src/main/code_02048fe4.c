@@ -97,7 +97,7 @@ s32 func_02048fe4(struct Unk0200cf88 *a0, s32 *a1, s32 a2, s32 a3, s16 a4, s32 a
         s32 v4;
 
         func_02027680(v11, (struct Unk0206ab00 *) &v5);
-        func_0202766c((struct Unk0202766c *) v11, (struct Unk0206ab00 *) &v6);
+        func_0202766c(v11, (struct Unk0206ab00 *) &v6);
         func_02027658(v11, &v7);
         func_01ff832c(0x5000, &v5, &a0->mUnk_2a0, &a0->mUnk_278);
         if (v6.x * (v7.x - a0->mUnk_2a0.x) + v6.z * (v7.z - a0->mUnk_2a0.z) > 0) {

@@ -455,7 +455,7 @@ void func_ov005_021634c4(struct Unk0200cf88 *a0) {
 void func_ov005_02163474(struct Unk0200cf88 *a0) {
     a0->mUnk_152[0] = 0x2d;
     a0->mUnk_93 = 9;
-    a0->mUnk_8f = func_020207bc(a0);
+    a0->mUnk_8f[0] = func_020207bc(a0);
     a0->mUnk_97 = 1;
     func_020264e4(a0);
     func_02025594(a0);

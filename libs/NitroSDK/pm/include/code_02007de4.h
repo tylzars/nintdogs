@@ -14,14 +14,12 @@
 #include "model_set_and_texture_getters.h"
 
 struct Unk0200cf88;
-struct Unk0200eb88;
 struct Unk0200e1b4;
 struct Unk0200c360;
 struct Unk0200c0ec;
 struct Unk0200c0d8;
 struct Unkov006_02161328;
 struct Unk0206ab00;
-struct Unkov004_0216ae44;
 struct Unk020138fcB;
 struct Unk020090bcB;
 void func_02014188(struct Unk0200cf88 *a0, s32 a1);
@@ -79,7 +77,7 @@ void func_0200f0ac(struct Unk0200cf88 *a0);
 void func_0200ef08(struct Unk0200cf88 *a0);
 void func_0200ed1c(struct Unk0200cf88 *a0);
 void func_0200ec10(struct Unk0200cf88 *a0);
-void func_0200eb88(struct Unk0200eb88 *a0);
+void func_0200eb88(struct Unk0200cf88 *a0);
 void func_0200ea0c(struct Unk0200cf88 *a0);
 void func_0200e994(struct Unk0200cf88 *a0);
 void func_0200e90c(struct Unk0200cf88 *a0);
@@ -154,7 +152,7 @@ s32 func_02009434(void *a0, s32 a1, s32 a2, s32 a3, s32 a4, s16 a5, Vec3 *a6, Ve
 s32 func_020093f8(void *a0, s32 a1, s32 a2, void *a3, s32 a4);
 void func_020092e4(void *a0, s32 a1);
 void func_0200925c(void *a0, s32 a1, s32 a2);
-void func_02009220(struct Unkov004_0216ae44 *a0);
+void func_02009220(struct Unk0200cf88 *a0);
 void func_020090bc(struct Unk0200cf88 *a0, struct Unk020138fcB *a1, Vec3 *a2, struct Unk020090bcB *a3);
 void func_02009030(struct Unk020138fcB *a0);
 void func_02008fa4(struct Unk020138fcB *a0);
