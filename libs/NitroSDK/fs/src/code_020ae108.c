@@ -246,7 +246,7 @@ void func_020ae298(s32 a0, struct Unk020a7924 *a1) {
 }
 
 s32 func_020ae274(struct Unk021249c8 *a0) {
-    if (a0->mUnk_8c.mUnk_14 > 0x78 && a0->mUnk_bc.mUnk_00.mUnk_00.mUnk_04 > 0xa000) {
+    if (a0->mUnk_8c.mUnk_14 > 0x78 && a0->mUnk_bc.y > 0xa000) {
         return 1;
     }
     return 0;

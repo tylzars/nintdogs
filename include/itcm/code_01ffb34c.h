@@ -158,16 +158,6 @@ struct Unk01ffb34c {
     /* 9e8 */ struct Unk02027f7cB *mUnk_9e8;
 };
 
-struct Unk01ffb34cK {
-    /* 00 */ u8 pad_00[0x6c];
-    /* 6c */ s32 mUnk_6c;
-};
-
-struct Unk01ffb34cC {
-    /* 00 */ u8 pad_00[0x88];
-    /* 88 */ struct Unk01ffb34cK mUnk_88;
-};
-
 struct Unk01ffb34cD {
     /* 000 */ u8 pad_00[0x10];
     /* 010 */ s8 mUnk_10;

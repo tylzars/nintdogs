@@ -36,7 +36,7 @@
 #include "ov003/code_0218b5b8.h"
 
 void func_ov003_0218a0f0(struct Unk0200cf88 *a0, s32 a1) {
-    struct Unkov003_0218a0f0Y *v1;
+    struct Unk020b89fc *v1;
 
     if ((data_02159e94->mUnk_84 & 2) != 0 && func_02044878() == 0 && func_02024130() == 0 && a1 == 0) {
         a0->mUnk_12a = a0->mUnk_12a + 1;
@@ -69,7 +69,7 @@ void func_ov003_0218a0f0(struct Unk0200cf88 *a0, s32 a1) {
         return;
     }
     func_020a5a1c(1, -1);
-    v1 = &((struct Unkov003_0218a0f0W *) func_020a5fcc())->mUnk_88;
+    v1 = &func_020a5fcc()->mUnk_88;
     v1->mUnk_6c = 0;
 }
 
@@ -257,8 +257,8 @@ void func_ov003_02189794(struct Unk0200cf88 *a0) {
     s32 v2;
     struct Unk020dc250 *v3;
     Vec3 *v4;
-    struct Unk021399dc *v5;
-    struct Unk021399dc *v6;
+    Vec3 *v5;
+    Vec3 *v6;
     s32 v7;
     s32 v8;
     s32 v9;
@@ -269,7 +269,7 @@ void func_ov003_02189794(struct Unk0200cf88 *a0) {
     s32 v14;
     Vec3 b0;
     Vec3 b12;
-    struct Unk021399dc b24;
+    Vec3 b24;
 
     v1 = NNS_G3dGlb.mUnk_58;
     v2 = NNS_G3dGlb.mUnk_64;
@@ -279,12 +279,12 @@ void func_ov003_02189794(struct Unk0200cf88 *a0) {
     b0.z = v2;
     func_020dc53c(v3, &b12, &a0->mUnk_2dc);
     v4 = &b12;
-    VEC_Subtract(v4, (Vec3 *) (&a0->mUnk_2dc), v4);
+    VEC_Subtract(v4, &a0->mUnk_2dc, v4);
     v5 = &b24;
     v6 = &a0->mUnk_3b4;
     (*v5) = data_02159e94->mUnk_1c->mUnk_30;
-    func_01ff832c(0x3000, &b12, (Vec3 *) v5, (Vec3 *) v6);
-    a0->mUnk_3b4.mUnk_00.mUnk_00.mUnk_04 = a0->mUnk_3b4.mUnk_00.mUnk_00.mUnk_04 + (b12.y * 3 - 0x5000);
+    func_01ff832c(0x3000, &b12, v5, v6);
+    a0->mUnk_3b4.y = a0->mUnk_3b4.y + (b12.y * 3 - 0x5000);
     if (VEC_DotProduct(&b12, &b0) > 0) {
         a0->mUnk_12e = 0xf400;
     } else {

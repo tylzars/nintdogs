@@ -6,7 +6,6 @@
 
 struct Unk02012dc8;
 struct Unk02025bfc;
-struct Unk021399dc;
 struct Unkov004_02162b90X;
 struct Unkov004_02162db8Z;
 
@@ -16,7 +15,7 @@ struct Unkov004_02162b90X {
 };
 
 struct Unkov004_02162db8Z {
-    /* 0 */ struct Unk021399dc mUnk_00;
+    /* 0 */ Vec3 mUnk_00;
     /* c */ s32 pad_0c[1];
 };
 

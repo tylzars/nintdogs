@@ -88,7 +88,7 @@ void func_ov005_02165944(struct Unk020138fcB *a0) {
 
     v1 = func_01ffdb08(*(s16 *) data_ov005_02165fac->mUnk_214);
     if (v1 != 0) {
-        func_0202761c(v1, (Vec3 *) &b0);
+        func_0202761c(v1, &b0);
         func_020275cc(v1, &b12);
         b0.z += (s32) (((s64) func_02028120(v1) * 0x99a + 0x800) >> 12);
         b12.z += (s32) (((s64) func_02028120(v1) * 0x99a + 0x800) >> 12);

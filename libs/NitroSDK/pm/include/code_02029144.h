@@ -9,7 +9,7 @@ struct Unk02012dc8;
 struct Unk02029144;
 struct Unk0202d3cc;
 struct Unk02027f7cB;
-struct Unk020dc3d4;
+struct Unk020dc250;
 
 struct Unk02029144 {
     /* 000 */ u8 mUnk_00[0x88];
@@ -49,11 +49,6 @@ struct Unk02029144 {
     /* 940 */ s32 mUnk_940;
     /* 944 */ u8 pad_944[0xa4];
     /* 9e8 */ struct Unk02027f7cB *mUnk_9e8;
-};
-
-struct Unk020dc3d4 {
-    /* 00 */ u8 pad_00[0x1c];
-    /* 1c */ struct Unk020dc574Y *mUnk_1c;
 };
 
 extern u16 data_02139c48[];

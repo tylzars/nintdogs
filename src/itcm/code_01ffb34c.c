@@ -115,7 +115,7 @@ static inline void func_01ffb34c_inline6(void) {
         if (v1) {
             func_020a5a1c(1, -1);
             {
-                struct Unk01ffb34cK *v2 = &((struct Unk01ffb34cC *) func_020a5fcc())->mUnk_88;
+                struct Unk020b89fc *v2 = &func_020a5fcc()->mUnk_88;
 
                 v2->mUnk_6c = 0;
             }
@@ -851,7 +851,7 @@ void func_01ffb34c(void *a0) {
             if (func_01ffb34c_inline9(p)) {
                 func_020a5a1c(1, -1);
                 {
-                    struct Unk01ffb34cK *v2 = &((struct Unk01ffb34cC *) func_020a5fcc())->mUnk_88;
+                    struct Unk020b89fc *v2 = &func_020a5fcc()->mUnk_88;
 
                     v2->mUnk_6c = 0;
                 }

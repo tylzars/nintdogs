@@ -36,13 +36,13 @@ void func_ov006_0215a63c(void *a0) {
 
     v1 = func_02036164(a0);
     if (v1 != 0) {
-        v2 = (Vec3 *) &v0->mUnk_3b4;
-        *v2 = *(Vec3 *) &v1->mUnk_08;
-        *(Vec3 *) &v0->mUnk_26c = *v2;
+        v2 = &v0->mUnk_3b4;
+        *v2 = v1->mUnk_08;
+        v0->mUnk_26c = *v2;
         func_0203910c(a0);
         func_02037130(a0, 0x392);
     }
-    *(Vec3 *) &data_0214da84->mUnk_74 = *(Vec3 *) &v0->mUnk_2a0;
+    data_0214da84->mUnk_74 = v0->mUnk_2a0;
     if (v0->mUnk_f0 == 9) {
         func_ov006_0215f3e4(a0);
         func_02029248(a0);
@@ -109,7 +109,7 @@ void func_ov006_0215a3b0(void *a0, s32 a1, s32 a2) {
     struct Unk0200cf88 *v0 = a0;
 
     func_02035978(a0, 0);
-    *(Vec3 *) &data_0214da84->mUnk_74 = *(Vec3 *) &v0->mUnk_2a0;
+    data_0214da84->mUnk_74 = v0->mUnk_2a0;
     if (v0->mUnk_f0 == 9) {
         func_ov006_0215f3e4(a0);
         func_02029248(a0);

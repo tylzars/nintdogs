@@ -113,10 +113,10 @@ void func_ov006_0215b438(void *a0) {
                 if (v10->mUnk_2c == v26) {
                     v7 = func_ov006_02161328((s16) v26);
                     if ((data_02159e94->mUnk_84 & 1) != 0) {
-                                                v27 = (Vec3 *) &data_0214da84->mUnk_74;
+                                                v27 = &data_0214da84->mUnk_74;
                         func_ov006_0215b438_inline(&b84, v7->mUnk_00.mUnk_18, v7->mUnk_00.mUnk_1c,
                                                    v7->mUnk_00.mUnk_20);
-                        VEC_Subtract(&v27[1], (Vec3 *) &v0->mUnk_2a0, &b96);
+                        VEC_Subtract(&v27[1], &v0->mUnk_2a0, &b96);
                         if (v27[1].y > 0) {
                             if ((data_02159e94->mUnk_84 & 2) != 0) {
                                 v0->mUnk_468 += 0xc8;
@@ -158,22 +158,22 @@ void func_ov006_0215b438(void *a0) {
                                       v25->mUnk_1c, 1);
                         VEC_Add(v36, v9, &b108);
                         if (v32 == v0->mUnk_464) {
-                            *(Vec3 *) &v0->mUnk_26c = b108;
+                            v0->mUnk_26c = b108;
                         }
                     }
                 }
             }
         }
         if (v0->mUnk_464 >= v14->mUnk_02) {
-            *(Vec3 *) &v0->mUnk_26c = v12->mUnk_08;
-            v0->mUnk_26c.mUnk_00.mUnk_00.mUnk_00 += *(s16 *) ((u8 *) data_02124e64 + (v12->mUnk_04 >> 4 << 2)) * 0x1e;
-            v0->mUnk_26c.mUnk_00.mUnk_00.mUnk_08 += *(s16 *) ((u8 *) data_02124e64 + ((v12->mUnk_04 >> 4 << 1) + 1 << 1)) * 0x1e;
+            v0->mUnk_26c = v12->mUnk_08;
+            v0->mUnk_26c.x += *(s16 *) ((u8 *) data_02124e64 + (v12->mUnk_04 >> 4 << 2)) * 0x1e;
+            v0->mUnk_26c.z += *(s16 *) ((u8 *) data_02124e64 + ((v12->mUnk_04 >> 4 << 1) + 1 << 1)) * 0x1e;
         }
-        v0->mUnk_278.mUnk_00.mUnk_00.mUnk_00 =
-            *(s16 *) ((u8 *) data_02124e64 + (v12->mUnk_04 >> 4 << 2)) * 0xa + v0->mUnk_2a0.mUnk_00.mUnk_00;
-        v0->mUnk_278.mUnk_00.mUnk_00.mUnk_04 = v0->mUnk_2a0.mUnk_00.mUnk_04;
-        v0->mUnk_278.mUnk_00.mUnk_00.mUnk_08 =
-            *(s16 *) ((u8 *) data_02124e64 + ((v12->mUnk_04 >> 4 << 1) + 1 << 1)) * 0xa + v0->mUnk_2a0.mUnk_00.mUnk_08;
+        v0->mUnk_278.x =
+            *(s16 *) ((u8 *) data_02124e64 + (v12->mUnk_04 >> 4 << 2)) * 0xa + v0->mUnk_2a0.x;
+        v0->mUnk_278.y = v0->mUnk_2a0.y;
+        v0->mUnk_278.z =
+            *(s16 *) ((u8 *) data_02124e64 + ((v12->mUnk_04 >> 4 << 1) + 1 << 1)) * 0xa + v0->mUnk_2a0.z;
         if (v2 == 0 && v3 == 0) {
             v0->mUnk_468 -= 0x14;
             if (v0->mUnk_464 > 1 && v0->mUnk_470 == 0 && (data_02159e94->mUnk_84 & 1) != 0) {
@@ -186,7 +186,7 @@ void func_ov006_0215b438(void *a0) {
         if (v8 >= 0x3e8) {
             v39 = func_02038514(a0, v8);
         } else {
-            func_01ff832c(func_02028120(a0) << 1, (Vec3 *) &v0->mUnk_1a4, (Vec3 *) &v0->mUnk_2a0, (Vec3 *) &v0->mUnk_3b4);
+            func_01ff832c(func_02028120(a0) << 1, (Vec3 *) &v0->mUnk_1a4, &v0->mUnk_2a0, &v0->mUnk_3b4);
             v1 = v0->mUnk_464 > 1 && v0->mUnk_468 + v8 <= 0x3e8;
             v39 = v8 < 0x12c ? 0 : v8 < 0x2bc ? 1 : 2;
         }
@@ -281,7 +281,7 @@ void func_ov006_0215b438(void *a0) {
                 }
                 break;
             case 4:
-                *(Vec3 *) &v0->mUnk_26c = *(Vec3 *) &data_0214da84->mUnk_74;
+                v0->mUnk_26c = data_0214da84->mUnk_74;
                 func_0203910c(a0);
                 func_02037130(a0, 0x310);
                 if (v3 != 0) {
@@ -303,9 +303,9 @@ void func_ov006_0215b438(void *a0) {
                         if (v7 != 0) {
                             func_ov006_0215b438_inline(&b144, v7->mUnk_00.mUnk_00, v7->mUnk_00.mUnk_04,
                                                        v7->mUnk_00.mUnk_08);
-                            func_01ff832c(0x2000, &b144, (Vec3 *) &v0->mUnk_278, (Vec3 *) &v0->mUnk_278);
-                            *(Vec3 *) &v0->mUnk_3b4 = *(Vec3 *) &v0->mUnk_278;
-                            v0->mUnk_3b4.mUnk_00.mUnk_00.mUnk_04 -= 0x3000;
+                            func_01ff832c(0x2000, &b144, &v0->mUnk_278, &v0->mUnk_278);
+                            v0->mUnk_3b4 = v0->mUnk_278;
+                            v0->mUnk_3b4.y -= 0x3000;
                         }
                         break;
                 }
@@ -399,24 +399,24 @@ void func_ov006_0215b438(void *a0) {
                 }
                 break;
             case 7:
-                *(Vec3 *) &v0->mUnk_26c = v12->mUnk_08;
-                v0->mUnk_26c.mUnk_00.mUnk_00.mUnk_00 =
+                v0->mUnk_26c = v12->mUnk_08;
+                v0->mUnk_26c.x =
                     *(s16 *) ((u8 *) data_02124e64 + ((v12->mUnk_04 >> 4 << 1) + 1 << 1)) * (s16) 0x1e +
-                    v0->mUnk_26c.mUnk_00.mUnk_00.mUnk_00;
-                v0->mUnk_26c.mUnk_00.mUnk_00.mUnk_08 =
+                    v0->mUnk_26c.x;
+                v0->mUnk_26c.z =
                     -*(s16 *) ((u8 *) data_02124e64 + (v12->mUnk_04 >> 4 << 2)) * 0x1e +
-                    v0->mUnk_26c.mUnk_00.mUnk_00.mUnk_08;
+                    v0->mUnk_26c.z;
                 func_0203910c(a0);
                 func_02037130(a0, 0x310);
                 break;
             case 8:
-                *(Vec3 *) &v0->mUnk_26c = v12->mUnk_08;
-                v0->mUnk_26c.mUnk_00.mUnk_00.mUnk_00 =
+                v0->mUnk_26c = v12->mUnk_08;
+                v0->mUnk_26c.x =
                     *(s16 *) ((u8 *) data_02124e64 + ((v12->mUnk_04 >> 4 << 1) + 1 << 1)) * (s16) -0x1e +
-                    v0->mUnk_26c.mUnk_00.mUnk_00.mUnk_00;
-                v0->mUnk_26c.mUnk_00.mUnk_00.mUnk_08 =
+                    v0->mUnk_26c.x;
+                v0->mUnk_26c.z =
                     -*(s16 *) ((u8 *) data_02124e64 + (v12->mUnk_04 >> 4 << 2)) * -0x1e +
-                    v0->mUnk_26c.mUnk_00.mUnk_00.mUnk_08;
+                    v0->mUnk_26c.z;
                 func_0203910c(a0);
                 func_02037130(a0, 0x310);
                 break;

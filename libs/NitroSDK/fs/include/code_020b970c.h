@@ -4,7 +4,6 @@
 #include "code_020073e4.h"
 #include "code_02009688.h"
 
-struct Unk02067cbc;
 struct Unk020a561c;
 struct Unk020b2d2c;
 struct Unk020b31c4;
@@ -12,7 +11,6 @@ struct Unk020b777cB;
 struct Unk020b9954X;
 struct Unk020b9954Y;
 struct Unk020b9954Z;
-struct Unk020b9d20Z;
 struct Unk020ba058Z;
 struct Unk020ba0b0B;
 struct Unk020ba0b0C;
@@ -20,7 +18,6 @@ struct Unk020ba0b0W;
 struct Unk020ba0b0X;
 struct Unk020ba16c;
 struct Unk020ba16cB;
-struct Unk021399dc;
 struct Unk0213eee8;
 struct Unk02155638;
 struct Unk0215563c;
@@ -38,10 +35,6 @@ struct Unk020b9954Y {
 struct Unk020b9954Z {
     /* 00 */ s32 pad_00[10];
     /* 28 */ s32 mUnk_28;
-};
-
-struct Unk020b9d20Z {
-    /* 0 */ struct Unk021399dc mUnk_00;
 };
 
 struct Unk020ba058Z {
@@ -88,8 +81,8 @@ struct Unk0213eee8 {
 };
 
 struct Unk0215563c {
-    /* 00 */ struct Unk02067cbc mUnk_00;
-    /* 0c */ struct Unk021399dc mUnk_0c;
+    /* 00 */ Vec3 mUnk_00;
+    /* 0c */ Vec3 mUnk_0c;
     /* 18 */ u16 mUnk_18;
     /* 1a */ u16 mUnk_1a;
     /* 1c */ s32 mUnk_1c;

@@ -47,7 +47,7 @@ void func_0204d744(struct Unk0202644c *a0, void *a1, s32 a2) {
         default:
             return;
         case 0:
-            func_02027658(a1, (struct Unk02027658 *) (&b0));
+            func_02027658(a1, (Vec3 *) (&b0));
             func_02027644(a1, (struct Unk02027644X *) a0->mUnk_3b4);
             v2 = a0->mUnk_2a0;
             v3 = b0.mUnk_00 - v2;
@@ -143,7 +143,7 @@ void func_0204d744(struct Unk0202644c *a0, void *a1, s32 a2) {
             v15 = func_02028114(a0);
             func_0202507c((struct Unk02025bfc *) a0, 0x10, 0x26, (s32) (((s64) v15 * 0x117 + 0x800) >> 12));
         case 2:
-            func_02027658(a1, (struct Unk02027658 *) (&a0->mUnk_26c));
+            func_02027658(a1, (Vec3 *) (&a0->mUnk_26c));
             func_0203910c(a0);
             func_02037130((struct Unk02037130 *) a0, 0x300);
             if (func_0203535c((struct Unk02025bfc *) a0) != 0) {

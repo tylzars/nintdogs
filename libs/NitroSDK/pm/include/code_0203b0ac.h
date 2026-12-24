@@ -9,7 +9,6 @@ struct Unk02026b58;
 struct Unk02027f7c;
 struct Unk02040ea8;
 struct Unk02027f7cB;
-struct Unk021399dc;
 
 struct Unk02040ea8 {
     /* 000 */ u8 pad_00[0x88];

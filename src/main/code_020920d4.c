@@ -39,14 +39,14 @@ static inline void func_020920d4_inline2(s32 a0) {
 static inline void func_020920d4_inline3(void) {
     s16 v1;
     void *v2;
-    struct Unk020920d4Z b0;
+    Vec3 b0;
 
-    b0 = *(struct Unk020920d4Z *) &data_02159e94->mUnk_1c->mUnk_30.mUnk_00.mUnk_00.mUnk_00;
+    b0 = data_02159e94->mUnk_1c->mUnk_30;
     for (v1 = 0; v1 < 3; v1++) {
         v2 = func_01ffdb08(v1);
         if (v2 != 0) {
             func_0202706c(v2, 4);
-            func_020274a8(v2, (struct Unk0215a054 *) &b0);
+            func_020274a8(v2, &b0);
         }
     }
 }

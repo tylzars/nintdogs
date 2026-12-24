@@ -53,14 +53,14 @@ u8 data_0214a1d8[20] = "%s:bg_piano.NCLR";
 u8 data_0214a1ec[20] = "%s:bg_piano.NSCR";
 struct Unk0214a200 data_0214a200 = {{0, 0, 0, 1, 1, 0x4cd}};
 
-void func_021143d8(struct Unk020ab798 *a0, struct Unk020b15c0 *a1) {
+void func_021143d8(struct Unk020ab798 *a0, Vec3 *a1) {
     func_020b15c0(a0, a1, 0xc00);
 }
 
 void func_02114374(struct Unk020a85bc *a0, struct Unk020b1428 *a1) {
     s32 v1;
 
-    v1 = a0->mUnk_b0.mUnk_00.mUnk_00.mUnk_00.mUnk_04;
+    v1 = a0->mUnk_b0.mUnk_00.y;
     if (v1 <= 0) {
         v1 = -v1;
     }
@@ -80,7 +80,7 @@ void func_02114354(struct Unk021249c8 *a0, s32 a1) {
 }
 
 void func_02114208(struct Unk020a7400 *a0) {
-    struct Unk0215a054 *v1;
+    Vec3 *v1;
     s32 v2;
     s32 v3;
     s32 v4;
@@ -92,8 +92,8 @@ void func_02114208(struct Unk020a7400 *a0) {
     Vec3 b48;
 
     v1 = &a0->mUnk_b0.mUnk_0c;
-    a0->mUnk_b0.mUnk_00.mUnk_00.mUnk_00.mUnk_04 = a0->mUnk_b0.mUnk_00.mUnk_00.mUnk_00.mUnk_04 - 0x52;
-    VEC_Add((Vec3 *) v1, (Vec3 *) (&a0->mUnk_b0), (Vec3 *) v1);
+    a0->mUnk_b0.mUnk_00.y = a0->mUnk_b0.mUnk_00.y - 0x52;
+    VEC_Add(v1, (Vec3 *) (&a0->mUnk_b0), v1);
     func_020a7ea0(a0, 0x2802);
     v2 = a0->mUnk_b0.mUnk_18.mUnk_00.mUnk_08;
     v3 = a0->mUnk_b0.mUnk_18.mUnk_00.mUnk_04;

@@ -189,11 +189,11 @@ void func_020b780c(struct Unk020b2d2c *a0, Vec3 *a1, s32 a2, s32 a3, u16 a4) {
     v2 = v1->mUnk_00[(a3 >> 4 << 1) + 1];
     v3 = (s32) (((s64) a2 * v2 + 0x800) >> 12);
     v4 = v1->mUnk_00[a4 >> 4 << 1];
-    a0->mUnk_00.mUnk_00.mUnk_00.mUnk_00 = a1->x + (s32) (((s64) v3 * v4 + 0x800) >> 12);
+    a0->mUnk_00.x = a1->x + (s32) (((s64) v3 * v4 + 0x800) >> 12);
     v5 = v1->mUnk_00[a3 >> 4 << 1];
-    a0->mUnk_00.mUnk_00.mUnk_00.mUnk_04 = a1->y + (s32) (((s64) a2 * v5 + 0x800) >> 12);
+    a0->mUnk_00.y = a1->y + (s32) (((s64) a2 * v5 + 0x800) >> 12);
     v6 = v1->mUnk_00[(a4 >> 4 << 1) + 1];
-    a0->mUnk_00.mUnk_00.mUnk_00.mUnk_08 = a1->z + (s32) (((s64) v3 * v6 + 0x800) >> 12);
+    a0->mUnk_00.z = a1->z + (s32) (((s64) v3 * v6 + 0x800) >> 12);
 }
 
 void func_020b777c(Vec3 *a0, Vec3 *a1, s32 *a2, struct Unk020b777cB *a3, u16 *a4) {

@@ -56,10 +56,10 @@ static inline void func_0202c9f0_inline3(struct Unk02027f7c *a0, s32 a1) {
             break;
     }
     if (a0->mUnk_88 == data_0214da84->mUnk_07) {
-        v2 = &((struct Unk021555f4 *) func_020a5fcc())->mUnk_88;
+        v2 = &func_020a5fcc()->mUnk_88;
         v2->mUnk_6c = 1;
     } else {
-        v2 = &((struct Unk021555f4 *) func_020a5fcc())->mUnk_88;
+        v2 = &func_020a5fcc()->mUnk_88;
         v2->mUnk_6c = 0;
     }
 }

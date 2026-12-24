@@ -6,10 +6,9 @@
 struct Unk02067cbcB;
 struct Unk0206ab00;
 struct Unk020b4840;
-struct Unk021399dc;
 
 struct Unk020b4840 {
-    /* 0 */ struct Unk021399dc mUnk_00;
+    /* 0 */ Vec3 mUnk_00;
 };
 
 extern s32 data_0213ed40;

@@ -4,22 +4,10 @@
 #include "code_02071e20.h"
 
 struct Unk0207d42cB;
-struct Unk02089c24;
 struct Unk02089ccc;
 struct Unk0208a2b4;
 struct Unk0208ad24;
-struct Unk02154314B;
 struct Unk021544dc;
-
-struct Unk02154314B {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-};
-
-struct Unk02089c24 {
-    /* 0 */ struct Unk02154314B mUnk_00;
-};
 
 struct Unk021544dc {
     /* 00 */ s16 mUnk_00;
@@ -42,14 +30,14 @@ extern u16 data_0213ce90;
 extern NNSSndArc data_02154270;
 
 void func_02089a4c(struct Unk0207d42cB **a0);
-s32 func_02089c24(struct Unk02089c24 *a0);
-s32 func_02089c5c(struct Unk02089c24 *a0);
+s32 func_02089c24(Vec3 *a0);
+s32 func_02089c5c(Vec3 *a0);
 void func_02089ccc(struct Unk02089ccc *a0);
 s32 func_02089d38(struct Unk0208ad24 *a0, s32 a1, s32 a2);
 s32 func_02089d60(void *a0);
 void func_02089dd0(void);
 void func_02089e1c(struct Unk02089ccc *a0);
-void func_02089e28(struct Unk0208a2b4 *a0, struct Unk02089c24 *a1);
+void func_02089e28(struct Unk0208a2b4 *a0, Vec3 *a1);
 s32 func_0208a2b4(struct Unk0208a2b4 *a0, s32 a1, s32 a2);
 s32 func_0208a3cc(struct Unk0208a2b4 *a0, s32 a1, s32 a2);
 s32 func_0208a418(struct Unk0208a2b4 *a0, s32 a1);

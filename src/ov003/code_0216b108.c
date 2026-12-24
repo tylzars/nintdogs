@@ -36,7 +36,7 @@ void func_ov003_0216bcb0(struct Unk0200cf88 *a0) {
     b12.y = NNS_G3dGlb.mUnk_60;
     b12.z = NNS_G3dGlb.mUnk_6c;
     func_02039128((struct Unk02024f08 *) a0);
-    func_01ff832c(v5 * 0xfffffe66, &b0, (Vec3 *) &a0->mUnk_2a0, (Vec3 *) &a0->mUnk_278);
+    func_01ff832c(v5 * 0xfffffe66, &b0, &a0->mUnk_2a0, &a0->mUnk_278);
     v12 = (void *) &a0->mUnk_278;
     func_01ff832c(0xffff0fc4, &b12, v12, v12);
 }
@@ -46,10 +46,10 @@ void func_ov003_0216bc10(struct Unk02025bfc *a0) {
     a0->mUnk_93 = 5;
     func_020266e8(a0);
     func_02025594(a0);
-    func_01ff832c(0xfffff4ca, (Vec3 *) a0->mUnk_18c, (Vec3 *) &a0->mUnk_2a0, (Vec3 *) &a0->mUnk_26c);
-    func_01ff832c(0x701c, (Vec3 *) a0->mUnk_18c, (Vec3 *) &a0->mUnk_2a0, (Vec3 *) &a0->mUnk_278);
-    func_01ff832c(0xffffe7fa, (Vec3 *) &a0->mUnk_1a4, (Vec3 *) &a0->mUnk_26c, (Vec3 *) &a0->mUnk_26c);
-    func_01ff832c(0xffff0fc4, (Vec3 *) &a0->mUnk_1a4, (Vec3 *) &a0->mUnk_278, (Vec3 *) &a0->mUnk_278);
+    func_01ff832c(0xfffff4ca, (Vec3 *) a0->mUnk_18c, (Vec3 *) &a0->mUnk_2a0, &a0->mUnk_26c);
+    func_01ff832c(0x701c, (Vec3 *) a0->mUnk_18c, (Vec3 *) &a0->mUnk_2a0, &a0->mUnk_278);
+    func_01ff832c(0xffffe7fa, (Vec3 *) &a0->mUnk_1a4, &a0->mUnk_26c, &a0->mUnk_26c);
+    func_01ff832c(0xffff0fc4, (Vec3 *) &a0->mUnk_1a4, &a0->mUnk_278, &a0->mUnk_278);
     func_0202d804(a0, 0);
 }
 
@@ -58,10 +58,10 @@ void func_ov003_0216bb70(struct Unk02025bfc *a0) {
     a0->mUnk_93 = 5;
     func_020266e8(a0);
     func_02025594(a0);
-    func_01ff832c(0xb36, (Vec3 *) a0->mUnk_18c, (Vec3 *) &a0->mUnk_2a0, (Vec3 *) &a0->mUnk_26c);
-    func_01ff832c(0xffff8fe4, (Vec3 *) a0->mUnk_18c, (Vec3 *) &a0->mUnk_2a0, (Vec3 *) &a0->mUnk_278);
-    func_01ff832c(0xffffe7fa, (Vec3 *) &a0->mUnk_1a4, (Vec3 *) &a0->mUnk_26c, (Vec3 *) &a0->mUnk_26c);
-    func_01ff832c(0xffff0fc4, (Vec3 *) &a0->mUnk_1a4, (Vec3 *) &a0->mUnk_278, (Vec3 *) &a0->mUnk_278);
+    func_01ff832c(0xb36, (Vec3 *) a0->mUnk_18c, (Vec3 *) &a0->mUnk_2a0, &a0->mUnk_26c);
+    func_01ff832c(0xffff8fe4, (Vec3 *) a0->mUnk_18c, (Vec3 *) &a0->mUnk_2a0, &a0->mUnk_278);
+    func_01ff832c(0xffffe7fa, (Vec3 *) &a0->mUnk_1a4, &a0->mUnk_26c, &a0->mUnk_26c);
+    func_01ff832c(0xffff0fc4, (Vec3 *) &a0->mUnk_1a4, &a0->mUnk_278, &a0->mUnk_278);
     func_0202d804(a0, 0);
 }
 

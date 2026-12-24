@@ -342,7 +342,7 @@ void func_02022900(Vec3 *a0, Vec3 *a1) {
     v10 = -a1->z;
     v12 = (s32) (((s64) v10 * v11 + 0x800) >> 12);
     v13 = (s32) (((s64) v12 * 0x2b + 0x800) >> 12);
-    *a0 = *(Vec3 *) &data_02159e94->mUnk_1c->mUnk_30;
+    *a0 = data_02159e94->mUnk_1c->mUnk_30;
     func_01ff832c(v13 * a1->x >> 0xc, &b0, a0, a0);
     func_01ff832c(v13 * a1->y >> 0xc, &b12, a0, a0);
     func_01ff832c(a1->z, &b24, a0, a0);
@@ -401,7 +401,7 @@ void func_02022438(struct Unk02027f7c *a0) {
     b92.x = NNS_G3dGlb.mUnk_54;
     b92.y = NNS_G3dGlb.mUnk_60;
     b92.z = NNS_G3dGlb.mUnk_6c;
-    b0 = *(Vec3 *) &a0->mUnk_2dc;
+    b0 = a0->mUnk_2dc;
     b12 = b0;
     func_01ff832c(data_0214da84->mUnk_73c8, &b68, &b0, &b0);
     func_01ff832c(data_0214da84->mUnk_73cc, &b80, &b0, &b0);

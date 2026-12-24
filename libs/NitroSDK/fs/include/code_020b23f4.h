@@ -6,9 +6,6 @@
 #include "code_0200c0d8.h"
 
 struct Unk0200cf88;
-struct Unk0200db3c;
-struct Unk020285d8B;
-struct Unk02067cbc;
 struct Unk02067cbcB;
 struct Unk0206ab00;
 struct Unk0208ad24;
@@ -17,7 +14,6 @@ struct Unk020b23f4;
 struct Unk020b257c;
 struct Unk020b257cZ;
 struct Unk020b2748;
-struct Unk020b2b3cZ;
 struct Unk020b2c40;
 struct Unk020b2d2c;
 struct Unk020b89fc;
@@ -31,17 +27,11 @@ struct Unk020b257c {
 };
 
 struct Unk020b257cZ {
-    /* 0 */ struct Unk0200db3c mUnk_00;
-};
-
-struct Unk020b2b3cZ {
-    /* 0 */ s32 pad_00[1];
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 pad_08[1];
+    /* 0 */ Vec3 mUnk_00;
 };
 
 struct Unk020b2c40 {
-    /* 0 */ struct Unk020285d8B mUnk_00;
+    /* 0 */ Vec3 mUnk_00;
     /* c */ s32 pad_0c[3];
 };
 
@@ -66,7 +56,7 @@ s32 func_020b2924(void);
 s32 func_020b2970(void);
 s32 func_020b29bc(s32 a0);
 s32 func_020b2a08(void);
-void func_020b2a54(struct Unk0200cf88 *a0, struct Unk02067cbc *a1);
+void func_020b2a54(struct Unk0200cf88 *a0, Vec3 *a1);
 s32 func_020b2af4(s32 a0);
 void func_020b2b3c(s16 *a0, s16 *a1, Vec3 *a2, Vec3 *a3, Vec3 *a4);
 s32 func_020b2c40(struct Unk020b2c40 *a0);

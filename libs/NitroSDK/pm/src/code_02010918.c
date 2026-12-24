@@ -112,9 +112,9 @@ void func_02011218(struct Unk0200cf88 *a0) {
         }
     } else {
         v2 = func_02028120((struct Unk02027b28 *) a0) >> 5;
-        a0->mUnk_3b4.mUnk_00.mUnk_00.mUnk_00 += v2 * (func_02011218_inline2(0xa) - 5);
-        a0->mUnk_3b4.mUnk_00.mUnk_00.mUnk_04 += v2 * (func_02011218_inline2(0xa) - 5);
-        a0->mUnk_3b4.mUnk_00.mUnk_00.mUnk_08 += v2 * (func_02011218_inline2(0xa) - 5);
+        a0->mUnk_3b4.x += v2 * (func_02011218_inline2(0xa) - 5);
+        a0->mUnk_3b4.y += v2 * (func_02011218_inline2(0xa) - 5);
+        a0->mUnk_3b4.z += v2 * (func_02011218_inline2(0xa) - 5);
     }
     v12 = func_02011218_inline(a0);
     v13 = v12 != 0 ? 1 : func_02028714(a0, 0, 0) != 0 ? 1 : func_0202c9f0(a0, 0) != 0;

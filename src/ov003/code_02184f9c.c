@@ -120,11 +120,11 @@ s32 func_ov003_02185208(struct Unk0200cf88 *a0, s32 a1, s32 a2) {
     Vec3 b12;
 
     v1 = (s16) a2;
-    b0 = *(Vec3 *) &data_02159e94->mUnk_1c->mUnk_48;
+    b0 = data_02159e94->mUnk_1c->mUnk_48;
     func_01ff832c(-0x400, &b0, &a0->mUnk_2f4[2] + v1, &b12);
     func_020dc53c(data_0214da80, (Vec3 *) &a0->mUnk_3f0 + v1, &b12);
     v4 = func_02028120((struct Unk02027b28 *) a0);
-    func_01ff832c(((s64) v4 * -0x300c + 0x800) >> 12, (Vec3 *) &b0, (Vec3 *) &a0->mUnk_2a0, &b12);
+    func_01ff832c(((s64) v4 * -0x300c + 0x800) >> 12, &b0, &a0->mUnk_2a0, &b12);
     func_020dc53c(data_0214da80, &a0->mUnk_278, &b12);
     func_02039128((struct Unk02024f08 *) a0);
     if (a1 <= 4) {

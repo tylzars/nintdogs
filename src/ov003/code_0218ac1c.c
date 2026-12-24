@@ -135,9 +135,9 @@ static inline s32 func_ov003_0218ac1c_inline(struct Unk0200cf88 *a0) {
     s32 v2;
     s32 v3;
 
-    v1 = a0->mUnk_2dc.mUnk_04;
+    v1 = a0->mUnk_2dc.y;
     v2 = 0;
-    v3 = a0->mUnk_3b4.mUnk_00.mUnk_00.mUnk_04;
+    v3 = a0->mUnk_3b4.y;
     if (v3 <= func_ov003_0218b2f8_inline(v1, 0x2008)) {
         v2 = v3 > ((struct Unk0201f49c *) a0)->mUnk_388 + v1 ? 4 : v3 > a0->mUnk_2c4.y ? 5 : 6;
     }

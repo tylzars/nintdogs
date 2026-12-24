@@ -230,7 +230,7 @@ void func_ov003_021787d0(struct Unk02025bfc *a0) {
     s32 v1;
     s32 v4;
     u16 v11;
-    struct Unk0200db3c b16;
+    Vec3 b16;
 
     b16 = a0->mUnk_3b4;
     v1 = 0;

@@ -274,7 +274,7 @@ void func_0210f904(struct Unk0210f904Y *a0, Vec3 *a1) {
         if ((a0->mUnk_16c & (1 << v14 + 3)) != 0) {
             v29 = func_01ffdb08(v14);
             if (v29 != 0) {
-                func_02027658(v29, (struct Unk02027658 *) &b72);
+                func_02027658(v29, &b72);
                 VEC_Subtract(&b72, &a0->mUnk_bc, &b72);
                 if (func_0210f904_inline2(&b72) == 0) {
                     return;

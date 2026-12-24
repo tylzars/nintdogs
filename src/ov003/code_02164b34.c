@@ -27,16 +27,16 @@ void func_ov003_021656a4(struct Unk02025bfc *a0) {
     a0->mUnk_98 = 1;
     func_02026984(a0);
     func_02025538(a0);
-    func_020285d8(a0, (struct Unk020285d8B *) (&a0->mUnk_26c), 0);
-    v1 = a0->mUnk_26c.mUnk_00.mUnk_00.mUnk_08;
-    v2 = a0->mUnk_26c.mUnk_00.mUnk_00.mUnk_00;
+    func_020285d8(a0, &a0->mUnk_26c, 0);
+    v1 = a0->mUnk_26c.z;
+    v2 = a0->mUnk_26c.x;
     v3 = data_02159e78->mUnk_0c;
     v4 = func_01ff8958(v3 - 0x18000,
                        FX_Sqrt((s32) (((s64) v2 * v2 + 0x800) >> 12) + (s32) (((s64) v1 * v1 + 0x800) >> 12)));
-    v5 = a0->mUnk_26c.mUnk_00.mUnk_00.mUnk_00;
-    a0->mUnk_26c.mUnk_00.mUnk_00.mUnk_00 = (s32) (((s64) v4 * v5 + 0x800) >> 12);
-    v6 = a0->mUnk_26c.mUnk_00.mUnk_00.mUnk_08;
-    a0->mUnk_26c.mUnk_00.mUnk_00.mUnk_08 = (s32) (((s64) v4 * v6 + 0x800) >> 12);
+    v5 = a0->mUnk_26c.x;
+    a0->mUnk_26c.x = (s32) (((s64) v4 * v5 + 0x800) >> 12);
+    v6 = a0->mUnk_26c.z;
+    a0->mUnk_26c.z = (s32) (((s64) v4 * v6 + 0x800) >> 12);
     func_02033dd4(a0);
 }
 

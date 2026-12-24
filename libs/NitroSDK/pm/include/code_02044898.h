@@ -5,19 +5,7 @@
 struct Unk0200cf88;
 struct Unk02026b58;
 struct Unk02027f7c;
-struct Unk020449dcW;
-struct Unk020449dcX;
 struct Unk020dc250;
-
-struct Unk020449dcX {
-    /* 00 */ s32 pad_00[27];
-    /* 6c */ s32 mUnk_6c;
-};
-
-struct Unk020449dcW {
-    /* 00 */ s32 pad_00[34];
-    /* 88 */ struct Unk020449dcX mUnk_88;
-};
 
 s32 func_02044898(void);
 void func_020448ac(s32 a0);

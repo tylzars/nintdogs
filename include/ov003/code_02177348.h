@@ -6,7 +6,6 @@
 
 struct Unk0200cf88;
 struct Unk0206ab00;
-struct Unk021399dc;
 
 void func_ov003_02177348(struct Unk0200cf88 *a0);
 void func_ov003_02177408(struct Unk0200cf88 *a0);

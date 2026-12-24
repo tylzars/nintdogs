@@ -43,7 +43,7 @@ struct Unk0210c360B {
     /* 18 */ u16 mUnk_18;
     /* 1a */ u8 pad_1a[0x2];
     /* 1c */ Vec3 mUnk_1c;
-    /* 28 */ struct Unk021399dc mUnk_28;
+    /* 28 */ Vec3 mUnk_28;
     /* 34 */ s32 mUnk_34;
     /* 38 */ s32 mUnk_38;
     /* 3c */ s32 mUnk_3c;

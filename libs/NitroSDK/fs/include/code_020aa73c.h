@@ -36,8 +36,6 @@ struct Unk020bd080D;
 struct Unk020bd108;
 struct Unk020bd108B;
 struct Unk021249c8;
-struct Unk0215a054;
-struct Unkov003_0218ed04_109;
 
 struct Unk020aa940Z {
     /* 0 */ s32 pad_00[3];
@@ -251,10 +249,6 @@ struct Unk020bd108B {
     /* 8 */ s32 mUnk_08;
 };
 
-struct Unkov003_0218ed04_109 {
-    /* 0 */ struct Unk0215a054 mUnk_00;
-};
-
 extern const u8 data_0212bf6c[];
 extern const u8 data_0212bf7c[];
 extern const u8 data_0212bf8c[];
@@ -276,4 +270,4 @@ void func_020aad04(s32 a0, struct Unk020aad04Z *a1);
 void func_020aadf8(s32 a0, struct Unk020aadf8Z *a1);
 void func_020aaee8(s32 a0, MtxFx43 *a1);
 void func_020ab154(s32 a0, MtxFx43 *a1);
-void func_020ab3d4(struct Unk020ab3d4 *a0, struct Unkov003_0218ed04_109 *a1);
+void func_020ab3d4(struct Unk020ab3d4 *a0, Vec3 *a1);

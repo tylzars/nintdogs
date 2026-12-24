@@ -5,7 +5,6 @@
 
 struct Unk0203b934_108;
 struct Unk020ff4d4Y;
-struct Unk021399dc;
 
 struct Unk020ff4d4Y {
     /* 0 */ s16 mUnk_00;

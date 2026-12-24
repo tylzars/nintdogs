@@ -11,10 +11,10 @@
 #include "ov003/code_02172200.h"
 
 static inline void func_ov003_021714e0_inline(struct Unk0200cf88 *a0) {
-    struct Unkov003_0216fc78Y *v1;
+    struct Unk020b89fc *v1;
 
     if (func_020399a4(a0) != 0) {
-        v1 = &((struct Unkov003_0216fc78W *) func_020a5fcc())->mUnk_88;
+        v1 = &func_020a5fcc()->mUnk_88;
         v1->mUnk_6c = 0;
         func_020a5a1c(2, a0->mUnk_88);
     }

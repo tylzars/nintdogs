@@ -190,9 +190,9 @@ s32 func_ov003_02196338(struct Unk0200cf88 *a0) {
         case 5:
             a0->mUnk_948 = 4;
             a0->mUnk_48c = 0;
-            a0->mUnk_260.mUnk_00.mUnk_00.mUnk_00 = 0;
-            a0->mUnk_260.mUnk_00.mUnk_00.mUnk_04 = 0;
-            a0->mUnk_260.mUnk_00.mUnk_00.mUnk_08 = 0;
+            a0->mUnk_260.x = 0;
+            a0->mUnk_260.y = 0;
+            a0->mUnk_260.z = 0;
             func_0203e5e8(a0, 0x3b0);
             a0->mUnk_fa = 0;
             return 1;

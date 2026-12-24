@@ -5,16 +5,15 @@
 
 struct Unk0200cf88;
 struct Unk02012dc8;
-struct Unk021399dc;
 struct Unkov004_02167384Z;
 struct Unkov004_0216786cZ;
 
 struct Unkov004_02167384Z {
-    /* 0 */ struct Unk021399dc mUnk_00;
+    /* 0 */ Vec3 mUnk_00;
 };
 
 struct Unkov004_0216786cZ {
-    /* 0 */ struct Unk021399dc mUnk_00;
+    /* 0 */ Vec3 mUnk_00;
 };
 
 s32 func_ov004_02167384(struct Unk0200cf88 *a0, s32 a1);

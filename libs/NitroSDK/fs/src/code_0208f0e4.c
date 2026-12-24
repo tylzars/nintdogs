@@ -65,7 +65,7 @@ s32 func_0208fc74(s32 a0, s32 a1, void *a2) {
     return -1;
 }
 
-s32 func_0208fb70(void *a0, s32 a1, s32 a2, struct Unk02089c24 *a3) {
+s32 func_0208fb70(void *a0, s32 a1, s32 a2, Vec3 *a3) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -172,7 +172,7 @@ s32 func_0208f8d0(s32 a0, s32 a1, s32 a2) {
                             break;
                         }
                     }
-                    a2 -= VEC_Distance((Vec3 *) &data_02154314, v4) >> 16;
+                    a2 -= VEC_Distance(&data_02154314.mUnk_00, v4) >> 16;
                     switch (data_0215422c.mUnk_18) {
                         case 8:
                             v3 = 2;
@@ -217,7 +217,7 @@ s32 func_0208f828(s32 a0, s32 a1, s32 a2, void *a3) {
     return -1;
 }
 
-s32 func_0208f6b0(void *a0, s32 a1, s32 a2, s32 a3, struct Unk02089c24 *a4) {
+s32 func_0208f6b0(void *a0, s32 a1, s32 a2, s32 a3, Vec3 *a4) {
     s32 v1;
     s32 v9;
     s32 v2;
@@ -262,7 +262,7 @@ s32 func_0208f6b0(void *a0, s32 a1, s32 a2, s32 a3, struct Unk02089c24 *a4) {
     return 1;
 }
 
-s32 func_0208f588(s32 a0, s32 a1, struct Unk02089c24 *a2) {
+s32 func_0208f588(s32 a0, s32 a1, Vec3 *a2) {
     struct Unk0215449c *v6;
     s32 v1;
     struct NNSSndSeqPlayer **v7;

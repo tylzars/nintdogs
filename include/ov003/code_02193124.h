@@ -6,7 +6,6 @@
 struct Unk0200cf88;
 struct Unk02014188;
 struct Unk02025bfc;
-struct Unkov003_0218ed04;
 
 extern u8 data_02139e1e[];
 

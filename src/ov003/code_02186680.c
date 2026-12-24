@@ -76,7 +76,7 @@ void func_ov003_02186e50(struct Unk0200cf88 *a0, s32 a1, s32 a2) {
     s32 v16;
     struct Unk0214da84 *v20;
     s32 v21;
-    struct Unk021399dc b0;
+    Vec3 b0;
     Vec3 b12;
 
     func_02027ed0(a0, 5, 0xa);
@@ -102,9 +102,9 @@ void func_ov003_02186e50(struct Unk0200cf88 *a0, s32 a1, s32 a2) {
     func_ov003_02189b1c(a0);
     a0->mUnk_b9 = 1;
     v5 = (s16) a2;
-    b0.mUnk_00 = data_02159e94->mUnk_1c->mUnk_48;
+    b0 = data_02159e94->mUnk_1c->mUnk_48;
     func_020dc53c(data_0214da80, &a0->mUnk_3c0[v5], &a0->mUnk_2f4[v5]);
-    VEC_Subtract(&a0->mUnk_3c0[v5], (Vec3 *) (&a0->mUnk_2dc), &b12);
+    VEC_Subtract(&a0->mUnk_3c0[v5], &a0->mUnk_2dc, &b12);
     v10 = b12.y;
     v11 = b12.z;
     v12 = b12.x;
@@ -113,10 +113,10 @@ void func_ov003_02186e50(struct Unk0200cf88 *a0, s32 a1, s32 a2) {
     v14 = func_02028120((struct Unk02027b28 *) a0);
     v15 = ((s64) v14 * 0x19a0 + 0x800) >> 12;
     if (v13 < (s32) (((s64) v15 * v15 + 0x800) >> 12)) {
-        func_01ff832c(func_02067ca0(v15, FX_Sqrt(v13)), &b12, (Vec3 *) &a0->mUnk_2dc, &a0->mUnk_3c0[v5]);
+        func_01ff832c(func_02067ca0(v15, FX_Sqrt(v13)), &b12, &a0->mUnk_2dc, &a0->mUnk_3c0[v5]);
     }
     v16 = func_02028120((struct Unk02027b28 *) a0);
-    func_01ff832c(((s64) v16 * -0x280a + 0x800) >> 12, (Vec3 *) &b0, (Vec3 *) &a0->mUnk_2a0, &b12);
+    func_01ff832c(((s64) v16 * -0x280a + 0x800) >> 12, &b0, &a0->mUnk_2a0, &b12);
     func_020dc53c(data_0214da80, &a0->mUnk_3b4, &b12);
     if ((reg_GX_POWCNT & 0x8000) >> 0xf != 0 ||
         func_020dc448(data_0214da80, &a0->mUnk_2f4[v5],

@@ -17,12 +17,12 @@ struct Unkov005_0215a408Y {
     /* 11c */ u16 mUnk_11c;
     /* 11e */ u16 mUnk_11e;
     /* 120 */ s32 pad_120[86];
-    /* 278 */ struct Unk021399dc mUnk_278;
+    /* 278 */ Vec3 mUnk_278;
     /* 284 */ s32 pad_284[22];
     /* 2dc */ Vec3 mUnk_2dc;
     /* 2e8 */ u8 pad_2e8[0xc];
     /* 2f4 */ Vec3 mUnk_2f4[16];
-    /* 3b4 */ struct Unk021399dc mUnk_3b4;
+    /* 3b4 */ Vec3 mUnk_3b4;
     /* 3c0 */ Vec3 mUnk_3c0[16];
     /* 480 */ u8 pad_480[0x568];
     /* 9e8 */ struct Unk02027f7cB *mUnk_9e8;

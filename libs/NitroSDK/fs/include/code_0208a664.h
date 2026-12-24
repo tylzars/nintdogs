@@ -2,7 +2,6 @@
 
 #include "types.h"
 
-struct Unk02089c24;
 struct Unk02089ccc;
 struct Unk0208a2b4;
 struct Unk0208a664B;
@@ -43,7 +42,7 @@ extern const struct Unk0212c9dc data_0212c9dc[];
 
 void func_0208a664(void *a0, s32 a1, struct Unk0208a664B *a2);
 s32 func_0208a7b8();
-void func_0208a824(struct Unk0208a2b4 *a0, struct Unk02089c24 *a1, s32 *a2, s32 a3);
+void func_0208a824(struct Unk0208a2b4 *a0, Vec3 *a1, s32 *a2, s32 a3);
 void func_0208aa80(struct Unk0208aa80Z *a0, s32 a1, s32 a2, s32 a3);
 void func_0208aa98(s32 a0);
 void func_0208abf8(struct Unk02089ccc *a0);

@@ -6,7 +6,6 @@
 struct Unk020138fcB;
 struct Unk020090bcB;
 struct Unk02027b28;
-struct Unk020285d8B;
 struct Unk02027f7cB;
 struct Unk0202a9ccZ;
 struct Unk02150e58;

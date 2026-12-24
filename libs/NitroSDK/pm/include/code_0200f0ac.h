@@ -13,7 +13,7 @@ struct Unk0206ab00;
 
 struct Unk0200faecZ {
     /* 0 */ u8 pad_00[0x8];
-    /* 8 */ struct Unk02036768B mUnk_08;
+    /* 8 */ Vec3 mUnk_08;
 };
 
 struct Unk02039128Z {

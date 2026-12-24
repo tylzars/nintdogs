@@ -5,7 +5,6 @@
 #include "code_0201d674.h"
 
 struct Unk020a561c;
-struct Unk020b89fcS;
 struct Unk020b89fcU;
 struct Unk020b89fcV;
 struct Unk020b89fcX;
@@ -13,11 +12,6 @@ struct Unk020b89fcY;
 struct Unk020b89fcZ;
 struct Unk020bc2ec;
 struct Unk020bc2ecB;
-
-struct Unk020b89fcS {
-    /* 00 */ s32 pad_00[28];
-    /* 70 */ s32 mUnk_70;
-};
 
 struct Unk020b89fcU {
     /* 0 */ s32 pad_00[2];

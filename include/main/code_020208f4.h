@@ -2,15 +2,10 @@
 
 #include "types.h"
 
-struct Unk020208f4Z;
 struct Unk0202321c;
 struct Unk02027f7cB;
 struct Unk02023674B;
 struct Unk02138ed4;
-
-struct Unk020208f4Z {
-    /* 0 */ s32 mUnk_00[3];
-};
 
 struct Unk020208f4K {
     /* 00 */ u16 mUnk_00;
@@ -52,15 +47,9 @@ struct Unk02138ed4 {
     /* 13c */ struct Unk02023674B *mUnk_13c;
 };
 
-struct Unk020208f4Q {
-    /* 0 */ s32 x;
-    /* 4 */ s32 y;
-    /* 8 */ s32 z;
-};
-
 struct Unk020208f4N {
     /* 00 */ s32 pad_00;
-    /* 04 */ struct Unk020208f4Q mUnk_04;
+    /* 04 */ Vec3 mUnk_04;
 };
 
 struct Unk020208f4P {
@@ -71,7 +60,7 @@ struct Unk020208f4L {
     /* 00 */ u8 pad_00[0x18];
     /* 18 */ struct Unk020208f4P *mUnk_18;
     /* 1c */ s32 mUnk_1c;
-    /* 20 */ struct Unk020208f4Q mUnk_20;
+    /* 20 */ Vec3 mUnk_20;
     /* 2c */ u8 pad_2c[0x2e];
     /* 5a */ u16 mUnk_5a;
 };

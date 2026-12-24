@@ -6,8 +6,6 @@
 #include "code_0200cb28.h"
 #include "code_020a54c0.h"
 
-struct Unk0200db3c;
-struct Unk020285d8B;
 struct Unk02067cbcB;
 struct Unk0206ab00;
 struct Unk020b313c;
@@ -26,7 +24,6 @@ struct Unk020b3b60Z;
 struct Unk020b8774B;
 struct Unk020b89fc;
 struct Unk0210f094;
-struct Unk021399dc;
 struct Unkov006_0216018c;
 
 struct Unk020b313c {
@@ -49,14 +46,14 @@ struct Unk020b31c4 {
 
 struct Unk020b34c8Z {
     /* 0 */ s32 pad_00[2];
-    /* 8 */ struct Unk020285d8B mUnk_08;
+    /* 8 */ Vec3 mUnk_08;
 };
 
 struct Unk020b35b4 {
     /* 000 */ u8 pad_00[0x94];
     /* 094 */ s16 mUnk_94;
     /* 096 */ u8 pad_96[0x26];
-    /* 0bc */ struct Unk020285d8B mUnk_bc;
+    /* 0bc */ Vec3 mUnk_bc;
     /* 0c8 */ u8 pad_c8[0x18];
     /* 0e0 */ s32 mUnk_e0;
     /* 0e4 */ s32 mUnk_e4;
@@ -66,7 +63,7 @@ struct Unk020b35b4 {
 };
 
 struct Unk020b35b4Z {
-    /* 0 */ struct Unk020285d8B mUnk_00;
+    /* 0 */ Vec3 mUnk_00;
     /* c */ s32 pad_0c[4];
 };
 
@@ -111,7 +108,7 @@ struct Unk0210f094 {
 };
 
 struct Unkov006_0216018c {
-    /* 0 */ struct Unk0200db3c mUnk_00;
+    /* 0 */ Vec3 mUnk_00;
 };
 
 extern s32 data_0213ec48;

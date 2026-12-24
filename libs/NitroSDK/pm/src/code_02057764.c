@@ -24,9 +24,9 @@ s32 func_02057764(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1, s32 a2) {
     s32 v5;
     s32 v9;
     s32 v13;
-    struct Unk02027658 b0;
-    struct Unk02027658 b12;
-    struct Unk02027658 b24;
+    Vec3 b0;
+    Vec3 b12;
+    Vec3 b24;
 
     v1 = func_0202774c(a0, a1);
     switch (v1) {

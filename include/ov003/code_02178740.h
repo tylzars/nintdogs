@@ -4,7 +4,6 @@
 #include "code_020073e4.h"
 
 struct Unk0200cf88;
-struct Unk0200db3c;
 struct Unk02025bfc;
 
 void func_ov003_02178740(struct Unk0200cf88 *a0);

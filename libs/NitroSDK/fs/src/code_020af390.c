@@ -43,7 +43,7 @@ const u8 data_0212c04c[16] = "joint10";
 static inline s32 func_020afc84_inline(struct Unk020abcfc *a0, s32 a1, Vec3 *a2) {
     s32 v1;
 
-    v1 = a0->mUnk_b0.mUnk_0c.mUnk_00.mUnk_00.mUnk_00.mUnk_04;
+    v1 = a0->mUnk_b0.mUnk_0c.y;
     if (v1 < a1) {
         a2->y = a2->y + (a1 - v1);
         return 1;
@@ -137,7 +137,7 @@ s32 func_020afc84(struct Unk020abcfc *a0, s32 a1, u8 *a2, u8 *a3, s32 a4, s32 (*
     v17->mUnk_00 = 0;
     v17->mUnk_04 = 0;
     v17->mUnk_08 = 0;
-    v18 = func_020b1bec(&a0->mUnk_b0.mUnk_0c, a1, a4, (struct Unk020b1bec *) v17, (struct Unk020b1becB *) (&b12));
+    v18 = func_020b1bec(&a0->mUnk_b0.mUnk_0c, a1, a4, (Vec3 *) v17, (struct Unk020b1becB *) (&b12));
     if (v18 == 0) {
         return v18;
     }
@@ -330,8 +330,8 @@ void func_020af668(s32 a0, MtxFx43 *a1) {
     func_020af708(a0, a1, 9);
 }
 
-void func_020af650(struct Unk020af650 *a0, struct Unk021399dc *a1) {
-    a1->mUnk_00 = a0->mUnk_214->mUnk_0c;
+void func_020af650(struct Unk020af650 *a0, Vec3 *a1) {
+    *a1 = a0->mUnk_214->mUnk_0c;
 }
 
 void func_020af390(struct Unk020aaa80 *a0, s32 *a1) {

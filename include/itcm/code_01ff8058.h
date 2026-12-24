@@ -4,8 +4,6 @@
 #include "matrix_4x3_basic_2.h"
 #include "vector_by_matrix_multiply.h"
 
-struct Unk020285d8B;
-
 void func_01ff8058(Vec3 *a0, MtxFx43 *a1, Vec3 *a2);
 void func_01ff810c(const void *a0, const void *a1, void *a2);
 void func_01ff832c(s32 a0, Vec3 *a1, Vec3 *a2, Vec3 *a3);

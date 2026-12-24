@@ -168,7 +168,7 @@ void func_0203e3b4(struct Unk0203e1d4 *a0) {
             b24.x = 0;
             b24.y = 0x1000;
             b24.z = 0;
-            *v8 = *(Vec3 *) &v2->mUnk_1a4;
+            *v8 = v2->mUnk_1a4;
             VEC_CrossProduct(&b24, v8, &b12);
             func_01ff8980(&b12);
             VEC_CrossProduct(&b12, &b24, &b36);

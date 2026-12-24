@@ -36,7 +36,7 @@ void func_ov006_02161c90(struct Unkov006_02161c64 *a0) {
     s32 v2;
     struct Unkov006_021640e0 *v3;
     struct Unkov006_02161f1c *v4;
-    struct Unkov006_02161c90 *v5;
+    Vec3 *v5;
     s32 v6;
     s32 v7;
     s32 v8;
@@ -90,32 +90,32 @@ void func_ov006_02161c90(struct Unkov006_02161c64 *a0) {
         b40.x = v3->mUnk_00.mUnk_18;
         b40.y = v14;
         b40.z = v13;
-        v5->mUnk_00 = v5->mUnk_00 - (s32) ((v12 + 0x800) >> 12);
+        v5->x = v5->x - (s32) ((v12 + 0x800) >> 12);
         v15 = b28.z;
-        v16 = v5->mUnk_08;
+        v16 = v5->z;
         v17 = v15 >> 0x1f;
         v18 = &b28;
-        v5->mUnk_08 = v16 - (s32) (((s64) v15 * 0x29 + 0x800) >> 12);
-        VEC_Add((Vec3 *) v5, v18, v18);
-        v19 = v5->mUnk_00;
-        v5->mUnk_00 = ((s64) v19 * 0xe66 + 0x800) >> 12;
-        v20 = v5->mUnk_04;
-        v5->mUnk_04 = ((s64) v20 * 0xe66 + 0x800) >> 12;
-        v21 = v5->mUnk_08;
-        v5->mUnk_08 = ((s64) v21 * 0xe66 + 0x800) >> 12;
+        v5->z = v16 - (s32) (((s64) v15 * 0x29 + 0x800) >> 12);
+        VEC_Add(v5, v18, v18);
+        v19 = v5->x;
+        v5->x = ((s64) v19 * 0xe66 + 0x800) >> 12;
+        v20 = v5->y;
+        v5->y = ((s64) v20 * 0xe66 + 0x800) >> 12;
+        v21 = v5->z;
+        v5->z = ((s64) v21 * 0xe66 + 0x800) >> 12;
         v22 = b28.x;
         if (v22 <= 0) {
             v22 = -v22;
         }
         if (v22 < 8) {
-            v23 = v5->mUnk_00;
+            v23 = v5->x;
             if (v23 <= 0) {
                 v23 = -v23;
             }
             if (v23 < 8) {
                 v24 = 0;
                 b28.x = v24;
-                v5->mUnk_00 = v24;
+                v5->x = v24;
             }
         }
         v25 = b28.z;
@@ -123,13 +123,13 @@ void func_ov006_02161c90(struct Unkov006_02161c64 *a0) {
             v25 = -v25;
         }
         if (v25 < 8) {
-            v26 = v5->mUnk_08;
+            v26 = v5->z;
             if (v26 <= 0) {
                 v26 = -v26;
             }
             if (v26 < 8) {
                 v27 = 0;
-                v5->mUnk_08 = v27;
+                v5->z = v27;
                 b28.z = v27;
             }
         }
@@ -364,7 +364,7 @@ void func_ov006_021613b4(struct Unkov006_021613b4W *a0) {
             if (func_02026db0(v2, (s16) v1->mUnk_04) == 0) {
                 v1->mUnk_1c = v1->mUnk_1c + 6;
             } else {
-                func_02027658(v2, (struct Unk02027658 *) &b36);
+                func_02027658(v2, &b36);
                 v12 = func_02028120(v2);
                 func_01ff832c(0x1000, &b12, &v1->mUnk_08, &b60);
                 VEC_Subtract(&b36, &b60, &b72);

@@ -80,8 +80,8 @@ void func_020a5fdc(void) {
     }
 }
 
-s32 func_020a5fcc(void) {
-    return (s32) data_021555f4;
+struct Unk021555f4 *func_020a5fcc(void) {
+    return data_021555f4;
 }
 
 struct Unk021555f4 *func_020a5ee4(struct Unk0207d42cB **a0) {
@@ -96,7 +96,7 @@ struct Unk021555f4 *func_020a5ee4(struct Unk0207d42cB **a0) {
     v1->mUnk_6e = data_02124f64[0x63];
     data_021555f4->mUnk_74 = 0x1000;
     data_021555f4->mUnk_78 = 0x2bc000;
-    data_021555f4->mUnk_30.mUnk_00.mUnk_00.mUnk_04 = 0x8000;
+    data_021555f4->mUnk_30.y = 0x8000;
     data_021555f4->mUnk_7c = 0;
     data_021555f4->mUnk_82 = 1;
     data_021555f4->mUnk_84 = 0;
@@ -213,9 +213,9 @@ void func_020a5c2c(struct Unk0206ab00 *a0) {
         case 2:
         case 3:
             v3 = func_020a7e24();
-            a0->mUnk_00.mUnk_00.mUnk_00.mUnk_00 = 0;
-            a0->mUnk_00.mUnk_00.mUnk_00.mUnk_04 = 0;
-            a0->mUnk_00.mUnk_00.mUnk_00.mUnk_08 = v3;
+            a0->mUnk_00.x = 0;
+            a0->mUnk_00.y = 0;
+            a0->mUnk_00.z = v3;
             return;
         case 6:
         case 8:

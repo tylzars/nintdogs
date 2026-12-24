@@ -4,7 +4,6 @@
 #include "code_020073e4.h"
 #include "code_02009688.h"
 
-struct Unk02009c1c;
 struct Unk0202b090;
 struct Unk0202b090Z;
 
@@ -16,9 +15,9 @@ struct Unk0202b090 {
     /* 0fc */ u8 pad_fc[0x56];
     /* 152 */ s16 mUnk_152;
     /* 154 */ u8 pad_154[0x38];
-    /* 18c */ struct Unk02009c1c mUnk_18c;
+    /* 18c */ Vec3 mUnk_18c;
     /* 198 */ u8 pad_198[0xc];
-    /* 1a4 */ struct Unk02009c1c mUnk_1a4;
+    /* 1a4 */ Vec3 mUnk_1a4;
     /* 1b0 */ u8 pad_1b0[0xf0];
     /* 2a0 */ Vec3 mUnk_2a0;
     /* 2ac */ u8 pad_2ac[0x1e4];

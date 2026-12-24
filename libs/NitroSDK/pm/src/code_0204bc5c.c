@@ -95,13 +95,13 @@ void func_0204c448(struct Unk0204c448Y *a0, s32 a1, s32 a2) {
     s32 v18;
     void *v24;
     struct Unk0204c448W b0;
-    struct Unk02027658 b12;
+    Vec3 b12;
 
     v1 = -1;
     v2 = -1;
     v3 = (struct Unk0200cf88 *) func_02036258((struct Unk0200cf88 *) a0);
     if (v3) {
-        func_02027658(v3, (struct Unk02027658 *) (&b0));
+        func_02027658(v3, (Vec3 *) (&b0));
         func_02027644((struct Unk02027644Y *) v3, &a0->mUnk_278);
         v4 = a0->mUnk_2a0;
         v5 = a0->mUnk_2a8;
@@ -229,7 +229,7 @@ void func_0204c264(struct Unk0204c264 *a0) {
 
     v1 = func_020361f0((struct Unk0200cf88 *) a0);
     if (v1 != 0) {
-        func_02027658(v1, (struct Unk02027658 *) (&b0));
+        func_02027658(v1, (Vec3 *) (&b0));
         func_02027644(v1, (struct Unk02027644X *) a0->mUnk_3b4);
         v2 = a0->mUnk_2a0;
         v3 = b0.mUnk_00 - v2;
@@ -394,12 +394,12 @@ void func_0204bc5c(struct Unk0200cf88 *a0) {
     struct Unk02027f7c *v1;
     struct Unk02027f7c *v3;
     s32 v4;
-    struct Unk02027658 b0;
+    Vec3 b0;
 
     v1 = func_02036258(a0);
     if (v1) {
         func_02027658((struct Unk0200cf88 *) v1, &b0);
-        VEC_Subtract((Vec3 *) (&a0->mUnk_2a0), (Vec3 *) &b0, (Vec3 *) (&a0->mUnk_26c));
+        VEC_Subtract(&a0->mUnk_2a0, &b0, &a0->mUnk_26c);
         func_02027644((struct Unk02027644Y *) v1, (struct Unk02027644X *) (&a0->mUnk_3b4));
         func_0203910c(a0);
         func_02037130((struct Unk02037130 *) a0, 0x302);

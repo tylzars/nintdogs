@@ -126,7 +126,7 @@ void func_02111c54(struct Unk020a7470 *a0) {
     }
 }
 
-void func_02111c3c(struct Unk020ab798 *a0, struct Unk020b15c0 *a1) {
+void func_02111c3c(struct Unk020ab798 *a0, Vec3 *a1) {
     func_020b15c0(a0, a1, a0->mUnk_214->mUnk_00->mUnk_0c);
 }
 
@@ -156,7 +156,7 @@ void func_02111b8c(struct Unk021249c8 *a0, s32 a1) {
 
 void func_02111a30(struct Unk020a7400 *a0) {
     struct Unk0210d178B *v1;
-    struct Unk0215a054 *v2;
+    Vec3 *v2;
     s32 v3;
     s32 v4;
     s32 v5;
@@ -169,8 +169,8 @@ void func_02111a30(struct Unk020a7400 *a0) {
 
     v1 = a0->mUnk_214;
     v2 = &a0->mUnk_b0.mUnk_0c;
-    a0->mUnk_b0.mUnk_00.mUnk_00.mUnk_00.mUnk_04 = a0->mUnk_b0.mUnk_00.mUnk_00.mUnk_00.mUnk_04 + v1->mUnk_00->mUnk_00;
-    VEC_Add((Vec3 *) v2, (Vec3 *) (&a0->mUnk_b0), (Vec3 *) v2);
+    a0->mUnk_b0.mUnk_00.y = a0->mUnk_b0.mUnk_00.y + v1->mUnk_00->mUnk_00;
+    VEC_Add(v2, (Vec3 *) (&a0->mUnk_b0), v2);
     func_020a7ea0(a0, v1->mUnk_00->mUnk_5c);
     v3 = a0->mUnk_b0.mUnk_18.mUnk_00.mUnk_08;
     v4 = a0->mUnk_b0.mUnk_18.mUnk_00.mUnk_04;
@@ -303,7 +303,7 @@ void func_02111798(void *a0) {
     }
 }
 
-void func_02111780(struct Unk020ab798 *a0, struct Unk020b15c0 *a1) {
+void func_02111780(struct Unk020ab798 *a0, Vec3 *a1) {
     func_020b15c0(a0, a1, a0->mUnk_214->mUnk_00->mUnk_0c);
 }
 
@@ -373,7 +373,7 @@ void func_0211158c(struct Unk020a7400 *a0) {
 
 void func_02111430(struct Unk020a7400 *a0) {
     struct Unk0210d178B *v1;
-    struct Unk0215a054 *v2;
+    Vec3 *v2;
     s32 v3;
     s32 v4;
     s32 v5;
@@ -386,8 +386,8 @@ void func_02111430(struct Unk020a7400 *a0) {
 
     v1 = a0->mUnk_214;
     v2 = &a0->mUnk_b0.mUnk_0c;
-    a0->mUnk_b0.mUnk_00.mUnk_00.mUnk_00.mUnk_04 = a0->mUnk_b0.mUnk_00.mUnk_00.mUnk_00.mUnk_04 + v1->mUnk_00->mUnk_00;
-    VEC_Add((Vec3 *) v2, (Vec3 *) (&a0->mUnk_b0), (Vec3 *) v2);
+    a0->mUnk_b0.mUnk_00.y = a0->mUnk_b0.mUnk_00.y + v1->mUnk_00->mUnk_00;
+    VEC_Add(v2, (Vec3 *) (&a0->mUnk_b0), v2);
     func_020a7ea0(a0, v1->mUnk_00->mUnk_5c);
     v3 = a0->mUnk_b0.mUnk_18.mUnk_00.mUnk_08;
     v4 = a0->mUnk_b0.mUnk_18.mUnk_00.mUnk_04;

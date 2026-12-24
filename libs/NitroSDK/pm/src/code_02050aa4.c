@@ -25,7 +25,7 @@ static inline s32 func_02050cbc_inline2(s64 a0, s64 a1) {
 static inline s16 func_02050cbc_inline3(struct Unk02050cbc *a0, struct Unk0200cf88 *a1) {
     Vec3 b0;
 
-    func_02027658(a1, (struct Unk02027658 *) (&b0));
+    func_02027658(a1, &b0);
     if (func_02050cbc_inline2(b0.x - a0->mUnk_2a0, a0->mUnk_18c) +
             func_02050cbc_inline2(b0.z - a0->mUnk_2a8, a0->mUnk_194) <=
         0) {

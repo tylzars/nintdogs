@@ -348,16 +348,16 @@ void func_ov003_021625f8(struct Unk02025bfc *a0) {
     if (data_02159e7c->mUnk_00 == 1 || data_02159e7c->mUnk_00 == 4) {
         v1 = func_0200c488(0, 0);
         if (v1 != 0) {
-            a0->mUnk_26c.mUnk_00.mUnk_00 = v1->mUnk_08;
+            a0->mUnk_26c = v1->mUnk_08;
         }
-        a0->mUnk_3b4 = data_02159e94->mUnk_1c->mUnk_30.mUnk_00;
+        a0->mUnk_3b4 = data_02159e94->mUnk_1c->mUnk_30;
         v2 = data_0214da84;
         v3 = v2->mUnk_00 * 0x10dcd + 1;
         v2->mUnk_00 = v3;
         v4 = (s16) (u16) (v3 & 0xfff);
         v5 = (s32) (((s64) v4 * 0x6000 + 0x800) >> 12) - 0x3000;
     } else {
-        func_020285d8(a0, (struct Unk020285d8B *) &a0->mUnk_26c, (struct Unk021399dc *) &a0->mUnk_3b4);
+        func_020285d8(a0, &a0->mUnk_26c, &a0->mUnk_3b4);
         v2 = data_0214da84;
         v3 = v2->mUnk_00 * 0x10dcd + 1;
         v2->mUnk_00 = v3;
@@ -366,18 +366,18 @@ void func_ov003_021625f8(struct Unk02025bfc *a0) {
     }
     v6 = NNS_G3dGlb.mUnk_4c;
     v7 = NNS_G3dGlb.mUnk_64;
-    a0->mUnk_26c.mUnk_00.mUnk_00.mUnk_00 += (s32) (((s64) v5 * v6 + 0x800) >> 12);
-    a0->mUnk_26c.mUnk_00.mUnk_00.mUnk_08 += (s32) (((s64) v5 * v7 + 0x800) >> 12);
-    v8 = a0->mUnk_26c.mUnk_00.mUnk_00.mUnk_08;
-    v9 = a0->mUnk_26c.mUnk_00.mUnk_00.mUnk_00;
+    a0->mUnk_26c.x += (s32) (((s64) v5 * v6 + 0x800) >> 12);
+    a0->mUnk_26c.z += (s32) (((s64) v5 * v7 + 0x800) >> 12);
+    v8 = a0->mUnk_26c.z;
+    v9 = a0->mUnk_26c.x;
     v5 = data_02159e78->mUnk_0c - (s32) (((s64) func_02028120((struct Unk02027b28 *) a0) * 0x14cc + 0x800) >> 12);
     if ((s32) (((s64) v9 * v9 + 0x800) >> 12) + (s32) (((s64) v8 * v8 + 0x800) >> 12) <=
         (s32) (((s64) v5 * v5 + 0x800) >> 12)) {
         return;
     }
-    v4 = FX_Atan2Idx(a0->mUnk_26c.mUnk_00.mUnk_00.mUnk_00, a0->mUnk_26c.mUnk_00.mUnk_00.mUnk_08) >> 4;
-    a0->mUnk_26c.mUnk_00.mUnk_00.mUnk_00 = (s32) (((s64) v5 * ((const s16 *) data_02124e64)[v4 * 2] + 0x800) >> 12);
-    a0->mUnk_26c.mUnk_00.mUnk_00.mUnk_08 = (s32) (((s64) v5 * ((const s16 *) data_02124e64)[v4 * 2 + 1] + 0x800) >> 12);
+    v4 = FX_Atan2Idx(a0->mUnk_26c.x, a0->mUnk_26c.z) >> 4;
+    a0->mUnk_26c.x = (s32) (((s64) v5 * ((const s16 *) data_02124e64)[v4 * 2] + 0x800) >> 12);
+    a0->mUnk_26c.z = (s32) (((s64) v5 * ((const s16 *) data_02124e64)[v4 * 2 + 1] + 0x800) >> 12);
 }
 
 void func_ov003_021625b0(struct Unk02025bfc *a0) {

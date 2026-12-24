@@ -216,7 +216,7 @@ void func_ov004_02168aec(struct Unk0200cf88 *a0) {
     v1 = func_0202f9b4(a0);
     if (v1) {
         func_02039128((struct Unk02024f08 *) a0);
-        func_02027658(v1, (struct Unk02027658 *) &a0->mUnk_278);
+        func_02027658(v1, &a0->mUnk_278);
         func_02027644((struct Unk02027644Y *) v1, (struct Unk02027644X *) &a0->mUnk_3b4);
         func_02037130((struct Unk02037130 *) a0, 0x300);
     }
@@ -243,7 +243,7 @@ void func_ov004_02168924(struct Unk0200cf88 *a0) {
     v1 = func_0202f9b4(a0);
     if (v1) {
         func_02039128((struct Unk02024f08 *) a0);
-        func_02027658(v1, (struct Unk02027658 *) &a0->mUnk_278);
+        func_02027658(v1, &a0->mUnk_278);
         func_02027644((struct Unk02027644Y *) v1, (struct Unk02027644X *) &a0->mUnk_3b4);
         func_02037130((struct Unk02037130 *) a0, 0x300);
     }

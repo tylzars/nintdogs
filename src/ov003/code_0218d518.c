@@ -55,14 +55,14 @@ void func_ov003_0218ded0(struct Unk02027f7c *a0) {
     s32 v2;
     s32 v3;
     struct Unk020dc250 *v4;
-    struct Unk021399dc *v5;
+    Vec3 *v5;
     struct Unkov003_0218ded0X *v6;
-    struct Unk021399dc *v7;
+    Vec3 *v7;
     s32 v8;
     s32 v9;
     s32 v10;
-    struct Unk021399dc b0;
-    struct Unk021399dc b12;
+    Vec3 b0;
+    Vec3 b12;
     struct Unkov003_0218ded0X b24;
 
     v1 = (struct Unk0203560cB *) func_020361ac(a0);
@@ -72,18 +72,17 @@ void func_ov003_0218ded0(struct Unk02027f7c *a0) {
     v2 = NNS_G3dGlb.mUnk_58;
     v3 = NNS_G3dGlb.mUnk_64;
     v4 = data_0214da80;
-    b0.mUnk_00.mUnk_00.mUnk_00 = NNS_G3dGlb.mUnk_4c;
-    b0.mUnk_00.mUnk_00.mUnk_04 = v2;
-    b0.mUnk_00.mUnk_00.mUnk_08 = v3;
+    b0.x = NNS_G3dGlb.mUnk_4c;
+    b0.y = v2;
+    b0.z = v3;
     func_020dc53c(v4, &b12, &a0->mUnk_2dc);
     v5 = &b12;
-    VEC_Subtract((Vec3 *) v5, (Vec3 *) (&a0->mUnk_2dc), (Vec3 *) v5);
+    VEC_Subtract(v5, &a0->mUnk_2dc, v5);
     v6 = &b24;
     v7 = &a0->mUnk_3b4;
     v6->mUnk_00 = data_02159e94->mUnk_1c->mUnk_30;
-    func_01ff832c(0x3000, (Vec3 *) &b12, (Vec3 *) v6, (Vec3 *) v7);
-    a0->mUnk_3b4.mUnk_00.mUnk_00.mUnk_04 =
-        a0->mUnk_3b4.mUnk_00.mUnk_00.mUnk_04 + (b12.mUnk_00.mUnk_00.mUnk_04 * 3 - 0x5000);
+    func_01ff832c(0x3000, &b12, (Vec3 *) v6, v7);
+    a0->mUnk_3b4.y = a0->mUnk_3b4.y + (b12.y * 3 - 0x5000);
     if (func_02009ea8((struct Unk02009ea8 *) &b12, (struct Unk0206ab00 *) &b0) != 0) {
         a0->mUnk_12e = 0xf400;
     } else {
@@ -121,7 +120,7 @@ void func_ov003_0218deb8(struct Unk02027f7c *a0) {
 
 void func_ov003_0218ddb0(struct Unk0200cf88 *a0) {
     struct Unk0203560cB *v1;
-    struct Unk021399dc *v2;
+    Vec3 *v2;
     struct Unk0214da84 *v5;
     s32 v6;
     u16 v7;
@@ -160,7 +159,7 @@ void func_ov003_0218ddb0(struct Unk0200cf88 *a0) {
 
 void func_ov003_0218dd40(struct Unk0200cf88 *a0) {
     struct Unk0203560cB *v1;
-    struct Unk021399dc *v2;
+    Vec3 *v2;
 
     v1 = (struct Unk0203560cB *) func_020361ac((struct Unk02027f7c *) a0);
     if (v1) {
@@ -257,7 +256,7 @@ void func_ov003_0218db30(struct Unk0200cf88 *a0) {
 
 void func_ov003_0218d95c(struct Unk0200cf88 *a0) {
     struct Unk0203560cB *v1;
-    struct Unk021399dc *v2;
+    Vec3 *v2;
     s32 v3;
     s32 v4;
     s32 v8;
@@ -272,7 +271,7 @@ void func_ov003_0218d95c(struct Unk0200cf88 *a0) {
         b0.x = NNS_G3dGlb.mUnk_54;
         b0.y = v3;
         b0.z = v4;
-        func_01ff832c(-0x1e000, (Vec3 *) (s32) &b0, (Vec3 *) v2, (Vec3 *) v2);
+        func_01ff832c(-0x1e000, (Vec3 *) (s32) &b0, v2, v2);
         func_0203910c(a0);
         func_02037130((struct Unk02037130 *) a0, 0x312);
     }
@@ -307,12 +306,12 @@ void func_ov003_0218d81c(struct Unk0200cf88 *a0) {
         func_02039128((struct Unk02024f08 *) a0);
         a0->mUnk_278 = data_02159e94->mUnk_1c->mUnk_30;
         func_020dc53c(data_0214da80, &a0->mUnk_3b4, &a0->mUnk_2e8);
-        a0->mUnk_3b4.mUnk_00.mUnk_00.mUnk_04 = a0->mUnk_3b4.mUnk_00.mUnk_00.mUnk_04 + 0x4000;
+        a0->mUnk_3b4.y = a0->mUnk_3b4.y + 0x4000;
         func_02037130((struct Unk02037130 *) a0, 0x300);
     }
-    a0->mUnk_260.mUnk_00.mUnk_00.mUnk_00 = 0;
-    a0->mUnk_260.mUnk_00.mUnk_00.mUnk_04 = 0;
-    a0->mUnk_260.mUnk_00.mUnk_00.mUnk_08 = 0;
+    a0->mUnk_260.x = 0;
+    a0->mUnk_260.y = 0;
+    a0->mUnk_260.z = 0;
     a0->mUnk_488 = a0->mUnk_488 + 1;
     if (data_02159e7c->mUnk_00 == 0x8003) {
         return;
@@ -345,8 +344,8 @@ void func_ov003_0218d548(struct Unk0202a688 *a0, s32 a1, s32 a2) {
         b0.x = NNS_G3dGlb.mUnk_54;
         b0.y = v2;
         b0.z = v3;
-        func_01ff832c(-0xe - (s16) func_020dc3c8(data_0214da80, a0->mUnk_88) * 6 << 0xc, &b0, (Vec3 *) &a0->mUnk_278,
-                      (Vec3 *) &a0->mUnk_26c);
+        func_01ff832c(-0xe - (s16) func_020dc3c8(data_0214da80, a0->mUnk_88) * 6 << 0xc, &b0, &a0->mUnk_278,
+                      &a0->mUnk_26c);
         func_02037130((struct Unk02037130 *) a0, 0x392);
         if (a2 != -1 && a0->mUnk_a0 == 0) {
             func_0203e5ac((struct Unk0202644c *) a0, 0, a2);

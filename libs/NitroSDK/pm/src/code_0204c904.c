@@ -146,7 +146,7 @@ s32 func_0204cfa8(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1) {
                 if (func_0203547c((struct Unk02012dc8 *) a0, 8) != 0) {
                     v4 = func_02028114(a0);
                     a0->mUnk_25c = (s32) (((s64) v4 * -0x31 + 0x800) >> 12);
-                    a0->mUnk_260.mUnk_00.mUnk_00.mUnk_04 = a0->mUnk_25c * -5;
+                    a0->mUnk_260.y = a0->mUnk_25c * -5;
                 }
                 if (a0->mUnk_46c == 4) {
                     v5 = func_02028114(a0);
@@ -320,7 +320,7 @@ void func_0204c904(struct Unk0203260c *a0, s32 a1) {
     struct Unk0200cf88 *v3;
     s32 v4;
     void *v17;
-    struct Unk02027658 b0;
+    Vec3 b0;
 
     v1 = -1;
     v2 = -1;

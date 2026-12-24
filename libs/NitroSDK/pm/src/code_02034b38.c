@@ -275,7 +275,7 @@ void func_02034fc0(struct Unk020138fc *a0) {
     struct Unk02034fc0Z b0;
 
     b0.mUnk_00 = data_02159e94->mUnk_1c->mUnk_48;
-    v1 = FX_Atan2Idx(b0.mUnk_00.mUnk_00.mUnk_00, b0.mUnk_00.mUnk_00.mUnk_08) >> 4 << 1;
+    v1 = FX_Atan2Idx(b0.mUnk_00.x, b0.mUnk_00.z) >> 4 << 1;
     v2 = data_02124e64;
     a0->mUnk_2a0 = (s16) v2->mUnk_00[v1] * (s16) 0xc + a0->mUnk_2a0;
     a0->mUnk_2a8 = (s16) v2->mUnk_00[v1 + 1] * (s16) 0xc + a0->mUnk_2a8;

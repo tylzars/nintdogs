@@ -298,7 +298,7 @@ void func_ov004_02162ca4(struct Unk02025bfc *a0) {
     }
     b0.mUnk_00 = a0->mUnk_490;
     func_02039128((struct Unk02024f08 *) a0);
-    VEC_Add((Vec3 *) (&a0->mUnk_2a0), (Vec3 *) (&b0), (Vec3 *) (&a0->mUnk_278));
+    VEC_Add((Vec3 *) (&a0->mUnk_2a0), (Vec3 *) (&b0), &a0->mUnk_278);
     func_02037130((struct Unk02037130 *) a0, 0x300);
     if (func_0203535c(a0) == 0) {
         return;
@@ -324,7 +324,7 @@ void func_ov004_02162b90(struct Unk02025bfc *a0) {
     }
     b0.mUnk_00 = a0->mUnk_490;
     func_02039128((struct Unk02024f08 *) a0);
-    VEC_Add((Vec3 *) (&a0->mUnk_2a0), (Vec3 *) (&b0), (Vec3 *) (&a0->mUnk_278));
+    VEC_Add((Vec3 *) (&a0->mUnk_2a0), (Vec3 *) (&b0), &a0->mUnk_278);
     func_02037130((struct Unk02037130 *) a0, 0x300);
     if (func_0203535c(a0) == 0) {
         return;

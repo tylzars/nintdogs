@@ -226,7 +226,7 @@ s32 func_02050fb8(struct Unk02050fb8 *a0, struct Unk0200cf88 *a1) {
             v4 = (u32) (v3 << 0x10) >> 0x1f;
             switch (v4) {
                 case 0:
-                    func_02027658(a1, (struct Unk02027658 *) (&b0));
+                    func_02027658(a1, (Vec3 *) (&b0));
                     v5 = b0.mUnk_00 - a0->mUnk_2a0;
                     v6 = a0->mUnk_18c;
                     v7 = b0.mUnk_08 - a0->mUnk_2a8;

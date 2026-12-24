@@ -136,7 +136,7 @@ s32 func_020554bc(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1) {
     struct Unk02027f7c *v32;
     struct Unk02027f7c *v33;
     struct Unk02027f7c *v37;
-    struct Unk02027658 b0;
+    Vec3 b0;
 
     if (!a1) {
         return 0;

@@ -72,7 +72,7 @@ s32 func_0203260c(struct Unk0203260c *a0) {
         if (v2->mUnk_af < a0->mUnk_af) {
             continue;
         }
-        v3 = *(Vec3 *) &v2->mUnk_2a0;
+        v3 = v2->mUnk_2a0;
         v4 = (s32) (((s64) (a0->mUnk_9e8->mUnk_08 + v2->mUnk_9e8->mUnk_08) * 0x1806 + 0x800) >> 12);
         v5 = func_0203260c_inline3(v3.x - a0->mUnk_2a0, v3.z - a0->mUnk_2a8, &a0->mUnk_1a4, &a0->mUnk_1ac);
         if (v5 > v4) {

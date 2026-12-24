@@ -50,12 +50,12 @@ void func_ov019_0215eb0c(struct Unkov019_0215ad78 *a0, s32 *a1) {
     s32 v16;
 
     a0->mUnk_ac = func_020038a8(a1, 0x18);
-    v1 = (Vec3 *) a0->mUnk_ac;
+    v1 = a0->mUnk_ac;
     if (v1 != 0) {
         v1->x = 0;
-        a0->mUnk_ac->mUnk_00.mUnk_04 = 0;
-        a0->mUnk_ac->mUnk_00.mUnk_08 = 0;
-        v2 = (Vec3 *) a0->mUnk_ac;
+        a0->mUnk_ac->y = 0;
+        a0->mUnk_ac->z = 0;
+        v2 = a0->mUnk_ac;
         v2[1].x = 0;
         v3 = &v2[1];
         v3->y = 0;
@@ -100,8 +100,8 @@ void func_ov019_0215eac0(struct Unkov019_0215ad78 *a0) {
         v1->mUnk_20 = v1->mUnk_20 | 1;
         v1->mUnk_01 = v1->mUnk_01 | 1;
     }
-    a0->mUnk_ac->mUnk_00.mUnk_00 = 0;
-    a0->mUnk_ac->mUnk_00.mUnk_04 = 0;
+    a0->mUnk_ac->x = 0;
+    a0->mUnk_ac->y = 0;
 }
 
 void func_ov019_0215eaa8(struct Unkov019_0215eaa8 *a0) {
@@ -125,8 +125,8 @@ void func_ov019_0215ea34(struct Unkov019_0215ad78 *a0) {
         v2->mUnk_01 = v2->mUnk_01 & ~1;
     }
     MTX_Identity43_(&a0->mUnk_48);
-    a0->mUnk_ac->mUnk_00.mUnk_00 = 0;
-    a0->mUnk_ac->mUnk_00.mUnk_04 = 0;
+    a0->mUnk_ac->x = 0;
+    a0->mUnk_ac->y = 0;
 }
 
 void func_ov019_0215e9e8(struct Unkov019_0215ad78 *a0) {
@@ -137,8 +137,8 @@ void func_ov019_0215e9e8(struct Unkov019_0215ad78 *a0) {
         v1->mUnk_20 = v1->mUnk_20 & ~1;
         v1->mUnk_01 = v1->mUnk_01 & ~1;
     }
-    a0->mUnk_ac->mUnk_00.mUnk_00 = 0;
-    a0->mUnk_ac->mUnk_00.mUnk_04 = 0;
+    a0->mUnk_ac->x = 0;
+    a0->mUnk_ac->y = 0;
 }
 
 void func_ov019_0215e9d0(struct Unkov019_0215e9d0 *a0) {

@@ -32,8 +32,8 @@ s32 func_ov003_02196f4c(struct Unk0200cf88 *a0, s32 a1, s32 a2, struct Unk0202a6
     s32 v5;
     u16 v6;
     u16 v7;
-    struct Unk021399dc b0;
-    struct Unk021399dc b12;
+    Vec3 b0;
+    Vec3 b12;
     struct Unkov003_02196f4cX b24;
 
     if (a3) {
@@ -63,8 +63,8 @@ s32 func_ov003_02196f4c(struct Unk0200cf88 *a0, s32 a1, s32 a2, struct Unk0202a6
             if (v2 == 5 && a3->mUnk_90 != 3) {
                 b0 = a3->mUnk_b0;
                 b12 = a3->mUnk_bc;
-                if (b0.mUnk_00.mUnk_00.mUnk_04 <= 0) {
-                    switch (func_ov003_0219803c(a0, b12.mUnk_00.mUnk_00.mUnk_04, b0.mUnk_00.mUnk_00.mUnk_04, a3)) {
+                if (b0.y <= 0) {
+                    switch (func_ov003_0219803c(a0, b12.y, b0.y, a3)) {
                         case 0:
                         case 4:
                         default:
@@ -136,7 +136,7 @@ s32 func_ov003_02196f4c(struct Unk0200cf88 *a0, s32 a1, s32 a2, struct Unk0202a6
                             return 1;
                     }
                 } else {
-                    if (b12.mUnk_00.mUnk_00.mUnk_04 <= 0x400) {
+                    if (b12.y <= 0x400) {
                         v = func_02028114(a0);
                         v = ((s64) (a2 + 0x1000) * v + 0x800) >> 12;
                         if (a1 > (s32) (((s64) v * v + 0x800) >> 12)) {
@@ -229,8 +229,7 @@ s32 func_ov003_02196f4c(struct Unk0200cf88 *a0, s32 a1, s32 a2, struct Unk0202a6
                         case 2:
                             b24.mUnk_00 = a3->mUnk_bc;
                             if (func_02027c58(a0, 0) != 0) {
-                                switch (func_ov003_02198230((struct Unk02027f7c *) a0,
-                                                            b24.mUnk_00.mUnk_00.mUnk_00.mUnk_04)) {
+                                switch (func_ov003_02198230((struct Unk02027f7c *) a0, b24.mUnk_00.y)) {
                                     case 0:
                                     default:
                                         return 0;
@@ -301,8 +300,7 @@ s32 func_ov003_02196f4c(struct Unk0200cf88 *a0, s32 a1, s32 a2, struct Unk0202a6
                                         return 1;
                                 }
                             } else {
-                                switch (func_ov003_02198230((struct Unk02027f7c *) a0,
-                                                            b24.mUnk_00.mUnk_00.mUnk_00.mUnk_04)) {
+                                switch (func_ov003_02198230((struct Unk02027f7c *) a0, b24.mUnk_00.y)) {
                                     default:
                                         return 0;
                                     case 4:

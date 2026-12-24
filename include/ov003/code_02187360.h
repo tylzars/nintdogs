@@ -4,7 +4,6 @@
 #include "code_020073e4.h"
 
 struct Unk0200cf88;
-struct Unk021399dc;
 struct Unkov003_02187774;
 struct Unkov003_021877e0Y;
 struct Unkov003_02187db0Z;
@@ -16,12 +15,12 @@ struct Unkov003_021877e0Y {
 };
 
 struct Unkov003_02187db0Z {
-    /* 0 */ struct Unk021399dc mUnk_00;
+    /* 0 */ Vec3 mUnk_00;
     /* c */ s32 pad_0c[1];
 };
 
 struct Unkov003_02187ea0Z {
-    /* 0 */ struct Unk021399dc mUnk_00;
+    /* 0 */ Vec3 mUnk_00;
     /* c */ s32 pad_0c[1];
 };
 

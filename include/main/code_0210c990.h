@@ -4,26 +4,19 @@
 #include "code_020073e4.h"
 #include "code_0200c0d8.h"
 
-struct Unk0200db3c;
 struct Unk0206ab00;
 struct Unk0208ad24;
 struct Unk020a7400;
 struct Unk0210cdb8X;
-struct Unk0210cdb8Z;
 struct Unk0210cfecZ;
 struct Unk0210d3dcZ;
-struct Unk021399dc;
 
 struct Unk0210cdb8X {
-    /* 0 */ struct Unk0200db3c mUnk_00;
-};
-
-struct Unk0210cdb8Z {
-    /* 0 */ struct Unk021399dc mUnk_00;
+    /* 0 */ Vec3 mUnk_00;
 };
 
 struct Unk0210cfecZ {
-    /* 0 */ struct Unk021399dc mUnk_00;
+    /* 0 */ Vec3 mUnk_00;
     /* c */ s32 pad_0c[1];
 };
 

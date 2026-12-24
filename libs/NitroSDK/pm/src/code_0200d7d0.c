@@ -158,15 +158,15 @@ void func_0200e008(struct Unk0202517c *a0) {
 
 void func_0200df78(struct Unk0200cf88 *a0) {
     func_02022b6c(a0);
-    if (a0->mUnk_fc > 1 && a0->mUnk_464 == 0 && a0->mUnk_2a0.mUnk_00.mUnk_04 == 0) {
-        func_0208a56c((struct Unk0208a2b4 *) func_02027530(a0), 0x44);
-        func_0208a56c((struct Unk0208a2b4 *) func_02027530(a0), 0x43);
+    if (a0->mUnk_fc > 1 && a0->mUnk_464 == 0 && a0->mUnk_2a0.y == 0) {
+        func_0208a56c(func_02027530(a0), 0x44);
+        func_0208a56c(func_02027530(a0), 0x43);
         a0->mUnk_464 = 1;
     }
     if (a0->mUnk_fc <= 0x3c) {
         return;
     }
-    if (a0->mUnk_2a0.mUnk_00.mUnk_04 != 0) {
+    if (a0->mUnk_2a0.y != 0) {
         return;
     }
     func_0203e5e8(a0, 0x412);
@@ -174,15 +174,15 @@ void func_0200df78(struct Unk0200cf88 *a0) {
 
 void func_0200dee8(struct Unk0200cf88 *a0) {
     func_02022b6c(a0);
-    if (a0->mUnk_fc > 1 && a0->mUnk_464 == 0 && a0->mUnk_2a0.mUnk_00.mUnk_04 == 0) {
-        func_0208a56c((struct Unk0208a2b4 *) func_02027530(a0), 0x44);
-        func_0208a56c((struct Unk0208a2b4 *) func_02027530(a0), 0x43);
+    if (a0->mUnk_fc > 1 && a0->mUnk_464 == 0 && a0->mUnk_2a0.y == 0) {
+        func_0208a56c(func_02027530(a0), 0x44);
+        func_0208a56c(func_02027530(a0), 0x43);
         a0->mUnk_464 = 1;
     }
     if (a0->mUnk_fc <= 0x3c) {
         return;
     }
-    if (a0->mUnk_2a0.mUnk_00.mUnk_04 != 0) {
+    if (a0->mUnk_2a0.y != 0) {
         return;
     }
     func_0203e5e8(a0, 0x412);
@@ -247,8 +247,8 @@ void func_0200db3c(struct Unk0200cf88 *a0) {
         if (func_0203278c(a0, v4) != 0) {
             v3 = func_01ffdb08(v4);
             if (v3 != 0) {
-                func_02027658(v3, (struct Unk02027658 *) &b0);
-                VEC_Subtract(&b0, (Vec3 *) &a0->mUnk_2a0, &b0);
+                func_02027658(v3, &b0);
+                VEC_Subtract(&b0, &a0->mUnk_2a0, &b0);
                 if (func_02009f28((struct Unk02009f28 *) &b0, &a0->mUnk_1a4) != 0) {
                     v2 = v4;
                     break;

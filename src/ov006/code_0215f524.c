@@ -30,7 +30,7 @@ void func_ov006_0215f524(struct Unk0200cf88 *a0, s32 *a1, s32 a2, s32 a3) {
         if (v1 == 0) {
             continue;
         }
-        VEC_Subtract(&v1->mUnk_08, (Vec3 *) &a0->mUnk_2a0, &b0);
+        VEC_Subtract(&v1->mUnk_08, &a0->mUnk_2a0, &b0);
         if (func_02009f28((struct Unk02009f28 *) &a0->mUnk_1a4, (struct Unk0206ab00 *) &b0) == 0) {
             continue;
         }
@@ -64,7 +64,7 @@ void func_ov006_0215f524(struct Unk0200cf88 *a0, s32 *a1, s32 a2, s32 a3) {
             func_02035fcc(a0, (s16) (v2 + 0x2d));
         }
         if (a3 != 0) {
-            *(Vec3 *) &a0->mUnk_3b4 = v1->mUnk_08;
+            a0->mUnk_3b4 = v1->mUnk_08;
         }
     }
 }

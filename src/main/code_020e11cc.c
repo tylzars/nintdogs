@@ -494,6 +494,6 @@ void func_020e11cc(void) {
                   (struct Unk0206ab00 *) b0);
     func_02067d44(v14 * v2 * 0x14 / 0xc0, (struct Unk0206ab00 *) (&b36), (struct Unk0206ab00 *) b0,
                   (struct Unk0206ab00 *) b0);
-    func_020c9bf0((s32) v3, b0, (struct Unk02089c24 *) b12);
+    func_020c9bf0((struct Unk021555f4 *) v3, b0, (Vec3 *) b12);
     func_0208fc74(0x31, 0, b12);
 }

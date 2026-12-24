@@ -59,16 +59,15 @@ void func_020b52f4(struct Unk02067cbcB *a0, struct Unk0206ab00 *a1, s32 a2) {
     v3 = data_0213edc0;
     v4 = func_01ffdb08(a2);
     a0->mUnk_00 = a1->mUnk_00;
-    a0->mUnk_00.mUnk_00.mUnk_00.mUnk_04 = v3;
+    a0->mUnk_00.y = v3;
     func_020b2a54(v4, &a0->mUnk_0c);
     v5 = func_02028120(v4);
-    a0->mUnk_0c.mUnk_00.mUnk_00.mUnk_00.mUnk_04 = (s32) (((s64) v2 * v5 + 0x800) >> 12);
+    a0->mUnk_0c.y = (s32) (((s64) v2 * v5 + 0x800) >> 12);
     a0->mUnk_18 = 0;
     a0->mUnk_1c = 0x1000;
     a0->mUnk_20 = 0;
     v6 = func_02028120(v4);
-    v7 = func_02068654(
-        func_02067ca0((s32) (((s64) v1 * v6 + 0x800) >> 12), VEC_Distance((Vec3 *) (&a0->mUnk_0c), (Vec3 *) a0)));
+    v7 = func_02068654(func_02067ca0((s32) (((s64) v1 * v6 + 0x800) >> 12), VEC_Distance(&a0->mUnk_0c, (Vec3 *) a0)));
     a0->mUnk_24 = (s32) (((s64) v7 * 0x1680000 + 0x80000) >> 20);
 }
 
@@ -87,16 +86,15 @@ static inline void func_020b50d0_inline(struct Unk02067cbcB *a0, struct Unk020b4
     v3 = *a5;
     v4 = func_01ffdb08(a2);
     a0->mUnk_00 = a1->mUnk_00;
-    a0->mUnk_00.mUnk_00.mUnk_00.mUnk_04 = v3;
+    a0->mUnk_00.y = v3;
     func_020b2a54(v4, &a0->mUnk_0c);
     v5 = func_02028120(v4);
-    a0->mUnk_0c.mUnk_00.mUnk_00.mUnk_00.mUnk_04 = (s32) (((s64) v2 * v5 + 0x800) >> 12);
+    a0->mUnk_0c.y = (s32) (((s64) v2 * v5 + 0x800) >> 12);
     a0->mUnk_18 = 0;
     a0->mUnk_1c = 0x1000;
     a0->mUnk_20 = 0;
     v6 = func_02028120(v4);
-    v7 = func_02068654(
-        func_02067ca0((s32) (((s64) v1 * v6 + 0x800) >> 12), VEC_Distance((Vec3 *) (&a0->mUnk_0c), (Vec3 *) a0)));
+    v7 = func_02068654(func_02067ca0((s32) (((s64) v1 * v6 + 0x800) >> 12), VEC_Distance(&a0->mUnk_0c, (Vec3 *) a0)));
     a0->mUnk_24 = (s32) (((s64) v7 * 0x1680000 + 0x80000) >> 20);
 }
 

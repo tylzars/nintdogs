@@ -14,11 +14,11 @@ static inline void func_02024fe0_inline(struct Unk0200e890 *a0, s32 a1) {
         s32 v2;
         s32 v3;
 
-        v1 = a0->mUnk_18c.mUnk_00.mUnk_00.mUnk_00.mUnk_00;
+        v1 = a0->mUnk_18c.mUnk_00.x;
         a0->mUnk_260 = (s32) (((s64) v1 * a1 + 0x800) >> 12);
-        v2 = a0->mUnk_18c.mUnk_00.mUnk_00.mUnk_00.mUnk_04;
+        v2 = a0->mUnk_18c.mUnk_00.y;
         a0->mUnk_264 = (s32) (((s64) v2 * a1 + 0x800) >> 12);
-        v3 = a0->mUnk_18c.mUnk_00.mUnk_00.mUnk_00.mUnk_08;
+        v3 = a0->mUnk_18c.mUnk_00.z;
         a0->mUnk_268 = (s32) (((s64) v3 * a1 + 0x800) >> 12);
         a0->mUnk_ac = 0;
     } else {
@@ -32,11 +32,11 @@ static inline void func_0202517c_inline(struct Unk02025bfc *a0, s32 a1) {
         s32 v2;
         s32 v3;
 
-        v1 = a0->mUnk_1a4.mUnk_00.mUnk_00.mUnk_00.mUnk_00;
+        v1 = a0->mUnk_1a4.mUnk_00.x;
         a0->mUnk_260 = (s32) (((s64) v1 * a1 + 0x800) >> 12);
-        v2 = a0->mUnk_1a4.mUnk_00.mUnk_00.mUnk_00.mUnk_04;
+        v2 = a0->mUnk_1a4.mUnk_00.y;
         a0->mUnk_264 = (s32) (((s64) v2 * a1 + 0x800) >> 12);
-        v3 = a0->mUnk_1a4.mUnk_00.mUnk_00.mUnk_00.mUnk_08;
+        v3 = a0->mUnk_1a4.mUnk_00.z;
         a0->mUnk_268 = (s32) (((s64) v3 * a1 + 0x800) >> 12);
         a0->mUnk_ac = 0;
     } else {

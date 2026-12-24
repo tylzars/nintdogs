@@ -102,10 +102,8 @@ void func_ov003_021915ac(struct Unk02027f7c *a0) {
     v7 = &b8;
     v8 = v1->mUnk_f8;
     v7->mUnk_00 = v1->mUnk_bc;
-    func_ov003_02196c40(
-        (struct Unk0200cf88 *) a0,
-        func_02036768(a0, (struct Unk02036768 *) v1, (struct Unk02036768B *) v7, (struct Unk02036768B *) v7, b4), v8,
-        v1);
+    func_ov003_02196c40((struct Unk0200cf88 *) a0,
+                        func_02036768(a0, (struct Unk02036768 *) v1, (Vec3 *) v7, (Vec3 *) v7, b4), v8, v1);
 }
 
 void func_ov003_021913c4(struct Unk0200cf88 *a0) {

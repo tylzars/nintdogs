@@ -61,8 +61,8 @@ void func_020abcfc(struct Unk020abcfc *a0) {
     v1 = a0->mUnk_90;
     switch (v1) {
         case 1:
-            if (a0->mUnk_b0.mUnk_00.mUnk_00.mUnk_00.mUnk_04 > 0x1000) {
-                a0->mUnk_b0.mUnk_00.mUnk_00.mUnk_00.mUnk_04 = 0x1000;
+            if (a0->mUnk_b0.mUnk_00.y > 0x1000) {
+                a0->mUnk_b0.mUnk_00.y = 0x1000;
             }
             v2 = a0->mUnk_214->mUnk_08;
             switch (v2) {
@@ -254,8 +254,7 @@ void func_020ab804(struct Unk020ab7a8 *a0) {
     func_02044980(a0->mUnk_9c);
     v1 = a0->mUnk_214;
     b0.mUnk_00 = data_02159e94->mUnk_1c->mUnk_30;
-    func_020ab804_inline(&a0->mUnk_bc, b0.mUnk_00.mUnk_00.mUnk_00.mUnk_00 / 2, 0xfffffe66,
-                         b0.mUnk_00.mUnk_00.mUnk_00.mUnk_08 / 2);
+    func_020ab804_inline(&a0->mUnk_bc, b0.mUnk_00.x / 2, 0xfffffe66, b0.mUnk_00.z / 2);
     func_020a7470((struct Unk020a7470 *) a0);
     func_020a7fdc(a0, &a0->mUnk_c8);
     v4 = v1->mUnk_00;
@@ -300,11 +299,11 @@ void func_020ab798(struct Unk020ab798 *a0, struct Unk020ab798B *a1) {
     func_020b182c(a0, a1, -4);
 }
 
-void func_020ab784(void *a0, struct Unk020ab454Y *a1) {
-    func_020b103c(a0, (Vec3 *) a1, 0, -1);
+void func_020ab784(void *a0, Vec3 *a1) {
+    func_020b103c(a0, a1, 0, -1);
 }
 
-s32 func_020ab680(s32 *a0, struct Unk020ab454Y *a1) {
+s32 func_020ab680(s32 *a0, Vec3 *a1) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -315,8 +314,8 @@ s32 func_020ab680(s32 *a0, struct Unk020ab454Y *a1) {
     if (v2 > MUL_FIXED12_ROUNDED_S64(v1, v1)) {
         v3 = FX_Sqrt(v2);
         v4 = func_02067ca0(v1 - v3, v3);
-        a1->mUnk_00 += MUL_FIXED12_ROUNDED_S64(a0[0], v4);
-        a1->mUnk_08 += MUL_FIXED12_ROUNDED_S64(a0[2], v4);
+        a1->x += MUL_FIXED12_ROUNDED_S64(a0[0], v4);
+        a1->z += MUL_FIXED12_ROUNDED_S64(a0[2], v4);
         return 1;
     }
     return 0;
@@ -340,7 +339,7 @@ void func_020ab454(struct Unk020ab418 *a0) {
     s32 v15;
     s32 v16;
     Vec3 b4;
-    struct Unk020ab454Y b16;
+    Vec3 b16;
 
     v1 = a0->mUnk_214;
     v2 = 0;
@@ -369,7 +368,7 @@ void func_020ab454(struct Unk020ab418 *a0) {
         b4.y = 0;
         func_020ab798((struct Unk020ab798 *) a0, (struct Unk020ab798B *) (&b4));
     }
-    v12 = (Vec3 *) &b16.mUnk_00;
+    v12 = (Vec3 *) &b16;
     v12->x = 0;
     v12->y = 0;
     v12->z = 0;

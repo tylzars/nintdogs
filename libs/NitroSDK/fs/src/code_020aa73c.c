@@ -37,7 +37,7 @@ s32 data_0213e9f0 = 0xccd;
 s32 data_0213e9f8 = 0x19a;
 s32 data_0213e9fc = 0xcd;
 
-void func_020ab3d4(struct Unk020ab3d4 *a0, struct Unkov003_0218ed04_109 *a1) {
+void func_020ab3d4(struct Unk020ab3d4 *a0, Vec3 *a1) {
     struct Unk020ab3d4B *v1;
 
     v1 = a0->mUnk_214;

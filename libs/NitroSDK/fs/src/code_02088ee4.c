@@ -266,7 +266,7 @@ void func_02089150(s32 a0) {
         for (v1 = 0; v1 < 3; v1++) {
             v2 = func_01ffdb08(v1);
             if (v2 != 0) {
-                data_02154350.mUnk_20 = func_02027530(v2)->mUnk_0c;
+                data_02154350.mUnk_20 = func_02027530(v2)->mUnk_0c[0];
                 data_0215422c.mUnk_24 = v1;
                 break;
             }

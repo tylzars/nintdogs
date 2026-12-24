@@ -18,7 +18,7 @@
 #include "code_02054b30.h"
 #include "itcm/code_01ff8058.h"
 
-static inline void func_0202c2b8_inline(struct Unk02039948Y *a0, s32 a1) {
+static inline void func_0202c2b8_inline(struct Unk020b89fc *a0, s32 a1) {
     a0->mUnk_6c = a1;
 }
 
@@ -55,9 +55,9 @@ static inline void func_0202c2b8_inline2(struct Unk02012dc8 *a0, s32 a1) {
                 break;
         }
         if (a0->mUnk_88 == data_0214da84->mUnk_07) {
-            func_0202c2b8_inline(&((struct Unk02039948W *) func_020a5fcc())->mUnk_88, 1);
+            func_0202c2b8_inline(&func_020a5fcc()->mUnk_88, 1);
         } else {
-            func_0202c2b8_inline(&((struct Unk02039948W *) func_020a5fcc())->mUnk_88, 0);
+            func_0202c2b8_inline(&func_020a5fcc()->mUnk_88, 0);
         }
     }
 }

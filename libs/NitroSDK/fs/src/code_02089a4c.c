@@ -173,7 +173,7 @@ s32 func_0208a2b4(struct Unk0208a2b4 *a0, s32 a1, s32 a2) {
     return func_0208a56c(a0, v2);
 }
 
-void func_02089e28(struct Unk0208a2b4 *a0, struct Unk02089c24 *a1) {
+void func_02089e28(struct Unk0208a2b4 *a0, Vec3 *a1) {
     s32 v10;
     s32 v11;
     u32 v6;
@@ -192,7 +192,7 @@ void func_02089e28(struct Unk0208a2b4 *a0, struct Unk02089c24 *a1) {
     v5 = 0;
     v12 = func_020969e4();
     if (a1) {
-        *(struct Unk02154314B *) &a0->mUnk_38[3] = a1->mUnk_00;
+        a0->mUnk_44 = *a1;
     }
     for (v7 = 0; v7 < a0->mUnk_00; v7++) {
         v8 = &a0->mUnk_18[v7];
@@ -351,13 +351,13 @@ static inline s32 func_02089c5c_inline(s32 a0) {
     return a0 >> 0xc;
 }
 
-s32 func_02089c5c(struct Unk02089c24 *a0) {
+s32 func_02089c5c(Vec3 *a0) {
     s32 v1;
     s32 v2;
 
     if (a0) {
-        v1 = func_02089c5c_inline(a0->mUnk_00.mUnk_00);
-        v2 = func_02089c5c_inline(a0->mUnk_00.mUnk_08);
+        v1 = func_02089c5c_inline(a0->x);
+        v2 = func_02089c5c_inline(a0->z);
         reg_CP_SQRTCNT = 0;
         *(vu32 *) &reg_CP_SQRT_PARAM = v1 * v1 + v2 * v2;
         while ((reg_CP_SQRTCNT & REG_CP_SQRTCNT_BUSY_MASK) != 0) {
@@ -371,13 +371,13 @@ s32 func_02089c5c(struct Unk02089c24 *a0) {
 
 enum func_02089c24_inline_enum { func_02089c24_inline_enum_0, func_02089c24_inline_enum_1 };
 
-s32 func_02089c24(struct Unk02089c24 *a0) {
+s32 func_02089c24(Vec3 *a0) {
     s32 v1;
     enum func_02089c24_inline_enum a;
 
     if (a0) {
         a = (enum func_02089c24_inline_enum)((s8) (-0x80));
-        v1 = -(a0->mUnk_00.mUnk_00 >> 0xa);
+        v1 = -(a0->x >> 0xa);
         if (v1 < -0x80) {
             return a;
         }

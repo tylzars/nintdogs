@@ -3,7 +3,6 @@
 #include "types.h"
 #include "code_020073e4.h"
 
-struct Unk0200db3c;
 struct Unk02025e64;
 struct Unkov006_0215d188U;
 struct Unkov006_0215d188V;
@@ -13,7 +12,7 @@ struct Unkov006_0215d188Y;
 struct Unkov006_0215d188Z;
 
 struct Unkov006_0215d188U {
-    /* 0 */ struct Unk0200db3c mUnk_00;
+    /* 0 */ Vec3 mUnk_00;
 };
 
 struct Unkov006_0215d188V {

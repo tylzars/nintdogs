@@ -17,7 +17,7 @@ struct Unk0213aa32;
 
 struct Unk02043bbcZ {
     /* 00 */ u8 pad_00[0x8];
-    /* 08 */ struct Unk0200db3c mUnk_08;
+    /* 08 */ Vec3 mUnk_08;
 };
 
 struct Unk02043bbcD {

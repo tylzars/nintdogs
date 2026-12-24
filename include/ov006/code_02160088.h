@@ -4,7 +4,6 @@
 #include "code_020080c8.h"
 #include "main/code_0203ec80.h"
 
-struct Unk020285d8B;
 struct Unk020ca4f4;
 struct Unk020ca73c;
 struct Unkov006_02160088;
@@ -13,7 +12,6 @@ struct Unkov006_021600ecZ;
 struct Unkov006_0216018c;
 struct Unkov006_0216029c;
 struct Unkov006_0216029cB;
-struct Unkov006_0216029cC;
 struct Unkov006_021603b4;
 struct Unkov006_021603b4B;
 struct Unkov006_021603b4C;
@@ -24,9 +22,6 @@ struct Unkov006_021603b4Z;
 struct Unkov006_02160774U;
 struct Unkov006_02160774V;
 struct Unkov006_02160774W;
-struct Unkov006_02160774X;
-struct Unkov006_02160774Y;
-struct Unkov006_02160774Z;
 struct Unkov006_02160774_108;
 struct Unkov006_02160774_109;
 
@@ -58,16 +53,10 @@ struct Unkov006_0216029c {
     /* 2c */ struct Unkov006_0216029cB *mUnk_2c;
 };
 
-struct Unkov006_0216029cC {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-};
-
 struct Unkov006_0216029cB {
     /* 00 */ s32 mUnk_00;
-    /* 04 */ struct Unkov006_0216029cC mUnk_04;
-    /* 10 */ struct Unk020285d8B mUnk_10;
+    /* 04 */ Vec3 mUnk_04;
+    /* 10 */ Vec3 mUnk_10;
     /* 1c */ s32 mUnk_1c;
     /* 20 */ s32 mUnk_20;
     /* 24 */ s32 mUnk_24;
@@ -126,16 +115,12 @@ struct Unkov006_02160774V {
     /* 8 */ s32 mUnk_08;
 };
 
-struct Unkov006_02160774X {
-    /* 0 */ struct Unkov006_02160774Y mUnk_00;
-};
-
 struct Unkov006_02160774W {
     /* 00 */ s32 pad_00[1];
     /* 04 */ u16 mUnk_04;
     /* 06 */ u8 pad_06[0x2];
-    /* 08 */ struct Unkov006_02160774Z mUnk_08;
-    /* 14 */ struct Unkov006_02160774X mUnk_14;
+    /* 08 */ Vec3 mUnk_08;
+    /* 14 */ Vec3 mUnk_14;
 };
 
 struct Unkov006_02160774_108 {

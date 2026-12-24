@@ -4,10 +4,10 @@
 #include "model_set_and_texture_getters.h"
 #include "code_02005a68.h"
 
+struct Unk021555f4;
 struct Unk0207836c;
 struct Unk0207d42cB;
 struct Unk020ca3a8;
-struct Unk02089c24;
 struct Unk020c9720;
 struct Unk020c9720B;
 struct Unk020c9720C;
@@ -141,7 +141,7 @@ struct Unk020c9720B *func_020c9720(struct Unk0207d42cB **a0, s32 a1, struct Unk0
 void func_020c9820(void *a0);
 struct Unk020c9990X *func_020c9990(s32 *a0);
 void func_020c9ad4(struct Unkov020_0215a4a8 *a0);
-void func_020c9bf0(s32 a0, void *a1, struct Unk02089c24 *a2);
+void func_020c9bf0(struct Unk021555f4 *a0, void *a1, Vec3 *a2);
 void func_020c9c4c(void *a0);
 struct Unk020c9990X *func_020c9dfc(struct Unk0207d42cB **a0);
 void func_020c9e1c(struct Unk020c9990X *a0);

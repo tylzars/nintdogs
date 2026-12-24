@@ -4,7 +4,6 @@
 #include "code_020073e4.h"
 #include "code_020080c8.h"
 
-struct Unk020285d8B;
 struct Unk0206ab00;
 struct Unk020b6a24;
 struct Unk020b6a24S;
@@ -36,11 +35,10 @@ struct Unk020b70e0_110;
 struct Unk020b70e0_113;
 struct Unk020b70e0_114;
 struct Unk020b70e0_115;
-struct Unk021399dc;
 
 struct Unk020b6a24 {
-    /* 00 */ struct Unk021399dc mUnk_00;
-    /* 0c */ struct Unk020285d8B mUnk_0c;
+    /* 00 */ Vec3 mUnk_00;
+    /* 0c */ Vec3 mUnk_0c;
     /* 18 */ s32 mUnk_18;
     /* 1c */ s32 mUnk_1c;
     /* 20 */ s32 mUnk_20;
@@ -73,7 +71,7 @@ struct Unk020b6a24W {
 };
 
 struct Unk020b6a24Y {
-    /* 0 */ struct Unk021399dc mUnk_00;
+    /* 0 */ Vec3 mUnk_00;
     /* c */ s32 pad_0c[6];
 };
 
@@ -109,8 +107,8 @@ struct Unk020b6df0C {
 };
 
 struct Unk020b70e0 {
-    /* 00 */ struct Unk021399dc mUnk_00;
-    /* 0c */ struct Unk020285d8B mUnk_0c;
+    /* 00 */ Vec3 mUnk_00;
+    /* 0c */ Vec3 mUnk_0c;
     /* 18 */ s32 mUnk_18;
     /* 1c */ s32 mUnk_1c;
     /* 20 */ s32 mUnk_20;
@@ -147,7 +145,7 @@ struct Unk020b70e0X {
 };
 
 struct Unk020b70e0Z {
-    /* 0 */ struct Unk021399dc mUnk_00;
+    /* 0 */ Vec3 mUnk_00;
 };
 
 struct Unk020b70e0_108 {

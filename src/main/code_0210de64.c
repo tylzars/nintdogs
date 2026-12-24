@@ -86,8 +86,7 @@ static inline void func_0210de64_inline3(struct Unk0210de0c *a0, struct Unk0210e
         v5->x = 0;
         v5->y = 0;
         v5->z = 0;
-        if (func_0210e47c((struct Unk0215a054 *) &a0->mUnk_bc, v3, func_020b1d6c(a0->mUnk_a0, 0x1000),
-                          (struct Unk020b1bec *) &b12) != 0) {
+        if (func_0210e47c(&a0->mUnk_bc, v3, func_020b1d6c(a0->mUnk_a0, 0x1000), &b12) != 0) {
             a0->mUnk_b0 = -a0->mUnk_b0;
             a0->mUnk_b8 = -a0->mUnk_b8;
         }
@@ -116,7 +115,7 @@ void func_0210de64(struct Unk0210de0c *a0) {
         v1->mUnk_14--;
     } else {
         func_0210de64_inline(a0, 0x14, (s32(*)()) func_0210ec74);
-        func_020c9bf0(func_020a5fcc(), &a0->mUnk_bc, (struct Unk02089c24 *) b0);
+        func_020c9bf0(func_020a5fcc(), &a0->mUnk_bc, (Vec3 *) b0);
         func_0208b908((struct Unk0208ad24 *) &a0->mUnk_190, 7, b0);
         func_020afc24((struct Unk021249c8 *) a0);
         return;

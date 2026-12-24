@@ -161,13 +161,13 @@ void func_ov006_0215c720(void *a0) {
             v0->mUnk_468 = 0;
         }
         if (v0->mUnk_46c != 0) {
-            v20 = (Vec3 *) &v0->mUnk_278;
+            v20 = &v0->mUnk_278;
             *v20 = b32;
-            *(Vec3 *) &v0->mUnk_26c = *v20;
+            v0->mUnk_26c = *v20;
         } else {
-            v21 = (Vec3 *) &v0->mUnk_278;
+            v21 = &v0->mUnk_278;
             *v21 = b20;
-            *(Vec3 *) &v0->mUnk_26c = *v21;
+            v0->mUnk_26c = *v21;
         }
         if (func_02027e3c(a0, 1) >= 0x3e8) {
             v9 = func_ov006_0215c720_inline5(a0);

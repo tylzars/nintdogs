@@ -167,7 +167,7 @@ void func_ov005_0216231c(void) {
         func_ov005_0215f638(0);
     }
     v18 = &b0;
-    *v18 = *(Vec3 *) &data_02159e94->mUnk_1c->mUnk_30;
+    *v18 = data_02159e94->mUnk_1c->mUnk_30;
     v19 = NNS_G3dGlb.mUnk_60;
     v20 = NNS_G3dGlb.mUnk_6c;
     b12.x = NNS_G3dGlb.mUnk_54;

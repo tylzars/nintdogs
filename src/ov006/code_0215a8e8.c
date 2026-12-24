@@ -92,7 +92,7 @@ void func_ov006_0215a8e8(struct Unk02027e3c *a0) {
     s32 v14;
     struct Unk0214da84 *v15;
     s16 i;
-    struct Unk0200db3c b48;
+    Vec3 b48;
     Vec3 b60;
     Vec3 b72;
     Vec3 b84;
@@ -110,9 +110,9 @@ void func_ov006_0215a8e8(struct Unk02027e3c *a0) {
                 v7 = func_ov006_0215a8e8_inline2(v6, v4, a0->mUnk_464);
                 v8 = func_ov006_0215a8e8_inline2(v6, v4, a0->mUnk_464 + 1);
                 v9 = func_ov006_0215a8e8_inline2(v6, v4, v6->mUnk_02 - 1);
-                *(Vec3 *) &a0->mUnk_3b4 = v9->mUnk_00;
-                *(Vec3 *) &a0->mUnk_26c = v7->mUnk_00;
-                *(Vec3 *) &a0->mUnk_278 = v8->mUnk_00;
+                a0->mUnk_3b4 = v9->mUnk_00;
+                a0->mUnk_26c = v7->mUnk_00;
+                a0->mUnk_278 = v8->mUnk_00;
                 v10 = func_02028114(a0);
                 if (func_02036c18(a0, 0x100, func_02038514(a0, func_02027e3c(a0, 3))) <
                     func_ov006_0215a8e8_inline4(v10, 0x1000)) {
@@ -150,8 +150,8 @@ void func_ov006_0215a8e8(struct Unk02027e3c *a0) {
                 if ((data_02159e94->mUnk_84 & 1) != 0) {
                     a0->mUnk_26c = data_0214da84->mUnk_74;
                 }
-                a0->mUnk_3b4.mUnk_00 = a0->mUnk_26c;
-                a0->mUnk_278 = a0->mUnk_3b4.mUnk_00;
+                a0->mUnk_3b4 = a0->mUnk_26c;
+                a0->mUnk_278 = a0->mUnk_3b4;
                 func_02037130((struct Unk02037130 *) a0, v10);
                 if (v3 < 500) {
                     func_02037e08(a0, 0);

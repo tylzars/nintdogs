@@ -282,7 +282,7 @@ void func_ov003_02163694(struct Unk02025bfc *a0) {
 
 void func_ov003_02163564(struct Unk02025bfc *a0) {
     s32 v5;
-    struct Unk0200db3c *v12;
+    Vec3 *v12;
     Vec3 b0;
     Vec3 b12;
 
@@ -303,14 +303,14 @@ void func_ov003_02163564(struct Unk02025bfc *a0) {
     b12.x = NNS_G3dGlb.mUnk_54;
     b12.y = NNS_G3dGlb.mUnk_60;
     b12.z = NNS_G3dGlb.mUnk_6c;
-    func_01ff832c(v5 * 0x29, &b0, (Vec3 *) &a0->mUnk_2a0, (Vec3 *) &a0->mUnk_278);
+    func_01ff832c(v5 * 0x29, &b0, (Vec3 *) &a0->mUnk_2a0, &a0->mUnk_278);
     v12 = &a0->mUnk_278;
-    func_01ff832c(0xffff0fc4, &b12, (Vec3 *) v12, (Vec3 *) v12);
+    func_01ff832c(0xffff0fc4, &b12, v12, v12);
 }
 
 void func_ov003_02163424(struct Unk02025bfc *a0) {
     s32 v5;
-    struct Unk0200db3c *v12;
+    Vec3 *v12;
     Vec3 b0;
     Vec3 b12;
 
@@ -331,9 +331,9 @@ void func_ov003_02163424(struct Unk02025bfc *a0) {
     b12.y = NNS_G3dGlb.mUnk_60;
     b12.z = NNS_G3dGlb.mUnk_6c;
     func_02039128((struct Unk02024f08 *) a0);
-    func_01ff832c(v5 * 0xfffffe66, &b0, (Vec3 *) &a0->mUnk_2a0, (Vec3 *) &a0->mUnk_278);
+    func_01ff832c(v5 * 0xfffffe66, &b0, (Vec3 *) &a0->mUnk_2a0, &a0->mUnk_278);
     v12 = &a0->mUnk_278;
-    func_01ff832c(0xffff0fc4, &b12, (Vec3 *) v12, (Vec3 *) v12);
+    func_01ff832c(0xffff0fc4, &b12, v12, v12);
     func_02023644(a0, 0x24, 2);
 }
 
@@ -375,7 +375,7 @@ void func_ov003_021632ec(struct Unk02025bfc *a0) {
 
 void func_ov003_021631ac(struct Unk02025bfc *a0) {
     s32 v5;
-    struct Unk0200db3c *v12;
+    Vec3 *v12;
     Vec3 b0;
     Vec3 b12;
 
@@ -396,8 +396,8 @@ void func_ov003_021631ac(struct Unk02025bfc *a0) {
     b12.y = NNS_G3dGlb.mUnk_60;
     b12.z = NNS_G3dGlb.mUnk_6c;
     func_02039128((struct Unk02024f08 *) a0);
-    func_01ff832c(v5 * 0x19a, &b0, (Vec3 *) &a0->mUnk_2a0, (Vec3 *) &a0->mUnk_278);
+    func_01ff832c(v5 * 0x19a, &b0, (Vec3 *) &a0->mUnk_2a0, &a0->mUnk_278);
     v12 = &a0->mUnk_278;
-    func_01ff832c(0xf03c, &b12, (Vec3 *) v12, (Vec3 *) v12);
+    func_01ff832c(0xf03c, &b12, v12, v12);
     func_02023644(a0, 0x24, 1);
 }

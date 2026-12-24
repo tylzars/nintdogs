@@ -5,14 +5,12 @@
 
 struct Unk0200cf88;
 struct Unk020138fc;
-struct Unk021399dc;
-struct Unk0215a054;
 struct Unkov003_02187774;
 struct Unkov003_0218a5a4;
 struct Unkov003_0218a5a4Z;
 
 struct Unkov003_0218a5a4Z {
-    /* 0 */ struct Unk021399dc mUnk_00;
+    /* 0 */ Vec3 mUnk_00;
     /* c */ s32 pad_0c[1];
 };
 

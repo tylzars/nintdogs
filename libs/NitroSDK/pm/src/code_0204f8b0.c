@@ -44,12 +44,11 @@ s32 func_0204ff68(struct Unk0200cf88 *a0) {
 }
 
 s32 func_0204fd10(struct Unk0200cf88 *a0, struct Unk02027f7c *a1) {
-    struct Unk02027658 b0;
+    Vec3 b0;
 
     func_02027644((struct Unk02027644Y *) a1, (struct Unk02027644X *) &b0);
-    VEC_Subtract((Vec3 *) &b0, (Vec3 *) &a0->mUnk_2a0, (Vec3 *) &b0);
-    switch (func_02009c1c((struct Unk0206ab00 *) &b0, (struct Unk02009c1c *) &a0->mUnk_1a4,
-                          (struct Unk02009c1c *) &a0->mUnk_18c)) {
+    VEC_Subtract(&b0, &a0->mUnk_2a0, &b0);
+    switch (func_02009c1c((struct Unk0206ab00 *) &b0, (Vec3 *) &a0->mUnk_1a4, &a0->mUnk_18c)) {
         case 0:
         case 4:
             switch (func_0202daec(a0)) {
@@ -120,13 +119,11 @@ static inline s32 func_0204fb34_inline2(s32 a, s32 b) {
 }
 
 static inline s16 func_0204fb34_inline(struct Unk0200cf88 *a0, struct Unk02027f7c *a1) {
-    struct Unk02027658 b0;
+    Vec3 b0;
 
     func_02027658(a0, &b0);
-    return func_0204fb34_inline2(b0.mUnk_00.mUnk_00.mUnk_00 - a1->mUnk_2a0.mUnk_00.mUnk_00.mUnk_00.mUnk_00,
-                                 a1->mUnk_18c.mUnk_00.mUnk_00.mUnk_00) +
-               func_0204fb34_inline2(b0.mUnk_00.mUnk_00.mUnk_08 - a1->mUnk_2a0.mUnk_00.mUnk_00.mUnk_00.mUnk_08,
-                                     a1->mUnk_18c.mUnk_00.mUnk_00.mUnk_08) <=
+    return func_0204fb34_inline2(b0.x - a1->mUnk_2a0.x, a1->mUnk_18c.x) +
+               func_0204fb34_inline2(b0.z - a1->mUnk_2a0.z, a1->mUnk_18c.z) <=
            0;
 }
 

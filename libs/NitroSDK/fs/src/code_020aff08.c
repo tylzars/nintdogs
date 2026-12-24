@@ -11,7 +11,7 @@
 static inline s32 func_020aff08_inline(struct Unk020aff08 *a0, s32 a1, Vec3 *a2) {
     s32 v1;
 
-    v1 = a0->mUnk_bc.mUnk_00.mUnk_00.mUnk_00.mUnk_04;
+    v1 = a0->mUnk_bc.y;
     if (v1 < a1) {
         a2->y = a2->y + (a1 - v1);
         return 1;
@@ -105,7 +105,7 @@ s32 func_020aff08(struct Unk020aff08 *a0, s32 a1, void *a2, u8 *a3, s32 a4, s32 
     v16->mUnk_00 = 0;
     v16->mUnk_04 = 0;
     v16->mUnk_08 = 0;
-    v17 = func_020b1bec(&a0->mUnk_bc, a1, a4, (struct Unk020b1bec *) v16, (struct Unk020b1becB *) (&b12));
+    v17 = func_020b1bec(&a0->mUnk_bc, a1, a4, (Vec3 *) v16, (struct Unk020b1becB *) (&b12));
     if (v17 == 0) {
         return v17;
     }

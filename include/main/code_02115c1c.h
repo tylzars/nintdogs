@@ -59,7 +59,7 @@ struct Unk02115e58 {
     /* 096 */ u8 pad_96[0x6];
     /* 09c */ s16 mUnk_9c;
     /* 09e */ u8 pad_9e[0x1e];
-    /* 0bc */ struct Unk021399dc mUnk_bc;
+    /* 0bc */ Vec3 mUnk_bc;
     /* 0c8 */ u8 pad_c8[0xc8];
     /* 190 */ struct Unk0208ad24 mUnk_190;
     /* 1d4 */ u8 pad_1d4[0x40];

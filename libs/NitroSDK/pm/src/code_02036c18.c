@@ -20,9 +20,9 @@ s32 func_02036c18(void *a0, s32 a1, s32 a2) {
     v1 = a0;
     b12 = 0;
     b16 = 0;
-    v3 = v1->mUnk_26c.mUnk_00;
+    v3 = v1->mUnk_26c.x;
     v3 -= v1->mUnk_2a0;
-    v4 = v1->mUnk_26c.mUnk_08;
+    v4 = v1->mUnk_26c.z;
     v4 -= v1->mUnk_2a8;
     v2 = MUL_FIXED12_ROUNDED_S64(v3, v3) + MUL_FIXED12_ROUNDED_S64(v4, v4);
     v6 = func_01ff8930(FX_Sqrt(v2));

@@ -131,18 +131,17 @@ void func_0200c690(struct Unk0200cf88 *a0) {
                 b.x = NNS_G3dGlb.mUnk_54;
                 b.y = NNS_G3dGlb.mUnk_60;
                 b.z = NNS_G3dGlb.mUnk_6c;
-                func_01ff832c(func_02028120((struct Unk02027b28 *) a0) * 10, (Vec3 *) &a0->mUnk_1a4,
-                              (Vec3 *) &a0->mUnk_2a0, (Vec3 *) &a0->mUnk_3b4);
-                func_01ff832c(func_02028120((struct Unk02027b28 *) a0) * -7, &b, (Vec3 *) &a0->mUnk_3b4,
-                              (Vec3 *) &a0->mUnk_3b4);
-                a0->mUnk_3b4.mUnk_00.mUnk_00.mUnk_04 = func_02028120((struct Unk02027b28 *) a0) * -5;
+                func_01ff832c(func_02028120((struct Unk02027b28 *) a0) * 10, (Vec3 *) &a0->mUnk_1a4, &a0->mUnk_2a0,
+                              &a0->mUnk_3b4);
+                func_01ff832c(func_02028120((struct Unk02027b28 *) a0) * -7, &b, &a0->mUnk_3b4, &a0->mUnk_3b4);
+                a0->mUnk_3b4.y = func_02028120((struct Unk02027b28 *) a0) * -5;
                 a0->mUnk_97 = 5;
             }
             break;
     }
 }
 
-void func_0200c564(struct Unk02014188 *a0, struct Unk0215a054 *a1) {
+void func_0200c564(struct Unk02014188 *a0, Vec3 *a1) {
     struct Unk0214da84 *v1;
     s32 v2;
     u16 v3;
@@ -276,6 +275,6 @@ s32 func_0200c0ec(struct Unk0200c0ec *a0) {
     return a0->mUnk_1c;
 }
 
-void func_0200c0d8(struct Unk0200c0d8 *a0, struct Unk021399dc *a1) {
-    a1->mUnk_00 = a0->mUnk_20;
+void func_0200c0d8(struct Unk0200c0d8 *a0, Vec3 *a1) {
+    *a1 = a0->mUnk_20;
 }

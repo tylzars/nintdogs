@@ -490,11 +490,11 @@ void func_020d8674(s32 *a0, struct Unk020ca4f4 *a1) {
 }
 
 s32 func_020d85bc(void) {
-    s32 v1;
+    struct Unk021555f4 *v1;
     s32 v2;
     s32 v3;
     Vec3 b0;
-    struct Unk02089c24 b12;
+    Vec3 b12;
 
     data_02159e78->mUnk_00->mUnk_74->mUnk_14.mUnk_08 = 0x1000;
     v1 = func_020a5fcc();

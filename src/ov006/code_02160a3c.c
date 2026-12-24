@@ -117,7 +117,7 @@ void func_ov006_02160f94(void *a0, s32 a1) {
     v1->mUnk_0c[a1].x = (s32) (((s64) v2 * data_02124e64[0].mUnk_00[v1->mUnk_00 >> 4 << 1] + 0x800) >> 12);
     v1->mUnk_0c[a1].y = (s32) (((s64) v4 * 0x1800 + 0x800) >> 12);
     v1->mUnk_0c[a1].z = v3;
-    VEC_Add((Vec3 *) &v1->mUnk_54->mUnk_30, &v1->mUnk_0c[a1], (Vec3 *) &v1->mUnk_58[a1]->mUnk_30);
+    VEC_Add(&v1->mUnk_54->mUnk_30, &v1->mUnk_0c[a1], &v1->mUnk_58[a1]->mUnk_30);
     v1->mUnk_24[a1].x = 0;
     v1->mUnk_24[a1].y = 0;
     v1->mUnk_24[a1].z = 0;
@@ -170,7 +170,7 @@ void func_ov006_02160b20(struct Unkov006_02160a3c *a0) {
             v4->x = 0;
             v4->y = 0;
             v4->z = v5;
-            func_02027658(v1, (struct Unk02027658 *) &b8);
+            func_02027658(v1, &b8);
             v10 = v2->mUnk_58[v6];
             v7 = b8.x - v10->mUnk_30.x;
             if (v7 <= 0) {

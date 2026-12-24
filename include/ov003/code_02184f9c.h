@@ -4,13 +4,12 @@
 #include "code_020073e4.h"
 
 struct Unk0200cf88;
-struct Unk0200db3c;
 struct Unk02025bfc;
 struct Unk02027b28;
 struct Unkov003_02185208Z;
 
 struct Unkov003_02185208Z {
-    /* 0 */ struct Unk0200db3c mUnk_00;
+    /* 0 */ Vec3 mUnk_00;
     /* c */ s32 pad_0c[3];
 };
 

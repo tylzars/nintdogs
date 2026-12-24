@@ -193,7 +193,7 @@ void func_020aedfc(struct Unk020aef68 *a0) {
     s16 v11;
     s32 v12;
     void *v13;
-    struct Unk02027658 b4;
+    Vec3 b4;
 
     v1 = a0->mUnk_214;
     v2 = 0;
@@ -207,12 +207,12 @@ void func_020aedfc(struct Unk020aef68 *a0) {
                 v7 = v1->mUnk_00;
                 v8 = v1->mUnk_84;
                 do {
-                    v9 = b4.mUnk_00.mUnk_00.mUnk_00 - v7->x;
+                    v9 = b4.x - v7->x;
                     if (v9 <= 0) {
                         v9 = -v9;
                     }
                     if (v9 < 0x1000) {
-                        v10 = b4.mUnk_00.mUnk_00.mUnk_08 - v7->z;
+                        v10 = b4.z - v7->z;
                         if (v10 <= 0) {
                             v10 = -v10;
                         }

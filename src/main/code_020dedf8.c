@@ -115,7 +115,7 @@ void func_020dedf8(struct Unk0203b934_108 *a0) {
                     break;
                 case 0xb:
                     func_020d2c64(2, 0xcf9, 0, (s32(*)()) func_020ea260, 0);
-                    func_020b95a0((struct Unk020b89fc *) (func_020a5fcc() + 0x88), 2);
+                    func_020b95a0(&func_020a5fcc()->mUnk_88, 2);
                     a0->mUnk_7c = 0x71;
                     if (a0->mUnk_7c != -1) {
                         if (a0->mUnk_76 == 0) {
@@ -128,7 +128,7 @@ void func_020dedf8(struct Unk0203b934_108 *a0) {
                 default:
                     func_020d2c64(2, 0xce4, 0, (s32(*)()) func_020ea260, 0);
                     func_020426ec();
-                    func_020b95a0((struct Unk020b89fc *) (func_020a5fcc() + 0x88), 2);
+                    func_020b95a0(&func_020a5fcc()->mUnk_88, 2);
                     a0->mUnk_7c = 0x70;
                     if (a0->mUnk_7c != -1) {
                         if (a0->mUnk_76 == 0) {

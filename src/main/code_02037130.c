@@ -72,8 +72,8 @@ s32 func_02037130(struct Unk02037130 *a0, s32 a1) {
     if (v2 >= 0x11 && v2 <= 0x16) {
         v1 = 1;
     }
-    v3 = a0->mUnk_26c.mUnk_00 - a0->mUnk_2a0;
-    v4 = a0->mUnk_26c.mUnk_08 - a0->mUnk_2a8;
+    v3 = a0->mUnk_26c.x - a0->mUnk_2a0;
+    v4 = a0->mUnk_26c.z - a0->mUnk_2a8;
     v5 = a0->mUnk_a0;
     v6 = (s32) (((s64) v3 * v3 + 0x800) >> 12) + (s32) (((s64) v4 * v4 + 0x800) >> 12);
     switch (v5) {
@@ -208,9 +208,9 @@ s32 func_02037130(struct Unk02037130 *a0, s32 a1) {
                 if (v35) {
                     v36 = &b28;
                     v36->mUnk_00 = v35->mUnk_2a0;
-                    v37 = b28.mUnk_00.mUnk_00.mUnk_00.mUnk_00.mUnk_00 - a0->mUnk_2a0;
+                    v37 = b28.mUnk_00.x - a0->mUnk_2a0;
                     v38 = a0->mUnk_18c.mUnk_18.mUnk_00.mUnk_00;
-                    v39 = b28.mUnk_00.mUnk_00.mUnk_00.mUnk_00.mUnk_08 - a0->mUnk_2a8;
+                    v39 = b28.mUnk_00.z - a0->mUnk_2a8;
                     v40 = a0->mUnk_18c.mUnk_18.mUnk_00.mUnk_08;
                     if ((s32) (((s64) v37 * v38 + 0x800) >> 12) + (s32) (((s64) v39 * v40 + 0x800) >> 12) >= 0) {
                         v41 = data_0214da84;

@@ -58,10 +58,8 @@ s32 func_ov005_0215bc8c(struct Unk02027b28 *a0, s32 a1) {
     b0.x = NNS_G3dGlb.mUnk_54;
     b0.y = v1;
     b0.z = v2;
-    v3 = func_02009dec((struct Unk0206ab00 *) &b0, (struct Unk02009c1c *) (&a0->mUnk_1a4),
-                       (struct Unk02009c1c *) a0->mUnk_18c);
-    v4 = func_02009d24((struct Unk0206ab00 *) &b0, (struct Unk02009c1c *) (&a0->mUnk_1a4),
-                       (struct Unk02009c1c *) a0->mUnk_18c);
+    v3 = func_02009dec((struct Unk0206ab00 *) &b0, (Vec3 *) (&a0->mUnk_1a4), (Vec3 *) a0->mUnk_18c);
+    v4 = func_02009d24((struct Unk0206ab00 *) &b0, (Vec3 *) (&a0->mUnk_1a4), (Vec3 *) a0->mUnk_18c);
     if (func_ov005_0215bc8c_inline2(data_02159e94->mUnk_7a) != 0) {
         v7 = func_ov005_0215bc8c_inline(data_02159e94->mUnk_7a);
         if (a1 != 0 && v7 &&
@@ -105,8 +103,7 @@ s32 func_ov005_0215bc8c(struct Unk02027b28 *a0, s32 a1) {
             v9 = func_02028120(a0);
             v10 = func_02028120(a0);
             v11 = ((s64) v10 * v9 + 0x800) >> 12;
-            if (func_020dc3d4((struct Unk020dc3d4 *) data_0214da80, a0->mUnk_2f4, ((s64) v11 * 0x334 + 0x800) >> 12) !=
-                0) {
+            if (func_020dc3d4(data_0214da80, a0->mUnk_2f4, ((s64) v11 * 0x334 + 0x800) >> 12) != 0) {
                 func_0203e5e8((struct Unk0200cf88 *) a0, 0x44e);
                 return 1;
             }
@@ -115,8 +112,7 @@ s32 func_ov005_0215bc8c(struct Unk02027b28 *a0, s32 a1) {
             v9 = func_02028120(a0);
             v10 = func_02028120(a0);
             v11 = ((s64) v10 * v9 + 0x800) >> 12;
-            if (func_020dc3d4((struct Unk020dc3d4 *) data_0214da80, a0->mUnk_300, ((s64) v11 * 0x334 + 0x800) >> 12) !=
-                0) {
+            if (func_020dc3d4(data_0214da80, a0->mUnk_300, ((s64) v11 * 0x334 + 0x800) >> 12) != 0) {
                 func_0203e5e8((struct Unk0200cf88 *) a0, 0x44f);
                 return 1;
             }
@@ -125,8 +121,7 @@ s32 func_ov005_0215bc8c(struct Unk02027b28 *a0, s32 a1) {
             v9 = func_02028120(a0);
             v10 = func_02028120(a0);
             v11 = ((s64) v10 * v9 + 0x800) >> 12;
-            if (func_020dc3d4((struct Unk020dc3d4 *) data_0214da80, a0->mUnk_30c, ((s64) v11 * 0x334 + 0x800) >> 12) !=
-                0) {
+            if (func_020dc3d4(data_0214da80, a0->mUnk_30c, ((s64) v11 * 0x334 + 0x800) >> 12) != 0) {
                 func_0203e5e8((struct Unk0200cf88 *) a0, 0x449);
                 return 1;
             }
@@ -135,8 +130,7 @@ s32 func_ov005_0215bc8c(struct Unk02027b28 *a0, s32 a1) {
             v9 = func_02028120(a0);
             v10 = func_02028120(a0);
             v11 = ((s64) v10 * v9 + 0x800) >> 12;
-            if (func_020dc3d4((struct Unk020dc3d4 *) data_0214da80, a0->mUnk_318, ((s64) v11 * 0x334 + 0x800) >> 12) !=
-                0) {
+            if (func_020dc3d4(data_0214da80, a0->mUnk_318, ((s64) v11 * 0x334 + 0x800) >> 12) != 0) {
                 func_0203e5e8((struct Unk0200cf88 *) a0, 0x44a);
                 return 1;
             }
@@ -145,8 +139,7 @@ s32 func_ov005_0215bc8c(struct Unk02027b28 *a0, s32 a1) {
             v9 = func_02028120(a0);
             v10 = func_02028120(a0);
             v11 = ((s64) v10 * v9 + 0x800) >> 12;
-            if (func_020dc3d4((struct Unk020dc3d4 *) data_0214da80, a0->mUnk_324, ((s64) v11 * 0x19a + 0x800) >> 12) !=
-                0) {
+            if (func_020dc3d4(data_0214da80, a0->mUnk_324, ((s64) v11 * 0x19a + 0x800) >> 12) != 0) {
                 func_0203e5e8((struct Unk0200cf88 *) a0, 0x44b);
                 return 1;
             }
@@ -155,8 +148,7 @@ s32 func_ov005_0215bc8c(struct Unk02027b28 *a0, s32 a1) {
             v9 = func_02028120(a0);
             v10 = func_02028120(a0);
             v11 = ((s64) v10 * v9 + 0x800) >> 12;
-            if (func_020dc3d4((struct Unk020dc3d4 *) data_0214da80, a0->mUnk_330, ((s64) v11 * 0x19a + 0x800) >> 12) !=
-                0) {
+            if (func_020dc3d4(data_0214da80, a0->mUnk_330, ((s64) v11 * 0x19a + 0x800) >> 12) != 0) {
                 func_0203e5e8((struct Unk0200cf88 *) a0, 0x44c);
                 return 1;
             }

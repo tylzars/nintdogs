@@ -69,10 +69,10 @@ void func_ov006_0215d188(struct Unk02025e64 *a0) {
         if ((data_02159e94->mUnk_84 & 1) != 0) {
             b64.mUnk_00 = data_0214da84->mUnk_74;
             v7 = a0->mUnk_26c;
-            v8 = b64.mUnk_00.mUnk_00.mUnk_00 - v7;
+            v8 = b64.mUnk_00.x - v7;
             a0->mUnk_26c = v7 + (s32) ((((s64) v8 << 8) + 0x800) >> 12);
             v9 = a0->mUnk_274;
-            v10 = b64.mUnk_00.mUnk_00.mUnk_08 - v9;
+            v10 = b64.mUnk_00.z - v9;
             a0->mUnk_274 = v9 + (s32) ((((s64) v10 << 8) + 0x800) >> 12);
         }
         func_0203910c(a0);

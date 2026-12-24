@@ -47,7 +47,7 @@ static inline NNSSndSeqPlayer **func_0208ad24_inline2(struct Unk0208ad24 *a0, s3
     return &a0->mUnk_18[i];
 }
 
-void func_0208ad24(struct Unk0208ad24 *a0, struct Unk02089c24 *a1) {
+void func_0208ad24(struct Unk0208ad24 *a0, Vec3 *a1) {
     struct Unk0208bad4D *v1;
     s32 v2;
     s16 v8;
@@ -62,7 +62,7 @@ void func_0208ad24(struct Unk0208ad24 *a0, struct Unk02089c24 *a1) {
 
     v1 = data_0213cf48[a0->mUnk_24];
     if (a1 != 0) {
-        data_02154314.mUnk_00 = a1->mUnk_00;
+        data_02154314.mUnk_00 = *a1;
     }
     if (v1 != 0 && v1->mUnk_01 != 0xff) {
         v3 = data_02129428[data_0215422c.mUnk_18 * 6];

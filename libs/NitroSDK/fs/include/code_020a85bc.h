@@ -8,9 +8,6 @@ struct Unk020a85bc;
 struct Unk020a85bcU;
 struct Unk020a85bcV;
 struct Unk020a85bcW;
-struct Unk020a85bcY;
-struct Unk020a85bcZ;
-struct Unk020a883c;
 struct Unk020a883cW;
 struct Unk020a883cX;
 struct Unk020a883cZ;
@@ -44,18 +41,6 @@ struct Unk020a85bcW {
     /* 1c */ s32 pad_1c[1];
     /* 20 */ s32 mUnk_20;
     /* 24 */ s32 pad_24[3];
-};
-
-struct Unk020a85bcY {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-};
-
-struct Unk020a85bcZ {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
 };
 
 struct Unk020a883cW {
@@ -128,6 +113,6 @@ struct Unk0213e90c {
 extern struct Unk0213e90c data_0213e90c[];
 
 void func_020a85bc(struct Unk020a85bc *a0);
-void func_020a883c(struct Unk021249c8 *a0, struct Unk020a883c *a1);
+void func_020a883c(struct Unk021249c8 *a0, Vec3 *a1);
 void func_020a8a94(struct Unk021249c8 *a0, u8 *a1);
 void func_020a8ac8(struct Unk021249c8 *a0, void *a1, void *a2);

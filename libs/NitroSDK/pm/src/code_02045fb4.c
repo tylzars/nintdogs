@@ -50,15 +50,12 @@ void func_02046a04(struct Unk02025bfc *a0, s32 a1, s32 a2, s32 a3) {
             func_0203278c((struct Unk0200cf88 *) a0, func_020276f8((struct Unk0200cf88 *) v1)) != 0 &&
             a0->mUnk_464 == 0) {
             a0->mUnk_464 = 1;
-            func_02027658((struct Unk0200cf88 *) v1, (struct Unk02027658 *) (&b0));
+            func_02027658((struct Unk0200cf88 *) v1, (Vec3 *) (&b0));
             v3 = &b0;
             VEC_Subtract((Vec3 *) v3, (Vec3 *) (&a0->mUnk_2a0), (Vec3 *) v3);
-            b0.mUnk_00.mUnk_00.mUnk_00.mUnk_00 =
-                (s32) ((((s64) b0.mUnk_00.mUnk_00.mUnk_00.mUnk_00 << 0xa) + 0x800) >> 12);
-            b0.mUnk_00.mUnk_00.mUnk_00.mUnk_04 =
-                (s32) ((((s64) b0.mUnk_00.mUnk_00.mUnk_00.mUnk_04 << 0xa) + 0x800) >> 12);
-            b0.mUnk_00.mUnk_00.mUnk_00.mUnk_08 =
-                (s32) ((((s64) b0.mUnk_00.mUnk_00.mUnk_00.mUnk_08 << 0xa) + 0x800) >> 12);
+            b0.mUnk_00.x = (s32) ((((s64) b0.mUnk_00.x << 0xa) + 0x800) >> 12);
+            b0.mUnk_00.y = (s32) ((((s64) b0.mUnk_00.y << 0xa) + 0x800) >> 12);
+            b0.mUnk_00.z = (s32) ((((s64) b0.mUnk_00.z << 0xa) + 0x800) >> 12);
             v1->mUnk_260 = b0.mUnk_00;
             func_0202706c((struct Unk0200cf88 *) v1, 0x1e);
         }

@@ -223,7 +223,7 @@ void func_020bc1c8(struct Unk020b89fc *a0) {
             break;
     }
     if ((reg_GX_POWCNT & 0x8000) >> 0xf == 1) {
-        func_020b95a0((struct Unk020b89fc *) a0, 1);
+        func_020b95a0(a0, 1);
     }
 }
 

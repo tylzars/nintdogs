@@ -267,7 +267,7 @@ void func_0210eb1c(struct Unk0210eb1c *a0) {
     }
     func_02081208(v4, 0x14, (s32(*)()) func_0210ec74);
     v2->mUnk_04 = 0;
-    func_020c9bf0(func_020a5fcc(), &a0->mUnk_bc, (struct Unk02089c24 *) b0);
+    func_020c9bf0(func_020a5fcc(), &a0->mUnk_bc, (Vec3 *) b0);
     func_0208b908(&a0->mUnk_190, 7, b0);
     func_020afc24((struct Unk021249c8 *) a0);
 }
@@ -382,7 +382,7 @@ void func_0210e4ac(struct Unk0210de0c *a0) {
         a0->mUnk_a8 = 0;
         return;
     }
-    v3 = (Vec3 *) &((struct Unk0210de0c *) func_0210e99c_inline(0))->mUnk_bc;
+    v3 = &((struct Unk0210de0c *) func_0210e99c_inline(0))->mUnk_bc;
     if (v2->mUnk_1c != 0) {
         func_02081174((s32) (data_0215a070 ? data_0215a070->mUnk_00 : 0), (s32) v2->mUnk_1c);
         v2->mUnk_1c = 0;
@@ -395,7 +395,7 @@ void func_0210e4ac(struct Unk0210de0c *a0) {
         Vec3 b5;
         Vec3 b6;
 
-        b1 = *(Vec3 *) &data_02159e94->mUnk_1c->mUnk_48;
+        b1 = data_02159e94->mUnk_1c->mUnk_48;
         func_01ff832c(0x4cd, &b1, v3, &a0->mUnk_bc);
         a0->mUnk_bc.y += 0xee2;
         v2->mUnk_1c =
@@ -407,7 +407,7 @@ void func_0210e4ac(struct Unk0210de0c *a0) {
         v2->mUnk_1c->mUnk_54 = (s16) v2->mUnk_0c;
         v4 = (s16) func_0210e4ac_inline();
         v5 = MUL_FIXED12_ROUNDED_S64((s16) func_0210e4ac_inline(), 0x290) - 0x148;
-        b3 = *(Vec3 *) &data_02159e94->mUnk_1c->mUnk_30;
+        b3 = data_02159e94->mUnk_1c->mUnk_30;
         VEC_Subtract(&a0->mUnk_bc, &b3, &b4);
         b4.y = 0;
         b6 = b1;

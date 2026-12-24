@@ -6,8 +6,6 @@
 
 struct Unk02025bfc;
 struct Unk02027f7c;
-struct Unk020285d8B;
-struct Unk021399dc;
 
 s32 func_02033bf4(void);
 void func_02033c98(struct Unk02027f7c *a0);

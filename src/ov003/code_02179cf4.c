@@ -159,8 +159,8 @@ void func_ov003_0217a5ec(struct Unk02037130 *a0) {
 
 void func_ov003_0217a53c(struct Unk0200cf88 *a0) {
     s32 v1;
-    struct Unk021399dc *v2;
-    struct Unk021399dc *v3;
+    Vec3 *v2;
+    Vec3 *v3;
 
     v1 = func_02028114(a0);
     func_0202507c((struct Unk02025bfc *) a0, 0x10, 0x26, (s32) (((s64) v1 * 0x117 + 0x800) >> 12));
@@ -177,8 +177,8 @@ void func_ov003_0217a53c(struct Unk0200cf88 *a0) {
 }
 
 void func_ov003_0217a4d4(struct Unk0200cf88 *a0) {
-    struct Unk021399dc *v1;
-    struct Unk021399dc *v2;
+    Vec3 *v1;
+    Vec3 *v2;
 
     func_02039128((struct Unk02024f08 *) a0);
     v1 = &a0->mUnk_278;
@@ -284,9 +284,9 @@ void func_ov003_02179cf4(struct Unk0200cf88 *a0, s32 a1) {
     if (v1 != 0) {
         switch (a1) {
             case 0:
-                func_02027658(v1, (struct Unk02027658 *) &b0);
+                func_02027658(v1, &b0);
                 func_02027644(v1, (struct Unk02027644X *) (&a0->mUnk_3b4));
-                v2 = func_02009bc0((struct Unk02009bc0 *) &b0, (struct Unk020285d8B *) (&a0->mUnk_2a0));
+                v2 = func_02009bc0(&b0, &a0->mUnk_2a0);
                 v3 = data_02159e78->mUnk_0c;
                 v4 = (s32) (((s64) v3 * v3 + 0x800) >> 12);
                 if (a0->mUnk_464 != 0) {
@@ -300,10 +300,10 @@ void func_ov003_02179cf4(struct Unk0200cf88 *a0, s32 a1) {
                     func_02027680(v1, (struct Unk0206ab00 *) (&b12));
                     v5 = (s32) (((s64) v3 * 0x99c + 0x800) >> 12);
                     v6 = b12.x;
-                    a0->mUnk_26c.mUnk_00.mUnk_00.mUnk_00 = (s32) (((s64) v6 * v5 + 0x800) >> 12);
-                    a0->mUnk_26c.mUnk_00.mUnk_00.mUnk_04 = 0;
+                    a0->mUnk_26c.x = (s32) (((s64) v6 * v5 + 0x800) >> 12);
+                    a0->mUnk_26c.y = 0;
                     v7 = b12.z;
-                    a0->mUnk_26c.mUnk_00.mUnk_00.mUnk_08 = (s32) (((s64) v7 * v5 + 0x800) >> 12);
+                    a0->mUnk_26c.z = (s32) (((s64) v7 * v5 + 0x800) >> 12);
                     func_0203910c(a0);
                     func_02037130((struct Unk02037130 *) a0, 0x392);
                     if (v2 > (s32) (((s64) v4 * 0x7d9 + 0x800) >> 12)) {

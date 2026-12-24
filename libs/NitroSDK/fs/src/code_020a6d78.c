@@ -272,10 +272,10 @@ void func_020a74b8(struct Unk020a74b8U *a0) {
     Vec3 *v18;
     struct Unk020a74b8V *v19;
     s32 (*v20)();
-    s32 v21;
+    struct Unk021555f4 *v21;
     s32 (*v24)();
     s32 v25;
-    struct Unk02089c24 b4;
+    Vec3 b4;
     Vec3 b16;
 
     if (a0->mUnk_94 == -1) {

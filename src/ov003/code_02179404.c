@@ -60,7 +60,7 @@ void func_ov003_02179a58(struct Unk0200cf88 *a0, s32 a1) {
     }
     func_02039128((struct Unk02024f08 *) a0);
     func_02028490((struct Unk020138fc *) a0, &a0->mUnk_278);
-    func_020285d8((struct Unk02025bfc *) a0, (struct Unk020285d8B *) &b0, &a0->mUnk_3b4);
+    func_020285d8((struct Unk02025bfc *) a0, &b0, &a0->mUnk_3b4);
     func_02037130((struct Unk02037130 *) a0, 0x300);
     a0->mUnk_488 = a0->mUnk_488 + a1;
     if (func_0202c9f0(a0, 0) != 0) {
@@ -153,10 +153,10 @@ void func_ov003_021794dc(struct Unk0200cf88 *a0, s32 a1, s32 a2, s32 a3, s32 a4,
 
     func_02039128((struct Unk02024f08 *) a0);
     func_02028490((struct Unk020138fc *) a0, &a0->mUnk_278);
-    func_020285d8((struct Unk02025bfc *) a0, (struct Unk020285d8B *) (&b0), &a0->mUnk_3b4);
+    func_020285d8((struct Unk02025bfc *) a0, &b0, &a0->mUnk_3b4);
     func_02037130((struct Unk02037130 *) a0, 0x300);
-    v1 = b0.x - a0->mUnk_2a0.mUnk_00.mUnk_00;
-    v2 = b0.z - a0->mUnk_2a0.mUnk_00.mUnk_08;
+    v1 = b0.x - a0->mUnk_2a0.x;
+    v2 = b0.z - a0->mUnk_2a0.z;
     v3 = (s32) (((s64) v1 * v1 + 0x800) >> 12) + (s32) (((s64) v2 * v2 + 0x800) >> 12);
     if (a3 != 0 && func_02035450((struct Unk02012dc8 *) a0, a1) != 0 &&
         func_02035424((struct Unk02012dc8 *) a0, a2) != 0) {
@@ -174,15 +174,15 @@ void func_ov003_021794dc(struct Unk0200cf88 *a0, s32 a1, s32 a2, s32 a3, s32 a4,
         }
         v8 = (s32) (((s64) v6 * v6 + 0x800) >> 12);
         if (v3 < v8) {
-            a0->mUnk_260.mUnk_00.mUnk_00.mUnk_00 = v1;
-            a0->mUnk_260.mUnk_00.mUnk_00.mUnk_08 = v2;
+            a0->mUnk_260.x = v1;
+            a0->mUnk_260.z = v2;
         } else {
             v9 = FX_Atan2Idx(v1, v2) >> 4 << 1;
             v10 = data_02124e64;
             v11 = v10->mUnk_00[v9];
-            a0->mUnk_260.mUnk_00.mUnk_00.mUnk_00 = (s32) (((s64) v11 * v6 + 0x800) >> 12);
+            a0->mUnk_260.x = (s32) (((s64) v11 * v6 + 0x800) >> 12);
             v12 = v10->mUnk_00[v9 + 1];
-            a0->mUnk_260.mUnk_00.mUnk_00.mUnk_08 = (s32) (((s64) v12 * v6 + 0x800) >> 12);
+            a0->mUnk_260.z = (s32) (((s64) v12 * v6 + 0x800) >> 12);
         }
     }
     a0->mUnk_100.mUnk_1c = 1;

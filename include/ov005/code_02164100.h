@@ -9,7 +9,6 @@ struct Unk020a7470;
 struct Unk020a7924;
 struct Unk020b2748;
 struct Unk021249c8;
-struct Unk021399dc;
 struct Unk0215a070;
 struct Unkov005_02164100B;
 struct Unkov005_02164100E;

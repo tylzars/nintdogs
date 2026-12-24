@@ -319,13 +319,13 @@ void func_020c9c4c(void *a0) {
     }
 }
 
-void func_020c9bf0(s32 a0, void *a1, struct Unk02089c24 *a2) {
+void func_020c9bf0(struct Unk021555f4 *a0, void *a1, Vec3 *a2) {
     Vec3 b0;
 
-    VEC_Subtract(a1, (Vec3 *) (a0 + 0x30), &b0);
-    a2->mUnk_00.mUnk_00 = VEC_DotProduct(&b0, (Vec3 *) (a0 + 0x60));
-    a2->mUnk_00.mUnk_04 = VEC_DotProduct(&b0, (Vec3 *) (a0 + 0x54));
-    a2->mUnk_00.mUnk_08 = VEC_DotProduct(&b0, (Vec3 *) (a0 + 0x48));
+    VEC_Subtract(a1, &a0->mUnk_30, &b0);
+    a2->x = VEC_DotProduct(&b0, &a0->mUnk_60);
+    a2->y = VEC_DotProduct(&b0, &a0->mUnk_54);
+    a2->z = VEC_DotProduct(&b0, &a0->mUnk_48);
 }
 
 void func_020c9ad4(struct Unkov020_0215a4a8 *a0) {

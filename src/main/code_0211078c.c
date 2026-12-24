@@ -44,7 +44,7 @@ void func_021108dc(struct Unk021108dc *a0) {
 
 void func_021108b8(struct Unk020ab798 *a0, struct Unk020ab798B *a1) {
     func_020b182c(a0, a1, 3);
-    a0->mUnk_b0.mUnk_00.mUnk_00.mUnk_00.mUnk_04 = a0->mUnk_b0.mUnk_00.mUnk_00.mUnk_00.mUnk_04 + 0x52;
+    a0->mUnk_b0.mUnk_00.y = a0->mUnk_b0.mUnk_00.y + 0x52;
 }
 
 void func_021107c8(struct Unk021107c8X *a0, Vec3 *a1, struct Unk021107c8W *a2) {

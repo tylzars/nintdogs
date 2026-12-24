@@ -57,7 +57,7 @@ s32 func_0208f034(s32 a0, Vec3 *a1) {
     if (v1 == 0xff) {
         return -1;
     }
-    return func_0208f588(v1, a0, (struct Unk02089c24 *) a1);
+    return func_0208f588(v1, a0, a1);
 }
 
 s32 func_0208efe4(s32 a0) {

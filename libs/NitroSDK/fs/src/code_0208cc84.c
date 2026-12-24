@@ -228,7 +228,7 @@ static inline void func_0208d0b4_inline(struct NNSSndSeqPlayer **a0, u32 a1, s32
     }
 }
 
-void func_0208d0b4(struct Unk02089c24 *a0) {
+void func_0208d0b4(Vec3 *a0) {
     struct Unk02154350 *v1;
     struct NNSSndSeqPlayer **v2;
     s32 v3;

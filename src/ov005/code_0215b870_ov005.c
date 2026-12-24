@@ -140,7 +140,7 @@ s32 func_ov005_0215b870(struct Unk02027b28 *a0) {
         }
     } else {
         a0->mUnk_93 = 5;
-        func_01ff832c(func_02028120(a0) << 2, (Vec3 *) &a0->mUnk_1a4, (Vec3 *) a0->mUnk_2a0, (Vec3 *) &a0->mUnk_3b4);
+        func_01ff832c(func_02028120(a0) << 2, (Vec3 *) &a0->mUnk_1a4, (Vec3 *) a0->mUnk_2a0, &a0->mUnk_3b4);
     }
     if (func_ov005_0215bc8c(a0, 1) != 0) {
         v14 = 1;

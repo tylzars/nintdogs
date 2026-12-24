@@ -182,7 +182,7 @@ s32 func_ov005_02165308(struct Unk021249c8 *a0, void *a1) {
             b0.z = v3;
             v6 = func_02028120(v1);
             v8 = func_ov005_02165764_inline(v6, v5);
-            func_01ff832c(func_ov005_02165764_inline(v8, -0xccd), &b0, (Vec3 *) &a0->mUnk_bc, a1);
+            func_01ff832c(func_ov005_02165764_inline(v8, -0xccd), &b0, &a0->mUnk_bc, a1);
             return 1;
         }
         if (v2 == 0x3e) {
@@ -367,7 +367,7 @@ void func_ov005_02164d60(struct Unk020b2748 *a0) {
     b12.z = 0x1000;
     b12.x = 0;
     b12.y = 0;
-    func_02027658(v2, (struct Unk02027658 *) &b24);
+    func_02027658(v2, &b24);
     func_01ff832c(((s64) data_ov005_02165f7c * func_02028120(v2) + 0x800) >> 12, &b12, &b24, &b0);
     func_020dc4bc((struct Unk020dc4bc *) func_02044980(0), a0->mUnk_bc, &b0, &b12);
     v5 = func_01ffdb08(a0->mUnk_214->mUnk_00);

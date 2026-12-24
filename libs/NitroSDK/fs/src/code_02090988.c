@@ -58,7 +58,7 @@ void func_0209150c(struct Unk0200cf88 *a0, s32 a1) {
 }
 
 s32 func_020914bc(void *a0, s32 a1) {
-    struct Unk02027530 *v1;
+    struct Unk0208a2b4 *v1;
 
     v1 = func_02027530(a0);
     data_021544d8 = func_0204474c(func_020276f8(a0), a1);
@@ -69,7 +69,7 @@ s32 func_020914bc(void *a0, s32 a1) {
 }
 
 s32 func_02091344(void *a0, s32 a1, s32 a2) {
-    struct Unk02027530 *v1;
+    struct Unk0208a2b4 *v1;
 
     v1 = func_02027530(a0);
     data_021544d8 = func_0204474c(func_020276f8(a0), a1);

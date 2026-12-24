@@ -242,7 +242,7 @@ static inline u16 func_02028714_inline(u32 a0) {
     return (u16) (((u16) v2 * a0) >> 16);
 }
 
-static inline void func_02028714_inline2(struct Unk02039948Y *a0, s32 a1) {
+static inline void func_02028714_inline2(struct Unk020b89fc *a0, s32 a1) {
     a0->mUnk_6c = a1;
 }
 
@@ -279,9 +279,9 @@ static inline void func_02028714_inline3(struct Unk02028ca0 *a0, s32 a1) {
                 break;
         }
         if (a0->mUnk_88 == data_0214da84->mUnk_07) {
-            func_02028714_inline2(&((struct Unk02039948W *) func_020a5fcc())->mUnk_88, 1);
+            func_02028714_inline2(&func_020a5fcc()->mUnk_88, 1);
         } else {
-            func_02028714_inline2(&((struct Unk02039948W *) func_020a5fcc())->mUnk_88, 0);
+            func_02028714_inline2(&func_020a5fcc()->mUnk_88, 0);
         }
     }
 }
@@ -351,7 +351,7 @@ s32 func_02028714(void *a0, s32 a1, s32 a2) {
     return func_02028af4(v1, (s16) a1);
 }
 
-void func_020285d8(struct Unk02025bfc *a0, struct Unk020285d8B *a1, struct Unk021399dc *a2) {
+void func_020285d8(struct Unk02025bfc *a0, Vec3 *a1, Vec3 *a2) {
     s32 v1;
     struct Unk02124e64 *v2;
     s32 v3;
@@ -372,17 +372,17 @@ void func_020285d8(struct Unk02025bfc *a0, struct Unk020285d8B *a1, struct Unk02
     v2 = data_02124e64;
     v3 = data_02159e78->mUnk_0c + 0xffffdff8;
     v4 = v2->mUnk_00[v1];
-    a1->mUnk_00 = (s32) (((s64) v3 * v4 + 0x800) >> 12);
-    a1->mUnk_04 = 0;
+    a1->x = (s32) (((s64) v3 * v4 + 0x800) >> 12);
+    a1->y = 0;
     v5 = v2->mUnk_00[v1 + 1];
-    a1->mUnk_08 = (s32) (((s64) v3 * v5 + 0x800) >> 12);
+    a1->z = (s32) (((s64) v3 * v5 + 0x800) >> 12);
     if (!a2) {
         return;
     }
     *a2 = data_02159e94->mUnk_1c->mUnk_30;
 }
 
-void func_02028490(struct Unk020138fc *a0, struct Unk021399dc *a1) {
+void func_02028490(struct Unk020138fc *a0, Vec3 *a1) {
     Vec3 *v2;
     s32 v3;
     Vec3 b0;
@@ -392,7 +392,7 @@ void func_02028490(struct Unk020138fc *a0, struct Unk021399dc *a1) {
         if (data_0214da84->mUnk_64 == 0) {
             data_0214da84->mUnk_64 = data_0214da80;
             v2 = &data_0214da84->mUnk_68;
-            *v2 = *(Vec3 *) &data_02159e94->mUnk_1c->mUnk_48;
+            *v2 = data_02159e94->mUnk_1c->mUnk_48;
             func_01ff8980(v2);
         }
         b0 = data_0214da84->mUnk_68;

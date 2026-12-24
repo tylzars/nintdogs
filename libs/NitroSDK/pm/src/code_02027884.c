@@ -98,7 +98,7 @@ void func_0202818c(struct Unk0202818cW *a0) {
     if (!v2) {
         return;
     }
-    b12 = *(Vec3 *) &v2->mUnk_a8;
+    b12 = v2->mUnk_a8;
     VEC_Subtract(&b12, (Vec3 *) a0->mUnk_2d0, &b0);
     v9 = VEC_Mag(&b0);
     v10 = v9 - (v2->mUnk_d8 << 1);
@@ -128,7 +128,7 @@ void func_0202818c(struct Unk0202818cW *a0) {
         }
         a0->mUnk_9e8->mUnk_18[5] = v18;
     }
-    *(Vec3 *) &a0->mUnk_490 = b0;
+    a0->mUnk_490 = b0;
 }
 
 void func_02028188(void) {}

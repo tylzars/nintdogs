@@ -108,8 +108,7 @@ s32 func_0202a3a0(struct Unk020138fc *a0, s32 a1) {
     if ((reg_GX_POWCNT & 0x8000) >> 0xf == 0 && data_0214da84->mUnk_07 == -1) {
         v1 = a0->mUnk_9e8->mUnk_08;
         v2 = (s32) (((s64) v1 * v1 + 0x800) >> 12);
-        if (func_020dc3d4((struct Unk020dc3d4 *) data_0214da80, a0->mUnk_36c,
-                          (s32) (((s64) v2 * 0x19a + 0x800) >> 12)) != 0) {
+        if (func_020dc3d4(data_0214da80, a0->mUnk_36c, (s32) (((s64) v2 * 0x19a + 0x800) >> 12)) != 0) {
             v7 = a0->mUnk_88;
             v8 = data_0214da84;
             if (v8->mUnk_07 == -1) {
@@ -156,8 +155,7 @@ s32 func_0202a308(s32 a0) {
     b0.mUnk_00 = NNS_G3dGlb.mUnk_54;
     b0.mUnk_04 = v1;
     b0.mUnk_08 = v2;
-    return func_02009dec((struct Unk0206ab00 *) (&b0), (struct Unk02009c1c *) (a0 + 0x1a4),
-                         (struct Unk02009c1c *) (a0 + 0x18c));
+    return func_02009dec((struct Unk0206ab00 *) (&b0), (Vec3 *) (a0 + 0x1a4), (Vec3 *) (a0 + 0x18c));
 }
 
 void func_0202a0bc(void *a0) {

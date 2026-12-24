@@ -3,9 +3,7 @@
 #include "types.h"
 #include "code_020073e4.h"
 
-struct Unk0200db3c;
 struct Unk02027e3c;
-struct Unk021399dc;
 struct Unkov006_0215a8e8T;
 struct Unkov006_0215a8e8U;
 struct Unkov006_0215a8e8Z;

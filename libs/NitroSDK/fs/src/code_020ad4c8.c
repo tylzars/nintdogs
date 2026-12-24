@@ -406,7 +406,7 @@ void func_020ad578(struct Unk020ad4c8 *a0) {
     func_01ff810c(&a0->mUnk_c8, &b84, &a0->mUnk_c8);
     func_020a8df4(a0);
     v2->mUnk_08 = 2;
-    func_0208a56c((struct Unk0208a2b4 *) func_02027530(v1), 0x21);
+    func_0208a56c(func_02027530(v1), 0x21);
     func_0208b9c8((struct Unk0208ad24 *) &a0->mUnk_190, 3);
 }
 

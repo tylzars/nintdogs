@@ -7,13 +7,11 @@
 struct Unk020138fc;
 struct Unk02025bfc;
 struct Unk02027f7c;
-struct Unk020285d8B;
 struct Unk020285d8Z;
 struct Unk02028ca0;
 struct Unk0200cf88;
 struct Unk02027f7cB;
 struct Unk020dc378;
-struct Unk021399dc;
 struct Unkov003_0218927c;
 
 struct Unk020285d8Z {
@@ -80,14 +78,14 @@ struct Unk02028ca0 {
 
 struct Unk020dc378 {
     /* 00 */ u8 pad_00[0xf4];
-    /* f4 */ struct Unk021399dc mUnk_f4;
+    /* f4 */ Vec3 mUnk_f4;
 };
 
 extern s16 data_0213a25c[][15];
 extern s16 data_0213a60c[][15];
 
-void func_02028490(struct Unk020138fc *a0, struct Unk021399dc *a1);
-void func_020285d8(struct Unk02025bfc *a0, struct Unk020285d8B *a1, struct Unk021399dc *a2);
+void func_02028490(struct Unk020138fc *a0, Vec3 *a1);
+void func_020285d8(struct Unk02025bfc *a0, Vec3 *a1, Vec3 *a2);
 s32 func_02028714(void *a0, s32 a1, s32 a2);
 s32 func_02028af4(struct Unk02028ca0 *a0, s32 a1);
 void func_02028ca0(struct Unk02028ca0 *a0, s32 a1, s32 a2);

@@ -3,7 +3,6 @@
 #include "types.h"
 #include "code_020073e4.h"
 
-struct Unk0200db3c;
 struct Unk02025bfc;
 struct Unk0207d42cB;
 struct Unk02081174;
@@ -11,34 +10,17 @@ struct Unk020a7470;
 struct Unk020a7924;
 struct Unk020b2748;
 struct Unk021249c8;
-struct Unk021399dc;
 struct Unk0215a070;
-struct Unkov005_021639d8V;
 struct Unkov005_021639d8W;
 struct Unkov005_021639d8X;
 struct Unkov005_021639d8Y;
 struct Unkov005_021639d8Z;
-struct Unkov005_02163d34Y;
 struct Unkov005_02163d34Z;
 struct Unkov005_02163ebc;
 struct Unkov005_02163ebcZ;
 struct Unkov005_02163fc4B;
 struct Unkov005_02164024B;
 struct Unkov005_02164090;
-struct Unkov005_02165f20;
-struct Unkov005_02165f20B;
-struct Unkov005_02165f2c;
-struct Unkov005_02165f2cB;
-
-struct Unkov005_02165f2cB {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-};
-
-struct Unkov005_021639d8V {
-    /* 0 */ struct Unkov005_02165f2cB mUnk_00;
-};
 
 struct Unkov005_021639d8W {
     /* 0 */ Vec3 mUnk_00;
@@ -46,30 +28,20 @@ struct Unkov005_021639d8W {
 };
 
 struct Unkov005_021639d8X {
-    /* 0 */ struct Unk0200db3c mUnk_00;
+    /* 0 */ Vec3 mUnk_00;
     /* c */ s32 pad_0c[1];
 };
 
 struct Unkov005_021639d8Y {
-    /* 0 */ struct Unk021399dc mUnk_00;
+    /* 0 */ Vec3 mUnk_00;
 };
 
 struct Unkov005_021639d8Z {
-    /* 0 */ struct Unk021399dc mUnk_00;
-};
-
-struct Unkov005_02165f20B {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-};
-
-struct Unkov005_02163d34Y {
-    /* 0 */ struct Unkov005_02165f20B mUnk_00;
+    /* 0 */ Vec3 mUnk_00;
 };
 
 struct Unkov005_02163d34Z {
-    /* 0 */ struct Unk021399dc mUnk_00;
+    /* 0 */ Vec3 mUnk_00;
     /* c */ s32 pad_0c[3];
 };
 
@@ -103,20 +75,12 @@ struct Unkov005_02164090 {
     /* 5a */ u16 mUnk_5a;
 };
 
-struct Unkov005_02165f20 {
-    /* 0 */ struct Unkov005_02165f20B mUnk_00;
-};
-
-struct Unkov005_02165f2c {
-    /* 0 */ struct Unkov005_02165f2cB mUnk_00;
-};
-
 extern s16 data_ov005_02165f10;
 extern s32 data_ov005_02165f14;
 extern s32 data_ov005_02165f18;
 extern s32 data_ov005_02165f1c;
-extern struct Unkov005_02165f20 data_ov005_02165f20;
-extern struct Unkov005_02165f2c data_ov005_02165f2c;
+extern Vec3 data_ov005_02165f20;
+extern Vec3 data_ov005_02165f2c;
 
 void func_ov005_02163474(struct Unk02025bfc *a0);
 void func_ov005_021634c4(struct Unk02025bfc *a0);

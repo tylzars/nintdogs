@@ -257,7 +257,7 @@ void func_ov006_02163050(void) {
     do {
         v15 = func_01ffdb08((s16) v4);
         if (v15 != 0) {
-            func_02027658(v15, (struct Unk02027658 *) &b32);
+            func_02027658(v15, &b32);
             v16 = data_02159e78;
             b16.mUnk_06 = b32.x * 0x84 / v16->mUnk_0c + 0x80;
             v17 = data_ov006_02164264;

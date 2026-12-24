@@ -405,7 +405,7 @@ s32 func_020ba418(void *a0, s32 a1) {
 
 void func_020ba364(struct Unk020ba364 *a0, struct Unk020a561c *a1) {
     struct Unk020b2d2c *v1;
-    struct Unk02067cbc *v2;
+    Vec3 *v2;
     s32 v3;
     s64 v4;
     struct Unk02124e64 *v5;
@@ -413,8 +413,8 @@ void func_020ba364(struct Unk020ba364 *a0, struct Unk020a561c *a1) {
     v1 = &a1->mUnk_30;
     v1->mUnk_00 = a0->mUnk_00;
     v2 = &a1->mUnk_30.mUnk_0c;
-    v2->mUnk_00 = a0->mUnk_0c;
-    func_020b758c(&a1->mUnk_60, (Vec3 *) &a1->mUnk_30.mUnk_24, (Vec3 *) &a1->mUnk_30.mUnk_18, v1, v2, a0->mUnk_18);
+    *v2 = a0->mUnk_0c;
+    func_020b758c(&a1->mUnk_60, (Vec3 *) &a1->mUnk_30.mUnk_24, &a1->mUnk_30.mUnk_18, v1, v2, a0->mUnk_18);
     v3 = a0->mUnk_24;
     v4 = ((s64) v3 * 0xb60b60b60bLL + 0x80000000000);
     v5 = data_02124e64;

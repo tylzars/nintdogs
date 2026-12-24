@@ -6,23 +6,22 @@
 struct Unk0200cf88;
 struct Unk02027aac;
 struct Unk0202d3cc;
-struct Unk021399dc;
 struct Unkov004_02167b88Z;
 struct Unkov004_02168094Z;
 struct Unkov004_0216836cZ;
 
 struct Unkov004_02167b88Z {
-    /* 0 */ struct Unk021399dc mUnk_00;
+    /* 0 */ Vec3 mUnk_00;
 };
 
 struct Unkov004_02168094Z {
-    /* 0 */ struct Unk021399dc mUnk_00;
+    /* 0 */ Vec3 mUnk_00;
     /* c */ s32 pad_0c[1];
 };
 
 struct Unkov004_0216836cZ {
     /* 0 */ s32 pad_00[2];
-    /* 8 */ struct Unk021399dc mUnk_08;
+    /* 8 */ Vec3 mUnk_08;
 };
 
 s32 func_ov004_02167b88(struct Unk0200cf88 *a0, s32 a1, s32 a2);

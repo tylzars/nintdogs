@@ -6,19 +6,6 @@
 struct Unk0200cf88;
 struct Unk02025bfc;
 struct Unk0202644c;
-struct Unk021399dc;
-struct Unkov003_0218a0f0W;
-struct Unkov003_0218a0f0Y;
-
-struct Unkov003_0218a0f0Y {
-    /* 00 */ s32 pad_00[27];
-    /* 6c */ s32 mUnk_6c;
-};
-
-struct Unkov003_0218a0f0W {
-    /* 00 */ s32 pad_00[34];
-    /* 88 */ struct Unkov003_0218a0f0Y mUnk_88;
-};
 
 void func_ov003_02189794(struct Unk0200cf88 *a0);
 void func_ov003_02189adc(struct Unk0200cf88 *a0);

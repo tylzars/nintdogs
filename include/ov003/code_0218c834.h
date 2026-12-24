@@ -23,7 +23,7 @@ struct Unkov003_0218c9d4X {
 };
 
 struct Unkov003_0218c9d4Z {
-    /* 00 */ struct Unk021399dc mUnk_00;
+    /* 00 */ Vec3 mUnk_00;
     /* 0c */ u8 pad_0c[0x38];
 };
 
