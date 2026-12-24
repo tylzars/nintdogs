@@ -39,7 +39,7 @@ struct Unk02154688 {
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
     /* 14 */ u32 mUnk_14;
-    /* 18 */ u32 mUnk_18;
+    /* 18 */ s32 mUnk_18;
 };
 
 extern u32 data_0213d16c;

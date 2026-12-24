@@ -73,7 +73,6 @@ static inline void func_020c4abc_inline(struct Unk020c93d4 *a0) {
     a0->mUnk_0c = 0;
 }
 
-// non-matching: size: strb stores of the two cleared bytes vs swpb; 4 bytes smaller (0x124 vs 0x128)
 void func_020c4abc(struct Unk020c4238 *a0, struct Unk0207d42cB **a1) {
     struct Unk0210c79c *v1;
     struct Unk020c4abc *v2;

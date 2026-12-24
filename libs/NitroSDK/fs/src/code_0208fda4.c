@@ -187,44 +187,28 @@ s32 func_0209032c(s32 a0, s32 a1, s32 a2, s32 a3) {
     return -1;
 }
 
-// non-matching: size: 4 bytes larger (0x60 vs 0x5c); 9 words differ (first +0x4)
-s32 func_020902d0(s32 a0) {
-    struct Unk02070c84B **v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+void func_020902d0(s32 a0) {
+    struct Unk0215449c *v1;
+    s16 v2;
 
-    v1 = data_0215449c.mUnk_28;
-    v2 = 0;
-    v3 = 0;
-    do {
-        if (data_0215449c.mUnk_28[v2] != 0) {
-            NNS_SndPlayerMoveVolume((NNSSndSeqPlayer **) v1, v3, a0);
+    v1 = &data_0215449c;
+    for (v2 = 0; v2 < 4; v2++) {
+        if (v1->mUnk_28[v2]) {
+            NNS_SndPlayerMoveVolume((NNSSndSeqPlayer **) (&v1->mUnk_28[v2]), 0, a0);
         }
-        v4 = v2 + 1 << 0x10;
-        v2 = v4 >> 0x10;
-        v1++;
-    } while (v2 < 4);
-    return v4;
+    }
 }
 
-// non-matching: size: 4 bytes larger (0x68 vs 0x64); 8 words differ (first +0x8)
-s32 func_0209026c(s32 a0) {
-    struct Unk02070c84B **v1;
-    s32 v2;
-    s32 v3;
+void func_0209026c(s32 a0) {
+    struct Unk0215449c *v1;
+    s16 v2;
 
-    v1 = data_0215449c.mUnk_28;
-    v2 = 0;
-    do {
-        if (data_0215449c.mUnk_28[v2] != 0) {
-            NNS_SndPlayerMoveVolume((NNSSndSeqPlayer **) v1, data_0215449c.mUnk_10[v2], a0);
+    v1 = &data_0215449c;
+    for (v2 = 0; v2 < 4; v2++) {
+        if (v1->mUnk_28[v2]) {
+            NNS_SndPlayerMoveVolume((NNSSndSeqPlayer **) (&v1->mUnk_28[v2]), v1->mUnk_10[v2], a0);
         }
-        v3 = v2 + 1 << 0x10;
-        v2 = v3 >> 0x10;
-        v1++;
-    } while (v2 < 4);
-    return v3;
+    }
 }
 
 s32 func_0208ff8c(s32 a0) {
@@ -315,7 +299,6 @@ void func_0208ff28(s32 a0, s32 a1) {
     func_02070f18(0x13, a0, a1);
 }
 
-// non-matching: order: 13 words differ (first +0x20)
 s32 func_0208feac(void) {
     s32 v1;
 
@@ -324,12 +307,12 @@ s32 func_0208feac(void) {
     } else {
         v1 = 0;
     }
-    if (v1 != 0 && (v1 == 0 || func_02070c3c(&data_02154464) == 0x7b)) {
-        return 0;
+    if (v1 == 0 || (v1 != 0 && func_02070c3c(&data_02154464) != 0x7b)) {
+        func_0208dd94(0, 0);
+        NNS_SndArcPlayerStartSeqArc((NNSSndSeqPlayer **) (&data_02154464), 0x13, 0x7b);
+        return 1;
     }
-    func_0208dd94(0, 0);
-    NNS_SndArcPlayerStartSeqArc((NNSSndSeqPlayer **) (&data_02154464), 0x13, 0x7b);
-    return 1;
+    return 0;
 }
 
 s32 func_0208fe68(void) {

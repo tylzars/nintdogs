@@ -127,8 +127,7 @@ static inline s32 func_02094204_inline(s32 a0, s32 a1) {
     return (s32) (((s64) a0 * a1 + 0x800) >> 12);
 }
 
-// non-matching: size, frame: 20 bytes smaller (0x434 vs 0x448); 134 words differ (first +0x4)
-void func_02094204(s16 *a0) {
+static inline void func_02094204_inline2(s32 n) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -145,30 +144,16 @@ void func_02094204(s16 *a0) {
     s32 v14;
     s32 v15;
 
-    for (v1 = 0; v1 < 128; v1++) {
-        data_027c05e0[v1] = (a0[v1] >> 6) << 12;
-    }
-    v15 = 0;
-    func_0206cbf8(v15, data_027c03e0, 0x200);
-    for (v1 = 0; v1 < 128; v1++) {
-        v2 = data_027c01e0[v1];
-        if (v1 < v2) {
-            v3 = data_027c05e0[v1];
-            v4 = data_027c05e0[v2];
-            data_027c05e0[v1] = v4;
-            data_027c05e0[v2] = v3;
-        }
-    }
-    for (v5 = 1; v5 < 128; v5 = v6) {
+    for (v5 = 1; v5 < n; v5 = v6) {
         v6 = v5 << 1;
-        v7 = 128 / v6;
+        v7 = n / v6;
         v15 = 0;
         for (v8 = 0; v8 < v5; v8++) {
             v9 = v15 << 9;
             v15 += v7;
-            v10 = data_02124e64[v9 >> 4].mUnk_00[1];
-            v11 = data_02124e64[v9 >> 4].mUnk_00[0];
-            for (v1 = v8; v1 < 128; v1 += v6) {
+            v10 = ((s16 *) data_02124e64)[(v9 >> 4) * 2 + 1];
+            v11 = ((s16 *) data_02124e64)[(v9 >> 4) * 2];
+            for (v1 = v8; v1 < n; v1 += v6) {
                 v2 = v1 + v5;
                 v3 = data_027c05e0[v1];
                 v4 = data_027c05e0[v2];
@@ -183,6 +168,34 @@ void func_02094204(s16 *a0) {
             }
         }
     }
+}
+
+// non-matching: size, frame: 13 stack slots and a zero passed to the fill call from a register vs 15 slots and that
+// zero stored to the stack and read back
+void func_02094204(s16 *a0) {
+    s32 v1;
+    s32 v2;
+    s32 v3;
+    s32 v4;
+    s32 v5;
+    s32 v6;
+    s32 v15;
+
+    for (v1 = 0; v1 < 128; v1++) {
+        data_027c05e0[v1] = (a0[v1] >> 6) << 12;
+    }
+    v15 = 0;
+    func_0206cbf8(v15, data_027c03e0, 0x200);
+    for (v1 = 0; v1 < 128; v1++) {
+        v2 = data_027c01e0[v1];
+        if (v1 < v2) {
+            v3 = data_027c05e0[v1];
+            v4 = data_027c05e0[v2];
+            data_027c05e0[v1] = v4;
+            data_027c05e0[v2] = v3;
+        }
+    }
+    func_02094204_inline2(128);
     for (v1 = 0; v1 < 65; v1++) {
         data_027c05e0[v1] /= 128;
         data_027c03e0[v1] /= 128;
@@ -261,91 +274,55 @@ s32 func_020940a0(s16 *a0, struct Unk020940a0 *a1, s32 a2, s32 a3) {
     return 0;
 }
 
-// non-matching: size, frame: 148 bytes smaller (0xfc vs 0x190); 75 words differ (first +0x0)
+// non-matching: size: a0 spilled and a3 kept in a register vs a3 spilled and a0 kept, which keeps both arms of
+// the last store unpredicated
 void func_02093f10(s16 *a0, s32 a1, s32 *a2, s32 *a3) {
-    s32 *v1;
-    u32 v2;
     u32 v3;
-    s16 *v4;
     s32 v5;
     u32 v6;
-    s16 *v7;
     s32 v8;
     s32 v9;
 
-    v1 = a3;
-    v2 = a1 - 0x80;
-    v3 = 0;
-    if (v2 != 0) {
-        v4 = a0;
-        do {
-            func_02094204(v4);
-            v5 = data_027c005c.mUnk_0c;
-            if ((v5 >= 0x1e || v5 + (data_027c005c.mUnk_04 + data_027c005c.mUnk_08) >= 0x32 ||
-                 data_027c005c.mUnk_74 + (data_027c005c.mUnk_7c + data_027c005c.mUnk_78) >= 0x1e) &&
-                (data_027c005c.mUnk_08 >= 0x40 || v5 >= 0x40)) {
-                *a2 = v3;
-                break;
-            }
-            v3 += 0x80;
-            v4 += 0x80;
-        } while (v3 < v2);
+    for (v3 = 0; v3 < a1 - 0x80; v3 += 0x80) {
+        func_02094204(&a0[v3]);
+        v5 = data_027c005c.mUnk_0c;
+        if ((v5 >= 0x1e || v5 + (data_027c005c.mUnk_04 + data_027c005c.mUnk_08) >= 0x32 ||
+             data_027c005c.mUnk_74 + (data_027c005c.mUnk_7c + data_027c005c.mUnk_78) >= 0x1e) &&
+            (data_027c005c.mUnk_08 >= 0x40 || v5 >= 0x40)) {
+            *a2 = v3;
+            break;
+        }
     }
     v6 = a1 - 0x80;
     if (v3 >= v6) {
-        *v1 = 0;
+        *a3 = 0;
         return;
     }
-    if (v6 > (u32) (*a2 + 0x80)) {
-        v7 = a0 + v6;
-        while (TRUE) {
-            v8 = 0;
-            func_02094204(v7);
-            v9 = 1;
-            if (v6 > (u32) (*a2 + 0x80)) {
-                continue;
-            }
-            *v1 = 0;
-            break;
-            do {
-                if (data_027c005c.mUnk_00[v9] > 0x2a) {
-                    v8++;
-                    if (v8 > 1) {
-                        break;
-                    }
-                }
-                v9++;
-            } while (v9 < 0x11);
-            if (v8 <= 1) {
-                v6 -= 0x80;
-                v7 -= 0x80;
-                if (v6 > (u32) (*a2 + 0x80)) {
-                    continue;
-                }
-                *v1 = 0;
-                break;
-            }
-            if (v6 != a1 - 0x81) {
-                *v1 = v6 - *a2 + 0x80;
-                if (v6 > (u32) (*a2 + 0x80)) {
+    for (; v6 > (u32) (*a2 + 0x80); v6 -= 0x80) {
+        func_02094204(&a0[v6]);
+        v8 = 0;
+        for (v9 = 1; v9 < 0x11; v9++) {
+            if (data_027c005c.mUnk_00[v9] > 0x2a) {
+                v8++;
+                if (v8 > 1) {
                     break;
                 }
-                *v1 = 0;
-                break;
             }
-            *v1 = a1 - *a2;
-            if (v6 > (u32) (*a2 + 0x80)) {
-                break;
+        }
+        if (v8 > 1) {
+            if (v6 == a1 - 0x81) {
+                *a3 = a1 - *a2;
+            } else {
+                *a3 = v6 - *a2 + 0x80;
             }
-            *v1 = 0;
             break;
         }
-    } else {
-        *v1 = 0;
+    }
+    if (v6 <= (u32) (*a2 + 0x80)) {
+        *a3 = 0;
     }
 }
 
-// non-matching: size: 4 bytes smaller (0x10c vs 0x110); 27 words differ (first +0x4)
 s32 func_02093e00(s16 *a0, u32 a1, s32 a2, s32 a3) {
     u32 v1;
     s32 v2;
@@ -354,23 +331,17 @@ s32 func_02093e00(s16 *a0, u32 a1, s32 a2, s32 a3) {
     s32 v5;
     s32 v6;
     s16 v7;
-    u32 v8;
     s32 v10;
 
     v1 = 0;
     v2 = 0;
     v3 = 0x1000;
-    if (a3 == 0x7fff && a3 != 0) {
-        v2 = a3;
-    } else if (a1 > 0) {
-        v4 = -a2;
-        do {
-            v5 = a0[v1];
-            if (v5 < a2 && v5 > v4) {
+    if (a3 != 0x7fff || a3 == 0) {
+        for (; v1 < a1; v1++) {
+            if (a0[v1] < a2 && a0[v1] > -a2) {
                 a0[v1] = 0;
             }
             v6 = a0[v1];
-            v1++;
             if (v6 < 0) {
                 v6 = -v6;
             }
@@ -378,12 +349,14 @@ s32 func_02093e00(s16 *a0, u32 a1, s32 a2, s32 a3) {
             if (v2 < v7) {
                 v2 = v7;
             }
-        } while (v1 < a1);
+        }
+    } else {
+        v2 = a3;
     }
     if (v2 < 0x7ff0 && (v3 = func_02067ca0(0x7ff0, v2)) > 0x1000) {
-        for (v8 = 0; v8 < a1; v8++) {
-            v10 = a0[v8] << 0xc;
-            a0[v8] = (s32) (((s64) v10 * v3 + 0x800) >> 12) >> 0xc;
+        for (v1 = 0; v1 < a1; v1++) {
+            v10 = a0[v1] << 0xc;
+            a0[v1] = (s32) (((s64) v10 * v3 + 0x800) >> 12) >> 0xc;
         }
     }
     return v3;

@@ -103,25 +103,20 @@ void func_02091f0c(void) {
     v1->mUnk_0c = 0;
 }
 
-// non-matching: size: 8 bytes larger (0x90 vs 0x88); 9 words differ (first +0x14)
-void func_02091e84(struct Unk02027f7c *a0) {
-    struct Unk0215422c *v1;
+static inline s32 func_02091e84_inline(void) {
     s32 v2;
-    s32 v3;
-    s32 v4;
 
     if (func_020969e4() != -0xb) {
-        v1 = &data_0215422c;
-        if (v1->mUnk_40 == 0 && (v2 = v1->mUnk_3e) != 1 && v2 != 2 && (v3 = data_02154300.mUnk_06) != 0x3e &&
-            v3 != 0x3f) {
-            v4 = 1;
-        } else {
-            v4 = 0;
+        if (data_0215422c.mUnk_40 == 0 && (v2 = data_0215422c.mUnk_3e) != 1 && v2 != 2 &&
+            (v2 = data_02154300.mUnk_06) != 0x3e && v2 != 0x3f) {
+            return 1;
         }
-    } else {
-        v4 = 0;
     }
-    if (v4 == 0) {
+    return 0;
+}
+
+void func_02091e84(struct Unk02027f7c *a0) {
+    if (func_02091e84_inline() == 0) {
         return;
     }
     func_02029008(a0, 0x4b, 1);
@@ -143,33 +138,17 @@ void func_02091e0c(s32 a0) {
     }
 }
 
-// non-matching: size: 8 bytes larger (0xf8 vs 0xf0); 27 words differ (first +0x4)
+// non-matching: regs, sched: a0, a1, a2 in r6, r5, r4, the counter in r8 and the object in r6 vs r4, r6, r5, r4 and r8
 void func_02091d1c(s32 a0, s32 a1, s32 a2) {
-    struct Unk0215422c *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
     s16 v5;
     s16 v6;
     void *v7;
 
-    if (func_020969e4() != -0xb) {
-        v1 = &data_0215422c;
-        if (v1->mUnk_40 == 0 && (v2 = v1->mUnk_3e) != 1 && v2 != 2 && (v3 = data_02154300.mUnk_06) != 0x3e &&
-            v3 != 0x3f) {
-            v4 = 1;
-        } else {
-            v4 = 0;
-        }
-    } else {
-        v4 = 0;
-    }
-    if (v4 == 0) {
+    if (func_02091e84_inline() == 0) {
         return;
     }
-    v5 = 0;
     v6 = a0 + 0xc;
-    do {
+    for (v5 = 0; v5 < 3; v5++) {
         v7 = func_01ffdb08(v5);
         if (v7 != 0 && func_02027530(v7)->mUnk_26 < 5) {
             if (a2 != 0) {
@@ -178,8 +157,7 @@ void func_02091d1c(s32 a0, s32 a1, s32 a2) {
                 func_02029008(v7, v6, a1);
             }
         }
-        v5++;
-    } while (v5 < 3);
+    }
 }
 
 void func_02091ce4(void) {
@@ -194,15 +172,14 @@ void func_02091ce4(void) {
     }
 }
 
-// non-matching: regs: 10 words differ (first +0x4)
 s32 func_02091c0c(s32 a0) {
     s32 v1;
     struct Unk020070b0 *v2;
     struct Unk0212baec *v3;
     s32 v4;
 
-    v1 = data_0215422c.mUnk_18;
     v2 = &data_0214d750->mUnk_1c;
+    v1 = data_0215422c.mUnk_18;
     if (v1 == 0x18) {
         v3 = &data_0212baec[func_0208ee68()];
     } else {
@@ -285,8 +262,6 @@ void func_02091aa8(struct Unk02091784 *a0, s32 a1) {
     FS_CloseFile(&b0);
 }
 
-// non-matching: regs, sched: ldrsh at +0x1c: r5 vs r7; add r1, #12 at +0x20: r4 vs r5; add r1, #8 at +0x24 vs add r1,
-// #32; add r3, r0 at +0x44 vs cmp r0; add r1, #32 at +0x4c vs add r3, r0; cmp r0 at +0x5c vs add r1, #8
 void func_02091784(s32 a0) {
     struct Unk02154578 *v1;
     struct Unk02091784 *v2;
@@ -308,12 +283,14 @@ void func_02091784(s32 a0) {
     if (v4 == 3) {
         v1->mUnk_38 = 1;
     }
+    v5 = v1->mUnk_0c;
+    v6 = v1->mUnk_20;
+    v7 = &v1->mUnk_08;
     v11 = data_0212941c[v4];
     v2 = v1->mUnk_00;
-    v1->mUnk_0c[v4] = v1->mUnk_0c[v4] + a0;
-    v5 = &v1->mUnk_0c[v4];
-    v6 = &v1->mUnk_20[v4];
-    v7 = &v1->mUnk_08;
+    v5[v4] += a0;
+    v5 += v4;
+    v6 += v4;
     v8 = &v1->mUnk_3c;
     v9 = &v1->mUnk_40;
     if (a0 > 0) {
@@ -428,20 +405,22 @@ s32 func_02091694(s32 a0) {
     return FS_OpenFile(&b0, b68) != 0 ? b0.mProp.w.mUnk_08 - b0.mProp.w.mUnk_04 : 0;
 }
 
-// non-matching: regs, order: 30 words differ (first +0x8)
+// non-matching: regs, order: the table address in r1 and the counter in r5 vs the address in r5 and the counter in r1
 s32 func_020915a8(s32 a0, s32 a1) {
     s32 v6;
+    struct Unk02154520 *v7;
     s32 v5;
     s32 v4;
     s16 v3;
     struct Unk0204474c *v2;
     s16 v1;
 
-    v1 = 0;
     v2 = func_0204474c(a0, a1);
+    v7 = data_02154520;
+    v1 = 0;
     for (v3 = 0; v3 < 0x10; v3++) {
         v4 = v2[v3].mUnk_02;
-        v5 = data_02154520[v3].mUnk_02;
+        v5 = v7[v3].mUnk_02;
         if (v5 != v4) {
             if (v4 == -1 && v5 != -1) {
                 v1++;

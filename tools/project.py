@@ -88,6 +88,7 @@ PATH_COMPILERS = {
     "libs/NitroSDK/fs/src/code_020ae108.c": "1.2/sp2p3",
     "libs/NitroSDK/fs/src/code_020bf6c4.c": "1.2/sp2p3",
     "libs/NitroSDK/fs/src/code_020c27d0.c": "1.2/sp2p3",
+    "libs/NitroSDK/fs/src/code_020c4038.c": "1.2/sp2p3",
     "src/main/code_02081e6c.c": "1.2/base",
     "src/main/code_0209c42c.c": "1.2/base",
     "src/main/code_020c7e18.c": "1.2/base",
@@ -116,6 +117,7 @@ PATH_DROP_FLAGS = {
     "libs/NitroSDK/fs/src/code_020ae108.c": [],
     "libs/NitroSDK/fs/src/code_020bf6c4.c": [],
     "libs/NitroSDK/fs/src/code_020c27d0.c": [],
+    "libs/NitroSDK/fs/src/code_020c4038.c": [],
     "src/main/code_02081e6c.c": ["-avoid_byte strb"],
     "src/main/code_0209c42c.c": ["-avoid_byte strb"],
     "src/main/code_020c7e18.c": ["-avoid_byte strb"],
@@ -134,6 +136,7 @@ PATH_DROP_FLAGS = {
 # ("ec++"): its operator new/delete then take no throw() and get no exception-specification frame.
 PATH_CPP_DIALECT = {}
 PATH_ADD_FLAGS = {
+    "libs/msl/src/code_0205e954.c": ["-avoid_byte all"],
     "libs/msl/src/code_0205eb60.c": ["-avoid_byte all"],
     "libs/msl/src/code_0205ece8.c": ["-avoid_byte all"],
     "libs/msl/src/code_0205ee34.c": ["-avoid_byte all"],

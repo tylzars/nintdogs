@@ -37,7 +37,7 @@ void func_020928b4(void) {
     } while (v3 < 3);
 }
 
-// non-matching: regs, sched: 7 words differ (first +0x38)
+// non-matching: regs, sched: the masked argument loaded before the 0x5a constant in r6 vs after it in r4
 void func_0209281c(void) {
     s32 v1;
     s32 v2;
