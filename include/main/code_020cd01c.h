@@ -93,7 +93,10 @@ struct Unk020ceb98 {
 struct Unk020ce118 {
     /* 000 */ s16 mUnk_00;
     /* 002 */ u8 pad_02[0x2];
-    /* 004 */ s32 mUnk_04[2];
+    union {
+        /* 004 */ s32 mUnk_04[2];
+        /* 004 */ struct Unk020d0298 mUnk_04B;
+    };
     /* 00c */ s32 mUnk_0c;
     /* 010 */ u16 mUnk_10[0xb];
     /* 026 */ u16 mUnk_26[0x1b];

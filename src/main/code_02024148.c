@@ -203,8 +203,8 @@ void func_02024148(void) {
                         v14->mUnk_924 |= 0x10000000;
                         v14->mUnk_9e = 3;
                         v14->mUnk_484 = (s16) v24->mUnk_20;
-                        func_02024148_inline2((Vec3 *) &v14->mUnk_378[0x18], v4->mUnk_00.mUnk_0c.x,
-                                              v4->mUnk_00.mUnk_0c.y, v4->mUnk_00.mUnk_0c.z);
+                        func_02024148_inline2(&v14->mUnk_390, v4->mUnk_00.mUnk_0c.x, v4->mUnk_00.mUnk_0c.y,
+                                              v4->mUnk_00.mUnk_0c.z);
                         break;
                     case 2:
                         v14->mUnk_924 |= 0x20000000;
@@ -217,11 +217,11 @@ void func_02024148(void) {
                 }
             }
         }
-        v21 = (&v14->mUnk_2a0)->x;
+        v21 = v14->mUnk_2a0.x;
         v21 += v14->mUnk_934.x;
-        v22 = (&v14->mUnk_2a0)->y;
+        v22 = v14->mUnk_2a0.y;
         v22 += v14->mUnk_934.y;
-        v23 = (&v14->mUnk_2a0)->z;
+        v23 = v14->mUnk_2a0.z;
         v23 += v14->mUnk_934.z;
         v19 = MUL_FIXED12_ROUNDED_S64(v21, v21) + MUL_FIXED12_ROUNDED_S64(v23, v23);
         v15 = data_02159e78->mUnk_0c - MUL_FIXED12_ROUNDED_S64(v14->mUnk_9e8->mUnk_08, 0x14cc);

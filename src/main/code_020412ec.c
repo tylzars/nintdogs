@@ -107,7 +107,7 @@ void func_020412ec(struct Unk02040ea8 *a0, s64 a1) {
         if (v7 < 0) {
             v7 += 24;
         }
-        if ((s16) (v7 * 60 + v8) < ((s16 *) &b9)[a0->mUnk_8e]) {
+        if ((s16) (v7 * 60 + v8) < b9.mUnk_00[a0->mUnk_8e]) {
             a0->mUnk_d2 = 1;
             a0->mUnk_9e8->mUnk_18[2] = 0x2710;
         }

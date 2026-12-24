@@ -396,6 +396,10 @@ struct Unk02027f7c {
     union {
         /* 378 */ u8 mUnk_378[0x24];
         /* 378 */ Vec3 mUnk_378B;
+        struct {
+            /* 378 */ u8 pad_378[0x18];
+            /* 390 */ Vec3 mUnk_390;
+        };
     };
     /* 39c */ Vec3 mUnk_39c;
     /* 3a8 */ Vec3 mUnk_3a8;

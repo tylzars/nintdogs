@@ -235,17 +235,17 @@ static inline s16 func_020d0304_inline(void) {
 void func_020d0304(struct Unk020d62d8 *a0, s32 a1) {
     struct Unk020d049cZ *v1;
     struct Unk020cf098 *v2;
-    struct Unk020d0298 *v3;
+    struct Unk020d0304 *v3;
     u32 v6;
 
     v1 = data_02159e38->mUnk_143c[(s16) a1].mUnk_10[0];
     v2 = &v1->mUnk_04;
     MIi_CpuCopy16(a0, v2, 0x85c);
-    v3 = &v2->mUnk_640;
+    v3 = &v2->mUnk_640B;
     v6 = OS_GetTick();
-    *v3 = *(struct Unk020d0298 *) data_02159e38->mUnk_141c->mUnk_04;
-    ((u16 *) v3)[4] = func_020d0304_inline();
-    ((u16 *) v3)[5] = v6 * 0x10dcd + 1;
+    v3->mUnk_00 = data_02159e38->mUnk_141c->mUnk_04B;
+    v3->mUnk_08 = func_020d0304_inline();
+    v3->mUnk_0a = v6 * 0x10dcd + 1;
     v1->mUnk_8fe = v1->mUnk_8fe | 1;
 }
 

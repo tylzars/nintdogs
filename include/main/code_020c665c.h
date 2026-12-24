@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "code_0200347c.h"
+#include "code_02099940.h"
 #include "model_set_and_texture_getters.h"
 #include "sound_archive_open_and_lookup.h"
 

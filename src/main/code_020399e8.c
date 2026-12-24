@@ -365,7 +365,7 @@ void func_020399e8(struct Unk02028ca0 *a0) {
         if (h < 0) {
             h += 24;
         }
-        if ((s16) (h * 60 + m) < ((s16 *) &t)[a0->mUnk_8e]) {
+        if ((s16) (h * 60 + m) < t.mUnk_00[a0->mUnk_8e]) {
             func_020399e8_inline2(a0, 2, p->mUnk_18[2] + 1000);
         } else {
             func_020399e8_inline2(a0, 2, p->mUnk_18[2] + 100);
