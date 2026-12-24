@@ -23,7 +23,7 @@
 #include "main/code_020ca3a8.h"
 #include "main/code_020ca670.h"
 
-u8 data_ov008_0215a760[32] = "wink_a.nsbtp";
+char data_ov008_0215a760[32] = "wink_a.nsbtp";
 struct Unkov008_0215a780B *data_ov008_0215a780;
 
 void func_ov008_0215a754(void) {}

@@ -105,11 +105,11 @@ void func_0211f270(struct Unk0211fa88 *a0) {
     a0->mUnk_1c98.mUnk_00 = -2;
     func_020ff1b4(0x13);
     func_020c6c18(func_020ff0ac(), a0->mUnk_178, &a0->mUnk_17c);
-    v2 = func_020ff0dc(0x13, (u8 *) "/ownerInfo.bnbl");
-    v3 = func_020ff0dc(0x13, (u8 *) "/ownerInfo.bncl");
-    v4 = func_020ff0dc(0x13, (u8 *) "/fs_ownerInfo_obj.nce.bncd");
-    v5 = func_020ff0dc(0x13, (u8 *) "/ownerInfo.bnll");
-    v6 = func_020ff0dc(0x13, (u8 *) "/fs_ownerInfo_obj.NCLR");
+    v2 = func_020ff0dc(0x13, "/ownerInfo.bnbl");
+    v3 = func_020ff0dc(0x13, "/ownerInfo.bncl");
+    v4 = func_020ff0dc(0x13, "/fs_ownerInfo_obj.nce.bncd");
+    v5 = func_020ff0dc(0x13, "/ownerInfo.bnll");
+    v6 = func_020ff0dc(0x13, "/fs_ownerInfo_obj.NCLR");
     func_0210350c(2, v2);
     func_02103540(2, v3);
     func_0210334c(2, v4);
@@ -214,8 +214,8 @@ void func_0211f270(struct Unk0211fa88 *a0) {
     } while (v68 < 0x43);
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_838 = 4;
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 0;
-    func_020ed458(0x13, (u8 *) "/fs_ownerInfo_bg.NCLR", (u8 *) "/fs_ownerInfo_bg.NCGR", (u8 *) "/fs_ownerInfo_bg.NSCR",
-                  (u8 *) "/fs_option_bg.NSCR");
+    func_020ed458(0x13, "/fs_ownerInfo_bg.NCLR", "/fs_ownerInfo_bg.NCGR", "/fs_ownerInfo_bg.NSCR",
+                  "/fs_option_bg.NSCR");
     if (data_02159eb4->mUnk_bc != 0xf) {
         if (v1->mUnk_04 != 0) {
             v70 = 0;
@@ -258,7 +258,7 @@ void func_0211f270(struct Unk0211fa88 *a0) {
             a0->mUnk_40 = 0x3c000;
             a0->mUnk_44 = v75;
             a0->mUnk_4c = v75;
-            func_020ed2fc(0x13, (u8 *) "fs_ownerEdit_bg.NSCR", 1);
+            func_020ed2fc(0x13, "fs_ownerEdit_bg.NSCR", 1);
             func_02003d80(0x14);
         }
     } else {
@@ -468,7 +468,7 @@ void func_0211e344(struct Unk0211fa88 *a0) {
                     struct Unkov006_02162ef8C *v9;
 
                     a0->mUnk_10 = 0;
-                    if (NNS_G2dGetUnpackedScreenData(func_020ff0dc(0x13, (u8 *) "fs_ownerEdit_bg.NSCR"),
+                    if (NNS_G2dGetUnpackedScreenData(func_020ff0dc(0x13, "fs_ownerEdit_bg.NSCR"),
                                                      (NNSG2dBinaryBlockHeader **) &v9) != 0) {
                         NNS_GfdRegisterNewVramTransferTask(0x19, 0, &v9->mUnk_0c, 0x800);
                     }
@@ -650,7 +650,7 @@ void func_0211e344(struct Unk0211fa88 *a0) {
                     struct Unkov006_02162ef8C *v9;
 
                     a0->mUnk_10 = 0;
-                    if (NNS_G2dGetUnpackedScreenData(func_020ff0dc(0x13, (u8 *) "fs_ownerInfo_bg.NSCR"),
+                    if (NNS_G2dGetUnpackedScreenData(func_020ff0dc(0x13, "fs_ownerInfo_bg.NSCR"),
                                                      (NNSG2dBinaryBlockHeader **) &v9) != 0) {
                         NNS_GfdRegisterNewVramTransferTask(0x19, 0, &v9->mUnk_0c, 0x800);
                     }

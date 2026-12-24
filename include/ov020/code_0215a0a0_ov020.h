@@ -16,7 +16,7 @@ struct Unkov020_0215a170Z {
     /* 10 */ void *mUnk_10;
 };
 
-extern u8 data_ov020_0215a5e0[];
+extern char data_ov020_0215a5e0[];
 extern struct Unkov020_0215a170Z *data_ov020_0215a600;
 
 s32 func_ov020_0215a0a0(void);

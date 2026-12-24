@@ -817,7 +817,7 @@ struct Unk020fc3f4 {
 struct Unk020ff2b4 {
     /* 0 */ s32 mUnk_00;
     /* 4 */ s32 mUnk_04;
-    /* 8 */ u8 *mUnk_08;
+    /* 8 */ char *mUnk_08;
     /* c */ FSArchive *mUnk_0c;
 };
 
@@ -849,7 +849,7 @@ struct Unk02140fe8 {
     /* 0c */ FSArchive *mUnk_0c;
     /* 10 */ FSArchive *mUnk_10;
     /* 14 */ struct Unk02140fe8 *mUnk_14;
-    /* 18 */ u8 *mUnk_18;
+    /* 18 */ char *mUnk_18;
 };
 
 struct Unk02145f98B {

@@ -115,12 +115,12 @@ l40:;
     v6 = 0;
     v7 = v6;
     do {
-        func_02005e68(v7, v6 & 0xff, (u8 *) "R%02d:%08X", v6, a0->mUnk_04[v6]);
+        func_02005e68(v7, v6 & 0xff, "R%02d:%08X", v6, a0->mUnk_04[v6]);
         v6++;
     } while (v6 < 0xd);
-    func_02005e68(0, 0x12, (u8 *) "SP :%08X", a0->mUnk_38);
-    func_02005e68(0, 0x13, (u8 *) "LR :%08X", a0->mUnk_3c);
-    func_02005e68(0, 0x14, (u8 *) "PC :%08X", a0->mUnk_40);
+    func_02005e68(0, 0x12, "SP :%08X", a0->mUnk_38);
+    func_02005e68(0, 0x13, "LR :%08X", a0->mUnk_3c);
+    func_02005e68(0, 0x14, "PC :%08X", a0->mUnk_40);
     DC_StoreAll();
     while (TRUE) {
         func_02005fd4();

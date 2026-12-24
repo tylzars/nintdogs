@@ -87,7 +87,7 @@ void func_020c85d0(struct Unk02159e0c *a0) {
     u32 v13;
     u32 v14;
     u8 *v15;
-    u8 b0[64];
+    char b0[64];
 
     v1 = 1;
     switch (a0->mUnk_00) {
@@ -99,7 +99,7 @@ void func_020c85d0(struct Unk02159e0c *a0) {
                 if (func_020c85d0_inline(&v4->mUnk_00) && !func_020c85d0_inline2(&v4->mUnk_00)) {
                     v15 = (u8 *) v4->mUnk_48 + 0x60;
                     FS_CloseFile(&v4->mUnk_00);
-                    func_0207e154(v4->mUnk_48, (u8 *) data_02141080[v3], (NNSiFndArchiveHeader *) v15);
+                    func_0207e154(v4->mUnk_48, data_02141080[v3], (NNSiFndArchiveHeader *) v15);
                 } else {
                     v1 = 0;
                 }
@@ -206,7 +206,7 @@ void func_020c85b4(struct Unk02159e0c *a0) {
     a0->mUnk_02 = a0->mUnk_02 | 2;
 }
 
-static inline void func_020c83b8_inline(u8 *a0, u8 *a1, s32 a2, const char *a3) {
+static inline void func_020c83b8_inline(char *a0, u8 *a1, s32 a2, const char *a3) {
     if (a1 != 0 && a2 != 0) {
         func_0205ece8(a0, 0x40, "/Item/%s_%s.narc", a1, a3);
     } else {
@@ -228,7 +228,7 @@ s32 func_020c83b8(struct Unk02159e0c *a0, u16 a1, s32 a2, s32 a3) {
     struct Unk020c8b58B *v17;
     s16 v18;
     struct Unk020c8b58C *v19;
-    u8 b16[68];
+    char b16[68];
     enum func_020c83b8_enum { func_020c83b8_enum_0 } v13;
 
     v1 = a1;

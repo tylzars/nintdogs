@@ -1,23 +1,23 @@
 #include "rom_archive_init_and_callbacks.h"
 #include "code_02087354.h"
+#include "code_02087708.h"
 
 FSResult FSi_RomArchiveProc(FSFile *file, FSCommandType command);
 FSArchive fsi_arc_rom;
 void SetArchiveProc(FSArchive *arc, FS_ARCHIVE_PROC_FUNC proc, u32 flags);
 void InitArchive(FSArchive *arc);
 s32 OS_GetLockID(void);
-u8 gRomArchiveLabel[4] = "rom";
+char gRomArchiveLabel[4] = "rom";
 
 u32 LoadArchive(FSArchive *arc, u8 *base, u32 fat, u32 fatSize, u32 fnt, u32 fntSize, FS_ARCHIVE_READ_FUNC read,
                 FS_ARCHIVE_WRITE_FUNC write);
 u32 fsi_default_dma_no;
 s32 func_02088610(FSArchive *a0, void *a1, u32 a2, u32 a3);
-u32 RegisterArchiveName(FSArchive *arc, const u8 *name, s32 nameLen);
 void func_02065cc0(void);
 s32 func_020886a8(FSArchive *a0, const void *a1, u32 a2, u32 a3);
 u32 fsi_card_lock_id;
 FSResult FSi_ReadRomCallback(FSArchive *archive, void *dst, u32 src, u32 len);
-extern u8 gRomArchiveLabel[4];
+extern char gRomArchiveLabel[4];
 OverlayTableImage fsi_ovt7;
 OverlayTableImage fsi_ovt9;
 u32 OS_DisableInterrupts(void);

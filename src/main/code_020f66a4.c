@@ -59,10 +59,10 @@ void func_020f6bec(struct Unk020f6becZ *a0) {
     NNSG2dBinaryFileHeader *v4;
 
     data_02159eb4->mUnk_483c = 0;
-    v1 = func_020ff0dc(0, (u8 *) "/opening_d.bnbl");
-    v2 = func_020ff0dc(0, (u8 *) "/opening_d.bncl");
-    v3 = func_020ff0dc(0, (u8 *) "/opening_d.nce.bncd");
-    v4 = func_020ff0dc(0, (u8 *) "/opening_d.NCLR");
+    v1 = func_020ff0dc(0, "/opening_d.bnbl");
+    v2 = func_020ff0dc(0, "/opening_d.bncl");
+    v3 = func_020ff0dc(0, "/opening_d.nce.bncd");
+    v4 = func_020ff0dc(0, "/opening_d.NCLR");
     func_0210350c(0, v1);
     func_02103540(0, v2);
     func_0210334c(0, v3);
@@ -72,7 +72,7 @@ void func_020f6bec(struct Unk020f6becZ *a0) {
     a0->mUnk_08 = 0;
     a0->mUnk_0c = 0;
     a0->mUnk_10 = 0;
-    func_020ed458(0, (u8 *) "/opening_u.NCLR", (u8 *) "/opening_u.NCGR", (u8 *) "", (u8 *) "/opening_u.NSCR");
+    func_020ed458(0, "/opening_u.NCLR", "/opening_u.NCGR", "", "/opening_u.NSCR");
 }
 
 void func_020f6acc(struct Unk020f6acc *a0) {

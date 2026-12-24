@@ -26,7 +26,7 @@ struct Unk021304b0 {
     /* 8 */ s32 mUnk_08;
 };
 
-extern u8 *data_0214101c;
+extern char *data_0214101c;
 extern char *data_02141080[];
 extern struct Unk02158accB *data_02158acc;
 extern s32 data_02158ad0;

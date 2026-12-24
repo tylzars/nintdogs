@@ -97,11 +97,11 @@ void func_0211bed4(struct Unk0211bed4V *a0) {
     a0->mUnk_2a = -1;
     a0->mUnk_1c94 = -2;
     func_020ff1b4(0x12);
-    v1 = func_020ff0dc(0x12, (u8 *) "/optionSystem.bnbl");
-    v2 = func_020ff0dc(0x12, (u8 *) "/optionSystem.bncl");
-    v3 = func_020ff0dc(0x12, (u8 *) "/optionSystem_obj.nce.bncd");
-    v4 = func_020ff0dc(0x12, (u8 *) "/optionSystem.bnll");
-    v5 = func_020ff0dc(0x12, (u8 *) "/fs_optionSystem_obj.NCLR");
+    v1 = func_020ff0dc(0x12, "/optionSystem.bnbl");
+    v2 = func_020ff0dc(0x12, "/optionSystem.bncl");
+    v3 = func_020ff0dc(0x12, "/optionSystem_obj.nce.bncd");
+    v4 = func_020ff0dc(0x12, "/optionSystem.bnll");
+    v5 = func_020ff0dc(0x12, "/fs_optionSystem_obj.NCLR");
     func_0210350c(2, v1);
     func_02103540(2, v2);
     func_0210334c(2, v3);
@@ -115,8 +115,8 @@ void func_0211bed4(struct Unk0211bed4V *a0) {
     }
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_838 = 4;
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 0;
-    func_020ed458(0x12, (u8 *) "/fs_optionSystem_bg.NCLR", (u8 *) "/fs_optionSystem_bg.NCGR",
-                  (u8 *) "/fs_optionSystem_bg.NSCR", (u8 *) "/fs_option_bg.NSCR");
+    func_020ed458(0x12, "/fs_optionSystem_bg.NCLR", "/fs_optionSystem_bg.NCGR", "/fs_optionSystem_bg.NSCR",
+                  "/fs_option_bg.NSCR");
     for (v7 = 0; v7 < 0x12; v7++) {
         func_02102ecc(2, data_02131868[v7], a0->mUnk_14 << 4 >> 0x10, a0->mUnk_18 << 4 >> 0x10);
     }

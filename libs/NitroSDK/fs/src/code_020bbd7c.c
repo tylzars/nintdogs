@@ -33,10 +33,10 @@
 
 s32 data_0213ef14 = -2;
 s32 data_0213ef18[2] = {-2, 0};
-u8 data_0213ef38[] = "/AgilityOpening1.dgc";
-u8 data_0213ef20[] = "/FrisbeeOpening1.dgc";
-u8 data_0213ef50[] = "/DogShowOpening1.dgc";
-u8 data_0213ef68[] = "/DogShowOpening2.dgc";
+char data_0213ef38[] = "/AgilityOpening1.dgc";
+char data_0213ef20[] = "/FrisbeeOpening1.dgc";
+char data_0213ef50[] = "/DogShowOpening1.dgc";
+char data_0213ef68[] = "/DogShowOpening2.dgc";
 
 static inline struct Unk021249c8 *func_020bc45c_inline(s32 a0) {
     if (a0 < 0 || data_021555f8->mUnk_20 <= a0) {

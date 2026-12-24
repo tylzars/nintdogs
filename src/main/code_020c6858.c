@@ -107,10 +107,10 @@ void func_020c77e0(void *a0, s32 a1) {
     s32 v1;
     enum { K0 } v2;
     s32 v5;
-    u8 *v3;
+    char *v3;
     s32 v4;
     s32 v6;
-    u8 b4[64];
+    char b4[64];
     FSFile b68;
 
     data_02158ac8.mUnk_00->mUnk_08 = a1;
@@ -121,7 +121,7 @@ void func_020c77e0(void *a0, s32 a1) {
     } else {
         func_0205ece8(b4, 0x40, "/Scene/%s", v1);
     }
-    v3 = (u8 *) data_02140d40[a1];
+    v3 = data_02140d40[a1];
     v4 = 0;
     InitFile(&b68);
     if (FS_OpenFile(&b68, b4) != 0) {
@@ -138,8 +138,8 @@ void func_020c77e0(void *a0, s32 a1) {
     data_02158ac8.mUnk_00->mUnk_0c = (FSArchive *) v4;
 }
 
-void *func_020c7790(u8 *a0) {
-    u8 b4[64];
+void *func_020c7790(char *a0) {
+    char b4[64];
 
     func_0205ece8(b4, 0x40, "%s:%s", data_02140d40[data_02158ac8.mUnk_00->mUnk_08], a0);
     return func_0207e0d0(b4);
@@ -189,26 +189,26 @@ struct Unk02140fe8 *func_020c75d0(s32 *a0) {
     FS_TryLoadTable((u32) v1->mUnk_04, (u32) v1->mUnk_00);
     v9 = (s32) "/System/system.ini";
     InitFile(&b0);
-    FS_OpenFile(&b0, (u8 *) v9);
+    FS_OpenFile(&b0, (char *) v9);
     v4 = (b0.mProp.w.mUnk_08 - b0.mProp.w.mUnk_04);
     v5 = func_020038a8(a0, v4);
     func_02087e70(&b0, v5, v4);
     v1->mUnk_14 = v5;
     FS_CloseFile(&b0);
     InitFile(&b68);
-    if (FS_OpenFile(&b68, (u8 *) "/System/buildtime.txt") != 0) {
+    if (FS_OpenFile(&b68, "/System/buildtime.txt") != 0) {
         v6 = (b68.mProp.w.mUnk_08 - b68.mProp.w.mUnk_04);
         v7 = func_020038a8(a0, v6);
         func_02087e70(&b68, v7, v6);
         FS_CloseFile(&b68);
-        v1->mUnk_18 = (u8 *) v7;
+        v1->mUnk_18 = (char *) v7;
         v10 = (u8 *) v7;
         while (*v10 != 0xd && *v10 != 0) {
             v10++;
         }
         *v10 = 0;
     } else {
-        v1->mUnk_18 = (u8 *) "nazo version";
+        v1->mUnk_18 = "nazo version";
     }
     data_02158ac8.mUnk_00 = v1;
     return (struct Unk02140fe8 *) &data_02158ac8;
@@ -223,7 +223,7 @@ void *func_020c74f0(struct Unk0207d42cB **a0, s32 a1) {
     char *v2;
     enum { K0 } v3;
     u32 v4;
-    u8 b4[64];
+    char b4[64];
     FSFile b68;
     const struct Unk02130fb0 *v5;
 
@@ -250,7 +250,7 @@ void *func_020c74f0(struct Unk0207d42cB **a0, s32 a1) {
 
 NNSG3dResFileHeader *func_020c744c(struct Unk0207d42cB **a0, s32 a1) {
     const struct Unk02130fb0 *v3;
-    u8 b0[64];
+    char b0[64];
     u32 v2;
     struct Unk020c7020Z b64;
     void *v1;
@@ -306,7 +306,7 @@ void *func_020c72e8(struct Unk0207d42cB **a0, s32 a1) {
     void *v2;
     u32 v3;
     NNSG3dResFileHeader *v4;
-    u8 b0[64];
+    char b0[64];
     FSFile b64;
 
     v1 = &data_02130fb0[a1];
@@ -330,7 +330,7 @@ void func_020c729c(u8 *a0, s32 a1, s32 a2, s32 a3) {
     a0[4] = a0[4] + a3;
 }
 
-void func_020c722c(u8 *a0, s32 a1, s32 a2, s32 a3) {
+void func_020c722c(char *a0, s32 a1, s32 a2, s32 a3) {
     u8 b0[16];
 
     func_0205ece8(b0, 0x10, "%s", data_02130384[a2].mUnk_00);
@@ -342,7 +342,7 @@ void *func_020c7184(struct Unk0207d42cB **a0, s32 a1) {
     void *v1;
     u32 v2;
     NNSG3dResFileHeader *v3;
-    u8 b0[128];
+    char b0[128];
     FSFile b128;
 
     func_0205ece8(b0, 0x80, "/Dog/Anm/Load/%s.nsbca", data_0212c9dc[a1].mUnk_00);
@@ -367,7 +367,7 @@ NNSG3dResFileHeader *func_020c710c(struct Unk0207d42cB **a0) {
     v3 = (s32) "/Shadow/Dg_shadow.nsbmd";
     v1 = 0;
     InitFile(&b0.mUnk_00);
-    if (FS_OpenFile(&b0.mUnk_00, (u8 *) v3) != 0) {
+    if (FS_OpenFile(&b0.mUnk_00, (char *) v3) != 0) {
         v2 = (b0.mUnk_00.mProp.w.mUnk_08 - b0.mUnk_00.mProp.w.mUnk_04);
         v1 = func_020038a8((s32 *) a0, v2);
         func_02087e70(&b0.mUnk_00, v1, v2);
@@ -385,7 +385,7 @@ void *func_020c7094(struct Unk0207d42cB **a0) {
     v3 = (s32) "/Dog/Model/Tan_model.nsbmd";
     v1 = 0;
     InitFile(&b0.mUnk_00);
-    if (FS_OpenFile(&b0.mUnk_00, (u8 *) v3) != 0) {
+    if (FS_OpenFile(&b0.mUnk_00, (char *) v3) != 0) {
         v2 = (b0.mUnk_00.mProp.w.mUnk_08 - b0.mUnk_00.mProp.w.mUnk_04);
         v1 = func_020038a8((s32 *) a0, v2);
         func_02087e70(&b0.mUnk_00, v1, v2);
@@ -394,7 +394,7 @@ void *func_020c7094(struct Unk0207d42cB **a0) {
     return v1;
 }
 
-NNSG3dResFileHeader *func_020c7020(struct Unk0207d42cB **a0, u8 *a1) {
+NNSG3dResFileHeader *func_020c7020(struct Unk0207d42cB **a0, char *a1) {
     void *v1;
     u32 v2;
     struct Unk020c7020Z b0;
@@ -410,7 +410,7 @@ NNSG3dResFileHeader *func_020c7020(struct Unk0207d42cB **a0, u8 *a1) {
     return v1;
 }
 
-void *func_020c6f9c(struct Unk0207d42cB **a0, u8 *a1) {
+void *func_020c6f9c(struct Unk0207d42cB **a0, char *a1) {
     void *v1;
     u32 v2;
     NNSG3dResFileHeader *v3;
@@ -441,12 +441,12 @@ void func_020c6edc(s32 *a0) {
     v6 = (s32) "DKP";
     v1 = 0;
     InitFile(&b0);
-    if (FS_OpenFile(&b0, (u8 *) v5) != 0) {
+    if (FS_OpenFile(&b0, (char *) v5) != 0) {
         v2 = b0.mProp.w.mUnk_08 - b0.mProp.w.mUnk_04;
         v3 = (s32) func_02003850(a0, ((v2 + 0xf) & ~0xf) + 0x60, 0x10);
         if (v3 != 0) {
             v4 = (NNSiFndArchiveHeader *) (v3 + 0x60);
-            if (v2 == func_02087e70(&b0, v4, v2) && func_0207e154((void *) v3, (u8 *) v6, v4) != 0) {
+            if (v2 == func_02087e70(&b0, v4, v2) && func_0207e154((void *) v3, (char *) v6, v4) != 0) {
                 v1 = v3;
             }
         }
@@ -455,8 +455,8 @@ void func_020c6edc(s32 *a0) {
     data_02158ac8.mUnk_00->mUnk_10 = (FSArchive *) v1;
 }
 
-void *func_020c6ea0(u8 *a0) {
-    u8 b0[68];
+void *func_020c6ea0(char *a0) {
+    char b0[68];
 
     func_0205ece8(b0, 0x40, "DKP:%s", a0);
     return GetFileEntryByIndex(func_0207e0d0(b0), 0);
@@ -480,7 +480,7 @@ NNSG3dResFileHeader *func_020c6df0(struct Unk0207d42cB **a0) {
     v3 = (s32) "/Debug/col_a.nsbmd";
     v1 = 0;
     InitFile(&b0.mUnk_00);
-    if (FS_OpenFile(&b0.mUnk_00, (u8 *) v3) != 0) {
+    if (FS_OpenFile(&b0.mUnk_00, (char *) v3) != 0) {
         v2 = (b0.mUnk_00.mProp.w.mUnk_08 - b0.mUnk_00.mProp.w.mUnk_04);
         v1 = func_020038a8((s32 *) a0, v2);
         func_02087e70(&b0.mUnk_00, v1, v2);
@@ -498,7 +498,7 @@ NNSG3dResFileHeader *func_020c6d78(struct Unk0207d42cB **a0) {
     v3 = (s32) "/Debug/col_b.nsbmd";
     v1 = 0;
     InitFile(&b0.mUnk_00);
-    if (FS_OpenFile(&b0.mUnk_00, (u8 *) v3) != 0) {
+    if (FS_OpenFile(&b0.mUnk_00, (char *) v3) != 0) {
         v2 = (b0.mUnk_00.mProp.w.mUnk_08 - b0.mUnk_00.mProp.w.mUnk_04);
         v1 = func_020038a8((s32 *) a0, v2);
         func_02087e70(&b0.mUnk_00, v1, v2);
@@ -514,7 +514,7 @@ s32 func_020c6c18(NNSFndHeapHandle a0, s32 a1, struct Unk02123cfc_108 *a2) {
     u8 *v5;
     FSArchive *v3;
     s32 v4;
-    u8 b4[64];
+    char b4[64];
     FSFile b68;
 
     v1 = data_02140d88[a1];
@@ -552,7 +552,7 @@ void func_020c6a7c(NNSFndHeapHandle a0, s32 a1, s32 a2, struct Unk02123cfc_108 *
     FSArchive *v2;
     u8 *v4;
     u8 b4[6];
-    u8 b10[64];
+    char b10[64];
     struct Unk020c7020Z b76;
 
     v1 = "NDI";
@@ -588,7 +588,7 @@ struct Unk020cf098 *func_020c69a0(s32 *a0, s32 a1) {
     const struct Unk020c69a0Z *v2;
     struct Unk020cf098 *v3;
     u32 v4;
-    u8 b4[64];
+    char b4[64];
     FSFile b68;
 
     v2 = &data_02131354[(s16) a1];
@@ -609,7 +609,7 @@ struct Unk020cf098 *func_020c69a0(s32 *a0, s32 a1) {
 
 void func_020c6858(struct Unk020cf098 **a0, u8 (**a1)[0x13c], s32 *a2, s32 a3) {
     struct Unk020cf098 *v2;
-    u8 b0[64];
+    char b0[64];
     FSFile b64;
     u8(*v4)[0x13c];
     u32 v5;

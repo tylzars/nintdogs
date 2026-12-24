@@ -41,7 +41,7 @@ s16 data_0213cebc = 0x42;
 
 s32 func_02091694(s32 a0) {
     FSFile b0;
-    u8 b68[0x80];
+    char b68[0x80];
 
     InitFile(&b0);
     func_0205ece8(b68, 0x80, "/Audio/%s.mbox", data_0213cf14[a0]);

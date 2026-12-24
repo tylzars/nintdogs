@@ -204,19 +204,19 @@ struct Unk020dc008 *func_020e328c(struct Unk0207d42cB **a0, s32 a1, struct Unk02
 
 enum func_020e3078_enum { func_020e3078_enum_0 };
 
-static inline u8 *func_020e3078_inline(s32 a0) {
-    u8 *v1;
+static inline char *func_020e3078_inline(s32 a0) {
+    char *v1;
 
     v1 = 0;
     switch (a0) {
         case 0:
-            v1 = (u8 *) "ht_discDogLogo_obj_";
+            v1 = "ht_discDogLogo_obj_";
             break;
         case 1:
-            v1 = (u8 *) "ht_agilityLogo_obj_";
+            v1 = "ht_agilityLogo_obj_";
             break;
         case 2:
-            v1 = (u8 *) "ht_contestLogo_obj_";
+            v1 = "ht_contestLogo_obj_";
             break;
     }
     return v1;
@@ -228,7 +228,7 @@ struct Unk02159e9cB *func_020e3078(void *a0, s32 a1, s32 a2) {
     enum func_020e3078_enum v7;
     enum func_020e3078_enum v8;
     enum func_020e3078_enum v9;
-    u8 b8[64];
+    char b8[64];
 
     v1 = func_020038a8(a0, 0x3c);
     v1->mUnk_00 = 0;

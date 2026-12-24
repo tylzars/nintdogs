@@ -2,7 +2,7 @@
 #include "code_02087f84.h"
 #include "sound_archive_open_and_lookup.h"
 
-void *func_0207e0d0(u8 *a0) {
+void *func_0207e0d0(char *a0) {
     void *v1;
     FSFile b0;
 

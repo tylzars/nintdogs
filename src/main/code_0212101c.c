@@ -180,11 +180,11 @@ void func_0212101c(struct Unk02120a10 *a0) {
     func_020cf170(v1->mUnk_b8);
     *v4 = -2;
     func_020ff1b4(0x15);
-    v9 = func_020ff0dc(0x15, (u8 *) "/birth.bnbl");
-    v10 = func_020ff0dc(0x15, (u8 *) "/birth.bncl");
-    v11 = func_020ff0dc(0x15, (u8 *) "/fs_optionBirth.nce.bncd");
-    v12 = func_020ff0dc(0x15, (u8 *) "/birth.bnll");
-    v13 = func_020ff0dc(0x15, (u8 *) "/fs_optionBirth_obj.NCLR");
+    v9 = func_020ff0dc(0x15, "/birth.bnbl");
+    v10 = func_020ff0dc(0x15, "/birth.bncl");
+    v11 = func_020ff0dc(0x15, "/fs_optionBirth.nce.bncd");
+    v12 = func_020ff0dc(0x15, "/birth.bnll");
+    v13 = func_020ff0dc(0x15, "/fs_optionBirth_obj.NCLR");
     func_0210350c(2, v9);
     func_02103540(2, v10);
     func_0210334c(2, v11);
@@ -212,8 +212,8 @@ void func_0212101c(struct Unk02120a10 *a0) {
     func_020f1ba4(0, v12, 0x1f, 3, func_020cbbe8(data_02159e30->mUnk_30, 0x2f77, 0));
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_838 = 4;
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 0;
-    func_020ed458(0x15, (u8 *) "/fs_optionBirth_bg.NCLR", (u8 *) "/fs_optionBirth_bg.NCGR",
-                  (u8 *) "/fs_optionBirth_bg.NSCR", (u8 *) "/fs_option_bg.NSCR");
+    func_020ed458(0x15, "/fs_optionBirth_bg.NCLR", "/fs_optionBirth_bg.NCGR", "/fs_optionBirth_bg.NSCR",
+                  "/fs_option_bg.NSCR");
     v20 = 0;
     v21 = 0;
     do {

@@ -72,7 +72,7 @@ struct Unk0214cf5cB *data_0214cf58;
 u8 data_0214cf60[128];
 u16 data_0214cfe0[768];
 
-void func_02006074(s32 *a0, u8 *a1, u8 *a2) {
+void func_02006074(s32 *a0, char *a1, char *a2) {
     u32 v1;
     NNSG2dBinaryFileHeader *v2;
     u32 v3;
@@ -151,14 +151,14 @@ static inline void func_02005e68_inline2(u8 a0, u8 a1, const u8 *a2) {
     }
 }
 
-void func_02005e68(u8 a0, u8 a1, const u8 *a2, ...) {
+void func_02005e68(u8 a0, u8 a1, const char *a2, ...) {
     u8 *v1;
 
     if (data_0214cf54 == 0) {
         return;
     }
     v1 = (u8 *) (((int) &a2 & ~3) + 4);
-    func_0205ed18((char *) data_0214cf60, 0x80, (const char *) a2, v1);
+    func_0205ed18((char *) data_0214cf60, 0x80, a2, v1);
     func_02005e68_inline2(a0, a1, data_0214cf60);
 }
 

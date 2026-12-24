@@ -152,7 +152,7 @@ s32 func_020c7b00(struct Unk020c7c48W *a0, s32 a1, s32 a2) {
     s32 v1;
     s32 v2;
     u8 *v3;
-    u8 b0[64];
+    char b0[64];
 
     v1 = 0;
     func_020c722c(b0, 0x40, a1, a2);
@@ -214,7 +214,7 @@ u32 func_020c7a14(FSFile *a0, FSFileID a1) {
     return OpenFileFast(a0, a1);
 }
 
-void *func_020c79a0(struct Unk0207d42cB **a0, u8 *a1) {
+void *func_020c79a0(struct Unk0207d42cB **a0, char *a1) {
     void *v1;
     u32 v2;
     struct Unk020c7020Z b0;
@@ -230,7 +230,7 @@ void *func_020c79a0(struct Unk0207d42cB **a0, u8 *a1) {
     return v1;
 }
 
-FSArchive *func_020c78f4(void *a0, void *a1, u8 *a2) {
+FSArchive *func_020c78f4(void *a0, void *a1, char *a2) {
     NNSiFndArchiveHeader *v4;
     FSArchive *v1;
     u8 *v3;

@@ -117,11 +117,11 @@ void func_0212172c(struct Unk02120a10 *a0) {
     a0->mUnk_04 = a0->mUnk_00;
     a0->mUnk_1d08 = -2;
     func_020ff1b4(0x41);
-    v2 = func_020ff0dc(0x41, (u8 *) "/dogReport.bnbl");
-    v3 = func_020ff0dc(0x41, (u8 *) "/dogReport.bncl");
-    v4 = func_020ff0dc(0x41, (u8 *) "/fs_dogReport_obj.nce.bncd");
-    v5 = func_020ff0dc(0x41, (u8 *) "/dogReport.bnll");
-    v6 = func_020ff0dc(0x41, (u8 *) "/fs_dogReport_obj.NCLR");
+    v2 = func_020ff0dc(0x41, "/dogReport.bnbl");
+    v3 = func_020ff0dc(0x41, "/dogReport.bncl");
+    v4 = func_020ff0dc(0x41, "/fs_dogReport_obj.nce.bncd");
+    v5 = func_020ff0dc(0x41, "/dogReport.bnll");
+    v6 = func_020ff0dc(0x41, "/fs_dogReport_obj.NCLR");
     func_0210350c(2, v2);
     func_02103540(2, v3);
     func_0210334c(2, v4);
@@ -208,8 +208,7 @@ void func_0212172c(struct Unk02120a10 *a0) {
     } while (v34 < 3);
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_838 = 3;
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 0;
-    func_020ed458(0x41, (u8 *) "/fs_dogReport_bg.NCLR", (u8 *) "/fs_dogReport_bg.NCGR", (u8 *) "",
-                  (u8 *) "/fs_dogReport_bg.NSCR");
+    func_020ed458(0x41, "/fs_dogReport_bg.NCLR", "/fs_dogReport_bg.NCGR", "", "/fs_dogReport_bg.NSCR");
 }
 
 void func_02121728(void) {}

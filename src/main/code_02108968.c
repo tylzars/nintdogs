@@ -63,10 +63,10 @@ void func_02108a98(struct Unk02108a98 *a0) {
     a0->mUnk_04 = 0;
     a0->mUnk_00 = 0;
     v1 = &a0->mUnk_174;
-    v2 = func_020ff0dc(0, (u8 *) "/ds_judge.bnbl");
-    v3 = func_020ff0dc(0, (u8 *) "/ds_judge.bncl");
-    v4 = func_020ff0dc(0, (u8 *) "/ds_judge_obj.nce.bncd");
-    v5 = func_020ff0dc(0, (u8 *) "/ds_judge_obj.NCLR");
+    v2 = func_020ff0dc(0, "/ds_judge.bnbl");
+    v3 = func_020ff0dc(0, "/ds_judge.bncl");
+    v4 = func_020ff0dc(0, "/ds_judge_obj.nce.bncd");
+    v5 = func_020ff0dc(0, "/ds_judge_obj.NCLR");
     func_0210350c(0, v2);
     func_02103540(0, v3);
     func_0210334c(0, v4);

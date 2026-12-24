@@ -24,20 +24,20 @@ struct Unk0209be34 {
 };
 
 struct Unk0212bdd0 {
-    /* 0 */ u8 *mUnk_00;
-    /* 4 */ u8 *mUnk_04;
-    /* 8 */ u8 *mUnk_08;
+    /* 0 */ char *mUnk_00;
+    /* 4 */ char *mUnk_04;
+    /* 8 */ char *mUnk_08;
 };
 
 struct Unk0212be60 {
-    /* 00 */ u8 *mUnk_00;
-    /* 04 */ u8 *mUnk_04;
-    /* 08 */ u8 *mUnk_08;
-    /* 0c */ u8 *mUnk_0c;
-    /* 10 */ u8 *mUnk_10;
-    /* 14 */ u8 *mUnk_14;
-    /* 18 */ u8 *mUnk_18;
-    /* 1c */ u8 *mUnk_1c;
+    /* 00 */ char *mUnk_00;
+    /* 04 */ char *mUnk_04;
+    /* 08 */ char *mUnk_08;
+    /* 0c */ char *mUnk_0c;
+    /* 10 */ char *mUnk_10;
+    /* 14 */ char *mUnk_14;
+    /* 18 */ char *mUnk_18;
+    /* 1c */ char *mUnk_1c;
 };
 
 struct Unk0213d2e0 {

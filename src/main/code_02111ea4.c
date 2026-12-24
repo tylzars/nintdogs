@@ -42,7 +42,7 @@ const struct Unk027c0bbc data_021316fc[2][4][3] = {
      {{31, 27, 17}, {0, 0, 0}, {31, 18, 6}},
      {{31, 31, 23}, {9, 9, 7}, {12, 14, 18}}},
 };
-u8 *data_0214a084[1] = {(u8 *) "Effect/all.spa"};
+char *data_0214a084[1] = {"Effect/all.spa"};
 
 struct Unk02111fc4 *data_0215a070;
 

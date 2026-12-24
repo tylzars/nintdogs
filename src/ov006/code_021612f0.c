@@ -59,7 +59,7 @@ void func_ov006_02161858(struct Unkov006_02160774_109 *a0, s32 *a1, struct Unkov
     s32 v18;
     s32 v24;
     s32 v25;
-    u8 b0[64];
+    char b0[64];
     Vec3 b64;
     Vec3 b76;
     Vec3 b88;

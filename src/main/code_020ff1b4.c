@@ -120,9 +120,9 @@ struct Unk02102d24W *func_020ff788(s32 a0, s32 a1, s32 a2, char *a3, s32 a4, s32
     NNSG2dBinaryFileHeader *v2;
     void *v3;
     NNSG2dBinaryFileHeader *v4;
-    u8 b16[64];
-    u8 b80[64];
-    u8 b144[68];
+    char b16[64];
+    char b80[64];
+    char b144[68];
 
     v1 = 0;
     func_0205ece8(b16, 0x40, "/%s.bncl");
@@ -337,7 +337,7 @@ void func_020ff2b4(void) {
     data_0215a028->mUnk_00 = 0;
 }
 
-void func_020ff29c(u8 *a0, s32 a1, u8 *a2) {
+void func_020ff29c(char *a0, s32 a1, char *a2) {
     func_0205ece8(a0, a1, "/2D/%s.narc", a2);
 }
 
@@ -347,9 +347,9 @@ void *func_020ff1b4(s32 a0) {
     s32 v3;
     struct Unk020ff2b4 *v4;
     s32 v5;
-    u8 *v6;
+    char *v6;
     FSArchive *v7;
-    u8 b0[68];
+    char b0[68];
 
     v1 = data_02146044;
     for (v2 = 0; v2 < 0x49; v2++, v1++) {

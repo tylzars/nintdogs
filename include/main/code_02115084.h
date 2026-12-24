@@ -44,7 +44,7 @@ struct Unk02115084W {
     /* 04 */ struct Unk02115084X mUnk_04[23];
     /* 8e */ u8 pad_8e[0x2];
     /* 90 */ char *mUnk_90[3];
-    /* 9c */ u8 *mUnk_9c[3];
+    /* 9c */ char *mUnk_9c[3];
 };
 
 struct Unk02115084_108 {

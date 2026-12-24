@@ -56,10 +56,10 @@ void func_021098ac(struct Unk021098acZ *a0) {
     a0->mUnk_00 = 0;
     a0->mUnk_44 = 0;
     a0->mUnk_48 = 0;
-    v1 = func_020ff0dc(9, (u8 *) "/script_next.bnbl");
-    v2 = func_020ff0dc(9, (u8 *) "/script_next.bncl");
-    v3 = func_020ff0dc(9, (u8 *) "/script.nce.bncd");
-    v4 = func_020ff0dc(9, (u8 *) "/script.NCLR");
+    v1 = func_020ff0dc(9, "/script_next.bnbl");
+    v2 = func_020ff0dc(9, "/script_next.bncl");
+    v3 = func_020ff0dc(9, "/script.nce.bncd");
+    v4 = func_020ff0dc(9, "/script.NCLR");
     func_0210350c(0, v1);
     func_02103540(0, v2);
     func_0210334c(0, v3);

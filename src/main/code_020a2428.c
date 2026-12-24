@@ -103,18 +103,18 @@ void func_020a322c(struct Unk020a322cW *a0) {
     func_020ff1b4(0x2e);
     func_020ff1b4(0x36);
     func_020ff1b4(0x37);
-    v2 = func_020ff0dc(0x2e, (u8 *) "/ht_dogHotelSelect_00.bnbl");
-    v3 = func_020ff0dc(0x2e, (u8 *) "/ht_dogHotelSelect_00.bncl");
-    v4 = func_020ff0dc(0x2e, (u8 *) "/ht_dogHotelSelect_00.bnll");
-    v5 = func_020ff0dc(0x2e, (u8 *) "/ht_dogHotelSelect_obj_00.nce.bncd");
-    v6 = func_020ff0dc(0x2e, (u8 *) "/ht_dogHotelSelect_obj_00.NCLR");
+    v2 = func_020ff0dc(0x2e, "/ht_dogHotelSelect_00.bnbl");
+    v3 = func_020ff0dc(0x2e, "/ht_dogHotelSelect_00.bncl");
+    v4 = func_020ff0dc(0x2e, "/ht_dogHotelSelect_00.bnll");
+    v5 = func_020ff0dc(0x2e, "/ht_dogHotelSelect_obj_00.nce.bncd");
+    v6 = func_020ff0dc(0x2e, "/ht_dogHotelSelect_obj_00.NCLR");
     func_0210350c(2, v2);
     func_02103540(2, v3);
     func_021034d8(2, v4);
     func_0210334c(2, v5);
     func_021032f0(2, v6);
-    func_020ed458(0x2e, (u8 *) "/ht_dogHotelSelect_bg_00.NCLR", (u8 *) "/ht_dogHotelSelect_bg_00.NCGR", (u8 *) "",
-                  (u8 *) "/ht_dogHotelSelect_bg_00.NSCR");
+    func_020ed458(0x2e, "/ht_dogHotelSelect_bg_00.NCLR", "/ht_dogHotelSelect_bg_00.NCGR", "",
+                  "/ht_dogHotelSelect_bg_00.NSCR");
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_838 = 5;
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 1;
     a0->mUnk_00[0].mUnk_04 = func_020d04f8();
@@ -194,7 +194,7 @@ void func_020a322c(struct Unk020a322cW *a0) {
             func_02102d24(2, 5, 2);
             func_02102d24(2, 6, 2);
             func_02102d24(2, 7, 2);
-            func_020ed2fc(0x2e, (u8 *) "/ht_dogHotelSelect_bg_01.NSCR", 2);
+            func_020ed2fc(0x2e, "/ht_dogHotelSelect_bg_01.NSCR", 2);
             break;
         case 2:
             a0->mUnk_1c = 1;
@@ -206,7 +206,7 @@ void func_020a322c(struct Unk020a322cW *a0) {
             func_02102d24(2, 5, 0);
             func_02102d24(2, 6, 0);
             func_02102d24(2, 7, 0);
-            func_020ed2fc(0x2e, (u8 *) "/ht_dogHotelSelect_bg_02.NSCR", 2);
+            func_020ed2fc(0x2e, "/ht_dogHotelSelect_bg_02.NSCR", 2);
             break;
         case 3:
             a0->mUnk_1c = 2;
@@ -569,7 +569,7 @@ void func_020a2428(struct Unk020a2428 *a0, s32 a1) {
             func_02102d24(2, 5, 0);
             func_02102d24(2, 6, 0);
             func_02102d24(2, 7, 0);
-            func_020ed2fc(0x2e, (u8 *) "/ht_dogHotelSelect_bg_02.NSCR", 2);
+            func_020ed2fc(0x2e, "/ht_dogHotelSelect_bg_02.NSCR", 2);
             func_020a3908(a0);
             return;
         case 7:
@@ -672,8 +672,8 @@ void func_020a2428(struct Unk020a2428 *a0, s32 a1) {
             if (func_02003a50() == 0) {
                 return;
             }
-            func_020ed370(0x37, (u8 *) "/ht_shopUp_bokasi_bg_04.NCLR", (u8 *) "/ht_shopUp_bokasi_bg_04.NCGR",
-                          (u8 *) "/ht_shopUp_bokasi_bg_04.NSCR", (u8 *) "/ht_shopUp_bokasi_bg_04.NSCR");
+            func_020ed370(0x37, "/ht_shopUp_bokasi_bg_04.NCLR", "/ht_shopUp_bokasi_bg_04.NCGR",
+                          "/ht_shopUp_bokasi_bg_04.NSCR", "/ht_shopUp_bokasi_bg_04.NSCR");
             func_02003db4(0xa);
             v52 = a0->mUnk_1c;
             switch (v52) {
@@ -706,8 +706,8 @@ void func_020a2428(struct Unk020a2428 *a0, s32 a1) {
             if (func_02003a50() == 0) {
                 return;
             }
-            func_020ed370(0x36, (u8 *) "/ht_shopUp_bg_04.NCLR", (u8 *) "/ht_shopUp_bg_04.NCGR",
-                          (u8 *) "/ht_shopUp_bg_04.NSCR", (u8 *) "/ht_shopUp_bg_04.NSCR");
+            func_020ed370(0x36, "/ht_shopUp_bg_04.NCLR", "/ht_shopUp_bg_04.NCGR", "/ht_shopUp_bg_04.NSCR",
+                          "/ht_shopUp_bg_04.NSCR");
             func_02003db4(0xa);
             func_020d5cb8();
             a0->mUnk_20 = 0xc;

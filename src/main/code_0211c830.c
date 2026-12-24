@@ -86,13 +86,13 @@ s32 func_0211dae4(void *a0, s32 a1) {
     s32 v29;
     s32 v31;
     struct Unk020c93d4 *v38;
-    u8 b72[64];
+    char b72[64];
     struct Unk020ca3a8 *b136[3][8];
     void *b232[3][8];
 
     data_0215a080 = func_020038a8(a0, 0x258);
     data_0215a080->mUnk_254 = OS_GetTick();
-    v2 = func_020ca3a8(a0, func_020c7020(a0, (u8 *) "/Field/RD_road_vr.nsbmd"));
+    v2 = func_020ca3a8(a0, func_020c7020(a0, "/Field/RD_road_vr.nsbmd"));
     for (v5 = 2; v5 >= 0; v5--) {
         for (v7 = 0; v7 < 8; v7++) {
             v11 = 0;
@@ -125,14 +125,14 @@ s32 func_0211dae4(void *a0, s32 a1) {
             }
         }
     }
-    v15 = func_020ca3a8(a0, func_020c7020(a0, (u8 *) "/Field/RD_road_a.nsbmd"));
+    v15 = func_020ca3a8(a0, func_020c7020(a0, "/Field/RD_road_a.nsbmd"));
     func_020c9f18(&data_0215a080->mUnk_230);
     data_0215a080->mUnk_48 = func_020caa6c(a0, 0x88, v15);
     data_0215a080->mUnk_48->mUnk_34 = -0x199;
     func_020ca4f4((struct Unk020ca4f4 *) &data_0215a080->mUnk_230, data_0215a080->mUnk_48);
     func_020ca944((struct Unk020ca944 *) data_0215a080->mUnk_48, a0, 1);
     v17 = data_0215a080->mUnk_48->mUnk_78;
-    func_020c93d4(v17, func_020c6f9c(a0, (u8 *) "/Field/RD_road_a.nsbta"));
+    func_020c93d4(v17, func_020c6f9c(a0, "/Field/RD_road_a.nsbta"));
     v17->mUnk_08 = 0;
     v17->mUnk_00 = 0;
     data_0215a080->mUnk_4c = func_020caa6c(a0, 0x88, v2);

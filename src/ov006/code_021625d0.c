@@ -69,7 +69,7 @@ void func_ov006_02162718(struct Unkov006_02160774_109 *a0) {
 void func_ov006_021625d0(struct Unkov006_02160774_109 *a0, s32 *a1, struct Unkov006_02160774W *a2) {
     struct Unk020ca73c **v1;
     s32 v4;
-    u8 b0[64];
+    char b0[64];
 
     func_ov006_02162744(a0);
     a0->mUnk_28 = (s32(*)()) func_ov006_021625cc;

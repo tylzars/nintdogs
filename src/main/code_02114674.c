@@ -178,9 +178,9 @@ void func_0211493c(void) {
     const struct Unk02115084W *v7;
     struct Unk02087e90 *v3;
     struct Unk0215a074B *v8;
-    u8 b8[0x40];
-    u8 b72[0x40];
-    u8 b136[0x40];
+    char b8[0x40];
+    char b72[0x40];
+    char b136[0x40];
 
     v1 = data_0215a074->mUnk_174;
     if (v1 >= 0) {
@@ -192,7 +192,7 @@ void func_0211493c(void) {
                         return;
                     }
                     v3->mUnk_4c = (FSArchive *) v3->mUnk_44;
-                    func_0207e154(v3->mUnk_4c, (u8 *) data_0214a224[v1], (NNSiFndArchiveHeader *) (v3->mUnk_44 + 0x60));
+                    func_0207e154(v3->mUnk_4c, data_0214a224[v1], (NNSiFndArchiveHeader *) (v3->mUnk_44 + 0x60));
                     FS_CloseFile(&v3->mUnk_00);
                     func_0208022c(v3->mUnk_4c, 0x27c0);
                     func_0205ece8(b8, 0x40, data_0214a230, data_0214a224[v1], v3->mUnk_48);

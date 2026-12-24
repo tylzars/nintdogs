@@ -26,7 +26,7 @@ struct Unk021316d8 {
 extern const struct Unk027c0bbc data_021316cc[];
 extern const struct Unk021316d8 data_021316d8[];
 extern const struct Unk027c0bbc data_021316fc[][4][3];
-extern u8 *data_0214a084[];
+extern char *data_0214a084[];
 extern s8 data_027c0bb0;
 extern u8 data_027c0bb4;
 extern s8 data_027c0bb8;

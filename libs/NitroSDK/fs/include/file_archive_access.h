@@ -184,7 +184,7 @@ s32 func_020c0514(struct Unk020c0514 *a0);
 void func_020c0548(void (*a0)(), void *a1);
 s32 func_020c056c(struct Unk020c056c *a0);
 s32 func_020c05a4(void (*a0)(), void *a1);
-s32 func_020c05c8(u8 *a0, s32 (*a1)(), void (*a2)(), u16 *a3);
+s32 func_020c05c8(char *a0, s32 (*a1)(), void (*a2)(), u16 *a3);
 s32 func_020c0678(u16 *a0);
 s32 func_020c0720(u16 a0, u16 *a1);
 void func_020c07c8(s32 a0);

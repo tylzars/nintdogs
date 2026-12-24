@@ -63,18 +63,17 @@ void func_0211b2d8(struct Unk0211ae3c *a0) {
 
     v5 = &a0->mUnk_1c90;
     func_020ff1b4(0x11);
-    v1 = func_020ff0dc(0x11, (u8 *) "/optionTop.bnbl");
-    v2 = func_020ff0dc(0x11, (u8 *) "/optionTop.bncl");
-    v3 = func_020ff0dc(0x11, (u8 *) "/optionTop_obj.nce.bncd");
-    v4 = func_020ff0dc(0x11, (u8 *) "/optionTop_obj.NCLR");
+    v1 = func_020ff0dc(0x11, "/optionTop.bnbl");
+    v2 = func_020ff0dc(0x11, "/optionTop.bncl");
+    v3 = func_020ff0dc(0x11, "/optionTop_obj.nce.bncd");
+    v4 = func_020ff0dc(0x11, "/optionTop_obj.NCLR");
     func_0210350c(2, v1);
     func_02103540(2, v2);
     func_0210334c(2, (Unk02085d14 *) v3);
     func_021032f0(2, v4);
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_838 = 1;
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 1;
-    func_020ed458(0x11, (u8 *) "/optionTop_bg.NCLR", (u8 *) "/optionTop_bg.NCGR", (u8 *) "",
-                  (u8 *) "/optionTop_bg.NSCR");
+    func_020ed458(0x11, "/optionTop_bg.NCLR", "/optionTop_bg.NCGR", "", "/optionTop_bg.NSCR");
     a0->mUnk_04 = 0;
     a0->mUnk_00 = 0;
     a0->mUnk_14c = func_0210303c(2, 4);

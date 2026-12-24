@@ -54,10 +54,10 @@ void func_02108d4c(struct Unk02108d4c *a0) {
 
     a0->mUnk_04 = 0;
     a0->mUnk_00 = 0;
-    v1 = func_020ff0dc(0, (u8 *) "/ag_count.bnbl");
-    v2 = func_020ff0dc(0, (u8 *) "/ag_count.bncl");
-    v3 = func_020ff0dc(0, (u8 *) "/ag_count_obj.nce.bncd");
-    v4 = func_020ff0dc(0, (u8 *) "/ag_count_obj.NCLR");
+    v1 = func_020ff0dc(0, "/ag_count.bnbl");
+    v2 = func_020ff0dc(0, "/ag_count.bncl");
+    v3 = func_020ff0dc(0, "/ag_count_obj.nce.bncd");
+    v4 = func_020ff0dc(0, "/ag_count_obj.NCLR");
     func_0210350c(0, v1);
     func_02103540(0, v2);
     func_0210334c(0, v3);

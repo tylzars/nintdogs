@@ -58,7 +58,7 @@ void func_02113e44(struct Unk021249c8 *a0, s32 *a1) {
     struct Unk02113760B *v1;
     s32 v2;
     s32 v3;
-    u8 b0[68];
+    char b0[68];
 
     func_020a7924(a0, 0x4f);
     a0->mUnk_1f4 = (s32(*)()) func_02113e04;

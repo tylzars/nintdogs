@@ -77,7 +77,7 @@ void func_02117310(struct Unk02117310 *a0, struct Unk0207d42cB **a1, s32 a2) {
     u16 v19;
     s32 v20;
     s32 v21;
-    u8 b4[68];
+    char b4[68];
 
     a0->mUnk_1f4 = (s32(*)()) func_02116ec4;
     a0->mUnk_1f8 = (s32(*)()) func_02115e58;

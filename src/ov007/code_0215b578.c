@@ -383,22 +383,22 @@ u8 func_ov007_0215c39c(u8 a0) {
     u8 *v4;
 
     if (func_0206ff0c(0x438, WBT_AidbitmapToAid(data_ov007_0215e7fc->mUnk_10a), &b0, &b4) != 0) {
-        func_02005e68(1, a0, (u8 *) "DLProg:  %d / %d", b0, b4);
+        func_02005e68(1, a0, "DLProg:  %d / %d", b0, b4);
         a0++;
     }
-    func_02005e68(1, a0, (u8 *) "AID: RecvData");
+    func_02005e68(1, a0, "AID: RecvData");
     a0++;
     for (v1 = 0; v1 < 0x10; v1++) {
         if (data_ov007_0215e7fc->mUnk_40[v1] != 0) {
-            func_02005e68(1, a0, (u8 *) "%d", v1);
+            func_02005e68(1, a0, "%d", v1);
             for (v2 = 0; v2 < 0xa; v2++) {
-                func_02005e68(v2 + 5, a0, (u8 *) "%c", data_ov007_0215e7fc->mUnk_40[v1][v2]);
+                func_02005e68(v2 + 5, a0, "%c", data_ov007_0215e7fc->mUnk_40[v1][v2]);
             }
-            func_02005e68(0xf, a0, (u8 *) "...");
+            func_02005e68(0xf, a0, "...");
             for (v2 = 0; v2 < 0xa; v2++) {
                 v3 = data_ov007_0215e7fc;
                 v4 = (u8 *) v3->mUnk_80[WBT_AidbitmapToAid(v3->mUnk_10a)]->mUnk_04;
-                func_02005e68(v2 + 0x12, a0, (u8 *) "%c", (&v4[(s32) &data_ov007_0215e7fc->mUnk_40[v1][v2]])[-0xa]);
+                func_02005e68(v2 + 0x12, a0, "%c", (&v4[(s32) &data_ov007_0215e7fc->mUnk_40[v1][v2]])[-0xa]);
             }
             a0++;
         }
@@ -415,22 +415,22 @@ u8 func_ov007_0215c1e8(u8 a0) {
     u8 *v4;
 
     if (func_0206ff0c(0x438, WBT_AidbitmapToAid(data_ov007_0215e7fc->mUnk_10a), &b0, &b4) != 0) {
-        func_02005e68(1, a0, (u8 *) "DLProg:  %d / %d", b0, b4);
+        func_02005e68(1, a0, "DLProg:  %d / %d", b0, b4);
         a0++;
     }
-    func_02005e68(1, a0 + 1, (u8 *) "AID: RecvData");
+    func_02005e68(1, a0 + 1, "AID: RecvData");
     a0 += 2;
     for (v1 = 0; v1 < 0x10; v1++) {
         if (data_ov007_0215e7fc->mUnk_40[v1] != 0) {
-            func_02005e68(1, a0, (u8 *) "%d", v1);
+            func_02005e68(1, a0, "%d", v1);
             for (v2 = 0; v2 < 0xa; v2++) {
-                func_02005e68(v2 + 5, a0, (u8 *) "%c", data_ov007_0215e7fc->mUnk_40[v1][v2]);
+                func_02005e68(v2 + 5, a0, "%c", data_ov007_0215e7fc->mUnk_40[v1][v2]);
             }
-            func_02005e68(0xf, a0, (u8 *) "...");
+            func_02005e68(0xf, a0, "...");
             for (v2 = 0; v2 < 0xa; v2++) {
                 v3 = data_ov007_0215e7fc;
                 v4 = (u8 *) v3->mUnk_80[WBT_AidbitmapToAid(v3->mUnk_10a)]->mUnk_04;
-                func_02005e68(v2 + 0x12, a0, (u8 *) "%c", (&v4[(s32) &data_ov007_0215e7fc->mUnk_40[v1][v2]])[-0xa]);
+                func_02005e68(v2 + 0x12, a0, "%c", (&v4[(s32) &data_ov007_0215e7fc->mUnk_40[v1][v2]])[-0xa]);
             }
             a0++;
         }
@@ -447,12 +447,11 @@ s32 func_ov007_0215c0c0(u8 a0) {
     s32 v4;
 
     v1 = func_ov007_0215a0a0(a0);
-    func_02005e68(0, (v1 + 1) & 0xff, (u8 *) "%s", data_ov007_0215e5a0[func_ov007_0215cce0()]);
-    func_02005e68(0, (v1 + 2) & 0xff, (u8 *) "%s ,IsFin:%1d ", data_ov007_0215e4d4[data_ov007_0215e7fc->mUnk_04]);
+    func_02005e68(0, (v1 + 1) & 0xff, "%s", data_ov007_0215e5a0[func_ov007_0215cce0()]);
+    func_02005e68(0, (v1 + 2) & 0xff, "%s ,IsFin:%1d ", data_ov007_0215e4d4[data_ov007_0215e7fc->mUnk_04]);
     v2 = data_ov007_0215e7fc;
-    func_02005e68(1, (v1 + 3) & 0xff, (u8 *) "WBT_AID:%d, Snd:%d,Rcv:%d", func_0206fff8(), v2->mUnk_10c, v2->mUnk_110);
-    func_02005e68(1, (v1 + 4) & 0xff, (u8 *) "UsrInfo:%d PICT:%d", data_ov007_0215e848[0],
-                  data_ov007_0215e7fc->mUnk_12c);
+    func_02005e68(1, (v1 + 3) & 0xff, "WBT_AID:%d, Snd:%d,Rcv:%d", func_0206fff8(), v2->mUnk_10c, v2->mUnk_110);
+    func_02005e68(1, (v1 + 4) & 0xff, "UsrInfo:%d PICT:%d", data_ov007_0215e848[0], data_ov007_0215e7fc->mUnk_12c);
     v3 = (v1 + 5) & 0xff;
     v4 = func_ov007_0215bb48();
     switch (v4) {

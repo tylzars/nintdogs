@@ -158,11 +158,11 @@ void func_020ef4fc(struct Unk020efe44 *a0) {
 
     v1 = a0;
     func_020ff1b4(0x2b);
-    v2 = func_020ff0dc(0x2b, (u8 *) "/ht_map_00.bnbl");
-    v3 = func_020ff0dc(0x2b, (u8 *) "/ht_map_00.bncl");
-    v4 = func_020ff0dc(0x2b, (u8 *) "/ht_map_00.bnll");
-    v5 = func_020ff0dc(0x2b, (u8 *) "/ht_map_obj_00.nce.bncd");
-    v6 = func_020ff0dc(0x2b, (u8 *) "/ht_map_obj_00.NCLR");
+    v2 = func_020ff0dc(0x2b, "/ht_map_00.bnbl");
+    v3 = func_020ff0dc(0x2b, "/ht_map_00.bncl");
+    v4 = func_020ff0dc(0x2b, "/ht_map_00.bnll");
+    v5 = func_020ff0dc(0x2b, "/ht_map_obj_00.nce.bncd");
+    v6 = func_020ff0dc(0x2b, "/ht_map_obj_00.NCLR");
     func_0210350c(2, v2);
     func_02103540(2, v3);
     func_021034d8(2, v4);
@@ -296,8 +296,7 @@ void func_020ef098(s32 *a0) {
     *a0 = 0;
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_838 = 3;
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 0;
-    func_020ed458(0x2b, (u8 *) "/ht_map_bg_00.NCLR", (u8 *) "/ht_map_bg_00.NCGR", (u8 *) "",
-                  (u8 *) "/ht_map_bg_00.NSCR");
+    func_020ed458(0x2b, "/ht_map_bg_00.NCLR", "/ht_map_bg_00.NCGR", "", "/ht_map_bg_00.NSCR");
     func_020f4b0c();
     func_02003d80(0x10);
 }

@@ -51,7 +51,7 @@ void func_ov006_021622ec(struct Unkov006_02160774_109 *a0, s32 *a1, struct Unkov
     s32 v5;
     s32 v6;
     NNSG3dResMdl *v7;
-    u8 b0[64];
+    char b0[64];
     u32 b64[4];
 
     func_ov006_02162744(a0);

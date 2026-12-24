@@ -1456,7 +1456,7 @@ static inline struct Unk021249c8 *func_02042324_inline(s32 a0) {
     return data_021555f8->mUnk_04[a0];
 }
 
-u8 data_02139c0c[] = "Tan_taste_b.nsbca";
+char data_02139c0c[] = "Tan_taste_b.nsbca";
 struct Unk02139c20 data_02139c20 = {{0x1f, 0x1c, 0x1d, 0x1e, 0x1b, 0x20, 0x21, 0x22, 0x23}};
 u16 data_02139c34[9] = {0x7d0, 0x7d0, 0x1770, 0x1770, 0x1770, 0x7d0, 0x7d0, 0x1770, 0x1770};
 struct Unk01ffb34cF data_0213a07c[22] = {
@@ -1465,9 +1465,9 @@ struct Unk01ffb34cF data_0213a07c[22] = {
     {37, 10, 1, 0},  {482, 5, 1, 0},  {443, 5, 1, 0}, {387, 5, 2, 0}, {376, 5, 1, 0}, {36, 10, 1, 0},
     {37, 10, 1, 0},  {36, 10, -1, 1}, {38, 10, 1, 0}, {39, 10, 1, 0},
 };
-u8 data_02139b38[] = "wink_d.nsbtp";
+char data_02139b38[] = "wink_d.nsbtp";
 u16 data_02139c48[9] = {0xbb8, 0xbb8, 0x2328, 0x2328, 0x2328, 0xbb8, 0xbb8, 0x2328, 0x2328};
-u8 data_02139b58[] = "wink_f.nsbtp";
+char data_02139b58[] = "wink_f.nsbtp";
 s16 data_02139a84[5] = {0, 1, 2, 3, 3};
 s16 data_02139a90[5] = {2400, 2000, 1600, 1200, 600};
 
@@ -1719,7 +1719,7 @@ s32 func_02041be4(struct Unk0200cf88 *a0) {
 }
 
 s16 data_02139a5c[3] = {2, 0, 0};
-u8 data_02139b18[] = "wink_b.nsbtp";
+char data_02139b18[] = "wink_b.nsbtp";
 struct Unk02139e4c data_02139e4c = {{0, 2, 2, 2, 2, 2}, 2, {2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1,
                                                             1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1}};
 u16 data_02139a9c[5] = {0x258, 0x384, 0x1e0, 0x12c, 0x384};
@@ -3338,7 +3338,7 @@ s32 (*data_02139cb4[6])() = {(s32(*)()) func_020266e8, (s32(*)()) func_0202674c,
                              (s32(*)()) func_02026928, (s32(*)()) func_020268cc, (s32(*)()) func_0202686c};
 u16 data_02139ba8[9] = {0x7d0, 0x7d0, 0x1770, 0x1770, 0x1770, 0x7d0, 0x7d0, 0x1770, 0x1770};
 s32 data_02139d34[7] = {0x40000, 0x40000, 0x40000, 0x40000, 0x80000, 0x80000, 0x9000};
-u8 data_02139c5c[] = "Tan_breath_a.nsbca";
+char data_02139c5c[] = "Tan_breath_a.nsbca";
 
 void func_0203dfa0(struct Unk0200cf88 *a0, s32 a1) {
     s8 b0[2] = {1, 3};
@@ -15916,8 +15916,8 @@ void func_02022900(Vec3 *a0, Vec3 *a1) {
 }
 
 struct Unk02139b78 data_02139b78[4] = {{0, -1}, {1, -1}, {2, -1}, {3, 4}};
-u8 data_02139a4c[] = "dummy";
-u8 data_02139c9c[] = "Tan_breath_st_a.nsbca";
+char data_02139a4c[] = "dummy";
+char data_02139c9c[] = "Tan_breath_st_a.nsbca";
 
 void func_0202285c(struct Unk0200cf88 *a0, Vec3 *a1, Vec3 *a2) {
     Vec3 b0;
@@ -16382,7 +16382,7 @@ static inline void func_020208f4_inline9(struct Unk0200cf88 *v1, Vec3 *v2, Vec3 
 }
 
 u16 data_02139ac0[5] = {0x1388, 0xfa0, 0xbb8, 0x7d0, 0x3e8};
-u8 *data_02139ce4[6] = {
+char *data_02139ce4[6] = {
     data_02139b08, data_02139b18, data_02139b28, data_02139b38, data_02139b48, data_02139b58,
 };
 struct Unk01ffb34cG data_02139f0c[10] = {
@@ -16405,7 +16405,7 @@ s16 data_0213a25c[9][15] = {{548, 172, 178, 179, 186, 192, 193, 202, 203, 220, 2
                             {548, 177, 184, 185, 191, 198, 199, 212, 242, 222, 223, 226, 227, 230, 231},
                             {548, 176, 184, 185, 190, 198, 199, 579, 213, 222, 223, 226, 227, 243, 231},
                             {548, 177, 184, 185, 191, 198, 199, 212, 580, 222, 223, 226, 227, 230, 244}};
-u8 data_02139c84[] = "Tan_breath_st_a.nsbca";
+char data_02139c84[] = "Tan_breath_st_a.nsbca";
 s16 data_0213a36c[15][9] = {
     {0, 559, 563, 565, 569, 573, 574, 581, 582},   {553, 559, 563, 1, 570, 575, 576, 583, 584},
     {161, 559, 563, 173, 187, 206, 213, 583, 584}, {162, 559, 563, 174, 187, 212, 207, 583, 584},
@@ -16572,8 +16572,8 @@ struct Unk0213b3e0 data_0213b3e0[612] = {
 };
 s16 data_02139ab4[5] = {0, 0xa, 0x11, 0xd, 0xf};
 u16 data_02139be4[9] = {200, 100, 300, 100, 900, 200, 200, 900, 900};
-u8 data_02139b48[] = "wink_e.nsbtp";
-u8 data_02139b28[] = "wink_c.nsbtp";
+char data_02139b48[] = "wink_e.nsbtp";
+char data_02139b28[] = "wink_c.nsbtp";
 s16 data_02139aa8[5] = {-1, 0, 1, 1, 1};
 s32 data_02139d70[9] = {0, 0, 0, 1, 4, 7, 8, 13, 14};
 s32 data_02139ffc[32] = {0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1,
@@ -17479,9 +17479,9 @@ void func_020208f4(void) {
     }
 }
 
-u8 data_02139bf8[] = "Tan_taste_a.nsbca";
-u8 data_02139b08[] = "wink_a.nsbtp";
-u8 *data_02139ccc[6] = {data_02139a4c, data_02139c84, data_02139c5c, data_02139c9c, data_02139bf8, data_02139c0c};
+char data_02139bf8[] = "Tan_taste_a.nsbca";
+char data_02139b08[] = "wink_a.nsbtp";
+char *data_02139ccc[6] = {data_02139a4c, data_02139c84, data_02139c5c, data_02139c9c, data_02139bf8, data_02139c0c};
 s16 data_02139afc[6] = {60, 200, 60, 60, 60, 60};
 
 #pragma define_section ITCM ".itcm" abs32 RWX
@@ -18244,7 +18244,7 @@ void func_01ffb34c(void *a0) {
                         v45->mUnk_c2[j] = 3;
                     } else if (v28->mUnk_06) {
                         func_0205ece8(v10, 0x80, "%s.nsbca", v28->mUnk_00);
-                        v45->mUnk_17c[j] = func_020c6ea0((u8 *) v10);
+                        v45->mUnk_17c[j] = func_020c6ea0((char *) v10);
                         v45->mUnk_c2[j] = 2;
                     } else {
                         func_01ffde40((void *) v27, j, v30);

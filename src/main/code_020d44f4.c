@@ -23,7 +23,7 @@
 #include "screen_data_unpack.h"
 #include "registers.h"
 
-u8 *data_02143cd8 = (u8 *) "/MsgWin/msgwin.narc";
+char *data_02143cd8 = "/MsgWin/msgwin.narc";
 void *data_02143cd4 = "MSW";
 char *data_02143cf0[5] = {
     data_02143d04, data_02143d4c, data_02143d1c, data_02143d34, data_02143d68,
@@ -127,7 +127,7 @@ void func_020d49c8(struct Unk0209d90cW *a0) {
     G2x_ChangeBlendBrightness_(&reg_G2S_DB_BLDCNT, a0->mUnk_90);
 }
 
-static inline NNSG2dBinaryFileHeader *func_020d467c_inline(u8 *a0, const char *a1) {
+static inline NNSG2dBinaryFileHeader *func_020d467c_inline(char *a0, const char *a1) {
     func_0205ece8(a0, 0x40, "%s:%s", data_02143cd4, a1);
     return func_0207e0d0(a0);
 }
@@ -157,8 +157,8 @@ void func_020d467c(void *a0) {
     volatile u16 b4;
     volatile u16 b6;
     volatile u16 b8;
-    u8 b10[64];
-    u8 b74[64];
+    char b10[64];
+    char b74[64];
     u8 b138[64];
 
     v1 = func_020038a8(a0, 0xb0);

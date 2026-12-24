@@ -1,9 +1,9 @@
 #include "code_02087708.h"
+#include "code_02087cd8.h"
 
 void MI_CpuFill8(void *dstp, u32 data, u32 size);
 u32 FSi_GetPackedName(const u8 *name, s32 nameLen);
 u32 OS_RestoreInterrupts(u32 a);
-FSArchive *FS_FindArchive(const u8 *name, s32 nameLen);
 u32 OS_DisableInterrupts(void);
 extern FSArchive *arc_list;
 extern FileCommandData gCurrentDirectory;
@@ -14,7 +14,7 @@ void InitArchive(FSArchive *arc) {
     arc->mStatQ = 0;
 }
 
-u32 RegisterArchiveName(FSArchive *arc, const u8 *name, s32 nameLen) {
+u32 RegisterArchiveName(FSArchive *arc, const char *name, s32 nameLen) {
     u32 result;
     u32 enabled;
     FSArchive *tail;
@@ -43,7 +43,7 @@ u32 RegisterArchiveName(FSArchive *arc, const u8 *name, s32 nameLen) {
             tail->mNext = arc;
             arc->mPrev = tail;
         }
-        arc->mName = FSi_GetPackedName(name, nameLen);
+        arc->mName = FSi_GetPackedName((const u8 *) name, nameLen);
         arc->mFlag |= 1;
         result = 1;
     }

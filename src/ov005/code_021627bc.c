@@ -202,7 +202,7 @@ struct Unkov005_02165fa4 *func_ov005_02162d60(s32 *a0) {
     struct Unkov005_02165fa4 *v9;
     struct Unkov005_02165fa4 *v10;
     struct Unk020c93d4 *v11;
-    u8 b0[68];
+    char b0[68];
 
     v1 = data_ov005_02165fa4;
     if (v1) {
@@ -220,7 +220,7 @@ struct Unkov005_02165fa4 *func_ov005_02162d60(s32 *a0) {
         v4++;
     } while (v4 < 6);
     func_ov005_021616d0(a0);
-    v7 = func_020c78f4(a0, "EBI", (u8 *) "/Item/bath_steam.narc");
+    v7 = func_020c78f4(a0, "EBI", "/Item/bath_steam.narc");
     func_0205ece8(b0, 0x40, "%s:bath_steam.nsbmd", "EBI");
     data_ov005_02165fa4->mUnk_7c = func_020ca3a8(a0, func_0207e0d0(b0));
     func_0205ece8(b0, 0x40, "%s:bath_steam.nsbta", "EBI");

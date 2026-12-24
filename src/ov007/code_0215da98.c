@@ -65,9 +65,9 @@ void func_ov007_0215de54(s32 *a0) {
     struct Unk0214cf5cB *b36;
     struct Unkov006_02162ef8C *b40;
     struct Unkov006_02162ef8C *b44;
-    u8 b48[64];
+    char b48[64];
 
-    func_020c78f4(a0, data_ov007_0215e698, (u8 *) "2D/Relay2D.narc");
+    func_020c78f4(a0, data_ov007_0215e698, "2D/Relay2D.narc");
     v1 = func_020038a8(a0, 0x68);
     data_ov007_0215e8d4 = v1;
     v1->mUnk_0c = a0;

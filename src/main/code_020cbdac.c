@@ -25,7 +25,7 @@ void func_020cbea0(struct Unk0207d42cB **a0, s32 a1) {
     struct Unk020cbc38 *v1;
     enum { func_020cbea0_enum } v3;
     s32 v2;
-    u8 b4[0x40];
+    char b4[0x40];
 
     if (data_02159e30->mUnk_04[a1] != 0) {
         return;
@@ -48,7 +48,7 @@ void func_020cbdac(void *a0) {
     struct Unk020cbc38 *v4;
     enum { func_020cbdac_enum } v3;
     s32 v5;
-    u8 b4[0x40];
+    char b4[0x40];
 
     v1 = func_020038a8(a0, sizeof(struct Unk02159e30B));
     v1->mUnk_00 = 0;

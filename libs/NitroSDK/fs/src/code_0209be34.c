@@ -413,29 +413,28 @@ static char data_0213da4c[] = "/ht_shopUp_bokasi_bg_05.NCLR";
 static char data_0213da6c[] = "/ht_shopUp_bokasi_bg_05.NCGR";
 static char data_0213da8c[] = "/ht_shopUp_bokasi_bg_05.NSCR";
 
-const struct Unk0212bdd0 data_0212be54 = {(u8 *) data_0213d51c, (u8 *) data_0213d5f4, (u8 *) data_0213d654};
-const struct Unk0212bdd0 data_0212be0c = {(u8 *) data_0213d5ac, (u8 *) data_0213d5c4, (u8 *) data_0213d60c};
-const struct Unk0212bdd0 data_0212bde8 = {(u8 *) data_0213da4c, (u8 *) data_0213da6c, (u8 *) data_0213da8c};
-const struct Unk0212bdd0 data_0212be3c = {(u8 *) data_0213d594, (u8 *) data_0213d5dc, (u8 *) data_0213d624};
-const struct Unk0212bdd0 data_0212bdf4 = {(u8 *) data_0213d4ec, (u8 *) data_0213d54c, (u8 *) data_0213d504};
-const struct Unk0212bdd0 data_0212be24 = {(u8 *) data_0213d6b4, (u8 *) data_0213d6cc, (u8 *) data_0213d6fc};
-const struct Unk0212bdd0 data_0212be48 = {(u8 *) data_0213d69c, (u8 *) data_0213d6e4, (u8 *) data_0213d72c};
-const struct Unk0212bdd0 data_0212bddc = {(u8 *) data_0213d9ec, (u8 *) data_0213da0c, (u8 *) data_0213da2c};
-const struct Unk0212bdd0 data_0212be18 = {(u8 *) data_0213d63c, (u8 *) data_0213d66c, (u8 *) data_0213d684};
-const struct Unk0212bdd0 data_0212bdd0 = {(u8 *) data_0213d98c, (u8 *) data_0213d9ac, (u8 *) data_0213d9cc};
-const struct Unk0212bdd0 data_0212be30 = {(u8 *) data_0213d714, (u8 *) data_0213d4d4, (u8 *) data_0213d534};
-const struct Unk0212bdd0 data_0212be00 = {(u8 *) data_0213d744, (u8 *) data_0213d564, (u8 *) data_0213d57c};
-const struct Unk0212be60 data_0212be60[5] = {
-    {(u8 *) data_0213d474, (u8 *) data_0213d39c, (u8 *) data_0213d42c, (u8 *) data_0213d794, (u8 *) data_0213d324,
-     (u8 *) data_0213d8e4, (u8 *) data_0213d900, (u8 *) data_0213d91c},
-    {(u8 *) data_0213d3e4, (u8 *) data_0213d36c, (u8 *) data_0213d4a4, (u8 *) data_0213d7b0, (u8 *) data_0213d354,
-     (u8 *) data_0213d938, (u8 *) data_0213d954, (u8 *) data_0213d970},
-    {(u8 *) data_0213d3b4, (u8 *) data_0213d414, (u8 *) data_0213d48c, (u8 *) data_0213d7cc, (u8 *) data_0213d2f4,
-     (u8 *) data_0213d7e8, (u8 *) data_0213d804, (u8 *) data_0213d820},
-    {(u8 *) data_0213d384, (u8 *) data_0213d4bc, (u8 *) data_0213d3cc, (u8 *) data_0213d75c, (u8 *) data_0213d30c,
-     (u8 *) data_0213d83c, (u8 *) data_0213d858, (u8 *) data_0213d874},
-    {(u8 *) data_0213d444, (u8 *) data_0213d3fc, (u8 *) data_0213d45c, (u8 *) data_0213d778, (u8 *) data_0213d33c,
-     (u8 *) data_0213d890, (u8 *) data_0213d8ac, (u8 *) data_0213d8c8}};
+const struct Unk0212bdd0 data_0212be54 = {data_0213d51c, data_0213d5f4, data_0213d654};
+const struct Unk0212bdd0 data_0212be0c = {data_0213d5ac, data_0213d5c4, data_0213d60c};
+const struct Unk0212bdd0 data_0212bde8 = {data_0213da4c, data_0213da6c, data_0213da8c};
+const struct Unk0212bdd0 data_0212be3c = {data_0213d594, data_0213d5dc, data_0213d624};
+const struct Unk0212bdd0 data_0212bdf4 = {data_0213d4ec, data_0213d54c, data_0213d504};
+const struct Unk0212bdd0 data_0212be24 = {data_0213d6b4, data_0213d6cc, data_0213d6fc};
+const struct Unk0212bdd0 data_0212be48 = {data_0213d69c, data_0213d6e4, data_0213d72c};
+const struct Unk0212bdd0 data_0212bddc = {data_0213d9ec, data_0213da0c, data_0213da2c};
+const struct Unk0212bdd0 data_0212be18 = {data_0213d63c, data_0213d66c, data_0213d684};
+const struct Unk0212bdd0 data_0212bdd0 = {data_0213d98c, data_0213d9ac, data_0213d9cc};
+const struct Unk0212bdd0 data_0212be30 = {data_0213d714, data_0213d4d4, data_0213d534};
+const struct Unk0212bdd0 data_0212be00 = {data_0213d744, data_0213d564, data_0213d57c};
+const struct Unk0212be60 data_0212be60[5] = {{data_0213d474, data_0213d39c, data_0213d42c, data_0213d794, data_0213d324,
+                                              data_0213d8e4, data_0213d900, data_0213d91c},
+                                             {data_0213d3e4, data_0213d36c, data_0213d4a4, data_0213d7b0, data_0213d354,
+                                              data_0213d938, data_0213d954, data_0213d970},
+                                             {data_0213d3b4, data_0213d414, data_0213d48c, data_0213d7cc, data_0213d2f4,
+                                              data_0213d7e8, data_0213d804, data_0213d820},
+                                             {data_0213d384, data_0213d4bc, data_0213d3cc, data_0213d75c, data_0213d30c,
+                                              data_0213d83c, data_0213d858, data_0213d874},
+                                             {data_0213d444, data_0213d3fc, data_0213d45c, data_0213d778, data_0213d33c,
+                                              data_0213d890, data_0213d8ac, data_0213d8c8}};
 
 struct Unk02145f98B data_0213dad4 = {0,
                                      'Dtl-',
@@ -469,7 +468,7 @@ void func_0209be50(struct Unk0209ba74 *a0) {
     NNSG2dBinaryFileHeader *v16;
     s32 v17;
     s32 v18;
-    u8 *v19;
+    char *v19;
     s32 v20;
     s32 v21;
     void *v29;
@@ -528,7 +527,7 @@ void func_0209be50(struct Unk0209ba74 *a0) {
     func_021034d8(2, v14);
     func_0210334c(2, v15);
     func_021032f0(2, v16);
-    func_020ed458(v6, v11->mUnk_14, v11->mUnk_18, (u8 *) "", v11->mUnk_1c);
+    func_020ed458(v6, v11->mUnk_14, v11->mUnk_18, "", v11->mUnk_1c);
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_838 = 1;
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 1;
     v17 = v1->mUnk_00;

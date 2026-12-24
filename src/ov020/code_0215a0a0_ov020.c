@@ -24,7 +24,7 @@
 #include "ov004/code_0216c0c4.h"
 #include "ov008/code_0215a0a0_ov008.h"
 
-u8 data_ov020_0215a5e0[32] = "wink_a.nsbtp";
+char data_ov020_0215a5e0[32] = "wink_a.nsbtp";
 struct Unkov020_0215a170Z *data_ov020_0215a600;
 
 void func_ov020_0215a5bc(void) {}

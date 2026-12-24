@@ -344,7 +344,7 @@ void func_ov011_0215a184(void) {
             v6 = data_ov011_0215b3c4->mUnk_04->mUnk_94;
             v7 = v6->mUnk_74;
             func_0205ece8(b0, 0x40, data_ov011_0215b3a0, v5->mUnk_00);
-            func_020ca7c8(v6, func_020c6ea0((u8 *) b0));
+            func_020ca7c8(v6, func_020c6ea0(b0));
             func_ov011_0215a184_inline(0);
             v7->mUnk_14.mUnk_00 = 0;
         }

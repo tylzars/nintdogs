@@ -70,8 +70,8 @@ struct Unk02004270Z *func_ov007_0215d954(struct Unk0207d42cB **a0) {
     return (struct Unk02004270Z *) v1;
 }
 
-u8 data_ov007_0215e684[4] = "P2P";
-u8 data_ov007_0215e688[] = "/NPC/utada.net";
+char data_ov007_0215e684[4] = "P2P";
+char data_ov007_0215e688[] = "/NPC/utada.net";
 s16 data_ov007_0215e8bc;
 s16 data_ov007_0215e8b8;
 s32 data_ov007_0215e8c0;

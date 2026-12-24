@@ -125,10 +125,10 @@ struct Unk02159e2c *func_ov022_0215a268(struct Unk0207d42cB **a0) {
 
     func_020c9304(a0);
     v1 = func_020ca3a8(a0, 0);
-    v2 = func_020ca3a8(a0, func_020c7020(a0, (u8 *) "/Field/RD_road_a.nsbmd"));
-    v3 = func_020ca3a8(a0, func_020c7020(a0, (u8 *) "/Field/RD_road_vr.nsbmd"));
-    b8.mUnk_00[0] = func_020ca3a8(a0, func_020c7020(a0, (u8 *) "/Field/RD_block_a.nsbmd"));
-    b8.mUnk_00[1] = func_020ca3a8(a0, func_020c7020(a0, (u8 *) "/Field/RD_block_b.nsbmd"));
+    v2 = func_020ca3a8(a0, func_020c7020(a0, "/Field/RD_road_a.nsbmd"));
+    v3 = func_020ca3a8(a0, func_020c7020(a0, "/Field/RD_road_vr.nsbmd"));
+    b8.mUnk_00[0] = func_020ca3a8(a0, func_020c7020(a0, "/Field/RD_block_a.nsbmd"));
+    b8.mUnk_00[1] = func_020ca3a8(a0, func_020c7020(a0, "/Field/RD_block_b.nsbmd"));
     func_020c6edc((s32 *) a0);
     data_ov022_0215a7c0->mUnk_08 = func_020c7184(a0, 0);
     data_ov022_0215a7c0->mUnk_0c = func_020c7184(a0, 4);
@@ -143,7 +143,7 @@ struct Unk02159e2c *func_ov022_0215a268(struct Unk0207d42cB **a0) {
     func_020ca4b0(v7, func_ov022_0215a5dc);
     func_020ca944((struct Unk020ca944 *) v7, a0, 1);
     v8 = v7->mUnk_78;
-    func_020c93d4(v8, func_020c6f9c(a0, (u8 *) "/Field/RD_road_a.nsbta"));
+    func_020c93d4(v8, func_020c6f9c(a0, "/Field/RD_road_a.nsbta"));
     v8->mUnk_08 = data_ov022_0215a740;
     v8->mUnk_00 = 0;
     func_020ca4f4(v6, v7);

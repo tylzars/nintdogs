@@ -181,7 +181,7 @@ void func_ov001_0215b958(void) {
 
 static inline void *func_ov001_0215ae1c_inline(struct Unk0207d42cB **a0, char *a1) {
     u8 b0[10];
-    u8 b1[64];
+    char b1[64];
 
     func_0205ece8(b0, 0x40, "Sub/");
     func_0205ece8(b1, 0x40, "TrainingBook/%s%s", b0, a1);
@@ -190,7 +190,7 @@ static inline void *func_ov001_0215ae1c_inline(struct Unk0207d42cB **a0, char *a
 
 static inline void *func_ov001_0215ae1c_inline2(struct Unk0207d42cB **a0, char *a1, char *a2) {
     u8 b0[10];
-    u8 b1[64];
+    char b1[64];
 
     func_0205ece8(b0, 0x40, a2);
     func_0205ece8(b1, 0x40, "TrainingBook/%s%s", b0, a1);

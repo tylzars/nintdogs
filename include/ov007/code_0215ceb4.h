@@ -28,8 +28,8 @@ struct Unkov007_0215e8ccB {
 };
 
 extern const struct Unkov007_0215bf84 data_ov007_0215e380;
-extern u8 data_ov007_0215e684[];
-extern u8 data_ov007_0215e688[];
+extern char data_ov007_0215e684[];
+extern char data_ov007_0215e688[];
 extern s16 data_ov007_0215e8b8;
 extern s16 data_ov007_0215e8bc;
 extern s32 data_ov007_0215e8c0;

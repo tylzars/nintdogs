@@ -498,12 +498,12 @@ struct Unk02159e84 *func_020dae68(struct Unk0207d42cB **a0, s32 *a1) {
     return v1;
 }
 
-u8 data_02144448[16] = "/ninlogo_d.NCGR";
-u8 data_02144458[16] = "/ninlogo_d.NCLR";
-u8 data_02144468[16] = "/ninlogo_d.NSCR";
-u8 data_02144418[] = "/ninlogo.NCGR";
-u8 data_02144428[] = "/ninlogo.NCLR";
-u8 data_02144438[] = "/ninlogo.NSCR";
+char data_02144448[16] = "/ninlogo_d.NCGR";
+char data_02144458[16] = "/ninlogo_d.NCLR";
+char data_02144468[16] = "/ninlogo_d.NSCR";
+char data_02144418[] = "/ninlogo.NCGR";
+char data_02144428[] = "/ninlogo.NCLR";
+char data_02144438[] = "/ninlogo.NSCR";
 s32 data_02144414 = 0x199;
 
 void func_020dac24(s32 *a0) {

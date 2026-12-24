@@ -57,7 +57,7 @@ void func_02091b4c(void) {
 void func_02091aa8(struct Unk02091784 *a0, s32 a1) {
     struct Unk02154578 *v1;
     FSFile b0;
-    u8 b68[0x80];
+    char b68[0x80];
 
     v1 = &data_02154578;
     InitFile(&b0);

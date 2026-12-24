@@ -83,7 +83,7 @@ static inline void func_ov005_02164a3c_inline(struct Unk020c93d4 *a0, struct NNS
 
 void func_ov005_02164a3c(struct Unk021249c8 *a0, struct Unk0207d42cB **a1) {
     struct Unkov005_0216483cB *v1;
-    u8 b0[68];
+    char b0[68];
 
     func_020a7924(a0, 0x6f);
     a0->mUnk_1f4 = (s32(*)()) func_ov005_0216483c;

@@ -74,7 +74,7 @@ void func_0210434c(void) {}
 void func_021042e4(void) {
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_838 = 3;
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 0;
-    func_020ed458(0x10, (u8 *) "/wallpaper.NCLR", (u8 *) "/wallpaper.NCGR", (u8 *) "", (u8 *) "/wallpaper.NSCR");
+    func_020ed458(0x10, "/wallpaper.NCLR", "/wallpaper.NCGR", "", "/wallpaper.NSCR");
 }
 
 void func_021042b8(void) {

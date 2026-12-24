@@ -350,7 +350,7 @@ void func_020d7d24(struct Unk0207d42cB **a0, s32 a1, s32 a2) {
     s32 v5;
     s32 v6;
     s32 v7;
-    u8 b4[68];
+    char b4[68];
 
     v1 = &data_02130fb0[a1];
     v2 = data_02159e7c;

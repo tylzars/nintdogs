@@ -7,7 +7,7 @@
 #include "code_02087708.h"
 #include "linked_list_add_remove_and_walk.h"
 
-s32 func_0207e154(void *a0, u8 *a1, NNSiFndArchiveHeader *a2) {
+s32 func_0207e154(void *a0, char *a1, NNSiFndArchiveHeader *a2) {
     struct Unk0207e154Y *v1;
     struct Unk0207e154Y *v2;
     struct Unk0207e154Y *v3;

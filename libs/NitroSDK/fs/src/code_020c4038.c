@@ -62,8 +62,8 @@ void func_020c4abc(struct Unk020c4238 *a0, struct Unk0207d42cB **a1) {
     struct Unk020c4abc *v2;
     struct Unk020c93d4 *v3;
     void *v4;
-    u8 b0[64];
-    u8 b64[64];
+    char b0[64];
+    char b64[64];
 
     func_020a7924((struct Unk021249c8 *) a0, 0x4d);
     a0->mUnk_1f4 = (s32(*)()) func_020c4938;

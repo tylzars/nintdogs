@@ -97,7 +97,7 @@ s32 func_020c0678(u16 *a0) {
     return 0;
 }
 
-s32 func_020c05c8(u8 *a0, s32 (*a1)(), void (*a2)(), u16 *a3) {
+s32 func_020c05c8(char *a0, s32 (*a1)(), void (*a2)(), u16 *a3) {
     s32 v1;
 
     v1 = OS_DisableInterrupts();
@@ -116,7 +116,7 @@ s32 func_020c05c8(u8 *a0, s32 (*a1)(), void (*a2)(), u16 *a3) {
 }
 
 s32 func_020c05a4(void (*a0)(), void *a1) {
-    return func_020c05c8((u8 *) "WM_Enable", WM_Enable, a0, a1);
+    return func_020c05c8("WM_Enable", WM_Enable, a0, a1);
 }
 
 s32 func_020c056c(struct Unk020c056c *a0) {
@@ -129,7 +129,7 @@ s32 func_020c056c(struct Unk020c056c *a0) {
 }
 
 void func_020c0548(void (*a0)(), void *a1) {
-    func_020c05c8((u8 *) "WM_Disable", WM_Disable, a0, a1);
+    func_020c05c8("WM_Disable", WM_Disable, a0, a1);
 }
 
 s32 func_020c0514(struct Unk020c0514 *a0) {
@@ -142,7 +142,7 @@ s32 func_020c0514(struct Unk020c0514 *a0) {
 }
 
 s32 func_020c04f0(void (*a0)(), void *a1) {
-    return func_020c05c8((u8 *) "WM_PowerOn", WM_PowerOn, a0, a1);
+    return func_020c05c8("WM_PowerOn", WM_PowerOn, a0, a1);
 }
 
 static inline void func_020c046c_inline2(s32 a0, s32 a1) {
@@ -178,7 +178,7 @@ s32 func_020c046c(struct Unk020c046c *a0) {
 }
 
 void func_020c0448(void (*a0)(), void *a1) {
-    func_020c05c8((u8 *) "WM_PowerOff", WM_PowerOff, a0, a1);
+    func_020c05c8("WM_PowerOff", WM_PowerOff, a0, a1);
 }
 
 s32 func_020c0410(struct Unk020c0410 *a0) {
@@ -229,7 +229,7 @@ s32 func_020c02d0(struct Unk020c02d0 *a0) {
 }
 
 s32 func_020c02ac(void (*a0)(), void *a1) {
-    return func_020c05c8((u8 *) "WM_End", WM_End, a0, a1);
+    return func_020c05c8("WM_End", WM_End, a0, a1);
 }
 
 s32 func_020c0278(struct Unk020c0278 *a0) {
@@ -370,7 +370,7 @@ s32 func_020c01fc(void (*a0)(), void *a1) {
     s32 v1;
 
     v1 = OS_DisableInterrupts();
-    if (func_020c05c8((u8 *) "WM_StartParent", (s32(*)()) func_020649bc, a0, a1) != 0) {
+    if (func_020c05c8("WM_StartParent", (s32(*)()) func_020649bc, a0, a1) != 0) {
         data_02155670 = 0;
         data_02155664 = 0;
         OS_RestoreInterrupts(v1);
@@ -436,7 +436,7 @@ s32 func_020c0050(struct Unk020bde30 *a0) {
 }
 
 s32 func_020c002c(void (*a0)(), void *a1) {
-    return func_020c05c8((u8 *) "WM_EndScan", WM_EndScan, a0, a1);
+    return func_020c05c8("WM_EndScan", WM_EndScan, a0, a1);
 }
 
 s32 func_020bfff4(struct Unk020bfff4 *a0) {
@@ -486,7 +486,7 @@ s32 func_020bfe50(void (*a0)(), void *a1) {
     s32 v1;
 
     v1 = OS_DisableInterrupts();
-    if (func_020c05c8((u8 *) "WM_Reset", WM_Reset, a0, a1) != 0) {
+    if (func_020c05c8("WM_Reset", WM_Reset, a0, a1) != 0) {
         data_02155670 = 0;
         data_02155664 = 0;
         OS_RestoreInterrupts(v1);

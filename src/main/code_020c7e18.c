@@ -38,7 +38,7 @@
 #include "sound_archive_open_and_lookup.h"
 #include "main/data_0212c9dc.h"
 
-u8 *data_0214101c = (u8 *) "DFC";
+char *data_0214101c = "DFC";
 
 s32 data_02158ad0;
 struct Unk02158accB *data_02158acc;
@@ -48,7 +48,7 @@ void func_020c82a0(void) {
     u16 v1;
     const struct Unk0212c9dc *v3;
     FSFileID *v4;
-    u8 b0[132];
+    char b0[132];
 
     if (data_02158ad0 != 0) {
         return;
@@ -207,7 +207,7 @@ s32 func_020c7e18(struct Unk020c7c48W *a0) {
     NNSiFndArchiveHeader *v2;
     s32 v3;
     u8 b4[16];
-    u8 b20[64];
+    char b20[64];
 
     v1 = (a0->mUnk_04.mStat & 1) != 0;
     if (v1 != 0) {

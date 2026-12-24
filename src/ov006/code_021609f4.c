@@ -47,7 +47,7 @@ void func_ov006_021610a8(struct Unkov006_02160774_109 *a0, s32 *a1, struct Unkov
     s32 v8;
     s32 v9;
     struct Unkov006_021610a8U *v1;
-    u8 b0[68];
+    char b0[68];
 
     func_ov006_02162744(a0);
     a0->mUnk_28 = (s32(*)()) func_ov006_02160a3c;

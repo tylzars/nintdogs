@@ -109,18 +109,18 @@ void func_020a42e4(struct Unk020a42e4X *a0) {
 
     v1 = a0->mUnk_1d10;
     func_020ff1b4(0x42);
-    v2 = func_020ff0dc(0x42, (u8 *) "/trickList.bnbl");
-    v3 = func_020ff0dc(0x42, (u8 *) "/trickList.bncl");
-    v4 = func_020ff0dc(0x42, (u8 *) "/trickList.bnll");
-    v5 = func_020ff0dc(0x42, (u8 *) "/fs_trickList_obj.nce.bncd");
-    v6 = func_020ff0dc(0x42, (u8 *) "/fs_trickList_obj.NCLR");
+    v2 = func_020ff0dc(0x42, "/trickList.bnbl");
+    v3 = func_020ff0dc(0x42, "/trickList.bncl");
+    v4 = func_020ff0dc(0x42, "/trickList.bnll");
+    v5 = func_020ff0dc(0x42, "/fs_trickList_obj.nce.bncd");
+    v6 = func_020ff0dc(0x42, "/fs_trickList_obj.NCLR");
     func_0210350c(2, v2);
     func_02103540(2, v3);
     func_021034d8(2, v4);
     func_0210334c(2, v5);
     func_021032f0(2, v6);
-    func_020ed458(0x42, (u8 *) "/fs_trickList_bg.NCLR", (u8 *) "/fs_trickList_bg.NCGR",
-                  (u8 *) "/fs_trickList_mask_bg.NSCR", (u8 *) "/fs_trickList_scroll_bg.NSCR");
+    func_020ed458(0x42, "/fs_trickList_bg.NCLR", "/fs_trickList_bg.NCGR", "/fs_trickList_mask_bg.NSCR",
+                  "/fs_trickList_scroll_bg.NSCR");
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_838 = 4;
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 0;
     func_02102608(1, 1);

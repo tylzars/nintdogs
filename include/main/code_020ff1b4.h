@@ -31,11 +31,11 @@ struct Unk020ff1b4X {
     /* 4 */ char *mUnk_04;
 };
 
-extern u8 *data_021456a4[];
+extern char *data_021456a4[];
 extern struct Unk020fbe04B *data_0215a02c;
 
 void *func_020ff1b4(s32 a0);
-void func_020ff29c(u8 *a0, s32 a1, u8 *a2);
+void func_020ff29c(char *a0, s32 a1, char *a2);
 void func_020ff2b4(void);
 s32 func_020ff358(void);
 void func_020ff3ac(struct Unk0215a028 *a0, struct Unk0207d42cB **a1);

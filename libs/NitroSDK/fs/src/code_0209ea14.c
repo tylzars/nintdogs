@@ -89,18 +89,18 @@ void func_0209f304(struct Unk0209f304Y *a0) {
     v1 = &a0->mUnk_1cc0;
     v2 = (struct Unk0209f304X *) func_020ff59c(v1->mUnk_08, v1->mUnk_0a);
     func_020ff1b4(0x2a);
-    v3 = func_020ff0dc(0x2a, (u8 *) "/ht_shopDogColorSelect_00.bnbl");
-    v4 = func_020ff0dc(0x2a, (u8 *) "/ht_shopDogColorSelect_00.bncl");
-    v5 = func_020ff0dc(0x2a, (u8 *) "/ht_shop_obj_00.nce.bncd");
-    v6 = func_020ff0dc(0x2a, (u8 *) "/ht_shop_obj_00.NCLR");
-    v7 = func_020ff0dc(0x2a, (u8 *) "/ht_shopDogColorSelect_00.bnll");
+    v3 = func_020ff0dc(0x2a, "/ht_shopDogColorSelect_00.bnbl");
+    v4 = func_020ff0dc(0x2a, "/ht_shopDogColorSelect_00.bncl");
+    v5 = func_020ff0dc(0x2a, "/ht_shop_obj_00.nce.bncd");
+    v6 = func_020ff0dc(0x2a, "/ht_shop_obj_00.NCLR");
+    v7 = func_020ff0dc(0x2a, "/ht_shopDogColorSelect_00.bnll");
     func_0210350c(2, v3);
     func_02103540(2, v4);
     func_0210334c(2, v5);
     func_021032f0(2, v6);
     func_021034d8(2, v7);
-    func_020ed458(0x2a, (u8 *) "/ht_shopDogColorSelect_bg_00.NCLR", (u8 *) "/ht_shopDogColorSelect_bg_00.NCGR",
-                  (u8 *) "", (u8 *) "/ht_shopDogColorSelect_bg_00.NSCR");
+    func_020ed458(0x2a, "/ht_shopDogColorSelect_bg_00.NCLR", "/ht_shopDogColorSelect_bg_00.NCGR", "",
+                  "/ht_shopDogColorSelect_bg_00.NSCR");
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_838 = 1;
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 1;
     func_020ed59c(2, 1, 8);

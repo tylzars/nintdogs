@@ -57,10 +57,10 @@ void func_020fbab8(s32 a0, struct Unk020fb66c *a1) {
     s32 v7;
     s32 v8;
 
-    v1 = func_020ff0dc(a0, (u8 *) "/dc_point.bnbl");
-    v2 = func_020ff0dc(a0, (u8 *) "/dc_point.bncl");
-    v3 = func_020ff0dc(a0, (u8 *) "/dc_point.nce.bncd");
-    v4 = func_020ff0dc(a0, (u8 *) "/dc_point.NCLR");
+    v1 = func_020ff0dc(a0, "/dc_point.bnbl");
+    v2 = func_020ff0dc(a0, "/dc_point.bncl");
+    v3 = func_020ff0dc(a0, "/dc_point.nce.bncd");
+    v4 = func_020ff0dc(a0, "/dc_point.NCLR");
     func_0210350c(0, v1);
     func_02103540(0, v2);
     func_0210334c(0, v3);

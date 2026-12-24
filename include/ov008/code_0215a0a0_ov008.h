@@ -15,7 +15,7 @@ struct Unkov008_0215a780B {
     /* 10 */ void *mUnk_10;
 };
 
-extern u8 data_ov008_0215a760[];
+extern char data_ov008_0215a760[];
 extern struct Unkov008_0215a780B *data_ov008_0215a780;
 
 s32 func_ov008_0215a0a0(void);

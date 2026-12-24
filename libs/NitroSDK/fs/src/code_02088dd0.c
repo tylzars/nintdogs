@@ -84,12 +84,12 @@ void func_02089a4c(struct Unk0207d42cB **a0) {
     NNS_SndInit();
     v4->mUnk_00 = NNS_SndHeapCreate(v1, 0xa0000);
     v4->mUnk_04 = NNS_SndHeapCreate(v2, 0x1b800);
-    ArcInit(&data_02154270, (const u8 *) "/Audio/sound_data.sdat", v4->mUnk_00, 0);
+    ArcInit(&data_02154270, "/Audio/sound_data.sdat", v4->mUnk_00, 0);
     NNS_SndArcPlayerSetup(v4->mUnk_00);
     data_02154228 = NNS_SndHeapAlloc(v1, 0x4e38, 0, 0, 0);
     data_02154224 = NNS_SndHeapAlloc(v1, 0x4e38, 0, 0, 0);
     func_02072340(v4->mUnk_04);
-    ArcInit(&data_02154270, (const u8 *) "/Audio/sound_data.sdat", v4->mUnk_04, 0);
+    ArcInit(&data_02154270, "/Audio/sound_data.sdat", v4->mUnk_04, 0);
     NNS_SndArcPlayerSetup(v4->mUnk_04);
     v4->mUnk_14 = NNS_SndHeapSaveState(v4->mUnk_04);
     v4->mUnk_16 = -1;

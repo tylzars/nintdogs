@@ -56,16 +56,16 @@ struct Unkov004_0216e3c4B **func_ov004_0216ca30(void) {
 
 void func_ov004_0216c85c(struct Unk0207d42cB **a0) {
     FSArchive *v1;
-    u8 b0[0x40];
-    u8 b1[0x40];
+    char b0[0x40];
+    char b1[0x40];
 
-    v1 = func_020c78f4(a0, (u8 *) "EBI", (u8 *) "/DogAcce/Lead.narc");
+    v1 = func_020c78f4(a0, "EBI", "/DogAcce/Lead.narc");
     func_0205ece8(b0, 0x40, "%s:lead_a.nsbmd", "EBI");
     data_ov004_0216e3c4->mUnk_10 = func_020ca3a8(a0, func_0207e0d0(b0));
     func_0205ece8(b0, 0x40, "%s:lead_b.nsbmd", "EBI");
     data_ov004_0216e3c4->mUnk_14 = func_020ca3a8(a0, func_0207e0d0(b0));
     ArchiveUnload(v1);
-    v1 = func_020c78f4(a0, (u8 *) "EBI", (u8 *) "/DogAcce/CollerA.narc");
+    v1 = func_020c78f4(a0, "EBI", "/DogAcce/CollerA.narc");
     func_0205ece8(b1, 0x40, "%s:coller_a.nsbmd", "EBI");
     data_ov004_0216e3c4->mUnk_18 = func_020ca3a8(a0, func_0207e0d0(b1));
     ArchiveUnload(v1);

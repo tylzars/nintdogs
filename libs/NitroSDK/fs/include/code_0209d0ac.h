@@ -156,15 +156,15 @@ struct Unk0214cf5cB;
 struct Unk02145f98B;
 
 struct Unk0209e17cC {
-    /* 0 */ u8 *mUnk_00;
-    /* 4 */ u8 *mUnk_04;
-    /* 8 */ u8 *mUnk_08;
+    /* 0 */ char *mUnk_00;
+    /* 4 */ char *mUnk_04;
+    /* 8 */ char *mUnk_08;
 };
 
 struct Unk0209e17cB {
-    /* 0 */ u8 *mUnk_00;
-    /* 4 */ u8 *mUnk_04;
-    /* 8 */ u8 *mUnk_08;
+    /* 0 */ char *mUnk_00;
+    /* 4 */ char *mUnk_04;
+    /* 8 */ char *mUnk_08;
 };
 
 struct Unk0209ff1cZ {

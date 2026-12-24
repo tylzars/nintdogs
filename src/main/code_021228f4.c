@@ -93,11 +93,11 @@ void func_02122d54(struct Unk021229f8 *a0) {
     v1->mUnk_08 = 0;
     func_020ff1b4(0x16);
     func_020c6c18(func_020ff0ac(), v2->mUnk_58, &b72);
-    v5 = func_020ff0dc(0x16, (u8 *) "/friendInfo.bnbl");
-    v6 = func_020ff0dc(0x16, (u8 *) "/friendInfo.bncl");
-    v7 = func_020ff0dc(0x16, (u8 *) "/fs_friendInfo_obj.nce.bncd");
-    v8 = func_020ff0dc(0x16, (u8 *) "/friendInfo.bnll");
-    v9 = func_020ff0dc(0x16, (u8 *) "/fs_friendInfo_obj.NCLR");
+    v5 = func_020ff0dc(0x16, "/friendInfo.bnbl");
+    v6 = func_020ff0dc(0x16, "/friendInfo.bncl");
+    v7 = func_020ff0dc(0x16, "/fs_friendInfo_obj.nce.bncd");
+    v8 = func_020ff0dc(0x16, "/friendInfo.bnll");
+    v9 = func_020ff0dc(0x16, "/fs_friendInfo_obj.NCLR");
     func_0210350c(2, v5);
     func_02103540(2, v6);
     func_0210334c(2, v7);
@@ -162,8 +162,8 @@ void func_02122d54(struct Unk021229f8 *a0) {
     }
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_838 = 4;
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 0;
-    func_020ed458(0x16, (u8 *) "/fs_friendInfo_bg.NCLR", (u8 *) "/fs_friendInfo_bg.NCGR",
-                  (u8 *) "/fs_friendInfo_bg.NSCR", (u8 *) "/fs_option_bg.NSCR");
+    func_020ed458(0x16, "/fs_friendInfo_bg.NCLR", "/fs_friendInfo_bg.NCGR", "/fs_friendInfo_bg.NSCR",
+                  "/fs_option_bg.NSCR");
     v46 = v1;
     v46->mUnk_00 = 0;
     v46->mUnk_04 = v46->mUnk_00;

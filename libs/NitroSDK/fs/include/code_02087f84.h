@@ -68,10 +68,10 @@ typedef enum ArchiveCommand {
 } ArchiveCommand;
 
 BOOL FS_CloseFile(FSFile *file);
-BOOL FS_OpenFile(FSFile *file, const u8 *path);
+BOOL FS_OpenFile(FSFile *file, const char *path);
 u32 OpenFileFast(FSFile *file, FSFileID fileId);
 u32 OpenFileDirect(FSFile *file, FSArchive *arc, u32 start, u32 end, u32 fileId);
-u32 ConvertPathToFileID(FSFileID *fileId, const u8 *path);
+u32 ConvertPathToFileID(FSFileID *fileId, const char *path);
 s32 ReadFileCore(FSFile *file, void *dst, s32 len, u32 isAsync);
 u32 FindPath(FSFile *file, const u8 *path, void *result, void *dir);
 void InitFile(FSFile *file);

@@ -79,10 +79,10 @@ void func_020efe44(struct Unk020efe44 *a0) {
     a0->mUnk_1d0 = 0;
     a0->mUnk_1d4 = 0x1000;
     func_020ff1b4(0xd);
-    v1 = func_020ff0dc(0xd, (u8 *) "/mainMenu.bnbl");
-    v2 = func_020ff0dc(0xd, (u8 *) "/mainMenu.bncl");
-    v3 = func_020ff0dc(0xd, (u8 *) "/fs_mainMenu_obj.nce.bncd");
-    v4 = func_020ff0dc(0xd, (u8 *) "/fs_mainMenu_obj.NCLR");
+    v1 = func_020ff0dc(0xd, "/mainMenu.bnbl");
+    v2 = func_020ff0dc(0xd, "/mainMenu.bncl");
+    v3 = func_020ff0dc(0xd, "/fs_mainMenu_obj.nce.bncd");
+    v4 = func_020ff0dc(0xd, "/fs_mainMenu_obj.NCLR");
     func_0210350c(2, v1);
     func_02103540(2, v2);
     func_0210334c(2, v3);
@@ -221,8 +221,7 @@ void func_020efa04(struct Unk020efe44 *a0) {
     a0->mUnk_00 = 0;
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_838 = 1;
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 1;
-    func_020ed458(0xd, (u8 *) "/fs_mainMenu_bg.NCLR", (u8 *) "/fs_mainMenu_bg.NCGR", (u8 *) "",
-                  (u8 *) "/fs_mainMenu_bg.NSCR");
+    func_020ed458(0xd, "/fs_mainMenu_bg.NCLR", "/fs_mainMenu_bg.NCGR", "", "/fs_mainMenu_bg.NSCR");
     if (data_02159eb4->mUnk_bc == 3) {
         func_021082b0(&a0->mUnk_130);
         func_021082b0(&a0->mUnk_150);

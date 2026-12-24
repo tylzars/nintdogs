@@ -43,8 +43,8 @@ extern u8 data_021442a0[];
 extern u8 data_021442a8[];
 extern u8 data_021442b0[];
 extern u8 data_021442b8[];
-extern u8 data_021442c0[];
-extern u8 data_021442d8[];
+extern char data_021442c0[];
+extern char data_021442d8[];
 extern struct Unk02159e88B *data_02159e88;
 
 void func_020d5a70(void);

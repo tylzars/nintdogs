@@ -8,7 +8,7 @@ struct Unk0200562c;
 struct Unk0209d90cW;
 
 extern void *data_02143cd4;
-extern u8 *data_02143cd8;
+extern char *data_02143cd8;
 extern char *data_02143cf0[5];
 extern char data_02143d04[];
 extern char data_02143d1c[];

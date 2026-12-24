@@ -117,11 +117,11 @@ void func_02106454(struct Unk02106454X *a0) {
     if (data_02159eb4->mUnk_a8 == 3) {
         func_020ff1b4(0x1a);
     }
-    v2 = func_020ff0dc(0x1b, (u8 *) "/home.bnbl");
-    v3 = func_020ff0dc(0x1b, (u8 *) "/home.bncl");
-    v4 = func_020ff0dc(0x1b, (u8 *) "/fs_home_obj.nce.bncd");
-    v5 = func_020ff0dc(0x1b, (u8 *) "/fs_home_obj.NCLR");
-    v6 = func_020ff0dc(0x1b, (u8 *) "/home.bnll");
+    v2 = func_020ff0dc(0x1b, "/home.bnbl");
+    v3 = func_020ff0dc(0x1b, "/home.bncl");
+    v4 = func_020ff0dc(0x1b, "/fs_home_obj.nce.bncd");
+    v5 = func_020ff0dc(0x1b, "/fs_home_obj.NCLR");
+    v6 = func_020ff0dc(0x1b, "/home.bnll");
     func_0210350c(2, v2);
     func_02103540(2, v3);
     func_0210334c(2, v4);
@@ -135,7 +135,7 @@ void func_02106454(struct Unk02106454X *a0) {
         v7->mUnk_54e8.mUnk_6b18.mUnk_838 = 1;
         data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 1;
     }
-    func_020ed458(0x1b, (u8 *) "/fs_home_bg.NCLR", (u8 *) "/fs_home_bg.NCGR", (u8 *) "", (u8 *) "/fs_home_bg.NSCR");
+    func_020ed458(0x1b, "/fs_home_bg.NCLR", "/fs_home_bg.NCGR", "", "/fs_home_bg.NSCR");
     func_02102608(2, 2);
     v8 = 0;
     a0->mUnk_00 = v8;

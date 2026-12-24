@@ -204,9 +204,9 @@ s32 func_ov009_0215a47c(void) {
     func_020055a4(&v2->mUnk_2c, 1, 0, 0, 0, 5, 1);
     func_020054f8(v2, 0xfc00);
     data_ov009_0215ad80 = func_ov009_0215ab00(v1);
-    v3 = func_020c7790((u8 *) "/ninlogo.NCGR");
-    v4 = func_020c7790((u8 *) "/ninlogo.NCLR");
-    v5 = func_020c7790((u8 *) "/ninlogo_nsc.bin");
+    v3 = func_020c7790("/ninlogo.NCGR");
+    v4 = func_020c7790("/ninlogo.NCLR");
+    v5 = func_020c7790("/ninlogo_nsc.bin");
     data_ov009_0215ad80->mUnk_f4 = func_02006b9c(v3);
     data_ov009_0215ad80->mUnk_f8 = func_02006b68(v4);
     data_ov009_0215ad80->mUnk_fc = v5;
@@ -221,9 +221,9 @@ s32 func_ov009_0215a47c(void) {
     data_ov009_0215ad80->mUnk_dc[0] = func_020c7184(v1, v19);
     data_ov009_0215ad80->mUnk_dc[1] = func_020c7184(v1, 4);
     data_ov009_0215ad80->mUnk_dc[2] = func_020c7184(v1, 0x1e2);
-    data_ov009_0215ad80->mUnk_ec = func_020c6ea0((u8 *) "wink_a.nsbtp");
+    data_ov009_0215ad80->mUnk_ec = func_020c6ea0("wink_a.nsbtp");
     func_020745a8((NNSG3dRenderObj *) data_ov009_0215ad80->mUnk_7c, v7);
-    func_0205ece8(b36, 0x10, (u8 *) "chest");
+    func_0205ece8(b36, 0x10, "chest");
     NNS_G3dGetResDictIdxByName(&v7->mNodeInfo, (u32 *) b36);
     func_ov009_0215a930((struct Unkov009_0215a930 *) v7, 0, 0);
     func_02003908(b20, v1, 4);

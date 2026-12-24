@@ -132,12 +132,12 @@ struct Unk02159e2c *func_ov019_0215ef64(void *a0) {
     struct Unk020c9990X *v8;
     struct Unk020c90bc b0;
 
-    v1 = func_020c7020(a0, (u8 *) "/Field/Test_Room.nsbmd");
-    v2 = func_020c7020(a0, (u8 *) "/Item/Model/Bwlg_b_a.nsbmd");
-    v3 = func_020c7020(a0, (u8 *) "/Item/Model/cube_a.nsbmd");
-    v4 = func_020c7020(a0, (u8 *) "/Item/Model/domino_a.nsbmd");
-    v5 = func_020c7020(a0, (u8 *) "/Item/Model/hoop_a.nsbmd");
-    v6 = func_020c7020(a0, (u8 *) "/Shadow/Dg_shadow.nsbmd");
+    v1 = func_020c7020(a0, "/Field/Test_Room.nsbmd");
+    v2 = func_020c7020(a0, "/Item/Model/Bwlg_b_a.nsbmd");
+    v3 = func_020c7020(a0, "/Item/Model/cube_a.nsbmd");
+    v4 = func_020c7020(a0, "/Item/Model/domino_a.nsbmd");
+    v5 = func_020c7020(a0, "/Item/Model/hoop_a.nsbmd");
+    v6 = func_020c7020(a0, "/Shadow/Dg_shadow.nsbmd");
     func_020c9304(a0);
     data_ov019_0215f6b4 = func_020ca3a8(a0, v1);
     data_ov019_0215f6b0 = func_020ca3a8(a0, v2);

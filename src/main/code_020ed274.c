@@ -139,7 +139,7 @@ static inline struct Unk02102c34X *func_020ed2fc_inline(s32 a0) {
     return &data_02159eb4->mUnk_1dec[a0];
 }
 
-s32 func_020ed458(s32 a0, u8 *a1, u8 *a2, u8 *a3, u8 *a4) {
+s32 func_020ed458(s32 a0, char *a1, char *a2, char *a3, char *a4) {
     s32 v5;
     struct Unk020ed2fcZ *v1;
     NNSG2dBinaryFileHeader *v2;
@@ -172,7 +172,7 @@ s32 func_020ed458(s32 a0, u8 *a1, u8 *a2, u8 *a3, u8 *a4) {
     return 1;
 }
 
-s32 func_020ed370(s32 a0, u8 *a1, u8 *a2, u8 *a3, u8 *a4) {
+s32 func_020ed370(s32 a0, char *a1, char *a2, char *a3, char *a4) {
     NNSG2dBinaryFileHeader *v2;
     NNSG2dBinaryFileHeader *v3;
     struct Unk0214cf5cB *v4;
@@ -206,7 +206,7 @@ s32 func_020ed370(s32 a0, u8 *a1, u8 *a2, u8 *a3, u8 *a4) {
     return 1;
 }
 
-s32 func_020ed2fc(s32 a0, u8 *a1, s32 a2) {
+s32 func_020ed2fc(s32 a0, char *a1, s32 a2) {
     struct Unk020ed2fcZ *v1;
     s32 b0;
 

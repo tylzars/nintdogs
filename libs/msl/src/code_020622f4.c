@@ -36,67 +36,67 @@ void func_02062b50(struct Unk02063494Z *param_1, s32 a1) {
 
     switch (a1) {
         case -0x40:
-            func_02062f30(param_1, (u8 *) "542101086242752217003726400434970855712890625", -0x14);
+            func_02062f30(param_1, "542101086242752217003726400434970855712890625", -0x14);
             return;
         case -0x35:
-            func_02062f30(param_1, (u8 *) "11102230246251565404236316680908203125", -0x10);
+            func_02062f30(param_1, "11102230246251565404236316680908203125", -0x10);
             return;
         case -0x20:
-            func_02062f30(param_1, (u8 *) "23283064365386962890625", -0xa);
+            func_02062f30(param_1, "23283064365386962890625", -0xa);
             return;
         case -0x10:
-            func_02062f30(param_1, (u8 *) "152587890625", -5);
+            func_02062f30(param_1, "152587890625", -5);
             return;
         case -8:
-            func_02062f30(param_1, (u8 *) "390625", -3);
+            func_02062f30(param_1, "390625", -3);
             return;
         case -7:
-            func_02062f30(param_1, (u8 *) "78125", -3);
+            func_02062f30(param_1, "78125", -3);
             return;
         case -6:
-            func_02062f30(param_1, (u8 *) "15625", -2);
+            func_02062f30(param_1, "15625", -2);
             return;
         case -5:
-            func_02062f30(param_1, (u8 *) "3125", -2);
+            func_02062f30(param_1, "3125", -2);
             return;
         case -4:
-            func_02062f30(param_1, (u8 *) "625", -2);
+            func_02062f30(param_1, "625", -2);
             return;
         case -3:
-            func_02062f30(param_1, (u8 *) "125", -1);
+            func_02062f30(param_1, "125", -1);
             return;
         case -2:
-            func_02062f30(param_1, (u8 *) "25", -1);
+            func_02062f30(param_1, "25", -1);
             return;
         case -1:
-            func_02062f30(param_1, (u8 *) "5", -1);
+            func_02062f30(param_1, "5", -1);
             return;
         case 0:
-            func_02062f30(param_1, (u8 *) "1", 0);
+            func_02062f30(param_1, "1", 0);
             return;
         case 1:
-            func_02062f30(param_1, (u8 *) "2", 0);
+            func_02062f30(param_1, "2", 0);
             return;
         case 2:
-            func_02062f30(param_1, (u8 *) "4", 0);
+            func_02062f30(param_1, "4", 0);
             return;
         case 3:
-            func_02062f30(param_1, (u8 *) "8", 0);
+            func_02062f30(param_1, "8", 0);
             return;
         case 4:
-            func_02062f30(param_1, (u8 *) "16", 1);
+            func_02062f30(param_1, "16", 1);
             return;
         case 5:
-            func_02062f30(param_1, (u8 *) "32", 1);
+            func_02062f30(param_1, "32", 1);
             return;
         case 6:
-            func_02062f30(param_1, (u8 *) "64", 1);
+            func_02062f30(param_1, "64", 1);
             return;
         case 7:
-            func_02062f30(param_1, (u8 *) "128", 2);
+            func_02062f30(param_1, "128", 2);
             return;
         case 8:
-            func_02062f30(param_1, (u8 *) "256", 2);
+            func_02062f30(param_1, "256", 2);
             return;
         default:
             func_02062b50(&b0, (s32) (a1 + ((u32) (a1 & 0x80000000) >> 31)) >> 1);
@@ -104,9 +104,9 @@ void func_02062b50(struct Unk02063494Z *param_1, s32 a1) {
             if (a1 & 1) {
                 b38 = *param_1;
                 if (a1 > 0) {
-                    func_02062f30(&b0, (u8 *) "2", 0);
+                    func_02062f30(&b0, "2", 0);
                 } else {
-                    func_02062f30(&b0, (u8 *) "5", -1);
+                    func_02062f30(&b0, "5", -1);
                 }
                 func_0206306c(param_1, &b38, &b0);
             }

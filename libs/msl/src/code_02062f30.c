@@ -166,24 +166,26 @@ l1:
     func_02063520(a0, a0->mUnk_04);
 }
 
-void func_02062f30(struct Unk02063494Z *a0, const u8 *a1, s16 a2) {
+void func_02062f30(struct Unk02063494Z *a0, const char *a1, s16 a2) {
     s32 i;
+    const u8 *v2;
     const u8 *v1;
 
+    v2 = (const u8 *) a1;
     a0->mUnk_02 = a2;
     a0->mUnk_00 = 0;
-    for (i = 0; i < 0x20 && *a1 != 0;) {
-        a0->mUnk_05[i++] = *a1++ - '0';
+    for (i = 0; i < 0x20 && *v2 != 0;) {
+        a0->mUnk_05[i++] = *v2++ - '0';
     }
     a0->mUnk_04 = i;
-    if (*a1 == 0) {
+    if (*v2 == 0) {
         return;
     }
-    if (*a1 < 5) {
+    if (*v2 < 5) {
         return;
     }
-    if (*a1 <= 5) {
-        for (v1 = a1 + 1; *v1 != 0; v1++) {
+    if (*v2 <= 5) {
+        for (v1 = v2 + 1; *v1 != 0; v1++) {
             if (*v1 != '0') {
                 goto l1;
             }

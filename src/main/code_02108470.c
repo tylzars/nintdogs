@@ -56,20 +56,17 @@ void func_0210885c(s32 a0, struct Unk02108514 *a1) {
     v1 = a1->mUnk_38;
     switch (v1) {
         case 1:
-            func_020ed370(a0, (u8 *) "/ds_point_bg.NCLR", (u8 *) "/ds_point_bg.NCGR", (u8 *) "/ds_point_bg_01.NSCR",
-                          (u8 *) "/ds_point_bg_01.NSCR");
+            func_020ed370(a0, "/ds_point_bg.NCLR", "/ds_point_bg.NCGR", "/ds_point_bg_01.NSCR", "/ds_point_bg_01.NSCR");
             func_020f4c3c();
             a1->mUnk_3c = 0x78;
             break;
         case 2:
-            func_020ed370(a0, (u8 *) "/ds_point_bg.NCLR", (u8 *) "/ds_point_bg.NCGR", (u8 *) "/ds_point_bg_02.NSCR",
-                          (u8 *) "/ds_point_bg_02.NSCR");
+            func_020ed370(a0, "/ds_point_bg.NCLR", "/ds_point_bg.NCGR", "/ds_point_bg_02.NSCR", "/ds_point_bg_02.NSCR");
             func_020f4c2c();
             a1->mUnk_3c = 0x78;
             break;
         case 3:
-            func_020ed370(a0, (u8 *) "/ds_point_bg.NCLR", (u8 *) "/ds_point_bg.NCGR", (u8 *) "/ds_point_bg_03.NSCR",
-                          (u8 *) "/ds_point_bg_03.NSCR");
+            func_020ed370(a0, "/ds_point_bg.NCLR", "/ds_point_bg.NCGR", "/ds_point_bg_03.NSCR", "/ds_point_bg_03.NSCR");
             v2 = func_020fad20();
             switch (v2) {
                 case 1:
@@ -101,11 +98,11 @@ void func_021086a4(struct Unk021086a4Z *a0) {
     a0->mUnk_38 = 0;
     a0->mUnk_3c = 0;
     a0->mUnk_150 = 0;
-    v1 = func_020ff0dc(0, (u8 *) "/ds_point.bnbl");
-    v2 = func_020ff0dc(0, (u8 *) "/ds_point.bncl");
-    v3 = func_020ff0dc(0, (u8 *) "/ds_point.bnll");
-    v4 = func_020ff0dc(0, (u8 *) "/ds_point_obj.nce.bncd");
-    v5 = func_020ff0dc(0, (u8 *) "/ds_point_obj.NCLR");
+    v1 = func_020ff0dc(0, "/ds_point.bnbl");
+    v2 = func_020ff0dc(0, "/ds_point.bncl");
+    v3 = func_020ff0dc(0, "/ds_point.bnll");
+    v4 = func_020ff0dc(0, "/ds_point_obj.nce.bncd");
+    v5 = func_020ff0dc(0, "/ds_point_obj.NCLR");
     func_0210350c(0, v1);
     func_02103540(0, v2);
     func_021034d8(0, v3);

@@ -201,20 +201,16 @@ void func_020fbcb0(s32 a0, struct Unk020fbcb0 *a1) {
     }
     switch (v1) {
         case 1:
-            func_020ed370(0, (u8 *) "/dc_end.NCLR", (u8 *) "/dc_end_1st.NCGR", (u8 *) "/dc_end_1st_1.NSCR",
-                          (u8 *) "/dc_end_1st_2.NSCR");
+            func_020ed370(0, "/dc_end.NCLR", "/dc_end_1st.NCGR", "/dc_end_1st_1.NSCR", "/dc_end_1st_2.NSCR");
             return;
         case 2:
-            func_020ed370(0, (u8 *) "/dc_end.NCLR", (u8 *) "/dc_end_2nd.NCGR", (u8 *) "/dc_end_2nd_1.NSCR",
-                          (u8 *) "/dc_end_2nd_2.NSCR");
+            func_020ed370(0, "/dc_end.NCLR", "/dc_end_2nd.NCGR", "/dc_end_2nd_1.NSCR", "/dc_end_2nd_2.NSCR");
             return;
         case 3:
-            func_020ed370(0, (u8 *) "/dc_end.NCLR", (u8 *) "/dc_end_3rd.NCGR", (u8 *) "/dc_end_3rd_1.NSCR",
-                          (u8 *) "/dc_end_3rd_2.NSCR");
+            func_020ed370(0, "/dc_end.NCLR", "/dc_end_3rd.NCGR", "/dc_end_3rd_1.NSCR", "/dc_end_3rd_2.NSCR");
             return;
         case 4:
-            func_020ed370(0, (u8 *) "/dc_end.NCLR", (u8 *) "/dc_end_4.NCGR", (u8 *) "/dc_end_4.NSCR",
-                          (u8 *) "/dc_end_4.NSCR");
+            func_020ed370(0, "/dc_end.NCLR", "/dc_end_4.NCGR", "/dc_end_4.NSCR", "/dc_end_4.NSCR");
             return;
         case 0:
         default:

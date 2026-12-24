@@ -31,7 +31,7 @@ struct Unk02114698B {
 };
 
 struct Unk02114820 {
-    /* 0 */ u8 *mUnk_00;
+    /* 0 */ char *mUnk_00;
     /* 4 */ NNSG3dResFileHeader *mUnk_04;
     /* 8 */ struct Unk02114820B *mUnk_08;
 };

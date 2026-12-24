@@ -1,5 +1,6 @@
 #include "code_02071e20.h"
 #include "code_02070f98.h"
+#include "code_02087f84.h"
 
 void NNS_FndInitList(NNSFndList *list, u16 offset);
 void func_02072190(NNSFndList *a0);
@@ -11,7 +12,6 @@ void SND_WaitForCommandProc(u32 tag);
 extern NNSSndArc *sCurrent;
 void InitFile(FSFile *file);
 u32 OpenFileFast(FSFile *file, FSFileID fileId);
-u32 ConvertPathToFileID(FSFileID *fileId, const u8 *path);
 void InfoDisposeCallback(void *mem, u32 size, void *data1, u32 data2);
 void FatDisposeCallback(void *mem, u32 size, void *data1, u32 data2);
 void SymbolDisposeCallback(void *mem, u32 size, void *data1, u32 data2);
@@ -45,7 +45,7 @@ void EraseSync(void) {
     SND_WaitForCommandProc(pendingTag);
 }
 
-void ArcInit(NNSSndArc *arc, const u8 *filePath, NNSSndHeap *heap, BOOL symbolLoadFlag) {
+void ArcInit(NNSSndArc *arc, const char *filePath, NNSSndHeap *heap, BOOL symbolLoadFlag) {
     arc->mInfo = NULL;
     arc->mFat = NULL;
     arc->mSymbol = NULL;

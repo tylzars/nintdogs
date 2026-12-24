@@ -88,7 +88,7 @@ void func_020f01e8(void) {
 }
 
 void func_020f01a8(void) {
-    func_020ed458(0, (u8 *) "/note01.NCLR", (u8 *) "/note01.NCGR", (u8 *) "", (u8 *) "/note01_nsc.bin");
+    func_020ed458(0, "/note01.NCLR", "/note01.NCGR", "", "/note01_nsc.bin");
 }
 
 void func_020f01a4(void) {}

@@ -18,5 +18,5 @@ void func_020c7ab8(void *a0, s32 a1);
 void func_020c7a6c(void *a0, s32 a1);
 void *func_020c7a3c(void *a0, s32 a1);
 u32 func_020c7a14(FSFile *a0, FSFileID a1);
-void *func_020c79a0(struct Unk0207d42cB **a0, u8 *a1);
-FSArchive *func_020c78f4(void *a0, void *a1, u8 *a2);
+void *func_020c79a0(struct Unk0207d42cB **a0, char *a1);
+FSArchive *func_020c78f4(void *a0, void *a1, char *a2);

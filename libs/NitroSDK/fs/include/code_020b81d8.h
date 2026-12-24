@@ -13,8 +13,8 @@ struct Unk020b8774B;
 struct Unk02155638;
 
 extern s32 data_0213eec0;
-extern u8 data_0213eec4[];
-extern u8 data_0213eed0[];
+extern char data_0213eec4[];
+extern char data_0213eed0[];
 
 s32 func_020b81d8(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8);
 s32 func_020b8384(s32 a0, s32 a1, s32 a2, s32 a3);

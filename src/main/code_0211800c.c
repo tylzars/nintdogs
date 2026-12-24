@@ -26,7 +26,7 @@ const u32 data_021317ec[4] = {0x6d757264, 0, 0, 0};
 
 void func_0211800c(struct Unk021249c8 *a0, struct Unk0207d42cB **a1) {
     struct Unk02117e08 *v1;
-    u8 b0[64];
+    char b0[64];
 
     a0->mUnk_1f4 = (s32(*)()) func_02117eb4;
     a0->mUnk_1f8 = (s32(*)()) func_021178b0;

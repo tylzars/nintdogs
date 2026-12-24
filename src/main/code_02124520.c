@@ -70,11 +70,11 @@ void func_02124520(struct Unk0212375c *a0) {
         a0->mUnk_8c[v1] = 0;
     }
     func_020ff1b4(0x17);
-    v5 = func_020ff0dc(0x17, (u8 *) "/bestRecords.bnbl");
-    v6 = func_020ff0dc(0x17, (u8 *) "/bestRecords.bncl");
-    v7 = func_020ff0dc(0x17, (u8 *) "/fs_bestRecords_obj.nce.bncd");
-    v8 = func_020ff0dc(0x17, (u8 *) "/bestRecords.bnll");
-    v9 = func_020ff0dc(0x17, (u8 *) "/fs_bestRecords_obj.NCLR");
+    v5 = func_020ff0dc(0x17, "/bestRecords.bnbl");
+    v6 = func_020ff0dc(0x17, "/bestRecords.bncl");
+    v7 = func_020ff0dc(0x17, "/fs_bestRecords_obj.nce.bncd");
+    v8 = func_020ff0dc(0x17, "/bestRecords.bnll");
+    v9 = func_020ff0dc(0x17, "/fs_bestRecords_obj.NCLR");
     func_0210350c(2, v5);
     func_02103540(2, v6);
     func_0210334c(2, v7);
@@ -87,8 +87,8 @@ void func_02124520(struct Unk0212375c *a0) {
     }
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_838 = 4;
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 0;
-    func_020ed458(0x17, (u8 *) "/fs_bestRecords_bg.NCLR", (u8 *) "/fs_bestRecords_bg.NCGR",
-                  (u8 *) "/fs_bestRecords_bg.NSCR", (u8 *) "/fs_option_bg.NSCR");
+    func_020ed458(0x17, "/fs_bestRecords_bg.NCLR", "/fs_bestRecords_bg.NCGR", "/fs_bestRecords_bg.NSCR",
+                  "/fs_option_bg.NSCR");
     a0->mUnk_4c = func_0210303c(2, 0x1b) << 0xc;
     for (v1 = 0; v1 < 3; v1++) {
         a0->mUnk_40[v1] = func_0210303c(2, data_02131a80[v1]) << 0xc;

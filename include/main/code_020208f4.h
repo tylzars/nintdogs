@@ -39,11 +39,11 @@ struct Unk0206ab00;
 struct Unk02081174;
 struct Unk0214da84;
 
-extern u8 data_02139c0c[];
-extern u8 data_02139bf8[];
-extern u8 data_02139c9c[];
-extern u8 data_02139c5c[];
-extern u8 data_02139c84[];
+extern char data_02139c0c[];
+extern char data_02139bf8[];
+extern char data_02139c9c[];
+extern char data_02139c5c[];
+extern char data_02139c84[];
 
 s32 func_020219c8(struct Unk0200cf88 *a0);
 void func_02021f98(void);
@@ -2592,7 +2592,7 @@ struct Unk0215a078B {
     /* 8 */ struct Unk021153a0 *mUnk_08[1];
 };
 
-extern u8 *data_02139ccc[];
+extern char *data_02139ccc[];
 
 void func_0203de80(struct Unk0200cf88 *a0);
 void func_0203df68(struct Unk0200cf88 *a0, s32 a1);
@@ -2998,13 +2998,13 @@ struct Unk0203ec80E {
 s32 MTX_Scale43_(void *a0, s32 a1, s32 a2, s32 a3);
 extern s32 data_02139a48;
 extern s16 data_02139ab4[];
-extern u8 data_02139b08[];
-extern u8 data_02139b18[];
-extern u8 data_02139b28[];
-extern u8 data_02139b38[];
-extern u8 data_02139b48[];
-extern u8 data_02139b58[];
-extern u8 *data_02139ce4[];
+extern char data_02139b08[];
+extern char data_02139b18[];
+extern char data_02139b28[];
+extern char data_02139b38[];
+extern char data_02139b48[];
+extern char data_02139b58[];
+extern char *data_02139ce4[];
 extern struct Unk0203ec80K data_0213a47c[25];
 
 void func_0203ec80(struct Unk0203ec80E *a0, s32 a1);

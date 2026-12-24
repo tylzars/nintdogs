@@ -1,8 +1,8 @@
 #include "code_02087f84.h"
+#include "code_02087cd8.h"
 
 extern u32 is_init;
 void FSi_InitRom(u32 dmaNo);
-FSArchive *FS_FindArchive(const u8 *name, s32 nameLen);
 u32 func_02087880(FSFile *a0, u32 a1);
 extern FileCommandData gCurrentDirectory;
 BOOL func_02087edc(FSFile *a0);
@@ -44,7 +44,7 @@ u32 FindPath(FSFile *file, const u8 *path, void *result, void *dir) {
                 break;
             }
             if (path[nameLen] == ':') {
-                arc = FS_FindArchive(path, nameLen);
+                arc = FS_FindArchive((const char *) path, nameLen);
                 if (arc == 0) {
                     return 0;
                 }
@@ -103,11 +103,11 @@ s32 ReadFileCore(FSFile *file, void *dst, s32 len, u32 isAsync) {
     return len;
 }
 
-u32 ConvertPathToFileID(FSFileID *fileId, const u8 *path) {
+u32 ConvertPathToFileID(FSFileID *fileId, const char *path) {
     FSFile file;
 
     InitFile(&file);
-    return FindPath(&file, path, fileId, 0) != 0;
+    return FindPath(&file, (const u8 *) path, fileId, 0) != 0;
 }
 
 u32 OpenFileDirect(FSFile *file, FSArchive *arc, u32 start, u32 end, u32 fileId) {
@@ -137,7 +137,7 @@ u32 OpenFileFast(FSFile *file, FSFileID fileId) {
     return 1;
 }
 
-BOOL FS_OpenFile(FSFile *file, const u8 *path) {
+BOOL FS_OpenFile(FSFile *file, const char *path) {
     FSFileID fileID;
 
     if (ConvertPathToFileID(&fileID, path) != 0) {

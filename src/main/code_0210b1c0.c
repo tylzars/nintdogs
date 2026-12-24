@@ -63,9 +63,9 @@ void func_0210b284(struct Unk0210b284 *a0) {
 
     a0->mUnk_04 = 0;
     a0->mUnk_00 = 0;
-    v1 = func_020ff0dc(0, (u8 *) "/count_txt.bncl");
-    v2 = func_020ff0dc(0, (u8 *) "/count_txt.nce.bncd");
-    v3 = func_020ff0dc(0, (u8 *) "/count_txt.NCLR");
+    v1 = func_020ff0dc(0, "/count_txt.bncl");
+    v2 = func_020ff0dc(0, "/count_txt.nce.bncd");
+    v3 = func_020ff0dc(0, "/count_txt.NCLR");
     func_0210350c(0, 0);
     func_02103540(0, v1);
     func_0210334c(0, v2);

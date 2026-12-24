@@ -26,8 +26,8 @@
 #include "sin_cos_table.h"
 
 s32 data_0213eec0 = 0x3c;
-u8 data_0213eec4[12] = "/title1.dgc";
-u8 data_0213eed0[12] = "/title2.dgc";
+char data_0213eec4[12] = "/title1.dgc";
+char data_0213eed0[12] = "/title2.dgc";
 
 void func_020b89d8(struct Unk020b89fc *a0, s32 a1) {
     func_02044980(0);

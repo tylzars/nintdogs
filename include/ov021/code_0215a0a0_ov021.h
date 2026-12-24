@@ -23,9 +23,9 @@ struct Unkov021_0215a4b4V {
     /* 1c */ struct Unkov021_0215a624Z mUnk_1c[6];
 };
 
-extern u8 data_ov021_0215a700[];
-extern u8 data_ov021_0215a70c[];
-extern u8 data_ov021_0215a718[];
+extern char data_ov021_0215a700[];
+extern char data_ov021_0215a70c[];
+extern char data_ov021_0215a718[];
 extern struct Unkov021_0215a4b4V *data_ov021_0215a740;
 
 s32 func_ov021_0215a0a0(void);

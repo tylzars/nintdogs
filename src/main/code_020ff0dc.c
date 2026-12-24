@@ -45,17 +45,16 @@
 #include "screen_data_unpack.h"
 #include "main/data_02146408.h"
 
-u8 *data_021456a4[10] = {(u8 *) "og0", (u8 *) "og1", (u8 *) "og2", (u8 *) "og3", (u8 *) "og4",
-                         (u8 *) "og5", (u8 *) "og6", (u8 *) "og7", (u8 *) "og8", (u8 *) "og9"};
+char *data_021456a4[10] = {"og0", "og1", "og2", "og3", "og4", "og5", "og6", "og7", "og8", "og9"};
 
-NNSG2dBinaryFileHeader *func_020ff0dc(s32 a0, u8 *a1) {
+NNSG2dBinaryFileHeader *func_020ff0dc(s32 a0, char *a1) {
     NNSG2dBinaryFileHeader *v1;
     NNSG2dBinaryFileHeader *v2;
     s32 v3;
-    u8 b0[68];
+    char b0[68];
 
     v1 = 0;
-    if (*a1 == 0) {
+    if ((u8) *a1 == 0) {
         return v1;
     }
     if (a0 == 0) {

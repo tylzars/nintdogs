@@ -557,7 +557,7 @@ s32 func_0208bad4(struct Unk0208bad4Y *a0, s32 a1) {
                 data_02154300.mUnk_00 = a1;
                 v3->mUnk_58 = -1;
                 InitFile((FSFile *) (&b12));
-                if (FS_OpenFile((FSFile *) (&b12), (u8 *) v30) != 0) {
+                if (FS_OpenFile((FSFile *) (&b12), (char *) v30) != 0) {
                     v10 = (struct Unk02140fe8 *) (b12.mUnk_24 - b12.mUnk_20);
                     v11 = NNS_SndHeapAlloc(v8, (u32) v10, 0, 0, 0);
                     func_02087e70((FSFile *) &b12, v11, (s32) v10);

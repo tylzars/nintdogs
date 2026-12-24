@@ -84,9 +84,9 @@ void func_020f1294(void) {
     NNSG2dBinaryFileHeader *v2;
     void *v3;
 
-    v1 = func_020ff0dc(0, (u8 *) "/consoleStat.bnbl");
-    v2 = func_020ff0dc(0, (u8 *) "/consoleStat.bncl");
-    v3 = func_020ff0dc(0, (u8 *) "/consoleStat.nce.bncd");
+    v1 = func_020ff0dc(0, "/consoleStat.bnbl");
+    v2 = func_020ff0dc(0, "/consoleStat.bncl");
+    v3 = func_020ff0dc(0, "/consoleStat.nce.bncd");
     func_0210350c(2, v1);
     func_02103540(2, v2);
     func_0210334c(2, v3);
