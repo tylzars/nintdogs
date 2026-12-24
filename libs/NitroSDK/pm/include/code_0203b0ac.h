@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "code_0201d674.h"
 #include "code_020073e4.h"
 #include "code_02028490.h"
 
@@ -65,9 +66,6 @@ s32 func_0203b920(struct Unk02027f7c *a0);
 struct Unk0200cf88;
 struct Unk0200e890;
 struct Unk02012dc8;
-struct Unk0201d674;
-struct Unk0201da3c;
-struct Unk0201db2c;
 struct Unk0201e570;
 struct Unk020258ac;
 struct Unk02025964;
@@ -1118,8 +1116,6 @@ void func_0201ddbc(struct Unk02025bfc *a0);
 void func_0201dd30(struct Unk02025bfc *a0);
 void func_0201dca4(struct Unk02025bfc *a0);
 void func_0201dc18(struct Unk02025bfc *a0);
-void func_0201db2c(struct Unk0201db2c *a0);
-void func_0201da3c(struct Unk0201da3c *a0);
 void func_0201da04(struct Unk02025bfc *a0);
 void func_ov003_0216ce08(struct Unk02025bfc *a0);
 void func_ov003_0216cdb0(struct Unk02025bfc *a0);
@@ -1220,7 +1216,6 @@ void func_0201d838(struct Unk02025bfc *a0);
 void func_0201d808(struct Unk02025bfc *a0);
 void func_0201d7d8(struct Unk02025bfc *a0);
 void func_0201d788(struct Unk02025bfc *a0);
-void func_0201d674(struct Unk0201d674 *a0);
 void func_0201d630(struct Unk02025bfc *a0);
 void func_0201d580(void *a0);
 void func_0201d528(struct Unk02025bfc *a0);

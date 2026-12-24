@@ -4,9 +4,7 @@
 #include "sound_archive_open_and_lookup.h"
 #include "model_set_and_texture_getters.h"
 
-struct Unk0201d674;
-struct Unk0201da3c;
-struct Unk0201db2c;
+struct Unk0200cf88;
 struct Unk02025bfc;
 struct Unk020c8b58;
 struct Unk020c8b58B;
@@ -15,63 +13,6 @@ struct Unk021249c8;
 struct Unk021555f8B;
 struct Unk02159e0c;
 struct Unk020ca23cZ;
-
-struct Unk0201d674 {
-    /* 000 */ u8 pad_00[0x93];
-    /* 093 */ u8 mUnk_93;
-    /* 094 */ u8 pad_94[0x4];
-    /* 098 */ u8 mUnk_98;
-    /* 099 */ u8 pad_99[0xb9];
-    /* 152 */ u16 mUnk_152;
-    /* 154 */ u8 pad_154[0x118];
-    /* 26c */ s32 mUnk_26c;
-    /* 270 */ u8 pad_270[0x4];
-    /* 274 */ s32 mUnk_274;
-};
-
-struct Unk0201da3c {
-    /* 000 */ u8 pad_00[0x97];
-    /* 097 */ u8 mUnk_97;
-    /* 098 */ u8 pad_98[0xb];
-    /* 0a3 */ u8 mUnk_a3;
-    /* 0a4 */ u8 pad_a4[0x2];
-    /* 0a6 */ u8 mUnk_a6;
-    /* 0a7 */ u8 pad_a7[0x4b];
-    /* 0f2 */ s16 mUnk_f2;
-    /* 0f4 */ u8 pad_f4[0x5e];
-    /* 152 */ u16 mUnk_152;
-    /* 154 */ u8 pad_154[0x38];
-    /* 18c */ s32 mUnk_18c;
-    /* 190 */ u8 pad_190[0x4];
-    /* 194 */ s32 mUnk_194;
-    /* 198 */ u8 pad_198[0xc4];
-    /* 25c */ s32 mUnk_25c;
-    /* 260 */ s32 mUnk_260;
-    /* 264 */ s32 mUnk_264;
-    /* 268 */ s32 mUnk_268;
-};
-
-struct Unk0201db2c {
-    /* 000 */ u8 pad_00[0x97];
-    /* 097 */ u8 mUnk_97;
-    /* 098 */ u8 pad_98[0xb];
-    /* 0a3 */ u8 mUnk_a3;
-    /* 0a4 */ u8 pad_a4[0x2];
-    /* 0a6 */ u8 mUnk_a6;
-    /* 0a7 */ u8 pad_a7[0x4b];
-    /* 0f2 */ s16 mUnk_f2;
-    /* 0f4 */ u8 pad_f4[0x5e];
-    /* 152 */ u16 mUnk_152;
-    /* 154 */ u8 pad_154[0x38];
-    /* 18c */ s32 mUnk_18c;
-    /* 190 */ u8 pad_190[0x4];
-    /* 194 */ s32 mUnk_194;
-    /* 198 */ u8 pad_198[0xc4];
-    /* 25c */ s32 mUnk_25c;
-    /* 260 */ s32 mUnk_260;
-    /* 264 */ s32 mUnk_264;
-    /* 268 */ s32 mUnk_268;
-};
 
 struct Unk020c8b58 {
     /* 00 */ FSFile mUnk_00;
@@ -128,7 +69,7 @@ struct Unk02159e0c {
 
 extern struct Unk021555f8B *data_021555f8;
 
-void func_0201d674(struct Unk0201d674 *a0);
+void func_0201d674(struct Unk02025bfc *a0);
 void func_0201d788(struct Unk02025bfc *a0);
 void func_0201d7d8(struct Unk02025bfc *a0);
 void func_0201d808(struct Unk02025bfc *a0);
@@ -142,8 +83,8 @@ void func_0201d974(struct Unk02025bfc *a0);
 void func_0201d9a8(struct Unk02025bfc *a0);
 void func_0201d9dc(struct Unk02025bfc *a0);
 void func_0201da04(struct Unk02025bfc *a0);
-void func_0201da3c(struct Unk0201da3c *a0);
-void func_0201db2c(struct Unk0201db2c *a0);
+void func_0201da3c(struct Unk0200cf88 *a0);
+void func_0201db2c(struct Unk0200cf88 *a0);
 void func_0201dc18(struct Unk02025bfc *a0);
 void func_0201dca4(struct Unk02025bfc *a0);
 void func_0201dd30(struct Unk02025bfc *a0);
