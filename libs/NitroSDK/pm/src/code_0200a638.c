@@ -37,8 +37,8 @@ BOOL func_0200a638(const Vec3 *a0, const Vec3 *a1, s32 a2, Vec3 *a3, const Vec3 
         return FALSE;
     }
     v9 = (a5 >> 4) * 2;
-    v10 = ((s16 *) data_02124e64)[v9 + 1];
-    v9 = ((s16 *) data_02124e64)[v9];
+    v10 = data_02124e64->mUnk_00[v9 + 1];
+    v9 = data_02124e64->mUnk_00[v9];
     if (!func_0200b270(a1, a4, v9, v10, a7, a8)) {
         return FALSE;
     }

@@ -3,6 +3,6 @@
 #include "types.h"
 
 extern s32 gClearImageLoadBankMask;
-extern s32 gClearImageLoadBase;
+extern u8 *gClearImageLoadBase;
 
 void func_0206bd0c(void);

@@ -87,6 +87,7 @@
 #define reg_G3_POLYGON_ATTR (*(vu32 *) 0x040004a4)
 #define reg_G3_TEXIMAGE_PARAM (*(vu32 *) 0x040004a8)
 #define reg_G3_TEXPLTT_BASE (*(vu32 *) 0x040004ac)
+#define reg_G3_SHININESS (*(vu32 *) 0x040004d0)
 #define reg_G3_END_VTXS (*(vu32 *) 0x04000504)
 #define reg_G3_SWAP_BUFFERS (*(vu32 *) 0x04000540)
 #define reg_G3X_GXSTAT (*(vu32 *) 0x04000600)
@@ -112,12 +113,21 @@
 #define reg_PXI_RECV_FIFO (*(vu32 *) 0x04100000)
 #define reg_MI_MCD1 (*(vu32 *) 0x04100010)
 #define HW_BG_PLTT 0x05000000
+#define HW_BG_VRAM 0x06000000
 #define HW_BUTTON_XY_BUF ((vu16 *) 0x27fffa8)
 #define HW_DB_BG_PLTT 0x05000400
 #define HW_DB_BG_VRAM 0x06200000
 #define HW_DB_OAM 0x07000400
+#define HW_DB_OBJ_PLTT 0x05000600
+#define HW_DB_OBJ_VRAM 0x06600000
 #define HW_LCDC_VRAM_A 0x06800000
+#define HW_LCDC_VRAM_B 0x06820000
+#define HW_LCDC_VRAM_C 0x06840000
+#define HW_LCDC_VRAM_H 0x06898000
+#define HW_LCDC_VRAM_I 0x068a0000
 #define HW_OAM 0x07000000
+#define HW_OBJ_PLTT 0x05000200
+#define HW_OBJ_VRAM 0x06400000
 #define HW_REAL_TIME_CLOCK_BUF 0x027ffde8
 #define PAD_DETECT_FOLD_MASK 0x8000
 #define REG_CP_DIVCNT_BUSY_MASK 0x8000

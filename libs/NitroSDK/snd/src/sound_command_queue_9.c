@@ -5,7 +5,7 @@
 extern SNDCommand *sFreeList;
 extern u32 sFinishedTag;
 SNDCommand *func_020c58a0(u32 a0);
-extern u8 sSharedWork[640];
+extern SNDSharedWork sSharedWork;
 extern SNDCommand *sReserveList;
 extern s32 sWaitingCommandListQueueWrite;
 void func_020c53a8(void);
@@ -17,7 +17,7 @@ extern s32 sWaitingCommandListCount;
 extern u32 sCurrentTag;
 extern SNDSharedWork *SNDi_SharedWork;
 
-u8 sSharedWork[640];
+SNDSharedWork sSharedWork;
 
 void SND_CommandInit(void) {
     SNDCommand *c;
@@ -37,8 +37,8 @@ void SND_CommandInit(void) {
     sWaitingCommandListQueueWrite = 0;
     sCurrentTag = 1;
     sFinishedTag = 0;
-    SNDi_SharedWork = (SNDSharedWork *) sSharedWork;
-    SNDi_InitSharedWork((SNDSharedWork *) sSharedWork);
+    SNDi_SharedWork = &sSharedWork;
+    SNDi_InitSharedWork(&sSharedWork);
     c = func_020c58a0(1);
     if (c == 0) {
         return;

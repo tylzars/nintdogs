@@ -1,5 +1,6 @@
 #include "code_0206906c.h"
 #include "code_02068744.h"
+#include "registers.h"
 
 extern VramBankMasks gVramBankMasks;
 
@@ -12,7 +13,7 @@ void *G2_GetBG0ScrPtr(void) {
     control &= 0x1f00;
     offset <<= 16;
     control = (s32) control >> 8;
-    return (void *) (offset + 0x6000000 + (control << 11));
+    return (void *) (offset + HW_BG_VRAM + (control << 11));
 }
 
 void *G2S_GetBG0ScrPtr(void) {
@@ -21,7 +22,7 @@ void *G2S_GetBG0ScrPtr(void) {
     control = reg_G2S_DB_BG0CNT;
     control &= 0x1f00;
     control = control >> 8;
-    return (void *) ((control << 11) + 0x6200000);
+    return (void *) ((control << 11) + HW_DB_BG_VRAM);
 }
 
 void *G2_GetBG1ScrPtr(void) {
@@ -33,7 +34,7 @@ void *G2_GetBG1ScrPtr(void) {
     control &= 0x1f00;
     offset <<= 16;
     control = (s32) control >> 8;
-    return (void *) (offset + 0x6000000 + (control << 11));
+    return (void *) (offset + HW_BG_VRAM + (control << 11));
 }
 
 void *G2S_GetBG1ScrPtr(void) {
@@ -42,7 +43,7 @@ void *G2S_GetBG1ScrPtr(void) {
     control = reg_G2S_DB_BG1CNT;
     control &= 0x1f00;
     control = control >> 8;
-    return (void *) ((control << 11) + 0x6200000);
+    return (void *) ((control << 11) + HW_DB_BG_VRAM);
 }
 
 void *G2_GetBG2ScrPtr(void) {
@@ -61,14 +62,14 @@ void *G2_GetBG2ScrPtr(void) {
         case BGMODE_ID_2:
         case BGMODE_ID_3:
         case BGMODE_ID_4:
-            return (void *) (offset + 0x6000000 + (block << 11));
+            return (void *) (offset + HW_BG_VRAM + (block << 11));
         case BGMODE_ID_5:
             if (control & 0x80) {
-                return (void *) ((block << 14) + 0x6000000);
+                return (void *) ((block << 14) + HW_BG_VRAM);
             }
-            return (void *) (offset + 0x6000000 + (block << 11));
+            return (void *) (offset + HW_BG_VRAM + (block << 11));
         case BGMODE_ID_6:
-            return (void *) 0x6000000;
+            return (void *) HW_BG_VRAM;
     }
     return 0;
 }
@@ -88,12 +89,12 @@ void *G2S_GetBG2ScrPtr(void) {
         case BGMODE_ID_2:
         case BGMODE_ID_3:
         case BGMODE_ID_4:
-            return (void *) ((block << 11) + 0x6200000);
+            return (void *) ((block << 11) + HW_DB_BG_VRAM);
         case BGMODE_ID_5:
             if (control & 0x80) {
-                return (void *) ((block << 14) + 0x6200000);
+                return (void *) ((block << 14) + HW_DB_BG_VRAM);
             }
-            return (void *) ((block << 11) + 0x6200000);
+            return (void *) ((block << 11) + HW_DB_BG_VRAM);
         case BGMODE_ID_6:
             return 0;
     }
@@ -115,14 +116,14 @@ void *G2_GetBG3ScrPtr(void) {
         case BGMODE_ID_0:
         case BGMODE_ID_1:
         case BGMODE_ID_2:
-            return (void *) (offset + 0x6000000 + (block << 11));
+            return (void *) (offset + HW_BG_VRAM + (block << 11));
         case BGMODE_ID_3:
         case BGMODE_ID_4:
         case BGMODE_ID_5:
             if (control & 0x80) {
-                return (void *) ((block << 14) + 0x6000000);
+                return (void *) ((block << 14) + HW_BG_VRAM);
             }
-            return (void *) (offset + 0x6000000 + (block << 11));
+            return (void *) (offset + HW_BG_VRAM + (block << 11));
         case BGMODE_ID_6:
             return 0;
     }
@@ -142,14 +143,14 @@ void *G2S_GetBG3ScrPtr(void) {
         case BGMODE_ID_0:
         case BGMODE_ID_1:
         case BGMODE_ID_2:
-            return (void *) ((block << 11) + 0x6200000);
+            return (void *) ((block << 11) + HW_DB_BG_VRAM);
         case BGMODE_ID_3:
         case BGMODE_ID_4:
         case BGMODE_ID_5:
             if (control & 0x80) {
-                return (void *) ((block << 14) + 0x6200000);
+                return (void *) ((block << 14) + HW_DB_BG_VRAM);
             }
-            return (void *) ((block << 11) + 0x6200000);
+            return (void *) ((block << 11) + HW_DB_BG_VRAM);
         case BGMODE_ID_6:
             return 0;
     }
@@ -166,7 +167,7 @@ void *G2_GetBG0CharPtr(void) {
     control &= 0x3c;
     offset <<= 16;
     control = (s32) control >> 2;
-    return (void *) (offset + 0x6000000 + (control << 14));
+    return (void *) (offset + HW_BG_VRAM + (control << 14));
 }
 
 void *G2S_GetBG0CharPtr(void) {
@@ -175,7 +176,7 @@ void *G2S_GetBG0CharPtr(void) {
     control = reg_G2S_DB_BG0CNT;
     control &= 0x3c;
     control = control >> 2;
-    return (void *) ((control << 14) + 0x6200000);
+    return (void *) ((control << 14) + HW_DB_BG_VRAM);
 }
 
 void *G2_GetBG1CharPtr(void) {
@@ -187,7 +188,7 @@ void *G2_GetBG1CharPtr(void) {
     control &= 0x3c;
     offset <<= 16;
     control = (s32) control >> 2;
-    return (void *) (offset + 0x6000000 + (control << 14));
+    return (void *) (offset + HW_BG_VRAM + (control << 14));
 }
 
 void *G2S_GetBG1CharPtr(void) {
@@ -196,7 +197,7 @@ void *G2S_GetBG1CharPtr(void) {
     control = reg_G2S_DB_BG1CNT;
     control &= 0x3c;
     control = control >> 2;
-    return (void *) ((control << 14) + 0x6200000);
+    return (void *) ((control << 14) + HW_DB_BG_VRAM);
 }
 
 void *G2_GetBG2CharPtr(void) {
@@ -206,7 +207,7 @@ void *G2_GetBG2CharPtr(void) {
     mode = reg_GX_DISPCNT & 0x7;
     control = reg_G2_BG2CNT;
     if (mode < 5 || !(control & 0x80)) {
-        return (void *) ((((reg_GX_DISPCNT & 0x7000000) >> 24) << 16) + 0x6000000 + (((control & 0x3c) >> 2) << 14));
+        return (void *) ((((reg_GX_DISPCNT & 0x7000000) >> 24) << 16) + HW_BG_VRAM + (((control & 0x3c) >> 2) << 14));
     }
     return 0;
 }
@@ -220,7 +221,7 @@ void *G2S_GetBG2CharPtr(void) {
     mode = reg_GXS_DB_DISPCNT & 0x7;
     control = reg_G2S_DB_BG2CNT;
     if (mode < 5 || !(control & 0x80)) {
-        return (void *) ((((control & 0x3c) >> 2) << 14) + 0x6200000);
+        return (void *) ((((control & 0x3c) >> 2) << 14) + HW_DB_BG_VRAM);
     }
     return 0;
 }
@@ -234,7 +235,7 @@ void *G2_GetBG3CharPtr(void) {
     mode = reg_GX_DISPCNT & 0x7;
     control = reg_G2_BG3CNT;
     if (mode < 3 || (mode < 6 && !(control & 0x80))) {
-        return (void *) ((((reg_GX_DISPCNT & 0x7000000) >> 24) << 16) + 0x6000000 + (((control & 0x3c) >> 2) << 14));
+        return (void *) ((((reg_GX_DISPCNT & 0x7000000) >> 24) << 16) + HW_BG_VRAM + (((control & 0x3c) >> 2) << 14));
     }
     return 0;
 }
@@ -248,7 +249,7 @@ void *G2S_GetBG3CharPtr(void) {
     mode = reg_GXS_DB_DISPCNT & 0x7;
     control = reg_G2S_DB_BG3CNT;
     if (mode < 3 || (mode < 6 && !(control & 0x80))) {
-        return (void *) ((((control & 0x3c) >> 2) << 14) + 0x6200000);
+        return (void *) ((((control & 0x3c) >> 2) << 14) + HW_DB_BG_VRAM);
     }
     return 0;
 }

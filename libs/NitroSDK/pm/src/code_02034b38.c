@@ -153,11 +153,11 @@ s32 func_02035424(struct Unk02012dc8 *a0, s32 a1) {
     return 0;
 }
 
-s32 func_020353bc(struct Unk020353bc *a0, s32 a1) {
+s32 func_020353bc(struct Unk0200cf88 *a0, s32 a1) {
     struct Unk020353bcB *v1;
 
-    if (a0->mUnk_162 == a0->mUnk_152 && (v1 = a0->mUnk_74)) {
-        if (a0->mUnk_be > 0) {
+    if (a0->mUnk_162[0] == a0->mUnk_152 && (v1 = a0->mUnk_74)) {
+        if (a0->mUnk_be[0] > 0) {
             if (a0->mUnk_14e >= v1->mUnk_18 - 1 - a1) {
                 return 1;
             }

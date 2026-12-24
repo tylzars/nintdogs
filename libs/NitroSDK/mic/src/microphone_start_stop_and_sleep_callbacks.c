@@ -55,7 +55,7 @@ void MicCommonCallback(u32 tag, u32 data, u32 err) {
     }
     if (e == 0x40) {
         if (micWork.mDstBuf != 0) {
-            *micWork.mDstBuf = ((OSSystemWork *) 0x027ffc00)->mMicSamplingData;
+            *micWork.mDstBuf = SYSTEM_WORK_PTR->mMicSamplingData;
         }
     }
     if (micWork.mLock != 0) {

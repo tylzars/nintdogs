@@ -1,6 +1,7 @@
 #include "code_0206a5fc.h"
 #include "code_0206c768.h"
 #include "dma_copy_fill_wait_6.h"
+#include "registers.h"
 
 extern u32 GXi_DmaId;
 void MIi_CpuClear32(u32 a0, void *a1, u32 a2);
@@ -22,6 +23,6 @@ void G3X_InitTable(void) {
         MIi_CpuClear32(zero1, (void *) 0x4000360, 0x60);
     }
     for (writeIndex = 0; writeIndex < 32; writeIndex++) {
-        *(vu32 *) 0x40004d0 = 0;
+        reg_G3_SHININESS = 0;
     }
 }

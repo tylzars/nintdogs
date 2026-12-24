@@ -21,6 +21,6 @@ void MIC_Init(void) {
     func_0206d090();
     while (PXI_IsCallbackReady(9, 1) == 0) {
     }
-    ((OSSystemWork *) 0x027ffc00)->mMicLastAddress = 0;
+    SYSTEM_WORK_PTR->mMicLastAddress = 0;
     PXI_SetFifoRecvCallback(9, MicCommonCallback);
 }

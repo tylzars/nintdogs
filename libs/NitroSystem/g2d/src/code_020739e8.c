@@ -3,14 +3,14 @@
 #include "screen_data_unpack.h"
 
 s32 func_020739e8(NNSG2dBinaryFileHeader *a0, s32 *a1) {
-    s32 v1;
+    NNSG2dBinaryBlockHeader *v1;
 
-    v1 = (s32) FindPartByTag(a0, 0x504c5454);
+    v1 = FindPartByTag(a0, 0x504c5454);
     if (v1 == 0) {
         *a1 = 0;
         return 0;
     }
-    NNS_G2dUnpackNCL((NNSG2dPaletteData *) (v1 + 8));
-    *a1 = v1 + 8;
+    NNS_G2dUnpackNCL((NNSG2dPaletteData *) (v1 + 1));
+    *a1 = (s32) (v1 + 1);
     return 1;
 }

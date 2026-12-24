@@ -34,7 +34,7 @@ u32 NNS_FndResizeForMBlockExpHeap(NNSFndHeapHandle heap, void *memBlock, u32 siz
     u32 blockEnd;
     u32 clearSize;
 
-    blockHead = (NNSiFndExpHeapMBlockHead *) ((u8 *) memBlock - 0x10);
+    blockHead = (NNSiFndExpHeapMBlockHead *) memBlock - 1;
     oldSize = blockHead->mBlockSize;
     size = (size + 3) & ~3;
     expHeap = EXP_HEAP_HEAD(heap);
@@ -93,7 +93,7 @@ void NNS_FndFreeToExpHeap(NNSFndHeapHandle heap, void *memBlock) {
     NNSiFndExpHeapMBlockHead *block;
     NNSiMemRegion range;
 
-    block = (NNSiFndExpHeapMBlockHead *) ((u8 *) memBlock - 0x10);
+    block = (NNSiFndExpHeapMBlockHead *) memBlock - 1;
     expHeap = EXP_HEAP_HEAD(heap);
     GetRegionOfMBlock(&range, block);
     RemoveMBlock(&expHeap->mMbUsedList, block);

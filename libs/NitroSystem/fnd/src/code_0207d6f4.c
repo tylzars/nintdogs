@@ -38,7 +38,7 @@ void *AllocUsedBlockFromFreeBlock(NNSiFndExpHeapHead *expHeap, NNSiFndExpHeapMBl
     u32 clearSize;
 
     GetRegionOfMBlock(&freeRegion, freeBlock);
-    usedBlock = (NNSiFndExpHeapMBlockHead *) ((u32) mblock - 0x10);
+    usedBlock = (NNSiFndExpHeapMBlockHead *) mblock - 1;
     rightRegion.mEnd = freeRegion.mEnd;
     freeRegion.mEnd = usedBlock;
     rightRegion.mStart = (void *) (size + (u32) mblock);

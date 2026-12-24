@@ -1,7 +1,8 @@
 #pragma once
 
 #include "types.h"
+#include "code_020703a4.h"
 
-extern u8 gHeapList[];
+extern NNSFndList gHeapList;
 
-void *func_0207d24c(s32 *a0);
+void *func_0207d24c(const void *a0);

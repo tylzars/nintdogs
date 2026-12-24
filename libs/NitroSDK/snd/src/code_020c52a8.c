@@ -3,9 +3,9 @@
 #include "thread_creation_and_scheduling.h"
 
 void func_020c52bc(void) {
-    LockMutex((OSMutex *) sSndMutex);
+    LockMutex(&sSndMutex);
 }
 
 void func_020c52a8(void) {
-    UnlockMutex((OSMutex *) sSndMutex);
+    UnlockMutex(&sSndMutex);
 }

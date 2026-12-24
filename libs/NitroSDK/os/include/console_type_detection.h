@@ -135,7 +135,9 @@ typedef struct NvramUserInfo {
     /* 62 */ u8 mDx2;
     /* 63 */ u8 mDy2;
     /* 64 */ u16 mOption;
-    /* 66 */ u8 mUnk_66[0xe];
+    /* 66 */ u8 mUnk_66[2];
+    /* 68 */ u64 mUnk_68;
+    /* 70 */ u8 mUnk_70[4];
     /* 74 */ u8 mMacAddress[6];
     /* 7a */ u16 mAllowedChannel;
     /* 7c */ u8 mUnk_7c[0x84];
