@@ -93,9 +93,9 @@ void func_01ffb044(s32 a0, struct Unk01ffb044Z *a1, s32 a2) {
                 }
             }
         }
-        func_01ff89d0((struct Unk0206ab00 *) (&b0));
+        func_01ff89d0((Vec3 *) (&b0));
         VEC_CrossProduct((Vec3 *) v1->mUnk_7fc, (Vec3 *) (&b0), (Vec3 *) (&b12));
-        func_01ff89d0((struct Unk0206ab00 *) (&b12));
+        func_01ff89d0((Vec3 *) (&b12));
         VEC_CrossProduct((Vec3 *) (&b0), (Vec3 *) (&b12), (Vec3 *) (&b24));
         a1->mUnk_00 = b0.mUnk_00;
         a1->mUnk_04 = b0.mUnk_04;
@@ -183,9 +183,9 @@ void func_01ffada4(s32 a0, struct Unk01ffada4Z *a1, s32 a2) {
                       v1->mUnk_3f0[a2].mUnk_04, v1->mUnk_3f0[a2].mUnk_08, (s32) (((s64) v15 * v16 + 0x800) >> 12),
                       (s32) (v17 >> 12), -b48.mUnk_00, -b48.mUnk_04, -b48.mUnk_08);
         VEC_Subtract((Vec3 *) (&v1->mUnk_3f0[a2 + 2]), (Vec3 *) (&b72), (Vec3 *) (&b36));
-        func_01ff89d0((struct Unk0206ab00 *) (&b36));
+        func_01ff89d0((Vec3 *) (&b36));
         VEC_CrossProduct((Vec3 *) (&b60), (Vec3 *) (&b36), (Vec3 *) (&b48));
-        func_01ff89d0((struct Unk0206ab00 *) (&b48));
+        func_01ff89d0((Vec3 *) (&b48));
         VEC_CrossProduct((Vec3 *) (&b36), (Vec3 *) (&b48), (Vec3 *) (&b60));
         a1->mUnk_00 = b36.mUnk_00;
         a1->mUnk_04 = b36.mUnk_04;
@@ -243,9 +243,9 @@ void func_01ffac04(s32 a0, struct Unk01ffac04Z *a1, s32 a2) {
         b24.mUnk_04 = v7;
         b24.mUnk_08 = v6;
         VEC_Subtract((Vec3 *) (&v1->mUnk_3f0[a2]), (Vec3 *) (&v1->mUnk_3f0[a2 + 2]), (Vec3 *) (&b0));
-        func_01ff89d0((struct Unk0206ab00 *) (&b0));
+        func_01ff89d0((Vec3 *) (&b0));
         VEC_CrossProduct((Vec3 *) (&b24), (Vec3 *) (&b0), (Vec3 *) (&b12));
-        func_01ff89d0((struct Unk0206ab00 *) (&b12));
+        func_01ff89d0((Vec3 *) (&b12));
         VEC_CrossProduct((Vec3 *) (&b0), (Vec3 *) (&b12), (Vec3 *) (&b24));
         a1->mUnk_00 = b0.mUnk_00;
         a1->mUnk_04 = b0.mUnk_04;

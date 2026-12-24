@@ -2,13 +2,13 @@
 
 #include "types.h"
 #include "matrix_4x3_basic_2.h"
+#include "vector_by_matrix_multiply.h"
 
 struct Unk01ff8894;
 struct Unk01ff8894B;
 struct Unk01ff8980;
 struct Unk01ff9184;
 struct Unk020285d8B;
-struct Unk0206ab00;
 struct Unk0206ccdc;
 
 struct Unk01ff8894 {
@@ -39,13 +39,13 @@ struct Unk01ff9184 {
 };
 
 void func_01ff8058(Vec3 *a0, MtxFx43 *a1, Vec3 *a2);
-s32 func_01ff810c(void *a0, void *a1, void *a2);
+void func_01ff810c(const void *a0, const void *a1, void *a2);
 void func_01ff832c(s32 a0, Vec3 *a1, Vec3 *a2, Vec3 *a3);
-s32 func_01ff838c(u8 *a0, void *a1, void *a2, void *a3, s32 a4, s32 a5);
+void func_01ff838c(const void *a0, const void *a1, const void *a2, void *a3, s32 a4, s32 a5);
 void func_01ff86bc(void *a0, void *a1, void *a2, s32 a3);
 void func_01ff8894(struct Unk0206ccdc *a0, struct Unk01ff8894 *a1, struct Unk01ff8894B *a2);
 s32 func_01ff8930(s32 a0);
 s32 func_01ff8958(s32 a0, s32 a1);
 void func_01ff8980(struct Unk01ff8980 *a0);
-s32 func_01ff89d0(struct Unk0206ab00 *a0);
+s32 func_01ff89d0(Vec3 *a0);
 void func_01ff8a30(s32 a0, struct Unk0206ccdc *a1);

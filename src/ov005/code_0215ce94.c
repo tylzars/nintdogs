@@ -395,7 +395,7 @@ void func_ov005_0215ce94(struct Unkov005_0215ce94 *a0) {
                     if (b28 > v22) {
                         b28 = v22;
                     }
-                    func_01ff89d0((struct Unk0206ab00 *) v23);
+                    func_01ff89d0((Vec3 *) v23);
                     func_01ff832c(func_02028120((struct Unk02027b28 *) a0) << 1, (Vec3 *) &b28, (Vec3 *) &b160,
                                   (Vec3 *) a0->mUnk_3f0);
                     v24 = data_02159e94->mUnk_88;

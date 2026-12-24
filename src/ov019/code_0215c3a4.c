@@ -318,8 +318,8 @@ void func_ov019_0215c88c(struct Unkov019_0215c88cV *a0) {
     b24.mUnk_04 = 0x1000;
     b24.mUnk_08 = 0;
     VEC_CrossProduct((Vec3 *) (&b24), (Vec3 *) (&b36), (Vec3 *) (&b12));
-    func_01ff89d0((struct Unk0206ab00 *) (&b12));
-    func_01ff89d0((struct Unk0206ab00 *) (&b36));
+    func_01ff89d0((Vec3 *) (&b12));
+    func_01ff89d0((Vec3 *) (&b36));
     a0->mUnk_48 = b12.mUnk_00;
     a0->mUnk_4c = b12.mUnk_04;
     a0->mUnk_50 = b12.mUnk_08;

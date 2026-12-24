@@ -242,7 +242,7 @@ void func_ov019_0215a0a0(struct Unkov019_0215a0a0 *a0) {
                 v1->mUnk_30.mUnk_00 = 0x15ff8;
             }
             func_01ff832c(-(a0->mUnk_3c << 4 >> 4), (Vec3 *) &b64, (Vec3 *) v31, (Vec3 *) v31);
-            func_01ff89d0((struct Unk0206ab00 *) (&b52));
+            func_01ff89d0((Vec3 *) (&b52));
             func_01ff832c(0x8000, (Vec3 *) &b52, (Vec3 *) &v1->mUnk_30, (Vec3 *) &v1->mUnk_3c);
             v1->mUnk_3c.mUnk_04 = 0x4010;
             VEC_Subtract((Vec3 *) (&v1->mUnk_3c), (Vec3 *) (&v1->mUnk_30), (Vec3 *) (&v1->mUnk_48));

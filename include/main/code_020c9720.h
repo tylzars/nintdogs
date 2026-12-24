@@ -157,7 +157,7 @@ extern u8 data_02142bf0[];
 extern u8 data_02142bf8[];
 
 struct Unk020c9720B *func_020c9720(struct Unk0207d42cB **a0, s32 a1, struct Unk020c9720 *a2);
-s32 func_020c9820(s32 a0);
+s32 func_020c9820(void *a0);
 struct Unk020c9990X *func_020c9990(s32 *a0);
 void func_020c9ad4(struct Unkov020_0215a4a8 *a0);
 void func_020c9bf0(s32 a0, void *a1, struct Unk02089c24 *a2);

@@ -141,9 +141,9 @@ void func_01ffa10c(s32 a0, struct Unk0206ccdc *a1) {
                     }
                     break;
             }
-            func_01ff89d0((struct Unk0206ab00 *) (&b56));
+            func_01ff89d0((Vec3 *) (&b56));
             VEC_CrossProduct((Vec3 *) (&b56), (Vec3 *) (&b68), (Vec3 *) (&b80));
-            func_01ff89d0((struct Unk0206ab00 *) (&b80));
+            func_01ff89d0((Vec3 *) (&b80));
             VEC_CrossProduct((Vec3 *) (&b80), (Vec3 *) (&b56), (Vec3 *) (&b68));
             a1->mUnk_00.mUnk_00 = b56.mUnk_00;
             a1->mUnk_00.mUnk_04 = b56.mUnk_04;

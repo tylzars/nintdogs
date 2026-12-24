@@ -324,7 +324,8 @@ struct Unk020c9990X *func_020c9990(s32 *a0) {
 }
 
 // non-matching: size: 4 bytes larger (0x174 vs 0x170); 49 words differ (first +0x8)
-s32 func_020c9820(s32 a0) {
+s32 func_020c9820(void *param_1) {
+    s32 a0;
     s32 v1;
     s32 v2;
     s32 v3;
@@ -336,6 +337,7 @@ s32 func_020c9820(s32 a0) {
     s32 v9;
     s32 v10;
 
+    a0 = (s32) param_1;
     v1 = a0 + 1;
     v2 = *(s16 *) ((u8 *) a0 + 2);
     v3 = *(s16 *) ((u8 *) a0 + 4);
