@@ -35,7 +35,7 @@ os.chdir(ROOT)
 WIBO_VERSION = "g420a75b"
 OBJDIFF_TAG = "v3.8.2"
 # tools/build_dsd.sh builds a pinned dsd with the patches in tools/patches; a binary of another version is rebuilt.
-DSD_VERSION = "0.12.1-patched.3"
+DSD_VERSION = "0.12.1-patched.4"
 
 parser = argparse.ArgumentParser()
 parser.add_argument("version", nargs="?", default=VERSION, choices=VERSIONS)

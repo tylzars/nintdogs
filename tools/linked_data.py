@@ -17,7 +17,7 @@ from link_check import BUILD, delinks_files, units_in
 from project import module_base, module_paths
 from objfile import ELFFile
 
-KINDS = (".data", ".rodata", ".bss", ".exception", ".exceptix", ".ctor")
+KINDS = (".data", ".rodata", ".bss", ".exception", ".exceptix", ".ctor", ".dtcm")
 PAD = 32   # the largest alignment gap the linker leaves
 
 
@@ -59,8 +59,9 @@ def own(obj):
 
 def wrong(module, kind, lo, hi, mine, image, rom, built, base):
     """Why the range is not proved, or None."""
-    linked = built[lo - base:hi - base] if kind != ".bss" else b""
-    if kind != ".bss" and (len(linked) != hi - lo or linked != rom[lo - base:hi - base]):
+    bss = kind == ".bss" or kind == ".dtcm" and lo - base >= len(rom)   # past the bytes the ROM has for DTCM
+    linked = built[lo - base:hi - base] if not bss else b""
+    if not bss and (len(linked) != hi - lo or linked != rom[lo - base:hi - base]):
         return "the linked bytes are not the ROM's"
     at, got = image.at.get(module, {}), []
     for size, names in mine:

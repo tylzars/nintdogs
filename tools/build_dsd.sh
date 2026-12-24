@@ -28,6 +28,7 @@ if [ ! -d "$work/ds-rom" ]; then
     git clone -q --depth 1 --branch "$DS_ROM_TAG" https://github.com/AetiasHax/ds-rom "$work/ds-rom"
     git -C "$work/ds-rom" apply "$root/tools/patches/ds-rom-banner-v3-size.patch"
     git -C "$work/ds-rom" apply "$root/tools/patches/ds-rom-parallel-overlay-compress.patch"
+    git -C "$work/ds-rom" apply "$root/tools/patches/ds-rom-fast-match.patch"   # the same matches, found through a hash of three bytes
 fi
 if [ ! -d "$work/ds-decomp" ]; then
     git clone -q --depth 1 --branch "$DSD_TAG" https://github.com/AetiasHax/ds-decomp "$work/ds-decomp"
@@ -37,6 +38,7 @@ if [ ! -d "$work/ds-decomp" ]; then
     git -C "$work/ds-decomp" apply "$root/tools/patches/ds-decomp-main-exception.patch"
     git -C "$work/ds-decomp" apply "$root/tools/patches/ds-decomp-gap-names.patch"
     git -C "$work/ds-decomp" apply "$root/tools/patches/ds-decomp-main-data.patch"
+    git -C "$work/ds-decomp" apply "$root/tools/patches/ds-decomp-dtcm-data.patch"
 fi
 
 cargo build --release -q --manifest-path "$work/ds-decomp/Cargo.toml" -p ds-decomp-cli

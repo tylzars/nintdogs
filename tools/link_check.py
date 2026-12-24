@@ -63,9 +63,12 @@ PART = re.compile(r"\.(?:main(init|ctor|rodata|data|bss)|auto(bss|data)_(\d+))$"
 
 def part(name: str) -> tuple[str, str] | None:
     """(module, plain section name) of a range that lies in another module than its unit's code: `.maindata` in main, `.autobss_3` in
-    autoload_3, `.itcm` (functions of a unit of main) in itcm. None for a range of the unit's own module."""
+    autoload_3, `.itcm` (functions of a unit of main) in itcm. `.dtcm` keeps its name in dtcm: the object's section has it too, and the
+    range can lie in the module's .data or its .bss. None for a range of the unit's own module."""
     if name == ".itcm":
         return "itcm", ".text"
+    if name == ".dtcm":
+        return "dtcm", ".dtcm"
     m = PART.match(name)
     return m and (("main", "." + m[1]) if m[1] else (f"autoload_{m[3]}", "." + m[2]))
 
@@ -74,7 +77,7 @@ def units_in(module: str, path: Path):
     """The units with ranges in the module, those ranges only: its own, and for main and an autoload also what units of other modules
     have there (`.maindata`, `.autobss_3`, ..; part()), under the plain section name."""
     out = [{**u, "ranges": {k: r for k, r in u["ranges"].items() if not part(k)}} for u in parse_units(path)]
-    for m, p in delinks_files() if module in ("main", "itcm") or module.startswith("autoload_") else ():
+    for m, p in delinks_files() if module in ("main", "itcm", "dtcm") or module.startswith("autoload_") else ():
         for u in parse_units(p) if m != module else ():
             if there := {x[1]: r for k, r in u["ranges"].items() if (x := part(k)) and x[0] == module}:
                 out.append({**u, "ranges": there})

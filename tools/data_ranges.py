@@ -123,8 +123,8 @@ def resident(module: str) -> bool:
 
 
 def autoloads(module: str) -> list[str]:
-    """The autoload modules other than module, whose .bss and .data a unit of main, a TCM or an autoload can own a part of."""
-    return [m for m, _ in delinks_files() if m.startswith("autoload_") and m != module]
+    """The autoload modules other than module, whose .bss and .data a unit of main, a TCM or an autoload can own a part of; DTCM too."""
+    return [m for m, _ in delinks_files() if (m == "dtcm" or m.startswith("autoload_")) and m != module]
 
 
 def analyse(src: str):
@@ -327,8 +327,12 @@ def main():
     if resident(module):
         bounds.update({".main" + k[1:]: r for k, r in module_sections(CFG / "delinks.txt").items() if ".main" + k[1:] in MAIN})
     if module == "main" or resident(module):
-        bounds.update({f".auto{k[1:]}_{m.split('_')[1]}": r for m in autoloads(module)
+        bounds.update({f".auto{k[1:]}_{m.split('_')[1]}": r for m in autoloads(module) if m != "dtcm"
                        for k, r in module_sections(CFG / m / "delinks.txt").items() if k in (".bss", ".data")})
+        if "dtcm" in autoloads(module):   # one section of the object (`#pragma section DTCM begin`), initialized or not
+            spans = [r for r in module_sections(CFG / "dtcm/delinks.txt").values() if r[0] < r[1]]
+            if spans:
+                bounds[".dtcm"] = (min(r[0] for r in spans), max(r[1] for r in spans))
     named = {}   # section index -> the name of its range: `.maindata` for a .data that lies in main
 
     def within(name, idx):
@@ -467,6 +471,8 @@ def add_boundaries(module: str, ranges: dict[str, tuple[int, int]], bounds: dict
     new = []
     for name, (lo, hi) in ranges.items():
         kind = "bss" if name in (".bss", ".sbss", ".mainbss") or name.startswith(".autobss_") else "data(any)"
+        if name == ".dtcm" and (b := module_sections(CFG / "dtcm/delinks.txt").get(".bss")) and b[0] <= lo < b[1]:
+            kind = "bss"
         for at in (lo, hi):
             if at in have:
                 continue
