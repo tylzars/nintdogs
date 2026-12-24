@@ -2,40 +2,40 @@
 #include "code_020622f4.h"
 
 s32 func_02063674(u32 a0) {
-    u8 *p;
-    s32 n;
+    u8 *v1;
+    s32 v2;
 
     if (a0 != 0) {
-        p = (u8 *) &a0;
-        n = 0;
-        while (*p == 0) {
-            p++;
-            n += 8;
+        v1 = (u8 *) &a0;
+        v2 = 0;
+        while (*v1 == 0) {
+            v1++;
+            v2 += 8;
         }
-        *p = ~*p;
-        while (*p & 1) {
-            *p >>= 1;
-            n++;
+        *v1 = ~*v1;
+        while (*v1 & 1) {
+            *v1 >>= 1;
+            v2++;
         }
-        return n;
+        return v2;
     }
     return 32;
 }
 
 s32 func_020635f8(const struct Unk02063494Z *a0, s32 a1) {
-    const u8 *p;
+    const u8 *v2;
     const u8 *v1;
 
-    p = a0->mUnk_05 + a1;
-    if (*p > 5) {
+    v2 = a0->mUnk_05 + a1;
+    if (*v2 > 5) {
         return 1;
     }
-    if (*p < 5) {
+    if (*v2 < 5) {
         return -1;
     }
     v1 = a0->mUnk_05 + a0->mUnk_04;
-    for (p++; p < v1; p++) {
-        if (*p != 0) {
+    for (v2++; v2 < v1; v2++) {
+        if (*v2 != 0) {
             return 1;
         }
     }
@@ -43,22 +43,22 @@ s32 func_020635f8(const struct Unk02063494Z *a0, s32 a1) {
 }
 
 void func_02063520(struct Unk02063494Z *a0, s32 a1) {
-    u8 *b;
-    u8 *p;
+    u8 *v1;
+    u8 *v2;
 
-    b = a0->mUnk_05;
-    p = b + a1 - 1;
+    v1 = a0->mUnk_05;
+    v2 = v1 + a1 - 1;
     for (;;) {
-        if (*p < 9) {
-            *p += 1;
+        if (*v2 < 9) {
+            *v2 += 1;
             return;
         }
-        if (p == b) {
-            *p = 1;
+        if (v2 == v1) {
+            *v2 = 1;
             a0->mUnk_02++;
             return;
         }
-        *p-- = 0;
+        *v2-- = 0;
     }
 }
 
@@ -80,19 +80,19 @@ void func_02063494(struct Unk02063494Z *a0, s32 a1) {
 }
 
 void func_020632e8(struct Unk02063494Z *a0, u64 a1) {
-    u8 *p;
-    u8 *q;
-    u8 t;
+    u8 *v1;
+    u8 *v2;
+    u8 v3;
 
     a0->mUnk_00 = 0;
     a0->mUnk_04 = 0;
     for (; a1 != 0; a1 /= 10) {
         a0->mUnk_05[a0->mUnk_04++] = a1 % 10;
     }
-    for (p = a0->mUnk_05, q = p + a0->mUnk_04 - 1; p < q; p++, q--) {
-        t = *p;
-        *p = *q;
-        *q = t;
+    for (v1 = a0->mUnk_05, v2 = v1 + a0->mUnk_04 - 1; v1 < v2; v1++, v2--) {
+        v3 = *v1;
+        *v1 = *v2;
+        *v2 = v3;
     }
     a0->mUnk_02 = a0->mUnk_04 - 1;
 }
@@ -109,8 +109,8 @@ void func_0206306c(struct Unk02063494Z *a0, const struct Unk02063494Z *a1, const
     for (; i > 0; i--) {
         s32 k = a2->mUnk_04 - 1;
         s32 j = i - k - 1;
-        s32 l;
-        s32 t;
+        s32 v6;
+        s32 v7;
         const u8 *v4;
         const u8 *v5;
 
@@ -120,12 +120,12 @@ void func_0206306c(struct Unk02063494Z *a0, const struct Unk02063494Z *a1, const
         }
         v4 = a1->mUnk_05 + j;
         v5 = a2->mUnk_05 + k;
-        l = k + 1;
-        t = a1->mUnk_04 - j;
-        if (l > t) {
-            l = t;
+        v6 = k + 1;
+        v7 = a1->mUnk_04 - j;
+        if (v6 > v7) {
+            v6 = v7;
         }
-        for (; l > 0; l--, v4++, v5--) {
+        for (; v6 > 0; v6--, v4++, v5--) {
             v1 += *v4 * *v5;
         }
         *--v2 = v1 % 10;
@@ -151,10 +151,10 @@ void func_0206306c(struct Unk02063494Z *a0, const struct Unk02063494Z *a1, const
         return;
     }
     if (*v2 == 5) {
-        u8 *p;
+        u8 *v8;
 
-        for (p = v2 + 1; p < v3; p++) {
-            if (*p != 0) {
+        for (v8 = v2 + 1; v8 < v3; v8++) {
+            if (*v8 != 0) {
                 goto l1;
             }
         }
@@ -168,7 +168,7 @@ l1:
 
 void func_02062f30(struct Unk02063494Z *a0, const u8 *a1, s16 a2) {
     s32 i;
-    const u8 *p;
+    const u8 *v1;
 
     a0->mUnk_02 = a2;
     a0->mUnk_00 = 0;
@@ -183,8 +183,8 @@ void func_02062f30(struct Unk02063494Z *a0, const u8 *a1, s16 a2) {
         return;
     }
     if (*a1 <= 5) {
-        for (p = a1 + 1; *p != 0; p++) {
-            if (*p != '0') {
+        for (v1 = a1 + 1; *v1 != 0; v1++) {
+            if (*v1 != '0') {
                 goto l1;
             }
         }

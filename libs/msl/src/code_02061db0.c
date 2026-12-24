@@ -7,57 +7,57 @@
 void (*data_0214df94[7])(s32);
 
 char *func_02062130(char *a0, const char *a1) {
-    u8 *p;
-    u8 *q;
-    u32 w;
-    u32 a;
+    u8 *v1;
+    u8 *v2;
+    u32 v3;
+    u32 v4;
 
-    q = (u8 *) a1;
-    p = (u8 *) a0;
-    a = (u32) q & 3;
-    if (((u32) p & 3) == a) {
-        if (a != 0) {
-            if ((*p = *q) == 0) {
+    v2 = (u8 *) a1;
+    v1 = (u8 *) a0;
+    v4 = (u32) v2 & 3;
+    if (((u32) v1 & 3) == v4) {
+        if (v4 != 0) {
+            if ((*v1 = *v2) == 0) {
                 return a0;
             }
-            for (a = 3 - a; a != 0; a--) {
-                if ((*++p = *++q) == 0) {
+            for (v4 = 3 - v4; v4 != 0; v4--) {
+                if ((*++v1 = *++v2) == 0) {
                     return a0;
                 }
             }
-            p++;
-            q++;
+            v1++;
+            v2++;
         }
-        w = *(u32 *) q;
-        if (!((w + 0xfefefeff) & 0x80808080)) {
-            p -= 4;
+        v3 = *(u32 *) v2;
+        if (!((v3 + 0xfefefeff) & 0x80808080)) {
+            v1 -= 4;
             do {
-                *(u32 *) (p += 4) = w;
-                q += 4;
-                w = *(u32 *) q;
-            } while (!((w + 0xfefefeff) & 0x80808080));
-            p += 4;
+                *(u32 *) (v1 += 4) = v3;
+                v2 += 4;
+                v3 = *(u32 *) v2;
+            } while (!((v3 + 0xfefefeff) & 0x80808080));
+            v1 += 4;
         }
     }
-    if ((*p = *q) == 0) {
+    if ((*v1 = *v2) == 0) {
         return a0;
     }
-    while ((*++p = *++q) != 0) {
+    while ((*++v1 = *++v2) != 0) {
     }
     return a0;
 }
 
 char *func_02062088(void *a0, const void *a1, u32 a2) {
-    u8 *p;
-    const u8 *q;
+    u8 *v1;
+    const u8 *v2;
 
-    q = (const u8 *) a1;
-    p = (u8 *) a0;
+    v2 = (const u8 *) a1;
+    v1 = (u8 *) a0;
     if (a2 != 0) {
         do {
-            if ((*p++ = *q++) == 0) {
+            if ((*v1++ = *v2++) == 0) {
                 while (--a2 != 0) {
-                    *p++ = 0;
+                    *v1++ = 0;
                 }
                 break;
             }
@@ -67,82 +67,82 @@ char *func_02062088(void *a0, const void *a1, u32 a2) {
 }
 
 s32 func_02061f3c(s32 a0, s32 a1) {
-    const u8 *p = (const u8 *) a0;
-    const u8 *q = (const u8 *) a1;
-    u32 l;
-    u32 r;
-    u32 a;
+    const u8 *v1 = (const u8 *) a0;
+    const u8 *v2 = (const u8 *) a1;
+    u32 v3;
+    u32 v4;
+    u32 v5;
 
-    l = *p;
-    r = *q;
-    if (l - r) {
-        return l - r;
+    v3 = *v1;
+    v4 = *v2;
+    if (v3 - v4) {
+        return v3 - v4;
     }
-    a = (u32) p & 3;
-    if (((u32) q & 3) == a) {
-        if (a != 0) {
-            if (l == 0) {
+    v5 = (u32) v1 & 3;
+    if (((u32) v2 & 3) == v5) {
+        if (v5 != 0) {
+            if (v3 == 0) {
                 return 0;
             }
-            for (a = 3 - a; a != 0; a--) {
-                l = *++p;
-                r = *++q;
-                if (l - r) {
-                    return l - r;
+            for (v5 = 3 - v5; v5 != 0; v5--) {
+                v3 = *++v1;
+                v4 = *++v2;
+                if (v3 - v4) {
+                    return v3 - v4;
                 }
-                if (l == 0) {
+                if (v3 == 0) {
                     return 0;
                 }
             }
-            p++;
-            q++;
+            v1++;
+            v2++;
         }
-        l = *(u32 *) p;
-        r = *(u32 *) q;
-        if (!((l + 0xfefefeff) & 0x80808080)) {
-            while (l == r) {
-                l = *(u32 *) (p += 4);
-                r = *(u32 *) (q += 4);
-                if ((l + 0xfefefeff) & 0x80808080) {
+        v3 = *(u32 *) v1;
+        v4 = *(u32 *) v2;
+        if (!((v3 + 0xfefefeff) & 0x80808080)) {
+            while (v3 == v4) {
+                v3 = *(u32 *) (v1 += 4);
+                v4 = *(u32 *) (v2 += 4);
+                if ((v3 + 0xfefefeff) & 0x80808080) {
                     goto l1;
                 }
             }
-            p--;
-            q--;
+            v1--;
+            v2--;
             goto l2;
         }
     l1:
-        l = *p;
-        r = *q;
-        if (l - r) {
-            return l - r;
+        v3 = *v1;
+        v4 = *v2;
+        if (v3 - v4) {
+            return v3 - v4;
         }
     }
 l2:
-    if (l == 0) {
+    if (v3 == 0) {
         return 0;
     }
     do {
-        l = *++p;
-        r = *++q;
-        if (l - r) {
-            return l - r;
+        v3 = *++v1;
+        v4 = *++v2;
+        if (v3 - v4) {
+            return v3 - v4;
         }
-    } while (l != 0);
+    } while (v3 != 0);
     return 0;
 }
 
 char *func_02061f00(const char *a0, s32 a1) {
-    const u8 *p = (const u8 *) a0;
-    u32 c = (u8) a1;
+    const u8 *v2 = (const u8 *) a0;
+    u32 v3 = (u8) a1;
     u32 v1;
 
-    for (v1 = *p++; v1 != 0; v1 = *p++) {
-        if (v1 == c) {
-            return (char *) (p - 1);
+    for (v1 = *v2++; v1 != 0; v1 = *v2++) {
+        if (v1 == v3) {
+            return (char *) (v2 - 1);
         }
     }
-    return (char *) (c != 0 ? 0 : p - 1);
+    return (char *) (v3 != 0 ? 0 : v2 - 1);
 }
 
 static inline u32 func_02061db0_inline(void) {
