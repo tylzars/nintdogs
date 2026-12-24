@@ -252,14 +252,14 @@ s32 func_020814a8(struct Unk0215a070 *a0, s32 (*a1)()) {
             if (v8 != 0) {
                 v9 = v6->mImageParam.mFormat == 2;
                 v5 = a1(v8, v9);
-                func_0206bf68((u8 *) v7->mHeader + v6->mPaletteOffset, v5, v6->mPaletteSize);
+                GX_LoadTexPltt((u8 *) v7->mHeader + v6->mPaletteOffset, v5, v6->mPaletteSize);
             }
             v7->mPaletteVramAddr = v5;
             v1++;
             v10 = a0->mUnk_26;
         } while (v1 < v10);
     }
-    func_0206bf10();
+    GX_EndLoadTexPltt();
     return 1;
 }
 

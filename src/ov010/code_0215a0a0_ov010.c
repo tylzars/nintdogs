@@ -15,7 +15,7 @@
 
 void func_ov010_0215a15c(void) {
     DC_StoreAll();
-    func_0206b4ac(data_ov010_0215ba80->mUnk_18, 0, 0x6000);
+    GX_LoadBG2Char(data_ov010_0215ba80->mUnk_18, 0, 0x6000);
 }
 
 s32 func_ov010_0215a0a0(void) {
@@ -32,7 +32,7 @@ s32 func_ov010_0215a0a0(void) {
         }
         func_02003fa4();
         DC_StoreAll();
-        func_0206b4ac(data_ov010_0215ba80->mUnk_18, 0, 0x6000);
+        GX_LoadBG2Char(data_ov010_0215ba80->mUnk_18, 0, 0x6000);
         func_02003eec();
     } while (v1 != 0);
     func_02003cf0(0x3c);

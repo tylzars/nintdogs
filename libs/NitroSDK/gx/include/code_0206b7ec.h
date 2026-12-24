@@ -2,8 +2,8 @@
 
 #include "types.h"
 
-void func_0206b7ec(void *a0, s32 a1, u32 a2);
-void func_0206b854(void *a0, s32 a1, u32 a2);
-void func_0206b8bc(void *a0, s32 a1, u32 a2);
-void func_0206b924(void *a0, s32 a1, u32 a2);
-void func_0206b98c(void *a0, s32 a1, u32 a2);
+void GX_LoadBG2Scr(void *src, s32 offset, u32 size);
+void GXS_LoadBG1Scr(void *src, s32 offset, u32 size);
+void GX_LoadBG1Scr(void *src, s32 offset, u32 size);
+void GXS_LoadBG0Scr(void *src, s32 offset, u32 size);
+void GX_LoadBG0Scr(void *src, s32 offset, u32 size);

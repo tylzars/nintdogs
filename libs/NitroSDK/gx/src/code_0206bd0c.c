@@ -26,7 +26,7 @@ const Unk0206c1f8 gTextureBlockTable[16] = {
     {0x6840, 0, 0}, {0x6800, 0x6840, 0x20}, {0x6820, 0, 0},         {0x6800, 0, 0}};
 
 void GX_BeginLoadTex(void) {
-    s32 r = func_02069010();
+    s32 r = GX_ResetBankForTex();
 
     gTextureLoadBankMask = r;
     sTexLCDCBlk1 = gTextureBlockTable[r].mUnk_00 << 12;
@@ -89,26 +89,26 @@ extern const u16 gTexturePaletteBaseTable[];
 const u16 gTexturePaletteBaseTable[8] = {0, 0x6880, 0x6890, 0x6880, 0x6894, 0, 0x6890, 0x6880};
 
 void GX_BeginLoadTexPltt(void) {
-    s32 r = func_02068ffc();
+    s32 r = GX_ResetBankForTexPltt();
 
     gTexturePaletteLoadBankMask = r;
     sTexPltt = gTexturePaletteBaseTable[r >> 4] << 12;
 }
 
-void func_0206bf68(const void *a0, u32 a1, u32 a2) {
+void GX_LoadTexPltt(const void *src, u32 offset, u32 size) {
     void *v1;
     s32 v2;
 
-    v1 = (void *) (sTexPltt + a1);
+    v1 = (void *) (sTexPltt + offset);
     v2 = GXi_DmaId;
     if (v2 != -1) {
-        MI_DmaCopy32Async(v2, a0, v1, a2, 0, 0);
+        MI_DmaCopy32Async(v2, src, v1, size, 0, 0);
         return;
     }
-    MIi_CpuCopy32(a0, v1, a2);
+    MIi_CpuCopy32(src, v1, size);
 }
 
-void func_0206bf10(void) {
+void GX_EndLoadTexPltt(void) {
     s32 v1;
 
     v1 = GXi_DmaId;
@@ -123,7 +123,7 @@ void func_0206bf10(void) {
 extern u32 GXi_DmaId;
 
 void GX_BeginLoadClearImage(void) {
-    u32 mask = func_02068fe8();
+    u32 mask = GX_ResetBankForClearImage();
     gClearImageLoadBankMask = mask;
     switch (mask) {
         case VRAM_BANK_B:
@@ -161,7 +161,7 @@ void GX_LoadClearImageDepth(const void *src, u32 size) {
     }
 }
 
-void func_0206bd0c(void) {
+void GX_EndLoadClearImage(void) {
     s32 v1;
 
     v1 = GXi_DmaId;

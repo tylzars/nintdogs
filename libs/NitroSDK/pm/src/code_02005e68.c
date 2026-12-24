@@ -98,7 +98,7 @@ void func_02006074(s32 *a0, char *a1, char *a2) {
 }
 
 s32 *func_02006018(void) {
-    func_0206b57c(data_0214cf5c->mUnk_14, 0, 0xc00);
+    GX_LoadBG1Char(data_0214cf5c->mUnk_14, 0, 0xc00);
     GX_LoadBGPltt(data_0214cf58->mRawData, 0x1e0, 6);
     data_0214cf54 = 1;
     return &data_0214cf54;
@@ -108,7 +108,7 @@ void func_02005fd4(void) {
     if (data_0214cf54 == 0) {
         return;
     }
-    func_0206b8bc(data_0214cfe0, 0, 0x600);
+    GX_LoadBG1Scr(data_0214cfe0, 0, 0x600);
 }
 
 void func_02005fc0(void) {

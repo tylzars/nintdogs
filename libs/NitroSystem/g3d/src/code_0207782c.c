@@ -36,7 +36,7 @@ void func_02077928(u8 *a0, u32 a1) {
         MI_SendGXCommandAsyncFast(GXi_DmaId, a0, a1, (void (*)(u32)) func_02077a04, (u32) &NNS_G3dFlagGXDmaAsync);
         return;
     }
-    func_0206cab0(GXi_DmaId, a0, a1, (void (*)()) func_02077a04, (u32) &NNS_G3dFlagGXDmaAsync);
+    MI_SendGXCommandAsync(GXi_DmaId, a0, a1, (void (*)()) func_02077a04, (u32) &NNS_G3dFlagGXDmaAsync);
 }
 
 void func_0207782c(s32 a0, void *a1, s32 a2) {

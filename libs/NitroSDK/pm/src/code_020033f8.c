@@ -860,7 +860,7 @@ s32 func_020042d8(struct Unk0200562c *a0) {
     data_0214cd98 = a0;
     GX_SetBankForLCDC(0x1ff);
     func_020042d8_inline2();
-    func_02068db8();
+    GX_DisableBankForLCDC();
     func_020042d8_inline(0xc0, (void *) HW_OAM, 0x400);
     func_020042d8_inline(0xc0, (void *) HW_DB_OAM, 0x400);
     func_020042d8_inline3();
@@ -1009,19 +1009,19 @@ s32 func_020042d8(struct Unk0200562c *a0) {
 
 struct Unk0200562c **func_02004270(void) {
     data_0214cd98->mUnk_c0 = 0;
-    func_02068e78();
-    func_02068e64();
-    func_02068e40();
-    func_02068e1c();
-    func_02068e08();
-    func_02068df4();
-    func_02068de0();
-    func_02068da4();
-    func_02068d90();
-    func_02068d68();
-    func_02068d40();
-    func_02068dcc();
-    func_02068db8();
+    GX_DisableBankForBG();
+    GX_DisableBankForOBJ();
+    GX_DisableBankForBGExtPltt();
+    GX_DisableBankForOBJExtPltt();
+    GX_DisableBankForTex();
+    GX_DisableBankForTexPltt();
+    GX_DisableBankForClearImage();
+    GX_DisableBankForSubBG();
+    GX_DisableBankForSubOBJ();
+    GX_DisableBankForSubBGExtPltt();
+    GX_DisableBankForSubOBJExtPltt();
+    GX_DisableBankForARM7();
+    GX_DisableBankForLCDC();
     data_0214cd98 = 0;
     return &data_0214cd98;
 }

@@ -3,8 +3,8 @@
 #include "linked_list_add_remove_and_walk.h"
 #include "texture_pattern_anim_lookup.h"
 
-void func_0206bf10(void);
-void func_0206bf68(const void *a0, u32 a1, u32 a2);
+void GX_EndLoadTexPltt(void);
+void GX_LoadTexPltt(const void *a0, u32 a1, u32 a2);
 s32 func_02067ca0(s32 a0, s32 a1);
 void *NNS_G3dGetResDataByName(const void *dict, const u32 *name);
 
@@ -12,11 +12,11 @@ void NNS_G3dPlttLoad(NNSG3dResTex *a0, BOOL a1) {
     if (a1 != 0) {
         GX_BeginLoadTexPltt();
     }
-    func_0206bf68(OFFSET_PTR(u8, a0, a0->mPlttInfo.mOfsPlttData),
-                  (a0->mPlttInfo.mVramKey & VRAM_HANDLE_OFFSET_MASK) << 3, a0->mPlttInfo.mSizePltt << 3);
+    GX_LoadTexPltt(OFFSET_PTR(u8, a0, a0->mPlttInfo.mOfsPlttData),
+                   (a0->mPlttInfo.mVramKey & VRAM_HANDLE_OFFSET_MASK) << 3, a0->mPlttInfo.mSizePltt << 3);
     a0->mPlttInfo.mFlag |= 1;
     if (a1 != 0) {
-        func_0206bf10();
+        GX_EndLoadTexPltt();
     }
 }
 

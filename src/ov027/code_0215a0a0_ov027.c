@@ -118,7 +118,7 @@ void func_ov027_0215a308(void) {
     data_ov027_0215a660->mUnk_00 = func_ov027_0215a52c(v1);
     GX_LoadBGPltt(data_ov027_0215a628, 0, 0x20);
     func_0208022c(data_ov027_0215a660->mUnk_08, 0x600);
-    func_0206b7ec(data_ov027_0215a660->mUnk_08, 0, 0x600);
+    GX_LoadBG2Scr(data_ov027_0215a660->mUnk_08, 0, 0x600);
     func_020058f0();
 }
 

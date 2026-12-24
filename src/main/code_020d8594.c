@@ -138,7 +138,7 @@ void func_020db7fc(struct Unk02159e88B *a0) {
     if (a0->mUnk_06 == 0) {
         reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
         GX_SetBankForSubOBJ(8);
-        func_02068fd4();
+        GX_ResetBankForSubBG();
         GX_SetBankForLCDC(4);
         *(volatile s32 *) 0x4000064 = 0x80360010;
         GX_SetGraphicsMode(1, 0, 1);
@@ -150,7 +150,7 @@ void func_020db7fc(struct Unk02159e88B *a0) {
     }
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
     GX_SetBankForSubBG(4);
-    func_02068fc0();
+    GX_ResetBankForSubOBJ();
     GX_SetBankForLCDC(8);
     *(volatile s32 *) 0x4000064 = 0x80370010;
     GX_SetGraphicsMode(1, 0, 1);
@@ -543,11 +543,11 @@ void func_020dac24(s32 *a0) {
     data_02159e84->mUnk_20 = func_02006b68(v7);
     NNS_G2dGetUnpackedScreenData(v8, (NNSG2dBinaryBlockHeader **) (&data_02159e84->mUnk_24));
     func_020042d8(v2);
-    func_0206b4ac(data_02159e84->mUnk_10->mUnk_14, 0, 0x8000);
-    func_0206b7ec(&data_02159e84->mUnk_18->mUnk_0c, 0, 0x800);
+    GX_LoadBG2Char(data_02159e84->mUnk_10->mUnk_14, 0, 0x8000);
+    GX_LoadBG2Scr(&data_02159e84->mUnk_18->mUnk_0c, 0, 0x800);
     GX_LoadBGPltt(data_02159e84->mUnk_14->mRawData, 0, 0x40);
-    func_0206b444(data_02159e84->mUnk_1c->mUnk_14, 0, 0x8000);
-    func_0206b784(&data_02159e84->mUnk_24->mUnk_0c, 0, 0x800);
+    GXS_LoadBG2Char(data_02159e84->mUnk_1c->mUnk_14, 0, 0x8000);
+    GXS_LoadBG2Scr(&data_02159e84->mUnk_24->mUnk_0c, 0, 0x800);
     GXS_LoadBGPltt(data_02159e84->mUnk_20->mRawData, 0, 0x1c0);
     func_020d44f4();
     func_020058f0();

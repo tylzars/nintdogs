@@ -258,10 +258,10 @@ void func_020d44f4(void) {
     data_02159e64->mUnk_7a = 0xffff;
     GX_LoadBGPltt(data_02159e64->mUnk_1c, 0x1c0, 0x40);
     GXS_LoadBGPltt(data_02159e64->mUnk_1c, 0x1c0, 0x40);
-    func_0206b3dc(data_02159e64->mUnk_00->mUnk_14, 0x1800, 0x800);
-    func_0206b5e4(data_02159e64->mUnk_00->mUnk_14, 0x1800, 0x800);
-    func_0206b71c(data_02159e64->mUnk_04->mUnk_0c, 0, 0x800);
-    func_0206b924(data_02159e64->mUnk_04->mUnk_0c, 0, 0x800);
+    GX_LoadBG3Char(data_02159e64->mUnk_00->mUnk_14, 0x1800, 0x800);
+    GXS_LoadBG0Char(data_02159e64->mUnk_00->mUnk_14, 0x1800, 0x800);
+    GX_LoadBG3Scr(data_02159e64->mUnk_04->mUnk_0c, 0, 0x800);
+    GXS_LoadBG0Scr(data_02159e64->mUnk_04->mUnk_0c, 0, 0x800);
     reg_GX_DISPCNT = reg_GX_DISPCNT & ~0x800;
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0x100;
     data_02159e64->mUnk_a8 = 1;

@@ -288,8 +288,8 @@ s32 func_ov009_0215a47c(void) {
     v18 = data_ov009_0215ad80;
     NNS_G3dRenderObjAddAnmObj((NNSG3dRenderObj *) v18->mUnk_7c, v18->mUnk_e8);
     GX_LoadBGPltt(data_ov009_0215ad80->mUnk_f8->mRawData, 0, 0x200);
-    func_0206b4ac(data_ov009_0215ad80->mUnk_f4->mUnk_14, 0, 0x8000);
-    func_0206b7ec(data_ov009_0215ad80->mUnk_fc, 0, 0x800);
+    GX_LoadBG2Char(data_ov009_0215ad80->mUnk_f4->mUnk_14, 0, 0x8000);
+    GX_LoadBG2Scr(data_ov009_0215ad80->mUnk_fc, 0, 0x800);
     return func_020058f0();
 }
 

@@ -5,7 +5,7 @@
 extern u32 gClearImageLoadBankMask;
 extern u8 *gClearImageLoadBase;
 
-void func_0206bd0c(void);
+void GX_EndLoadClearImage(void);
 
 void GX_LoadClearImageDepth(const void *src, u32 size);
 void GX_LoadClearImageColor(const void *src, u32 size);
@@ -14,8 +14,8 @@ void GX_BeginLoadClearImage(void);
 extern u32 gTexturePaletteLoadBankMask;
 extern u32 sTexPltt;
 
-void func_0206bf10(void);
-void func_0206bf68(const void *a0, u32 a1, u32 a2);
+void GX_EndLoadTexPltt(void);
+void GX_LoadTexPltt(const void *src, u32 offset, u32 size);
 
 void GX_BeginLoadTexPltt(void);
 

@@ -4,58 +4,58 @@
 #include "code_02068b0c.h"
 #include "code_02068e8c.h"
 
-s32 func_02068e78(void) {
+s32 GX_DisableBankForBG(void) {
     return disableBankForX_(&gVramBankMasks.mBg);
 }
 
-s32 func_02068e64(void) {
+s32 GX_DisableBankForOBJ(void) {
     return disableBankForX_(&gVramBankMasks.mObj);
 }
 
-s32 func_02068e40(void) {
+s32 GX_DisableBankForBGExtPltt(void) {
     reg_GX_DISPCNT &= ~0x40000000;
     return disableBankForX_(&gVramBankMasks.mBgExtPltt);
 }
 
-s32 func_02068e1c(void) {
+s32 GX_DisableBankForOBJExtPltt(void) {
     reg_GX_DISPCNT &= ~0x80000000;
     return disableBankForX_(&gVramBankMasks.mObjExtPltt);
 }
 
-s32 func_02068e08(void) {
+s32 GX_DisableBankForTex(void) {
     return disableBankForX_(&gVramBankMasks.mTex);
 }
 
-s32 func_02068df4(void) {
+s32 GX_DisableBankForTexPltt(void) {
     return disableBankForX_(&gVramBankMasks.mTexPltt);
 }
 
-s32 func_02068de0(void) {
+s32 GX_DisableBankForClearImage(void) {
     return disableBankForX_(&gVramBankMasks.mClearImage);
 }
 
-s32 func_02068dcc(void) {
+s32 GX_DisableBankForARM7(void) {
     return disableBankForX_(&gVramBankMasks.mUnk_06);
 }
 
-void func_02068db8(void) {
+void GX_DisableBankForLCDC(void) {
     disableBankForX_(&gVramBankMasks.mLcdc);
 }
 
-s32 func_02068da4(void) {
+s32 GX_DisableBankForSubBG(void) {
     return disableBankForX_(&gVramBankMasks.mSubBg);
 }
 
-s32 func_02068d90(void) {
+s32 GX_DisableBankForSubOBJ(void) {
     return disableBankForX_(&gVramBankMasks.mSubObj);
 }
 
-s32 func_02068d68(void) {
+s32 GX_DisableBankForSubBGExtPltt(void) {
     reg_GXS_DB_DISPCNT &= ~0x40000000;
     return disableBankForX_(&gVramBankMasks.mSubBgExtPltt);
 }
 
-s32 func_02068d40(void) {
+s32 GX_DisableBankForSubOBJExtPltt(void) {
     reg_GXS_DB_DISPCNT &= ~0x80000000;
     return disableBankForX_(&gVramBankMasks.mSubObjExtPltt);
 }

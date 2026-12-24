@@ -18,7 +18,7 @@ u32 sOBJExtPltt;
 u32 gBgExtPaletteLoadBaseOffset;
 
 void GX_BeginLoadBGExtPltt(void) {
-    s32 bankMask = func_02069048();
+    s32 bankMask = GX_ResetBankForBGExtPltt();
 
     sBGExtPltt = bankMask;
     switch (bankMask) {
@@ -61,7 +61,7 @@ void GX_EndLoadBGExtPltt(void) {
 }
 
 void GX_BeginLoadOBJExtPltt(void) {
-    s32 bankMask = func_02069024();
+    s32 bankMask = GX_ResetBankForOBJExtPltt();
 
     sOBJExtPltt = bankMask;
     if (bankMask == 0) {
@@ -77,20 +77,20 @@ void GX_BeginLoadOBJExtPltt(void) {
     }
 }
 
-void func_0206b0a8(const void *a0, u32 a1, u32 a2) {
+void GX_LoadOBJExtPltt(const void *src, u32 offset, u32 size) {
     void *v1;
     s32 v2;
 
-    v1 = (void *) (gObjExtPaletteLoadBase + a1);
+    v1 = (void *) (gObjExtPaletteLoadBase + offset);
     v2 = GXi_DmaId;
     if (v2 != -1) {
-        MI_DmaCopy32Async(v2, a0, v1, a2, 0, 0);
+        MI_DmaCopy32Async(v2, src, v1, size, 0, 0);
         return;
     }
-    MIi_CpuCopy32(a0, v1, a2);
+    MIi_CpuCopy32(src, v1, size);
 }
 
-void func_0206b050(void) {
+void GX_EndLoadOBJExtPltt(void) {
     s32 v1;
 
     v1 = GXi_DmaId;
@@ -102,8 +102,8 @@ void func_0206b050(void) {
     gObjExtPaletteLoadBase = 0;
 }
 
-void func_0206b02c(void) {
-    data_0214f46c = func_02068f98();
+void GXS_BeginLoadBGExtPltt(void) {
+    data_0214f46c = GX_ResetBankForSubBGExtPltt();
 }
 
 extern u32 GXi_DmaId;
@@ -119,7 +119,7 @@ void GXS_LoadBGExtPltt(const void *src, u32 offset, u32 size) {
 
 u32 gBgExtPaletteLoadBase;
 
-void func_0206af6c(void) {
+void GXS_EndLoadBGExtPltt(void) {
     s32 v1;
 
     v1 = GXi_DmaId;
@@ -130,8 +130,8 @@ void func_0206af6c(void) {
     data_0214f46c = 0;
 }
 
-void func_0206af48(void) {
-    data_0214f484 = func_02068f70();
+void GXS_BeginLoadOBJExtPltt(void) {
+    data_0214f484 = GX_ResetBankForSubOBJExtPltt();
 }
 
 extern u32 GXi_DmaId;
@@ -147,7 +147,7 @@ void GXS_LoadOBJExtPltt(const void *src, u32 offset, u32 size) {
 
 u32 sBGExtPltt;
 
-void func_0206ae88(void) {
+void GXS_EndLoadOBJExtPltt(void) {
     s32 v1;
 
     v1 = GXi_DmaId;

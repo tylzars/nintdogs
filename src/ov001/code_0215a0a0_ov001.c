@@ -140,7 +140,7 @@ void func_ov001_0215a448(void) {
                 v1 = (data_ov001_0215c540->mUnk_c16c +
                       data_ov001_0215c540->mUnk_c14c)[data_ov001_0215c540->mUnk_c150][(u32) ((i * 256 + j * 4) >> 2)] |
                      0x80808080;
-                func_0206b71c(&v1, i * 256 + j * 4, 4);
+                GX_LoadBG3Scr(&v1, i * 256 + j * 4, 4);
             }
         }
         NNS_GfdRegisterNewVramTransferTask(

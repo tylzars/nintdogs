@@ -450,7 +450,7 @@ struct Unk02007344 *func_020073e4(struct Unk0207d42cB **a0, s32 a1, s32 a2, s32 
 
 const s64 data_02124d24 = 0x10;
 
-void (*const data_02124d2c[4])(void *, s32, u32) = {func_0206b64c, func_0206b57c, func_0206b4ac, func_0206b3dc};
+void (*const data_02124d2c[4])(void *, s32, u32) = {GX_LoadBG0Char, GX_LoadBG1Char, GX_LoadBG2Char, GX_LoadBG3Char};
 
 const s16 data_02124d4c[12] = {6, 0x12, 0x1e, 0x35, 0x40, 0x4d, 0x5a, 0x68, 0x75, 0x83, 0x91, -1};
 

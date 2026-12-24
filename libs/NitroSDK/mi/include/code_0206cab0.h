@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-void func_0206cab0(u32 a0, void *a1, u32 a2, void (*a3)(), u32 a4);
+void MI_SendGXCommandAsync(u32 dmaNo, void *src, u32 commandLength, void (*callback)(), u32 arg);

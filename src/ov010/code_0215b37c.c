@@ -147,8 +147,8 @@ void func_ov010_0215b598(void) {
     func_020042d8(v2);
     DC_StoreAll();
     GX_LoadBGPltt(data_ov010_0215ba80->mUnk_6018, 0, 0x20);
-    func_0206b4ac(data_ov010_0215ba80->mUnk_18, 0, 0x6000);
-    func_0206b7ec(data_ov010_0215ba80->mUnk_6038, 0, 0x600);
+    GX_LoadBG2Char(data_ov010_0215ba80->mUnk_18, 0, 0x6000);
+    GX_LoadBG2Scr(data_ov010_0215ba80->mUnk_6038, 0, 0x600);
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
     func_020058f0();
 }

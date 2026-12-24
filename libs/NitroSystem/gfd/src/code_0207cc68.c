@@ -27,60 +27,60 @@ void func_0207cf4c(void *a0, s32 a1, s32 a2) {
 
 void func_0207cf1c(u8 *a0, s32 a1, s32 a2) {
     GX_BeginLoadTexPltt();
-    func_0206bf68(a0, a1, a2);
-    func_0206bf10();
+    GX_LoadTexPltt(a0, a1, a2);
+    GX_EndLoadTexPltt();
 }
 
 void func_0207ceec(void *a0, s32 a1, s32 a2) {
     GX_BeginLoadClearImage();
     GX_LoadClearImageColor(a0, a2);
-    func_0206bd0c();
+    GX_EndLoadClearImage();
 }
 
 void func_0207cebc(void *a0, s32 a1, s32 a2) {
     GX_BeginLoadClearImage();
     GX_LoadClearImageDepth(a0, a2);
-    func_0206bd0c();
+    GX_EndLoadClearImage();
 }
 
 void func_0207ceb0(void *a0, s32 a1, s32 a2) {
-    func_0206b64c(a0, a1, a2);
+    GX_LoadBG0Char(a0, a1, a2);
 }
 
 void func_0207cea4(void *a0, s32 a1, s32 a2) {
-    func_0206b57c(a0, a1, a2);
+    GX_LoadBG1Char(a0, a1, a2);
 }
 
 void func_0207ce98(void *a0, s32 a1, s32 a2) {
-    func_0206b4ac(a0, a1, a2);
+    GX_LoadBG2Char(a0, a1, a2);
 }
 
 void func_0207ce8c(void *a0, s32 a1, s32 a2) {
-    func_0206b3dc(a0, a1, a2);
+    GX_LoadBG3Char(a0, a1, a2);
 }
 
 void func_0207ce80(void *a0, s32 a1, s32 a2) {
-    func_0206b98c(a0, a1, a2);
+    GX_LoadBG0Scr(a0, a1, a2);
 }
 
 void func_0207ce74(void *a0, s32 a1, s32 a2) {
-    func_0206b8bc(a0, a1, a2);
+    GX_LoadBG1Scr(a0, a1, a2);
 }
 
 void func_0207ce68(void *a0, s32 a1, s32 a2) {
-    func_0206b7ec(a0, a1, a2);
+    GX_LoadBG2Scr(a0, a1, a2);
 }
 
 void func_0207ce5c(void *a0, s32 a1, s32 a2) {
-    func_0206b71c(a0, a1, a2);
+    GX_LoadBG3Scr(a0, a1, a2);
 }
 
 void func_0207ce50(void *a0, s32 a1, s32 a2) {
-    func_0206b7ec(a0, a1, a2);
+    GX_LoadBG2Scr(a0, a1, a2);
 }
 
 void func_0207ce44(void *a0, s32 a1, s32 a2) {
-    func_0206b71c(a0, a1, a2);
+    GX_LoadBG3Scr(a0, a1, a2);
 }
 
 void func_0207ce38(void *a0, s32 a1, s32 a2) {
@@ -93,8 +93,8 @@ void func_0207ce2c(void *a0, s32 a1, s32 a2) {
 
 void func_0207cdfc(void *a0, s32 a1, s32 a2) {
     GX_BeginLoadOBJExtPltt();
-    func_0206b0a8(a0, a1, a2);
-    func_0206b050();
+    GX_LoadOBJExtPltt(a0, a1, a2);
+    GX_EndLoadOBJExtPltt();
 }
 
 void func_0207cdcc(void *a0, s32 a1, s32 a2) {
@@ -112,43 +112,43 @@ void func_0207cdb4(void *a0, s32 a1, s32 a2) {
 }
 
 void func_0207cda8(void *a0, s32 a1, s32 a2) {
-    func_0206b5e4(a0, a1, a2);
+    GXS_LoadBG0Char(a0, a1, a2);
 }
 
 void func_0207cd9c(void *a0, s32 a1, s32 a2) {
-    func_0206b514(a0, a1, a2);
+    GXS_LoadBG1Char(a0, a1, a2);
 }
 
 void func_0207cd90(void *a0, s32 a1, s32 a2) {
-    func_0206b444(a0, a1, a2);
+    GXS_LoadBG2Char(a0, a1, a2);
 }
 
 void func_0207cd84(void *a0, s32 a1, s32 a2) {
-    func_0206b374(a0, a1, a2);
+    GXS_LoadBG3Char(a0, a1, a2);
 }
 
 void func_0207cd78(void *a0, s32 a1, s32 a2) {
-    func_0206b924(a0, a1, a2);
+    GXS_LoadBG0Scr(a0, a1, a2);
 }
 
 void func_0207cd6c(void *a0, s32 a1, s32 a2) {
-    func_0206b854(a0, a1, a2);
+    GXS_LoadBG1Scr(a0, a1, a2);
 }
 
 void func_0207cd60(struct Unk020d467c *a0, s32 a1, s32 a2) {
-    func_0206b784(a0, a1, a2);
+    GXS_LoadBG2Scr(a0, a1, a2);
 }
 
 void func_0207cd54(void *a0, s32 a1, s32 a2) {
-    func_0206b6b4(a0, a1, a2);
+    GXS_LoadBG3Scr(a0, a1, a2);
 }
 
 void func_0207cd48(struct Unk020d467c *a0, s32 a1, s32 a2) {
-    func_0206b784(a0, a1, a2);
+    GXS_LoadBG2Scr(a0, a1, a2);
 }
 
 void func_0207cd3c(void *a0, s32 a1, s32 a2) {
-    func_0206b6b4(a0, a1, a2);
+    GXS_LoadBG3Scr(a0, a1, a2);
 }
 
 void func_0207cd30(void *a0, s32 a1, s32 a2) {
@@ -160,15 +160,15 @@ void func_0207cd24(void *a0, s32 a1, s32 a2) {
 }
 
 void func_0207ccf4(void *a0, s32 a1, s32 a2) {
-    func_0206af48();
+    GXS_BeginLoadOBJExtPltt();
     GXS_LoadOBJExtPltt(a0, a1, a2);
-    func_0206ae88();
+    GXS_EndLoadOBJExtPltt();
 }
 
 void func_0207ccc4(void *a0, s32 a1, s32 a2) {
-    func_0206b02c();
+    GXS_BeginLoadBGExtPltt();
     GXS_LoadBGExtPltt(a0, a1, a2);
-    func_0206af6c();
+    GXS_EndLoadBGExtPltt();
 }
 
 void func_0207ccb8(void *a0, s32 a1, s32 a2) {

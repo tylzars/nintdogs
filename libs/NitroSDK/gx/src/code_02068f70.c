@@ -4,42 +4,42 @@
 #include "code_02068d10.h"
 #include "code_0206906c.h"
 
-u32 func_02069048(void) {
+u32 GX_ResetBankForBGExtPltt(void) {
     reg_GX_DISPCNT &= ~0x40000000;
     return resetBankForX_(&gVramBankMasks.mBgExtPltt);
 }
 
-u32 func_02069024(void) {
+u32 GX_ResetBankForOBJExtPltt(void) {
     reg_GX_DISPCNT &= ~0x80000000;
     return resetBankForX_(&gVramBankMasks.mObjExtPltt);
 }
 
-u32 func_02069010(void) {
+u32 GX_ResetBankForTex(void) {
     return resetBankForX_(&gVramBankMasks.mTex);
 }
 
-u32 func_02068ffc(void) {
+u32 GX_ResetBankForTexPltt(void) {
     return resetBankForX_(&gVramBankMasks.mTexPltt);
 }
 
-u32 func_02068fe8(void) {
+u32 GX_ResetBankForClearImage(void) {
     return resetBankForX_(&gVramBankMasks.mClearImage);
 }
 
-void func_02068fd4(void) {
+void GX_ResetBankForSubBG(void) {
     resetBankForX_(&gVramBankMasks.mSubBg);
 }
 
-void func_02068fc0(void) {
+void GX_ResetBankForSubOBJ(void) {
     resetBankForX_(&gVramBankMasks.mSubObj);
 }
 
-s32 func_02068f98(void) {
+s32 GX_ResetBankForSubBGExtPltt(void) {
     reg_GXS_DB_DISPCNT &= ~0x40000000;
     return resetBankForX_(&gVramBankMasks.mSubBgExtPltt);
 }
 
-s32 func_02068f70(void) {
+s32 GX_ResetBankForSubOBJExtPltt(void) {
     reg_GXS_DB_DISPCNT &= ~0x80000000;
     return resetBankForX_(&gVramBankMasks.mSubObjExtPltt);
 }

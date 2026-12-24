@@ -113,7 +113,7 @@ void func_ov014_0215a4c4(void) {
         }
     }
     func_0208022c(data_ov014_0215a840->mUnk_39c, 0x600);
-    func_0206b7ec(data_ov014_0215a840->mUnk_39c, 0, 0x600);
+    GX_LoadBG2Scr(data_ov014_0215a840->mUnk_39c, 0, 0x600);
     func_020058f0();
 }
 

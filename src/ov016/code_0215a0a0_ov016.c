@@ -95,7 +95,7 @@ void func_ov016_0215ac04(void) {
     v2->mUnk_00 = v1;
     data_ov016_0215b260->mUnk_d04 = 8;
     data_ov016_0215b260->mUnk_d08 = 8;
-    func_0206b4ac(data_ov016_0215ae5c, 0, 0x400);
+    GX_LoadBG2Char(data_ov016_0215ae5c, 0, 0x400);
     GX_LoadBGPltt(data_ov016_0215ae44, 0, 0x20);
     func_ov016_0215a4f0();
     func_020058f0();
@@ -193,7 +193,7 @@ void func_ov016_0215a7a4(void) {
 
 void func_ov016_0215a760(void) {
     func_0208022c(data_ov016_0215b260->mUnk_04, 0x600);
-    func_0206b7ec(data_ov016_0215b260->mUnk_04, 0, 0x600);
+    GX_LoadBG2Scr(data_ov016_0215b260->mUnk_04, 0, 0x600);
 }
 
 s32 func_ov016_0215a6a8(void) {
@@ -210,7 +210,7 @@ s32 func_ov016_0215a6a8(void) {
         }
         func_02003fa4();
         func_0208022c(data_ov016_0215b260->mUnk_04, 0x600);
-        func_0206b7ec(data_ov016_0215b260->mUnk_04, 0, 0x600);
+        GX_LoadBG2Scr(data_ov016_0215b260->mUnk_04, 0, 0x600);
         func_02003eec();
     } while (v1 != 0);
     func_02003cf0(0x3c);
