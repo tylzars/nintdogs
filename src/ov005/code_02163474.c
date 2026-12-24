@@ -113,14 +113,14 @@ void func_ov005_02163ebc(struct Unk020a7470 *a0) {
     v1->mUnk_00 = func_020c2b8c(-1);
     v2 = data_ov005_02165f14;
     v3 = func_02028120((struct Unk02027b28 *) func_01ffdb08(a0->mUnk_214->mUnk_00));
-    a0->mUnk_120 = (s32) (((s64) v2 * v3 + 0x800) >> 12);
+    a0->mUnk_120 = ((s64) v2 * v3 + 0x800) >> 12;
     v4 = func_01ffdb08(v1->mUnk_00);
     v1->mUnk_08 = func_020c2b08(v4);
     v5 = &b0;
     v6 = func_02028120(v4);
     v7 = data_ov005_02165f18;
     v8 = 0;
-    v9 = (s32) (((s64) v6 * v7 + 0x800) >> 12);
+    v9 = ((s64) v6 * v7 + 0x800) >> 12;
     a0->mUnk_24 = v9;
     a0->mUnk_28 = v9;
     a0->mUnk_2c = v9;
@@ -237,14 +237,14 @@ void func_ov005_021639d8(struct Unk020b2748 *a0) {
     func_02027658(v2, (struct Unk02027658 *) b24);
     v3 = data_ov005_02165f1c;
     v4 = func_02028120(v2);
-    func_01ff832c((s32) (((s64) v3 * v4 + 0x800) >> 12), (Vec3 *) &b12, (Vec3 *) b24, (Vec3 *) b0);
+    func_01ff832c(((s64) v3 * v4 + 0x800) >> 12, (Vec3 *) &b12, (Vec3 *) b24, (Vec3 *) b0);
     func_020dc4bc((struct Unk020dc4bc *) func_02044980(0), a0->mUnk_bc, b0, &b12);
     v5 = data_ov005_02165f14;
     v6 = func_02028120((struct Unk02027b28 *) func_01ffdb08(a0->mUnk_214->mUnk_00));
     if (a0->mUnk_c0 < (s32) (((s64) v5 * v6 + 0x800) >> 12)) {
         v7 = data_ov005_02165f14;
         v8 = func_02028120((struct Unk02027b28 *) func_01ffdb08(a0->mUnk_214->mUnk_00));
-        a0->mUnk_c0 = (s32) (((s64) v7 * v8 + 0x800) >> 12);
+        a0->mUnk_c0 = ((s64) v7 * v8 + 0x800) >> 12;
     }
     if ((data_02159e94->mUnk_84 & 2) != 0) {
         func_0208b9c8((struct Unk0208b9c8Z *) (&a0->mUnk_190), 5);
@@ -280,8 +280,7 @@ void func_ov005_021639d8(struct Unk020b2748 *a0) {
                 v16 = &b72;
                 v17 = data_ov005_02165f14;
                 v18 = func_02028120((struct Unk02027b28 *) func_01ffdb08(a0->mUnk_214->mUnk_00));
-                func_01ff832c((s32) (((s64) v17 * v18 + 0x800) >> 12), (Vec3 *) v16, (Vec3 *) a0->mUnk_bc,
-                              (Vec3 *) v16);
+                func_01ff832c(((s64) v17 * v18 + 0x800) >> 12, (Vec3 *) v16, (Vec3 *) a0->mUnk_bc, (Vec3 *) v16);
                 v19 = v1->mUnk_04;
                 v19->mUnk_1c = v19->mUnk_1c & ~2;
                 v20 = v1->mUnk_04;

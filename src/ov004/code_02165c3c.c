@@ -348,9 +348,9 @@ void func_ov004_02165c3c(struct Unkov004_02165830 *a0) {
 
     v1 = a0->mUnk_a0 == 0 ? 0x100 : func_02035424((struct Unk02012dc8 *) a0, 0xa) != 0 ? 0x112 : 0x100;
     v2 = func_02028114(a0);
-    if (func_0202517c((struct Unk0202517c *) a0, 0x12, (s32) (((s64) v2 * 0x500 + 0x800) >> 12)) == 0) {
+    if (func_0202517c((struct Unk0202517c *) a0, 0x12, ((s64) v2 * 0x500 + 0x800) >> 12) == 0) {
         v3 = func_02028114(a0);
-        func_0202517c((struct Unk0202517c *) a0, 0x22, (s32) (((s64) v3 * 0x140 + 0x800) >> 12));
+        func_0202517c((struct Unk0202517c *) a0, 0x22, ((s64) v3 * 0x140 + 0x800) >> 12);
     }
     func_ov004_02165d10(a0, v1);
 }

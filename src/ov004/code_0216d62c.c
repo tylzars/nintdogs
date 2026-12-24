@@ -13,9 +13,9 @@ void func_ov004_0216d6c0(struct Unkov004_0216d678 *a0) {
     v1 = (struct Unk02027b28 *) func_ov004_0216c5a8(a0->mUnk_dc);
     if (v1 != 0) {
         v2 = func_02028120(v1);
-        b0.mUnk_00.mUnk_00 = (s32) (((s64) v2 * -0x6000 + 0x800) >> 12);
+        b0.mUnk_00.mUnk_00 = ((s64) v2 * -0x6000 + 0x800) >> 12;
         v3 = func_02028120(v1);
-        b0.mUnk_00.mUnk_04 = (s32) (((s64) v3 * 0x6000 + 0x800) >> 12);
+        b0.mUnk_00.mUnk_04 = ((s64) v3 * 0x6000 + 0x800) >> 12;
         b0.mUnk_00.mUnk_08 = 0x1000;
     } else {
         b0.mUnk_00.mUnk_00 = -0x6000;

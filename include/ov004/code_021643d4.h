@@ -52,7 +52,7 @@ void func_ov004_02164570(void *a0);
 void func_ov004_02164580(struct Unk02025bfc *a0);
 void func_ov004_02164614(struct Unk0200cf88 *a0);
 void func_ov004_02164734(struct Unk0200cf88 *a0);
-void func_ov004_02164850(void *a0, s32 a1);
+void func_ov004_02164850(struct Unk0200cf88 *a0, s32 a1);
 void func_ov004_02164ab0(struct Unk020325f8 *a0);
 void func_ov004_02164c84(struct Unkov004_02164c84 *a0);
 void func_ov004_02164ccc(struct Unkov004_02164c84 *a0);

@@ -384,7 +384,9 @@ struct Unk02027b28 {
     /* 0b9 */ u8 mUnk_b9;
     /* 0ba */ u8 pad_ba[0x18];
     /* 0d2 */ u8 mUnk_d2;
-    /* 0d3 */ u8 pad_d3[0x29];
+    /* 0d3 */ u8 pad_d3[0x17];
+    /* 0ea */ s16 mUnk_ea;
+    /* 0ec */ u8 pad_ec[0x10];
     /* 0fc */ u16 mUnk_fc;
     /* 0fe */ u8 pad_fe[0x1c];
     /* 11a */ u16 mUnk_11a;

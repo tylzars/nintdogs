@@ -39,9 +39,9 @@ struct Unkov004_0216ddf4 {
     /* 0 */ s8 mUnk_00[4];
 };
 
-extern u8 data_ov004_0216ddc4[];
+extern s8 data_ov004_0216ddc4[];
 extern struct Unkov004_0216ddf4 data_ov004_0216ddf4[];
-extern u8 data_ov004_0216de0c[];
+extern s8 data_ov004_0216de0c[];
 extern u8 data_ov004_0216dfcc[];
 extern struct Unkov004_0216e3c0B *data_ov004_0216e3c0;
 

@@ -2,8 +2,8 @@
 
 #include "types.h"
 
-extern u8 data_ov004_0216df40[];
-extern u8 data_ov004_0216df48[];
+extern s32 data_ov004_0216df40[];
+extern s32 data_ov004_0216df48[];
 
 s32 func_ov004_02160654(s32 a0, s32 a1, s32 a2);
 s32 func_ov004_021609c0(u8 a0, u8 a1);

@@ -95,7 +95,7 @@ s32 func_ov004_0215e258(void) {
                     v19 = &((struct Unkov004_0215e258W *) data_ov004_0216e3c0)->mUnk_48;
                     v20 = v7;
                     v21 = &data_ov004_0216ddd6;
-                    v22 = *(u16 *) ((u8 *) G2S_GetBG2ScrPtr() + v17) & 0x3ff;
+                    v22 = *(u16 *) (G2S_GetBG2ScrPtr() + v17) & 0x3ff;
                     do {
                         v23 = 0;
                         v24 = *v21;
@@ -141,7 +141,7 @@ s32 func_ov004_0215e258(void) {
                                          : (v34 - 0x20 + (v38 - 0x20 << 5) << 1) + 0x1800;
                     }
                     v39 = 0;
-                    v40 = *(u16 *) ((u8 *) G2S_GetBG2ScrPtr() + v37) & 0x3ff;
+                    v40 = *(u16 *) (G2S_GetBG2ScrPtr() + v37) & 0x3ff;
                     if (v27 > 0) {
                         v41 = (struct Unkov004_0215e258W *) data_ov004_0216e3c0;
                         do {
@@ -259,8 +259,8 @@ s32 func_ov004_0215e258(void) {
 
 // non-matching: size: 52 bytes larger (0x32c vs 0x2f8); 154 words differ (first +0x4)
 void func_ov004_0215df60(s32 a0) {
-    s32 v1;
-    s32 v2;
+    struct Unkov004_0216e3c0B *v1;
+    struct Unkov004_0215b5a4 *v2;
     u32 v3;
     u32 v4;
     u32 v5;
@@ -286,18 +286,18 @@ void func_ov004_0215df60(s32 a0) {
     s32 v25;
     s32 v26;
 
-    v1 = *(s32 *) ((u8 *) &data_ov004_0216e3c0);
-    v2 = *(s32 *) ((u8 *) v1 + 0x36c4);
-    v3 = *(u8 *) ((u8 *) v1 + 0x1a);
-    v4 = *(u8 *) ((u8 *) v2);
-    v5 = *(u8 *) ((u8 *) v1 + 0x1b);
+    v1 = data_ov004_0216e3c0;
+    v2 = v1->mUnk_36c4;
+    v3 = v1->mUnk_1a;
+    v4 = v2->mUnk_00;
+    v5 = v1->mUnk_1b;
     if (v4 < v3) {
         v6 = v4;
     } else {
         v6 = v3;
         v3 = v4;
     }
-    v7 = *(u8 *) ((u8 *) v2 + 1);
+    v7 = v2->mUnk_01;
     if (v7 < v5) {
         v8 = v7;
     } else {
@@ -325,11 +325,10 @@ void func_ov004_0215df60(s32 a0) {
                     v9 = v8 < 0x20 ? (v8 << 6) + 0x800 : (v8 - 0x20 << 6) + 0x1800;
                     v10 = 0x1800;
                 }
-                NNS_GfdRegisterNewVramTransferTask(0x19, v9, (void *) (v2 + 0x264 + (v9 >> 1 << 1)), 0x20 - v8 << 6);
+                NNS_GfdRegisterNewVramTransferTask(0x19, v9, (void *) ((s32) v2 + 0x264 + (v9 >> 1 << 1)),
+                                                   0x20 - v8 << 6);
                 NNS_GfdRegisterNewVramTransferTask(
-                    0x19, v10,
-                    (void *) (*(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_ov004_0216e3c0) + 0x36c4) + 0x264 +
-                              (v10 >> 1 << 1)),
+                    0x19, v10, (void *) ((s32) data_ov004_0216e3c0->mUnk_36c4 + 0x264 + (v10 >> 1 << 1)),
                     v5 - 0x1f << 6);
                 return;
             }
@@ -340,7 +339,7 @@ void func_ov004_0215df60(s32 a0) {
         if (v6 >= 0x20) {
             v11 = v8 < 0x20 ? (v8 << 6) + 0x800 : (v8 - 0x20 << 6) + 0x1800;
         }
-        NNS_GfdRegisterNewVramTransferTask(0x19, v11, (void *) (v2 + 0x264 + (v11 >> 1 << 1)), v5 - v8 + 1 << 6);
+        NNS_GfdRegisterNewVramTransferTask(0x19, v11, (void *) ((s32) v2 + 0x264 + (v11 >> 1 << 1)), v5 - v8 + 1 << 6);
         return;
     }
     if (v8 < 0x20) {
@@ -357,23 +356,19 @@ void func_ov004_0215df60(s32 a0) {
             if (v8 >= 0x20) {
             }
             v16 = v15 << 6;
-            v17 = v2 + 0x264;
+            v17 = (s32) v2 + 0x264;
             v18 = v12 >> 1;
             if (v8 >= 0x20) {
                 v14 = (v13 << 6) + 0x1800;
             }
             NNS_GfdRegisterNewVramTransferTask(0x19, v12, (void *) (v17 + (v18 << 1)), v16);
             NNS_GfdRegisterNewVramTransferTask(
-                0x19, v14,
-                (void *) (*(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_ov004_0216e3c0) + 0x36c4) + 0x264 + (v14 >> 1 << 1)),
-                v16);
+                0x19, v14, (void *) ((s32) data_ov004_0216e3c0->mUnk_36c4 + 0x264 + (v14 >> 1 << 1)), v16);
             v19 = v5 - 0x1f << 6;
-            NNS_GfdRegisterNewVramTransferTask(
-                0x19, 0x1000, (void *) (*(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_ov004_0216e3c0) + 0x36c4) + 0x1264),
-                v19);
-            NNS_GfdRegisterNewVramTransferTask(
-                0x19, 0x1800, (void *) (*(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_ov004_0216e3c0) + 0x36c4) + 0x1a64),
-                v19);
+            NNS_GfdRegisterNewVramTransferTask(0x19, 0x1000, (void *) ((s32) data_ov004_0216e3c0->mUnk_36c4 + 0x1264),
+                                               v19);
+            NNS_GfdRegisterNewVramTransferTask(0x19, 0x1800, (void *) ((s32) data_ov004_0216e3c0->mUnk_36c4 + 0x1a64),
+                                               v19);
             return;
         }
         if (v8 < 0x20) {
@@ -402,13 +397,12 @@ void func_ov004_0215df60(s32 a0) {
     if (v8 >= 0x20) {
     }
     v24 = v23 << 6;
-    v25 = v2 + 0x264;
+    v25 = (s32) v2 + 0x264;
     v26 = v20 >> 1;
     if (v8 >= 0x20) {
         v22 = (v21 << 6) + 0x1800;
     }
     NNS_GfdRegisterNewVramTransferTask(0x19, v20, (void *) (v25 + (v26 << 1)), v24);
-    NNS_GfdRegisterNewVramTransferTask(
-        0x19, v22,
-        (void *) (*(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_ov004_0216e3c0) + 0x36c4) + 0x264 + (v22 >> 1 << 1)), v24);
+    NNS_GfdRegisterNewVramTransferTask(0x19, v22,
+                                       (void *) ((s32) data_ov004_0216e3c0->mUnk_36c4 + 0x264 + (v22 >> 1 << 1)), v24);
 }

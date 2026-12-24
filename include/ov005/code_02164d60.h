@@ -53,18 +53,18 @@ struct Unkov005_02165308Z {
     /* 0 */ s32 mUnk_00[3];
 };
 
-extern u8 data_ov005_02165f74[];
-extern u8 data_ov005_02165fac[];
+extern s32 data_ov005_02165f74;
+extern struct Unk021249c8 *data_ov005_02165fac;
 
 void func_ov005_02164d60(struct Unk020b2748 *a0);
 void func_ov005_02164f14(struct Unk020b2748 *a0);
 void func_ov005_02165080(struct Unkov005_02165080 *a0);
-void func_ov005_021650cc(void *a0);
+void func_ov005_021650cc(struct Unk021249c8 *a0);
 s32 func_ov005_021652cc(struct Unkov005_021652cc *a0);
 s32 func_ov005_02165308(struct Unk021249c8 *a0, void *a1);
 void func_ov005_02165430(struct Unk021249c8 *a0);
 void func_ov005_021654b0(struct Unk020a7924 *a0, s32 *a1);
 void func_ov005_021654c0(struct Unk020a7924 *a0, s32 *a1);
 void func_ov005_021654d0(struct Unk020a7924 *a0, s32 *a1, s32 a2);
-void func_ov005_02165578(s32 a0);
-void func_ov005_02165764(s32 a0);
+void func_ov005_02165578(struct Unk02081174 *a0);
+void func_ov005_02165764(struct Unk02081174 *a0);

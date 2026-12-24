@@ -33,7 +33,7 @@ void func_ov004_02164254(struct Unk0200cf88 *a0) {
     u16 v5;
 
     v1 = func_02028114(a0);
-    func_0202507c((struct Unk02025bfc *) a0, 1, 0x17, (s32) (((s64) v1 * 0xba + 0x800) >> 12));
+    func_0202507c((struct Unk02025bfc *) a0, 1, 0x17, ((s64) v1 * 0xba + 0x800) >> 12);
     v2 = func_02028114(a0);
     func_02024d30((struct Unk02024d30Z *) a0, 3, 0x18, -(s32) (((s64) v2 * 0x3a + 0x800) >> 12));
     a0->mUnk_484 = 0;
@@ -252,7 +252,7 @@ void func_ov004_021638e0(struct Unk0200e890 *a0) {
                 v6->mUnk_00 = v7;
                 if ((u16) ((u32) (v7 << 0x10) >> 0x1f) != 0) {
                     v8 = func_02028114(a0);
-                    a0->mUnk_46c = (s32) (((s64) v8 * 0x120 + 0x800) >> 12);
+                    a0->mUnk_46c = ((s64) v8 * 0x120 + 0x800) >> 12;
                 } else {
                     v9 = func_02028114(a0);
                     a0->mUnk_46c = -(s32) (((s64) v9 * 0x120 + 0x800) >> 12);
