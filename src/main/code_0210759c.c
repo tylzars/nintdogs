@@ -26,7 +26,15 @@
 #include "main/code_02106ae0.h"
 #include "screen_data_unpack.h"
 
+u16 data_02146fa4[2] = {0, 0xffff};
+u16 data_02146fa8[2] = {2, 0xffff};
+u16 data_02146fac[2] = {1, 0xffff};
 u16 data_02146fb0[4] = {0x11, 0x12, 0x13, 0xffff};
+u16 data_02146fb8[6] = {5, 8, 0xb, 0xe, 0xffff};
+u16 data_02146fc4[6] = {6, 9, 0xc, 0xf, 0xffff};
+u16 data_02146fd0[6] = {4, 7, 0xa, 0xd, 0xffff};
+u16 *data_02146fdc[3] = {data_02146fd0, data_02146fb8, data_02146fc4};
+u16 *data_02146fe8[3] = {data_02146fa4, data_02146fac, data_02146fa8};
 u16 data_02146ff4[6] = {0x29, 0x2a, 0x2b, 0x2c, 0x2d, 0xffff};
 u8 data_02147034[12] = "/clock.bnbl";
 u8 data_02147040[12] = "/clock.bncl";

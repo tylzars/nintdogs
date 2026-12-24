@@ -11,6 +11,8 @@ struct Unk02104c8c;
 struct Unk02104de0;
 struct Unk02105160;
 struct Unk02105214;
+struct Unk02145f98B;
+struct Unk02144f7cB;
 
 struct Unk02104c8c {
     /* 00 */ u8 pad_00[0x4];
@@ -53,6 +55,10 @@ extern u8 data_021463b0[];
 extern u8 data_021463c4[];
 extern u8 data_021463d8[];
 extern u8 data_021463f0[];
+extern struct Unk02145f98B data_02146dec;
+extern struct Unk02145f98B data_02146e20;
+extern struct Unk02144f7cB data_02146370;
+extern struct Unk02144f7cB data_02146390;
 
 void func_021049f0(void);
 void func_02104a9c(void);

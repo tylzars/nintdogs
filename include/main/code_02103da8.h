@@ -13,6 +13,7 @@ struct Unk02104630Y;
 struct Unk02104630Z;
 struct Unk02104720Z;
 struct Unk02107f2c;
+struct Unk02145f98B;
 
 struct Unk02104240 {
     /* 0 */ u8 pad_00[0x8];
@@ -69,6 +70,8 @@ extern u8 data_02146318[];
 extern u8 data_0214632c[];
 extern u8 data_02146340[];
 extern u8 data_02146344[];
+extern struct Unk02145f98B data_02145a60;
+extern struct Unk02145f98B data_02146298;
 
 void func_02103da8(struct Unk02103848 *a0);
 void func_02103f64(struct Unk02103848 *a0);

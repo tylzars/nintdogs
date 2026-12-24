@@ -20,11 +20,51 @@
 #include "main/code_02102570.h"
 #include "main/code_02103240.h"
 #include "vram_transfer_queue.h"
+#include "main/code_020f9bd4.h"
+#include "main/code_02106454.h"
+#include "main/code_0210759c.h"
+#include "main/code_020efccc.h"
+#include "main/code_020ef118.h"
+#include "main/code_020f0cb4.h"
+#include "main/code_020fe530.h"
+#include "main/code_021005d8.h"
+#include "main/code_02103da8.h"
+#include "main/code_0211ae24.h"
+#include "main/code_0211becc.h"
+#include "main/code_0211f270.h"
+#include "main/code_0211fe38.h"
+#include "main/code_0212101c.h"
+#include "main/code_021228f4.h"
+#include "main/code_02124520.h"
+#include "main/code_0209e17c.h"
+#include "code_0209f9c0.h"
+#include "code_0209be34.h"
+#include "code_0209ef38.h"
+#include "code_020a16b8.h"
+#include "main/code_020a322c.h"
+#include "main/code_02121e38.h"
+#include "code_020a42e4.h"
+#include "code_020a4f9c.h"
+#include "main/code_02109b54.h"
+#include "main/code_020f66a4.h"
+#include "main/code_0210a7a4.h"
+#include "main/code_020f8248.h"
+#include "main/code_020fda08.h"
+#include "main/code_021049f0.h"
 
 u8 data_02144904[20] = "/ht_map_bg_00.NCLR";
 u8 data_02144918[20] = "/ht_map_bg_00.NCGR";
 u8 data_0214492c[4] = {0, 0, 0, 0};
 u8 data_02144930[20] = "/ht_map_bg_00.NSCR";
+
+struct Unk02145f98B *data_02145f98[43] = {
+    &data_021447d8, &data_02144840, &data_02144eb0, &data_02146ee0, &data_02147000, &data_021449c8, &data_02144894,
+    &data_02144b1c, &data_02144c2c, &data_02144a9c, &data_0214480c, &data_02145598, &data_0214575c, &data_021458fc,
+    &data_02145a60, &data_0214b324, &data_0214b3e4, &data_0214b6a8, &data_0214b7e4, &data_0214b8d8, &data_0214bbbc,
+    &data_0214bcbc, &data_02146298, &data_0213dd8c, &data_0213dfb0, &data_0213dad4, &data_0213d1d0, &data_0213de78,
+    &data_0213e0fc, &data_0213e26c, &data_0214bad4, &data_0214b9c4, &data_0213e4f4, &data_0213e610, &data_021475f4,
+    &data_02144d1c, &data_02147964, &data_02144df8, &data_02145360, &data_02146dec, &data_02146e20, &data_02144840,
+    &data_02144840};
 
 void func_020ef114(void) {}
 

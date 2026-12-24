@@ -10,6 +10,7 @@ struct Unk020a4680Z;
 struct Unk020a4704Y;
 struct Unk020a4704Z;
 struct Unk020edc34;
+struct Unk02145f98B;
 
 struct Unk020a42e4X {
     /* 0000 */ u8 pad_00[0x68];
@@ -52,6 +53,7 @@ extern u8 data_0213e58c[];
 extern u8 data_0213e5a4[];
 extern u8 data_0213e5bc[];
 extern u8 data_0213e5d8[];
+extern struct Unk02145f98B data_0213e4f4;
 
 void func_020a42e4(struct Unk020a42e4X *a0);
 void func_020a4680(s32 a0, s32 a1);

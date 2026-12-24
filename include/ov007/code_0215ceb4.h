@@ -45,7 +45,7 @@ struct Unkov007_0215e8ccB {
     /* 4 */ struct Unk02006cb4 *mUnk_04;
 };
 
-extern struct Unkov007_0215bf84 data_ov007_0215e380;
+extern const struct Unkov007_0215bf84 data_ov007_0215e380;
 extern u8 data_ov007_0215e684[];
 extern u8 data_ov007_0215e688[];
 extern s16 data_ov007_0215e8b8;

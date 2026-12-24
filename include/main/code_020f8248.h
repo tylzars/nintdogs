@@ -6,6 +6,7 @@ struct Unk020f8248Z;
 struct Unk020f858c;
 struct Unk020f87f4Y;
 struct Unk020f87f4Z;
+struct Unk02145f98B;
 
 struct Unk020f8248Z {
     /* 0000 */ s32 mUnk_00;
@@ -45,6 +46,7 @@ extern u8 data_02144e70[];
 extern u8 data_02144e80[];
 extern u8 data_02144e90[];
 extern u8 data_02144e94[];
+extern struct Unk02145f98B data_02144df8;
 
 void func_020f8248(struct Unk020f8248Z *a0);
 s32 func_020f83fc(s32 a0);

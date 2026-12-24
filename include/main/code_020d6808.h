@@ -77,6 +77,6 @@ struct Unkov005_02165fa4 {
     /* 8c */ s16 mUnk_8c;
 };
 
-extern s32 data_02144344[];
+extern char *data_02144344[];
 
 s32 func_020d6808(void *a0);

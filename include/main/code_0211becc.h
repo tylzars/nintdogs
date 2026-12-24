@@ -4,6 +4,7 @@
 
 struct Unk0211bed4V;
 struct Unk0211bed4X;
+struct Unk02145f98B;
 
 struct Unk0211bed4X {
     /* 00 */ s32 mUnk_00[9];
@@ -49,6 +50,7 @@ extern u8 data_0214b48c[];
 extern u8 data_0214b4a8[];
 extern u8 data_0214b4c4[];
 extern u8 data_0214b4e0[];
+extern struct Unk02145f98B data_0214b3e4;
 
 void func_0211becc(void);
 void func_0211bed0(void);

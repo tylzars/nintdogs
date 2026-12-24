@@ -27,6 +27,8 @@
 #include "ov006/code_02160a3c.h"
 #include "ov006/code_02161f1c.h"
 
+char *data_ov006_02163f20 = "NAG";
+u8 data_ov006_02163f24[24] = "%s:Ag_Seesaw_b.nsbmd";
 u8 data_ov006_02163f3c[24] = "%s:Ag_Seesaw_a.nsbmd";
 
 void func_ov006_02161c90(struct Unkov006_02161c64 *a0) {

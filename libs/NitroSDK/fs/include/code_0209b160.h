@@ -64,6 +64,7 @@ struct Unk02159e2c;
 struct Unk02159e64;
 struct Unk02159e74B;
 struct Unk0215a07c;
+struct Unk02145f98B;
 
 struct Unk01ffdf78 {
     /* 00 */ u8 pad_00[0x1];
@@ -573,6 +574,7 @@ extern u8 data_0213d2c4[];
 extern s32 data_021555f0;
 extern struct Unk0209d90cW *data_02159e64;
 extern struct Unk02159e74B *data_02159e74;
+extern struct Unk02145f98B data_0213d1d0;
 
 void func_0209b160(struct Unk0209b160Z *a0);
 void func_0209b2cc(struct Unk0209b2ccZ *a0);

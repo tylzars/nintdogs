@@ -38,7 +38,7 @@ struct Unk020cbc38B {
 };
 
 extern s16 data_02130da4[];
-extern s32 data_02143b9c[];
+extern char *data_02143b9c[];
 extern u8 data_02143bd4[];
 extern u8 data_02143be4[];
 extern u8 data_02143bf0[];

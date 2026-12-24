@@ -15,6 +15,12 @@
 #include "main/code_02102570.h"
 #include "main/code_02103240.h"
 #include "screen_data_unpack.h"
+#include "main/code_020faa90.h"
+#include "main/code_0210a7a4.h"
+#include "main/code_021049f0.h"
+#include "main/code_02109b54.h"
+#include "main/code_021081f0.h"
+#include "main/code_02108e70.h"
 
 u8 data_02144fd4[20] = "/count_number.bncl";
 u8 data_02144fe8[24] = "/count_number.nce.bncd";
@@ -22,6 +28,10 @@ u8 data_02145000[20] = "/count_number.NCLR";
 u8 data_02145034[16] = "/count_txt.bncl";
 u8 data_02145044[20] = "/count_txt.nce.bncd";
 u8 data_02145058[16] = "/count_txt.NCLR";
+
+struct Unk02144f7cB *data_02144f7c[14] = {
+    &data_02144f5c, &data_02144fb4, &data_02145068, &data_02145014, &data_02147998, &data_021450cc, &data_02146370,
+    &data_02147938, &data_02146390, &data_021470dc, &data_02147294, &data_02147300, &data_02147390, &data_02147580};
 
 void func_020fb770(struct Unk020fb66c *a0) {
     struct Unk020fb770 *v1;

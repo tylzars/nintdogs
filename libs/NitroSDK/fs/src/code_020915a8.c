@@ -460,7 +460,7 @@ s32 func_020915a8(s32 a0, s32 a1) {
     struct Unk0204474c *v2;
     s16 v1;
 
-    v7 = data_02154520;
+    v7 = (struct Unk02154520 *) data_021544dc.mUnk_44;
     v1 = 0;
     v2 = func_0204474c(a0, a1);
     for (v3 = 0; v3 < 0x10; v3++) {

@@ -3,6 +3,7 @@
 #include "types.h"
 
 struct Unk020fd7f4;
+struct Unk02145f98B;
 
 extern u8 data_021452a0[];
 extern u8 data_021452b4[];
@@ -38,6 +39,7 @@ extern u8 data_0214554c[];
 extern u8 data_02145564[];
 extern u8 data_02145578[];
 extern u8 data_0214557c[];
+extern struct Unk02145f98B data_02145360;
 
 void func_020fda08(struct Unk020fd7f4 *a0);
 void func_020fdd04(struct Unk020fd7f4 *a0);

@@ -36,7 +36,7 @@ u8 data_02134f38[12] = "SP :%08X";
 u8 data_02134f44[12] = "LR :%08X";
 u8 data_02134f50[12] = "PC :%08X";
 struct Unk02002e48 *data_0214cd58;
-struct Unk02002e48 data_0214cd74;
+struct Unk02002fe8Z data_0214cd5c;
 
 void func_020033f8(void) {
     u16 v;
@@ -166,18 +166,18 @@ void func_0200303c(void) {
     n = (u32) OS_GetArenaLo(4);
     n = (u32) OS_GetArenaHi(4) - n;
     if (n == 0) {
-        data_0214cd5c.mUnk_34 = 0;
+        data_0214cd5c.mUnk_18.mUnk_1c = 0;
     } else {
-        data_0214cd5c.mUnk_34 = NNS_FndCreateExpHeapEx(OS_GetArenaLo(4), n, 1);
+        data_0214cd5c.mUnk_18.mUnk_1c = NNS_FndCreateExpHeapEx(OS_GetArenaLo(4), n, 1);
     }
-    func_02002fc0(&data_0214cd74, 0);
-    data_0214cd5c.mUnk_18 = data_02134f20;
+    func_02002fc0(&data_0214cd5c.mUnk_18, 0);
+    data_0214cd5c.mUnk_18.mUnk_00 = (s32) data_02134f20;
     func_020063bc();
 }
 
 void func_02003008(void (*a0)()) {
-    func_02002f8c(&data_0214cd74, (s32(*)()) a0);
-    func_02002e60(&data_0214cd74, (void *) 0xbeef);
+    func_02002f8c(&data_0214cd5c.mUnk_18, (s32(*)()) a0);
+    func_02002e60(&data_0214cd5c.mUnk_18, (void *) 0xbeef);
 }
 
 NNSFndHeapHandle func_02002ff8(void) {
@@ -185,7 +185,7 @@ NNSFndHeapHandle func_02002ff8(void) {
 }
 
 NNSFndHeapHandle func_02002fe8(void) {
-    return data_0214cd5c.mUnk_34;
+    return data_0214cd5c.mUnk_18.mUnk_1c;
 }
 
 void func_02002fc0(struct Unk02002e48 *a0, s32 (*a1)()) {

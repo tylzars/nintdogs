@@ -7,6 +7,7 @@ struct Unk02106454V;
 struct Unk02106454X;
 struct Unk02106454Y;
 struct Unk02107b64;
+struct Unk02145f98B;
 
 struct Unk02106454V {
     /* 000 */ s32 pad_00[30];
@@ -63,5 +64,6 @@ extern u8 data_02146f64[];
 extern u8 data_02146f78[];
 extern u8 data_02146f8c[];
 extern u8 data_02146f90[];
+extern struct Unk02145f98B data_02146ee0;
 
 void func_02106454(struct Unk02106454X *a0);

@@ -22,12 +22,14 @@
 #include "main/code_020c9720.h"
 #include "main/code_020ca3a8.h"
 
+u8 data_ov025_0215a7c0[24] = "S%2d SURECHIGAI-test\n";
 u8 data_ov025_0215a7d8[8] = "S%2d\n";
 s16 data_ov025_0215a7e0;
 s16 data_ov025_0215a7e4;
 s32 data_ov025_0215a7e8;
 s32 *data_ov025_0215a7ec;
 s32 *data_ov025_0215a7f0;
+s32 *data_ov025_0215a7f4;
 
 void func_ov025_0215a5d0(void) {
     void *v1;

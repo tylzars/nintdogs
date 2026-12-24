@@ -4,7 +4,7 @@
 
 struct Unkov005_02165fa4;
 
-extern Vec3 data_ov005_02165d40[];
+extern const Vec3 data_ov005_02165d40[22];
 extern s32 data_ov005_02165e8c;
 extern s32 data_ov005_02165ea0;
 extern s32 data_ov005_02165ea4;

@@ -39,8 +39,12 @@
 #include "sound_archive_open_and_lookup.h"
 
 const u32 data_02131744[3] = {0x41434830, 0x41434831, 0x41434832};
+char data_0214a220[4] = "NA0";
+char data_0214a218[4] = "NA2";
+char data_0214a21c[4] = "NA1";
 u8 data_0214a230[12] = "%s:%s.nkbsd";
 u8 data_0214a23c[12] = "%s:%s.nsbmd";
+char *data_0214a224[3] = {data_0214a220, data_0214a21c, data_0214a218};
 u8 data_0214a248[20] = "/DogAcce/%s.narc";
 struct Unk0215a074B *data_0215a074;
 
@@ -324,7 +328,7 @@ void *func_02114684(void (*a0)()) {
 }
 
 s32 func_02114674(s32 a0) {
-    return data_0214a224[a0];
+    return (s32) data_0214a224[a0];
 }
 
 void func_021145d4(struct Unk020a7924 *a0, struct Unk0207d42cB **a1) {

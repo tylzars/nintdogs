@@ -7,6 +7,7 @@ struct Unk0209f9c0Z;
 struct Unk0209fea8;
 struct Unk0209ff1cW;
 struct Unk0209ff1cX;
+struct Unk02145f98B;
 
 struct Unk0209f9c0Z {
     /* 0000 */ s32 pad_00[1847];
@@ -26,6 +27,7 @@ extern u8 data_0213e09c[];
 extern u8 data_0213e0b4[];
 extern u8 data_0213e0cc[];
 extern u8 data_0213e0e4[];
+extern struct Unk02145f98B data_0213dfb0;
 
 void func_0209f9c0(struct Unk0209f9c0Z *a0);
 void func_0209fc40(struct Unk0209ff1cX *a0, s32 a1);

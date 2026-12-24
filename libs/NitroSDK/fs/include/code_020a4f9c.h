@@ -6,6 +6,7 @@
 struct Unk0209ff1cX;
 struct Unk020a4f9c;
 struct Unk020a4fbcY;
+struct Unk02145f98B;
 
 struct Unk020a4f9c {
     /* 00 */ u8 pad_00[0x6c];
@@ -37,6 +38,7 @@ extern u8 data_0213e6b4[];
 extern u8 data_0213e6cc[];
 extern u8 data_0213e6e4[];
 extern u8 data_0213e704[];
+extern struct Unk02145f98B data_0213e610;
 
 void func_020a4f9c(struct Unk020a4f9c *a0);
 void func_020a4fb8(void);

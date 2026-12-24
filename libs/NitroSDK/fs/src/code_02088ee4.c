@@ -292,7 +292,7 @@ s32 func_02089098(void) {
     s32 *v1;
     s32 v2;
 
-    v1 = &data_0215424c;
+    v1 = &data_0215422c.mUnk_20;
     v2 = *v1;
     if (v2 != 0) {
         return v2;

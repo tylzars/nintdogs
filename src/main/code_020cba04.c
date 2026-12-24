@@ -41,6 +41,9 @@ struct Unk020cc510 *func_020cc510(struct Unk020cbf5c *a0, struct Unk020cb9f8B *a
     return v2;
 }
 
+char *data_02143b9c[14] = {"stat.bmg",    "etc.bmg",     "main.bmg",    "item.bmg",  "event.bmg",
+                           "dogshow.bmg", "agility.bmg", "walking.bmg", "shop.bmg",  "net.bmg",
+                           "video.bmg",   "option.bmg",  "test.bmg",    "npcdog.bmg"};
 u8 data_02143bd4[16] = "/Message/%s/%s";
 u8 data_02143be4[12] = "/Message/%s";
 u8 data_02143bf0[16] = "/Message/%s/%s";
@@ -289,7 +292,7 @@ void func_020cbea0(void *a0, s32 a1) {
         return;
     }
     v1 = func_020038a8(a0, sizeof(struct Unk020cbc38));
-    v2 = data_02143b9c[a1];
+    v2 = (s32) data_02143b9c[a1];
     v3 = func_020cbea0_enum;
     if (v3 != 0) {
         func_0205ece8(b4, sizeof(b4), data_02143bf0, v3, v2);
@@ -318,7 +321,7 @@ void func_020cbdac(void *a0) {
         return;
     }
     v4 = func_020038a8(a0, sizeof(struct Unk020cbc38));
-    v5 = data_02143b9c[0];
+    v5 = (s32) data_02143b9c[0];
     v3 = func_020cbdac_enum;
     if (v3 != 0) {
         func_0205ece8(b4, sizeof(b4), data_02143bd4, v3, v5);

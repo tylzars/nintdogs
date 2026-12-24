@@ -24,6 +24,8 @@
 #include "vram_transfer_queue.h"
 #include "registers.h"
 
+struct Unkov029_0215a388Z *data_ov029_0215a540;
+
 void func_ov029_0215a534(void) {}
 
 struct Unk02004270Z *func_ov029_0215a444(struct Unk0207d42cB **a0) {

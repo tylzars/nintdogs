@@ -5,8 +5,13 @@
 struct Unk0207e2f4;
 struct Unk0207e314;
 
-extern const u8 data_021292fc[];
-extern const u8 data_02129304[];
+struct Unk021292fc {
+    /* 0 */ void *(*mUnk_00)();
+    /* 4 */ void (*mUnk_04)();
+};
+
+extern const struct Unk021292fc data_021292fc;
+extern const struct Unk021292fc data_02129304;
 
 void func_0207e2f4(struct Unk0207e2f4 *a0, s32 *a1, s32 a2);
 void func_0207e314(struct Unk0207e314 *a0, s32 *a1, s32 a2);

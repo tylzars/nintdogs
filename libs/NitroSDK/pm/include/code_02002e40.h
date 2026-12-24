@@ -19,7 +19,7 @@ struct Unk02002e48 {
     /* 10 */ void *mUnk_10;
     /* 14 */ void *mUnk_14;
     /* 18 */ struct Unk02002e48 *mUnk_18;
-    /* 1c */ u8 pad_1c[0x4];
+    /* 1c */ NNSFndHeapHandle mUnk_1c;
 };
 
 struct Unk02002fe8Z {
@@ -28,9 +28,7 @@ struct Unk02002fe8Z {
     /* 0c */ u32 mUnk_0c;
     /* 10 */ void *mUnk_10;
     /* 14 */ NNSFndHeapHandle mUnk_14;
-    /* 18 */ u8 *mUnk_18;
-    /* 1c */ u8 pad_1c[0x18];
-    /* 34 */ NNSFndHeapHandle mUnk_34;
+    /* 18 */ struct Unk02002e48 mUnk_18;
 };
 
 struct Unk02003250Z {
@@ -82,7 +80,6 @@ extern u8 data_02134f44[];
 extern u8 data_02134f50[];
 extern struct Unk02002e48 *data_0214cd58;
 extern struct Unk02002fe8Z data_0214cd5c;
-extern struct Unk02002e48 data_0214cd74;
 extern struct Unk0214d5fc data_0214d5fc;
 
 void *func_02002e40(struct Unk02002e48 *a0);

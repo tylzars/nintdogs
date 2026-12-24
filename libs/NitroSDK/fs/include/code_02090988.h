@@ -21,8 +21,6 @@ extern s16 data_0213ceb8;
 extern s16 data_0213cebc;
 extern struct Unk0204474c *data_021544d8;
 extern struct Unk021544dc data_021544dc;
-extern struct Unk021544e0 data_021544e0[];
-extern struct Unk02154520 data_02154520[];
 
 void func_02090988(void);
 s32 func_02090ac0(void);

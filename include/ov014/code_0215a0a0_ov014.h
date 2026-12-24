@@ -55,7 +55,7 @@ struct Unkov014_0215a4c4Z {
     /* 39c */ u16 mUnk_39c[1];
 };
 
-extern u8 data_ov014_0215a800[];
+extern u16 data_ov014_0215a800[];
 extern u8 data_ov014_0215a820[];
 extern struct Unkov014_0215a4c4Z *data_ov014_0215a840;
 

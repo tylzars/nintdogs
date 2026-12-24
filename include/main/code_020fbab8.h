@@ -23,6 +23,7 @@ struct Unk020ff1b4Y;
 struct Unk02145210;
 struct Unk02145214;
 struct Unkov001_0215c540;
+struct Unk02144f7cB;
 
 struct Unk020fbca0 {
     /* 0 */ s32 mUnk_00;
@@ -117,6 +118,7 @@ extern u8 data_02145274[];
 extern u8 data_02145280[];
 extern u8 data_02145290[];
 extern u16 data_02145394[];
+extern struct Unk02144f7cB data_021450cc;
 
 void func_020fbab8(s32 a0, struct Unk020fb66c *a1);
 void func_020fbc5c(void);

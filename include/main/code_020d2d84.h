@@ -11,6 +11,4 @@ struct Unk020d2d84B {
     s16 mUnk_00_c : 4;
 };
 
-extern struct Unk020d2d84 data_02130f98;
-
 void func_020d2d84(void);

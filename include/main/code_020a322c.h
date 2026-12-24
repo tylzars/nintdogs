@@ -7,6 +7,7 @@ struct Unk020a322cW;
 struct Unk020a322cX;
 struct Unk020a322cY;
 struct Unk020a322cZ;
+struct Unk02145f98B;
 
 struct Unk020a322cU {
     /* 0000 */ s32 pad_00[1932];
@@ -70,5 +71,6 @@ extern u8 data_0213e478[];
 extern u8 data_0213e47c[];
 extern u8 data_0213e49c[];
 extern u8 data_0213e4bc[];
+extern struct Unk02145f98B data_0213e26c;
 
 void func_020a322c(struct Unk020a322cW *a0);

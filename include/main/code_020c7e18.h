@@ -30,19 +30,19 @@ struct Unk02158accB {
 };
 
 struct Unk021304b0 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
+    /* 0 */ char *mUnk_00;
+    /* 4 */ char *mUnk_04;
     /* 8 */ s32 mUnk_08;
 };
 
-extern struct Unk021304b0 data_021304b0[];
+extern const struct Unk021304b0 data_021304b0[];
 extern u8 *data_0214101c;
 extern u8 data_02141024[];
 extern u8 data_02141030[];
 extern u8 data_0214103c[];
 extern u8 data_0214104c[];
 extern u8 data_02141058[];
-extern s32 data_02141080[];
+extern char *data_02141080[];
 extern u8 data_02141090[];
 extern u8 data_021410a4[];
 extern u8 data_021410b4[];

@@ -3,8 +3,10 @@
 #include "types.h"
 
 struct Unk020f4f70;
+struct Unk02144f7cB;
 
 extern u16 data_02144ea4[6];
+extern struct Unk02144f7cB data_02144f5c;
 
 void func_020faa90(s32 a0);
 s32 func_020faabc(void);

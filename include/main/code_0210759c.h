@@ -12,6 +12,7 @@ struct Unk0210759cZ;
 struct Unk021076a4;
 struct Unk02107b64;
 struct Unk02107f2c;
+struct Unk02145f98B;
 
 struct Unk0210759cZ {
     /* 0 */ s32 mUnk_00[1];
@@ -30,6 +31,12 @@ struct Unk021076a4 {
 };
 
 extern u16 data_02146fb0[];
+extern u16 data_02146fa4[];
+extern u16 data_02146fa8[];
+extern u16 data_02146fac[];
+extern u16 data_02146fb8[];
+extern u16 data_02146fc4[];
+extern u16 data_02146fd0[];
 extern u16 *data_02146fdc[];
 extern u16 *data_02146fe8[];
 extern u16 data_02146ff4[];
@@ -42,6 +49,7 @@ extern u8 data_0214708c[];
 extern u8 data_021470a0[];
 extern u8 data_021470b4[];
 extern u8 data_021470b8[];
+extern struct Unk02145f98B data_02147000;
 
 void func_0210759c(struct Unk021076a4 *a0);
 void func_021076a4(struct Unk021076a4 *a0);
