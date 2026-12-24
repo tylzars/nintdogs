@@ -50,17 +50,6 @@ struct Unk020e58c4 {
 };
 
 extern u8 data_021442f0[];
-extern u8 data_0214436c[];
-extern u8 data_02144388[];
-extern u8 data_0214439c[];
-extern u8 data_021443bc[];
-extern u8 data_021443d0[];
-extern u8 data_021443e4[];
-extern u8 data_021443ec[];
-extern u8 data_021443f4[];
-extern u8 data_021443fc[];
-extern u8 data_02144404[];
-extern u8 data_0214440c[];
 extern s16 data_02159e70;
 
 void func_020d7d24(struct Unk0207d42cB **a0, s32 a1, s32 a2);

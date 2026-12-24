@@ -29,16 +29,16 @@
 #include "main/code_020b0180.h"
 #include "main/code_020ca3a8.h"
 
-const u8 data_0212bfbc[16] = {0x6a, 0x6f, 0x69, 0x6e, 0x74, 0x30, 0x38, 0, 0, 0, 0, 0, 0, 0, 0, 0};
-const u8 data_0212bfcc[16] = {0x6a, 0x6f, 0x69, 0x6e, 0x74, 0x30, 0x35, 0, 0, 0, 0, 0, 0, 0, 0, 0};
-const u8 data_0212bfdc[16] = {0x6a, 0x6f, 0x69, 0x6e, 0x74, 0x30, 0x34, 0, 0, 0, 0, 0, 0, 0, 0, 0};
-const u8 data_0212bfec[16] = {0x6a, 0x6f, 0x69, 0x6e, 0x74, 0x30, 0x39, 0, 0, 0, 0, 0, 0, 0, 0, 0};
-const u8 data_0212bffc[16] = {0x6a, 0x6f, 0x69, 0x6e, 0x74, 0x30, 0x32, 0, 0, 0, 0, 0, 0, 0, 0, 0};
-const u8 data_0212c00c[16] = {0x6a, 0x6f, 0x69, 0x6e, 0x74, 0x30, 0x31, 0, 0, 0, 0, 0, 0, 0, 0, 0};
-const u8 data_0212c01c[16] = {0x6a, 0x6f, 0x69, 0x6e, 0x74, 0x30, 0x36, 0, 0, 0, 0, 0, 0, 0, 0, 0};
-const u8 data_0212c02c[16] = {0x6a, 0x6f, 0x69, 0x6e, 0x74, 0x30, 0x33, 0, 0, 0, 0, 0, 0, 0, 0, 0};
-const u8 data_0212c03c[16] = {0x6a, 0x6f, 0x69, 0x6e, 0x74, 0x30, 0x37, 0, 0, 0, 0, 0, 0, 0, 0, 0};
-const u8 data_0212c04c[16] = {0x6a, 0x6f, 0x69, 0x6e, 0x74, 0x31, 0x30, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+const u8 data_0212c03c[16] = "joint07";
+const u8 data_0212c02c[16] = "joint03";
+const u8 data_0212c01c[16] = "joint06";
+const u8 data_0212c00c[16] = "joint01";
+const u8 data_0212bffc[16] = "joint02";
+const u8 data_0212bfec[16] = "joint09";
+const u8 data_0212bfdc[16] = "joint04";
+const u8 data_0212bfcc[16] = "joint05";
+const u8 data_0212bfbc[16] = "joint08";
+const u8 data_0212c04c[16] = "joint10";
 
 static inline s32 func_020afc84_inline(struct Unk020abcfc *a0, s32 a1, Vec3 *a2) {
     s32 v1;

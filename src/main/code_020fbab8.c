@@ -30,33 +30,7 @@
 #include "screen_data_unpack.h"
 #include "sound_archive_open_and_lookup.h"
 
-u8 data_02145088[16] = "/dc_point.bnbl";
-u8 data_02145098[16] = "/dc_point.bncl";
-u8 data_021450a8[20] = "/dc_point.nce.bncd";
-u8 data_021450bc[16] = "/dc_point.NCLR";
-u8 data_021450ec[16] = "/dc_end.NCLR";
-u8 data_021450fc[20] = "/dc_end_1st.NCGR";
-u8 data_02145110[20] = "/dc_end_1st_1.NSCR";
-u8 data_02145124[20] = "/dc_end_1st_2.NSCR";
-u8 data_02145138[16] = "/dc_end.NCLR";
-u8 data_02145148[20] = "/dc_end_2nd.NCGR";
-u8 data_0214515c[20] = "/dc_end_2nd_1.NSCR";
-u8 data_02145170[20] = "/dc_end_2nd_2.NSCR";
-u8 data_02145184[16] = "/dc_end.NCLR";
-u8 data_02145194[20] = "/dc_end_3rd.NCGR";
-u8 data_021451a8[20] = "/dc_end_3rd_1.NSCR";
-u8 data_021451bc[20] = "/dc_end_3rd_2.NSCR";
-u8 data_021451d0[16] = "/dc_end.NCLR";
-u8 data_021451e0[16] = "/dc_end_4.NCGR";
-u8 data_021451f0[16] = "/dc_end_4.NSCR";
-u8 data_02145200[16] = "/dc_end_4.NSCR";
 struct Unk02145210 data_02145210[8] = {{1, 0}, {1, 1}, {1, 2}, {1, 3}, {1, 4}, {0, 0}, {0, 1}, {0, 2}};
-u8 data_02145250[16] = "clock3D_a%02d";
-u8 data_02145260[16] = "clock3D_d%02d";
-u8 data_02145270[4] = "ogC";
-u8 data_02145274[12] = "ogC:%s.bncl";
-u8 data_02145280[16] = "ogC:%s.nce.bncd";
-u8 data_02145290[12] = "ogC:%s.NCLR";
 
 u16 *func_020fc670(void) {
     return data_02145394;
@@ -125,17 +99,17 @@ s32 func_020fc3f4(struct Unk020fc3f4 *a0, struct Unk0207d42cB **a1, s32 a2) {
     a0->mUnk_00 = a2;
     v1 = data_02159eb4->mUnk_1113c.mUnk_00;
     if (data_02145210[v1].mUnk_00 != 0) {
-        func_0205ece8(b0, 0x40, data_02145250, data_02145210[v1].mUnk_04);
+        func_0205ece8(b0, 0x40, "clock3D_a%02d", data_02145210[v1].mUnk_04);
     } else {
-        func_0205ece8(b0, 0x40, data_02145260, data_02145210[v1].mUnk_04);
+        func_0205ece8(b0, 0x40, "clock3D_d%02d", data_02145210[v1].mUnk_04);
     }
     func_020ff29c(b64, 0x40, b0);
-    v2 = (FSArchive *) func_020c78f4(a1, data_02145270, b64);
-    func_0205ece8(b128, 0x40, data_02145274, b0);
+    v2 = (FSArchive *) func_020c78f4(a1, (u8 *) "ogC", b64);
+    func_0205ece8(b128, 0x40, "ogC:%s.bncl", b0);
     a0->mUnk_04 = func_0207e0d0(b128);
-    func_0205ece8(b128, 0x40, data_02145280, b0);
+    func_0205ece8(b128, 0x40, "ogC:%s.nce.bncd", b0);
     a0->mUnk_08 = func_0207e0d0(b128);
-    func_0205ece8(b128, 0x40, data_02145290, b0);
+    func_0205ece8(b128, 0x40, "ogC:%s.NCLR", b0);
     a0->mUnk_0c = func_0207e0d0(b128);
     return ArchiveUnload(v2);
 }
@@ -290,16 +264,20 @@ void func_020fbcb0(s32 a0, struct Unk020fbcb0 *a1) {
     }
     switch (v1) {
         case 1:
-            func_020ed370(0, data_021450ec, data_021450fc, data_02145110, data_02145124);
+            func_020ed370(0, (u8 *) "/dc_end.NCLR", (u8 *) "/dc_end_1st.NCGR", (u8 *) "/dc_end_1st_1.NSCR",
+                          (u8 *) "/dc_end_1st_2.NSCR");
             return;
         case 2:
-            func_020ed370(0, data_02145138, data_02145148, data_0214515c, data_02145170);
+            func_020ed370(0, (u8 *) "/dc_end.NCLR", (u8 *) "/dc_end_2nd.NCGR", (u8 *) "/dc_end_2nd_1.NSCR",
+                          (u8 *) "/dc_end_2nd_2.NSCR");
             return;
         case 3:
-            func_020ed370(0, data_02145184, data_02145194, data_021451a8, data_021451bc);
+            func_020ed370(0, (u8 *) "/dc_end.NCLR", (u8 *) "/dc_end_3rd.NCGR", (u8 *) "/dc_end_3rd_1.NSCR",
+                          (u8 *) "/dc_end_3rd_2.NSCR");
             return;
         case 4:
-            func_020ed370(0, data_021451d0, data_021451e0, data_021451f0, data_02145200);
+            func_020ed370(0, (u8 *) "/dc_end.NCLR", (u8 *) "/dc_end_4.NCGR", (u8 *) "/dc_end_4.NSCR",
+                          (u8 *) "/dc_end_4.NSCR");
             return;
         case 0:
         default:
@@ -340,10 +318,10 @@ void func_020fbab8(s32 a0, struct Unk020fb66c *a1) {
     s32 v7;
     s32 v8;
 
-    v1 = func_020ff0dc(a0, data_02145088);
-    v2 = func_020ff0dc(a0, data_02145098);
-    v3 = func_020ff0dc(a0, data_021450a8);
-    v4 = func_020ff0dc(a0, data_021450bc);
+    v1 = func_020ff0dc(a0, (u8 *) "/dc_point.bnbl");
+    v2 = func_020ff0dc(a0, (u8 *) "/dc_point.bncl");
+    v3 = func_020ff0dc(a0, (u8 *) "/dc_point.nce.bncd");
+    v4 = func_020ff0dc(a0, (u8 *) "/dc_point.NCLR");
     func_0210350c(0, v1);
     func_02103540(0, v2);
     func_0210334c(0, v3);

@@ -16,30 +16,6 @@
 #include "screen_data_unpack.h"
 #include "registers.h"
 
-u8 data_021446ac[24] = {0x6d, 0, 0x6d, 0, 0x6d, 0, 0x6d, 0, 0x6d, 0, 0x6d, 0,
-                        0x6d, 0, 0x6d, 0, 0x6d, 0, 0x6d, 0, 0,    0, 0,    0};
-u8 data_021446c4[24] = {0x6d, 0, 0x6d, 0, 0x6d, 0, 0x6d, 0, 0x6d, 0, 0x6d, 0,
-                        0x6d, 0, 0x6d, 0, 0x6d, 0, 0x6d, 0, 0,    0, 0,    0};
-u8 data_021446dc[16] = {0x6d, 0, 0x6d, 0, 0x6d, 0, 0x6d, 0, 0x6d, 0, 0x6d, 0, 0x6d, 0, 0, 0};
-u8 data_021446ec[16] = {0x6d, 0, 0x6d, 0, 0x6d, 0, 0x6d, 0, 0x6d, 0, 0x6d, 0, 0, 0, 0, 0};
-u8 data_021446fc[32] = {0x6d, 0, 0x6d, 0, 0x6d, 0, 0x6d, 0, 0x6d, 0, 0x6d, 0, 0x6d, 0, 0x6d, 0,
-                        0x6d, 0, 0x6d, 0, 0x6d, 0, 0x6d, 0, 0x6d, 0, 0x6d, 0, 0x6d, 0, 0,    0};
-u8 data_0214471c[12] = {0x6d, 0, 0x6d, 0, 0x6d, 0, 0x6d, 0, 0, 0, 0, 0};
-u8 data_02144728[24] = {0x6d, 0, 0x6d, 0, 0x6d, 0, 0x6d, 0, 0x6d, 0, 0x6d, 0,
-                        0x6d, 0, 0x6d, 0, 0x6d, 0, 0x6d, 0, 0,    0, 0,    0};
-u8 data_02144740[8] = {0x34, 0, 0x34, 0, 0x34, 0, 0, 0};
-u8 data_02144748[8] = {0x34, 0, 0x34, 0, 0, 0, 0, 0};
-u8 data_02144750[8] = {0x34, 0, 0x34, 0, 0, 0, 0, 0};
-u8 data_02144758[24] = {0x6d, 0, 0x6d, 0, 0x6d, 0, 0x6d, 0, 0x6d, 0, 0x6d, 0,
-                        0x6d, 0, 0x6d, 0, 0x6d, 0, 0x6d, 0, 0,    0, 0,    0};
-u8 data_02144770[20] = {0x6d, 0, 0x6d, 0, 0x6d, 0, 0x6d, 0, 0x6d, 0, 0x6d, 0, 0x6d, 0, 0x6d, 0, 0, 0, 0, 0};
-u8 data_02144784[20] = {0x6d, 0, 0x6d, 0, 0x6d, 0, 0x6d, 0, 0x6d, 0, 0x6d, 0, 0x6d, 0, 0x6d, 0, 0x6d, 0, 0, 0};
-u8 data_02144798[12] = {0x34, 0, 0x34, 0, 0x3a, 0, 0x34, 0, 0x34, 0, 0, 0};
-u8 data_021447a4[8] = {0x6d, 0, 0x6d, 0, 0, 0, 0, 0};
-u8 data_021447ac[20] = {0x34, 0, 0x34, 0, 0x34, 0, 0x34, 0, 0x34, 0, 0x34, 0, 0x34, 0, 0x34, 0, 0x34, 0, 0, 0};
-u8 data_021447c0[8] = {0x34, 0, 0x34, 0, 0, 0, 0, 0};
-u8 data_021447c8[16] = {0x6d, 0, 0x6d, 0, 0x6d, 0, 0x6d, 0, 0x6d, 0, 0x6d, 0, 0, 0, 0, 0};
-
 s32 func_020ed7b8(void) {
     struct Unk0215a028 *v1;
     s32 v2;
@@ -292,7 +268,7 @@ struct Unk020edc34 *func_020ed1e8(void) {
 void *func_020ed0ac(s32 a0) {
     void *v1;
 
-    v1 = data_021446ac;
+    v1 = (u8 *) L"mmmmmmmmmm";
     switch (a0) {
         default:
         case 0x30001:
@@ -302,55 +278,55 @@ void *func_020ed0ac(s32 a0) {
         case 0x30014:
             break;
         case 0x30000:
-            v1 = data_021446c4;
+            v1 = (u8 *) L"mmmmmmmmmm";
             break;
         case 0x30002:
-            v1 = data_021446dc;
+            v1 = (u8 *) L"mmmmmmm";
             break;
         case 0x30003:
-            v1 = data_021446ec;
+            v1 = (u8 *) L"mmmmmm";
             break;
         case 0x30004:
-            v1 = data_021446fc;
+            v1 = (u8 *) L"mmmmmmmmmmmmmmm";
             break;
         case 0x30005:
-            v1 = data_0214471c;
+            v1 = (u8 *) L"mmmm";
             break;
         case 0x30006:
-            v1 = data_02144728;
+            v1 = (u8 *) L"mmmmmmmmmm";
             break;
         case 0x30008:
-            v1 = data_02144740;
+            v1 = (u8 *) L"444";
             break;
         case 0x30009:
-            v1 = data_02144748;
+            v1 = (u8 *) L"44";
             break;
         case 0x3000b:
-            v1 = data_02144750;
+            v1 = (u8 *) L"44";
             break;
         case 0x3000d:
-            v1 = data_02144758;
+            v1 = (u8 *) L"mmmmmmmmmm";
             break;
         case 0x3000e:
-            v1 = data_02144770;
+            v1 = (u8 *) L"mmmmmmmm";
             break;
         case 0x3000f:
-            v1 = data_02144784;
+            v1 = (u8 *) L"mmmmmmmmm";
             break;
         case 0x30010:
-            v1 = data_02144798;
+            v1 = (u8 *) L"44:44";
             break;
         case 0x30011:
-            v1 = data_021447a4;
+            v1 = (u8 *) L"mm";
             break;
         case 0x30012:
-            v1 = data_021447ac;
+            v1 = (u8 *) L"444444444";
             break;
         case 0x30013:
-            v1 = data_021447c0;
+            v1 = (u8 *) L"44";
             break;
         case 0x30015:
-            v1 = data_021447c8;
+            v1 = (u8 *) L"mmmmmm";
             break;
     }
     return v1;

@@ -18,11 +18,6 @@ u16 data_02155668;
 u16 data_0215566c;
 u16 data_02155670;
 
-char data_02140b34[4] = "N/A";
-char data_02140b38[4] = "N/A";
-u8 data_02140b3c[12] = "WM_Reset";
-u8 data_02140b48[12] = "WM_EndScan";
-u8 data_02140b54[16] = "WM_StartParent";
 u16 data_02155674;
 
 char *data_021402d4 = "WM_APIID_UNKNOWN";
@@ -103,7 +98,7 @@ s32 func_020c01fc(void (*a0)(), void *a1) {
     s32 v1;
 
     v1 = OS_DisableInterrupts();
-    if (func_020c05c8(data_02140b54, (s32(*)()) func_020649bc, a0, a1) != 0) {
+    if (func_020c05c8((u8 *) "WM_StartParent", (s32(*)()) func_020649bc, a0, a1) != 0) {
         data_02155670 = 0;
         data_02155664 = 0;
         OS_RestoreInterrupts(v1);
@@ -169,7 +164,7 @@ s32 func_020c0050(struct Unk020bde30 *a0) {
 }
 
 s32 func_020c002c(void (*a0)(), void *a1) {
-    return func_020c05c8(data_02140b48, WM_EndScan, a0, a1);
+    return func_020c05c8((u8 *) "WM_EndScan", WM_EndScan, a0, a1);
 }
 
 s32 func_020bfff4(struct Unk020bfff4 *a0) {
@@ -219,7 +214,7 @@ s32 func_020bfe50(void (*a0)(), void *a1) {
     s32 v1;
 
     v1 = OS_DisableInterrupts();
-    if (func_020c05c8(data_02140b3c, WM_Reset, a0, a1) != 0) {
+    if (func_020c05c8((u8 *) "WM_Reset", WM_Reset, a0, a1) != 0) {
         data_02155670 = 0;
         data_02155664 = 0;
         OS_RestoreInterrupts(v1);
@@ -381,7 +376,7 @@ s32 func_020bf97c(s32 a0) {
 }
 
 void *func_020bf960(u32 a0) {
-    return a0 < 0x17 ? data_02140a34[a0] : data_02140b38;
+    return a0 < 0x17 ? data_02140a34[a0] : "N/A";
 }
 
 void *func_020bf910(u32 a0) {
@@ -391,7 +386,7 @@ void *func_020bf910(u32 a0) {
     if (a0 >= 0x80 && a0 < 0x84) {
         return data_02140328[a0 - 0x80];
     }
-    return a0 == 0xff ? data_021402d4 : data_02140b34;
+    return a0 == 0xff ? data_021402d4 : "N/A";
 }
 
 s32 func_020bf8e8(s32 a0, void *a1, s32 a2, s32 a3) {

@@ -27,21 +27,21 @@
 #include "main/code_020f8f04.h"
 #include "ov006/code_02160088.h"
 
-struct Unk02159ea0B *data_02159ea0;
+s32 data_02159ea4;
 
 u16 data_021445a8 = 0x1f;
-u16 data_021445ac = 0x1f;
-u16 data_021445b0 = 8;
-u16 data_021445b4 = 0x1f;
-u16 data_021445b8 = 0x1f;
-u16 data_021445bc = 4;
-u16 data_021445c0 = 3;
-u16 data_021445c4 = 0x1f;
-u16 data_021445c8 = 0x1f;
-u16 data_021445cc = 0x19;
-u16 data_021445d0 = 0xe;
 u16 data_021445d4 = 0x1a;
-s32 data_02159ea4;
+u16 data_021445d0 = 0xe;
+u16 data_021445cc = 0x19;
+u16 data_021445c8 = 0x1f;
+u16 data_021445c4 = 0x1f;
+u16 data_021445c0 = 3;
+u16 data_021445bc = 4;
+u16 data_021445b8 = 0x1f;
+u16 data_021445b4 = 0x1f;
+u16 data_021445b0 = 8;
+u16 data_021445ac = 0x1f;
+struct Unk02159ea0B *data_02159ea0;
 
 void func_020e4110(struct Unk0203b934_108 *a0) {
     switch (a0->mUnk_2e) {

@@ -32,16 +32,6 @@
 #include "screen_data_unpack.h"
 #include "registers.h"
 
-u8 data_0214bbf0[20] = "/friendInfo.bnbl";
-u8 data_0214bc04[20] = "/friendInfo.bncl";
-u8 data_0214bc18[28] = "/fs_friendInfo_obj.nce.bncd";
-u8 data_0214bc34[20] = "/friendInfo.bnll";
-u8 data_0214bc48[24] = "/fs_friendInfo_obj.NCLR";
-u8 data_0214bc60[24] = "/fs_friendInfo_bg.NCLR";
-u8 data_0214bc78[24] = "/fs_friendInfo_bg.NCGR";
-u8 data_0214bc90[24] = "/fs_friendInfo_bg.NSCR";
-u8 data_0214bca8[20] = "/fs_option_bg.NSCR";
-
 void func_02122d54(struct Unk021229f8 *a0) {
     struct Unk021229f8 *v1 = a0;
     struct Unk02122d54 *v2 = func_020cd9cc(a0->mUnk_1ca8);
@@ -67,11 +57,11 @@ void func_02122d54(struct Unk021229f8 *a0) {
     v1->mUnk_08 = 0;
     func_020ff1b4(0x16);
     func_020c6c18(func_020ff0ac(), v2->mUnk_58, &b72);
-    v5 = func_020ff0dc(0x16, data_0214bbf0);
-    v6 = func_020ff0dc(0x16, data_0214bc04);
-    v7 = func_020ff0dc(0x16, data_0214bc18);
-    v8 = func_020ff0dc(0x16, data_0214bc34);
-    v9 = func_020ff0dc(0x16, data_0214bc48);
+    v5 = func_020ff0dc(0x16, (u8 *) "/friendInfo.bnbl");
+    v6 = func_020ff0dc(0x16, (u8 *) "/friendInfo.bncl");
+    v7 = func_020ff0dc(0x16, (u8 *) "/fs_friendInfo_obj.nce.bncd");
+    v8 = func_020ff0dc(0x16, (u8 *) "/friendInfo.bnll");
+    v9 = func_020ff0dc(0x16, (u8 *) "/fs_friendInfo_obj.NCLR");
     func_0210350c(2, v5);
     func_02103540(2, v6);
     func_0210334c(2, v7);
@@ -136,7 +126,8 @@ void func_02122d54(struct Unk021229f8 *a0) {
     }
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_838 = 4;
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 0;
-    func_020ed458(0x16, data_0214bc60, data_0214bc78, data_0214bc90, data_0214bca8);
+    func_020ed458(0x16, (u8 *) "/fs_friendInfo_bg.NCLR", (u8 *) "/fs_friendInfo_bg.NCGR",
+                  (u8 *) "/fs_friendInfo_bg.NSCR", (u8 *) "/fs_option_bg.NSCR");
     v46 = v1;
     v46->mUnk_00 = 0;
     v46->mUnk_04 = v46->mUnk_00;

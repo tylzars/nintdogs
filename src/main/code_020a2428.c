@@ -18,16 +18,6 @@
 #include "main/code_020f8f04.h"
 #include "main/code_02102570.h"
 
-u8 data_0213e2a0[32] = "/ht_dogHotelSelect_bg_02.NSCR";
-u8 data_0213e2c0[32] = "/ht_shopUp_bokasi_bg_04.NCLR";
-u8 data_0213e2e0[32] = "/ht_shopUp_bokasi_bg_04.NCGR";
-u8 data_0213e300[32] = "/ht_shopUp_bokasi_bg_04.NSCR";
-u8 data_0213e320[32] = "/ht_shopUp_bokasi_bg_04.NSCR";
-u8 data_0213e340[24] = "/ht_shopUp_bg_04.NCLR";
-u8 data_0213e358[24] = "/ht_shopUp_bg_04.NCGR";
-u8 data_0213e370[24] = "/ht_shopUp_bg_04.NSCR";
-u8 data_0213e388[24] = "/ht_shopUp_bg_04.NSCR";
-
 static inline void func_020a2428_inline(u16 a0) {
     u16 i;
 
@@ -331,7 +321,7 @@ void func_020a2428(struct Unk020a2428 *a0, s32 a1) {
             func_02102d24(2, 5, 0);
             func_02102d24(2, 6, 0);
             func_02102d24(2, 7, 0);
-            func_020ed2fc(0x2e, data_0213e2a0, 2);
+            func_020ed2fc(0x2e, (u8 *) "/ht_dogHotelSelect_bg_02.NSCR", 2);
             func_020a3908(a0);
             return;
         case 7:
@@ -434,7 +424,8 @@ void func_020a2428(struct Unk020a2428 *a0, s32 a1) {
             if (func_02003a50() == 0) {
                 return;
             }
-            func_020ed370(0x37, data_0213e2c0, data_0213e2e0, data_0213e300, data_0213e320);
+            func_020ed370(0x37, (u8 *) "/ht_shopUp_bokasi_bg_04.NCLR", (u8 *) "/ht_shopUp_bokasi_bg_04.NCGR",
+                          (u8 *) "/ht_shopUp_bokasi_bg_04.NSCR", (u8 *) "/ht_shopUp_bokasi_bg_04.NSCR");
             func_02003db4(0xa);
             v52 = a0->mUnk_1c;
             switch (v52) {
@@ -467,7 +458,8 @@ void func_020a2428(struct Unk020a2428 *a0, s32 a1) {
             if (func_02003a50() == 0) {
                 return;
             }
-            func_020ed370(0x36, data_0213e340, data_0213e358, data_0213e370, data_0213e388);
+            func_020ed370(0x36, (u8 *) "/ht_shopUp_bg_04.NCLR", (u8 *) "/ht_shopUp_bg_04.NCGR",
+                          (u8 *) "/ht_shopUp_bg_04.NSCR", (u8 *) "/ht_shopUp_bg_04.NSCR");
             func_02003db4(0xa);
             func_020d5cb8();
             a0->mUnk_20 = 0xc;

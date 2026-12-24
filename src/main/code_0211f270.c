@@ -32,17 +32,6 @@
 #include "main/code_0211fa88.h"
 #include "screen_data_unpack.h"
 
-u8 data_0214b70c[16] = "/ownerInfo.bnbl";
-u8 data_0214b71c[16] = "/ownerInfo.bncl";
-u8 data_0214b72c[28] = "/fs_ownerInfo_obj.nce.bncd";
-u8 data_0214b748[16] = "/ownerInfo.bnll";
-u8 data_0214b758[24] = "/fs_ownerInfo_obj.NCLR";
-u8 data_0214b770[24] = "/fs_ownerInfo_bg.NCLR";
-u8 data_0214b788[24] = "/fs_ownerInfo_bg.NCGR";
-u8 data_0214b7a0[24] = "/fs_ownerInfo_bg.NSCR";
-u8 data_0214b7b8[20] = "/fs_option_bg.NSCR";
-u8 data_0214b7cc[24] = "fs_ownerEdit_bg.NSCR";
-
 void func_0211f270(struct Unk0211fa88 *a0) {
     NNSG2dBinaryFileHeader *v2;
     void *v3;
@@ -97,11 +86,11 @@ void func_0211f270(struct Unk0211fa88 *a0) {
     a0->mUnk_1c98.mUnk_00 = -2;
     func_020ff1b4(0x13);
     func_020c6c18(func_020ff0ac(), a0->mUnk_178, &a0->mUnk_17c);
-    v2 = func_020ff0dc(0x13, data_0214b70c);
-    v3 = func_020ff0dc(0x13, data_0214b71c);
-    v4 = func_020ff0dc(0x13, data_0214b72c);
-    v5 = func_020ff0dc(0x13, data_0214b748);
-    v6 = func_020ff0dc(0x13, data_0214b758);
+    v2 = func_020ff0dc(0x13, (u8 *) "/ownerInfo.bnbl");
+    v3 = func_020ff0dc(0x13, (u8 *) "/ownerInfo.bncl");
+    v4 = func_020ff0dc(0x13, (u8 *) "/fs_ownerInfo_obj.nce.bncd");
+    v5 = func_020ff0dc(0x13, (u8 *) "/ownerInfo.bnll");
+    v6 = func_020ff0dc(0x13, (u8 *) "/fs_ownerInfo_obj.NCLR");
     func_0210350c(2, v2);
     func_02103540(2, v3);
     func_0210334c(2, v4);
@@ -208,7 +197,8 @@ void func_0211f270(struct Unk0211fa88 *a0) {
     } while (v68 < 0x43);
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_838 = 4;
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 0;
-    func_020ed458(0x13, data_0214b770, data_0214b788, data_0214b7a0, data_0214b7b8);
+    func_020ed458(0x13, (u8 *) "/fs_ownerInfo_bg.NCLR", (u8 *) "/fs_ownerInfo_bg.NCGR", (u8 *) "/fs_ownerInfo_bg.NSCR",
+                  (u8 *) "/fs_option_bg.NSCR");
     if (data_02159eb4->mUnk_bc != 0xf) {
         if (v1->mUnk_04 != 0) {
             v70 = 0;
@@ -251,7 +241,7 @@ void func_0211f270(struct Unk0211fa88 *a0) {
             a0->mUnk_40 = 0x3c000;
             a0->mUnk_44 = v75;
             a0->mUnk_4c = v75;
-            func_020ed2fc(0x13, data_0214b7cc, 1);
+            func_020ed2fc(0x13, (u8 *) "fs_ownerEdit_bg.NSCR", 1);
             func_02003d80(0x14);
         }
     } else {

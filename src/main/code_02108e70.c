@@ -22,30 +22,6 @@ u16 data_0214736c[2] = {0, 0xffff};
 u16 data_02147370[8] = {0xb, 0xc, 0xd, 0xe, 0xf, 0x10, 0xffff, 0};
 u16 data_02147380[8] = {0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0xffff};
 u16 data_021473b0[18] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 0xa, 0xb, 0xc, 0xd, 0xe, 0xf, 0x10, 0xffff, 0};
-u8 data_021473d4[16] = "/ag_point.bnbl";
-u8 data_021473e4[16] = "/ag_point.bncl";
-u8 data_021473f4[24] = "/ag_point_obj.nce.bncd";
-u8 data_0214740c[20] = "/ag_point_obj.NCLR";
-u8 data_02147420[20] = "/ag_point_bg.NCLR";
-u8 data_02147434[20] = "/ag_point_bg.NCGR";
-u8 data_02147448[24] = "/ag_point_bg_01.NSCR";
-u8 data_02147460[24] = "/ag_point_bg_01.NSCR";
-u8 data_02147478[20] = "/ag_point_bg.NCLR";
-u8 data_0214748c[20] = "/ag_point_bg.NCGR";
-u8 data_021474a0[24] = "/ag_point_bg_04.NSCR";
-u8 data_021474b8[24] = "/ag_point_bg_04.NSCR";
-u8 data_021474d0[20] = "/ag_point_bg.NCLR";
-u8 data_021474e4[20] = "/ag_point_bg.NCGR";
-u8 data_021474f8[24] = "/ag_point_bg_02.NSCR";
-u8 data_02147510[24] = "/ag_point_bg_02.NSCR";
-u8 data_02147528[20] = "/ag_point_bg.NCLR";
-u8 data_0214753c[20] = "/ag_point_bg.NCGR";
-u8 data_02147550[24] = "/ag_point_bg_03.NSCR";
-u8 data_02147568[24] = "/ag_point_bg_03.NSCR";
-u8 data_021475a0[20] = "/script_next.bnbl";
-u8 data_021475b4[20] = "/script_next.bncl";
-u8 data_021475c8[20] = "/script.nce.bncd";
-u8 data_021475dc[16] = "/script.NCLR";
 
 void func_02109b48(struct Unk02109b48 *a0) {
     a0->mUnk_28 = 0;
@@ -129,10 +105,10 @@ void func_021098ac(struct Unk021098acZ *a0) {
     a0->mUnk_00 = 0;
     a0->mUnk_44 = 0;
     a0->mUnk_48 = 0;
-    v1 = func_020ff0dc(9, data_021475a0);
-    v2 = func_020ff0dc(9, data_021475b4);
-    v3 = func_020ff0dc(9, data_021475c8);
-    v4 = func_020ff0dc(9, data_021475dc);
+    v1 = func_020ff0dc(9, (u8 *) "/script_next.bnbl");
+    v2 = func_020ff0dc(9, (u8 *) "/script_next.bncl");
+    v3 = func_020ff0dc(9, (u8 *) "/script.nce.bncd");
+    v4 = func_020ff0dc(9, (u8 *) "/script.NCLR");
     func_0210350c(0, v1);
     func_02103540(0, v2);
     func_0210334c(0, v3);
@@ -226,22 +202,26 @@ void func_02109490(s32 a0, struct Unk021090ac *a1) {
     switch (v2) {
         case 1:
             if (data_02159eb4->mUnk_a8 == 7) {
-                func_020ed370(a0, data_02147420, data_02147434, data_02147448, data_02147460);
+                func_020ed370(a0, (u8 *) "/ag_point_bg.NCLR", (u8 *) "/ag_point_bg.NCGR", (u8 *) "/ag_point_bg_01.NSCR",
+                              (u8 *) "/ag_point_bg_01.NSCR");
             } else {
-                func_020ed370(a0, data_02147478, data_0214748c, data_021474a0, data_021474b8);
+                func_020ed370(a0, (u8 *) "/ag_point_bg.NCLR", (u8 *) "/ag_point_bg.NCGR", (u8 *) "/ag_point_bg_04.NSCR",
+                              (u8 *) "/ag_point_bg_04.NSCR");
             }
             func_020f4ce4();
             a1->mUnk_10 = 0x1e;
             a1->mUnk_14 = 2;
             break;
         case 2:
-            func_020ed370(a0, data_021474d0, data_021474e4, data_021474f8, data_02147510);
+            func_020ed370(a0, (u8 *) "/ag_point_bg.NCLR", (u8 *) "/ag_point_bg.NCGR", (u8 *) "/ag_point_bg_02.NSCR",
+                          (u8 *) "/ag_point_bg_02.NSCR");
             func_020f4c98();
             a1->mUnk_10 = 0x1e;
             a1->mUnk_14 = 2;
             break;
         case 3:
-            func_020ed370(a0, data_02147528, data_0214753c, data_02147550, data_02147568);
+            func_020ed370(a0, (u8 *) "/ag_point_bg.NCLR", (u8 *) "/ag_point_bg.NCGR", (u8 *) "/ag_point_bg_03.NSCR",
+                          (u8 *) "/ag_point_bg_03.NSCR");
             func_020f4c4c();
             a1->mUnk_10 = 0x1e;
             a1->mUnk_14 = 2;
@@ -273,10 +253,10 @@ void func_021091d4(struct Unk021091d4 *a0) {
         func_021032f0(0, 0);
         return;
     }
-    v1 = func_020ff0dc(0, data_021473d4);
-    v2 = func_020ff0dc(0, data_021473e4);
-    v3 = func_020ff0dc(0, data_021473f4);
-    v4 = func_020ff0dc(0, data_0214740c);
+    v1 = func_020ff0dc(0, (u8 *) "/ag_point.bnbl");
+    v2 = func_020ff0dc(0, (u8 *) "/ag_point.bncl");
+    v3 = func_020ff0dc(0, (u8 *) "/ag_point_obj.nce.bncd");
+    v4 = func_020ff0dc(0, (u8 *) "/ag_point_obj.NCLR");
     func_0210350c(0, v1);
     func_02103540(0, v2);
     func_0210334c(0, v3);

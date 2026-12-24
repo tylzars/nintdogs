@@ -17,36 +17,9 @@
 
 const u8 data_02131880[8] = {1, 0, 0, 1, 1, 1, 1, 1};
 const u8 data_021318ac[3][8] = {{0, 1, 1, 0, 0, 0, 0, 0}, {1, 1, 1, 1, 1, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0}};
-char data_0214b50c[8] = "RD_S_b";
-char data_0214b514[8] = "RD_L_b";
-char data_0214b51c[8] = "RD_S_a";
-char data_0214b524[8] = "RD_L_h";
-char data_0214b52c[8] = "RD_L_f";
-char data_0214b534[8] = "RD_M_d";
-char data_0214b53c[8] = "RD_L_e";
-char data_0214b544[8] = "RD_L_d";
-char data_0214b54c[8] = "RD_L_g";
-char data_0214b554[8] = "RD_L_c";
-char data_0214b55c[8] = "RD_L_a";
-char data_0214b564[8] = "RD_M_e";
-char data_0214b56c[8] = "RD_S_c";
-char data_0214b574[8] = "RD_M_c";
-char data_0214b57c[8] = "RD_M_b";
-char data_0214b584[8] = "RD_M_a";
-char data_0214b58c[8] = "RD_S_e";
-char data_0214b594[8] = "RD_S_d";
-char *data_0214b59c[3][8] = {
-    {data_0214b51c, data_0214b50c, data_0214b56c, data_0214b594, data_0214b58c, NULL, NULL, NULL},
-    {data_0214b584, data_0214b57c, data_0214b574, data_0214b534, data_0214b564, NULL, NULL, NULL},
-    {data_0214b55c, data_0214b514, data_0214b554, data_0214b544, data_0214b53c, data_0214b52c, data_0214b54c,
-     data_0214b524}};
-u8 data_0214b5fc[24] = "/Field/RD_road_vr.nsbmd";
-u8 data_0214b614[20] = "/Field/%s1.nsbmd";
-u8 data_0214b628[20] = "/Field/%s2.nsbmd";
-u8 data_0214b63c[16] = "/Field/%s.nsbmd";
-u8 data_0214b64c[16] = "/Field/%s.nsbma";
-u8 data_0214b65c[24] = "/Field/RD_road_a.nsbmd";
-u8 data_0214b674[24] = "/Field/RD_road_a.nsbta";
+char *data_0214b59c[3][8] = {{"RD_S_a", "RD_S_b", "RD_S_c", "RD_S_d", "RD_S_e", NULL, NULL, NULL},
+                             {"RD_M_a", "RD_M_b", "RD_M_c", "RD_M_d", "RD_M_e", NULL, NULL, NULL},
+                             {"RD_L_a", "RD_L_b", "RD_L_c", "RD_L_d", "RD_L_e", "RD_L_f", "RD_L_g", "RD_L_h"}};
 
 s32 func_0211dae4(void *a0, s32 a1) {
     struct Unk020ca3a8 *v2;
@@ -66,7 +39,7 @@ s32 func_0211dae4(void *a0, s32 a1) {
 
     data_0215a080 = func_020038a8(a0, 0x258);
     data_0215a080->mUnk_254 = OS_GetTick();
-    v2 = func_020ca3a8(a0, func_020c7020(a0, data_0214b5fc));
+    v2 = func_020ca3a8(a0, func_020c7020(a0, (u8 *) "/Field/RD_road_vr.nsbmd"));
     for (v5 = 2; v5 >= 0; v5--) {
         for (v7 = 0; v7 < 8; v7++) {
             v11 = 0;
@@ -82,16 +55,16 @@ s32 func_0211dae4(void *a0, s32 a1) {
             if (v11 != 0 && data_0214b59c[v5][v7] != 0) {
                 if (v5 == 2 && data_02131880[v7] != 0) {
                     if (func_02112af0(1) == 1) {
-                        func_0205ece8(b72, 0x40, data_0214b614, data_0214b59c[v5][v7]);
+                        func_0205ece8(b72, 0x40, "/Field/%s1.nsbmd", data_0214b59c[v5][v7]);
                     } else {
-                        func_0205ece8(b72, 0x40, data_0214b628, data_0214b59c[v5][v7]);
+                        func_0205ece8(b72, 0x40, "/Field/%s2.nsbmd", data_0214b59c[v5][v7]);
                     }
                 } else {
-                    func_0205ece8(b72, 0x40, data_0214b63c, data_0214b59c[v5][v7]);
+                    func_0205ece8(b72, 0x40, "/Field/%s.nsbmd", data_0214b59c[v5][v7]);
                 }
                 b136[v5][v7] = func_020ca3a8(a0, func_020c7020(a0, b72));
                 if (data_021318ac[v5][v7] != 0) {
-                    func_0205ece8(b72, 0x40, data_0214b64c, data_0214b59c[v5][v7]);
+                    func_0205ece8(b72, 0x40, "/Field/%s.nsbma", data_0214b59c[v5][v7]);
                     b232[v5][v7] = func_020c6f9c(a0, b72);
                 }
             } else {
@@ -99,14 +72,14 @@ s32 func_0211dae4(void *a0, s32 a1) {
             }
         }
     }
-    v15 = func_020ca3a8(a0, func_020c7020(a0, data_0214b65c));
+    v15 = func_020ca3a8(a0, func_020c7020(a0, (u8 *) "/Field/RD_road_a.nsbmd"));
     func_020c9f18(&data_0215a080->mUnk_230);
     data_0215a080->mUnk_48 = func_020caa6c(a0, 0x88, v15);
     data_0215a080->mUnk_48->mUnk_34 = -0x199;
     func_020ca4f4((struct Unk020ca4f4 *) &data_0215a080->mUnk_230, data_0215a080->mUnk_48);
     func_020ca944((struct Unk020ca944 *) data_0215a080->mUnk_48, a0, 1);
     v17 = data_0215a080->mUnk_48->mUnk_78;
-    func_020c93d4(v17, func_020c6f9c(a0, data_0214b674));
+    func_020c93d4(v17, func_020c6f9c(a0, (u8 *) "/Field/RD_road_a.nsbta"));
     v17->mUnk_08 = 0;
     v17->mUnk_00 = 0;
     data_0215a080->mUnk_4c = func_020caa6c(a0, 0x88, v2);

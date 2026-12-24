@@ -68,15 +68,6 @@ struct Unk021229f8 {
 };
 
 extern u8 data_02131a5c[];
-extern u8 data_0214bbf0[];
-extern u8 data_0214bc04[];
-extern u8 data_0214bc18[];
-extern u8 data_0214bc34[];
-extern u8 data_0214bc48[];
-extern u8 data_0214bc60[];
-extern u8 data_0214bc78[];
-extern u8 data_0214bc90[];
-extern u8 data_0214bca8[];
 extern struct Unk02145f98B data_0214bbbc;
 
 struct Unk020edc34 *func_021228f4(void);

@@ -26,10 +26,6 @@ char *data_ov007_0215e5a0[6] = {
     "RelayP2P_STATUS_BUSY",   "RelayP2P_STATUS_BUSY_BT", "RelayP2P_STATUS_ERROR",
 };
 
-u8 data_ov007_0215e5d8[4] = "%s";
-u8 data_ov007_0215e5dc[16] = "%s ,IsFin:%1d ";
-u8 data_ov007_0215e5ec[28] = "WBT_AID:%d, Snd:%d,Rcv:%d";
-u8 data_ov007_0215e608[20] = "UsrInfo:%d PICT:%d";
 u16 data_ov007_0215e848[0x38];
 
 s32 func_ov007_0215c0c0(u8 a0) {
@@ -39,11 +35,12 @@ s32 func_ov007_0215c0c0(u8 a0) {
     s32 v4;
 
     v1 = func_ov007_0215a0a0(a0);
-    func_02005e68(0, (v1 + 1) & 0xff, data_ov007_0215e5d8, data_ov007_0215e5a0[func_ov007_0215cce0()]);
-    func_02005e68(0, (v1 + 2) & 0xff, data_ov007_0215e5dc, data_ov007_0215e4d4[data_ov007_0215e7fc->mUnk_04]);
+    func_02005e68(0, (v1 + 1) & 0xff, (u8 *) "%s", data_ov007_0215e5a0[func_ov007_0215cce0()]);
+    func_02005e68(0, (v1 + 2) & 0xff, (u8 *) "%s ,IsFin:%1d ", data_ov007_0215e4d4[data_ov007_0215e7fc->mUnk_04]);
     v2 = data_ov007_0215e7fc;
-    func_02005e68(1, (v1 + 3) & 0xff, data_ov007_0215e5ec, func_0206fff8(), v2->mUnk_10c, v2->mUnk_110);
-    func_02005e68(1, (v1 + 4) & 0xff, data_ov007_0215e608, data_ov007_0215e848[0], data_ov007_0215e7fc->mUnk_12c);
+    func_02005e68(1, (v1 + 3) & 0xff, (u8 *) "WBT_AID:%d, Snd:%d,Rcv:%d", func_0206fff8(), v2->mUnk_10c, v2->mUnk_110);
+    func_02005e68(1, (v1 + 4) & 0xff, (u8 *) "UsrInfo:%d PICT:%d", data_ov007_0215e848[0],
+                  data_ov007_0215e7fc->mUnk_12c);
     v3 = (v1 + 5) & 0xff;
     v4 = func_ov007_0215bb48();
     switch (v4) {

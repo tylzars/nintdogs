@@ -28,21 +28,6 @@
 #include "screen_data_unpack.h"
 #include "tick_counter_and_alarm_init.h"
 
-u8 data_021444b8[8] = "ncer";
-u8 data_021444c0[20] = "ht_discDogLogo_obj_";
-u8 data_021444d4[20] = "ht_agilityLogo_obj_";
-u8 data_021444e8[20] = "ht_contestLogo_obj_";
-u8 data_021444fc[12] = "/%s%02d.%s";
-u8 data_02144508[8] = "ncgr";
-u8 data_02144510[20] = "ht_discDogLogo_obj_";
-u8 data_02144524[20] = "ht_agilityLogo_obj_";
-u8 data_02144538[20] = "ht_contestLogo_obj_";
-u8 data_0214454c[12] = "/%s%02d.%s";
-u8 data_02144558[8] = "nclr";
-u8 data_02144560[20] = "ht_discDogLogo_obj_";
-u8 data_02144574[20] = "ht_agilityLogo_obj_";
-u8 data_02144588[20] = "ht_contestLogo_obj_";
-u8 data_0214459c[12] = "/%s%02d.%s";
 struct Unk02159e9cB *data_02159e9c;
 
 s32 func_020e3474(s32 *a0, s32 a1, s32 a2) {
@@ -214,21 +199,19 @@ struct Unk020dc008 *func_020e328c(struct Unk0207d42cB **a0, s32 a1, struct Unk02
 
 enum func_020e3078_enum { func_020e3078_enum_0 };
 
-static inline u8 *func_020e3078_inline(s32 a0, u8 *a1, u8 *a2, u8 *a3) {
+static inline u8 *func_020e3078_inline(s32 a0) {
     u8 *v1;
 
     v1 = 0;
     switch (a0) {
-        default:
-            if (a0 == 2) {
-                v1 = a3;
-            }
-            break;
         case 0:
-            v1 = a1;
+            v1 = (u8 *) "ht_discDogLogo_obj_";
             break;
         case 1:
-            v1 = a2;
+            v1 = (u8 *) "ht_agilityLogo_obj_";
+            break;
+        case 2:
+            v1 = (u8 *) "ht_contestLogo_obj_";
             break;
     }
     return v1;
@@ -255,17 +238,14 @@ struct Unk02159e9cB *func_020e3078(s32 *a0, s32 a1, s32 a2) {
     v1->mUnk_28 = 0;
     v1->mUnk_2c = 0;
     v1->mUnk_30 = 0;
-    v7 = (enum func_020e3078_enum)(s32) data_021444b8;
-    func_0205ece8(b8, 0x40, data_021444fc, func_020e3078_inline(a1, data_021444c0, data_021444d4, data_021444e8),
-                  v3 = a2 - 1, (u8 *) v7);
+    v7 = (enum func_020e3078_enum)(s32) "ncer";
+    func_0205ece8(b8, 0x40, "/%s%02d.%s", func_020e3078_inline(a1), v3 = a2 - 1, (u8 *) v7);
     v1->mUnk_08 = func_02006bd0((NNSG2dBinaryFileHeader *) func_020c7790(b8));
-    v8 = (enum func_020e3078_enum)(s32) data_02144508;
-    func_0205ece8(b8, 0x40, data_0214454c, func_020e3078_inline(a1, data_02144510, data_02144524, data_02144538), v3,
-                  (u8 *) v8);
+    v8 = (enum func_020e3078_enum)(s32) "ncgr";
+    func_0205ece8(b8, 0x40, "/%s%02d.%s", func_020e3078_inline(a1), v3, (u8 *) v8);
     v1->mUnk_0c = func_02006b9c((NNSG2dBinaryFileHeader *) func_020c7790(b8));
-    v9 = (enum func_020e3078_enum)(s32) data_02144558;
-    func_0205ece8(b8, 0x40, data_0214459c, func_020e3078_inline(a1, data_02144560, data_02144574, data_02144588), v3,
-                  (u8 *) v9);
+    v9 = (enum func_020e3078_enum)(s32) "nclr";
+    func_0205ece8(b8, 0x40, "/%s%02d.%s", func_020e3078_inline(a1), v3, (u8 *) v9);
     v1->mUnk_10 = func_02006b68((NNSG2dBinaryFileHeader *) func_020c7790(b8));
     v1->mUnk_14 = NNS_G2dGetCellDataByIdx((NNSG2dCellDataBank *) v1->mUnk_08, 0);
     v1->mUnk_18 = 0x80000;

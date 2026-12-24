@@ -60,14 +60,4 @@ struct Unk020d154c {
     /* 14 */ void *mUnk_14;
 };
 
-extern u8 data_0213e2a0[];
-extern u8 data_0213e2c0[];
-extern u8 data_0213e2e0[];
-extern u8 data_0213e300[];
-extern u8 data_0213e320[];
-extern u8 data_0213e340[];
-extern u8 data_0213e358[];
-extern u8 data_0213e370[];
-extern u8 data_0213e388[];
-
 void func_020a2428(struct Unk020a2428 *a0, s32 a1);

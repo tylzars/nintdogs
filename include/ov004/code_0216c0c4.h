@@ -9,16 +9,6 @@ struct Unk0207d42cB;
 struct Unk021249c8;
 struct Unkov004_0216e3c4B;
 
-extern u8 data_ov004_0216e32c[];
-extern u8 data_ov004_0216e330[];
-extern u8 data_ov004_0216e344[];
-extern u8 data_ov004_0216e354[];
-extern u8 data_ov004_0216e358[];
-extern u8 data_ov004_0216e368[];
-extern u8 data_ov004_0216e36c[];
-extern u8 data_ov004_0216e370[];
-extern u8 data_ov004_0216e388[];
-extern u8 data_ov004_0216e39c[];
 extern struct Unkov004_0216e3c4B *data_ov004_0216e3c4;
 
 void func_ov004_0216c0c4(struct Unk02025bfc *a0);

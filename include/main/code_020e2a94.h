@@ -19,21 +19,6 @@ struct Unk020e2ba4 {
     /* c */ s32 mUnk_0c;
 };
 
-extern u8 data_021444b8[];
-extern u8 data_021444c0[];
-extern u8 data_021444d4[];
-extern u8 data_021444e8[];
-extern u8 data_021444fc[];
-extern u8 data_02144508[];
-extern u8 data_02144510[];
-extern u8 data_02144524[];
-extern u8 data_02144538[];
-extern u8 data_0214454c[];
-extern u8 data_02144558[];
-extern u8 data_02144560[];
-extern u8 data_02144574[];
-extern u8 data_02144588[];
-extern u8 data_0214459c[];
 extern struct Unk02159e9cB *data_02159e9c;
 
 void func_020e2a94(struct Unk0203b934_108 *a0);

@@ -41,24 +41,6 @@ struct Unk02101df8Z {
     /* 481c */ u8 mUnk_481c[0x4];
 };
 
-extern u8 data_021446ac[];
-extern u8 data_021446c4[];
-extern u8 data_021446dc[];
-extern u8 data_021446ec[];
-extern u8 data_021446fc[];
-extern u8 data_0214471c[];
-extern u8 data_02144728[];
-extern u8 data_02144740[];
-extern u8 data_02144748[];
-extern u8 data_02144750[];
-extern u8 data_02144758[];
-extern u8 data_02144770[];
-extern u8 data_02144784[];
-extern u8 data_02144798[];
-extern u8 data_021447a4[];
-extern u8 data_021447ac[];
-extern u8 data_021447c0[];
-extern u8 data_021447c8[];
 extern struct Unk02145f98B data_021447d8;
 extern struct Unk02145f98B data_02144840;
 extern struct Unk02145f98B data_0214480c;

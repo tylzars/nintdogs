@@ -19,16 +19,6 @@
 #include "main/code_021247cc.h"
 #include "screen_data_unpack.h"
 
-u8 data_0214bcf0[20] = "/bestRecords.bnbl";
-u8 data_0214bd04[20] = "/bestRecords.bncl";
-u8 data_0214bd18[32] = "/fs_bestRecords_obj.nce.bncd";
-u8 data_0214bd38[20] = "/bestRecords.bnll";
-u8 data_0214bd4c[28] = "/fs_bestRecords_obj.NCLR";
-u8 data_0214bd68[24] = "/fs_bestRecords_bg.NCLR";
-u8 data_0214bd80[24] = "/fs_bestRecords_bg.NCGR";
-u8 data_0214bd98[24] = "/fs_bestRecords_bg.NSCR";
-u8 data_0214bdb0[20] = "/fs_option_bg.NSCR";
-
 void func_02124520(struct Unk0212375c *a0) {
     s32 v1;
     NNSG2dBinaryFileHeader *v5;
@@ -51,11 +41,11 @@ void func_02124520(struct Unk0212375c *a0) {
         a0->mUnk_8c[v1] = 0;
     }
     func_020ff1b4(0x17);
-    v5 = func_020ff0dc(0x17, data_0214bcf0);
-    v6 = func_020ff0dc(0x17, data_0214bd04);
-    v7 = func_020ff0dc(0x17, data_0214bd18);
-    v8 = func_020ff0dc(0x17, data_0214bd38);
-    v9 = func_020ff0dc(0x17, data_0214bd4c);
+    v5 = func_020ff0dc(0x17, (u8 *) "/bestRecords.bnbl");
+    v6 = func_020ff0dc(0x17, (u8 *) "/bestRecords.bncl");
+    v7 = func_020ff0dc(0x17, (u8 *) "/fs_bestRecords_obj.nce.bncd");
+    v8 = func_020ff0dc(0x17, (u8 *) "/bestRecords.bnll");
+    v9 = func_020ff0dc(0x17, (u8 *) "/fs_bestRecords_obj.NCLR");
     func_0210350c(2, v5);
     func_02103540(2, v6);
     func_0210334c(2, v7);
@@ -68,7 +58,8 @@ void func_02124520(struct Unk0212375c *a0) {
     }
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_838 = 4;
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 0;
-    func_020ed458(0x17, data_0214bd68, data_0214bd80, data_0214bd98, data_0214bdb0);
+    func_020ed458(0x17, (u8 *) "/fs_bestRecords_bg.NCLR", (u8 *) "/fs_bestRecords_bg.NCGR",
+                  (u8 *) "/fs_bestRecords_bg.NSCR", (u8 *) "/fs_option_bg.NSCR");
     a0->mUnk_4c = func_0210303c(2, 0x1b) << 0xc;
     for (v1 = 0; v1 < 3; v1++) {
         a0->mUnk_40[v1] = func_0210303c(2, data_02131a80[v1]) << 0xc;

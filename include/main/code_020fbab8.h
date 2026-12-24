@@ -89,34 +89,8 @@ struct Unk02145214 {
     /* 2 */ u8 pad_02[0x6];
 };
 
-extern u8 data_02145088[];
-extern u8 data_02145098[];
-extern u8 data_021450a8[];
-extern u8 data_021450bc[];
-extern u8 data_021450ec[];
-extern u8 data_021450fc[];
-extern u8 data_02145110[];
-extern u8 data_02145124[];
-extern u8 data_02145138[];
-extern u8 data_02145148[];
-extern u8 data_0214515c[];
-extern u8 data_02145170[];
-extern u8 data_02145184[];
-extern u8 data_02145194[];
-extern u8 data_021451a8[];
-extern u8 data_021451bc[];
-extern u8 data_021451d0[];
-extern u8 data_021451e0[];
-extern u8 data_021451f0[];
-extern u8 data_02145200[];
 extern struct Unk02145210 data_02145210[];
 extern struct Unk02145214 data_02145214[];
-extern u8 data_02145250[];
-extern u8 data_02145260[];
-extern u8 data_02145270[];
-extern u8 data_02145274[];
-extern u8 data_02145280[];
-extern u8 data_02145290[];
 extern u16 data_02145394[];
 extern struct Unk02144f7cB data_021450cc;
 

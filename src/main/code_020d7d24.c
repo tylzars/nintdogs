@@ -21,17 +21,6 @@
 #include "tick_counter_and_alarm_init.h"
 
 u8 data_021442f0[4] = {0xff, 0xff, 0, 0};
-u8 data_0214436c[28] = "MapData/%s_%d_col_tool.dmp";
-u8 data_02144388[20] = "MapData/%s_tool.dmp";
-u8 data_0214439c[32] = "MapData/Brushing_col_tool.dmp";
-u8 data_021443bc[20] = "MapData/%s_tool.dmp";
-u8 data_021443d0[20] = "MapData/%s_tool.dmp";
-u8 data_021443e4[8] = "AG_LV0";
-u8 data_021443ec[8] = "AG_LV1";
-u8 data_021443f4[8] = "AG_LV2";
-u8 data_021443fc[8] = "AG_LV3";
-u8 data_02144404[8] = "AG_LV4";
-u8 data_0214440c[8] = "AG_LV5";
 s16 data_02159e70;
 
 void func_020d8568(void) {
@@ -250,22 +239,22 @@ void *func_020d7ef0(s32 a0) {
     v1 = 0;
     switch (a0) {
         case 0:
-            v1 = data_021443e4;
+            v1 = "AG_LV0";
             break;
         case 1:
-            v1 = data_021443ec;
+            v1 = "AG_LV1";
             break;
         case 2:
-            v1 = data_021443f4;
+            v1 = "AG_LV2";
             break;
         case 3:
-            v1 = data_021443fc;
+            v1 = "AG_LV3";
             break;
         case 4:
-            v1 = data_02144404;
+            v1 = "AG_LV4";
             break;
         case 5:
-            v1 = data_0214440c;
+            v1 = "AG_LV5";
             break;
     }
     return v1;
@@ -322,19 +311,19 @@ void func_020d7d24(struct Unk0207d42cB **a0, s32 a1, s32 a2) {
                         }
                     }
                 }
-                func_0205ece8(b4, 0x40, data_0214436c, func_020d7ef0(a2), v5);
+                func_0205ece8(b4, 0x40, "MapData/%s_%d_col_tool.dmp", func_020d7ef0(a2), v5);
             } else {
-                func_0205ece8(b4, 0x40, data_02144388, v4);
+                func_0205ece8(b4, 0x40, "MapData/%s_tool.dmp", v4);
             }
             break;
         case 0x10:
-            func_0205ece8(b4, 0x40, data_0214439c);
+            func_0205ece8(b4, 0x40, "MapData/Brushing_col_tool.dmp");
             break;
         case 0x8003:
-            func_0205ece8(b4, 0x40, data_021443bc, v1->mUnk_10);
+            func_0205ece8(b4, 0x40, "MapData/%s_tool.dmp", v1->mUnk_10);
             break;
         default:
-            func_0205ece8(b4, 0x40, data_021443d0, v4);
+            func_0205ece8(b4, 0x40, "MapData/%s_tool.dmp", v4);
             break;
     }
     func_0200c4d4(func_020c79a0(a0, b4));
