@@ -28,7 +28,7 @@
 #include "code_020b182c.h"
 #include "itcm/code_01ffd8f8.h"
 #include "main/code_020dbb00.h"
-#include "main/code_0210c014.h"
+#include "main/code_0210b39c.h"
 #include "main/code_0210d5dc.h"
 
 u8 data_0214a008[12] = {0, 0, 0, 0, 0x34, 3, 0, 0, 2, 8, 0, 0};

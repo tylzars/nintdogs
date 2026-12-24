@@ -24,7 +24,7 @@
 #include "main/code_0208bad4.h"
 #include "main/code_020c9720.h"
 #include "main/code_020dbb00.h"
-#include "main/code_0210c014.h"
+#include "main/code_0210b39c.h"
 #include "main/code_0210c990.h"
 #include "main/code_0210de64.h"
 #include "main/code_0210e4ac.h"

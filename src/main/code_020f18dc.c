@@ -12,7 +12,7 @@
 #include "code_0209be34.h"
 #include "main/code_020cba04.h"
 #include "main/code_020d21e4.h"
-#include "main/code_020f0cb4.h"
+#include "main/code_020efccc.h"
 #include "main/code_020f240c.h"
 #include "main/code_02103240.h"
 #include "vram_transfer_queue.h"

@@ -23,7 +23,7 @@
 #include "main/code_020ce6d0.h"
 #include "main/code_020ed8a0.h"
 #include "main/code_020ff1b4.h"
-#include "main/code_021194f0.h"
+#include "main/code_02118a30.h"
 #include "tick_counter_and_alarm_init.h"
 
 const struct Unk02131814 data_02131814[4] = {{0x32, 0x14, 5}, {0x23, 0x14, 5}, {0x14, 0x14, 5}, {0, 0, 0}};
