@@ -109,8 +109,8 @@ void func_ov001_0215ae1c(struct Unk0207d42cB **a0, s32 a1) {
     v4 = func_ov001_0215ae1c_inline(data_ov001_0215c540->mUnk_c1e0, "training_txt_bg.NCGR");
     v5 = func_ov001_0215ae1c_inline(data_ov001_0215c540->mUnk_c1e0, "training_bg.NSCR");
     v6 = func_ov001_0215ae1c_inline(data_ov001_0215c540->mUnk_c1e0, "training_txt_bg.NSCR");
-    func_020739e8(v1, (s32 *) &b28);
-    func_020739e8(v2, (s32 *) &b32);
+    func_020739e8(v1, &b28);
+    func_020739e8(v2, &b32);
     func_02073978(v3, &b36);
     func_02073978(v4, &b40);
     NNS_G2dGetUnpackedScreenData(v5, (NNSG2dBinaryBlockHeader **) &b44);

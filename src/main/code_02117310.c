@@ -354,10 +354,10 @@ void func_02117310(struct Unk02117310 *a0, struct Unk0207d42cB **a1, s32 a2) {
     v1->mUnk_80 = func_0207e0d0(b4);
     func_0205ece8(b4, 0x40, "%s:bg_record_base.NSCR", a0->mUnk_1ec);
     v1->mUnk_84 = func_0207e0d0(b4);
-    func_020739e8((NNSG2dBinaryFileHeader *) v1->mUnk_6c, (s32 *) &v1->mUnk_88);
+    func_020739e8((NNSG2dBinaryFileHeader *) v1->mUnk_6c, (NNSG2dPaletteData **) &v1->mUnk_88);
     func_02073978((NNSG2dBinaryFileHeader *) v1->mUnk_70, &v1->mUnk_8c);
     func_02073978((NNSG2dBinaryFileHeader *) v1->mUnk_74, &v1->mUnk_90);
-    func_020739e8((NNSG2dBinaryFileHeader *) v1->mUnk_78, (s32 *) &v1->mUnk_94);
+    func_020739e8((NNSG2dBinaryFileHeader *) v1->mUnk_78, (NNSG2dPaletteData **) &v1->mUnk_94);
     NNS_G2dGetUnpackedScreenData((NNSG2dBinaryFileHeader *) v1->mUnk_7c, (NNSG2dBinaryBlockHeader **) &v1->mUnk_98);
     NNS_G2dGetUnpackedScreenData((NNSG2dBinaryFileHeader *) v1->mUnk_80, (NNSG2dBinaryBlockHeader **) &v1->mUnk_9c);
     NNS_G2dGetUnpackedScreenData((NNSG2dBinaryFileHeader *) v1->mUnk_84, (NNSG2dBinaryBlockHeader **) &v1->mUnk_a0);

@@ -33,9 +33,9 @@ typedef struct Unk021540d0 {
 extern Unk021540d0 OSi_ExContext;
 
 s32 OSi_ExceptionHandler(void);
-extern s32 OSi_UserExceptionHandlerArg;
-extern s32 data_021540c4;
+extern void *OSi_UserExceptionHandlerArg;
+extern void (*data_021540c4)();
 extern s32 data_021540cc;
 
-s32 func_020808b0(s32 a0, s32 a1);
-s32 InitException(void);
+void func_020808b0(void (*a0)(), void *a1);
+void InitException(void);

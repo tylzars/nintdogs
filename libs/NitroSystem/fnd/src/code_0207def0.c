@@ -17,6 +17,15 @@ NNSiFndHeapHead *InitFrameHeap(void *startAddress, void *endAddress, u16 optFlag
     return heap;
 }
 
+static inline void AllocFromHead__inline(NNSiFndFrmHeapHead *frmHeap, void *dst, u32 size) {
+    volatile u32 zero;
+
+    if ((u16) (((NNSiFndHeapHead *) frmHeap - 1)->mAttribute & HEAP_OPTION_FLAG_MASK) & 1) {
+        zero = 0;
+        MIi_CpuClear32(zero, dst, size);
+    }
+}
+
 // Takes size bytes from the front of the free memory, aligned to alignment, and returns them or NULL.
 void *AllocFromHead_(NNSiFndFrmHeapHead *frmHeap, u32 size, int alignment) {
     u32 mask;
@@ -33,14 +42,7 @@ void *AllocFromHead_(NNSiFndFrmHeapHead *frmHeap, u32 size, int alignment) {
         return 0;
     }
     clearSize = end - oldHead;
-    {
-        volatile u32 zero;
-
-        if ((u16) (((NNSiFndHeapHead *) frmHeap - 1)->mAttribute & HEAP_OPTION_FLAG_MASK) & 1) {
-            zero = 0;
-            MIi_CpuClear32(zero, (void *) oldHead, clearSize);
-        }
-    }
+    AllocFromHead__inline(frmHeap, (void *) oldHead, clearSize);
     frmHeap->mHeadAllocator = (u8 *) end;
     return (void *) start;
 }
@@ -59,14 +61,7 @@ void *AllocFromTail_(NNSiFndFrmHeapHead *frmHeap, u32 size, int alignment) {
         return 0;
     }
     clearSize = oldTail - start;
-    {
-        volatile u32 zero;
-
-        if ((u16) (((NNSiFndHeapHead *) frmHeap - 1)->mAttribute & HEAP_OPTION_FLAG_MASK) & 1) {
-            zero = 0;
-            MIi_CpuClear32(zero, start, clearSize);
-        }
-    }
+    AllocFromHead__inline(frmHeap, start, clearSize);
     frmHeap->mTailAllocator = start;
     return start;
 }

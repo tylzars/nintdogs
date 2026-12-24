@@ -12,8 +12,8 @@ void NNS_G3dPlttLoad(NNSG3dResTex *a0, BOOL a1) {
     if (a1 != 0) {
         GX_BeginLoadTexPltt();
     }
-    func_0206bf68((u8 *) a0 + a0->mPlttInfo.mOfsPlttData, (a0->mPlttInfo.mVramKey & VRAM_HANDLE_OFFSET_MASK) << 3,
-                  a0->mPlttInfo.mSizePltt << 3);
+    func_0206bf68(OFFSET_PTR(u8, a0, a0->mPlttInfo.mOfsPlttData),
+                  (a0->mPlttInfo.mVramKey & VRAM_HANDLE_OFFSET_MASK) << 3, a0->mPlttInfo.mSizePltt << 3);
     a0->mPlttInfo.mFlag |= 1;
     if (a1 != 0) {
         func_0206bf10();
@@ -30,7 +30,7 @@ void bindMdlTex_Internal_(NNSG3dResMat *a0, NNSG3dResDictTexToMatIdxData *a1, NN
     u32 v5;
     NNSG3dResMatData *v6;
 
-    v3 = (u8 *) a0 + a1->mOffset;
+    v3 = OFFSET_PTR(u8, a0, a1->mOffset);
     if ((a3->mTexImageParam & TEX_PARAM_FORMAT_MASK) != TEX_PARAM_FORMAT_COMPRESSED) {
         v1 = a2->mTexInfo.mVramKey & VRAM_HANDLE_OFFSET_MASK;
     } else {
@@ -88,7 +88,7 @@ void bindMdlPltt_Internal_(NNSG3dResMat *a0, NNSG3dResDictTexToMatIdxData *a1, N
     NNSG3dResDictEntryHeader *v5;
     NNSG3dResMatData *v6;
 
-    v1 = (u8 *) a0 + a1->mOffset;
+    v1 = OFFSET_PTR(u8, a0, a1->mOffset);
     v2 = (u16) a2->mPlttInfo.mVramKey;
     v3 = a3->mOffset;
     if ((a3->mFlag & 1) == 0) {
@@ -119,7 +119,7 @@ u32 NNS_G3dBindMdlPltt(NNSG3dResMdl *a0, NNSG3dResTex *a1) {
     v2 = OFFSET_PTR(NNSG3dResDict, v1, v1->mOfsDictPlttToMatList);
     for (; v4 < v2->mNumEntry; v4++) {
         v3 = OFFSET_PTR(NNSG3dResDictEntryHeader, v2, v2->mOfsEntry);
-        v6 = NNS_G3dGetResDataByName((u8 *) a1 + a1->mPlttInfo.mOfsDict, DICT_ENTRY_NAME(v3, v4));
+        v6 = NNS_G3dGetResDataByName(OFFSET_PTR(NNSG3dResDict, a1, a1->mPlttInfo.mOfsDict), DICT_ENTRY_NAME(v3, v4));
         if (v6 != 0) {
             v3 = OFFSET_PTR(NNSG3dResDictEntryHeader, v2, v2->mOfsEntry);
             v7 = DICT_ENTRY(NNSG3dResDictTexToMatIdxData, v3, v4);

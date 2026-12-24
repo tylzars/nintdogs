@@ -94,11 +94,11 @@ void func_ov007_0215de54(s32 *a0) {
     v10 = func_0207e0d0((u8 *) b48);
     NNS_G2dGetUnpackedScreenData(v5, (NNSG2dBinaryBlockHeader **) &b40);
     func_02073978(v6, (struct Unk0214cf5cB **) &b32);
-    func_020739e8(v7, (s32 *) &b20);
+    func_020739e8(v7, (NNSG2dPaletteData **) &b20);
     NNS_G2dGetUnpackedScreenData(v8, (NNSG2dBinaryBlockHeader **) &b44);
     func_02073978(v9, (struct Unk0214cf5cB **) &b36);
-    func_020739e8(v10, (s32 *) &b24);
-    func_020739e8(v4, (s32 *) &b28);
+    func_020739e8(v10, (NNSG2dPaletteData **) &b24);
+    func_020739e8(v4, (NNSG2dPaletteData **) &b28);
     v11 = GetLayoutObjDataSize(v3);
     NNS_GfdRegisterNewVramTransferTask(0x23, 0, GetLayoutObjData(v3), v11);
     NNS_GfdRegisterNewVramTransferTask(0x1e, 0, b28->mUnk_0c, 0x1c0);

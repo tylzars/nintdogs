@@ -176,11 +176,11 @@ void func_ov006_0216341c(s32 *a0) {
     data_ov006_02164264->mUnk_16c = func_0207e0d0(b0);
     ArchiveUnload(v1);
     v2 = data_ov006_02164264;
-    func_020739e8(v2->mUnk_160, (s32 *) &v2->mUnk_170);
+    func_020739e8(v2->mUnk_160, (NNSG2dPaletteData **) &v2->mUnk_170);
     v3 = data_ov006_02164264;
     func_02073978(v3->mUnk_164, (struct Unk0214cf5cB **) &v3->mUnk_174);
     v4 = data_ov006_02164264;
-    func_020739e8(v4->mUnk_168, (s32 *) &v4->mUnk_178);
+    func_020739e8(v4->mUnk_168, (NNSG2dPaletteData **) &v4->mUnk_178);
     v5 = data_ov006_02164264;
     NNS_G2dGetUnpackedScreenData(v5->mUnk_16c, (NNSG2dBinaryBlockHeader **) &v5->mUnk_17c);
     data_ov006_02164264->mUnk_00 = 0;

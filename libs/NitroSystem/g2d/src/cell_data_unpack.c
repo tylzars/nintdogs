@@ -3,7 +3,8 @@
 
 NNSG2dCellOAMAttrData *GetPtrOamArrayHead_(NNSG2dCellDataBank *bank) {
     if (bank->mCellBankAttr & 1) {
-        return OFFSET_PTR(NNSG2dCellOAMAttrData, bank->mPCellDataArrayHead, bank->mNumCells * 16);
+        return OFFSET_PTR(NNSG2dCellOAMAttrData, bank->mPCellDataArrayHead,
+                          bank->mNumCells * sizeof(NNSG2dCellDataWithBR));
     }
     return OFFSET_PTR(NNSG2dCellOAMAttrData, bank->mPCellDataArrayHead, bank->mNumCells * 8);
 }
@@ -13,7 +14,7 @@ NNSG2dCellDataWithBR *NNS_G2dGetCellDataByIdx(NNSG2dCellDataBank *bank, u32 idx)
         return 0;
     }
     if (bank->mCellBankAttr & 1) {
-        return (NNSG2dCellDataWithBR *) (bank->mPCellDataArrayHead + idx * 16);
+        return (NNSG2dCellDataWithBR *) bank->mPCellDataArrayHead + idx;
     }
     return (NNSG2dCellDataWithBR *) (bank->mPCellDataArrayHead + idx * 8);
 }

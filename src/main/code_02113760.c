@@ -190,9 +190,9 @@ void func_02113e44(struct Unk020a7924 *a0, s32 *a1) {
     v1->mUnk_20 = func_0207e0d0(b0);
     func_0205ece8(b0, 0x40, "%s:bg_piano.NSCR", a0->mUnk_1ec);
     v1->mUnk_24 = func_0207e0d0(b0);
-    func_020739e8(v1->mUnk_18, (s32 *) &v1->mUnk_28);
+    func_020739e8(v1->mUnk_18, (NNSG2dPaletteData **) &v1->mUnk_28);
     func_02073978(v1->mUnk_1c, (struct Unk0214cf5cB **) &v1->mUnk_2c);
-    func_020739e8(v1->mUnk_20, (s32 *) &v1->mUnk_30);
+    func_020739e8(v1->mUnk_20, (NNSG2dPaletteData **) &v1->mUnk_30);
     NNS_G2dGetUnpackedScreenData(v1->mUnk_24, (NNSG2dBinaryBlockHeader **) &v1->mUnk_34);
     v3 = 0;
     for (v2 = 0; v2 < 0x28; v2++) {

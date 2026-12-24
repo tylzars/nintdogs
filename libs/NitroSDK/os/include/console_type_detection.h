@@ -219,7 +219,8 @@ typedef struct OSSystemWork {
     /* 03c */ vu32 mVblankCount;
     /* 040 */ BootInfo mWmBootBuf;
     /* 080 */ NvramUserInfo mNvramUserInfo;
-    /* 180 */ u8 mUnk_180[0x20];
+    /* 180 */ u8 mUnk_180[0x1c];
+    /* 19c */ vu32 mUnk_19c;
     /* 1a0 */ OSArenaInfo mArenaInfo;
     /* 1e8 */ RTCRawData mRealTimeClock;
     /* 1f0 */ u8 mUnk_1f0[0x10];
