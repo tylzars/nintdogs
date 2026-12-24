@@ -182,7 +182,7 @@ struct Unk02025e64 {
     /* 46c */ s32 mUnk_46c;
     /* 470 */ s32 mUnk_470;
     /* 474 */ u8 pad_474[0x574];
-    /* 9e8 */ s32 mUnk_9e8;
+    /* 9e8 */ struct Unk02027f7cB *mUnk_9e8;
 };
 
 s32 func_02025254(struct Unk02025bfc *a0, s32 a1, s32 a2);

@@ -11,7 +11,7 @@ s32 func_02041be4(struct Unk02027b28 *a0) {
     return data_02139c48[a0->mUnk_8d];
 }
 
-// non-matching: size, frame: 16 bytes smaller (0x1a8 vs 0x1b8); 50 words differ (first +0x14)
+// non-matching: size: 8 bytes larger (0x1c0 vs 0x1b8); 43 words differ (first +0x14)
 void func_02041a2c(struct Unk02040ea8 *a0) {
     u8 *v1;
     struct Unk02041a2cB *v2;
@@ -55,13 +55,13 @@ void func_02041a2c(struct Unk02040ea8 *a0) {
         return;
     }
     v7 = a0->mUnk_8d << 1;
-    v8 = *(u16 *) ((u8 *) data_02139bbc + v7);
+    v8 = data_02139bbc[a0->mUnk_8d];
     v9 = v2->mUnk_24;
     if (v9 > v8) {
         a0->mUnk_8b = 3;
         return;
     }
-    v10 = *(u16 *) ((u8 *) data_02139c34 + v7);
+    v10 = data_02139c34[a0->mUnk_8d];
     v11 = v2->mUnk_22;
     if (v11 > v10) {
         a0->mUnk_8b = 2;
@@ -76,7 +76,7 @@ void func_02041a2c(struct Unk02040ea8 *a0) {
     b0.mUnk_04 = v13;
     b0.mUnk_06 = v14;
     b0.mUnk_08 = v15;
-    if (v2->mUnk_88 >= *(s16 *) ((u8 *) &b0 + (a0->mUnk_8e << 1))) {
+    if (v2->mUnk_88 >= (&b0.mUnk_00)[a0->mUnk_8e]) {
         a0->mUnk_8b = 2;
         return;
     }

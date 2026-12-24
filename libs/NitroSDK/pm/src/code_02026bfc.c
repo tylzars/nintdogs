@@ -423,6 +423,7 @@ void func_02026fb8(struct Unk02026fb8 *a0) {
 
 // non-matching: size: 60 bytes larger (0x19c vs 0x160); 72 words differ (first +0x14)
 s32 func_02026e58(void *a0) {
+    struct Unk02027f7c *v0;
     s32 v1;
     s64 v2;
     s32 v3;
@@ -436,36 +437,37 @@ s32 func_02026e58(void *a0) {
     s32 v11;
     s64 v12;
 
-    v1 = *(s32 *) ((u8 *) *(s32 *) ((u8 *) a0 + 0x9e8) + 8);
+    v0 = a0;
+    v1 = v0->mUnk_9e8->mUnk_08;
     v2 = (s64) v1 * v1;
     v3 = (u32) ((s32) v2 + 0x800) >> 0xc | (s32) ((v2 + 0x800) >> 32) << 0x14;
     v4 = (u64) v3 * 0x1004;
     if (func_020dc448(
-            (struct Unk020dc448 *) (*(s32 *) ((u8 *) &data_0214da80)), (void *) ((s32) a0 + 0x378),
+            (struct Unk020dc448 *) (data_0214da80), (void *) ((s32) a0 + 0x378),
             (u32) ((s32) v4 + 0x800) >> 0xc |
                 (s32) ((((s64) ((v3 >> 0x1f) * 0x1004 + (v3 * 0 + (s32) (v4 >> 32))) << 32 | (u32) (s32) v4) + 0x800) >>
                        32)
                     << 0x14) != 0) {
         return 1;
     }
-    v5 = *(s32 *) ((u8 *) *(s32 *) ((u8 *) a0 + 0x9e8) + 8);
+    v5 = v0->mUnk_9e8->mUnk_08;
     v6 = (s64) v5 * v5;
     v7 = (u32) ((s32) v6 + 0x800) >> 0xc | (s32) ((v6 + 0x800) >> 32) << 0x14;
     v8 = (u64) v7 * 0x14d2;
     if (func_020dc448(
-            (struct Unk020dc448 *) (*(s32 *) ((u8 *) &data_0214da80)), (void *) ((s32) a0 + 0x384),
+            (struct Unk020dc448 *) (data_0214da80), (void *) ((s32) a0 + 0x384),
             (u32) ((s32) v8 + 0x800) >> 0xc |
                 (s32) ((((s64) ((v7 >> 0x1f) * 0x14d2 + (v7 * 0 + (s32) (v8 >> 32))) << 32 | (u32) (s32) v8) + 0x800) >>
                        32)
                     << 0x14) != 0) {
         return 2;
     }
-    v9 = *(s32 *) ((u8 *) *(s32 *) ((u8 *) a0 + 0x9e8) + 8);
+    v9 = v0->mUnk_9e8->mUnk_08;
     v10 = (s64) v9 * v9;
     v11 = (u32) ((s32) v10 + 0x800) >> 0xc | (s32) ((v10 + 0x800) >> 32) << 0x14;
     v12 = (u64) v11 * 0x14d2;
     return func_020dc448(
-               (struct Unk020dc448 *) (*(s32 *) ((u8 *) &data_0214da80)), (void *) ((s32) a0 + 0x348),
+               (struct Unk020dc448 *) (data_0214da80), (void *) ((s32) a0 + 0x348),
                (u32) ((s32) v12 + 0x800) >> 0xc |
                    (s32) ((((s64) ((v11 >> 0x1f) * 0x14d2 + (v11 * 0 + (s32) (v12 >> 32))) << 32 | (u32) (s32) v12) +
                            0x800) >>

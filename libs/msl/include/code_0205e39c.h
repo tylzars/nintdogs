@@ -23,8 +23,13 @@ struct Unk0205e708Z {
 };
 
 struct Unk0206582cV {
-    /* 0 */ s32 pad_00[2];
-    /* 8 */ OSThread *mUnk_08;
+    /* 00 */ u16 mUnk_00;
+    /* 02 */ u8 pad_02[0x2];
+    /* 04 */ u16 mUnk_04;
+    /* 06 */ u8 pad_06[0x2];
+    /* 08 */ OSThread *mUnk_08;
+    /* 0c */ s32 pad_0c;
+    /* 10 */ s32 (*mUnk_10)();
 };
 
 struct Unk0207ffb4Z {

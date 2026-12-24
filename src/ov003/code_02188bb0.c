@@ -124,7 +124,7 @@ void func_ov003_0218927c(struct Unk0200cf88 *a0, s32 a1, s32 a2, s32 a3, s32 a4)
     a0->mUnk_100.mUnk_1e = 0;
     func_ov003_02189ca8((struct Unk02027b28 *) a0, a1);
     if (a0->mUnk_f0 == 4) {
-        func_0203e5ac((struct Unk0202644c *) a0, 3, (s16) (data_0213aa2d[*a0->mUnk_9e8].mUnk_00 + 8));
+        func_0203e5ac((struct Unk0202644c *) a0, 3, (s16) (data_0213aa2d[a0->mUnk_9e8->mUnk_00].mUnk_00 + 8));
         func_0203e5ac((struct Unk0202644c *) a0, 2, 0);
     }
     (a0->mUnk_488)++;

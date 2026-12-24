@@ -24,7 +24,7 @@ void func_02041288(struct Unk02041288 *a0) {
     a0->mUnk_9e8->mUnk_24 = 0;
 }
 
-// non-matching: regs, sched: 54 words differ (first +0x8)
+// non-matching: size, frame: 4 bytes larger (0x1a4 vs 0x1a0); 62 words differ (first +0x8)
 s32 func_020410e8(struct Unk0204103c *a0) {
     s32 v1;
     s8 v2;
@@ -50,7 +50,7 @@ s32 func_020410e8(struct Unk0204103c *a0) {
     v2 = 0;
     v3 = 0;
     do {
-        v4 = *(s16 *) ((u8 *) data_02159e7c + (s16) v2 * (s16) 0x14 + 0x30);
+        v4 = (&data_02159e7c->mUnk_20)[(s16) v2].mUnk_10;
         switch (v4) {
             case 0:
                 v5 = a0->mUnk_138[v2];

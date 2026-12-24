@@ -95,7 +95,7 @@ extern struct Unk02139a6c data_02139a6c;
 extern struct Unk02139a78 data_02139a78;
 extern u16 data_02139ac0[];
 extern u8 data_02139ba8[];
-extern u8 data_02139c34[];
+extern u16 data_02139c34[];
 
 s32 func_02041914(struct Unk0200cf88 *a0);
 s32 func_020419ec(struct Unk020419ec *a0);

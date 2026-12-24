@@ -167,19 +167,19 @@ void func_02091170(void) {
     s32 v2;
 
     v1 = 0;
-    *(s32 *) ((u8 *) &data_021544dc + 0x84) = v1;
-    *(u16 *) ((u8 *) &data_021544dc + 0x88) = v1;
-    *(u16 *) ((u8 *) &data_021544dc + 0x8a) = v1;
+    data_021544dc.mUnk_84 = v1;
+    data_021544dc.mUnk_88 = v1;
+    data_021544dc.mUnk_8a = v1;
     do {
         *(u16 *) ((u8 *) data_021544e0 + (v1 << 2)) = 0xffff;
         v2 = (v1 << 2) + (s32) data_021544e0;
         v1++;
         *(u16 *) ((u8 *) v2 + 2) = -1;
     } while (v1 < 0x10);
-    *(s32 *) ((u8 *) &data_021544dc + 0x8c) = 0;
-    *(s32 *) ((u8 *) &data_021544dc + 0x90) = 0;
-    *(s32 *) ((u8 *) &data_021544dc + 0x94) = 0;
-    *(s32 *) ((u8 *) &data_021544dc + 0x98) = 0;
+    data_021544dc.mUnk_8c = 0;
+    data_021544dc.mUnk_90 = 0;
+    data_021544dc.mUnk_94 = 0;
+    data_021544dc.mUnk_98 = 0;
 }
 
 void func_0209114c(void) {
@@ -402,7 +402,7 @@ s32 func_02090c1c(void) {
         v6++;
         v7++;
     } while (v6 < 2);
-    v2->mUnk_02 = -1;
+    *(u16 *) ((u8 *) v2 + 2) = -1;
     return -1;
 }
 

@@ -327,7 +327,7 @@ void func_020a7de0(s32 a0) {
 s32 func_020a7dc0(void *a0) {
     s32 v1;
 
-    v1 = *(s32 *) ((u8 *) &data_021555fc) + 0xc;
+    v1 = (s32) &data_021555fc->mUnk_0c;
     *(struct Unk020a7dc0Z *) ((u8 *) a0) = *(struct Unk020a7dc0Z *) ((u8 *) v1);
     return v1;
 }
@@ -444,7 +444,7 @@ void func_020a7af4(void) {
 
 void func_020a7af0(void) {}
 
-// non-matching: regs, order: 76 words differ (first +0x28)
+// non-matching: size: 4 bytes larger (0x1d0 vs 0x1cc); 17 words differ (first +0x28)
 void func_020a7924(struct Unk020a7924 *a0, s32 a1) {
     a0->mUnk_8a = 0;
     a0->mUnk_90 = 0;

@@ -126,7 +126,7 @@ struct Unk02027aac {
     /* 3c0 */ s32 pad_3c0[50];
     /* 488 */ s32 mUnk_488;
     /* 48c */ s32 pad_48c[343];
-    /* 9e8 */ s32 mUnk_9e8;
+    /* 9e8 */ struct Unk02027f7cB *mUnk_9e8;
 };
 
 struct Unk02037d34 {

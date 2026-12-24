@@ -16,8 +16,8 @@ struct Unk0207f4a0 {
 s32 OS_GetProcMode(void);
 OSThread *OS_LoadContext(OSThread *a0, s32 a1);
 OSThread *OS_SaveContext(OSThread *a0);
-extern u8 data_02153e68[];
-extern u8 data_02153e74[];
+extern s32 data_02153e68;
+extern s32 data_02153e74;
 extern struct Unk02153e8c **gCurrentThreadRef;
 
 void func_0207f4a0(struct Unk0207f4a0 *a0, s32 a1);

@@ -13,15 +13,15 @@ void func_0207f4bc(void) {
     s32 v5;
     s32 v6;
 
-    v1 = (OSThread *) (*(s32 *) ((u8 *) data_02153e68));
+    v1 = (OSThread *) data_02153e68;
     if (v1 != 0) {
         return;
     }
-    if (*(u16 *) ((u8 *) &gThreadSystem + 4) != 0 || OS_GetProcMode() == 0x12) {
-        *(u16 *) ((u8 *) &gThreadSystem) = 1;
+    if (gThreadSystem.mUnk_04 != 0 || OS_GetProcMode() == 0x12) {
+        gThreadSystem.mUnk_00 = 1;
         return;
     }
-    v2 = (OSThread *) (*(s32 *) ((u8 *) *(s32 *) ((u8 *) &gCurrentThreadRef)));
+    v2 = (OSThread *) *gCurrentThreadRef;
     v3 = SelectThread();
     if (v2 == v3) {
         return;
@@ -33,15 +33,15 @@ void func_0207f4bc(void) {
     if (v4 != 0) {
         return;
     }
-    v5 = *(s32 *) ((u8 *) data_02153e74);
+    v5 = data_02153e74;
     if (v5 != 0) {
         ((s32(*)()) v5)(v2, v3);
     }
-    v6 = *(s32 *) ((u8 *) &gThreadSystem + 0x10);
+    v6 = (s32) gThreadSystem.mUnk_10;
     if (v6 != 0) {
         ((s32(*)()) v6)(v2, v3);
     }
-    *(s32 *) ((u8 *) &gThreadSystem + 8) = (s32) v3;
+    gThreadSystem.mUnk_08 = v3;
     OS_LoadContext(v3, (s32) &gThreadSystem);
 }
 

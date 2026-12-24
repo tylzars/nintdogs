@@ -25,14 +25,14 @@ struct Unk020a5fcc {
     /* f4 */ s32 mUnk_f4;
 };
 
-extern u8 data_0213845c[];
-extern u8 data_02138468[];
-extern u8 data_02138474[];
-extern u8 data_02138480[];
-extern u8 data_0213848c[];
-extern u8 data_02138498[];
-extern u8 data_02139a44[];
-extern u8 data_02139a54[];
+extern s32 (*data_0213845c[])();
+extern s32 (*data_02138468[])();
+extern s32 (*data_02138474[])();
+extern s32 (*data_02138480[])();
+extern s32 (*data_0213848c[])();
+extern s32 (*data_02138498[])();
+extern u8 data_02139a44[3];
+extern u16 data_02139a54[3];
 
 s32 func_020219c8(struct Unk02027f7c *a0);
 void func_02021f98(void);

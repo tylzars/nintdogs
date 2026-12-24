@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_020208f4.h"
 #include "code_0207cf7c.h"
 
 struct Unk02007344;
@@ -449,7 +450,9 @@ struct Unk02027b28 {
 struct Unk02027b28B {
     /* 00 */ u8 pad_00[0x8];
     /* 08 */ s32 mUnk_08;
-    /* 0c */ u8 pad_0c[0x7c];
+    /* 0c */ u8 pad_0c[0x4];
+    /* 10 */ u8 mUnk_10[3];
+    /* 13 */ u8 pad_13[0x75];
     /* 88 */ s16 mUnk_88;
 };
 
@@ -549,7 +552,7 @@ struct Unk02027f7c {
     /* 0b9 */ u8 mUnk_b9;
     /* 0ba */ u8 pad_ba[0x18];
     /* 0d2 */ u8 mUnk_d2;
-    /* 0d3 */ u8 pad_d3[0x17];
+    /* 0d3 */ u8 mUnk_d3[0x17];
     /* 0ea */ s16 mUnk_ea;
     /* 0ec */ s16 mUnk_ec;
     /* 0ee */ s16 mUnk_ee;
@@ -590,7 +593,7 @@ struct Unk02027f7c {
     /* 244 */ s32 mUnk_244;
     /* 248 */ s32 pad_248[1];
     /* 24c */ s32 mUnk_24c;
-    /* 250 */ s32 pad_250[3];
+    /* 250 */ u8 pad_250[0xc];
     /* 25c */ s32 mUnk_25c;
     /* 260 */ struct Unk021399dc mUnk_260;
     /* 26c */ struct Unk02036768B mUnk_26c;
@@ -644,15 +647,25 @@ struct Unk02027f7c {
 };
 
 struct Unk02027f7cB {
-    /* 00 */ u8 pad_00[0x8];
+    /* 00 */ u16 mUnk_00;
+    /* 02 */ u8 pad_02;
+    /* 03 */ u8 mUnk_03;
+    /* 04 */ u8 pad_04[0x4];
     /* 08 */ s32 mUnk_08;
-    /* 0c */ u8 pad_0c[0x7];
+    /* 0c */ s32 mUnk_0c;
+    /* 10 */ u8 mUnk_10[3];
     /* 13 */ u8 mUnk_13;
     /* 14 */ u8 pad_14[0x4];
     /* 18 */ s16 mUnk_18[8];
     /* 28 */ u8 pad_28[0x14];
     /* 3c */ s16 mUnk_3c[10];
-    /* 50 */ u16 mUnk_50[1];
+    /* 50 */ s16 mUnk_50[1];
+    /* 52 */ u8 pad_52[0x3e];
+    /* 90 */ struct Unk020208f4K mUnk_90[20];
+    /* 540 */ u8 pad_540[0x10e];
+    /* 64e */ u16 mUnk_64e;
+    /* 650 */ u8 pad_650[0x198];
+    /* 7e8 */ u16 mUnk_7e8[1];
 };
 
 struct Unk02086528 {

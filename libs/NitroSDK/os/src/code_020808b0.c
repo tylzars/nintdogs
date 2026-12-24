@@ -7,15 +7,15 @@ s32 InitException(void) {
 
     v1 = *(volatile s32 *) 0x27ffd9c;
     if (v1 >= 0x2600000 && v1 < 0x2800000) {
-        *(s32 *) ((u8 *) data_021540cc) = v1;
+        data_021540cc = v1;
     } else {
-        *(s32 *) ((u8 *) data_021540cc) = 0;
+        data_021540cc = 0;
     }
-    if (*(s32 *) ((u8 *) data_021540cc) == 0 || (OS_GetConsoleType() & 0x40000000) == 0) {
+    if (data_021540cc == 0 || (OS_GetConsoleType() & 0x40000000) == 0) {
         *(volatile s32 *) 0x27ffd9c = (s32) OSi_ExceptionHandler;
         *(volatile s32 *) 0x27c3fdc = (s32) OSi_ExceptionHandler;
     }
-    *(s32 *) ((u8 *) &data_021540c4) = 0;
+    data_021540c4 = 0;
     return (s32) &data_021540c4;
 }
 

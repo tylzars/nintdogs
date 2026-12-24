@@ -241,7 +241,7 @@ void func_ov003_02189b1c(struct Unk0200cf88 *a0) {
     a0->mUnk_97 = 2;
     a0->mUnk_3b4 = a0->mUnk_278;
     func_0203e5ac((struct Unk0202644c *) a0, 2, 4);
-    func_0203e5ac((struct Unk0202644c *) a0, 3, (s16) (data_0213aa2d[*a0->mUnk_9e8].mUnk_00 + 2));
+    func_0203e5ac((struct Unk0202644c *) a0, 3, (s16) (data_0213aa2d[a0->mUnk_9e8->mUnk_00].mUnk_00 + 2));
 }
 
 void func_ov003_02189adc(struct Unk0200cf88 *a0) {

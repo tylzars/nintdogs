@@ -233,6 +233,7 @@ s32 func_020af930(struct Unk021249c8 *a0, s32 a1, s32 a2) {
 
 // non-matching: size, frame: 40 bytes larger (0x250 vs 0x228); 103 words differ (first +0x0)
 void func_020af708(s32 a0, void *a1, s32 a2) {
+    struct Unk02027f7c *v0;
     struct Unk020af708Y *v1;
     s32 v2;
     s32 v3;
@@ -258,7 +259,7 @@ void func_020af708(s32 a0, void *a1, s32 a2) {
     s32 v23;
     void *v24;
     void *v25;
-    u8 b0[12];
+    Vec3 b0;
     struct Unk020af708X b12;
     u8 b24[48];
     u8 b72[48];
@@ -266,11 +267,12 @@ void func_020af708(s32 a0, void *a1, s32 a2) {
     u8 b168[48];
     u8 b216[48];
 
-    v1 = *(struct Unk020af708Y **) ((u8 *) *(s32 *) ((u8 *) &data_027c0b64) + 0x214);
-    VEC_Subtract((Vec3 *) (&v1[a2 + 1]), (Vec3 *) (&v1[a2]), (Vec3 *) b0);
-    v2 = *(s32 *) ((u8 *) b0 + 8);
-    v3 = VEC_Mag((Vec3 *) b0);
-    v4 = *(s32 *) ((u8 *) b0);
+    v0 = a1;
+    v1 = *(struct Unk020af708Y **) ((u8 *) data_027c0b64 + 0x214);
+    VEC_Subtract((Vec3 *) (&v1[a2 + 1]), (Vec3 *) (&v1[a2]), &b0);
+    v2 = b0.z;
+    v3 = VEC_Mag(&b0);
+    v4 = b0.x;
     v5 = (s64) v2 * v2;
     v6 = &v1[a2];
     v7 = (s32) v5 + 0x800;
@@ -279,17 +281,17 @@ void func_020af708(s32 a0, void *a1, s32 a2) {
     v10 = (v7 >> 0xc) | (v8 << 0x14);
     v11 = (u32) ((s32) v9 + 0x800) >> 0xc | (s32) ((v9 + 0x800) >> 32) << 0x14;
     b12.mUnk_00 = v6->mUnk_00;
-    v12 = func_020682a4(*(s32 *) ((u8 *) b0 + 4), FX_Sqrt(v10 + v11));
+    v12 = func_020682a4(b0.y, FX_Sqrt(v10 + v11));
     v13 = v12 >> 0x1f;
     v14 = (u64) v12 * 0x60db9391;
-    v15 = func_020682a4(*(s32 *) ((u8 *) b0), *(s32 *) ((u8 *) b0 + 8));
+    v15 = func_020682a4(b0.x, b0.z);
     v16 = v15 >> 0x1f;
     v17 = -(u16) ((s32) ((((s64) (v13 * 0x60db9391 + (v12 * 0x28be + (s32) (v14 >> 32))) << 32 | (u32) (s32) v14) +
                           0x80000000000) >>
                          32) >>
                   0xc);
     v18 = (u64) v15 * 0x60db9391;
-    v19 = *(s32 *) ((u8 *) b0 + 4);
+    v19 = b0.y;
     v20 = (s32) ((((s64) (v16 * 0x60db9391 + (v15 * 0x28be + (s32) (v18 >> 32))) << 32 | (u32) (s32) v18) +
                   0x80000000000) >>
                  32) >>
@@ -315,9 +317,9 @@ void func_020af708(s32 a0, void *a1, s32 a2) {
     MTX_Scale43_(b72, 0x1000, 0x1000, func_02067ca0(v3, 0x2000));
     MI_Copy48B(b24, a1);
     func_01ff810c(b72, a1, a1);
-    *(s32 *) ((u8 *) a1 + 0x24) = *(s32 *) ((u8 *) &b12);
-    *(s32 *) ((u8 *) a1 + 0x28) = *(s32 *) ((u8 *) &b12 + 4);
-    *(s32 *) ((u8 *) a1 + 0x2c) = *(s32 *) ((u8 *) &b12 + 8);
+    *(s32 *) ((u8 *) v0 + 0x24) = *(s32 *) ((u8 *) &b12);
+    *(s32 *) ((u8 *) v0 + 0x28) = *(s32 *) ((u8 *) &b12 + 4);
+    *(s32 *) ((u8 *) v0 + 0x2c) = *(s32 *) ((u8 *) &b12 + 8);
 }
 
 void func_020af6f8(s32 a0, void *a1) {
