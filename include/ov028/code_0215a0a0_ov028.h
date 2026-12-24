@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "code_0206dc00.h"
 
 struct Unkov028_0215a714;
 struct Unkov028_0215a714B;
@@ -54,7 +55,7 @@ struct Unkov028_0215bfb4P {
 
 struct Unkov028_0215bfb4 {
     /* 000 */ s32 mUnk_00;
-    /* 004 */ u8 mUnk_04[0x34];
+    /* 004 */ WBTBlockInfoList mUnk_04;
     /* 038 */ u8 *mUnk_38;
     /* 03c */ void *mUnk_3c[16];
     /* 07c */ struct Unkov028_0215a714B *mUnk_7c[16];
@@ -93,7 +94,7 @@ struct Unkov028_0215c030 {
 extern u8 data_ov028_0215bf80[];
 extern s16 data_ov028_0215bfa0;
 extern s32 data_ov028_0215bfa4;
-extern u8 data_ov028_0215bfa8[];
+extern struct Unkov028_0215bfa8 *data_ov028_0215bfa8;
 extern struct Unkov028_0215bfa8 *data_ov028_0215bfac;
 extern struct Unkov028_0215bfa8 *data_ov028_0215bfb0;
 extern struct Unkov028_0215bfb4P data_ov028_0215bfb4;

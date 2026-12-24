@@ -6,13 +6,7 @@ struct Unk02004270Z;
 struct Unk0207d42cB;
 struct Unk0215a028;
 struct Unk02006cb4;
-struct Unkov029_0215a2c4Z;
 struct Unkov029_0215a388Z;
-
-struct Unkov029_0215a2c4Z {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-};
 
 struct Unkov029_0215a388Z {
     /* 00 */ s32 mUnk_00;

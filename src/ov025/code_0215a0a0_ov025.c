@@ -32,26 +32,26 @@ s16 data_ov025_0215a7e4;
 s32 data_ov025_0215a7e8;
 s32 *data_ov025_0215a7f4;
 s32 *data_ov025_0215a7ec;
-s32 *data_ov025_0215a7f0;
+struct Unk02159e2c **data_ov025_0215a7f0;
 
 void func_ov025_0215a5d0(void) {
     void *v1;
     s32 *v2;
     struct Unk0200562c *v3;
-    s32 *v4;
+    struct Unk02159e2c **v4;
     void *v5;
     struct Unk020ca604 *v6;
     Vec3 *v7;
     Vec3 *v8;
     Vec3 *v9;
-    struct Unkov025_0215a5d0V b16;
+    struct Unk020068b4Z b16;
     struct Unk02005e08 b20;
     struct Unk020c90bc b60;
 
     v1 = func_02002e48(func_02002e50());
     b16.mUnk_00 = 0xff;
     b16.mUnk_02 = 0;
-    func_020068b4(v1, (struct Unk020068b4Z *) (&b16));
+    func_020068b4(v1, &b16);
     func_020068b0(v1, 4);
     func_020066f0(1, func_02006890);
     func_020066f0(2, func_020067c8);
@@ -91,12 +91,12 @@ void func_ov025_0215a5d0(void) {
     VEC_Subtract(v7, v8, &v6->mUnk_48);
     v9 = &v6->mUnk_48;
     func_02006a20(v9, v9);
-    *data_ov025_0215a7f0 = (s32) v5;
+    *data_ov025_0215a7f0 = v5;
     func_020058f0();
 }
 
 void func_ov025_0215a5a0(void) {
-    func_020ca618((struct Unk02159e2c *) (*data_ov025_0215a7f0));
+    func_020ca618(*data_ov025_0215a7f0);
     func_ov025_0215a0a0();
     func_020c19ac();
 }
@@ -111,7 +111,7 @@ s32 func_ov025_0215a4d0(void) {
     func_02003de8(0x1e);
     do {
         func_0200412c();
-        func_020ca618((struct Unk02159e2c *) (*data_ov025_0215a7f0));
+        func_020ca618(*data_ov025_0215a7f0);
         func_ov025_0215a0a0();
         func_020c19ac();
         if (func_02003a00() != 0 && (u16) (data_0214d5fc.mUnk_00 & 8) != 0 && (u16) (data_0214d5fc.mUnk_02 & 4) != 0) {

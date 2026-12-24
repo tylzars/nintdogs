@@ -75,7 +75,7 @@ const u8 data_ov016_0215ae5c[0x400] = {
 };
 
 void func_ov016_0215ac04(void) {
-    s32 *v1;
+    struct Unk0207d42cB **v1;
     struct Unkov016_0215b260B *v2;
     struct Unk020068b4Z b0;
 
@@ -88,7 +88,7 @@ void func_ov016_0215ac04(void) {
     func_020066f0(1, func_020067c8);
     func_020066f0(2, func_02006724);
     func_020066f0(3, func_ov016_0215ae40);
-    func_020042d8(func_ov016_0215ad08((struct Unk0207d42cB **) v1));
+    func_020042d8(func_ov016_0215ad08(v1));
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
     v2 = func_020038a8(v1, 0xe10);
     data_ov016_0215b260 = v2;
@@ -192,8 +192,8 @@ void func_ov016_0215a7a4(void) {
 }
 
 void func_ov016_0215a760(void) {
-    func_0208022c(((struct Unkov016_0215b260B *) data_ov016_0215b260)->mUnk_04, 0x600);
-    func_0206b7ec(((struct Unkov016_0215b260B *) data_ov016_0215b260)->mUnk_04, 0, 0x600);
+    func_0208022c(data_ov016_0215b260->mUnk_04, 0x600);
+    func_0206b7ec(data_ov016_0215b260->mUnk_04, 0, 0x600);
 }
 
 s32 func_ov016_0215a6a8(void) {

@@ -2,10 +2,12 @@
 
 #include "types.h"
 
+struct Unk0207d42cB;
+
 struct Unkov016_0215b260B;
 
 struct Unkov016_0215b260B {
-    /* 000 */ s32 *mUnk_00;
+    /* 000 */ struct Unk0207d42cB **mUnk_00;
     /* 004 */ u16 mUnk_04[0x600];
     /* c04 */ u8 mUnk_c04[16][16];
     /* d04 */ s32 mUnk_d04;

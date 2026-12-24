@@ -2,39 +2,17 @@
 
 #include "types.h"
 
+struct Unk02159e2c;
+
+struct Unk02007344;
+
 struct Unk0207d42cB;
-struct Unkov027_0215a24c;
-struct Unkov027_0215a308X;
 struct Unkov027_0215a308Y;
-struct Unkov027_0215a308Z;
-
-struct Unkov027_0215a24c {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u8 pad_02[0x2];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ u8 pad_1c[0x24];
-};
-
-struct Unkov027_0215a308X {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-};
 
 struct Unkov027_0215a308Y {
-    /* 0 */ void *mUnk_00;
-    /* 4 */ struct Unkov027_0215a308Z *mUnk_04;
+    /* 0 */ struct Unk02159e2c *mUnk_00;
+    /* 4 */ struct Unk02007344 *mUnk_04;
     /* 8 */ u16 mUnk_08[1];
-};
-
-struct Unkov027_0215a308Z {
-    /* 00 */ void *mUnk_00;
-    /* 04 */ s32 pad_04[3];
-    /* 10 */ s32 mUnk_10;
 };
 
 extern const struct Unk020861a4Z data_ov027_0215a600;

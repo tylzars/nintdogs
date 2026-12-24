@@ -2,18 +2,13 @@
 
 #include "types.h"
 
-struct Unkov025_0215a5d0V;
-
-struct Unkov025_0215a5d0V {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-};
+struct Unk02159e2c;
 
 extern s16 data_ov025_0215a7e0;
 extern s16 data_ov025_0215a7e4;
 extern s32 data_ov025_0215a7e8;
 extern s32 *data_ov025_0215a7ec;
-extern s32 *data_ov025_0215a7f0;
+extern struct Unk02159e2c **data_ov025_0215a7f0;
 extern s32 *data_ov025_0215a7f4;
 
 s32 func_ov025_0215a0a0(void);

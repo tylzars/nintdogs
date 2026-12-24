@@ -31,14 +31,14 @@ void func_ov024_0215a258(void) {
     Vec3 *v6;
     Vec3 *v7;
     Vec3 *v8;
-    struct Unkov024_0215a258V b16;
+    struct Unk020068b4Z b16;
     struct Unk02005e08 b20;
     struct Unk020c90bc b60;
 
     v1 = func_02002e48(func_02002e50());
     b16.mUnk_00 = 0xff;
     b16.mUnk_02 = 0;
-    func_020068b4(v1, (struct Unk020068b4Z *) (&b16));
+    func_020068b4(v1, &b16);
     func_020068b0(v1, 4);
     func_020066f0(1, func_02006890);
     func_020066f0(2, func_020067c8);

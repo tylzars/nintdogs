@@ -2,22 +2,18 @@
 
 #include "types.h"
 
+struct Unk020c4238;
+
 struct Unk0207d42cB;
 struct Unk02159e2c;
-struct Unkov020_0215a170Y;
 struct Unkov020_0215a170Z;
-
-struct Unkov020_0215a170Y {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-};
 
 struct Unkov020_0215a170Z {
     /* 00 */ struct Unk02159e2c *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
+    /* 04 */ struct Unk020c4238 *mUnk_04;
+    /* 08 */ void *mUnk_08;
+    /* 0c */ void *mUnk_0c;
+    /* 10 */ void *mUnk_10;
 };
 
 extern u8 data_ov020_0215a5e0[];

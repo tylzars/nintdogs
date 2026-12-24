@@ -41,7 +41,6 @@ struct Unk0214d750B;
 struct Unk020068b4Z {
     /* 0 */ u16 mUnk_00;
     /* 2 */ u16 mUnk_02;
-    /* 4 */ s32 pad_04[1];
 };
 
 struct Unk02006c04 {

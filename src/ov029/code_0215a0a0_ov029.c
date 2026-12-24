@@ -86,12 +86,12 @@ void func_ov029_0215a388(void *a0, s32 a1) {
 void func_ov029_0215a2c4(void) {
     void *v1;
     struct Unk02004270Z *v2;
-    struct Unkov029_0215a2c4Z b0;
+    struct Unk020068b4Z b0;
 
     v1 = func_02002e48(func_02002e50());
     b0.mUnk_00 = 0xff;
     b0.mUnk_02 = 0;
-    func_020068b4(v1, (struct Unk020068b4Z *) (&b0));
+    func_020068b4(v1, &b0);
     func_020068b0(v1, 4);
     func_020066f0(0, func_02006890);
     func_020066f0(1, func_020067c8);

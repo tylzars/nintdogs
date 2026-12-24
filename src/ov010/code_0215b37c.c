@@ -114,13 +114,13 @@ void func_ov010_0215b598(void) {
     struct Unk0200562c *v2;
     s16 v3;
     s16 v4;
-    struct Unkov010_0215b598Z b16;
+    struct Unk020068b4Z b16;
     struct Unk02005e08 b20;
 
     v1 = func_02002e48(func_02002e50());
     b16.mUnk_00 = 0xff;
     b16.mUnk_02 = 0;
-    func_020068b4(v1, (struct Unk020068b4Z *) (&b16));
+    func_020068b4(v1, &b16);
     func_020068b0(v1, 4);
     func_020066f0(3, func_02006890);
     func_020066f0(1, func_020067c8);

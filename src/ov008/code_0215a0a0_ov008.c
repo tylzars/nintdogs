@@ -75,10 +75,10 @@ void func_ov008_0215a444(struct Unk020c4238 *a0) {
     s32 v10;
     Vec3 *v11;
     Vec3 *v12;
-    struct Unkov008_0215a444Y *v13;
+    Vec3 *v13;
     Vec3 b0;
     Vec3 b12;
-    struct Unkov008_0215a444Y b24;
+    Vec3 b24;
 
     v1 = a0->mUnk_88;
     if ((u16) (data_0214d5fc.mUnk_00 & 0x40) != 0) {
@@ -124,9 +124,9 @@ void func_ov008_0215a444(struct Unk020c4238 *a0) {
     b12.z = v7;
     v9 = a0->mUnk_44;
     v10 = a0->mUnk_40;
-    b24.mUnk_00 = a0->mUnk_3c;
-    b24.mUnk_04 = v10;
-    b24.mUnk_08 = v9;
+    b24.x = a0->mUnk_3c;
+    b24.y = v10;
+    b24.z = v9;
     if (v6 >> 0x10 != 0) {
         v11 = &b0;
         func_02067d44(-0x200, (struct Unk0206ab00 *) (&b24), (struct Unk0206ab00 *) v11, (struct Unk0206ab00 *) v11);
@@ -135,13 +135,13 @@ void func_ov008_0215a444(struct Unk020c4238 *a0) {
         v12 = &b0;
         func_02067d44(0x200, (struct Unk0206ab00 *) (&b24), (struct Unk0206ab00 *) v12, (struct Unk0206ab00 *) v12);
     }
-    VEC_CrossProduct(&b12, &b0, (Vec3 *) (&b24));
+    VEC_CrossProduct(&b12, &b0, &b24);
     v13 = &b24;
     func_02006a20(v13, v13);
-    VEC_CrossProduct((Vec3 *) (&b24), &b12, &b0);
-    a0->mUnk_3c = b24.mUnk_00;
-    a0->mUnk_40 = b24.mUnk_04;
-    a0->mUnk_44 = b24.mUnk_08;
+    VEC_CrossProduct(&b24, &b12, &b0);
+    a0->mUnk_3c = b24.x;
+    a0->mUnk_40 = b24.y;
+    a0->mUnk_44 = b24.z;
     a0->mUnk_48 = b12.x;
     a0->mUnk_4c = b12.y;
     a0->mUnk_50 = b12.z;
@@ -189,13 +189,13 @@ void func_ov008_0215a170(void) {
     void *v1;
     struct Unk0200562c *v2;
     struct Unkov008_0215a780B *v3;
-    struct Unkov008_0215a170Y b16;
+    struct Unk020068b4Z b16;
     struct Unk02005e08 b20;
 
     v1 = func_02002e48(func_02002e50());
     b16.mUnk_00 = 0xff;
     b16.mUnk_02 = 0;
-    func_020068b4(v1, (struct Unk020068b4Z *) (&b16));
+    func_020068b4(v1, &b16);
     func_020068b0(v1, 4);
     func_020066f0(0, func_02006890);
     func_020066f0(1, func_020067c8);

@@ -35,7 +35,7 @@ u8 data_ov028_0215bf80[32] = "JoyTestBlockData";
 s16 data_ov028_0215bfa0;
 struct Unkov028_0215bfa8 *data_ov028_0215bfb0;
 struct Unkov028_0215bfb4P data_ov028_0215bfb4;
-u8 data_ov028_0215bfa8[4];
+struct Unkov028_0215bfa8 *data_ov028_0215bfa8;
 struct Unkov028_0215bfa8 *data_ov028_0215bfac;
 s32 data_ov028_0215bfa4;
 s64 data_ov028_0215bfb8;
@@ -145,7 +145,7 @@ void func_ov028_0215a8f8(struct Unkov028_0215a8f8 *a0) {
                 data_ov028_0215bfb4.mUnk_00->mUnk_3c[v2] = 0;
             }
             data_ov028_0215bfb4.mUnk_00->mUnk_3c[1] = data_ov028_0215bfb4.mUnk_00->mUnk_11c;
-            WBT_RegisterBlock((WBTBlockInfoList *) data_ov028_0215bfb4.mUnk_00->mUnk_04, 0x438, data_ov028_0215bf80,
+            WBT_RegisterBlock(&data_ov028_0215bfb4.mUnk_00->mUnk_04, 0x438, data_ov028_0215bf80,
                               data_ov028_0215bfb4.mUnk_00->mUnk_114, data_ov028_0215bfb4.mUnk_00->mUnk_118, 0);
             if (a0->mUnk_08 != 7) {
                 return;
@@ -249,27 +249,27 @@ void func_ov028_0215a528(void) {
     void *v1;
     void *v2;
     struct Unk0200562c *v3;
-    void *v4;
+    struct Unkov028_0215bfa8 *v4;
     void *v5;
     struct Unk020ca604 *v6;
     Vec3 *v7;
     Vec3 *v8;
     Vec3 *v9;
-    u8 b16[4];
+    struct Unk020068b4Z b16;
     struct Unk02005e08 b20;
     struct Unk020c90bc b60;
 
     v1 = func_02002e48(func_02002e50());
-    *(u16 *) (b16) = 0xff;
-    *(u16 *) (b16 + 2) = 0;
-    func_020068b4(v1, (struct Unk020068b4Z *) (b16));
+    b16.mUnk_00 = 0xff;
+    b16.mUnk_02 = 0;
+    func_020068b4(v1, &b16);
     func_020068b0(v1, 4);
     func_020066f0(1, func_02006890);
     func_020066f0(2, func_020067c8);
     func_020066f0(3, func_02006724);
-    *(s32 *) (&data_ov028_0215bfb0) = (s32) func_020038a8(v1, 0x74f8);
+    data_ov028_0215bfb0 = func_020038a8(v1, 0x74f8);
     v2 = func_020038a8(v1, 0x74f8);
-    *(s32 *) (data_ov028_0215bfa8) = (s32) v2;
+    data_ov028_0215bfa8 = v2;
     func_ov028_0215ae88(v1, v2, 0x74f8);
     func_020e5830(*(&data_ov028_0215bfb0), 0);
     func_02005e08(&b20);
@@ -284,14 +284,14 @@ void func_ov028_0215a528(void) {
     v3 = func_0200562c(v1, &b20);
     func_020055fc(&v3->mUnk_2c, 1, 0, 0, 1, 5, 1, 0);
     v4 = func_020038a8(v1, 4);
-    *(s32 *) (v4) = 0;
+    v4->mUnk_00 = 0;
     *(&data_ov028_0215bfac) = v4;
     func_020042d8((struct Unk02004270Z *) v3);
     func_020c9304(v1);
     func_020ca2ec();
     func_020c9154(&b60);
     v5 = func_020c90bc(v1, &b60);
-    v6 = func_020ca604((void *) ((s32) v5));
+    v6 = func_020ca604(v5);
     v7 = &v6->mUnk_3c;
     v6->mUnk_3c.x = 0;
     v7->y = 0x400;
@@ -303,7 +303,7 @@ void func_ov028_0215a528(void) {
     VEC_Subtract(v7, v8, &v6->mUnk_48);
     v9 = &v6->mUnk_48;
     func_02006a20(v9, v9);
-    *(s32 *) (*(&data_ov028_0215bfac)) = (s32) v5;
+    data_ov028_0215bfac->mUnk_00 = v5;
     func_020058f0();
 }
 
@@ -323,7 +323,7 @@ s32 func_ov028_0215a428(void) {
     func_02003de8(0x1e);
     do {
         func_0200412c();
-        func_020ca618((struct Unk02159e2c *) data_ov028_0215bfac->mUnk_00);
+        func_020ca618(data_ov028_0215bfac->mUnk_00);
         func_ov028_0215a0a0();
         func_ov028_0215ad58();
         if (func_02003a00() != 0 && (u16) (data_0214d5fc.mUnk_00 & 8) != 0 && (u16) (data_0214d5fc.mUnk_02 & 4) != 0) {
