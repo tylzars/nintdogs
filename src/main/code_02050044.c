@@ -9,7 +9,6 @@
 #include "code_0203de80.h"
 #include "code_02048360.h"
 
-// non-matching: size: 96 bytes larger (0xac0 vs 0xa60); 271 words differ (first +0x3c)
 s32 func_02050044(struct Unk02050044 *a0, struct Unk0200cf88 *a1, s32 a2) {
     s32 v1;
     struct Unk0214da84 *v2;
@@ -72,10 +71,6 @@ s32 func_02050044(struct Unk02050044 *a0, struct Unk0200cf88 *a1, s32 a2) {
     }
     if (v1 != 0) {
         switch (a2) {
-            case 1:
-            case 2:
-            case 3:
-                break;
             case 0:
                 v2 = data_0214da84;
                 v3 = v2->mUnk_00 * 0x10dcd + 1;
@@ -99,6 +94,37 @@ s32 func_02050044(struct Unk02050044 *a0, struct Unk0200cf88 *a1, s32 a2) {
                         return 1;
                 }
                 break;
+            case 1:
+            case 2:
+            case 3:
+                v16 = data_0214da84;
+                v17 = v16->mUnk_00 * 0x10dcd + 1;
+                v16->mUnk_00 = v17;
+                v18 = (u32) ((u16) v17 * 0xa) >> 0x10;
+                switch (v18) {
+                    default:
+                        func_0203e5e8((struct Unk0200cf88 *) a0, 0x2ae);
+                        return 1;
+                    case 0:
+                        func_0203e5e8((struct Unk0200cf88 *) a0, 0x2b6);
+                        return 1;
+                    case 1:
+                        func_02027658(a1, (struct Unk02027658 *) (&b0));
+                        v19 = b0.mUnk_00 - a0->mUnk_2a0;
+                        v20 = a0->mUnk_18c;
+                        v21 = b0.mUnk_08 - a0->mUnk_2a8;
+                        v22 = a0->mUnk_194;
+                        v23 = 0;
+                        if ((s32) (((s64) v19 * v20 + 0x800) >> 12) + (s32) (((s64) v21 * v22 + 0x800) >> 12) <= 0) {
+                            v23 = 1;
+                        }
+                        if ((s16) v23 == 0) {
+                            func_0203e5e8((struct Unk0200cf88 *) a0, 0x2b7);
+                        } else {
+                            func_0203e5e8((struct Unk0200cf88 *) a0, 0x2b8);
+                        }
+                        return 1;
+                }
             case 4:
                 v5 = data_0214da84;
                 v6 = v5->mUnk_00 * 0x10dcd + 1;
@@ -142,45 +168,9 @@ s32 func_02050044(struct Unk02050044 *a0, struct Unk0200cf88 *a1, s32 a2) {
                 }
                 func_0203e5e8((struct Unk0200cf88 *) a0, 0x2cc);
                 return 1;
-            case 5:
-            case 6:
-            default:
-                return 0;
-        }
-        v16 = data_0214da84;
-        v17 = v16->mUnk_00 * 0x10dcd + 1;
-        v16->mUnk_00 = v17;
-        v18 = (u32) ((u16) v17 * 0xa) >> 0x10;
-        switch (v18) {
-            default:
-                func_0203e5e8((struct Unk0200cf88 *) a0, 0x2ae);
-                return 1;
-            case 0:
-                func_0203e5e8((struct Unk0200cf88 *) a0, 0x2b6);
-                return 1;
-            case 1:
-                func_02027658(a1, (struct Unk02027658 *) (&b0));
-                v19 = b0.mUnk_00 - a0->mUnk_2a0;
-                v20 = a0->mUnk_18c;
-                v21 = b0.mUnk_08 - a0->mUnk_2a8;
-                v22 = a0->mUnk_194;
-                v23 = 0;
-                if ((s32) (((s64) v19 * v20 + 0x800) >> 12) + (s32) (((s64) v21 * v22 + 0x800) >> 12) <= 0) {
-                    v23 = 1;
-                }
-                if ((s16) v23 == 0) {
-                    func_0203e5e8((struct Unk0200cf88 *) a0, 0x2b7);
-                } else {
-                    func_0203e5e8((struct Unk0200cf88 *) a0, 0x2b8);
-                }
-                return 1;
         }
     } else {
         switch (a2) {
-            case 1:
-            case 2:
-            case 3:
-                break;
             case 0:
                 v24 = data_0214da84;
                 v25 = v24->mUnk_00 * 0x10dcd + 1;
@@ -205,8 +195,47 @@ s32 func_02050044(struct Unk02050044 *a0, struct Unk0200cf88 *a1, s32 a2) {
                     case 5:
                         func_0203e5e8((struct Unk0200cf88 *) a0, 0x2ab);
                         return 1;
-                    default:
-                        return 0;
+                }
+                break;
+            case 1:
+            case 2:
+            case 3:
+                v41 = data_0214da84;
+                v42 = v41->mUnk_00 * 0x10dcd + 1;
+                v43 = (u32) ((u16) v42 * 6) >> 0x10;
+                v41->mUnk_00 = v42;
+                switch (v43) {
+                    case 0:
+                        func_0203e5e8((struct Unk0200cf88 *) a0, 0x2b1);
+                        return 1;
+                    case 1:
+                        func_0203e5e8((struct Unk0200cf88 *) a0, 0x2b2);
+                        return 1;
+                    case 2:
+                        func_0203e5e8((struct Unk0200cf88 *) a0, 0x2b3);
+                        return 1;
+                    case 3:
+                        func_0203e5e8((struct Unk0200cf88 *) a0, 0x2b4);
+                        return 1;
+                    case 4:
+                        func_02027658(a1, (struct Unk02027658 *) (&b24));
+                        v44 = b24.mUnk_00 - a0->mUnk_2a0;
+                        v45 = a0->mUnk_18c;
+                        v46 = b24.mUnk_08 - a0->mUnk_2a8;
+                        v47 = a0->mUnk_194;
+                        v48 = 0;
+                        if ((s32) (((s64) v44 * v45 + 0x800) >> 12) + (s32) (((s64) v46 * v47 + 0x800) >> 12) <= 0) {
+                            v48 = 1;
+                        }
+                        if ((s16) v48 == 0) {
+                            func_0203e5e8((struct Unk0200cf88 *) a0, 0x2b7);
+                        } else {
+                            func_0203e5e8((struct Unk0200cf88 *) a0, 0x2b8);
+                        }
+                        return 1;
+                    case 5:
+                        func_0203e5e8((struct Unk0200cf88 *) a0, 0x2b5);
+                        return 1;
                 }
                 break;
             case 4:
@@ -249,8 +278,6 @@ s32 func_02050044(struct Unk02050044 *a0, struct Unk0200cf88 *a1, s32 a2) {
                     case 6:
                         func_0203e5e8((struct Unk0200cf88 *) a0, 0x2bf);
                         return 1;
-                    default:
-                        return 0;
                 }
                 break;
             case 7:
@@ -268,8 +295,6 @@ s32 func_02050044(struct Unk02050044 *a0, struct Unk0200cf88 *a1, s32 a2) {
                     case 2:
                         func_0203e5e8((struct Unk0200cf88 *) a0, 0x2c7);
                         return 1;
-                    default:
-                        return 0;
                 }
                 break;
             case 8:
@@ -287,53 +312,9 @@ s32 func_02050044(struct Unk02050044 *a0, struct Unk0200cf88 *a1, s32 a2) {
                     case 2:
                         func_0203e5e8((struct Unk0200cf88 *) a0, 0x2cc);
                         return 1;
-                    default:
-                        return 0;
                 }
                 break;
-            case 5:
-            case 6:
-            default:
-                return 0;
-        }
-        v41 = data_0214da84;
-        v42 = v41->mUnk_00 * 0x10dcd + 1;
-        v43 = (u32) ((u16) v42 * 6) >> 0x10;
-        v41->mUnk_00 = v42;
-        switch (v43) {
-            case 0:
-                func_0203e5e8((struct Unk0200cf88 *) a0, 0x2b1);
-                return 1;
-            case 1:
-                func_0203e5e8((struct Unk0200cf88 *) a0, 0x2b2);
-                return 1;
-            case 2:
-                func_0203e5e8((struct Unk0200cf88 *) a0, 0x2b3);
-                return 1;
-            case 3:
-                func_0203e5e8((struct Unk0200cf88 *) a0, 0x2b4);
-                return 1;
-            case 4:
-                func_02027658(a1, (struct Unk02027658 *) (&b24));
-                v44 = b24.mUnk_00 - a0->mUnk_2a0;
-                v45 = a0->mUnk_18c;
-                v46 = b24.mUnk_08 - a0->mUnk_2a8;
-                v47 = a0->mUnk_194;
-                v48 = 0;
-                if ((s32) (((s64) v44 * v45 + 0x800) >> 12) + (s32) (((s64) v46 * v47 + 0x800) >> 12) <= 0) {
-                    v48 = 1;
-                }
-                if ((s16) v48 == 0) {
-                    func_0203e5e8((struct Unk0200cf88 *) a0, 0x2b7);
-                } else {
-                    func_0203e5e8((struct Unk0200cf88 *) a0, 0x2b8);
-                }
-                return 1;
-            case 5:
-                func_0203e5e8((struct Unk0200cf88 *) a0, 0x2b5);
-                return 1;
-            default:
-                return 0;
         }
     }
+    return 0;
 }

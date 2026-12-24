@@ -164,7 +164,6 @@ void func_020cedd4(s32 a0) {
     v1->mUnk_6ae = v1->mUnk_6ae | 1;
 }
 
-// non-matching: size: 8 bytes smaller (0x98 vs 0xa0); 8 words differ (first +0x8)
 s32 func_020ced34(void) {
     s32 v1;
     struct Unk020ce118 *v2;

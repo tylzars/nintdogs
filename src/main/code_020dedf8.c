@@ -30,7 +30,6 @@
 #include "ov006/code_02161f1c.h"
 #include "registers.h"
 
-// non-matching: size: 48 bytes smaller (0xa20 vs 0xa50); 127 words differ (first +0x38)
 void func_020dedf8(void *a0) {
     s32 v1;
     s32 v2;
@@ -162,6 +161,15 @@ void func_020dedf8(void *a0) {
                 case 0x19:
                     func_020f87e4();
                     break;
+                case 0x13:
+                case 0x14:
+                case 0x15:
+                case 0x16:
+                case 0x17:
+                case 0x1a:
+                case 0x1b:
+                case 0x1c:
+                    break;
             }
             break;
         case 0x14:
@@ -196,10 +204,10 @@ void func_020dedf8(void *a0) {
             reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
             func_020f8ab8();
             v7 = *(u16 *) ((u8 *) *(s32 *) ((u8 *) &data_02159e7c));
-            if (v7 != 0xa && v7 != 0xb && v7 != 0x12) {
-                func_020f83fc(0);
-            } else {
+            if (v7 == 0xa || v7 == 0xb || v7 == 0x12) {
                 func_020f83fc(2);
+            } else {
+                func_020f83fc(0);
             }
             func_020f9aec();
             break;

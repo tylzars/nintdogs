@@ -292,7 +292,7 @@ s32 func_020cd418(struct Unk020cd418 *a0, struct Unk020cd418B *a1) {
 }
 
 // non-matching: size, frame: 4 bytes larger (0x400 vs 0x3fc); 166 words differ (first +0x8)
-s32 func_020cd01c(void *a0, void *a1, u8 *a2) {
+s64 func_020cd01c(void *a0, void *a1, u8 *a2) {
     s32 v1;
     s32 v2;
     s16 v3;

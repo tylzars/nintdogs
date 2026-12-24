@@ -39,7 +39,7 @@ s32 func_020ce664(s32 a0) {
 
 void func_020ce660(void) {}
 
-s32 func_020ce618(void) {
+s64 func_020ce618(void) {
     struct Unk020ce674 *v1;
     u8 b0[16];
     u8 b16[16];

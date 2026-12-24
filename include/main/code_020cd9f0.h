@@ -132,7 +132,7 @@ s32 func_020ce250(struct Unk020ce250 *a0, u8 *a1, s32 a2, s32 a3);
 s32 func_020ce3dc(void *a0, u8 *a1, s32 a2, s32 a3);
 s32 func_020ce510(struct Unk020ce510 *a0, u8 *a1);
 struct Unk020ce674 *func_020ce5fc(void);
-s32 func_020ce618(void);
+s64 func_020ce618(void);
 void func_020ce660(void);
 s32 func_020ce664();
 void func_020ce668(void);

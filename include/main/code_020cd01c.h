@@ -224,7 +224,7 @@ extern struct Unk02159e38B *data_02159e38;
 extern struct Unk02159e40 data_02159e40;
 extern u8 data_02159e4c[];
 
-s32 func_020cd01c(void *a0, void *a1, u8 *a2);
+s64 func_020cd01c(void *a0, void *a1, u8 *a2);
 s32 func_020cd418(struct Unk020cd418 *a0, struct Unk020cd418B *a1);
 void func_020cd624(struct Unk020cd624 *a0, struct Unk020cd624B *a1, struct Unk020cd624C *a2);
 s32 func_020cd6bc(struct Unk020cd6bc *a0);

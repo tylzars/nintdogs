@@ -38,7 +38,6 @@ s32 func_020cfe34(struct Unk020cf098 *a0) {
     return v1;
 }
 
-// non-matching: size: 8 bytes smaller (0x6c vs 0x74); 8 words differ (first +0x8)
 s32 func_020cfdc0(s32 a0, struct Unk020070b0 *a1, struct Unk020070b0B *a2) {
     s32 v1;
 
