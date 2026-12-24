@@ -108,7 +108,7 @@ static inline struct Unk020c9518B *func_020c9518_inline2(struct Unk0207d42cB **a
     v1 = 0;
     if (a1->mUnk_04) {
         v2 = ((a1->mUnk_04->mUnk_18 << 1) + 0x1c & ~3);
-        v1 = func_020038a8((s32 *) a0, v2);
+        v1 = func_020038a8(a0, v2);
         b0 = 0;
         MIi_CpuClear32(b0, v1, v2);
     }
@@ -136,7 +136,7 @@ struct Unk020c9518B *func_020c9518(struct Unk0207d42cB **a0, s32 a1, s32 a2, str
     struct Unk020c9518B *v2;
     s32 v3;
 
-    v1 = func_020038a8((s32 *) a0, (a2 << 5));
+    v1 = func_020038a8(a0, (a2 << 5));
     for (v3 = 0; v3 < a2; v3++) {
         v2 = func_020c9518_inline2(a0, a3);
         func_020c9518_inline(&v1[v3], a1, a3, v2, a4);
@@ -180,7 +180,7 @@ void func_020c93d4(struct Unk020c93d4 *a0, void *a1) {
 struct Unk02159e28 *func_020c9304(struct Unk0207d42cB **a0) {
     struct Unk02159e28 *v1;
 
-    data_02159e28 = func_020038a8((s32 *) a0, 0x44);
+    data_02159e28 = func_020038a8(a0, 0x44);
     data_02159e20 = data_0213cc90.mUnk_18;
     data_0213cc90.mUnk_18 = (s32(*)()) func_01ffe698;
     func_02077aa8((s32 *) data_027c0860);
@@ -210,7 +210,7 @@ void func_020c9250(struct Unk0207d42cB **a0, s32 a1) {
     struct Unk020c9250B *v2;
 
     data_02159e28->mUnk_04 = a1;
-    data_02159e28->mUnk_08 = func_020038a8((s32 *) a0, (a1 << 2));
+    data_02159e28->mUnk_08 = func_020038a8(a0, (a1 << 2));
     for (v1 = 0; v1 < a1; v1++) {
         v2 = &data_02159e28->mUnk_08->mUnk_00[v1];
         v2->mUnk_00 = 0xff;
@@ -259,7 +259,7 @@ void *func_020c90bc(struct Unk0207d42cB **a0, struct Unk020c90bc *a1) {
     struct Unk020ca6f4 *v1;
     u32 v2;
 
-    v1 = func_020038a8((s32 *) a0, 0x48);
+    v1 = func_020038a8(a0, 0x48);
     func_020ca6f4(v1);
     func_020ca6c8(v1, a1->mUnk_04(a0));
     for (v2 = 0; v2 < a1->mUnk_00; v2++) {

@@ -158,7 +158,7 @@ void func_020e3d00(struct Unk02159ea0B *a0, s32 a1, s32 a2) {
     }
 }
 
-void func_020e3c70(s32 *a0) {
+void func_020e3c70(void *a0) {
     void *v1;
 
     v1 = func_020038a8(a0, 0x14);

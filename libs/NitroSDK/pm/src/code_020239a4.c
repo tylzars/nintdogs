@@ -15,11 +15,11 @@ s32 func_02024130(void) {
     return data_0214da84->mUnk_0f;
 }
 
-s32 func_02024104(struct Unkov003_02170478Z *a0, s32 a1) {
+void *func_02024104(struct Unkov003_02170478Z *a0, s32 a1) {
     if (a1 < 0 || a1 >= 0x14) {
         return 0;
     }
-    return (s32) &a0->mUnk_9e8->mUnk_90[(s16) a1];
+    return &a0->mUnk_9e8->mUnk_90[(s16) a1];
 }
 
 void func_020240d0(struct Unk020240d0Z *a0, s32 a1) {

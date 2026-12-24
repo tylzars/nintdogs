@@ -96,7 +96,7 @@ struct Unk02004270Z *func_ov022_0215a4e8(struct Unk0207d42cB **a0) {
 
     func_02005e08(&b16);
     b16.mUnk_02 = 1;
-    func_020d4660((struct Unk02005e08 *) (&b16));
+    func_020d4660(&b16);
     b16.mUnk_08 = 0;
     b16.mUnk_0e = 0x20;
     b16.mUnk_16 = 3;

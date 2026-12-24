@@ -37,7 +37,7 @@ static inline void func_ov003_02170878_inline2(struct Unk0200cf88 *a0, s32 a1) {
 static inline void func_ov003_02170878_inline3(struct Unk0200cf88 *a0) {
     struct Unk02024104B *v1;
 
-    v1 = (struct Unk02024104B *) func_02024104((struct Unkov003_02170478Z *) a0, func_02023770(a0));
+    v1 = func_02024104((struct Unkov003_02170478Z *) a0, func_02023770(a0));
     if (!v1) {
         return;
     }

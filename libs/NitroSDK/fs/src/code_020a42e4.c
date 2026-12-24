@@ -126,7 +126,8 @@ void *func_020a4704(s32 a0) {
             break;
         case 0x3000d:
             v4 =
-                (void *) (func_02024104(v3, v2->mUnk_68[func_0209fe74((struct Unk0209fea8 *) v2, v2->mUnk_8c)]) + 0x12);
+                (void *) ((u8 *) func_02024104(v3, v2->mUnk_68[func_0209fe74((struct Unk0209fea8 *) v2, v2->mUnk_8c)]) +
+                          0x12);
             break;
     }
     return v4;
@@ -136,7 +137,7 @@ void func_020a4680(s32 a0, s32 a1) {
     struct Unk020a4704Y *v1;
     enum { func_020a4680_enum } v3;
     void *v4;
-    s32 v2;
+    u8 *v2;
 
     v1 = (struct Unk020a4704Y *) data_02159eb4;
     v3 = (s32) &v1->mUnk_c4;

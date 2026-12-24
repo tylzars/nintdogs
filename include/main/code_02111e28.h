@@ -49,7 +49,7 @@ s32 func_02111ea4(s32 a0);
 void func_02111f1c(u8 *a0);
 void func_02111f58(void);
 struct Unk02111fc4 **func_02111f90(void);
-void func_02111fc4(s32 *a0);
+void func_02111fc4(void *a0);
 s32 func_021120d0(s32 a0, s32 a1);
 s32 func_02112108(s32 a0, s32 a1);
 void func_02112140(u32 a0);

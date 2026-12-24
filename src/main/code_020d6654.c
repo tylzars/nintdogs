@@ -37,7 +37,7 @@ static inline void func_020d6654_inline(void *a0, u32 a1) {
 
 static inline void func_020d6654_inline2(struct Unk02006cb4 *a0) {
     a0->mUnk_02 = 0;
-    func_020d6654_inline((void *) a0->mUnk_04, a0->mUnk_00 << 3);
+    func_020d6654_inline(a0->mUnk_04, a0->mUnk_00 << 3);
 }
 
 s32 func_020d6654(void) {

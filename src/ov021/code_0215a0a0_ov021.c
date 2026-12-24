@@ -56,7 +56,7 @@ void func_ov021_0215a4b4(void) {
     func_020066f0(1, func_020067c8);
     func_020066f0(2, func_02006724);
     func_020066f0(3, func_ov021_0215a6ec);
-    func_020c77e0((s32 *) v1, 6);
+    func_020c77e0(v1, 6);
     func_02005e08(&b20);
     b20.mUnk_02 = 1;
     b20.mUnk_06 = 1;

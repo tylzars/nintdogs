@@ -212,15 +212,14 @@ void func_ov003_021877e0(struct Unkov003_02187774 *a0, s32 a1) {
                 func_0202801c(a0, 3, 0x19);
                 func_0202801c(a0, 4, 0x19);
             } else if (v7 == 0) {
-                v9 = (struct Unkov003_021877e0Y *) func_02024104((struct Unkov003_02170478Z *) a0, v7);
+                v9 = func_02024104((struct Unkov003_02170478Z *) a0, v7);
                 if (v9) {
                     func_02028174(a0);
                     v9->mUnk_02 = v9->mUnk_02 + 0x32;
                 }
                 func_0202801c(a0, 1, -0xa);
                 func_0202801c(a0, 2, 0xa);
-            } else if (v7 != -1 &&
-                       (v8 = (struct Unkov003_021877e0Y *) func_02024104((struct Unkov003_02170478Z *) a0, v7))) {
+            } else if (v7 != -1 && (v8 = func_02024104((struct Unkov003_02170478Z *) a0, v7))) {
                 func_02028174(a0);
                 v8->mUnk_02 = v8->mUnk_02 + 0x32;
             }

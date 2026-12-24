@@ -301,7 +301,7 @@ s32 func_021120d0(s32 a0, s32 a1) {
     return (data_0213cd78(a0, a1, 0) & 0xffff) << 3;
 }
 
-void func_02111fc4(s32 *a0) {
+void func_02111fc4(void *a0) {
     s32 v1;
     s32 *v2;
     struct Unk02111fc4 *v3;

@@ -286,7 +286,7 @@ struct Unk020ff1b4Y *func_020c78f4(void *a0, void *a1, u8 *a2) {
     return v1;
 }
 
-void func_020c77e0(s32 *a0, s32 a1) {
+void func_020c77e0(void *a0, s32 a1) {
     NNSiFndArchiveHeader *v7;
     s32 v1;
     enum { K0 } v2;

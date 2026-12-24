@@ -48,7 +48,7 @@ static inline u16 func_ov004_02161a8c_inline(u32 a0) {
     return ((u16) v1 * a0) >> 0x10;
 }
 
-void func_ov004_02161a8c(s32 *a0) {
+void func_ov004_02161a8c(void *a0) {
     s8 b8[64];
     struct Unk02027f7c *v1;
     s32 i;

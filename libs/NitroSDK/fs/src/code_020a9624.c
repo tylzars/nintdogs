@@ -14,7 +14,7 @@ s32 func_020a9a80(void) {
     return 0x5000;
 }
 
-void func_020a99c0(s32 a0, Vec3 *a1, struct Unk020a99c0 *a2, struct Unk020a99c0B *a3, struct Unk0206ab00 *a4) {
+void func_020a99c0(s32 a0, Vec3 *a1, Vec3 *a2, Vec3 *a3, Vec3 *a4) {
     struct Unk020a99c0Z *v1;
     s32 v2;
     s32 v3;
@@ -22,20 +22,20 @@ void func_020a99c0(s32 a0, Vec3 *a1, struct Unk020a99c0 *a2, struct Unk020a99c0B
 
     v1 = &b0;
     v1->mUnk_00 = data_02159e94->mUnk_1c->mUnk_30;
-    VEC_Subtract(a1, (Vec3 *) v1, (Vec3 *) a4);
-    a4->mUnk_00.y = 0;
+    VEC_Subtract(a1, (Vec3 *) v1, a4);
+    a4->y = 0;
     func_02006a20(a4, a4);
-    a3->mUnk_00 = 0;
-    a3->mUnk_04 = 0x1000;
-    a3->mUnk_08 = 0;
+    a3->x = 0;
+    a3->y = 0x1000;
+    a3->z = 0;
     v2 = NNS_G3dGlb.mCameraMtx.mRows[2].x;
     v3 = NNS_G3dGlb.mCameraMtx.mRows[1].x;
-    a2->mUnk_00 = NNS_G3dGlb.mCameraMtx.mRows[0].x;
-    a2->mUnk_04 = v3;
-    a2->mUnk_08 = v2;
-    a2->mUnk_00 = -a2->mUnk_00;
-    a2->mUnk_04 = -a2->mUnk_04;
-    a2->mUnk_08 = -a2->mUnk_08;
+    a2->x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
+    a2->y = v3;
+    a2->z = v2;
+    a2->x = -a2->x;
+    a2->y = -a2->y;
+    a2->z = -a2->z;
 }
 
 void func_020a9968(struct Unk020dc250 *a0, s32 *a1, s32 *a2) {
@@ -66,20 +66,19 @@ static inline s32 func_020a98a0_inline(s32 a0, s32 a1) {
     return (s32) (((s64) a0 * a1 + 0x800) >> 12);
 }
 
-void func_020a98a0(struct Unk0206ab00 *a0, struct Unk0206ab00 *a1, struct Unk0206ab00 *a2, s32 a3, s32 a4, s32 a5,
-                   s32 a6, s32 a7, Vec3 *a8) {
+void func_020a98a0(Vec3 *a0, Vec3 *a1, Vec3 *a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, Vec3 *a8) {
     long v2;
 
     a8->x = 0;
     a8->y = 0;
     a8->z = 0;
-    func_01ff832c(-func_020a98a0_inline(a5, a3), (Vec3 *) a0, a8, a8);
-    func_01ff832c(func_020a98a0_inline(a6, v2 = a4), (Vec3 *) a1, a8, a8);
+    func_01ff832c(-func_020a98a0_inline(a5, a3), a0, a8, a8);
+    func_01ff832c(func_020a98a0_inline(a6, v2 = a4), a1, a8, a8);
 
     if (v2 < 0) {
         v2 = -(v2 >> 1);
     }
-    func_01ff832c(func_020a98a0_inline(a7, v2), (Vec3 *) a2, a8, a8);
+    func_01ff832c(func_020a98a0_inline(a7, v2), a2, a8, a8);
 }
 
 static inline void func_020a9734_inline(Vec3 *a2) {

@@ -332,9 +332,8 @@ void func_ov003_0218cbd4(struct Unk02027f7c *a0) {
             case 3:
                 v8 = a0->mUnk_f0 - 0x5b;
                 if (v8 != a0->mUnk_470) {
-                    v9 = (struct Unk02024104B *) func_02024104(
-                        (struct Unkov003_02170478Z *) a0,
-                        func_020234f8((struct Unk0200cf88 *) a0, func_0203b920(a0), 1));
+                    v9 = func_02024104((struct Unkov003_02170478Z *) a0,
+                                       func_020234f8((struct Unk0200cf88 *) a0, func_0203b920(a0), 1));
                     a0->mUnk_470 = v8;
                     if (v9) {
                         func_02091344(a0, v8, v9->mUnk_02);

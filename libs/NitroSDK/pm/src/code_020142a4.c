@@ -470,7 +470,7 @@ void func_020142a4(struct Unkov003_02187774 *a0, s32 a1) {
     s32 v3;
     s32 v4;
 
-    v1 = (struct Unk020142a4Y *) func_02024104((struct Unkov003_02170478Z *) a0, a0->mUnk_f8);
+    v1 = func_02024104((struct Unkov003_02170478Z *) a0, a0->mUnk_f8);
     if (!v1) {
         return;
     }

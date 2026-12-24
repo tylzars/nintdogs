@@ -29,7 +29,7 @@ struct Unk02159e9cB **func_020e2db8(void);
 void func_020e2dcc(void);
 void func_020e2df4(void);
 void func_020e3018(void);
-struct Unk02159e9cB *func_020e3078(s32 *a0, s32 a1, s32 a2);
+struct Unk02159e9cB *func_020e3078(void *a0, s32 a1, s32 a2);
 struct Unk020dc008 *func_020e328c(struct Unk0207d42cB **a0, s32 a1, struct Unk020d9b88 *a2);
 void func_020e32fc(struct Unk020d9b88 *a0, s32 a1);
 s32 func_020e3474(s32 *a0, s32 a1, s32 a2);

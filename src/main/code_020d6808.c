@@ -86,7 +86,7 @@ s32 func_020d6808(void *a0) {
     }
     b0.mUnk_00 = 8;
     b0.mUnk_02 = 0;
-    func_020068b4((s32 *) v1, (struct Unk020068b4Z *) (&b0));
+    func_020068b4(v1, (struct Unk020068b4Z *) (&b0));
     func_020068b0(v1, 0x12);
     func_020066f0(0, func_02006890);
     func_020066f0(1, func_0200688c);
@@ -106,39 +106,39 @@ s32 func_020d6808(void *a0) {
     v5 = data_02159e7c->mUnk_00;
     switch (v5) {
         case 0xc000:
-            func_020c77e0((s32 *) v1, 1);
+            func_020c77e0(v1, 1);
             break;
         case 0xc002:
-            func_020c77e0((s32 *) v1, 5);
+            func_020c77e0(v1, 5);
             break;
         case 1:
         case 0x8003:
             func_020cbea0(v1, 4);
             func_020cbea0(v1, 0xd);
-            func_020c77e0((s32 *) v1, 3);
+            func_020c77e0(v1, 3);
             break;
         case 3:
             func_020cbea0(v1, 6);
             func_020cbea0(v1, 0xd);
-            func_020c77e0((s32 *) v1, 7);
+            func_020c77e0(v1, 7);
             break;
         case 4:
             func_020cbea0(v1, 5);
             func_020cbea0(v1, 0xa);
             func_020cbea0(v1, 0xd);
-            func_020c77e0((s32 *) v1, 8);
+            func_020c77e0(v1, 8);
             break;
         case 6:
             func_020cbea0(v1, 9);
             func_020cbea0(v1, 3);
-            func_020c77e0((s32 *) v1, 2);
+            func_020c77e0(v1, 2);
             break;
         case 7:
             func_020cbea0(v1, 9);
-            func_020c77e0((s32 *) v1, 2);
+            func_020c77e0(v1, 2);
             break;
         case 2:
-            func_020c77e0((s32 *) v1, 2);
+            func_020c77e0(v1, 2);
             break;
         case 9:
         case 0xc:
@@ -148,12 +148,12 @@ s32 func_020d6808(void *a0) {
             func_020cbea0(v1, 0xd);
             break;
         case 0xd:
-            func_020c77e0((s32 *) v1, 2);
+            func_020c77e0(v1, 2);
             func_020cbea0(v1, 2);
             func_020cbea0(v1, 8);
             break;
         case 0xe:
-            func_020c77e0((s32 *) v1, 2);
+            func_020c77e0(v1, 2);
             func_020cbea0(v1, 2);
             func_020cbea0(v1, 8);
             func_020cbea0(v1, 1);
@@ -165,7 +165,7 @@ s32 func_020d6808(void *a0) {
         case 0xa:
         case 0x12:
         case 0x8005:
-            func_020c77e0((s32 *) v1, 2);
+            func_020c77e0(v1, 2);
             func_020cbea0(v1, 2);
             func_020cbea0(v1, 3);
             func_020cbea0(v1, 0xb);
@@ -173,7 +173,7 @@ s32 func_020d6808(void *a0) {
             func_020cbea0(v1, 8);
             break;
         default:
-            func_020c77e0((s32 *) v1, 2);
+            func_020c77e0(v1, 2);
             func_020cbea0(v1, 2);
             func_020cbea0(v1, 3);
             func_020cbea0(v1, 0xb);
@@ -187,7 +187,7 @@ s32 func_020d6808(void *a0) {
     if (v8->mUnk_00 == 7) {
         func_020d5978(v1, v7->mUnk_1c, 0x74f8);
     }
-    func_020e3c70((s32 *) v1);
+    func_020e3c70(v1);
     func_020075b8(v1);
     v9 = data_02159e7c;
     v10 = v9->mUnk_00;
@@ -215,7 +215,7 @@ s32 func_020d6808(void *a0) {
             func_020f8794(0x13);
             break;
         case 0xc002:
-            func_020e3078((s32 *) v1, v9->mUnk_06, data_02159e74->mUnk_00);
+            func_020e3078(v1, v9->mUnk_06, data_02159e74->mUnk_00);
             break;
         case 0x8003:
             func_020eed44(5, v1);
@@ -305,7 +305,7 @@ s32 func_020d6808(void *a0) {
     data_02159e74->mUnk_08 = func_020d7678(v1);
     v11 = data_02159e7c->mUnk_00;
     if (v11 == 9 || v11 == 0xc) {
-        func_ov004_02161a8c((s32 *) v1);
+        func_ov004_02161a8c(v1);
         if (data_02159ea8->mUnk_04 != 0) {
             func_ov004_0215a61c();
         }
@@ -313,7 +313,7 @@ s32 func_020d6808(void *a0) {
             func_ov004_0215a174();
         }
     }
-    func_02111fc4((s32 *) v1);
+    func_02111fc4(v1);
     func_02111ea4(0);
     v12 = data_02143c58 == 0x17 ? func_ov005_02162f64() != 0 : 0;
     if (v12 != 0) {

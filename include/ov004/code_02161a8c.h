@@ -21,4 +21,4 @@ struct Unkov004_02161a8cY {
     /* 4 */ struct Unkov004_02161a8cX mUnk_04[8];
 };
 
-void func_ov004_02161a8c(s32 *a0);
+void func_ov004_02161a8c(void *a0);

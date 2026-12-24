@@ -217,7 +217,7 @@ static inline u8 *func_020e3078_inline(s32 a0) {
     return v1;
 }
 
-struct Unk02159e9cB *func_020e3078(s32 *a0, s32 a1, s32 a2) {
+struct Unk02159e9cB *func_020e3078(void *a0, s32 a1, s32 a2) {
     struct Unk02159e9cB *v1;
     s32 v3;
     enum func_020e3078_enum v7;
