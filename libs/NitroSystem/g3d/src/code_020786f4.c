@@ -1,5 +1,6 @@
 #include "code_020786f4.h"
 #include "sound_archive_open_and_lookup.h"
+#include "linked_list_add_remove_and_walk.h"
 
 void *GetFileEntryByIndex(NNSG3dResFileHeader *a, u32 b) {
     Unk020786f4 *p = PTR_AT(Unk020786f4, a, *PTR_AT(s32, a, a->mHeaderSize));
@@ -7,7 +8,7 @@ void *GetFileEntryByIndex(NNSG3dResFileHeader *a, u32 b) {
     s32 *e = PTR_AT(s32, d->mData, d->mSizeUnit * b);
 
     if (e != 0) {
-        return (u8 *) p + *e;
+        return OFFSET_PTR(void, p, *e);
     }
     return 0;
 }

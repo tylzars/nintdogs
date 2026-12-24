@@ -41,7 +41,7 @@
 #include "sound_archive_open_and_lookup.h"
 #include "texture_vram_key_and_range_save.h"
 
-s32 (*data_02159e20)();
+void (*data_02159e20)(NNSG3dRS *, u32);
 
 void func_020c95fc(struct Unk020c95fcV *a0, void *a1) {
     u32 i;
@@ -159,7 +159,7 @@ struct Unk02159e28 *func_020c9304(struct Unk0207d42cB **a0) {
 
     data_02159e28 = func_020038a8(a0, 0x44);
     data_02159e20 = data_0213cc90.mUnk_18;
-    data_0213cc90.mUnk_18 = (s32(*)()) func_01ffe698;
+    data_0213cc90.mUnk_18 = func_01ffe698;
     func_02077aa8((s32 *) data_027c0860);
     data_02159e28->mUnk_00 = func_020ca484(a0);
     data_02159e28->mUnk_08 = 0;
@@ -174,7 +174,7 @@ struct Unk02159e28 *func_020c9304(struct Unk0207d42cB **a0) {
 }
 
 struct Unk0213cc90 *func_020c92d8(void) {
-    s32 (*v1)();
+    void (*v1)(NNSG3dRS *, u32);
 
     v1 = data_02159e20;
     data_02159e28 = 0;

@@ -207,7 +207,7 @@ struct NNSG3dRS {
     /* b8 */ NNSG3dVisAnmResult *mVisAnmResult;
     /* bc */ u32 mIsMatCached[2];
     /* c4 */ u32 mIsScaleCacheOne[2];
-    /* cc */ u32 mIsEvpCached[2]; // bit set indexed by a node number (word = number >> 5)
+    /* cc */ vu32 mIsEvpCached[2]; // bit set indexed by a node number (word = number >> 5)
     /* d4 */ NNSG3dResDict *mResNodeInfo;
     /* d8 */ NNSG3dResMat *mResMat;
     /* dc */ void *mResShp;

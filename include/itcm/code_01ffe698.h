@@ -22,4 +22,4 @@ struct Unk027c0b68 {
 
 extern struct Unk027c0b68 data_027c0b68[];
 
-void func_01ffe698(NNSG3dRS *a0, s32 a1);
+void func_01ffe698(NNSG3dRS *a0, u32 a1);

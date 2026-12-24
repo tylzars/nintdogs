@@ -84,7 +84,7 @@ struct Unk02159e28 {
 extern struct Unk02159e0c *data_02159e0c;
 extern struct Unk02159e10 data_02159e10;
 extern struct Unk020c8d14 data_02159e18;
-extern s32 (*data_02159e20)();
+extern void (*data_02159e20)(struct NNSG3dRS *, u32);
 extern struct Unk02159e28 *data_02159e28;
 struct Unk027c0860 {
     /* 000 */ u32 mUnk_00;

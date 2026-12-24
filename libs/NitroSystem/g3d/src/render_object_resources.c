@@ -1,5 +1,6 @@
 #include "render_object_resources.h"
 #include "code_0206bd0c.h"
+#include "linked_list_add_remove_and_walk.h"
 
 void NNS_G3dTexLoad(NNSG3dResTex *pTex, BOOL execBeginEnd) {
     u32 texSize;
@@ -13,16 +14,16 @@ void NNS_G3dTexLoad(NNSG3dResTex *pTex, BOOL execBeginEnd) {
     }
     texSize = pTex->mTexInfo.mSizeTex << 3;
     if (texSize != 0) {
-        GX_LoadTex((u8 *) pTex + pTex->mTexInfo.mOfsTex, (pTex->mTexInfo.mVramKey & VRAM_HANDLE_OFFSET_MASK) << 3,
-                   texSize);
+        GX_LoadTex(OFFSET_PTR(u8, pTex, pTex->mTexInfo.mOfsTex),
+                   (pTex->mTexInfo.mVramKey & VRAM_HANDLE_OFFSET_MASK) << 3, texSize);
         pTex->mTexInfo.mFlag |= 1;
     }
     tex4x4Size = pTex->mTex4x4Info.mSizeTex << 3;
     if (tex4x4Size != 0) {
         keyAddr = pTex->mTex4x4Info.mVramKey & VRAM_HANDLE_OFFSET_MASK;
         vramAddr = keyAddr << 3;
-        plttIdxData = (u8 *) pTex + pTex->mTex4x4Info.mOfsTexPlttIdx;
-        GX_LoadTex((u8 *) pTex + pTex->mTex4x4Info.mOfsTex, vramAddr, tex4x4Size);
+        plttIdxData = OFFSET_PTR(u8, pTex, pTex->mTex4x4Info.mOfsTexPlttIdx);
+        GX_LoadTex(OFFSET_PTR(u8, pTex, pTex->mTex4x4Info.mOfsTex), vramAddr, tex4x4Size);
         GX_LoadTex(plttIdxData, 0x20000 + (((keyAddr << 3) & 0x1ffff) >> 1) + ((vramAddr & 0x40000) >> 2),
                    tex4x4Size >> 1);
         pTex->mTex4x4Info.mFlag |= 1;

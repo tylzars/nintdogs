@@ -4,6 +4,7 @@
 #include "code_0200658c.h"
 #include "code_02007de4.h"
 #include "code_02085e88.h"
+#include "linked_list_add_remove_and_walk.h"
 
 s32 func_020866fc(struct FSFile *v1) {
     return 0;
@@ -41,7 +42,7 @@ s32 func_0208666c(struct Unk020861a4Z a0, s32 a1) {
     return v2;
 }
 
-void func_02086548(struct Unk02085e88 *a0, struct Unk02086548Z *a1) {
+void func_02086548(struct Unk02085e88 *a0, struct Unk02086548H *a1) {
     s32 v9;
     s32 v8;
     s32 v7;
@@ -52,45 +53,45 @@ void func_02086548(struct Unk02085e88 *a0, struct Unk02086548Z *a1) {
     struct Unk02086548Z *v1;
     s32 v2;
 
-    v1 = a1;
+    v1 = (struct Unk02086548Z *) a1;
     v2 = 0xc;
-    v3 = *(u16 *) &a1->mUnk_08;
+    v3 = a1->mUnk_08;
     v4 = 0;
     if (v3 <= 0) {
         return;
     }
     do {
-        v1 = (struct Unk02086548Z *) ((u8 *) v1 + v2);
+        v1 = OFFSET_PTR(struct Unk02086548Z, v1, v2);
         v5 = v1->mUnk_00;
         v2 = v1->mUnk_04;
         switch (v5) {
             case 0x31474d49:
-                v6 = *(u8 *) &v1->mUnk_0c;
-                v7 = *(u8 *) ((u8 *) v1 + 0xd);
+                v6 = v1->mUnk_0c_u8;
+                v7 = v1->mUnk_0d;
                 a0->mUnk_16 = v6;
                 a0->mUnk_17 = v7;
                 a0->mUnk_12 = v1->mUnk_12;
                 v8 = (v6 * v7 + 0xf) & ~0xf;
-                a0->mUnk_1f = *(u8 *) ((u8 *) v1 + 0xe);
-                a0->mUnk_1d = *(u8 *) &v1->mUnk_10;
-                a0->mUnk_1e = *(u8 *) ((u8 *) v1 + 0x11);
-                a0->mUnk_1c = *(u8 *) ((u8 *) v1 + 0xf);
+                a0->mUnk_1f = v1->mUnk_0e;
+                a0->mUnk_1d = v1->mUnk_10_u8;
+                a0->mUnk_1e = v1->mUnk_11;
+                a0->mUnk_1c = v1->mUnk_0f;
                 a0->mUnk_14 = v8 / 0x10;
-                a0->mUnk_00 = (void *) ((u8 *) v1 + v1->mUnk_08);
+                a0->mUnk_00 = OFFSET_PTR(void, v1, v1->mUnk_08);
                 break;
             case 0x31444957:
-                a0->mUnk_0c = (struct Unk02085eb0 *) ((u8 *) v1 + v1->mUnk_08);
-                a0->mUnk_10 = *(u16 *) &v1->mUnk_0c;
+                a0->mUnk_0c = OFFSET_PTR(struct Unk02085eb0, v1, v1->mUnk_08);
+                a0->mUnk_10 = v1->mUnk_0c_u16;
                 break;
             case 0x31504d43:
-                a0->mUnk_04 = (u16 *) ((u8 *) v1 + v1->mUnk_0c);
-                a0->mUnk_08 = (struct Unk02086410 *) ((u8 *) v1 + v1->mUnk_08);
+                a0->mUnk_04 = OFFSET_PTR(u16, v1, v1->mUnk_0c);
+                a0->mUnk_08 = OFFSET_PTR(struct Unk02086410, v1, v1->mUnk_08);
                 a0->mUnk_18 = v1->mUnk_12;
                 a0->mUnk_1a = v1->mUnk_10;
                 break;
         }
         v4++;
-        v9 = *(u16 *) &a1->mUnk_08;
+        v9 = a1->mUnk_08;
     } while (v4 < v9);
 }
 
@@ -160,7 +161,7 @@ void func_020861e0(struct Unk02085e88 *a0, struct Unk02086374 *a1, s32 a2, s32 a
     s32 v9;
     s32 v10;
     s32 v11;
-    s32 v12;
+    u16 *v12;
     s32 v13;
     s32 v14;
     s32 v15;
@@ -170,7 +171,7 @@ void func_020861e0(struct Unk02085e88 *a0, struct Unk02086374 *a1, s32 a2, s32 a
     v2 = a1->mUnk_06;
     v4 = (v1 << 3) / 8;
     b0 = *(struct Unk02085eb0 *) &a0->mUnk_16;
-    v12 = (s32) a0->mUnk_00 + (a0->mUnk_14 * a4 << 1);
+    v12 = (u16 *) a0->mUnk_00 + a0->mUnk_14 * a4;
     v6 = 0;
     v7 = 0;
     v5 = func_02086374(a1, a2, a3);
@@ -189,7 +190,7 @@ void func_020861e0(struct Unk02085e88 *a0, struct Unk02086374 *a1, s32 a2, s32 a
         }
         for (v8 = a2; v8 < v14; v8++) {
             if (v7 == 0) {
-                v6 = *(u16 *) v12;
+                v6 = *v12;
             }
             if ((v6 & 1) == 0 && v8 >= 0 && v8 < v1 && a3 >= 0) {
                 v15 = (v8 & 7) << 2;
@@ -200,7 +201,7 @@ void func_020861e0(struct Unk02085e88 *a0, struct Unk02086374 *a1, s32 a2, s32 a
             v16 = v8 & 7;
             if (v7 > 0xf) {
                 v7 = 0;
-                v12 += 2;
+                v12++;
             }
             if (v16 == 7) {
                 *(s32 *) v9 = v10;

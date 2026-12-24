@@ -21,7 +21,7 @@ static inline s32 func_01ffe698_inline2(NNSG3dResDictEntryHeader *a0, u32 a1) {
     return *(s32 *) &a0->mData[a0->mSizeUnit * a1];
 }
 
-void func_01ffe698(NNSG3dRS *a0, s32 a1) {
+void func_01ffe698(NNSG3dRS *a0, u32 a1) {
     s32 v1;
     s32 v2;
     NNSG3dJntAnmResult *v4;

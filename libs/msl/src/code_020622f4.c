@@ -7,12 +7,12 @@
 static inline s32 func_020623d8_inline(double a0) {
     switch (__HI(a0) & DOUBLE_EXPONENT_MASK) {
         case DOUBLE_EXPONENT_MASK:
-            if ((__HI(a0) & DOUBLE_HIGH_MANTISSA_MASK) != 0 || *(s32 *) &a0 != 0) {
+            if ((__HI(a0) & DOUBLE_HIGH_MANTISSA_MASK) != 0 || __LO(a0) != 0) {
                 return FP_NAN;
             }
             return FP_INFINITE;
         case 0:
-            if ((__HI(a0) & DOUBLE_HIGH_MANTISSA_MASK) != 0 || *(s32 *) &a0 != 0) {
+            if ((__HI(a0) & DOUBLE_HIGH_MANTISSA_MASK) != 0 || __LO(a0) != 0) {
                 return FP_SUBNORMAL;
             }
             return FP_ZERO;
@@ -179,7 +179,7 @@ double func_020623d8(double a0, s32 a1) {
         return a0;
     }
     h = __HI(a0);
-    l = *(s32 *) &a0;
+    l = __LO(a0);
     k = (h & DOUBLE_EXPONENT_MASK) >> 20;
     if (k == 0) {
         if ((l | (h & 0x7fffffff)) == 0) {
@@ -221,7 +221,7 @@ double func_02062318(double a0, s32 *a1) {
 
     h = __HI(a0);
     v = h & 0x7fffffff;
-    l = *(s32 *) &a0;
+    l = __LO(a0);
     *a1 = 0;
     if (v >= DOUBLE_EXPONENT_MASK || (v | l) == 0) {
         return a0;

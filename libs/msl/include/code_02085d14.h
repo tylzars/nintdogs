@@ -3,7 +3,6 @@
 #include "types.h"
 
 #define RES (mgr->mRenderStateEmitter->mResource->mEmitterSettings)
-#define __LO(x) *(int *) &x
 #define SWAP_BYTES(x, y, sz)                                                                                           \
     do {                                                                                                               \
         size_t k = (sz);                                                                                               \

@@ -80,7 +80,7 @@ void NNS_G3dDraw1Mat1Shp(NNSG3dResMdl *resMdl, u32 matId, u32 shpId, BOOL sendMa
     shpBlock = OFFSET_PTR(NNSG3dResShp, resMdl, resMdl->mOfsShp);
     entries = OFFSET_PTR(NNSG3dResDictEntryHeader, &shpBlock->mDict, shpBlock->mDict.mOfsEntry);
     shpData = OFFSET_PTR(NNSG3dResShpData, shpBlock, *DICT_ENTRY(u32, entries, shpId));
-    func_02077928((u8 *) shpData + shpData->mOfsDL, shpData->mSizeDL);
+    func_02077928(OFFSET_PTR(u8, shpData, shpData->mOfsDL), shpData->mSizeDL);
     posScale = resMdl->mInfo.mInvPosScale;
     if (posScale != FIXED12_UNIT) {
         invScale[0] = posScale;

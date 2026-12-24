@@ -50,22 +50,22 @@ struct Unk0213cc00 data_0213cc48 = {
     0x1b171012, {1, 2}, {{{{0x1000, 0, 0}, {0, 0x1000, 0}, {0, 0, 0x1000}}}}, {0, 0, 0}, {0, 0, 0}};
 struct Unk0213cc90 data_0213cc90 = {
     {
-        (s32(*)()) func_02077294,
-        (s32(*)()) func_02077268,
-        (s32(*)()) func_020770dc,
-        (s32(*)()) func_02077004,
-        (s32(*)()) func_02076b18,
-        (s32(*)()) func_020769c4,
+        func_02077294,
+        func_02077268,
+        func_020770dc,
+        func_02077004,
+        func_02076b18,
+        func_020769c4,
     },
-    (s32(*)()) func_0207657c,
+    func_0207657c,
     {
-        (s32(*)()) func_02076244,
-        (s32(*)()) func_02075eac,
-        (s32(*)()) func_02075838,
-        (s32(*)()) func_02075754,
-        (s32(*)()) func_020756e8,
-        (s32(*)()) func_020753c4,
-        (s32(*)()) func_02075030,
+        func_02076244,
+        func_02075eac,
+        func_02075838,
+        func_02075754,
+        func_020756e8,
+        func_020753c4,
+        func_02075030,
     },
 };
 
@@ -183,7 +183,7 @@ void func_020772c0(NNSG3dRenderObj *a0) {
     }
 }
 
-void func_02077294(NNSG3dRS *a0) {
+void func_02077294(NNSG3dRS *a0, u32 a1) {
     NNSG3dSbcCallBackFunc v1;
 
     v1 = a0->mCbVecFunc[0];
@@ -193,7 +193,7 @@ void func_02077294(NNSG3dRS *a0) {
     a0->mC++;
 }
 
-void func_02077268(NNSG3dRS *a0) {
+void func_02077268(NNSG3dRS *a0, u32 a1) {
     NNSG3dSbcCallBackFunc v1;
 
     v1 = a0->mCbVecFunc[1];
@@ -203,7 +203,7 @@ void func_02077268(NNSG3dRS *a0) {
     a0->mFlag |= 0x20;
 }
 
-void func_020770dc(NNSG3dRS *a0) {
+void func_020770dc(NNSG3dRS *a0, u32 a1) {
     u32 v0;
     u32 v1;
 
@@ -231,7 +231,7 @@ void func_020770dc(NNSG3dRS *a0) {
     a0->mC += 3;
 }
 
-void func_02077004(NNSG3dRS *a0) {
+void func_02077004(NNSG3dRS *a0, u32 a1) {
     u32 v0;
     u32 b0;
 
@@ -773,7 +773,7 @@ static inline void func_02075838_inline(void *a0, u32 a1) {
     MIi_CpuClearFast(v0, a0, a1);
 }
 
-void func_02075838(struct Unk02075838 *a0) {
+void func_02075838(NNSG3dRS *a0, u32 a1) {
     struct Unk02075838D *e;
     u32 n;
     u32 m;
@@ -789,10 +789,10 @@ void func_02075838(struct Unk02075838 *a0) {
         MtxFx33 n;
     } s;
 
-    e = (struct Unk02075838D *) ((u8 *) a0->mUnk_04->mUnk_04 + a0->mUnk_04->mUnk_04->mUnk_10);
-    n = a0->mUnk_00[2];
+    e = OFFSET_PTR(struct Unk02075838D, a0->mRenderObj->mResMdl, a0->mRenderObj->mResMdl->mOfsEvpMtx);
+    n = a0->mC[2];
     w = 0;
-    h = a0->mUnk_00 + 3;
+    h = a0->mC + 3;
     func_02075838_inline(&s, sizeof(s));
     func_02077a28();
     reg_G3_MTX_MODE = 0;
@@ -801,10 +801,10 @@ void func_02075838(struct Unk02075838 *a0) {
     reg_G3_MTX_MODE = 2;
     for (i = 0; i < n; i++) {
         j = h[1];
-        m = a0->mUnk_cc[j >> 5] & (1 << (j & 31));
+        m = a0->mIsEvpCached[j >> 5] & (1 << (j & 31));
         c = data_021524c0[j].mUnk_00;
         if (!m) {
-            a0->mUnk_cc[j >> 5] |= 1 << (j & 31);
+            a0->mIsEvpCached[j >> 5] |= 1 << (j & 31);
             reg_G3_MTX_RESTORE = h[0];
             reg_G3_MTX_MODE = 1;
             G3_MultMtx43(&e[j].mUnk_00);
@@ -862,8 +862,8 @@ void func_02075838(struct Unk02075838 *a0) {
     reg_G3_MTX_MODE = 0;
     reg_G3_MTX_RESTORE = 1;
     reg_G3_MTX_MODE = 2;
-    reg_G3_MTX_STORE = a0->mUnk_00[1];
-    a0->mUnk_00 += (a0->mUnk_00[2] + 1) * 3;
+    reg_G3_MTX_STORE = a0->mC[1];
+    a0->mC += (a0->mC[2] + 1) * 3;
 }
 
 static inline void func_02075754_inline(NNSG3dRS *a0, s32 a1, u32 *a2, u32 *a3) {
@@ -878,7 +878,7 @@ static inline void func_02075754_inline(NNSG3dRS *a0, s32 a1, u32 *a2, u32 *a3) 
     }
 }
 
-void func_02075754(NNSG3dRS *a0) {
+void func_02075754(NNSG3dRS *a0, u32 a1) {
     u32 v1;
     u32 v2;
     u8 *v3;
@@ -967,7 +967,7 @@ static inline u32 func_020753c4_inline3(NNSG3dRS *a0, s32 a1, u32 a2) {
     return v5;
 }
 
-void func_020753c4(NNSG3dRS *a0) {
+void func_020753c4(NNSG3dRS *a0, u32 a1) {
     u32 b0;
     u32 b1;
     u32 b2;
@@ -1031,7 +1031,7 @@ void func_020753c4(NNSG3dRS *a0) {
     a0->mC += 3;
 }
 
-void func_02075030(NNSG3dRS *a0) {
+void func_02075030(NNSG3dRS *a0, u32 a1) {
     u32 b0;
     u32 b1;
     u32 b2;

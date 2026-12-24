@@ -10,5 +10,6 @@
 #define FP_SUBNORMAL 5
 
 #define __HI(x) *(1 + (int *) &x)
+#define __LO(x) *(int *) &x
 
 double copysign(double magnitude, double sign);

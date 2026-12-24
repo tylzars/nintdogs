@@ -1,6 +1,7 @@
 #include "code_0207a6a0.h"
 #include "code_020786f4.h"
 #include "code_02078674.h"
+#include "linked_list_add_remove_and_walk.h"
 
 void *NNS_G3dGetResDataByName(const void *dict, const u32 *name);
 s32 func_02067ca0(s32 a0, s32 a1);
@@ -45,7 +46,7 @@ void SetPlttParamaters_(const NNSG3dResTex *pTex, const u32 *pPlttName, NNSG3dMa
     u32 keyOffset;
     u32 base;
 
-    plttEntry = NNS_G3dGetResDataByName((u8 *) pTex + pTex->mPlttInfo.mOfsDict, pPlttName);
+    plttEntry = NNS_G3dGetResDataByName(OFFSET_PTR(void, pTex, pTex->mPlttInfo.mOfsDict), pPlttName);
     keyOffset = (u16) pTex->mPlttInfo.mVramKey;
     base = plttEntry->mOffset;
     if (!(plttEntry->mFlag & 1)) {

@@ -1,6 +1,7 @@
 #include "code_02073090.h"
 #include "sound_player_control.h"
 #include "code_02071e10.h"
+#include "linked_list_add_remove_and_walk.h"
 
 void NNS_SndStrmFreeChannel(NNSSndStrm *stream);
 extern NNSFndList sFreeCommandList;
@@ -153,7 +154,7 @@ BOOL StartSeq(NNSSndSeqPlayer **handle, s32 playerNo, s32 bankNo, s32 playerPrio
         func_020708bc(seqPlayer);
         return FALSE;
     }
-    func_02070840(seqPlayer, (u8 *) seq + seq->mBaseOffset, 0, bank);
+    func_02070840(seqPlayer, OFFSET_PTR(u8, seq, seq->mBaseOffset), 0, bank);
     NNS_SndPlayerSetInitialVolume(handle, info->mParam.mVolume);
     func_02070e4c(handle, info->mParam.mChannelPrio);
     NNS_SndPlayerSetSeqNo(handle, seqNo);
@@ -175,7 +176,7 @@ BOOL StartSeqArc(NNSSndSeqPlayer **handle, s32 playerNo, s32 bankNo, s32 playerP
         func_020708bc(seqPlayer);
         return FALSE;
     }
-    func_02070840(seqPlayer, (u8 *) seqArc + seqArc->mBaseOffset, sound->mOffset, bank);
+    func_02070840(seqPlayer, OFFSET_PTR(u8, seqArc, seqArc->mBaseOffset), sound->mOffset, bank);
     NNS_SndPlayerSetInitialVolume(handle, sound->mParam.mVolume);
     func_02070e4c(handle, sound->mParam.mChannelPrio);
     NNS_SndPlayerSetSeqArcNo(handle, seqArcNo, index);
