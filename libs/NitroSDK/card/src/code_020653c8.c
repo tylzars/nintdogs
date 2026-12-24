@@ -3,7 +3,7 @@
 u32 OS_DisableInterrupts(void);
 u32 OS_RestoreInterrupts(u32 a);
 void WakeupThread(u16 *queue);
-void func_02080ca4(void);
+void OS_Terminate(void);
 
 void UnlockResource(u32 lockId, u32 target) {
     CARDiCommon *common = &gAccessState;
@@ -11,10 +11,10 @@ void UnlockResource(u32 lockId, u32 target) {
 
     enabled = OS_DisableInterrupts();
     if (common->mLockOwner != lockId || common->mLockRef == 0) {
-        func_02080ca4();
+        OS_Terminate();
     } else {
         if (common->mLockTarget != target) {
-            func_02080ca4();
+            OS_Terminate();
         }
         common->mLockRef--;
         if (common->mLockRef == 0) {

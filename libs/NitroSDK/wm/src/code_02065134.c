@@ -4,7 +4,7 @@
 #include "code_0207f07c.h"
 
 void func_02065154(u16 a0) {
-    func_0207f07c(a0);
+    OS_UnlockCard(a0);
     UnlockResource(a0, 1);
 }
 

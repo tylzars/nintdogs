@@ -1,6 +1,6 @@
 #include "code_0207f39c.h"
 
-void func_0207f39c(void *a0) {
+void OSi_IdleThreadProc(void *arg) {
     OS_EnableInterrupts();
     while (TRUE) {
         OS_Halt();

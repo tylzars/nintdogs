@@ -21,7 +21,7 @@ void OS_InitLock(void) {
     }
     gLockInitialized = 1;
     SYSTEM_WORK->mLockInit.mLockFlag = 0;
-    func_0207f244(0x7e, &SYSTEM_WORK->mLockInit, 0);
+    OS_LockByWord(0x7e, &SYSTEM_WORK->mLockInit, 0);
     lockWord = &SYSTEM_WORK->mLockInit;
     if (lockWord->mExtension != 0) {
         do {
@@ -34,6 +34,6 @@ void OS_InitLock(void) {
     MIi_CpuClear32(zero, &SYSTEM_WORK->mLockVramC, 0x28);
     reg_MI_EXMEMCNT |= 0x800;
     reg_MI_EXMEMCNT |= 0x80;
-    func_0207f1a4(0x7e, &SYSTEM_WORK->mLockInit, 0);
-    func_0207f244(0x7f, &SYSTEM_WORK->mLockInit, 0);
+    OS_UnlockByWord(0x7e, &SYSTEM_WORK->mLockInit, 0);
+    OS_LockByWord(0x7f, &SYSTEM_WORK->mLockInit, 0);
 }

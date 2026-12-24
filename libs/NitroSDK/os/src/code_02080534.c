@@ -4,10 +4,10 @@
 #include "console_type_detection.h"
 #include "memory_arena_bounds_and_init.h"
 
-s32 func_02080534(void) {
+s32 OS_InitArenaEx(void) {
     s32 v1;
 
-    OS_SetArenaHi(2, func_020803e0(2));
+    OS_SetArenaHi(2, OS_GetInitArenaHi(2));
     OS_SetArenaLo(2, GetInitArenaLo(2));
     if (data_021540c0 != 0 && SYSTEM_WORK_PTR->mWmBootBuf.mBootType != 2 && (v1 = OS_GetConsoleType() & 3) != 1) {
         return v1;

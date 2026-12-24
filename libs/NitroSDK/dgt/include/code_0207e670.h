@@ -24,12 +24,12 @@ void func_0207e670(DGTHash2Context *a0);
 s32 func_0207e970(DGTHash2Context *a0, const u8 *a1, u32 a2);
 s32 func_0207ea5c(DGTHash2Context *a0, u8 *a1);
 s32 func_0207eb18(DGTHash2Context *a0);
-void func_0207eb80(s32 a0, s32 a1);
-void func_0207ec00(void);
-void func_0207ec10(void);
-void func_0207ec20(void);
-void func_0207ec30(void);
-void func_0207ec40(void);
+void OS_WaitIrq(s32 clear, s32 irqFlags);
+void OSi_IrqTimer3(void);
+void OSi_IrqTimer2(void);
+void OSi_IrqTimer1(void);
+void OSi_IrqTimer0(void);
+void OSi_IrqDma3(void);
 
 struct Unk0207eb80 {
     /* 0000 */ u8 pad_0000[0x3ff8];

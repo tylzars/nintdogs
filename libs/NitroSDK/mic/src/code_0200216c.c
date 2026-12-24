@@ -5,7 +5,7 @@
 #include "console_type_detection.h"
 #include "microphone_result_store_callback.h"
 
-void func_0206d090(void);
+void PXI_Init(void);
 extern u16 micInitialized;
 MICWork micWork;
 
@@ -18,7 +18,7 @@ void MIC_Init(void) {
     micInitialized = 1;
     micWork.mLock = 0;
     micWork.mCallback = 0;
-    func_0206d090();
+    PXI_Init();
     while (PXI_IsCallbackReady(9, 1) == 0) {
     }
     SYSTEM_WORK_PTR->mMicLastAddress = 0;

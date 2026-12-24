@@ -3,7 +3,7 @@
 
 void MI_DmaFill32(u32 dmaNo, void *dest, u32 data, u32 size);
 s32 OS_GetLockID(void);
-void func_02080ca4(void);
+void OS_Terminate(void);
 void MIi_CpuClear32(u32 a0, void *a1, u32 a2);
 
 u16 gDispOn = 1;
@@ -44,7 +44,7 @@ void GX_Init(void) {
     while (gVramLockId == 0) {
         newLockId = OS_GetLockID();
         if (newLockId == -3) {
-            func_02080ca4();
+            OS_Terminate();
         }
         gVramLockId = newLockId;
     }

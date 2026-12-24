@@ -2,10 +2,10 @@
 #include "fifo_callback_and_command_translation.h"
 
 extern u16 OSi_IsInitReset;
-void func_0206d090(void);
+void PXI_Init(void);
 BOOL PXI_IsCallbackReady(s32 fifotag, s32 proc);
 extern vu16 OSi_IsResetOccurred;
-void func_02080ca4(void);
+void OS_Terminate(void);
 
 vu16 OSi_IsResetOccurred;
 u16 OSi_IsInitReset;
@@ -15,7 +15,7 @@ void OS_InitReset(void) {
         return;
     }
     OSi_IsInitReset = 1;
-    func_0206d090();
+    PXI_Init();
     while (PXI_IsCallbackReady(12, 1) == 0) {
     }
     PXI_SetFifoRecvCallback(12, OSi_CommonCallback);
@@ -26,5 +26,5 @@ void OSi_CommonCallback(u32 tag, u32 data) {
         OSi_IsResetOccurred = 1;
         return;
     }
-    func_02080ca4();
+    OS_Terminate();
 }

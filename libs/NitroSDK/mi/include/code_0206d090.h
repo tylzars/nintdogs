@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-void func_0206d090(void);
+void PXI_Init(void);

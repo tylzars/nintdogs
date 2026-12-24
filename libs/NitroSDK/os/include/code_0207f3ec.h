@@ -14,8 +14,8 @@ extern s32 data_02153e68;
 extern SwitchThreadCallback data_02153e74;
 extern OSThread **gCurrentThreadRef;
 
-void func_0207f4a0(OSThread *a0, s32 a1);
-void func_0207f4bc(void);
+void OS_SetThreadStackWarningOffset(OSThread *a0, s32 a1);
+void OSi_RescheduleThread(void);
 
 OSThread *SelectThread(void);
 void OS_WakeupThreadDirect(OSThread *thread);
@@ -24,7 +24,7 @@ void SleepThread(u16 *queue);
 
 extern ThreadSystem gThreadSystem;
 
-void func_0207f6d8(void);
+void OS_ExitThread(void);
 
 void CreateThread(OSThread *thread, void (*proc)(void *), void *arg, void *stackTop, u32 stackSize, u32 priority);
 
@@ -33,4 +33,4 @@ extern ThreadSystem gThreadSystem;
 extern OSThread data_02153f60;
 extern u32 data_02153ff4[200 / 4];
 
-void func_0207f83c(void);
+void OS_InitThread(void);

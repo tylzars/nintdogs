@@ -10,7 +10,7 @@
 
 void PMi_CommonCallback(u32 tag, u32 data, u32 err);
 PMData16 PMi_RegisterBuffer[4];
-void func_0206d090(void);
+void PXI_Init(void);
 u16 gPowerInitialized;
 volatile s32 PMi_SyncFlag;
 BOOL PXI_IsCallbackReady(s32 fifotag, s32 proc);
@@ -33,7 +33,7 @@ void InitPower(void) {
     gPowerInitialized = 1;
     PMi_Work.mLock = 0;
     PMi_Work.mCallback = 0;
-    func_0206d090();
+    PXI_Init();
     while (PXI_IsCallbackReady(8, 1) == 0) {
     }
     PXI_SetFifoRecvCallback(8, PMi_CommonCallback);

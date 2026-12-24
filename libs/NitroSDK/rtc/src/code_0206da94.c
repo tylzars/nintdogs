@@ -5,7 +5,7 @@
 s32 PXI_SendWordByFifo(s32 fifotag, u32 data, BOOL err);
 void RtcCommonCallback(u32 tag, u32 data, BOOL err);
 BOOL PXI_IsCallbackReady(s32 fifotag, s32 proc);
-void func_0206d090(void);
+void PXI_Init(void);
 extern u16 gRtcInitialized;
 RTCWork rtcWork;
 u32 OS_RestoreInterrupts(u32 a);
@@ -37,7 +37,7 @@ void RTC_Init(void) {
     rtcWork.mInterrupt = 0;
     rtcWork.mBuffer[0] = 0;
     rtcWork.mBuffer[1] = 0;
-    func_0206d090();
+    PXI_Init();
     while (PXI_IsCallbackReady(5, 1) == 0) {
     }
     PXI_SetFifoRecvCallback(5, RtcCommonCallback);

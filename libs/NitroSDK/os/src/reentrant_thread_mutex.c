@@ -4,7 +4,7 @@ extern ThreadSystem gThreadSystem;
 u32 OS_RestoreInterrupts(u32 a);
 void SleepThread(u16 *queue);
 u32 OS_DisableInterrupts(void);
-void func_0207ff8c(OSThread *a0, OSMutex *a1);
+void OSi_EnqueueTail(OSThread *a0, OSMutex *a1);
 void DequeueItem(OSThread *thread, OSMutex *mutex);
 void WakeupThread(u16 *queue);
 OSMutex *PopThreadMutex(OSThread *thread);
@@ -24,7 +24,7 @@ void LockMutex(OSMutex *mutex) {
         if (mutex->mHolder == 0) {
             mutex->mHolder = currentThread;
             mutex->mLockCount = mutex->mLockCount + 1;
-            func_0207ff8c(currentThread, mutex);
+            OSi_EnqueueTail(currentThread, mutex);
             break;
         }
         if (mutex->mHolder == currentThread) {

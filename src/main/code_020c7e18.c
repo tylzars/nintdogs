@@ -184,7 +184,7 @@ s32 func_020c7fa4(struct Unk020c7c48W *a0, s32 a1, s32 a2) {
         v1 = func_020c7b00(a0, a1, a2);
         do {
             func_020c7c48(a0);
-            func_0207eb80(1, 1);
+            OS_WaitIrq(1, 1);
             func_020c7bb0(a0);
         } while (a0->mUnk_00 != 4);
     }

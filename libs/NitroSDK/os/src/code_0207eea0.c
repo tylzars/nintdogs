@@ -27,9 +27,8 @@ void (*func_0207eea0(u32 a0))(u32) {
 #pragma section DTCM begin
 u32 OSi_IrqThreadQueue = 0;
 void (*OS_IRQTable[22])(void) = {
-    func_0207ed1c, func_0207ed1c, func_0207ed1c, func_0207ec30, func_0207ec20, func_0207ec10,
-    func_0207ec00, func_0207ed1c, func_0207ec70, func_0207ec60, OSi_IrqDma2,   func_0207ec40,
-    func_0207ed1c, func_0207ed1c, func_0207ed1c, func_0207ed1c, func_0207ed1c, func_0207ed1c,
-    func_0207ed1c, func_0207ed1c, func_0207ed1c, func_0207ed1c,
+    OS_IrqDummy, OS_IrqDummy, OS_IrqDummy, OSi_IrqTimer0, OSi_IrqTimer1, OSi_IrqTimer2, OSi_IrqTimer3, OS_IrqDummy,
+    OSi_IrqDma0, OSi_IrqDma1, OSi_IrqDma2, OSi_IrqDma3,   OS_IrqDummy,   OS_IrqDummy,   OS_IrqDummy,   OS_IrqDummy,
+    OS_IrqDummy, OS_IrqDummy, OS_IrqDummy, OS_IrqDummy,   OS_IrqDummy,   OS_IrqDummy,
 };
 #pragma section DTCM end

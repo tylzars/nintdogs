@@ -8,43 +8,43 @@
 
 s32 data_02153e00;
 
-void func_0207ec40(void) {
+void OSi_IrqDma3(void) {
     OSi_IrqCallback(3);
 }
 
-void func_0207ec30(void) {
+void OSi_IrqTimer0(void) {
     OSi_IrqCallback(4);
 }
 
-void func_0207ec20(void) {
+void OSi_IrqTimer1(void) {
     OSi_IrqCallback(5);
 }
 
-void func_0207ec10(void) {
+void OSi_IrqTimer2(void) {
     OSi_IrqCallback(6);
 }
 
-void func_0207ec00(void) {
+void OSi_IrqTimer3(void) {
     OSi_IrqCallback(7);
 }
 
-void func_0207eb80(s32 a0, s32 a1) {
+void OS_WaitIrq(s32 clear, s32 irqFlags) {
     u32 v1 = OS_DisableInterrupts();
     struct Unk0207eb80 *v3;
     u32 *v2;
 
-    if (a0 != 0) {
-        ((struct Unk0207eb80 *) HW_DTCM)->mUnk_3ff8 &= ~a1;
+    if (clear != 0) {
+        ((struct Unk0207eb80 *) HW_DTCM)->mUnk_3ff8 &= ~irqFlags;
     }
     OS_RestoreInterrupts(v1);
     v3 = (struct Unk0207eb80 *) HW_DTCM;
-    if ((a1 & v3->mUnk_3ff8) != 0) {
+    if ((irqFlags & v3->mUnk_3ff8) != 0) {
         return;
     }
     v2 = &v3->mUnk_3ff8;
     do {
         SleepThread((u16 *) &OSi_IrqThreadQueue);
-    } while ((a1 & *v2) == 0);
+    } while ((irqFlags & *v2) == 0);
 }
 
 s32 func_0207eb18(DGTHash2Context *a0) {

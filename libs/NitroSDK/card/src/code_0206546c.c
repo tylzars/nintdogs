@@ -2,7 +2,7 @@
 #include "code_020653c8.h"
 
 u32 OS_RestoreInterrupts(u32 a);
-void func_02080ca4(void);
+void OS_Terminate(void);
 void SleepThread(u16 *queue);
 u32 OS_DisableInterrupts(void);
 
@@ -13,7 +13,7 @@ void LockResource(u32 lockId, u32 target) {
     enabled = OS_DisableInterrupts();
     if (common->mLockOwner == lockId) {
         if (common->mLockTarget != target) {
-            func_02080ca4();
+            OS_Terminate();
         }
     } else {
         if (common->mLockOwner != -3) {

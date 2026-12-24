@@ -112,7 +112,7 @@ SNDCommand *func_020c58a0(u32 a0) {
     SNDCommand *v2;
     SNDCommand *v3;
 
-    if (func_0207fd10() != 0) {
+    if (OS_IsRunOnEmulator() != 0) {
         return 0;
     }
     v1 = AllocCommand();
@@ -333,7 +333,7 @@ void PxiFifoCallback(u32 tag, u32 data) {
 
 void func_020c53a8(void) {
     PXI_SetFifoRecvCallback(7, (PXIFifoCallback) PxiFifoCallback);
-    if (func_0207fd10() != 0) {
+    if (OS_IsRunOnEmulator() != 0) {
         return;
     }
     if (PXI_IsCallbackReady(7, 1) != 0) {

@@ -3,7 +3,7 @@
 #include "touch_panel_calibration_and_sampling.h"
 
 extern TouchPanelState gTouchPanelState;
-void func_02080ca4(void);
+void OS_Terminate(void);
 
 void TPi_TpCallback(u32 tag, u32 data, BOOL err) {
     u32 command;
@@ -82,7 +82,7 @@ void TPi_TpCallback(u32 tag, u32 data, BOOL err) {
             }
             break;
         default:
-            func_02080ca4();
+            OS_Terminate();
             break;
     }
 }

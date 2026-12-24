@@ -42,7 +42,7 @@ s32 func_02063fc0(struct Unk02063fc0V *a0, u32 a1, s32 a2) {
         wmInitialized = 0;
         return 6;
     }
-    func_0206d090();
+    PXI_Init();
     if (PXI_IsCallbackReady(0xa, 1) == 0) {
         wmInitialized = 0;
         return 4;
@@ -202,7 +202,7 @@ done:
 
 void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);
 PortRecvCallback gWirelessPortEvent;
-void func_02080ca4(void);
+void OS_Terminate(void);
 void MIi_CpuCopy16(const void *srcp, void *destp, s32 size);
 void DC_StoreRange(const void *startAddr, u32 nBytes);
 s32 WM_Finish(void);
@@ -236,7 +236,7 @@ void ReceiveWirelessFifo(u32 tag, WirelessMessage *message, s32 error) {
     if (message->mCommand >= 0x29) {
         if (message->mCommand == 0x80) {
             if (message->mResultCode == 0x13) {
-                func_02080ca4();
+                OS_Terminate();
             }
             if (wm9buf->mIndicationCallback != 0) {
                 wm9buf->mIndicationCallback(message);

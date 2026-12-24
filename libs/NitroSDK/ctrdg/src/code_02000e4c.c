@@ -14,6 +14,6 @@ void func_02000e4c(s32 a0, s32 a1) {
             CTRDG_TerminateForPulledOut();
         }
     } else {
-        func_02080ca4();
+        OS_Terminate();
     }
 }

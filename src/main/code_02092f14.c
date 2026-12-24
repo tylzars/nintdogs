@@ -49,7 +49,7 @@ void func_02092f14(struct Unk02093bc4 *a0, s16 *a1, u32 a2) {
     for (v12 = 0; v12 < a2; a1 += v2, v12 += v2) {
         x = 0;
         if (v11 >= 30) {
-            func_02080ca4();
+            OS_Terminate();
         }
         if (a2 - v12 >= 128) {
             func_02094204(a1);

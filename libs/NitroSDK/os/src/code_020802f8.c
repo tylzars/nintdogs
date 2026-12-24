@@ -4,8 +4,8 @@
 
 s32 data_021540c0;
 
-void *func_020803e0(s32 a0) {
-    switch (a0) {
+void *OS_GetInitArenaHi(s32 arenaId) {
+    switch (arenaId) {
         case 0:
             return (void *) 0x23e0000;
         case 2:

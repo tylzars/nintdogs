@@ -14,7 +14,7 @@ SwitchThreadCallback data_02153e74;
 s32 data_02153e68;
 u32 data_02153e70;
 
-void func_0207f83c(void) {
+void OS_InitThread(void) {
     s32 i;
     u8 *v1;
     s32 v2;
@@ -54,14 +54,14 @@ void func_0207f83c(void) {
     gThreadSystem.mUnk_04 = 0;
     SYSTEM_WORK_PTR->mUnk_3a0 = &gThreadSystem;
     SetSwitchThreadCallback(0);
-    CreateThread(&gIdleThread, func_0207f39c, 0, data_02153ff4 + 200 / 4, 200, 31);
+    CreateThread(&gIdleThread, OSi_IdleThreadProc, 0, data_02153ff4 + 200 / 4, 200, 31);
     gIdleThread.mPriority = 32;
     gIdleThread.mState = 1;
 }
 
 extern ThreadSystem gThreadSystem;
 u32 OS_RestoreInterrupts(u32 a);
-void func_0207f6d8(void);
+void OS_ExitThread(void);
 u32 OS_DisableInterrupts(void);
 void ThreadInitContext(OSThread *a, void (*b)(void *), u8 *c);
 void MIi_CpuClear32(u32 a0, void *a1, u32 a2);
@@ -92,7 +92,7 @@ void CreateThread(OSThread *thread, void (*proc)(void *), void *arg, void *stack
     thread->mExitQueue = 0;
     ThreadInitContext(thread, proc, top - 4);
     thread->mR0 = (u32) arg;
-    thread->mLr = func_0207f6d8;
+    thread->mLr = OS_ExitThread;
     z = 0;
     MIi_CpuClear32(z, stackBottom + 4, stackSize - 8);
     thread->mQueue = 0;
@@ -103,7 +103,7 @@ void CreateThread(OSThread *thread, void (*proc)(void *), void *arg, void *stack
 
 extern ThreadSystem gThreadSystem;
 
-void func_0207f6d8(void) {
+void OS_ExitThread(void) {
     OSThread *v1;
 
     OS_DisableInterrupts();
@@ -113,12 +113,12 @@ void func_0207f6d8(void) {
     gThreadSystem.mThreadTable[v1->mId] = 0;
     v1->mState = 2;
     WakeupThread(&v1->mExitQueue);
-    func_0207f4bc();
-    func_02080ca4();
+    OSi_RescheduleThread();
+    OS_Terminate();
 }
 
 u32 OS_DisableInterrupts(void);
-void func_0207f4bc(void);
+void OSi_RescheduleThread(void);
 u32 OS_RestoreInterrupts(u32 a);
 extern ThreadSystem gThreadSystem;
 
@@ -130,7 +130,7 @@ void SleepThread(u16 *queue) {
         *queue |= (u16) (1 << thread->mId);
     }
     thread->mState = 0;
-    func_0207f4bc();
+    OSi_RescheduleThread();
     OS_RestoreInterrupts(enabled);
 }
 
@@ -148,7 +148,7 @@ void WakeupThread(u16 *queue) {
             thread = thread->mNext;
         }
         *queue = 0;
-        func_0207f4bc();
+        OSi_RescheduleThread();
     }
     OS_RestoreInterrupts(enabled);
 }
@@ -157,7 +157,7 @@ void OS_WakeupThreadDirect(OSThread *thread) {
     u32 enabled = OS_DisableInterrupts();
 
     thread->mState = 1;
-    func_0207f4bc();
+    OSi_RescheduleThread();
     OS_RestoreInterrupts(enabled);
 }
 
@@ -174,7 +174,7 @@ u32 data_02153ff4[200 / 4];
 
 OSThread gIdleThread;
 
-void func_0207f4bc(void) {
+void OSi_RescheduleThread(void) {
     OSThread *v2;
     OSThread *v3;
     ThreadSystem *v1 = &gThreadSystem;
@@ -204,7 +204,7 @@ void func_0207f4bc(void) {
     OS_LoadContext(v3);
 }
 
-void func_0207f4a0(OSThread *a0, s32 a1) {
+void OS_SetThreadStackWarningOffset(OSThread *a0, s32 a1) {
     a0->mStackWarningOffset = a1;
     *(u32 *) (a0->mStackBottom + a0->mStackWarningOffset) = 0x597dfbd9;
 }
@@ -236,7 +236,7 @@ s32 SetThreadPriority(OSThread *thread, u32 priority) {
         }
         thread->mPriority = priority;
         InsertThreadToList(thread);
-        func_0207f4bc();
+        OSi_RescheduleThread();
     }
     OS_RestoreInterrupts(enabled);
     return 1;

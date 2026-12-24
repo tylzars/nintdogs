@@ -2,5 +2,5 @@
 
 #include "types.h"
 
-void func_0207ec60(void);
-void func_0207ec70(void);
+void OSi_IrqDma1(void);
+void OSi_IrqDma0(void);

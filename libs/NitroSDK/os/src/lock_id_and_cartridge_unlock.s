@@ -1,8 +1,8 @@
     .text
     .arm
-    .extern func_0207f104
+    .extern OS_UnlockCartridge
 
-// Jumps to func_0207f104 with r0 unchanged; that routine returns to this one's caller.
+// Jumps to OS_UnlockCartridge with r0 unchanged; that routine returns to this one's caller.
     .global OS_UnLockCartridge
     .type OS_UnLockCartridge, @function
 OS_UnLockCartridge:
@@ -11,7 +11,7 @@ OS_UnLockCartridge:
     bx r1
 OS_UnLockCartridge_target:
     // the routine jumped to
-    .word func_0207f104
+    .word OS_UnlockCartridge
     .size OS_UnLockCartridge, . - OS_UnLockCartridge
 
 // Finds the highest set bit of the first of two 32-bit words (the second when the first is zero): returns 0x40 + bit

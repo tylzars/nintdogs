@@ -4,11 +4,11 @@
 #include "lock_word_and_bus_ownership.h"
 #include "registers.h"
 
-void func_02080ca4(void);
+void OS_Terminate(void);
 s32 OS_GetLockID(void);
 void CpuSet(void *a, void *b, u32 c);
 u32 OS_DisableInterrupts(void);
-s32 func_0207f0e4(u16 a0);
+s32 OS_TryLockCartridge(u16 a0);
 u32 OS_RestoreInterrupts(u32 a);
 u16 OS_ReadOwnerOfLockWord(OSLockWord *lockp);
 s32 OS_UnLockCartridge(u16 a);
@@ -16,7 +16,7 @@ s32 PXI_SendWordByFifo(s32 fifotag, u32 data, BOOL err);
 
 void CTRDG_TerminateForPulledOut(void) {
     CTRDGi_SendtoPxi(2);
-    func_02080ca4();
+    OS_Terminate();
 }
 
 void CTRDGi_InitCommon(void) {
@@ -80,7 +80,7 @@ void CTRDGi_LockByProcessor(u16 lockID, CTRDGLockByProc *info) {
         if (info->mUnk_00 != 0) {
             return;
         }
-        if (func_0207f0e4(lockID) == 0) {
+        if (OS_TryLockCartridge(lockID) == 0) {
             return;
         }
         OS_RestoreInterrupts(info->mUnk_04);

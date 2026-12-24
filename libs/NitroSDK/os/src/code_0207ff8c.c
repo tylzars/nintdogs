@@ -4,22 +4,22 @@
 #include "thread_creation_and_scheduling.h"
 #include "code_0207f3ec.h"
 
-s32 func_0207ffb4(OSMutex *a0) {
+s32 OS_TryLockMutex(OSMutex *mutex) {
     s32 v1;
     OSThread *v2;
     OSThread *v3;
     s32 v4;
 
     v1 = OS_DisableInterrupts();
-    v2 = a0->mHolder;
+    v2 = mutex->mHolder;
     v3 = gThreadSystem.mCurrent;
     if (v2 == 0) {
-        a0->mHolder = v3;
+        mutex->mHolder = v3;
         v4 = 1;
-        a0->mLockCount = a0->mLockCount + 1;
+        mutex->mLockCount = mutex->mLockCount + 1;
     } else if (v2 == v3) {
         v4 = 1;
-        a0->mLockCount = a0->mLockCount + 1;
+        mutex->mLockCount = mutex->mLockCount + 1;
     } else {
         v4 = 0;
     }
@@ -27,16 +27,16 @@ s32 func_0207ffb4(OSMutex *a0) {
     return v4;
 }
 
-void func_0207ff8c(OSThread *a0, OSMutex *a1) {
+void OSi_EnqueueTail(OSThread *thread, OSMutex *mutex) {
     OSMutex *v1;
 
-    v1 = a0->mMutexQueue.mTail;
+    v1 = thread->mMutexQueue.mTail;
     if (!v1) {
-        a0->mMutexQueue.mHead = a1;
+        thread->mMutexQueue.mHead = mutex;
     } else {
-        a0->mMutexQueue.mHead->mNext = a1;
+        thread->mMutexQueue.mHead->mNext = mutex;
     }
-    a1->mPrev = v1;
-    a1->mNext = 0;
-    a0->mMutexQueue.mTail = a1;
+    mutex->mPrev = v1;
+    mutex->mNext = 0;
+    thread->mMutexQueue.mTail = mutex;
 }

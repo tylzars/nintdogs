@@ -333,7 +333,7 @@ void func_02005928(void) {
 s32 func_020058f0(void) {
     s32 v1;
 
-    func_0207eb80(1, 1);
+    OS_WaitIrq(1, 1);
     GX_DispOn();
     v1 = reg_GXS_DB_DISPCNT | 0x10000;
     reg_GXS_DB_DISPCNT = v1;
@@ -1122,7 +1122,7 @@ s32 func_02003fa4(void) {
     v9 = v8 * 0xfa00;
     v7->mUnk_d4 = _ll_udiv(v9, 0x82ea, 0);
     for (v10 = 0; v10 < data_0214cd98->mUnk_00.mUnk_00[0]; v10++) {
-        func_0207eb80(1, 1);
+        OS_WaitIrq(1, 1);
     }
     v11 = data_0214d758.mUnk_0c;
     if (v11 != 0) {

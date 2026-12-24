@@ -4,4 +4,4 @@
 
 s32 OS_SetProtectionRegion1(s32 a0);
 
-s32 func_02080534(void);
+s32 OS_InitArenaEx(void);

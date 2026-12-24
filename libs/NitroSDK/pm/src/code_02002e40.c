@@ -96,7 +96,7 @@ void func_02003250(struct Unk02003250Z *a0) {
                 v2 = v3;
             }
         }
-        func_0207eb80(1, 1);
+        OS_WaitIrq(1, 1);
     } while (v1 == 0);
     if (func_02068d30() == 0) {
         GX_SetBankForBG(4);
@@ -131,7 +131,7 @@ void func_0200313c(void) {
     InitOs();
     data_0214cd5c.mUnk_04 = OS_GetTick();
     data_0214cd5c.mUnk_00 = gThreadSystem.mCurrent;
-    func_0207f4a0(data_0214cd5c.mUnk_00, 0x100);
+    OS_SetThreadStackWarningOffset(data_0214cd5c.mUnk_00, 0x100);
     func_020808b0((void (*)()) func_02003250, 0);
     func_020801ac();
     OS_InitTick();

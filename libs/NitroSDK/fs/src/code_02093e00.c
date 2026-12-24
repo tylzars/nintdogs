@@ -90,7 +90,7 @@ static inline void func_0209464c_inline(s32 *a0, s32 a1) {
         v4 = v3;
         while (v4 <= v1) {
             if (v4 == 0) {
-                func_02080ca4();
+                OS_Terminate();
             }
             v1 -= v4;
             v4 /= 2;
@@ -101,7 +101,7 @@ static inline void func_0209464c_inline(s32 *a0, s32 a1) {
 
 void func_0209464c(s32 *a0, s32 a1) {
     if (a1 > 128) {
-        func_02080ca4();
+        OS_Terminate();
     }
     func_0209464c_inline(a0, a1);
 }

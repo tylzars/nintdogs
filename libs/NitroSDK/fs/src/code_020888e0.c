@@ -3,7 +3,7 @@
 
 void func_0208022c(const void *a0, u32 a1);
 extern OverlayDigest SDK_OVERLAY_DIGEST_END;
-void func_02080ca4(void);
+void OS_Terminate(void);
 s32 FSi_GetOverlayBinarySize(FSOverlayInfo *info);
 extern OverlayDigest gOverlayDigests[];
 void MI_CpuFill8(void *dstp, u32 data, u32 size);
@@ -26,7 +26,7 @@ void FS_StartOverlay(FSOverlayInfo *info) {
         }
         if (isValid == 0) {
             MI_CpuFill8(info->mRamAddress, 0, binarySize);
-            func_02080ca4();
+            OS_Terminate();
             return;
         }
     }

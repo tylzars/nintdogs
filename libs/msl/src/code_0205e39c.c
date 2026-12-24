@@ -35,7 +35,7 @@ static inline u32 func_0205e3e8_inline(void) {
 }
 
 static inline void func_0205e3e8_inline2(s32 a0) {
-    if (func_0207ffb4(&data_0214dbe0[a0]) == 0) {
+    if (OS_TryLockMutex(&data_0214dbe0[a0]) == 0) {
         data_0214db98[a0] = gThreadSystem.mCurrent->mId;
         data_0214dbbc[a0] = 1;
     } else if (data_0214db98[a0] == func_0205e3e8_inline()) {

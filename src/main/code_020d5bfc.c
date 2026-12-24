@@ -396,7 +396,7 @@ void func_020d5c40(void) {
             if (v1 != 0 && IsMultiBootParentInactive() != 0) {
                 CARD_TerminateForPulledOut();
             }
-            func_0207eb80(1, 1);
+            OS_WaitIrq(1, 1);
         }
     }
     func_02007040();
