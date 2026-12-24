@@ -3,6 +3,7 @@
 #include "types.h"
 #include "code_020742bc.h"
 #include "model_draw_state.h"
+#include "code_020742bc.h"
 
 struct Unkov009_0215a47cX;
 

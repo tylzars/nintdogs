@@ -8,7 +8,7 @@ void TPi_TpCallback(u32 tag, u32 data, BOOL err);
 void func_0206d090(void);
 BOOL PXI_IsCallbackReady(s32 fifotag, s32 proc);
 extern u16 gTouchPanelInitialized;
-extern TouchPanelSamplingState gTouchPanelState;
+extern TouchPanelState gTouchPanelState;
 
 u16 gTouchPanelInitialized;
 
@@ -18,12 +18,12 @@ void TP_Init(void) {
     }
     gTouchPanelInitialized = 1;
     func_0206d090();
-    gTouchPanelState.mUnk_32 = 0;
+    gTouchPanelState.mState = 0;
     gTouchPanelState.mBusyFlags = 0;
-    gTouchPanelState.mSampleIndex = 0;
+    gTouchPanelState.mAutoSampleIndex = 0;
     gTouchPanelState.mCallback = 0;
-    gTouchPanelState.mSamplingBuffer = 0;
-    gTouchPanelState.mCalibrationSet = 0;
+    gTouchPanelState.mAutoSampleBuffer = 0;
+    gTouchPanelState.mCalibrated = 0;
     gTouchPanelState.mErrorFlags = 0;
     while (PXI_IsCallbackReady(6, 1) == 0) {
     }

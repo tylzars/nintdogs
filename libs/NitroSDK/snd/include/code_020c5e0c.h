@@ -9,7 +9,7 @@
 // A simple instrument: mWave, then the pair mSecondPair and the halfword mLastHalfword, copied unchanged.
 typedef struct InstSimple {
     /* 00 */ UnsignedHalfwordPair mWave;
-    /* 04 */ UnsignedHalfwordPair mKeyAndEnvelope;
+    /* 04 */ InstKeyAndEnvelope mKeyAndEnvelope;
     /* 08 */ u16 mReleaseAndPan;
 } InstSimple;
 

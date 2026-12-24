@@ -16,9 +16,9 @@ struct Unk020986c8 {
 
 void func_02098bac(u32 a0, s32 a1, s32 a2) {
     struct Unk02071ce4 *v1;
-    struct Unk02071ae4 *v2;
-    struct Unk02098bacZ *v3;
-    struct Unk02098bacZ b8;
+    SNDBankData *v2;
+    SNDInstData *v3;
+    SNDInstData b8;
 
     func_02097a2c((struct Unk02097a2c *) a0, 2, 0, 0x1f40, 0, data_0213d1ac);
     v1 = (struct Unk02071ce4 *) ArcGetBankInfo(a1);
@@ -31,17 +31,17 @@ void func_02098bac(u32 a0, s32 a1, s32 a2) {
     }
     func_020c629c(v2, a2, 0x3c, &b8);
     v3 = &b8;
-    v3->mUnk_00 = 4;
-    b8.mUnk_02 = a0;
-    b8.mUnk_04 = a0 >> 0x10;
-    b8.mUnk_06 = 0x3c;
+    v3->mType = 4;
+    b8.mWave.mFirst = a0;
+    b8.mWave.mSecond = a0 >> 0x10;
+    b8.mKeyAndEnvelope.mUnk_00 = 0x3c;
     func_020c608c(v2, a2, 0x3c, v3);
 }
 
 static inline void func_020986c8_inline(void *a0, s32 a1, s32 a2, s32 a3) {
     NNSSndArcBankInfo *v1;
-    void *v2;
-    struct Unk02098bacZ b0;
+    SNDBankData *v2;
+    SNDInstData b0;
 
     v1 = ArcGetBankInfo(a1);
     if (v1 == 0) {
@@ -52,10 +52,10 @@ static inline void func_020986c8_inline(void *a0, s32 a1, s32 a2, s32 a3) {
         return;
     }
     func_020c629c(v2, a2, a3, &b0);
-    b0.mUnk_00 = 4;
-    b0.mUnk_02 = (u32) a0 & 0xffff;
-    b0.mUnk_04 = (u32) a0 >> 0x10;
-    b0.mUnk_06 = a3;
+    b0.mType = 4;
+    b0.mWave.mFirst = (u32) a0 & 0xffff;
+    b0.mWave.mSecond = (u32) a0 >> 0x10;
+    b0.mKeyAndEnvelope.mUnk_00 = a3;
     func_020c608c(v2, a2, a3, &b0);
 }
 

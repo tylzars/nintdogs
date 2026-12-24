@@ -14,11 +14,8 @@ struct Unk020b3ea4;
 struct Unk020b3ea4B;
 struct Unk020b3ea4C;
 struct Unk020b3ea4Z;
-struct Unk020b43d0;
 struct Unk020b43d0Y;
-struct Unk020b450c;
 struct Unk020b450cY;
-struct Unk020b4754;
 struct Unk020b4754Y;
 struct Unk020b47fcV;
 struct Unk020b47fcW;
@@ -71,15 +68,6 @@ struct Unk020b3ea4Z {
     /* c */ s32 pad_0c[15];
 };
 
-struct Unk020b43d0 {
-    /* 00 */ struct Unk021399dc mUnk_00;
-    /* 0c */ u8 mUnk_0c[0xc];
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-};
-
 struct Unk020b43d0Y {
     /* 0 */ s32 mUnk_00;
     /* 4 */ s32 mUnk_04;
@@ -87,29 +75,11 @@ struct Unk020b43d0Y {
     /* c */ s32 pad_0c[1];
 };
 
-struct Unk020b450c {
-    /* 00 */ struct Unk021399dc mUnk_00;
-    /* 0c */ u8 mUnk_0c[0xc];
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-};
-
 struct Unk020b450cY {
     /* 0 */ s32 mUnk_00;
     /* 4 */ s32 mUnk_04;
     /* 8 */ s32 mUnk_08;
     /* c */ s32 pad_0c[1];
-};
-
-struct Unk020b4754 {
-    /* 00 */ struct Unk021399dc mUnk_00;
-    /* 0c */ u8 mUnk_0c[0xc];
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
 };
 
 struct Unk020b4754Y {
@@ -172,7 +142,7 @@ void func_020b3ea4(struct Unk020b3ea4 *a0, void *a1, s32 a2, void *a3, s32 a4, s
 void func_020b410c(struct Unk020b2d2c *a0, s32 a1);
 void func_020b4230(void);
 void func_020b4310(struct Unk02067cbcB *a0, struct Unk0206ab00 *a1, s32 a2);
-void func_020b43d0(struct Unk020b43d0 *a0, struct Unk0206ab00 *a1, s32 a2, s32 a3);
-void func_020b450c(struct Unk020b450c *a0, struct Unk0206ab00 *a1, s32 a2);
-void func_020b4754(struct Unk020b4754 *a0, struct Unk0206ab00 *a1);
+void func_020b43d0(struct Unk02067cbcB *a0, struct Unk0206ab00 *a1, s32 a2, s32 a3);
+void func_020b450c(struct Unk02067cbcB *a0, struct Unk0206ab00 *a1, s32 a2);
+void func_020b4754(struct Unk02067cbcB *a0, struct Unk0206ab00 *a1);
 void func_020b47fc(struct Unk020b47fcX *a0, struct Unk020b47fcW *a1, struct Unk020b47fcV *a2);

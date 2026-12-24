@@ -10,10 +10,16 @@ typedef struct UnsignedHalfwordPair {
     /* 02 */ u16 mSecond;
 } UnsignedHalfwordPair;
 
+typedef struct InstKeyAndEnvelope {
+    /* 00 */ u8 mUnk_00;
+    /* 01 */ u8 mUnk_01;
+    /* 02 */ u16 mUnk_02;
+} InstKeyAndEnvelope;
+
 typedef struct SNDInstData {
     /* 00 */ u8 mType;
     /* 02 */ UnsignedHalfwordPair mWave;
-    /* 06 */ UnsignedHalfwordPair mKeyAndEnvelope;
+    /* 06 */ InstKeyAndEnvelope mKeyAndEnvelope;
     /* 0a */ u16 mReleaseAndPan;
 } SNDInstData;
 
@@ -31,7 +37,9 @@ typedef struct SNDWaveArcLink {
 
 // Bank file: four wave archive links, then the instrument offsets that SND_GetNextInstData walks.
 typedef struct SNDBankData {
-    /* 00 */ u8 mUnk_00[0x18];
+    /* 00 */ u8 mUnk_00[8];
+    /* 08 */ u32 mFileSize;
+    /* 0c */ u8 mUnk_0c[0xc];
     /* 18 */ SNDWaveArcLink mWaveArcLink[4];
     /* 38 */ u32 mInstCount;
     /* 3c */ u32 mInstOffset[];

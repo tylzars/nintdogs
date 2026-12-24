@@ -192,10 +192,10 @@ struct Unk0214d750B *func_020070b0(struct Unk0207d42cB **a0) {
     v1->mUnk_1c = v1->mUnk_00;
     v1->mUnk_2c = v1->mUnk_10;
     v1->mUnk_38 = 0;
-    v1->mUnk_3c = 0;
-    v1->mUnk_3e = 0;
-    v1->mUnk_40 = 0;
-    v1->mUnk_42 = 3;
+    v1->mUnk_3c.mX = 0;
+    v1->mUnk_3c.mY = 0;
+    v1->mUnk_3c.mTouch = 0;
+    v1->mUnk_3c.mValidity = 3;
     data_0214d750 = v1;
     return v1;
 }
@@ -208,13 +208,13 @@ s32 func_02007040(void) {
     TP_RequestSamplingAsync();
     if (func_020015c8(&b0) == 0) {
         v1 = data_0214d750;
-        *(TPData *) &v1->mUnk_3c = b0;
+        v1->mUnk_3c = b0;
     }
     v4 = data_0214d750;
     return GetDateAndTimeAsync(v4, &v4->mUnk_10, (RTCCallback) func_020071e0, v4);
 }
 
-void func_02006fd8(struct Unk02006fd8 *a0, s32 a1) {
+void func_02006fd8(TPData *a0, s32 a1) {
     s32 v1;
     struct Unk0214d750B *v3;
 
@@ -224,7 +224,7 @@ void func_02006fd8(struct Unk02006fd8 *a0, s32 a1) {
     }
     v3 = data_0214d750;
     do {
-        ((TPData *) a0)[v1] = *(TPData *) &v3->mUnk_3c;
+        a0[v1] = v3->mUnk_3c;
         v1++;
     } while (v1 < a1);
 }

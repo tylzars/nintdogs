@@ -29,6 +29,7 @@
 #include "main/code_020cba04.h"
 #include "model_set_and_texture_getters.h"
 #include "texture_pattern_anim_lookup.h"
+#include "code_020742bc.h"
 
 u8 data_02142c00[8] = "Unknown";
 s32 data_02159e24;

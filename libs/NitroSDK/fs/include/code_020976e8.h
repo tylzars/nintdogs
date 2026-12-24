@@ -2,9 +2,8 @@
 
 #include "types.h"
 
-struct Unk02071ae4;
+struct Unk02097cdcB;
 struct Unk020978b8B;
-struct Unk02097ac0;
 struct Unk02097a2c;
 struct Unk02097b58Z;
 struct Unk020992dc;
@@ -14,15 +13,6 @@ struct Unk02154e50;
 struct Unk020978b8B {
     /* 0 */ s16 mUnk_00;
     /* 2 */ s8 mUnk_02;
-};
-
-struct Unk02097ac0 {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 pad_01;
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ u16 mUnk_04;
-    /* 6 */ u8 mUnk_06;
-    /* 7 */ u8 pad_07[0x9];
 };
 
 struct Unk02097b58Z {
@@ -57,4 +47,4 @@ void func_02097a2c(struct Unk02097a2c *a0, s32 a1, u8 a2, s32 a3, s32 a4, s32 a5
 s32 func_02097ac0(s32 a0, s32 a1, s32 a2, u32 a3);
 void func_02097b58(s32 a0, struct Unk02154e2c *a1, u32 a2, u32 a3, s32 a4);
 void func_02097c7c(void *a0, s32 a1, s32 a2, s32 a3, s32 a4, u8 a5);
-void func_02097cac(struct Unk02071ae4 *a0, s32 a1, s32 a2, s32 a3, u32 a4, u8 a5);
+void func_02097cac(struct Unk02097cdcB *a0, s32 a1, s32 a2, s32 a3, u32 a4, u8 a5);

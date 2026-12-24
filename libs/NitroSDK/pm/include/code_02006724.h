@@ -3,6 +3,7 @@
 #include "types.h"
 #include "code_02005a68.h"
 #include "screen_data_unpack.h"
+#include "touch_panel_calibration_and_sampling.h"
 
 struct Unk02003798;
 struct Unk020068b4Z;
@@ -11,7 +12,6 @@ struct Unk02073accY;
 struct Unk02006c64B;
 struct Unk02006c64C;
 struct Unk02006cb4;
-struct Unk02006fd8;
 struct Unk02007040Z;
 struct Unk020070b0;
 struct Unk020070b0B;
@@ -152,10 +152,7 @@ struct Unk0214d750B {
     /* 1c */ struct Unk020070b0 mUnk_1c;
     /* 2c */ struct Unk020070b0B mUnk_2c;
     /* 38 */ s32 mUnk_38;
-    /* 3c */ u16 mUnk_3c;
-    /* 3e */ u16 mUnk_3e;
-    /* 40 */ u16 mUnk_40;
-    /* 42 */ u16 mUnk_42;
+    /* 3c */ TPData mUnk_3c;
 };
 
 extern void (*const data_02124d2c[])(void *, s32, u32);
@@ -194,7 +191,7 @@ s32 func_02006ed8(s32 a0);
 s32 func_02006f44(s32 a0);
 s32 func_02006f88(s32 a0);
 s32 func_02006fc0(s32 a0);
-void func_02006fd8(struct Unk02006fd8 *a0, s32 a1);
+void func_02006fd8(TPData *a0, s32 a1);
 s32 func_02007040(void);
 struct Unk0214d750B *func_020070b0(struct Unk0207d42cB **a0);
 s32 func_0200718c(struct Unk020070b0 *a0, struct Unk020070b0B *a1);

@@ -1,13 +1,11 @@
 #include "code_020c608c.h"
-#include "code_0207292c.h"
 #include "code_02063fc0.h"
 #include "code_020c52a8.h"
 #include "code_020c5e0c.h"
 #include "sound_archive_open_and_lookup.h"
 
-s32 func_020c629c(struct Unk02071ae4 *a0, s32 a1, s32 a2, void *a3) {
+s32 func_020c629c(SNDBankData *a0, s32 a1, s32 a2, SNDInstData *a3) {
     s32 i;
-    SNDInstData *v4 = a3;
     InstSimple *v5;
     InstDrumSet *v6;
     InstKeySplit *v7;
@@ -19,22 +17,22 @@ s32 func_020c629c(struct Unk02071ae4 *a0, s32 a1, s32 a2, void *a3) {
         return 0;
     }
     func_020c52bc();
-    if (a1 >= a0->mUnk_38) {
+    if (a1 >= a0->mInstCount) {
         func_020c52a8();
         return 0;
     }
-    v3 = a0->mUnk_3c[a1];
-    v4->mType = v3;
-    switch (v4->mType) {
+    v3 = a0->mInstOffset[a1];
+    a3->mType = v3;
+    switch (a3->mType) {
         case INSTRUMENT_KIND_SIMPLE_FIRST:
         case INSTRUMENT_KIND_SIMPLE_SECOND:
         case INSTRUMENT_KIND_SIMPLE_THIRD:
         case INSTRUMENT_KIND_SIMPLE_FOURTH:
         case INSTRUMENT_KIND_SIMPLE_FIFTH:
             v5 = PTR_AT(InstSimple, a0, (v3 >> 8));
-            v4->mWave = v5->mWave;
-            v4->mKeyAndEnvelope = v5->mKeyAndEnvelope;
-            v4->mReleaseAndPan = v5->mReleaseAndPan;
+            a3->mWave = v5->mWave;
+            a3->mKeyAndEnvelope = v5->mKeyAndEnvelope;
+            a3->mReleaseAndPan = v5->mReleaseAndPan;
             break;
         case INSTRUMENT_KIND_DRUM_SET:
             v6 = PTR_AT(InstDrumSet, a0, (v3 >> 8));
@@ -44,7 +42,7 @@ s32 func_020c629c(struct Unk02071ae4 *a0, s32 a1, s32 a2, void *a3) {
                 func_020c52a8();
                 return 0;
             }
-            *v4 = v6->mInstOffset[a2 - v1];
+            *a3 = v6->mInstOffset[a2 - v1];
             break;
         case INSTRUMENT_KIND_KEY_SPLIT:
             v7 = PTR_AT(InstKeySplit, a0, (v3 >> 8));
@@ -56,7 +54,7 @@ s32 func_020c629c(struct Unk02071ae4 *a0, s32 a1, s32 a2, void *a3) {
                     return 0;
                 }
             }
-            *v4 = v7->mInstOffset[i];
+            *a3 = v7->mInstOffset[i];
             break;
         case 0:
         default:
@@ -67,9 +65,8 @@ s32 func_020c629c(struct Unk02071ae4 *a0, s32 a1, s32 a2, void *a3) {
     return 1;
 }
 
-s32 func_020c608c(struct Unk02071ae4 *a0, s32 a1, s32 a2, void *a3) {
+s32 func_020c608c(SNDBankData *a0, s32 a1, s32 a2, SNDInstData *a3) {
     s32 i;
-    SNDInstData *v4 = a3;
     InstSimple *v5;
     InstDrumSet *v6;
     InstKeySplit *v7;
@@ -81,20 +78,20 @@ s32 func_020c608c(struct Unk02071ae4 *a0, s32 a1, s32 a2, void *a3) {
         return 0;
     }
     func_020c52bc();
-    if (a1 >= a0->mUnk_38) {
+    if (a1 >= a0->mInstCount) {
         func_020c52a8();
         return 0;
     }
-    v3 = a0->mUnk_3c[a1];
+    v3 = a0->mInstOffset[a1];
     switch (v3 & 0xff) {
         case INSTRUMENT_KIND_SIMPLE_FIRST:
         case INSTRUMENT_KIND_SIMPLE_SECOND:
         case INSTRUMENT_KIND_SIMPLE_THIRD:
         case INSTRUMENT_KIND_SIMPLE_FOURTH:
         case INSTRUMENT_KIND_SIMPLE_FIFTH:
-            a0->mUnk_3c[a1] = (v3 & ~0xff) | v4->mType;
+            a0->mInstOffset[a1] = (v3 & ~0xff) | a3->mType;
             v5 = PTR_AT(InstSimple, a0, (v3 >> 8));
-            *v5 = *(InstSimple *) &v4->mWave;
+            *v5 = *(InstSimple *) &a3->mWave;
             break;
         case INSTRUMENT_KIND_DRUM_SET:
             v6 = PTR_AT(InstDrumSet, a0, (v3 >> 8));
@@ -104,7 +101,7 @@ s32 func_020c608c(struct Unk02071ae4 *a0, s32 a1, s32 a2, void *a3) {
                 func_020c52a8();
                 return 0;
             }
-            v6->mInstOffset[a2 - v1] = *v4;
+            v6->mInstOffset[a2 - v1] = *a3;
             break;
         case INSTRUMENT_KIND_KEY_SPLIT:
             v7 = PTR_AT(InstKeySplit, a0, (v3 >> 8));
@@ -116,7 +113,7 @@ s32 func_020c608c(struct Unk02071ae4 *a0, s32 a1, s32 a2, void *a3) {
                     return 0;
                 }
             }
-            v7->mInstOffset[i] = *v4;
+            v7->mInstOffset[i] = *a3;
             break;
         case 0:
         default:
@@ -124,6 +121,6 @@ s32 func_020c608c(struct Unk02071ae4 *a0, s32 a1, s32 a2, void *a3) {
             return 0;
     }
     func_020c52a8();
-    DC_StoreRange(a0, a0->mUnk_08);
+    DC_StoreRange(a0, a0->mFileSize);
     return 1;
 }

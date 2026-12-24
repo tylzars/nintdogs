@@ -7,7 +7,7 @@
 #include "code_020c608c.h"
 #include "sound_archive_open_and_lookup.h"
 
-void func_02097cdc(struct Unk02071ae4 *a0, s32 a1, s32 a2, s32 a3, u32 a4, u8 a5, s32 a6) {
+void func_02097cdc(struct Unk02097cdcB *a0, s32 a1, s32 a2, s32 a3, u32 a4, u8 a5, s32 a6) {
     s32 v2;
     u8 *v6;
     u32 v13;
@@ -32,7 +32,7 @@ void func_02097cdc(struct Unk02071ae4 *a0, s32 a1, s32 a2, s32 a3, u32 a4, u8 a5
     s32 v50;
     s32 v68;
     NNSSndArcBankInfo *v77;
-    struct Unk02071ae4 *v78;
+    SNDBankData *v78;
     struct Unk020978b8B b164;
     s16 b168[2];
     s16 b172[2];
@@ -40,11 +40,11 @@ void func_02097cdc(struct Unk02071ae4 *a0, s32 a1, s32 a2, s32 a3, u32 a4, u8 a5
     s16 b180[2];
     u32 b184[13];
     s32 b236[13];
-    struct Unk02097cdc b288;
-    struct Unk02097cdc b300;
+    SNDInstData b288;
+    SNDInstData b300;
 
     v2 = 0;
-    v6 = ((struct Unk02097cdcB *) a0)->mUnk_320;
+    v6 = a0->mUnk_320;
     b184[0] = 0;
     v7 = (s8 *) a1 + 0xc;
     v8 = (s16 *) (v6 + 0xc);
@@ -69,22 +69,19 @@ void func_02097cdc(struct Unk02071ae4 *a0, s32 a1, s32 a2, s32 a3, u32 a4, u8 a5
             }
             v14 += 2;
         }
-        ((struct Unk02097cdcB *) a0)->mUnk_000[v15++] = v20;
+        a0->mUnk_000[v15++] = v20;
     }
     v28 = 0;
     v29 = 0;
     for (v21 = 0; v21 < 0xc6; v21++) {
         if (v28 == 0) {
-            if (((struct Unk02097cdcB *) a0)->mUnk_000[v21] < 0x3feb &&
-                ((struct Unk02097cdcB *) a0)->mUnk_000[v21 + 1] > 0x3feb &&
-                ((struct Unk02097cdcB *) a0)->mUnk_000[v21 + 2] > 0x3feb) {
+            if (a0->mUnk_000[v21] < 0x3feb && a0->mUnk_000[v21 + 1] > 0x3feb && a0->mUnk_000[v21 + 2] > 0x3feb) {
                 if (v29 != a4) {
                     b184[v29] = v21 * 0xc8;
                 }
                 v28 = 1;
             }
-        } else if (v14 - b184[v29] >= 0x320 && ((struct Unk02097cdcB *) a0)->mUnk_000[v21] < 0x1000 &&
-                   ((struct Unk02097cdcB *) a0)->mUnk_000[v21 + 1] < 0x1000) {
+        } else if (v14 - b184[v29] >= 0x320 && a0->mUnk_000[v21] < 0x1000 && a0->mUnk_000[v21 + 1] < 0x1000) {
             v28 = 0;
             if (v29 != a4) {
                 b236[v29] = v21 * 0xc8;
@@ -176,10 +173,10 @@ void func_02097cdc(struct Unk02071ae4 *a0, s32 a1, s32 a2, s32 a3, u32 a4, u8 a5
                     v78 = ArcGetFileAddress(v77->mFileId);
                     if (v78) {
                         func_020c629c(v78, a3, v63 & 0xff, &b288);
-                        b288.mUnk_00 = 4;
-                        b288.mUnk_02 = (u32) v6 & 0xffff;
-                        b288.mUnk_04 = (u32) v6 >> 0x10;
-                        b288.mUnk_06 = v63;
+                        b288.mType = 4;
+                        b288.mWave.mFirst = (u32) v6 & 0xffff;
+                        b288.mWave.mSecond = (u32) v6 >> 0x10;
+                        b288.mKeyAndEnvelope.mUnk_00 = v63;
                         func_020c608c(v78, a3, v63 & 0xff, &b288);
                     }
                 }
@@ -223,10 +220,10 @@ void func_02097cdc(struct Unk02071ae4 *a0, s32 a1, s32 a2, s32 a3, u32 a4, u8 a5
             v78 = ArcGetFileAddress(v77->mFileId);
             if (v78) {
                 func_020c629c(v78, a3, v13 & 0xff, &b300);
-                b300.mUnk_00 = 4;
-                b300.mUnk_02 = (u32) v6 & 0xffff;
-                b300.mUnk_04 = (u32) v6 >> 0x10;
-                b300.mUnk_06 = v13;
+                b300.mType = 4;
+                b300.mWave.mFirst = (u32) v6 & 0xffff;
+                b300.mWave.mSecond = (u32) v6 >> 0x10;
+                b300.mKeyAndEnvelope.mUnk_00 = v13;
                 func_020c608c(v78, a3, v13 & 0xff, &b300);
             }
         }

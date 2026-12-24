@@ -17,7 +17,7 @@ const s16 data_0212bd1c[90] = {
     0xe4c,  0xfba,  0x114c, 0x1307, 0x14ee, 0x1706, 0x1954, 0x1bdc, 0x1ea5, 0x21b6, 0x2515, 0x28ca, 0x2cdf,
     0x315b, 0x364b, 0x3bb9, 0x41b2, 0x4844, 0x4f7e, 0x5771, 0x602f, 0x69ce, 0x7462, 0x7fff, 0};
 
-void func_02097cac(struct Unk02071ae4 *a0, s32 a1, s32 a2, s32 a3, u32 a4, u8 a5) {
+void func_02097cac(struct Unk02097cdcB *a0, s32 a1, s32 a2, s32 a3, u32 a4, u8 a5) {
     func_02097cdc(a0, a1, a2, a3, a4, a5, 1);
 }
 
@@ -81,8 +81,8 @@ void func_02097b58(s32 a0, struct Unk02154e2c *a1, u32 a2, u32 a3, s32 a4) {
 
 s32 func_02097ac0(s32 a0, s32 a1, s32 a2, u32 a3) {
     NNSSndArcBankInfo *v1;
-    void *v2;
-    struct Unk02097ac0 b0;
+    SNDBankData *v2;
+    SNDInstData b0;
 
     v1 = ArcGetBankInfo(a0);
     if (v1 == 0) {
@@ -93,10 +93,10 @@ s32 func_02097ac0(s32 a0, s32 a1, s32 a2, u32 a3) {
         return 0;
     }
     func_020c629c(v2, a1, a2, &b0);
-    b0.mUnk_00 = 4;
-    b0.mUnk_04 = a3 >> 0x10;
-    b0.mUnk_06 = a2;
-    b0.mUnk_02 = a3;
+    b0.mType = 4;
+    b0.mWave.mSecond = a3 >> 0x10;
+    b0.mKeyAndEnvelope.mUnk_00 = a2;
+    b0.mWave.mFirst = a3;
     func_020c608c(v2, a1, a2, &b0);
     return 1;
 }

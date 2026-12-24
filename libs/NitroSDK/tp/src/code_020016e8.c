@@ -1,6 +1,6 @@
 #include "code_020016e8.h"
 
-extern TouchPanelSamplingState gTouchPanelState;
+extern TouchPanelState gTouchPanelState;
 u32 OS_RestoreInterrupts(u32 a);
 u32 OS_DisableInterrupts(void);
 
@@ -10,7 +10,7 @@ void TP_SetCalibrateParam(const TPCalibrateParam *param) {
     u32 yDotSize;
 
     if (param == 0) {
-        gTouchPanelState.mCalibrationSet = 0;
+        gTouchPanelState.mCalibrated = 0;
         return;
     }
     enabled = OS_DisableInterrupts();
@@ -23,11 +23,11 @@ void TP_SetCalibrateParam(const TPCalibrateParam *param) {
         gTouchPanelState.mCalibration.mXDotSize = param->mXDotSize;
         while (reg_CP_DIVCNT & REG_CP_DIVCNT_BUSY_MASK) {
         }
-        gTouchPanelState.mCalibration.mXDotSizeInverse = reg_CP_DIV_RESULT_L;
+        gTouchPanelState.mCalibration.mXDotSizeInv = reg_CP_DIV_RESULT_L;
     } else {
         gTouchPanelState.mCalibration.mX0 = 0;
         gTouchPanelState.mCalibration.mXDotSize = 0;
-        gTouchPanelState.mCalibration.mXDotSizeInverse = 0;
+        gTouchPanelState.mCalibration.mXDotSizeInv = 0;
     }
     yDotSize = param->mYDotSize;
     if (yDotSize != 0) {
@@ -38,12 +38,12 @@ void TP_SetCalibrateParam(const TPCalibrateParam *param) {
         gTouchPanelState.mCalibration.mYDotSize = param->mYDotSize;
         while (reg_CP_DIVCNT & REG_CP_DIVCNT_BUSY_MASK) {
         }
-        gTouchPanelState.mCalibration.mYDotSizeInverse = reg_CP_DIV_RESULT_L;
+        gTouchPanelState.mCalibration.mYDotSizeInv = reg_CP_DIV_RESULT_L;
     } else {
         gTouchPanelState.mCalibration.mY0 = 0;
         gTouchPanelState.mCalibration.mYDotSize = 0;
-        gTouchPanelState.mCalibration.mYDotSizeInverse = 0;
+        gTouchPanelState.mCalibration.mYDotSizeInv = 0;
     }
     OS_RestoreInterrupts(enabled);
-    gTouchPanelState.mCalibrationSet = 1;
+    gTouchPanelState.mCalibrated = 1;
 }

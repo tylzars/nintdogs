@@ -6,6 +6,7 @@
 #include "matrix_4x3_basic_2.h"
 #include "code_020080c8.h"
 #include "code_0200c0d8.h"
+#include "code_020742bc.h"
 
 struct Unk0200db3c;
 struct Unk020285d8B;

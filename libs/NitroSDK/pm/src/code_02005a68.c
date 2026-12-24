@@ -61,7 +61,7 @@ s32 func_020066b8(s32 a0) {
     return a0;
 }
 
-void func_0200669c(struct Unk0200669c *a0) {
+void func_0200669c(struct Unk0214d624 *a0) {
     a0->mUnk_00 = 0xff;
     a0->mUnk_01 = 0xff;
     a0->mUnk_02 = 0;
@@ -76,7 +76,7 @@ void func_02006678(void) {
 void func_0200658c(void) {
     struct Unk0200658cZ b0;
 
-    func_02006fd8((struct Unk02006fd8 *) (&b0), 1);
+    func_02006fd8((TPData *) (&b0), 1);
     if (b0.mUnk_04 == 0) {
         struct Unk0214d624 v1 = data_0214d624;
 

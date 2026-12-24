@@ -3,7 +3,7 @@
 u32 OS_DisableInterrupts(void);
 s32 PXI_SendWordByFifo(s32 fifotag, u32 data, BOOL err);
 u32 OS_RestoreInterrupts(u32 a);
-extern TouchPanelSamplingState gTouchPanelState;
+extern TouchPanelState gTouchPanelState;
 
 void SendTouchCommand3(u32 a, u32 data) {
     u32 enabled;
@@ -82,9 +82,9 @@ u32 TP_CalcCalibrateParam(TPCalibrateParam *calibrate, u16 rawX1, u16 rawY1, u16
 }
 
 void TP_GetCalibratedPoint(TPData *disp, const TPData *raw) {
-    TouchCalibration *calibration;
+    TPiCalibrateParam *calibration;
 
-    if (gTouchPanelState.mCalibrationSet == 0) {
+    if (gTouchPanelState.mCalibrated == 0) {
         *disp = *raw;
         return;
     }
@@ -96,13 +96,13 @@ void TP_GetCalibratedPoint(TPData *disp, const TPData *raw) {
         disp->mY = 0;
         return;
     }
-    disp->mX = ((s64) ((u16) raw->mX << 2) - calibration->mX0) * calibration->mXDotSizeInverse >> 22;
+    disp->mX = ((s64) ((u16) raw->mX << 2) - calibration->mX0) * calibration->mXDotSizeInv >> 22;
     if (disp->mX < 0) {
         disp->mX = 0;
     } else if (disp->mX > 255) {
         disp->mX = 255;
     }
-    disp->mY = ((s64) ((u16) raw->mY << 2) - calibration->mY0) * calibration->mYDotSizeInverse >> 22;
+    disp->mY = ((s64) ((u16) raw->mY << 2) - calibration->mY0) * calibration->mYDotSizeInv >> 22;
     if (disp->mY < 0) {
         disp->mY = 0;
     } else if (disp->mY > 191) {

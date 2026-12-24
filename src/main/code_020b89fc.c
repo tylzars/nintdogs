@@ -257,17 +257,17 @@ void func_020b89fc(struct Unk020b89fcY *a0, struct Unk020a561c *a1) {
             break;
         case 0x10:
             func_020a7dc0(b256);
-            func_020b4754((struct Unk020b4754 *) &b48, (struct Unk0206ab00 *) b256);
+            func_020b4754((struct Unk02067cbcB *) &b48, (struct Unk0206ab00 *) b256);
             break;
         case 0x11:
             func_020a7dc0(b268);
-            func_020b450c((struct Unk020b450c *) &b48, (struct Unk0206ab00 *) b268,
+            func_020b450c((struct Unk02067cbcB *) &b48, (struct Unk0206ab00 *) b268,
                           ((struct Unk020b89fcS *) func_020a5fcc())->mUnk_70);
             break;
         case 0x12:
             func_020a7dc0(b280);
             v12 = ((struct Unk020b89fcS *) func_020a5fcc())->mUnk_70;
-            func_020b43d0((struct Unk020b43d0 *) (&b48), (struct Unk0206ab00 *) b280, v12, func_020a5d54());
+            func_020b43d0((struct Unk02067cbcB *) (&b48), (struct Unk0206ab00 *) b280, v12, func_020a5d54());
             break;
         case 0x13:
             func_020a7dc0(b292);
@@ -275,7 +275,7 @@ void func_020b89fc(struct Unk020b89fcY *a0, struct Unk020a561c *a1) {
             break;
         case 0x14:
             func_020a7dc0(b304);
-            func_020b4754((struct Unk020b4754 *) &b48, (struct Unk0206ab00 *) b304);
+            func_020b4754((struct Unk02067cbcB *) &b48, (struct Unk0206ab00 *) b304);
             break;
         case 0x15:
             func_02044980(0);
@@ -299,7 +299,7 @@ void func_020b89fc(struct Unk020b89fcY *a0, struct Unk020a561c *a1) {
         case 0x19:
             func_020a7dc0(b328);
             v20 = ((struct Unk020b89fcS *) func_020a5fcc())->mUnk_70;
-            func_020b3a08((struct Unk020b3a08 *) (&b48), (struct Unk0206ab00 *) b328, v20, func_020a5d54());
+            func_020b3a08((struct Unk02067cbcB *) (&b48), (struct Unk0206ab00 *) b328, v20, func_020a5d54());
             break;
         case 0x1a:
             func_020a7dc0(b340);

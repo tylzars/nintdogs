@@ -435,8 +435,8 @@ void func_020d8674(s32 *a0, struct Unk020ca4f4 *a1) {
     if (v1 != 0) {
         v2 = (struct Unk020d8674B *) (func_020caa6c(a0, 0x90, v1));
         if (data_02159e78->mUnk_06 == 0x1f) {
-            func_020782bc((v2->mUnk_1c->mUnk_08), 1, 0x3f000000);
-            func_020782bc((v2->mUnk_1c->mUnk_08), 1, 0x1f0000);
+            func_020782bc(v2->mUnk_1c->mUnk_08, 1, 0x3f000000);
+            func_020782bc(v2->mUnk_1c->mUnk_08, 1, 0x1f0000);
         }
         func_02003908(b0, a0, 4);
         v2->mUnk_88 = 1;

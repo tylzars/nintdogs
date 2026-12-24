@@ -4,6 +4,7 @@
 #include "code_02077618.h"
 #include "linked_list_add_remove_and_walk.h"
 #include "texture_pattern_anim_lookup.h"
+#include "code_020742bc.h"
 
 void func_020782bc(NNSG3dResMdl *a0, s32 a1, s32 a2) {
     u32 v0;

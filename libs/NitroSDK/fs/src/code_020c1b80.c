@@ -390,7 +390,7 @@ void func_020c1d04(struct Unk020ba16cB *a0, struct Unk020a561c *a1) {
             b48[0] = 0;
             b48[1] = 0x3000;
             b48[2] = v2;
-            func_020b43d0((struct Unk020b43d0 *) &b8, (struct Unk0206ab00 *) b48,
+            func_020b43d0((struct Unk02067cbcB *) &b8, (struct Unk0206ab00 *) b48,
                           ((struct Unk020a5fcc *) func_020a5fcc())->mUnk_30.mUnk_18.mUnk_28, v1);
             func_020ba16c((struct Unk020ba16c *) a0, a0, (struct Unk020b31c4 *) &b8, 0x80, 0x80, 0x40);
             break;

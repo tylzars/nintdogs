@@ -5,7 +5,7 @@ s32 func_020015e8(TPData *a0) {
     if ((gTouchPanelState.mErrorFlags & 1) != 0) {
         return 1;
     }
-    *a0 = *(TPData *) &gTouchPanelState.mX;
+    *a0 = gTouchPanelState.mRawSample;
     TP_GetCalibratedPoint(a0, a0);
     return 0;
 }

@@ -56,7 +56,7 @@ void func_020b47fc(struct Unk020b47fcX *a0, struct Unk020b47fcW *a1, struct Unk0
     a0->mUnk_24 = 0x14000;
 }
 
-void func_020b4754(struct Unk020b4754 *a0, struct Unk0206ab00 *a1) {
+void func_020b4754(struct Unk02067cbcB *a0, struct Unk0206ab00 *a1) {
     s32 v1;
     Vec3 *v2;
     s32 v3;
@@ -74,14 +74,14 @@ void func_020b4754(struct Unk020b4754 *a0, struct Unk0206ab00 *a1) {
     b12.mUnk_00 = a0->mUnk_00.mUnk_00.mUnk_00.mUnk_00;
     b12.mUnk_04 = 0;
     b12.mUnk_08 = a0->mUnk_00.mUnk_00.mUnk_00.mUnk_08;
-    func_01ff832c(v3, &b0, (Vec3 *) &b12, (Vec3 *) a0->mUnk_0c);
+    func_01ff832c(v3, &b0, (Vec3 *) &b12, (Vec3 *) &a0->mUnk_0c);
     a0->mUnk_18 = 0;
     a0->mUnk_1c = 0x1000;
     a0->mUnk_20 = 0;
     a0->mUnk_24 = data_0213ed3c;
 }
 
-void func_020b450c(struct Unk020b450c *a0, struct Unk0206ab00 *a1, s32 a2) {
+void func_020b450c(struct Unk02067cbcB *a0, struct Unk0206ab00 *a1, s32 a2) {
     s32 v1;
     Vec3 *v2;
     s32 v3;
@@ -118,7 +118,7 @@ void func_020b450c(struct Unk020b450c *a0, struct Unk0206ab00 *a1, s32 a2) {
     b12.mUnk_00 = a0->mUnk_00.mUnk_00.mUnk_00.mUnk_00;
     b12.mUnk_04 = 0;
     b12.mUnk_08 = a0->mUnk_00.mUnk_00.mUnk_00.mUnk_08;
-    func_01ff832c(v3, &b0, (Vec3 *) &b12, (Vec3 *) a0->mUnk_0c);
+    func_01ff832c(v3, &b0, (Vec3 *) &b12, (Vec3 *) &a0->mUnk_0c);
     v4 = 0;
     a0->mUnk_18 = v4;
     a0->mUnk_1c = 0x1000;
@@ -169,7 +169,7 @@ void func_020b450c(struct Unk020b450c *a0, struct Unk0206ab00 *a1, s32 a2) {
     a0->mUnk_24 = v21;
 }
 
-void func_020b43d0(struct Unk020b43d0 *a0, struct Unk0206ab00 *a1, s32 a2, s32 a3) {
+void func_020b43d0(struct Unk02067cbcB *a0, struct Unk0206ab00 *a1, s32 a2, s32 a3) {
     s32 v1;
     Vec3 *v2;
     s32 v3;
@@ -194,7 +194,7 @@ void func_020b43d0(struct Unk020b43d0 *a0, struct Unk0206ab00 *a1, s32 a2, s32 a
     b12.mUnk_04 = 0;
     b12.mUnk_00 = v4;
     b12.mUnk_08 = a0->mUnk_00.mUnk_00.mUnk_00.mUnk_08;
-    func_01ff832c(v3, &b0, (Vec3 *) &b12, (Vec3 *) a0->mUnk_0c);
+    func_01ff832c(v3, &b0, (Vec3 *) &b12, (Vec3 *) &a0->mUnk_0c);
     a0->mUnk_18 = 0;
     a0->mUnk_1c = 0x1000;
     a0->mUnk_20 = 0;

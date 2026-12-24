@@ -320,8 +320,8 @@ void func_02098e24(void) {
 
 static inline void func_02098c60_inline2(u32 a0, s32 a1, s32 a2, s32 a3) {
     s32 *v1;
-    void *v2;
-    struct Unk02098bacZ b0;
+    SNDBankData *v2;
+    SNDInstData b0;
 
     v1 = (s32 *) ArcGetBankInfo(a1);
     if (!v1) {
@@ -332,10 +332,10 @@ static inline void func_02098c60_inline2(u32 a0, s32 a1, s32 a2, s32 a3) {
         return;
     }
     func_020c629c(v2, a2, a3, &b0);
-    b0.mUnk_00 = 4;
-    b0.mUnk_02 = a0;
-    b0.mUnk_04 = a0 >> 0x10;
-    b0.mUnk_06 = a3;
+    b0.mType = 4;
+    b0.mWave.mFirst = a0;
+    b0.mWave.mSecond = a0 >> 0x10;
+    b0.mKeyAndEnvelope.mUnk_00 = a3;
     func_020c608c(v2, a2, a3, &b0);
 }
 

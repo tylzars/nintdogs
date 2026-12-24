@@ -2,7 +2,7 @@
 #include "console_type_detection.h"
 #include "touch_panel_calibration_and_sampling.h"
 
-extern TouchPanelSamplingState gTouchPanelState;
+extern TouchPanelState gTouchPanelState;
 void func_02080ca4(void);
 
 void TPi_TpCallback(u32 tag, u32 data, BOOL err) {
@@ -23,19 +23,19 @@ void TPi_TpCallback(u32 tag, u32 data, BOOL err) {
         return;
     }
     if (command == 0x10) {
-        gTouchPanelState.mSampleIndex++;
-        if (gTouchPanelState.mSampleIndex >= gTouchPanelState.mBufferSize) {
-            gTouchPanelState.mSampleIndex = 0;
+        gTouchPanelState.mAutoSampleIndex++;
+        if (gTouchPanelState.mAutoSampleIndex >= gTouchPanelState.mAutoSampleBufferCount) {
+            gTouchPanelState.mAutoSampleIndex = 0;
         }
         touchData.halfs[0] = SYSTEM_WORK_PTR->mTouchPanel[0];
-        i = &gTouchPanelState.mSamplingBuffer[gTouchPanelState.mSampleIndex];
+        i = &gTouchPanelState.mAutoSampleBuffer[gTouchPanelState.mAutoSampleIndex];
         touchData.halfs[1] = SYSTEM_WORK_PTR->mTouchPanel[1];
         i->mX = touchData.e.mX;
         i->mY = touchData.e.mY;
         i->mTouch = (u8) touchData.e.mTouch;
         i->mValidity = (u8) touchData.e.mValidity;
         if (gTouchPanelState.mCallback != 0) {
-            gTouchPanelState.mCallback(command, 0, (u8) gTouchPanelState.mSampleIndex);
+            gTouchPanelState.mCallback(command, 0, (u8) gTouchPanelState.mAutoSampleIndex);
         }
         return;
     }
@@ -48,17 +48,17 @@ void TPi_TpCallback(u32 tag, u32 data, BOOL err) {
                 case 0:
                     bufferedData.halfs[0] = SYSTEM_WORK_PTR->mTouchPanel[0];
                     bufferedData.halfs[1] = SYSTEM_WORK_PTR->mTouchPanel[1];
-                    gTouchPanelState.mUnk_32 = 0;
-                    gTouchPanelState.mX = bufferedData.e.mX;
-                    gTouchPanelState.mY = bufferedData.e.mY;
-                    gTouchPanelState.mTouch = (u8) bufferedData.e.mTouch;
-                    gTouchPanelState.mValidity = (u8) bufferedData.e.mValidity;
+                    gTouchPanelState.mState = 0;
+                    gTouchPanelState.mRawSample.mX = bufferedData.e.mX;
+                    gTouchPanelState.mRawSample.mY = bufferedData.e.mY;
+                    gTouchPanelState.mRawSample.mTouch = (u8) bufferedData.e.mTouch;
+                    gTouchPanelState.mRawSample.mValidity = (u8) bufferedData.e.mValidity;
                     break;
                 case 1:
-                    gTouchPanelState.mUnk_32 = 2;
+                    gTouchPanelState.mState = 2;
                     break;
                 case 2:
-                    gTouchPanelState.mUnk_32 = 0;
+                    gTouchPanelState.mState = 0;
                     break;
             }
             gTouchPanelState.mBusyFlags &= ~(1 << command);

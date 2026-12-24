@@ -86,7 +86,7 @@ void func_0208aa98(s32 a0) {
     s16 v7;
     s32 v6;
     s16 v5;
-    struct Unk02071ae4 *v4;
+    struct Unk02097cdcB *v4;
     s32 v3;
     NNSSndHeap *v2;
     s32 v1;
