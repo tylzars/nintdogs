@@ -23,7 +23,7 @@
 #include "data_02129424.h"
 
 void func_0208fd18(s32 a0, s32 a1) {
-    struct Unk0208bad4D *v1;
+    const struct Unk0208bad4D *v1;
 
     if (a0 == 0 && (v1 = data_0213cf48[a1]) && a1 != data_02154300.mUnk_00) {
         if (v1->mUnk_01 == 0x30 && func_0208c9ac(0x1e) != 0) {

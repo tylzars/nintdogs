@@ -23,7 +23,7 @@ struct Unk0208bad4D {
     /* 8 */ struct Unk0208c298 mUnk_08[];
 };
 
-extern struct Unk0208bad4D *data_0213cf48[];
+extern const struct Unk0208bad4D *data_0213cf48[];
 extern struct NNSSndSeqPlayer *data_02154308;
 extern struct NNSSndSeqPlayer *data_0215430c;
 extern struct NNSSndSeqPlayer *data_02154354[];

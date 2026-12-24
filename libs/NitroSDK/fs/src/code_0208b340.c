@@ -113,7 +113,7 @@ s32 func_0208b5c4(struct Unk0208ad24 *a0, s32 a1) {
 
 s32 func_0208b3dc(struct Unk0208ad24 *a0, s32 a1, s32 a2) {
     struct Unk02154300 *v7;
-    struct Unk0208bad4D *v2;
+    const struct Unk0208bad4D *v2;
     s32 v3;
     s32 v4;
     s32 v5;

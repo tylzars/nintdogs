@@ -28,7 +28,7 @@ static inline void func_0208bad4_inline(struct Unk0208bad4V *a0) {
 }
 
 s32 func_0208bad4(struct Unk0208bad4Y *a0, s32 a1) {
-    struct Unk0208bad4D *v1;
+    const struct Unk0208bad4D *v1;
     struct Unk02154300 *v2;
     struct Unk0208bad4V *v3;
     s16 v4;

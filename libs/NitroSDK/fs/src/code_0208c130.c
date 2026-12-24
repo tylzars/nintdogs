@@ -356,7 +356,7 @@ static inline void func_0208cab8_inline(struct NNSSndSeqPlayer **a0, u32 a1, s32
 }
 
 s32 func_0208cab8(s32 a0, s32 a1, s32 a2) {
-    struct Unk0208bad4D *v1;
+    const struct Unk0208bad4D *v1;
     struct Unk02154350 *v2;
     struct Unk020992dcX *v3;
     s16 v4;
@@ -438,7 +438,7 @@ void func_0208c6f8(void) {
     s32 v1;
     struct Unk02154350 *v3;
     struct NNSSndSeqPlayer **v4;
-    struct Unk0208bad4D *v2;
+    const struct Unk0208bad4D *v2;
     s32 v5;
     s16 *v6;
     s32 v7;
@@ -544,7 +544,7 @@ void func_0208c67c(s32 a0) {
 }
 
 s32 func_0208c660(s32 a0) {
-    struct Unk0208bad4D *v1;
+    const struct Unk0208bad4D *v1;
 
     v1 = data_0213cf48[a0];
     return v1 ? v1->mUnk_04 : -1;
@@ -691,7 +691,7 @@ void func_0208c2e4(s32 a0) {
 }
 
 s32 func_0208c298(s32 a0, s32 a1, s32 a2) {
-    struct Unk0208c298 *v1;
+    const struct Unk0208c298 *v1;
     s32 v3;
     enum func_0208c298_enum { func_0208c298_enum_0 } z;
 
@@ -721,7 +721,7 @@ static inline s32 func_0208c250_inline(s32 x, s32 v1, s32 v2) {
 }
 
 s32 func_0208c250(s32 a0, s32 a1, s32 a2) {
-    struct Unk0208c298 *v1;
+    const struct Unk0208c298 *v1;
 
     v1 = &data_0213cf48[a0]->mUnk_08[a1];
     return func_0208c250_inline(v1->mUnk_04 + (a2 >> v1->mUnk_01), -0x8000, 0x7fff);
