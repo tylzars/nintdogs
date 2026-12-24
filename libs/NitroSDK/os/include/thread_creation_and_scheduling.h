@@ -11,8 +11,8 @@ typedef struct OSMutex {
     /* 02 */ u8 pad_02[2];
     /* 04 */ OSThread *mHolder;
     /* 08 */ u32 mLockCount;
-    /* 0c */ struct OSMutex *mNext;
-    /* 10 */ struct OSMutex *mPrev;
+    /* 0c */ struct OSMutex *mPrev;
+    /* 10 */ struct OSMutex *mNext;
 } OSMutex;
 
 // Head and tail of the mutexes a thread holds.

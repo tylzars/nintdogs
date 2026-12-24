@@ -4,19 +4,19 @@
 #include "thread_creation_and_scheduling.h"
 
 void func_02066270(void) {
-    struct Unk0214ec20 *const v1 = &gAccessState;
-    void (*v2)();
+    CARDiCommon *const v1 = &gAccessState;
+    void (*v2)(void *a);
     void *v3;
     s32 v4;
 
-    v2 = v1->mUnk_28;
-    v3 = v1->mUnk_2c;
-    v1->mUnk_00->mResult = 0;
+    v2 = v1->mCallback;
+    v3 = v1->mCallbackArg;
+    v1->mCmd->mResult = 0;
     v4 = OS_DisableInterrupts();
-    v1->mUnk_34 = v1->mUnk_34 & ~0xc;
-    WakeupThread(&v1->mUnk_d4);
-    if ((v1->mUnk_34 & 0x10) != 0) {
-        OS_WakeupThreadDirect(&v1->mUnk_3c);
+    v1->mFlag = v1->mFlag & ~0xc;
+    WakeupThread(&v1->mBusyQ);
+    if ((v1->mFlag & 0x10) != 0) {
+        OS_WakeupThreadDirect(&v1->mThread);
     }
     OS_RestoreInterrupts(v4);
     if (v2 == 0) {

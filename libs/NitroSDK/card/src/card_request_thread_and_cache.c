@@ -1,7 +1,6 @@
 #include "card_request_thread_and_cache.h"
 #include "code_020653c8.h"
 
-extern CARDiCommon gAccessState;
 void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);
 
 u32 ReadFromCache(RomStat *romStat) {

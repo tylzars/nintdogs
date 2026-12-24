@@ -1,7 +1,6 @@
 #include "code_0206546c.h"
 #include "code_020653c8.h"
 
-extern CARDiCommon gAccessState;
 u32 OS_RestoreInterrupts(u32 a);
 void func_02080ca4(void);
 void SleepThread(u16 *queue);

@@ -13,30 +13,30 @@
 CardCommandArg data_0214ea80 __attribute__((aligned(32)));
 u8 data_0214eac0[352];
 
-struct Unk0214ec20 gAccessState;
+CARDiCommon gAccessState;
 s32 data_0214ea60;
 
 void func_020652b4(void) {
-    struct Unk0214ec20 *const v1 = &gAccessState;
+    CARDiCommon *const v1 = &gAccessState;
     s32 v5;
     volatile u32 b8;
 
-    gAccessState.mUnk_08 = CARD_OWNER_NONE;
-    gAccessState.mUnk_0c = 0;
+    gAccessState.mLockOwner = CARD_OWNER_NONE;
+    gAccessState.mLockRef = 0;
     b8 = 0;
-    gAccessState.mUnk_14 = 0;
-    gAccessState.mUnk_00 = &data_0214ea80;
+    gAccessState.mLockTarget = 0;
+    gAccessState.mCmd = &data_0214ea80;
     MIi_CpuClearFast(b8, &data_0214ea80, 0x40);
     func_0208022c(&data_0214ea80, 0x40);
     v5 = func_02080724();
     OS_SetProtectionRegion2(0);
     MI_CpuCopy8((void *) (*(vu16 *) 0x27ffc40 == 2 ? 0x23fe940 : 0x27ffe00), data_0214eac0, 0x160);
     OS_SetProtectionRegion2(v5);
-    v1->mUnk_10 = 0;
-    v1->mUnk_d4 = 0;
-    v1->mUnk_38 = ACCESS_TASK_THREAD_PRIORITY;
-    CreateThread(&v1->mUnk_3c, func_02065598, 0, gAccessState.mUnk_1e0 + 0x400, 0x400, v1->mUnk_38);
-    OS_WakeupThreadDirect(&v1->mUnk_3c);
+    v1->mLockQueue = 0;
+    v1->mBusyQ = 0;
+    v1->mPriority = ACCESS_TASK_THREAD_PRIORITY;
+    CreateThread(&v1->mThread, func_02065598, 0, gAccessState.mUnk_1e0 + 0x400, 0x400, v1->mPriority);
+    OS_WakeupThreadDirect(&v1->mThread);
     PXI_SetFifoRecvCallback(CARD_PXI_TAG, func_020655ec);
     if (*(vu16 *) 0x27ffc40 == 2) {
         return;

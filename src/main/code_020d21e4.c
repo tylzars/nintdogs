@@ -286,7 +286,7 @@ struct Unk020d154c *func_020d28d8(s32 a0, s32 a1) {
     return v1;
 }
 
-void func_020d28b0(s32 a0, void *a1, s32 a2, s32 a3, s32 a4) {
+void func_020d28b0(s32 a0, void *a1, s32 a2, void (*a3)(void *), void *a4) {
     func_02065914(a0, (s32) a1, a2, a3, a4, 1);
 }
 

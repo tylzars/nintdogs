@@ -5,31 +5,31 @@ u32 OS_RestoreInterrupts(u32 a);
 u32 OS_DisableInterrupts(void);
 
 void DequeueItem(OSThread *thread, OSMutex *mutex) {
-    OSMutex *prev = mutex->mPrev;
     OSMutex *next = mutex->mNext;
+    OSMutex *prev = mutex->mPrev;
 
-    if (prev == 0) {
-        thread->mMutexQueue.mTail = next;
-    } else {
-        prev->mNext = next;
-    }
     if (next == 0) {
-        thread->mMutexQueue.mHead = prev;
+        thread->mMutexQueue.mTail = prev;
     } else {
         next->mPrev = prev;
+    }
+    if (prev == 0) {
+        thread->mMutexQueue.mHead = next;
+    } else {
+        prev->mNext = next;
     }
 }
 
 OSMutex *PopThreadMutex(OSThread *thread) {
     OSMutex *head = thread->mMutexQueue.mHead;
-    OSMutex *prev = head->mPrev;
+    OSMutex *next = head->mNext;
 
-    if (prev == 0) {
+    if (next == 0) {
         thread->mMutexQueue.mTail = 0;
     } else {
-        prev->mNext = 0;
+        next->mPrev = 0;
     }
-    thread->mMutexQueue.mHead = prev;
+    thread->mMutexQueue.mHead = next;
     return head;
 }
 

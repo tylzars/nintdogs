@@ -3,7 +3,6 @@
 #include "code_020653c8.h"
 
 u32 ReadFromCache(RomStat *romStat);
-extern CARDiCommon gAccessState;
 
 void ReadCard(RomStat *romStat) {
     CARDiCommon *common = &gAccessState;

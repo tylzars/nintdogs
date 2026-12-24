@@ -435,8 +435,6 @@ s32 func_020d17a8(struct Unk020d154c *a0, s32 *a1, s32 a2, s32 a3) {
     s32 v2;
     s32 v3;
     void *v4;
-    s32 v5;
-    s32 v6;
     s32 v7;
     s32 v8;
 
@@ -446,18 +444,16 @@ s32 func_020d17a8(struct Unk020d154c *a0, s32 *a1, s32 a2, s32 a3) {
     v4 = func_020038a8(a1, (v2 << 1));
     func_02065144(data_02159e34);
     a0->mUnk_00 = a2;
-    v5 = 0;
     a0->mUnk_02 = v1->mUnk_08;
     a0->mUnk_04 = v1->mUnk_04;
     a0->mUnk_08 = a3;
     a0->mUnk_0c = a1;
     a0->mUnk_10[0] = v4;
     a0->mUnk_10[1] = v4 + v2;
-    func_020659e4(a3, a0->mUnk_10[0], v2, v5, v5, 1);
+    func_020659e4(a3, a0->mUnk_10[0], v2, 0, 0, 1);
     func_02065820();
-    v6 = 0;
     v7 = func_020651dc();
-    func_020659e4(a3 + 0x20000, a0->mUnk_10[1], v2, v6, v6, 1);
+    func_020659e4(a3 + 0x20000, a0->mUnk_10[1], v2, 0, 0, 1);
     func_02065820();
     v8 = func_020651dc();
     if (v7 != 0 || v8 != 0) {

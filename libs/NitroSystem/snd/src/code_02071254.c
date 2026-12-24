@@ -58,7 +58,7 @@ void func_020718b8(void) {
 enum func_02071560_enum { func_02071560_enum0, func_02071560_enum1 };
 
 s32 func_02071560(s32 a0, void *a1, void *a2, u32 a3, s32 a4, u32 a5, u32 a6, u32 a7, s32 a8, u32 a9, s32 a10, s32 a11,
-                  u32 a12, s32 a13, s32 a14) {
+                  u32 a12, s32 (*a13)(), s32 a14) {
     s32 v2;
     u32 v7;
     s32 v9;
@@ -217,7 +217,7 @@ void func_02071364(void) {
 }
 
 void func_02071254(void *v8) {
-    struct Unk02071254 *a0 = v8;
+    struct Unk0215078c *a0 = v8;
     s32 v1;
     s32 v2;
     void *v3;
@@ -227,8 +227,8 @@ void func_02071254(void *v8) {
 
     v1 = a0->mUnk_14 / (u32) a0->mUnk_2c;
     v2 = v1 * a0->mUnk_18;
-    v3 = (void *) (a0->mUnk_0c + v2);
-    v4 = (void *) (a0->mUnk_10 + v2);
+    v3 = a0->mUnk_0c + v2;
+    v4 = a0->mUnk_10 + v2;
     if (sCaptureClearedWord != 0) {
         v6 = &data_021507dc[data_02150770];
         v6->mUnk_00 = a0;

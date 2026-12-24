@@ -20,7 +20,7 @@
 #include "thread_creation_and_scheduling.h"
 #include "thread_scheduler_2.h"
 
-void func_02065e7c(void *a0) {
+void func_02065e7c(CARDiCommon *a0) {
     RomStat *v1;
 
     v1 = &gCardRomStat;
@@ -31,27 +31,27 @@ void func_02065e7c(void *a0) {
 }
 
 void func_02065d54(u32 a0, u32 a1, u8 *a2, u32 a3, void (*a4)(void *), void *a5, s32 a6) {
-    struct Unk0214ec20 *const v1 = &gAccessState;
+    CARDiCommon *const v1 = &gAccessState;
     RomStat *const v2 = &gCardRomStat;
     u32 v3;
     u16 *v4;
 
     CARD_CheckEnabled();
     v3 = OS_DisableInterrupts();
-    if ((v1->mUnk_34 & ACCESS_FLAG_BUSY) != 0) {
-        v4 = &v1->mUnk_d4;
+    if ((v1->mFlag & ACCESS_FLAG_BUSY) != 0) {
+        v4 = &v1->mBusyQ;
         do {
             SleepThread(v4);
-        } while ((v1->mUnk_34 & ACCESS_FLAG_BUSY) != 0);
+        } while ((v1->mFlag & ACCESS_FLAG_BUSY) != 0);
     }
-    v1->mUnk_34 = v1->mUnk_34 | ACCESS_FLAG_BUSY;
+    v1->mFlag = v1->mFlag | ACCESS_FLAG_BUSY;
     OS_RestoreInterrupts(v3);
-    v1->mUnk_24 = a0;
-    v1->mUnk_18 = a1 + data_0214f200;
-    v1->mUnk_1c = a2;
-    v1->mUnk_20 = a3;
-    v1->mUnk_28 = a4;
-    v1->mUnk_2c = a5;
+    v1->mDma = a0;
+    v1->mSrc = a1 + data_0214f200;
+    v1->mDst = a2;
+    v1->mLen = a3;
+    v1->mCallback = a4;
+    v1->mCallbackArg = a5;
     if (a0 <= ROM_CARD_LAST_DMA_CHANNEL) {
         MI_StopDma(a0);
     }
@@ -66,7 +66,7 @@ void func_02065d54(u32 a0, u32 a1, u8 *a2, u32 a3, void (*a4)(void *), void *a5,
         func_02065508(func_02065e7c);
         return;
     }
-    v1->mUnk_d0 = gThreadSystem.mCurrent;
+    v1->mCurTh = gThreadSystem.mCurrent;
     func_02065e7c(v1);
 }
 
@@ -75,36 +75,36 @@ void func_02065d48(void) {
 }
 
 void func_02065cc0(void) {
-    struct Unk0214ec20 *const v1 = &gAccessState;
+    CARDiCommon *const v1 = &gAccessState;
 
-    if (v1->mUnk_34 != 0) {
+    if (v1->mFlag != 0) {
         return;
     }
-    v1->mUnk_34 = 1;
-    v1->mUnk_20 = 0;
-    v1->mUnk_1c = (u8 *) v1->mUnk_20;
-    v1->mUnk_18 = (u32) v1->mUnk_1c;
-    v1->mUnk_24 = -1;
-    v1->mUnk_28 = 0;
-    v1->mUnk_2c = 0;
+    v1->mFlag = 1;
+    v1->mLen = 0;
+    v1->mDst = (u8 *) v1->mLen;
+    v1->mSrc = (u32) v1->mDst;
+    v1->mDma = -1;
+    v1->mCallback = 0;
+    v1->mCallbackArg = 0;
     data_0214f200 = 0;
     func_020652b4();
     gCardRomStat.mReadFunc = ReadCard;
     CARD_InitPulledOutCallback();
 }
 
-void func_02065c50(struct Unk0214ec20 *a0) {
-    void (*v1)();
+void func_02065c50(CARDiCommon *a0) {
+    void (*v1)(void *a);
     void *v2;
     s32 v3;
 
-    v1 = a0->mUnk_28;
-    v2 = a0->mUnk_2c;
+    v1 = a0->mCallback;
+    v2 = a0->mCallbackArg;
     v3 = OS_DisableInterrupts();
-    a0->mUnk_34 = a0->mUnk_34 & ~(ACCESS_FLAG_BUSY | ACCESS_FLAG_TASK_PENDING);
-    WakeupThread(&a0->mUnk_d4);
-    if ((a0->mUnk_34 & ACCESS_FLAG_WAKE_WORKER) != 0) {
-        OS_WakeupThreadDirect(&a0->mUnk_3c);
+    a0->mFlag = a0->mFlag & ~(ACCESS_FLAG_BUSY | ACCESS_FLAG_TASK_PENDING);
+    WakeupThread(&a0->mBusyQ);
+    if ((a0->mFlag & ACCESS_FLAG_WAKE_WORKER) != 0) {
+        OS_WakeupThreadDirect(&a0->mThread);
     }
     OS_RestoreInterrupts(v3);
     if (v1 == 0) {
@@ -113,127 +113,129 @@ void func_02065c50(struct Unk0214ec20 *a0) {
     v1(v2);
 }
 
-void func_02065b94(struct Unk0214ec20 *a0) {
+void func_02065b94(CARDiCommon *a0) {
     u32 v2;
     u8 *v1;
+    volatile CARDiCommon *v3 = a0;
 
-    v1 = a0->mUnk_e0;
+    v1 = a0->mBackupCachePageBuf;
     do {
-        v2 = a0->mUnk_20;
+        v2 = v3->mLen;
         if (v2 > 0x100) {
             v2 = 0x100;
         }
         DC_InvalidateRange(v1, 0x100);
-        a0->mUnk_00->mUnk_0c = (u8 *) a0->mUnk_18;
-        a0->mUnk_00->mUnk_10 = v1;
-        a0->mUnk_00->mLength = v2;
+        a0->mCmd->mUnk_0c = (u8 *) v3->mSrc;
+        a0->mCmd->mUnk_10 = v1;
+        a0->mCmd->mLength = v2;
         if (func_02066388(a0, 6, 1) == 0) {
             break;
         }
-        MI_CpuCopy8(v1, a0->mUnk_1c, v2);
-        a0->mUnk_18 = a0->mUnk_18 + v2;
-        a0->mUnk_1c = a0->mUnk_1c + v2;
-        a0->mUnk_20 = a0->mUnk_20 - v2;
-    } while (a0->mUnk_20 != 0);
+        MI_CpuCopy8(v1, v3->mDst, v2);
+        v3->mSrc = v3->mSrc + v2;
+        v3->mDst = v3->mDst + v2;
+        v3->mLen = v3->mLen - v2;
+    } while (v3->mLen != 0);
     func_02065c50(a0);
 }
 
-void func_02065ab4(struct Unk0214ec20 *a0) {
+void func_02065ab4(CARDiCommon *a0) {
     u32 v2;
     u8 *v1;
+    volatile CARDiCommon *v3 = a0;
 
-    v1 = a0->mUnk_e0;
+    v1 = a0->mBackupCachePageBuf;
     do {
-        v2 = a0->mUnk_20;
+        v2 = v3->mLen;
         if (v2 > 0x100) {
             v2 = 0x100;
         }
-        MI_CpuCopy8((u8 *) a0->mUnk_18, v1, v2);
+        MI_CpuCopy8((u8 *) v3->mSrc, v1, v2);
         func_0208022c(v1, v2);
         DC_WaitWriteBufferEmpty();
-        a0->mUnk_00->mUnk_0c = v1;
-        a0->mUnk_00->mUnk_10 = a0->mUnk_1c;
-        a0->mUnk_00->mLength = v2;
+        a0->mCmd->mUnk_0c = v1;
+        a0->mCmd->mUnk_10 = v3->mDst;
+        a0->mCmd->mLength = v2;
         if (func_02066388(a0, 7, 0xa) == 0 || func_02066388(a0, 9, 1) == 0) {
             break;
         }
-        a0->mUnk_18 = a0->mUnk_18 + v2;
-        a0->mUnk_1c = a0->mUnk_1c + v2;
-        a0->mUnk_20 = a0->mUnk_20 - v2;
-    } while (a0->mUnk_20 != 0);
+        v3->mSrc = v3->mSrc + v2;
+        v3->mDst = v3->mDst + v2;
+        v3->mLen = v3->mLen - v2;
+    } while (v3->mLen != 0);
     func_02065c50(a0);
 }
 
-s32 func_020659e4(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5) {
-    struct Unk0214ec20 *const v1 = &gAccessState;
+s32 func_020659e4(s32 a0, void *a1, s32 a2, void (*a3)(void *), void *a4, s32 a5) {
+    CARDiCommon *const v1 = &gAccessState;
     u32 v2;
 
     v2 = OS_DisableInterrupts();
-    while ((v1->mUnk_34 & ACCESS_FLAG_BUSY) != 0) {
-        SleepThread(&v1->mUnk_d4);
+    while ((v1->mFlag & ACCESS_FLAG_BUSY) != 0) {
+        SleepThread(&v1->mBusyQ);
     }
-    v1->mUnk_34 = v1->mUnk_34 | ACCESS_FLAG_BUSY;
+    v1->mFlag = v1->mFlag | ACCESS_FLAG_BUSY;
     OS_RestoreInterrupts(v2);
-    v1->mUnk_18 = a0;
-    v1->mUnk_1c = a1;
-    v1->mUnk_20 = a2;
-    v1->mUnk_28 = (void (*)()) a3;
-    v1->mUnk_2c = (void *) a4;
+    v1->mSrc = a0;
+    v1->mDst = a1;
+    v1->mLen = a2;
+    v1->mCallback = a3;
+    v1->mCallbackArg = a4;
     if (a5 != 0) {
         func_02065508(func_02065b94);
         return 1;
     }
-    gAccessState.mUnk_d0 = gThreadSystem.mCurrent;
+    gAccessState.mCurTh = gThreadSystem.mCurrent;
     func_02065b94(v1);
-    return v1->mUnk_00->mResult == 0;
+    return v1->mCmd->mResult == 0;
 }
 
-s32 func_02065914(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
-    struct Unk0214ec20 *const v1 = &gAccessState;
+s32 func_02065914(s32 a0, s32 a1, s32 a2, void (*a3)(void *), void *a4, s32 a5) {
+    CARDiCommon *const v1 = &gAccessState;
     u32 v2;
 
     v2 = OS_DisableInterrupts();
-    while ((v1->mUnk_34 & ACCESS_FLAG_BUSY) != 0) {
-        SleepThread(&v1->mUnk_d4);
+    while ((v1->mFlag & ACCESS_FLAG_BUSY) != 0) {
+        SleepThread(&v1->mBusyQ);
     }
-    v1->mUnk_34 = v1->mUnk_34 | ACCESS_FLAG_BUSY;
+    v1->mFlag = v1->mFlag | ACCESS_FLAG_BUSY;
     OS_RestoreInterrupts(v2);
-    v1->mUnk_18 = a1;
-    v1->mUnk_1c = (u8 *) a0;
-    v1->mUnk_20 = a2;
-    v1->mUnk_28 = (void (*)()) a3;
-    v1->mUnk_2c = (void *) a4;
+    v1->mSrc = a1;
+    v1->mDst = (u8 *) a0;
+    v1->mLen = a2;
+    v1->mCallback = a3;
+    v1->mCallbackArg = a4;
     if (a5 != 0) {
         func_02065508(func_02065ab4);
         return 1;
     }
-    gAccessState.mUnk_d0 = gThreadSystem.mCurrent;
+    gAccessState.mCurTh = gThreadSystem.mCurrent;
     func_02065ab4(v1);
-    return v1->mUnk_00->mResult == 0;
+    return v1->mCmd->mResult == 0;
 }
 
 s32 func_0206582c(s32 a0) {
-    struct Unk0214ec20 *const v1 = &gAccessState;
+    CARDiCommon *const v1 = &gAccessState;
     u32 v2;
 
     CARD_CheckEnabled();
     v2 = OS_DisableInterrupts();
-    while ((v1->mUnk_34 & ACCESS_FLAG_BUSY) != 0) {
-        SleepThread(&v1->mUnk_d4);
+    while ((v1->mFlag & ACCESS_FLAG_BUSY) != 0) {
+        SleepThread(&v1->mBusyQ);
     }
-    v1->mUnk_34 = v1->mUnk_34 | ACCESS_FLAG_BUSY;
+    v1->mFlag = v1->mFlag | ACCESS_FLAG_BUSY;
     OS_RestoreInterrupts(v2);
     func_0206563c(a0);
-    v1->mUnk_28 = 0;
-    v1->mUnk_2c = 0;
-    gAccessState.mUnk_d0 = gThreadSystem.mCurrent;
+    v1->mCallback = 0;
+    v1->mCallbackArg = 0;
+    gAccessState.mCurTh = gThreadSystem.mCurrent;
     func_02066388(v1, 2, 1);
-    v1->mUnk_00->mUnk_0c = 0;
-    v1->mUnk_00->mUnk_10 = v1->mUnk_e0;
-    v1->mUnk_00->mLength = 1;
+    v1->mCmd->mUnk_0c = 0;
+    v1->mCmd->mUnk_10 = v1->mBackupCachePageBuf;
+    v1->mCmd->mLength = 1;
     func_02066388(v1, 6, 1);
     func_02065c50(v1);
-    return v1->mUnk_00->mResult == 0;
+    return v1->mCmd->mResult == 0;
 }
 
 s32 func_02065820(void) {
@@ -248,7 +250,7 @@ void func_0206563c(s32 a0) {
     CardCommandArg *v1;
     u32 v2;
 
-    v1 = gAccessState.mUnk_00;
+    v1 = gAccessState.mCmd;
     MI_CpuFill8(&v1->mTotalSize, 0, 0x28);
     v1->mType = a0;
     if (a0 != 0) {
@@ -308,45 +310,45 @@ void func_0206563c(s32 a0) {
     l1:
         v1->mType = 0;
         v1->mTotalSize = 0;
-        gAccessState.mUnk_00->mResult = 3;
+        gAccessState.mCmd->mResult = 3;
         return;
     }
 }
 
 void func_020655ec(s32 a0, s32 a1, s32 a2) {
     if (a0 == CARD_PXI_TAG && a2 != 0) {
-        struct Unk0214ec20 *const v1 = &gAccessState;
+        CARDiCommon *const v1 = &gAccessState;
 
-        v1->mUnk_34 = v1->mUnk_34 & ~ACCESS_FLAG_REQUEST_PENDING;
-        OS_WakeupThreadDirect(v1->mUnk_d0);
+        v1->mFlag = v1->mFlag & ~ACCESS_FLAG_REQUEST_PENDING;
+        OS_WakeupThreadDirect(v1->mCurTh);
     }
 }
 
 void func_02065598(void *a0) {
-    struct Unk0214ec20 *const v1 = &gAccessState;
+    CARDiCommon *const v1 = &gAccessState;
     u32 v2;
 
     for (;;) {
         v2 = OS_DisableInterrupts();
         while (1) {
-            if ((v1->mUnk_34 & ACCESS_FLAG_TASK_PENDING) != 0) {
+            if ((v1->mFlag & ACCESS_FLAG_TASK_PENDING) != 0) {
                 break;
             }
-            v1->mUnk_d0 = &v1->mUnk_3c;
+            v1->mCurTh = &v1->mThread;
             SleepThread(0);
         }
         OS_RestoreInterrupts(v2);
-        v1->mUnk_30(v1);
+        v1->mTaskFunc(v1);
     }
 }
 
-void func_02065508(void (*a0)()) {
-    struct Unk0214ec20 *v1;
+void func_02065508(void (*a0)(CARDiCommon *a)) {
+    CARDiCommon *v1;
     u32 v2;
     OSThread *v3;
 
     v1 = &gAccessState;
-    v2 = v1->mUnk_38;
+    v2 = v1->mPriority;
     switch (v2) {
         case 0x20:
             v2 = OS_GetThreadPriority(gThreadSystem.mCurrent);
@@ -361,10 +363,10 @@ void func_02065508(void (*a0)()) {
             }
             break;
     }
-    SetThreadPriority(&v1->mUnk_3c, v2);
-    v3 = &v1->mUnk_3c;
-    v1->mUnk_d0 = v3;
-    v1->mUnk_30 = a0;
-    v1->mUnk_34 = v1->mUnk_34 | ACCESS_FLAG_TASK_PENDING;
+    SetThreadPriority(&v1->mThread, v2);
+    v3 = &v1->mThread;
+    v1->mCurTh = v3;
+    v1->mTaskFunc = a0;
+    v1->mFlag = v1->mFlag | ACCESS_FLAG_TASK_PENDING;
     OS_WakeupThreadDirect(v3);
 }

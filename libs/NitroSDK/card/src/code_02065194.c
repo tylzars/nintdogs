@@ -7,32 +7,32 @@ void func_02065268(s32 a0) {
 }
 
 s32 func_0206520c(void) {
-    struct Unk0214ec20 *const v1 = &gAccessState;
+    CARDiCommon *const v1 = &gAccessState;
     u32 v2 = OS_DisableInterrupts();
 
-    while ((v1->mUnk_34 & 4) != 0) {
-        SleepThread(&v1->mUnk_d4);
+    while ((v1->mFlag & 4) != 0) {
+        SleepThread(&v1->mBusyQ);
     }
     OS_RestoreInterrupts(v2);
-    return v1->mUnk_00->mResult == 0;
+    return v1->mCmd->mResult == 0;
 }
 
 s32 func_020651f0(void) {
-    return (gAccessState.mUnk_34 & 4) == 0;
+    return (gAccessState.mFlag & 4) == 0;
 }
 
 s32 func_020651dc(void) {
-    return gAccessState.mUnk_00->mResult;
+    return gAccessState.mCmd->mResult;
 }
 
 s32 func_02065194(s32 a0) {
-    struct Unk0214ec20 *const v1 = &gAccessState;
+    CARDiCommon *const v1 = &gAccessState;
     u32 v2 = OS_DisableInterrupts();
     s32 v3;
 
-    v3 = v1->mUnk_38;
-    v1->mUnk_38 = a0;
-    SetThreadPriority(&v1->mUnk_3c, v1->mUnk_38);
+    v3 = v1->mPriority;
+    v1->mPriority = a0;
+    SetThreadPriority(&v1->mThread, v1->mPriority);
     OS_RestoreInterrupts(v2);
     return v3;
 }

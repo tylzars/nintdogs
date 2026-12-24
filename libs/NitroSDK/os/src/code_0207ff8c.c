@@ -34,9 +34,9 @@ void func_0207ff8c(OSThread *a0, OSMutex *a1) {
     if (!v1) {
         a0->mMutexQueue.mHead = a1;
     } else {
-        a0->mMutexQueue.mHead->mPrev = a1;
+        a0->mMutexQueue.mHead->mNext = a1;
     }
-    a1->mNext = v1;
-    a1->mPrev = 0;
+    a1->mPrev = v1;
+    a1->mNext = 0;
     a0->mMutexQueue.mTail = a1;
 }

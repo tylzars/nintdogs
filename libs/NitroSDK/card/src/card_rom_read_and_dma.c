@@ -1,7 +1,6 @@
 #include "card_rom_read_and_dma.h"
 #include "code_020653c8.h"
 
-extern CARDiCommon gAccessState;
 s32 data_0214f200;
 RomStat gCardRomStat __attribute__((aligned(32)));
 void MIi_CardDmaCopy32(u32 dmaNo, const void *src, void *dest, u32 size);

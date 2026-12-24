@@ -29,7 +29,9 @@ typedef struct CardCommandArg {
     /* 3c */ u32 mUnk_3c;
 } CardCommandArg;
 
-typedef struct CARDiCommon {
+typedef struct CARDiCommon CARDiCommon;
+
+struct CARDiCommon {
     /* 000 */ CardCommandArg *mCmd;
     /* 004 */ s32 mCommand;
     /* 008 */ volatile s32 mLockOwner;
@@ -41,20 +43,19 @@ typedef struct CARDiCommon {
     /* 01c */ u8 *mDst;
     /* 020 */ u32 mLen;
     /* 024 */ u32 mDma;
-    /* 028 */ u32 mReqType;
-    /* 02c */ u32 mReqRetry;
-    /* 030 */ u32 mReqMode;
-    /* 034 */ void (*mCallback)(void *a);
-    /* 038 */ void *mCallbackArg;
-    /* 03c */ void (*mTaskFunc)(void *a);
-    /* 040 */ OSThread mThread;
-    /* 0d4 */ OSThread *mCurTh;
-    /* 0d8 */ s32 mPriority;
-    /* 0dc */ u16 mBusyQ;
-    /* 0de */ u8 mUnk_0de[2];
-    /* 0e0 */ vu32 mFlag;
-    /* 0e4 */ u8 mUnk_0e4[0x1c];
-    /* 100 */ u8 mBackupCachePageBuf[0x100];
-} CARDiCommon;
+    /* 028 */ void (*mCallback)(void *a);
+    /* 02c */ void *mCallbackArg;
+    /* 030 */ void (*mTaskFunc)(CARDiCommon *a);
+    /* 034 */ volatile u32 mFlag;
+    /* 038 */ s32 mPriority;
+    /* 03c */ OSThread mThread;
+    /* 0d0 */ OSThread *mCurTh;
+    /* 0d4 */ u16 mBusyQ;
+    /* 0d6 */ u8 mUnk_0d6[0xa];
+    /* 0e0 */ u8 mBackupCachePageBuf[0x100];
+    /* 1e0 */ u8 mUnk_1e0[0x400];
+};
+
+extern CARDiCommon gAccessState;
 
 void UnlockResource(u32 lockId, u32 target);
