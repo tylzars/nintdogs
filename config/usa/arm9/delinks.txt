@@ -1867,6 +1867,10 @@ libs/NitroSystem/g3d/src/code_02075030.c:
     .text       start:0x02075030 end:0x02075838
 
 // provisional: file name and boundaries
+src/main/code_02075838.c:
+    .text       start:0x02075838 end:0x02075eac
+
+// provisional: file name and boundaries
 libs/NitroSystem/g3d/src/code_02075eac.c:
     .text       start:0x02075eac end:0x02076244
 
