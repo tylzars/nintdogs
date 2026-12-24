@@ -158,15 +158,14 @@ void func_020f8c2c(s32 a0, s32 a1, s32 a2) {
     v2->mUnk_10 = a2;
 }
 
-// non-matching: regs: the struct address in r0 vs r2; the values 1 and 0x1e in r2, r1 vs r1, r0
 void func_020f8c04(void) {
     struct Unk020f9c9c *v1;
-    struct Unk020f9c9cB *v2;
+    s32 *w1;
 
     v1 = &(*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00->mUnk_c4;
-    v2 = (struct Unk020f9c9cB *) (s32) &v1->mUnk_268;
-    v1->mUnk_268.mUnk_00 = 1;
-    v2->mUnk_04 = 0x1e;
+    w1 = (s32 *) (void *) ((s32) v1 + 0x268);
+    w1[0] = 1;
+    w1[1] = 0x1e;
 }
 
 void func_020f8bb8(s32 a0) {

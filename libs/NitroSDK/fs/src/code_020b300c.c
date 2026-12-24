@@ -114,19 +114,16 @@ void func_020b3a08(struct Unk020b3a08 *a0, struct Unk0206ab00 *a1, s32 a2, s32 a
     a0->mUnk_24 = (s32) (((s64) v11 * 0x1680000 + 0x80000) >> 20);
 }
 
-// non-matching: regs, order: 24 words differ (first +0x8c)
 void func_020b382c(struct Unk020b31c4 *a0, struct Unk0206ab00 *a1, s32 a2, s32 a3) {
     s32 v1;
     void *v2;
     s32 v3;
     Vec3 *v4;
     s32 v5;
-    s32 v6;
     s32 v7;
     s32 v8;
     Vec3 *v9;
     s32 v10;
-    s32 v11;
     s32 v12;
     s32 v13;
     s32 v14;
@@ -148,9 +145,8 @@ void func_020b382c(struct Unk020b31c4 *a0, struct Unk0206ab00 *a1, s32 a2, s32 a
     b12.x = v5;
     b12.z = a1->mUnk_00.mUnk_00.mUnk_00.mUnk_08;
     func_01ff832c(v3, &b0, &b12, (Vec3 *) a0);
-    v6 = data_0213ecf0;
     v7 = func_02028120(v2);
-    a0->mUnk_00.mUnk_04 = data_0213ecec + (s32) (((s64) v6 * v7 + 0x800) >> 12);
+    a0->mUnk_00.mUnk_04 = data_0213ecec + (s32) (((s64) data_0213ecf0 * v7 + 0x800) >> 12);
     v8 = data_0213ece8;
     b24.x = -a1->mUnk_00.mUnk_00.mUnk_00.mUnk_00;
     b24.y = 0;
@@ -166,8 +162,7 @@ void func_020b382c(struct Unk020b31c4 *a0, struct Unk0206ab00 *a1, s32 a2, s32 a
     a0->mUnk_00.mUnk_18.mUnk_00 = 0;
     a0->mUnk_00.mUnk_18.mUnk_04 = 0x1000;
     a0->mUnk_00.mUnk_18.mUnk_08 = 0;
-    v11 = func_02028120(v2) << 1;
-    v12 = v11 / 2;
+    v12 = (func_02028120(v2) << 1) / 2;
     v13 = data_0213ece0;
     v14 = FX_Atan2Idx(func_02067ca0((s32) (((s64) v12 * v13 + 0x800) >> 12), a2), v1);
     a0->mUnk_00.mUnk_24 = (s32) (((s64) v14 * 0x1680000 + 0x80000) >> 20);

@@ -145,13 +145,12 @@ void func_021249c8(struct Unk021249c8 *a0) {
     func_ov004_0215a1d0();
 }
 
-// non-matching: regs: 11 words differ (first +0x4)
 void func_021248fc(struct Unk021247cc *a0) {
-    struct Unk02131aa0 *v1;
     s32 v2;
     s32 v3;
     s32 v4;
     u8 *v5;
+    struct Unk02131aa0 *v1;
     struct Unk02131aa0 *v6;
     s32 v7;
     s32 v8;

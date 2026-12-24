@@ -199,7 +199,6 @@ void func_ov007_0215a540(struct Unk020bd9bc *a0) {
     }
 }
 
-// non-matching: size: 20 bytes smaller (0xac vs 0xc0); 8 words differ (first +0x20)
 void func_ov007_0215a480(struct Unk020bd8fc *a0) {
     s32 v1;
     struct Unkov007_0215e7e0 *v2;
@@ -211,32 +210,35 @@ void func_ov007_0215a480(struct Unk020bd8fc *a0) {
         return;
     }
     v1 = a0->mUnk_04;
-    if (v1 == 0xa) {
-        v2 = data_ov007_0215e7e0;
-        v3 = v2->mUnk_2c;
-        switch (v3) {
-            case 2:
-            case 3:
-                break;
-            default:
+    switch (v1) {
+        case 0xa:
+            v2 = data_ov007_0215e7e0;
+            v3 = v2->mUnk_2c;
+            switch (v3) {
+                case 2:
+                case 3:
+                    break;
+                default:
+                    return;
+                case 1:
+                    if (v2->mUnk_38 == 0) {
+                        v2->mUnk_38 = 1;
+                    }
+                    return;
+            }
+            v2->mUnk_3c = 1;
+            v4 = data_ov007_0215e7e0;
+            v4->mUnk_28 = v4->mUnk_2c;
+            v5 = data_ov007_0215e7e0->mUnk_18;
+            if (v5 == 0) {
                 return;
-            case 1:
-                if (v2->mUnk_38 == 0) {
-                    v2->mUnk_38 = 1;
-                }
-                return;
-        }
-        v2->mUnk_3c = 1;
-        v4 = data_ov007_0215e7e0;
-        v4->mUnk_28 = v4->mUnk_2c;
-        v5 = data_ov007_0215e7e0->mUnk_18;
-        if (v5 == 0) {
+            }
+            v5(a0);
             return;
-        }
-        v5(a0);
-        return;
-    }
-    if (v1 == 0xb) {
+        case 0xb:
+            break;
+        case 0xc:
+            break;
     }
 }
 

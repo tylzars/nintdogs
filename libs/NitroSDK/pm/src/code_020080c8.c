@@ -5,7 +5,6 @@
 #include "code_02009688.h"
 #include "itcm/code_01ffd8f8.h"
 
-// non-matching: size: 4 bytes smaller (0x8c vs 0x90); 4 words differ (first +0x1c)
 void func_02008ce4(struct Unk02081b5c *a0) {
     struct Unk02027f7c *v1;
     struct Unk02008bc4Z *v2;
@@ -14,7 +13,7 @@ void func_02008ce4(struct Unk02081b5c *a0) {
     if (!v1) {
         return;
     }
-    v2 = &v1->mUnk_330;
+    v2 = (void *) ((s32) ((u8 *) v1 + 0x324) + 0xc);
     if (!a0) {
         return;
     }
@@ -24,7 +23,6 @@ void func_02008ce4(struct Unk02081b5c *a0) {
     a0->mUnk_54 = (s16) func_02028120((struct Unk02027b28 *) v1);
 }
 
-// non-matching: size: 4 bytes smaller (0x8c vs 0x90); 4 words differ (first +0x1c)
 void func_02008c54(struct Unk02081b5c *a0) {
     struct Unk02027f7c *v1;
     struct Unk02008bc4Z *v2;
@@ -33,7 +31,7 @@ void func_02008c54(struct Unk02081b5c *a0) {
     if (!v1) {
         return;
     }
-    v2 = &v1->mUnk_330;
+    v2 = (void *) ((s32) ((u8 *) v1 + 0x324) + 0xc);
     if (!a0) {
         return;
     }
@@ -43,7 +41,6 @@ void func_02008c54(struct Unk02081b5c *a0) {
     a0->mUnk_54 = (s16) func_02028120((struct Unk02027b28 *) v1);
 }
 
-// non-matching: size: 4 bytes smaller (0x8c vs 0x90); 4 words differ (first +0x1c)
 void func_02008bc4(struct Unk02081b5c *a0) {
     struct Unk02027f7c *v1;
     struct Unk02008bc4Z *v2;
@@ -52,7 +49,7 @@ void func_02008bc4(struct Unk02081b5c *a0) {
     if (!v1) {
         return;
     }
-    v2 = &v1->mUnk_330;
+    v2 = (void *) ((s32) ((u8 *) v1 + 0x324) + 0xc);
     if (!a0) {
         return;
     }

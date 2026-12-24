@@ -73,7 +73,6 @@ s32 func_020058f0(void) {
     return v1;
 }
 
-// non-matching: size: 8 bytes smaller (0x1d0 vs 0x1d8); 4 words differ (first +0x40)
 void func_02005718(struct Unk02005718 *a0, s32 a1) {
     s32 v1;
     s32 v2;
@@ -105,6 +104,8 @@ void func_02005718(struct Unk02005718 *a0, s32 a1) {
             break;
         case 5:
             v1 = 3;
+            break;
+        case 6:
             break;
     }
     a0->mUnk_20 = v1;
@@ -146,6 +147,8 @@ void func_02005718(struct Unk02005718 *a0, s32 a1) {
         case 4:
         case 5:
             v2 = 3;
+            break;
+        case 6:
             break;
     }
     a0->mUnk_30 = v2;

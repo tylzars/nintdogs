@@ -132,7 +132,6 @@ s32 func_02051444(struct Unk02051444 *a0) {
     return 0;
 }
 
-// non-matching: order: 96 words differ (first +0x60)
 s32 func_02051220(struct Unk02012dc8 *a0, void *a1) {
     s32 v1;
     s32 v2;
@@ -145,45 +144,43 @@ s32 func_02051220(struct Unk02012dc8 *a0, void *a1) {
     if ((s8) a0->mUnk_484 >= 1) {
         return 4;
     }
-    if ((u16) (s16) (v1 - 0x2b1) > 1) {
-        if ((u16) (s16) (v1 + 0xfffffd45) > 1) {
-            if (v1 == 0x2c4 || v1 == 0x2c9) {
-                if (func_02035450(a0, 8) != 0 && func_02035424(a0, 0x30) != 0) {
-                    return 3;
-                }
-                return 1;
-            }
-            if ((u16) (s16) (v1 - 0x2bd) <= 1) {
-                return 1;
-            }
-            if (v1 == 0x2ba || v1 == 0x2c3 || v1 == 0x2c8) {
-                return 1;
-            }
-            if (v1 != 0x2ab && v1 != 0x2b5 && v1 != 0x2bf) {
-                if (v1 >= 0x2a1 && v1 <= 0x2cc) {
-                    v2 = 1;
-                } else {
-                    v2 = 0;
-                }
-            } else {
-                v2 = 0;
-            }
-            if (v2 != 0) {
-                v3 = 1;
-            } else {
-                v3 = 0;
-            }
-            return (s16) v3;
+    if ((u16) (s16) (v1 - 0x2b1) <= 1) {
+        if (func_02035450(a0, 0x10) != 0 && func_02035424(a0, 0x36) != 0) {
+            return 3;
         }
+        return 1;
+    }
+    if ((u16) (s16) (v1 + 0xfffffd45) <= 1) {
         if (func_02035450(a0, 0xc) != 0 && func_02035424(a0, 0x3a) != 0) {
             return 3;
         }
         return 1;
     }
-    if (func_02035450(a0, 0x10) != 0 && func_02035424(a0, 0x36) != 0) {
-        return 3;
+    if (v1 == 0x2c4 || v1 == 0x2c9) {
+        if (func_02035450(a0, 8) != 0 && func_02035424(a0, 0x30) != 0) {
+            return 3;
+        }
+        return 1;
     }
-    return 1;
+    if ((u16) (s16) (v1 - 0x2bd) <= 1) {
+        return 1;
+    }
+    if (v1 == 0x2ba || v1 == 0x2c3 || v1 == 0x2c8) {
+        return 1;
+    }
+    if (v1 == 0x2ab || v1 == 0x2b5 || v1 == 0x2bf) {
+        v2 = 0;
+    } else if (v1 >= 0x2a1 && v1 <= 0x2cc) {
+        v2 = 1;
+    } else {
+        v2 = 0;
+    }
+    if (v2 != 0) {
+        v3 = 1;
+    } else {
+        v3 = 0;
+    }
+    return (s16) v3;
 }
 
 struct Unk02027f7c *func_020511a8(struct Unk0200cf88 *a0) {

@@ -117,47 +117,41 @@ void func_020ef9cc(struct Unk020efe44 *a0) {
     func_020edc34();
 }
 
-// non-matching: order: 3 words differ (first +0x20)
 void func_020ef944(struct Unk020efe44 *a0) {
     s32 v1;
 
     a0->mUnk_00 = 0;
     v1 = a0->mUnk_1c1c;
     switch (v1) {
-        case 0:
-        case 6:
-            break;
         case 2:
         case 3:
         case 5:
             func_02003c00(0x10);
-            return;
-        case 1:
-        case 4:
-        default:
-            return;
+            break;
+        case 0:
+        case 6:
+            func_021081f0(&a0->mUnk_130);
+            func_021081f0(&a0->mUnk_150);
+            func_021081f0(&a0->mUnk_170);
+            func_021081f0(&a0->mUnk_190);
+            func_021081f0(&a0->mUnk_1b0);
+            func_02003c00(0x10);
+            break;
     }
-    func_021081f0(&a0->mUnk_130);
-    func_021081f0(&a0->mUnk_150);
-    func_021081f0(&a0->mUnk_170);
-    func_021081f0(&a0->mUnk_190);
-    func_021081f0(&a0->mUnk_1b0);
-    func_02003c00(0x10);
 }
 
-// non-matching: order: 15 words differ (first +0x10)
 void func_020ef8e4(struct Unk020efe44 *a0) {
     s32 v1;
 
     v1 = a0->mUnk_00;
-    if (v1 >= 0x10) {
-        if (func_02003a34() != 0) {
-            data_02159eb4->mUnk_4868 = 1;
-        }
+    if (v1 < 0x10) {
+        a0->mUnk_00 = v1 + 1;
+        a0->mUnk_1d4 = a0->mUnk_1d4 - 0x100;
         return;
     }
-    a0->mUnk_00 = v1 + 1;
-    a0->mUnk_1d4 = a0->mUnk_1d4 - 0x100;
+    if (func_02003a34() != 0) {
+        data_02159eb4->mUnk_4868 = 1;
+    }
 }
 
 void func_020ef7b8(struct Unk020efe44 *a0) {
@@ -184,7 +178,6 @@ void func_020ef7b8(struct Unk020efe44 *a0) {
     func_02102bc0(2, data_02144874, 0);
 }
 
-// non-matching: size, frame: 4 bytes larger (0x2c0 vs 0x2bc); 42 words differ (first +0x14)
 void func_020ef4fc(struct Unk020efe44 *a0) {
     struct Unk020efe44 *v1;
     NNSG2dBinaryFileHeader *v2;
@@ -201,7 +194,6 @@ void func_020ef4fc(struct Unk020efe44 *a0) {
     s32 v13;
     s32 v14;
     s32 v15;
-    struct Unk020ed624Y *v16;
     s32 v17;
     void *v18;
 
@@ -229,9 +221,8 @@ void func_020ef4fc(struct Unk020efe44 *a0) {
     v14 = 0xe;
     do {
         v15 = 0;
-        v16 = 0;
         v17 = func_020f2314(v15, v5, v3, v8->mUnk_00, v15);
-        v18 = func_020ed624(2, (s32) v16, v8->mUnk_08, v16);
+        v18 = func_020ed624(2, 0, v8->mUnk_08, 0);
         func_020f2664(v17, v12);
         func_020f2254(v13, v17, v14);
         if (v18) {

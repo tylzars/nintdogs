@@ -117,7 +117,6 @@ s32 func_02050cbc(struct Unk02050cbc *a0, struct Unk0200cf88 *a1) {
     return 0;
 }
 
-// non-matching: size: 24 bytes larger (0xd8 vs 0xc0); 14 words differ (first +0x64)
 s32 func_02050bfc(struct Unk0200cf88 *a0) {
     struct Unk02027f7c *v1;
     s32 v2;
@@ -132,18 +131,15 @@ s32 func_02050bfc(struct Unk0200cf88 *a0) {
     }
     v2 = func_02027884((struct Unk02027884 *) a0, v1);
     switch (v2) {
-        default:
-            if (v2 == 2) {
-                a0->mUnk_484 = v2;
-                return func_02050fb8((struct Unk02050fb8 *) a0, (struct Unk0200cf88 *) v1);
-            }
-            return 0;
+        case 2:
         case 1:
             a0->mUnk_484 = v2;
             return func_02050fb8((struct Unk02050fb8 *) a0, (struct Unk0200cf88 *) v1);
         case 0:
             a0->mUnk_484 = v2;
             return func_02050cbc((struct Unk02050cbc *) a0, (struct Unk0200cf88 *) v1);
+        default:
+            return 0;
     }
 }
 

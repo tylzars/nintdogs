@@ -178,14 +178,12 @@ s32 func_02102cd0(s32 a0, s32 a1) {
            0x1c;
 }
 
-// non-matching: size: 4 bytes smaller (0x98 vs 0x9c); 20 words differ (first +0x8)
 void func_02102c34(s32 a0, s32 a1, s32 a2) {
-    struct Unk02102c34X *v1;
     s32 v2;
     s32 v3;
     struct Unk02102d24W *v4;
     s32 v5;
-    s32 v6;
+    struct Unk02102c34X *v1;
 
     v1 = &data_02159eb4->mUnk_1dec[a0];
     v2 = v1->mUnk_08->mUnk_0c[a1].mUnk_00;
@@ -195,10 +193,14 @@ void func_02102c34(s32 a0, s32 a1, s32 a2) {
     if (v3 <= 0) {
         return;
     }
-    v6 = (a2 & 3) << 0xa;
     do {
+        ((struct {
+             u32:
+                 10;
+                 u32 x : 2;
+         } *) &v4->mUnk_00)
+            ->x = a2;
         v5++;
-        v4->mUnk_00 = (v4->mUnk_00 & ~0xc00) | v6;
         v4++;
     } while (v5 < v3);
 }

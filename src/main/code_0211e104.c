@@ -13,35 +13,44 @@
 #include "ov004/code_0216279c.h"
 #include "registers.h"
 
-// non-matching: size: 12 bytes smaller (0x18c vs 0x198); 39 words differ (first +0x10)
+static inline void func_0211e1ac_inline3(s32 a0, s32 a1, s32 a2, s32 a3) {
+    reg_G2S_DB_WIN1H = (u16) (((a0 << 8) & 0xff00) | (a2 & 0xff));
+    reg_G2S_DB_WIN1V = (u16) (((a1 << 8) & 0xff00) | (a3 & 0xff));
+}
+
+static inline void func_0211e1ac_inline2(s32 a0, s32 a1, s32 a2, s32 a3) {
+    reg_G2S_DB_WIN0H = (u16) (((a0 << 8) & 0xff00) | (a2 & 0xff));
+    reg_G2S_DB_WIN0V = (u16) (((a1 << 8) & 0xff00) | (a3 & 0xff));
+}
+
+static inline void func_0211e1ac_inline(s32 a0, s32 a1) {
+    reg_G2S_DB_BG1OFS = (a0 & 0x1ff) | (0x1ff0000 & (a1 << 0x10));
+}
+
 void func_0211e1ac(struct Unk0211e1ac *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
     s32 v4;
 
-    reg_G2S_DB_BG1OFS = 0x1ff0000 & (-a0->mUnk_0c >> 0xc << 0x10);
+    func_0211e1ac_inline(0, -a0->mUnk_0c >> 0xc);
     v1 = a0->mUnk_00;
-    if (v1 != 0 && v1 != 9) {
-        if (v1 == 5 || v1 == 0xb || v1 == 4 || v1 == 0xa) {
-            v2 = a0->mUnk_10 >> 0xc;
-            G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 2, 4, v2, 0x10 - v2);
-        }
-    } else {
+    if (v1 == 0 || v1 == 9) {
         v3 = a0->mUnk_10 >> 0xc;
         G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 0x12, 6, v3, 0x10 - v3);
+    } else if (v1 == 5 || v1 == 0xb || v1 == 4 || v1 == 0xa) {
+        v2 = a0->mUnk_10 >> 0xc;
+        G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 2, 4, v2, 0x10 - v2);
     }
     v4 = a0->mUnk_00;
     if (v4 != 0 && v4 != 9) {
         return;
     }
-    reg_G2S_DB_WININ = (reg_G2S_DB_WININ & ~0x3f) | 0x1f | 0x20;
-    reg_G2S_DB_WININ = (reg_G2S_DB_WININ & ~0x3f00) | 0x1f00 | 0x2000;
-    reg_G2S_DB_WINOUT = (reg_G2S_DB_WINOUT & ~0x3f) | 0x1d | 0x20;
-    reg_G2S_DB_WIN0H = 0x96;
-    reg_G2S_DB_WIN0V = (a0->mUnk_0c >> 0xc << 8) & 0xff00 | 0xc0;
-    reg_G2S_DB_WIN1H = 0x6400;
-    reg_G2S_DB_WIN1V = (a0->mUnk_0c >> 0xc << 8) & 0xff00 | 0xc0;
+    reg_G2S_DB_WININ = (u32) ((reg_G2S_DB_WININ & ~0x3f) | 0x1f) | 0x20;
+    reg_G2S_DB_WININ = (u32) ((reg_G2S_DB_WININ & ~0x3f00) | 0x1f00) | 0x2000;
+    reg_G2S_DB_WINOUT = (u32) ((reg_G2S_DB_WINOUT & ~0x3f) | 0x1d) | 0x20;
+    func_0211e1ac_inline2(0x0, a0->mUnk_0c >> 0xc, 0x96, 0xc0);
+    func_0211e1ac_inline3(0x64, a0->mUnk_0c >> 0xc, 0x0, 0xc0);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0xe000) | 0x6000;
 }
 

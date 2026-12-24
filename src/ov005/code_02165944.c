@@ -13,7 +13,6 @@
 #include "ov005/code_0215eb94.h"
 #include "ov005/code_02164d60.h"
 
-// non-matching: size: 4 bytes larger (0xfc vs 0xf8); 7 words differ (first +0x70)
 void func_ov005_02165bf0(struct Unk020b2748 *a0, void *a1) {
     struct Unkov005_021639d8 *v1;
     s32 v2;
@@ -31,12 +30,11 @@ void func_ov005_02165bf0(struct Unk020b2748 *a0, void *a1) {
         return;
     }
     v4 = v1->mUnk_18;
-    if (v3 != 0) {
-        v3 = 2;
-    }
     v1->mUnk_18 = v4 + 1;
     v5 = v1->mUnk_18;
-    if (v3 == 0) {
+    if (v3 != 0) {
+        v3 = 2;
+    } else {
         v3 = 4;
     }
     if (v5 >= v3) {

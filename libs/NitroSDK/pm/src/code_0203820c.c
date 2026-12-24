@@ -155,23 +155,25 @@ s32 func_02038620(struct Unk02027f7c *a0, struct Unk021249c8 *a1) {
     return v1;
 }
 
-// non-matching: regs: 13 words differ (first +0x4)
 s32 func_02038588(void *a0, s32 a1) {
     s32 v1;
     s32 v2;
     s32 v3;
-    s16 *v4;
     s16 v5;
     s32 v6;
     struct Unk02027f7c *v7;
 
-    v7 = a0;
-    v1 = v7->mUnk_9e8->mUnk_0c;
-    v2 = data_02139ffc[data_02159e78->mUnk_06];
-    v3 = v1 < 0xccd ? 0 : v1 <= 0x119a ? 1 : 2;
-    v4 = data_02135014[v2][(s16) v3];
+    v2 = *(s32 *) ((u8 *) data_02139ffc + (*(u16 *) ((u8 *) *(s32 *) ((u8 *) &data_02159e78) + 6) << 2));
+    v1 = *(s32 *) ((u8 *) *(s32 *) ((u8 *) a0 + 0x9e8) + 0xc);
+    if (v1 < 0xccd) {
+        v3 = 0;
+    } else if (v1 <= 0x119a) {
+        v3 = 1;
+    } else {
+        v3 = 2;
+    }
     for (v5 = 5; v5 > 0; v5--) {
-        v6 = v4[v5];
+        v6 = ((s16 *) ((s16) v3 * (s16) 0xc + (v2 * 0x24 + (s32) data_02135014)))[v5];
         if (v6 >= 0 && v6 <= a1) {
             return v5;
         }

@@ -12,7 +12,6 @@
 #include "ov003/code_0217fa7c.h"
 #include "ov003/code_02188bb0.h"
 
-// non-matching: size, frame: 8 bytes larger (0x2cc vs 0x2c4); 24 words differ (first +0x8)
 void func_ov003_021888ec(struct Unk0200cf88 *a0, s32 a1, s32 a2) {
     s32 v1;
     s32 v2;
@@ -75,15 +74,10 @@ void func_ov003_021888ec(struct Unk0200cf88 *a0, s32 a1, s32 a2) {
             v4 = NNS_G3dGlb.mUnk_50;
             v5 = NNS_G3dGlb.mUnk_5c;
             v6 = NNS_G3dGlb.mUnk_68;
-            if (a1 == 6) {
-                v1 = 1;
-            }
+            v1 = a1 == 6;
             v7 = &b20;
             v8 = &b68;
             v9 = &a0->mUnk_2dc;
-            if (a1 != 6) {
-                v1 = 0;
-            }
             b56.x = v4;
             b56.y = v5;
             b56.z = v6;
@@ -103,13 +97,12 @@ void func_ov003_021888ec(struct Unk0200cf88 *a0, s32 a1, s32 a2) {
         case 8:
             if (a1 == 8) {
                 v1 = 1;
+            } else {
+                v1 = 0;
             }
             v12 = &b20;
             v13 = &b104;
             v14 = &a0->mUnk_2dc;
-            if (a1 != 8) {
-                v1 = 0;
-            }
             VEC_Subtract(v12, (Vec3 *) v14, v13);
             v15 = NNS_G3dGlb.mUnk_5c;
             v16 = NNS_G3dGlb.mUnk_68;

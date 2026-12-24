@@ -158,22 +158,22 @@ s32 func_02094e54(s32 a0, struct Unk02093bc4 *a1) {
     return v1;
 }
 
-// non-matching: regs, order: the address of the fifth argument loaded and the halved difference computed in another
-// order vs the load at +0x3c one instruction earlier and the shift at +0x5c before it
 s32 func_02094db4(s32 a0) {
     s16 *v1;
     s16 *v2;
+    s32 v5;
 
-    if (data_02154624 != 1) {
-        return 0;
+    if (data_02154624 == 1) {
+        data_02154624 = 0;
+        func_02097550();
+        v1 = data_0215461c;
+        v2 = data_0215465c;
+        v5 = data_021545f4;
+        data_02154604 = v1;
+        data_02154658 = v1 - v2;
+        return func_02094740((struct Unk02094740B **) data_02154664, a0, v2, v1 - v2, v5);
     }
-    data_02154624 = 0;
-    func_02097550();
-    v1 = data_0215461c;
-    v2 = data_0215465c;
-    data_02154604 = v1;
-    data_02154658 = v1 - v2;
-    return func_02094740(data_02154664, a0, v2, v1 - v2, data_021545f4);
+    return 0;
 }
 
 s32 func_02094d9c(s32 a0) {

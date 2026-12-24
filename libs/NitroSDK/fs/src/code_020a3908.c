@@ -233,15 +233,16 @@ struct Unk020a3cacZ *func_020a3cac(s32 a0) {
     }
 }
 
-// non-matching: size: 4 bytes larger (0x48 vs 0x44); 5 words differ (first +0x0)
 struct Unk020a3c68Z *func_020a3c68(s32 a0, s32 a1) {
     struct Unk020a3c68Y *v1;
+    struct Unk020a3c68Z *w1;
 
     v1 = (struct Unk020a3c68Y *) (&data_02159eb4->mUnk_c4);
-    if (a0 != 0x30002) {
-        return 0;
+    w1 = 0;
+    if (a0 == 0x30002) {
+        w1 = a1 == 0 ? &v1->mUnk_ec[v1->mUnk_0c] : &(&v1->mUnk_ec[3])[v1->mUnk_10];
     }
-    return a1 == 0 ? &v1->mUnk_ec[v1->mUnk_0c] : &v1->mUnk_ec[v1->mUnk_10 + 3];
+    return w1;
 }
 
 s32 func_020a3c0c(struct Unk020a2428 *a0, s32 a1) {

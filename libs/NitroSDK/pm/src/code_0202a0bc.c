@@ -90,7 +90,6 @@ s32 func_0202a520(struct Unk0200cf88 *a0) {
     return 0;
 }
 
-// non-matching: size: 32 words differ (first +0x1c)
 s32 func_0202a3a0(struct Unk020138fc *a0, s32 a1) {
     s32 v1;
     s32 v2;
@@ -101,34 +100,33 @@ s32 func_0202a3a0(struct Unk020138fc *a0, s32 a1) {
     s32 v7;
     struct Unk0214da84 *v8;
 
-    if ((reg_GX_POWCNT & 0x8000) >> 0xf != 0 || data_0214da84->mUnk_07 != -1) {
-        return 0;
-    }
-    v1 = a0->mUnk_9e8->mUnk_08;
-    v2 = (s32) (((s64) v1 * v1 + 0x800) >> 12);
-    if (func_020dc3d4((struct Unk020dc3d4 *) data_0214da80, a0->mUnk_36c, (s32) (((s64) v2 * 0x19a + 0x800) >> 12)) ==
-        0) {
+    if ((reg_GX_POWCNT & 0x8000) >> 0xf == 0 && data_0214da84->mUnk_07 == -1) {
+        v1 = a0->mUnk_9e8->mUnk_08;
+        v2 = (s32) (((s64) v1 * v1 + 0x800) >> 12);
+        if (func_020dc3d4((struct Unk020dc3d4 *) data_0214da80, a0->mUnk_36c,
+                          (s32) (((s64) v2 * 0x19a + 0x800) >> 12)) != 0) {
+            v7 = a0->mUnk_88;
+            v8 = data_0214da84;
+            if (v8->mUnk_07 == -1) {
+                v8->mUnk_08 = v7;
+            }
+            a0->mUnk_ea = a1 + 0xea;
+            return 1;
+        }
         v3 = a0->mUnk_9e8->mUnk_08;
         v4 = (s32) (((s64) v3 * v3 + 0x800) >> 12);
         if (func_020dc448((struct Unk020dc448 *) data_0214da80, a0->mUnk_2dc,
-                          (s32) (((s64) v4 * 0x1004 + 0x800) >> 12)) == 0) {
-            return 0;
+                          (s32) (((s64) v4 * 0x1004 + 0x800) >> 12)) != 0) {
+            v5 = a0->mUnk_88;
+            v6 = data_0214da84;
+            if (v6->mUnk_07 == -1) {
+                v6->mUnk_08 = v5;
+            }
+            a0->mUnk_ea = a1 + 0xe8;
+            return 1;
         }
-        v5 = a0->mUnk_88;
-        v6 = data_0214da84;
-        if (v6->mUnk_07 == -1) {
-            v6->mUnk_08 = v5;
-        }
-        a0->mUnk_ea = a1 + 0xe8;
-        return 1;
     }
-    v7 = a0->mUnk_88;
-    v8 = data_0214da84;
-    if (v8->mUnk_07 == -1) {
-        v8->mUnk_08 = v7;
-    }
-    a0->mUnk_ea = a1 + 0xea;
-    return 1;
+    return 0;
 }
 
 s32 func_0202a350(s32 a0) {

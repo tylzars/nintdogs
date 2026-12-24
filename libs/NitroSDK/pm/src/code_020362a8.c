@@ -18,13 +18,10 @@ static inline struct Unk02027f7c *func_02036b54_inline(s32 a0) {
     return data_0214da84->mUnk_54[a0];
 }
 
-// non-matching: regs, order: 24 words differ (first +0x8)
 void func_02036b54(struct Unk020258ac *a0, s32 a1) {
     struct Unk02027f7c *v1;
-    s16 v2;
     s32 v3;
-    struct Unk02036b54Z *v4;
-    struct Unk02036b54 *v5;
+    s16 v2;
     struct Unk02027f7c *v6;
     s32 v7;
     struct Unk02036b54Z b0;
@@ -32,14 +29,16 @@ void func_02036b54(struct Unk020258ac *a0, s32 a1) {
     v1 = 0;
     v2 = 0;
     v3 = 0x10000000;
-    v4 = &b0;
-    v5 = &a0->mUnk_2a0;
     do {
         if (v2 != a0->mUnk_88) {
-            v6 = func_02036b54_inline(v2);
+            if (v2 < 0 || v2 >= 3) {
+                v6 = 0;
+            } else {
+                v6 = data_0214da84->mUnk_54[v2];
+            }
             if (v6) {
-                v4->mUnk_00 = v6->mUnk_2a0;
-                v7 = func_02009bc0((struct Unk02009bc0 *) v5, (struct Unk020285d8B *) v4);
+                b0.mUnk_00 = v6->mUnk_2a0;
+                v7 = func_02009bc0((struct Unk02009bc0 *) (&a0->mUnk_2a0), (struct Unk020285d8B *) (&b0));
                 if (v7 < v3) {
                     v3 = v7;
                     v1 = v6;
@@ -51,7 +50,7 @@ void func_02036b54(struct Unk020258ac *a0, s32 a1) {
     if (v1) {
         a0->mUnk_89 = v1->mUnk_88;
     } else {
-        a0->mUnk_89 = -1;
+        *(s8 *) &a0->mUnk_89 = -1;
     }
 }
 

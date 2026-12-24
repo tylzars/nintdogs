@@ -163,15 +163,14 @@ static inline u16 func_0202f818_inline(s32 a0) {
     return (u32) (a0 * (u16) v2) >> 0x10;
 }
 
-// non-matching: regs, order: ldrh of mUnk_06 before the random step's mul vs after its casts; the step's str before
-// the data_02135154 address vs after the table load; random value in ip vs r3; 26 words differ (first +0x40)
 s32 func_0202f818(struct Unk0200cf88 *a0) {
     s32 v1;
-    s32 v2;
-    struct Unk02135154 *v5;
-    s16 v6;
     s32 v7;
-    struct Unk02135154B *v8;
+    s32 v2;
+    struct Unk0214da84 *v3;
+    s32 v4;
+    s32 v5;
+    s16 v6;
     s32 v9;
 
     v1 = a0->mUnk_152;
@@ -184,12 +183,14 @@ s32 func_0202f818(struct Unk0200cf88 *a0) {
     if (v2 != 0) {
         return 1;
     }
-    v5 = &data_02135154[data_02139ffc[data_02159e78->mUnk_06]];
-    v6 = func_0202f818_inline(0x64);
-    v8 = &v5->mUnk_00[a0->mUnk_8d];
+    v3 = data_0214da84;
+    v5 = data_02139ffc[data_02159e78->mUnk_06];
+    v4 = v3->mUnk_00 * 0x10dcd + 1;
+    v3->mUnk_00 = v4;
+    v6 = (u16) ((u32) ((u16) v4 * 0x64) >> 0x10);
     v7 = 0;
     do {
-        v6 -= v8->mUnk_00[v7];
+        v6 -= data_02135154[v5].mUnk_00[a0->mUnk_8d].mUnk_00[v7];
         if (v6 < 0) {
             break;
         }
@@ -197,8 +198,8 @@ s32 func_0202f818(struct Unk0200cf88 *a0) {
     } while (v7 < 4);
     v9 = a0->mUnk_8b;
     switch (v9) {
-        case 4:
         case 5:
+        case 4:
             v7 = 0;
             break;
         case 1:

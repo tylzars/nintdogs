@@ -137,19 +137,16 @@ void func_02108a50(struct Unk02108a50 *a0) {
     a0->mUnk_04 = 0;
 }
 
-// non-matching: regs: 6 words differ (first +0xc)
 void func_02108984(struct Unk02108984 *a0, s32 a1) {
     s32 v1;
     struct Unk02108984B *v2;
-    struct Unk02107f2c *v3;
     u32 v4;
 
     v1 = 0;
     v2 = &a0->mUnk_174;
-    v3 = &a0->mUnk_a8;
     do {
         if (a0->mUnk_04 == v1 * 0x28) {
-            func_021082b0(v3);
+            func_021082b0((&(&a0->mUnk_a8)[v1]));
             switch (v1) {
                 case 0:
                     func_020f4bdc();
@@ -163,7 +160,6 @@ void func_02108984(struct Unk02108984 *a0, s32 a1) {
             }
         }
         v1++;
-        v3++;
     } while (v1 < 3);
     if (a0->mUnk_04 == 0x8c) {
         func_021082b0(&a0->mUnk_108);

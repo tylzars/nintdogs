@@ -23,7 +23,6 @@
 #include "screen_data_unpack.h"
 #include "registers.h"
 
-// non-matching: pool, regs, order: 42 words differ (first +0xbc)
 void func_020f0448(struct Unk020f05e0 *a0) {
     s32 v1;
     s32 v2;
@@ -46,22 +45,16 @@ void func_020f0448(struct Unk020f05e0 *a0) {
         case 4:
         case 5:
         case 6:
+            reg_G2S_DB_WININ = (reg_G2S_DB_WININ & ~0x3f) | 0x18;
+            reg_G2S_DB_WINOUT = (reg_G2S_DB_WINOUT & ~0x3f) | 0x17;
+            reg_G2S_DB_WIN0H = (a0->mUnk_940 + 0xff) & 0xff;
+            reg_G2S_DB_WIN0V = 0x20b0;
+            reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0xe000) | 0x2000;
             break;
         case 7:
             reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0xe000;
-            return;
-        case 0:
-        case 1:
-        case 2:
-        case 3:
-        default:
-            return;
+            break;
     }
-    reg_G2S_DB_WININ = (reg_G2S_DB_WININ & ~0x3f) | 0x18;
-    reg_G2S_DB_WINOUT = (reg_G2S_DB_WINOUT & ~0x3f) | 0x17;
-    reg_G2S_DB_WIN0H = (a0->mUnk_940 + 0xff) & 0xff;
-    reg_G2S_DB_WIN0V = 0x20b0;
-    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0xe000) | 0x2000;
 }
 
 void func_020f03e4(struct Unk020f05e0 *a0) {
@@ -193,10 +186,9 @@ void func_020efe44(struct Unk020efe44 *a0) {
     func_020f9aec();
 }
 
-// non-matching: size: 16 bytes smaller (0x168 vs 0x178); 31 words differ (first +0x4)
 void func_020efccc(struct Unk020efe44 *a0) {
-    s16 v1;
-    s16 v2;
+    s32 v1;
+    s32 v2;
     s32 v3;
 
     if ((*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00->mUnk_4000.mUnk_860 == 0) {
@@ -205,8 +197,8 @@ void func_020efccc(struct Unk020efe44 *a0) {
     if ((data_0214d624.mUnk_02 & 2) == 0) {
         return;
     }
-    v1 = data_0214d624.mUnk_00;
-    v2 = data_0214d624.mUnk_01;
+    v1 = (s16) (s32) data_0214d624.mUnk_00;
+    v2 = (s16) (s32) data_0214d624.mUnk_01;
     v3 = func_021027bc(2, v1, v2);
     switch (v3) {
         case 3:

@@ -163,12 +163,14 @@ void func_020e9558(struct Unk0203b934_108 *a0) {
     }
 }
 
-// non-matching: order: 1 word differs (first +0x10)
 u16 *func_020e9510(s32 a0) {
-    if (a0 != 0x30000) {
-        return 0;
+    u16 *w1;
+
+    w1 = 0;
+    if (a0 == 0x30000) {
+        w1 = &func_020cf098((struct Unk020cf098 *) func_0202816c(func_01ffdb08(data_02159e7c->mUnk_1c)))->mUnk_0c;
     }
-    return &func_020cf098((struct Unk020cf098 *) func_0202816c(func_01ffdb08(data_02159e7c->mUnk_1c)))->mUnk_0c;
+    return w1;
 }
 
 void func_020e93dc(struct Unk0203b934_108 *a0) {

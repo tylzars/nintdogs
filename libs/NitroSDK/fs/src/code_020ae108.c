@@ -97,13 +97,10 @@ void func_020ae5b4(struct Unk020aef68 *a0) {
     a0->mUnk_bc = v1->mUnk_00[10];
 }
 
-// non-matching: frame, regs, order: 13 words differ (first +0x8)
 void func_020ae4c0(struct Unk020aef68 *a0) {
     s32 v1;
     s16 v2;
     struct Unk020aef68B *v3;
-    Vec3 *v4;
-    void *v5;
     void *v6;
     Vec3 b0;
 
@@ -119,11 +116,9 @@ void func_020ae4c0(struct Unk020aef68 *a0) {
             b0.x = v2;
             b0.y = v2;
             b0.z = v2;
-            v4 = &b0;
-            v5 = &v3->mUnk_00[10];
             do {
                 v6 = func_01ffdb08(v2);
-                if (v6 != 0 && func_020344e8(v6) != 0 && func_020b1ddc(v6, v5, 0x4000, v4) != 0) {
+                if (v6 != 0 && func_020344e8(v6) != 0 && func_020b1ddc(v6, &v3->mUnk_00[10], 0x4000, &b0) != 0) {
                     func_020a742c((struct Unk021249c8 *) a0, 6, v2, -1);
                     return;
                 }

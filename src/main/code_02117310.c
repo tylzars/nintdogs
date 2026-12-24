@@ -85,29 +85,22 @@ void func_02117eb4(struct Unk020a7470 *a0) {
     }
 }
 
-// non-matching: size, frame: 8 bytes larger (0xb4 vs 0xac); 21 words differ (first +0x0)
 void func_02117e08(struct Unk021178b0 *a0) {
     struct Unk02117e08 *v1;
     s32 v2;
-    struct Unk02117e08B *v3;
     s32 v4;
-    s32 v5;
-    s32 v6;
     s32 v7;
     s32 v8;
 
     v1 = a0->mUnk_214;
     v2 = v1->mUnk_0c->mUnk_04;
-    v3 = v1->mUnk_10;
     v4 = v2 * func_02067ca0(v1->mUnk_00, 0x100000);
-    v5 = v2 << 0xc;
-    v6 = v3->mUnk_04 << 0xc;
-    if (v4 >= v6) {
-        v4 = v6 - 1;
+    if (v4 >= v1->mUnk_10->mUnk_04 << 0xc) {
+        v4 = (v1->mUnk_10->mUnk_04 << 0xc) - 1;
     }
-    for (v7 = v4 << 4; v7 >= v5; v7 -= v5) {
+    for (v7 = v4 << 4; v7 >= v2 << 0xc; v7 -= v2 << 0xc) {
     }
-    v3->mUnk_0c = v6 - 1 - v4;
+    v1->mUnk_10->mUnk_0c = (v1->mUnk_10->mUnk_04 << 0xc) - 1 - v4;
     v1->mUnk_0c->mUnk_0c = v7;
     v8 = v1->mUnk_00 - v1->mUnk_04;
     if (v8 > 0x80000) {

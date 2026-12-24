@@ -26,18 +26,31 @@
 #include "screen_data_unpack.h"
 #include "registers.h"
 
-// non-matching: size: 12 bytes smaller (0x17c vs 0x188); 32 words differ (first +0x8)
+static inline void func_02120888_inline3(s32 a0, s32 a1, s32 a2, s32 a3) {
+    reg_G2S_DB_WIN1H = (u16) (((a0 << 8) & 0xff00) | (a2 & 0xff));
+    reg_G2S_DB_WIN1V = (u16) (((a1 << 8) & 0xff00) | (a3 & 0xff));
+}
+
+static inline void func_02120888_inline2(s32 a0, s32 a1, s32 a2, s32 a3) {
+    reg_G2S_DB_WIN0H = (u16) (((a0 << 8) & 0xff00) | (a2 & 0xff));
+    reg_G2S_DB_WIN0V = (u16) (((a1 << 8) & 0xff00) | (a3 & 0xff));
+}
+
+static inline void func_02120888_inline(s32 a0, s32 a1) {
+    reg_G2S_DB_BG1OFS = (a0 & 0x1ff) | (0x1ff0000 & (a1 << 0x10));
+}
+
 void func_02120888(struct Unk02120888Z *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
 
     if (data_02159eb4->mUnk_ac == 1) {
-        *(volatile s32 *) 0x4001000 = *(volatile s32 *) 0x4001000 & ~0x1200;
+        reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0x1200;
     } else {
-        *(volatile s32 *) 0x4001000 = *(volatile s32 *) 0x4001000 | 0x1200;
+        reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT | 0x1200;
     }
-    *(volatile s32 *) 0x4001014 = 0x1ff0000 & (-a0->mUnk_0c >> 0xc << 0x10);
+    func_02120888_inline(0, -a0->mUnk_0c >> 0xc);
     v1 = a0->mUnk_00;
     if (v1 == 0 || v1 == 5) {
         v2 = a0->mUnk_10 >> 0xc;
@@ -47,14 +60,12 @@ void func_02120888(struct Unk02120888Z *a0) {
     if (v3 != 0 && v3 != 5) {
         return;
     }
-    reg_G2S_DB_WININ = (reg_G2S_DB_WININ & ~0x3f) | 0x1f | 0x20;
-    reg_G2S_DB_WININ = (reg_G2S_DB_WININ & ~0x3f00) | 0x1f00 | 0x2000;
-    reg_G2S_DB_WINOUT = (reg_G2S_DB_WINOUT & ~0x3f) | 0x1d | 0x20;
-    reg_G2S_DB_WIN0H = 0x96;
-    reg_G2S_DB_WIN0V = (a0->mUnk_0c >> 0xc << 8) & 0xff00 | 0xc0;
-    reg_G2S_DB_WIN1H = 0x6400;
-    reg_G2S_DB_WIN1V = (a0->mUnk_0c >> 0xc << 8) & 0xff00 | 0xc0;
-    *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0xe000) | 0x6000;
+    reg_G2S_DB_WININ = (u32) ((reg_G2S_DB_WININ & ~0x3f) | 0x1f) | 0x20;
+    reg_G2S_DB_WININ = (u32) ((reg_G2S_DB_WININ & ~0x3f00) | 0x1f00) | 0x2000;
+    reg_G2S_DB_WINOUT = (u32) ((reg_G2S_DB_WINOUT & ~0x3f) | 0x1d) | 0x20;
+    func_02120888_inline2(0x0, a0->mUnk_0c >> 0xc, 0x96, 0xc0);
+    func_02120888_inline3(0x64, a0->mUnk_0c >> 0xc, 0x0, 0xc0);
+    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0xe000) | 0x6000;
 }
 
 void func_02120884(void) {}
@@ -358,18 +369,31 @@ void func_0211ffc0(struct Unk0211ffc0Y *a0) {
     func_02102ecc(2, data_021319cc[v20], 2, (s16) ((a0->mUnk_0c >> 0xc) + 2));
 }
 
-// non-matching: size: 12 bytes smaller (0x17c vs 0x188); 32 words differ (first +0x8)
+static inline void func_0211fe38_inline3(s32 a0, s32 a1, s32 a2, s32 a3) {
+    reg_G2S_DB_WIN1H = (u16) (((a0 << 8) & 0xff00) | (a2 & 0xff));
+    reg_G2S_DB_WIN1V = (u16) (((a1 << 8) & 0xff00) | (a3 & 0xff));
+}
+
+static inline void func_0211fe38_inline2(s32 a0, s32 a1, s32 a2, s32 a3) {
+    reg_G2S_DB_WIN0H = (u16) (((a0 << 8) & 0xff00) | (a2 & 0xff));
+    reg_G2S_DB_WIN0V = (u16) (((a1 << 8) & 0xff00) | (a3 & 0xff));
+}
+
+static inline void func_0211fe38_inline(s32 a0, s32 a1) {
+    reg_G2S_DB_BG1OFS = (a0 & 0x1ff) | (0x1ff0000 & (a1 << 0x10));
+}
+
 void func_0211fe38(struct Unk0211fe38Z *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
 
     if (data_02159eb4->mUnk_ac == 1) {
-        *(volatile s32 *) 0x4001000 = *(volatile s32 *) 0x4001000 & ~0x1200;
+        reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0x1200;
     } else {
-        *(volatile s32 *) 0x4001000 = *(volatile s32 *) 0x4001000 | 0x1200;
+        reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT | 0x1200;
     }
-    *(volatile s32 *) 0x4001014 = 0x1ff0000 & (-a0->mUnk_0c >> 0xc << 0x10);
+    func_0211fe38_inline(0, -a0->mUnk_0c >> 0xc);
     v1 = a0->mUnk_00;
     if (v1 == 0 || v1 == 4) {
         v2 = a0->mUnk_10 >> 0xc;
@@ -379,12 +403,10 @@ void func_0211fe38(struct Unk0211fe38Z *a0) {
     if (v3 != 0 && v3 != 4) {
         return;
     }
-    reg_G2S_DB_WININ = (reg_G2S_DB_WININ & ~0x3f) | 0x1f | 0x20;
-    reg_G2S_DB_WININ = (reg_G2S_DB_WININ & ~0x3f00) | 0x1f00 | 0x2000;
-    reg_G2S_DB_WINOUT = (reg_G2S_DB_WINOUT & ~0x3f) | 0x1d | 0x20;
-    reg_G2S_DB_WIN0H = 0x96;
-    reg_G2S_DB_WIN0V = (a0->mUnk_0c >> 0xc << 8) & 0xff00 | 0xc0;
-    reg_G2S_DB_WIN1H = 0x6400;
-    reg_G2S_DB_WIN1V = (a0->mUnk_0c >> 0xc << 8) & 0xff00 | 0xc0;
-    *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0xe000) | 0x6000;
+    reg_G2S_DB_WININ = (u32) ((reg_G2S_DB_WININ & ~0x3f) | 0x1f) | 0x20;
+    reg_G2S_DB_WININ = (u32) ((reg_G2S_DB_WININ & ~0x3f00) | 0x1f00) | 0x2000;
+    reg_G2S_DB_WINOUT = (u32) ((reg_G2S_DB_WINOUT & ~0x3f) | 0x1d) | 0x20;
+    func_0211fe38_inline2(0x0, a0->mUnk_0c >> 0xc, 0x96, 0xc0);
+    func_0211fe38_inline3(0x64, a0->mUnk_0c >> 0xc, 0x0, 0xc0);
+    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0xe000) | 0x6000;
 }

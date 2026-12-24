@@ -189,7 +189,6 @@ struct Unk020ead7c *func_020ead7c(struct Unk0207d42cB **a0) {
     return v1;
 }
 
-// non-matching: size: 32 bytes larger (0xe4 vs 0xc4); 22 words differ (first +0x20)
 s32 func_020eacb8(s32 a0) {
     s32 v1;
     s32 v2;
@@ -202,10 +201,8 @@ s32 func_020eacb8(s32 a0) {
     v3 = func_02002e48(func_02002e50());
     if (a0 != 0) {
         func_020d9a3c(v3);
-        func_020d9a10();
-        func_02002fc0((struct Unk02002e48 *) b0, func_020d63d4);
-        func_02002e60(b0, 0);
-    } else if (a0 != 0) {
+    }
+    if (a0 != 0) {
         func_020d9a10();
         func_02002fc0((struct Unk02002e48 *) b0, func_020d63d4);
         func_02002e60(b0, 0);

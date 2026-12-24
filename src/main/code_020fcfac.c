@@ -216,11 +216,10 @@ void func_020fd4c8(struct Unk020fd7f4 *a0, struct Unk0215a020 *a1) {
     func_020fd7f4(a0);
 }
 
-// non-matching: regs, order: 65 words differ (first +0x1c)
 void func_020fcfac(struct Unk020fd7f4 *a0, s32 a1, s32 a2) {
-    struct Unk020fda08 *v1;
     s32 v2;
     s32 v3;
+    struct Unk020fda08 *v1;
     struct Unk020fda08 *v4;
     struct Unk020fda08 *v5;
     s32 v6;
@@ -375,33 +374,33 @@ void func_020fcfac(struct Unk020fd7f4 *a0, s32 a1, s32 a2) {
             func_020fd5f4(a0);
             break;
     }
-    if (v1->mUnk_08 == 0) {
-        if (func_021028e4(2, 0x41, a1, a2) != 0x41) {
-            return;
+    if (v1->mUnk_08 != 0) {
+        switch (v2) {
+            default:
+                return;
+            case 5:
+                func_020f4e80();
+                a0->mUnk_00 = 2;
+                func_02102df4(2, 5, 2, 2);
+                func_02102df4(2, 7, 2, 2);
+                a0->mUnk_870 = 5;
+                return;
+            case 6:
+                func_020f4e90();
+                a0->mUnk_00 = 3;
+                func_02102df4(2, 6, 2, 2);
+                func_02102df4(2, 8, 2, 2);
+                a0->mUnk_870 = 5;
+                return;
         }
-        func_020f4e90();
-        a0->mUnk_00 = 3;
-        func_02102df4(2, 9, 2, 2);
-        func_02102df4(2, 0xa, 2, 2);
-        a0->mUnk_870 = 5;
         return;
     }
-    switch (v2) {
-        default:
-            return;
-        case 5:
-            func_020f4e80();
-            a0->mUnk_00 = 2;
-            func_02102df4(2, 5, 2, 2);
-            func_02102df4(2, 7, 2, 2);
-            a0->mUnk_870 = 5;
-            return;
-        case 6:
-            func_020f4e90();
-            a0->mUnk_00 = 3;
-            func_02102df4(2, 6, 2, 2);
-            func_02102df4(2, 8, 2, 2);
-            a0->mUnk_870 = 5;
-            return;
+    if (func_021028e4(2, 0x41, a1, a2) != 0x41) {
+        return;
     }
+    func_020f4e90();
+    a0->mUnk_00 = 3;
+    func_02102df4(2, 9, 2, 2);
+    func_02102df4(2, 0xa, 2, 2);
+    a0->mUnk_870 = 5;
 }

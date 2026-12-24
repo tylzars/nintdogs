@@ -57,11 +57,10 @@ void func_02101844(struct Unk021018d0Y *a0) {
 
 void func_02101840(void) {}
 
-// non-matching: size: 16 bytes smaller (0x1d4 vs 0x1e4); 30 words differ (first +0x8)
 void func_0210165c(struct Unk021018d0Y *a0) {
     struct Unk0210165cZ *v1;
-    s16 v2;
-    s16 v3;
+    s32 v2;
+    s32 v3;
     s32 v4;
 
     v1 = &a0->mUnk_1c84;
@@ -77,8 +76,8 @@ void func_0210165c(struct Unk021018d0Y *a0) {
     if ((data_0214d624.mUnk_02 & 2) == 0) {
         return;
     }
-    v2 = data_0214d624.mUnk_00;
-    v3 = data_0214d624.mUnk_01;
+    v2 = (s16) (s32) data_0214d624.mUnk_00;
+    v3 = (s16) (s32) data_0214d624.mUnk_01;
     v4 = func_021027bc(2, v2, v3);
     switch (v4) {
         case 0:

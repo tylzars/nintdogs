@@ -179,7 +179,6 @@ void func_020b9d20(struct Unk02155638 *a0, struct Unk020a561c *a1) {
     func_020ba364((struct Unk020ba364 *) (&data_0213eee8), a1);
 }
 
-// non-matching: pool, order: 32 words differ (first +0x308)
 void func_020b9954(struct Unk02155638 *a0, struct Unk020a561c *a1) {
     s32 v1;
     s32 v2;
@@ -306,11 +305,13 @@ void func_020b9954(struct Unk02155638 *a0, struct Unk020a561c *a1) {
         data_0213eee8.mUnk_28 = b44.mUnk_28;
         func_020ba0b0((struct Unk020ba0b0X *) (&data_0213eee8), (struct Unk020ba0b0W *) (&data_0215563c));
     }
-    if (data_02155634 == 0) {
-        func_020b9d20(data_02155638, a1);
-        return;
-    }
-    if (func_020bad7c(data_02155638) == 0) {
+    if (data_02155634 != 0) {
+        if (func_020bad7c(data_02155638) != 0) {
+            func_020ba460(data_02155638);
+            func_020ba42c((struct Unk020ba42cY *) data_02155638, (struct Unk020ba42cX *) (&data_0213eee8));
+            func_020ba364((struct Unk020ba364 *) (&data_0213eee8), a1);
+            return;
+        }
         v16 = data_02155638;
         data_02155634 = 0;
         func_020bb0f0(v16->mUnk_38, v16->mUnk_08, &b88);
@@ -318,9 +319,7 @@ void func_020b9954(struct Unk02155638 *a0, struct Unk020a561c *a1) {
         func_020ba0b0((struct Unk020ba0b0X *) (&data_0213eee8), (struct Unk020ba0b0W *) (&data_0215563c));
         return;
     }
-    func_020ba460(data_02155638);
-    func_020ba42c((struct Unk020ba42cY *) data_02155638, (struct Unk020ba42cX *) (&data_0213eee8));
-    func_020ba364((struct Unk020ba364 *) (&data_0213eee8), a1);
+    func_020b9d20(data_02155638, a1);
 }
 
 void func_020b993c(u8 *a0, struct Unk020a561c *a1) {

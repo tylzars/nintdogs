@@ -218,14 +218,16 @@ s32 func_020ed2fc(s32 a0, u8 *a1, s32 a2) {
     return 1;
 }
 
-// non-matching: regs, order: 24 words differ (first +0x8)
 void func_020ed280(s32 a0, s32 a1, s32 a2) {
     switch (a0) {
         case 0:
         case 1:
+            if (a2 != 0) {
+                reg_GX_DISPCNT = reg_GX_DISPCNT | (a1 << 8);
+                return;
+            }
+            reg_GX_DISPCNT = reg_GX_DISPCNT & ~(a1 << 8);
             break;
-        default:
-            return;
         case 2:
         case 3:
             if (a2 != 0) {
@@ -233,13 +235,8 @@ void func_020ed280(s32 a0, s32 a1, s32 a2) {
             } else {
                 reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~(a1 << 8);
             }
-            return;
+            break;
     }
-    if (a2 != 0) {
-        reg_GX_DISPCNT = reg_GX_DISPCNT | (a1 << 8);
-        return;
-    }
-    reg_GX_DISPCNT = reg_GX_DISPCNT & ~(a1 << 8);
 }
 
 void func_020ed274(void) {
