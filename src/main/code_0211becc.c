@@ -91,14 +91,14 @@ void func_0211bed4(struct Unk0211bed4V *a0) {
     data_02159eb4->mUnk_c838 = 4;
     data_02159eb4->mUnk_c83c = 0;
     func_020ed458((struct Unk020ff1b4Y *) 0x12, data_0214b48c, data_0214b4a8, data_0214b4c4, data_0214b4e0);
-    v13 = &data_02131868;
+    v13 = data_02131868;
     v14 = 0;
     do {
         func_02102ecc(2, *v13, a0->mUnk_14 << 4 >> 0x10, a0->mUnk_18 << 4 >> 0x10);
         v14++;
         v13++;
     } while (v14 < 0x12);
-    v15 = &data_02131848;
+    v15 = data_02131848;
     v16 = 0;
     do {
         func_02102ecc(2, *v15, a0->mUnk_20 << 4 >> 0x10, a0->mUnk_24 << 4 >> 0x10);
@@ -131,8 +131,8 @@ void func_0211bed4(struct Unk0211bed4V *a0) {
         v20++;
     } while (v20 < 4);
     func_020f97b8();
-    v21 = &data_0213185c;
-    v22 = &data_02131844;
+    v21 = data_0213185c;
+    v22 = data_02131844;
     v23 = 0;
     v24 = 0;
     do {

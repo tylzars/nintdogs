@@ -67,20 +67,39 @@ static inline void func_021181ac_inline8(s32 *a0, s32 a1, s32 a2) {
     }
 }
 
-static inline void func_021181ac_inline9(s32 *a0, s32 a1, s32 a2) {
-    func_021181ac_inline6(a0, a1);
-    func_021181ac_inline7(a0, a2);
+static inline void func_021181ac_inline9(s32 *a0, s32 a1) {
+    func_021181ac_inline6(a0, -a1);
+    func_021181ac_inline7(a0, a1);
 }
 
-// non-matching: frame, regs, order: ldr r1, [r7, #212] at +0x1b8 vs ldr r2, [r7, #204]; str r1, [sp, #24] at +0x1c0 vs
-// ldr r0, [r7, #220]; asr r1, r2, #1 at +0x398 vs asr r2, r2, #1 at +0x388; rsb r2, r1 at +0x41c vs rsb r1, r2 at
-// +0x418; 68 words differ (first +0x1b8)
+static inline void func_021181ac_inline10(MtxFx43 *a0, MtxFx43 *a1) {
+    s32 a;
+    s32 b;
+    s32 c;
+
+    a = a1->mAxes.mElements[1];
+    b = a1->mAxes.mElements[2];
+    c = a1->mAxes.mElements[5];
+    a0->mAxes.mElements[1] = a1->mAxes.mElements[3];
+    a0->mAxes.mElements[2] = a1->mAxes.mElements[6];
+    a0->mAxes.mElements[5] = a1->mAxes.mElements[7];
+    a0->mAxes.mElements[3] = a;
+    a0->mAxes.mElements[6] = b;
+    a0->mAxes.mElements[7] = c;
+    a0->mAxes.mElements[0] = a1->mAxes.mElements[0];
+    a0->mAxes.mElements[4] = a1->mAxes.mElements[4];
+    a0->mAxes.mElements[8] = a1->mAxes.mElements[8];
+    a0->mRows[3].x = 0;
+    a0->mRows[3].y = 0;
+    a0->mRows[3].z = 0;
+}
+
 void func_021181ac(struct Unk021181acC *a0, MtxFx43 *a1) {
     struct Unk021181acB *v1;
     struct Unk021181ac *v2;
     s32 v3;
     MtxFx43 *v4;
-    s32 v5;
+    long v5;
     s32 i;
     MtxFx43 b0;
     Vec3 b1;
@@ -118,21 +137,10 @@ void func_021181ac(struct Unk021181acC *a0, MtxFx43 *a1) {
     func_021181ac_inline4(&b1, a1->mRows[3].x, a1->mRows[3].y, a1->mRows[3].z);
     func_01ff8058(&b1, (MtxFx43 *) &v1->mUnk_c8, &b1);
     VEC_Add(&b1, &v1->mUnk_bc, &b1);
-    b0.mAxes.mElements[0] = v1->mUnk_c8.mAxes.mElements[0];
-    b0.mAxes.mElements[1] = v1->mUnk_c8.mAxes.mElements[3];
-    b0.mAxes.mElements[2] = v1->mUnk_c8.mAxes.mElements[6];
-    b0.mAxes.mElements[3] = v1->mUnk_c8.mAxes.mElements[1];
-    b0.mAxes.mElements[4] = v1->mUnk_c8.mAxes.mElements[4];
-    b0.mAxes.mElements[5] = v1->mUnk_c8.mAxes.mElements[7];
-    b0.mAxes.mElements[6] = v1->mUnk_c8.mAxes.mElements[2];
-    b0.mAxes.mElements[7] = v1->mUnk_c8.mAxes.mElements[5];
-    b0.mAxes.mElements[8] = v1->mUnk_c8.mAxes.mElements[8];
-    b0.mRows[3].x = 0;
-    b0.mRows[3].y = 0;
-    b0.mRows[3].z = 0;
+    func_021181ac_inline10(&b0, (MtxFx43 *) &v1->mUnk_c8);
     func_021181ac_inline4(&b4, v4->mRows[1].x, v4->mRows[1].y, v4->mRows[1].z);
     func_021181ac_inline4(&b5, v4->mRows[2].x, v4->mRows[2].y, v4->mRows[2].z);
-    VEC_Subtract(&b1, &v2->mUnk_154[v3], &b9);
+    VEC_Subtract(&v2->mUnk_154[v3], &b1, &b9);
     VEC_Add(&b9, &v2->mUnk_19c[v3], &b8);
     v2->mUnk_154[v3] = b1;
     if (v3 != 5) {
@@ -161,9 +169,11 @@ void func_021181ac(struct Unk021181acC *a0, MtxFx43 *a1) {
     }
     func_01ff8058(&b8, &b0, &b3);
     if (v3 >= 1 && v3 <= 4) {
-        v5 = v2->mUnk_1e4[v3];
-        func_021181ac_inline7(&b3.y, v5 >> 3);
-        func_021181ac_inline8(&b3.x, v3, v5 >> 1);
+        s32 w = v2->mUnk_1e4[v3];
+        s32 t = w >> 1;
+
+        func_021181ac_inline7(&b3.y, w >> 3);
+        func_021181ac_inline8(&b3.x, v3, t);
         func_021181ac_inline4(&b7, a1->mRows[1].x, a1->mRows[1].y, a1->mRows[1].z);
         b7.x >>= 4;
         b7.y >>= 4;
@@ -174,7 +184,7 @@ void func_021181ac(struct Unk021181acC *a0, MtxFx43 *a1) {
         v5 = v2->mUnk_1e4[v3];
         func_021181ac_inline6(&b3.y, -v5);
         func_021181ac_inline6(&b3.y, 0);
-        func_021181ac_inline9(&b3.x, -v5, v5);
+        func_021181ac_inline9(&b3.x, v5);
         func_021181ac_inline6(&b3.z, 0x802);
         func_021181ac_inline6(&b4.y, 0x802);
         func_021181ac_inline4(&b6, a1->mRows[0].x, a1->mRows[0].y, a1->mRows[0].z);

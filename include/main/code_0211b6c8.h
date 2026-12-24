@@ -6,7 +6,6 @@ struct Unk0211b6c8T;
 struct Unk0211b6c8U;
 struct Unk0211b6c8X;
 struct Unk0211b6c8Y;
-struct Unk0211b6c8Z;
 
 struct Unk0211b6c8T {
     /* 0 */ u8 mUnk_00[2];
@@ -37,7 +36,7 @@ struct Unk0211b6c8Y {
     /* 002a */ s8 mUnk_2a;
     /* 002b */ u8 pad_2b[0x1];
     /* 002c */ u8 mUnk_2c[0x3c];
-    /* 0068 */ u8 mUnk_68[4];
+    /* 0068 */ s8 mUnk_68[4];
     /* 006c */ u8 mUnk_6c[0x24];
     /* 0090 */ u8 mUnk_90;
     /* 0091 */ u8 pad_91[0x1];
@@ -53,17 +52,12 @@ struct Unk0211b6c8Y {
     /* 1c94 */ s32 mUnk_1c94;
 };
 
-struct Unk0211b6c8Z {
-    /* 00 */ s32 pad_00[26];
-    /* 68 */ s8 mUnk_68;
-};
-
 extern u8 data_02131838[];
-extern u8 data_02131844;
-extern u8 data_02131848;
+extern u8 data_02131844[];
+extern u8 data_02131848[];
 extern struct Unk0211b6c8U data_0213184c[];
 extern struct Unk0211b6c8T data_02131854[];
-extern struct Unk0211b6c8X data_0213185c;
-extern u8 data_02131868;
+extern struct Unk0211b6c8X data_0213185c[];
+extern u8 data_02131868[];
 
 void func_0211b6c8(struct Unk0211b6c8Y *a0);
