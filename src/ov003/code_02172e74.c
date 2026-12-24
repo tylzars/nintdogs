@@ -57,7 +57,7 @@ void func_ov003_021733b8(void *a0) {
     func_ov003_021734f8(a0, 0x3b0, 1, 0x200, 0, 0, 0, 0, 1);
 }
 
-void func_ov003_021732b4(struct Unk02025bfc *a0) {
+static inline void func_ov003_021731b0_inline(struct Unk02025bfc *a0) {
     s32 v1;
     s32 v2;
 
@@ -76,23 +76,12 @@ void func_ov003_021732b4(struct Unk02025bfc *a0) {
     func_0203e5e8((struct Unk0200cf88 *) a0, 0x3b2);
 }
 
-void func_ov003_021731b0(struct Unk02025bfc *a0) {
-    s32 v1;
-    s32 v2;
+void func_ov003_021732b4(struct Unk02025bfc *a0) {
+    func_ov003_021731b0_inline(a0);
+}
 
-    if (func_0203547c((struct Unk02012dc8 *) a0, 3) != 0) {
-        v1 = func_02028114(a0);
-        a0->mUnk_25c = MUL_FIXED12_ROUNDED_S64(v1, -0x20);
-        a0->mUnk_264 = -(a0->mUnk_25c << 3);
-    }
-    v2 = func_02035450((struct Unk02012dc8 *) a0, 3) != 0 && func_02035424((struct Unk02012dc8 *) a0, 0x14) != 0;
-    if (func_ov003_021734f8((struct Unk0200cf88 *) a0, 0x3b0, 1, 0x200, 0, 0, 0, v2, 0) != 0) {
-        return;
-    }
-    if (func_0203535c(a0) == 0) {
-        return;
-    }
-    func_0203e5e8((struct Unk0200cf88 *) a0, 0x3b2);
+void func_ov003_021731b0(struct Unk02025bfc *a0) {
+    func_ov003_021731b0_inline(a0);
 }
 
 void func_ov003_02173170(void *a0) {

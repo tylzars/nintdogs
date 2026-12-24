@@ -44,10 +44,10 @@ void func_ov011_0215b254(struct Unkov020_0215a4a8 *a0) {
     func_020c9ad4(a0);
 }
 
-struct Unk020c9990 *func_ov011_0215b214(s32 *a0) {
-    struct Unk020c9990 *v1;
+struct Unk020c9990X *func_ov011_0215b214(s32 *a0) {
+    struct Unk020c9990X *v1;
 
-    v1 = (struct Unk020c9990 *) func_020c9990(a0);
+    v1 = func_020c9990(a0);
     v1->mUnk_3c = 0;
     v1->mUnk_40 = 0x2000;
     v1->mUnk_44 = 0;

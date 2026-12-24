@@ -195,6 +195,40 @@ void func_ov003_0217bda0(struct Unk0200cf88 *a0, s32 a1, s32 a2) {
     func_ov003_0218a480(a0, a1, a2);
 }
 
+static inline void func_ov003_0217b9d4_inline(struct Unk0200cf88 *a0) {
+    s32 v1;
+    s32 v2;
+    s32 v3;
+
+    func_ov003_0217bda0(a0, 0, -1);
+    v1 = a0->mUnk_95;
+    switch (v1) {
+        default:
+            func_0203e5ac((struct Unk0202644c *) a0, 0, 0);
+            return;
+        case 1:
+            v2 = a0->mUnk_152;
+            if (v2 == 0x15e) {
+                return;
+            }
+            if (v2 == 0x15f) {
+                return;
+            }
+            func_0203e5ac((struct Unk0202644c *) a0, 0, 0x15e);
+            return;
+        case 2:
+            v3 = a0->mUnk_152;
+            if (v3 == 0x160) {
+                return;
+            }
+            if (v3 == 0x161) {
+                return;
+            }
+            func_0203e5ac((struct Unk0202644c *) a0, 0, 0x160);
+            return;
+    }
+}
+
 void func_ov003_0217bd18(struct Unk0200cf88 *a0) {
     s32 v1;
 
@@ -260,71 +294,11 @@ void func_ov003_0217bb5c(struct Unk0200cf88 *a0) {
 }
 
 void func_ov003_0217ba98(struct Unk0200cf88 *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-
-    func_ov003_0217bda0(a0, 0, -1);
-    v1 = a0->mUnk_95;
-    switch (v1) {
-        default:
-            func_0203e5ac((struct Unk0202644c *) a0, 0, 0);
-            return;
-        case 1:
-            v2 = a0->mUnk_152;
-            if (v2 == 0x15e) {
-                return;
-            }
-            if (v2 == 0x15f) {
-                return;
-            }
-            func_0203e5ac((struct Unk0202644c *) a0, 0, 0x15e);
-            return;
-        case 2:
-            v3 = a0->mUnk_152;
-            if (v3 == 0x160) {
-                return;
-            }
-            if (v3 == 0x161) {
-                return;
-            }
-            func_0203e5ac((struct Unk0202644c *) a0, 0, 0x160);
-            return;
-    }
+    func_ov003_0217b9d4_inline(a0);
 }
 
 void func_ov003_0217b9d4(struct Unk0200cf88 *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-
-    func_ov003_0217bda0(a0, 0, -1);
-    v1 = a0->mUnk_95;
-    switch (v1) {
-        default:
-            func_0203e5ac((struct Unk0202644c *) a0, 0, 0);
-            return;
-        case 1:
-            v2 = a0->mUnk_152;
-            if (v2 == 0x15e) {
-                return;
-            }
-            if (v2 == 0x15f) {
-                return;
-            }
-            func_0203e5ac((struct Unk0202644c *) a0, 0, 0x15e);
-            return;
-        case 2:
-            v3 = a0->mUnk_152;
-            if (v3 == 0x160) {
-                return;
-            }
-            if (v3 == 0x161) {
-                return;
-            }
-            func_0203e5ac((struct Unk0202644c *) a0, 0, 0x160);
-            return;
-    }
+    func_ov003_0217b9d4_inline(a0);
 }
 
 void func_ov003_0217b9bc(struct Unk0200cf88 *a0) {

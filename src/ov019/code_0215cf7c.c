@@ -37,6 +37,10 @@ static inline void func_ov019_0215cf7c_inline5(struct Unkov019_0215b1dc *a0, con
     }
 }
 
+static inline struct Unk0215cf7cB *func_ov019_0215cf7c_inline7(struct Unkov019_0215ad78 *a0) {
+    return (struct Unk0215cf7cB *) a0->mUnk_ac;
+}
+
 static inline void func_ov019_0215cf7c_inline6(Vec3 *a0, s32 a1, s32 a2, s32 a3) {
     a0->x = a1;
     a0->y = a2;
@@ -65,37 +69,37 @@ void func_ov019_0215cf7c(struct Unkov019_0215ad78 *a0) {
     v0 = 0;
     v1 = func_ov019_0215ad48(a0->mUnk_2c);
     for (i = 0; i < 8; i++) {
-        ((struct Unk0215cf7cB *) a0->mUnk_ac)->mUnk_90[i] = ((struct Unk0215cf7cB *) a0->mUnk_ac)->mUnk_30[i];
+        func_ov019_0215cf7c_inline7(a0)->mUnk_90[i] = func_ov019_0215cf7c_inline7(a0)->mUnk_30[i];
     }
     if (v1) {
-        func_ov019_0215ab28((struct Unkov019_0215ab28 *) v1, &((struct Unk0215cf7cB *) a0->mUnk_ac)->mUnk_00);
-        ((struct Unk0215cf7cB *) a0->mUnk_ac)->mUnk_30[0] = ((struct Unk0215cf7cB *) a0->mUnk_ac)->mUnk_00;
-        func_ov019_0215cf7c_inline6(&((struct Unk0215cf7cB *) a0->mUnk_ac)->mUnk_18, 0, 0, 0);
+        func_ov019_0215ab28(v1, &func_ov019_0215cf7c_inline7(a0)->mUnk_00);
+        func_ov019_0215cf7c_inline7(a0)->mUnk_30[0] = func_ov019_0215cf7c_inline7(a0)->mUnk_00;
+        func_ov019_0215cf7c_inline6(&func_ov019_0215cf7c_inline7(a0)->mUnk_18, 0, 0, 0);
         v0 = 1;
     }
-    ((struct Unk0215cf7cB *) a0->mUnk_ac)->mUnk_0c = ((struct Unk0215cf7cB *) a0->mUnk_ac)->mUnk_00;
-    func_ov019_0215cf7c_inline2(&((struct Unk0215cf7cB *) a0->mUnk_ac)->mUnk_0c, 0x802);
-    ((struct Unk0215cf7cB *) a0->mUnk_ac)->mUnk_0c.z = -0xa000;
-    ((struct Unk0215cf7cB *) a0->mUnk_ac)->mUnk_30[7] = ((struct Unk0215cf7cB *) a0->mUnk_ac)->mUnk_0c;
-    func_ov019_0215cf7c_inline6(&((struct Unk0215cf7cB *) a0->mUnk_ac)->mUnk_24, 0, 0, 0);
+    func_ov019_0215cf7c_inline7(a0)->mUnk_0c = func_ov019_0215cf7c_inline7(a0)->mUnk_00;
+    func_ov019_0215cf7c_inline2(&func_ov019_0215cf7c_inline7(a0)->mUnk_0c, 0x802);
+    func_ov019_0215cf7c_inline7(a0)->mUnk_0c.z = -0xa000;
+    func_ov019_0215cf7c_inline7(a0)->mUnk_30[7] = func_ov019_0215cf7c_inline7(a0)->mUnk_0c;
+    func_ov019_0215cf7c_inline6(&func_ov019_0215cf7c_inline7(a0)->mUnk_24, 0, 0, 0);
     for (j = v0; j < 7; j++) {
-        func_ov019_0215cf7c_inline2(&((struct Unk0215cf7cB *) a0->mUnk_ac)->mUnk_f0[j], 0xff8);
-        ((struct Unk0215cf7cB *) a0->mUnk_ac)->mUnk_f0[j].y -= 0x40;
-        VEC_Add(&((struct Unk0215cf7cB *) a0->mUnk_ac)->mUnk_30[j], &((struct Unk0215cf7cB *) a0->mUnk_ac)->mUnk_f0[j],
-                &((struct Unk0215cf7cB *) a0->mUnk_ac)->mUnk_30[j]);
-        if (((struct Unk0215cf7cB *) a0->mUnk_ac)->mUnk_30[j].y < 0) {
-            ((struct Unk0215cf7cB *) a0->mUnk_ac)->mUnk_30[j].y = 0;
-            if (((struct Unk0215cf7cB *) a0->mUnk_ac)->mUnk_f0[j].y < 0) {
-                ((struct Unk0215cf7cB *) a0->mUnk_ac)->mUnk_f0[j].y = 0;
+        func_ov019_0215cf7c_inline2(&func_ov019_0215cf7c_inline7(a0)->mUnk_f0[j], 0xff8);
+        func_ov019_0215cf7c_inline7(a0)->mUnk_f0[j].y -= 0x40;
+        VEC_Add(&func_ov019_0215cf7c_inline7(a0)->mUnk_30[j], &func_ov019_0215cf7c_inline7(a0)->mUnk_f0[j],
+                &func_ov019_0215cf7c_inline7(a0)->mUnk_30[j]);
+        if (func_ov019_0215cf7c_inline7(a0)->mUnk_30[j].y < 0) {
+            func_ov019_0215cf7c_inline7(a0)->mUnk_30[j].y = 0;
+            if (func_ov019_0215cf7c_inline7(a0)->mUnk_f0[j].y < 0) {
+                func_ov019_0215cf7c_inline7(a0)->mUnk_f0[j].y = 0;
             }
-            ((struct Unk0215cf7cB *) a0->mUnk_ac)->mUnk_f0[j].x =
-                func_ov019_0215cf7c_inline(((struct Unk0215cf7cB *) a0->mUnk_ac)->mUnk_f0[j].x, 0xf00);
-            ((struct Unk0215cf7cB *) a0->mUnk_ac)->mUnk_f0[j].z =
-                func_ov019_0215cf7c_inline(((struct Unk0215cf7cB *) a0->mUnk_ac)->mUnk_f0[j].z, 0xf00);
+            func_ov019_0215cf7c_inline7(a0)->mUnk_f0[j].x =
+                func_ov019_0215cf7c_inline(func_ov019_0215cf7c_inline7(a0)->mUnk_f0[j].x, 0xf00);
+            func_ov019_0215cf7c_inline7(a0)->mUnk_f0[j].z =
+                func_ov019_0215cf7c_inline(func_ov019_0215cf7c_inline7(a0)->mUnk_f0[j].z, 0xf00);
         }
     }
     for (i = 0; i < 8; i++) {
-        b0[i] = ((struct Unk0215cf7cB *) a0->mUnk_ac)->mUnk_30[i];
+        b0[i] = func_ov019_0215cf7c_inline7(a0)->mUnk_30[i];
     }
     for (i = v0; i < 7; i++) {
         if (i > 0) {
@@ -130,22 +134,21 @@ void func_ov019_0215cf7c(struct Unkov019_0215ad78 *a0) {
         }
     }
     for (i = v0; i < 7; i++) {
-        VEC_Subtract(&b0[i], &((struct Unk0215cf7cB *) a0->mUnk_ac)->mUnk_30[i], &b1);
+        VEC_Subtract(&b0[i], &func_ov019_0215cf7c_inline7(a0)->mUnk_30[i], &b1);
         func_ov019_0215cf7c_inline2(&b1, 0x668);
-        VEC_Add(&((struct Unk0215cf7cB *) a0->mUnk_ac)->mUnk_f0[i], &b1,
-                &((struct Unk0215cf7cB *) a0->mUnk_ac)->mUnk_f0[i]);
-        ((struct Unk0215cf7cB *) a0->mUnk_ac)->mUnk_30[i] = b0[i];
+        VEC_Add(&func_ov019_0215cf7c_inline7(a0)->mUnk_f0[i], &b1, &func_ov019_0215cf7c_inline7(a0)->mUnk_f0[i]);
+        func_ov019_0215cf7c_inline7(a0)->mUnk_30[i] = b0[i];
     }
     for (i = 0; i < 7; i++) {
         struct Unkov019_0215b1dc *v2;
 
         v2 = func_ov019_0215cf7c_inline3(a0->mUnk_1c + i);
         if (v2) {
-            VEC_Add(&((struct Unk0215cf7cB *) a0->mUnk_ac)->mUnk_30[i + 1],
-                    &((struct Unk0215cf7cB *) a0->mUnk_ac)->mUnk_30[i], &b2);
+            VEC_Add(&func_ov019_0215cf7c_inline7(a0)->mUnk_30[i + 1], &func_ov019_0215cf7c_inline7(a0)->mUnk_30[i],
+                    &b2);
             func_ov019_0215cf7c_inline2(&b2, 0x800);
-            VEC_Subtract(&((struct Unk0215cf7cB *) a0->mUnk_ac)->mUnk_30[i + 1],
-                         &((struct Unk0215cf7cB *) a0->mUnk_ac)->mUnk_30[i], &b3);
+            VEC_Subtract(&func_ov019_0215cf7c_inline7(a0)->mUnk_30[i + 1], &func_ov019_0215cf7c_inline7(a0)->mUnk_30[i],
+                         &b3);
             if (b3.x == 0 && b3.z == 0) {
                 func_ov019_0215cf7c_inline6(&b4, 0x1000, 0, 0);
             } else {

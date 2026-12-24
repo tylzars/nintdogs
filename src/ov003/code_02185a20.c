@@ -19,7 +19,7 @@
 #include "ov003/code_02187360.h"
 #include "ov003/code_02189794.h"
 
-void func_ov003_02186574(struct Unk0200cf88 *a0) {
+static inline void func_ov003_02186254_inline(struct Unk0200cf88 *a0, s32 a1, s32 a2) {
     s32 v1;
     struct Unk0214da84 *v2;
     s32 v3;
@@ -45,122 +45,30 @@ void func_ov003_02186574(struct Unk0200cf88 *a0) {
     } else {
         a0->mUnk_b9 = 0;
     }
-    v6 = func_0202c2b8(a0, 3) != 0 ? 1 : func_020298c0((struct Unk020298c0 *) a0, 3, 0x1f, 0) != 0;
+    v6 = func_0202c2b8(a0, a1) != 0 ? 1 : func_020298c0((struct Unk020298c0 *) a0, a1, 0x1f, 0) != 0;
     if (v6 != 0) {
         return;
     }
     if (v1 == 0) {
         return;
     }
-    func_0203e5e8(a0, 0x16f);
+    func_0203e5e8(a0, a2);
+}
+
+void func_ov003_02186574(struct Unk0200cf88 *a0) {
+    func_ov003_02186254_inline(a0, 3, 0x16f);
 }
 
 void func_ov003_0218646c(struct Unk0200cf88 *a0) {
-    s32 v1;
-    struct Unk0214da84 *v2;
-    s32 v3;
-    s32 v4;
-    s32 v6;
-
-    v1 = 0;
-    if (a0->mUnk_fc > 0x3c) {
-        v2 = data_0214da84;
-        v3 = v2->mUnk_00 * 0x10dcd + 1;
-        v2->mUnk_00 = v3;
-        if ((u16) ((u32) ((u16) v3 * 0x1e) >> 0x10) == 0) {
-            v1 = 1;
-        }
-    }
-    func_02022b6c(a0);
-    v4 = func_02026e58(a0);
-    func_ov003_0218a0f0(a0, v4);
-    a0->mUnk_100.mUnk_1c = 1;
-    a0->mUnk_100.mUnk_1e = 0;
-    if (v4 != 0) {
-        a0->mUnk_b9 = 1;
-    } else {
-        a0->mUnk_b9 = 0;
-    }
-    v6 = func_0202c2b8(a0, 3) != 0 ? 1 : func_020298c0((struct Unk020298c0 *) a0, 3, 0x1f, 0) != 0;
-    if (v6 != 0) {
-        return;
-    }
-    if (v1 == 0) {
-        return;
-    }
-    func_0203e5e8(a0, 0x170);
+    func_ov003_02186254_inline(a0, 3, 0x170);
 }
 
 void func_ov003_02186360(struct Unk0200cf88 *a0) {
-    s32 v1;
-    struct Unk0214da84 *v2;
-    s32 v3;
-    s32 v4;
-    s32 v6;
-
-    v1 = 0;
-    if (a0->mUnk_fc > 0x3c) {
-        v2 = data_0214da84;
-        v3 = v2->mUnk_00 * 0x10dcd + 1;
-        v2->mUnk_00 = v3;
-        if ((u16) ((u32) ((u16) v3 * 0x1e) >> 0x10) == 0) {
-            v1 = 1;
-        }
-    }
-    func_02022b6c(a0);
-    v4 = func_02026e58(a0);
-    func_ov003_0218a0f0(a0, v4);
-    a0->mUnk_100.mUnk_1c = 1;
-    a0->mUnk_100.mUnk_1e = 0;
-    if (v4 != 0) {
-        a0->mUnk_b9 = 1;
-    } else {
-        a0->mUnk_b9 = 0;
-    }
-    v6 = func_0202c2b8(a0, 4) != 0 ? 1 : func_020298c0((struct Unk020298c0 *) a0, 4, 0x1f, 0) != 0;
-    if (v6 != 0) {
-        return;
-    }
-    if (v1 == 0) {
-        return;
-    }
-    func_0203e5e8(a0, 0x171);
+    func_ov003_02186254_inline(a0, 4, 0x171);
 }
 
 void func_ov003_02186254(struct Unk0200cf88 *a0) {
-    s32 v1;
-    struct Unk0214da84 *v2;
-    s32 v3;
-    s32 v4;
-    s32 v6;
-
-    v1 = 0;
-    if (a0->mUnk_fc > 0x3c) {
-        v2 = data_0214da84;
-        v3 = v2->mUnk_00 * 0x10dcd + 1;
-        v2->mUnk_00 = v3;
-        if ((u16) ((u32) ((u16) v3 * 0x1e) >> 0x10) == 0) {
-            v1 = 1;
-        }
-    }
-    func_02022b6c(a0);
-    v4 = func_02026e58(a0);
-    func_ov003_0218a0f0(a0, v4);
-    a0->mUnk_100.mUnk_1c = 1;
-    a0->mUnk_100.mUnk_1e = 0;
-    if (v4 != 0) {
-        a0->mUnk_b9 = 1;
-    } else {
-        a0->mUnk_b9 = 0;
-    }
-    v6 = func_0202c2b8(a0, 4) != 0 ? 1 : func_020298c0((struct Unk020298c0 *) a0, 4, 0x1f, 0) != 0;
-    if (v6 != 0) {
-        return;
-    }
-    if (v1 == 0) {
-        return;
-    }
-    func_0203e5e8(a0, 0x172);
+    func_ov003_02186254_inline(a0, 4, 0x172);
 }
 
 void func_ov003_0218622c(struct Unk0200cf88 *a0) {

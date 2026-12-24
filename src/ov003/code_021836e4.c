@@ -30,7 +30,7 @@
 #include "ov003/code_02189794.h"
 #include "registers.h"
 
-void func_ov003_02184338(struct Unk0200cf88 *a0) {
+static inline void func_ov003_02184258_inline(struct Unk0200cf88 *a0, s32 a1) {
     s32 v1;
     s32 v2;
 
@@ -49,51 +49,19 @@ void func_ov003_02184338(struct Unk0200cf88 *a0) {
     if (v1 == 0) {
         return;
     }
-    func_0203e5e8(a0, 0xf2);
+    func_0203e5e8(a0, a1);
+}
+
+void func_ov003_02184338(struct Unk0200cf88 *a0) {
+    func_ov003_02184258_inline(a0, 0xf2);
 }
 
 void func_ov003_021842c8(struct Unk0200cf88 *a0) {
-    s32 v1;
-    s32 v2;
-
-    v1 = func_0203535c((struct Unk02025bfc *) a0);
-    v2 = func_02026e58(a0);
-    func_ov003_0218a0f0(a0, v2);
-    a0->mUnk_100.mUnk_1c = 1;
-    if (v2 != 0) {
-    }
-    a0->mUnk_100.mUnk_1e = 0;
-    if (v2 != 0) {
-        a0->mUnk_b9 = 1;
-    } else {
-        a0->mUnk_b9 = 0;
-    }
-    if (v1 == 0) {
-        return;
-    }
-    func_0203e5e8(a0, 0xf3);
+    func_ov003_02184258_inline(a0, 0xf3);
 }
 
 void func_ov003_02184258(struct Unk0200cf88 *a0) {
-    s32 v1;
-    s32 v2;
-
-    v1 = func_0203535c((struct Unk02025bfc *) a0);
-    v2 = func_02026e58(a0);
-    func_ov003_0218a0f0(a0, v2);
-    a0->mUnk_100.mUnk_1c = 1;
-    if (v2 != 0) {
-    }
-    a0->mUnk_100.mUnk_1e = 0;
-    if (v2 != 0) {
-        a0->mUnk_b9 = 1;
-    } else {
-        a0->mUnk_b9 = 0;
-    }
-    if (v1 == 0) {
-        return;
-    }
-    func_0203e5e8(a0, 0xf4);
+    func_ov003_02184258_inline(a0, 0xf4);
 }
 
 void func_ov003_0218414c(struct Unk0200cf88 *a0) {

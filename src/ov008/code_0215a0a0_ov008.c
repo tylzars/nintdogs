@@ -49,10 +49,10 @@ void func_ov008_0215a69c(struct Unkov020_0215a4a8 *a0) {
     func_020c9ad4(a0);
 }
 
-struct Unk020c9990 *func_ov008_0215a65c(s32 *a0) {
-    struct Unk020c9990 *v1;
+struct Unk020c9990X *func_ov008_0215a65c(s32 *a0) {
+    struct Unk020c9990X *v1;
 
-    v1 = (struct Unk020c9990 *) func_020c9990(a0);
+    v1 = func_020c9990(a0);
     v1->mUnk_3c = 0;
     v1->mUnk_40 = 0x2000;
     v1->mUnk_44 = 0;
@@ -237,7 +237,7 @@ s32 func_ov008_0215a0a0(void) {
     func_02003de8(0x1e);
     do {
         func_0200412c();
-        func_020ca618((struct Unk02159e2c *) data_ov008_0215a780->mUnk_00);
+        func_020ca618(data_ov008_0215a780->mUnk_00);
         if (func_02003a00() != 0 && (u16) (data_0214d5fc.mUnk_00 & 8) != 0) {
             v1 = 0;
         }
