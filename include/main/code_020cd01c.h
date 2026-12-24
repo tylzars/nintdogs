@@ -1,8 +1,10 @@
 #pragma once
 
 #include "types.h"
-#include "code_02006724.h"
-#include "code_02009688.h"
+#include "code_0200615c.h"
+#include "code_02006fd8.h"
+#include "code_0200658c.h"
+#include "code_02007de4.h"
 #include "code_02099940.h"
 #include "code_0209a3ac.h"
 #include "code_0209a094.h"

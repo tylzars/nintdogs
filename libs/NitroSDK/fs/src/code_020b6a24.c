@@ -1,12 +1,9 @@
 #include "code_020b6a24.h"
-#include "code_02006724.h"
-#include "code_020073e4.h"
-#include "code_020080c8.h"
-#include "code_02009688.h"
-#include "code_0200c0d8.h"
-#include "code_0200d7d0.h"
-#include "code_02026bfc.h"
-#include "code_02033bf4.h"
+#include "code_0200615c.h"
+#include "code_02006fd8.h"
+#include "code_0200658c.h"
+#include "code_02007de4.h"
+#include "main/code_020208f4.h"
 #include "code_02067c84.h"
 #include "code_02067ef8.h"
 #include "code_0206810c.h"
@@ -18,7 +15,7 @@
 #include "code_020b2a54.h"
 #include "code_020b7674.h"
 #include "itcm/code_01ff8058.h"
-#include "itcm/code_01ffd8f8.h"
+#include "itcm/code_01ffab98.h"
 
 s32 data_0213eeb8 = 0x19000;
 

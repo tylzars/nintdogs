@@ -9,7 +9,9 @@ void func_020ef060(s32 *a0);
 void func_020ef03c(s32 *a0);
 void func_020eeffc(s32 *a0);
 
-#include "code_0200347c.h"
+#include "code_02002e40.h"
+#include "code_02005e68.h"
+#include "code_020033f8.h"
 
 struct Unk020efc00B;
 struct Unk020efe44;

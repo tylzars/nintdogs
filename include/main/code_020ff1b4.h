@@ -49,7 +49,9 @@ struct Unk02102d24W *func_020ff788(s32 a0, s32 a1, s32 a2, char *a3, s32 a4, s32
 char *func_020ff880(s32 a0, s32 a1);
 s32 func_020ff8a0(s32 a0);
 
-#include "code_0200347c.h"
+#include "code_02002e40.h"
+#include "code_02005e68.h"
+#include "code_020033f8.h"
 
 struct Unk020ffcb4;
 struct Unk020ffcb4C;

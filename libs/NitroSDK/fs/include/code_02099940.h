@@ -1,7 +1,9 @@
 #pragma once
 
 #include "types.h"
-#include "code_0200347c.h"
+#include "code_02002e40.h"
+#include "code_02005e68.h"
+#include "code_020033f8.h"
 #include "wireless_library_init_and_messaging.h"
 #include "thread_creation_and_scheduling.h"
 #include "main/code_020208f4.h"
@@ -14,6 +16,24 @@ struct Unk02027f7cD;
 struct Unk020d0010;
 struct Unk020d0298;
 struct Unk021482b8;
+
+struct Unk020208f4K {
+    /* 00 */ u16 mUnk_00;
+    /* 02 */ u16 mUnk_02;
+    /* 04 */ u8 pad_04[0x4];
+    /* 08 */ u8 mUnk_08;
+    /* 09 */ u8 mUnk_09;
+    /* 0a */ u8 mUnk_0a;
+    /* 0b */ u8 mUnk_0b;
+    /* 0c */ u8 mUnk_0c;
+    /* 0d */ u8 mUnk_0d;
+    /* 0e */ u8 mUnk_0e;
+    /* 0f */ u8 mUnk_0f;
+    /* 10 */ u8 pad_10[0x2];
+    /* 12 */ u16 mUnk_12[0xb];
+    /* 28 */ u8 mUnk_28;
+    /* 29 */ u8 pad_29[0x13];
+};
 
 struct Unk0209a128 {
     /* 000 */ u16 mUnk_00;

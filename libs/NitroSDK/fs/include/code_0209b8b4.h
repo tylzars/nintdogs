@@ -1,10 +1,13 @@
 #pragma once
 
 #include "types.h"
-#include "code_02009688.h"
+#include "code_02006fd8.h"
+#include "code_02007de4.h"
 #include "main/code_020d5a70.h"
 #include "main/code_020d5bfc.h"
-#include "code_0200347c.h"
+#include "code_02002e40.h"
+#include "code_02005e68.h"
+#include "code_020033f8.h"
 
 struct Unk0209ba74;
 struct Unk0209b9fcZ;

@@ -1,5 +1,6 @@
 #include "ov005/code_0215ee78.h"
-#include "code_0200c0d8.h"
+#include "code_02006fd8.h"
+#include "code_02007de4.h"
 
 void func_ov005_0215ee78(s32 a0) {
     s16 v1;

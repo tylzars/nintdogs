@@ -81,9 +81,8 @@ extern char *data_02144344[];
 
 s32 func_020d6808(void *a0);
 
-#include "code_02041bfc.h"
+#include "main/code_020208f4.h"
 #include "code_0206b374.h"
-#include "code_020219c8.h"
 
 struct Unk020fbde0;
 struct Unk02081174;

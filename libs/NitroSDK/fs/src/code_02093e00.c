@@ -2,7 +2,9 @@
 #include "code_02094890.h"
 #include "code_02067c84.h"
 #include "code_02093754.h"
-#include "code_02006724.h"
+#include "code_0200615c.h"
+#include "code_02006fd8.h"
+#include "code_0200658c.h"
 #include "code_02080ca4.h"
 #include "fixed_divide_and_square_root.h"
 

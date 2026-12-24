@@ -1,8 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "code_02027884.h"
-#include "code_02026bfc.h"
+#include "main/code_020208f4.h"
 
 extern u8 data_02139014[];
 extern struct Unk02139044 data_02139044[];

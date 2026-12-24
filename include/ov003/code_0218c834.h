@@ -1,7 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "code_020073e4.h"
+#include "code_02006fd8.h"
+#include "code_02007de4.h"
 
 struct Unk0200cf88;
 struct Unk0202a688;
@@ -73,8 +74,6 @@ void func_ov003_0218dec4(struct Unk0200cf88 *a0);
 void func_ov003_0218ded0(struct Unk0200cf88 *a0);
 
 struct Unk0200cf88;
-extern s16 data_02124d3c[];
-extern s16 data_02124d4c[];
 
 void func_ov003_0218e144(struct Unk0200cf88 *a0);
 void func_ov003_0218e244(struct Unk0200cf88 *a0);
@@ -83,7 +82,7 @@ void func_ov003_0218e25c(struct Unk0200cf88 *a0);
 struct Unk0200cf88;
 extern s32 (*data_02138450[])();
 
-void func_ov003_0218e274(struct Unk0200cf88 *a0, s16 *a1, s32 a2);
+void func_ov003_0218e274(struct Unk0200cf88 *a0, const s16 *a1, s32 a2);
 
 struct Unk0200cf88;
 struct Unk02014188;
@@ -155,8 +154,6 @@ void func_ov003_021913c4(struct Unk0200cf88 *a0);
 void func_ov003_021915ac(struct Unk0200cf88 *a0);
 void func_ov003_0219178c(struct Unk0200cf88 *a0);
 
-#include "code_0200d7d0.h"
-
 struct Unk0200cf88;
 struct Unkov003_02191cf4U;
 struct Unkov003_02191cf4Z;
@@ -191,8 +188,6 @@ void func_ov003_02192c34(struct Unk0200cf88 *a0);
 void func_ov003_02192d70(struct Unk0200cf88 *a0);
 void func_ov003_02192eac(struct Unk0200cf88 *a0);
 void func_ov003_02192fe8(struct Unk0200cf88 *a0);
-
-#include "code_0200c0d8.h"
 
 struct Unk0200cf88;
 struct Unk02014188;

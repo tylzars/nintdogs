@@ -1,16 +1,13 @@
 #include "code_020b60d4.h"
-#include "code_020073e4.h"
-#include "code_020080c8.h"
-#include "code_02009688.h"
-#include "code_0200c0d8.h"
-#include "code_02026bfc.h"
-#include "code_02027884.h"
+#include "code_02006fd8.h"
+#include "code_02007de4.h"
+#include "main/code_020208f4.h"
 #include "code_02067c84.h"
 #include "code_02068654.h"
 #include "code_020b23f4.h"
 #include "code_020b2a54.h"
 #include "fixed_vector_operations.h"
-#include "itcm/code_01ffd8f8.h"
+#include "itcm/code_01ffab98.h"
 
 s32 data_0213eeac = 0x6000;
 s32 data_0213eea8 = 0x14cd;

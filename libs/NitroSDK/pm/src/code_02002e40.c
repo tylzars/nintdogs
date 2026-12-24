@@ -1,32 +1,68 @@
 #include "code_02002e40.h"
-#include "code_0200347c.h"
-#include "code_02005a68.h"
+#include "code_02005e68.h"
+#include "code_020033f8.h"
+#include "code_0200615c.h"
+#include "code_02006fd8.h"
+#include "code_0200658c.h"
 #include "code_02068744.h"
+#include "code_0206b374.h"
+#include "code_0206b9f4.h"
+#include "code_02087e70.h"
+#include "code_02087f84.h"
+#include "screen_data_unpack.h"
+#include "sound_archive_open_and_lookup.h"
+#include "code_0206b7ec.h"
+#include "code_0206cbc4.h"
+#include "console_type_detection.h"
+#include "formatted_print_to_buffer_and_stream.h"
+#include "registers.h"
+#include "code_02007de4.h"
+#include "code_0207e670.h"
+#include "color_blend_and_background_affine.h"
 #include "code_02068d10.h"
 #include "code_0206906c.h"
-#include "code_0207e670.h"
+#include "code_0206a6b4.h"
+#include "geometry_render_state_2.h"
+#include "model_material_set.h"
+#include "code_0206a91c.h"
+#include "tick_counter_and_alarm_init.h"
+#include "code_020703a4.h"
+#include "code_02071e20.h"
+#include "code_0207d24c.h"
+#include "code_0207d3ac.h"
+#include "code_0207d3c8.h"
+#include "code_0207d42c.h"
+#include "code_0207d4b4.h"
+#include "code_0207d4dc.h"
+#include "code_0207d6e8.h"
+#include "code_0207dc90.h"
+#include "code_0207de1c.h"
+#include "code_0207de5c.h"
+#include "code_0207dee4.h"
+#include "code_0207def0.h"
+#include "code_0207e2f4.h"
+#include "heap_frame_allocator.h"
+#include "heap_list_common_head.h"
+#include "code_0207d6f4.h"
+#include "code_0207ec80.h"
+#include "code_0207ed20.h"
 #include "code_0208050c.h"
 #include "overlay_load_start_and_unload.h"
 #include "code_02000ee8.h"
 #include "code_02002754.h"
 #include "code_0200273c.h"
 #include "code_02002cb8.h"
-#include "code_02004f00.h"
 #include "code_02068654.h"
 #include "code_0206ae88.h"
 #include "code_0206da94.h"
-#include "code_02087f84.h"
-#include "code_0207d6f4.h"
-#include "code_0207ec80.h"
-#include "code_0207ed20.h"
 #include "code_0207ef2c.h"
 #include "code_0207f39c.h"
 #include "code_0207f3ec.h"
 #include "code_020808b0.h"
 #include "rom_archive_init_and_callbacks.h"
 #include "system_startup_init_calls.h"
-#include "tick_counter_and_alarm_init.h"
-#include "registers.h"
+
+enum func_020042d8_inline4_enum { func_020042d8_inline4_enum_0, func_020042d8_inline4_enum_1 };
 
 const u16 data_02124d10[10] = {0x40, 0x80, 0x20, 0x10, 0x400, 2, 0x800, 1, 0x200, 0x100};
 u8 data_02134f50[12] = "PC :%08X";
@@ -36,22 +72,6 @@ u8 data_02134f2c[12] = "R%02d:%08X";
 u8 data_02134f20[12] = "MainProc";
 struct Unk02002e48 *data_0214cd58;
 struct Unk02002fe8Z data_0214cd5c;
-
-void func_020033f8(void) {
-    u16 v;
-
-    v = reg_GX_VCOUNT;
-    if (data_0214ce78.mUnk_14 != 0) {
-        data_0214ce78.mUnk_14(&data_0214ce78, v);
-    }
-    if (data_0214cd9c.mUnk_14 != 0) {
-        data_0214cd9c.mUnk_14(&data_0214cd9c, v);
-    }
-    if (data_0214d758.mUnk_10 != 0) {
-        data_0214d758.mUnk_10(&data_0214d758, v);
-    }
-    IRQ_CHECK_FLAGS |= 2;
-}
 
 void func_02003250(struct Unk02003250Z *a0) {
     s32 v1;

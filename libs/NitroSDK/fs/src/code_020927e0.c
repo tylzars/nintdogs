@@ -1,15 +1,14 @@
 #include "code_020927e0.h"
-#include "code_02006724.h"
-#include "code_020073e4.h"
-#include "code_020080c8.h"
-#include "code_0200c0d8.h"
-#include "code_02026bfc.h"
-#include "code_02028490.h"
+#include "code_0200615c.h"
+#include "code_02006fd8.h"
+#include "code_0200658c.h"
+#include "code_02007de4.h"
+#include "main/code_020208f4.h"
 #include "code_02070798.h"
 #include "code_02070c3c.h"
 #include "code_02088ee4.h"
 #include "code_020915a8.h"
-#include "itcm/code_01ffd8f8.h"
+#include "itcm/code_01ffab98.h"
 
 void func_020928b4(void) {
     s32 v1;

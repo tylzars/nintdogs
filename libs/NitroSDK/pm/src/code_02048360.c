@@ -1,19 +1,10 @@
 #include "code_02048360.h"
-#include "code_020073e4.h"
-#include "code_020080c8.h"
-#include "code_0200c0d8.h"
-#include "code_0200d7d0.h"
-#include "code_02024d30.h"
-#include "code_02025254.h"
-#include "code_02027884.h"
-#include "code_02028490.h"
-#include "code_0202f2dc.h"
-#include "code_02034b38.h"
-#include "code_0203574c.h"
-#include "code_0203de80.h"
-#include "code_02043bbc.h"
+#include "code_02006fd8.h"
+#include "code_02007de4.h"
+#include "main/code_020208f4.h"
 #include "main/code_02048fe4.h"
 #include "main/code_02050044.h"
+#include "code_020142a4.h"
 
 void func_02048e88(void *a0) {
     s32 v1;

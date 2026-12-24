@@ -1,5 +1,7 @@
 #include "code_02087e70.h"
-#include "code_0200347c.h"
+#include "code_02002e40.h"
+#include "code_02005e68.h"
+#include "code_020033f8.h"
 #include "code_02087f84.h"
 #include "sound_archive_open_and_lookup.h"
 

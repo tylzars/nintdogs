@@ -4,13 +4,13 @@
 #include "code_02002694.h"
 #include "code_020027c0.h"
 #include "code_02002e40.h"
-#include "code_0200347c.h"
-#include "code_0200412c.h"
-#include "code_02005a68.h"
-#include "code_02006724.h"
-#include "code_020073e4.h"
-#include "code_0200c0d8.h"
-#include "code_020428cc.h"
+#include "code_02005e68.h"
+#include "code_020033f8.h"
+#include "code_0200615c.h"
+#include "code_02006fd8.h"
+#include "code_0200658c.h"
+#include "code_02007de4.h"
+#include "main/code_020208f4.h"
 #include "code_02065194.h"
 #include "code_0206cbc4.h"
 #include "code_0206f6c4.h"
@@ -39,6 +39,7 @@
 #include "main/code_020d8594.h"
 #include "main/code_020ea53c.h"
 #include "registers.h"
+#include "code_020142a4.h"
 
 struct Unk02159e68B *data_02159e68;
 

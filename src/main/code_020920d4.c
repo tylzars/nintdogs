@@ -1,12 +1,8 @@
 #include "main/code_020920d4.h"
-#include "code_020073e4.h"
-#include "code_020080c8.h"
-#include "code_02009688.h"
-#include "code_0200c0d8.h"
+#include "code_02006fd8.h"
+#include "code_02007de4.h"
 #include "code_020142a4.h"
-#include "code_02026bfc.h"
-#include "code_02027884.h"
-#include "code_02028490.h"
+#include "main/code_020208f4.h"
 #include "code_02070798.h"
 #include "code_02070bb4.h"
 #include "code_02070c3c.h"
@@ -15,7 +11,7 @@
 #include "code_020915a8.h"
 #include "code_020927e0.h"
 #include "code_02094890.h"
-#include "itcm/code_01ffd8f8.h"
+#include "itcm/code_01ffab98.h"
 
 static inline s32 func_020920d4_inline(void) {
     if (data_02154350.mUnk_04 != 0 || data_02154350.mUnk_2c != 0) {

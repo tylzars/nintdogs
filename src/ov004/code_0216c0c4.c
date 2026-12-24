@@ -1,14 +1,11 @@
 #include "ov004/code_0216c0c4.h"
 #include "code_02002e40.h"
-#include "code_0200347c.h"
-#include "code_020073e4.h"
-#include "code_0200c0d8.h"
-#include "code_02025254.h"
-#include "code_02025f1c.h"
-#include "code_02026bfc.h"
-#include "code_02027884.h"
-#include "itcm/code_01ffd8f8.h"
-#include "main/code_0203ec80.h"
+#include "code_02005e68.h"
+#include "code_020033f8.h"
+#include "code_02006fd8.h"
+#include "code_02007de4.h"
+#include "main/code_020208f4.h"
+#include "itcm/code_01ffab98.h"
 #include "main/code_020c9720.h"
 #include "main/code_020ca3a8.h"
 #include "main/code_020ca670.h"
@@ -23,6 +20,7 @@
 #include "ov004/code_0216d62c.h"
 #include "ov004/code_0216d79c.h"
 #include "main/data_02132260.h"
+#include "code_020142a4.h"
 
 struct Unkov004_0216e3c4B *data_ov004_0216e3c4;
 

@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "code_02041bfc.h"
+#include "main/code_020208f4.h"
 #include "code_0207353c.h"
 #include "model_set_and_texture_getters.h"
 #include "frame_heap_create_allocate_and_free.h"

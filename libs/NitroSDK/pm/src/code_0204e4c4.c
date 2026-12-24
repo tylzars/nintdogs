@@ -1,14 +1,8 @@
 #include "code_0204e4c4.h"
-#include "code_020073e4.h"
-#include "code_020080c8.h"
-#include "code_0200c0d8.h"
-#include "code_02026bfc.h"
-#include "code_0202f2dc.h"
-#include "code_0203574c.h"
-#include "code_0203820c.h"
-#include "code_02038ce8.h"
-#include "code_0203de80.h"
-#include "code_02043bbc.h"
+#include "code_02006fd8.h"
+#include "code_02007de4.h"
+#include "main/code_020208f4.h"
+#include "code_020142a4.h"
 
 s32 func_0204e860(void *a0) {
     s32 v1;

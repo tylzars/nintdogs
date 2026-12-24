@@ -3,7 +3,9 @@
 #include "types.h"
 
 struct Unk02106454X;
-#include "code_0200347c.h"
+#include "code_02002e40.h"
+#include "code_02005e68.h"
+#include "code_020033f8.h"
 #include "code_02085d14.h"
 #include "screen_data_unpack.h"
 

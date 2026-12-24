@@ -1,12 +1,7 @@
 #include "code_02058408.h"
-#include "code_020073e4.h"
-#include "code_020080c8.h"
-#include "code_0200c0d8.h"
-#include "code_02025254.h"
-#include "code_02025f1c.h"
-#include "code_02026bfc.h"
-#include "code_02038ce8.h"
-#include "code_0203de80.h"
+#include "code_02006fd8.h"
+#include "code_02007de4.h"
+#include "main/code_020208f4.h"
 
 void func_02058494(struct Unk0200cf88 *a0) {
     a0->mUnk_152[0] = 0;

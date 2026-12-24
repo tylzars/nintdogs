@@ -1,5 +1,5 @@
 #include "code_02064584.h"
-#include "code_020239a4.h"
+#include "main/code_020208f4.h"
 #include "wireless_library_init_and_messaging.h"
 
 s32 func_02064584(u8 *a0) {

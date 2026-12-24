@@ -1,9 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "code_02043bbc.h"
-#include "code_0202f2dc.h"
-#include "code_0203b0ac.h"
+#include "main/code_020208f4.h"
 
 extern u8 data_02134fa8[][5];
 extern struct Unk02043bbcC data_02134fc4[];

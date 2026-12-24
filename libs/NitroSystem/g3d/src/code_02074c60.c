@@ -3,7 +3,9 @@
 #include "code_02067ef8.h"
 #include "code_0206810c.h"
 #include "code_02074f64.h"
-#include "main/code_020042d8.h"
+#include "code_02002e40.h"
+#include "code_02005e68.h"
+#include "code_020033f8.h"
 
 s32 func_02074c60(NNSG3dJntAnmResult *a0, NNSG3dAnmObj *a1, u32 a2) {
     s32 v18;

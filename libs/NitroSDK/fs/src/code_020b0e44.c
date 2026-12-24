@@ -1,11 +1,10 @@
 #include "code_020b0e44.h"
-#include "code_02006724.h"
-#include "code_020073e4.h"
-#include "code_020080c8.h"
-#include "code_02009688.h"
-#include "code_0200c0d8.h"
-#include "code_0201d674.h"
-#include "code_02033bf4.h"
+#include "code_0200615c.h"
+#include "code_02006fd8.h"
+#include "code_0200658c.h"
+#include "code_02007de4.h"
+#include "code_020142a4.h"
+#include "main/code_020208f4.h"
 #include "code_02067ef8.h"
 #include "code_020681f8.h"
 #include "code_02089a4c.h"
@@ -23,7 +22,7 @@
 #include "code_020c348c.h"
 #include "code_020c3b7c.h"
 #include "itcm/code_01ff8058.h"
-#include "itcm/code_01ffd8f8.h"
+#include "itcm/code_01ffab98.h"
 
 static inline s32 func_020b15c0_inline(Vec3 *a0, Vec3 *a1) {
     if ((s64) a0->x * a0->x + (s64) a0->y * a0->y + (s64) a0->z * a0->z < data_02124d24) {

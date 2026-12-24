@@ -1,12 +1,11 @@
 #include "code_020bd278.h"
 #include "code_020bc788.h"
 #include "code_02002e40.h"
-#include "code_0200347c.h"
-#include "code_020073e4.h"
-#include "code_020080c8.h"
-#include "code_02009688.h"
-#include "code_0200cb28.h"
-#include "code_02026bfc.h"
+#include "code_02005e68.h"
+#include "code_020033f8.h"
+#include "code_02006fd8.h"
+#include "code_02007de4.h"
+#include "main/code_020208f4.h"
 #include "code_02067c84.h"
 #include "code_02067ef8.h"
 #include "code_020681f8.h"
@@ -28,8 +27,7 @@
 #include "code_020ba0b0.h"
 #include "code_020ba364.h"
 #include "code_020bd3bc.h"
-#include "itcm/code_01ffd8f8.h"
-#include "main/code_0203ec80.h"
+#include "itcm/code_01ffab98.h"
 
 s32 data_021402c8 = 0x52;
 s32 data_021402c4 = 0x19a;

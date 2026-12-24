@@ -1,5 +1,5 @@
 #include "itcm/code_01ffe698.h"
-#include "code_02026bfc.h"
+#include "main/code_020208f4.h"
 #include "code_020742bc.h"
 #include "texture_pattern_anim_lookup.h"
 #include "animation_object_calc.h"

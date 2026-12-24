@@ -1,12 +1,12 @@
 #include "code_020aff08.h"
-#include "code_020073e4.h"
-#include "code_02034b38.h"
+#include "code_02006fd8.h"
+#include "code_02007de4.h"
+#include "main/code_020208f4.h"
 #include "code_020aa218.h"
 #include "code_020af390.h"
 #include "code_020b182c.h"
 #include "code_020b1bec.h"
-#include "itcm/code_01ffd8f8.h"
-#include "main/code_020344e8.h"
+#include "itcm/code_01ffab98.h"
 #include "main/code_020b0180.h"
 
 static inline s32 func_020aff08_inline(struct Unk020aff08 *a0, s32 a1, Vec3 *a2) {

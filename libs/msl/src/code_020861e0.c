@@ -1,6 +1,8 @@
 #include "code_020861e0.h"
-#include "code_02006724.h"
-#include "code_020073e4.h"
+#include "code_0200615c.h"
+#include "code_02006fd8.h"
+#include "code_0200658c.h"
+#include "code_02007de4.h"
 #include "code_02085e88.h"
 
 s32 func_020866fc(struct FSFile *v1) {

@@ -2,9 +2,9 @@
 
 #include "types.h"
 #include "matrix_4x3_basic_2.h"
-#include "code_020073e4.h"
-#include "code_020080c8.h"
-#include "code_02038ce8.h"
+#include "code_02006fd8.h"
+#include "code_02007de4.h"
+#include "main/code_020208f4.h"
 #include "code_020748c0.h"
 
 struct Unk021249c8;

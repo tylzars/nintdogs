@@ -1,6 +1,7 @@
 #include "data_0213cf48.h"
 #include "code_02089a4c.h"
-#include "code_0200c0d8.h"
+#include "code_02006fd8.h"
+#include "code_02007de4.h"
 #include "code_02070bb4.h"
 #include "code_02070c3c.h"
 #include "code_02070cec.h"

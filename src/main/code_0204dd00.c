@@ -1,15 +1,11 @@
 #include "main/code_0204dd00.h"
-#include "code_02006724.h"
-#include "code_0200c0d8.h"
-#include "code_02025f1c.h"
-#include "code_02026bfc.h"
-#include "code_02027884.h"
-#include "code_020362a8.h"
-#include "code_02038ce8.h"
-#include "code_0203de80.h"
+#include "code_0200615c.h"
+#include "code_02006fd8.h"
+#include "code_0200658c.h"
+#include "code_02007de4.h"
+#include "main/code_020208f4.h"
 #include "fixed_arctangent.h"
 #include "itcm/code_01ff8058.h"
-#include "main/code_02037130.h"
 
 static inline s32 func_0204dd00_inline(s32 a, s32 b) {
     return (s32) (((s64) a * b + 0x800) >> 12);

@@ -2,7 +2,9 @@
 
 #include "types.h"
 #include "frame_heap_create_allocate_and_free.h"
-#include "code_0200347c.h"
+#include "code_02002e40.h"
+#include "code_02005e68.h"
+#include "code_020033f8.h"
 #include "code_02099940.h"
 #include "code_0209a3ac.h"
 #include "code_0209a094.h"

@@ -2,7 +2,9 @@
 
 #include "types.h"
 #include "code_0209d0ac.h"
-#include "code_0200347c.h"
+#include "code_02002e40.h"
+#include "code_02005e68.h"
+#include "code_020033f8.h"
 
 extern struct Unk02145f98B data_02144a9c;
 

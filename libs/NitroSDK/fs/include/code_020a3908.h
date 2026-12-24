@@ -3,7 +3,9 @@
 #include "types.h"
 #include "code_0209d0ac.h"
 #include "main/code_020a2428.h"
-#include "code_0200347c.h"
+#include "code_02002e40.h"
+#include "code_02005e68.h"
+#include "code_020033f8.h"
 
 struct Unk020a2428;
 struct Unk020a3c68Y;

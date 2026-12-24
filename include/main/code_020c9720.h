@@ -2,7 +2,12 @@
 
 #include "types.h"
 #include "model_set_and_texture_getters.h"
-#include "code_02005a68.h"
+#include "code_02002e40.h"
+#include "code_02005e68.h"
+#include "code_020033f8.h"
+#include "code_0200615c.h"
+#include "code_02006fd8.h"
+#include "code_0200658c.h"
 
 struct Unk021555f4;
 struct Unk0207836c;

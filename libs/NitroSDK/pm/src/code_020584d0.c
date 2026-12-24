@@ -1,12 +1,8 @@
 #include "code_020584d0.h"
-#include "code_020073e4.h"
-#include "code_0200c0d8.h"
-#include "code_020230ec.h"
-#include "code_02025254.h"
-#include "code_02025f1c.h"
-#include "code_0202ba94.h"
-#include "code_02034b38.h"
-#include "code_02037a8c.h"
+#include "code_02006fd8.h"
+#include "code_02007de4.h"
+#include "main/code_020208f4.h"
+#include "code_020142a4.h"
 
 static inline void func_020590fc_inline(struct Unk0200cf88 *a0) {
     struct Unk0214da84 *v1;

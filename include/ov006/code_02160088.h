@@ -1,8 +1,9 @@
 #pragma once
 
 #include "types.h"
-#include "code_020080c8.h"
-#include "main/code_0203ec80.h"
+#include "code_02006fd8.h"
+#include "code_02007de4.h"
+#include "main/code_020208f4.h"
 
 struct Unk020ca4f4;
 struct Unk020ca73c;
@@ -260,8 +261,6 @@ void func_ov006_021610a8(struct Unkov006_02160774_109 *a0, s32 *a1, struct Unkov
 s32 func_ov006_021612f0(s32 a0);
 struct Unkov006_02161328 *func_ov006_02161328(s32 a0);
 void func_ov006_021613a8(struct Unkov006_021613b4W *a0);
-
-#include "code_02038ce8.h"
 
 struct Unkov006_02160774W;
 struct Unkov006_02160774_109;

@@ -34,7 +34,8 @@ void func_ov006_0215cfe4(struct Unk0200cf88 *a0);
 void func_ov006_0215d070(struct Unk0200cf88 *a0);
 void func_ov006_0215d0fc(struct Unk0200cf88 *a0);
 
-#include "code_020073e4.h"
+#include "code_02006fd8.h"
+#include "code_02007de4.h"
 
 struct Unk0200cf88;
 struct Unkov006_0215d188U;

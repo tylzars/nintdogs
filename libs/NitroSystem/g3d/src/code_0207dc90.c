@@ -1,5 +1,7 @@
 #include "code_0207dc90.h"
-#include "code_02006724.h"
+#include "code_0200615c.h"
+#include "code_02006fd8.h"
+#include "code_0200658c.h"
 #include "linked_list_add_remove_and_walk.h"
 
 u32 func_0207dc90(NNSFndHeapHandle a0, void *a1, u32 a2) {

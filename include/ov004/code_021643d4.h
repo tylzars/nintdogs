@@ -24,7 +24,8 @@ void func_ov004_02164d14(struct Unk0200cf88 *a0);
 void func_ov004_02164d44(struct Unk0200cf88 *a0);
 void func_ov004_02164ee0(struct Unk0200cf88 *a0);
 
-#include "code_020073e4.h"
+#include "code_02006fd8.h"
+#include "code_02007de4.h"
 
 struct Unk0200cf88;
 

@@ -1,9 +1,10 @@
 #include "code_02077f1c.h"
-#include "code_0200c0d8.h"
+#include "code_02006fd8.h"
+#include "code_02007de4.h"
 #include "code_020742bc.h"
 #include "code_020780c4.h"
 #include "code_0207e2f4.h"
-#include "main/code_0203ec80.h"
+#include "main/code_020208f4.h"
 
 void func_0207807c(NNSG3dResMdl *a0, s32 a1) {
     u32 v1;

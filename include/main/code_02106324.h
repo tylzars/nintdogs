@@ -21,7 +21,9 @@ extern u16 data_02146ea4[6];
 void func_02106324(s32 a0);
 void func_021063a0(struct Unk021063a0Z *a0);
 
-#include "code_0200347c.h"
+#include "code_02002e40.h"
+#include "code_02005e68.h"
+#include "code_020033f8.h"
 
 struct Unk02106454X;
 struct Unk02106454Y;

@@ -1,5 +1,7 @@
 #include "code_02077aa8.h"
-#include "code_0200347c.h"
+#include "code_02002e40.h"
+#include "code_02005e68.h"
+#include "code_020033f8.h"
 #include "code_02073dc4.h"
 #include "code_020741cc.h"
 #include "code_020742bc.h"

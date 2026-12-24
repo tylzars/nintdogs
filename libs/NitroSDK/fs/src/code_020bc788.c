@@ -1,12 +1,11 @@
 #include "code_020bc788.h"
 #include "code_020bd278.h"
 #include "code_02002e40.h"
-#include "code_0200347c.h"
-#include "code_020073e4.h"
-#include "code_020080c8.h"
-#include "code_02009688.h"
-#include "code_0200cb28.h"
-#include "code_02026bfc.h"
+#include "code_02005e68.h"
+#include "code_020033f8.h"
+#include "code_02006fd8.h"
+#include "code_02007de4.h"
+#include "main/code_020208f4.h"
 #include "code_02067c84.h"
 #include "code_02067ef8.h"
 #include "code_020681f8.h"
@@ -28,8 +27,7 @@
 #include "code_020ba0b0.h"
 #include "code_020ba364.h"
 #include "code_020bd3bc.h"
-#include "itcm/code_01ffd8f8.h"
-#include "main/code_0203ec80.h"
+#include "itcm/code_01ffab98.h"
 
 static inline void func_020bd108_inline(Vec3 *a0, s32 a1, s32 a2, s32 a3) {
     a0->x = a1;

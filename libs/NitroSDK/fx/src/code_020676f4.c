@@ -1,5 +1,5 @@
 #include "code_020676f4.h"
-#include "code_02026bfc.h"
+#include "main/code_020208f4.h"
 
 void func_020676f4(struct Unk0206a6fc *a0, struct Unk0206a6fc *a1, s32 a2, s32 a3, s32 a4) {
     s32 v1;

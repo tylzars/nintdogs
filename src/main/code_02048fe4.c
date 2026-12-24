@@ -1,19 +1,11 @@
 #include "main/code_02048fe4.h"
-#include "code_020073e4.h"
-#include "code_0200c0d8.h"
-#include "code_02026bfc.h"
-#include "code_02027884.h"
-#include "code_02028490.h"
-#include "code_02033bf4.h"
-#include "code_02034b38.h"
-#include "code_0203574c.h"
-#include "code_02038ce8.h"
-#include "code_0203de80.h"
+#include "code_02006fd8.h"
+#include "code_02007de4.h"
+#include "main/code_020208f4.h"
 #include "code_02050aa4.h"
 #include "code_02050fb8.h"
 #include "itcm/code_01ff8058.h"
-#include "main/code_020327bc.h"
-#include "main/code_02037130.h"
+#include "code_020142a4.h"
 
 static inline u16 func_02048fe4_inline(u32 n) {
     struct Unk0214da84 *p = data_0214da84;

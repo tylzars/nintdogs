@@ -1,6 +1,10 @@
 #include "code_02073968.h"
-#include "code_02005a68.h"
-#include "code_02006724.h"
+#include "code_02002e40.h"
+#include "code_02005e68.h"
+#include "code_020033f8.h"
+#include "code_0200615c.h"
+#include "code_02006fd8.h"
+#include "code_0200658c.h"
 #include "screen_data_unpack.h"
 
 void func_020739c8(struct Unk0214cf5cB *a0) {

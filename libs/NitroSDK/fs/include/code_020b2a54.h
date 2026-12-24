@@ -1,9 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "code_020073e4.h"
-#include "code_020080c8.h"
-#include "code_0200c0d8.h"
+#include "code_02006fd8.h"
+#include "code_02007de4.h"
 
 struct Unk020b8774B;
 struct Unk020b2c40;
@@ -17,7 +16,6 @@ void func_020b2b3c(s16 *a0, s16 *a1, Vec3 *a2, Vec3 *a3, Vec3 *a4);
 s32 func_020b2af4(s32 a0);
 void func_020b2a54(struct Unk0200cf88 *a0, Vec3 *a1);
 
-#include "code_0200cb28.h"
 #include "code_020a54c0.h"
 #include "code_020a5ee4.h"
 

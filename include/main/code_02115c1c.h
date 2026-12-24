@@ -2,9 +2,11 @@
 
 #include "code_02085e80.h"
 #include "types.h"
-#include "code_0200c0d8.h"
-#include "code_0200347c.h"
-#include "code_020073e4.h"
+#include "code_02006fd8.h"
+#include "code_02007de4.h"
+#include "code_02002e40.h"
+#include "code_02005e68.h"
+#include "code_020033f8.h"
 #include "code_02089a4c.h"
 #include "main/code_02117310.h"
 

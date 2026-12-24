@@ -1,7 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "code_020115cc.h"
+#include "code_02006fd8.h"
+#include "code_02007de4.h"
 #include "fixed_vector_math_4.h"
 
 struct Unk02080fe4Y;

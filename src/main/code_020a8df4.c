@@ -1,13 +1,13 @@
 #include "main/code_020a8df4.h"
-#include "code_020073e4.h"
-#include "code_0200c0d8.h"
-#include "code_02026bfc.h"
+#include "code_02006fd8.h"
+#include "code_02007de4.h"
+#include "main/code_020208f4.h"
 #include "code_02067ef8.h"
 #include "code_0206810c.h"
 #include "code_020681f8.h"
 #include "code_02089a4c.h"
 #include "itcm/code_01ff8058.h"
-#include "itcm/code_01ffd8f8.h"
+#include "itcm/code_01ffab98.h"
 
 void func_020a8df4(struct Unk020ad4c8 *a0) {
     s32 v1;

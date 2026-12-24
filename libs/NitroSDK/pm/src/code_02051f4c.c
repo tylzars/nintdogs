@@ -1,14 +1,8 @@
 #include "code_02051f4c.h"
-#include "code_020073e4.h"
-#include "code_020080c8.h"
-#include "code_0200c0d8.h"
-#include "code_02026bfc.h"
-#include "code_02027884.h"
-#include "code_0202dabc.h"
-#include "code_0202f2dc.h"
-#include "code_0203574c.h"
-#include "code_0203de80.h"
-#include "code_02043bbc.h"
+#include "code_02006fd8.h"
+#include "code_02007de4.h"
+#include "main/code_020208f4.h"
+#include "code_020142a4.h"
 
 s32 func_0205234c(struct Unk0200cf88 *a0) {
     struct Unk0200cf88 *v1;

@@ -1,9 +1,9 @@
 #include "itcm/code_01ff8058.h"
-#include "code_02006724.h"
-#include "code_020073e4.h"
-#include "code_02026bfc.h"
-#include "code_02028490.h"
-#include "code_02038ce8.h"
+#include "code_0200615c.h"
+#include "code_02006fd8.h"
+#include "code_0200658c.h"
+#include "code_02007de4.h"
+#include "main/code_020208f4.h"
 #include "code_02067c84.h"
 #include "code_0206810c.h"
 #include "code_020a7924.h"
@@ -11,7 +11,6 @@
 #include "code_020aa218.h"
 #include "fixed_arctangent.h"
 #include "itcm/code_01ff8aa0.h"
-#include "main/code_0203ec80.h"
 
 void func_01ff8a30(s32 a0, MtxFx43 *a1) {
     struct Unk0203ec80J *v1;
