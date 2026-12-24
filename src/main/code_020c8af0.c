@@ -38,6 +38,17 @@
 #include "sound_archive_open_and_lookup.h"
 #include "texture_vram_key_and_range_save.h"
 
+u8 data_02142a0c[12] = "ITMPrint";
+u8 data_02142a18[12] = "EBIPrint";
+u8 data_02142a24[12] = "OGAPrint";
+u8 data_02142a30[12] = "AJIPrint";
+u8 data_02142a3c[12] = "NAKPrint";
+u8 data_02142a48[12] = "KANPrint";
+u8 data_02142a54[12] = "GKYPrint";
+struct Unk02159e0c *data_02159e0c;
+struct Unk020c8d14 data_02159e18;
+s32 (*data_02159e20)();
+
 void func_020c95fc(struct Unk020c95fcV *a0, void *a1) {
     u32 i;
     s32 v1;

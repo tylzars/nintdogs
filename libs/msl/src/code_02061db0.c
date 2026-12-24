@@ -4,6 +4,8 @@
 #include "reentrant_thread_mutex.h"
 #include "thread_creation_and_scheduling.h"
 
+void (*data_0214df94[7])(s32);
+
 char *func_02062130(char *a0, const char *a1) {
     u8 *p;
     u8 *q;

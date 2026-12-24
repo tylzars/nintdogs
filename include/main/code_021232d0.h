@@ -43,11 +43,11 @@ struct Unk0212375c {
     /* b8 */ s32 mUnk_b8;
 };
 
-extern u8 data_02131a58[];
-extern u8 data_02131a60[][2];
-extern u8 data_02131a68[];
+extern const u8 data_02131a58[];
+extern const u8 data_02131a60[][2];
+extern const u8 data_02131a68[];
 extern u8 data_02131a80[];
-extern u8 data_02131a84[];
+extern const u8 data_02131a84[];
 extern s32 data_02131aac[];
 
 void func_021232d0(struct Unk021229f8 *a0);

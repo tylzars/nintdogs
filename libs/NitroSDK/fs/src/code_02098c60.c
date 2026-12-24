@@ -15,6 +15,25 @@
 #include "code_020c608c.h"
 #include "sound_archive_open_and_lookup.h"
 
+u32 data_0213d1a8 = 0x28;
+s8 *data_02154e20;
+struct Unk020978b8B data_02154e24;
+s8 *data_02154e28;
+struct Unk02154e2c *data_02154e2c;
+s32 data_02154e30;
+s32 data_02154e34;
+s32 data_02154e38;
+s32 data_02154e3c;
+s32 data_02154e40;
+s32 data_02154e44;
+s32 data_02154e48;
+u32 data_02154e4c;
+s32 data_02154ef0;
+s32 data_02154ef4;
+s32 data_02154ef8;
+u8 *data_02154efc;
+s32 data_02154f00;
+
 void func_020998f8(void) {
     s32 b0;
 

@@ -49,8 +49,8 @@ void func_0211b540(void);
 void func_0211b544(void);
 void func_0211b548(struct Unk0211b548 *a0);
 
-extern u16 data_02131820[];
-extern s32 data_02131828[];
+extern const u16 data_02131820[];
+extern const s32 data_02131828[];
 extern u8 data_0214b358[];
 extern u8 data_0214b368[];
 extern u8 data_0214b378[];

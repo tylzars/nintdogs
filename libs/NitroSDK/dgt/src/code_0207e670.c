@@ -6,6 +6,9 @@
 #include "code_0207f59c.h"
 #include "code_02065194.h"
 
+struct Unk0207e670V data_0213ce14 = {{0x5a827999, 0x6ed9eba1, -1894007588, -899497514}};
+s32 data_02153e00;
+
 void func_0207ec40(void) {
     OSi_IrqCallback(3);
 }

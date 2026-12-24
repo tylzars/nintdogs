@@ -34,6 +34,16 @@
 #include "itcm/code_01ffd8f8.h"
 #include "main/code_020dbb00.h"
 
+s32 data_0213ec38 = 0x1800;
+s32 data_0213ec3c = 0x666;
+s32 data_0213ec40 = 0x14000;
+s32 data_0213ec44 = 0x14000;
+s32 data_0213ec4c = -614;
+s32 data_0213ec50 = 0x199a;
+s32 data_0213ec54 = 0x24cd;
+s32 data_0213ec58 = 0x12000;
+s32 data_0213ec5c = 0x1800;
+
 void func_020b2ea8(struct Unk02067cbcB *a0, s32 a1) {
     void *v1;
     s32 v2;

@@ -31,6 +31,21 @@
 #include "main/code_0211fa88.h"
 #include "screen_data_unpack.h"
 
+struct Unk0214b68c data_0214b68c = {{0xff, 0xff, 0xff}};
+struct Unk0214b690 data_0214b690 = {{0, 1, 2, 3, 4, 5, 6}};
+struct Unk0214b690 data_0214b698 = {{0x10, 0x11, 0x12, 0x13, 0x14, 0x15, 0x3a}};
+struct Unk0214b6a0 data_0214b6a0 = {{{0, 0}, {2, 0x3c}, {1, 0x3d}, {3, 0x3e}}};
+u8 data_0214b70c[16] = "/ownerInfo.bnbl";
+u8 data_0214b71c[16] = "/ownerInfo.bncl";
+u8 data_0214b72c[28] = "/fs_ownerInfo_obj.nce.bncd";
+u8 data_0214b748[16] = "/ownerInfo.bnll";
+u8 data_0214b758[24] = "/fs_ownerInfo_obj.NCLR";
+u8 data_0214b770[24] = "/fs_ownerInfo_bg.NCLR";
+u8 data_0214b788[24] = "/fs_ownerInfo_bg.NCGR";
+u8 data_0214b7a0[24] = "/fs_ownerInfo_bg.NSCR";
+u8 data_0214b7b8[20] = "/fs_option_bg.NSCR";
+u8 data_0214b7cc[24] = "fs_ownerEdit_bg.NSCR";
+
 void func_0211f270(struct Unk0211fa88 *a0) {
     NNSG2dBinaryFileHeader *v2;
     void *v3;

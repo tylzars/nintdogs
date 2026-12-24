@@ -33,6 +33,24 @@
 #include "main/code_020d8594.h"
 #include "main/code_020dbb00.h"
 
+s32 data_0213ea14 = 0xccd;
+s32 data_0213ea38 = 0x1800;
+s32 data_0213ea48 = 0x733;
+s32 data_0213ea4c = 0x333;
+s32 data_0213ea50 = 0x4cd;
+s32 data_0213ea54 = 0x333;
+s32 data_0213ea58 = 0x333;
+s32 data_0213ea5c = 0x75c;
+s32 data_0213ea60 = 0x333;
+s32 data_0213ea74 = 0xb33;
+s32 data_0213ea8c = 0xe66;
+s32 data_0213ea90 = 0x333;
+s32 data_0213ea94 = -115;
+s32 data_0213ea98 = -41;
+s32 data_0213ea9c = -119;
+s32 data_0215560c;
+s32 data_02155610;
+
 static inline s32 func_020ac014_inline(s32 a0, s32 a1) {
     return (s32) (((s64) a0 * a1 + 0x800) >> 12);
 }

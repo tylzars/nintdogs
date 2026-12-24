@@ -20,6 +20,20 @@
 #include "main/code_020e4f5c.h"
 #include "tick_counter_and_alarm_init.h"
 
+u8 data_021442f0[4] = {0xff, 0xff, 0, 0};
+u8 data_0214436c[28] = "MapData/%s_%d_col_tool.dmp";
+u8 data_02144388[20] = "MapData/%s_tool.dmp";
+u8 data_0214439c[32] = "MapData/Brushing_col_tool.dmp";
+u8 data_021443bc[20] = "MapData/%s_tool.dmp";
+u8 data_021443d0[20] = "MapData/%s_tool.dmp";
+u8 data_021443e4[8] = "AG_LV0";
+u8 data_021443ec[8] = "AG_LV1";
+u8 data_021443f4[8] = "AG_LV2";
+u8 data_021443fc[8] = "AG_LV3";
+u8 data_02144404[8] = "AG_LV4";
+u8 data_0214440c[8] = "AG_LV5";
+s16 data_02159e70;
+
 void func_020d8568(void) {
     u16 v1;
 

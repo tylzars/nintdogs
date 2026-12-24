@@ -8528,8 +8528,8 @@ from:0x0206c1f0 kind:load to:0x0214f4a4 module:main
 from:0x0206c1f4 kind:load to:0x0213cadc module:main
 from:0x0206c200 kind:arm_call to:0x02069010 module:main
 from:0x0206c25c kind:load to:0x02129074 module:main
-from:0x0206c260 kind:load to:0x02129076 module:main
-from:0x0206c264 kind:load to:0x02129078 module:main
+from:0x0206c260 kind:load to:0x02129074 add:0x2 module:main
+from:0x0206c264 kind:load to:0x02129074 add:0x4 module:main
 from:0x0206c268 kind:load to:0x0214f49c module:main
 from:0x0206c26c kind:load to:0x0214f48c module:main
 from:0x0206c270 kind:load to:0x0214f4a0 module:main

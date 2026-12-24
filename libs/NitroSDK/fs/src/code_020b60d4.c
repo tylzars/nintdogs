@@ -11,6 +11,32 @@
 #include "fixed_vector_operations.h"
 #include "itcm/code_01ffd8f8.h"
 
+s32 data_0213ee50 = 0x28cd;
+s32 data_0213ee54 = 0x2ccd;
+s32 data_0213ee58 = 0x5000;
+s32 data_0213ee5c = 0x2c00;
+s32 data_0213ee60 = 0x2ccd;
+s32 data_0213ee64 = 0x5800;
+s32 data_0213ee68 = 0x2266;
+s32 data_0213ee6c = 0x2266;
+s32 data_0213ee70 = 0x5000;
+s32 data_0213ee74 = 0x2800;
+s32 data_0213ee78 = 0x2333;
+s32 data_0213ee7c = 0x5800;
+s32 data_0213ee80 = 0x2800;
+s32 data_0213ee84 = 0x1a66;
+s32 data_0213ee88 = 0x6000;
+s32 data_0213ee8c = 0x2e66;
+s32 data_0213ee90 = 0x2000;
+s32 data_0213ee94 = 0x8000;
+s32 data_0213ee98 = 0x2000;
+s32 data_0213ee9c = 0x1000;
+s32 data_0213eea0 = 0x5000;
+s32 data_0213eea4 = 0x24cd;
+s32 data_0213eea8 = 0x14cd;
+s32 data_0213eeac = 0x6000;
+s32 data_0213eeb0 = 0x2800;
+
 void func_020b6964(struct Unk02067cbcB *a0, struct Unk0206ab00 *a1, s32 a2) {
     void *v1;
     s32 v2;

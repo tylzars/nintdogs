@@ -4,6 +4,10 @@
 #include "matrix_4x3_basic_2.h"
 #include "code_0207782c.h"
 
+u8 data_02150e5c[4];
+struct Unk020748c0W data_02150f44;
+u8 data_02150f50[8];
+
 void func_020749f8(void) {
     s32 v1;
     s32 b0;

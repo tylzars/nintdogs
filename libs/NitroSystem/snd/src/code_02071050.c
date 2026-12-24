@@ -19,6 +19,9 @@ void NNS_SndFreeAlarm(s32 alarm);
 void NNS_FndRemoveListObject(NNSFndList *list, void *object);
 extern NNSSndPlayer sPlayer[32];
 
+NNSFndList sStrmList;
+NNSSndStrmChannel sStrmChannel[16];
+
 // Unlocks the channels of the stream.
 void NNS_SndStrmFreeChannel(NNSSndStrm *stream) {
     if (stream->mChBitMask == 0) {

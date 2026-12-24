@@ -18,6 +18,9 @@
 #include "itcm/code_01ff8058.h"
 #include "itcm/code_01ffd8f8.h"
 
+s32 data_0213ebb0 = 0x19a;
+s32 data_0213ebb4 = 0x19a;
+
 void func_020af38c(void) {}
 
 void func_020af294(struct Unk020aef68 *a0) {

@@ -22,6 +22,15 @@
 #include "main/code_02103240.h"
 #include "screen_data_unpack.h"
 
+u8 data_02144d50[16] = "/opening_d.bnbl";
+u8 data_02144d60[16] = "/opening_d.bncl";
+u8 data_02144d70[20] = "/opening_d.nce.bncd";
+u8 data_02144d84[16] = "/opening_d.NCLR";
+u8 data_02144d94[16] = "/opening_u.NCLR";
+u8 data_02144da4[16] = "/opening_u.NCGR";
+u8 data_02144db4[4] = {0, 0, 0, 0};
+u8 data_02144db8[16] = "/opening_u.NSCR";
+
 void func_020f6bec(struct Unk020f6becZ *a0) {
     NNSG2dBinaryFileHeader *v1;
     NNSG2dBinaryFileHeader *v2;

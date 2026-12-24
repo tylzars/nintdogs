@@ -43,6 +43,13 @@ union Unk0205e340A func_0205e708(union Unk0205e340A a0, union Unk0205e340A a1, s
     return v2(a0, a1, a2);
 }
 
+void (*data_0214da88)(void);
+s32 (*data_0214da8c)();
+s32 data_0214da90;
+s32 data_0214da94;
+void (*data_0214da98[64])(void);
+OSMutex data_0214dbe0[7];
+
 // non-matching: size, frame: mov fp, sp vs no mov; push {fp, lr} vs stmfd sp!, {lr}; 12 bytes larger (0x54 vs 0x48)
 float FloatTrapWordToWord(float a0, s32 a1) {
     union Unk0205e340A x1;

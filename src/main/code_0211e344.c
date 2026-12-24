@@ -14,6 +14,9 @@
 #include "screen_data_unpack.h"
 #include "vram_transfer_queue.h"
 
+u8 data_0214b6dc[24] = "fs_ownerEdit_bg.NSCR";
+u8 data_0214b6f4[24] = "fs_ownerInfo_bg.NSCR";
+
 static inline s32 func_0211e344_inline(Unk02055a0cEntry *a0, u32 a1, u32 a2) {
     u32 v0 = func_02085ca0(a0->mUnk_00, a0->mUnk_04);
     u32 v1 = func_02085c58(a0->mUnk_02, a0->mUnk_05);

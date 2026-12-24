@@ -18,6 +18,35 @@
 #include "ov006/code_02160088.h"
 #include "screen_data_unpack.h"
 
+u16 data_0214736c[2] = {0, 0xffff};
+u16 data_02147370[8] = {0xb, 0xc, 0xd, 0xe, 0xf, 0x10, 0xffff, 0};
+u16 data_02147380[8] = {0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0xffff};
+u16 data_021473b0[18] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 0xa, 0xb, 0xc, 0xd, 0xe, 0xf, 0x10, 0xffff, 0};
+u8 data_021473d4[16] = "/ag_point.bnbl";
+u8 data_021473e4[16] = "/ag_point.bncl";
+u8 data_021473f4[24] = "/ag_point_obj.nce.bncd";
+u8 data_0214740c[20] = "/ag_point_obj.NCLR";
+u8 data_02147420[20] = "/ag_point_bg.NCLR";
+u8 data_02147434[20] = "/ag_point_bg.NCGR";
+u8 data_02147448[24] = "/ag_point_bg_01.NSCR";
+u8 data_02147460[24] = "/ag_point_bg_01.NSCR";
+u8 data_02147478[20] = "/ag_point_bg.NCLR";
+u8 data_0214748c[20] = "/ag_point_bg.NCGR";
+u8 data_021474a0[24] = "/ag_point_bg_04.NSCR";
+u8 data_021474b8[24] = "/ag_point_bg_04.NSCR";
+u8 data_021474d0[20] = "/ag_point_bg.NCLR";
+u8 data_021474e4[20] = "/ag_point_bg.NCGR";
+u8 data_021474f8[24] = "/ag_point_bg_02.NSCR";
+u8 data_02147510[24] = "/ag_point_bg_02.NSCR";
+u8 data_02147528[20] = "/ag_point_bg.NCLR";
+u8 data_0214753c[20] = "/ag_point_bg.NCGR";
+u8 data_02147550[24] = "/ag_point_bg_03.NSCR";
+u8 data_02147568[24] = "/ag_point_bg_03.NSCR";
+u8 data_021475a0[20] = "/script_next.bnbl";
+u8 data_021475b4[20] = "/script_next.bncl";
+u8 data_021475c8[20] = "/script.nce.bncd";
+u8 data_021475dc[16] = "/script.NCLR";
+
 void func_02109b48(struct Unk02109b48 *a0) {
     a0->mUnk_28 = 0;
 }

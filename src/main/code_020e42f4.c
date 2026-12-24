@@ -39,6 +39,8 @@
 #include "main/code_020f8248.h"
 #include "main/code_020f8f04.h"
 
+u16 data_021445d8[2] = {0, 0};
+
 void func_020e4f08(struct Unk020e4f08 *a0) {
     s32 v1;
 

@@ -23,6 +23,20 @@
 #include "main/code_02103240.h"
 #include "screen_data_unpack.h"
 
+u8 data_0213dfe4[20] = "/recycle_group.bnbl";
+u8 data_0213dff8[20] = "/recycle_group.bncl";
+u8 data_0213e00c[20] = "/recycle_group.bnll";
+u8 data_0213e020[28] = "/item_group_obj.nce.bncd";
+u8 data_0213e03c[24] = "/item_group_obj.NCLR";
+u8 data_0213e054[24] = "/recycle_group_bg.NCLR";
+u8 data_0213e06c[24] = "/recycle_group_bg.NCGR";
+u8 data_0213e084[4] = {0, 0, 0, 0};
+u8 data_0213e088[20] = "/recycle_group.NSCR";
+u8 data_0213e09c[24] = "/ht_shopUp_bg_02.NCLR";
+u8 data_0213e0b4[24] = "/ht_shopUp_bg_02.NCGR";
+u8 data_0213e0cc[24] = "/ht_shopUp_bg_02.NSCR";
+u8 data_0213e0e4[24] = "/ht_shopUp_bg_02.NSCR";
+
 void func_020a0378(struct Unk0209fea8 *a0) {
     s32 v1;
     s32 v3;

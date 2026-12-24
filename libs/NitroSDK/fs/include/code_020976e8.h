@@ -45,8 +45,8 @@ struct Unk02154e50 {
     /* 2 */ u16 mUnk_02;
 };
 
-extern s8 data_0212bd0c[];
-extern s16 data_0212bd1c[];
+extern const s8 data_0212bd0c[];
+extern const s16 data_0212bd1c[];
 extern u32 data_0213d1ac;
 extern struct Unk02154e50 data_02154e50[];
 

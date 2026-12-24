@@ -46,11 +46,11 @@ struct Unk02154578 {
 extern u8 data_0212941c[];
 extern struct Unk02129426 data_02129426[];
 extern u8 data_0212bae4[];
-extern struct Unk0212baec data_0212baec[];
-extern struct Unk0212baec data_0212bb0c[];
-extern struct Unk0212baec data_0212bb8c[];
-extern struct Unk0212baec data_0212bc0c[];
-extern struct Unk0212baec data_0212bc8c[];
+extern const struct Unk0212baec data_0212baec[];
+extern const struct Unk0212baec data_0212bb0c[];
+extern const struct Unk0212baec data_0212bb8c[];
+extern const struct Unk0212baec data_0212bc0c[];
+extern const struct Unk0212baec data_0212bc8c[];
 extern s32 data_0213cf14[];
 extern u8 data_0213cf28[];
 extern u8 data_0213cf38[];

@@ -13,6 +13,8 @@
 #include "vram_transfer_queue.h"
 #include "registers.h"
 
+NNSGfdVramTransferTask *data_0214d754;
+
 void func_02008028(struct Unk02081b5c *a0) {
     struct Unk02027f7c *v1;
     struct Unk02008028X b0;

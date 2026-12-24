@@ -398,7 +398,7 @@ struct Unk02085b48Y {
     /* 4 */ s32 mUnk_04;
 };
 
-extern u8 data_0212930c[];
+extern const u8 data_0212930c[];
 
 s32 func_02080f80(const void *a0, s32 a1, void *a2);
 s32 func_02080fe4();

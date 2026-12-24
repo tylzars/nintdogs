@@ -17,6 +17,8 @@ extern s32 sWaitingCommandListCount;
 extern u32 sCurrentTag;
 extern SNDSharedWork *SNDi_SharedWork;
 
+u8 sSharedWork[640];
+
 void SND_CommandInit(void) {
     SNDCommand *c;
     s32 i;

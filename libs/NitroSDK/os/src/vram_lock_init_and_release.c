@@ -6,6 +6,9 @@ u32 OS_DisableInterrupts(void);
 s32 OsCountZeroBits(u32 a);
 u32 OS_RestoreInterrupts(u32 a);
 
+u32 gVramLockedBanks;
+u16 OSi_vramLockId[9];
+
 void OSi_InitVramExclusive(void) {
     s32 bankIndex;
 

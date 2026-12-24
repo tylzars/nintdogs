@@ -19,6 +19,9 @@
 #include "itcm/code_01ff8058.h"
 #include "itcm/code_01ffd8f8.h"
 
+s32 data_0213eeb4 = 0xc000;
+s32 data_0213eebc = 0x1e000;
+
 static inline void func_020b758c_inline(Vec3 *a0) {
     if ((s64) a0->x * a0->x + (s64) a0->y * a0->y + (s64) a0->z * a0->z >= data_02124d24) {
         func_02006a20(a0, a0);

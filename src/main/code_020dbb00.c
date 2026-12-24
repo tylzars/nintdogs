@@ -37,6 +37,8 @@
 #include "main/code_020f8248.h"
 #include "main/code_020f8f04.h"
 
+struct Unk02159e8cB *data_02159e8c;
+
 void func_020dc688(s32 a0) {
     struct Unk0203b934_108 *v1;
     s32 v2;

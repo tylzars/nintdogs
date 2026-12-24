@@ -34,6 +34,8 @@
 #include "main/code_020fbab8.h"
 #include "main/code_020fe530.h"
 
+u16 data_021445f0[2] = {0, 0};
+
 void func_020eaf70(struct Unk0203b934_108 *a0) {
     s32 v1;
     s32 v2;

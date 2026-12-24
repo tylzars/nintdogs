@@ -19,6 +19,38 @@
 #include "main/code_0210759c.h"
 #include "screen_data_unpack.h"
 
+u16 data_021470cc[4] = {3, 4, 0xffff, 0};
+u16 data_021470d4[4] = {0, 1, 2, 0xffff};
+u8 data_021470fc[16] = "/ds_point.bnbl";
+u8 data_0214710c[16] = "/ds_point.bncl";
+u8 data_0214711c[16] = "/ds_point.bnll";
+u8 data_0214712c[24] = "/ds_point_obj.nce.bncd";
+u8 data_02147144[20] = "/ds_point_obj.NCLR";
+u8 data_02147158[20] = "/ds_point_bg.NCLR";
+u8 data_0214716c[20] = "/ds_point_bg.NCGR";
+u8 data_02147180[24] = "/ds_point_bg_01.NSCR";
+u8 data_02147198[24] = "/ds_point_bg_01.NSCR";
+u8 data_021471b0[20] = "/ds_point_bg.NCLR";
+u8 data_021471c4[20] = "/ds_point_bg.NCGR";
+u8 data_021471d8[24] = "/ds_point_bg_02.NSCR";
+u8 data_021471f0[24] = "/ds_point_bg_02.NSCR";
+u8 data_02147208[20] = "/ds_point_bg.NCLR";
+u8 data_0214721c[20] = "/ds_point_bg.NCGR";
+u8 data_02147230[24] = "/ds_point_bg_03.NSCR";
+u8 data_02147248[24] = "/ds_point_bg_03.NSCR";
+u16 data_02147260[6] = {2, 0xc, 0xd, 0xe, 0xf, 0xffff};
+u16 data_0214726c[6] = {0, 4, 5, 6, 7, 0xffff};
+u16 data_02147278[6] = {1, 8, 9, 0xa, 0xb, 0xffff};
+u16 data_02147284[8] = {3, 0x10, 0x11, 0x12, 0x13, 0x14, 0xffff, 0};
+u8 data_021472b4[16] = "/ds_judge.bnbl";
+u8 data_021472c4[16] = "/ds_judge.bncl";
+u8 data_021472d4[24] = "/ds_judge_obj.nce.bncd";
+u8 data_021472ec[20] = "/ds_judge_obj.NCLR";
+u8 data_02147320[16] = "/ag_count.bnbl";
+u8 data_02147330[16] = "/ag_count.bncl";
+u8 data_02147340[24] = "/ag_count_obj.nce.bncd";
+u8 data_02147358[20] = "/ag_count_obj.NCLR";
+
 void func_02108e44(s32 *a0) {
     *a0 = *a0 + 1;
     if (*a0 >= 0x10) {

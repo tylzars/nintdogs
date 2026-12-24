@@ -17,6 +17,8 @@
 #include "code_020915a8.h"
 #include "code_02098c60.h"
 
+u16 data_0213ce94 = 0xf;
+
 static inline s32 func_0208ad24_inline(s32 a0, s32 a1, s32 a2) {
     struct Unk0208c298 *v1;
     s32 v2;

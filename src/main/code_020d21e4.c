@@ -26,6 +26,8 @@
 #include "overlay_load_start_and_unload.h"
 #include "reset_interrupts_halt_5.h"
 
+u8 data_02143cc4[12] = "%s:%s.bnfr";
+
 void func_020d2d20(void) {
     struct Unk0209d90cW *v1;
     void (*v2)(struct Unk0209d90cW *);

@@ -25,6 +25,8 @@ NNSSndHeap *NNSi_SndPlayerAllocHeap(int index, NNSSndSeqPlayer *seq);
 NNSSndArcLoadResult NNSi_SndArcLoadBank(s32 bankNo, u32 loadFlag, NNSSndHeap *heap, BOOL bSetAddr, SNDBankData **pData);
 void NNS_SndPlayerSetSeqArcNo(NNSSndSeqPlayer **handle, int archive, int index);
 
+NNSFndList sFreeCommandList;
+
 void FreeChannel(NNSSndStrmPlayer *player) {
     if (player->mAllocChannelCount == 0) {
         return;

@@ -9,6 +9,8 @@
 #include "code_020ae108.h"
 #include "fixed_divide_and_square_root.h"
 
+s32 data_0213ebb8[11] = {0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000};
+
 // non-matching: frame, regs, order: 309 words differ (first +0x14); r9 alone for both arrays of the first loop vs r8
 // and r7
 void func_020ae7b8(struct Unk020aef68 *a0) {

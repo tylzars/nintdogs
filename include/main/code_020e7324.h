@@ -19,12 +19,12 @@ struct Unk02159eacB {
     /* c */ u8 mUnk_0c;
 };
 
-extern s16 data_021315e8[];
-extern s16 data_021315ec[];
-extern s16 data_021315f4[];
-extern s16 data_021315fc[];
-extern s16 data_02131608[];
-extern s16 data_02131614[];
+extern const s16 data_021315e8[];
+extern const s16 data_021315ec[];
+extern const s16 data_021315f4[];
+extern const s16 data_021315fc[];
+extern const s16 data_02131608[];
+extern const s16 data_02131614[];
 extern struct Unk02159eacB *data_02159eac;
 
 void func_020e7324(struct Unk020e67e4 *a0, s32 a1);

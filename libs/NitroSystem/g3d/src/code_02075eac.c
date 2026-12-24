@@ -13,6 +13,9 @@
 
 extern NNSG3dGlb NNS_G3dGlb;
 
+struct Unk0213cc00 data_0213cc48 = {
+    0x1b171012, {1, 2}, {{{{0x1000, 0, 0}, {0, 0x1000, 0}, {0, 0, 0x1000}}}}, {0, 0, 0}, {0, 0, 0}};
+
 void func_02075eac(NNSG3dRS *a0, u32 a1) {
     u32 b0;
     u32 b1;
@@ -20,9 +23,9 @@ void func_02075eac(NNSG3dRS *a0, u32 a1) {
     MtxFx44 b3;
     MtxFx44 b4;
     u32 v1 = 2;
-    Vec3 *v2 = &data_0213cc78;
-    Vec3 *v3 = &data_0213cc84;
-    MtxFx33 *v6 = &data_0213cc54;
+    Vec3 *v2 = &data_0213cc48.mUnk_30;
+    Vec3 *v3 = &data_0213cc48.mUnk_3c;
+    MtxFx33 *v6 = &data_0213cc48.mUnk_0c;
     u32 v4;
     u32 v5;
 
@@ -87,18 +90,18 @@ void func_02075eac(NNSG3dRS *a0, u32 a1) {
         }
         if (NNS_G3dGlb.mFlag & RENDER_GLOBALS_APPLY_BASE_CAMERA) {
             reg_G3X_GXFIFO = 0x171012;
-            MIi_CpuSend32(data_0213cc4c, &reg_G3X_GXFIFO, 8);
+            MIi_CpuSend32(data_0213cc48.mUnk_04, &reg_G3X_GXFIFO, 8);
             MIi_CpuSend32(func_0207470c(), &reg_G3X_GXFIFO, 0x30);
             reg_G3X_GXFIFO = 0x1b19;
-            MIi_CpuSend32(&data_0213cc54, &reg_G3X_GXFIFO, 0x3c);
+            MIi_CpuSend32(&data_0213cc48.mUnk_0c, &reg_G3X_GXFIFO, 0x3c);
         } else if (NNS_G3dGlb.mFlag & RENDER_GLOBALS_APPLY_CAMERA) {
             reg_G3X_GXFIFO = 0x171012;
-            MIi_CpuSend32(data_0213cc4c, &reg_G3X_GXFIFO, 8);
+            MIi_CpuSend32(data_0213cc48.mUnk_04, &reg_G3X_GXFIFO, 8);
             MIi_CpuSend32(NNS_G3dGlbGetInvV(), &reg_G3X_GXFIFO, 0x30);
             reg_G3X_GXFIFO = 0x1b19;
-            MIi_CpuSend32(&data_0213cc54, &reg_G3X_GXFIFO, 0x3c);
+            MIi_CpuSend32(&data_0213cc48.mUnk_0c, &reg_G3X_GXFIFO, 0x3c);
         } else {
-            MIi_CpuSend32(data_0213cc48, &reg_G3X_GXFIFO, 0x48);
+            MIi_CpuSend32(&data_0213cc48, &reg_G3X_GXFIFO, 0x48);
         }
     }
     if (v4 != 3) {

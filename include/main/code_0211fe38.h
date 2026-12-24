@@ -60,12 +60,12 @@ struct Unk02120888Z {
     /* 10 */ s32 mUnk_10;
 };
 
-extern u8 data_021319c4[];
-extern u8 data_021319c8[];
-extern u8 data_021319cc[];
-extern u8 data_021319d4[];
-extern u8 data_021319dc[];
-extern u8 data_021319e4[];
+extern const u8 data_021319c4[];
+extern const u8 data_021319c8[];
+extern const u8 data_021319cc[];
+extern const u8 data_021319d4[];
+extern const u8 data_021319dc[];
+extern const u8 data_021319e4[];
 extern u8 data_0214b818[];
 extern u8 data_0214b828[];
 extern u8 data_0214b838[];

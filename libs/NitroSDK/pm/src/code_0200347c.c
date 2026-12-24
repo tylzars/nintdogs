@@ -28,6 +28,8 @@
 #include "code_0207ed20.h"
 #include "registers.h"
 
+struct Unk0207d42cB **data_0214cd94;
+
 s32 func_02003fa4(void) {
     s32 v1;
     s32 v2;

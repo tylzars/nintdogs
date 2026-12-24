@@ -13,6 +13,8 @@
 #include "itcm/code_01ff8058.h"
 #include "itcm/code_01ffd8f8.h"
 
+s32 data_0213eedc = -2;
+
 void func_020b96fc(struct Unk020b89fc *a0, struct Unk0206ab00 *a1) {
     func_020a7dc0(a1);
 }

@@ -86,7 +86,7 @@ struct Unk02117310D {
     /* a */ u16 mUnk_0a;
 };
 
-extern u16 data_021317bc[][4];
+extern const u16 data_021317bc[][4];
 
 void func_02116be0(void *a0);
 void func_02116d70(struct Unk02115e58 *a0);

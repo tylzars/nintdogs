@@ -38,8 +38,8 @@ struct Unk0211bed4V {
     /* 1c94 */ s32 mUnk_1c94;
 };
 
-extern u8 data_0213183c[];
-extern u8 data_02131840[];
+extern const u8 data_0213183c[];
+extern const u8 data_02131840[];
 extern u8 data_0214b418[];
 extern u8 data_0214b42c[];
 extern u8 data_0214b440[];

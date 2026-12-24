@@ -16,6 +16,21 @@
 #include "main/code_020dbb00.h"
 #include "matrix_4x3_basic_2.h"
 
+s32 data_0213ea30 = 0x29;
+s32 data_0213ea34 = 0x52;
+s32 data_0213ea64 = 8;
+s32 data_0213ea68 = 0x29;
+s32 data_0213ea70 = 0xe66;
+s32 data_0213ea78 = 0x7b;
+s32 data_0213ea7c = 0x81;
+s32 data_0213ea80 = 0x19a;
+s32 data_0213ea84 = 0xccd;
+s32 data_0213ea88 = 0x4cd;
+s16 data_02155604;
+s16 data_02155608;
+s32 data_02155614;
+s32 data_02155618;
+
 static inline s32 func_020acf4c_inline(s32 a0, s32 a1) {
     return a0 > a1 ? a1 : a0;
 }

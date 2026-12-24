@@ -9,6 +9,14 @@
 #include "code_0207d4dc.h"
 #include "code_0207d6f4.h"
 
+u32 data_0213d16c = 1;
+s32 data_0213d180[2] = {1, 3};
+u32 data_0213d188[2] = {1, 5};
+u32 data_0213d190[2] = {3, 2};
+u32 data_0213d198[2] = {6, 5};
+s32 data_021545dc;
+s32 data_02154610;
+
 static inline void func_02094bb8_inline(struct Unk02094bb8 *a0) {
     s32 v1;
     s32 v2;

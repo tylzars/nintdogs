@@ -32,6 +32,8 @@
 #include "main/code_020dbb00.h"
 #include "scan_text_random.h"
 
+s32 data_02156f7c;
+
 void func_020c3f1c(struct Unk020c3f1c *a0) {
     s32 v1;
     s32 v2;

@@ -5955,8 +5955,6 @@ data_02128e64 kind:data(any) addr:0x02128e64
 FX_AtanIdxTable_ kind:data(any) addr:0x02128f64
 gTexturePaletteBaseTable kind:data(any) addr:0x02129064
 gTextureBlockTable kind:data(any) addr:0x02129074
-data_02129076 kind:data(any) addr:0x02129076
-data_02129078 kind:data(any) addr:0x02129078
 data_021290d4 kind:data(any) addr:0x021290d4
 data_021290ec kind:data(any) addr:0x021290ec
 data_02129104 kind:data(any) addr:0x02129104

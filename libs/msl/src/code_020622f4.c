@@ -2,6 +2,28 @@
 #include "code_02062f30.h"
 #include "s_copysign.h"
 
+u8 data_0213ca04[48] = "542101086242752217003726400434970855712890625";
+u8 data_0213ca34[40] = "11102230246251565404236316680908203125";
+u8 data_0213ca5c[24] = "23283064365386962890625";
+u8 data_0213ca74[16] = "152587890625";
+u8 data_0213ca84[8] = "390625";
+u8 data_0213ca8c[8] = "78125";
+u8 data_0213ca94[8] = "15625";
+u8 data_0213ca9c[8] = "3125";
+u8 data_0213caa4[4] = "625";
+u8 data_0213caa8[4] = "125";
+u8 data_0213caac[4] = "25";
+u8 data_0213cab0[4] = {0x35, 0, 0, 0};
+u8 data_0213cab4[4] = {0x31, 0, 0, 0};
+u8 data_0213cab8[4] = {0x32, 0, 0, 0};
+u8 data_0213cabc[4] = {0x34, 0, 0, 0};
+u8 data_0213cac0[4] = {0x38, 0, 0, 0};
+u8 data_0213cac4[4] = "16";
+u8 data_0213cac8[4] = "32";
+u8 data_0213cacc[4] = "64";
+u8 data_0213cad0[4] = "128";
+u8 data_0213cad4[4] = "256";
+
 static inline s32 func_020623d8_inline(double a0) {
     switch (__HI(a0) & DOUBLE_EXPONENT_MASK) {
         case DOUBLE_EXPONENT_MASK:

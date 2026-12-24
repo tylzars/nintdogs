@@ -20,6 +20,18 @@
 #include "main/code_02103240.h"
 #include "screen_data_unpack.h"
 
+u8 data_0213e3a0[28] = "/ht_dogHotelSelect_00.bnbl";
+u8 data_0213e3bc[28] = "/ht_dogHotelSelect_00.bncl";
+u8 data_0213e3d8[28] = "/ht_dogHotelSelect_00.bnll";
+u8 data_0213e3f4[36] = "/ht_dogHotelSelect_obj_00.nce.bncd";
+u8 data_0213e418[32] = "/ht_dogHotelSelect_obj_00.NCLR";
+u8 data_0213e438[32] = "/ht_dogHotelSelect_bg_00.NCLR";
+u8 data_0213e458[32] = "/ht_dogHotelSelect_bg_00.NCGR";
+u8 data_0213e478[4] = {0, 0, 0, 0};
+u8 data_0213e47c[32] = "/ht_dogHotelSelect_bg_00.NSCR";
+u8 data_0213e49c[32] = "/ht_dogHotelSelect_bg_01.NSCR";
+u8 data_0213e4bc[32] = "/ht_dogHotelSelect_bg_02.NSCR";
+
 void func_020a322c(struct Unk020a322cW *a0) {
     s32 *v1;
     NNSG2dBinaryFileHeader *v2;

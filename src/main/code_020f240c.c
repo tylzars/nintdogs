@@ -17,6 +17,10 @@
 #include "main/code_020f30a4.h"
 #include "wide_string_functions.h"
 
+struct Unk020f240c_109 data_02144ca0[16] = {
+    {8, 8},    {0x10, 0x10}, {0x20, 0x20}, {0x40, 0x40}, {0x10, 8}, {0x20, 8}, {0x20, 0x10}, {0x40, 0x20},
+    {8, 0x10}, {8, 0x20},    {0x10, 0x20}, {0x20, 0x40}, {0, 0},    {0, 0},    {0, 0},       {0, 0}};
+
 static inline void func_020f2944_inline(void *a0, s32 a1) {
     u16 *v1;
     s32 v2;

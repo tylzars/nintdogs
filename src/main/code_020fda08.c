@@ -20,6 +20,32 @@
 #include "main/code_02103240.h"
 #include "screen_data_unpack.h"
 
+u8 data_021453cc[8] = "%s.bnbl";
+u8 data_021453d4[8] = "%s.bncl";
+u8 data_021453dc[8] = "%s.bnll";
+u8 data_021453e4[28] = "soft_keyboard_obj.nce.bncd";
+u8 data_02145400[24] = "soft_keyboard_obj.NCLR";
+u8 data_02145418[24] = "/soft_keyboard_bg.NCLR";
+u8 data_02145430[20] = "/soft_keyboard.NCGR";
+u8 data_02145444[4] = {0, 0, 0, 0};
+u8 data_02145448[28] = "/soft_keyboard_us_base.NSCR";
+u8 data_02145464[24] = "/soft_keyboard_bg.NCLR";
+u8 data_0214547c[20] = "/soft_keyboard.NCGR";
+u8 data_02145490[4] = {0, 0, 0, 0};
+u8 data_02145494[32] = "/soft_keyboard_jp_hiragana.NSCR";
+u8 data_021454b4[24] = "/soft_keyboard_bg.NCLR";
+u8 data_021454cc[20] = "/soft_keyboard.NCGR";
+u8 data_021454e0[4] = {0, 0, 0, 0};
+u8 data_021454e4[28] = "/soft_keyboard_euro.NSCR";
+u8 data_02145500[24] = "/soft_keyboard_bg.NCLR";
+u8 data_02145518[20] = "/soft_keyboard.NCGR";
+u8 data_0214552c[4] = {0, 0, 0, 0};
+u8 data_02145530[28] = "/soft_keyboard_mark.NSCR";
+u8 data_0214554c[24] = "/soft_keyboard_bg.NCLR";
+u8 data_02145564[20] = "/soft_keyboard.NCGR";
+u8 data_02145578[4] = {0, 0, 0, 0};
+u8 data_0214557c[28] = "/soft_keyboard_mark.NSCR";
+
 void func_020fdfd4(struct Unk020fd7f4 *a0, s32 a1, s32 a2) {
     struct Unk020fda08 *v1;
     s32 v2;

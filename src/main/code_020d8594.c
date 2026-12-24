@@ -26,6 +26,8 @@
 #include "main/code_02111e28.h"
 #include "model_set_and_texture_getters.h"
 
+s32 data_02144414 = 0x199;
+
 static inline struct Unk02130fb0 *func_020d8594_inline(s32 i) {
     return &data_02130fb0[i];
 }

@@ -10,6 +10,8 @@ BOOL PXI_IsCallbackReady(s32 fifotag, s32 proc);
 extern u16 gTouchPanelInitialized;
 extern TouchPanelSamplingState gTouchPanelState;
 
+u16 gTouchPanelInitialized;
+
 void TP_Init(void) {
     if (gTouchPanelInitialized != 0) {
         return;

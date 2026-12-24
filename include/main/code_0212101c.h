@@ -15,16 +15,16 @@ struct Unk0212166c {
     /* 1d08 */ s32 mUnk_1d08;
 };
 
-extern u8 data_021319f8[];
-extern u8 data_021319fc[];
-extern u8 data_02131a00[][2][2];
-extern u8 data_02131a08[];
-extern u8 data_02131a14[];
-extern u8 data_02131a18[];
-extern u8 data_02131a1c[];
-extern u8 data_02131a20[];
-extern u8 data_02131a24[][2];
-extern u8 data_02131a2c[][3];
+extern const u8 data_021319f8[];
+extern const u8 data_021319fc[];
+extern const u8 data_02131a00[][2][2];
+extern const u8 data_02131a08[];
+extern const u8 data_02131a14[];
+extern const u8 data_02131a18[];
+extern const u8 data_02131a1c[];
+extern const u8 data_02131a20[];
+extern const u8 data_02131a24[][2];
+extern const u8 data_02131a2c[][3];
 extern u8 data_0214b90c[];
 extern u8 data_0214b918[];
 extern u8 data_0214b924[];

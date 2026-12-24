@@ -8,6 +8,9 @@ void func_02080ca4(void);
 void MIi_CpuClear32(u32 a0, void *a1, u32 a2);
 extern u32 GXi_DmaId;
 
+u16 gDispOn = 1;
+u16 gSavedDispMode;
+
 void GX_InitGXState(void) {
     gVramBankMasks.mLcdc = 0;
     gVramBankMasks.mBg = 0;

@@ -29,6 +29,8 @@
 #include "main/code_020a8df4.h"
 #include "main/code_021143e8.h"
 
+struct Unk0214a098 data_0214a098 = {{-1, 0, 0x19a, 0, 0, 0x334}};
+
 void func_0211374c(struct Unk021249c8 *a0) {
     func_0208ad24(&a0->mUnk_190, 0);
 }

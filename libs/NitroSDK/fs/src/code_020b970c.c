@@ -17,6 +17,14 @@
 #include "itcm/code_01ff8058.h"
 #include "scan_text_random.h"
 
+s32 data_0213eee0 = -1;
+s32 data_0213eee4 = 1;
+struct Unk0213eee8 data_0213eee8 = {
+    0, 0, 0x1000, {{0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}}, {{0, 0, 0, 0, 0, 0x10, 0, 0, 0, 0, 0, 0}}, 0x1e000, 0x3c};
+s32 data_02155634;
+struct Unk02155638 *data_02155638;
+struct Unk0215563c data_0215563c;
+
 static inline s32 func_020ba16c_inline(Vec3 *a0) {
     if ((s64) a0->x * a0->x + (s64) a0->y * a0->y + (s64) a0->z * a0->z >= data_02124d24) {
         return func_02006a20(a0, a0);

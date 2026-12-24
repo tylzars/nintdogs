@@ -11,6 +11,8 @@ extern RTCWork rtcWork;
 u32 OS_RestoreInterrupts(u32 a);
 u32 OS_DisableInterrupts(void);
 
+u16 gRtcInitialized;
+
 BOOL SendReadDateTimeCommand(void) {
     return RtcSendPxiCommand(0x10);
 }

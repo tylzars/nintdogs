@@ -7,6 +7,8 @@ void NNS_FndInitList(NNSFndList *list, u16 offset);
 void NNS_FndAppendListObject(NNSFndList *list, void *object);
 void NNS_FndRemoveListObject(NNSFndList *list, void *object);
 
+u32 gHeapListInitialized;
+
 // Returns the innermost heap in list whose memory contains memBlock, looking into the child lists first.
 NNSiFndHeapHead *FindContainHeap(NNSFndList *list, const void *memBlock) {
     NNSiFndHeapHead *candidate;

@@ -7,6 +7,10 @@ extern s32 gLastSentChunkIndex;
 extern s32 gPrevSentChunkIndex;
 WBTBlockInfoList *func_02070064(void);
 
+u32 gLastSentBlockId = 0xffffffff;
+s32 gPrevSentChunkIndex = -1;
+s32 gLastSentChunkIndex = -1;
+
 s32 PickSendChunkIndex(u32 a, s32 b) {
     s32 j;
     WBTBlockInfoList *n;

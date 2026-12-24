@@ -156,7 +156,7 @@ struct Unk02159e38B {
     /* 155c */ struct Unk020d0cc8B mUnk_155c[4];
 };
 
-extern s32 data_02130de0[];
+extern const s32 data_02130de0[];
 extern struct Unk02159e38B *data_02159e38;
 extern struct Unk020070b0B data_02159e40;
 extern struct Unk020070b0 data_02159e4c;

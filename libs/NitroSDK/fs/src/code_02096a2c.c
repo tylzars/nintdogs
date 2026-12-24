@@ -19,6 +19,25 @@
 #include "code_0209649c.h"
 #include "code_02099940.h"
 
+u8 data_0213d1a0 = 1;
+s32 data_0213d1a4 = 3;
+s32 data_02154628;
+s16 *data_0215462c;
+s32 data_02154630;
+s16 *data_021549d4;
+s32 data_021549d8;
+s16 *data_021549dc;
+s32 data_021549e0;
+struct Unk021549e4 data_021549e4;
+u8 data_021549f0[16];
+u8 data_02154a00;
+s16 *data_02154a04;
+s32 data_02154a08;
+s32 data_02154a0c;
+s32 data_02154a10;
+MICAutoParam data_02154a14;
+s16 data_02154a36[501];
+
 static inline void func_02096a6c_inline(void) {
     data_02154604 = data_0215465c;
     data_021545e8 = 2;

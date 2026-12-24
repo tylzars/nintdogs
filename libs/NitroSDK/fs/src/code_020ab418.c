@@ -32,6 +32,10 @@
 #include "main/code_020c7e18.h"
 #include "main/code_020ca3a8.h"
 
+s32 data_0213ea2c = 0x40000;
+struct Unk0213eaa8 data_0213eaa8 = {{-1, 0, 0, -1, 0, 0}};
+s16 data_02155600;
+
 void func_020abf28(struct Unk020abcfc *a0) {
     void *v1;
 

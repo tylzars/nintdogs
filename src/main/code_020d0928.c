@@ -11,6 +11,8 @@
 #include "main/code_020d154c.h"
 #include "main/code_020d21e4.h"
 
+void *data_02159e3c;
+
 static inline void func_020d135c_inline(struct Unk020d0cc8B *p) {
     s16 i;
 

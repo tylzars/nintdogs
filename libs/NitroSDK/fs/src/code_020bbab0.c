@@ -26,6 +26,13 @@
 #include "main/code_020c729c.h"
 #include "registers.h"
 
+s32 data_0213ef14 = -2;
+s32 data_0213ef18[2] = {-2, 0};
+u8 data_0213ef20[24] = "/FrisbeeOpening1.dgc";
+u8 data_0213ef38[24] = "/AgilityOpening1.dgc";
+u8 data_0213ef50[24] = "/DogShowOpening1.dgc";
+u8 data_0213ef68[24] = "/DogShowOpening2.dgc";
+
 // non-matching: regs: 12 added to the array base and then the index offset (add r2,r5,#12; add r5,r2,r4) vs 12
 // added to the offset and then the base (add r2,r4,#12; add r5,r5,r2)
 void func_020bc5e8(struct Unk020bc580 *a0) {

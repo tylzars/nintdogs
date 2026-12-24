@@ -7,8 +7,8 @@ struct Unk0212375c;
 extern u8 data_02131a88[];
 extern u8 data_02131a8c[];
 extern u8 data_02131a90[];
-extern u8 data_02131a94[];
-extern u8 data_02131a98[];
+extern const u8 data_02131a94[];
+extern const u8 data_02131a98[];
 extern u8 data_02131a9c[];
 
 void func_02123cfc(struct Unk0212375c *a0);

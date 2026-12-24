@@ -25,6 +25,21 @@
 #include "main/code_021081f0.h"
 #include "screen_data_unpack.h"
 
+u16 data_02146e58[2] = {0x11, 0xffff};
+u16 data_02146e64[4] = {9, 0xa, 0xffff, 0};
+u16 data_02146eb0[8] = {4, 0x15, 7, 0x18, 0x1b, 0xd, 1, 0xffff};
+u16 data_02146ec0[8] = {5, 0x16, 8, 0x19, 0x1c, 0xe, 2, 0xffff};
+u16 data_02146ed0[8] = {3, 0x14, 6, 0x17, 0x1a, 0xc, 0, 0xffff};
+u8 data_02146f14[12] = "/home.bnbl";
+u8 data_02146f20[12] = "/home.bncl";
+u8 data_02146f2c[24] = "/fs_home_obj.nce.bncd";
+u8 data_02146f44[20] = "/fs_home_obj.NCLR";
+u8 data_02146f58[12] = "/home.bnll";
+u8 data_02146f64[20] = "/fs_home_bg.NCLR";
+u8 data_02146f78[20] = "/fs_home_bg.NCGR";
+u8 data_02146f8c[4] = {0, 0, 0, 0};
+u8 data_02146f90[20] = "/fs_home_bg.NSCR";
+
 void func_02106454(struct Unk02106454X *a0) {
     struct Unk02106454Y *v1;
     NNSG2dBinaryFileHeader *v2;

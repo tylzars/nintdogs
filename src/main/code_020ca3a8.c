@@ -29,6 +29,10 @@
 #include "model_set_and_texture_getters.h"
 #include "texture_pattern_anim_lookup.h"
 
+u8 data_02142c00[8] = "Unknown";
+s32 data_02159e24;
+struct Unk02159e2c *data_02159e2c;
+
 // non-matching: size, frame: mov fp, sp and mov sp, ip vs no frame pointer; stack parameters read through fp vs sp; sub
 // sp #32 vs #28; 12 bytes larger
 s32 func_020cacf0(struct Unk020cb784Z *a0, struct Unk02085e88 *a1, struct Unk02086374 *a2, struct Unk020861a4Z a3,

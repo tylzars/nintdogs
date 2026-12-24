@@ -21,11 +21,11 @@ struct Unk020d1cdcZ {
 };
 
 extern struct Unk020d17a8Y data_02130e50[];
-extern s16 data_021314d4;
-extern s16 data_021314dc;
-extern u16 data_021314e0;
-extern u16 data_021314f0[];
-extern u16 data_021314f8[];
+extern const s16 data_021314d4;
+extern const s16 data_021314dc;
+extern const u16 data_021314e0;
+extern const u16 data_021314f0[];
+extern const u16 data_021314f8[];
 
 s32 func_020d154c(struct Unk020d154c *a0);
 s32 func_020d17a8(struct Unk020d154c *a0, s32 *a1, s32 a2, s32 a3);

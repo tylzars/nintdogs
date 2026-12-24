@@ -94,7 +94,7 @@ struct Unk02144484B {
     /* 10 */ s32 *mUnk_10;
 };
 
-extern u16 data_021315a4[];
+extern const u16 data_021315a4[];
 extern struct Unk02144484B *data_02144484[];
 
 void func_020e11cc(void);

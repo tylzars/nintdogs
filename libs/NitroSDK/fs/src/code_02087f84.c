@@ -7,6 +7,8 @@ u32 func_02087880(FSFile *a0, u32 a1);
 extern FileCommandData gCurrentDirectory;
 BOOL func_02087edc(FSFile *a0);
 
+u32 is_init;
+
 void FS_Init(u32 dmaNo) {
     if (is_init != 0) {
         return;

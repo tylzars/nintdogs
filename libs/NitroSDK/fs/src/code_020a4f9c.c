@@ -19,6 +19,18 @@
 #include "main/code_02103240.h"
 #include "screen_data_unpack.h"
 
+u16 data_0213e5f8[4] = {0xc, 0, 6, 0};
+struct Unk0209ff1cW data_0213e600 = {{0x12, {0}, 0x4d, 0x95}};
+u8 data_0213e644[20] = "/friendList.bnbl";
+u8 data_0213e658[20] = "/friendList.bncl";
+u8 data_0213e66c[20] = "/friendList.bnll";
+u8 data_0213e680[28] = "/fs_friendList_obj.nce.bncd";
+u8 data_0213e69c[24] = "/fs_friendList_obj.NCLR";
+u8 data_0213e6b4[24] = "/fs_friendList_bg.NCLR";
+u8 data_0213e6cc[24] = "/fs_friendList_bg.NCGR";
+u8 data_0213e6e4[32] = "/fs_friendList_scroll_bg.NSCR";
+u8 data_0213e704[20] = "/fs_option_bg.NSCR";
+
 void func_020a5334(s32 a0, s32 a1) {
     struct Unk02085ce8 *v2 = data_02159eb4->mUnk_232c;
     struct Unk020a4fbcY *v3 = func_020cd9cc(data_02159eb4->mUnk_150[a1]);

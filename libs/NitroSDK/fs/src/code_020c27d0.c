@@ -33,6 +33,17 @@
 #include "ov004/code_0215a0a0_ov004.h"
 #include "scan_text_random.h"
 
+s32 data_02140bd4 = 0x64000;
+s32 data_02140bdc = 0x8000;
+s32 data_02140be0 = 0x1e000;
+s32 data_02140be4 = 0x14000;
+s32 data_02140be8 = 0x3c000;
+s32 data_02140bf8 = 0xa0000;
+s32 data_02140c00 = 0x14000;
+s32 data_02140c04 = 0x1e000;
+s32 data_02140c08 = 0x14000;
+s32 data_02140c0c = 0x96000;
+
 static inline s32 func_020c2fec_mul(s32 a0, s32 a1) {
     return (s32) (((s64) a0 * a1 + 0x800) >> 12);
 }

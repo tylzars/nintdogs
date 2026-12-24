@@ -57,7 +57,7 @@ struct Unk02131aa0 {
 };
 
 extern struct Unk02131aa0 data_02131aa0;
-extern s32 data_02131acc[3];
+extern const s32 data_02131acc[3];
 
 void func_021247cc(void *a0);
 void func_021248fc(struct Unk021247cc *a0);

@@ -4,7 +4,9 @@
 extern u32 gTexturePaletteLoadBankMask;
 u32 func_02068ffc(void);
 extern u32 sTexPltt;
-extern u16 gTexturePaletteBaseTable[];
+extern const u16 gTexturePaletteBaseTable[];
+
+const u16 gTexturePaletteBaseTable[8] = {0, 0x6880, 0x6890, 0x6880, 0x6894, 0, 0x6890, 0x6880};
 
 void GX_BeginLoadTexPltt(void) {
     s32 r = func_02068ffc();

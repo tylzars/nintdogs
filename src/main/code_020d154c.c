@@ -18,6 +18,9 @@
 #include "main/code_020d6808.h"
 #include "reset_interrupts_halt_5.h"
 
+const u16 data_021314f0[4] = {2, 5, 3, 0};
+const u16 data_021314f8[6] = {3, 0xa, 5, 0xd, 9, 4};
+
 static inline void func_020d1bd4_inline(struct Unk020ce674 *a0, s64 a1) {
     enum { func_020d1bd4_enum = -1 } v1;
     s32 v2;

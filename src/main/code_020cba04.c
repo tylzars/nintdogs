@@ -41,6 +41,11 @@ struct Unk020cc510 *func_020cc510(struct Unk020cbf5c *a0, struct Unk020cb9f8B *a
     return v2;
 }
 
+u8 data_02143bd4[16] = "/Message/%s/%s";
+u8 data_02143be4[12] = "/Message/%s";
+u8 data_02143bf0[16] = "/Message/%s/%s";
+u8 data_02143c00[12] = "/Message/%s";
+
 s32 func_020cc404(struct Unk020cbf5c *a0, u16 a1) {
     struct Unk020cc510 *v2;
     s32 v1;

@@ -18,6 +18,16 @@
 #include "main/code_021247cc.h"
 #include "screen_data_unpack.h"
 
+u8 data_0214bcf0[20] = "/bestRecords.bnbl";
+u8 data_0214bd04[20] = "/bestRecords.bncl";
+u8 data_0214bd18[32] = "/fs_bestRecords_obj.nce.bncd";
+u8 data_0214bd38[20] = "/bestRecords.bnll";
+u8 data_0214bd4c[28] = "/fs_bestRecords_obj.NCLR";
+u8 data_0214bd68[24] = "/fs_bestRecords_bg.NCLR";
+u8 data_0214bd80[24] = "/fs_bestRecords_bg.NCGR";
+u8 data_0214bd98[24] = "/fs_bestRecords_bg.NSCR";
+u8 data_0214bdb0[20] = "/fs_option_bg.NSCR";
+
 void func_02124520(struct Unk0212375c *a0) {
     s32 v1;
     NNSG2dBinaryFileHeader *v5;

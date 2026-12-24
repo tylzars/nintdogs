@@ -17,6 +17,11 @@
 #include "main/code_02117310.h"
 #include "vram_transfer_queue.h"
 
+const u16 data_021317bc[4][4] = {{0x14a5, 0x398c, 0x199a, 0x199a},
+                                 {0x14a5, 0x398c, 0x7a04, 0x5163},
+                                 {0x14a5, 0x398c, 0x43c4, 0x26a6},
+                                 {0x73de, 0x5f18, 0x2a9e, 0x3efc}};
+
 void func_021172dc(void *a0, struct Unk0207d42cB **a1) {
     func_020a7924(a0, 0x50);
     func_02117310(a0, a1, 0);

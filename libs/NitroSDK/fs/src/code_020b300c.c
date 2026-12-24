@@ -24,6 +24,51 @@
 #include "main/code_0210e4ac.h"
 #include "ov006/code_02160088.h"
 
+s32 data_0213ec48 = -28672;
+s32 data_0213ec60 = 0x1ccd;
+s32 data_0213ec64 = 0x2666;
+s32 data_0213ec68 = 0xa000;
+s32 data_0213ec6c = 0x2000;
+s32 data_0213ec70 = 0xf000;
+s32 data_0213ec74 = 0x3000;
+s32 data_0213ec78 = -12288;
+s32 data_0213ec7c = 0xd800;
+s32 data_0213ec80 = 0x2c00;
+s32 data_0213ec88 = 0x2666;
+s32 data_0213ec8c = 0x1800;
+s32 data_0213ec90 = 0x2000;
+s32 data_0213ec94 = 0x1666;
+s32 data_0213ec98 = 0x800;
+s32 data_0213ec9c = 0x8000;
+s32 data_0213eca0 = 0x5000;
+s32 data_0213eca4 = 0x2000;
+s32 data_0213eca8 = 0x1666;
+s32 data_0213ecac = 0x14000;
+s32 data_0213ecb0 = 0xf000;
+s32 data_0213ecb4 = 0x1e000;
+s32 data_0213ecb8 = 0x1b000;
+s32 data_0213ecbc = 0x13000;
+s32 data_0213ecc0 = 0x14000;
+s32 data_0213ecc4 = 0x4000;
+s32 data_0213ecc8 = 0x4800;
+s32 data_0213eccc = -26624;
+s32 data_0213ecd0 = 0x14000;
+s32 data_0213ecd4 = 0x4000;
+s32 data_0213ecd8 = 0x4800;
+s32 data_0213ecdc = -26624;
+s32 data_0213ece0 = 0x4000;
+s32 data_0213ece4 = 0x2000;
+s32 data_0213ece8 = 0xf000;
+s32 data_0213ecec = 0x11000;
+s32 data_0213ecf0 = 0x3000;
+s32 data_0213ecf4 = 0xa000;
+s32 data_0213ecf8 = 0x1852;
+s32 data_0213ed00 = 0x1b33;
+s32 data_0213ed04 = 0x10000;
+s32 data_0213edfc = 0x3800;
+s32 data_02155628;
+s32 data_0215562c;
+
 void func_020b3b60(struct Unk020b3b60 *a0, s32 a1, s32 a2) {
     struct Unk020b3b60Z *v1;
     struct Unk02124e64 *v2;

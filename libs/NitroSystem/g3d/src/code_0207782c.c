@@ -8,6 +8,8 @@
 #include "geometry_flush_and_node_opcodes.h"
 #include "registers.h"
 
+s32 data_02153dc8;
+
 void func_02077a04(s32 *a0) {
     *a0 = 0;
 }

@@ -9,6 +9,8 @@ void func_0206d090(void);
 extern u16 micInitialized;
 extern MICWork micWork;
 
+u16 micInitialized;
+
 void MIC_Init(void) {
     if (micInitialized != 0) {
         return;

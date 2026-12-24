@@ -8,6 +8,9 @@
 #include "main/code_020042d8.h"
 #include "thread_creation_and_scheduling.h"
 
+CardCommandArg data_0214ea80;
+u8 data_0214eac0[352];
+
 // non-matching: regs, sched: mov r3 and two str at +0x10 vs a str first; str r3 and str r1 at +0x2c after ldr r0 vs
 // before
 void func_020652b4(void) {

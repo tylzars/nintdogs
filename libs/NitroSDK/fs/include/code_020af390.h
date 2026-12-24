@@ -49,16 +49,16 @@ struct Unk020b1becB {
     /* c */ s32 pad_0c[1];
 };
 
-extern u8 data_0212bfbc[];
-extern u8 data_0212bfcc[];
-extern u8 data_0212bfdc[];
-extern u8 data_0212bfec[];
-extern u8 data_0212bffc[];
-extern u8 data_0212c00c[];
-extern u8 data_0212c01c[];
-extern u8 data_0212c02c[];
-extern u8 data_0212c03c[];
-extern u8 data_0212c04c[];
+extern const u8 data_0212bfbc[];
+extern const u8 data_0212bfcc[];
+extern const u8 data_0212bfdc[];
+extern const u8 data_0212bfec[];
+extern const u8 data_0212bffc[];
+extern const u8 data_0212c00c[];
+extern const u8 data_0212c01c[];
+extern const u8 data_0212c02c[];
+extern const u8 data_0212c03c[];
+extern const u8 data_0212c04c[];
 
 void func_020af390(struct Unk020aaa80 *a0, s32 *a1);
 void func_020af650(struct Unk020af650 *a0, struct Unk021399dc *a1);

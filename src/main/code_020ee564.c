@@ -21,6 +21,11 @@
 #include "main/code_02103240.h"
 #include "vram_transfer_queue.h"
 
+u8 data_02144904[20] = "/ht_map_bg_00.NCLR";
+u8 data_02144918[20] = "/ht_map_bg_00.NCGR";
+u8 data_0214492c[4] = {0, 0, 0, 0};
+u8 data_02144930[20] = "/ht_map_bg_00.NSCR";
+
 void func_020ef114(void) {}
 
 void func_020ef110(void) {}

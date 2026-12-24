@@ -23,6 +23,13 @@
 #include "main/code_020d9d10.h"
 #include "screen_data_unpack.h"
 
+u8 data_02144418[16] = "/ninlogo.NCGR";
+u8 data_02144428[16] = "/ninlogo.NCLR";
+u8 data_02144438[16] = "/ninlogo.NSCR";
+u8 data_02144448[16] = "/ninlogo_d.NCGR";
+u8 data_02144458[16] = "/ninlogo_d.NCLR";
+u8 data_02144468[16] = "/ninlogo_d.NSCR";
+
 void func_020dafd8(struct Unk02159e84 *a0) {
     struct Unk0209d90cW *v1;
     s32 v2;

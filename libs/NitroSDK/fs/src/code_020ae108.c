@@ -26,6 +26,10 @@
 #include "main/code_020ae7b8.h"
 #include "main/code_020dbb00.h"
 
+s32 data_0213ea3c = 0xb33;
+s32 data_0213ea40 = 0x28000;
+s32 data_0213ea44 = 0x41000;
+
 void func_020ae5b4(struct Unk020aef68 *a0) {
     struct Unk020aef68B *v1;
     void *v2;

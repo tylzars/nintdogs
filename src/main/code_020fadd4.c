@@ -16,6 +16,13 @@
 #include "main/code_02103240.h"
 #include "screen_data_unpack.h"
 
+u8 data_02144fd4[20] = "/count_number.bncl";
+u8 data_02144fe8[24] = "/count_number.nce.bncd";
+u8 data_02145000[20] = "/count_number.NCLR";
+u8 data_02145034[16] = "/count_txt.bncl";
+u8 data_02145044[20] = "/count_txt.nce.bncd";
+u8 data_02145058[16] = "/count_txt.NCLR";
+
 void func_020fb770(struct Unk020fb66c *a0) {
     struct Unk020fb770 *v1;
     s32 v2;

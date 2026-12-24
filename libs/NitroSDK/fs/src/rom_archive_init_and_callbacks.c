@@ -6,6 +6,8 @@ extern FSArchive fsi_arc_rom;
 void SetArchiveProc(FSArchive *arc, FS_ARCHIVE_PROC_FUNC proc, u32 flags);
 void InitArchive(FSArchive *arc);
 s32 OS_GetLockID(void);
+u8 gRomArchiveLabel[4] = "rom";
+
 u32 LoadArchive(FSArchive *arc, u8 *base, u32 fat, u32 fatSize, u32 fnt, u32 fntSize, FS_ARCHIVE_READ_FUNC read,
                 FS_ARCHIVE_WRITE_FUNC write);
 extern u32 fsi_default_dma_no;

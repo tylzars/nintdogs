@@ -10,6 +10,8 @@ NNSGfdVramTransferTask *NNSi_GfdGetEndVramTransferTaskQueue(NNSGfdVramTransferTa
 s32 IsVramTransferTaskQueueFull_(NNSGfdVramTransferTaskQueue *queue);
 s32 NNSi_GfdPushVramTransferTaskQueue(NNSGfdVramTransferTaskQueue *queue);
 
+NNSGfdVramTransferTaskQueue s_VramTransferManager;
+
 s32 NNSi_GfdPopVramTransferTaskQueue(NNSGfdVramTransferTaskQueue *queue) {
     if (IsVramTransferTaskQueueEmpty_(queue) != 0) {
         return 0;

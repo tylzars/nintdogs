@@ -24,6 +24,8 @@ struct Unk02027f7c *func_02036258(struct Unk0200cf88 *a0) {
     return 0;
 }
 
+u8 data_02139e42[10] = {3, 3, 3, 3, 3, 3, 3, 0, 0, 0};
+
 void *func_02036224(struct Unk02014188 *a0) {
     s32 v1;
 

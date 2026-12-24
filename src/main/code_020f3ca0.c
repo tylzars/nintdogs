@@ -22,6 +22,11 @@
 #include "main/code_021081f0.h"
 #include "registers.h"
 
+u16 data_02144ce0[4] = {0x17, 0x18, 0xffff, 0};
+u16 data_02144ce8[6] = {0x19, 0x1a, 0x1b, 0x1c, 0x1d, 0xffff};
+struct Unk020f4084 data_02144cf4 = {{1, 2, 3, 4, 5, 6, 7, 8, 9}};
+struct Unk020f4084B data_02144d08 = {{0xd, 0xe, 0xf, 0x10, 0x11, 0x12, 0x13, 0x14, 0x15, 0x16}};
+
 s32 func_020f4818(void) {
     struct Unk0215a028 *v1;
     s32 v2;

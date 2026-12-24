@@ -13,6 +13,10 @@ u32 func_02069024(void);
 extern u32 sOBJExtPltt;
 extern u32 gObjExtPaletteLoadBase;
 
+u32 sBGExtPltt;
+u32 gBgExtPaletteLoadBaseOffset;
+u32 gBgExtPaletteLoadBase;
+
 void GX_BeginLoadBGExtPltt(void) {
     s32 bankMask = func_02069048();
 

@@ -20,6 +20,8 @@
 #include "vram_load_3d_graphics.h"
 #include "registers.h"
 
+const u8 data_0212930c[4] = {0xf, 0, 0, 0};
+
 s32 func_02081974(s32 a0, s32 a1, s32 a2, s32 a3, u16 a4, u16 a5) {
     struct Unk0215a070 *v1;
     s32 v3;

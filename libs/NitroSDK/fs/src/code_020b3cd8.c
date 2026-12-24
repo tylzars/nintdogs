@@ -24,6 +24,24 @@
 #include "itcm/code_01ffd8f8.h"
 #include "scan_text_random.h"
 
+s32 data_0213ed08 = 0x14000;
+s32 data_0213ed0c = 0x12000;
+s32 data_0213ed10 = 0x6800;
+s32 data_0213ed14 = 0x18f6;
+s32 data_0213ed18 = 0x1000;
+s32 data_0213ed1c = 0x1c7b;
+s32 data_0213ed20 = 0x548;
+s32 data_0213ed24 = 0x1f85;
+s32 data_0213ed28 = 0x5ec;
+s32 data_0213ed2c = 0x1852;
+s32 data_0213ed30 = 0x1b33;
+s32 data_0213ed34 = 0x50000;
+s32 data_0213ed38 = 0xa000;
+u16 data_0215561c;
+u16 data_02155620;
+s32 data_02155624;
+s32 data_02155630;
+
 void func_020b47fc(struct Unk020b47fcX *a0, struct Unk020b47fcW *a1, struct Unk020b47fcV *a2) {
     if (!a2) {
         return;

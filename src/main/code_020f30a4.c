@@ -22,6 +22,8 @@
 #include "registers.h"
 #include "wide_string_functions.h"
 
+s16 data_02159ebc;
+
 void func_020f3c80(struct Unk020f3c6c *a0) {
     if (a0->mUnk_00 != 0) {
         a0->mUnk_04 = 1;

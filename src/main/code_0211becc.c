@@ -17,6 +17,18 @@
 #include "main/code_0211b6c8.h"
 #include "screen_data_unpack.h"
 
+const u8 data_0213183c[4] = {0x14, 0x15, 0, 0};
+const u8 data_02131840[4] = {0, 1, 0, 0};
+u8 data_0214b418[20] = "/optionSystem.bnbl";
+u8 data_0214b42c[20] = "/optionSystem.bncl";
+u8 data_0214b440[28] = "/optionSystem_obj.nce.bncd";
+u8 data_0214b45c[20] = "/optionSystem.bnll";
+u8 data_0214b470[28] = "/fs_optionSystem_obj.NCLR";
+u8 data_0214b48c[28] = "/fs_optionSystem_bg.NCLR";
+u8 data_0214b4a8[28] = "/fs_optionSystem_bg.NCGR";
+u8 data_0214b4c4[28] = "/fs_optionSystem_bg.NSCR";
+u8 data_0214b4e0[20] = "/fs_option_bg.NSCR";
+
 void func_0211bed4(struct Unk0211bed4V *a0) {
     s32 v6;
     NNSG2dBinaryFileHeader *v1;

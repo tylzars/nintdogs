@@ -32,6 +32,11 @@
 #include "code_02073dc4.h"
 #include "texture_pattern_anim_lookup.h"
 
+s16 data_02142be8 = 0x1e;
+s32 data_02142bec = 0x15c;
+u8 data_02142bf0[8] = "Unknown";
+u8 data_02142bf8[8] = "Unknown";
+
 void func_020ca388(void *a0) {
     NNS_FndRemoveListObject(data_02159e28->mUnk_00, a0);
 }

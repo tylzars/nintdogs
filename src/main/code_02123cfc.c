@@ -16,6 +16,9 @@
 #include "main/code_020ff1b4.h"
 #include "main/code_021232d0.h"
 
+const u8 data_02131a94[4] = {0, 1, 2, 3};
+const u8 data_02131a98[4] = {4, 5, 6, 7};
+
 static inline u16 *func_02123cfc_inline(s32 a0, s32 a1, s32 a2) {
     return a0 < a1    ? func_020cbbe8(data_02159e30->mUnk_04[0], a2, 0)
            : a0 == a1 ? func_020cbbe8(data_02159e30->mUnk_04[0], a2, (u16 *) 1)

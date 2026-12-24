@@ -29,6 +29,23 @@
 #include "vram_transfer_queue.h"
 #include "registers.h"
 
+u16 data_021458e4[4] = {1, 4, 8, 0xffff};
+u16 data_021458ec[4] = {0, 3, 7, 0xffff};
+u16 data_021458f4[4] = {2, 5, 9, 0xffff};
+u8 data_02145930[24] = "/ht_dogSelect_00.bnbl";
+u8 data_02145948[24] = "/ht_dogSelect_00.bncl";
+u8 data_02145960[24] = "/ht_dogSelect_00.bnll";
+u8 data_02145978[32] = "/ht_dogSelect_obj_00.nce.bncd";
+u8 data_02145998[28] = "/ht_dogSelect_obj_00.NCLR";
+u8 data_021459b4[28] = "/ht_dogSelect_bg_00.NCLR";
+u8 data_021459d0[28] = "/ht_dogSelect_bg_00.NCGR";
+u8 data_021459ec[4] = {0, 0, 0, 0};
+u8 data_021459f0[28] = "/ht_dogSelect_bg_00.NSCR";
+u8 data_02145a0c[12] = "/keep.bnbl";
+u8 data_02145a18[12] = "/keep.bncl";
+u8 data_02145a24[16] = "/keep.nce.bncd";
+u8 data_02145a34[12] = "/keep.NCLR";
+
 static inline void func_021024a8_inline(struct Unk020fbf44B *a0, s32 a1) {
     s32 v1;
 

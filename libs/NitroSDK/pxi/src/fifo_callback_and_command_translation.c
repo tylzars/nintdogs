@@ -8,6 +8,8 @@ extern u16 FifoCtrlInit;
 u32 OS_DisableInterrupts(void);
 void PXIi_HandlerRecvFifoNotEmpty(void);
 
+u16 FifoCtrlInit;
+
 void PXI_InitFifo(void) {
     u32 s;
     s32 i;

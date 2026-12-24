@@ -7,6 +7,9 @@ BOOL PXI_IsCallbackReady(s32 fifotag, s32 proc);
 extern vu16 OSi_IsResetOccurred;
 void func_02080ca4(void);
 
+vu16 OSi_IsResetOccurred;
+u16 OSi_IsInitReset;
+
 void OS_InitReset(void) {
     if (OSi_IsInitReset != 0) {
         return;

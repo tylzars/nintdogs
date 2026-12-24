@@ -29,6 +29,47 @@
 #include "screen_data_unpack.h"
 #include "registers.h"
 
+u16 data_021475ec[4] = {1, 2, 0xffff, 0};
+u8 data_02147628[20] = "/ht_title_03.bnbl";
+u8 data_0214763c[20] = "/ht_title_03.bncl";
+u8 data_02147650[28] = "/ht_title_obj_03.nce.bncd";
+u8 data_0214766c[20] = "/ht_title_03.bnll";
+u8 data_02147680[24] = "/ht_title_obj_03.NCLR";
+u8 data_02147698[20] = "/ht_title_00.bnbl";
+u8 data_021476ac[20] = "/ht_title_00.bncl";
+u8 data_021476c0[28] = "/ht_title_obj_00.nce.bncd";
+u8 data_021476dc[20] = "/ht_title_00.bnll";
+u8 data_021476f0[24] = "/ht_title_obj_00.NCLR";
+u8 data_02147708[20] = "/ht_title_01.bnbl";
+u8 data_0214771c[20] = "/ht_title_01.bncl";
+u8 data_02147730[28] = "/ht_title_obj_01.nce.bncd";
+u8 data_0214774c[20] = "/ht_title_01.bnll";
+u8 data_02147760[24] = "/ht_title_obj_01.NCLR";
+u8 data_02147778[20] = "/ht_title_02.bnbl";
+u8 data_0214778c[20] = "/ht_title_02.bncl";
+u8 data_021477a0[28] = "/ht_title_obj_02.nce.bncd";
+u8 data_021477bc[20] = "/ht_title_02.bnll";
+u8 data_021477d0[24] = "/ht_title_obj_02.NCLR";
+u8 data_021477e8[24] = "/ht_title_bg_03.NCLR";
+u8 data_02147800[24] = "/ht_title_bg_03.NCGR";
+u8 data_02147818[4] = {0, 0, 0, 0};
+u8 data_0214781c[24] = "/ht_title_bg_03.NSCR";
+u8 data_02147834[24] = "/ht_title_bg_00.NCLR";
+u8 data_0214784c[24] = "/ht_title_bg_00.NCGR";
+u8 data_02147864[4] = {0, 0, 0, 0};
+u8 data_02147868[24] = "/ht_title_bg_00.NSCR";
+u8 data_02147880[24] = "/ht_title_bg_01.NCLR";
+u8 data_02147898[24] = "/ht_title_bg_01.NCGR";
+u8 data_021478b0[4] = {0, 0, 0, 0};
+u8 data_021478b4[24] = "/ht_title_bg_01.NSCR";
+u8 data_021478cc[24] = "/ht_title_bg_02.NCLR";
+u8 data_021478e4[24] = "/ht_title_bg_02.NCGR";
+u8 data_021478fc[4] = {0, 0, 0, 0};
+u8 data_02147900[24] = "/ht_title_bg_02.NSCR";
+u16 data_02147918[4] = {0, 1, 0xffff, 0};
+u16 data_02147920[12] = {0xf, 0xe, 0x15, 0x10, 0x12, 0x11, 0x13, 0x14, 0x16, 0x17, 0xffff, 0};
+u8 data_0215a038[24];
+
 u16 *func_0210a4f4(u32 a0, s32 a1) {
     u16 *v1;
     struct Unk02159e7cB *v2;

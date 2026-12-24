@@ -9,6 +9,8 @@ u16 OS_ReadOwnerOfLockWord(OSLockWord *lockp);
 u32 OS_RestoreInterrupts(u32 a);
 u32 OS_DisableInterrupts(void);
 
+u32 OSi_ConsoleTypeCache = 0xffffffff;
+
 u32 OS_GetConsoleType(void) {
     u32 deviceType;
     u32 consoleType;

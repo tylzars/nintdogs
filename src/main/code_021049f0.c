@@ -27,6 +27,13 @@
 #include "screen_data_unpack.h"
 #include "registers.h"
 
+u16 data_02146358[6] = {0, 1, 2, 3, 0xffff, 0};
+u16 data_02146364[6] = {0x10, 0xf, 0x11, 0x13, 0x12, 0xffff};
+u8 data_021463b0[20] = "/showerMode.bnbl";
+u8 data_021463c4[20] = "/showerMode.bncl";
+u8 data_021463d8[24] = "/showerMode.nce.bncd";
+u8 data_021463f0[24] = "/showerMode_obj.NCLR";
+
 void func_021055c8(struct Unk02106454X *a0) {
     s32 v1;
     s32 v2;

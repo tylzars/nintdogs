@@ -24,6 +24,35 @@
 #include "main/code_02103240.h"
 #include "screen_data_unpack.h"
 
+const u8 data_021319f8[4] = {0, 1, 0, 0};
+const u8 data_021319fc[4] = {0x1c, 0x1d, 0, 0};
+const u8 data_02131a00[2][2][2] = {{{5, 0}, {6, 2}}, {{4, 1}, {7, 3}}};
+const u8 data_02131a08[12] = {8, 9, 0x16, 0x17, 0x18, 0x19, 0x1a, 0x1b, 0x1c, 0x1d, 0x1e, 0x1f};
+const u8 data_02131a14[4] = {0, 1, 2, 0};
+const u8 data_02131a18[4] = {0, 1, 2, 0};
+const u8 data_02131a1c[4] = {3, 4, 5, 0};
+const u8 data_02131a20[4] = {7, 0xc, 0x11, 0};
+const u8 data_02131a24[4][2] = {{6, 7}, {0xb, 0xc}, {0x10, 0x11}, {0, 0}};
+const u8 data_02131a2c[4][3] = {{3, 4, 5}, {8, 9, 0xa}, {0xd, 0xe, 0xf}, {0, 0, 0}};
+u8 data_0214b90c[12] = "/birth.bnbl";
+u8 data_0214b918[12] = "/birth.bncl";
+u8 data_0214b924[28] = "/fs_optionBirth.nce.bncd";
+u8 data_0214b940[12] = "/birth.bnll";
+u8 data_0214b94c[28] = "/fs_optionBirth_obj.NCLR";
+u8 data_0214b968[24] = "/fs_optionBirth_bg.NCLR";
+u8 data_0214b980[24] = "/fs_optionBirth_bg.NCGR";
+u8 data_0214b998[24] = "/fs_optionBirth_bg.NSCR";
+u8 data_0214b9b0[20] = "/fs_option_bg.NSCR";
+u8 data_0214b9f8[16] = "/dogReport.bnbl";
+u8 data_0214ba08[16] = "/dogReport.bncl";
+u8 data_0214ba18[28] = "/fs_dogReport_obj.nce.bncd";
+u8 data_0214ba34[16] = "/dogReport.bnll";
+u8 data_0214ba44[24] = "/fs_dogReport_obj.NCLR";
+u8 data_0214ba5c[24] = "/fs_dogReport_bg.NCLR";
+u8 data_0214ba74[24] = "/fs_dogReport_bg.NCGR";
+u8 data_0214ba8c[4] = {0, 0, 0, 0};
+u8 data_0214ba90[24] = "/fs_dogReport_bg.NSCR";
+
 void func_02121b94(void) {}
 
 void func_02121b90(void) {}
@@ -109,10 +138,10 @@ void func_0212172c(struct Unk02120a10 *a0) {
     func_021032f0(2, v6);
     func_020f2774();
     v7 = 0;
-    v8 = data_02131a14;
-    v9 = data_02131a20;
-    v10 = data_02131a18;
-    v11 = data_02131a1c;
+    v8 = (unsigned char *) data_02131a14;
+    v9 = (unsigned char *) data_02131a20;
+    v10 = (unsigned char *) data_02131a18;
+    v11 = (unsigned char *) data_02131a1c;
     v12 = 0;
     v13 = 0;
     v14 = 0;
@@ -158,7 +187,7 @@ void func_0212172c(struct Unk02120a10 *a0) {
         v11++;
         v7++;
     } while (v7 < 3);
-    v25 = data_02131a2c[0];
+    v25 = (unsigned char *) data_02131a2c[0];
     v26 = 0;
     v27 = 0;
     v28 = 0;
@@ -172,7 +201,7 @@ void func_0212172c(struct Unk02120a10 *a0) {
             }
         }
         v31 = 0;
-        v32 = data_02131a24[v26];
+        v32 = (unsigned char *) data_02131a24[v26];
         do {
             v33 = v29->mUnk_00;
             if (v33 != -1 && v33 == 5 && v29->mUnk_04 > 1) {
@@ -388,8 +417,8 @@ void func_0212101c(struct Unk02120a10 *a0) {
     func_021032f0(2, v13);
     func_020f2774();
     v14 = 0;
-    v15 = data_021319fc;
-    v16 = data_021319f8;
+    v15 = (unsigned char *) data_021319fc;
+    v16 = (unsigned char *) data_021319f8;
     v17 = 0;
     v18 = 0;
     v19 = 0;

@@ -8,6 +8,9 @@
 #include "code_02061db0.h"
 #include "code_02062294.h"
 
+u16 data_0213c9c0[2] = {0, 0};
+char data_0213c9c4[4] = {0, 0, 0, 0};
+
 s32 func_0205ee34(void *(*a0)(void *, const char *, u32), void *a1, const char *a2, u8 *a3) {
     u32 v1;
     s32 v2;

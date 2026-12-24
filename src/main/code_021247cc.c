@@ -20,6 +20,8 @@
 #include "main/code_02124520.h"
 #include "ov004/code_0215a0a0_ov004.h"
 
+const s32 data_02131acc[3] = {0x829, 0xa3d, 0x9c3};
+
 void func_02124c80(struct Unk020a7924 *a0, struct Unk0207d42cB **a1) {
     s32 *v1;
     s32 v2;

@@ -19,6 +19,10 @@
 #include "itcm/code_01ff8058.h"
 #include "main/code_020c729c.h"
 
+s32 data_0213eec0 = 0x3c;
+u8 data_0213eec4[12] = "/title1.dgc";
+u8 data_0213eed0[12] = "/title2.dgc";
+
 void func_020b89d8(struct Unk020b89fc *a0, s32 a1) {
     func_02044980(0);
     func_020a7af0((a1 + 6) & 0xff);

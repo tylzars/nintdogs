@@ -51,6 +51,17 @@
 #include "tick_counter_and_alarm_init.h"
 #include "vram_transfer_queue.h"
 
+u8 data_02144280[8] = "FILESYS";
+u8 data_02144288[8] = "BACKUP ";
+u8 data_02144290[8] = "SNDCOL ";
+u8 data_02144298[8] = "AUDIO  ";
+u8 data_021442a0[8] = "DBGFONT";
+u8 data_021442a8[8] = "MESG   ";
+u8 data_021442b0[8] = "FONT   ";
+u8 data_021442b8[8] = "MSGWIN ";
+u8 data_021442c0[24] = "/Kernel/dbgfont.NCGR";
+u8 data_021442d8[24] = "/Kernel/dbgfont.NCLR";
+
 void func_020d65a0(void) {
     struct Unk02006cb4 *v1;
     struct Unk02006cb4 *v2;

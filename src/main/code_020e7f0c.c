@@ -43,6 +43,8 @@
 #include "main/code_020fe530.h"
 #include "main/code_020ff1b4.h"
 
+u8 data_021445e0[4] = {0, 0, 0, 0};
+
 s32 func_020e8aac(struct Unk020e8aac *a0) {
     struct Unk02159eb0B *v1;
     enum { func_020e8aac_enum } v3;

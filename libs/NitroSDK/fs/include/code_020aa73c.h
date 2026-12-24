@@ -255,11 +255,11 @@ struct Unkov003_0218ed04_109 {
     /* 0 */ struct Unk0215a054 mUnk_00;
 };
 
-extern u8 data_0212bf6c[];
-extern u8 data_0212bf7c[];
-extern u8 data_0212bf8c[];
-extern u8 data_0212bf9c[];
-extern u8 data_0212bfac[];
+extern const u8 data_0212bf6c[];
+extern const u8 data_0212bf7c[];
+extern const u8 data_0212bf8c[];
+extern const u8 data_0212bf9c[];
+extern const u8 data_0212bfac[];
 extern s32 data_0213e9d4;
 extern s32 data_0213e9d8;
 extern s32 data_0213e9f0;

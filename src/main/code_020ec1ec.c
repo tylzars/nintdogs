@@ -30,6 +30,8 @@
 #include "main/code_02103240.h"
 #include "registers.h"
 
+u16 data_021445f4[2] = {0, 0};
+
 void func_020ecdcc(struct Unk020ecc78 *a0, s32 a1, s32 a2, u16 a3, u16 a4, s32 a5, s32 a6, u16 a7) {
     s32 v1;
     s32 v2;

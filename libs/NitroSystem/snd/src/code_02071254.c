@@ -20,6 +20,10 @@
 #include "sound_command_requests.h"
 #include "sound_fader.h"
 
+s32 data_02150770;
+u8 data_02150778[20];
+struct Unk02071254Z data_021507dc[8];
+
 void func_020718b8(void) {
     struct Unk0215078c *v1;
     NNSSndFader *v2;

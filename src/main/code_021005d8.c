@@ -29,6 +29,20 @@
 #include "main/code_02103240.h"
 #include "screen_data_unpack.h"
 
+struct Unk021005d8B data_02145714 = {{0x44, 0x3f, 0x3a}};
+struct Unk0209ff1cW data_0214571c = {{0x49, {0}, 0x4c, 0x8a}};
+struct Unk021005d8C data_0214572c = {{0x19, 0x2b, 0x3a, 0x1e, 0x30, 0x3f, 0x23, 0x35, 0x44}};
+struct Unk021005d8D data_02145740 = {{7, 0, 0x13, 0xc, 0x19, 0x1e, 0x23, 0x2b, 0x30, 0x35, 0x3a, 0x3f, 0x44}};
+u8 data_021457c8[28] = "/item_list_accessories.bnbl";
+u8 data_021457e4[28] = "/item_list_accessories.bncl";
+u8 data_02145800[28] = "/item_list_accessories.bnll";
+u8 data_0214581c[32] = "/item_list_accessories.nce.bncd";
+u8 data_0214583c[28] = "/item_list_accessories.NCLR";
+u8 data_02145858[32] = "/item_list_accessories_bg.NCLR";
+u8 data_02145878[32] = "/item_list_accessories_bg.NCGR";
+u8 data_02145898[36] = "/item_list_accessories_mask_bg.NSCR";
+u8 data_021458bc[40] = "/item_list_accessories_scroll_bg.NSCR";
+
 void func_021005d8(struct Unk020ffcb4 *a0) {
     s16 *v1;
     struct Unk020ffcb4C *v2;

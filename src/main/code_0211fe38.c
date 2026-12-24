@@ -26,6 +26,22 @@
 #include "screen_data_unpack.h"
 #include "registers.h"
 
+const u8 data_021319c4[4] = {0, 1, 0, 0};
+const u8 data_021319c8[4] = {2, 3, 0, 0};
+const u8 data_021319cc[8] = {0xc, 0xd, 0xe, 0xf, 0x10, 0x11, 0x12, 0x13};
+const u8 data_021319d4[8] = {4, 5, 6, 7, 8, 9, 0xa, 0xb};
+const u8 data_021319dc[8] = {2, 3, 4, 5, 6, 7, 8, 9};
+const u8 data_021319e4[20] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0xa, 0xb, 0xc, 0xd, 0xe, 0xf, 0x10, 0x11, 0x12, 0x13};
+u8 data_0214b818[16] = "/ownerIcon.bnbl";
+u8 data_0214b828[16] = "/ownerIcon.bncl";
+u8 data_0214b838[28] = "/fs_ownerIcon_obj.nce.bncd";
+u8 data_0214b854[16] = "/ownerIcon.bnll";
+u8 data_0214b864[24] = "/fs_ownerIcon_obj.NCLR";
+u8 data_0214b87c[24] = "/fs_ownerIcon_bg.NCLR";
+u8 data_0214b894[24] = "/fs_ownerIcon_bg.NCGR";
+u8 data_0214b8ac[24] = "/fs_ownerIcon_bg.NSCR";
+u8 data_0214b8c4[20] = "/fs_option_bg.NSCR";
+
 static inline void func_02120888_inline3(s32 a0, s32 a1, s32 a2, s32 a3) {
     reg_G2S_DB_WIN1H = (u16) (((a0 << 8) & 0xff00) | (a2 & 0xff));
     reg_G2S_DB_WIN1V = (u16) (((a1 << 8) & 0xff00) | (a3 & 0xff));

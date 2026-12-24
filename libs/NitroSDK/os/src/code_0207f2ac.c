@@ -10,6 +10,8 @@ void OSi_WaitByLoop(void);
 extern s32 gLockInitialized;
 void MIi_CpuClear32(u32 a0, void *a1, u32 a2);
 
+s32 gLockInitialized;
+
 void OS_InitLock(void) {
     OSLockWord *lockWord;
     volatile u32 zero;

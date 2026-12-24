@@ -43,6 +43,12 @@
 #include "main/code_02112af0.h"
 #include "main/code_0211a140.h"
 
+const u8 data_02131664[16] = {0x54, 0x6f, 0x79, 0x5f, 0x61, 0x5f, 0x6e, 0x65, 0x6a, 0x69, 0, 0, 0, 0, 0, 0};
+struct Unk0210b9e8X data_02149f5c = {
+    {0x4010, 0x4010, 0x4010, 0x4010, 0x4010, 0x4010, 0x300c, 0x300c, 0x2008, 0x1004, 0x802}};
+u8 data_02149fe0[20] = "%s:Toy_a_walk.nsbca";
+u8 data_02149ff4[20] = "%s:Toy_a_neji.nsbca";
+
 void func_0210c938(struct Unk020a7400 *a0) {
     s32 v1;
 

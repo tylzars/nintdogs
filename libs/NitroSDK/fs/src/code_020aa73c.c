@@ -26,6 +26,17 @@
 #include "main/code_0203ec80.h"
 #include "main/code_020ca3a8.h"
 
+const u8 data_0212bf6c[16] = {0x6a, 0x6f, 0x69, 0x6e, 0x74, 0x30, 0x33, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+const u8 data_0212bf7c[16] = {0x6a, 0x6f, 0x69, 0x6e, 0x74, 0x30, 0x31, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+const u8 data_0212bf8c[16] = {0x6a, 0x6f, 0x69, 0x6e, 0x74, 0x30, 0x32, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+const u8 data_0212bf9c[16] = {0x6a, 0x6f, 0x69, 0x6e, 0x74, 0x30, 0x34, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+const u8 data_0212bfac[16] = {0x6a, 0x6f, 0x69, 0x6e, 0x74, 0x30, 0x35, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+s32 data_0213e9d4 = 0x42;
+s32 data_0213e9d8 = 0xfd7;
+s32 data_0213e9f0 = 0xccd;
+s32 data_0213e9f8 = 0x19a;
+s32 data_0213e9fc = 0xcd;
+
 void func_020ab3d4(struct Unk020ab3d4 *a0, struct Unkov003_0218ed04_109 *a1) {
     struct Unk020ab3d4B *v1;
 

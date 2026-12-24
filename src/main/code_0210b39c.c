@@ -25,6 +25,11 @@
 #include "main/code_0210a7a4.h"
 #include "main/code_0210c014.h"
 
+struct Unk02149f38 data_02149f38 = {{{1, 2, 0}}};
+struct Unk0210b9e8Y data_02149f44 = {{0, 0, 0, 1, 1, 0x4ce}};
+struct Unk0210b9e8X data_02149f88 = {{0x19a, 0x334, 0x59b, 0x8cf, 0xb36, 0xcd0, 0xe6a, 0x1004, 0x1004, 0x1004, 0x1004}};
+struct Unk0210b9e8X data_02149fb4 = {{0x52, 0xa4, 0x148, 0x1ec, 0x23e, 0x290, 0x2e2, 0x334, 0x334, 0x334, 0x334}};
+
 void func_0210bd2c(struct Unk021249c8 *a0) {
     struct Unk0210c360B *v1;
     s32 v3;

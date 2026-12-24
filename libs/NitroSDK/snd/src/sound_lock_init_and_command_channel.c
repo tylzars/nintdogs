@@ -12,6 +12,8 @@ void InitMutex(OSMutex *mutex);
 extern OSMutex sSndMutex;
 void SND_AlarmInit(void);
 
+u32 sSndInitialized;
+
 // Sends the request-command-processing message until the FIFO takes it.
 void RequestCommandProc(void) {
     while (PXI_SendWordByFifo(7, 0, 0) < 0) {

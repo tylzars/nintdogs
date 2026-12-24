@@ -29,6 +29,18 @@
 #include "screen_data_unpack.h"
 #include "registers.h"
 
+u16 data_0213e4dc[4] = {0x16, 9, 0xf, 0};
+struct Unk0209ff1cW data_0213e4e4 = {{0, {0}, 0x4d, 0x95}};
+u8 data_0213e528[16] = "/trickList.bnbl";
+u8 data_0213e538[16] = "/trickList.bncl";
+u8 data_0213e548[16] = "/trickList.bnll";
+u8 data_0213e558[28] = "/fs_trickList_obj.nce.bncd";
+u8 data_0213e574[24] = "/fs_trickList_obj.NCLR";
+u8 data_0213e58c[24] = "/fs_trickList_bg.NCLR";
+u8 data_0213e5a4[24] = "/fs_trickList_bg.NCGR";
+u8 data_0213e5bc[28] = "/fs_trickList_mask_bg.NSCR";
+u8 data_0213e5d8[32] = "/fs_trickList_scroll_bg.NSCR";
+
 static inline void func_020a47d0_inline(vu16 *a0, s32 a1, BOOL a2) {
     u32 v1;
 

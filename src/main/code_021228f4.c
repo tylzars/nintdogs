@@ -32,6 +32,18 @@
 #include "screen_data_unpack.h"
 #include "registers.h"
 
+struct Unk0214bbac data_0214bbac = {{0xf, 0x10, 0x11, 0x12, 0x13, 0x14}};
+struct Unk0214bbac data_0214bbb4 = {{0, 1, 2, 3, 4, 5}};
+u8 data_0214bbf0[20] = "/friendInfo.bnbl";
+u8 data_0214bc04[20] = "/friendInfo.bncl";
+u8 data_0214bc18[28] = "/fs_friendInfo_obj.nce.bncd";
+u8 data_0214bc34[20] = "/friendInfo.bnll";
+u8 data_0214bc48[24] = "/fs_friendInfo_obj.NCLR";
+u8 data_0214bc60[24] = "/fs_friendInfo_bg.NCLR";
+u8 data_0214bc78[24] = "/fs_friendInfo_bg.NCGR";
+u8 data_0214bc90[24] = "/fs_friendInfo_bg.NSCR";
+u8 data_0214bca8[20] = "/fs_option_bg.NSCR";
+
 void func_02122d54(struct Unk021229f8 *a0) {
     struct Unk021229f8 *v1 = a0;
     struct Unk02122d54 *v2 = func_020cd9cc(a0->mUnk_1ca8);

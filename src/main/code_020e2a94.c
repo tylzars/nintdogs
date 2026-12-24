@@ -28,6 +28,23 @@
 #include "screen_data_unpack.h"
 #include "tick_counter_and_alarm_init.h"
 
+u8 data_021444b8[8] = "ncer";
+u8 data_021444c0[20] = "ht_discDogLogo_obj_";
+u8 data_021444d4[20] = "ht_agilityLogo_obj_";
+u8 data_021444e8[20] = "ht_contestLogo_obj_";
+u8 data_021444fc[12] = "/%s%02d.%s";
+u8 data_02144508[8] = "ncgr";
+u8 data_02144510[20] = "ht_discDogLogo_obj_";
+u8 data_02144524[20] = "ht_agilityLogo_obj_";
+u8 data_02144538[20] = "ht_contestLogo_obj_";
+u8 data_0214454c[12] = "/%s%02d.%s";
+u8 data_02144558[8] = "nclr";
+u8 data_02144560[20] = "ht_discDogLogo_obj_";
+u8 data_02144574[20] = "ht_agilityLogo_obj_";
+u8 data_02144588[20] = "ht_contestLogo_obj_";
+u8 data_0214459c[12] = "/%s%02d.%s";
+struct Unk02159e9cB *data_02159e9c;
+
 s32 func_020e3474(s32 *a0, s32 a1, s32 a2) {
     s32 v1;
     s32 v2;

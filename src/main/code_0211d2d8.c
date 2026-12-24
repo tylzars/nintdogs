@@ -9,6 +9,9 @@
 #include "main/code_0211c2b4.h"
 #include "main/code_0211d8f4.h"
 
+const s32 data_02131894[3] = {0xa0000, 0xc8000, 0};
+const s32 data_021318a0[3] = {0x19a, 0x214, 0};
+
 static inline s16 func_0211d2d8_inline(void) {
     struct Unk0215a080 *v1;
     s32 v2;

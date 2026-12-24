@@ -29,6 +29,33 @@
 #include "screen_data_unpack.h"
 #include "sound_archive_open_and_lookup.h"
 
+u8 data_02145088[16] = "/dc_point.bnbl";
+u8 data_02145098[16] = "/dc_point.bncl";
+u8 data_021450a8[20] = "/dc_point.nce.bncd";
+u8 data_021450bc[16] = "/dc_point.NCLR";
+u8 data_021450ec[16] = "/dc_end.NCLR";
+u8 data_021450fc[20] = "/dc_end_1st.NCGR";
+u8 data_02145110[20] = "/dc_end_1st_1.NSCR";
+u8 data_02145124[20] = "/dc_end_1st_2.NSCR";
+u8 data_02145138[16] = "/dc_end.NCLR";
+u8 data_02145148[20] = "/dc_end_2nd.NCGR";
+u8 data_0214515c[20] = "/dc_end_2nd_1.NSCR";
+u8 data_02145170[20] = "/dc_end_2nd_2.NSCR";
+u8 data_02145184[16] = "/dc_end.NCLR";
+u8 data_02145194[20] = "/dc_end_3rd.NCGR";
+u8 data_021451a8[20] = "/dc_end_3rd_1.NSCR";
+u8 data_021451bc[20] = "/dc_end_3rd_2.NSCR";
+u8 data_021451d0[16] = "/dc_end.NCLR";
+u8 data_021451e0[16] = "/dc_end_4.NCGR";
+u8 data_021451f0[16] = "/dc_end_4.NSCR";
+u8 data_02145200[16] = "/dc_end_4.NSCR";
+u8 data_02145250[16] = "clock3D_a%02d";
+u8 data_02145260[16] = "clock3D_d%02d";
+u8 data_02145270[4] = "ogC";
+u8 data_02145274[12] = "ogC:%s.bncl";
+u8 data_02145280[16] = "ogC:%s.nce.bncd";
+u8 data_02145290[12] = "ogC:%s.NCLR";
+
 u16 *func_020fc670(void) {
     return data_02145394;
 }

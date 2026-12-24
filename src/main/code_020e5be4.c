@@ -30,6 +30,8 @@
 #include "ov006/code_02161f1c.h"
 #include "tick_counter_and_alarm_init.h"
 
+u16 data_021445dc[2] = {0, 0};
+
 void func_020e6568(struct Unk020d9b88 *a0, s32 a1) {
     s32 v12;
     s16 v11;

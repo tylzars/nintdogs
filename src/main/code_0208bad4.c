@@ -20,6 +20,8 @@
 #include "sound_archive_open_and_lookup.h"
 #include "sound_heap_allocation_and_levels.h"
 
+u8 data_0213ce98[24] = "/Audio/PitchCent.tbl";
+
 static inline void func_0208bad4_inline(struct Unk0208bad4V *a0) {
     a0->mUnk_32 = 0;
     a0->mUnk_3c = -1;

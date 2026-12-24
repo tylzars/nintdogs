@@ -29,6 +29,15 @@
 #include "tick_counter_and_alarm_init.h"
 #include "registers.h"
 
+const u16 data_02124d10[10] = {0x40, 0x80, 0x20, 0x10, 0x400, 2, 0x800, 1, 0x200, 0x100};
+u8 data_02134f20[12] = "MainProc";
+u8 data_02134f2c[12] = "R%02d:%08X";
+u8 data_02134f38[12] = "SP :%08X";
+u8 data_02134f44[12] = "LR :%08X";
+u8 data_02134f50[12] = "PC :%08X";
+struct Unk02002e48 *data_0214cd58;
+struct Unk02002e48 data_0214cd74;
+
 void func_020033f8(void) {
     u16 v;
 

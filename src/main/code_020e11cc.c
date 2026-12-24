@@ -34,6 +34,8 @@
 #include "main/code_020f8f04.h"
 #include "tick_counter_and_alarm_init.h"
 
+const u16 data_021315a4[4] = {0x64, 0x46, 0x32, 0x1e};
+
 void func_020e1d68(struct Unk020e1d68 *a0) {
     s32 v1;
 

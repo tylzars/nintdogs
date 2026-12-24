@@ -26,6 +26,17 @@
 #include "main/code_02103240.h"
 #include "screen_data_unpack.h"
 
+u8 data_021455cc[20] = "/item_group.bnbl";
+u8 data_021455e0[20] = "/item_group.bncl";
+u8 data_021455f4[20] = "/item_group.bnll";
+u8 data_02145608[28] = "/item_group_obj.nce.bncd";
+u8 data_02145624[24] = "/item_group_obj.NCLR";
+u8 data_0214563c[20] = "/item_group_bg.NCLR";
+u8 data_02145650[20] = "/item_group_bg.NCGR";
+u8 data_02145664[4] = {0, 0, 0, 0};
+u8 data_02145668[20] = "/item_group_bg.NSCR";
+u8 data_021456cc[8] = "%s:%s";
+
 NNSG2dBinaryFileHeader *func_020ff0dc(s32 a0, u8 *a1) {
     NNSG2dBinaryFileHeader *v1;
     NNSG2dBinaryFileHeader *v2;

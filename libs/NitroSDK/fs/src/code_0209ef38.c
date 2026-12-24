@@ -29,6 +29,19 @@
 #include "main/code_02103240.h"
 #include "screen_data_unpack.h"
 
+struct Unk0209f304T data_0213de60 = {{0, 1, 2}};
+s16 data_0213de68[4] = {0, 0x58, 0xb0, 0};
+struct Unk0209f304T data_0213de70 = {{9, 0xa, 0xb}};
+u8 data_0213deac[32] = "/ht_shopDogColorSelect_00.bnbl";
+u8 data_0213decc[32] = "/ht_shopDogColorSelect_00.bncl";
+u8 data_0213deec[28] = "/ht_shop_obj_00.nce.bncd";
+u8 data_0213df08[24] = "/ht_shop_obj_00.NCLR";
+u8 data_0213df20[32] = "/ht_shopDogColorSelect_00.bnll";
+u8 data_0213df40[36] = "/ht_shopDogColorSelect_bg_00.NCLR";
+u8 data_0213df64[36] = "/ht_shopDogColorSelect_bg_00.NCGR";
+u8 data_0213df88[4] = {0, 0, 0, 0};
+u8 data_0213df8c[36] = "/ht_shopDogColorSelect_bg_00.NSCR";
+
 void func_0209f9bc(void) {}
 
 void func_0209f998(struct Unk0209f998 *a0) {
