@@ -19,7 +19,7 @@ static inline u16 func_020568c4_inline(s32 a0) {
     return (u32) ((u16) v2 * a0) >> 0x10;
 }
 
-struct Unk02027f7c *func_020568c4(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1) {
+s32 func_020568c4(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1) {
     s32 v1;
     struct Unk02027f7c *v5;
     struct Unk02027f7c *v6;
@@ -38,7 +38,7 @@ struct Unk02027f7c *func_020568c4(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1
                         return 0;
                     }
                     func_0203e5e8(a0, 0x282);
-                    return (struct Unk02027f7c *) 1;
+                    return 1;
                 case 1:
                     v6 = func_02036258(a0);
                     if ((func_0204469c() & 4) == 0) {
@@ -48,7 +48,7 @@ struct Unk02027f7c *func_020568c4(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1
                         return 0;
                     }
                     func_0203e5e8(a0, 0x289);
-                    return (struct Unk02027f7c *) 1;
+                    return 1;
                 case 2:
                     if ((func_0204469c() & 0x80) == 0) {
                         return func_0202fa5c(a0);
@@ -60,7 +60,7 @@ struct Unk02027f7c *func_020568c4(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1
                     func_0203e5e8(a0, 0x26e);
                     func_02035fcc(a1, (s16) (s32) a0->mUnk_88);
                     func_0202706c(a1, 0x17);
-                    return (struct Unk02027f7c *) 1;
+                    return 1;
                 default:
                     break;
             }
@@ -76,7 +76,7 @@ struct Unk02027f7c *func_020568c4(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1
                 return 0;
             }
             func_0203e5e8(a0, 0x282);
-            return (struct Unk02027f7c *) 1;
+            return 1;
     }
     return 0;
 }
@@ -91,7 +91,7 @@ static inline u16 func_02056404_inline(s32 a0) {
     return (u32) ((u16) v2 * a0) >> 0x10;
 }
 
-struct Unk02027f7c *func_02056404(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1) {
+s32 func_02056404(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1) {
     s32 v1;
     struct Unk02027f7c *v5;
     struct Unk02027f7c *v6;
@@ -111,7 +111,7 @@ struct Unk02027f7c *func_02056404(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1
                         return 0;
                     }
                     func_0203e5e8(a0, 0x282);
-                    return (struct Unk02027f7c *) 1;
+                    return 1;
                 case 1:
                     v6 = func_02036258(a0);
                     if ((func_0204469c() & 0x20) == 0) {
@@ -123,10 +123,10 @@ struct Unk02027f7c *func_02056404(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1
                     switch (func_02056404_inline(2)) {
                         case 0:
                             func_0203e5e8(a0, 0x2cd);
-                            return (struct Unk02027f7c *) 1;
+                            return 1;
                         case 1:
                             func_0203e5e8(a0, 0x2ce);
-                            return (struct Unk02027f7c *) 1;
+                            return 1;
                         default:
                             return 0;
                     }
@@ -142,7 +142,7 @@ struct Unk02027f7c *func_02056404(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1
                     func_0203e5e8(a0, 0x26f);
                     func_02035fcc(a1, (s16) (s32) a0->mUnk_88);
                     func_0202706c(a1, 0x18);
-                    return (struct Unk02027f7c *) 1;
+                    return 1;
                 default:
                     break;
             }
@@ -160,7 +160,7 @@ struct Unk02027f7c *func_02056404(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1
                         return 0;
                     }
                     func_0203e5e8(a0, 0x282);
-                    return (struct Unk02027f7c *) 1;
+                    return 1;
                 case 1:
                     v14 = func_02036258(a0);
                     if ((func_0204469c() & 0x20) == 0) {
@@ -172,10 +172,10 @@ struct Unk02027f7c *func_02056404(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1
                     switch (func_02056404_inline(2)) {
                         case 0:
                             func_0203e5e8(a0, 0x2cd);
-                            return (struct Unk02027f7c *) 1;
+                            return 1;
                         case 1:
                             func_0203e5e8(a0, 0x2ce);
-                            return (struct Unk02027f7c *) 1;
+                            return 1;
                         default:
                             return 0;
                     }
@@ -191,7 +191,7 @@ struct Unk02027f7c *func_02056404(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1
                     func_0203e5e8(a0, 0x26f);
                     func_02035fcc(a1, (s16) (s32) a0->mUnk_88);
                     func_0202706c(a1, 0x18);
-                    return (struct Unk02027f7c *) 1;
+                    return 1;
                 default:
                     break;
             }

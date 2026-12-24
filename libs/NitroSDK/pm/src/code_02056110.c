@@ -10,7 +10,7 @@
 #include "code_02043bbc.h"
 #include "main/code_02057148.h"
 
-struct Unk02027f7c *func_02056110(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1) {
+s32 func_02056110(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1) {
     s32 v1;
     struct Unk0214da84 *v2;
     s32 v3;
@@ -41,7 +41,7 @@ struct Unk02027f7c *func_02056110(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1
                         return 0;
                     }
                     func_0203e5e8(a0, 0x289);
-                    return (struct Unk02027f7c *) 1;
+                    return 1;
                 case 1:
                     v6 = func_02036258(a0);
                     if ((func_0204469c() & 8) == 0) {
@@ -51,7 +51,7 @@ struct Unk02027f7c *func_02056110(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1
                         return 0;
                     }
                     func_0203e5e8(a0, 0x28f);
-                    return (struct Unk02027f7c *) 1;
+                    return 1;
                 case 2:
                     v7 = func_02036258(a0);
                     if ((func_0204469c() & 0x10) == 0) {
@@ -62,7 +62,7 @@ struct Unk02027f7c *func_02056110(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1
                     }
                     a0->mUnk_484 = func_02027884((struct Unk02027884 *) a0, v7);
                     func_0203e5e8(a0, 0x295);
-                    return (struct Unk02027f7c *) 1;
+                    return 1;
             }
             break;
         case 1:
@@ -81,7 +81,7 @@ struct Unk02027f7c *func_02056110(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1
                     }
                     a0->mUnk_484 = func_02027884((struct Unk02027884 *) a0, v11);
                     func_0203e5e8(a0, 0x295);
-                    return (struct Unk02027f7c *) 1;
+                    return 1;
                 case 1:
                     return func_02057148(a0, a1, 0);
             }
@@ -96,7 +96,7 @@ struct Unk02027f7c *func_02056110(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1
             }
             a0->mUnk_484 = func_02027884((struct Unk02027884 *) a0, v12);
             func_0203e5e8(a0, 0x295);
-            return (struct Unk02027f7c *) 1;
+            return 1;
     }
     return 0;
 }

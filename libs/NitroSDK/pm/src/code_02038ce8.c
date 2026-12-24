@@ -232,7 +232,7 @@ static inline u8 func_0203913c_inline2(struct Unk02027f7c *a0) {
     return data_02139e0c[a0->mUnk_8d];
 }
 
-struct Unk02027f7c *func_0203913c(void *a0, void *a1, s32 a2) {
+s32 func_0203913c(void *a0, void *a1, s32 a2) {
     struct Unk02027f7c *v1;
     Vec3 *v4;
     s16 v2;
@@ -252,15 +252,15 @@ struct Unk02027f7c *func_0203913c(void *a0, void *a1, s32 a2) {
         case 0:
             v1->mUnk_ea = 0x259;
             v1->mUnk_8a = a2;
-            return (struct Unk02027f7c *) 1;
+            return 1;
         case 1:
             v1->mUnk_ea = v2 + 0x25a;
             v1->mUnk_8a = a2;
-            return (struct Unk02027f7c *) 1;
+            return 1;
         default:
             v1->mUnk_ea = v2 + 0x25c;
             v1->mUnk_8a = a2;
-            return (struct Unk02027f7c *) 1;
+            return 1;
     }
 }
 

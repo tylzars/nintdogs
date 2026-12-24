@@ -9,7 +9,7 @@
 #include "code_02038ce8.h"
 #include "code_0203de80.h"
 
-struct Unk02027f7c *func_02057148(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1, s32 a2) {
+s32 func_02057148(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1, s32 a2) {
     s32 v1;
     struct Unk0214da84 *v2;
     s32 v3;
@@ -41,12 +41,12 @@ struct Unk02027f7c *func_02057148(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1
                     }
                     a0->mUnk_8a = func_020276f8(a1);
                     func_0203e5e8(a0, 0x304);
-                    return (struct Unk02027f7c *) 1;
+                    return 1;
                 case 1:
                     if (a1 && func_0202daec(a0) == 0) {
                         a0->mUnk_8a = func_020276f8(a1);
                         func_0203e5e8(a0, 0x305);
-                        return (struct Unk02027f7c *) 1;
+                        return 1;
                     }
                     return 0;
                 case 2:
@@ -56,16 +56,16 @@ struct Unk02027f7c *func_02057148(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1
                         switch (v5) {
                             case 0:
                                 func_0203e5e8(a0, 0x274);
-                                return (struct Unk02027f7c *) 1;
+                                return 1;
                             case 1:
                                 func_0203e5e8(a0, 0x275);
-                                return (struct Unk02027f7c *) 1;
+                                return 1;
                             case 2:
                                 func_0203e5e8(a0, 0x276);
-                                return (struct Unk02027f7c *) 1;
+                                return 1;
                             case 3:
                                 func_0203e5e8(a0, 0x277);
-                                return (struct Unk02027f7c *) 1;
+                                return 1;
                         }
                     }
                     return 0;
@@ -89,12 +89,12 @@ struct Unk02027f7c *func_02057148(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1
                     }
                     a0->mUnk_8a = func_020276f8(a1);
                     func_0203e5e8(a0, 0x304);
-                    return (struct Unk02027f7c *) 1;
+                    return 1;
                 case 1:
                     if (a1 && func_0202daec(a0) == 0) {
                         a0->mUnk_8a = func_020276f8(a1);
                         func_0203e5e8(a0, 0x305);
-                        return (struct Unk02027f7c *) 1;
+                        return 1;
                     }
                     return 0;
                 case 2:
@@ -104,16 +104,16 @@ struct Unk02027f7c *func_02057148(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1
                         switch (v9) {
                             case 0:
                                 func_0203e5e8(a0, 0x274);
-                                return (struct Unk02027f7c *) 1;
+                                return 1;
                             case 1:
                                 func_0203e5e8(a0, 0x275);
-                                return (struct Unk02027f7c *) 1;
+                                return 1;
                             case 2:
                                 func_0203e5e8(a0, 0x276);
-                                return (struct Unk02027f7c *) 1;
+                                return 1;
                             case 3:
                                 func_0203e5e8(a0, 0x277);
-                                return (struct Unk02027f7c *) 1;
+                                return 1;
                         }
                     }
                     return 0;
@@ -137,12 +137,12 @@ struct Unk02027f7c *func_02057148(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1
                     }
                     a0->mUnk_8a = func_020276f8(a1);
                     func_0203e5e8(a0, 0x304);
-                    return (struct Unk02027f7c *) 1;
+                    return 1;
                 case 1:
                     if (a1 && func_0202daec(a0) == 0) {
                         a0->mUnk_8a = func_020276f8(a1);
                         func_0203e5e8(a0, 0x305);
-                        return (struct Unk02027f7c *) 1;
+                        return 1;
                     }
                     return 0;
                 case 2:
@@ -152,16 +152,16 @@ struct Unk02027f7c *func_02057148(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1
                         switch (v13) {
                             case 0:
                                 func_0203e5e8(a0, 0x274);
-                                return (struct Unk02027f7c *) 1;
+                                return 1;
                             case 1:
                                 func_0203e5e8(a0, 0x275);
-                                return (struct Unk02027f7c *) 1;
+                                return 1;
                             case 2:
                                 func_0203e5e8(a0, 0x276);
-                                return (struct Unk02027f7c *) 1;
+                                return 1;
                             case 3:
                                 func_0203e5e8(a0, 0x277);
-                                return (struct Unk02027f7c *) 1;
+                                return 1;
                         }
                     }
                     return 0;

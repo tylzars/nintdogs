@@ -117,8 +117,8 @@ s32 func_0202fa6c(void *a0, s32 a1) {
     }
 }
 
-struct Unk02027f7c *func_0202fa5c(void *a0) {
-    return (struct Unk02027f7c *) func_0202fa6c(a0, 0);
+s32 func_0202fa5c(void *a0) {
+    return func_0202fa6c(a0, 0);
 }
 
 void func_0202fa18(void *a0) {
@@ -148,9 +148,9 @@ void *func_0202f9b4(struct Unk0200cf88 *a0) {
     return 0;
 }
 
-struct Unk02027f7c *func_0202f9a0(struct Unk0200cf88 *a0) {
+s32 func_0202f9a0(struct Unk0200cf88 *a0) {
     a0->mUnk_ea = 0x257;
-    return (struct Unk02027f7c *) 1;
+    return 1;
 }
 
 static inline u16 func_0202f818_inline(s32 a0) {

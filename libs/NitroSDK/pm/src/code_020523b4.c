@@ -20,7 +20,7 @@ static inline u16 func_020523b4_inline(s32 a0) {
     return (u32) ((u16) v2 * a0) >> 0x10;
 }
 
-struct Unk02027f7c *func_020523b4(struct Unk0200cf88 *a0) {
+s32 func_020523b4(struct Unk0200cf88 *a0) {
     struct Unk02027f7c *v1;
     struct Unk02027f7c *v2;
     s32 v6;
@@ -47,10 +47,10 @@ struct Unk02027f7c *func_020523b4(struct Unk0200cf88 *a0) {
             switch (func_020523b4_inline(2)) {
                 case 0:
                     func_0203e5e8(a0, 0x2cd);
-                    return (struct Unk02027f7c *) 1;
+                    return 1;
                 case 1:
                     func_0203e5e8(a0, 0x2ce);
-                    return (struct Unk02027f7c *) 1;
+                    return 1;
             }
             return 0;
         } else {
@@ -67,10 +67,10 @@ struct Unk02027f7c *func_020523b4(struct Unk0200cf88 *a0) {
                     switch (func_020523b4_inline(2)) {
                         case 0:
                             func_0203e5e8(a0, 0x2cd);
-                            return (struct Unk02027f7c *) 1;
+                            return 1;
                         case 1:
                             func_0203e5e8(a0, 0x2ce);
-                            return (struct Unk02027f7c *) 1;
+                            return 1;
                     }
                     return 0;
                 case 0:
@@ -81,11 +81,11 @@ struct Unk02027f7c *func_020523b4(struct Unk0200cf88 *a0) {
                         case 0:
                             func_02035fcc((struct Unk0200cf88 *) v1, (s16) (s32) a0->mUnk_88);
                             func_0202706c((struct Unk0200cf88 *) v1, 9);
-                            return (struct Unk02027f7c *) 1;
+                            return 1;
                         case 1:
                             func_02035fcc((struct Unk0200cf88 *) v1, (s16) (s32) a0->mUnk_88);
                             func_0202706c((struct Unk0200cf88 *) v1, 0x11);
-                            return (struct Unk02027f7c *) 1;
+                            return 1;
                     }
                     break;
             }

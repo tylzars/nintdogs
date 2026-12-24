@@ -76,15 +76,15 @@ void func_0204b020(void *a0) {
     func_0202f9a0(a0);
 }
 
-static inline struct Unk02027f7c *func_0204ae80_inline(struct Unk0200cf88 *a0, struct Unk02027f7c *a1) {
+static inline s32 func_0204ae80_inline(struct Unk0200cf88 *a0, struct Unk02027f7c *a1) {
     if (func_02028714(a0, 0, 1) != 0) {
-        return (struct Unk02027f7c *) 1;
+        return 1;
     }
     if (func_0203560c((struct Unk02027f7c *) a0, 0) != 0) {
-        return (struct Unk02027f7c *) 1;
+        return 1;
     }
     if (func_020354a8(a0, 0) != 0) {
-        return (struct Unk02027f7c *) 1;
+        return 1;
     }
     if (!a1 || func_0204b020_inline3(a1) == 0) {
         func_02035fd8(a0);

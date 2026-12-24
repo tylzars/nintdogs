@@ -34,16 +34,16 @@ static inline s32 func_0204bb68_inline(struct Unk02027f7c *a0) {
     return v1 >= 0x278 && v1 <= 0x27b;
 }
 
-struct Unk02027f7c *func_0204bb68(struct Unk0200cf88 *a0, struct Unk02027f7c *a1, s32 a2) {
+s32 func_0204bb68(struct Unk0200cf88 *a0, struct Unk02027f7c *a1, s32 a2) {
     func_020358c8(a0);
     if (func_02028714(a0, 0, 1) != 0) {
-        return (struct Unk02027f7c *) 1;
+        return 1;
     }
     if (func_0203560c((struct Unk02027f7c *) a0, 0) != 0) {
-        return (struct Unk02027f7c *) 1;
+        return 1;
     }
     if (func_020354a8(a0, 0) != 0) {
-        return (struct Unk02027f7c *) 1;
+        return 1;
     }
     if (a0->mUnk_fa == 0x1b) {
         func_0203e5e8(a0, 0x281);
@@ -205,7 +205,7 @@ void func_0204b568(struct Unk0200cf88 *a0) {
     struct Unk02027f7c *v1;
     u32 v3;
     struct Unk02027f7c *v4;
-    struct Unk02027f7c *v5;
+    s32 v5;
     s32 v6;
 
     v1 = func_02036258(a0);
