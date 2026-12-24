@@ -1,3 +1,4 @@
+#include "main/code_020d21e4.h"
 #include "code_020a5334.h"
 #include "code_020a479c.h"
 #include "code_02002e40.h"
@@ -45,13 +46,13 @@ static inline struct Unk020a4f9c *func_020a5334_inline(struct Unk0215a028 *a0) {
 
 void func_020a5334(s32 a0, s32 a1) {
     struct Unk02085ce8 *v2 = data_02159eb4->mUnk_1dec[2].mUnk_18;
-    struct Unk020a4fbcY *v3 = func_020cd9cc((s16) func_020a5334_inline(data_02159eb4)->mUnk_8c[a1]);
+    struct Unk020cf000 *v3 = func_020cd9cc((s16) func_020a5334_inline(data_02159eb4)->mUnk_8c[a1]);
     s32 v4 = v3->mUnk_5c;
     u16 b24[19] = {0};
     u16 b16[4] = {0};
 
     func_020f1d00(0, a0 + 0xc);
-    func_020f1758(0, v2, a0 + 0xc, a0, 0, 2, v3->mUnk_0c);
+    func_020f1758(0, v2, a0 + 0xc, a0, 0, 2, v3->mUnk_00.mUnk_0c);
     b16[0] = 0x78;
     b16[1] = v4 / 10 % 10 + 0x30;
     b16[2] = v4 % 10 + 0x30;

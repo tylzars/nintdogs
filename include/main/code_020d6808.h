@@ -2,6 +2,8 @@
 
 #include "code_020742bc.h"
 #include "types.h"
+#include "main/code_020d21e4.h"
+#include "code_02088dd0.h"
 #include "cell_data_unpack.h"
 #include "code_02085d14.h"
 #include "graphic_resource_unpack.h"
@@ -195,7 +197,6 @@ void *func_020d7678(void *a0);
 #include "main/code_020ce1d4.h"
 
 struct Unk0207d42cB;
-struct Unk020cdee8;
 struct Unk020e565c;
 struct Unk020e565cC;
 struct Unk020e565cD;
@@ -219,10 +220,8 @@ struct Unk020e565c {
     /* 2150 */ u8 pad_2150[0x4c0];
     /* 2610 */ s16 mUnk_2610;
     /* 2612 */ s16 mUnk_2612;
-    /* 2614 */ u8 mUnk_2614[0x68];
-    /* 267c */ struct Unk020cdee8 mUnk_267c;
-    /* 2690 */ u8 pad_2690[0x28];
-    /* 26b8 */ u8 mUnk_26b8[0x4e38];
+    /* 2614 */ struct Unk020cf000 mUnk_2614;
+    /* 26b8 */ struct Unk02154228 mUnk_26b8;
     /* 74f0 */ s16 mUnk_74f0;
     /* 74f2 */ u8 mUnk_74f2[0x4];
 };

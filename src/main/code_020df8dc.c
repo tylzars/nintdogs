@@ -517,7 +517,7 @@ u16 *func_020df8dc(s32 a0, s32 a1) {
     switch (a0) {
         case 0x30000:
             if (a1 == 1) {
-                v1 = &func_020cf098(func_0202816c(func_01ffdb08(data_02159e7c->mUnk_1c)))->mUnk_00.mUnk_0c;
+                v1 = func_020cf098(func_0202816c(func_01ffdb08(data_02159e7c->mUnk_1c)))->mUnk_00.mUnk_0c;
             }
             break;
         case 0x30002:

@@ -132,7 +132,7 @@ void func_02121e38(struct Unk02121e38Z *a0) {
                     struct Unk020cf000 *v61 = func_020cf098(v5);
 
                     if (v61 != NULL) {
-                        func_020f1ba4(0, v9, data_02131a38[i], data_02131a48[i], &v61->mUnk_00.mUnk_0c);
+                        func_020f1ba4(0, v9, data_02131a38[i], data_02131a48[i], v61->mUnk_00.mUnk_0c);
                     }
                 }
                 break;

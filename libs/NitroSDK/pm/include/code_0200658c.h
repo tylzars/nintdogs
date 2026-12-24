@@ -12,7 +12,7 @@
 
 struct Unk02006cb4;
 struct Unk0207d42cB;
-struct Unk02006c64B;
+struct Unk020fc0ecW;
 struct Unk0214cf5cB;
 struct Unk0214d628B;
 struct Unk020068b4Z;
@@ -36,7 +36,7 @@ s32 func_02006dfc(s32 a0);
 s32 func_02006db4(s32 a0);
 s32 func_02006d24(s32 a0);
 struct Unk02006cb4 *func_02006cb4(struct Unk0207d42cB **a0, s32 a1);
-void func_02006c64(struct Unk02006cb4 *a0, struct Unk02006c64B *a1);
+void func_02006c64(struct Unk02006cb4 *a0, struct Unk020fc0ecW *a1);
 void func_02006c04(struct Unk02006cb4 *a0, void *a1, s32 *a2, void *a3, u16 a4, s32 a5);
 NNSG2dCellDataBank *func_02006bd0(NNSG2dBinaryFileHeader *a0);
 struct Unk0214cf5cB *func_02006b9c(NNSG2dBinaryFileHeader *a0);

@@ -109,11 +109,11 @@ static inline s32 func_020d154c_inline2(const struct Unk020d1cdcZ *a0, u8 *a1, u
 }
 
 void func_020d218c(void) {
-    s32 *v1;
+    struct Unk020d21e4 *v1;
 
-    v1 = data_02159e38->mUnk_141c->mUnk_04;
-    if (v1[0] == 0 && v1[1] == 0) {
-        func_020d21e4((struct Unk020d21e4 *) v1);
+    v1 = &data_02159e38->mUnk_141c->mUnk_04;
+    if (v1->mUnk_00.mUnk_00 == 0 && v1->mUnk_00.mUnk_04 == 0) {
+        func_020d21e4(v1);
     }
 }
 

@@ -1,6 +1,8 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_020d21e4.h"
+#include "code_02088dd0.h"
 
 struct ModelObject;
 #include "graphic_resource_unpack.h"
@@ -233,10 +235,8 @@ struct Unk020e4a84 {
     /* 0004 */ struct Unk020cfe48 mUnk_04;
     /* 07ee */ u8 pad_7ee[0x1e22];
     /* 2610 */ struct Unk020e85f4B mUnk_2610;
-    /* 2614 */ u8 mUnk_2614[0xa4];
-    /* 26b8 */ u8 mUnk_26b8[0x4e30];
-    /* 74e8 */ s16 mUnk_74e8;
-    /* 74ea */ u8 pad_74ea[0x6];
+    /* 2614 */ struct Unk020cf000 mUnk_2614;
+    /* 26b8 */ struct Unk02154228 mUnk_26b8;
     /* 74f0 */ s16 mUnk_74f0;
     /* 74f2 */ u8 mUnk_74f2[0x4];
 };

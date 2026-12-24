@@ -166,8 +166,8 @@ s32 func_0209a1b8(s32 a0) {
     return v2;
 }
 
-struct Unk0209a128 *func_0209a128(s32 a0) {
-    struct Unk0209a128 *v1;
+struct Unk020cf098 *func_0209a128(s32 a0) {
+    struct Unk020cf098 *v1;
     s16 v2;
     s16 v3;
 

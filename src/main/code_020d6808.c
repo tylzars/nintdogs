@@ -108,12 +108,12 @@ void func_020d8568(void) {
 
 void func_020d8514(void) {
     s64 v1;
-    void *v2;
+    struct Unk020cd6bc *v2;
     u8 b8[8];
 
     v1 = func_02080d64();
     OS_GetMacAddress(b8);
-    v2 = func_020ce5fc();
+    v2 = &func_020ce5fc()->mUnk_00;
     func_020ce618();
     func_020ce618();
     func_020ce1a0(v2, 0, 2, b8, v1);

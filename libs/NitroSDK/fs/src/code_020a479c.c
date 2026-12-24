@@ -1,3 +1,4 @@
+#include "main/code_020d21e4.h"
 #include "code_020a479c.h"
 #include "code_020a5334.h"
 #include "code_02002e40.h"
@@ -63,7 +64,7 @@ void func_020a4fbc(struct Unk020a4f9c *a0) {
     s32 v8;
     s32 v9;
     s32 *v10;
-    struct Unk020a4fbcY *v11;
+    struct Unk020cf000 *v11;
     s32 v12;
     s32 v14;
     s32 v15;
@@ -107,7 +108,7 @@ void func_020a4fbc(struct Unk020a4f9c *a0) {
     v10 = &a0->mUnk_68;
     do {
         v11 = func_020cd9cc((s16) v9);
-        if (v11->mUnk_00 != 0 || v11->mUnk_04 != 0) {
+        if (v11->mUnk_00.mUnk_00.mUnk_00 != 0 || v11->mUnk_00.mUnk_00.mUnk_04 != 0) {
             v12 = a0->mUnk_68;
             *v10 = *v10 + 1;
             a0->mUnk_8c[v12] = v9;

@@ -24,7 +24,7 @@ s32 func_0200615c(void);
 
 struct Unk02003798;
 struct Unk020068b4Z;
-struct Unk02006c64B;
+struct Unk020fc0ecW;
 struct Unk02006cb4;
 struct Unk02007344;
 struct Unk02073a6cB;
@@ -40,10 +40,18 @@ struct Unk020068b4Z {
     /* 2 */ u16 mUnk_02;
 };
 
-struct Unk02006c64B {
-    /* 0 */ s32 mUnk_00;
+struct Unk020fc0ecW {
+    union {
+        /* 0 */ s32 mUnk_00B;
+        struct {
+            /* 0 */ u32 mUnk_00 : 8;
+            /* 1 */ u32 mUnk_01 : 8;
+            /* 2 */ u32 mUnk_02 : 9;
+            /* 3 */ u32 mUnk_03_2 : 7;
+        };
+    };
     /* 4 */ u16 mUnk_04;
-    /* 6 */ u8 pad_06[0x6];
+    /* 6 */ u16 mUnk_06;
 };
 
 struct Unk02007344 {

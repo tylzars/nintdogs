@@ -95,7 +95,7 @@ void func_020a322c(struct Unk020a2428 *a0) {
     struct Unk020a3cacZ *v34;
     s32 v35;
     s32 v36;
-    struct Unk0209a128 *v37;
+    struct Unk020cf098 *v37;
     u8 b40[2];
     u8 b42[2];
 
@@ -246,7 +246,7 @@ void func_020a322c(struct Unk020a2428 *a0) {
     do {
         v37 = func_0209a128(v35);
         if (v37 != 0) {
-            MIi_CpuCopy16(&v37->mUnk_78, v34, 0x10);
+            MIi_CpuCopy16(v37->mUnk_78, v34, 0x10);
         } else {
             *(u16 *) b42 = v36;
             MIi_CpuClear16(*(u16 *) b42, v34, 0x10);

@@ -493,15 +493,15 @@ void func_020d21e4(struct Unk020d21e4 *a0) {
     ((u8 *) &b8)[0] = v3->mSecond;
     ((u8 *) &b8)[6] = v4;
     ((u8 *) &b8)[7] = v4;
-    a0->mUnk_00 = v5;
-    a0->mUnk_01 = b0[4];
-    a0->mUnk_02 = b0[3];
+    a0->mUnk_00B[0] = v5;
+    a0->mUnk_00B[1] = b0[4];
+    a0->mUnk_00B[2] = b0[3];
     v6 = (b8.mUnk_00 + b8.mUnk_04) * 0x10dcd + 1;
-    a0->mUnk_03 = v6 >> 8;
-    a0->mUnk_04 = b0[2];
-    a0->mUnk_05 = v6;
-    a0->mUnk_06 = b0[1];
-    a0->mUnk_07 = b0[0];
+    a0->mUnk_00B[3] = v6 >> 8;
+    a0->mUnk_00B[4] = b0[2];
+    a0->mUnk_00B[5] = v6;
+    a0->mUnk_00B[6] = b0[1];
+    a0->mUnk_00B[7] = b0[0];
     v7 = b16.mNickNameLength;
     if (v7 > 0) {
         v8 = &b16;

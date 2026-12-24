@@ -27,26 +27,13 @@ s32 func_02099660(void);
 #include "thread_creation_and_scheduling.h"
 #include "main/code_020208f4.h"
 
-struct Unk0209a128;
 struct Unk020cd6bc;
 struct Unk020cf098;
 struct Unk020ceb98;
 struct Unk02027f7cD;
 struct Unk020d0010;
-struct Unk020d0298;
+struct Unk020c8d14;
 struct Unk021482b8B;
-
-struct Unk0209a128 {
-    /* 000 */ u16 mUnk_00;
-    /* 002 */ u8 mUnk_02;
-    /* 003 */ u8 pad_03[0x75];
-    /* 078 */ u16 mUnk_78;
-    /* 07a */ u8 pad_7a[0x5c6];
-    /* 640 */ s32 mUnk_640;
-    /* 644 */ s32 mUnk_644;
-    /* 648 */ u16 mUnk_648;
-    /* 64a */ u16 mUnk_64a;
-};
 
 struct Unk02154f54 {
     /* 000 */ OSThread mUnk_00;

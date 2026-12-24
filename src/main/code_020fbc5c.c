@@ -106,7 +106,7 @@ s32 func_020fc0ec(Unk02085d14 *a0, struct Unk02006cb4 *a1, LayoutAxis a2, Layout
         b4.mUnk_02 += v6;
         b4.mUnk_00 += v7;
         if (a1->mUnk_02 <= 0x78) {
-            func_02006c64(a1, (struct Unk02006c64B *) &b4);
+            func_02006c64(a1, &b4);
         }
     }
     return v8;

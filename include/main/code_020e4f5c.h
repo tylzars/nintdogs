@@ -4,7 +4,7 @@
 
 struct Unk0203b934_108;
 struct Unk0207d42cB;
-struct Unk020c8d14;
+struct Unk020cf000;
 struct Unk020cfe48;
 struct Unk020dc008;
 struct Unk020e4a84;
@@ -73,7 +73,7 @@ void func_020e5598(void);
 void func_020e559c(struct Unk02159eb0B *a0);
 void func_020e55fc(struct Unk02154228 *a0, struct Unk020e4a84 *a1);
 u8 *func_020e5624(struct Unk020e4a84 *a0);
-struct Unk020c8d14 *func_020e5634(struct Unk020e4a84 *a0);
+struct Unk020cf000 *func_020e5634(struct Unk020e4a84 *a0);
 struct Unk020e85f4B *func_020e5644(struct Unk020e4a84 *a0);
 struct Unk020cfe48 *func_020e5654(struct Unk020e4a84 *a0);
 void func_020e565c(struct Unk020e565c *a0, s32 a1, struct Unk020e565cB *a2);

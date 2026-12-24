@@ -249,7 +249,7 @@ void func_020d0304(struct Unk020cf098 *a0, s32 a1) {
     MIi_CpuCopy16(a0, v2, 0x85c);
     v3 = &v2->mUnk_640B;
     v6 = OS_GetTick();
-    v3->mUnk_00 = data_02159e38->mUnk_141c->mUnk_04B;
+    v3->mUnk_00 = data_02159e38->mUnk_141c->mUnk_04.mUnk_00;
     v3->mUnk_08 = func_020d0304_inline();
     v3->mUnk_0a = v6 * 0x10dcd + 1;
     v1->mUnk_8fe = v1->mUnk_8fe | 1;
@@ -258,11 +258,11 @@ void func_020d0304(struct Unk020cf098 *a0, s32 a1) {
 enum func_020d0298_enum { func_020d0298_enum_0 };
 
 s32 func_020d0298(struct Unk020cf098 *a0) {
-    s32 *v5;
+    struct Unk020d21e4 *v5;
     struct Unk020ce118 *v4;
     s32 v3;
     enum func_020d0298_enum v6;
-    struct Unk020d0298 *v2;
+    struct Unk020c8d14 *v2;
     s32 v1;
 
     v6 = func_020d0298_enum_0;
@@ -276,8 +276,8 @@ s32 func_020d0298(struct Unk020cf098 *a0) {
         return v6;
     }
     v4 = data_02159e38->mUnk_141c;
-    v5 = v4->mUnk_04;
-    if (v1 == v4->mUnk_04[0] && v2->mUnk_04 == v5[1]) {
+    v5 = &v4->mUnk_04;
+    if (v1 == v4->mUnk_04.mUnk_00.mUnk_00 && v2->mUnk_04 == v5->mUnk_00.mUnk_04) {
         return 1;
     }
     return 0;
@@ -316,7 +316,7 @@ s32 func_020d01f8(void) {
 }
 
 void func_020d01e0(struct Unk020cf098 *a0) {
-    struct Unk020d0298 *v1;
+    struct Unk020c8d14 *v1;
 
     v1 = &a0->mUnk_640;
     v1->mUnk_00 = 0xffff;

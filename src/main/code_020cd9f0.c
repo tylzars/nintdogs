@@ -16,7 +16,7 @@
 #include "main/code_020cf19c.h"
 #include "main/code_020cfe78.h"
 
-void func_020ce1a0(struct Unk020ce1a0 *a0, s32 a1, s32 a2, u8 *a3) {
+void func_020ce1a0(struct Unk020cd6bc *a0, s32 a1, s32 a2, u8 *a3) {
     s16 v1;
 
     v1 = 0;
@@ -46,18 +46,18 @@ void func_020ce118(void *a0) {
 }
 
 void func_020ce0e8(struct Unk02154228 *a0) {
-    MIi_CpuCopy16(data_02159e38->mUnk_14dc->mUnk_04, a0, 0x4e38);
+    MIi_CpuCopy16(&data_02159e38->mUnk_14dc->mUnk_04, a0, 0x4e38);
 }
 
-void func_020ce0a8(void *a0) {
+void func_020ce0a8(struct Unk02154228 *a0) {
     struct Unk020ce0a8 *v1;
 
     v1 = data_02159e38->mUnk_14dc;
-    MIi_CpuCopy16(a0, v1->mUnk_04, 0x4e38);
+    MIi_CpuCopy16(a0, &v1->mUnk_04, 0x4e38);
     v1->mUnk_4e42 = v1->mUnk_4e42 | 1;
 }
 
-struct Unk0209a128 *func_020ce084(s32 a0) {
+struct Unk020cf098 *func_020ce084(s32 a0) {
     struct Unk020cdfd4Z *v1;
 
     v1 = data_02159e38->mUnk_14e4[(s16) a0].mUnk_10[0];
@@ -133,7 +133,8 @@ static inline void func_020cd9f0_inline3(u8 *a0, struct RTCDate *a1, struct RTCT
 static inline void func_020cd9f0_inline(struct Unk020cf000 *a0, struct Unk020cf000 *a1) {
     s16 v1;
 
-    if (a0->mUnk_00.mUnk_00 == a1->mUnk_00.mUnk_00 && a0->mUnk_00.mUnk_04 == a1->mUnk_00.mUnk_04) {
+    if (a0->mUnk_00.mUnk_00.mUnk_00 == a1->mUnk_00.mUnk_00.mUnk_00 &&
+        a0->mUnk_00.mUnk_00.mUnk_04 == a1->mUnk_00.mUnk_00.mUnk_04) {
         a0->mUnk_00 = a1->mUnk_00;
         if (a0->mUnk_5c < 0x63) {
             a0->mUnk_5c++;
@@ -155,13 +156,13 @@ static inline s32 func_020cd9f0_inline2(struct Unk020cf000 *a0) {
     s32 v1;
 
     v1 = 1;
-    if (a0->mUnk_00.mUnk_00 == 0 && a0->mUnk_00.mUnk_04 == 0) {
+    if (a0->mUnk_00.mUnk_00.mUnk_00 == 0 && a0->mUnk_00.mUnk_00.mUnk_04 == 0) {
         v1 = 0;
     }
     return v1;
 }
 
-void func_020cd9f0(void *a0) {
+void func_020cd9f0(struct Unk020cf000 *a0) {
     s16 v1;
     s16 v4;
     s16 v2;
@@ -181,7 +182,8 @@ void func_020cd9f0(void *a0) {
     for (v4 = 0; v4 < 0x32; v4++) {
         v7 = &v3->mUnk_04[v4];
         if (func_020cd9f0_inline2(v7) != 0) {
-            if (v5->mUnk_00.mUnk_00 == v7->mUnk_00.mUnk_00 && v5->mUnk_00.mUnk_04 == v7->mUnk_00.mUnk_04) {
+            if (v5->mUnk_00.mUnk_00.mUnk_00 == v7->mUnk_00.mUnk_00.mUnk_00 &&
+                v5->mUnk_00.mUnk_00.mUnk_04 == v7->mUnk_00.mUnk_00.mUnk_04) {
                 v1 = v4;
                 break;
             }

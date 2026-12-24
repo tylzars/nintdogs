@@ -39,7 +39,7 @@ const u8 data_02131a68[24] = {0,    1,    2,    3,    4,    5,    0xf,  0x10, 0x
                               0x15, 0x16, 0x17, 0x18, 0x19, 0x1a, 0x1b, 0x1c, 0x1d, 0x1e, 0,    0};
 
 void func_021232d0(struct Unk021229f8 *a0) {
-    struct Unk02122d54 *v2;
+    struct Unk020cf000 *v2;
     s32 v3;
     s32 v8;
     s32 v15;

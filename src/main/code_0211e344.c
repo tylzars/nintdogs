@@ -101,10 +101,10 @@ void func_0211f270(struct Unk0211fa88 *a0) {
 
     a0->mUnk_08 = 0;
     v1 = &a0->mUnk_1c98;
-    func_020cf170(a0->mUnk_120);
+    func_020cf170(&a0->mUnk_120);
     a0->mUnk_1c98.mUnk_00 = -2;
     func_020ff1b4(0x13);
-    func_020c6c18(func_020ff0ac(), a0->mUnk_178, &a0->mUnk_17c);
+    func_020c6c18(func_020ff0ac(), a0->mUnk_120.mUnk_58B, &a0->mUnk_17c);
     v2 = func_020ff0dc(0x13, "/ownerInfo.bnbl");
     v3 = func_020ff0dc(0x13, "/ownerInfo.bncl");
     v4 = func_020ff0dc(0x13, "/fs_ownerInfo_obj.nce.bncd");
@@ -152,12 +152,12 @@ void func_0211f270(struct Unk0211fa88 *a0) {
                     }
                     break;
                 case 0x13:
-                    func_020f1ba4(v37, v5, v42, b82[v27], a0->mUnk_12c);
+                    func_020f1ba4(v37, v5, v42, b82[v27], a0->mUnk_120.mUnk_0c);
                     break;
                 case 0x14:
-                    MIi_CpuCopy16(a0->mUnk_142, b98, 0x1a);
+                    MIi_CpuCopy16(a0->mUnk_120.mUnk_22, b98, 0x1a);
                     b98[13] = v28;
-                    MIi_CpuCopy16(a0->mUnk_15c, b126, 0x1a);
+                    MIi_CpuCopy16(a0->mUnk_120.mUnk_3c, b126, 0x1a);
                     v44 = b126[0];
                     b126[13] = 0;
                     if (v44 == 0) {
@@ -168,7 +168,7 @@ void func_0211f270(struct Unk0211fa88 *a0) {
                 case 0x15:
                     v45 = data_02159e30->mUnk_30;
                     func_020f1ba4(v35, v5, b75[v27], b82[v27],
-                                  func_020cbbe8(v45, func_020ce888(a0->mUnk_128) + 0x2f45, v34));
+                                  func_020cbbe8(v45, func_020ce888(a0->mUnk_120.mUnk_08) + 0x2f45, v34));
                     break;
                 case 0x3a:
                     func_020f1ba4(v33, v5, b75[v27], b82[v27], func_020cbbe8(data_02159e30->mUnk_30, 0x2f78, v32));
@@ -188,9 +188,9 @@ void func_0211f270(struct Unk0211fa88 *a0) {
             v47++;
         }
     }
-    func_020ecdcc(&a0->mUnk_90, 2, 0x2d, 0x16, 2, a0->mUnk_17a, 1, 0);
-    func_020ecdcc(&a0->mUnk_b8, 2, 0x2d, 0x19, 2, a0->mUnk_17b, 1, 0);
-    func_020ecdcc(&a0->mUnk_e0, 2, 0x21, 0x1b, 5, a0->mUnk_128, 1, 0);
+    func_020ecdcc(&a0->mUnk_90, 2, 0x2d, 0x16, 2, a0->mUnk_120.mUnk_5a, 1, 0);
+    func_020ecdcc(&a0->mUnk_b8, 2, 0x2d, 0x19, 2, a0->mUnk_120.mUnk_5b, 1, 0);
+    func_020ecdcc(&a0->mUnk_e0, 2, 0x21, 0x1b, 5, a0->mUnk_120.mUnk_08, 1, 0);
     {
         u8 b89[4][2] = {{0, 0}, {2, 0x3c}, {1, 0x3d}, {3, 0x3e}};
 

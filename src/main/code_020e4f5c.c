@@ -165,7 +165,7 @@ static inline void func_020e58c4_inline(struct Unk020e565c *a0) {
     a0->mUnk_2610 = -1;
     a0->mUnk_2612 = -1;
     b6 = 0;
-    MIi_CpuClear16(b6, a0->mUnk_2614, 0xa4);
+    MIi_CpuClear16(b6, &a0->mUnk_2614, 0xa4);
     a0->mUnk_74f0 = -1;
 }
 
@@ -225,15 +225,15 @@ void func_020e565c(struct Unk020e565c *a0, s32 a1, struct Unk020e565cB *a2) {
         v3++;
     } while (v1 < 0x14);
     func_020e565c_inline(a0, a2);
-    func_020cf170(a0->mUnk_2614);
+    func_020cf170(&a0->mUnk_2614.mUnk_00);
     v5 = 0;
-    v6 = &a0->mUnk_267c;
+    v6 = a0->mUnk_2614.mUnk_68;
     do {
         func_020cdee8(v6, func_020d049c(v5));
         v5++;
         v6++;
     } while (v5 < 3);
-    MIi_CpuCopy16(data_02154228, a0->mUnk_26b8, 0x4e38);
+    MIi_CpuCopy16(data_02154228, &a0->mUnk_26b8, 0x4e38);
     a0->mUnk_74f0 = 2;
     OS_GetMacAddress(a0->mUnk_74f2);
 }
@@ -246,8 +246,8 @@ struct Unk020e85f4B *func_020e5644(struct Unk020e4a84 *a0) {
     return &a0->mUnk_2610;
 }
 
-struct Unk020c8d14 *func_020e5634(struct Unk020e4a84 *a0) {
-    return (struct Unk020c8d14 *) a0->mUnk_2614;
+struct Unk020cf000 *func_020e5634(struct Unk020e4a84 *a0) {
+    return &a0->mUnk_2614;
 }
 
 u8 *func_020e5624(struct Unk020e4a84 *a0) {
@@ -255,7 +255,7 @@ u8 *func_020e5624(struct Unk020e4a84 *a0) {
 }
 
 void func_020e55fc(struct Unk02154228 *a0, struct Unk020e4a84 *a1) {
-    MIi_CpuCopy16(a1->mUnk_26b8, a0, 0x4e38);
+    MIi_CpuCopy16(&a1->mUnk_26b8, a0, 0x4e38);
 }
 
 void func_020e559c(struct Unk02159eb0B *a0) {

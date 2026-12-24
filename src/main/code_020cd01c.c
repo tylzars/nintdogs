@@ -14,7 +14,7 @@
 
 const s32 data_02130de0[13] = {0, 0x1f, 0x1c, 0x1f, 0x1e, 0x1f, 0x1e, 0x1f, 0x1f, 0x1e, 0x1f, 0x1e, 0x1f};
 
-void *func_020cd9cc(s32 a0) {
+struct Unk020cf000 *func_020cd9cc(s32 a0) {
     return &data_02159e38->mUnk_1434->mUnk_04[(s16) a0];
 }
 

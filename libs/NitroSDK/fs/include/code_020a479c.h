@@ -18,7 +18,6 @@ void func_020a479c(void);
 
 void func_020a4964(struct Unk020a4f9c *a0);
 
-struct Unk020a4fbcY;
 struct Unk02145f98B;
 
 struct Unk020a4f9c {
@@ -33,16 +32,6 @@ struct Unk020a4f9c {
     /* 00f0 */ s32 mUnk_f0;
     /* 00f4 */ s32 pad_f4[1801];
     /* 1d18 */ s32 mUnk_1d18;
-};
-
-struct Unk020a4fbcY {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 pad_08[0x4];
-    /* 0c */ u16 mUnk_0c[40];
-    /* 5c */ u16 mUnk_5c;
-    /* 5e */ u8 pad_5e[0x2];
-    /* 60 */ u8 mUnk_60[1];
 };
 
 extern u16 data_0213e5f8[];

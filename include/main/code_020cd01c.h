@@ -8,6 +8,7 @@
 #include "code_02007de4.h"
 #include "code_02099660.h"
 #include "code_02099c68.h"
+#include "code_02088dd0.h"
 #include "main/code_020a2428.h"
 #include "main/code_020d21e4.h"
 
@@ -35,26 +36,6 @@ struct Unk020cd92c {
     /* 1a */ u8 pad_1a[0x2];
 };
 
-struct Unk020cf000B {
-    /* 00 */ u16 mUnk_00[10];
-};
-
-struct Unk020cf000H {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ u8 pad_08[0x4];
-    /* c */ u16 mUnk_0c;
-    /* e */ u8 pad_0e[0x4e];
-};
-
-struct Unk020cf000 {
-    /* 00 */ struct Unk020cf000H mUnk_00;
-    /* 5c */ u16 mUnk_5c;
-    /* 5e */ u16 mUnk_5e;
-    /* 60 */ u8 mUnk_60[0x8];
-    /* 68 */ struct Unk020cf000B mUnk_68[3];
-};
-
 struct Unk020cd974 {
     /* 0000 */ u8 pad_00[0x4];
     /* 0004 */ struct Unk020cf000 mUnk_04[0x32];
@@ -64,7 +45,8 @@ struct Unk020cd974 {
 
 struct Unk020ce0a8 {
     /* 0000 */ u8 pad_00[0x4];
-    /* 0004 */ u8 mUnk_04[0x4e3e];
+    /* 0004 */ struct Unk02154228 mUnk_04;
+    /* 4e3c */ u8 pad_4e3c[0x6];
     /* 4e42 */ u16 mUnk_4e42;
 };
 
@@ -98,14 +80,7 @@ struct Unk020ceb98 {
 struct Unk020ce118 {
     /* 000 */ s16 mUnk_00;
     /* 002 */ u8 pad_02[0x2];
-    union {
-        /* 004 */ s32 mUnk_04[2];
-        /* 004 */ struct Unk020d0298 mUnk_04B;
-    };
-    /* 00c */ s32 mUnk_0c;
-    /* 010 */ u16 mUnk_10[0xb];
-    /* 026 */ u16 mUnk_26[0x1b];
-    /* 05c */ u8 pad_5c[0x4];
+    /* 004 */ struct Unk020d21e4 mUnk_04;
     /* 060 */ struct Unk020ce674 mUnk_60;
     /* 0b4 */ u8 mUnk_b4[0x44];
     /* 0f8 */ struct Unk020cd92c mUnk_f8[3][4];
@@ -162,4 +137,4 @@ void func_020cd76c(struct Unk020cf098 *a0, s32 a1, s32 a2, s32 a3, s16 a4, s16 a
 s32 func_020cd884(struct Unk020cd92c *a0, s32 a1, s32 a2, s32 a3, s16 a4);
 struct Unk020cd92c *func_020cd92c(s32 a0, s32 a1);
 void func_020cd974(s32 a0);
-void *func_020cd9cc(s32 a0);
+struct Unk020cf000 *func_020cd9cc(s32 a0);
