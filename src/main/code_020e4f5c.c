@@ -258,6 +258,10 @@ u8 *func_020e5624(s32 a0) {
     return (u8 *) (a0 + 0x74f2);
 }
 
+void func_020e55fc(struct Unk02154224B *a0, struct Unk020e4a84 *a1) {
+    MIi_CpuCopy16((void *) ((u8 *) a1 + 0x26b8), a0, 0x4e38);
+}
+
 void func_020e559c(void *a0) {
     u8 b0[2];
     u8 b2[6];

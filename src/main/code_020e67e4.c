@@ -252,6 +252,35 @@ void func_020e6d60(struct Unk020e67e4 *a0) {
     }
 }
 
+static inline s16 func_020e6cb4_inline(s16 *a0) {
+    s16 v2;
+    s16 v1;
+
+    v1 = 0;
+    for (v2 = 0; v2 < 5; v2++) {
+        v1 += a0[v2];
+    }
+    return v1;
+}
+
+// non-matching: regs: the asrs, movmi and add at +0x64: r4 vs r6
+s32 func_020e6cb4(struct Unk020e6a44Y *a0) {
+    s16 v3;
+    s16 v1;
+    s16 v2;
+
+    v1 = 0;
+    for (v2 = 0; v2 < 3; v2++) {
+        v3 = func_020e6cb4_inline(a0->mUnk_42[v2]);
+        v3 += (&a0->mUnk_60)[v2];
+        if (v3 < 0) {
+            v3 = 0;
+        }
+        v1 += v3;
+    }
+    return (s16) (v1 / 3);
+}
+
 // non-matching: size: 4 bytes smaller (0xc8 vs 0xcc); 14 words differ (first +0x8)
 s32 func_020e6be8(struct Unk020d9b88 *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     struct Unk020e3a7c *v1;
