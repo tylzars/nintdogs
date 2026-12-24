@@ -115,7 +115,7 @@ void func_020a85bc(struct Unk021249c8 *a0) {
     u8 b92[48];
     Vec3 b140;
     MtxFx43 b152;
-    struct Unk020a85bcU b200;
+    Vec3 b200;
 
     v1 = func_01ffdb08(a0->mUnk_8c.mUnk_0c);
     v2 = a0->mUnk_128;
@@ -123,12 +123,12 @@ void func_020a85bc(struct Unk021249c8 *a0) {
     func_02027658(v1, (Vec3 *) &b140);
     func_0202755c(v1, &b152);
     v4 = b152.mRows[2].y;
-    b200.mUnk_00 = b152.mRows[2].x;
+    b200.x = b152.mRows[2].x;
     v5 = b152.mRows[2].z;
-    b200.mUnk_04 = v4;
-    b200.mUnk_08 = v5;
+    b200.y = v4;
+    b200.z = v5;
     v7 = func_02028120(v1);
-    func_01ff832c(v2 + (s32) (((s64) v3->mUnk_04 * v7 + 0x800) >> 12), (Vec3 *) &b200, &b140, &b8);
+    func_01ff832c(v2 + (s32) (((s64) v3->mUnk_04 * v7 + 0x800) >> 12), &b200, &b140, &b8);
     if (func_02034cf8(v1) != 0) {
         func_0202755c(v1, &b20);
         v8 = b20.mRows[2].x;
@@ -143,7 +143,7 @@ void func_020a85bc(struct Unk021249c8 *a0) {
     a0->mUnk_b0.mUnk_00.x = a0->mUnk_b0.mUnk_00.x + (s32) (((s64) v13 * 0x333 + 0x800) >> 12);
     v14 = b8.z - a0->mUnk_b0.mUnk_0c.z;
     a0->mUnk_b0.mUnk_00.z = a0->mUnk_b0.mUnk_00.z + (s32) (((s64) v14 * 0x333 + 0x800) >> 12);
-    VEC_Add(v12, (Vec3 *) (&a0->mUnk_b0), v12);
+    VEC_Add(v12, &a0->mUnk_b0.mUnk_00, v12);
     if (a0->mUnk_168 == 1) {
         v10 = (Vec3 *) &b68;
         v10->x = 0;

@@ -178,7 +178,7 @@ void func_020b257c(struct Unk021249c8 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a
     func_020afbc4(a0);
     v5 = a6;
     if (v5 >= 0) {
-        v5 = func_0208b948(&a0->mUnk_190, a6, VEC_Mag((Vec3 *) (&a0->mUnk_b0)));
+        v5 = func_0208b948(&a0->mUnk_190, a6, VEC_Mag(&a0->mUnk_b0.mUnk_00));
     }
     func_02044838(v5);
 }

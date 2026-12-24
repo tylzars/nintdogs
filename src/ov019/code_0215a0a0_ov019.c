@@ -76,11 +76,11 @@ void func_ov019_0215a0a0(struct Unkov019_0215a0a0 *a0) {
     s32 v50;
     const s16 *v51;
     s32 v52;
-    struct Unk0206a6fc *v53;
-    struct Unk0206a6fc *v54;
-    struct Unk0206a6fc *v55;
-    struct Unk0206a6fc *v56;
-    struct Unk0206a6fc *v57;
+    MtxFx43 *v53;
+    MtxFx43 *v54;
+    MtxFx43 *v55;
+    MtxFx43 *v56;
+    MtxFx43 *v57;
     s32 v58;
     s32 v59;
     Vec3 *v60;
@@ -94,7 +94,7 @@ void func_ov019_0215a0a0(struct Unkov019_0215a0a0 *a0) {
     Vec3 b52;
     Vec3 b64;
     Vec3 b76;
-    struct Unk0206a6fc b88;
+    MtxFx43 b88;
     MtxFx43 b136;
     MtxFx43 b184;
     MtxFx43 b232;
@@ -325,7 +325,7 @@ void func_ov019_0215a0a0(struct Unkov019_0215a0a0 *a0) {
             } else if ((u16) (v46 & 0x10) != 0) {
                 a0->mUnk_be = a0->mUnk_be + 0x100;
             }
-            MTX_Identity43_((MtxFx43 *) &b88);
+            MTX_Identity43_(&b88);
             v47 = data_02124e64;
             v48 = a0->mUnk_bc >> 4 << 1;
             MTX_RotX43_(&b136, v47[v48], v47[v48 + 1]);
@@ -345,9 +345,9 @@ void func_ov019_0215a0a0(struct Unkov019_0215a0a0 *a0) {
             func_01ff810c(&b232, v56, v56);
             v57 = &b88;
             func_020676f4(v57, v57, 0, 0, 0x8000);
-            v58 = b88.mUnk_24.z;
-            v59 = b88.mUnk_24.y;
-            v1->mUnk_30.x = b88.mUnk_24.x;
+            v58 = b88.mRows[3].z;
+            v59 = b88.mRows[3].y;
+            v1->mUnk_30.x = b88.mRows[3].x;
             v1->mUnk_30.y = v59;
             v1->mUnk_30.z = v58;
             VEC_Subtract(&v1->mUnk_3c, &v1->mUnk_30, &v1->mUnk_48);

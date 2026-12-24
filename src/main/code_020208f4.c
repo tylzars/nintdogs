@@ -6471,9 +6471,9 @@ s32 func_02036768(struct Unk0200cf88 *a0, struct Unk021249c8 *a1, Vec3 *a2, Vec3
     Vec3 *v4;
     s32 v5;
     struct Unk0200cf88 *v6;
-    struct Unk02036768Y *v7;
+    Vec3 *v7;
     Vec3 b0;
-    struct Unk02036768Y b12;
+    Vec3 b12;
 
     v1 = a1->mUnk_8c.mUnk_04;
     v2 = v1 == 1 ? 1 : v1 == 4 ? 2 : v1 == 5 ? 2 : 0;
@@ -6490,8 +6490,8 @@ s32 func_02036768(struct Unk0200cf88 *a0, struct Unk021249c8 *a1, Vec3 *a2, Vec3
             v6 = func_02036b54_inline(v5);
             if (v6 && v6 != a0) {
                 v7 = &b12;
-                v7->mUnk_00 = v6->mUnk_260;
-                func_01ff832c(0xfe00, (Vec3 *) v7, a2, a3);
+                *v7 = v6->mUnk_260;
+                func_01ff832c(0xfe00, v7, a2, a3);
             }
             break;
         default:
@@ -11686,18 +11686,18 @@ void func_0202b9ec(struct Unk0200cf88 *a0) {
 }
 
 void func_0202b904(struct Unk0200cf88 *a0) {
-    struct Unk0202b904Z *v1;
+    Vec3 *v1;
     s32 v2;
     s32 v3;
     s32 v4;
     s32 v5;
     s16 v6;
-    struct Unk0202b904Z b0;
+    Vec3 b0;
 
     v1 = &b0;
-    v1->mUnk_00 = a0->mUnk_490;
-    VEC_Subtract((Vec3 *) v1, &a0->mUnk_2a0, (Vec3 *) v1);
-    v2 = func_02009f28(&b0.mUnk_00, &a0->mUnk_18c);
+    *v1 = a0->mUnk_490;
+    VEC_Subtract(v1, &a0->mUnk_2a0, v1);
+    v2 = func_02009f28(&b0, &a0->mUnk_18c);
     if (v2 == 0) {
         v3 = 1;
     } else {
@@ -13728,8 +13728,8 @@ void func_020275cc(struct Unk0200cf88 *a0, Vec3 *a1) {
     *a1 = a0->mUnk_348[1];
 }
 
-void func_020275b8(struct Unk020275b8Y *a0, struct Unk020275b8X *a1) {
-    a1->mUnk_00 = a0->mUnk_36c;
+void func_020275b8(struct Unk020275b8Y *a0, Vec3 *a1) {
+    *a1 = a0->mUnk_36c;
 }
 
 void func_020275a4(struct Unk020275a4 *a0, Vec3 *a1) {
@@ -14893,7 +14893,7 @@ void func_02024148(void) {
     struct Unk0200cf88 *v14;
     struct Unk02024148B *v3;
     struct Unk02024148B *v24;
-    struct Unkov006_02161328 *v4;
+    MtxFx43 *v4;
     s16 v26;
     s32 v22;
     s32 v21;
@@ -15064,8 +15064,8 @@ void func_02024148(void) {
                         v14->mUnk_924 |= 0x10000000;
                         v14->mUnk_9e = 3;
                         v14->mUnk_484 = (s16) v24->mUnk_20;
-                        func_02024148_inline2(&v14->mUnk_390, v4->mUnk_00.mUnk_0c.x, v4->mUnk_00.mUnk_0c.y,
-                                              v4->mUnk_00.mUnk_0c.z);
+                        func_02024148_inline2(&v14->mUnk_390, v4->mRows[1].x, v4->mRows[1].y,
+                                              v4->mRows[1].z);
                         break;
                     case 2:
                         v14->mUnk_924 |= 0x20000000;

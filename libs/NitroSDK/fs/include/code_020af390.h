@@ -7,19 +7,11 @@
 
 struct Unk021249c8;
 struct Unk020af650B;
-struct Unk020afc84X;
 struct Unk020b1becB;
 
 struct Unk020af650B {
     /* 0 */ u8 pad_00[0xc];
     /* c */ Vec3 mUnk_0c;
-};
-
-struct Unk020afc84X {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ s32 pad_0c[1];
 };
 
 struct Unk020b1becB {

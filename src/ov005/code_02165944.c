@@ -51,17 +51,17 @@ void func_ov005_02165ab0(struct Unk02081174 *a0) {
     Vec3s16 *v5;
     s32 v6;
     Vec3s16 b0;
-    s32 b8[4];
+    Vec3 b8;
 
     v1 = data_ov005_02165fac;
     v2 = func_01ffdb08(*(s16 *) v1->mUnk_214);
     if (v2 != 0 && func_ov005_0215eb94(v2) != 0) {
         a0->mUnk_14.mUnk_08 &= ~2;
-        func_ov005_02165308(v1, b8);
-        b8[2] = func_02028120(v2);
-        a0->mUnk_20 = b8[0] + (*a0->mUnk_14.mUnk_04)->mUnk_04;
-        a0->mUnk_24 = b8[1] + (*a0->mUnk_14.mUnk_04)->mUnk_08;
-        a0->mUnk_28 = b8[2] + (*a0->mUnk_14.mUnk_04)->mUnk_0c;
+        func_ov005_02165308(v1, &b8);
+        b8.z = func_02028120(v2);
+        a0->mUnk_20 = b8.x + (*a0->mUnk_14.mUnk_04)->mUnk_04;
+        a0->mUnk_24 = b8.y + (*a0->mUnk_14.mUnk_04)->mUnk_08;
+        a0->mUnk_28 = b8.z + (*a0->mUnk_14.mUnk_04)->mUnk_0c;
         a0->mUnk_54 = (s16) func_02028120(v2);
         v3 = data_02159e94;
         v4 = v3->mUnk_94;

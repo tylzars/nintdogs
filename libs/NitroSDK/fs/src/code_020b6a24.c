@@ -80,7 +80,7 @@ void func_020b70e0(struct Unk020b8774B *a0, struct Unk0206ab00 *a1, s32 a2) {
     Vec3 b276;
     Vec3 b288;
 
-    v1 = func_020b2c40((struct Unk020b2c40 *) &b12);
+    v1 = func_020b2c40(&b12);
     if (v1 == 0) {
         a0->mUnk_00 = a1->mUnk_00;
         v33 = -(&a0->mUnk_00)->x;
@@ -201,7 +201,7 @@ void func_020b6df0(Vec3 *a0, Vec3 *a1, Vec3 *a2, Vec3 *a3, Vec3 *a4, struct Unk0
         v1 = a5->mUnk_f8 + 0x1000;
         func_01ff832c(-v1, a4, &a5->mUnk_b0.mUnk_0c, a0);
         func_01ff832c(v1, a4, &a5->mUnk_b0.mUnk_0c, a1);
-        v2 = VEC_DotProduct((Vec3 *) (&a5->mUnk_b0), a4);
+        v2 = VEC_DotProduct(&a5->mUnk_b0.mUnk_00, a4);
         v3 = (s32) (((s64) v2 * 0x3c000 + 0x800) >> 12);
         if (v3 > 0) {
             func_01ff832c(v3, a4, a1, a1);
@@ -289,7 +289,7 @@ void func_020b6a24(struct Unk020b8774B *a0, struct Unk0206ab00 *a1, s32 a2, s32 
     Vec3 b224;
     Vec3 b236;
 
-    v1 = func_020b2c40((struct Unk020b2c40 *) &b8);
+    v1 = func_020b2c40(&b8);
     if (v1 == 0) {
         return;
     }

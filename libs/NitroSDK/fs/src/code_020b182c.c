@@ -37,7 +37,7 @@ static inline s32 func_020b1ad0_inline2(Vec3 *a0, struct Unk020ab798 *a1) {
     s32 v1;
     s32 v2;
 
-    v1 = VEC_DotProduct(a0, (Vec3 *) (&a1->mUnk_b0));
+    v1 = VEC_DotProduct(a0, &a1->mUnk_b0.mUnk_00);
     if (v1 < 0x19a) {
         return 0;
     }

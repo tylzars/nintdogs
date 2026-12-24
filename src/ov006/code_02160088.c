@@ -56,7 +56,7 @@ static inline void func_ov006_0216029c_inline(struct Unkov006_0216029cB *a0) {
     v3->x = 0;
     v3->y = v2 >> 12;
     v3->z = 0;
-    VEC_Add((Vec3 *) (a0->mUnk_28 + 0x30), v3, (Vec3 *) (&a0->mUnk_2c->mUnk_30));
+    VEC_Add((Vec3 *) (a0->mUnk_28 + 0x30), v3, &a0->mUnk_2c->mUnk_30);
     v4 = &a0->mUnk_10;
     v4->x = 0;
     v4->y = 0;
@@ -151,14 +151,14 @@ void func_ov006_021603b4(struct Unkov006_0216029c *a0) {
     v4->y = 0;
     v4->z = v5;
     func_02027658(v1, &b8);
-    v7 = b8.x - v2->mUnk_2c->mUnk_30.mUnk_00;
+    v7 = b8.x - v2->mUnk_2c->mUnk_30.x;
     if (v7 <= 0) {
         v7 = -v7;
     }
     if (v7 > 0xa000) {
         return;
     }
-    v8 = b8.z - v2->mUnk_2c->mUnk_30.mUnk_08;
+    v8 = b8.z - v2->mUnk_2c->mUnk_30.z;
     if (v8 <= 0) {
         v8 = -v8;
     }
@@ -187,7 +187,7 @@ void func_ov006_021603b4(struct Unkov006_0216029c *a0) {
         b92.x = v21;
         b92.y = v23;
         b92.z = v20;
-        b56 = *(Vec3 *) &v2->mUnk_2c->mUnk_30;
+        b56 = v2->mUnk_2c->mUnk_30;
         VEC_Subtract(&b20, &b56, &b68);
         v22 = VEC_DotProduct(&b68, &b92);
         func_01ff832c(v22, &b92, &b56, &b44);
@@ -243,7 +243,7 @@ void func_ov006_0216029c(struct Unkov006_0216029c *a0) {
             func_ov006_0216029c_inline(a0->mUnk_2c);
         }
     }
-    VEC_Add((Vec3 *) (v1->mUnk_28 + 0x30), &v1->mUnk_04, (Vec3 *) (&v1->mUnk_2c->mUnk_30));
+    VEC_Add((Vec3 *) (v1->mUnk_28 + 0x30), &v1->mUnk_04, &v1->mUnk_2c->mUnk_30);
 }
 
 s32 func_ov006_02160264(s32 a0) {

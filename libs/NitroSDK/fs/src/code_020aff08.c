@@ -43,12 +43,12 @@ s32 func_020aff08(struct Unk021249c8 *a0, s32 a1, void *a2, void *a3, s32 a4, s3
     s32 v12;
     void *v13;
     s32 v15;
-    struct Unk020aff08X *v16;
+    Vec3 *v16;
     s32 v17;
     Vec3 b12;
     Vec3 b24;
     u8 b36[48];
-    struct Unk020aff08X b84;
+    Vec3 b84;
 
     v2 = 0;
     func_020aff08_inline2(&b12, 0);
@@ -102,11 +102,9 @@ s32 func_020aff08(struct Unk021249c8 *a0, s32 a1, void *a2, void *a3, s32 a4, s3
     if (v15 != 1) {
         return v15;
     }
-    v16 = (struct Unk020aff08X *) &b84.mUnk_00;
-    v16->mUnk_00 = 0;
-    v16->mUnk_04 = 0;
-    v16->mUnk_08 = 0;
-    v17 = func_020b1bec(&a0->mUnk_b0.mUnk_0c, a1, a4, (Vec3 *) v16, (struct Unk020b1becB *) (&b12));
+    v16 = &b84;
+    func_020aff08_inline2(v16, 0);
+    v17 = func_020b1bec(&a0->mUnk_b0.mUnk_0c, a1, a4, v16, (struct Unk020b1becB *) (&b12));
     if (v17 == 0) {
         return v17;
     }

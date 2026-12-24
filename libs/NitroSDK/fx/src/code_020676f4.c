@@ -1,7 +1,7 @@
 #include "code_020676f4.h"
 #include "main/code_020208f4.h"
 
-void func_020676f4(struct Unk0206a6fc *a0, struct Unk0206a6fc *a1, s32 a2, s32 a3, s32 a4) {
+void func_020676f4(MtxFx43 *a0, MtxFx43 *a1, s32 a2, s32 a3, s32 a4) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -15,16 +15,16 @@ void func_020676f4(struct Unk0206a6fc *a0, struct Unk0206a6fc *a1, s32 a2, s32 a
     if (a0 != a1) {
         MI_Copy36B(a0, a1);
     }
-    v1 = a0->mUnk_00.mUnk_0c;
-    v2 = a0->mUnk_00.mUnk_00;
-    v3 = a0->mUnk_00.mUnk_18;
-    a1->mUnk_24.x = a0->mUnk_24.x + (s32) ((((s64) a2 * v2 + (s64) a3 * v1) + (s64) a4 * v3) >> 12);
-    v4 = a0->mUnk_00.mUnk_10;
-    v5 = a0->mUnk_00.mUnk_04;
-    v6 = a0->mUnk_00.mUnk_1c;
-    a1->mUnk_24.y = a0->mUnk_24.y + (s32) ((((s64) a2 * v5 + (s64) a3 * v4) + (s64) a4 * v6) >> 12);
-    v7 = a0->mUnk_00.mUnk_14;
-    v8 = a0->mUnk_00.mUnk_08;
-    v9 = a0->mUnk_00.mUnk_20;
-    a1->mUnk_24.z = a0->mUnk_24.z + (s32) ((((s64) a2 * v8 + (s64) a3 * v7) + (s64) a4 * v9) >> 12);
+    v1 = a0->mRows[1].x;
+    v2 = a0->mRows[0].x;
+    v3 = a0->mRows[2].x;
+    a1->mRows[3].x = a0->mRows[3].x + (s32) ((((s64) a2 * v2 + (s64) a3 * v1) + (s64) a4 * v3) >> 12);
+    v4 = a0->mRows[1].y;
+    v5 = a0->mRows[0].y;
+    v6 = a0->mRows[2].y;
+    a1->mRows[3].y = a0->mRows[3].y + (s32) ((((s64) a2 * v5 + (s64) a3 * v4) + (s64) a4 * v6) >> 12);
+    v7 = a0->mRows[1].z;
+    v8 = a0->mRows[0].z;
+    v9 = a0->mRows[2].z;
+    a1->mRows[3].z = a0->mRows[3].z + (s32) ((((s64) a2 * v8 + (s64) a3 * v7) + (s64) a4 * v9) >> 12);
 }

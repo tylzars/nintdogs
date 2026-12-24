@@ -3643,7 +3643,7 @@ static inline void func_02009f80_inline3(s32 a0, Vec3 *a1, Vec3 *a2, Vec3 *a3) {
     func_01ff832c(a0, a1, a2, a3);
 }
 
-s32 func_02009f80(Vec3 *a0, Vec3 *a1, s32 a2, Vec3 *a3, struct Unkov006_02161328 *a4, s32 a5, s32 a6, s32 a7, s32 a8) {
+s32 func_02009f80(Vec3 *a0, Vec3 *a1, s32 a2, Vec3 *a3, MtxFx43 *a4, s32 a5, s32 a6, s32 a7, s32 a8) {
     Vec3 v1;
     Vec3 v2;
     Vec3 v3;
@@ -3674,10 +3674,10 @@ s32 func_02009f80(Vec3 *a0, Vec3 *a1, s32 a2, Vec3 *a3, struct Unkov006_02161328
     VEC_Add(a0, a3, &v1);
     v10 = a2 + (a6 >> 1);
     v11 = a2 + (a7 >> 1);
-    func_02009f80_inline(&v2, a4->mUnk_00.mUnk_24, a4->mUnk_00.mUnk_28, a4->mUnk_00.mUnk_2c);
-    func_02009f80_inline(&v3, a4->mUnk_00.mUnk_00, a4->mUnk_00.mUnk_04, a4->mUnk_00.mUnk_08);
-    func_02009f80_inline(&v4, a4->mUnk_00.mUnk_0c.x, a4->mUnk_00.mUnk_0c.y, a4->mUnk_00.mUnk_0c.z);
-    func_02009f80_inline(&v5, a4->mUnk_00.mUnk_18, a4->mUnk_00.mUnk_1c, a4->mUnk_00.mUnk_20);
+    func_02009f80_inline(&v2, a4->mRows[3].x, a4->mRows[3].y, a4->mRows[3].z);
+    func_02009f80_inline(&v3, a4->mRows[0].x, a4->mRows[0].y, a4->mRows[0].z);
+    func_02009f80_inline(&v4, a4->mRows[1].x, a4->mRows[1].y, a4->mRows[1].z);
+    func_02009f80_inline(&v5, a4->mRows[2].x, a4->mRows[2].y, a4->mRows[2].z);
     func_02009f80_inline3(v10, &v3, &v2, &v6);
     func_02009f80_inline3(v11, &v5, &v6, &v6);
     func_02009f80_inline3(-v10, &v3, &v2, &v7);

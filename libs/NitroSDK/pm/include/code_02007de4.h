@@ -18,7 +18,6 @@ struct Unk0200e1b4;
 struct Unk0200c360;
 struct Unk0200c0ec;
 struct Unk0200c0d8;
-struct Unkov006_02161328;
 struct Unk0206ab00;
 struct Unk020138fcB;
 struct Unk020090bcB;
@@ -138,7 +137,7 @@ BOOL func_0200b270(const void *a0, const void *a1, s32 a2, s32 a3, s32 a4, s32 a
 BOOL func_0200b0bc(const void *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8);
 BOOL func_0200aa64(const Vec3 *a0, const Vec3 *a1, s32 a2, Vec3 *a3, const Vec3 *a4, u16 a5, s32 a6, s32 a7, s32 a8);
 BOOL func_0200a638(const Vec3 *a0, const Vec3 *a1, s32 a2, Vec3 *a3, const Vec3 *a4, u16 a5, s32 a6, s32 a7, s32 a8);
-s32 func_02009f80(Vec3 *a0, Vec3 *a1, s32 a2, Vec3 *a3, struct Unkov006_02161328 *a4, s32 a5, s32 a6, s32 a7, s32 a8);
+s32 func_02009f80(Vec3 *a0, Vec3 *a1, s32 a2, Vec3 *a3, MtxFx43 *a4, s32 a5, s32 a6, s32 a7, s32 a8);
 s32 func_02009f28(Vec3 *a0, Vec3 *a1);
 s32 func_02009ea8(Vec3 *a0, Vec3 *a1);
 s32 func_02009dec(Vec3 *a0, Vec3 *a1, Vec3 *a2);

@@ -69,14 +69,14 @@ void func_0210f100(struct Unk021249c8 *a0) {
     s32 v48;
     s32 v49;
     struct Unk0208ad24 *v50;
-    struct Unk0210f100Z b24;
+    Vec3 b24;
 
     v1 = a0->mUnk_214;
     v2 = a0->mUnk_b0.mUnk_18.mRows[2].z;
     v3 = a0->mUnk_b0.mUnk_18.mRows[2].y;
-    b24.mUnk_00 = a0->mUnk_b0.mUnk_18.mRows[2].x;
-    b24.mUnk_04 = v3;
-    b24.mUnk_08 = v2;
+    b24.x = a0->mUnk_b0.mUnk_18.mRows[2].x;
+    b24.y = v3;
+    b24.z = v2;
     v1->mUnk_28.mUnk_0c.y = -1;
     v4 = v1->mUnk_04;
     v5 = 0;
@@ -136,10 +136,10 @@ void func_0210f100(struct Unk021249c8 *a0) {
             if (v16 >= 0x266) {
                 v19 = data_0214d5fc.mUnk_02;
                 if ((u16) (v19 & 1) == 0 && (u16) (v19 & 2) == 0 && v1->mUnk_28.mUnk_0c.x == 0) {
-                    v20 = b24.mUnk_00;
+                    v20 = b24.x;
                     a0->mUnk_b0.mUnk_00.x = a0->mUnk_b0.mUnk_00.x + (s32) (((s64) v12 * v20 + 0x800) >> 12);
                     v21 = v1->mUnk_08;
-                    v22 = b24.mUnk_08;
+                    v22 = b24.z;
                     a0->mUnk_b0.mUnk_00.z = a0->mUnk_b0.mUnk_00.z + (s32) (((s64) v21 * v22 + 0x800) >> 12);
                     v1->mUnk_28.mUnk_0c.x = 1;
                 }
@@ -165,10 +165,10 @@ void func_0210f100(struct Unk021249c8 *a0) {
             if (v28 >= 0x266) {
                 v31 = data_0214d5fc.mUnk_02;
                 if ((u16) (v31 & 1) == 0 && (u16) (v31 & 2) == 0 && v1->mUnk_28.mUnk_0c.x == 0) {
-                    v32 = b24.mUnk_00;
+                    v32 = b24.x;
                     a0->mUnk_b0.mUnk_00.x = a0->mUnk_b0.mUnk_00.x + (s32) (((s64) v24 * v32 + 0x800) >> 12);
                     v33 = v1->mUnk_08;
-                    v34 = b24.mUnk_08;
+                    v34 = b24.z;
                     a0->mUnk_b0.mUnk_00.z = a0->mUnk_b0.mUnk_00.z + (s32) (((s64) v33 * v34 + 0x800) >> 12);
                     v1->mUnk_28.mUnk_0c.x = 1;
                 }
@@ -201,7 +201,7 @@ void func_0210f100(struct Unk021249c8 *a0) {
         }
         if (v1->mUnk_28.mUnk_0c.x == 0) {
             v39 = &a0->mUnk_b0.mUnk_0c;
-            func_01ff832c(v1->mUnk_08, (Vec3 *) &b24, v39, v39);
+            func_01ff832c(v1->mUnk_08, &b24, v39, v39);
         }
         v40 = v1->mUnk_08;
         if (v40 < 0) {

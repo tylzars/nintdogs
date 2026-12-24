@@ -50,7 +50,7 @@ void func_0204dd00(struct Unk0200cf88 *a0, void *a1, s32 a2, s32 a3, s32 a4) {
     if (a2) {
         func_020275cc(a1, &a0->mUnk_3b4);
     } else {
-        func_020275b8(a1, (struct Unk020275b8X *) &a0->mUnk_3b4);
+        func_020275b8(a1, &a0->mUnk_3b4);
     }
     switch (a3) {
         case 0:

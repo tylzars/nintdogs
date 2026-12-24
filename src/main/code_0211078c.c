@@ -51,14 +51,14 @@ void func_021108b8(struct Unk020ab798 *a0, struct Unk020ab798B *a1) {
 }
 
 void func_021107c8(struct Unk021107c8X *a0, Vec3 *a1, struct Unk021107c8W *a2) {
-    struct Unk021107c8Z *v1;
+    Vec3 *v1;
     s32 v2;
     s32 v3;
     s32 v4;
     s32 v5;
 
     v1 = &a0->mUnk_bc;
-    VEC_Add((Vec3 *) v1, a1, (Vec3 *) v1);
+    VEC_Add(v1, a1, v1);
     v2 = a0->mUnk_b4;
     if (v2 < 0) {
         if (v2 <= 0) {

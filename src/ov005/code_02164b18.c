@@ -173,7 +173,7 @@ void func_ov005_02165430(struct Unk021249c8 *a0) {
     }
 }
 
-s32 func_ov005_02165308(struct Unk021249c8 *a0, void *a1) {
+s32 func_ov005_02165308(struct Unk021249c8 *a0, Vec3 *a1) {
     void *v1;
     s32 v2;
     s32 v3;
@@ -205,7 +205,7 @@ s32 func_ov005_02165308(struct Unk021249c8 *a0, void *a1) {
             return 1;
         }
         if (v2 == 0x3e) {
-            *(struct Unkov005_02165308Z *) a1 = *(struct Unkov005_02165308Z *) &a0->mUnk_b0.mUnk_0c;
+            *a1 = a0->mUnk_b0.mUnk_0c;
             return 1;
         }
     }

@@ -321,16 +321,16 @@ void func_ov006_021613a8(struct Unkov006_02160774_109 *a0) {
     func_ov006_021613b4(a0);
 }
 
-struct Unkov006_02161328 *func_ov006_02161328(s32 a0) {
+MtxFx43 *func_ov006_02161328(s32 a0) {
     struct Unkov006_02160774W *v1;
     struct Unkov006_021613b4X *v2;
-    struct Unkov006_02161328 *v3;
+    MtxFx43 *v3;
     s32 v4;
     s32 v5;
 
     v1 = func_0200c488(4, a0);
     v2 = data_ov006_02164260->mUnk_2c[3][a0]->mUnk_2c;
-    v3 = (struct Unkov006_02161328 *) &v2->mUnk_28;
+    v3 = &v2->mUnk_28;
     v2->mUnk_28 = v2->mUnk_5c->mUnk_3c;
     v4 = v1->mUnk_08.z;
     v5 = v1->mUnk_08.y + 0x3000;

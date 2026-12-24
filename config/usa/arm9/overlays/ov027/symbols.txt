@@ -6,7 +6,7 @@ func_ov027_0215a52c kind:function(arm,size=0xd0) addr:0x0215a52c
 func_ov027_0215a5fc kind:function(arm,size=0x4) addr:0x0215a5fc
 data_ov027_0215a600 kind:data(any) addr:0x0215a600
 data_ov027_0215a604 kind:data(any) addr:0x0215a604
-@3597 kind:data(any) addr:0x0215a620 local
-@3599 kind:data(any) addr:0x0215a624 local
+@3642 kind:data(any) addr:0x0215a620 local
+@3644 kind:data(any) addr:0x0215a624 local
 data_ov027_0215a628 kind:data(any) addr:0x0215a628
 data_ov027_0215a660 kind:bss addr:0x0215a660

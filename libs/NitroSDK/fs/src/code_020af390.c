@@ -74,12 +74,12 @@ s32 func_020afc84(struct Unk021249c8 *a0, s32 a1, void *a2, void *a3, s32 a4, s3
     Vec3 *v12;
     s32 v13;
     s32 v16;
-    struct Unk020afc84X *v17;
+    Vec3 *v17;
     s32 v18;
     Vec3 b12;
     Vec3 b24;
     u8 b36[48];
-    struct Unk020afc84X b84;
+    Vec3 b84;
 
     v1 = 0;
     func_020afc84_inline2(&b12, 0);
@@ -133,11 +133,9 @@ s32 func_020afc84(struct Unk021249c8 *a0, s32 a1, void *a2, void *a3, s32 a4, s3
     if (v16 != 1) {
         return v16;
     }
-    v17 = (struct Unk020afc84X *) &b84.mUnk_00;
-    v17->mUnk_00 = 0;
-    v17->mUnk_04 = 0;
-    v17->mUnk_08 = 0;
-    v18 = func_020b1bec(&a0->mUnk_b0.mUnk_0c, a1, a4, (Vec3 *) v17, (struct Unk020b1becB *) (&b12));
+    v17 = &b84;
+    func_020afc84_inline2(v17, 0);
+    v18 = func_020b1bec(&a0->mUnk_b0.mUnk_0c, a1, a4, v17, (struct Unk020b1becB *) (&b12));
     if (v18 == 0) {
         return v18;
     }

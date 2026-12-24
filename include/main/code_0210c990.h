@@ -8,16 +8,10 @@ struct Unk0206ab00;
 struct Unk0208ad24;
 struct Unk021249c8;
 struct Unk0210cdb8X;
-struct Unk0210cfecZ;
 struct Unk0210d3dcZ;
 
 struct Unk0210cdb8X {
     /* 0 */ Vec3 mUnk_00;
-};
-
-struct Unk0210cfecZ {
-    /* 0 */ Vec3 mUnk_00;
-    /* c */ s32 pad_0c[1];
 };
 
 struct Unk0210d3dcZ {

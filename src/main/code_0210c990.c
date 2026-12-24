@@ -150,20 +150,20 @@ void func_0210d178(struct Unk021249c8 *a0) {
 
 void func_0210cfec(struct Unk021249c8 *a0) {
     void *v1;
-    struct Unk0210cfecZ *v2;
+    Vec3 *v2;
     Vec3 *v3;
     s32 v4;
     Vec3 b0;
     Vec3 b12;
     Vec3 b24;
-    struct Unk0210cfecZ b36;
+    Vec3 b36;
 
     v1 = func_02044980(a0->mUnk_8c.mUnk_10);
     func_020a8128(a0, &a0->mUnk_b0.mUnk_0c);
     func_02044980(a0->mUnk_8c.mUnk_10);
     v2 = &b36;
-    v2->mUnk_00 = data_02159e94->mUnk_1c->mUnk_30;
-    VEC_Subtract(&a0->mUnk_b0.mUnk_0c, (Vec3 *) v2, &b12);
+    *v2 = data_02159e94->mUnk_1c->mUnk_30;
+    VEC_Subtract(&a0->mUnk_b0.mUnk_0c, v2, &b12);
     b12.y = 0;
     v3 = &b12;
     func_02006a20(v3, v3);

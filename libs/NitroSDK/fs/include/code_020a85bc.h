@@ -6,20 +6,12 @@
 #include "code_02007de4.h"
 
 struct Unk021249c8;
-struct Unk020a85bcU;
 struct Unk020b114c;
 struct Unk020b114cB;
 struct Unk020b114cC;
 struct Unk020b1428;
 struct Unk020b1428B;
 struct Unk0213e90c;
-
-struct Unk020a85bcU {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ s32 pad_0c[1];
-};
 
 struct Unk020b114cC {
     /* 0 */ s32 mUnk_00;

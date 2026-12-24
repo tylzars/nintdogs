@@ -457,8 +457,6 @@ struct Unk020ea1a0 {
 
 extern struct Unk0203b934_108 *data_02159e94;
 
-struct Unkov006_02161328;
-
 struct Unk0200ccc4Z;
 struct Unk0200cfc8V;
 struct Unk0200cfc8X;

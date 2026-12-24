@@ -13,7 +13,6 @@ struct Unkov006_0216018c;
 struct Unkov006_0216029c;
 struct Unkov006_0216029cB;
 struct Unkov006_021603b4;
-struct Unkov006_021603b4B;
 struct Unkov006_021603b4C;
 struct Unkov006_02160774U;
 struct Unkov006_02160774V;
@@ -44,12 +43,6 @@ struct Unkov006_0216029cB {
     /* 2c */ struct Unkov006_021603b4 *mUnk_2c;
 };
 
-struct Unkov006_021603b4B {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ u8 pad_04[0x4];
-    /* 8 */ s32 mUnk_08;
-};
-
 struct Unkov006_021603b4C {
     /* 0 */ s32 mUnk_00;
     /* 4 */ s32 mUnk_04;
@@ -58,7 +51,7 @@ struct Unkov006_021603b4C {
 
 struct Unkov006_021603b4 {
     /* 00 */ u8 pad_00[0x30];
-    /* 30 */ struct Unkov006_021603b4B mUnk_30;
+    /* 30 */ Vec3 mUnk_30;
     /* 3c */ struct Unkov006_021603b4C mUnk_3c;
 };
 
@@ -128,7 +121,6 @@ void func_ov006_02160774(struct Unkov006_02160774_109 *a0, s32 *a1, struct Unkov
 #include "matrix_4x3_basic_2.h"
 
 struct Unkov006_021610a8U;
-struct Unkov006_02161328;
 struct Unkov006_021613b4X;
 
 struct Unkov006_021610a8U {

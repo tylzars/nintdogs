@@ -71,7 +71,7 @@ void func_020b15c0(struct Unk020ab798 *a0, Vec3 *a1, s32 a2) {
     }
     b0 = *a1;
     if (func_020b15c0_inline(&b0, &b12)) {
-        func_020a9624((Vec3 *) &a0->mUnk_b0, &b12, a2, (Vec3 *) &a0->mUnk_b0);
+        func_020a9624(&a0->mUnk_b0.mUnk_00, &b12, a2, &a0->mUnk_b0.mUnk_00);
     }
     if (a1->x > 0) {
         a0->mUnk_b0.mUnk_00.x += 0x52;
@@ -188,7 +188,7 @@ void func_020b1428(struct Unk021249c8 *a0, struct Unk020b1428 *a1, s32 a2, s32 a
 }
 
 void func_020b1314(struct Unk020ac8bc *a0, struct Unk020b1314V *a1, s32 a2, s32 a3, s32 a4) {
-    struct Unk020b1314U *v1;
+    Vec3 *v1;
     Vec3 *v2;
     s32 v3;
     s32 v4;
@@ -197,12 +197,12 @@ void func_020b1314(struct Unk020ac8bc *a0, struct Unk020b1314V *a1, s32 a2, s32 
     s32 v7;
     s32 v8;
     struct Unk0208ad24 *v9;
-    struct Unk020b1314U b0;
+    Vec3 b0;
 
     v1 = &b0;
-    v1->mUnk_00 = a1->mUnk_00;
+    *v1 = a1->mUnk_00;
     v2 = &a0->mUnk_bc;
-    VEC_Add(v2, (Vec3 *) v1, v2);
+    VEC_Add(v2, v1, v2);
     v3 = a0->mUnk_b4;
     if (v3 >= 0) {
         return;
@@ -283,7 +283,7 @@ void func_020b114c(struct Unk021249c8 *a0, struct Unk020b114c *a1, struct Unk020
     } else {
         a0->mUnk_b0.mUnk_00.z = (s32) (((s64) v4 * a4 + 0x800) >> 12);
     }
-    if (VEC_Mag((Vec3 *) (&a0->mUnk_b0)) > 0x333) {
+    if (VEC_Mag(&a0->mUnk_b0.mUnk_00) > 0x333) {
         if (a5 >= 0) {
             v7 = a0->mUnk_b0.mUnk_00.y;
             v8 = &a0->mUnk_190;

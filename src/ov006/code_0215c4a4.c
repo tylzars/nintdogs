@@ -159,7 +159,7 @@ void func_ov006_0215f7d8(void) {
     struct Unkov006_0215e870 *v4;
     struct Unkov006_0215e870 *v5;
     s16 j;
-    struct Unkov006_02161328 *v6;
+    MtxFx43 *v6;
     s32 v7;
 
     v1 = 0x2710000;
@@ -231,8 +231,7 @@ void func_ov006_0215f7d8(void) {
                     struct Unkov006_0215e870 *v14 = func_0200c488(8, j);
                     if (v14 && v5->mUnk_2c == v14->mUnk_20) {
                         v6 = func_ov006_02161328((s16) v14->mUnk_20);
-                        func_ov006_0215f7d8_inline12(&b88, v6->mUnk_00.mUnk_0c.x, v6->mUnk_00.mUnk_0c.y,
-                                                     v6->mUnk_00.mUnk_0c.z);
+                        func_ov006_0215f7d8_inline12(&b88, v6->mRows[1].x, v6->mRows[1].y, v6->mRows[1].z);
                         func_020dc4bc(data_0214da80, &b64, &v2->mUnk_2a0, &b88);
                         b76 = b64;
                         b76.y = 0xa000;

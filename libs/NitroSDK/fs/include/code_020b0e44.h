@@ -13,9 +13,7 @@ struct Unk020b114c;
 struct Unk020b114cB;
 struct Unk020b114cC;
 struct Unk020b114cZ;
-struct Unk020b1314U;
 struct Unk020b1314V;
-struct Unk020b1314W;
 struct Unk020ac8bc;
 struct Unk020b1428;
 struct Unk020b1428B;
@@ -24,11 +22,6 @@ struct Unk020c3b60;
 
 struct Unk020b114cZ {
     /* 0 */ struct Unk020b114cC mUnk_00;
-    /* c */ s32 pad_0c[1];
-};
-
-struct Unk020b1314U {
-    /* 0 */ struct Unk020b1314W mUnk_00;
     /* c */ s32 pad_0c[1];
 };
 

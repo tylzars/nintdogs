@@ -5,13 +5,12 @@
 #include "code_02007de4.h"
 
 struct Unk020b8774B;
-struct Unk020b2c40;
 struct Unk0200cf88;
 void func_020b2ea8(struct Unk020b8774B *a0, s32 a1);
 void func_020b2e1c(struct Unk020b8774B *a0, u16 a1);
 void func_020b2da0(struct Unk020b8774B *a0, u16 a1);
 void func_020b2d2c(struct Unk020b8774B *a0, s32 a1, u16 a2, s32 a3);
-s32 func_020b2c40(struct Unk020b2c40 *a0);
+s32 func_020b2c40(Vec3 *a0);
 void func_020b2b3c(s16 *a0, s16 *a1, Vec3 *a2, Vec3 *a3, Vec3 *a4);
 s32 func_020b2af4(s32 a0);
 void func_020b2a54(struct Unk0200cf88 *a0, Vec3 *a1);
@@ -22,8 +21,6 @@ void func_020b2a54(struct Unk0200cf88 *a0, Vec3 *a1);
 struct Unk0206ab00;
 struct Unk020b34c8Z;
 struct Unk020b35b4;
-struct Unk020b382cW;
-struct Unk020b3a08Y;
 struct Unk020b3b60;
 struct Unk020b3b60Z;
 struct Unk020b89fc;
@@ -46,20 +43,6 @@ struct Unk020b35b4 {
     /* 0e8 */ s32 mUnk_e8;
     /* 0ec */ u8 pad_ec[0x128];
     /* 214 */ struct Unk0210f094 *mUnk_214;
-};
-
-struct Unk020b382cW {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ s32 pad_0c[1];
-};
-
-struct Unk020b3a08Y {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ s32 pad_0c[1];
 };
 
 struct Unk020b3b60Z {
@@ -141,9 +124,6 @@ struct Unk020b3cd8W;
 struct Unk020b3cd8X;
 struct Unk020b3cd8Y;
 struct Unk020b3cd8Z;
-struct Unk020b43d0Y;
-struct Unk020b450cY;
-struct Unk020b4754Y;
 struct Unk020b47fcV;
 struct Unk020b47fcW;
 struct Unk020b47fcX;
@@ -167,27 +147,6 @@ struct Unk020b3cd8X {
 struct Unk020b3cd8Y {
     /* 00 */ s32 pad_00[47];
     /* bc */ struct Unk020b3cd8Z mUnk_bc;
-};
-
-struct Unk020b43d0Y {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ s32 pad_0c[1];
-};
-
-struct Unk020b450cY {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ s32 pad_0c[1];
-};
-
-struct Unk020b4754Y {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ s32 pad_0c[1];
 };
 
 struct Unk020b47fcY {

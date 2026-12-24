@@ -3,19 +3,11 @@
 #include "types.h"
 
 struct Unk021249c8;
-struct Unk0210f100Z;
 struct Unk0210f74cX;
 struct Unk0210f74cY;
 struct Unk0210f8f8;
 struct Unk0210f904Y;
 struct Unk0210f904Z;
-
-struct Unk0210f100Z {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ s32 pad_0c[1];
-};
 
 struct Unk0210f74cX {
     /* 000 */ s32 pad_00[40];
