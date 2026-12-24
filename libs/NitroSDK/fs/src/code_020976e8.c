@@ -7,6 +7,10 @@
 #include "main/code_02097cdc.h"
 #include "sound_archive_open_and_lookup.h"
 
+void func_02097cac(struct Unk02071ae4 *a0, s32 a1, s32 a2, s32 a3, u32 a4, u8 a5) {
+    func_02097cdc(a0, a1, a2, a3, a4, a5, 1);
+}
+
 // non-matching: regs, order: 5 words differ (first +0x8)
 void func_02097c7c(void *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     func_02097cdc(a0, a1, a2, a3, a4, a5, 0);

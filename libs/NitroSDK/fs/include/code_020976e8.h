@@ -78,4 +78,4 @@ void func_02097a2c(struct Unk02097a2c *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a
 s32 func_02097ac0(s32 a0, s32 a1, s32 a2, u32 a3);
 void func_02097b58(s32 a0, struct Unk02154e2c *a1, u32 a2, u32 a3, s32 a4);
 void func_02097c7c(void *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
-s32 func_02097cac(struct Unk02071ae4 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
+void func_02097cac(struct Unk02071ae4 *a0, s32 a1, s32 a2, s32 a3, u32 a4, u8 a5);

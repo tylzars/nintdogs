@@ -141,9 +141,9 @@ void func_020959b8(void) {
     } else {
         o = 0;
     }
-    s = func_02094f74((s32) (p->mUnk_06 + o), &data_02154644, data_02154640);
+    s = func_02094f74(p->mUnk_06 + o, &data_02154644, data_02154640);
     if (s == 0 && p->mUnk_00 > 0xc8) {
-        s = func_02094f74((s32) (p->mUnk_06 + p->mUnk_00 / 2), &data_02154644, data_02154640);
+        s = func_02094f74(p->mUnk_06 + p->mUnk_00 / 2, &data_02154644, data_02154640);
     }
     if (data_02154614 != 0) {
         data_02154614--;

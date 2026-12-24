@@ -8,7 +8,7 @@
 #include "code_02096a2c.h"
 
 // non-matching: size: 720 bytes larger (0x5ec vs 0x31c); 279 words differ (first +0x8)
-s32 func_02094f74(s32 a0, s32 *a1, s32 a2) {
+s32 func_02094f74(s16 *a0, s32 *a1, s32 a2) {
     s32 v1;
     s32 v2;
     s32 v3;

@@ -8,7 +8,14 @@
 #include "code_02002cb8.h"
 #include "code_02063fc0.h"
 #include "code_0206cbc4.h"
+#include "code_02093e00.h"
 #include "code_02094890.h"
+#include "code_02095290.h"
+#include "main/code_020959b8.h"
+#include "code_020976e8.h"
+#include "code_02088ee4.h"
+#include "code_02070efc.h"
+#include "code_0207d4dc.h"
 #include "code_0209649c.h"
 #include "code_02099940.h"
 
@@ -207,12 +214,144 @@ struct Unk021549e4 *func_02097278(void) {
     return &data_021549e4;
 }
 
+void func_02097004(s16 *a0, s32 a1, struct Unk021549e4 *a2) {
+    s32 v1;
+    u8 v2;
+    u32 v3;
+    s32 v4;
+    u16 v5;
+    u32 v7;
+    u8 i;
+
+    v1 = 0;
+    a2->mUnk_00 = v1;
+    a2->mUnk_04 = v1;
+    v2 = 0;
+    v3 = 0;
+    v5 = 0;
+    a2->mUnk_08 = v1;
+    for (i = 0; i < 16; i++) {
+        data_021549f0[i] = 0;
+    }
+    v5++;
+    data_021549dc = a0;
+    if (v5 < a1) {
+        data_021549dc = a0 + 1;
+    }
+    for (; v5 < a1; v5++) {
+        v4 = *a0;
+        if (v4 >= 0 && *data_021549dc >= 0 && v4 > *data_021549dc && (v4 = v4 < 0 ? -v4 : v4) > 0x5dc0) {
+            if (data_021549d4) {
+                u32 v6;
+
+                if (a0 > data_021549d4) {
+                    v6 = ((u32) a0 - (u32) data_021549d4) >> 1;
+                } else {
+                    v6 = ((u32) a0 + 0x20000 - (u32) data_021549d4) >> 1;
+                }
+                if (v6 > 31) {
+                    v6 = 31;
+                }
+                data_021549f0[v6 >> 1]++;
+            }
+            data_021549d4 = a0;
+            if (v1 < v4) {
+                v1 = v4;
+            }
+        }
+        a0 = data_021549dc++;
+    }
+    for (i = 0; i < 16; i++) {
+        if (data_021549f0[i] == 0) {
+            v2++;
+        }
+        if (i != 15 && data_021549f0[i] != 0) {
+            v3 = i;
+        }
+    }
+    v7 = (u8) (data_021549f0[0] + data_021549f0[1]);
+    if (v1 >= 0x5dc0 && v7 < 60 && (v2 <= 10 || v7 >= 25 || v3 >= 13)) {
+        a2->mUnk_0a++;
+        if (a2->mUnk_0a >= 5) {
+            a2->mUnk_04 = 1;
+        }
+        if (data_021549e0 < v1) {
+            data_021549e0 = v1;
+        }
+        data_021549d8 = 1;
+    } else {
+        if (data_021549d8 == 0) {
+            if (a2->mUnk_0a > 6 && a2->mUnk_0a < 60 && data_021549e0 >= 0x7530) {
+                a2->mUnk_00 = 1;
+            }
+            a2->mUnk_0a = 0;
+            data_021549e0 = 0;
+        } else {
+            a2->mUnk_0a++;
+            if (a2->mUnk_0a >= 5) {
+                a2->mUnk_04 = 1;
+            }
+        }
+        data_021549d8 = 0;
+    }
+    a2->mUnk_08 = v1;
+}
+
 s32 func_02096ffc(struct Unk02096ffc *a0) {
     return a0->mUnk_04;
 }
 
 s32 func_02096ff4(s32 *a0) {
     return *a0;
+}
+
+void func_02096eac(struct Unk02158ac4 *a0, s32 a1) {
+    u32 i;
+
+    func_02094d24(a0, a1);
+    data_02154608 = NNS_FndAllocFromExpHeapEx(data_021545e0, 0xbb8c, 4);
+    data_0215465c = (s16 *) &data_02154608->mUnk_0c;
+    func_02070efc(&data_0215460c);
+    for (i = 0; i < 3; i++) {
+        func_02094c80(&data_02154664[i]);
+        func_02094c90(&data_02154664[i], 0x14);
+        data_0215467c[i] = (struct Unk0215467cB *) data_02154664[i];
+    }
+    data_0215462c = NNS_FndAllocFromExpHeapEx(data_021545e0, 0x2000, 0x20);
+    func_02097654(data_0215462c, 0x2000);
+    i = 0;
+    data_02154604 = data_0215465c;
+    data_021545e8 = i;
+    data_02154630 = 1;
+    for (; i < 3; i++) {
+        func_02094bb8((struct Unk02094bb8 *) &data_0215483c[i]);
+        func_02094bb8((struct Unk02094bb8 *) &data_021546a4[i]);
+    }
+    func_02094bb4(2);
+    func_0209464c(data_027c07e0, 0x20);
+    func_020999e8();
+}
+
+void func_02096e4c(s32 a0) {
+    s32 v1;
+
+    data_02154650 = 0;
+    v1 = 3;
+    switch (a0) {
+        case 0:
+            v1 = 0;
+            break;
+        case 1:
+            v1 = 1;
+            break;
+        case 2:
+            v1 = 2;
+            break;
+        case 3:
+            data_02154650 = 1;
+            break;
+    }
+    func_020972e4(v1);
 }
 
 void func_02096dd0(void) {

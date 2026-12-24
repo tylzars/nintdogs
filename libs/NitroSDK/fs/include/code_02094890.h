@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "code_02093e00.h"
+#include "code_0207d4dc.h"
 
 struct Unk02094890Z;
 struct Unk02094bb8;
@@ -68,6 +69,7 @@ extern s32 data_0213d180[];
 extern u32 data_0213d188[];
 extern u32 data_0213d190[];
 extern u32 data_0213d198[];
+extern NNSFndHeapHandle data_021545e0;
 extern struct Unk021545d8 *data_021545d8;
 extern s16 data_021545f4;
 extern s16 *data_02154604;
@@ -86,8 +88,10 @@ void func_02094bb4();
 void func_02094bb8(struct Unk02094bb8 *a0);
 void func_02094bf0(struct Unk02154664B **a0, u32 a1);
 void func_02094c80(struct Unk02154664B **a0);
+s32 func_02094c90(struct Unk02154664B **a0, u32 a1);
+void func_02094d24(void *a0, u32 a1);
 s32 func_02094d9c(s32 a0);
 s32 func_02094db4(s32 a0);
 s32 func_02094e54(s32 a0, struct Unk02094e54 *a1);
 s32 func_02094f1c(s32 a0, s32 a1);
-s32 func_02094f74(s32 a0, s32 *a1, s32 a2);
+s32 func_02094f74(s16 *a0, s32 *a1, s32 a2);
