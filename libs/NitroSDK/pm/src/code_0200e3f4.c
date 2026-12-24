@@ -132,7 +132,7 @@ void func_0200ed1c(struct Unk0200cf88 *a0) {
     if (v8 && func_02058408(a0, (struct Unk0200cf88 *) v8) != 0) {
         return;
     }
-    if (v9 != 0 && func_ov003_02198408((struct Unk02027f7c *) a0) != 0) {
+    if (v9 != 0 && func_ov003_02198408((struct Unk0200cf88 *) a0) != 0) {
         return;
     }
     if (v10 && func_0202f818(a0) != 0) {

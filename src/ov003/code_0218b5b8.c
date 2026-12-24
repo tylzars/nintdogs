@@ -153,7 +153,7 @@ void func_ov003_0218b960(struct Unk0200cf88 *a0) {
 }
 
 // non-matching: size: 80 bytes larger (0x3f8 vs 0x3a8); 68 words differ (first +0x14)
-s32 func_ov003_0218b5b8(struct Unk0201f49c *a0) {
+s32 func_ov003_0218b5b8(struct Unk0200cf88 *a0) {
     s32 v1;
     struct Unk0214da84 *v2;
     s32 v3;
@@ -180,16 +180,16 @@ s32 func_ov003_0218b5b8(struct Unk0201f49c *a0) {
             v2->mUnk_00 = v3;
             switch (v4) {
                 case 0:
-                    func_0203e5e8((struct Unk0200cf88 *) a0, 0x369);
+                    func_0203e5e8(a0, 0x369);
                     return 1;
                 case 1:
-                    func_0203e5e8((struct Unk0200cf88 *) a0, 0x361);
+                    func_0203e5e8(a0, 0x361);
                     return 1;
                 case 2:
-                    func_0203e5e8((struct Unk0200cf88 *) a0, 0x363);
+                    func_0203e5e8(a0, 0x363);
                     return 1;
                 case 3:
-                    func_0203e5e8((struct Unk0200cf88 *) a0, 0x36d);
+                    func_0203e5e8(a0, 0x36d);
                     return 1;
                 default:
                     return 0;
@@ -202,16 +202,16 @@ s32 func_ov003_0218b5b8(struct Unk0201f49c *a0) {
             v5->mUnk_00 = v6;
             switch (v7) {
                 case 0:
-                    func_0203e5e8((struct Unk0200cf88 *) a0, 0x369);
+                    func_0203e5e8(a0, 0x369);
                     return 1;
                 case 1:
-                    func_0203e5e8((struct Unk0200cf88 *) a0, 0x361);
+                    func_0203e5e8(a0, 0x361);
                     return 1;
                 case 2:
-                    func_0203e5e8((struct Unk0200cf88 *) a0, 0x363);
+                    func_0203e5e8(a0, 0x363);
                     return 1;
                 case 3:
-                    func_0203e5e8((struct Unk0200cf88 *) a0, 0x360);
+                    func_0203e5e8(a0, 0x360);
                     return 1;
                 default:
                     return 0;
@@ -224,16 +224,16 @@ s32 func_ov003_0218b5b8(struct Unk0201f49c *a0) {
             v8->mUnk_00 = v9;
             switch (v10) {
                 case 0:
-                    func_0203e5e8((struct Unk0200cf88 *) a0, 0x369);
+                    func_0203e5e8(a0, 0x369);
                     return 1;
                 case 1:
-                    func_0203e5e8((struct Unk0200cf88 *) a0, 0x361);
+                    func_0203e5e8(a0, 0x361);
                     return 1;
                 case 2:
-                    func_0203e5e8((struct Unk0200cf88 *) a0, 0x366);
+                    func_0203e5e8(a0, 0x366);
                     return 1;
                 case 3:
-                    func_0203e5e8((struct Unk0200cf88 *) a0, 0x36e);
+                    func_0203e5e8(a0, 0x36e);
                     return 1;
                 default:
                     return 0;
@@ -246,16 +246,16 @@ s32 func_ov003_0218b5b8(struct Unk0201f49c *a0) {
             v11->mUnk_00 = v12;
             switch (v13) {
                 case 0:
-                    func_0203e5e8((struct Unk0200cf88 *) a0, 0x369);
+                    func_0203e5e8(a0, 0x369);
                     return 1;
                 case 1:
-                    func_0203e5e8((struct Unk0200cf88 *) a0, 0x361);
+                    func_0203e5e8(a0, 0x361);
                     return 1;
                 case 2:
-                    func_0203e5e8((struct Unk0200cf88 *) a0, 0x366);
+                    func_0203e5e8(a0, 0x366);
                     return 1;
                 case 3:
-                    func_0203e5e8((struct Unk0200cf88 *) a0, 0x36f);
+                    func_0203e5e8(a0, 0x36f);
                     return 1;
                 default:
                     return 0;
@@ -268,16 +268,16 @@ s32 func_ov003_0218b5b8(struct Unk0201f49c *a0) {
             v14->mUnk_00 = v15;
             switch (v16) {
                 case 0:
-                    func_0203e5e8((struct Unk0200cf88 *) a0, 0x369);
+                    func_0203e5e8(a0, 0x369);
                     return 1;
                 case 1:
-                    func_0203e5e8((struct Unk0200cf88 *) a0, 0x361);
+                    func_0203e5e8(a0, 0x361);
                     return 1;
                 case 2:
-                    func_0203e5e8((struct Unk0200cf88 *) a0, 0x363);
+                    func_0203e5e8(a0, 0x363);
                     return 1;
                 case 3:
-                    func_0203e5e8((struct Unk0200cf88 *) a0, 0x360);
+                    func_0203e5e8(a0, 0x360);
                     return 1;
                 default:
                     return 0;

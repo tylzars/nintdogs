@@ -3,11 +3,6 @@
 #include "types.h"
 
 struct Unk0200cf88;
-struct Unkov003_0217bda0Z;
-
-struct Unkov003_0217bda0Z {
-    /* 0 */ s32 mUnk_00[3];
-};
 
 void func_ov003_0217b5e4(struct Unk0200cf88 *a0);
 void func_ov003_0217b5fc(struct Unk0200cf88 *a0);
@@ -54,9 +49,9 @@ void func_ov003_0217b9bc(struct Unk0200cf88 *a0);
 void func_ov003_0217b9d4(struct Unk0200cf88 *a0);
 void func_ov003_0217ba98(struct Unk0200cf88 *a0);
 void func_ov003_0217bb5c(struct Unk0200cf88 *a0);
-void func_ov003_0217bb70(void *a0);
-void func_ov003_0217bc00(void *a0);
-void func_ov003_0217bc8c(void *a0);
-void func_ov003_0217bd18(void *a0);
-void func_ov003_0217bda0(void *a0, s32 a1, s32 a2);
+void func_ov003_0217bb70(struct Unk0200cf88 *a0);
+void func_ov003_0217bc00(struct Unk0200cf88 *a0);
+void func_ov003_0217bc8c(struct Unk0200cf88 *a0);
+void func_ov003_0217bd18(struct Unk0200cf88 *a0);
+void func_ov003_0217bda0(struct Unk0200cf88 *a0, s32 a1, s32 a2);
 void func_ov003_0217c158(struct Unk0200cf88 *a0);

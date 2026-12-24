@@ -136,7 +136,7 @@ s32 func_ov003_02196338(struct Unk0200cf88 *a0) {
     switch (v1) {
         case 0:
             a0->mUnk_948 = 0;
-            func_ov003_02198408((struct Unk02027f7c *) a0);
+            func_ov003_02198408(a0);
             a0->mUnk_fa = 0;
             return 1;
         case 2:
@@ -221,7 +221,7 @@ struct Unk02027f7c *func_ov003_02196034(struct Unk0200cf88 *a0, s32 a1) {
     v3 = func_020350fc(a0);
     if (!v3) {
         if (a0->mUnk_fa != 0x23) {
-            if (func_ov003_02198408((struct Unk02027f7c *) a0) != 0) {
+            if (func_ov003_02198408(a0) != 0) {
                 return (struct Unk02027f7c *) 1;
             }
             return func_0202fa5c(a0);
@@ -251,7 +251,7 @@ struct Unk02027f7c *func_ov003_02196034(struct Unk0200cf88 *a0, s32 a1) {
             } else if (v5 < 0xfa0) {
                 v8 = data_0214da84;
                 v9 = v8->mUnk_00 * 0x10dcd + 1;
-                v10 = (u32) ((u16) v9 * 0xbb8) >> 0x10 << 0x10;
+                v10 = ((u16) v9 * 0xbb8) >> 0x10 << 0x10;
                 v11 = v5 - 0x3e8;
                 if (v11 < v10 >> 0x10) {
                     v10 = 1;
@@ -288,13 +288,13 @@ struct Unk02027f7c *func_ov003_02196034(struct Unk0200cf88 *a0, s32 a1) {
 
 // non-matching: size: 24 bytes larger (0x1d4 vs 0x1bc); 31 words differ (first +0x14)
 s32 func_ov003_02195e78(struct Unk0200cf88 *a0) {
-    struct Unkov003_02195e78Z *v1;
+    struct Unk0203560cB *v1;
     s32 v2;
     s32 v3;
     s32 v4;
     s32 v5;
 
-    v1 = (struct Unkov003_02195e78Z *) func_020361ac((struct Unk02027f7c *) a0);
+    v1 = (struct Unk0203560cB *) func_020361ac((struct Unk02027f7c *) a0);
     a0->mUnk_488 = a0->mUnk_488 + 1;
     if (data_02159e7c->mUnk_00 == 0x8003) {
         v4 = 0;
@@ -326,7 +326,7 @@ s32 func_ov003_02195e78(struct Unk0200cf88 *a0) {
         return 1;
     }
     if (v1 && func_020362a8(a0, v1) != 2) {
-        func_ov003_02198408((struct Unk02027f7c *) a0);
+        func_ov003_02198408(a0);
         return 1;
     }
     v5 = v1->mUnk_98;
@@ -334,7 +334,7 @@ s32 func_ov003_02195e78(struct Unk0200cf88 *a0) {
         return 0;
     }
     if (func_01ffdb08(v5) == 0) {
-        func_ov003_02198408((struct Unk02027f7c *) a0);
+        func_ov003_02198408(a0);
         return 1;
     }
     func_02035fcc(a0, (s16) v5);

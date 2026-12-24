@@ -2,6 +2,7 @@
 #include "code_020073e4.h"
 #include "code_020080c8.h"
 #include "code_0200c0d8.h"
+#include "code_0200d7d0.h"
 #include "code_02027884.h"
 #include "code_0203574c.h"
 #include "code_020362a8.h"
@@ -13,14 +14,14 @@
 #include "ov003/code_021985b0.h"
 
 // non-matching: size: 24 bytes larger (0x1c0 vs 0x1a8); 56 words differ (first +0x14)
-s32 func_ov003_02198408(struct Unk02027f7c *a0) {
-    struct Unkov003_02198408Z *v1;
+s32 func_ov003_02198408(struct Unk0200cf88 *a0) {
+    struct Unk0203560cB *v1;
     s32 v2;
     s32 v3;
     s32 v4;
     s16 v5;
 
-    v1 = (struct Unkov003_02198408Z *) func_020361ac(a0);
+    v1 = (struct Unk0203560cB *) func_020361ac((struct Unk02027f7c *) a0);
     if (!v1) {
         return 0;
     }
@@ -39,24 +40,24 @@ s32 func_ov003_02198408(struct Unk02027f7c *a0) {
             }
             break;
         case 0:
-            if (func_02039268((struct Unk0200cf88 *) a0) != 0) {
+            if (func_02039268(a0) != 0) {
                 return 1;
             }
-            func_0203e5e8((struct Unk0200cf88 *) a0, (s16) (func_02038094(a0) + 0x3cd));
+            func_0203e5e8(a0, (s16) (func_02038094((struct Unk02027f7c *) a0) + 0x3cd));
             return 1;
     }
-    if (func_02039268((struct Unk0200cf88 *) a0) != 0) {
+    if (func_02039268(a0) != 0) {
         return 1;
     }
-    if (func_ov003_021985b0(a0, (struct Unk021249c8 *) v1, a0->mUnk_488) == 0) {
-        func_0203e5e8((struct Unk0200cf88 *) a0, (s16) (func_02038588(a0, func_02027eb8(a0, 1)) + 0x3c0));
+    if (func_ov003_021985b0((struct Unk02027f7c *) a0, (struct Unk021249c8 *) v1, a0->mUnk_488) == 0) {
+        func_0203e5e8(a0, (s16) (func_02038588(a0, func_02027eb8(a0, 1)) + 0x3c0));
         return 1;
     }
     v5 = func_02038588(a0, func_02027eb8(a0, 0));
     if (v5 > 2) {
         v5 = 2;
     }
-    func_0203e5e8((struct Unk0200cf88 *) a0, (s16) (v5 + 0x3c7));
+    func_0203e5e8(a0, (s16) (v5 + 0x3c7));
     return 1;
 }
 

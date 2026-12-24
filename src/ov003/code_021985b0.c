@@ -11,7 +11,7 @@
 #include "code_020a6d78.h"
 
 // non-matching: regs: 3 words differ (first +0x18)
-s32 func_ov003_02198730(struct Unk020138fc *a0, struct Unk0202a610 *a1) {
+s32 func_ov003_02198730(struct Unk0200cf88 *a0, struct Unk0202a610 *a1) {
     s32 v1;
     s32 v2;
 
@@ -27,11 +27,11 @@ s32 func_ov003_02198730(struct Unk020138fc *a0, struct Unk0202a610 *a1) {
             func_02027e54((struct Unk02014188 *) a0, 4, 0x32);
         }
     }
-    func_0203e5e8((struct Unk0200cf88 *) a0, (s16) (func_02038588(a0, func_02027eb8(a0, 4)) + 0x3ba));
+    func_0203e5e8(a0, (s16) (func_02038588(a0, func_02027eb8(a0, 4)) + 0x3ba));
     return 1;
 }
 
-s32 func_ov003_021986f8(void *a0) {
+s32 func_ov003_021986f8(struct Unk0200cf88 *a0) {
     func_0203e5e8(a0, (s16) (func_020383b0(a0) + 0x3d1));
     return 1;
 }

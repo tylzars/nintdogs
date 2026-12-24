@@ -11,7 +11,7 @@ void func_ov003_02180ff4(struct Unk0200cf88 *a0) {
 
     v1 = func_02028114(a0);
     v2 = ((s64) v1 * 0x102 + 0x800);
-    func_ov003_02181b3c(a0, 2, 0xf1, 0x1e, 0x31, (s32) (v2 >> 12));
+    func_ov003_02181b3c(a0, 2, 0xf1, 0x1e, 0x31, v2 >> 12);
 }
 
 void func_ov003_02180f84(struct Unk0200cf88 *a0) {

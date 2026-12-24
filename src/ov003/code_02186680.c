@@ -80,7 +80,7 @@ void func_ov003_02186e50(struct Unk0200cf88 *a0, s32 a1, s32 a2) {
     s32 v19;
     struct Unk0214da84 *v20;
     s32 v21;
-    struct Unkov003_02186e50Z b0;
+    struct Unk021399dc b0;
     struct Unk020285d8B b12;
 
     func_02027ed0(a0, 5, 0xa);
@@ -105,7 +105,7 @@ void func_ov003_02186e50(struct Unk0200cf88 *a0, s32 a1, s32 a2) {
     }
     func_ov003_02189b1c(a0);
     a0->mUnk_b9 = 1;
-    v5 = (s16) a2 * (s16) 0xc;
+    v5 = (s16) a2 * 0xc;
     v6 = &a0->mUnk_2f4;
     v7 = &a0->mUnk_3c0;
     b0.mUnk_00 = data_02159e94->mUnk_1c->mUnk_48;
@@ -119,18 +119,18 @@ void func_ov003_02186e50(struct Unk0200cf88 *a0, s32 a1, s32 a2) {
     v13 = (s32) (((s64) v11 * v11 + 0x800) >> 12) +
           ((s32) (((s64) v12 * v12 + 0x800) >> 12) + (s32) (((s64) v10 * v10 + 0x800) >> 12));
     v14 = func_02028120((struct Unk02027b28 *) a0);
-    v15 = (s32) (((s64) v14 * 0x19a0 + 0x800) >> 12);
+    v15 = ((s64) v14 * 0x19a0 + 0x800) >> 12;
     if (v13 < (s32) (((s64) v15 * v15 + 0x800) >> 12)) {
         func_01ff832c(func_02067ca0(v15, FX_Sqrt(v13)), (Vec3 *) &b12, (Vec3 *) &a0->mUnk_2dc, (Vec3 *) v9);
     }
     v16 = func_02028120((struct Unk02027b28 *) a0);
-    func_01ff832c((s32) (((s64) v16 * -0x280a + 0x800) >> 12), (Vec3 *) &b0, (Vec3 *) &a0->mUnk_2a0, (Vec3 *) &b12);
+    func_01ff832c(((s64) v16 * -0x280a + 0x800) >> 12, (Vec3 *) &b0, (Vec3 *) &a0->mUnk_2a0, (Vec3 *) &b12);
     func_020dc53c(data_0214da80, &a0->mUnk_3b4, &b12);
     if ((reg_GX_POWCNT & 0x8000) >> 0xf == 0) {
         v17 = func_02028120((struct Unk02027b28 *) a0);
         v18 = func_02028120((struct Unk02027b28 *) a0);
-        v19 = (s32) (((s64) v18 * v17 + 0x800) >> 12);
-        if (func_020dc448((struct Unk020dc448 *) data_0214da80, v8, (s32) (((s64) v19 * 0x334 + 0x800) >> 12)) != 0) {
+        v19 = ((s64) v18 * v17 + 0x800) >> 12;
+        if (func_020dc448((struct Unk020dc448 *) data_0214da80, v8, ((s64) v19 * 0x334 + 0x800) >> 12) != 0) {
             if (func_02029874(a0, a1) != 0) {
                 return;
             }

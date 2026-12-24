@@ -31,22 +31,22 @@ void func_ov003_0218c7d0(struct Unk0200cf88 *a0) {
     func_ov003_0219687c(a0, func_020350fc(a0));
 }
 
-s32 func_ov003_0218c730(struct Unk020138fc *a0) {
+s32 func_ov003_0218c730(struct Unk0200cf88 *a0) {
     s32 v1;
 
-    v1 = func_0203820c(a0);
+    v1 = func_0203820c((struct Unk020138fc *) a0);
     switch (v1) {
         case 0:
-            func_0203e5e8((struct Unk0200cf88 *) a0, 0x30a);
+            func_0203e5e8(a0, 0x30a);
             return 1;
         case 1:
-            func_0203e5e8((struct Unk0200cf88 *) a0, 0x30c);
+            func_0203e5e8(a0, 0x30c);
             return 1;
         case 2:
-            func_0203e5e8((struct Unk0200cf88 *) a0, 0x30d);
+            func_0203e5e8(a0, 0x30d);
             return 1;
         case 3:
-            func_0203e5e8((struct Unk0200cf88 *) a0, 0x30e);
+            func_0203e5e8(a0, 0x30e);
             return 1;
         default:
             return 0;
@@ -80,7 +80,7 @@ s32 func_ov003_0218c67c(struct Unk0200cf88 *a0) {
 }
 
 // non-matching: size: 24 bytes larger (0x294 vs 0x27c); 39 words differ (first +0x10)
-s32 func_ov003_0218c400(void *a0, s32 a1) {
+s32 func_ov003_0218c400(struct Unk0200cf88 *a0, s32 a1) {
     s32 v1;
     s32 v2;
     struct Unk0214da84 *v3;

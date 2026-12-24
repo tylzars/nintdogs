@@ -295,11 +295,11 @@ void func_02034fc0(struct Unk020138fc *a0) {
     a0->mUnk_2a8 = (s16) v2->mUnk_00[v1 + 1] * (s16) 0xc + a0->mUnk_2a8;
     v3 = a0->mUnk_ea;
     if (v3 >= 0x35e && v3 <= 0x37b) {
-        func_ov003_0218c730(a0);
+        func_ov003_0218c730((struct Unk0200cf88 *) a0);
         return;
     }
     if (v3 >= 0x386 && v3 <= 0x39b) {
-        func_ov003_0218c730(a0);
+        func_ov003_0218c730((struct Unk0200cf88 *) a0);
         return;
     }
     if (v3 < 0x413) {
@@ -312,7 +312,7 @@ void func_02034fc0(struct Unk020138fc *a0) {
     if (v4 == 0) {
         return;
     }
-    func_ov003_02198730(a0, v4);
+    func_ov003_02198730((struct Unk0200cf88 *) a0, v4);
 }
 
 void func_02034f60(void) {

@@ -275,7 +275,7 @@ void func_02013a6c(struct Unk02025bfc *a0) {
     }
     a0->mUnk_104 = 0;
     func_02027f30((struct Unk02027aac *) a0, 2, 0);
-    func_ov003_0218c730((struct Unk020138fc *) a0);
+    func_ov003_0218c730((struct Unk0200cf88 *) a0);
 }
 
 void func_02013a2c(struct Unk02025bfc *a0) {
@@ -284,7 +284,7 @@ void func_02013a2c(struct Unk02025bfc *a0) {
     }
     a0->mUnk_104 = 0;
     func_02027f30((struct Unk02027aac *) a0, 2, 0);
-    func_ov003_0218c730((struct Unk020138fc *) a0);
+    func_ov003_0218c730((struct Unk0200cf88 *) a0);
 }
 
 void func_020138fc(struct Unk02012dc8 *a0) {
@@ -297,7 +297,7 @@ void func_020138fc(struct Unk02012dc8 *a0) {
     } else {
         a0->mUnk_104 = 0;
         func_02027f30((struct Unk02027aac *) a0, 2, 0);
-        func_ov003_0218c730((struct Unk020138fc *) a0);
+        func_ov003_0218c730((struct Unk0200cf88 *) a0);
         v1 = 1;
     }
     if (a0->mUnk_152 == 0x113 && func_0203547c(a0, 0x13) != 0 && func_02027f68(a0, 7) >> 9 < 5 &&
