@@ -44,60 +44,50 @@ struct Unk0215a080 **func_0211da1c(void) {
     return &data_0215a080;
 }
 
-// non-matching: size: 4 bytes smaller (0x124 vs 0x128); 24 words differ (first +0x4)
-void func_0211d8f4(s32 a0, s32 a1, s32 *a2, s32 *a3) {
-    s8 *v1;
+static inline u16 func_0211d8f4_inline(u16 a0) {
+    struct Unk0215a080 *v1;
     s32 v2;
-    s32 v3;
-    s8 *v4;
-    s32 v5;
-    s32 v6;
-    struct Unk0215a080 *v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    u8 *v11;
-    struct Unk021249c8 *v12;
-    s32 v13;
 
-    v1 = data_021318c4[a0].mUnk_00[0];
+    v1 = data_0215a080;
+    v2 = v1->mUnk_254 * 0x10dcd + 1;
+    v1->mUnk_254 = v2;
+    return (u32) (a0 * (u16) v2) >> 0x10;
+}
+
+static inline s32 func_0211d8f4_inline2(s32 a0, s32 a1) {
+    s8(*v1)[8];
+    s32 v3;
+    s32 v2;
+
+    v1 = data_021318c4[a0].mUnk_00;
     v2 = 0;
-    v3 = 0;
-    v4 = v1 + (a1 << 3);
-    do {
-        v3++;
-        v5 = *v4;
-        v4++;
-        if (v5 >= 0) {
+    for (v3 = 0; v3 < 8; v3++) {
+        if (v1[a1][v3] >= 0) {
             v2++;
         }
-    } while (v3 < 8);
-    if (v2 == 0) {
-        v6 = -1;
-    } else {
-        v7 = data_0215a080;
-        v8 = v7->mUnk_254 * 0x10dcd + 1;
-        v7->mUnk_254 = v8;
-        v6 = v1[(u16) ((u32) ((u16) v2 * (u16) v8) >> 0x10) + (a1 << 3)];
     }
-    *a2 = v6;
+    if (v2 == 0) {
+        return -1;
+    }
+    return v1[a1][func_0211d8f4_inline(v2)];
+}
+
+void func_0211d8f4(s32 a0, s32 a1, s32 *a2, s32 *a3) {
+    s32 v9;
+    u8 *v11;
+    struct Unk021249c8 *v12;
+
+    *a2 = func_0211d8f4_inline2(a0, a1);
     if (*a2 == -1) {
         return;
     }
     *a3 = -1;
-    v9 = 0;
-    v10 = data_0213187c.mUnk_00[a1];
-    if (v10 <= 0) {
-        return;
-    }
-    v11 = &data_0213187c.mUnk_00[a1];
-    do {
+    v11 = data_0213187c.mUnk_00;
+    for (v9 = 0; v9 < v11[a1]; v9++) {
         v12 = data_0215a080->mUnk_50[a1][*a2].mUnk_00[v9];
         if (v12 != 0 && (v12->mUnk_01 & 1) != 0) {
             *a3 = v9;
-            v9 = *v11;
+            v9 = v11[a1];
         }
-        v9++;
-        v13 = *v11;
-    } while (v9 < v13);
+    }
 }

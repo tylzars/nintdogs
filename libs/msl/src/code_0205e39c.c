@@ -103,38 +103,38 @@ void func_0205e51c(s32 a0) {
     func_0205e3e8(a0);
 }
 
-// non-matching: size, frame: 8 bytes smaller (0x12c vs 0x134); 34 words differ (first +0x0)
-void func_0205e3e8(void) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+static inline u32 func_0205e3e8_inline(void) {
+    return gThreadSystem.mUnk_08->mId;
+}
 
-    if (func_0207ffb4((struct Unk0207ffb4Z *) ((s32) data_0214dbe0)) == 0) {
-        *(s32 *) ((u8 *) data_0214db98) = *(s32 *) ((u8 *) *(s32 *) ((u8 *) &gThreadSystem + 8) + 0x6c);
-        *(s32 *) ((u8 *) data_0214dbbc) = 1;
-    } else if (*(s32 *) ((u8 *) data_0214db98) == *(s32 *) ((u8 *) *(s32 *) ((u8 *) &gThreadSystem + 8) + 0x6c)) {
-        (*(s32 *) ((u8 *) data_0214dbbc))++;
+static inline void func_0205e3e8_inline2(s32 a0) {
+    if (func_0207ffb4((struct Unk0207ffb4Z *) &data_0214dbe0[a0]) == 0) {
+        data_0214db98[a0] = gThreadSystem.mUnk_08->mId;
+        data_0214dbbc[a0] = 1;
+    } else if (data_0214db98[a0] == func_0205e3e8_inline()) {
+        data_0214dbbc[a0]++;
     } else {
-        LockMutex((OSMutex *) ((s32) data_0214dbe0));
-        *(s32 *) ((u8 *) data_0214db98) = *(s32 *) ((u8 *) *(s32 *) ((u8 *) &gThreadSystem + 8) + 0x6c);
-        *(s32 *) ((u8 *) data_0214dbbc) = 1;
+        LockMutex(&data_0214dbe0[a0]);
+        data_0214db98[a0] = gThreadSystem.mUnk_08->mId;
+        data_0214dbbc[a0] = 1;
     }
-    while (*(s32 *) ((u8 *) data_0214da90) > 0) {
-        v1 = *(s32 *) ((u8 *) data_0214da90) - 1;
-        v2 = *(s32 *) ((u8 *) data_0214da98 + (v1 << 2));
-        *(s32 *) ((u8 *) data_0214da90) = v1;
-        ((s32(*)()) v2)(v2, v1);
+}
+
+static inline void func_0205e3e8_inline3(s32 a0) {
+    if (--data_0214dbbc[a0] == 0) {
+        UnlockMutex(&data_0214dbe0[a0]);
     }
-    v3 = *(s32 *) ((u8 *) data_0214dbbc) - 1;
-    *(s32 *) ((u8 *) data_0214dbbc) = v3;
-    if (v3 == 0) {
-        UnlockMutex((OSMutex *) ((s32) data_0214dbe0));
+}
+
+void func_0205e3e8(void) {
+    func_0205e3e8_inline2(0);
+    while (data_0214da90 > 0) {
+        data_0214da98[--data_0214da90]();
     }
-    v4 = *(s32 *) ((u8 *) data_0214da88);
-    if (v4 != 0) {
-        ((s32(*)()) v4)();
-        *(s32 *) ((u8 *) data_0214da88) = 0;
+    func_0205e3e8_inline3(0);
+    if (data_0214da88 != 0) {
+        data_0214da88();
+        data_0214da88 = 0;
     }
     func_020638e8(fflush(0));
 }

@@ -23,14 +23,14 @@ struct Unk0207ffb4Z {
     /* 8 */ s32 mUnk_08;
 };
 
-extern u8 data_0214da88[];
+extern void (*data_0214da88)(void);
 extern s32 (*data_0214da8c)();
-extern u8 data_0214da90[];
+extern s32 data_0214da90;
 extern s32 data_0214da94;
-extern u8 data_0214da98[];
-extern u8 data_0214db98[];
-extern u8 data_0214dbbc[];
-extern u8 data_0214dbe0[];
+extern void (*data_0214da98[])(void);
+extern u32 data_0214db98[];
+extern s32 data_0214dbbc[];
+extern OSMutex data_0214dbe0[];
 extern struct Unk0206582cV gThreadSystem;
 
 void func_0205e3e8();

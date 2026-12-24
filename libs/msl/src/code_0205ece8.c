@@ -2,7 +2,6 @@
 #include "code_0205ede4.h"
 #include "code_0205ee34.h"
 
-// non-matching: size: strb vs ldr, and, bic, orr, and, rsb, lsl, ror, str; 88 bytes smaller (0x74 vs 0xcc)
 int func_0205ed18(char *a0, u32 a1, const char *a2, u8 *a3) {
     FormatPutTarget x1;
     int v1;
