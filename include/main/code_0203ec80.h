@@ -336,6 +336,68 @@ struct Unk020caa40 {
     /* 20 */ u16 mUnk_20;
 };
 
+struct Unk0203ec80L {
+    /* 0 */ s32 x;
+    /* 4 */ s32 y;
+    /* 8 */ s32 z;
+};
+
+struct Unk0203ec80K {
+    /* 00 */ s32 mUnk_00[12];
+};
+
+struct Unk0203ec80J {
+    /* 000 */ u8 pad_0[0x8f];
+    /* 08f */ u8 mUnk_8f[2];
+    /* 091 */ u8 mUnk_91[2];
+    /* 093 */ u8 pad_93[0x27];
+    /* 0ba */ u8 mUnk_ba[4];
+    /* 0be */ u8 mUnk_be[4];
+    /* 0c2 */ u8 mUnk_c2[4];
+    /* 0c6 */ u8 mUnk_c6[4];
+    /* 0ca */ u8 mUnk_ca[4];
+    /* 0ce */ u8 mUnk_ce[4];
+    /* 0d2 */ u8 pad_d2[0x1];
+    /* 0d3 */ u8 mUnk_d3[20];
+    /* 0e7 */ u8 pad_e7[0x4b];
+    /* 132 */ u16 mUnk_132[3];
+    /* 138 */ u16 mUnk_138[3];
+    /* 13e */ u8 pad_13e[0x2];
+    /* 140 */ u16 mUnk_140[2];
+    /* 144 */ u16 mUnk_144[2];
+    /* 148 */ u8 pad_148[0xa];
+    /* 152 */ u16 mUnk_152[4];
+    /* 15a */ u16 mUnk_15a[4];
+    /* 162 */ u16 mUnk_162[4];
+    /* 16a */ u16 mUnk_16a[4];
+    /* 172 */ u16 mUnk_172[4];
+    /* 17a */ u8 pad_17a[0x2];
+    /* 17c */ s32 mUnk_17c[4];
+    /* 18c */ u8 pad_18c[0x168];
+    /* 2f4 */ struct Unk0203ec80L mUnk_2f4[2];
+    /* 30c */ struct Unk0203ec80L mUnk_30c[2];
+    /* 324 */ struct Unk0203ec80L mUnk_324[2];
+    /* 33c */ u8 pad_33c[0x84];
+    /* 3c0 */ struct Unk0203ec80L mUnk_3c0[2];
+    /* 3d8 */ struct Unk0203ec80L mUnk_3d8[2];
+    /* 3f0 */ struct Unk0203ec80L mUnk_3f0[2];
+    /* 408 */ struct Unk0203ec80L mUnk_408[2];
+    /* 420 */ u8 pad_420[0x18];
+    /* 438 */ s32 mUnk_438[2];
+    /* 440 */ s32 mUnk_440[2];
+    /* 448 */ s32 mUnk_448[2];
+    /* 450 */ u8 pad_450[0x14];
+    /* 464 */ s32 mUnk_464[8];
+    /* 484 */ u8 pad_484[0x108];
+    /* 58c */ struct Unk0203ec80K mUnk_58c[2];
+    /* 5ec */ struct Unk0203ec80K mUnk_5ec[2];
+    /* 64c */ struct Unk0203ec80K mUnk_64c[2];
+    /* 6ac */ struct Unk0203ec80K mUnk_6ac[2];
+    /* 70c */ struct Unk0203ec80K mUnk_70c[2];
+    /* 76c */ u8 pad_76c[0xa0];
+    /* 80c */ s32 mUnk_80c[3];
+};
+
 s32 MTX_Scale43_(u8 *a0, s32 a1, s32 a2, s32 a3);
 extern s32 (*data_02135cc4[])();
 extern s32 data_02139a48;
