@@ -1760,6 +1760,7 @@ libs/NitroSystem/g3d/src/code_0207c080.c:
 // provisional: file name and boundaries
 libs/NitroSystem/g3d/src/code_0207c208.c:
     .text       start:0x0207c208 end:0x0207c5b4
+    .data       start:0x0213cd70 end:0x0213cd80
 
 // provisional: file name and boundaries
 libs/NitroSystem/gfd/src/frame_texture_vram_alloc.c:
@@ -3192,6 +3193,8 @@ src/main/code_020d0928.c:
 // provisional: file name and boundaries
 src/main/code_020d154c.c:
     .text       start:0x020d154c end:0x020d21e4
+    .rodata     start:0x02130e50 end:0x02130ea4
+    .data       start:0x02143c10 end:0x02143c58
 
 // provisional: file name and boundaries
 src/main/code_020d21e4.c:
@@ -3691,6 +3694,8 @@ src/main/code_0210b1c0.c:
 // provisional: file name and boundaries
 src/main/code_0210b39c.c:
     .text       start:0x0210b39c end:0x0210c990
+    .rodata     start:0x02131664 end:0x02131674
+    .data       start:0x02149f38 end:0x0214a008
 
 // provisional: file name and boundaries
 src/main/code_0210c990.c:
@@ -3850,6 +3855,8 @@ src/main/code_0211a140.c:
 // provisional: file name and boundaries
 src/main/code_0211a420.c:
     .text       start:0x0211a420 end:0x0211ae24
+    .data       start:0x0214b300 end:0x0214b324
+    .bss        start:0x0215a07c end:0x0215a080
 
 // provisional: file name and boundaries
 src/main/code_0211ae24.c:
@@ -3886,6 +3893,7 @@ src/main/code_0211e104.c:
 // provisional: file name and boundaries
 src/main/code_0211e344.c:
     .text       start:0x0211e344 end:0x0211fa88
+    .data       start:0x0214b68c end:0x0214b7e4
 
 // provisional: file name and boundaries
 src/main/code_0211fa88.c:

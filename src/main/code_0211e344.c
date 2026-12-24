@@ -50,20 +50,6 @@
 #include "main/code_02107b64.h"
 #include "vram_transfer_queue.h"
 
-struct Unk02145f98B data_0214b6a8 = {0,
-                                     'nfo@',
-                                     'OpPI',
-                                     (s32(*)()) func_0211f270,
-                                     (s32(*)()) func_0211f26c,
-                                     (s32(*)()) func_0211f268,
-                                     (s32(*)()) func_0211e344,
-                                     (s32(*)()) func_0211e1ac,
-                                     (s32(*)()) func_0211e1a8,
-                                     (s32(*)()) func_0211e1a4,
-                                     (s32(*)()) func_0211e178,
-                                     (s32(*)()) func_0211e174,
-                                     (s32(*)()) func_0211e158};
-
 void func_0211f270(struct Unk0211fa88 *a0) {
     NNSG2dBinaryFileHeader *v2;
     void *v3;
@@ -304,6 +290,20 @@ void func_0211f270(struct Unk0211fa88 *a0) {
     a0->mUnk_04 = a0->mUnk_00;
     func_0211fa88(a0);
 }
+
+struct Unk02145f98B data_0214b6a8 = {0,
+                                     'nfo@',
+                                     'OpPI',
+                                     (s32(*)()) func_0211f270,
+                                     (s32(*)()) func_0211f26c,
+                                     (s32(*)()) func_0211f268,
+                                     (s32(*)()) func_0211e344,
+                                     (s32(*)()) func_0211e1ac,
+                                     (s32(*)()) func_0211e1a8,
+                                     (s32(*)()) func_0211e1a4,
+                                     (s32(*)()) func_0211e178,
+                                     (s32(*)()) func_0211e174,
+                                     (s32(*)()) func_0211e158};
 
 void func_0211f26c(void) {}
 

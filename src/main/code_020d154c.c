@@ -23,9 +23,17 @@
 #include "reset_interrupts_halt_5.h"
 #include "main/data_021314d4.h"
 
+static char data_02143c10[] = "Dog";
+static char data_02143c14[] = "Voice";
+static char data_02143c34[] = "HotelDog";
+static char data_02143c28[] = "SoundCol";
+static char data_02143c40[] = "HotelSC ";
+static char data_02143c1c[] = "Friend  ";
+static char data_02143c4c[] = "Registory";
+
 const struct Unk020d17a8Y data_02130e50[7] = {
-    {"Registory", 0x6b0, 1}, {"Dog", 0x900, 1},         {"SoundCol", 0x188, 0x14}, {"Voice", 0x4e44, 1},
-    {"HotelDog", 0x900, 1},  {"HotelSC ", 0x188, 0x14}, {"Friend  ", 0x2014, 1}};
+    {data_02143c4c, 0x6b0, 1}, {data_02143c10, 0x900, 1},    {data_02143c28, 0x188, 0x14}, {data_02143c14, 0x4e44, 1},
+    {data_02143c34, 0x900, 1}, {data_02143c40, 0x188, 0x14}, {data_02143c1c, 0x2014, 1}};
 
 static inline void func_020d1bd4_inline(struct Unk020ce674 *a0, s64 a1) {
     enum { func_020d1bd4_enum = -1 } v1;

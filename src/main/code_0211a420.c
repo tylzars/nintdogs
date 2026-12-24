@@ -35,7 +35,7 @@
 #include "code_02080ba4.h"
 #include "code_02080b4c.h"
 
-struct Unk0215a07c *data_0215a07c;
+struct Unk0215a07c *data_0215a07c = NULL;
 
 void func_0211ade8(void) {
     if (data_02159eb4->mUnk_bc != 5) {

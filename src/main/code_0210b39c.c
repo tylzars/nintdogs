@@ -53,8 +53,6 @@
 #include "code_020b2a54.h"
 #include "fixed_divide_and_square_root.h"
 
-const u8 data_02131664[16] = "Toy_a_neji";
-
 void func_0210c938(struct Unk020a7400 *a0) {
     s32 v1;
 
@@ -446,7 +444,25 @@ void func_0210c014(struct Unk021249c8 *a0) {
     a0->mUnk_bc.z = func_0210c014_inline(v1->mUnk_28.z, b0.z, v2);
 }
 
-static inline void func_0210b9e8_inline(struct Unk021249c8 *a0);
+static inline void func_0210b9e8_inline(struct Unk021249c8 *a0) {
+    struct Unk0210c360B *v1 = a0->mUnk_214;
+    s32 b0[11] = {0x19a, 0x334, 0x59b, 0x8cf, 0xb36, 0xcd0, 0xe6a, 0x1004, 0x1004, 0x1004, 0x1004};
+    s32 v2 = b0[v1->mUnk_04 / v1->mUnk_08];
+
+    v1->mUnk_04 -= v2;
+    if (v1->mUnk_04 < 0x78000) {
+        a0->mUnk_8c.mUnk_1a = 1;
+    }
+    if (v1->mUnk_04 < 0) {
+        v1->mUnk_04 = 0;
+        a0->mUnk_8c.mUnk_1a = 2;
+    }
+    if (v1->mUnk_04 > 0) {
+        func_0208d030(v2);
+    } else {
+        func_0208d030(0);
+    }
+}
 
 static inline void func_0210bd2c_inline(struct Unk021249c8 *a0) {
     s32 v1;
@@ -534,25 +550,7 @@ void func_0210bd2c(struct Unk021249c8 *a0) {
                   (s32(*)()) func_0210c4f0, (s32(*)()) func_0210c4d4, (s32(*)()) func_0210c4b4);
 }
 
-static inline void func_0210b9e8_inline(struct Unk021249c8 *a0) {
-    struct Unk0210c360B *v1 = a0->mUnk_214;
-    s32 b0[11] = {0x19a, 0x334, 0x59b, 0x8cf, 0xb36, 0xcd0, 0xe6a, 0x1004, 0x1004, 0x1004, 0x1004};
-    s32 v2 = b0[v1->mUnk_04 / v1->mUnk_08];
-
-    v1->mUnk_04 -= v2;
-    if (v1->mUnk_04 < 0x78000) {
-        a0->mUnk_8c.mUnk_1a = 1;
-    }
-    if (v1->mUnk_04 < 0) {
-        v1->mUnk_04 = 0;
-        a0->mUnk_8c.mUnk_1a = 2;
-    }
-    if (v1->mUnk_04 > 0) {
-        func_0208d030(v2);
-    } else {
-        func_0208d030(0);
-    }
-}
+const u8 data_02131664[16] = "Toy_a_neji";
 
 void func_0210bcb8(struct Unk020aff08 *a0) {
     func_020aff08(a0, a0->mUnk_f8, a0->mUnk_fc, a0->mUnk_108, func_020b1d6c(a0->mUnk_a0, a0->mUnk_f8),

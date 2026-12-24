@@ -84,11 +84,6 @@ struct Unkov004_0215b240Z {
     /* 0 */ struct Unkov004_0216df5cB mUnk_00;
 };
 
-extern struct Unkov004_0216df5cB data_ov004_0216df6c;
-extern struct Unkov004_0216df5cB data_ov004_0216df7c;
-extern struct Unkov004_0216df5cB data_ov004_0216dfac;
-extern struct Unkov004_0216df5cB data_ov004_0216dfbc;
-
 void func_ov004_0215ad34(void);
 void func_ov004_0215af28(void);
 void func_ov004_0215b240(void);
