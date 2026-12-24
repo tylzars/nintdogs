@@ -12,7 +12,7 @@
 #include "registers.h"
 
 // non-matching: size, frame: 8 bytes smaller (0x93c vs 0x944); 214 words differ (first +0x4)
-s32 func_020d3bb0(s32 a0) {
+s32 func_020d3bb0(struct Unk0209d90cW *a0) {
     s32 v1;
     u16 *v2;
     s32 v3;
@@ -308,7 +308,7 @@ s32 func_020d3bb0(s32 a0) {
     MIi_CpuCopy16((void *) (*(s32 *) ((u8 *) *(s32 *) ((u8 *) a0 + 0x18) + 0xc) + 0x1c0), (void *) ((s32) a0 + 0x1c),
                   0x40);
     if (*(s16 *) ((u8 *) a0 + 0x74) != 0) {
-        NNS_GfdRegisterNewVramTransferTask(0xf, 0x1c0, (void *) (a0 + 0x1c), 0x40);
+        NNS_GfdRegisterNewVramTransferTask(0xf, 0x1c0, (void *) ((s32) a0 + 0x1c), 0x40);
     } else {
         NNS_GfdRegisterNewVramTransferTask(0x1f, 0x1c0, (void *) ((s32) a0 + 0x1c), 0x40);
     }

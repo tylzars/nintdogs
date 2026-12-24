@@ -47,6 +47,8 @@ struct Unk020b89fcS {
 struct Unk020b89fcU {
     /* 0 */ s32 pad_00[2];
     /* 8 */ s32 (*mUnk_08)();
+    /* c */ s32 pad_0c[3];
+    /* 18 */ s32 (*mUnk_18)(s32);
 };
 
 struct Unk020b89fcV {
