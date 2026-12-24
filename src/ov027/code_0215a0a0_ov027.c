@@ -30,6 +30,8 @@
 #include "main/code_020cbdac.h"
 #include "main/code_020d21e4.h"
 
+const struct Unk020861a4Z data_ov027_0215a600 = {0x80};
+const struct Unk020861a4Z data_ov027_0215a604 = {0xa};
 u16 data_ov027_0215a628[16] = {0, 0, 0x1f, 0x3e0, 0x7c00};
 struct Unkov027_0215a308Y *data_ov027_0215a660;
 
@@ -125,10 +127,14 @@ void func_ov027_0215a24c(void) {
 
     func_020ca618((struct Unk02159e2c *) data_ov027_0215a660->mUnk_00);
     {
-        const struct Unk020861a4Z v1 = {0x80};
-        const struct Unk020861a4Z v2 = {0xa};
+        struct {
+            struct Unk020861a4Z mUnk_00;
+            struct Unk020861a4Z mUnk_02;
+        } v1;
 
-        func_020cacf0(b28, data_02159e5c, data_ov027_0215a660->mUnk_04, v1, v2, 1, 1,
+        v1.mUnk_00 = data_ov027_0215a600;
+        v1.mUnk_02 = data_ov027_0215a604;
+        func_020cacf0(b28, data_02159e5c, data_ov027_0215a660->mUnk_04, v1.mUnk_00, v1.mUnk_02, 1, 1,
                       func_020cbbe8((struct Unk020cb9f8 *) data_02159e30->mUnk_28, 0x27d8, 0), 1, 0);
     }
 }
