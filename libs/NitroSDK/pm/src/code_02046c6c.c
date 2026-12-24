@@ -205,7 +205,7 @@ void func_02047024(struct DogObject *a0) {
     s32 v1;
 
     v1 = func_02028114(a0);
-    func_02025254(a0, 9, (s32) ((((s64) v1 << 9) + 0x800) >> 12));
+    func_02025254(a0, 9, MUL_FIXED12_ROUNDED(v1, 0x200));
     if (func_0204722c(a0, 1) != 0) {
         return;
     }

@@ -66,7 +66,7 @@
 
 struct Unk0214cf5cB *data_0214cf5c;
 
-s32 data_0214cf54;
+BOOL data_0214cf54;
 NNSG2dPaletteData *data_0214cf58;
 
 u8 data_0214cf60[128];
@@ -97,10 +97,10 @@ void func_02006074(s32 *a0, char *a1, char *a2) {
     data_0214cf58 = func_02006b68(v4);
 }
 
-s32 *func_02006018(void) {
+BOOL *func_02006018(void) {
     GX_LoadBG1Char(data_0214cf5c->mUnk_14, 0, 0xc00);
     GX_LoadBGPltt(data_0214cf58->mRawData, 0x1e0, 6);
-    data_0214cf54 = 1;
+    data_0214cf54 = TRUE;
     return &data_0214cf54;
 }
 
@@ -112,7 +112,7 @@ void func_02005fd4(void) {
 }
 
 void func_02005fc0(void) {
-    data_0214cf54 = 0;
+    data_0214cf54 = FALSE;
 }
 
 void func_02005f74(void) {

@@ -26,20 +26,8 @@ void func_02015910(struct DogObject *a0);
 void func_02015a0c(struct DogObject *a0);
 void func_02015b08(struct DogObject *a0);
 
-struct Unk020142a4Y;
-struct Unk02014da4Y;
 struct Unk020cf098;
 struct Unk0202812cC;
-
-struct Unk020142a4Y {
-    /* 0 */ u8 pad_00[0x2];
-    /* 2 */ u16 mUnk_02;
-};
-
-struct Unk02014da4Y {
-    /* 00 */ s32 pad_00[36];
-    /* 90 */ s16 mUnk_90;
-};
 
 extern struct Unk02139a24 data_02139a24;
 extern void (*data_02139a0c[])();
@@ -180,7 +168,6 @@ void func_0201c964(struct DogObject *a0);
 #include "code_020033f8.h"
 #include "main/code_020c9720.h"
 
-struct Unk0201d580Z;
 struct Unk02073888B;
 struct Unk02085ce8;
 struct Unk02085ce8B;
@@ -195,13 +182,6 @@ struct CellLayer;
 struct Unk0210309cY;
 struct Unk0210309cZ;
 struct RectTable;
-
-struct Unk0201d580Z {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u8 pad_06[0x2];
-    /* 08 */ Vec3 mUnk_08;
-};
 
 struct Unk02085ce8B {
     /* 00 */ s16 mUnk_00 : 12;

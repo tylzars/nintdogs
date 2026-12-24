@@ -5,12 +5,6 @@
 #include "code_02007de4.h"
 
 struct DogObject;
-struct Unkov004_021627ccX;
-
-struct Unkov004_021627ccX {
-    /* 0 */ Vec3 mUnk_00;
-    /* c */ s32 pad_0c[1];
-};
 
 void func_ov004_0216279c(void);
 s32 func_ov004_021627b0(void);

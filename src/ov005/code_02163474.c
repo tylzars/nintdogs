@@ -103,7 +103,7 @@ void func_ov005_02163ebc(struct ItemObject *a0) {
     s32 v9;
     s32 v6;
 
-    v1 = (struct Unkov005_02163ebc *) a0->mWork;
+    v1 = a0->mWork;
     func_020a7470(a0);
     v1->mUnk_00 = func_020c2b8c(-1);
     a0->mHitRadius =
@@ -149,7 +149,7 @@ void func_ov005_02163e70(struct ItemObject *a0) {
 }
 
 void func_ov005_02163d34(struct ItemObject *a0) {
-    struct Unkov005_021639d8 *v1;
+    struct Unkov005_02163ebc *v1;
     void *v2;
     s32 v4;
     s32 v6;
@@ -183,7 +183,7 @@ void func_ov005_02163d34(struct ItemObject *a0) {
 }
 
 void func_ov005_021639d8(struct ItemObject *a0) {
-    struct Unkov005_021639d8 *v1;
+    struct Unkov005_02163ebc *v1;
     void *v2;
     s32 v4;
     s32 v5;

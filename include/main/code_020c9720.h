@@ -22,7 +22,7 @@ struct Unk0210efa4B;
 
 struct Unk020c9e1c {
     /* 00 */ struct ObjectNode mUnk_00;
-    /* 1c */ struct Unk0200657c mUnk_1c;
+    /* 1c */ NNSFndLink mUnk_1c;
     /* 24 */ u16 mUnk_24;
     /* 26 */ u16 mUnk_26;
     /* 28 */ u16 mUnk_28;
@@ -50,7 +50,7 @@ struct Unk020c9990X {
 
 struct Unk020c9f94 {
     /* 00 */ struct ObjectNode mUnk_00;
-    /* 1c */ struct Unk0200657c mUnk_1c;
+    /* 1c */ NNSFndLink mUnk_1c;
     /* 24 */ s32 mUnk_24;
     /* 28 */ u16 mUnk_28;
     /* 2a */ s16 mUnk_2a;
@@ -60,7 +60,7 @@ struct Unk020c9f94 {
 
 struct Unk020c9f38 {
     /* 00 */ struct ObjectNode mUnk_00;
-    /* 1c */ struct Unk0200657c mUnk_1c;
+    /* 1c */ NNSFndLink mUnk_1c;
 };
 
 extern s16 data_02142be8;

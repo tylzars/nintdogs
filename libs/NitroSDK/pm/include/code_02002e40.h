@@ -95,24 +95,8 @@ void func_02003110(void);
 void func_02003250(struct Unk02003250Z *a0);
 void func_0200313c(void);
 
-struct Unk0200493c;
-struct Unk0200493cB;
 struct Unk02004f00;
 struct Unk02004f00B;
-
-struct Unk0200493cB {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ u16 mUnk_04;
-    /* 6 */ u16 mUnk_06;
-    /* 8 */ u16 mUnk_08;
-    /* a */ u16 mUnk_0a;
-};
-
-struct Unk0200493c {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ struct Unk0200493cB mUnk_04;
-};
 
 struct Unk02004f00B {
     /* 0 */ u16 mUnk_00;
@@ -140,15 +124,12 @@ struct RectTable;
 struct Unk020cb9f8;
 struct Unk020fbde0;
 struct Unk020cb9f8B;
-struct Unk02003798;
-struct Unk02003798Z;
 struct Unk02003970;
 struct Unk02003fa4X;
 struct Unk020042d8Z;
 struct Unk02005988;
 struct Unk02073accY;
 struct Unk02006cb4;
-struct Unk0207d3c8;
 struct Unk0207e314;
 struct Unk02085ce8;
 struct Unk0209d824;
@@ -192,23 +173,11 @@ struct TextBoxPool;
 struct PanelState;
 struct Console;
 
-struct Unk02003798 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 pad_04[0x28];
-    /* 2c */ struct Unk0207d3c8 *mUnk_2c;
-};
-
-struct Unk02003798Z {
+struct Unk02003970 {
     /* 0 */ u16 mUnk_00;
     /* 2 */ u16 mUnk_02;
     /* 4 */ s32 mUnk_04;
     /* 8 */ s32 pad_08[1];
-};
-
-struct Unk02003970 {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u8 pad_02[0x2];
-    /* 4 */ s32 mUnk_04;
 };
 
 struct Unk02003fa4X {
@@ -230,12 +199,29 @@ struct Unk020042d8Z {
 
 struct Unk020054dcB;
 
-struct Unk02005690 {
-    /* 00 */ u16 mUnk_00[4];
+struct Unk02005e08;
+
+struct Unk02005e08 {
+    /* 00 */ u16 mUnk_00;
+    /* 02 */ u16 mUnk_02;
+    /* 04 */ u16 mUnk_04;
+    /* 06 */ u16 mUnk_06;
     /* 08 */ u16 mUnk_08;
     /* 0a */ u16 mUnk_0a;
     /* 0c */ u16 mUnk_0c;
-    /* 0e */ u16 mUnk_0e[13];
+    /* 0e */ u16 mUnk_0e;
+    /* 10 */ u16 mUnk_10;
+    /* 12 */ u16 mUnk_12;
+    /* 14 */ u16 mUnk_14;
+    /* 16 */ u16 mUnk_16;
+    /* 18 */ u16 mUnk_18;
+    /* 1a */ u16 mUnk_1a;
+    /* 1c */ u16 mUnk_1c;
+    /* 1e */ u16 mUnk_1e;
+    /* 20 */ u16 mUnk_20;
+    /* 22 */ u16 mUnk_22;
+    /* 24 */ u16 mUnk_24;
+    /* 26 */ u16 mUnk_26;
 };
 
 struct Unk02005718 {
@@ -244,13 +230,13 @@ struct Unk02005718 {
     /* 10 */ struct Unk020042d8Z mUnk_10;
     /* 1e */ u8 pad_1e[0x2];
     /* 20 */ struct Unk02004f00 mUnk_20;
-    /* 30 */ struct Unk0200493c mUnk_30;
+    /* 30 */ struct Unk02004f00 mUnk_30;
     /* 40 */ s32 mUnk_40;
     /* 44 */ s32 mUnk_44;
 };
 
 struct Unk0200562c {
-    /* 00 */ struct Unk02005690 mUnk_00;
+    /* 00 */ struct Unk02005e08 mUnk_00;
     /* 28 */ s32 mUnk_28;
     /* 2c */ struct Unk02005718 mUnk_2c;
     /* 74 */ struct Unk020054dcB *mUnk_74;
@@ -282,12 +268,6 @@ struct Unk02006cb4 {
     /* 0 */ u16 mUnk_00;
     /* 2 */ u16 mUnk_02;
     /* 4 */ struct Unk02073accY *mUnk_04;
-};
-
-struct Unk0207d3c8 {
-    /* 00 */ u8 pad_00[0xc];
-    /* 0c */ struct Unk0207d3c8 *mUnk_0c;
-    /* 10 */ u8 mUnk_10[0x4];
 };
 
 struct Unk0207e314 {
@@ -873,9 +853,7 @@ struct Unk020054dcB {
 };
 
 struct Unk0200658cZ;
-struct Unk02005e08;
 struct Unk020062a4Z;
-struct Unk0200657c;
 struct Unk020067c8;
 struct TouchState;
 struct Unk0214d628B;
@@ -893,29 +871,6 @@ struct Unk0200658cZ {
     /* 06 */ u16 mUnk_06;
 };
 
-struct Unk02005e08 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u16 mUnk_0a;
-    /* 0c */ u16 mUnk_0c;
-    /* 0e */ u16 mUnk_0e;
-    /* 10 */ u16 mUnk_10;
-    /* 12 */ u16 mUnk_12;
-    /* 14 */ u16 mUnk_14;
-    /* 16 */ u16 mUnk_16;
-    /* 18 */ u16 mUnk_18;
-    /* 1a */ u16 mUnk_1a;
-    /* 1c */ u16 mUnk_1c;
-    /* 1e */ u16 mUnk_1e;
-    /* 20 */ u16 mUnk_20;
-    /* 22 */ u16 mUnk_22;
-    /* 24 */ u16 mUnk_24;
-    /* 26 */ u16 mUnk_26;
-};
-
 struct Unk020062a4Z {
     /* 00 */ u32 mUnk_00;
     /* 04 */ u32 mUnk_04;
@@ -924,11 +879,6 @@ struct Unk020062a4Z {
     /* 10 */ s32 pad_10[1];
     /* 14 */ u32 mUnk_14;
     /* 18 */ u16 mUnk_18;
-};
-
-struct Unk0200657c {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
 };
 
 struct Unk020067c8 {
@@ -977,7 +927,7 @@ struct Unk0214d628B {
     /* 38 */ s32 mUnk_38;
 };
 
-extern s32 data_0214cf54;
+extern BOOL data_0214cf54;
 extern u8 data_0214cf60[];
 extern u16 data_0214cfe0[];
 extern NNSG2dPaletteData *data_0214cf58;

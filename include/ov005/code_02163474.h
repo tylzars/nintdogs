@@ -14,10 +14,12 @@ struct Unkov005_02163fc4B;
 struct Unkov005_02164024B;
 
 struct Unkov005_02163ebc {
-    /* 0 */ s16 mUnk_00;
-    /* 2 */ u8 pad_02[0x2];
-    /* 4 */ struct Unk02081174 *mUnk_04;
-    /* 8 */ s32 mUnk_08;
+    /* 00 */ s16 mUnk_00;
+    /* 02 */ u8 pad_02[0x2];
+    /* 04 */ struct Unk02081174 *mUnk_04;
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ s32 pad_0c[3];
+    /* 18 */ s16 mUnk_18;
 };
 
 struct Unkov005_02163fc4B {

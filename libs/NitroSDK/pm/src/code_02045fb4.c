@@ -20,7 +20,7 @@ void func_02046a04(struct DogObject *a0, s32 a1, s32 a2, s32 a3) {
     struct DogObject *v1;
     s32 v2;
     Vec3 *v3;
-    struct Unk02046a04Z b0;
+    Vec3 b0;
 
     if (a0->mNextAnimIds[0] == 0x113) {
         v1 = func_02036258(a0);
@@ -31,13 +31,13 @@ void func_02046a04(struct DogObject *a0, s32 a1, s32 a2, s32 a3) {
         if (v1 && func_02035450(a0, 0x12) != 0 && func_02035424(a0, 0x1c) != 0 &&
             func_0203278c(a0, func_020276f8(v1)) != 0 && a0->mStep == 0) {
             a0->mStep = 1;
-            func_02027658(v1, &b0.mUnk_00);
-            v3 = &b0.mUnk_00;
+            func_02027658(v1, &b0);
+            v3 = &b0;
             VEC_Subtract(v3, &a0->mPos, v3);
-            b0.mUnk_00.x = (s32) ((((s64) b0.mUnk_00.x << 0xa) + 0x800) >> 12);
-            b0.mUnk_00.y = (s32) ((((s64) b0.mUnk_00.y << 0xa) + 0x800) >> 12);
-            b0.mUnk_00.z = (s32) ((((s64) b0.mUnk_00.z << 0xa) + 0x800) >> 12);
-            v1->mVelocity = b0.mUnk_00;
+            b0.x = MUL_FIXED12_ROUNDED(b0.x, 0x400);
+            b0.y = MUL_FIXED12_ROUNDED(b0.y, 0x400);
+            b0.z = MUL_FIXED12_ROUNDED(b0.z, 0x400);
+            v1->mVelocity = b0;
             func_0202706c(v1, 0x1e);
         }
         if (func_0203535c(a0) != 0) {

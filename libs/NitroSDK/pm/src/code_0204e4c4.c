@@ -4,7 +4,7 @@
 #include "main/code_020208f4.h"
 #include "code_020142a4.h"
 
-s32 func_0204e860(void *a0) {
+s32 func_0204e860(struct DogObject *a0) {
     s32 v1;
 
     v1 = func_020382c4(a0);
@@ -26,22 +26,22 @@ s32 func_0204e860(void *a0) {
     }
 }
 
-s32 func_0204e83c(void *a0) {
+s32 func_0204e83c(struct DogObject *a0) {
     func_0203e5e8(a0, 0x26e);
     return 1;
 }
 
-s32 func_0204e818(void *a0) {
+s32 func_0204e818(struct DogObject *a0) {
     func_0203e5e8(a0, 0x26f);
     return 1;
 }
 
-s32 func_0204e7f4(void *a0) {
+s32 func_0204e7f4(struct DogObject *a0) {
     func_0203e5e8(a0, 0x272);
     return 1;
 }
 
-s32 func_0204e7d0(void *a0) {
+s32 func_0204e7d0(struct DogObject *a0) {
     func_0203e5e8(a0, 0x273);
     return 1;
 }

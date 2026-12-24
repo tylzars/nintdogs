@@ -1263,7 +1263,7 @@ void func_0201e3c4(struct DogObject *a0) {
     struct DogObject *v0;
     s32 v1;
     s16 v4;
-    struct Unk0201d580Z *v5;
+    struct Unk02024148B *v5;
     struct DogManager *v6;
     s32 v7;
     s16 v8;
@@ -1676,7 +1676,7 @@ void func_0201d7d8(struct DogObject *a0) {
 }
 
 void func_0201d788(struct DogObject *a0) {
-    struct Unk02036164B *v1;
+    struct Unk02024148B *v1;
 
     a0->mNextAnimIds[0] = 0x90;
     a0->mLookMode = 2;
@@ -1727,7 +1727,7 @@ void func_0201d630(struct DogObject *a0) {
 
 void func_0201d580(struct DogObject *a0) {
     struct DogObject *v0;
-    struct Unk0201d580Z *v1;
+    struct Unk02024148B *v1;
 
     v0 = a0;
     v0->mNextAnimIds[0] = 0x13;
@@ -4211,7 +4211,7 @@ void func_02014f54(struct DogObject *a0, s32 a1) {
 }
 
 void func_02014da4(struct DogObject *a0, s32 a1) {
-    struct Unk02014da4Y *v1;
+    struct ItemObject *v1;
     s32 v2;
     s32 v3;
     s32 v4;
@@ -4224,7 +4224,7 @@ void func_02014da4(struct DogObject *a0, s32 a1) {
     v1 = func_020350fc(a0);
     if (v1) {
         func_0203e5ac(a0, 2, 1);
-        v2 = v1->mUnk_90;
+        v2 = v1->mStatus.mState;
         switch (v2) {
             case 4:
                 v3 = a0->mConditionKind;
@@ -4611,7 +4611,7 @@ void func_02014394(struct DogObject *a0) {
 }
 
 void func_020142a4(struct DogObject *a0, s32 a1) {
-    struct Unk020142a4Y *v1;
+    struct Unk020208f4K *v1;
     s32 v4;
 
     v1 = func_02024104(a0, a0->mUnk_f8);

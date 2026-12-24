@@ -11,7 +11,7 @@
 #include "code_020142a4.h"
 
 static inline void func_ov004_02162890_inline(struct DogObject *a0) {
-    struct Unkov004_021627ccX b0;
+    Vec3 b0;
 
     a0->mUnk_484 = 0;
     a0->mPos.x = a0->mPos.x - a0->mUnk_484;
@@ -21,9 +21,9 @@ static inline void func_ov004_02162890_inline(struct DogObject *a0) {
     if (func_0211e104() != 0) {
         func_0211cac0(a0->mUnk_484);
     }
-    b0.mUnk_00 = a0->mUnk_490;
+    b0 = a0->mUnk_490;
     func_02039128(a0);
-    VEC_Add(&a0->mPos, &b0.mUnk_00, &a0->mFaceTargetPos);
+    VEC_Add(&a0->mPos, &b0, &a0->mFaceTargetPos);
     func_02037130(a0, 0x300);
     if (func_02039708_inline(0x1e) != 0) {
         return;
@@ -44,7 +44,7 @@ void func_ov004_02162890(struct DogObject *a0) {
 }
 
 void func_ov004_021627cc(struct DogObject *a0) {
-    struct Unkov004_021627ccX b0;
+    Vec3 b0;
 
     a0->mUnk_484 = 0;
     a0->mPos.x = a0->mPos.x - a0->mUnk_484;
@@ -54,9 +54,9 @@ void func_ov004_021627cc(struct DogObject *a0) {
     if (func_0211e104() != 0) {
         func_0211cac0(a0->mUnk_484);
     }
-    b0.mUnk_00 = a0->mUnk_490;
+    b0 = a0->mUnk_490;
     func_02039128(a0);
-    VEC_Add(&a0->mPos, &b0.mUnk_00, &a0->mFaceTargetPos);
+    VEC_Add(&a0->mPos, &b0, &a0->mFaceTargetPos);
     func_02037130(a0, 0x300);
     if (func_0203535c(a0) == 0) {
         return;

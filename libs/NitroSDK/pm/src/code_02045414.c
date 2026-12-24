@@ -42,9 +42,9 @@ void func_02045da4(struct DogObject *a0, s32 a1, s32 a2, Vec3 *a3, s32 a4, s16 a
                 func_02027658(v1, &b12);
                 v7 = &b12;
                 VEC_Subtract(v7, &a0->mPos, v7);
-                b12.x = (s32) ((((s64) b12.x << 0xa) + 0x800) >> 12);
-                b12.y = (s32) ((((s64) b12.y << 0xa) + 0x800) >> 12);
-                b12.z = (s32) ((((s64) b12.z << 0xa) + 0x800) >> 12);
+                b12.x = MUL_FIXED12_ROUNDED(b12.x, 0x400);
+                b12.y = MUL_FIXED12_ROUNDED(b12.y, 0x400);
+                b12.z = MUL_FIXED12_ROUNDED(b12.z, 0x400);
                 v1->mVelocity = b12;
                 func_0202706c(v1, 2);
             }

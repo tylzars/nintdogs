@@ -53,9 +53,9 @@ struct KeyState gKeyState;
 
 struct Unk020062a4Z data_0214d5e0;
 
-void func_0200657c(struct Unk0200657c *a0) {
-    a0->mUnk_00 = 0;
-    a0->mUnk_04 = 0;
+void func_0200657c(struct NNSFndLink *a0) {
+    a0->mPrevObject = 0;
+    a0->mNextObject = 0;
 }
 
 void func_02006410(s32 a0, struct KeyState *a1) {

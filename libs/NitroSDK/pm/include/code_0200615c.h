@@ -2,10 +2,10 @@
 
 #include "types.h"
 
+struct NNSFndLink;
 struct TouchState;
-struct Unk0200657c;
 struct KeyState;
-void func_0200657c(struct Unk0200657c *a0);
+void func_0200657c(struct NNSFndLink *a0);
 void func_02006410(s32 a0, struct KeyState *a1);
 void func_020063bc(void);
 void func_02006350(void);
@@ -22,7 +22,6 @@ s32 func_0200615c(void);
 #include "touch_panel_calibration_and_sampling.h"
 #include "real_time_clock_requests.h"
 
-struct Unk02003798;
 struct Unk020068b4Z;
 struct Unk020fc0ecW;
 struct Unk02006cb4;
@@ -95,7 +94,7 @@ struct Unk0214d750B {
 extern void (*const data_02124d2c[])(void *, s32, u32);
 extern u8 data_02134f6c[];
 extern u8 data_02134f78[];
-extern struct Unk02003798 *data_0214d62c;
+extern NNSFndHeapHandle data_0214d62c;
 extern struct Unk0214d630 data_0214d630[];
 extern struct Unk0214d670 data_0214d670[];
 extern struct Unk0214d750B *data_0214d750;

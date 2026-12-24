@@ -55,7 +55,7 @@ struct Unk020b89fcU data_02134f84 = {func_02006fc0, func_02006f44, func_02006f88
                                      func_02006db4, func_02006ed8, func_02006e70, func_02006d24};
 u8 data_02134f6c[] = "UNKNOWN ";
 struct Unk0214d630 data_0214d630[8];
-struct Unk02003798 *data_0214d62c;
+NNSFndHeapHandle data_0214d62c;
 struct Unk0214d670 data_0214d670[7];
 
 struct TouchState gTouchState;

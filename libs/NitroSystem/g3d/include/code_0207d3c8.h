@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-struct Unk02003798;
-struct Unk02003798Z;
+struct NNSiFndHeapHead;
+struct Unk02003970;
 
-void NNS_FndVisitAllocatedForExpHeap(struct Unk02003798 *a0, s32 (*a1)(), struct Unk02003798Z *a2);
+void NNS_FndVisitAllocatedForExpHeap(struct NNSiFndHeapHead *heap, s32 (*a1)(), struct Unk02003970 *a2);

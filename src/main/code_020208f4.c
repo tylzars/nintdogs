@@ -761,7 +761,7 @@ void func_02043bbc(void) {
     s8 v1;
     s8 v2;
     s8 v3;
-    struct Unk02043bbcZ *v4;
+    struct Unk02024148B *v4;
     struct Unk02043bbcD *v5;
     s16 v6;
     s32 v7;
@@ -2056,8 +2056,8 @@ void func_02040ea8(struct DogObject *a0) {
     }
 }
 
-void func_02040e48(struct Unk02040e48 *a0) {
-    a0->mUnk_10c = func_02039708_inline(0x1e) + 0x3c;
+void func_02040e48(struct DogObject *a0) {
+    a0->mCounters.mUnk_0c = func_02039708_inline(0x1e) + 0x3c;
 }
 
 static inline void func_0203ec80_inline(struct Unk02027f7cD *a0) {
@@ -2104,7 +2104,7 @@ static inline struct Unk020208f4K *func_0203ec80_inline7(struct DogObject *a0, s
 }
 
 static inline void func_0203ec80_inline8(struct DogObject *a0, s32 a1, s32 a2) {
-    struct Unk0203ec80F *v1 = func_0200c488(a1, a2);
+    struct Unk02024148B *v1 = func_0200c488(a1, a2);
 
     if (v1 != NULL) {
         a0->mPos = v1->mUnk_08;
@@ -5185,7 +5185,7 @@ static inline s32 func_02038094_inline2(s32 a0) {
 void func_020387f0(struct DogObject *a0, s32 *a1, s32 *a2, s32 *a3, s32 a4, s32 a5, s32 a6, s32 a7) {
     Vec3 b1;
     struct DogObject *v4;
-    struct Unk02036164B *v5;
+    struct Unk02024148B *v5;
     s32 v1;
     s32 v2;
     s32 v3;
@@ -6400,7 +6400,7 @@ struct Unkov006_0215e870 *func_02036188(struct DogObject *a0) {
     return func_0200c488(9, (s16) (a0->mTargetId - 0x2d));
 }
 
-struct Unk02036164B *func_02036164(struct DogObject *a0) {
+struct Unk02024148B *func_02036164(struct DogObject *a0) {
     return func_0200c488(0xb, (s16) (a0->mTargetId - 0xd));
 }
 
@@ -6477,7 +6477,7 @@ static inline s32 func_02036114_inline(struct DogObject *a0, s16 a1) {
     return 1;
 }
 
-void func_02035e18(void *a0, s32 *a1, s32 a2, s32 a3) {
+void func_02035e18(void *a0, s32 *a1, BOOL a2, BOOL a3) {
     struct DogObject *v1;
     struct DogObject *v2;
     Vec3 b1;
@@ -6524,7 +6524,7 @@ static inline s32 func_02035c9c_inline2(struct ItemObject *a0) {
     return 0;
 }
 
-void func_02035c9c(void *a0, s32 *a1, s32 a2, s32 a3) {
+void func_02035c9c(void *a0, s32 *a1, BOOL a2, BOOL a3) {
     s16 i;
     struct DogObject *v1;
     struct ItemObject *v2;
@@ -6554,10 +6554,10 @@ void func_02035c9c(void *a0, s32 *a1, s32 a2, s32 a3) {
     }
 }
 
-void func_02035b44(void *a0, s32 *a1, s32 a2, s32 a3) {
+void func_02035b44(void *a0, s32 *a1, BOOL a2, BOOL a3) {
     s16 i;
     struct DogObject *v1;
-    struct Unk02036164B *v2;
+    struct Unk02024148B *v2;
     s32 v3;
 
     v1 = a0;
@@ -6584,9 +6584,9 @@ void func_02035b44(void *a0, s32 *a1, s32 a2, s32 a3) {
     }
 }
 
-void func_02035978(struct DogObject *a0, s32 a1) {
+void func_02035978(struct DogObject *a0, BOOL a1) {
     s32 v1;
-    s32 v2;
+    BOOL v2;
     void *v3;
     s32 v4;
     s32 v5;
@@ -12956,8 +12956,8 @@ void func_02027680(struct DogObject *a0, Vec3 *a1) {
     *a1 = a0->mFrontAxis;
 }
 
-void func_0202766c(struct DogObject *a0, struct Motion *a1) {
-    a1->mVelocity = a0->mSideAxis;
+void func_0202766c(struct DogObject *a0, Vec3 *a1) {
+    *a1 = a0->mSideAxis;
 }
 
 void func_02027658(struct DogObject *a0, Vec3 *a1) {
@@ -14363,7 +14363,7 @@ void func_0202405c(struct DogObject *a0, struct Unk020208f4K *a1) {
     for (v2 = 0; v2 < 0xb; v2++) {
         a1->mUnk_12[v2] = 0;
     }
-    func_020d0668((struct Unk020d0668 *) &a1->mUnk_08);
+    func_020d0668(&a1->mUnk_08B);
     a1->mUnk_04 = 0;
 }
 
@@ -14755,11 +14755,10 @@ s32 func_0202333c(struct DogObject *a0) {
     func_020d0668(&b8);
     for (v4 = 0; v4 < 0x14; v4++) {
         v6 = func_020219c8_inline(a0, v4);
-        if (func_02023778_inline(a0, v6) != 2 &&
-            ((b8.mUnk_00 == 0 && b8.mUnk_04 == 0) ||
-             func_020d058c((struct Unk020d0668 *) (&((struct Unk020208f4K *) v6)->mUnk_08), &b8) != 0)) {
+        if (func_02023778_inline(a0, v6) != 2 && ((b8.mUnk_00 == 0 && b8.mUnk_04 == 0) ||
+                                                  func_020d058c(&((struct Unk020208f4K *) v6)->mUnk_08B, &b8) != 0)) {
             v3 = v4;
-            b8 = *(struct Unk020d0668 *) &((struct Unk020208f4K *) v6)->mUnk_08;
+            b8 = ((struct Unk020208f4K *) v6)->mUnk_08B;
         }
     }
     return v3;

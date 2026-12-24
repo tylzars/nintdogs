@@ -10,7 +10,7 @@ void func_ov006_0215a8b4(struct DogObject *a0) {
 }
 
 void func_ov006_0215a63c(struct DogObject *a0) {
-    struct Unk02036164B *v1;
+    struct Unk02024148B *v1;
     Vec3 *v2;
 
     v1 = func_02036164(a0);

@@ -447,7 +447,7 @@ void func_02005718(struct Unk02005718 *a0, s32 a1) {
     a0->mUnk_44 = 0;
 }
 
-void func_02005690(struct Unk0200562c *a0, struct Unk02005690 *a1) {
+void func_02005690(struct Unk0200562c *a0, struct Unk02005e08 *a1) {
     a0->mUnk_00 = *a1;
     a0->mUnk_28 = 0;
     func_02005718(&a0->mUnk_2c, a1->mUnk_08);
@@ -461,7 +461,7 @@ void func_02005690(struct Unk0200562c *a0, struct Unk02005690 *a1) {
     a0->mUnk_c0 = 0;
 }
 
-struct Unk0200562c *func_0200562c(struct Unk0207d42cB **a0, void *a1) {
+struct Unk0200562c *func_0200562c(struct Unk0207d42cB **a0, struct Unk02005e08 *a1) {
     struct Unk0200562c *v1;
     struct Unk020054dcB *v2;
 
@@ -699,7 +699,7 @@ void func_02004f00(struct Unk02004f00 *a0, s32 a1) {
     }
 }
 
-static inline void func_0200493c_inline(vu16 *a0, struct Unk0200493cB *a1) {
+static inline void func_0200493c_inline(vu16 *a0, struct Unk02004f00B *a1) {
     *a0 = (*a0 & ~3) | a1->mUnk_00;
     if (a1->mUnk_02 != 0) {
         *a0 = *a0 | 0x40;
@@ -708,9 +708,9 @@ static inline void func_0200493c_inline(vu16 *a0, struct Unk0200493cB *a1) {
     }
 }
 
-void func_0200493c(struct Unk0200493c *a0, s32 a1) {
+void func_0200493c(struct Unk02004f00 *a0, s32 a1) {
     s32 v1;
-    struct Unk0200493cB *v2;
+    struct Unk02004f00B *v2;
     s32 b8[4];
     enum { func_0200493c_enum } v3;
 
@@ -864,62 +864,62 @@ s32 func_020042d8(struct Unk0200562c *a0) {
     func_020042d8_inline(0xc0, (void *) HW_DB_OAM, 0x400);
     func_020042d8_inline3();
     func_02005fc0();
-    v6 = data_0214cd98->mUnk_00.mUnk_0e[0];
+    v6 = data_0214cd98->mUnk_00.mUnk_0e;
     if (v6 != 0) {
         GX_SetBankForBG(v6);
     }
-    v7 = data_0214cd98->mUnk_00.mUnk_0e[1];
+    v7 = data_0214cd98->mUnk_00.mUnk_10;
     if (v7 != 0) {
         GX_SetBankForOBJ(v7);
     }
-    v8 = data_0214cd98->mUnk_00.mUnk_0e[2];
+    v8 = data_0214cd98->mUnk_00.mUnk_12;
     if (v8 != 0) {
         GX_SetBankForBGExtPltt(v8);
     }
-    v9 = data_0214cd98->mUnk_00.mUnk_0e[3];
+    v9 = data_0214cd98->mUnk_00.mUnk_14;
     if (v9 != 0) {
         GX_SetBankForOBJExtPltt(v9);
     }
-    v10 = data_0214cd98->mUnk_00.mUnk_0e[4];
+    v10 = data_0214cd98->mUnk_00.mUnk_16;
     if (v10 != 0) {
         GX_SetBankForTex(v10);
     }
-    v11 = data_0214cd98->mUnk_00.mUnk_0e[5];
+    v11 = data_0214cd98->mUnk_00.mUnk_18;
     if (v11 != 0) {
         GX_SetBankForTexPltt(v11);
     }
-    v12 = data_0214cd98->mUnk_00.mUnk_0e[6];
+    v12 = data_0214cd98->mUnk_00.mUnk_1a;
     if (v12 != 0) {
         GX_SetBankForClearImage(v12);
     }
-    v13 = data_0214cd98->mUnk_00.mUnk_0e[7];
+    v13 = data_0214cd98->mUnk_00.mUnk_1c;
     if (v13 != 0) {
         GX_SetBankForSubBG(v13);
     }
-    v14 = data_0214cd98->mUnk_00.mUnk_0e[8];
+    v14 = data_0214cd98->mUnk_00.mUnk_1e;
     if (v14 != 0) {
         GX_SetBankForSubOBJ(v14);
     }
-    v15 = data_0214cd98->mUnk_00.mUnk_0e[9];
+    v15 = data_0214cd98->mUnk_00.mUnk_20;
     if (v15 != 0) {
         GX_SetBankForSubBGExtPltt(v15);
     }
-    v16 = data_0214cd98->mUnk_00.mUnk_0e[10];
+    v16 = data_0214cd98->mUnk_00.mUnk_22;
     if (v16 != 0) {
         GX_SetBankForSubOBJExtPltt(v16);
     }
-    v17 = data_0214cd98->mUnk_00.mUnk_0e[11];
+    v17 = data_0214cd98->mUnk_00.mUnk_24;
     if (v17 != 0) {
         GX_SetBankForARM7(v17);
     }
-    v18 = data_0214cd98->mUnk_00.mUnk_0e[12];
+    v18 = data_0214cd98->mUnk_00.mUnk_26;
     if (v18 != 0) {
         GX_SetBankForLCDC(v18);
     }
-    GX_SetGraphicsMode(a0->mUnk_00.mUnk_00[3], a0->mUnk_00.mUnk_08, a0->mUnk_00.mUnk_0a);
-    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (a0->mUnk_00.mUnk_00[1] << 8);
+    GX_SetGraphicsMode(a0->mUnk_00.mUnk_06, a0->mUnk_00.mUnk_08, a0->mUnk_00.mUnk_0a);
+    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (a0->mUnk_00.mUnk_02 << 8);
     GXS_SetGraphicsMode(a0->mUnk_00.mUnk_0c);
-    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | (a0->mUnk_00.mUnk_00[2] << 8);
+    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | (a0->mUnk_00.mUnk_04 << 8);
     if (a0->mUnk_00.mUnk_0a == 1) {
         NNS_G3dInit();
         reg_G3X_DISP3DCNT = reg_G3X_DISP3DCNT & 0xffffcffd;
@@ -933,7 +933,7 @@ s32 func_020042d8(struct Unk0200562c *a0) {
         v20 = a0->mUnk_74->mUnk_00;
         G3X_SetClearColor((u16) (v20 & 0x7fff), (u8) ((v20 & 0x8000) >> 0xf), 0x7fff, 0x3f, 0);
     }
-    if ((a0->mUnk_00.mUnk_00[1] & 1) != 0) {
+    if ((a0->mUnk_00.mUnk_02 & 1) != 0) {
         v21 = &a0->mUnk_2c.mUnk_00;
         reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | a0->mUnk_2c.mUnk_00.mUnk_00;
         if (v21->mUnk_02 != 0) {
@@ -948,7 +948,7 @@ s32 func_020042d8(struct Unk0200562c *a0) {
             func_020042d8_inline4(&reg_G2_BG0CNT, v21->mUnk_04, v21->mUnk_06, v21->mUnk_08, v21->mUnk_0a, v21->mUnk_0c);
         }
     }
-    if ((a0->mUnk_00.mUnk_00[2] & 1) != 0) {
+    if ((a0->mUnk_00.mUnk_04 & 1) != 0) {
         reg_G2S_DB_BG0OFS = 0;
         v22 = &a0->mUnk_78.mUnk_00;
         reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | a0->mUnk_78.mUnk_00.mUnk_00;
@@ -959,7 +959,7 @@ s32 func_020042d8(struct Unk0200562c *a0) {
         }
         func_020042d8_inline4(&reg_G2S_DB_BG0CNT, v22->mUnk_04, v22->mUnk_06, v22->mUnk_08, v22->mUnk_0a, v22->mUnk_0c);
     }
-    if ((a0->mUnk_00.mUnk_00[1] & 2) != 0) {
+    if ((a0->mUnk_00.mUnk_02 & 2) != 0) {
         reg_G2_BG1OFS = 0;
         v23 = &a0->mUnk_2c.mUnk_10;
         reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | a0->mUnk_2c.mUnk_10.mUnk_00;
@@ -970,7 +970,7 @@ s32 func_020042d8(struct Unk0200562c *a0) {
         }
         func_020042d8_inline4(&reg_G2_BG1CNT, v23->mUnk_04, v23->mUnk_06, v23->mUnk_08, v23->mUnk_0a, v23->mUnk_0c);
     }
-    if ((a0->mUnk_00.mUnk_00[2] & 2) != 0) {
+    if ((a0->mUnk_00.mUnk_04 & 2) != 0) {
         reg_G2S_DB_BG1OFS = 0;
         v24 = &a0->mUnk_78.mUnk_10;
         reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | a0->mUnk_78.mUnk_10.mUnk_00;
@@ -981,23 +981,23 @@ s32 func_020042d8(struct Unk0200562c *a0) {
         }
         func_020042d8_inline4(&reg_G2S_DB_BG1CNT, v24->mUnk_04, v24->mUnk_06, v24->mUnk_08, v24->mUnk_0a, v24->mUnk_0c);
     }
-    if ((a0->mUnk_00.mUnk_00[1] & 4) != 0) {
+    if ((a0->mUnk_00.mUnk_02 & 4) != 0) {
         func_02004f00(&a0->mUnk_2c.mUnk_20, 1);
     }
-    if ((a0->mUnk_00.mUnk_00[2] & 4) != 0) {
+    if ((a0->mUnk_00.mUnk_04 & 4) != 0) {
         func_02004f00(&a0->mUnk_78.mUnk_20, 0);
     }
-    if ((a0->mUnk_00.mUnk_00[1] & 8) != 0) {
+    if ((a0->mUnk_00.mUnk_02 & 8) != 0) {
         func_0200493c(&a0->mUnk_2c.mUnk_30, 1);
     }
-    if ((a0->mUnk_00.mUnk_00[2] & 8) != 0) {
+    if ((a0->mUnk_00.mUnk_04 & 8) != 0) {
         func_0200493c(&a0->mUnk_78.mUnk_30, 0);
     }
-    if ((a0->mUnk_00.mUnk_00[1] & 0x10) != 0) {
+    if ((a0->mUnk_00.mUnk_02 & 0x10) != 0) {
         func_020042d8_inline6(&reg_GX_DISPCNT, a0->mUnk_2c.mUnk_40);
         func_020042d8_inline7(&reg_GX_DISPCNT, a0->mUnk_2c.mUnk_44);
     }
-    if ((a0->mUnk_00.mUnk_00[2] & 0x10) != 0) {
+    if ((a0->mUnk_00.mUnk_04 & 0x10) != 0) {
         func_020042d8_inline6(&reg_GXS_DB_DISPCNT, a0->mUnk_78.mUnk_40);
         func_020042d8_inline8(&reg_GXS_DB_DISPCNT, a0->mUnk_78.mUnk_44);
     }
@@ -1120,7 +1120,7 @@ s32 func_02003fa4(void) {
     v8 = (OS_GetTick() - v7->mUnk_c4);
     v9 = v8 * 0xfa00;
     v7->mUnk_d4 = _ll_udiv(v9, 0x82ea, 0);
-    for (v10 = 0; v10 < data_0214cd98->mUnk_00.mUnk_00[0]; v10++) {
+    for (v10 = 0; v10 < data_0214cd98->mUnk_00.mUnk_00; v10++) {
         OS_WaitIrq(1, 1);
     }
     v11 = data_0214d758.mUnk_0c;
@@ -1448,14 +1448,14 @@ s32 func_020037f4(void *a0) {
     return v2;
 }
 
-s32 func_02003798(struct Unk02003798 *a0, s32 a1) {
+s32 func_02003798(NNSFndHeapHandle a0, s32 a1) {
     s32 v1;
-    struct Unk02003798Z b0;
+    struct Unk02003970 b0;
 
     b0.mUnk_00 = a1;
     b0.mUnk_02 = 0;
     b0.mUnk_04 = 0;
-    v1 = a0->mUnk_00;
+    v1 = a0->mSignature;
     switch (v1) {
         case 0x45585048:
             NNS_FndVisitAllocatedForExpHeap(a0, (s32(*)()) func_02003970, &b0);
