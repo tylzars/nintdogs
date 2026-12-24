@@ -6,13 +6,6 @@
 #include "main/code_020f2664.h"
 
 struct Unk020f48ecZ;
-struct Unk020f39a4Z;
-
-struct Unk020f39a4Z {
-    /* 00 */ s32 pad_00[10];
-    /* 28 */ s8 mUnk_28;
-    /* 29 */ u8 pad_29[0x2f];
-};
 
 extern s16 data_02159ebc;
 

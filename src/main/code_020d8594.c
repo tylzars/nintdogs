@@ -515,12 +515,12 @@ void func_020dac24(s32 *a0) {
     void *v6;
     void *v7;
     NNSG2dBinaryFileHeader *v8;
-    struct Unk020dac24Z b0;
+    struct Unk020068b4Z b0;
 
     v1 = func_02002e48(func_02002e50());
     b0.mUnk_00 = 0xff;
     b0.mUnk_02 = 0;
-    func_020068b4((s32 *) v1, (struct Unk020068b4Z *) (&b0));
+    func_020068b4((s32 *) v1, &b0);
     func_020068b0(v1, 4);
     func_020066f0(0, func_02006890);
     func_020066f0(1, func_020067c8);

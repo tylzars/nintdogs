@@ -8,6 +8,7 @@
 #include "code_02007de4.h"
 #include "code_02085e88.h"
 #include "code_020861e0.h"
+#include "main/code_020cd01c.h"
 #include "code_020142a4.h"
 #include "main/code_020208f4.h"
 #include "code_0209b160.h"
@@ -143,7 +144,7 @@ void func_020f39a4(struct Unk020f48ecZ *a0) {
     s32 v2;
     s32 v3;
     s32 v4;
-    struct Unk020f39a4Z b0;
+    struct Unk020ce674 b0;
 
     v1 = 0;
     v2 = v1;

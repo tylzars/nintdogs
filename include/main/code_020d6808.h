@@ -10,16 +10,10 @@
 struct Unk020c93d4;
 struct Unk020ca3a8;
 struct Unk020d6808W;
-struct Unk020d6808X;
 struct Unk0210efa4B;
 struct Unkov005_02165fa4;
 
 struct Unk020d6808W {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-};
-
-struct Unk020d6808X {
     /* 0 */ u16 mUnk_00;
     /* 2 */ u16 mUnk_02;
 };

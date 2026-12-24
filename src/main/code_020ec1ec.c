@@ -179,19 +179,19 @@ s32 func_020ec9bc(void) {
     s32 v3;
     s32 v4;
     struct Unk0200562c *v5;
-    struct Unk020ec9bcZ b16;
-    struct Unk020ec9bcY b20;
+    struct Unk020068b4Z b16;
+    struct Unk02005e08 b20;
 
     v1 = 1;
     v2 = func_02002e48(func_02002e50());
     b16.mUnk_00 = 0xff;
     b16.mUnk_02 = 0;
-    func_020068b4((s32 *) v2, (struct Unk020068b4Z *) (&b16));
+    func_020068b4((s32 *) v2, &b16);
     func_020068b0(v2, 4);
     func_020066f0(0, func_02006890);
     func_020066f0(v1, func_020067c8);
     func_020066f0(2, func_02006724);
-    func_02005e08((struct Unk02005e08 *) (&b20));
+    func_02005e08(&b20);
     v3 = 1;
     b20.mUnk_02 = v3;
     b20.mUnk_06 = v3;

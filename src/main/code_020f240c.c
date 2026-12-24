@@ -73,7 +73,7 @@ void func_020f240c(struct Unk020f1e64 *a0, Unk02085d14 *a1, struct Unk020fbde0 *
     if (v6 > 0) {
         v18 = &a0->mUnk_18B;
         for (; v14 < v6; v14++) {
-            v22 = v4->mUnk_10->mUnk_00[v14].mUnk_00;
+            v22 = v4->mUnk_10->mUnk_00[v14].mUnk_00B;
             v23 = (v22 >> 0x1e) + ((u32) (v22 << 0x10) >> 0x1e << 2);
             v24 = data_02144ca0[v23].mUnk_00;
             v25 = data_02144ca0[v23].mUnk_02;

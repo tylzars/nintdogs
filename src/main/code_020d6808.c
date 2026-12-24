@@ -732,7 +732,7 @@ s32 func_020d6808(void *a0) {
     s32 v17;
     s32 v18;
     s32 v19;
-    struct Unk020d6808X b0;
+    struct Unk020068b4Z b0;
     struct Unk020d6808W b4;
 
     v1 = func_02002e48(func_02002e50());
@@ -742,7 +742,7 @@ s32 func_020d6808(void *a0) {
     }
     b0.mUnk_00 = 8;
     b0.mUnk_02 = 0;
-    func_020068b4(v1, (struct Unk020068b4Z *) (&b0));
+    func_020068b4(v1, &b0);
     func_020068b0(v1, 0x12);
     func_020066f0(0, func_02006890);
     func_020066f0(1, func_0200688c);

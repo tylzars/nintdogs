@@ -4,6 +4,7 @@
 #include "code_02002e40.h"
 #include "code_02005e68.h"
 #include "code_020033f8.h"
+#include "main/code_020cd01c.h"
 
 struct Unk0211b6c8T;
 struct Unk0211b6c8U;
@@ -33,19 +34,7 @@ extern const u8 data_02131868[];
 
 void func_0211b6c8(struct Unk0211bed4V *a0);
 
-struct Unk0211bed4X;
 struct Unk02145f98B;
-
-struct Unk0211bed4X {
-    /* 00 */ s32 mUnk_00[9];
-    /* 24 */ u8 mUnk_24;
-    /* 25 */ u8 pad_25[0x1];
-    /* 26 */ s8 mUnk_26;
-    /* 27 */ u8 pad_27[0x1];
-    /* 28 */ s8 mUnk_28;
-    /* 29 */ s8 mUnk_29;
-    /* 2a */ u8 pad_2a[0x2a];
-};
 
 struct Unk0211bed4V {
     /* 0000 */ s32 mUnk_00;
@@ -64,8 +53,8 @@ struct Unk0211bed4V {
     /* 002b */ u8 pad_2b[0x1];
     /* 002c */ struct Unk02107b64 mUnk_2c;
     /* 0068 */ s8 mUnk_68[4];
-    /* 006c */ struct Unk0211bed4X mUnk_6c;
-    /* 00c0 */ struct Unk0211bed4X mUnk_c0;
+    /* 006c */ struct Unk020ce674 mUnk_6c;
+    /* 00c0 */ struct Unk020ce674 mUnk_c0;
     /* 0114 */ s32 pad_114[1760];
     /* 1c94 */ s32 mUnk_1c94;
 };

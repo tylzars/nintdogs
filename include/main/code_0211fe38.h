@@ -8,6 +8,7 @@
 #include "code_020033f8.h"
 #include "main/code_020c665c.h"
 #include "main/code_020c6858.h"
+#include "main/code_020d21e4.h"
 
 struct Unk02120a10;
 struct Unk0211ffc0Y;

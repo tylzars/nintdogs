@@ -474,12 +474,12 @@ void func_020d21e4(struct Unk020d21e4 *a0) {
     s32 v11;
     OwnerInfo *v12;
     s32 v13;
-    struct Unk020d21e4Y b0;
+    u8 b0[6];
     struct Unk020d0668 b8;
     OwnerInfo b16;
 
     OS_GetOwnerInfo(&b16);
-    OS_GetMacAddress(&b0);
+    OS_GetMacAddress(b0);
     v1 = data_0214d750;
     v2 = &v1->mUnk_1c;
     ((u8 *) &b8)[5] = v1->mUnk_1c.mYear;
@@ -489,19 +489,19 @@ void func_020d21e4(struct Unk020d21e4 *a0) {
     ((u8 *) &b8)[2] = v1->mUnk_2c.mHour;
     v4 = 0;
     ((u8 *) &b8)[1] = v3->mMinute;
-    v5 = b0.mUnk_05;
+    v5 = b0[5];
     ((u8 *) &b8)[0] = v3->mSecond;
     ((u8 *) &b8)[6] = v4;
     ((u8 *) &b8)[7] = v4;
     a0->mUnk_00 = v5;
-    a0->mUnk_01 = b0.mUnk_04;
-    a0->mUnk_02 = b0.mUnk_03;
+    a0->mUnk_01 = b0[4];
+    a0->mUnk_02 = b0[3];
     v6 = (b8.mUnk_00 + b8.mUnk_04) * 0x10dcd + 1;
     a0->mUnk_03 = v6 >> 8;
-    a0->mUnk_04 = b0.mUnk_02;
+    a0->mUnk_04 = b0[2];
     a0->mUnk_05 = v6;
-    a0->mUnk_06 = b0.mUnk_01;
-    a0->mUnk_07 = b0.mUnk_00;
+    a0->mUnk_06 = b0[1];
+    a0->mUnk_07 = b0[0];
     v7 = b16.mNickNameLength;
     if (v7 > 0) {
         v8 = &b16;

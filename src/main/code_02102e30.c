@@ -6,6 +6,7 @@
 #include "code_0206670c.h"
 #include "code_02066724.h"
 #include "code_02085d14.h"
+#include "code_0209d0ac.h"
 #include "main/code_020fbab8.h"
 #include "main/code_020fc540.h"
 #include "main/code_020fc3f4.h"
@@ -16,7 +17,7 @@ void func_0210309c(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, u16 a6, s32 a
     struct Unk02006cb4 *v1;
     struct Unk0210309cZ *v2;
     struct Unk02102c34X *v3;
-    struct Unk0210309cT *v4;
+    struct Unk02102d24W *v4;
     struct Unk0206a3dc b0;
     struct Unk0206a3dc b16;
     struct Unk0206a3dc b32;
@@ -44,13 +45,13 @@ void func_0210309c(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, u16 a6, s32 a
     func_02066724(&b0, &b16, &b32);
     v3 = &data_02159eb4->mUnk_1dec[a0];
     v4 = GetLayoutEntryFirstRecord(v3->mUnk_0c, v3->mUnk_08->mUnk_08[a1].mUnk_04);
-    v4->mUnk_00 = (v4->mUnk_00 & 0xfe00ff00) | (a3 & 0xff) | (a2 & 0x1ff) << 0x10;
+    v4->mUnk_00B = (v4->mUnk_00B & 0xfe00ff00) | (a3 & 0xff) | (a2 & 0x1ff) << 0x10;
     v2->mUnk_06 = b32.mUnk_00 >> 4;
     v2->mUnk_0e = b32.mUnk_04 >> 4;
     v2->mUnk_16 = b32.mUnk_08 >> 4;
     v2->mUnk_1e = b32.mUnk_0c >> 4;
-    v4->mUnk_00 = (v4->mUnk_00 & 0xc1fffcff) | 0x300 | (a7 << 0x19);
-    v4->mUnk_04 = (v4->mUnk_04 & ~0xc00) | (a8 << 0xa);
+    v4->mUnk_00B = (v4->mUnk_00B & 0xc1fffcff) | 0x300 | (a7 << 0x19);
+    v4->mUnk_04B = (v4->mUnk_04B & ~0xc00) | (a8 << 0xa);
 }
 
 s32 func_0210306c(s32 a0, s32 a1) {

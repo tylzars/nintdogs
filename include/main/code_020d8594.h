@@ -181,11 +181,6 @@ void func_020da558(void);
 
 struct Unk0200562c;
 
-struct Unk020dac24Z {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-};
-
 extern char data_02144418[];
 extern char data_02144428[];
 extern char data_02144438[];

@@ -29,5 +29,5 @@ extern const u8 data_02131a24[][2];
 extern const u8 data_02131a2c[][3];
 
 void func_0212101c(struct Unk02120a10 *a0);
-void func_02121328(u32 a0, u8 *a1, s8 *a2);
+void func_02121328(u32 a0, u8 *a1, u8 *a2);
 void func_02121430(struct Unk02120a10 *a0);

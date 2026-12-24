@@ -4,11 +4,6 @@
 
 struct Unk02102c34X;
 
-struct Unk0210309cT {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ u16 mUnk_04;
-};
-
 void func_02102e30(s32 a0, u16 a1, s32 a2, s32 a3);
 s32 func_02102eac(s32 a0, s32 a1);
 s32 func_02102ecc(s32 a0, s32 a1, s32 a2, s32 a3);

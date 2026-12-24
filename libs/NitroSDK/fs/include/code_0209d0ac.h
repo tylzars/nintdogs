@@ -146,10 +146,18 @@ struct Unk0209e17cB {
 };
 
 struct Unk02102d24W {
-    /* 0 */ u32 mUnk_00 : 10;
-    /* 0 */ u32 mUnk_00_10 : 2;
-    /* 0 */ u32 mUnk_00_12 : 20;
-    /* 4 */ s32 mUnk_04;
+    union {
+        /* 0 */ s32 mUnk_00B;
+        struct {
+            /* 0 */ u32 mUnk_00 : 10;
+            /* 0 */ u32 mUnk_00_10 : 2;
+            /* 0 */ u32 mUnk_00_12 : 20;
+        };
+    };
+    union {
+        /* 4 */ s32 mUnk_04;
+        /* 4 */ u16 mUnk_04B;
+    };
     /* 8 */ u16 mUnk_08;
     /* a */ u8 pad_0a[0x2];
 };

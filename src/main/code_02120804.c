@@ -132,7 +132,7 @@ void func_02120844(void) {}
 
 void func_02120804(struct Unk02120a10 *a0) {
     if (a0->mUnk_64 == 0) {
-        func_020cf134(a0->mUnk_b8);
+        func_020cf134(&a0->mUnk_b8);
     }
     data_02159eb4->mUnk_4868 = 1;
 }

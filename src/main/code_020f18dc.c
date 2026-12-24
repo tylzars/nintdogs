@@ -110,7 +110,7 @@ void func_020f2254(s32 a0, s32 a1, s32 a2) {
     struct Unk020f1e64 *v1;
     s32 v3;
     struct Unk020f240cW *v2;
-    struct Unk020f240cZ *v5;
+    struct Unk02102d24W *v5;
 
     v1 = &data_02159eb8->mUnk_04;
     if (a2 < 0 || a2 > 0xf) {

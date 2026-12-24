@@ -78,18 +78,18 @@ void func_02121430(struct Unk02120a10 *a0) {
             }
         }
     }
-    func_020ecdcc(&a0->mUnk_68, 2, 0xa, 0x16, 2, a0->mUnk_112, 1, 0);
-    func_020ecdcc(&a0->mUnk_90, 2, 0xa, 0x18, 2, (u8) a0->mUnk_113, 1, 0);
+    func_020ecdcc(&a0->mUnk_68, 2, 0xa, 0x16, 2, a0->mUnk_b8.mUnk_5a, 1, 0);
+    func_020ecdcc(&a0->mUnk_90, 2, 0xa, 0x18, 2, a0->mUnk_b8.mUnk_5b, 1, 0);
 }
 
-void func_02121328(u32 a0, u8 *a1, s8 *a2) {
+void func_02121328(u32 a0, u8 *a1, u8 *a2) {
     s32 v4;
     s8 v3;
     s32 v2;
     s32 v1;
 
     v1 = *a1;
-    v2 = *a2;
+    v2 = (s8) *a2;
     v3 = v1;
     v4 = 0x1f;
     switch (a0) {
@@ -177,7 +177,7 @@ void func_0212101c(struct Unk02120a10 *a0) {
         } while (v6 < 2);
         v3++;
     } while (v3 < 2);
-    func_020cf170(v1->mUnk_b8);
+    func_020cf170(&v1->mUnk_b8);
     *v4 = -2;
     func_020ff1b4(0x15);
     v9 = func_020ff0dc(0x15, "/birth.bnbl");

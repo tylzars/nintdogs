@@ -24,7 +24,7 @@ void func_020cf170(void *a0) {
     MIi_CpuCopy16(data_02159e38->mUnk_141c->mUnk_04, a0, 0x5c);
 }
 
-void func_020cf134(void *a0) {
+void func_020cf134(struct Unk020d21e4 *a0) {
     struct Unk020ce118 *v1;
 
     v1 = data_02159e38->mUnk_141c;
@@ -76,11 +76,11 @@ struct Unk020cf000 *func_020cf000(struct Unk020ce1d4 *a0) {
     return v1;
 }
 
-void func_020cefd4(void *a0) {
+void func_020cefd4(struct Unk020ce674 *a0) {
     MIi_CpuCopy16(&data_02159e38->mUnk_141c->mUnk_60, a0, 0x54);
 }
 
-void func_020cef98(void *a0) {
+void func_020cef98(struct Unk020ce674 *a0) {
     struct Unk020ce118 *v1;
 
     v1 = data_02159e38->mUnk_141c;

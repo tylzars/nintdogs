@@ -124,14 +124,12 @@ void func_0210467c(void) {
 }
 
 void func_02104630(void) {
-    struct Unk02104630Y *v1;
     struct Unk02104720Z *v2;
 
-    v1 = (struct Unk02104630Y *) data_02159eb4;
-    if (v1->mUnk_b8 != 0x16) {
+    if (data_02159eb4->mUnk_b8 != 0x16) {
         return;
     }
-    v2 = &v1->mUnk_c4;
+    v2 = (struct Unk02104720Z *) (&data_02159eb4->mUnk_c4);
     func_02107c74(&v2->mUnk_08);
     func_02107c74(&v2->mUnk_44);
     func_02107c74(&v2->mUnk_80);
