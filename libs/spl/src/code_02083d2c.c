@@ -115,7 +115,7 @@ void func_02083e9c(struct Unk02083e9c *a0, struct Unk02083e9cB *a1, struct Unk02
 }
 
 // non-matching: size: 8 bytes smaller (0xb0 vs 0xb8); 23 words differ (first +0x0)
-void func_02083de4(s32 a0, s32 a1) {
+void func_02083de4(u8 a0, u8 a1) {
     u16 v1;
     u16 v2;
 

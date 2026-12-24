@@ -76,7 +76,7 @@ s32 func_02082b78(struct Unk02082b78 *a0, struct Unk02082b78B *a1) {
 }
 
 // non-matching: frame, regs, order: 37 words differ (first +0x4)
-s32 func_020828e8(struct Unk020828e8 *a0, struct Unk020828e8B *a1) {
+void func_020828e8(struct Unk020828e8 *a0, struct Unk020828e8B *a1) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -103,7 +103,7 @@ s32 func_020828e8(struct Unk020828e8 *a0, struct Unk020828e8B *a1) {
     *(volatile s32 *) 0x40004a4 = a0->mUnk_30 | 0xc0 | (u32) (v1 << 0x10) >> 0x1a << 0x18 | (v2 << 0x10);
     v3 = *(volatile s32 *) 0x40004a4;
     if (v2 == 0) {
-        return v3;
+        return;
     }
     v4 = data_02124e64;
     v5 = a1->mUnk_36 >> 4 << 1;
@@ -142,6 +142,6 @@ s32 func_020828e8(struct Unk020828e8 *a0, struct Unk020828e8B *a1) {
                                          (v14 & 0x7c00) * (v15 & 0x7c00) >> 0x19 << 0xa);
     v16 = a0->mUnk_34->mUnk_18->mUnk_14;
     v17 = v16->mUnk_10;
-    return data_0213ce38[(u32) (v16->mUnk_00 << 0x14) >> 0x1f]((u32) (v17 << 0x1e) >> 0x1e & 0xff,
-                                                               (u32) (v17 << 0x1c) >> 0x1e & 0xff);
+    data_0213ce38[(u32) (v16->mUnk_00 << 0x14) >> 0x1f]((u32) (v17 << 0x1e) >> 0x1e & 0xff,
+                                                        (u32) (v17 << 0x1c) >> 0x1e & 0xff);
 }

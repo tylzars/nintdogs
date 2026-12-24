@@ -59,7 +59,7 @@ void func_02081ce0(struct Unk02081c64 *a0) {
     struct Unk02081ce0B *v3;
     s32 v4;
     struct Unk02081ce0 *v5;
-    s32 (*v2)();
+    void (*v2)();
 
     v1 = a0->mUnk_34;
     v2 = 0;
