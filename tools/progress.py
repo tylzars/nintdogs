@@ -103,7 +103,7 @@ def read_report() -> dict:
     # although every function is at 100%.
     credited = row["fuzzy_match_percent"] * row["total_code"] / 100
     for unit in report["units"]:
-        code = [sec for sec in unit.get("sections", []) if sec["name"] in (".text", ".init")]
+        code = [sec for sec in unit.get("sections", []) if sec["name"] in (".text", ".init", ".itcm")]
         size, counted = sum(int(sec["size"]) for sec in code), int(unit["measures"].get("total_code", 0))
         matched = int(unit["measures"].get("matched_code", 0))
         complete = unit.get("metadata", {}).get("complete", False)
