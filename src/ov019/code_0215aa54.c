@@ -111,7 +111,7 @@ void func_ov019_0215b510(struct Unkov019_0215ad78 *a0) {
     b0.mUnk_00 = 0;
     b0.mUnk_04 = 0x1000;
     b0.mUnk_08 = 0;
-    func_01ff8058((Vec3 *) &b0, (MtxFx43 *) &a0->mUnk_48, (Vec3 *) &a0->mUnk_3c);
+    func_01ff8058((Vec3 *) &b0, &a0->mUnk_48, &a0->mUnk_3c);
 }
 
 void func_ov019_0215b4a8(struct Unkov019_0215ad78 *a0) {
@@ -414,10 +414,10 @@ void func_ov019_0215ae38(struct Unkov019_0215ae38 *a0) {
     }
     a0->mUnk_28 = 0;
     a0->mUnk_1e = 0;
-    a = (enum func_ov019_0215ae38_inline_enum)(-1);
+    a = -1;
     a0->mUnk_2a = a;
-    b = (u32) (-1);
-    c = (enum func_ov019_0215ae38_inline2_enum)((s16) b);
+    b = -1;
+    c = b;
     b = (s16) c;
     a0->mUnk_2c = b;
 }
@@ -465,7 +465,7 @@ void *func_ov019_0215ad78(struct Unkov019_0215ad78 *a0) {
 // non-matching: order: 6 words differ (first +0x8)
 void *func_ov019_0215ad48(s32 a0) {
     if (a0 >= 0 && a0 < 1) {
-        return (void *) (*(s32 *) ((u8 *) func_ov019_0215f240() + (a0 << 2)));
+        return (void *) (&func_ov019_0215f240()->mUnk_00)[a0];
     }
     return 0;
 }
@@ -527,7 +527,7 @@ s32 func_ov019_0215ac14(struct Unkov019_0215ac14 *a0) {
         return 0;
     }
     v1 = a0->mUnk_3c - a0->mUnk_4c;
-    return (s32) (((s64) v1 * 0xb36 + 0x800) >> 12);
+    return ((s64) v1 * 0xb36 + 0x800) >> 12;
 }
 
 s32 func_ov019_0215abc8(struct Unkov019_0215abc8 *a0) {
@@ -537,7 +537,7 @@ s32 func_ov019_0215abc8(struct Unkov019_0215abc8 *a0) {
         return 0;
     }
     v1 = a0->mUnk_40 - a0->mUnk_50;
-    return (s32) (((s64) v1 * 0xb36 + 0x800) >> 12);
+    return ((s64) v1 * 0xb36 + 0x800) >> 12;
 }
 
 void func_ov019_0215abb0(struct Unkov019_0215abb0 *a0, struct Unk0206ab00 *a1) {

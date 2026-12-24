@@ -180,24 +180,24 @@ s32 func_ov007_0215bcb8(void) {
 
 // non-matching: size: 12 bytes larger (0x168 vs 0x15c); 10 words differ (first +0x8)
 void func_ov007_0215bb5c(struct Unkov007_0215e7fcB *a0, struct Unkov007_0215e7fcB *a1, s32 a2) {
-    s32 v1;
+    struct Unkov007_0215e7e0 *v1;
     void *v2;
     s32 v3;
     s32 v4;
-    s32 v5;
+    struct Unkov007_0215e7e0 *v5;
     s32 v6;
-    s32 v7;
+    struct Unkov007_0215e7e0 *v7;
 
-    v1 = *(s32 *) ((u8 *) &data_ov007_0215e7e0);
-    v2 = (void *) (*(s32 *) ((u8 *) v1 + 0x34));
+    v1 = data_ov007_0215e7e0;
+    v2 = (void *) v1->mUnk_34;
     if (v2 != 0) {
         a2 = 0;
-        *(s32 *) ((u8 *) v1 + 0x34) = a2;
-        v2 = (void *) (*(s32 *) ((u8 *) &data_ov007_0215e7e0));
-        *(u16 *) ((u8 *) v2 + 0x30) = a2;
-        *(u16 *) ((u8 *) *(s32 *) ((u8 *) &data_ov007_0215e7e0) + 0x32) = a2;
+        v1->mUnk_34 = a2;
+        v2 = data_ov007_0215e7e0;
+        ((struct Unkov007_0215e7e0 *) v2)->mUnk_30 = a2;
+        data_ov007_0215e7e0->mUnk_32 = a2;
     }
-    v3 = *(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_ov007_0215e7e0) + 0x28);
+    v3 = data_ov007_0215e7e0->mUnk_28;
     switch (v3) {
         case 2:
         case 3:
@@ -222,11 +222,11 @@ void func_ov007_0215bb5c(struct Unkov007_0215e7fcB *a0, struct Unkov007_0215e7fc
                 default:
                     return;
             }
-            *(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_ov007_0215e7e0) + 0x28) = 4;
-            *(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_ov007_0215e7e0) + 0x2c) = 1;
-            v5 = *(s32 *) ((u8 *) &data_ov007_0215e7e0);
-            if (*(s16 *) ((u8 *) v5 + 0x38) == 0) {
-                *(u16 *) ((u8 *) v5 + 0x38) = 1;
+            data_ov007_0215e7e0->mUnk_28 = 4;
+            data_ov007_0215e7e0->mUnk_2c = 1;
+            v5 = data_ov007_0215e7e0;
+            if (v5->mUnk_38 == 0) {
+                v5->mUnk_38 = 1;
             }
             return;
         case 0:
@@ -246,11 +246,11 @@ void func_ov007_0215bb5c(struct Unkov007_0215e7fcB *a0, struct Unkov007_0215e7fc
         case 9:
         case 0xa:
         case 0xb:
-            *(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_ov007_0215e7e0) + 0x28) = 4;
-            *(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_ov007_0215e7e0) + 0x2c) = 1;
-            v7 = *(s32 *) ((u8 *) &data_ov007_0215e7e0);
-            if (*(s16 *) ((u8 *) v7 + 0x38) == 0) {
-                *(u16 *) ((u8 *) v7 + 0x38) = 1;
+            data_ov007_0215e7e0->mUnk_28 = 4;
+            data_ov007_0215e7e0->mUnk_2c = 1;
+            v7 = data_ov007_0215e7e0;
+            if (v7->mUnk_38 == 0) {
+                v7->mUnk_38 = 1;
             }
             break;
     }

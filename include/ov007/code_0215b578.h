@@ -44,7 +44,7 @@ struct Unkov007_0215e7fcB {
     /* 044 */ s32 mUnk_44;
     /* 048 */ u8 pad_48[0x38];
     /* 080 */ struct Unkov007_0215c54cB *mUnk_80[16];
-    /* 0c0 */ u8 mUnk_c0[0x40];
+    /* 0c0 */ void *mUnk_c0[16];
     /* 100 */ u8 mUnk_100;
     /* 101 */ u8 pad_101[0x9];
     /* 10a */ u16 mUnk_10a;

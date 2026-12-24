@@ -29,62 +29,62 @@ void func_ov019_0215ecb4(struct Unkov019_0215ecb4 *a0) {
 
 // non-matching: size, frame: 20 bytes smaller (0x194 vs 0x1a8); 58 words differ (first +0x0)
 void func_ov019_0215eb0c(struct Unkov019_0215ad78 *a0, s32 *a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    void *v4;
+    Vec3 *v1;
+    Vec3 *v2;
+    Vec3 *v3;
+    struct Unkov019_0215ad78B *v4;
     s32 v5;
     s16 v6;
-    s32 v7;
+    struct Unkov019_0215b1dc *v7;
     s32 v8;
     s16 v9;
-    s32 v10;
+    struct Unkov019_0215b1dc *v10;
     s32 v11;
     s16 v12;
     s16 v13;
     s32 v14;
-    s32 v15;
+    struct Unkov019_0215b1dc *v15;
     s32 v16;
 
-    *(s32 *) ((u8 *) a0 + 0xac) = (s32) func_020038a8(a1, (struct Unk02140fe8 *) 0x18);
-    v1 = *(s32 *) ((u8 *) a0 + 0xac);
+    a0->mUnk_ac = func_020038a8(a1, (struct Unk02140fe8 *) 0x18);
+    v1 = (Vec3 *) a0->mUnk_ac;
     if (v1 != 0) {
-        *(s32 *) ((u8 *) v1) = 0;
-        *(s32 *) ((u8 *) *(s32 *) ((u8 *) a0 + 0xac) + 4) = 0;
-        *(s32 *) ((u8 *) *(s32 *) ((u8 *) a0 + 0xac) + 8) = 0;
-        v2 = *(s32 *) ((u8 *) a0 + 0xac);
-        *(s32 *) ((u8 *) v2 + 0xc) = 0;
-        v3 = v2 + 0xc;
-        *(s32 *) ((u8 *) v3 + 4) = 0;
-        *(s32 *) ((u8 *) v3 + 8) = 0;
+        v1->x = 0;
+        a0->mUnk_ac->mUnk_00.mUnk_04 = 0;
+        a0->mUnk_ac->mUnk_00.mUnk_08 = 0;
+        v2 = (Vec3 *) a0->mUnk_ac;
+        v2[1].x = 0;
+        v3 = &v2[1];
+        v3->y = 0;
+        v3->z = 0;
     }
     v4 = func_ov019_0215ad78(a0);
     if (v4 != 0) {
-        *(s32 *) ((u8 *) v4 + 0x24) = 0xb36;
-        *(s32 *) ((u8 *) v4 + 0x28) = 0xb36;
-        *(s32 *) ((u8 *) v4 + 0x2c) = 0xb36;
+        v4->mUnk_24 = 0xb36;
+        v4->mUnk_28 = 0xb36;
+        v4->mUnk_2c = 0xb36;
     }
-    v5 = *(s16 *) ((u8 *) a0 + 0x1c);
+    v5 = a0->mUnk_1c;
     v6 = v5 + 1;
-    v7 = (v6 >= 0 && v6 < 0x32) ? *(s32 *) ((u8 *) func_ov019_0215f240() + (v6 << 2) + 4) : 0;
-    if (v7 != 0 && (v8 = *(s16 *) ((u8 *) v7 + 0x24)) != 2) {
-        *(u16 *) ((u8 *) v7 + 0x28) = 2;
-        *(u16 *) ((u8 *) v7 + 0x1e) = 1;
+    v7 = (v6 >= 0 && v6 < 0x32) ? func_ov019_0215f240()->mUnk_04[v6] : 0;
+    if (v7 != 0 && (v8 = v7->mUnk_24) != 2) {
+        v7->mUnk_28 = 2;
+        v7->mUnk_1e = 1;
     }
     v9 = v5 + 2;
-    v10 = (v9 >= 0 && v9 < 0x32) ? *(s32 *) ((u8 *) func_ov019_0215f240() + (v9 << 2) + 4) : 0;
-    if (v10 != 0 && (v11 = *(s16 *) ((u8 *) v10 + 0x24)) != 3) {
-        *(u16 *) ((u8 *) v10 + 0x28) = 3;
-        *(u16 *) ((u8 *) v10 + 0x1e) = 1;
+    v10 = (v9 >= 0 && v9 < 0x32) ? func_ov019_0215f240()->mUnk_04[v9] : 0;
+    if (v10 != 0 && (v11 = v10->mUnk_24) != 3) {
+        v10->mUnk_28 = 3;
+        v10->mUnk_1e = 1;
     }
     v12 = v5 + 3;
     for (v13 = 0; v13 < 0x10; v13++) {
         v14 = v12;
         v12++;
-        v15 = (v14 >= 0 && v14 < 0x32) ? *(s32 *) ((u8 *) func_ov019_0215f240() + (v14 << 2) + 4) : 0;
-        if (v15 != 0 && (v16 = *(s16 *) ((u8 *) v15 + 0x24)) != 4) {
-            *(u16 *) ((u8 *) v15 + 0x28) = 4;
-            *(u16 *) ((u8 *) v15 + 0x1e) = 1;
+        v15 = (v14 >= 0 && v14 < 0x32) ? func_ov019_0215f240()->mUnk_04[v14] : 0;
+        if (v15 != 0 && (v16 = v15->mUnk_24) != 4) {
+            v15->mUnk_28 = 4;
+            v15->mUnk_1e = 1;
         }
     }
 }
@@ -121,7 +121,7 @@ void func_ov019_0215ea34(struct Unkov019_0215ad78 *a0) {
         v2->mUnk_20 = v2->mUnk_20 & ~1;
         v2->mUnk_01 = v2->mUnk_01 & ~1;
     }
-    MTX_Identity43_((MtxFx43 *) &a0->mUnk_48);
+    MTX_Identity43_(&a0->mUnk_48);
     a0->mUnk_ac->mUnk_00.mUnk_00 = 0;
     a0->mUnk_ac->mUnk_00.mUnk_04 = 0;
 }
@@ -301,11 +301,11 @@ void func_ov019_0215e5cc(struct Unkov019_0215e5ccY *a0) {
     v4 = b0.mUnk_00;
     v5 = (s64) v3 * v3;
     v6 = (s32) v5 + 0x800;
-    v7 = (s32) ((v5 + 0x800) >> 32);
+    v7 = (v5 + 0x800) >> 32;
     v8 = b0.mUnk_04;
     v9 = (s64) v4 * v4;
     v10 = (s32) v9 + 0x800;
-    v11 = (s32) ((v9 + 0x800) >> 32);
+    v11 = (v9 + 0x800) >> 32;
     v12 = v6 >> 0xc;
     v13 = (s64) v8 * v8;
     if ((v12 | (v7 << 0x14)) + (((v10 >> 0xc) | (v11 << 0x14)) +

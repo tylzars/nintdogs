@@ -84,7 +84,7 @@ struct Unk02159e2c *func_ov019_0215ef64(void *a0) {
     v8->mUnk_6e = data_02125264.mUnk_02;
     v10 = func_020034f0(a0, 0x7d000);
     data_ov019_0215f6bc.mUnk_cc = v10;
-    NNS_FndRecordStateForFrmHeap((NNSFndHeapHandle) v10, 1);
+    NNS_FndRecordStateForFrmHeap(v10, 1);
     v11 = func_020ca5d4((s32) v7, 0);
     v12 = func_ov019_0215ac70(a0, 0);
     data_ov019_0215f6bc.mUnk_00 = v12;
@@ -164,20 +164,20 @@ void func_ov019_0215ed38(void) {
     func_02003de8(0x1e);
     do {
         func_0200412c();
-        func_020ca618((struct Unk02159e2c *) (*(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_ov019_0215f6b8))));
-        if (func_02003a00() != 0 && (u16) (*(u16 *) ((u8 *) &data_0214d5fc) & 8) != 0) {
+        func_020ca618((struct Unk02159e2c *) ((s32) data_ov019_0215f6b8->mUnk_00));
+        if (func_02003a00() != 0 && (u16) (data_0214d5fc.mUnk_00 & 8) != 0) {
             v1 = 0;
         }
         func_02003fa4();
         func_02003eec();
     } while (v1 != 0);
     func_02003cf0(0x3c);
-    func_02003aa0((s32(*)())((s32) func_ov019_0215edfc), (s32(*)())((s32) func_ov019_0215edf8));
+    func_02003aa0((s32(*)())(func_ov019_0215edfc), (s32(*)())(func_ov019_0215edf8));
     func_020c92d8();
     func_02004270();
     func_02006894();
     reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
-    *(s32 *) ((u8 *) &data_ov019_0215f6b8) = 0;
+    *(&data_ov019_0215f6b8) = 0;
 }
 
 void func_ov019_0215ed34(void) {}

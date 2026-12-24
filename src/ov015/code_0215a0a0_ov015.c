@@ -340,18 +340,18 @@ s32 func_ov015_0215a0a0(void) {
     do {
         func_0200412c();
         func_ov015_0215a144();
-        if (func_02003a00() != 0 && (u16) (*(u16 *) ((u8 *) &data_0214d5fc) & 8) != 0) {
+        if (func_02003a00() != 0 && (u16) (data_0214d5fc.mUnk_00 & 8) != 0) {
             v1 = 0;
         }
         func_02003fa4();
         func_02003eec();
     } while (v1 != 0);
     func_02003cf0(0x3c);
-    func_02003aa0((s32(*)())((s32) func_ov015_0215a144), (s32(*)())((s32) func_ov015_0215a140));
+    func_02003aa0((s32(*)())(func_ov015_0215a144), (s32(*)())(func_ov015_0215a140));
     func_020c92d8();
     func_02004270();
     func_02006894();
-    *(s32 *) ((u8 *) &data_ov015_0215ab8c) = 0;
+    *(&data_ov015_0215ab8c) = 0;
     func_02111f90();
     return 0;
 }

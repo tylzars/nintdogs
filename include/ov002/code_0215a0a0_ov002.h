@@ -11,6 +11,11 @@ struct Unkov002_0215a300Y {
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 pad_0c[3];
     /* 18 */ struct Unkov002_0215a300Z *mUnk_18;
+    /* 1c */ s32 mUnk_1c;
+    /* 20 */ s32 mUnk_20;
+    /* 24 */ s32 mUnk_24;
+    /* 28 */ s32 mUnk_28;
+    /* 2c */ s32 mUnk_2c;
 };
 
 struct Unkov002_0215a300Z {

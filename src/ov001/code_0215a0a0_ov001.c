@@ -44,68 +44,65 @@ void func_ov001_0215a740(void) {
     s32 v12;
     s32 v13;
 
-    v1 = *(s32 *) ((u8 *) &data_ov001_0215c540);
-    *(s32 *) ((u8 *) v1 + 0xc134) = *(s32 *) ((u8 *) v1 + 0xc138);
-    v2 = *(s32 *) ((u8 *) &data_ov001_0215c540);
-    v3 = *(s32 *) ((u8 *) v2 + 0xc134);
+    v1 = *(s32 *) (&data_ov001_0215c540);
+    *(s32 *) (v1 + 0xc134) = *(s32 *) (v1 + 0xc138);
+    v2 = *(s32 *) (&data_ov001_0215c540);
+    v3 = *(s32 *) (v2 + 0xc134);
     switch (v3) {
         default:
             return;
         case 0:
-            v4 = *(s32 *) ((u8 *) v2 + 0xc154);
-            if (v4 != -1 || *(s32 *) ((u8 *) v2 + 0xc158) != -1) {
-                *(s32 *) ((u8 *) v2 + 0xc14c) = v4;
-                v5 = *(s32 *) ((u8 *) &data_ov001_0215c540);
-                *(s32 *) ((u8 *) v5 + 0xc150) = *(s32 *) ((u8 *) v5 + 0xc158);
-                *(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_ov001_0215c540) + 0xc154) = -1;
-                *(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_ov001_0215c540) + 0xc158) = -1;
-                *(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_ov001_0215c540) + 0xc13c) = 0;
-                *(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_ov001_0215c540) + 0xc1dc) = 1;
-                *(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_ov001_0215c540) + 0xc138) = 1;
+            v4 = *(s32 *) (v2 + 0xc154);
+            if (v4 != -1 || *(s32 *) (v2 + 0xc158) != -1) {
+                *(s32 *) (v2 + 0xc14c) = v4;
+                v5 = *(s32 *) (&data_ov001_0215c540);
+                *(s32 *) (v5 + 0xc150) = *(s32 *) (v5 + 0xc158);
+                *(s32 *) (*(s32 *) (&data_ov001_0215c540) + 0xc154) = -1;
+                *(s32 *) (*(s32 *) (&data_ov001_0215c540) + 0xc158) = -1;
+                *(s32 *) (*(s32 *) (&data_ov001_0215c540) + 0xc13c) = 0;
+                *(s32 *) (*(s32 *) (&data_ov001_0215c540) + 0xc1dc) = 1;
+                *(s32 *) (*(s32 *) (&data_ov001_0215c540) + 0xc138) = 1;
                 return;
             }
-            if ((u32) * (u8 *) ((u8 *) data_ov001_0215c1f0 + *(s32 *) ((u8 *) v2 + 0xc) +
-                                (s16) * (s16 *) ((u8 *) v2) * (s16) 0xe) <=
-                1) {
+            if (data_ov001_0215c1f0[*(s16 *) v2][*(s32 *) (v2 + 0xc)] <= 1) {
                 return;
             }
-            (*(s32 *) ((u8 *) v2 + 0xc140))++;
-            v6 = *(s32 *) ((u8 *) &data_ov001_0215c540);
-            if (*(s32 *) ((u8 *) v6 + 0xc140) <= 0x12c) {
+            (*(s32 *) (v2 + 0xc140))++;
+            v6 = *(s32 *) (&data_ov001_0215c540);
+            if (*(s32 *) (v6 + 0xc140) <= 0x12c) {
                 return;
             }
-            v7 = *(s32 *) ((u8 *) v6 + 0xc148) + 1;
-            v8 = *(u8 *) ((u8 *) data_ov001_0215c1f0 + *(s32 *) ((u8 *) v6 + 0xc) +
-                          (s16) * (s16 *) ((u8 *) v6) * (s16) 0xe);
-            v9 = *(s32 *) ((u8 *) &data_ov001_0215c540);
+            v7 = *(s32 *) (v6 + 0xc148) + 1;
+            v8 = data_ov001_0215c1f0[*(s16 *) v6][*(s32 *) (v6 + 0xc)];
+            v9 = *(s32 *) (&data_ov001_0215c540);
             if (v7 >= v8) {
                 v7 = 0;
             }
-            *(s32 *) ((u8 *) v9 + 0xc154) = *(s32 *) ((u8 *) v9 + 0xc144);
-            *(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_ov001_0215c540) + 0xc158) = v7;
-            *(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_ov001_0215c540) + 0xc140) = 0;
+            *(s32 *) (v9 + 0xc154) = *(s32 *) (v9 + 0xc144);
+            *(s32 *) (*(s32 *) (&data_ov001_0215c540) + 0xc158) = v7;
+            *(s32 *) (*(s32 *) (&data_ov001_0215c540) + 0xc140) = 0;
             return;
         case 1:
-            *(s32 *) ((u8 *) v2 + 0xc13c) += 0xccc;
-            v10 = *(s32 *) ((u8 *) &data_ov001_0215c540);
-            if (*(s32 *) ((u8 *) v10 + 0xc13c) <= 0x10000) {
+            *(s32 *) (v2 + 0xc13c) += 0xccc;
+            v10 = *(s32 *) (&data_ov001_0215c540);
+            if (*(s32 *) (v10 + 0xc13c) <= 0x10000) {
                 return;
             }
-            *(s32 *) ((u8 *) v10 + 0xc144) = *(s32 *) ((u8 *) v10 + 0xc14c);
-            v11 = *(s32 *) ((u8 *) &data_ov001_0215c540);
-            *(s32 *) ((u8 *) v11 + 0xc148) = *(s32 *) ((u8 *) v11 + 0xc150);
-            v12 = *(s32 *) ((u8 *) &data_ov001_0215c540);
+            *(s32 *) (v10 + 0xc144) = *(s32 *) (v10 + 0xc14c);
+            v11 = *(s32 *) (&data_ov001_0215c540);
+            *(s32 *) (v11 + 0xc148) = *(s32 *) (v11 + 0xc150);
+            v12 = *(s32 *) (&data_ov001_0215c540);
             NNS_GfdRegisterNewVramTransferTask(0xc, 0,
-                                               (void *) (*(s32 *) ((u8 *) v12 + (*(s32 *) ((u8 *) v12 + 0xc144) << 2) +
-                                                                   (*(s32 *) ((u8 *) v12 + 0xc148) << 2) + 0xc16c)),
+                                               (void *) (*(s32 *) ((u8 *) v12 + (*(s32 *) (v12 + 0xc144) << 2) +
+                                                                   (*(s32 *) (v12 + 0xc148) << 2) + 0xc16c)),
                                                0xc000);
-            v13 = *(s32 *) ((u8 *) &data_ov001_0215c540);
+            v13 = *(s32 *) (&data_ov001_0215c540);
             NNS_GfdRegisterNewVramTransferTask(0xf, 0,
-                                               (void *) (*(s32 *) ((u8 *) v13 + (*(s32 *) ((u8 *) v13 + 0xc144) << 2) +
-                                                                   (*(s32 *) ((u8 *) v13 + 0xc148) << 2) + 0xc1a4)),
+                                               (void *) (*(s32 *) ((u8 *) v13 + (*(s32 *) (v13 + 0xc144) << 2) +
+                                                                   (*(s32 *) (v13 + 0xc148) << 2) + 0xc1a4)),
                                                0x100);
-            *(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_ov001_0215c540) + 0xc13c) = 0;
-            *(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_ov001_0215c540) + 0xc138) = 0;
+            *(s32 *) (*(s32 *) (&data_ov001_0215c540) + 0xc13c) = 0;
+            *(s32 *) (*(s32 *) (&data_ov001_0215c540) + 0xc138) = 0;
             return;
     }
 }
@@ -114,9 +111,9 @@ void func_ov001_0215a740(void) {
 void func_ov001_0215a660(void) {
     struct Unkov001_0215c540 *v1;
     struct Unk02006cb4 *v2;
-    s32 v3;
+    u32 v3;
     struct Unk02006cb4 *v4;
-    s32 v5;
+    u32 v5;
     struct Unkov001_0215c540 *v6;
 
     v1 = data_ov001_0215c540;
@@ -128,11 +125,11 @@ void func_ov001_0215a660(void) {
     v2 = (*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00->mUnk_1de4;
     v2->mUnk_02 = 0;
     v3 = 0xc0;
-    func_0206cbf8((u32) v3, (void *) v2->mUnk_04, (u32) ((struct Unk02140fe8 *) (v2->mUnk_00 << 3)));
+    func_0206cbf8(v3, v2->mUnk_04, v2->mUnk_00 << 3);
     v4 = (*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00->mUnk_1de8;
     v4->mUnk_02 = 0;
     v5 = 0xc0;
-    func_0206cbf8((u32) v5, (void *) v4->mUnk_04, (u32) ((struct Unk02140fe8 *) (v4->mUnk_00 << 3)));
+    func_0206cbf8(v5, v4->mUnk_04, v4->mUnk_00 << 3);
     v6 = data_ov001_0215c540;
     func_020fbf44(v6->mUnk_c164, v6->mUnk_c160, (*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00->mUnk_1de8,
                   &v6->mUnk_c034, 0);
@@ -236,10 +233,10 @@ void func_ov001_0215a170(s32 a0) {
     v3 = func_02006cb4(v1, 0x80);
     v2->mUnk_02 = 0;
     b0.mUnk_04 = 0xc0;
-    func_0206cbf8((u32) b0.mUnk_04, (void *) v2->mUnk_04, (u32) ((struct Unk02140fe8 *) (v2->mUnk_00 << 3)));
+    func_0206cbf8(b0.mUnk_04, v2->mUnk_04, v2->mUnk_00 << 3);
     v3->mUnk_02 = 0;
     b0.mUnk_08 = 0xc0;
-    func_0206cbf8((u32) b0.mUnk_08, (void *) v3->mUnk_04, (u32) ((struct Unk02140fe8 *) (v3->mUnk_00 << 3)));
+    func_0206cbf8(b0.mUnk_08, v3->mUnk_04, v3->mUnk_00 << 3);
     func_020ed584(v2);
     func_020ed56c(v3);
     func_ov001_0215ae1c(v1, (s16) a0);

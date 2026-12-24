@@ -80,7 +80,7 @@ void func_ov006_02160774(struct Unkov006_02160774_109 *a0, s32 *a1, struct Unkov
     v8 = ((s64) v7 * 0x1800 + 0x800);
     v9 = &v6->mUnk_04;
     v6->mUnk_04.mUnk_00 = 0;
-    v9->mUnk_04 = (s32) (v8 >> 12);
+    v9->mUnk_04 = v8 >> 12;
     v9->mUnk_08 = 0;
     VEC_Add((Vec3 *) (&v6->mUnk_28->mUnk_30), (Vec3 *) v9, (Vec3 *) (&v6->mUnk_2c->mUnk_30));
     v10 = &v6->mUnk_10;
@@ -175,17 +175,17 @@ void func_ov006_021603b4(struct Unkov006_0216029c *a0) {
         switch (v9) {
             case 0:
                 v13 = func_02028120(v1);
-                v14 = (s32) (((s64) v13 * 0xb33 + 0x800) >> 12);
+                v14 = ((s64) v13 * 0xb33 + 0x800) >> 12;
                 func_02027644(v1, v10);
                 break;
             case 1:
                 v15 = func_02028120(v1);
-                v14 = (s32) (((s64) v15 * 0xccd + 0x800) >> 12);
+                v14 = ((s64) v15 * 0xccd + 0x800) >> 12;
                 func_02027608(v1, v10);
                 break;
             case 2:
                 v16 = func_02028120(v1);
-                v14 = (s32) (((s64) v16 * 0xccd + 0x800) >> 12);
+                v14 = ((s64) v16 * 0xccd + 0x800) >> 12;
                 func_020275cc(v1, v10);
                 break;
         }
@@ -207,7 +207,7 @@ void func_ov006_021603b4(struct Unkov006_0216029c *a0) {
             v5 = 1;
             if (v23 > 0x29) {
                 VEC_Normalize(v11, (Vec3 *) b104);
-                func_01ff832c(-v14, (Vec3 *) b104, (Vec3 *) v11, (Vec3 *) b116);
+                func_01ff832c(-v14, (Vec3 *) b104, v11, (Vec3 *) b116);
                 v24 = &b32;
                 VEC_Add((Vec3 *) v24, (Vec3 *) b116, (Vec3 *) v24);
             }
@@ -267,7 +267,7 @@ void func_ov006_0216029c(struct Unkov006_0216029c *a0) {
             v6 = ((s64) v5 * 0x1800 + 0x800);
             v4->mUnk_04.mUnk_00 = 0;
             v7 = &v4->mUnk_04;
-            v7->mUnk_04 = (s32) (v6 >> 12);
+            v7->mUnk_04 = v6 >> 12;
             v7->mUnk_08 = 0;
             VEC_Add((Vec3 *) (v4->mUnk_28 + 0x30), (Vec3 *) v7, (Vec3 *) (&v4->mUnk_2c->mUnk_30));
             v4->mUnk_10.mUnk_00 = 0;

@@ -207,7 +207,7 @@ void func_ov007_0215c818(struct Unkov007_0215c818Z *a0) {
                 do {
                     v6 = (struct Unkov007_0215c818Y *) (&data_ov007_0215e7fc->mUnk_00[v4]);
                     v4++;
-                    *(s32 *) ((u8 *) v6 + 0x40) = v5;
+                    *(s32 *) &((struct Unkov007_0215e7fcB *) v6)->mUnk_40 = v5;
                 } while (v4 < 0x10);
                 v7 = (struct Unkov007_0215c818X *) data_ov007_0215e7fc;
                 v7->mUnk_44 = v7->mUnk_120;
@@ -230,7 +230,7 @@ void func_ov007_0215c818(struct Unkov007_0215c818Z *a0) {
                 do {
                     v11 = (struct Unkov007_0215c818Y *) (&data_ov007_0215e7fc->mUnk_00[v9]);
                     v9++;
-                    *(s32 *) ((u8 *) v11 + 0x40) = v10;
+                    *(s32 *) &((struct Unkov007_0215e7fcB *) v11)->mUnk_40 = v10;
                 } while (v9 < 0x10);
                 v12 = (struct Unkov007_0215c818X *) data_ov007_0215e7fc;
                 v12->mUnk_40 = v12->mUnk_120;
@@ -315,7 +315,7 @@ void func_ov007_0215c54c(struct Unkov007_0215c54c *a0) {
     v2 = a0->mUnk_04;
     switch (v2) {
         case 0xa:
-            v3 = *(u8 *) ((u8 *) a0 + 0x14);
+            v3 = *((u8 *) a0 + 0x14);
             if (v3 == 1) {
                 data_ov007_0215e7fc->mUnk_124 = 1;
                 return;
@@ -400,17 +400,16 @@ s32 func_ov007_0215c39c(s32 a0) {
     s32 v7;
     s32 v8;
     s32 v9;
-    s32 v10;
-    u8 b20[4];
-    u8 b24[4];
+    struct Unkov007_0215e7fcB *v10;
+    s32 b20;
+    s32 b24;
 
     v1 = a0;
-    if (func_0206ff0c(0x438, WBT_AidbitmapToAid(*(u16 *) ((u8 *) *(s32 *) ((u8 *) &data_ov007_0215e7fc) + 0x10a)),
-                      (s32 *) ((s32) b20), (s32 *) ((s32) b24)) != 0) {
-        func_02005e68(1, v1, (u8 *) ((s32) data_ov007_0215e650), *(s32 *) ((u8 *) b20), *(s32 *) ((u8 *) b24));
+    if (func_0206ff0c(0x438, WBT_AidbitmapToAid(data_ov007_0215e7fc->mUnk_10a), &b20, &b24) != 0) {
+        func_02005e68(1, v1, data_ov007_0215e650, b20, b24);
         v1 = (v1 + 1) & 0xff;
     }
-    func_02005e68(1, v1, (u8 *) ((s32) data_ov007_0215e664));
+    func_02005e68(1, v1, data_ov007_0215e664);
     v2 = (v1 + 1) & 0xff;
     v3 = 0;
     v4 = 0;
@@ -418,22 +417,18 @@ s32 func_ov007_0215c39c(s32 a0) {
     v6 = 1;
     v7 = 0xf;
     do {
-        if (*(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_ov007_0215e7fc) + (v3 << 2) + 0x40) != 0) {
-            func_02005e68(v6, v2, (u8 *) ((s32) data_ov007_0215e674), v3);
+        if (*(s32 *) &(&data_ov007_0215e7fc->mUnk_40)[v3] != 0) {
+            func_02005e68(v6, v2, data_ov007_0215e674, v3);
             for (v8 = 0; v8 < 0xa; v8++) {
-                func_02005e68(
-                    (v8 + 5) & 0xff, v2, (u8 *) ((s32) data_ov007_0215e678),
-                    *(u8 *) ((u8 *) *(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_ov007_0215e7fc) + (v3 << 2) + 0x40) + v8));
+                func_02005e68((v8 + 5) & 0xff, v2, data_ov007_0215e678,
+                              *((u8 *) (&data_ov007_0215e7fc->mUnk_40)[v3] + v8));
             }
-            func_02005e68(v7, v2, (u8 *) ((s32) data_ov007_0215e67c));
+            func_02005e68(v7, v2, data_ov007_0215e67c);
             for (v9 = 0; v9 < 0xa; v9++) {
-                v10 = *(s32 *) ((u8 *) &data_ov007_0215e7fc);
-                *(u8 *) ((u8 *) *(s32 *) ((u8 *) *(s32 *) ((u8 *) v10 +
-                                                           (WBT_AidbitmapToAid(*(u16 *) ((u8 *) v10 + 0x10a)) << 2) +
-                                                           0x80) +
-                                          4) +
-                         *(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_ov007_0215e7fc) + (v3 << 2) + 0x40) + v9 - 0xa);
-                func_02005e68((v9 + 0x12) & 0xff, v2, (u8 *) ((s32) data_ov007_0215e680));
+                v10 = data_ov007_0215e7fc;
+                ((u8 *) v10->mUnk_80[WBT_AidbitmapToAid(v10->mUnk_10a)]
+                     ->mUnk_04)[*(u8 *) &(&data_ov007_0215e7fc->mUnk_40)[v3] + v9 - 0xa];
+                func_02005e68((v9 + 0x12) & 0xff, v2, data_ov007_0215e680);
             }
             v2 = (v2 + 1) & 0xff;
         }
@@ -453,17 +448,16 @@ s32 func_ov007_0215c1e8(s32 a0) {
     s32 v7;
     s32 v8;
     s32 v9;
-    s32 v10;
-    u8 b20[4];
-    u8 b24[4];
+    struct Unkov007_0215e7fcB *v10;
+    s32 b20;
+    s32 b24;
 
     v1 = a0;
-    if (func_0206ff0c(0x438, WBT_AidbitmapToAid(*(u16 *) ((u8 *) *(s32 *) ((u8 *) &data_ov007_0215e7fc) + 0x10a)),
-                      (s32 *) ((s32) b20), (s32 *) ((s32) b24)) != 0) {
-        func_02005e68(1, v1, (u8 *) ((s32) data_ov007_0215e61c), *(s32 *) ((u8 *) b20), *(s32 *) ((u8 *) b24));
+    if (func_0206ff0c(0x438, WBT_AidbitmapToAid(data_ov007_0215e7fc->mUnk_10a), &b20, &b24) != 0) {
+        func_02005e68(1, v1, data_ov007_0215e61c, b20, b24);
         v1 = (v1 + 1) & 0xff;
     }
-    func_02005e68(1, (v1 + 1) & 0xff, (u8 *) ((s32) data_ov007_0215e630));
+    func_02005e68(1, (v1 + 1) & 0xff, data_ov007_0215e630);
     v2 = (v1 + 2) & 0xff;
     v3 = 0;
     v4 = 0;
@@ -471,22 +465,18 @@ s32 func_ov007_0215c1e8(s32 a0) {
     v6 = 1;
     v7 = 0xf;
     do {
-        if (*(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_ov007_0215e7fc) + (v3 << 2) + 0x40) != 0) {
-            func_02005e68(v6, v2, (u8 *) ((s32) data_ov007_0215e640), v3);
+        if (*(s32 *) &(&data_ov007_0215e7fc->mUnk_40)[v3] != 0) {
+            func_02005e68(v6, v2, data_ov007_0215e640, v3);
             for (v8 = 0; v8 < 0xa; v8++) {
-                func_02005e68(
-                    (v8 + 5) & 0xff, v2, (u8 *) ((s32) data_ov007_0215e644),
-                    *(u8 *) ((u8 *) *(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_ov007_0215e7fc) + (v3 << 2) + 0x40) + v8));
+                func_02005e68((v8 + 5) & 0xff, v2, data_ov007_0215e644,
+                              *((u8 *) (&data_ov007_0215e7fc->mUnk_40)[v3] + v8));
             }
-            func_02005e68(v7, v2, (u8 *) ((s32) data_ov007_0215e648));
+            func_02005e68(v7, v2, data_ov007_0215e648);
             for (v9 = 0; v9 < 0xa; v9++) {
-                v10 = *(s32 *) ((u8 *) &data_ov007_0215e7fc);
-                *(u8 *) ((u8 *) *(s32 *) ((u8 *) *(s32 *) ((u8 *) v10 +
-                                                           (WBT_AidbitmapToAid(*(u16 *) ((u8 *) v10 + 0x10a)) << 2) +
-                                                           0x80) +
-                                          4) +
-                         *(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_ov007_0215e7fc) + (v3 << 2) + 0x40) + v9 - 0xa);
-                func_02005e68((v9 + 0x12) & 0xff, v2, (u8 *) ((s32) data_ov007_0215e64c));
+                v10 = data_ov007_0215e7fc;
+                ((u8 *) v10->mUnk_80[WBT_AidbitmapToAid(v10->mUnk_10a)]
+                     ->mUnk_04)[*(u8 *) &(&data_ov007_0215e7fc->mUnk_40)[v3] + v9 - 0xa];
+                func_02005e68((v9 + 0x12) & 0xff, v2, data_ov007_0215e64c);
             }
             v2 = (v2 + 1) & 0xff;
         }

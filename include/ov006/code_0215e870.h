@@ -6,11 +6,6 @@ struct Unk02025bfc;
 struct Unk02027e3c;
 struct Unk020384a0;
 struct Unkov006_0215e870;
-struct Unkov006_0215ead0Z;
-
-struct Unkov006_0215ead0Z {
-    /* 0 */ s32 mUnk_00[3];
-};
 
 s32 func_ov006_0215e870(void *a0, struct Unkov006_0215e870 *a1, s32 a2, s32 a3);
 void func_ov006_0215ea88(void *a0);

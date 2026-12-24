@@ -33,14 +33,15 @@ struct Unkov028_0215be08 {
 
 struct Unkov028_0215bfb4 {
     /* 000 */ struct Unkov028_0215bfb4 *mUnk_00;
-    /* 004 */ u8 pad_04[0x38];
+    /* 004 */ u8 pad_04[0x34];
+    /* 038 */ s32 mUnk_38;
     /* 03c */ u8 mUnk_3c[0x40];
     /* 07c */ struct Unkov028_0215a714B *mUnk_7c[16];
     /* 0bc */ u8 mUnk_bc[0x4a];
     /* 106 */ u16 mUnk_106;
     /* 108 */ s32 mUnk_108;
     /* 10c */ s32 mUnk_10c;
-    /* 110 */ u8 pad_110[0x4];
+    /* 110 */ s32 mUnk_110;
     /* 114 */ struct Unkov028_0215bfa8 *mUnk_114;
     /* 118 */ s32 mUnk_118;
 };

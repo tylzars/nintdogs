@@ -84,7 +84,7 @@ void func_ov006_0215d188(struct Unk02025e64 *a0) {
     if (v2) {
         v4 = func_0200c488(v2->mUnk_30, (s16) v2->mUnk_2c);
         v5 = v4;
-        v6 = v4 && (u8 *) data_0214da7c->mUnk_18 + (s16) v4->mUnk_20 * (s16) 0x24 != 0;
+        v6 = v4 && data_0214da7c->mUnk_18 + (s16) v4->mUnk_20 * 0x24 != 0;
     } else {
         v6 = 0;
     }

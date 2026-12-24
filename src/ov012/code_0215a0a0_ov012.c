@@ -207,11 +207,11 @@ void func_ov012_0215a228(void) {
     v1 = data_ov012_0215a7c0->mUnk_1c;
     v1->mUnk_02 = 0;
     b0.mUnk_08 = 0xc0;
-    func_0206cbf8((u32) b0.mUnk_08, (void *) v1->mUnk_04, (u32) ((struct Unk02140fe8 *) (v1->mUnk_00 << 3)));
+    func_0206cbf8(b0.mUnk_08, v1->mUnk_04, v1->mUnk_00 << 3);
     v2 = data_ov012_0215a7c0->mUnk_20;
     v2->mUnk_02 = 0;
     b0.mUnk_0c = 0xc0;
-    func_0206cbf8((u32) b0.mUnk_0c, (void *) v2->mUnk_04, (u32) ((struct Unk02140fe8 *) (v2->mUnk_00 << 3)));
+    func_0206cbf8(b0.mUnk_0c, v2->mUnk_04, v2->mUnk_00 << 3);
     func_020edc68();
     v3 = &data_ov012_0215a7c0;
     if ((data_0214d624.mUnk_02 & 1) != 0) {
@@ -245,45 +245,43 @@ void func_ov012_0215a0a0(void) {
     s32 v3;
     s32 v4;
     s32 v5;
-    s32 v6;
-    s32 v7;
+    struct Unkov012_0215a7c0B *v6;
+    struct Unkov012_0215a7c0B *v7;
     s32 v8;
     u8 b0[20];
 
     v1 = 1;
     func_ov012_0215a308();
     func_02003de8(0x1e);
-    v2 = (void *) ((s32) b0);
+    v2 = b0;
     do {
         func_0200412c();
-        func_020ca618((struct Unk02159e2c *) (*(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_ov012_0215a7c0))));
-        v3 = *(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_ov012_0215a7c0) + 0x1c);
-        *(u16 *) ((u8 *) v3 + 2) = 0;
-        *(s32 *) ((u8 *) b0 + 8) = 0xc0;
-        func_0206cbf8((u32) (*(s32 *) ((u8 *) b0 + 8)), (void *) (*(s32 *) ((u8 *) v3 + 4)),
-                      (u32) ((struct Unk02140fe8 *) (*(u16 *) ((u8 *) v3) << 3)));
-        v4 = *(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_ov012_0215a7c0) + 0x20);
-        *(u16 *) ((u8 *) v4 + 2) = 0;
-        *(s32 *) ((u8 *) b0 + 0xc) = 0xc0;
-        func_0206cbf8((u32) (*(s32 *) ((u8 *) b0 + 0xc)), (void *) (*(s32 *) ((u8 *) v4 + 4)),
-                      (u32) ((struct Unk02140fe8 *) (*(u16 *) ((u8 *) v4) << 3)));
+        func_020ca618((struct Unk02159e2c *) ((s32) data_ov012_0215a7c0->mUnk_00));
+        v3 = (s32) data_ov012_0215a7c0->mUnk_1c;
+        *(u16 *) (v3 + 2) = 0;
+        *(s32 *) (b0 + 8) = 0xc0;
+        func_0206cbf8(*(s32 *) (b0 + 8), (void *) (*(s32 *) (v3 + 4)), *(u16 *) (v3) << 3);
+        v4 = (s32) data_ov012_0215a7c0->mUnk_20;
+        *(u16 *) (v4 + 2) = 0;
+        *(s32 *) (b0 + 0xc) = 0xc0;
+        func_0206cbf8(*(s32 *) (b0 + 0xc), (void *) (*(s32 *) (v4 + 4)), *(u16 *) (v4) << 3);
         func_020edc68();
-        if ((*(u16 *) ((u8 *) &data_0214d624 + 2) & 1) != 0) {
+        if ((data_0214d624.mUnk_02 & 1) != 0) {
             v5 = 1;
         }
-        v6 = *(s32 *) ((u8 *) &data_ov012_0215a7c0);
-        if ((*(u16 *) ((u8 *) &data_0214d624 + 2) & 1) == 0) {
+        v6 = data_ov012_0215a7c0;
+        if ((data_0214d624.mUnk_02 & 1) == 0) {
             v5 = 0;
         }
-        *(s32 *) ((u8 *) v6 + 0xc) = v5;
-        v7 = *(s32 *) ((u8 *) &data_ov012_0215a7c0);
-        if (*(s32 *) ((u8 *) v7 + 0xc) != 0) {
-            v8 = *(u8 *) ((u8 *) &data_0214d624 + 1);
-            *(s32 *) ((u8 *) v7 + 0x10) = *(u8 *) ((u8 *) &data_0214d624);
-            *(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_ov012_0215a7c0) + 0x14) = v8;
+        v6->mUnk_0c = v5;
+        v7 = data_ov012_0215a7c0;
+        if (v7->mUnk_0c != 0) {
+            v8 = *((u8 *) &data_0214d624 + 1);
+            v7->mUnk_10 = *((u8 *) &data_0214d624);
+            data_ov012_0215a7c0->mUnk_14 = v8;
         }
         OS_GetMacAddress(v2);
-        if (func_02003a00() != 0 && (u16) (*(u16 *) ((u8 *) &data_0214d5fc) & 8) != 0) {
+        if (func_02003a00() != 0 && (u16) (data_0214d5fc.mUnk_00 & 8) != 0) {
             v1 = 0;
         }
         func_02003fa4();
@@ -293,7 +291,7 @@ void func_ov012_0215a0a0(void) {
         func_02003eec();
     } while (v1 != 0);
     func_02003cf0(0x3c);
-    func_02003aa0((s32(*)())((s32) func_ov012_0215a228), (s32(*)())((s32) func_ov012_0215a208));
+    func_02003aa0((s32(*)())(func_ov012_0215a228), (s32(*)())(func_ov012_0215a208));
     func_020075a4();
     func_020ed790();
     func_020c92d8();
@@ -301,5 +299,5 @@ void func_ov012_0215a0a0(void) {
     func_020cbd60();
     func_02004270();
     func_02006894();
-    *(s32 *) ((u8 *) &data_ov012_0215a7c0) = 0;
+    *(&data_ov012_0215a7c0) = 0;
 }

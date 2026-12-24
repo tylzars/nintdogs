@@ -1,16 +1,17 @@
 #pragma once
 
 #include "types.h"
+#include "matrix_4x3_basic_2.h"
 
+struct Unk021249c8;
 struct Unk02025bfc;
+struct Unkov006_02160774W;
 struct Unkov006_02160774_109;
 struct Unkov006_02161c64;
 struct Unkov006_02161f1cS;
 struct Unkov006_02161f1cT;
 struct Unkov006_02161f1cU;
 struct Unkov006_02161f1cX;
-struct Unkov006_02161f1cY;
-struct Unkov006_02161f1cZ;
 struct Unkov006_021622ecY;
 struct Unkov006_021622ecZ;
 struct Unkov006_021625d0V;
@@ -42,28 +43,12 @@ struct Unkov006_02161f1cU {
     /* c */ s32 pad_0c[1];
 };
 
-struct Unkov006_02161f1cZ {
-    /* 0 */ s32 pad_00[2];
-    /* 8 */ u8 mUnk_08[0x4];
-};
-
 struct Unkov006_02161f1cX {
     /* 00 */ s32 pad_00[1];
-    /* 04 */ struct Unkov006_02161f1cZ mUnk_04;
-    /* 10 */ s32 pad_10[21];
-    /* 64 */ s32 mUnk_64;
-    /* 68 */ s32 mUnk_68;
-    /* 6c */ s32 mUnk_6c;
-    /* 70 */ s32 pad_70[21];
-    /* c4 */ struct Unkov006_02161f1cY *mUnk_c4;
-    /* c8 */ u8 mUnk_c8[0x4];
-};
-
-struct Unkov006_02161f1cY {
-    /* 00 */ s32 pad_00[12];
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 pad_34[1];
-    /* 38 */ s32 mUnk_38;
+    /* 04 */ Vec3 mUnk_04[8];
+    /* 64 */ Vec3 mUnk_64[8];
+    /* c4 */ struct Unk021249c8 *mUnk_c4;
+    /* c8 */ MtxFx43 mUnk_c8;
 };
 
 struct Unkov006_021622ecY {
@@ -114,18 +99,18 @@ struct Unkov006_021627e8Z {
     /* 0 */ s32 mUnk_00[4];
 };
 
-extern u8 data_ov006_02163f54[];
-extern u8 data_ov006_02163f9c[];
+extern s32 data_ov006_02163f54;
+extern u8 *data_ov006_02163f9c[];
 extern u8 data_ov006_02163fbc[];
 extern s32 data_ov006_02163fd4;
 extern u8 data_ov006_02163fd8[];
-extern u8 data_ov006_02163ff0[];
-extern u8 data_ov006_02163ff8[];
+extern void *data_ov006_02163ff0;
+extern struct Unkov006_021627e8Z data_ov006_02163ff8;
 extern u8 data_ov006_0216400c[];
 extern struct Unkov006_02164264 *data_ov006_02164264;
 
 void func_ov006_02161f1c(struct Unkov006_02161c64 *a0);
-void func_ov006_021622ec(struct Unkov006_02160774_109 *a0, s32 *a1, void *a2);
+void func_ov006_021622ec(struct Unkov006_02160774_109 *a0, s32 *a1, struct Unkov006_02160774W *a2);
 void func_ov006_021625cc(void);
 void func_ov006_021625d0(struct Unkov006_02160774_109 *a0, s32 *a1, struct Unkov006_021625d0X *a2);
 void func_ov006_02162718(struct Unkov006_02162718 *a0);

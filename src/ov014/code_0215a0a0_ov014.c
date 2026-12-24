@@ -110,7 +110,7 @@ void func_ov014_0215a4c4(void) {
             data_ov014_0215a840->mUnk_39c[v6] = v6;
         } while (v5 < 0x20);
     }
-    func_0208022c((const void *) data_ov014_0215a840->mUnk_39c, (u32) ((struct Unk02140fe8 *) 0x600));
+    func_0208022c(data_ov014_0215a840->mUnk_39c, 0x600);
     func_0206b7ec(data_ov014_0215a840->mUnk_39c, 0, 0x600);
     func_020058f0();
 }
@@ -198,7 +198,7 @@ void func_ov014_0215a170(void) {
     struct Unk02007344 *v1;
 
     v1 = data_ov014_0215a840->mUnk_398;
-    func_0208022c((const void *) v1->mUnk_00, (u32) ((struct Unk02140fe8 *) v1->mUnk_10));
+    func_0208022c(v1->mUnk_00, v1->mUnk_10);
     func_02007344(data_ov014_0215a840->mUnk_398, 0, 0);
 }
 
@@ -213,21 +213,20 @@ void func_ov014_0215a0a0(void) {
     do {
         func_0200412c();
         func_ov014_0215a1b8();
-        if (func_02003a00() != 0 && (u16) (*(u16 *) ((u8 *) &data_0214d5fc) & 8) != 0) {
+        if (func_02003a00() != 0 && (u16) (data_0214d5fc.mUnk_00 & 8) != 0) {
             v1 = 0;
         }
         func_02003fa4();
-        v2 = *(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_ov014_0215a840) + 0x398);
-        func_0208022c((const void *) ((void *) (*(s32 *) ((u8 *) v2))),
-                      (u32) ((struct Unk02140fe8 *) (*(s32 *) ((u8 *) v2 + 0x10))));
-        func_02007344((struct Unk02007344 *) (*(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_ov014_0215a840) + 0x398)), 0, 0);
+        v2 = (s32) data_ov014_0215a840->mUnk_398;
+        func_0208022c((void *) (*(s32 *) (v2)), *(s32 *) (v2 + 0x10));
+        func_02007344((struct Unk02007344 *) ((s32) data_ov014_0215a840->mUnk_398), 0, 0);
         func_02003eec();
     } while (v1 != 0);
     func_02003cf0(0x3c);
-    func_02003aa0((s32(*)())((s32) func_ov014_0215a1b8), (s32(*)())((s32) func_ov014_0215a170));
+    func_02003aa0((s32(*)())(func_ov014_0215a1b8), (s32(*)())(func_ov014_0215a170));
     func_020c92d8();
     func_02004270();
     func_02006894();
     func_020c7740();
-    *(s32 *) ((u8 *) &data_ov014_0215a840) = 0;
+    *(&data_ov014_0215a840) = 0;
 }

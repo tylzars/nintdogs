@@ -4,7 +4,7 @@
 #include "code_02038ce8.h"
 
 struct Unkov019_0215ad78;
-struct Unkov019_0215c3a4Z;
+struct Unkov019_0215b1dc;
 struct Unkov019_0215c88cS;
 struct Unkov019_0215c88cT;
 struct Unkov019_0215c88cV;
@@ -15,14 +15,9 @@ struct Unkov019_0215ca4cB;
 struct Unkov019_0215cb20;
 struct Unkov019_0215cb4c;
 struct Unkov019_0215cb4cB;
-struct Unkov019_0215cb6cZ;
 struct Unkov019_0215ce70;
 struct Unkov019_0215ceb0;
 struct Unkov019_0215cf4c;
-
-struct Unkov019_0215c3a4Z {
-    /* 0 */ s32 mUnk_00[3];
-};
 
 struct Unkov019_0215c88cS {
     /* 0 */ s32 mUnk_00;
@@ -107,10 +102,6 @@ struct Unkov019_0215cb4cB {
     /* 4 */ u16 mUnk_04;
 };
 
-struct Unkov019_0215cb6cZ {
-    /* 0 */ s32 mUnk_00[3];
-};
-
 struct Unkov019_0215ce70 {
     /* 00 */ u8 pad_00[0x1e];
     /* 1e */ s16 mUnk_1e;
@@ -131,7 +122,7 @@ extern s32 (*data_ov019_0215f2c0[])();
 extern s32 (*data_ov019_0215f368[])();
 extern s32 (*data_ov019_0215f508[])();
 
-void func_ov019_0215c3a4(s32 a0);
+void func_ov019_0215c3a4(struct Unkov019_0215b1dc *a0);
 void func_ov019_0215c884(void);
 void func_ov019_0215c888(void);
 void func_ov019_0215c88c(struct Unkov019_0215c88cV *a0);

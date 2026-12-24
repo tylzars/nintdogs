@@ -133,36 +133,35 @@ void func_ov019_0215db7c(struct Unkov019_0215db7c *a0) {
 
 // non-matching: size, frame: 40 bytes larger (0x130 vs 0x108); 39 words differ (first +0x0)
 void func_ov019_0215da74(struct Unkov019_0215ad78 *a0) {
-    void *v1;
-    void *v2;
+    struct Unkov019_0215ad78B *v1;
+    struct Unkov019_0215ad78B *v2;
     s32 v3;
     s64 v4;
     s32 v5;
-    void *v6;
+    MtxFx43 *v6;
     s64 v7;
 
     v1 = func_ov019_0215ad78(a0);
     if (v1 != 0) {
-        *(s32 *) ((u8 *) v1 + 0x24) = 0x29;
-        *(s32 *) ((u8 *) v1 + 0x28) = 0x29;
-        *(s32 *) ((u8 *) v1 + 0x2c) = 0x29;
+        v1->mUnk_24 = 0x29;
+        v1->mUnk_28 = 0x29;
+        v1->mUnk_2c = 0x29;
     }
     v2 = func_ov019_0215ad78(a0);
     if (v2 != 0) {
-        *(u16 *) ((u8 *) v2 + 0x20) &= ~1;
-        *(u8 *) ((u8 *) v2 + 1) &= ~1;
+        v2->mUnk_20 &= ~1;
+        v2->mUnk_01 &= ~1;
     }
-    v3 = *(s16 *) ((u8 *) data_02124e64 + (*(s16 *) ((u8 *) a0 + 0x1c) - 3 << 0xc >> 4 << 2));
+    v3 = *(s16 *) ((u8 *) data_02124e64 + (a0->mUnk_1c - 3 << 0xc >> 4 << 2));
     v4 = (u64) v3 * 0x1405;
-    *(s32 *) ((u8 *) a0 + 0x3c) =
+    a0->mUnk_3c.x =
         (u32) ((s32) v4 + 0x800) >> 0xc |
-        (s32) ((((s64) ((v3 >> 0x1f) * 0x1405 + (v3 * 0 + (s32) (v4 >> 32))) << 32 | (u32) (s32) v4) + 0x800) >> 32)
-            << 0x14;
-    *(s32 *) ((u8 *) a0 + 0x40) = 0x6000;
-    v5 = *(s16 *) ((u8 *) data_02124e64 + ((*(s16 *) ((u8 *) a0 + 0x1c) - 3 << 0xc >> 4 << 1) + 1 << 1));
-    v6 = (void *) ((s32) a0 + 0x48);
+        ((((s64) ((v3 >> 0x1f) * 0x1405 + (v3 * 0 + (s32) (v4 >> 32))) << 32 | (u32) (s32) v4) + 0x800) >> 32) << 0x14;
+    a0->mUnk_3c.y = 0x6000;
+    v5 = *(s16 *) ((u8 *) data_02124e64 + ((a0->mUnk_1c - 3 << 0xc >> 4 << 1) + 1 << 1));
+    v6 = &a0->mUnk_48;
     v7 = (u64) v5 * 0x1405;
-    *(s32 *) ((u8 *) a0 + 0x44) =
+    a0->mUnk_3c.z =
         ((u32) ((s32) v7 + 0x800) >> 0xc |
          (s32) ((((s64) ((v5 >> 0x1f) * 0x1405 + (v5 * 0 + (s32) (v7 >> 32))) << 32 | (u32) (s32) v7) + 0x800) >> 32)
              << 0x14) +
@@ -243,7 +242,7 @@ void func_ov019_0215d830(struct Unkov019_0215ad78 *a0, s32 *a1) {
         v7 = 0;
         do {
             v8 = (struct Unkov019_0215d830V *) (a0->mUnk_ac + 4);
-            *(s32 *) ((u8 *) v8 + v7) = 0;
+            ((struct Unkov019_0215d830Z *) ((u8 *) v8 + v7))->mUnk_00 = 0;
             v9 = (struct Unkov019_0215d830Z *) ((u8 *) v8 + v7);
             v9->mUnk_04 = 0;
             v9->mUnk_08 = -(v2 << 0xc);
@@ -252,7 +251,7 @@ void func_ov019_0215d830(struct Unkov019_0215ad78 *a0, s32 *a1) {
             v10->mUnk_90 = v10->mUnk_30;
             v12 = (struct Unkov019_0215d830V *) (a0->mUnk_ac + 20);
             v2 = v11;
-            *(s32 *) ((u8 *) v12 + v7) = 0;
+            ((struct Unkov019_0215d830W *) ((u8 *) v12 + v7))->mUnk_00 = 0;
             v13 = (struct Unkov019_0215d830W *) ((u8 *) v12 + v7);
             v13->mUnk_04 = 0;
             v13->mUnk_08 = 0;

@@ -164,8 +164,8 @@ void func_ov019_0215a0a0(struct Unkov019_0215a0a0 *a0) {
     VEC_Subtract((Vec3 *) (&v1->mUnk_3c), (Vec3 *) (&v1->mUnk_30), (Vec3 *) b40);
     v16 = VEC_Mag((Vec3 *) b40);
     v17 = func_01ff8958(v2, v3);
-    v18 = (s32) (((s64) v16 * v17 + 0x800) >> 12);
-    v19 = (s32) (((s64) v18 * 0x2b + 0x800) >> 12);
+    v18 = ((s64) v16 * v17 + 0x800) >> 12;
+    v19 = ((s64) v18 * 0x2b + 0x800) >> 12;
     func_01ff832c(v19 * a0->mUnk_3c, (Vec3 *) &b4, (Vec3 *) &a0->mUnk_68, (Vec3 *) &a0->mUnk_5c);
     v20 = &a0->mUnk_5c;
     func_01ff832c(v19 * a0->mUnk_40, (Vec3 *) &b16, (Vec3 *) v20, (Vec3 *) v20);

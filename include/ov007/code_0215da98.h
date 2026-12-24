@@ -44,7 +44,7 @@ struct Unkov007_0215e8d4B {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
-    /* 0c */ u8 pad_0c[0x4];
+    /* 0c */ s32 *mUnk_0c;
     /* 10 */ s16 mUnk_10;
     /* 12 */ s16 mUnk_12;
     /* 14 */ s16 mUnk_14;
@@ -59,10 +59,10 @@ struct Unkov007_0215e8d4B {
     /* 64 */ s32 mUnk_64;
 };
 
-extern u8 data_ov007_0215e698[];
+extern void *data_ov007_0215e698;
 extern struct Unkov007_0215e6a0 data_ov007_0215e6a0;
-extern u8 data_ov007_0215e6b0[];
-extern u8 data_ov007_0215e6d0[];
+extern struct Unkov007_0215de54Z data_ov007_0215e6b0;
+extern struct Unkov007_0215de54Y data_ov007_0215e6d0;
 extern u8 data_ov007_0215e6f0[];
 extern u8 data_ov007_0215e700[];
 extern u8 data_ov007_0215e714[];
