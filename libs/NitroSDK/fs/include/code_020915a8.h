@@ -79,7 +79,7 @@ void func_02091710(void);
 s32 func_02091784(s32 a0);
 void func_02091aa8(struct Unk02091784 *a0, s32 a1);
 s32 func_02091b4c(void);
-s32 func_02091bb8(s32 a0, s32 a1);
+s32 func_02091bb8(void);
 s32 func_02091c0c(s32 a0);
 void func_02091ce4(void);
 void func_02091d1c(s32 a0, s32 a1, s32 a2);

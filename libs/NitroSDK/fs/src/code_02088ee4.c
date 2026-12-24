@@ -162,7 +162,7 @@ struct Unk0215433c *func_020893f8(s32 a0) {
     data_02154350.mUnk_10c = v1;
     switch (a0) {
         case 0:
-            func_0208927c(v1);
+            func_0208927c(0);
             data_0215422c.mUnk_18 = 0x1d;
             return func_0208e084(0x7d, 0x7f, 0);
         case 1:
@@ -229,6 +229,32 @@ s32 func_02089348(s32 a0) {
         NNS_SndHeapSaveState((NNSSndHeap *) (*(s32 *) ((u8 *) &data_0215422c)));
     *(u16 *) ((u8 *) &data_02154234 + 0xa) = a0;
     return 1;
+}
+
+s32 func_0208927c(s32 a0) {
+    struct Unk0215422c *v3;
+    s16 *v1;
+    s32 v2;
+
+    v3 = &data_0215422c;
+    v1 = (s16 *) &data_02154234;
+    for (; a0 >= 0; a0--) {
+        if (v1[a0] != -1) {
+            func_020721a0(v3->mUnk_00, v1[a0]);
+            for (v2 = 0; v2 < a0; v2++) {
+                if (v1[v2] > v1[a0]) {
+                    v1[v2] = -1;
+                }
+            }
+            for (v2 = a0 + 1; v2 < 5; v2++) {
+                if (v1[v2] > v1[a0]) {
+                    v1[v2] = -1;
+                }
+            }
+            return 1;
+        }
+    }
+    return 0;
 }
 
 void func_02089248(void) {

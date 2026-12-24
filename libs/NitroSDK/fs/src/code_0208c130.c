@@ -10,12 +10,69 @@
 #include "code_02070efc.h"
 #include "code_02073090.h"
 #include "code_02088ee4.h"
+#include "code_02088dd0.h"
 #include "code_0208b340.h"
 #include "code_0208cc84.h"
 #include "code_0208e408.h"
 #include "code_02090988.h"
 #include "code_02098c60.h"
 #include "main/code_020920d4.h"
+#include "code_0208fda4.h"
+#include "code_02065508.h"
+
+static inline void func_0208cab8_inline(struct Unk02070798 **a0, u32 a1, s32 a2) {
+    struct Unk02154350 *v1;
+    s16 i;
+
+    v1 = &data_02154350;
+    NNS_SndPlayerSetTrackVolume((NNSSndSeqPlayer **) a0, a1, a2);
+    for (i = 0; i < 0x10; i++) {
+        if ((u16) (1 << i) & a1) {
+            v1->mUnk_5c[i] = a2 << 0xc;
+        }
+    }
+}
+
+s32 func_0208cab8(s32 a0, s32 a1, s32 a2) {
+    struct Unk0208bad4D *v1;
+    struct Unk02154350 *v2;
+    struct Unk020992dcX *v3;
+    s16 v4;
+    NNSSndSeqPlayer **v5;
+
+    v1 = (*(struct Unk0213cf48 *) data_0213cf48).mUnk_00[a0];
+    v2 = &data_02154350;
+    if (a1 < 0) {
+        a1 = 0;
+    } else if (a1 > 0x7f) {
+        a1 = 0x7f;
+    }
+    for (v4 = 0; v4 < 3; v4++) {
+        (&v2->mUnk_12)[v4] = -1;
+    }
+    if (v1 && v1->mUnk_01 == 0x30) {
+        v2->mUnk_30 = a1;
+        v2->mUnk_3c = (a1 * v1->mUnk_04 << 8) / 0x7f;
+        func_020907d0(0x30, 4);
+        if (a0 == 0x64) {
+            v3 = data_021542fc;
+            MI_CpuFill8(v3, 0, 0x9c4c);
+            func_02098c60((u32) v3, (s32) data_02154228, 0x5d, 0, a1);
+        } else {
+            v5 = (NNSSndSeqPlayer **) (&data_02154358);
+            NNS_SndArcPlayerStartSeqArc(v5, 0x30, 6);
+            NNS_SndPlayerMoveVolume(v5, 0x7f, 0);
+            NNS_SndPlayerMoveVolume(v5, 0x5f, 0x12c);
+        }
+        NNS_SndArcPlayerStartSeq((NNSSndSeqPlayer **) v2, v1->mUnk_02);
+        NNS_SndPlayerWriteVariable((NNSSndSeqPlayer **) v2, 0xf, v2->mUnk_30);
+        NNS_SndPlayerMoveVolume((NNSSndSeqPlayer **) v2, a2, 0);
+        func_0208cab8_inline((struct Unk02070798 **) v2, 0xffff, 0x7f);
+        v2->mUnk_40 = 1;
+        v2->mUnk_0c = a2;
+    }
+    return 1;
+}
 
 void func_0208ca4c(s32 a0) {
     s32 v1;

@@ -102,7 +102,7 @@ void func_02089150(s32 a0);
 void func_0208920c(s32 a0);
 s32 func_02089240(void);
 void func_02089248(void);
-s32 func_0208927c(struct Unk0215433c *a0);
+s32 func_0208927c(s32 a0);
 s32 func_02089348(s32 a0);
 void func_02089388(void);
 struct Unk0215433c *func_020893f8(s32 a0);

@@ -58,6 +58,8 @@ struct Unk021544dc {
 
 extern u8 data_0213ce60[];
 extern u8 data_0213ce78[];
+extern s16 data_02129378[];
+extern u16 data_0213ce90;
 extern u8 data_02154270[0x30];
 
 void func_02089a4c(struct Unk0207d42cB **a0);

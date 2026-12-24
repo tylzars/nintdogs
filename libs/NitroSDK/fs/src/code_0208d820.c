@@ -74,7 +74,7 @@ struct Unk0215433c *func_0208e084(s32 a0, s32 a1, s32 a2) {
             func_02070f88((struct Unk02070c84B **) v1, 0);
         }
     }
-    func_0208927c((struct Unk0215433c *) 2);
+    func_0208927c(2);
     func_02073034(a0, data_0215422c.mUnk_00);
     func_02089348(3);
     v1->mUnk_0c = a1;
@@ -164,7 +164,7 @@ s32 func_0208e00c(void) {
     s32 v1;
 
     v1 = data_02129427[data_0215422c.mUnk_18].mUnk_00;
-    func_0208927c((struct Unk0215433c *) 2);
+    func_0208927c(2);
     func_02073034(v1, data_0215422c.mUnk_00);
     func_02089348(3);
     data_02154350.mUnk_0c = 0x5a;

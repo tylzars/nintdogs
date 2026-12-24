@@ -17,12 +17,18 @@
 #include "code_02073090.h"
 #include "code_02088dd0.h"
 #include "code_02088ee4.h"
+#include "code_0208b340.h"
+#include "code_0208c130.h"
+#include "code_0202a610.h"
 #include "code_0208f0e4.h"
 #include "code_0208fda4.h"
 #include "code_02090988.h"
 #include "code_020915a8.h"
 #include "itcm/code_01ffd8f8.h"
 #include "sound_heap_allocation_and_levels.h"
+#include "code_0209649c.h"
+#include "tick_counter_and_alarm_init.h"
+#include "code_02044898.h"
 
 s32 func_0208f08c(s32 a0, s32 a1) {
     s32 v1;
@@ -32,6 +38,16 @@ s32 func_0208f08c(s32 a0, s32 a1) {
         return -1;
     }
     return func_0208f8d0(v1, a0, a1);
+}
+
+s32 func_0208f034(s32 a0, struct Unkov005_02164100V *a1) {
+    s32 v1;
+
+    v1 = data_02129425[data_0215422c.mUnk_18].mUnk_00;
+    if (v1 == 0xff) {
+        return -1;
+    }
+    return func_0208f588(v1, a0, a1);
 }
 
 s32 func_0208efe4(s32 a0) {
@@ -72,7 +88,7 @@ s32 func_0208ef10(s32 a0, s32 a1) {
 void func_0208eea4(s32 a0, s32 a1) {
     struct Unk0215446c *v1;
 
-    if (func_02091bb8(a0, a1) == 0xff) {
+    if (func_02091bb8() == 0xff) {
         return;
     }
     v1 = &data_0215446c;
@@ -280,6 +296,80 @@ void func_0208ea64(void) {
     v1->mUnk_2c = 0;
 }
 
+static inline s32 func_0208e824_inline(struct Unk0215446c *a0) {
+    s16 i;
+    u16 m;
+
+    for (i = 0; i < 2; i++) {
+        m = 1 << i;
+        if (!(a0->mUnk_04 & m)) {
+            a0->mUnk_04 |= m;
+            return i;
+        }
+    }
+    return -1;
+}
+
+static inline u16 func_0208e824_inline2(u32 *a0, u32 a1) {
+    *a0 = *a0 * 0x10dcd + 1;
+    return (u16) (((u32) (u16) *a0 * a1) >> 16);
+}
+
+// non-matching: regs: the ldr of data_0215446c: r5 vs r6; the s16 counter: r4 vs r5; the result of OS_GetTick: r6 vs r4
+s32 func_0208e824(s32 a0) {
+    s32 v1;
+    struct Unk0215446c *v2;
+    s32 *v3;
+    u32 v4;
+    s16 v5;
+
+    if (func_020969e4() != -0xb && data_0215422c.mUnk_1c == 0) {
+        v2 = &data_0215446c;
+        v1 = func_0208e824_inline(v2);
+        if (v1 != -1 && v2->mUnk_08 != 0) {
+            v3 = &(&v2->mUnk_0c)[v1];
+            NNS_SndArcPlayerStartSeqArc((NNSSndSeqPlayer **) v3, func_02091bb8(), a0);
+            if (a0 < 0x3c) {
+                v4 = OS_GetTick();
+                switch (a0) {
+                    case 1:
+                    case 40:
+                    case 41:
+                        v2->mUnk_1c = 1;
+                        v2->mUnk_20 = 0;
+                        v2->mUnk_24 = (struct Unk02154350 *) v3;
+                        break;
+                    case 2:
+                    case 30:
+                    case 31:
+                    case 32:
+                    case 42:
+                    case 48:
+                    case 49:
+                    case 50:
+                    case 51:
+                    case 52:
+                    case 53:
+                    case 54:
+                    case 55:
+                        v2->mUnk_28 = 1;
+                        v2->mUnk_2c = (struct Unk02154350 *) v3;
+                    default:
+                        v5 = func_0208e824_inline2(&v4, 0x40) + 0x40;
+                        if (func_0204496c() != -1) {
+                            v5 = v5 / 3;
+                        }
+                        NNS_SndPlayerSetVolume((NNSSndSeqPlayer **) v3, v5);
+                        break;
+                }
+                func_02070d7c((struct Unk02070c84B **) v3, 0xffff, (s16) (func_0208e824_inline2(&v4, 0x3c) - 0x1e));
+            }
+            return v1;
+        }
+    }
+    return -1;
+}
+
 void func_0208e7a4(s32 a0) {
     s32 v4;
     struct Unk0215422c *v1;
@@ -394,4 +484,64 @@ void func_0208e564(void *a0, s32 a1, s32 a2, s32 a3) {
         }
         v4++;
     } while (v4 < 0x10);
+}
+
+void func_0208e408(void) {
+    struct Unk02154350 *v1;
+    struct Unk02154330 *v2;
+    struct Unk0215433c *v3;
+    s16 v4;
+    s16 v5;
+
+    v1 = &data_02154350;
+    v2 = &data_02154330;
+    v3 = &data_0215433c;
+    func_02070efc((s32 *) v1);
+    func_02070efc((s32 *) data_02154354);
+    func_02070efc(&data_02154358);
+    func_02070efc((s32 *) v3);
+    v1->mUnk_0c = 0x7f;
+    v1->mUnk_1a = 0;
+    v1->mUnk_1c = 0;
+    for (v4 = 0; v4 < 3; v4++) {
+        (&v1->mUnk_12)[v4] = -1;
+    }
+    v1->mUnk_0e = 0x64;
+    v1->mUnk_10 = 0x64;
+    v1->mUnk_10c = 0;
+    v1->mUnk_20 = 0;
+    v1->mUnk_22 = 0x7f;
+    v1->mUnk_24 = 0x64;
+    v1->mUnk_26 = 0;
+    v1->mUnk_28 = 0;
+    v1->mUnk_2c = 0;
+    v1->mUnk_30 = 0;
+    v1->mUnk_32 = 0;
+    v1->mUnk_40 = 0;
+    v1->mUnk_3c = -1;
+    v1->mUnk_34 = -1;
+    v1->mUnk_44 = 0;
+    v1->mUnk_48 = 0;
+    v1->mUnk_4c = 0;
+    v1->mUnk_50 = 0;
+    v1->mUnk_54 = 0;
+    v1->mUnk_38 = 0;
+    v1->mUnk_36 = 0;
+    v1->mUnk_58 = -1;
+    v1->mUnk_108 = 0;
+    v1->mUnk_fc = 0;
+    for (v5 = 0; v5 < 0x10; v5++) {
+        v1->mUnk_5c[v5] = 0x7f000;
+        v1->mUnk_dc[v5] = 0;
+        v1->mUnk_9c[v5] = 0x1000;
+    }
+    v1->mUnk_100 = 0;
+    v1->mUnk_104 = 0;
+    v2->mUnk_00 = 0;
+    v2->mUnk_04 = 0;
+    v2->mUnk_08 = -1;
+    v3->mUnk_04 = 4;
+    v3->mUnk_08 = 0x3c;
+    v3->mUnk_0c = 0;
+    v3->mUnk_10 = 0;
 }

@@ -20,6 +20,7 @@ void func_0208f250(s32 a0, s32 a1);
 s32 func_0208f2a4(s32 a0);
 struct Unk0215433c *func_0208f2fc(s32 a0, s32 a1, s32 a2);
 void func_0208f350(s32 a0);
+s32 func_0208f588(s32 a0, s32 a1, void *a2);
 s32 func_0208f6b0(void *a0, s32 a1, s32 a2, s32 a3, struct Unk02089c24 *a4);
 s32 func_0208f828(s32 a0, s32 a1, s32 a2, u8 *a3);
 s32 func_0208f8d0(s32 a0, s32 a1, s32 a2);

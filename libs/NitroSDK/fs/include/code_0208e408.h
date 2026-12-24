@@ -93,7 +93,7 @@ extern struct Unk02154350 data_02154474;
 extern struct Unk0215449c data_0215449c;
 extern struct Unk02070c84B *data_021544d4[];
 
-s32 func_0208e408(void);
+void func_0208e408(void);
 void func_0208e564(void *a0, s32 a1, s32 a2, s32 a3);
 void func_0208e664(void);
 void func_0208e718(s32 a0);

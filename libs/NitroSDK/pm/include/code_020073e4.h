@@ -478,11 +478,13 @@ struct Unk0203e3b4D {
 
 struct Unk0208a2b4 {
     /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 pad_04[0x4];
+    /* 04 */ u16 mUnk_04;
+    /* 06 */ u16 mUnk_06;
     /* 08 */ u16 mUnk_08;
-    /* 0a */ u8 pad_0a[0x8];
+    /* 0a */ u16 mUnk_0a;
+    /* 0c */ s16 mUnk_0c[3];
     /* 12 */ s16 mUnk_12[3];
-    /* 18 */ u8 mUnk_18[0xc];
+    /* 18 */ s32 mUnk_18[3];
     /* 24 */ s16 mUnk_24;
     /* 26 */ u16 mUnk_26;
     /* 28 */ u16 mUnk_28;

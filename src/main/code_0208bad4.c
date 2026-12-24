@@ -75,7 +75,7 @@ s32 func_0208bad4(struct Unk0208bad4Y *a0, s32 a1) {
         if (v1->mUnk_01 == 0x30) {
             v7 = v1->mUnk_02;
             v8 = data_0215422c.mUnk_00;
-            func_0208927c((struct Unk0215433c *) 2);
+            func_0208927c(2);
             v9 = (struct Unk0208bad4V *) (&data_02154350);
             v9->mUnk_32 = 0;
             v9->mUnk_3c = -1;

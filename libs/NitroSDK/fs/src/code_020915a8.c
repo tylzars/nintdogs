@@ -234,7 +234,7 @@ s32 func_02091c0c(s32 a0) {
     return v3->mUnk_00[a0];
 }
 
-s32 func_02091bb8(s32 a0, s32 a1) {
+s32 func_02091bb8(void) {
     s32 v1;
 
     v1 = data_0215422c.mUnk_18;
