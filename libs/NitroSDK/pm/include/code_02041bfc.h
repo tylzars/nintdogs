@@ -96,7 +96,7 @@ struct Unk020c7b00 {
     /* 88 */ NNSG2dBinaryFileHeader *mUnk_88;
     /* 8c */ Unk02085d14 *mUnk_8c;
     /* 90 */ struct Unk0214cf5cB *mUnk_90;
-    /* 94 */ s32 mUnk_94;
+    /* 94 */ struct Unk020c4238 *mUnk_94;
     /* 98 */ u8 mUnk_98[0x8];
     /* a0 */ NNSG3dResFileHeader *mUnk_a0;
     /* a4 */ s32 pad_a4[3];

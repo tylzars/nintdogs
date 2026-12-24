@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "fixed_vector_math_4.h"
 
 struct Unk0207d42cB;
 struct Unkov015_0215a51cX;
@@ -9,7 +10,6 @@ struct Unkov015_0215a51cZ;
 struct Unkov015_0215a678W;
 struct Unkov015_0215a678X;
 struct Unkov015_0215a678Y;
-struct Unkov015_0215a678Z;
 struct Unkov015_0215a8b8S;
 struct Unkov015_0215a8b8T;
 struct Unkov015_0215a8b8U;
@@ -72,10 +72,6 @@ struct Unkov015_0215a678X {
     /* 88 */ s32 mUnk_88;
 };
 
-struct Unkov015_0215a678Z {
-    /* 0 */ s32 pad_00[1];
-};
-
 struct Unkov015_0215a678Y {
     /* 00 */ s32 pad_00[12];
     /* 30 */ s32 mUnk_30;
@@ -84,7 +80,9 @@ struct Unkov015_0215a678Y {
     /* 3c */ s32 mUnk_3c;
     /* 40 */ s32 mUnk_40;
     /* 44 */ s32 mUnk_44;
-    /* 48 */ struct Unkov015_0215a678Z mUnk_48;
+    /* 48 */ Vec3 mUnk_48;
+    /* 54 */ Vec3 mUnk_54;
+    /* 60 */ Vec3 mUnk_60;
 };
 
 struct Unkov015_0215a8b8S {
@@ -194,6 +192,10 @@ struct Unkov015_0215aba8 {
 };
 
 extern u8 data_ov015_0215ab28[];
+extern Vec3s16 data_ov015_0215ab40;
+extern Vec3s16 data_ov015_0215ab48;
+extern Vec3 data_ov015_0215ab5c;
+extern s32 data_ov015_0215ab80;
 extern struct Unkov015_0215ab50 data_ov015_0215ab50;
 extern struct Unkov015_0215a8b8_109 data_ov015_0215ab68;
 extern s32 data_ov015_0215ab84;
@@ -205,7 +207,7 @@ extern struct Unkov015_0215aba8 data_ov015_0215aba8;
 
 s32 func_ov015_0215a0a0(void);
 void func_ov015_0215a140(void);
-s32 func_ov015_0215a144(void);
+void func_ov015_0215a144(void);
 void func_ov015_0215a51c(void);
 void *func_ov015_0215a678(struct Unk0207d42cB **a0);
 void func_ov015_0215a8b8(struct Unkov015_0215a8b8Y *a0);

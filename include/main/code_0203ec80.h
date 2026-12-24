@@ -211,7 +211,8 @@ struct Unk02078154 {
 
 struct Unk0208a664B {
     /* 00 */ u16 mUnk_00;
-    /* 02 */ u8 pad_02[0x6];
+    /* 02 */ u8 mUnk_02;
+    /* 03 */ u8 pad_03[0x5];
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ u8 pad_10[0x54];

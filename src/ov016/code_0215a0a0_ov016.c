@@ -15,7 +15,7 @@
 
 void func_ov016_0215ac04(void) {
     s32 *v1;
-    struct Unkov016_0215ac04Z *v2;
+    struct Unkov016_0215b260B *v2;
     struct Unk020068b4Z b0;
 
     v1 = func_02002e48(func_02002e50());
@@ -41,7 +41,7 @@ void func_ov016_0215ac04(void) {
 }
 
 // non-matching: size: 32 bytes smaller (0x440 vs 0x460); 139 words differ (first +0x4)
-s32 func_ov016_0215a7a4(void) {
+void func_ov016_0215a7a4(void) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -213,7 +213,7 @@ s32 func_ov016_0215a7a4(void) {
             v38->mUnk_d08 = v38->mUnk_d08 + 1;
         }
     }
-    return func_ov016_0215a0a0();
+    func_ov016_0215a0a0();
 }
 
 void func_ov016_0215a760(void) {
@@ -248,7 +248,7 @@ s32 func_ov016_0215a6a8(void) {
 }
 
 // non-matching: frame, regs, order: 106 words differ (first +0x0)
-s32 func_ov016_0215a4f0(void) {
+void func_ov016_0215a4f0(void) {
     s32 v23;
     s32 v22;
     s32 v21;
@@ -343,11 +343,11 @@ s32 func_ov016_0215a4f0(void) {
             v21++;
         } while (v21 < v17->mUnk_d08);
     }
-    return func_ov016_0215a428();
+    func_ov016_0215a428();
 }
 
 // non-matching: size, frame: 16 bytes larger (0xd8 vs 0xc8); 25 words differ (first +0x0)
-s32 func_ov016_0215a428(void) {
+void func_ov016_0215a428(void) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -383,5 +383,80 @@ s32 func_ov016_0215a428(void) {
             v2++;
         } while (v2 < *(s32 *) ((u8 *) v5 + 0xd08));
     }
-    return func_ov016_0215a0a0();
+    func_ov016_0215a0a0();
+}
+
+// non-matching: regs, sched: &data_ov016_0215b260 in r1 and the pointer in r0 at +0x8 vs r0 and r3; first counter r8 vs
+// r6; second half count r6 vs r8; the add of 1 to mUnk_d04 at +0x24 vs at +0x20; same size
+void func_ov016_0215a0a0(void) {
+    s32 v2;
+    s32 v1;
+    s32 v3;
+    s32 v4;
+    s32 v5;
+    s32 v6;
+    s32 v7;
+
+    v1 = (data_ov016_0215b260->mUnk_d08 + 1) / 2;
+    v2 = (data_ov016_0215b260->mUnk_d04 + 1) / 2;
+    for (v3 = 0; v3 < v1; v3++) {
+        for (v4 = 0; v4 < data_ov016_0215b260->mUnk_d04; v4++) {
+            data_ov016_0215b260->mUnk_d0c[v3][v4] = 0;
+        }
+    }
+    for (v3 = 0; v3 < data_ov016_0215b260->mUnk_d08; v3++) {
+        for (v4 = 0; v4 < v2; v4++) {
+            data_ov016_0215b260->mUnk_d8c[v3][v4] = 0;
+        }
+    }
+    for (v3 = 0; v3 < data_ov016_0215b260->mUnk_d04; v3++) {
+        v5 = 0;
+        v6 = 0;
+        v7 = v1 - 1;
+        for (v4 = data_ov016_0215b260->mUnk_d08 - 1; v4 >= 0; v4--) {
+            if (data_ov016_0215b260->mUnk_c04[v4][v3] == 0 && v6 != 0) {
+                data_ov016_0215b260->mUnk_d0c[v7][v3] = v5;
+                v5 = 0;
+                v6 = 0;
+                v7--;
+            }
+            if (data_ov016_0215b260->mUnk_c04[v4][v3] == 1) {
+                v5++;
+                if (v4 == 0) {
+                    data_ov016_0215b260->mUnk_d0c[v7][v3] = v5;
+                }
+                v6 = 1;
+            }
+        }
+    }
+    for (v3 = 0; v3 < data_ov016_0215b260->mUnk_d08; v3++) {
+        v5 = 0;
+        v6 = 0;
+        v7 = v2 - 1;
+        for (v4 = data_ov016_0215b260->mUnk_d04 - 1; v4 >= 0; v4--) {
+            if (data_ov016_0215b260->mUnk_c04[v3][v4] == 0 && v6 != 0) {
+                data_ov016_0215b260->mUnk_d8c[v3][v7] = v5;
+                v5 = 0;
+                v6 = 0;
+                v7--;
+            }
+            if (data_ov016_0215b260->mUnk_c04[v3][v4] == 1) {
+                v5++;
+                if (v4 == 0) {
+                    data_ov016_0215b260->mUnk_d8c[v3][v7] = v5;
+                }
+                v6 = 1;
+            }
+        }
+    }
+    for (v3 = 0; v3 < v1; v3++) {
+        for (v4 = 0; v4 < data_ov016_0215b260->mUnk_d04; v4++) {
+            data_ov016_0215b260->mUnk_04[((v3 - v1 + 8) << 5) + v4 + 8] = data_ov016_0215b260->mUnk_d0c[v3][v4] + 8;
+        }
+    }
+    for (v3 = 0; v3 < data_ov016_0215b260->mUnk_d08; v3++) {
+        for (v4 = 0; v4 < v2; v4++) {
+            data_ov016_0215b260->mUnk_04[((v3 + 8) << 5) + v4 - v2 + 8] = data_ov016_0215b260->mUnk_d8c[v3][v4] + 8;
+        }
+    }
 }
