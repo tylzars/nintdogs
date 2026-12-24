@@ -3,14 +3,6 @@
 #include "types.h"
 
 struct Unk02025bfc;
-struct Unkov005_0215a408S;
-
-struct Unkov005_0215a408S {
-    /* 0 */ s8 mUnk_00;
-    /* 1 */ u8 pad_01[0x63];
-};
-
-extern struct Unkov005_0215a408S data_0213aa2d[];
 
 void func_0201fcf8(struct Unk02025bfc *a0);
 void func_0201fd20(struct Unk02025bfc *a0);

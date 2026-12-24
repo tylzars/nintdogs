@@ -43,7 +43,7 @@ struct Unk0215449c data_0215449c;
 s32 func_0208f08c(s32 a0, s32 a1) {
     s32 v1;
 
-    v1 = data_02129425[data_0215422c.mUnk_18].mUnk_00;
+    v1 = data_02129424[data_0215422c.mUnk_18].mUnk_01;
     if (v1 == 0xff) {
         return -1;
     }
@@ -53,7 +53,7 @@ s32 func_0208f08c(s32 a0, s32 a1) {
 s32 func_0208f034(s32 a0, Vec3 *a1) {
     s32 v1;
 
-    v1 = data_02129425[data_0215422c.mUnk_18].mUnk_00;
+    v1 = data_02129424[data_0215422c.mUnk_18].mUnk_01;
     if (v1 == 0xff) {
         return -1;
     }
@@ -63,7 +63,7 @@ s32 func_0208f034(s32 a0, Vec3 *a1) {
 s32 func_0208efe4(s32 a0) {
     s32 v1;
 
-    v1 = data_02129425[data_0215422c.mUnk_18].mUnk_00;
+    v1 = data_02129424[data_0215422c.mUnk_18].mUnk_01;
     if (v1 == 0xff) {
         return -1;
     }

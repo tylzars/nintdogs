@@ -23,6 +23,7 @@
 #include "ov003/code_021836e4.h"
 #include "ov003/code_0218a244.h"
 #include "ov003/code_02195e78.h"
+#include "main/data_0213aa1c.h"
 
 static inline u16 func_ov003_0217b5e4_inline(s32 a0) {
     struct Unk0214da84 *v1 = data_0214da84;
@@ -155,7 +156,7 @@ void func_ov003_0217bda0(struct Unk0200cf88 *a0, s32 a1, s32 a2) {
         func_0203e5ac((struct Unk0202644c *) a0, 2, 1);
     }
     if (a0->mUnk_f0 == 4) {
-        func_0203e5ac((struct Unk0202644c *) a0, 3, (s16) (data_0213aa2d[a0->mUnk_9e8->mUnk_00].mUnk_00 + 8));
+        func_0203e5ac((struct Unk0202644c *) a0, 3, (s16) (data_0213aa1c[a0->mUnk_9e8->mUnk_00].mUnk_11 + 8));
         func_0203e5ac((struct Unk0202644c *) a0, 2, 0);
     }
     if (a0->mUnk_100.mUnk_04 != 0 && (a0->mUnk_f0 == 1 || func_02022e04(a0, 1) != 0)) {

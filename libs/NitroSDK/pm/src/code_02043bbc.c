@@ -10,6 +10,7 @@
 #include "itcm/code_01ff8058.h"
 #include "main/code_0203ec80.h"
 #include "main/code_020cfe78.h"
+#include "main/data_0213aa1c.h"
 
 struct Unk02043bbcC data_02134fc4[5] = {{{0x3e8, 0x3e8, 0, 0x7d0}, {0xbb9, 0xbb9, 0xbb9, 0xbb9}},
                                         {{0x3e8, 0x7d0, 0x3e8, 0x3e8}, {0xbb9, 0xbb9, 0xbb9, 0xbb9}},
@@ -109,7 +110,7 @@ void func_020447ac(void *a0) {
 }
 
 s32 func_02044788(s32 a0, s32 a1, s32 a2) {
-    return data_0213aa32[(s16) a0].mUnk_00[(s16) a1][a2];
+    return data_0213aa1c[(s16) a0].mUnk_16[(s16) a1][a2];
 }
 
 struct Unk0204474c *func_0204474c(s32 a0, s32 a1) {
@@ -186,7 +187,7 @@ void func_020444b8(s32 *a0, s32 *a1, s32 *a2, s32 a3) {
     s32 v8;
     struct Unk0213aa1c *v4;
 
-    v4 = &((struct Unk0213aa1c *) data_0213aa1c)[a3];
+    v4 = &data_0213aa1c[a3];
     v2 = func_020444b8_inline(a2);
     v3 = 0;
     *a0 = (s32) (((s64) v4->mUnk_00 * ((s32) (((s64) v2 * 0x19a + 0x800) >> 12) + 0xf33) + 0x800) >> 12);

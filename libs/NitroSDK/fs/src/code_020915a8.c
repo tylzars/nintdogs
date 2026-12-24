@@ -265,7 +265,7 @@ s32 func_02091bb8(void) {
 
     v1 = data_0215422c.mUnk_18;
     if (v1 != 0x18) {
-        return data_02129426[v1].mUnk_00;
+        return data_02129424[v1].mUnk_02;
     }
     return data_0212bae4[func_0208ee68()];
 }

@@ -20,6 +20,7 @@
 #include "code_02089a4c.h"
 #include "main/code_0208ad24.h"
 #include "fixed_vector_operations.h"
+#include "data_02129424.h"
 
 void func_0208fd18(s32 a0, s32 a1) {
     struct Unk0208bad4D *v1;
@@ -71,8 +72,8 @@ s32 func_0208fb70(void *a0, s32 a1, s32 a2, Vec3 *a3) {
     s32 v3;
     s32 v4;
 
-    v1 = data_02129428[data_0215422c.mUnk_18 * 6];
-    v2 = data_02129429[data_0215422c.mUnk_18 * 6];
+    v1 = data_02129424[data_0215422c.mUnk_18].mUnk_04;
+    v2 = data_02129424[data_0215422c.mUnk_18].mUnk_05;
     NNS_SndArcPlayerStartSeqArc(a0, a1, a2);
     if (a1 == 49 && a2 == 3) {
         func_020907d0(49, 5);
@@ -242,10 +243,10 @@ s32 func_0208f6b0(void *a0, s32 a1, s32 a2, s32 a3, Vec3 *a4) {
                 break;
         }
         if (v1 != -1) {
-            v9 = data_0215422c.mUnk_18 * 6;
-            v2 = data_02129429[v9];
+            v9 = data_0215422c.mUnk_18;
+            v2 = data_02129424[v9].mUnk_05;
             v3 = func_02089c5c(a4);
-            v4 = data_02129428[v9];
+            v4 = data_02129424[v9].mUnk_04;
             if ((u32) v3 <= v4) {
                 v2 = func_0208c298(v1, a2, a3);
             } else if ((u32) v3 < v2) {
@@ -278,10 +279,10 @@ s32 func_0208f588(s32 a0, s32 a1, Vec3 *a2) {
     if (v1 != -1) {
         v7 = &data_0215449c.mUnk_28[v1];
         if (*v7) {
-            v9 = data_0215422c.mUnk_18 * 6;
-            v2 = data_02129429[v9];
+            v9 = data_0215422c.mUnk_18;
+            v2 = data_02129424[v9].mUnk_05;
             v3 = func_02089c5c(a2);
-            v4 = data_02129428[v9];
+            v4 = data_02129424[v9].mUnk_04;
             if (v3 <= v4) {
                 v5 = 127;
             } else if (v3 < v2) {
@@ -303,7 +304,7 @@ s32 func_0208f588(s32 a0, s32 a1, Vec3 *a2) {
 static inline void func_0208f350_inline(s32 a0) {
     s32 v1;
 
-    v1 = data_02129425[data_0215422c.mUnk_18].mUnk_00;
+    v1 = data_02129424[data_0215422c.mUnk_18].mUnk_01;
     if (v1 == 0xff) {
         return;
     }
@@ -331,7 +332,7 @@ static inline s32 func_0208f350_inline2(s32 a0) {
 s32 func_0208f350(s32 a0) {
     s32 v1;
 
-    v1 = data_02129425[data_0215422c.mUnk_18].mUnk_00;
+    v1 = data_02129424[data_0215422c.mUnk_18].mUnk_01;
     if (v1 >= 61 && v1 <= 65) {
         switch (a0) {
             case 10:
@@ -379,7 +380,7 @@ s32 func_0208f350(s32 a0) {
 s32 func_0208f2fc(s32 a0, s32 a1, s32 a2) {
     s32 v1;
 
-    v1 = data_02129425[data_0215422c.mUnk_18].mUnk_00;
+    v1 = data_02129424[data_0215422c.mUnk_18].mUnk_01;
     if (v1 == 0xff) {
         return -1;
     }
@@ -389,7 +390,7 @@ s32 func_0208f2fc(s32 a0, s32 a1, s32 a2) {
 s32 func_0208f2a4(s32 a0) {
     s32 v1;
 
-    v1 = data_02129425[data_0215422c.mUnk_18].mUnk_00;
+    v1 = data_02129424[data_0215422c.mUnk_18].mUnk_01;
     if (v1 == 0xff) {
         return -1;
     }
@@ -399,7 +400,7 @@ s32 func_0208f2a4(s32 a0) {
 void func_0208f250(s32 a0, s32 a1) {
     s32 v1;
 
-    v1 = data_02129425[data_0215422c.mUnk_18].mUnk_00;
+    v1 = data_02129424[data_0215422c.mUnk_18].mUnk_01;
     if (v1 == 0xff) {
         return;
     }
@@ -409,7 +410,7 @@ void func_0208f250(s32 a0, s32 a1) {
 s32 func_0208f1fc(s32 a0, s32 a1, s32 a2) {
     s32 v1;
 
-    v1 = data_02129425[data_0215422c.mUnk_18].mUnk_00;
+    v1 = data_02129424[data_0215422c.mUnk_18].mUnk_01;
     if (v1 == 0xff) {
         return -1;
     }
@@ -431,7 +432,7 @@ s32 func_0208f0e4(s32 a0, void *a1) {
     s32 v2;
     struct Unk0215449c *v3;
 
-    v1 = data_02129425[data_0215422c.mUnk_18].mUnk_00;
+    v1 = data_02129424[data_0215422c.mUnk_18].mUnk_01;
     if (func_0208f0e4_inline()) {
         return -1;
     }

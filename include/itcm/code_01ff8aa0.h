@@ -5,16 +5,7 @@
 #include "code_02038ce8.h"
 #include "matrix_4x3_basic_2.h"
 
-struct Unk01ff8e40_109;
 struct Unk0203ec80J;
-
-struct Unk01ff8e40_109 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 pad_04[24];
-};
-
-extern struct Unk01ff8e40_109 data_0213aa24[];
-extern struct Unk01ff8e40_109 data_0213aa28[];
 
 void func_01ff8aa0(s32 a0, MtxFx43 *a1);
 void func_01ff8e40(s32 a0, MtxFx43 *a1);

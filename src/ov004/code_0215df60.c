@@ -40,7 +40,7 @@ s32 func_ov004_0215e258(void) {
                 (func_ov004_0215e258_inline2(x) < 2 || func_ov004_0215e258_inline2(y) < 2)) {
                 v1 = *(u16 *) ((u8 *) G2S_GetBG2ScrPtr() + func_ov004_0215e258_inline((u8) v2, (u8) v3)) & 0x3ff;
                 for (i = 2; i < 8; i++) {
-                    for (j = 0; j < (&data_ov004_0216ddd4.mUnk_00)[i]; j++) {
+                    for (j = 0; j < data_ov004_0216ddd4[i]; j++) {
                         if (v1 == (data_ov004_0216e3c0->mUnk_11ba[i][j] & 0x3ff)) {
                             b20[i] = 1;
                         }
@@ -49,7 +49,7 @@ s32 func_ov004_0215e258(void) {
             }
         }
     }
-    v27 = data_ov004_0216ddd4.mUnk_01;
+    v27 = data_ov004_0216ddd4[1];
     for (y = -2; y <= 2; y++) {
         for (x = -2; x <= 2; x++) {
             v2 = data_ov004_0216e3c0->mUnk_36c4->mUnk_00 + x;

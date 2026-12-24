@@ -2,17 +2,12 @@
 
 #include "types.h"
 #include "code_02070c3c.h"
+#include "data_02129424.h"
 
 struct NNSSndSeqPlayer;
-struct Unk02129425;
 struct Unk02154350;
 struct Unk0215446c;
 struct Unk0215449c;
-
-struct Unk02129425 {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 pad_01[0x5];
-};
 
 struct Unk0215446c {
     /* 00 */ u16 mUnk_00;
@@ -45,7 +40,6 @@ struct Unk0215449c {
     /* 38 */ struct NNSSndSeqPlayer *mUnk_38;
 };
 
-extern struct Unk02129425 data_02129425[];
 extern const s16 data_0212ba64[];
 extern u16 data_0213ceb0;
 extern s32 data_0213ceb4;

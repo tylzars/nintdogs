@@ -84,7 +84,6 @@ struct Unk02027644X;
 struct Unk02027644Y;
 struct Unk0202766c;
 struct Unk02027694;
-struct Unk020276a4Y;
 struct Unk020276a4Z;
 struct Unk02027884;
 struct Unk02027f7c;
@@ -102,10 +101,6 @@ struct Unk0210fff0;
 struct Unk021249c8;
 struct Unk021390a8;
 struct Unk02139e4c;
-struct Unk0213aa2c;
-struct Unk0213aa2e;
-struct Unk0213aa2f;
-struct Unk0213aa70;
 struct Unkov003_02187774;
 
 struct Unk01ff9428 {
@@ -624,11 +619,6 @@ struct Unk02027694 {
     /* b4 */ u8 mUnk_b4;
 };
 
-struct Unk020276a4Y {
-    /* 0 */ s8 mUnk_00;
-    /* 1 */ u8 pad_01[0x63];
-};
-
 struct Unk020276a4Z {
     /* 000 */ u8 pad_00[0xb3];
     /* 0b3 */ u8 mUnk_b3;
@@ -696,34 +686,10 @@ struct Unk02139e4c {
     /* c */ u16 mUnk_0c;
 };
 
-struct Unk0213aa2c {
-    /* 0 */ s8 mUnk_00;
-    /* 1 */ u8 pad_01[0x63];
-};
-
-struct Unk0213aa2e {
-    /* 0 */ s8 mUnk_00;
-    /* 1 */ u8 pad_01[0x63];
-};
-
-struct Unk0213aa2f {
-    /* 0 */ s8 mUnk_00;
-    /* 1 */ u8 pad_01[0x63];
-};
-
-struct Unk0213aa70 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ u8 pad_04[0x60];
-};
-
 void MI_Copy48B(const void *a0, void *a1);
 void MTX_Identity43_(MtxFx43 *a0);
 extern struct Unk021390a8 data_021390a8[];
 extern struct Unk02139e4c data_02139e4c;
-extern struct Unk0213aa2c data_0213aa2c[];
-extern struct Unk0213aa2e data_0213aa2e[];
-extern struct Unk0213aa2f data_0213aa2f[];
-extern struct Unk0213aa70 data_0213aa70[];
 extern u16 data_ov003_02198808[];
 
 void func_02026bfc(struct Unk02025bfc *a0);

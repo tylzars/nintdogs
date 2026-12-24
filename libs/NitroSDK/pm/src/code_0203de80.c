@@ -20,6 +20,7 @@
 #include "main/code_020c729c.h"
 #include "main/code_020c8af0.h"
 #include "main/code_02115084.h"
+#include "main/data_0213aa1c.h"
 
 u8 data_02139a4c[8] = "dummy";
 u8 data_02139bf8[20] = "Tan_taste_a.nsbca";
@@ -226,14 +227,14 @@ void func_0203e1d4(struct Unk0203e1d4 *a0) {
         if (a0->mUnk_8a != 0) {
             v4 = func_0203e1d4_inline(a0);
             a0->mUnk_20 &= ~1;
-            a0->mUnk_24 = data_0213aa4c[v2->mUnk_9e8->mUnk_00].mUnk_00;
+            a0->mUnk_24 = data_0213aa1c[v2->mUnk_9e8->mUnk_00].mUnk_30;
             func_020271d8((s32) v2, &a0->mUnk_3c, 0x11);
             v5 = &a0->mUnk_3c;
             func_01ff810c(v5, &v2->mUnk_1e0, v5);
             v6 = &a0->mUnk_3c;
             func_01ff810c(&a0->mUnk_8c[a0->mUnk_88], v6, v6);
             v7 = &b12;
-            *v7 = data_0213aa58[v2->mUnk_9e8->mUnk_00].mUnk_00;
+            *v7 = data_0213aa1c[v2->mUnk_9e8->mUnk_00].mUnk_3c;
             func_01ff8058(v7, &a0->mUnk_3c, &a0->mUnk_30);
             a0->mUnk_3c.mRows[3].x = 0;
             a0->mUnk_3c.mRows[3].y = 0;

@@ -38,6 +38,7 @@
 #include "code_0202b904.h"
 #include "code_0202ba94.h"
 #include "code_02033bf4.h"
+#include "main/data_0213aa1c.h"
 
 static inline s32 func_01ffb34c_inline15(s32 a0, s32 a1) {
     return MUL_FIXED12_ROUNDED_S64(a0, a1);
@@ -547,18 +548,14 @@ void func_01ffb34c(void *a0) {
                 p->mUnk_458 += 0x40;
                 p->mUnk_808 += func_01ffb34c_inline15(v17 - p->mUnk_808, p->mUnk_458);
                 for (i = 0; i < 3; i++) {
-                    p->mUnk_80c[i] +=
-                        func_01ffb34c_inline15(v7[i] +
-                                                   ((struct Unk01ffb34cD *) data_0213aa1c)[p->mUnk_9e8->mUnk_00]
-                                                       .mUnk_16[(s16) (s32) p->mUnk_9a][i] -
-                                                   p->mUnk_80c[i],
-                                               p->mUnk_458);
+                    p->mUnk_80c[i] += func_01ffb34c_inline15(
+                        v7[i] + data_0213aa1c[p->mUnk_9e8->mUnk_00].mUnk_16[(s16) (s32) p->mUnk_9a][i] - p->mUnk_80c[i],
+                        p->mUnk_458);
                 }
             } else {
                 p->mUnk_808 = v17;
                 for (i = 0; i < 3; i++) {
-                    p->mUnk_80c[i] = v7[i] + ((struct Unk01ffb34cD *) data_0213aa1c)[p->mUnk_9e8->mUnk_00]
-                                                 .mUnk_16[(s16) (s32) p->mUnk_9a][i];
+                    p->mUnk_80c[i] = v7[i] + data_0213aa1c[p->mUnk_9e8->mUnk_00].mUnk_16[(s16) (s32) p->mUnk_9a][i];
                 }
             }
         }
@@ -589,7 +586,7 @@ void func_01ffb34c(void *a0) {
                     v24 = 0x600;
                 }
                 v23 = &p->mUnk_74[2];
-                v25 = func_01ffb34c_inline15(data_0213aa70[p->mUnk_9e8->mUnk_00].mUnk_00, p->mUnk_9e8->mUnk_08);
+                v25 = func_01ffb34c_inline15(data_0213aa1c[p->mUnk_9e8->mUnk_00].mUnk_54, p->mUnk_9e8->mUnk_08);
                 for (j = 0, v26 = 0; j < 9; j++) {
                     if (v24 <= func_01ffb34c_inline15(v25, data_02124e64[v26 >> 4].mUnk_00[0])) {
                         break;
@@ -634,7 +631,7 @@ void func_01ffb34c(void *a0) {
                 break;
         }
         if (p->mUnk_b3) {
-            switch (data_0213aa2d[p->mUnk_9e8->mUnk_00].mUnk_00) {
+            switch (data_0213aa1c[p->mUnk_9e8->mUnk_00].mUnk_11) {
                 case 1:
                     p->mUnk_152[3] = 0x11;
                     break;
@@ -646,7 +643,7 @@ void func_01ffb34c(void *a0) {
                     break;
             }
         } else if (p->mUnk_b4) {
-            p->mUnk_152[3] = data_0213aa2d[p->mUnk_9e8->mUnk_00].mUnk_00 + 0xc;
+            p->mUnk_152[3] = data_0213aa1c[p->mUnk_9e8->mUnk_00].mUnk_11 + 0xc;
             if (func_01ffb34c_inline10(p, 3)) {
                 p->mUnk_152[3] = 0;
                 p->mUnk_b4 = 0;
@@ -712,7 +709,7 @@ void func_01ffb34c(void *a0) {
                 }
                 if (v30 < 0x267u) {
                     v28 = &data_0212c9dc[v30];
-                    if (((struct Unk01ffb34cD *) data_0213aa1c)[p->mUnk_9e8->mUnk_00].mUnk_10 == 1) {
+                    if (data_0213aa1c[p->mUnk_9e8->mUnk_00].mUnk_10 == 1) {
                         v29 = v28->mUnk_05;
                         if (v29) {
                             v30 = (u16) (v30 + v29);
@@ -781,7 +778,7 @@ void func_01ffb34c(void *a0) {
                                     v33 = -1;
                                 }
                                 p->mUnk_9b = p->mUnk_9a;
-                                v38 = ((struct Unk01ffb34cD *) data_0213aa1c)[p->mUnk_9e8->mUnk_00].mUnk_14;
+                                v38 = data_0213aa1c[p->mUnk_9e8->mUnk_00].mUnk_14;
                                 p->mUnk_9a = v32 < 0x267u ? data_0212c9dc[v32].mUnk_08[v38] : 0;
                                 p->mUnk_100 = 0;
                                 break;
@@ -935,7 +932,7 @@ void func_01ffb34c(void *a0) {
                 break;
         }
         p->mUnk_30 = p->mUnk_2a0;
-        if (data_0213aa2c[p->mUnk_9e8->mUnk_00].mUnk_00 == 1) {
+        if (data_0213aa1c[p->mUnk_9e8->mUnk_00].mUnk_10 == 1) {
             if (p->mUnk_ce[0]) {
                 if (p->mUnk_290 > 0) {
                     if (p->mUnk_130 != p->mUnk_162[0]) {

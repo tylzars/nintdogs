@@ -193,7 +193,7 @@ s32 func_0208e084(s32 a0, s32 a1, s32 a2) {
 s32 func_0208e00c(void) {
     s32 v1;
 
-    v1 = data_02129427[data_0215422c.mUnk_18].mUnk_00;
+    v1 = data_02129424[data_0215422c.mUnk_18].mUnk_03;
     func_0208927c(2);
     func_02073034(v1, data_0215422c.mUnk_00);
     func_02089348(3);

@@ -13,7 +13,6 @@ struct Unk02029144;
 struct Unk02027f7c;
 struct Unk0203e1d4;
 struct Unk0203e5f0;
-struct Unk0213aa4c;
 struct NNSSndSeqPlayer;
 struct Unk02089ccc;
 struct Unk02094e54;
@@ -132,19 +131,12 @@ struct Unk021153a0 {
     /* 90 */ s32 mUnk_90;
 };
 
-struct Unk0213aa4c {
-    /* 00 */ Vec3 mUnk_00;
-    /* 0c */ u8 pad_0c[0x58];
-};
-
 struct Unk0215a078B {
     /* 0 */ s16 mUnk_00[4];
     /* 8 */ struct Unk021153a0 *mUnk_08[1];
 };
 
 extern u8 *data_02139ccc[];
-extern struct Unk0213aa4c data_0213aa4c[];
-extern struct Unk0213aa4c data_0213aa58[];
 
 void func_0203de80(struct Unk02029144 *a0);
 void func_0203df68(struct Unk0200cf88 *a0, s32 a1);

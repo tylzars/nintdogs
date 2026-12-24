@@ -32,6 +32,7 @@
 #include "main/code_020ca3a8.h"
 #include "ov008/code_0215a0a0_ov008.h"
 #include "ov011/code_0215ad84.h"
+#include "main/data_0213aa1c.h"
 
 const u8 data_ov011_0215b328[16] = "tail2";
 const u8 data_ov011_0215b348[16] = "tail3";
@@ -312,8 +313,7 @@ void func_ov011_0215a184(void) {
             }
         }
         v11 = (u16) data_ov011_0215b3c4->mUnk_04->mUnk_7a;
-        v4 = &((struct Unk01ffb34cD *) data_0213aa1c)[v11]
-                  .mUnk_16[data_ov011_0215b3c4->mUnk_878][data_ov011_0215b3c4->mUnk_87a];
+        v4 = &data_0213aa1c[v11].mUnk_16[data_ov011_0215b3c4->mUnk_878][data_ov011_0215b3c4->mUnk_87a];
         if ((u16) (data_0214d5fc.mUnk_06 & 1) != 0) {
             (*v4)++;
         } else if ((u16) (data_0214d5fc.mUnk_06 & 2) != 0) {

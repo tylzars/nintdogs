@@ -16,6 +16,7 @@
 #include "main/code_0203ec80.h"
 #include "matrix_3x3_basic_3.h"
 #include "vector_by_matrix_multiply.h"
+#include "main/data_0213aa1c.h"
 
 void func_01ff9b1c(s32 a0, MtxFx43 *a1) {
     struct Unk0203ec80J *v1;
@@ -201,7 +202,7 @@ void func_01ff9b1c(s32 a0, MtxFx43 *a1) {
         Vec3 b144 = {0x1194, -500, 0};
         Vec3 b156 = {0, 1000, 0};
 
-        b132 = data_0213aa64[v1->mUnk_9e8->mUnk_00].mUnk_00;
+        b132 = data_0213aa1c[v1->mUnk_9e8->mUnk_00].mUnk_48;
         func_01ff810c(a1, &v1->mUnk_1e0, &b84);
         v49 = b84.mRows[3].z;
         v50 = b84.mRows[3].y;
@@ -339,11 +340,11 @@ void func_01ff9600(s32 a0, MtxFx43 *a1, s32 a2) {
             b152.x = a1->mRows[2].x;
             b152.y = v19;
             b152.z = v18;
-            v20 = func_01ff9600_inline(data_0213aa24[v1->mUnk_9e8->mUnk_00].mUnk_00,
+            v20 = func_01ff9600_inline(data_0213aa1c[v1->mUnk_9e8->mUnk_00].mUnk_08,
                                        func_02028120((struct Unk02027b28 *) v1));
             func_0200baac(&v1->mUnk_3d8[a2], b164.x, b164.y, b164.z, v1->mUnk_3c0[a2].x, v1->mUnk_3c0[a2].y,
                           v1->mUnk_3c0[a2].z,
-                          func_01ff9600_inline(data_0213aa24[v1->mUnk_9e8->mUnk_00].mUnk_00,
+                          func_01ff9600_inline(data_0213aa1c[v1->mUnk_9e8->mUnk_00].mUnk_08,
                                                func_02028120((struct Unk02027b28 *) v1)),
                           v20, b140.x, b140.y, b140.z);
             VEC_Subtract(&v1->mUnk_3d8[a2], &b164, &b128);
@@ -372,7 +373,7 @@ void func_01ff9600(s32 a0, MtxFx43 *a1, s32 a2) {
     a1->mRows[3].z = v3;
     MI_Copy48B(a1, &v1->mUnk_58c[a2]);
     v28 = v1->mUnk_9e8->mUnk_00;
-    v29 = data_0213aa2d[v28].mUnk_00;
+    v29 = data_0213aa1c[v28].mUnk_11;
     switch (v29) {
         case 2:
         case 3:
@@ -380,15 +381,15 @@ void func_01ff9600(s32 a0, MtxFx43 *a1, s32 a2) {
         default:
             return;
         case 1:
-            b176.x = data_0213aa24[v28].mUnk_00;
+            b176.x = data_0213aa1c[v28].mUnk_08;
             b176.y = 0;
             b176.z = 0;
             func_01ff810c(a1, &v1->mUnk_1e0, &b188);
             func_01ff8058(&b176, &b188, &v1->mUnk_2f4[a2]);
             return;
     }
-    b236.x = -data_0213aa24[v28].mUnk_00;
-    v30 = data_0213aa24[v1->mUnk_9e8->mUnk_00].mUnk_00;
+    b236.x = -data_0213aa1c[v28].mUnk_08;
+    v30 = data_0213aa1c[v1->mUnk_9e8->mUnk_00].mUnk_08;
     b236.z = 0;
     b236.y = v30;
     func_01ff810c(a1, &v1->mUnk_1e0, &b248);

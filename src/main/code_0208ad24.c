@@ -65,8 +65,8 @@ void func_0208ad24(struct Unk0208ad24 *a0, Vec3 *a1) {
         data_02154314.mUnk_00 = *a1;
     }
     if (v1 != 0 && v1->mUnk_01 != 0xff) {
-        v3 = data_02129428[data_0215422c.mUnk_18 * 6];
-        v4 = data_02129429[data_0215422c.mUnk_18 * 6];
+        v3 = data_02129424[data_0215422c.mUnk_18].mUnk_04;
+        v4 = data_02129424[data_0215422c.mUnk_18].mUnk_05;
         v5 = 0;
         func_0208c198(a0);
         for (i = 0; i < a0->mUnk_00; i++) {

@@ -28,6 +28,7 @@
 #include "ov003/code_0218a244.h"
 #include "ov003/code_0218c400.h"
 #include "registers.h"
+#include "main/data_0213aa1c.h"
 
 struct Unkov003_021987f0 data_ov003_021987f0 = {{0x12c, 0xf0, 0x1e0, 0x168, 0x1a4}};
 struct Unkov003_021987fc data_ov003_021987fc = {{0x1518, 0x1518, 0x1c20, 0x1770, 0x19c8}};
@@ -103,7 +104,7 @@ void func_ov003_0218927c(struct Unk0200cf88 *a0, s32 a1, s32 a2, s32 a3, s32 a4)
     a0->mUnk_100.mUnk_1e = 0;
     func_ov003_02189ca8(a0, a1);
     if (a0->mUnk_f0 == 4) {
-        func_0203e5ac((struct Unk0202644c *) a0, 3, (s16) (data_0213aa2d[a0->mUnk_9e8->mUnk_00].mUnk_00 + 8));
+        func_0203e5ac((struct Unk0202644c *) a0, 3, (s16) (data_0213aa1c[a0->mUnk_9e8->mUnk_00].mUnk_11 + 8));
         func_0203e5ac((struct Unk0202644c *) a0, 2, 0);
     }
     (a0->mUnk_488)++;

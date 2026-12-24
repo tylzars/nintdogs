@@ -26,7 +26,6 @@ struct Unk020ca4b8C;
 struct Unk020ca4f4;
 struct Unk020ca574;
 struct Unk021249c8;
-struct Unk0213aa1c;
 struct Unk02140fe8;
 struct Unk0214cf5cB;
 struct Unk0214da84;
@@ -248,7 +247,6 @@ struct Unkov006_02161328D {
 
 s32 MTX_RotX43_(void *a0, s32 a1, s32 a2);
 s32 MTX_RotZ43_(void *a0, s32 a1, s32 a2);
-extern struct Unk0213aa1c data_0213aa1c[];
 
 struct Unk021249c8 *func_02041bfc(struct Unk0207d42cB **a0);
 struct Unk0214da84 **func_02041de0(void);

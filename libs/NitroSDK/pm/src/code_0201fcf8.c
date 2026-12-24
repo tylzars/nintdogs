@@ -7,6 +7,7 @@
 #include "code_02025254.h"
 #include "code_02026bfc.h"
 #include "code_02034b38.h"
+#include "main/data_0213aa1c.h"
 
 s32 func_02020884(struct Unk02025bfc *a0) {
     s32 v1;
@@ -49,7 +50,7 @@ s32 func_02020814(struct Unk02025bfc *a0) {
 s32 func_020207bc(struct Unk02025bfc *a0) {
     s32 v1;
 
-    v1 = data_0213aa2d[a0->mUnk_9e8->mUnk_00].mUnk_00;
+    v1 = data_0213aa1c[a0->mUnk_9e8->mUnk_00].mUnk_11;
     switch (v1) {
         case 0:
             return 3;

@@ -1,12 +1,12 @@
 #pragma once
 
 #include "types.h"
+#include "data_02129424.h"
 
 struct Unk02027f7c;
 struct NNSSndSeqPlayer;
 struct Unk02091784;
 struct Unk02091f0cZ;
-struct Unk02129426;
 struct Unk0212baec;
 struct Unk02154578;
 
@@ -18,11 +18,6 @@ struct Unk02091f0cZ {
     /* 10 */ s32 mUnk_10;
     /* 14 */ s32 mUnk_14;
     /* 18 */ s32 mUnk_18;
-};
-
-struct Unk02129426 {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 pad_01[0x5];
 };
 
 struct Unk0212baec {
@@ -44,7 +39,6 @@ struct Unk02154578 {
 };
 
 extern const u8 data_0212941c[];
-extern struct Unk02129426 data_02129426[];
 extern const u8 data_0212bae4[];
 extern const struct Unk0212baec data_0212baec[];
 extern const struct Unk0212baec data_0212bb0c[];

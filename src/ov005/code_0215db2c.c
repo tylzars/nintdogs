@@ -16,6 +16,7 @@
 #include "main/code_020dbb00.h"
 #include "ov005/code_0215e51c.h"
 #include "ov005/code_02164d60.h"
+#include "main/data_0213aa1c.h"
 
 static inline struct Unk021249c8 *func_ov005_0215e288_inline(s32 a0) {
     return a0 < 0 || data_021555f8->mUnk_20 <= a0 ? 0 : data_021555f8->mUnk_04[a0];
@@ -122,7 +123,7 @@ s32 func_ov005_0215e07c(struct Unk0202644c *a0, s32 a1, s32 a2, s32 a3) {
     v1 = a0->mUnk_11e;
     v2 = 0;
     if (v1 > 0x3c) {
-        func_0203e5ac(a0, 3, (s16) (data_0213aa2d[a0->mUnk_9e8->mUnk_00].mUnk_00 + 2));
+        func_0203e5ac(a0, 3, (s16) (data_0213aa1c[a0->mUnk_9e8->mUnk_00].mUnk_11 + 2));
         a0->mUnk_97 = 4;
         v3 = a0->mUnk_156;
         switch (v3) {

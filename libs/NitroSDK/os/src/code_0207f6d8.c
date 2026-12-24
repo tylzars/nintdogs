@@ -14,7 +14,7 @@ void func_0207f6d8(void) {
     v1 = *gCurrentThreadRef;
     UnlockAllMutex(v1);
     RemoveThreadFromList(v1);
-    data_02153e8c[v1->mId] = 0;
+    gThreadSystem.mThreadTable[v1->mId] = 0;
     v1->mState = 2;
     WakeupThread(&v1->mExitQueue);
     func_0207f4bc();

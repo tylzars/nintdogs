@@ -1,16 +1,9 @@
 #pragma once
 
 #include "types.h"
+#include "data_02129424.h"
 
-struct Unk02129427;
 struct Unk0215433c;
-
-struct Unk02129427 {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 pad_01[0x5];
-};
-
-extern struct Unk02129427 data_02129427[];
 
 void func_0208d820(void);
 void func_0208d984(void);

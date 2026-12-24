@@ -34,6 +34,7 @@
 #include "main/code_020dbb00.h"
 #include "ov003/code_0218ac1c.h"
 #include "ov003/code_0218b5b8.h"
+#include "main/data_0213aa1c.h"
 
 void func_ov003_0218a0f0(struct Unk0200cf88 *a0, s32 a1) {
     struct Unk020b89fc *v1;
@@ -91,7 +92,7 @@ s32 func_ov003_02189e10(struct Unk0202644c *a0, s32 a1, s32 a2, s32 a3, u16 a4) 
     v1 = a0->mUnk_11e;
     v2 = 0;
     if (v1 > 0x3c) {
-        func_0203e5ac(a0, 3, (s16) (data_0213aa2d[a0->mUnk_9e8->mUnk_00].mUnk_00 + 2));
+        func_0203e5ac(a0, 3, (s16) (data_0213aa1c[a0->mUnk_9e8->mUnk_00].mUnk_11 + 2));
         a0->mUnk_97 = 4;
         v3 = a0->mUnk_156;
         switch (v3) {
@@ -129,7 +130,7 @@ s32 func_ov003_02189e10(struct Unk0202644c *a0, s32 a1, s32 a2, s32 a3, u16 a4) 
         a0->mUnk_97 = 4;
         v2 = 1;
     }
-    if (data_0213aa2d[a0->mUnk_9e8->mUnk_00].mUnk_00 == 3) {
+    if (data_0213aa1c[a0->mUnk_9e8->mUnk_00].mUnk_11 == 3) {
         switch (a1) {
             case 5:
             case 7:
@@ -232,7 +233,7 @@ void func_ov003_02189b1c(struct Unk0200cf88 *a0) {
                 a0->mUnk_97 = 2;
                 a0->mUnk_3b4 = a0->mUnk_278;
                 func_0203e5ac((struct Unk0202644c *) a0, 2, 4);
-                func_0203e5ac((struct Unk0202644c *) a0, 3, (s16) (data_0213aa2d[a0->mUnk_9e8->mUnk_00].mUnk_00 + 2));
+                func_0203e5ac((struct Unk0202644c *) a0, 3, (s16) (data_0213aa1c[a0->mUnk_9e8->mUnk_00].mUnk_11 + 2));
             } else {
                 a0->mUnk_97 = 0;
                 a0->mUnk_3b4 = data_02159e94->mUnk_1c->mUnk_30;

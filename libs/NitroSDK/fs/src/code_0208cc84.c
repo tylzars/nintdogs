@@ -24,6 +24,7 @@
 #include "code_020915a8.h"
 #include "code_0209649c.h"
 #include "itcm/code_01ffd8f8.h"
+#include "data_02129424.h"
 
 static inline s32 func_0208d540_inline(s32 a0, s32 a1) {
     struct Unk02154350 *v1;
@@ -241,8 +242,8 @@ void func_0208d0b4(Vec3 *a0) {
     if (v1->mUnk_2c == 0) {
         return;
     }
-    v3 = data_02129428[data_0215422c.mUnk_18 * 6];
-    v4 = data_02129429[data_0215422c.mUnk_18 * 6];
+    v3 = data_02129424[data_0215422c.mUnk_18].mUnk_04;
+    v4 = data_02129424[data_0215422c.mUnk_18].mUnk_05;
     if (v1->mUnk_28 != 0) {
         NNS_SndArcPlayerStartSeq(v2, v1->mUnk_26);
         func_0208d0b4_inline(v2, 0xffff, 0x7f);

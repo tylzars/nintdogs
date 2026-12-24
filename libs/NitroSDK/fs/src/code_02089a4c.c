@@ -34,6 +34,7 @@
 #include "sound_heap_allocation_and_levels.h"
 #include "registers.h"
 #include "code_02044898.h"
+#include "data_02129424.h"
 
 const s16 data_02129378[10] = {0x78, 0x7f, 0x6e, 0x64, 0x5f, 0x64, 0x69, 0x5a, 0x5f, 0};
 u16 data_0213ce90 = 0xf;
@@ -185,8 +186,8 @@ void func_02089e28(struct Unk0208a2b4 *a0, Vec3 *a1) {
     s32 v5;
     s32 v12;
 
-    v3 = data_02129428[data_0215422c.mUnk_18 * 6];
-    v4 = data_02129429[data_0215422c.mUnk_18 * 6];
+    v3 = data_02129424[data_0215422c.mUnk_18].mUnk_04;
+    v4 = data_02129424[data_0215422c.mUnk_18].mUnk_05;
     v5 = 0;
     v12 = func_020969e4();
     if (a1) {

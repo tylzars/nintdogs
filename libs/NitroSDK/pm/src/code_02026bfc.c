@@ -15,6 +15,7 @@
 #include "code_020a6d78.h"
 #include "itcm/code_01ff8058.h"
 #include "main/code_020dbb00.h"
+#include "main/data_0213aa1c.h"
 
 struct Unk021390a8 data_021390a8[15] = {
     {{-1, 1, -1, -1, 1, -1, 1, 1, 1, 1, 1, 0, 1, 1, -1}}, {{-1, 0, -1, -1, 0, -1, -1, 0, 0, 0, 0, 0, 0, 0, 0}},
@@ -89,7 +90,7 @@ void func_020276a4(struct Unk020276a4Z *a0, s32 a1) {
     if (a1 != 0) {
         return;
     }
-    v1 = ((struct Unk020276a4Y *) data_0213aa2d)[a0->mUnk_9e8->mUnk_00].mUnk_00;
+    v1 = data_0213aa1c[a0->mUnk_9e8->mUnk_00].mUnk_11;
     if (v1 != 1 && v1 != 2 && v1 != 3) {
         return;
     }
@@ -220,15 +221,15 @@ s32 func_02027478(struct Unk02027478 *a0) {
 }
 
 s32 func_02027458(struct Unk02027458 *a0) {
-    return data_0213aa2c[a0->mUnk_9e8->mUnk_00].mUnk_00;
+    return data_0213aa1c[a0->mUnk_9e8->mUnk_00].mUnk_10;
 }
 
 s32 func_02027438(struct Unk02027438 *a0) {
-    return data_0213aa70[a0->mUnk_9e8->mUnk_00].mUnk_00;
+    return data_0213aa1c[a0->mUnk_9e8->mUnk_00].mUnk_54;
 }
 
 s32 func_02027418(struct Unk02027418 *a0) {
-    return data_0213aa2f[a0->mUnk_9e8->mUnk_00].mUnk_00;
+    return data_0213aa1c[a0->mUnk_9e8->mUnk_00].mUnk_13;
 }
 
 s32 func_020273e0(struct Unk020273e0 *a0) {
@@ -240,7 +241,7 @@ s32 func_020273e0(struct Unk020273e0 *a0) {
     if (v2 == 2 && v1->mUnk_02 == 0) {
         return 0;
     }
-    return data_0213aa2e[v2].mUnk_00;
+    return data_0213aa1c[v2].mUnk_12;
 }
 
 void func_020271d8(s32 a0, void *a1, s32 a2) {

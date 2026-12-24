@@ -15,6 +15,7 @@
 #include "main/code_0203ec80.h"
 #include "matrix_3x3_basic_3.h"
 #include "vector_by_matrix_multiply.h"
+#include "main/data_0213aa1c.h"
 
 void func_01ff9428(s32 a0, MtxFx43 *a1, s32 a2) {
     struct Unk0203ec80J *v1;
@@ -65,10 +66,10 @@ void func_01ff9428(s32 a0, MtxFx43 *a1, s32 a2) {
     a1->mRows[3].y = v3;
     a1->mRows[3].z = v2;
     MI_Copy48B(a1, &v1->mUnk_5ec[a2]);
-    if (data_0213aa2d[(s32) v1->mUnk_9e8->mUnk_00].mUnk_00 != 0) {
+    if (data_0213aa1c[(s32) v1->mUnk_9e8->mUnk_00].mUnk_11 != 0) {
         return;
     }
-    b36.x = data_0213aa24[v1->mUnk_9e8->mUnk_00].mUnk_00;
+    b36.x = data_0213aa1c[v1->mUnk_9e8->mUnk_00].mUnk_08;
     b36.y = 0;
     b36.z = 0;
     func_01ff810c(a1, &v1->mUnk_1e0, &b48);
@@ -222,7 +223,7 @@ void func_01ff8e40(s32 a0, MtxFx43 *a1) {
     if (v2 == 0) {
         func_01ff9184(v1, a1, 0);
     } else {
-        v9 = MUL_FIXED12_ROUNDED_S64(data_0213aa28[v1->mUnk_9e8->mUnk_00].mUnk_00,
+        v9 = MUL_FIXED12_ROUNDED_S64(data_0213aa1c[v1->mUnk_9e8->mUnk_00].mUnk_0c,
                                      func_02028120((struct Unk02027b28 *) v1));
         func_01ff810c(a1, &v1->mUnk_1e0, a1);
         v10 = a1->mRows[3].z;

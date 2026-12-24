@@ -161,7 +161,7 @@ void func_ov004_02161a8c(s32 *a0) {
         }
     }
     for (i = 0; i < 8; i++) {
-        for (j = 0; j < (&data_ov004_0216ddd4.mUnk_00)[i]; j++) {
+        for (j = 0; j < data_ov004_0216ddd4[i]; j++) {
             data_ov004_0216e3c0->mUnk_11ba[i][j] = (data_ov004_0216e3c0->mUnk_3418->mUnk_0c + (i + 0x10) * 0x20)[j];
         }
     }

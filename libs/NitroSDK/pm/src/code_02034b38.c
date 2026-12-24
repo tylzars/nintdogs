@@ -19,6 +19,7 @@
 #include "main/code_020554bc.h"
 #include "ov003/code_0218c400.h"
 #include "ov003/code_021985b0.h"
+#include "main/data_0213aa1c.h"
 
 s32 func_0203571c(struct Unk0201f49c *a0) {
     return a0->mUnk_9e8->mUnk_18[6] > data_02139bbc[a0->mUnk_8d] + 0x168;
@@ -337,7 +338,7 @@ s32 func_02034e44(void *a0) {
     struct Unk02027f7c *v2;
 
     v2 = a0;
-    v1 = data_0213aa2d[v2->mUnk_9e8->mUnk_00].mUnk_00;
+    v1 = data_0213aa1c[v2->mUnk_9e8->mUnk_00].mUnk_11;
     switch (v1) {
         case 2:
             return 4;
