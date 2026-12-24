@@ -29,7 +29,7 @@ struct Unkov029_0215a388Z *data_ov029_0215a540;
 void func_ov029_0215a534(void) {}
 
 struct Unk02004270Z *func_ov029_0215a444(struct Unk0207d42cB **a0) {
-    s32 v1;
+    struct Unk0200562c *v1;
     struct Unk02005e08 b16;
 
     func_02005e08(&b16);
@@ -44,11 +44,11 @@ struct Unk02004270Z *func_ov029_0215a444(struct Unk0207d42cB **a0) {
     b16.mUnk_1c = 0x180;
     b16.mUnk_1e = 8;
     func_020d4660(&b16);
-    v1 = (s32) func_0200562c(a0, &b16);
+    v1 = func_0200562c(a0, &b16);
     func_020075b8(a0);
-    func_020054cc((struct Unk0200562c *) v1, 0x200010);
-    func_020055fc((struct Unk02005718 *) (v1 + 0x2c), 1, 0, 0, 0, 0, 1, 0);
-    func_020055a4((struct Unk02005718 *) (v1 + 0x78), 2, 0, 0, 0, 2, 1);
+    func_020054cc(v1, 0x200010);
+    func_020055fc(&v1->mUnk_2c, 1, 0, 0, 0, 0, 1, 0);
+    func_020055a4(&v1->mUnk_78, 2, 0, 0, 0, 2, 1);
     func_020d45fc(v1);
     return (struct Unk02004270Z *) v1;
 }

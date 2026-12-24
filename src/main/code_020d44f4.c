@@ -248,9 +248,9 @@ void func_020d4660(struct Unk02005e08 *a0) {
     a0->mUnk_04 = a0->mUnk_04 | 1;
 }
 
-void func_020d45fc(s32 a0) {
-    func_0200557c((struct Unk02005718 *) (a0 + 0x2c), 0, 0, 0, 0, 4, 0);
-    func_020055fc((struct Unk02005718 *) (a0 + 0x78), 0, 0, 0, 0, 4, 0, 0);
+void func_020d45fc(struct Unk0200562c *a0) {
+    func_0200557c(&a0->mUnk_2c, 0, 0, 0, 0, 4, 0);
+    func_020055fc(&a0->mUnk_78, 0, 0, 0, 0, 4, 0, 0);
 }
 
 void func_020d44f4(void) {

@@ -2,23 +2,10 @@
 
 #include "types.h"
 
-struct Unkov010_0215b598Y;
 struct Unkov010_0215b598Z;
 struct Unkov010_0215b7a4Y;
 struct Unkov010_0215b7a4Z;
-
-struct Unkov010_0215b598Y {
-    /* 00 */ u8 pad_00[0x2];
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u8 pad_04[0x2];
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u16 mUnk_0a;
-    /* 0c */ u8 pad_0c[0x2];
-    /* 0e */ u16 mUnk_0e;
-    /* 10 */ u16 mUnk_10;
-    /* 12 */ u8 pad_12[0x16];
-};
+struct Unk0207d42cB;
 
 struct Unkov010_0215b598Z {
     /* 0 */ u16 mUnk_00;
@@ -72,5 +59,5 @@ struct Unkov010_0215b7a4Y {
 
 void func_ov010_0215b37c(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4);
 void func_ov010_0215b598(void);
-struct Unkov010_0215b7a4Y *func_ov010_0215b7a4(s32 *a0);
+struct Unkov010_0215b7a4Y *func_ov010_0215b7a4(struct Unk0207d42cB **a0);
 void func_ov010_0215ba60(void);

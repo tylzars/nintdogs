@@ -27,7 +27,7 @@ static inline struct Unkov019_0215b1dc *func_ov019_0215cf7c_inline3(s16 a0) {
 
 static inline void func_ov019_0215cf7c_inline4(struct Unkov019_0215b1dc *a0, const Vec3 *a1) {
     if (a0) {
-        *(Vec3 *) &a0->mUnk_3c = *a1;
+        a0->mUnk_3c = *a1;
     }
 }
 
@@ -68,7 +68,7 @@ void func_ov019_0215cf7c(struct Unkov019_0215ad78 *a0) {
         ((struct Unk0215cf7cB *) a0->mUnk_ac)->mUnk_90[i] = ((struct Unk0215cf7cB *) a0->mUnk_ac)->mUnk_30[i];
     }
     if (v1) {
-        func_ov019_0215ab28((struct Unkov019_0215ab28 *) v1, (struct Unkov019_0215ab28B *) a0->mUnk_ac);
+        func_ov019_0215ab28((struct Unkov019_0215ab28 *) v1, &((struct Unk0215cf7cB *) a0->mUnk_ac)->mUnk_00);
         ((struct Unk0215cf7cB *) a0->mUnk_ac)->mUnk_30[0] = ((struct Unk0215cf7cB *) a0->mUnk_ac)->mUnk_00;
         func_ov019_0215cf7c_inline6(&((struct Unk0215cf7cB *) a0->mUnk_ac)->mUnk_18, 0, 0, 0);
         v0 = 1;

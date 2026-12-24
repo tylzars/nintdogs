@@ -49,12 +49,13 @@ struct Unkov007_0215e7fcB {
     /* 10c */ s32 mUnk_10c;
     /* 110 */ s32 mUnk_110;
     /* 114 */ s32 mUnk_114;
-    /* 118 */ s32 mUnk_118;
+    /* 118 */ void *mUnk_118;
     /* 11c */ s32 mUnk_11c;
     /* 120 */ s32 mUnk_120;
     /* 124 */ s32 mUnk_124;
     /* 128 */ s32 mUnk_128;
     /* 12c */ s16 mUnk_12c;
+    /* 12e */ u8 mUnk_12e[6];
 };
 
 extern const struct Unkov007_0215e370 data_ov007_0215e370[];

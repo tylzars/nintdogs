@@ -181,8 +181,8 @@ void func_ov019_0215e8d4(struct Unkov019_0215e8d4 *a0) {
     }
     func_ov019_0215ab98(v1, &b0);
     func_ov019_0215abb0(v1, &b12);
-    func_01ff832c(0x5000, &b0, &b12, (Vec3 *) a0->mUnk_3c);
-    if (func_ov019_0215aa54(v1, a0->mUnk_3c, 0x99c) != 0) {
+    func_01ff832c(0x5000, &b0, &b12, &a0->mUnk_3c);
+    if (func_ov019_0215aa54(v1, &a0->mUnk_3c, 0x99c) != 0) {
         a0->mUnk_1e = 3;
     }
 }
@@ -212,23 +212,23 @@ void func_ov019_0215e6d8(struct Unkov019_0215e6d8 *a0) {
         b12.z = 0;
         func_ov019_0215abb0(v1, &b24);
         v6 = &b24;
-        VEC_Subtract((Vec3 *) (&a0->mUnk_3c), v6, v6);
+        VEC_Subtract(&a0->mUnk_3c, v6, v6);
         func_01ff89d0(&b24);
-        a0->mUnk_30 = 0;
-        a0->mUnk_34 = 0;
-        a0->mUnk_38 = 0;
+        a0->mUnk_30.x = 0;
+        a0->mUnk_30.y = 0;
+        a0->mUnk_30.z = 0;
         v7 = func_ov019_0215abc8(v1);
-        func_01ff832c(func_ov019_0215ac14(v1) * 0x2e, &b0, (Vec3 *) &a0->mUnk_30, (Vec3 *) &a0->mUnk_30);
-        func_01ff832c(v7 * 0xe0, &b12, (Vec3 *) &a0->mUnk_30, (Vec3 *) &a0->mUnk_30);
+        func_01ff832c(func_ov019_0215ac14(v1) * 0x2e, &b0, &a0->mUnk_30, &a0->mUnk_30);
+        func_01ff832c(v7 * 0xe0, &b12, &a0->mUnk_30, &a0->mUnk_30);
         if (v7 < 0) {
             v7 = -v7;
         }
-        func_01ff832c(v7 * 0x2e, &b24, (Vec3 *) &a0->mUnk_30, (Vec3 *) &a0->mUnk_30);
-        v11 = a0->mUnk_34;
+        func_01ff832c(v7 * 0x2e, &b24, &a0->mUnk_30, &a0->mUnk_30);
+        v11 = a0->mUnk_30.y;
         if (v11 > 0xc80) {
-            a0->mUnk_34 = 0xc80;
+            a0->mUnk_30.y = 0xc80;
         } else if (v11 < -0xc80) {
-            a0->mUnk_34 = -0xc80;
+            a0->mUnk_30.y = -0xc80;
         }
         a0->mUnk_1e = 1;
     } else {
@@ -239,14 +239,14 @@ void func_ov019_0215e6d8(struct Unkov019_0215e6d8 *a0) {
         func_ov019_0215ab50(v1, &b48);
         func_ov019_0215abb0(v1, &b60);
         v2 = &b60;
-        VEC_Subtract((Vec3 *) (&a0->mUnk_3c), v2, v2);
+        VEC_Subtract(&a0->mUnk_3c, v2, v2);
         func_01ff89d0(&b60);
-        a0->mUnk_30 = 0;
-        a0->mUnk_34 = 0;
-        a0->mUnk_38 = 0;
-        func_01ff832c(func_ov019_0215ac14(v1) * 0x30, &b36, (Vec3 *) &a0->mUnk_30, (Vec3 *) &a0->mUnk_30);
-        func_01ff832c(-0xd80, &b48, (Vec3 *) &a0->mUnk_30, (Vec3 *) &a0->mUnk_30);
-        func_01ff832c(-0x10, &b60, (Vec3 *) &a0->mUnk_30, (Vec3 *) &a0->mUnk_30);
+        a0->mUnk_30.x = 0;
+        a0->mUnk_30.y = 0;
+        a0->mUnk_30.z = 0;
+        func_01ff832c(func_ov019_0215ac14(v1) * 0x30, &b36, &a0->mUnk_30, &a0->mUnk_30);
+        func_01ff832c(-0xd80, &b48, &a0->mUnk_30, &a0->mUnk_30);
+        func_01ff832c(-0x10, &b60, &a0->mUnk_30, &a0->mUnk_30);
         a0->mUnk_1e = 6;
     }
 }
@@ -261,28 +261,28 @@ static inline s32 func_ov019_0215e5cc_inline(s64 a0, s64 a1) {
 
 void func_ov019_0215e5cc(struct Unkov019_0215e5ccY *a0) {
     struct Unkov019_0215ab28 *v1;
-    struct Unkov019_0215e5ccX *v2;
+    Vec3 *v2;
     s32 v3;
-    struct Unkov019_0215e5ccX b0;
+    Vec3 b0;
 
     v1 = func_ov019_0215ad48(a0->mUnk_2c);
     if (v1 == 0) {
         return;
     }
-    if (a0->mUnk_34 > 0) {
+    if (a0->mUnk_30.y > 0) {
         a0->mUnk_ac->mUnk_08 = 1;
     }
     if (a0->mUnk_ac->mUnk_08 == 0) {
         return;
     }
-    func_ov019_0215ab28(v1, (struct Unkov019_0215ab28B *) (&b0));
+    func_ov019_0215ab28(v1, &b0);
     v2 = &b0;
-    VEC_Subtract((Vec3 *) v2, (Vec3 *) a0->mUnk_3c, (Vec3 *) v2);
-    a0->mUnk_30 = a0->mUnk_30 + b0.mUnk_00 >> 2;
-    a0->mUnk_38 = a0->mUnk_38 + b0.mUnk_08 >> 2;
-    v3 = b0.mUnk_00;
-    if (func_ov019_0215e5cc_inline(v3, v3) + func_ov019_0215e5cc_inline(b0.mUnk_04, b0.mUnk_04) +
-            func_ov019_0215e5cc_inline(b0.mUnk_08, b0.mUnk_08) <
+    VEC_Subtract(v2, &a0->mUnk_3c, v2);
+    a0->mUnk_30.x = a0->mUnk_30.x + b0.x >> 2;
+    a0->mUnk_30.z = a0->mUnk_30.z + b0.z >> 2;
+    v3 = b0.x;
+    if (func_ov019_0215e5cc_inline(v3, v3) + func_ov019_0215e5cc_inline(b0.y, b0.y) +
+            func_ov019_0215e5cc_inline(b0.z, b0.z) <
         0x802) {
         a0->mUnk_1e = 3;
     }

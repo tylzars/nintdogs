@@ -46,7 +46,7 @@ void func_ov019_0215c2d4(struct Unkov019_0215ad78 *a0, struct Unk0207d42cB **a1)
     struct Unkov019_0215ad78B *v2;
     struct Unkov019_0215ad78B *v3;
 
-    a0->mUnk_ac = func_020038a8((s32 *) a1, 0x3c);
+    a0->mUnk_ac = func_020038a8(a1, 0x3c);
     v1 = a0->mUnk_ac;
     if (v1) {
         v1->mUnk_00.mUnk_00 = 0;
@@ -99,8 +99,8 @@ void func_ov019_0215c218(struct Unkov019_0215c218 *a0) {
     }
     func_ov019_0215ab98(v1, &b0);
     func_ov019_0215abb0(v1, &b12);
-    func_01ff832c(0x5000, &b0, &b12, (Vec3 *) a0->mUnk_3c);
-    if (func_ov019_0215aa54(v1, a0->mUnk_3c, 0x1000) != 0) {
+    func_01ff832c(0x5000, &b0, &b12, &a0->mUnk_3c);
+    if (func_ov019_0215aa54(v1, &a0->mUnk_3c, 0x1000) != 0) {
         a0->mUnk_1e = 3;
     }
 }
@@ -166,10 +166,10 @@ void func_ov019_0215bee0(struct Unkov019_0215bee0W *a0) {
     s32 v6;
     s32 v7;
     Vec3 *v8;
-    struct Unkov019_0215bee0V *v9;
+    Vec3 *v9;
     struct Unkov019_0215c08cB *v11;
     s32 *v12;
-    struct Unkov019_0215bee0V b0;
+    Vec3 b0;
     Vec3 b12;
     Vec3 b24;
     Vec3 b36;
@@ -182,8 +182,8 @@ void func_ov019_0215bee0(struct Unkov019_0215bee0W *a0) {
     if (func_ov019_0215ab40(v1) == 0) {
         return;
     }
-    b0.mUnk_00 = a0->mUnk_ac->mUnk_00;
-    func_ov019_0215ab28(v1, (struct Unkov019_0215ab28B *) a0->mUnk_ac);
+    b0 = a0->mUnk_ac->mUnk_00;
+    func_ov019_0215ab28(v1, &a0->mUnk_ac->mUnk_00);
     v2 = a0->mUnk_50;
     v3 = a0->mUnk_4c;
     b12.x = a0->mUnk_48;
@@ -201,11 +201,11 @@ void func_ov019_0215bee0(struct Unkov019_0215bee0W *a0) {
     b36.z = v6;
     func_ov019_0215abb0(v1, &b48);
     v8 = &b48;
-    VEC_Subtract((Vec3 *) a0->mUnk_ac, v8, v8);
+    VEC_Subtract(&a0->mUnk_ac->mUnk_00, v8, v8);
     v9 = &b0;
-    VEC_Subtract((Vec3 *) v9, (Vec3 *) a0->mUnk_ac, (Vec3 *) v9);
-    if (VEC_Mag((Vec3 *) (&b0)) > 0x148) {
-        func_01ff832c(0xfffcdf38, (Vec3 *) &b0, &b48, &b24);
+    VEC_Subtract(v9, &a0->mUnk_ac->mUnk_00, v9);
+    if (VEC_Mag(&b0) > 0x148) {
+        func_01ff832c(0xfffcdf38, &b0, &b48, &b24);
         VEC_CrossProduct(&b24, &b36, &b12);
         VEC_CrossProduct(&b12, &b24, &b36);
         func_01ff89d0(&b12);
@@ -254,7 +254,7 @@ void func_ov019_0215bc7c(struct Unkov019_0215ad78 *a0, struct Unk0207d42cB **a1)
     struct Unkov019_0215b1dc *v15;
     s32 v16;
 
-    a0->mUnk_ac = func_020038a8((s32 *) a1, 0xc);
+    a0->mUnk_ac = func_020038a8(a1, 0xc);
     v1 = a0->mUnk_ac;
     if (v1) {
         v1->mUnk_00.mUnk_00 = 0;

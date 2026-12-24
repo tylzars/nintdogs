@@ -522,7 +522,7 @@ struct Unk02004270Z *func_020e807c(struct Unk0207d42cB **a0) {
     v1 = func_0200562c(a0, &b12);
     func_020055a4(&v1->mUnk_2c, 3, 0, 0, 0, 6, 1);
     func_020055a4(&v1->mUnk_78, 3, 0, 0, 0, 6, 1);
-    func_020d45fc((s32) v1);
+    func_020d45fc(v1);
     return (struct Unk02004270Z *) v1;
 }
 

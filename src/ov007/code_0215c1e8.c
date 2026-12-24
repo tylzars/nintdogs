@@ -224,8 +224,8 @@ void func_ov007_0215c818(struct Unkov007_0215c818Z *a0) {
             v3 = data_ov007_0215e7fc;
             *(s32 *) &v3->mUnk_40[1] = v3->mUnk_120;
             v3 = data_ov007_0215e7fc;
-            WBT_RegisterBlock((WBTBlockInfoList *) &v3->mUnk_08, 0x438, data_ov007_0215e5b8, (void *) v3->mUnk_118,
-                              v3->mUnk_11c, 0);
+            WBT_RegisterBlock((WBTBlockInfoList *) &v3->mUnk_08, 0x438, data_ov007_0215e5b8, v3->mUnk_118, v3->mUnk_11c,
+                              0);
             if (a0->mUnk_08 != 7) {
                 return;
             }
@@ -242,8 +242,8 @@ void func_ov007_0215c818(struct Unkov007_0215c818Z *a0) {
             v3 = data_ov007_0215e7fc;
             *(s32 *) &v3->mUnk_40[0] = v3->mUnk_120;
             v3 = data_ov007_0215e7fc;
-            WBT_RegisterBlock((WBTBlockInfoList *) &v3->mUnk_08, 0x438, data_ov007_0215e5b8, (void *) v3->mUnk_118,
-                              v3->mUnk_11c, 0);
+            WBT_RegisterBlock((WBTBlockInfoList *) &v3->mUnk_08, 0x438, data_ov007_0215e5b8, v3->mUnk_118, v3->mUnk_11c,
+                              0);
             func_02070008(func_ov007_0215bb3c());
             return;
         case 1:
@@ -265,7 +265,7 @@ void func_ov007_0215c818(struct Unkov007_0215c818Z *a0) {
 s32 func_ov007_0215c7d4(void) {
     enum { func_ov007_0215c7d4_enum } v1;
 
-    v1 = (s32) data_ov007_0215e7fc + 0x12e;
+    v1 = (s32) data_ov007_0215e7fc->mUnk_12e;
     return func_0205ebd4((u8 *) func_020c081c() + 4, (void *) v1, 6) != 0;
 }
 

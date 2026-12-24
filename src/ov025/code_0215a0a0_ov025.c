@@ -22,8 +22,8 @@
 #include "main/code_020c9720.h"
 #include "main/code_020ca3a8.h"
 
-u8 data_ov025_0215a7c0[24] = "S%2d SURECHIGAI-test\n";
-u8 data_ov025_0215a7d8[8] = "S%2d\n";
+char data_ov025_0215a7c0[24] = "S%2d SURECHIGAI-test\n";
+char data_ov025_0215a7d8[8] = "S%2d\n";
 s16 data_ov025_0215a7e0;
 s16 data_ov025_0215a7e4;
 s32 data_ov025_0215a7e8;
@@ -34,7 +34,7 @@ s32 *data_ov025_0215a7f4;
 void func_ov025_0215a5d0(void) {
     void *v1;
     s32 *v2;
-    s32 v3;
+    struct Unk0200562c *v3;
     s32 *v4;
     void *v5;
     struct Unk020ca604 *v6;
@@ -42,7 +42,7 @@ void func_ov025_0215a5d0(void) {
     Vec3 *v8;
     Vec3 *v9;
     struct Unkov025_0215a5d0V b16;
-    struct Unkov025_0215a5d0U b20;
+    struct Unk02005e08 b20;
     struct Unk020c90bc b60;
 
     v1 = func_02002e48(func_02002e50());
@@ -57,7 +57,7 @@ void func_ov025_0215a5d0(void) {
     v2 = func_020038a8(v1, 0x74f8);
     data_ov025_0215a7ec = v2;
     func_020c1b80(v1, v2, 0x74f8);
-    func_02005e08((struct Unk02005e08 *) (&b20));
+    func_02005e08(&b20);
     b20.mUnk_02 = 1;
     b20.mUnk_06 = 1;
     b20.mUnk_0a = 1;
@@ -66,8 +66,8 @@ void func_ov025_0215a5d0(void) {
     b20.mUnk_16 = 7;
     b20.mUnk_18 = 0x10;
     b20.mUnk_10 = 0x40;
-    v3 = (s32) func_0200562c(v1, &b20);
-    func_020055fc((struct Unk02005718 *) (v3 + 0x2c), 1, 0, 0, 1, 5, 1, 0);
+    v3 = func_0200562c(v1, &b20);
+    func_020055fc(&v3->mUnk_2c, 1, 0, 0, 1, 5, 1, 0);
     v4 = func_020038a8(v1, 4);
     *v4 = 0;
     data_ov025_0215a7f0 = v4;
@@ -147,9 +147,9 @@ void func_ov025_0215a3cc(s32 a0) {
             v1 = data_ov025_0215a7e0 + 1;
             v2 = data_ov025_0215a7f4;
             data_ov025_0215a7e0 = v1;
-            sprintf(v2, (char *) data_ov025_0215a7c0, data_ov025_0215a7e0, v1);
+            sprintf(v2, data_ov025_0215a7c0, data_ov025_0215a7e0, v1);
             v3 = (s32) data_ov025_0215a7f4;
-            sprintf((char *) (v3 + 0x74f5), (char *) data_ov025_0215a7d8, data_ov025_0215a7e0, v3);
+            sprintf((char *) (v3 + 0x74f5), data_ov025_0215a7d8, data_ov025_0215a7e0, v3);
             func_020c1b28(0);
             func_020c1b0c(data_ov025_0215a7f4, 0x74f8);
             data_ov025_0215a7e8 = 0;

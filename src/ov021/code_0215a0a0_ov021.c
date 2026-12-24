@@ -43,30 +43,30 @@ struct Unkov021_0215a4b4V *func_ov021_0215a624(void *a0) {
 
 void func_ov021_0215a4b4(void) {
     struct Unk0207d42cB **v1;
-    s32 v2;
+    struct Unk0200562c *v2;
     struct Unkov021_0215a4b4Z b16;
-    struct Unkov021_0215a4b4Y b20;
+    struct Unk02005e08 b20;
 
     v1 = func_02002e48(func_02002e50());
     b16.mUnk_00 = 0xff;
     b16.mUnk_02 = 0;
-    func_020068b4((s32 *) v1, (struct Unk020068b4Z *) (&b16));
+    func_020068b4(v1, (struct Unk020068b4Z *) (&b16));
     func_020068b0(v1, 4);
     func_020066f0(0, func_02006890);
     func_020066f0(1, func_020067c8);
     func_020066f0(2, func_02006724);
     func_020066f0(3, func_ov021_0215a6ec);
     func_020c77e0((s32 *) v1, 6);
-    func_02005e08((struct Unk02005e08 *) (&b20));
+    func_02005e08(&b20);
     b20.mUnk_02 = 1;
     b20.mUnk_06 = 1;
     b20.mUnk_08 = 0;
     b20.mUnk_0a = 0;
     b20.mUnk_0e = 0xf;
     b20.mUnk_10 = 0x70;
-    v2 = (s32) func_0200562c(v1, &b20);
-    func_020054cc((struct Unk0200562c *) v2, 0x200010);
-    func_020055fc((struct Unk02005718 *) (v2 + 0x2c), 1, 0, 0, 1, 5, 1, 0);
+    v2 = func_0200562c(v1, &b20);
+    func_020054cc(v2, 0x200010);
+    func_020055fc(&v2->mUnk_2c, 1, 0, 0, 1, 5, 1, 0);
     data_ov021_0215a740 = func_ov021_0215a624(v1);
     func_020042d8((struct Unk02004270Z *) v2);
     GX_LoadOBJ(data_ov021_0215a740->mUnk_10->mUnk_14, 0, 0x4000);
@@ -190,7 +190,7 @@ s32 func_ov021_0215a0a0(void) {
     do {
         func_0200412c();
         func_ov021_0215a1b0();
-        if (func_02003a00() != 0 && (u16) (*(u16 *) (&data_0214d5fc) & 8) != 0) {
+        if (func_02003a00() != 0 && (u16) (data_0214d5fc.mUnk_00 & 8) != 0) {
             v1 = 0;
         }
         func_02003fa4();

@@ -21,7 +21,7 @@
 
 void func_ov010_0215ba60(void) {}
 
-struct Unkov010_0215b7a4Y *func_ov010_0215b7a4(s32 *a0) {
+struct Unkov010_0215b7a4Y *func_ov010_0215b7a4(struct Unk0207d42cB **a0) {
     struct Unkov010_0215b7a4Y *v1;
     s32 v2;
     s32 v3;
@@ -107,39 +107,39 @@ struct Unkov010_0215b7a4Y *func_ov010_0215b7a4(s32 *a0) {
 
 void func_ov010_0215b598(void) {
     struct Unk0207d42cB **v1;
-    s32 v2;
+    struct Unk0200562c *v2;
     s16 v3;
     s16 v4;
     struct Unkov010_0215b598Z b16;
-    struct Unkov010_0215b598Y b20;
+    struct Unk02005e08 b20;
 
     v1 = func_02002e48(func_02002e50());
     b16.mUnk_00 = 0xff;
     b16.mUnk_02 = 0;
-    func_020068b4((s32 *) v1, (struct Unk020068b4Z *) (&b16));
+    func_020068b4(v1, (struct Unk020068b4Z *) (&b16));
     func_020068b0(v1, 4);
     func_020066f0(3, func_02006890);
     func_020066f0(1, func_020067c8);
     func_020066f0(2, func_02006724);
     func_020066f0(0, func_ov010_0215ba60);
-    func_02005e08((struct Unk02005e08 *) (&b20));
+    func_02005e08(&b20);
     b20.mUnk_02 = 4;
     b20.mUnk_06 = 1;
     b20.mUnk_0a = 1;
     b20.mUnk_08 = 3;
     b20.mUnk_0e = 3;
     b20.mUnk_10 = 0x40;
-    v2 = (s32) func_0200562c(v1, &b20);
-    func_020054dc((struct Unk0200562c *) v2, 0, 0);
-    func_020055fc((struct Unk02005718 *) (v2 + 0x2c), 1, 0, 0, 1, 0, 0, 0);
-    func_020055a4((struct Unk02005718 *) (v2 + 0x2c), 0, 0, 0, 0, 5, 1);
+    v2 = func_0200562c(v1, &b20);
+    func_020054dc(v2, 0, 0);
+    func_020055fc(&v2->mUnk_2c, 1, 0, 0, 1, 0, 0, 0);
+    func_020055a4(&v2->mUnk_2c, 0, 0, 0, 0, 5, 1);
     for (v3 = 0; v3 < 3; v3++) {
         func_020d1164(v1, 1, (u16) v3);
     }
     for (v4 = 0; v4 < 3; v4++) {
         func_020d1164(v1, 2, (u16) v4);
     }
-    data_ov010_0215ba80 = (struct Unkov010_0215ba80 *) func_ov010_0215b7a4((s32 *) v1);
+    data_ov010_0215ba80 = (struct Unkov010_0215ba80 *) func_ov010_0215b7a4(v1);
     func_020042d8((struct Unk02004270Z *) v2);
     DC_StoreAll();
     GX_LoadBGPltt(((struct Unkov010_0215b7a4Y *) data_ov010_0215ba80)->mUnk_6018, 0, 0x20);

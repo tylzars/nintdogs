@@ -54,10 +54,10 @@ extern s32 data_ov007_0215e8c0;
 extern s32 data_ov007_0215e8c4;
 extern struct Unkov007_0215e8c8B *data_ov007_0215e8c8;
 extern struct Unkov007_0215e8ccB *data_ov007_0215e8cc;
-extern s32 data_ov007_0215e8d0;
+extern struct Unkov007_0215e8c8B *data_ov007_0215e8d0;
 
 s32 func_ov007_0215ceb4(void);
-void func_ov007_0215cf5c(s32 a0, s32 a1);
+void func_ov007_0215cf5c(void *a0, s32 a1);
 void func_ov007_0215cf78(struct Unkov007_0215e7fcB *a0);
 void func_ov007_0215cf8c(void *a0, struct Unkov007_0215e8c8B *a1, s32 a2);
 void func_ov007_0215d0ec(void);
