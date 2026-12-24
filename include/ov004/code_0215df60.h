@@ -47,5 +47,5 @@ extern struct Unkov004_0215e258T data_ov004_0216ddd4;
 extern u8 data_ov004_0216ddd6;
 extern struct Unkov004_0215e258S data_ov004_0216dfec;
 
-void func_ov004_0215df60(s32 a0);
+void func_ov004_0215df60(void);
 s32 func_ov004_0215e258(void);

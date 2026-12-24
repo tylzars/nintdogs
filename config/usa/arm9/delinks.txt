@@ -854,6 +854,10 @@ libs/msl/src/code_020609e8.c:
     .text       start:0x020609e8 end:0x020611e0
 
 // provisional: file name and boundaries
+libs/msl/src/code_020611e0.c:
+    .text       start:0x020611e0 end:0x02061d7c
+
+// provisional: file name and boundaries
 libs/msl/src/scan_text_random.c:
     complete
     .text       start:0x02061d7c end:0x02061db0

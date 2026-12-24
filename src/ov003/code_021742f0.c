@@ -28,7 +28,7 @@
 #include "ov003/code_0218b5b8.h"
 #include "registers.h"
 
-void func_ov003_021747a8(struct Unkov003_021747b4W *a0) {
+void func_ov003_021747a8(struct Unk0200cf88 *a0) {
     func_ov003_021747b4(a0);
 }
 
@@ -40,7 +40,7 @@ void func_ov003_0217470c(struct Unk02025bfc *a0) {
         a0->mUnk_25c = (s32) (((s64) v1 * -0x20 + 0x800) >> 12);
         a0->mUnk_264 = -(a0->mUnk_25c << 3);
     }
-    if (func_ov003_021747b4((struct Unkov003_021747b4W *) a0) != 0) {
+    if (func_ov003_021747b4((struct Unk0200cf88 *) a0) != 0) {
         return;
     }
     if (func_0203535c(a0) == 0) {
@@ -57,7 +57,7 @@ void func_ov003_02174670(struct Unk02025bfc *a0) {
         a0->mUnk_25c = (s32) (((s64) v1 * -0x20 + 0x800) >> 12);
         a0->mUnk_264 = -(a0->mUnk_25c << 3);
     }
-    if (func_ov003_021747b4((struct Unkov003_021747b4W *) a0) != 0) {
+    if (func_ov003_021747b4((struct Unk0200cf88 *) a0) != 0) {
         return;
     }
     if (func_0203535c(a0) == 0) {

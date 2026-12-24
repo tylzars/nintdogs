@@ -35,7 +35,8 @@ void func_ov004_0215b964(void) {
     v7 = data_ov004_0216e3c0->mUnk_00;
     switch (v7) {
         case 0:
-            func_ov004_0215df60(func_ov004_0215d640());
+            func_ov004_0215d640();
+            func_ov004_0215df60();
             break;
         case 1:
             func_ov004_0215d4b8();

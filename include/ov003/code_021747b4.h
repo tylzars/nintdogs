@@ -2,6 +2,6 @@
 
 #include "types.h"
 
-struct Unkov003_021747b4W;
+struct Unk0200cf88;
 
-s32 func_ov003_021747b4(struct Unkov003_021747b4W *a0);
+s32 func_ov003_021747b4(struct Unk0200cf88 *a0);

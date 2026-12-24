@@ -16,6 +16,4 @@ typedef struct Unk0205ee34 {
 extern u16 data_0213c9c0[];
 extern char data_0213c9c4[];
 
-const char *func_020611e0(const char *a0, u8 **a1, Unk0205ee34 *a2);
-
 s32 func_0205ee34(void *(*a0)(void *, const char *, u32), void *a1, const char *a2, u8 *a3);

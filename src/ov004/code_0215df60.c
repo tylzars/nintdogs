@@ -255,7 +255,7 @@ s32 func_ov004_0215e258(void) {
 }
 
 // non-matching: size: 52 bytes larger (0x32c vs 0x2f8); 154 words differ (first +0x8)
-void func_ov004_0215df60(s32 a0) {
+void func_ov004_0215df60(void) {
     struct Unkov004_0216e3c0B *v1;
     struct Unkov004_0215b5a4 *v2;
     u32 v3;
