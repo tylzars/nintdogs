@@ -56,7 +56,6 @@ static inline void func_02110abc_inline3(const MtxFx43 *v1, MtxFx43 *v2) {
     v2->mRows[3].z = 0;
 }
 
-// non-matching: size, frame: asr r1, r2, #1 at +0x388 and +0x3a4 vs one asr r2, r2, #1 at +0x378; 4 bytes larger
 void func_02110abc(struct Unk02110abc *a0, MtxFx43 *a1) {
     struct Unk020a7924 *v1;
     struct Unk02110abcB *v2;
@@ -137,12 +136,13 @@ void func_02110abc(struct Unk02110abc *a0, MtxFx43 *a1) {
     func_01ff8058(&b132, &b0, &b72);
     if (v5 >= 1 && v5 <= 4) {
         s32 v10;
+        s32 v11;
 
-        v10 = data_021316b0[v5];
-        if (b72.y > v10 >> 3) {
-            b72.y = v10 >> 3;
+        v11 = data_021316b0[v5];
+        v10 = v11 >> 1;
+        if (b72.y > v11 >> 3) {
+            b72.y = v11 >> 3;
         }
-        v10 >>= 1;
         if (v5 == 1 || v5 == 3) {
             if (b72.x < -v10) {
                 b72.x = -v10;
