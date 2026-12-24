@@ -4,7 +4,6 @@
 #include "reentrant_thread_mutex.h"
 #include "thread_creation_and_scheduling.h"
 
-// non-matching: size: strb vs ldr, and, bic, orr, and, rsb, lsl, ror, str; 140 bytes smaller (0xd8 vs 0x164)
 char *func_02062130(char *a0, const char *a1) {
     u8 *p;
     u8 *q;
@@ -46,7 +45,6 @@ char *func_02062130(char *a0, const char *a1) {
     return a0;
 }
 
-// non-matching: size: strb vs ldr, and, bic, orr, and, rsb, lsl, ror, str; 52 bytes smaller (0x74 vs 0xa8)
 char *func_02062088(void *a0, const void *a1, u32 a2) {
     u8 *p;
     const u8 *q;
@@ -66,154 +64,126 @@ char *func_02062088(void *a0, const void *a1, u32 a2) {
     return a0;
 }
 
-// non-matching: size: 20 bytes larger (0x160 vs 0x14c); 16 words differ (first +0x8)
 s32 func_02061f3c(s32 a0, s32 a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    s32 v14;
-    s32 v15;
+    const u8 *p = (const u8 *) a0;
+    const u8 *q = (const u8 *) a1;
+    u32 l;
+    u32 r;
+    u32 a;
 
-    v1 = *(s32 *) ((u8 *) a0) & 0xff;
-    v2 = v1 - (*(s32 *) ((u8 *) a1) & 0xff);
-    if (v2 != 0) {
-        return v2;
+    l = *p;
+    r = *q;
+    if (l - r) {
+        return l - r;
     }
-    v3 = a0 & 3;
-    if ((a1 & 3) == v3) {
-        if (v3 != 0) {
-            if (v1 == 0) {
+    a = (u32) p & 3;
+    if (((u32) q & 3) == a) {
+        if (a != 0) {
+            if (l == 0) {
                 return 0;
             }
-            for (v4 = 3 - v3; v4 != 0; v4--) {
-                a0++;
-                v5 = *(s32 *) ((u8 *) a0);
-                a1++;
-                v6 = *(s32 *) ((u8 *) a1);
-                v7 = v5 & 0xff;
-                v8 = v7 - (v6 & 0xff);
-                if (v8 != 0) {
-                    return v8;
+            for (a = 3 - a; a != 0; a--) {
+                l = *++p;
+                r = *++q;
+                if (l - r) {
+                    return l - r;
                 }
-                if (v7 == 0) {
+                if (l == 0) {
                     return 0;
                 }
             }
-            a0++;
-            a1++;
+            p++;
+            q++;
         }
-        v1 = *(s32 *) ((u8 *) a0);
-        v9 = *(s32 *) ((u8 *) a1);
-        if (((v1 + 0xfefefeff) & 0x80808080) == 0) {
-            if (v1 == v9) {
-                do {
-                    a0 += 4;
-                    v1 = *(s32 *) ((u8 *) a0);
-                    a1 += 4;
-                    v10 = *(s32 *) ((u8 *) a1);
-                    if (((v1 + 0xfefefeff) & 0x80808080) != 0) {
-                        v1 = *(s32 *) ((u8 *) a0) & 0xff;
-                        v11 = v1 - (*(s32 *) ((u8 *) a1) & 0xff);
-                        if (v11 != 0) {
-                            return v11;
-                        }
-                    l64:;
-                        if (v1 == 0) {
-                            return 0;
-                        }
-                        do {
-                            a0++;
-                            v12 = *(s32 *) ((u8 *) a0);
-                            a1++;
-                            v13 = *(s32 *) ((u8 *) a1);
-                            v14 = v12 & 0xff;
-                            v15 = v14 - (v13 & 0xff);
-                            if (v15 != 0) {
-                                return v15;
-                            }
-                        } while (v14 != 0);
-                        return 0;
-                    }
-                } while (v1 == v10);
+        l = *(u32 *) p;
+        r = *(u32 *) q;
+        if (!((l + 0xfefefeff) & 0x80808080)) {
+            while (l == r) {
+                l = *(u32 *) (p += 4);
+                r = *(u32 *) (q += 4);
+                if ((l + 0xfefefeff) & 0x80808080) {
+                    goto l1;
+                }
             }
-            a0--;
-            a1--;
-            goto l64;
+            p--;
+            q--;
+            goto l2;
         }
-        v1 = *(s32 *) ((u8 *) a0) & 0xff;
-        v11 = v1 - (*(s32 *) ((u8 *) a1) & 0xff);
-        if (v11 != 0) {
-            return v11;
+    l1:
+        l = *p;
+        r = *q;
+        if (l - r) {
+            return l - r;
         }
     }
-    goto l64;
+l2:
+    if (l == 0) {
+        return 0;
+    }
+    do {
+        l = *++p;
+        r = *++q;
+        if (l - r) {
+            return l - r;
+        }
+    } while (l != 0);
+    return 0;
 }
 
-// non-matching: regs, sched: 9 words differ (first +0x0)
 char *func_02061f00(const char *a0, s32 a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+    const u8 *p = (const u8 *) a0;
+    u32 c = (u8) a1;
+    u32 v1;
 
-    v1 = a1 & 0xff;
-    v2 = (s32) a0 + 1;
-    for (v3 = *(s32 *) ((u8 *) a0) & 0xff; v3 != 0; v3 = v4 & 0xff) {
-        if (v3 == v1) {
-            return (char *) (v2 - 1);
+    for (v1 = *p++; v1 != 0; v1 = *p++) {
+        if (v1 == c) {
+            return (char *) (p - 1);
         }
-        v4 = *(s32 *) ((u8 *) v2);
-        v2++;
     }
-    return (char *) (v1 != 0 ? 0 : v2 - 1);
+    return (char *) (c != 0 ? 0 : p - 1);
 }
 
-// non-matching: size, frame: 12 bytes smaller (0x144 vs 0x150); 46 words differ (first +0x0)
+static inline u32 func_02061db0_inline(void) {
+    return gThreadSystem.mUnk_08->mId;
+}
+
+static inline void func_02061db0_inline2(s32 a0) {
+    if (func_0207ffb4((struct Unk0207ffb4Z *) &data_0214dbe0[a0]) == 0) {
+        data_0214db98[a0] = gThreadSystem.mUnk_08->mId;
+        data_0214dbbc[a0] = 1;
+    } else if (data_0214db98[a0] == func_02061db0_inline()) {
+        data_0214dbbc[a0]++;
+    } else {
+        LockMutex(&data_0214dbe0[a0]);
+        data_0214db98[a0] = gThreadSystem.mUnk_08->mId;
+        data_0214dbbc[a0] = 1;
+    }
+}
+
+static inline void func_02061db0_inline3(s32 a0) {
+    if (--data_0214dbbc[a0] == 0) {
+        UnlockMutex(&data_0214dbe0[a0]);
+    }
+}
+
 s32 func_02061db0(s32 a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+    void (*f)(s32);
 
     if (a0 < 1 || a0 > 7) {
         return -1;
     }
-    if (func_0207ffb4((struct Unk0207ffb4Z *) ((s32) data_0214dc6c)) == 0) {
-        *(s32 *) ((u8 *) data_0214db98 + 0x1c) = *(s32 *) ((u8 *) *(s32 *) ((u8 *) &gThreadSystem + 8) + 0x6c);
-        *(s32 *) ((u8 *) data_0214dbbc + 0x1c) = 1;
-    } else if (*(s32 *) ((u8 *) data_0214db98 + 0x1c) ==
-               *(s32 *) ((u8 *) *(s32 *) ((u8 *) &gThreadSystem + 8) + 0x6c)) {
-        (*(s32 *) ((u8 *) data_0214dbbc + 0x1c))++;
-    } else {
-        LockMutex((OSMutex *) ((s32) data_0214dc6c));
-        *(s32 *) ((u8 *) data_0214db98 + 0x1c) = *(s32 *) ((u8 *) *(s32 *) ((u8 *) &gThreadSystem + 8) + 0x6c);
-        *(s32 *) ((u8 *) data_0214dbbc + 0x1c) = 1;
+    func_02061db0_inline2(7);
+    f = data_0214df94[a0 - 1];
+    if (f != (void (*)(s32)) 1) {
+        data_0214df94[a0 - 1] = 0;
     }
-    v1 = a0 - 1;
-    v2 = *(s32 *) ((u8 *) data_0214df94 + (v1 << 2));
-    if (v2 != 1) {
-        *(s32 *) ((u8 *) data_0214df94 + (v1 << 2)) = 0;
-    }
-    v3 = *(s32 *) ((u8 *) data_0214dbbc + 0x1c) - 1;
-    *(s32 *) ((u8 *) data_0214dbbc + 0x1c) = v3;
-    if (v3 == 0) {
-        UnlockMutex((OSMutex *) ((s32) data_0214dc6c));
-    }
-    if (v2 == 1 || (v2 == 0 && a0 == 1)) {
+    func_02061db0_inline3(7);
+    if (f == (void (*)(s32)) 1 || (f == 0 && a0 == 1)) {
         return 0;
     }
-    if (v2 == 0) {
+    if (f == 0) {
         func_0205e51c(0);
     }
-    ((s32(*)()) v2)(a0);
+    f(a0);
     return 0;
 }

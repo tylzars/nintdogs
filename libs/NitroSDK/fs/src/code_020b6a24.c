@@ -252,7 +252,6 @@ void func_020b70e0(struct Unk020b70e0 *a0, struct Unk0206ab00 *a1, s32 a2) {
     a0->mUnk_24 = data_0213ed3c;
 }
 
-// non-matching: frame: 16 words differ (first +0x4)
 void func_020b6df0(Vec3 *a0, Vec3 *a1, Vec3 *a2, Vec3 *a3, Vec3 *a4, struct Unk020b6df0C *a5) {
     s32 v1;
     s32 v2;
@@ -266,7 +265,7 @@ void func_020b6df0(Vec3 *a0, Vec3 *a1, Vec3 *a2, Vec3 *a3, Vec3 *a4, struct Unk0
     s32 v10;
     s32 v11;
     s32 v12;
-    struct Unk020b6df0Z *v13;
+    Vec3 *v13;
     Vec3 *v14;
     s32 v15;
     s32 v16;
@@ -275,7 +274,7 @@ void func_020b6df0(Vec3 *a0, Vec3 *a1, Vec3 *a2, Vec3 *a3, Vec3 *a4, struct Unk0
     Vec3 b4;
     Vec3 b16;
     Vec3 b28;
-    struct Unk020b6df0Z b40;
+    Vec3 b40;
     Vec3 b52;
     Vec3 b64;
     Vec3 b76;
@@ -309,12 +308,12 @@ void func_020b6df0(Vec3 *a0, Vec3 *a1, Vec3 *a2, Vec3 *a3, Vec3 *a4, struct Unk0
             func_02027540(v9, (struct Unk0206ab00 *) &b16);
             v10 = func_020b2af4(v8) + 0x1000;
             func_01ff832c(-v10, a4, &b4, &b28);
-            func_01ff832c(v10, a4, &b4, (Vec3 *) &b40);
+            func_01ff832c(v10, a4, &b4, &b40);
             v11 = VEC_DotProduct(&b16, a4);
             v12 = (s32) (((s64) v11 * 0x1e000 + 0x800) >> 12);
             if (v12 > 0) {
                 v13 = &b40;
-                func_01ff832c(v12, a4, (Vec3 *) v13, (Vec3 *) v13);
+                func_01ff832c(v12, a4, v13, v13);
             } else {
                 v14 = &b28;
                 func_01ff832c(v12, a4, v14, v14);
@@ -328,14 +327,14 @@ void func_020b6df0(Vec3 *a0, Vec3 *a1, Vec3 *a2, Vec3 *a3, Vec3 *a4, struct Unk0
                 a0->y = b28.y;
                 a0->z = b28.z;
             }
-            VEC_Subtract((Vec3 *) (&b40), a2, &b88);
+            VEC_Subtract(&b40, a2, &b88);
             v17 = VEC_DotProduct(&b88, a4);
             v18 = func_02067ca0(v17, VEC_DotProduct(&b88, a3));
             if (v18 > v7) {
                 v7 = v18;
-                a1->x = b40.mUnk_00;
-                a1->y = b40.mUnk_04;
-                a1->z = b40.mUnk_08;
+                a1->x = b40.x;
+                a1->y = b40.y;
+                a1->z = b40.z;
             }
         }
     }

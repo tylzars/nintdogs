@@ -172,30 +172,23 @@ void func_0209f674(void) {
     }
 }
 
-// non-matching: size, frame: 16 bytes larger (0x380 vs 0x370); 132 words differ (first +0x4)
 void func_0209f304(struct Unk0209f304Y *a0) {
     struct Unk0209f304Z *v1;
     struct Unk0209f304X *v2;
     NNSG2dBinaryFileHeader *v3;
+    s32 v10;
     void *v4;
     void *v5;
     NNSG2dBinaryFileHeader *v6;
     void *v7;
-    s32 v10;
-    s32 v12;
-    s32 v13;
     s32 v14;
-    s32 v15;
     s32 v18;
     s32 v19;
-    s32 v20;
-    s32 v21;
     void *v22;
     struct Unk0209f304V *v23;
     s32 v24;
+    s32 v15;
     s32 v25;
-    s32 v26;
-    u32 v27;
     struct Unk0209f304T b28;
     struct Unk0209f304T b34;
 
@@ -218,45 +211,26 @@ void func_0209f304(struct Unk0209f304Y *a0) {
     func_020ed59c(2, 1, 8);
     b28 = data_0213de60;
     func_020f2774();
-    v10 = 0;
-    v12 = 0;
-    v13 = 0;
-    do {
+    for (v10 = 0; v10 < 3; v10++) {
         v14 = b28.mUnk_00[v10];
-        func_020f2314(v12, v5, v4, v14, v12);
-        func_020f1d00(v13, v14);
-        v10++;
-    } while (v10 < 3);
+        func_020f2314(0, v5, v4, v14, 0);
+        func_020f1d00(0, v14);
+    }
     func_020f1ba4(0, v7, 0, 0, func_020ed624(2, 1, v2->mUnk_06, 0));
     func_020f1ba4(0, v7, 1, 1, func_020ed624(2, 1, v2->mUnk_06, (struct Unk020ed624Y *) 1));
     func_020f1ba4(0, v7, 2, 2, func_020ed624(2, 1, 0x238e, 0));
-    v15 = 0;
     b34 = data_0213de70;
-    v18 = 0xc;
-    v19 = 0xd;
-    v20 = 0;
-    v21 = 0;
-    do {
+    for (v15 = 0, v18 = 0xc, v19 = 0xd; v15 < 3; v15++, v18 += 2, v19 += 2) {
         v22 = func_01ffdb08((s16) v15);
         if (v22 != 0) {
             v23 = func_020449ac(func_020276f8(v22));
             v24 = b34.mUnk_00[v15];
             func_020ff5e8(2, v24, func_02102cd0(2, v24), v23->mUnk_88, v23->mUnk_8c, v23->mUnk_90, 1, 1);
-            v25 = (func_020280f0(v22) == 0);
+            v25 = func_020280f0(v22) == 0 ? 1 : 0;
             func_02102c14(2, (u16) v18, v25);
-            if (v25 == 0) {
-                v26 = 1;
-            }
-            v27 = v19 << 0x10;
-            if (v25 != 0) {
-                v26 = 0;
-            }
-            func_02102c14(2, v27 >> 0x10, v26);
+            func_02102c14(2, (u16) v19, v25 == 0 ? 1 : 0);
         }
-        v15++;
-        v18 += 2;
-        v19 += 2;
-    } while (v15 < 3);
+    }
     func_02102c14(2, 6, 0);
     func_02102c14(2, 7, 0);
     func_02102c14(2, 8, 0);

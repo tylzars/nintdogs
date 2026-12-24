@@ -15,7 +15,7 @@ struct Unk02099544Z {
     /* 2 */ u16 mUnk_02;
 };
 
-extern s32 data_0213d1a8;
+extern u32 data_0213d1a8;
 extern s8 *data_02154e20;
 extern struct Unk020978b8B data_02154e24;
 extern s8 *data_02154e28;
@@ -27,7 +27,7 @@ extern s32 data_02154e3c;
 extern s32 data_02154e40;
 extern s32 data_02154e44;
 extern s32 data_02154e48;
-extern s32 data_02154e4c;
+extern u32 data_02154e4c;
 extern s32 data_02154ef0;
 extern s32 data_02154ef4;
 extern s32 data_02154ef8;

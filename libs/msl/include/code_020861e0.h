@@ -44,7 +44,7 @@ struct Unk02086548Z {
 
 void func_020861e0(struct Unk02085e88 *a0, struct Unk02086374 *a1, s32 a2, s32 a3, s32 a4, s32 a5);
 s32 func_02086374(struct Unk02086374 *a0, s32 a1, s32 a2);
-void func_020863bc(struct Unk02085e88 *a0, struct Unk02086374 *a1, s32 a2, s32 a3, s32 a4, s32 a5);
+void func_020863bc(struct Unk02085e88 *a0, struct Unk02086374 *a1, s32 a2, s32 a3, u16 a4, s32 a5);
 s32 func_02086410(struct Unk02085e88 *a0, u32 a1);
 s32 func_020864c4(u32 a0, s32 a1, s32 a2, u16 *a3, u16 a4, u16 a5);
 void func_02086528(struct Unk02086528 *a0, struct Unk02007344 *a1, s32 a2, s32 a3, s32 a4, s32 a5);

@@ -28,19 +28,9 @@ static inline s32 func_02062808_inline(double a0) {
     return func_02063674(p[1] | 0x100000) + 32;
 }
 
-// non-matching: size: 28 bytes larger (0x3f4 vs 0x3e0); 57 words differ (first +0x0)
 void func_02062b50(struct Unk02063494Z *param_1, s32 a1) {
-    s32 a0 = (s32) param_1;
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    u8 b0[38];
-    u8 b38[38];
+    struct Unk02063494Z b0;
+    struct Unk02063494Z b38;
 
     switch (a1) {
         case -0x40:
@@ -107,33 +97,17 @@ void func_02062b50(struct Unk02063494Z *param_1, s32 a1) {
             func_02062f30(param_1, data_0213cad4, 2);
             return;
         default:
-            func_02062b50((struct Unk02063494Z *) b0, a1 + ((u32) (a1 & 0x80000000) >> 0x1f) >> 1);
-            v1 = (s32) b0;
-            func_0206306c(param_1, (struct Unk02063494Z *) b0, (struct Unk02063494Z *) b0);
-            if ((a1 & 1) == 0) {
-                return;
+            func_02062b50(&b0, (s32) (a1 + ((u32) (a1 & 0x80000000) >> 31)) >> 1);
+            func_0206306c(param_1, &b0, &b0);
+            if (a1 & 1) {
+                b38 = *param_1;
+                if (a1 > 0) {
+                    func_02062f30(&b0, data_0213cab8, 0);
+                } else {
+                    func_02062f30(&b0, data_0213cab0, -1);
+                }
+                func_0206306c(param_1, &b38, &b0);
             }
-            v2 = (s32) b38;
-            v3 = a0;
-            v4 = 9;
-            do {
-                v5 = *(u16 *) ((u8 *) v3);
-                v6 = v3 + 2;
-                v7 = *(u16 *) ((u8 *) v6);
-                v3 = v6 + 2;
-                v4--;
-                *(u16 *) ((u8 *) v2) = v5;
-                v8 = v2 + 2;
-                *(u16 *) ((u8 *) v8) = v7;
-                v2 = v8 + 2;
-            } while (v4 != 0);
-            *(u16 *) ((u8 *) v2) = *(u16 *) ((u8 *) v3);
-            if (a1 > 0) {
-                func_02062f30((struct Unk02063494Z *) b0, data_0213cab8, 0);
-            } else {
-                func_02062f30((struct Unk02063494Z *) b0, data_0213cab0, -1);
-            }
-            func_0206306c(param_1, (struct Unk02063494Z *) b38, (struct Unk02063494Z *) b0);
             return;
     }
 }
@@ -172,54 +146,26 @@ void func_02062808(struct Unk02063494Z *a0, double a1) {
     a0->mUnk_00 = v1;
 }
 
-// non-matching: size, frame: 8 bytes larger (0x154 vs 0x14c); 61 words differ (first +0x0)
 void func_020626bc(struct Unk020622f4A *a0, double a1, struct Unk02063494Z *a2) {
     s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
+    s32 i;
 
     v1 = a0->mUnk_02;
     func_02062808(a2, a1);
-    if ((u32) (*(s32 *) ((u8 *) a2 + 5) & 0xff) > 9) {
+    if (a2->mUnk_05[0] > 9) {
         return;
     }
     if (v1 > 0x20) {
         v1 = 0x20;
     }
     func_02063494(a2, v1);
-    v2 = *(s32 *) ((u8 *) a2 + 4) & 0xff;
-    if (v2 < v1) {
-        v3 = (s32) a2 + 4;
-        do {
-            *(s32 *) ((u8 *) v3) = (u32) ((*(s32 *) ((u8 *) v3) & 0xff) + 1 & 0xff | (*(s32 *) ((u8 *) v3) & ~0xff)) >>
-                                       (4 - (v3 & 3) << 3) |
-                                   ((*(s32 *) ((u8 *) v3) & 0xff) + 1 & 0xff | (*(s32 *) ((u8 *) v3) & ~0xff))
-                                       << 0x20 - (4 - (v3 & 3) << 3);
-            v4 = (s32) a2 + v2 + 5;
-            *(s32 *) ((u8 *) v4) = (u32) (0 | (*(s32 *) ((u8 *) v4) & ~0xff)) >> (4 - (v4 & 3) << 3) |
-                                   (0 | (*(s32 *) ((u8 *) v4) & ~0xff)) << 0x20 - (4 - (v4 & 3) << 3);
-            v2 = *(s32 *) ((u8 *) a2 + 4) & 0xff;
-        } while (v2 < v1);
+    while (a2->mUnk_04 < v1) {
+        a2->mUnk_05[a2->mUnk_04++] = 0;
     }
-    v5 = 0;
-    *(u16 *) ((u8 *) a2 + 2) = *(s16 *) ((u8 *) a2 + 2) - (v2 - 1);
-    if ((*(s32 *) ((u8 *) a2 + 4) & 0xff) <= 0) {
-        return;
+    a2->mUnk_02 -= a2->mUnk_04 - 1;
+    for (i = 0; i < a2->mUnk_04; i++) {
+        a2->mUnk_05[i] += '0';
     }
-    do {
-        v6 = (s32) a2 + v5;
-        v7 = v6 + 5;
-        *(s32 *) ((u8 *) v7) =
-            (u32) ((*(s32 *) ((u8 *) v6 + 5) & 0xff) + 0x30 & 0xff | (*(s32 *) ((u8 *) v7) & ~0xff)) >>
-                (4 - (v7 & 3) << 3) |
-            ((*(s32 *) ((u8 *) v6 + 5) & 0xff) + 0x30 & 0xff | (*(s32 *) ((u8 *) v7) & ~0xff))
-                << 0x20 - (4 - (v7 & 3) << 3);
-        v5++;
-    } while (v5 < (*(s32 *) ((u8 *) a2 + 4) & 0xff));
 }
 
 double func_020623d8(double a0, s32 a1) {

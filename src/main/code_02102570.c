@@ -120,7 +120,7 @@ s32 func_02102eac(s32 a0, s32 a1) {
     return data_02159eb4->mUnk_283c[a0][a1].mUnk_0c;
 }
 
-void func_02102e30(s32 a0, s32 a1, s32 a2, s32 a3) {
+void func_02102e30(s32 a0, u16 a1, s32 a2, s32 a3) {
     struct Unk020fbe04B *v1;
 
     v1 = ((struct Unk020fbde0 *) data_02159eb4->mUnk_1dec[a0].mUnk_08)->mUnk_08;

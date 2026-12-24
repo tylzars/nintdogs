@@ -26,16 +26,14 @@
 #include "main/code_020ae7b8.h"
 #include "main/code_020dbb00.h"
 
-// non-matching: frame: 8 words differ (first +0x4)
 void func_020ae5b4(struct Unk020aef68 *a0) {
     struct Unk020aef68B *v1;
     void *v2;
     void *v3;
     s32 v4;
-    s32 v5;
     struct Unk020aef68B *v6;
     s32 v7;
-    struct Unk020ae5b4V b0;
+    Vec3 b0;
     Vec3 b12;
     Vec3 b24;
 
@@ -45,7 +43,7 @@ void func_020ae5b4(struct Unk020aef68 *a0) {
     if (v2 != 0) {
         func_020a80bc(a0, &b0, 0xb000);
         if (a0->mUnk_90 == 2) {
-            v1->mUnk_00[0] = b0.mUnk_00;
+            v1->mUnk_00[0] = b0;
             if (func_020dc3d4(v2, v1->mUnk_00, 0x4000) != 0) {
                 func_020afbf4((struct Unk021249c8 *) a0);
                 func_0208b9c8((struct Unk0208ad24 *) a0->mUnk_190, 5);
@@ -71,10 +69,9 @@ void func_020ae5b4(struct Unk020aef68 *a0) {
     } else {
         func_020a80bc(a0, &b12, 0x1a000);
         v4 = NNS_G3dGlb.mUnk_58;
-        v5 = NNS_G3dGlb.mUnk_64;
         b24.x = NNS_G3dGlb.mUnk_4c;
         b24.y = v4;
-        b24.z = v5;
+        b24.z = NNS_G3dGlb.mUnk_64;
         func_01ff832c(0x3000, &b24, &b12, &v1->mUnk_00[10]);
         v1->mUnk_00[10].y = 0;
         v1->mUnk_84[10].x = 0;
@@ -156,16 +153,14 @@ void func_020ae464(struct Unk020ae464 *a0) {
     v2->mUnk_01 = v2->mUnk_01 | 1;
 }
 
-// non-matching: size: 4 bytes larger (0x118 vs 0x114); 12 words differ (first +0x88)
 void func_020ae350(struct Unk020ae350 *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
     s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
+    u32 v7;
     s32 v8;
+    s32 v6;
     s32 v9;
     s32 v10;
     struct Unk020ae350Z b0;
@@ -189,21 +184,20 @@ void func_020ae350(struct Unk020ae350 *a0) {
         }
     }
     if (v2 == 0) {
-        v5 = a0->mUnk_90;
         v6 = b0.mUnk_00.y;
         v7 = b0.mUnk_00.x;
         if (v6 <= 0) {
             v6 = -v6;
         }
         v8 = b0.mUnk_00.z;
-        if (v7 <= 0) {
+        if ((s32) v7 <= 0) {
             v7 = -v7;
         }
         if (v8 <= 0) {
             v8 = -v8;
         }
         v9 = v7 + v6;
-        v10 = v5 == 3;
+        v10 = a0->mUnk_90 == 3;
         a0->mUnk_a8 = a0->mUnk_a8 + (v8 + v9 << v10 + 6);
     }
     a0->mUnk_a8 = a0->mUnk_a8 - 0xa000;

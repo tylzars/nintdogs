@@ -238,15 +238,15 @@ void func_020ab948(struct Unk021249c8 *a0) {
     func_020a7460(a0);
 }
 
-// non-matching: regs: 6 words differ (first +0x84)
+static inline void func_020ab804_inline(Vec3 *a0, s32 a1, s32 a2, s32 a3) {
+    a0->x = a1;
+    a0->y = a2;
+    a0->z = a3;
+}
+
 void func_020ab804(struct Unk020ab7a8 *a0) {
     struct Unk020ab804 *v1;
-    s32 v2;
-    s32 v3;
     struct Unk020ab804B *v4;
-    struct Unk020ab804B *v5;
-    s32 v6;
-    struct Unk020ab804C *v7;
     struct Unk020ab804B *v8;
     s16 v9;
     void *v10;
@@ -255,22 +255,14 @@ void func_020ab804(struct Unk020ab7a8 *a0) {
     func_02044980(a0->mUnk_9c);
     v1 = a0->mUnk_214;
     b0.mUnk_00 = data_02159e94->mUnk_1c->mUnk_30;
-    v2 = b0.mUnk_00.mUnk_00.mUnk_00.mUnk_00;
-    a0->mUnk_bc = v2 / 2;
-    a0->mUnk_c0 = 0xfffffe66;
-    v3 = b0.mUnk_00.mUnk_00.mUnk_00.mUnk_08;
-    a0->mUnk_c4 = v3 / 2;
+    func_020ab804_inline(&a0->mUnk_bc, b0.mUnk_00.mUnk_00.mUnk_00.mUnk_00 / 2, 0xfffffe66,
+                         b0.mUnk_00.mUnk_00.mUnk_00.mUnk_08 / 2);
     func_020a7470((struct Unk020a7470 *) a0);
     func_020a7fdc(a0, &a0->mUnk_c8);
     v4 = v1->mUnk_00;
     v4->mUnk_20 = v4->mUnk_20 & ~1;
-    v5 = v1->mUnk_00;
-    v6 = v1->mUnk_0c;
-    v7 = &v5->mUnk_24;
-    v5->mUnk_24.mUnk_00 = v6;
-    v7->mUnk_04 = v6;
-    v7->mUnk_08 = v6;
-    v1->mUnk_00->mUnk_24.mUnk_04 = 0;
+    func_020ab804_inline(&v1->mUnk_00->mUnk_24, v1->mUnk_0c, v1->mUnk_0c, v1->mUnk_0c);
+    v1->mUnk_00->mUnk_24.y = 0;
     v8 = v1->mUnk_00;
     if (v8) {
         func_020ca750(v8,

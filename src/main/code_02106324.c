@@ -29,7 +29,6 @@ void func_021063a0(struct Unk021063a0Z *a0) {
     } while (v1 < 3);
 }
 
-// non-matching: regs, sched: 5 words differ (first +0x40)
 void func_02106324(s32 a0) {
     s32 v1;
     s32 v2;
@@ -37,7 +36,6 @@ void func_02106324(s32 a0) {
     s32 *v4;
     s32 v5;
     s32 v6;
-    s32 *v7;
     s32 b0[3];
 
     v1 = a0;
@@ -53,9 +51,8 @@ void func_02106324(s32 a0) {
         v4[v2] = 1;
     }
     v6 = 0;
-    v7 = b0;
     do {
-        func_02102c14(2, (u16) v1, v7[v6]);
+        func_02102c14(2, (u16) v1, b0[v6]);
         v6++;
         v1++;
     } while (v6 < 3);

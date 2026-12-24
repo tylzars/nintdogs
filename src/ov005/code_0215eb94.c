@@ -9,132 +9,98 @@
 #include "code_020681f8.h"
 #include "ov005/code_02164d60.h"
 
-// non-matching: size, frame: 16 bytes larger (0x2f4 vs 0x2e4); 84 words differ (first +0x0)
+static inline struct Unk021249c8 *func_ov005_0215eb94_inline(s32 a0) {
+    if (a0 < 0 || data_021555f8->mUnk_20 <= a0) {
+        return 0;
+    }
+    return data_021555f8->mUnk_04[a0];
+}
+
+static inline s32 func_ov005_0215eb94_inline2(s32 a0) {
+    struct Unk021249c8 *v0;
+
+    v0 = func_ov005_0215eb94_inline(a0);
+    if (v0 != 0 && v0->mUnk_8c.mUnk_0a == 8) {
+        return 1;
+    }
+    return 0;
+}
+
+static inline s32 func_ov005_0215eb94_inline3(Vec3 *a0, Vec3 *a1) {
+    struct Unk0203b934_108 *v0;
+    struct Unk021249c8 *v1;
+    Vec3 b0;
+    s32 v2;
+    s32 v3;
+
+    v0 = data_02159e94;
+    v2 = v0->mUnk_7a;
+    if (func_ov005_0215eb94_inline2(v2) != 0 && (v0->mUnk_84 & 1) != 0) {
+        v1 = func_ov005_0215eb94_inline(v2);
+        if (v1 != 0 && func_ov005_02165308(v1, a0) != 0) {
+            b0.x = NNS_G3dGlb.mUnk_54;
+            b0.y = NNS_G3dGlb.mUnk_60;
+            b0.z = NNS_G3dGlb.mUnk_6c;
+            VEC_Add(a0, &b0, a1);
+            return 1;
+        }
+    }
+    return 0;
+}
+
+static inline s32 func_ov005_0215eb94_inline4(s64 a0, s64 a1) {
+    return (s32) ((a0 * a1 + 0x800) >> 12);
+}
+
+static inline s32 func_ov005_0215eb94_inline5(struct Unk02027b28 *a0, void *a1, Vec3 *a2, Vec3 *a3, s32 a4) {
+    s32 v0;
+    s32 v1;
+
+    v0 = func_02028120(a0);
+    v1 = func_02028120(a0);
+    return func_0200b890(a1, a2, a3) < func_ov005_0215eb94_inline4(MUL_FIXED12_ROUNDED_S64(v1, v0), a4);
+}
+
 s32 func_ov005_0215eb94(struct Unk02027b28 *a0) {
     s32 v1;
     s32 v2;
-    struct Unk0203b934_108 *v3;
-    s32 v4;
-    struct Unk021555f8B *v5;
-    s32 v6;
-    s32 v7;
-    struct Unk021555f8B *v8;
-    struct Unk021249c8 *v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    s32 v14;
-    s32 v15;
-    s32 v16;
-    s64 v17;
-    s32 v18;
-    s64 v19;
-    s32 v20;
-    s32 v21;
-    s32 v22;
-    s32 v23;
-    s32 v24;
-    s64 v25;
-    s32 v26;
-    s64 v27;
-    s32 v28;
-    s32 v29;
-    s32 v30;
-    s32 v31;
-    s32 v32;
-    s64 v33;
-    s32 v34;
-    s64 v35;
     struct Unk0203b934_108 *v36;
     s32 v37;
     s32 v38;
     Vec3 b0;
     Vec3 b12;
-    s32 b24[4];
 
     v1 = a0->mUnk_ea;
     v2 = 0;
     if (v1 >= 0x451 && v1 <= 0x46a) {
-        v3 = data_02159e94;
-        v4 = v3->mUnk_7a;
-        if (v4 >= 0) {
-            v5 = data_021555f8;
-            v6 = v5->mUnk_20 <= v4 ? 0 : (s32) v5->mUnk_04[v4];
-        } else {
-            v6 = 0;
-        }
-        v7 = v6 != 0 && *(s16 *) (v6 + 0x96) == 8;
-        if (v7 != 0 && (v3->mUnk_84 & 1) != 0) {
-            if (v4 >= 0) {
-                v8 = data_021555f8;
-                v9 = v8->mUnk_20 <= v4 ? 0 : v8->mUnk_04[v4];
-            } else {
-                v9 = 0;
-            }
-            if (v9 != 0 && func_ov005_02165308(v9, &b0) != 0) {
-                v10 = NNS_G3dGlb.mUnk_60;
-                v11 = NNS_G3dGlb.mUnk_6c;
-                b24[0] = NNS_G3dGlb.mUnk_54;
-                b24[1] = v10;
-                b24[2] = v11;
-                VEC_Add(&b0, (Vec3 *) b24, &b12);
-                v12 = 1;
-            } else {
-                v12 = 0;
-            }
-        } else {
-            v12 = 0;
-        }
-        if (v12 != 0) {
-            v13 = *(s32 *) (data_0213aa7c + *(u16 *) a0->mUnk_9e8 * 0x64);
-            v14 = func_02028120(a0);
-            v15 = func_02028120(a0);
-            v16 = func_0200b890(a0->mUnk_348, &b0, &b12);
-            v17 = (s64) v15 * v14;
-            v18 = (u32) ((s32) v17 + 0x800) >> 0xc | ((v17 + 0x800) >> 32) << 0x14;
-            v19 = (s64) v18 * v13;
-            v20 = *(u16 *) a0->mUnk_9e8 * 0x64;
-            if (v16 < ((u32) ((s32) v19 + 0x800) >> 0xc | (s32) ((v19 + 0x800) >> 32) << 0x14)) {
+        if (func_ov005_0215eb94_inline3(&b0, &b12) != 0) {
+            if (func_ov005_0215eb94_inline5(a0, a0->mUnk_348, &b0, &b12,
+                                            *(s32 *) (data_0213aa7c + *(u16 *) a0->mUnk_9e8 * 0x64))) {
                 v2 = 1;
             }
-            v21 = *(s32 *) (data_0213aa78 + v20);
-            v22 = func_02028120(a0);
-            v23 = func_02028120(a0);
-            v24 = func_0200b890(a0->mUnk_384, &b0, &b12);
-            v25 = (s64) v23 * v22;
-            v26 = (u32) ((s32) v25 + 0x800) >> 0xc | ((v25 + 0x800) >> 32) << 0x14;
-            v27 = (s64) v26 * v21;
-            v28 = *(u16 *) a0->mUnk_9e8 * 0x64;
-            if (v24 < ((u32) ((s32) v27 + 0x800) >> 0xc | (s32) ((v27 + 0x800) >> 32) << 0x14)) {
+            if (func_ov005_0215eb94_inline5(a0, a0->mUnk_384, &b0, &b12,
+                                            *(s32 *) (data_0213aa78 + *(u16 *) a0->mUnk_9e8 * 0x64))) {
                 v2 = 1;
             }
-            v29 = *(s32 *) (data_0213aa74 + v28);
-            v30 = func_02028120(a0);
-            v31 = func_02028120(a0);
-            v32 = func_0200b890(a0->mUnk_2dc, &b0, &b12);
-            v33 = (s64) v31 * v30;
-            v34 = (u32) ((s32) v33 + 0x800) >> 0xc | ((v33 + 0x800) >> 32) << 0x14;
-            v35 = (s64) v34 * v29;
-            if (v32 < ((u32) ((s32) v35 + 0x800) >> 0xc | (s32) ((v35 + 0x800) >> 32) << 0x14)) {
+            if (func_ov005_0215eb94_inline5(a0, a0->mUnk_2dc, &b0, &b12,
+                                            *(s32 *) (data_0213aa74 + *(u16 *) a0->mUnk_9e8 * 0x64))) {
                 v2 = 1;
             }
         }
     }
-    if (v2 == 0) {
-        return 0;
-    }
-    v36 = data_02159e94;
-    v37 = v36->mUnk_98;
-    v38 = v36->mUnk_94;
-    if (v37 <= 0) {
-        v37 = -v37;
-    }
-    if (v38 <= 0) {
-        v38 = -v38;
-    }
-    if (v38 + v37 > 3) {
-        return 1;
+    if (v2 != 0) {
+        v36 = data_02159e94;
+        v37 = v36->mUnk_98;
+        v38 = v36->mUnk_94;
+        if (v37 <= 0) {
+            v37 = -v37;
+        }
+        if (v38 <= 0) {
+            v38 = -v38;
+        }
+        if (v38 + v37 > 3) {
+            return 1;
+        }
     }
     return 0;
 }

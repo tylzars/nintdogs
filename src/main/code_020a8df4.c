@@ -10,7 +10,6 @@
 #include "itcm/code_01ff8058.h"
 #include "itcm/code_01ffd8f8.h"
 
-// non-matching: frame, regs, sched: 105 words differ (first +0x8)
 void func_020a8df4(struct Unk020ad4c8 *a0) {
     s32 v1;
     s32 v2;
@@ -81,7 +80,6 @@ void func_020a8df4(struct Unk020ad4c8 *a0) {
     s32 v67;
     s32 v68;
     s32 v69;
-    MtxFx43 *v70;
     s32 v71;
     s32 v72;
     s32 v73;
@@ -122,10 +120,10 @@ void func_020a8df4(struct Unk020ad4c8 *a0) {
     b96.y = v12;
     b96.z = v11;
     v13 = a0->mUnk_c8.mUnk_20;
-    v14 = a0->mUnk_c8.mUnk_18;
-    b108.y = a0->mUnk_c8.mUnk_1c;
+    v14 = a0->mUnk_c8.mUnk_1c;
+    b108.x = a0->mUnk_c8.mUnk_18;
+    b108.y = v14;
     b108.z = v13;
-    b108.x = v14;
     v15 = a0->mUnk_160;
     switch (v15) {
         case 1:
@@ -337,7 +335,6 @@ void func_020a8df4(struct Unk020ad4c8 *a0) {
             VEC_CrossProduct(&b96, &b108, &b84);
             break;
     }
-    v70 = &a0->mUnk_130;
     a0->mUnk_c8.mUnk_00.mUnk_00 = b84.x;
     a0->mUnk_c8.mUnk_00.mUnk_04 = b84.y;
     a0->mUnk_c8.mUnk_00.mUnk_08 = b84.z;
@@ -347,7 +344,7 @@ void func_020a8df4(struct Unk020ad4c8 *a0) {
     a0->mUnk_c8.mUnk_18 = b108.x;
     a0->mUnk_c8.mUnk_1c = b108.y;
     a0->mUnk_c8.mUnk_20 = b108.z;
-    *v70 = b0;
+    a0->mUnk_130 = b0;
     v71 = a0->mUnk_130.mRows[0].y;
     v72 = a0->mUnk_130.mRows[0].z;
     v73 = a0->mUnk_130.mRows[1].z;
@@ -357,7 +354,7 @@ void func_020a8df4(struct Unk020ad4c8 *a0) {
     a0->mUnk_130.mRows[1].x = v71;
     a0->mUnk_130.mRows[2].x = v72;
     a0->mUnk_130.mRows[2].y = v73;
-    func_01ff810c(&a0->mUnk_c8.mUnk_00.mUnk_00, v70, v70);
+    func_01ff810c(&a0->mUnk_c8.mUnk_00.mUnk_00, &a0->mUnk_130, &a0->mUnk_130);
     a0->mUnk_162 = 6;
     a0->mUnk_164 = 1;
     a0->mUnk_17c = a0->mUnk_bc;

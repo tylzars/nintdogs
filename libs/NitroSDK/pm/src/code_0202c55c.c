@@ -25,7 +25,7 @@ static inline s32 func_0202c9f0_inline2(s32 a0) {
 }
 
 static inline void func_0202c9f0_inline3(struct Unk02027f7c *a0, s32 a1) {
-    s32 v1 = a0->mUnk_88;
+    s8 v1 = a0->mUnk_88;
     struct Unk020b89fc *v2;
 
     if (!func_0202c9f0_inline2(v1)) {
@@ -80,7 +80,6 @@ static inline s32 func_0202c9f0_inline4(struct Unk02027f7c *a0, s16 a1) {
     return 0;
 }
 
-// non-matching: regs: the mUnk_88 value in r5 vs r4; the flag in r4 vs r5
 s32 func_0202c9f0(void *a0, s32 a1) {
     struct Unk02027f7c *v1 = a0;
     s32 v2;
@@ -133,7 +132,6 @@ s32 func_0202c9f0(void *a0, s32 a1) {
     return 0;
 }
 
-// non-matching: regs: the mUnk_88 value in r5 vs r4; the flag in r4 vs r5
 s32 func_0202c55c(void *a0, s32 a1) {
     struct Unk02027f7c *v1 = a0;
     s32 v2;

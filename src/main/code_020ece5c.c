@@ -164,15 +164,12 @@ s32 func_020ed458(s32 a0, u8 *a1, u8 *a2, u8 *a3, u8 *a4) {
     return 1;
 }
 
-// non-matching: size, frame: 4 bytes larger (0xec vs 0xe8); 36 words differ (first +0x0)
 s32 func_020ed370(s32 a0, u8 *a1, u8 *a2, u8 *a3, u8 *a4) {
-    struct Unk020ed370 *v1;
     NNSG2dBinaryFileHeader *v2;
     NNSG2dBinaryFileHeader *v3;
     struct Unk0214cf5cB *v4;
     s32 v5;
-    NNSG2dBinaryFileHeader **v6;
-    s32 *v7;
+    struct Unk020ed370 *v1;
     NNSG2dBinaryFileHeader *v8;
     NNSG2dBinaryFileHeader *b0[2];
     s32 b8;
@@ -185,17 +182,15 @@ s32 func_020ed370(s32 a0, u8 *a1, u8 *a2, u8 *a3, u8 *a4) {
     v4 = func_02006b9c(v3);
     v1->mUnk_08 = v4->mUnk_14;
     v1->mUnk_04 = v4->mUnk_10;
-    v5 = 0;
     v1->mUnk_0c = func_02006b68(v2)->mUnk_0c;
+    v5 = 0;
     v1->mUnk_18 = v5;
     v1->mUnk_1c = v5;
-    v6 = b0;
-    v7 = &b8;
     do {
-        if (NNS_G2dGetUnpackedScreenData(v6[v5], (NNSG2dBinaryBlockHeader **) v7) != 0) {
-            v6[v5] = (NNSG2dBinaryFileHeader *) (b8 + 0xc);
+        if (NNS_G2dGetUnpackedScreenData(b0[v5], (NNSG2dBinaryBlockHeader **) &b8) != 0) {
+            b0[v5] = (NNSG2dBinaryFileHeader *) (b8 + 0xc);
         }
-        v8 = v6[v5];
+        v8 = b0[v5];
         v1->mUnk_10[v5] = v8;
         v5++;
     } while (v5 < 2);

@@ -227,26 +227,25 @@ void func_ov005_0215b238(struct Unk02027b28 *a0, u8 *a1, s32 a2) {
     func_0203e5e8((struct Unk0200cf88 *) a0, 0x440);
 }
 
-// non-matching: frame: 12 words differ (first +0x4)
 void func_ov005_0215b14c(struct Unk02027b28 *a0) {
     s32 v1;
     s32 v2;
-    struct Unkov005_0215b14cZ b0;
+    struct Unk021399dc b0;
     Vec3 b12;
     Vec3 b24;
-    struct Unkov005_0215b14cX b36;
+    Vec3 b36;
 
-    b0.mUnk_00 = data_02159e94->mUnk_1c->mUnk_30;
+    b0 = data_02159e94->mUnk_1c->mUnk_30;
     func_020dc53c(data_0214da80, &b12, a0->mUnk_2dc);
     v1 = NNS_G3dGlb.mUnk_58;
     v2 = NNS_G3dGlb.mUnk_64;
     b24.x = NNS_G3dGlb.mUnk_4c;
     b24.y = v1;
     b24.z = v2;
-    VEC_Subtract(&b12, (Vec3 *) a0->mUnk_2dc, (Vec3 *) (&b36));
-    func_01ff832c(0x3000, (Vec3 *) &b36, (Vec3 *) &b0, (Vec3 *) &a0->mUnk_3b4);
-    a0->mUnk_3b4.mUnk_00.mUnk_00.mUnk_04 = a0->mUnk_3b4.mUnk_00.mUnk_00.mUnk_04 + (b36.mUnk_04 * 3 - 0x6000);
-    if (VEC_DotProduct((Vec3 *) (&b36), &b24) > 0) {
+    VEC_Subtract(&b12, (Vec3 *) a0->mUnk_2dc, &b36);
+    func_01ff832c(0x3000, &b36, (Vec3 *) &b0, (Vec3 *) &a0->mUnk_3b4);
+    a0->mUnk_3b4.mUnk_00.mUnk_00.mUnk_04 = a0->mUnk_3b4.mUnk_00.mUnk_00.mUnk_04 + (b36.y * 3 - 0x6000);
+    if (VEC_DotProduct(&b36, &b24) > 0) {
         a0->mUnk_12e = 0xf400;
     } else {
         a0->mUnk_12e = 0xc00;

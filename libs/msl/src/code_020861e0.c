@@ -132,8 +132,7 @@ s32 func_02086410(struct Unk02085e88 *a0, u32 a1) {
     return func_020864c4(a1, 0, a0->mUnk_18 - 1, a0->mUnk_04, v1, a0->mUnk_12);
 }
 
-// non-matching: order: 1 word differs (first +0xc)
-void func_020863bc(struct Unk02085e88 *a0, struct Unk02086374 *a1, s32 a2, s32 a3, s32 a4, s32 a5) {
+void func_020863bc(struct Unk02085e88 *a0, struct Unk02086374 *a1, s32 a2, s32 a3, u16 a4, s32 a5) {
     func_020861e0(a0, a1, a2, a3, (u16) func_02086410(a0, a4), a5);
 }
 

@@ -23,7 +23,7 @@ static inline void func_0202cde8_inline(struct Unk02027f7c *a0) {
     a0->mUnk_a3 = 0;
 }
 
-static inline s32 func_0202cde8_inline2(struct Unk02027f7c *a0) {
+static inline s32 func_0202cde8_inline2(const struct Unk02027f7c *a0) {
     if (a0->mUnk_f0 >= 4 && a0->mUnk_f0 <= 8) {
         return 1;
     }
@@ -39,7 +39,7 @@ static inline s32 func_0202cde8_inline2(struct Unk02027f7c *a0) {
     return 0;
 }
 
-static inline s32 func_0202cde8_inline3(struct Unk02027f7c *a0) {
+static inline s32 func_0202cde8_inline3(const struct Unk02027f7c *a0) {
     if (func_0202cde8_inline2(a0)) {
         return 0;
     }
@@ -66,7 +66,7 @@ static inline void func_0202cde8_inline4(struct Unk02027f7c *a0, s32 a1) {
 }
 
 static inline void func_0202cde8_inline5(struct Unk02027f7c *a0, s32 a1) {
-    s32 v1 = a0->mUnk_88;
+    s8 v1 = a0->mUnk_88;
     struct Unk020b89fc *v2;
 
     if (!func_0202d804_inline(v1)) {
@@ -156,13 +156,12 @@ s32 func_0202d930(void *a0, s32 a1, s32 a2, u32 a3, u8 a4, s32 a5) {
     return 1;
 }
 
-// non-matching: regs: the mUnk_88 value in r5 vs r4; the flag in r4 vs r5
 void func_0202d804(void *a0, s32 a1) {
     struct Unk02025bfc *v1 = a0;
-    s32 v2 = v1->mUnk_88;
+    s8 v2 = v1->mUnk_88;
     struct Unk020b89fc *v3;
 
-    if (!func_0202d804_inline(v2)) {
+    if (!func_0202d804_inline(v1->mUnk_88)) {
         return;
     }
     switch (a1) {
@@ -198,9 +197,8 @@ void func_0202d804(void *a0, s32 a1) {
     }
 }
 
-// non-matching: regs: the mUnk_88 value in r5 vs r4; the flag in r4 vs r5
 void func_0202d6e0(struct Unk02025bfc *a0, s32 a1) {
-    s32 v1 = a0->mUnk_88;
+    s8 v1 = a0->mUnk_88;
     struct Unk020b89fc *v3;
 
     if (!func_0202d804_inline(v1)) {

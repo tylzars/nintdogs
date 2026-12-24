@@ -75,20 +75,20 @@ void func_0209edb0(void) {
     }
 }
 
-// non-matching: size, frame: 4 bytes smaller (0x398 vs 0x39c); 69 words differ (first +0x8)
+// non-matching: frame, regs, order: the global loaded into r6 vs r4; stack slots from +0x44 #16, #20, #24 vs #20, #24,
+// #28; 55 words differ
 struct Unk02102d24W *func_0209ea14(s32 a0, s32 a1) {
-    struct Unk0215a028 *v1;
-    u16 *v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
+    struct Unk0215a028 *v1 = (*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00;
+    u16 v3;
+    u16 v4;
+    u16 v5;
     struct Unk020f9c9c *v6;
     struct Unk0209d824 *v7;
-    s32 v8;
+    u16 v8;
     s32 v9;
     u16 v10;
     u16 v11;
-    s32 v12;
+    u16 v12;
     s32 v13;
     struct Unk021482b8 *v14;
     void *v15;
@@ -100,32 +100,18 @@ struct Unk02102d24W *func_0209ea14(s32 a0, s32 a1) {
     s32 v21;
     s32 v22;
     struct Unk0209ea14Y b36;
-    u16 b44[12];
+    u16 b44[12] = {0};
 
-    v1 = (*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00;
-    v2 = b44;
-    v2[0] = 0;
-    v2[1] = 0;
-    v2[2] = 0;
-    v2[3] = 0;
-    v2[4] = 0;
-    v2[5] = 0;
-    v2[6] = 0;
-    v2[7] = 0;
-    v2[8] = 0;
-    v2[9] = 0;
-    v2[10] = 0;
-    v2[11] = 0;
-    v3 = (u16) (a0 + 0x20);
-    v4 = (u16) a0;
-    v5 = (u16) (a0 + 5);
+    v3 = a0 + 0x20;
+    v4 = a0;
+    v5 = a0 + 5;
     v6 = &v1->mUnk_c4;
     v7 = &v1->mUnk_1000.mUnk_d84;
-    v8 = (u16) (a0 + 0x1b);
+    v8 = a0 + 0x1b;
     v9 = a1;
     v10 = a0 + 0xa;
     v11 = a0 + 0xf;
-    v12 = (u16) (a0 + 6);
+    v12 = a0 + 6;
     if (a1 < 0 || a1 >= 0x46) {
         v9 = 0;
     }

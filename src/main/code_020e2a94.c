@@ -134,10 +134,9 @@ s32 func_020e3474(s32 *a0, s32 a1, s32 a2) {
     return v1;
 }
 
-// non-matching: regs: 20 words differ (first +0x28)
 void func_020e32fc(struct Unk020d9b88 *a0, s32 a1) {
-    struct Unk020e3708B *v1;
     s16 v2;
+    struct Unk020e3708B *v1;
     s32 v5;
     s32 v6;
     s32 v7;

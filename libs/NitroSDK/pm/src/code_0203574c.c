@@ -85,28 +85,28 @@ static inline struct Unk02027f7c *func_02035e18_inline(s32 i) {
     return data_0214da84->mUnk_54[i];
 }
 
-// non-matching: regs, sched: 33 words differ (first +0x8)
+static inline void func_02036054_inline(struct Unk02027f7c *a0, s16 a1) {
+    s16 v5;
+
+    for (v5 = 0; v5 < 2; v5++) {
+        if (a1 == a0->mUnk_140[v5]) {
+            a0->mUnk_140[v5] = -1;
+        }
+    }
+}
+
 void func_02036054(void) {
     s16 v1;
     s16 v2;
-    s16 v3;
     struct Unk02027f7c *v4;
-    s16 v5;
 
     for (v1 = 0; v1 < 7; v1++) {
-        v2 = 0;
-        v3 = v1 + 3;
-        do {
+        for (v2 = 0; v2 < 3; v2++) {
             v4 = func_02035e18_inline(v2);
             if (v4) {
-                for (v5 = 0; v5 < 2; v5++) {
-                    if (v3 == v4->mUnk_140[v5]) {
-                        v4->mUnk_140[v5] = -1;
-                    }
-                }
+                func_02036054_inline(v4, v1 + 3);
             }
-            v2++;
-        } while (v2 < 3);
+        }
     }
 }
 
@@ -258,15 +258,12 @@ void func_02035b44(void *a0, s32 *a1, s32 a2, s32 a3) {
     }
 }
 
-// non-matching: size: 48 bytes smaller (0x19c vs 0x1cc); 34 words differ
 void func_02035978(struct Unk02035780 *a0, s32 a1) {
     s32 v1;
     s32 v2;
     void *v3;
     s32 v4;
     s32 v5;
-    s32 v6;
-    s32 v7;
     s32 b0;
     struct Unk021399dc b4;
 
@@ -295,29 +292,17 @@ void func_02035978(struct Unk02035780 *a0, s32 a1) {
             func_0200c0d8(v3, &b4);
             v5 = func_02009bc0((struct Unk02009bc0 *) (&b4), (struct Unk020285d8B *) a0->mUnk_2a0) - v4 * (v4 << 0xe);
             if (v5 < b0) {
-                v6 = 0;
-                while (TRUE) {
-                    if (v6 < 2) {
-                        continue;
-                    }
-                    v7 = 1;
-                    break;
-                }
-                if (v7 != 0) {
+                if (func_02036114_inline((struct Unk02027f7c *) a0, 0xb)) {
                     b0 = v5;
                     a0->mUnk_13e = 0xb;
                 }
-                if (a1 == 0) {
-                    return;
+                if (a1) {
+                    a0->mUnk_3b4 = b4.mUnk_00;
                 }
-                a0->mUnk_3b4 = b4.mUnk_00;
-            } else if (a1 == 0) {
-                return;
             }
-        } else if (a1 == 0) {
-            return;
         }
-    } else if (a1 == 0) {
+    }
+    if (a1 == 0) {
         return;
     }
     if (a0->mUnk_13e != -1) {

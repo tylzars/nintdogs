@@ -19,13 +19,25 @@ static inline struct Unk021249c8 *func_02038094_inline(s16 a0) {
     return data_021555f8->mUnk_04[a0];
 }
 
-// non-matching: regs: 21 words differ (first +0x58)
+static inline s32 func_02038094_inline2(s32 a0) {
+    if (a0 < 0xccd) {
+        return 0;
+    }
+    if (a0 <= 0x119a) {
+        return 1;
+    }
+    return 2;
+}
+
+static inline s16 *func_02038094_inline3(struct Unk02027f7c *a0, s32 a1) {
+    s32 v1 = func_02038094_inline2(a0->mUnk_9e8->mUnk_0c);
+
+    return data_02135014[a1][(s16) v1];
+}
+
 s32 func_02038094(struct Unk02027f7c *a0) {
     struct Unk021249c8 *v3;
-    s32 v4;
     s32 v5;
-    s32 v6;
-    s32 v7;
     s16 *v8;
     s16 v9;
     s32 v10;
@@ -36,10 +48,7 @@ s32 func_02038094(struct Unk02027f7c *a0) {
     v3 = func_02038094_inline(a0->mUnk_13e - 3);
     if (v3) {
         v5 = func_02038620(a0, v3) << 4 >> 0x10;
-        v4 = a0->mUnk_9e8->mUnk_0c;
-        v6 = data_02139ffc[data_02159e78->mUnk_06];
-        v7 = v4 < 0xccd ? 0 : v4 <= 0x119a ? 1 : 2;
-        v8 = data_02135014[v6][(s16) v7];
+        v8 = func_02038094_inline3(a0, data_02139ffc[data_02159e78->mUnk_06]);
         for (v9 = 5; v9 > 0; v9--) {
             v10 = v8[v9];
             if (v10 >= 0 && v10 <= v5) {

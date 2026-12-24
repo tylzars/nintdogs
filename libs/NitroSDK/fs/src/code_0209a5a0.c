@@ -81,149 +81,78 @@ s32 func_0209afe4(s32 a0, s32 a1) {
     return v2;
 }
 
-// non-matching: size, frame: 8 bytes smaller (0x3c8 vs 0x3d0); 216 words differ (first +0x0)
-void func_0209ac14(u16 *a0, s32 a1, s32 a2) {
-    s32 v31;
-    s32 v30;
-    s32 v29;
-    s32 v28;
-    s32 v27;
-    s32 v26;
-    s32 v25;
-    s32 v24;
-    s32 v23;
-    s32 v22;
-    s32 v21;
-    s32 v20;
-    s32 v19;
-    s32 v18;
-    s32 v17;
-    s32 v16;
-    s32 v15;
-    s32 v14;
-    s32 v13;
-    s32 v12;
-    s32 v11;
-    s32 v10;
-    s32 v9;
-    s32 v8;
-    s32 v7;
-    s32 v6;
-    s32 v5;
-    s32 v4;
+static inline s32 func_0209ac14_inline(s32 a0, s32 a1) {
     s32 v3;
-    s32 v2;
     s32 v1;
-    u16 b0;
+    s32 v2;
+
+    v1 = 1;
+    v2 = 0;
+    if (a0 == 0) {
+        v2 = 1;
+    } else {
+        for (v3 = 0; v3 < a1; v3++) {
+            if (a0 >= v1) {
+                v2++;
+            }
+            v1 *= 0xa;
+        }
+    }
+    return v2;
+}
+
+static inline void func_0209ac14_inline2(u16 *a0, s32 a1) {
+    volatile u16 b0;
 
     b0 = 0;
-    v1 = 1;
-    MIi_CpuClear16(b0, a0, a1 << 1);
+    MIi_CpuClear16(b0, a0, a1);
+}
+
+void func_0209ac14(u16 *a0, s32 a1, s32 a2) {
+    s32 v1;
+    s32 v2;
+    s32 v3;
+    s32 v4;
+
+    v2 = 1;
+    func_0209ac14_inline2(a0, a1 << 1);
     a0[0] = 0x24;
-    if (a2 >= 0x64) {
-        if (a2 >= 0x186a0) {
-            v2 = 1;
-            v3 = 0;
-            if (a2 == 0) {
-                v3 = 1;
-            } else {
-                v4 = a1 - 1;
-                v5 = 0;
-                if (v4 > 0) {
-                    do {
-                        v6 = v2 * 0xa;
-                        v5++;
-                        if (a2 >= v2) {
-                            v3++;
-                        }
-                        v2 = v6;
-                    } while (v5 < v4);
-                }
-            }
-            v7 = 1;
-            if (v3 > 1) {
-                do {
-                    v7++;
-                    v1 *= 0xa;
-                } while (v7 < v3);
-            }
-            v8 = v3 - 5;
-            v9 = 1;
-            if (v8 >= 1) {
-                do {
-                    v10 = a2 / v1;
-                    v11 = v1;
-                    v12 = v9;
-                    v9++;
-                    a0[v12] = v10 % 0xa + 0x30;
-                    v1 = v11 / 0xa;
-                } while (v9 <= v8);
-            }
-            a0[v9] = 0x2c;
-            v13 = 1;
-            do {
-                v14 = a2 / v1;
-                v15 = v1;
-                v16 = v9 + v13;
-                v13++;
-                a0[v16] = v14 % 0xa + 0x30;
-                v1 = v15 / 0xa;
-            } while (v13 <= 3);
-            v17 = v9 + v13;
-            v18 = a2 / 0xa;
-            a0[v17] = 0x2e;
-            a0[v17 + 1] = v18 % 0xa + 0x30;
-            a0[v17 + 2] = a2 % 0xa + 0x30;
-            return;
+    if (a2 < 0x64) {
+        a0[1] = 0x30;
+        a0[2] = 0x2e;
+        a0[3] = a2 / 0xa % 0xa + 0x30;
+        a0[4] = a2 % 0xa + 0x30;
+    } else if (a2 < 0x186a0) {
+        v1 = func_0209ac14_inline(a2, a1 - 1);
+        for (v3 = 1; v3 < v1; v3++) {
+            v2 *= 0xa;
         }
-        v19 = v1;
-        v20 = 0;
-        if (a2 == 0) {
-            v20 = v19;
-        } else {
-            v21 = a1 - 1;
-            v22 = 0;
-            if (v21 > 0) {
-                do {
-                    v23 = v19 * 0xa;
-                    v22++;
-                    if (a2 >= v19) {
-                        v20++;
-                    }
-                    v19 = v23;
-                } while (v22 < v21);
-            }
+        for (v3 = 1; v3 <= v1 - 2; v3++) {
+            a0[v3] = a2 / v2 % 0xa + 0x30;
+            v2 /= 0xa;
         }
-        v24 = 1;
-        if (v20 > 1) {
-            do {
-                v24++;
-                v1 *= 0xa;
-            } while (v24 < v20);
+        a0[v3] = 0x2e;
+        a0[v3 + 1] = a2 / 0xa % 0xa + 0x30;
+        a0[v3 + 2] = a2 % 0xa + 0x30;
+    } else {
+        v1 = func_0209ac14_inline(a2, a1 - 1);
+        for (v3 = 1; v3 < v1; v3++) {
+            v2 *= 0xa;
         }
-        v25 = v20 - 2;
-        v26 = 1;
-        if (v25 >= 1) {
-            do {
-                v27 = a2 / v1;
-                v28 = v1;
-                v29 = v26;
-                v26++;
-                a0[v29] = v27 % 0xa + 0x30;
-                v1 = v28 / 0xa;
-            } while (v26 <= v25);
+        for (v3 = 1; v3 <= v1 - 5; v3++) {
+            a0[v3] = a2 / v2 % 0xa + 0x30;
+            v2 /= 0xa;
         }
-        v30 = a2 / 0xa;
-        a0[v26] = 0x2e;
-        a0[v26 + 1] = v30 % 0xa + 0x30;
-        a0[v26 + 2] = a2 % 0xa + 0x30;
-        return;
+        a0[v3] = 0x2c;
+        for (v4 = 1; v4 <= 3; v4++) {
+            a0[v3 + v4] = a2 / v2 % 0xa + 0x30;
+            v2 /= 0xa;
+        }
+        v3 += v4;
+        a0[v3] = 0x2e;
+        a0[v3 + 1] = a2 / 0xa % 0xa + 0x30;
+        a0[v3 + 2] = a2 % 0xa + 0x30;
     }
-    v31 = a2 / 0xa;
-    a0[1] = 0x30;
-    a0[2] = 0x2e;
-    a0[3] = v31 % 0xa + 0x30;
-    a0[4] = a2 % 0xa + 0x30;
 }
 
 s32 func_0209ab74(struct Unk0209ab74 *a0, s32 a1, s32 a2) {
@@ -258,18 +187,34 @@ s32 func_0209ab74(struct Unk0209ab74 *a0, s32 a1, s32 a2) {
     return v3;
 }
 
-// non-matching: regs, sched: 17 words differ (first +0x8)
+static inline struct Unk020cf098 *func_0209a9fc_inline(s32 a0) {
+    struct Unk020cf098 *v1;
+    s16 v2;
+    s16 v3;
+
+    v1 = 0;
+    v3 = -1;
+    v2 = 0;
+    do {
+        for (v3++; v3 < 3 && func_020d049c(v3)->mUnk_00 == 0xffff; v3++) {
+        }
+    } while (v2++ < a0);
+    if (v3 >= 3) {
+        v3 = -1;
+    }
+    if (v3 >= 0) {
+        v1 = func_020d049c(v3);
+    }
+    return v1;
+}
+
 s32 func_0209a9fc(struct Unk0209a9fc *a0, s32 a1, s32 a2) {
+    s32 v7;
+    s32 v6;
     struct Unk021482b8 *v1;
     struct Unk0209a9fc *v2;
     s32 v3;
     s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    struct Unk020cf098 *v8;
-    s16 v10;
-    s16 v9;
     s32 v11;
 
     v1 = data_021482b8;
@@ -278,32 +223,13 @@ s32 func_0209a9fc(struct Unk0209a9fc *a0, s32 a1, s32 a2) {
     v4 = 0;
     func_020ff4d4();
     if (v1->mUnk_00.mUnk_04 != -1) {
-        v5 = 0;
         do {
             v6 = 0;
             if (v3 == 4) {
-                v7 = 0;
-                if (func_020d04f8() > 0) {
-                    do {
-                        v8 = 0;
-                        v9 = -1;
-                        v10 = 0;
-                        do {
-                            for (v9++; v9 < 3 && func_020d049c(v9)->mUnk_00 == 0xffff; v9++) {
-                            }
-                            v10++;
-                        } while (v10 < v7);
-                        if (v9 >= 3) {
-                            v9 = -1;
-                        }
-                        if (v9 >= 0) {
-                            v8 = func_020d049c(v9);
-                        }
-                        v7++;
-                        if (v1->mUnk_00.mUnk_02 == v8->mUnk_06) {
-                            v6++;
-                        }
-                    } while (v7 < func_020d04f8());
+                for (v7 = 0; v7 < func_020d04f8(); v7++) {
+                    if (v1->mUnk_00.mUnk_02 == func_0209a9fc_inline(v7)->mUnk_06) {
+                        v6++;
+                    }
                 }
             }
             if (v1->mUnk_00.mUnk_04 == v3 && (v11 = v1->mUnk_00.mUnk_0c) > v6 && v1->mUnk_00.mUnk_14 != 0x80) {
@@ -317,18 +243,13 @@ s32 func_0209a9fc(struct Unk0209a9fc *a0, s32 a1, s32 a2) {
     return v4;
 }
 
-// non-matching: regs, sched: 19 words differ (first +0x8)
 s32 func_0209a868(struct Unk0209a558 *a0, s32 a1, s32 a2) {
+    s32 v7;
+    s32 v6;
     struct Unk021482b8 *v1;
     struct Unk0209a558 *v2;
     s32 v3;
     s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    struct Unk020cf098 *v8;
-    s16 v10;
-    s16 v9;
     s32 v11;
 
     v1 = data_021482b8;
@@ -337,32 +258,13 @@ s32 func_0209a868(struct Unk0209a558 *a0, s32 a1, s32 a2) {
     v4 = 0;
     func_020ff4d4();
     if (v1->mUnk_00.mUnk_04 != -1) {
-        v5 = 0;
         do {
             v6 = 0;
             if (v3 == 4) {
-                v7 = 0;
-                if (func_020d04f8() > 0) {
-                    do {
-                        v8 = 0;
-                        v9 = -1;
-                        v10 = 0;
-                        do {
-                            for (v9++; v9 < 3 && func_020d049c(v9)->mUnk_00 == 0xffff; v9++) {
-                            }
-                            v10++;
-                        } while (v10 < v7);
-                        if (v9 >= 3) {
-                            v9 = -1;
-                        }
-                        if (v9 >= 0) {
-                            v8 = func_020d049c(v9);
-                        }
-                        v7++;
-                        if (v1->mUnk_00.mUnk_02 == v8->mUnk_06) {
-                            v6++;
-                        }
-                    } while (v7 < func_020d04f8());
+                for (v7 = 0; v7 < func_020d04f8(); v7++) {
+                    if (v1->mUnk_00.mUnk_02 == func_0209a9fc_inline(v7)->mUnk_06) {
+                        v6++;
+                    }
                 }
             }
             if (v1->mUnk_00.mUnk_04 == v3 && (v11 = v1->mUnk_00.mUnk_0c) > v6 && v1->mUnk_00.mUnk_14 != 0x80) {
@@ -379,18 +281,13 @@ s32 func_0209a868(struct Unk0209a558 *a0, s32 a1, s32 a2) {
     return v4;
 }
 
-// non-matching: regs, sched: 15 words differ (first +0x8)
 s32 func_0209a64c(struct Unk0209a558 *a0, s32 a1, s32 a2) {
+    s32 v7;
+    s32 v6;
     struct Unk021482b8 *v1;
     struct Unk0209a558 *v2;
     s32 v3;
     s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    struct Unk020cf098 *v8;
-    s16 v10;
-    s16 v9;
     s32 v11;
     s32 v12;
     s32 v13;
@@ -401,32 +298,13 @@ s32 func_0209a64c(struct Unk0209a558 *a0, s32 a1, s32 a2) {
     v4 = 0;
     func_020ff4d4();
     if (v1->mUnk_00.mUnk_04 != -1) {
-        v5 = 0;
         do {
             v6 = 0;
             if (v3 == 4) {
-                v7 = 0;
-                if (func_020d04f8() > 0) {
-                    do {
-                        v8 = 0;
-                        v9 = -1;
-                        v10 = 0;
-                        do {
-                            for (v9++; v9 < 3 && func_020d049c(v9)->mUnk_00 == 0xffff; v9++) {
-                            }
-                            v10++;
-                        } while (v10 < v7);
-                        if (v9 >= 3) {
-                            v9 = -1;
-                        }
-                        if (v9 >= 0) {
-                            v8 = func_020d049c(v9);
-                        }
-                        v7++;
-                        if (v1->mUnk_00.mUnk_02 == v8->mUnk_06) {
-                            v6++;
-                        }
-                    } while (v7 < func_020d04f8());
+                for (v7 = 0; v7 < func_020d04f8(); v7++) {
+                    if (v1->mUnk_00.mUnk_02 == func_0209a9fc_inline(v7)->mUnk_06) {
+                        v6++;
+                    }
                 }
             }
             if (v1->mUnk_00.mUnk_04 == v3 && (v11 = v1->mUnk_00.mUnk_0c) > v6 &&

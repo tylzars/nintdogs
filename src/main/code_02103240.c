@@ -157,31 +157,25 @@ void func_02103614(s32 a0) {
     MIi_CpuClear16(b0, &data_02159eb4->mUnk_1dec[a0], 0x294);
 }
 
-// non-matching: order: 36 words differ (first +0x28)
 void func_02103540(s32 a0, NNSG2dBinaryFileHeader *a1) {
     struct Unk02102c34X *v1;
     u16 v2;
 
     v1 = &data_02159eb4->mUnk_1dec[a0];
-    if (a1 != 0) {
-        v1->mUnk_08 = (struct Unk02102c34Y *) a1;
-        v1->mUnk_00 = 1;
-        v1->mUnk_20 = v1->mUnk_08->mUnk_06;
-        v1->mUnk_22 = func_02102f08(v1);
-        v2 = 0;
-        if ((u32) v1->mUnk_20 <= 0) {
-            return;
-        }
-        do {
-            *(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_02159eb4) + (a0 << 0xb) + (v2 << 4) + 0x283c) = 1;
-            v2++;
-        } while (v2 < (u32) v1->mUnk_20);
+    if (a1 == 0) {
+        v1->mUnk_08 = 0;
+        v1->mUnk_00 = 0;
+        v1->mUnk_20 = 0;
+        v1->mUnk_22 = 0;
         return;
     }
-    v1->mUnk_08 = 0;
-    v1->mUnk_00 = 0;
-    v1->mUnk_20 = 0;
-    v1->mUnk_22 = 0;
+    v1->mUnk_08 = (struct Unk02102c34Y *) a1;
+    v1->mUnk_00 = 1;
+    v1->mUnk_20 = v1->mUnk_08->mUnk_06;
+    v1->mUnk_22 = func_02102f08(v1);
+    for (v2 = 0; v2 < (u32) v1->mUnk_20; v2++) {
+        data_02159eb4->mUnk_283c[a0][v2].mUnk_00 = 1;
+    }
 }
 
 void func_0210350c(s32 a0, NNSG2dBinaryFileHeader *a1) {

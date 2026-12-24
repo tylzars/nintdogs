@@ -6,8 +6,6 @@
 #include "fixed_divide_and_square_root.h"
 #include "itcm/code_01ff8058.h"
 
-// non-matching: regs, sched: ldr #628 at +0x18 vs ldr #620; smull r1, r9, r4 at +0x74 vs smull r1, r9, r5; 15 words
-// differ
 s32 func_02036c18(void *a0, s32 a1, s32 a2) {
     struct Unk02037130 *v1;
     s32 v2;
@@ -22,8 +20,10 @@ s32 func_02036c18(void *a0, s32 a1, s32 a2) {
     v1 = a0;
     b12 = 0;
     b16 = 0;
-    v3 = v1->mUnk_26c.mUnk_00 - v1->mUnk_2a0;
-    v4 = v1->mUnk_26c.mUnk_08 - v1->mUnk_2a8;
+    v3 = v1->mUnk_26c.mUnk_00;
+    v3 -= v1->mUnk_2a0;
+    v4 = v1->mUnk_26c.mUnk_08;
+    v4 -= v1->mUnk_2a8;
     v2 = MUL_FIXED12_ROUNDED_S64(v3, v3) + MUL_FIXED12_ROUNDED_S64(v4, v4);
     v6 = func_01ff8930(FX_Sqrt(v2));
     v3 = MUL_FIXED12_ROUNDED_S64(v3, v6);

@@ -57,10 +57,8 @@ void func_020fa2b0(s32 a0) {
     }
 }
 
-// non-matching: size, frame: 16 bytes smaller (0x34c vs 0x35c); 62 words differ (first +0x4)
 void func_020f9f54(struct Unk020f4f70 *a0) {
     struct Unk0215a028 *v1;
-    struct Unk020f9f54 *v2;
     s32 v3;
     NNSG2dBinaryFileHeader *v4;
     NNSG2dBinaryFileHeader *v5;
@@ -71,10 +69,11 @@ void func_020f9f54(struct Unk020f4f70 *a0) {
     s32 v10;
     s32 v11;
     s32 v12;
+    struct Unk020f9f54 *v2;
     s32 v13;
     s32 v14;
-    u16 b4;
-    u16 b6;
+    u8 b4[2];
+    u8 b6[2];
 
     v1 = (*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00;
     v2 = &a0->mUnk_1c48;
@@ -93,10 +92,10 @@ void func_020f9f54(struct Unk020f4f70 *a0) {
     a0->mUnk_24c = 0;
     a0->mUnk_250 = 0;
     a0->mUnk_23c = 0;
-    b4 = 0;
-    MIi_CpuClear16(b4, &a0->mUnk_254, 0x14);
-    b6 = 0;
-    MIi_CpuClear16(b6, &a0->mUnk_268, 8);
+    *(u16 *) b4 = 0;
+    MIi_CpuClear16(*(u16 *) b4, &a0->mUnk_254, 0x14);
+    *(u16 *) b6 = 0;
+    MIi_CpuClear16(*(u16 *) b6, &a0->mUnk_268, 8);
     v3 = 0;
     if (v2->mUnk_0c != v2->mUnk_08) {
         v3 = 1;
@@ -258,7 +257,6 @@ void func_020f9db8(struct Unk020f4f70 *a0) {
     func_020ece5c(2, &a0->mUnk_f0, v1, 0x10);
 }
 
-// non-matching: order: 1 word differs (first +0xec)
 void func_020f9c9c(void) {
     struct Unk0215a028 *v1;
     struct Unk020f9c9c *v2;
@@ -291,7 +289,7 @@ void func_020f9c9c(void) {
         case 2:
             func_020f877c(0x25);
             (*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00->mUnk_1000.mUnk_d1c = 0x14;
-            if (func_020f8c88() < 4) {
+            if ((u32) func_020f8c88() < 4) {
                 func_020f8b70(2);
                 return;
             }
@@ -308,7 +306,6 @@ void func_020f9c6c(void) {
     func_020eea98(0x22);
 }
 
-// non-matching: order: 14 words differ (first +0x30)
 void func_020f9bd4(s32 a0) {
     s32 v1;
 
@@ -316,15 +313,15 @@ void func_020f9bd4(s32 a0) {
     if (v1 != 2 && v1 != 0x25) {
         return;
     }
-    if (a0 == 0) {
-        if (data_0215a008->mUnk_00 != 0xd) {
+    if (a0 != 0) {
+        if (data_0215a008->mUnk_00 == 0xd) {
             return;
         }
-        func_020fb008();
+        func_020fb044(0xd);
         return;
     }
-    if (data_0215a008->mUnk_00 == 0xd) {
+    if (data_0215a008->mUnk_00 != 0xd) {
         return;
     }
-    func_020fb044(0xd);
+    func_020fb008();
 }

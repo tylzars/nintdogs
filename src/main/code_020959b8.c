@@ -13,8 +13,8 @@
 #pragma avoid_byte strb
 
 static inline void func_020959b8_inline2(void) {
-    data_021545e8 = 2;
     data_02154604 = data_0215465c;
+    data_021545e8 = 2;
     data_02154600 = 0;
     data_0215464c = 0;
 }
@@ -39,6 +39,10 @@ static inline void func_020959b8_inline4(void) {
     NNS_SndPlayerSetVolume((NNSSndSeqPlayer **) (&data_0215460c), 0x40);
 }
 
+static inline void func_020959b8_inline7(const void *a0, void *a1, u32 a2) {
+    MIi_CpuCopy16(a0, a1, a2);
+}
+
 static inline BOOL func_020959b8_inline(void) {
     return data_02154624 != 0 && data_02154660 == 0 && data_02154638 == 0 && data_0215460c == 0;
 }
@@ -58,9 +62,6 @@ static inline void func_020959b8_inline6(void) {
     }
 }
 
-// non-matching: pool, regs, sched: ldr r4, ldr r5 at +0x208 vs ldr r5, ldr r4; lslge, asrge, movlt at +0x2c0 vs movlt,
-// lslge, asrge; add r0, lsl r2 at +0x52c vs lsl r2, add r0; ldr r1, ldr r2 at +0x94c vs ldr r2, ldr r1; pool
-// data_021545fc, data_021545f8 at +0xabc vs data_021545f8, data_021545fc
 void func_020959b8(void) {
     s32 r;
     s32 i;
@@ -121,10 +122,7 @@ void func_020959b8(void) {
                     data_02154624 = 0;
                     data_02154634 = 0;
                 } else {
-                    data_021545e8 = 2;
-                    data_02154604 = data_0215465c;
-                    data_02154600 = 0;
-                    data_0215464c = 0;
+                    func_020959b8_inline2();
                 }
                 break;
         }
@@ -136,10 +134,10 @@ void func_020959b8(void) {
     }
     if (p->mUnk_02 > p->mUnk_00 - 0x10) {
         o = p->mUnk_00 - 0x20;
-    } else if (p->mUnk_02 >= 0x10) {
-        o = p->mUnk_02 - 0x10;
-    } else {
+    } else if (p->mUnk_02 < 0x10) {
         o = 0;
+    } else {
+        o = p->mUnk_02 - 0x10;
     }
     s = func_02094f74(p->mUnk_06 + o, &data_02154644, data_02154640);
     if (s == 0 && p->mUnk_00 > 0xc8) {
@@ -180,7 +178,7 @@ void func_020959b8(void) {
     if (n > func_020959b8_inline5() - data_02154604) {
         n = func_020959b8_inline5() - data_02154604;
     }
-    MIi_CpuCopy16(p->mUnk_06, data_02154604, n << 1);
+    func_020959b8_inline7(p->mUnk_06, data_02154604, n * sizeof(s16));
     data_02154604 += n;
     v1 = data_021545e8;
     switch (v1) {
@@ -206,8 +204,8 @@ void func_020959b8(void) {
             if (s == 1) {
                 data_0215461c = 0;
                 data_021545f0 = p->mUnk_04;
-                data_021545f8 = data_021545f0;
                 data_021545fc = data_021545f0;
+                data_021545f8 = data_021545f0;
                 data_021545e4 = 0;
                 data_021545ec = 0;
                 if (v1 == 2) {

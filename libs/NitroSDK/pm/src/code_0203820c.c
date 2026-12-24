@@ -22,7 +22,8 @@ static inline struct Unk02027f7c *func_020387f0_inline(s32 i) {
     return data_0214da84->mUnk_54[i];
 }
 
-// non-matching: regs, order: 18 words differ (first +0x40)
+// non-matching: regs, sched: the subtraction of 0x3000 after the second adds vs between the first smull and adds in
+// the a7 & 1 test; r1, r3, r0 vs r0, r2, r5 there
 void func_020387f0(struct Unk02037130 *a0, s32 *a1, s32 *a2, s32 *a3, s32 a4, s32 a5, s32 a6, s32 a7) {
     struct Unk02038ce8 b1;
     struct Unk02027f7c *v4;
@@ -47,8 +48,8 @@ void func_020387f0(struct Unk02037130 *a0, s32 *a1, s32 *a2, s32 *a3, s32 a4, s3
     if (a7 & 0x76) {
         v7 = FX_Atan2Idx(a4, a5);
         v1 = FX_Sqrt(a6);
-        v3 = data_02124e64->mUnk_00[(v7 >> 4) * 2 + 1];
         v2 = data_02124e64->mUnk_00[(v7 >> 4) * 2];
+        v3 = data_02124e64->mUnk_00[(v7 >> 4) * 2 + 1];
         if (a7 & 2) {
             for (i = 0; i < 3; i++) {
                 if (i == a0->mUnk_88) {
@@ -102,14 +103,18 @@ void func_020387f0(struct Unk02037130 *a0, s32 *a1, s32 *a2, s32 *a3, s32 a4, s3
     func_02038ce8(a0, &b1, a1, a2, a3);
 }
 
-// non-matching: size: 12 bytes smaller (0x1c4 vs 0x1d0); 25 words differ
+static inline s8 *func_02038620_inline(const struct Unk021249c8 *a0) {
+    return data_0213ef80[a0->mUnk_8c.mUnk_08];
+}
+
 s32 func_02038620(struct Unk02027f7c *a0, struct Unk021249c8 *a1) {
+    s16 v5;
     s32 v1;
     s32 v2;
     s32 v3;
     s8 *v4;
-    s16 v5;
     s32 v6;
+    s32 v7;
 
     v1 = 0;
     if (a1->mUnk_8c.mUnk_0a == 0 && (func_020abb3c(a1) == 0 || a0->mUnk_9e8->mUnk_18[3] <= 0x12c)) {
@@ -123,31 +128,38 @@ s32 func_02038620(struct Unk02027f7c *a0, struct Unk021249c8 *a1) {
     if (v3 != 0) {
         v1 += v3 * 0x29 * a0->mUnk_9e8->mUnk_50[(s16) v2];
     }
-    v4 = data_0213ef80[a1->mUnk_8c.mUnk_08];
+    v4 = func_02038620_inline(a1);
     for (v5 = 5; v5 < 0xc; v5++) {
         v6 = v4[v5];
         if (v6 != 0) {
             switch (v5) {
                 case 5:
-                    v1 += v6 * 0x29 * a0->mUnk_9e8->mUnk_50[5];
+                    v7 = v6 * 0x29;
+                    v1 += v7 * a0->mUnk_9e8->mUnk_50[5];
                     break;
                 case 6:
-                    v1 += v6 * 0x29 * a0->mUnk_9e8->mUnk_50[6];
+                    v7 = v6 * 0x29;
+                    v1 += v7 * a0->mUnk_9e8->mUnk_50[6];
                     break;
                 case 7:
-                    v1 += v6 * 0x29 * a0->mUnk_9e8->mUnk_50[7];
+                    v7 = v6 * 0x29;
+                    v1 += v7 * a0->mUnk_9e8->mUnk_50[7];
                     break;
                 case 8:
-                    v1 += v6 * 0x29 * a0->mUnk_9e8->mUnk_50[8];
+                    v7 = v6 * 0x29;
+                    v1 += v7 * a0->mUnk_9e8->mUnk_50[8];
                     break;
                 case 9:
-                    v1 += v6 * 0x29 * a0->mUnk_9e8->mUnk_18[3];
+                    v7 = v6 * 0x29;
+                    v1 += v7 * a0->mUnk_9e8->mUnk_18[3];
                     break;
                 case 0xa:
-                    v1 += v6 * 0x29 * a0->mUnk_9e8->mUnk_18[4];
+                    v7 = v6 * 0x29;
+                    v1 += v7 * a0->mUnk_9e8->mUnk_18[4];
                     break;
                 case 0xb:
-                    v1 += v6 * 0x29 * (a1->mUnk_8c.mUnk_1c >> 0xc);
+                    v7 = v6 * 0x29;
+                    v1 += v7 * (a1->mUnk_8c.mUnk_1c >> 0xc);
                     break;
             }
         }
@@ -225,20 +237,19 @@ static inline s32 func_020383b0_inline(u16 a0) {
     return (u16) ((u32) ((u16) v2 * a0) >> 0x10);
 }
 
-// non-matching: regs, sched: 17 words differ (first +0x40)
 s32 func_020383b0(struct Unk0200cf88 *a0) {
-    s32 v3;
-    s16 v4;
     s32 v5;
-    struct Unk02135154B *v6;
+    s16 v4;
+    s32 v8;
+    s32 v3;
     s32 v7;
 
-    v3 = data_02139ffc[data_02159e78->mUnk_06];
+    v8 = data_02159e78->mUnk_06;
+    v3 = data_02139ffc[v8] + 2;
     v4 = func_020383b0_inline(0x64);
     v5 = 0;
-    v6 = &data_02135154[v3 + 2].mUnk_00[a0->mUnk_8d];
     do {
-        v4 -= v6->mUnk_00[v5];
+        v4 -= data_02135154[v3].mUnk_00[a0->mUnk_8d].mUnk_00[v5];
         if (v4 < 0) {
             break;
         }
@@ -292,19 +303,22 @@ s32 func_020382c4(struct Unk0200cf88 *a0) {
     return v5;
 }
 
-// non-matching: size: 4 bytes larger (0xbc vs 0xb8); 17 words differ
 s32 func_0203820c(struct Unk020138fc *a0) {
     s32 v1;
     s32 v2;
 
     v1 = a0->mUnk_8b;
     switch (v1) {
+        case 4:
+        case 5:
+            return 1;
+        case 1:
+            return data_02139ffc[data_02159e78->mUnk_06] == 0 ? 2 : 3;
         default:
-            if (v1 == 5) {
-                return 1;
-            }
             v2 = a0->mUnk_8d;
             switch (v2) {
+                default:
+                    return data_02139ffc[data_02159e78->mUnk_06] == 0 ? 2 : 3;
                 case 3:
                     return 2;
                 case 4:
@@ -312,10 +326,5 @@ s32 func_0203820c(struct Unk020138fc *a0) {
                 case 8:
                     return 1;
             }
-            return data_02139ffc[data_02159e78->mUnk_06] == 0 ? 2 : 3;
-        case 4:
-            return 1;
-        case 1:
-            return data_02139ffc[data_02159e78->mUnk_06] == 0 ? 2 : 3;
     }
 }

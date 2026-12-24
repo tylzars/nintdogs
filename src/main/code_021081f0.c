@@ -318,8 +318,7 @@ void func_02108470(struct Unk02108470 *a0) {
     data_0215a008->mUnk_19c = 1;
 }
 
-// non-matching: order: 5 words differ (first +0x18)
-void func_021083fc(struct Unk02107f2c *a0, s32 a1, u16 *a2, s32 a3, s32 a4, s32 a5, s32 a6) {
+void func_021083fc(struct Unk02107f2c *a0, s32 a1, u16 *a2, s32 a3, s16 a4, s16 a5, u16 a6) {
     a0->mUnk_00 = a1;
     a0->mUnk_04 = a2;
     a0->mUnk_08 = a3;
@@ -334,8 +333,7 @@ void func_021083fc(struct Unk02107f2c *a0, s32 a1, u16 *a2, s32 a3, s32 a4, s32 
     a0->mUnk_1e = a0->mUnk_10;
 }
 
-// non-matching: order: 5 words differ (first +0x18)
-void func_02108378(struct Unk02107f2c *a0, s32 a1, u16 *a2, s32 a3, s32 a4, s32 a5, s32 a6) {
+void func_02108378(struct Unk02107f2c *a0, s32 a1, u16 *a2, s32 a3, s16 a4, s16 a5, u16 a6) {
     a0->mUnk_00 = a1;
     a0->mUnk_04 = a2;
     a0->mUnk_08 = a3;

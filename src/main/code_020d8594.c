@@ -418,7 +418,6 @@ void func_020d890c(struct Unk0207d42cB **a0) {
     data_02159e78->mUnk_28 = 0;
 }
 
-// non-matching: size: 31 words differ (first +0x6c)
 void func_020d8674(s32 *a0, struct Unk020ca4f4 *a1) {
     void *v1;
     struct Unk020d8674B *v2;
@@ -444,11 +443,11 @@ void func_020d8674(s32 *a0, struct Unk020ca4f4 *a1) {
             func_020ca9b8(v2, (struct Unk0207d42cB **) a0, 1);
             func_020ca7c8((void *) v2, data_02159e78->mUnk_20);
             v3 = v2->mUnk_74;
-            if (data_02159e78->mUnk_06 != 0x1b) {
-                v3->mUnk_14.mUnk_00 = 0;
-            } else {
+            if (data_02159e78->mUnk_06 == 0x1b) {
                 v3->mUnk_14.mUnk_00 = 1;
                 v3->mUnk_14.mUnk_08 = 0;
+            } else {
+                v3->mUnk_14.mUnk_00 = 0;
             }
         }
         if (data_02159e78->mUnk_24 != 0) {

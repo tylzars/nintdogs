@@ -1,6 +1,5 @@
 #include "code_02060124.h"
 
-// non-matching: size: strb vs ldr, and, bic, orr, and, rsb, lsl, ror, str; 232 bytes smaller (0x130 vs 0x218)
 void func_02060124(struct Unk02063494Z *a0, s32 a1) {
     u8 *s;
     u8 *p;

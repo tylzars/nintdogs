@@ -173,13 +173,12 @@ s32 func_020f20b4(void) {
     return v1;
 }
 
-// non-matching: regs, order: 12 words differ (first +0x8)
-void func_020f2038(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
-    struct Unk02085e88 *v1;
+void func_020f2038(s32 a0, s32 a1, s32 a2, s32 a3, u16 a4, s32 a5) {
     s32 v2;
+    struct Unk02085e88 *v1;
 
-    v1 = (struct Unk02085e88 *) (*(s32 *) ((u8 *) &data_02159e5c));
     v2 = a1 * 0x1b8 + (*(s32 *) ((u8 *) &data_02159eb8) + 4);
+    v1 = (struct Unk02085e88 *) (*(s32 *) ((u8 *) &data_02159e5c));
     func_02085e88(v1, 0xe011);
     func_020863bc(v1, (struct Unk02086374 *) (v2 + 0x24), a2, a3, a4, a5);
     *(s32 *) ((u8 *) v2 + 0x38) = 1;
@@ -365,10 +364,10 @@ void func_020f1ba4(s32 a0, struct Unk02085ce8 *a1, s32 a2, s32 a3, void *a4) {
 
     v1 = func_02085ce8(a1, a3);
     b32.mUnk_00 = 0;
-    b34.mUnk_00 = 0;
+    v2 = &data_02159eb8->mUnk_04;
     b32.mUnk_00_c = v1->mUnk_00_c;
     b32.mUnk_00_e = v1->mUnk_00_e;
-    v2 = &data_02159eb8->mUnk_04;
+    b34.mUnk_00 = 0;
     b34.mUnk_00_c = v1->mUnk_02_c;
     b34.mUnk_00_e = v1->mUnk_02_e;
     func_020f2254(a0, func_020f21e4(a0, a2), v1->mUnk_06_8);
@@ -385,10 +384,10 @@ void func_020f1a44(s32 a0, struct Unk02085ce8 *a1, s32 a2, s32 a3, void *a4, s32
 
     v1 = func_02085ce8(a1, a3);
     b32.mUnk_00 = 0;
-    b34.mUnk_00 = 0;
+    v2 = &data_02159eb8->mUnk_04;
     b32.mUnk_00_c = v1->mUnk_00_c;
     b32.mUnk_00_e = v1->mUnk_00_e;
-    v2 = &data_02159eb8->mUnk_04;
+    b34.mUnk_00 = 0;
     b34.mUnk_00_c = v1->mUnk_02_c;
     b34.mUnk_00_e = v1->mUnk_02_e;
     func_020f2254(a0, func_020f21e4(a0, a2), v1->mUnk_06_8);
@@ -406,10 +405,10 @@ void func_020f18dc(s32 a0, struct Unk02085ce8 *a1, s32 a2, s32 a3, struct Unk020
 
     v1 = func_02085ce8(a1, a3);
     b32.mUnk_00 = 0;
-    b34.mUnk_00 = 0;
+    v2 = &data_02159eb8->mUnk_04;
     b32.mUnk_00_c = v1->mUnk_00_c;
     b32.mUnk_00_e = v1->mUnk_00_e;
-    v2 = &data_02159eb8->mUnk_04;
+    b34.mUnk_00 = 0;
     b34.mUnk_00_c = v1->mUnk_02_c;
     b34.mUnk_00_e = v1->mUnk_02_e;
     func_020f2254(a0, func_020f21e4(a0, a2), v1->mUnk_06_8);

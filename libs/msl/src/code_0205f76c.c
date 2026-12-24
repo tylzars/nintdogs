@@ -1,6 +1,6 @@
 #include "code_0205f76c.h"
 
-// non-matching: frame, regs: ldr r7 at +0x18 and ldr r8 at +0x1c vs ldr r8 and ldr r7; 75 words differ (first +0x18)
+// non-matching: frame, regs: ldr r7 then r8 at +0x18 vs ldr r8 then r7; v6, v7 in r3, r2 vs r8, r3; 75 words differ
 char *func_0205f76c(double a0, char *a1, Unk0205ee34 a2) {
     struct Unk020622f4A f;
     struct Unk02063494Z d;

@@ -1794,8 +1794,8 @@ func_02062f30 kind:function(arm,size=0x13c) addr:0x02062f30
 func_0206306c kind:function(arm,size=0x27c) addr:0x0206306c
 func_020632e8 kind:function(arm,size=0x1ac) addr:0x020632e8
 func_02063494 kind:function(arm,size=0x8c) addr:0x02063494
-func_02063520 kind:function(arm,size=0xcc) addr:0x02063520
-func_020635ec kind:function(arm,size=0xc) addr:0x020635ec
+func_02063520 kind:function(arm,size=0xd8) addr:0x02063520
+.L_020635ec kind:label(arm) addr:0x020635ec
 func_020635f8 kind:function(arm,size=0x7c) addr:0x020635f8
 func_02063674 kind:function(arm,size=0xc8) addr:0x02063674
 SwiWriteByte kind:function(arm,size=0x14) addr:0x0206373c
