@@ -120,8 +120,7 @@ s32 func_0202a3a0(struct Unk020138fc *a0, s32 a1) {
         }
         v3 = a0->mUnk_9e8->mUnk_08;
         v4 = (s32) (((s64) v3 * v3 + 0x800) >> 12);
-        if (func_020dc448((struct Unk020dc448 *) data_0214da80, a0->mUnk_2dc,
-                          (s32) (((s64) v4 * 0x1004 + 0x800) >> 12)) != 0) {
+        if (func_020dc448(data_0214da80, a0->mUnk_2dc, (s32) (((s64) v4 * 0x1004 + 0x800) >> 12)) != 0) {
             v5 = a0->mUnk_88;
             v6 = data_0214da84;
             if (v6->mUnk_07 == -1) {

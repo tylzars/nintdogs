@@ -199,7 +199,7 @@ void func_ov003_021877e0(struct Unkov003_02187774 *a0, s32 a1) {
         func_020dc53c(data_0214da80, &a0->mUnk_3b4, a0->mUnk_2e8);
         if ((reg_GX_POWCNT & 0x8000) >> 0xf == 0 &&
             func_020dc448(
-                (struct Unk020dc448 *) data_0214da80, a0->mUnk_2e8,
+                data_0214da80, a0->mUnk_2e8,
                 func_ov003_021877e0_inline(func_ov003_021877e0_inline(func_02028120((struct Unk02027b28 *) a0),
                                                                       func_02028120((struct Unk02027b28 *) a0)),
                                            0x19a)) != 0) {
@@ -285,7 +285,7 @@ s32 func_ov003_0218758c(struct Unk0200cf88 *a0, s32 a1, s32 a2, s32 a3) {
     s32 v3;
 
     v1 = func_02026e58(a0);
-    func_ov003_0218a0f0((struct Unk02028ec4 *) a0, v1);
+    func_ov003_0218a0f0(a0, v1);
     a0->mUnk_100.mUnk_1c = 1;
     a0->mUnk_100.mUnk_1e = 0;
     if (v1 != 0) {

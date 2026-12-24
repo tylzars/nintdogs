@@ -104,7 +104,7 @@ void func_ov003_0217432c(struct Unk0200cf88 *a0) {
         func_0200cdd4((struct Unk0200cbb4 *) a0);
     }
     func_02035780((struct Unk02035780 *) a0);
-    func_ov003_0218a0f0((struct Unk02028ec4 *) a0, v1);
+    func_ov003_0218a0f0(a0, v1);
     if (v1 != 0 && func_ov003_0217432c_inline(data_02159e94) > 2) {
         a0->mUnk_100.mUnk_1e = a0->mUnk_100.mUnk_1e + 1;
     } else if (a0->mUnk_100.mUnk_1e != 0) {

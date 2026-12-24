@@ -186,7 +186,7 @@ void func_ov006_0215a8e8(struct Unk02027e3c *a0) {
                 } else if (a0->mUnk_468 > 60) {
                     for (i = a0->mUnk_464 + 1; i < func_ov006_0215a8e8_inline5(v6); i++) {
                         v7 = func_ov006_0215a8e8_inline2(v6, v4, i);
-                        if (func_020dc448((struct Unk020dc448 *) data_0214da80, v7, 0x24000) != 0) {
+                        if (func_020dc448(data_0214da80, v7, 0x24000) != 0) {
                             func_0203e5ac((struct Unk0202644c *) a0, 0, 0x11);
                             func_020266e8((struct Unk02025bfc *) a0);
                             a0->mUnk_46c = 0;

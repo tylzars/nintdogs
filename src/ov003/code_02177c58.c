@@ -102,7 +102,7 @@ void func_ov003_02177c58(struct Unk0200cf88 *a0, s32 a1, s32 a2, s32 a3, s32 a4,
             func_020394f8((struct Unk020145e8 *) a0);
         }
         v5 = func_02026e58(a0);
-        func_ov003_0218a0f0((struct Unk02028ec4 *) a0, v5);
+        func_ov003_0218a0f0(a0, v5);
         if (v5 != 0 && func_ov003_02177c58_inline() != 0) {
             a0->mUnk_100.mUnk_1e = a0->mUnk_100.mUnk_1e + 1;
         } else {

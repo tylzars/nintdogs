@@ -155,8 +155,7 @@ s32 func_020298c0(struct Unk020298c0 *a0, s32 a1, s32 a2, s32 a3) {
                 if ((a3 & 1) != 0) {
                     v24 = a0->mUnk_9e8->mUnk_08;
                     v25 = (s32) (((s64) v24 * v24 + 0x800) >> 12);
-                    if (func_020dc448((struct Unk020dc448 *) data_0214da80, &a0->mUnk_378,
-                                      (s32) (((s64) v25 * 0x1004 + 0x800) >> 12)) != 0) {
+                    if (func_020dc448(data_0214da80, &a0->mUnk_378, (s32) (((s64) v25 * 0x1004 + 0x800) >> 12)) != 0) {
                         a0->mUnk_464 = 0;
                         a0->mUnk_12a = 0;
                         a0->mUnk_ea = a1 + 0xf5;
@@ -166,8 +165,7 @@ s32 func_020298c0(struct Unk020298c0 *a0, s32 a1, s32 a2, s32 a3) {
                 if ((a3 & 2) != 0) {
                     v26 = a0->mUnk_9e8->mUnk_08;
                     v27 = (s32) (((s64) v26 * v26 + 0x800) >> 12);
-                    if (func_020dc448((struct Unk020dc448 *) data_0214da80, &a0->mUnk_384,
-                                      (s32) (((s64) v27 * 0x14d2 + 0x800) >> 12)) != 0) {
+                    if (func_020dc448(data_0214da80, &a0->mUnk_384, (s32) (((s64) v27 * 0x14d2 + 0x800) >> 12)) != 0) {
                         a0->mUnk_464 = 0;
                         a0->mUnk_12a = 0;
                         a0->mUnk_ea = a1 + 0xfe;
@@ -177,8 +175,7 @@ s32 func_020298c0(struct Unk020298c0 *a0, s32 a1, s32 a2, s32 a3) {
                 if ((a3 & 4) != 0) {
                     v28 = a0->mUnk_9e8->mUnk_08;
                     v29 = (s32) (((s64) v28 * v28 + 0x800) >> 12);
-                    if (func_020dc448((struct Unk020dc448 *) data_0214da80, &a0->mUnk_348,
-                                      (s32) (((s64) v29 * 0x14d2 + 0x800) >> 12)) != 0) {
+                    if (func_020dc448(data_0214da80, &a0->mUnk_348, (s32) (((s64) v29 * 0x14d2 + 0x800) >> 12)) != 0) {
                         a0->mUnk_464 = 0;
                         a0->mUnk_12a = 0;
                         a0->mUnk_ea = a1 + 0x107;

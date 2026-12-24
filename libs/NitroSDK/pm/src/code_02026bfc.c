@@ -407,22 +407,17 @@ s32 func_02026e58(void *a0) {
     v0 = a0;
     v1 = v0->mUnk_9e8->mUnk_08;
     v2 = (s32) (((s64) v1 * v1 + 0x800) >> 12);
-    if (func_020dc448((struct Unk020dc448 *) data_0214da80, v0->mUnk_378, (s32) (((s64) v2 * 0x1004 + 0x800) >> 12)) !=
-        0) {
+    if (func_020dc448(data_0214da80, &v0->mUnk_378, (s32) (((s64) v2 * 0x1004 + 0x800) >> 12)) != 0) {
         return 1;
     }
     v1 = v0->mUnk_9e8->mUnk_08;
     v2 = (s32) (((s64) v1 * v1 + 0x800) >> 12);
-    if (func_020dc448((struct Unk020dc448 *) data_0214da80, v0->mUnk_384, (s32) (((s64) v2 * 0x14d2 + 0x800) >> 12)) !=
-        0) {
+    if (func_020dc448(data_0214da80, &v0->mUnk_384, (s32) (((s64) v2 * 0x14d2 + 0x800) >> 12)) != 0) {
         return 2;
     }
     v1 = v0->mUnk_9e8->mUnk_08;
     v2 = (s32) (((s64) v1 * v1 + 0x800) >> 12);
-    return func_020dc448((struct Unk020dc448 *) data_0214da80, v0->mUnk_348,
-                         (s32) (((s64) v2 * 0x14d2 + 0x800) >> 12)) != 0
-               ? 3
-               : 0;
+    return func_020dc448(data_0214da80, v0->mUnk_348, (s32) (((s64) v2 * 0x14d2 + 0x800) >> 12)) != 0 ? 3 : 0;
 }
 
 s32 func_02026de0(struct Unk0200cf88 *a0) {

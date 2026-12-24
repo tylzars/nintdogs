@@ -48,8 +48,7 @@ s32 func_0202958c(struct Unk02012dc8 *a0) {
             a0->mUnk_ea = a0->mUnk_484 + 0x220;
             return 1;
         }
-        if (func_020dc448((struct Unk020dc448 *) data_0214da80, a0->mUnk_348,
-                          func_0202938c_inline2(a0->mUnk_9e8->mUnk_08, 0x14d2)) != 0 ||
+        if (func_020dc448(data_0214da80, a0->mUnk_348, func_0202938c_inline2(a0->mUnk_9e8->mUnk_08, 0x14d2)) != 0 ||
             func_020dc3d4((struct Unk020dc3d4 *) data_0214da80, a0->mUnk_324,
                           func_0202938c_inline2(a0->mUnk_9e8->mUnk_08, 0x19a)) != 0 ||
             func_020dc3d4((struct Unk020dc3d4 *) data_0214da80, a0->mUnk_330,

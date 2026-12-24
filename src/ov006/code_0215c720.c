@@ -131,7 +131,7 @@ void func_ov006_0215c720(void *a0) {
                 if (v10 == v17) {
                     b20 = *v11;
                 }
-                if (func_020dc448((struct Unk020dc448 *) data_0214da80, v11, v12) != 0) {
+                if (func_020dc448(data_0214da80, v11, v12) != 0) {
                     v18 = data_02159e94;
                     v3 = 1;
                     if ((v18->mUnk_84 & 2) != 0) {

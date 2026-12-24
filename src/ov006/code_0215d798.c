@@ -87,7 +87,7 @@ void func_ov006_0215dc14(void *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
 
     v2 = func_02036188(a0);
     if (func_ov006_0215dc14_inline2(v2, a3, &v5, &v8) != 0) {
-        v11 = func_020dc448((struct Unk020dc448 *) data_0214da80, v8, 0x19000);
+        v11 = func_020dc448(data_0214da80, v8, 0x19000);
         switch (v0->mUnk_46c) {
             case 0:
                 *(Vec3 *) &v0->mUnk_26c = *(Vec3 *) v8;

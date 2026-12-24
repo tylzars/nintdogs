@@ -6,9 +6,7 @@ struct Unk0200cf88;
 struct Unkov003_02183c34Z;
 
 struct Unkov003_02183c34Z {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
+    /* 0 */ Vec3 mUnk_00;
     /* c */ s32 pad_0c[1];
 };
 

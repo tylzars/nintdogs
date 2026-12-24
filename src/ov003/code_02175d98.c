@@ -106,7 +106,7 @@ void func_ov003_02176358(struct Unk0200cf88 *a0) {
             func_0203e5ac((struct Unk0202644c *) a0, 0, 0x87);
         }
         if ((reg_GX_POWCNT & 0x8000) >> 0xf == 0 &&
-            func_020dc448((struct Unk020dc448 *) data_0214da80, &a0->mUnk_2dc,
+            func_020dc448(data_0214da80, &a0->mUnk_2dc,
                           MUL_FIXED12_ROUNDED_S64(func_ov003_02175d98_inline2((struct Unk02027b28 *) a0), 0x1806)) !=
                 0) {
             a0->mUnk_93 = 0x10;

@@ -279,7 +279,7 @@ void func_ov003_021766e8(struct Unk0200cf88 *a0) {
     if (a0->mUnk_152 == 0x111) {
         if (a0->mUnk_fc > 0x78 && (reg_GX_POWCNT & 0x8000) >> 0xf == 0) {
             if (func_020dc448(
-                    (struct Unk020dc448 *) data_0214da80, &a0->mUnk_2e8,
+                    data_0214da80, &a0->mUnk_2e8,
                     func_ov003_021766e8_inline(func_ov003_021766e8_inline2((struct Unk02027b28 *) a0), 0x802)) != 0) {
                 func_0203e5ac((struct Unk0202644c *) a0, 0, 0x166);
                 func_0203e5ac((struct Unk0202644c *) a0, 3, 0);
@@ -290,7 +290,7 @@ void func_ov003_021766e8(struct Unk0200cf88 *a0) {
     } else if (a0->mUnk_88 == func_020a5d54() && a0->mUnk_88 == func_0204496c() &&
                func_0203547c((struct Unk02012dc8 *) a0, 0x1b) != 0 &&
                func_020dc448(
-                   (struct Unk020dc448 *) data_0214da80, &a0->mUnk_2e8,
+                   data_0214da80, &a0->mUnk_2e8,
                    func_ov003_021766e8_inline(func_ov003_021766e8_inline2((struct Unk02027b28 *) a0), 0x802)) != 0) {
         if (func_020399a4(a0) != 0) {
             func_020a5a1c(4, a0->mUnk_88);

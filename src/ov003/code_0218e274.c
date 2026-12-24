@@ -55,7 +55,7 @@ static inline s32 func_ov003_0218e274_inline3(struct Unk0200cf88 *a0) {
     v1 = func_02028120((struct Unk02027b28 *) a0);
     v2 = func_02028120((struct Unk02027b28 *) a0);
     v3 = ((s64) v2 * v1 + 0x800) >> 12;
-    return func_020dc448((struct Unk020dc448 *) data_0214da80, a0->mUnk_378, ((s64) v3 * 0x1004 + 0x800) >> 12);
+    return func_020dc448(data_0214da80, &a0->mUnk_378, ((s64) v3 * 0x1004 + 0x800) >> 12);
 }
 
 static inline u16 func_ov003_0218e274_inline4(s32 a0) {

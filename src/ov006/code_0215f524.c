@@ -22,7 +22,7 @@ void func_ov006_0215f524(struct Unk0200cf88 *a0, s32 *a1, s32 a2, s32 a3) {
     s16 v2;
     struct Unkov006_0215f524 *v1;
     s32 v4;
-    struct Unk020dc448 *v5;
+    struct Unk020dc250 *v5;
     Vec3 b0;
 
     for (v2 = 0; v2 < ((struct Unkov006_0215f524B *) data_0214da7c->mUnk_20)->mUnk_26; v2++) {
@@ -35,7 +35,7 @@ void func_ov006_0215f524(struct Unk0200cf88 *a0, s32 *a1, s32 a2, s32 a3) {
             continue;
         }
         v4 = (s32) (((s64) b0.x * b0.x + 0x800) >> 12) + (s32) (((s64) b0.z * b0.z + 0x800) >> 12);
-        v5 = (struct Unk020dc448 *) data_0214da80;
+        v5 = data_0214da80;
         if (func_020dc448(v5, &v1->mUnk_08, func_ov006_021601fc(v1->mUnk_30, 1)) != 0) {
             if (data_02159e94->mUnk_84 & 2) {
                 if (((struct Unk020384a0 *) a0)->mUnk_89 == func_ov006_0215f524_inline(a0, v1)) {

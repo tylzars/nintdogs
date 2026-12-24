@@ -92,7 +92,7 @@ void func_ov003_0218ded0(struct Unk02027f7c *a0) {
     v8 = func_02028120((struct Unk02027b28 *) a0);
     v9 = func_02028120((struct Unk02027b28 *) a0);
     v10 = ((s64) v9 * v8 + 0x800) >> 12;
-    if (func_020dc448((struct Unk020dc448 *) data_0214da80, a0->mUnk_378, ((s64) v10 * 0x1004 + 0x800) >> 12) == 0) {
+    if (func_020dc448(data_0214da80, a0->mUnk_378, ((s64) v10 * 0x1004 + 0x800) >> 12) == 0) {
         a0->mUnk_464 = a0->mUnk_464 + 1;
     } else {
         a0->mUnk_464 = 0;

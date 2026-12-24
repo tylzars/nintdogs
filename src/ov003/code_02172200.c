@@ -92,7 +92,7 @@ s32 func_ov003_021729a4(struct Unk0200cf88 *a0, s32 a1, s32 a2, s32 a3) {
         b4 = a0->mUnk_490;
         if ((reg_GX_POWCNT & 0x8000) >> 0xf == 0) {
             v9 = func_02028120((struct Unk02027b28 *) a0);
-            if (func_020dc448((struct Unk020dc448 *) data_0214da80, &b4, MUL_FIXED12_ROUNDED_S64(v9, 0xcd0)) != 0) {
+            if (func_020dc448(data_0214da80, &b4, MUL_FIXED12_ROUNDED_S64(v9, 0xcd0)) != 0) {
                 v11 = func_0200962c((struct Unk02027b28 *) a0, 0x13, 0);
                 func_020dc53c(data_0214da80, &b4, &b4);
                 a0->mUnk_490 = b4;
@@ -111,8 +111,7 @@ s32 func_ov003_021729a4(struct Unk0200cf88 *a0, s32 a1, s32 a2, s32 a3) {
                 v14 = func_02028120((struct Unk02027b28 *) a0);
                 v15 = func_02028120((struct Unk02027b28 *) a0);
                 v17 = MUL_FIXED12_ROUNDED_S64(v15, v14);
-                if (func_020dc448((struct Unk020dc448 *) data_0214da80, &a0->mUnk_2e8,
-                                  MUL_FIXED12_ROUNDED_S64(v17, 0x19a)) != 0) {
+                if (func_020dc448(data_0214da80, &a0->mUnk_2e8, MUL_FIXED12_ROUNDED_S64(v17, 0x19a)) != 0) {
                     func_0200925c(a0, 0x13, 0);
                     func_020093f8(a0, 0x12, 3, 0, 1);
                     func_0203e5ac((struct Unk0202644c *) a0, 2, 0xd);

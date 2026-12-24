@@ -144,7 +144,7 @@ void func_ov005_0215b238(struct Unk02027b28 *a0, u8 *a1, s32 a2) {
     v4 = func_02028120(a0);
     v5 = func_02028120(a0);
     v6 = ((s64) v5 * v4 + 0x800) >> 12;
-    if (func_020dc448((struct Unk020dc448 *) data_0214da80, a1, ((s64) v6 * a2 + 0x800) >> 12) == 0) {
+    if (func_020dc448(data_0214da80, a1, ((s64) v6 * a2 + 0x800) >> 12) == 0) {
         a0->mUnk_11c = a0->mUnk_11c + 1;
     } else {
         a0->mUnk_11c = 0;

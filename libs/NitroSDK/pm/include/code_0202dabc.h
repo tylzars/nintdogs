@@ -65,6 +65,6 @@ s32 func_0202daec(struct Unk0200cf88 *a0);
 s32 func_0202db08(void *a0, s32 a1);
 s32 func_0202dbc4(struct Unk0202db08 *a0);
 s32 func_0202df7c(void *a0);
-s32 func_0202dfb0(struct Unk02028ec4 *a0);
+s32 func_0202dfb0(struct Unk0200cf88 *a0);
 s32 func_0202dfe4(struct Unk0200cf88 *a0);
 s32 func_0202dff8(s32 a0, u32 a1);

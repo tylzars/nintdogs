@@ -283,11 +283,11 @@ struct Unk0200cf88 {
     /* 2e8 */ Vec3 mUnk_2e8;
     /* 2f4 */ Vec3 mUnk_2f4[6];
     /* 33c */ struct Unk021399dc mUnk_33c;
-    /* 348 */ u8 mUnk_348[0x18];
+    /* 348 */ Vec3 mUnk_348[2];
     /* 360 */ struct Unk021399dc mUnk_360;
     /* 36c */ s32 pad_36c[3];
-    /* 378 */ u8 mUnk_378[0xc];
-    /* 384 */ u8 mUnk_384[0xc];
+    /* 378 */ Vec3 mUnk_378;
+    /* 384 */ Vec3 mUnk_384;
     /* 390 */ Vec3 mUnk_390;
     /* 39c */ s32 pad_39c[6];
     /* 3b4 */ struct Unk021399dc mUnk_3b4;

@@ -91,7 +91,7 @@ s32 func_0202dfe4(struct Unk0200cf88 *a0) {
     return a0->mUnk_8d >= 5;
 }
 
-s32 func_0202dfb0(struct Unk02028ec4 *a0) {
+s32 func_0202dfb0(struct Unk0200cf88 *a0) {
     if (data_02159e7c->mUnk_00 == 0x11 && a0->mUnk_9e8->mUnk_72 == 2) {
         return 1;
     }
