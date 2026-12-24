@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "matrix_4x3_basic_2.h"
 #include "code_020073e4.h"
 
 struct Unk02027418;
@@ -25,7 +26,6 @@ struct Unk020aaee8_108;
 struct Unk020aaee8_109;
 struct Unk020aaee8_110;
 struct Unk020aaee8_111;
-struct Unk020ab154Z;
 struct Unk020ab3d4;
 struct Unk020ab3d4B;
 struct Unk020bc580;
@@ -185,21 +185,6 @@ struct Unk020aaee8_111 {
     /* 24 */ s32 pad_24[4];
 };
 
-struct Unk020ab154Z {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-};
-
 struct Unk020ab3d4 {
     /* 000 */ u8 pad_00[0x96];
     /* 096 */ s16 mUnk_96;
@@ -292,5 +277,5 @@ void func_020aac10(s32 a0, struct Unk020aac10Z *a1);
 void func_020aad04(s32 a0, struct Unk020aad04Z *a1);
 void func_020aadf8(s32 a0, struct Unk020aadf8Z *a1);
 void func_020aaee8(s32 a0, struct Unk020aaee8Z *a1);
-void func_020ab154(s32 a0, struct Unk020ab154Z *a1);
+void func_020ab154(s32 a0, MtxFx43 *a1);
 void func_020ab3d4(struct Unk020ab3d4 *a0, struct Unkov003_0218ed04_109 *a1);

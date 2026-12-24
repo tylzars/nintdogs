@@ -15,6 +15,15 @@
 #include "main/code_0210e4ac.h"
 #include "tick_counter_and_alarm_init.h"
 
+s32 func_020a6d60(s32 a0) {
+    switch (a0) {
+        case 0x45:
+            return 7;
+        default:
+            return 1;
+    }
+}
+
 s32 func_020a6b10(s32 a0) {
     switch (a0) {
         case 0:
@@ -169,7 +178,7 @@ struct Unk021555f8B *func_020a6854(s32 *a0) {
     data_021555f8->mUnk_28 = (struct Unk02159e0c *) func_020c8b58(a0);
     data_021555f8->mUnk_28->mUnk_2c = (s32(*)()) func_020a6920;
     func_020c8aa0(data_021555f8->mUnk_28);
-    func_020066f0(8, func_020a5fdc);
+    func_020066f0(8, (s32(*)()) func_020a5fdc);
     return data_021555f8;
 }
 
@@ -339,6 +348,10 @@ s32 func_020a6468(void) {
         v1++;
     } while (v1 < 7);
     return 0;
+}
+
+void func_020a644c(void) {
+    func_020c85d0(data_021555f8->mUnk_28);
 }
 
 // non-matching: size, frame: 12 bytes larger (0x7c vs 0x70); 18 words differ (first +0x0)

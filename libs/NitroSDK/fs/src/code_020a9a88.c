@@ -23,12 +23,69 @@
 #include "code_020a9624.h"
 #include "code_020aa73c.h"
 #include "code_020af390.h"
+#include "code_020b182c.h"
 #include "code_020bc788.h"
 #include "fixed_divide_and_square_root.h"
 #include "itcm/code_01ff8058.h"
 #include "itcm/code_01ffd8f8.h"
+#include "main/code_020344e8.h"
 #include "main/code_0203ec80.h"
 #include "main/code_020dbb00.h"
+
+void func_020aa550(struct Unk021249c8 *a0) {
+    s32 v1;
+    s16 v2;
+    s32 v3;
+    struct Unk02027f7c *v4;
+    s32 v5;
+    struct Unk020bcfb0 *v6;
+    u8 b0[12];
+
+    v1 = (s32) a0->mUnk_214;
+    func_02044980(a0->mUnk_8c.mUnk_10);
+    v3 = 0;
+    for (v2 = 0; v2 < 3; v2++) {
+        v4 = func_01ffdb08(v2);
+        if (v4 && v2 != a0->mUnk_8c.mUnk_0c && func_020bc9d4(v1, v2, data_0213e9f4)) {
+            v3 = 1;
+            if (a0->mUnk_8c.mUnk_04 == 1) {
+                v5 = a0->mUnk_8c.mUnk_28;
+                if (v5 <= 0) {
+                    v5 = -v5;
+                }
+                if (v5 > data_0213e9e0) {
+                    func_020b19f8((struct Unk020b19f8 *) a0, (struct Unk0200cf88 *) v4, 1);
+                }
+            }
+        }
+    }
+    if (v3) {
+        v6 = (struct Unk020bcfb0 *) a0->mUnk_214;
+        if (a0->mUnk_8c.mUnk_04 == 1) {
+            func_020bd030(v6, 2, b0);
+            func_0208b948(&a0->mUnk_190, 2, VEC_Mag((Vec3 *) b0));
+        }
+    }
+    for (v2 = 0; v2 < 3; v2++) {
+        v4 = func_01ffdb08(v2);
+        if (v4 && v2 != a0->mUnk_8c.mUnk_0c && func_020bc938((struct Unk020bc938 *) v1, v2, data_0213e9dc) &&
+            func_020344e8((struct Unk020344e8 *) v4) && func_02034208((struct Unk02034208 *) v4)) {
+            switch (a0->mUnk_8c.mUnk_04) {
+                case 3:
+                    func_020af9d8(a0, 0x2ccc, v2);
+                    return;
+                case 1:
+                    func_020afb54(a0, v2);
+                    return;
+                case 4:
+                case 5:
+                    func_020af930(a0, 0x2ccc, v2);
+                    return;
+            }
+            break;
+        }
+    }
+}
 
 // non-matching: size, frame: 4 bytes larger (0x1d4 vs 0x1d0); 65 words differ (first +0x8)
 void func_020aa380(struct Unk021249c8 *a0) {

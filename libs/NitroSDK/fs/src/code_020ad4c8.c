@@ -9,6 +9,15 @@
 #include "code_020ab418.h"
 #include "code_020ac82c.h"
 #include "code_020ae108.h"
+#include "code_02006724.h"
+#include "code_02026bfc.h"
+#include "code_02067ef8.h"
+#include "code_0206810c.h"
+#include "code_02089a4c.h"
+#include "code_0208b948.h"
+#include "itcm/code_01ff8058.h"
+#include "itcm/code_01ffd8f8.h"
+#include "matrix_4x3_basic_2.h"
 #include "main/code_020a8df4.h"
 
 // non-matching: size: 4 bytes larger (0x21c vs 0x218); 14 words differ (first +0x8)
@@ -317,6 +326,54 @@ void func_020ad6fc(struct Unk020a7924 *a0, struct Unk0207d42cB **a1) {
 }
 
 void func_020ad6f8(void) {}
+
+void func_020ad578(struct Unk020ad4c8 *a0) {
+    Vec3 b0;
+    Vec3 b12;
+    Vec3 b24;
+    MtxFx43 b36;
+    MtxFx43 b84;
+    Vec3 b132;
+    struct Unk0200cf88 *v1;
+    struct Unk020ad578 *v2;
+    s32 v3;
+    s32 v4;
+
+    v1 = (struct Unk0200cf88 *) func_01ffdb08(a0->mUnk_98);
+    v2 = a0->mUnk_214;
+    func_02027168((s32) v1, (struct Unk02027168 *) &b36, 0xc);
+    b12.x = b36.mRows[1].x;
+    b12.y = b36.mRows[1].y;
+    b12.z = b36.mRows[1].z;
+    v3 = ((MtxFx43 *) &a0->mUnk_c8)->mRows[2].z;
+    v4 = ((MtxFx43 *) &a0->mUnk_c8)->mRows[2].y;
+    b24.x = ((MtxFx43 *) &a0->mUnk_c8)->mRows[2].x;
+    b24.y = v4;
+    b24.z = v3;
+    VEC_CrossProduct(&b12, &b24, &b0);
+    if ((s64) b0.x * b0.x + (s64) b0.y * b0.y + (s64) b0.z * b0.z >= *(s64 *) &data_02124d24) {
+        func_02006a20(&b0, &b0);
+    }
+    VEC_CrossProduct(&b0, &b12, &b24);
+    ((MtxFx43 *) &a0->mUnk_c8)->mRows[0].x = b0.x;
+    ((MtxFx43 *) &a0->mUnk_c8)->mRows[0].y = b0.y;
+    ((MtxFx43 *) &a0->mUnk_c8)->mRows[0].z = b0.z;
+    ((MtxFx43 *) &a0->mUnk_c8)->mRows[1].x = b12.x;
+    ((MtxFx43 *) &a0->mUnk_c8)->mRows[1].y = b12.y;
+    ((MtxFx43 *) &a0->mUnk_c8)->mRows[1].z = b12.z;
+    ((MtxFx43 *) &a0->mUnk_c8)->mRows[2].x = b24.x;
+    ((MtxFx43 *) &a0->mUnk_c8)->mRows[2].y = b24.y;
+    ((MtxFx43 *) &a0->mUnk_c8)->mRows[2].z = b24.z;
+    b132.x = b36.mRows[2].x;
+    b132.y = b36.mRows[2].y;
+    b132.z = b36.mRows[2].z;
+    MTX_RotAxis43(&b84, &b132, -data_02125064[0x40], data_02125064[0x41]);
+    func_01ff810c(&a0->mUnk_c8, &b84, &a0->mUnk_c8);
+    func_020a8df4(a0);
+    v2->mUnk_08 = 2;
+    func_0208a56c((struct Unk0208a56cZ *) func_02027530(v1), 0x21);
+    func_0208b9c8((struct Unk0208b9c8Z *) &a0->mUnk_190, 3);
+}
 
 void func_020ad4c8(struct Unk020ad4c8 *a0) {
     s32 v1;

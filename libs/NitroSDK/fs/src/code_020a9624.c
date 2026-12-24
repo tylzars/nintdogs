@@ -6,6 +6,7 @@
 #include "code_02009688.h"
 #include "code_0201ca60.h"
 #include "code_020681f8.h"
+#include "code_020a7924.h"
 #include "itcm/code_01ff8058.h"
 
 s32 func_020a9a80(void) {
@@ -125,4 +126,26 @@ void func_020a9734(struct Unk020dc250 *a0, void *a1, s32 a2, s32 a3, s32 a4, str
         v6 = -(v6 >> 1);
     }
     func_01ff832c((s32) (((s64) a4 * v6 + 0x800) >> 12), (Vec3 *) &b32, (Vec3 *) a5, (Vec3 *) a5);
+}
+
+void func_020a9624(Vec3 *a0, Vec3 *a1, s32 a2, Vec3 *a3) {
+    Vec3 b0;
+    s32 v1;
+
+    if ((s64) a1->x * a1->x + (s64) a1->y * a1->y + (s64) a1->z * a1->z < *(s64 *) &data_02124d24) {
+        *a3 = *a0;
+    }
+    b0.x = -a1->x;
+    b0.y = -a1->y;
+    b0.z = -a1->z;
+    v1 = VEC_DotProduct(a0, &b0);
+    if (v1 < 0) {
+        v1 = 0;
+    }
+    func_01ff832c(v1 << 1, a1, a0, a3);
+    if (a2 != 0x1000) {
+        a3->x = (s32) (((s64) a3->x * a2 + 0x800) >> 12);
+        a3->y = (s32) (((s64) a3->y * a2 + 0x800) >> 12);
+        a3->z = (s32) (((s64) a3->z * a2 + 0x800) >> 12);
+    }
 }

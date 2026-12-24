@@ -5,6 +5,7 @@
 #include "code_0200c0d8.h"
 #include "code_02038ce8.h"
 #include "code_02067c84.h"
+#include "code_02067ef8.h"
 #include "code_0206810c.h"
 #include "code_020681f8.h"
 #include "code_020ab418.h"
@@ -14,6 +15,135 @@
 #include "itcm/code_01ff8058.h"
 #include "main/code_020dbb00.h"
 #include "matrix_4x3_basic_2.h"
+
+static inline s32 func_020acf4c_inline(s32 a0, s32 a1) {
+    return a0 > a1 ? a1 : a0;
+}
+
+// non-matching: size, frame: mov r5, r0 vs mov r6, r0 at +0x8; ldr r4 vs ldr r5 at +0xc; mov r6, r0 at +0x6c vs no mov;
+// 16 bytes smaller
+void func_020acf4c(struct Unk020abcfc *a0) {
+    Vec3 b0;
+    Vec3 b12;
+    Vec3 b24;
+    Vec3 b36;
+    MtxFx43 b48;
+    struct Unk020ac97c *v1;
+    s32 v2;
+    s32 v3;
+    s32 v4;
+    s64 v5;
+    s32 v6;
+    s32 v7;
+    s32 v8;
+    s32 v9;
+    struct Unk02124e64 *v10;
+    s64 v11;
+
+    v1 = a0->mUnk_214;
+    a0->mUnk_b0.mUnk_00.mUnk_00.mUnk_00.mUnk_04 = a0->mUnk_b0.mUnk_00.mUnk_00.mUnk_00.mUnk_04 + v1->mUnk_0c;
+    if (data_02155604 == 0) {
+        v2 = FX_Sqrt(
+            (s32) (((s64) a0->mUnk_b0.mUnk_00.mUnk_00.mUnk_00.mUnk_00 * a0->mUnk_b0.mUnk_00.mUnk_00.mUnk_00.mUnk_00 +
+                    0x800) >>
+                   12) +
+            (s32) (((s64) a0->mUnk_b0.mUnk_00.mUnk_00.mUnk_00.mUnk_08 * a0->mUnk_b0.mUnk_00.mUnk_00.mUnk_00.mUnk_08 +
+                    0x800) >>
+                   12));
+        if (v2 <= 0) {
+            v2 = -v2;
+        }
+        v3 = func_020acf4c_inline((s32) (((s64) data_0213ea80 * v2 + 0x800) >> 12), data_0213ea7c);
+        v4 = (s32) (((s64) a0->mUnk_b0.mUnk_18.mUnk_10 * 0x1000 + 0x800) >> 12);
+        a0->mUnk_b0.mUnk_00.mUnk_00.mUnk_00.mUnk_04 =
+            a0->mUnk_b0.mUnk_00.mUnk_00.mUnk_00.mUnk_04 + (s32) (((s64) v4 * v3 + 0x800) >> 12);
+        v5 = v2;
+        v6 = VEC_Mag((Vec3 *) &a0->mUnk_b0);
+        v7 = (s32) (((s64) data_0213ea78 * v5 + 0x800) >> 12);
+        b0.x = a0->mUnk_b0.mUnk_18.mUnk_0c;
+        b0.y = a0->mUnk_b0.mUnk_18.mUnk_10;
+        b0.z = a0->mUnk_b0.mUnk_18.mUnk_14;
+        b0.y = 0;
+        b0.x = (s32) (((s64) b0.x * v7 + 0x800) >> 12);
+        b0.y = (s32) (((s64) b0.y * v7 + 0x800) >> 12);
+        b0.z = (s32) (((s64) b0.z * v7 + 0x800) >> 12);
+        VEC_Add((Vec3 *) &a0->mUnk_b0, &b0, (Vec3 *) &a0->mUnk_b0);
+        v8 = VEC_Mag((Vec3 *) &a0->mUnk_b0);
+        if (v8 > v6) {
+            v9 = v6 - VEC_Mag(&b0) * 20 / 100;
+            if (v9 < 0) {
+                v9 = 0;
+            }
+            v9 = func_02067ca0(v9, v8);
+            a0->mUnk_b0.mUnk_00.mUnk_00.mUnk_00.mUnk_00 =
+                (s32) (((s64) a0->mUnk_b0.mUnk_00.mUnk_00.mUnk_00.mUnk_00 * v9 + 0x800) >> 12);
+            a0->mUnk_b0.mUnk_00.mUnk_00.mUnk_00.mUnk_04 =
+                (s32) (((s64) a0->mUnk_b0.mUnk_00.mUnk_00.mUnk_00.mUnk_04 * v9 + 0x800) >> 12);
+            a0->mUnk_b0.mUnk_00.mUnk_00.mUnk_00.mUnk_08 =
+                (s32) (((s64) a0->mUnk_b0.mUnk_00.mUnk_00.mUnk_00.mUnk_08 * v9 + 0x800) >> 12);
+        }
+    }
+    if (data_02155608 == 0) {
+        v1->mUnk_00 += (s32) (((s64) (-data_02155618) * v1->mUnk_00 + 0x800) >> 12);
+        a0->mUnk_b0.mUnk_00.mUnk_00.mUnk_00.mUnk_00 =
+            a0->mUnk_b0.mUnk_00.mUnk_00.mUnk_00.mUnk_00 +
+            (s32) (((s64) (-data_02155614) * a0->mUnk_b0.mUnk_00.mUnk_00.mUnk_00.mUnk_00 + 0x800) >> 12);
+        a0->mUnk_b0.mUnk_00.mUnk_00.mUnk_00.mUnk_08 =
+            a0->mUnk_b0.mUnk_00.mUnk_00.mUnk_00.mUnk_08 +
+            (s32) (((s64) (-data_02155614) * a0->mUnk_b0.mUnk_00.mUnk_00.mUnk_00.mUnk_08 + 0x800) >> 12);
+        if (a0->mUnk_b0.mUnk_00.mUnk_00.mUnk_00.mUnk_04 < 0) {
+            a0->mUnk_b0.mUnk_00.mUnk_00.mUnk_00.mUnk_04 =
+                a0->mUnk_b0.mUnk_00.mUnk_00.mUnk_00.mUnk_04 +
+                (s32) (((s64) (-data_0213ea30) * a0->mUnk_b0.mUnk_00.mUnk_00.mUnk_00.mUnk_04 + 0x800) >> 12);
+        } else {
+            a0->mUnk_b0.mUnk_00.mUnk_00.mUnk_00.mUnk_04 =
+                a0->mUnk_b0.mUnk_00.mUnk_00.mUnk_00.mUnk_04 +
+                (s32) (((s64) (-data_0213ea34) * a0->mUnk_b0.mUnk_00.mUnk_00.mUnk_00.mUnk_04 + 0x800) >> 12);
+        }
+    }
+    VEC_Add((Vec3 *) &a0->mUnk_b0.mUnk_0c, (Vec3 *) &a0->mUnk_b0, (Vec3 *) &a0->mUnk_b0.mUnk_0c);
+    v3 = a0->mUnk_b0.mUnk_18.mUnk_14;
+    v4 = a0->mUnk_b0.mUnk_18.mUnk_10;
+    b12.x = a0->mUnk_b0.mUnk_18.mUnk_0c;
+    b12.y = v4;
+    b12.z = v3;
+    func_01ff832c(-data_0213ea68, (Vec3 *) &a0->mUnk_b0, &b12, &b12);
+    func_02006a20(&b12, &b12);
+    v3 = FX_Sqrt((s32) (((s64) b12.x * b12.x + 0x800) >> 12) + (s32) (((s64) b12.z * b12.z + 0x800) >> 12));
+    v4 = b12.y;
+    if (v3 > 0x199 && func_02067ca0(v4, v3) < v1->mUnk_04) {
+        b12.y = (s32) (((s64) v3 * v1->mUnk_04 + 0x800) >> 12);
+        func_02006a20(&b12, &b12);
+    }
+    v3 = a0->mUnk_b0.mUnk_18.mUnk_00.mUnk_08;
+    v4 = a0->mUnk_b0.mUnk_18.mUnk_00.mUnk_04;
+    b24.x = a0->mUnk_b0.mUnk_18.mUnk_00.mUnk_00;
+    b24.y = v4;
+    b24.z = v3;
+    v3 = a0->mUnk_b0.mUnk_18.mUnk_20;
+    v4 = a0->mUnk_b0.mUnk_18.mUnk_1c;
+    b36.x = a0->mUnk_b0.mUnk_18.mUnk_18;
+    b36.y = v4;
+    b36.z = v3;
+    VEC_CrossProduct(&b24, &b12, &b36);
+    func_02006a20(&b36, &b36);
+    VEC_CrossProduct(&b12, &b36, &b24);
+    func_02006a20(&b24, &b24);
+    a0->mUnk_b0.mUnk_18.mUnk_00.mUnk_00 = b24.x;
+    a0->mUnk_b0.mUnk_18.mUnk_00.mUnk_04 = b24.y;
+    a0->mUnk_b0.mUnk_18.mUnk_00.mUnk_08 = b24.z;
+    v10 = data_02124e64;
+    a0->mUnk_b0.mUnk_18.mUnk_0c = b12.x;
+    a0->mUnk_b0.mUnk_18.mUnk_10 = b12.y;
+    a0->mUnk_b0.mUnk_18.mUnk_14 = b12.z;
+    a0->mUnk_b0.mUnk_18.mUnk_18 = b36.x;
+    a0->mUnk_b0.mUnk_18.mUnk_1c = b36.y;
+    a0->mUnk_b0.mUnk_18.mUnk_20 = b36.z;
+    v11 = ((s64) v1->mUnk_00 * 0x28be60db9391LL + 0x80000000000);
+    MTX_RotAxis43(&b48, &b12, v10->mUnk_00[(u16) ((s32) (v11 >> 32) >> 0xc) >> 4 << 1],
+                  v10->mUnk_00[((u16) ((s32) (v11 >> 32) >> 0xc) >> 4 << 1) + 1]);
+    func_01ff810c(&a0->mUnk_b0.mUnk_18, &b48, &a0->mUnk_b0.mUnk_18);
+}
 
 // non-matching: frame, regs, order: 8 words differ (first +0x4)
 void func_020acc6c(struct Unk020abcfc *a0) {

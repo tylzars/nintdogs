@@ -313,6 +313,32 @@ void func_020ab784(void *a0, struct Unk020ab454Y *a1) {
     func_020b103c(a0, (Vec3 *) a1, 0, -1);
 }
 
+static inline s32 func_020ab680_inline(s32 a0, s32 a1) {
+    return (s32) (((s64) a0 * a1 + 0x800) >> 12);
+}
+
+// non-matching: size: push {r4, r5, r6, r7, r8, lr} vs push {r4, r5, r6, r7, lr}; no sub sp vs sub sp #4; 8 bytes
+// smaller
+s32 func_020ab680(s32 *a0, struct Unk020ab454Y *a1) {
+    s32 v1;
+    s32 v2;
+    s32 v3;
+    s32 v4;
+    s32 v5;
+
+    v1 = (data_02159e78->mUnk_0c << 1) / 3;
+    v2 = func_020ab680_inline(a0[0], a0[0]) + func_020ab680_inline(a0[2], a0[2]);
+    v5 = 0;
+    if (v2 > func_020ab680_inline(v1, v1)) {
+        v3 = FX_Sqrt(v2);
+        v4 = func_02067ca0(v1 - v3, v3);
+        a1->mUnk_00 += func_020ab680_inline(a0[0], v4);
+        a1->mUnk_08 += func_020ab680_inline(a0[2], v4);
+        v5 = 1;
+    }
+    return v5;
+}
+
 s32 func_020ab664(s32 a0, s32 a1) {
     return (s32) (((s64) a0 * a1 + 0x800) >> 12);
 }

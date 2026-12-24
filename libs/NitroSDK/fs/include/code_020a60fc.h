@@ -110,7 +110,7 @@ s32 func_020a61c0(void);
 s32 func_020a61e0(void);
 s32 func_020a6200(s32 a0, s32 a1);
 s32 func_020a63dc(void);
-s32 func_020a644c(void);
+void func_020a644c(void);
 s32 func_020a6468(void);
 s32 func_020a6518(void);
 s32 func_020a6598(void);

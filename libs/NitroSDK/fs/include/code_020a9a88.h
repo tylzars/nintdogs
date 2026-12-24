@@ -53,9 +53,12 @@ struct Unk020bd010 {
     /* 14 */ u16 mUnk_14;
 };
 
+extern s32 data_0213e9dc;
+extern s32 data_0213e9e0;
 extern s32 data_0213e9e4;
 extern s32 data_0213e9e8;
 extern s32 data_0213e9ec;
+extern s32 data_0213e9f4;
 
 void func_020a9a88(struct Unk020a9a88 *a0);
 void func_020a9ae4(struct Unk021249c8 *a0);
@@ -65,4 +68,4 @@ void func_020aa02c(struct Unk021249c8 *a0);
 void func_020aa160(struct Unk021249c8 *a0);
 void func_020aa218(struct Unk021249c8 *a0);
 void func_020aa380(struct Unk021249c8 *a0);
-void func_020aa550(void *a0);
+void func_020aa550(struct Unk021249c8 *a0);

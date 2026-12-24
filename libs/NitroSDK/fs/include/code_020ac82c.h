@@ -77,12 +77,17 @@ struct Unk02128864 {
 
 extern struct Unk02128864 data_02128864;
 extern s32 data_0213ea30;
+extern s32 data_0213ea34;
 extern s32 data_0213ea64;
 extern s32 data_0213ea68;
 extern s32 data_0213ea70;
+extern s32 data_0213ea78;
+extern s32 data_0213ea7c;
+extern s32 data_0213ea80;
 extern s32 data_0213ea84;
 extern s32 data_0213ea88;
 extern s32 data_0213eaa0;
+extern s16 data_02155604;
 extern s16 data_02155608;
 extern s32 data_02155614;
 extern s32 data_02155618;
@@ -92,4 +97,4 @@ void func_020ac8bc(struct Unk020ac8bc *a0, struct Unk020b1314V *a1);
 void func_020ac96c(struct Unk020ab798 *a0, struct Unk020ab798B *a1);
 void func_020ac97c(struct Unk020abcfc *a0);
 void func_020acc6c(struct Unk020abcfc *a0);
-s32 func_020acf4c(struct Unk020abcfc *a0);
+void func_020acf4c(struct Unk020abcfc *a0);

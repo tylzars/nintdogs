@@ -55,7 +55,7 @@ struct Unk020a99c0Z {
     /* c */ s32 pad_0c[1];
 };
 
-void func_020a9624(struct Unk0206ab00 *a0, struct Unk0206ab00 *a1, s32 a2, struct Unk0206ab00 *a3);
+void func_020a9624(Vec3 *a0, Vec3 *a1, s32 a2, Vec3 *a3);
 void func_020a9734(struct Unk020dc250 *a0, void *a1, s32 a2, s32 a3, s32 a4, struct Unk0206ab00 *a5);
 void func_020a98a0(struct Unk0206ab00 *a0, struct Unk0206ab00 *a1, struct Unk0206ab00 *a2, s32 a3, s32 a4, s32 a5,
                    s32 a6, s32 a7, struct Unk020285d8B *a8);

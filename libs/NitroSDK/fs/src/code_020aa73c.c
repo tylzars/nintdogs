@@ -2,6 +2,7 @@
 #include "animation_lookup.h"
 #include "code_02002e40.h"
 #include "code_0200347c.h"
+#include "code_02006724.h"
 #include "code_020073e4.h"
 #include "code_020080c8.h"
 #include "code_0200c0d8.h"
@@ -10,6 +11,7 @@
 #include "code_02027884.h"
 #include "code_02067c84.h"
 #include "code_02067ef8.h"
+#include "code_020681f8.h"
 #include "code_0208b948.h"
 #include "code_020a6d78.h"
 #include "code_020a7924.h"
@@ -351,4 +353,88 @@ void func_020aa73c(struct Unk021249c8 *a0, u8 *a1, u8 *a2) {
     func_020bcdf0(v1, data_0213e9fc);
     func_020bd064(v1, 2, &a0->mUnk_bc);
     func_020bd030(v1, 2, &a0->mUnk_8c.mUnk_24);
+}
+
+// non-matching: frame, regs, order: mov r0, r8 vs mov r1, r6 at +0xa4; str r3, [sp, #32] at +0xa8 vs ldr r6, [sp,
+// #184]; 16 words differ
+void func_020ab154(s32 a0, MtxFx43 *a1) {
+    Vec3 b0;
+    Vec3 b12[2];
+    MtxFx43 b36;
+    Vec3 b84;
+    Vec3 b96;
+    Vec3 b108;
+    Vec3 b120;
+    MtxFx43 b132;
+    MtxFx43 b180;
+    struct Unk021249c8 *v1;
+    struct Unk02027f7c *v2;
+    struct Unk020ab3d4B *v3;
+    struct Unk02027f7c *v4;
+    s32 v5;
+    s32 v6;
+    s32 v7;
+    s32 v8;
+    s32 v9;
+
+    v1 = (struct Unk021249c8 *) data_027c0b64;
+    v3 = (struct Unk020ab3d4B *) v1->mUnk_214;
+    v2 = func_01ffdb08(v1->mUnk_8c.mUnk_0c);
+    v4 = 0;
+    if (v3->mUnk_1c == 1 && v2) {
+        v4 = v2;
+    } else if (v3->mUnk_1c == 0 && v1->mUnk_8c.mUnk_04 == 7 && v2) {
+        v4 = func_01ffdb08(v1->mUnk_8c.mUnk_0e);
+    }
+    if (v4) {
+        v5 = func_02067ca0(0xb33, 0x1000);
+        func_02027168((s32) v4, (struct Unk02027168 *) &b180, 0xc);
+        b12[1].x = b180.mRows[2].x;
+        b12[1].y = b180.mRows[2].y;
+        b12[1].z = b180.mRows[2].z;
+        b12[1].x = -b12[1].x;
+        b12[1].y = -b12[1].y;
+        b12[1].z = -b12[1].z;
+        b12[0].x = b180.mRows[0].x;
+        b12[0].y = b180.mRows[0].y;
+        b12[0].z = b180.mRows[0].z;
+        v8 = b180.mRows[1].z;
+        v7 = b180.mRows[1].y;
+        v6 = b180.mRows[1].x;
+        func_020a8ac8(v1, v4, &b0);
+        func_01ff832c(-0x99a, &b12[0], &b0, &b0);
+        a1->mRows[0].x = b12[1].x;
+        a1->mRows[0].y = b12[1].y;
+        a1->mRows[0].z = b12[1].z;
+        a1->mRows[1].x = v6;
+        a1->mRows[1].y = v7;
+        a1->mRows[1].z = v8;
+        a1->mRows[2].x = b12[0].x;
+        a1->mRows[2].y = b12[0].y;
+        a1->mRows[2].z = b12[0].z;
+        MTX_Scale43_((u8 *) &b36, v5, v5, v5);
+        func_01ff810c(&b36, a1, a1);
+        v8 = b0.z;
+        v9 = b0.y;
+        a1->mRows[3].x = b0.x;
+        a1->mRows[3].y = v9;
+        a1->mRows[3].z = v8;
+    } else {
+        v5 = func_02067ca0(0xb33, 0x1000);
+        func_020bd064(v3, 0, &b84);
+        func_020bd064(v3, 1, &b96);
+        VEC_Subtract(&b96, &b84, &b108);
+        if ((s64) b108.x * b108.x + (s64) b108.y * b108.y + (s64) b108.z * b108.z >= *(s64 *) &data_02124d24) {
+            func_02006a20(&b108, &b108);
+        }
+        func_01ff832c(-0x666, &b108, &b84, &b120);
+        MI_Copy48B((u8 *) v3 + 0x20, a1);
+        MTX_Scale43_((u8 *) &b132, v5, v5, v5);
+        func_01ff810c(&b132, a1, a1);
+        v8 = b120.z;
+        v9 = b120.y;
+        a1->mRows[3].x = b120.x;
+        a1->mRows[3].y = v9;
+        a1->mRows[3].z = v8;
+    }
 }
