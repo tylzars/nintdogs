@@ -130,8 +130,8 @@ static inline void func_02104450_inline(struct Unk02104720Z *a0, struct Unk02107
 }
 
 void func_02104450(struct Unk02104720Z *a0) {
-    s32 v1;
-    s32 v2;
+    s16 v1;
+    s16 v2;
     s32 v3;
     s32 v4;
     s32 v5;

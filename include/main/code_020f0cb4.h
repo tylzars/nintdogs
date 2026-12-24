@@ -3,43 +3,12 @@
 #include "types.h"
 
 struct Unk02085ce8;
-struct Unk020f0cb4S;
-struct Unk020f0cb4T;
-struct Unk020f0cb4U;
-struct Unk020f0cb4V;
-struct Unk020f0cb4W;
 struct Unk020f0cb4X;
 struct Unk020f0cb4Y;
 struct Unk020f0cb4Z;
 struct Unk020f107cX;
 struct Unk020ff1b4Y;
 struct Unk02159eb8;
-
-struct Unk020f0cb4W {
-    /* 0 */ s32 pad_00[4];
-};
-
-struct Unk020f0cb4S {
-    /* 0 */ struct Unk020f0cb4W mUnk_00;
-};
-
-struct Unk020f0cb4T {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ u16 mUnk_04;
-    /* 6 */ u16 mUnk_06;
-};
-
-struct Unk020f0cb4U {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ u16 mUnk_04;
-    /* 6 */ u16 mUnk_06;
-};
-
-struct Unk020f0cb4V {
-    /* 0 */ struct Unk020f0cb4W mUnk_00;
-};
 
 struct Unk020f0cb4Z {
     /* 0 */ s32 mUnk_00;
@@ -75,8 +44,6 @@ struct Unk020f107cX {
     /* 8 */ s32 pad_08[1];
 };
 
-extern struct Unk020f0cb4T data_02144b04;
-extern struct Unk020f0cb4S data_02144b0c;
 extern u8 data_02144b7c[];
 extern u8 data_02144b8c[];
 extern u8 data_02144b9c[];

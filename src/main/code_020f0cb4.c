@@ -26,8 +26,6 @@
 #include "main/code_02103240.h"
 #include "screen_data_unpack.h"
 
-struct Unk020f0cb4T data_02144b04 = {0xf, 7, 0, 0x15};
-struct Unk020f0cb4S data_02144b0c = {{{0x1e, 0, 0x4c, 0x8a}}};
 u8 data_02144b7c[16] = "/item_list.bnbl";
 u8 data_02144b8c[16] = "/item_list.bncl";
 u8 data_02144b9c[16] = "/item_list.bnll";
@@ -214,14 +212,6 @@ void func_020f107c(s32 a0, s32 a1) {
     func_020ff75c(v1->mUnk_00, 2, v2, v5->mUnk_08, a0 + 8);
 }
 
-static inline void func_020f0cb4_inline(struct Unk020f0cb4U *a0, u16 a1, u16 a2, u16 a3, u16 a4) {
-    a0->mUnk_00 = a1;
-    a0->mUnk_02 = a2;
-    a0->mUnk_04 = a3;
-    a0->mUnk_06 = a4;
-}
-
-// non-matching: regs, order: 5 words differ (first +0x2c4); ldr r1 before mov r2, r4 and r5 vs ldr r1 after and r4
 void func_020f0cb4(struct Unk020f0cb4X *a0) {
     s32 v8;
     struct Unk020f0cb4Z *v1;
@@ -236,8 +226,6 @@ void func_020f0cb4(struct Unk020f0cb4X *a0) {
     s32 v11;
     s32 v12;
     s32 v13;
-    struct Unk020f0cb4U b20;
-    struct Unk020f0cb4V b28;
 
     v1 = &a0->mUnk_1c28;
     v2 = &a0->mUnk_1c6c;
@@ -290,11 +278,12 @@ void func_020f0cb4(struct Unk020f0cb4X *a0) {
     if (v12 != -1 && (v13 = func_0209a558(a0->mUnk_6c, a0->mUnk_938, v12)) >= 0) {
         v2->mUnk_04[v1->mUnk_00] = v13;
     }
-    func_020f0cb4_inline(&b20, data_02144b04.mUnk_00, data_02144b04.mUnk_02, data_02144b04.mUnk_04,
-                         data_02144b04.mUnk_06);
-    b28.mUnk_00 = data_02144b0c.mUnk_00;
-    func_0209ff1c((struct Unk0209ff1cX *) a0->mUnk_04, (s32(*)()) func_020f107c, (struct Unk0209ff1cW *) &b28,
-                  (u16 *) (&b20), 4, 6, 0x24, a0->mUnk_938, (s16) v2->mUnk_04[v1->mUnk_00]);
+    {
+        u16 b20[4] = {0xf, 7, 0, 0x15};
+        struct Unk0209ff1cW b28 = {{0x1e, 0, 0x4c, 0x8a}};
+        func_0209ff1c((struct Unk0209ff1cX *) a0->mUnk_04, (s32(*)()) func_020f107c, &b28, b20, 4, 6, 0x24,
+                      a0->mUnk_938, (s16) v2->mUnk_04[v1->mUnk_00]);
+    }
     func_02102c14(2, 0xd, 0);
     func_02102c14(2, 0xe, 0);
     func_02102c14(2, 0x1b, 0);

@@ -176,7 +176,7 @@ void func_020f39a4(struct Unk020f3414 *a0) {
     func_02102c14(1, 0x23, v2);
 }
 
-void func_020f389c(s32 a0, struct Unk020f3414 *a1, s32 a2, s32 a3) {
+void func_020f389c(s32 a0, struct Unk020f3414 *a1, s16 a2, s16 a3) {
     s32 v2;
     s32 v1;
     s32 v3;
@@ -215,8 +215,8 @@ void func_020f389c(s32 a0, struct Unk020f3414 *a1, s32 a2, s32 a3) {
 }
 
 void func_020f3568(struct Unk020f3414 *a0) {
-    s32 v2;
-    s32 v3;
+    s16 v2;
+    s16 v3;
     s32 v1;
     s32 v4;
     s32 v5;

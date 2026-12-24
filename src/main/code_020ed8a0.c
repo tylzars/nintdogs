@@ -261,8 +261,6 @@ struct Unk020edc34 *func_020edc34(void) {
     return v1;
 }
 
-// non-matching: pool, regs, order: data pointer kept in r5 vs r1; display control address in r4 vs r5; pointers to the
-// two display structs r6, r4 vs r4, r5; 33 words differ (first +0x8)
 void func_020ed8a0(void) {
     struct Unk0209f304_108 *v1;
     s32 *v3;
@@ -273,6 +271,7 @@ void func_020ed8a0(void) {
     struct Unk02104164 *v5;
     struct Unk020edfdcC *v10;
     s32 v8;
+    struct Unk02102c34X *v11;
     struct Unk0209f304_108 *v9;
 
     v1 = data_02159eb4;
@@ -284,9 +283,10 @@ void func_020ed8a0(void) {
     }
     v2 = v1->mUnk_1dec;
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x300010) | 0x200010;
+    v11 = &v2[1];
     v3 = &v1->mUnk_1dec[0].mUnk_24;
-    if (v2[1].mUnk_00 != 0) {
-        func_021036b8((struct Unk021036b8Z *) &v2[1]);
+    if (v11->mUnk_00 != 0) {
+        func_021036b8((struct Unk021036b8Z *) v11);
     }
     if (v2->mUnk_00 != 0) {
         func_021037dc((struct Unk021037dcZ *) v2);
@@ -338,8 +338,8 @@ void func_020ed8a0(void) {
         func_021041e0((struct Unk021041e0Z *) v10);
         return;
     }
-    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x300010) | 0x200010;
     v4 = (struct Unk020edfdc *) v9->mUnk_1dec;
+    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x300010) | 0x200010;
     v5 = &v4->mUnk_528;
     v6 = &v4->mUnk_7bc;
     v7 = &v5->mUnk_24;

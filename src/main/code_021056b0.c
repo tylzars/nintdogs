@@ -94,8 +94,8 @@ static inline void func_02105c24_inline(struct Unk02106454X *a0, struct Unk02107
 }
 
 void func_02105c24(struct Unk02106454X *a0) {
-    s32 v1;
-    s32 v2;
+    s16 v1;
+    s16 v2;
     s32 v3;
     s32 v16;
     void *v17;

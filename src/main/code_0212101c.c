@@ -80,7 +80,6 @@ struct Unk020edc34 *func_02121b24(void) {
     return v1;
 }
 
-// non-matching: size, frame: mUnk_1d0c read by add #0x1000 and ldr #0xd0c vs a pooled 0x1d08, an add and ldr #4
 void func_0212172c(struct Unk02120a10 *a0) {
     s32 v1;
     NNSG2dBinaryFileHeader *v2;
@@ -116,10 +115,12 @@ void func_0212172c(struct Unk02120a10 *a0) {
     s32 v31;
     s32 v33;
     s32 v34;
+    enum { func_0212172c_enum } v35;
     struct Unk020d0010 *b48[3];
     u8 b60[16];
 
-    v1 = func_0202816c(func_01ffdb08((s16) a0->mUnk_1d0c));
+    v35 = (s32) &a0->mUnk_1d08;
+    v1 = func_0202816c(func_01ffdb08((s16) ((s32 *) v35)[1]));
     b48[0] = &((struct Unk020cf098 *) v1)->mUnk_7d0;
     b48[1] = &((struct Unk020cf098 *) v1)->mUnk_7d8;
     b48[2] = &((struct Unk020cf098 *) v1)->mUnk_7e0;

@@ -203,8 +203,8 @@ void func_020efe44(struct Unk020efe44 *a0) {
 }
 
 void func_020efccc(struct Unk020efe44 *a0) {
-    s32 v1;
-    s32 v2;
+    s16 v1;
+    s16 v2;
     s32 v3;
 
     if ((*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00->mUnk_4000.mUnk_860 == 0) {

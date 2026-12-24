@@ -96,8 +96,6 @@ s32 func_02093b94(struct Unk02093b94 *a0, struct Unk02093b94B *a1) {
     return v1;
 }
 
-// non-matching: regs, sched: `str` of the second zero before `mov` of the first index vs after `sublt`, in both scans;
-// `str, mov, mov` of the zeros vs `mov, mov, str` in the second scan; 12 words differ (first +0x50)
 s32 func_02093760(struct Unk02093bc4 *a0, struct Unk02093bc4 *a1, s32 *a2) {
     s32 v1;
     s32 v2;
@@ -138,8 +136,9 @@ s32 func_02093760(struct Unk02093bc4 *a0, struct Unk02093bc4 *a1, s32 *a2) {
 
     v2 = 0;
     for (v1 = -12; v1 < 12; v1 += 2) {
-        v12 = 0;
         v17 = 0;
+        v4 = 0;
+        v12 = 0;
         v6 = 0;
         v18 = 0;
         v9 = 0;
@@ -147,7 +146,6 @@ s32 func_02093760(struct Unk02093bc4 *a0, struct Unk02093bc4 *a1, s32 *a2) {
         v11 = 0;
         v15 = 0;
         v14 = 0;
-        v4 = 0;
         if (v1 < 0) {
             v4 -= v1;
         }
@@ -209,16 +207,16 @@ s32 func_02093760(struct Unk02093bc4 *a0, struct Unk02093bc4 *a1, s32 *a2) {
             v18 -= v10 * 2;
         }
         v7 = v6 + v18;
-        v22 = 0;
         v23 = 0;
-        v24 = 0;
-        v25 = 0;
+        v21 = 0;
+        v22 = 0;
         v26 = 0;
         v27 = 0;
+        v24 = 0;
+        v25 = 0;
         v28 = 0;
         v31 = 0;
         v30 = 0;
-        v21 = 0;
         if (v1 < 0) {
             v21 -= v1;
         }

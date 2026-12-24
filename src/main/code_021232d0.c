@@ -31,7 +31,6 @@ void func_02123cf8(void) {}
 
 void func_02123cf4(void) {}
 
-// non-matching: size, frame: v7 and v8 widened to s16 ahead of the v9 loop vs at the func_02107e14 call inside it
 void func_0212375c(struct Unk0212375c *a0) {
     s32 v1;
     s32 v3;
@@ -85,13 +84,13 @@ void func_0212375c(struct Unk0212375c *a0) {
                 v8 = data_0214d624.mUnk_01;
                 if ((data_0214d624.mUnk_02 & 2) != 0) {
                     v10 = func_021027bc(2, v7, v8);
-                    for (v9 = 0; v9 < 3; v9++) {
-                        if (v10 == data_02131a84[v9]) {
-                            v16 = (u16) v9;
-                            v17 = (u16) (v9 + 6);
-                            func_02107ebc(&a0->mUnk_50, 2, data_02131a80[v9], 1, v16, v17, 0, 0, 0, 0xa, 0xa);
-                            func_02107e14(&a0->mUnk_50, (s16) v7, (s16) v8);
-                            a0->mUnk_0c = v9;
+                    for (v3 = 0; v3 < 3; v3++) {
+                        if (v10 == data_02131a84[v3]) {
+                            v16 = (u16) v3;
+                            v17 = (u16) (v3 + 6);
+                            func_02107ebc(&a0->mUnk_50, 2, data_02131a80[v3], 1, v16, v17, 0, 0, 0, 0xa, 0xa);
+                            func_02107e14(&a0->mUnk_50, v7, v8);
+                            a0->mUnk_0c = v3;
                             a0->mUnk_04 = 2;
                             func_020f9614(0);
                             func_0208ff8c(2);

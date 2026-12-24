@@ -59,8 +59,8 @@ void func_02101840(void) {}
 
 void func_0210165c(struct Unk021018d0Y *a0) {
     struct Unk0210165cZ *v1;
-    s32 v2;
-    s32 v3;
+    s16 v2;
+    s16 v3;
     s32 v4;
 
     v1 = &a0->mUnk_1c84;

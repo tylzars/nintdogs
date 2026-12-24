@@ -285,8 +285,8 @@ static inline s16 func_020ef118_inline2(s32 a0) {
 
 void func_020ef118(struct Unk020efe44 *a0) {
     struct Unk020efe44 *v1;
-    s32 v2;
-    s32 v3;
+    s16 v2;
+    s16 v3;
 
     v1 = a0;
     if (data_02159eb4->mUnk_48b8 == 1) {

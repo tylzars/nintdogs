@@ -411,30 +411,25 @@ static inline u16 *func_020cbb18_inline(struct Unk020cb9f8 *a0, s32 a1, u16 *a2)
     return (u16 *) (a0->mUnk_08 + a0->mUnk_04[v1]);
 }
 
-// non-matching: size, frame: push {r4, r5, r6, lr} vs push {r4, r5, r6, r7, lr} and sub sp #4; subs and popeq before
-// the loop vs sub and b to the compare; a0 in r6 vs r7; 12 bytes smaller
-void func_020cbb18(struct Unk020cb9f8 *a0, s32 a1, struct Unk020ed624Y *a2, void *a3, s32 a4, s32 a5) {
+void func_020cbb18(struct Unk020cb9f8 *a0, s32 a1, struct Unk020ed624Y *a2, void *a3, u32 a4, s32 a5) {
     u16 *v1;
     u16 *v2;
     u32 v3;
-    u16 v4;
 
     v2 = func_020cbb18_inline(a0, a1, (u16 *) a2);
     v1 = a3;
-    v1[a4 - 1] = 0;
+    (v1 + a4)[-1] = 0;
     for (v3 = 0; v3 < a4 - 1; v3++) {
-        v4 = *v2;
-        while (v4 == 0x1a) {
-            v2 = (u16 *) ((u8 *) v2 + ((v2[1] & 0xff) << 1));
-            v4 = *v2;
+        while (*v2 == 0x1a) {
+            v2 += (u8) v2[1];
         }
-        v1[v3] = v4;
+        v1[v3] = *v2;
         if (v1[v3] == 0) {
             return;
         }
         v2++;
         if (a5 >= 0 && (s32) (v3 + 1) >= a5) {
-            v1[v3 + 1] = 0;
+            (v1 + v3)[1] = 0;
             return;
         }
     }

@@ -36,7 +36,7 @@ void func_020f335c(s32 a0);
 void func_020f34fc(void *a0);
 void func_020f3414(struct Unk020f3414 *a0);
 void func_020f3568(struct Unk020f3414 *a0);
-void func_020f389c(s32 a0, struct Unk020f3414 *a1, s32 a2, s32 a3);
+void func_020f389c(s32 a0, struct Unk020f3414 *a1, s16 a2, s16 a3);
 void func_020f39a4(struct Unk020f3414 *a0);
 void func_020f3abc(struct Unk020f3414 *a0);
 void func_020f3c6c(struct Unk020f3c6c *a0);

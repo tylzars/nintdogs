@@ -127,7 +127,7 @@ void func_02107ebc(struct Unk02107b64 *a0, s32 a1, s32 a2, s32 a3, u16 a4, u16 a
     a0->mUnk_38 = 0;
 }
 
-s32 func_02107e14(struct Unk02107b64 *a0, s32 a1, s32 a2) {
+s32 func_02107e14(struct Unk02107b64 *a0, s16 a1, s16 a2) {
     s32 v1;
     s32 v2;
     void (*v3)();

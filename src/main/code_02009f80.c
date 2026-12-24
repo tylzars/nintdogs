@@ -17,8 +17,6 @@ static inline void func_02009f80_inline3(s32 a0, Vec3 *a1, Vec3 *a2, Vec3 *a3) {
     func_01ff832c(a0, a1, a2, a3);
 }
 
-// non-matching: size, frame: 40 bytes smaller (0x690 vs 0x6b8); mov r8, r2 at +0xc vs mov r7, r2; r4 vs str [sp, #4] at
-// +0x1f0; smull r0, ip at +0x2dc vs umull lr, ip at +0x308
 s32 func_02009f80(Vec3 *a0, Vec3 *a1, s32 a2, Vec3 *a3, struct Unkov006_02161328 *a4, s32 a5, s32 a6, s32 a7, s32 a8) {
     Vec3 v1;
     Vec3 v2;
@@ -35,12 +33,17 @@ s32 func_02009f80(Vec3 *a0, Vec3 *a1, s32 a2, Vec3 *a3, struct Unkov006_02161328
     s32 v13;
     s32 v14;
     s32 v15;
+    s32 v25;
+    s32 v26;
     s32 v16;
     s32 v17;
     s32 v18;
     s32 v19;
     s32 v20;
     s32 v21;
+    s64 v22;
+    s64 v23;
+    s32 v24;
 
     VEC_Add(a0, a3, &v1);
     v10 = a2 + (a6 >> 1);
@@ -64,39 +67,41 @@ s32 func_02009f80(Vec3 *a0, Vec3 *a1, s32 a2, Vec3 *a3, struct Unkov006_02161328
     if (v12 >= 0 && v13 >= 0 && v14 <= 0 && v15 <= 0) {
         VEC_Subtract(&v1, &v2, &v8);
         VEC_Subtract(a1, &v2, &v9);
-        v16 = a5 + a2 - VEC_DotProduct(&v8, &v4);
-        v17 = a5 + a2 - VEC_DotProduct(&v9, &v4);
-        v16 = func_02009f80_inline2(v4.y, v16);
-        v17 = func_02009f80_inline2(v4.y, v17);
-        if (v16 > 0) {
-            if ((a8 != 0 && v16 < 0xc00) || v17 <= 0xc00) {
-                a3->y += v16;
+        v16 = VEC_DotProduct(&v8, &v4);
+        v17 = VEC_DotProduct(&v9, &v4);
+        v24 = a2 + a5;
+        v22 = v4.x;
+        v25 = (s32) (((s64) v4.y * (v24 - v16) + 0x800) >> 12);
+        v26 = (s32) (((s64) v4.y * (v24 - v17) + 0x800) >> 12);
+        v23 = v4.z;
+        if (v25 > 0) {
+            if ((a8 != 0 && v25 < 0xc00) || v26 <= 0xc00) {
+                a3->y += v25;
                 return 1;
             }
-            if (func_02009f80_inline2(v4.x, v5.x) + func_02009f80_inline2(v4.z, v5.z) <= 0 && v16 >= a5 + a2 * 2) {
-                return 0;
+            if ((s32) ((v22 * v5.x + 0x800) >> 12) + (s32) ((v23 * v5.z + 0x800) >> 12) > 0 || v25 < a5 + a2 * 2) {
+                v18 = v6.x - a1->x;
+                v19 = v6.z - a1->z;
+                v20 = v7.x - a1->x;
+                v21 = v7.z - a1->z;
+                if (func_02009f80_inline2(v3.x, v18) + func_02009f80_inline2(v3.z, v19) <= 0x1000) {
+                    a3->x += func_02009f80_inline2(v3.x, v12);
+                    a3->z += func_02009f80_inline2(v3.z, v12);
+                }
+                if (func_02009f80_inline2(v5.x, v18) + func_02009f80_inline2(v5.z, v19) <= 0x1000) {
+                    a3->x += func_02009f80_inline2(v5.x, v13);
+                    a3->z += func_02009f80_inline2(v5.z, v13);
+                }
+                if (func_02009f80_inline2(v3.x, v20) + func_02009f80_inline2(v3.z, v21) >= -0x1000) {
+                    a3->x += func_02009f80_inline2(v3.x, v14);
+                    a3->z += func_02009f80_inline2(v3.z, v14);
+                }
+                if (func_02009f80_inline2(v5.x, v20) + func_02009f80_inline2(v5.z, v21) >= -0x1000) {
+                    a3->x += func_02009f80_inline2(v5.x, v15);
+                    a3->z += func_02009f80_inline2(v5.z, v15);
+                }
+                return 2;
             }
-            v18 = v6.x - a1->x;
-            v19 = v6.z - a1->z;
-            v20 = v7.x - a1->x;
-            v21 = v7.z - a1->z;
-            if (func_02009f80_inline2(v3.x, v18) + func_02009f80_inline2(v3.z, v19) <= 0x1000) {
-                a3->x += func_02009f80_inline2(v3.x, v12);
-                a3->z += func_02009f80_inline2(v3.z, v12);
-            }
-            if (func_02009f80_inline2(v5.x, v18) + func_02009f80_inline2(v5.z, v19) <= 0x1000) {
-                a3->x += func_02009f80_inline2(v5.x, v13);
-                a3->z += func_02009f80_inline2(v5.z, v13);
-            }
-            if (func_02009f80_inline2(v3.x, v20) + func_02009f80_inline2(v3.z, v21) >= -0x1000) {
-                a3->x += func_02009f80_inline2(v3.x, v14);
-                a3->z += func_02009f80_inline2(v3.z, v14);
-            }
-            if (func_02009f80_inline2(v5.x, v20) + func_02009f80_inline2(v5.z, v21) >= -0x1000) {
-                a3->x += func_02009f80_inline2(v5.x, v15);
-                a3->z += func_02009f80_inline2(v5.z, v15);
-            }
-            return 2;
         }
     }
     return 0;

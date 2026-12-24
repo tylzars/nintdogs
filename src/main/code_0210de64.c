@@ -98,13 +98,11 @@ static inline void func_0210de64_inline5(struct Unk0210ed0cB *a0, s32 a1) {
     struct Unk0210ed0cD *v1;
 
     v1 = &a0->mUnk_24;
-    a0->mUnk_24.mUnk_00 = a1;
+    v1->mUnk_00 = a1;
     v1->mUnk_04 = a1;
     v1->mUnk_08 = a1;
 }
 
-// non-matching: regs, order: mov r3, #0, mov r2, #0x800 and the pool load of 0x333 before the three stores to v2 vs mov
-// r1, #0, mov r1, #0x800 and the load after them (+0x54c); regs: sums through r6 and r7 vs r1 and r2
 void func_0210de64(struct Unk0210de0c *a0) {
     struct Unk0210e4acC *v1;
     struct Unk0210ebdc *v2;
@@ -169,12 +167,13 @@ void func_0210de64(struct Unk0210de0c *a0) {
         func_0210de64_inline3(a0, v1);
     }
     v2 = (struct Unk0210ebdc *) v1->mUnk_1c;
-    if (v2 == 0) {
+    if (v2 != 0) {
+        v2->mUnk_20 = a0->mUnk_bc.x + (*v2->mUnk_18)->mUnk_04;
+        v2->mUnk_24 = a0->mUnk_bc.y + (*v2->mUnk_18)->mUnk_08;
+        v2->mUnk_28 = a0->mUnk_bc.z + (*v2->mUnk_18)->mUnk_0c;
+    } else {
         return;
     }
-    v2->mUnk_20 = a0->mUnk_bc.x + (*v2->mUnk_18)->mUnk_04;
-    v2->mUnk_24 = a0->mUnk_bc.y + (*v2->mUnk_18)->mUnk_08;
-    v2->mUnk_28 = a0->mUnk_bc.z + (*v2->mUnk_18)->mUnk_0c;
     a0->mUnk_ac = func_0210de64_inline4(v1->mUnk_0c, 0x333);
     func_0210de64_inline5(a0->mUnk_18c, a0->mUnk_ac);
 }

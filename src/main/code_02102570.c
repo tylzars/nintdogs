@@ -197,8 +197,6 @@ static inline s32 func_021028e4_inline(RectTable *a0, s32 a1, s32 a2, s32 a3) {
     return -1;
 }
 
-// non-matching: size, frame: the frame holds fp and sp moves around the two struct arguments vs sub sp #4 only; 16
-// bytes larger (0x148 vs 0x138)
 s32 func_021028e4(s32 a0, s32 a1, s32 a2, s32 a3) {
     s32 v1;
     s32 v2;
@@ -242,8 +240,6 @@ static inline s32 func_021027bc_inline(RectTable *a0, s32 a1, s32 a2) {
     return -1;
 }
 
-// non-matching: size, frame: the frame holds fp and sp moves around the two struct arguments vs sub sp #4 only; 16
-// bytes larger (0x138 vs 0x128)
 s32 func_021027bc(s32 a0, s32 a1, s32 a2) {
     s32 v1;
     s32 v2;
@@ -345,8 +341,6 @@ s32 func_02102608(s32 a0, s16 a1) {
     return (s32) v2;
 }
 
-// non-matching: regs: the word at +8 in lr vs r4; index * 8 in r4 vs lr; the add and both halfword loads of the
-// element use lr and r4 vs r4 and lr
 void func_02102570(s32 a0, s32 a1, s16 *a2, s16 *a3) {
     enum { func_02102570_enum } v2;
     struct Unk020fbe04B *v3;
@@ -359,9 +353,10 @@ void func_02102570(s32 a0, s32 a1, s16 *a2, s16 *a3) {
 
     v4 = &data_02159eb4->mUnk_283c[a0][a1];
     v2 = (s32) &data_02159eb4->mUnk_1dec[a0];
+    v9 = a1 * (s32) sizeof(struct Unk020fbe04B);
     v3 = ((struct Unk020fbde0 *) ((struct Unk02102c34X *) v2)->mUnk_08)->mUnk_08;
-    v5 = *(s16 *) &v3[a1].mUnk_00 << 0x14 >> 0x14;
-    v6 = *(s16 *) &v3[a1].mUnk_02 << 0x14 >> 0x14;
+    v5 = *(s16 *) &((struct Unk020fbe04B *) ((u8 *) v3 + v9))->mUnk_00 << 0x14 >> 0x14;
+    v6 = *(s16 *) &((struct Unk020fbe04B *) ((u8 *) v3 + v9))->mUnk_02 << 0x14 >> 0x14;
     v7 = v4->mUnk_06 + v5;
     v8 = v4->mUnk_08;
     v8 += v6;

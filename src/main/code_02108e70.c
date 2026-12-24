@@ -152,8 +152,8 @@ void func_0210989c(struct Unk0210989c *a0) {
 }
 
 void func_0210969c(struct Unk0210969cZ *a0) {
-    s32 v1;
-    s32 v2;
+    s16 v1;
+    s16 v2;
 
     if (data_02159eb4->mUnk_485c != 0 && (data_0214d624.mUnk_02 & 2) != 0) {
         v1 = (s16) (s32) data_0214d624.mUnk_00;
