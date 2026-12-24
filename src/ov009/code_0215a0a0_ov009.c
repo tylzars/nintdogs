@@ -211,8 +211,8 @@ s32 func_ov009_0215a47c(void) {
     data_ov009_0215ad80->mUnk_f8 = func_02006b68(v4);
     data_ov009_0215ad80->mUnk_fc = v5;
     func_020042d8(v2);
-    func_0207c7c8(4, 1);
-    func_0207ca44(0x8000, 1);
+    NNS_GfdInitFrmTexVramManager(4, 1);
+    NNS_GfdInitFrmPlttVramManager(0x8000, 1);
     v19 = func_ov009_0215a47c_enum;
     func_02077ac8((NNSG3dResFileHeader *) v19);
     v6 = (struct Unkov009_0215a47cY *) NNS_G3dGetMdlSet((NNSG3dResFileHeader *) v19);

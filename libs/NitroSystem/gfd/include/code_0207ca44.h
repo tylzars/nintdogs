@@ -12,4 +12,4 @@ struct Unk02153dd0 {
 
 extern struct Unk02153dd0 s_managerState_;
 
-void func_0207ca44(s32 a0, s32 a1);
+void NNS_GfdInitFrmPlttVramManager(s32 szByte, s32 useAsDefault);

@@ -1,15 +1,15 @@
 #include "code_0207c208.h"
 #include "fixed_divide_and_square_root.h"
 
-s32 (*data_0213cd78)() = func_0207c554;
+s32 (*data_0213cd78)() = AllocPlttVram_;
 
-s32 (*data_0213cd74)() = func_0207c53c;
+s32 (*data_0213cd74)() = FreeTexVram_;
 
-s32 (*data_0213cd70)() = func_0207c544;
+s32 (*data_0213cd70)() = AllocTexVram_;
 
-s32 (*data_0213cd7c)() = func_0207c54c;
+s32 (*data_0213cd7c)() = FreePlttVram_;
 
-s32 func_0207c5ac(void) {
+s32 NNS_GfdFreeFrmTexVram(void) {
     return 0;
 }
 
@@ -23,19 +23,19 @@ s32 *func_0207c55c(s32 *a0) {
     return a0;
 }
 
-s32 func_0207c554(void) {
+s32 AllocPlttVram_(void) {
     return 0;
 }
 
-s32 func_0207c54c(void) {
+s32 FreePlttVram_(void) {
     return -1;
 }
 
-s32 func_0207c544(void) {
+s32 AllocTexVram_(void) {
     return 0;
 }
 
-s32 func_0207c53c(void) {
+s32 FreeTexVram_(void) {
     return -1;
 }
 

@@ -101,12 +101,12 @@ void func_0207c208(struct Unk0207c208 *a0, struct Unk0207c208B *a1);
 void func_0207c268(struct Unk0207c268 *a0, struct Unk0207c268B *a1);
 void func_0207c2f0(struct Unk0207c2f0 *a0, struct Unk0207c2f0B *a1);
 void func_0207c3dc(struct Unk0207c3dcZ *a0, struct Unk0207c3dcY *a1);
-s32 func_0207c53c(void);
-s32 func_0207c544(void);
-s32 func_0207c54c(void);
-s32 func_0207c554(void);
+s32 FreeTexVram_(void);
+s32 AllocTexVram_(void);
+s32 FreePlttVram_(void);
+s32 AllocPlttVram_(void);
 s32 *func_0207c55c(s32 *a0);
-s32 func_0207c5ac(void);
+s32 NNS_GfdFreeFrmTexVram(void);
 
 extern s32 (*data_0213cd70)();
 extern s32 (*data_0213cd74)();

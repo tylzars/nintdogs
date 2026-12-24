@@ -11,172 +11,202 @@
 #include "code_0207cf7c.h"
 
 void (*const data_0212926c[36])() = {
-    func_0207cf4c, func_0207cf1c, func_0207ceec, func_0207cebc, func_0207ceb0, func_0207cea4,
-    func_0207ce98, func_0207ce8c, func_0207ce80, func_0207ce74, func_0207ce68, func_0207ce5c,
-    func_0207ce50, func_0207ce44, func_0207ce38, func_0207ce2c, func_0207cdfc, func_0207cdcc,
-    func_0207cdc0, func_0207cdb4, func_0207cda8, func_0207cd9c, func_0207cd90, func_0207cd84,
-    func_0207cd78, func_0207cd6c, func_0207cd60, func_0207cd54, func_0207cd48, func_0207cd3c,
-    func_0207cd30, func_0207cd24, func_0207ccf4, func_0207ccc4, func_0207ccb8, func_0207ccac,
+    DoTransfer3dTex,
+    DoTransfer3dTexPltt,
+    DoTransfer3dClearImageColor,
+    DoTransfer3dClearImageDepth,
+    DoTransfer2dBG0CharMain,
+    DoTransfer2dBG1CharMain,
+    DoTransfer2dBG2CharMain,
+    DoTransfer2dBG3CharMain,
+    DoTransfer2dBG0ScrMain,
+    DoTransfer2dBG1ScrMain,
+    DoTransfer2dBG2ScrMain,
+    DoTransfer2dBG3ScrMain,
+    DoTransfer2dBG2BmpMain,
+    DoTransfer2dBG3BmpMain,
+    DoTransfer2dObjPlttMain,
+    DoTransfer2dBGPlttMain,
+    DoTransfer2dObjExtPlttMain,
+    DoTransfer2dBGExtPlttMain,
+    DoTransfer2dObjOamMain,
+    DoTransfer2dObjCharMain,
+    DoTransfer2dBG0CharSub,
+    DoTransfer2dBG1CharSub,
+    DoTransfer2dBG2CharSub,
+    DoTransfer2dBG3CharSub,
+    DoTransfer2dBG0ScrSub,
+    DoTransfer2dBG1ScrSub,
+    DoTransfer2dBG2ScrSub,
+    DoTransfer2dBG3ScrSub,
+    DoTransfer2dBG2BmpSub,
+    DoTransfer2dBG3BmpSub,
+    DoTransfer2dObjPlttSub,
+    DoTransfer2dBGPlttSub,
+    DoTransfer2dObjExtPlttSub,
+    DoTransfer2dBGExtPlttSub,
+    DoTransfer2dObjOamSub,
+    DoTransfer2dObjCharSub,
 };
 
-void func_0207cf4c(void *a0, s32 a1, s32 a2) {
+void DoTransfer3dTex(void *pSrc, s32 offset, s32 szByte) {
     GX_BeginLoadTex();
-    GX_LoadTex(a0, a1, a2);
+    GX_LoadTex(pSrc, offset, szByte);
     GX_EndLoadTex();
 }
 
-void func_0207cf1c(u8 *a0, s32 a1, s32 a2) {
+void DoTransfer3dTexPltt(u8 *pSrc, s32 offset, s32 szByte) {
     GX_BeginLoadTexPltt();
-    GX_LoadTexPltt(a0, a1, a2);
+    GX_LoadTexPltt(pSrc, offset, szByte);
     GX_EndLoadTexPltt();
 }
 
-void func_0207ceec(void *a0, s32 a1, s32 a2) {
+void DoTransfer3dClearImageColor(void *pSrc, s32 offset, s32 szByte) {
     GX_BeginLoadClearImage();
-    GX_LoadClearImageColor(a0, a2);
+    GX_LoadClearImageColor(pSrc, szByte);
     GX_EndLoadClearImage();
 }
 
-void func_0207cebc(void *a0, s32 a1, s32 a2) {
+void DoTransfer3dClearImageDepth(void *pSrc, s32 offset, s32 szByte) {
     GX_BeginLoadClearImage();
-    GX_LoadClearImageDepth(a0, a2);
+    GX_LoadClearImageDepth(pSrc, szByte);
     GX_EndLoadClearImage();
 }
 
-void func_0207ceb0(void *a0, s32 a1, s32 a2) {
-    GX_LoadBG0Char(a0, a1, a2);
+void DoTransfer2dBG0CharMain(void *pSrc, s32 offset, s32 szByte) {
+    GX_LoadBG0Char(pSrc, offset, szByte);
 }
 
-void func_0207cea4(void *a0, s32 a1, s32 a2) {
-    GX_LoadBG1Char(a0, a1, a2);
+void DoTransfer2dBG1CharMain(void *pSrc, s32 offset, s32 szByte) {
+    GX_LoadBG1Char(pSrc, offset, szByte);
 }
 
-void func_0207ce98(void *a0, s32 a1, s32 a2) {
-    GX_LoadBG2Char(a0, a1, a2);
+void DoTransfer2dBG2CharMain(void *pSrc, s32 offset, s32 szByte) {
+    GX_LoadBG2Char(pSrc, offset, szByte);
 }
 
-void func_0207ce8c(void *a0, s32 a1, s32 a2) {
-    GX_LoadBG3Char(a0, a1, a2);
+void DoTransfer2dBG3CharMain(void *pSrc, s32 offset, s32 szByte) {
+    GX_LoadBG3Char(pSrc, offset, szByte);
 }
 
-void func_0207ce80(void *a0, s32 a1, s32 a2) {
-    GX_LoadBG0Scr(a0, a1, a2);
+void DoTransfer2dBG0ScrMain(void *pSrc, s32 offset, s32 szByte) {
+    GX_LoadBG0Scr(pSrc, offset, szByte);
 }
 
-void func_0207ce74(void *a0, s32 a1, s32 a2) {
-    GX_LoadBG1Scr(a0, a1, a2);
+void DoTransfer2dBG1ScrMain(void *pSrc, s32 offset, s32 szByte) {
+    GX_LoadBG1Scr(pSrc, offset, szByte);
 }
 
-void func_0207ce68(void *a0, s32 a1, s32 a2) {
-    GX_LoadBG2Scr(a0, a1, a2);
+void DoTransfer2dBG2ScrMain(void *pSrc, s32 offset, s32 szByte) {
+    GX_LoadBG2Scr(pSrc, offset, szByte);
 }
 
-void func_0207ce5c(void *a0, s32 a1, s32 a2) {
-    GX_LoadBG3Scr(a0, a1, a2);
+void DoTransfer2dBG3ScrMain(void *pSrc, s32 offset, s32 szByte) {
+    GX_LoadBG3Scr(pSrc, offset, szByte);
 }
 
-void func_0207ce50(void *a0, s32 a1, s32 a2) {
-    GX_LoadBG2Scr(a0, a1, a2);
+void DoTransfer2dBG2BmpMain(void *pSrc, s32 offset, s32 szByte) {
+    GX_LoadBG2Scr(pSrc, offset, szByte);
 }
 
-void func_0207ce44(void *a0, s32 a1, s32 a2) {
-    GX_LoadBG3Scr(a0, a1, a2);
+void DoTransfer2dBG3BmpMain(void *pSrc, s32 offset, s32 szByte) {
+    GX_LoadBG3Scr(pSrc, offset, szByte);
 }
 
-void func_0207ce38(void *a0, s32 a1, s32 a2) {
-    GX_LoadOBJPltt(a0, a1, a2);
+void DoTransfer2dObjPlttMain(void *pSrc, s32 offset, s32 szByte) {
+    GX_LoadOBJPltt(pSrc, offset, szByte);
 }
 
-void func_0207ce2c(void *a0, s32 a1, s32 a2) {
-    GX_LoadBGPltt(a0, a1, a2);
+void DoTransfer2dBGPlttMain(void *pSrc, s32 offset, s32 szByte) {
+    GX_LoadBGPltt(pSrc, offset, szByte);
 }
 
-void func_0207cdfc(void *a0, s32 a1, s32 a2) {
+void DoTransfer2dObjExtPlttMain(void *pSrc, s32 offset, s32 szByte) {
     GX_BeginLoadOBJExtPltt();
-    GX_LoadOBJExtPltt(a0, a1, a2);
+    GX_LoadOBJExtPltt(pSrc, offset, szByte);
     GX_EndLoadOBJExtPltt();
 }
 
-void func_0207cdcc(void *a0, s32 a1, s32 a2) {
+void DoTransfer2dBGExtPlttMain(void *pSrc, s32 offset, s32 szByte) {
     GX_BeginLoadBGExtPltt();
-    GX_LoadBGExtPltt(a0, a1, a2);
+    GX_LoadBGExtPltt(pSrc, offset, szByte);
     GX_EndLoadBGExtPltt();
 }
 
-void func_0207cdc0(void *a0, s32 a1, s32 a2) {
-    GX_LoadOAM(a0, a1, a2);
+void DoTransfer2dObjOamMain(void *pSrc, s32 offset, s32 szByte) {
+    GX_LoadOAM(pSrc, offset, szByte);
 }
 
-void func_0207cdb4(void *a0, s32 a1, s32 a2) {
-    GX_LoadOBJ(a0, a1, a2);
+void DoTransfer2dObjCharMain(void *pSrc, s32 offset, s32 szByte) {
+    GX_LoadOBJ(pSrc, offset, szByte);
 }
 
-void func_0207cda8(void *a0, s32 a1, s32 a2) {
-    GXS_LoadBG0Char(a0, a1, a2);
+void DoTransfer2dBG0CharSub(void *pSrc, s32 offset, s32 szByte) {
+    GXS_LoadBG0Char(pSrc, offset, szByte);
 }
 
-void func_0207cd9c(void *a0, s32 a1, s32 a2) {
-    GXS_LoadBG1Char(a0, a1, a2);
+void DoTransfer2dBG1CharSub(void *pSrc, s32 offset, s32 szByte) {
+    GXS_LoadBG1Char(pSrc, offset, szByte);
 }
 
-void func_0207cd90(void *a0, s32 a1, s32 a2) {
-    GXS_LoadBG2Char(a0, a1, a2);
+void DoTransfer2dBG2CharSub(void *pSrc, s32 offset, s32 szByte) {
+    GXS_LoadBG2Char(pSrc, offset, szByte);
 }
 
-void func_0207cd84(void *a0, s32 a1, s32 a2) {
-    GXS_LoadBG3Char(a0, a1, a2);
+void DoTransfer2dBG3CharSub(void *pSrc, s32 offset, s32 szByte) {
+    GXS_LoadBG3Char(pSrc, offset, szByte);
 }
 
-void func_0207cd78(void *a0, s32 a1, s32 a2) {
-    GXS_LoadBG0Scr(a0, a1, a2);
+void DoTransfer2dBG0ScrSub(void *pSrc, s32 offset, s32 szByte) {
+    GXS_LoadBG0Scr(pSrc, offset, szByte);
 }
 
-void func_0207cd6c(void *a0, s32 a1, s32 a2) {
-    GXS_LoadBG1Scr(a0, a1, a2);
+void DoTransfer2dBG1ScrSub(void *pSrc, s32 offset, s32 szByte) {
+    GXS_LoadBG1Scr(pSrc, offset, szByte);
 }
 
-void func_0207cd60(struct Unk020d467c *a0, s32 a1, s32 a2) {
-    GXS_LoadBG2Scr(a0, a1, a2);
+void DoTransfer2dBG2ScrSub(struct Unk020d467c *pSrc, s32 offset, s32 szByte) {
+    GXS_LoadBG2Scr(pSrc, offset, szByte);
 }
 
-void func_0207cd54(void *a0, s32 a1, s32 a2) {
-    GXS_LoadBG3Scr(a0, a1, a2);
+void DoTransfer2dBG3ScrSub(void *pSrc, s32 offset, s32 szByte) {
+    GXS_LoadBG3Scr(pSrc, offset, szByte);
 }
 
-void func_0207cd48(struct Unk020d467c *a0, s32 a1, s32 a2) {
-    GXS_LoadBG2Scr(a0, a1, a2);
+void DoTransfer2dBG2BmpSub(struct Unk020d467c *pSrc, s32 offset, s32 szByte) {
+    GXS_LoadBG2Scr(pSrc, offset, szByte);
 }
 
-void func_0207cd3c(void *a0, s32 a1, s32 a2) {
-    GXS_LoadBG3Scr(a0, a1, a2);
+void DoTransfer2dBG3BmpSub(void *pSrc, s32 offset, s32 szByte) {
+    GXS_LoadBG3Scr(pSrc, offset, szByte);
 }
 
-void func_0207cd30(void *a0, s32 a1, s32 a2) {
-    GXS_LoadOBJPltt(a0, a1, a2);
+void DoTransfer2dObjPlttSub(void *pSrc, s32 offset, s32 szByte) {
+    GXS_LoadOBJPltt(pSrc, offset, szByte);
 }
 
-void func_0207cd24(void *a0, s32 a1, s32 a2) {
-    GXS_LoadBGPltt(a0, a1, a2);
+void DoTransfer2dBGPlttSub(void *pSrc, s32 offset, s32 szByte) {
+    GXS_LoadBGPltt(pSrc, offset, szByte);
 }
 
-void func_0207ccf4(void *a0, s32 a1, s32 a2) {
+void DoTransfer2dObjExtPlttSub(void *pSrc, s32 offset, s32 szByte) {
     GXS_BeginLoadOBJExtPltt();
-    GXS_LoadOBJExtPltt(a0, a1, a2);
+    GXS_LoadOBJExtPltt(pSrc, offset, szByte);
     GXS_EndLoadOBJExtPltt();
 }
 
-void func_0207ccc4(void *a0, s32 a1, s32 a2) {
+void DoTransfer2dBGExtPlttSub(void *pSrc, s32 offset, s32 szByte) {
     GXS_BeginLoadBGExtPltt();
-    GXS_LoadBGExtPltt(a0, a1, a2);
+    GXS_LoadBGExtPltt(pSrc, offset, szByte);
     GXS_EndLoadBGExtPltt();
 }
 
-void func_0207ccb8(void *a0, s32 a1, s32 a2) {
-    GXS_LoadOAM(a0, a1, a2);
+void DoTransfer2dObjOamSub(void *pSrc, s32 offset, s32 szByte) {
+    GXS_LoadOAM(pSrc, offset, szByte);
 }
 
-void func_0207ccac(void *a0, s32 a1, s32 a2) {
-    GXS_LoadOBJ(a0, a1, a2);
+void DoTransfer2dObjCharSub(void *pSrc, s32 offset, s32 szByte) {
+    GXS_LoadOBJ(pSrc, offset, szByte);
 }
 
 void DoTransfer_(NNSGfdVramTransferTask *a0) {

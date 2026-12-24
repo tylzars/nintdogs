@@ -1,5 +1,5 @@
 #include "code_0207c8fc.h"
 
-s32 func_0207c8fc(void) {
+s32 NNS_GfdFreeFrmPlttVram(void) {
     return 0;
 }

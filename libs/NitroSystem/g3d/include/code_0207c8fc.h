@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-s32 func_0207c8fc(void);
+s32 NNS_GfdFreeFrmPlttVram(void);
