@@ -86,18 +86,6 @@ struct Unk02102080Y {
 extern u16 data_021458e4[];
 extern u16 data_021458ec[];
 extern u16 data_021458f4[];
-extern u8 data_02145930[];
-extern u8 data_02145948[];
-extern u8 data_02145960[];
-extern u8 data_02145978[];
-extern u8 data_02145998[];
-extern u8 data_021459b4[];
-extern u8 data_021459d0[];
-extern u8 data_021459f0[];
-extern u8 data_02145a0c[];
-extern u8 data_02145a18[];
-extern u8 data_02145a24[];
-extern u8 data_02145a34[];
 
 void func_021018d0(struct Unk021018d0Y *a0);
 void func_02101b7c(void);

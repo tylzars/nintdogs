@@ -55,9 +55,49 @@
 #include "main/data_0212c9dc.h"
 
 struct Unk02158ac8 data_02158ac8;
-char *data_02140d40[9] = {"HO0", "HO1", "HO2", "HO3", "HO4", "HO5", "HO6", "HO7", "HO8"};
-char *data_02140d64[9] = {"ninview.narc",  "gametitle.narc", "contact.narc", "compe.narc",  "ogtest.narc",
-                          "eyecatch.narc", "objtest.narc",   "agility.narc", "dogshow.narc"};
+char data_02140c98[] = "O_F";
+char data_02140ce0[] = "contact.narc";
+char data_02140cf0[] = "objtest.narc";
+char data_02140c68[] = "O_G";
+char data_02140c90[] = "O_A";
+char data_02140d00[] = "agility.narc";
+char data_02140c58[] = "M_C";
+char data_02140c9c[] = "W_C";
+char data_02140c70[] = "O_H";
+char data_02140c5c[] = "HO2";
+char data_02140c54[] = "HO8";
+char data_02140cb4[] = "O_D";
+char data_02140cb0[] = "M_D";
+char data_02140cac[] = "W_A";
+char data_02140ca8[] = "HO0";
+char data_02140ca4[] = "O_E";
+char data_02140d20[] = "eyecatch.narc";
+char data_02140cb8[] = "compe.narc";
+char data_02140d30[] = "gametitle.narc";
+char data_02140c94[] = "W_D";
+char data_02140cc4[] = "ogtest.narc";
+char data_02140c8c[] = "M_A";
+char data_02140c6c[] = "O_B";
+char data_02140c84[] = "O_C";
+char data_02140c80[] = "HO1";
+char data_02140c7c[] = "HO6";
+char data_02140c78[] = "HO4";
+char data_02140ca0[] = "W_B";
+char data_02140cd0[] = "ninview.narc";
+char data_02140c74[] = "HO3";
+char data_02140d10[] = "dogshow.narc";
+char data_02140c64[] = "HO7";
+char data_02140c60[] = "HO5";
+char *data_02140d40[9] = {data_02140ca8, data_02140c80, data_02140c5c, data_02140c74, data_02140c78,
+                          data_02140c60, data_02140c7c, data_02140c64, data_02140c54};
+char data_02140c88[] = "M_B";
+char *data_02140d88[16] = {
+    data_02140c90, data_02140c8c, data_02140c88, data_02140c58, data_02140cb0, data_02140cac,
+    data_02140ca0, data_02140c9c, data_02140c94, data_02140c6c, data_02140c84, data_02140cb4,
+    data_02140ca4, data_02140c98, data_02140c68, data_02140c70,
+};
+char *data_02140d64[9] = {data_02140cd0, data_02140d30, data_02140ce0, data_02140cb8, data_02140cc4,
+                          data_02140d20, data_02140cf0, data_02140d00, data_02140d10};
 
 void func_020c77e0(void *a0, s32 a1) {
     NNSiFndArchiveHeader *v7;
@@ -236,12 +276,13 @@ void *func_020c739c(struct Unk0207d42cB **a0, s32 a1) {
 
     v1 = 0;
     v2 = 0;
-    if (a1 != 0x1b) {
-        if (a1 == 0x1f) {
+    switch (a1) {
+        case 0x1b:
+            v2 = "/Field/Kennel_1.nsbca";
+            break;
+        case 0x1f:
             v2 = "/Field/Fld_Room9.nsbca";
-        }
-    } else {
-        v2 = "/Field/Kennel_1.nsbca";
+            break;
     }
     if (v2) {
         v1 = 0;
@@ -286,58 +327,12 @@ void func_020c729c(u8 *a0, s32 a1, s32 a2, s32 a3) {
     a0[4] = a0[4] + a3;
 }
 
-char data_02140c58[] = "M_C";
-char data_02140c68[] = "O_G";
-char data_02140c6c[] = "O_B";
-char data_02140c70[] = "O_H";
-char data_02140c84[] = "O_C";
-char data_02140c88[] = "M_B";
-char data_02140c8c[] = "M_A";
-char data_02140c90[] = "O_A";
-char data_02140c94[] = "W_D";
-char data_02140c98[] = "O_F";
-char data_02140c9c[] = "W_C";
-char data_02140ca0[] = "W_B";
-char data_02140ca4[] = "O_E";
-char data_02140cac[] = "W_A";
-char data_02140cb0[] = "M_D";
-char data_02140cb4[] = "O_D";
-char *data_02140d88[16] = {
-    data_02140c90, data_02140c8c, data_02140c88, data_02140c58, data_02140cb0, data_02140cac,
-    data_02140ca0, data_02140c9c, data_02140c94, data_02140c6c, data_02140c84, data_02140cb4,
-    data_02140ca4, data_02140c98, data_02140c68, data_02140c70,
-};
-u8 data_02140dc8[] = "/NPC/kenneldog_%d_2.dog";
-u8 data_02140de0[] = "/NPC/kenneldog_%d.sci";
-u8 data_02140df8[] = "/NPC/npcdog_%d_%d.dog";
-u8 data_02140e10[] = "NDI";
-u8 data_02140e14[] = "%s";
-u8 data_02140e18[] = "/DogIconArc/%s.narc";
-u8 data_02140e2c[] = "%s:%s.bncl";
-u8 data_02140e38[] = "%s:%s.nce.bncd";
-u8 data_02140e48[] = "%s:%s.NCLR";
-u8 data_02140e54[] = "FCE";
-u8 data_02140e58[] = "/OwnerIcon/%s.narc";
-u8 data_02140e6c[] = "%s:%s.bncl";
-u8 data_02140e78[] = "%s:fs_%s.nce.bncd";
-u8 data_02140e8c[] = "%s:fs_%s.NCLR";
-u8 data_02140e9c[] = "/Debug/col_b.nsbmd";
-u8 data_02140eb0[] = "/Debug/col_a.nsbmd";
-u8 data_02140ec4[] = "DKP:%s";
-u8 data_02140ecc[] = "/Dog/Anm/Keep.narc";
-u8 data_02140ee0[] = "DKP";
-u8 data_02140ee4[] = "/Dog/Model/Tan_model.nsbmd";
-u8 data_02140f00[] = "/Shadow/Dg_shadow.nsbmd";
-u8 data_02140f18[] = "/Dog/Anm/Load/%s.nsbca";
-u8 data_02140f30[] = "%s";
-u8 data_02140f34[] = "/DogArc/%s.narc";
-
 void func_020c722c(u8 *a0, s32 a1, s32 a2, s32 a3) {
     u8 b0[16];
 
-    func_0205ece8(b0, 0x10, data_02140f30, data_02130384[a2].mUnk_00);
+    func_0205ece8(b0, 0x10, "%s", data_02130384[a2].mUnk_00);
     b0[4] = b0[4] + a3;
-    func_0205ece8(a0, a1, data_02140f34, b0);
+    func_0205ece8(a0, a1, "/DogArc/%s.narc", b0);
 }
 
 void *func_020c7184(struct Unk0207d42cB **a0, s32 a1) {
@@ -347,7 +342,7 @@ void *func_020c7184(struct Unk0207d42cB **a0, s32 a1) {
     u8 b0[128];
     FSFile b128;
 
-    func_0205ece8(b0, 0x80, data_02140f18, data_0212c9dc[a1].mUnk_00);
+    func_0205ece8(b0, 0x80, "/Dog/Anm/Load/%s.nsbca", data_0212c9dc[a1].mUnk_00);
     v1 = 0;
     InitFile(&b128);
     if (FS_OpenFile(&b128, b0) != 0) {
@@ -366,7 +361,7 @@ NNSG3dResFileHeader *func_020c710c(struct Unk0207d42cB **a0) {
     struct Unk020c7020Z b0;
     enum { K0 } v3;
 
-    v3 = (s32) data_02140f00;
+    v3 = (s32) "/Shadow/Dg_shadow.nsbmd";
     v1 = 0;
     InitFile(&b0.mUnk_00);
     if (FS_OpenFile(&b0.mUnk_00, (u8 *) v3) != 0) {
@@ -384,7 +379,7 @@ void *func_020c7094(struct Unk0207d42cB **a0) {
     struct Unk020c7020Z b0;
     enum { K0 } v3;
 
-    v3 = (s32) data_02140ee4;
+    v3 = (s32) "/Dog/Model/Tan_model.nsbmd";
     v1 = 0;
     InitFile(&b0.mUnk_00);
     if (FS_OpenFile(&b0.mUnk_00, (u8 *) v3) != 0) {
@@ -439,8 +434,8 @@ void func_020c6edc(s32 *a0) {
     s32 v3;
     FSFile b0;
 
-    v5 = (s32) data_02140ecc;
-    v6 = (s32) data_02140ee0;
+    v5 = (s32) "/Dog/Anm/Keep.narc";
+    v6 = (s32) "DKP";
     v1 = 0;
     InitFile(&b0);
     if (FS_OpenFile(&b0, (u8 *) v5) != 0) {
@@ -460,7 +455,7 @@ void func_020c6edc(s32 *a0) {
 void *func_020c6ea0(u8 *a0) {
     u8 b0[68];
 
-    func_0205ece8(b0, 0x40, data_02140ec4, a0);
+    func_0205ece8(b0, 0x40, "DKP:%s", a0);
     return GetFileEntryByIndex(func_0207e0d0(b0), 0);
 }
 
@@ -479,7 +474,7 @@ NNSG3dResFileHeader *func_020c6df0(struct Unk0207d42cB **a0) {
     struct Unk020c7020Z b0;
     enum { K0 } v3;
 
-    v3 = (s32) data_02140eb0;
+    v3 = (s32) "/Debug/col_a.nsbmd";
     v1 = 0;
     InitFile(&b0.mUnk_00);
     if (FS_OpenFile(&b0.mUnk_00, (u8 *) v3) != 0) {
@@ -497,7 +492,7 @@ NNSG3dResFileHeader *func_020c6d78(struct Unk0207d42cB **a0) {
     struct Unk020c7020Z b0;
     enum { K0 } v3;
 
-    v3 = (s32) data_02140e9c;
+    v3 = (s32) "/Debug/col_b.nsbmd";
     v1 = 0;
     InitFile(&b0.mUnk_00);
     if (FS_OpenFile(&b0.mUnk_00, (u8 *) v3) != 0) {
@@ -520,8 +515,8 @@ s32 func_020c6c18(NNSFndHeapHandle a0, s32 a1, struct Unk02123cfc_108 *a2) {
     FSFile b68;
 
     v1 = data_02140d88[a1];
-    v2 = data_02140e54;
-    func_0205ece8(b4, 0x40, data_02140e58, v1);
+    v2 = "FCE";
+    func_0205ece8(b4, 0x40, "/OwnerIcon/%s.narc", v1);
     v3 = 0;
     a2->mUnk_00 = (NNSG2dBinaryFileHeader *) v3;
     a2->mUnk_04 = (Unk02085d14 *) v3;
@@ -538,11 +533,11 @@ s32 func_020c6c18(NNSFndHeapHandle a0, s32 a1, struct Unk02123cfc_108 *a2) {
         }
         FS_CloseFile(&b68);
     }
-    func_0205ece8(b4, 0x40, data_02140e6c, v2, v1);
+    func_0205ece8(b4, 0x40, "%s:%s.bncl", v2, v1);
     a2->mUnk_00 = func_0207e0d0(b4);
-    func_0205ece8(b4, 0x40, data_02140e78, v2, v1);
+    func_0205ece8(b4, 0x40, "%s:fs_%s.nce.bncd", v2, v1);
     a2->mUnk_04 = func_0207e0d0(b4);
-    func_0205ece8(b4, 0x40, data_02140e8c, v2, v1);
+    func_0205ece8(b4, 0x40, "%s:fs_%s.NCLR", v2, v1);
     a2->mUnk_08 = func_02006b68(func_0207e0d0(b4));
     return ArchiveUnload(v3);
 }
@@ -557,10 +552,10 @@ void func_020c6a7c(NNSFndHeapHandle a0, s32 a1, s32 a2, struct Unk02123cfc_108 *
     u8 b10[64];
     struct Unk020c7020Z b76;
 
-    v1 = data_02140e10;
-    func_0205ece8(b4, 6, data_02140e14, data_02130384[a1].mUnk_00);
+    v1 = "NDI";
+    func_0205ece8(b4, 6, "%s", data_02130384[a1].mUnk_00);
     b4[4] = b4[4] + a2;
-    func_0205ece8(b10, 0x40, data_02140e18, b4);
+    func_0205ece8(b10, 0x40, "/DogIconArc/%s.narc", b4);
     v2 = 0;
     a3->mUnk_00 = (NNSG2dBinaryFileHeader *) v2;
     a3->mUnk_04 = (Unk02085d14 *) v2;
@@ -577,11 +572,11 @@ void func_020c6a7c(NNSFndHeapHandle a0, s32 a1, s32 a2, struct Unk02123cfc_108 *
         }
         FS_CloseFile(&b76.mUnk_00);
     }
-    func_0205ece8(b10, 0x40, data_02140e2c, v1, b4);
+    func_0205ece8(b10, 0x40, "%s:%s.bncl", v1, b4);
     a3->mUnk_00 = func_0207e0d0(b10);
-    func_0205ece8(b10, 0x40, data_02140e38, v1, b4);
+    func_0205ece8(b10, 0x40, "%s:%s.nce.bncd", v1, b4);
     a3->mUnk_04 = func_0207e0d0(b10);
-    func_0205ece8(b10, 0x40, data_02140e48, v1, b4);
+    func_0205ece8(b10, 0x40, "%s:%s.NCLR", v1, b4);
     a3->mUnk_08 = func_02006b68(func_0207e0d0(b10));
     ArchiveUnload(v2);
 }
@@ -594,7 +589,7 @@ struct Unk020cf098 *func_020c69a0(s32 *a0, s32 a1) {
     FSFile b68;
 
     v2 = &data_02131354[(s16) a1];
-    func_0205ece8(b4, 0x40, data_02140df8, v2->mUnk_00, v2->mUnk_02);
+    func_0205ece8(b4, 0x40, "/NPC/npcdog_%d_%d.dog", v2->mUnk_00, v2->mUnk_02);
     v3 = 0;
     InitFile(&b68);
     if (FS_OpenFile(&b68, b4) != 0) {
@@ -620,7 +615,7 @@ void func_020c6858(struct Unk020cf098 **a0, u8 (**a1)[0x13c], s32 *a2, s32 a3) {
     const struct Unk020c6858Z *v1;
 
     v1 = &data_02131330[(s16) a3];
-    func_0205ece8(b0, 0x40, data_02140dc8, a3);
+    func_0205ece8(b0, 0x40, "/NPC/kenneldog_%d_2.dog", a3);
     v2 = 0;
     InitFile(&b64);
     if (FS_OpenFile(&b64, b0) != 0) {
@@ -633,7 +628,7 @@ void func_020c6858(struct Unk020cf098 **a0, u8 (**a1)[0x13c], s32 *a2, s32 a3) {
     v2->mUnk_66 = v1->mUnk_04;
     func_020d01e0(v2);
     *a0 = v2;
-    func_0205ece8(b0, 0x40, data_02140de0, a3);
+    func_0205ece8(b0, 0x40, "/NPC/kenneldog_%d.sci", a3);
     v4 = 0;
     InitFile(&b132);
     if (FS_OpenFile(&b132, b0) != 0) {

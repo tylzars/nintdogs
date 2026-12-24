@@ -63,15 +63,11 @@
 #include "main/code_02102e30.h"
 #include "main/code_020ee564.h"
 
-u16 data_021449a0[4] = {1, 6, 0xffff, 0};
-u16 data_021449a8[4] = {0, 5, 0xffff, 0};
-u16 data_021449b0[4] = {4, 9, 0xffff, 0};
-u16 data_021449b8[4] = {2, 7, 0xffff, 0};
 u16 data_021449c0[4] = {3, 8, 0xffff, 0};
-u8 data_02144a48[16] = "/mainMenu.bnbl";
-u8 data_02144a58[16] = "/mainMenu.bncl";
-u8 data_02144a68[28] = "/fs_mainMenu_obj.nce.bncd";
-u8 data_02144a84[24] = "/fs_mainMenu_obj.NCLR";
+u16 data_021449b8[4] = {2, 7, 0xffff, 0};
+u16 data_021449b0[4] = {4, 9, 0xffff, 0};
+u16 data_021449a8[4] = {0, 5, 0xffff, 0};
+u16 data_021449a0[4] = {1, 6, 0xffff, 0};
 
 void func_020efe44(struct Unk020efe44 *a0) {
     NNSG2dBinaryFileHeader *v1;
@@ -83,10 +79,10 @@ void func_020efe44(struct Unk020efe44 *a0) {
     a0->mUnk_1d0 = 0;
     a0->mUnk_1d4 = 0x1000;
     func_020ff1b4(0xd);
-    v1 = func_020ff0dc(0xd, data_02144a48);
-    v2 = func_020ff0dc(0xd, data_02144a58);
-    v3 = func_020ff0dc(0xd, data_02144a68);
-    v4 = func_020ff0dc(0xd, data_02144a84);
+    v1 = func_020ff0dc(0xd, (u8 *) "/mainMenu.bnbl");
+    v2 = func_020ff0dc(0xd, (u8 *) "/mainMenu.bncl");
+    v3 = func_020ff0dc(0xd, (u8 *) "/fs_mainMenu_obj.nce.bncd");
+    v4 = func_020ff0dc(0xd, (u8 *) "/fs_mainMenu_obj.NCLR");
     func_0210350c(2, v1);
     func_02103540(2, v2);
     func_0210334c(2, v3);

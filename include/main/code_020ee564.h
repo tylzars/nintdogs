@@ -6,10 +6,6 @@ struct Unk0207d42cB;
 struct Unk02145f98B;
 struct Unk0215a028;
 
-extern u8 data_02144904[];
-extern u8 data_02144918[];
-extern u8 data_02144930[];
-
 void func_020ee564(void);
 void func_020ee6cc(void);
 void func_020ee810(void);

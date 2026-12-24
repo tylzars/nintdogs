@@ -99,9 +99,9 @@
 
 u16 data_02144874[2] = {4, 0xffff};
 u16 data_02144878[2] = {1, 0xffff};
-u16 data_0214487c[2] = {0, 0xffff};
-u16 data_02144880[2] = {3, 0xffff};
 u16 data_02144884[2] = {2, 0xffff};
+u16 data_02144880[2] = {3, 0xffff};
+u16 data_0214487c[2] = {0, 0xffff};
 u16 data_02144888[6] = {0, 1, 2, 3, 4, 0xffff};
 struct Unk021448c8 data_021448c8[5] = {{9, 4, 0x580}, {8, 3, 0x581}, {7, 2, 0x582}, {6, 1, 0x583}, {5, 0, 0x584}};
 
@@ -288,10 +288,6 @@ void func_020ef118(struct Unk020efe44 *a0) {
     func_020ef7b8(a0);
 }
 
-u8 data_02144904[20] = "/ht_map_bg_00.NCLR";
-u8 data_02144918[20] = "/ht_map_bg_00.NCGR";
-u8 data_02144930[20] = "/ht_map_bg_00.NSCR";
-
 void func_020ef114(void) {}
 
 void func_020ef110(void) {}
@@ -300,7 +296,8 @@ void func_020ef098(s32 *a0) {
     *a0 = 0;
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_838 = 3;
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 0;
-    func_020ed458(0x2b, data_02144904, data_02144918, (u8 *) "", data_02144930);
+    func_020ed458(0x2b, (u8 *) "/ht_map_bg_00.NCLR", (u8 *) "/ht_map_bg_00.NCGR", (u8 *) "",
+                  (u8 *) "/ht_map_bg_00.NSCR");
     func_020f4b0c();
     func_02003d80(0x10);
 }

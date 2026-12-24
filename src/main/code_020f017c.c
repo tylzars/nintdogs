@@ -75,11 +75,6 @@ struct Unk02145f98B data_02144a9c = {0,
                                      (s32(*)()) func_020f0180,
                                      (s32(*)()) func_020f017c};
 
-u8 data_02144ad0[16] = "/note01.NCLR";
-u8 data_02144ae0[16] = "/note01.NCGR";
-
-u8 data_02144af4[16] = "/note01_nsc.bin";
-
 void func_020f01e8(void) {
     s32 v1;
 
@@ -93,7 +88,7 @@ void func_020f01e8(void) {
 }
 
 void func_020f01a8(void) {
-    func_020ed458(0, data_02144ad0, data_02144ae0, (u8 *) "", data_02144af4);
+    func_020ed458(0, (u8 *) "/note01.NCLR", (u8 *) "/note01.NCGR", (u8 *) "", (u8 *) "/note01_nsc.bin");
 }
 
 void func_020f01a4(void) {}

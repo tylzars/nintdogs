@@ -49,15 +49,6 @@
 #include "screen_data_unpack.h"
 #include "main/code_020f7694.h"
 
-u8 data_02144e2c[16] = "/script.bnbl";
-u8 data_02144e3c[16] = "/script.bncl";
-u8 data_02144e4c[20] = "/script.nce.bncd";
-u8 data_02144e60[16] = "/script.NCLR";
-u8 data_02144e70[16] = "/script.NCLR";
-u8 data_02144e80[16] = "/bg_script.NCGR";
-
-u8 data_02144e94[16] = "/bg_script.NSCR";
-
 void func_020f8248(struct Unk020f8248Z *a0) {
     NNSG2dBinaryFileHeader *v1;
     NNSG2dBinaryFileHeader *v2;
@@ -67,10 +58,10 @@ void func_020f8248(struct Unk020f8248Z *a0) {
 
     func_020ff1b4(9);
     func_020f9a28();
-    v1 = func_020ff0dc(9, data_02144e2c);
-    v2 = func_020ff0dc(9, data_02144e3c);
-    v3 = func_020ff0dc(9, data_02144e4c);
-    v4 = func_020ff0dc(9, data_02144e60);
+    v1 = func_020ff0dc(9, (u8 *) "/script.bnbl");
+    v2 = func_020ff0dc(9, (u8 *) "/script.bncl");
+    v3 = func_020ff0dc(9, (u8 *) "/script.nce.bncd");
+    v4 = func_020ff0dc(9, (u8 *) "/script.NCLR");
     func_0210350c(2, v1);
     func_02103540(2, v2);
     func_0210334c(2, v3);
@@ -86,7 +77,7 @@ void func_020f8248(struct Unk020f8248Z *a0) {
     func_020fa340();
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_838 = 1;
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 1;
-    func_020ed458(9, data_02144e70, data_02144e80, (u8 *) "", data_02144e94);
+    func_020ed458(9, (u8 *) "/script.NCLR", (u8 *) "/bg_script.NCGR", (u8 *) "", (u8 *) "/bg_script.NSCR");
     func_020fa2b0(1);
     func_020ed59c(2, 2, 5);
     a0->mUnk_00 = 0;

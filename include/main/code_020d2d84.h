@@ -29,6 +29,8 @@ struct Unk020d3bb0D {
 extern const u16 data_02130f9c;
 extern const u16 data_02130fa0;
 extern const u16 data_02130fa4;
+extern const volatile u16 data_02130fa8;
+extern const volatile u16 data_02130fac;
 extern const u8 data_02130f94[];
 
 s32 func_020d3bb0(struct Unk0209d90cW *a0);

@@ -57,22 +57,9 @@
 #include "main/code_02100c38.h"
 #include "main/code_02115084.h"
 
-u16 data_021458e4[4] = {1, 4, 8, 0xffff};
-u16 data_021458ec[4] = {0, 3, 7, 0xffff};
 u16 data_021458f4[4] = {2, 5, 9, 0xffff};
-u8 data_02145930[24] = "/ht_dogSelect_00.bnbl";
-u8 data_02145948[24] = "/ht_dogSelect_00.bncl";
-u8 data_02145960[24] = "/ht_dogSelect_00.bnll";
-u8 data_02145978[32] = "/ht_dogSelect_obj_00.nce.bncd";
-u8 data_02145998[28] = "/ht_dogSelect_obj_00.NCLR";
-u8 data_021459b4[28] = "/ht_dogSelect_bg_00.NCLR";
-u8 data_021459d0[28] = "/ht_dogSelect_bg_00.NCGR";
-
-u8 data_021459f0[28] = "/ht_dogSelect_bg_00.NSCR";
-u8 data_02145a0c[12] = "/keep.bnbl";
-u8 data_02145a18[12] = "/keep.bncl";
-u8 data_02145a24[16] = "/keep.nce.bncd";
-u8 data_02145a34[12] = "/keep.NCLR";
+u16 data_021458ec[4] = {0, 3, 7, 0xffff};
+u16 data_021458e4[4] = {1, 4, 8, 0xffff};
 
 void func_02102340(s32 a0, struct Unk0215a028 *a1) {
     NNSG2dBinaryFileHeader *v1;
@@ -84,10 +71,10 @@ void func_02102340(s32 a0, struct Unk0215a028 *a1) {
     struct Unk02102340Z *v7;
     struct Unk02102340Z *v8;
 
-    v1 = func_020ff0dc(a0, data_02145a0c);
-    v2 = func_020ff0dc(a0, data_02145a18);
-    v3 = func_020ff0dc(a0, data_02145a24);
-    v4 = func_020ff0dc(a0, data_02145a34);
+    v1 = func_020ff0dc(a0, (u8 *) "/keep.bnbl");
+    v2 = func_020ff0dc(a0, (u8 *) "/keep.bncl");
+    v3 = func_020ff0dc(a0, (u8 *) "/keep.nce.bncd");
+    v4 = func_020ff0dc(a0, (u8 *) "/keep.NCLR");
     v5 = (struct Unk02102340Z *) &((struct Unk020edfdc *) &data_02159eb4->mUnk_1dec)->mUnk_7bc;
     if (v1 == 0) {
         v5->mUnk_04 = 0;
@@ -389,11 +376,11 @@ void func_021018d0(struct Unk021018d0Y *a0) {
     v15->mUnk_00 = 1;
     v15->mUnk_04 = -1;
     func_020ff1b4(0xf);
-    v1 = func_020ff0dc(0xf, data_02145930);
-    v2 = func_020ff0dc(0xf, data_02145948);
-    v3 = func_020ff0dc(0xf, data_02145960);
-    v4 = func_020ff0dc(0xf, data_02145978);
-    v5 = func_020ff0dc(0xf, data_02145998);
+    v1 = func_020ff0dc(0xf, (u8 *) "/ht_dogSelect_00.bnbl");
+    v2 = func_020ff0dc(0xf, (u8 *) "/ht_dogSelect_00.bncl");
+    v3 = func_020ff0dc(0xf, (u8 *) "/ht_dogSelect_00.bnll");
+    v4 = func_020ff0dc(0xf, (u8 *) "/ht_dogSelect_obj_00.nce.bncd");
+    v5 = func_020ff0dc(0xf, (u8 *) "/ht_dogSelect_obj_00.NCLR");
     func_0210350c(2, v1);
     func_02103540(2, v2);
     func_021034d8(2, v3);
@@ -401,7 +388,8 @@ void func_021018d0(struct Unk021018d0Y *a0) {
     func_021032f0(2, v5);
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_838 = 3;
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 0;
-    func_020ed458(0xf, data_021459b4, data_021459d0, (u8 *) "", data_021459f0);
+    func_020ed458(0xf, (u8 *) "/ht_dogSelect_bg_00.NCLR", (u8 *) "/ht_dogSelect_bg_00.NCGR", (u8 *) "",
+                  (u8 *) "/ht_dogSelect_bg_00.NSCR");
     v6 = 0;
     v7 = a0->mUnk_04;
     v8 = 0;

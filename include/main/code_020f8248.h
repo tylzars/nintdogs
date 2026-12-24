@@ -38,12 +38,4 @@ struct Unk020f87f4Y {
     /* 5028 */ struct Unk020f87f4Z mUnk_5028;
 };
 
-extern u8 data_02144e2c[];
-extern u8 data_02144e3c[];
-extern u8 data_02144e4c[];
-extern u8 data_02144e60[];
-extern u8 data_02144e70[];
-extern u8 data_02144e80[];
-extern u8 data_02144e94[];
-
 void func_020f8248(struct Unk020f8248Z *a0);

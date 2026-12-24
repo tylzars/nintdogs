@@ -26,8 +26,6 @@
 #include "main/code_020d44f4.h"
 #include "main/code_020d4d94.h"
 
-const u8 data_02130f94[2] = {14, 13};
-
 struct Unk020d3bb0M {
     /* 0 */ s16 mUnk_00;
     /* 2 */ s16 mUnk_02;
@@ -225,16 +223,8 @@ s32 func_020d3bb0(struct Unk0209d90cW *a0) {
 
                         v34 = (&a0->mUnk_60)[v31];
                         v35 = func_020cbc18((struct Unk020cb9f8 *) (a0->mUnk_88), (&b48.mUnk_08)[v31]);
-                        {
-                            struct Unk020d2d84 b97 = {0x5020};
-
-                            b92 = b97;
-                        }
-                        {
-                            struct Unk020d2d84 b98 = {0x1008};
-
-                            b93 = b98;
-                        }
+                        b92.mUnk_00 = data_02130fa8;
+                        b93.mUnk_00 = data_02130fac;
                         v37 = data_02130f94[v31];
                         *(u16 *) (b36) = v37 | ((v37 << 0xc) | (v37 << 8) | (v37 << 4));
                         MIi_CpuClear16(*(u16 *) b36, v34->mUnk_00, v34->mUnk_10);
@@ -287,10 +277,6 @@ s32 func_020d3bb0(struct Unk0209d90cW *a0) {
     a0->mUnk_7a = 0xffff;
     return 1;
 }
-
-const u16 data_02130f9c = 0x5048;
-const u16 data_02130fa0 = 0x5040;
-const u16 data_02130fa4 = 0x1008;
 
 s32 func_020d3b58(void) {
     s32 v1;
@@ -700,4 +686,10 @@ void func_020d2d84(void) {
     }
 }
 
+const volatile u16 data_02130fa8 = 0x5020;
+const u16 data_02130fa4 = 0x1008;
+const u16 data_02130fa0 = 0x5040;
+const u16 data_02130f9c = 0x5048;
 const u16 data_02130f98 = 0x5048;
+const u8 data_02130f94[2] = {14, 13};
+const volatile u16 data_02130fac = 0x1008;

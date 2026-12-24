@@ -74,30 +74,6 @@ struct Unk02158ac4 {
 };
 
 extern char *data_02140d88[];
-extern u8 data_02140dc8[];
-extern u8 data_02140de0[];
-extern u8 data_02140df8[];
-extern u8 data_02140e10[];
-extern u8 data_02140e14[];
-extern u8 data_02140e18[];
-extern u8 data_02140e2c[];
-extern u8 data_02140e38[];
-extern u8 data_02140e48[];
-extern u8 data_02140e54[];
-extern u8 data_02140e58[];
-extern u8 data_02140e6c[];
-extern u8 data_02140e78[];
-extern u8 data_02140e8c[];
-extern u8 data_02140e9c[];
-extern u8 data_02140eb0[];
-extern u8 data_02140ec4[];
-extern u8 data_02140ecc[];
-extern u8 data_02140ee0[];
-extern u8 data_02140ee4[];
-extern u8 data_02140f00[];
-extern u8 data_02140f18[];
-extern u8 data_02140f30[];
-extern u8 data_02140f34[];
 extern struct Unk02158ac4 *data_02158ac4;
 
 void func_020c665c(void);

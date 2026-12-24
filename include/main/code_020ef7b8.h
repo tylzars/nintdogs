@@ -50,15 +50,6 @@ extern u16 data_021449a8[];
 extern u16 data_021449b0[];
 extern u16 data_021449b8[];
 extern u16 data_021449c0[];
-extern u8 data_02144a48[];
-extern u8 data_02144a58[];
-extern u8 data_02144a68[];
-extern u8 data_02144a84[];
-extern u8 data_02144ad0[];
-extern u8 data_02144ae0[];
-extern u8 data_02144af4[];
-extern u8 data_02144b50[];
-extern u8 data_02144b64[];
 
 void func_020efccc(struct Unk020efe44 *a0);
 void func_020efe44(struct Unk020efe44 *a0);
@@ -153,16 +144,4 @@ struct Unk020f107cX {
     /* 8 */ s32 pad_08[1];
 };
 
-extern u8 data_02144b7c[];
-extern u8 data_02144b8c[];
-extern u8 data_02144b9c[];
-extern u8 data_02144bac[];
-extern u8 data_02144bc0[];
-extern u8 data_02144bd0[];
-extern u8 data_02144be4[];
-extern u8 data_02144bf8[];
-extern u8 data_02144c10[];
-extern u8 data_02144c60[];
-extern u8 data_02144c74[];
-extern u8 data_02144c88[];
 extern struct Unk02159eb8 *data_02159eb8;

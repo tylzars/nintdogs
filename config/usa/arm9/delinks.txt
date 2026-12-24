@@ -3208,6 +3208,8 @@ src/main/code_020c665c.c:
 // provisional: file name and boundaries
 src/main/code_020c6858.c:
     .text       start:0x020c6858 end:0x020c78f4
+    .data       start:0x02140c54 end:0x0214101c
+    .bss        start:0x02158ac8 end:0x02158acc
 
 // provisional: file name and boundaries
 src/main/code_020c78f4.c:
@@ -3319,7 +3321,7 @@ src/main/code_020d21e4.c:
 // provisional: file name and boundaries
 src/main/code_020d2d84.c:
     .text       start:0x020d2d84 end:0x020d44f4
-    .rodata     start:0x02130f98 end:0x02130f9c
+    .rodata     start:0x02130f94 end:0x02130fb0
 
 // provisional: file name and boundaries
 src/main/code_020d44f4.c:
@@ -3505,22 +3507,27 @@ src/main/code_020ee564.c:
 // provisional: file name and boundaries
 src/main/code_020eeffc.c:
     .text       start:0x020eeffc end:0x020ef7b8
+    .data       start:0x02144874 end:0x021449a0
 
 // provisional: file name and boundaries
 src/main/code_020ef7b8.c:
     .text       start:0x020ef7b8 end:0x020f017c
+    .data       start:0x021449a0 end:0x02144a9c
 
 // provisional: file name and boundaries
 src/main/code_020f017c.c:
     .text       start:0x020f017c end:0x020f0254
+    .data       start:0x02144a9c end:0x02144b04
 
 // provisional: file name and boundaries
 src/main/code_020f0254.c:
     .text       start:0x020f0254 end:0x020f11f4
+    .data       start:0x02144b04 end:0x02144c2c
 
 // provisional: file name and boundaries
 src/main/code_020f11f4.c:
     .text       start:0x020f11f4 end:0x020f130c
+    .data       start:0x02144c2c end:0x02144ca0
 
 // provisional: file name and boundaries
 src/main/code_020f130c.c:
@@ -3565,6 +3572,8 @@ src/main/code_020f66a4.c:
 // provisional: file name and boundaries
 src/main/code_020f6cd8.c:
     .text       start:0x020f6cd8 end:0x020f7694
+    .data       start:0x02144dc8 end:0x02144df8
+    .bss        start:0x02159ec0 end:0x0215a008
 
 // provisional: file name and boundaries
 src/main/code_020f7694.c:
@@ -3573,6 +3582,7 @@ src/main/code_020f7694.c:
 // provisional: file name and boundaries
 src/main/code_020f8248.c:
     .text       start:0x020f8248 end:0x020f83fc
+    .data       start:0x02144e2c end:0x02144ea4
 
 // provisional: file name and boundaries
 src/main/code_020f83fc.c:
@@ -3604,10 +3614,12 @@ src/main/code_020fadd4.c:
 // provisional: file name and boundaries
 src/main/code_020fb160.c:
     .text       start:0x020fb160 end:0x020fb538
+    .data       start:0x02144fb4 end:0x02145014
 
 // provisional: file name and boundaries
 src/main/code_020fb538.c:
     .text       start:0x020fb538 end:0x020fb634
+    .data       start:0x02145014 end:0x02145068
 
 // provisional: file name and boundaries
 src/main/code_020fb634.c:
@@ -3642,6 +3654,7 @@ src/main/code_020fcfac.c:
 // provisional: file name and boundaries
 src/main/code_020fda08.c:
     .text       start:0x020fda08 end:0x020fe530
+    .data       start:0x021452a0 end:0x02145598
 
 // provisional: file name and boundaries
 src/main/code_020fe530.c:
@@ -3670,6 +3683,7 @@ src/main/code_02100c38.c:
 // provisional: file name and boundaries
 src/main/code_02100dd8.c:
     .text       start:0x02100dd8 end:0x021024a8
+    .data       start:0x021458e4 end:0x02145a40
 
 // provisional: file name and boundaries
 src/main/code_021024a8.c:

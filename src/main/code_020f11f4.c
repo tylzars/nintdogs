@@ -75,10 +75,6 @@ struct Unk02145f98B data_02144c2c = {0,
                                      (s32(*)()) func_020f11f8,
                                      (s32(*)()) func_020f11f4};
 
-u8 data_02144c60[20] = "/consoleStat.bnbl";
-u8 data_02144c74[20] = "/consoleStat.bncl";
-u8 data_02144c88[24] = "/consoleStat.nce.bncd";
-
 void func_020f1300(s32 a0, s32 a1) {
     func_020f6d34(a0, a1);
 }
@@ -88,9 +84,9 @@ void func_020f1294(void) {
     NNSG2dBinaryFileHeader *v2;
     void *v3;
 
-    v1 = func_020ff0dc(0, data_02144c60);
-    v2 = func_020ff0dc(0, data_02144c74);
-    v3 = func_020ff0dc(0, data_02144c88);
+    v1 = func_020ff0dc(0, (u8 *) "/consoleStat.bnbl");
+    v2 = func_020ff0dc(0, (u8 *) "/consoleStat.bncl");
+    v3 = func_020ff0dc(0, (u8 *) "/consoleStat.nce.bncd");
     func_0210350c(2, v1);
     func_02103540(2, v2);
     func_0210334c(2, v3);

@@ -49,10 +49,6 @@ struct Unk02144f7cB data_02144fb4 = {(s32(*)()) func_020fb42c, (s32(*)()) func_0
                                      (s32(*)()) func_020fb220, (s32(*)()) func_020fb21c, (s32(*)()) func_020fb204,
                                      (s32(*)()) func_020fb200, (s32(*)()) func_020fb160};
 
-u8 data_02144fd4[20] = "/count_number.bncl";
-u8 data_02144fe8[24] = "/count_number.nce.bncd";
-u8 data_02145000[20] = "/count_number.NCLR";
-
 void func_020fb42c(struct Unk020fb42c *a0) {
     NNSG2dBinaryFileHeader *v1;
     void *v2;
@@ -65,9 +61,9 @@ void func_020fb42c(struct Unk020fb42c *a0) {
 
     a0->mUnk_04 = 0;
     a0->mUnk_00 = 0;
-    v1 = func_020ff0dc(0, data_02144fd4);
-    v2 = func_020ff0dc(0, data_02144fe8);
-    v3 = func_020ff0dc(0, data_02145000);
+    v1 = func_020ff0dc(0, (u8 *) "/count_number.bncl");
+    v2 = func_020ff0dc(0, (u8 *) "/count_number.nce.bncd");
+    v3 = func_020ff0dc(0, (u8 *) "/count_number.NCLR");
     func_0210350c(0, 0);
     func_02103540(0, v1);
     func_0210334c(0, v2);

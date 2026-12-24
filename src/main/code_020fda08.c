@@ -40,9 +40,17 @@ u16 data_02145394[28] = {
     0x0,    0x0,    0x0,    0x0,    0x0,    0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0,
 };
 
-u8 *data_02145340[8] = {(u8 *) "/soft_keyboard_us",   (u8 *) "/soft_keyboard_us",  (u8 *) "/soft_keyboard_us",
-                        (u8 *) "/soft_keyboard_jp",   (u8 *) "/soft_keyboard_jp",  (u8 *) "/soft_keyboard_euro",
-                        (u8 *) "/soft_keyboard_mark", (u8 *) "/soft_keyboard_mark"};
+u8 data_021452c8[] = "/soft_keyboard_us";
+u8 data_021452dc[] = "/soft_keyboard_us";
+u8 data_021452a0[] = "/soft_keyboard_jp";
+u8 data_021452b4[] = "/soft_keyboard_jp";
+u8 data_021452f0[] = "/soft_keyboard_us";
+u8 data_02145318[] = "/soft_keyboard_mark";
+u8 data_0214532c[] = "/soft_keyboard_mark";
+u8 data_02145304[] = "/soft_keyboard_euro";
+
+u8 *data_02145340[8] = {data_021452c8, data_021452dc, data_021452f0, data_021452a0,
+                        data_021452b4, data_02145304, data_02145318, data_0214532c};
 
 struct Unk02145f98B data_02145360 = {0,
                                      'oard',

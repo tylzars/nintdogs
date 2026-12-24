@@ -48,12 +48,6 @@ struct Unk020fb66c {
 };
 
 extern struct Unk02144f7cB *data_02144f7c[];
-extern u8 data_02144fd4[];
-extern u8 data_02144fe8[];
-extern u8 data_02145000[];
-extern u8 data_02145034[];
-extern u8 data_02145044[];
-extern u8 data_02145058[];
 
 void func_020fadd4(void);
 void func_020fb008(void);

@@ -75,16 +75,6 @@ struct Unk02145f98B data_02144b1c = {0,
                                      (s32(*)()) func_020f029c,
                                      (s32(*)()) func_020f0254};
 
-u8 data_02144b7c[16] = "/item_list.bnbl";
-u8 data_02144b8c[16] = "/item_list.bncl";
-u8 data_02144b9c[16] = "/item_list.bnll";
-u8 data_02144bac[20] = "/item_list.nce.bncd";
-u8 data_02144bc0[16] = "/item_list.NCLR";
-u8 data_02144bd0[20] = "/item_list_bg.NCLR";
-u8 data_02144be4[20] = "/item_list_bg.NCGR";
-u8 data_02144bf8[24] = "/item_list_mask_bg.NSCR";
-u8 data_02144c10[28] = "/item_list_scroll_bg.NSCR";
-
 static inline void func_020f107c_inline(struct Unk020f107cX *a0) {
     u16 *v1 = (u16 *) a0;
 
@@ -147,18 +137,19 @@ void func_020f0cb4(struct Unk020f0cb4X *a0) {
     a0->mUnk_00 = func_020ff8a0(a0->mUnk_1c28.mUnk_00);
     func_020ff1b4(a0->mUnk_00);
     func_020ff1b4(0xb);
-    v3 = func_020ff0dc(0xb, data_02144b7c);
-    v4 = func_020ff0dc(0xb, data_02144b8c);
-    v5 = func_020ff0dc(0xb, data_02144b9c);
-    v6 = func_020ff0dc(0xb, data_02144bac);
-    v7 = func_020ff0dc(0xb, data_02144bc0);
+    v3 = func_020ff0dc(0xb, (u8 *) "/item_list.bnbl");
+    v4 = func_020ff0dc(0xb, (u8 *) "/item_list.bncl");
+    v5 = func_020ff0dc(0xb, (u8 *) "/item_list.bnll");
+    v6 = func_020ff0dc(0xb, (u8 *) "/item_list.nce.bncd");
+    v7 = func_020ff0dc(0xb, (u8 *) "/item_list.NCLR");
     func_0210350c(2, v3);
     func_02103540(2, v4);
     func_021034d8(2, v5);
     func_0210334c(2, v6);
     func_021032f0(2, v7);
     func_020ed59c(2, 0, 3);
-    func_020ed458(0xb, data_02144bd0, data_02144be4, data_02144bf8, data_02144c10);
+    func_020ed458(0xb, (u8 *) "/item_list_bg.NCLR", (u8 *) "/item_list_bg.NCGR", (u8 *) "/item_list_mask_bg.NSCR",
+                  (u8 *) "/item_list_scroll_bg.NSCR");
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_838 = 7;
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 1;
     a0->mUnk_940 = 0;
@@ -414,9 +405,6 @@ void func_020f05e0(struct Unk020f05e0 *a0) {
     }
 }
 
-u8 data_02144b50[20] = "/item_list_bg.NSCR";
-u8 data_02144b64[24] = "/item_detail_bg.NSCR";
-
 void func_020f0448(struct Unk020f05e0 *a0) {
     s32 v1;
     s32 v2;
@@ -481,7 +469,7 @@ void func_020f02c0(struct Unk020f05e0 *a0) {
     }
     func_020edc34();
     func_02101fd8();
-    func_020ed2fc(0xb, data_02144b64, 3);
+    func_020ed2fc(0xb, (u8 *) "/item_detail_bg.NSCR", 3);
     func_02103658(3, data_02159eb4->mUnk_1dec[2].mUnk_24.mUnk_1c, 0, 0x800);
     a0->mUnk_940 = -0xff;
     a0->mUnk_948 = 1;
@@ -490,7 +478,7 @@ void func_020f02c0(struct Unk020f05e0 *a0) {
 
 void func_020f029c(struct Unk020f05e0 *a0) {
     a0->mUnk_940 = 0;
-    func_020ed2fc(0xb, data_02144b50, 2);
+    func_020ed2fc(0xb, (u8 *) "/item_list_bg.NSCR", 2);
 }
 
 void func_020f0254(void) {
