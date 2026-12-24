@@ -84,7 +84,7 @@ struct Unkov001_0215c540 {
     /* c150 */ s32 mUnk_c150;
     /* c154 */ s32 mUnk_c154;
     /* c158 */ s32 mUnk_c158;
-    /* c15c */ s32 mUnk_c15c;
+    /* c15c */ void *mUnk_c15c;
     /* c160 */ s32 mUnk_c160;
     /* c164 */ void *mUnk_c164;
     /* c168 */ s32 mUnk_c168;

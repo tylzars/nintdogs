@@ -90,8 +90,8 @@ void func_ov001_0215ae1c(struct Unk0207d42cB **a0, s32 a1) {
         (&data_ov001_0215c540->mUnk_c034)[i].mUnk_0c = 0;
     }
     func_ov001_0215ba74();
-    data_ov001_0215c540->mUnk_c15c = (s32) func_ov001_0215ae1c_inline(
-        data_ov001_0215c540->mUnk_c1e0, data_ov001_0215c300, data_ov001_0215c310, data_ov001_0215c318);
+    data_ov001_0215c540->mUnk_c15c = func_ov001_0215ae1c_inline(data_ov001_0215c540->mUnk_c1e0, data_ov001_0215c300,
+                                                                data_ov001_0215c310, data_ov001_0215c318);
     data_ov001_0215c540->mUnk_c160 = (s32) func_ov001_0215ae1c_inline(
         data_ov001_0215c540->mUnk_c1e0, data_ov001_0215c32c, data_ov001_0215c33c, data_ov001_0215c344);
     data_ov001_0215c540->mUnk_c164 = func_ov001_0215ae1c_inline(data_ov001_0215c540->mUnk_c1e0, data_ov001_0215c358,

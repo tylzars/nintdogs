@@ -7,6 +7,10 @@
 #include "code_02006724.h"
 #include "code_020073e4.h"
 #include "code_0201ca60.h"
+#include "code_020652a4.h"
+#include "code_0206b374.h"
+#include "code_0206b9f4.h"
+#include "color_blend_and_background_affine.h"
 #include "code_02070c3c.h"
 #include "code_02088ee4.h"
 #include "code_0209b160.h"
@@ -132,6 +136,44 @@ void func_ov001_0215a660(void) {
     v6 = data_ov001_0215c540;
     func_020fbf44(v6->mUnk_c164, v6->mUnk_c160, (*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00->mUnk_1de8,
                   &v6->mUnk_c034, 0);
+}
+
+// non-matching: order: bic r1, r8, #3 at +0xd4 vs asr r1, r8, #2; ldr r2, [r2, r1] at +0xf8 vs ldr r2, [r2, r1, lsl #2]
+void func_ov001_0215a448(void) {
+    u32 b;
+    s32 i;
+    s32 j;
+
+    if (!data_ov001_0215c540) {
+        return;
+    }
+    reg_G2S_DB_BG1OFS = (-data_ov001_0215c540->mUnk_1c >> 12) & 0x1ff;
+    reg_G2S_DB_BG2OFS = (-data_ov001_0215c540->mUnk_1c >> 12) & 0x1ff;
+    G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 4, 2, data_ov001_0215c540->mUnk_20 >> 12,
+                       16 - (data_ov001_0215c540->mUnk_20 >> 12));
+    if (data_ov001_0215c540->mUnk_c1dc != 0) {
+        func_0208022c((data_ov001_0215c540->mUnk_c16c + data_ov001_0215c540->mUnk_c14c)[data_ov001_0215c540->mUnk_c150],
+                      0xc000);
+        for (i = 0; i < 192; i++) {
+            for (j = 0; j < 64; j++) {
+                b = (data_ov001_0215c540->mUnk_c16c +
+                     data_ov001_0215c540->mUnk_c14c)[data_ov001_0215c540->mUnk_c150][(i * 256 + j * 4) >> 2] |
+                    0x80808080;
+                func_0206b71c(&b, i * 256 + j * 4, 4);
+            }
+        }
+        NNS_GfdRegisterNewVramTransferTask(
+            0xf, 0x100,
+            (void *) (data_ov001_0215c540->mUnk_c1a4 + data_ov001_0215c540->mUnk_c14c)[data_ov001_0215c540->mUnk_c150],
+            0x100);
+        data_ov001_0215c540->mUnk_c1dc = 0;
+    }
+    G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 8, 4, data_ov001_0215c540->mUnk_c13c >> 12,
+                       16 - (data_ov001_0215c540->mUnk_c13c >> 12));
+    GX_LoadOAM((*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00->mUnk_1de4->mUnk_04, 0,
+               (*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00->mUnk_1de4->mUnk_00 << 3);
+    GXS_LoadOAM((*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00->mUnk_1de8->mUnk_04, 0,
+                (*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00->mUnk_1de8->mUnk_00 << 3);
 }
 
 s32 func_ov001_0215a434(void) {
