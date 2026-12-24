@@ -39,7 +39,7 @@ void func_ov003_0219219c(struct Unk0200cf88 *a0) {
     s32 v9;
     s32 v10;
     Vec3 b0;
-    u8 b12[16];
+    Vec3 b12;
 
     v1 = 0;
     v2 = (struct Unk0203560cB *) func_020361ac((struct Unk02027f7c *) a0);
@@ -50,9 +50,9 @@ void func_ov003_0219219c(struct Unk0200cf88 *a0) {
         a0->mUnk_278 = data_02159e94->mUnk_1c->mUnk_30;
         func_02037130((struct Unk02037130 *) a0, 0x392);
         VEC_Subtract((Vec3 *) (&a0->mUnk_3b4), (Vec3 *) &a0->mUnk_2a0, &b0);
-        VEC_Subtract((Vec3 *) (&a0->mUnk_278), (Vec3 *) &a0->mUnk_2a0, (Vec3 *) b12);
+        VEC_Subtract((Vec3 *) (&a0->mUnk_278), (Vec3 *) &a0->mUnk_2a0, &b12);
         v4 = a0->mUnk_3b4.mUnk_00.mUnk_00.mUnk_04;
-        if (func_02009f28((struct Unk02009f28 *) &b0, (struct Unk0206ab00 *) b12) == 0) {
+        if (func_02009f28((struct Unk02009f28 *) &b0, (struct Unk0206ab00 *) &b12) == 0) {
             v1 = 1;
         }
         v3 = v4 < 0x800;
@@ -306,7 +306,7 @@ void func_ov003_02191b1c(struct Unk0200cf88 *a0) {
     func_ov003_02196034(a0, func_0203535c((struct Unk02025bfc *) a0));
 }
 
-// non-matching: size: 36 bytes larger (0x24c vs 0x228); 58 words differ (first +0x10)
+// non-matching: size: 36 bytes larger (0x244 vs 0x228); 46 words differ (first +0x10)
 void func_ov003_021918f4(struct Unk0200cf88 *a0) {
     s32 v1;
     s32 v2;
@@ -316,10 +316,8 @@ void func_ov003_021918f4(struct Unk0200cf88 *a0) {
     s32 v6;
     s32 v7;
     s32 v8;
-    s64 v9;
     s32 v10;
     s32 v11;
-    s64 v12;
 
     func_020361ac((struct Unk02027f7c *) a0);
     v1 = 0;
@@ -368,15 +366,13 @@ void func_ov003_021918f4(struct Unk0200cf88 *a0) {
     }
     v7 = v1 + 0x10000;
     v8 = func_02028114(a0);
-    v9 = (s64) v7 * v8;
-    if (v2 > ((u32) ((s32) v9 + 0x800) >> 0xc | (s32) ((v9 + 0x800) >> 32) << 0x14)) {
+    if (v2 > (s32) (((s64) v7 * v8 + 0x800) >> 12)) {
         func_ov003_02198408(a0);
         return;
     }
     v10 = v1 + 0x2000;
     v11 = func_02028114(a0);
-    v12 = (s64) v10 * v11;
-    if (v2 >= ((u32) ((s32) v12 + 0x800) >> 0xc | (s32) ((v12 + 0x800) >> 32) << 0x14)) {
+    if (v2 >= (s32) (((s64) v10 * v11 + 0x800) >> 12)) {
         return;
     }
     func_0203e5e8(a0, 0x3f6);

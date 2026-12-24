@@ -3,7 +3,7 @@
 #include "types.h"
 
 struct Unk0200cf88;
-extern u8 data_02124d3c[];
+extern s16 data_02124d3c[];
 extern s16 data_02124d4c[];
 
 void func_ov003_0218e144(struct Unk0200cf88 *a0);

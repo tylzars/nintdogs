@@ -120,13 +120,10 @@ void func_ov003_0218deb8(struct Unk02027f7c *a0) {
     func_ov003_0218ded0(a0);
 }
 
-// non-matching: regs: 4 words differ (first +0x48)
 void func_ov003_0218ddb0(struct Unk0200cf88 *a0) {
     struct Unk0203560cB *v1;
     struct Unk021399dc *v2;
-    s32 v3;
-    s32 v4;
-    s32 *v5;
+    struct Unk0214da84 *v5;
     s32 v6;
     u16 v7;
 
@@ -137,15 +134,13 @@ void func_ov003_0218ddb0(struct Unk0200cf88 *a0) {
         a0->mUnk_278 = (*v2);
         func_02037130((struct Unk02037130 *) a0, 0x300);
     }
-    v3 = (0x1000 - func_02028114(a0) >> 8) + 0x19;
-    v4 = a0->mUnk_fc;
-    if (v4 <= v3) {
+    if (a0->mUnk_fc <= (0x1000 - func_02028114(a0) >> 8) + 0x19) {
         return;
     }
-    v5 = (s32 *) data_0214da84;
-    v6 = *v5 * 0x10dcd + 1;
+    v5 = data_0214da84;
+    v6 = v5->mUnk_00 * 0x10dcd + 1;
     v7 = (u32) (v6 << 0x10) >> 0x1e;
-    *v5 = v6;
+    v5->mUnk_00 = v6;
     switch (v7) {
         case 0:
             func_0203e5e8(a0, 0x5f);
@@ -164,12 +159,9 @@ void func_ov003_0218ddb0(struct Unk0200cf88 *a0) {
     }
 }
 
-// non-matching: regs: 4 words differ (first +0x48)
 void func_ov003_0218dd40(struct Unk0200cf88 *a0) {
     struct Unk0203560cB *v1;
     struct Unk021399dc *v2;
-    s32 v3;
-    s32 v4;
 
     v1 = (struct Unk0203560cB *) func_020361ac((struct Unk02027f7c *) a0);
     if (v1) {
@@ -178,9 +170,7 @@ void func_ov003_0218dd40(struct Unk0200cf88 *a0) {
         a0->mUnk_278 = (*v2);
         func_02037130((struct Unk02037130 *) a0, 0x300);
     }
-    v3 = (0x1000 - func_02028114(a0) >> 8) + 0x19;
-    v4 = a0->mUnk_fc;
-    if (v4 <= v3) {
+    if (a0->mUnk_fc <= (0x1000 - func_02028114(a0) >> 8) + 0x19) {
         return;
     }
     func_0202fa5c(a0);

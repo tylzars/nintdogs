@@ -216,7 +216,7 @@ void func_ov003_0218ac1c(struct Unk0200cf88 *a0) {
                     ((u32) ((s32) v6 + 0x800) >> 0xc |
                      (s32) ((((s64) (v5 * 0x2008 + (v3 * v4 + (s32) (v6 >> 32))) << 32 | (u32) (s32) v6) + 0x800) >> 32)
                          << 0x14)) {
-                    v4 = v7 > *(s32 *) ((u8 *) a0 + 0x388) + v3 ? 4 : v7 > a0->mUnk_2c4.y ? 5 : 6;
+                    v4 = v7 > ((struct Unk0201f49c *) a0)->mUnk_388 + v3 ? 4 : v7 > a0->mUnk_2c4.y ? 5 : 6;
                 }
                 switch (v4) {
                     case 0:
@@ -252,7 +252,7 @@ void func_ov003_0218ac1c(struct Unk0200cf88 *a0) {
                      (s32) ((((s64) (v10 * 0x2008 + (v8 * v9 + (s32) (v11 >> 32))) << 32 | (u32) (s32) v11) + 0x800) >>
                             32)
                          << 0x14)) {
-                    v9 = v12 > *(s32 *) ((u8 *) a0 + 0x388) + v8 ? 4 : v12 > a0->mUnk_2c4.y ? 5 : 6;
+                    v9 = v12 > ((struct Unk0201f49c *) a0)->mUnk_388 + v8 ? 4 : v12 > a0->mUnk_2c4.y ? 5 : 6;
                 }
                 switch (v9) {
                     case 0:

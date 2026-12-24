@@ -64,10 +64,10 @@ void func_ov003_02186e50(struct Unk0200cf88 *a0, s32 a1, s32 a2) {
     s32 v3;
     s32 v4;
     s32 v5;
-    struct Unkov003_02186e50 *v6;
-    struct Unkov003_02186e50B *v7;
-    void *v8;
-    void *v9;
+    Vec3 *v6;
+    Vec3 *v7;
+    Vec3 *v8;
+    Vec3 *v9;
     s32 v10;
     s32 v11;
     s32 v12;
@@ -81,7 +81,7 @@ void func_ov003_02186e50(struct Unk0200cf88 *a0, s32 a1, s32 a2) {
     struct Unk0214da84 *v20;
     s32 v21;
     struct Unk021399dc b0;
-    struct Unk020285d8B b12;
+    Vec3 b12;
 
     func_02027ed0(a0, 5, 0xa);
     func_ov003_0218a0f0((struct Unk02028ec4 *) a0, 1);
@@ -105,26 +105,26 @@ void func_ov003_02186e50(struct Unk0200cf88 *a0, s32 a1, s32 a2) {
     }
     func_ov003_02189b1c(a0);
     a0->mUnk_b9 = 1;
-    v5 = (s16) a2 * 0xc;
-    v6 = &a0->mUnk_2f4;
-    v7 = &a0->mUnk_3c0;
+    v5 = (s16) a2;
+    v6 = a0->mUnk_2f4;
+    v7 = a0->mUnk_3c0;
     b0.mUnk_00 = data_02159e94->mUnk_1c->mUnk_48;
     v8 = &v6[v5];
     v9 = &v7[v5];
     func_020dc53c(data_0214da80, v9, v8);
-    VEC_Subtract((Vec3 *) ((u8 *) a0 + (v5 + 0x3c0)), (Vec3 *) (&a0->mUnk_2dc), (Vec3 *) (&b12));
-    v10 = b12.mUnk_04;
-    v11 = b12.mUnk_08;
-    v12 = b12.mUnk_00;
+    VEC_Subtract(&a0->mUnk_3c0[v5], (Vec3 *) (&a0->mUnk_2dc), &b12);
+    v10 = b12.y;
+    v11 = b12.z;
+    v12 = b12.x;
     v13 = (s32) (((s64) v11 * v11 + 0x800) >> 12) +
           ((s32) (((s64) v12 * v12 + 0x800) >> 12) + (s32) (((s64) v10 * v10 + 0x800) >> 12));
     v14 = func_02028120((struct Unk02027b28 *) a0);
     v15 = ((s64) v14 * 0x19a0 + 0x800) >> 12;
     if (v13 < (s32) (((s64) v15 * v15 + 0x800) >> 12)) {
-        func_01ff832c(func_02067ca0(v15, FX_Sqrt(v13)), (Vec3 *) &b12, (Vec3 *) &a0->mUnk_2dc, (Vec3 *) v9);
+        func_01ff832c(func_02067ca0(v15, FX_Sqrt(v13)), &b12, (Vec3 *) &a0->mUnk_2dc, v9);
     }
     v16 = func_02028120((struct Unk02027b28 *) a0);
-    func_01ff832c(((s64) v16 * -0x280a + 0x800) >> 12, (Vec3 *) &b0, (Vec3 *) &a0->mUnk_2a0, (Vec3 *) &b12);
+    func_01ff832c(((s64) v16 * -0x280a + 0x800) >> 12, (Vec3 *) &b0, (Vec3 *) &a0->mUnk_2a0, &b12);
     func_020dc53c(data_0214da80, &a0->mUnk_3b4, &b12);
     if ((reg_GX_POWCNT & 0x8000) >> 0xf == 0) {
         v17 = func_02028120((struct Unk02027b28 *) a0);

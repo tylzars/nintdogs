@@ -59,7 +59,7 @@ void func_ov003_021950a8(struct Unk02027f7c *a0) {
     s32 v5;
     struct Unk02036768B *v6;
     s32 v7;
-    u8 b4[4];
+    s16 b4[2];
 
     v1 = (struct Unk02036768 *) func_020361ac(a0);
     if (v1) {
@@ -116,7 +116,7 @@ void func_ov003_021950a8(struct Unk02027f7c *a0) {
     }
     v6 = &a0->mUnk_26c;
     v7 = v1->mUnk_f8;
-    if (func_ov003_02196f4c((struct Unk0200cf88 *) a0, func_02036768(a0, v1, v6, v6, (s16 *) b4), v7,
+    if (func_ov003_02196f4c((struct Unk0200cf88 *) a0, func_02036768(a0, v1, v6, v6, b4), v7,
                             (struct Unk0202a610 *) v1) != 0) {
         return;
     }

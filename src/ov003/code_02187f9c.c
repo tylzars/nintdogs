@@ -45,7 +45,7 @@ void func_ov003_021888ec(struct Unk0200cf88 *a0, s32 a1, s32 a2) {
     struct Unk021399dc b68;
     Vec3 b80;
     Vec3 b92;
-    u8 b104[16];
+    Vec3 b104;
 
     b8 = data_02159e94->mUnk_1c->mUnk_30;
     func_020dc53c(data_0214da80, &b20, &a0->mUnk_2dc);
@@ -105,7 +105,7 @@ void func_ov003_021888ec(struct Unk0200cf88 *a0, s32 a1, s32 a2) {
                 v1 = 1;
             }
             v12 = &b20;
-            v13 = b104;
+            v13 = &b104;
             v14 = &a0->mUnk_2dc;
             if (a1 != 8) {
                 v1 = 0;
@@ -122,12 +122,12 @@ void func_ov003_021888ec(struct Unk0200cf88 *a0, s32 a1, s32 a2) {
             b92.x = v17;
             b92.y = v18;
             b92.z = v19;
-            func_01ff832c(0x2000, (Vec3 *) b104, (Vec3 *) &b8, (Vec3 *) &a0->mUnk_3b4);
+            func_01ff832c(0x2000, &b104, (Vec3 *) &b8, (Vec3 *) &a0->mUnk_3b4);
             v20 = &a0->mUnk_3b4;
             func_01ff832c(0x2000, &b80, (Vec3 *) v20, (Vec3 *) v20);
             v21 = &a0->mUnk_3b4;
             func_01ff832c(0x5000, &b92, (Vec3 *) v21, (Vec3 *) v21);
-            if (VEC_DotProduct((Vec3 *) b104, &b80) > 0) {
+            if (VEC_DotProduct(&b104, &b80) > 0) {
                 v22 = v1 ? 0x4400 : -0x4400;
                 a0->mUnk_12e = v22;
             } else {
@@ -228,7 +228,7 @@ void func_ov003_0218846c(struct Unk0200cf88 *a0, s32 a1, s32 a2) {
     Vec3 b104;
     Vec3 b116;
     Vec3 b128;
-    u8 b140[16];
+    Vec3 b140;
 
     switch (a1) {
         case 0:
@@ -315,7 +315,7 @@ void func_ov003_0218846c(struct Unk0200cf88 *a0, s32 a1, s32 a2) {
             b104.x = v20;
             b104.y = v21;
             v30 = data_0214da80;
-            v31 = b140;
+            v31 = &b140;
             v32 = &a0->mUnk_2d0;
             if (a1 != 8) {
                 v29 = 0;
@@ -328,16 +328,16 @@ void func_ov003_0218846c(struct Unk0200cf88 *a0, s32 a1, s32 a2) {
             b128.y = v27;
             b128.z = v28;
             func_020dc53c(v30, v31, v32);
-            v33 = b140;
+            v33 = &b140;
             VEC_Subtract(v33, &a0->mUnk_2d0, v33);
             v34 = (v29 != 0 ? -0x4000 : 0x4000);
             func_01ff832c(v34, &b104, (Vec3 *) a0->mUnk_384, (Vec3 *) &a0->mUnk_3b4);
             v35 = &a0->mUnk_3b4;
             func_01ff832c(-0x800, &b116, (Vec3 *) v35, (Vec3 *) v35);
-            v36 = v29 != 0 ? -(VEC_DotProduct((Vec3 *) b140, &b104) >> 3) : VEC_DotProduct((Vec3 *) b140, &b104) >> 3;
+            v36 = v29 != 0 ? -(VEC_DotProduct(&b140, &b104) >> 3) : VEC_DotProduct(&b140, &b104) >> 3;
             v37 = &a0->mUnk_3b4;
             func_01ff832c((0x12c - v36) * 0x29, &b128, (Vec3 *) v37, (Vec3 *) v37);
-            if (VEC_DotProduct((Vec3 *) b140, &b116) > 0) {
+            if (VEC_DotProduct(&b140, &b116) > 0) {
                 v38 = a0->mUnk_12e;
                 a0->mUnk_12e = v38 + (a0->mUnk_450 * -v38 >> 0xc);
             } else {
