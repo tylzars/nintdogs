@@ -120,7 +120,7 @@ void func_0211aaf8(void) {
     s32 v5;
     u32 v6;
 
-    func_020c85d0(*(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_0215a07c) + 0x1c));
+    func_020c85d0((struct Unk02159e0c *) (*(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_0215a07c) + 0x1c)));
     v1 = *(s32 *) ((u8 *) &data_0215a07c);
     if (*(s32 *) ((u8 *) v1 + 0x14) != 0) {
         func_020c85b4((struct Unk02159e0c *) (*(s32 *) ((u8 *) v1 + 0x1c)));

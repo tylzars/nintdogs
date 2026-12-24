@@ -1,6 +1,7 @@
 #include "main/code_020ca3a8.h"
 #include "code_02002e40.h"
 #include "code_0200347c.h"
+#include "code_02005a68.h"
 #include "code_020073e4.h"
 #include "code_0200c0d8.h"
 #include "code_0200cb28.h"
@@ -23,8 +24,23 @@
 #include "main/code_0203ec80.h"
 #include "main/code_020c8af0.h"
 #include "main/code_020c9720.h"
+#include "main/code_020cad58.h"
 #include "main/code_020cba04.h"
 #include "model_set_and_texture_getters.h"
+
+// non-matching: size, frame: mov fp, sp and mov sp, ip vs no frame pointer; stack parameters read through fp vs sp; sub
+// sp #32 vs #28; 12 bytes larger
+s32 func_020cacf0(s32 a0, struct Unk02085e88 *a1, struct Unk02086374 *a2, struct Unk020d2d84 a3, struct Unk020d2d84 a4,
+                  s32 a5, s32 a6, u16 *a7, s32 a8, s32 (*a9)()) {
+    return func_020cad58(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, 0);
+}
+
+// non-matching: size, frame: mov fp, sp and mov sp, ip vs no frame pointer; stack parameters read through fp vs sp; sub
+// sp #32 vs #28; 12 bytes larger
+s32 func_020cac88(s32 a0, struct Unk02085e88 *a1, struct Unk02086374 *a2, struct Unk020d2d84 a3, struct Unk020d2d84 a4,
+                  s32 a5, s32 a6, u16 *a7, s32 a8, s32 (*a9)(), s32 a10) {
+    return func_020cad58(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10);
+}
 
 // non-matching: size: 4 bytes larger (0x54 vs 0x50); 7 words differ (first +0x4)
 u16 *func_020cac38(s32 a0) {
@@ -235,12 +251,20 @@ void func_020ca7a0(struct Unk021249c8 *a0, s32 a1) {
     a0->mUnk_22 = a1;
 }
 
+void func_020ca78c(void *a0, s32 a1) {
+    func_0207807c((struct Unk02078274 *) ((struct Unk021249c8 *) a0)->mUnk_1c->mUnk_08, a1);
+}
+
 void func_020ca778(struct Unk021249c8 *a0, s32 a1) {
     func_02078034(a0->mUnk_1c->mUnk_08, a1);
 }
 
 void func_020ca764(struct Unk021249c8 *a0, s32 a1) {
     func_02077fec(a0->mUnk_1c->mUnk_08, a1);
+}
+
+void func_020ca750(void *a0, s32 a1) {
+    func_02077fa4((struct Unk0207819c *) ((struct Unk021249c8 *) a0)->mUnk_1c->mUnk_08, a1);
 }
 
 void func_020ca73c(struct Unk020ca73c *a0, s32 a1) {
@@ -380,4 +404,37 @@ struct Unk0207d1a0 *func_020ca484(struct Unk0207d42cB **a0) {
     v1 = func_020038a8((s32 *) a0, (struct Unk02140fe8 *) 0xc);
     NNS_FndInitList(v1, 0x10);
     return (struct Unk0207d1a0 *) v1;
+}
+
+struct Unk020ca3a8 *func_020ca3a8(void *a0, NNSG3dResFileHeader *a1) {
+    struct Unk020ca3a8 *v2;
+    NNSFndList *v1;
+    struct Unk020ca3a8 *v3;
+    struct Unk020ca1f8Y *v4;
+
+    v1 = (NNSFndList *) data_02159e28->mUnk_00;
+    v2 = 0;
+    for (v3 = ((struct Unk0207d1a0 *) v1)->mUnk_00; v3 != 0; v3 = NNS_FndGetNextListObject(v1, v3)) {
+        if (v3->mUnk_08 == (struct Unk0207836c *) a1) {
+            v2 = v3;
+            break;
+        }
+    }
+    if (v2 == 0) {
+        v2 = func_020038a8(a0, (struct Unk02140fe8 *) 0x18);
+        v2->mUnk_00 = data_02142c00;
+        v2->mUnk_04 = 0;
+        v2->mUnk_06 = 0;
+        v2->mUnk_08 = 0;
+        v2->mUnk_0c = 0;
+        func_0200657c((struct Unk0200657c *) v2->mUnk_10);
+        v2->mUnk_08 = (struct Unk0207836c *) a1;
+        v2->mUnk_0c = 0;
+        if (a1 != 0) {
+            v4 = (struct Unk020ca1f8Y *) NNS_G3dGetMdlSet(a1);
+            v2->mUnk_0c = (void *) ((u8 *) v4 + *(s32 *) ((u8 *) v4 + v4->mUnk_0e + 0xc));
+        }
+        NNS_FndAppendListObject(v1, v2);
+    }
+    return v2;
 }

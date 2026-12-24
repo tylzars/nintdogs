@@ -17,6 +17,7 @@
 #include "itcm/code_01ff8058.h"
 #include "main/code_020042d8.h"
 #include "code_020a7924.h"
+#include "main/code_020c729c.h"
 #include "main/code_020c9720.h"
 
 static inline void func_01ffe4a0_inline(Vec3 *a0, s32 a1, s32 a2, s32 a3) {
@@ -295,7 +296,7 @@ s32 func_01ffde40(struct Unk020c7b00 *a0, s16 a1, s32 a2) {
             }
         }
         func_020c7a14(&v2->mUnk_5000, data_02158ad4[a2]);
-        func_02087e80(&v2->mUnk_5000, v2, v2->mUnk_5000.mUnk_24 - v2->mUnk_5000.mUnk_20);
+        func_02087e80(&v2->mUnk_5000, v2, v2->mUnk_5000.mProp.w.mUnk_08 - v2->mUnk_5000.mProp.w.mUnk_04);
         v2->mUnk_5044 = a2;
     }
     v1->mUnk_02 = 1;

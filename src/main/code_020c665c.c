@@ -430,3 +430,7 @@ void func_020c665c(void) {
     func_02006350();
     func_0200658c();
 }
+
+void func_020c6678(void) {
+    func_02096a2c();
+}

@@ -201,6 +201,10 @@ void *func_020c7a3c(s32 a0, s32 a1) {
         (NNSG3dResFileHeader *) (*(s32 *) ((u8 *) v2 + v1 + ((*(u16 *) ((u8 *) v2 + v1) ^ 1) << 2) + 4)), 0);
 }
 
+u32 func_020c7a14(FSFile *a0, FSFileID a1) {
+    return OpenFileFast(a0, a1);
+}
+
 struct Unk02081174 *func_020c79a0(struct Unk0207d42cB **a0, u8 *a1) {
     struct Unk02081174 *v1;
     struct Unk02140fe8 *v2;

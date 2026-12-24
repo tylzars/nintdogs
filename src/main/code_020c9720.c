@@ -5,7 +5,12 @@
 #include "code_02006724.h"
 #include "code_020073e4.h"
 #include "code_0200c0d8.h"
+#include "code_02008d74.h"
 #include "code_0200cb28.h"
+#include "code_02067c84.h"
+#include "code_0206a9a4.h"
+#include "code_020748c0.h"
+#include "code_02074a80.h"
 #include "code_0206810c.h"
 #include "code_020681f8.h"
 #include "code_020703a4.h"
@@ -19,6 +24,7 @@
 #include "code_020a54c0.h"
 #include "code_020b81d8.h"
 #include "linked_list_add_remove_and_walk.h"
+#include "main/code_0203ec80.h"
 #include "main/code_020c7e18.h"
 #include "main/code_020c8af0.h"
 #include "main/code_020ca3a8.h"
@@ -141,6 +147,30 @@ struct Unk0210efa4B *func_020ca148(s32 *a0, void *a1) {
     return (struct Unk0210efa4B *) v1;
 }
 
+static inline struct Unk020ca0b4C *func_020ca0b4_inline(struct Unk020ca0b4 *a0) {
+    struct Unk020ca0b4C *v1;
+
+    v1 = 0;
+    if (a0->mUnk_00) {
+        v1 = a0->mUnk_00->mUnk_0c;
+    }
+    return v1;
+}
+
+void func_020ca0b4(struct Unk020ca0b4 *a0, s32 a1) {
+    MtxFx43 *v1;
+    s32 v2;
+
+    a0->mUnk_60 = (s32) func_020038a8((s32 *) a1, (struct Unk02140fe8 *) (func_020ca0b4_inline(a0)->mUnk_17 * 0x30));
+    for (v2 = 0; v2 < func_020ca0b4_inline(a0)->mUnk_17; v2++) {
+        v1 = &((MtxFx43 *) a0->mUnk_60)[v2];
+        MTX_Identity33_(&v1->mAxes);
+        v1->mRows[3].x = 0;
+        v1->mRows[3].y = 0;
+        v1->mRows[3].z = 0;
+    }
+}
+
 void func_020ca070(struct Unk0207836c *a0, void *a1) {
     struct Unk020741d4 *v1;
 
@@ -241,6 +271,43 @@ struct Unk020c9e1cX *func_020c9dfc(struct Unk0207d42cB **a0) {
     v1 = func_020038a8((s32 *) a0, (struct Unk02140fe8 *) 0x7c);
     func_020c9e1c(v1);
     return v1;
+}
+
+static inline void func_020c9c4c_inline(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
+    LoadOrWriteMatrix44(a0, a1, a2, a3, a4, 0x1000, 0, (MtxFx44 *) &data_02150e60);
+    NNS_G3dGlb.mUnk_fc &= ~0x50;
+}
+
+static inline void func_020c9c4c_inline2(const Vec3 *a0, const Vec3 *a1, const Vec3 *a2) {
+    *(Vec3 *) &NNS_G3dGlb.mUnk_240 = *a0;
+    *(Vec3 *) &NNS_G3dGlb.mUnk_24c = *a1;
+    *(Vec3 *) &NNS_G3dGlb.mUnk_258 = *a2;
+    G3i_LookAt_(a0, a1, a2, 0, (MtxFx43 *) &data_02150ea4);
+    NNS_G3dGlb.mUnk_fc &= ~0xe8;
+}
+
+void func_020c9c4c(void *a0) {
+    struct Unk020c9e1cX *v1;
+    s32 v2;
+
+    v1 = a0;
+    if (v1->mUnk_24 == 1) {
+        v1->mUnk_70 = func_02067ca0((v1->mUnk_2c << 0xc) / v1->mUnk_2e, data_02142bec + 0x2000);
+    }
+    func_020c9c4c_inline((s16) v1->mUnk_6c, (s16) v1->mUnk_6e, v1->mUnk_70, v1->mUnk_74, v1->mUnk_78);
+    func_020c9c4c_inline2((Vec3 *) &v1->mUnk_30, (Vec3 *) &v1->mUnk_54, (Vec3 *) &v1->mUnk_3c);
+    if (v1->mUnk_24 != 1) {
+        return;
+    }
+    if (v1->mUnk_26 & 1) {
+        v2 = data_02142bec;
+        NNS_G3dGlb.mUnk_1c = (s32) (((s64) NNS_G3dGlb.mUnk_1c * (v2 + 0x2000) + 0x800) >> 12);
+        NNS_G3dGlb.mUnk_2c = func_02067ca0(v2 + 0x1000, v2 - 0x1000);
+    } else {
+        v2 = data_02142bec;
+        NNS_G3dGlb.mUnk_1c = (s32) (((s64) NNS_G3dGlb.mUnk_1c * (v2 + 0x2000) + 0x800) >> 12);
+        NNS_G3dGlb.mUnk_2c = func_02067ca0(v2 + 0x1000, 0x1000 - v2);
+    }
 }
 
 void func_020c9bf0(s32 a0, void *a1, struct Unk02089c24 *a2) {

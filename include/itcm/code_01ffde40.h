@@ -35,5 +35,4 @@ void func_01ffe160(void *a0);
 s32 func_01ffe32c(struct Unk01ffde40C *a0, struct Unk01ffde40D *a1, s32 a2);
 s32 func_01ffe3b8(struct Unk01ffde40C *a0, struct Unk01ffde40D *a1, s32 a2);
 void func_01ffe4a0(const MtxFx43 *a0, struct Unk01ffde40C *a1, struct Unk01ffde40C *a2, s32 a3);
-void func_020c7a14(struct Unk01ffde40B *a0, struct Unk02158ad4 a1);
 void func_020772c0(struct Unk020772c0 *a0);

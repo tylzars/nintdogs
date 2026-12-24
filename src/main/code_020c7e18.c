@@ -12,7 +12,11 @@
 #include "code_0205ece8.h"
 #include "code_02061db0.h"
 #include "code_02071e20.h"
+#include "code_02073dc4.h"
+#include "code_020741cc.h"
+#include "code_020742bc.h"
 #include "code_02077aa8.h"
+#include "code_0200cb28.h"
 #include "code_0207e0d0.h"
 #include "code_0207e124.h"
 #include "code_0207e154.h"
@@ -22,6 +26,8 @@
 #include "code_0208a664.h"
 #include "code_020a6d78.h"
 #include "frame_heap_create_allocate_and_free.h"
+#include "model_set_and_texture_getters.h"
+#include "render_object_resources_2.h"
 #include "main/code_020042d8.h"
 #include "main/code_020c729c.h"
 #include "main/code_020c9720.h"
@@ -35,6 +41,159 @@ void func_020c8aa0(struct Unk02159e0c *a0) {
 
 void func_020c8a88(s32 a0, struct Unk02025bfc *a1) {
     func_020ca670((s32) a1, (void *) (a0 + 4));
+}
+
+static inline BOOL func_020c85d0_inline(FSFile *a0) {
+    return (a0->mStat & 0x10) ? TRUE : FALSE;
+}
+
+static inline BOOL func_020c85d0_inline2(FSFile *a0) {
+    return (a0->mStat & 1) ? TRUE : FALSE;
+}
+
+static inline u32 func_020c85d0_inline3(u32 a0, u32 a1) {
+    return ((a0 >> 3) & 0xffff) | ((a1 >> 4) << 16);
+}
+
+static inline u32 func_020c85d0_inline4(u32 a0, u32 a1) {
+    return ((a0 >> 3) & 0xffff) | ((a1 >> 3) << 16);
+}
+
+static inline u32 func_020c85d0_inline5(u32 a0) {
+    return (a0 & 0xffff) << 3;
+}
+
+// non-matching: regs, sched: counter and pointer registers in the second and later loops r9, sl, r7, r8 vs sl, r9, r8,
+// r5; ldr of mUnk_270, mUnk_268, mUnk_274 and the and/add order before NNS_G3dTexSetTexKey: mUnk_270, mUnk_274,
+// mUnk_268 vs mUnk_270, mUnk_268, mUnk_274; 4 bytes larger
+void func_020c85d0(struct Unk02159e0c *a0) {
+    s32 v1;
+    s32 v2;
+    s16 v3;
+    struct Unk020c8b58 *v4;
+    struct Unk020c8b58B *v5;
+    struct Unk020c8b58C *v6;
+    struct Unk020ca3a8 *v7;
+    NNSG3dResFileHeader *v8;
+    NNSG3dResTex *v9;
+    NNSG3dResMdlSet *v10;
+    u32 v11;
+    u32 v12;
+    u32 v13;
+    u32 v14;
+    u8 *v15;
+    u8 b0[64];
+
+    v1 = 1;
+    switch (a0->mUnk_00) {
+        case 0:
+            break;
+        case 1:
+            for (v3 = 0; v3 < a0->mUnk_32; v3++) {
+                v4 = &(&a0->mUnk_38)[v3];
+                if (func_020c85d0_inline((FSFile *) v4) && !func_020c85d0_inline2((FSFile *) v4)) {
+                    v15 = (u8 *) v4->mUnk_48 + 0x60;
+                    FS_CloseFile((FSFile *) v4);
+                    func_0207e154(v4->mUnk_48, (u8 *) data_02141080[v3], (NNSiFndArchiveHeader *) v15);
+                } else {
+                    v1 = 0;
+                }
+            }
+            if (v1 == 0) {
+                return;
+            }
+            v2 = 0;
+            for (v3 = 0; v3 < a0->mUnk_34; v3++) {
+                v5 = &(&a0->mUnk_168)[v3];
+                if (v5->mUnk_04 == 0) {
+                    v5->mUnk_0c = 0;
+                } else {
+                    func_0205ece8(b0, 0x40, data_021410b4, data_02141080[v5->mUnk_00], v5->mUnk_04);
+                    v5->mUnk_08 = (s32) func_0207e0d0(b0);
+                    v5->mUnk_0c = (s32) func_020ca23c(a0->mUnk_28, (NNSG3dResFileHeader *) v5->mUnk_08);
+                    func_020ca368((u8 *) v5->mUnk_0c);
+                    v2 = 1;
+                }
+            }
+            a0->mUnk_00 = 2;
+            if (v2 != 0) {
+                for (v3 = 0; v3 < a0->mUnk_34; v3++) {
+                    v7 = (struct Unk020ca3a8 *) (&a0->mUnk_168)[v3].mUnk_0c;
+                    if (v7 == 0) {
+                        continue;
+                    }
+                    v8 = (NNSG3dResFileHeader *) v7->mUnk_08;
+                    v9 = NNS_G3dGetTex(v8);
+                    if (v9 != 0) {
+                        v11 = NNS_G3dTexGetRequiredSize(v9);
+                        NNS_G3dTex4x4GetRequiredSize(v9);
+                        v12 = NNS_G3dPlttGetRequiredSize(v9);
+                        v13 = func_020c85d0_inline4(a0->mUnk_274 + func_020c85d0_inline5(a0->mUnk_270), v12);
+                        v14 = func_020c85d0_inline3(a0->mUnk_26c + func_020c85d0_inline5(a0->mUnk_268), v11);
+                        NNS_G3dTexSetTexKey(v9, v14, 0);
+                        func_020741cc((struct Unk020741d4 *) v9, v13);
+                        a0->mUnk_26c += v11;
+                        a0->mUnk_274 += v12;
+                        func_020074e0((struct Unk020074e0Z *) v9);
+                        func_02007494((struct Unk02007494Z *) v9);
+                    }
+                    v10 = NNS_G3dGetMdlSet(v8);
+                    if (v9 != 0) {
+                        NNS_G3dBindMdlSet(v10, v9);
+                    }
+                }
+            }
+            a0->mUnk_26c = 0;
+            a0->mUnk_274 = 0;
+            break;
+        case 2:
+            a0->mUnk_00 = 3;
+            for (v3 = 0; v3 < a0->mUnk_36; v3++) {
+                v6 = &(&a0->mUnk_1a8)[v3];
+                v6->mUnk_08 = (s32) func_020caa6c(a0->mUnk_28, (struct Unk02140fe8 *) v6->mUnk_04,
+                                                  (void *) (&a0->mUnk_168)[v6->mUnk_02].mUnk_0c);
+                if (a0->mUnk_2c != 0) {
+                    a0->mUnk_2c(a0, 0, v3);
+                }
+                func_020ca4f4((struct Unk020ca4f4 *) a0->mUnk_04, (struct Unk021249c8 *) v6->mUnk_08);
+            }
+            if (a0->mUnk_2c != 0) {
+                a0->mUnk_2c(a0, 1, -1);
+            }
+            break;
+        case 3:
+            break;
+        case 4:
+            a0->mUnk_00 = 0;
+            for (v3 = 0; v3 < a0->mUnk_36; v3++) {
+                v6 = &(&a0->mUnk_1a8)[v3];
+                if (a0->mUnk_2c != 0) {
+                    a0->mUnk_2c(a0, 2, v3);
+                }
+                func_020ca4b8((struct Unk020ca4b8 *) a0->mUnk_04, (struct Unk020ca4b8B *) v6->mUnk_08);
+                v6->mUnk_08 = 0;
+            }
+            a0->mUnk_36 = 0;
+            if (a0->mUnk_2c != 0) {
+                a0->mUnk_2c(a0, 3, -1);
+            }
+            for (v3 = 0; v3 < a0->mUnk_34; v3++) {
+                v5 = &(&a0->mUnk_168)[v3];
+                if (v5->mUnk_0c != 0) {
+                    func_020ca388((void *) v5->mUnk_0c);
+                }
+            }
+            a0->mUnk_34 = 0;
+            for (v3 = 0; v3 < a0->mUnk_32; v3++) {
+                v4 = &(&a0->mUnk_38)[v3];
+                ArchiveUnload(v4->mUnk_48);
+                v4->mUnk_48 = 0;
+            }
+            a0->mUnk_32 = 0;
+            NNS_FndFreeByStateToFrmHeap((NNSFndHeapHandle) a0->mUnk_28, 0x49464348);
+            NNS_FndRecordStateForFrmHeap((NNSFndHeapHandle) a0->mUnk_28, 0x49464348);
+            break;
+    }
 }
 
 void func_020c85b4(struct Unk02159e0c *a0) {
@@ -151,7 +310,7 @@ void func_020c82a0(void) {
     u16 v1;
     void *v2;
     struct Unk0212c9dc *v3;
-    struct Unk02158ad4 *v4;
+    FSFileID *v4;
     u8 b0[132];
 
     if (data_02158ad0 != 0) {
@@ -164,7 +323,7 @@ void func_020c82a0(void) {
         v4 = &data_02158ad4[v1];
         if (v3->mUnk_06 == 0) {
             func_0205ece8(v2, 0x80, data_02141058, v3->mUnk_00);
-            ConvertPathToFileID((FSFileID *) v4, v2);
+            ConvertPathToFileID(v4, v2);
         }
         v1++;
     } while (v1 < 0x267);
@@ -193,7 +352,7 @@ void func_020c81b8(struct Unk0207d42cB **a0, s32 a1) {
             v5 = 0;
             v6 = &v4[v2];
             MIi_CpuClearFast(v5, v6, 0x5000);
-            InitFile((FSFile *) (&v6->mUnk_5000));
+            InitFile(&v6->mUnk_5000);
             v6->mUnk_5044 = 0xffff;
             v6->mUnk_5046 = v3;
             v2++;

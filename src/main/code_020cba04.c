@@ -435,6 +435,91 @@ u16 *func_020cbbe8(struct Unk020cb9f8 *a0, s32 a1, u16 *a2) {
     return (u16 *) (a0->mUnk_08 + a0->mUnk_04[func_020cba74(a0, a1, a2) & 0xffff]);
 }
 
+// non-matching: regs: zero and counter in r2 vs r3; block pointer in r3 vs r2; the mov and add #32 at +0x38: add r3,
+// r1, #32 vs mov r2, r1 and add r2, r2, #32
+void func_020cbc38(void *a0, struct Unk02081174 *a1) {
+    struct Unk020cbc38 *v1;
+    u8 *v2;
+    u32 v3;
+
+    v1 = a0;
+    v3 = 0;
+    v1->mUnk_00 = 0;
+    v1->mUnk_04 = 0;
+    v1->mUnk_08 = 0;
+    v1->mUnk_0c = 0;
+    v1->mUnk_10 = 0;
+    v1->mUnk_14 = 0;
+    v1->mUnk_18 = 0;
+    v1->mUnk_1c = 0;
+    v1->mUnk_20 = 0;
+    v1->mUnk_24 = 0;
+    v1->mUnk_28 = 0;
+    v2 = (u8 *) a1;
+    v2 += 0x20;
+    for (; v3 < ((struct Unk020cbc38B *) a1)->mUnk_0c; v3++) {
+        switch (*(u32 *) v2) {
+            case 0x31464e49:
+                v1->mUnk_00 = v2;
+                v1->mUnk_04 = v2 + 0x10;
+                break;
+            case 0x31544144:
+                v1->mUnk_08 = v2 + 8;
+                break;
+            case 0x3144494d:
+                v1->mUnk_0c = v2;
+                v1->mUnk_10 = v2 + 0x10;
+                break;
+            case 0x31574c46:
+                v1->mUnk_14 = v2;
+                v1->mUnk_18 = v2 + 0x10;
+                v1->mUnk_1c = v1->mUnk_18 + *(u16 *) (v1->mUnk_14 + 8) * 8;
+                break;
+            case 0x31494c46:
+                v1->mUnk_24 = v2;
+                v1->mUnk_28 = v2 + 0x10;
+                break;
+        }
+        v2 += *(u32 *) (v2 + 4);
+    }
+}
+
+static inline u16 *func_020cbb18_inline(struct Unk020cb9f8 *a0, s32 a1, u16 *a2) {
+    s32 v1;
+
+    v1 = func_020cba74(a0, a1, a2) & 0xffff;
+    return (u16 *) (a0->mUnk_08 + a0->mUnk_04[v1]);
+}
+
+// non-matching: size, frame: push {r4, r5, r6, lr} vs push {r4, r5, r6, r7, lr} and sub sp #4; subs and popeq before
+// the loop vs sub and b to the compare; a0 in r6 vs r7; 12 bytes smaller
+void func_020cbb18(struct Unk020cb9f8 *a0, s32 a1, struct Unk020ed624Y *a2, void *a3, s32 a4, s32 a5) {
+    u16 *v1;
+    u16 *v2;
+    u32 v3;
+    u16 v4;
+
+    v2 = func_020cbb18_inline(a0, a1, (u16 *) a2);
+    v1 = a3;
+    v1[a4 - 1] = 0;
+    for (v3 = 0; v3 < a4 - 1; v3++) {
+        v4 = *v2;
+        while (v4 == 0x1a) {
+            v2 = (u16 *) ((u8 *) v2 + ((v2[1] & 0xff) << 1));
+            v4 = *v2;
+        }
+        v1[v3] = v4;
+        if (v1[v3] == 0) {
+            return;
+        }
+        v2++;
+        if (a5 >= 0 && (s32) (v3 + 1) >= a5) {
+            v1[v3 + 1] = 0;
+            return;
+        }
+    }
+}
+
 void func_020cbaf0(struct Unk020cb9f8 *a0, s32 a1, struct Unk020ed624Y *a2, void *a3, s32 a4) {
     func_020cbb18(a0, a1, a2, a3, a4, -1);
 }

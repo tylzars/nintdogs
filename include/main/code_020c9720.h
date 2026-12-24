@@ -153,6 +153,7 @@ struct Unkov020_0215a4a8 {
 };
 
 extern s16 data_02142be8;
+extern s32 data_02142bec;
 extern u8 data_02142bf0[];
 extern u8 data_02142bf8[];
 
@@ -170,7 +171,7 @@ void func_020c9f64(struct Unk020c9f64 *a0);
 s32 func_020c9f94(struct Unk020c9f94 *a0, s32 a1);
 struct Unk020c9ffcZ *func_020c9ffc(struct Unk0207d42cB **a0, s32 a1);
 void func_020ca070(struct Unk0207836c *a0, void *a1);
-s32 func_020ca0b4(struct Unk020ca0b4 *a0, s32 a1);
+void func_020ca0b4(struct Unk020ca0b4 *a0, s32 a1);
 struct Unk0210efa4B *func_020ca148();
 void func_020ca1f8(struct Unk020ca1f8Z *a0, NNSG3dResFileHeader *a1);
 struct Unk020ca23cZ *func_020ca23c(s32 *a0, NNSG3dResFileHeader *a1);

@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "model_set_and_texture_getters.h"
+#include "main/code_020d2d84.h"
 
 struct Unk0207d1a0;
 struct Unk0207d42cB;
@@ -21,6 +22,8 @@ struct Unk020ca918Z;
 struct Unk020ca944;
 struct Unk020caa40;
 struct Unk021249c8;
+struct Unk02085e88;
+struct Unk02086374;
 struct Unk02140fe8;
 struct Unk02159e2c;
 
@@ -42,6 +45,7 @@ struct Unk020ca944 {
     /* 78 */ struct Unk020c9518B *mUnk_78;
 };
 
+extern u8 data_02142c00[];
 extern s32 data_02159e24;
 extern struct Unk02159e2c *data_02159e2c;
 
@@ -62,10 +66,10 @@ void func_020ca69c(s32 a0, struct Unk021249c8 *a1);
 void func_020ca6c8(s32 a0, struct Unk021249c8 *a1);
 void func_020ca6f4(struct Unk020ca6f4 *a0);
 void func_020ca73c(struct Unk020ca73c *a0, s32 a1);
-s32 func_020ca750(void *a0, s32 a1);
+void func_020ca750(void *a0, s32 a1);
 void func_020ca764(struct Unk021249c8 *a0, s32 a1);
 void func_020ca778(struct Unk021249c8 *a0, s32 a1);
-s32 func_020ca78c(void *a0, s32 a1);
+void func_020ca78c(void *a0, s32 a1);
 void func_020ca7a0(struct Unk021249c8 *a0, s32 a1);
 void func_020ca7ac(struct Unk021249c8 *a0, s32 a1);
 void func_020ca7b8(struct Unk020c4238 *a0, void *a1);
@@ -83,4 +87,6 @@ s32 func_020caae0(struct Unk021249c8 *a0);
 s32 func_020cab80(u16 *a0);
 u16 *func_020cabcc(s32 a0, u32 a1);
 u16 *func_020cac38(s32 a0);
+s32 func_020cac88(s32 a0, struct Unk02085e88 *a1, struct Unk02086374 *a2, struct Unk020d2d84 a3, struct Unk020d2d84 a4,
+                  s32 a5, s32 a6, u16 *a7, s32 a8, s32 (*a9)(), s32 a10);
 s32 func_020cacf0();

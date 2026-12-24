@@ -404,8 +404,11 @@ s32 func_020cb204(u32 a0) {
     return a0;
 }
 
-// non-matching: frame, regs, order: 250 words differ (first +0x0)
-s32 func_020cad58(s32 a0, struct Unk02085e88 *a1, struct Unk02086374 *a2, u8 a3[]) {
+// non-matching: size, frame: 170 words differ (first +0x0)
+s32 func_020cad58(s32 a0, struct Unk02085e88 *a1, struct Unk02086374 *a2, struct Unk020d2d84 param_4,
+                  struct Unk020d2d84 param_5, s32 param_6, s32 param_7, u16 *param_8, s32 param_9, s32 (*param_10)(),
+                  s32 param_11) {
+    u8 *a3;
     s32 v1;
     s32 v2;
     s32 v3;
@@ -471,6 +474,7 @@ s32 func_020cad58(s32 a0, struct Unk02085e88 *a1, struct Unk02086374 *a2, u8 a3[
     u8 x1[64];
     u8 x2[64];
 
+    a3 = (u8 *) &param_4;
     v1 = 0;
     v2 = *(s32 *) ((u8 *) a3 + 0x14);
     *(s32 *) ((u8 *) a3 + 0x10) = *(s32 *) ((u8 *) a3 + 0x10);
@@ -517,11 +521,11 @@ s32 func_020cad58(s32 a0, struct Unk02085e88 *a1, struct Unk02086374 *a2, u8 a3[
         } while (v15 != 0);
     }
     v20 = func_020cb554(a1, (u16 *) (*(s32 *) ((u8 *) a3 + 0x10)), *(s32 *) ((u8 *) a3 + 0xc), 0, 1);
-    *(u16 *) ((u8 *) x1) = *(u16 *) ((u8 *) a3);
+    *(u16 *) ((u8 *) x1) = *(u16 *) (a3);
     v21 = func_020866b4(*(s32 *) ((u8 *) x1), v16, (s32) x1);
     *(u16 *) ((u8 *) x2) = *(u16 *) ((u8 *) a3 + 4);
     v22 = func_0208666c(*(s32 *) ((u8 *) x2), v20, (s32) x2);
-    *(u16 *) ((u8 *) b52) = *(u16 *) ((u8 *) a3);
+    *(u16 *) ((u8 *) b52) = *(u16 *) (a3);
     v23 = (u32) (*(u16 *) ((u8 *) b52) << 0x10) >> 0x1e;
     if (v23 == 1) {
         v24 = v16 + 1;
@@ -535,7 +539,7 @@ s32 func_020cad58(s32 a0, struct Unk02085e88 *a1, struct Unk02086374 *a2, u8 a3[
     v28 = v26;
     func_020cb2b0(a1, v27, (s32 *) ((s32) b60), v7, v8, v25);
     v29 = *(s32 *) ((u8 *) b60);
-    *(u16 *) ((u8 *) b54) = *(u16 *) ((u8 *) a3);
+    *(u16 *) ((u8 *) b54) = *(u16 *) (a3);
     v30 = (u32) (*(u16 *) ((u8 *) b54) << 0x10) >> 0x1e;
     if (v30 == 1) {
         v31 = v29 + 1;
@@ -577,7 +581,7 @@ s32 func_020cad58(s32 a0, struct Unk02085e88 *a1, struct Unk02086374 *a2, u8 a3[
                 v47 = v28;
                 func_020cb2b0(a1, (u16 *) (v39 + 2), (s32 *) ((s32) b60), v7, v8, v46);
                 v48 = *(s32 *) ((u8 *) b60);
-                *(u16 *) ((u8 *) b56) = *(u16 *) ((u8 *) a3);
+                *(u16 *) ((u8 *) b56) = *(u16 *) (a3);
                 v49 = (u32) (*(u16 *) ((u8 *) b56) << 0x10) >> 0x1e;
                 if (v49 == 1) {
                     v50 = v48 + 1;
