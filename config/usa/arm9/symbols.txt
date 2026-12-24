@@ -7548,8 +7548,8 @@ data_02140c10 kind:data(any) addr:0x02140c10
 data_02140c14 kind:data(any) addr:0x02140c14
 data_02140c18 kind:data(any) addr:0x02140c18
 data_02140c1c kind:data(any) addr:0x02140c1c
-@4261 kind:data(any) addr:0x02140c34 local
-@4262 kind:data(any) addr:0x02140c44 local
+@4263 kind:data(any) addr:0x02140c34 local
+@4264 kind:data(any) addr:0x02140c44 local
 data_02140c54 kind:data(any) addr:0x02140c54
 data_02140c58 kind:data(any) addr:0x02140c58
 data_02140c5c kind:data(any) addr:0x02140c5c

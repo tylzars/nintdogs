@@ -6,7 +6,7 @@
 
 struct Unk0206ab00;
 struct Unk0208ad24;
-struct Unk020a7400;
+struct Unk021249c8;
 struct Unk0210cdb8X;
 struct Unk0210cfecZ;
 struct Unk0210d3dcZ;
@@ -26,9 +26,9 @@ struct Unk0210d3dcZ {
 
 extern struct Unk0210d3dcZ data_0214a008;
 
-void func_0210c990(struct Unk020a7400 *a0);
+void func_0210c990(struct Unk021249c8 *a0);
 s32 func_0210cd5c(struct Unk0206ab00 *a0, s32 a1);
-void func_0210cdb8(struct Unk020a7400 *a0);
-void func_0210cfec(struct Unk020a7400 *a0);
-void func_0210d178(struct Unk020a7400 *a0);
-void func_0210d3dc(struct Unk020a7400 *a0, s32 a1);
+void func_0210cdb8(struct Unk021249c8 *a0);
+void func_0210cfec(struct Unk021249c8 *a0);
+void func_0210d178(struct Unk021249c8 *a0);
+void func_0210d3dc(struct Unk021249c8 *a0, s32 a1);

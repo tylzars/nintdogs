@@ -121,7 +121,7 @@ void func_0210ef0c(void) {
 void func_0210ee70(struct Unk021249c8 *a0, struct Unk0207d42cB **a1) {
     struct Unk020bcfb0 *v1;
 
-    func_020a7924((struct Unk020a7924 *) a0, 0x45);
+    func_020a7924(a0, 0x45);
     a0->mUnk_1f4 = (s32(*)()) func_0210ed0c;
     a0->mUnk_1f8 = (s32(*)()) func_0210de0c;
     a0->mUnk_1f0 = (s32(*)()) func_0210edfc;
@@ -165,20 +165,22 @@ void func_0210edfc(struct Unk021249c8 *a0, s32 a1, s32 a2) {
     v1->mUnk_1c = 0;
 }
 
-static inline void func_0210ed0c_inline(struct Unk0210d178C *a0, s32 a1) {
-    a0->mUnk_00 = a1;
-    a0->mUnk_04 = a1;
-    a0->mUnk_08 = a1;
+static inline void func_0210ed0c_inline(s32 *a0, s32 a1) {
+    a0[0] = a1;
+    a0[1] = a1;
+    a0[2] = a1;
 }
 
-void func_0210ed0c(struct Unk020a7470 *a0) {
+void func_0210ed0c(struct Unk021249c8 *a0) {
     s32 v1;
-    struct Unk0210ed0cB *v2;
-    struct Unk0210ed0cB *v3;
-    struct Unk0210ed0cB *v7;
-    struct Unk0210ed0cB *v8;
+    struct Unk021249c8 *v2;
+    struct Unk021249c8 *v3;
+    struct Unk021249c8 *v7;
+    struct Unk021249c8 *v8;
+    struct Unk0210dbb4 *v9;
+    struct Unk0210dbb4 *v10;
 
-    v1 = a0->mUnk_90;
+    v1 = a0->mUnk_8c.mUnk_04;
     switch (v1) {
         case 0:
             a0->mUnk_20 = a0->mUnk_20 | 1;
@@ -188,20 +190,22 @@ void func_0210ed0c(struct Unk020a7470 *a0) {
             }
             return;
         case 2:
-            a0->mUnk_214->mUnk_14 = 0;
+            v9 = a0->mUnk_214;
+            v9->mUnk_14 = 0;
             if (a0->mUnk_88 == 0) {
                 func_020a7470(a0);
                 return;
             }
-            func_020a7460((struct Unk021249c8 *) a0);
+            func_020a7460(a0);
             v3 = a0->mUnk_18c;
             v3->mUnk_20 = v3->mUnk_20 | 1;
-            func_0210ed0c_inline(&a0->mUnk_18c->mUnk_24, a0->mUnk_ac);
+            func_0210ed0c_inline(&a0->mUnk_18c->mUnk_24, a0->mUnk_8c.mUnk_20);
             return;
         case 1:
-            a0->mUnk_214->mUnk_14 = 0x12c0;
-            a0->mUnk_a6 = 2;
-            a0->mUnk_a8 = 0x7d0000;
+            v10 = a0->mUnk_214;
+            v10->mUnk_14 = 0x12c0;
+            a0->mUnk_8c.mUnk_1a = 2;
+            a0->mUnk_8c.mUnk_1c = 0x7d0000;
             v7 = a0->mUnk_18c;
             v7->mUnk_20 = v7->mUnk_20 & ~1;
             v8 = a0->mUnk_18c;

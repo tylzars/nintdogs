@@ -10,11 +10,9 @@
 
 struct Unk0214cf5cB;
 struct Unk020fbde0;
-struct Unk020a7400;
-struct Unk020a7924;
+struct Unk021249c8;
 struct Unk020a85bc;
 struct Unk020ab798;
-struct Unk020aff08;
 struct Unk020b1428;
 struct Unk020c3b60;
 struct Unk020fbf44B;
@@ -22,7 +20,6 @@ struct Unk02113760B;
 struct Unk02113840W;
 struct Unk02113840X;
 struct Unk02113840Z;
-struct Unk021249c8;
 struct Unk0213eaa8B;
 struct Unk0214a200;
 
@@ -75,4 +72,4 @@ void func_02113840(struct Unk021249c8 *a0);
 void func_02113938(struct Unk021249c8 *a0);
 void func_02113e04(struct Unk021249c8 *a0);
 void func_02113e40(void);
-void func_02113e44(struct Unk020a7924 *a0, s32 *a1);
+void func_02113e44(struct Unk021249c8 *a0, s32 *a1);

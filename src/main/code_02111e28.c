@@ -30,7 +30,7 @@
 void func_02111e28(struct Unk020c4238 *a0, struct Unk0207d42cB **a1) {
     struct Unk0210c79c *v1;
 
-    func_020a7924((struct Unk020a7924 *) a0, 0x3a);
+    func_020a7924((struct Unk021249c8 *) a0, 0x3a);
     a0->mUnk_1f4 = (s32(*)()) func_02111c54;
     a0->mUnk_1f8 = (s32(*)()) func_0211194c;
     a0->mUnk_1f0 = (s32(*)()) func_02111da8;

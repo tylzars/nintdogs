@@ -259,7 +259,7 @@ void func_020a7490(struct Unk020a7490 *a0) {
     func_01ffdfe4(a0);
 }
 
-void func_020a7470(struct Unk020a7470 *a0) {
+void func_020a7470(struct Unk021249c8 *a0) {
     a0->mUnk_20 = a0->mUnk_20 & ~1;
     a0->mUnk_01 = a0->mUnk_01 & ~1;
 }
@@ -282,21 +282,15 @@ s32 func_020a742c(struct Unk021249c8 *a0, s32 a1, s32 a2, s32 a3) {
     return v1;
 }
 
-enum func_020a7400_inline_enum { func_020a7400_inline_enum_0, func_020a7400_inline_enum_1 };
-
-void func_020a7400(struct Unk020a7400 *a0) {
+void func_020a7400(struct Unk021249c8 *a0) {
     s32 v1;
-    s32 v2;
-    enum func_020a7400_inline_enum v3;
-    if (a0->mUnk_8a == a0->mUnk_90) {
+    if (a0->mUnk_8a == a0->mUnk_8c.mUnk_04) {
         a0->mUnk_8a = 0;
-        v3 = (enum func_020a7400_inline_enum)(-1);
-        a0->mUnk_8c = v3;
-        v2 = v3;
-        a0->mUnk_8e = (s16) v2;
+        a0->mUnk_8c.mUnk_00 = -1;
+        a0->mUnk_8c.mUnk_02 = -1;
     }
     v1 = 0;
-    a0->mUnk_9e = v1;
+    a0->mUnk_8c.mUnk_12 = v1;
 }
 
 s32 func_020a73dc(struct Unk021249c8 *a0) {
@@ -356,7 +350,7 @@ s32 func_020a72bc(void *a0, struct Unk021249c8 *a1) {
     return func_02028120(a0) > data_0212c05c[a1->mUnk_8c.mUnk_08];
 }
 
-s32 func_020a7248(struct Unk0200cf88 *a0, struct Unk0202a610 *a1) {
+s32 func_020a7248(struct Unk0200cf88 *a0, struct Unk021249c8 *a1) {
     s32 v1;
     s32 v2;
 
@@ -365,14 +359,14 @@ s32 func_020a7248(struct Unk0200cf88 *a0, struct Unk0202a610 *a1) {
         switch (v1) {
             case 1:
             case 4:
-                v2 = a1->mUnk_cc;
+                v2 = a1->mUnk_b0.mUnk_18.mUnk_00.mUnk_04;
                 break;
             case 2:
             case 5:
-                v2 = a1->mUnk_d8;
+                v2 = a1->mUnk_b0.mUnk_18.mUnk_10;
                 break;
             case 3:
-                v2 = a1->mUnk_e4;
+                v2 = a1->mUnk_b0.mUnk_18.mUnk_1c;
                 break;
         }
         if (v2 > 0xccd || v2 < (s32) 0xfffff333) {
@@ -382,7 +376,7 @@ s32 func_020a7248(struct Unk0200cf88 *a0, struct Unk0202a610 *a1) {
     return 0;
 }
 
-s32 func_020a71f0(void *a0, struct Unk0202a610 *a1) {
+s32 func_020a71f0(void *a0, struct Unk021249c8 *a1) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -391,7 +385,7 @@ s32 func_020a71f0(void *a0, struct Unk0202a610 *a1) {
     v2 = func_02028120(a0);
     v3 = 0;
     do {
-        if (v2 > data_0212c170[a1->mUnk_94].mUnk_00[v3]) {
+        if (v2 > data_0212c170[a1->mUnk_8c.mUnk_08].mUnk_00[v3]) {
             v1 += 1 << v3;
         }
         v3++;

@@ -54,7 +54,7 @@
 #include "vram_transfer_queue.h"
 #include "registers.h"
 
-void func_02113e44(struct Unk020a7924 *a0, s32 *a1) {
+void func_02113e44(struct Unk021249c8 *a0, s32 *a1) {
     struct Unk02113760B *v1;
     s32 v2;
     s32 v3;
@@ -144,7 +144,7 @@ void func_02113938(struct Unk021249c8 *a0) {
     func_02044980(a0->mUnk_8c.mUnk_10);
     v1 = a0->mUnk_214;
     v2 = 0;
-    a0->mUnk_bc = data_02159e94->mUnk_1c->mUnk_30;
+    a0->mUnk_b0.mUnk_0c = data_02159e94->mUnk_1c->mUnk_30;
     do {
         v1->mUnk_38[v2].mUnk_00 = 1;
         v2++;

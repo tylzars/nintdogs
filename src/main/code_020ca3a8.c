@@ -155,8 +155,8 @@ struct Unk021249c8 *func_020ca4b0(struct Unk021249c8 *a0, void (*a1)()) {
     return a0;
 }
 
-void func_020ca4a8(struct Unk020a7924 *a0, void (*a1)()) {
-    a0->mUnk_18 = (s32(*)()) a1;
+void func_020ca4a8(struct Unk021249c8 *a0, void (*a1)()) {
+    a0->mUnk_18 = a1;
 }
 
 NNSFndList *func_020ca484(struct Unk0207d42cB **a0) {

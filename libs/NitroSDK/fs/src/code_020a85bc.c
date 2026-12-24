@@ -51,7 +51,7 @@ void func_020a883c(struct Unk021249c8 *a0, Vec3 *a1) {
         case 0:
             func_020a8ac8(a0, func_01ffdb08(a0->mUnk_8c.mUnk_0c), a1);
             func_02027168(v1, &b0, 0xc);
-            func_01ff810c(a0->mUnk_130, &b0, &a0->mUnk_c8);
+            func_01ff810c(&a0->mUnk_130, &b0, &a0->mUnk_b0.mUnk_18);
             return;
         case 1:
             func_02028120(v1);
@@ -69,7 +69,7 @@ void func_020a883c(struct Unk021249c8 *a0, Vec3 *a1) {
             v7 = a0->mUnk_128;
             func_01ff832c((s32) (((s64) v7 * 0x333 + 0x800) >> 12), &b108, a1, a1);
             func_02027168(v1, &b132, 0xc);
-            func_01ff810c(a0->mUnk_130, &b132, &a0->mUnk_c8);
+            func_01ff810c(&a0->mUnk_130, &b132, &a0->mUnk_b0.mUnk_18);
             return;
         case 2:
             v8 = a0->mUnk_128;

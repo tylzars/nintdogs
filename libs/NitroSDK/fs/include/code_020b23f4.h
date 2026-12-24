@@ -8,14 +8,13 @@ struct Unk0200cf88;
 struct Unk020b8774B;
 struct Unk0206ab00;
 struct Unk0208ad24;
-struct Unk020a7400;
+struct Unk021249c8;
 struct Unk020b23f4;
 struct Unk020b257c;
 struct Unk020b257cZ;
 struct Unk020b2748;
 struct Unk020b2c40;
 struct Unk020b89fc;
-struct Unk021249c8;
 
 struct Unk020b257c {
     /* 000 */ u8 pad_00[0xb0];
@@ -47,7 +46,7 @@ void func_020b23f4(struct Unk021249c8 *a0, s32 (*a1)(), struct Unk020b23f4 *a2);
 void func_020b257c(struct Unk020b257c *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
 void func_020b26f0(void *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 void func_020b2748(struct Unk020b2748 *a0, s32 a1);
-void func_020b27dc(struct Unk020a7400 *a0);
+void func_020b27dc(struct Unk021249c8 *a0);
 s32 func_020b2874(void);
 s32 func_020b28d8(void);
 s32 func_020b2924(void);

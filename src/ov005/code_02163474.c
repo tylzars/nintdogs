@@ -56,7 +56,7 @@ void func_ov005_02164090(struct Unkov005_02164090 *a0) {
     a0->mUnk_5a = func_ov005_021626c4();
 }
 
-void func_ov005_02164024(struct Unk020a7924 *a0, struct Unk0207d42cB **a1) {
+void func_ov005_02164024(struct Unk021249c8 *a0, struct Unk0207d42cB **a1) {
     struct Unkov005_02164024B *v1;
 
     func_020a7924(a0, 0x6e);
@@ -92,7 +92,7 @@ void func_ov005_02163fc4(struct Unk021249c8 *a0) {
     v1->mUnk_04 = 0;
 }
 
-void func_ov005_02163ebc(struct Unk020a7470 *a0) {
+void func_ov005_02163ebc(struct Unk021249c8 *a0) {
     struct Unkov005_02163ebc *v1;
     void *v4;
     struct Unk0215a070 *v8;
@@ -130,16 +130,16 @@ void func_ov005_02163ebc(struct Unk020a7470 *a0) {
     v12->mUnk_14.mUnk_08 = v12->mUnk_14.mUnk_08 | 2;
 }
 
-void func_ov005_02163e70(struct Unk020a7470 *a0) {
+void func_ov005_02163e70(struct Unk021249c8 *a0) {
     s32 v1;
 
-    v1 = a0->mUnk_90;
+    v1 = a0->mUnk_8c.mUnk_04;
     if (v1 == 0) {
         return;
     }
     switch (v1) {
         case 3:
-            a0->mUnk_a8 = 0;
+            a0->mUnk_8c.mUnk_1c = 0;
             return;
         case 2:
             func_ov005_02163ebc(a0);

@@ -27,7 +27,7 @@ void func_020af294(struct Unk020aef68 *a0) {
     Vec3 b24;
 
     v1 = a0->mUnk_214;
-    func_020a7470((struct Unk020a7470 *) a0);
+    func_020a7470((struct Unk021249c8 *) a0);
     a0->mUnk_20 |= 0x10;
     func_02044980(a0->mUnk_9c);
     func_020a80bc(a0, &b0, 0x1a000);

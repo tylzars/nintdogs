@@ -3,10 +3,9 @@
 #include "types.h"
 
 struct Unk0207d42cB;
-struct Unk020a7924;
+struct Unk021249c8;
 struct Unk021247cc;
 struct Unk021247ccB;
-struct Unk021249c8;
 struct Unk02124a00;
 struct Unk02124a64Y;
 struct Unk02124a64Z;

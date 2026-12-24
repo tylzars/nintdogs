@@ -240,7 +240,7 @@ void func_02110104(struct Unk021100c0 *a0) {
     a0->mUnk_e4 = b48.y;
     a0->mUnk_e8 = b48.z;
     VEC_Add(v51, &a0->mUnk_b0, v51);
-    func_020aff08((struct Unk020aff08 *) a0, a0->mUnk_f8, a0->mUnk_fc, a0->mUnk_108,
+    func_020aff08((struct Unk021249c8 *) a0, a0->mUnk_f8, a0->mUnk_fc, &a0->mUnk_108,
                   func_020b1d6c(a0->mUnk_a0, a0->mUnk_f8), (s32(*)()) func_021108b8, 0, (s32(*)()) func_021107c8,
                   (s32(*)()) func_021107b4, (s32(*)()) func_0211078c);
     if (a0->mUnk_bc.y >= 0x9f80) {

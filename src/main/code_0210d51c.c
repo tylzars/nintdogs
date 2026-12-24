@@ -30,7 +30,7 @@
 #include "main/code_0210b39c.h"
 #include "main/code_0210d5dc.h"
 
-void func_0210d51c(struct Unk020a7400 *a0, Vec3 *a1) {
+void func_0210d51c(struct Unk021249c8 *a0, Vec3 *a1) {
     s32 v7;
     s32 v6;
     s32 v5;

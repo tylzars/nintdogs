@@ -1337,7 +1337,7 @@ s32 func_020dc900(void) {
         if (v6->mUnk_8c.mUnk_04 == 3) {
             return v8;
         }
-        b0 = v6->mUnk_bc;
+        b0 = v6->mUnk_b0.mUnk_0c;
         v7 = v4 + v3->mUnk_10 - b0.z;
         if (v7 < 0) {
             v7 = 0;
@@ -1369,7 +1369,7 @@ s32 func_020dc7dc(s32 a0, s32 *a1, s32 *a2) {
         v7 = data_021555f8->mUnk_04[v2];
     }
     if (v7 && v7->mUnk_8c.mUnk_04 != 3) {
-        b0 = v7->mUnk_bc;
+        b0 = v7->mUnk_b0.mUnk_0c;
         v4 = v5 + v1->mUnk_10 - b0.z;
         if (v4 < 0) {
             v4 = 0;

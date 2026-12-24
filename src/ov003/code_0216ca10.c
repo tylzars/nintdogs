@@ -365,16 +365,16 @@ void func_ov003_0216cae0(struct Unk0200cf88 *a0) {
 }
 
 void func_ov003_0216ca10(struct Unk0200cf88 *a0) {
-    struct Unkov003_0216c940X *v1;
+    struct Unk021249c8 *v1;
     s32 v2;
 
     a0->mUnk_152[0] = 0x152;
     func_02026b58(a0);
     func_0203b458(a0);
     func_02025ad0(a0);
-    v1 = (struct Unkov003_0216c940X *) func_020361ac(a0);
-    if (v1 && v1->mUnk_96 == 0) {
-        v2 = v1->mUnk_94;
+    v1 = func_020361ac(a0);
+    if (v1 && v1->mUnk_8c.mUnk_0a == 0) {
+        v2 = v1->mUnk_8c.mUnk_08;
         func_02028174(a0);
         a0->mUnk_9e8->mUnk_70 = v2;
         if (func_02027f68(a0, 3) <= 0x7d0) {

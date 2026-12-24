@@ -5,7 +5,7 @@
 #include "code_02007de4.h"
 
 struct Unk0206ab00;
-struct Unk020aff08;
+struct Unk021249c8;
 struct Unk0210b39c;
 struct Unk0210b39cB;
 struct Unk0210b580;
@@ -61,11 +61,11 @@ void func_0210b580(struct Unk0210b39cB *a0, struct Unk0210b580 *a1);
 void func_0210b7f8(struct Unk0210b39c *a0, struct Unk0210b7f8 *a1);
 s32 func_0210b9e0(void);
 void func_0210b9e8(struct Unk021249c8 *a0);
-void func_0210bcb8(struct Unk020aff08 *a0);
+void func_0210bcb8(struct Unk021249c8 *a0);
 void func_0210bd2c(struct Unk021249c8 *a0);
 
 struct Unk0206ab00;
-struct Unk020a7400;
+struct Unk021249c8;
 struct Unk020a85bc;
 struct Unk020ab798;
 struct Unk020ab798B;
@@ -89,5 +89,5 @@ void func_0210c620(struct Unk021249c8 *a0);
 void func_0210c6fc(struct Unk021249c8 *a0);
 void func_0210c790(struct Unk021249c8 *a0);
 void func_0210c79c(struct Unk021249c8 *a0, s32 *a1);
-void func_0210c8ec(struct Unk020a7400 *a0, s32 a1, s32 a2);
-void func_0210c938(struct Unk020a7400 *a0);
+void func_0210c8ec(struct Unk021249c8 *a0, s32 a1, s32 a2);
+void func_0210c938(struct Unk021249c8 *a0);

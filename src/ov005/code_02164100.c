@@ -81,7 +81,7 @@ static inline void func_ov005_02164a3c_inline(struct Unk020c93d4 *a0, struct NNS
     a0->mUnk_08 = 0x1000;
 }
 
-void func_ov005_02164a3c(struct Unk020a7924 *a0, struct Unk0207d42cB **a1) {
+void func_ov005_02164a3c(struct Unk021249c8 *a0, struct Unk0207d42cB **a1) {
     struct Unkov005_0216483cB *v1;
     u8 b0[68];
 
@@ -94,7 +94,7 @@ void func_ov005_02164a3c(struct Unk020a7924 *a0, struct Unk0207d42cB **a1) {
     v1->mUnk_00 = -1;
     v1->mUnk_20 = 0;
     v1->mUnk_1c = 0;
-    func_020782bc(a0->mUnk_1c->mUnk_08, 1, 0x1f0000);
+    func_020782bc(a0->mUnk_1c->mUnk_04.mResMdl, 1, 0x1f0000);
     func_020ca944((struct Unk020ca944 *) a0, a1, 1);
     func_0205ece8(b0, 0x40, data_ov005_02165f5c, a0->mUnk_1ec);
     func_ov005_02164a3c_inline(a0->mUnk_78, GetFileEntryByIndex(func_0207e0d0(b0), 0));
@@ -145,17 +145,17 @@ static inline s32 func_ov005_0216483c_inline2(s32 a0, struct Unk0200cf88 *a1) {
     return (s32) (((s64) v1 * a0 + 0x800) >> 12);
 }
 
-void func_ov005_0216483c(struct Unk020a7470 *a0) {
+void func_ov005_0216483c(struct Unk021249c8 *a0) {
     struct Unkov005_0216483cB *v2;
     s32 v8;
     Vec3 b0;
     Vec3 *v9;
 
-    switch (a0->mUnk_90) {
+    switch (a0->mUnk_8c.mUnk_04) {
         case 0:
             return;
         case 3:
-            a0->mUnk_a8 = 0;
+            a0->mUnk_8c.mUnk_1c = 0;
             return;
         case 2:
             v2 = (struct Unkov005_0216483cB *) a0->mUnk_214;

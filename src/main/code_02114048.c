@@ -56,19 +56,19 @@
 
 struct Unk0214a200 data_0214a200 = {{0, 0, 0, 1, 1, 0x4cd}};
 
-void func_02114048(struct Unk020a7400 *a0) {
+void func_02114048(struct Unk021249c8 *a0) {
     s32 v1;
     struct Unk020b23f4 *v2;
     struct Unk020b23f4 b24;
 
-    v1 = a0->mUnk_90;
+    v1 = a0->mUnk_8c.mUnk_04;
     switch (v1) {
         case 2:
             func_020b27dc(a0);
             return;
         case 3:
             func_020b26f0(a0, 0x50, 0x50, 0x70, 0x1ec, 0x800, 4);
-            func_020aff08((struct Unk020aff08 *) a0, a0->mUnk_f8, 0, 0, func_020b1d6c(a0->mUnk_a0, a0->mUnk_f8),
+            func_020aff08(a0, a0->mUnk_f8, 0, 0, func_020b1d6c(a0->mUnk_8c.mUnk_14, a0->mUnk_f8),
                           (s32(*)()) func_021143d8, (s32(*)()) func_02114374, 0, (s32(*)()) func_02114360,
                           (s32(*)()) func_02114354);
             return;
@@ -78,13 +78,13 @@ void func_02114048(struct Unk020a7400 *a0) {
         case 4:
             v2 = &b24;
             v2->mUnk_00 = data_0214a200.mUnk_00;
-            func_020b23f4((struct Unk021249c8 *) a0, (s32(*)()) func_02114198, v2);
+            func_020b23f4(a0, (s32(*)()) func_02114198, v2);
             return;
         case 5:
-            func_020b2360((struct Unk021249c8 *) a0, 0x1000);
+            func_020b2360(a0, 0x1000);
             return;
         case 8:
-            func_020b2274((struct Unk021249c8 *) a0);
+            func_020b2274(a0);
             return;
         case 0:
         case 6:

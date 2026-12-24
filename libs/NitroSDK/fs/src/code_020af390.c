@@ -337,7 +337,7 @@ void func_020af390(struct Unk020aaa80 *a0, s32 *a1) {
     s16 v2;
     Vec3 *v1;
 
-    func_020a7924((struct Unk020a7924 *) a0, 0x4e);
+    func_020a7924((struct Unk021249c8 *) a0, 0x4e);
     a0->mUnk_1f4 = (s32(*)()) func_020af22c;
     a0->mUnk_1f8 = (s32(*)()) func_020ae4c0;
     a0->mUnk_1f0 = (s32(*)()) func_020af38c;

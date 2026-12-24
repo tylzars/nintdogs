@@ -39,7 +39,7 @@
 
 s32 data_02156f7c;
 
-void func_020c3f1c(struct Unk020c3f1c *a0) {
+void func_020c3f1c(struct Unk021249c8 *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -51,20 +51,20 @@ void func_020c3f1c(struct Unk020c3f1c *a0) {
     Vec3 b12;
     Vec3 b24;
 
-    v1 = a0->mUnk_90;
+    v1 = a0->mUnk_8c.mUnk_04;
     switch (v1) {
         case 0:
-            func_020a7460((struct Unk021249c8 *) a0);
+            func_020a7460(a0);
             return;
         case 1:
-            v2 = a0->mUnk_d0;
-            v3 = a0->mUnk_cc;
-            b0.x = a0->mUnk_c8;
+            v2 = a0->mUnk_b0.mUnk_18.mUnk_00.mUnk_08;
+            v3 = a0->mUnk_b0.mUnk_18.mUnk_00.mUnk_04;
+            b0.x = a0->mUnk_b0.mUnk_18.mUnk_00.mUnk_00;
             b0.y = v3;
             b0.z = v2;
-            v4 = a0->mUnk_dc;
-            v5 = a0->mUnk_d8;
-            b12.x = a0->mUnk_d4;
+            v4 = a0->mUnk_b0.mUnk_18.mUnk_14;
+            v5 = a0->mUnk_b0.mUnk_18.mUnk_10;
+            b12.x = a0->mUnk_b0.mUnk_18.mUnk_0c;
             b12.y = v5;
             b12.z = v4;
             VEC_CrossProduct(&b0, &b12, &b24);
@@ -73,21 +73,21 @@ void func_020c3f1c(struct Unk020c3f1c *a0) {
             v7 = &b24;
             func_02006a20(v7, v7);
             VEC_CrossProduct(&b24, &b0, &b12);
-            a0->mUnk_c8 = b0.x;
-            a0->mUnk_cc = b0.y;
-            a0->mUnk_d0 = b0.z;
-            a0->mUnk_d4 = b12.x;
-            a0->mUnk_d8 = b12.y;
-            a0->mUnk_dc = b12.z;
-            a0->mUnk_e0 = b24.x;
-            a0->mUnk_e4 = b24.y;
-            a0->mUnk_e8 = b24.z;
+            a0->mUnk_b0.mUnk_18.mUnk_00.mUnk_00 = b0.x;
+            a0->mUnk_b0.mUnk_18.mUnk_00.mUnk_04 = b0.y;
+            a0->mUnk_b0.mUnk_18.mUnk_00.mUnk_08 = b0.z;
+            a0->mUnk_b0.mUnk_18.mUnk_0c = b12.x;
+            a0->mUnk_b0.mUnk_18.mUnk_10 = b12.y;
+            a0->mUnk_b0.mUnk_18.mUnk_14 = b12.z;
+            a0->mUnk_b0.mUnk_18.mUnk_18 = b24.x;
+            a0->mUnk_b0.mUnk_18.mUnk_1c = b24.y;
+            a0->mUnk_b0.mUnk_18.mUnk_20 = b24.z;
             return;
         case 2:
             func_020c4038(a0);
             return;
         case 3:
-            a0->mUnk_a8 = 0;
+            a0->mUnk_8c.mUnk_1c = 0;
             return;
         default:
             return;

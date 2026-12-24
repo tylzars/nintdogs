@@ -356,7 +356,7 @@ static inline s32 func_020b0f74_inline2(struct Unk021249c8 *a0, s32 a1) {
 
     v1 = func_01ffdb08(a1);
     if (v1 != 0 && func_020a72bc(v1, a0) != 0) {
-        if (a0->mUnk_bc.y < a0->mUnk_f8 << 1) {
+        if (a0->mUnk_b0.mUnk_0c.y < a0->mUnk_f8 << 1) {
             return 1;
         }
         if (func_02034208(v1) != 0) {

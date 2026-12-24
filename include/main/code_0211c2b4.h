@@ -5,14 +5,11 @@
 
 struct Unk0200cf88;
 struct Unk0207d42cB;
-struct Unk020a7400;
-struct Unk020a7924;
+struct Unk021249c8;
 struct Unk020a85bc;
 struct Unk020ab798;
-struct Unk020aff08;
 struct Unk020b1428;
 struct Unk020c3b60;
-struct Unk021249c8;
 struct Unk0213187c;
 struct Unk021318c4;
 struct Unk0213eaa8B;
@@ -40,11 +37,11 @@ extern const struct Unk021318c4 data_021318c4[];
 extern struct Unk0214b4f4 data_0214b4f4;
 extern struct Unk0215a080 *data_0215a080;
 
-void func_0211c2b4(struct Unk020a7400 *a0);
-void func_0211c404(struct Unk020aff08 *a0);
-void func_0211c474(struct Unk020a7400 *a0);
+void func_0211c2b4(struct Unk021249c8 *a0);
+void func_0211c404(struct Unk021249c8 *a0);
+void func_0211c474(struct Unk021249c8 *a0);
 void func_0211c5c0(struct Unk021249c8 *a0, s32 a1);
 void func_0211c5cc(struct Unk020c3b60 *a0, Vec3 *a1);
 void func_0211c5e4(struct Unk020a85bc *a0, struct Unk020b1428 *a1);
 void func_0211c77c(struct Unk020ab798 *a0, Vec3 *a1);
-void func_0211c790(struct Unk020a7924 *a0, struct Unk0207d42cB **a1);
+void func_0211c790(struct Unk021249c8 *a0, struct Unk0207d42cB **a1);

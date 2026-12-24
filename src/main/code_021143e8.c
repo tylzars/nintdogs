@@ -43,13 +43,13 @@
 #include "render_object_resources_2.h"
 #include "sound_archive_open_and_lookup.h"
 
-void func_021145d4(struct Unk020a7924 *a0, struct Unk0207d42cB **a1) {
+void func_021145d4(struct Unk021249c8 *a0, struct Unk0207d42cB **a1) {
     func_020a7924(a0, 0);
     a0->mUnk_1f4 = (s32(*)()) func_021143e8;
     a0->mUnk_1f8 = (s32(*)()) func_02114048;
     a0->mUnk_1f0 = (s32(*)()) func_02114528;
     a0->mUnk_214 = func_020038a8((s32 *) a1, 2);
-    a0->mUnk_ac = 0x2bc;
+    a0->mUnk_8c.mUnk_20 = 0x2bc;
     a0->mUnk_f8 = 0x666;
     a0->mUnk_128 = 0x666;
     a0->mUnk_120 = 0x666;
@@ -60,13 +60,13 @@ void func_021145d4(struct Unk020a7924 *a0, struct Unk0207d42cB **a1) {
     a0->mUnk_86 = 0;
 }
 
-void func_02114534(struct Unk020a7924 *a0, struct Unk0207d42cB **a1) {
+void func_02114534(struct Unk021249c8 *a0, struct Unk0207d42cB **a1) {
     func_020a7924(a0, 2);
     a0->mUnk_1f4 = (s32(*)()) func_021143e8;
     a0->mUnk_1f8 = (s32(*)()) func_02114048;
     a0->mUnk_1f0 = (s32(*)()) func_02114528;
     a0->mUnk_214 = func_020038a8((s32 *) a1, 2);
-    a0->mUnk_ac = 0x2bc;
+    a0->mUnk_8c.mUnk_20 = 0x2bc;
     a0->mUnk_f8 = 0x666;
     a0->mUnk_128 = 0x666;
     a0->mUnk_120 = 0x666;
@@ -107,14 +107,14 @@ void func_021143e8(void *a0) {
             v8->mUnk_8c.mUnk_1c = 0;
             return;
         case 1:
-            v2 = v8->mUnk_d0;
-            v3 = v8->mUnk_cc;
-            b0.x = v8->mUnk_c8;
+            v2 = v8->mUnk_b0.mUnk_18.mUnk_00.mUnk_08;
+            v3 = v8->mUnk_b0.mUnk_18.mUnk_00.mUnk_04;
+            b0.x = v8->mUnk_b0.mUnk_18.mUnk_00.mUnk_00;
             b0.y = v3;
             b0.z = v2;
-            v4 = v8->mUnk_dc;
-            v5 = v8->mUnk_d8;
-            b12.x = v8->mUnk_d4;
+            v4 = v8->mUnk_b0.mUnk_18.mUnk_14;
+            v5 = v8->mUnk_b0.mUnk_18.mUnk_10;
+            b12.x = v8->mUnk_b0.mUnk_18.mUnk_0c;
             b12.y = v5;
             b12.z = v4;
             VEC_CrossProduct(&b0, &b12, &b24);
@@ -123,15 +123,15 @@ void func_021143e8(void *a0) {
             v7 = &b24;
             func_02006a20(v7, v7);
             VEC_CrossProduct(&b24, &b0, &b12);
-            v8->mUnk_c8 = b0.x;
-            v8->mUnk_cc = b0.y;
-            v8->mUnk_d0 = b0.z;
-            v8->mUnk_d4 = b12.x;
-            v8->mUnk_d8 = b12.y;
-            v8->mUnk_dc = b12.z;
-            v8->mUnk_e0 = b24.x;
-            v8->mUnk_e4 = b24.y;
-            v8->mUnk_e8 = b24.z;
+            v8->mUnk_b0.mUnk_18.mUnk_00.mUnk_00 = b0.x;
+            v8->mUnk_b0.mUnk_18.mUnk_00.mUnk_04 = b0.y;
+            v8->mUnk_b0.mUnk_18.mUnk_00.mUnk_08 = b0.z;
+            v8->mUnk_b0.mUnk_18.mUnk_0c = b12.x;
+            v8->mUnk_b0.mUnk_18.mUnk_10 = b12.y;
+            v8->mUnk_b0.mUnk_18.mUnk_14 = b12.z;
+            v8->mUnk_b0.mUnk_18.mUnk_18 = b24.x;
+            v8->mUnk_b0.mUnk_18.mUnk_1c = b24.y;
+            v8->mUnk_b0.mUnk_18.mUnk_20 = b24.z;
             return;
         case 4:
             func_020a8df4(a0);

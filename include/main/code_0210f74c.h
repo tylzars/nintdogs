@@ -7,8 +7,7 @@
 
 struct Unk0207d42cB;
 struct Unk0208ad24;
-struct Unk020a7470;
-struct Unk020a7924;
+struct Unk021249c8;
 struct Unk0210f0ac;
 struct Unk0210f74cX;
 struct Unk0210f8f8;
@@ -80,11 +79,11 @@ void func_0210f74c(struct Unk0210f74cX *a0, Vec3 *a1);
 void func_0210f8f8(struct Unk0210f8f8 *a0);
 void func_0210f904(struct Unk0210f904Y *a0, Vec3 *a1);
 s32 func_0210fcf4(struct Unk0210f0ac *a0, s32 a1);
-void func_0210fe08(struct Unk020a7470 *a0);
-void func_0210fe60(struct Unk020a7924 *a0, struct Unk0207d42cB **a1);
-void func_0210fe70(struct Unk020a7924 *a0, struct Unk0207d42cB **a1);
-void func_0210fe80(struct Unk020a7924 *a0, struct Unk0207d42cB **a1);
-void func_0210fe90(struct Unk020a7924 *a0, struct Unk0207d42cB **a1, s32 a2);
+void func_0210fe08(struct Unk021249c8 *a0);
+void func_0210fe60(struct Unk021249c8 *a0, struct Unk0207d42cB **a1);
+void func_0210fe70(struct Unk021249c8 *a0, struct Unk0207d42cB **a1);
+void func_0210fe80(struct Unk021249c8 *a0, struct Unk0207d42cB **a1);
+void func_0210fe90(struct Unk021249c8 *a0, struct Unk0207d42cB **a1, s32 a2);
 void func_0210fff0(s32 a0, void *a1);
 void func_02110058(s32 a0, void *a1);
 void func_021100c0(struct Unk021100c0 *a0);

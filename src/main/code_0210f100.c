@@ -247,7 +247,7 @@ void func_0210f100(struct Unk0210f0ac *a0) {
         }
         func_0208b3dc(v50, v48, v49);
     }
-    func_020aff08((struct Unk020aff08 *) a0, a0->mUnk_f8, 0, 0, func_020b1d6c(a0->mUnk_a0, a0->mUnk_f8),
+    func_020aff08((struct Unk021249c8 *) a0, a0->mUnk_f8, 0, 0, func_020b1d6c(a0->mUnk_a0, a0->mUnk_f8),
                   (s32(*)()) func_0210f904, (s32(*)()) func_0210f8f8, 0, (s32(*)()) func_0210f74c,
                   (s32(*)()) func_0210f748);
 }

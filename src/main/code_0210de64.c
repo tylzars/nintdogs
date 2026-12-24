@@ -99,13 +99,13 @@ static inline void func_0210de64_inline3(struct Unk0210de0c *a0, struct Unk0210e
     }
 }
 
-static inline void func_0210de64_inline5(struct Unk0210ed0cB *a0, s32 a1) {
-    struct Unk0210d178C *v1;
+static inline void func_0210de64_inline5(struct Unk021249c8 *a0, s32 a1) {
+    s32 *v1;
 
     v1 = &a0->mUnk_24;
-    v1->mUnk_00 = a1;
-    v1->mUnk_04 = a1;
-    v1->mUnk_08 = a1;
+    v1[0] = a1;
+    v1[1] = a1;
+    v1[2] = a1;
 }
 
 void func_0210de64(struct Unk0210de0c *a0) {

@@ -40,7 +40,7 @@ void func_021108dc(struct Unk021108dc *a0) {
             a0->mUnk_c0 = 0;
             a0->mUnk_c4 = 0;
             MTX_Identity43_((MtxFx43 *) a0->mUnk_c8);
-            func_020a7470((struct Unk020a7470 *) a0);
+            func_020a7470((struct Unk021249c8 *) a0);
             break;
     }
 }

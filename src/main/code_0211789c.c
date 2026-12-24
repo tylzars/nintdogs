@@ -42,22 +42,22 @@
 #include "screen_data_unpack.h"
 #include "code_02074848.h"
 
-void func_02117fac(struct Unk020a7924 *a0, struct Unk0207d42cB **a1) {
+void func_02117fac(struct Unk021249c8 *a0, struct Unk0207d42cB **a1) {
     func_020a7924(a0, 0x47);
     func_0211800c(a0, a1);
 }
 
-void func_02117f7c(struct Unk020a7924 *a0, struct Unk0207d42cB **a1) {
+void func_02117f7c(struct Unk021249c8 *a0, struct Unk0207d42cB **a1) {
     func_020a7924(a0, 0x48);
     func_0211800c(a0, a1);
 }
 
-void func_02117f4c(struct Unk020a7924 *a0, struct Unk0207d42cB **a1) {
+void func_02117f4c(struct Unk021249c8 *a0, struct Unk0207d42cB **a1) {
     func_020a7924(a0, 0x49);
     func_0211800c(a0, a1);
 }
 
-void func_02117f1c(struct Unk020a7924 *a0, struct Unk0207d42cB **a1) {
+void func_02117f1c(struct Unk021249c8 *a0, struct Unk0207d42cB **a1) {
     func_020a7924(a0, 0x4a);
     func_0211800c(a0, a1);
 }
@@ -66,19 +66,19 @@ void func_02117f10(struct Unk021249c8 *a0) {
     func_020a7460(a0);
 }
 
-void func_02117eb4(struct Unk020a7470 *a0) {
+void func_02117eb4(struct Unk021249c8 *a0) {
     s32 v1;
 
-    v1 = a0->mUnk_90;
+    v1 = a0->mUnk_8c.mUnk_04;
     switch (v1) {
         default:
             if (v1 == 3) {
-                a0->mUnk_a6 = 1;
-                a0->mUnk_a8 = 0;
+                a0->mUnk_8c.mUnk_1a = 1;
+                a0->mUnk_8c.mUnk_1c = 0;
             }
             return;
         case 0:
-            func_020a7460((struct Unk021249c8 *) a0);
+            func_020a7460(a0);
             return;
         case 2:
             func_020a7470(a0);
