@@ -134,9 +134,15 @@ PATH_DROP_FLAGS = {
 # ("ec++"): its operator new/delete then take no throw() and get no exception-specification frame.
 PATH_CPP_DIALECT = {}
 PATH_ADD_FLAGS = {
+    "libs/msl/src/code_0205eb60.c": ["-avoid_byte all"],
+    "libs/msl/src/code_0205ece8.c": ["-avoid_byte all"],
     "libs/msl/src/code_0205ee34.c": ["-avoid_byte all"],
     "libs/msl/src/code_0205f76c.c": ["-avoid_byte all"],
+    "libs/msl/src/code_02060124.c": ["-avoid_byte all"],
     "libs/msl/src/code_0206033c.c": ["-avoid_byte all"],
+    "libs/msl/src/code_020609e8.c": ["-avoid_byte all"],
+    "libs/msl/src/code_020611e0.c": ["-avoid_byte all"],
+    "libs/msl/src/code_02061db0.c": ["-avoid_byte all"],
     "libs/msl/src/code_020622f4.c": ["-avoid_byte all"],
     "libs/msl/src/code_02062f30.c": ["-avoid_byte all"],
     # "src/": ["-thumb"],
