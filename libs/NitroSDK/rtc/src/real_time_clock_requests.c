@@ -65,7 +65,7 @@ void RtcCommonCallback(u32 tag, u32 data, BOOL err) {
                 break;
             case RTC_SEQ_GET_DATETIME:
                 date = rtcWork.mBuffer[0];
-                date->mYear = RtcBCD2HEX(*(u32 *) HW_REAL_TIME_CLOCK_BUF & 0xff);
+                date->mYear = RtcBCD2HEX(SYSTEM_WORK->mRealTimeClock.mWords[0] & 0xff);
                 date->mMonth = RtcBCD2HEX(SYSTEM_WORK->mRealTimeClock.mDate.mMonth);
                 date->mDay = RtcBCD2HEX(SYSTEM_WORK->mRealTimeClock.mDate.mDay);
                 date->mWeek = SYSTEM_WORK->mRealTimeClock.mDate.mWeek;

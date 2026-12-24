@@ -76,9 +76,9 @@ static inline void func_020c2648_inline(s32 a0, Vec3 *a1) {
 }
 
 void func_020c2648(struct ItemObject *a0) {
-    func_020c2648_inline(0x3a, (Vec3 *) &a0->mMotion.mPos);
-    func_020c2648_inline(0x3b, (Vec3 *) &a0->mMotion.mPos);
-    func_020c2648_inline(0x3c, (Vec3 *) &a0->mMotion.mPos);
+    func_020c2648_inline(0x3a, &a0->mMotion.mPos);
+    func_020c2648_inline(0x3b, &a0->mMotion.mPos);
+    func_020c2648_inline(0x3c, &a0->mMotion.mPos);
 }
 
 s32 func_020c260c(struct ItemObject *a0) {

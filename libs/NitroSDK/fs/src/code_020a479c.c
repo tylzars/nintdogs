@@ -258,7 +258,7 @@ void func_020a4964(struct Unk020a4f9c *a0) {
                 v17 = v16;
                 func_02102df4(2, (u16) (v6 + 0xd), v17, v15);
                 func_02102df4(2, (u16) (v6 + 1), v17, v10);
-                v18 = (s32) func_02102df4(2, (u16) (v6 + 7), v17, v11);
+                func_02102df4(2, (u16) (v6 + 7), v17, v11);
                 if (v17 == 0) {
                     v18 = v13;
                 } else {
