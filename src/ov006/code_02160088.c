@@ -321,3 +321,5 @@ void func_ov006_02160088(struct Unkov006_02160088 *a0) {
     a0->mUnk_24 = v2->y + (*a0->mUnk_18)->mUnk_08;
     a0->mUnk_28 = v2->z + (*a0->mUnk_18)->mUnk_0c;
 }
+
+struct Unk020ca4f4 *data_ov006_02164260;

@@ -355,3 +355,5 @@ void func_ov004_02165004(struct Unk02025bfc *a0) {
         func_0203e5e8((struct Unk0200cf88 *) a0, 0x4c5);
     }
 }
+
+u16 data_ov004_0216e2fc[5] = {100, 5, 100, 10, 5};

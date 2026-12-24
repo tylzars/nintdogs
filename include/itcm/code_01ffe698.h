@@ -67,7 +67,15 @@ extern const u8 data_02130dbc[][4];
 extern u8 data_02130dbd[];
 extern u8 data_02130dbe[];
 extern u8 data_02130dbf[];
-extern u8 data_027c0b68[];
+struct Unk027c0b68 {
+    /* 00 */ u32 mUnk_00;
+    /* 04 */ u32 mUnk_04;
+    /* 08 */ u32 mUnk_08;
+    /* 0c */ MtxFx43 mUnk_0c;
+    /* 3c */ Vec3 mUnk_3c;
+};
+
+extern struct Unk027c0b68 data_027c0b68[];
 extern MtxFx43 data_027c0b74;
 
 void func_01ffe698(struct Unk01ffe698 *a0, s32 a1);

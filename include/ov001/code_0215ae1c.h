@@ -14,7 +14,7 @@ struct Unkov001_0215c2e8 {
     /* 00 */ char *mUnk_00[6];
 };
 
-extern u8 data_ov001_0215c1dc[];
-extern u8 data_ov001_0215c244[][14];
+extern const u8 data_ov001_0215c1dc[];
+extern const u8 data_ov001_0215c244[][14];
 
 void func_ov001_0215ae1c(struct Unk0207d42cB **a0, s32 a1);

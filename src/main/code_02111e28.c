@@ -373,3 +373,12 @@ void func_02111e28(struct Unk020c4238 *a0, struct Unk0207d42cB **a1) {
     func_0211a140(0x19, a0);
     a0->mUnk_a6 = 2;
 }
+
+#pragma explicit_zero_data on
+s8 data_027c0bb0 = 0;
+u8 data_027c0bb4 = 0;
+s8 data_027c0bb8 = 0;
+struct Unk027c0bbc data_027c0bbc = {0};
+u32 data_027c0bc0 = 0;
+s32 data_027c0bc4 = 0;
+#pragma explicit_zero_data reset

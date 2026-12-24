@@ -401,3 +401,5 @@ void func_ov005_02164d60(struct Unk020b2748 *a0) {
     }
     func_ov005_02164f14(a0);
 }
+
+struct Unk021249c8 *data_ov005_02165fac;

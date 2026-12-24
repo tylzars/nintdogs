@@ -9,7 +9,7 @@ struct Unkov004_0216dddc {
     /* 1 */ s8 mUnk_01;
 };
 
-extern struct Unkov004_0216dddc data_ov004_0216dddc[];
+extern const struct Unkov004_0216dddc data_ov004_0216dddc[];
 
 void func_ov004_0215f9ec(u8 a0, u8 a1);
 void func_ov004_0215fb1c(void);

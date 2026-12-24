@@ -406,3 +406,7 @@ void func_ov006_02161f1c(struct Unkov006_02161c64 *a0) {
         v12++;
     }
 }
+
+s32 data_ov006_021640c0[8];
+struct Unkov006_02161f1cV data_ov006_021640e0[8];
+struct Unkov006_02164264 *data_ov006_02164264;

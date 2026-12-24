@@ -83,7 +83,7 @@ extern char *data_ov006_02163f20;
 extern u8 data_ov006_02163f24[];
 extern u8 data_ov006_02163f3c[];
 extern s32 data_ov006_021640c0[];
-extern struct Unkov006_02161f1cV data_ov006_021640e0;
+extern struct Unkov006_02161f1cV data_ov006_021640e0[8];
 
 void func_ov006_021613b4(struct Unkov006_021613b4W *a0);
 void func_ov006_02161858(struct Unkov006_02160774_109 *a0, s32 *a1, struct Unkov006_02160774W *a2, s32 a3);

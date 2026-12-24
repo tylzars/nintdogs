@@ -115,7 +115,12 @@ extern struct Unk02159e10 data_02159e10;
 extern struct Unk020c8d14 data_02159e18;
 extern s32 (*data_02159e20)();
 extern struct Unk02159e28 *data_02159e28;
-extern u8 data_027c0860[];
+struct Unk027c0860 {
+    /* 000 */ u32 mUnk_00;
+    /* 004 */ u32 mUnk_04[0xc0];
+};
+
+extern struct Unk027c0860 data_027c0860[];
 extern char data_02142b0c[];
 extern char data_02142b14[];
 extern char data_02142b1c[];

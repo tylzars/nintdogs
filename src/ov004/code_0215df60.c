@@ -224,3 +224,5 @@ void func_ov004_0215df60(void) {
         }
     }
 }
+
+const u8 data_ov004_0216ddd4[8] = {0, 5, 9, 9, 6, 0x12, 4, 7};

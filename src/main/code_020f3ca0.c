@@ -31,7 +31,7 @@ s32 func_020f4818(void) {
     s32 v2;
     struct Unk020ee564 *v3;
     s32 v4;
-    s32 v5;
+    char *v5;
     s32 v6;
 
     v1 = data_02159eb4;

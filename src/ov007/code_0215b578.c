@@ -444,3 +444,5 @@ void func_ov007_0215b578(struct Unk020c046c *a0) {
             return;
     }
 }
+
+struct Unkov007_0215e7fcB *data_ov007_0215e7fc;

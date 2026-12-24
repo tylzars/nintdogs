@@ -413,3 +413,5 @@ u8 func_ov007_0215c1e8(u8 a0) {
     }
     return a0;
 }
+
+s32 data_ov007_0215e808[16];

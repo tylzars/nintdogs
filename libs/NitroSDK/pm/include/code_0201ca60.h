@@ -65,7 +65,7 @@ struct Unk02085ce8 {
 struct Unk020f107cZ {
     /* 0 */ u8 pad_00[0x6];
     /* 6 */ u16 mUnk_06;
-    /* 8 */ s32 mUnk_08;
+    /* 8 */ char *mUnk_08;
     /* c */ u16 mUnk_0c;
     /* e */ u8 pad_0e[0x12];
 };

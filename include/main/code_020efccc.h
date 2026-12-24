@@ -72,7 +72,7 @@ struct Unk020f05e0B {
     /* 02 */ s16 mUnk_02;
     /* 04 */ u8 pad_04[0x2];
     /* 06 */ u16 mUnk_06;
-    /* 08 */ s32 mUnk_08;
+    /* 08 */ char *mUnk_08;
     /* 0c */ u8 pad_0c[0x14];
 };
 

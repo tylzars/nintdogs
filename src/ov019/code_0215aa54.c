@@ -601,3 +601,9 @@ s32 func_ov019_0215aa54(struct Unkov019_0215aa54Y *a0, Vec3 *a1, s32 a2) {
     }
     return 0;
 }
+
+struct Unk020ca3a8 *data_ov019_0215f6a0;
+struct Unk020ca3a8 *data_ov019_0215f6a4;
+struct Unk020ca3a8 *data_ov019_0215f6a8;
+struct Unk020ca3a8 *data_ov019_0215f6ac;
+struct Unk020ca3a8 *data_ov019_0215f6b0;

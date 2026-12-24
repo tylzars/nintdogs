@@ -42,3 +42,5 @@ s32 func_ov010_0215a0a0(void) {
     data_ov010_0215ba80 = 0;
     return 0;
 }
+
+struct Unkov010_0215ba80 *data_ov010_0215ba80;

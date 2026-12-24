@@ -190,3 +190,5 @@ void func_ov011_0215ad94(s32 a0, struct Unkov011_0215ad94 *a1, s32 a2) {
 void func_ov011_0215ad84(s32 a0, struct Unkov011_0215ad94 *a1) {
     func_ov011_0215ad94(a0, a1, 0);
 }
+
+struct Unkov011_0215b3c4B *data_ov011_0215b3c4;

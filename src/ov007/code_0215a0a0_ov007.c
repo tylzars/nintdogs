@@ -282,3 +282,5 @@ u8 func_ov007_0215a0a0(u8 a0) {
     }
     return a0;
 }
+
+struct Unkov007_0215e7e0 *data_ov007_0215e7e0;

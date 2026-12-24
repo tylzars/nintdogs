@@ -529,3 +529,7 @@ void func_020c8af0(struct Unk02159e0c *a0) {
         v2++;
     } while (v1 < a0->mUnk_32);
 }
+
+#pragma explicit_zero_data on
+struct Unk027c0860 data_027c0860[1] = {0};
+#pragma explicit_zero_data reset

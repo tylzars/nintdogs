@@ -111,3 +111,5 @@ void func_ov004_0215f9ec(u8 a0, u8 a1) {
         v9->mUnk_33ba = 0;
     }
 }
+
+const struct Unkov004_0216dddc data_ov004_0216dddc[5] = {{0, 0}, {-1, 0}, {1, 0}, {0, -1}, {0, 1}};

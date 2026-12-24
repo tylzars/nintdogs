@@ -452,3 +452,6 @@ void func_ov005_02161ae0(void *a0, Vec3 *a1, s32 *a2) {
     v16 = data_ov005_02165e8c;
     *a2 = ((s64) v16 * v17 + 0x800) >> 12;
 }
+
+s16 data_ov005_02165eb8[6] = {20, 20, 20, 15, 15, 10};
+struct Unkov005_02165fa4 *data_ov005_02165fa4;

@@ -257,3 +257,5 @@ s32 func_ov007_0215da98(void) {
     v27 = data_ov007_0215e8d4;
     return func_020fbe04(v27->mUnk_60, v27->mUnk_64, func_ov007_0215d6cc(), &b8, 0, 0x20);
 }
+
+char data_ov007_0215e69c[] = "NRL";

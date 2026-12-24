@@ -28,3 +28,5 @@ void func_ov005_0215ee78(s32 a0) {
         v1++;
     } while (v1 < 6);
 }
+
+struct Unkov005_02165fa0B *data_ov005_02165fa0;

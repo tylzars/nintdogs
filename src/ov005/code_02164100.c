@@ -406,3 +406,7 @@ void func_ov005_02164100(struct Unk020b2748 *a0) {
         v1->mUnk_20->mUnk_1c |= 2;
     }
 }
+
+s32 data_ov005_02165f7c = 0x2800;
+s32 data_ov005_02165f80 = 0x1c3;
+s32 data_ov005_02165f84 = 0x4cd;

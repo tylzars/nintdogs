@@ -667,7 +667,7 @@ struct Unk021482b8B {
     /* 02 */ s16 mUnk_02;
     /* 04 */ s16 mUnk_04;
     /* 06 */ u16 mUnk_06;
-    /* 08 */ s32 mUnk_08;
+    /* 08 */ char *mUnk_08;
     /* 0c */ u16 mUnk_0c;
     /* 0e */ u16 mUnk_0e;
     /* 10 */ u16 mUnk_10;
@@ -688,7 +688,7 @@ struct Unk02100c38 {
     /* 2 */ s16 mUnk_02;
     /* 4 */ u8 pad_04[0x2];
     /* 6 */ u16 mUnk_06;
-    /* 8 */ s32 mUnk_08;
+    /* 8 */ char *mUnk_08;
     /* c */ u16 mUnk_0c;
     /* e */ u8 pad_0e[0x12];
 };
