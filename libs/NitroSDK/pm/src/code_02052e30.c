@@ -183,7 +183,7 @@ s32 func_02052e30(struct Unk0200cf88 *a0) {
         func_0203e5e8(a0, 0x28c);
         return 1;
     }
-    v2 = func_02027884((struct Unk02027884 *) a0, v1);
+    v2 = func_02027884(a0, v1);
     switch (v2) {
         case 2:
             v3 = data_0214da84;

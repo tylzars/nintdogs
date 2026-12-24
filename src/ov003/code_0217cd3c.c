@@ -34,27 +34,27 @@ void func_ov003_0217cd3c(struct Unk0200cf88 *a0) {
     switch (v1) {
         case 5:
             a0->mUnk_97 = 5;
-            func_02039708((struct Unk02039708Y *) a0, 2, 8, 0xa, 7, 0x64);
+            func_02039708(a0, 2, 8, 0xa, 7, 0x64);
             break;
         case 4:
             a0->mUnk_97 = 2;
-            func_02039708((struct Unk02039708Y *) a0, 2, 8, 0xc, 9, 0x64);
+            func_02039708(a0, 2, 8, 0xc, 9, 0x64);
             break;
         case 3:
             a0->mUnk_97 = 2;
-            func_02039708((struct Unk02039708Y *) a0, 2, 6, 7, 9, 0x64);
+            func_02039708(a0, 2, 6, 7, 9, 0x64);
             break;
         case 2:
             a0->mUnk_97 = 1;
-            func_02039708((struct Unk02039708Y *) a0, 2, 6, 7, 9, 0x64);
+            func_02039708(a0, 2, 6, 7, 9, 0x64);
             break;
         case 1:
             a0->mUnk_97 = 0;
-            func_02039708((struct Unk02039708Y *) a0, 2, 6, 7, 9, 0x64);
+            func_02039708(a0, 2, 6, 7, 9, 0x64);
             break;
         case 0:
             a0->mUnk_97 = 0;
-            func_02039708((struct Unk02039708Y *) a0, 2, 6, 7, 9, 0x64);
+            func_02039708(a0, 2, 6, 7, 9, 0x64);
             break;
         default:
             break;

@@ -115,7 +115,7 @@ void func_ov006_0215b438(struct Unk0200cf88 *a0) {
                                 a0->mUnk_468 < 0x4b0 - v8) {
                                 a0->mUnk_468 = 0x4b0 - v8;
                             }
-                            if (func_02009f28((struct Unk02009f28 *) &b84, &b96) != 0) {
+                            if (func_02009f28(&b84, &b96) != 0) {
                                 v2 = 1;
                             } else {
                                 v3 = 1;

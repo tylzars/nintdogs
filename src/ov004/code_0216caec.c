@@ -93,7 +93,7 @@ void func_ov004_0216caec(struct Unkov004_0216d678 *a0) {
     if (v1 == 0) {
         return;
     }
-    v3 = func_02115354((struct Unk020280c8 *) v1);
+    v3 = func_02115354(v1);
     if (v3 == -1) {
         v3 = 0;
     }
@@ -230,7 +230,7 @@ void func_ov004_0216caec(struct Unkov004_0216d678 *a0) {
         }
         a0->mUnk_d8 = a0->mUnk_a0 * 9;
         func_02027644(v1, &b264[0]);
-        func_02027608((struct Unk02027608Y *) v1, &b264[1]);
+        func_02027608(v1, &b264[1]);
         func_020275f4((struct Unk020275f4Y *) v1, (struct Unk020275f4X *) &b264[2]);
         func_020275e0((struct Unk020275e0 *) v1, &b264[3]);
         b312[0] = func_ov004_0216caec_inline(func_02028120(v1), 0xd00);

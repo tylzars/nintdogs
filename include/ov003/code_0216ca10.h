@@ -2,11 +2,9 @@
 
 #include "types.h"
 
-struct Unk0201e570;
 struct Unk0200cf88;
-struct Unk02026b58;
 
-void func_ov003_0216ca10(struct Unk02026b58 *a0);
+void func_ov003_0216ca10(struct Unk0200cf88 *a0);
 void func_ov003_0216cae0(struct Unk0200cf88 *a0);
 void func_ov003_0216cb3c(struct Unk0200cf88 *a0);
 void func_ov003_0216cb98(struct Unk0200cf88 *a0);
@@ -25,7 +23,7 @@ void func_ov003_0216cf5c(struct Unk0200cf88 *a0);
 void func_ov003_0216cf90(struct Unk0200cf88 *a0);
 void func_ov003_0216cfc4(struct Unk0200cf88 *a0);
 void func_ov003_0216d00c(struct Unk0200cf88 *a0);
-void func_ov003_0216d088(struct Unk0201e570 *a0);
+void func_ov003_0216d088(struct Unk0200cf88 *a0);
 void func_ov003_0216d0c8(struct Unk0200cf88 *a0);
 void func_ov003_0216d11c(struct Unk0200cf88 *a0);
 void func_ov003_0216d170(struct Unk0200cf88 *a0);

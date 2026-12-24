@@ -12,15 +12,15 @@
 #include "main/code_0204dd00.h"
 #include "code_020142a4.h"
 
-void func_0204c8f4(struct Unk0203260c *a0) {
+void func_0204c8f4(struct Unk0200cf88 *a0) {
     func_0204c904(a0, 0);
 }
 
-void func_0204c8e4(struct Unk0203260c *a0) {
+void func_0204c8e4(struct Unk0200cf88 *a0) {
     func_0204c904(a0, 1);
 }
 
-void func_0204c8d4(struct Unk0203260c *a0) {
+void func_0204c8d4(struct Unk0200cf88 *a0) {
     func_0204c904(a0, 2);
 }
 
@@ -134,14 +134,14 @@ void func_0204c448(struct Unk0200cf88 *a0, s32 a1, s32 a2) {
                 break;
         }
         func_02037130(a0, 0x302);
-        v1 = func_0203260c((struct Unk0203260c *) a0);
+        v1 = func_0203260c(a0);
         v2 = func_020276f8(v3);
     }
     func_020358c8(a0);
     if (a1 == 0) {
         a0->mUnk_3b4 = a0->mUnk_278;
     } else {
-        func_02035780((struct Unk02035780 *) a0);
+        func_02035780(a0);
     }
     if (func_02028714(a0, 0, 1) != 0) {
         return;

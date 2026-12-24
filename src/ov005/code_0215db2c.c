@@ -283,12 +283,12 @@ void func_ov005_0215dc50(void *a0) {
     func_0203e5e8(a0, 0x451);
 }
 
-void func_ov005_0215dc0c(struct Unkov005_0215dc0cY *a0) {
-    a0->mUnk_3b4 = a0->mUnk_30c;
-    if (func_0203535c((struct Unk0200cf88 *) a0) == 0) {
+void func_ov005_0215dc0c(struct Unk0200cf88 *a0) {
+    a0->mUnk_3b4 = a0->mUnk_2f4[2];
+    if (func_0203535c(a0) == 0) {
         return;
     }
-    func_0203e5e8((struct Unk0200cf88 *) a0, 0x451);
+    func_0203e5e8(a0, 0x451);
 }
 
 void func_ov005_0215dbdc(void *a0) {

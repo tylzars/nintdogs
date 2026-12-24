@@ -154,7 +154,7 @@ void func_0204b710(struct Unk0200cf88 *a0) {
         }
         func_0203910c(a0);
         func_02037130(a0, 0x300);
-        func_02037ed0((struct Unk02037ed0 *) a0);
+        func_02037ed0(a0);
     }
     if (func_0204bb68(a0, v2, 0) != 0) {
         return;

@@ -26,7 +26,7 @@ void func_ov003_0216e2e0(struct Unk0200cf88 *a0) {
     a0->mUnk_152[0] = 0x8e;
     a0->mUnk_93 = 5;
     a0->mUnk_98 = 1;
-    func_02026504((struct Unk0200e890 *) a0);
+    func_02026504(a0);
     func_02025b20(a0);
 }
 
@@ -160,18 +160,18 @@ void func_ov003_0216df40(struct Unk0200cf88 *a0) {
     func_02036b54(a0, v1);
 }
 
-void func_ov003_0216dee4(struct Unk020258ac *a0) {
+void func_ov003_0216dee4(struct Unk0200cf88 *a0) {
     s32 v1;
 
-    a0->mUnk_152 = 0x17e;
-    a0->mUnk_156 = 1;
+    a0->mUnk_152[0] = 0x17e;
+    a0->mUnk_152[2] = 1;
     a0->mUnk_93 = 5;
     a0->mUnk_97 = 1;
-    func_02025e44((struct Unk0200cf88 *) a0);
+    func_02025e44(a0);
     func_020258ac(a0);
     v1 = a0->mUnk_948 | 1;
     a0->mUnk_948 = v1;
-    func_02036b54((struct Unk0200cf88 *) a0, v1);
+    func_02036b54(a0, v1);
 }
 
 void func_ov003_0216dea4(struct Unk0200cf88 *a0) {
@@ -290,86 +290,86 @@ void func_ov003_0216db24(struct Unk0200cf88 *a0) {
     func_02025538(a0);
 }
 
-void func_ov003_0216dae0(struct Unk02025964 *a0) {
-    a0->mUnk_152 = 0x13e;
+void func_ov003_0216dae0(struct Unk0200cf88 *a0) {
+    a0->mUnk_152[0] = 0x13e;
     a0->mUnk_93 = 0xa;
     func_0202614c(a0);
     func_02025964(a0);
     a0->mUnk_b2 = 2;
 }
 
-void func_ov003_0216da84(struct Unk02025964 *a0) {
-    a0->mUnk_152 = 0x13d;
+void func_ov003_0216da84(struct Unk0200cf88 *a0) {
+    a0->mUnk_152[0] = 0x13d;
     a0->mUnk_93 = 7;
     a0->mUnk_98 = 5;
     a0->mUnk_ab = 1;
-    func_020266e8((struct Unk0200cf88 *) a0);
+    func_020266e8(a0);
     func_02025964(a0);
     a0->mUnk_b2 = 2;
 }
 
-void func_ov003_0216da28(struct Unk02025964 *a0) {
-    a0->mUnk_152 = 0x13d;
+void func_ov003_0216da28(struct Unk0200cf88 *a0) {
+    a0->mUnk_152[0] = 0x13d;
     a0->mUnk_93 = 7;
     a0->mUnk_98 = 5;
     a0->mUnk_ab = 1;
-    func_0202674c((struct Unk0200cf88 *) a0);
+    func_0202674c(a0);
     func_02025964(a0);
     a0->mUnk_b2 = 2;
 }
 
-void func_ov003_0216d9cc(struct Unk02025964 *a0) {
-    a0->mUnk_152 = 0x141;
+void func_ov003_0216d9cc(struct Unk0200cf88 *a0) {
+    a0->mUnk_152[0] = 0x141;
     a0->mUnk_93 = 7;
     a0->mUnk_98 = 5;
     a0->mUnk_ab = 1;
-    func_020266e8((struct Unk0200cf88 *) a0);
+    func_020266e8(a0);
     func_02025964(a0);
     a0->mUnk_b2 = 2;
 }
 
-void func_ov003_0216d970(struct Unk02025964 *a0) {
-    a0->mUnk_152 = 0x141;
+void func_ov003_0216d970(struct Unk0200cf88 *a0) {
+    a0->mUnk_152[0] = 0x141;
     a0->mUnk_93 = 7;
     a0->mUnk_98 = 5;
     a0->mUnk_ab = 1;
-    func_0202674c((struct Unk0200cf88 *) a0);
+    func_0202674c(a0);
     func_02025964(a0);
     a0->mUnk_b2 = 2;
 }
 
-void func_ov003_0216d914(struct Unk02025964 *a0) {
-    a0->mUnk_152 = 0x142;
+void func_ov003_0216d914(struct Unk0200cf88 *a0) {
+    a0->mUnk_152[0] = 0x142;
     a0->mUnk_93 = 7;
     a0->mUnk_98 = 5;
     a0->mUnk_ab = 1;
-    func_020266e8((struct Unk0200cf88 *) a0);
+    func_020266e8(a0);
     func_02025964(a0);
     a0->mUnk_b2 = 2;
 }
 
-void func_ov003_0216d8b8(struct Unk02025964 *a0) {
-    a0->mUnk_152 = 0x142;
+void func_ov003_0216d8b8(struct Unk0200cf88 *a0) {
+    a0->mUnk_152[0] = 0x142;
     a0->mUnk_93 = 7;
     a0->mUnk_98 = 5;
     a0->mUnk_ab = 1;
-    func_0202674c((struct Unk0200cf88 *) a0);
+    func_0202674c(a0);
     func_02025964(a0);
     a0->mUnk_b2 = 2;
 }
 
-void func_ov003_0216d85c(struct Unk02025964 *a0) {
-    a0->mUnk_152 = 0x146;
+void func_ov003_0216d85c(struct Unk0200cf88 *a0) {
+    a0->mUnk_152[0] = 0x146;
     a0->mUnk_93 = 7;
     a0->mUnk_98 = 5;
     a0->mUnk_ab = 1;
-    func_0202674c((struct Unk0200cf88 *) a0);
+    func_0202674c(a0);
     func_02025964(a0);
     a0->mUnk_b2 = 2;
 }
 
-void func_ov003_0216d818(struct Unk02025964 *a0) {
-    a0->mUnk_152 = 0x147;
+void func_ov003_0216d818(struct Unk0200cf88 *a0) {
+    a0->mUnk_152[0] = 0x147;
     a0->mUnk_93 = 7;
     func_02025f1c(a0);
     func_02025964(a0);

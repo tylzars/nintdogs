@@ -38,7 +38,7 @@ static inline s32 func_020526c4_inline3(struct Unk0200cf88 *a0) {
     if (!v7) {
         return 0;
     }
-    a0->mUnk_484 = func_02027884((struct Unk02027884 *) a0, v7);
+    a0->mUnk_484 = func_02027884(a0, v7);
     func_0203e5e8(a0, 0x295);
     return 1;
 }

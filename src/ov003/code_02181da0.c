@@ -88,7 +88,7 @@ void func_ov003_02181ffc(struct Unk0200cf88 *a0) {
 }
 
 void func_ov003_02181da0(struct Unk0200cf88 *a0, s32 a1, s32 a2, s32 a3) {
-    func_02024fe0((struct Unk0200e890 *) a0, a3);
+    func_02024fe0(a0, a3);
     func_ov003_02182014_inline3(a0);
     func_ov003_02182014_inline4(a0, a1);
     if (func_0203535c(a0) == 0) {

@@ -425,16 +425,16 @@ void func_ov004_0216b4a8(struct Unk0200cf88 *a0) {
     a0->mUnk_484 = 0;
 }
 
-void func_ov004_0216b468(struct Unk0200e890 *a0) {
-    a0->mUnk_152 = 0x8e;
+void func_ov004_0216b468(struct Unk0200cf88 *a0) {
+    a0->mUnk_152[0] = 0x8e;
     a0->mUnk_93 = 5;
     a0->mUnk_98 = 1;
     func_02026504(a0);
-    func_02025ba0((struct Unk0200cf88 *) a0);
+    func_02025ba0(a0);
 }
 
-void func_ov004_0216b424(struct Unk02025964 *a0) {
-    a0->mUnk_152 = 0x147;
+void func_ov004_0216b424(struct Unk0200cf88 *a0) {
+    a0->mUnk_152[0] = 0x147;
     a0->mUnk_93 = 7;
     a0->mUnk_98 = 1;
     func_02025f1c(a0);

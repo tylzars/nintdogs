@@ -7,7 +7,6 @@
 #include "frame_heap_create_allocate_and_free.h"
 
 struct Unk0200cf88;
-struct Unk02028108;
 struct Unk0207d42cB;
 struct Unk02087e90;
 struct Unk020a7924;

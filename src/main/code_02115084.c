@@ -301,7 +301,7 @@ void func_021153a0(s32 a0) {
     }
 }
 
-s32 func_02115354(struct Unk020280c8 *a0) {
+s32 func_02115354(struct Unk0200cf88 *a0) {
     s32 v1;
 
     v1 = func_020280c8(a0);

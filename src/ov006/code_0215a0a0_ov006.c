@@ -95,7 +95,7 @@ void func_ov006_0215a60c(void *a0) {
 }
 
 void func_ov006_0215a3b0(struct Unk0200cf88 *a0, s32 a1, s32 a2) {
-    func_02035978((struct Unk02035780 *) a0, 0);
+    func_02035978(a0, 0);
     data_0214da84->mUnk_74 = a0->mUnk_2a0;
     if (a0->mUnk_f0 == 9) {
         func_ov006_0215f3e4(a0);

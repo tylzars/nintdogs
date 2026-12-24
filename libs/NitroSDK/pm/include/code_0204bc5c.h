@@ -5,7 +5,6 @@
 #include "code_02007de4.h"
 
 struct Unk0200cf88;
-struct Unk0203260c;
 
 void func_0204bc5c(struct Unk0200cf88 *a0);
 void func_0204bec0(struct Unk0200cf88 *a0);
@@ -23,6 +22,6 @@ void func_0204c420(struct Unk0200cf88 *a0);
 void func_0204c434(struct Unk0200cf88 *a0);
 void func_0204c448(struct Unk0200cf88 *a0, s32 a1, s32 a2);
 void func_0204c8a8(void *a0);
-void func_0204c8d4(struct Unk0203260c *a0);
-void func_0204c8e4(struct Unk0203260c *a0);
-void func_0204c8f4(struct Unk0203260c *a0);
+void func_0204c8d4(struct Unk0200cf88 *a0);
+void func_0204c8e4(struct Unk0200cf88 *a0);
+void func_0204c8f4(struct Unk0200cf88 *a0);

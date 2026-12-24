@@ -2211,8 +2211,8 @@ void func_020aa550(struct Unk021249c8 *a0) {
     }
     for (v2 = 0; v2 < 3; v2++) {
         v4 = func_01ffdb08(v2);
-        if (v4 && v2 != a0->mUnk_8c.mUnk_0c && func_020bc938(v1, v2, data_0213e9dc) &&
-            func_020344e8((struct Unk020344e8 *) v4) && func_02034208(v4)) {
+        if (v4 && v2 != a0->mUnk_8c.mUnk_0c && func_020bc938(v1, v2, data_0213e9dc) && func_020344e8(v4) &&
+            func_02034208(v4)) {
             switch (a0->mUnk_8c.mUnk_04) {
                 case 3:
                     func_020af9d8(a0, 0x2ccc, v2);

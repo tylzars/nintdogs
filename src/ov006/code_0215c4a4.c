@@ -295,7 +295,7 @@ void func_ov006_0215f524(struct Unk0200cf88 *a0, s32 *a1, s32 a2, s32 a3) {
             continue;
         }
         VEC_Subtract(&v1->mUnk_08, &a0->mUnk_2a0, &b0);
-        if (func_02009f28((struct Unk02009f28 *) &a0->mUnk_1a4, &b0) == 0) {
+        if (func_02009f28(&a0->mUnk_1a4, &b0) == 0) {
             continue;
         }
         v4 = (s32) (((s64) b0.x * b0.x + 0x800) >> 12) + (s32) (((s64) b0.z * b0.z + 0x800) >> 12);
@@ -1028,7 +1028,7 @@ void func_ov006_0215dc14(struct Unk0200cf88 *a0, s32 a1, s32 a2, s32 a3, s32 a4,
                 }
                 if (func_020325d0(a0) != 0) {
                     VEC_Subtract(v8, &a0->mUnk_2a0, &b0);
-                    if (func_02009f28((struct Unk02009f28 *) &b0, &a0->mUnk_1a4) == 0) {
+                    if (func_02009f28(&b0, &a0->mUnk_1a4) == 0) {
                         return;
                     }
                     func_0203e5ac(a0, 0, 0x167);

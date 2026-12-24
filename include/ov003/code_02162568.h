@@ -4,7 +4,6 @@
 #include "code_02006fd8.h"
 #include "code_02007de4.h"
 
-struct Unk0201e570;
 struct Unk0200cf88;
 
 struct Unkov003_021625f8X {
@@ -14,7 +13,7 @@ struct Unkov003_021625f8X {
     /* 08 */ Vec3 mUnk_08;
 };
 
-void func_ov003_02162568(struct Unk0201e570 *a0);
+void func_ov003_02162568(struct Unk0200cf88 *a0);
 void func_ov003_021625b0(struct Unk0200cf88 *a0);
 void func_ov003_021625f8(struct Unk0200cf88 *a0);
 void func_ov003_021628cc(struct Unk0200cf88 *a0);

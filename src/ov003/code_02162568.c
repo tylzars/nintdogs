@@ -382,11 +382,11 @@ void func_ov003_021625b0(struct Unk0200cf88 *a0) {
     func_ov003_021625f8(a0);
 }
 
-void func_ov003_02162568(struct Unk0201e570 *a0) {
-    a0->mUnk_152 = 0x10;
+void func_ov003_02162568(struct Unk0200cf88 *a0) {
+    a0->mUnk_152[0] = 0x10;
     a0->mUnk_93 = 5;
     a0->mUnk_97 = 2;
     func_02026628(a0);
-    func_02025ba0((struct Unk0200cf88 *) a0);
-    func_ov003_021625f8((struct Unk0200cf88 *) a0);
+    func_02025ba0(a0);
+    func_ov003_021625f8(a0);
 }

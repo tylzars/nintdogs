@@ -3,24 +3,11 @@
 #include "types.h"
 
 struct Unk0200cf88;
-struct Unkov005_0215dc0cY;
-struct Unkov005_0215dc0cZ;
-
-struct Unkov005_0215dc0cZ {
-    /* 0 */ s32 pad_00[3];
-};
-
-struct Unkov005_0215dc0cY {
-    /* 000 */ s32 pad_00[195];
-    /* 30c */ struct Unkov005_0215dc0cZ mUnk_30c;
-    /* 318 */ s32 pad_318[39];
-    /* 3b4 */ struct Unkov005_0215dc0cZ mUnk_3b4;
-};
 
 void func_ov005_0215db2c(struct Unk0200cf88 *a0);
 void func_ov005_0215dbac(void *a0);
 void func_ov005_0215dbdc(void *a0);
-void func_ov005_0215dc0c(struct Unkov005_0215dc0cY *a0);
+void func_ov005_0215dc0c(struct Unk0200cf88 *a0);
 void func_ov005_0215dc50(void *a0);
 void func_ov005_0215dc80(void *a0);
 void func_ov005_0215dcb0(void *a0);

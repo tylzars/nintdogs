@@ -133,7 +133,7 @@ s32 func_0204fb34(struct Unk0200cf88 *a0) {
         func_0203e5e8(a0, 0x2e4);
         return 1;
     }
-    switch (func_02027884((struct Unk02027884 *) a0, v1)) {
+    switch (func_02027884(a0, v1)) {
         case 1:
         case 2:
             if (!func_0204fb34_inline(a0, v1)) {

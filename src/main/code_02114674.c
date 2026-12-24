@@ -56,7 +56,7 @@ char *data_0214a224[3] = {data_0214a220, data_0214a21c, data_0214a218};
 u8 data_0214a248[] = "/DogAcce/%s.narc";
 struct Unk0215a074B *data_0215a074;
 
-s32 func_02115060(struct Unk02028108 *a0) {
+s32 func_02115060(struct Unk0200cf88 *a0) {
     return data_02131750[func_02028108(a0)];
 }
 

@@ -93,7 +93,7 @@ void func_ov003_021816c8(struct Unk0200cf88 *a0) {
 }
 
 void func_ov003_02181448(struct Unk0200cf88 *a0) {
-    if (func_0202517c((struct Unk0202517c *) a0, 0x17, func_ov003_02181254_inline(func_02028114(a0), -249)) == 0) {
+    if (func_0202517c(a0, 0x17, func_ov003_02181254_inline(func_02028114(a0), -249)) == 0) {
         func_0202507c(a0, 0x18, 0x2d, func_ov003_02181254_inline(func_02028114(a0), 0x4a));
     }
     func_ov003_02181254_inline3(a0);

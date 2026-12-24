@@ -20,7 +20,7 @@ s32 func_0204f784(struct Unk0200cf88 *a0) {
         }
         return 1;
     }
-    v2 = func_02027884((struct Unk02027884 *) a0, v1);
+    v2 = func_02027884(a0, v1);
     switch (v2) {
         case 2:
             if (func_0202daec(a0) == 0) {

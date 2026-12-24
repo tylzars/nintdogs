@@ -52,8 +52,7 @@ void func_020c26bc(struct Unk021249c8 *a0) {
         case 1:
             v1 = func_01ffdb08(data_02159ea8->mUnk_02);
             a0->mUnk_bc.x -= func_0211c9e4();
-            if (v1 != 0 && func_020344e8((struct Unk020344e8 *) v1) != 0 &&
-                func_020b1ddc(v1, &a0->mUnk_bc, 0x5ec, &b0) != 0) {
+            if (v1 != 0 && func_020344e8(v1) != 0 && func_020b1ddc(v1, &a0->mUnk_bc, 0x5ec, &b0) != 0) {
                 func_020afb54(a0, data_02159ea8->mUnk_02);
                 func_0208deb4(0, 0x96);
             } else if (a0->mUnk_bc.x < -func_0211c9dc()) {

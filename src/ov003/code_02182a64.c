@@ -140,7 +140,7 @@ void func_ov003_02183140(struct Unk0200cf88 *a0) {
     s32 v3;
 
     v1 = func_02028114(a0);
-    if (func_0202517c((struct Unk0202517c *) a0, 0xc, ((s64) v1 * 0xaf + 0x800) >> 12) == 0) {
+    if (func_0202517c(a0, 0xc, ((s64) v1 * 0xaf + 0x800) >> 12) == 0) {
         v2 = func_02028114(a0);
         if (func_0202507c(a0, 0xc, 0x31, ((s64) v2 * -0x1d8 + 0x800) >> 12) == 0) {
             v3 = func_02028114(a0);

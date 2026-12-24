@@ -91,7 +91,7 @@ s32 func_02050bfc(struct Unk0200cf88 *a0) {
         a0->mUnk_484 = 1;
         return func_02050cbc(a0, v1);
     }
-    v2 = func_02027884((struct Unk02027884 *) a0, v1);
+    v2 = func_02027884(a0, v1);
     switch (v2) {
         case 2:
         case 1:

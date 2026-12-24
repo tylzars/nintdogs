@@ -208,10 +208,10 @@ void func_ov004_0216c22c(struct Unk021249c8 *a0) {
     Vec3 b0[4];
 
     v1 = func_ov004_0216c5a8(a0->mUnk_88);
-    if (v1 && func_02115354((struct Unk020280c8 *) v1) == -1) {
+    if (v1 && func_02115354(v1) == -1) {
         v7 = data_02132514;
         v2 = v7->mUnk_02;
-        v3 = func_02028108((struct Unk02028108 *) v1);
+        v3 = func_02028108(v1);
         v4 = func_02028120(v1);
         if (v2 == 0xb) {
             func_0202761c((struct Unk0202761cY *) v1, &b0[0]);

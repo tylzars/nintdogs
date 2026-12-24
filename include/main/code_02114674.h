@@ -6,11 +6,10 @@
 #include "model_set_and_texture_getters.h"
 #include "frame_heap_create_allocate_and_free.h"
 
-struct Unk02028108;
-struct Unk0215a074B;
 struct Unk0200cf88;
+struct Unk0215a074B;
 struct Unk02114698B;
-s32 func_02115060(struct Unk02028108 *a0);
+s32 func_02115060(struct Unk0200cf88 *a0);
 struct Unk0215a074B *func_02115050(void);
 void func_02114e70(s32 *a0);
 void func_02114ddc(void);

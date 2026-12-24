@@ -106,7 +106,7 @@ s32 func_0204f168(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1) {
                         if (!v14) {
                             return 0;
                         }
-                        a0->mUnk_484 = func_02027884((struct Unk02027884 *) a0, v14);
+                        a0->mUnk_484 = func_02027884(a0, v14);
                         func_0203e5e8(a0, 0x295);
                         return 1;
                     case 5:
