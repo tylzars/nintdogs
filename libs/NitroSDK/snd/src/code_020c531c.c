@@ -21,10 +21,10 @@ s32 sWaitingCommandListQueueWrite;
 s32 sWaitingCommandListCount;
 SNDCommand *sWaitingCommandListQueueRead[9];
 
-SNDCommand *func_020c58a0(u32 a0);
+SNDCommand *SND_AllocCommand(u32 flags);
 extern SNDSharedWork sSharedWork;
 SNDCommand sCommandArray[256];
-void func_020c53a8(void);
+void InitPXI(void);
 extern SNDSharedWork *SNDi_SharedWork;
 
 SNDSharedWork sSharedWork;
@@ -33,7 +33,7 @@ void SND_CommandInit(void) {
     SNDCommand *c;
     s32 i;
 
-    func_020c53a8();
+    InitPXI();
     sFreeList = sCommandArray;
     for (i = 0; i < 255; i++) {
         sCommandArray[i].mNext = &sCommandArray[i + 1];
@@ -49,7 +49,7 @@ void SND_CommandInit(void) {
     sFinishedTag = 0;
     SNDi_SharedWork = &sSharedWork;
     SNDi_InitSharedWork(&sSharedWork);
-    c = func_020c58a0(1);
+    c = SND_AllocCommand(1);
     if (c == 0) {
         return;
     }
@@ -61,7 +61,7 @@ void SND_CommandInit(void) {
 
 void OS_SpinWait(u32 a);
 u32 OS_RestoreInterrupts(u32 a);
-u32 func_020c5ce8(void);
+u32 SNDi_GetFinishedCommandTag(void);
 u32 OS_DisableInterrupts(void);
 
 const SNDCommand *SND_RecvCommandReply(u32 flags) {
@@ -70,15 +70,15 @@ const SNDCommand *SND_RecvCommandReply(u32 flags) {
     SNDCommand *tail;
     s32 i;
     if (flags & 1) {
-        if (sFinishedTag == func_020c5ce8()) {
+        if (sFinishedTag == SNDi_GetFinishedCommandTag()) {
             do {
                 OS_RestoreInterrupts(enabled);
                 OS_SpinWait(100);
                 enabled = OS_DisableInterrupts();
-            } while (sFinishedTag == func_020c5ce8());
+            } while (sFinishedTag == SNDi_GetFinishedCommandTag());
         }
     } else {
-        if (sFinishedTag == func_020c5ce8()) {
+        if (sFinishedTag == SNDi_GetFinishedCommandTag()) {
             OS_RestoreInterrupts(enabled);
             return 0;
         }
@@ -107,7 +107,7 @@ const SNDCommand *SND_RecvCommandReply(u32 flags) {
     return head;
 }
 
-SNDCommand *func_020c58a0(u32 a0) {
+SNDCommand *SND_AllocCommand(u32 flags) {
     SNDCommand *v1;
     SNDCommand *v2;
     SNDCommand *v3;
@@ -119,7 +119,7 @@ SNDCommand *func_020c58a0(u32 a0) {
     if (v1 != 0) {
         return v1;
     }
-    if ((a0 & 1) == 0) {
+    if ((flags & 1) == 0) {
         return 0;
     }
     if (SND_CountWaitingCommand() > 0) {
@@ -228,14 +228,14 @@ void SND_WaitForCommandProc(u32 tag) {
 void func_020c5578(s32 a0) {
     s32 v1;
 
-    v1 = func_020c54a4();
+    v1 = SND_CountFreeCommand();
     if (v1 >= a0) {
         return;
     }
     if (v1 + SND_CountWaitingCommand() >= a0) {
         while (SND_RecvCommandReply(0)) {
         }
-        if (func_020c54a4() >= a0) {
+        if (SND_CountFreeCommand() >= a0) {
             return;
         }
     } else {
@@ -244,7 +244,7 @@ void func_020c5578(s32 a0) {
     RequestCommandProc();
     do {
         SND_RecvCommandReply(1);
-    } while (func_020c54a4() < a0);
+    } while (SND_CountFreeCommand() < a0);
 }
 
 s32 SND_GetCurrentCommandTag(void) {
@@ -278,7 +278,7 @@ BOOL SND_IsFinishedCommandTag(u32 tag) {
     return isFinished;
 }
 
-s32 func_020c54a4(void) {
+s32 SND_CountFreeCommand(void) {
     s32 v1;
     s32 v2;
     SNDCommand *v3;
@@ -294,7 +294,7 @@ s32 func_020c54a4(void) {
     return v2;
 }
 
-s32 func_020c5464(void) {
+s32 SND_CountReservedCommand(void) {
     s32 v1;
     s32 v2;
     SNDCommand *v3;
@@ -310,16 +310,16 @@ s32 func_020c5464(void) {
     return v2;
 }
 
-s32 func_020c54a4(void);
-s32 func_020c5464(void);
+s32 SND_CountFreeCommand(void);
+s32 SND_CountReservedCommand(void);
 void SNDi_CallAlarmHandler(int alarmNo);
 
 // Counts the records that were sent and not yet taken back.
 s32 SND_CountWaitingCommand(void) {
     s32 free;
 
-    free = func_020c54a4();
-    return 0x100 - free - func_020c5464();
+    free = SND_CountFreeCommand();
+    return 0x100 - free - SND_CountReservedCommand();
 }
 
 // Runs the alarm handler for data with interrupts off.
@@ -331,7 +331,7 @@ void PxiFifoCallback(u32 tag, u32 data) {
     OS_RestoreInterrupts(enabled);
 }
 
-void func_020c53a8(void) {
+void InitPXI(void) {
     PXI_SetFifoRecvCallback(7, (PXIFifoCallback) PxiFifoCallback);
     if (OS_IsRunOnEmulator() != 0) {
         return;

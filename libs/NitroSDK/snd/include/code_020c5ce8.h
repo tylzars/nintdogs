@@ -5,6 +5,6 @@
 
 extern SNDSharedWork *SNDi_SharedWork;
 
-u32 func_020c5ce8(void);
-s16 func_020c5d1c(s32 a0, s32 a1);
-s32 func_020c5d64(void);
+u32 SNDi_GetFinishedCommandTag(void);
+s16 SND_GetPlayerLocalVariable(s32 playerNo, s32 varNo);
+s32 SND_GetPlayerStatus(void);

@@ -16,9 +16,9 @@ s32 func_020c629c(SNDBankData *a0, s32 a1, s32 a2, SNDInstData *a3) {
     if (a1 < 0) {
         return 0;
     }
-    func_020c52bc();
+    SNDi_LockMutex();
     if (a1 >= a0->mInstCount) {
-        func_020c52a8();
+        SNDi_UnlockMutex();
         return 0;
     }
     v3 = a0->mInstOffset[a1];
@@ -39,7 +39,7 @@ s32 func_020c629c(SNDBankData *a0, s32 a1, s32 a2, SNDInstData *a3) {
             v1 = v6->mMin;
             v2 = v6->mMax;
             if (a2 < v1 || a2 > v2) {
-                func_020c52a8();
+                SNDi_UnlockMutex();
                 return 0;
             }
             *a3 = v6->mInstOffset[a2 - v1];
@@ -50,7 +50,7 @@ s32 func_020c629c(SNDBankData *a0, s32 a1, s32 a2, SNDInstData *a3) {
             while (a2 > v7->mKey[i]) {
                 i++;
                 if (i >= KEY_SPLIT_ARRAY_LENGTH) {
-                    func_020c52a8();
+                    SNDi_UnlockMutex();
                     return 0;
                 }
             }
@@ -58,10 +58,10 @@ s32 func_020c629c(SNDBankData *a0, s32 a1, s32 a2, SNDInstData *a3) {
             break;
         case 0:
         default:
-            func_020c52a8();
+            SNDi_UnlockMutex();
             return 0;
     }
-    func_020c52a8();
+    SNDi_UnlockMutex();
     return 1;
 }
 
@@ -77,9 +77,9 @@ s32 func_020c608c(SNDBankData *a0, s32 a1, s32 a2, SNDInstData *a3) {
     if (a1 < 0) {
         return 0;
     }
-    func_020c52bc();
+    SNDi_LockMutex();
     if (a1 >= a0->mInstCount) {
-        func_020c52a8();
+        SNDi_UnlockMutex();
         return 0;
     }
     v3 = a0->mInstOffset[a1];
@@ -98,7 +98,7 @@ s32 func_020c608c(SNDBankData *a0, s32 a1, s32 a2, SNDInstData *a3) {
             v1 = v6->mMin;
             v2 = v6->mMax;
             if (a2 < v1 || a2 > v2) {
-                func_020c52a8();
+                SNDi_UnlockMutex();
                 return 0;
             }
             v6->mInstOffset[a2 - v1] = *a3;
@@ -109,7 +109,7 @@ s32 func_020c608c(SNDBankData *a0, s32 a1, s32 a2, SNDInstData *a3) {
             while (a2 > v7->mKey[i]) {
                 i++;
                 if (i >= KEY_SPLIT_ARRAY_LENGTH) {
-                    func_020c52a8();
+                    SNDi_UnlockMutex();
                     return 0;
                 }
             }
@@ -117,10 +117,10 @@ s32 func_020c608c(SNDBankData *a0, s32 a1, s32 a2, SNDInstData *a3) {
             break;
         case 0:
         default:
-            func_020c52a8();
+            SNDi_UnlockMutex();
             return 0;
     }
-    func_020c52a8();
+    SNDi_UnlockMutex();
     DC_StoreRange(a0, a0->mFileSize);
     return 1;
 }

@@ -5,5 +5,5 @@
 
 extern OSMutex sSndMutex;
 
-void func_020c52a8(void);
-void func_020c52bc(void);
+void SNDi_UnlockMutex(void);
+void SNDi_LockMutex(void);

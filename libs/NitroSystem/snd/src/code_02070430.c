@@ -294,7 +294,7 @@ s32 func_02070c3c(struct NNSSndSeqPlayer **a0) {
     return v1->mSeqType != 2 ? -1 : v1->mSeqArcIndex;
 }
 
-s16 func_020c5d1c(s32 a0, s32 a1);
+s16 SND_GetPlayerLocalVariable(s32 a0, s32 a1);
 
 // Reads the sequence variable number variable of the sequence of handle into value; 0 for a handle without a sequence
 // player, -1 until the sequence has started.
@@ -308,7 +308,7 @@ BOOL NNS_SndPlayerReadVariable(NNSSndSeqPlayer **handle, int variable, s16 *valu
         *value = -1;
         return 1;
     }
-    *value = func_020c5d1c(seq->mPlayerNo, variable);
+    *value = SND_GetPlayerLocalVariable(seq->mPlayerNo, variable);
     return 1;
 }
 
@@ -359,7 +359,7 @@ void func_02070984(void) {
     s32 v6;
     s32 v5;
 
-    v3 = func_020c5d64();
+    v3 = SND_GetPlayerStatus();
     for (v1 = NNS_FndGetNextListObject(&sPrioList, 0); v1 != 0; v1 = v2) {
         v2 = NNS_FndGetNextListObject(&sPrioList, v1);
         if (v1->mStartFlag == 0) {

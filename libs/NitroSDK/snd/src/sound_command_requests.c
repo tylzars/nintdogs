@@ -3,7 +3,7 @@
 #include "code_020702d4.h"
 
 void SND_PushCommand(SNDCommand *command);
-SNDCommand *func_020c58a0(u32 a0);
+SNDCommand *SND_AllocCommand(u32 a0);
 
 // Locks the channels in chBitMask.
 void SND_LockChannel(u32 chBitMask, u32 flags) {
@@ -62,7 +62,7 @@ void SNDi_SetTrackParam(int playerNo, u32 trackBitMask, u32 offset, u32 data, in
 void PushCommand_impl(u32 id, u32 firstArg, u32 secondArg, u32 thirdArg, u32 fourthArg) {
     SNDCommand *command;
 
-    command = func_020c58a0(1);
+    command = SND_AllocCommand(1);
     if (command == 0) {
         return;
     }

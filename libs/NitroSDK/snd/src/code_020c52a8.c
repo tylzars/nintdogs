@@ -2,10 +2,10 @@
 #include "reentrant_thread_mutex.h"
 #include "thread_creation_and_scheduling.h"
 
-void func_020c52bc(void) {
+void SNDi_LockMutex(void) {
     LockMutex(&sSndMutex);
 }
 
-void func_020c52a8(void) {
+void SNDi_UnlockMutex(void) {
     UnlockMutex(&sSndMutex);
 }

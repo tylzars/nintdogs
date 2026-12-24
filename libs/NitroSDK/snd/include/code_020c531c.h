@@ -8,7 +8,7 @@ SNDCommand *AllocCommand(void);
 
 #include "types.h"
 
-void func_020c53a8(void);
+void InitPXI(void);
 
 void PxiFifoCallback(u32 tag, u32 data);
 s32 SND_CountWaitingCommand(void);
@@ -16,8 +16,8 @@ s32 SND_CountWaitingCommand(void);
 extern SNDCommand *sFreeList;
 extern SNDCommand *sReserveList;
 
-s32 func_020c5464(void);
-s32 func_020c54a4(void);
+s32 SND_CountReservedCommand(void);
+s32 SND_CountFreeCommand(void);
 
 BOOL SND_IsFinishedCommandTag(u32 tag);
 s32 SND_GetCurrentCommandTag(void);
@@ -34,7 +34,7 @@ void SND_WaitForCommandProc(u32 tag);
 BOOL SND_FlushCommand(u32 flags);
 void SND_PushCommand(SNDCommand *command);
 
-SNDCommand *func_020c58a0(u32 a0);
+SNDCommand *SND_AllocCommand(u32 flags);
 
 const SNDCommand *SND_RecvCommandReply(u32 flags);
 

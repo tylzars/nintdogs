@@ -67,17 +67,17 @@ u32 SND_GetWaveDataCount(SNDWaveArc *waveArc) {
 }
 
 void SND_SetWaveDataAddress(SNDWaveArc *waveArc, u32 index, void *address) {
-    func_020c52bc();
+    SNDi_LockMutex();
     waveArc->mWaveOffset[index] = (u32) address;
     DC_StoreRange(&waveArc->mWaveOffset[index], 4);
-    func_020c52a8();
+    SNDi_UnlockMutex();
 }
 
 void *SND_GetWaveDataAddress(SNDWaveArc *waveArc, u32 index) {
     u32 entry;
     u8 *address;
 
-    func_020c52bc();
+    SNDi_LockMutex();
     entry = waveArc->mWaveOffset[index];
     if (entry != 0) {
         address = (u8 *) entry;
@@ -87,6 +87,6 @@ void *SND_GetWaveDataAddress(SNDWaveArc *waveArc, u32 index) {
     } else {
         address = 0;
     }
-    func_020c52a8();
+    SNDi_UnlockMutex();
     return address;
 }

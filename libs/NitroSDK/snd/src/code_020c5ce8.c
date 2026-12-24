@@ -3,17 +3,17 @@
 
 SNDSharedWork *SNDi_SharedWork;
 
-s32 func_020c5d64(void) {
+s32 SND_GetPlayerStatus(void) {
     DC_InvalidateRange(SNDi_SharedWork, 0x280);
     return SNDi_SharedWork->mPlayerStatus;
 }
 
-s16 func_020c5d1c(s32 a0, s32 a1) {
+s16 SND_GetPlayerLocalVariable(s32 playerNo, s32 varNo) {
     DC_InvalidateRange(SNDi_SharedWork, 0x280);
-    return SNDi_SharedWork->mPlayer[a0].mVariable[a1];
+    return SNDi_SharedWork->mPlayer[playerNo].mVariable[varNo];
 }
 
-u32 func_020c5ce8(void) {
+u32 SNDi_GetFinishedCommandTag(void) {
     DC_InvalidateRange(SNDi_SharedWork, 0x280);
     return SNDi_SharedWork->mFinishCommandTag;
 }
