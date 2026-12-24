@@ -34,7 +34,7 @@ void func_0207eb80(s32 a0, s32 a1) {
     u32 *v2;
 
     if (a0 != 0) {
-        *OFFSET_PTR(u32, HW_DTCM, 0x3ff8) &= ~a1;
+        ((struct Unk0207eb80 *) HW_DTCM)->mUnk_3ff8 &= ~a1;
     }
     OS_RestoreInterrupts(v1);
     v3 = (struct Unk0207eb80 *) HW_DTCM;

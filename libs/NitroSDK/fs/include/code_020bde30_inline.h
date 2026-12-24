@@ -23,7 +23,7 @@ static inline u16 func_020bdc54_inline(u16 a0) {
             return 0x16;
         }
     }
-    func_020bfa74((void (*)()) func_020be518, a0, &b4);
+    func_020bfa74(func_020be518, a0, &b4);
     return b4;
 }
 

@@ -157,7 +157,7 @@ void func_020bc364(struct Unk02155638 *a0, struct Unk020a561c *a1) {
 
     func_020bad7c(a0);
     func_020ba460(a0);
-    func_020ba42c((struct Unk020ba42cY *) a0, (struct Unk020ba42cX *) &b0);
+    func_020ba42c(a0, (struct Unk020ba42cB *) &b0);
     func_020ba364(&b0, a1);
 }
 
@@ -166,7 +166,7 @@ void func_020bc328(struct Unk02155638 *a0, s32 a1) {
     if (!a0->mUnk_00) {
         return;
     }
-    func_020bac9c((struct Unk020bac9c *) a0);
+    func_020bac9c(a0);
 }
 
 void func_020bc2ec(struct Unk020bc2ec *a0) {

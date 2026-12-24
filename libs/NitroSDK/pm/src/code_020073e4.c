@@ -193,13 +193,13 @@ void func_02007a74(struct Unk0214d758 *a0) {
     a0->mUnk_06++;
     if (a0->mUnk_06 <= a0->mUnk_08) {
         v1 = a0->mUnk_18 * a0->mUnk_06 / a0->mUnk_08;
-        v2 = (s32) (((s64) v1 * v1 + 0x800) >> 12);
+        v2 = MUL_FIXED12_ROUNDED_S64(v1, v1);
         v3 = v1 >> 12;
         a0->mUnk_20 = a0->mUnk_1e - v3 < 0 ? 0 : a0->mUnk_1e - v3;
         a0->mUnk_22 = a0->mUnk_1e + v3 >= 0xc0 ? 0xbf : a0->mUnk_1e + v3;
         for (i = 0; i < 0xc0; i++) {
             v4 = (i - a0->mUnk_1e) << 12;
-            v4 = v2 - (s32) (((s64) v4 * v4 + 0x800) >> 12);
+            v4 = v2 - MUL_FIXED12_ROUNDED_S64(v4, v4);
             if (v4 > 0) {
                 v4 = FX_Sqrt(v4);
                 a0->mUnk_24[i] = a0->mUnk_1c - (v4 >> 12);
@@ -241,13 +241,13 @@ void func_020078e4(struct Unk0214d758 *a0) {
     a0->mUnk_06++;
     if (a0->mUnk_06 <= a0->mUnk_08) {
         v1 = a0->mUnk_18 - a0->mUnk_18 * a0->mUnk_06 / a0->mUnk_08;
-        v2 = (s32) (((s64) v1 * v1 + 0x800) >> 12);
+        v2 = MUL_FIXED12_ROUNDED_S64(v1, v1);
         v3 = v1 >> 12;
         a0->mUnk_20 = a0->mUnk_1e - v3 < 0 ? 0 : a0->mUnk_1e - v3;
         a0->mUnk_22 = a0->mUnk_1e + v3 >= 0xc0 ? 0xbf : a0->mUnk_1e + v3;
         for (i = 0; i < 0xc0; i++) {
             v4 = (i - a0->mUnk_1e) << 12;
-            v4 = v2 - (s32) (((s64) v4 * v4 + 0x800) >> 12);
+            v4 = v2 - MUL_FIXED12_ROUNDED_S64(v4, v4);
             if (v4 > 0) {
                 v4 = FX_Sqrt(v4);
                 a0->mUnk_24[i] = a0->mUnk_1c - (v4 >> 12);
@@ -303,12 +303,12 @@ void func_0200776c(struct Unk0214d758 *a0, s32 a1, s32 a2, s32 a3) {
     a0->mUnk_04 = 1;
     a0->mUnk_06 = 0;
     a0->mUnk_08 = a3;
-    a0->mUnk_0c = (void (*)()) func_02007a74;
+    a0->mUnk_0c = func_02007a74;
     if (a0->mUnk_0a == 0) {
         a0->mUnk_10 = 0;
         a0->mUnk_14 = 0;
     } else {
-        a0->mUnk_10 = (s32(*)()) func_02007c78;
+        a0->mUnk_10 = func_02007c78;
         a0->mUnk_14 = (s32(*)()) func_02007d78;
         reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0xe000) | 0x2000;
         func_02007614_inline(0x17, 1);
@@ -345,7 +345,7 @@ void func_02007614(struct Unk0214d758 *a0, s32 a1, s32 a2, s32 a3) {
     v1 = 0;
     a0->mUnk_06 = v1;
     a0->mUnk_08 = a3;
-    a0->mUnk_0c = (void (*)()) func_020078e4;
+    a0->mUnk_0c = func_020078e4;
     if (a0->mUnk_0a == 0) {
         a0->mUnk_10 = 0;
         a0->mUnk_14 = 0;
@@ -366,7 +366,7 @@ void func_02007614(struct Unk0214d758 *a0, s32 a1, s32 a2, s32 a3) {
         *(u8 *) b1 = ((vu8 *) &reg_G2S_DB_WININ)[0];
         *(u8 *) b0 = *(u8 *) b1;
         G2x_SetBlendBrightness_(&reg_G2S_DB_BLDCNT, (u32) (*(u8 *) b0 << 0x1b) >> 0x1b, v2);
-        a0->mUnk_10 = (s32(*)()) func_02007c78;
+        a0->mUnk_10 = func_02007c78;
         a0->mUnk_14 = (s32(*)()) func_02007d14;
     }
     a0->mUnk_18 = 0xff000;

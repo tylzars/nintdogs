@@ -2,6 +2,8 @@
 #include "code_0200347c.h"
 #include "code_02065194.h"
 #include "code_02065508.h"
+#include "code_020653c8.h"
+#include "code_02066588.h"
 #include "code_0207f59c.h"
 #include "code_0207f734.h"
 #include "fifo_callback_and_command_translation.h"
@@ -16,7 +18,7 @@ void func_020652b4(void) {
     s32 v5;
     volatile u32 b8;
 
-    gAccessState.mUnk_08 = -3;
+    gAccessState.mUnk_08 = CARD_OWNER_NONE;
     gAccessState.mUnk_0c = 0;
     b8 = 0;
     gAccessState.mUnk_14 = 0;
@@ -29,10 +31,10 @@ void func_020652b4(void) {
     OS_SetProtectionRegion2(v5);
     v1->mUnk_10 = 0;
     v1->mUnk_d4 = 0;
-    v1->mUnk_38 = 4;
-    CreateThread(&v1->mUnk_3c, (void (*)(void *)) func_02065598, 0, &data_0214f200, 0x400, v1->mUnk_38);
+    v1->mUnk_38 = ACCESS_TASK_THREAD_PRIORITY;
+    CreateThread(&v1->mUnk_3c, func_02065598, 0, &data_0214f200, 0x400, v1->mUnk_38);
     OS_WakeupThreadDirect(&v1->mUnk_3c);
-    PXI_SetFifoRecvCallback(0xb, (PXIFifoCallback) func_020655ec);
+    PXI_SetFifoRecvCallback(CARD_PXI_TAG, func_020655ec);
     if (*(vu16 *) 0x27ffc40 == 2) {
         return;
     }

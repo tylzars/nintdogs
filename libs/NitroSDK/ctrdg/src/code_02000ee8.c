@@ -25,10 +25,10 @@ void InitCartridge(void) {
     func_0206d090();
     while (!PXI_IsCallbackReady(13, 1)) {
     }
-    PXI_SetFifoRecvCallback(13, (PXIFifoCallback) CTRDGi_CallbackForInitModuleInfo);
+    PXI_SetFifoRecvCallback(13, CTRDGi_CallbackForInitModuleInfo);
     func_02000ee8();
     PXI_SetFifoRecvCallback(13, 0);
-    PXI_SetFifoRecvCallback(13, (PXIFifoCallback) func_02000e4c);
+    PXI_SetFifoRecvCallback(13, func_02000e4c);
     data_0214cbcc = 0;
 }
 

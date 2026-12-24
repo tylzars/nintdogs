@@ -8,6 +8,7 @@
 #include "code_02065278.h"
 #include "code_020652a4.h"
 #include "code_02066270.h"
+#include "code_020653c8.h"
 #include "code_02066388.h"
 #include "code_02065eb0.h"
 #include "dma_and_halfword_copy_and_fill.h"
@@ -36,13 +37,13 @@ void func_02065d54(u32 a0, u32 a1, u8 *a2, u32 a3, void (*a4)(void *), void *a5,
 
     CARD_CheckEnabled();
     v3 = OS_DisableInterrupts();
-    if ((v1->mUnk_34 & 4) != 0) {
+    if ((v1->mUnk_34 & ACCESS_FLAG_BUSY) != 0) {
         v4 = &v1->mUnk_d4;
         do {
             SleepThread(v4);
-        } while ((v1->mUnk_34 & 4) != 0);
+        } while ((v1->mUnk_34 & ACCESS_FLAG_BUSY) != 0);
     }
-    v1->mUnk_34 = v1->mUnk_34 | 4;
+    v1->mUnk_34 = v1->mUnk_34 | ACCESS_FLAG_BUSY;
     OS_RestoreInterrupts(v3);
     v1->mUnk_24 = a0;
     v1->mUnk_18 = a1 + data_0214f200;
@@ -50,7 +51,7 @@ void func_02065d54(u32 a0, u32 a1, u8 *a2, u32 a3, void (*a4)(void *), void *a5,
     v1->mUnk_20 = a3;
     v1->mUnk_28 = a4;
     v1->mUnk_2c = a5;
-    if (a0 <= 3) {
+    if (a0 <= ROM_CARD_LAST_DMA_CHANNEL) {
         MI_StopDma(a0);
     }
     if (func_02065fb0(v2) != 0) {
@@ -99,9 +100,9 @@ void func_02065c50(struct Unk0214ec20 *a0) {
     v1 = a0->mUnk_28;
     v2 = a0->mUnk_2c;
     v3 = OS_DisableInterrupts();
-    a0->mUnk_34 = a0->mUnk_34 & ~0xc;
+    a0->mUnk_34 = a0->mUnk_34 & ~(ACCESS_FLAG_BUSY | ACCESS_FLAG_TASK_PENDING);
     WakeupThread(&a0->mUnk_d4);
-    if ((a0->mUnk_34 & 0x10) != 0) {
+    if ((a0->mUnk_34 & ACCESS_FLAG_WAKE_WORKER) != 0) {
         OS_WakeupThreadDirect(&a0->mUnk_3c);
     }
     OS_RestoreInterrupts(v3);
@@ -167,10 +168,10 @@ s32 func_020659e4(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     u32 v2;
 
     v2 = OS_DisableInterrupts();
-    while ((v1->mUnk_34 & 4) != 0) {
+    while ((v1->mUnk_34 & ACCESS_FLAG_BUSY) != 0) {
         SleepThread(&v1->mUnk_d4);
     }
-    v1->mUnk_34 = v1->mUnk_34 | 4;
+    v1->mUnk_34 = v1->mUnk_34 | ACCESS_FLAG_BUSY;
     OS_RestoreInterrupts(v2);
     v1->mUnk_18 = a0;
     v1->mUnk_1c = a1;
@@ -191,10 +192,10 @@ s32 func_02065914(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     u32 v2;
 
     v2 = OS_DisableInterrupts();
-    while ((v1->mUnk_34 & 4) != 0) {
+    while ((v1->mUnk_34 & ACCESS_FLAG_BUSY) != 0) {
         SleepThread(&v1->mUnk_d4);
     }
-    v1->mUnk_34 = v1->mUnk_34 | 4;
+    v1->mUnk_34 = v1->mUnk_34 | ACCESS_FLAG_BUSY;
     OS_RestoreInterrupts(v2);
     v1->mUnk_18 = a1;
     v1->mUnk_1c = (u8 *) a0;
@@ -216,10 +217,10 @@ s32 func_0206582c(s32 a0) {
 
     CARD_CheckEnabled();
     v2 = OS_DisableInterrupts();
-    while ((v1->mUnk_34 & 4) != 0) {
+    while ((v1->mUnk_34 & ACCESS_FLAG_BUSY) != 0) {
         SleepThread(&v1->mUnk_d4);
     }
-    v1->mUnk_34 = v1->mUnk_34 | 4;
+    v1->mUnk_34 = v1->mUnk_34 | ACCESS_FLAG_BUSY;
     OS_RestoreInterrupts(v2);
     func_0206563c(a0);
     v1->mUnk_28 = 0;
@@ -291,7 +292,7 @@ void func_0206563c(s32 a0) {
                 default:
                     goto l1;
             }
-            v1->mSectSize = 0x10000;
+            v1->mSectSize = BACKUP_DEVICE_LARGE_SECTOR_SIZE;
             v1->mPageSize = 0x100;
             v1->mAddrWidth = 3;
             v1->mUnk_28 = 0x4f;
@@ -312,22 +313,22 @@ void func_0206563c(s32 a0) {
 }
 
 void func_020655ec(s32 a0, s32 a1, s32 a2) {
-    if (a0 == 0xb && a2 != 0) {
+    if (a0 == CARD_PXI_TAG && a2 != 0) {
         struct Unk0214ec20 *const v1 = &gAccessState;
 
-        v1->mUnk_34 = v1->mUnk_34 & ~0x20;
+        v1->mUnk_34 = v1->mUnk_34 & ~ACCESS_FLAG_REQUEST_PENDING;
         OS_WakeupThreadDirect(v1->mUnk_d0);
     }
 }
 
-void func_02065598(void) {
+void func_02065598(void *a0) {
     struct Unk0214ec20 *const v1 = &gAccessState;
     u32 v2;
 
     for (;;) {
         v2 = OS_DisableInterrupts();
         while (1) {
-            if ((v1->mUnk_34 & 8) != 0) {
+            if ((v1->mUnk_34 & ACCESS_FLAG_TASK_PENDING) != 0) {
                 break;
             }
             v1->mUnk_d0 = &v1->mUnk_3c;
@@ -363,6 +364,6 @@ void func_02065508(void (*a0)()) {
     v3 = &v1->mUnk_3c;
     v1->mUnk_d0 = v3;
     v1->mUnk_30 = a0;
-    v1->mUnk_34 = v1->mUnk_34 | 8;
+    v1->mUnk_34 = v1->mUnk_34 | ACCESS_FLAG_TASK_PENDING;
     OS_WakeupThreadDirect(v3);
 }

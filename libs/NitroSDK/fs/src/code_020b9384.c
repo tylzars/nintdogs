@@ -19,8 +19,8 @@ void func_020b96fc(struct Unk020b89fc *a0, struct Unk0206ab00 *a1) {
     func_020a7dc0(a1);
 }
 
-s32 func_020b96d8(struct Unk020b96d8 *a0) {
-    if (a0->mUnk_34 == 0x11 && a0->mUnk_04 < 0xa000) {
+s32 func_020b96d8(struct Unk020b89fc *a0) {
+    if (a0->mUnk_34 == 0x11 && a0->mUnk_00.mUnk_04 < 0xa000) {
         return 1;
     }
     return 0;
@@ -30,7 +30,7 @@ s32 func_020b96c4(struct Unk020b89fc *a0) {
     return a0->mUnk_34 == 0x12;
 }
 
-void func_020b9644(struct Unk020b9644Y *a0, s32 a1) {
+void func_020b9644(struct Unk020b89fc *a0, s32 a1) {
     void *v1;
 
     v1 = func_01ffdb08(a1);
@@ -45,20 +45,20 @@ void func_020b9644(struct Unk020b9644Y *a0, s32 a1) {
     a0->mUnk_3c = a1;
     a0->mUnk_44 = 0;
     a0->mUnk_50 = 0x3c;
-    a0->mUnk_54 = a0->mUnk_0c;
-    func_020bb8e0((struct Unk020b89fc *) a0);
+    a0->mUnk_54 = a0->mUnk_00.mUnk_0c;
+    func_020bb8e0(a0);
 }
 
-void func_020b95e0(struct Unk020b95e0Y *a0) {
+void func_020b95e0(struct Unk020b89fc *a0) {
     if (a0->mUnk_6c == 1) {
         return;
     }
     a0->mUnk_30 = 2;
-    *(s16 *) &a0->mUnk_3c = -1;
+    a0->mUnk_3c = -1;
     a0->mUnk_44 = 0;
     a0->mUnk_50 = 0x3c;
-    a0->mUnk_54 = a0->mUnk_0c;
-    func_020bb8e0((struct Unk020b89fc *) a0);
+    a0->mUnk_54 = a0->mUnk_00.mUnk_0c;
+    func_020bb8e0(a0);
 }
 
 void func_020b95d0(struct Unk020b89fc *a0, s32 a1, s32 a2, s32 a3) {

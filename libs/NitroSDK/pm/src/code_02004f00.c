@@ -17,7 +17,7 @@ void func_020059f8(struct Unk02005988 *a0) {
     a0->mUnk_04 = 1;
     a0->mUnk_08 = 0;
     a0->mUnk_0a = 0;
-    a0->mUnk_10 = (s32(*)()) func_02005a68;
+    a0->mUnk_10 = func_02005a68;
     a0->mUnk_0e = 5;
     v2 = 0x10;
     if (a0->mUnk_0c == 0) {
@@ -39,7 +39,7 @@ void func_02005988(struct Unk02005988 *a0) {
     a0->mUnk_06 = 1;
     a0->mUnk_08 = 0;
     a0->mUnk_0a = 0;
-    a0->mUnk_10 = (s32(*)()) func_02005a68;
+    a0->mUnk_10 = func_02005a68;
     v2 = 0;
     if (a0->mUnk_0c == 0) {
         a0->mUnk_14 = (s32(*)()) func_02005de4;

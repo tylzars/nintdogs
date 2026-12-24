@@ -21,11 +21,11 @@ s32 func_02086d84(FSFile *a0) {
     b4.mPos = a0->mProp.h.mPos;
     func_02087034(&b4, &b0, 1);
     v2 = b0;
-    v1->mUnk_10 = v2 & 0x7f;
+    v1->mUnk_10 = v2 & FS_NAME_MAX;
     v1->mUnk_0c = (v2 >> 7) & 1;
     v3 = v1->mUnk_10;
     if (v3 == 0) {
-        return 1;
+        return ARCHIVE_RESULT_FAILED;
     }
     if (a0->mArg.e.mSkipString != 0) {
         b4.mPos = b4.mPos + v3;
@@ -45,14 +45,14 @@ s32 func_02086d84(FSFile *a0) {
         a0->mProp.h.mIndex = a0->mProp.h.mIndex + 1;
     }
     a0->mProp.h.mPos = b4.mPos;
-    return 0;
+    return ARCHIVE_RESULT_SUCCESS;
 }
 
 static inline int func_02086b68_inline(u32 a) {
     int b;
 
     b = 0;
-    if (a != 0 && a != 0x2f && a != 0x5c) {
+    if (a != 0 && a != '/' && a != '\\') {
         b = 1;
     }
     return b;
@@ -81,12 +81,12 @@ s32 func_02086b68(FSFile *v1) {
             if (v6 == 0) {
                 return ARCHIVE_RESULT_FAILED;
             }
-            if (v7 == 0x2e) {
+            if (v7 == '.') {
                 if (v6 == 1) {
                     v4 += 1;
                     goto next;
                 }
-                if ((v6 == 2) & (v4[1] == 0x2e)) {
+                if ((v6 == 2) & (v4[1] == '.')) {
                     if (v1->mProp.h.mOwnId != 0) {
                         SetFileDirectoryByNumber(v1, v1->mParentId);
                     }
@@ -94,7 +94,7 @@ s32 func_02086b68(FSFile *v1) {
                     goto next;
                 }
             }
-            if (v6 > 0x7f) {
+            if (v6 > FS_NAME_MAX) {
                 return ARCHIVE_RESULT_FAILED;
             }
             v1->mArg.e.mEntry = (struct FSDirEntry *) &v3;
@@ -131,7 +131,7 @@ s32 func_02086b68(FSFile *v1) {
 enum func_020867a8_enum { func_020867a8_enum_0 };
 
 static inline s32 func_020867a8_inline(FSFile *a0) {
-    return (a0->mStat & 0x20) ? 1 : 0;
+    return (a0->mStat & FILE_STAT_IS_DIRECTORY) ? 1 : 0;
 }
 
 static inline s32 func_020867a8_inline2(u32 a0) {
@@ -164,7 +164,7 @@ s32 func_020867a8(FSFile *a0) {
     b152.mArc = a0->mArc;
     if (func_020867a8_inline(a0)) {
         v5 = a0->mProp.h.mOwnId;
-        v4 = 0x10000;
+        v4 = FS_NO_DIR;
     } else {
         v4 = a0->mProp.w.mUnk_00;
         if (v1->b.mTotalLen != 0) {
@@ -172,7 +172,7 @@ s32 func_020867a8(FSFile *a0) {
         } else {
             v6 = 0;
             v7 = 0;
-            v5 = 0x10000;
+            v5 = FS_NO_DIR;
             do {
                 SetFileDirectoryByNumber(&b152, v6);
                 if (v6 == 0) {
@@ -180,18 +180,18 @@ s32 func_020867a8(FSFile *a0) {
                 }
                 b152.mArg.e.mEntry = (struct FSDirEntry *) &b4;
                 b152.mArg.e.mSkipString = 1;
-                while (func_020870e4(&b152, 3) == 0) {
+                while (func_020870e4(&b152, ARCHIVE_COMMAND_LIST_DIR_ENTRY) == 0) {
                     if (b4.mUnk_0c == 0 && b4.mUnk_00.d.mId.mFileId == v4) {
                         v5 = b152.mProp.h.mOwnId;
                         break;
                     }
                 }
-            } while (v5 == 0x10000 && ++v6 < v7);
+            } while (v5 == FS_NO_DIR && ++v6 < v7);
         }
     }
-    if (v5 == 0x10000) {
+    if (v5 == FS_NO_DIR) {
         v1->b.mTotalLen = 0;
-        return 1;
+        return ARCHIVE_RESULT_FAILED;
     }
     if (v1->b.mTotalLen == 0) {
         v8 = 0;
@@ -203,7 +203,7 @@ s32 func_020867a8(FSFile *a0) {
             v8 += 3;
         }
         v8 += 2;
-        if (v4 != 0x10000) {
+        if (v4 != FS_NO_DIR) {
             v8 += b4.mUnk_10;
         }
         v9 = v5;
@@ -213,7 +213,7 @@ s32 func_020867a8(FSFile *a0) {
                 SetFileDirectoryByNumber(&b152, b152.mParentId);
                 b152.mArg.e.mEntry = (struct FSDirEntry *) &b4;
                 b152.mArg.e.mSkipString = 1;
-                while (func_020870e4(&b152, 3) == 0) {
+                while (func_020870e4(&b152, ARCHIVE_COMMAND_LIST_DIR_ENTRY) == 0) {
                     if (b4.mUnk_0c != 0 && b4.mUnk_00.h.mOwnId == v9) {
                         v8 += b4.mUnk_10 + 1;
                         break;
@@ -227,11 +227,11 @@ s32 func_020867a8(FSFile *a0) {
     }
     v16 = v1->b.mBuf;
     if (v16 == 0) {
-        return 0;
+        return ARCHIVE_RESULT_SUCCESS;
     }
     v17 = v1->b.mTotalLen;
     if (v1->b.mBufLen < v17) {
-        return 1;
+        return ARCHIVE_RESULT_FAILED;
     }
     {
         enum func_020867a8_enum v10 = func_020867a8_enum_0;
@@ -241,10 +241,10 @@ s32 func_020867a8(FSFile *a0) {
         MI_CpuCopy8(data_0213ce50, v16 + (v10 + v11), 2);
     }
     SetFileDirectoryByNumber(&b152, v5);
-    if (v4 != 0x10000) {
+    if (v4 != FS_NO_DIR) {
         b152.mArg.e.mEntry = (struct FSDirEntry *) &b4;
         b152.mArg.e.mSkipString = 0;
-        while (func_020870e4(&b152, 3) == 0) {
+        while (func_020870e4(&b152, ARCHIVE_COMMAND_LIST_DIR_ENTRY) == 0) {
             if (b4.mUnk_0c == 0 && b4.mUnk_00.d.mId.mFileId == v4) {
                 break;
             }
@@ -264,9 +264,9 @@ s32 func_020867a8(FSFile *a0) {
             SetFileDirectoryByNumber(&b152, b152.mParentId);
             b152.mArg.e.mEntry = (struct FSDirEntry *) &b4;
             b152.mArg.e.mSkipString = 0;
-            (v16 + v17)[-1] = 0x2f;
+            (v16 + v17)[-1] = '/';
             v17--;
-            while (func_020870e4(&b152, 3) == 0) {
+            while (func_020870e4(&b152, ARCHIVE_COMMAND_LIST_DIR_ENTRY) == 0) {
                 if (b4.mUnk_0c != 0 && b4.mUnk_00.h.mOwnId == v5) {
                     u32 v13 = b4.mUnk_10;
 
@@ -278,5 +278,5 @@ s32 func_020867a8(FSFile *a0) {
             v5 = b152.mProp.h.mOwnId;
         } while (v5 != 0);
     }
-    return 0;
+    return ARCHIVE_RESULT_SUCCESS;
 }
