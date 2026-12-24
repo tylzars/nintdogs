@@ -328,10 +328,6 @@ s32 func_020f7b14(void) {
     return v1;
 }
 
-static inline struct ItemObject *func_020f7694_inline(s32 a0) {
-    return a0 < 0 || gItemManager->mItemCount <= a0 ? 0 : gItemManager->mItems[a0];
-}
-
 s32 func_020f7694(s32 a0, s32 a1) {
     s32 v1;
     struct Unk020cf098 *v2;
@@ -408,7 +404,7 @@ s32 func_020f7694(s32 a0, s32 a1) {
             }
             break;
         case 0x13ed:
-            v1 = (u16) func_020ae268(func_020f7694_inline(data_02159e94->mUnk_7a));
+            v1 = (u16) func_020ae268(func_0202a9cc_inline3(data_02159e94->mUnk_7a));
             break;
         case 0x13ee:
             v10 = data_02159e94->mUnk_58 + 1;

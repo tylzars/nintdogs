@@ -148,20 +148,12 @@ void func_ov000_0215a328(s32 a0) {
     func_020058f0();
 }
 
-static inline void func_ov000_0215a29c_inline(struct Unk02006cb4 *a0) {
-    vu32 b0;
-
-    a0->mUnk_02 = 0;
-    b0 = 0xc0;
-    MIi_CpuClear32(b0, a0->mUnk_04, a0->mUnk_00 << 3);
-}
-
 void func_ov000_0215a29c(void) {
     if (func_0211ad00() != 0) {
         func_0211aaf8();
     }
-    func_ov000_0215a29c_inline(data_ov000_0215a624->mUnk_00);
-    func_ov000_0215a29c_inline(data_ov000_0215a624->mUnk_04);
+    func_ov021_0215a1b0_inline(data_ov000_0215a624->mUnk_00);
+    func_ov021_0215a1b0_inline(data_ov000_0215a624->mUnk_04);
     func_020edc68();
 }
 
@@ -197,8 +189,8 @@ s32 func_ov000_0215a0a0(s32 a0) {
         if (func_0211ad00() != 0) {
             func_0211aaf8();
         }
-        func_ov000_0215a29c_inline(data_ov000_0215a624->mUnk_00);
-        func_ov000_0215a29c_inline(data_ov000_0215a624->mUnk_04);
+        func_ov021_0215a1b0_inline(data_ov000_0215a624->mUnk_00);
+        func_ov021_0215a1b0_inline(data_ov000_0215a624->mUnk_04);
         func_020edc68();
         func_020ca618(data_ov000_0215a620);
         if (data_02159eb4->mExitRequested != 0) {

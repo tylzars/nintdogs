@@ -26,13 +26,6 @@
 #include "itcm/code_01ffab98.h"
 #include "main/code_020dbb00.h"
 
-static inline s32 func_020b1ad0_inline(Vec3 *a0) {
-    if ((s64) a0->x * a0->x + (s64) a0->y * a0->y + (s64) a0->z * a0->z < data_02124d24) {
-        return 0;
-    }
-    return func_02006a20(a0, a0);
-}
-
 static inline s32 func_020b1ad0_inline2(Vec3 *a0, struct Unk020ab798 *a1) {
     s32 v1;
     s32 v2;
@@ -54,7 +47,7 @@ void func_020b1ad0(struct DogObject *a0, struct Unk020ab798 *a1) {
 
     func_02027658(a0, &b0);
     VEC_Subtract(&b0, &a1->mUnk_b0.mPos, &b0);
-    if (func_020b1ad0_inline(&b0) == 0) {
+    if (func_020b0180_inline(&b0) == 0) {
         return;
     }
     func_020b19f8((struct ItemObject *) a1, a0, func_020b1ad0_inline2(&b0, a1));

@@ -83,13 +83,6 @@ void func_020ca2bc(struct Unk020ca3a8 *a0) {
     func_0200657c(&a0->mUnk_10);
 }
 
-static inline void *func_020ca23c_inline(NNSG3dResMdlSet *a0) {
-    NNSG3dResDictEntryHeader *v1;
-
-    v1 = OFFSET_PTR(NNSG3dResDictEntryHeader, &a0->mDict, a0->mDict.mOfsEntry);
-    return OFFSET_PTR(void, a0, v1->mUnk_04);
-}
-
 struct Unk020ca3a8 *func_020ca23c(s32 *a0, NNSG3dResFileHeader *a1) {
     struct Unk020ca3a8 *v1;
 
@@ -285,19 +278,6 @@ struct Unk020c9e1c *func_020c9dfc(struct Unk0207d42cB **a0) {
     v1 = func_020038a8(a0, 0x7c);
     func_020c9e1c(v1);
     return v1;
-}
-
-static inline void func_020c9c4c_inline(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
-    LoadOrWriteMatrix44(a0, a1, a2, a3, a4, 0x1000, 0, &NNS_G3dGlb.mProjMtx);
-    NNS_G3dGlb.mFlag &= ~0x50;
-}
-
-static inline void func_020c9c4c_inline2(const Vec3 *a0, const Vec3 *a1, const Vec3 *a2) {
-    NNS_G3dGlb.mCamPos = *a0;
-    NNS_G3dGlb.mCamUp = *a1;
-    NNS_G3dGlb.mCamTarget = *a2;
-    G3i_LookAt_(a0, a1, a2, 0, &NNS_G3dGlb.mCameraMtx);
-    NNS_G3dGlb.mFlag &= ~0xe8;
 }
 
 void func_020c9c4c(void *a0) {

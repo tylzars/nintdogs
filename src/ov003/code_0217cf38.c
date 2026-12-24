@@ -5,34 +5,6 @@
 #include "main/code_020208f4.h"
 #include "ov003/code_0217d608.h"
 
-static inline void func_ov003_0217cd3c_inline(struct DogObject *a0) {
-    s32 v1;
-    s32 v2;
-
-    v1 = data_02159e7c->mUnk_00;
-    if (v1 == 1 || v1 == 4) {
-        func_0203e5e8(a0, 0x3ab);
-        return;
-    }
-    v2 = func_020382c4(a0);
-    switch (v2) {
-        case 0:
-            func_0203e5e8(a0, 0x3ab);
-            return;
-        case 1:
-            func_0203e5e8(a0, 0x3ad);
-            return;
-        case 2:
-            func_0203e5e8(a0, 0x3ae);
-            return;
-        case 3:
-            func_0203e5e8(a0, 0x3af);
-            return;
-        default:
-            return;
-    }
-}
-
 static inline void func_ov003_0217cd3c_inline2(struct DogObject *a0) {
     s32 v1;
 

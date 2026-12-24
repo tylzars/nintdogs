@@ -7,10 +7,6 @@
 #include "itcm/code_01ff8058.h"
 #include "code_020142a4.h"
 
-static inline s32 func_02048fe4_inline2(s32 a0, s32 a1) {
-    return MUL_FIXED12_ROUNDED(a0, a1);
-}
-
 static inline BOOL func_02048fe4_inline3(s16 a0) {
     if (a0 >= 0x295 && a0 <= 0x299) {
         return TRUE;
@@ -152,26 +148,26 @@ s32 func_02048fe4(struct DogObject *a0, s32 *a1, s32 a2, s32 a3, s16 a4, s32 a5)
         x = v8.x - a0->mUnk_2c4.x;
         z = v8.z - a0->mUnk_2c4.z;
         if (v3 == 1) {
-            v3 = func_02048fe4_inline2(func_02028120(v11), -0x600);
+            v3 = func_01ff9600_inline(func_02028120(v11), -0x600);
         } else {
-            v3 = func_02048fe4_inline2(func_02028120(v11), -0x200);
+            v3 = func_01ff9600_inline(func_02028120(v11), -0x200);
         }
-        v12 = func_02048fe4_inline2(func_02028120(v11), 0xa00);
+        v12 = func_01ff9600_inline(func_02028120(v11), 0xa00);
         if (v9 == 0) {
-            x += func_02048fe4_inline2(v5.x, v3);
-            z += func_02048fe4_inline2(v5.z, v3);
-            x += func_02048fe4_inline2(v6.x, v12);
-            z += func_02048fe4_inline2(v6.z, v12);
+            x += func_01ff9600_inline(v5.x, v3);
+            z += func_01ff9600_inline(v5.z, v3);
+            x += func_01ff9600_inline(v6.x, v12);
+            z += func_01ff9600_inline(v6.z, v12);
         } else {
-            x += func_02048fe4_inline2(v5.x, v3);
-            z += func_02048fe4_inline2(v5.z, v3);
-            x -= func_02048fe4_inline2(v6.x, v12);
-            z -= func_02048fe4_inline2(v6.z, v12);
+            x += func_01ff9600_inline(v5.x, v3);
+            z += func_01ff9600_inline(v5.z, v3);
+            x -= func_01ff9600_inline(v6.x, v12);
+            z -= func_01ff9600_inline(v6.z, v12);
         }
-        a0->mVelocity.x += func_02048fe4_inline2(x, 0xcd);
-        a0->mVelocity.z += func_02048fe4_inline2(z, 0xcd);
+        a0->mVelocity.x += func_01ff9600_inline(x, 0xcd);
+        a0->mVelocity.z += func_01ff9600_inline(z, 0xcd);
         if (a2 == 0) {
-            v10 = func_02048fe4_inline2(x, x) + func_02048fe4_inline2(z, z);
+            v10 = func_01ff9600_inline(x, x) + func_01ff9600_inline(z, z);
         }
         func_02039128(a0);
         func_02037130(a0, 0x300);
@@ -197,7 +193,7 @@ s32 func_02048fe4(struct DogObject *a0, s32 *a1, s32 a2, s32 a3, s16 a4, s32 a5)
             }
             a0->mUnk_12e += (u16) ((func_02039708_inline(7) << 11) + 0xe800);
         }
-        v3 = func_02048fe4_inline2(func_02028114(a0), 0x10);
+        v3 = func_01ff9600_inline(func_02028114(a0), 0x10);
         if ((a0->mPosChange.x > 0 ? a0->mPosChange.x : -a0->mPosChange.x) +
                 (a0->mPosChange.z > 0 ? a0->mPosChange.z : -a0->mPosChange.z) >
             v3) {
@@ -215,7 +211,7 @@ s32 func_02048fe4(struct DogObject *a0, s32 *a1, s32 a2, s32 a3, s16 a4, s32 a5)
         func_0203e5e8(a0, a5);
         return 1;
     }
-    if (v10 > func_02048fe4_inline2(func_02028114(a0), 0x2008)) {
+    if (v10 > func_01ff9600_inline(func_02028114(a0), 0x2008)) {
         func_0203e5e8(a0, a5);
         return 1;
     }

@@ -66,10 +66,6 @@ struct SceneHandlers data_02145360 = {0,
                                       func_020fc55c,
                                       func_020fc540};
 
-static inline struct CellLayer *func_020fdfd4_inline(s32 a0) {
-    return &data_02159eb4->mLayers[a0];
-}
-
 void func_020fdfd4(struct Unk020fd7f4 *a0, s32 a1, s32 a2) {
     struct Unk020fda08 *v1;
     s32 v2;
@@ -146,7 +142,7 @@ void func_020fdfd4(struct Unk020fd7f4 *a0, s32 a1, s32 a2) {
     }
     func_020f1da8(0, a0->mUnk_14, 0);
     func_020fe530(a0);
-    v8 = &func_020fdfd4_inline(2)->mBgImage;
+    v8 = &func_020a3908_inline(2)->mBgImage;
     v8->mScreenMaps[1] = a0->mUnk_64;
     v8->mTransferPending = 1;
     switch (a1) {

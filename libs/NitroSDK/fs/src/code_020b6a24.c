@@ -22,19 +22,13 @@ s32 data_0213eeb8 = 0x19000;
 s32 data_0213eeb4 = 0xc000;
 s32 data_0213eebc = 0x1e000;
 
-static inline void func_020b758c_inline(Vec3 *a0) {
-    if ((s64) a0->x * a0->x + (s64) a0->y * a0->y + (s64) a0->z * a0->z >= data_02124d24) {
-        func_02006a20(a0, a0);
-    }
-}
-
 void func_020b758c(Vec3 *a0, Vec3 *a1, Vec3 *a2, void *a3, void *a4, void *a5) {
     VEC_Subtract(a4, a3, a2);
-    func_020b758c_inline(a2);
+    func_020b3708_inline(a2);
     VEC_CrossProduct(a5, a2, a0);
-    func_020b758c_inline(a0);
+    func_020b3708_inline(a0);
     VEC_CrossProduct(a2, a0, a1);
-    func_020b758c_inline(a1);
+    func_020b3708_inline(a1);
 }
 
 void func_020b70e0(struct Unk020b8774B *a0, Vec3 *a1, s32 a2) {

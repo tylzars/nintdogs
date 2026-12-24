@@ -46,10 +46,6 @@ void func_ov009_0215ace4(void) {
     }
 }
 
-static inline s32 func_ov009_0215abc0_inline(s32 a0, s32 a1) {
-    return MUL_FIXED12_ROUNDED(a0, a1);
-}
-
 void func_ov009_0215abc0(struct Unkov009_0215a360 *a0) {
     Vec3 *v1;
     s32 v2;
@@ -77,9 +73,9 @@ void func_ov009_0215abc0(struct Unkov009_0215a360 *a0) {
     v1[0].y = v1[0].y + v1[1].y;
     v1[0].z = (v1[0].z * v3 + v1[1].z) >> 12;
     v4 = data_02124e64[v9];
-    v1[2].x = func_ov009_0215abc0_inline(v4, v3);
+    v1[2].x = func_01ff9600_inline(v4, v3);
     v1[2].y = data_02124e64[v9 + 1];
-    v1[2].z = -func_ov009_0215abc0_inline(v4, v2);
+    v1[2].z = -func_01ff9600_inline(v4, v2);
 }
 
 struct Unkov009_0215a47cU *func_ov009_0215ab00(s32 *a0) {
@@ -328,19 +324,6 @@ void func_ov009_0215a360(struct Unkov009_0215a360 *a0) {
     }
 }
 
-static inline void func_ov009_0215a14c_inline(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
-    LoadOrWriteMatrix44(a0, a1, a2, a3, a4, 0x1000, 0, &NNS_G3dGlb.mProjMtx);
-    NNS_G3dGlb.mFlag &= ~0x50;
-}
-
-static inline void func_ov009_0215a14c_inline2(const Vec3 *a0, const Vec3 *a1, const Vec3 *a2) {
-    NNS_G3dGlb.mCamPos = *a0;
-    NNS_G3dGlb.mCamUp = *a1;
-    NNS_G3dGlb.mCamTarget = *a2;
-    G3i_LookAt_(a0, a1, a2, 0, &NNS_G3dGlb.mCameraMtx);
-    NNS_G3dGlb.mFlag &= ~0xe8;
-}
-
 static inline void func_ov009_0215a14c_inline3(Vec3 *a0) {
     Vec3 *v1;
 
@@ -374,10 +357,10 @@ void func_ov009_0215a14c(void) {
     func_ov009_0215abc0(&data_ov009_0215ad80->mUnk_08);
     v1 = &data_ov009_0215ad80->mUnk_08;
     v2 = (Vec3 *) &v1->mUnk_14;
-    func_ov009_0215a14c_inline(v1->mUnk_00, v1->mUnk_04, v1->mUnk_08, v1->mUnk_0c, v1->mUnk_10);
+    func_020c9c4c_inline(v1->mUnk_00, v1->mUnk_04, v1->mUnk_08, v1->mUnk_0c, v1->mUnk_10);
     v3 = v2 + 1;
     v4 = v2 + 2;
-    func_ov009_0215a14c_inline2(v2, v4, v3);
+    func_020c9c4c_inline2(v2, v4, v3);
     data_ov009_0215ad80->mUnk_f0 += 0x200;
     data_ov009_0215ad80->mUnk_f2 += 0x400;
     for (i = 0; i < 3; i++) {

@@ -199,10 +199,6 @@ void func_0210d9e8(struct ItemObject *a0) {
     func_020dc1f4(a0->mStatus.mKind);
 }
 
-static inline struct ItemObject *func_0210d788_inline(s32 a0) {
-    return a0 < 0 || gItemManager->mItemCount <= a0 ? 0 : gItemManager->mItems[a0];
-}
-
 void func_0210d788(struct ItemObject *a0, s32 a1) {
     s32 v3;
     s32 v2;
@@ -235,7 +231,7 @@ void func_0210d788(struct ItemObject *a0, s32 a1) {
         v4 = -1;
     }
     while (v3 <= v2) {
-        v6 = func_0210d788_inline(v3);
+        v6 = func_0202a9cc_inline3(v3);
         if (v6) {
             v7 = v6->mModelObject.mScale.x;
             v8 = a1 + MUL_FIXED12_ROUNDED(v7, 0x166c);
@@ -292,10 +288,6 @@ void func_0210d788(struct ItemObject *a0, s32 a1) {
     VEC_Add(v15, &b0, v15);
 }
 
-static inline s32 func_0210d688_inline(s32 a0) {
-    return a0 > 0 ? a0 : -a0;
-}
-
 void func_0210d688(struct Unk020ab798 *a0, struct Unk020ab798B *a1) {
     struct Unk0210d688 *v1;
     s32 v6;
@@ -323,8 +315,8 @@ void func_0210d688(struct Unk020ab798 *a0, struct Unk020ab798B *a1) {
         a0->mUnk_b0.mVelocity.z = -0x802;
     }
     a0->mUnk_b0.mVelocity.y = a0->mUnk_b0.mVelocity.y + 0x29;
-    v6 = func_0210d688_inline(a0->mUnk_b0.mVelocity.x) + func_0210d688_inline(a0->mUnk_b0.mVelocity.y) +
-         func_0210d688_inline(a0->mUnk_b0.mVelocity.z);
+    v6 = func_020208f4_inline8(a0->mUnk_b0.mVelocity.x) + func_020208f4_inline8(a0->mUnk_b0.mVelocity.y) +
+         func_020208f4_inline8(a0->mUnk_b0.mVelocity.z);
     v7 = a0->mUnk_24;
     v8 = MUL_FIXED12_ROUNDED(v6, v7);
     if (v1->mUnk_14 != 0) {

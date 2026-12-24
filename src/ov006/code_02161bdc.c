@@ -106,16 +106,6 @@ void func_ov006_021622ec(struct Unkov006_02160774_109 *a0, s32 *a1, struct Unkov
     v1->mUnk_00 = 0;
 }
 
-static inline void func_ov006_02161f1c_inline2(Vec3 *a0, s32 a1, s32 a2, s32 a3) {
-    a0->x = a1;
-    a0->y = a2;
-    a0->z = a3;
-}
-
-static inline s32 func_ov006_02161f1c_inline3(s32 a0, s32 a1) {
-    return MUL_FIXED12_ROUNDED(a0, a1);
-}
-
 void func_ov006_02161f1c(struct Unkov006_02160774_109 *a0) {
     struct Unkov006_02161f1cX *v2;
     void *v1;
@@ -170,19 +160,19 @@ void func_ov006_02161f1c(struct Unkov006_02160774_109 *a0) {
         for (v7 = 0; v7 < 3; v7++) {
             switch (v7) {
                 case 0:
-                    v8 = func_ov006_02161f1c_inline3(func_02028120(v1), 0xb33);
+                    v8 = func_01ff9600_inline(func_02028120(v1), 0xb33);
                     func_02027644(v1, &b44);
                     break;
                 case 1:
-                    v8 = func_ov006_02161f1c_inline3(func_02028120(v1), 0xccd);
+                    v8 = func_01ff9600_inline(func_02028120(v1), 0xccd);
                     func_02027608(v1, &b44);
                     break;
                 case 2:
-                    v8 = func_ov006_02161f1c_inline3(func_02028120(v1), 0xccd);
+                    v8 = func_01ff9600_inline(func_02028120(v1), 0xccd);
                     func_020275cc(v1, &b44);
                     break;
             }
-            func_ov006_02161f1c_inline2(&b104, v12->mRows[1].x, v12->mRows[1].y, v12->mRows[1].z);
+            func_01ffb34c_inline5(&b104, v12->mRows[1].x, v12->mRows[1].y, v12->mRows[1].z);
             VEC_Add(&v2->mUnk_c4->mPos, &v2->mUnk_04[v6], &b68);
             VEC_Subtract(&b44, &b68, &b80);
             v9 = VEC_DotProduct(&b80, &b104);

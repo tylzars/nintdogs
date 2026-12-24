@@ -86,16 +86,6 @@ void func_020d5978(struct Unk0207d42cB **a0, void *a1, s32 a2) {
     data_02159e6c = v1;
 }
 
-static inline s32 func_020d57f4_inline(void) {
-    if (func_020c189c() == 5) {
-        switch (func_020bee8c()) {
-            case 0x14:
-                return 1;
-        }
-    }
-    return 0;
-}
-
 s32 func_020d57f4(struct Unk02159e6c *a0) {
     s32 v1;
     s32 v2;

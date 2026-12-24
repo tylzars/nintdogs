@@ -240,21 +240,6 @@ void func_02105c24(struct Unk02106454X *a0) {
     func_02106ae0(a0);
 }
 
-static inline void func_02105ac0_inline(vu16 *a0, s32 a1, BOOL a2) {
-    u32 v1;
-
-    v1 = (*a0 & ~0x3f) | a1;
-    if (a2) {
-        v1 |= 0x20;
-    }
-    *a0 = v1;
-}
-
-static inline void func_02105ac0_inline2(s32 a0, s32 a1, s32 a2, s32 a3) {
-    reg_G2S_DB_WIN0H = (u16) (((a0 << 8) & 0xff00) | (a2 & 0xff));
-    reg_G2S_DB_WIN0V = (u16) (((a1 << 8) & 0xff00) | (a3 & 0xff));
-}
-
 void func_02105ac0(struct Unk02106454X *a0) {
     s32 v1;
     s32 v2;
@@ -273,8 +258,8 @@ void func_02105ac0(struct Unk02106454X *a0) {
             v3 = 0;
         }
         *(volatile s32 *) 0x400101c = (v2 & 0x1ff) | (0x1ff0000 & (v1 << 0x10));
-        func_02105ac0_inline(&reg_G2S_DB_WININ, 8, 0);
-        func_02105ac0_inline(&reg_G2S_DB_WINOUT, 0x17, 0);
+        func_020a47d0_inline(&reg_G2S_DB_WININ, 8, 0);
+        func_020a47d0_inline(&reg_G2S_DB_WINOUT, 0x17, 0);
         func_02105ac0_inline2(0, v4, v3, 0xbf);
         *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0xe000) | 0x2000;
     } else if (a0->mUnk_300 != 0) {

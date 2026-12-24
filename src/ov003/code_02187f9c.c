@@ -166,12 +166,6 @@ void func_ov003_0218883c(struct DogObject *a0) {
     func_ov003_021888ec(a0, 8, 0x7f);
 }
 
-static inline void func_ov003_0218846c_inline(Vec3 *a0, s32 a1, s32 a2, s32 a3) {
-    a0->x = a1;
-    a0->y = a2;
-    a0->z = a3;
-}
-
 void func_ov003_0218846c(struct DogObject *a0, s32 a1, s32 a2) {
     s32 v1;
     s32 v2;
@@ -197,8 +191,8 @@ void func_ov003_0218846c(struct DogObject *a0, s32 a1, s32 a2) {
         case 4:
         default:
             b8 = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
-            func_ov003_0218846c_inline(&b20, NNS_G3dGlb.mCameraMtx.mRows[0].x, NNS_G3dGlb.mCameraMtx.mRows[1].x,
-                                       NNS_G3dGlb.mCameraMtx.mRows[2].x);
+            func_01ffb34c_inline5(&b20, NNS_G3dGlb.mCameraMtx.mRows[0].x, NNS_G3dGlb.mCameraMtx.mRows[1].x,
+                                  NNS_G3dGlb.mCameraMtx.mRows[2].x);
             func_020dc53c(data_0214da80, &b32, &a0->mUnk_384);
             VEC_Subtract(&b32, &a0->mUnk_384, &b32);
             func_01ff832c(0x7000, &b32, &b8, &a0->mLookTargetPos);
@@ -217,10 +211,10 @@ void func_ov003_0218846c(struct DogObject *a0, s32 a1, s32 a2) {
                 v1 = 0;
             }
             b44 = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
-            func_ov003_0218846c_inline(&b56, NNS_G3dGlb.mCameraMtx.mRows[0].x, NNS_G3dGlb.mCameraMtx.mRows[1].x,
-                                       NNS_G3dGlb.mCameraMtx.mRows[2].x);
-            func_ov003_0218846c_inline(&b68, NNS_G3dGlb.mCameraMtx.mRows[0].y, NNS_G3dGlb.mCameraMtx.mRows[1].y,
-                                       NNS_G3dGlb.mCameraMtx.mRows[2].y);
+            func_01ffb34c_inline5(&b56, NNS_G3dGlb.mCameraMtx.mRows[0].x, NNS_G3dGlb.mCameraMtx.mRows[1].x,
+                                  NNS_G3dGlb.mCameraMtx.mRows[2].x);
+            func_01ffb34c_inline5(&b68, NNS_G3dGlb.mCameraMtx.mRows[0].y, NNS_G3dGlb.mCameraMtx.mRows[1].y,
+                                  NNS_G3dGlb.mCameraMtx.mRows[2].y);
             func_020dc53c(data_0214da80, &b92, &a0->mUnk_33c);
             VEC_Subtract(&b92, &a0->mUnk_384, &b92);
             VEC_Subtract(&a0->mUnk_384, &a0->mUnk_33c, &b80);
@@ -242,12 +236,12 @@ void func_ov003_0218846c(struct DogObject *a0, s32 a1, s32 a2) {
             } else {
                 v1 = 0;
             }
-            func_ov003_0218846c_inline(&b104, NNS_G3dGlb.mCameraMtx.mRows[0].x, NNS_G3dGlb.mCameraMtx.mRows[1].x,
-                                       NNS_G3dGlb.mCameraMtx.mRows[2].x);
-            func_ov003_0218846c_inline(&b116, NNS_G3dGlb.mCameraMtx.mRows[0].y, NNS_G3dGlb.mCameraMtx.mRows[1].y,
-                                       NNS_G3dGlb.mCameraMtx.mRows[2].y);
-            func_ov003_0218846c_inline(&b128, NNS_G3dGlb.mCameraMtx.mRows[0].z, NNS_G3dGlb.mCameraMtx.mRows[1].z,
-                                       NNS_G3dGlb.mCameraMtx.mRows[2].z);
+            func_01ffb34c_inline5(&b104, NNS_G3dGlb.mCameraMtx.mRows[0].x, NNS_G3dGlb.mCameraMtx.mRows[1].x,
+                                  NNS_G3dGlb.mCameraMtx.mRows[2].x);
+            func_01ffb34c_inline5(&b116, NNS_G3dGlb.mCameraMtx.mRows[0].y, NNS_G3dGlb.mCameraMtx.mRows[1].y,
+                                  NNS_G3dGlb.mCameraMtx.mRows[2].y);
+            func_01ffb34c_inline5(&b128, NNS_G3dGlb.mCameraMtx.mRows[0].z, NNS_G3dGlb.mCameraMtx.mRows[1].z,
+                                  NNS_G3dGlb.mCameraMtx.mRows[2].z);
             func_020dc53c(data_0214da80, &b140, &a0->mUnk_2d0);
             VEC_Subtract(&b140, &a0->mUnk_2d0, &b140);
             func_01ff832c(v1 != 0 ? -0x4000 : 0x4000, &b104, &a0->mUnk_384, &a0->mLookTargetPos);

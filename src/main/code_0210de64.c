@@ -48,10 +48,6 @@ static inline s16 func_0210de64_inline2(void) {
     return (u16) (v2 & 0xfff);
 }
 
-static inline s32 func_0210de64_inline4(s32 a0, s32 a1) {
-    return MUL_FIXED12_ROUNDED(a0, a1);
-}
-
 static inline void func_0210de64_inline3(struct ItemObject *a0, struct Unk0210e4acC *a1) {
     void *v1;
     s16 i;
@@ -98,15 +94,6 @@ static inline void func_0210de64_inline3(struct ItemObject *a0, struct Unk0210e4
             a0->mMotion.mVelocity.z = -a0->mMotion.mVelocity.z;
         }
     }
-}
-
-static inline void func_0210de64_inline5(struct ItemObject *a0, s32 a1) {
-    Vec3 *v1;
-
-    v1 = &a0->mModelObject.mScale;
-    v1->x = a1;
-    v1->y = a1;
-    v1->z = a1;
 }
 
 void func_0210de64(struct ItemObject *a0) {
@@ -180,6 +167,6 @@ void func_0210de64(struct ItemObject *a0) {
     } else {
         return;
     }
-    a0->mStatus.mShadowScale = func_0210de64_inline4(v1->mUnk_0c, 0x333);
+    a0->mStatus.mShadowScale = func_01ff9600_inline(v1->mUnk_0c, 0x333);
     func_0210de64_inline5(a0->mShadow, a0->mStatus.mShadowScale);
 }

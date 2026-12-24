@@ -5,16 +5,12 @@
 #include "code_02050fb8.h"
 #include "code_020142a4.h"
 
-static inline s32 func_02050cbc_inline2(s64 a0, s64 a1) {
-    return (s32) ((a0 * a1 + 0x800) >> 12);
-}
-
 static inline s16 func_02050cbc_inline3(struct DogObject *a0, struct DogObject *a1) {
     Vec3 b0;
 
     func_02027658(a1, &b0);
-    if (func_02050cbc_inline2(b0.x - a0->mPos.x, a0->mSideAxis.x) +
-            func_02050cbc_inline2(b0.z - a0->mPos.z, a0->mSideAxis.z) <=
+    if (func_01ff86bc_inline2(b0.x - a0->mPos.x, a0->mSideAxis.x) +
+            func_01ff86bc_inline2(b0.z - a0->mPos.z, a0->mSideAxis.z) <=
         0) {
         return 1;
     }

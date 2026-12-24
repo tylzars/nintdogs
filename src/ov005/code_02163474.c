@@ -182,10 +182,6 @@ void func_ov005_02163d34(struct ItemObject *a0) {
     }
 }
 
-static inline struct Unkov005_021639d8 *func_ov005_021639d8_inline(struct ItemObject *a0) {
-    return a0->mWork;
-}
-
 void func_ov005_021639d8(struct ItemObject *a0) {
     struct Unkov005_021639d8 *v1;
     void *v2;

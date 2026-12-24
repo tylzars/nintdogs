@@ -82,3 +82,36 @@ s32 SPLManager_UploadTexturesEx(struct Unk0215a070 *mgr, s32 (*vramAlloc)());
 void SPLManager_LoadResources(struct Unk0215a070 *mgr, void *data);
 struct Unk0215a070 *SPLManager_Create(void *(*alloc)(u32), s32 maxEmitters, s32 maxParticles, s32 fixPolyId,
                                       u16 minPolyId, u16 maxPolyId);
+
+#include "main/code_020208f4.h"
+#include "code_0208e824.h"
+
+static inline void func_ov003_0215b5e0_inline2(struct DogObject *a0) {
+    func_02081208(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0x3f, data_021384e0[a0->mDogIndex]);
+    func_02081208(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0x40, data_021384e0[a0->mDogIndex]);
+    func_02081208(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0x41, data_021384e0[a0->mDogIndex]);
+    func_02081208(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0x42, data_021384c8[a0->mDogIndex]);
+    func_02081208(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0x43, data_021384c8[a0->mDogIndex]);
+    func_02081208(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0x44, data_021384c8[a0->mDogIndex]);
+    func_02081208(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0x45, data_021384b0[a0->mDogIndex]);
+    func_02081208(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0x46, data_021384b0[a0->mDogIndex]);
+    func_02081208(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0x47, data_021384b0[a0->mDogIndex]);
+    func_02023580(a0);
+    func_0208ff8c(0x51);
+}
+
+static inline void func_ov003_0215a8e0_inline(struct DogObject *a0, s32 a1) {
+    func_0202d6e0(a0, a1);
+    func_02081208(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0x73, data_021384e0[a0->mDogIndex]);
+    func_02081208(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0x72, data_021384e0[a0->mDogIndex]);
+    func_02081208(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0x74, data_021384e0[a0->mDogIndex]);
+    func_02023580(a0);
+    func_0208ff8c(0x51);
+}
+
+static inline void func_020c2648_inline(s32 a0, Vec3 *a1) {
+    struct Unk02111fc4 *v1;
+
+    v1 = data_0215a070;
+    SPLManager_CreateEmitter(v1 ? v1->mUnk_00 : 0, a0, a1);
+}

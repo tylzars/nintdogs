@@ -9,25 +9,14 @@
 #include "ov005/code_02164100.h"
 #include "ov005/code_02164b18.h"
 
-static inline struct ItemObject *func_ov005_0215bac8_inline(s32 a0) {
-    if (a0 < 0 || gItemManager->mItemCount <= a0) {
-        return 0;
-    }
-    return gItemManager->mItems[a0];
-}
-
 static inline s32 func_ov005_0215bac8_inline2(s32 a0) {
     struct ItemObject *v1;
 
-    v1 = func_ov005_0215bac8_inline(a0);
+    v1 = func_02035c9c_inline(a0);
     if (v1 && v1->mStatus.mCategory == 0xa) {
         return 1;
     }
     return 0;
-}
-
-static inline s32 func_ov005_0215bac8_inline3(s32 a0, s32 a1) {
-    return MUL_FIXED12_ROUNDED(a0, a1);
 }
 
 void func_ov005_0215bac8(struct DogObject *a0, Vec3 *a1, s32 a2) {
@@ -48,11 +37,11 @@ void func_ov005_0215bac8(struct DogObject *a0, Vec3 *a1, s32 a2) {
     }
     a0->mCounters.mUnk_1c = a0->mCounters.mUnk_1c + 1;
     if (func_ov005_0215bac8_inline2(data_02159e94->mUnk_7a) != 0) {
-        v6 = func_ov005_0215bac8_inline(data_02159e94->mUnk_7a);
+        v6 = func_02035c9c_inline(data_02159e94->mUnk_7a);
         if (v6 && func_ov005_02164960(v6, &b0, &b12) != 0) {
             v7 = func_02028120(a0);
             v8 = func_02028120(a0);
-            if (func_0200b890(a1, &b0, &b12) < func_ov005_0215bac8_inline3(func_ov005_0215bac8_inline3(v8, v7), a2)) {
+            if (func_0200b890(a1, &b0, &b12) < func_01ff9600_inline(func_01ff9600_inline(v8, v7), a2)) {
                 a0->mCounters.mUnk_1c = 0;
             }
         }

@@ -52,18 +52,11 @@ void func_020c4c88(void *a0) {
     func_020a7de0(1);
 }
 
-static inline struct ItemObject *func_020c4be4_inline(s32 a0) {
-    if (a0 < 0 || gItemManager->mItemCount <= a0) {
-        return 0;
-    }
-    return gItemManager->mItems[a0];
-}
-
 void func_020c4be4(void *a0) {
     s32 v1;
     struct ItemObject *v4;
 
-    v4 = func_020c4be4_inline(data_02159e94->mUnk_7a);
+    v4 = func_02035c9c_inline(data_02159e94->mUnk_7a);
     v1 = func_020b28d8();
     if (!v4) {
         return;

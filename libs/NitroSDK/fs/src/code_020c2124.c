@@ -68,13 +68,6 @@ void func_020c26bc(struct ItemObject *a0) {
     }
 }
 
-static inline void func_020c2648_inline(s32 a0, Vec3 *a1) {
-    struct Unk02111fc4 *v1;
-
-    v1 = data_0215a070;
-    SPLManager_CreateEmitter(v1 ? v1->mUnk_00 : 0, a0, a1);
-}
-
 void func_020c2648(struct ItemObject *a0) {
     func_020c2648_inline(0x3a, &a0->mMotion.mPos);
     func_020c2648_inline(0x3b, &a0->mMotion.mPos);
@@ -117,13 +110,6 @@ void func_020c2550(void *a0) {
     func_020b95c4(a0);
 }
 
-static inline struct ItemObject *func_020c2124_inline(s32 a0) {
-    if (a0 < 0 || gItemManager->mItemCount <= a0) {
-        return 0;
-    }
-    return gItemManager->mItems[a0];
-}
-
 static inline s32 func_020c2124_inline2(struct ItemObject *a0) {
     if (a0->mStatus.mPrevUpdateState == 3 && a0->mStatus.mState == 1) {
         return 1;
@@ -152,7 +138,7 @@ void func_020c2124(struct Unk020b89fc *a0) {
 
     v1 = func_020b28d8();
     func_02044980(0);
-    v5 = func_020c2124_inline(data_02159e94->mUnk_7a);
+    v5 = func_02035c9c_inline(data_02159e94->mUnk_7a);
     func_020a7de0(1);
     if (!v5) {
         return;

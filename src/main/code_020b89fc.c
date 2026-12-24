@@ -30,10 +30,6 @@ static inline s32 func_020b89fc_inline(s32 a0) {
     return a0 < 0 || gItemManager->mItemCount <= a0 ? 0 : (s32) gItemManager->mItems[a0];
 }
 
-static inline s32 func_020b89fc_inline2(s32 a0, s32 a1, s32 a2) {
-    return a0 + MUL_FIXED12_ROUNDED(a2, a1 - a0);
-}
-
 void func_020b89fc(struct Unk020b89fc *a0, struct Unk020a561c *a1) {
     s32 v2;
     s32 v3;

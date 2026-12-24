@@ -127,19 +127,11 @@ void func_020c38e4(struct ItemObject *a0) {
     }
 }
 
-static inline s32 func_020c36c0_inline(s32 a0, s32 a1) {
-    return MUL_FIXED12_ROUNDED(a0, a1);
-}
-
 static inline s32 func_020c36c0_inline2(s32 a0, s32 a1) {
     s32 v1;
 
     v1 = ((s32) rand() << 12) / 0x7fff;
-    return a0 + func_020c36c0_inline(a1 - a0, v1);
-}
-
-static inline s32 func_020c36c0_inline3(s32 a0) {
-    return (s32) (((s64) a0 * 0xb60b60b60bLL + 0x80000000000) >> 44);
+    return a0 + func_01ff9600_inline(a1 - a0, v1);
 }
 
 static inline void func_020c36c0_inline4(struct Unk020c2d2c *a0, s32 a1) {
@@ -167,11 +159,11 @@ static inline void func_020c36c0_inline4(struct Unk020c2d2c *a0, s32 a1) {
         case 2:
             if (data_02159e78->mUnk_06 != 0x12) {
                 a0->mUnk_34 = data_02140bfc;
-                a0->mUnk_38 = func_020c36c0_inline3(func_020c36c0_inline2(data_02140bf4, data_02140bf0));
+                a0->mUnk_38 = func_020c2fec_inline2(func_020c36c0_inline2(data_02140bf4, data_02140bf0));
                 a0->mUnk_3c = data_02140bec;
             } else {
                 a0->mUnk_34 = data_02140bd8;
-                a0->mUnk_38 = func_020c36c0_inline3(func_020c36c0_inline2(data_02140bd0, data_02140bcc));
+                a0->mUnk_38 = func_020c2fec_inline2(func_020c36c0_inline2(data_02140bd0, data_02140bcc));
                 a0->mUnk_3c = data_02140c10;
             }
             return;

@@ -59,3 +59,22 @@ struct Unk020fd7f4 {
 void func_020fc67c(struct Unk020fd7f4 *a0, s32 a1, s32 a2);
 void func_020fc804(struct Unk020fd7f4 *a0, s32 a1, s32 a2);
 void func_020fcc54(struct Unk020fd7f4 *a0, s32 a1, s32 a2);
+
+static inline void func_020fcc54_inline(struct Unk020fd7f4 *a0) {
+    s32 v1;
+    struct Unk020fc804 *v2;
+    s32 v3;
+
+    v1 = a0->mUnk_08;
+    v2 = a0->mUnk_38;
+    v3 = 0;
+    do {
+        if (v2->mUnk_02 == 0) {
+            v2->mUnk_00 = v1;
+            v2->mUnk_02 = 5;
+            break;
+        }
+        v3++;
+        v2++;
+    } while (v3 < 0xa);
+}

@@ -115,14 +115,6 @@ void func_ov021_0215a3bc(struct Unkov021_0215a624Z *a0, struct Unkov021_0215a624
     a0->mUnk_04 = FX_Div(a0->mUnk_04, v6);
 }
 
-static inline void func_ov021_0215a1b0_inline(struct Unk02006cb4 *a0) {
-    vu32 v1;
-
-    a0->mUnk_02 = 0;
-    v1 = 0xc0;
-    MIi_CpuClear32(v1, a0->mUnk_04, a0->mUnk_00 << 3);
-}
-
 void func_ov021_0215a1b0(void) {
     struct Unkov021_0215a624Z b8;
     struct Unkov021_0215a624Z b16;

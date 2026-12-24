@@ -51,10 +51,6 @@ static inline s32 func_ov006_0215a8e8_inline5(const struct Unk0200cfc8Z *a0) {
     return a0->mUnk_02;
 }
 
-static inline s32 func_ov006_0215a8e8_inline4(s32 a0, s32 a1) {
-    return MUL_FIXED12_ROUNDED(a0, a1);
-}
-
 void func_ov006_0215a8e8(struct DogObject *a0) {
     s32 v1;
     s32 v2;
@@ -97,7 +93,7 @@ void func_ov006_0215a8e8(struct DogObject *a0) {
                 a0->mFaceTargetPos = v8->mUnk_00;
                 v10 = func_02028114(a0);
                 if (func_02036c18(a0, 0x100, func_02038514(a0, func_02027e3c(a0, 3))) <
-                    func_ov006_0215a8e8_inline4(v10, 0x1000)) {
+                    func_01ff9600_inline(v10, 0x1000)) {
                     a0->mStep++;
                     if (a0->mStep >= v6->mUnk_02) {
                         v1 = 1;
@@ -181,11 +177,9 @@ void func_ov006_0215a8e8(struct DogObject *a0) {
         v11 = data_02124e64[(v5->mUnk_04 >> 4) * 2] * (s16) 3;
         v12 = data_02124e64[(v5->mUnk_04 >> 4) * 2 + 1] * (s16) 3;
         if (v4->mUnk_34 != 0) {
-            v13 = -(func_ov006_0215a8e8_inline4(-v12, a0->mPosChange.x) +
-                    func_ov006_0215a8e8_inline4(v11, a0->mPosChange.z));
+            v13 = -(func_01ff9600_inline(-v12, a0->mPosChange.x) + func_01ff9600_inline(v11, a0->mPosChange.z));
         } else {
-            v13 = func_ov006_0215a8e8_inline4(-v12, a0->mPosChange.x) +
-                  func_ov006_0215a8e8_inline4(v11, a0->mPosChange.z);
+            v13 = func_01ff9600_inline(-v12, a0->mPosChange.x) + func_01ff9600_inline(v11, a0->mPosChange.z);
         }
         VEC_Subtract(&a0->mPos, &a0->mPosChange, &b60);
         for (j = 0; j < func_ov006_0215a8e8_inline5(v6); j++) {

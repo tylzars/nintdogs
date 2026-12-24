@@ -8,10 +8,7 @@
 #include "code_02087f84.h"
 #include "code_02088380.h"
 #include "sound_archive_open_and_lookup.h"
-
-static inline s32 func_02087880_inline(FSArchive *a0, u32 a1) {
-    return (a0->mFlag & a1) ? 1 : 0;
-}
+#include "code_02087670.h"
 
 static inline s32 func_02087880_inline2(FSFile *a0, u32 a1) {
     return (a0->mStat & a1) ? 1 : 0;
@@ -37,7 +34,7 @@ u32 func_02087880(FSFile *a0, u32 a1) {
         a0->mStat |= FILE_STAT_SYNC;
     }
     func_02088380(a0, (FSFile *) &v1->mList);
-    if (!func_02087880_inline(v1, FS_ARCHIVE_STOPPED) && !func_02087880_inline(v1, ARCHIVE_FLAG_RUNNING)) {
+    if (!func_02087354_inline(v1, FS_ARCHIVE_STOPPED) && !func_02087354_inline(v1, ARCHIVE_FLAG_RUNNING)) {
         v1->mFlag |= ARCHIVE_FLAG_RUNNING;
         OS_RestoreInterrupts(v3);
         if (v1->mProcFlag & (1 << ARCHIVE_COMMAND_START_RUN)) {

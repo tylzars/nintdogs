@@ -106,10 +106,6 @@ void func_0209464c(s32 *a0, s32 a1) {
     func_0209464c_inline(a0, a1);
 }
 
-static inline s32 func_02094204_inline(s32 a0, s32 a1) {
-    return MUL_FIXED12_ROUNDED_S64(a0, a1);
-}
-
 static inline void func_02094204_inline2(s32 n) {
     s32 v1;
     s32 v2;
@@ -201,7 +197,7 @@ void func_02094204(s16 *a0) {
     for (v1 = 1; v1 < 65; v1++) {
         v3 = data_027c03e0[v1];
         v4 = data_027c05e0[v1];
-        data_027c00dc[v1] = (FX_Sqrt(func_02094204_inline(v4, v4) + func_02094204_inline(v3, v3)) << 3) >> 12;
+        data_027c00dc[v1] = (FX_Sqrt(func_01ffb34c_inline15(v4, v4) + func_01ffb34c_inline15(v3, v3)) << 3) >> 12;
         if (v1 > 6) {
             v6 = data_027c00dc[v1];
             if (v6 > 5) {

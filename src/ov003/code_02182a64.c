@@ -9,16 +9,7 @@
 #include "ov003/code_02189794.h"
 #include "ov003/code_0218c400.h"
 #include "ov003/code_0218c7d0.h"
-
-static inline void func_ov003_02182a64_inline(struct DogObject *a0, s32 a1, s32 a2) {
-    s32 v1;
-
-    if (a0->mStateFrames == 0x50) {
-        func_0203e5ac(a0, 1, 0);
-    }
-    v1 = a0->mStateFrames > 0x64;
-    func_ov003_02182bf8(a0, a1, a2, 0, v1);
-}
+#include "ov003/code_0218c834.h"
 
 static inline void func_ov003_02182cd4_inline(struct DogObject *a0, s32 a1) {
     s32 v1;
@@ -36,34 +27,6 @@ static inline void func_ov003_02182cd4_inline(struct DogObject *a0, s32 a1) {
     }
     a0->mUnk_48c = 0;
     func_0203e5e8(a0, 0x3a8);
-}
-
-static inline void func_ov003_02183140_inline(struct DogObject *a0) {
-    s32 v1;
-    s32 v2;
-
-    v1 = data_02159e7c->mUnk_00;
-    if (v1 == 1 || v1 == 4) {
-        func_0203e5e8(a0, 0x3ab);
-        return;
-    }
-    v2 = func_020382c4(a0);
-    switch (v2) {
-        case 0:
-            func_0203e5e8(a0, 0x3ab);
-            return;
-        case 1:
-            func_0203e5e8(a0, 0x3ad);
-            return;
-        case 2:
-            func_0203e5e8(a0, 0x3ae);
-            return;
-        case 3:
-            func_0203e5e8(a0, 0x3af);
-            return;
-        default:
-            return;
-    }
 }
 
 static inline void func_ov003_0218330c_inline(struct DogObject *a0, s32 a1) {
@@ -93,7 +56,7 @@ static inline void func_ov003_0218330c_inline(struct DogObject *a0, s32 a1) {
     if (v2 == 0) {
         return;
     }
-    func_ov003_02183140_inline(a0);
+    func_ov003_0217cd3c_inline(a0);
 }
 
 void func_ov003_021836d4(struct DogObject *a0) {
@@ -154,7 +117,7 @@ void func_ov003_02183140(struct DogObject *a0) {
     if (func_0203535c(a0) == 0) {
         return;
     }
-    func_ov003_02183140_inline(a0);
+    func_ov003_0217cd3c_inline(a0);
 }
 
 void func_ov003_021830b4(struct DogObject *a0) {
@@ -221,7 +184,7 @@ s32 func_ov003_02182bf8(struct DogObject *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
 }
 
 void func_ov003_02182b9c(struct DogObject *a0) {
-    func_ov003_02182a64_inline(a0, 0, 0x1ff);
+    func_ov003_02182974_inline(a0, 0, 0x1ff);
 }
 
 void func_ov003_02182b64(struct DogObject *a0) {
@@ -241,5 +204,5 @@ void func_ov003_02182abc(struct DogObject *a0) {
 }
 
 void func_ov003_02182a64(struct DogObject *a0) {
-    func_ov003_02182a64_inline(a0, 1, 0x1f);
+    func_ov003_02182974_inline(a0, 1, 0x1f);
 }

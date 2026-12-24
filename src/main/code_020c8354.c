@@ -37,6 +37,7 @@
 #include "main/code_020ca670.h"
 #include "sound_archive_open_and_lookup.h"
 #include "main/data_021304b0.h"
+#include "code_02087034.h"
 
 char *data_02141080[4] = {"IF0", "IF1", "IF2", "IF3"};
 
@@ -47,14 +48,6 @@ void func_020c8aa0(struct Unk02159e0c *a0) {
 
 void func_020c8a88(struct Unk02159e0c *a0, struct DogObject *a1) {
     func_020ca670(a1, &a0->mUnk_04);
-}
-
-static inline BOOL func_020c85d0_inline(FSFile *a0) {
-    return (a0->mStat & 0x10) ? TRUE : FALSE;
-}
-
-static inline BOOL func_020c85d0_inline2(FSFile *a0) {
-    return (a0->mStat & 1) ? TRUE : FALSE;
 }
 
 static inline u32 func_020c85d0_inline3(u32 a0, u32 a1) {

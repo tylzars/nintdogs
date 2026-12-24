@@ -14,19 +14,6 @@
 Vec3 data_0213ebe4 = {0, -4096, 0};
 Vec3 data_0213ebf0 = {0, 0x1000, 0};
 
-static inline s32 func_020b0180_inline(Vec3 *a0) {
-    if ((s64) a0->x * a0->x + (s64) a0->y * a0->y + (s64) a0->z * a0->z < data_02124d24) {
-        return 0;
-    }
-    return func_02006a20(a0, a0);
-}
-
-static inline void func_020b0180_inline2(Vec3 *a0, s32 x, s32 y, s32 z) {
-    a0->x = x;
-    a0->y = y;
-    a0->z = z;
-}
-
 static inline void func_020b0180_inline3(Vec3 *a0, Vec3 *a1, Vec3 *a2, s32 a3) {
     a0->x = a1->x + ROUND12((s64) a3 * (a2->x - a1->x));
     a0->y = a1->y + ROUND12((s64) a3 * (a2->y - a1->y));
@@ -53,9 +40,9 @@ s32 func_020b0180(void *a0, void *a1, void *a2, void *a3, void *a4) {
     b64 = v1->mUnk_bc;
     b76 = v1->mUnk_c8;
     v8 = 0;
-    func_020b0180_inline2(&b124[0], v2->x, 0, 0);
-    func_020b0180_inline2(&b124[1], 0, v2->y, 0);
-    func_020b0180_inline2(&b124[2], 0, 0, v2->z);
+    func_01ffb34c_inline5(&b124[0], v2->x, 0, 0);
+    func_01ffb34c_inline5(&b124[1], 0, v2->y, 0);
+    func_01ffb34c_inline5(&b124[2], 0, 0, v2->z);
     v6 = -1;
     v7 = 0x3e8000;
     func_01ff8058(&b124[0], &b76, &b256[0]);
@@ -146,9 +133,9 @@ s32 func_020b0180(void *a0, void *a1, void *a2, void *a3, void *a4) {
         Vec3 b220[3];
 
         v11 = (FX_Div(VEC_DotProduct(v10, &b160), VEC_Mag(v10)) >> 3) + 0xcc;
-        func_020b0180_inline2(&b184[0], v1->mUnk_c8.mRows[0].x, v1->mUnk_c8.mRows[0].y, v1->mUnk_c8.mRows[0].z);
-        func_020b0180_inline2(&b184[1], v1->mUnk_c8.mRows[1].x, v1->mUnk_c8.mRows[1].y, v1->mUnk_c8.mRows[1].z);
-        func_020b0180_inline2(&b184[2], v1->mUnk_c8.mRows[2].x, v1->mUnk_c8.mRows[2].y, v1->mUnk_c8.mRows[2].z);
+        func_01ffb34c_inline5(&b184[0], v1->mUnk_c8.mRows[0].x, v1->mUnk_c8.mRows[0].y, v1->mUnk_c8.mRows[0].z);
+        func_01ffb34c_inline5(&b184[1], v1->mUnk_c8.mRows[1].x, v1->mUnk_c8.mRows[1].y, v1->mUnk_c8.mRows[1].z);
+        func_01ffb34c_inline5(&b184[2], v1->mUnk_c8.mRows[2].x, v1->mUnk_c8.mRows[2].y, v1->mUnk_c8.mRows[2].z);
         if (v11 > 0x1000) {
             v11 = 0x1000;
         }
@@ -183,7 +170,7 @@ s32 func_020b0180(void *a0, void *a1, void *a2, void *a3, void *a4) {
                         b220[2].y = 0;
                         b220[2].z = 0;
                     } else {
-                        func_020b0180_inline2(&b220[2], b220[0].y, -b220[0].x, 0);
+                        func_01ffb34c_inline5(&b220[2], b220[0].y, -b220[0].x, 0);
                         VEC_Normalize(&b220[2], &b220[2]);
                     }
                 }
@@ -199,7 +186,7 @@ s32 func_020b0180(void *a0, void *a1, void *a2, void *a3, void *a4) {
                         b220[0].y = 0;
                         b220[0].z = 0;
                     } else {
-                        func_020b0180_inline2(&b220[0], b220[1].y, -b220[1].x, 0);
+                        func_01ffb34c_inline5(&b220[0], b220[1].y, -b220[1].x, 0);
                         VEC_Normalize(&b220[0], &b220[0]);
                     }
                 }
@@ -215,7 +202,7 @@ s32 func_020b0180(void *a0, void *a1, void *a2, void *a3, void *a4) {
                         b220[1].y = 0;
                         b220[1].z = 0;
                     } else {
-                        func_020b0180_inline2(&b220[1], b220[2].y, -b220[2].x, 0);
+                        func_01ffb34c_inline5(&b220[1], b220[2].y, -b220[2].x, 0);
                         VEC_Normalize(&b220[1], &b220[1]);
                     }
                 }

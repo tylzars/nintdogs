@@ -4,20 +4,6 @@
 #include "main/code_020208f4.h"
 #include "code_020142a4.h"
 
-static inline s32 func_0204e900_inline3(struct DogObject *a0) {
-    struct DogObject *v1;
-
-    v1 = func_02036258(a0);
-    if ((func_0204469c() & 2) == 0) {
-        return func_0202fa5c(a0);
-    }
-    if (!v1) {
-        return 0;
-    }
-    func_0203e5e8(a0, 0x282);
-    return 1;
-}
-
 static inline s32 func_0204e900_inline4(struct DogObject *a0) {
     struct DogObject *v1;
 

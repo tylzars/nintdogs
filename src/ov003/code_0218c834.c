@@ -94,19 +94,12 @@ s32 func_ov003_021985b0(struct DogObject *a0, struct ItemObject *a1, s32 a2) {
     return 1;
 }
 
-static inline s32 func_ov003_02198408_inline(struct ItemObject *v1) {
-    s32 v2;
-
-    v2 = v1->mStatus.mState;
-    return v2 == 0 || v2 == 2 ? 1 : v1->mStatus.mKind == 0x35 && func_020abb3c(v1) == 0;
-}
-
 s32 func_ov003_02198408(struct DogObject *a0) {
     struct ItemObject *v1;
     s16 v5;
 
     v1 = func_020361ac(a0);
-    if (v1 && func_ov003_02198408_inline(v1) == 0) {
+    if (v1 && func_0202a9cc_inline(v1) == 0) {
         switch (func_020362a8(a0, v1)) {
             case 1:
             case 2:
@@ -740,13 +733,6 @@ s32 func_ov003_0219687c(struct DogObject *a0, struct ItemObject *a1) {
     }
 }
 
-static inline s32 func_ov003_02195e78_inline(struct ItemObject *v1) {
-    s32 v2;
-
-    v2 = v1->mStatus.mState;
-    return v2 == 0 || v2 == 2 ? 1 : v1->mStatus.mKind == 0x35 && func_020abb3c(v1) == 0;
-}
-
 static inline s32 func_ov003_02195e78_inline2(struct DogObject *a0, struct ItemObject *v1) {
     if (data_02159e7c->mUnk_00 == 0x8003) {
         return 0;
@@ -754,7 +740,7 @@ static inline s32 func_ov003_02195e78_inline2(struct DogObject *a0, struct ItemO
     if (a0->mPendingEventKind == 0x23) {
         return 0;
     }
-    if (v1 == 0 || func_ov003_02195e78_inline(v1) != 0) {
+    if (v1 == 0 || func_0202a9cc_inline(v1) != 0) {
         func_0203e5e8(a0, 0x5d);
         func_02035fd8(a0);
         return 1;
@@ -1027,28 +1013,6 @@ s32 func_ov003_02195e78(struct DogObject *a0) {
 const s32 data_ov003_021987c8[2] = {0x28000, 0x32000};
 const s32 data_ov003_021987c0[2] = {0x1e000, 0x2d000};
 
-static inline s32 func_ov003_02195d1c_inline(struct ItemObject *v1) {
-    s32 v2;
-
-    v2 = v1->mStatus.mState;
-    return v2 == 0 || v2 == 2 ? 1 : v1->mStatus.mKind == 0x35 && func_020abb3c(v1) == 0;
-}
-
-static inline s32 func_ov003_02195d1c_inline2(struct ItemObject *v1) {
-    s32 v2;
-
-    v2 = v1->mStatus.mState;
-    return v2 == 0 || v2 == 2 ? 1 : v1->mStatus.mKind == 0x35 && func_020abb3c(v1) == 0;
-}
-
-static inline struct ItemObject *func_ov003_02195d1c_inline3(s32 a0) {
-    return a0 < 0 || gItemManager->mItemCount <= a0 ? 0 : gItemManager->mItems[a0];
-}
-
-static inline s32 func_ov003_0219532c_inline2(s64 a0, s64 a1) {
-    return (s32) ((a0 * a1 + 0x800) >> 12);
-}
-
 static inline s32 func_ov003_0219532c_inline(struct DogObject *a0, struct ItemObject *v1) {
     if (data_02159e7c->mUnk_00 == 0x8003) {
         return 0;
@@ -1056,7 +1020,7 @@ static inline s32 func_ov003_0219532c_inline(struct DogObject *a0, struct ItemOb
     if (a0->mPendingEventKind == 0x23) {
         return 0;
     }
-    if (v1 == 0 || func_ov003_02195d1c_inline(v1) != 0) {
+    if (v1 == 0 || func_0202a9cc_inline(v1) != 0) {
         func_0203e5e8(a0, 0x5d);
         func_02035fd8(a0);
         return 1;
@@ -1072,8 +1036,8 @@ static inline s32 func_ov003_0219532c_inline(struct DogObject *a0, struct ItemOb
 void func_ov003_02195d1c(struct DogObject *a0) {
     struct ItemObject *v3;
 
-    v3 = func_ov003_02195d1c_inline3(data_02159e94->mUnk_7a);
-    if (v3 && func_ov003_02195d1c_inline2(v3) == 0) {
+    v3 = func_0202a9cc_inline3(data_02159e94->mUnk_7a);
+    if (v3 && func_0202a9cc_inline(v3) == 0) {
         if (v3->mStatus.mCategory == 0 && (func_020abb3c(v3) == 0 || func_02027f68(a0, 3) <= 0x12c)) {
             func_0202f9a0(a0);
         } else if (v3->mStatus.mCategory == 1 && (func_020abb3c(v3) == 0 || func_02027f68(a0, 4) <= 0x96)) {
@@ -1345,21 +1309,14 @@ void func_ov003_0219532c(struct DogObject *a0) {
         func_0203e5e8(a0, 0x3c6);
         return;
     }
-    if (v8 < func_ov003_0219532c_inline2(v1 + data_ov003_021987c8[v5], func_02028114(a0)) &&
+    if (v8 < func_01ff86bc_inline2(v1 + data_ov003_021987c8[v5], func_02028114(a0)) &&
         func_ov003_02196c40(a0, v8, v1, v6) != 0) {
         return;
     }
-    if (v8 >= func_ov003_0219532c_inline2(v1 + data_ov003_021987c0[v5], func_02028114(a0))) {
+    if (v8 >= func_01ff86bc_inline2(v1 + data_ov003_021987c0[v5], func_02028114(a0))) {
         return;
     }
     func_ov003_02196f4c(a0, v8, v1, v6);
-}
-
-static inline s32 func_ov003_021947a4_inline(struct ItemObject *v1) {
-    s32 v2;
-
-    v2 = v1->mStatus.mState;
-    return v2 == 0 || v2 == 2 ? 1 : v1->mStatus.mKind == 0x35 && func_020abb3c(v1) == 0;
 }
 
 static inline s32 func_ov003_021947a4_inline2(struct DogObject *a0, struct ItemObject *v1) {
@@ -1369,7 +1326,7 @@ static inline s32 func_ov003_021947a4_inline2(struct DogObject *a0, struct ItemO
     if (a0->mPendingEventKind == 0x23) {
         return 0;
     }
-    if (v1 == 0 || func_ov003_021947a4_inline(v1) != 0) {
+    if (v1 == 0 || func_0202a9cc_inline(v1) != 0) {
         func_0203e5e8(a0, 0x5d);
         func_02035fd8(a0);
         return 1;
@@ -1700,13 +1657,6 @@ void func_ov003_021947a4(struct DogObject *a0) {
     }
 }
 
-static inline s32 func_ov003_02193ca4_inline(struct ItemObject *v1) {
-    s32 v2;
-
-    v2 = v1->mStatus.mState;
-    return v2 == 0 || v2 == 2 ? 1 : v1->mStatus.mKind == 0x35 && func_020abb3c(v1) == 0;
-}
-
 static inline s32 func_ov003_02193ca4_inline2(struct DogObject *a0, struct ItemObject *v1) {
     if (data_02159e7c->mUnk_00 == 0x8003) {
         return 0;
@@ -1714,7 +1664,7 @@ static inline s32 func_ov003_02193ca4_inline2(struct DogObject *a0, struct ItemO
     if (a0->mPendingEventKind == 0x23) {
         return 0;
     }
-    if (v1 == 0 || func_ov003_02193ca4_inline(v1) != 0) {
+    if (v1 == 0 || func_0202a9cc_inline(v1) != 0) {
         func_0203e5e8(a0, 0x5d);
         func_02035fd8(a0);
         return 1;
@@ -1913,13 +1863,6 @@ void func_ov003_02193ca4(struct DogObject *a0) {
     func_ov003_02193ca4_inline3(a0);
 }
 
-static inline s32 func_ov003_021934f4_inline(struct ItemObject *v1) {
-    s32 v2;
-
-    v2 = v1->mStatus.mState;
-    return v2 == 0 || v2 == 2 ? 1 : v1->mStatus.mKind == 0x35 && func_020abb3c(v1) == 0;
-}
-
 static inline s32 func_ov003_021934f4_inline2(struct DogObject *a0, struct ItemObject *v1) {
     if (data_02159e7c->mUnk_00 == 0x8003) {
         return 0;
@@ -1927,7 +1870,7 @@ static inline s32 func_ov003_021934f4_inline2(struct DogObject *a0, struct ItemO
     if (a0->mPendingEventKind == 0x23) {
         return 0;
     }
-    if (v1 == 0 || func_ov003_021934f4_inline(v1) != 0) {
+    if (v1 == 0 || func_0202a9cc_inline(v1) != 0) {
         func_0203e5e8(a0, 0x5d);
         func_02035fd8(a0);
         return 1;
@@ -1953,7 +1896,7 @@ void func_ov003_021937f4(struct DogObject *a0) {
     v1 = func_020361ac(a0);
     v2 = func_02036224(a0);
     if (v2 && v1) {
-        if (func_ov003_021934f4_inline(v1) == 0) {
+        if (func_0202a9cc_inline(v1) == 0) {
             func_02039128(a0);
             func_02027630(v2, &a0->mFaceTargetPos);
             func_02037130(a0, 0x300);
@@ -2040,7 +1983,7 @@ void func_ov003_021934f4(struct DogObject *a0) {
     v1 = func_020361ac(a0);
     v2 = func_02036224(a0);
     if (v1) {
-        if (func_ov003_021934f4_inline(v1) == 0) {
+        if (func_0202a9cc_inline(v1) == 0) {
             func_02039128(a0);
             func_02027630(v2, &a0->mFaceTargetPos);
             a0->mLookTargetPos = v1->mMotion.mPos;
@@ -2128,7 +2071,7 @@ void func_ov003_0219339c(struct DogObject *a0) {
     }
     v2 = func_020361ac(a0);
     if (v2) {
-        if (func_ov003_021934f4_inline(v2) == 0) {
+        if (func_0202a9cc_inline(v2) == 0) {
             v5 = &a0->mMoveTargetPos;
             (*v5) = v2->mMotion.mPos;
             a0->mFaceTargetPos = (*v5);
@@ -2156,7 +2099,7 @@ void func_ov003_02193260(struct DogObject *a0) {
     }
     v2 = func_020361ac(a0);
     if (v2) {
-        if (func_ov003_021934f4_inline(v2) == 0) {
+        if (func_0202a9cc_inline(v2) == 0) {
             v5 = &a0->mMoveTargetPos;
             (*v5) = v2->mMotion.mPos;
             a0->mFaceTargetPos = (*v5);
@@ -2184,7 +2127,7 @@ void func_ov003_02193124(struct DogObject *a0) {
     }
     v2 = func_020361ac(a0);
     if (v2) {
-        if (func_ov003_021934f4_inline(v2) == 0) {
+        if (func_0202a9cc_inline(v2) == 0) {
             v5 = &a0->mMoveTargetPos;
             (*v5) = v2->mMotion.mPos;
             a0->mFaceTargetPos = (*v5);
@@ -2195,13 +2138,6 @@ void func_ov003_02193124(struct DogObject *a0) {
     func_ov003_02196034(a0, func_0203535c(a0));
 }
 
-static inline s32 func_ov003_02192468_inline(struct ItemObject *v1) {
-    s32 v2;
-
-    v2 = v1->mStatus.mState;
-    return v2 == 0 || v2 == 2 ? 1 : v1->mStatus.mKind == 0x35 && func_020abb3c(v1) == 0;
-}
-
 static inline s32 func_ov003_02192468_inline2(struct DogObject *a0, struct ItemObject *v1) {
     if (data_02159e7c->mUnk_00 == 0x8003) {
         return 0;
@@ -2209,7 +2145,7 @@ static inline s32 func_ov003_02192468_inline2(struct DogObject *a0, struct ItemO
     if (a0->mPendingEventKind == 0x23) {
         return 0;
     }
-    if (v1 == 0 || func_ov003_02192468_inline(v1) != 0) {
+    if (v1 == 0 || func_0202a9cc_inline(v1) != 0) {
         func_0203e5e8(a0, 0x5d);
         func_02035fd8(a0);
         return 1;
@@ -2239,7 +2175,7 @@ void func_ov003_02192fe8(struct DogObject *a0) {
     }
     v2 = func_020361ac(a0);
     if (v2) {
-        if (func_ov003_02192468_inline(v2) == 0) {
+        if (func_0202a9cc_inline(v2) == 0) {
             v5 = &a0->mMoveTargetPos;
             (*v5) = v2->mMotion.mPos;
             a0->mFaceTargetPos = (*v5);
@@ -2267,7 +2203,7 @@ void func_ov003_02192eac(struct DogObject *a0) {
     }
     v2 = func_020361ac(a0);
     if (v2) {
-        if (func_ov003_02192468_inline(v2) == 0) {
+        if (func_0202a9cc_inline(v2) == 0) {
             v5 = &a0->mMoveTargetPos;
             (*v5) = v2->mMotion.mPos;
             a0->mFaceTargetPos = (*v5);
@@ -2295,7 +2231,7 @@ void func_ov003_02192d70(struct DogObject *a0) {
     }
     v2 = func_020361ac(a0);
     if (v2) {
-        if (func_ov003_02192468_inline(v2) == 0) {
+        if (func_0202a9cc_inline(v2) == 0) {
             v5 = &a0->mMoveTargetPos;
             (*v5) = v2->mMotion.mPos;
             a0->mFaceTargetPos = (*v5);
@@ -2323,7 +2259,7 @@ void func_ov003_02192c34(struct DogObject *a0) {
     }
     v2 = func_020361ac(a0);
     if (v2) {
-        if (func_ov003_02192468_inline(v2) == 0) {
+        if (func_0202a9cc_inline(v2) == 0) {
             v5 = &a0->mMoveTargetPos;
             (*v5) = v2->mMotion.mPos;
             a0->mFaceTargetPos = (*v5);
@@ -2351,7 +2287,7 @@ void func_ov003_02192af8(struct DogObject *a0) {
     }
     v2 = func_020361ac(a0);
     if (v2) {
-        if (func_ov003_02192468_inline(v2) == 0) {
+        if (func_0202a9cc_inline(v2) == 0) {
             v5 = &a0->mMoveTargetPos;
             (*v5) = v2->mMotion.mPos;
             a0->mFaceTargetPos = (*v5);
@@ -2377,7 +2313,7 @@ void func_ov003_0219299c(struct DogObject *a0) {
     }
     v4 = func_020361ac(a0);
     if (v4) {
-        if (func_ov003_02192468_inline(v4) == 0) {
+        if (func_0202a9cc_inline(v4) == 0) {
             v7 = &a0->mMoveTargetPos;
             *v7 = v4->mMotion.mPos;
             a0->mFaceTargetPos = *v7;
@@ -2394,7 +2330,7 @@ void func_ov003_021928ec(struct DogObject *a0) {
 
     v1 = func_020361ac(a0);
     if (v1) {
-        if (func_ov003_02192468_inline(v1) == 0) {
+        if (func_0202a9cc_inline(v1) == 0) {
             v4 = &a0->mMoveTargetPos;
             (*v4) = v1->mMotion.mPos;
             a0->mFaceTargetPos = (*v4);
@@ -2411,7 +2347,7 @@ void func_ov003_0219283c(struct DogObject *a0) {
 
     v1 = func_020361ac(a0);
     if (v1) {
-        if (func_ov003_02192468_inline(v1) == 0) {
+        if (func_0202a9cc_inline(v1) == 0) {
             v4 = &a0->mMoveTargetPos;
             (*v4) = v1->mMotion.mPos;
             a0->mFaceTargetPos = (*v4);
@@ -2428,7 +2364,7 @@ void func_ov003_0219278c(struct DogObject *a0) {
 
     v1 = func_020361ac(a0);
     if (v1) {
-        if (func_ov003_02192468_inline(v1) == 0) {
+        if (func_0202a9cc_inline(v1) == 0) {
             v4 = &a0->mMoveTargetPos;
             (*v4) = v1->mMotion.mPos;
             a0->mFaceTargetPos = (*v4);
@@ -2445,7 +2381,7 @@ void func_ov003_021926dc(struct DogObject *a0) {
 
     v1 = func_020361ac(a0);
     if (v1) {
-        if (func_ov003_02192468_inline(v1) == 0) {
+        if (func_0202a9cc_inline(v1) == 0) {
             v4 = &a0->mMoveTargetPos;
             (*v4) = v1->mMotion.mPos;
             a0->mFaceTargetPos = (*v4);
@@ -2462,7 +2398,7 @@ void func_ov003_0219262c(struct DogObject *a0) {
 
     v1 = func_020361ac(a0);
     if (v1) {
-        if (func_ov003_02192468_inline(v1) == 0) {
+        if (func_0202a9cc_inline(v1) == 0) {
             v4 = &a0->mMoveTargetPos;
             (*v4) = v1->mMotion.mPos;
             a0->mFaceTargetPos = (*v4);
@@ -2510,13 +2446,6 @@ void func_ov003_02192468(struct DogObject *a0) {
     func_ov003_02198408(a0);
 }
 
-static inline s32 func_ov003_021918f4_inline(struct ItemObject *v1) {
-    s32 v2;
-
-    v2 = v1->mStatus.mState;
-    return v2 == 0 || v2 == 2 ? 1 : v1->mStatus.mKind == 0x35 && func_020abb3c(v1) == 0;
-}
-
 static inline s32 func_ov003_021918f4_inline2(struct DogObject *a0, struct ItemObject *v1) {
     if (data_02159e7c->mUnk_00 == 0x8003) {
         return 0;
@@ -2524,7 +2453,7 @@ static inline s32 func_ov003_021918f4_inline2(struct DogObject *a0, struct ItemO
     if (a0->mPendingEventKind == 0x23) {
         return 0;
     }
-    if (v1 == 0 || func_ov003_021918f4_inline(v1) != 0) {
+    if (v1 == 0 || func_0202a9cc_inline(v1) != 0) {
         func_0203e5e8(a0, 0x5d);
         func_02035fd8(a0);
         return 1;
@@ -2599,10 +2528,6 @@ void func_ov003_0219219c(struct DogObject *a0) {
     func_0203e5e8(a0, 0x3f2);
 }
 
-static inline s32 func_ov003_02191cf4_inline(s64 a0, s64 a1) {
-    return (s32) ((a0 * a1 + 0x800) >> 12);
-}
-
 void func_ov003_02191cf4(struct DogObject *a0) {
     s32 v1;
     struct ItemObject *v2;
@@ -2671,8 +2596,8 @@ void func_ov003_02191cf4(struct DogObject *a0) {
                 v16 = MUL_FIXED12_ROUNDED(v11, v14);
                 v17 = func_01ff8958(v9, FX_Sqrt(MUL_FIXED12_ROUNDED(v15, v15) + MUL_FIXED12_ROUNDED(v16, v16)));
                 v19 = MUL_FIXED12_ROUNDED(v17, -0x3e);
-                v19 = func_ov003_02191cf4_inline(v17, -0x3e);
-                v20 = b12.y + func_ov003_02191cf4_inline(v19, v17) + func_ov003_02191cf4_inline(b48.y, v17);
+                v19 = func_01ff86bc_inline2(v17, -0x3e);
+                v20 = b12.y + func_01ff86bc_inline2(v19, v17) + func_01ff86bc_inline2(b48.y, v17);
                 if (v20 > a0->mUnk_2dc.y << 1) {
                     func_0203e5e8(a0, 0x3f3);
                 } else if (v20 < a0->mUnk_2c4.y) {
@@ -2724,7 +2649,7 @@ void func_ov003_02191bcc(struct DogObject *a0) {
     }
     v2 = func_020361ac(a0);
     if (v2) {
-        if (func_ov003_021918f4_inline(v2) == 0) {
+        if (func_0202a9cc_inline(v2) == 0) {
             v5 = &a0->mMoveTargetPos;
             *v5 = v2->mMotion.mPos;
             a0->mFaceTargetPos = *v5;
@@ -2741,7 +2666,7 @@ void func_ov003_02191b1c(struct DogObject *a0) {
 
     v1 = func_020361ac(a0);
     if (v1) {
-        if (func_ov003_021918f4_inline(v1) == 0) {
+        if (func_0202a9cc_inline(v1) == 0) {
             v4 = &a0->mMoveTargetPos;
             (*v4) = v1->mMotion.mPos;
             a0->mFaceTargetPos = (*v4);
@@ -2803,7 +2728,7 @@ void func_ov003_02191844(struct DogObject *a0) {
 
     v1 = func_020361ac(a0);
     if (v1) {
-        if (func_ov003_021918f4_inline(v1) == 0) {
+        if (func_0202a9cc_inline(v1) == 0) {
             v4 = &a0->mMoveTargetPos;
             (*v4) = v1->mMotion.mPos;
             a0->mFaceTargetPos = (*v4);
@@ -2814,13 +2739,6 @@ void func_ov003_02191844(struct DogObject *a0) {
     func_ov003_02196034(a0, func_0203535c(a0));
 }
 
-static inline s32 func_ov003_021915ac_inline(struct ItemObject *v1) {
-    s32 v2;
-
-    v2 = v1->mStatus.mState;
-    return v2 == 0 || v2 == 2 ? 1 : v1->mStatus.mKind == 0x35 && func_020abb3c(v1) == 0;
-}
-
 static inline s32 func_ov003_021915ac_inline2(struct DogObject *a0, struct ItemObject *v1) {
     if (data_02159e7c->mUnk_00 == 0x8003) {
         return 0;
@@ -2828,7 +2746,7 @@ static inline s32 func_ov003_021915ac_inline2(struct DogObject *a0, struct ItemO
     if (a0->mPendingEventKind == 0x23) {
         return 0;
     }
-    if (v1 == 0 || func_ov003_021915ac_inline(v1) != 0) {
+    if (v1 == 0 || func_0202a9cc_inline(v1) != 0) {
         func_0203e5e8(a0, 0x5d);
         func_02035fd8(a0);
         return 1;
@@ -2872,7 +2790,7 @@ void func_ov003_021915ac(struct DogObject *a0) {
 
     v1 = func_020361ac(a0);
     if (v1) {
-        if (func_ov003_021915ac_inline(v1) == 0) {
+        if (func_0202a9cc_inline(v1) == 0) {
             a0->mLookTargetPos = v1->mMotion.mPos;
         }
     }
@@ -2903,7 +2821,7 @@ void func_ov003_021913c4(struct DogObject *a0) {
     func_02025254(a0, 9, ((s64) v1 * 0x200 + 0x800) >> 12);
     v2 = func_020361ac(a0);
     if (v2 != 0) {
-        if (func_ov003_021915ac_inline(v2) == 0) {
+        if (func_0202a9cc_inline(v2) == 0) {
             func_02039128(a0);
             a0->mFaceTargetPos = v2->mMotion.mPos;
             func_02037130(a0, 0x300);
@@ -2934,7 +2852,7 @@ void func_ov003_02191184(struct DogObject *a0) {
     }
     v5 = func_020361ac(a0);
     if (v5 != 0) {
-        if (func_ov003_021915ac_inline(v5) == 0) {
+        if (func_0202a9cc_inline(v5) == 0) {
             func_02039128(a0);
             a0->mFaceTargetPos = v5->mMotion.mPos;
             func_02037130(a0, 0x300);
@@ -2961,7 +2879,7 @@ void func_ov003_02190f8c(struct DogObject *a0) {
     func_0202507c(a0, 5, 0x11, ((s64) v1 * -0x276 + 0x800) >> 12);
     v3 = func_020361ac(a0);
     if (v3 != 0) {
-        if (func_ov003_021915ac_inline(v3) == 0) {
+        if (func_0202a9cc_inline(v3) == 0) {
             func_02039128(a0);
             a0->mFaceTargetPos = v3->mMotion.mPos;
             func_02037130(a0, 0x300);
@@ -2988,7 +2906,7 @@ void func_ov003_02190d98(struct DogObject *a0) {
     func_02024f08(a0, 1, ((s64) v1 * 0x1eb + 0x800) >> 12);
     v3 = func_020361ac(a0);
     if (v3 != 0) {
-        if (func_ov003_021915ac_inline(v3) == 0) {
+        if (func_0202a9cc_inline(v3) == 0) {
             func_02039128(a0);
             a0->mFaceTargetPos = v3->mMotion.mPos;
             func_02037130(a0, 0x300);
@@ -3015,7 +2933,7 @@ void func_ov003_02190ba0(struct DogObject *a0) {
     func_02024f08(a0, 1, -MUL_FIXED12_ROUNDED(v1, 0x1eb));
     v3 = func_020361ac(a0);
     if (v3 != 0) {
-        if (func_ov003_021915ac_inline(v3) == 0) {
+        if (func_0202a9cc_inline(v3) == 0) {
             func_02039128(a0);
             a0->mFaceTargetPos = v3->mMotion.mPos;
             func_02037130(a0, 0x300);
@@ -3034,13 +2952,6 @@ void func_ov003_02190ba0(struct DogObject *a0) {
     func_ov003_02198408(a0);
 }
 
-static inline s32 func_ov003_021902c8_inline(struct ItemObject *v1) {
-    s32 v2;
-
-    v2 = v1->mStatus.mState;
-    return v2 == 0 || v2 == 2 ? 1 : v1->mStatus.mKind == 0x35 && func_020abb3c(v1) == 0;
-}
-
 static inline s32 func_ov003_021902c8_inline2(struct DogObject *a0, struct ItemObject *v1) {
     if (data_02159e7c->mUnk_00 == 0x8003) {
         return 0;
@@ -3048,7 +2959,7 @@ static inline s32 func_ov003_021902c8_inline2(struct DogObject *a0, struct ItemO
     if (a0->mPendingEventKind == 0x23) {
         return 0;
     }
-    if (v1 == 0 || func_ov003_021902c8_inline(v1) != 0) {
+    if (v1 == 0 || func_0202a9cc_inline(v1) != 0) {
         func_0203e5e8(a0, 0x5d);
         func_02035fd8(a0);
         return 1;
@@ -3343,13 +3254,6 @@ void func_ov003_0218ffd0(struct DogObject *a0, s32 a1) {
 
 u16 data_ov003_02198830[10] = {0xb4, 0xb4, 0x3c, 0x78, 0x3c, 0xf0, 0xf0, 0xb4, 0xb4, 0};
 
-static inline s32 func_ov003_0218fd34_inline(struct ItemObject *v1) {
-    s32 v2;
-
-    v2 = v1->mStatus.mState;
-    return v2 == 0 || v2 == 2 ? 1 : v1->mStatus.mKind == 0x35 && func_020abb3c(v1) == 0;
-}
-
 static inline s32 func_ov003_0218fd34_inline2(struct DogObject *a0, struct ItemObject *v1) {
     if (data_02159e7c->mUnk_00 == 0x8003) {
         return 0;
@@ -3357,7 +3261,7 @@ static inline s32 func_ov003_0218fd34_inline2(struct DogObject *a0, struct ItemO
     if (a0->mPendingEventKind == 0x23) {
         return 0;
     }
-    if (v1 == 0 || func_ov003_0218fd34_inline(v1) != 0) {
+    if (v1 == 0 || func_0202a9cc_inline(v1) != 0) {
         func_0203e5e8(a0, 0x5d);
         func_02035fd8(a0);
         return 1;
@@ -3919,13 +3823,6 @@ void func_ov003_0218ebbc(struct DogObject *a0) {
     func_ov003_0218ed04(a0, 0, v2, v1, func_0203535c(a0));
 }
 
-static inline s32 func_ov003_0218e274_inline(struct ItemObject *v1) {
-    s32 v2;
-
-    v2 = v1->mStatus.mState;
-    return v2 == 0 || v2 == 2 ? 1 : v1->mStatus.mKind == 0x35 && func_020abb3c(v1) == 0;
-}
-
 static inline s32 func_ov003_0218e274_inline2(struct DogObject *a0, struct ItemObject *v1) {
     if (data_02159e7c->mUnk_00 == 0x8003) {
         return 0;
@@ -3933,7 +3830,7 @@ static inline s32 func_ov003_0218e274_inline2(struct DogObject *a0, struct ItemO
     if (a0->mPendingEventKind == 0x23) {
         return 0;
     }
-    if (v1 == 0 || func_ov003_0218e274_inline(v1) != 0) {
+    if (v1 == 0 || func_0202a9cc_inline(v1) != 0) {
         func_0203e5e8(a0, 0x5d);
         func_02035fd8(a0);
         return 1;
@@ -4136,13 +4033,6 @@ void func_ov003_0218e274(struct DogObject *a0, const s16 *a1, s32 a2) {
     }
 }
 
-static inline s32 func_ov003_0218e144_inline(struct ItemObject *v1) {
-    s32 v2;
-
-    v2 = v1->mStatus.mState;
-    return v2 == 0 || v2 == 2 ? 1 : v1->mStatus.mKind == 0x35 && func_020abb3c(v1) == 0;
-}
-
 static inline s32 func_ov003_0218e144_inline2(struct DogObject *a0, struct ItemObject *v1) {
     if (data_02159e7c->mUnk_00 == 0x8003) {
         return 0;
@@ -4150,7 +4040,7 @@ static inline s32 func_ov003_0218e144_inline2(struct DogObject *a0, struct ItemO
     if (a0->mPendingEventKind == 0x23) {
         return 0;
     }
-    if (v1 == 0 || func_ov003_0218e144_inline(v1) != 0) {
+    if (v1 == 0 || func_0202a9cc_inline(v1) != 0) {
         func_0203e5e8(a0, 0x5d);
         func_02035fd8(a0);
         return 1;
@@ -4183,13 +4073,6 @@ void func_ov003_0218e144(struct DogObject *a0) {
     func_0202a5dc(a0);
 }
 
-static inline s32 func_ov003_0218d95c_inline(struct ItemObject *v1) {
-    s32 v2;
-
-    v2 = v1->mStatus.mState;
-    return v2 == 0 || v2 == 2 ? 1 : v1->mStatus.mKind == 0x35 && func_020abb3c(v1) == 0;
-}
-
 static inline s32 func_ov003_0218d95c_inline2(struct DogObject *a0, struct ItemObject *v1) {
     if (data_02159e7c->mUnk_00 == 0x8003) {
         return 0;
@@ -4197,7 +4080,7 @@ static inline s32 func_ov003_0218d95c_inline2(struct DogObject *a0, struct ItemO
     if (a0->mPendingEventKind == 0x23) {
         return 0;
     }
-    if (v1 == 0 || func_ov003_0218d95c_inline(v1) != 0) {
+    if (v1 == 0 || func_0202a9cc_inline(v1) != 0) {
         func_0203e5e8(a0, 0x5d);
         func_02035fd8(a0);
         return 1;
@@ -4549,13 +4432,6 @@ static inline s32 func_ov003_0218c834_inline2(struct DogObject *a0) {
     return 0;
 }
 
-static inline s32 func_ov003_0218d07c_inline(struct ItemObject *v1) {
-    s32 v2;
-
-    v2 = v1->mStatus.mState;
-    return v2 == 0 || v2 == 2 ? 1 : v1->mStatus.mKind == 0x35 && func_020abb3c(v1) == 0;
-}
-
 static inline s32 func_ov003_0218d07c_inline2(struct DogObject *a0, struct ItemObject *v1) {
     if (data_02159e7c->mUnk_00 == 0x8003) {
         return 0;
@@ -4563,7 +4439,7 @@ static inline s32 func_ov003_0218d07c_inline2(struct DogObject *a0, struct ItemO
     if (a0->mPendingEventKind == 0x23) {
         return 0;
     }
-    if (v1 == 0 || func_ov003_0218d07c_inline(v1) != 0) {
+    if (v1 == 0 || func_0202a9cc_inline(v1) != 0) {
         func_0203e5e8(a0, 0x5d);
         func_02035fd8(a0);
         return 1;

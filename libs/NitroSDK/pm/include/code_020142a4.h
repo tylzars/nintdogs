@@ -588,3 +588,25 @@ static inline u16 func_02039708_inline(u16 a0) {
     v1->mRandomSeed = v2;
     return (u16) ((u32) (a0 * (u16) v2) >> 0x10);
 }
+
+static inline struct ItemObject *func_02035c9c_inline(s32 i) {
+    if (i < 0 || gItemManager->mItemCount <= i) {
+        return 0;
+    }
+    return gItemManager->mItems[i];
+}
+
+static inline struct ItemObject *func_02034208_inline(s16 a0) {
+    if (a0 < 0 || gItemManager->mItemCount <= a0) {
+        return 0;
+    }
+    return gItemManager->mItems[a0];
+}
+
+static inline struct ItemObject *func_0202a9cc_inline3(s32 a0) {
+    return a0 < 0 || gItemManager->mItemCount <= a0 ? 0 : gItemManager->mItems[a0];
+}
+
+static inline struct CellLayer *func_020a3908_inline(s32 a0) {
+    return &data_02159eb4->mLayers[a0];
+}

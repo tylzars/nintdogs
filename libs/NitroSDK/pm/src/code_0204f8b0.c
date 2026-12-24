@@ -100,16 +100,12 @@ s32 func_0204fd10(struct DogObject *a0, struct DogObject *a1) {
     return 1;
 }
 
-static inline s32 func_0204fb34_inline2(s32 a0, s32 a1) {
-    return MUL_FIXED12_ROUNDED(a0, a1);
-}
-
 static inline s16 func_0204fb34_inline(struct DogObject *a0, struct DogObject *a1) {
     Vec3 b0;
 
     func_02027658(a0, &b0);
-    return func_0204fb34_inline2(b0.x - a1->mPos.x, a1->mSideAxis.x) +
-               func_0204fb34_inline2(b0.z - a1->mPos.z, a1->mSideAxis.z) <=
+    return func_01ff9600_inline(b0.x - a1->mPos.x, a1->mSideAxis.x) +
+               func_01ff9600_inline(b0.z - a1->mPos.z, a1->mSideAxis.z) <=
            0;
 }
 

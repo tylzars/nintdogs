@@ -18,47 +18,19 @@ s32 func_0205234c(struct DogObject *a0) {
     return 1;
 }
 
-static inline s32 func_02052090_inline(struct DogObject *a0, s32 a1, s32 a2) {
-    if (a1 >= 0x26c && a1 <= 0x26f && a0->mTargetId == a2) {
-        return 1;
-    }
-    return 0;
-}
-
-static inline s32 func_02052090_inline2(s32 a0) {
-    if (a0 >= 0x259 && a0 <= 0x25f) {
-        return 1;
-    }
-    return 0;
-}
-
 static inline s32 func_02052090_inline3(struct DogObject *a0, s32 a1) {
     s32 v1;
 
     v1 = a0->mState;
-    if (func_02052090_inline(a0, v1, a1)) {
+    if (func_0204c448_inline(a0, v1, a1)) {
         return 1;
     }
-    if (func_02052090_inline2(v1)) {
-        if (func_02052090_inline(a0, a0->mPrevState, a1)) {
+    if (func_0204b020_inline2(v1)) {
+        if (func_0204c448_inline(a0, a0->mPrevState, a1)) {
             return 1;
         }
     }
     return 0;
-}
-
-static inline s32 func_02052090_inline4(struct DogObject *a0) {
-    struct DogObject *v1;
-
-    v1 = func_02036258(a0);
-    if ((func_0204469c() & 4) == 0) {
-        return func_0202fa5c(a0);
-    }
-    if (!v1) {
-        return 0;
-    }
-    func_0203e5e8(a0, 0x289);
-    return 1;
 }
 
 s32 func_02052090(struct DogObject *a0) {

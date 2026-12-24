@@ -87,26 +87,6 @@ s32 func_020cc404(struct Unk020cbf5c *a0, u16 a1) {
     return v1;
 }
 
-static inline void func_020cc168_inline(struct Unk020cbf5c *a0) {
-    s32 i;
-    u32 j;
-
-    a0->mUnk_08 = 0;
-    a0->mUnk_1a = 1;
-    a0->mUnk_0c = 0x1e;
-    a0->mUnk_10 = 0;
-    a0->mUnk_14 = 1;
-    a0->mUnk_04 = data_02130da4[5];
-    for (i = 0; i < a0->mUnk_58; i++) {
-        a0->mUnk_5a[i] = 0;
-    }
-    a0->mUnk_58 = 0;
-    a0->mUnk_34 = 0;
-    for (j = 0; j < 2; j++) {
-        a0->mUnk_38[j] = 0;
-    }
-}
-
 void func_020cc288(struct Unk020cbf5c *a0) {
     struct Unk020cb9f8B *v1;
     s32 v2;

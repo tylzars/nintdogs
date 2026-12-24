@@ -15,12 +15,6 @@
 #include "code_020142a4.h"
 #include "sin_cos_table.h"
 
-static inline void func_ov006_0215b438_inline(Vec3 *a0, s32 x, s32 y, s32 z) {
-    a0->x = x;
-    a0->y = y;
-    a0->z = z;
-}
-
 static inline BOOL func_ov006_0215b438_inline2(struct Unkov006_0215e870 *v10, struct Unkov006_0215e870 **v1,
                                                struct Unk0200c488 **v2) {
     struct Unkov006_0215e870 *v12;
@@ -95,7 +89,7 @@ void func_ov006_0215b438(struct DogObject *a0) {
                     v7 = func_ov006_02161328((s16) v26);
                     if ((data_02159e94->mUnk_82.mFlags & 1) != 0) {
                         v27 = &gDogManager->mUnk_74;
-                        func_ov006_0215b438_inline(&b84, v7->mRows[2].x, v7->mRows[2].y, v7->mRows[2].z);
+                        func_01ffb34c_inline5(&b84, v7->mRows[2].x, v7->mRows[2].y, v7->mRows[2].z);
                         VEC_Subtract(&v27[1], &a0->mPos, &b96);
                         if (v27[1].y > 0) {
                             if ((data_02159e94->mUnk_82.mFlags & 2) != 0) {
@@ -115,7 +109,7 @@ void func_ov006_0215b438(struct DogObject *a0) {
                     }
                     v9 = &b132;
                     for (v32 = 0; v32 < v14->mUnk_02; v32++) {
-                        func_ov006_0215b438_inline(v9, 0, 0, 0);
+                        func_01ffb34c_inline5(v9, 0, 0, 0);
                         v33 = v14->mUnk_02;
                         v34 = v32;
                         if (v34 < 0) {
@@ -276,7 +270,7 @@ void func_ov006_0215b438(struct DogObject *a0) {
                     case 0x154:
                     case 0x155:
                         if (v7 != 0) {
-                            func_ov006_0215b438_inline(&b144, v7->mRows[0].x, v7->mRows[0].y, v7->mRows[0].z);
+                            func_01ffb34c_inline5(&b144, v7->mRows[0].x, v7->mRows[0].y, v7->mRows[0].z);
                             func_01ff832c(0x2000, &b144, &a0->mFaceTargetPos, &a0->mFaceTargetPos);
                             a0->mLookTargetPos = a0->mFaceTargetPos;
                             a0->mLookTargetPos.y -= 0x3000;

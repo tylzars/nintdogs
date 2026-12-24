@@ -43,6 +43,7 @@
 #include "render_object_resources_2.h"
 #include "sound_archive_open_and_lookup.h"
 #include "main/data_02132260.h"
+#include "code_02087034.h"
 
 const s32 data_02131750[22] = {0, 1, 2, 0, 2, 0, 0, 2, 0, 2, 2, 0, 2, 1, 0, 2, 0, 2, 2, 0, 2, 2};
 
@@ -108,10 +109,6 @@ void func_02114e70(s32 *a0) {
     data_0215a074->mUnk_02 = -1;
 }
 
-static inline BOOL func_02114ddc_inline(FSFile *a0) {
-    return (a0->mStat & 0x10) ? TRUE : FALSE;
-}
-
 void func_02114ddc(void) {
     s16 v1;
     FSArchive *v2;
@@ -121,7 +118,7 @@ void func_02114ddc(void) {
     v2 = 0;
     for (v1 = 0; v1 < 3; v1++) {
         v3 = &data_0215a074->mUnk_30[v1];
-        if (func_02114ddc_inline(&v3->mUnk_00)) {
+        if (func_020c85d0_inline(&v3->mUnk_00)) {
             CancelFile(&v3->mUnk_00);
             func_02087edc(&v3->mUnk_00);
         }
@@ -154,14 +151,6 @@ void func_02114d28(struct DogObject *a0) {
     func_020ca670(a0, &data_0215a074->mUnk_04);
 }
 
-static inline BOOL func_0211493c_inline(FSFile *a0) {
-    return (a0->mStat & 0x10) ? TRUE : FALSE;
-}
-
-static inline BOOL func_0211493c_inline2(FSFile *a0) {
-    return (a0->mStat & 1) ? TRUE : FALSE;
-}
-
 static inline void func_0211493c_inline3(struct ItemObject *a0, struct Unk027c0bbc *a1) {
     if (a0 != 0) {
         func_020ca750(&a0->mModelObject, (u16) (a1->mUnk_00 | (a1->mUnk_01 << 5) | (a1->mUnk_02 << 10)));
@@ -187,8 +176,8 @@ void func_0211493c(void) {
         switch (data_0215a074->mUnk_00) {
             case 0:
                 v3 = &data_0215a074->mUnk_30[v1];
-                if (func_0211493c_inline(&v3->mUnk_00)) {
-                    if (func_0211493c_inline2(&v3->mUnk_00)) {
+                if (func_020c85d0_inline(&v3->mUnk_00)) {
+                    if (func_020c85d0_inline2(&v3->mUnk_00)) {
                         return;
                     }
                     v3->mUnk_4c = (FSArchive *) v3->mUnk_44;

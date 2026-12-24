@@ -163,12 +163,8 @@ void func_020faae0(struct Unk020f4f70 *a0) {
     }
 }
 
-static inline struct Unk020f4f70 *func_020faabc_inline(struct Console *a0) {
-    return (struct Unk020f4f70 *) a0->mSceneWork;
-}
-
 s32 func_020faabc(void) {
-    return (s16) (func_020faabc_inline(data_02159eb4)->mUnk_270 - 1);
+    return (s16) (func_020f6d34_inline(data_02159eb4)->mUnk_270 - 1);
 }
 
 void func_020faa90(s32 a0) {
@@ -176,7 +172,7 @@ void func_020faa90(s32 a0) {
     struct Unk020f4f70 *v2;
 
     v1 = data_02159eb4;
-    v2 = func_020faabc_inline(v1);
+    v2 = func_020f6d34_inline(v1);
     if (v1->mScene == 2) {
         v2->mUnk_270 = 1;
         v2->mUnk_272 = a0;

@@ -54,3 +54,15 @@ s32 func_020c1a70(void);
 void func_020c1b0c(s32 *a0, s32 a1);
 void func_020c1b28(struct Unk02156ec0 *a0);
 void func_020c1b3c(void);
+
+#include "code_020be950.h"
+
+static inline s32 func_020d57f4_inline(void) {
+    if (func_020c189c() == 5) {
+        switch (func_020bee8c()) {
+            case 0x14:
+                return 1;
+        }
+    }
+    return 0;
+}

@@ -164,13 +164,6 @@ NNSFndList *func_020ca484(struct Unk0207d42cB **a0) {
     return v1;
 }
 
-static inline void *func_020ca3a8_inline(NNSG3dResMdlSet *a0) {
-    NNSG3dResDictEntryHeader *v1;
-
-    v1 = OFFSET_PTR(NNSG3dResDictEntryHeader, &a0->mDict, a0->mDict.mOfsEntry);
-    return OFFSET_PTR(void, a0, v1->mUnk_04);
-}
-
 struct Unk020ca3a8 *func_020ca3a8(void *a0, NNSG3dResFileHeader *a1) {
     struct Unk020ca3a8 *v2;
     NNSFndList *v1;
@@ -195,7 +188,7 @@ struct Unk020ca3a8 *func_020ca3a8(void *a0, NNSG3dResFileHeader *a1) {
         v2->mUnk_08 = a1;
         v2->mUnk_0c = 0;
         if (a1 != 0) {
-            v2->mUnk_0c = func_020ca3a8_inline(NNS_G3dGetMdlSet(a1));
+            v2->mUnk_0c = func_020ca23c_inline(NNS_G3dGetMdlSet(a1));
         }
         NNS_FndAppendListObject(v1, v2);
     }

@@ -166,10 +166,6 @@ void func_020c4920(struct Unk020ab798 *a0, Vec3 *a1) {
     func_020b15c0(a0, a1, a0->mUnk_214->mUnk_00->mUnk_0c);
 }
 
-static inline struct Unk020c3b7c *func_020c48ec_inline(struct ItemObject *a0) {
-    return a0->mWork;
-}
-
 void func_020c48ec(struct ItemObject *a0, struct Unk020b114c *a1, struct Unk020b114cB *a2) {
     struct Unk020c3b7cB *v1;
 
@@ -183,12 +179,6 @@ void func_020c48d0(struct Unk020c3b60 *a0, Vec3 *a1) {
 
 void func_020c48c4(struct ItemObject *a0, s32 a1) {
     func_020b0e44(a0, a1);
-}
-
-static inline void func_020c471c_inline(Vec3 *a0, s32 a1, s32 a2, s32 a3) {
-    a0->x = a1;
-    a0->y = a2;
-    a0->z = a3;
 }
 
 static inline void func_020c471c_inline2(s32 a0, Vec3 *a1, Vec3 *a2) {
@@ -211,10 +201,10 @@ void func_020c471c(struct ItemObject *a0) {
                   func_020b1d6c(a0->mStatus.mActiveFrames, a0->mRadius), func_020c4920, 0, func_020c48ec,
                   (s32(*)()) func_020c48d0, func_020c48c4);
     v5 = data_02140c18;
-    func_020c471c_inline(&b24, a0->mMotion.mRotation.mRows[1].x, a0->mMotion.mRotation.mRows[1].y,
-                         a0->mMotion.mRotation.mRows[1].z);
-    func_020c471c_inline(&b36, a0->mMotion.mRotation.mRows[2].x, a0->mMotion.mRotation.mRows[2].y,
-                         a0->mMotion.mRotation.mRows[2].z);
+    func_01ffb34c_inline5(&b24, a0->mMotion.mRotation.mRows[1].x, a0->mMotion.mRotation.mRows[1].y,
+                          a0->mMotion.mRotation.mRows[1].z);
+    func_01ffb34c_inline5(&b36, a0->mMotion.mRotation.mRows[2].x, a0->mMotion.mRotation.mRows[2].y,
+                          a0->mMotion.mRotation.mRows[2].z);
     func_020c471c_inline2(v5, &b24, &a0->mMotion.mPos);
     func_020c471c_inline2(data_02140c14, &b36, &a0->mMotion.mPos);
     if ((data_02159e94->mUnk_82.mFlags & 1) != 0 && gItemManager->mUnk_24 == 0 && a0->mNextState == 3 &&

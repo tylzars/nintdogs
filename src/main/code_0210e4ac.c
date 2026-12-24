@@ -166,12 +166,6 @@ void func_0210edfc(struct ItemObject *a0) {
     v1->mUnk_1c = 0;
 }
 
-static inline void func_0210ed0c_inline(Vec3 *a0, s32 a1) {
-    a0->x = a1;
-    a0->y = a1;
-    a0->z = a1;
-}
-
 void func_0210ed0c(struct ItemObject *a0) {
     s32 v1;
     struct ItemObject *v2;
@@ -200,7 +194,7 @@ void func_0210ed0c(struct ItemObject *a0) {
             func_020a7460(a0);
             v3 = a0->mShadow;
             v3->mModelObject.mModelFlags = v3->mModelObject.mModelFlags | 1;
-            func_0210ed0c_inline(&a0->mShadow->mModelObject.mScale, a0->mStatus.mShadowScale);
+            func_0210d178_inline(&a0->mShadow->mModelObject.mScale, a0->mStatus.mShadowScale);
             return;
         case 1:
             v10 = a0->mWork;

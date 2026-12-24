@@ -96,14 +96,6 @@ void func_ov001_0215a740(void) {
     }
 }
 
-static inline void func_ov001_0215a660_inline(struct Unk02006cb4 *a0) {
-    vu32 b0;
-
-    a0->mUnk_02 = 0;
-    b0 = 0xc0;
-    MIi_CpuClear32(b0, a0->mUnk_04, a0->mUnk_00 << 3);
-}
-
 void func_ov001_0215a660(void) {
     struct Unkov001_0215c540 *v1;
     struct Unkov001_0215c540 *v6;
@@ -114,8 +106,8 @@ void func_ov001_0215a660(void) {
     }
     func_ov001_0215a99c();
     func_ov001_0215a740();
-    func_ov001_0215a660_inline(data_02159eb4->mMainOamBuffer);
-    func_ov001_0215a660_inline(data_02159eb4->mSubOamBuffer);
+    func_ov021_0215a1b0_inline(data_02159eb4->mMainOamBuffer);
+    func_ov021_0215a1b0_inline(data_02159eb4->mSubOamBuffer);
     v6 = data_ov001_0215c540;
     func_020fbf44(v6->mUnk_c164, v6->mUnk_c160, data_02159eb4->mSubOamBuffer, v6->mUnk_c034, 0);
 }
@@ -210,8 +202,8 @@ void func_ov001_0215a170(s32 a0) {
     func_020eed44(0xd, v1);
     v2 = func_02006cb4(v1, 0x80);
     v3 = func_02006cb4(v1, 0x80);
-    func_ov001_0215a660_inline(v2);
-    func_ov001_0215a660_inline(v3);
+    func_ov021_0215a1b0_inline(v2);
+    func_ov021_0215a1b0_inline(v3);
     func_020ed584(v2);
     func_020ed56c(v3);
     func_ov001_0215ae1c(v1, (s16) a0);

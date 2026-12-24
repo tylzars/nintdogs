@@ -14,10 +14,6 @@
 #include "code_02099c68.h"
 #include "code_020a54c0.h"
 
-static inline struct ItemObject *func_ov005_0215e288_inline(s32 a0) {
-    return a0 < 0 || gItemManager->mItemCount <= a0 ? 0 : gItemManager->mItems[a0];
-}
-
 void func_ov005_0215e288(struct DogObject *a0, Vec3 *a1, s32 a2, Vec3 *a3, s32 a4) {
     struct Unk0203b934_108 *v1;
     s32 v2;
@@ -49,13 +45,13 @@ void func_ov005_0215e288(struct DogObject *a0, Vec3 *a1, s32 a2, Vec3 *a3, s32 a
     a0->mCounters.mUnk_1c = a0->mCounters.mUnk_1c + 1;
     v1 = data_02159e94;
     v2 = v1->mUnk_7a;
-    v4 = func_ov005_0215e288_inline(v2);
+    v4 = func_0202a9cc_inline3(v2);
     if (v4 && v4->mStatus.mCategory == 8) {
         v5 = 1;
     } else {
         v5 = 0;
     }
-    if (v5 != 0 && (v1->mUnk_82.mFlags & 1) != 0 && (v7 = func_ov005_0215e288_inline(v2)) != 0 &&
+    if (v5 != 0 && (v1->mUnk_82.mFlags & 1) != 0 && (v7 = func_0202a9cc_inline3(v2)) != 0 &&
         func_ov005_02165308(v7, &b0) != 0) {
         v8 = NNS_G3dGlb.mCameraMtx.mRows[1].z;
         v9 = NNS_G3dGlb.mCameraMtx.mRows[2].z;

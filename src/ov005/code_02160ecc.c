@@ -217,12 +217,6 @@ struct Unkov005_02165fa4 *func_ov005_02162308(void) {
     return v1 ? (struct Unkov005_02165fa4 *) &v1->mUnk_00 : v1;
 }
 
-static inline void func_ov005_02161dec_inline(Vec3 *a0, s32 a1, s32 a2, s32 a3) {
-    a0->x = a1;
-    a0->y = a2;
-    a0->z = a3;
-}
-
 void func_ov005_02161dec(void *a0, s32 a1, Vec3 *a2) {
     s32 v1;
     MtxFx43 b0;
@@ -248,7 +242,7 @@ void func_ov005_02161dec(void *a0, s32 a1, Vec3 *a2) {
         case 0:
             v1 = func_02028120(a0);
             func_020271a8(a0, &b0, 0xb);
-            func_ov005_02161dec_inline(a2, b0.mRows[3].x, b0.mRows[3].y, b0.mRows[3].z);
+            func_01ffb34c_inline5(a2, b0.mRows[3].x, b0.mRows[3].y, b0.mRows[3].z);
             b48.x = b0.mRows[0].x;
             b48.y = b0.mRows[0].y;
             b48.z = b0.mRows[0].z;
@@ -257,7 +251,7 @@ void func_ov005_02161dec(void *a0, s32 a1, Vec3 *a2) {
         case 1:
             v1 = func_02028120(a0);
             func_020271a8(a0, &b60, 0xb);
-            func_ov005_02161dec_inline(a2, b60.mRows[3].x, b60.mRows[3].y, b60.mRows[3].z);
+            func_01ffb34c_inline5(a2, b60.mRows[3].x, b60.mRows[3].y, b60.mRows[3].z);
             b108.x = b60.mRows[0].x;
             b108.y = b60.mRows[0].y;
             b108.z = b60.mRows[0].z;

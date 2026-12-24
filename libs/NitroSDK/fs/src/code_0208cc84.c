@@ -622,19 +622,6 @@ static inline s32 func_0208df98_inline(s32 a0) {
     return 0;
 }
 
-static inline void func_0208e084_inline(struct NNSSndSeqPlayer **a0, u32 a1, s32 a2) {
-    struct Unk02154350 *v1;
-    s16 i;
-
-    v1 = &data_02154350;
-    NNS_SndPlayerSetTrackVolume(a0, a1, a2);
-    for (i = 0; i < 0x10; i++) {
-        if ((u16) (1 << i) & a1) {
-            v1->mUnk_5c[i] = a2 << 0xc;
-        }
-    }
-}
-
 s32 func_0208e398(s32 a0) {
     switch (a0) {
         case 0x2d:
@@ -694,10 +681,10 @@ s32 func_0208e084(s32 a0, s32 a1, s32 a2) {
             data_02154350.mUnk_10 = 0x64;
         }
     }
-    func_0208e084_inline(&v1->mUnk_00, 0xffff, 0x7f);
+    func_0208cab8_inline(&v1->mUnk_00, 0xffff, 0x7f);
     if (a0 == 0x1b) {
-        func_0208e084_inline(&v1->mUnk_00, 8, 0);
-        func_0208e084_inline(&v1->mUnk_00, 0x20, 0);
+        func_0208cab8_inline(&v1->mUnk_00, 8, 0);
+        func_0208cab8_inline(&v1->mUnk_00, 0x20, 0);
         func_02070e1c(&v1->mUnk_00, 0x10, 1);
         v2->mUnk_00 = 0;
         v2->mUnk_04 = 0;
@@ -705,7 +692,7 @@ s32 func_0208e084(s32 a0, s32 a1, s32 a2) {
     } else {
         v2->mUnk_08 = -1;
         if (a0 == 0x1c) {
-            func_0208e084_inline(&v1->mUnk_00, 0x400, 0);
+            func_0208cab8_inline(&v1->mUnk_00, 0x400, 0);
             v1->mUnk_100 = 1;
             v1->mUnk_104 = 0;
         }
@@ -1025,19 +1012,6 @@ s32 func_0208d26c(s32 a0) {
     return 0;
 }
 
-static inline void func_0208d0b4_inline(struct NNSSndSeqPlayer **a0, u32 a1, s32 a2) {
-    struct Unk02154350 *v1;
-    s16 i;
-
-    v1 = &data_02154350;
-    NNS_SndPlayerSetTrackVolume(a0, a1, a2);
-    for (i = 0; i < 0x10; i++) {
-        if ((u16) (1 << i) & a1) {
-            v1->mUnk_5c[i] = a2 << 0xc;
-        }
-    }
-}
-
 void func_0208d0b4(Vec3 *a0) {
     struct Unk02154350 *v1;
     struct NNSSndSeqPlayer **v2;
@@ -1055,7 +1029,7 @@ void func_0208d0b4(Vec3 *a0) {
     v4 = data_02129424[data_0215422c.mUnk_18].mUnk_05;
     if (v1->mUnk_28 != 0) {
         NNS_SndArcPlayerStartSeq(v2, v1->mUnk_26);
-        func_0208d0b4_inline(v2, 0xffff, 0x7f);
+        func_0208cab8_inline(v2, 0xffff, 0x7f);
         v1->mUnk_22 = 0x7f;
         if (data_0215422c.mUnk_1c != 0) {
             func_0208d540_inline2(0, 0);
@@ -1116,13 +1090,6 @@ s32 func_0208cf5c(s32 a0, s32 a1) {
 
 void func_0208cf44(s32 a0) {
     func_02070cec(&data_02154350.mUnk_04, a0);
-}
-
-static inline s32 func_0208cc84_inline(void) {
-    if (data_02154350.mUnk_04 != 0 || data_02154350.mUnk_2c != 0) {
-        return 1;
-    }
-    return 0;
 }
 
 static inline s32 func_0208cdac_inline(s32 a0, s32 a1) {

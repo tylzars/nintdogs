@@ -80,10 +80,6 @@ void func_021034d8(s32 a0, void *a1) {
     }
 }
 
-static inline s32 func_0210334c_inline(s32 a0, struct Unk02102d24W *a1) {
-    return (a1->mUnk_04 & ~0xf000) | a0;
-}
-
 void func_0210334c(s32 a0, void *a1) {
     struct CellLayer *v1;
     u16 v2;
@@ -130,7 +126,7 @@ void func_0210334c(s32 a0, void *a1) {
                 v10 <<= 0xc;
                 do {
                     v9++;
-                    v8->mUnk_04 = func_0210334c_inline(v10, v8);
+                    v8->mUnk_04 = func_02102d24_inline(v10, v8);
                     v8++;
                 } while (v9 < v7);
             }

@@ -22,10 +22,6 @@ void func_02102dd4(s32 a0, s32 a1, s32 a2) {
     data_02159eb4->mCellStates[a0][a1].mPriority = a2;
 }
 
-static inline s32 func_02102d24_inline(s32 a0, struct Unk02102d24W *a1) {
-    return (a1->mUnk_04 & ~0xf000) | a0;
-}
-
 struct Unk02102d24W *func_02102d24(s32 a0, s32 a1, s32 a2) {
     struct CellLayer *v1;
     s32 v2;

@@ -11,21 +11,11 @@
 #include "code_02074848.h"
 #include "code_020a54c0.h"
 
-static inline struct ItemObject *func_ov005_0215c9ac_inline(s32 a0) {
-    return a0 < 0 || gItemManager->mItemCount <= a0 ? 0 : gItemManager->mItems[a0];
-}
-
 static inline s32 func_ov005_0215c9ac_inline2(struct ItemObject *a0) {
     if (a0 && a0->mStatus.mCategory == 8) {
         return 1;
     }
     return 0;
-}
-
-static inline void func_ov005_0215c9ac_inline3(Vec3 *a0, s32 a1, s32 a2, s32 a3) {
-    a0->x = a1;
-    a0->y = a2;
-    a0->z = a3;
 }
 
 static inline s32 func_ov005_0215c9ac_inline4(Vec3 *a0, Vec3 *a1) {
@@ -36,12 +26,12 @@ static inline s32 func_ov005_0215c9ac_inline4(Vec3 *a0, Vec3 *a1) {
 
     v1 = data_02159e94;
     v2 = v1->mUnk_7a;
-    v3 = func_ov005_0215c9ac_inline(v2);
+    v3 = func_0202a9cc_inline3(v2);
     if (func_ov005_0215c9ac_inline2(v3) != 0 && (v1->mUnk_82.mFlags & 1) != 0) {
-        v3 = func_ov005_0215c9ac_inline(v2);
+        v3 = func_0202a9cc_inline3(v2);
         if (v3 && func_ov005_02165308(v3, a0) != 0) {
-            func_ov005_0215c9ac_inline3(&b0, NNS_G3dGlb.mCameraMtx.mRows[0].z, NNS_G3dGlb.mCameraMtx.mRows[1].z,
-                                        NNS_G3dGlb.mCameraMtx.mRows[2].z);
+            func_01ffb34c_inline5(&b0, NNS_G3dGlb.mCameraMtx.mRows[0].z, NNS_G3dGlb.mCameraMtx.mRows[1].z,
+                                  NNS_G3dGlb.mCameraMtx.mRows[2].z);
             VEC_Add(a0, &b0, a1);
             return 1;
         }
@@ -114,10 +104,10 @@ void func_ov005_0215c9ac(struct DogObject *a0) {
             v2 = 1;
         }
     }
-    func_ov005_0215c9ac_inline3(&b36, NNS_G3dGlb.mCameraMtx.mRows[0].x, NNS_G3dGlb.mCameraMtx.mRows[1].x,
-                                NNS_G3dGlb.mCameraMtx.mRows[2].x);
-    func_ov005_0215c9ac_inline3(&b48, NNS_G3dGlb.mCameraMtx.mRows[0].z, NNS_G3dGlb.mCameraMtx.mRows[1].z,
-                                NNS_G3dGlb.mCameraMtx.mRows[2].z);
+    func_01ffb34c_inline5(&b36, NNS_G3dGlb.mCameraMtx.mRows[0].x, NNS_G3dGlb.mCameraMtx.mRows[1].x,
+                          NNS_G3dGlb.mCameraMtx.mRows[2].x);
+    func_01ffb34c_inline5(&b48, NNS_G3dGlb.mCameraMtx.mRows[0].z, NNS_G3dGlb.mCameraMtx.mRows[1].z,
+                          NNS_G3dGlb.mCameraMtx.mRows[2].z);
     v27 = data_02159e94;
     v28 = v27->mUnk_86;
     func_01ff832c(func_ov005_0215c9ac_inline6(func_02028120(a0), v28 - 0x3c >> 3), &b48, &a0->mPos,

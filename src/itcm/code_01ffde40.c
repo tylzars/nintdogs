@@ -26,12 +26,6 @@
 #include "main/code_020c78f4.h"
 #include "main/code_020c9720.h"
 
-static inline void func_01ffe4a0_inline(Vec3 *a0, s32 a1, s32 a2, s32 a3) {
-    a0->x = a1;
-    a0->y = a2;
-    a0->z = a3;
-}
-
 static inline s64 func_01ffe4a0_inline2(const Vec3 *a0) {
     s64 v1;
     s32 v2;
@@ -53,12 +47,12 @@ void func_01ffe4a0(const MtxFx43 *a0, NNSG3dJntAnmResult *a1, NNSG3dJntAnmResult
     MtxFx33 v4;
     Vec3 v5;
 
-    func_01ffe4a0_inline(&v1, a0->mRows[0].x, a0->mRows[0].y, a0->mRows[0].z);
-    func_01ffe4a0_inline(&v2, a1->mRot.mRows[0].x, a1->mRot.mRows[0].y, a1->mRot.mRows[0].z);
+    func_01ffb34c_inline5(&v1, a0->mRows[0].x, a0->mRows[0].y, a0->mRows[0].z);
+    func_01ffb34c_inline5(&v2, a1->mRot.mRows[0].x, a1->mRot.mRows[0].y, a1->mRot.mRows[0].z);
     VEC_Subtract(&v2, &v1, &v3);
     func_01ff832c(a3, &v3, &v1, &v4.mRows[0]);
-    func_01ffe4a0_inline(&v1, a0->mRows[1].x, a0->mRows[1].y, a0->mRows[1].z);
-    func_01ffe4a0_inline(&v2, a1->mRot.mRows[1].x, a1->mRot.mRows[1].y, a1->mRot.mRows[1].z);
+    func_01ffb34c_inline5(&v1, a0->mRows[1].x, a0->mRows[1].y, a0->mRows[1].z);
+    func_01ffb34c_inline5(&v2, a1->mRot.mRows[1].x, a1->mRot.mRows[1].y, a1->mRot.mRows[1].z);
     VEC_Subtract(&v2, &v1, &v3);
     func_01ff832c(a3, &v3, &v1, &v4.mRows[1]);
     VEC_CrossProduct(&v4.mRows[0], &v4.mRows[1], &v4.mRows[2]);

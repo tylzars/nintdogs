@@ -106,17 +106,9 @@ void func_ov029_0215a2c4(void) {
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
 }
 
-static inline void func_ov029_0215a248_inline(struct Unk02006cb4 *a0) {
-    vu32 v1;
-
-    a0->mUnk_02 = 0;
-    v1 = 0xc0;
-    MIi_CpuClear32(v1, a0->mUnk_04, a0->mUnk_00 << 3);
-}
-
 void func_ov029_0215a248(void) {
-    func_ov029_0215a248_inline(data_ov029_0215a540->mUnk_18);
-    func_ov029_0215a248_inline(data_ov029_0215a540->mUnk_1c);
+    func_ov021_0215a1b0_inline(data_ov029_0215a540->mUnk_18);
+    func_ov021_0215a1b0_inline(data_ov029_0215a540->mUnk_1c);
     func_020edc68();
 }
 
@@ -143,8 +135,8 @@ s32 func_ov029_0215a0a0(void) {
     func_02003de8(0x1e);
     do {
         func_0200412c();
-        func_ov029_0215a248_inline(data_ov029_0215a540->mUnk_18);
-        func_ov029_0215a248_inline(data_ov029_0215a540->mUnk_1c);
+        func_ov021_0215a1b0_inline(data_ov029_0215a540->mUnk_18);
+        func_ov021_0215a1b0_inline(data_ov029_0215a540->mUnk_1c);
         func_020edc68();
         if (func_02003a00() != 0 && (u16) (gKeyState.mPressed & 8) != 0) {
             v1 = 0;

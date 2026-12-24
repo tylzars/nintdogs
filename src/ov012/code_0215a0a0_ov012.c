@@ -203,18 +203,10 @@ void func_ov012_0215a308(void) {
     }
 }
 
-static inline void func_ov012_0215a228_inline(struct Unk02006cb4 *a0) {
-    vu32 v1;
-
-    a0->mUnk_02 = 0;
-    v1 = 0xc0;
-    MIi_CpuClear32(v1, a0->mUnk_04, a0->mUnk_00 << 3);
-}
-
 static inline void func_ov012_0215a228_inline2(void) {
     func_020ca618(data_ov012_0215a7c0->mUnk_00);
-    func_ov012_0215a228_inline(data_ov012_0215a7c0->mUnk_1c);
-    func_ov012_0215a228_inline(data_ov012_0215a7c0->mUnk_20);
+    func_ov021_0215a1b0_inline(data_ov012_0215a7c0->mUnk_1c);
+    func_ov021_0215a1b0_inline(data_ov012_0215a7c0->mUnk_20);
     func_020edc68();
 }
 

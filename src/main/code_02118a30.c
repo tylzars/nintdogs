@@ -547,14 +547,10 @@ void func_02119fdc(struct Unk020ab798 *a0, Vec3 *a1) {
     func_020b15c0(a0, a1, a0->mUnk_214->mUnk_00->mUnk_0c);
 }
 
-static inline struct Unk020c3b7c *func_02119fa8_inline(struct ItemObject *a0) {
-    return a0->mWork;
-}
-
 void func_02119fa8(struct ItemObject *a0, struct Unk020b114c *a1, struct Unk020b114cB *a2) {
     struct Unk020c3b7cB *v1;
 
-    v1 = func_02119fa8_inline(a0)->mUnk_00;
+    v1 = func_020c48ec_inline(a0)->mUnk_00;
     func_020b114c(a0, a1, a2, v1->mUnk_04, v1->mUnk_10, 0);
 }
 
@@ -572,12 +568,6 @@ static inline void func_02119eb4_inline(s32 *a0) {
     a0[2] = -a0[2];
 }
 
-static inline void func_02119eb4_inline2(Vec3 *a0, s32 a1, s32 a2, s32 a3) {
-    a0->x = a1;
-    a0->y = a2;
-    a0->z = a3;
-}
-
 void func_02119eb4(struct ItemObject *a0) {
     Vec3 b0;
     Vec3 b1;
@@ -586,11 +576,11 @@ void func_02119eb4(struct ItemObject *a0) {
     if (a0->mStatus.mKind != 9) {
         return;
     }
-    func_02119eb4_inline2(&b0, a0->mMotion.mRotation.mRows[0].x, a0->mMotion.mRotation.mRows[0].y,
+    func_01ffb34c_inline5(&b0, a0->mMotion.mRotation.mRows[0].x, a0->mMotion.mRotation.mRows[0].y,
                           a0->mMotion.mRotation.mRows[0].z);
-    func_02119eb4_inline2(&b1, a0->mMotion.mRotation.mRows[1].x, a0->mMotion.mRotation.mRows[1].y,
+    func_01ffb34c_inline5(&b1, a0->mMotion.mRotation.mRows[1].x, a0->mMotion.mRotation.mRows[1].y,
                           a0->mMotion.mRotation.mRows[1].z);
-    func_02119eb4_inline2(&b2, a0->mMotion.mRotation.mRows[2].x, a0->mMotion.mRotation.mRows[2].y,
+    func_01ffb34c_inline5(&b2, a0->mMotion.mRotation.mRows[2].x, a0->mMotion.mRotation.mRows[2].y,
                           a0->mMotion.mRotation.mRows[2].z);
     func_02119eb4_inline((s32 *) &b0);
     func_02119eb4_inline((s32 *) &b2);
@@ -1066,7 +1056,7 @@ void func_02118db8(struct Unk020ab798 *a0, Vec3 *a1) {
 void func_02118d84(struct ItemObject *a0, struct Unk020b114c *a1, struct Unk020b114cB *a2) {
     struct Unk020c3b7cB *v1;
 
-    v1 = func_02119fa8_inline(a0)->mUnk_00;
+    v1 = func_020c48ec_inline(a0)->mUnk_00;
     func_020b114c(a0, a1, a2, v1->mUnk_04, v1->mUnk_10, 0);
 }
 

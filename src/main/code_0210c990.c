@@ -32,12 +32,6 @@
 
 struct Unk0210d3dcZ data_0214a008 = {{0, 0x334, 0x802}};
 
-static inline void func_0210d178_inline(Vec3 *a0, s32 a1) {
-    a0->x = a1;
-    a0->y = a1;
-    a0->z = a1;
-}
-
 static inline s32 func_0210d3dc_inline(s32 a0) {
     struct ItemManager *v1;
     s32 v2;

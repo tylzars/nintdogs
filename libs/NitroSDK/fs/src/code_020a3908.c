@@ -367,10 +367,6 @@ void func_020a3d38(void) {
     }
 }
 
-static inline struct Unk020a2428 *func_020a3cac_inline(struct Console *a0) {
-    return (struct Unk020a2428 *) a0->mSceneWork;
-}
-
 u16 *func_020a3cac(s32 a0, s32 a1) {
     struct Unk020a2428 *v1;
     u16 *v2;
@@ -378,7 +374,7 @@ u16 *func_020a3cac(s32 a0, s32 a1) {
     s32 v4;
     s32 v5;
 
-    v1 = func_020a3cac_inline(data_02159eb4);
+    v1 = func_0201d370_inline(data_02159eb4);
     v2 = 0;
     if (a0 != 0x30002) {
         return v2;
@@ -408,7 +404,7 @@ u16 *func_020a3c68(s32 a0, s32 a1) {
     struct Unk020a2428 *v1;
     u16 *v2;
 
-    v1 = func_020a3cac_inline(data_02159eb4);
+    v1 = func_0201d370_inline(data_02159eb4);
     v2 = 0;
     if (a0 == 0x30002) {
         v2 = a1 == 0 ? v1->mUnk_ec[v1->mUnk_0c].mUnk_00 : v1->mUnk_11c[v1->mUnk_10].mUnk_00;
@@ -474,10 +470,6 @@ s32 func_020a3b78(struct Unk020a2428 *a0, s32 a1) {
         a0->mUnk_10 = -1;
     }
     return v1;
-}
-
-static inline struct CellLayer *func_020a3908_inline(s32 a0) {
-    return &data_02159eb4->mLayers[a0];
 }
 
 void func_020a3908(struct Unk020a2428 *a0) {

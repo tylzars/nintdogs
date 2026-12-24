@@ -98,13 +98,6 @@ void func_020c3f04(struct Unk020ab798 *a0, Vec3 *a1) {
     func_020b15c0(a0, a1, a0->mUnk_214->mUnk_00->mUnk_0c);
 }
 
-static inline void func_020c3b7c_inline(s32 a0, Vec3 *a1) {
-    struct Unk02111fc4 *v1;
-
-    v1 = data_0215a070;
-    SPLManager_CreateEmitter(v1 ? v1->mUnk_00 : 0, a0, a1);
-}
-
 void func_020c3b7c(struct ItemObject *a0, struct Unk020b114c *a1, struct Unk020b114cB *a2) {
     struct Unk020c3b7c *v1;
     s32 v2;
@@ -118,46 +111,46 @@ void func_020c3b7c(struct ItemObject *a0, struct Unk020b114c *a1, struct Unk020b
         func_020dc1f4(a0->mStatus.mKind);
         switch (a0->mStatus.mKind) {
             case 0x1d:
-                func_020c3b7c_inline(0x51, &b8);
-                func_020c3b7c_inline(0x50, &b8);
+                func_020c2648_inline(0x51, &b8);
+                func_020c2648_inline(0x50, &b8);
                 break;
             case 0x1e:
-                func_020c3b7c_inline(0x48, &b8);
-                func_020c3b7c_inline(0x52, &b8);
+                func_020c2648_inline(0x48, &b8);
+                func_020c2648_inline(0x52, &b8);
                 break;
             case 0x1f:
-                func_020c3b7c_inline(0x53, &b8);
-                func_020c3b7c_inline(0x54, &b8);
+                func_020c2648_inline(0x53, &b8);
+                func_020c2648_inline(0x54, &b8);
                 break;
             case 0x20:
-                func_020c3b7c_inline(0x55, &b8);
-                func_020c3b7c_inline(0x56, &b8);
+                func_020c2648_inline(0x55, &b8);
+                func_020c2648_inline(0x56, &b8);
                 break;
         }
         switch (v1->mUnk_08) {
             case 0:
-                func_020c3b7c_inline(0x79, &b8);
+                func_020c2648_inline(0x79, &b8);
                 break;
             case 1:
-                func_020c3b7c_inline(0x60, &b8);
+                func_020c2648_inline(0x60, &b8);
                 break;
             case 2:
-                func_020c3b7c_inline(0x5f, &b8);
-                func_020c3b7c_inline(0x5e, &b8);
+                func_020c2648_inline(0x5f, &b8);
+                func_020c2648_inline(0x5e, &b8);
                 break;
             case 3:
-                func_020c3b7c_inline(0x5d, &b8);
+                func_020c2648_inline(0x5d, &b8);
                 break;
             case 4:
-                func_020c3b7c_inline(0x5c, &b8);
-                func_020c3b7c_inline(0x5a, &b8);
+                func_020c2648_inline(0x5c, &b8);
+                func_020c2648_inline(0x5a, &b8);
                 break;
             case 5:
-                func_020c3b7c_inline(0x5b, &b8);
-                func_020c3b7c_inline(0x59, &b8);
+                func_020c2648_inline(0x5b, &b8);
+                func_020c2648_inline(0x59, &b8);
                 break;
             case 6:
-                func_020c3b7c_inline(0x58, &b8);
+                func_020c2648_inline(0x58, &b8);
                 break;
         }
         func_020c9bf0(func_020a5fcc(), &a0->mMotion.mPos, (Vec3 *) b20);

@@ -4,35 +4,6 @@
 #include "main/code_020208f4.h"
 #include "code_020142a4.h"
 
-static inline s32 func_020526c4_inline2(struct DogObject *a0, struct DogObject *a1, s32 a2, s32 a3, s32 a4) {
-    if ((func_0204469c() & a2) == 0) {
-        return func_0202fa5c(a0);
-    }
-    if ((u32) ((s8) (a0->mConditionKind - 4) & 0xff) <= 1 || (u32) ((s8) (a1->mConditionKind - 4) & 0xff) <= 1) {
-        return 0;
-    }
-    func_02035fcc(a0, (s16) (s32) a1->mDogIndex);
-    func_0203e5e8(a0, a3);
-    func_02035fcc(a1, (s16) (s32) a0->mDogIndex);
-    func_0202706c(a1, a4);
-    return 1;
-}
-
-static inline s32 func_020526c4_inline3(struct DogObject *a0) {
-    struct DogObject *v7;
-
-    v7 = func_02036258(a0);
-    if ((func_0204469c() & 0x10) == 0) {
-        return func_0202fa5c(a0);
-    }
-    if (!v7) {
-        return 0;
-    }
-    a0->mUnk_484 = func_02027884(a0, v7);
-    func_0203e5e8(a0, 0x295);
-    return 1;
-}
-
 s32 func_020526c4(struct DogObject *a0, struct DogObject *a1) {
     s32 v1;
     s32 v2;

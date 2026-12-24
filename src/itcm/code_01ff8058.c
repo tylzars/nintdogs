@@ -84,10 +84,6 @@ void func_01ff8894(MtxFx43 *a0, MtxFx43 *a1, Vec3 *a2) {
     a2->z = a1->mRows[3].z + DOT3_FIXED12(v3, a1->mRows[0].z, v2, a1->mRows[1].z, v1, a1->mRows[2].z);
 }
 
-static inline s32 func_01ff86bc_inline2(s64 a0, s64 a1) {
-    return (s32) ((a0 * a1 + 0x800) >> 12);
-}
-
 static inline void func_01ff86bc_inline(const Vec3 *a0, const Vec3 *a1, Vec3 *a2, s32 a3) {
     a2->x = a0->x + func_01ff86bc_inline2(a1->x - a0->x, a3);
     a2->y = a0->y + func_01ff86bc_inline2(a1->y - a0->y, a3);

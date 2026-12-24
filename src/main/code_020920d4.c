@@ -20,13 +20,6 @@
 #include "code_02089c24.h"
 #include "code_020a54c0.h"
 
-static inline s32 func_020920d4_inline(void) {
-    if (data_02154350.mUnk_04 != 0 || data_02154350.mUnk_2c != 0) {
-        return 1;
-    }
-    return 0;
-}
-
 static inline void func_020920d4_inline2(s32 a0) {
     s16 v1;
     void *v2;
@@ -155,7 +148,7 @@ void func_020920d4(void *a0, s16 *a1) {
     if (func_020969e4() == -0xb) {
         return;
     }
-    if (func_020920d4_inline()) {
+    if (func_0208cc84_inline()) {
         return;
     }
     v2 = *(a1);

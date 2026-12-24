@@ -874,12 +874,6 @@ void func_020b382c(struct Unk020b8774B *a0, struct Motion *a1, s32 a2, s32 a3) {
     a0->mUnk_24 = (s32) (((s64) v14 * 0x1680000 + 0x80000) >> 20);
 }
 
-static inline void func_020b3708_inline(Vec3 *a0) {
-    if ((s64) a0->x * a0->x + (s64) a0->y * a0->y + (s64) a0->z * a0->z >= data_02124d24) {
-        func_02006a20(a0, a0);
-    }
-}
-
 void func_020b3708(struct Unk020b8774B *a0, struct Unk020b35b4 *a1) {
     Vec3 b0;
     Vec3 b12;

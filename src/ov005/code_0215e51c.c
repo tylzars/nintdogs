@@ -7,17 +7,10 @@
 #include "ov005/code_02164b18.h"
 #include "code_02074848.h"
 
-static inline struct ItemObject *func_ov005_0215e51c_inline(s32 a0) {
-    if (a0 < 0 || gItemManager->mItemCount <= a0) {
-        return 0;
-    }
-    return gItemManager->mItems[a0];
-}
-
 static inline s32 func_ov005_0215e51c_inline2(s32 a0) {
     struct ItemObject *v0;
 
-    v0 = func_ov005_0215e51c_inline(a0);
+    v0 = func_02035c9c_inline(a0);
     if (v0 != 0 && v0->mStatus.mCategory == 8) {
         return 1;
     }
@@ -34,7 +27,7 @@ static inline s32 func_ov005_0215e51c_inline3(Vec3 *a0, Vec3 *a1) {
     v0 = data_02159e94;
     v2 = v0->mUnk_7a;
     if (func_ov005_0215e51c_inline2(v2) != 0 && (v0->mUnk_82.mFlags & 1) != 0) {
-        v1 = func_ov005_0215e51c_inline(v2);
+        v1 = func_02035c9c_inline(v2);
         if (v1 != 0 && func_ov005_02165308(v1, a0) != 0) {
             b0.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
             b0.y = NNS_G3dGlb.mCameraMtx.mRows[1].z;
@@ -46,17 +39,13 @@ static inline s32 func_ov005_0215e51c_inline3(Vec3 *a0, Vec3 *a1) {
     return 0;
 }
 
-static inline s32 func_ov005_0215e51c_inline4(s64 a0, s64 a1) {
-    return (s32) ((a0 * a1 + 0x800) >> 12);
-}
-
 static inline s32 func_ov005_0215e51c_inline5(struct DogObject *a0, Vec3 *a1, Vec3 *a2, Vec3 *a3, s32 a4) {
     s32 v0;
     s32 v1;
 
     v0 = func_02028120(a0);
     v1 = func_02028120(a0);
-    return func_0200b890(a1, a2, a3) < func_ov005_0215e51c_inline4(MUL_FIXED12_ROUNDED_S64(v1, v0), a4);
+    return func_0200b890(a1, a2, a3) < func_01ff86bc_inline2(MUL_FIXED12_ROUNDED_S64(v1, v0), a4);
 }
 
 s32 func_ov005_0215e51c(struct DogObject *a0, s32 a1) {

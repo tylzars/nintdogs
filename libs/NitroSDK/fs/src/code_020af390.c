@@ -40,25 +40,6 @@ const u8 data_0212bfcc[16] = "joint05";
 const u8 data_0212bfbc[16] = "joint08";
 const u8 data_0212c04c[16] = "joint10";
 
-static inline s32 func_020afc84_inline(struct ItemObject *a0, s32 a1, Vec3 *a2) {
-    s32 v1;
-
-    v1 = a0->mMotion.mPos.y;
-    if (v1 < a1) {
-        a2->y = a2->y + (a1 - v1);
-        return 1;
-    }
-    return 0;
-}
-
-static inline void func_020afc84_inline2(void *a0, s32 a1) {
-    s32 *v1 = a0;
-
-    v1[0] = a1;
-    v1[1] = a1;
-    v1[2] = a1;
-}
-
 s32 func_020afc84(struct ItemObject *a0, s32 a1, void *a2, void *a3, s32 a4, void (*a5)(), void (*a6)(), void (*a7)(),
                   s32 (*a8)(), void (*a9)()) {
     s16 v7;

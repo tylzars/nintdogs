@@ -114,10 +114,6 @@ static inline void func_020fd6e4_inline(u16 *a0, s32 a1, s32 a2, u16 a3) {
     }
 }
 
-static inline struct CellLayer *func_020fd6e4_inline2(s32 a0) {
-    return &data_02159eb4->mLayers[a0];
-}
-
 void func_020fd6e4(struct Unk020fd7f4 *a0, s32 a1, s32 a2) {
     struct Console *v1;
     struct BgImage *v2;
@@ -133,7 +129,7 @@ void func_020fd6e4(struct Unk020fd7f4 *a0, s32 a1, s32 a2) {
     u16 *v12;
 
     v1 = data_02159eb4;
-    v2 = &func_020fd6e4_inline2(2)->mBgImage;
+    v2 = &func_020a3908_inline(2)->mBgImage;
     v3 = RectTableGetEntry(v1->mLayers[2].mRects, a1);
     v4 = v3->mAxisX.mPosition;
     v5 = v3->mAxisY.mPosition;
@@ -145,25 +141,6 @@ void func_020fd6e4(struct Unk020fd7f4 *a0, s32 a1, s32 a2) {
     v2->mTransferPending = 1;
 }
 
-static inline void func_020fd5f4_inline(struct Unk020fd7f4 *a0) {
-    s32 v1;
-    struct Unk020fc804 *v2;
-    s32 v3;
-
-    v1 = a0->mUnk_08;
-    v2 = a0->mUnk_38;
-    v3 = 0;
-    do {
-        if (v2->mUnk_02 == 0) {
-            v2->mUnk_00 = v1;
-            v2->mUnk_02 = 5;
-            break;
-        }
-        v3++;
-        v2++;
-    } while (v3 < 0xa);
-}
-
 void func_020fd5f4(struct Unk020fd7f4 *a0) {
     s32 v5;
     s32 v6;
@@ -171,7 +148,7 @@ void func_020fd5f4(struct Unk020fd7f4 *a0) {
 
     func_020f4e60();
     func_020fd6e4(a0, a0->mUnk_08, 1);
-    func_020fd5f4_inline(a0);
+    func_020fcc54_inline(a0);
     v5 = a0->mUnk_874 - 1;
     if (a0->mUnk_30 < v5) {
         v7 = a0->mUnk_0c;
@@ -298,25 +275,25 @@ void func_020fcfac(struct Unk020fd7f4 *a0, s32 a1, s32 a2) {
         case 0x20:
             func_020f4e60();
             func_020fd6e4(a0, a0->mUnk_08, 1);
-            func_020fd5f4_inline(a0);
+            func_020fcc54_inline(a0);
             func_020fd4c8(a0, data_02146c4c);
             break;
         case 0x2b:
             func_020f4e60();
             func_020fd6e4(a0, a0->mUnk_08, 1);
-            func_020fd5f4_inline(a0);
+            func_020fcc54_inline(a0);
             func_020fd4c8(a0, data_02146aec);
             break;
         case 0x36:
             func_020f4e60();
             func_020fd6e4(a0, a0->mUnk_08, 1);
-            func_020fd5f4_inline(a0);
+            func_020fcc54_inline(a0);
             func_020fd4c8(a0, data_02146b94);
             break;
         case 7:
             if (a0->mUnk_30 != 0) {
                 func_020fd6e4(a0, a0->mUnk_08, 1);
-                func_020fd5f4_inline(a0);
+                func_020fcc54_inline(a0);
                 func_020f4e60();
                 a0->mUnk_30 = a0->mUnk_30 - 1;
                 data_02145394[a0->mUnk_30] = 0;

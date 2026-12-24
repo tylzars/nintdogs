@@ -985,3 +985,47 @@ extern struct Unk0214cf5cB *data_0214cf5c;
 extern struct Unk020062a4Z data_0214d5e0;
 extern struct TouchState gTouchState;
 extern struct Unk0214d628B *data_0214d628;
+
+#include "main/code_020cba04.h"
+
+void MIi_CpuClear32(u32 a0, void *a1, u32 a2);
+
+static inline void func_ov021_0215a1b0_inline(struct Unk02006cb4 *a0) {
+    vu32 v1;
+
+    a0->mUnk_02 = 0;
+    v1 = 0xc0;
+    MIi_CpuClear32(v1, a0->mUnk_04, a0->mUnk_00 << 3);
+}
+
+static inline void func_020cc168_inline(struct Unk020cbf5c *a0) {
+    s32 i;
+    u32 j;
+
+    a0->mUnk_08 = 0;
+    a0->mUnk_1a = 1;
+    a0->mUnk_0c = 0x1e;
+    a0->mUnk_10 = 0;
+    a0->mUnk_14 = 1;
+    a0->mUnk_04 = data_02130da4[5];
+    for (i = 0; i < a0->mUnk_58; i++) {
+        a0->mUnk_5a[i] = 0;
+    }
+    a0->mUnk_58 = 0;
+    a0->mUnk_34 = 0;
+    for (j = 0; j < 2; j++) {
+        a0->mUnk_38[j] = 0;
+    }
+}
+
+static inline struct Unk020f4f70 *func_020f6d34_inline(struct Console *a0) {
+    return (struct Unk020f4f70 *) a0->mSceneWork;
+}
+
+static inline struct Unk020a2428 *func_0201d370_inline(struct Console *a0) {
+    return (struct Unk020a2428 *) a0->mSceneWork;
+}
+
+static inline struct Unk02106454X *func_020e9868_inline(struct Console *a0) {
+    return (struct Unk02106454X *) a0->mSceneWork;
+}

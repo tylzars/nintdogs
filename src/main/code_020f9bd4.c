@@ -45,10 +45,6 @@
 #include "main/code_02103658.h"
 #include "screen_data_unpack.h"
 
-static inline struct Unk020f4f70 *func_020f9c9c_inline(struct Console *a0) {
-    return (struct Unk020f4f70 *) a0->mSceneWork;
-}
-
 void func_020f9c9c(void) {
     struct Console *v1;
     struct Unk020f4f70 *v2;
@@ -57,7 +53,7 @@ void func_020f9c9c(void) {
     s32 v5;
 
     v1 = data_02159eb4;
-    v2 = func_020f9c9c_inline(v1);
+    v2 = func_020f6d34_inline(v1);
     v3 = &v2->mUnk_254;
     if (v2->mUnk_240 == 0) {
         return;

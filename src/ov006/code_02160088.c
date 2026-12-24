@@ -39,10 +39,6 @@
 #include "sin_cos_table.h"
 #include "code_020852e0.h"
 
-static inline s32 func_ov006_02161f1c_inline(s64 a0, s64 a1) {
-    return (s32) ((a0 * a1 + 0x800) >> 12);
-}
-
 char *data_ov006_02163eb8 = "NAG";
 
 static inline void func_ov006_0216029c_inline(struct Unkov006_0216029cB *a0) {

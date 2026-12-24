@@ -29,12 +29,6 @@
 #include "code_020bd3bc.h"
 #include "itcm/code_01ffab98.h"
 
-static inline void func_020bd108_inline(Vec3 *a0, s32 a1, s32 a2, s32 a3) {
-    a0->x = a1;
-    a0->y = a2;
-    a0->z = a3;
-}
-
 void func_020bd200(struct Unk020bd200 *a0, struct Unk020a561c *a1) {
     s32 v1;
     struct Unk020b8774B b0;
@@ -76,8 +70,8 @@ void func_020bd108(struct Unk020bcfb0 *a0, struct Unk0207d42cB **a1, s32 a2, s32
     a0->mUnk_0c = func_020038a8(a1, (a2 << 2));
     a0->mUnk_00 = a2;
     for (i = 0; i < a2; i++) {
-        func_020bd108_inline(&a0->mUnk_04[i], 0, -i * a3, 0);
-        func_020bd108_inline(&a0->mUnk_08[i], 0, 0, 0);
+        func_01ffb34c_inline5(&a0->mUnk_04[i], 0, -i * a3, 0);
+        func_01ffb34c_inline5(&a0->mUnk_08[i], 0, 0, 0);
         a0->mUnk_0c[i] = 0;
     }
     a0->mUnk_14 = 0;
@@ -88,8 +82,8 @@ void func_020bd080(struct Unk020bcfb0 *a0, Vec3 *a1) {
     s32 i;
 
     for (i = 0; i < a0->mUnk_00; i++) {
-        func_020bd108_inline(&a0->mUnk_04[i], a1->x, a1->y - i * a0->mUnk_18, a1->z);
-        func_020bd108_inline(&a0->mUnk_08[i], 0, 0, 0);
+        func_01ffb34c_inline5(&a0->mUnk_04[i], a1->x, a1->y - i * a0->mUnk_18, a1->z);
+        func_01ffb34c_inline5(&a0->mUnk_08[i], 0, 0, 0);
     }
 }
 

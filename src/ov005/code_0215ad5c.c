@@ -237,13 +237,6 @@ void func_ov005_0215b14c(struct DogObject *a0) {
     func_ov005_0215b238(a0, &a0->mUnk_378, 0x1004);
 }
 
-static inline struct ItemObject *func_ov005_0215af78_inline(s32 a0) {
-    if (a0 < 0 || gItemManager->mItemCount <= a0) {
-        return 0;
-    }
-    return gItemManager->mItems[a0];
-}
-
 void func_ov005_0215af78(struct DogObject *a0) {
     s32 v1;
     s32 v2;
@@ -279,7 +272,7 @@ void func_ov005_0215af78(struct DogObject *a0) {
     b24.y = NNS_G3dGlb.mCameraMtx.mRows[1].z;
     b24.z = NNS_G3dGlb.mCameraMtx.mRows[2].z;
     v7 = data_02159e94;
-    v10 = func_ov005_0215af78_inline(v7->mUnk_7a);
+    v10 = func_02035c9c_inline(v7->mUnk_7a);
     if (v10 && v10->mStatus.mCategory == 9 && v10->mStatus.mState == 3) {
         v11 = 1;
     } else {
@@ -341,7 +334,7 @@ void func_ov005_0215ad5c(struct DogObject *a0) {
     b12.y = NNS_G3dGlb.mCameraMtx.mRows[1].z;
     b12.z = NNS_G3dGlb.mCameraMtx.mRows[2].z;
     v9 = data_02159e94;
-    v12 = func_ov005_0215af78_inline(v9->mUnk_7a);
+    v12 = func_02035c9c_inline(v9->mUnk_7a);
     if (v12 && v12->mStatus.mCategory == 9 && v12->mStatus.mState == 3) {
         v13 = 1;
     } else {

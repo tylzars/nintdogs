@@ -37,20 +37,6 @@
 #include "main/code_0211a140.h"
 #include "main/code_0211a420.h"
 
-static inline void func_0211b548_inline3(s32 a0, s32 a1, s32 a2, s32 a3) {
-    reg_G2S_DB_WIN1H = (u16) (((a0 << 8) & 0xff00) | (a2 & 0xff));
-    reg_G2S_DB_WIN1V = (u16) (((a1 << 8) & 0xff00) | (a3 & 0xff));
-}
-
-static inline void func_0211b548_inline2(s32 a0, s32 a1, s32 a2, s32 a3) {
-    reg_G2S_DB_WIN0H = (u16) (((a0 << 8) & 0xff00) | (a2 & 0xff));
-    reg_G2S_DB_WIN0V = (u16) (((a1 << 8) & 0xff00) | (a3 & 0xff));
-}
-
-static inline void func_0211b548_inline(s32 a0, s32 a1) {
-    reg_G2S_DB_BG1OFS = (a0 & 0x1ff) | (0x1ff0000 & (a1 << 0x10));
-}
-
 void func_0211b548(struct Unk0211bed4V *a0) {
     s32 v1;
     s32 v2;
@@ -73,7 +59,7 @@ void func_0211b548(struct Unk0211bed4V *a0) {
     reg_G2S_DB_WININ = (u32) ((reg_G2S_DB_WININ & ~0x3f) | 0x1f) | 0x20;
     reg_G2S_DB_WININ = (u32) ((reg_G2S_DB_WININ & ~0x3f00) | 0x1f00) | 0x2000;
     reg_G2S_DB_WINOUT = (u32) ((reg_G2S_DB_WINOUT & ~0x3f) | 0x1d) | 0x20;
-    func_0211b548_inline2(0x0, a0->mUnk_0c >> 0xc, 0x96, 0xc0);
+    func_02105ac0_inline2(0x0, a0->mUnk_0c >> 0xc, 0x96, 0xc0);
     func_0211b548_inline3(0x64, a0->mUnk_0c >> 0xc, 0x0, 0xc0);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0xe000) | 0x6000;
 }

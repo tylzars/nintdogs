@@ -175,24 +175,6 @@ void func_020458ac(struct DogObject *a0) {
     }
 }
 
-static inline s32 func_0204573c_inline(struct DogObject *a0, struct DogObject *a1) {
-    if (func_02028714(a0, 0, 1) != 0) {
-        return 1;
-    }
-    if (func_0203560c(a0, 0) != 0) {
-        return 1;
-    }
-    if (func_020354a8(a0, 0) != 0) {
-        return 1;
-    }
-    if (a1) {
-        return 0;
-    }
-    func_0202f9a0(a0);
-    func_02035fd8(a0);
-    return 1;
-}
-
 void func_0204573c(struct DogObject *a0) {
     struct DogObject *v1;
     struct DogObject *v3;

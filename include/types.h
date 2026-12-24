@@ -114,3 +114,71 @@ typedef struct Vec4 {
 
 // The fraction bits of a 12-bit fixed-point number.
 #define FIXED12_FRACTION_MASK 0xfff
+
+static inline void func_01ffb34c_inline5(Vec3 *a0, s32 a1, s32 a2, s32 a3) {
+    a0->x = a1;
+    a0->y = a2;
+    a0->z = a3;
+}
+
+static inline s32 func_01ff9600_inline(s32 a0, s32 a1) {
+    return MUL_FIXED12_ROUNDED(a0, a1);
+}
+
+static inline s32 func_01ff86bc_inline2(s64 a0, s64 a1) {
+    return (s32) ((a0 * a1 + 0x800) >> 12);
+}
+
+static inline s32 func_020208f4_inline8(s32 v1) {
+    return v1 > 0 ? v1 : -v1;
+}
+
+static inline s32 func_01ffb34c_inline15(s32 a0, s32 a1) {
+    return MUL_FIXED12_ROUNDED_S64(a0, a1);
+}
+
+static inline void func_020a47d0_inline(vu16 *a0, s32 a1, BOOL a2) {
+    u32 v1;
+
+    v1 = (*a0 & ~0x3f) | a1;
+    if (a2) {
+        v1 |= 0x20;
+    }
+    *a0 = v1;
+}
+
+static inline void func_020afc84_inline2(void *a0, s32 a1) {
+    s32 *v1 = a0;
+
+    v1[0] = a1;
+    v1[1] = a1;
+    v1[2] = a1;
+}
+
+static inline void func_0210d178_inline(Vec3 *a0, s32 a1) {
+    a0->x = a1;
+    a0->y = a1;
+    a0->z = a1;
+}
+
+static inline void func_0211576c_inline2(Vec3 *a0, s32 a1) {
+    a0->x = MUL_FIXED12_ROUNDED(a0->x, a1);
+    a0->y = MUL_FIXED12_ROUNDED(a0->y, a1);
+    a0->z = MUL_FIXED12_ROUNDED(a0->z, a1);
+}
+
+static inline s64 func_020b9384_inline(const Vec3 *a0) {
+    return SQUARE_SUM3(a0->x, a0->y, a0->z);
+}
+
+static inline s32 func_020c2fec_inline2(s32 a0) {
+    return (s32) (((s64) a0 * 0xb60b60b60bLL + 0x80000000000) >> 44);
+}
+
+static inline s32 func_020387f0_inline2(s32 a0) {
+    return MUL_FIXED12_ROUNDED_S64(a0, a0);
+}
+
+static inline s32 func_020b89fc_inline2(s32 a0, s32 a1, s32 a2) {
+    return a0 + MUL_FIXED12_ROUNDED(a2, a1 - a0);
+}

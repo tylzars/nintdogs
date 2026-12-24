@@ -38,13 +38,6 @@ char data_0213ef20[] = "/FrisbeeOpening1.dgc";
 char data_0213ef50[] = "/DogShowOpening1.dgc";
 char data_0213ef68[] = "/DogShowOpening2.dgc";
 
-static inline struct ItemObject *func_020bc45c_inline(s32 a0) {
-    if (a0 < 0 || gItemManager->mItemCount <= a0) {
-        return 0;
-    }
-    return gItemManager->mItems[a0];
-}
-
 void func_020bc3a4(struct Unk02155638 *a0) {
     func_020bae34(a0);
     if (func_020a5dcc() == 6) {
@@ -160,7 +153,7 @@ void func_020bc004(struct Unk020b89fc *a0, s32 a1, s32 a2, s32 a3) {
     struct ItemObject *v3;
     s32 v4;
 
-    v3 = func_020bc45c_inline(data_02159e94->mUnk_7a);
+    v3 = func_02035c9c_inline(data_02159e94->mUnk_7a);
     v4 = func_020b28d8();
     if (v3->mStatus.mState == 2 || v3->mStatus.mState == 3 || v3->mStatus.mState == 6) {
         func_020b95d0(a0, 0x10, -1, 0);
@@ -190,7 +183,7 @@ void func_020bbd7c(struct Unk020b89fc *a0, s32 a1, s32 a2) {
     s32 v4;
     s32 v5;
 
-    v3 = func_020bc45c_inline(data_02159e94->mUnk_7a);
+    v3 = func_02035c9c_inline(data_02159e94->mUnk_7a);
     v4 = func_020b28d8();
     if ((u16) (s16) (v3->mStatus.mState - 2) <= 1) {
         data_0213ef18[1] = 0;

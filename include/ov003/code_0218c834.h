@@ -229,3 +229,45 @@ extern u16 data_ov003_0219881c[];
 s32 func_ov003_021985b0(struct DogObject *a0, struct ItemObject *a1, s32 a2);
 s32 func_ov003_021986f8(struct DogObject *a0);
 s32 func_ov003_02198730(struct DogObject *a0, struct ItemObject *a1);
+
+#include "main/code_020208f4.h"
+#include "ov003/code_02182a64.h"
+
+static inline s32 func_0200e3f4_inline(struct DogObject *a0) {
+    struct ItemObject *v1;
+    s32 v2;
+    s32 v3;
+    s32 v4;
+
+    v1 = func_020350fc(a0);
+    if (v1) {
+        func_0203e5ac(a0, 2, 1);
+        v2 = v1->mStatus.mState;
+        switch (v2) {
+            case 4:
+                v3 = a0->mConditionKind;
+                if (v3 != 5 && v3 != 4) {
+                    a0->mUnk_948 = 1;
+                }
+                break;
+            case 7:
+                v4 = a0->mConditionKind;
+                if (v4 != 5 && v4 != 4) {
+                    a0->mUnk_948 = 8;
+                }
+                break;
+        }
+        return func_ov003_02196338(a0);
+    }
+    return 0;
+}
+
+static inline void func_ov003_02182974_inline(struct DogObject *a0, s32 a1, s32 a2) {
+    s32 v1;
+
+    if (a0->mStateFrames == 0x50) {
+        func_0203e5ac(a0, 1, 0);
+    }
+    v1 = a0->mStateFrames > 0x64;
+    func_ov003_02182bf8(a0, a1, a2, 0, v1);
+}

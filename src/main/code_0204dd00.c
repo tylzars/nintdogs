@@ -8,24 +8,20 @@
 #include "itcm/code_01ff8058.h"
 #include "sin_cos_table.h"
 
-static inline s32 func_0204dd00_inline(s32 a0, s32 a1) {
-    return MUL_FIXED12_ROUNDED(a0, a1);
-}
-
 static inline s16 func_0204dd00_inline2(struct DogObject *a0, void *a1) {
     Vec3 b0;
 
     func_02027658(a1, &b0);
-    return func_0204dd00_inline((b0.x - a0->mPos.x), a0->mSideAxis.x) +
-               func_0204dd00_inline((b0.z - a0->mPos.z), a0->mSideAxis.z) <=
+    return func_01ff9600_inline((b0.x - a0->mPos.x), a0->mSideAxis.x) +
+               func_01ff9600_inline((b0.z - a0->mPos.z), a0->mSideAxis.z) <=
            0;
 }
 
 static inline s32 func_0204dd00_inline3(struct DogObject *a0) {
-    if (a0->mLookTargetPos.y > func_0204dd00_inline(func_02028120(a0), 0x300c)) {
+    if (a0->mLookTargetPos.y > func_01ff9600_inline(func_02028120(a0), 0x300c)) {
         return 2;
     }
-    if (a0->mLookTargetPos.y > func_0204dd00_inline(func_02028120(a0), 0x2008)) {
+    if (a0->mLookTargetPos.y > func_01ff9600_inline(func_02028120(a0), 0x2008)) {
         return 1;
     }
     return 0;
@@ -64,25 +60,25 @@ void func_0204dd00(struct DogObject *a0, void *a1, s32 a2, s32 a3, s32 a4) {
             func_02027680(a1, &b2);
             v1 = b0.x - a0->mPos.x;
             v2 = b0.z - a0->mPos.z;
-            v3 = func_0204dd00_inline(v1, v1) + func_0204dd00_inline(v2, v2);
-            v4 = func_0204dd00_inline(func_02028120(a1), 0x2000);
+            v3 = func_01ff9600_inline(v1, v1) + func_01ff9600_inline(v2, v2);
+            v4 = func_01ff9600_inline(func_02028120(a1), 0x2000);
             if (!func_0204dd00_inline2(a0, a1)) {
-                v1 += func_0204dd00_inline(b1.x, v4);
-                v2 += func_0204dd00_inline(b1.z, v4);
+                v1 += func_01ff9600_inline(b1.x, v4);
+                v2 += func_01ff9600_inline(b1.z, v4);
             } else {
-                v1 -= func_0204dd00_inline(b1.x, v4);
-                v2 -= func_0204dd00_inline(b1.z, v4);
+                v1 -= func_01ff9600_inline(b1.x, v4);
+                v2 -= func_01ff9600_inline(b1.z, v4);
             }
             v5 = func_02028114(a0) * 9;
             if (v3 > v5) {
                 v6 = FX_Atan2Idx(v1, v2);
-                a0->mVelocity.x += func_0204dd00_inline(
-                    func_0204dd00_inline((data_02124e64[(v6 >> 4) * 2] * (s16) 3), func_02028114(a0)), 0x29);
-                a0->mVelocity.z += func_0204dd00_inline(
-                    func_0204dd00_inline((data_02124e64[(v6 >> 4) * 2 + 1] * (s16) 3), func_02028114(a0)), 0x29);
+                a0->mVelocity.x += func_01ff9600_inline(
+                    func_01ff9600_inline((data_02124e64[(v6 >> 4) * 2] * (s16) 3), func_02028114(a0)), 0x29);
+                a0->mVelocity.z += func_01ff9600_inline(
+                    func_01ff9600_inline((data_02124e64[(v6 >> 4) * 2 + 1] * (s16) 3), func_02028114(a0)), 0x29);
             } else {
-                a0->mVelocity.x += func_0204dd00_inline(v1, 0x29);
-                a0->mVelocity.z += func_0204dd00_inline(v2, 0x29);
+                a0->mVelocity.x += func_01ff9600_inline(v1, 0x29);
+                a0->mVelocity.z += func_01ff9600_inline(v2, 0x29);
             }
             func_02039128(a0);
             func_01ff832c(-0x4000, &b2, &a0->mPos, &a0->mFaceTargetPos);
@@ -155,7 +151,7 @@ void func_0204dd00(struct DogObject *a0, void *a1, s32 a2, s32 a3, s32 a4) {
                     break;
             }
         }
-        if (v9 < func_0204dd00_inline(func_02028120(a0), 0x300c)) {
+        if (v9 < func_01ff9600_inline(func_02028120(a0), 0x300c)) {
             a0->mLookMode = 16;
         } else {
             a0->mLookMode = 7;

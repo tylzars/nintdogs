@@ -258,13 +258,6 @@ static inline s32 func_0204c904_inline(s32 a0) {
     return 0;
 }
 
-static inline s32 func_0204c904_inline2(s32 a0) {
-    if (a0 >= 0x259 && a0 <= 0x25f) {
-        return 1;
-    }
-    return 0;
-}
-
 static inline s32 func_0204c904_inline3(struct DogObject *a0) {
     s32 v1;
 
@@ -272,7 +265,7 @@ static inline s32 func_0204c904_inline3(struct DogObject *a0) {
     if (func_0204c904_inline(v1)) {
         return 1;
     }
-    if (func_0204c904_inline2(v1)) {
+    if (func_0204b020_inline2(v1)) {
         if (func_0204c904_inline(a0->mPrevState)) {
             return 1;
         }

@@ -61,19 +61,11 @@ s32 data_02140bcc = 0xa000;
 
 s32 data_02140c10 = 0xa000;
 
-static inline s32 func_020c2fec_mul(s32 a0, s32 a1) {
-    return MUL_FIXED12_ROUNDED(a0, a1);
-}
-
 static inline s32 func_020c2fec_inline(s32 a0, s32 a1) {
     s32 v1;
 
     v1 = ((s32) rand() << 12) / 0x7fff;
-    return a0 + func_020c2fec_mul(a1 - a0, v1);
-}
-
-static inline s32 func_020c2fec_inline2(s32 a0) {
-    return (s32) (((s64) a0 * 0xb60b60b60bLL + 0x80000000000) >> 44);
+    return a0 + func_01ff9600_inline(a1 - a0, v1);
 }
 
 void func_020c2fec(struct Unk020c2d2c *a0, s32 a1) {
@@ -235,10 +227,6 @@ void func_020c2cd0(void *a0, s32 a1) {
     func_020ba164(a0, (a1 + 1) & 0xff);
 }
 
-static inline s32 func_020c2c3c_inline(s32 a0, s32 a1) {
-    return MUL_FIXED12_ROUNDED(a0, a1);
-}
-
 void func_020c2c3c(Vec3 *a0, s32 a1) {
     s32 v1;
     s32 v2;
@@ -248,9 +236,9 @@ void func_020c2c3c(Vec3 *a0, s32 a1) {
         return;
     }
     v2 = FX_Div(a1, v1);
-    a0->x = func_020c2c3c_inline(a0->x, v2);
-    a0->y = func_020c2c3c_inline(a0->y, v2);
-    a0->z = func_020c2c3c_inline(a0->z, v2);
+    a0->x = func_01ff9600_inline(a0->x, v2);
+    a0->y = func_01ff9600_inline(a0->y, v2);
+    a0->z = func_01ff9600_inline(a0->z, v2);
 }
 
 void func_020c2be8(MtxFx43 *a0, const void *a1, s32 a2) {

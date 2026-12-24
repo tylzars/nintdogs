@@ -9,27 +9,6 @@
 #include "ov003/code_0216e7fc.h"
 #include "ov003/code_02172200.h"
 
-static inline void func_ov003_02170878_inline(struct DogObject *a0) {
-    struct Unk020b89fc *v1;
-
-    if (func_020399a4(a0) != 0) {
-        v1 = &func_020a5fcc()->mUnk_88;
-        v1->mUnk_6c = 0;
-        func_020a5a1c(2, a0->mDogIndex);
-    }
-}
-
-static inline void func_ov003_02170878_inline2(struct DogObject *a0, s32 a1) {
-    u32 v1;
-
-    v1 = a0->mUnk_f4;
-    if (v1 >= 0x4f && v1 < 0x63) {
-        func_0203e5e8(a0, 0x438);
-        return;
-    }
-    func_0203e5e8(a0, a1);
-}
-
 static inline void func_ov003_02170878_inline3(struct DogObject *a0) {
     struct Unk02024104B *v1;
 

@@ -7,19 +7,12 @@
 #include "ov003/code_02181254.h"
 #include "ov003/code_02189794.h"
 
-static inline s32 func_ov003_0217fa7c_inline(struct DogObject *a0) {
-    s32 v1;
-    s32 v2;
-
-    v1 = func_02028120(a0);
-    v2 = func_02028120(a0);
-    return MUL_FIXED12_ROUNDED(v2, v1);
-}
-
 static inline void func_ov003_0217fa7c_inline2(struct DogObject *a0) {
-    if (func_020dc448(data_0214da80, &a0->mUnk_378, MUL_FIXED12_ROUNDED(func_ov003_0217fa7c_inline(a0), 0x1004)) != 0 ||
-        func_020dc448(data_0214da80, &a0->mUnk_384, MUL_FIXED12_ROUNDED(func_ov003_0217fa7c_inline(a0), 0x14d2)) != 0 ||
-        func_020dc448(data_0214da80, a0->mUnk_348, MUL_FIXED12_ROUNDED(func_ov003_0217fa7c_inline(a0), 0x14d2)) != 0) {
+    if (func_020dc448(data_0214da80, &a0->mUnk_378, MUL_FIXED12_ROUNDED(func_ov003_021766e8_inline2(a0), 0x1004)) !=
+            0 ||
+        func_020dc448(data_0214da80, &a0->mUnk_384, MUL_FIXED12_ROUNDED(func_ov003_021766e8_inline2(a0), 0x14d2)) !=
+            0 ||
+        func_020dc448(data_0214da80, a0->mUnk_348, MUL_FIXED12_ROUNDED(func_ov003_021766e8_inline2(a0), 0x14d2)) != 0) {
         a0->mCounters.mUnk_1c = 0;
         a0->mCounters.mUnk_1e = 1;
     } else {

@@ -19,18 +19,6 @@
 
 struct Unk0215a078B *data_0215a078;
 
-static inline void func_0211576c_inline(Vec3 *a0, s32 a1, s32 a2, s32 a3) {
-    a0->x = a1;
-    a0->y = a2;
-    a0->z = a3;
-}
-
-static inline void func_0211576c_inline2(Vec3 *a0, s32 a1) {
-    a0->x = MUL_FIXED12_ROUNDED(a0->x, a1);
-    a0->y = MUL_FIXED12_ROUNDED(a0->y, a1);
-    a0->z = MUL_FIXED12_ROUNDED(a0->z, a1);
-}
-
 void func_02115c08(struct ItemObject *a0) {
     func_0208ad24(&a0->mSound, 0);
 }
@@ -125,12 +113,12 @@ void func_0211576c(struct Unk021153a0 *a0) {
         func_02027644(v2, &b0[0]);
     }
     func_02027168(v2, &v1->mUnk_00.mModelMtx, v4);
-    func_0211576c_inline(&b0[1], v1->mUnk_00.mModelMtx.mRows[0].x, v1->mUnk_00.mModelMtx.mRows[0].y,
-                         v1->mUnk_00.mModelMtx.mRows[0].z);
-    func_0211576c_inline(&b0[2], v1->mUnk_00.mModelMtx.mRows[1].x, v1->mUnk_00.mModelMtx.mRows[1].y,
-                         v1->mUnk_00.mModelMtx.mRows[1].z);
-    func_0211576c_inline(&b0[3], v1->mUnk_00.mModelMtx.mRows[2].x, v1->mUnk_00.mModelMtx.mRows[2].y,
-                         v1->mUnk_00.mModelMtx.mRows[2].z);
+    func_01ffb34c_inline5(&b0[1], v1->mUnk_00.mModelMtx.mRows[0].x, v1->mUnk_00.mModelMtx.mRows[0].y,
+                          v1->mUnk_00.mModelMtx.mRows[0].z);
+    func_01ffb34c_inline5(&b0[2], v1->mUnk_00.mModelMtx.mRows[1].x, v1->mUnk_00.mModelMtx.mRows[1].y,
+                          v1->mUnk_00.mModelMtx.mRows[1].z);
+    func_01ffb34c_inline5(&b0[3], v1->mUnk_00.mModelMtx.mRows[2].x, v1->mUnk_00.mModelMtx.mRows[2].y,
+                          v1->mUnk_00.mModelMtx.mRows[2].z);
     v7 = v3->mUnk_01;
     if (v7 == 0) {
         v1->mUnk_00.mScale.x = v6;
@@ -333,9 +321,9 @@ void func_02115084(Vec3 *a0, void *a1, s32 a2) {
     v4 = &data_02132514[a2];
     func_0202761c(a1, &b0[0]);
     func_02027168(a1, &b80, 0xb);
-    func_0211576c_inline(&b0[1], b80.mRows[0].x, b80.mRows[0].y, b80.mRows[0].z);
-    func_0211576c_inline(&b0[2], b80.mRows[1].x, b80.mRows[1].y, b80.mRows[1].z);
-    func_0211576c_inline(&b0[3], b80.mRows[2].x, b80.mRows[2].y, b80.mRows[2].z);
+    func_01ffb34c_inline5(&b0[1], b80.mRows[0].x, b80.mRows[0].y, b80.mRows[0].z);
+    func_01ffb34c_inline5(&b0[2], b80.mRows[1].x, b80.mRows[1].y, b80.mRows[1].z);
+    func_01ffb34c_inline5(&b0[3], b80.mRows[2].x, b80.mRows[2].y, b80.mRows[2].z);
     if (v4->mUnk_01 == 0) {
         v15 = v3;
     } else {
@@ -348,7 +336,7 @@ void func_02115084(Vec3 *a0, void *a1, s32 a2) {
     b56.x = b0[0].x + MUL_FIXED12_ROUNDED(v3, b0[1].x + b0[2].x + b0[3].x);
     b56.y = b0[0].y + MUL_FIXED12_ROUNDED(v3, b0[1].y + b0[2].y + b0[3].y);
     b56.z = b0[0].z + MUL_FIXED12_ROUNDED(v3, b0[1].z + b0[2].z + b0[3].z);
-    func_0211576c_inline(&b0[2], b80.mRows[1].x, b80.mRows[1].y, b80.mRows[1].z);
+    func_01ffb34c_inline5(&b0[2], b80.mRows[1].x, b80.mRows[1].y, b80.mRows[1].z);
     func_01ff832c((s32) ((((s64) v15 << 0xb) + 0x800) >> 12), &b0[2], &b56, &b68);
     *a0 = b68;
 }

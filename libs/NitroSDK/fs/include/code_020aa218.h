@@ -400,3 +400,14 @@ void func_020ae350(struct ItemObject *a0);
 void func_020ae464(struct ItemObject *a0);
 void func_020ae4c0(struct ItemObject *a0);
 void func_020ae5b4(struct ItemObject *a0);
+
+static inline s32 func_0202a9cc_inline(struct ItemObject *a0) {
+    s32 v1;
+
+    v1 = a0->mStatus.mState;
+    return v1 == 0 || v1 == 2 ? 1 : a0->mStatus.mKind == 0x35 && func_020abb3c(a0) == 0;
+}
+
+static inline struct Unkov005_021650cc *func_ov005_021639d8_inline(struct ItemObject *a0) {
+    return a0->mWork;
+}

@@ -5,21 +5,6 @@
 #include "main/code_02057148.h"
 #include "code_020142a4.h"
 
-static inline s32 func_02056110_inline(struct DogObject *a0) {
-    struct DogObject *v1;
-
-    v1 = func_02036258(a0);
-    if ((func_0204469c() & 0x10) == 0) {
-        return func_0202fa5c(a0);
-    }
-    if (!v1) {
-        return 0;
-    }
-    a0->mUnk_484 = func_02027884(a0, v1);
-    func_0203e5e8(a0, 0x295);
-    return 1;
-}
-
 s32 func_02056110(struct DogObject *a0, struct DogObject *a1) {
     s32 v1;
     u16 v4;
@@ -53,20 +38,20 @@ s32 func_02056110(struct DogObject *a0, struct DogObject *a1) {
                     func_0203e5e8(a0, 0x28f);
                     return 1;
                 case 2:
-                    return func_02056110_inline(a0);
+                    return func_020526c4_inline3(a0);
             }
             break;
         case 1:
             v10 = func_02039708_inline(2);
             switch (v10) {
                 case 0:
-                    return func_02056110_inline(a0);
+                    return func_020526c4_inline3(a0);
                 case 1:
                     return func_02057148(a0, a1, 0);
             }
             break;
         case 0:
-            return func_02056110_inline(a0);
+            return func_020526c4_inline3(a0);
     }
     return 0;
 }

@@ -75,14 +75,6 @@ void func_020480cc(struct DogObject *a0) {
     func_02048360(a0, 0, func_0203535c(a0));
 }
 
-static inline void func_02048060_inline(void *a0) {
-    if (func_0203535c(a0) == 0) {
-        return;
-    }
-    func_02035fd8(a0);
-    func_0202f9a0(a0);
-}
-
 void func_02048060(struct DogObject *a0) {
     s32 v1;
 

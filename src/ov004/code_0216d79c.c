@@ -58,12 +58,6 @@ void func_ov004_0216dd10(struct NNSG3dRS *a0, MtxFx43 *a1) {
     a1->mRows[3].z = v2;
 }
 
-static inline void func_ov004_0216da84_inline(Vec3 *a0, s32 a1, s32 a2, s32 a3) {
-    a0->x = a1;
-    a0->y = a2;
-    a0->z = a3;
-}
-
 static inline s32 func_ov004_0216da84_inline2(s32 a0, s32 a1) {
     s64 v1;
 
@@ -118,7 +112,7 @@ void func_ov004_0216da84(struct NNSG3dRS *a0, MtxFx43 *a1, s32 a2) {
     MTX_Scale43_((u8 *) &b60, v4, v4, MUL_FIXED12_ROUNDED_S64(v3, 0x800));
     MI_Copy48B(&b12, a1);
     func_01ff810c(&b60, a1, a1);
-    func_ov004_0216da84_inline(&a1->mRows[3], b108.x, b108.y, b108.z);
+    func_01ffb34c_inline5(&a1->mRows[3], b108.x, b108.y, b108.z);
 }
 
 s32 func_ov004_0216da70(struct Unkov004_0216d678 *a0) {

@@ -30,24 +30,10 @@ static inline s32 func_021181ac_inline(Vec3 *a0) {
     return 0;
 }
 
-static inline s32 func_021181ac_inline2(s32 a0) {
-    return a0 > 0 ? a0 : -a0;
-}
-
-static inline s32 func_021181ac_inline3(s32 a0, s32 a1) {
-    return MUL_FIXED12_ROUNDED(a0, a1);
-}
-
-static inline void func_021181ac_inline4(Vec3 *a0, s32 a1, s32 a2, s32 a3) {
-    a0->x = a1;
-    a0->y = a2;
-    a0->z = a3;
-}
-
 static inline void func_021181ac_inline5(Vec3 *a0, Vec3 *a1, s32 a2) {
-    a0->x = func_021181ac_inline3(a1->x, a2);
-    a0->y = func_021181ac_inline3(a1->y, a2);
-    a0->z = func_021181ac_inline3(a1->z, a2);
+    a0->x = func_01ff9600_inline(a1->x, a2);
+    a0->y = func_01ff9600_inline(a1->y, a2);
+    a0->z = func_01ff9600_inline(a1->z, a2);
 }
 
 static inline void func_021181ac_inline6(s32 *a0, s32 a1) {
@@ -129,20 +115,20 @@ void func_021181ac(NNSG3dRS *a0, MtxFx43 *a1) {
     if (v2->mUnk_1c[v3] == 0) {
         *v4 = *a1;
         v2->mUnk_1c[v3] = 1;
-        func_021181ac_inline4(&b1, v4->mRows[3].x, v4->mRows[3].y, v4->mRows[3].z);
+        func_01ffb34c_inline5(&b1, v4->mRows[3].x, v4->mRows[3].y, v4->mRows[3].z);
         func_01ff8058(&b1, &v1->mMotion.mRotation, &b1);
         VEC_Add(&b1, &v1->mMotion.mPos, &v2->mUnk_154[v3]);
-        func_021181ac_inline4(&b2, a1->mRows[0].x, a1->mRows[0].y, a1->mRows[0].z);
+        func_01ffb34c_inline5(&b2, a1->mRows[0].x, a1->mRows[0].y, a1->mRows[0].z);
         func_01ff8058(&b2, &v1->mMotion.mRotation, &b2);
         func_021181ac_inline5(&v2->mUnk_19c[v3], &b2, v2->mUnk_1e4[v3]);
         return;
     }
-    func_021181ac_inline4(&b1, a1->mRows[3].x, a1->mRows[3].y, a1->mRows[3].z);
+    func_01ffb34c_inline5(&b1, a1->mRows[3].x, a1->mRows[3].y, a1->mRows[3].z);
     func_01ff8058(&b1, &v1->mMotion.mRotation, &b1);
     VEC_Add(&b1, &v1->mMotion.mPos, &b1);
     func_021181ac_inline10(&b0, &v1->mMotion.mRotation);
-    func_021181ac_inline4(&b4, v4->mRows[1].x, v4->mRows[1].y, v4->mRows[1].z);
-    func_021181ac_inline4(&b5, v4->mRows[2].x, v4->mRows[2].y, v4->mRows[2].z);
+    func_01ffb34c_inline5(&b4, v4->mRows[1].x, v4->mRows[1].y, v4->mRows[1].z);
+    func_01ffb34c_inline5(&b5, v4->mRows[2].x, v4->mRows[2].y, v4->mRows[2].z);
     VEC_Subtract(&v2->mUnk_154[v3], &b1, &b9);
     VEC_Add(&b9, &v2->mUnk_19c[v3], &b8);
     v2->mUnk_154[v3] = b1;
@@ -154,14 +140,14 @@ void func_021181ac(NNSG3dRS *a0, MtxFx43 *a1) {
         if (v5 < 0) {
             v5 = -v5;
             b8.y += v5;
-            if (func_021181ac_inline2(b8.x) < 41) {
+            if (func_020208f4_inline8(b8.x) < 41) {
                 b8.x = 41;
             } else if (b8.x > 0) {
                 b8.x += v5;
             } else {
                 b8.x -= v5;
             }
-            if (func_021181ac_inline2(b8.z) < 41) {
+            if (func_020208f4_inline8(b8.z) < 41) {
                 b8.z = 41;
             } else if (b8.z > 0) {
                 b8.z += v5;
@@ -177,7 +163,7 @@ void func_021181ac(NNSG3dRS *a0, MtxFx43 *a1) {
 
         func_021181ac_inline7(&b3.y, v7 >> 3);
         func_021181ac_inline8(&b3.x, v3, v6);
-        func_021181ac_inline4(&b7, a1->mRows[1].x, a1->mRows[1].y, a1->mRows[1].z);
+        func_01ffb34c_inline5(&b7, a1->mRows[1].x, a1->mRows[1].y, a1->mRows[1].z);
         b7.x >>= 4;
         b7.y >>= 4;
         b7.z >>= 4;
@@ -190,9 +176,9 @@ void func_021181ac(NNSG3dRS *a0, MtxFx43 *a1) {
         func_021181ac_inline9(&b3.x, v5);
         func_021181ac_inline6(&b3.z, 0x802);
         func_021181ac_inline6(&b4.y, 0x802);
-        func_021181ac_inline4(&b6, a1->mRows[0].x, a1->mRows[0].y, a1->mRows[0].z);
+        func_01ffb34c_inline5(&b6, a1->mRows[0].x, a1->mRows[0].y, a1->mRows[0].z);
         func_021181ac_inline5(&b6, &b6, v2->mUnk_1e4[v3] >> 4);
-        func_021181ac_inline4(&b7, a1->mRows[1].x, a1->mRows[1].y, a1->mRows[1].z);
+        func_01ffb34c_inline5(&b7, a1->mRows[1].x, a1->mRows[1].y, a1->mRows[1].z);
         func_021181ac_inline5(&b7, &b7, v2->mUnk_1e4[v3] >> 4);
         VEC_Add(&b3, &b6, &b3);
         VEC_Add(&b4, &b7, &b4);
@@ -200,7 +186,7 @@ void func_021181ac(NNSG3dRS *a0, MtxFx43 *a1) {
     if (func_021181ac_inline(&b3)) {
         VEC_Normalize(&b3, &b3);
     } else {
-        func_021181ac_inline4(&b3, v4->mRows[0].x, v4->mRows[0].y, v4->mRows[0].z);
+        func_01ffb34c_inline5(&b3, v4->mRows[0].x, v4->mRows[0].y, v4->mRows[0].z);
     }
     VEC_CrossProduct(&b3, &b4, &b5);
     if (b5.x == 0 && b5.y == 0 && b5.z == 0) {
@@ -209,19 +195,19 @@ void func_021181ac(NNSG3dRS *a0, MtxFx43 *a1) {
         b4.y = -b4.y;
         b4.z = -b4.z;
         if (b4.x == 0 && b4.y == 0 && b4.z == 0) {
-            func_021181ac_inline4(&b4, v4->mRows[1].x, v4->mRows[1].y, v4->mRows[1].z);
+            func_01ffb34c_inline5(&b4, v4->mRows[1].x, v4->mRows[1].y, v4->mRows[1].z);
         } else {
             VEC_Normalize(&b4, &b4);
         }
         VEC_CrossProduct(&b3, &b4, &b5);
         if (b5.x == 0 && b5.y == 0 && b5.z == 0) {
-            func_021181ac_inline4(&b5, v4->mRows[2].x, v4->mRows[2].y, v4->mRows[2].z);
+            func_01ffb34c_inline5(&b5, v4->mRows[2].x, v4->mRows[2].y, v4->mRows[2].z);
         }
     } else {
         VEC_Normalize(&b5, &b5);
         VEC_CrossProduct(&b5, &b3, &b4);
         if (b4.x == 0 && b4.y == 0 && b4.z == 0) {
-            func_021181ac_inline4(&b4, v4->mRows[1].x, v4->mRows[1].y, v4->mRows[1].z);
+            func_01ffb34c_inline5(&b4, v4->mRows[1].x, v4->mRows[1].y, v4->mRows[1].z);
         }
     }
     a1->mRows[0].x = b3.x;
@@ -234,7 +220,7 @@ void func_021181ac(NNSG3dRS *a0, MtxFx43 *a1) {
     a1->mRows[2].y = b5.y;
     a1->mRows[2].z = b5.z;
     *v4 = *a1;
-    func_021181ac_inline4(&b3, v4->mRows[0].x, v4->mRows[0].y, v4->mRows[0].z);
+    func_01ffb34c_inline5(&b3, v4->mRows[0].x, v4->mRows[0].y, v4->mRows[0].z);
     func_01ff8058(&b3, &v1->mMotion.mRotation, &b8);
     func_021181ac_inline5(&v2->mUnk_19c[v3], &b8, v2->mUnk_1e4[v3]);
 }

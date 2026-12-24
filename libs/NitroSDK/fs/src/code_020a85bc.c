@@ -20,10 +20,6 @@ struct Unk0213e90c data_0213e90c[25] = {
     {0x199a, 0x24cd}, {0x199a, 0x24cd}, {0x199a, 0x24cd}, {0x199a, 0x24cd}, {0x199a, 0x24cd},
     {0x199a, 0x24cd}, {0x199a, 0x24cd}, {0, 0},           {0, 0},           {0, 0}};
 
-static inline s32 func_020a883c_inline(s32 a0, s32 a1) {
-    return MUL_FIXED12_ROUNDED(a0, a1);
-}
-
 void func_020a883c(struct ItemObject *a0, Vec3 *a1) {
     void *v1;
     s32 v2;
@@ -83,7 +79,7 @@ void func_020a883c(struct ItemObject *a0, Vec3 *a1) {
             b252.y = b192.mRows[2].y;
             b252.z = b192.mRows[2].z;
             func_02028120(v1);
-            v16 = func_020a883c_inline(v3->mUnk_00, func_02028120(v1));
+            v16 = func_01ff9600_inline(v3->mUnk_00, func_02028120(v1));
             func_01ff832c(0, &b240, &b180, a1);
             func_01ff832c(v8 + v16, &b252, a1, a1);
             a1->y = a0->mGripLength;

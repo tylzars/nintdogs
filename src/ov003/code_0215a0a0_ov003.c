@@ -29,15 +29,6 @@ void func_ov003_0215a9e8(struct DogObject *a0) {
     func_0208ff8c(0x51);
 }
 
-static inline void func_ov003_0215a8e0_inline(struct DogObject *a0, s32 a1) {
-    func_0202d6e0(a0, a1);
-    func_02081208(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0x73, data_021384e0[a0->mDogIndex]);
-    func_02081208(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0x72, data_021384e0[a0->mDogIndex]);
-    func_02081208(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0x74, data_021384e0[a0->mDogIndex]);
-    func_02023580(a0);
-    func_0208ff8c(0x51);
-}
-
 void func_ov003_0215a8e0(struct DogObject *a0) {
     a0->mNextAnimIds[0] = func_02039708_inline(2) + 0x1ee;
     a0->mWinkKind = 2;

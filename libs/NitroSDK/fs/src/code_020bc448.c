@@ -95,20 +95,13 @@ void func_020bc574(struct Unk020b3b60 *a0) {
     a0->mUnk_28 = 0;
 }
 
-static inline struct ItemObject *func_020bc45c_inline(s32 a0) {
-    if (a0 < 0 || gItemManager->mItemCount <= a0) {
-        return 0;
-    }
-    return gItemManager->mItems[a0];
-}
-
 void func_020bc45c(struct Unk020b3b60 *a0, struct Unk020a561c *a1) {
     struct ItemObject *v3;
     s32 v4;
     struct Unk020b8774B b8;
 
     func_02044980(0);
-    v3 = func_020bc45c_inline(data_02159e94->mUnk_7a);
+    v3 = func_02035c9c_inline(data_02159e94->mUnk_7a);
     v4 = a0->mUnk_28;
     switch (v4) {
         default:

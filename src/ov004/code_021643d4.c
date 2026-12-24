@@ -1311,18 +1311,11 @@ void func_ov004_02168094(struct DogObject *a0) {
     func_0203e5ac(a0, 2, 1);
 }
 
-static inline s32 func_ov004_02167b88_inline(struct ItemObject *a0) {
-    s32 v1;
-
-    v1 = a0->mStatus.mState;
-    return v1 == 0 || v1 == 2 ? 1 : a0->mStatus.mKind == 0x35 && func_020abb3c(a0) == 0;
-}
-
 static inline s32 func_ov004_02167b88_inline3(struct DogObject *a0, struct ItemObject *a1) {
     struct Unkov004_02167b88Z b0;
     s32 v1;
 
-    if (a1 != 0 && func_ov004_02167b88_inline(a1) == 0 && a1->mStatus.mCategory == 0x14) {
+    if (a1 != 0 && func_0202a9cc_inline(a1) == 0 && a1->mStatus.mCategory == 0x14) {
         b0.mUnk_00 = a1->mMotion.mPos;
         v1 = b0.mUnk_00.x;
         if (v1 > 0 && v1 < 0x1000) {
@@ -1402,18 +1395,11 @@ s32 func_ov004_02167b88(struct DogObject *a0, s32 a1, s32 a2) {
     return 0;
 }
 
-static inline s32 func_ov004_0216786c_inline2(struct ItemObject *a0) {
-    s32 v1;
-
-    v1 = a0->mStatus.mState;
-    return v1 == 0 || v1 == 2 ? 1 : a0->mStatus.mKind == 0x35 && func_020abb3c(a0) == 0;
-}
-
 static inline s32 func_ov004_0216786c_inline3(struct DogObject *a0, struct ItemObject *a1) {
     struct Unkov004_0216786cZ b0;
     s32 v1;
 
-    if (a1 != 0 && func_ov004_0216786c_inline2(a1) == 0 && a1->mStatus.mCategory == 0x14) {
+    if (a1 != 0 && func_0202a9cc_inline(a1) == 0 && a1->mStatus.mCategory == 0x14) {
         b0.mUnk_00 = a1->mMotion.mPos;
         v1 = b0.mUnk_00.x;
         if (v1 > 0 && v1 < 0x1000) {

@@ -85,10 +85,6 @@ s32 func_02105560(void) {
     return data_02159eb4->mHomeChoice;
 }
 
-static inline struct Unk02106454X *func_021054e4_inline(struct Console *a0) {
-    return (struct Unk02106454X *) a0->mSceneWork;
-}
-
 void func_021054e4(void) {
     s32 v4;
     struct TouchButton *v3;
@@ -96,7 +92,7 @@ void func_021054e4(void) {
     struct Unk02106454X *v1;
 
     data_02159eb4->mHomeChoice = 0;
-    v1 = func_021054e4_inline(data_02159eb4);
+    v1 = func_020e9868_inline(data_02159eb4);
     func_02107c74(&v1->mUnk_18);
     func_02107c74(&v1->mUnk_54);
     func_02107c74(&v1->mUnk_90);

@@ -224,3 +224,25 @@ extern u8 data_0213ce98[];
 
 extern struct Unk0215433c data_0215433c;
 extern struct Unk02154350 data_02154350;
+
+#include "code_02070ddc.h"
+
+static inline void func_0208cab8_inline(struct NNSSndSeqPlayer **a0, u32 a1, s32 a2) {
+    struct Unk02154350 *v1;
+    s16 i;
+
+    v1 = &data_02154350;
+    NNS_SndPlayerSetTrackVolume(a0, a1, a2);
+    for (i = 0; i < 0x10; i++) {
+        if ((u16) (1 << i) & a1) {
+            v1->mUnk_5c[i] = a2 << 0xc;
+        }
+    }
+}
+
+static inline s32 func_0208cc84_inline(void) {
+    if (data_02154350.mUnk_04 != 0 || data_02154350.mUnk_2c != 0) {
+        return 1;
+    }
+    return 0;
+}

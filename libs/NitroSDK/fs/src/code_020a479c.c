@@ -404,16 +404,6 @@ struct SceneHandlers data_0213e610 = {0,
                                       func_020a47b8,
                                       func_020a479c};
 
-static inline void func_020a47d0_inline(vu16 *a0, s32 a1, BOOL a2) {
-    u32 v1;
-
-    v1 = (*a0 & ~0x3f) | a1;
-    if (a2) {
-        v1 |= 0x20;
-    }
-    *a0 = v1;
-}
-
 void func_020a47d0(struct Unk020a4f9c *a0) {
     s32 v1;
     s32 v2;

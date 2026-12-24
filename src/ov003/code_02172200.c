@@ -148,91 +148,65 @@ s32 func_ov003_021728e4(struct DogObject *a0, s32 a1, s32 a2, s32 a3, s16 a4, s1
     return v2;
 }
 
-static inline void func_ov003_02172820_inline(struct DogObject *a0) {
-    struct Unk020b89fc *v1;
-
-    if (func_020399a4(a0) != 0) {
-        v1 = &func_020a5fcc()->mUnk_88;
-        v1->mUnk_6c = 0;
-        func_020a5a1c(2, a0->mDogIndex);
-    }
-}
-
-static inline s32 func_ov003_02172820_inline3(struct DogObject *a0, s32 a1) {
-    if (func_02035264(a0, 1) != 0) {
-        func_0203e5ac(a0, 1, 0);
-    }
-    if (a0->mStateFrames > 0x64) {
-        if (func_0202df7c(a0) != 0) {
-            func_020eae58(3);
-        }
-        func_020eabdc(a0->mDogIndex, a0->mUnk_f6);
-        func_02028fd4(a0, 0x57, 1);
-        func_0203e5e8(a0, a1);
-        return 1;
-    }
-    return 0;
-}
-
 void func_ov003_02172820(struct DogObject *a0) {
-    if (func_ov003_02172820_inline3(a0, 0) == 0) {
+    if (func_ov003_0217213c_inline3(a0, 0) == 0) {
         return;
     }
-    func_ov003_02172820_inline(a0);
+    func_ov003_02170878_inline(a0);
 }
 
 void func_ov003_0217275c(struct DogObject *a0) {
-    if (func_ov003_02172820_inline3(a0, 1) == 0) {
+    if (func_ov003_0217213c_inline3(a0, 1) == 0) {
         return;
     }
-    func_ov003_02172820_inline(a0);
+    func_ov003_02170878_inline(a0);
 }
 
 void func_ov003_02172698(struct DogObject *a0) {
-    if (func_ov003_02172820_inline3(a0, 2) == 0) {
+    if (func_ov003_0217213c_inline3(a0, 2) == 0) {
         return;
     }
-    func_ov003_02172820_inline(a0);
+    func_ov003_02170878_inline(a0);
 }
 
 void func_ov003_021725d4(struct DogObject *a0) {
-    if (func_ov003_02172820_inline3(a0, 3) == 0) {
+    if (func_ov003_0217213c_inline3(a0, 3) == 0) {
         return;
     }
-    func_ov003_02172820_inline(a0);
+    func_ov003_02170878_inline(a0);
 }
 
 void func_ov003_02172510(struct DogObject *a0) {
-    if (func_ov003_02172820_inline3(a0, 4) == 0) {
+    if (func_ov003_0217213c_inline3(a0, 4) == 0) {
         return;
     }
-    func_ov003_02172820_inline(a0);
+    func_ov003_02170878_inline(a0);
 }
 
 void func_ov003_0217244c(struct DogObject *a0) {
-    if (func_ov003_02172820_inline3(a0, 5) == 0) {
+    if (func_ov003_0217213c_inline3(a0, 5) == 0) {
         return;
     }
-    func_ov003_02172820_inline(a0);
+    func_ov003_02170878_inline(a0);
 }
 
 void func_ov003_02172388(struct DogObject *a0) {
-    if (func_ov003_02172820_inline3(a0, 6) == 0) {
+    if (func_ov003_0217213c_inline3(a0, 6) == 0) {
         return;
     }
-    func_ov003_02172820_inline(a0);
+    func_ov003_02170878_inline(a0);
 }
 
 void func_ov003_021722c4(struct DogObject *a0) {
-    if (func_ov003_02172820_inline3(a0, 7) == 0) {
+    if (func_ov003_0217213c_inline3(a0, 7) == 0) {
         return;
     }
-    func_ov003_02172820_inline(a0);
+    func_ov003_02170878_inline(a0);
 }
 
 void func_ov003_02172200(struct DogObject *a0) {
-    if (func_ov003_02172820_inline3(a0, 8) == 0) {
+    if (func_ov003_0217213c_inline3(a0, 8) == 0) {
         return;
     }
-    func_ov003_02172820_inline(a0);
+    func_ov003_02170878_inline(a0);
 }

@@ -12,9 +12,9 @@ func_ov022_0215a670 kind:function(arm,size=0xb8) addr:0x0215a670
 func_ov022_0215a728 kind:function(arm,size=0x4) addr:0x0215a728
 data_ov022_0215a740 kind:data(any) addr:0x0215a740
 data_ov022_0215a744 kind:data(any) addr:0x0215a744
-@3720 kind:data(any) addr:0x0215a748 local
-@3721 kind:data(any) addr:0x0215a760 local
-@3722 kind:data(any) addr:0x0215a778 local
-@3723 kind:data(any) addr:0x0215a790 local
-@3724 kind:data(any) addr:0x0215a7a8 local
+@4085 kind:data(any) addr:0x0215a748 local
+@4086 kind:data(any) addr:0x0215a760 local
+@4087 kind:data(any) addr:0x0215a778 local
+@4088 kind:data(any) addr:0x0215a790 local
+@4089 kind:data(any) addr:0x0215a7a8 local
 data_ov022_0215a7c0 kind:bss addr:0x0215a7c0

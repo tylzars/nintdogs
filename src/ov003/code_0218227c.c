@@ -9,16 +9,7 @@
 #include "ov003/code_021805a8.h"
 #include "ov003/code_02182a64.h"
 #include "ov003/code_02189794.h"
-
-static inline void func_ov003_02182974_inline(struct DogObject *a0, s32 a1, s32 a2) {
-    s32 v1;
-
-    if (a0->mStateFrames == 0x50) {
-        func_0203e5ac(a0, 1, 0);
-    }
-    v1 = a0->mStateFrames > 0x64;
-    func_ov003_02182bf8(a0, a1, a2, 0, v1);
-}
+#include "ov003/code_0218c834.h"
 
 void func_ov003_02182a2c(struct DogObject *a0) {
     func_ov003_02182bf8(a0, 1, 0x1f, func_0203535c(a0), 0);

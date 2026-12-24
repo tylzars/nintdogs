@@ -25,48 +25,6 @@ static inline s32 func_02053154_inline2(struct DogObject *a0) {
     return 0;
 }
 
-static inline s32 func_02052e30_inline4(struct DogObject *a0) {
-    struct DogObject *v1;
-
-    v1 = func_02036258(a0);
-    if ((func_0204469c() & 8) == 0) {
-        return func_0202fa5c(a0);
-    }
-    if (!v1) {
-        return 0;
-    }
-    func_0203e5e8(a0, 0x28f);
-    return 1;
-}
-
-static inline s32 func_02053154_inline3(struct DogObject *a0, struct DogObject *a1) {
-    if ((func_0204469c() & 0x100) == 0) {
-        return func_0202fa5c(a0);
-    }
-    if ((u32) ((s8) (a0->mConditionKind - 4) & 0xff) <= 1 || (u32) ((s8) (a1->mConditionKind - 4) & 0xff) <= 1) {
-        return 0;
-    }
-    func_02035fcc(a0, (s16) (s32) a1->mDogIndex);
-    func_0203e5e8(a0, 0x26f);
-    func_02035fcc(a1, (s16) (s32) a0->mDogIndex);
-    func_0202706c(a1, 0x18);
-    return 1;
-}
-
-static inline s32 func_02053154_inline4(struct DogObject *a0, struct DogObject *a1) {
-    if ((func_0204469c() & 0x100) == 0) {
-        return func_0202fa5c(a0);
-    }
-    if ((u32) ((s8) (a0->mConditionKind - 4) & 0xff) <= 1 || (u32) ((s8) (a1->mConditionKind - 4) & 0xff) <= 1) {
-        return 0;
-    }
-    func_02035fcc(a0, (s16) (s32) a1->mDogIndex);
-    func_0203e5e8(a0, 0x273);
-    func_02035fcc(a1, (s16) (s32) a0->mDogIndex);
-    func_0202706c(a1, 0x16);
-    return 1;
-}
-
 s32 func_02053154(struct DogObject *a0) {
     struct DogObject *v1;
     s32 v2;
@@ -123,29 +81,15 @@ s32 func_020530ec(struct DogObject *a0) {
     return 1;
 }
 
-static inline s32 func_02052e30_inline(struct DogObject *a0, s32 a1, s32 a2) {
-    if (a1 >= 0x26c && a1 <= 0x26f && a0->mTargetId == a2) {
-        return 1;
-    }
-    return 0;
-}
-
-static inline s32 func_02052e30_inline2(s32 a0) {
-    if (a0 >= 0x259 && a0 <= 0x25f) {
-        return 1;
-    }
-    return 0;
-}
-
 static inline s32 func_02052e30_inline3(struct DogObject *a0, s32 a1) {
     s32 v1;
 
     v1 = a0->mState;
-    if (func_02052e30_inline(a0, v1, a1)) {
+    if (func_0204c448_inline(a0, v1, a1)) {
         return 1;
     }
-    if (func_02052e30_inline2(v1)) {
-        if (func_02052e30_inline(a0, a0->mPrevState, a1)) {
+    if (func_0204b020_inline2(v1)) {
+        if (func_0204c448_inline(a0, a0->mPrevState, a1)) {
             return 1;
         }
     }

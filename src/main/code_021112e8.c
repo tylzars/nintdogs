@@ -131,14 +131,10 @@ void func_02111780(struct Unk020ab798 *a0, Vec3 *a1) {
     func_020b15c0(a0, a1, a0->mUnk_214->mUnk_00->mUnk_0c);
 }
 
-static inline struct Unk020c3b7c *func_0211174c_inline(struct ItemObject *a0) {
-    return a0->mWork;
-}
-
 void func_0211174c(struct ItemObject *a0, struct Unk020b114c *a1, struct Unk020b114cB *a2) {
     struct Unk020c3b7cB *v1;
 
-    v1 = func_0211174c_inline(a0)->mUnk_00;
+    v1 = func_020c48ec_inline(a0)->mUnk_00;
     func_020b114c(a0, a1, a2, v1->mUnk_04, v1->mUnk_10, 0);
 }
 

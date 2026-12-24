@@ -39,13 +39,6 @@ void func_020ba058(void) {
     func_020ba0b0(&data_0213eee8.mUnk_00, (struct Unk020ba0b0W *) (&data_0215563c));
 }
 
-static inline s32 func_020b9d20_inline(Vec3 *a0) {
-    if ((s64) a0->x * a0->x + (s64) a0->y * a0->y + (s64) a0->z * a0->z < data_02124d24) {
-        return 0;
-    }
-    return func_02006a20(a0, a0);
-}
-
 void func_020b9d20(struct Unk02155638 *a0, struct Unk020a561c *a1) {
     Vec3 *v1;
     struct Unk0215563c *v2;
@@ -130,7 +123,7 @@ void func_020b9d20(struct Unk02155638 *a0, struct Unk020a561c *a1) {
             v2->mUnk_18 = 0xc100;
         }
     }
-    if (func_020b9d20_inline(&v2->mUnk_0c) == 0) {
+    if (func_020b0180_inline(&v2->mUnk_0c) == 0) {
         v2->mUnk_0c.x = 0;
         v2->mUnk_0c.y = 0x1000;
         v2->mUnk_0c.z = 0;

@@ -474,10 +474,6 @@ void func_020e99ac(struct Unk0203b934_108 *a0) {
     }
 }
 
-static inline struct Unk02106454X *func_020e9868_inline(struct Console *a0) {
-    return (struct Unk02106454X *) a0->mSceneWork;
-}
-
 void func_020e9868(struct Unk0203b934_108 *a0) {
     s32 v1;
     s32 v2;
