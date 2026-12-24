@@ -401,7 +401,8 @@ struct Unk02027f7c {
     /* 474 */ s32 pad_474[4];
     /* 484 */ s32 mUnk_484;
     /* 488 */ s32 mUnk_488;
-    /* 48c */ s32 pad_48c[4];
+    /* 48c */ u8 pad_48c[0x4];
+    /* 490 */ Vec3 mUnk_490;
     /* 49c */ MtxFx43 mUnk_49c;
     /* 4cc */ MtxFx43 mUnk_4cc;
     /* 4fc */ MtxFx43 mUnk_4fc;

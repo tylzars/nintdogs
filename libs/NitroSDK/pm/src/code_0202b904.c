@@ -4,7 +4,7 @@
 #include "code_0202a610.h"
 #include "code_020681f8.h"
 
-void func_0202ba40(struct Unk0202ba40 *a0) {
+void func_0202ba40(struct Unk02027f7c *a0) {
     s16 v1;
     struct Unk02027f7cB *v2;
 
@@ -22,7 +22,7 @@ void func_0202ba40(struct Unk0202ba40 *a0) {
     a0->mUnk_fa = 0;
 }
 
-void func_0202b9ec(struct Unk0202b9ec *a0) {
+void func_0202b9ec(struct Unk02027f7c *a0) {
     s16 v1;
     struct Unk02027f7cB *v2;
 
@@ -40,7 +40,7 @@ void func_0202b9ec(struct Unk0202b9ec *a0) {
     a0->mUnk_fa = 0;
 }
 
-void func_0202b904(struct Unk0202b904 *a0) {
+void func_0202b904(struct Unk02027f7c *a0) {
     struct Unk0202b904Z *v1;
     s32 v2;
     s32 v3;
@@ -51,8 +51,8 @@ void func_0202b904(struct Unk0202b904 *a0) {
 
     v1 = &b0;
     v1->mUnk_00 = a0->mUnk_490;
-    VEC_Subtract((Vec3 *) v1, (Vec3 *) a0->mUnk_2a0, (Vec3 *) v1);
-    v2 = func_02009f28((struct Unk02009f28 *) (&b0), &a0->mUnk_18c);
+    VEC_Subtract((Vec3 *) v1, (Vec3 *) &a0->mUnk_2a0, (Vec3 *) v1);
+    v2 = func_02009f28((struct Unk02009f28 *) (&b0), (struct Unk0206ab00 *) &a0->mUnk_18c);
     if (v2 == 0) {
         v3 = 1;
     } else {

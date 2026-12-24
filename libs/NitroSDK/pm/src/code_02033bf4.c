@@ -63,7 +63,7 @@ s32 func_02033ff0(struct Unk02027f7c *a0) {
     Vec3 b0;
     Vec3 b12;
 
-    v2 = a0->mUnk_9e8->mUnk_18[10];
+    v2 = a0->mUnk_9e8->mUnk_2c;
     v4 = func_02034208_inline(a0->mUnk_13e - 3);
     if (v4) {
         func_020a5c2c((struct Unk0206ab00 *) &b0);

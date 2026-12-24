@@ -18,7 +18,7 @@
 #include "ov003/code_0219687c.h"
 
 void func_ov003_0218c7d0(struct Unk0200cf88 *a0) {
-    if (func_020325f8((struct Unk020325f8 *) a0) != 0) {
+    if (func_020325f8(a0) != 0) {
         func_02039128((struct Unk02024f08 *) a0);
     }
     func_02037130((struct Unk02037130 *) a0, 0x300);

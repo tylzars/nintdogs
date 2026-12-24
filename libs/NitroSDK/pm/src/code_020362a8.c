@@ -156,7 +156,7 @@ static inline struct Unk02027f7c *func_02036b54_inline(s32 a0) {
     return data_0214da84->mUnk_54[a0];
 }
 
-void func_02036b54(struct Unk020258ac *a0, s32 a1) {
+void func_02036b54(struct Unk02025bfc *a0, s32 a1) {
     struct Unk02027f7c *v1;
     s32 v3;
     s16 v2;
@@ -188,7 +188,7 @@ void func_02036b54(struct Unk020258ac *a0, s32 a1) {
     if (v1) {
         a0->mUnk_89 = v1->mUnk_88;
     } else {
-        *(s8 *) &a0->mUnk_89 = -1;
+        a0->mUnk_89 = -1;
     }
 }
 

@@ -385,7 +385,8 @@ struct Unk02025bfc {
     /* 074 */ struct Unk0203535cB *mUnk_74;
     /* 078 */ s32 pad_78[4];
     /* 088 */ s8 mUnk_88;
-    /* 089 */ u8 pad_89[0x2];
+    /* 089 */ s8 mUnk_89;
+    /* 08a */ u8 pad_8a;
     /* 08b */ s8 mUnk_8b;
     /* 08c */ u8 pad_8c[0x1];
     /* 08d */ u8 mUnk_8d;

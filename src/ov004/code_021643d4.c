@@ -156,7 +156,7 @@ void func_ov004_02164ab0(struct Unk0200cf88 *a0) {
             return;
         }
     }
-    if (func_020325f8((struct Unk020325f8 *) a0) == 0) {
+    if (func_020325f8(a0) == 0) {
         return;
     }
     v3 = a0->mUnk_f0;
