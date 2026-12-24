@@ -48,8 +48,8 @@ void func_020fd94c(struct Unk020fd7f4 *a0) {
     func_02102df4(2, 0xa, 0, 0);
 }
 
-void func_020fd940(s32 *a0) {
-    *a0 = 1;
+void func_020fd940(struct Unk020fd7f4 *a0) {
+    a0->mUnk_00 = 1;
 }
 
 void func_020fd7f4(struct Unk020fd7f4 *a0) {

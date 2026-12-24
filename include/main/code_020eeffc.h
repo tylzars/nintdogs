@@ -4,10 +4,11 @@
 
 void func_020ef114(void);
 void func_020ef110(void);
-void func_020ef098(s32 *a0);
-void func_020ef060(s32 *a0);
-void func_020ef03c(s32 *a0);
-void func_020eeffc(s32 *a0);
+struct Unk020efe44;
+void func_020ef098(struct Unk020efe44 *a0);
+void func_020ef060(struct Unk020efe44 *a0);
+void func_020ef03c(struct Unk020efe44 *a0);
+void func_020eeffc(struct Unk020efe44 *a0);
 
 #include "code_02002e40.h"
 #include "code_02005e68.h"

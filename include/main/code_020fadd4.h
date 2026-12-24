@@ -6,17 +6,11 @@
 
 struct Unk020ecc78;
 struct Unk02144f7cB;
-struct Unk020fb220;
 struct Unk020fb42c;
 struct Unk020fb590;
 struct Unk020fb66c;
 struct Unk020fb770;
 struct Unk0215a008;
-
-struct Unk020fb220 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-};
 
 struct Unk020fb42c {
     /* 0 */ s32 mUnk_00;

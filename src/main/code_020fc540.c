@@ -1,5 +1,6 @@
 #include "main/code_020fc540.h"
 #include "main/code_020fbab8.h"
+#include "main/code_020fc67c.h"
 #include "main/code_020fc3f4.h"
 #include "main/code_020fbc5c.h"
 #include "code_02002e40.h"
@@ -51,7 +52,7 @@ u16 *func_020fc670(void) {
     return data_02145394;
 }
 
-void func_020fc584(struct Unk020fc584 *a0) {
+void func_020fc584(struct Unk020fd7f4 *a0) {
     s32 v1;
     void *v2;
     void *v3;
@@ -80,7 +81,7 @@ void func_020fc584(struct Unk020fc584 *a0) {
 
 void func_020fc580(void) {}
 
-void func_020fc574(struct Unk020fc55c *a0) {
+void func_020fc574(struct Unk020fd7f4 *a0) {
     a0->mUnk_04 = 0;
 }
 
@@ -88,7 +89,7 @@ void func_020fc568(void) {
     func_020edc34();
 }
 
-void func_020fc55c(struct Unk020fc55c *a0) {
+void func_020fc55c(struct Unk020fd7f4 *a0) {
     a0->mUnk_04 = 0;
 }
 

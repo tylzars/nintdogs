@@ -65,7 +65,7 @@ struct Unk02145f98B data_0213dfb0 = {0,
 
 void func_0209f9bc(void) {}
 
-void func_0209f998(struct Unk0209f998 *a0) {
+void func_0209f998(struct Unk0209f75c *a0) {
     func_020f9614(1);
     a0->mUnk_00 = 0;
     a0->mUnk_04 = 0;
@@ -173,7 +173,7 @@ void func_0209f758(void) {}
 
 void func_0209f754(void) {}
 
-void func_0209f70c(struct Unk0209f70cZ *a0) {
+void func_0209f70c(struct Unk0209f75c *a0) {
     if (data_02159eb4->mUnk_bc != 0x17) {
         return;
     }
@@ -192,8 +192,8 @@ void func_0209f6b4(void) {
     }
 }
 
-void func_0209f6a0(s32 *a0) {
-    *a0 = 0;
+void func_0209f6a0(struct Unk0209f75c *a0) {
+    a0->mUnk_00 = 0;
     func_020d2c38();
 }
 

@@ -91,15 +91,6 @@ extern const u16 data_0213164c[];
 extern const u16 data_02131654[];
 extern const u16 data_0213165c[];
 
-struct Unk021005b0;
-
-struct Unk021005b0 {
-    /* 00 */ u8 pad_00[0x8];
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ u8 pad_0c[0x1c];
-    /* 28 */ s32 mUnk_28;
-};
-
 struct Unk021005d8B;
 struct Unk021005d8C;
 struct Unk021005d8D;

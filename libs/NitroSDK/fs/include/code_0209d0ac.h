@@ -6,17 +6,14 @@
 #include "code_02002e40.h"
 
 struct Unk02085ce8;
-struct Unk0209b9fcZ;
 struct Unk0209ba74;
 struct Unk0209d0acT;
 struct Unk0209d0acU;
 struct Unk0209d0acV;
 struct Unk0209d0acW;
 struct Unk0209d824Z;
-struct Unk0209d90cY;
-struct Unk0209d90cZ;
-struct Unk0209da34Z;
 struct Unk0209dc90W;
+struct Unk0209dc90X;
 struct Unk020fbde0;
 struct Unk020ff1b4Y;
 
@@ -53,35 +50,16 @@ struct Unk0209d824Z {
     /* 6 */ u16 mUnk_06;
 };
 
-struct Unk0209d90cZ {
-    /* 0 */ u8 pad_00[0xa];
-    /* a */ u16 mUnk_0a;
-};
-
-struct Unk0209d90cY {
-    /* 0000 */ s32 pad_00[588];
-    /* 0930 */ s32 mUnk_930;
-    /* 0934 */ s32 pad_934[1251];
-    /* 1cc0 */ struct Unk0209d90cZ mUnk_1cc0;
-};
-
-struct Unk0209da34Z {
-    /* 000 */ s32 pad_00[589];
-    /* 934 */ s32 mUnk_934;
-};
-
 void func_0209d0ac(struct Unk0209ba74 *a0, Unk02085d14 *a1, struct Unk020fbde0 *a2, struct Unk02085ce8 *a3);
 void func_0209d5f8(struct Unk0209ba74 *a0);
 s32 func_0209d6c4(struct Unk0209ba74 *a0);
 u16 *func_0209d824(s32 a0, s32 a1);
-void func_0209d90c(struct Unk0209d90cY *a0);
-void func_0209da34(struct Unk0209da34Z *a0);
+void func_0209d90c(struct Unk0209dc90W *a0);
+void func_0209da34(struct Unk0209dc90W *a0);
 void func_0209da90(void);
-void func_0209db9c(struct Unk0209b9fcZ *a0);
+void func_0209db9c(struct Unk0209dc90W *a0);
 void func_0209dc14(void);
 void func_0209dc18(struct Unk0209dc90W *a0);
-
-struct Unk0209dc90X;
 
 struct Unk0209ff1cY {
     /* 0 */ s32 mUnk_00;
@@ -130,14 +108,14 @@ struct Unk0209dc90W {
     /* 0068 */ struct Unk021482b8B mUnk_68[70];
     /* 0928 */ s32 mUnk_928;
     /* 092c */ s32 mUnk_92c;
-    /* 0930 */ s32 pad_930[1];
+    /* 0930 */ s32 mUnk_930;
     /* 0934 */ s32 mUnk_934;
     /* 0938 */ s32 mUnk_938;
     /* 093c */ u16 mUnk_93c;
     /* 093e */ u8 pad_93e[0x2];
     /* 0940 */ u16 mUnk_940[2412];
-    /* 1c18 */ u16 mUnk_1c18;
-    /* 1c1a */ u16 mUnk_1c1a;
+    /* 1c18 */ s16 mUnk_1c18;
+    /* 1c1a */ s16 mUnk_1c1a;
     /* 1c1c */ s32 pad_1c1c[41];
     /* 1cc0 */ struct Unk0209dc90X mUnk_1cc0;
     /* 1cdc */ u8 pad_1cdc[0xe];

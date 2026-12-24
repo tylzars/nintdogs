@@ -8,7 +8,8 @@ struct Unk02145f98B;
 
 struct Unk020f8248Z {
     /* 0000 */ s32 mUnk_00;
-    /* 0004 */ s32 pad_04[2];
+    /* 0004 */ u8 pad_04[0x4];
+    /* 0008 */ struct Unk020cb9f8 *mUnk_08;
     /* 000c */ u16 mUnk_0c;
     /* 000e */ u16 mUnk_0e;
     /* 0010 */ s32 pad_10[1792];

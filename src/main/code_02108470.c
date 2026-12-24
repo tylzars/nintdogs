@@ -119,7 +119,7 @@ void func_021086a4(struct Unk021086a4Z *a0) {
 }
 
 void func_0210867c(void) {
-    data_02159eb4->mUnk_1000.mUnk_d1c = 0x11;
+    data_02159eb4->mUnk_1000.mUnk_d0c.mUnk_10 = 0x11;
     func_020f8b70(1);
 }
 

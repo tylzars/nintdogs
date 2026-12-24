@@ -187,7 +187,7 @@ void func_020fa374(struct Unk020f4f70 *a0) {
     s32 v7;
     s32 v6;
     struct Unk020fa374 *v5;
-    struct Unk020fa374B *v4;
+    struct Unk020fa374 *v4;
     s32 v3;
     s32 v2;
     struct Unk020f9f54 *v1;
@@ -644,8 +644,8 @@ void func_020f9e8c(void) {}
 
 void func_020f9e88(void) {}
 
-void func_020f9e70(s32 *a0) {
-    *a0 = 0;
+void func_020f9e70(struct Unk020f4f70 *a0) {
+    a0->mUnk_00 = 0;
     func_02003d80(0x10);
 }
 
@@ -661,8 +661,8 @@ void func_020f9e24(struct Unk020f4f70 *a0) {
     func_020ece5c(2, &a0->mUnk_f0, v1, 0x10);
 }
 
-void func_020f9e18(s32 *a0) {
-    *a0 = 0x10;
+void func_020f9e18(struct Unk020f4f70 *a0) {
+    a0->mUnk_00 = 0x10;
 }
 
 void func_020f9db8(struct Unk020f4f70 *a0) {

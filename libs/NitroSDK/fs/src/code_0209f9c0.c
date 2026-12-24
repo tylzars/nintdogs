@@ -40,7 +40,7 @@
 #include "code_0209ea14.h"
 #include "code_0209f674.h"
 
-void func_0209f9c0(struct Unk0209f9c0Z *a0) {
+void func_0209f9c0(struct Unk0209f75c *a0) {
     s32 v7;
     s32 v16;
     s32 v15;

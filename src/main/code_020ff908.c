@@ -251,7 +251,7 @@ void func_021005d8(struct Unk020ffcb4 *a0) {
 
 void func_021005d4(void) {}
 
-void func_021005b0(struct Unk021005b0 *a0) {
+void func_021005b0(struct Unk020ffcb4 *a0) {
     func_020f9614(1);
     a0->mUnk_08 = 0;
     a0->mUnk_28 = 0;

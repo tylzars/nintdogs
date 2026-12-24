@@ -75,7 +75,7 @@ void func_020f6bec(struct Unk020f6becZ *a0) {
     func_020ed458(0, "/opening_u.NCLR", "/opening_u.NCGR", "", "/opening_u.NSCR");
 }
 
-void func_020f6acc(struct Unk020f6acc *a0) {
+void func_020f6acc(struct Unk020f6becZ *a0) {
     s32 v1;
 
     v1 = a0->mUnk_10;
@@ -126,9 +126,9 @@ void func_020f6abc(void) {}
 
 void func_020f6ab8(void) {}
 
-void func_020f6a80(s32 *a0) {
-    *a0 = *a0 + 1;
-    if (*a0 <= 0x10) {
+void func_020f6a80(struct Unk020f6becZ *a0) {
+    a0->mUnk_00 = a0->mUnk_00 + 1;
+    if (a0->mUnk_00 <= 0x10) {
         return;
     }
     func_020edc34();
@@ -136,9 +136,9 @@ void func_020f6a80(s32 *a0) {
 
 void func_020f6a7c(void) {}
 
-void func_020f6a4c(s32 *a0) {
-    *a0 = *a0 + 1;
-    if (*a0 > 0x10) {
+void func_020f6a4c(struct Unk020f6becZ *a0) {
+    a0->mUnk_00 = a0->mUnk_00 + 1;
+    if (a0->mUnk_00 > 0x10) {
         data_02159eb4->mUnk_4868 = 1;
     }
 }

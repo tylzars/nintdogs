@@ -75,7 +75,7 @@ static inline void func_0209f304_inline(void) {
 
 s16 data_0213de68[3] = {0, 0x58, 0xb0};
 
-void func_0209f304(struct Unk0209f304Y *a0) {
+void func_0209f304(struct Unk0209ef38 *a0) {
     struct Unk0209f304Z *v1;
     struct Unk0209f304X *v2;
     NNSG2dBinaryFileHeader *v3;
@@ -131,7 +131,7 @@ void func_0209f304(struct Unk0209f304Y *a0) {
 
 void func_0209f300(void) {}
 
-void func_0209f2e0(struct Unk0209f2e0 *a0) {
+void func_0209f2e0(struct Unk0209ef38 *a0) {
     func_020f9614(1);
     a0->mUnk_04 = 0;
 }
@@ -252,7 +252,7 @@ void func_0209ef34(void) {}
 
 void func_0209ef30(void) {}
 
-void func_0209eec0(struct Unk0209eec0Z *a0) {
+void func_0209eec0(struct Unk0209ef38 *a0) {
     s32 v1;
 
     v1 = data_02159eb4->mUnk_bc;

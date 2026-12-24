@@ -596,7 +596,7 @@ void func_0209dc18(struct Unk0209dc90W *a0) {
 
 void func_0209dc14(void) {}
 
-void func_0209db9c(struct Unk0209b9fcZ *a0) {
+void func_0209db9c(struct Unk0209dc90W *a0) {
     switch (data_02159eb4->mUnk_bc - 0x18) {
         case 0:
         case 2:
@@ -655,7 +655,7 @@ void func_0209da90(void) {
     }
 }
 
-void func_0209da34(struct Unk0209da34Z *a0) {
+void func_0209da34(struct Unk0209dc90W *a0) {
     s32 v1;
 
     func_020ed2fc(a0->mUnk_934, "/ht_shop_bg_00.NSCR", 2);
@@ -667,9 +667,9 @@ void func_0209da34(struct Unk0209da34Z *a0) {
     func_02003c48(0xa);
 }
 
-void func_0209d90c(struct Unk0209d90cY *a0) {
+void func_0209d90c(struct Unk0209dc90W *a0) {
     struct Unk0215a028 *v1;
-    struct Unk0209d90cZ *v2;
+    struct Unk0209dc90X *v2;
     s32 v3;
 
     v1 = data_02159eb4;

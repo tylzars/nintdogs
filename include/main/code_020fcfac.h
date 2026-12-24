@@ -25,5 +25,5 @@ void func_020fd4c8(struct Unk020fd7f4 *a0, struct Unk0215a020 *a1);
 void func_020fd5f4(struct Unk020fd7f4 *a0);
 void func_020fd6e4(struct Unk020fd7f4 *a0, s32 a1, s32 a2);
 void func_020fd7f4(struct Unk020fd7f4 *a0);
-void func_020fd940(s32 *a0);
+void func_020fd940(struct Unk020fd7f4 *a0);
 void func_020fd94c(struct Unk020fd7f4 *a0);

@@ -117,10 +117,10 @@ void func_020f107c(s32 a0, s32 a1) {
     func_020ff75c(v1->mUnk_00, 2, v2, v5->mUnk_08, a0 + 8);
 }
 
-void func_020f0cb4(struct Unk020f0cb4X *a0) {
+void func_020f0cb4(struct Unk020f05e0 *a0) {
     s32 v8;
     struct Unk020f0cb4Z *v1;
-    struct Unk020f0cb4Y *v2;
+    struct Unk020f05e0C *v2;
     NNSG2dBinaryFileHeader *v3;
     void *v4;
     NNSG2dBinaryFileHeader *v5;
@@ -203,7 +203,7 @@ void func_020f0cb4(struct Unk020f0cb4X *a0) {
 
 void func_020f0cb0(void) {}
 
-void func_020f0c8c(struct Unk020f0c8c *a0) {
+void func_020f0c8c(struct Unk020f05e0 *a0) {
     func_020f9614(1);
     a0->mUnk_93c = 0;
     a0->mUnk_94c = 0;
@@ -220,18 +220,18 @@ void func_020f05e0(struct Unk020f05e0 *a0) {
     s32 v8;
     s32 v9;
     s32 v10;
-    struct Unk020f05e0B *v12;
+    struct Unk021482b8B *v12;
     s32 v13;
     s32 v14;
     s32 v15;
     s32 v16;
-    struct Unk020f05e0B *v18;
-    struct Unk020f05e0B *v19;
+    struct Unk021482b8B *v18;
+    struct Unk021482b8B *v19;
     void *v20;
     u16 *v21;
 
     v1 = a0->mUnk_94c;
-    v2 = &a0->mUnk_1c28;
+    v2 = &a0->mUnk_1c28.mUnk_00;
     v3 = &a0->mUnk_1c6c;
     switch (v1) {
         case 0:

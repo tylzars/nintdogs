@@ -252,11 +252,11 @@ void func_020febec(struct Unk020fec8c *a0) {
     }
 }
 
-void func_020feb34(s32 *a0) {
+void func_020feb34(struct Unk020fec8c *a0) {
     s32 v1;
 
-    *a0 = *a0 + 1;
-    if (*a0 <= 0x14) {
+    a0->mUnk_00 = a0->mUnk_00 + 1;
+    if (a0->mUnk_00 <= 0x14) {
         return;
     }
     v1 = data_02159eb4->mUnk_bc;
@@ -277,11 +277,11 @@ void func_020feb34(s32 *a0) {
     }
 }
 
-void func_020feafc(s32 *a0) {
+void func_020feafc(struct Unk020fec8c *a0) {
     if (data_02159eb4->mUnk_b4 == 3) {
         func_02003c00(0x14);
     }
-    *a0 = 0;
+    a0->mUnk_00 = 0;
 }
 
 void func_020fea64(void) {

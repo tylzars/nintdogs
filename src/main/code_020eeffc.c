@@ -292,8 +292,8 @@ void func_020ef114(void) {}
 
 void func_020ef110(void) {}
 
-void func_020ef098(s32 *a0) {
-    *a0 = 0;
+void func_020ef098(struct Unk020efe44 *a0) {
+    a0->mUnk_00 = 0;
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_838 = 3;
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 0;
     func_020ed458(0x2b, "/ht_map_bg_00.NCLR", "/ht_map_bg_00.NCGR", "", "/ht_map_bg_00.NSCR");
@@ -301,22 +301,22 @@ void func_020ef098(s32 *a0) {
     func_02003d80(0x10);
 }
 
-void func_020ef060(s32 *a0) {
-    *a0 = *a0 + 1;
+void func_020ef060(struct Unk020efe44 *a0) {
+    a0->mUnk_00 = a0->mUnk_00 + 1;
     if (func_020039c8() == 0) {
         return;
     }
     func_020edc34();
 }
 
-void func_020ef03c(s32 *a0) {
+void func_020ef03c(struct Unk020efe44 *a0) {
     func_02101fd8();
-    *a0 = 0;
+    a0->mUnk_00 = 0;
     func_02003c00(0x10);
 }
 
-void func_020eeffc(s32 *a0) {
-    *a0 = *a0 + 1;
+void func_020eeffc(struct Unk020efe44 *a0) {
+    a0->mUnk_00 = a0->mUnk_00 + 1;
     if (func_02003a34()) {
         data_02159eb4->mUnk_4868 = 1;
     }

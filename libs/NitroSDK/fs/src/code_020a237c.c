@@ -4,12 +4,13 @@
 #include "main/code_020d21e4.h"
 #include "main/code_02100dd8.h"
 #include "main/code_021024a8.h"
+#include "main/code_020a2428.h"
 
 void func_020a2424(void) {}
 
 void func_020a2420(void) {}
 
-void func_020a237c(struct Unk020a237c *a0) {
+void func_020a237c(struct Unk020a2428 *a0) {
     s32 v1;
 
     func_02102080(0x14, a0->mUnk_1c18, a0->mUnk_1c1a);

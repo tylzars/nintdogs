@@ -86,7 +86,7 @@ void func_020a4680(s32 a0, s32 a1) {
     func_020f1ba4(0, data_02159eb4->mUnk_1dec[2].mUnk_18, a0 + 0x16, a0 + 1, (void *) (v2 + 0x12));
 }
 
-void func_020a42e4(struct Unk020a42e4X *a0) {
+void func_020a42e4(struct Unk020a3e2c *a0) {
     s32 *v1;
     NNSG2dBinaryFileHeader *v2;
     void *v3;
@@ -202,7 +202,7 @@ struct Unk02145f98B data_0213e4f4 = {
 
 void func_020a42e0(void) {}
 
-void func_020a42c0(struct Unk020a42c0 *a0) {
+void func_020a42c0(struct Unk020a3e2c *a0) {
     func_020f9614(1);
     a0->mUnk_90 = 0;
 }
@@ -219,7 +219,7 @@ void func_020a3e2c(struct Unk020a3e2c *a0) {
     s32 v10;
 
     v1 = a0->mUnk_94;
-    v2 = &a0->mUnk_1d10;
+    v2 = a0->mUnk_1d10;
     switch (v1) {
         case 0:
             func_0209fea8(&a0->mUnk_00);
@@ -313,7 +313,7 @@ void func_020a3e2c(struct Unk020a3e2c *a0) {
             }
             func_020f9614(1);
             v9 = func_0209fe74(&a0->mUnk_00, a0->mUnk_8c);
-            func_020240d0((struct Unk0200cf88 *) func_01ffdb08((s16) a0->mUnk_1d10), a0->mUnk_68[v9]);
+            func_020240d0((struct Unk0200cf88 *) func_01ffdb08((s16) a0->mUnk_1d10[0]), a0->mUnk_68[v9]);
             if (v9 < a0->mUnk_88 - 1) {
                 do {
                     v10 = v9 + 1;
@@ -478,7 +478,7 @@ static inline struct Unk02102c34X *func_020a3908_inline(s32 a0) {
     return &data_02159eb4->mUnk_1dec[a0];
 }
 
-void func_020a3908(void *a0) {
+void func_020a3908(struct Unk020a2428 *a0) {
     struct Unk020a2428 *v0 = a0;
     Unk02085d14 *v1;
     struct Unk020fbde0 *v2;

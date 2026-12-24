@@ -64,7 +64,7 @@ struct Unk02145f98B data_0213e26c = {0,
                                      (s32(*)()) func_020a21b0,
                                      (s32(*)()) func_020a2184};
 
-void func_020a322c(struct Unk020a322cW *a0) {
+void func_020a322c(struct Unk020a2428 *a0) {
     s32 *v1;
     NNSG2dBinaryFileHeader *v2;
     void *v3;
@@ -117,7 +117,7 @@ void func_020a322c(struct Unk020a322cW *a0) {
                   "/ht_dogHotelSelect_bg_00.NSCR");
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_838 = 5;
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_83c = 1;
-    a0->mUnk_00[0].mUnk_04 = func_020d04f8();
+    a0->mUnk_04 = func_020d04f8();
     a0->mUnk_08 = func_020cdf80();
     a0->mUnk_10 = -1;
     a0->mUnk_0c = a0->mUnk_10;
@@ -126,7 +126,7 @@ void func_020a322c(struct Unk020a322cW *a0) {
     do {
         a0->mUnk_24[v7].mUnk_00 = v8;
         v9 = v7 + 1;
-        v10 = a0->mUnk_00[0].mUnk_04 <= v9 / 2 && a0->mUnk_08 <= v7;
+        v10 = a0->mUnk_04 <= v9 / 2 && a0->mUnk_08 <= v7;
         a0->mUnk_24[v7].mUnk_04 = v10;
         v7++;
         v8 += 0x40;
@@ -166,20 +166,20 @@ void func_020a322c(struct Unk020a322cW *a0) {
         } else if (v24 > 0x80) {
             v24 = 0x80;
         }
-        func_02102df4(2, (a0->mUnk_4c + 3)[v7].mUnk_00, (s16) v24, v19);
-        func_02102df4(2, (a0->mUnk_4c + 3)[v7].mUnk_02, (s16) v24, v20);
-        func_02102df4(2, (a0->mUnk_4c + 3)[v7].mUnk_04, (s16) v24, v21);
+        func_02102df4(2, a0->mUnk_64[v7].mUnk_00, (s16) v24, v19);
+        func_02102df4(2, a0->mUnk_64[v7].mUnk_02, (s16) v24, v20);
+        func_02102df4(2, a0->mUnk_64[v7].mUnk_04, (s16) v24, v21);
         v7++;
     } while (v7 < 5);
-    for (v7 = a0->mUnk_00[0].mUnk_04; v7 < 3; v7++) {
+    for (v7 = a0->mUnk_04; v7 < 3; v7++) {
         func_02102c14(2, a0->mUnk_4c[v7].mUnk_00, 0);
         func_02102c14(2, a0->mUnk_4c[v7].mUnk_02, 0);
         func_02102c14(2, a0->mUnk_4c[v7].mUnk_04, 0);
     }
     for (v7 = a0->mUnk_08; v7 < 5; v7++) {
-        func_02102c14(2, (a0->mUnk_4c + 3)[v7].mUnk_00, 0);
-        func_02102c14(2, (a0->mUnk_4c + 3)[v7].mUnk_02, 0);
-        func_02102c14(2, (a0->mUnk_4c + 3)[v7].mUnk_04, 0);
+        func_02102c14(2, a0->mUnk_64[v7].mUnk_00, 0);
+        func_02102c14(2, a0->mUnk_64[v7].mUnk_02, 0);
+        func_02102c14(2, a0->mUnk_64[v7].mUnk_04, 0);
     }
     v27 = *v1;
     switch (v27) {
@@ -258,7 +258,7 @@ void func_020a322c(struct Unk020a322cW *a0) {
 
 void func_020a3228(void) {}
 
-void func_020a31f4(struct Unk020a31f4 *a0) {
+void func_020a31f4(struct Unk020a2428 *a0) {
     func_020f9614(1);
     a0->mUnk_00 = 0;
     a0->mUnk_20 = 0;

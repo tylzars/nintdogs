@@ -67,16 +67,16 @@ void func_020f9c9c(void) {
             return;
         case 0:
             func_020f877c(0x1b);
-            data_02159eb4->mUnk_1000.mUnk_d1c = 0xa;
+            data_02159eb4->mUnk_1000.mUnk_d0c.mUnk_10 = 0xa;
             return;
         case 1:
             func_020f877c(0x1f);
-            data_02159eb4->mUnk_1000.mUnk_d1c = 0xf;
+            data_02159eb4->mUnk_1000.mUnk_d0c.mUnk_10 = 0xf;
             func_020f4b4c();
             return;
         case 2:
             func_020f877c(0x25);
-            data_02159eb4->mUnk_1000.mUnk_d1c = 0x14;
+            data_02159eb4->mUnk_1000.mUnk_d0c.mUnk_10 = 0x14;
             if ((u32) func_020f8c88() < 4) {
                 func_020f8b70(2);
                 return;

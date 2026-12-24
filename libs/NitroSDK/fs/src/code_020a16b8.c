@@ -127,11 +127,11 @@ void func_020a1e88(void) {
 
 void func_020a1e84(void) {}
 
-void func_020a1e54(struct Unk020a1e54 *a0) {
+void func_020a1e54(struct Unk020a1a3c *a0) {
     func_020f9614(1);
     a0->mUnk_04 = 0;
     a0->mUnk_0c = 0;
-    a0->mUnk_1cf4 = -1;
+    a0->mUnk_1cf4.mUnk_00 = -1;
 }
 
 void func_020a1a3c(struct Unk020a1a3c *a0) {
@@ -145,7 +145,7 @@ void func_020a1a3c(struct Unk020a1a3c *a0) {
     s32 v8;
 
     v1 = a0->mUnk_10;
-    v2 = &a0->mUnk_1cf4;
+    v2 = &a0->mUnk_1cf4.mUnk_00;
     switch (v1) {
         case 3:
             v3 = 1;
@@ -260,7 +260,7 @@ void func_020a1a3c(struct Unk020a1a3c *a0) {
     }
 }
 
-void func_020a19cc(struct Unk020a19cc *a0) {
+void func_020a19cc(struct Unk020a1a3c *a0) {
     s32 v1;
     s32 v2;
 
@@ -277,7 +277,7 @@ void func_020a19cc(struct Unk020a19cc *a0) {
 
 void func_020a19c8(void) {}
 
-void func_020a18e0(struct Unk020a18e0Y *a0) {
+void func_020a18e0(struct Unk020a1a3c *a0) {
     struct Unk020a18e0Z *v1;
 
     a0->mUnk_00 = 0;
@@ -299,7 +299,7 @@ void func_020a18e0(struct Unk020a18e0Y *a0) {
     v1->mUnk_04 = 1;
 }
 
-void func_020a16b8(struct Unk020a16b8Z *a0) {
+void func_020a16b8(struct Unk020a1a3c *a0) {
     s32 v4;
     s32 v7;
 

@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "code_020861e0.h"
+#include "main/code_020f4f70.h"
 #include "graphic_resource_unpack.h"
 #include "code_0207d6f4.h"
 #include "thread_creation_and_scheduling.h"
@@ -166,7 +167,6 @@ struct Unk020f48ecZ;
 struct Unk020f858c;
 struct Unk020f8c2c;
 struct Unk020f8ca0;
-struct Unk020f8d5c;
 struct Unk020f8f04B;
 struct Unk020f931c;
 struct Unk020f94a4;
@@ -553,11 +553,6 @@ struct Unk020f48ecZ {
     /* 22a */ u8 pad_22a[0x2];
 };
 
-struct Unk020f8d5c {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-};
-
 struct Unk020f94a4 {
     /* 0 */ s32 mUnk_00;
     /* 4 */ s32 mUnk_04;
@@ -573,10 +568,7 @@ struct Unk020f858c {
     /* cf0 */ s32 mUnk_cf0;
     /* cf4 */ u16 mUnk_cf4;
     /* cf6 */ u8 pad_cf6[0x16];
-    /* d0c */ struct Unk020f8d5c mUnk_d0c;
-    /* d14 */ s32 mUnk_d14;
-    /* d18 */ s32 mUnk_d18;
-    /* d1c */ s32 mUnk_d1c;
+    /* d0c */ struct Unk020f9f54 mUnk_d0c;
     /* d20 */ struct Unk020f94a4 mUnk_d20;
     /* d30 */ s32 mUnk_d30;
     /* d34 */ u8 pad_d34[0x10];

@@ -3,24 +3,15 @@
 #include "types.h"
 
 struct Unk020fbde0;
-struct Unk0209be34;
+struct Unk0209ba74;
 struct Unk0212bdd0;
 struct Unk0212be60;
 struct Unk0213d2e0;
-struct Unk0209ba74;
 struct Unk020cb9f8;
 struct Unk020cba04;
 struct Unk020cba04B;
 struct Unk020cba74;
 struct Unk02159e30B;
-
-struct Unk0209be34 {
-    /* 00 */ u8 pad_00[0x14];
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-};
 
 struct Unk0212bdd0 {
     /* 0 */ char *mUnk_00;
@@ -111,7 +102,7 @@ extern const struct Unk0212be60 data_0212be60[];
 extern struct Unk02159e30B *data_02159e30;
 extern struct Unk02145f98B data_0213dad4;
 
-void func_0209be34(struct Unk0209be34 *a0);
+void func_0209be34(struct Unk0209ba74 *a0);
 void func_0209be4c(void);
 void func_0209be50(struct Unk0209ba74 *a0);
 

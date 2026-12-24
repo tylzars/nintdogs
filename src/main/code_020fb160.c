@@ -84,7 +84,7 @@ void func_020fb428(void) {}
 
 void func_020fb424(void) {}
 
-void func_020fb220(struct Unk020fb220 *a0) {
+void func_020fb220(struct Unk020fb42c *a0) {
     s32 v1;
     s32 v2;
     u16 v3;
@@ -169,7 +169,7 @@ void func_020fb204(void) {
 
 void func_020fb200(void) {}
 
-void func_020fb160(s32 *a0) {
+void func_020fb160(struct Unk020fb42c *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -178,16 +178,16 @@ void func_020fb160(s32 *a0) {
 
     v1 = 1;
     data_0215a008->mUnk_19c = v1;
-    if (*a0 != 1) {
+    if (a0->mUnk_00 != 1) {
         v1 = 0;
     }
     func_02102c14(0, 2, v1);
-    v2 = (*a0 == 2);
+    v2 = (a0->mUnk_00 == 2);
     func_02102c14(0, 1, v2);
-    v3 = *a0;
+    v3 = a0->mUnk_00;
     v4 = (v3 == 3);
     func_02102c14(0, 0, v4);
-    v5 = (*a0 == 4);
+    v5 = (a0->mUnk_00 == 4);
     func_02102c14(0, 3, v5);
     func_02102c14(0, 4, 0);
 }

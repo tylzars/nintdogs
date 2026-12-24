@@ -56,9 +56,9 @@ struct Unk02145f98B data_02145a60 = {0,
                                      (s32(*)()) func_021042ac,
                                      (s32(*)()) func_02104240};
 
-void func_02104360(s32 *a0) {
+void func_02104360(struct Unk02104240 *a0) {
     func_020ff1b4(0x10);
-    *a0 = 0;
+    a0->mUnk_00 = 0;
 }
 
 void func_0210435c(void) {}
@@ -84,8 +84,8 @@ void func_021042b8(void) {
     func_020edc34();
 }
 
-void func_021042ac(s32 *a0) {
-    *a0 = 0;
+void func_021042ac(struct Unk02104240 *a0) {
+    a0->mUnk_00 = 0;
 }
 
 void func_02104240(struct Unk02104240 *a0) {

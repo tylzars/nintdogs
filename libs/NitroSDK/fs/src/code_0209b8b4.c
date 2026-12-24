@@ -177,7 +177,7 @@ void func_0209ba70(void) {}
 
 void func_0209ba6c(void) {}
 
-void func_0209b9fc(struct Unk0209b9fcZ *a0) {
+void func_0209b9fc(struct Unk0209ba74 *a0) {
     s32 v1;
 
     v1 = data_02159eb4->mUnk_bc;
@@ -212,7 +212,7 @@ void func_0209b97c(void) {
     func_02003c48(0xa);
 }
 
-void func_0209b8b4(struct Unk0209b8b4Z *a0) {
+void func_0209b8b4(struct Unk0209ba74 *a0) {
     struct Unk0215a028 *v1;
     s32 *v2;
     s32 v3;
@@ -220,7 +220,7 @@ void func_0209b8b4(struct Unk0209b8b4Z *a0) {
     s32 v5;
 
     v1 = data_02159eb4;
-    v2 = &a0->mUnk_1cc0;
+    v2 = &a0->mUnk_1cc0.mUnk_00;
     if (v1->mUnk_11160 != 0) {
         return;
     }

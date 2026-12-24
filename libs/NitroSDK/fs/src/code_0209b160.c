@@ -90,12 +90,12 @@ void func_0209b748(void) {
 
 void func_0209b744(void) {}
 
-void func_0209b724(struct Unk0209b724 *a0) {
+void func_0209b724(struct Unk0209b2ccZ *a0) {
     func_020f9614(1);
     a0->mUnk_04 = 0;
 }
 
-void func_0209b43c(struct Unk0209b43c *a0) {
+void func_0209b43c(struct Unk0209b2ccZ *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -195,7 +195,7 @@ void func_0209b43c(struct Unk0209b43c *a0) {
     }
 }
 
-void func_0209b3ec(struct Unk0209b3ec *a0) {
+void func_0209b3ec(struct Unk0209b2ccZ *a0) {
     s32 v1;
     s32 v2;
 
@@ -238,7 +238,7 @@ void func_0209b2cc(struct Unk0209b2ccZ *a0) {
     func_020f9614(0);
 }
 
-void func_0209b160(struct Unk0209b160Z *a0) {
+void func_0209b160(struct Unk0209b2ccZ *a0) {
     s32 v1;
 
     if (a0->mUnk_08 != 0) {
