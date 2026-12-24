@@ -943,6 +943,10 @@ libs/NitroSDK/wm/src/code_020645f0.c:
     .text       start:0x020645f0 end:0x02064698
 
 // provisional: file name and boundaries
+libs/NitroSDK/wm/src/code_02064698.c:
+    .text       start:0x02064698 end:0x020647a0
+
+// provisional: file name and boundaries
 libs/NitroSDK/wm/src/code_020647a0.c:
     complete
     .text       start:0x020647a0 end:0x020649bc

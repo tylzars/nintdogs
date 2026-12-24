@@ -1,6 +1,27 @@
 #include "code_02062f30.h"
 #include "code_020622f4.h"
 
+s32 func_02063674(u32 a0) {
+    u8 *p;
+    s32 n;
+
+    if (a0 != 0) {
+        p = (u8 *) &a0;
+        n = 0;
+        while (*p == 0) {
+            p++;
+            n += 8;
+        }
+        *p = ~*p;
+        while (*p & 1) {
+            *p >>= 1;
+            n++;
+        }
+        return n;
+    }
+    return 32;
+}
+
 // non-matching: size: 32 bytes larger (0x9c vs 0x7c); 20 words differ (first +0x0)
 s32 func_020635f8(s32 a0, s32 a1) {
     s32 v1;
@@ -32,7 +53,28 @@ s32 func_020635f8(s32 a0, s32 a1) {
 // non-matching: size: 8 bytes smaller (0x4 vs 0xc); 2 words differ (first +0x0)
 void func_020635ec(void) {}
 
-// non-matching: size, frame: 12 bytes smaller (0x80 vs 0x8c); 23 words differ (first +0x0)
+// non-matching: size: 12 bytes larger (0xd8 vs 0xcc); add sp, ldmfd and bx at +0xcc vs no such instructions
+void func_02063520(struct Unk02063494Z *a0, s32 a1) {
+    u8 *b;
+    u8 *p;
+
+    b = a0->mUnk_05;
+    p = b + a1 - 1;
+    for (;;) {
+        if (*p < 9) {
+            *p += 1;
+            return;
+        }
+        if (p == b) {
+            *p = 1;
+            a0->mUnk_02++;
+            return;
+        }
+        *p-- = 0;
+    }
+}
+
+// non-matching: size, frame: 12 bytes smaller (0x84 vs 0x8c); 23 words differ (first +0x0)
 void func_02063494(struct Unk02063494Z *a0, s32 a1) {
     s32 *v1;
     s32 v2;
@@ -43,7 +85,7 @@ void func_02063494(struct Unk02063494Z *a0, s32 a1) {
     if (a1 >= (a0->mUnk_04 & 0xff)) {
         return;
     }
-    v1 = &a0->mUnk_04;
+    v1 = (s32 *) &a0->mUnk_04;
     v2 = func_020635f8((s32) a0, a1);
     *v1 = (u32) ((a1 & 0xff) | (*v1 & ~0xff)) >> (4 - ((s32) v1 & 3) << 3) | ((a1 & 0xff) | (*v1 & ~0xff))
                                                                                  << 0x20 - (4 - ((s32) v1 & 3) << 3);
@@ -53,8 +95,29 @@ void func_02063494(struct Unk02063494Z *a0, s32 a1) {
     func_02063520(a0, a1);
 }
 
+void func_020632e8(struct Unk02063494Z *a0, u64 a1) {
+    u8 *p;
+    u8 *q;
+    u8 t;
+
+    a0->mUnk_00 = 0;
+    a0->mUnk_04 = 0;
+    for (; a1 != 0; a1 /= 10) {
+        a0->mUnk_05[a0->mUnk_04++] = a1 % 10;
+    }
+    for (p = a0->mUnk_05, q = p + a0->mUnk_04 - 1; p < q; p++, q--) {
+        t = *p;
+        *p = *q;
+        *q = t;
+    }
+    a0->mUnk_02 = a0->mUnk_04 - 1;
+}
+
 // non-matching: size: 84 bytes larger (0x2d0 vs 0x27c); 139 words differ (first +0x8)
-void func_0206306c(s32 a0, s32 a1, s32 a2) {
+void func_0206306c(struct Unk02063494Z *param_1, struct Unk02063494Z *param_2, struct Unk02063494Z *param_3) {
+    s32 a0 = (s32) param_1;
+    s32 a1 = (s32) param_2;
+    s32 a2 = (s32) param_3;
     s32 v1;
     s32 v2;
     struct Unk0206306cZ *v3;
@@ -145,17 +208,47 @@ void func_0206306c(s32 a0, s32 a1, s32 a2) {
         return;
     }
     if (v21 != 5) {
-        func_02063520((struct Unk02063494Z *) a0, *(s32 *) ((u8 *) a0 + 4) & 0xff);
+        func_02063520(param_1, *(s32 *) ((u8 *) a0 + 4) & 0xff);
         return;
     }
     for (v22 = v3 + 1; v22 < v4; v22++) {
         if ((*(s32 *) ((u8 *) v22) & 0xff) != 0) {
-            func_02063520((struct Unk02063494Z *) a0, *(s32 *) ((u8 *) a0 + 4) & 0xff);
+            func_02063520(param_1, *(s32 *) ((u8 *) a0 + 4) & 0xff);
             return;
         }
     }
     if ((*(s32 *) ((u8 *) v3 - 1) & 0xff & 1) == 0) {
         return;
     }
-    func_02063520((struct Unk02063494Z *) a0, *(s32 *) ((u8 *) a0 + 4) & 0xff);
+    func_02063520(param_1, *(s32 *) ((u8 *) a0 + 4) & 0xff);
+}
+
+void func_02062f30(struct Unk02063494Z *a0, const u8 *a1, s16 a2) {
+    s32 i;
+    const u8 *p;
+
+    a0->mUnk_02 = a2;
+    a0->mUnk_00 = 0;
+    for (i = 0; i < 0x20 && *a1 != 0;) {
+        a0->mUnk_05[i++] = *a1++ - '0';
+    }
+    a0->mUnk_04 = i;
+    if (*a1 == 0) {
+        return;
+    }
+    if (*a1 < 5) {
+        return;
+    }
+    if (*a1 <= 5) {
+        for (p = a1 + 1; *p != 0; p++) {
+            if (*p != '0') {
+                goto l1;
+            }
+        }
+        if ((a0->mUnk_05[i - 1] & 1) == 0) {
+            return;
+        }
+    }
+l1:
+    func_02063520(a0, a0->mUnk_04);
 }
