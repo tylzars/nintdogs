@@ -5,6 +5,7 @@
 #include "main/code_020208f4.h"
 #include "code_02067c84.h"
 #include "code_020681f8.h"
+#include "code_020a54c0.h"
 #include "fixed_divide_and_square_root.h"
 #include "itcm/code_01ff8058.h"
 #include "main/code_020dbb00.h"
@@ -230,7 +231,7 @@ void func_ov003_02186c3c(struct Unk0200cf88 *a0) {
     } else {
         a0->mUnk_b9 = 0;
     }
-    v4 = func_0202c2b8(a0, 1) != 0 ? 1 : func_020298c0((struct Unk020298c0 *) a0, 1, 0x1f, 0) != 0;
+    v4 = func_0202c2b8(a0, 1) != 0 ? 1 : func_020298c0(a0, 1, 0x1f, 0) != 0;
     if (v4 != 0) {
         return;
     }
@@ -255,7 +256,7 @@ void func_ov003_02186b84(struct Unk0200cf88 *a0) {
     } else {
         a0->mUnk_b9 = 0;
     }
-    v4 = func_0202c2b8(a0, 1) != 0 ? 1 : func_020298c0((struct Unk020298c0 *) a0, 1, 0x1f, 0) != 0;
+    v4 = func_0202c2b8(a0, 1) != 0 ? 1 : func_020298c0(a0, 1, 0x1f, 0) != 0;
     if (v4 != 0) {
         return;
     }
@@ -280,7 +281,7 @@ void func_ov003_02186ac8(struct Unk0200cf88 *a0) {
     } else {
         a0->mUnk_b9 = 0;
     }
-    v4 = func_0202c2b8(a0, 3) != 0 ? 1 : func_020298c0((struct Unk020298c0 *) a0, 3, 0x1f, 0) != 0;
+    v4 = func_0202c2b8(a0, 3) != 0 ? 1 : func_020298c0(a0, 3, 0x1f, 0) != 0;
     if (v4 != 0) {
         return;
     }
@@ -305,7 +306,7 @@ void func_ov003_02186a0c(struct Unk0200cf88 *a0) {
     } else {
         a0->mUnk_b9 = 0;
     }
-    v4 = func_0202c2b8(a0, 3) != 0 ? 1 : func_020298c0((struct Unk020298c0 *) a0, 3, 0x1f, 0) != 0;
+    v4 = func_0202c2b8(a0, 3) != 0 ? 1 : func_020298c0(a0, 3, 0x1f, 0) != 0;
     if (v4 != 0) {
         return;
     }
@@ -330,7 +331,7 @@ void func_ov003_02186950(struct Unk0200cf88 *a0) {
     } else {
         a0->mUnk_b9 = 0;
     }
-    v4 = func_0202c2b8(a0, 4) != 0 ? 1 : func_020298c0((struct Unk020298c0 *) a0, 4, 0x1f, 0) != 0;
+    v4 = func_0202c2b8(a0, 4) != 0 ? 1 : func_020298c0(a0, 4, 0x1f, 0) != 0;
     if (v4 != 0) {
         return;
     }
@@ -355,7 +356,7 @@ void func_ov003_02186898(struct Unk0200cf88 *a0) {
     } else {
         a0->mUnk_b9 = 0;
     }
-    v4 = func_0202c2b8(a0, 4) != 0 ? 1 : func_020298c0((struct Unk020298c0 *) a0, 4, 0x1f, 0) != 0;
+    v4 = func_0202c2b8(a0, 4) != 0 ? 1 : func_020298c0(a0, 4, 0x1f, 0) != 0;
     if (v4 != 0) {
         return;
     }
@@ -391,7 +392,7 @@ void func_ov003_0218678c(struct Unk0200cf88 *a0) {
     } else {
         a0->mUnk_b9 = 0;
     }
-    v6 = func_0202c2b8(a0, 1) != 0 ? 1 : func_020298c0((struct Unk020298c0 *) a0, 1, 0x1f, 0) != 0;
+    v6 = func_0202c2b8(a0, 1) != 0 ? 1 : func_020298c0(a0, 1, 0x1f, 0) != 0;
     if (v6 != 0) {
         return;
     }
@@ -427,7 +428,7 @@ void func_ov003_02186680(struct Unk0200cf88 *a0) {
     } else {
         a0->mUnk_b9 = 0;
     }
-    v6 = func_0202c2b8(a0, 1) != 0 ? 1 : func_020298c0((struct Unk020298c0 *) a0, 1, 0x1f, 0) != 0;
+    v6 = func_0202c2b8(a0, 1) != 0 ? 1 : func_020298c0(a0, 1, 0x1f, 0) != 0;
     if (v6 != 0) {
         return;
     }

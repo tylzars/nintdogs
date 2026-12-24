@@ -14,6 +14,7 @@
 #include "ov003/code_02189794.h"
 #include "registers.h"
 #include "code_02074848.h"
+#include "code_020a54c0.h"
 
 void func_ov003_02187f90(struct Unk0200cf88 *a0) {
     func_ov003_0218012c(a0);

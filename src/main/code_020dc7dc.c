@@ -409,7 +409,7 @@ static inline void func_020dd924_inline2(struct Unk020e85f4B *a0, u32 a1, u32 a2
 }
 
 void func_020dd924(struct Unk0203b934_108 *a0) {
-    struct Unkov005_021639d8B *v1;
+    struct Unk021555f4 *v1;
     struct Unk020e85f4B *v2;
     struct Unk021549e4 *v3;
     s32 v4;
@@ -777,7 +777,7 @@ struct Unk021249c8 *func_020dcbf0(void *a0, s32 a1) {
     v1 = func_020038a8(a0, 0x144);
     func_020ca530((struct Unk020ca530 *) v1, 0xff);
     func_020ca4b0((struct Unk021249c8 *) v1, func_020dd924);
-    v1->mUnk_1c = (struct Unkov005_021639d8B *) func_020a5fcc();
+    v1->mUnk_1c = func_020a5fcc();
     v1->mUnk_20 = 0;
     v1->mUnk_24 = 0;
     v1->mUnk_26 = 2;

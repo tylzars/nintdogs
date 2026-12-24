@@ -11,6 +11,7 @@
 #include "ov003/code_02189794.h"
 #include "registers.h"
 #include "code_02074848.h"
+#include "code_020a54c0.h"
 
 void func_ov003_021859cc(struct Unk0200cf88 *a0) {
     func_ov003_02185a20(a0, 0, 0xa, 1, 0x1f7, 1, 0, 0x16, 0x1a4, 0x1a6);
@@ -109,7 +110,7 @@ s32 func_ov003_02185208(struct Unk0200cf88 *a0, s32 a1, s32 a2) {
     v1 = (s16) a2;
     b0 = data_02159e94->mUnk_1c->mUnk_48;
     func_01ff832c(-0x400, &b0, &a0->mUnk_2f4[2] + v1, &b12);
-    func_020dc53c(data_0214da80, (Vec3 *) &a0->mUnk_3f0 + v1, &b12);
+    func_020dc53c(data_0214da80, &a0->mUnk_3f0[v1], &b12);
     v4 = func_02028120(a0);
     func_01ff832c(((s64) v4 * -0x300c + 0x800) >> 12, &b0, &a0->mUnk_2a0, &b12);
     func_020dc53c(data_0214da80, &a0->mUnk_278, &b12);
@@ -153,12 +154,9 @@ s32 func_ov003_02185208(struct Unk0200cf88 *a0, s32 a1, s32 a2) {
 }
 
 void func_ov003_021851a8(struct Unk0200cf88 *a0, s32 a1, s32 a2) {
-    Vec3 *v2;
-
     if (func_ov003_02185208(a0, a1, a2) != 0) {
-        v2 = (Vec3 *) &a0->mUnk_3f4;
-        if (v2[(s16) a2].x > a0->mUnk_2d0.y) {
-            v2[(s16) a2].x = a0->mUnk_2d0.y;
+        if (a0->mUnk_3f0[(s16) a2].y > a0->mUnk_2d0.y) {
+            a0->mUnk_3f0[(s16) a2].y = a0->mUnk_2d0.y;
         }
     } else {
         func_0203e5e8(a0, (s16) (a1 + 0xec));

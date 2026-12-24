@@ -17,8 +17,8 @@ static inline void func_ov004_02162890_inline(struct Unk0200cf88 *a0) {
 
     a0->mUnk_484 = 0;
     a0->mUnk_2a0.x = a0->mUnk_2a0.x - a0->mUnk_484;
-    a0->mUnk_3f0 = a0->mUnk_3f0 - a0->mUnk_484;
-    a0->mUnk_3fc = a0->mUnk_3fc - a0->mUnk_484;
+    a0->mUnk_3f0[0].x = a0->mUnk_3f0[0].x - a0->mUnk_484;
+    a0->mUnk_3f0[1].x = a0->mUnk_3f0[1].x - a0->mUnk_484;
     a0->mUnk_488 = a0->mUnk_488 + 1;
     if (func_0211e104() != 0) {
         func_0211cac0(a0->mUnk_484);
@@ -53,8 +53,8 @@ void func_ov004_021627cc(struct Unk0200cf88 *a0) {
 
     a0->mUnk_484 = 0;
     a0->mUnk_2a0.x = a0->mUnk_2a0.x - a0->mUnk_484;
-    a0->mUnk_3f0 = a0->mUnk_3f0 - a0->mUnk_484;
-    a0->mUnk_3fc = a0->mUnk_3fc - a0->mUnk_484;
+    a0->mUnk_3f0[0].x = a0->mUnk_3f0[0].x - a0->mUnk_484;
+    a0->mUnk_3f0[1].x = a0->mUnk_3f0[1].x - a0->mUnk_484;
     a0->mUnk_488 = a0->mUnk_488 + 1;
     if (func_0211e104() != 0) {
         func_0211cac0(a0->mUnk_484);

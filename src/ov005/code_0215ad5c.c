@@ -10,6 +10,7 @@
 #include "ov005/code_0215bc8c.h"
 #include "registers.h"
 #include "code_02074848.h"
+#include "code_020a54c0.h"
 
 void func_ov005_0215b76c(void *a0) {
     s32 v1;

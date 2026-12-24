@@ -14,6 +14,7 @@
 #include "code_02074848.h"
 #include "code_02099660.h"
 #include "code_02099c68.h"
+#include "code_020a54c0.h"
 
 static inline s32 func_ov005_0215ab98_inline(s32 a0) {
     return a0 > 0 ? a0 : -a0;

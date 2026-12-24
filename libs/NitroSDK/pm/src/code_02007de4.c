@@ -162,21 +162,21 @@ static inline s32 func_02013a6c_inline(struct Unk0200cf88 *a0) {
     return 1;
 }
 
-void func_02014188(struct Unk02014188 *a0, s32 a1) {
+void func_02014188(struct Unk0200cf88 *a0, s32 a1) {
     if (a1 != 0) {
         switch (func_02014188_inline(0x1e)) {
             case 0:
             case 1:
             case 2:
-                func_0203e5ac((struct Unk0200cf88 *) a0, 1, 0x15);
+                func_0203e5ac(a0, 1, 0x15);
                 break;
             case 3:
             case 4:
             case 5:
-                func_0203e5ac((struct Unk0200cf88 *) a0, 1, 0x16);
+                func_0203e5ac(a0, 1, 0x16);
                 break;
             case 6:
-                func_0203e5ac((struct Unk0200cf88 *) a0, 1, 0x17);
+                func_0203e5ac(a0, 1, 0x17);
                 break;
             case 7:
                 a0->mUnk_12e = 0;
@@ -189,7 +189,7 @@ void func_02014188(struct Unk02014188 *a0, s32 a1) {
                 break;
         }
     } else {
-        func_0203e5ac((struct Unk0200cf88 *) a0, 1, 0);
+        func_0203e5ac(a0, 1, 0);
         a0->mUnk_12e = 0;
     }
 }
@@ -3109,7 +3109,7 @@ void func_0200c690(struct Unk0200cf88 *a0) {
     }
 }
 
-void func_0200c564(struct Unk02014188 *a0, Vec3 *a1) {
+void func_0200c564(struct Unk0200cf88 *a0, Vec3 *a1) {
     struct Unk0214da84 *v1;
     s32 v2;
     u16 v3;
@@ -3951,7 +3951,7 @@ void func_02009688(struct Unk0200cf88 *a0) {
                     v5 = -a0->mUnk_8a8[i].z;
                     v3 = (s32) (((s64) v5 * v2 + 0x800) >> 12);
                     v4 = (s32) (((s64) v3 * 0x2b + 0x800) >> 12);
-                    b36 = data_02159e94->mUnk_1c->mUnk_30B;
+                    b36 = data_02159e94->mUnk_1c->mUnk_30;
                     func_01ff832c(v4 * a0->mUnk_8a8[i].x >> 12, &b0, &b36, &b36);
                     func_01ff832c(v4 * a0->mUnk_8a8[i].y >> 12, &b12, &b36, &b36);
                     func_01ff832c(a0->mUnk_8a8[i].z, &b24, &b36, &b36);

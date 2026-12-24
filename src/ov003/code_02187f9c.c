@@ -9,6 +9,7 @@
 #include "ov003/code_0217fa7c.h"
 #include "ov003/code_02188bb0.h"
 #include "code_02074848.h"
+#include "code_020a54c0.h"
 
 void func_ov003_021888ec(struct Unk0200cf88 *a0, s32 a1, s32 a2) {
     s32 v1;

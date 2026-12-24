@@ -4,6 +4,7 @@
 #include "code_02006fd8.h"
 #include "code_02007de4.h"
 #include "code_020142a4.h"
+#include "code_020a54c0.h"
 #include "main/code_020dbb00.h"
 #include "ov003/code_0217fa7c.h"
 #include "ov003/code_021805a8.h"
@@ -73,7 +74,7 @@ void func_ov003_02182014(struct Unk0200cf88 *a0) {
         func_02025d60(a0);
     }
     func_02037130(a0, 0x300);
-    if (func_020298c0((struct Unk020298c0 *) a0, 0, 0x1ff, 0) == 0 && a0->mUnk_a1 == 0) {
+    if (func_020298c0(a0, 0, 0x1ff, 0) == 0 && a0->mUnk_a1 == 0) {
         func_0203e5e8(a0, 0xec);
     }
 }

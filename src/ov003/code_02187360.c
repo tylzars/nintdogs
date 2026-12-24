@@ -28,7 +28,7 @@ s32 func_ov003_0218758c(struct Unk0200cf88 *a0, s32 a1, s32 a2, s32 a3) {
     } else {
         a0->mUnk_b9 = 0;
     }
-    v3 = func_0202c2b8(a0, a1) != 0 ? 1 : func_020298c0((struct Unk020298c0 *) a0, a1, a2, 0) != 0;
+    v3 = func_0202c2b8(a0, a1) != 0 ? 1 : func_020298c0(a0, a1, a2, 0) != 0;
     if (v3 != 0) {
         return 1;
     }

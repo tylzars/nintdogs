@@ -14,6 +14,7 @@
 #include "code_02074848.h"
 #include "code_02099660.h"
 #include "code_02099c68.h"
+#include "code_020a54c0.h"
 
 struct Unkov003_021987f0 data_ov003_021987f0 = {{0x12c, 0xf0, 0x1e0, 0x168, 0x1a4}};
 struct Unkov003_021987fc data_ov003_021987fc = {{0x1518, 0x1518, 0x1c20, 0x1770, 0x19c8}};
@@ -115,7 +116,7 @@ void func_ov003_0218927c(struct Unk0200cf88 *a0, s32 a1, s32 a2, s32 a3, s32 a4)
         func_0202937c(a0, a1);
         return;
     }
-    if (a0->mUnk_2a0.y <= 0 && func_020298c0((struct Unk020298c0 *) a0, a1, a4, v1) != 0) {
+    if (a0->mUnk_2a0.y <= 0 && func_020298c0(a0, a1, a4, v1) != 0) {
         return;
     }
     if (a0->mUnk_a3 != 0 && func_02022ddc(a0, a2, a3) != 0) {
@@ -289,8 +290,7 @@ void func_ov003_02188bb0(struct Unk0200cf88 *a0, s32 a1, s32 a2, Vec3 *a3, s32 a
         func_0203e5e8(a0, (s16) (a1 + 0xec));
         return;
     }
-    if (((data_02159e94->mUnk_82.mUnk_02 & 2) != 0 || v10 > 1) &&
-        func_020298c0((struct Unk020298c0 *) a0, a1, a2, v1) != 0) {
+    if (((data_02159e94->mUnk_82.mUnk_02 & 2) != 0 || v10 > 1) && func_020298c0(a0, a1, a2, v1) != 0) {
         return;
     }
     if (func_0202df7c(a0) != 0) {

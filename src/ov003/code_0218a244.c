@@ -4,6 +4,7 @@
 #include "code_020142a4.h"
 #include "main/code_020208f4.h"
 #include "code_020681f8.h"
+#include "code_020a54c0.h"
 #include "registers.h"
 
 s32 func_ov003_0218a6e4(struct Unk0200cf88 *a0) {

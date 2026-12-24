@@ -13,7 +13,7 @@
 #include "code_020742bc.h"
 #include "model_set_and_texture_getters.h"
 
-struct Unk02014188;
+struct Unk0200cf88;
 struct Unk0200cf88;
 struct Unk0200ec10;
 struct Unk0200eb88;
@@ -33,7 +33,7 @@ struct Unk0206ab00;
 struct Unkov004_0216ae44;
 struct Unk020138fcB;
 struct Unk020090bcB;
-void func_02014188(struct Unk02014188 *a0, s32 a1);
+void func_02014188(struct Unk0200cf88 *a0, s32 a1);
 void func_0201408c(struct Unk0200cf88 *a0, s32 a1);
 void func_02013f50(struct Unk0200cf88 *a0);
 void func_02013e14(struct Unk0200cf88 *a0);
@@ -134,7 +134,7 @@ void func_0200cb28(struct Unk0200cf88 *a0);
 void func_0200c958(struct Unk0200cf88 *a0);
 void func_0200c8c4(struct Unk0200cf88 *a0);
 void func_0200c690(struct Unk0200cf88 *a0);
-void func_0200c564(struct Unk02014188 *a0, Vec3 *a1);
+void func_0200c564(struct Unk0200cf88 *a0, Vec3 *a1);
 void func_0200c4d4(void *a0);
 void *func_0200c488(s32 a0, s32 a1);
 struct Unk0200c360 *func_0200c360();

@@ -68,7 +68,7 @@ void func_020eb0d8(struct Unk0203b934_108 *a0) {
                 return;
             }
             if (func_020ce710() == 1) {
-                func_02027cbc((struct Unk02027cbc *) func_01ffdb08(a0->mUnk_11c), 1);
+                func_02027cbc((struct Unk0200cf88 *) func_01ffdb08(a0->mUnk_11c), 1);
                 a0->mUnk_118 = 0x1f;
                 a0->mUnk_11c = -1;
                 func_020decd0(a0, 2);
@@ -100,7 +100,7 @@ void func_020eb0d8(struct Unk0203b934_108 *a0) {
                 return;
             }
             func_020ce674(1);
-            func_02027cbc((struct Unk02027cbc *) func_01ffdb08(a0->mUnk_11c), 1);
+            func_02027cbc((struct Unk0200cf88 *) func_01ffdb08(a0->mUnk_11c), 1);
             a0->mUnk_118 = 0x1f;
             a0->mUnk_11c = -1;
             func_020decd0(a0, 2);

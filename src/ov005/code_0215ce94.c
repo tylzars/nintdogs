@@ -9,6 +9,7 @@
 #include "ov005/code_0215e51c.h"
 #include "ov005/code_02164b18.h"
 #include "code_02074848.h"
+#include "code_020a54c0.h"
 
 void func_ov005_0215dafc(void *a0) {
     if (func_0203535c(a0) == 0) {

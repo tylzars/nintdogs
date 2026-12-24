@@ -96,7 +96,7 @@ void func_ov003_021622b4(struct Unk0200cf88 *a0) {
     a0->mUnk_948 = a0->mUnk_948 | 4;
 }
 
-void func_ov003_02162194(struct Unk02025d80 *a0) {
+void func_ov003_02162194(struct Unk0200cf88 *a0) {
     struct Unk021249c8 *v1;
     s32 v2;
     s32 v3;
@@ -104,19 +104,19 @@ void func_ov003_02162194(struct Unk02025d80 *a0) {
     Vec3 b0;
     Vec3 b12;
 
-    a0->mUnk_152 = 0x159;
-    a0->mUnk_156 = 1;
+    a0->mUnk_152[0] = 0x159;
+    a0->mUnk_152[2] = 1;
     a0->mUnk_93 = 7;
     a0->mUnk_9e = 1;
     func_02025d80(a0);
-    func_02025480((struct Unk0200cf88 *) a0);
+    func_02025480(a0);
     a0->mUnk_948 |= 4;
-    *(Vec3 *) &a0->mUnk_390 = *(Vec3 *) &a0->mUnk_2e8;
-    a0->mUnk_490 = 0;
-    a0->mUnk_494 = 0;
-    a0->mUnk_498 = 0;
+    a0->mUnk_390 = a0->mUnk_2e8;
+    a0->mUnk_490.x = 0;
+    a0->mUnk_490.y = 0;
+    a0->mUnk_490.z = 0;
     a0->mUnk_464 = a0->mUnk_484;
-    v1 = func_020361ac((struct Unk0200cf88 *) a0);
+    v1 = func_020361ac(a0);
     if (v1 == 0) {
         return;
     }
@@ -127,7 +127,7 @@ void func_ov003_02162194(struct Unk02025d80 *a0) {
     }
     v4 = &b0;
     *v4 = data_02159e94->mUnk_9c;
-    VEC_Subtract(v4, (Vec3 *) &a0->mUnk_2e8, &b12);
+    VEC_Subtract(v4, &a0->mUnk_2e8, &b12);
     a0->mUnk_464 = VEC_Mag(&b12);
 }
 

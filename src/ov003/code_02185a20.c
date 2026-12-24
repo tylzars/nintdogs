@@ -36,7 +36,7 @@ static inline void func_ov003_02186254_inline(struct Unk0200cf88 *a0, s32 a1, s3
     } else {
         a0->mUnk_b9 = 0;
     }
-    v6 = func_0202c2b8(a0, a1) != 0 ? 1 : func_020298c0((struct Unk020298c0 *) a0, a1, 0x1f, 0) != 0;
+    v6 = func_0202c2b8(a0, a1) != 0 ? 1 : func_020298c0(a0, a1, 0x1f, 0) != 0;
     if (v6 != 0) {
         return;
     }
@@ -287,7 +287,7 @@ void func_ov003_02185a20(struct Unk0200cf88 *a0, s32 a1, s32 a2, s32 a3, s32 a4,
             }
             break;
     }
-    if (func_020298c0((struct Unk020298c0 *) a0, a1, a4, a5) != 0) {
+    if (func_020298c0((struct Unk0200cf88 *) a0, a1, a4, a5) != 0) {
         return;
     }
     if (v1 != 0) {

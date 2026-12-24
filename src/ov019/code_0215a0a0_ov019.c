@@ -23,7 +23,7 @@
 #include "sin_cos_table.h"
 
 void func_ov019_0215a0a0(struct Unkov019_0215a0a0 *a0) {
-    struct Unkov019_0215a0a0Y *v1;
+    struct Unk020ca604 *v1;
     s32 v2;
     s32 v3;
     s32 v4;

@@ -206,7 +206,7 @@ s32 func_ov003_02182bf8(struct Unk0200cf88 *a0, s32 a1, s32 a2, s32 a3, s32 a4) 
     } else {
         a0->mUnk_b9 = 0;
     }
-    if (func_020298c0((struct Unk020298c0 *) a0, a1, a2, 0) != 0) {
+    if (func_020298c0(a0, a1, a2, 0) != 0) {
         return 1;
     }
     if (a3 != 0) {

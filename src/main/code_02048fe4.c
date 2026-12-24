@@ -152,7 +152,7 @@ s32 func_02048fe4(struct Unk0200cf88 *a0, s32 *a1, s32 a2, s32 a3, s16 a4, s32 a
         }
         a0->mUnk_91[v9] = 4;
         a0->mUnk_91[1 - v9] = 0;
-        func_020327bc(v11, &((Vec3 *) &a0->mUnk_3f0)[v9], v2);
+        func_020327bc(v11, &a0->mUnk_3f0[v9], v2);
         func_020327bc(v11, &a0->mUnk_3b4, v1);
         *a1 = (&a0->mUnk_3b4)->y;
         func_02033c98(a0);
