@@ -3,63 +3,40 @@
 #include "code_0206cbc4.h"
 #include "code_02076b9c.h"
 #include "code_02079730.h"
+#include "linked_list_add_remove_and_walk.h"
 
-// non-matching: size: 8 bytes smaller (0x94 vs 0x9c); 21 words differ (first +0x10)
-void func_02079dc0(struct Unk02079dc0X *a0, struct Unk02079dc0Y *a1, struct Unk02079dc0W *a2) {
-    u16 *v1;
-    u32 v2;
-    s32 v3;
-    struct Unk02079dc0Z *v4;
-    u16 b0;
+void func_02079dc0(NNSG3dAnmObj *a0, NNSG3dResJntAnm *a1, const NNSG3dResMdl *a2) {
+    u32 v0;
+    const u32 *v1;
+    const u16 *v3;
+    vu16 v2;
 
-    a0->mUnk_08 = a1;
-    a0->mUnk_0c = data_0213cafc;
-    a0->mUnk_19 = a2->mUnk_17;
-    b0 = 0;
-    MIi_CpuClear16(b0, a0->mUnk_1a, a0->mUnk_19 << 1);
-    v1 = &a1->mUnk_14;
+    a0->mResAnm = a1;
+    a0->mFuncAnm = data_0213cafc;
+    a0->mNumMapData = a2->mInfo.mNumNode;
     v2 = 0;
-    if (a1->mUnk_06 <= 0) {
-        return;
+    MIi_CpuClear16(v2, a0->mMapData, a0->mNumMapData * sizeof(u16));
+    v3 = a1->mTagOffsets;
+    for (v0 = 0; v0 < a1->mNumNode; v0++) {
+        v1 = OFFSET_PTR(u32, a1, v3[v0]);
+        a0->mMapData[v0] = *v1 >> 24 | 0x100;
     }
-    do {
-        v3 = v1[v2];
-        v4 = &a0->mUnk_00[v2];
-        v2++;
-        *(u16 *) ((u8 *) v4 + 0x1a) = (u32) * (s32 *) ((u8 *) a1 + v3) >> 0x18 | 0x100;
-    } while (v2 < a1->mUnk_06);
 }
 
-// non-matching: size, frame: 4 bytes larger (0x88 vs 0x84); 18 words differ (first +0x0)
-void func_02079d3c(s32 *a0, struct Unk02079d3cB *a1, s32 a2) {
-    struct Unk02079d3cC *v1;
+void func_02079d3c(NNSG3dJntAnmResult *a0, NNSG3dAnmObj *a1, u32 a2) {
+    const NNSG3dResJntAnm *v0;
+    s32 v1;
     s32 v2;
-    s32 v3;
-    void *v4;
-    s32 v5;
-    struct Unk021510bcB *v6;
-    struct Unk02079c6c *v7;
-    s32 (*v8)();
-    u8 b4[28];
+    Vec3 b0[2];
 
-    v1 = a1->mUnk_08;
-    v2 = a1->mUnk_00;
-    v3 = v1->mUnk_04 << 0xc;
-    if (v2 >= v3) {
-        v2 = v3 - 1;
-    } else if (v2 < 0) {
-        v2 = 0;
+    v0 = a1->mResAnm;
+    v1 = a1->mFrame;
+    v2 = v0->mNumFrame << 12;
+    if (v1 >= v2) {
+        v1 = v2 - 1;
+    } else if (v1 < 0) {
+        v1 = 0;
     }
-    func_02079730((s32) v1, a2, v2, (s32) a0, b4);
-    v4 = b4;
-    if ((*a0 & 1) != 0) {
-        v5 = 4;
-    }
-    v6 = (struct Unk021510bcB *) &NNS_G3dRS;
-    v7 = v6->mUnk_00;
-    v8 = v6->mUnk_e8;
-    if ((*a0 & 1) == 0) {
-        v5 = 0;
-    }
-    v8(a0, v4, v7, v5);
+    func_02079730(v0, a2, v1, a0, b0);
+    NNS_G3dRS->mFuncJntScale(a0, b0, NNS_G3dRS->mC, (a0->mFlag & 1) != 0 ? 4 : 0);
 }

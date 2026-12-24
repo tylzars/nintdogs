@@ -450,7 +450,7 @@ void func_ov009_0215a14c(void) {
     func_020748c0((struct Unk020748c0Y *) &b28);
     func_020748e8((struct Unk020748e8Y *) &b16);
     func_02074910();
-    func_020772c0((struct Unk020772c0 *) data_ov009_0215ad80->mUnk_7c);
+    func_020772c0((NNSG3dRenderObj *) data_ov009_0215ad80->mUnk_7c);
     func_02077a28();
     func_ov009_0215a14c_inline4();
 }

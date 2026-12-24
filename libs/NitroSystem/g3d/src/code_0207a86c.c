@@ -1,37 +1,26 @@
 #include "code_0207a86c.h"
 #include "animation_lookup.h"
 #include "code_0206cbc4.h"
+#include "linked_list_add_remove_and_walk.h"
 
-// non-matching: regs, order: 11 words differ (first +0x3c)
-void func_0207a86c(s32 a0, s32 a1, s32 a2) {
-    s32 v1;
+void func_0207a86c(NNSG3dAnmObj *a0, NNSG3dResTexPatAnm *a1, const NNSG3dResMdl *a2) {
+    u32 v0;
+    const NNSG3dResMat *v1;
     s32 v2;
-    u32 v3;
-    s32 v4;
-    void *v5;
-    s32 v6;
-    s32 v7;
-    u8 b0[4];
+    const NNSG3dResDictEntryHeader *v3;
+    vu16 v4;
 
-    v1 = *(s32 *) ((u8 *) a2 + 8);
-    *(s32 *) ((u8 *) a0 + 0xc) = *(s32 *) ((u8 *) data_0213cb04);
-    *(u8 *) ((u8 *) a0 + 0x19) = *(u8 *) ((u8 *) a2 + 0x18);
-    *(s32 *) ((u8 *) a0 + 8) = a1;
-    *(u16 *) ((u8 *) b0) = 0;
-    v2 = a2 + v1;
-    MIi_CpuClear16(*(u16 *) ((u8 *) b0), (void *) (a0 + 0x1a), *(u8 *) ((u8 *) a0 + 0x19) << 1);
-    v3 = 0;
-    if ((u32) * (u8 *) ((u8 *) a1 + 0xd) <= 0) {
-        return;
-    }
-    v4 = a1 + 0xc;
-    v5 = (void *) (v2 + 4);
-    do {
-        v6 = v4 + *(u16 *) ((u8 *) a1 + 0x12);
-        v7 = NNS_G3dGetResDictIdxByName(v5, (u32 *) (v6 + *(u16 *) ((u8 *) v6 + 2) + v3 * 0x10));
-        if (v7 >= 0) {
-            *(u16 *) ((u8 *) a0 + (v7 << 1) + 0x1a) = v3 | 0x100;
+    v1 = OFFSET_PTR(NNSG3dResMat, a2, a2->mOfsMat);
+    a0->mFuncAnm = data_0213cb04;
+    a0->mNumMapData = a2->mInfo.mNumMat;
+    a0->mResAnm = a1;
+    v4 = 0;
+    MIi_CpuClear16(v4, a0->mMapData, a0->mNumMapData * sizeof(u16));
+    for (v0 = 0; v0 < a1->mDict.mNumEntry; v0++) {
+        v3 = OFFSET_PTR(NNSG3dResDictEntryHeader, &a1->mDict, a1->mDict.mOfsEntry);
+        v2 = NNS_G3dGetResDictIdxByName(&v1->mDict, DICT_ENTRY_NAME(v3, v0));
+        if (v2 >= 0) {
+            a0->mMapData[v2] = v0 | 0x100;
         }
-        v3++;
-    } while (v3 < (u32) * (u8 *) ((u8 *) a1 + 0xd));
+    }
 }

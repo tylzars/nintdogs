@@ -3,6 +3,7 @@
 #include "types.h"
 
 struct Unk020dc574Y;
+#include "code_020742bc.h"
 #include "code_020073e4.h"
 #include "matrix_4x3_basic_2.h"
 
@@ -193,8 +194,8 @@ struct Unk02026bfcB {
 
 struct Unk01ffdfe4 {
     /* 00 */ u8 pad_00[0x4];
-    /* 04 */ struct Unk020772c0 mUnk_04;
-    /* 54 */ u8 pad_54[0x8];
+    /* 04 */ NNSG3dRenderObj mUnk_04;
+    /* 58 */ u8 pad_58[0x4];
     /* 5c */ struct Unk02026bfcB *mUnk_5c;
     /* 60 */ MtxFx43 *mUnk_60;
 };

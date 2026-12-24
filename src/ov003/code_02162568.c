@@ -357,7 +357,7 @@ void func_ov003_021625f8(struct Unk02025bfc *a0) {
         v4 = (s16) (u16) (v3 & 0xfff);
         v5 = (s32) (((s64) v4 * 0x6000 + 0x800) >> 12) - 0x3000;
     } else {
-        func_020285d8(a0, (struct Unk020285d8B *) &a0->mUnk_26c, (struct Unk02028490 *) &a0->mUnk_3b4);
+        func_020285d8(a0, (struct Unk020285d8B *) &a0->mUnk_26c, (struct Unk021399dc *) &a0->mUnk_3b4);
         v2 = data_0214da84;
         v3 = v2->mUnk_00 * 0x10dcd + 1;
         v2->mUnk_00 = v3;

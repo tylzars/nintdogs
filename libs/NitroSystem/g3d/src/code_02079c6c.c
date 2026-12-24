@@ -1,12 +1,13 @@
+#include "code_02076b9c.h"
 #include "code_02079c6c.h"
 #include "linked_list_add_remove_and_walk.h"
-
-extern NNSG3dRS *NNS_G3dRS;
+#include "texture_pattern_anim_lookup.h"
+#include "code_02073dc4.h"
 
 void getMdlScale_(NNSG3dJntAnmResult *out) {
     u32 flags;
     NNSG3dResDict *nodeInfo;
-    u8 *table;
+    NNSG3dResDictEntryHeader *table;
     NNSG3dRS *rs;
     u32 nodeOfs;
     u8 *scalePtr;
@@ -15,8 +16,8 @@ void getMdlScale_(NNSG3dJntAnmResult *out) {
     rs = NNS_G3dRS;
     nodeInfo = rs->mResNodeInfo;
     cmd = rs->mC;
-    table = (u8 *) nodeInfo + nodeInfo->mOfsEntry;
-    nodeOfs = *(u32 *) (table + *(u16 *) table * cmd[1] + 4);
+    table = OFFSET_PTR(NNSG3dResDictEntryHeader, nodeInfo, nodeInfo->mOfsEntry);
+    nodeOfs = *DICT_ENTRY(u32, table, cmd[1]);
     flags = *OFFSET_PTR(u16, nodeInfo, nodeOfs);
     scalePtr = (u8 *) nodeInfo + nodeOfs + 4;
     if (!(flags & 1)) {

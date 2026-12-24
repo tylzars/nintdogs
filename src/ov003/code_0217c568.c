@@ -88,7 +88,7 @@ void func_ov003_0217c568(struct Unk0202d3cc *a0) {
         v11 = func_02037130((struct Unk02037130 *) a0, 0x301);
     } else {
         func_020285d8((struct Unk02025bfc *) a0, (struct Unk020285d8B *) &a0->mUnk_26c,
-                      (struct Unk02028490 *) a0->mUnk_3b4);
+                      (struct Unk021399dc *) a0->mUnk_3b4);
         if (data_02159e94->mUnk_b8 != 0) {
             a0->mUnk_93 = 0;
         } else {

@@ -257,7 +257,7 @@ struct Unk02006cb4 {
 };
 
 struct Unk0207836c {
-    /* 0 */ s32 mUnk_00;
+    /* 0 */ u32 mUnk_00;
     /* 4 */ u8 pad_04[0x8];
     /* c */ u16 mUnk_0c;
     /* e */ u16 mUnk_0e;

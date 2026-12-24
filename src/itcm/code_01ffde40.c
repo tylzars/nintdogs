@@ -225,7 +225,7 @@ void func_01ffdfe4(void *a0) {
             }
             func_020772c0(&v1->mUnk_1c->mUnk_04);
         } else {
-            v4 = v1->mUnk_1c->mUnk_04.mUnk_04;
+            v4 = v1->mUnk_1c->mUnk_04.mResMdl;
             if (NNS_G3dGlb.mUnk_fc & 1) {
                 func_020749f8();
             }
@@ -234,7 +234,7 @@ void func_01ffdfe4(void *a0) {
             func_0207782c(0x17, &v3, 12);
             func_0207782c(0x1b, &v1->mUnk_24, 3);
             NNS_G3dMdlSetMdlPolygonID(v4, v1->mUnk_84, v1->mUnk_22);
-            v4 = v1->mUnk_1c->mUnk_04.mUnk_04;
+            v4 = v1->mUnk_1c->mUnk_04.mResMdl;
             NNS_G3dDraw1Mat1Shp(v4, v1->mUnk_84, v1->mUnk_86, TRUE);
         }
     }

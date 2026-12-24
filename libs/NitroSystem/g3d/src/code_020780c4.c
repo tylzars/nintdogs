@@ -11,7 +11,7 @@ void NNS_G3dMdlSetMdlDiff(NNSG3dResMdl *mdl, u32 matId, u32 color) {
 
     mat = OFFSET_PTR(NNSG3dResMat, mdl, mdl->mOfsMat);
     entries = OFFSET_PTR(NNSG3dResDictEntryHeader, &mat->mDict, mat->mDict.mOfsEntry);
-    data = OFFSET_PTR(NNSG3dResMatData, mat, *(u32 *) (entries->mData + entries->mSizeUnit * matId));
+    data = OFFSET_PTR(NNSG3dResMatData, mat, *DICT_ENTRY(u32, entries, matId));
     data->mDiffAmb = (data->mDiffAmb & -0x8000) | color;
 }
 
@@ -23,7 +23,7 @@ void NNS_G3dMdlSetMdlAmb(NNSG3dResMdl *mdl, u32 matId, u32 color) {
 
     mat = OFFSET_PTR(NNSG3dResMat, mdl, mdl->mOfsMat);
     entries = OFFSET_PTR(NNSG3dResDictEntryHeader, &mat->mDict, mat->mDict.mOfsEntry);
-    data = OFFSET_PTR(NNSG3dResMatData, mat, *(u32 *) (entries->mData + entries->mSizeUnit * matId));
+    data = OFFSET_PTR(NNSG3dResMatData, mat, *DICT_ENTRY(u32, entries, matId));
     data->mDiffAmb = (data->mDiffAmb & 0x8000ffff) | (color << 16);
 }
 
@@ -35,7 +35,7 @@ void NNS_G3dMdlSetMdlSpec(NNSG3dResMdl *mdl, u32 matId, u32 color) {
 
     mat = OFFSET_PTR(NNSG3dResMat, mdl, mdl->mOfsMat);
     entries = OFFSET_PTR(NNSG3dResDictEntryHeader, &mat->mDict, mat->mDict.mOfsEntry);
-    data = OFFSET_PTR(NNSG3dResMatData, mat, *(u32 *) (entries->mData + entries->mSizeUnit * matId));
+    data = OFFSET_PTR(NNSG3dResMatData, mat, *DICT_ENTRY(u32, entries, matId));
     data->mSpecEmi = (data->mSpecEmi & -0x8000) | color;
 }
 
@@ -47,7 +47,7 @@ void NNS_G3dMdlSetMdlEmi(NNSG3dResMdl *mdl, u32 matId, u32 color) {
 
     mat = OFFSET_PTR(NNSG3dResMat, mdl, mdl->mOfsMat);
     entries = OFFSET_PTR(NNSG3dResDictEntryHeader, &mat->mDict, mat->mDict.mOfsEntry);
-    data = OFFSET_PTR(NNSG3dResMatData, mat, *(u32 *) (entries->mData + entries->mSizeUnit * matId));
+    data = OFFSET_PTR(NNSG3dResMatData, mat, *DICT_ENTRY(u32, entries, matId));
     data->mSpecEmi = (data->mSpecEmi & 0x8000ffff) | (color << 16);
 }
 
@@ -59,7 +59,7 @@ void NNS_G3dMdlSetMdlLightEnableFlag(NNSG3dResMdl *mdl, u32 matId, u32 light) {
 
     mat = OFFSET_PTR(NNSG3dResMat, mdl, mdl->mOfsMat);
     entries = OFFSET_PTR(NNSG3dResDictEntryHeader, &mat->mDict, mat->mDict.mOfsEntry);
-    data = OFFSET_PTR(NNSG3dResMatData, mat, *(u32 *) (entries->mData + entries->mSizeUnit * matId));
+    data = OFFSET_PTR(NNSG3dResMatData, mat, *DICT_ENTRY(u32, entries, matId));
     data->mPolyAttr = (data->mPolyAttr & ~0xf) | light;
 }
 
@@ -71,7 +71,7 @@ void NNS_G3dMdlSetMdlPolygonID(NNSG3dResMdl *mdl, u32 matId, u32 polygonId) {
 
     mat = OFFSET_PTR(NNSG3dResMat, mdl, mdl->mOfsMat);
     entries = OFFSET_PTR(NNSG3dResDictEntryHeader, &mat->mDict, mat->mDict.mOfsEntry);
-    data = OFFSET_PTR(NNSG3dResMatData, mat, *(u32 *) (entries->mData + entries->mSizeUnit * matId));
+    data = OFFSET_PTR(NNSG3dResMatData, mat, *DICT_ENTRY(u32, entries, matId));
     data->mPolyAttr = (data->mPolyAttr & ~MATERIAL_POLY_ID_MASK) | (polygonId << 24);
 }
 
@@ -83,6 +83,6 @@ void NNS_G3dMdlSetMdlAlpha(NNSG3dResMdl *mdl, u32 matId, u32 alpha) {
 
     mat = OFFSET_PTR(NNSG3dResMat, mdl, mdl->mOfsMat);
     entries = OFFSET_PTR(NNSG3dResDictEntryHeader, &mat->mDict, mat->mDict.mOfsEntry);
-    data = OFFSET_PTR(NNSG3dResMatData, mat, *(u32 *) (entries->mData + entries->mSizeUnit * matId));
+    data = OFFSET_PTR(NNSG3dResMatData, mat, *DICT_ENTRY(u32, entries, matId));
     data->mPolyAttr = (data->mPolyAttr & ~MATERIAL_POLY_ALPHA_MASK) | (alpha << 16);
 }

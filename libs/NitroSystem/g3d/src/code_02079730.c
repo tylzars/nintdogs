@@ -1,217 +1,203 @@
 #include "code_02079730.h"
 #include "animation_object_calc.h"
+#include "texture_pattern_anim_lookup.h"
+#include "linked_list_add_remove_and_walk.h"
+#include "code_0207a498.h"
 #include "code_020742bc.h"
 #include "code_02076244.h"
 #include "code_02076b9c.h"
 #include "code_0207874c.h"
 #include "code_020788ec.h"
 #include "code_02079c6c.h"
+#include "code_02073dc4.h"
 #include "vector_by_matrix_multiply.h"
 
-// non-matching: size: 8 bytes smaller (0x158 vs 0x160); 52 words differ (first +0x4)
-void func_02079b0c(struct Unk02079b0cX *a0) {
-    struct Unk02079b0cU *v1;
-    struct Unk02079b0cV *v2;
-    s32 v3;
-    s32 v4;
+void func_02079b0c(NNSG3dJntAnmResult *a0) {
+    NNSG3dRS *v0;
+    NNSG3dResDict *v1;
+    const NNSG3dResDictEntryHeader *v2;
+    const s16 *v4;
     s32 v5;
-    struct Unk02079b0cY *v6;
-    struct Unk02079b0cZ *v7;
+    s32 v7;
     s32 v8;
+    s32 v6;
+    const NNSG3dResNodeData *v3;
     s32 v9;
-    s32 v10;
-    s32 v11;
 
-    v1 = (struct Unk02079b0cU *) &NNS_G3dRS;
-    v2 = v1->mUnk_d4;
-    v3 = v2->mUnk_06;
-    v4 = *(s32 *) ((u8 *) v2 + *(u16 *) ((u8 *) v2 + v3) * v1->mUnk_00->mUnk_01 + v3 + 4);
-    v5 = *(u16 *) ((u8 *) v2 + v4);
-    v6 = (struct Unk02079b0cY *) ((u8 *) v2 + v4);
-    v7 = &v6->mUnk_04;
-    if ((v5 & 1) == 0) {
-        v7++;
+    v0 = NNS_G3dRS;
+    v1 = v0->mResNodeInfo;
+    v2 = OFFSET_PTR(NNSG3dResDictEntryHeader, v1, v1->mOfsEntry);
+    v3 = OFFSET_PTR(NNSG3dResNodeData, v1, *DICT_ENTRY(u32, v2, v0->mC[1]));
+    v5 = v3->mFlag;
+    v4 = v3->mTransRotData;
+    if ((v5 & NODE_FLAG_MOVE_OMITTED) == 0) {
+        v4 += 6;
     }
-    if ((v5 & 2) != 0) {
-        a0->mUnk_00 = a0->mUnk_00 | 2;
-        return;
+    if ((v5 & 2) == 0) {
+        if ((v5 & 8) != 0) {
+            v6 = (v5 & 0xf0) >> 4;
+            v7 = v4[0];
+            v8 = v4[1];
+            MI_Zero36B(a0->mRot.mElements);
+            v9 = (v3->mFlag & 0x100) != 0 ? -0x1000 : 0x1000;
+            a0->mRot.mElements[v6] = v9;
+            a0->mRot.mElements[data_02129248[v6].mUnk_00] = v7;
+            a0->mRot.mElements[data_02129249[v6].mUnk_00] = v8;
+            if ((v3->mFlag & 0x200) != 0) {
+                v8 = -v8;
+            }
+            a0->mRot.mElements[data_0212924a[v6].mUnk_00] = v8;
+            if ((v3->mFlag & 0x400) != 0) {
+                v7 = -v7;
+            }
+            a0->mRot.mElements[data_0212924b[v6].mUnk_00] = v7;
+        } else {
+            a0->mRot.mElements[0] = v3->mRotFirst;
+            a0->mRot.mElements[1] = v4[0];
+            a0->mRot.mElements[2] = v4[1];
+            a0->mRot.mElements[3] = v4[2];
+            a0->mRot.mElements[4] = v4[3];
+            a0->mRot.mElements[5] = v4[4];
+            a0->mRot.mElements[6] = v4[5];
+            a0->mRot.mElements[7] = v4[6];
+            a0->mRot.mElements[8] = v4[7];
+        }
+    } else {
+        a0->mFlag |= 2;
     }
-    if ((v5 & 8) == 0) {
-        a0->mUnk_28[0] = v6->mUnk_02;
-        a0->mUnk_2c = v7->mUnk_00;
-        a0->mUnk_30 = v7->mUnk_02;
-        a0->mUnk_34 = v7->mUnk_04;
-        a0->mUnk_38 = v7->mUnk_06;
-        a0->mUnk_3c = v7->mUnk_08;
-        a0->mUnk_40 = v7->mUnk_0a;
-        a0->mUnk_44 = *(s16 *) ((u8 *) v7 + 0xc);
-        a0->mUnk_48 = *(s16 *) ((u8 *) v7 + 0xe);
-        return;
-    }
-    v8 = (v5 & 0xf0) >> 4;
-    v9 = v7->mUnk_00;
-    v10 = v7->mUnk_02;
-    MI_Zero36B(a0->mUnk_28);
-    v11 = (v6->mUnk_00 & 0x100) != 0 ? -0x1000 : 0x1000;
-    a0->mUnk_28[v8] = v11;
-    a0->mUnk_28[data_02129248[v8].mUnk_00] = v9;
-    a0->mUnk_28[data_02129249[v8].mUnk_00] = v10;
-    if ((v6->mUnk_00 & 0x200) != 0) {
-        v10 = -v10;
-    }
-    a0->mUnk_28[data_0212924a[v8].mUnk_00] = v10;
-    if ((v6->mUnk_00 & 0x400) != 0) {
-        v9 = -v9;
-    }
-    a0->mUnk_28[data_0212924b[v8].mUnk_00] = v9;
 }
 
-// non-matching: size: 8 bytes smaller (0x3d4 vs 0x3dc); 138 words differ (first +0x1c)
-void func_02079730(s32 a0, s32 a1, s32 a2, s32 a3, u8 *a4) {
-    s32 v1;
-    s32 v2;
+void func_02079730(const NNSG3dResJntAnm *a0, u32 a1, s32 a2, NNSG3dJntAnmResult *a3, Vec3 *a4) {
+    BOOL v2;
+    u32 v1;
+    const u32 *v0;
     s32 v3;
     s32 v4;
     s32 v5;
     s32 v6;
     s32 v7;
     s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    s32 v14;
-    s32 v15;
-    s32 v16;
-    s32 v17;
-    u8 b4[8];
-    u8 b12[8];
-    u8 b20[8];
+    s32 b0[2];
+    s32 b1[2];
+    s32 b2[2];
 
-    v1 = *(u16 *) ((u8 *) a0 + (a1 << 1) + 0x14);
-    v2 = *(s32 *) ((u8 *) a0 + v1);
-    v3 = a0 + v1;
-    if ((v2 & 1) != 0) {
-        *(s32 *) ((u8 *) a3) = 7;
+    v0 = OFFSET_PTR(u32, a0, a0->mTagOffsets[a1]);
+    v1 = *v0;
+    if ((v1 & 1) != 0) {
+        a3->mFlag = 7;
         return;
     }
-    v4 = v3 + 4;
-    v5 = (a2 & 0xfff) != 0 && (*(s32 *) ((u8 *) a0 + 8) & 1) != 0;
-    *(s32 *) ((u8 *) a3) = 0;
-    if ((v2 & 6) == 0) {
-        if ((v2 & 8) == 0) {
-            if (v5 != 0) {
-                getTransDataEx_((s32 *) (a3 + 0x4c), a2, (u32 *) v4, (NNSG3dResJntAnm *) a0);
+    v0++;
+    if ((a2 & 0xfff) != 0 && (a0->mFlag & 1) != 0) {
+        v2 = 1;
+    } else {
+        v2 = 0;
+    }
+    a3->mFlag = 0;
+    if ((v1 & 6) == 0) {
+        if ((v1 & 8) == 0) {
+            if (v2 != 0) {
+                getTransDataEx_(&a3->mTrans.x, a2, v0, a0);
             } else {
-                getTransData_((s32 *) (a3 + 0x4c), a2, (u32 *) v4, (NNSG3dResJntAnm *) a0);
+                getTransData_(&a3->mTrans.x, a2, v0, a0);
             }
-            v6 = v4 + 8;
+            v0 += 2;
         } else {
-            v7 = *(s32 *) ((u8 *) v4);
-            v6 = v4 + 4;
-            *(s32 *) ((u8 *) a3 + 0x4c) = v7;
+            a3->mTrans.x = *v0++;
         }
-        if ((v2 & 0x10) == 0) {
-            if (v5 != 0) {
-                getTransDataEx_((s32 *) (a3 + 0x50), a2, (u32 *) v6, (NNSG3dResJntAnm *) a0);
+        if ((v1 & 0x10) == 0) {
+            if (v2 != 0) {
+                getTransDataEx_(&a3->mTrans.y, a2, v0, a0);
             } else {
-                getTransData_((s32 *) (a3 + 0x50), a2, (u32 *) v6, (NNSG3dResJntAnm *) a0);
+                getTransData_(&a3->mTrans.y, a2, v0, a0);
             }
-            v8 = v6 + 8;
+            v0 += 2;
         } else {
-            v9 = *(s32 *) ((u8 *) v6);
-            v8 = v6 + 4;
-            *(s32 *) ((u8 *) a3 + 0x50) = v9;
+            a3->mTrans.y = *v0++;
         }
-        if ((v2 & 0x20) == 0) {
-            if (v5 != 0) {
-                getTransDataEx_((s32 *) (a3 + 0x54), a2, (u32 *) v8, (NNSG3dResJntAnm *) a0);
+        if ((v1 & 0x20) == 0) {
+            if (v2 != 0) {
+                getTransDataEx_(&a3->mTrans.z, a2, v0, a0);
             } else {
-                getTransData_((s32 *) (a3 + 0x54), a2, (u32 *) v8, (NNSG3dResJntAnm *) a0);
+                getTransData_(&a3->mTrans.z, a2, v0, a0);
             }
-            v4 = v8 + 8;
+            v0 += 2;
         } else {
-            v10 = *(s32 *) ((u8 *) v8);
-            v4 = v8 + 4;
-            *(s32 *) ((u8 *) a3 + 0x54) = v10;
+            a3->mTrans.z = *v0++;
         }
-    } else if ((v2 & 2) != 0) {
-        *(s32 *) ((u8 *) a3) |= 4;
+    } else if ((v1 & 2) != 0) {
+        a3->mFlag |= 4;
     } else {
-        getMdlTrans_((NNSG3dJntAnmResult *) a3);
+        getMdlTrans_(a3);
     }
-    if ((v2 & 0xc0) == 0) {
-        if ((v2 & 0x100) == 0) {
-            if (v5 != 0) {
-                getRotDataEx_((MtxFx33 *) (a3 + 0x28), a2, (u32 *) v4, (NNSG3dResJntAnm *) a0);
+    if ((v1 & 0xc0) == 0) {
+        if ((v1 & 0x100) == 0) {
+            if (v2 != 0) {
+                getRotDataEx_(&a3->mRot, a2, v0, a0);
             } else {
-                getRotData_((MtxFx33 *) (a3 + 0x28), a2, (u32 *) v4, (NNSG3dResJntAnm *) a0);
+                getRotData_(&a3->mRot, a2, v0, a0);
             }
-            v4 += 8;
+            v0 += 2;
         } else {
-            if (getRotDataByIdx_((MtxFx33 *) (a3 + 0x28), (const s16 *) (a0 + *(s32 *) ((u8 *) a0 + 0xc)),
-                                 (const s16 *) (a0 + *(s32 *) ((u8 *) a0 + 0x10)), (u32) (*(s32 *) ((u8 *) v4))) != 0) {
-                v11 = *(s32 *) ((u8 *) a3 + 0x3c);
-                v12 = *(s32 *) ((u8 *) a3 + 0x2c);
-                v13 = *(s32 *) ((u8 *) a3 + 0x28);
-                v14 = *(s32 *) ((u8 *) a3 + 0x38);
-                v15 = *(s32 *) ((u8 *) a3 + 0x30);
-                v16 = *(s32 *) ((u8 *) a3 + 0x34);
-                v17 = v13 * v14 - v12 * v16;
-                *(s32 *) ((u8 *) a3 + 0x40) = v12 * v11 - v15 * v14 >> 0xc;
-                *(s32 *) ((u8 *) a3 + 0x44) = v15 * v16 - v13 * v11 >> 0xc;
-                *(s32 *) ((u8 *) a3 + 0x48) = v17 >> 0xc;
+            if (getRotDataByIdx_(&a3->mRot, OFFSET_PTR(const s16, a0, a0->mOfsRot3),
+                                 OFFSET_PTR(const s16, a0, a0->mOfsRot5), *v0) != 0) {
+                v3 = a3->mRot.mRows[1].z;
+                v5 = a3->mRot.mRows[0].x;
+                v8 = a3->mRot.mRows[1].x;
+                v7 = a3->mRot.mRows[0].z;
+                v4 = a3->mRot.mRows[0].y;
+                v6 = a3->mRot.mRows[1].y;
+                a3->mRot.mRows[2].x = v4 * v3 - v7 * v6 >> 0xc;
+                a3->mRot.mRows[2].y = v7 * v8 - v5 * v3 >> 0xc;
+                a3->mRot.mRows[2].z = v5 * v6 - v4 * v8 >> 0xc;
             }
-            v4 += 4;
+            v0 += 1;
         }
-    } else if ((v2 & 0x40) != 0) {
-        *(s32 *) ((u8 *) a3) |= 2;
+    } else if ((v1 & 0x40) != 0) {
+        a3->mFlag |= 2;
     } else {
-        func_02079b0c((struct Unk02079b0cX *) a3);
+        func_02079b0c(a3);
     }
-    if ((v2 & 0x600) != 0) {
-        if ((v2 & 0x200) != 0) {
-            *(s32 *) ((u8 *) a3) |= 1;
-            return;
-        }
-        getMdlScale_((NNSG3dJntAnmResult *) a3);
-        return;
-    }
-    if ((v2 & 0x800) == 0) {
-        if (v5 != 0) {
-            getScaleDataEx_((s32 *) b4, a2, (u32 *) v4, (NNSG3dResJntAnm *) a0);
+    if ((v1 & 0x600) == 0) {
+        if ((v1 & 0x800) == 0) {
+            if (v2 != 0) {
+                getScaleDataEx_(b0, a2, v0, a0);
+            } else {
+                getScaleData_(b0, a2, v0, a0);
+            }
+            a4[0].x = b0[0];
+            a4[1].x = b0[1];
         } else {
-            getScaleData_((s32 *) b4, a2, (u32 *) v4, (NNSG3dResJntAnm *) a0);
+            a4[0].x = v0[0];
+            a4[1].x = v0[1];
         }
-        *(s32 *) (a4) = *(s32 *) ((u8 *) b4);
-        *(s32 *) ((u8 *) a4 + 0xc) = *(s32 *) ((u8 *) b4 + 4);
-    } else {
-        *(s32 *) (a4) = *(s32 *) ((u8 *) v4);
-        *(s32 *) ((u8 *) a4 + 0xc) = *(s32 *) ((u8 *) v4 + 4);
-    }
-    if ((v2 & 0x1000) == 0) {
-        if (v5 != 0) {
-            getScaleDataEx_((s32 *) b12, a2, (u32 *) (v4 + 8), (NNSG3dResJntAnm *) a0);
+        if ((v1 & 0x1000) == 0) {
+            if (v2 != 0) {
+                getScaleDataEx_(b1, a2, v0 + 2, a0);
+            } else {
+                getScaleData_(b1, a2, v0 + 2, a0);
+            }
+            a4[0].y = b1[0];
+            a4[1].y = b1[1];
         } else {
-            getScaleData_((s32 *) b12, a2, (u32 *) (v4 + 8), (NNSG3dResJntAnm *) a0);
+            a4[0].y = v0[2];
+            a4[1].y = v0[3];
         }
-        *(s32 *) ((u8 *) a4 + 4) = *(s32 *) ((u8 *) b12);
-        *(s32 *) ((u8 *) a4 + 0x10) = *(s32 *) ((u8 *) b12 + 4);
+        if ((v1 & 0x2000) == 0) {
+            if (v2 != 0) {
+                getScaleDataEx_(b2, a2, v0 + 4, a0);
+            } else {
+                getScaleData_(b2, a2, v0 + 4, a0);
+            }
+            a4[0].z = b2[0];
+            a4[1].z = b2[1];
+        } else {
+            a4[0].z = v0[4];
+            a4[1].z = v0[5];
+        }
+    } else if ((v1 & 0x200) != 0) {
+        a3->mFlag |= 1;
     } else {
-        *(s32 *) ((u8 *) a4 + 4) = *(s32 *) ((u8 *) v4 + 8);
-        *(s32 *) ((u8 *) a4 + 0x10) = *(s32 *) ((u8 *) v4 + 0xc);
+        getMdlScale_(a3);
     }
-    if ((v2 & 0x2000) != 0) {
-        *(s32 *) ((u8 *) a4 + 8) = *(s32 *) ((u8 *) v4 + 0x10);
-        *(s32 *) ((u8 *) a4 + 0x14) = *(s32 *) ((u8 *) v4 + 0x14);
-        return;
-    }
-    if (v5 != 0) {
-        getScaleDataEx_((s32 *) b20, a2, (u32 *) (v4 + 0x10), (NNSG3dResJntAnm *) a0);
-    } else {
-        getScaleData_((s32 *) b20, a2, (u32 *) (v4 + 0x10), (NNSG3dResJntAnm *) a0);
-    }
-    *(s32 *) ((u8 *) a4 + 8) = *(s32 *) ((u8 *) b20);
-    *(s32 *) ((u8 *) a4 + 0x14) = *(s32 *) ((u8 *) b20 + 4);
 }

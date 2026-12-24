@@ -14,46 +14,43 @@
 #include "ov003/code_0218c400.h"
 #include "ov003/code_02195e78.h"
 
-// non-matching: order: 58 words differ (first +0xc)
-void func_02014188(struct Unk02014188 *a0, s32 a1) {
-    struct Unk0214da84 *v1;
-    s32 v2;
-    u16 v3;
+static inline u16 func_02014188_inline(u16 a0) {
+    struct Unk0214da84 *v1 = data_0214da84;
+    s32 v2 = v1->mUnk_00 * 0x10dcd + 1;
 
-    if (a1 == 0) {
+    v1->mUnk_00 = v2;
+    return (u32) (a0 * (u16) v2) >> 0x10;
+}
+
+void func_02014188(struct Unk02014188 *a0, s32 a1) {
+    if (a1 != 0) {
+        switch (func_02014188_inline(0x1e)) {
+            case 0:
+            case 1:
+            case 2:
+                func_0203e5ac((struct Unk0202644c *) a0, 1, 0x15);
+                break;
+            case 3:
+            case 4:
+            case 5:
+                func_0203e5ac((struct Unk0202644c *) a0, 1, 0x16);
+                break;
+            case 6:
+                func_0203e5ac((struct Unk0202644c *) a0, 1, 0x17);
+                break;
+            case 7:
+                a0->mUnk_12e = 0;
+                break;
+            case 8:
+                a0->mUnk_12e = 0x800;
+                break;
+            case 9:
+                a0->mUnk_12e = 0xf800;
+                break;
+        }
+    } else {
         func_0203e5ac((struct Unk0202644c *) a0, 1, 0);
         a0->mUnk_12e = 0;
-        return;
-    }
-    v1 = data_0214da84;
-    v2 = v1->mUnk_00 * 0x10dcd + 1;
-    v3 = (u32) ((u16) v2 * 0x1e) >> 0x10;
-    v1->mUnk_00 = v2;
-    switch (v3) {
-        case 0:
-        case 1:
-        case 2:
-            func_0203e5ac((struct Unk0202644c *) a0, 1, 0x15);
-            return;
-        case 3:
-        case 4:
-        case 5:
-            func_0203e5ac((struct Unk0202644c *) a0, 1, 0x16);
-            return;
-        case 6:
-            func_0203e5ac((struct Unk0202644c *) a0, 1, 0x17);
-            return;
-        case 7:
-            a0->mUnk_12e = 0;
-            return;
-        case 8:
-            a0->mUnk_12e = 0x800;
-            return;
-        case 9:
-            a0->mUnk_12e = 0xf800;
-            return;
-        default:
-            return;
     }
 }
 

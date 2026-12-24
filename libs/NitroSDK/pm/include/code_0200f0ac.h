@@ -5,52 +5,15 @@
 #include "code_0200e3f4.h"
 
 struct Unk0200cf88;
-struct Unk0200f250Y;
-struct Unk0200f250Z;
-struct Unk0200f374Y;
-struct Unk0200f374Z;
 struct Unk0200faecZ;
 struct Unk02024f08;
 struct Unk02027644X;
 struct Unk02039128Z;
 struct Unk0206ab00;
 
-struct Unk0200f250Z {
-    /* 0 */ s32 pad_00[1];
-};
-
-struct Unk0200f250Y {
-    /* 000 */ u8 pad_00[0x8b];
-    /* 08b */ s8 mUnk_8b;
-    /* 08c */ s32 pad_8c[28];
-    /* 0fc */ u16 mUnk_fc;
-    /* 0fe */ u8 pad_fe[0x8e];
-    /* 18c */ u8 mUnk_18c[0xd4];
-    /* 260 */ struct Unk0200f250Z mUnk_260;
-    /* 264 */ s32 pad_264[84];
-    /* 3b4 */ u8 mUnk_3b4[0x594];
-    /* 948 */ s32 mUnk_948;
-};
-
-struct Unk0200f374Z {
-    /* 0 */ s32 pad_00[1];
-};
-
-struct Unk0200f374Y {
-    /* 000 */ u8 pad_00[0x8b];
-    /* 08b */ s8 mUnk_8b;
-    /* 08c */ s32 pad_8c[28];
-    /* 0fc */ u16 mUnk_fc;
-    /* 0fe */ u8 pad_fe[0x8e];
-    /* 18c */ u8 mUnk_18c[0xd4];
-    /* 260 */ struct Unk0200f374Z mUnk_260;
-    /* 264 */ s32 pad_264[84];
-    /* 3b4 */ u8 mUnk_3b4[0x594];
-    /* 948 */ s32 mUnk_948;
-};
-
 struct Unk0200faecZ {
-    /* 0 */ s32 mUnk_00[3];
+    /* 0 */ u8 pad_00[0x8];
+    /* 8 */ struct Unk02036768B mUnk_08;
 };
 
 struct Unk02039128Z {
@@ -87,8 +50,8 @@ struct Unk02024f08 {
 };
 
 void func_0200f0ac(struct Unk0200cf88 *a0);
-void func_0200f250(struct Unk0200f250Y *a0);
-void func_0200f374(struct Unk0200f374Y *a0);
+void func_0200f250(struct Unk0200cf88 *a0);
+void func_0200f374(struct Unk0200cf88 *a0);
 void func_0200f494(struct Unk0200cf88 *a0);
 void func_0200f5a8(struct Unk0200cf88 *a0);
 void func_0200f6b8(struct Unk0200cf88 *a0);

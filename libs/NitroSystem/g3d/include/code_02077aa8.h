@@ -4,17 +4,11 @@
 
 struct Unk02077d9c;
 struct Unk0207836c;
-struct Unk0207836cB;
 
 struct Unk02077d9c {
     /* 0 */ u8 mUnk_00;
     /* 1 */ u8 mUnk_01;
     /* 2 */ u8 mUnk_02;
-};
-
-struct Unk0207836cB {
-    /* 0 */ u8 pad_00[0xe];
-    /* e */ u16 mUnk_0e;
 };
 
 extern s8 data_02129148[];

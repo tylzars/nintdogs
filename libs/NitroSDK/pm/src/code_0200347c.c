@@ -448,7 +448,7 @@ s32 func_020036c0(struct Unk020036c0 *a0, struct Unk0207836c *a1, u8 *a2) {
             v2 = NNS_FndResizeForMBlockExpHeap((NNSFndHeapHandle) a0, a1, (u32) a2);
             break;
         case 0x46524d48:
-            v2 = func_0207dc90(a0, (s32) a1, a2);
+            v2 = func_0207dc90((NNSFndHeapHandle) a0, a1, (u32) a2);
             break;
     }
     return v2;

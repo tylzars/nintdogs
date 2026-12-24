@@ -335,7 +335,7 @@ s32 func_02028714(void *a0, s32 a1, s32 a2) {
 }
 
 // non-matching: pool, regs, order: 56 words differ (first +0x2c)
-void func_020285d8(struct Unk02025bfc *a0, struct Unk020285d8B *a1, struct Unk02028490 *a2) {
+void func_020285d8(struct Unk02025bfc *a0, struct Unk020285d8B *a1, struct Unk021399dc *a2) {
     s32 v1;
     struct Unk02124e64 *v2;
     s32 v3;
@@ -356,7 +356,7 @@ void func_020285d8(struct Unk02025bfc *a0, struct Unk020285d8B *a1, struct Unk02
         if (!a2) {
             return;
         }
-        a2->mUnk_00 = data_02159e94->mUnk_1c->mUnk_30;
+        *a2 = data_02159e94->mUnk_1c->mUnk_30;
         return;
     }
     func_020dc38c(data_0214da80, a1, a0->mUnk_88);
@@ -367,7 +367,7 @@ void func_020285d8(struct Unk02025bfc *a0, struct Unk020285d8B *a1, struct Unk02
 }
 
 // non-matching: size, frame: 12 bytes larger (0x154 vs 0x148); 49 words differ (first +0x0)
-void func_02028490(struct Unk020138fc *a0, struct Unk02028490 *a1) {
+void func_02028490(struct Unk020138fc *a0, struct Unk021399dc *a1) {
     struct Unk0214da84 *v1;
     struct Unk01ff8980 *v2;
     s32 v3;

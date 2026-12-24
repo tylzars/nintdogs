@@ -17,66 +17,50 @@ s32 func_020779f4(s32 a0) {
     return a0;
 }
 
-// non-matching: regs: 4 words differ (first +0x58)
 void func_02077928(u8 *a0, u32 a1) {
-    s32 v1;
+    s32 v0;
 
-    if (a1 < 0x100 || *(s32 *) ((u8 *) &GXi_DmaId) == -1) {
-        func_0207782c(*(s32 *) (a0), (void *) ((s32) a0 + 4), (a1 >> 2) - 1);
+    if (a1 < 0x100 || GXi_DmaId == -1) {
+        func_0207782c(*(u32 *) a0, a0 + 4, (a1 >> 2) - 1);
         return;
     }
     func_02077a28();
-    v1 = *(s32 *) ((u8 *) &data_02153dc8);
-    *(s32 *) ((u8 *) &NNS_G3dFlagGXDmaAsync) = 1;
-    if (v1 != 0) {
-        MI_SendGXCommandAsyncFast(*(s32 *) ((u8 *) &GXi_DmaId), a0, a1, (void (*)())((s32) func_02077a04),
-                                  (s32) &NNS_G3dFlagGXDmaAsync);
+    v0 = data_02153dc8;
+    NNS_G3dFlagGXDmaAsync = 1;
+    if (v0 != 0) {
+        MI_SendGXCommandAsyncFast(GXi_DmaId, a0, a1, (void (*)(u32)) func_02077a04, (u32) &NNS_G3dFlagGXDmaAsync);
         return;
     }
-    func_0206cab0(*(s32 *) ((u8 *) &GXi_DmaId), a0, a1, func_02077a04, (s32) &NNS_G3dFlagGXDmaAsync);
+    func_0206cab0(GXi_DmaId, a0, a1, (void (*)()) func_02077a04, (u32) &NNS_G3dFlagGXDmaAsync);
 }
 
-// non-matching: size: 28 bytes larger (0x118 vs 0xfc); 32 words differ (first +0x4)
+// non-matching: size: 16 bytes larger (0x10c vs 0xfc); 43 words differ (first +0x4)
 s32 func_0207782c(s32 a0, void *a1, s32 a2) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
+    s32 v0;
 
-    v1 = *(s32 *) ((u8 *) &data_02153dc0);
-    if (v1 == 0) {
-        if (*(s32 *) ((u8 *) &NNS_G3dFlagGXDmaAsync) != 0) {
+    if (data_02153dc0 == 0) {
+        if (NNS_G3dFlagGXDmaAsync != 0) {
             NNS_G3dGeWaitSendDL();
         }
         *(volatile s32 *) 0x4000400 = a0;
         return func_0206cc24(a1, &reg_G3X_GXFIFO, a2 << 2);
     }
-    if (*(s32 *) ((u8 *) &NNS_G3dFlagGXDmaAsync) != 0) {
-        v2 = *(s32 *) ((u8 *) v1);
-        v3 = v2 + 1;
-        if ((u32) (v3 + a2) <= 0xc0) {
-            *(s32 *) ((u8 *) v1) = v3;
-            *(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_02153dc0) + (v2 << 2) + 4) = a0;
+    if (NNS_G3dFlagGXDmaAsync != 0) {
+        v0 = data_02153dc0[0];
+        if ((u32) (v0 + 1 + a2) <= 0xc0) {
+            data_02153dc0[0] = v0 + 1;
+            data_02153dc0[v0 + 1] = a0;
             if (a2 == 0) {
-                return *(s32 *) ((u8 *) &data_02153dc0) + (v2 << 2);
+                return;
             }
-            v4 = *(s32 *) ((u8 *) &data_02153dc0);
-            v5 = *(s32 *) ((u8 *) v4);
-            v6 = v4 + 4;
-            func_0206cc88(a1, (u8 *) (v6 + (v5 << 2)), a2 << 2);
-            v7 = *(s32 *) ((u8 *) &data_02153dc0);
-            v8 = *(s32 *) ((u8 *) v7) + a2;
-            *(s32 *) ((u8 *) v7) = v8;
-            return v8;
+            func_0206cc88(a1, (u8 *) &data_02153dc0[data_02153dc0[0] + 1], a2 << 2);
+            data_02153dc0[0] += a2;
+            return;
         }
     }
-    if (*(s32 *) ((u8 *) v1) != 0) {
+    if (data_02153dc0[0] != 0) {
         func_02077a28();
-    } else if (*(s32 *) ((u8 *) &NNS_G3dFlagGXDmaAsync) != 0) {
+    } else if (NNS_G3dFlagGXDmaAsync != 0) {
         NNS_G3dGeWaitSendDL();
     }
     *(volatile s32 *) 0x4000400 = a0;

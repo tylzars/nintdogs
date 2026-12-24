@@ -214,8 +214,8 @@ void func_020dc38c(struct Unk020dc250 *a0, struct Unk020285d8B *a1, s32 a2) {
     *a1 = a0->mUnk_d0[(s16) v1];
 }
 
-void func_020dc378(struct Unk020dc378 *a0, struct Unk02028490 *a1) {
-    a1->mUnk_00 = a0->mUnk_f4;
+void func_020dc378(struct Unk020dc378 *a0, struct Unk021399dc *a1) {
+    *a1 = a0->mUnk_f4;
 }
 
 // non-matching: regs, order: 37 words differ (first +0x18)

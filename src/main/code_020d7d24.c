@@ -349,5 +349,5 @@ void func_020d7d24(struct Unk0207d42cB **a0, s32 a1, s32 a2) {
             func_0205ece8(b4, 0x40, data_021443d0);
             break;
     }
-    func_0200c4d4((s32) func_020c79a0(a0, b4));
+    func_0200c4d4(func_020c79a0(a0, b4));
 }

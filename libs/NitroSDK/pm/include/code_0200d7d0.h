@@ -3,12 +3,12 @@
 #include "types.h"
 #include "code_020073e4.h"
 
+struct Unk020138fcB;
 struct Unk0200cf88;
 struct Unk0200db3c;
 struct Unk0200e1b4;
 struct Unk0200e790;
 struct Unk02012dc8;
-struct Unk020138fcZ;
 struct Unk020145e8;
 struct Unk0202517c;
 struct Unk02025bfc;
@@ -116,14 +116,9 @@ struct Unk02012dc8 {
     /* 48c */ s32 pad_48c[1];
     /* 490 */ struct Unk021399dc mUnk_490;
     /* 49c */ s32 pad_49c[280];
-    /* 8fc */ struct Unk020138fcZ *mUnk_8fc[1];
+    /* 8fc */ struct Unk020138fcB *mUnk_8fc[1];
     /* 900 */ s32 pad_900[58];
     /* 9e8 */ struct Unk0202938cC *mUnk_9e8;
-};
-
-struct Unk020138fcZ {
-    /* 00 */ s32 pad_00[17];
-    /* 44 */ s32 mUnk_44;
 };
 
 struct Unkov005_0215c9ac {
