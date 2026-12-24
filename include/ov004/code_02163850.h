@@ -31,8 +31,8 @@ struct Unkov004_02163fa0 {
 
 void func_ov004_02163850(struct Unk02025bfc *a0);
 void func_ov004_021638e0(struct Unk0200e890 *a0);
-void func_ov004_02163eac(struct Unk02025bfc *a0);
+void func_ov004_02163eac(struct Unk0200cf88 *a0);
 void func_ov004_02163fa0(struct Unkov004_02163fa0 *a0);
-void func_ov004_021640cc(struct Unk02025bfc *a0);
-void func_ov004_02164160(struct Unk02025bfc *a0);
+void func_ov004_021640cc(struct Unk0200cf88 *a0);
+void func_ov004_02164160(struct Unk0200cf88 *a0);
 void func_ov004_02164254(struct Unk0200cf88 *a0);

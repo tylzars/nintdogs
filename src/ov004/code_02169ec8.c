@@ -18,6 +18,16 @@
 #include "ov004/code_0216a5a4.h"
 #include "ov004/code_0216c0c4.h"
 
+static inline u16 func_ov004_0216a128_inline2(s32 a0) {
+    struct Unk0214da84 *v1;
+    s32 v2;
+
+    v1 = data_0214da84;
+    v2 = v1->mUnk_00 * 0x10dcd + 1;
+    v1->mUnk_00 = v2;
+    return (u32) (a0 * (u16) v2) >> 0x10;
+}
+
 s32 func_ov004_0216a2dc(struct Unk0200cf88 *a0) {
     s32 v1;
     s32 v2;
@@ -156,52 +166,40 @@ s32 func_ov004_0216a2dc(struct Unk0200cf88 *a0) {
     return 1;
 }
 
-// non-matching: frame, regs, order: 78 words differ (first +0x0)
 s32 func_ov004_0216a128(struct Unk0200cf88 *a0) {
-    struct Unk0214da84 *v1;
-    s32 v2;
-    struct Unk0214da84 *v3;
-    s32 v4;
-    u16 v5;
-    struct Unkov004_0216a128Z b0;
+    u16 b0[5];
 
-    b0.mUnk_00[0] = data_ov004_0216e2fc.mUnk_00;
-    b0.mUnk_02 = data_ov004_0216e2fc.mUnk_02;
-    b0.mUnk_04 = data_ov004_0216e2fc.mUnk_04;
-    b0.mUnk_06 = data_ov004_0216e2fc.mUnk_06;
-    b0.mUnk_08 = data_ov004_0216e2fc.mUnk_08;
+    b0[0] = data_ov004_0216e2fc[0];
+    b0[1] = data_ov004_0216e2fc[1];
+    b0[2] = data_ov004_0216e2fc[2];
+    b0[3] = data_ov004_0216e2fc[3];
+    b0[4] = data_ov004_0216e2fc[4];
     if (func_ov004_0216cadc() != 0) {
         func_ov004_0216c5f4(1);
     }
     func_020a5860();
-    v1 = data_0214da84;
-    v2 = v1->mUnk_00 * 0x10dcd + 1;
-    v1->mUnk_00 = v2;
-    if ((u16) ((u32) (b0.mUnk_00[a0->mUnk_8e] * (u16) v2) >> 0x10) != 0) {
+    if (func_ov004_0216a128_inline2(b0[a0->mUnk_8e]) == 0) {
+        switch (func_ov004_0216a128_inline2(5)) {
+            case 0:
+                func_0203e5e8(a0, 0x4ac);
+                return 1;
+            case 1:
+                func_0203e5e8(a0, 0x4ad);
+                return 1;
+            case 2:
+                func_0203e5e8(a0, 0x4ae);
+                return 1;
+            case 3:
+                func_0203e5e8(a0, 0x4af);
+                return 1;
+            case 4:
+                func_0203e5e8(a0, 0x4b0);
+                return 1;
+            default:
+                return 0;
+        }
+    } else {
         return func_ov004_0216a2dc(a0);
-    }
-    v3 = data_0214da84;
-    v4 = v3->mUnk_00 * 0x10dcd + 1;
-    v5 = (u32) ((u16) v4 * 5) >> 0x10;
-    v3->mUnk_00 = v4;
-    switch (v5) {
-        case 0:
-            func_0203e5e8(a0, 0x4ac);
-            return 1;
-        case 1:
-            func_0203e5e8(a0, 0x4ad);
-            return 1;
-        case 2:
-            func_0203e5e8(a0, 0x4ae);
-            return 1;
-        case 3:
-            func_0203e5e8(a0, 0x4af);
-            return 1;
-        case 4:
-            func_0203e5e8(a0, 0x4b0);
-            return 1;
-        default:
-            return 0;
     }
 }
 

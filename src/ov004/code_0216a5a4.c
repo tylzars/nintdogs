@@ -15,7 +15,7 @@ static inline u16 func_ov004_0216a5a4_inline(s32 v8) {
 }
 
 void func_ov004_0216a5a4(struct Unk0200cf88 *a0) {
-    struct Unkov004_0216e2f0 *v1;
+    u16 *v1;
     s32 v2;
     s32 v3;
     s32 v4;
@@ -81,18 +81,18 @@ void func_ov004_0216a5a4(struct Unk0200cf88 *a0) {
     s32 v64;
     s32 v65;
     s32 v66;
-    struct Unkov004_0216a5a4Z b0;
+    u16 b0[5];
 
-    v1 = &data_ov004_0216e2f0;
-    v2 = v1->mUnk_02;
-    v3 = v1->mUnk_04;
-    v4 = v1->mUnk_06;
-    v5 = v1->mUnk_08;
-    b0.mUnk_00[0] = v1->mUnk_00;
-    b0.mUnk_02 = v2;
-    b0.mUnk_04 = v3;
-    b0.mUnk_06 = v4;
-    b0.mUnk_08 = v5;
+    v1 = data_ov004_0216e2f0;
+    v2 = v1[1];
+    v3 = v1[2];
+    v4 = v1[3];
+    v5 = v1[4];
+    b0[0] = v1[0];
+    b0[1] = v2;
+    b0[2] = v3;
+    b0[3] = v4;
+    b0[4] = v5;
     v6 = a0->mUnk_8e;
     if (func_0203b0ac(a0) != 0) {
         switch (v6) {
@@ -110,7 +110,7 @@ void func_ov004_0216a5a4(struct Unk0200cf88 *a0) {
     v7 = data_0214da84;
     v8 = v7->mUnk_00 * 0x10dcd + 1;
     v7->mUnk_00 = v8;
-    if ((u16) ((u32) (b0.mUnk_00[v6] * func_ov004_0216a5a4_inline(v8)) >> 0x10) == 0) {
+    if ((u16) ((u32) (b0[v6] * func_ov004_0216a5a4_inline(v8)) >> 0x10) == 0) {
         a0->mUnk_93 = 3;
     }
     v9 = data_0214da84;

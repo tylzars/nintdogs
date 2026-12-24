@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "matrix_4x3_basic_2.h"
 
 struct Unk0207d42cB;
 struct Unk020aaa80;
@@ -39,13 +40,13 @@ extern u8 data_ov004_0216de84[];
 extern u8 data_ov004_0216de94[];
 
 struct Unk020aaa80 *func_ov004_0216d79c(struct Unk0207d42cB **a0, void *a1);
-void func_ov004_0216da00(s32 a0, void *a1);
-void func_ov004_0216da10(s32 a0, void *a1);
-void func_ov004_0216da20(s32 a0, void *a1);
-void func_ov004_0216da30(s32 a0, void *a1);
-void func_ov004_0216da40(s32 a0, void *a1);
-void func_ov004_0216da50(s32 a0, void *a1);
-void func_ov004_0216da60(s32 a0, void *a1);
+void func_ov004_0216da00(s32 a0, MtxFx43 *a1);
+void func_ov004_0216da10(s32 a0, MtxFx43 *a1);
+void func_ov004_0216da20(s32 a0, MtxFx43 *a1);
+void func_ov004_0216da30(s32 a0, MtxFx43 *a1);
+void func_ov004_0216da40(s32 a0, MtxFx43 *a1);
+void func_ov004_0216da50(s32 a0, MtxFx43 *a1);
+void func_ov004_0216da60(s32 a0, MtxFx43 *a1);
 s32 func_ov004_0216da70(struct Unkov004_0216d678 *a0);
-void func_ov004_0216da84(s32 a0, void *a1, s32 a2);
+void func_ov004_0216da84(s32 a0, MtxFx43 *a1, s32 a2);
 void func_ov004_0216dd10(s32 a0, struct Unkov004_0216dd10 *a1);

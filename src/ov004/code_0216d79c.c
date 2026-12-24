@@ -48,137 +48,95 @@ void func_ov004_0216dd10(s32 a0, struct Unkov004_0216dd10 *a1) {
     a1->mUnk_2c = v2;
 }
 
-// non-matching: size, frame: 68 bytes larger (0x2d0 vs 0x28c); 115 words differ (first +0x0)
-void func_ov004_0216da84(s32 a0, void *a1, s32 a2) {
-    s32 v1;
+static inline void func_ov004_0216da84_inline(Vec3 *a0, s32 a1, s32 a2, s32 a3) {
+    a0->x = a1;
+    a0->y = a2;
+    a0->z = a3;
+}
+
+static inline s32 func_ov004_0216da84_inline2(s32 a0, s32 a1) {
+    s64 v1;
+
+    v1 = (s64) a0 * a1;
+    return (v1 + 0x800) >> 12;
+}
+
+// non-matching: regs: 12 words differ (first +0x64); r8 vs r6; r6 vs r5; r5 vs r8
+void func_ov004_0216da84(s32 a0, MtxFx43 *a1, s32 a2) {
+    struct Unk02027418 *v1;
     struct Unk02027b28 *v2;
     s32 v3;
     s32 v4;
-    s32 v5;
-    s64 v6;
-    s32 v7;
-    s32 v8;
-    s64 v9;
-    u32 v10;
-    s32 v11;
-    s64 v12;
-    s32 v13;
-    s64 v14;
-    s32 v15;
-    s32 v16;
-    u16 v17;
-    s64 v18;
-    s32 v19;
-    u16 v20;
-    s32 v21;
-    s32 v22;
-    s32 v23;
-    void *v24;
-    void *v25;
-    s32 v26;
-    s32 v27;
-    u8 b0[12];
-    u8 b12[48];
-    u8 b60[48];
-    u8 b108[12];
-    u8 b120[12];
-    u8 b132[48];
-    u8 b180[48];
-    u8 b228[48];
+    u16 v6;
+    u16 v7;
+    u16 v8;
+    Vec3 b0;
+    MtxFx43 b12;
+    MtxFx43 b60;
+    Vec3 b108;
+    Vec3 b120;
+    MtxFx43 b132;
+    MtxFx43 b180;
+    MtxFx43 b228;
 
-    v1 = *(s32 *) (&data_027c0b64);
-    v2 = (struct Unk02027b28 *) func_ov004_0216c5a8(*(s16 *) (v1 + 0xdc));
-    func_020bd064((void *) (v1 + 0x88), a2, b108);
-    func_020bd064((void *) (v1 + 0x88), a2 + 1, b120);
-    VEC_Subtract((Vec3 *) b120, (Vec3 *) b108, (Vec3 *) b0);
-    v3 = VEC_Mag((Vec3 *) b0);
-    if (v2 == 0) {
-        v4 = 0xc00;
+    v1 = data_027c0b64;
+    v2 = (struct Unk02027b28 *) func_ov004_0216c5a8(v1->mUnk_dc);
+    func_020bd064(&v1->mUnk_88, a2, &b108);
+    func_020bd064(&v1->mUnk_88, a2 + 1, &b120);
+    VEC_Subtract(&b120, &b108, &b0);
+    v3 = VEC_Mag(&b0);
+    if (v2 != 0) {
+        v4 = MUL_FIXED12_ROUNDED_S64(func_02028120(v2), 0xc00);
     } else {
-        v5 = func_02028120(v2);
-        v6 = (u64) v5 * 0xc00;
-        v4 = (u32) ((s32) v6 + 0x800) >> 0xc |
-             ((((s64) ((v5 >> 0x1f) * 0xc00 + (v5 * 0 + (s32) (v6 >> 32))) << 32 | (u32) (s32) v6) + 0x800) >> 32)
-                 << 0x14;
+        v4 = 0xc00;
     }
-    v7 = *(s32 *) (b0 + 8);
-    v8 = *(s32 *) b0;
-    v9 = (s64) v7 * v7;
-    v10 = (s32) v9 + 0x800;
-    v11 = (v9 + 0x800) >> 32;
-    v12 = (s64) v8 * v8;
-    v13 = func_020682a4(*(s32 *) (b0 + 4),
-                        FX_Sqrt(((v10 >> 0xc) | (v11 << 0x14)) +
-                                ((u32) ((s32) v12 + 0x800) >> 0xc | (s32) ((v12 + 0x800) >> 32) << 0x14)));
-    v14 = (u64) v13 * 0x60db9391;
-    v15 = func_020682a4(*(s32 *) b0, *(s32 *) (b0 + 8));
-    v16 = v15 >> 0x1f;
-    v17 = -(u16) (((((s64) ((v13 >> 0x1f) * 0x60db9391 + (v13 * 0x28be + (s32) (v14 >> 32))) << 32 | (u32) (s32) v14) +
-                    0x80000000000) >>
-                   32) >>
-                  0xc);
-    v18 = (u64) v15 * 0x60db9391;
-    v19 = *(s32 *) (b0 + 4);
-    v20 = ((((s64) (v16 * 0x60db9391 + (v15 * 0x28be + (s32) (v18 >> 32))) << 32 | (u32) (s32) v18) + 0x80000000000) >>
-           32) >>
-          0xc;
-    v21 = (v17 >> 4 << 1) + 1;
-    if (v19 > 0) {
-        v16 = -v20;
-    }
-    v22 = *(s16 *) ((u8 *) data_02124e64 + (v17 >> 4 << 1 << 1));
-    v23 = *(s16 *) ((u8 *) data_02124e64 + (v21 << 1));
-    v24 = b132;
-    if (v19 <= 0) {
-        v16 = v20;
-    }
-    MTX_RotX43_(v24, v22, v23);
-    MTX_RotY43_(b180, *(s16 *) ((u8 *) data_02124e64 + (v20 >> 4 << 1 << 1)),
-                *(s16 *) ((u8 *) data_02124e64 + ((v20 >> 4 << 1) + 1 << 1)));
-    MTX_RotZ43_(b228, *(s16 *) ((u8 *) data_02124e64 + ((u16) v16 >> 4 << 1 << 1)),
-                *(s16 *) ((u8 *) data_02124e64 + (((u16) v16 >> 4 << 1) + 1 << 1)));
-    func_01ff810c(b132, b180, b12);
-    v25 = b12;
-    func_01ff810c(b228, v25, v25);
-    MTX_Scale43_(b60, v4, v4, (u32) ((v3 << 0xb) + 0x800) >> 0xc | ((((s64) v3 << 0xb) + 0x800) >> 32) << 0x14);
-    MI_Copy48B(b12, a1);
-    func_01ff810c(b60, a1, a1);
-    v26 = *(s32 *) (b108 + 8);
-    v27 = *(s32 *) (b108 + 4);
-    *(s32 *) (a1 + 0x24) = *(s32 *) b108;
-    *(s32 *) (a1 + 0x28) = v27;
-    *(s32 *) (a1 + 0x2c) = v26;
+    v7 = -(u16) (((s64) func_020682a4(b0.y, FX_Sqrt(func_ov004_0216da84_inline2(b0.z, b0.z) +
+                                                    func_ov004_0216da84_inline2(b0.x, b0.x))) *
+                      0x28be60db9391LL +
+                  0x80000000000LL) >>
+                 44);
+    v6 = ((s64) func_020682a4(b0.x, b0.z) * 0x28be60db9391LL + 0x80000000000LL) >> 44;
+    v8 = b0.y > 0 ? -v6 : v6;
+    MTX_RotX43_(&b132, data_02124e64->mUnk_00[v7 >> 4 << 1], data_02124e64->mUnk_00[(v7 >> 4 << 1) + 1]);
+    MTX_RotY43_(&b180, data_02124e64->mUnk_00[v6 >> 4 << 1], data_02124e64->mUnk_00[(v6 >> 4 << 1) + 1]);
+    MTX_RotZ43_((u8 *) &b228, data_02124e64->mUnk_00[v8 >> 4 << 1], data_02124e64->mUnk_00[(v8 >> 4 << 1) + 1]);
+    func_01ff810c(&b132, &b180, &b12);
+    func_01ff810c(&b228, &b12, &b12);
+    MTX_Scale43_((u8 *) &b60, v4, v4, MUL_FIXED12_ROUNDED_S64(v3, 0x800));
+    MI_Copy48B(&b12, a1);
+    func_01ff810c(&b60, a1, a1);
+    func_ov004_0216da84_inline(&a1->mRows[3], b108.x, b108.y, b108.z);
 }
 
 s32 func_ov004_0216da70(struct Unkov004_0216d678 *a0) {
     return a0->mUnk_a4 != 0;
 }
 
-void func_ov004_0216da60(s32 a0, void *a1) {
+void func_ov004_0216da60(s32 a0, MtxFx43 *a1) {
     func_ov004_0216da84(a0, a1, 1);
 }
 
-void func_ov004_0216da50(s32 a0, void *a1) {
+void func_ov004_0216da50(s32 a0, MtxFx43 *a1) {
     func_ov004_0216da84(a0, a1, 2);
 }
 
-void func_ov004_0216da40(s32 a0, void *a1) {
+void func_ov004_0216da40(s32 a0, MtxFx43 *a1) {
     func_ov004_0216da84(a0, a1, 3);
 }
 
-void func_ov004_0216da30(s32 a0, void *a1) {
+void func_ov004_0216da30(s32 a0, MtxFx43 *a1) {
     func_ov004_0216da84(a0, a1, 4);
 }
 
-void func_ov004_0216da20(s32 a0, void *a1) {
+void func_ov004_0216da20(s32 a0, MtxFx43 *a1) {
     func_ov004_0216da84(a0, a1, 5);
 }
 
-void func_ov004_0216da10(s32 a0, void *a1) {
+void func_ov004_0216da10(s32 a0, MtxFx43 *a1) {
     func_ov004_0216da84(a0, a1, 6);
 }
 
-void func_ov004_0216da00(s32 a0, void *a1) {
+void func_ov004_0216da00(s32 a0, MtxFx43 *a1) {
     func_ov004_0216da84(a0, a1, 7);
 }
 

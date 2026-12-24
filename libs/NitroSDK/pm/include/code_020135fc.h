@@ -87,6 +87,8 @@ struct Unk020138fcB {
     /* 1c */ u32 mUnk_1c_1 : 31;
     /* 20 */ u8 pad_20[0x24];
     /* 44 */ s32 mUnk_44;
+    /* 48 */ u8 pad_48[0x8];
+    /* 50 */ s32 mUnk_50;
 };
 
 struct Unk02027aac {

@@ -360,7 +360,7 @@ struct Unk02027418 {
     /* 080 */ struct Unk01ffe160D *mUnk_80;
     /* 084 */ u16 mUnk_84;
     /* 086 */ u16 mUnk_86;
-    /* 088 */ u8 pad_88[0x7];
+    /* 088 */ u8 mUnk_88[7];
     /* 08f */ s8 mUnk_8f[2];
     /* 091 */ s8 mUnk_91;
     /* 092 */ u8 pad_92[0x1];
