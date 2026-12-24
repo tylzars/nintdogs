@@ -72,10 +72,10 @@ u8 data_ov007_0215e688[16] = "/NPC/utada.net";
 s16 data_ov007_0215e8b8;
 s16 data_ov007_0215e8bc;
 s32 data_ov007_0215e8c0;
+struct Unkov007_0215e8c8B *data_ov007_0215e8d0;
 s32 data_ov007_0215e8c4;
 struct Unkov007_0215e8c8B *data_ov007_0215e8c8;
 struct Unkov007_0215e8ccB *data_ov007_0215e8cc;
-struct Unkov007_0215e8c8B *data_ov007_0215e8d0;
 
 void func_ov007_0215d790(void) {
     void *v1;

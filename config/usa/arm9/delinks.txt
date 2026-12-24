@@ -3718,6 +3718,7 @@ src/main/code_020d3bb0.c:
 // provisional: file name and boundaries
 src/main/code_020d44f4.c:
     .text       start:0x020d44f4 end:0x020d4d94
+    .data       start:0x02143cd0 end:0x02143dd0
 
 // provisional: file name and boundaries
 src/main/code_020d4d94.c:
@@ -4137,6 +4138,8 @@ src/main/code_02117310.c:
 // provisional: file name and boundaries
 src/main/code_02117fdc.c:
     .text       start:0x02117fdc end:0x021181ac
+    .rodata     start:0x021317dc end:0x021317fc
+    .data       start:0x0214a318 end:0x0214a33c
 
 // provisional: file name and boundaries
 src/main/code_021181ac.c:

@@ -20,24 +20,23 @@
 #include "screen_data_unpack.h"
 #include "registers.h"
 
+char data_02143d1c[] = "/ht_txt_system_03.NSCR";
+
+char data_02143d68[] = "/ht_txt_system_05_07.NSCR";
+
+char data_02143d34[] = "/ht_txt_system_04.NSCR";
+
+char data_02143d04[] = "/ht_txt_system_00.NSCR";
+
+char data_02143d4c[] = "/ht_txt_system_01_02.NSCR";
+
 void *data_02143cd4 = "MSW";
 
 u8 *data_02143cd8 = (u8 *) "/MsgWin/msgwin.narc";
 
 char *data_02143cf0[5] = {
-    "/ht_txt_system_00.NSCR", "/ht_txt_system_01_02.NSCR", "/ht_txt_system_03.NSCR",
-    "/ht_txt_system_04.NSCR", "/ht_txt_system_05_07.NSCR",
+    data_02143d04, data_02143d4c, data_02143d1c, data_02143d34, data_02143d68,
 };
-
-u8 data_02143d84[28] = "/ht_txt_system_00_01.NCGR";
-
-u8 data_02143da0[8] = "%s:%s";
-
-u8 data_02143da8[24] = "/ht_txt_system_00.NCLR";
-
-u8 data_02143dc0[8] = "%s:%s";
-
-u8 data_02143dc8[8] = "%s:%s";
 
 void func_020d4cd8(struct Unk0209d90cW *a0) {
     if ((a0->mUnk_78 & 1) != 0) {
@@ -130,6 +129,11 @@ void func_020d49c8(struct Unk0209d90cW *a0) {
     G2x_ChangeBlendBrightness_(&reg_G2S_DB_BLDCNT, a0->mUnk_90);
 }
 
+static inline NNSG2dBinaryFileHeader *func_020d467c_inline(u8 *a0, const char *a1) {
+    func_0205ece8(a0, 0x40, "%s:%s", data_02143cd4, a1);
+    return func_0207e0d0(a0);
+}
+
 void func_020d467c(void *a0) {
     s32 v24;
     struct Unk02007344 *v23;
@@ -161,10 +165,8 @@ void func_020d467c(void *a0) {
 
     v1 = func_020038a8(a0, 0xb0);
     func_020c78f4(a0, data_02143cd4, data_02143cd8);
-    func_0205ece8(b10, 0x40, data_02143da0, data_02143cd4, data_02143d84);
-    v2 = func_0207e0d0(b10);
-    func_0205ece8(b74, 0x40, data_02143dc0, data_02143cd4, data_02143da8);
-    v3 = func_0207e0d0(b74);
+    v2 = func_020d467c_inline(b10, "/ht_txt_system_00_01.NCGR");
+    v3 = func_020d467c_inline(b74, "/ht_txt_system_00.NCLR");
     func_02073978(v2, (struct Unk0214cf5cB **) v1);
     v1->mUnk_18 = (struct Unk020d385c *) func_02006b68(v3);
     MIi_CpuCopy16(v1->mUnk_18->mUnk_0c->mUnk_1c0, v1->mUnk_1c, 0x40);
@@ -172,8 +174,7 @@ void func_020d467c(void *a0) {
     v5 = &v1->mUnk_04;
     v6 = b138;
     do {
-        func_0205ece8(v6, 0x40, data_02143dc8, data_02143cd4, data_02143cf0[v4]);
-        NNS_G2dGetUnpackedScreenData(func_0207e0d0(v6), (NNSG2dBinaryBlockHeader **) v5);
+        NNS_G2dGetUnpackedScreenData(func_020d467c_inline(v6, data_02143cf0[v4]), (NNSG2dBinaryBlockHeader **) v5);
         if (v4 == 4) {
             v7 = (&v1->mUnk_04)[v4];
             for (v8 = 0; v8 < (v7->mUnk_08 >> 1); v8++) {

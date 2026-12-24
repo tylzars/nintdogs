@@ -31,11 +31,6 @@
 #include "vram_transfer_queue.h"
 #include "registers.h"
 
-const u8 data_ov006_02163d5c[5][8] = {{0, 1, 2, 3, 0, 1, 2, 3},
-                                      {9, 9, 8, 7, 7, 9, 8, 7},
-                                      {0xf, 0x10, 0x11, 0x12, 0x13, 0xc, 0xd, 0xe},
-                                      {6, 6, 5, 4, 4, 6, 5, 4},
-                                      {0xa, 0xa, 0xa, 0xb, 0xb, 0xa, 0xb, 0xb}};
 const s8 data_ov006_02163d84[5][8][2][2] = {{{{0, -10}, {0, 10}},
                                              {{0, -10}, {0, 10}},
                                              {{-8, 0}, {8, 0}},
@@ -76,14 +71,12 @@ const s8 data_ov006_02163d84[5][8][2][2] = {{{{0, -10}, {0, 10}},
                                              {{5, 20}, {-5, -20}},
                                              {{-5, 20}, {5, -20}},
                                              {{5, -20}, {-5, 20}}}};
+const u8 data_ov006_02163d5c[5][8] = {{0, 1, 2, 3, 0, 1, 2, 3},
+                                      {9, 9, 8, 7, 7, 9, 8, 7},
+                                      {0xf, 0x10, 0x11, 0x12, 0x13, 0xc, 0xd, 0xe},
+                                      {6, 6, 5, 4, 4, 6, 5, 4},
+                                      {0xa, 0xa, 0xa, 0xb, 0xb, 0xa, 0xb, 0xb}};
 void *data_ov006_02164024 = "NAM";
-u8 data_ov006_0216402c[24] = "/AgilityObj/map.narc";
-u8 data_ov006_02164044[16] = "%s:ag_map.bncl";
-u8 data_ov006_02164054[24] = "%s:ag_map_obj.nce.bncd";
-u8 data_ov006_0216406c[20] = "%s:ag_map_obj.NCLR";
-u8 data_ov006_02164080[20] = "%s:ag_map_bg.NCGR";
-u8 data_ov006_02164094[20] = "%s:ag_map_bg.NCLR";
-u8 data_ov006_021640a8[20] = "%s:ag_map_bg.NSCR";
 
 void func_ov006_021637fc(struct Unk02025bfc *a0) {
     a0->mUnk_152 = 0;
@@ -168,18 +161,18 @@ void func_ov006_0216341c(s32 *a0) {
     u8 b0[64];
 
     data_ov006_02164264 = func_020038a8(a0, 0x188);
-    v1 = (FSArchive *) func_020c78f4(a0, data_ov006_02164024, data_ov006_0216402c);
-    func_0205ece8(b0, 0x40, data_ov006_02164044, data_ov006_02164024);
+    v1 = (FSArchive *) func_020c78f4(a0, data_ov006_02164024, (u8 *) "/AgilityObj/map.narc");
+    func_0205ece8(b0, 0x40, "%s:ag_map.bncl", data_ov006_02164024);
     data_ov006_02164264->mUnk_158 = func_0207e0d0(b0);
-    func_0205ece8(b0, 0x40, data_ov006_02164054, data_ov006_02164024);
+    func_0205ece8(b0, 0x40, "%s:ag_map_obj.nce.bncd", data_ov006_02164024);
     data_ov006_02164264->mUnk_15c = func_0207e0d0(b0);
-    func_0205ece8(b0, 0x40, data_ov006_0216406c, data_ov006_02164024);
+    func_0205ece8(b0, 0x40, "%s:ag_map_obj.NCLR", data_ov006_02164024);
     data_ov006_02164264->mUnk_160 = func_0207e0d0(b0);
-    func_0205ece8(b0, 0x40, data_ov006_02164080, data_ov006_02164024);
+    func_0205ece8(b0, 0x40, "%s:ag_map_bg.NCGR", data_ov006_02164024);
     data_ov006_02164264->mUnk_164 = func_0207e0d0(b0);
-    func_0205ece8(b0, 0x40, data_ov006_02164094, data_ov006_02164024);
+    func_0205ece8(b0, 0x40, "%s:ag_map_bg.NCLR", data_ov006_02164024);
     data_ov006_02164264->mUnk_168 = func_0207e0d0(b0);
-    func_0205ece8(b0, 0x40, data_ov006_021640a8, data_ov006_02164024);
+    func_0205ece8(b0, 0x40, "%s:ag_map_bg.NSCR", data_ov006_02164024);
     data_ov006_02164264->mUnk_16c = func_0207e0d0(b0);
     ArchiveUnload(v1);
     v2 = data_ov006_02164264;

@@ -8,8 +8,6 @@
 #include "ov004/code_0215f9ec.h"
 #include "vram_transfer_queue.h"
 
-s32 data_ov004_0216df40[2] = {0x1e, 0x18};
-s32 data_ov004_0216df48[2] = {2, 0};
 struct Unkov004_02160654 data_ov004_0216e0f0 = {
     {{0xff, 2, 2,    0x17, 0x14, 0,    2, 0x18, 2,    0x18, 0x14, 0x14, 2, 0x17, 0x18,
       0x17, 2, 0x18, 0x18, 0x18, 0x14, 0, 0,    0x17, 0x18, 0x17, 0x14, 0, 0x1c},
@@ -161,8 +159,8 @@ s32 func_ov004_02160d3c(s32 a0) {
     s32 v19;
     s32 *v2;
     s32 *v3;
-    s32 b4[2] = {data_ov004_0216df40[0], data_ov004_0216df40[1]};
-    s32 b12[2] = {data_ov004_0216df48[0], data_ov004_0216df48[1]};
+    s32 b4[2] = {0x1e, 0x18};
+    s32 b12[2] = {2, 0};
 
     v2 = b4;
     v3 = b12;

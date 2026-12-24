@@ -27,13 +27,6 @@ struct Unkov006_02162b8cW {
 extern const u8 data_ov006_02163d5c[][8];
 extern const s8 data_ov006_02163d84[][8][2][2];
 extern void *data_ov006_02164024;
-extern u8 data_ov006_0216402c[];
-extern u8 data_ov006_02164044[];
-extern u8 data_ov006_02164054[];
-extern u8 data_ov006_0216406c[];
-extern u8 data_ov006_02164080[];
-extern u8 data_ov006_02164094[];
-extern u8 data_ov006_021640a8[];
 
 void func_ov006_02162b8c(void);
 void func_ov006_02162ef8(void);

@@ -9,8 +9,6 @@ struct Unkov025_0215a5d0V {
     /* 2 */ u16 mUnk_02;
 };
 
-extern char data_ov025_0215a7c0[];
-extern char data_ov025_0215a7d8[];
 extern s16 data_ov025_0215a7e0;
 extern s16 data_ov025_0215a7e4;
 extern s32 data_ov025_0215a7e8;

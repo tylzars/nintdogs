@@ -79,6 +79,8 @@ src/ov006/code_02161f1c.c:
 // provisional: file name and boundaries
 src/ov006/code_02162b8c.c:
     .text       start:0x02162b8c end:0x02163830
+    .rodata     start:0x02163d5c end:0x02163e24
+    .data       start:0x02164024 end:0x021640c0
 
 // provisional: file name and boundaries
 src/ov006/code_02163830.c:

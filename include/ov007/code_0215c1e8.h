@@ -45,19 +45,7 @@ struct Unkov007_0215c818Z {
     /* 8 */ u16 mUnk_08;
 };
 
-extern u8 data_ov007_0215e5b8[];
-extern u8 data_ov007_0215e61c[];
-extern u8 data_ov007_0215e630[];
-extern u8 data_ov007_0215e640[];
-extern u8 data_ov007_0215e644[];
-extern u8 data_ov007_0215e648[];
-extern u8 data_ov007_0215e64c[];
-extern u8 data_ov007_0215e650[];
-extern u8 data_ov007_0215e664[];
-extern u8 data_ov007_0215e674[];
-extern u8 data_ov007_0215e678[];
-extern u8 data_ov007_0215e67c[];
-extern u8 data_ov007_0215e680[];
+extern u8 data_ov007_0215e5b8[32];
 extern s64 data_ov007_0215e800;
 extern s32 data_ov007_0215e808[];
 

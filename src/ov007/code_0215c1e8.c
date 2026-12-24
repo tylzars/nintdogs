@@ -17,18 +17,6 @@
 #include "ov007/code_0215b578.h"
 #include "tick_counter_and_alarm_init.h"
 
-u8 data_ov007_0215e61c[20] = "DLProg:  %d / %d";
-u8 data_ov007_0215e630[16] = "AID: RecvData";
-u8 data_ov007_0215e640[4] = "%d";
-u8 data_ov007_0215e644[4] = "%c";
-u8 data_ov007_0215e648[4] = "...";
-u8 data_ov007_0215e64c[4] = "%c";
-u8 data_ov007_0215e650[20] = "DLProg:  %d / %d";
-u8 data_ov007_0215e664[16] = "AID: RecvData";
-u8 data_ov007_0215e674[4] = "%d";
-u8 data_ov007_0215e678[4] = "%c";
-u8 data_ov007_0215e67c[4] = "...";
-u8 data_ov007_0215e680[4] = "%c";
 s64 data_ov007_0215e800;
 
 void func_ov007_0215ce38(void) {
@@ -371,23 +359,22 @@ u8 func_ov007_0215c39c(u8 a0) {
     u8 *v4;
 
     if (func_0206ff0c(0x438, WBT_AidbitmapToAid(data_ov007_0215e7fc->mUnk_10a), &b0, &b4) != 0) {
-        func_02005e68(1, a0, data_ov007_0215e650, b0, b4);
+        func_02005e68(1, a0, (u8 *) "DLProg:  %d / %d", b0, b4);
         a0++;
     }
-    func_02005e68(1, a0, data_ov007_0215e664);
+    func_02005e68(1, a0, (u8 *) "AID: RecvData");
     a0++;
     for (v1 = 0; v1 < 0x10; v1++) {
         if (data_ov007_0215e7fc->mUnk_40[v1] != 0) {
-            func_02005e68(1, a0, data_ov007_0215e674, v1);
+            func_02005e68(1, a0, (u8 *) "%d", v1);
             for (v2 = 0; v2 < 0xa; v2++) {
-                func_02005e68(v2 + 5, a0, data_ov007_0215e678, data_ov007_0215e7fc->mUnk_40[v1][v2]);
+                func_02005e68(v2 + 5, a0, (u8 *) "%c", data_ov007_0215e7fc->mUnk_40[v1][v2]);
             }
-            func_02005e68(0xf, a0, data_ov007_0215e67c);
+            func_02005e68(0xf, a0, (u8 *) "...");
             for (v2 = 0; v2 < 0xa; v2++) {
                 v3 = data_ov007_0215e7fc;
                 v4 = (u8 *) v3->mUnk_80[WBT_AidbitmapToAid(v3->mUnk_10a)]->mUnk_04;
-                func_02005e68(v2 + 0x12, a0, data_ov007_0215e680,
-                              (&v4[(s32) &data_ov007_0215e7fc->mUnk_40[v1][v2]])[-0xa]);
+                func_02005e68(v2 + 0x12, a0, (u8 *) "%c", (&v4[(s32) &data_ov007_0215e7fc->mUnk_40[v1][v2]])[-0xa]);
             }
             a0++;
         }
@@ -404,23 +391,22 @@ u8 func_ov007_0215c1e8(u8 a0) {
     u8 *v4;
 
     if (func_0206ff0c(0x438, WBT_AidbitmapToAid(data_ov007_0215e7fc->mUnk_10a), &b0, &b4) != 0) {
-        func_02005e68(1, a0, data_ov007_0215e61c, b0, b4);
+        func_02005e68(1, a0, (u8 *) "DLProg:  %d / %d", b0, b4);
         a0++;
     }
-    func_02005e68(1, a0 + 1, data_ov007_0215e630);
+    func_02005e68(1, a0 + 1, (u8 *) "AID: RecvData");
     a0 += 2;
     for (v1 = 0; v1 < 0x10; v1++) {
         if (data_ov007_0215e7fc->mUnk_40[v1] != 0) {
-            func_02005e68(1, a0, data_ov007_0215e640, v1);
+            func_02005e68(1, a0, (u8 *) "%d", v1);
             for (v2 = 0; v2 < 0xa; v2++) {
-                func_02005e68(v2 + 5, a0, data_ov007_0215e644, data_ov007_0215e7fc->mUnk_40[v1][v2]);
+                func_02005e68(v2 + 5, a0, (u8 *) "%c", data_ov007_0215e7fc->mUnk_40[v1][v2]);
             }
-            func_02005e68(0xf, a0, data_ov007_0215e648);
+            func_02005e68(0xf, a0, (u8 *) "...");
             for (v2 = 0; v2 < 0xa; v2++) {
                 v3 = data_ov007_0215e7fc;
                 v4 = (u8 *) v3->mUnk_80[WBT_AidbitmapToAid(v3->mUnk_10a)]->mUnk_04;
-                func_02005e68(v2 + 0x12, a0, data_ov007_0215e64c,
-                              (&v4[(s32) &data_ov007_0215e7fc->mUnk_40[v1][v2]])[-0xa]);
+                func_02005e68(v2 + 0x12, a0, (u8 *) "%c", (&v4[(s32) &data_ov007_0215e7fc->mUnk_40[v1][v2]])[-0xa]);
             }
             a0++;
         }

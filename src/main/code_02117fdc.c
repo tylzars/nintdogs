@@ -17,8 +17,6 @@
 
 const u32 data_021317dc[4] = {0x646e6168, 0x656c, 0, 0};
 const u32 data_021317ec[4] = {0x6d757264, 0, 0, 0};
-u8 data_0214a318[20] = "%s:handle_a.nsbca";
-u8 data_0214a32c[16] = "%s:drum_a.nsbca";
 
 void func_0211800c(struct Unk020a7924 *a0, s32 *a1) {
     struct Unk02117e08 *v1;
@@ -31,9 +29,9 @@ void func_0211800c(struct Unk020a7924 *a0, s32 *a1) {
     a0->mUnk_214 = func_020038a8(a1, 0x1c);
     v1 = (struct Unk02117e08 *) a0->mUnk_214;
     if (v1 != 0) {
-        func_0205ece8(b0, 0x40, data_0214a318, a0->mUnk_1ec);
+        func_0205ece8(b0, 0x40, "%s:handle_a.nsbca", a0->mUnk_1ec);
         v1->mUnk_14 = GetFileEntryByIndex(func_0207e0d0(b0), 0);
-        func_0205ece8(b0, 0x40, data_0214a32c, a0->mUnk_1ec);
+        func_0205ece8(b0, 0x40, "%s:drum_a.nsbca", a0->mUnk_1ec);
         v1->mUnk_18 = GetFileEntryByIndex(func_0207e0d0(b0), 0);
         func_020ca9b8(a0, (struct Unk0207d42cB **) a1, 3);
         func_020ca7f0(a0, 1, (s16) NNS_G3dGetResDictIdxByName((void *) (a0->mUnk_1c->mUnk_08 + 0x40), data_021317dc));

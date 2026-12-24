@@ -10,11 +10,11 @@ struct Unk0209d90cW;
 extern void *data_02143cd4;
 extern u8 *data_02143cd8;
 extern char *data_02143cf0[5];
-extern u8 data_02143d84[28];
-extern u8 data_02143da0[8];
-extern u8 data_02143da8[24];
-extern u8 data_02143dc0[8];
-extern u8 data_02143dc8[8];
+extern char data_02143d04[];
+extern char data_02143d1c[];
+extern char data_02143d34[];
+extern char data_02143d4c[];
+extern char data_02143d68[];
 
 void func_020d44f4(void);
 void func_020d45fc(struct Unk0200562c *a0);

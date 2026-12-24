@@ -35,15 +35,7 @@
 #include "sound_archive_open_and_lookup.h"
 
 u8 *data_0214101c = (u8 *) "DFC";
-u8 data_02141024[12] = "%s:%s.nsbmd";
-u8 data_02141030[12] = "%s:%s.bncl";
-u8 data_0214103c[16] = "%s:%s.nce.bncd";
-u8 data_0214104c[12] = "%s:%s.NCLR";
-u8 data_02141058[24] = "/Dog/Anm/Load/%s.nsbca";
 char *data_02141080[4] = {"IF0", "IF1", "IF2", "IF3"};
-u8 data_02141090[20] = "/Item/%s_%s.narc";
-u8 data_021410a4[16] = "/Item/%s.narc";
-u8 data_021410b4[12] = "%s:%s.nsbmd";
 struct Unk02158accB *data_02158acc;
 s32 data_02158ad0;
 FSFileID data_02158ad4[0x267];
@@ -311,7 +303,7 @@ void func_020c85d0(struct Unk02159e0c *a0) {
             for (v30 = 0; v30 < a0->mUnk_34; v30++) {
                 v5 = &a0->mUnk_168[v30];
                 if (v5->mUnk_04 != 0) {
-                    func_0205ece8(b0, 0x40, data_021410b4, data_02141080[(u16) v5->mUnk_00], v5->mUnk_04);
+                    func_0205ece8(b0, 0x40, "%s:%s.nsbmd", data_02141080[(u16) v5->mUnk_00], v5->mUnk_04);
                     v5->mUnk_08 = func_0207e0d0(b0);
                     v5->mUnk_0c = func_020ca23c(a0->mUnk_28, v5->mUnk_08);
                     func_020ca368(v5->mUnk_0c);
@@ -408,9 +400,9 @@ void func_020c85b4(struct Unk02159e0c *a0) {
 
 static inline void func_020c83b8_inline(u8 *a0, u8 *a1, s32 a2, s32 a3) {
     if (a1 != 0 && a2 != 0) {
-        func_0205ece8(a0, 0x40, data_02141090, a1, a3);
+        func_0205ece8(a0, 0x40, "/Item/%s_%s.narc", a1, a3);
     } else {
-        func_0205ece8(a0, 0x40, data_021410a4, a3);
+        func_0205ece8(a0, 0x40, "/Item/%s.narc", a3);
     }
 }
 
@@ -508,7 +500,7 @@ void func_020c82a0(void) {
         v4 = &data_02158ad4[v1];
         v3 = &data_0212c9dc[v1];
         if (v3->mUnk_06 == 0) {
-            func_0205ece8(b0, 0x80, data_02141058, v3->mUnk_00);
+            func_0205ece8(b0, 0x80, "/Dog/Anm/Load/%s.nsbca", v3->mUnk_00);
             ConvertPathToFileID(v4, b0);
         }
         v1++;
@@ -667,13 +659,13 @@ s32 func_020c7e18(struct Unk020c7c48W *a0) {
     FS_CloseFile((FSFile *) a0->mUnk_04);
     func_0207e154(a0->mUnk_84, data_0214101c, v2);
     func_020c729c(b4, 0x10, a0->mUnk_7a, a0->mUnk_7c);
-    func_0205ece8(b20, 0x40, data_02141024, data_0214101c, b4);
+    func_0205ece8(b20, 0x40, "%s:%s.nsbmd", data_0214101c, b4);
     func_020ca1f8((struct Unk020ca1f8Z *) a0->mUnk_98, func_0207e0d0(b20));
-    func_0205ece8(b20, 0x40, data_02141030, data_0214101c, b4);
+    func_0205ece8(b20, 0x40, "%s:%s.bncl", data_0214101c, b4);
     a0->mUnk_88 = func_0207e0d0(b20);
-    func_0205ece8(b20, 0x40, data_0214103c, data_0214101c, b4);
+    func_0205ece8(b20, 0x40, "%s:%s.nce.bncd", data_0214101c, b4);
     a0->mUnk_8c = func_0207e0d0(b20);
-    func_0205ece8(b20, 0x40, data_0214104c, data_0214101c, b4);
+    func_0205ece8(b20, 0x40, "%s:%s.NCLR", data_0214101c, b4);
     a0->mUnk_90 = func_02006b68(func_0207e0d0(b20));
     ArchiveUnload(a0->mUnk_84);
     a0->mUnk_84 = 0;

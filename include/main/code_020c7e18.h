@@ -37,15 +37,7 @@ struct Unk021304b0 {
 
 extern const struct Unk021304b0 data_021304b0[];
 extern u8 *data_0214101c;
-extern u8 data_02141024[];
-extern u8 data_02141030[];
-extern u8 data_0214103c[];
-extern u8 data_0214104c[];
-extern u8 data_02141058[];
 extern char *data_02141080[];
-extern u8 data_02141090[];
-extern u8 data_021410a4[];
-extern u8 data_021410b4[];
 extern struct Unk02158accB *data_02158acc;
 extern s32 data_02158ad0;
 extern FSFileID data_02158ad4[];

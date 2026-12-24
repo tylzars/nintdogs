@@ -22,14 +22,12 @@
 #include "main/code_020c9720.h"
 #include "main/code_020ca3a8.h"
 
-char data_ov025_0215a7c0[24] = "S%2d SURECHIGAI-test\n";
-char data_ov025_0215a7d8[8] = "S%2d\n";
 s16 data_ov025_0215a7e0;
 s16 data_ov025_0215a7e4;
 s32 data_ov025_0215a7e8;
+s32 *data_ov025_0215a7f4;
 s32 *data_ov025_0215a7ec;
 s32 *data_ov025_0215a7f0;
-s32 *data_ov025_0215a7f4;
 
 void func_ov025_0215a5d0(void) {
     void *v1;
@@ -147,9 +145,9 @@ void func_ov025_0215a3cc(s32 a0) {
             v1 = data_ov025_0215a7e0 + 1;
             v2 = data_ov025_0215a7f4;
             data_ov025_0215a7e0 = v1;
-            sprintf(v2, data_ov025_0215a7c0, data_ov025_0215a7e0, v1);
+            sprintf(v2, "S%2d SURECHIGAI-test\n", data_ov025_0215a7e0, v1);
             v3 = (s32) data_ov025_0215a7f4;
-            sprintf((char *) (v3 + 0x74f5), data_ov025_0215a7d8, data_ov025_0215a7e0, v3);
+            sprintf((char *) (v3 + 0x74f5), "S%2d\n", data_ov025_0215a7e0, v3);
             func_020c1b28(0);
             func_020c1b0c(data_ov025_0215a7f4, 0x74f8);
             data_ov025_0215a7e8 = 0;

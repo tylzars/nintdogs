@@ -19,52 +19,21 @@
 #include "uncompress_to_halfwords.h"
 #include "vram_transfer_queue.h"
 
-u8 data_ov001_0215c300[16] = "training.bnbl";
-u8 data_ov001_0215c310[8] = "Sub/";
-u8 data_ov001_0215c318[20] = "TrainingBook/%s%s";
-u8 data_ov001_0215c32c[16] = "training.bncl";
-u8 data_ov001_0215c33c[8] = "Sub/";
-u8 data_ov001_0215c344[20] = "TrainingBook/%s%s";
-u8 data_ov001_0215c358[24] = "training_obj.nce.bncd";
-u8 data_ov001_0215c370[8] = "Sub/";
-u8 data_ov001_0215c378[20] = "TrainingBook/%s%s";
-u8 data_ov001_0215c38c[16] = "training.bnll";
-u8 data_ov001_0215c39c[8] = "Sub/";
-u8 data_ov001_0215c3a4[20] = "TrainingBook/%s%s";
-u8 data_ov001_0215c3b8[20] = "training_obj.NCLR";
-u8 data_ov001_0215c3cc[8] = "Sub/";
-u8 data_ov001_0215c3d4[20] = "TrainingBook/%s%s";
-u8 data_ov001_0215c3e8[20] = "training_bg.NCLR";
-u8 data_ov001_0215c3fc[8] = "Sub/";
-u8 data_ov001_0215c404[20] = "TrainingBook/%s%s";
-u8 data_ov001_0215c418[20] = "training_bg.NCGR";
-u8 data_ov001_0215c42c[8] = "Sub/";
-u8 data_ov001_0215c434[20] = "TrainingBook/%s%s";
-u8 data_ov001_0215c448[24] = "training_txt_bg.NCGR";
-u8 data_ov001_0215c460[8] = "Sub/";
-u8 data_ov001_0215c468[20] = "TrainingBook/%s%s";
-u8 data_ov001_0215c47c[20] = "training_bg.NSCR";
-u8 data_ov001_0215c490[8] = "Sub/";
-u8 data_ov001_0215c498[20] = "TrainingBook/%s%s";
-u8 data_ov001_0215c4ac[24] = "training_txt_bg.NSCR";
-u8 data_ov001_0215c4c4[8] = "Sub/";
-u8 data_ov001_0215c4cc[20] = "TrainingBook/%s%s";
-u8 data_ov001_0215c4e0[20] = "%s%02d_%02d_LZ.bin";
-u8 data_ov001_0215c4f4[8] = "Main/";
-u8 data_ov001_0215c4fc[20] = "TrainingBook/%s%s";
-u8 data_ov001_0215c510[20] = "%s%02d_%02d.ntfp";
-u8 data_ov001_0215c524[8] = "Main/";
-u8 data_ov001_0215c52c[20] = "TrainingBook/%s%s";
-
-static inline struct Unk02081174 *func_ov001_0215ae1c_inline(struct Unk0207d42cB **a0, u8 *a1, u8 *a2, u8 *a3) {
+static inline struct Unk02081174 *func_ov001_0215ae1c_inline(struct Unk0207d42cB **a0, char *a1) {
     u8 b0[10];
     u8 b1[64];
 
-    if (a1 == 0) {
-        a1 = a2;
-    }
+    func_0205ece8(b0, 0x40, "Sub/");
+    func_0205ece8(b1, 0x40, "TrainingBook/%s%s", b0, a1);
+    return func_020c79a0(a0, b1);
+}
+
+static inline struct Unk02081174 *func_ov001_0215ae1c_inline2(struct Unk0207d42cB **a0, char *a1, char *a2) {
+    u8 b0[10];
+    u8 b1[64];
+
     func_0205ece8(b0, 0x40, a2);
-    func_0205ece8(b1, 0x40, a3, b0, a1);
+    func_0205ece8(b1, 0x40, "TrainingBook/%s%s", b0, a1);
     return func_020c79a0(a0, b1);
 }
 
@@ -78,7 +47,7 @@ void func_ov001_0215ae1c(struct Unk0207d42cB **a0, s32 a1) {
     void *v5;
     void *v6;
     u32 v9;
-    u8 b52[64];
+    char b52[64];
     NNSG2dPaletteData *b28;
     NNSG2dPaletteData *b32;
     struct Unk0214cf5cB *b36;
@@ -127,26 +96,18 @@ void func_ov001_0215ae1c(struct Unk0207d42cB **a0, s32 a1) {
         data_ov001_0215c540->mUnk_c034[i].mUnk_0c = 0;
     }
     func_ov001_0215ba74();
-    data_ov001_0215c540->mUnk_c15c = func_ov001_0215ae1c_inline(data_ov001_0215c540->mUnk_c1e0, data_ov001_0215c300,
-                                                                data_ov001_0215c310, data_ov001_0215c318);
-    data_ov001_0215c540->mUnk_c160 = (s32) func_ov001_0215ae1c_inline(
-        data_ov001_0215c540->mUnk_c1e0, data_ov001_0215c32c, data_ov001_0215c33c, data_ov001_0215c344);
-    data_ov001_0215c540->mUnk_c164 = func_ov001_0215ae1c_inline(data_ov001_0215c540->mUnk_c1e0, data_ov001_0215c358,
-                                                                data_ov001_0215c370, data_ov001_0215c378);
-    data_ov001_0215c540->mUnk_c168 = (struct Unk02085ce8 *) func_ov001_0215ae1c_inline(
-        data_ov001_0215c540->mUnk_c1e0, data_ov001_0215c38c, data_ov001_0215c39c, data_ov001_0215c3a4);
-    v1 = func_ov001_0215ae1c_inline(data_ov001_0215c540->mUnk_c1e0, data_ov001_0215c3b8, data_ov001_0215c3cc,
-                                    data_ov001_0215c3d4);
-    v2 = func_ov001_0215ae1c_inline(data_ov001_0215c540->mUnk_c1e0, data_ov001_0215c3e8, data_ov001_0215c3fc,
-                                    data_ov001_0215c404);
-    v3 = func_ov001_0215ae1c_inline(data_ov001_0215c540->mUnk_c1e0, data_ov001_0215c418, data_ov001_0215c42c,
-                                    data_ov001_0215c434);
-    v4 = func_ov001_0215ae1c_inline(data_ov001_0215c540->mUnk_c1e0, data_ov001_0215c448, data_ov001_0215c460,
-                                    data_ov001_0215c468);
-    v5 = func_ov001_0215ae1c_inline(data_ov001_0215c540->mUnk_c1e0, data_ov001_0215c47c, data_ov001_0215c490,
-                                    data_ov001_0215c498);
-    v6 = func_ov001_0215ae1c_inline(data_ov001_0215c540->mUnk_c1e0, data_ov001_0215c4ac, data_ov001_0215c4c4,
-                                    data_ov001_0215c4cc);
+    data_ov001_0215c540->mUnk_c15c = func_ov001_0215ae1c_inline(data_ov001_0215c540->mUnk_c1e0, "training.bnbl");
+    data_ov001_0215c540->mUnk_c160 = (s32) func_ov001_0215ae1c_inline(data_ov001_0215c540->mUnk_c1e0, "training.bncl");
+    data_ov001_0215c540->mUnk_c164 =
+        func_ov001_0215ae1c_inline(data_ov001_0215c540->mUnk_c1e0, "training_obj.nce.bncd");
+    data_ov001_0215c540->mUnk_c168 =
+        (struct Unk02085ce8 *) func_ov001_0215ae1c_inline(data_ov001_0215c540->mUnk_c1e0, "training.bnll");
+    v1 = func_ov001_0215ae1c_inline(data_ov001_0215c540->mUnk_c1e0, "training_obj.NCLR");
+    v2 = func_ov001_0215ae1c_inline(data_ov001_0215c540->mUnk_c1e0, "training_bg.NCLR");
+    v3 = func_ov001_0215ae1c_inline(data_ov001_0215c540->mUnk_c1e0, "training_bg.NCGR");
+    v4 = func_ov001_0215ae1c_inline(data_ov001_0215c540->mUnk_c1e0, "training_txt_bg.NCGR");
+    v5 = func_ov001_0215ae1c_inline(data_ov001_0215c540->mUnk_c1e0, "training_bg.NSCR");
+    v6 = func_ov001_0215ae1c_inline(data_ov001_0215c540->mUnk_c1e0, "training_txt_bg.NSCR");
     func_020739e8(v1, (s32 *) &b28);
     func_020739e8(v2, (s32 *) &b32);
     func_02073978(v3, &b36);
@@ -178,19 +139,17 @@ void func_ov001_0215ae1c(struct Unk0207d42cB **a0, s32 a1) {
             if ((data_ov001_0215c540->mUnk_c1a4 + data_ov001_0215c244[data_ov001_0215c540->mUnk_00][i])[j] == 0) {
                 struct Unkov001_0215c2e8 b116 = {{"disc_", "agility_", "contest_", "trick_", "care_", "net_"}};
 
-                func_0205ece8(b52, 0x40, data_ov001_0215c4e0, b116.mUnk_00[data_ov001_0215c540->mUnk_00],
+                func_0205ece8(b52, 0x40, "%s%02d_%02d_LZ.bin", b116.mUnk_00[data_ov001_0215c540->mUnk_00],
                               data_ov001_0215c244[data_ov001_0215c540->mUnk_00][i] + 1, j + 1);
                 NNS_FndRecordStateForFrmHeap((NNSFndHeapHandle) data_ov001_0215c540->mUnk_c1e0, 0x4e544248);
                 UncompressToHalfwords(
-                    func_ov001_0215ae1c_inline(data_ov001_0215c540->mUnk_c1e0, b52, data_ov001_0215c4f4,
-                                               data_ov001_0215c4fc),
+                    func_ov001_0215ae1c_inline2(data_ov001_0215c540->mUnk_c1e0, b52, "Main/"),
                     (data_ov001_0215c540->mUnk_c16c + data_ov001_0215c244[data_ov001_0215c540->mUnk_00][i])[j]);
                 NNS_FndFreeByStateToFrmHeap((NNSFndHeapHandle) data_ov001_0215c540->mUnk_c1e0, 0x4e544248);
-                func_0205ece8(b52, 0x40, data_ov001_0215c510, b116.mUnk_00[data_ov001_0215c540->mUnk_00],
+                func_0205ece8(b52, 0x40, "%s%02d_%02d.ntfp", b116.mUnk_00[data_ov001_0215c540->mUnk_00],
                               data_ov001_0215c244[data_ov001_0215c540->mUnk_00][i] + 1, j + 1);
                 (data_ov001_0215c540->mUnk_c1a4 + data_ov001_0215c244[data_ov001_0215c540->mUnk_00][i])[j] =
-                    (s32) func_ov001_0215ae1c_inline(data_ov001_0215c540->mUnk_c1e0, b52, data_ov001_0215c524,
-                                                     data_ov001_0215c52c);
+                    (s32) func_ov001_0215ae1c_inline2(data_ov001_0215c540->mUnk_c1e0, b52, "Main/");
             }
         }
     }
