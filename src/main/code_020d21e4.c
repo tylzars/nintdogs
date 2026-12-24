@@ -329,8 +329,8 @@ void *func_020d25ac(s32 a0) {
                 func_020d28b0(v3->mUnk_00, v3->mUnk_04, v3->mUnk_0c, 0, 0);
                 break;
             case 1:
-                v5 = a0 != 0 ? func_02065814() : func_02065820();
-                if (v5 != 0 && func_020651dc() != 0) {
+                v5 = a0 != 0 ? CARD_TryWaitBackupAsync() : CARD_WaitBackupAsync();
+                if (v5 != 0 && CARD_GetResultCode() != 0) {
                     v5 = 0;
                 }
                 if (v5 != 0) {
@@ -359,8 +359,8 @@ void *func_020d25ac(s32 a0) {
                 }
                 break;
             case 2:
-                v14 = a0 != 0 ? func_02065814() : func_02065820();
-                if (v14 != 0 && func_020651dc() != 0) {
+                v14 = a0 != 0 ? CARD_TryWaitBackupAsync() : CARD_WaitBackupAsync();
+                if (v14 != 0 && CARD_GetResultCode() != 0) {
                     v14 = 0;
                 }
                 if (v14 != 0) {
@@ -385,7 +385,7 @@ void *func_020d25ac(s32 a0) {
         }
     }
     if (data_02159e38->mUnk_08 == 3) {
-        func_02065134(data_02159e34);
+        CARD_UnlockBackup(data_02159e34);
         data_02159e38->mUnk_00 = 0;
     }
     v20 = data_02159e38;

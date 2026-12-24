@@ -5,4 +5,4 @@
 
 void OS_SpinWait(u32 a0);
 
-s32 func_02066388(CARDiCommon *a0, s32 a1, s32 a2);
+s32 CARDi_Request(CARDiCommon *common, s32 reqType, s32 retryCount);

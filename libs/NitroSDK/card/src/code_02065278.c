@@ -5,7 +5,7 @@
 void OS_Terminate(void);
 
 void CARD_CheckEnabled(void) {
-    if (func_020652a4() != 0) {
+    if (CARD_IsEnabled() != 0) {
         return;
     }
     OS_Terminate();

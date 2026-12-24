@@ -442,7 +442,7 @@ s32 func_020d17a8(struct Unk020d154c *a0, s32 *a1, s32 a2, s32 a3) {
     v2 = v1->mUnk_04 * v1->mUnk_08;
     v3 = 0;
     v4 = func_020038a8(a1, (v2 << 1));
-    func_02065144(data_02159e34);
+    CARD_LockBackup(data_02159e34);
     a0->mUnk_00 = a2;
     a0->mUnk_02 = v1->mUnk_08;
     a0->mUnk_04 = v1->mUnk_04;
@@ -451,15 +451,15 @@ s32 func_020d17a8(struct Unk020d154c *a0, s32 *a1, s32 a2, s32 a3) {
     a0->mUnk_10[0] = v4;
     a0->mUnk_10[1] = v4 + v2;
     func_020659e4(a3, a0->mUnk_10[0], v2, 0, 0, 1);
-    func_02065820();
-    v7 = func_020651dc();
+    CARD_WaitBackupAsync();
+    v7 = CARD_GetResultCode();
     func_020659e4(a3 + 0x20000, a0->mUnk_10[1], v2, 0, 0, 1);
-    func_02065820();
-    v8 = func_020651dc();
+    CARD_WaitBackupAsync();
+    v8 = CARD_GetResultCode();
     if (v7 != 0 || v8 != 0) {
         v3 = 3;
     }
-    func_02065134(data_02159e34);
+    CARD_UnlockBackup(data_02159e34);
     return v3;
 }
 

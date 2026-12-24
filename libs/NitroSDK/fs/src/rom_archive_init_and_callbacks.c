@@ -13,7 +13,7 @@ u32 LoadArchive(FSArchive *arc, u8 *base, u32 fat, u32 fatSize, u32 fnt, u32 fnt
                 FS_ARCHIVE_WRITE_FUNC write);
 u32 fsi_default_dma_no;
 s32 func_02088610(FSArchive *a0, void *a1, u32 a2, u32 a3);
-void func_02065cc0(void);
+void CARD_Init(void);
 s32 func_020886a8(FSArchive *a0, const void *a1, u32 a2, u32 a3);
 u32 fsi_card_lock_id;
 FSResult FSi_ReadRomCallback(FSArchive *archive, void *dst, u32 src, u32 len);
@@ -37,7 +37,7 @@ void FSi_InitRom(u32 dmaNo) {
     fsi_ovt9.mSize = 0;
     fsi_ovt7.mData = 0;
     fsi_ovt7.mSize = 0;
-    func_02065cc0();
+    CARD_Init();
     InitArchive(&fsi_arc_rom);
     RegisterArchiveName(&fsi_arc_rom, gRomArchiveLabel, 3);
     if (SYSTEM_WORK_PTR->mWmBootBuf.mBootType == 2) {

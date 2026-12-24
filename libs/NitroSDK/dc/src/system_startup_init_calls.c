@@ -12,7 +12,7 @@ void OS_InitThread(void);
 void PXI_Init(void);
 void MI_Init(void);
 void InitCartridge(void);
-void func_02065cc0(void);
+void CARD_Init(void);
 void ClearThreadWakeBits(void);
 
 void InitOs(void) {
@@ -28,6 +28,6 @@ void InitOs(void) {
     OS_InitThread();
     OS_InitReset();
     InitCartridge();
-    func_02065cc0();
+    CARD_Init();
     InitPower();
 }

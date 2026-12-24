@@ -1,9 +1,9 @@
 #include "code_02066568.h"
 
-void func_02066578(s32 (*a0)()) {
-    gRemovalCallback = a0;
+void CARD_SetPulledOutCallback(s32 (*callback)()) {
+    gRemovalCallback = callback;
 }
 
-s32 func_02066568(void) {
+s32 CARD_IsPulledOut(void) {
     return gRemovalSeen;
 }

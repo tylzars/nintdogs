@@ -13,5 +13,5 @@ extern u8 data_0214eac0[];
 void func_0208022c(const void *a0, u32 a1);
 s32 func_02080724(void);
 
-s32 func_020652a4(void);
-void func_020652b4(void);
+s32 CARD_IsEnabled(void);
+void CARDi_InitCommon(void);

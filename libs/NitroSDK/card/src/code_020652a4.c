@@ -16,7 +16,7 @@ u8 data_0214eac0[352];
 CARDiCommon gAccessState;
 s32 data_0214ea60;
 
-void func_020652b4(void) {
+void CARDi_InitCommon(void) {
     CARDiCommon *const v1 = &gAccessState;
     s32 v5;
     volatile u32 b8;
@@ -35,15 +35,15 @@ void func_020652b4(void) {
     v1->mLockQueue = 0;
     v1->mBusyQ = 0;
     v1->mPriority = ACCESS_TASK_THREAD_PRIORITY;
-    CreateThread(&v1->mThread, func_02065598, 0, gAccessState.mUnk_1e0 + 0x400, 0x400, v1->mPriority);
+    CreateThread(&v1->mThread, CARDi_TaskThread, 0, gAccessState.mUnk_1e0 + 0x400, 0x400, v1->mPriority);
     OS_WakeupThreadDirect(&v1->mThread);
-    PXI_SetFifoRecvCallback(CARD_PXI_TAG, func_020655ec);
+    PXI_SetFifoRecvCallback(CARD_PXI_TAG, CARDi_OnFifoRecv);
     if (*(vu16 *) 0x27ffc40 == 2) {
         return;
     }
-    func_02065268(1);
+    CARD_Enable(1);
 }
 
-s32 func_020652a4(void) {
+s32 CARD_IsEnabled(void) {
     return data_0214ea60;
 }

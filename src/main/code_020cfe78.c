@@ -27,7 +27,7 @@ void func_020d08e8(void) {
     v1->mUnk_04 = 0;
     v1->mUnk_06 = 0;
     v1->mUnk_08 = 0;
-    func_02065144(data_02159e34);
+    CARD_LockBackup(data_02159e34);
 }
 
 void *func_020d08c8(void) {

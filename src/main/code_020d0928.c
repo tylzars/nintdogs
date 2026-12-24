@@ -69,7 +69,7 @@ void func_020d12b0(struct Unk0207d42cB **a0) {
     v1 = OS_GetLockID();
     func_0200718c(&data_02159e4c, (&data_02159e40));
     data_02159e34 = v1;
-    func_0206582c(0x1202);
+    CARD_IdentifyBackup(0x1202);
     func_020d131c(a0);
     data_02159e3c = func_020034f0((s32 *) a0, 0x14c00);
 }
@@ -260,7 +260,7 @@ void *func_020d0928(s32 a0) {
     v2->mUnk_04 = v1;
     v2->mUnk_06 = v1;
     v2->mUnk_08 = v1;
-    func_02065144(data_02159e34);
+    CARD_LockBackup(data_02159e34);
     v3 = 0;
     v4 = func_020d28d8((s32) v3, (s32) v3);
     if (v4->mUnk_10[0] != 0 && (a0 != 0 || v4->mUnk_0c != data_02159e3c)) {

@@ -387,7 +387,7 @@ s32 func_020d5cb0(void) {
 void func_020d5c40(void) {
     s32 v1;
 
-    if (func_02066568() != 0) {
+    if (CARD_IsPulledOut() != 0) {
         v1 = 0;
         while (1) {
             if (v1 == 0 && func_020bf6c4() != 0) {

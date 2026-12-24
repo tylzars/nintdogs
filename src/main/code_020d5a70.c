@@ -105,7 +105,7 @@ void func_020d5a70(void) {
     func_020d2b80(v1);
     func_020cbdac(v1);
     func_020d467c(v1);
-    func_02066578(func_020d5cb0);
+    CARD_SetPulledOutCallback(func_020d5cb0);
     func_020039b8(0, func_020d5c40);
     func_020039b8(1, func_020d5c08);
     func_020039b8(2, func_020d5bfc);

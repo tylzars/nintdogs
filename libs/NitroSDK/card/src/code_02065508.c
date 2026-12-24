@@ -20,7 +20,7 @@
 #include "thread_creation_and_scheduling.h"
 #include "thread_scheduler_2.h"
 
-void func_02065e7c(CARDiCommon *a0) {
+void CARDi_ReadRomSyncCore(CARDiCommon *taskCommon) {
     RomStat *v1;
 
     v1 = &gCardRomStat;
@@ -30,7 +30,7 @@ void func_02065e7c(CARDiCommon *a0) {
     func_02066270();
 }
 
-void func_02065d54(u32 a0, u32 a1, u8 *a2, u32 a3, void (*a4)(void *), void *a5, s32 a6) {
+void CARDi_ReadRom(u32 dma, u32 src, u8 *dst, u32 len, void (*callback)(void *), void *callbackArg, s32 isAsync) {
     CARDiCommon *const v1 = &gAccessState;
     RomStat *const v2 = &gCardRomStat;
     u32 v3;
@@ -46,35 +46,35 @@ void func_02065d54(u32 a0, u32 a1, u8 *a2, u32 a3, void (*a4)(void *), void *a5,
     }
     v1->mFlag = v1->mFlag | ACCESS_FLAG_BUSY;
     OS_RestoreInterrupts(v3);
-    v1->mDma = a0;
-    v1->mSrc = a1 + data_0214f200;
-    v1->mDst = a2;
-    v1->mLen = a3;
-    v1->mCallback = a4;
-    v1->mCallbackArg = a5;
-    if (a0 <= ROM_CARD_LAST_DMA_CHANNEL) {
-        MI_StopDma(a0);
+    v1->mDma = dma;
+    v1->mSrc = src + data_0214f200;
+    v1->mDst = dst;
+    v1->mLen = len;
+    v1->mCallback = callback;
+    v1->mCallbackArg = callbackArg;
+    if (dma <= ROM_CARD_LAST_DMA_CHANNEL) {
+        MI_StopDma(dma);
     }
-    if (func_02065fb0(v2) != 0) {
-        if (a6 != 0) {
+    if (CARDi_TryReadCardDma(v2) != 0) {
+        if (isAsync != 0) {
             return;
         }
-        func_02065d48();
+        CARD_WaitRomAsync();
         return;
     }
-    if (a6 != 0) {
-        func_02065508(func_02065e7c);
+    if (isAsync != 0) {
+        CARDi_SetTask(CARDi_ReadRomSyncCore);
         return;
     }
     v1->mCurTh = gThreadSystem.mCurrent;
-    func_02065e7c(v1);
+    CARDi_ReadRomSyncCore(v1);
 }
 
-void func_02065d48(void) {
-    func_0206520c();
+void CARD_WaitRomAsync(void) {
+    CARDi_WaitAsync();
 }
 
-void func_02065cc0(void) {
+void CARD_Init(void) {
     CARDiCommon *const v1 = &gAccessState;
 
     if (v1->mFlag != 0) {
@@ -88,7 +88,7 @@ void func_02065cc0(void) {
     v1->mCallback = 0;
     v1->mCallbackArg = 0;
     data_0214f200 = 0;
-    func_020652b4();
+    CARDi_InitCommon();
     gCardRomStat.mReadFunc = ReadCard;
     CARD_InitPulledOutCallback();
 }
@@ -128,7 +128,7 @@ void func_02065b94(CARDiCommon *a0) {
         a0->mCmd->mUnk_0c = (u8 *) v3->mSrc;
         a0->mCmd->mUnk_10 = v1;
         a0->mCmd->mLength = v2;
-        if (func_02066388(a0, 6, 1) == 0) {
+        if (CARDi_Request(a0, 6, 1) == 0) {
             break;
         }
         MI_CpuCopy8(v1, v3->mDst, v2);
@@ -156,7 +156,7 @@ void func_02065ab4(CARDiCommon *a0) {
         a0->mCmd->mUnk_0c = v1;
         a0->mCmd->mUnk_10 = v3->mDst;
         a0->mCmd->mLength = v2;
-        if (func_02066388(a0, 7, 0xa) == 0 || func_02066388(a0, 9, 1) == 0) {
+        if (CARDi_Request(a0, 7, 0xa) == 0 || CARDi_Request(a0, 9, 1) == 0) {
             break;
         }
         v3->mSrc = v3->mSrc + v2;
@@ -182,7 +182,7 @@ s32 func_020659e4(s32 a0, void *a1, s32 a2, void (*a3)(void *), void *a4, s32 a5
     v1->mCallback = a3;
     v1->mCallbackArg = a4;
     if (a5 != 0) {
-        func_02065508(func_02065b94);
+        CARDi_SetTask(func_02065b94);
         return 1;
     }
     gAccessState.mCurTh = gThreadSystem.mCurrent;
@@ -206,7 +206,7 @@ s32 func_02065914(s32 a0, s32 a1, s32 a2, void (*a3)(void *), void *a4, s32 a5) 
     v1->mCallback = a3;
     v1->mCallbackArg = a4;
     if (a5 != 0) {
-        func_02065508(func_02065ab4);
+        CARDi_SetTask(func_02065ab4);
         return 1;
     }
     gAccessState.mCurTh = gThreadSystem.mCurrent;
@@ -214,7 +214,7 @@ s32 func_02065914(s32 a0, s32 a1, s32 a2, void (*a3)(void *), void *a4, s32 a5) 
     return v1->mCmd->mResult == 0;
 }
 
-s32 func_0206582c(s32 a0) {
+s32 CARD_IdentifyBackup(s32 type) {
     CARDiCommon *const v1 = &gAccessState;
     u32 v2;
 
@@ -225,70 +225,70 @@ s32 func_0206582c(s32 a0) {
     }
     v1->mFlag = v1->mFlag | ACCESS_FLAG_BUSY;
     OS_RestoreInterrupts(v2);
-    func_0206563c(a0);
+    CARDi_IdentifyBackupCore(type);
     v1->mCallback = 0;
     v1->mCallbackArg = 0;
     gAccessState.mCurTh = gThreadSystem.mCurrent;
-    func_02066388(v1, 2, 1);
+    CARDi_Request(v1, 2, 1);
     v1->mCmd->mUnk_0c = 0;
     v1->mCmd->mUnk_10 = v1->mBackupCachePageBuf;
     v1->mCmd->mLength = 1;
-    func_02066388(v1, 6, 1);
+    CARDi_Request(v1, 6, 1);
     func_02065c50(v1);
     return v1->mCmd->mResult == 0;
 }
 
-s32 func_02065820(void) {
-    return func_0206520c();
+s32 CARD_WaitBackupAsync(void) {
+    return CARDi_WaitAsync();
 }
 
-s32 func_02065814(void) {
-    return func_020651f0();
+s32 CARD_TryWaitBackupAsync(void) {
+    return CARDi_TryWaitAsync();
 }
 
-void func_0206563c(s32 a0) {
+void CARDi_IdentifyBackupCore(s32 type) {
     CardCommandArg *v1;
     u32 v2;
 
     v1 = gAccessState.mCmd;
     MI_CpuFill8(&v1->mTotalSize, 0, 0x28);
-    v1->mType = a0;
-    if (a0 != 0) {
-        v2 = 1 << ((a0 >> 8) & 0xff);
+    v1->mType = type;
+    if (type != 0) {
+        v2 = 1 << ((type >> 8) & 0xff);
         v1->mTotalSize = v2;
-        if ((a0 & 0xff) == 1) {
+        if ((type & 0xff) == 1) {
             switch (v2) {
                 case 0x200:
                     v1->mPageSize = 0x10;
                     v1->mAddrWidth = 1;
-                    v1->mUnk_28 = 0x4f;
+                    v1->mProgramPage = 0x4f;
                     return;
                 case 0x2000:
                     v1->mPageSize = 0x20;
                     v1->mAddrWidth = 2;
-                    v1->mUnk_28 = 0x4f;
+                    v1->mProgramPage = 0x4f;
                     return;
                 case 0x10000:
                     v1->mPageSize = 0x80;
                     v1->mAddrWidth = 2;
-                    v1->mUnk_28 = 0x9e;
+                    v1->mProgramPage = 0x9e;
                     return;
                 default:
                     goto l1;
             }
-        } else if ((a0 & 0xff) == 2) {
+        } else if ((type & 0xff) == 2) {
             switch (v2) {
                 case 0x40000:
-                    v1->mUnk_2c = 0x18b;
-                    v1->mUnk_30 = 0x127f;
+                    v1->mWritePage = 0x18b;
+                    v1->mWritePageTotal = 0x127f;
                     v1->mUnk_3c = 0x127f;
                     v1->mUnk_38 = 0x13435;
                     v1->mUnk_34 = 0x13435;
                     break;
                 case 0x80000:
                 case 0x100000:
-                    v1->mUnk_2c = 0x18b;
-                    v1->mUnk_30 = 0;
+                    v1->mWritePage = 0x18b;
+                    v1->mWritePageTotal = 0;
                     v1->mUnk_3c = 0x127f;
                     v1->mUnk_38 = 0x13435;
                     break;
@@ -298,9 +298,9 @@ void func_0206563c(s32 a0) {
             v1->mSectSize = BACKUP_DEVICE_LARGE_SECTOR_SIZE;
             v1->mPageSize = 0x100;
             v1->mAddrWidth = 3;
-            v1->mUnk_28 = 0x4f;
+            v1->mProgramPage = 0x4f;
             return;
-        } else if ((a0 & 0xff) == 3) {
+        } else if ((type & 0xff) == 3) {
             if (v2 == 0x2000 || v2 == 0x8000) {
                 v1->mPageSize = v2;
                 v1->mAddrWidth = 2;
@@ -315,8 +315,8 @@ void func_0206563c(s32 a0) {
     }
 }
 
-void func_020655ec(s32 a0, s32 a1, s32 a2) {
-    if (a0 == CARD_PXI_TAG && a2 != 0) {
+void CARDi_OnFifoRecv(s32 tag, s32 data, s32 err) {
+    if (tag == CARD_PXI_TAG && err != 0) {
         CARDiCommon *const v1 = &gAccessState;
 
         v1->mFlag = v1->mFlag & ~ACCESS_FLAG_REQUEST_PENDING;
@@ -324,7 +324,7 @@ void func_020655ec(s32 a0, s32 a1, s32 a2) {
     }
 }
 
-void func_02065598(void *a0) {
+void CARDi_TaskThread(void *arg) {
     CARDiCommon *const v1 = &gAccessState;
     u32 v2;
 
@@ -342,7 +342,7 @@ void func_02065598(void *a0) {
     }
 }
 
-void func_02065508(void (*a0)(CARDiCommon *a)) {
+void CARDi_SetTask(void (*task)(CARDiCommon *a)) {
     CARDiCommon *v1;
     u32 v2;
     OSThread *v3;
@@ -366,7 +366,7 @@ void func_02065508(void (*a0)(CARDiCommon *a)) {
     SetThreadPriority(&v1->mThread, v2);
     v3 = &v1->mThread;
     v1->mCurTh = v3;
-    v1->mTaskFunc = a0;
+    v1->mTaskFunc = task;
     v1->mFlag = v1->mFlag | ACCESS_FLAG_TASK_PENDING;
     OS_WakeupThreadDirect(v3);
 }

@@ -19,7 +19,7 @@ u32 OS_RestoreInterrupts(u32 a0);
 extern s32 data_0214ea60;
 
 s32 func_02065194(s32 a0);
-s32 func_020651dc(void);
-s32 func_020651f0(void);
-s32 func_0206520c(void);
-void func_02065268(s32 a0);
+s32 CARD_GetResultCode(void);
+s32 CARDi_TryWaitAsync(void);
+s32 CARDi_WaitAsync(void);
+void CARD_Enable(s32 enable);

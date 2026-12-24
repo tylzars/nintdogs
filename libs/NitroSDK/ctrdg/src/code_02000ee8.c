@@ -29,13 +29,13 @@ void InitCartridge(void) {
     while (!PXI_IsCallbackReady(13, 1)) {
     }
     PXI_SetFifoRecvCallback(13, CTRDGi_CallbackForInitModuleInfo);
-    func_02000ee8();
+    CTRDGi_InitModuleInfo();
     PXI_SetFifoRecvCallback(13, 0);
-    PXI_SetFifoRecvCallback(13, func_02000e4c);
+    PXI_SetFifoRecvCallback(13, CTRDGi_PulledOutCallback);
     data_0214cbcc = 0;
 }
 
-void func_02000ee8(void) {
+void CTRDGi_InitModuleInfo(void) {
     CTRDGLockByProc v1;
     CTRDGLockByProc v2;
     s32 i;

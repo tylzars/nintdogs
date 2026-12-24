@@ -10,5 +10,5 @@ extern CartridgeHeaderBuffer data_0214cbe0;
 void WaitByLoop(s32 a);
 void func_020801ac(void);
 
-void func_02000ee8(void);
+void CTRDGi_InitModuleInfo(void);
 void InitCartridge(void);

@@ -3,15 +3,15 @@
 #include "code_0206546c.h"
 #include "code_0207f07c.h"
 
-void func_02065154(u16 a0) {
-    OS_UnlockCard(a0);
-    UnlockResource(a0, 1);
+void CARD_UnlockRom(u16 lockId) {
+    OS_UnlockCard(lockId);
+    UnlockResource(lockId, 1);
 }
 
-void func_02065144(s32 a0) {
-    LockResource(a0, 2);
+void CARD_LockBackup(s32 lockId) {
+    LockResource(lockId, 2);
 }
 
-void func_02065134(s32 a0) {
-    UnlockResource(a0, 2);
+void CARD_UnlockBackup(s32 lockId) {
+    UnlockResource(lockId, 2);
 }

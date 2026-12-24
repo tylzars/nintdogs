@@ -2,11 +2,11 @@
 #include "code_0207f3ec.h"
 #include "thread_creation_and_scheduling.h"
 
-void func_02065268(s32 a0) {
-    data_0214ea60 = a0;
+void CARD_Enable(s32 enable) {
+    data_0214ea60 = enable;
 }
 
-s32 func_0206520c(void) {
+s32 CARDi_WaitAsync(void) {
     CARDiCommon *const v1 = &gAccessState;
     u32 v2 = OS_DisableInterrupts();
 
@@ -17,11 +17,11 @@ s32 func_0206520c(void) {
     return v1->mCmd->mResult == 0;
 }
 
-s32 func_020651f0(void) {
+s32 CARDi_TryWaitAsync(void) {
     return (gAccessState.mFlag & 4) == 0;
 }
 
-s32 func_020651dc(void) {
+s32 CARD_GetResultCode(void) {
     return gAccessState.mCmd->mResult;
 }
 
