@@ -112,15 +112,6 @@ struct Unkov007_0215e7e0 {
 };
 
 extern char *data_ov007_0215e410[6];
-extern u8 data_ov007_0215e428[20];
-extern u8 data_ov007_0215e43c[16];
-extern u8 data_ov007_0215e44c[20];
-extern u8 data_ov007_0215e460[4];
-extern u8 data_ov007_0215e464[16];
-extern u8 data_ov007_0215e474[12];
-extern u8 data_ov007_0215e480[28];
-extern u8 data_ov007_0215e49c[28];
-extern u8 data_ov007_0215e4b8[28];
 extern struct Unkov007_0215e7e0 *data_ov007_0215e7e0;
 extern struct Unkov007_0215a7d8Y data_ov007_0215e7e4;
 

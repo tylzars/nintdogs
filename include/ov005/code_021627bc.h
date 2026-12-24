@@ -5,13 +5,6 @@
 struct Unk02025bfc;
 struct Unkov005_02165fa4;
 
-extern u8 data_ov005_02165ec4[];
-extern u8 data_ov005_02165ec8[];
-extern u8 data_ov005_02165ee0[];
-extern u8 data_ov005_02165ef4[];
-extern u8 data_ov005_02165ef8[];
-extern u8 data_ov005_02165f0c[];
-
 s32 func_ov005_021627bc(s32 a0);
 s32 func_ov005_02162878(void *a0, void *a1);
 s32 func_ov005_02162938(void);

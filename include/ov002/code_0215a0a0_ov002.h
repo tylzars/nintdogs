@@ -27,17 +27,6 @@ struct Unkov002_0215a300Z {
     /* 23 */ u8 mUnk_23;
 };
 
-extern u8 data_ov002_0215a800[];
-extern u8 data_ov002_0215a804[];
-extern u8 data_ov002_0215a818[];
-extern u8 data_ov002_0215a830[];
-extern u8 data_ov002_0215a84c[];
-extern u8 data_ov002_0215a868[];
-extern u8 data_ov002_0215a87c[];
-extern u8 data_ov002_0215a890[];
-extern u8 data_ov002_0215a8a4[];
-extern u8 data_ov002_0215a8b4[];
-extern u8 data_ov002_0215a8c4[];
 extern struct Unkov002_0215a300Y *data_ov002_0215a8e0;
 
 s32 func_ov002_0215a0a0(void);

@@ -36,8 +36,8 @@
 #include "vram_transfer_queue.h"
 #include "registers.h"
 
-struct Unk02159e2c *data_ov000_0215a620;
 struct Unkov000_0215a328V *data_ov000_0215a624;
+struct Unk02159e2c *data_ov000_0215a620;
 
 void func_ov000_0215a608(void) {}
 

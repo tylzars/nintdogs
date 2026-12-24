@@ -32,13 +32,6 @@
 #include "ov005/code_0215f638.h"
 #include "sound_archive_open_and_lookup.h"
 
-u8 data_ov005_02165ec4[4] = "EBI";
-u8 data_ov005_02165ec8[24] = "/Item/bath_steam.narc";
-u8 data_ov005_02165ee0[20] = "%s:bath_steam.nsbmd";
-u8 data_ov005_02165ef4[4] = "EBI";
-u8 data_ov005_02165ef8[20] = "%s:bath_steam.nsbta";
-u8 data_ov005_02165f0c[4] = "EBI";
-
 void func_ov005_02163428(struct Unk02025bfc *a0) {
     a0->mUnk_152 = 0x21c;
     a0->mUnk_93 = 5;
@@ -232,10 +225,10 @@ struct Unkov005_02165fa4 *func_ov005_02162d60(s32 *a0) {
         v4++;
     } while (v4 < 6);
     func_ov005_021616d0(a0);
-    v7 = (FSArchive *) func_020c78f4(a0, data_ov005_02165ec4, data_ov005_02165ec8);
-    func_0205ece8(b0, 0x40, data_ov005_02165ee0, data_ov005_02165ef4);
+    v7 = (FSArchive *) func_020c78f4(a0, "EBI", (u8 *) "/Item/bath_steam.narc");
+    func_0205ece8(b0, 0x40, "%s:bath_steam.nsbmd", "EBI");
     data_ov005_02165fa4->mUnk_7c = func_020ca3a8(a0, func_0207e0d0(b0));
-    func_0205ece8(b0, 0x40, data_ov005_02165ef8, data_ov005_02165f0c);
+    func_0205ece8(b0, 0x40, "%s:bath_steam.nsbta", "EBI");
     data_ov005_02165fa4->mUnk_80 = GetFileEntryByIndex(func_0207e0d0(b0), 0);
     ArchiveUnload(v7);
     data_ov005_02165fa4->mUnk_84 = (struct Unkov005_0216231c *) func_020caa6c(a0, 0x88, data_ov005_02165fa4->mUnk_7c);

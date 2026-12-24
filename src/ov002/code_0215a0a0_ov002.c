@@ -17,17 +17,6 @@
 #include "vram_transfer_queue.h"
 #include "registers.h"
 
-u8 data_ov002_0215a800[4] = "ogW";
-u8 data_ov002_0215a804[20] = "/2D/warning.narc";
-u8 data_ov002_0215a818[24] = "ogW:warning_title.NCLR";
-u8 data_ov002_0215a830[28] = "ogW:warning_title_bg.NCGR";
-u8 data_ov002_0215a84c[28] = "ogW:warning_title_bg.NSCR";
-u8 data_ov002_0215a868[20] = "ogW:warning.NCLR";
-u8 data_ov002_0215a87c[20] = "ogW:warning_bg.NCGR";
-u8 data_ov002_0215a890[20] = "ogW:warning.NSCR";
-u8 data_ov002_0215a8a4[16] = "ogW:rating.NCLR";
-u8 data_ov002_0215a8b4[16] = "ogW:rating.NCGR";
-u8 data_ov002_0215a8c4[20] = "ogW:rating.NSCR";
 struct Unkov002_0215a300Y *data_ov002_0215a8e0;
 
 static inline void func_ov002_0215a5ac_inline(struct Unkov002_0215a5ac *a0, NNSG2dBinaryFileHeader *a1,
@@ -47,18 +36,18 @@ s32 func_ov002_0215a5ac(void *a0) {
     NNSG2dBinaryFileHeader *v3;
     NNSG2dBinaryFileHeader *v6;
 
-    v1 = (FSArchive *) func_020c78f4(a0, data_ov002_0215a800, data_ov002_0215a804);
-    v2 = func_0207e0d0(data_ov002_0215a818);
-    v3 = func_0207e0d0(data_ov002_0215a830);
-    v6 = func_0207e0d0(data_ov002_0215a84c);
+    v1 = (FSArchive *) func_020c78f4(a0, "ogW", (u8 *) "/2D/warning.narc");
+    v2 = func_0207e0d0((u8 *) "ogW:warning_title.NCLR");
+    v3 = func_0207e0d0((u8 *) "ogW:warning_title_bg.NCGR");
+    v6 = func_0207e0d0((u8 *) "ogW:warning_title_bg.NSCR");
     func_ov002_0215a5ac_inline(&data_ov002_0215a8e0->mUnk_0c, v2, v3, v6);
-    v2 = func_0207e0d0(data_ov002_0215a868);
-    v3 = func_0207e0d0(data_ov002_0215a87c);
-    v6 = func_0207e0d0(data_ov002_0215a890);
+    v2 = func_0207e0d0((u8 *) "ogW:warning.NCLR");
+    v3 = func_0207e0d0((u8 *) "ogW:warning_bg.NCGR");
+    v6 = func_0207e0d0((u8 *) "ogW:warning.NSCR");
     func_ov002_0215a5ac_inline(&data_ov002_0215a8e0->mUnk_18, v2, v3, v6);
-    v2 = func_0207e0d0(data_ov002_0215a8a4);
-    v3 = func_0207e0d0(data_ov002_0215a8b4);
-    v6 = func_0207e0d0(data_ov002_0215a8c4);
+    v2 = func_0207e0d0((u8 *) "ogW:rating.NCLR");
+    v3 = func_0207e0d0((u8 *) "ogW:rating.NCGR");
+    v6 = func_0207e0d0((u8 *) "ogW:rating.NSCR");
     func_ov002_0215a5ac_inline(&data_ov002_0215a8e0->mUnk_24, v2, v3, v6);
     ArchiveUnload(v1);
     NNS_GfdRegisterNewVramTransferTask(0xf, 0, data_ov002_0215a8e0->mUnk_0c.mUnk_00, 0x200);

@@ -14,8 +14,8 @@
 #include "screen_data_unpack.h"
 #include "registers.h"
 
-u8 data_ov021_0215a700[12] = "/clock.ncer";
 u8 data_ov021_0215a70c[12] = "/clock.ncgr";
+u8 data_ov021_0215a700[12] = "/clock.ncer";
 u8 data_ov021_0215a718[40] = "/clock.nclr";
 struct Unkov021_0215a4b4V *data_ov021_0215a740;
 

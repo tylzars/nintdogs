@@ -12,15 +12,6 @@
 struct Unkov007_0215a7d8Y data_ov007_0215e7e4;
 
 char *data_ov007_0215e410[6] = {"HW_OFF", "HW_ON", "PARENT", "CHILD", "BUSY", "ERROR"};
-u8 data_ov007_0215e428[20] = "WM_STAT = %d, %s\n";
-u8 data_ov007_0215e43c[16] = "API = %d, %s\n";
-u8 data_ov007_0215e44c[20] = "WM not Initialized\n";
-u8 data_ov007_0215e460[4] = "%s";
-u8 data_ov007_0215e464[16] = "CUR:%s TAR:%s";
-u8 data_ov007_0215e474[12] = "CNCT:%1d ";
-u8 data_ov007_0215e480[28] = "AID:%02d CHAN:%02d LNK:%1d";
-u8 data_ov007_0215e49c[28] = "ERR:%1d CODE:%2d API:%2d";
-u8 data_ov007_0215e4b8[28] = "BEACON:%2d PTN:%1d SEQ:%1d";
 
 void func_ov007_0215a7d8(struct Unk020bfff4 *a0) {
     struct Unkov007_0215a7d8Z *v1;
@@ -268,24 +259,25 @@ u8 func_ov007_0215a0a0(u8 a0) {
         return a0;
     }
     if (func_02064584((u8 *) b8) == 0) {
-        func_02005e68(0, a0, data_ov007_0215e428, b8[0], func_020bf960(b8[0]));
-        func_02005e68(1, a0 + 1, data_ov007_0215e43c, b8[1], func_020bf910(b8[1]));
+        func_02005e68(0, a0, (const u8 *) "WM_STAT = %d, %s\n", b8[0], func_020bf960(b8[0]));
+        func_02005e68(1, a0 + 1, (const u8 *) "API = %d, %s\n", b8[1], func_020bf910(b8[1]));
         a0 += 2;
     } else {
-        func_02005e68(0, a0, data_ov007_0215e44c);
+        func_02005e68(0, a0, (const u8 *) "WM not Initialized\n");
         a0 += 1;
     }
-    func_02005e68(0, a0, data_ov007_0215e460, func_020bf8cc());
-    func_02005e68(0, a0 + 2, data_ov007_0215e464, data_ov007_0215e410[data_ov007_0215e7e0->mUnk_28],
+    func_02005e68(0, a0, (const u8 *) "%s", func_020bf8cc());
+    func_02005e68(0, a0 + 2, (const u8 *) "CUR:%s TAR:%s", data_ov007_0215e410[data_ov007_0215e7e0->mUnk_28],
                   data_ov007_0215e410[data_ov007_0215e7e0->mUnk_2c]);
-    func_02005e68(1, a0 + 3, data_ov007_0215e474, func_ov007_0215a0a0_inline());
-    func_02005e68(1, a0 + 4, data_ov007_0215e480, func_020c07fc(), data_ov007_0215e7e0->mUnk_44, GetLinkLevel());
-    func_02005e68(1, a0 + 5, data_ov007_0215e49c, data_ov007_0215e7e0->mUnk_34, data_ov007_0215e7e0->mUnk_30,
-                  data_ov007_0215e7e0->mUnk_32);
+    func_02005e68(1, a0 + 3, (const u8 *) "CNCT:%1d ", func_ov007_0215a0a0_inline());
+    func_02005e68(1, a0 + 4, (const u8 *) "AID:%02d CHAN:%02d LNK:%1d", func_020c07fc(), data_ov007_0215e7e0->mUnk_44,
+                  GetLinkLevel());
+    func_02005e68(1, a0 + 5, (const u8 *) "ERR:%1d CODE:%2d API:%2d", data_ov007_0215e7e0->mUnk_34,
+                  data_ov007_0215e7e0->mUnk_30, data_ov007_0215e7e0->mUnk_32);
     a0 += 6;
     if (data_ov007_0215e7e0->mUnk_48 == 1 && data_ov007_0215e7e0->mUnk_28 == 2) {
-        func_02005e68(1, a0, data_ov007_0215e4b8, data_ov007_0215e7e0->mUnk_4c, data_ov007_0215e7e0->mUnk_56,
-                      data_ov007_0215e7e0->mUnk_54);
+        func_02005e68(1, a0, (const u8 *) "BEACON:%2d PTN:%1d SEQ:%1d", data_ov007_0215e7e0->mUnk_4c,
+                      data_ov007_0215e7e0->mUnk_56, data_ov007_0215e7e0->mUnk_54);
         a0 += 1;
     }
     return a0;
