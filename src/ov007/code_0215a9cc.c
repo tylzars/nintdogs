@@ -80,7 +80,7 @@ void func_ov007_0215b140(struct Unk020bd9bc *a0) {
     u16 v7;
     struct Unkov007_0215b140Y *v8;
     struct Unkov007_0215b140Y *v9;
-    struct Unk021556a0 *v10;
+    ParentParameter *v10;
     s32 v11;
     u8 b2[6];
 
@@ -103,7 +103,7 @@ void func_ov007_0215b140(struct Unk020bd9bc *a0) {
         func_020bfa14(v9->mUnk_44, v9->mUnk_00);
         if (data_ov007_0215e7e0->mUnk_48 == 1) {
             v10 = func_020c0834();
-            v10->mUnk_18 = func_020bfb6c();
+            v10->mBeaconPeriod = func_020bfb6c();
         }
         func_020bfc20(func_ov007_0215b0f4, (u16 *) b2);
         return;
@@ -254,8 +254,7 @@ void func_ov007_0215a9cc(struct Unk020bde30 *a0) {
                 default:
                     return;
                 case 5:
-                    if (IsScanGameInfoMatch((Unk02080ed4 *) func_020c081c()) != 0 &&
-                        data_ov007_0215e7e0->mUnk_24 != 0) {
+                    if (IsScanGameInfoMatch(func_020c081c()) != 0 && data_ov007_0215e7e0->mUnk_24 != 0) {
                         data_ov007_0215e7e0->mUnk_24(func_020c081c());
                     }
                     if (func_020bf97c(0x400058) != 0 && (func_020c081c()->mUnk_4b & 1) != 0) {

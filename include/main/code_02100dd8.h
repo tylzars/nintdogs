@@ -5,7 +5,7 @@
 #include "code_02005e68.h"
 #include "code_020033f8.h"
 
-struct Unk02100c38;
+struct Unk021482b8B;
 struct Unk020ffcb4;
 struct Unk02101258B;
 struct Unk02101258W;
@@ -26,7 +26,7 @@ extern struct Unk02145f98B data_021458fc;
 
 s32 func_02100dd8(struct Unk020ffcb4 *a0, s32 a1);
 void func_021010b8(struct Unk020ffcb4 *a0, s32 a1);
-void func_02101258(struct Unk020ffcb4 *a0, struct Unk02101258B *a1, struct Unk02100c38 *a2);
+void func_02101258(struct Unk020ffcb4 *a0, struct Unk02101258B *a1, struct Unk021482b8B *a2);
 void func_021013cc(struct Unk02101258B *a0, s32 a1);
 void func_02101448(s32 *a0);
 void func_02101478(struct Unk021018d0Y *a0);

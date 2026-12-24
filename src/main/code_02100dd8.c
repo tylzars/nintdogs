@@ -623,7 +623,7 @@ static inline void func_02101258_inline(u16 *a0) {
     *a0 = 0;
 }
 
-void func_02101258(struct Unk020ffcb4 *a0, struct Unk02101258B *a1, struct Unk02100c38 *a2) {
+void func_02101258(struct Unk020ffcb4 *a0, struct Unk02101258B *a1, struct Unk021482b8B *a2) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -665,13 +665,13 @@ void func_02101258(struct Unk020ffcb4 *a0, struct Unk02101258B *a1, struct Unk02
 
 void func_021010b8(struct Unk020ffcb4 *a0, s32 a1) {
     s32 v1;
-    struct Unk02100c38 *v2;
+    struct Unk021482b8B *v2;
     s32 v3;
     s32 v5;
     s32 v7;
     s32 v9;
     s32 v10;
-    struct Unk02100c38 *v4;
+    struct Unk021482b8B *v4;
     struct Unk02101258B b0;
 
     v1 = a0->mUnk_2c.mUnk_48;
@@ -714,7 +714,7 @@ void func_021010b8(struct Unk020ffcb4 *a0, s32 a1) {
 s32 func_02100dd8(struct Unk020ffcb4 *a0, s32 a1) {
     s32 v1;
     s32 v2;
-    struct Unk02100c38 *v3;
+    struct Unk021482b8B *v3;
     s32 v4;
     struct Unk020280b0 *v5;
     s32 v6;

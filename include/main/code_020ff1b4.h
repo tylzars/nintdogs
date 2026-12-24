@@ -55,7 +55,7 @@ s32 func_020ff8a0(s32 a0);
 
 struct Unk020ffcb4;
 struct Unk020ffcb4C;
-struct Unk02100c38;
+struct Unk021482b8B;
 
 struct Unk020ffcb4C {
     /* 0 */ u8 pad_00[0xc];
@@ -75,7 +75,7 @@ struct Unk020ffcb4 {
     /* 0024 */ s32 mUnk_24;
     /* 0028 */ s32 mUnk_28;
     /* 002c */ struct Unk0209fea8 mUnk_2c;
-    /* 0094 */ struct Unk02100c38 mUnk_94[70];
+    /* 0094 */ struct Unk021482b8B mUnk_94[70];
     /* 0954 */ s16 mUnk_954[3];
     /* 095a */ s16 mUnk_95a[3];
     /* 0960 */ s16 mUnk_960[2396];

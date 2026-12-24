@@ -148,8 +148,7 @@ void func_0211f270(struct Unk0211fa88 *a0) {
                 case 0x12:
                     v43 = b72[v27];
                     if (v43 != -1) {
-                        func_020f1ba4(v38, v5, b75[v27], b82[v27],
-                                      func_020280e4((struct Unk020280e4 *) func_01ffdb08(v43)));
+                        func_020f1ba4(v38, v5, b75[v27], b82[v27], func_020280e4(func_01ffdb08(v43)));
                     }
                     break;
                 case 0x13:

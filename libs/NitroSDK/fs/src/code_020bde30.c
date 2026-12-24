@@ -59,7 +59,7 @@ void func_020be518(struct Unk020bd9bc *a0) {
     if (v1 == 0x16) {
         func_020bfa14(data_02155660->mUnk_3c, data_02155660->mUnk_00);
         if (data_02155660->mUnk_40 == 1) {
-            func_020c0834()->mUnk_18 = func_020bfb6c();
+            func_020c0834()->mBeaconPeriod = func_020bfb6c();
         }
         func_020bfc20(func_020be4cc, (u16 *) b2);
         return;
@@ -157,7 +157,7 @@ void func_020bde30(struct Unk020bde30 *a0) {
         case 3:
             switch (a0->mUnk_08) {
                 case 5:
-                    if (IsScanGameInfoMatch((Unk02080ed4 *) func_020c081c()) != 0 && data_02155660->mUnk_1c != 0) {
+                    if (IsScanGameInfoMatch(func_020c081c()) != 0 && data_02155660->mUnk_1c != 0) {
                         data_02155660->mUnk_1c(func_020c081c());
                     }
                     if (func_02080fe4(0x400058, func_020c081c(), data_02155660->mUnk_58, 5, b18) == 0) {

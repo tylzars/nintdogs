@@ -31,10 +31,8 @@ struct Unk020bcfb0 {
     /* 08 */ Vec3 *mUnk_08;
     /* 0c */ s32 *mUnk_0c;
     /* 10 */ Vec3 *mUnk_10;
-    union {
-        /* 14 */ s32 mUnk_14;
-        /* 14 */ s16 mUnk_14B;
-    };
+    /* 14 */ s16 mUnk_14;
+    /* 16 */ u8 pad_16[0x2];
     /* 18 */ s32 mUnk_18;
     /* 1c */ s32 mUnk_1c;
     /* 20 */ struct Unk0206ccdc mUnk_20;

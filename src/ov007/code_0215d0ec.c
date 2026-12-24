@@ -85,7 +85,7 @@ void func_ov007_0215d790(void) {
     struct Unk02004270Z *v2;
     struct Unkov007_0215e8ccB *v3;
     void *v4;
-    struct Unk020ca604 *v5;
+    struct Unk020c9990X *v5;
     Vec3 *v6;
     Vec3 *v7;
     Vec3 *v8;

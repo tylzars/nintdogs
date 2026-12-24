@@ -99,7 +99,7 @@ void func_020a0378(struct Unk0209fea8 *a0) {
     } while (v9 < a0->mUnk_3c);
 }
 
-void func_0209ff1c(struct Unk0209fea8 *a0, s32 (*a1)(), struct Unk0209ff1cW *a2, u16 *a3, s32 a4, s32 a5, s32 a6,
+void func_0209ff1c(struct Unk0209fea8 *a0, s32 (*a1)(), struct Unk0209ff1cY *a2, u16 *a3, s32 a4, s32 a5, s32 a6,
                    s32 a7, s32 a8) {
     s32 v2;
     s32 v8;
@@ -116,7 +116,7 @@ void func_0209ff1c(struct Unk0209fea8 *a0, s32 (*a1)(), struct Unk0209ff1cW *a2,
     vu16 b0;
 
     a0->mUnk_00 = a1;
-    a0->mUnk_04 = a2->mUnk_00;
+    a0->mUnk_04 = *a2;
     b0 = 0;
     MIi_CpuClear16(b0, a0->mUnk_18, 0x20);
     v2 = 0;
@@ -281,6 +281,5 @@ void func_0209fc40(struct Unk0209fea8 *a0, s32 a1) {
     for (v19 = 0; v19 < a0->mUnk_14; v19++) {
         b32[v19] = a0->mUnk_18[v19];
     }
-    func_0209ff1c(a0, a0->mUnk_00, (struct Unk0209ff1cW *) &a0->mUnk_04, b32, a0->mUnk_14, a0->mUnk_3c, a0->mUnk_40, a1,
-                  a0->mUnk_48);
+    func_0209ff1c(a0, a0->mUnk_00, &a0->mUnk_04, b32, a0->mUnk_14, a0->mUnk_3c, a0->mUnk_40, a1, a0->mUnk_48);
 }

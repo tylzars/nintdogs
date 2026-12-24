@@ -17,13 +17,14 @@
 #include "code_020a54c0.h"
 #include "code_020a5ee4.h"
 #include "itcm/code_01ff8058.h"
+#include "main/code_020c9720.h"
 #include "main/code_020ca3a8.h"
 #include "main/code_020ca670.h"
 #include "ov019/code_0215aa54.h"
 #include "sin_cos_table.h"
 
 void func_ov019_0215a0a0(struct Unkov019_0215a0a0 *a0) {
-    struct Unk020ca604 *v1;
+    struct Unk020c9990X *v1;
     s32 v2;
     s32 v3;
     s32 v4;

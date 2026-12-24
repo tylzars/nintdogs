@@ -33,7 +33,7 @@ void func_020c0840(void) {
     data_02155668 = 0;
 }
 
-struct Unk021556a0 *func_020c0834(void) {
+ParentParameter *func_020c0834(void) {
     return &data_021556a0;
 }
 
@@ -363,7 +363,7 @@ char *data_02140a90[41] = {
 s32 gMultiBootParentActive;
 s32 data_0215567c;
 struct Unk02155680 data_02155680 __attribute__((aligned(32)));
-struct Unk021556a0 data_021556a0 __attribute__((aligned(32)));
+ParentParameter data_021556a0 __attribute__((aligned(32)));
 struct Unk021556e0 data_021556e0 __attribute__((aligned(32)));
 
 s32 func_020c01fc(void (*a0)(), void *a1) {
@@ -547,7 +547,7 @@ s32 func_020bfc20(void (*a0)(), u16 *a1) {
         *a1 = 0x17;
         return 0;
     }
-    *a1 = WM_SetParentParameter((WirelessMessageCallback) a0, (ParentParameter *) (&data_021556a0));
+    *a1 = WM_SetParentParameter((WirelessMessageCallback) a0, &data_021556a0);
     if (*a1 == 2) {
         data_0215567c = 1;
         OS_RestoreInterrupts(v1);
@@ -618,11 +618,11 @@ void func_020bfa14(s32 a0, void *a1) {
     s32 v1;
 
     MIi_CpuCopy32(a1, &data_021556a0, 0x40);
-    data_021556a0.mUnk_18 = WM_GetDispersionBeaconPeriod();
+    data_021556a0.mBeaconPeriod = WM_GetDispersionBeaconPeriod();
     v1 = data_02155674;
-    data_021556a0.mUnk_32 = a0;
+    data_021556a0.mChannel = a0;
     data_02155674 = v1 + 1;
-    data_021556a0.mUnk_0c = data_02155674;
+    data_021556a0.mTgid = data_02155674;
 }
 
 void func_020bf9a8(s32 a0) {

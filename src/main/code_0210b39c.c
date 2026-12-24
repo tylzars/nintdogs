@@ -246,7 +246,7 @@ void func_0210c4d4(struct Unk020c3b60 *a0, Vec3 *a1) {
 }
 
 void func_0210c4b4(struct Unk021249c8 *a0, s32 a1) {
-    struct Unk020bcfb0 *v1;
+    struct Unk0210c360B *v1;
 
     v1 = a0->mUnk_214;
     func_020b0e44(a0, a1);

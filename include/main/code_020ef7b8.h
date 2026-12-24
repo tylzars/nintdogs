@@ -124,7 +124,8 @@ struct Unk020f0cb4Y {
 struct Unk020f0cb4X {
     /* 0000 */ s32 mUnk_00;
     /* 0004 */ struct Unk0209fea8 mUnk_04;
-    /* 006c */ u8 mUnk_6c[0x8cc];
+    /* 006c */ struct Unk021482b8B mUnk_6c[0x46];
+    /* 092c */ u8 pad_92c[0xc];
     /* 0938 */ s32 mUnk_938;
     /* 093c */ s32 pad_93c[1];
     /* 0940 */ s32 mUnk_940;

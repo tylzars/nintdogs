@@ -200,7 +200,7 @@ static inline void func_020bedd8_inline(void *a0, u16 a1) {
 }
 
 void func_020bedd8(void *a0, u16 a1) {
-    if (a1 > func_020c0834()->mUnk_34) {
+    if (a1 > func_020c0834()->mParentMaxSize) {
         return;
     }
     func_020bedd8_inline(a0, a1);

@@ -23,6 +23,7 @@
 #include "main/code_020c8354.h"
 #include "main/code_020c8af0.h"
 #include "main/code_020c9180.h"
+#include "main/code_020c9720.h"
 #include "main/code_020ca3a8.h"
 #include "main/code_020ca670.h"
 #include "main/code_020ce6d0.h"
@@ -232,7 +233,7 @@ void func_0211a4d0(struct Unk0211a4d0V *a0, s32 a1, s32 a2) {
     s32 v3;
     struct Unk0211a4d0 *v4;
     struct Unk0211a4d0B *v5;
-    struct Unk020ca604 *v6;
+    struct Unk020c9990X *v6;
     s32 v7;
     struct Unk0215a07c *v8;
     struct Unk0215a07c *v9;

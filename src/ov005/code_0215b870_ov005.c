@@ -49,7 +49,7 @@ void func_ov005_0215bac8(struct Unk0200cf88 *a0, Vec3 *a1, s32 a2) {
     a0->mUnk_100.mUnk_1c = a0->mUnk_100.mUnk_1c + 1;
     if (func_ov005_0215bac8_inline2(data_02159e94->mUnk_7a) != 0) {
         v6 = func_ov005_0215bac8_inline(data_02159e94->mUnk_7a);
-        if (v6 && func_ov005_02164960(v6, (struct Unkov005_02164960 *) &b0, (struct Unkov005_02164960B *) &b12) != 0) {
+        if (v6 && func_ov005_02164960(v6, &b0, &b12) != 0) {
             v7 = func_02028120(a0);
             v8 = func_02028120(a0);
             if (func_0200b890(a1, &b0, &b12) < func_ov005_0215bac8_inline3(func_ov005_0215bac8_inline3(v8, v7), a2)) {

@@ -44,8 +44,8 @@ s32 func_ov005_0215bc8c(struct Unk0200cf88 *a0, s32 a1) {
     s32 v10;
     s32 v11;
     Vec3 b0;
-    struct Unkov005_02164960 b12;
-    struct Unkov005_02164960B b24;
+    Vec3 b12;
+    Vec3 b24;
 
     v1 = NNS_G3dGlb.mCameraMtx.mRows[1].z;
     v2 = NNS_G3dGlb.mCameraMtx.mRows[2].z;

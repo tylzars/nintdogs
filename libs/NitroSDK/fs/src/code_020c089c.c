@@ -101,7 +101,7 @@ void func_020c0ba4(struct Unk020bde30 *a0) {
     }
     switch (a0->mUnk_08) {
         case 5:
-            if (IsScanGameInfoMatch((Unk02080ed4 *) func_020c081c()) != 0) {
+            if (IsScanGameInfoMatch(func_020c081c()) != 0) {
                 data_02156ea0 = 2;
             }
             DC_InvalidateRange(func_020c081c(), 0xc0);

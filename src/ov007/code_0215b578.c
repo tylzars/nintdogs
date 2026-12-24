@@ -704,7 +704,7 @@ s32 func_ov007_0215bab4(void) {
 void func_ov007_0215ba14(void *a0, u16 a1) {
     struct Unkov007_0215e7e0 *v1;
 
-    if (a1 > func_020c0834()->mUnk_34) {
+    if (a1 > func_020c0834()->mParentMaxSize) {
         return;
     }
     v1 = data_ov007_0215e7e0;

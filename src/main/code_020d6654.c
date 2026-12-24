@@ -15,6 +15,7 @@
 #include "code_0209b8b4.h"
 #include "code_020a60fc.h"
 #include "geometry_matrix_commands.h"
+#include "main/code_020c9720.h"
 #include "main/code_020ca3a8.h"
 #include "main/code_020ca670.h"
 #include "main/code_020d5a70.h"
@@ -57,7 +58,7 @@ static inline void func_020d6654_inline2(struct Unk02006cb4 *a0) {
 
 s32 func_020d6654(void) {
     s32 v5;
-    struct Unk020ca604 *v6;
+    struct Unk020c9990X *v6;
     u16 v7;
     MtxFx43 b12;
 

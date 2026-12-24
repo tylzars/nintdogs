@@ -119,9 +119,9 @@ void func_ov003_0217c568(struct Unk0200cf88 *a0) {
     for (v16 = 0; v16 < 3; v16++) {
         if (func_0203278c(a0, v16) != 0) {
             v17 = func_01ffdb08(v16);
-            if (v17 != 0 && func_0203614c((struct Unk0200cf88 *) v17) == 0) {
-                func_0202706c((struct Unk0200cf88 *) v17, 5);
-                func_02027484((struct Unk02027484Y *) v17, &a0->mUnk_2a0);
+            if (v17 != 0 && func_0203614c(v17) == 0) {
+                func_0202706c(v17, 5);
+                func_02027484(v17, &a0->mUnk_2a0);
             }
         }
     }

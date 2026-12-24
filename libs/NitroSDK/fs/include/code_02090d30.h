@@ -8,7 +8,7 @@
 struct Unk021544dc;
 struct Unk0200cf88;
 struct Unk0208a2b4;
-struct Unk02154520;
+struct Unk0204474c;
 struct Unk021544dc *func_02091590(void);
 void func_02091578(void);
 void func_0209150c(struct Unk0200cf88 *a0, s32 a1);
@@ -21,7 +21,7 @@ void func_02091138(s16 a0);
 void func_02090fbc(s32 a0, s32 a1);
 void func_02090e7c(void);
 s32 func_02090da0(s32 a0, s32 a1);
-struct Unk02154520 *func_02090d94(void);
+struct Unk0204474c *func_02090d94(void);
 s32 func_02090d30(struct Unk0200cf88 *a0);
 
 #include "data_02129424.h"

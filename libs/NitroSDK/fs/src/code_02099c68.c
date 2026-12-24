@@ -40,13 +40,13 @@ u32 data_021555ec;
 
 u32 data_021555e8;
 
-s32 func_0209a558(void *a0, s32 a1, s32 a2) {
+s32 func_0209a558(struct Unk021482b8B *a0, s32 a1, s32 a2) {
     s32 v1;
     s32 v2;
 
     v1 = -1;
     for (v2 = 0; v2 < a1; v2++) {
-        if (a2 == ((struct Unk02100c38 *) a0)[v2].mUnk_02) {
+        if (a2 == a0[v2].mUnk_02) {
             v1 = v2;
             break;
         }

@@ -4,7 +4,6 @@
 
 struct Unk0209f9c0Z;
 struct Unk0209fea8;
-struct Unk0209ff1cW;
 struct Unk02145f98B;
 
 struct Unk0209f9c0Z {

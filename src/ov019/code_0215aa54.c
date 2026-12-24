@@ -129,7 +129,7 @@ struct Unk02159e2c *func_ov019_0215ef64(void *a0) {
     struct Unk021249c8 *v15;
     void *v12;
     NNSG3dResFileHeader *v5;
-    struct Unk020ca604 *v8;
+    struct Unk020c9990X *v8;
     struct Unk020c90bc b0;
 
     v1 = func_020c7020(a0, (u8 *) "/Field/Test_Room.nsbmd");

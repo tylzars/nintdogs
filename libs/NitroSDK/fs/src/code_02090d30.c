@@ -392,8 +392,8 @@ s32 func_02090da0(s32 a0, s32 a1) {
     return -1;
 }
 
-struct Unk02154520 *func_02090d94(void) {
-    return (struct Unk02154520 *) data_021544dc.mUnk_44;
+struct Unk0204474c *func_02090d94(void) {
+    return data_021544dc.mUnk_44;
 }
 
 s32 func_02090d30(struct Unk0200cf88 *a0) {

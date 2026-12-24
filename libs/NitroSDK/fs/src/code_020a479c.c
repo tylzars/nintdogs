@@ -121,7 +121,7 @@ void func_020a4fbc(struct Unk020a4f9c *a0) {
     v15 = *(const u16 *) &data_0213e5f8[1];
     v16 = *(const u16 *) &data_0213e5f8[2];
     {
-        struct Unk0209ff1cW b32 = {{0x12, 0, 0x4d, 0x95}};
+        struct Unk0209ff1cY b32 = {0x12, 0, 0x4d, 0x95};
 
         b24[0] = v14;
         b24[1] = v15;

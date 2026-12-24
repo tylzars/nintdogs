@@ -80,7 +80,7 @@ void func_020bd108(struct Unk020bcfb0 *a0, struct Unk0207d42cB **a1, s32 a2, s32
         func_020bd108_inline(&a0->mUnk_08[i], 0, 0, 0);
         a0->mUnk_0c[i] = 0;
     }
-    a0->mUnk_14B = 0;
+    a0->mUnk_14 = 0;
     a0->mUnk_18 = a3;
 }
 
@@ -122,7 +122,7 @@ void func_020bd018(struct Unk020bcfb0 *a0, s32 a1, void *a2) {
 void func_020bd010(void *a0, s32 a1) {
     struct Unk020bcfb0 *v1 = a0;
 
-    v1->mUnk_14B = a1;
+    v1->mUnk_14 = a1;
 }
 
 void func_020bcfc0(void *a0, s32 a1, void *a2) {

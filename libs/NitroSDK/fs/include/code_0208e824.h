@@ -57,7 +57,6 @@ struct Unk0200cf88;
 struct Unk0204474c;
 struct Unk0208a2b4;
 struct Unk021544dc;
-struct Unk02154520;
 
 extern s16 data_0213ceb8;
 extern s16 data_0213cebc;

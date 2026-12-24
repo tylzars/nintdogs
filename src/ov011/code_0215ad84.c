@@ -48,9 +48,9 @@ struct Unk020c9990X *func_ov011_0215b214(s32 *a0) {
     struct Unk020c9990X *v1;
 
     v1 = func_020c9990(a0);
-    v1->mUnk_3c = 0;
-    v1->mUnk_40 = 0x2000;
-    v1->mUnk_44 = 0;
+    v1->mUnk_3c.x = 0;
+    v1->mUnk_3c.y = 0x2000;
+    v1->mUnk_3c.z = 0;
     func_020ca4b0((struct Unk021249c8 *) v1, func_ov011_0215b254);
     v1->mUnk_7c = 0x6000;
     return v1;

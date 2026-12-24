@@ -5,6 +5,7 @@
 u32 IsMultiBootParentInactive(void);
 
 #include "code_0206b374.h"
+#include "code_020649cc.h"
 #include "code_020bd3bc.h"
 #include "code_020bde30.h"
 
@@ -21,7 +22,6 @@ struct Unk020bfff4;
 struct Unk020e4538;
 struct Unk020e477c;
 struct Unk02155680;
-struct Unk021556a0;
 struct Unk021556e0;
 struct Unkov007_0215a7d8Y;
 
@@ -70,7 +70,7 @@ extern char *data_02140a04[12];
 extern char *data_02140a34[23];
 extern char *data_02140a90[41];
 extern struct Unk02155680 data_02155680;
-extern struct Unk021556a0 data_021556a0;
+extern ParentParameter data_021556a0;
 extern struct Unk021556e0 data_021556e0;
 extern s32 gMultiBootParentActive;
 
@@ -120,7 +120,6 @@ struct Unk020c0514;
 struct Unk020c056c;
 struct Unk020c1028B;
 struct Unk02155680;
-struct Unk021556a0;
 struct Unk021556e0;
 struct Unk02156ec0;
 
@@ -194,7 +193,7 @@ s32 func_020c07fc(void);
 s32 func_020c080c(void);
 struct Unk021556e0 *func_020c081c(void);
 struct Unk02155680 *func_020c0828(void);
-struct Unk021556a0 *func_020c0834(void);
+ParentParameter *func_020c0834(void);
 void func_020c0840(void);
 void func_020c0898(void);
 struct Unk02155680;

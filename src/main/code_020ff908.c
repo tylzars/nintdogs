@@ -230,7 +230,7 @@ void func_021005d8(struct Unk020ffcb4 *a0) {
     }
     {
         struct Unk021005d8D b56 = {{7, 0, 0x13, 0xc, 0x19, 0x1e, 0x23, 0x2b, 0x30, 0x35, 0x3a, 0x3f, 0x44}};
-        struct Unk0209ff1cW b84 = {{0x49, 0, 0x4c, 0x8a}};
+        struct Unk0209ff1cY b84 = {0x49, 0, 0x4c, 0x8a};
 
         func_0209ff1c(&a0->mUnk_2c, (s32(*)()) func_02100c38, &b84, b56.mUnk_00, 0xd, 5, 0x30, a0->mUnk_04,
                       (s16) v2->mUnk_0c);
@@ -276,7 +276,7 @@ void func_020ffcb4(struct Unk020ffcb4 *a0) {
     s32 v11;
     s32 v12;
     s32 v13;
-    struct Unk02100c38 *v14;
+    struct Unk021482b8B *v14;
     void *v15;
     void *v16;
     s32 v18;

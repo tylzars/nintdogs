@@ -82,7 +82,7 @@ void func_020b19f8(struct Unk020b19f8 *a0, struct Unk0200cf88 *a1, s32 a2) {
             func_0202706c(a1, 2);
             return;
         case 4:
-            func_02027484((struct Unk02027484Y *) a1, &a0->mUnk_bc);
+            func_02027484(a1, &a0->mUnk_bc);
             func_0202706c(a1, 1);
             return;
         case 0:

@@ -160,7 +160,7 @@ void func_020a42e4(struct Unk020a42e4X *a0) {
     v16 = *(const u16 *) &data_0213e4dc[1];
     v17 = *(const u16 *) &data_0213e4dc[2];
     {
-        struct Unk0209ff1cW b28 = {{0, 0, 0x4d, 0x95}};
+        struct Unk0209ff1cY b28 = {0, 0, 0x4d, 0x95};
 
         b20[0] = v15;
         b20[1] = v16;
@@ -403,10 +403,10 @@ struct Unk020a3cacZ *func_020a3cac(s32 a0) {
 }
 
 struct Unk020a3cacZ *func_020a3c68(s32 a0, s32 a1) {
-    struct Unk020a3c68Y *v1;
+    struct Unk020a3cacY *v1;
     struct Unk020a3cacZ *v2;
 
-    v1 = (struct Unk020a3c68Y *) (&data_02159eb4->mUnk_c4);
+    v1 = (struct Unk020a3cacY *) (&data_02159eb4->mUnk_c4);
     v2 = 0;
     if (a0 == 0x30002) {
         v2 = a1 == 0 ? &v1->mUnk_ec[v1->mUnk_0c] : &(&v1->mUnk_ec[3])[v1->mUnk_10];

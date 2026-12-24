@@ -108,7 +108,7 @@ s32 func_ov028_0215b77c(void) {
 void func_ov028_0215b6dc(void *a0, u16 a1) {
     struct Unkov028_0215c030 *v1;
 
-    if (a1 > func_020c0834()->mUnk_34) {
+    if (a1 > func_020c0834()->mParentMaxSize) {
         return;
     }
     v1 = data_ov028_0215c030;

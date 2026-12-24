@@ -122,17 +122,17 @@ void func_ov005_021649e0(struct Unkov005_021649e0 *a0, s32 a1, s32 a2) {
     v1->mUnk_20 = 0;
 }
 
-s32 func_ov005_02164960(struct Unk021249c8 *a0, struct Unkov005_02164960 *a1, struct Unkov005_02164960B *a2) {
-    struct Unk020bcfb0 *v1;
+s32 func_ov005_02164960(struct Unk021249c8 *a0, Vec3 *a1, Vec3 *a2) {
+    struct Unkov005_02164100B *v1;
 
-    v1 = (struct Unk020bcfb0 *) a0->mUnk_214;
+    v1 = a0->mUnk_214;
     if (func_02044980(((struct Unk020b2748 *) a0)->mUnk_9c) != 0 && (data_02159e94->mUnk_82.mUnk_02 & 1) != 0) {
-        a1->mUnk_00 = v1->mUnk_04;
-        a1->mUnk_04 = v1->mUnk_08;
-        a1->mUnk_08 = v1->mUnk_0c;
-        a2->mUnk_00 = v1->mUnk_10;
-        a2->mUnk_04 = v1->mUnk_14;
-        a2->mUnk_08 = v1->mUnk_18;
+        a1->x = v1->mUnk_04.x;
+        a1->y = v1->mUnk_04.y;
+        a1->z = v1->mUnk_04.z;
+        a2->x = v1->mUnk_10.x;
+        a2->y = v1->mUnk_10.y;
+        a2->z = v1->mUnk_10.z;
         return 1;
     }
     return 0;

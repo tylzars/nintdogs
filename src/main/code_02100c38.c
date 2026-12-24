@@ -30,7 +30,7 @@ void func_02100c38(s32 a0, s32 a1) {
     s32 v3;
     s32 v15;
     s32 v5;
-    struct Unk02100c38 *v4;
+    struct Unk021482b8B *v4;
     s32 v6;
     struct Unk020f9c9c *v2;
     s32 v10;

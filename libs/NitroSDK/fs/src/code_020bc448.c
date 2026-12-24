@@ -70,7 +70,7 @@ void func_020bc5e8(struct Unk020bcfb0 *a0) {
 void func_020bc580(struct Unk020bcfb0 *a0) {
     s32 v1;
 
-    v1 = a0->mUnk_14B;
+    v1 = a0->mUnk_14;
     switch (v1) {
         case 0:
             func_020bc788(a0);

@@ -1,9 +1,10 @@
 #include "hash_digest_and_scan_match.h"
+#include "code_020bd3bc.h"
 
 void DC_StoreRange(const void *startAddr, u32 nBytes);
 void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);
 
-s32 IsScanGameInfoMatch(Unk02080ed4 *a) {
+s32 IsScanGameInfoMatch(struct Unk021556e0 *a) {
     volatile u16 t[4];
     if (a == 0) {
         return 0;

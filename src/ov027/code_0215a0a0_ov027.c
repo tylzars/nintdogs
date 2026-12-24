@@ -40,7 +40,7 @@ void func_ov027_0215a5fc(void) {}
 void *func_ov027_0215a52c(struct Unk0207d42cB **a0) {
     struct Unk020ca3a8 *v1;
     void *v2;
-    struct Unk020ca604 *v3;
+    struct Unk020c9990X *v3;
     Vec3 *v4;
     struct Unk020ca4f4 *v5;
     struct Unk020c90bc b0;
