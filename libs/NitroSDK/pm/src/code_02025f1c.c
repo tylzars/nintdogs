@@ -253,7 +253,6 @@ void func_02026348(struct Unk02025964 *a0) {
     a0->mUnk_24c = 0x99c;
 }
 
-// non-matching: regs, order: 48 words differ (first +0x18)
 void func_0202614c(struct Unk02025964 *a0) {
     s32 v1;
     s32 v2;
@@ -262,21 +261,7 @@ void func_0202614c(struct Unk02025964 *a0) {
     s32 v5;
 
     v1 = data_02159e7c->mUnk_00;
-    if (v1 != 1 && v1 != 3) {
-        v2 = a0->mUnk_9e8->mUnk_0c;
-        v3 = v2 < 0xccd ? 0 : v2 <= 0x119a ? 1 : 2;
-        switch (v3) {
-            case 0:
-                a0->mUnk_240 = (s32) (((s64) v2 * 0x1f0 + 0x800) >> 12);
-                break;
-            case 1:
-                a0->mUnk_240 = (s32) (((s64) v2 * 0x160 + 0x800) >> 12);
-                break;
-            case 2:
-                a0->mUnk_240 = (s32) ((((s64) v2 << 8) + 0x800) >> 12);
-                break;
-        }
-    } else {
+    if (v1 == 1 || v1 == 3) {
         v4 = a0->mUnk_9e8->mUnk_0c;
         v5 = v4 < 0xccd ? 0 : v4 <= 0x119a ? 1 : 2;
         switch (v5) {
@@ -288,6 +273,20 @@ void func_0202614c(struct Unk02025964 *a0) {
                 break;
             case 2:
                 a0->mUnk_240 = (s32) (((s64) v4 * 0x180 + 0x800) >> 12);
+                break;
+        }
+    } else {
+        v2 = a0->mUnk_9e8->mUnk_0c;
+        v3 = v2 < 0xccd ? 0 : v2 <= 0x119a ? 1 : 2;
+        switch (v3) {
+            case 0:
+                a0->mUnk_240 = (s32) (((s64) v2 * 0x1f0 + 0x800) >> 12);
+                break;
+            case 1:
+                a0->mUnk_240 = (s32) (((s64) v2 * 0x160 + 0x800) >> 12);
+                break;
+            case 2:
+                a0->mUnk_240 = (s32) ((((s64) v2 << 8) + 0x800) >> 12);
                 break;
         }
     }

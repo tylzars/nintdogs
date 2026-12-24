@@ -279,34 +279,28 @@ s32 func_020ae22c(struct Unk0202a610 *a0) {
     }
 }
 
-// non-matching: size, frame: 12 bytes larger (0x130 vs 0x124); 57 words differ (first +0x0)
 s32 func_020ae108(s32 a0) {
     s32 v1;
-    s32 v2;
     s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
 
     v1 = data_0213ea44;
     if (a0 > v1) {
         return 0x1000;
     }
-    v2 = data_0213ea40;
-    if (a0 <= v2) {
-        if (a0 > -v2) {
-            v3 = func_02067ca0(data_0213ea3c, v2);
-            return (s32) (((s64) a0 * v3 + 0x800) >> 12);
-        }
-        if (a0 <= -v1) {
-            return -0x1000;
-        }
-        v4 = a0 + data_0213ea40;
-        v5 = func_02067ca0(0x1000 - data_0213ea3c, v1 - v2);
-        return (s32) (((s64) v4 * v5 + 0x800) >> 12) - data_0213ea3c;
+    if (a0 > data_0213ea40) {
+        return data_0213ea3c +
+               (s32) (((s64) (a0 - data_0213ea40) * (func_02067ca0(0x1000 - data_0213ea3c, v1 - data_0213ea40)) +
+                       0x800) >>
+                      12);
     }
-    v6 = a0 - data_0213ea40;
-    v7 = func_02067ca0(0x1000 - data_0213ea3c, v1 - v2);
-    return data_0213ea3c + (s32) (((s64) v6 * v7 + 0x800) >> 12);
+    if (a0 > -data_0213ea40) {
+        v3 = func_02067ca0(data_0213ea3c, data_0213ea40);
+        return (s32) (((s64) a0 * v3 + 0x800) >> 12);
+    }
+    if (a0 <= -v1) {
+        return -0x1000;
+    }
+    return (s32) (((s64) (a0 + data_0213ea40) * (func_02067ca0(0x1000 - data_0213ea3c, v1 - data_0213ea40)) + 0x800) >>
+                  12) -
+           data_0213ea3c;
 }

@@ -258,20 +258,17 @@ s32 func_020383b0(struct Unk0200cf88 *a0) {
     return v5;
 }
 
-// non-matching: regs, order: 27 words differ (first +0xc)
 s32 func_020382c4(struct Unk0200cf88 *a0) {
     s32 v3;
-    s16 v4;
     s32 v5;
-    struct Unk02135154B *v6;
     s32 v7;
+    s16 v4;
 
     v3 = data_02139ffc[data_02159e78->mUnk_06];
     v4 = func_020383b0_inline(0x64);
     v5 = 0;
-    v6 = &data_02135154[v3].mUnk_00[a0->mUnk_8d];
     do {
-        v4 -= v6->mUnk_00[v5];
+        v4 -= data_02135154[v3].mUnk_00[a0->mUnk_8d].mUnk_00[v5];
         if (v4 < 0) {
             break;
         }

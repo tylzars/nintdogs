@@ -285,22 +285,17 @@ s32 func_02081480(struct Unk0215a070 *a0) {
     return func_020814a8(a0, func_02081aec);
 }
 
-// non-matching: regs: 28 words differ (first +0x4)
 void func_02081380(struct Unk0215a070 *a0) {
     struct Unk02081174 *v1;
-    struct Unk02085b04 *v2;
-    struct Unk02085b04 *v3;
     s32 v4;
-    struct Unk02081380 *v5;
     struct Unk02081174 *v6;
     u32 v7;
+    struct Unk02081380 *v5;
 
     v1 = a0->mUnk_00.mUnk_04.mUnk_00;
     if (!v1) {
         return;
     }
-    v2 = &a0->mUnk_00.mUnk_04;
-    v3 = &a0->mUnk_0c;
     do {
         v4 = v1->mUnk_14.mUnk_08;
         v5 = *v1->mUnk_14.mUnk_04;
@@ -316,7 +311,7 @@ void func_02081380(struct Unk0215a070 *a0) {
               (u32) (v1->mUnk_14.mUnk_08 << 0x1b) >> 0x1f != 0 && v1->mUnk_38 > v7) ||
              (u32) (v1->mUnk_14.mUnk_08 << 0x1f) >> 0x1f != 0) &&
             v1->mUnk_08.mUnk_04 == 0 && v1->mUnk_14.mUnk_00 == 0) {
-            func_02085b48((struct Unk02085b48Y *) v3, func_02085a98(v2, v1));
+            func_02085b48((struct Unk02085b48Y *) (&a0->mUnk_0c), func_02085a98(&a0->mUnk_00.mUnk_04, v1));
         }
         v1 = v6;
     } while (v6);

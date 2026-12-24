@@ -21,8 +21,8 @@
 #include "main/code_020f8f04.h"
 #include "main/code_021081f0.h"
 
-// non-matching: regs, sched: 37 words differ (first +0x2c)
 void func_020e70f8(struct Unk020e67e4 *a0, s32 a1) {
+    s16 v4;
     s16 v12;
     s32 v11;
     s16 v10;
@@ -31,7 +31,6 @@ void func_020e70f8(struct Unk020e67e4 *a0, s32 a1) {
     s16 *v7;
     s32 v6;
     s32 v5;
-    s16 v4;
     s16 v3;
     struct Unk020e6fb0 *v2;
     s32 v1;

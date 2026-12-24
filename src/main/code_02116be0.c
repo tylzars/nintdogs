@@ -126,7 +126,6 @@ void func_02116ec8(void) {}
 
 void func_02116ec4(void) {}
 
-// non-matching: regs, order: 61 words differ (first +0x14)
 void func_02116d70(struct Unk02115e58 *a0) {
     struct Unk02116be0 *v1;
     u32 v2;
@@ -137,48 +136,48 @@ void func_02116d70(struct Unk02115e58 *a0) {
 
     v1 = a0->mUnk_214;
     v2 = v1->mUnk_1c;
-    if (v2 < 0xeef || v2 > 0x20b6) {
+    if (v2 >= 0xeef && v2 <= 0x20b6) {
+        v3 = v1->mUnk_06;
+        v4 = v3 * (v2 + 0xfffff111);
+        v5 = v4 / 0x11c7;
+        if (v5 >= 0 && v5 < v3) {
+            if (v1->mUnk_02 == 2) {
+                v6 = v1->mUnk_14;
+                if (v6 <= 0) {
+                    v6 = -v6;
+                }
+                if (v6 < 0x71c) {
+                    if (v1->mUnk_54 != 0) {
+                        if (v1->mUnk_58 == 0) {
+                            return;
+                        }
+                        func_0208c550(0);
+                        v1->mUnk_58 = 0;
+                        return;
+                    }
+                    func_02088fdc((s16) v5);
+                    return;
+                }
+            }
+            if (v1->mUnk_54 != 0) {
+                func_0208cdac(a0->mUnk_94, (s16) v5);
+                return;
+            }
+            func_02088fdc((s16) v5);
+            return;
+        }
         if (v1->mUnk_54 != 0) {
             func_0208ca3c();
             return;
         }
         func_02088f38();
         return;
-    }
-    v3 = v1->mUnk_06;
-    v4 = v3 * (v2 + 0xfffff111);
-    v5 = v4 / 0x11c7;
-    if (v5 < 0 || v5 >= v3) {
-        if (v1->mUnk_54 != 0) {
-            func_0208ca3c();
-            return;
-        }
-        func_02088f38();
-        return;
-    }
-    if (v1->mUnk_02 == 2) {
-        v6 = v1->mUnk_14;
-        if (v6 <= 0) {
-            v6 = -v6;
-        }
-        if (v6 < 0x71c) {
-            if (v1->mUnk_54 == 0) {
-                func_02088fdc((s16) v5);
-                return;
-            }
-            if (v1->mUnk_58 == 0) {
-                return;
-            }
-            func_0208c550(0);
-            v1->mUnk_58 = 0;
-            return;
-        }
     }
     if (v1->mUnk_54 != 0) {
-        func_0208cdac(a0->mUnk_94, (s16) v5);
+        func_0208ca3c();
         return;
     }
-    func_02088fdc((s16) v5);
+    func_02088f38();
 }
 
 // non-matching: size: 12 bytes smaller (0x184 vs 0x190); 43 words differ (first +0x8)

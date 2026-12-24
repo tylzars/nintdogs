@@ -200,7 +200,6 @@ struct Unk020edc34 *func_020a3d38(void) {
     return v1;
 }
 
-// non-matching: size: 8 bytes larger (0x94 vs 0x8c); 16 words differ (first +0x0)
 struct Unk020a3cacZ *func_020a3cac(s32 a0) {
     struct Unk020a3cacY *v1;
     struct Unk020a3cacZ *v2;
@@ -220,7 +219,7 @@ struct Unk020a3cacZ *func_020a3cac(s32 a0) {
         case 0:
             return &v1->mUnk_ec[v1->mUnk_0c];
         case 1:
-            return &v1->mUnk_ec[v1->mUnk_10 + 3];
+            return &(&v1->mUnk_ec[3])[v1->mUnk_10];
         case 2:
             v4 = v1->mUnk_0c;
             if (v4 >= 0) {
@@ -228,7 +227,7 @@ struct Unk020a3cacZ *func_020a3cac(s32 a0) {
             }
             v5 = v1->mUnk_10;
             if (v5 >= 0) {
-                v2 = &v1->mUnk_ec[v5 + 3];
+                v2 = &(&v1->mUnk_ec[3])[v5];
             }
             return v2;
     }

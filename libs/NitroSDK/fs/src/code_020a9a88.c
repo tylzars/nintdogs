@@ -274,7 +274,6 @@ s32 func_020a9f20(struct Unk021249c8 *a0) {
     return 0;
 }
 
-// non-matching: regs, order: 37 words differ (first +0xc4)
 void func_020a9d9c(struct Unk021249c8 *a0) {
     struct Unk020bcfb0 *v1;
     void *v2;
@@ -303,11 +302,15 @@ void func_020a9d9c(struct Unk021249c8 *a0) {
     if (func_02033ea0(v2) != 0) {
         return;
     }
-    if (func_02033ec4(v2) == 0) {
-        if (func_02033ec4(v3) == 0) {
-            func_020afbc4(a0);
+    if (func_02033ec4(v2) != 0) {
+        if (func_020afb54(a0, a0->mUnk_8c.mUnk_0c) == 0) {
             return;
         }
+        func_0202706c(v2, 0x27);
+        func_0202706c(v3, 0x28);
+        return;
+    }
+    if (func_02033ec4(v3) != 0) {
         if (func_020afb54(a0, a0->mUnk_8c.mUnk_0e) == 0) {
             return;
         }
@@ -320,11 +323,7 @@ void func_020a9d9c(struct Unk021249c8 *a0) {
         }
         return;
     }
-    if (func_020afb54(a0, a0->mUnk_8c.mUnk_0c) == 0) {
-        return;
-    }
-    func_0202706c(v2, 0x27);
-    func_0202706c(v3, 0x28);
+    func_020afbc4(a0);
 }
 
 void func_020a9ae4(struct Unk021249c8 *a0) {

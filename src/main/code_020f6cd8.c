@@ -175,19 +175,16 @@ void *func_020f72ec(s32 a0) {
     }
 }
 
-// non-matching: size: 4 bytes larger (0xf8 vs 0xf4); 5 words differ (first +0x8)
 u16 *func_020f71f8(s32 a0) {
     s32 v1;
     struct Unk020cf098 *v2;
     s32 v3;
     s32 v4;
 
-    if (a0 == 0) {
-        a0 = (s32) &data_02159e74;
-    }
     v1 = 1;
     if (a0 == 0) {
-        v1 = (*(struct Unk02159e74B **) a0)->mUnk_00;
+        a0 = (s32) &data_02159e74;
+        v1 = *(s16 *) ((u8 *) *(s32 *) ((u8 *) a0));
     } else if (a0 == 1) {
         v2 = (struct Unk020cf098 *) func_0202816c(func_01ffdb08(data_02159e7c->mUnk_0e));
         v3 = data_02159e7c->mUnk_06;

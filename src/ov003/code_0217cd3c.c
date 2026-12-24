@@ -236,7 +236,6 @@ void func_ov003_0217ceb4(struct Unk0200cf88 *a0) {
     }
 }
 
-// non-matching: sched: 3 words differ (first +0x14c)
 void func_ov003_0217cd3c(struct Unk020145e8 *a0) {
     s32 v1;
 
@@ -245,28 +244,28 @@ void func_ov003_0217cd3c(struct Unk020145e8 *a0) {
         case 5:
             a0->mUnk_97 = 5;
             func_02039708((struct Unk02039708Y *) a0, 2, 8, 0xa, 7, 0x64);
-            return;
+            break;
         case 4:
             a0->mUnk_97 = 2;
             func_02039708((struct Unk02039708Y *) a0, 2, 8, 0xc, 9, 0x64);
-            return;
+            break;
         case 3:
             a0->mUnk_97 = 2;
             func_02039708((struct Unk02039708Y *) a0, 2, 6, 7, 9, 0x64);
-            return;
+            break;
         case 2:
             a0->mUnk_97 = 1;
             func_02039708((struct Unk02039708Y *) a0, 2, 6, 7, 9, 0x64);
-            return;
+            break;
         case 1:
             a0->mUnk_97 = 0;
             func_02039708((struct Unk02039708Y *) a0, 2, 6, 7, 9, 0x64);
-            return;
+            break;
         case 0:
             a0->mUnk_97 = 0;
             func_02039708((struct Unk02039708Y *) a0, 2, 6, 7, 9, 0x64);
-            return;
+            break;
         default:
-            return;
+            break;
     }
 }

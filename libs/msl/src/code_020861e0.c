@@ -39,7 +39,6 @@ s32 func_0208666c(struct Unk020861a4Z a0, s32 a1) {
     return v2;
 }
 
-// non-matching: regs: 22 words differ (first +0xc)
 void func_02086548(struct Unk02086548Y *a0, struct Unk02086548Z *a1) {
     s32 v9;
     s32 v8;
@@ -48,8 +47,8 @@ void func_02086548(struct Unk02086548Y *a0, struct Unk02086548Z *a1) {
     s32 v5;
     s32 v4;
     s32 v3;
-    s32 v2;
     struct Unk02086548Z *v1;
+    s32 v2;
 
     v1 = a1;
     v2 = 0xc;

@@ -13,36 +13,34 @@
 #include "code_020c0278.h"
 #include "tick_counter_and_alarm_init.h"
 
-// non-matching: order: 12 words differ (first +0x2c)
 s32 func_020c01fc(void (*a0)(), void *a1) {
     s32 v1;
 
     v1 = OS_DisableInterrupts();
-    if (func_020c05c8(data_02140b54, func_020649bc, a0, a1) == 0) {
+    if (func_020c05c8(data_02140b54, (s32(*)()) func_020649bc, a0, a1) != 0) {
+        data_02155670 = 0;
+        data_02155664 = 0;
         OS_RestoreInterrupts(v1);
-        return 0;
+        return 1;
     }
-    data_02155670 = 0;
-    data_02155664 = 0;
     OS_RestoreInterrupts(v1);
-    return 1;
+    return 0;
 }
 
-// non-matching: size: 4 bytes smaller (0x80 vs 0x84); 6 words differ (first +0x8)
 s32 func_020c0178(struct Unk020be218 *a0) {
     s32 v1;
 
-    if (a0->mUnk_02 != 0) {
-        return 0;
+    if (a0->mUnk_02 == 0) {
+        v1 = a0->mUnk_08;
+        if (v1 == 0) {
+            data_0215567c = 0;
+            gMultiBootParentActive = 4;
+        } else if (v1 != 7 && v1 == 9) {
+            data_02155664 = data_02155664 & ~(u16) (1 << a0->mUnk_10);
+        }
+        return 1;
     }
-    v1 = a0->mUnk_08;
-    if (v1 == 0) {
-        data_0215567c = 0;
-        gMultiBootParentActive = 4;
-    } else if (v1 != 7 && v1 == 9) {
-        data_02155664 = data_02155664 & ~(u16) (1 << a0->mUnk_10);
-    }
-    return 1;
+    return 0;
 }
 
 // non-matching: pool, order: 24 words differ (first +0x54)
@@ -98,7 +96,6 @@ s32 func_020bfff4(struct Unk020bfff4 *a0) {
     return 0;
 }
 
-// non-matching: order: 11 words differ (first +0x7c)
 s32 func_020bff2c(void (*a0)(), struct Unkov007_0215a7d8Y *a1, u16 *a2) {
     s32 v1;
 
@@ -108,30 +105,29 @@ s32 func_020bff2c(void (*a0)(), struct Unkov007_0215a7d8Y *a1, u16 *a2) {
         return 0;
     }
     *a2 = StartConnectEx((WirelessMessageCallback) a0, &data_021556e0, a1, 1, 0);
-    if (*a2 != 2) {
+    if (*a2 == 2) {
+        data_0215567c = 1;
         OS_RestoreInterrupts(v1);
-        return 0;
+        return 1;
     }
-    data_0215567c = 1;
     OS_RestoreInterrupts(v1);
-    return 1;
+    return 0;
 }
 
-// non-matching: size: 4 bytes smaller (0x5c vs 0x60); 6 words differ (first +0x8)
 s32 func_020bfecc(struct Unk020bd9bc *a0) {
     s32 v1;
 
-    if (a0->mUnk_02 != 0) {
-        return 0;
+    if (a0->mUnk_02 == 0) {
+        v1 = a0->mUnk_08;
+        if (v1 == 6) {
+            data_0215567c = 0;
+            gMultiBootParentActive = 8;
+        } else if (v1 == 7) {
+            data_02155670 = a0->mUnk_0a;
+        }
+        return 1;
     }
-    v1 = a0->mUnk_08;
-    if (v1 == 6) {
-        data_0215567c = 0;
-        gMultiBootParentActive = 8;
-    } else if (v1 == 7) {
-        data_02155670 = a0->mUnk_0a;
-    }
-    return 1;
+    return 0;
 }
 
 // non-matching: order: 12 words differ (first +0x2c)
@@ -177,27 +173,22 @@ s32 func_020bfd2c(void (*a0)(), void *a1, s32 a2, void *a3, s32 a4, s32 a5, u16 
     return 1;
 }
 
-// non-matching: size: 4 bytes smaller (0x64 vs 0x68); 16 words differ (first +0x8)
 s32 func_020bfcc4(struct Unk020bd8fc *a0) {
-    s32 v1;
-
-    if (a0->mUnk_02 != 0) {
-        data_0215567c = 0;
-        return 0;
-    }
-    if (a0->mUnk_04 == 0xa) {
-        v1 = gMultiBootParentActive;
-        data_0215567c = 0;
-        if (v1 == 8) {
-            gMultiBootParentActive = 9;
-        } else if (v1 == 4) {
-            gMultiBootParentActive = 5;
+    if (a0->mUnk_02 == 0) {
+        if (a0->mUnk_04 == 0xa) {
+            data_0215567c = 0;
+            if (gMultiBootParentActive == 8) {
+                gMultiBootParentActive = 9;
+            } else if (gMultiBootParentActive == 4) {
+                gMultiBootParentActive = 5;
+            }
         }
+        return 1;
     }
-    return 1;
+    data_0215567c = 0;
+    return 0;
 }
 
-// non-matching: order: 10 words differ (first +0x60)
 s32 func_020bfc20(void (*a0)(), u16 *a1) {
     s32 v1;
 
@@ -207,13 +198,13 @@ s32 func_020bfc20(void (*a0)(), u16 *a1) {
         return 0;
     }
     *a1 = WM_SetParentParameter((WirelessMessageCallback) a0, (ParentParameter *) (&data_021556a0));
-    if (*a1 != 2) {
+    if (*a1 == 2) {
+        data_0215567c = 1;
         OS_RestoreInterrupts(v1);
-        return 0;
+        return 1;
     }
-    data_0215567c = 1;
     OS_RestoreInterrupts(v1);
-    return 1;
+    return 0;
 }
 
 s32 func_020bfbe8(struct Unk020bfbe8 *a0) {

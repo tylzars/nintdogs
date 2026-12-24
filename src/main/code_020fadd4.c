@@ -241,7 +241,6 @@ void func_020fb428(void) {}
 
 void func_020fb424(void) {}
 
-// non-matching: order: 12 words differ (first +0xc0)
 void func_020fb220(struct Unk020fb220 *a0) {
     s32 v1;
     s32 v2;
@@ -278,14 +277,14 @@ void func_020fb220(struct Unk020fb220 *a0) {
             break;
         case 0:
             v4 = a0->mUnk_04;
-            if (v4 < 0x1e && (*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00->mUnk_a8 != 7) {
+            if (v4 >= 0x1e || (*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00->mUnk_a8 == 7) {
+                a0->mUnk_00 = 5;
+            } else {
                 a0->mUnk_04 = v4 + 1;
                 a0->mUnk_00 = 4;
                 if (a0->mUnk_00 != v1) {
                     func_020f4eb0();
                 }
-            } else {
-                a0->mUnk_00 = 5;
             }
             break;
     }

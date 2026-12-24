@@ -40,7 +40,6 @@ void func_0202b9ec(struct Unk0202b9ec *a0) {
     a0->mUnk_fa = 0;
 }
 
-// non-matching: size, frame: 4 bytes larger (0xec vs 0xe8); 34 words differ (first +0x0)
 void func_0202b904(struct Unk0202b904 *a0) {
     struct Unk0202b904Z *v1;
     s32 v2;
@@ -56,20 +55,21 @@ void func_0202b904(struct Unk0202b904 *a0) {
     v2 = func_02009f28((struct Unk02009f28 *) (&b0), &a0->mUnk_18c);
     if (v2 == 0) {
         v3 = 1;
-    }
-    v4 = a0->mUnk_152;
-    if (v2 != 0) {
+    } else {
         v3 = 0;
     }
+    v4 = a0->mUnk_152;
     v5 = data_0213b3e7[v4].mUnk_00;
     v6 = v3;
     switch (v5) {
+        case 0:
+            a0->mUnk_ea = v6 + 0x40c;
+            a0->mUnk_fa = 0;
+            return;
         case 1:
         case 2:
         case 3:
-            break;
-        case 0:
-            a0->mUnk_ea = v6 + 0x40c;
+            a0->mUnk_ea = v6 + 0x40e;
             a0->mUnk_fa = 0;
             return;
         default:
@@ -77,6 +77,4 @@ void func_0202b904(struct Unk0202b904 *a0) {
             a0->mUnk_fa = 0;
             return;
     }
-    a0->mUnk_ea = v6 + 0x40e;
-    a0->mUnk_fa = 0;
 }

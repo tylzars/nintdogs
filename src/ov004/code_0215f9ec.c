@@ -4,32 +4,30 @@
 #include "ov004/code_0215a0a0_ov004.h"
 #include "ov004/code_0215fd54.h"
 
-// non-matching: regs, order: 43 words differ (first +0xc)
+static inline s32 func_ov004_0215fb1c_inline(u32 a0, u32 a1) {
+    return a0 < 0x20   ? a1 < 0x20 ? a0 + (a1 << 5) << 1 : (a0 + (a1 - 0x20 << 5) << 1) + 0x1000
+           : a1 < 0x20 ? (a0 - 0x20 + (a1 << 5) << 1) + 0x800
+                       : (a0 - 0x20 + (a1 - 0x20 << 5) << 1) + 0x1800;
+}
+
+static inline void func_ov004_0215fb1c_inline2(u16 a0, s32 a1) {
+    u32 v1 = a1 >> 1;
+
+    ((u16 *) &data_ov004_0216e3c0->mUnk_36c4->mUnk_264)[v1] = a0;
+}
+
+// non-matching: regs, sched: the inlined offset and the loop counter in r7, r4 vs r4, r7 and the two pointers after
+// them in the same swap; the halfword load before vs after the pointer load
 void func_ov004_0215fb1c(void) {
-    s32 v1;
     s32 v2;
     struct Unkov004_0215b5a4 *v3;
     s32 v4;
     u32 v5;
     u32 v6;
+    s32 v1;
     s32 v7;
     s32 v8;
-    u32 v9;
-    u32 v10;
-    s32 v11;
-    u32 v12;
-    struct Unkov004_0216e3c0B *v13;
-    struct Unkov004_0215b5a4 *v14;
-    s32 v15;
-    s32 v16;
-    s32 v17;
-    s32 v18;
-    s32 v19;
-    s32 v20;
     s32 v21;
-    s32 v22;
-    s32 v23;
-    s32 v24;
     s32 v25;
 
     v1 = -1;
@@ -43,38 +41,18 @@ void func_ov004_0215fb1c(void) {
         v7 = v5 + data_ov004_0216dddc[v2].mUnk_00;
         v8 = v6 + data_ov004_0216dddc[v2].mUnk_01;
         if (v7 >= 0 && v7 < 0x40 && v8 >= 0 && v8 < 0x30) {
-            v9 = v7 & 0xff;
-            if (v9 < 0x20) {
-                v10 = v8 & 0xff;
-                v11 = v10 < 0x20 ? v9 + (v10 << 5) << 1 : (v9 + (v10 - 0x20 << 5) << 1) + 0x1000;
-            } else {
-                v12 = v8 & 0xff;
-                v11 =
-                    v12 < 0x20 ? (v9 - 0x20 + (v12 << 5) << 1) + 0x800 : (v9 - 0x20 + (v12 - 0x20 << 5) << 1) + 0x1800;
-            }
-            v13 = data_ov004_0216e3c0;
-            v14 = v13->mUnk_36c4;
-            v14->mUnk_264[v11 >> 1] = v13->mUnk_28[v14->mUnk_08][v2];
+            func_ov004_0215fb1c_inline2(data_ov004_0216e3c0->mUnk_28[data_ov004_0216e3c0->mUnk_36c4->mUnk_08][v2],
+                                        func_ov004_0215fb1c_inline((u8) v7, (u8) v8));
         }
         v2++;
     } while (v2 < 5);
-    v15 = v6 - 0x20;
-    v16 = v5 - 0x20;
-    v17 = (v16 + (v15 << 5) << 1) + 0x1800;
-    v18 = v5 + (v6 << 5) << 1;
-    v19 = (v5 + (v15 << 5) << 1) + 0x1000;
-    v20 = (v16 + (v6 << 5) << 1) + 0x800;
-    v21 = 1;
-    v22 = 5;
-    do {
-        v23 = v5 < 0x20 ? v6 < 0x20 ? v18 : v19 : v6 < 0x20 ? v20 : v17;
-        if ((data_ov004_0216e3c0->mUnk_c1a[6][v21] & 0x3ff) == (*(u16 *) (G2S_GetBG2ScrPtr() + v23) & 0x3ff)) {
-            v24 = v21 << 0x18;
+    for (v21 = 1; v21 < 5; v21++) {
+        if ((data_ov004_0216e3c0->mUnk_c1a[6][v21] & 0x3ff) ==
+            (*(u16 *) ((u8 *) G2S_GetBG2ScrPtr() + func_ov004_0215fb1c_inline(v5, v6)) & 0x3ff)) {
+            v1 = (s8) v21;
             v21 = 5;
-            v1 = v24 >> 0x18;
         }
-        v21++;
-    } while (v21 < 5);
+    }
     if (v1 == -1) {
         return;
     }

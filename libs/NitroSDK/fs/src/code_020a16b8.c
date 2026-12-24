@@ -99,7 +99,6 @@ void func_020a2184(void) {
     }
 }
 
-// non-matching: size: 4 bytes smaller (0x2f8 vs 0x2fc); 56 words differ (first +0x10)
 void func_020a1e88(void) {
     NNSG2dBinaryFileHeader *v1;
     void *v2;
@@ -110,6 +109,7 @@ void func_020a1e88(void) {
     struct Unk020a1e88Z *v7;
     s32 v8;
     struct Unk020a1e88Z b4;
+    u16 *w2;
 
     func_020ff1b4(0x2d);
     v1 = func_020ff0dc(0x2d, data_0213e130);
@@ -134,10 +134,11 @@ void func_020a1e88(void) {
     func_020f1d00(0, 8);
     func_020f1ba4(0, v3, 8, 0, v6);
     v7 = &b4;
-    v7->mUnk_00 = 0;
-    v7->mUnk_02 = 0;
-    v7->mUnk_04 = 0;
-    v7->mUnk_06 = 0;
+    w2 = (u16 *) &v7->mUnk_00;
+    w2[0] = 0;
+    w2[1] = 0;
+    w2[2] = 0;
+    w2[3] = 0;
     b4.mUnk_00 = func_020cdf80() + 0x30;
     b4.mUnk_02 = 0x2f;
     b4.mUnk_04 = 0x35;

@@ -294,48 +294,50 @@ struct Unk020dc008 *func_020e91bc(struct Unk0207d42cB **a0) {
     return v1;
 }
 
-// non-matching: size: 23 words differ (first +0xc)
 u16 *func_020e90bc(s32 a0, s32 a1) {
     u16 *v1;
-    struct Unk02159e7cB *v2;
-    s16 v3;
-    struct Unk020d9938C *v4;
     s32 v5;
+    s16 v3;
+    s32 v4;
     s32 v6;
     struct Unk020cb9f8 *v7;
     void *v8;
 
     v1 = 0;
-    v2 = data_02159e7c;
     v3 = 0;
-    v4 = &v2->mUnk_20;
+    v4 = (*(s32 *) ((u8 *) &data_02159e7c)) + 0x20;
     v5 = -1;
     do {
-        v6 = v4->mUnk_00;
+        v6 = *(u16 *) ((u8 *) v4);
         if ((v6 & 1) != 0 && (v6 & 2) != 0) {
             v5 = v3;
             break;
         }
         v3++;
-        v4++;
+        v4 += 0x14;
     } while (v3 < 3);
     if (a0 != 0x30000) {
         if (a0 == 0x30002) {
             v8 = 0;
             switch (a1) {
                 case 0:
-                    v8 = func_01ffdb08(v2->mUnk_0e);
+                    v8 = func_01ffdb08(*(s16 *) ((u8 *) (*(s32 *) ((u8 *) &data_02159e7c)) + 0xe));
                     break;
                 case 1:
                     v8 = func_01ffdb08(v5);
                     break;
             }
-            v1 = &((struct Unk020cf098 *) func_0202816c(v8))->mUnk_78;
+            v1 = (u16 *) (func_0202816c(v8) + 0x78);
         }
     } else if (a1 == 1) {
-        v7 = data_02159e30->mUnk_38;
-        v1 = func_020cbbe8(v7, *(s32 *) (data_02131354 + *(s16 *) (func_020ce154(data_02159e80->mUnk_04[0])) * 0xc + 8),
-                           (u16 *) 1);
+        v7 = (struct Unk020cb9f8 *) (*(s32 *) ((u8 *) *(s32 *) ((u8 *) &data_02159e30) + 0x38));
+        v1 = func_020cbbe8(
+            v7,
+            *(s32 *) ((u8 *) data_02131354 +
+                      (s16) * (s16 *) ((u8 *) func_020ce154(*(s16 *) ((u8 *) *(s32 *) ((u8 *) &data_02159e80) + 4))) *
+                          (s16) 0xc +
+                      8),
+            (u16 *) 1);
     }
     return v1;
 }

@@ -343,9 +343,17 @@ static inline s32 func_020c046c_inline(u16 a0) {
     return 1;
 }
 
-// non-matching: regs: 2 words differ (first +0x28)
 s32 func_020c046c(struct Unk020c046c *a0) {
-    if (func_020c046c_inline(a0->mUnk_02) != 0) {
+    s32 v1;
+
+    if (a0->mUnk_02 == 0) {
+        data_0215567c = 0;
+        gMultiBootParentActive = 3;
+        v1 = 1;
+    } else {
+        v1 = 0;
+    }
+    if (v1 != 0) {
         if (data_02155668 == 0) {
             data_02155668 = WM_GetAllowedChannel();
         }
@@ -386,9 +394,17 @@ s32 func_020c0354(void (*a0)(), u16 a1, u16 *a2) {
     return 0;
 }
 
-// non-matching: regs: 2 words differ (first +0x28)
 s32 func_020c02d0(struct Unk020c02d0 *a0) {
-    if (func_020c046c_inline(a0->mUnk_02) != 0) {
+    s32 v1;
+
+    if (a0->mUnk_02 == 0) {
+        data_0215567c = 0;
+        gMultiBootParentActive = 3;
+        v1 = 1;
+    } else {
+        v1 = 0;
+    }
+    if (v1 != 0) {
         if (data_02155668 == 0) {
             data_02155668 = WM_GetAllowedChannel();
         }

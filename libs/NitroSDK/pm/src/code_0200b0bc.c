@@ -6,15 +6,12 @@ static inline s32 func_0200b634_inline(const Vec3 *a0, const Vec3 *a1, const Vec
            MUL_FIXED12_ROUNDED_S64(a0->z, a2->z - a1->z);
 }
 
-static inline s32 func_0200b634_inline2(s32 a0, s32 a1) {
-    if (a1 == 0) {
-        return a0;
-    }
-    return func_02067ca0(a0, a1);
+static inline s32 func_0200b634_inline2(s32 a0, s32 a1, s32 a2, s32 a3) {
+    return a3 == 0 ? a0 + a1 + a2 : func_02067ca0(a0 + a1 + a2, a3);
 }
 
-// non-matching: size: add r0 twice before cmp r1 at +0x1b8 vs cmp r1 before addeq r0 twice and add r0 twice after beq;
-// 8 bytes smaller
+// non-matching: frame, regs, order: str r1, [sp, #64] at +0x18 vs str r1, [sp]; lr vs ip at +0x174; 31 words differ
+// (first +0x18)
 void func_0200b634(void *a0, const void *a1, const void *a2, const void *a3, const void *a4) {
     Vec3 *p0 = a0;
     const Vec3 *p1 = a1;
@@ -29,10 +26,12 @@ void func_0200b634(void *a0, const void *a1, const void *a2, const void *a3, con
         *p0 = *p3;
         return;
     }
-    t = func_0200b634_inline2(func_0200b634_inline(p4, p1, p3), d);
-    p0->x = p1->x + MUL_FIXED12_ROUNDED_S64(p2->x - p1->x, t);
-    p0->y = p1->y + MUL_FIXED12_ROUNDED_S64(p2->y - p1->y, t);
-    p0->z = p1->z + MUL_FIXED12_ROUNDED_S64(p2->z - p1->z, t);
+    t = func_0200b634_inline2(MUL_FIXED12_ROUNDED_S64(p4->x, p3->x - p1->x),
+                              MUL_FIXED12_ROUNDED_S64(p4->y, p3->y - p1->y),
+                              MUL_FIXED12_ROUNDED_S64(p4->z, p3->z - p1->z), d);
+    p0->x = p1->x + MUL_FIXED12_ROUNDED_S64(t, p2->x - p1->x);
+    p0->y = p1->y + MUL_FIXED12_ROUNDED_S64(t, p2->y - p1->y);
+    p0->z = p1->z + MUL_FIXED12_ROUNDED_S64(t, p2->z - p1->z);
 }
 
 static inline s32 func_0200b4c0_inline(const Vec3 *a0, const Vec3 *a1, const Vec3 *a2) {

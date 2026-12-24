@@ -262,13 +262,11 @@ void func_020de854(struct Unk0203b934_108 *a0) {
     a0->mUnk_46 = 0x3c;
 }
 
-// non-matching: order: 6 words differ (first +0xa8)
 void func_020de73c(struct Unk0203b934_108 *a0) {
     s16 v1;
     s16 v2;
     void *v3;
     s32 v4;
-    struct Unk021555f8B *v5;
     struct Unk021249c8 *v6;
     s32 v7;
 
@@ -289,12 +287,7 @@ void func_020de73c(struct Unk0203b934_108 *a0) {
         }
     }
     v4 = data_02159e94->mUnk_7a;
-    if (v4 >= 0) {
-        v5 = data_021555f8;
-        v6 = v5->mUnk_20 <= v4 ? 0 : v5->mUnk_04[v4];
-    } else {
-        v6 = 0;
-    }
+    v6 = v4 < 0 || data_021555f8->mUnk_20 <= v4 ? 0 : data_021555f8->mUnk_04[v4];
     if (!v6) {
         return;
     }

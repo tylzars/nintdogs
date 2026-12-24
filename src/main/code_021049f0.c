@@ -232,7 +232,6 @@ void func_02105214(struct Unk02105214 *a0) {
     a0->mUnk_0c = 0xa;
 }
 
-// non-matching: size: 4 bytes larger (0xb8 vs 0xb4); 6 words differ (first +0x14)
 void func_02105160(struct Unk02105160 *a0) {
     s32 v1;
     struct Unk0215a028 *v2;
@@ -252,11 +251,7 @@ void func_02105160(struct Unk02105160 *a0) {
     switch (v4) {
         case 1:
             break;
-        default:
-            if (v4 == 2) {
-                v5 = 1;
-            }
-            break;
+        case 2:
         case 0:
             v5 = 1;
             break;
@@ -433,19 +428,16 @@ void func_02104b50(void) {
     func_02102c14(0, 0xe, 0);
 }
 
-// non-matching: size, frame: 4 bytes smaller (0x94 vs 0x98); 16 words differ (first +0x0)
 void func_02104ab8(void) {
     s32 v1;
-    s32 v2;
 
     func_02102bc0(0, data_02146358, 1);
     func_02102bc0(0, data_02146364, 1);
     func_02102aec(0, data_02146358, 1);
     func_02102aec(0, data_02146364, 0);
     v1 = 0;
-    v2 = 0;
     do {
-        func_02102c14(v2, (u16) (v1 + 4), v2);
+        func_02102c14(0, (u16) (v1 + 4), 0);
         v1++;
     } while (v1 < 0xa);
     func_02102c14(0, 0xe, 0);
@@ -457,19 +449,16 @@ void func_02104aa0(void) {
 
 void func_02104a9c(void) {}
 
-// non-matching: size, frame: 4 bytes smaller (0xa8 vs 0xac); 17 words differ (first +0x0)
 void func_021049f0(void) {
     s32 v1;
-    s32 v2;
 
     func_02102bc0(0, data_02146358, 0);
     func_02102bc0(0, data_02146364, 0);
     func_02102aec(0, data_02146358, 1);
     func_02102aec(0, data_02146364, 0);
     v1 = 0;
-    v2 = 0;
     do {
-        func_02102c14(v2, (u16) (v1 + 4), v2);
+        func_02102c14(0, (u16) (v1 + 4), 0);
         v1++;
     } while (v1 < 0xa);
     func_02102c14(0, 0xe, 0);

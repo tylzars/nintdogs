@@ -97,7 +97,6 @@ void func_0210b1a0(void) {}
 
 void func_0210b19c(void) {}
 
-// non-matching: sched: in each of the four step loops movCC r0 then ldrhCC r9 vs ldrhCC r9 then movCC r0
 void func_0210af98(struct Unk0210af98 *a0) {
     u16 v3;
     s32 v4;
@@ -107,20 +106,20 @@ void func_0210af98(struct Unk0210af98 *a0) {
     u16 v9;
     s32 v10;
     s32 v11;
+    struct Unk020cb9f8 *v2;
     u16 v12;
     s32 v13;
-    struct Unk020cb9f8 *v2;
 
     v2 = data_02159e30->mUnk_20;
     if ((u16) (data_0214d5fc.mUnk_00 & 0x40) != 0) {
         v5 = a0->mUnk_08;
         do {
-            if (v5 >= 0x226a) {
-                v6 = 0;
-                v5 = a0->mUnk_08;
-            } else {
+            if (v5 < 0x226a) {
                 v5++;
                 v6 = func_020cba74(v2, v5, 0);
+            } else {
+                v5 = a0->mUnk_08;
+                v6 = 0;
             }
         } while (v6 == -1);
         a0->mUnk_08 = v5;
@@ -128,12 +127,12 @@ void func_0210af98(struct Unk0210af98 *a0) {
     } else if ((u16) (data_0214d5fc.mUnk_00 & 0x80) != 0) {
         v3 = a0->mUnk_08;
         do {
-            if (v3 <= 0x1f41) {
-                v4 = 0;
-                v3 = a0->mUnk_08;
-            } else {
+            if (v3 > 0x1f41) {
                 v3--;
                 v4 = func_020cba74(v2, v3, 0);
+            } else {
+                v3 = a0->mUnk_08;
+                v4 = 0;
             }
         } while (v4 == -1);
         a0->mUnk_08 = v3;
@@ -143,12 +142,12 @@ void func_0210af98(struct Unk0210af98 *a0) {
         v11 = a0->mUnk_08;
         v12 = a0->mUnk_0a;
         do {
-            if (v12 >= 5) {
-                v13 = 0;
-                v12 = a0->mUnk_0a;
-            } else {
+            if (v12 < 5) {
                 v12++;
                 v13 = func_020cba74(v2, v11, (u16 *) v12);
+            } else {
+                v12 = a0->mUnk_0a;
+                v13 = 0;
             }
         } while (v13 == -1);
         a0->mUnk_08 = v11;
@@ -157,12 +156,15 @@ void func_0210af98(struct Unk0210af98 *a0) {
         v8 = a0->mUnk_08;
         v9 = a0->mUnk_0a;
         do {
-            if (v9 == 0) {
-                v10 = 0;
-                v9 = a0->mUnk_0a;
-            } else {
-                v9--;
-                v10 = func_020cba74(v2, v8, (u16 *) v9);
+            switch (v9) {
+                default:
+                    v9--;
+                    v10 = func_020cba74(v2, v8, (u16 *) v9);
+                    break;
+                case 0:
+                    v9 = a0->mUnk_0a;
+                    v10 = 0;
+                    break;
             }
         } while (v10 == -1);
         a0->mUnk_08 = v8;

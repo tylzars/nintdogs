@@ -99,11 +99,9 @@ u16 *func_02085f54(struct Unk02085e88 *a0, u16 *a1, s32 *a2, s32 a3) {
     return 0;
 }
 
-// non-matching: frame, regs, order: 17 words differ (first +0x0)
 s32 func_02085ef8(struct Unk02085e88 *a0, u16 *a1, s32 a2) {
     s32 v1;
     s32 *v2;
-    s32 v3;
     s32 b0;
 
     v1 = 0;
@@ -111,10 +109,9 @@ s32 func_02085ef8(struct Unk02085e88 *a0, u16 *a1, s32 a2) {
     if (a1) {
         v2 = &b0;
         do {
-            v3 = b0;
             a1 = func_02085f54(a0, a1, v2, a2);
-            if (v1 < v3) {
-                v1 = v3;
+            if (v1 < b0) {
+                v1 = b0;
             }
         } while (a1);
     }

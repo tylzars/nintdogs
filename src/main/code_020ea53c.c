@@ -146,7 +146,6 @@ void func_020eae58(s32 a0) {
 
 void func_020eae54(void) {}
 
-// non-matching: size: 4 bytes larger (0x8c vs 0x88); 8 words differ (first +0x4c)
 void func_020eadcc(struct Unk020eadcc *a0) {
     s32 v1;
 
@@ -161,17 +160,17 @@ void func_020eadcc(struct Unk020eadcc *a0) {
             }
             return;
         case 0x1000:
-            if (a0->mUnk_1c == 0) {
-                if (a0->mUnk_20 != 0) {
-                    a0->mUnk_04 = 1;
-                    a0->mUnk_0c = 1;
-                    a0->mUnk_18 = 9;
-                }
+            if (a0->mUnk_1c != 0) {
+                a0->mUnk_04 = 1;
+                a0->mUnk_0c = 1;
+                a0->mUnk_18 = 1;
                 return;
             }
-            a0->mUnk_04 = 1;
-            a0->mUnk_0c = 1;
-            a0->mUnk_18 = 1;
+            if (a0->mUnk_20 != 0) {
+                a0->mUnk_04 = 1;
+                a0->mUnk_0c = 1;
+                a0->mUnk_18 = 9;
+            }
             return;
     }
 }

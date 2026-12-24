@@ -79,16 +79,19 @@ s32 func_ov003_0218c67c(struct Unk0200cf88 *a0) {
     return 1;
 }
 
-// non-matching: size: 24 bytes larger (0x294 vs 0x27c); 39 words differ (first +0x10)
+static inline u16 func_ov003_0218c400_inline(s32 a0) {
+    struct Unk0214da84 *v1;
+    s32 v2;
+
+    v1 = data_0214da84;
+    v2 = v1->mUnk_00 * 0x10dcd + 1;
+    v1->mUnk_00 = v2;
+    return (u32) (a0 * (u16) v2) >> 0x10;
+}
+
 s32 func_ov003_0218c400(struct Unk0200cf88 *a0, s32 a1) {
     s32 v1;
     s32 v2;
-    struct Unk0214da84 *v3;
-    s32 v4;
-    u16 v5;
-    struct Unk0214da84 *v6;
-    s32 v7;
-    u16 v8;
 
     switch (a1) {
         case 0:
@@ -134,38 +137,25 @@ s32 func_ov003_0218c400(struct Unk0200cf88 *a0, s32 a1) {
             func_0203e5e8(a0, 0x250);
             return 1;
         case 7:
-            v3 = data_0214da84;
-            v4 = v3->mUnk_00 * 0x10dcd + 1;
-            v3->mUnk_00 = v4;
-            v5 = (u32) (v4 << 0x10) >> 0x1f;
-            switch (v5) {
+            switch (func_ov003_0218c400_inline(2)) {
                 case 0:
                     func_0203e5e8(a0, 0x251);
                     return 1;
                 case 1:
                     func_0203e5e8(a0, 0x253);
                     return 1;
-                default:
-                    return 0;
             }
             break;
         case 8:
-            v6 = data_0214da84;
-            v7 = v6->mUnk_00 * 0x10dcd + 1;
-            v6->mUnk_00 = v7;
-            v8 = (u32) (v7 << 0x10) >> 0x1f;
-            switch (v8) {
+            switch (func_ov003_0218c400_inline(2)) {
                 case 0:
                     func_0203e5e8(a0, 0x252);
                     return 1;
                 case 1:
                     func_0203e5e8(a0, 0x254);
                     return 1;
-                default:
-                    return 0;
             }
             break;
-        default:
-            return 0;
     }
+    return 0;
 }

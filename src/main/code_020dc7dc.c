@@ -132,14 +132,12 @@ s32 func_020dc900(void) {
     return v7;
 }
 
-// non-matching: order: 6 words differ (first +0x38)
 s32 func_020dc7dc(s32 a0, s32 *a1, s32 *a2) {
     struct Unk02159e78B *v1;
     s32 v2;
     s16 v3;
     s32 v4;
     s32 v5;
-    struct Unk021555f8B *v6;
     struct Unk021249c8 *v7;
     s32 v8;
     s32 v9;
@@ -150,15 +148,10 @@ s32 func_020dc7dc(s32 a0, s32 *a1, s32 *a2) {
     v3 = 0;
     v4 = 0;
     v5 = v1->mUnk_0c;
-    if (v2 >= 0) {
-        v6 = data_021555f8;
-        if (v6->mUnk_20 <= v2) {
-            v7 = 0;
-        } else {
-            v7 = v6->mUnk_04[v2];
-        }
-    } else {
+    if (v2 < 0 || data_021555f8->mUnk_20 <= v2) {
         v7 = 0;
+    } else {
+        v7 = data_021555f8->mUnk_04[v2];
     }
     if (v7 && v7->mUnk_8c.mUnk_04 != 3) {
         b0 = v7->mUnk_bc;

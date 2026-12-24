@@ -182,7 +182,6 @@ void func_02108968(void) {
     data_0215a008->mUnk_19c = 1;
 }
 
-// non-matching: order: 7 words differ (first +0x10)
 void func_0210885c(s32 a0, struct Unk02108514 *a1) {
     s32 v1;
     s32 v2;
@@ -212,6 +211,8 @@ void func_0210885c(s32 a0, struct Unk02108514 *a1) {
                     break;
             }
             a1->mUnk_3c = 0x78;
+            break;
+        case 0:
             break;
     }
     a1->mUnk_38 = 0;

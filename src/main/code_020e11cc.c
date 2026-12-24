@@ -296,7 +296,6 @@ void func_020e16d8(struct Unk020e16d8Z *a0) {
     }
 }
 
-// non-matching: size, frame: 16 bytes larger (0xc0 vs 0xb0); 35 words differ (first +0x0)
 void func_020e1628(s16 *a0, u32 a1, s32 *a2) {
     s16 v1;
     u32 v2;
@@ -313,14 +312,11 @@ void func_020e1628(s16 *a0, u32 a1, s32 *a2) {
         } while (v1 < a1);
     }
     v2 = 0;
-    if (a1 <= 0) {
-        return;
-    }
-    do {
+    for (; v2 < a1; v2++) {
         v3 = *a2 * 0x10dcd + 1;
         *a2 = v3;
-        v4 = a0[v2];
         v5 = v2 + (u16) v3 % (u32) (a1 - v2);
+        v4 = (s16) a0[v2];
         if (v4 != 0x1f) {
             v6 = a0[v5];
             if (v6 != 0x1f) {
@@ -328,8 +324,7 @@ void func_020e1628(s16 *a0, u32 a1, s32 *a2) {
                 a0[v5] = v4;
             }
         }
-        v2++;
-    } while (v2 < a1);
+    }
 }
 
 // non-matching: size, frame: 52 bytes smaller (0x25c vs 0x290); 96 words differ (first +0x0)

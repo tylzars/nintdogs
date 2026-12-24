@@ -99,33 +99,30 @@ s32 func_020bade4(struct Unk02155638 *a0) {
     return a0->mUnk_0c;
 }
 
-// non-matching: size: 4 bytes smaller (0x64 vs 0x68); 11 words differ (first +0x0)
 s32 func_020bad7c(struct Unk02155638 *a0) {
-    s32 v1;
     struct Unk020bad7c *v2;
     s32 v3;
     struct Unk020bad7cB *v4;
     s32 v5;
     s32 v6;
 
-    v1 = a0->mUnk_08;
     v2 = a0->mUnk_00;
     v3 = v2->mUnk_00;
     v4 = &v2->mUnk_20;
     v5 = v3 - 1;
-    if (v1 >= v5) {
-        a0->mUnk_08 = v5;
-        a0->mUnk_04 = 0;
-        return 0;
+    if (a0->mUnk_08 < v5) {
+        v6 = a0->mUnk_04;
+        if (v6 < v4[a0->mUnk_08].mUnk_28 - 1) {
+            a0->mUnk_04 = v6 + 1;
+        } else {
+            a0->mUnk_04 = 0;
+            a0->mUnk_08 = a0->mUnk_08 + 1;
+        }
+        return 1;
     }
-    v6 = a0->mUnk_04;
-    if (v6 < v4[v1].mUnk_28 - 1) {
-        a0->mUnk_04 = v6 + 1;
-    } else {
-        a0->mUnk_04 = 0;
-        a0->mUnk_08 = a0->mUnk_08 + 1;
-    }
-    return 1;
+    a0->mUnk_08 = v5;
+    a0->mUnk_04 = 0;
+    return 0;
 }
 
 // non-matching: size: 4 bytes larger (0x68 vs 0x64); 2 words differ (first +0x1c)

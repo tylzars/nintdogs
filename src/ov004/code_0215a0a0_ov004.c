@@ -206,14 +206,21 @@ void func_ov004_0215a61c(void) {
     func_ov004_0215ab2c();
 }
 
-// non-matching: size: 4 bytes larger (0x25c vs 0x258); 63 words differ (first +0x34)
+static inline s32 func_ov004_0215a3c4_inline(u32 a0, u32 a1) {
+    return a0 < 0x20   ? a1 < 0x20 ? a0 + (a1 << 5) << 1 : (a0 + (a1 - 0x20 << 5) << 1) + 0x1000
+           : a1 < 0x20 ? (a0 - 0x20 + (a1 << 5) << 1) + 0x800
+                       : (a0 - 0x20 + (a1 - 0x20 << 5) << 1) + 0x1800;
+}
+
+// non-matching: regs, order: v2 and the inlined offset in r4, r8 vs r8, r4; the move of the offset to r1 before vs
+// after the halfword copy
 void func_ov004_0215a3c4(s32 a0) {
     struct Unkov004_0215b5a4 *v1;
-    u32 v2;
     u32 v3;
     s32 v4;
     void *v5;
     s32 v6;
+    u32 v2;
     s32 v7;
     struct Unkov004_0215ab2cX *v8;
     s32 v9;
@@ -227,9 +234,7 @@ void func_ov004_0215a3c4(s32 a0) {
         v1 = data_ov004_0216e3c0->mUnk_36c4;
         v2 = v1->mUnk_0c[v1->mUnk_22a8[v1->mUnk_22c4]][0];
         v3 = v1->mUnk_0c[v1->mUnk_22a8[v1->mUnk_22c4]][1];
-        v4 = v2 < 0x20   ? v3 < 0x20 ? v2 + (v3 << 5) << 1 : (v2 + (v3 - 0x20 << 5) << 1) + 0x1000
-             : v3 < 0x20 ? (v2 - 0x20 + (v3 << 5) << 1) + 0x800
-                         : (v2 - 0x20 + (v3 - 0x20 << 5) << 1) + 0x1800;
+        v4 = func_ov004_0215a3c4_inline(v2, v3);
         v5 = func_01ffdb08(data_02159ea8->mUnk_02);
         v6 = -1;
         for (v7 = 0; v7 < 0x40; v7++) {

@@ -8,11 +8,10 @@
 #include "ov004/code_0215f9ec.h"
 #include "vram_transfer_queue.h"
 
-// non-matching: size: 12 bytes smaller (0x2e8 vs 0x2f4); 18 words differ (first +0x10)
 void func_ov004_02160f14(void) {
     struct Unkov004_0216e3c0B *v1;
     s32 v2;
-    u8 *v3;
+    const u8 *v3;
     s16 *v4;
     s32 v5;
     struct Unkov004_0216e3c0B *v6;
@@ -122,8 +121,8 @@ void func_ov004_02160f14(void) {
         v13++;
     } while (v13 < 5);
     v18 = data_ov004_0216e3c0;
-    b0 = v18->mUnk_be0[0];
-    MIi_CpuClear16(b0, v18->mUnk_36c4->mUnk_264, 0x2000);
+    *(u16 *) &b0 = v18->mUnk_be0[0];
+    MIi_CpuClear16(*(u16 *) &b0, v18->mUnk_36c4->mUnk_264, 0x2000);
     NNS_GfdRegisterNewVramTransferTask(0x19, 0, data_ov004_0216e3c0->mUnk_36c4->mUnk_264, 0x2000);
     for (v19 = 0; v19 < 0x12c; v19++) {
         v20 = 0;
@@ -136,7 +135,8 @@ void func_ov004_02160f14(void) {
     NNS_GfdRegisterNewVramTransferTask(0x19, 0, data_ov004_0216e3c0->mUnk_36c4->mUnk_264, 0x2000);
 }
 
-// non-matching: size, frame: 20 bytes smaller (0x1c4 vs 0x1d8); 53 words differ (first +0x20)
+// non-matching: size, frame: the two array addresses at sp #16, sp #4 in r8, r7 vs r6, r5; the case 0 second store
+// address computed twice vs once; 4 bytes larger
 s32 func_ov004_02160d3c(s32 a0) {
     s32 v1;
     s32 v2;
@@ -146,18 +146,11 @@ s32 func_ov004_02160d3c(s32 a0) {
     s32 v8;
     s32 v9;
     struct Unkov004_0216e3c0B *v10;
-    u8 *v11;
     s32 v12;
     s32 v13;
     s32 v14;
     s32 v15;
-    s32 v16;
-    s32 v17;
-    s32 v18;
     s32 v19;
-    s32 v20;
-    s32 v21;
-    s32 v22;
     s32 b4[2];
     s32 b12[2];
 
@@ -174,8 +167,7 @@ s32 func_ov004_02160d3c(s32 a0) {
     v9 = 0;
     do {
         v10 = data_ov004_0216e3c0;
-        v11 = &v10->mUnk_10 + v7;
-        v12 = *v11;
+        v12 = (&v10->mUnk_10)[v7];
         switch (v12) {
             case 0:
                 v13 = b12[v7];
@@ -183,45 +175,45 @@ s32 func_ov004_02160d3c(s32 a0) {
                 v15 = (&v10->mUnk_36c4->mUnk_00)[v7];
                 if (v15 >= v14 + v13 - 3 && v15 < v13 + (v14 + (v14 >> 1)) - 3) {
                     if (a0 != 0) {
-                        *v11 = 1;
+                        (&v10->mUnk_10)[v7] = 1;
                     }
                     v1 = 1;
                 } else if (v15 >= v13 + (v14 + (v14 >> 1)) - 3) {
                     if (a0 != 0) {
-                        *v11 = 2;
+                        (&v10->mUnk_10)[v7] = 2;
                     }
                     v1 = 1;
                 }
                 break;
             case 1:
-                v16 = b4[v7];
-                v17 = b12[v7];
-                v18 = (&v10->mUnk_36c4->mUnk_00)[v7];
-                v19 = v16 >> 1;
-                if (v18 < v17 + (v16 >> 1) + 3) {
+                v14 = b4[v7];
+                v13 = b12[v7];
+                v15 = (&v10->mUnk_36c4->mUnk_00)[v7];
+                v19 = v14 >> 1;
+                if (v15 < v13 + (v14 >> 1) + 3) {
                     if (a0 != 0) {
-                        *v11 = v8;
+                        (&v10->mUnk_10)[v7] = v8;
                     }
                     v1 = 1;
-                } else if (v18 >= v17 + (v16 + v19) - 3) {
+                } else if (v15 >= v13 + (v14 + v19) - 3) {
                     if (a0 != 0) {
-                        *v11 = 2;
+                        (&v10->mUnk_10)[v7] = 2;
                     }
                     v1 = 1;
                 }
                 break;
             case 2:
-                v20 = b12[v7];
-                v21 = b4[v7];
-                v22 = (&v10->mUnk_36c4->mUnk_00)[v7];
-                if (v22 < v20 + (v21 >> 1) + 3) {
+                v13 = b12[v7];
+                v14 = b4[v7];
+                v15 = (&v10->mUnk_36c4->mUnk_00)[v7];
+                if (v15 < v13 + (v14 >> 1) + 3) {
                     if (a0 != 0) {
-                        *v11 = v9;
+                        (&v10->mUnk_10)[v7] = v9;
                     }
                     v1 = 1;
-                } else if (v22 < v21 + v20 + 3) {
+                } else if (v15 < v14 + v13 + 3) {
                     if (a0 != 0) {
-                        *v11 = 1;
+                        (&v10->mUnk_10)[v7] = 1;
                     }
                     v1 = 1;
                 }
@@ -333,59 +325,41 @@ void func_ov004_02160aec(void) {
     NNS_GfdRegisterNewVramTransferTask(0x19, 0, data_ov004_0216e3c0->mUnk_36c4->mUnk_264, 0x2000);
 }
 
-// non-matching: size: 16 bytes larger (0x13c vs 0x12c); 50 words differ (first +0x10)
-s32 func_ov004_021609c0(u8 a0, u8 a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    struct Unkov004_0216e3c0B *v11;
-    s32 v12;
-    s32 v13;
-
-    v1 = a1 - 0x20;
-    v2 = a0 - 0x20;
-    v3 = (v2 + (v1 << 5) << 1) + 0x1800;
-    v4 = a0 + (a1 << 5) << 1;
-    v5 = (a0 + (v1 << 5) << 1) + 0x1000;
-    v6 = (v2 + (a1 << 5) << 1) + 0x800;
-    v7 = -1;
-    v8 = 1;
-    v9 = 5;
-    do {
-        v10 = a0 < 0x20 ? a1 < 0x20 ? v4 : v5 : a1 < 0x20 ? v6 : v3;
-        v11 = data_ov004_0216e3c0;
-        if ((v11->mUnk_c1a[6][v8] & 0x3ff) == (*(u16 *) (G2S_GetBG2ScrPtr() + v10) & 0x3ff)) {
-            v12 = v8 << 0x18;
-            v8 = 5;
-            v7 = v12 >> 0x18;
-        }
-        v8++;
-    } while (v8 < 5);
-    if (v7 == -1) {
-        return 1;
-    }
-    v13 = 0;
-    do {
-        if (v7 == v11->mUnk_12da[v13].mUnk_02 && a0 == v11->mUnk_12da[v13].mUnk_00 &&
-            a1 == v11->mUnk_12da[v13].mUnk_01) {
-            return 0;
-        }
-        v13++;
-    } while (v13 < 5);
-    return 1;
-}
-
 static inline s32 func_ov004_02160654_inline(u32 a0, u32 a1) {
     return a0 < 0x20   ? a1 < 0x20 ? a0 + (a1 << 5) << 1 : (a0 + (a1 - 0x20 << 5) << 1) + 0x1000
            : a1 < 0x20 ? (a0 - 0x20 + (a1 << 5) << 1) + 0x800
                        : (a0 - 0x20 + (a1 - 0x20 << 5) << 1) + 0x1800;
+}
+
+// non-matching: regs, order: the inlined offset in r8 and v8 in r6 vs r6 and r8; the two halfwords of the compare in
+// r3, r2 vs r2, r3
+s32 func_ov004_021609c0(u8 a0, u8 a1) {
+    s32 v7;
+    s32 v8;
+    s32 v13;
+    s32 v10;
+    u16 v1;
+
+    v7 = -1;
+    for (v8 = 1; v8 < 5; v8++) {
+        v10 = func_ov004_02160654_inline(a0, a1);
+        v1 = *(u16 *) ((u8 *) G2S_GetBG2ScrPtr() + v10);
+
+        if ((data_ov004_0216e3c0->mUnk_c1a[6][v8] & 0x3ff) == (v1 & 0x3ff)) {
+            v7 = (s8) v8;
+            v8 = 5;
+        }
+    }
+    if (v7 != -1) {
+        for (v13 = 0; v13 < 5; v13++) {
+            if (v7 == data_ov004_0216e3c0->mUnk_12da[v13].mUnk_02 &&
+                a0 == data_ov004_0216e3c0->mUnk_12da[v13].mUnk_00 &&
+                a1 == data_ov004_0216e3c0->mUnk_12da[v13].mUnk_01) {
+                return 0;
+            }
+        }
+    }
+    return 1;
 }
 
 static inline s32 func_ov004_02160654_inline2(u16 a0) {
@@ -400,13 +374,11 @@ static inline s32 func_ov004_02160654_inline2(u16 a0) {
 }
 
 static inline void func_ov004_02160654_inline3(u16 a0, s32 a1) {
-    s32 v1 = a1 >> 1;
+    u32 v1 = a1 >> 1;
 
     ((u16 *) &data_ov004_0216e3c0->mUnk_36c4->mUnk_264)[v1] = a0;
 }
 
-// non-matching: size: the and at +0x10c: ip vs lr; ldrb at +0x12c: lr vs r3; mla at +0x13c: r3 vs ip; bic at
-// +0x200, +0x28c, +0x324 vs asr; from +0x304: sub then mla vs mla by v2; 4 bytes smaller
 s32 func_ov004_02160654(s32 a0, s32 a1, s32 a2) {
     struct Unkov004_02160654 b0 = data_ov004_0216e0f0;
     s32 v2;
@@ -420,7 +392,7 @@ s32 func_ov004_02160654(s32 a0, s32 a1, s32 a2) {
         return 0;
     }
     for (i = 1; i < 10; i++) {
-        s32 v3 = data_ov004_0216dde8.mUnk_00[i];
+        u8 v3 = data_ov004_0216dde8.mUnk_00[i];
 
         for (k = 0; k < v3; k++) {
             if (((i == 1 || i == 6) && (v1 & 0x3ff) == (data_ov004_0216e3c0->mUnk_c1a[i][k] & 0x3ff)) ||
@@ -438,7 +410,7 @@ s32 func_ov004_02160654(s32 a0, s32 a1, s32 a2) {
     } else if (v2 == 6) {
         func_ov004_02160654_inline3(data_ov004_0216e3c0->mUnk_c18, func_ov004_02160654_inline(a0, a1));
     } else {
-        func_ov004_02160654_inline3(data_ov004_0216e3c0->mUnk_be0[b0.mUnk_00[v2 - 2][a2]],
+        func_ov004_02160654_inline3(data_ov004_0216e3c0->mUnk_be0[(b0.mUnk_00 - 2)[v2][a2]],
                                     func_ov004_02160654_inline(a0, a1));
     }
     return 1;

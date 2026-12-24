@@ -7,8 +7,6 @@
 #include "main/code_020fbab8.h"
 #include "ov004/code_0215a0a0_ov004.h"
 
-// non-matching: size, frame: ldrb at +0x64: r5 vs r2; subgt, addgt, ldrbgt from +0x68 vs one ldrbgt; cmp at +0x74,
-// +0x94: r5 vs r2; 8 bytes larger
 void func_ov004_0215b5a4(void) {
     struct Unkov004_0216df5cB b0 = data_ov004_0216dfac;
     u32 v4;
@@ -25,7 +23,7 @@ void func_ov004_0215b5a4(void) {
             v5 = v1->mUnk_2264;
             v4 = v1->mUnk_0c[v5][0];
             if (v5 > 0) {
-                v3 = v1->mUnk_0c[v5 - 1][0];
+                v3 = (v1->mUnk_0c - 1)[v5][0];
             }
             if (v4 > v3) {
                 v1->mUnk_2317 = 0;
@@ -113,7 +111,6 @@ s32 func_ov004_0215b44c(void) {
     return v6;
 }
 
-// non-matching: size: 4 bytes smaller (0x208 vs 0x20c); 30 words differ (first +0x104)
 void func_ov004_0215b240(void) {
     s32 v1;
     struct Unkov004_0215b240Z *v2;
@@ -125,7 +122,6 @@ void func_ov004_0215b240(void) {
     struct Unkov004_0215b5a4 *v8;
     struct Unkov004_0216e3c0B *v9;
     s32 v10;
-    struct Unkov004_0215b240Y *v11;
     s32 v12;
     struct Unkov004_0216e3c0B *v13;
     struct Unkov004_0215b5a4 *v14;
@@ -160,12 +156,11 @@ void func_ov004_0215b240(void) {
         v1++;
     } while (v1 < 4);
     v10 = 0;
-    v11 = &b24;
     v12 = 0;
     do {
         v13 = data_ov004_0216e3c0;
         if (v13->mUnk_36c4->mUnk_2285[v10] != -1) {
-            v11->mUnk_00 = data_ov004_0216df5c.mUnk_00;
+            b24.mUnk_00 = data_ov004_0216df5c.mUnk_00;
             v14 = v13->mUnk_36c4;
             v15 = 2;
             b24.mUnk_00.mUnk_06 = (v14->mUnk_2275[v10].mUnk_00 << 3) - v14->mUnk_02 + 4;
@@ -176,7 +171,8 @@ void func_ov004_0215b240(void) {
                 if (v17 == 2) {
                     v15 = 3;
                 }
-                func_020fbe04(v13->mUnk_33d8, (s32) v13->mUnk_33d4, data_02159e74->mUnk_10, v11, v12, v15);
+                func_020fbe04(data_ov004_0216e3c0->mUnk_33d8, (s32) data_ov004_0216e3c0->mUnk_33d4,
+                              data_02159e74->mUnk_10, &b24, v12, v15);
             }
         }
         v10++;

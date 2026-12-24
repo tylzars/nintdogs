@@ -249,7 +249,6 @@ void func_0210ebdc(struct Unk0210ebdc *a0) {
     a0->mUnk_4c = (s16) ((s16) v1 * (s16) 6);
 }
 
-// non-matching: size: 4 bytes larger (0xc4 vs 0xc0); 14 words differ (first +0x8)
 void func_0210eb1c(struct Unk0210eb1c *a0) {
     struct Unk0215a070 *v1;
     struct Unk0210eb1cB *v2;
@@ -260,19 +259,18 @@ void func_0210eb1c(struct Unk0210eb1c *a0) {
 
     v1 = data_0215a070;
     v2 = a0->mUnk_214;
+    v3 = v2->mUnk_1c;
     if (v1) {
         v1 = v1->mUnk_00.mUnk_00;
-    }
-    v3 = v2->mUnk_1c;
-    if (!v1) {
+    } else {
         v1 = 0;
     }
     func_02081174((s32) v1, (s32) v3);
     v4 = 0;
     v2->mUnk_1c = v4;
     data_0215a064.mUnk_00 = a0->mUnk_bc;
-    v5 = data_0215a070;
     data_0215a060 = v2->mUnk_0c >> 5;
+    v5 = data_0215a070;
     if (v5) {
         v4 = v5->mUnk_00.mUnk_00;
     }

@@ -6,12 +6,10 @@
 #include "code_02087670.h"
 #include "code_02087708.h"
 
-// non-matching: regs, sched: 17 words differ (first +0x3c)
 s32 func_0207e154(void *a0, u8 *a1, NNSiFndArchiveHeader *a2) {
     s32 v1;
     s32 v2;
     s32 v3;
-    s32 v4;
     s32 v5;
     s32 v6;
     s32 v7;
@@ -23,16 +21,17 @@ s32 func_0207e154(void *a0, u8 *a1, NNSiFndArchiveHeader *a2) {
     if (ArchiveHeaderMatches(a2) == 0) {
         return v1;
     }
-    v4 = *(u16 *) ((u8 *) a2 + 0xe);
     v5 = 0;
     v6 = (s32) a2 + *(u16 *) ((u8 *) a2 + 0xc);
-    if (v4 > 0) {
+    if ((s32) (*(u16 *) ((u8 *) a2 + 0xe)) > 0) {
         do {
             v7 = *(s32 *) ((u8 *) v6);
             switch (v7) {
                 default:
-                    if (v7 == 0x464e5442) {
-                        v2 = v6;
+                    switch (v7) {
+                        case 0x464e5442:
+                            v2 = v6;
+                            break;
                     }
                     break;
                 case 0x46415442:
@@ -44,7 +43,7 @@ s32 func_0207e154(void *a0, u8 *a1, NNSiFndArchiveHeader *a2) {
             }
             v5++;
             v6 += *(s32 *) ((u8 *) v6 + 4);
-        } while (v5 < v4);
+        } while (v5 < (*(u16 *) ((u8 *) a2 + 0xe)));
     }
     InitArchive(a0);
     *(s32 *) ((u8 *) a0 + 0x50) = (s32) a2;

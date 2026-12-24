@@ -215,7 +215,6 @@ void func_ov004_02166d78(struct Unk0200cf88 *a0) {
     func_0203e5e8(a0, 0x4b8);
 }
 
-// non-matching: regs, order: 33 words differ (first +0x28)
 s32 func_ov004_02166cac(void *a0, struct Unk021249c8 *a1, s32 a2, s32 a3) {
     s32 v1;
     s32 v2;
@@ -224,21 +223,21 @@ s32 func_ov004_02166cac(void *a0, struct Unk021249c8 *a1, s32 a2, s32 a3) {
     if (!a1) {
         return 0;
     }
-    if (a1->mUnk_8c.mUnk_0a != 0x14) {
-        v1 = a3 + 0x1000;
-        v2 = func_02028114(a0);
-        v3 = ((s64) v1 * v2 + 0x800) >> 12;
-        if (a2 > (s32) (((s64) v3 * v3 + 0x800) >> 12)) {
-            func_0203e5e8(a0, 0x4c2);
-            return 1;
+    if (a1->mUnk_8c.mUnk_0a == 0x14) {
+        if (a2 >= func_02028114(a0) << 2) {
+            return 0;
         }
-        func_0203e5e8(a0, 0x4c0);
+        func_0203e5e8(a0, 0x4c3);
         return 1;
     }
-    if (a2 >= func_02028114(a0) << 2) {
-        return 0;
+    v1 = a3 + 0x1000;
+    v2 = func_02028114(a0);
+    v3 = (s32) (((s64) v1 * v2 + 0x800) >> 12);
+    if (a2 > (s32) (((s64) v3 * v3 + 0x800) >> 12)) {
+        func_0203e5e8(a0, 0x4c2);
+        return 1;
     }
-    func_0203e5e8(a0, 0x4c3);
+    func_0203e5e8(a0, 0x4c0);
     return 1;
 }
 

@@ -22,12 +22,11 @@ void func_0205846c(struct Unk02025bfc *a0) {
     func_020254dc(a0);
 }
 
-// non-matching: size: 4 bytes smaller (0x60 vs 0x64); 11 words differ (first +0x18)
 s32 func_02058408(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1) {
-    if (func_02039268(a0) != 0 || !a1) {
-        return 0;
+    if (func_02039268(a0) == 0 && a1 != 0) {
+        a0->mUnk_8a = func_020276f8(a1);
+        func_0203e5e8(a0, 0x303);
+        return 1;
     }
-    a0->mUnk_8a = func_020276f8(a1);
-    func_0203e5e8(a0, 0x303);
-    return 1;
+    return 0;
 }

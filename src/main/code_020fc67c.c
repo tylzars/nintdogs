@@ -9,13 +9,12 @@
 #include "main/code_020fda08.h"
 #include "main/code_02102570.h"
 
-// non-matching: regs, order: 62 words differ (first +0x18)
 void func_020fcc54(struct Unk020fd7f4 *a0, s32 a1, s32 a2) {
-    struct Unk020fda08 *v1;
     s32 v2;
     s32 v3;
     s32 v4;
     s32 v5;
+    struct Unk020fda08 *v1;
     struct Unk020fc804 *v6;
     s32 v7;
 
@@ -101,42 +100,41 @@ void func_020fcc54(struct Unk020fd7f4 *a0, s32 a1, s32 a2) {
             }
         }
     }
-    if (v1->mUnk_08 == 0) {
-        if (func_021028e4(2, 0x41, a1, a2) != 0x41) {
-            return;
+    if (v1->mUnk_08 != 0) {
+        switch (v2) {
+            default:
+                return;
+            case 0x3a:
+                func_020f4e80();
+                a0->mUnk_00 = 2;
+                func_02102df4(2, 5, 2, 2);
+                func_02102df4(2, 7, 2, 2);
+                a0->mUnk_870 = 5;
+                return;
+            case 0x3b:
+                func_020f4e90();
+                a0->mUnk_00 = 3;
+                func_02102df4(2, 6, 2, 2);
+                func_02102df4(2, 8, 2, 2);
+                a0->mUnk_870 = 5;
+                return;
         }
-        func_020f4e90();
-        a0->mUnk_00 = 3;
-        func_02102df4(2, 9, 2, 2);
-        func_02102df4(2, 0xa, 2, 2);
-        a0->mUnk_870 = 5;
         return;
     }
-    switch (v2) {
-        default:
-            return;
-        case 0x3a:
-            func_020f4e80();
-            a0->mUnk_00 = 2;
-            func_02102df4(2, 5, 2, 2);
-            func_02102df4(2, 7, 2, 2);
-            a0->mUnk_870 = 5;
-            return;
-        case 0x3b:
-            func_020f4e90();
-            a0->mUnk_00 = 3;
-            func_02102df4(2, 6, 2, 2);
-            func_02102df4(2, 8, 2, 2);
-            a0->mUnk_870 = 5;
-            return;
+    if (func_021028e4(2, 0x41, a1, a2) != 0x41) {
+        return;
     }
+    func_020f4e90();
+    a0->mUnk_00 = 3;
+    func_02102df4(2, 9, 2, 2);
+    func_02102df4(2, 0xa, 2, 2);
+    a0->mUnk_870 = 5;
 }
 
-// non-matching: regs, order: 63 words differ (first +0x18)
 void func_020fc804(struct Unk020fd7f4 *a0, s32 a1, s32 a2) {
-    struct Unk020fda08 *v1;
     s32 v2;
     s32 v3;
+    struct Unk020fda08 *v1;
     s32 v4;
     struct Unk020fc804 *v5;
     s32 v6;
@@ -247,38 +245,37 @@ void func_020fc804(struct Unk020fd7f4 *a0, s32 a1, s32 a2) {
             }
             break;
     }
-    if (v1->mUnk_08 == 0) {
-        if (func_021028e4(2, 0x38, a1, a2) != 0x38) {
-            return;
+    if (v1->mUnk_08 != 0) {
+        switch (v2) {
+            default:
+                return;
+            case 0x31:
+                func_020f4e80();
+                a0->mUnk_00 = 2;
+                func_02102df4(2, 5, 2, 2);
+                func_02102df4(2, 7, 2, 2);
+                a0->mUnk_870 = 5;
+                return;
+            case 0x32:
+                func_020f4e90();
+                a0->mUnk_00 = 3;
+                func_02102df4(2, 6, 2, 2);
+                func_02102df4(2, 8, 2, 2);
+                a0->mUnk_870 = 5;
+                return;
         }
-        func_020f4e90();
-        a0->mUnk_00 = 3;
-        func_02102df4(2, 9, 2, 2);
-        func_02102df4(2, 0xa, 2, 2);
-        a0->mUnk_870 = 5;
         return;
     }
-    switch (v2) {
-        default:
-            return;
-        case 0x31:
-            func_020f4e80();
-            a0->mUnk_00 = 2;
-            func_02102df4(2, 5, 2, 2);
-            func_02102df4(2, 7, 2, 2);
-            a0->mUnk_870 = 5;
-            return;
-        case 0x32:
-            func_020f4e90();
-            a0->mUnk_00 = 3;
-            func_02102df4(2, 6, 2, 2);
-            func_02102df4(2, 8, 2, 2);
-            a0->mUnk_870 = 5;
-            return;
+    if (func_021028e4(2, 0x38, a1, a2) != 0x38) {
+        return;
     }
+    func_020f4e90();
+    a0->mUnk_00 = 3;
+    func_02102df4(2, 9, 2, 2);
+    func_02102df4(2, 0xa, 2, 2);
+    a0->mUnk_870 = 5;
 }
 
-// non-matching: order: 1 word differs (first +0x11c)
 void func_020fc67c(struct Unk020fd7f4 *a0, s32 a1, s32 a2) {
     struct Unk020fc804 *v1;
     s32 v2;
@@ -330,21 +327,19 @@ void func_020fc67c(struct Unk020fd7f4 *a0, s32 a1, s32 a2) {
     }
     v10 = v7->mUnk_00;
     switch (v10) {
-        case 5:
-        case 6:
-        case 7:
-            break;
         case 0:
         case 1:
         case 2:
-            func_020fc804(a0, v8, v9);
-            return;
+            func_020fc804((struct Unk020fd7f4 *) a0, v8, v9);
+            break;
         case 3:
         case 4:
-            func_020fcfac(a0, v8, v9);
-            return;
-        default:
-            return;
+            func_020fcfac((struct Unk020fd7f4 *) a0, v8, v9);
+            break;
+        case 5:
+        case 6:
+        case 7:
+            func_020fcc54((struct Unk020fd7f4 *) a0, v8, v9);
+            break;
     }
-    func_020fcc54(a0, v8, v9);
 }

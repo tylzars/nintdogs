@@ -34,17 +34,15 @@ void func_020fd940(s32 *a0) {
     *a0 = 1;
 }
 
-// non-matching: regs: 6 words differ (first +0x40)
 void func_020fd7f4(struct Unk020fd7f4 *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
+    s32 v6;
     s32 v4;
     s32 v5;
-    s32 v6;
     s32 v7;
     s32 v8;
-    s32 v9;
     s32 v10;
     s32 v11;
     s32 v12;
@@ -61,12 +59,11 @@ void func_020fd7f4(struct Unk020fd7f4 *a0) {
         v7 = 2;
         v8 = (v1 << 4) + 5;
         do {
-            v9 = data_02145394[v5];
-            if (v9 == 0) {
+            if (data_02145394[v5] == 0) {
                 v1 = 2;
                 break;
             }
-            func_020f2038(v2, a0->mUnk_10, v7, v8, v9, 1);
+            func_020f2038(v2, a0->mUnk_10, v7, v8, data_02145394[v5], 1);
             v6++;
             v5++;
             v7 += 0x10;
@@ -127,12 +124,10 @@ void func_020fd6e4(struct Unk020fd7f4 *a0, s32 a1, s32 a2) {
     v2->mUnk_00 = 1;
 }
 
-// non-matching: regs, order: 35 words differ (first +0x50)
 void func_020fd5f4(struct Unk020fd7f4 *a0) {
     s32 v1;
     struct Unk020fc804 *v2;
     s32 v3;
-    s32 v4;
     s32 v5;
     s32 v6;
     s32 v7;
@@ -151,27 +146,26 @@ void func_020fd5f4(struct Unk020fd7f4 *a0) {
         v3++;
         v2++;
     } while (v3 < 0xa);
-    v4 = a0->mUnk_30;
     v5 = a0->mUnk_874 - 1;
-    if (v4 >= v5) {
-        if (v4 != v5) {
+    if (a0->mUnk_30 < v5) {
+        v7 = a0->mUnk_0c;
+        if (v7 == 0) {
             return;
         }
-        v6 = a0->mUnk_0c;
-        if (v6 == 0) {
-            return;
-        }
-        data_02145394[v4 - 1] = v6;
+        data_02145394[a0->mUnk_30] = v7;
+        data_02145394[a0->mUnk_30 + 1] = 0;
+        a0->mUnk_30 = a0->mUnk_30 + 1;
         func_020fd7f4(a0);
         return;
     }
-    v7 = a0->mUnk_0c;
-    if (v7 == 0) {
+    if (a0->mUnk_30 != v5) {
         return;
     }
-    data_02145394[v4] = v7;
-    data_02145394[a0->mUnk_30 + 1] = 0;
-    a0->mUnk_30 = a0->mUnk_30 + 1;
+    v6 = a0->mUnk_0c;
+    if (v6 == 0) {
+        return;
+    }
+    data_02145394[a0->mUnk_30 - 1] = v6;
     func_020fd7f4(a0);
 }
 

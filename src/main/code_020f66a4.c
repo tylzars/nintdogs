@@ -113,7 +113,6 @@ void func_020f6a4c(s32 *a0) {
     }
 }
 
-// non-matching: size: 8 bytes larger (0x58 vs 0x50); 3 words differ (first +0x2c)
 struct Unk020f66a4 *func_020f69fc(struct Unk020f66a4 *a0) {
     u32 v1;
 
@@ -129,7 +128,7 @@ struct Unk020f66a4 *func_020f69fc(struct Unk020f66a4 *a0) {
     a0->mUnk_20 = v1;
     a0->mUnk_24 = v1;
     a0->mUnk_34 = v1;
-    a0->mUnk_38 = -1;
+    *(s16 *) &a0->mUnk_38 = -1;
     do {
         a0->mUnk_28[v1] = -1;
         v1++;

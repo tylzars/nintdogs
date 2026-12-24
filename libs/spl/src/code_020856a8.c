@@ -4,7 +4,6 @@
 #include "code_02083d2c.h"
 #include "vector_by_matrix_multiply.h"
 
-// non-matching: order: 3 words differ (first +0x58)
 void func_0208599c(struct Unk0208599c *a0, struct Unk0208599cB *a1, struct Unk0208599cC *a2) {
     u32 v1;
     s32 v2;
@@ -19,15 +18,15 @@ void func_0208599c(struct Unk0208599c *a0, struct Unk0208599cB *a1, struct Unk02
     v1 = gSplRandomState * 0x5eedf715 + 0x1b0cb173;
     gSplRandomState = v1;
     v2 = a0->mUnk_00;
-    a2->mUnk_00 = a2->mUnk_00 + (v2 * (v1 >> 0x17) - (v2 << 8) >> 8);
+    a2->mUnk_00 = a2->mUnk_00 + ((s32) (v2 * (v1 >> 0x17) - (v2 << 8)) >> 8);
     v3 = gSplRandomState * 0x5eedf715 + 0x1b0cb173;
     gSplRandomState = v3;
     v4 = a0->mUnk_02;
-    a2->mUnk_04 = a2->mUnk_04 + (v4 * (v3 >> 0x17) - (v4 << 8) >> 8);
+    a2->mUnk_04 = a2->mUnk_04 + ((s32) (v4 * (v3 >> 0x17) - (v4 << 8)) >> 8);
     v5 = gSplRandomState * 0x5eedf715 + 0x1b0cb173;
     gSplRandomState = v5;
     v6 = a0->mUnk_04;
-    a2->mUnk_08 = a2->mUnk_08 + (v6 * (v5 >> 0x17) - (v6 << 8) >> 8);
+    a2->mUnk_08 = a2->mUnk_08 + ((s32) (v6 * (v5 >> 0x17) - (v6 << 8)) >> 8);
 }
 
 void func_02085918(struct Unk02085918 *a0, struct Unk02085918B *a1, struct Unk02085918C *a2) {
@@ -69,7 +68,6 @@ void func_02085840(struct Unk02085840 *a0, s32 a1) {
     MTX_MultVec33(v8, (MtxFx33 *) b0, v8);
 }
 
-// non-matching: order: 2 words differ (first +0x28)
 void func_0208573c(struct Unk0208573c *a0, struct Unk0208573cB *a1) {
     s32 v9;
     s32 v8;
@@ -88,41 +86,30 @@ void func_0208573c(struct Unk0208573c *a0, struct Unk0208573cB *a1) {
         case 0:
             v2 = a0->mUnk_00;
             v3 = a1->mUnk_0c;
-            if (v3 < v2) {
-                if (v3 + a1->mUnk_18 > v2) {
-                    a1->mUnk_2e = a1->mUnk_2c;
-                    return;
-                }
-                if (v3 < v2) {
-                    return;
-                }
+            if (v3 < v2 && v3 + a1->mUnk_18 > v2) {
+                a1->mUnk_2e = a1->mUnk_2c;
+                return;
             }
-            if (v3 + a1->mUnk_18 < v2) {
+            if (v3 >= v2 && v3 + a1->mUnk_18 < v2) {
                 a1->mUnk_2e = a1->mUnk_2c;
             }
             return;
         case 1:
             v4 = a0->mUnk_00;
             v5 = a1->mUnk_0c;
-            if (v5 < v4) {
-                if (v5 + a1->mUnk_18 > v4) {
-                    a1->mUnk_18 = v4 - v5;
-                    v6 = a1->mUnk_24;
-                    v7 = a0->mUnk_04;
-                    a1->mUnk_24 = -(s32) (((s64) v6 * v7 + 0x800) >> 12);
-                    return;
-                }
-                if (v5 < v4) {
-                    return;
-                }
-            }
-            if (v5 + a1->mUnk_18 >= v4) {
+            if (v5 < v4 && v5 + a1->mUnk_18 > v4) {
+                a1->mUnk_18 = v4 - v5;
+                v6 = a1->mUnk_24;
+                v7 = a0->mUnk_04;
+                a1->mUnk_24 = -(s32) (((s64) v6 * v7 + 0x800) >> 12);
                 return;
             }
-            a1->mUnk_18 = v4 - v5;
-            v8 = a1->mUnk_24;
-            v9 = a0->mUnk_04;
-            a1->mUnk_24 = -(s32) (((s64) v8 * v9 + 0x800) >> 12);
+            if (v5 >= v4 && v5 + a1->mUnk_18 < v4) {
+                a1->mUnk_18 = v4 - v5;
+                v8 = a1->mUnk_24;
+                v9 = a0->mUnk_04;
+                a1->mUnk_24 = -(s32) (((s64) v8 * v9 + 0x800) >> 12);
+            }
             return;
     }
 }

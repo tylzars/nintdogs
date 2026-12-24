@@ -365,27 +365,23 @@ u16 *func_020e5f6c(s32 a0, s32 a1) {
     return v1;
 }
 
-// non-matching: order: 17 words differ (first +0x40)
 void func_020e5eb4(struct Unk0203b934_108 *a0) {
-    s32 v1;
-
-    v1 = a0->mUnk_2e;
-    switch (v1) {
+    switch (a0->mUnk_2e) {
         case 0:
             func_020dec84(a0);
             return;
         case 1:
-            if (func_ov004_0215a91c() == 0) {
-                if (func_ov004_0215ab08() != 0) {
-                    return;
-                }
-                a0->mUnk_2e = 2;
-                a0->mUnk_30 = 0;
-                a0->mUnk_100 = 7;
+            if (func_ov004_0215a91c() != 0) {
+                func_020decd0(a0, 0x29);
+                func_020dec04(a0, 1);
                 return;
             }
-            func_020decd0(a0, 0x29);
-            func_020dec04(a0, 1);
+            if (func_ov004_0215ab08() != 0) {
+                return;
+            }
+            a0->mUnk_2e = 2;
+            a0->mUnk_30 = 0;
+            a0->mUnk_100 = 7;
             return;
         case 4:
             if (func_020deb98(a0) == 0) {

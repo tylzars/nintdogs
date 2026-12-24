@@ -202,7 +202,6 @@ void func_02122d50(void) {}
 
 void func_02122d4c(void) {}
 
-// non-matching: size, frame: 12 bytes larger (0x360 vs 0x354); 40 words differ (first +0x10)
 void func_021229f8(struct Unk021229f8 *a0) {
     s32 v1;
     s16 *v2;
@@ -242,11 +241,10 @@ void func_021229f8(struct Unk021229f8 *a0) {
             v5 = a0->mUnk_18;
             if (v5 >= 0x10000) {
                 a0->mUnk_18 = 0x10000;
-            }
-            v6 = a0->mUnk_20;
-            if (v5 < 0x10000) {
+            } else {
                 v4 = 0;
             }
+            v6 = a0->mUnk_20;
             a0->mUnk_20 = v6 - 0xa000;
             if (a0->mUnk_20 <= 0) {
                 a0->mUnk_20 = 0;
@@ -286,15 +284,14 @@ void func_021229f8(struct Unk021229f8 *a0) {
             break;
         case 3:
             v11 = 1;
-            a0->mUnk_18 = a0->mUnk_18 - 0x2aaa;
+            a0->mUnk_18 -= 0x2aaa;
             v12 = a0->mUnk_18;
             if (v12 <= 0) {
                 a0->mUnk_18 = 0;
-            }
-            v13 = a0->mUnk_20;
-            if (v12 > 0) {
+            } else {
                 v11 = 0;
             }
+            v13 = a0->mUnk_20;
             a0->mUnk_20 = v13 + 0xa000;
             if (a0->mUnk_20 >= 0x3c000) {
                 a0->mUnk_20 = 0x3c000;
@@ -307,7 +304,7 @@ void func_021229f8(struct Unk021229f8 *a0) {
             break;
         case 4:
             v14 = 1;
-            a0->mUnk_10 = a0->mUnk_10 - 0x1999;
+            a0->mUnk_10 -= 0x1999;
             if (a0->mUnk_10 <= 0) {
                 a0->mUnk_10 = 0;
             } else {

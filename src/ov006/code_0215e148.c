@@ -5,7 +5,6 @@
 #include "code_02034b38.h"
 #include "code_0203de80.h"
 
-// non-matching: order: 4 words differ (first +0x70)
 void func_ov006_0215e148(struct Unk02025bfc *a0) {
     s32 v1;
     struct Unk0214da84 *v2;
@@ -63,8 +62,6 @@ void func_ov006_0215e148(struct Unk02025bfc *a0) {
                     a0->mUnk_93 = 0;
                     a0->mUnk_97 = 1;
                     return;
-                default:
-                    return;
             }
             break;
         case 2:
@@ -100,8 +97,6 @@ void func_ov006_0215e148(struct Unk02025bfc *a0) {
                     func_02026b9c(a0);
                     a0->mUnk_93 = 3;
                     a0->mUnk_97 = 2;
-                    return;
-                default:
                     return;
             }
             break;
@@ -139,8 +134,6 @@ void func_ov006_0215e148(struct Unk02025bfc *a0) {
                     a0->mUnk_93 = 2;
                     a0->mUnk_97 = 2;
                     return;
-                default:
-                    return;
             }
             break;
         case 1:
@@ -177,8 +170,6 @@ void func_ov006_0215e148(struct Unk02025bfc *a0) {
                     a0->mUnk_93 = 2;
                     a0->mUnk_97 = 0;
                     return;
-                default:
-                    return;
             }
             break;
         case 4:
@@ -187,8 +178,6 @@ void func_ov006_0215e148(struct Unk02025bfc *a0) {
             v14->mUnk_00 = v15;
             v16 = (u32) (v15 << 0x10) >> 0x1d;
             switch (v16) {
-                default:
-                    return;
                 case 0:
                     func_0203e5ac((struct Unk0202644c *) a0, 0, 0);
                     func_0203e5ac((struct Unk0202644c *) a0, 3, 0);
@@ -212,7 +201,5 @@ void func_ov006_0215e148(struct Unk02025bfc *a0) {
                     return;
             }
             break;
-        default:
-            return;
     }
 }

@@ -454,7 +454,6 @@ struct Unk020dc008 *func_020e2b64(struct Unk0207d42cB **a0) {
     return v1;
 }
 
-// non-matching: size: 12 bytes smaller (0xc4 vs 0xd0); 17 words differ (first +0x20)
 void func_020e2a94(struct Unk0203b934_108 *a0) {
     s32 v1;
     s32 v2;
@@ -472,17 +471,19 @@ void func_020e2a94(struct Unk0203b934_108 *a0) {
                 return;
             }
             v2 = func_020f86dc();
-            if (v2 == 1) {
-                v3 = data_02159e94;
-                v3->mUnk_20 = v3->mUnk_20 | 2;
-                func_020decd0(a0, 4);
-                func_020dec04(a0, 0);
-                func_020f8720();
-                func_0208df28(0x4c);
-                return;
-            }
-            if (v2 == 2) {
-                return;
+            switch (v2) {
+                case 1:
+                    v3 = data_02159e94;
+                    v3->mUnk_20 = v3->mUnk_20 | 2;
+                    func_020decd0(a0, 4);
+                    func_020dec04(a0, 0);
+                    func_020f8720();
+                    func_0208df28(0x4c);
+                    return;
+                case 2:
+                    return;
+                case 3:
+                    break;
             }
             return;
         case 4:

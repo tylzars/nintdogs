@@ -306,24 +306,19 @@ u16 *func_020cb2b0(struct Unk02085e88 *a0, u16 *a1, s32 *a2, s32 a3, s32 (*a4)()
     return v24;
 }
 
-// non-matching: frame, regs, order: 21 words differ (first +0x0)
 s32 func_020cb244(struct Unk02085e88 *a0, u16 *a1, s32 a2, void (*a3)()) {
     s32 v1;
-    s32 *v2;
     s32 v3;
-    s32 v4;
     s32 b8;
 
     v1 = 0;
     b8 = v1;
     if (a1) {
-        v2 = &b8;
         v3 = 0;
         do {
-            v4 = b8;
-            a1 = func_020cb2b0(a0, a1, v2, a2, (s32(*)()) a3, v3);
-            if (v1 < v4) {
-                v1 = v4;
+            a1 = func_020cb2b0(a0, a1, &b8, a2, (s32(*)()) a3, v3);
+            if (v1 < b8) {
+                v1 = b8;
             }
         } while (a1);
     }
