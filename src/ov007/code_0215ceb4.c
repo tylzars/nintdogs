@@ -60,14 +60,14 @@ static inline u32 func_ov007_0215cf8c_inline(s32 a0) {
     return v1;
 }
 
-const struct Unkov007_0215bf84 data_ov007_0215e380 = {
-    data_ov007_0215e848, 0x70, 0x58, 0x40, 0, 1, 1, 0, 0, 0xc8, {0}, 0x200, 0x200};
+const ParentParameter data_ov007_0215e380 = {
+    &data_ov007_0215e848, 0x70, {0}, 0x400058, 0, 1, 1, 0, 0, 0, 0xc8, {0}, 0, 0x200, 0x200};
 
 void func_ov007_0215cf8c(void *a0, struct Unkov007_0215e8c8B *a1, s32 a2) {
     struct Unkov007_0215e7fcB *v1;
     s32 v2;
 
-    func_ov007_0215bf84(a0, (struct Unkov007_0215bf84 *) &data_ov007_0215e380);
+    func_ov007_0215bf84(a0, (ParentParameter *) &data_ov007_0215e380);
     v1 = func_020038a8(a0, 0x134);
     data_ov007_0215e7fc = v1;
     v1->mUnk_120 = a1;

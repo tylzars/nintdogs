@@ -13,7 +13,7 @@
 
 struct Unkov028_0215c030 *data_ov028_0215c030;
 
-void func_ov028_0215be08(s32 *a0, struct Unkov028_0215be08 *a1) {
+void func_ov028_0215be08(s32 *a0, ParentParameter *a1) {
     struct Unkov028_0215c030 *v1;
     s32 v2;
     s32 v3;
@@ -27,15 +27,15 @@ void func_ov028_0215be08(s32 *a0, struct Unkov028_0215be08 *a1) {
     data_ov028_0215c030->mUnk_30 = 0;
     data_ov028_0215c030->mUnk_14 = 0;
     data_ov028_0215c030->mUnk_18 = 0;
-    v2 = (a1->mUnk_34 + 0x23) & ~0x1f;
-    v3 = (a1->mUnk_36 + 0x21) & ~0x1f;
+    v2 = (a1->mParentMaxSize + 0x23) & ~0x1f;
+    v3 = (a1->mChildMaxSize + 0x21) & ~0x1f;
     if (v2 <= v3) {
         v2 = v3;
     }
     data_ov028_0215c030->mUnk_04 = v2;
     data_ov028_0215c030->mUnk_08 = func_02003850(a0, data_ov028_0215c030->mUnk_04, 0x20);
-    v4 = ((a1->mUnk_36 + 0xe) * a1->mUnk_10 + 0x29 & ~0x1f) << 1;
-    v5 = ((a1->mUnk_34 + 0x55) & ~0x1f) << 1;
+    v4 = ((a1->mChildMaxSize + 0xe) * a1->mMaxEntry + 0x29 & ~0x1f) << 1;
+    v5 = ((a1->mParentMaxSize + 0x55) & ~0x1f) << 1;
     if (v4 <= v5) {
         v4 = v5;
     }

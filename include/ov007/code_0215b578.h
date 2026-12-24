@@ -1,6 +1,8 @@
 #pragma once
 
 #include "types.h"
+#include "code_020649cc.h"
+#include "wireless_library_init_and_messaging.h"
 #include "code_0206dc00.h"
 #include "code_0206f6c4.h"
 
@@ -8,7 +10,6 @@ struct Unk020c1388Z;
 struct Unk020c0278;
 struct Unk020c046c;
 struct Unk020c056c;
-struct Unkov007_0215bf84;
 struct Unkov007_0215c54cB;
 struct Unkov007_0215e370;
 struct Unkov007_0215e7e0;
@@ -50,7 +51,7 @@ extern const struct Unkov007_0215e370 data_ov007_0215e370[];
 extern char *data_ov007_0215e4d4[3];
 extern char *data_ov007_0215e5a0[6];
 extern struct Unkov007_0215e7fcB *data_ov007_0215e7fc;
-extern u16 data_ov007_0215e848[0x38];
+extern UserGameInfo data_ov007_0215e848;
 
 void func_ov007_0215b578(struct Unk020c046c *a0);
 void func_ov007_0215b88c(struct Unk020c0278 *a0);
@@ -72,7 +73,7 @@ s32 func_ov007_0215bcb8(void);
 s32 func_ov007_0215bd24(void);
 s32 func_ov007_0215bda0(void);
 void func_ov007_0215be24(void);
-void func_ov007_0215bf84(s32 *a0, struct Unkov007_0215bf84 *a1);
+void func_ov007_0215bf84(s32 *a0, ParentParameter *a1);
 s32 func_ov007_0215c0c0(u8 a0);
 
 struct Unkov007_0215c54c;

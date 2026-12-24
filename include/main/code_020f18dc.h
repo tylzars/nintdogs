@@ -10,29 +10,10 @@ struct Unk02085ce8;
 struct Unk02086528;
 struct Unk020cb9f8;
 struct Unk020f1e64;
-struct Unk020f20fcY;
-struct Unk020f20fcZ;
 struct Unk020fbde0;
 struct Unk020f240cW;
 struct Unk020f240cY;
 struct Unk020f240cZ;
-
-struct Unk020f20fcZ {
-    /* 000 */ s32 pad_00[101];
-    /* 194 */ s32 mUnk_194;
-    /* 198 */ s32 pad_198[1];
-    /* 19c */ s32 mUnk_19c;
-};
-
-struct Unk020f20fcY {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 pad_0c[1];
-    /* 10 */ void *mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ struct Unk020f20fcZ mUnk_18;
-};
 
 struct Unk020f240cZ {
     /* 0 */ s32 mUnk_00;

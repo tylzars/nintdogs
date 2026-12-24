@@ -90,14 +90,14 @@ void func_ov007_0215d790(void) {
     Vec3 *v7;
     Vec3 *v8;
     struct Unk02006cb4 *v9;
-    struct Unkov007_0215d790V b0;
+    struct Unk020068b4Z b0;
     volatile u32 b4;
     struct Unk020c90bc b8;
 
     v1 = func_02002e48(func_02002e50());
     b0.mUnk_00 = 0xff;
     b0.mUnk_02 = 0;
-    func_020068b4(v1, (struct Unk020068b4Z *) (&b0));
+    func_020068b4(v1, &b0);
     func_020068b0(v1, 4);
     func_020066f0(0, func_02006890);
     func_ov007_0215d5f8(v1);

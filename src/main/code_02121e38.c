@@ -41,10 +41,10 @@
 
 const u8 data_02131a38[16] = {4, 5, 6, 7, 8, 9, 0xa, 0xb, 0xc, 0xd, 0xe, 0xf, 0x10, 0x11, 0, 0};
 const u8 data_02131a48[16] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0xa, 0xb, 0xc, 0xd, 0, 0};
-struct Unk02121e38S data_0214baa8 = {{1, 2, 3, 4}};
+struct Unk02121e38_108 data_0214baa8 = {{1, 2, 3, 4}};
 struct Unk02121e38_108 data_0214baac = {{1, 2, 3, 4}};
 struct Unk02121e38_109 data_0214bab0 = {{5, 4, 3, 2, 1}};
-struct Unk02121e38_111 data_0214bac0 = {{0x12c, 0x708, 0x270f, 0x2710}};
+struct Unk02121e38_110 data_0214bac0 = {{0x12c, 0x708, 0x270f, 0x2710}};
 struct Unk02121e38_110 data_0214bab8 = {{0x96, 0x384, 0x270f, 0x2710}};
 struct Unk02121e38_112 data_0214bac8 = {{0, 0xbb8, 0x1770, 0x2328, 0x2710}};
 
@@ -124,7 +124,7 @@ void func_02121e38(struct Unk02121e38Z *a0) {
                 break;
             case 7:
                 if (func_020d0298(v5) != 0) {
-                    struct Unk02121e38T b292;
+                    struct Unk020d21e4 b292;
 
                     func_020cf170(&b292);
                     func_020f1ba4(0, v9, data_02131a38[i], data_02131a48[i], b292.mUnk_0c);
@@ -211,8 +211,8 @@ void func_02121e38(struct Unk02121e38Z *a0) {
                 break;
             }
             case 10: {
-                struct Unk02121e38_111 b214 = data_0214bac0;
-                struct Unk02121e38S b222 = data_0214baa8;
+                struct Unk02121e38_110 b214 = data_0214bac0;
+                struct Unk02121e38_108 b222 = data_0214baa8;
                 s32 j;
                 s32 v91 = func_02027f68(v1, 3);
 

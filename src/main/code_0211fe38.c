@@ -157,8 +157,8 @@ void func_0211ffc0(struct Unk0211ffc0Y *a0) {
     s32 v17;
     u32 v19;
     s32 v20;
-    struct Unk0211ffc0V b28;
-    struct Unk0211ffc0V b120;
+    struct Unk020d21e4 b28;
+    struct Unk020d21e4 b120;
 
     a0->mUnk_00 = a0->mUnk_04;
     v1 = a0->mUnk_00;

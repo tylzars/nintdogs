@@ -95,7 +95,7 @@ void func_02086548(struct Unk02085e88 *a0, struct Unk02086548H *a1) {
     } while (v4 < v9);
 }
 
-void func_02086528(struct Unk02086528 *a0, u8 *a1, s32 a2, s32 a3, s32 a4, s32 a5) {
+void func_02086528(struct Unk02086528 *a0, u8 *a1, s32 a2, s32 a3, s32 a4, struct Unk02085e88 *a5) {
     a0->mUnk_00 = a1;
     a0->mUnk_04 = a2;
     a0->mUnk_06 = a3;

@@ -1,12 +1,12 @@
 #pragma once
 
 #include "types.h"
+#include "code_020649cc.h"
 #include "code_0206dc00.h"
 
 struct Unk020c1388Z;
 struct Unkov007_0215c54c;
 struct Unkov028_0215a714B;
-struct Unkov028_0215be08;
 struct Unkov028_0215bfa8;
 struct Unkov028_0215bfb4;
 struct Unkov028_0215bfb4P;
@@ -15,21 +15,6 @@ struct Unkov028_0215c030;
 struct Unkov028_0215a714B {
     /* 0 */ s32 mUnk_00;
     /* 4 */ s32 mUnk_04;
-};
-
-struct Unkov028_0215be08 {
-    /* 00 */ u16 *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ u16 mUnk_0c;
-    /* 0e */ u16 mUnk_0e;
-    /* 10 */ u16 mUnk_10;
-    /* 12 */ u8 pad_12[0x6];
-    /* 18 */ u16 mUnk_18;
-    /* 1a */ u8 pad_1a[0x1a];
-    /* 34 */ u16 mUnk_34;
-    /* 36 */ u16 mUnk_36;
-    /* 38 */ u8 pad_38[0x8];
 };
 
 struct Unkov028_0215bfb4P {
@@ -54,7 +39,7 @@ struct Unkov028_0215bfb4 {
 };
 
 struct Unkov028_0215c030 {
-    /* 00 */ struct Unkov028_0215be08 *mUnk_00;
+    /* 00 */ ParentParameter *mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ void *mUnk_08;
     /* 0c */ s32 mUnk_0c;

@@ -1,6 +1,8 @@
 #pragma once
 
 #include "types.h"
+#include "code_020649cc.h"
+#include "wireless_library_init_and_messaging.h"
 #include "file_archive_access.h"
 #include "ov028/code_0215a0a0_ov028.h"
 
@@ -16,8 +18,8 @@ struct Unkov028_0215bfa8;
 struct Unkov028_0215bfb4;
 struct Unkov028_0215c030;
 
-extern const struct Unkov028_0215be08 data_ov028_0215bf24;
-extern u16 data_ov028_0215bfc0[0x38];
+extern const ParentParameter data_ov028_0215bf24;
+extern UserGameInfo data_ov028_0215bfc0;
 extern struct Unkov028_0215c030 *data_ov028_0215c030;
 
 void func_ov028_0215ad58(void);

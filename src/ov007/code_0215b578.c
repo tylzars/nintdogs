@@ -436,7 +436,7 @@ u8 func_ov007_0215c1e8(u8 a0) {
     return a0;
 }
 
-u16 data_ov007_0215e848[0x38];
+UserGameInfo data_ov007_0215e848;
 
 s32 func_ov007_0215c0c0(u8 a0) {
     s32 v1;
@@ -449,7 +449,8 @@ s32 func_ov007_0215c0c0(u8 a0) {
     func_02005e68(0, (v1 + 2) & 0xff, "%s ,IsFin:%1d ", data_ov007_0215e4d4[data_ov007_0215e7fc->mUnk_04]);
     v2 = data_ov007_0215e7fc;
     func_02005e68(1, (v1 + 3) & 0xff, "WBT_AID:%d, Snd:%d,Rcv:%d", func_0206fff8(), v2->mUnk_10c, v2->mUnk_110);
-    func_02005e68(1, (v1 + 4) & 0xff, "UsrInfo:%d PICT:%d", data_ov007_0215e848[0], data_ov007_0215e7fc->mUnk_12c);
+    func_02005e68(1, (v1 + 4) & 0xff, "UsrInfo:%d PICT:%d", data_ov007_0215e848.mUnk_00_h,
+                  data_ov007_0215e7fc->mUnk_12c);
     v3 = (v1 + 5) & 0xff;
     v4 = func_ov007_0215bb48();
     switch (v4) {
@@ -463,7 +464,7 @@ s32 func_ov007_0215c0c0(u8 a0) {
     return v3;
 }
 
-void func_ov007_0215bf84(s32 *a0, struct Unkov007_0215bf84 *a1) {
+void func_ov007_0215bf84(s32 *a0, ParentParameter *a1) {
     struct Unkov007_0215e7e0 *v1;
     s32 v2;
     s32 v3;
@@ -480,15 +481,15 @@ void func_ov007_0215bf84(s32 *a0, struct Unkov007_0215bf84 *a1) {
     data_ov007_0215e7e0->mUnk_1c = 0;
     data_ov007_0215e7e0->mUnk_20 = 0;
     data_ov007_0215e7e0->mUnk_24 = 0;
-    v2 = (a1->mUnk_34 + 0x23) & ~0x1f;
-    v3 = (a1->mUnk_36 + 0x21) & ~0x1f;
+    v2 = (a1->mParentMaxSize + 0x23) & ~0x1f;
+    v3 = (a1->mChildMaxSize + 0x21) & ~0x1f;
     if (v2 <= v3) {
         v2 = v3;
     }
     data_ov007_0215e7e0->mUnk_04 = v2;
     data_ov007_0215e7e0->mUnk_08 = func_02003850(a0, data_ov007_0215e7e0->mUnk_04, 0x20);
-    v4 = ((a1->mUnk_36 + 0xe) * a1->mUnk_10 + 0x29 & ~0x1f) << 1;
-    v5 = ((a1->mUnk_34 + 0x55) & ~0x1f) << 1;
+    v4 = ((a1->mChildMaxSize + 0xe) * a1->mMaxEntry + 0x29 & ~0x1f) << 1;
+    v5 = ((a1->mParentMaxSize + 0x55) & ~0x1f) << 1;
     if (v4 <= v5) {
         v4 = v5;
     }

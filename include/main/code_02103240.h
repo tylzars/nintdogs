@@ -1,21 +1,15 @@
 #pragma once
 
 #include "types.h"
+#include "code_0209d0ac.h"
 #include "code_02085d14.h"
 #include "screen_data_unpack.h"
 
 struct Unk02085ce8;
 struct Unk020fbde0;
 struct Unk02102c34X;
-struct Unk0210334cW;
 struct Unk02103718Z;
 struct Unk02103848;
-
-struct Unk0210334cW {
-    /* 0 */ s32 pad_00[1];
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 pad_08[1];
-};
 
 struct Unk02103718Z {
     /* 00 */ s32 mUnk_00;

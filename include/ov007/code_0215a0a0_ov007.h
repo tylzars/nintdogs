@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "code_020649cc.h"
 #include "code_020bd3bc.h"
 
 struct Unk020bd758;
@@ -8,28 +9,10 @@ struct Unk020bd8fc;
 struct Unk020bd9bc;
 struct Unk020bfff4;
 struct Unkov007_0215a7d8Y;
-struct Unkov007_0215bf84;
 struct Unkov007_0215e7e0;
 
-struct Unkov007_0215bf84 {
-    /* 00 */ u16 *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u16 mUnk_0a;
-    /* 0c */ u16 mUnk_0c;
-    /* 0e */ u16 mUnk_0e;
-    /* 10 */ u16 mUnk_10;
-    /* 12 */ u16 mUnk_12;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ u8 pad_1c[0x18];
-    /* 34 */ u16 mUnk_34;
-    /* 36 */ u16 mUnk_36;
-    /* 38 */ u8 pad_38[0x8];
-};
-
 struct Unkov007_0215e7e0 {
-    /* 00 */ struct Unkov007_0215bf84 *mUnk_00;
+    /* 00 */ ParentParameter *mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ u8 *mUnk_08;
     /* 0c */ s32 mUnk_0c;

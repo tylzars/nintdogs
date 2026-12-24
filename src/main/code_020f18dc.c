@@ -137,14 +137,14 @@ s32 func_020f21e4(s32 a0, s32 a1) {
 
 void func_020f20fc(void) {
     s32 v1;
-    struct Unk020f20fcY *v2;
+    struct Unk020f1e64 *v2;
     s32 v3;
     s32 v4;
-    struct Unk020f20fcZ *v5;
+    struct Unk020f1f90 *v5;
     s32 v6;
 
     v1 = 0;
-    v2 = (struct Unk020f20fcY *) (&data_02159eb8->mUnk_04);
+    v2 = &data_02159eb8->mUnk_04;
     v3 = 0;
     v4 = 0;
     do {

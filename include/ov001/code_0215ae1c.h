@@ -4,12 +4,6 @@
 
 struct Unk0207d42cB;
 
-struct Unkov001_0215ae1cZ {
-    /* 00 */ u8 pad_00[0x8];
-    /* 08 */ u32 mUnk_08;
-    /* 0c */ u8 mUnk_0c[4];
-};
-
 struct Unkov001_0215c2e8 {
     /* 00 */ char *mUnk_00[6];
 };
@@ -27,12 +21,5 @@ void func_ov001_0215b958(void);
 struct Unkov001_0215ba74 *func_ov001_0215ba74(void);
 
 struct Unk02085e88;
-
-struct Unkov001_0215c2d8 {
-    /* 0 */ void *mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ struct Unk02085e88 *mUnk_0c;
-};
 
 void func_ov001_0215bb70(void);

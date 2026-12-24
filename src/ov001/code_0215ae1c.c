@@ -1,5 +1,6 @@
 #include "ov001/code_0215ae1c.h"
 #include "code_02085c58.h"
+#include "code_020861e0.h"
 #include "code_0206cbc4.h"
 #include "code_020142a4.h"
 #include "code_0209be34.h"
@@ -10,6 +11,7 @@
 #include "main/code_020cbf5c.h"
 #include "main/code_020cbdac.h"
 #include "main/code_020d21e4.h"
+#include "main/code_020d6808.h"
 #include "main/code_020ece5c.h"
 #include "main/code_020ed274.h"
 #include "main/code_020ed1e8.h"
@@ -69,13 +71,13 @@ void func_ov001_0215bb70(void) {
     struct Unk020861a4Z v6;
     volatile u16 v4;
     struct Unk020cb784Z b2;
-    struct Unkov001_0215c2d8 v1 = {NULL, 0xc00100, 0, NULL};
+    struct Unk02086528 v1 = {NULL, 0x100, 0xc0, 0, NULL};
     u16 b0[2][3];
     struct Unk02085ce8B *v2;
     u16 *v3;
     struct Unk02085e88 *v7;
 
-    v1.mUnk_00 = &data_ov001_0215c540->mUnk_34;
+    v1.mUnk_00 = data_ov001_0215c540->mUnk_34;
     v1.mUnk_0c = data_02159e5c;
     v4 = 0;
     MIi_CpuClear16(v4, v1.mUnk_00, 0x6000);
@@ -89,12 +91,10 @@ void func_ov001_0215bb70(void) {
     func_020ecffc(data_ov001_0215c540->mUnk_0c + 1, b0[1]);
     v2 = func_02085ce8(data_ov001_0215c540->mUnk_c168, 1);
     func_ov001_0215bb70_inline(&v5, &v6, v2);
-    func_020cac88(&b2, data_02159e5c, (struct Unk02086528 *) &v1, v5, v6, v2->mUnk_04, v2->mUnk_05, b0[0],
-                  (u8) v2->mUnk_06, 0, 6);
+    func_020cac88(&b2, data_02159e5c, &v1, v5, v6, v2->mUnk_04, v2->mUnk_05, b0[0], (u8) v2->mUnk_06, 0, 6);
     v2 = func_02085ce8(data_ov001_0215c540->mUnk_c168, 2);
     func_ov001_0215bb70_inline(&v5, &v6, v2);
-    func_020cac88(&b2, data_02159e5c, (struct Unk02086528 *) &v1, v5, v6, v2->mUnk_04, v2->mUnk_05, b0[1],
-                  (u8) v2->mUnk_06, 0, 6);
+    func_020cac88(&b2, data_02159e5c, &v1, v5, v6, v2->mUnk_04, v2->mUnk_05, b0[1], (u8) v2->mUnk_06, 0, 6);
     v2 = func_02085ce8(data_ov001_0215c540->mUnk_c168, 3);
     func_ov001_0215bb70_inline(&v5, &v6, v2);
     v6.mUnk_00_12 = 0;
@@ -103,7 +103,7 @@ void func_ov001_0215bb70(void) {
                        data_ov001_0215c540->mUnk_00 * 100 + 0x2af8 + data_ov001_0215c540->mUnk_0c * 5, (u16 *) 1);
     func_ov001_0215bb70_inline2(&v6, func_020cb514(data_02159e5c, v3, v2->mUnk_05));
     func_020cacf0(&b2, data_02159e5c, &v1, v5, v6, v2->mUnk_04, v2->mUnk_05, v3, 1, 0);
-    NNS_GfdRegisterNewVramTransferTask(0x16, 0, &data_ov001_0215c540->mUnk_34, 0x6000);
+    NNS_GfdRegisterNewVramTransferTask(0x16, 0, data_ov001_0215c540->mUnk_34, 0x6000);
 }
 
 struct Unkov001_0215ba74 *func_ov001_0215ba74(void) {
@@ -212,8 +212,8 @@ void func_ov001_0215ae1c(struct Unk0207d42cB **a0, s32 a1) {
     NNSG2dPaletteData *b32;
     struct Unk0214cf5cB *b36;
     struct Unk0214cf5cB *b40;
-    struct Unkov001_0215ae1cZ *b44;
-    struct Unkov001_0215ae1cZ *b48;
+    struct Unkov006_02162ef8C *b44;
+    struct Unkov006_02162ef8C *b48;
 
     data_ov001_0215c540 = func_020038a8(a0, 0xc1e4);
     data_ov001_0215c540->mUnk_c1e0 = a0;
@@ -275,8 +275,8 @@ void func_ov001_0215ae1c(struct Unk0207d42cB **a0, s32 a1) {
     NNS_G2dGetUnpackedScreenData(v6, (NNSG2dBinaryBlockHeader **) &b48);
     v9 = GetLayoutObjDataSize(data_ov001_0215c540->mUnk_c164);
     NNS_GfdRegisterNewVramTransferTask(0x23, 0, GetLayoutObjData(data_ov001_0215c540->mUnk_c164), v9);
-    NNS_GfdRegisterNewVramTransferTask(0x19, 0, b44->mUnk_0c, b44->mUnk_08);
-    NNS_GfdRegisterNewVramTransferTask(0x1a, 0, b48->mUnk_0c, b48->mUnk_08);
+    NNS_GfdRegisterNewVramTransferTask(0x19, 0, b44->mUnk_0c.mUnk_00, b44->mUnk_08);
+    NNS_GfdRegisterNewVramTransferTask(0x1a, 0, b48->mUnk_0c.mUnk_00, b48->mUnk_08);
     NNS_GfdRegisterNewVramTransferTask(0x15, 0, b36->mUnk_14, b36->mUnk_10);
     NNS_GfdRegisterNewVramTransferTask(0x1e, 0, b28->mRawData, 0x1c0);
     NNS_GfdRegisterNewVramTransferTask(0x1f, 0, b32->mRawData, 0x1c0);

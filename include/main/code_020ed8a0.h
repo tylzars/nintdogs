@@ -44,8 +44,7 @@ struct Unkov001_0215c540 {
     /* 0028 */ s32 mUnk_28;
     /* 002c */ s32 mUnk_2c;
     /* 0030 */ s32 mUnk_30;
-    /* 0034 */ struct Unkov001_0215bb70 mUnk_34;
-    /* 0035 */ u8 pad_35[0xbfff];
+    /* 0034 */ u8 mUnk_34[0xc000];
     /* c034 */ struct Unk020fbf44B mUnk_c034[12];
     /* c0f4 */ s32 mUnk_c0f4;
     /* c0f8 */ u8 pad_c0f8[0x6];

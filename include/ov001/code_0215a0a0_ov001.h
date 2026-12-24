@@ -4,13 +4,7 @@
 
 struct Unk0200562c;
 struct Unk0207d42cB;
-struct Unkov001_0215a170Z;
 struct Unkov001_0215c540;
-
-struct Unkov001_0215a170Z {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-};
 
 extern const u8 data_ov001_0215c1f0[][14];
 extern struct Unkov001_0215c540 *data_ov001_0215c540;

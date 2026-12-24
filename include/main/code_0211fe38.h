@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_020d21e4.h"
 #include "code_0209d0ac.h"
 #include "code_02002e40.h"
 #include "code_02005e68.h"
@@ -9,16 +10,9 @@
 #include "main/code_020c6858.h"
 
 struct Unk02120a10;
-struct Unk0211ffc0V;
 struct Unk0211ffc0Y;
 struct Unk0211ffc0Z;
 struct Unk02145f98B;
-
-struct Unk0211ffc0V {
-    /* 00 */ s32 pad_00[22];
-    /* 58 */ u16 mUnk_58;
-    /* 5a */ u8 pad_5a[0x2];
-};
 
 struct Unk0211ffc0Z {
     /* 0 */ s16 mUnk_00;
@@ -35,7 +29,7 @@ struct Unk0211ffc0Y {
     /* 0034 */ struct Unk02107b64 mUnk_34;
     /* 0070 */ s8 mUnk_70;
     /* 0071 */ u8 pad_71[0x3];
-    /* 0074 */ struct Unk0211ffc0V mUnk_74;
+    /* 0074 */ struct Unk020d21e4 mUnk_74;
     /* 00d0 */ struct Unk02123cfc_108 mUnk_d0[8];
     /* 0130 */ u8 pad_130[0x1b70];
     /* 1ca0 */ s32 mUnk_1ca0;

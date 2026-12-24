@@ -46,6 +46,7 @@ typedef struct ParentParameter {
     /* 32 */ u16 mChannel;
     /* 34 */ u16 mParentMaxSize;
     /* 36 */ u16 mChildMaxSize;
+    /* 38 */ u8 mUnk_38[0x8];
 } ParentParameter;
 
 s32 StartParentEx(WirelessMessageCallback callback, s32 powerSave);

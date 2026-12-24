@@ -80,7 +80,7 @@ void func_021034d8(s32 a0, void *a1) {
     }
 }
 
-static inline s32 func_0210334c_inline(s32 a0, struct Unk0210334cW *a1) {
+static inline s32 func_0210334c_inline(s32 a0, struct Unk02102d24W *a1) {
     return (a1->mUnk_04 & ~0xf000) | a0;
 }
 
@@ -92,7 +92,7 @@ void func_0210334c(s32 a0, void *a1) {
     s32 v7;
     s32 v6;
     u32 v4;
-    struct Unk0210334cW *v8;
+    struct Unk02102d24W *v8;
     s32 v9;
     s32 v10;
 
@@ -113,7 +113,7 @@ void func_0210334c(s32 a0, void *a1) {
     }
     for (v2 = 0; v2 < v1->mUnk_20; v2++) {
         v3 = &data_02159eb4->mUnk_1dec[a0];
-        v4 = (u32) (((struct Unk0210334cW *) GetLayoutEntryFirstRecord(v3->mUnk_0c, v3->mUnk_08->mUnk_08[v2].mUnk_04))
+        v4 = (u32) (((struct Unk02102d24W *) GetLayoutEntryFirstRecord(v3->mUnk_0c, v3->mUnk_08->mUnk_08[v2].mUnk_04))
                         ->mUnk_04
                     << 0x10) >>
              0x1c;

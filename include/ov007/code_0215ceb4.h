@@ -1,21 +1,15 @@
 #pragma once
 
 #include "types.h"
+#include "code_020649cc.h"
 #include "ov007/code_0215a0a0_ov007.h"
 
 struct Unk0200562c;
 struct Unk02006cb4;
 struct Unk0207d42cB;
-struct Unkov007_0215bf84;
-struct Unkov007_0215d790V;
 struct Unkov007_0215e7fcB;
 struct Unkov007_0215e8c8B;
 struct Unkov007_0215e8ccB;
-
-struct Unkov007_0215d790V {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-};
 
 struct Unkov007_0215e8c8B {
     /* 0000 */ u8 pad_00[0x74f2];
@@ -27,7 +21,7 @@ struct Unkov007_0215e8ccB {
     /* 4 */ struct Unk02006cb4 *mUnk_04;
 };
 
-extern const struct Unkov007_0215bf84 data_ov007_0215e380;
+extern const ParentParameter data_ov007_0215e380;
 extern char data_ov007_0215e684[];
 extern char data_ov007_0215e688[];
 extern s16 data_ov007_0215e8b8;

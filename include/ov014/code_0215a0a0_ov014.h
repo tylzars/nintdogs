@@ -1,56 +1,22 @@
 #pragma once
 
 #include "types.h"
+#include "code_0209be34.h"
+#include "code_02002e40.h"
 
 struct Unk02007344;
 struct Unk0207d42cB;
 struct Unk020bad7c;
 struct Unk02085e88;
-struct Unkov014_0215a4c4X;
-struct Unkov014_0215a4c4Y;
 struct Unkov014_0215a4c4Z;
-
-struct Unkov014_0215a4c4X {
-    /* 00 */ u8 pad_00[0x2];
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u8 pad_04[0x2];
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u16 mUnk_0a;
-    /* 0c */ u8 pad_0c[0x2];
-    /* 0e */ u16 mUnk_0e;
-    /* 10 */ u16 mUnk_10;
-    /* 12 */ u8 pad_12[0x4];
-    /* 16 */ u16 mUnk_16;
-    /* 18 */ u16 mUnk_18;
-    /* 1a */ u8 pad_1a[0x12];
-};
-
-struct Unkov014_0215a4c4Y {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-};
 
 struct Unkov014_0215a4c4Z {
     /* 000 */ s16 mUnk_00;
     /* 002 */ u8 pad_02[0x2];
     /* 004 */ void *mUnk_04;
     /* 008 */ struct Unk020bad7c *mUnk_08;
-    /* 00c */ u8 mUnk_0c[0x2c];
-    /* 038 */ s16 mUnk_38;
-    /* 03a */ u16 mUnk_3a;
-    /* 03c */ u8 pad_3c[0x4];
-    /* 040 */ u16 mUnk_40;
-    /* 042 */ u8 pad_42[0xa];
-    /* 04c */ s16 mUnk_4c;
-    /* 04e */ u8 pad_4e[0x2e];
-    /* 07c */ s16 mUnk_7c;
-    /* 07e */ u8 pad_7e[0x2];
-    /* 080 */ s16 mUnk_80;
-    /* 082 */ u8 pad_82[0x2];
-    /* 084 */ s32 mUnk_84[3];
-    /* 090 */ u8 pad_90[0x2];
-    /* 092 */ u16 mUnk_92[0x183];
+    /* 00c */ struct Unk020cb9f8 mUnk_0c;
+    /* 038 */ struct Unk020cbf5c mUnk_38;
     /* 398 */ struct Unk02007344 *mUnk_398;
     /* 39c */ u16 mUnk_39c[1];
 };
