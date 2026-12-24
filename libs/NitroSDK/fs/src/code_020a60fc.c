@@ -173,7 +173,7 @@ struct Unk021555f8B *func_020a6854(s32 *a0) {
     data_021555f8->mUnk_22 = -1;
     data_021555f8->mUnk_2c = v2;
     data_021555f8->mUnk_24 = v2;
-    data_021555f8->mUnk_28 = (struct Unk02159e0c *) func_020c8b58(a0);
+    data_021555f8->mUnk_28 = func_020c8b58(a0);
     data_021555f8->mUnk_28->mUnk_2c = (s32(*)()) func_020a6920;
     func_020c8aa0(data_021555f8->mUnk_28);
     func_020066f0(8, func_020a5fdc);

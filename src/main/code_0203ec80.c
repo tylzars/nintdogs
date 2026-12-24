@@ -1213,7 +1213,7 @@ void func_0203ec80(struct Unk0203ec80E *a0, s32 a1) {
                         s32 n;
                         s32 l;
 
-                        func_020a5c2c((struct Unk0206ab00 *) &b);
+                        func_020a5c2c(&b);
                         n = FX_Atan2Idx(b.x, b.z) >> 4;
                         l = data_02159e78->mUnk_0c - 0x2008;
                         v5->mUnk_2a0.x = func_0203ec80_inline2(l, data_02124e64[n * 2]);

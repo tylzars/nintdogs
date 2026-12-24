@@ -291,7 +291,7 @@ static inline void func_020c36c0_inline4(struct Unk020c2d2c *a0, s32 a1) {
             b0.z = v1;
             b0.y = v2;
             a0->mUnk_42 = func_020b29bc(-1);
-            func_020b50d0((struct Unk02067cbcB *) &a0->mUnk_04, (struct Unk020b4840 *) &b0, a0->mUnk_42);
+            func_020b50d0(&a0->mUnk_04, &b0, a0->mUnk_42);
             return;
         case 2:
             if (data_02159e78->mUnk_06 != 0x12) {

@@ -4,7 +4,7 @@
 
 struct Unk02007344;
 struct Unk0207d42cB;
-struct Unk020bae4c;
+struct Unk020bad7c;
 struct Unk02085e88;
 struct Unkov014_0215a4c4X;
 struct Unkov014_0215a4c4Y;
@@ -35,7 +35,7 @@ struct Unkov014_0215a4c4Z {
     /* 000 */ s16 mUnk_00;
     /* 002 */ u8 pad_02[0x2];
     /* 004 */ void *mUnk_04;
-    /* 008 */ struct Unk020bae4c *mUnk_08;
+    /* 008 */ struct Unk020bad7c *mUnk_08;
     /* 00c */ u8 mUnk_0c[0x2c];
     /* 038 */ s16 mUnk_38;
     /* 03a */ u16 mUnk_3a;

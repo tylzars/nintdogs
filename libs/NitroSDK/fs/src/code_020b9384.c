@@ -15,12 +15,12 @@
 
 s32 data_0213eedc = -2;
 
-void func_020b96fc(struct Unk020b89fc *a0, struct Unk0206ab00 *a1) {
+void func_020b96fc(struct Unk020b89fc *a0, Vec3 *a1) {
     func_020a7dc0(a1);
 }
 
 s32 func_020b96d8(struct Unk020b89fc *a0) {
-    if (a0->mUnk_34 == 0x11 && a0->mUnk_00.mUnk_04 < 0xa000) {
+    if (a0->mUnk_34 == 0x11 && a0->mUnk_00.mUnk_00.y < 0xa000) {
         return 1;
     }
     return 0;
@@ -157,7 +157,7 @@ void func_020b9384(struct Unk020b31c4 *a0, void *a1) {
     if (data_0213eedc <= 0) {
         return;
     }
-    VEC_Subtract((Vec3 *) &a0->mUnk_00.mUnk_0c, (Vec3 *) a0, &b0);
+    VEC_Subtract(&a0->mUnk_00.mUnk_0c, (Vec3 *) a0, &b0);
     if (func_020b9384_inline((Vec3 *) &b0) >= data_02124d24) {
         func_02006a20(&b0, &b0);
     }

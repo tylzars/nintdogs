@@ -17,7 +17,7 @@ s32 func_02034430(void *a0, struct Unk0202a610 *a1, s32 a2) {
     Vec3 b12;
 
     v0 = a0;
-    func_020a5c2c((struct Unk0206ab00 *) &b0);
+    func_020a5c2c(&b0);
     v1 = &b12;
     *v1 = a1->mUnk_bc;
     v2 = func_02009bc0(&b0, v1);

@@ -3,16 +3,14 @@
 #include "types.h"
 
 struct Unk020a561c;
-struct Unk020ba364;
+struct Unk020b8774B;
 struct Unk020bad7c;
-struct Unk020bae4c;
 struct Unk0213eee8;
-struct Unk020ba42cB;
 struct Unk02155638;
 
-void func_020ba364(struct Unk020ba364 *a0, struct Unk020a561c *a1);
+void func_020ba364(struct Unk020b8774B *a0, struct Unk020a561c *a1);
 s32 func_020ba418(void *a0, s32 a1);
-void func_020ba42c(struct Unk02155638 *a0, struct Unk020ba42cB *a1);
+void func_020ba42c(struct Unk02155638 *a0, struct Unk020b8774B *a1);
 void func_020ba460(struct Unk02155638 *a0);
 void func_020ba508(struct Unk02155638 *a0);
 void func_020ba65c(struct Unk02155638 *a0);
@@ -29,5 +27,5 @@ void func_020badf4(struct Unk02155638 *a0);
 void func_020bae1c(struct Unk02155638 *a0);
 void func_020bae2c(struct Unk02155638 *a0, struct Unk020bad7c *a1);
 struct Unk02155638 *func_020bae34(struct Unk02155638 *a0);
-s32 func_020bae4c(struct Unk020bae4c *a0, s32 a1);
-s32 func_020baef0(struct Unk020bae4c *a0, s32 a1, struct Unk0213eee8 *a2, s32 a3);
+s32 func_020bae4c(struct Unk020bad7c *a0, s32 a1);
+s32 func_020baef0(struct Unk020bad7c *a0, s32 a1, struct Unk0213eee8 *a2, s32 a3);

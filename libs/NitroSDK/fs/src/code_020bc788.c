@@ -35,13 +35,13 @@ static inline void func_020bd108_inline(Vec3 *a0, s32 a1, s32 a2, s32 a3) {
     a0->z = a3;
 }
 
-void func_020bd278(struct Unk020bd200 *a0, void *a1) {
+void func_020bd278(struct Unk020bd200 *a0, struct Unk020b8774B *a1) {
     void *v1;
     s32 v2;
     s32 v6;
     void *v8;
     void *v10;
-    struct Unk020b34c8 b8;
+    struct Unk020b8774B b8;
     Vec3 b48;
     struct Unk020b31c4 b60;
 
@@ -57,24 +57,24 @@ void func_020bd278(struct Unk020bd200 *a0, void *a1) {
     v8 = &a0->mUnk_08;
     func_020ba16c(v8, v8, (struct Unk020b31c4 *) &b8, v6, v6, 0x400);
     if (a0->mUnk_58 == 0) {
-        *(struct Unk020b34c8 *) a1 = a0->mUnk_08;
+        *a1 = a0->mUnk_08;
     } else if (a0->mUnk_58 == 1) {
-        func_020b33ac((struct Unk020b33ac *) &b60, a0->mUnk_5c);
+        func_020b33ac(&b60.mUnk_00, a0->mUnk_5c);
         v10 = &a0->mUnk_30;
         func_020ba16c(v10, v10, &b60, 0x1000, 0x1000, 0x20);
-        *(struct Unk020b34c8 *) a1 = a0->mUnk_30;
+        *a1 = a0->mUnk_30;
     }
 }
 
 void func_020bd200(struct Unk020bd200 *a0, struct Unk020a561c *a1) {
     s32 v1;
-    struct Unk020ba364 b0;
+    struct Unk020b8774B b0;
 
     v1 = a0->mUnk_00;
     switch (v1) {
         case 0:
             a0->mUnk_04 = a0->mUnk_04 + 0x20;
-            func_020b2da0((struct Unk020b2d2c *) &b0, a0->mUnk_04);
+            func_020b2da0(&b0, a0->mUnk_04);
             break;
         case 1:
             func_020bd3bc(a0, &b0);
@@ -86,7 +86,7 @@ void func_020bd200(struct Unk020bd200 *a0, struct Unk020a561c *a1) {
     func_020ba364(&b0, a1);
 }
 
-void func_020bd1d8(struct Unk020bd1d8 *a0, s32 a1) {
+void func_020bd1d8(struct Unk020bd200 *a0, s32 a1) {
     s32 v1;
 
     v1 = (a1 + 2) & 0xff;

@@ -76,7 +76,7 @@ void func_ov003_0217c568(struct Unk0202d3cc *a0) {
     }
     v10 = (u32) ((s8) (a0->mUnk_8b - 4) & 0xff) <= 1 ? 0x2000 : 0x8000;
     if (a0->mUnk_fc < 0x1e) {
-        func_020a5c2c((struct Unk0206ab00 *) &a0->mUnk_26c);
+        func_020a5c2c((Vec3 *) &a0->mUnk_26c);
         if (func_020dc574((struct Unk020dc574X *) data_0214da80, (struct Unk020dc574W *) a0->mUnk_3b4) != 0) {
             a0->mUnk_93 = data_ov003_021987e0[a0->mUnk_8b];
         } else {

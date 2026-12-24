@@ -40,7 +40,7 @@ s32 func_02034208(struct Unk02027f7c *a0) {
     v2 = a0->mUnk_9e8->mUnk_2e;
     v4 = func_02034208_inline(a0->mUnk_13e - 3);
     if (v4) {
-        func_020a5c2c((struct Unk0206ab00 *) &b0);
+        func_020a5c2c(&b0);
         v5 = &b12;
         *v5 = v4->mUnk_bc;
         if (func_02009bc0(&b0, v5) > 0x17c4000 || v4->mUnk_8c.mUnk_18 < 0x28) {
@@ -67,7 +67,7 @@ s32 func_02033ff0(struct Unk02027f7c *a0) {
     v2 = a0->mUnk_9e8->mUnk_2c;
     v4 = func_02034208_inline(a0->mUnk_13e - 3);
     if (v4) {
-        func_020a5c2c((struct Unk0206ab00 *) &b0);
+        func_020a5c2c(&b0);
         v5 = &b12;
         *v5 = v4->mUnk_bc;
         if (func_02009bc0(&b0, v5) > 0x900000 || v4->mUnk_8c.mUnk_18 < 0x28) {

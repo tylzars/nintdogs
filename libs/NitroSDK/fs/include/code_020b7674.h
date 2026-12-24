@@ -2,12 +2,12 @@
 
 #include "types.h"
 
-struct Unk020b2d2c;
+struct Unk020b8774B;
 struct Unk020b777cB;
 
 void func_020b7674(Vec3 *a0, Vec3 *a1, Vec3 *a2, Vec3 *a3, Vec3 *a4);
 void func_020b777c(Vec3 *a0, Vec3 *a1, s32 *a2, struct Unk020b777cB *a3, u16 *a4);
-void func_020b780c(struct Unk020b2d2c *a0, Vec3 *a1, s32 a2, s32 a3, u16 a4);
+void func_020b780c(struct Unk020b8774B *a0, Vec3 *a1, s32 a2, s32 a3, u16 a4);
 void func_020b78d4(Vec3 *a0, Vec3 *a1, Vec3 *a2, Vec3 *a3, s32 a4, Vec3 *a5);
 s32 func_020b7ad4(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4);
 void func_020b7bc8(Vec3 *a0, Vec3 *a1, Vec3 *a2, Vec3 *a3, s32 a4, Vec3 *a5);

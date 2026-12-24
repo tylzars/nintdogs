@@ -429,13 +429,13 @@ void func_020c8c80(void) {
     func_020037f4(v1->mUnk_28);
 }
 
-static inline void func_020c8b58_inline(struct Unk020c8b58Z *a0) {
-    InitFile((FSFile *) a0);
+static inline void func_020c8b58_inline(struct Unk020c8b58 *a0) {
+    InitFile(&a0->mUnk_00);
     a0->mUnk_44 = 0;
     a0->mUnk_48 = 0;
 }
 
-static inline void func_020c8b58_inline2(struct Unk020c8b58Y *a0) {
+static inline void func_020c8b58_inline2(struct Unk020c8b58B *a0) {
     a0->mUnk_00 = 0;
     a0->mUnk_02 = 0;
     a0->mUnk_04 = 0;
@@ -443,16 +443,16 @@ static inline void func_020c8b58_inline2(struct Unk020c8b58Y *a0) {
     a0->mUnk_0c = 0;
 }
 
-static inline void func_020c8b58_inline3(struct Unk020c8b58X *a0) {
+static inline void func_020c8b58_inline3(struct Unk020c8b58C *a0) {
     a0->mUnk_00 = 0xffff;
     a0->mUnk_02 = 0;
     a0->mUnk_04 = 0;
     a0->mUnk_08 = 0;
 }
 
-static inline void func_020c8b58_inline4(struct Unk020c8b58W *a0) {
+static inline void func_020c8b58_inline4(struct Unk02159e0c *a0) {
     s32 v1;
-    struct Unk020c8b58Z *v2;
+    struct Unk020c8b58 *v2;
 
     v2 = a0->mUnk_38;
     for (v1 = 0; v1 < 4; v1++) {
@@ -460,30 +460,30 @@ static inline void func_020c8b58_inline4(struct Unk020c8b58W *a0) {
         v2++;
     }
 }
-static inline void func_020c8b58_inline5(struct Unk020c8b58W *a0) {
+static inline void func_020c8b58_inline5(struct Unk02159e0c *a0) {
     s32 v1;
 
     for (v1 = 0; v1 < 4; v1++) {
         func_020c8b58_inline2(&a0->mUnk_168[v1]);
     }
 }
-static inline void func_020c8b58_inline6(struct Unk020c8b58W *a0) {
+static inline void func_020c8b58_inline6(struct Unk02159e0c *a0) {
     s16 v1;
 
     for (v1 = 0; v1 < 0x10; v1++) {
         func_020c8b58_inline3(&a0->mUnk_1a8[v1]);
     }
 }
-static inline void func_020c8b58_inline7(struct Unk020c8b58W *a0) {
+static inline void func_020c8b58_inline7(struct Unk02159e0c *a0) {
     func_020c8b58_inline5(a0);
 }
 
-static inline void func_020c8b58_inline8(struct Unk020c8b58W *a0) {
+static inline void func_020c8b58_inline8(struct Unk02159e0c *a0) {
     func_020c8b58_inline4(a0);
 }
 
-struct Unk020c8b58W *func_020c8b58(void *a0) {
-    struct Unk020c8b58W *v1;
+struct Unk02159e0c *func_020c8b58(void *a0) {
+    struct Unk02159e0c *v1;
 
     v1 = func_020038a8(a0, 0x278);
     v1->mUnk_00 = 0;
@@ -503,7 +503,7 @@ struct Unk020c8b58W *func_020c8b58(void *a0) {
     v1->mUnk_26c = 0;
     v1->mUnk_274 = 0;
     func_020066f0(7, func_020c8c80);
-    data_02159e0c = (struct Unk02159e0c *) v1;
+    data_02159e0c = v1;
     return v1;
 }
 

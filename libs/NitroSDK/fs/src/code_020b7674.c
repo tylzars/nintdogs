@@ -177,7 +177,7 @@ void func_020b78d4(Vec3 *a0, Vec3 *a1, Vec3 *a2, Vec3 *a3, s32 a4, Vec3 *a5) {
              ((s32) (((s64) v9 * a0->z + 0x800) >> 12) + (s32) (((s64) v10 * a1->z + 0x800) >> 12)));
 }
 
-void func_020b780c(struct Unk020b2d2c *a0, Vec3 *a1, s32 a2, s32 a3, u16 a4) {
+void func_020b780c(struct Unk020b8774B *a0, Vec3 *a1, s32 a2, s32 a3, u16 a4) {
     const s16 *v1;
     s32 v2;
     s32 v3;

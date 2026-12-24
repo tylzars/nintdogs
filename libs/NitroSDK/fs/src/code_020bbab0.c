@@ -116,7 +116,7 @@ void func_020bc45c(struct Unk020b3b60 *a0, struct Unk020a561c *a1) {
             return;
         case 0:
             func_020b3b60(a0, 0, 0xa000);
-            func_020ba364((struct Unk020ba364 *) a0, a1);
+            func_020ba364((struct Unk020b8774B *) a0, a1);
             if (!v3) {
                 return;
             }
@@ -126,9 +126,9 @@ void func_020bc45c(struct Unk020b3b60 *a0, struct Unk020a561c *a1) {
         case 1:
             func_020b29bc(-1);
             func_020b3b60((struct Unk020b3b60 *) b8, 2, 0xa000);
-            func_020ba16c((struct Unk020ba16c *) a0, (struct Unk020ba16cB *) a0, (struct Unk020b31c4 *) b8, 0x80, 0x20,
+            func_020ba16c((struct Unk020b8774B *) a0, (struct Unk020b8774B *) a0, (struct Unk020b31c4 *) b8, 0x80, 0x20,
                           0x40);
-            func_020ba364((struct Unk020ba364 *) a0, a1);
+            func_020ba364((struct Unk020b8774B *) a0, a1);
             return;
     }
 }
@@ -148,16 +148,16 @@ void func_020bc3a4(struct Unk02155638 *a0) {
     } else if (func_020a5dcc() == 0xd) {
         a0->mUnk_38 = func_020c7790(data_0213ef68);
     }
-    func_020bae2c(a0, (struct Unk020bad7c *) a0->mUnk_38);
+    func_020bae2c(a0, a0->mUnk_38);
     func_020bae1c(a0);
 }
 
 void func_020bc364(struct Unk02155638 *a0, struct Unk020a561c *a1) {
-    struct Unk020ba364 b0;
+    struct Unk020b8774B b0;
 
     func_020bad7c(a0);
     func_020ba460(a0);
-    func_020ba42c(a0, (struct Unk020ba42cB *) &b0);
+    func_020ba42c(a0, &b0);
     func_020ba364(&b0, a1);
 }
 

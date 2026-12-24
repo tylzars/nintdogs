@@ -181,23 +181,22 @@ void func_020c2d2c(struct Unk020c2d2c *a0, struct Unk020a561c *a1) {
             b0.y = v2;
             switch (a0->mUnk_44) {
                 case 0:
-                    func_020b50d0((struct Unk02067cbcB *) &b12, (struct Unk020b4840 *) &b0, a0->mUnk_42);
+                    func_020b50d0(&b12.mUnk_00, &b0, a0->mUnk_42);
                     break;
                 case 1:
-                    func_020b4840((struct Unk02067cbcB *) &b12, (struct Unk020b4840 *) &b0, a0->mUnk_42);
+                    func_020b4840(&b12.mUnk_00, &b0, a0->mUnk_42);
                     break;
                 case 2:
-                    func_020b4eac((struct Unk02067cbcB *) &b12, (struct Unk020b4840 *) &b0, a0->mUnk_42);
+                    func_020b4eac(&b12.mUnk_00, &b0, a0->mUnk_42);
                     break;
                 case 3:
-                    func_020b4c88((struct Unk02067cbcB *) &b12, (struct Unk020b4840 *) &b0, a0->mUnk_42);
+                    func_020b4c88(&b12.mUnk_00, &b0, a0->mUnk_42);
                     break;
                 case 4:
-                    func_020b4a64((struct Unk02067cbcB *) &b12, (struct Unk020b4840 *) &b0, a0->mUnk_42);
+                    func_020b4a64(&b12.mUnk_00, &b0, a0->mUnk_42);
                     break;
             }
-            func_020ba16c((struct Unk020ba16c *) &a0->mUnk_04, (struct Unk020ba16cB *) &a0->mUnk_04, &b12, 0x200, 0x200,
-                          0x100);
+            func_020ba16c(&a0->mUnk_04, &a0->mUnk_04, &b12, 0x200, 0x200, 0x100);
             break;
         case 2:
             if (data_02159e78->mUnk_06 != 0x12) {
@@ -214,7 +213,7 @@ void func_020c2d2c(struct Unk020c2d2c *a0, struct Unk020a561c *a1) {
             a0->mUnk_04.mUnk_0c.z += 0x14000;
             break;
     }
-    func_020ba364((struct Unk020ba364 *) &a0->mUnk_04, a1);
+    func_020ba364(&a0->mUnk_04, a1);
 }
 
 void func_020c2d14(struct Unk020c2d2c *a0, s32 a1) {

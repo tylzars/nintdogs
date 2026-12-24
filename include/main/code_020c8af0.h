@@ -7,7 +7,6 @@
 
 struct Unk0207c8e0;
 struct Unk0207d42cB;
-struct Unk020c8b58W;
 struct Unk020c8d14;
 struct Unk020c8e10Z;
 struct Unk020c90bc;
@@ -145,7 +144,7 @@ extern char data_02142bd0[];
 extern char data_02142bdc[];
 
 void func_020c8af0(struct Unk02159e0c *a0);
-struct Unk020c8b58W *func_020c8b58(void *a0);
+struct Unk02159e0c *func_020c8b58(void *a0);
 void func_020c8c80(void);
 s32 func_020c8cb8(struct Unk020c8d14 *a0);
 void func_020c8d14(struct Unk020c8d14 *a0);

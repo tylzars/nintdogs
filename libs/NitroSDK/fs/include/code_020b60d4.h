@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-struct Unk02067cbcB;
+struct Unk020b8774B;
 struct Unk0206ab00;
 
 extern s32 data_0213ee50;
@@ -31,8 +31,8 @@ extern s32 data_0213eea8;
 extern s32 data_0213eeac;
 extern s32 data_0213eeb0;
 
-void func_020b60d4(struct Unk02067cbcB *a0, struct Unk0206ab00 *a1, s32 a2);
-void func_020b62f8(struct Unk02067cbcB *a0, struct Unk0206ab00 *a1, s32 a2);
-void func_020b651c(struct Unk02067cbcB *a0, struct Unk0206ab00 *a1, s32 a2);
-void func_020b6740(struct Unk02067cbcB *a0, struct Unk0206ab00 *a1, s32 a2);
-void func_020b6964(struct Unk02067cbcB *a0, struct Unk0206ab00 *a1, s32 a2);
+void func_020b60d4(struct Unk020b8774B *a0, Vec3 *a1, s32 a2);
+void func_020b62f8(struct Unk020b8774B *a0, Vec3 *a1, s32 a2);
+void func_020b651c(struct Unk020b8774B *a0, Vec3 *a1, s32 a2);
+void func_020b6740(struct Unk020b8774B *a0, Vec3 *a1, s32 a2);
+void func_020b6964(struct Unk020b8774B *a0, Vec3 *a1, s32 a2);

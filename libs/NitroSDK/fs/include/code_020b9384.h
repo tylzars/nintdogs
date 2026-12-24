@@ -7,6 +7,10 @@ struct Unk020b31c4;
 struct Unk020b89fc;
 struct Unk020b95e0;
 struct Unk020b95e0B;
+struct Unk020b95e0Y;
+struct Unk020b95e0Z;
+struct Unk020b9644Y;
+struct Unk020b9644Z;
 
 struct Unk020b95e0B {
     /* 0 */ u8 pad_00[0xc];
@@ -43,4 +47,4 @@ void func_020b95e0(struct Unk020b89fc *a0);
 void func_020b9644(struct Unk020b89fc *a0, s32 a1);
 s32 func_020b96c4(struct Unk020b89fc *a0);
 s32 func_020b96d8(struct Unk020b89fc *a0);
-void func_020b96fc(struct Unk020b89fc *a0, struct Unk0206ab00 *a1);
+void func_020b96fc(struct Unk020b89fc *a0, Vec3 *a1);

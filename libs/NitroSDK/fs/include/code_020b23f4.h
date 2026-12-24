@@ -6,7 +6,7 @@
 #include "code_0200c0d8.h"
 
 struct Unk0200cf88;
-struct Unk02067cbcB;
+struct Unk020b8774B;
 struct Unk0206ab00;
 struct Unk0208ad24;
 struct Unk020a7400;
@@ -15,7 +15,6 @@ struct Unk020b257c;
 struct Unk020b257cZ;
 struct Unk020b2748;
 struct Unk020b2c40;
-struct Unk020b2d2c;
 struct Unk020b89fc;
 struct Unk021249c8;
 
@@ -60,7 +59,7 @@ void func_020b2a54(struct Unk0200cf88 *a0, Vec3 *a1);
 s32 func_020b2af4(s32 a0);
 void func_020b2b3c(s16 *a0, s16 *a1, Vec3 *a2, Vec3 *a3, Vec3 *a4);
 s32 func_020b2c40(struct Unk020b2c40 *a0);
-void func_020b2d2c(struct Unk020b2d2c *a0, s32 a1, u16 a2, s32 a3);
-void func_020b2da0(struct Unk020b2d2c *a0, u16 a1);
-void func_020b2e1c(struct Unk020b2d2c *a0, u16 a1);
-void func_020b2ea8(struct Unk02067cbcB *a0, s32 a1);
+void func_020b2d2c(struct Unk020b8774B *a0, s32 a1, u16 a2, s32 a3);
+void func_020b2da0(struct Unk020b8774B *a0, u16 a1);
+void func_020b2e1c(struct Unk020b8774B *a0, u16 a1);
+void func_020b2ea8(struct Unk020b8774B *a0, s32 a1);

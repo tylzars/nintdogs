@@ -3,14 +3,12 @@
 #include "types.h"
 #include "code_020073e4.h"
 
-struct Unk02067cbcB;
+struct Unk020b8774B;
 struct Unk0206ab00;
-struct Unk020b2d2c;
 struct Unk020b3cd8W;
 struct Unk020b3cd8X;
 struct Unk020b3cd8Y;
 struct Unk020b3cd8Z;
-struct Unk020b3ea4;
 struct Unk020b3ea4Z;
 struct Unk020b43d0Y;
 struct Unk020b450cY;
@@ -39,15 +37,6 @@ struct Unk020b3cd8X {
 struct Unk020b3cd8Y {
     /* 00 */ s32 pad_00[47];
     /* bc */ struct Unk020b3cd8Z mUnk_bc;
-};
-
-struct Unk020b3ea4 {
-    /* 00 */ Vec3 mUnk_00;
-    /* 0c */ Vec3 mUnk_0c;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
 };
 
 struct Unk020b3ea4Z {
@@ -124,12 +113,12 @@ extern s32 data_02155630;
 
 void func_020b3cd8(void *a0, s32 a1, struct Unk020b3cd8Y *a2, s32 a3);
 void func_020b3dac(void);
-void func_020b3ea4(struct Unk020b3ea4 *a0, void *a1, s32 a2, void *a3, s32 a4, struct Unk020b2d2c *a5, s32 a6, s32 a7,
+void func_020b3ea4(struct Unk020b8774B *a0, void *a1, s32 a2, void *a3, s32 a4, struct Unk020b8774B *a5, s32 a6, s32 a7,
                    s32 a8);
-void func_020b410c(struct Unk020b2d2c *a0, s32 a1);
+void func_020b410c(struct Unk020b8774B *a0, s32 a1);
 void func_020b4230(void);
-void func_020b4310(struct Unk02067cbcB *a0, struct Unk0206ab00 *a1, s32 a2);
-void func_020b43d0(struct Unk02067cbcB *a0, struct Unk0206ab00 *a1, s32 a2, s32 a3);
-void func_020b450c(struct Unk02067cbcB *a0, struct Unk0206ab00 *a1, s32 a2);
-void func_020b4754(struct Unk02067cbcB *a0, struct Unk0206ab00 *a1);
+void func_020b4310(struct Unk020b8774B *a0, Vec3 *a1, s32 a2);
+void func_020b43d0(struct Unk020b8774B *a0, struct Unk0206ab00 *a1, s32 a2, s32 a3);
+void func_020b450c(struct Unk020b8774B *a0, struct Unk0206ab00 *a1, s32 a2);
+void func_020b4754(struct Unk020b8774B *a0, struct Unk0206ab00 *a1);
 void func_020b47fc(struct Unk020b47fcX *a0, struct Unk020b47fcW *a1, struct Unk020b47fcV *a2);

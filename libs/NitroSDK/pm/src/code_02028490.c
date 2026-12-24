@@ -370,7 +370,7 @@ void func_020285d8(struct Unk02025bfc *a0, Vec3 *a1, Vec3 *a2) {
         func_020dc378((struct Unk020dc378 *) data_0214da80, a2);
         return;
     }
-    func_020a5c2c((struct Unk0206ab00 *) (&b0));
+    func_020a5c2c((Vec3 *) (&b0));
     v1 = FX_Atan2Idx(b0.mUnk_00, b0.mUnk_08) >> 4 << 1;
     v2 = data_02124e64;
     v3 = data_02159e78->mUnk_0c + 0xffffdff8;

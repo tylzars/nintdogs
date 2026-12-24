@@ -183,7 +183,7 @@ s32 func_020a5d1c(void) {
     return func_020b96c4(&data_021555f4->mUnk_88);
 }
 
-void func_020a5c2c(struct Unk0206ab00 *a0) {
+void func_020a5c2c(Vec3 *a0) {
     struct Unk021555f4 *v1;
     s32 v2;
     s32 v3;
@@ -197,19 +197,19 @@ void func_020a5c2c(struct Unk0206ab00 *a0) {
             func_020b96fc(&v1->mUnk_88, a0);
             return;
         case 5:
-            func_020b89c4((struct Unk020b8708 *) &v1->mUnk_144, a0);
+            func_020b89c4(&v1->mUnk_144, a0);
             return;
         case 1:
         case 2:
         case 3:
             v3 = func_020a7e24();
-            a0->mUnk_00.x = 0;
-            a0->mUnk_00.y = 0;
-            a0->mUnk_00.z = v3;
+            a0->x = 0;
+            a0->y = 0;
+            a0->z = v3;
             return;
         case 6:
         case 8:
-            a0->mUnk_00 = v1->mUnk_30;
+            *a0 = v1->mUnk_30;
             return;
         case 0xa:
             func_020bd634(&v1->mUnk_21c, a0);
@@ -219,7 +219,7 @@ void func_020a5c2c(struct Unk0206ab00 *a0) {
         case 0x10:
         case 0x11:
         case 0x12:
-            a0->mUnk_00 = v1->mUnk_30;
+            *a0 = v1->mUnk_30;
             return;
         case 9:
         case 0xb:
@@ -356,11 +356,11 @@ void func_020a5960(s32 a0) {
 }
 
 void func_020a5940(void) {
-    func_020bd648((struct Unk020bd200 *) (&data_021555f4->mUnk_21c), 1);
+    func_020bd648(&data_021555f4->mUnk_21c, 1);
 }
 
 void func_020a5920(void) {
-    func_020bd648((struct Unk020bd200 *) (&data_021555f4->mUnk_21c), 2);
+    func_020bd648(&data_021555f4->mUnk_21c, 2);
 }
 
 void func_020a5900(s32 a0) {
@@ -368,7 +368,7 @@ void func_020a5900(s32 a0) {
 }
 
 void func_020a58e4(void) {
-    func_020bd5e4((struct Unk020bd200 *) (&data_021555f4->mUnk_21c));
+    func_020bd5e4(&data_021555f4->mUnk_21c);
 }
 
 void func_020a587c(s32 a0) {
@@ -501,7 +501,7 @@ void func_020a54c0(void) {
             func_020b8708(&v1->mUnk_144, 4);
             return;
         case 5:
-            func_020bc328((struct Unk02155638 *) &v1->mUnk_1b4, 4);
+            func_020bc328(&v1->mUnk_1b4, 4);
             return;
         case 6:
             func_020bc448(v1->mUnk_1f0, 4);

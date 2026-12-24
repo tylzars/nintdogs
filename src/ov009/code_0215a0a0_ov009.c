@@ -163,7 +163,7 @@ s32 func_ov009_0215a47c(void) {
     struct Unk0200562c *v2;
     void *v3;
     void *v4;
-    struct Unk020bae4c *v5;
+    struct Unk020bad7c *v5;
     struct Unkov009_0215a47cY *v6;
     s32 v8;
     NNSG3dResMdl *v7;

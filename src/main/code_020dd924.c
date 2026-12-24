@@ -336,7 +336,7 @@ void func_020dd924(struct Unk0203b934_108 *a0) {
         b40 = b52;
         func_01ff832c(v5 * v2->mUnk_00, &b4, &a0->mUnk_9c, &a0->mUnk_9c);
         func_01ff832c(v5 * v2->mUnk_02, &b16, &a0->mUnk_9c, &a0->mUnk_9c);
-        func_020a5c2c((struct Unk0206ab00 *) &b136);
+        func_020a5c2c(&b136);
         if (a0->mUnk_cc != -1) {
             u16 v6;
             s32 v7;

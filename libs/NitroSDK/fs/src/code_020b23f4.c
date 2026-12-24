@@ -44,7 +44,7 @@ s32 data_0213ec54 = 0x24cd;
 s32 data_0213ec58 = 0x12000;
 s32 data_0213ec5c = 0x1800;
 
-void func_020b2ea8(struct Unk02067cbcB *a0, s32 a1) {
+void func_020b2ea8(struct Unk020b8774B *a0, s32 a1) {
     void *v1;
     s32 v2;
     s32 v3;
@@ -72,16 +72,16 @@ void func_020b2ea8(struct Unk02067cbcB *a0, s32 a1) {
     v6 = data_0213ec4c;
     v7 = func_02028120(v1);
     func_01ff832c((s32) (((s64) v7 * v6 + 0x800) >> 12), (Vec3 *) b0, &a0->mUnk_0c, &a0->mUnk_0c);
-    a0->mUnk_18 = 0;
-    a0->mUnk_1c = 0x1000;
-    a0->mUnk_20 = 0;
+    a0->mUnk_18.x = 0;
+    a0->mUnk_18.y = 0x1000;
+    a0->mUnk_18.z = 0;
     v9 = data_0213ec54;
     v10 = func_02028120(v1);
     v11 = func_02068654(func_02067ca0((s32) (((s64) v10 * v9 + 0x800) >> 12), VEC_Distance(&a0->mUnk_0c, (Vec3 *) a0)));
     a0->mUnk_24 = (s32) (((s64) v11 * 0x1680000 + 0x80000) >> 20);
 }
 
-void func_020b2e1c(struct Unk020b2d2c *a0, u16 a1) {
+void func_020b2e1c(struct Unk020b8774B *a0, u16 a1) {
     s32 v1;
     Vec3 b4;
 
@@ -100,7 +100,7 @@ void func_020b2e1c(struct Unk020b2d2c *a0, u16 a1) {
     a0->mUnk_24 = data_0213ec44;
 }
 
-void func_020b2da0(struct Unk020b2d2c *a0, u16 a1) {
+void func_020b2da0(struct Unk020b8774B *a0, u16 a1) {
     Vec3 b4;
 
     b4.x = 0;
@@ -117,7 +117,7 @@ void func_020b2da0(struct Unk020b2d2c *a0, u16 a1) {
     a0->mUnk_24 = data_0213ec44;
 }
 
-void func_020b2d2c(struct Unk020b2d2c *a0, s32 a1, u16 a2, s32 a3) {
+void func_020b2d2c(struct Unk020b8774B *a0, s32 a1, u16 a2, s32 a3) {
     Vec3 b4;
 
     b4.x = 0;

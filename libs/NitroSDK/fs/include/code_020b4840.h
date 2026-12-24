@@ -3,13 +3,8 @@
 #include "types.h"
 #include "code_020073e4.h"
 
-struct Unk02067cbcB;
+struct Unk020b8774B;
 struct Unk0206ab00;
-struct Unk020b4840;
-
-struct Unk020b4840 {
-    /* 0 */ Vec3 mUnk_00;
-};
 
 extern s32 data_0213ed40;
 extern s32 data_0213ed44;
@@ -45,9 +40,9 @@ extern s32 data_0213edb8;
 extern s32 data_0213edbc;
 extern s32 data_0213edc0;
 
-void func_020b4840(struct Unk02067cbcB *a0, struct Unk020b4840 *a1, s32 a2);
-void func_020b4a64(struct Unk02067cbcB *a0, struct Unk020b4840 *a1, s32 a2);
-void func_020b4c88(struct Unk02067cbcB *a0, struct Unk020b4840 *a1, s32 a2);
-void func_020b4eac(struct Unk02067cbcB *a0, struct Unk020b4840 *a1, s32 a2);
-void func_020b50d0(struct Unk02067cbcB *a0, struct Unk020b4840 *a1, s32 a2);
-void func_020b52f4(struct Unk02067cbcB *a0, struct Unk0206ab00 *a1, s32 a2);
+void func_020b4840(struct Unk020b8774B *a0, Vec3 *a1, s32 a2);
+void func_020b4a64(struct Unk020b8774B *a0, Vec3 *a1, s32 a2);
+void func_020b4c88(struct Unk020b8774B *a0, Vec3 *a1, s32 a2);
+void func_020b4eac(struct Unk020b8774B *a0, Vec3 *a1, s32 a2);
+void func_020b50d0(struct Unk020b8774B *a0, Vec3 *a1, s32 a2);
+void func_020b52f4(struct Unk020b8774B *a0, Vec3 *a1, s32 a2);

@@ -3,7 +3,7 @@
 #include "types.h"
 
 struct Unk0206ab00;
-struct Unk020bd1d8;
+struct Unk020b8774B;
 struct Unk020bd200;
 struct Unk020bd3bcZ;
 struct Unk020bd758;
@@ -154,11 +154,11 @@ static inline void func_020bd9bc_inline2(void) {
     }
 }
 
-void func_020bd3bc(struct Unk020bd200 *a0, void *a1);
+void func_020bd3bc(struct Unk020bd200 *a0, struct Unk020b8774B *a1);
 void func_020bd4d4();
 void func_020bd5e4(struct Unk020bd200 *a0);
 void func_020bd5f0();
-void func_020bd634(struct Unk020bd1d8 *a0, struct Unk0206ab00 *a1);
+void func_020bd634(struct Unk020bd200 *a0, Vec3 *a1);
 void func_020bd648(struct Unk020bd200 *a0, s32 a1);
 u8 func_020bd6c4(u8 a0);
 void func_020bd758(struct Unk020bd758 *a0);
