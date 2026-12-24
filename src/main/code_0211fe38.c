@@ -107,15 +107,11 @@ void func_02120848(void) {
 
 void func_02120844(void) {}
 
-struct Unk020edc34 *func_02120804(struct Unk02120a10 *a0) {
-    struct Unk020edc34 *v1;
-
+void func_02120804(struct Unk02120a10 *a0) {
     if (a0->mUnk_64 == 0) {
         func_020cf134(a0->mUnk_b8);
     }
-    v1 = &data_02159eb4->mUnk_4000;
-    v1->mUnk_868 = 1;
-    return v1;
+    data_02159eb4->mUnk_4868 = 1;
 }
 
 void func_0212041c(struct Unk0211ffc0Y *a0) {
@@ -231,7 +227,7 @@ void func_0211ffc0(struct Unk0211ffc0Y *a0) {
             }
             break;
         case 1:
-            if (data_02159eb4->mUnk_4000.mUnk_860 != 0) {
+            if (data_02159eb4->mUnk_4860 != 0) {
                 v6 = data_0214d624.mUnk_00;
                 v7 = data_0214d624.mUnk_01;
                 v8 = func_021027bc(2, v6, v7);

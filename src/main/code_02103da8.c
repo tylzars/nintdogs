@@ -153,13 +153,13 @@ void func_02104450(struct Unk02104720Z *a0) {
     s32 v4;
     s32 v5;
 
-    if (data_02159eb4->mUnk_4000.mUnk_8b8 == 1) {
+    if (data_02159eb4->mUnk_48b8 == 1) {
         func_02107c68(&a0->mUnk_08);
         func_02107c68(&a0->mUnk_44);
         func_02107c68(&a0->mUnk_80);
         return;
     }
-    if (data_02159eb4->mUnk_4000.mUnk_860 == 0) {
+    if (data_02159eb4->mUnk_4860 == 0) {
         return;
     }
     if ((data_0214d624.mUnk_02 & 2) == 0) {
@@ -221,16 +221,11 @@ void func_021043c0(s32 *a0) {
     func_02003c00(0x10);
 }
 
-struct Unk020edc34 *func_02104380(s32 *a0) {
-    struct Unk020edc34 *v1;
-
+void func_02104380(s32 *a0) {
     *a0 = *a0 + 1;
-    v1 = func_02003a34();
-    if (v1) {
-        v1 = &data_02159eb4->mUnk_4000;
-        v1->mUnk_868 = 1;
+    if (func_02003a34()) {
+        data_02159eb4->mUnk_4868 = 1;
     }
-    return v1;
 }
 
 void func_02104360(s32 *a0) {
@@ -265,33 +260,25 @@ void func_021042ac(s32 *a0) {
     *a0 = 0;
 }
 
-struct Unk020edc34 *func_02104240(struct Unk02104240 *a0) {
-    struct Unk020edc34 *v1;
-    struct Unk020edc34 *v2;
-    struct Unk020edc34 *v3;
-
+void func_02104240(struct Unk02104240 *a0) {
     if (a0->mUnk_08 != 0) {
-        v2 = func_02003a34();
-        if (!v2) {
-            return v2;
+        if (!func_02003a34()) {
+            return;
         }
-        v3 = &data_02159eb4->mUnk_4000;
-        v3->mUnk_868 = 1;
-        return v3;
+        data_02159eb4->mUnk_4868 = 1;
+        return;
     }
-    v1 = &data_02159eb4->mUnk_4000;
-    v1->mUnk_868 = 1;
-    return v1;
+    data_02159eb4->mUnk_4868 = 1;
 }
 
 void func_021041e0(struct Unk021041e0Z *a0) {
     struct Unk0215a028 *v1;
 
     v1 = data_02159eb4;
-    if ((v1->mUnk_4000.mUnk_870 & 0x10000000) == 0) {
+    if ((v1->mUnk_4870 & 0x10000000) == 0) {
         return;
     }
-    NNS_GfdRegisterNewVramTransferTask(0x23, v1->mUnk_4000.mUnk_848, a0->mUnk_14, a0->mUnk_1c);
+    NNS_GfdRegisterNewVramTransferTask(0x23, v1->mUnk_4848, a0->mUnk_14, a0->mUnk_1c);
     NNS_GfdRegisterNewVramTransferTask(0x1e, 0x1c0, a0->mUnk_10, 0x40);
     a0->mUnk_00 = 0;
 }
@@ -306,7 +293,7 @@ void func_02104164(struct Unk02104164 *a0) {
     if (v1 == 0) {
         return;
     }
-    if ((data_02159eb4->mUnk_4000.mUnk_870 & 1) == 0) {
+    if ((data_02159eb4->mUnk_4870 & 1) == 0) {
         return;
     }
     NNS_GfdRegisterNewVramTransferTask(0x23, 0, v1, a0->mUnk_1c);

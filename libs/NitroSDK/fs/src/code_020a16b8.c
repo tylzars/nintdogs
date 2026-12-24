@@ -113,7 +113,7 @@ void func_020a2184(void) {
 
     v1 = data_02159eb4;
     if (v1->mUnk_11160 == 0) {
-        v1->mUnk_4000.mUnk_868 = 1;
+        v1->mUnk_4868 = 1;
     }
 }
 
@@ -216,11 +216,11 @@ void func_020a1a3c(struct Unk020a1a3c *a0) {
             }
             func_020f9614(1);
             v5 = data_02159eb4;
-            if (v5->mUnk_4000.mUnk_8b8 == 1) {
+            if (v5->mUnk_48b8 == 1) {
                 a0->mUnk_10 = 6;
                 return;
             }
-            if (v5->mUnk_4000.mUnk_860 == 0) {
+            if (v5->mUnk_4860 == 0) {
                 return;
             }
             v6 = data_0214d624.mUnk_00;

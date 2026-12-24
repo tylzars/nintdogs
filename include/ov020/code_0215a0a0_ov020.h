@@ -3,11 +3,9 @@
 #include "types.h"
 
 struct Unk0207d42cB;
-struct Unk020c9990X;
 struct Unk02159e2c;
 struct Unkov020_0215a170Y;
 struct Unkov020_0215a170Z;
-struct Unkov020_0215a4a8;
 
 struct Unkov020_0215a170Y {
     /* 0 */ u16 mUnk_00;
@@ -32,5 +30,5 @@ void func_ov020_0215a170(void);
 struct Unk02159e2c *func_ov020_0215a2bc(struct Unk0207d42cB **a0);
 void func_ov020_0215a45c(void *a0);
 struct Unk020c9990X *func_ov020_0215a468(s32 *a0);
-void func_ov020_0215a4a8(struct Unkov020_0215a4a8 *a0);
+void func_ov020_0215a4a8(struct Unk020c9990X *a0);
 void func_ov020_0215a5bc(void);

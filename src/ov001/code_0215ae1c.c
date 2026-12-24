@@ -19,7 +19,7 @@
 #include "uncompress_to_halfwords.h"
 #include "vram_transfer_queue.h"
 
-static inline struct Unk02081174 *func_ov001_0215ae1c_inline(struct Unk0207d42cB **a0, char *a1) {
+static inline void *func_ov001_0215ae1c_inline(struct Unk0207d42cB **a0, char *a1) {
     u8 b0[10];
     u8 b1[64];
 
@@ -28,7 +28,7 @@ static inline struct Unk02081174 *func_ov001_0215ae1c_inline(struct Unk0207d42cB
     return func_020c79a0(a0, b1);
 }
 
-static inline struct Unk02081174 *func_ov001_0215ae1c_inline2(struct Unk0207d42cB **a0, char *a1, char *a2) {
+static inline void *func_ov001_0215ae1c_inline2(struct Unk0207d42cB **a0, char *a1, char *a2) {
     u8 b0[10];
     u8 b1[64];
 
@@ -97,12 +97,10 @@ void func_ov001_0215ae1c(struct Unk0207d42cB **a0, s32 a1) {
     }
     func_ov001_0215ba74();
     data_ov001_0215c540->mUnk_c15c = func_ov001_0215ae1c_inline(data_ov001_0215c540->mUnk_c1e0, "training.bnbl");
-    data_ov001_0215c540->mUnk_c160 =
-        (struct Unk020fbde0 *) func_ov001_0215ae1c_inline(data_ov001_0215c540->mUnk_c1e0, "training.bncl");
+    data_ov001_0215c540->mUnk_c160 = func_ov001_0215ae1c_inline(data_ov001_0215c540->mUnk_c1e0, "training.bncl");
     data_ov001_0215c540->mUnk_c164 =
         func_ov001_0215ae1c_inline(data_ov001_0215c540->mUnk_c1e0, "training_obj.nce.bncd");
-    data_ov001_0215c540->mUnk_c168 =
-        (struct Unk02085ce8 *) func_ov001_0215ae1c_inline(data_ov001_0215c540->mUnk_c1e0, "training.bnll");
+    data_ov001_0215c540->mUnk_c168 = func_ov001_0215ae1c_inline(data_ov001_0215c540->mUnk_c1e0, "training.bnll");
     v1 = func_ov001_0215ae1c_inline(data_ov001_0215c540->mUnk_c1e0, "training_obj.NCLR");
     v2 = func_ov001_0215ae1c_inline(data_ov001_0215c540->mUnk_c1e0, "training_bg.NCLR");
     v3 = func_ov001_0215ae1c_inline(data_ov001_0215c540->mUnk_c1e0, "training_bg.NCGR");

@@ -131,7 +131,7 @@ void func_02106454(struct Unk02106454X *a0) {
     v16 = 0;
     v17 = 0;
     do {
-        v18 = func_020f2314(v15, v11, v12, v13 + 0x17, data_02159eb4->mUnk_4000.mUnk_844);
+        v18 = func_020f2314(v15, v11, v12, v13 + 0x17, data_02159eb4->mUnk_4844);
         func_020f2664(v18, v16);
         func_020f2254(v17, v18, 0xe);
         v13++;

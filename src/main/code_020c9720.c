@@ -329,7 +329,7 @@ void func_020c9bf0(struct Unk021555f4 *a0, void *a1, Vec3 *a2) {
     a2->z = VEC_DotProduct(&b0, &a0->mUnk_48);
 }
 
-void func_020c9ad4(struct Unkov020_0215a4a8 *a0) {
+void func_020c9ad4(struct Unk020c9990X *a0) {
     s32 v1;
     s32 v2;
     s32 v3;

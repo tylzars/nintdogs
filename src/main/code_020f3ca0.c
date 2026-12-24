@@ -258,7 +258,7 @@ struct Unk020fbf44B *func_020f4084(u32 a0) {
     } while (v31 < 9);
     func_02102df4(3, 0xb, (s16) v30, 0);
     func_02102df4(3, 0xc, (s16) v30, 0);
-    return func_02102df4(3, 0xa, (s16) v30, 0);
+    func_02102df4(3, 0xa, (s16) v30, 0);
 }
 
 void func_020f3fb0(void) {

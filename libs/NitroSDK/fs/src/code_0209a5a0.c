@@ -17,10 +17,10 @@ void func_0209b114(void) {
     v1 = data_02159eb4;
     if (v1->mUnk_b4 == 0x17) {
         if (v1->mUnk_11160 == 0) {
-            v1->mUnk_4000.mUnk_868 = 1;
+            v1->mUnk_4868 = 1;
         }
     } else {
-        v1->mUnk_4000.mUnk_868 = 1;
+        v1->mUnk_4868 = 1;
     }
 }
 

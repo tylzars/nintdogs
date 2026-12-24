@@ -132,7 +132,7 @@ s32 func_020deb3c(void) {
         if (func_02105560() == 1) {
             v1 = 1;
         }
-    } else if (data_02159eb4->mUnk_4000.mUnk_8b8 == 5) {
+    } else if (data_02159eb4->mUnk_48b8 == 5) {
         v1 = 0;
     }
     return v1;

@@ -28,7 +28,7 @@ struct Unkov020_0215a170Z *data_ov020_0215a600;
 
 void func_ov020_0215a5bc(void) {}
 
-void func_ov020_0215a4a8(struct Unkov020_0215a4a8 *a0) {
+void func_ov020_0215a4a8(struct Unk020c9990X *a0) {
     s32 v1;
 
     if ((u16) (data_0214d5fc.mUnk_02 & 0x40) != 0 && (a0->mUnk_80 = a0->mUnk_80 + 0x100) == 0x4000) {

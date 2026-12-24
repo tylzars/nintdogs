@@ -26,7 +26,7 @@ s32 data_ov011_0215b3c0;
 
 void func_ov011_0215b324(void) {}
 
-void func_ov011_0215b254(struct Unkov020_0215a4a8 *a0) {
+void func_ov011_0215b254(struct Unk020c9990X *a0) {
     if (data_ov011_0215b3c4->mUnk_874 != 0) {
         if ((u16) (data_0214d5fc.mUnk_02 & 0x40) != 0 && (a0->mUnk_80 = a0->mUnk_80 + 0x100) == 0x4000) {
             a0->mUnk_80 = 0x3f00;

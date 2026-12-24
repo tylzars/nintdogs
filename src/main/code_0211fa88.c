@@ -39,15 +39,11 @@ void func_0211fdf8(void) {
 
 void func_0211fdf4(void) {}
 
-struct Unk020edc34 *func_0211fdb4(struct Unk0211fdb4 *a0) {
-    struct Unk020edc34 *v1;
-
+void func_0211fdb4(struct Unk0211fdb4 *a0) {
     if (a0->mUnk_70 == 0) {
         func_020cf134(a0->mUnk_74);
     }
-    v1 = &data_02159eb4->mUnk_4000;
-    v1->mUnk_868 = 1;
-    return v1;
+    data_02159eb4->mUnk_4868 = 1;
 }
 
 void func_0211fa88(struct Unk0211fa88 *a0) {

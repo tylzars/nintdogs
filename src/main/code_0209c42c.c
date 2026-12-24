@@ -42,8 +42,8 @@ void func_0209c42c(struct Unk0209ba74 *a0) {
     v65 = &a0->mUnk_1cc0;
     v2 = func_020ff59c(v65->mUnk_08, v65->mUnk_0a);
     v3 = func_021027bc(2, data_0214d624.mUnk_00, data_0214d624.mUnk_01);
-    v4 = data_02159eb4->mUnk_4000.mUnk_860 != 0 && (data_0214d624.mUnk_02 & 2) != 0;
-    v6 = data_02159eb4->mUnk_4000.mUnk_860 != 0 && (data_0214d624.mUnk_02 & 2) == 0;
+    v4 = data_02159eb4->mUnk_4860 != 0 && (data_0214d624.mUnk_02 & 2) != 0;
+    v6 = data_02159eb4->mUnk_4860 != 0 && (data_0214d624.mUnk_02 & 2) == 0;
     v7 = 0;
     func_02102c14(2, 4, 0);
     func_02102c14(2, 5, 0);

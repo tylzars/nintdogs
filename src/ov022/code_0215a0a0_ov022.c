@@ -32,7 +32,7 @@ struct Unkov022_0215a7c0B *data_ov022_0215a7c0;
 
 void func_ov022_0215a728(void) {}
 
-void func_ov022_0215a670(struct Unkov020_0215a4a8 *a0) {
+void func_ov022_0215a670(struct Unk020c9990X *a0) {
     if ((u16) (data_0214d5fc.mUnk_02 & 0x40) != 0) {
         a0->mUnk_80 += 0x100;
         if (a0->mUnk_80 == 0x4000) {

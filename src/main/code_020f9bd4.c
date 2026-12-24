@@ -95,7 +95,7 @@ void func_020f9f54(struct Unk020f4f70 *a0) {
     v1 = data_02159eb4;
     v2 = &a0->mUnk_1c48;
     if (v1->mUnk_a8 == 6) {
-        v1->mUnk_4000.mUnk_83c = 0x2000;
+        v1->mUnk_483c = 0x2000;
     }
     func_020ff1b4(9);
     a0->mUnk_00 = 0;
@@ -268,7 +268,7 @@ void func_020f9db8(struct Unk020f4f70 *a0) {
     a0->mUnk_00 = a0->mUnk_00 - 1;
     v1 = a0->mUnk_00;
     if (v1 < 0) {
-        data_02159eb4->mUnk_4000.mUnk_868 = 1;
+        data_02159eb4->mUnk_4868 = 1;
         return;
     }
     func_020ece5c(2, &a0->mUnk_f0, v1, 0x10);

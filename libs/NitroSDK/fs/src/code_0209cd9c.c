@@ -52,7 +52,7 @@ void func_0209cd9c(struct Unk0209ba74 *a0) {
 
     v1 = &a0->mUnk_1cc0;
     func_020ff59c(v1->mUnk_08, v1->mUnk_0a);
-    if (data_02159eb4->mUnk_4000.mUnk_860 == 0) {
+    if (data_02159eb4->mUnk_4860 == 0) {
         return;
     }
     v2 = data_0214d624.mUnk_01;

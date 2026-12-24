@@ -304,7 +304,7 @@ void func_020fc67c(struct Unk020fd7f4 *a0, s32 a1, s32 a2) {
         a0->mUnk_32 = v6 - 1;
         return;
     }
-    if (data_02159eb4->mUnk_4000.mUnk_860 == 0) {
+    if (data_02159eb4->mUnk_4860 == 0) {
         return;
     }
     if (a0->mUnk_00 != 1) {

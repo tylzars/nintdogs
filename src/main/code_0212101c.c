@@ -103,12 +103,8 @@ void func_02121b44(void) {
 
 void func_02121b40(void) {}
 
-struct Unk020edc34 *func_02121b24(void) {
-    struct Unk020edc34 *v1;
-
-    v1 = &data_02159eb4->mUnk_4000;
-    v1->mUnk_868 = 1;
-    return v1;
+void func_02121b24(void) {
+    data_02159eb4->mUnk_4868 = 1;
 }
 
 void func_0212172c(struct Unk02120a10 *a0) {
@@ -303,12 +299,8 @@ void func_02121628(void) {
 
 void func_02121624(void) {}
 
-struct Unk020edc34 *func_02121608(void) {
-    struct Unk020edc34 *v1;
-
-    v1 = &data_02159eb4->mUnk_4000;
-    v1->mUnk_868 = 1;
-    return v1;
+void func_02121608(void) {
+    data_02159eb4->mUnk_4868 = 1;
 }
 
 void func_02121430(struct Unk02120a10 *a0) {

@@ -234,7 +234,7 @@ void func_020f7c18(s32 *a0) {
 void func_020f7be8(s32 *a0) {
     *a0 = *a0 + 1;
     if (*a0 > 0x14) {
-        data_02159eb4->mUnk_4000.mUnk_868 = 1;
+        data_02159eb4->mUnk_4868 = 1;
     }
 }
 

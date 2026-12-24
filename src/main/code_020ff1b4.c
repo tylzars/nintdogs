@@ -280,14 +280,14 @@ void func_020ffcb4(struct Unk020ffcb4 *a0) {
         case 0:
             func_0209fea8(&a0->mUnk_2c);
             v3 = data_02159eb4;
-            if (v3->mUnk_4000.mUnk_8b8 == 1) {
+            if (v3->mUnk_48b8 == 1) {
                 v9 = data_0214d624.mUnk_01;
                 a0->mUnk_1c18 = data_0214d624.mUnk_00;
                 a0->mUnk_1c1a = v9;
                 a0->mUnk_28 = 3;
                 return;
             }
-            if (v3->mUnk_4000.mUnk_860 == 0) {
+            if (v3->mUnk_4860 == 0) {
                 return;
             }
             v4 = func_021027bc(2, data_0214d624.mUnk_00, data_0214d624.mUnk_01);
@@ -408,7 +408,7 @@ void func_020ffcb4(struct Unk020ffcb4 *a0) {
                 return;
             }
             v14 = &a0->mUnk_94[a0->mUnk_0c];
-            v15 = func_020ed624(2, 0, v14->mUnk_06, (struct Unk020ed624Y *) 2);
+            v15 = func_020ed624(2, 0, v14->mUnk_06, 2);
             func_020f1da8(0, a0->mUnk_20, 0xb);
             func_020f130c(0, func_02103290(2), a0->mUnk_20, 0xb, v15);
             v16 = func_020ed624(2, 0, v14->mUnk_06, 0);
@@ -676,10 +676,10 @@ void func_020ff908(void) {
     v1 = data_02159eb4;
     if (v1->mUnk_b4 == 0xb) {
         if (v1->mUnk_11160 == 0) {
-            v1->mUnk_4000.mUnk_868 = 1;
+            v1->mUnk_4868 = 1;
         }
     } else {
-        v1->mUnk_4000.mUnk_868 = 1;
+        v1->mUnk_4868 = 1;
     }
 }
 
@@ -958,7 +958,7 @@ void *func_020ff1b4(s32 a0) {
     struct Unk020ff2b4 *v4;
     s32 v5;
     u8 *v6;
-    struct Unk020ff1b4Y *v7;
+    FSArchive *v7;
     u8 b0[68];
 
     v1 = data_02146044;
@@ -978,9 +978,9 @@ void *func_020ff1b4(s32 a0) {
         if (!v6) {
             v4->mUnk_08 = data_021456a4[v3];
             v7 = func_020c78f4(data_0215a028->mUnk_04, v4->mUnk_08, b0);
-            v4->mUnk_04 = v7->mUnk_50->mUnk_08;
+            v4->mUnk_04 = ((struct Unk020ff1b4Y *) v7)->mUnk_50->mUnk_08;
             v4->mUnk_00 = a0;
-            v4->mUnk_0c = (FSArchive *) v7;
+            v4->mUnk_0c = v7;
             return v7;
         }
     }

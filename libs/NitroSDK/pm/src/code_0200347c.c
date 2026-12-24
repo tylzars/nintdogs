@@ -289,8 +289,8 @@ s32 func_02003a50(void) {
     return data_0214ce78.mUnk_04 == 0;
 }
 
-struct Unk020edc34 *func_02003a34(void) {
-    return (struct Unk020edc34 *) (data_0214cd9c.mUnk_04 == 0);
+s32 func_02003a34(void) {
+    return data_0214cd9c.mUnk_04 == 0;
 }
 
 s32 func_02003a00(void) {

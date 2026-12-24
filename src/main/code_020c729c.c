@@ -247,8 +247,8 @@ u32 func_020c7a14(FSFile *a0, FSFileID a1) {
     return OpenFileFast(a0, a1);
 }
 
-struct Unk02081174 *func_020c79a0(struct Unk0207d42cB **a0, u8 *a1) {
-    struct Unk02081174 *v1;
+void *func_020c79a0(struct Unk0207d42cB **a0, u8 *a1) {
+    void *v1;
     u32 v2;
     struct Unk020c7020Z b0;
 
@@ -263,9 +263,9 @@ struct Unk02081174 *func_020c79a0(struct Unk0207d42cB **a0, u8 *a1) {
     return v1;
 }
 
-struct Unk020ff1b4Y *func_020c78f4(void *a0, void *a1, u8 *a2) {
+FSArchive *func_020c78f4(void *a0, void *a1, u8 *a2) {
     NNSiFndArchiveHeader *v4;
-    struct Unk020ff1b4Y *v1;
+    FSArchive *v1;
     u8 *v3;
     s32 v2;
     struct Unk020c7020Z b0;
@@ -278,7 +278,7 @@ struct Unk020ff1b4Y *func_020c78f4(void *a0, void *a1, u8 *a2) {
         if (v3 != 0) {
             v4 = (NNSiFndArchiveHeader *) (v3 + 0x60);
             if (v2 == func_02087e70(&b0.mUnk_00, v4, v2) && func_0207e154(v3, a1, v4) != 0) {
-                v1 = (struct Unk020ff1b4Y *) v3;
+                v1 = (FSArchive *) v3;
             }
         }
         FS_CloseFile(&b0.mUnk_00);

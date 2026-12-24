@@ -286,7 +286,7 @@ void func_020fda08(struct Unk020fd7f4 *a0) {
     }
     v4 = func_021032b0(2);
     v5 = func_021032d0(2);
-    v6 = data_02159eb4->mUnk_4000.mUnk_844;
+    v6 = data_02159eb4->mUnk_4844;
     a0->mUnk_18 = func_020f2314(0, v4, v5, a0->mUnk_20, v6);
     func_020f2664(a0->mUnk_18, 0);
     func_020f2254(0, a0->mUnk_18, 0xe);

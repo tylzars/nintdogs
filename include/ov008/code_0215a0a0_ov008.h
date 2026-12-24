@@ -4,9 +4,7 @@
 
 struct Unk0207d42cB;
 struct Unk020c4238;
-struct Unk020c9990X;
 struct Unk02159e2c;
-struct Unkov020_0215a4a8;
 struct Unkov008_0215a170Y;
 struct Unkov008_0215a444Y;
 struct Unkov008_0215a780B;
@@ -41,5 +39,5 @@ void func_ov008_0215a170(void);
 struct Unk02159e2c *func_ov008_0215a2bc(struct Unk0207d42cB **a0);
 void func_ov008_0215a444(struct Unk020c4238 *a0);
 struct Unk020c9990X *func_ov008_0215a65c(s32 *a0);
-void func_ov008_0215a69c(struct Unkov020_0215a4a8 *a0);
+void func_ov008_0215a69c(struct Unk020c9990X *a0);
 void func_ov008_0215a754(void);

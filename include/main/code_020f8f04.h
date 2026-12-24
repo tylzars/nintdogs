@@ -2,7 +2,6 @@
 
 #include "types.h"
 
-struct Unk020edc34;
 struct Unk020f8f04;
 
 void func_020f8f04(struct Unk020f8f04 *a0, s32 a1);
@@ -38,9 +37,9 @@ void func_020f9874(void);
 void func_020f98f8(s32 a0);
 void func_020f9910(void);
 void func_020f9980(void);
-s32 func_020f9a28(void);
+void func_020f9a28(void);
 void func_020f9aa8(void);
-struct Unk020edc34 *func_020f9aec(void);
+void func_020f9aec(void);
 s32 func_020f9b30(s32 a0);
 s32 func_020f9b58(s32 a0);
 void *func_020f9b80(s32 a0);

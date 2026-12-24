@@ -92,14 +92,14 @@ void func_020a2428(struct Unk020a2428 *a0, s32 a1) {
                 return;
             }
             v5 = data_02159eb4;
-            if (v5->mUnk_4000.mUnk_8b8 == 1) {
+            if (v5->mUnk_48b8 == 1) {
                 v6 = data_0214d624.mUnk_01;
                 a0->mUnk_1c18 = data_0214d624.mUnk_00;
                 a0->mUnk_1c1a = v6;
                 a0->mUnk_20 = 5;
                 return;
             }
-            if (v5->mUnk_4000.mUnk_860 == 0) {
+            if (v5->mUnk_4860 == 0) {
                 return;
             }
             v7 = func_021027bc(2, data_0214d624.mUnk_00, data_0214d624.mUnk_01);

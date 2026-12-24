@@ -189,6 +189,6 @@ void func_020f128c(void);
 void func_020f1290(void);
 void func_020f1294(void);
 void func_020f1300(s32 a0, s32 a1);
-void func_020f130c(s32 a0, struct Unk02085ce8 *a1, s32 a2, s32 a3, u16 *a4);
+void func_020f130c(s32 a0, struct Unk02085ce8 *a1, s32 a2, s32 a3, void *a4);
 void func_020f15d0(s32 a0, struct Unk02085ce8 *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
 void func_020f1758(s32 a0, struct Unk02085ce8 *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);

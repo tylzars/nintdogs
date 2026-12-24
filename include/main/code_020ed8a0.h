@@ -4,7 +4,6 @@
 #include "code_0200347c.h"
 
 struct Unk020fbde0;
-struct Unk020edc34;
 struct Unk020fbf44B;
 struct Unk02085ce8;
 struct Unk021041e0Z;
@@ -76,7 +75,7 @@ struct Unkov001_0215c540 {
 };
 
 void func_020ed8a0(void);
-struct Unk020edc34 *func_020edc34(void);
+void func_020edc34(void);
 void func_020edc68(void);
 void func_020eddbc(void);
 void func_020edfdc(void);

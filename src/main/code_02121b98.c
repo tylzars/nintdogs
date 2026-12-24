@@ -29,11 +29,11 @@ void func_02121b98(struct Unk02121b98 *a0) {
         case 0:
             func_020f9614(1);
             v2 = data_02159eb4;
-            if (v2->mUnk_4000.mUnk_8b8 == 1) {
+            if (v2->mUnk_48b8 == 1) {
                 a0->mUnk_04 = 2;
                 return;
             }
-            if (v2->mUnk_4000.mUnk_860 == 0) {
+            if (v2->mUnk_4860 == 0) {
                 return;
             }
             v3 = data_0214d624.mUnk_01;

@@ -101,12 +101,8 @@ void func_020a47bc(void) {
 
 void func_020a47b8(void) {}
 
-struct Unk020edc34 *func_020a479c(void) {
-    struct Unk020edc34 *v1;
-
-    v1 = &data_02159eb4->mUnk_4000;
-    v1->mUnk_868 = 1;
-    return v1;
+void func_020a479c(void) {
+    data_02159eb4->mUnk_4868 = 1;
 }
 
 void *func_020a4704(s32 a0) {

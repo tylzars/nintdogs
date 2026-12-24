@@ -57,7 +57,7 @@ void func_02108154(struct Unk02107f2c *a0) {
     func_02107f2c_inline2(a0);
 }
 
-void func_021080b8(void *a0) {
+void func_021080b8(struct Unk02107f2c *a0) {
     struct Unk02107f2c *v1;
 
     v1 = a0;
@@ -97,7 +97,7 @@ void func_02108008(struct Unk02107f2c *a0, s32 a1, s32 a2) {
     }
 }
 
-void func_02107f2c(void *a0, s32 a1) {
+void func_02107f2c(struct Unk02107f2c *a0, s32 a1) {
     struct Unk02107f2c *v1;
     s32 v2;
     u32 v3;
@@ -363,7 +363,7 @@ void func_021076a4(struct Unk021076a4 *a0) {
     v12 = 0;
     v13 = 0;
     do {
-        v14 = func_020f2314(v11, v7, v8, v9 + 0xa, data_02159eb4->mUnk_4000.mUnk_844);
+        v14 = func_020f2314(v11, v7, v8, v9 + 0xa, data_02159eb4->mUnk_4844);
         func_020f2664(v14, v12);
         func_020f2254(v13, v14, 0xe);
         v9++;

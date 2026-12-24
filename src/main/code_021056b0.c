@@ -108,7 +108,7 @@ void func_02105c24(struct Unk02106454X *a0) {
     struct Unk020cf098 *v39;
 
     a0->mUnk_1cb8.mUnk_04 = 0;
-    if (data_02159eb4->mUnk_4000.mUnk_860 != 0 && (data_0214d624.mUnk_02 & 2) != 0) {
+    if (data_02159eb4->mUnk_4860 != 0 && (data_0214d624.mUnk_02 & 2) != 0) {
         v1 = (s16) (s32) data_0214d624.mUnk_00;
         v2 = (s16) (s32) data_0214d624.mUnk_01;
         v3 = func_021027bc(2, v1, v2);

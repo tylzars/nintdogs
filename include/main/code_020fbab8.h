@@ -8,7 +8,6 @@ struct Unk02006cb4;
 struct Unk020fb66c;
 struct Unk020fbf44B;
 struct Unk0207d42cB;
-struct Unk020edc34;
 struct Unk020fbca0;
 struct Unk020fbcb0;
 struct Unk020fbe04B;
@@ -99,7 +98,7 @@ s32 func_020fc0ec(Unk02085d14 *a0, struct Unk02006cb4 *a1, Unk02085e80 a2, Unk02
 void func_020fc27c(s32 a0, s32 a1, s32 a2, s32 a3);
 s32 func_020fc3f4(struct Unk020fc3f4 *a0, struct Unk0207d42cB **a1, s32 a2);
 s32 func_020fc51c(void);
-struct Unk020edc34 *func_020fc540(void);
+void func_020fc540(void);
 void func_020fc55c(struct Unk020fc55c *a0);
 void func_020fc568(void);
 void func_020fc574(struct Unk020fc55c *a0);

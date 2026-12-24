@@ -5,7 +5,6 @@
 #include "main/code_021081f0.h"
 
 struct Unk0215a028;
-struct Unk020edc34;
 struct Unk020ff1b4Y;
 struct Unk020fbf44B;
 struct Unk021018d0Y;

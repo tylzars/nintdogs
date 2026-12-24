@@ -6,7 +6,6 @@
 #include "code_020c4038.h"
 
 struct Unk0207d42cB;
-struct Unk020edc34;
 struct Unk020c4238;
 struct Unk0211a4d0U;
 struct Unk0211a4d0V;
@@ -118,7 +117,7 @@ void func_0211ac18(void);
 struct Unk0215a07c **func_0211ac34(void);
 struct Unk0215a07c *func_0211ac68(struct Unk0207d42cB **a0, struct Unk02159e2c *a1);
 s32 func_0211ad00(void);
-struct Unk020edc34 *func_0211ad1c(struct Unk0211ad1c *a0);
+void func_0211ad1c(struct Unk0211ad1c *a0);
 void func_0211ad90(void);
 void func_0211ad94(void);
 void func_0211ade8(void);

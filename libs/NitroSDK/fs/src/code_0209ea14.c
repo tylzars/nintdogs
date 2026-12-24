@@ -69,9 +69,9 @@ void func_0209edb0(void) {
         }
         func_020d61fc();
         func_020a5bf0();
-        data_02159eb4->mUnk_4000.mUnk_868 = 1;
+        data_02159eb4->mUnk_4868 = 1;
     } else {
-        v1->mUnk_4000.mUnk_868 = 1;
+        v1->mUnk_4868 = 1;
     }
 }
 

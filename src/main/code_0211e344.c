@@ -109,11 +109,11 @@ void func_0211e344(struct Unk0211fa88 *a0) {
             break;
         case 2:
             func_020f9614(1);
-            if (data_02159eb4->mUnk_4000.mUnk_8b8 == 1) {
+            if (data_02159eb4->mUnk_48b8 == 1) {
                 a0->mUnk_04 = 3;
                 return;
             }
-            if (data_02159eb4->mUnk_4000.mUnk_860 == 0) {
+            if (data_02159eb4->mUnk_4860 == 0) {
                 break;
             }
             v2 = data_0214d624.mUnk_00;
@@ -243,12 +243,12 @@ void func_0211e344(struct Unk0211fa88 *a0) {
             break;
         case 6:
             func_020f9614(1);
-            if (data_02159eb4->mUnk_4000.mUnk_8b8 == 1) {
+            if (data_02159eb4->mUnk_48b8 == 1) {
                 func_0208ff8c(0x41);
                 a0->mUnk_04 = 8;
                 return;
             }
-            if (data_02159eb4->mUnk_4000.mUnk_860 == 0) {
+            if (data_02159eb4->mUnk_4860 == 0) {
                 break;
             }
             v6 = data_0214d624.mUnk_00;

@@ -282,7 +282,7 @@ s32 func_020cbf5c(struct Unk020cbf5c *a0) {
     return v1;
 }
 
-void func_020cbea0(void *a0, s32 a1) {
+void func_020cbea0(struct Unk0207d42cB **a0, s32 a1) {
     struct Unk020cbc38 *v1;
     enum { func_020cbea0_enum } v3;
     s32 v2;
@@ -414,7 +414,7 @@ static inline u16 *func_020cbb18_inline(struct Unk020cb9f8 *a0, s32 a1, u16 *a2)
     return (u16 *) (a0->mUnk_08 + a0->mUnk_04[v1]);
 }
 
-void func_020cbb18(struct Unk020cb9f8 *a0, s32 a1, struct Unk020ed624Y *a2, void *a3, u32 a4, s32 a5) {
+void func_020cbb18(struct Unk020cb9f8 *a0, s32 a1, s32 a2, void *a3, u32 a4, s32 a5) {
     u16 *v1;
     u16 *v2;
     u32 v3;
@@ -438,7 +438,7 @@ void func_020cbb18(struct Unk020cb9f8 *a0, s32 a1, struct Unk020ed624Y *a2, void
     }
 }
 
-void func_020cbaf0(struct Unk020cb9f8 *a0, s32 a1, struct Unk020ed624Y *a2, void *a3, s32 a4) {
+void func_020cbaf0(struct Unk020cb9f8 *a0, s32 a1, s32 a2, void *a3, s32 a4) {
     func_020cbb18(a0, a1, a2, a3, a4, -1);
 }
 

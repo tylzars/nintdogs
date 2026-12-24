@@ -206,10 +206,10 @@ void func_020f389c(s32 a0, struct Unk020f48ecZ *a1, s16 a2, s16 a3) {
     }
     if (a0 == 1) {
         if (func_02107e14(&a1->mUnk_a8, a2, a3) != 0) {
-            data_02159eb4->mUnk_4000.mUnk_8b8 = 1;
+            data_02159eb4->mUnk_48b8 = 1;
         }
     } else if (a0 == 3 && func_02107e14(&a1->mUnk_6c, a2, a3) != 0) {
-        data_02159eb4->mUnk_4000.mUnk_8b8 = 1;
+        data_02159eb4->mUnk_48b8 = 1;
     }
     a1->mUnk_04 = 0;
 }
@@ -224,7 +224,7 @@ void func_020f3568(struct Unk020f48ecZ *a0) {
     s32 v7;
 
     v1 = 0;
-    data_02159eb4->mUnk_4000.mUnk_8b8 = v1;
+    data_02159eb4->mUnk_48b8 = v1;
     if ((data_0214d624.mUnk_02 & 2) == 0) {
         return;
     }
@@ -247,21 +247,21 @@ void func_020f3568(struct Unk020f48ecZ *a0) {
                     } else {
                         func_020f4f64(0x24);
                     }
-                    data_02159eb4->mUnk_4000.mUnk_8b8 = 2;
+                    data_02159eb4->mUnk_48b8 = 2;
                     data_02159eb4->mUnk_48bc = 2;
                 }
                 break;
             case 2:
                 if (a0->mUnk_5c != 0 && func_020eefc0() != 0 && func_02107e14(&a0->mUnk_15c, v2, v3) != 0) {
                     func_020f4f64(0x29);
-                    data_02159eb4->mUnk_4000.mUnk_858 = 1;
+                    data_02159eb4->mUnk_4858 = 1;
                 }
                 break;
             case 3:
                 if (a0->mUnk_0c == 0 && func_02107e14(&a0->mUnk_120, v2, v3) != 0) {
                     func_020f4d90();
                     a0->mUnk_04 = 0;
-                    data_02159eb4->mUnk_4000.mUnk_8b8 = 4;
+                    data_02159eb4->mUnk_48b8 = 4;
                 }
                 break;
             default:
@@ -274,7 +274,7 @@ void func_020f3568(struct Unk020f48ecZ *a0) {
         if (v7 == 0) {
             return;
         }
-        data_02159eb4->mUnk_4000.mUnk_8b8 = 5;
+        data_02159eb4->mUnk_48b8 = 5;
         return;
     }
     v4 = func_021027bc(3, v2, v3);
@@ -289,14 +289,14 @@ void func_020f3568(struct Unk020f48ecZ *a0) {
         case 2:
             if (a0->mUnk_60 != 0 && func_020eefc0() != 0 && func_02107e14(&a0->mUnk_15c, v2, v3) != 0) {
                 func_020f4f64(0x29);
-                data_02159eb4->mUnk_4000.mUnk_858 = 1;
+                data_02159eb4->mUnk_4858 = 1;
             }
             break;
         case 3:
             if (a0->mUnk_0c == 0 && func_02107e14(&a0->mUnk_e4, v2, v3) != 0) {
                 func_020f4d90();
                 a0->mUnk_04 = 0;
-                data_02159eb4->mUnk_4000.mUnk_8b8 = 4;
+                data_02159eb4->mUnk_48b8 = 4;
             }
             break;
         default:
@@ -309,7 +309,7 @@ void func_020f3568(struct Unk020f48ecZ *a0) {
     if (v5 == 0) {
         return;
     }
-    data_02159eb4->mUnk_4000.mUnk_8b8 = 5;
+    data_02159eb4->mUnk_48b8 = 5;
 }
 
 void func_020f34fc(struct Unk020f48ecZ *a0) {

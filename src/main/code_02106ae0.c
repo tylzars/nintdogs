@@ -64,7 +64,7 @@ void func_021074f4(s32 *a0) {
 void func_021074c4(s32 *a0) {
     *a0 = *a0 + 1;
     if (*a0 > 0xa) {
-        data_02159eb4->mUnk_4000.mUnk_868 = 1;
+        data_02159eb4->mUnk_4868 = 1;
     }
 }
 

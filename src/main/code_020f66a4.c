@@ -45,7 +45,7 @@ void func_020f6bec(struct Unk020f6becZ *a0) {
     void *v3;
     NNSG2dBinaryFileHeader *v4;
 
-    data_02159eb4->mUnk_4000.mUnk_83c = 0;
+    data_02159eb4->mUnk_483c = 0;
     v1 = func_020ff0dc(0, (u8 *) "/opening_d.bnbl");
     v2 = func_020ff0dc(0, (u8 *) "/opening_d.bncl");
     v3 = func_020ff0dc(0, (u8 *) "/opening_d.nce.bncd");
@@ -126,7 +126,7 @@ void func_020f6a7c(void) {}
 void func_020f6a4c(s32 *a0) {
     *a0 = *a0 + 1;
     if (*a0 > 0x10) {
-        data_02159eb4->mUnk_4000.mUnk_868 = 1;
+        data_02159eb4->mUnk_4868 = 1;
     }
 }
 

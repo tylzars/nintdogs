@@ -6,7 +6,6 @@ struct Unk02106454X;
 #include "main/code_020ec1ec.h"
 
 struct Unk020ecc78;
-struct Unk020edc34;
 struct Unk02104c8c;
 struct Unk02104de0;
 struct Unk02105160;
@@ -83,7 +82,7 @@ void func_02105394(void);
 void func_02105398(void);
 void func_0210539c(void);
 void func_021053a0(s32 *a0);
-struct Unk020edc34 *func_021053ac(void);
+void func_021053ac(void);
 void func_021053e0(s32 *a0);
 void func_0210540c(void);
 void func_02105438(void);

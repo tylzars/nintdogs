@@ -63,7 +63,7 @@ void func_0210165c(struct Unk021018d0Y *a0) {
     s32 v4;
 
     v1 = &a0->mUnk_1c84;
-    if (data_02159eb4->mUnk_4000.mUnk_860 == 0) {
+    if (data_02159eb4->mUnk_4860 == 0) {
         return;
     }
     if (v1->mUnk_04 != -1) {
@@ -196,7 +196,7 @@ void func_02101478(struct Unk021018d0Y *a0) {
 void func_02101448(s32 *a0) {
     *a0 = *a0 + 1;
     if (*a0 > 0x14) {
-        data_02159eb4->mUnk_4000.mUnk_868 = 1;
+        data_02159eb4->mUnk_4868 = 1;
     }
 }
 

@@ -36,7 +36,7 @@ s32 func_ov002_0215a5ac(void *a0) {
     NNSG2dBinaryFileHeader *v3;
     NNSG2dBinaryFileHeader *v6;
 
-    v1 = (FSArchive *) func_020c78f4(a0, "ogW", (u8 *) "/2D/warning.narc");
+    v1 = func_020c78f4(a0, "ogW", (u8 *) "/2D/warning.narc");
     v2 = func_0207e0d0((u8 *) "ogW:warning_title.NCLR");
     v3 = func_0207e0d0((u8 *) "ogW:warning_title_bg.NCGR");
     v6 = func_0207e0d0((u8 *) "ogW:warning_title_bg.NSCR");

@@ -28,7 +28,7 @@ void func_ov001_0215a99c(void) {
             break;
         case 1:
             func_020f9614(1);
-            if (data_02159eb4->mUnk_4000.mUnk_8b8 == 1) {
+            if (data_02159eb4->mUnk_48b8 == 1) {
                 data_ov001_0215c540->mUnk_04 = 5;
                 return;
             }

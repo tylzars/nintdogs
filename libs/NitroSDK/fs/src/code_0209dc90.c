@@ -55,7 +55,7 @@ void func_0209dc90(struct Unk0209dc90W *a0) {
         case 1:
             func_0209fea8(&a0->mUnk_00);
             v3 = data_02159eb4;
-            if (v3->mUnk_4000.mUnk_8b8 == 1) {
+            if (v3->mUnk_48b8 == 1) {
                 v11 = data_0214d624.mUnk_01;
                 a0->mUnk_1c18 = data_0214d624.mUnk_00;
                 a0->mUnk_1c1a = v11;
@@ -67,7 +67,7 @@ void func_0209dc90(struct Unk0209dc90W *a0) {
                 a0->mUnk_938 = 3;
                 return;
             }
-            if (v3->mUnk_4000.mUnk_860 == 0) {
+            if (v3->mUnk_4860 == 0) {
                 return;
             }
             v4 = data_0214d624.mUnk_01;

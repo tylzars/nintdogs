@@ -59,7 +59,7 @@ void func_020fc584(struct Unk020fc584 *a0) {
     if (v2) {
         func_020f1ba4(0, func_02103290(2), a0->mUnk_20, 0, v2);
     }
-    v3 = func_020ed624(2, 0, 0xc9, (struct Unk020ed624Y *) 1);
+    v3 = func_020ed624(2, 0, 0xc9, 1);
     func_020f2664(a0->mUnk_1c, 0);
     if (v3) {
         func_020f1ba4(0, func_02103290(2), a0->mUnk_22, 1, v3);
@@ -81,12 +81,8 @@ void func_020fc55c(struct Unk020fc55c *a0) {
     a0->mUnk_04 = 0;
 }
 
-struct Unk020edc34 *func_020fc540(void) {
-    struct Unk020edc34 *v1;
-
-    v1 = &data_02159eb4->mUnk_4000;
-    v1->mUnk_868 = 1;
-    return v1;
+void func_020fc540(void) {
+    data_02159eb4->mUnk_4868 = 1;
 }
 
 s32 func_020fc51c(void) {
@@ -108,7 +104,7 @@ s32 func_020fc3f4(struct Unk020fc3f4 *a0, struct Unk0207d42cB **a1, s32 a2) {
         func_0205ece8(b0, 0x40, "clock3D_d%02d", data_02145210[v1].mUnk_04);
     }
     func_020ff29c(b64, 0x40, b0);
-    v2 = (FSArchive *) func_020c78f4(a1, (u8 *) "ogC", b64);
+    v2 = func_020c78f4(a1, (u8 *) "ogC", b64);
     func_0205ece8(b128, 0x40, "ogC:%s.bncl", b0);
     a0->mUnk_04 = func_0207e0d0(b128);
     func_0205ece8(b128, 0x40, "ogC:%s.nce.bncd", b0);

@@ -5,7 +5,6 @@
 #include "code_0200347c.h"
 #include "main/code_020c665c.h"
 
-struct Unk020edc34;
 struct Unk02120a10;
 struct Unk0211ffc0V;
 struct Unk0211ffc0Y;
@@ -52,7 +51,7 @@ void func_0211ffc0(struct Unk0211ffc0Y *a0);
 void func_02120414(void);
 void func_02120418(void);
 void func_0212041c(struct Unk0211ffc0Y *a0);
-struct Unk020edc34 *func_02120804(struct Unk02120a10 *a0);
+void func_02120804(struct Unk02120a10 *a0);
 void func_02120844(void);
 void func_02120848(void);
 void func_02120874(void);

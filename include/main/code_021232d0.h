@@ -4,7 +4,6 @@
 #include "code_0200347c.h"
 
 struct Unk02085ce8;
-struct Unk020edc34;
 struct Unk02107b64;
 struct Unk021229f8;
 struct Unk021235a0;
@@ -51,7 +50,7 @@ extern const u8 data_02131a84[];
 extern const s32 data_02131aac[];
 
 void func_021232d0(struct Unk021229f8 *a0);
-struct Unk020edc34 *func_0212356c(void);
+void func_0212356c(void);
 void func_02123588(void);
 void func_0212358c(void);
 void func_02123598(void);

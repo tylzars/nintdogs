@@ -161,7 +161,7 @@ void func_ov006_0216341c(s32 *a0) {
     u8 b0[64];
 
     data_ov006_02164264 = func_020038a8(a0, 0x188);
-    v1 = (FSArchive *) func_020c78f4(a0, data_ov006_02164024, (u8 *) "/AgilityObj/map.narc");
+    v1 = func_020c78f4(a0, data_ov006_02164024, (u8 *) "/AgilityObj/map.narc");
     func_0205ece8(b0, 0x40, "%s:ag_map.bncl", data_ov006_02164024);
     data_ov006_02164264->mUnk_158 = func_0207e0d0(b0);
     func_0205ece8(b0, 0x40, "%s:ag_map_obj.nce.bncd", data_ov006_02164024);

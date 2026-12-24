@@ -5,7 +5,6 @@
 struct Unk0207d42cB;
 struct Unk02159e38B;
 struct Unk020d154c;
-struct Unk020edc34;
 
 s32 OS_GetLockID(void);
 extern s32 data_02143c0c;

@@ -5,7 +5,6 @@
 #include "main/code_020ec1ec.h"
 
 struct Unk020ecc78;
-struct Unk020edc34;
 struct Unk02107b64;
 struct Unk02122d54;
 struct Unk02122d54B;
@@ -60,7 +59,7 @@ struct Unk021229f8 {
 extern const u8 data_02131a5c[];
 extern struct Unk02145f98B data_0214bbbc;
 
-struct Unk020edc34 *func_021228f4(void);
+void func_021228f4(void);
 void func_02122910(void);
 void func_02122914(void);
 void func_02122940(void);

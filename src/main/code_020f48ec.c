@@ -277,7 +277,7 @@ void func_020f49e0(struct Unk020f48ecZ *a0) {
         return;
     }
     if (func_02107d0c(&a0->mUnk_15c) != 0) {
-        data_02159eb4->mUnk_4000.mUnk_858 = 0;
+        data_02159eb4->mUnk_4858 = 0;
         data_02159eb4->mUnk_48bc = 3;
     }
 }

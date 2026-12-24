@@ -15,7 +15,6 @@ struct Unk0209d90cY;
 struct Unk0209d90cZ;
 struct Unk0209da34Z;
 struct Unk0209ff1cX;
-struct Unk020ed624Y;
 struct Unk020f240cT;
 struct Unk020ff1b4Y;
 
@@ -74,7 +73,7 @@ extern u8 data_0213ddc0[];
 void func_0209d0ac(struct Unk0209ba74 *a0, Unk02085d14 *a1, struct Unk020f240cT *a2, struct Unk02085ce8 *a3);
 void func_0209d5f8(struct Unk0209ba74 *a0);
 s32 func_0209d6c4(struct Unk0209ba74 *a0);
-struct Unk020ed624Y *func_0209d824(s32 a0, s32 a1);
+u16 *func_0209d824(s32 a0, s32 a1);
 void func_0209d90c(struct Unk0209d90cY *a0);
 void func_0209da34(struct Unk0209da34Z *a0);
 void func_0209da90(void);

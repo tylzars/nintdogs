@@ -13,6 +13,7 @@
 #include "main/code_02102570.h"
 #include "main/code_02102e30.h"
 #include "main/code_02103da8.h"
+#include "main/code_020fbab8.h"
 #include "screen_data_unpack.h"
 #include "vram_transfer_queue.h"
 #include "registers.h"
@@ -113,7 +114,7 @@ void func_021037dc(struct Unk02102c34X *a0) {
     if (v1 == 0) {
         return;
     }
-    NNS_GfdRegisterNewVramTransferTask(0x13, data_02159eb4->mUnk_4000.mUnk_83c, v1, a0->mUnk_1c);
+    NNS_GfdRegisterNewVramTransferTask(0x13, data_02159eb4->mUnk_483c, v1, a0->mUnk_1c);
     NNS_GfdRegisterNewVramTransferTask(0xe, 0, a0->mUnk_10, 0x1c0);
     a0->mUnk_00 = 0;
 }
@@ -139,10 +140,10 @@ void func_021036b8(struct Unk02102c34X *a0) {
     struct Unk0215a028 *v1;
 
     v1 = data_02159eb4;
-    if ((v1->mUnk_4000.mUnk_870 & 0x40000000) == 0) {
+    if ((v1->mUnk_4870 & 0x40000000) == 0) {
         return;
     }
-    NNS_GfdRegisterNewVramTransferTask(0x13, v1->mUnk_4000.mUnk_840, a0->mUnk_14, a0->mUnk_1c);
+    NNS_GfdRegisterNewVramTransferTask(0x13, v1->mUnk_4840, a0->mUnk_14, a0->mUnk_1c);
     NNS_GfdRegisterNewVramTransferTask(0xe, 0x1c0, a0->mUnk_10, 0x40);
     a0->mUnk_00 = 0;
 }

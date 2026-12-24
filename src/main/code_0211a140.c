@@ -54,23 +54,15 @@ void func_0211ad94(void) {
 
 void func_0211ad90(void) {}
 
-struct Unk020edc34 *func_0211ad1c(struct Unk0211ad1c *a0) {
-    struct Unk020edc34 *v1;
-    struct Unk020edc34 *v2;
-    struct Unk020edc34 *v3;
-
+void func_0211ad1c(struct Unk0211ad1c *a0) {
     if (a0->mUnk_1c90 == -1) {
-        v2 = func_02003a34();
-        if (!v2) {
-            return v2;
+        if (!func_02003a34()) {
+            return;
         }
-        v3 = &data_02159eb4->mUnk_4000;
-        v3->mUnk_868 = 1;
-        return v3;
+        data_02159eb4->mUnk_4868 = 1;
+        return;
     }
-    v1 = &data_02159eb4->mUnk_4000;
-    v1->mUnk_868 = 1;
-    return v1;
+    data_02159eb4->mUnk_4868 = 1;
 }
 
 s32 func_0211ad00(void) {

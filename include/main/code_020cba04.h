@@ -2,12 +2,12 @@
 
 #include "types.h"
 
+struct Unk0207d42cB;
 struct Unk02081174;
 struct Unk020cb9f8;
 struct Unk020cbf5c;
 struct Unk020cc510;
 struct Unk020cb9f8B;
-struct Unk020ed624Y;
 struct Unk02159e30B;
 
 struct Unk020cb9f8B {
@@ -42,14 +42,14 @@ extern char *data_02143b9c[];
 
 s32 func_020cba04(struct Unk020cb9f8 *a0, s32 a1, s32 a2);
 s32 func_020cba74(struct Unk020cb9f8 *a0, s32 a1, u16 *a2);
-void func_020cbaf0(struct Unk020cb9f8 *a0, s32 a1, struct Unk020ed624Y *a2, void *a3, s32 a4);
-void func_020cbb18(struct Unk020cb9f8 *a0, s32 a1, struct Unk020ed624Y *a2, void *a3, u32 a4, s32 a5);
+void func_020cbaf0(struct Unk020cb9f8 *a0, s32 a1, s32 a2, void *a3, s32 a4);
+void func_020cbb18(struct Unk020cb9f8 *a0, s32 a1, s32 a2, void *a3, u32 a4, s32 a5);
 u16 *func_020cbbe8(struct Unk020cb9f8 *a0, s32 a1, u16 *a2);
 u16 *func_020cbc18(struct Unk020cb9f8 *a0, s32 a1);
 void func_020cbc38(void *a0, struct Unk02081174 *a1);
 s32 func_020cbd60(void);
 void func_020cbdac(void *a0);
-void func_020cbea0(void *a0, s32 a1);
+void func_020cbea0(struct Unk0207d42cB **a0, s32 a1);
 s32 func_020cbf5c(struct Unk020cbf5c *a0);
 void func_020cc168(struct Unk020cbf5c *a0);
 void func_020cc288(struct Unk020cbf5c *a0);

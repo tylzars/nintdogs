@@ -307,8 +307,8 @@ void func_020f8928(s32 a0, s32 a1) {
 }
 
 void func_020f8904(s32 a0, s32 a1) {
-    data_02159eb4->mUnk_4000.mUnk_8b4 = a0;
-    data_02159eb4->mUnk_4000.mUnk_8b6 = a1;
+    data_02159eb4->mUnk_48b4 = a0;
+    data_02159eb4->mUnk_48b6 = a1;
 }
 
 void func_020f88f4(void) {

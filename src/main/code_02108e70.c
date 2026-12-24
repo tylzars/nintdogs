@@ -95,7 +95,7 @@ void func_02109a24(struct Unk02109a24 *a0) {
 void func_021099f4(struct Unk021099f4Z *a0) {
     a0->mUnk_28 = a0->mUnk_28 + 1;
     if (a0->mUnk_28 > 0) {
-        data_02159eb4->mUnk_4000.mUnk_868 = 1;
+        data_02159eb4->mUnk_4868 = 1;
     }
 }
 
@@ -139,7 +139,7 @@ void func_0210969c(struct Unk0210969cZ *a0) {
     s16 v1;
     s16 v2;
 
-    if (data_02159eb4->mUnk_4000.mUnk_85c != 0 && (data_0214d624.mUnk_02 & 2) != 0) {
+    if (data_02159eb4->mUnk_485c != 0 && (data_0214d624.mUnk_02 & 2) != 0) {
         v1 = (s16) (s32) data_0214d624.mUnk_00;
         v2 = (s16) (s32) data_0214d624.mUnk_01;
         if (func_021027bc(0, v1, v2) == 0 && func_02107e14(&a0->mUnk_08, v1, v2) != 0) {

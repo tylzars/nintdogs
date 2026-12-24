@@ -304,7 +304,7 @@ void func_0209f9c0(struct Unk0209f9c0Z *a0) {
     s32 v16;
     s32 v15;
     s32 v9;
-    struct Unk020ed624Y *v14;
+    u16 *v14;
     s32 v11;
     s32 v12;
     u16 v13;
@@ -344,7 +344,7 @@ void func_0209f9c0(struct Unk0209f9c0Z *a0) {
     v12 = 0xfa0;
     do {
         v13 = v7;
-        v14 = func_020ed624(2, v8, v12, (struct Unk020ed624Y *) v7);
+        v14 = func_020ed624(2, v8, v12, v7);
         func_020f2314(v9, v5, v3, v13, v9);
         func_020f1d00(v10, v13);
         func_020f1ba4(v11, v4, v13, v13, v14);

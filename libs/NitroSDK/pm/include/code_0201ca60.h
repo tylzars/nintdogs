@@ -28,8 +28,6 @@ struct Unk020ff5e8Y;
 struct Unk020ff1b4Z;
 struct Unk02102340Z;
 struct Unk02102c34X;
-struct Unk02102c34Y;
-struct Unk02102c34Z;
 struct Unk0210309cY;
 struct Unk0210309cZ;
 struct RectTable;
@@ -139,18 +137,6 @@ struct Unk020ff1b4Y {
 struct Unk020ff1b4Z {
     /* 0 */ s32 pad_00[2];
     /* 8 */ s32 mUnk_08;
-};
-
-struct Unk02102c34Z {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 pad_04[1];
-};
-
-struct Unk02102c34Y {
-    /* 0 */ u8 pad_00[0x6];
-    /* 6 */ u16 mUnk_06;
-    /* 8 */ u8 pad_08[0x4];
-    /* c */ struct Unk02102c34Z mUnk_0c[1];
 };
 
 struct Unk0210309cZ {
