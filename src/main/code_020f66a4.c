@@ -282,8 +282,8 @@ void func_020f66a4(struct Unk020f66a4 *a0) {
     if ((v5 & 2) == 0 && v6 != 0 && !v7) {
         func_020ccdc8(v2);
     }
-    if (func_020cbf5c((struct Unk020cbf5cZ *) v2) != 0) {
-        func_020f2850(0, 4, 2, 2, 1, 3, &(*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00->mUnk_4cc8.mUnk_5a,
+    if (func_020cbf5c(v2) != 0) {
+        func_020f2850(0, 4, 2, 2, 1, 3, (*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00->mUnk_4cc8.mUnk_5a,
                       v2->mUnk_14, v2->mUnk_58, 0);
         func_020f4f18(a0->mUnk_1c);
     }

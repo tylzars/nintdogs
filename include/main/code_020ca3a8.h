@@ -5,6 +5,8 @@
 #include "main/code_020d2d84.h"
 #include "code_020703a4.h"
 
+struct Unk020861a4Z;
+struct Unk020cb784Z;
 struct Unk0207d1a0;
 struct Unk0207d42cB;
 struct Unk020a7924;
@@ -84,6 +86,6 @@ s32 func_020caae0(struct Unk021249c8 *a0);
 s32 func_020cab80(u16 *a0);
 u16 *func_020cabcc(s32 a0, u32 a1);
 u16 *func_020cac38(s32 a0);
-s32 func_020cac88(s32 a0, struct Unk02085e88 *a1, struct Unk02086374 *a2, struct Unk020d2d84 a3, struct Unk020d2d84 a4,
-                  s32 a5, s32 a6, u16 *a7, s32 a8, s32 (*a9)(), s32 a10);
+s32 func_020cac88(struct Unk020cb784Z *a0, struct Unk02085e88 *a1, struct Unk02086374 *a2, struct Unk020861a4Z a3,
+                  struct Unk020861a4Z a4, s32 a5, s32 a6, u16 *a7, s32 a8, s32 (*a9)(), s32 a10);
 s32 func_020cacf0();

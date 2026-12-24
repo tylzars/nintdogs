@@ -41,12 +41,12 @@ void func_020ce660(void) {}
 
 s64 func_020ce618(void) {
     struct Unk020ce674 *v1;
-    struct Unk0200718c b0;
-    u8 b16[16];
+    struct Unk020070b0 b0;
+    struct Unk020070b0B b16;
 
     v1 = &data_02159e38->mUnk_141c->mUnk_60;
-    func_0200718c(&b0, (struct Unk0200718cB *) b16);
-    return func_020cd01c(v1, &b0, b16);
+    func_0200718c(&b0, &b16);
+    return func_020cd01c(&v1->mUnk_00, &b0, &b16);
 }
 
 struct Unk020ce674 *func_020ce5fc(void) {

@@ -127,7 +127,7 @@ void func_020071e0(s32 a0, struct Unk020071e0 *a1) {
     a1->mUnk_2c = a1->mUnk_10;
 }
 
-s32 func_0200718c(struct Unk0200718c *a0, struct Unk0200718cB *a1) {
+s32 func_0200718c(struct Unk020070b0 *a0, struct Unk020070b0B *a1) {
     s32 v1;
 
     a0->mUnk_00 = 0;

@@ -360,7 +360,7 @@ void *func_020f6d34(s32 a0, s32 a1) {
 }
 
 void func_020f6cd8(void) {
-    func_020cce14((s32) (&(*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00->mUnk_4cc8));
+    func_020cce14(&(*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00->mUnk_4cc8);
     (*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00->mUnk_4cc8.mUnk_24 = func_020f7694;
-    (*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00->mUnk_4cc8.mUnk_28 = (s32(*)()) func_020f6d34;
+    (*(struct Unk02159eb4 *) &data_02159eb4).mUnk_00->mUnk_4cc8.mUnk_28 = (u16 * (*) (u32, u32)) func_020f6d34;
 }

@@ -492,8 +492,8 @@ void func_020e4f5c(struct Unk020e4f08 *a0) {
             a0->mUnk_18 = 9;
             v3 = func_01ffdb08(data_02159e7c->mUnk_0e);
             v4 = (s32) data_0214d750;
-            func_020cd624((struct Unk020cd624 *) (func_0202816c(v3) + 0x834), (struct Unk020cd624B *) (v4 + 0x1c),
-                          (struct Unk020cd624C *) (v4 + 0x2c));
+            func_020cd624((struct Unk020cd6bc *) (func_0202816c(v3) + 0x834), (struct Unk020070b0 *) (v4 + 0x1c),
+                          (struct Unk020070b0B *) (v4 + 0x2c));
             func_02028174(v3);
             return;
         case 0xb:

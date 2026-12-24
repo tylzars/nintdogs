@@ -95,8 +95,8 @@ void func_ov014_0215a4c4(void) {
     v3->mUnk_04 = 0;
     v3->mUnk_08 = func_020c7790(data_ov014_0215a820);
     func_020cbc38(v3->mUnk_0c, (struct Unk02081174 *) v3->mUnk_08);
-    func_020cce14((s32) &v3->mUnk_38);
-    func_020ccd00((struct Unk020ccd00Y *) &v3->mUnk_38, v3->mUnk_0c, 0x13f5, 1);
+    func_020cce14((struct Unk020cbf5c *) &v3->mUnk_38);
+    func_020ccd00((struct Unk020cbf5c *) &v3->mUnk_38, (struct Unk020cb9f8 *) v3->mUnk_0c, 0x13f5, 1);
     v3->mUnk_398 = func_020073e4(v1, 0x20, 0x18, 0);
     data_ov014_0215a840 = v3;
     func_020042d8((struct Unk02004270Z *) v2);
@@ -144,7 +144,7 @@ void func_ov014_0215a1b8(void) {
     if (data_0214d624.mUnk_02 & 2) {
         func_020ccdc8((struct Unk020cbf5c *) &data_ov014_0215a840->mUnk_38);
     }
-    v1 = func_020cbf5c((struct Unk020cbf5cZ *) &data_ov014_0215a840->mUnk_38);
+    v1 = func_020cbf5c((struct Unk020cbf5c *) &data_ov014_0215a840->mUnk_38);
     if (data_ov014_0215a840->mUnk_38 == 3) {
         if (data_0214d624.mUnk_02 & 1) {
             data_ov014_0215a840->mUnk_7c = 1;
@@ -156,7 +156,7 @@ void func_ov014_0215a1b8(void) {
         }
     } else if (data_ov014_0215a840->mUnk_38 == 2) {
         if ((u16) (data_0214d5fc.mUnk_02 & 1) != 0) {
-            func_020ccc5c((struct Unk020ccc5cY *) &data_ov014_0215a840->mUnk_38);
+            func_020ccc5c((struct Unk020cbf5c *) &data_ov014_0215a840->mUnk_38);
         }
     } else {
         switch (data_ov014_0215a840->mUnk_3a) {
@@ -186,7 +186,7 @@ void func_ov014_0215a1b8(void) {
             if (data_ov014_0215a840->mUnk_84[v2] != -1) {
                 func_02086004((struct Unk02085e88 *) data_02159e5c,
                               (struct Unk02086374 *) data_ov014_0215a840->mUnk_398, b3, b4, 1, 1,
-                              func_020cbc18((struct Unk020cbc18Z *) data_ov014_0215a840->mUnk_0c,
+                              func_020cbc18((struct Unk020cb9f8 *) data_ov014_0215a840->mUnk_0c,
                                             data_ov014_0215a840->mUnk_84[v2]),
                               data_ov014_0215a840->mUnk_4c);
             }

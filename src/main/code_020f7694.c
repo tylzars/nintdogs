@@ -243,7 +243,7 @@ void func_020f7ba4(s32 a0, s32 a1, s32 a2, s32 a3) {
     struct Unk020f7ba4Y *v1;
 
     v1 = (struct Unk020f7ba4Y *) data_02159eb4;
-    func_020ccd00((struct Unk020ccd00Y *) v1->mUnk_4cc8, v1->mUnk_2074[a0].mUnk_00[a1], a2, a3);
+    func_020ccd00((struct Unk020cbf5c *) v1->mUnk_4cc8, v1->mUnk_2074[a0].mUnk_00[a1], a2, a3);
 }
 
 void func_020f7b94(void) {

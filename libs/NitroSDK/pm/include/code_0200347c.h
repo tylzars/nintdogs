@@ -7,6 +7,8 @@
 #include "screen_data_unpack.h"
 #include "sound_archive_open_and_lookup.h"
 
+struct Unk020cb9f8;
+struct Unk020cb9f8B;
 struct Unk020036c0;
 struct Unk02003798;
 struct Unk02003798Z;
@@ -296,36 +298,47 @@ struct Unk0209ea14 {
     /* 8 */ struct Unk0214cf5cB *mUnk_08;
 };
 
+struct Unk020cc510 {
+    /* 0 */ struct Unk020cb9f8B *mUnk_00;
+    /* 4 */ u16 mUnk_04;
+    /* 6 */ u16 mUnk_06;
+};
+
 struct Unk020cbf5c {
     /* 000 */ s16 mUnk_00;
     /* 002 */ u16 mUnk_02;
-    /* 004 */ u16 mUnk_04;
-    /* 006 */ u8 pad_06[0x2];
+    /* 004 */ s16 mUnk_04;
+    /* 006 */ s16 mUnk_06;
     /* 008 */ u16 mUnk_08;
     /* 00a */ s16 mUnk_0a;
-    /* 00c */ u16 mUnk_0c;
+    /* 00c */ s16 mUnk_0c;
     /* 00e */ s16 mUnk_0e;
-    /* 010 */ u8 pad_10[0x2];
+    /* 010 */ s16 mUnk_10;
     /* 012 */ u16 mUnk_12;
     /* 014 */ s16 mUnk_14;
     /* 016 */ u16 mUnk_16;
-    /* 018 */ u8 pad_18[0x2];
-    /* 01a */ u16 mUnk_1a;
+    /* 018 */ s16 mUnk_18;
+    /* 01a */ s16 mUnk_1a;
     /* 01c */ u16 mUnk_1c;
-    /* 01e */ u8 pad_1e[0x6];
+    /* 01e */ u8 pad_1e[0x2];
+    /* 020 */ s32 mUnk_20;
     /* 024 */ s32 (*mUnk_24)();
-    /* 028 */ s32 (*mUnk_28)();
-    /* 02c */ u8 pad_2c[0x4];
-    /* 030 */ u8 *mUnk_30;
-    /* 034 */ u8 pad_34[0x10];
+    /* 028 */ u16 *(*mUnk_28)(u32, u32);
+    /* 02c */ struct Unk020cb9f8 *mUnk_2c;
+    /* 030 */ struct Unk020cb9f8B *mUnk_30;
+    /* 034 */ u16 mUnk_34;
+    /* 036 */ u8 pad_36[0x2];
+    /* 038 */ u16 *mUnk_38[2];
+    /* 040 */ s32 mUnk_40;
     /* 044 */ u16 mUnk_44;
-    /* 046 */ u8 pad_46[0x2];
+    /* 046 */ u16 mUnk_46;
     /* 048 */ s16 mUnk_48;
     /* 04a */ u8 pad_4a[0x2];
     /* 04c */ s32 mUnk_4c[3];
     /* 058 */ s16 mUnk_58;
-    /* 05a */ u16 mUnk_5a;
-    /* 05c */ u8 pad_5c[0x300];
+    /* 05a */ u16 mUnk_5a[0x100];
+    /* 25a */ u8 pad_25a[0x2];
+    /* 25c */ struct Unk020cc510 mUnk_25c[0x20];
     /* 35c */ s32 mUnk_35c;
 };
 

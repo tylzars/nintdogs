@@ -47,7 +47,7 @@ void func_02123cfc(struct Unk0212375c *a0) {
     s32 v27;
     s32 v28;
     struct Unk020cd92c *v29;
-    struct Unk02123cfc *v30;
+    u16 *v30;
     s32 v31;
     Unk02085d14 *v32;
     s32 v33;
@@ -139,7 +139,7 @@ void func_02123cfc(struct Unk0212375c *a0) {
             func_020f1ba4(v25, a0->mUnk_b4, *v4, *v6, func_020cbbe8(data_02159e30->mUnk_04[0], 0x587, v24));
             a0->mUnk_8c[v8] = v26;
         } else {
-            v30 = &v29->mUnk_04;
+            v30 = v29->mUnk_04;
             v31 = 0;
             func_020f1ba4(v31, a0->mUnk_b4, *v1, *v5, v30);
             a0->mUnk_8c[v8] = v10;

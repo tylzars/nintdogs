@@ -128,7 +128,7 @@ void func_020d12b0(struct Unk0207d42cB **a0) {
     s32 v1;
 
     v1 = OS_GetLockID();
-    func_0200718c((struct Unk0200718c *) data_02159e4c, (struct Unk0200718cB *) (&data_02159e40));
+    func_0200718c(&data_02159e4c, (&data_02159e40));
     data_02159e34 = v1;
     func_0206582c(0x1202);
     func_020d131c(a0);

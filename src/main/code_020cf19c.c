@@ -44,7 +44,7 @@ s32 func_020cfdc0(struct Unk020cf098 *a0, struct Unk020070b0 *a1, struct Unk0200
 
     v1 = 0;
     if (func_020cd6bc(&a0->mUnk_834) != 0) {
-        if (func_020cd01c(&a0->mUnk_834, a1, (u8 *) a2) >= 0x708) {
+        if (func_020cd01c(&a0->mUnk_834, a1, a2) >= 0x708) {
             v1 = 1;
         }
     } else {

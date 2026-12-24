@@ -199,7 +199,7 @@ struct Unk0209d90cW {
     /* 7a */ u16 mUnk_7a;
     /* 7c */ s32 mUnk_7c;
     /* 80 */ s32 mUnk_80;
-    /* 84 */ s32 mUnk_84;
+    /* 84 */ s32 (*mUnk_84)();
     /* 88 */ s32 mUnk_88;
     /* 8c */ s32 (*mUnk_8c)();
     /* 90 */ s16 mUnk_90;

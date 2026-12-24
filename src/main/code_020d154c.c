@@ -81,7 +81,7 @@ void func_020d1db0(struct Unk020d154c *a0, s32 a1) {
             return;
         case 0:
             v5 = v2 + 0x60;
-            func_0200718c((struct Unk0200718c *) ((s32) b12), (struct Unk0200718cB *) ((s32) b28));
+            func_0200718c((struct Unk020070b0 *) ((s32) b12), (struct Unk020070b0B *) ((s32) b28));
             v6 = func_02080d64();
             OS_GetOwnerInfo((OwnerInfo *) ((s32) b40));
             *(s32 *) ((u8 *) v2 + 0x60) = (s32) v6 & -1;
@@ -276,15 +276,15 @@ void func_020d1bd4(s32 a0, s32 a1, s32 a2, s32 a3) {
         v8 = &v5->mUnk_60;
         v9 = func_02080d64();
         OS_GetOwnerInfo((OwnerInfo *) b12);
-        v5->mUnk_60.mUnk_00 = (s32) v9 & -1;
-        v8->mUnk_04 = (s32) (v9 >> 32) & -1;
-        OS_GetMacAddress(v8->mUnk_08);
-        v8->mUnk_0e = v6->mUnk_08;
-        v8->mUnk_0f = v6->mUnk_04;
-        v8->mUnk_10 = v4->mUnk_2c.mUnk_00;
-        v8->mUnk_11 = v7->mUnk_08;
-        v8->mUnk_12 = v7->mUnk_04;
-        v8->mUnk_13 = v4->mUnk_1c.mUnk_00;
+        v5->mUnk_60.mUnk_00.mUnk_00 = (s32) v9 & -1;
+        v8->mUnk_00.mUnk_04 = (s32) (v9 >> 32) & -1;
+        OS_GetMacAddress(v8->mUnk_00.mUnk_08);
+        v8->mUnk_00.mUnk_0e = v6->mUnk_08;
+        v8->mUnk_00.mUnk_0f = v6->mUnk_04;
+        v8->mUnk_00.mUnk_10 = v4->mUnk_2c.mUnk_00;
+        v8->mUnk_00.mUnk_11 = v7->mUnk_08;
+        v8->mUnk_00.mUnk_12 = v7->mUnk_04;
+        v8->mUnk_00.mUnk_13 = v4->mUnk_1c.mUnk_00;
         v5->mUnk_6ae = v5->mUnk_6ae | 1;
     }
     v10 = func_020d28d8(a0, v1);
