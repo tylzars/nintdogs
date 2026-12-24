@@ -65,6 +65,7 @@ const struct Unk02130fb0 data_02130fb0[32] = {
     {0x5b2, "Fld_Room9", "Fld_Room9_vr", "Fld_Room9", 0, 0x13000, 1, 0, 2},
 };
 
+struct Unk02158ac8 data_02158ac8;
 char *data_02140d40[9] = {"HO0", "HO1", "HO2", "HO3", "HO4", "HO5", "HO6", "HO7", "HO8"};
 char *data_02140d64[9] = {"ninview.narc",  "gametitle.narc", "contact.narc", "compe.narc",  "ogtest.narc",
                           "eyecatch.narc", "objtest.narc",   "agility.narc", "dogshow.narc"};
@@ -394,7 +395,7 @@ struct Unk02140fe8 *func_020c75d0(s32 *a0) {
         v1->mUnk_18 = (u8 *) "nazo version";
     }
     data_02158ac8.mUnk_00 = v1;
-    return &data_02158ac8;
+    return (struct Unk02140fe8 *) &data_02158ac8;
 }
 
 struct Unk02140fe8 *func_020c75bc(void) {

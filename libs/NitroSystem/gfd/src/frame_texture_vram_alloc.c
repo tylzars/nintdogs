@@ -1,9 +1,16 @@
 #include "frame_texture_vram_alloc.h"
 
-extern NNSGfdFrmTexRegionState vramRegions_[5];
+NNSGfdFrmTexRegionState vramRegions_[5] = {
+    {0xffffffff, 0xffffffff, 0, 0, FRM_TEX_REGION_4X4_FIRST, 0xffff, 0},
+    {0xffffffff, 0xffffffff, 0, 1, 1, 0xffff, 0x20000},
+    {0xffffffff, 0xffffffff, 0, 1, 2, 0xffff, 0x30000},
+    {0xffffffff, 0xffffffff, 0, 0, FRM_TEX_REGION_4X4_SECOND, 0xffff, 0x40000},
+    {0xffffffff, 0xffffffff, 0, 0, 4, 0xffff, 0x60000},
+};
+NNSGfdFrmTexRegionState *texNrmSearchArray_[5] = {&vramRegions_[4], &vramRegions_[3], &vramRegions_[0],
+                                                  &vramRegions_[2], &vramRegions_[1]};
 NNSGfdFrmTexRegionState *tex4x4SearchArray_[2] = {&vramRegions_[FRM_TEX_REGION_4X4_FIRST],
                                                   &vramRegions_[FRM_TEX_REGION_4X4_SECOND]};
-extern NNSGfdFrmTexRegionState *texNrmSearchArray_[5];
 
 void NNS_GfdResetFrmTexVramState(void) {
     u32 numBanks;

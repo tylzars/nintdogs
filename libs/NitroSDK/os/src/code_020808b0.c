@@ -1,6 +1,8 @@
 #include "code_020808b0.h"
 #include "console_type_detection.h"
 
+Unk021540d0 OSi_ExContext;
+
 s32 InitException(void) {
     u32 v1;
     u32 *v2;

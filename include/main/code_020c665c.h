@@ -103,7 +103,6 @@ extern u8 data_02140f18[];
 extern u8 data_02140f30[];
 extern u8 data_02140f34[];
 extern struct Unk02158ac4 *data_02158ac4;
-extern struct Unk02140fe8 data_02158ac8;
 
 void func_020c665c(void);
 void func_020c6678(void);

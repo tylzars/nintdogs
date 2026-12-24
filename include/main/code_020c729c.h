@@ -27,6 +27,11 @@ struct Unk02130fb0 {
     /* 1a */ s16 mUnk_1a;
 };
 
+struct Unk02158ac8 {
+    /* 00 */ struct Unk02140fe8 *mUnk_00;
+};
+
+extern struct Unk02158ac8 data_02158ac8;
 extern const struct Unk02130fb0 data_02130fb0[];
 extern char *data_02140d40[];
 extern char *data_02140d64[];

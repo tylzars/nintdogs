@@ -17,8 +17,8 @@ s32 *func_0207c55c(s32 *a0) {
     s32 v1;
 
     for (v1 = 0; v1 < 5; v1++) {
-        a0[v1 * 2] = vramRegions_[v1].mUnk_00;
-        a0[v1 * 2 + 1] = vramRegions_[v1].mUnk_04;
+        a0[v1 * 2] = vramRegions_[v1].mHead;
+        a0[v1 * 2 + 1] = vramRegions_[v1].mTail;
     }
     return a0;
 }

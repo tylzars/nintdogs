@@ -858,6 +858,8 @@ libs/msl/src/code_0205e570.c:
 libs/msl/src/print_memory_multibyte_write.c:
     complete
     .text       start:0x0205e808 end:0x0205e878
+    .data       start:0x0213c70c end:0x0213c7f0
+    .bss        start:0x0214dc94 end:0x0214df94
 
 // provisional: file name and boundaries
 libs/msl/src/absolute_value_of_integer.c:
@@ -1290,7 +1292,7 @@ libs/NitroSDK/fx/src/code_02068654.c:
 libs/NitroSDK/gx/src/code_02068744.c:
     complete
     .text       start:0x02068744 end:0x02068b0c
-    .data       start:0x0213cad8 end:0x0213cadc
+    .data       start:0x0213cad8 end:0x0213cae0
     .bss        start:0x0214f44c end:0x0214f450
 
 // provisional: file name and boundaries
@@ -2043,7 +2045,6 @@ libs/NitroSystem/g3d/src/code_020745a8.c:
 
 // provisional: file name and boundaries
 libs/NitroSystem/g3d/src/code_02074610.c:
-    complete
     .text       start:0x02074610 end:0x020746bc
 
 // provisional: file name and boundaries
@@ -2333,7 +2334,7 @@ libs/NitroSystem/g3d/src/code_0207c208.c:
 libs/NitroSystem/gfd/src/frame_texture_vram_alloc.c:
     complete
     .text       start:0x0207c5b4 end:0x0207c7c8
-    .data       start:0x0213cd80 end:0x0213cd88
+    .data       start:0x0213cd80 end:0x0213ce14
 
 // provisional: file name and boundaries
 libs/NitroSystem/gfd/src/code_0207c7c8.c:
@@ -3668,7 +3669,7 @@ libs/NitroSDK/snd/src/code_020c5ce8.c:
 libs/NitroSDK/snd/src/finished_command_and_player_status.c:
     complete
     .text       start:0x020c5d98 end:0x020c5e0c
-    .rodata     start:0x0212c708 end:0x0212c9dc
+    .rodata     start:0x0212c608 end:0x0212c9dc
 
 // provisional: file name and boundaries
 libs/NitroSDK/snd/src/code_020c5e0c.c:

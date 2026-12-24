@@ -28,5 +28,6 @@ u32 GX_HBlankIntr(s32 enable);
 void GX_Init(void);
 void GX_InitGXState(void);
 extern u16 gDispOn;
+extern u32 GXi_DmaId;
 extern u16 gSavedDispMode;
 extern u16 gVramLockId;

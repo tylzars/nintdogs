@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "frame_texture_vram_alloc.h"
 
 struct Unk0207c208;
 struct Unk0207c208B;
@@ -10,7 +11,6 @@ struct Unk0207c2f0;
 struct Unk0207c2f0B;
 struct Unk0207c3dcY;
 struct Unk0207c3dcZ;
-struct Unk0213cd9c;
 
 struct Unk0207c208 {
     /* 00 */ s32 mUnk_00;
@@ -96,16 +96,6 @@ struct Unk0207c3dcZ {
     /* 30 */ s32 mUnk_30;
     /* 34 */ s32 mUnk_34;
 };
-
-struct Unk0213cd9c {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u8 pad_10[0x8];
-};
-
-extern struct Unk0213cd9c vramRegions_[];
 
 void func_0207c208(struct Unk0207c208 *a0, struct Unk0207c208B *a1);
 void func_0207c268(struct Unk0207c268 *a0, struct Unk0207c268B *a1);

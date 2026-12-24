@@ -6,9 +6,9 @@ void MI_DmaFill32(u32 dmaNo, void *dest, u32 data, u32 size);
 s32 OS_GetLockID(void);
 void func_02080ca4(void);
 void MIi_CpuClear32(u32 a0, void *a1, u32 a2);
-extern u32 GXi_DmaId;
 
 u16 gDispOn = 1;
+u32 GXi_DmaId = 3;
 u16 gSavedDispMode;
 
 void GX_InitGXState(void) {

@@ -23,3 +23,5 @@ typedef struct NNSGfdFrmTexRegionState {
 u32 NNS_GfdAllocFrmTexVram(u32 szByte, u32 is4x4comp, u32 opt);
 void NNS_GfdResetFrmTexVramState(void);
 extern u16 frmExVramMan_;
+extern NNSGfdFrmTexRegionState vramRegions_[5];
+extern NNSGfdFrmTexRegionState *texNrmSearchArray_[5];
