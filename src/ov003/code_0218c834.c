@@ -2043,7 +2043,7 @@ void func_ov003_021937f4(struct Unk0200cf88 *a0) {
     if (v2 && v1) {
         if (func_ov003_021934f4_inline(v1) == 0) {
             func_02039128(a0);
-            func_02027630(v2, (struct Unk02027630X *) &a0->mUnk_278);
+            func_02027630(v2, &a0->mUnk_278);
             func_02037130(a0, 0x300);
             v5 = &a0->mUnk_3b4;
             *v5 = a0->mUnk_278;
@@ -2130,7 +2130,7 @@ void func_ov003_021934f4(struct Unk0200cf88 *a0) {
     if (v1) {
         if (func_ov003_021934f4_inline(v1) == 0) {
             func_02039128(a0);
-            func_02027630(v2, (struct Unk02027630X *) &a0->mUnk_278);
+            func_02027630(v2, &a0->mUnk_278);
             a0->mUnk_3b4 = v1->mUnk_bc;
             func_02037130(a0, 0x300);
         }

@@ -205,7 +205,7 @@ void func_ov006_021603b4(struct Unkov006_0216029c *a0) {
     if (v5 == 0) {
         return;
     }
-    func_02027540(v1, (struct Unk0206ab00 *) &b128);
+    func_02027540(v1, &b128);
     VEC_Add(&v2->mUnk_04, &b32, &v2->mUnk_04);
     v2->mUnk_10.x = b128.x >> 1;
     v2->mUnk_10.y = b128.y >> 1;

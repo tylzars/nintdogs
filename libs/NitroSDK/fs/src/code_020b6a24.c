@@ -106,8 +106,8 @@ void func_020b70e0(struct Unk020b8774B *a0, struct Unk0206ab00 *a1, s32 a2) {
     func_02027658((struct Unk0200cf88 *) func_01ffdb08(b6), &b84);
     v3 = func_01ffdb08(b4);
     v4 = func_01ffdb08(b6);
-    func_02027540(v3, (struct Unk0206ab00 *) &b144);
-    func_02027540(v4, (struct Unk0206ab00 *) &b156);
+    func_02027540(v3, &b144);
+    func_02027540(v4, &b156);
     func_01ff832c(-(func_020b2af4(b4) + 0x2000), &b48, &b72, &b72);
     func_01ff832c(func_020b2af4(b6) + 0x2000, &b48, &b84, &b84);
     func_01ff832c(VEC_DotProduct(&b144, &b48) * 0x1e, &b48, &b72, &b72);
@@ -222,7 +222,7 @@ void func_020b6df0(Vec3 *a0, Vec3 *a1, Vec3 *a2, Vec3 *a3, Vec3 *a4, struct Unk0
         v9 = func_01ffdb08(v8);
         if (v9 != 0 && func_02033edc(v9) == 0) {
             func_020b2a54(v9, &b4);
-            func_02027540(v9, (struct Unk0206ab00 *) &b16);
+            func_02027540(v9, &b16);
             v10 = func_020b2af4(v8) + 0x1000;
             func_01ff832c(-v10, a4, &b4, &b28);
             func_01ff832c(v10, a4, &b4, &b40);

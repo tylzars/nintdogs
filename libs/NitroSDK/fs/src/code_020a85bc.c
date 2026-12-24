@@ -56,7 +56,7 @@ void func_020a883c(struct Unk021249c8 *a0, Vec3 *a1) {
         case 1:
             func_02028120(v1);
             func_02027438(v1);
-            func_02027630(v1, (struct Unk02027630X *) &b96);
+            func_02027630(v1, &b96);
             func_02027168(v1, &b48, 0xc);
             b108.x = b48.mRows[0].x;
             b108.y = b48.mRows[0].y;

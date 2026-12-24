@@ -104,7 +104,7 @@ static inline struct Unk021249c8 *func_020bc45c_inline(s32 a0) {
 void func_020bc45c(struct Unk020b3b60 *a0, struct Unk020a561c *a1) {
     struct Unk021249c8 *v3;
     s32 v4;
-    u8 b8[40];
+    struct Unk020b8774B b8;
 
     func_02044980(0);
     v3 = func_020bc45c_inline(data_02159e94->mUnk_7a);
@@ -123,9 +123,8 @@ void func_020bc45c(struct Unk020b3b60 *a0, struct Unk020a561c *a1) {
             return;
         case 1:
             func_020b29bc(-1);
-            func_020b3b60((struct Unk020b3b60 *) b8, 2, 0xa000);
-            func_020ba16c((struct Unk020b8774B *) a0, (struct Unk020b8774B *) a0, (struct Unk020b31c4 *) b8, 0x80, 0x20,
-                          0x40);
+            func_020b3b60((struct Unk020b3b60 *) &b8, 2, 0xa000);
+            func_020ba16c((struct Unk020b8774B *) a0, (struct Unk020b8774B *) a0, &b8, 0x80, 0x20, 0x40);
             func_020ba364((struct Unk020b8774B *) a0, a1);
             return;
     }

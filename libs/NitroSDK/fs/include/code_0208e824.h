@@ -25,10 +25,10 @@ s32 func_0208fda4(s32 a0);
 void func_0208fd18(s32 a0, s32 a1);
 void func_0208fd08(s32 a0);
 s32 func_0208fc74(s32 a0, s32 a1, void *a2);
-s32 func_0208fb70(void *a0, s32 a1, s32 a2, Vec3 *a3);
+s32 func_0208fb70(struct NNSSndSeqPlayer **a0, s32 a1, s32 a2, Vec3 *a3);
 s32 func_0208f8d0(s32 a0, s32 a1, s32 a2);
 s32 func_0208f828(s32 a0, s32 a1, s32 a2, void *a3);
-s32 func_0208f6b0(void *a0, s32 a1, s32 a2, s32 a3, Vec3 *a4);
+s32 func_0208f6b0(struct NNSSndSeqPlayer **a0, s32 a1, s32 a2, s32 a3, Vec3 *a4);
 s32 func_0208f588(s32 a0, s32 a1, Vec3 *a2);
 s32 func_0208f350(s32 a0);
 s32 func_0208f2fc(s32 a0, s32 a1, s32 a2);
@@ -57,13 +57,7 @@ struct Unk0200cf88;
 struct Unk0204474c;
 struct Unk0208a2b4;
 struct Unk021544dc;
-struct Unk021544e0;
 struct Unk02154520;
-
-struct Unk021544e0 {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ s16 mUnk_02;
-};
 
 extern s16 data_0213ceb8;
 extern s16 data_0213cebc;

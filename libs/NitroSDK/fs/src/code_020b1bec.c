@@ -150,7 +150,7 @@ s32 func_020b1f88(void *a0, void *a1, s32 a2, void *a3) {
 s32 func_020b1ddc(void *a0, void *a1, s32 a2, void *a3) {
     Vec3 b0;
 
-    func_02027630(a0, (struct Unk02027630X *) &b0);
+    func_02027630(a0, &b0);
     return func_020b1ddc_inline(&b0, a1, a2 + func_020274f0(a0), a3);
 }
 

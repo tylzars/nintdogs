@@ -107,7 +107,7 @@ void func_020b8774(struct Unk020b8774 *a0, struct Unk020a561c *a1) {
                 v3 = data_0213eec0;
                 v4 = func_02067ca0(v3 - a0->mUnk_6c, v3);
                 v5 = &a0->mUnk_04;
-                func_020ba16c(v5, v5, &b8, v4, v4, v4);
+                func_020ba16c(v5, v5, &b8.mUnk_00, v4, v4, v4);
             } else {
                 a0->mUnk_04 = b8.mUnk_00;
             }

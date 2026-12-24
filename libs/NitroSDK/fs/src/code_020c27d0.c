@@ -200,7 +200,7 @@ void func_020c2d2c(struct Unk020c2d2c *a0, struct Unk020a561c *a1) {
                     func_020b4a64(&b12.mUnk_00, &b0, a0->mUnk_42);
                     break;
             }
-            func_020ba16c(&a0->mUnk_04, &a0->mUnk_04, &b12, 0x200, 0x200, 0x100);
+            func_020ba16c(&a0->mUnk_04, &a0->mUnk_04, &b12.mUnk_00, 0x200, 0x200, 0x100);
             break;
         case 2:
             if (data_02159e78->mUnk_06 != 0x12) {

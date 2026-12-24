@@ -13704,8 +13704,8 @@ void func_02027644(struct Unk0200cf88 *a0, Vec3 *a1) {
     *a1 = a0->mUnk_2dc;
 }
 
-void func_02027630(struct Unk02036224B *a0, struct Unk02027630X *a1) {
-    a1->mUnk_00 = a0->mUnk_2e8;
+void func_02027630(struct Unk02036224B *a0, Vec3 *a1) {
+    *a1 = a0->mUnk_2e8;
 }
 
 void func_0202761c(struct Unk0202761cY *a0, Vec3 *a1) {
@@ -13748,8 +13748,8 @@ s32 func_02027554(struct Unk0200cf88 *a0) {
     return a0->mUnk_8e;
 }
 
-void func_02027540(struct Unk02027540 *a0, struct Unk0206ab00 *a1) {
-    a1->mUnk_00 = a0->mUnk_260;
+void func_02027540(struct Unk02027540 *a0, Vec3 *a1) {
+    *a1 = a0->mUnk_260;
 }
 
 struct Unk0208a2b4 *func_02027530(struct Unk0200cf88 *a0) {

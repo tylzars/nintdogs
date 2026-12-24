@@ -191,15 +191,3 @@ void func_020972e4(s32 a0) {
 s32 func_020972d4(void) {
     return data_02154a10;
 }
-
-struct Unk02096518 {
-    struct Unk02154664B *mUnk_00;
-};
-
-struct Unk0209582c {
-    s32 mUnk_00;
-};
-
-struct Unk020958c8 {
-    struct Unk02154664B *mUnk_00;
-};

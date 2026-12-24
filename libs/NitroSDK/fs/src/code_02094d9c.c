@@ -229,10 +229,6 @@ void func_020968e8(void) {
     data_0215464c = 0;
 }
 
-struct Unk02096518 {
-    struct Unk02154664B *mUnk_00;
-};
-
 static inline void func_02096518_inline3(void) {
     data_02154604 = data_0215465c;
     data_021545e8 = 2;
@@ -241,8 +237,8 @@ static inline void func_02096518_inline3(void) {
 }
 
 static inline void func_02096518_inline2(s32 a0, s32 a1, s32 a2) {
-    if (((struct Unk02096518 *) data_0215467c)[a0].mUnk_00->mUnk_94[a1].mUnk_04 == 1) {
-        ((struct Unk02096518 *) data_0215467c)[a0].mUnk_00->mUnk_94[a1].mUnk_00 = a2;
+    if (data_0215467c[a0]->mUnk_94[a1].mUnk_04 == 1) {
+        data_0215467c[a0]->mUnk_94[a1].mUnk_00 = a2;
     }
 }
 
@@ -650,19 +646,11 @@ void func_020959b8(void) {
     data_02154658 = data_02154604 - data_0215465c;
 }
 
-struct Unk0209582c {
-    s32 mUnk_00;
-};
-
 s32 data_02154654;
 
 static inline s32 func_02095290_inline(s32 a0, s32 a1) {
     return (s32) (((s64) a0 * a1 + 0x800) >> 12);
 }
-
-struct Unk020958c8 {
-    struct Unk02154664B *mUnk_00;
-};
 
 static inline struct Unk02094bb8 *func_020958c8_inline(struct Unk02154664B **a0) {
     return !a0 ? 0 : func_02094890(data_021545d8, *a0);
@@ -678,7 +666,7 @@ s32 func_020958c8(struct Unk02094bb8 *a0, s32 a1, s32 a2) {
     for (v1 = 0, v2 = a1, v5 = 0; v2 != 0; a0++, v1++, v2 >>= 1) {
         a0->mUnk_84 = 0;
         if ((v2 & 1) != 0) {
-            ((struct Unk020958c8 *) data_02154664)[v1].mUnk_00->mUnk_04 = a2;
+            data_02154664[v1]->mUnk_04 = a2;
             v10 = func_020958c8_inline(&data_02154664[v1]);
             a0->mUnk_80 = v10->mUnk_80;
             a0->mUnk_84 = v10->mUnk_84;
@@ -701,11 +689,11 @@ void func_0209582c(s32 a0, s32 a1) {
     v1 = &data_0215467c[a0]->mUnk_94[0];
     v2 = 0;
     v3 = 1;
-    if ((a1 ^ ((struct Unk0209582c *) data_02154670)[a0].mUnk_00) == 0) {
+    if ((a1 ^ data_02154670[a0]) == 0) {
         return;
     }
     for (; v2 < 0x14; v2++) {
-        if ((v3 & (a1 ^ ((struct Unk0209582c *) data_02154670)[a0].mUnk_00)) != 0) {
+        if ((v3 & (a1 ^ data_02154670[a0])) != 0) {
             if ((a1 & v3) != 0) {
                 if (v1->mUnk_04 == 1) {
                     v1->mUnk_00 = 1;
@@ -979,7 +967,7 @@ s32 func_02094f74(s16 *a0, s32 *a1, s32 a2) {
 
 void func_02094f1c(s32 a0, s32 a1) {
     func_02094bf0(&data_02154664[a0], a1);
-    ((struct Unk02154664B **) data_0215467c)[a0]->mUnk_94[a1].mUnk_00 = 1;
+    data_0215467c[a0]->mUnk_94[a1].mUnk_00 = 1;
     data_0215467c[a0]->mUnk_94[a1].mUnk_04 = 1;
 }
 
@@ -1000,14 +988,14 @@ s32 func_02094e54(s32 a0, struct Unk02093bc4 *a1) {
             if (v3->mUnk_00 == 0 || v3->mUnk_02 != 0x100) {
                 v1 |= 1 << v2;
             }
-            ((struct { struct Unk02154664B *m; } *) data_0215467c)[a0].m->mUnk_94[v2].mUnk_14 = v3;
-            if (((struct { struct Unk02154664B *m; } *) data_0215467c)[a0].m->mUnk_94[v2].mUnk_14->mUnk_00 != 0) {
-                ((struct { struct Unk02154664B *m; } *) data_0215467c)[a0].m->mUnk_94[v2].mUnk_00 = v6;
-                ((struct { struct Unk02154664B *m; } *) data_0215467c)[a0].m->mUnk_94[v2].mUnk_04 = 1;
+            data_0215467c[a0]->mUnk_94[v2].mUnk_14 = v3;
+            if (data_0215467c[a0]->mUnk_94[v2].mUnk_14->mUnk_00 != 0) {
+                data_0215467c[a0]->mUnk_94[v2].mUnk_00 = v6;
+                data_0215467c[a0]->mUnk_94[v2].mUnk_04 = 1;
             }
         } else {
-            ((struct { struct Unk02154664B *m; } *) data_0215467c)[a0].m->mUnk_94[v2].mUnk_00 = v5;
-            ((struct { struct Unk02154664B *m; } *) data_0215467c)[a0].m->mUnk_94[v2].mUnk_04 = v5;
+            data_0215467c[a0]->mUnk_94[v2].mUnk_00 = v5;
+            data_0215467c[a0]->mUnk_94[v2].mUnk_04 = v5;
         }
         v3++;
         v2++;
@@ -1028,7 +1016,7 @@ s32 func_02094db4(s32 a0) {
         v5 = data_021545f4;
         data_02154604 = v1;
         data_02154658 = v1 - v2;
-        return func_02094740((struct Unk02094740B **) data_02154664, a0, v2, v1 - v2, v5);
+        return func_02094740(data_02154664, a0, v2, v1 - v2, v5);
     }
     return 0;
 }

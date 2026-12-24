@@ -37,7 +37,7 @@ void func_020a8ac8(struct Unk021249c8 *a0, void *a1, void *a2) {
     Vec3 b60;
     Vec3 b72;
 
-    func_02027630(a1, (struct Unk02027630X *) &b48);
+    func_02027630(a1, &b48);
     func_02027168(a1, &b0, 0xc);
     v1 = b0.mRows[0].y;
     v2 = b0.mRows[0].z;

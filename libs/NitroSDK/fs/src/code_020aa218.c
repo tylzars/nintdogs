@@ -150,7 +150,7 @@ void func_020ae5b4(struct Unk020aef68 *a0) {
         }
     }
     if (v3 != 0) {
-        func_02027630(v3, (struct Unk02027630X *) (&v1->mUnk_00[10]));
+        func_02027630(v3, &v1->mUnk_00[10]);
         v1->mUnk_84[10].x = 0;
         v1->mUnk_84[10].y = 0;
         v1->mUnk_84[10].z = 0;

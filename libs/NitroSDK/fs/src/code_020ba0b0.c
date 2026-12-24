@@ -28,20 +28,20 @@ static inline s32 func_020ba16c_inline(Vec3 *a0) {
     return 0;
 }
 
-void func_020ba16c(struct Unk020b8774B *a0, struct Unk020b8774B *a1, struct Unk020b31c4 *a2, s32 a3, s32 a4, s32 a5) {
-    a0->mUnk_00.x = a1->mUnk_00.x + (s32) (((s64) a3 * (a2->mUnk_00.mUnk_00.x - a1->mUnk_00.x) + 0x800) >> 12);
-    a0->mUnk_00.y = a1->mUnk_00.y + (s32) (((s64) a3 * (a2->mUnk_00.mUnk_00.y - a1->mUnk_00.y) + 0x800) >> 12);
-    a0->mUnk_00.z = a1->mUnk_00.z + (s32) (((s64) a3 * (a2->mUnk_00.mUnk_00.z - a1->mUnk_00.z) + 0x800) >> 12);
-    a0->mUnk_0c.x = a1->mUnk_0c.x + (s32) (((s64) a4 * (a2->mUnk_00.mUnk_0c.x - a1->mUnk_0c.x) + 0x800) >> 12);
-    a0->mUnk_0c.y = a1->mUnk_0c.y + (s32) (((s64) a4 * (a2->mUnk_00.mUnk_0c.y - a1->mUnk_0c.y) + 0x800) >> 12);
-    a0->mUnk_0c.z = a1->mUnk_0c.z + (s32) (((s64) a4 * (a2->mUnk_00.mUnk_0c.z - a1->mUnk_0c.z) + 0x800) >> 12);
-    a0->mUnk_18.x = a1->mUnk_18.x + (s32) (((s64) a4 * (a2->mUnk_00.mUnk_18.x - a1->mUnk_18.x) + 0x800) >> 12);
-    a0->mUnk_18.y = a1->mUnk_18.y + (s32) (((s64) a4 * (a2->mUnk_00.mUnk_18.y - a1->mUnk_18.y) + 0x800) >> 12);
-    a0->mUnk_18.z = a1->mUnk_18.z + (s32) (((s64) a4 * (a2->mUnk_00.mUnk_18.z - a1->mUnk_18.z) + 0x800) >> 12);
+void func_020ba16c(struct Unk020b8774B *a0, struct Unk020b8774B *a1, struct Unk020b8774B *a2, s32 a3, s32 a4, s32 a5) {
+    a0->mUnk_00.x = a1->mUnk_00.x + (s32) (((s64) a3 * (a2->mUnk_00.x - a1->mUnk_00.x) + 0x800) >> 12);
+    a0->mUnk_00.y = a1->mUnk_00.y + (s32) (((s64) a3 * (a2->mUnk_00.y - a1->mUnk_00.y) + 0x800) >> 12);
+    a0->mUnk_00.z = a1->mUnk_00.z + (s32) (((s64) a3 * (a2->mUnk_00.z - a1->mUnk_00.z) + 0x800) >> 12);
+    a0->mUnk_0c.x = a1->mUnk_0c.x + (s32) (((s64) a4 * (a2->mUnk_0c.x - a1->mUnk_0c.x) + 0x800) >> 12);
+    a0->mUnk_0c.y = a1->mUnk_0c.y + (s32) (((s64) a4 * (a2->mUnk_0c.y - a1->mUnk_0c.y) + 0x800) >> 12);
+    a0->mUnk_0c.z = a1->mUnk_0c.z + (s32) (((s64) a4 * (a2->mUnk_0c.z - a1->mUnk_0c.z) + 0x800) >> 12);
+    a0->mUnk_18.x = a1->mUnk_18.x + (s32) (((s64) a4 * (a2->mUnk_18.x - a1->mUnk_18.x) + 0x800) >> 12);
+    a0->mUnk_18.y = a1->mUnk_18.y + (s32) (((s64) a4 * (a2->mUnk_18.y - a1->mUnk_18.y) + 0x800) >> 12);
+    a0->mUnk_18.z = a1->mUnk_18.z + (s32) (((s64) a4 * (a2->mUnk_18.z - a1->mUnk_18.z) + 0x800) >> 12);
     if (func_020ba16c_inline(&a0->mUnk_18) == 0) {
-        a0->mUnk_18 = a2->mUnk_00.mUnk_18;
+        a0->mUnk_18 = a2->mUnk_18;
     }
-    a0->mUnk_24 = func_020b8384(a1->mUnk_24, a2->mUnk_00.mUnk_24, a5, 23);
+    a0->mUnk_24 = func_020b8384(a1->mUnk_24, a2->mUnk_24, a5, 23);
 }
 
 s32 func_020ba164(void *a0, s32 a1) {

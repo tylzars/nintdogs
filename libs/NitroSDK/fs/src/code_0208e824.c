@@ -526,7 +526,7 @@ s32 func_0208fc74(s32 a0, s32 a1, void *a2) {
     return -1;
 }
 
-s32 func_0208fb70(void *a0, s32 a1, s32 a2, Vec3 *a3) {
+s32 func_0208fb70(struct NNSSndSeqPlayer **a0, s32 a1, s32 a2, Vec3 *a3) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -538,7 +538,7 @@ s32 func_0208fb70(void *a0, s32 a1, s32 a2, Vec3 *a3) {
     if (a1 == 49 && a2 == 3) {
         func_020907d0(49, 5);
     }
-    if (*(void **) a0) {
+    if (*a0) {
         v3 = func_02089c5c(a3);
         if ((u32) v3 <= v1) {
             v4 = 127;
@@ -678,7 +678,7 @@ s32 func_0208f828(s32 a0, s32 a1, s32 a2, void *a3) {
     return -1;
 }
 
-s32 func_0208f6b0(void *a0, s32 a1, s32 a2, s32 a3, Vec3 *a4) {
+s32 func_0208f6b0(struct NNSSndSeqPlayer **a0, s32 a1, s32 a2, s32 a3, Vec3 *a4) {
     s32 v1;
     s32 v9;
     s32 v2;
@@ -687,7 +687,7 @@ s32 func_0208f6b0(void *a0, s32 a1, s32 a2, s32 a3, Vec3 *a4) {
 
     v1 = -1;
     NNS_SndArcPlayerStartSeqArc(a0, a1, a2);
-    if (*(void **) a0) {
+    if (*a0) {
         switch (a1) {
             case 42:
                 v1 = 78;
@@ -773,14 +773,14 @@ static inline void func_0208f350_inline(s32 a0) {
 
 static inline s32 func_0208f350_inline2(s32 a0) {
     struct Unk0215449c *v2;
-    void *v1;
+    struct NNSSndSeqPlayer **v1;
     s16 i;
 
     if (a0 != 0xff) {
         v2 = &data_0215449c;
         for (i = 0; i < 4; i++) {
             v1 = &v2->mUnk_28[i];
-            if (*(void **) v1 && a0 == func_02070c60(v1) && func_02070c3c(v1) == 6) {
+            if (*v1 && a0 == func_02070c60(v1) && func_02070c3c(v1) == 6) {
                 return 1;
             }
         }

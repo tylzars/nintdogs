@@ -166,7 +166,7 @@ void func_020a8190(struct Unk020a8190 *a0, s32 a1, s32 a2, s32 a3) {
     if (v3 == 0) {
         return;
     }
-    func_02027540(v3, &a0->mUnk_b0);
+    func_02027540(v3, &a0->mUnk_b0.mUnk_00);
     a0->mUnk_b0.mUnk_00.x = a0->mUnk_b0.mUnk_00.x << a1;
     a0->mUnk_b0.mUnk_00.y = a3 + (a0->mUnk_b0.mUnk_00.y << a2);
     a0->mUnk_b0.mUnk_00.z = a0->mUnk_b0.mUnk_00.z << a1;

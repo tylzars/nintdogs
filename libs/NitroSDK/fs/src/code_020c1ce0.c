@@ -174,7 +174,7 @@ void func_020c1d04(struct Unk020ba16cB *a0, struct Unk020a561c *a1) {
     switch (a0->mUnk_28) {
         case 0:
             func_020b31c4((struct Unk020b31c4 *) &b8, v1);
-            func_020ba16c(&a0->mUnk_00, &a0->mUnk_00, (struct Unk020b31c4 *) &b8, 0x100, 0x100, 0x80);
+            func_020ba16c(&a0->mUnk_00, &a0->mUnk_00, &b8, 0x100, 0x100, 0x80);
             break;
         case 1:
             break;
@@ -184,7 +184,7 @@ void func_020c1d04(struct Unk020ba16cB *a0, struct Unk020a561c *a1) {
             b48[1] = 0x3000;
             b48[2] = v2;
             func_020b43d0(&b8, (struct Unk0206ab00 *) b48, func_020a5fcc()->mUnk_70, v1);
-            func_020ba16c(&a0->mUnk_00, &a0->mUnk_00, (struct Unk020b31c4 *) &b8, 0x80, 0x80, 0x40);
+            func_020ba16c(&a0->mUnk_00, &a0->mUnk_00, &b8, 0x80, 0x80, 0x40);
             break;
     }
     func_020ba364(&a0->mUnk_00, a1);

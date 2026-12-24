@@ -337,16 +337,16 @@ void func_020b89fc(struct Unk020b89fcY *a0, struct Unk020a561c *a1) {
                 a0->mUnk_00 = b48.mUnk_00;
                 break;
             case 2:
-                func_020ba16c(&a0->mUnk_00, &a0->mUnk_00, (struct Unk020b31c4 *) (&b48), 0x400, 0x400, 0x100);
+                func_020ba16c(&a0->mUnk_00, &a0->mUnk_00, &b48.mUnk_00, 0x400, 0x400, 0x100);
                 break;
             case 3:
-                func_020ba16c(&a0->mUnk_00, &a0->mUnk_00, (struct Unk020b31c4 *) (&b48), 0x200, 0x200, 0x100);
+                func_020ba16c(&a0->mUnk_00, &a0->mUnk_00, &b48.mUnk_00, 0x200, 0x200, 0x100);
                 break;
             case 4:
-                func_020ba16c(&a0->mUnk_00, &a0->mUnk_00, (struct Unk020b31c4 *) (&b48), 0x80, 0x80, 0x40);
+                func_020ba16c(&a0->mUnk_00, &a0->mUnk_00, &b48.mUnk_00, 0x80, 0x80, 0x40);
                 break;
             case 5:
-                func_020ba16c(&a0->mUnk_00, &a0->mUnk_00, (struct Unk020b31c4 *) (&b48), 0x40, 0x40, 0x20);
+                func_020ba16c(&a0->mUnk_00, &a0->mUnk_00, &b48.mUnk_00, 0x40, 0x40, 0x20);
                 break;
         }
     }
