@@ -240,7 +240,7 @@ void func_ov003_0218a244(struct Unkov003_02187774 *a0, s32 a1) {
     struct Unk0203b934_108 *v1;
     s32 v3;
     s32 v2;
-    s32 *v4;
+    struct Unk0214da84 *v4;
     s32 v5;
     s32 v6;
 
@@ -285,9 +285,9 @@ void func_ov003_0218a244(struct Unkov003_02187774 *a0, s32 a1) {
         func_0202801c(a0, 2, 0x19);
         func_0202801c(a0, 3, 0x19);
         func_0202801c(a0, 4, 0x19);
-        v4 = (s32 *) data_0214da84;
-        v5 = *v4 * 0x10dcd + 1;
-        *v4 = v5;
+        v4 = data_0214da84;
+        v5 = v4->mUnk_00 * 0x10dcd + 1;
+        v4->mUnk_00 = v5;
         v6 = (u16) ((u32) ((u16) v5 * 0xa) >> 0x10) == 0;
         func_02022124(a0, a0->mUnk_88, a1, 0x14, v6);
     }

@@ -1,15 +1,11 @@
 #pragma once
 
 #include "types.h"
+#include "code_020073e4.h"
 
 struct Unk02027b28;
 struct Unkov005_0215a408Y;
-struct Unkov005_0215a408Z;
 struct Unkov005_0215aabcZ;
-
-struct Unkov005_0215a408Z {
-    /* 0 */ s32 pad_00[3];
-};
 
 struct Unkov005_0215a408Y {
     /* 000 */ u8 pad_00[0x8b];
@@ -21,12 +17,12 @@ struct Unkov005_0215a408Y {
     /* 11c */ u16 mUnk_11c;
     /* 11e */ u16 mUnk_11e;
     /* 120 */ s32 pad_120[86];
-    /* 278 */ struct Unkov005_0215a408Z mUnk_278;
+    /* 278 */ struct Unk021399dc mUnk_278;
     /* 284 */ s32 pad_284[22];
     /* 2dc */ Vec3 mUnk_2dc;
     /* 2e8 */ u8 pad_2e8[0xc];
     /* 2f4 */ Vec3 mUnk_2f4[16];
-    /* 3b4 */ struct Unkov005_0215a408Z mUnk_3b4;
+    /* 3b4 */ struct Unk021399dc mUnk_3b4;
     /* 3c0 */ Vec3 mUnk_3c0[16];
     /* 480 */ u8 pad_480[0x568];
     /* 9e8 */ u16 *mUnk_9e8;

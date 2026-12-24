@@ -155,8 +155,8 @@ struct Unk020145e8 {
     /* 154 */ s16 mUnk_154;
     /* 156 */ u8 pad_156[0xc];
     /* 162 */ s16 mUnk_162[159];
-    /* 2a0 */ u8 mUnk_2a0[0x3c];
-    /* 2dc */ u8 mUnk_2dc[0x18];
+    /* 2a0 */ Vec3 mUnk_2a0[5];
+    /* 2dc */ Vec3 mUnk_2dc[2];
     /* 2f4 */ u8 mUnk_2f4[0x6c];
     /* 360 */ u8 mUnk_360[0x54];
     /* 3b4 */ struct Unk021399dc mUnk_3b4;

@@ -185,7 +185,7 @@ struct Unk02027b28 {
     /* 26c */ s32 pad_26c[3];
     /* 278 */ struct Unk021399dc mUnk_278;
     /* 284 */ s32 pad_284[7];
-    /* 2a0 */ u8 mUnk_2a0[0x24];
+    /* 2a0 */ Vec3 mUnk_2a0[3];
     union {
         /* 2c4 */ u8 mUnk_2c4[0x18];
         /* 2c4 */ Vec3 mUnk_2c4B[2];

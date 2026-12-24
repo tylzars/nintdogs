@@ -57,7 +57,7 @@ void func_ov005_0215ab98(struct Unk02027b28 *a0, u8 *a1, s32 a2) {
     b12.z = NNS_G3dGlb.mUnk_6c;
     v9 = data_02159e94;
     v10 = v9->mUnk_86;
-    func_ov005_0215ab98_inline2(a0, 0x28 - v10 >> 3, &b0, (Vec3 *) a0->mUnk_2a0);
+    func_ov005_0215ab98_inline2(a0, 0x28 - v10 >> 3, &b0, a0->mUnk_2a0);
     v11 = data_02159e94->mUnk_88;
     func_ov005_0215ab98_inline2(a0, 0xa - v11 >> 3, &b12, (Vec3 *) &a0->mUnk_3b4);
     a0->mUnk_488 = a0->mUnk_488 + 1;
@@ -239,7 +239,7 @@ void func_ov005_0215a408(struct Unkov005_0215a408Y *a0, s16 a1) {
         func_0203e5ac((struct Unk0202644c *) a0, 3, (s16) (data_0213aa2d[*a0->mUnk_9e8].mUnk_00 + 2));
     } else {
         a0->mUnk_97 = 0;
-        a0->mUnk_3b4 = *(struct Unkov005_0215a408Z *) &data_02159e94->mUnk_1c->mUnk_30;
+        a0->mUnk_3b4 = data_02159e94->mUnk_1c->mUnk_30;
         func_0203e5ac((struct Unk0202644c *) a0, 2, 0);
         func_0203e5ac((struct Unk0202644c *) a0, 3, 0);
     }

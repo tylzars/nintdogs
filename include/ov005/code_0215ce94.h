@@ -24,9 +24,10 @@ struct Unkov005_0215ce94 {
     /* 120 */ u8 pad_120[0x8];
     /* 128 */ u16 mUnk_128;
     /* 12a */ u8 pad_12a[0x28a];
-    /* 3b4 */ struct Unk021399dc mUnk_3b4;
+    /* 3b4 */ Vec3 mUnk_3b4;
     /* 3c0 */ u8 pad_3c0[0x30];
-    /* 3f0 */ u8 mUnk_3f0[0x74];
+    /* 3f0 */ Vec3 mUnk_3f0;
+    /* 3fc */ u8 pad_3fc[0x68];
     /* 464 */ s32 mUnk_464;
 };
 

@@ -242,7 +242,7 @@ void func_ov005_0215b14c(struct Unk02027b28 *a0) {
     b24.x = NNS_G3dGlb.mUnk_4c;
     b24.y = v1;
     b24.z = v2;
-    VEC_Subtract(&b12, (Vec3 *) a0->mUnk_2dc, &b36);
+    VEC_Subtract(&b12, a0->mUnk_2dcB, &b36);
     func_01ff832c(0x3000, &b36, (Vec3 *) &b0, (Vec3 *) &a0->mUnk_3b4);
     a0->mUnk_3b4.mUnk_00.mUnk_00.mUnk_04 = a0->mUnk_3b4.mUnk_00.mUnk_00.mUnk_04 + (b36.y * 3 - 0x6000);
     if (VEC_DotProduct(&b36, &b24) > 0) {
@@ -264,7 +264,7 @@ void func_ov005_0215af78(struct Unk02027b28 *a0) {
     s32 v1;
     s32 v2;
     struct Unk020dc250 *v3;
-    void *v4;
+    Vec3 *v4;
     struct Unk0203b934_108 *v7;
     struct Unk021249c8 *v10;
     s32 v11;
@@ -272,7 +272,7 @@ void func_ov005_0215af78(struct Unk02027b28 *a0) {
     struct Unkov005_0215af78Z b0;
     Vec3 b12;
     Vec3 b24;
-    u8 b36[16];
+    Vec3 b36;
 
     b0.mUnk_00 = data_02159e94->mUnk_1c->mUnk_30;
     v1 = NNS_G3dGlb.mUnk_58;
@@ -281,12 +281,12 @@ void func_ov005_0215af78(struct Unk02027b28 *a0) {
     b12.x = NNS_G3dGlb.mUnk_4c;
     b12.y = v1;
     b12.z = v2;
-    func_020dc53c(v3, b36, a0->mUnk_384);
-    v4 = b36;
+    func_020dc53c(v3, &b36, a0->mUnk_384);
+    v4 = &b36;
     VEC_Subtract(v4, (Vec3 *) a0->mUnk_384, v4);
-    func_01ff832c(0x7000, (Vec3 *) b36, (Vec3 *) &b0, (Vec3 *) &a0->mUnk_3b4);
+    func_01ff832c(0x7000, &b36, (Vec3 *) &b0, (Vec3 *) &a0->mUnk_3b4);
     a0->mUnk_3b4.mUnk_00.mUnk_00.mUnk_04 = a0->mUnk_3b4.mUnk_00.mUnk_00.mUnk_04 + 0x8000;
-    if (VEC_DotProduct((Vec3 *) b36, &b12) > 0) {
+    if (VEC_DotProduct(&b36, &b12) > 0) {
         a0->mUnk_12e = 0x1000;
     } else {
         a0->mUnk_12e = 0xf000;
@@ -323,7 +323,7 @@ void func_ov005_0215ad5c(struct Unk02027b28 *a0) {
     s32 v1;
     s32 v2;
     struct Unk020dc250 *v3;
-    void *v4;
+    Vec3 *v4;
     struct Unkov005_0215ad5cZ *v5;
     struct Unk021399dc *v6;
     struct Unk0203b934_108 *v9;
@@ -343,7 +343,7 @@ void func_ov005_0215ad5c(struct Unk02027b28 *a0) {
     b0.z = v2;
     func_020dc53c(v3, &b24, a0->mUnk_2c4);
     v4 = &b24;
-    VEC_Subtract(v4, (Vec3 *) a0->mUnk_2c4, v4);
+    VEC_Subtract(v4, a0->mUnk_2c4B, v4);
     v5 = &b36;
     v6 = &a0->mUnk_3b4;
     v5->mUnk_00 = data_02159e94->mUnk_1c->mUnk_30;

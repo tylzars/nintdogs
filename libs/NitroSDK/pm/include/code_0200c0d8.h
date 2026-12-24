@@ -357,8 +357,8 @@ struct Unk02014188 {
     /* 2a4 */ u8 pad_2a4[0x4];
     /* 2a8 */ s32 mUnk_2a8;
     /* 2ac */ u8 pad_2ac[0x18];
-    /* 2c4 */ u8 mUnk_2c4[0x24];
-    /* 2e8 */ u8 mUnk_2e8[0xcc];
+    /* 2c4 */ Vec3 mUnk_2c4[3];
+    /* 2e8 */ Vec3 mUnk_2e8[17];
     /* 3b4 */ struct Unkov003_0218ed04 mUnk_3b4;
     /* 3c0 */ u8 pad_3c0[0x30];
     /* 3f0 */ struct Unk0215a054 mUnk_3f0[2];

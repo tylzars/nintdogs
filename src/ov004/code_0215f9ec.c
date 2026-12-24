@@ -13,7 +13,7 @@ static inline s32 func_ov004_0215fb1c_inline(u32 a0, u32 a1) {
 static inline void func_ov004_0215fb1c_inline2(u16 a0, s32 a1) {
     u32 v1 = a1 >> 1;
 
-    ((u16 *) &data_ov004_0216e3c0->mUnk_36c4->mUnk_264)[v1] = a0;
+    data_ov004_0216e3c0->mUnk_36c4->mUnk_264[v1] = a0;
 }
 
 static inline s32 func_ov004_0215fb1c_inline3(u32 a0, u32 a1) {
