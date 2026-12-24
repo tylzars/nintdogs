@@ -194,15 +194,15 @@ s32 func_0202333c(struct Unk02027f7c *a0) {
     return v3;
 }
 
-void func_0202321c(struct Unk0202321c *a0) {
+void func_0202321c(struct Unk02027f7c *a0) {
     s16 v1;
     struct Unk020208f4K *v2;
 
     a0->mUnk_940 = 0;
     a0->mUnk_944 = 0;
     for (v1 = 0; v1 < 0x14; v1++) {
-        v2 = func_020234f8_inline((struct Unk02027f7c *) a0, v1);
-        if (func_02023778_inline((struct Unk02027f7c *) a0, v2) == 2) {
+        v2 = func_020234f8_inline(a0, v1);
+        if (func_02023778_inline(a0, v2) == 2) {
             if (v2->mUnk_00 == 1) {
                 a0->mUnk_940 = a0->mUnk_940 | (1 << v1);
             }

@@ -22,60 +22,60 @@ static inline s32 func_02050cbc_inline2(s64 a0, s64 a1) {
     return (s32) ((a0 * a1 + 0x800) >> 12);
 }
 
-static inline s16 func_02050cbc_inline3(struct Unk02050cbc *a0, struct Unk0200cf88 *a1) {
+static inline s16 func_02050cbc_inline3(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1) {
     Vec3 b0;
 
     func_02027658(a1, &b0);
-    if (func_02050cbc_inline2(b0.x - a0->mUnk_2a0, a0->mUnk_18c) +
-            func_02050cbc_inline2(b0.z - a0->mUnk_2a8, a0->mUnk_194) <=
+    if (func_02050cbc_inline2(b0.x - a0->mUnk_2a0.x, a0->mUnk_18c.x) +
+            func_02050cbc_inline2(b0.z - a0->mUnk_2a0.z, a0->mUnk_18c.z) <=
         0) {
         return 1;
     }
     return 0;
 }
 
-s32 func_02050cbc(struct Unk02050cbc *a0, struct Unk0200cf88 *a1) {
-    switch (func_0202daec((struct Unk0200cf88 *) a0)) {
+s32 func_02050cbc(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1) {
+    switch (func_0202daec(a0)) {
         case 1:
         case 2:
         case 3:
             if (func_02050cbc_inline3(a0, a1) == 0) {
-                func_0203e5e8((struct Unk0200cf88 *) a0, 0x2b0);
+                func_0203e5e8(a0, 0x2b0);
             } else {
-                func_0203e5e8((struct Unk0200cf88 *) a0, 0x2af);
+                func_0203e5e8(a0, 0x2af);
             }
             return 1;
         case 4:
         case 5:
         case 6:
-            func_0203e5e8((struct Unk0200cf88 *) a0, 0x2b9);
+            func_0203e5e8(a0, 0x2b9);
             return 1;
         case 7:
         case 9:
         case 0xb:
         case 0xd:
-            func_0203e5e8((struct Unk0200cf88 *) a0, 0x2c3);
+            func_0203e5e8(a0, 0x2c3);
             return 1;
         case 8:
         case 0xa:
         case 0xc:
         case 0xe:
-            func_0203e5e8((struct Unk0200cf88 *) a0, 0x2c8);
+            func_0203e5e8(a0, 0x2c8);
             return 1;
         case 0:
             switch (func_02050cbc_inline(2)) {
                 case 0:
                     if (func_02050cbc_inline3(a0, a1) == 0) {
-                        func_0203e5e8((struct Unk0200cf88 *) a0, 0x2a8);
+                        func_0203e5e8(a0, 0x2a8);
                     } else {
-                        func_0203e5e8((struct Unk0200cf88 *) a0, 0x2a7);
+                        func_0203e5e8(a0, 0x2a7);
                     }
                     return 1;
                 case 1:
                     if (func_02050cbc_inline3(a0, a1) == 0) {
-                        func_0203e5e8((struct Unk0200cf88 *) a0, 0x2a6);
+                        func_0203e5e8(a0, 0x2a6);
                     } else {
-                        func_0203e5e8((struct Unk0200cf88 *) a0, 0x2a5);
+                        func_0203e5e8(a0, 0x2a5);
                     }
                     return 1;
             }
@@ -94,17 +94,17 @@ s32 func_02050bfc(struct Unk0200cf88 *a0) {
     }
     if (func_0202dfe4(a0) != 0) {
         a0->mUnk_484 = 1;
-        return func_02050cbc((struct Unk02050cbc *) a0, (struct Unk0200cf88 *) v1);
+        return func_02050cbc(a0, (struct Unk0200cf88 *) v1);
     }
     v2 = func_02027884((struct Unk02027884 *) a0, v1);
     switch (v2) {
         case 2:
         case 1:
             a0->mUnk_484 = v2;
-            return func_02050fb8((struct Unk02050cbc *) a0, (struct Unk0200cf88 *) v1);
+            return func_02050fb8(a0, (struct Unk0200cf88 *) v1);
         case 0:
             a0->mUnk_484 = v2;
-            return func_02050cbc((struct Unk02050cbc *) a0, (struct Unk0200cf88 *) v1);
+            return func_02050cbc(a0, (struct Unk0200cf88 *) v1);
         default:
             return 0;
     }

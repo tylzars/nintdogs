@@ -84,8 +84,7 @@ void func_ov003_02184c74(s32 a0, s32 a1, s32 a2) {
         b0.y = v1;
         b0.z = v2;
         VEC_Subtract((Vec3 *) (a0 + 0x33c), (Vec3 *) ((s16) a2 * 0xc + (a0 + 0x30c)), &b12);
-        v3 = a2 != 0 ? func_02009ea8((struct Unk02009ea8 *) &b0, (struct Unk0206ab00 *) &b12) == 0
-                     : func_02009ea8((struct Unk02009ea8 *) &b0, (struct Unk0206ab00 *) &b12);
+        v3 = a2 != 0 ? func_02009ea8(&b0, &b12) == 0 : func_02009ea8(&b0, &b12);
         if (v3 != 0) {
             func_0203e5ac((struct Unk0202644c *) a0, 0, (s16) (0x83 - a2));
             return;

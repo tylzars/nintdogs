@@ -64,6 +64,6 @@ void func_0207782c(s32 a0, void *a1, s32 a2) {
     } else if (NNS_G3dFlagGXDmaAsync != 0) {
         NNS_G3dGeWaitSendDL();
     }
-    *(volatile s32 *) 0x4000400 = a0;
+    reg_G3X_GXFIFO = a0;
     MIi_CpuSend32(a1, &reg_G3X_GXFIFO, a2 << 2);
 }

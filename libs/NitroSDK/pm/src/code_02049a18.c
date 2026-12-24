@@ -159,7 +159,7 @@ void func_0204a1a4(struct Unk0200cf88 *a0) {
     s32 v3;
 
     v1 = func_02036258(a0);
-    func_0204d5d4((struct Unk0204d5d4 *) a0, (struct Unk0200cf88 *) v1);
+    func_0204d5d4(a0, (struct Unk0200cf88 *) v1);
     func_020358c8(a0);
     if (func_02028714(a0, 0, 1) != 0) {
         return;

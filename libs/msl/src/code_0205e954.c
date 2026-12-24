@@ -5,7 +5,7 @@
 #include "print_memory_multibyte_write.h"
 #include "stream_write_and_wide_string_conversion.h"
 
-s32 func_0205ea7c(void *a0, u16 *a1, u32 a2) {
+s32 func_0205ea7c(char *a0, u16 *a1, u32 a2) {
     u32 v1;
     s32 v2;
     char b0[4];
@@ -18,14 +18,14 @@ s32 func_0205ea7c(void *a0, u16 *a1, u32 a2) {
     v3 = b0;
     while (v1 <= a2) {
         if (*a1 == 0) {
-            ((char *) a0)[v1] = 0;
+            a0[v1] = 0;
             break;
         }
         v2 = wctomb(v3, *a1++);
         if (v1 + v2 > a2) {
             break;
         }
-        func_02062088((u8 *) a0 + v1, v3, v2);
+        func_02062088(a0 + v1, v3, v2);
         v1 += v2;
     }
     return v1;

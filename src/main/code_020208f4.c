@@ -844,7 +844,7 @@ void func_020208f4(void) {
 
                                 if (v8 != NULL) {
                                     if (((const struct Unk020208f4K *) v8)->mUnk_00 == v7->mUnk_00) {
-                                        func_020239a4((struct Unk0202321c *) v2, 1);
+                                        func_020239a4(v2, 1);
                                     } else if (func_020208f4_inline4(v2, v8) == 2) {
                                         v2->mUnk_f6 = v9;
                                         func_020208f4_inline6(v2, 7);
@@ -852,7 +852,7 @@ void func_020208f4(void) {
                                         func_02023828(v2);
                                     }
                                 } else if (func_020956d0(v1, v11) != 0) {
-                                    func_020239a4((struct Unk0202321c *) v2, 1);
+                                    func_020239a4(v2, 1);
                                 } else {
                                     func_02023828(v2);
                                 }

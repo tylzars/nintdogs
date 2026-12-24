@@ -196,7 +196,7 @@ void func_ov003_02184f9c(struct Unk02025bfc *a0, s32 a1) {
         VEC_Subtract((Vec3 *) (&a0->mUnk_2a0), &((struct Unk0200cf88 *) a0)->mUnk_2f4[2] + (s16) a1, &b12);
         v3 = func_02028120((struct Unk02027b28 *) a0);
         b12.y = b12.y + (s32) (((s64) v3 * 0x1c00 + 0x800) >> 12);
-        if (func_02009ea8((struct Unk02009ea8 *) &b0, (struct Unk0206ab00 *) &b12) != 0) {
+        if (func_02009ea8(&b0, &b12) != 0) {
             v4 = a0->mUnk_a1;
             switch (v4) {
                 case 0:

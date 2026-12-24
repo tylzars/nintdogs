@@ -87,5 +87,5 @@ s32 func_0202a688(struct Unk0202a688 *a0);
 s32 func_0202a7c4(struct Unk0202a688 *a0);
 s32 func_0202a838(struct Unk0202a688 *a0);
 void func_0202a9cc(struct Unkov004_0216ae44 *a0);
-void func_0202afa0(struct Unk02012dc8 *a0, struct Unk0206ab00 *a1);
+void func_0202afa0(struct Unk02012dc8 *a0, Vec3 *a1);
 s32 func_0202afd4(struct Unkov004_0216ae44 *a0);

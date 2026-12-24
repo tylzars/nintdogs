@@ -77,7 +77,7 @@ s32 func_ov003_021729a4(struct Unk0200cf88 *a0, s32 a1, s32 a2, s32 a3) {
         }
         if (a0->mUnk_468 == 0) {
             if (func_ov003_021729a4_inline(5) == 0) {
-                func_020239a4((struct Unk0202321c *) a0, 0);
+                func_020239a4((struct Unk02027f7c *) a0, 0);
             }
             if (a0->mUnk_f0 == 8) {
                 func_0203e5e8(a0, a1);

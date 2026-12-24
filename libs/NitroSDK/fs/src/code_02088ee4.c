@@ -94,13 +94,13 @@ void func_02089640(s32 a0) {
         }
     }
     if (a0 == 0x1c) {
-        func_020719e8((s32) NNS_SndHeapAlloc(v3, 0x1400, 0, 0, 0), 0x1400, 0, 0x7d00, 0x3f);
+        func_020719e8(NNS_SndHeapAlloc(v3, 0x1400, 0, 0, 0), 0x1400, 0, 0x7d00, 0x3f);
     } else if ((v1 & 0x42100) != 0 || a0 == 6) {
-        func_020719e8((s32) NNS_SndHeapAlloc(v3, 0xc00, 0, 0, 0), 0xc00, 0, 0x7d00, 0x32);
+        func_020719e8(NNS_SndHeapAlloc(v3, 0xc00, 0, 0, 0), 0xc00, 0, 0x7d00, 0x32);
     } else if ((v1 & 0x3e000) != 0) {
-        func_020719e8((s32) NNS_SndHeapAlloc(v3, 0x1800, 0, 0, 0), 0x1800, 0, 0x7d00, 0x37);
+        func_020719e8(NNS_SndHeapAlloc(v3, 0x1800, 0, 0, 0), 0x1800, 0, 0x7d00, 0x37);
     } else if ((v1 & 0x7c0000) != 0) {
-        func_020719e8((s32) NNS_SndHeapAlloc(v3, 0x1000, 0, 0, 0), 0x1000, 0, 0x7d00, 0x3c);
+        func_020719e8(NNS_SndHeapAlloc(v3, 0x1000, 0, 0, 0), 0x1000, 0, 0x7d00, 0x3c);
     }
     func_02089348_inline(1);
     func_0208eea4(a0, 1);

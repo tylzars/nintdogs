@@ -203,7 +203,7 @@ static inline void func_020239a4_inline6(struct Unk02027f7c *a0, s32 a1, s32 a2)
     data_0214da84->mUnk_0f = a2;
 }
 
-void func_020239a4(struct Unk0202321c *a0, s32 a1) {
+void func_020239a4(struct Unk02027f7c *a0, s32 a1) {
     struct Unk02027f7c *v0;
     u32 v2;
     s32 v3;
@@ -217,7 +217,7 @@ void func_020239a4(struct Unk0202321c *a0, s32 a1) {
     u32 v40;
     s16 v1;
 
-    v0 = (struct Unk02027f7c *) a0;
+    v0 = a0;
     v1 = v0->mUnk_f6;
     v2 = v0->mUnk_f4;
     v3 = v0->mUnk_a7;

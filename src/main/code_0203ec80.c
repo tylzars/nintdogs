@@ -1139,7 +1139,7 @@ void func_0203ec80(struct Unk0203ec80E *a0, s32 a1) {
         v5->mUnk_128 = 0;
         v5->mUnk_aa = 0;
         func_02009b0c(v5);
-        func_0202321c((struct Unk0202321c *) v5);
+        func_0202321c((struct Unk02027f7c *) v5);
         for (i = 0; i < 3; i++) {
             v5->mUnk_132[i] = 0x1388;
             v5->mUnk_138[i] = 0x1388;

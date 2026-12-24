@@ -257,7 +257,7 @@ void func_02114820(void) {
     s32 v2;
     struct Unk02114820B *v3;
     NNSG3dResFileHeader *v4;
-    struct Unk020741d4 *v5;
+    NNSG3dResTex *v5;
     u32 v6;
     u32 v7;
     u32 v8;
@@ -270,19 +270,19 @@ void func_02114820(void) {
     v3 = v1->mUnk_12c[v2].mUnk_08;
     if (v3) {
         v4 = v3->mUnk_08;
-        v5 = (struct Unk020741d4 *) NNS_G3dGetTex(v4);
+        v5 = NNS_G3dGetTex(v4);
         if (v5) {
-            v6 = NNS_G3dTexGetRequiredSize((NNSG3dResTex *) v5);
-            v7 = NNS_G3dPlttGetRequiredSize((NNSG3dResTex *) v5);
+            v6 = NNS_G3dTexGetRequiredSize(v5);
+            v7 = NNS_G3dPlttGetRequiredSize(v5);
             v8 = (data_0215a074->mUnk_1a8[v2] & 0xffff) << 3;
             data_0215a074->mUnk_19c[v2] =
                 (0xffff & (u32) ((data_0215a074->mUnk_19c[v2] & 0xffff) << 3) >> 3) | (v6 >> 4 << 0x10);
             data_0215a074->mUnk_1a8[v2] = (v7 >> 3 << 0x10) | (0xffff & (v8 >> 3));
-            NNS_G3dTexSetTexKey((NNSG3dResTex *) v5, data_0215a074->mUnk_19c[v2], 0);
+            NNS_G3dTexSetTexKey(v5, data_0215a074->mUnk_19c[v2], 0);
             func_020741cc(v5, data_0215a074->mUnk_1a8[v2]);
-            NNS_G3dTexLoad((NNSG3dResTex *) v5, 1);
-            NNS_G3dPlttLoad((NNSG3dResTex *) v5, 1);
-            NNS_G3dBindMdlSet(NNS_G3dGetMdlSet(v4), (NNSG3dResTex *) v5);
+            NNS_G3dTexLoad(v5, 1);
+            NNS_G3dPlttLoad(v5, 1);
+            NNS_G3dBindMdlSet(NNS_G3dGetMdlSet(v4), v5);
         }
     }
     data_0215a074->mUnk_02 = -1;

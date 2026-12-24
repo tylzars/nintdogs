@@ -84,7 +84,7 @@ void func_ov003_0218ded0(struct Unk02027f7c *a0) {
     v6->mUnk_00 = data_02159e94->mUnk_1c->mUnk_30;
     func_01ff832c(0x3000, &b12, (Vec3 *) v6, v7);
     a0->mUnk_3b4.y = a0->mUnk_3b4.y + (b12.y * 3 - 0x5000);
-    if (func_02009ea8((struct Unk02009ea8 *) &b12, (struct Unk0206ab00 *) &b0) != 0) {
+    if (func_02009ea8((Vec3 *) &b12, (Vec3 *) &b0) != 0) {
         a0->mUnk_12e = 0xf400;
     } else {
         a0->mUnk_12e = 0xc00;

@@ -2,8 +2,7 @@
 
 #include "types.h"
 
-struct Unk0202321c;
-struct Unk02027f7cB;
+struct Unk020208f4K;
 struct Unk02023674B;
 struct Unk02138ed4;
 
@@ -22,14 +21,6 @@ struct Unk020208f4K {
     /* 10 */ u8 pad_10[0x18];
     /* 28 */ u8 mUnk_28;
     /* 29 */ u8 pad_29[0x13];
-};
-
-struct Unk0202321c {
-    /* 000 */ u8 pad_00[0x940];
-    /* 940 */ s32 mUnk_940;
-    /* 944 */ s32 mUnk_944;
-    /* 948 */ u8 pad_948[0xa0];
-    /* 9e8 */ struct Unk02027f7cB *mUnk_9e8;
 };
 
 struct Unk02023674B {

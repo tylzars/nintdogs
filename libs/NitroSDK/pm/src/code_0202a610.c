@@ -38,8 +38,8 @@ s32 func_0202afd4(struct Unkov004_0216ae44 *a0) {
     return 1;
 }
 
-void func_0202afa0(struct Unk02012dc8 *a0, struct Unk0206ab00 *a1) {
-    if (func_02009ea8((struct Unk02009ea8 *) a0->mUnk_18c, a1) != 0) {
+void func_0202afa0(struct Unk02012dc8 *a0, Vec3 *a1) {
+    if (func_02009ea8((Vec3 *) a0->mUnk_18c, a1) != 0) {
         a0->mUnk_ea = 0x497;
     } else {
         a0->mUnk_ea = 0x498;
@@ -211,7 +211,7 @@ void func_0202a9cc(struct Unkov004_0216ae44 *a0) {
                             0x493;
                         break;
                     default:
-                        if (func_02009ea8((struct Unk02009ea8 *) a0->mUnk_18c, (struct Unk0206ab00 *) (&b0)) != 0) {
+                        if (func_02009ea8((Vec3 *) a0->mUnk_18c, (Vec3 *) (&b0)) != 0) {
                             a0->mUnk_ea = 0x497;
                         } else {
                             a0->mUnk_ea = 0x498;

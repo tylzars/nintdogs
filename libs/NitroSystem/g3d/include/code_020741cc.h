@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "render_object_resources_2.h"
 
 struct Unk020741d4;
 
@@ -26,4 +27,4 @@ struct Unk020741d4 {
     /* 38 */ s32 mUnk_38;
 };
 
-void func_020741cc(struct Unk020741d4 *a0, s32 a1);
+void func_020741cc(NNSG3dResTex *a0, s32 a1);

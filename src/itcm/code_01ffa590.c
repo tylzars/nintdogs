@@ -155,13 +155,13 @@ void func_01ffa590(s32 a0, MtxFx43 *a1) {
                     }
                     break;
                 case 1:
-                    if (func_02009ea8((struct Unk02009ea8 *) &v1->mUnk_18c, (struct Unk0206ab00 *) (&b56)) != 0) {
+                    if (func_02009ea8(&v1->mUnk_18c, &b56) != 0) {
                         v29 = &b56;
                         func_01ff832c(func_02028120((struct Unk02027b28 *) v1) << 3, &v1->mUnk_18c, v29, v29);
                     }
                     break;
                 case 2:
-                    if (func_02009ea8((struct Unk02009ea8 *) &v1->mUnk_18c, (struct Unk0206ab00 *) (&b56)) == 0) {
+                    if (func_02009ea8(&v1->mUnk_18c, &b56) == 0) {
                         v30 = &b56;
                         func_01ff832c(-(func_02028120((struct Unk02027b28 *) v1) << 3), &v1->mUnk_18c, v30, v30);
                     }

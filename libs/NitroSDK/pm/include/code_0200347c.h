@@ -6,6 +6,7 @@
 #include "code_02085d14.h"
 #include "screen_data_unpack.h"
 #include "sound_archive_open_and_lookup.h"
+#include "main/code_020042d8.h"
 
 struct RectTable;
 struct Unk020cb9f8;
@@ -197,8 +198,8 @@ struct Unk02004270Z {
     /* 3a */ u8 pad_3a[0x2];
     /* 3c */ struct Unk020042d8Y mUnk_3c;
     /* 4a */ u8 pad_4a[0x2];
-    /* 4c */ u8 mUnk_4c[0x10];
-    /* 5c */ u8 mUnk_5c[0x10];
+    /* 4c */ struct Unk02004f00 mUnk_4c;
+    /* 5c */ struct Unk0200493c mUnk_5c;
     /* 6c */ s32 mUnk_6c;
     /* 70 */ s32 mUnk_70;
     /* 74 */ struct Unk02003fa4Z *mUnk_74;
@@ -206,8 +207,8 @@ struct Unk02004270Z {
     /* 86 */ u8 pad_86[0x2];
     /* 88 */ struct Unk020042d8V mUnk_88;
     /* 96 */ u8 pad_96[0x2];
-    /* 98 */ u8 mUnk_98[0x10];
-    /* a8 */ u8 mUnk_a8[0x10];
+    /* 98 */ struct Unk02004f00 mUnk_98;
+    /* a8 */ struct Unk0200493c mUnk_a8;
     /* b8 */ s32 mUnk_b8;
     /* bc */ s32 mUnk_bc;
     /* c0 */ s32 mUnk_c0;

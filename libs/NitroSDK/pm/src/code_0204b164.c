@@ -87,7 +87,7 @@ void func_0204ba64(struct Unk0200cf88 *a0) {
             }
         }
     }
-    func_0204d5d4((struct Unk0204d5d4 *) a0, (struct Unk0200cf88 *) v1);
+    func_0204d5d4(a0, (struct Unk0200cf88 *) v1);
     func_0204bb68(a0, v1, 1);
 }
 

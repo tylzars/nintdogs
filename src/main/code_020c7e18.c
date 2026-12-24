@@ -328,7 +328,7 @@ void func_020c85d0(struct Unk02159e0c *a0) {
                         v13 = func_020c85d0_inline4(a0->mUnk_274 + func_020c85d0_inline5(a0->mUnk_270), v12);
                         v14 = func_020c85d0_inline3(a0->mUnk_26c + func_020c85d0_inline5(a0->mUnk_268), v11);
                         NNS_G3dTexSetTexKey(v9, v14, 0);
-                        func_020741cc((struct Unk020741d4 *) v9, v13);
+                        func_020741cc(v9, v13);
                         a0->mUnk_26c += v11;
                         a0->mUnk_274 += v12;
                         func_020074e0((struct Unk020074e0Z *) v9);

@@ -57,10 +57,10 @@ s32 WBT_CallPacketRecvHook(Unk0206dc00F *transfer, s32 entryIndex, u8 *cursor, s
             p = 2;
             break;
         case 2:
-            MI_CpuCopy8(cursor, s->mUnk_08, 2);
+            MI_CpuCopy8(cursor, &s->mUnk_08, 2);
             cursor += 2;
             n += 2;
-            w = ((u16 *) s)[4];
+            w = s->mUnk_08;
             if (func_0206fff8() == -1) {
                 t = 0;
             } else if (w & (1 << func_0206fff8())) {
@@ -440,7 +440,7 @@ s32 WBTi_SwitchNextCommand(Unk0206dc00B *transfer, void *buffer, s32 unused) {
         p = transfer->mUnk_1f8;
         for (i = 0; i < 16; i++, p++) {
             if ((transfer->mUnk_08 >> i & 1) != 0) {
-                WBTi_InitBitmap(&p->mUnk_00, transfer->mUnk_18, p->mUnk_1c, (u8 *) transfer->mUnk_1c[i]);
+                WBTi_InitBitmap(&p->mUnk_00, transfer->mUnk_18, p->mUnk_1c, transfer->mUnk_1c[i]);
             }
         }
         if (*q == 4) {
@@ -456,7 +456,7 @@ s32 WBTi_SwitchNextCommand(Unk0206dc00B *transfer, void *buffer, s32 unused) {
         for (i = 0; i < 16; i++, p++) {
             if ((transfer->mUnk_08 >> i & 1) != 0) {
                 WBTi_InitBitmap(&p->mUnk_00, transfer->mUnk_18, transfer->mUnk_5c[i],
-                                (u8 *) transfer->mUnk_1c[i]);
+                                transfer->mUnk_1c[i]);
             }
         }
         if (*q == 4) {

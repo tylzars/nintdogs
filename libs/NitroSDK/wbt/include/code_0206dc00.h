@@ -27,7 +27,7 @@ typedef struct Unk0206dc00B {
     /* 14 */ u32 mUnk_14;
     /* 18 */ u32 mUnk_18;
     /* 1c */ union {
-        u32 mUnk_1c[16];
+        u8 *mUnk_1c[16];
         struct {
             /* 1c */ u8 mUnk_1c_0;
             /* 1d */ u8 mUnk_1d;
@@ -47,7 +47,7 @@ typedef struct Unk0206dc00D {
     /* 03 */ u8 mUnk_03;
     /* 04 */ s16 mUnk_04;
     /* 06 */ s16 mUnk_06;
-    /* 08 */ u8 mUnk_08[2];
+    /* 08 */ u16 mUnk_08;
     /* 0a */ s16 mUnk_0a;
     /* 0c */ u8 mUnk_0c;
     /* 0d */ u8 mUnk_0d;

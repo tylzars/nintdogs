@@ -5,7 +5,6 @@
 #include "code_02005a68.h"
 
 struct Unk02008d74C;
-struct Unk02009ea8;
 struct Unk02009f28;
 struct Unk02027b28;
 struct Unk0203b934_108;
@@ -20,13 +19,6 @@ struct Unk020e85f4B;
 struct Unk020ea1a0;
 struct Unkov003_021747b4C;
 struct Unkov005_021639d8B;
-
-struct Unk02009ea8 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ s32 pad_0c[3];
-};
 
 struct Unk02009f28 {
     /* 0 */ s32 mUnk_00;
@@ -236,5 +228,5 @@ s32 func_02009bc0(Vec3 *a0, Vec3 *a1);
 s32 func_02009c1c(struct Unk0206ab00 *a0, Vec3 *a1, Vec3 *a2);
 s32 func_02009d24(struct Unk0206ab00 *a0, Vec3 *a1, Vec3 *a2);
 s32 func_02009dec(struct Unk0206ab00 *a0, Vec3 *a1, Vec3 *a2);
-s32 func_02009ea8(struct Unk02009ea8 *a0, struct Unk0206ab00 *a1);
+s32 func_02009ea8(Vec3 *a0, Vec3 *a1);
 s32 func_02009f28(struct Unk02009f28 *a0, struct Unk0206ab00 *a1);

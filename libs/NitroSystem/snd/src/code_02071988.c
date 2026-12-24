@@ -7,17 +7,17 @@
 #include "code_02071254.h"
 #include "code_020737fc.h"
 
-s32 func_020719e8(s32 a0, u32 a1, s32 a2, s32 a3, s32 a4) {
+s32 func_020719e8(void *a0, u32 a1, s32 a2, s32 a3, s32 a4) {
     func_02071988(0);
     if (sCapParam.mUnk_00 != 0) {
         return 0;
     }
     {
         vu32 v1 = 0;
-        MIi_CpuClear32(v1, (void *) a0, a1);
+        MIi_CpuClear32(v1, a0, a1);
     }
-    func_0208022c((const void *) a0, a1);
-    return func_02071560(0, (void *) a0, (void *) (a0 + (a1 >> 1)), a1 >> 1, a2, 0, 0, 1, a3, a4, 0, 0x7f, 0, 0, 0);
+    func_0208022c(a0, a1);
+    return func_02071560(0, a0, (u8 *) a0 + (a1 >> 1), a1 >> 1, a2, 0, 0, 1, a3, a4, 0, 0x7f, 0, 0, 0);
 }
 
 void func_02071988(s32 a0) {

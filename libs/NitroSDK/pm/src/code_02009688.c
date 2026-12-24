@@ -28,7 +28,7 @@ s32 func_02009f28(struct Unk02009f28 *a0, struct Unk0206ab00 *a1) {
     return v5;
 }
 
-s32 func_02009ea8(struct Unk02009ea8 *a0, struct Unk0206ab00 *a1) {
+s32 func_02009ea8(Vec3 *a0, Vec3 *a1) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -37,12 +37,12 @@ s32 func_02009ea8(struct Unk02009ea8 *a0, struct Unk0206ab00 *a1) {
     s32 v6;
     s32 v7;
 
-    v1 = a0->mUnk_08;
-    v2 = a1->mUnk_00.z;
-    v3 = a0->mUnk_00;
-    v4 = a1->mUnk_00.x;
-    v5 = a0->mUnk_04;
-    v6 = a1->mUnk_00.y;
+    v1 = a0->z;
+    v2 = a1->z;
+    v3 = a0->x;
+    v4 = a1->x;
+    v5 = a0->y;
+    v6 = a1->y;
     v7 = 0;
     if ((s32) (((s64) v1 * v2 + 0x800) >> 12) +
             ((s32) (((s64) v3 * v4 + 0x800) >> 12) + (s32) (((s64) v5 * v6 + 0x800) >> 12)) >

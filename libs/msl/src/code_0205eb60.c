@@ -66,10 +66,10 @@ s32 func_0205eb98(u16 *a0, s32 *a1, s32 a2) {
     }
 }
 
-s32 func_0205eb60(s32 *a0, s32 a1) {
+s32 func_0205eb60(char *a0, s32 a1) {
     if (!a0) {
         return 0;
     }
-    *(char *) a0 = a1;
+    *a0 = a1;
     return 1;
 }

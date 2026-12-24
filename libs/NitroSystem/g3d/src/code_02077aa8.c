@@ -131,7 +131,7 @@ s32 func_02077ac8(struct Unk0207836c *a0) {
                     return 0;
                 }
                 NNS_G3dTexSetTexKey(v5, v9, v10);
-                func_020741cc((struct Unk020741d4 *) v5, v11);
+                func_020741cc(v5, v11);
                 NNS_G3dTexLoad(v5, 1);
                 NNS_G3dPlttLoad(v5, 1);
             }

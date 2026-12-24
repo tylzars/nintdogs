@@ -134,9 +134,9 @@ s32 func_020042d8(struct Unk02004270Z *a0) {
         GX_SetBankForLCDC(v18);
     }
     GX_SetGraphicsMode(a0->mUnk_06, a0->mUnk_08, a0->mUnk_0a);
-    *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0x1f00) | (a0->mUnk_02 << 8);
+    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (a0->mUnk_02 << 8);
     GXS_SetGraphicsMode(a0->mUnk_0c);
-    *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0x1f00) | (a0->mUnk_04 << 8);
+    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | (a0->mUnk_04 << 8);
     if (a0->mUnk_0a == 1) {
         NNS_G3dInit();
         reg_G3X_DISP3DCNT = reg_G3X_DISP3DCNT & 0xffffcffd;
@@ -161,12 +161,12 @@ s32 func_020042d8(struct Unk02004270Z *a0) {
         if (a0->mUnk_0a == 1) {
             G2Bg0OfsWrite(0);
         } else {
-            *(volatile s32 *) 0x4000010 = 0;
+            reg_G2_BG0OFS = 0;
             func_020042d8_inline4(&reg_G2_BG0CNT, v21->mUnk_04, v21->mUnk_06, v21->mUnk_08, v21->mUnk_0a, v21->mUnk_0c);
         }
     }
     if ((a0->mUnk_04 & 1) != 0) {
-        *(volatile s32 *) 0x4001010 = 0;
+        reg_G2S_DB_BG0OFS = 0;
         v22 = &a0->mUnk_78;
         reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & ~3) | a0->mUnk_78.mUnk_00;
         if (v22->mUnk_02 != 0) {
@@ -177,7 +177,7 @@ s32 func_020042d8(struct Unk02004270Z *a0) {
         func_020042d8_inline4(&reg_G2S_DB_BG0CNT, v22->mUnk_04, v22->mUnk_06, v22->mUnk_08, v22->mUnk_0a, v22->mUnk_0c);
     }
     if ((a0->mUnk_02 & 2) != 0) {
-        *(volatile s32 *) 0x4000014 = 0;
+        reg_G2_BG1OFS = 0;
         v23 = &a0->mUnk_3c;
         reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | a0->mUnk_3c.mUnk_00;
         if (v23->mUnk_02 != 0) {
@@ -188,7 +188,7 @@ s32 func_020042d8(struct Unk02004270Z *a0) {
         func_020042d8_inline4(&reg_G2_BG1CNT, v23->mUnk_04, v23->mUnk_06, v23->mUnk_08, v23->mUnk_0a, v23->mUnk_0c);
     }
     if ((a0->mUnk_04 & 2) != 0) {
-        *(volatile s32 *) 0x4001014 = 0;
+        reg_G2S_DB_BG1OFS = 0;
         v24 = &a0->mUnk_88;
         reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | a0->mUnk_88.mUnk_00;
         if (v24->mUnk_02 != 0) {
@@ -199,16 +199,16 @@ s32 func_020042d8(struct Unk02004270Z *a0) {
         func_020042d8_inline4(&reg_G2S_DB_BG1CNT, v24->mUnk_04, v24->mUnk_06, v24->mUnk_08, v24->mUnk_0a, v24->mUnk_0c);
     }
     if ((a0->mUnk_02 & 4) != 0) {
-        func_02004f00((struct Unk02004f00 *) a0->mUnk_4c, 1);
+        func_02004f00(&a0->mUnk_4c, 1);
     }
     if ((a0->mUnk_04 & 4) != 0) {
-        func_02004f00((struct Unk02004f00 *) a0->mUnk_98, 0);
+        func_02004f00(&a0->mUnk_98, 0);
     }
     if ((a0->mUnk_02 & 8) != 0) {
-        func_0200493c((struct Unk0200493c *) a0->mUnk_5c, 1);
+        func_0200493c(&a0->mUnk_5c, 1);
     }
     if ((a0->mUnk_04 & 8) != 0) {
-        func_0200493c((struct Unk0200493c *) a0->mUnk_a8, 0);
+        func_0200493c(&a0->mUnk_a8, 0);
     }
     if ((a0->mUnk_02 & 0x10) != 0) {
         func_020042d8_inline6(&reg_GX_DISPCNT, a0->mUnk_6c);
