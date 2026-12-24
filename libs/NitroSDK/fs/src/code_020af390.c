@@ -40,10 +40,10 @@ const u8 data_0212bfcc[16] = "joint05";
 const u8 data_0212bfbc[16] = "joint08";
 const u8 data_0212c04c[16] = "joint10";
 
-static inline s32 func_020afc84_inline(struct Unk021249c8 *a0, s32 a1, Vec3 *a2) {
+static inline s32 func_020afc84_inline(struct ItemObject *a0, s32 a1, Vec3 *a2) {
     s32 v1;
 
-    v1 = a0->mUnk_b0.mUnk_0c.y;
+    v1 = a0->mMotion.mPos.y;
     if (v1 < a1) {
         a2->y = a2->y + (a1 - v1);
         return 1;
@@ -59,7 +59,7 @@ static inline void func_020afc84_inline2(void *a0, s32 a1) {
     v1[2] = a1;
 }
 
-s32 func_020afc84(struct Unk021249c8 *a0, s32 a1, void *a2, void *a3, s32 a4, s32 (*a5)(), s32 (*a6)(), s32 (*a7)(),
+s32 func_020afc84(struct ItemObject *a0, s32 a1, void *a2, void *a3, s32 a4, s32 (*a5)(), s32 (*a6)(), s32 (*a7)(),
                   s32 (*a8)(), s32 (*a9)()) {
     s16 v7;
     s32 v1;
@@ -84,7 +84,7 @@ s32 func_020afc84(struct Unk021249c8 *a0, s32 a1, void *a2, void *a3, s32 a4, s3
     v1 = 0;
     func_020afc84_inline2(&b12, 0);
     v2 = &b12;
-    v3 = a0->mUnk_8c.mUnk_04;
+    v3 = a0->mStatus.mState;
     v4 = a2;
     v5 = a3;
     if (v3 != 0 && v3 != 2 && v3 != 6 && v3 != 8) {
@@ -92,19 +92,19 @@ s32 func_020afc84(struct Unk021249c8 *a0, s32 a1, void *a2, void *a3, s32 a4, s3
         v8 = 0;
         for (v7 = 0; v7 < 3; v7++) {
             v9 = func_01ffdb08(v7);
-            v10 = a0->mUnk_8c.mUnk_0c;
+            v10 = a0->mStatus.mHolderIndex;
             if (v9 != 0 && v7 != v10 && func_02034e14(v9) == 0) {
-                if (func_020b1f88(v9, &a0->mUnk_b0.mUnk_0c, a1, v2) != 0) {
-                    a0->mUnk_16c |= 1 << (v7 + 3);
+                if (func_020b1f88(v9, &a0->mMotion.mPos, a1, v2) != 0) {
+                    a0->mContactFlags |= 1 << (v7 + 3);
                     v1 = 1;
                 }
-                if (func_020344e8(v9) != 0 && a0->mUnk_8c.mUnk_16 == 0 && (a0->mUnk_16c & 7) == 0 &&
-                    func_020b1ddc(v9, &a0->mUnk_b0.mUnk_0c, v6, v2) != 0) {
-                    a0->mUnk_16c = a0->mUnk_16c | (1 << v7);
+                if (func_020344e8(v9) != 0 && a0->mStatus.mContactTimer == 0 && (a0->mContactFlags & 7) == 0 &&
+                    func_020b1ddc(v9, &a0->mMotion.mPos, v6, v2) != 0) {
+                    a0->mContactFlags = a0->mContactFlags | (1 << v7);
                     a9(a0, v7);
                     v1 = 1;
                 }
-                if (a0->mUnk_8c.mUnk_04 == 4 || a0->mUnk_8a == 4) {
+                if (a0->mStatus.mState == 4 || a0->mNextState == 4) {
                     b12.x = v8;
                     b12.y = v8;
                     b12.z = v8;
@@ -115,7 +115,7 @@ s32 func_020afc84(struct Unk021249c8 *a0, s32 a1, void *a2, void *a3, s32 a4, s3
             a5(a0, &b12);
         }
     }
-    if (a0->mUnk_8c.mUnk_04 == 1 && a0->mUnk_8a != 4) {
+    if (a0->mStatus.mState == 1 && a0->mNextState != 4) {
         v12 = (Vec3 *) &b24.x;
         v13 = 0;
         v12->x = v13;
@@ -129,41 +129,41 @@ s32 func_020afc84(struct Unk021249c8 *a0, s32 a1, void *a2, void *a3, s32 a4, s3
             a6(a0, &b24);
         }
     }
-    v16 = a0->mUnk_8c.mUnk_04;
+    v16 = a0->mStatus.mState;
     if (v16 != 1) {
         return v16;
     }
     v17 = &b84;
     func_020afc84_inline2(v17, 0);
-    v18 = func_020b1bec(&a0->mUnk_b0.mUnk_0c, a1, a4, v17, (struct Unk020b1becB *) (&b12));
+    v18 = func_020b1bec(&a0->mMotion.mPos, a1, a4, v17, (struct Unk020b1becB *) (&b12));
     if (v18 == 0) {
         return v18;
     }
     return a8(a0, &b84);
 }
 
-s32 func_020afc54(struct Unk021249c8 *a0) {
+s32 func_020afc54(struct ItemObject *a0) {
     return func_020a742c(a0, 0, -1, -1) != 0;
 }
 
-s32 func_020afc24(struct Unk021249c8 *a0) {
+s32 func_020afc24(struct ItemObject *a0) {
     return func_020a742c(a0, 2, -1, -1) != 0;
 }
 
-s32 func_020afbf4(struct Unk021249c8 *a0) {
+s32 func_020afbf4(struct ItemObject *a0) {
     return func_020a742c(a0, 3, -1, -1) != 0;
 }
 
-s32 func_020afbc4(struct Unk021249c8 *a0) {
+s32 func_020afbc4(struct ItemObject *a0) {
     return func_020a742c(a0, 1, -1, -1) != 0;
 }
 
-s32 func_020afb54(struct Unk021249c8 *a0, s32 a1) {
+s32 func_020afb54(struct ItemObject *a0, s32 a1) {
     void *v1;
 
     if (func_020a742c(a0, 4, a1, -1) != 0) {
         v1 = func_01ffdb08(a1);
-        switch (a0->mUnk_8c.mUnk_04) {
+        switch (a0->mStatus.mState) {
             case 6:
                 func_0202706c(v1, 0x2a);
                 break;
@@ -176,41 +176,41 @@ s32 func_020afb54(struct Unk021249c8 *a0, s32 a1) {
     return 0;
 }
 
-s32 func_020afb00(struct Unk021249c8 *a0) {
-    if (func_020a742c(a0, 5, a0->mUnk_8c.mUnk_0c, -1) != 0) {
-        if (a0->mUnk_8c.mUnk_04 == 8) {
-            func_0202706c((struct Unk0200cf88 *) func_01ffdb08(a0->mUnk_8c.mUnk_0c), 0x2d);
+s32 func_020afb00(struct ItemObject *a0) {
+    if (func_020a742c(a0, 5, a0->mStatus.mHolderIndex, -1) != 0) {
+        if (a0->mStatus.mState == 8) {
+            func_0202706c((struct DogObject *) func_01ffdb08(a0->mStatus.mHolderIndex), 0x2d);
         }
         return 1;
     }
     return 0;
 }
 
-s32 func_020afa9c(struct Unk021249c8 *a0, s32 a1) {
+s32 func_020afa9c(struct ItemObject *a0, s32 a1) {
     void *v1;
 
-    if (func_020a742c(a0, 8, a0->mUnk_8c.mUnk_0c, -1) == 0) {
+    if (func_020a742c(a0, 8, a0->mStatus.mHolderIndex, -1) == 0) {
         return 0;
     }
-    v1 = func_01ffdb08(a0->mUnk_8c.mUnk_0c);
+    v1 = func_01ffdb08(a0->mStatus.mHolderIndex);
     func_0202706c(v1, 0x2b);
     func_020274e0(v1, a1);
     return 1;
 }
 
-s32 func_020afa38(struct Unk021249c8 *a0, s32 a1) {
+s32 func_020afa38(struct ItemObject *a0, s32 a1) {
     void *v1;
 
-    if (func_020a742c(a0, 8, a0->mUnk_8c.mUnk_0c, -1) == 0) {
+    if (func_020a742c(a0, 8, a0->mStatus.mHolderIndex, -1) == 0) {
         return 0;
     }
-    v1 = func_01ffdb08(a0->mUnk_8c.mUnk_0c);
+    v1 = func_01ffdb08(a0->mStatus.mHolderIndex);
     func_0202706c(v1, 0x2c);
     func_020274e0(v1, a1);
     return 1;
 }
 
-s32 func_020af9d8(struct Unk021249c8 *a0, s32 a1, s32 a2) {
+s32 func_020af9d8(struct ItemObject *a0, s32 a1, s32 a2) {
     void *v1;
 
     if (func_020a742c(a0, 6, a2, -1) == 0) {
@@ -222,19 +222,19 @@ s32 func_020af9d8(struct Unk021249c8 *a0, s32 a1, s32 a2) {
     return 1;
 }
 
-s32 func_020af930(struct Unk021249c8 *a0, s32 a1, s32 a2) {
+s32 func_020af930(struct ItemObject *a0, s32 a1, s32 a2) {
     void *v1;
     void *v2;
 
-    if (func_020a742c(a0, 7, a0->mUnk_8c.mUnk_0c, a2) != 0) {
-        v1 = func_01ffdb08(a0->mUnk_8c.mUnk_0c);
+    if (func_020a742c(a0, 7, a0->mStatus.mHolderIndex, a2) != 0) {
+        v1 = func_01ffdb08(a0->mStatus.mHolderIndex);
         v2 = func_01ffdb08(a2);
         func_0202706c(v1, 0x26);
         func_0202706c(v2, 0x26);
         func_020274e0(v1, a1);
         func_020274e0(v2, a1);
         func_0202749c(v1, (s8) a2);
-        func_0202749c(v2, (s8) a0->mUnk_8c.mUnk_0c);
+        func_0202749c(v2, (s8) a0->mStatus.mHolderIndex);
         return 1;
     }
     return 0;
@@ -327,28 +327,28 @@ void func_020af668(s32 a0, MtxFx43 *a1) {
     func_020af708(a0, a1, 9);
 }
 
-static inline struct Unk020af650B *func_020af650_inline(struct Unk021249c8 *a0) {
-    return a0->mUnk_214;
+static inline struct Unk020af650B *func_020af650_inline(struct ItemObject *a0) {
+    return a0->mWork;
 }
 
-void func_020af650(struct Unk021249c8 *a0, Vec3 *a1) {
+void func_020af650(struct ItemObject *a0, Vec3 *a1) {
     *a1 = func_020af650_inline(a0)->mUnk_0c;
 }
 
-void func_020af390(struct Unk021249c8 *a0, s32 *a1) {
+void func_020af390(struct ItemObject *a0, s32 *a1) {
     s16 v2;
     Vec3 *v1;
 
     func_020a7924(a0, 0x4e);
-    a0->mUnk_1f4 = (s32(*)()) func_020af22c;
-    a0->mUnk_1f8 = (s32(*)()) func_020ae4c0;
-    a0->mUnk_1f0 = (s32(*)()) func_020af38c;
-    a0->mUnk_1fc = (s32(*)()) func_020ae464;
-    a0->mUnk_200 = (s32(*)()) func_020ae350;
-    a0->mUnk_124 = 0x19a;
-    a0->mUnk_8c.mUnk_1a = 2;
-    a0->mUnk_214 = func_020038a8(a1, 0x124);
-    v1 = (Vec3 *) a0->mUnk_214;
+    a0->mEnterStateCallback = (s32(*)()) func_020af22c;
+    a0->mUpdateStateCallback = (s32(*)()) func_020ae4c0;
+    a0->mRemoveCallback = (s32(*)()) func_020af38c;
+    a0->mPlaceCallback = (s32(*)()) func_020ae464;
+    a0->mMoveLevelCallback = (s32(*)()) func_020ae350;
+    a0->mGripThickness = 0x19a;
+    a0->mStatus.mReactionOverride = 2;
+    a0->mWork = func_020038a8(a1, 0x124);
+    v1 = (Vec3 *) a0->mWork;
     v2 = 0;
     do {
         v1->x = 0;
@@ -361,48 +361,48 @@ void func_020af390(struct Unk021249c8 *a0, s32 *a1) {
         v1++;
     } while (v2 < 0xb);
     if (a0) {
-        a0->mUnk_00.mUnk_24.x = 0x1000;
-        a0->mUnk_00.mUnk_24.y = 0x1000;
-        a0->mUnk_00.mUnk_24.z = 0x1000;
+        a0->mModelObject.mScale.x = 0x1000;
+        a0->mModelObject.mScale.y = 0x1000;
+        a0->mModelObject.mScale.z = 0x1000;
     }
     func_020ca7d8(
-        &a0->mUnk_00,
-        (s16) NNS_G3dGetResDictIdxByName(&a0->mUnk_00.mUnk_1c->mUnk_04.mResMdl->mNodeInfo, (u32 *) data_0212c00c),
+        &a0->mModelObject,
+        (s16) NNS_G3dGetResDictIdxByName(&a0->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, (u32 *) data_0212c00c),
         (s32(*)()) func_020af6f8);
     func_020ca7d8(
-        &a0->mUnk_00,
-        (s16) NNS_G3dGetResDictIdxByName(&a0->mUnk_00.mUnk_1c->mUnk_04.mResMdl->mNodeInfo, (u32 *) data_0212bffc),
+        &a0->mModelObject,
+        (s16) NNS_G3dGetResDictIdxByName(&a0->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, (u32 *) data_0212bffc),
         (s32(*)()) func_020af6e8);
     func_020ca7d8(
-        &a0->mUnk_00,
-        (s16) NNS_G3dGetResDictIdxByName(&a0->mUnk_00.mUnk_1c->mUnk_04.mResMdl->mNodeInfo, (u32 *) data_0212c02c),
+        &a0->mModelObject,
+        (s16) NNS_G3dGetResDictIdxByName(&a0->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, (u32 *) data_0212c02c),
         (s32(*)()) func_020af6d8);
     func_020ca7d8(
-        &a0->mUnk_00,
-        (s16) NNS_G3dGetResDictIdxByName(&a0->mUnk_00.mUnk_1c->mUnk_04.mResMdl->mNodeInfo, (u32 *) data_0212bfdc),
+        &a0->mModelObject,
+        (s16) NNS_G3dGetResDictIdxByName(&a0->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, (u32 *) data_0212bfdc),
         (s32(*)()) func_020af6c8);
     func_020ca7d8(
-        &a0->mUnk_00,
-        (s16) NNS_G3dGetResDictIdxByName(&a0->mUnk_00.mUnk_1c->mUnk_04.mResMdl->mNodeInfo, (u32 *) data_0212bfcc),
+        &a0->mModelObject,
+        (s16) NNS_G3dGetResDictIdxByName(&a0->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, (u32 *) data_0212bfcc),
         (s32(*)()) func_020af6b8);
     func_020ca7d8(
-        &a0->mUnk_00,
-        (s16) NNS_G3dGetResDictIdxByName(&a0->mUnk_00.mUnk_1c->mUnk_04.mResMdl->mNodeInfo, (u32 *) data_0212c01c),
+        &a0->mModelObject,
+        (s16) NNS_G3dGetResDictIdxByName(&a0->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, (u32 *) data_0212c01c),
         (s32(*)()) func_020af6a8);
     func_020ca7d8(
-        &a0->mUnk_00,
-        (s16) NNS_G3dGetResDictIdxByName(&a0->mUnk_00.mUnk_1c->mUnk_04.mResMdl->mNodeInfo, (u32 *) data_0212c03c),
+        &a0->mModelObject,
+        (s16) NNS_G3dGetResDictIdxByName(&a0->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, (u32 *) data_0212c03c),
         (s32(*)()) func_020af698);
     func_020ca7d8(
-        &a0->mUnk_00,
-        (s16) NNS_G3dGetResDictIdxByName(&a0->mUnk_00.mUnk_1c->mUnk_04.mResMdl->mNodeInfo, (u32 *) data_0212bfbc),
+        &a0->mModelObject,
+        (s16) NNS_G3dGetResDictIdxByName(&a0->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, (u32 *) data_0212bfbc),
         (s32(*)()) func_020af688);
     func_020ca7d8(
-        &a0->mUnk_00,
-        (s16) NNS_G3dGetResDictIdxByName(&a0->mUnk_00.mUnk_1c->mUnk_04.mResMdl->mNodeInfo, (u32 *) data_0212bfec),
+        &a0->mModelObject,
+        (s16) NNS_G3dGetResDictIdxByName(&a0->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, (u32 *) data_0212bfec),
         (s32(*)()) func_020af678);
     func_020ca7d8(
-        &a0->mUnk_00,
-        (s16) NNS_G3dGetResDictIdxByName(&a0->mUnk_00.mUnk_1c->mUnk_04.mResMdl->mNodeInfo, (u32 *) data_0212c04c),
+        &a0->mModelObject,
+        (s16) NNS_G3dGetResDictIdxByName(&a0->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, (u32 *) data_0212c04c),
         (s32(*)()) func_020af668);
 }

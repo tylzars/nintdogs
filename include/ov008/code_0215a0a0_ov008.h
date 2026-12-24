@@ -3,7 +3,7 @@
 #include "types.h"
 
 struct Unk0207d42cB;
-struct Unk020c4238;
+struct ModelObject;
 struct Unkov008_0215a444;
 struct Unk02159e2c;
 struct Unkov008_0215a780B;

@@ -95,15 +95,15 @@ void func_020bc574(struct Unk020b3b60 *a0) {
     a0->mUnk_28 = 0;
 }
 
-static inline struct Unk021249c8 *func_020bc45c_inline(s32 a0) {
-    if (a0 < 0 || data_021555f8->mUnk_20 <= a0) {
+static inline struct ItemObject *func_020bc45c_inline(s32 a0) {
+    if (a0 < 0 || gItemManager->mItemCount <= a0) {
         return 0;
     }
-    return data_021555f8->mUnk_04[a0];
+    return gItemManager->mItems[a0];
 }
 
 void func_020bc45c(struct Unk020b3b60 *a0, struct Unk020a561c *a1) {
-    struct Unk021249c8 *v3;
+    struct ItemObject *v3;
     s32 v4;
     struct Unk020b8774B b8;
 

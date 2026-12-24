@@ -13,7 +13,7 @@
 #include "itcm/code_01ffab98.h"
 #include "main/code_020b0180.h"
 
-void func_020a8ac8(struct Unk021249c8 *a0, void *a1, void *a2) {
+void func_020a8ac8(struct ItemObject *a0, void *a1, void *a2) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -54,42 +54,42 @@ void func_020a8ac8(struct Unk021249c8 *a0, void *a1, void *a2) {
     v7 = func_02027438(a1);
     v8 = MUL_FIXED12_ROUNDED(v7, v6);
     v9 = (s32) ((((s64) v8 << 0xb) + 0x800) >> 12);
-    v10 = a0->mUnk_12c;
+    v10 = a0->mGripOffsetKind;
     switch (v10) {
         case 0:
-            v11 = a0->mUnk_124;
+            v11 = a0->mGripThickness;
             v12 = (1 - (s64) v11);
             func_01ff832c((s32) ((v12 << 11) >> 12), &b72, &b48, a2);
             func_01ff832c(MUL_FIXED12_ROUNDED(v9, -0x400), &b60, a2, a2);
             return;
         case 1:
-            v13 = a0->mUnk_128;
-            v14 = a0->mUnk_124;
+            v13 = a0->mGripLength;
+            v14 = a0->mGripThickness;
             func_01ff832c(-((s32) ((((s64) v14 << 0xb) + 0x800) >> 12) + MUL_FIXED12_ROUNDED(v13, 0x333)), &b72, &b48,
                           a2);
-            v15 = a0->mUnk_128;
+            v15 = a0->mGripLength;
             func_01ff832c(MUL_FIXED12_ROUNDED(v15, 0xccd), &b60, a2, a2);
             return;
         case 2:
-            v16 = a0->mUnk_124;
+            v16 = a0->mGripThickness;
             func_01ff832c(-(s32) ((((s64) v16 << 0xb) + 0x800) >> 12), &b72, &b48, a2);
-            func_01ff832c(a0->mUnk_128 - v9, &b60, a2, a2);
+            func_01ff832c(a0->mGripLength - v9, &b60, a2, a2);
             return;
         case 3:
-            v17 = a0->mUnk_124;
+            v17 = a0->mGripThickness;
             func_01ff832c(-MUL_FIXED12_ROUNDED(v17, 0xb33), &b72, &b48, a2);
-            func_01ff832c(a0->mUnk_128, &b60, a2, a2);
+            func_01ff832c(a0->mGripLength, &b60, a2, a2);
             return;
         case 4:
-            v18 = a0->mUnk_128;
+            v18 = a0->mGripLength;
             func_01ff832c(MUL_FIXED12_ROUNDED(v18, -0x333), &b72, &b48, a2);
-            func_01ff832c(a0->mUnk_128 - v9, &b60, a2, a2);
+            func_01ff832c(a0->mGripLength - v9, &b60, a2, a2);
             return;
         default:
             return;
     }
 }
 
-void func_020a8a94(struct Unk021249c8 *a0, u8 *a1) {
-    func_020a8ac8(a0, func_01ffdb08(a0->mUnk_8c.mUnk_0c), a1);
+void func_020a8a94(struct ItemObject *a0, u8 *a1) {
+    func_020a8ac8(a0, func_01ffdb08(a0->mStatus.mHolderIndex), a1);
 }

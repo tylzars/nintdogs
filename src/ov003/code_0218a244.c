@@ -7,7 +7,7 @@
 #include "code_020a54c0.h"
 #include "registers.h"
 
-s32 func_ov003_0218a6e4(struct Unk0200cf88 *a0) {
+s32 func_ov003_0218a6e4(struct DogObject *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -46,7 +46,7 @@ s32 func_ov003_0218a6e4(struct Unk0200cf88 *a0) {
     Vec3 b60;
     Vec3 b72;
 
-    v1 = a0->mUnk_8b;
+    v1 = a0->mConditionKind;
     switch (v1) {
         case 0:
             v2 = a0->mUnk_8e;
@@ -55,10 +55,10 @@ s32 func_ov003_0218a6e4(struct Unk0200cf88 *a0) {
                 case 3:
                 case 4:
                     b0 = data_02159e94->mUnk_9c;
-                    v3 = b0.x - a0->mUnk_2a0.x;
-                    v4 = a0->mUnk_18c.x;
-                    v5 = b0.z - a0->mUnk_2a0.z;
-                    v6 = a0->mUnk_18c.z;
+                    v3 = b0.x - a0->mPos.x;
+                    v4 = a0->mSideAxis.x;
+                    v5 = b0.z - a0->mPos.z;
+                    v6 = a0->mSideAxis.z;
                     if (MUL_FIXED12_ROUNDED(v3, v4) + MUL_FIXED12_ROUNDED(v5, v6) > 0) {
                         func_0203e5e8(a0, 0x37a);
                         return 1;
@@ -68,10 +68,10 @@ s32 func_ov003_0218a6e4(struct Unk0200cf88 *a0) {
                 case 0:
                 case 1:
                     b12 = data_02159e94->mUnk_9c;
-                    v7 = b12.x - a0->mUnk_2a0.x;
-                    v8 = a0->mUnk_18c.x;
-                    v9 = b12.z - a0->mUnk_2a0.z;
-                    v10 = a0->mUnk_18c.z;
+                    v7 = b12.x - a0->mPos.x;
+                    v8 = a0->mSideAxis.x;
+                    v9 = b12.z - a0->mPos.z;
+                    v10 = a0->mSideAxis.z;
                     if (MUL_FIXED12_ROUNDED(v7, v8) + MUL_FIXED12_ROUNDED(v9, v10) > 0) {
                         func_0203e5e8(a0, 0x378);
                         return 1;
@@ -83,10 +83,10 @@ s32 func_ov003_0218a6e4(struct Unk0200cf88 *a0) {
             }
         case 1:
             b24 = data_02159e94->mUnk_9c;
-            v11 = b24.x - a0->mUnk_2a0.x;
-            v12 = a0->mUnk_18c.x;
-            v13 = b24.z - a0->mUnk_2a0.z;
-            v14 = a0->mUnk_18c.z;
+            v11 = b24.x - a0->mPos.x;
+            v12 = a0->mSideAxis.x;
+            v13 = b24.z - a0->mPos.z;
+            v14 = a0->mSideAxis.z;
             if (MUL_FIXED12_ROUNDED(v11, v12) + MUL_FIXED12_ROUNDED(v13, v14) > 0) {
                 func_0203e5e8(a0, 0x378);
                 return 1;
@@ -95,10 +95,10 @@ s32 func_ov003_0218a6e4(struct Unk0200cf88 *a0) {
             return 1;
         case 2:
             b36 = data_02159e94->mUnk_9c;
-            v15 = b36.x - a0->mUnk_2a0.x;
-            v16 = a0->mUnk_18c.x;
-            v17 = b36.z - a0->mUnk_2a0.z;
-            v18 = a0->mUnk_18c.z;
+            v15 = b36.x - a0->mPos.x;
+            v16 = a0->mSideAxis.x;
+            v17 = b36.z - a0->mPos.z;
+            v18 = a0->mSideAxis.z;
             if (MUL_FIXED12_ROUNDED(v15, v16) + MUL_FIXED12_ROUNDED(v17, v18) > 0) {
                 func_0203e5e8(a0, 0x37a);
                 return 1;
@@ -107,10 +107,10 @@ s32 func_ov003_0218a6e4(struct Unk0200cf88 *a0) {
             return 1;
         case 3:
             b48 = data_02159e94->mUnk_9c;
-            v19 = b48.x - a0->mUnk_2a0.x;
-            v20 = a0->mUnk_18c.x;
-            v21 = b48.z - a0->mUnk_2a0.z;
-            v22 = a0->mUnk_18c.z;
+            v19 = b48.x - a0->mPos.x;
+            v20 = a0->mSideAxis.x;
+            v21 = b48.z - a0->mPos.z;
+            v22 = a0->mSideAxis.z;
             if (MUL_FIXED12_ROUNDED(v19, v20) + MUL_FIXED12_ROUNDED(v21, v22) > 0) {
                 func_0203e5e8(a0, 0x37a);
                 return 1;
@@ -119,10 +119,10 @@ s32 func_ov003_0218a6e4(struct Unk0200cf88 *a0) {
             return 1;
         case 4:
             b60 = data_02159e94->mUnk_9c;
-            v23 = b60.x - a0->mUnk_2a0.x;
-            v24 = a0->mUnk_18c.x;
-            v25 = b60.z - a0->mUnk_2a0.z;
-            v26 = a0->mUnk_18c.z;
+            v23 = b60.x - a0->mPos.x;
+            v24 = a0->mSideAxis.x;
+            v25 = b60.z - a0->mPos.z;
+            v26 = a0->mSideAxis.z;
             if (MUL_FIXED12_ROUNDED(v23, v24) + MUL_FIXED12_ROUNDED(v25, v26) > 0) {
                 func_0203e5e8(a0, 0x37a);
                 return 1;
@@ -130,14 +130,14 @@ s32 func_ov003_0218a6e4(struct Unk0200cf88 *a0) {
             func_0203e5e8(a0, 0x37b);
             return 1;
         case 5:
-            if (a0->mUnk_97 == 4) {
+            if (a0->mWinkKind == 4) {
                 return 0;
             }
             b72 = data_02159e94->mUnk_9c;
-            v27 = b72.x - a0->mUnk_2a0.x;
-            v28 = a0->mUnk_18c.x;
-            v29 = b72.z - a0->mUnk_2a0.z;
-            v30 = a0->mUnk_18c.z;
+            v27 = b72.x - a0->mPos.x;
+            v28 = a0->mSideAxis.x;
+            v29 = b72.z - a0->mPos.z;
+            v30 = a0->mSideAxis.z;
             if (MUL_FIXED12_ROUNDED(v27, v28) + MUL_FIXED12_ROUNDED(v29, v30) > 0) {
                 func_0203e5e8(a0, 0x37a);
                 return 1;
@@ -149,15 +149,15 @@ s32 func_ov003_0218a6e4(struct Unk0200cf88 *a0) {
     }
 }
 
-s32 func_ov003_0218a5a4(struct Unk0200cf88 *a0, s32 a1) {
+s32 func_ov003_0218a5a4(struct DogObject *a0, s32 a1) {
     struct Unkov003_0218a5a4Z *v1;
     s32 v2;
     struct Unkov003_0218a5a4Z b0;
 
     v1 = &b0;
     v1->mUnk_00 = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
-    VEC_Subtract(&v1->mUnk_00, &a0->mUnk_2a0, &v1->mUnk_00);
-    v2 = func_02009dec(&b0.mUnk_00, &a0->mUnk_1a4, &a0->mUnk_18c);
+    VEC_Subtract(&v1->mUnk_00, &a0->mPos, &v1->mUnk_00);
+    v2 = func_02009dec(&b0.mUnk_00, &a0->mFrontAxis, &a0->mSideAxis);
     a0->mUnk_a9 = a1;
     if (func_02039268(a0) != 0) {
         return 1;
@@ -187,19 +187,19 @@ s32 func_ov003_0218a5a4(struct Unk0200cf88 *a0, s32 a1) {
 }
 
 static inline u16 func_ov003_0218a480_inline(s32 a0) {
-    struct Unk0214da84 *v1;
+    struct DogManager *v1;
     s32 v2;
 
-    v1 = data_0214da84;
-    v2 = v1->mUnk_00 * 0x10dcd + 1;
-    v1->mUnk_00 = v2;
+    v1 = gDogManager;
+    v2 = v1->mRandomSeed * 0x10dcd + 1;
+    v1->mRandomSeed = v2;
     return (u32) ((u16) v2 * a0) >> 0x10;
 }
 
-s32 func_ov003_0218a480(struct Unk0200cf88 *a0, s32 a1, s32 a2) {
+s32 func_ov003_0218a480(struct DogObject *a0, s32 a1, s32 a2) {
     u32 v4;
 
-    if (a0->mUnk_8b == 2) {
+    if (a0->mConditionKind == 2) {
         if (a1 == 0) {
             switch (func_ov003_0218a480_inline(4)) {
                 case 0:
@@ -228,11 +228,11 @@ s32 func_ov003_0218a480(struct Unk0200cf88 *a0, s32 a1, s32 a2) {
     return 1;
 }
 
-void func_ov003_0218a244(struct Unk0200cf88 *a0, s32 a1) {
+void func_ov003_0218a244(struct DogObject *a0, s32 a1) {
     struct Unk0203b934_108 *v1;
     s32 v3;
     s32 v2;
-    struct Unk0214da84 *v4;
+    struct DogManager *v4;
     s32 v5;
     s32 v6;
 
@@ -277,11 +277,11 @@ void func_ov003_0218a244(struct Unk0200cf88 *a0, s32 a1) {
         func_0202801c(a0, 2, 0x19);
         func_0202801c(a0, 3, 0x19);
         func_0202801c(a0, 4, 0x19);
-        v4 = data_0214da84;
-        v5 = v4->mUnk_00 * 0x10dcd + 1;
-        v4->mUnk_00 = v5;
+        v4 = gDogManager;
+        v5 = v4->mRandomSeed * 0x10dcd + 1;
+        v4->mRandomSeed = v5;
         v6 = (u16) ((u32) ((u16) v5 * 0xa) >> 0x10) == 0;
-        func_02022124(a0, a0->mUnk_88, a1, 0x14, v6);
+        func_02022124(a0, a0->mDogIndex, a1, 0x14, v6);
     }
     func_02027ed0(a0, 1, -0xa);
     func_02027ed0(a0, 5, -0xa);

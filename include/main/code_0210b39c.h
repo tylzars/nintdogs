@@ -5,8 +5,8 @@
 #include "code_02006fd8.h"
 #include "code_02007de4.h"
 
-struct Unk0206ab00;
-struct Unk021249c8;
+struct Motion;
+struct ItemObject;
 struct Unk0210b39c;
 struct Unk0210b9e8X;
 struct Unk0210c360B;
@@ -50,9 +50,9 @@ void func_0210b39c(struct Unk0210b39c *a0, struct Unk0210b39c *a1, struct Unk021
 void func_0210b580(struct Unk0210b39c *a0, MtxFx43 *a1);
 void func_0210b7f8(struct Unk0210b39c *a0, MtxFx33 *a1);
 s32 func_0210b9e0(void);
-void func_0210b9e8(struct Unk021249c8 *a0);
-void func_0210bcb8(struct Unk021249c8 *a0);
-void func_0210bd2c(struct Unk021249c8 *a0);
+void func_0210b9e8(struct ItemObject *a0);
+void func_0210bcb8(struct ItemObject *a0);
+void func_0210bd2c(struct ItemObject *a0);
 
 struct Unk020ab798;
 struct Unk020ab798B;
@@ -63,16 +63,16 @@ struct Unk0210c360;
 
 extern const u8 data_02131664[];
 
-void func_0210c014(struct Unk021249c8 *a0);
-void func_0210c360(struct Unk021249c8 *a0);
-void func_0210c4b4(struct Unk021249c8 *a0, s32 a1);
+void func_0210c014(struct ItemObject *a0);
+void func_0210c360(struct ItemObject *a0);
+void func_0210c4b4(struct ItemObject *a0, s32 a1);
 void func_0210c4d4(struct Unk020c3b60 *a0, Vec3 *a1);
-void func_0210c4f0(struct Unk021249c8 *a0, struct Unk020b114c *a1, struct Unk020b114cB *a2);
+void func_0210c4f0(struct ItemObject *a0, struct Unk020b114c *a1, struct Unk020b114cB *a2);
 void func_0210c558(struct Unk020ab798 *a0, struct Unk020ab798B *a1);
 void func_0210c568(void *a0);
-void func_0210c620(struct Unk021249c8 *a0);
-void func_0210c6fc(struct Unk021249c8 *a0);
-void func_0210c790(struct Unk021249c8 *a0);
-void func_0210c79c(struct Unk021249c8 *a0, s32 *a1);
-void func_0210c8ec(struct Unk021249c8 *a0, s32 a1, s32 a2);
-void func_0210c938(struct Unk021249c8 *a0);
+void func_0210c620(struct ItemObject *a0);
+void func_0210c6fc(struct ItemObject *a0);
+void func_0210c790(struct ItemObject *a0);
+void func_0210c79c(struct ItemObject *a0, s32 *a1);
+void func_0210c8ec(struct ItemObject *a0, s32 a1, s32 a2);
+void func_0210c938(struct ItemObject *a0);

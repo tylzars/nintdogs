@@ -86,7 +86,7 @@ void func_020e0418(struct Unk0203b934_108 *a0) {
                 return;
             }
             func_020dedf8(a0);
-            data_021555f8->mUnk_24 = 1;
+            gItemManager->mUnk_24 = 1;
             if (func_020a7150(a0->mUnk_7c) == 0) {
                 return;
             }
@@ -461,7 +461,7 @@ void func_020dfaf8(void) {
 u16 *func_020dfa74(s32 a0, s32 a1) {
     u16 *v1;
     void *v2;
-    struct Unk0200cf88 *v3;
+    struct DogObject *v3;
 
     v1 = data_02144480;
     switch (a0) {
@@ -484,7 +484,7 @@ u16 *func_020dfa74(s32 a0, s32 a1) {
 u16 *func_020df9f4(s32 a0, s32 a1) {
     u16 *v1;
     void *v2;
-    struct Unk0200cf88 *v3;
+    struct DogObject *v3;
 
     v1 = 0;
     switch (a0) {
@@ -507,7 +507,7 @@ u16 *func_020df9f4(s32 a0, s32 a1) {
 u16 *func_020df8dc(s32 a0, s32 a1) {
     s16 v3;
     struct Unk020d9938C *v4;
-    struct Unk0200cf88 *v6;
+    struct DogObject *v6;
     u16 *v1;
     struct Unk02159e7cB *v5;
     s32 v2;

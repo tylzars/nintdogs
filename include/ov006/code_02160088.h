@@ -7,7 +7,7 @@
 #include "main/code_020c9720.h"
 
 struct Unk02081174;
-struct Unk020c4238;
+struct ModelObject;
 struct Unkov006_021600ecZ;
 struct Unkov006_0216018c;
 struct Unkov006_0216029c;
@@ -82,12 +82,12 @@ struct Unkov006_02160774_108 {
     /* 1c */ s32 mUnk_1c;
     /* 20 */ s32 mUnk_20;
     /* 24 */ s32 mUnk_24;
-    /* 28 */ struct Unk020c4238 *mUnk_28;
-    /* 2c */ struct Unk020c4238 *mUnk_2c;
+    /* 28 */ struct ModelObject *mUnk_28;
+    /* 2c */ struct ModelObject *mUnk_2c;
 };
 
 struct Unkov006_02160774_109 {
-    /* 00 */ struct Unk020ca574 mUnk_00;
+    /* 00 */ struct ObjectNode mUnk_00;
     /* 1c */ s32 mUnk_1c;
     /* 20 */ struct Unkov006_02160774W *mUnk_20;
     /* 24 */ s32 pad_24[1];
@@ -132,8 +132,8 @@ struct Unkov006_021610a8U {
     /* 3c */ s32 mUnk_3c[2];
     /* 44 */ s32 mUnk_44[2];
     /* 4c */ s32 mUnk_4c[2];
-    /* 54 */ struct Unk020c4238 *mUnk_54;
-    /* 58 */ struct Unk020c4238 *mUnk_58[2];
+    /* 54 */ struct ModelObject *mUnk_54;
+    /* 58 */ struct ModelObject *mUnk_58[2];
 };
 
 struct Unkov006_021613b4X {
@@ -146,8 +146,8 @@ struct Unkov006_021613b4X {
     /* 20 */ s32 mUnk_20;
     /* 24 */ s32 mUnk_24;
     /* 28 */ MtxFx43 mUnk_28;
-    /* 58 */ struct Unk020c4238 *mUnk_58;
-    /* 5c */ struct Unk020c4238 *mUnk_5c;
+    /* 58 */ struct ModelObject *mUnk_58;
+    /* 5c */ struct ModelObject *mUnk_5c;
 };
 
 extern char *data_ov006_02163eec;
@@ -163,7 +163,7 @@ extern char *data_ov006_02163f20;
 extern s32 data_ov006_021640c0[];
 extern MtxFx43 data_ov006_021640e0[8];
 
-struct Unk0200cf88;
+struct DogObject;
 struct Unkov006_02161f1cX;
 struct Unkov006_021627e8Z;
 struct Unkov006_02164264;
@@ -172,7 +172,7 @@ struct Unkov006_02161f1cX {
     /* 00 */ s32 mUnk_00;
     /* 04 */ Vec3 mUnk_04[8];
     /* 64 */ Vec3 mUnk_64[8];
-    /* c4 */ struct Unk020c4238 *mUnk_c4;
+    /* c4 */ struct ModelObject *mUnk_c4;
     /* c8 */ MtxFx43 mUnk_c8;
 };
 

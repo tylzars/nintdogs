@@ -8,10 +8,10 @@
 #include "code_020a6d78.h"
 #include "code_020a6ff8.h"
 
-struct Unk0206ab00;
+struct Motion;
 struct Unk0207d42cB;
-struct Unk0208ad24;
-struct Unk021249c8;
+struct SoundEmitter;
+struct ItemObject;
 struct Unk020a7c84Z;
 struct Unk020ad6fcB;
 struct Unk020b8774B;
@@ -86,5 +86,5 @@ extern s32 data_0213e8fc;
 extern struct Unk0213e900 data_0213e900;
 extern struct Unk021555fcB *data_021555fc;
 
-void func_020a7924(struct Unk021249c8 *a0, s32 a1);
+void func_020a7924(struct ItemObject *a0, s32 a1);
 void func_020a7af0();

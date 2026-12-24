@@ -89,7 +89,7 @@ static char data_ov004_0216df00[] = "UL_01";
 
 void func_ov004_02161a8c(void *a0) {
     char b8[64];
-    struct Unk0200cf88 *v1;
+    struct DogObject *v1;
     s32 i;
     s32 j;
     s32 k;
@@ -1430,7 +1430,7 @@ static inline u16 func_ov004_0215e860_inline(s32 a0) {
 
 void func_ov004_0215e860(void) {
     s32 v1;
-    struct Unk0200cf88 *v4;
+    struct DogObject *v4;
     s32 v5;
     s32 v6;
     u16 v7;
@@ -2167,7 +2167,7 @@ static inline BOOL func_ov004_0215cdc0_inline3(s32 a0) {
 
 void func_ov004_0215cdc0(void) {
     if (data_ov004_0216e3c0->mUnk_36cc == 1) {
-        struct Unk0200cf88 *v1;
+        struct DogObject *v1;
         s32 v2;
 
         data_ov004_0216e3c0->mUnk_36c8 = -1;

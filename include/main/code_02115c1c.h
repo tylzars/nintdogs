@@ -18,7 +18,7 @@ struct Unk020fbde0;
 struct RectTable;
 struct Unk020fbf44B;
 struct Unk02116be0;
-struct Unk021249c8;
+struct ItemObject;
 struct Unkov006_02162ef8C;
 struct Unk021317ac;
 struct Unk021317b4;
@@ -96,6 +96,6 @@ struct Unk021317b4 {
 
 extern const struct Unk021317b4 data_021317b4;
 
-void func_02115c1c(struct Unk021249c8 *a0);
-void func_02115e04(struct Unk021249c8 *a0);
-void func_02115e58(struct Unk021249c8 *a0);
+void func_02115c1c(struct ItemObject *a0);
+void func_02115e04(struct ItemObject *a0);
+void func_02115e58(struct ItemObject *a0);

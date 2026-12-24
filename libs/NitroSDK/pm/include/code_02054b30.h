@@ -2,9 +2,9 @@
 
 #include "types.h"
 
-struct Unk0200cf88;
+struct DogObject;
 
-s32 func_02054b30(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1);
-s32 func_02054eac(struct Unk0200cf88 *a0);
-s32 func_02055368(struct Unk0200cf88 *a0);
-s32 func_02055440(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1, s32 a2);
+s32 func_02054b30(struct DogObject *a0, struct DogObject *a1);
+s32 func_02054eac(struct DogObject *a0);
+s32 func_02055368(struct DogObject *a0);
+s32 func_02055440(struct DogObject *a0, struct DogObject *a1, s32 a2);

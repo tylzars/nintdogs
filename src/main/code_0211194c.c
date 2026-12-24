@@ -39,23 +39,23 @@
 #include "main/code_0211a140.h"
 #include "main/code_0211a420.h"
 
-void func_02111dac(struct Unk021249c8 *a0, struct Unk0207d42cB **a1) {
+void func_02111dac(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     struct Unk0210c79c *v1;
 
     func_020a7924(a0, 0x3b);
-    a0->mUnk_1f4 = (s32(*)()) func_02111c54;
-    a0->mUnk_1f8 = (s32(*)()) func_0211194c;
-    a0->mUnk_1f0 = (s32(*)()) func_02111da8;
-    a0->mUnk_214 = func_020038a8((s32 *) a1, 4);
-    v1 = a0->mUnk_214;
+    a0->mEnterStateCallback = (s32(*)()) func_02111c54;
+    a0->mUpdateStateCallback = (s32(*)()) func_0211194c;
+    a0->mRemoveCallback = (s32(*)()) func_02111da8;
+    a0->mWork = func_020038a8((s32 *) a1, 4);
+    v1 = a0->mWork;
     v1->mUnk_00 = func_0211a1e4(0x1a);
     func_0211a140(0x1a, a0);
-    a0->mUnk_8c.mUnk_1a = 2;
+    a0->mStatus.mReactionOverride = 2;
 }
 
 void func_02111da8(void) {}
 
-void func_02111c54(struct Unk021249c8 *a0) {
+void func_02111c54(struct ItemObject *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -69,20 +69,20 @@ void func_02111c54(struct Unk021249c8 *a0) {
     Vec3 b12;
     Vec3 b24;
 
-    v1 = a0->mUnk_8c.mUnk_04;
+    v1 = a0->mStatus.mState;
     switch (v1) {
         case 0:
             func_020a7460(a0);
             return;
         case 1:
-            v2 = a0->mUnk_b0.mUnk_18.mRows[0].z;
-            v3 = a0->mUnk_b0.mUnk_18.mRows[0].y;
-            b0.x = a0->mUnk_b0.mUnk_18.mRows[0].x;
+            v2 = a0->mMotion.mRotation.mRows[0].z;
+            v3 = a0->mMotion.mRotation.mRows[0].y;
+            b0.x = a0->mMotion.mRotation.mRows[0].x;
             b0.y = v3;
             b0.z = v2;
-            v4 = a0->mUnk_b0.mUnk_18.mRows[1].z;
-            v5 = a0->mUnk_b0.mUnk_18.mRows[1].y;
-            b12.x = a0->mUnk_b0.mUnk_18.mRows[1].x;
+            v4 = a0->mMotion.mRotation.mRows[1].z;
+            v5 = a0->mMotion.mRotation.mRows[1].y;
+            b12.x = a0->mMotion.mRotation.mRows[1].x;
             b12.y = v5;
             b12.z = v4;
             VEC_CrossProduct(&b0, &b12, &b24);
@@ -91,22 +91,22 @@ void func_02111c54(struct Unk021249c8 *a0) {
             v7 = &b24;
             func_02006a20(v7, v7);
             VEC_CrossProduct(&b24, &b0, &b12);
-            a0->mUnk_b0.mUnk_18.mRows[0].x = b0.x;
-            a0->mUnk_b0.mUnk_18.mRows[0].y = b0.y;
-            a0->mUnk_b0.mUnk_18.mRows[0].z = b0.z;
-            a0->mUnk_b0.mUnk_18.mRows[1].x = b12.x;
-            a0->mUnk_b0.mUnk_18.mRows[1].y = b12.y;
-            a0->mUnk_b0.mUnk_18.mRows[1].z = b12.z;
-            a0->mUnk_b0.mUnk_18.mRows[2].x = b24.x;
-            a0->mUnk_b0.mUnk_18.mRows[2].y = b24.y;
-            a0->mUnk_b0.mUnk_18.mRows[2].z = b24.z;
+            a0->mMotion.mRotation.mRows[0].x = b0.x;
+            a0->mMotion.mRotation.mRows[0].y = b0.y;
+            a0->mMotion.mRotation.mRows[0].z = b0.z;
+            a0->mMotion.mRotation.mRows[1].x = b12.x;
+            a0->mMotion.mRotation.mRows[1].y = b12.y;
+            a0->mMotion.mRotation.mRows[1].z = b12.z;
+            a0->mMotion.mRotation.mRows[2].x = b24.x;
+            a0->mMotion.mRotation.mRows[2].y = b24.y;
+            a0->mMotion.mRotation.mRows[2].z = b24.z;
             return;
         case 2:
             func_020a7470(a0);
             return;
         case 3:
             v8 = 0;
-            a0->mUnk_8c.mUnk_1c = v8;
+            a0->mStatus.mMoveLevel = v8;
             do {
                 v9 = func_01ffdb08(v8);
                 if (v9 != 0) {
@@ -124,11 +124,11 @@ void func_02111c3c(struct Unk020ab798 *a0, Vec3 *a1) {
     func_020b15c0(a0, a1, a0->mUnk_214->mUnk_00->mUnk_0c);
 }
 
-static inline struct Unk020c3b7c *func_02111dac_inline(struct Unk021249c8 *a0) {
-    return a0->mUnk_214;
+static inline struct Unk020c3b7c *func_02111dac_inline(struct ItemObject *a0) {
+    return a0->mWork;
 }
 
-void func_02111c08(struct Unk021249c8 *a0, struct Unk020b114c *a1, struct Unk020b114cB *a2) {
+void func_02111c08(struct ItemObject *a0, struct Unk020b114c *a1, struct Unk020b114cB *a2) {
     struct Unk020c3b7cB *v1;
 
     v1 = func_02111dac_inline(a0)->mUnk_00;
@@ -139,7 +139,7 @@ void func_02111bec(struct Unk020c3b60 *a0, Vec3 *a1) {
     func_020b103c(a0, a1, (*a0->mUnk_214)->mUnk_08, 0);
 }
 
-void func_02111b8c(struct Unk021249c8 *a0, s32 a1) {
+void func_02111b8c(struct ItemObject *a0, s32 a1) {
     void *v1;
 
     v1 = func_01ffdb08(a1);
@@ -147,12 +147,12 @@ void func_02111b8c(struct Unk021249c8 *a0, s32 a1) {
         return;
     }
     func_0202706c(v1, 0x23);
-    func_020274d8(v1, a0->mUnk_8c.mUnk_08);
-    func_020dc1f4(a0->mUnk_8c.mUnk_08);
+    func_020274d8(v1, a0->mStatus.mKind);
+    func_020dc1f4(a0->mStatus.mKind);
     func_020afc54(a0);
 }
 
-void func_02111a30(struct Unk021249c8 *a0) {
+void func_02111a30(struct ItemObject *a0) {
     struct Unk0210d178B *v1;
     Vec3 *v2;
     s32 v3;
@@ -165,19 +165,19 @@ void func_02111a30(struct Unk021249c8 *a0) {
     Vec3 b36;
     Vec3 b48;
 
-    v1 = a0->mUnk_214;
-    v2 = &a0->mUnk_b0.mUnk_0c;
-    a0->mUnk_b0.mUnk_00.y = a0->mUnk_b0.mUnk_00.y + v1->mUnk_00->mUnk_00;
-    VEC_Add(v2, (Vec3 *) (&a0->mUnk_b0.mUnk_00), v2);
+    v1 = a0->mWork;
+    v2 = &a0->mMotion.mPos;
+    a0->mMotion.mVelocity.y = a0->mMotion.mVelocity.y + v1->mUnk_00->mUnk_00;
+    VEC_Add(v2, (Vec3 *) (&a0->mMotion.mVelocity), v2);
     func_020a7ea0(a0, v1->mUnk_00->mUnk_5c);
-    v3 = a0->mUnk_b0.mUnk_18.mRows[0].z;
-    v4 = a0->mUnk_b0.mUnk_18.mRows[0].y;
-    b24.x = a0->mUnk_b0.mUnk_18.mRows[0].x;
+    v3 = a0->mMotion.mRotation.mRows[0].z;
+    v4 = a0->mMotion.mRotation.mRows[0].y;
+    b24.x = a0->mMotion.mRotation.mRows[0].x;
     b24.y = v4;
     b24.z = v3;
-    v5 = a0->mUnk_b0.mUnk_18.mRows[1].z;
-    v6 = a0->mUnk_b0.mUnk_18.mRows[1].y;
-    b36.x = a0->mUnk_b0.mUnk_18.mRows[1].x;
+    v5 = a0->mMotion.mRotation.mRows[1].z;
+    v6 = a0->mMotion.mRotation.mRows[1].y;
+    b36.x = a0->mMotion.mRotation.mRows[1].x;
     b36.y = v6;
     b36.z = v5;
     VEC_CrossProduct(&b24, &b36, &b48);
@@ -186,26 +186,26 @@ void func_02111a30(struct Unk021249c8 *a0) {
     v8 = &b48;
     func_02006a20(v8, v8);
     VEC_CrossProduct(&b48, &b24, &b36);
-    a0->mUnk_b0.mUnk_18.mRows[0].x = b24.x;
-    a0->mUnk_b0.mUnk_18.mRows[0].y = b24.y;
-    a0->mUnk_b0.mUnk_18.mRows[0].z = b24.z;
-    a0->mUnk_b0.mUnk_18.mRows[1].x = b36.x;
-    a0->mUnk_b0.mUnk_18.mRows[1].y = b36.y;
-    a0->mUnk_b0.mUnk_18.mRows[1].z = b36.z;
-    a0->mUnk_b0.mUnk_18.mRows[2].x = b48.x;
-    a0->mUnk_b0.mUnk_18.mRows[2].y = b48.y;
-    a0->mUnk_b0.mUnk_18.mRows[2].z = b48.z;
-    func_020aff08(a0, a0->mUnk_f8, &a0->mUnk_fc, &a0->mUnk_108, func_020b1d6c(a0->mUnk_8c.mUnk_14, a0->mUnk_f8),
-                  (s32(*)()) func_02111c3c, 0, (s32(*)()) func_02111c08, (s32(*)()) func_02111bec,
-                  (s32(*)()) func_02111b8c);
+    a0->mMotion.mRotation.mRows[0].x = b24.x;
+    a0->mMotion.mRotation.mRows[0].y = b24.y;
+    a0->mMotion.mRotation.mRows[0].z = b24.z;
+    a0->mMotion.mRotation.mRows[1].x = b36.x;
+    a0->mMotion.mRotation.mRows[1].y = b36.y;
+    a0->mMotion.mRotation.mRows[1].z = b36.z;
+    a0->mMotion.mRotation.mRows[2].x = b48.x;
+    a0->mMotion.mRotation.mRows[2].y = b48.y;
+    a0->mMotion.mRotation.mRows[2].z = b48.z;
+    func_020aff08(a0, a0->mRadius, &a0->mHalfExtents, &a0->mFaceWeights,
+                  func_020b1d6c(a0->mStatus.mActiveFrames, a0->mRadius), (s32(*)()) func_02111c3c, 0,
+                  (s32(*)()) func_02111c08, (s32(*)()) func_02111bec, (s32(*)()) func_02111b8c);
 }
 
-void func_0211194c(struct Unk021249c8 *a0) {
+void func_0211194c(struct ItemObject *a0) {
     s32 v1;
     struct Unk020c38e4 *v2;
     struct Unk0210d178B *v3;
 
-    v1 = a0->mUnk_8c.mUnk_04;
+    v1 = a0->mStatus.mState;
     switch (v1) {
         case 1:
             func_02111a30(a0);
@@ -214,12 +214,12 @@ void func_0211194c(struct Unk021249c8 *a0) {
             func_020b27dc(a0);
             break;
         case 3:
-            v3 = a0->mUnk_214;
+            v3 = a0->mWork;
             v2 = v3->mUnk_00;
             func_020b26f0(a0, v2->mUnk_48, v2->mUnk_4c, v2->mUnk_50, v2->mUnk_54, v2->mUnk_58, 4);
-            func_020aff08(a0, a0->mUnk_f8, &a0->mUnk_fc, &a0->mUnk_108, func_020b1d6c(a0->mUnk_8c.mUnk_14, a0->mUnk_f8),
-                          (s32(*)()) func_02111c3c, 0, (s32(*)()) func_02111c08, (s32(*)()) func_02111bec,
-                          (s32(*)()) func_02111b8c);
+            func_020aff08(a0, a0->mRadius, &a0->mHalfExtents, &a0->mFaceWeights,
+                          func_020b1d6c(a0->mStatus.mActiveFrames, a0->mRadius), (s32(*)()) func_02111c3c, 0,
+                          (s32(*)()) func_02111c08, (s32(*)()) func_02111bec, (s32(*)()) func_02111b8c);
             break;
         case 0:
         default:

@@ -10453,7 +10453,7 @@ data_0214d754 kind:bss addr:0x0214d754
 data_0214d758 kind:bss addr:0x0214d758
 data_0214da7c kind:bss addr:0x0214da7c
 data_0214da80 kind:bss addr:0x0214da80
-data_0214da84 kind:bss addr:0x0214da84
+gDogManager kind:bss addr:0x0214da84
 data_0214da88 kind:bss addr:0x0214da88
 data_0214da8c kind:bss addr:0x0214da8c
 data_0214da90 kind:bss addr:0x0214da90
@@ -10720,7 +10720,7 @@ data_021555e8 kind:bss addr:0x021555e8
 data_021555ec kind:bss addr:0x021555ec
 data_021555f0 kind:bss addr:0x021555f0
 data_021555f4 kind:bss addr:0x021555f4
-data_021555f8 kind:bss addr:0x021555f8
+gItemManager kind:bss addr:0x021555f8
 data_021555fc kind:bss addr:0x021555fc
 data_02155600 kind:bss addr:0x02155600
 data_02155604 kind:bss addr:0x02155604

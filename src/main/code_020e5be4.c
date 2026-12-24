@@ -351,7 +351,7 @@ void func_020e600c(struct Unk0203b934_108 *a0) {
 u16 *func_020e5f6c(s32 a0, s32 a1) {
     u16 *v1;
     void *v2;
-    struct Unk0200cf88 *v3;
+    struct DogObject *v3;
 
     v1 = data_021445dc;
     switch (a0) {

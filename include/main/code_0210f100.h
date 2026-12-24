@@ -2,6 +2,6 @@
 
 #include "types.h"
 
-struct Unk021249c8;
+struct ItemObject;
 
-void func_0210f100(struct Unk021249c8 *a0);
+void func_0210f100(struct ItemObject *a0);

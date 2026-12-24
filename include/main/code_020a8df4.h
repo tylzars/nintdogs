@@ -5,8 +5,8 @@
 #include "code_02007de4.h"
 #include "matrix_4x3_basic_2.h"
 
-struct Unk0208ad24;
-struct Unk021249c8;
+struct SoundEmitter;
+struct ItemObject;
 struct Unk020ad578;
 
 struct Unk020ad578 {
@@ -16,4 +16,4 @@ struct Unk020ad578 {
     /* c */ s32 mUnk_0c;
 };
 
-void func_020a8df4(struct Unk021249c8 *a0);
+void func_020a8df4(struct ItemObject *a0);

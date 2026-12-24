@@ -45,7 +45,7 @@ void func_ov006_021627a8(void) {
     data_ov006_02164260 = 0;
 }
 
-void func_ov006_0216278c(struct Unk0200cf88 *a0) {
+void func_ov006_0216278c(struct DogObject *a0) {
     func_020ca670(a0, &data_ov006_02164260->mUnk_04);
 }
 
@@ -67,7 +67,7 @@ void func_ov006_02162718(struct Unkov006_02160774_109 *a0) {
 }
 
 void func_ov006_021625d0(struct Unkov006_02160774_109 *a0, s32 *a1, struct Unkov006_02160774W *a2) {
-    struct Unk020c4238 **v1;
+    struct ModelObject **v1;
     s32 v4;
     char b0[64];
 
@@ -85,9 +85,9 @@ void func_ov006_021625d0(struct Unkov006_02160774_109 *a0, s32 *a1, struct Unkov
     func_020ca750(*v1, 0x39ce);
     func_020ca78c(*v1, 0x7fff);
     func_020ca73c(*v1, 3);
-    func_020ca4f4(&data_ov006_02164260->mUnk_04, &(*v1)->mUnk_00);
-    (*v1)->mUnk_30 = a2->mUnk_08;
-    (*v1)->mUnk_24 = a2->mUnk_14;
+    func_020ca4f4(&data_ov006_02164260->mUnk_04, &(*v1)->mNode);
+    (*v1)->mPos = a2->mUnk_08;
+    (*v1)->mScale = a2->mUnk_14;
     v4 = a2->mUnk_04 >> 4 << 1;
-    MTX_RotY43_(&(*v1)->mUnk_3c, data_02124e64[v4], data_02124e64[v4 + 1]);
+    MTX_RotY43_(&(*v1)->mModelMtx, data_02124e64[v4], data_02124e64[v4 + 1]);
 }

@@ -56,7 +56,7 @@ u16 *func_020ea260(s32 a0, s32 a1) {
     s32 v1;
     u16 *v2;
     void *v3;
-    struct Unk0200cf88 *v4;
+    struct DogObject *v4;
     s32 v6;
     struct Unk020e85f4B *v5;
 

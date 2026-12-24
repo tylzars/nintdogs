@@ -17,11 +17,11 @@ struct Unk020c9990X;
 struct Unk020c9e1c;
 struct Unk020c9f94;
 struct Unk020c9f38;
-struct Unk021249c8;
+struct ItemObject;
 struct Unk0210efa4B;
 
 struct Unk020c9e1c {
-    /* 00 */ struct Unk020ca574 mUnk_00;
+    /* 00 */ struct ObjectNode mUnk_00;
     /* 1c */ struct Unk0200657c mUnk_1c;
     /* 24 */ u16 mUnk_24;
     /* 26 */ u16 mUnk_26;
@@ -49,7 +49,7 @@ struct Unk020c9990X {
 };
 
 struct Unk020c9f94 {
-    /* 00 */ struct Unk020ca574 mUnk_00;
+    /* 00 */ struct ObjectNode mUnk_00;
     /* 1c */ struct Unk0200657c mUnk_1c;
     /* 24 */ s32 mUnk_24;
     /* 28 */ u16 mUnk_28;
@@ -59,7 +59,7 @@ struct Unk020c9f94 {
 };
 
 struct Unk020c9f38 {
-    /* 00 */ struct Unk020ca574 mUnk_00;
+    /* 00 */ struct ObjectNode mUnk_00;
     /* 1c */ struct Unk0200657c mUnk_1c;
 };
 

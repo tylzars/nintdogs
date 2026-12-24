@@ -160,7 +160,7 @@ struct Unk020c7c48W *func_020c8068(void *a0, s32 *a1, s32 a2, s32 a3) {
     return v1;
 }
 
-void func_020c8050(void *a0, struct Unk0200cf88 *a1) {
+void func_020c8050(void *a0, struct DogObject *a1) {
     struct Unk020c7c48W *v1;
 
     v1 = a0;

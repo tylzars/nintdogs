@@ -398,7 +398,7 @@ void func_020d50a4(void) {
             func_02089150(v7);
             v8 = data_0214d750;
             func_020cd624(&data_02159e68->mUnk_10, &v8->mUnk_1c, &v8->mUnk_2c);
-            if (data_0214da84 == 0) {
+            if (gDogManager == 0) {
                 return;
             }
             func_02043124();
@@ -432,7 +432,7 @@ void func_020d50a4(void) {
             data_02159e68->mUnk_04 = 0;
             data_02159e68->mUnk_06 = 0;
             func_0208ff8c(0x80);
-            if (data_0214da84 != 0) {
+            if (gDogManager != 0) {
                 func_02042f1c();
             }
             func_020890f8();

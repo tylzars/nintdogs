@@ -4,7 +4,7 @@
 #include "model_set_and_texture_getters.h"
 #include "sound_archive_open_and_lookup.h"
 
-struct Unk0200cf88;
+struct DogObject;
 struct Unk0207d42cB;
 struct Unk020c7c48W;
 struct Unk02158accB;
@@ -36,7 +36,7 @@ s32 func_020c7e18(struct Unk020c7c48W *a0);
 s32 func_020c7f84(struct Unk020c7c48W *a0);
 s32 func_020c7fa4(struct Unk020c7c48W *a0, s32 a1, s32 a2);
 s32 func_020c8000(struct Unk020c7c48W *a0);
-void func_020c8050(void *a0, struct Unk0200cf88 *a1);
+void func_020c8050(void *a0, struct DogObject *a1);
 struct Unk020c7c48W *func_020c8068(void *a0, s32 *a1, s32 a2, s32 a3);
 struct Unk02158accB **func_020c81a4(void);
 void func_020c81b8(struct Unk0207d42cB **a0, s32 a1);

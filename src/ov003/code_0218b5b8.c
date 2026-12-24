@@ -6,16 +6,16 @@
 #include "ov003/code_0218bd5c.h"
 
 static inline u16 func_ov003_0218b960_inline(s32 a0) {
-    struct Unk0214da84 *v1;
+    struct DogManager *v1;
     s32 v2;
 
-    v1 = data_0214da84;
-    v2 = v1->mUnk_00 * 0x10dcd + 1;
-    v1->mUnk_00 = v2;
+    v1 = gDogManager;
+    v2 = v1->mRandomSeed * 0x10dcd + 1;
+    v1->mRandomSeed = v2;
     return (u32) ((u16) v2 * a0) >> 0x10;
 }
 
-static inline s32 func_ov003_0218b960_inline2(struct Unk0200cf88 *a0) {
+static inline s32 func_ov003_0218b960_inline2(struct DogObject *a0) {
     if (func_0202dfe4(a0) == 0) {
         switch (func_ov003_0218b960_inline(2)) {
             case 0:
@@ -31,7 +31,7 @@ static inline s32 func_ov003_0218b960_inline2(struct Unk0200cf88 *a0) {
     return 0;
 }
 
-s32 func_ov003_0218b960(struct Unk0200cf88 *a0) {
+s32 func_ov003_0218b960(struct DogObject *a0) {
     s32 v1;
 
     v1 = data_02159e7c->mUnk_00;
@@ -45,7 +45,7 @@ s32 func_ov003_0218b960(struct Unk0200cf88 *a0) {
                 return 1;
         }
     }
-    switch (a0->mUnk_8b) {
+    switch (a0->mConditionKind) {
         case 0:
             return func_ov003_0218bd5c(a0);
         case 1:
@@ -99,7 +99,7 @@ s32 func_ov003_0218b960(struct Unk0200cf88 *a0) {
     return 0;
 }
 
-s32 func_ov003_0218b5b8(struct Unk0200cf88 *a0) {
+s32 func_ov003_0218b5b8(struct DogObject *a0) {
     switch (a0->mUnk_8e) {
         case 2:
             switch (func_ov003_0218b960_inline(4)) {

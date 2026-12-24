@@ -73,7 +73,7 @@ static inline void func_ov004_0216caec_inline7(Vec3 *a0) {
 }
 
 void func_ov004_0216caec(struct Unkov004_0216d678 *a0) {
-    struct Unk0200cf88 *v1;
+    struct DogObject *v1;
     struct Unk0203b934_108 *v2;
     s32 v3;
     s32 v5;
@@ -87,7 +87,7 @@ void func_ov004_0216caec(struct Unkov004_0216d678 *a0) {
 
     v1 = func_ov004_0216c5a8(a0->mUnk_dc);
     v2 = func_02044980(0);
-    if ((a0->mUnk_00.mUnk_20 & 1) != 0) {
+    if ((a0->mUnk_00.mModelFlags & 1) != 0) {
         return;
     }
     if (v1 == 0) {

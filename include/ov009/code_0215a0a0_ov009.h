@@ -6,7 +6,7 @@
 #include "code_02006fd8.h"
 #include "code_02007de4.h"
 
-struct Unk0206ab00;
+struct Motion;
 struct Unk0214cf5cB;
 struct Unkov009_0215a14cX;
 struct Unkov009_0215a360;
@@ -19,7 +19,7 @@ struct Unkov009_0215a360 {
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
-    /* 14 */ struct Unk0206ab00 mUnk_14;
+    /* 14 */ struct Motion mUnk_14;
     /* 5c */ u8 pad_5c[0xc];
     /* 68 */ s32 mUnk_68;
     /* 6c */ s16 mUnk_6c;

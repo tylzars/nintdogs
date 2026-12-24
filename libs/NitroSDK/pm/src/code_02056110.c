@@ -5,8 +5,8 @@
 #include "main/code_02057148.h"
 #include "code_020142a4.h"
 
-static inline s32 func_02056110_inline(struct Unk0200cf88 *a0) {
-    struct Unk0200cf88 *v1;
+static inline s32 func_02056110_inline(struct DogObject *a0) {
+    struct DogObject *v1;
 
     v1 = func_02036258(a0);
     if ((func_0204469c() & 0x10) == 0) {
@@ -20,23 +20,23 @@ static inline s32 func_02056110_inline(struct Unk0200cf88 *a0) {
     return 1;
 }
 
-s32 func_02056110(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1) {
+s32 func_02056110(struct DogObject *a0, struct DogObject *a1) {
     s32 v1;
-    struct Unk0214da84 *v2;
+    struct DogManager *v2;
     s32 v3;
     u16 v4;
-    struct Unk0200cf88 *v5;
-    struct Unk0200cf88 *v6;
-    struct Unk0214da84 *v8;
+    struct DogObject *v5;
+    struct DogObject *v6;
+    struct DogManager *v8;
     s32 v9;
     u16 v10;
 
     v1 = func_0202774c(a0, a1);
     switch (v1) {
         case 2:
-            v2 = data_0214da84;
-            v3 = v2->mUnk_00 * 0x10dcd + 1;
-            v2->mUnk_00 = v3;
+            v2 = gDogManager;
+            v3 = v2->mRandomSeed * 0x10dcd + 1;
+            v2->mRandomSeed = v3;
             v4 = (u32) ((u16) v3 * 3) >> 0x10;
             switch (v4) {
                 case 0:
@@ -64,9 +64,9 @@ s32 func_02056110(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1) {
             }
             break;
         case 1:
-            v8 = data_0214da84;
-            v9 = v8->mUnk_00 * 0x10dcd + 1;
-            v8->mUnk_00 = v9;
+            v8 = gDogManager;
+            v9 = v8->mRandomSeed * 0x10dcd + 1;
+            v8->mRandomSeed = v9;
             v10 = (u32) (v9 << 0x10) >> 0x1f;
             switch (v10) {
                 case 0:

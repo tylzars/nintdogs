@@ -15,7 +15,7 @@ static inline s32 func_ov003_02182014_inline(s64 a0, s64 a1) {
     return (s32) ((a0 * a1 + 0x800) >> 12);
 }
 
-static inline s32 func_ov003_02182014_inline2(struct Unk0200cf88 *a0) {
+static inline s32 func_ov003_02182014_inline2(struct DogObject *a0) {
     s32 v1;
     s32 v2;
 
@@ -24,20 +24,20 @@ static inline s32 func_ov003_02182014_inline2(struct Unk0200cf88 *a0) {
     return MUL_FIXED12_ROUNDED(v2, v1);
 }
 
-static inline void func_ov003_02182014_inline3(struct Unk0200cf88 *a0) {
+static inline void func_ov003_02182014_inline3(struct DogObject *a0) {
     if (func_020dc448(data_0214da80, &a0->mUnk_378,
                       func_ov003_02182014_inline(func_ov003_02182014_inline2(a0), 0x1004)) != 0 ||
         func_020dc448(data_0214da80, &a0->mUnk_384,
                       func_ov003_02182014_inline(func_ov003_02182014_inline2(a0), 0x14d2)) != 0 ||
         func_020dc448(data_0214da80, a0->mUnk_348,
                       func_ov003_02182014_inline(func_ov003_02182014_inline2(a0), 0x14d2)) != 0) {
-        a0->mUnk_100.mUnk_1c = 0;
-        a0->mUnk_100.mUnk_1e = 1;
+        a0->mCounters.mUnk_1c = 0;
+        a0->mCounters.mUnk_1e = 1;
     } else {
-        a0->mUnk_100.mUnk_1c = 1;
-        a0->mUnk_100.mUnk_1e = 0;
+        a0->mCounters.mUnk_1c = 1;
+        a0->mCounters.mUnk_1e = 0;
     }
-    if (a0->mUnk_100.mUnk_1c == 0) {
+    if (a0->mCounters.mUnk_1c == 0) {
         a0->mUnk_b9 = 1;
     } else {
         a0->mUnk_b9 = 0;
@@ -45,7 +45,7 @@ static inline void func_ov003_02182014_inline3(struct Unk0200cf88 *a0) {
     func_ov003_02189ca8(a0, func_0202dabc(a0));
 }
 
-static inline void func_ov003_02182014_inline4(struct Unk0200cf88 *a0, s32 a1) {
+static inline void func_ov003_02182014_inline4(struct DogObject *a0, s32 a1) {
     switch (a1) {
         case 1:
             func_0202f694(a0);
@@ -65,10 +65,10 @@ static inline void func_ov003_02182014_inline4(struct Unk0200cf88 *a0, s32 a1) {
     }
 }
 
-void func_ov003_02182014(struct Unk0200cf88 *a0) {
+void func_ov003_02182014(struct DogObject *a0) {
     func_ov003_02182014_inline3(a0);
-    a0->mUnk_3b4 = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
-    if (a0->mUnk_a0 == 0) {
+    a0->mLookTargetPos = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
+    if (a0->mMoveState == 0) {
         func_02039128(a0);
         func_0203e5ac(a0, 0, 0);
         func_02025d60(a0);
@@ -79,15 +79,15 @@ void func_ov003_02182014(struct Unk0200cf88 *a0) {
     }
 }
 
-void func_ov003_02182008(struct Unk0200cf88 *a0) {
+void func_ov003_02182008(struct DogObject *a0) {
     func_ov003_02182014(a0);
 }
 
-void func_ov003_02181ffc(struct Unk0200cf88 *a0) {
+void func_ov003_02181ffc(struct DogObject *a0) {
     func_ov003_02182014(a0);
 }
 
-void func_ov003_02181da0(struct Unk0200cf88 *a0, s32 a1, s32 a2, s32 a3) {
+void func_ov003_02181da0(struct DogObject *a0, s32 a1, s32 a2, s32 a3) {
     func_02024fe0(a0, a3);
     func_ov003_02182014_inline3(a0);
     func_ov003_02182014_inline4(a0, a1);

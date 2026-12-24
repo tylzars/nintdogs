@@ -76,7 +76,7 @@ struct Unk020dc008 *func_020e4ec8(struct Unk0207d42cB **a0) {
 void func_020e4ec4(void) {}
 
 void func_020e4e08(struct Unk020e4db4 *a0) {
-    struct Unk0200cf88 *v1;
+    struct DogObject *v1;
     s32 v2;
 
     if (a0->mUnk_20 < 0) {

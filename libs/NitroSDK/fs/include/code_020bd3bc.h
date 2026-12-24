@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-struct Unk0206ab00;
+struct Motion;
 struct Unk020b8774B;
 struct Unk020bd200;
 struct Unk020bd3bcZ;

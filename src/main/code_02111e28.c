@@ -27,16 +27,16 @@
 #include "main/code_0211a140.h"
 #include "main/code_0211a420.h"
 
-void func_02111e28(struct Unk021249c8 *a0, struct Unk0207d42cB **a1) {
+void func_02111e28(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     struct Unk0210c79c *v1;
 
     func_020a7924(a0, 0x3a);
-    a0->mUnk_1f4 = (s32(*)()) func_02111c54;
-    a0->mUnk_1f8 = (s32(*)()) func_0211194c;
-    a0->mUnk_1f0 = (s32(*)()) func_02111da8;
-    a0->mUnk_214 = func_020038a8((s32 *) a1, 4);
-    v1 = a0->mUnk_214;
+    a0->mEnterStateCallback = (s32(*)()) func_02111c54;
+    a0->mUpdateStateCallback = (s32(*)()) func_0211194c;
+    a0->mRemoveCallback = (s32(*)()) func_02111da8;
+    a0->mWork = func_020038a8((s32 *) a1, 4);
+    v1 = a0->mWork;
     v1->mUnk_00 = func_0211a1e4(0x19);
     func_0211a140(0x19, a0);
-    a0->mUnk_8c.mUnk_1a = 2;
+    a0->mStatus.mReactionOverride = 2;
 }

@@ -7,44 +7,44 @@
 #include "code_020142a4.h"
 
 static inline u16 func_ov003_02172e74_inline(s32 a0) {
-    struct Unk0214da84 *v1 = data_0214da84;
-    s32 v2 = v1->mUnk_00 * 0x10dcd + 1;
+    struct DogManager *v1 = gDogManager;
+    s32 v2 = v1->mRandomSeed * 0x10dcd + 1;
 
-    v1->mUnk_00 = v2;
+    v1->mRandomSeed = v2;
     return (u32) (a0 * (u16) v2) >> 0x10;
 }
 
-void func_ov003_02172e74(struct Unk0200cf88 *a0) {
+void func_ov003_02172e74(struct DogObject *a0) {
     s32 v1;
     u16 v4;
     struct Unk0200c0d8 *v7;
 
-    a0->mUnk_464 = a0->mUnk_464 + 1;
-    if (a0->mUnk_464 > 0x12c) {
-        v1 = a0->mUnk_93;
+    a0->mStep = a0->mStep + 1;
+    if (a0->mStep > 0x12c) {
+        v1 = a0->mLookMode;
         switch (v1) {
             case 0:
                 v4 = func_ov003_02172e74_inline(0x3c);
                 if (v4 != 0) {
                     if (v4 == 1) {
-                        a0->mUnk_93 = 5;
+                        a0->mLookMode = 5;
                     }
                 } else {
-                    a0->mUnk_93 = 3;
+                    a0->mLookMode = 3;
                 }
                 break;
             case 3:
                 if (func_ov003_02172e74_inline(0x64) == 0) {
-                    a0->mUnk_93 = 0;
+                    a0->mLookMode = 0;
                 }
                 break;
             case 5:
                 v7 = func_02044824();
                 if (v7 != 0) {
-                    func_0200c0d8(v7, &a0->mUnk_3b4);
+                    func_0200c0d8(v7, &a0->mLookTargetPos);
                 }
                 if (func_ov003_02172e74_inline(0x64) == 0) {
-                    a0->mUnk_93 = 0;
+                    a0->mLookMode = 0;
                 }
                 break;
         }

@@ -10,7 +10,7 @@
 #include "code_020c4be4.h"
 
 struct Unk0207d42cB;
-struct Unk021249c8;
+struct ItemObject;
 struct Unk0211a4d0U;
 struct Unk0211a4d0V;
 struct Unk0211a4d0W;
@@ -34,7 +34,7 @@ struct Unk0214b318B {
 };
 
 struct Unk0211a4d0U {
-    /* 0 */ struct Unk020c4238 *mUnk_00;
+    /* 0 */ struct ModelObject *mUnk_00;
     /* 4 */ u8 pad_04[0x8];
 };
 
@@ -85,6 +85,6 @@ struct Unk02131ad8 {
 extern const struct Unk02131814 data_02131814[];
 extern struct Unk0215a07c *data_0215a07c;
 
-void func_0211a140(s32 a0, struct Unk021249c8 *a1);
+void func_0211a140(s32 a0, struct ItemObject *a1);
 struct Unk0214a3d0 *func_0211a1e4(s32 a0);
 struct Unk02131b48 *func_0211a1f8(s32 a0, s32 a1, s32 a2);

@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-struct Unk020c4238;
+struct ModelObject;
 struct Unkov008_0215a444;
 
 struct Unk0207d42cB;

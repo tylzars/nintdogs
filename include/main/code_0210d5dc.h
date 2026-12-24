@@ -5,10 +5,10 @@
 #include "code_02006fd8.h"
 #include "code_02007de4.h"
 
-struct Unk0206ab00;
+struct Motion;
 struct Unk02081174;
-struct Unk0208ad24;
-struct Unk021249c8;
+struct SoundEmitter;
+struct ItemObject;
 struct Unk020ab798;
 struct Unk020ab798B;
 struct Unk0210e4acC;
@@ -33,14 +33,14 @@ struct Unk0215a054B {
 extern s16 data_0215a050;
 extern struct Unk0215a054B data_0215a054;
 
-void func_0210d5dc(struct Unk021249c8 *a0, Vec3 *a1);
+void func_0210d5dc(struct ItemObject *a0, Vec3 *a1);
 void func_0210d688(struct Unk020ab798 *a0, struct Unk020ab798B *a1);
-void func_0210d788(struct Unk021249c8 *a0, s32 a1);
-void func_0210d9e8(struct Unk021249c8 *a0);
+void func_0210d788(struct ItemObject *a0, s32 a1);
+void func_0210d9e8(struct ItemObject *a0);
 void func_0210dae0(struct Unk02081174 *a0);
-void func_0210db4c(struct Unk021249c8 *a0);
-void func_0210dbb4(struct Unk021249c8 *a0);
-void func_0210dd28(struct Unk021249c8 *a0);
-void func_0210dd34(struct Unk021249c8 *a0, s32 *a1);
-void func_0210ddd0(struct Unk021249c8 *a0);
-void func_0210de0c(struct Unk021249c8 *a0);
+void func_0210db4c(struct ItemObject *a0);
+void func_0210dbb4(struct ItemObject *a0);
+void func_0210dd28(struct ItemObject *a0);
+void func_0210dd34(struct ItemObject *a0, s32 *a1);
+void func_0210ddd0(struct ItemObject *a0);
+void func_0210de0c(struct ItemObject *a0);

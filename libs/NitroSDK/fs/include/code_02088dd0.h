@@ -121,8 +121,8 @@ void func_02089a24(s32 a0, void *a1);
 
 struct Unk0207d42cB;
 struct Unk02089ccc;
-struct Unk0208a2b4;
-struct Unk0208ad24;
+struct DogSoundEmitter;
+struct SoundEmitter;
 struct Unk021544dc;
 
 struct Unk021544dc {

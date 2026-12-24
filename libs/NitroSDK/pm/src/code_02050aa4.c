@@ -8,8 +8,8 @@
 static inline u16 func_02050cbc_inline(s32 a0) {
     s32 v1;
 
-    v1 = data_0214da84->mUnk_00 * 0x10dcd + 1;
-    data_0214da84->mUnk_00 = v1;
+    v1 = gDogManager->mRandomSeed * 0x10dcd + 1;
+    gDogManager->mRandomSeed = v1;
     return (u32) (a0 * (u16) v1) >> 0x10;
 }
 
@@ -17,19 +17,19 @@ static inline s32 func_02050cbc_inline2(s64 a0, s64 a1) {
     return (s32) ((a0 * a1 + 0x800) >> 12);
 }
 
-static inline s16 func_02050cbc_inline3(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1) {
+static inline s16 func_02050cbc_inline3(struct DogObject *a0, struct DogObject *a1) {
     Vec3 b0;
 
     func_02027658(a1, &b0);
-    if (func_02050cbc_inline2(b0.x - a0->mUnk_2a0.x, a0->mUnk_18c.x) +
-            func_02050cbc_inline2(b0.z - a0->mUnk_2a0.z, a0->mUnk_18c.z) <=
+    if (func_02050cbc_inline2(b0.x - a0->mPos.x, a0->mSideAxis.x) +
+            func_02050cbc_inline2(b0.z - a0->mPos.z, a0->mSideAxis.z) <=
         0) {
         return 1;
     }
     return 0;
 }
 
-s32 func_02050cbc(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1) {
+s32 func_02050cbc(struct DogObject *a0, struct DogObject *a1) {
     switch (func_0202daec(a0)) {
         case 1:
         case 2:
@@ -79,8 +79,8 @@ s32 func_02050cbc(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1) {
     return 0;
 }
 
-s32 func_02050bfc(struct Unk0200cf88 *a0) {
-    struct Unk0200cf88 *v1;
+s32 func_02050bfc(struct DogObject *a0) {
+    struct DogObject *v1;
     s32 v2;
 
     v1 = func_02036258(a0);

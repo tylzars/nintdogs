@@ -7,7 +7,7 @@
 #include "code_020a8a94.h"
 #include "code_020aa218.h"
 
-struct Unk021249c8;
+struct ItemObject;
 struct Unk020ab798;
 struct Unk020b114c;
 struct Unk020b114cB;
@@ -30,10 +30,10 @@ struct Unk020b1428Z {
     /* c */ s32 pad_0c[1];
 };
 
-void func_020b0e44(struct Unk021249c8 *a0, s32 a1);
-s32 func_020b0f74(struct Unk021249c8 *a0, s32 a1);
+void func_020b0e44(struct ItemObject *a0, s32 a1);
+s32 func_020b0f74(struct ItemObject *a0, s32 a1);
 void func_020b103c(struct Unk020c3b60 *a0, Vec3 *a1, s32 a2, s32 a3);
-void func_020b114c(struct Unk021249c8 *a0, struct Unk020b114c *a1, struct Unk020b114cB *a2, s32 a3, s32 a4, s32 a5);
+void func_020b114c(struct ItemObject *a0, struct Unk020b114c *a1, struct Unk020b114cB *a2, s32 a3, s32 a4, s32 a5);
 void func_020b1314(struct Unk020ac8bc *a0, struct Unk020b1314V *a1, s32 a2, s32 a3, s32 a4);
-void func_020b1428(struct Unk021249c8 *a0, struct Unk020b1428 *a1, s32 a2, s32 a3, s32 a4);
+void func_020b1428(struct ItemObject *a0, struct Unk020b1428 *a1, s32 a2, s32 a3, s32 a4);
 void func_020b15c0(struct Unk020ab798 *a0, Vec3 *a1, s32 a2);

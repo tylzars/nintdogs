@@ -42,39 +42,39 @@
 #include "screen_data_unpack.h"
 #include "code_02074848.h"
 
-void func_02117fac(struct Unk021249c8 *a0, struct Unk0207d42cB **a1) {
+void func_02117fac(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     func_020a7924(a0, 0x47);
     func_0211800c(a0, a1);
 }
 
-void func_02117f7c(struct Unk021249c8 *a0, struct Unk0207d42cB **a1) {
+void func_02117f7c(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     func_020a7924(a0, 0x48);
     func_0211800c(a0, a1);
 }
 
-void func_02117f4c(struct Unk021249c8 *a0, struct Unk0207d42cB **a1) {
+void func_02117f4c(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     func_020a7924(a0, 0x49);
     func_0211800c(a0, a1);
 }
 
-void func_02117f1c(struct Unk021249c8 *a0, struct Unk0207d42cB **a1) {
+void func_02117f1c(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     func_020a7924(a0, 0x4a);
     func_0211800c(a0, a1);
 }
 
-void func_02117f10(struct Unk021249c8 *a0) {
+void func_02117f10(struct ItemObject *a0) {
     func_020a7460(a0);
 }
 
-void func_02117eb4(struct Unk021249c8 *a0) {
+void func_02117eb4(struct ItemObject *a0) {
     s32 v1;
 
-    v1 = a0->mUnk_8c.mUnk_04;
+    v1 = a0->mStatus.mState;
     switch (v1) {
         default:
             if (v1 == 3) {
-                a0->mUnk_8c.mUnk_1a = 1;
-                a0->mUnk_8c.mUnk_1c = 0;
+                a0->mStatus.mReactionOverride = 1;
+                a0->mStatus.mMoveLevel = 0;
             }
             return;
         case 0:
@@ -86,14 +86,14 @@ void func_02117eb4(struct Unk021249c8 *a0) {
     }
 }
 
-void func_02117e08(struct Unk021249c8 *a0) {
+void func_02117e08(struct ItemObject *a0) {
     struct Unk02117e08 *v1;
     s32 v2;
     s32 v4;
     s32 v7;
     s32 v8;
 
-    v1 = a0->mUnk_214;
+    v1 = a0->mWork;
     v2 = v1->mUnk_0c->mUnk_04;
     v4 = v2 * FX_Div(v1->mUnk_00, 0x100000);
     if (v4 >= v1->mUnk_10->mUnk_04 << 0xc) {
@@ -110,7 +110,7 @@ void func_02117e08(struct Unk021249c8 *a0) {
     if (v8 < -0x80000) {
         v8 += 0x100000;
     }
-    func_0208b3dc(&a0->mUnk_190, 0, v8 >> 5);
+    func_0208b3dc(&a0->mSound, 0, v8 >> 5);
     v1->mUnk_04 = v1->mUnk_00;
 }
 
@@ -120,14 +120,14 @@ static inline void func_02117c60_inline(Vec3 *a0, s64 a1) {
     }
 }
 
-void func_02117c60(struct Unk021249c8 *a0, MtxFx43 *a1) {
+void func_02117c60(struct ItemObject *a0, MtxFx43 *a1) {
     Vec3 b0;
     Vec3 b12;
     Vec3 b24;
     Vec3 b36;
     s64 v1;
 
-    func_02044980(a0->mUnk_8c.mUnk_10);
+    func_02044980(a0->mStatus.mUnk_10);
     b0.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
     b0.y = NNS_G3dGlb.mCameraMtx.mRows[1].x;
     b0.z = NNS_G3dGlb.mCameraMtx.mRows[2].x;
@@ -177,7 +177,7 @@ static inline s32 func_02117af4_inline2(struct Unk02117e08 *a0) {
     return FX_Atan2Idx(v2, v1);
 }
 
-void func_02117af4(struct Unk021249c8 *a0) {
+void func_02117af4(struct ItemObject *a0) {
     struct Unk02117e08 *v1;
     struct Unk0203b934_108 *v2;
     Vec3 b0;
@@ -185,19 +185,19 @@ void func_02117af4(struct Unk021249c8 *a0) {
     Vec3 b24;
     Vec3 b36;
 
-    v2 = func_02044980(a0->mUnk_8c.mUnk_10);
-    v1 = a0->mUnk_214;
-    func_02044980(a0->mUnk_8c.mUnk_10);
+    v2 = func_02044980(a0->mStatus.mUnk_10);
+    v1 = a0->mWork;
+    func_02044980(a0->mStatus.mUnk_10);
     b0 = data_02159e94->mUnk_1c->mUnk_00.mUnk_48;
     func_02117af4_inline(&b12, NNS_G3dGlb.mCameraMtx.mRows[0].x, NNS_G3dGlb.mCameraMtx.mRows[1].x,
                          NNS_G3dGlb.mCameraMtx.mRows[2].x);
     func_02117af4_inline(&b24, NNS_G3dGlb.mCameraMtx.mRows[0].y, NNS_G3dGlb.mCameraMtx.mRows[1].y,
                          NNS_G3dGlb.mCameraMtx.mRows[2].y);
     b36 = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
-    func_01ff832c(0x4000, &b0, &b36, &a0->mUnk_b0.mUnk_0c);
-    func_01ff832c(-0x171, &b12, &a0->mUnk_b0.mUnk_0c, &a0->mUnk_b0.mUnk_0c);
-    func_01ff832c(0x28f, &b24, &a0->mUnk_b0.mUnk_0c, &a0->mUnk_b0.mUnk_0c);
-    func_02117c60(a0, &a0->mUnk_b0.mUnk_18);
+    func_01ff832c(0x4000, &b0, &b36, &a0->mMotion.mPos);
+    func_01ff832c(-0x171, &b12, &a0->mMotion.mPos, &a0->mMotion.mPos);
+    func_01ff832c(0x28f, &b24, &a0->mMotion.mPos, &a0->mMotion.mPos);
+    func_02117c60(a0, &a0->mMotion.mRotation);
     if (v2 == 0) {
         return;
     }
@@ -205,11 +205,11 @@ void func_02117af4(struct Unk021249c8 *a0) {
         return;
     }
     func_020afbf4(a0);
-    func_02044980(a0->mUnk_8c.mUnk_10);
-    v1->mUnk_08 = func_02117af4_inline2(a0->mUnk_214);
+    func_02044980(a0->mStatus.mUnk_10);
+    v1->mUnk_08 = func_02117af4_inline2(a0->mWork);
 }
 
-void func_02117908(struct Unk021249c8 *a0) {
+void func_02117908(struct ItemObject *a0) {
     struct Unk02117e08 *v1;
     struct Unk0203b934_108 *v2;
     s32 v23;
@@ -219,25 +219,25 @@ void func_02117908(struct Unk021249c8 *a0) {
     Vec3 b24;
     Vec3 b36;
 
-    v2 = func_02044980(a0->mUnk_8c.mUnk_10);
-    v1 = a0->mUnk_214;
-    func_02044980(a0->mUnk_8c.mUnk_10);
+    v2 = func_02044980(a0->mStatus.mUnk_10);
+    v1 = a0->mWork;
+    func_02044980(a0->mStatus.mUnk_10);
     b0 = data_02159e94->mUnk_1c->mUnk_00.mUnk_48;
     func_02117af4_inline(&b12, NNS_G3dGlb.mCameraMtx.mRows[0].x, NNS_G3dGlb.mCameraMtx.mRows[1].x,
                          NNS_G3dGlb.mCameraMtx.mRows[2].x);
     func_02117af4_inline(&b24, NNS_G3dGlb.mCameraMtx.mRows[0].y, NNS_G3dGlb.mCameraMtx.mRows[1].y,
                          NNS_G3dGlb.mCameraMtx.mRows[2].y);
     b36 = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
-    func_01ff832c(0x4000, &b0, &b36, &a0->mUnk_b0.mUnk_0c);
-    func_01ff832c(-0x171, &b12, &a0->mUnk_b0.mUnk_0c, &a0->mUnk_b0.mUnk_0c);
-    func_01ff832c(0x28f, &b24, &a0->mUnk_b0.mUnk_0c, &a0->mUnk_b0.mUnk_0c);
-    func_02117c60(a0, &a0->mUnk_b0.mUnk_18);
+    func_01ff832c(0x4000, &b0, &b36, &a0->mMotion.mPos);
+    func_01ff832c(-0x171, &b12, &a0->mMotion.mPos, &a0->mMotion.mPos);
+    func_01ff832c(0x28f, &b24, &a0->mMotion.mPos, &a0->mMotion.mPos);
+    func_02117c60(a0, &a0->mMotion.mRotation);
     if (v2 == 0) {
         return;
     }
     if ((data_02159e94->mUnk_82.mUnk_02 & 1) != 0) {
-        func_02044980(a0->mUnk_8c.mUnk_10);
-        v23 = func_02117af4_inline2(a0->mUnk_214);
+        func_02044980(a0->mStatus.mUnk_10);
+        v23 = func_02117af4_inline2(a0->mWork);
         v24 = v23 - v1->mUnk_08;
         if (v24 > 0x8000) {
             if (v24 < 0xe000) {
@@ -264,10 +264,10 @@ void func_02117908(struct Unk021249c8 *a0) {
     }
 }
 
-void func_021178b0(struct Unk021249c8 *a0) {
+void func_021178b0(struct ItemObject *a0) {
     s32 v1;
 
-    v1 = a0->mUnk_8c.mUnk_04;
+    v1 = a0->mStatus.mState;
     if (v1 == 0) {
         return;
     }
@@ -283,6 +283,6 @@ void func_021178b0(struct Unk021249c8 *a0) {
     }
 }
 
-void func_0211789c(struct Unk021249c8 *a0) {
-    func_0208ad24(&a0->mUnk_190, 0);
+void func_0211789c(struct ItemObject *a0) {
+    func_0208ad24(&a0->mSound, 0);
 }

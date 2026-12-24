@@ -39,7 +39,7 @@
 
 s32 data_02156f7c;
 
-void func_020c3f1c(struct Unk021249c8 *a0) {
+void func_020c3f1c(struct ItemObject *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -51,20 +51,20 @@ void func_020c3f1c(struct Unk021249c8 *a0) {
     Vec3 b12;
     Vec3 b24;
 
-    v1 = a0->mUnk_8c.mUnk_04;
+    v1 = a0->mStatus.mState;
     switch (v1) {
         case 0:
             func_020a7460(a0);
             return;
         case 1:
-            v2 = a0->mUnk_b0.mUnk_18.mRows[0].z;
-            v3 = a0->mUnk_b0.mUnk_18.mRows[0].y;
-            b0.x = a0->mUnk_b0.mUnk_18.mRows[0].x;
+            v2 = a0->mMotion.mRotation.mRows[0].z;
+            v3 = a0->mMotion.mRotation.mRows[0].y;
+            b0.x = a0->mMotion.mRotation.mRows[0].x;
             b0.y = v3;
             b0.z = v2;
-            v4 = a0->mUnk_b0.mUnk_18.mRows[1].z;
-            v5 = a0->mUnk_b0.mUnk_18.mRows[1].y;
-            b12.x = a0->mUnk_b0.mUnk_18.mRows[1].x;
+            v4 = a0->mMotion.mRotation.mRows[1].z;
+            v5 = a0->mMotion.mRotation.mRows[1].y;
+            b12.x = a0->mMotion.mRotation.mRows[1].x;
             b12.y = v5;
             b12.z = v4;
             VEC_CrossProduct(&b0, &b12, &b24);
@@ -73,21 +73,21 @@ void func_020c3f1c(struct Unk021249c8 *a0) {
             v7 = &b24;
             func_02006a20(v7, v7);
             VEC_CrossProduct(&b24, &b0, &b12);
-            a0->mUnk_b0.mUnk_18.mRows[0].x = b0.x;
-            a0->mUnk_b0.mUnk_18.mRows[0].y = b0.y;
-            a0->mUnk_b0.mUnk_18.mRows[0].z = b0.z;
-            a0->mUnk_b0.mUnk_18.mRows[1].x = b12.x;
-            a0->mUnk_b0.mUnk_18.mRows[1].y = b12.y;
-            a0->mUnk_b0.mUnk_18.mRows[1].z = b12.z;
-            a0->mUnk_b0.mUnk_18.mRows[2].x = b24.x;
-            a0->mUnk_b0.mUnk_18.mRows[2].y = b24.y;
-            a0->mUnk_b0.mUnk_18.mRows[2].z = b24.z;
+            a0->mMotion.mRotation.mRows[0].x = b0.x;
+            a0->mMotion.mRotation.mRows[0].y = b0.y;
+            a0->mMotion.mRotation.mRows[0].z = b0.z;
+            a0->mMotion.mRotation.mRows[1].x = b12.x;
+            a0->mMotion.mRotation.mRows[1].y = b12.y;
+            a0->mMotion.mRotation.mRows[1].z = b12.z;
+            a0->mMotion.mRotation.mRows[2].x = b24.x;
+            a0->mMotion.mRotation.mRows[2].y = b24.y;
+            a0->mMotion.mRotation.mRows[2].z = b24.z;
             return;
         case 2:
             func_020c4038(a0);
             return;
         case 3:
-            a0->mUnk_8c.mUnk_1c = 0;
+            a0->mStatus.mMoveLevel = 0;
             return;
         default:
             return;
@@ -105,18 +105,18 @@ static inline void func_020c3b7c_inline(s32 a0, Vec3 *a1) {
     func_0208129c(v1 ? v1->mUnk_00 : 0, a0, a1);
 }
 
-void func_020c3b7c(struct Unk021249c8 *a0, struct Unk020b114c *a1, struct Unk020b114cB *a2) {
+void func_020c3b7c(struct ItemObject *a0, struct Unk020b114c *a1, struct Unk020b114cB *a2) {
     struct Unk020c3b7c *v1;
     s32 v2;
     Vec3 b8;
     u8 b20[16];
 
-    v1 = a0->mUnk_214;
-    if (a0->mUnk_b0.mUnk_00.y < data_02156f7c) {
-        b8 = a0->mUnk_b0.mUnk_0c;
+    v1 = a0->mWork;
+    if (a0->mMotion.mVelocity.y < data_02156f7c) {
+        b8 = a0->mMotion.mPos;
         b8.y = 0;
-        func_020dc1f4(a0->mUnk_8c.mUnk_08);
-        switch (a0->mUnk_8c.mUnk_08) {
+        func_020dc1f4(a0->mStatus.mKind);
+        switch (a0->mStatus.mKind) {
             case 0x1d:
                 func_020c3b7c_inline(0x51, &b8);
                 func_020c3b7c_inline(0x50, &b8);
@@ -160,10 +160,10 @@ void func_020c3b7c(struct Unk021249c8 *a0, struct Unk020b114c *a1, struct Unk020
                 func_020c3b7c_inline(0x58, &b8);
                 break;
         }
-        func_020c9bf0(func_020a5fcc(), &a0->mUnk_b0.mUnk_0c, (Vec3 *) b20);
-        v2 = a0->mUnk_b0.mUnk_00.y;
-        func_0208b8ac(&a0->mUnk_190, 6, v2 > 0 ? v2 : -v2, b20);
-        func_0208b81c(&a0->mUnk_190, (s16) v1->mUnk_08, b20);
+        func_020c9bf0(func_020a5fcc(), &a0->mMotion.mPos, (Vec3 *) b20);
+        v2 = a0->mMotion.mVelocity.y;
+        func_0208b8ac(&a0->mSound, 6, v2 > 0 ? v2 : -v2, b20);
+        func_0208b81c(&a0->mSound, (s16) v1->mUnk_08, b20);
         func_020ceeac(v1->mUnk_04);
         func_020afc54(a0);
     } else {

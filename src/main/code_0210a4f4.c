@@ -217,7 +217,7 @@ static inline u16 func_0210a860_inline(u16 a0) {
     return (u32) (a0 * (u16) v1) >> 0x10;
 }
 
-void func_0210ac00(struct Unk0210ac00 *a0, s32 a1, struct Unk0200cf88 *a2) {
+void func_0210ac00(struct Unk0210ac00 *a0, s32 a1, struct DogObject *a2) {
     u16 v1;
     struct Unk0210a860 *v2;
     s32 v4;

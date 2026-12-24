@@ -163,7 +163,7 @@ void func_02102100(s32 a0) {
     func_02102c14(3, 0x21, v2);
     func_02102c14(1, 0x21, v3);
     v4 = 0x22;
-    if (data_0214da84) {
+    if (gDogManager) {
         v5 = func_02044958();
         if (v5 < 0) {
             if (func_020a6468() != 0) {

@@ -22,9 +22,9 @@ void func_020dcb40(struct Unk0203b934_108 *a0);
 struct Unk020ff4d4Y *func_020dcbd0(s32 a0);
 struct Unk0203b934_108 **func_020dcbdc(void);
 
-struct Unk021249c8;
+struct ItemObject;
 
-struct Unk021249c8 *func_020dcbf0(void *a0, s32 a1);
+struct ItemObject *func_020dcbf0(void *a0, s32 a1);
 
 void func_020dd924(struct Unk0203b934_108 *a0);
 

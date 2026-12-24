@@ -27,107 +27,107 @@ const u16 data_021317bc[4][4] = {{0x14a5, 0x398c, 0x199a, 0x199a},
                                  {0x14a5, 0x398c, 0x43c4, 0x26a6},
                                  {0x73de, 0x5f18, 0x2a9e, 0x3efc}};
 
-void func_021172dc(struct Unk021249c8 *a0, struct Unk0207d42cB **a1) {
+void func_021172dc(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     func_020a7924(a0, 0x50);
     func_02117310(a0, a1, 0);
 }
 
-void func_021172a8(struct Unk021249c8 *a0, struct Unk0207d42cB **a1) {
+void func_021172a8(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     func_020a7924(a0, 0x51);
     func_02117310(a0, a1, 0);
 }
 
-void func_02117274(struct Unk021249c8 *a0, struct Unk0207d42cB **a1) {
+void func_02117274(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     func_020a7924(a0, 0x52);
     func_02117310(a0, a1, 0);
 }
 
-void func_02117240(struct Unk021249c8 *a0, struct Unk0207d42cB **a1) {
+void func_02117240(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     func_020a7924(a0, 0x53);
     func_02117310(a0, a1, 0);
 }
 
-void func_0211720c(struct Unk021249c8 *a0, struct Unk0207d42cB **a1) {
+void func_0211720c(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     func_020a7924(a0, 0x54);
     func_02117310(a0, a1, 0);
 }
 
-void func_021171d8(struct Unk021249c8 *a0, struct Unk0207d42cB **a1) {
+void func_021171d8(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     func_020a7924(a0, 0x55);
     func_02117310(a0, a1, 1);
 }
 
-void func_021171a4(struct Unk021249c8 *a0, struct Unk0207d42cB **a1) {
+void func_021171a4(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     func_020a7924(a0, 0x56);
     func_02117310(a0, a1, 1);
 }
 
-void func_02117170(struct Unk021249c8 *a0, struct Unk0207d42cB **a1) {
+void func_02117170(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     func_020a7924(a0, 0x57);
     func_02117310(a0, a1, 1);
 }
 
-void func_0211713c(struct Unk021249c8 *a0, struct Unk0207d42cB **a1) {
+void func_0211713c(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     func_020a7924(a0, 0x58);
     func_02117310(a0, a1, 1);
 }
 
-void func_02117108(struct Unk021249c8 *a0, struct Unk0207d42cB **a1) {
+void func_02117108(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     func_020a7924(a0, 0x59);
     func_02117310(a0, a1, 1);
 }
 
-void func_021170d4(struct Unk021249c8 *a0, struct Unk0207d42cB **a1) {
+void func_021170d4(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     func_020a7924(a0, 0x5a);
     func_02117310(a0, a1, 1);
 }
 
-void func_021170a0(struct Unk021249c8 *a0, struct Unk0207d42cB **a1) {
+void func_021170a0(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     func_020a7924(a0, 0x5b);
     func_02117310(a0, a1, 2);
 }
 
-void func_0211706c(struct Unk021249c8 *a0, struct Unk0207d42cB **a1) {
+void func_0211706c(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     func_020a7924(a0, 0x5c);
     func_02117310(a0, a1, 2);
 }
 
-void func_02117038(struct Unk021249c8 *a0, struct Unk0207d42cB **a1) {
+void func_02117038(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     func_020a7924(a0, 0x5d);
     func_02117310(a0, a1, 2);
 }
 
-void func_02117004(struct Unk021249c8 *a0, struct Unk0207d42cB **a1) {
+void func_02117004(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     func_020a7924(a0, 0x5e);
     func_02117310(a0, a1, 2);
 }
 
-void func_02116fd0(struct Unk021249c8 *a0, struct Unk0207d42cB **a1) {
+void func_02116fd0(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     func_020a7924(a0, 0x5f);
     func_02117310(a0, a1, 2);
 }
 
-void func_02116f9c(struct Unk021249c8 *a0, struct Unk0207d42cB **a1) {
+void func_02116f9c(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     func_020a7924(a0, 0x60);
     func_02117310(a0, a1, 2);
 }
 
-void func_02116f68(struct Unk021249c8 *a0, struct Unk0207d42cB **a1) {
+void func_02116f68(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     func_020a7924(a0, 0x61);
     func_02117310(a0, a1, 2);
 }
 
-void func_02116f34(struct Unk021249c8 *a0, struct Unk0207d42cB **a1) {
+void func_02116f34(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     func_020a7924(a0, 0x62);
     func_02117310(a0, a1, 2);
 }
 
-void func_02116f00(struct Unk021249c8 *a0, struct Unk0207d42cB **a1) {
+void func_02116f00(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     func_020a7924(a0, 0x63);
     func_02117310(a0, a1, 2);
 }
 
-void func_02116ecc(struct Unk021249c8 *a0, struct Unk0207d42cB **a1) {
+void func_02116ecc(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     func_020a7924(a0, 0x64);
     func_02117310(a0, a1, 3);
 }
@@ -136,7 +136,7 @@ void func_02116ec8(void) {}
 
 void func_02116ec4(void) {}
 
-void func_02116d70(struct Unk021249c8 *a0) {
+void func_02116d70(struct ItemObject *a0) {
     struct Unk02116be0 *v1;
     u32 v2;
     s32 v3;
@@ -144,7 +144,7 @@ void func_02116d70(struct Unk021249c8 *a0) {
     s32 v5;
     s32 v6;
 
-    v1 = a0->mUnk_214;
+    v1 = a0->mWork;
     v2 = v1->mUnk_1c;
     if (v2 >= 0xeef && v2 <= 0x20b6) {
         v3 = v1->mUnk_06;
@@ -170,7 +170,7 @@ void func_02116d70(struct Unk021249c8 *a0) {
                 }
             }
             if (v1->mUnk_54 != 0) {
-                func_0208cdac(a0->mUnk_8c.mUnk_08, (s16) v5);
+                func_0208cdac(a0->mStatus.mKind, (s16) v5);
                 return;
             }
             func_02088fdc((s16) v5);
@@ -190,14 +190,14 @@ void func_02116d70(struct Unk021249c8 *a0) {
     func_02088f38();
 }
 
-void func_02116be0(struct Unk021249c8 *a0) {
+void func_02116be0(struct ItemObject *a0) {
     struct Unk02116be0 *v1;
     s32 v2;
 
     if (func_020f9c7c() == 0) {
         return;
     }
-    v1 = a0->mUnk_214;
+    v1 = a0->mWork;
     func_020afbf4(a0);
     v2 = GetLayoutObjDataSize(v1->mUnk_68);
     NNS_GfdRegisterNewVramTransferTask(0x23, 0, GetLayoutObjData(v1->mUnk_68), v2);

@@ -91,20 +91,20 @@ struct Unk02159e2c *func_ov020_0215a2bc(struct Unk0207d42cB **a0) {
     func_ov004_0216c85c(a0);
     func_020ca2ec();
     func_020c9154(&b0);
-    b0.mUnk_04 = (struct Unk020ca574 * (*) ()) func_ov020_0215a468;
+    b0.mUnk_04 = (struct ObjectNode * (*) ()) func_ov020_0215a468;
     v3 = func_020c90bc(a0, &b0);
     v4 = func_020ca5d4(v3, 0);
     func_020ca4f4(v4, func_020caa6c(a0, 0x88, v2));
     v5 = func_020caa6c(a0, 0x8c, v1);
     v5->mUnk_88 = 0;
     data_ov020_0215a600->mUnk_04 = v5;
-    func_020ca4f4(v4, &v5->mUnk_00.mUnk_00);
+    func_020ca4f4(v4, &v5->mUnk_00.mNode);
     func_020ca750(&v5->mUnk_00, 0x2108);
     func_020ca9b8(&v5->mUnk_00, a0, 1);
     func_020ca970(&v5->mUnk_00, a0, 1);
     func_020ca7b8(&v5->mUnk_00, func_020c6ea0(data_ov020_0215a5e0));
-    v5->mUnk_00.mUnk_7c->mUnk_00 = 0;
-    func_020ca4b0(&v5->mUnk_00.mUnk_00, func_ov020_0215a45c);
+    v5->mUnk_00.mNsbtpAnims->mUnk_00 = 0;
+    func_020ca4b0(&v5->mUnk_00.mNode, func_ov020_0215a45c);
     func_ov004_0216c840(v3);
     return v3;
 }

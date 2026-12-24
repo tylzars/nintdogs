@@ -8,15 +8,15 @@
 #include "itcm/code_01ffab98.h"
 #include "main/code_020554bc.h"
 
-void func_0204d40c(struct Unk0200cf88 *a0) {
-    struct Unk0214da84 *v1;
+void func_0204d40c(struct DogObject *a0) {
+    struct DogManager *v1;
     s32 v2;
     u16 v3;
 
-    v1 = data_0214da84;
-    v2 = v1->mUnk_00 * 0x10dcd + 1;
+    v1 = gDogManager;
+    v2 = v1->mRandomSeed * 0x10dcd + 1;
     v3 = (u32) (v2 << 0x10) >> 0x1d;
-    v1->mUnk_00 = v2;
+    v1->mRandomSeed = v2;
     switch (v3) {
         case 0:
             func_0203e5ac(a0, 0, 0x17f);
@@ -69,16 +69,16 @@ void func_0204d40c(struct Unk0200cf88 *a0) {
 }
 
 static inline u16 func_0204cfa8_inline(s32 a0) {
-    struct Unk0214da84 *v1;
+    struct DogManager *v1;
     s32 v2;
 
-    v1 = data_0214da84;
-    v2 = v1->mUnk_00 * 0x10dcd + 1;
-    v1->mUnk_00 = v2;
+    v1 = gDogManager;
+    v2 = v1->mRandomSeed * 0x10dcd + 1;
+    v1->mRandomSeed = v2;
     return (u32) ((u16) v2 * a0) >> 0x10;
 }
 
-s32 func_0204cfa8(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1) {
+s32 func_0204cfa8(struct DogObject *a0, struct DogObject *a1) {
     s32 v1;
     s32 v4;
     s32 v5;
@@ -91,8 +91,8 @@ s32 func_0204cfa8(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1) {
         switch (v1) {
             default:
                 func_02039128(a0);
-                func_02027644(a1, &a0->mUnk_278);
-                a0->mUnk_3b4 = a0->mUnk_278;
+                func_02027644(a1, &a0->mFaceTargetPos);
+                a0->mLookTargetPos = a0->mFaceTargetPos;
                 if (func_02035424(a0, 0xd) != 0) {
                     func_02037130(a0, 0x300);
                 }
@@ -103,15 +103,15 @@ s32 func_0204cfa8(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1) {
             case 1:
             case 2:
             case 9:
-                func_02027644(a1, &a0->mUnk_3b4);
+                func_02027644(a1, &a0->mLookTargetPos);
                 if (func_0204cfa8_inline(0x50) == 0) {
                     func_0204d40c(a0);
                 }
                 return 1;
             case 3:
                 func_02039128(a0);
-                func_02027644(a1, &a0->mUnk_278);
-                a0->mUnk_3b4 = a0->mUnk_278;
+                func_02027644(a1, &a0->mFaceTargetPos);
+                a0->mLookTargetPos = a0->mFaceTargetPos;
                 if (func_02035450(a0, 0x14) != 0 && func_02035424(a0, 0x28) != 0) {
                     func_02037130(a0, 0x300);
                 }
@@ -122,13 +122,13 @@ s32 func_0204cfa8(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1) {
             case 4:
             case 5:
                 func_02039128(a0);
-                func_02027644(a1, &a0->mUnk_278);
-                a0->mUnk_3b4 = a0->mUnk_278;
+                func_02027644(a1, &a0->mFaceTargetPos);
+                a0->mLookTargetPos = a0->mFaceTargetPos;
                 func_02037130(a0, 0x300);
                 if (func_0203547c(a0, 8) != 0) {
                     v4 = func_02028114(a0);
-                    a0->mUnk_25c = MUL_FIXED12_ROUNDED(v4, -0x31);
-                    a0->mUnk_260.y = a0->mUnk_25c * -5;
+                    a0->mGravity = MUL_FIXED12_ROUNDED(v4, -0x31);
+                    a0->mVelocity.y = a0->mGravity * -5;
                 }
                 if (a0->mUnk_46c == 4) {
                     v5 = func_02028114(a0);
@@ -143,8 +143,8 @@ s32 func_0204cfa8(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1) {
                 return 0;
             case 6:
                 func_02039128(a0);
-                func_02027644(a1, &a0->mUnk_278);
-                a0->mUnk_3b4 = a0->mUnk_278;
+                func_02027644(a1, &a0->mFaceTargetPos);
+                a0->mLookTargetPos = a0->mFaceTargetPos;
                 if (func_02035450(a0, 3) != 0) {
                     func_02037130(a0, 0x300);
                 }
@@ -155,8 +155,8 @@ s32 func_0204cfa8(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1) {
             case 7:
             case 8:
                 func_02039128(a0);
-                func_02027644(a1, &a0->mUnk_278);
-                a0->mUnk_3b4 = a0->mUnk_278;
+                func_02027644(a1, &a0->mFaceTargetPos);
+                a0->mLookTargetPos = a0->mFaceTargetPos;
                 if (func_02035450(a0, 3) != 0) {
                     func_02037130(a0, 0x300);
                 }
@@ -176,7 +176,7 @@ s32 func_0204cfa8(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1) {
     return 0;
 }
 
-void func_0204cd9c(struct Unk0200cf88 *a0, void *a1) {
+void func_0204cd9c(struct DogObject *a0, void *a1) {
     s32 v1;
     s32 *v2;
     s32 v3;
@@ -185,14 +185,14 @@ void func_0204cd9c(struct Unk0200cf88 *a0, void *a1) {
     if (a1 == 0) {
         return;
     }
-    v1 = a0->mUnk_464;
+    v1 = a0->mStep;
     switch (v1) {
         default:
             func_02039128(a0);
-            func_02027644(a1, &a0->mUnk_278);
-            a0->mUnk_3b4 = a0->mUnk_278;
+            func_02027644(a1, &a0->mFaceTargetPos);
+            a0->mLookTargetPos = a0->mFaceTargetPos;
             func_02037130(a0, 0x300);
-            v2 = &data_0214da84->mUnk_00;
+            v2 = &gDogManager->mRandomSeed;
             v3 = *v2 * 0x10dcd + 1;
             *v2 = v3;
             v4 = (u32) ((u16) v3 * 0xa) >> 0x10;
@@ -201,18 +201,18 @@ void func_0204cd9c(struct Unk0200cf88 *a0, void *a1) {
                     return;
                 case 0:
                     func_0203e5ac(a0, 0, 0xa7);
-                    a0->mUnk_464 = 1;
+                    a0->mStep = 1;
                     return;
                 case 1:
                     func_0203e5ac(a0, 0, 0xa8);
-                    a0->mUnk_464 = 2;
+                    a0->mStep = 2;
                     return;
             }
             break;
         case 1:
             func_02039128(a0);
-            func_02027644(a1, &a0->mUnk_278);
-            a0->mUnk_3b4 = a0->mUnk_278;
+            func_02027644(a1, &a0->mFaceTargetPos);
+            a0->mLookTargetPos = a0->mFaceTargetPos;
             if (func_02035424(a0, 0x1a) != 0) {
                 func_02037130(a0, 0x300);
             }
@@ -220,13 +220,13 @@ void func_0204cd9c(struct Unk0200cf88 *a0, void *a1) {
                 return;
             }
             func_0203e5ac(a0, 0, 8);
-            a0->mUnk_464 = 0;
+            a0->mStep = 0;
             a0->mUnk_468 = a0->mUnk_468 + 1;
             return;
         case 2:
             func_02039128(a0);
-            func_02027644(a1, &a0->mUnk_278);
-            a0->mUnk_3b4 = a0->mUnk_278;
+            func_02027644(a1, &a0->mFaceTargetPos);
+            a0->mLookTargetPos = a0->mFaceTargetPos;
             if (func_02035424(a0, 0x12) != 0) {
                 func_02037130(a0, 0x300);
             }
@@ -234,13 +234,13 @@ void func_0204cd9c(struct Unk0200cf88 *a0, void *a1) {
                 return;
             }
             func_0203e5ac(a0, 0, 8);
-            a0->mUnk_464 = 0;
+            a0->mStep = 0;
             a0->mUnk_468 = a0->mUnk_468 + 1;
             return;
     }
 }
 
-s32 func_0204cc30(struct Unk0200cf88 *a0) {
+s32 func_0204cc30(struct DogObject *a0) {
     u32 v1;
     s32 v2;
     s32 v3;
@@ -248,16 +248,16 @@ s32 func_0204cc30(struct Unk0200cf88 *a0) {
     s32 v7;
     s32 v8;
 
-    v1 = a0->mUnk_fc;
-    if (v1 > 0xa && v1 < 0x1e && (v2 = a0->mUnk_152[0]) >= 0x14 && v2 <= 0x16 &&
-        ((v3 = a0->mUnk_ee) < 0x25e || v3 > 0x25f)) {
+    v1 = a0->mStateFrames;
+    if (v1 > 0xa && v1 < 0x1e && (v2 = a0->mNextAnimIds[0]) >= 0x14 && v2 <= 0x16 &&
+        ((v3 = a0->mPrevState) < 0x25e || v3 > 0x25f)) {
         if (func_0204cfa8_inline(0x78) == 0) {
             func_0203e5e8(a0, 0x25e);
             return 1;
         }
     }
-    if (a0->mUnk_fc > 0x64 && (v6 = a0->mUnk_152[0]) >= 0x14 && v6 <= 0x16 && (v7 = a0->mUnk_a1) >= 1 && v7 <= 2 &&
-        (v8 = a0->mUnk_468) >= 3 && v8 <= 4) {
+    if (a0->mStateFrames > 0x64 && (v6 = a0->mNextAnimIds[0]) >= 0x14 && v6 <= 0x16 && (v7 = a0->mUnk_a1) >= 1 &&
+        v7 <= 2 && (v8 = a0->mUnk_468) >= 3 && v8 <= 4) {
         if (func_0204cfa8_inline(6) == 0) {
             func_0203e5e8(a0, 0x25f);
             return 1;
@@ -281,25 +281,25 @@ static inline s32 func_0204c904_inline2(s32 a0) {
     return 0;
 }
 
-static inline s32 func_0204c904_inline3(struct Unk0200cf88 *a0) {
+static inline s32 func_0204c904_inline3(struct DogObject *a0) {
     s32 v1;
 
-    v1 = a0->mUnk_ea;
+    v1 = a0->mState;
     if (func_0204c904_inline(v1)) {
         return 1;
     }
     if (func_0204c904_inline2(v1)) {
-        if (func_0204c904_inline(a0->mUnk_ee)) {
+        if (func_0204c904_inline(a0->mPrevState)) {
             return 1;
         }
     }
     return 0;
 }
 
-void func_0204c904(struct Unk0200cf88 *a0, s32 a1) {
+void func_0204c904(struct DogObject *a0, s32 a1) {
     s32 v1;
     s32 v2;
-    struct Unk0200cf88 *v3;
+    struct DogObject *v3;
     s32 v4;
     void *v17;
     Vec3 b0;
@@ -308,8 +308,8 @@ void func_0204c904(struct Unk0200cf88 *a0, s32 a1) {
     v2 = -1;
     v3 = func_02036258(a0);
     if (v3) {
-        func_02027644(v3, &a0->mUnk_26c);
-        a0->mUnk_3b4 = a0->mUnk_26c;
+        func_02027644(v3, &a0->mMoveTargetPos);
+        a0->mLookTargetPos = a0->mMoveTargetPos;
         func_0203910c(a0);
         v4 = func_02037130(a0, 0x302);
         v1 = func_0203260c(a0);
@@ -341,7 +341,7 @@ void func_0204c904(struct Unk0200cf88 *a0, s32 a1) {
     if (func_0204e4c4(a0, a1) != 0) {
         return;
     }
-    if (func_0204c904_inline3(v3) == 0 || a0->mUnk_fc <= 0x12c ||
+    if (func_0204c904_inline3(v3) == 0 || a0->mStateFrames <= 0x12c ||
         (v4 >= func_02028114(a0) && func_0203278c(a0, func_020276f8(v3)) == 0)) {
         if (func_0204c904_inline3(v3) != 0) {
             return;

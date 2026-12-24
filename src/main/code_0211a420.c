@@ -159,8 +159,8 @@ void func_0211a864(void) {
     Vec3 *v11;
     Vec3 *v12;
     struct Unk0215a07c *v13;
-    struct Unk020c4238 *v14;
-    struct Unk020c4238 *v15;
+    struct ModelObject *v14;
+    struct ModelObject *v15;
     MtxFx43 b0;
     MtxFx43 b48;
     MtxFx43 b96;
@@ -170,7 +170,7 @@ void func_0211a864(void) {
 
     v1 = data_0214d5fc.mUnk_02;
     v2 = 0;
-    v3 = &data_0215a07c->mUnk_00->mUnk_3c;
+    v3 = &data_0215a07c->mUnk_00->mModelMtx;
     v4 = 0x80;
     if ((u16) (v1 & 0x40) != 0 || (u16) (v1 & 0x400) != 0) {
         v2 = 0x200;
@@ -221,10 +221,10 @@ void func_0211a864(void) {
     v13 = data_0215a07c;
     if (v13->mUnk_04 != 0) {
         v14 = v13->mUnk_00;
-        v14->mUnk_20 = v14->mUnk_20 & ~1;
+        v14->mModelFlags = v14->mModelFlags & ~1;
     } else {
         v15 = v13->mUnk_00;
-        v15->mUnk_20 = v15->mUnk_20 | 1;
+        v15->mModelFlags = v15->mModelFlags | 1;
     }
 }
 
@@ -232,7 +232,7 @@ void func_0211a4d0(struct Unk0211a4d0V *a0, s32 a1, s32 a2) {
     struct Unk0215a07c *v1;
     struct Unk021482b8B *v2;
     s32 v3;
-    struct Unk020c4238 *v4;
+    struct ModelObject *v4;
     MtxFx43 *v5;
     struct Unk020c9e1c *v6;
     s32 v7;
@@ -298,8 +298,8 @@ void func_0211a4d0(struct Unk0211a4d0V *a0, s32 a1, s32 a2) {
                 }
             }
             v4 = v1->mUnk_00;
-            v5 = &v4->mUnk_3c;
-            v4->mUnk_3c.mRows[0].x = b0.mUnk_00.mUnk_00;
+            v5 = &v4->mModelMtx;
+            v4->mModelMtx.mRows[0].x = b0.mUnk_00.mUnk_00;
             v5->mRows[0].y = b0.mUnk_00.mUnk_04;
             v5->mRows[0].z = b0.mUnk_00.mUnk_08;
             v5->mRows[1].x = b12.mUnk_00.mUnk_00;
@@ -314,7 +314,7 @@ void func_0211a4d0(struct Unk0211a4d0V *a0, s32 a1, s32 a2) {
             v6->mUnk_30.y = 0;
             v6->mUnk_30.z = v7;
             v8 = data_0215a07c;
-            v8->mUnk_00->mUnk_30.y = v8->mUnk_08;
+            v8->mUnk_00->mPos.y = v8->mUnk_08;
             func_020ca750(data_0215a07c->mUnk_00, 0x39ce);
             func_020ca78c(data_0215a07c->mUnk_00, 0x7fff);
             func_020ca73c(data_0215a07c->mUnk_00, 3);

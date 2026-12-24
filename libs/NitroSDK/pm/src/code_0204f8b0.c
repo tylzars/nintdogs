@@ -5,9 +5,9 @@
 #include "code_020681f8.h"
 #include "code_020142a4.h"
 
-s32 func_0204ff68(struct Unk0200cf88 *a0) {
-    struct Unk0200cf88 *v1;
-    struct Unk0214da84 *v2;
+s32 func_0204ff68(struct DogObject *a0) {
+    struct DogObject *v1;
+    struct DogManager *v2;
     s32 v3;
     u16 v4;
 
@@ -18,9 +18,9 @@ s32 func_0204ff68(struct Unk0200cf88 *a0) {
     if (!v1) {
         return 0;
     }
-    v2 = data_0214da84;
-    v3 = v2->mUnk_00 * 0x10dcd + 1;
-    v2->mUnk_00 = v3;
+    v2 = gDogManager;
+    v3 = v2->mRandomSeed * 0x10dcd + 1;
+    v2->mRandomSeed = v3;
     v4 = (u32) (v3 << 0x10) >> 0x1f;
     switch (v4) {
         case 0:
@@ -34,12 +34,12 @@ s32 func_0204ff68(struct Unk0200cf88 *a0) {
     }
 }
 
-s32 func_0204fd10(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1) {
+s32 func_0204fd10(struct DogObject *a0, struct DogObject *a1) {
     Vec3 b0;
 
     func_02027644(a1, &b0);
-    VEC_Subtract(&b0, &a0->mUnk_2a0, &b0);
-    switch (func_02009c1c(&b0, &a0->mUnk_1a4, &a0->mUnk_18c)) {
+    VEC_Subtract(&b0, &a0->mPos, &b0);
+    switch (func_02009c1c(&b0, &a0->mFrontAxis, &a0->mSideAxis)) {
         case 0:
         case 4:
             switch (func_0202daec(a0)) {
@@ -109,17 +109,17 @@ static inline s32 func_0204fb34_inline2(s32 a0, s32 a1) {
     return MUL_FIXED12_ROUNDED(a0, a1);
 }
 
-static inline s16 func_0204fb34_inline(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1) {
+static inline s16 func_0204fb34_inline(struct DogObject *a0, struct DogObject *a1) {
     Vec3 b0;
 
     func_02027658(a0, &b0);
-    return func_0204fb34_inline2(b0.x - a1->mUnk_2a0.x, a1->mUnk_18c.x) +
-               func_0204fb34_inline2(b0.z - a1->mUnk_2a0.z, a1->mUnk_18c.z) <=
+    return func_0204fb34_inline2(b0.x - a1->mPos.x, a1->mSideAxis.x) +
+               func_0204fb34_inline2(b0.z - a1->mPos.z, a1->mSideAxis.z) <=
            0;
 }
 
-s32 func_0204fb34(struct Unk0200cf88 *a0) {
-    struct Unk0200cf88 *v1;
+s32 func_0204fb34(struct DogObject *a0) {
+    struct DogObject *v1;
 
     v1 = func_02036258(a0);
     if (!v1) {
@@ -149,19 +149,19 @@ s32 func_0204fb34(struct Unk0200cf88 *a0) {
     }
 }
 
-s32 func_0204f918(struct Unk0200cf88 *a0) {
-    struct Unk0214da84 *v1;
+s32 func_0204f918(struct DogObject *a0) {
+    struct DogManager *v1;
     s32 v2;
     u16 v3;
-    struct Unk0200cf88 *v4;
-    struct Unk0214da84 *v5;
+    struct DogObject *v4;
+    struct DogManager *v5;
     s32 v6;
     u16 v7;
 
-    v1 = data_0214da84;
-    v2 = v1->mUnk_00 * 0x10dcd + 1;
+    v1 = gDogManager;
+    v2 = v1->mRandomSeed * 0x10dcd + 1;
     v3 = (u32) ((u16) v2 * 0xa) >> 0x10;
-    v1->mUnk_00 = v2;
+    v1->mRandomSeed = v2;
     switch (v3) {
         case 0:
             func_0203e5e8(a0, 0x2cf);
@@ -195,9 +195,9 @@ s32 func_0204f918(struct Unk0200cf88 *a0) {
             if (!v4) {
                 return 0;
             }
-            v5 = data_0214da84;
-            v6 = v5->mUnk_00 * 0x10dcd + 1;
-            v5->mUnk_00 = v6;
+            v5 = gDogManager;
+            v6 = v5->mRandomSeed * 0x10dcd + 1;
+            v5->mRandomSeed = v6;
             v7 = (u32) (v6 << 0x10) >> 0x1f;
             switch (v7) {
                 case 0:
@@ -213,8 +213,8 @@ s32 func_0204f918(struct Unk0200cf88 *a0) {
     }
 }
 
-s32 func_0204f8b0(struct Unk0200cf88 *a0) {
-    struct Unk0200cf88 *v1;
+s32 func_0204f8b0(struct DogObject *a0) {
+    struct DogObject *v1;
 
     v1 = func_02036258(a0);
     if ((func_0204469c() & 0x40) == 0) {

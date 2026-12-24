@@ -7,7 +7,7 @@ struct Unk0206ccdc;
 struct Unk020a9a88;
 struct Unk020a9a88B;
 struct Unk020bcfb0;
-struct Unk021249c8;
+struct ItemObject;
 
 struct Unk020a9a88 {
     /* 000 */ u8 pad_00[0x30];
@@ -48,8 +48,8 @@ extern s32 data_0213e9ec;
 extern s32 data_0213e9f4;
 
 void func_020a9a88(struct Unk020a9a88 *a0);
-void func_020a9ae4(struct Unk021249c8 *a0);
-void func_020a9d9c(struct Unk021249c8 *a0);
-s32 func_020a9f20(struct Unk021249c8 *a0);
-void func_020aa02c(struct Unk021249c8 *a0);
-void func_020aa160(struct Unk021249c8 *a0);
+void func_020a9ae4(struct ItemObject *a0);
+void func_020a9d9c(struct ItemObject *a0);
+s32 func_020a9f20(struct ItemObject *a0);
+void func_020aa02c(struct ItemObject *a0);
+void func_020aa160(struct ItemObject *a0);

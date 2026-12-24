@@ -10,35 +10,35 @@
 #include "ov003/code_0218c400.h"
 #include "ov003/code_0218c7d0.h"
 
-static inline void func_ov003_02182a64_inline(struct Unk0200cf88 *a0, s32 a1, s32 a2) {
+static inline void func_ov003_02182a64_inline(struct DogObject *a0, s32 a1, s32 a2) {
     s32 v1;
 
-    if (a0->mUnk_fc == 0x50) {
+    if (a0->mStateFrames == 0x50) {
         func_0203e5ac(a0, 1, 0);
     }
-    v1 = a0->mUnk_fc > 0x64;
+    v1 = a0->mStateFrames > 0x64;
     func_ov003_02182bf8(a0, a1, a2, 0, v1);
 }
 
-static inline void func_ov003_02182cd4_inline(struct Unk0200cf88 *a0, s32 a1) {
+static inline void func_ov003_02182cd4_inline(struct DogObject *a0, s32 a1) {
     s32 v1;
 
     v1 = func_02035450(a0, a1);
     func_ov003_0218a0f0(a0, 0);
-    a0->mUnk_100.mUnk_1c = 1;
-    a0->mUnk_100.mUnk_1e = 0;
+    a0->mCounters.mUnk_1c = 1;
+    a0->mCounters.mUnk_1e = 0;
     if (v1 == 0) {
         return;
     }
     if (func_020399a4(a0) != 0) {
-        func_020a5a1c(4, a0->mUnk_88);
+        func_020a5a1c(4, a0->mDogIndex);
         func_02039948(a0);
     }
     a0->mUnk_48c = 0;
     func_0203e5e8(a0, 0x3a8);
 }
 
-static inline void func_ov003_02183140_inline(struct Unk0200cf88 *a0) {
+static inline void func_ov003_02183140_inline(struct DogObject *a0) {
     s32 v1;
     s32 v2;
 
@@ -66,12 +66,12 @@ static inline void func_ov003_02183140_inline(struct Unk0200cf88 *a0) {
     }
 }
 
-static inline void func_ov003_0218330c_inline(struct Unk0200cf88 *a0, s32 a1) {
+static inline void func_ov003_0218330c_inline(struct DogObject *a0, s32 a1) {
     s32 v1;
     s32 v2;
 
     func_020390b8(a0, a1);
-    v1 = a0->mUnk_152[0];
+    v1 = a0->mNextAnimIds[0];
     v2 = 0;
     switch (v1) {
         case 0x191:
@@ -96,15 +96,15 @@ static inline void func_ov003_0218330c_inline(struct Unk0200cf88 *a0, s32 a1) {
     func_ov003_02183140_inline(a0);
 }
 
-void func_ov003_021836d4(struct Unk0200cf88 *a0) {
+void func_ov003_021836d4(struct DogObject *a0) {
     func_ov003_021836e4(a0, 1);
 }
 
-void func_ov003_021836c4(struct Unk0200cf88 *a0) {
+void func_ov003_021836c4(struct DogObject *a0) {
     func_ov003_021836e4(a0, 0);
 }
 
-void func_ov003_02183678(struct Unk0200cf88 *a0) {
+void func_ov003_02183678(struct DogObject *a0) {
     func_02022b6c(a0);
     if (func_0202c0c0(a0, 7) != 0) {
         return;
@@ -115,7 +115,7 @@ void func_ov003_02183678(struct Unk0200cf88 *a0) {
     func_0203e5e8(a0, 0xf3);
 }
 
-void func_ov003_0218362c(struct Unk0200cf88 *a0) {
+void func_ov003_0218362c(struct DogObject *a0) {
     func_02022b6c(a0);
     if (func_0202c0c0(a0, 8) != 0) {
         return;
@@ -126,15 +126,15 @@ void func_ov003_0218362c(struct Unk0200cf88 *a0) {
     func_0203e5e8(a0, 0xf4);
 }
 
-void func_ov003_0218349c(struct Unk0200cf88 *a0) {
+void func_ov003_0218349c(struct DogObject *a0) {
     func_ov003_0218330c_inline(a0, 0x1a9);
 }
 
-void func_ov003_0218330c(struct Unk0200cf88 *a0) {
+void func_ov003_0218330c(struct DogObject *a0) {
     func_ov003_0218330c_inline(a0, 0xfe57);
 }
 
-void func_ov003_02183140(struct Unk0200cf88 *a0) {
+void func_ov003_02183140(struct DogObject *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -157,49 +157,49 @@ void func_ov003_02183140(struct Unk0200cf88 *a0) {
     func_ov003_02183140_inline(a0);
 }
 
-void func_ov003_021830b4(struct Unk0200cf88 *a0) {
+void func_ov003_021830b4(struct DogObject *a0) {
     func_ov003_02182cd4_inline(a0, 0xa);
 }
 
-void func_ov003_02183028(struct Unk0200cf88 *a0) {
+void func_ov003_02183028(struct DogObject *a0) {
     func_ov003_02182cd4_inline(a0, 0xa);
 }
 
-void func_ov003_0218301c(struct Unk0200cf88 *a0) {
+void func_ov003_0218301c(struct DogObject *a0) {
     func_ov003_0218012c(a0);
 }
 
-void func_ov003_02182f90(struct Unk0200cf88 *a0) {
+void func_ov003_02182f90(struct DogObject *a0) {
     func_ov003_02182cd4_inline(a0, 0xa);
 }
 
-void func_ov003_02182f04(struct Unk0200cf88 *a0) {
+void func_ov003_02182f04(struct DogObject *a0) {
     func_ov003_02182cd4_inline(a0, 6);
 }
 
-void func_ov003_02182e78(struct Unk0200cf88 *a0) {
+void func_ov003_02182e78(struct DogObject *a0) {
     func_ov003_02182cd4_inline(a0, 0x10);
 }
 
-void func_ov003_02182dec(struct Unk0200cf88 *a0) {
+void func_ov003_02182dec(struct DogObject *a0) {
     func_ov003_02182cd4_inline(a0, 0x10);
 }
 
-void func_ov003_02182d60(struct Unk0200cf88 *a0) {
+void func_ov003_02182d60(struct DogObject *a0) {
     func_ov003_02182cd4_inline(a0, 0x14);
 }
 
-void func_ov003_02182cd4(struct Unk0200cf88 *a0) {
+void func_ov003_02182cd4(struct DogObject *a0) {
     func_ov003_02182cd4_inline(a0, 0x14);
 }
 
-s32 func_ov003_02182bf8(struct Unk0200cf88 *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
+s32 func_ov003_02182bf8(struct DogObject *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     s32 v1;
 
     v1 = func_02026e58(a0);
     func_ov003_0218a0f0(a0, v1);
-    a0->mUnk_100.mUnk_1c = 1;
-    a0->mUnk_100.mUnk_1e = 0;
+    a0->mCounters.mUnk_1c = 1;
+    a0->mCounters.mUnk_1e = 0;
     func_ov003_02189ca8(a0, a1);
     if (v1 != 0) {
         a0->mUnk_b9 = 1;
@@ -220,26 +220,26 @@ s32 func_ov003_02182bf8(struct Unk0200cf88 *a0, s32 a1, s32 a2, s32 a3, s32 a4) 
     return 1;
 }
 
-void func_ov003_02182b9c(struct Unk0200cf88 *a0) {
+void func_ov003_02182b9c(struct DogObject *a0) {
     func_ov003_02182a64_inline(a0, 0, 0x1ff);
 }
 
-void func_ov003_02182b64(struct Unk0200cf88 *a0) {
+void func_ov003_02182b64(struct DogObject *a0) {
     func_ov003_02182bf8(a0, 0, 0x1ff, func_0203535c(a0), 0);
 }
 
-void func_ov003_02182b2c(struct Unk0200cf88 *a0) {
+void func_ov003_02182b2c(struct DogObject *a0) {
     func_ov003_02182bf8(a0, 0, 0x1ff, func_0203535c(a0), 0);
 }
 
-void func_ov003_02182af4(struct Unk0200cf88 *a0) {
+void func_ov003_02182af4(struct DogObject *a0) {
     func_ov003_02182bf8(a0, 0, 0x1ff, func_0203535c(a0), 0);
 }
 
-void func_ov003_02182abc(struct Unk0200cf88 *a0) {
+void func_ov003_02182abc(struct DogObject *a0) {
     func_ov003_02182bf8(a0, 0, 0x1ff, func_0203535c(a0), 0);
 }
 
-void func_ov003_02182a64(struct Unk0200cf88 *a0) {
+void func_ov003_02182a64(struct DogObject *a0) {
     func_ov003_02182a64_inline(a0, 1, 0x1f);
 }

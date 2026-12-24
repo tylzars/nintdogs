@@ -4,7 +4,7 @@
 #include "code_02006fd8.h"
 #include "code_02007de4.h"
 
-struct Unk0200cf88;
+struct DogObject;
 struct Unkov006_0215a8e8T;
 
 struct Unkov006_0215a8e8T {
@@ -15,4 +15,4 @@ struct Unkov006_0215a8e8T {
     /* 20 */ s32 mUnk_20;
 };
 
-void func_ov006_0215a8e8(struct Unk0200cf88 *a0);
+void func_ov006_0215a8e8(struct DogObject *a0);

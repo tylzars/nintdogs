@@ -351,7 +351,7 @@ void func_02089150(s32 a0) {
     s16 v1;
     void *v2;
 
-    if (data_0214da84) {
+    if (gDogManager) {
         for (v1 = 0; v1 < 3; v1++) {
             v2 = func_01ffdb08(v1);
             if (v2 != 0) {

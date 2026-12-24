@@ -5,16 +5,16 @@
 #include "code_020142a4.h"
 
 static inline u16 func_ov003_0218bd5c_inline(s32 a0) {
-    struct Unk0214da84 *v1;
+    struct DogManager *v1;
     s32 v2;
 
-    v1 = data_0214da84;
-    v2 = v1->mUnk_00 * 0x10dcd + 1;
-    v1->mUnk_00 = v2;
+    v1 = gDogManager;
+    v2 = v1->mRandomSeed * 0x10dcd + 1;
+    v1->mRandomSeed = v2;
     return (u32) ((u16) v2 * a0) >> 0x10;
 }
 
-s32 func_ov003_0218bd5c(struct Unk0200cf88 *a0) {
+s32 func_ov003_0218bd5c(struct DogObject *a0) {
     s32 v1;
 
     v1 = a0->mUnk_8d;

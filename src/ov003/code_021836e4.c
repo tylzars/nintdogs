@@ -13,17 +13,17 @@
 #include "ov003/code_02189794.h"
 #include "registers.h"
 
-static inline void func_ov003_02184258_inline(struct Unk0200cf88 *a0, s32 a1) {
+static inline void func_ov003_02184258_inline(struct DogObject *a0, s32 a1) {
     s32 v1;
     s32 v2;
 
     v1 = func_0203535c(a0);
     v2 = func_02026e58(a0);
     func_ov003_0218a0f0(a0, v2);
-    a0->mUnk_100.mUnk_1c = 1;
+    a0->mCounters.mUnk_1c = 1;
     if (v2 != 0) {
     }
-    a0->mUnk_100.mUnk_1e = 0;
+    a0->mCounters.mUnk_1e = 0;
     if (v2 != 0) {
         a0->mUnk_b9 = 1;
     } else {
@@ -35,24 +35,24 @@ static inline void func_ov003_02184258_inline(struct Unk0200cf88 *a0, s32 a1) {
     func_0203e5e8(a0, a1);
 }
 
-void func_ov003_02184338(struct Unk0200cf88 *a0) {
+void func_ov003_02184338(struct DogObject *a0) {
     func_ov003_02184258_inline(a0, 0xf2);
 }
 
-void func_ov003_021842c8(struct Unk0200cf88 *a0) {
+void func_ov003_021842c8(struct DogObject *a0) {
     func_ov003_02184258_inline(a0, 0xf3);
 }
 
-void func_ov003_02184258(struct Unk0200cf88 *a0) {
+void func_ov003_02184258(struct DogObject *a0) {
     func_ov003_02184258_inline(a0, 0xf4);
 }
 
-void func_ov003_0218414c(struct Unk0200cf88 *a0) {
+void func_ov003_0218414c(struct DogObject *a0) {
     s32 v1;
     s32 v2;
 
     if (func_0203535c(a0) != 0) {
-        v1 = a0->mUnk_152[0];
+        v1 = a0->mNextAnimIds[0];
         switch (v1) {
             case 0x15c:
                 func_0203e5ac(a0, 0, 0x15d);
@@ -68,7 +68,7 @@ void func_ov003_0218414c(struct Unk0200cf88 *a0) {
     if (func_02035264(a0, 1) == 0) {
         return;
     }
-    v2 = a0->mUnk_152[1];
+    v2 = a0->mNextAnimIds[1];
     switch (v2) {
         default:
             return;
@@ -84,7 +84,7 @@ void func_ov003_0218414c(struct Unk0200cf88 *a0) {
     }
 }
 
-static inline s32 func_ov003_02183c34_inline(struct Unk0200cf88 *a0) {
+static inline s32 func_ov003_02183c34_inline(struct DogObject *a0) {
     s32 v10;
     s32 v11;
     s32 v12;
@@ -96,16 +96,16 @@ static inline s32 func_ov003_02183c34_inline(struct Unk0200cf88 *a0) {
 }
 
 static inline u16 func_ov003_02183c34_inline2(s32 a0) {
-    struct Unk0214da84 *v1;
+    struct DogManager *v1;
     s32 v2;
 
-    v1 = data_0214da84;
-    v2 = v1->mUnk_00 * 0x10dcd + 1;
-    v1->mUnk_00 = v2;
+    v1 = gDogManager;
+    v2 = v1->mRandomSeed * 0x10dcd + 1;
+    v1->mRandomSeed = v2;
     return (u32) ((u16) v2 * a0) >> 0x10;
 }
 
-static inline s32 func_ov003_02183c34_inline3(struct Unk0200cf88 *a0) {
+static inline s32 func_ov003_02183c34_inline3(struct DogObject *a0) {
     s32 v1;
     u16 v2;
 
@@ -149,7 +149,7 @@ static inline s32 func_ov003_02183c34_inline4(s32 a0) {
     }
 }
 
-void func_ov003_02183c34(struct Unk0200cf88 *a0) {
+void func_ov003_02183c34(struct DogObject *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -182,7 +182,7 @@ void func_ov003_02183c34(struct Unk0200cf88 *a0) {
     if (v4 < MUL_FIXED12_ROUNDED(v6, v6)) {
         func_01ff832c(FX_Div(v6, FX_Sqrt(v4)), &b0.mUnk_00, a0->mUnk_348, &a0->mUnk_420);
     }
-    a0->mUnk_3b4 = a0->mUnk_420;
+    a0->mLookTargetPos = a0->mUnk_420;
     func_ov003_0218414c(a0);
     v7 = a0->mUnk_95;
     switch (v7) {
@@ -190,13 +190,13 @@ void func_ov003_02183c34(struct Unk0200cf88 *a0) {
             func_0203e5ac(a0, 0, 0);
             break;
         case 1:
-            v8 = a0->mUnk_152[0];
+            v8 = a0->mNextAnimIds[0];
             if (v8 != 0x15e && v8 != 0x15f) {
                 func_0203e5ac(a0, 0, 0x15e);
             }
             break;
         case 2:
-            v9 = a0->mUnk_152[0];
+            v9 = a0->mNextAnimIds[0];
             if (v9 != 0x160 && v9 != 0x161) {
                 func_0203e5ac(a0, 0, 0x160);
             }
@@ -220,7 +220,7 @@ void func_ov003_02183c34(struct Unk0200cf88 *a0) {
     }
     func_02027ed0(a0, 5, 0xa);
     func_ov003_0218a0f0(a0, 1);
-    a0->mUnk_100.mUnk_1c = 0;
+    a0->mCounters.mUnk_1c = 0;
     v17 = data_02159e94;
     v18 = v17->mUnk_98;
     v19 = v17->mUnk_94;
@@ -231,11 +231,11 @@ void func_ov003_02183c34(struct Unk0200cf88 *a0) {
         v19 = -v19;
     }
     if (v19 + v18 > 2) {
-        a0->mUnk_100.mUnk_1e = 0xc;
+        a0->mCounters.mUnk_1e = 0xc;
     } else {
-        v20 = a0->mUnk_100.mUnk_1e;
+        v20 = a0->mCounters.mUnk_1e;
         if (v20 != 0) {
-            a0->mUnk_100.mUnk_1e = v20 - 1;
+            a0->mCounters.mUnk_1e = v20 - 1;
         }
     }
     a0->mUnk_b9 = 1;
@@ -249,7 +249,7 @@ void func_ov003_02183c34(struct Unk0200cf88 *a0) {
     if (func_02029874(a0, 0) != 0) {
         return;
     }
-    v21 = a0->mUnk_8b;
+    v21 = a0->mConditionKind;
     if (v21 == 1 && a0->mUnk_478 > 0x3c) {
         func_0203e5e8(a0, (s16) (func_ov003_02183c34_inline3(a0) + 0x3a2));
         return;
@@ -285,12 +285,12 @@ void func_ov003_02183c34(struct Unk0200cf88 *a0) {
     func_0203e5e8(a0, (s16) (v24 + ((v22 << 1) + 0x39c)));
 }
 
-void func_ov003_02183b9c(struct Unk0200cf88 *a0) {
+void func_ov003_02183b9c(struct DogObject *a0) {
     s32 v1;
     s32 v2;
 
     if (func_02035424(a0, 6) != 0) {
-        v1 = a0->mUnk_152[0];
+        v1 = a0->mNextAnimIds[0];
         switch (v1) {
             case 0x1e3:
                 func_020390b8(a0, 0x23c);
@@ -305,7 +305,7 @@ void func_ov003_02183b9c(struct Unk0200cf88 *a0) {
     func_ov003_0218758c(a0, 0, 0x1ff, v2);
 }
 
-void func_ov003_02183b54(struct Unk0200cf88 *a0) {
+void func_ov003_02183b54(struct DogObject *a0) {
     if (func_0202c0c0(a0, 1) != 0) {
         return;
     }
@@ -315,7 +315,7 @@ void func_ov003_02183b54(struct Unk0200cf88 *a0) {
     func_0203e5e8(a0, 0x1c9);
 }
 
-void func_ov003_02183ad0(struct Unk0200cf88 *a0) {
+void func_ov003_02183ad0(struct DogObject *a0) {
     func_02022b6c(a0);
     if (func_0202c0c0(a0, 1) != 0) {
         return;
@@ -324,13 +324,13 @@ void func_ov003_02183ad0(struct Unk0200cf88 *a0) {
         func_0203e5e8(a0, 0x1ca);
         return;
     }
-    if (a0->mUnk_fc <= 0x12c) {
+    if (a0->mStateFrames <= 0x12c) {
         return;
     }
     func_0203e5e8(a0, 0x1ca);
 }
 
-void func_ov003_021839e8(struct Unk0200cf88 *a0) {
+void func_ov003_021839e8(struct DogObject *a0) {
     s32 v1;
     s32 v2;
 
@@ -364,48 +364,48 @@ void func_ov003_021839e8(struct Unk0200cf88 *a0) {
     }
 }
 
-void func_ov003_02183994(struct Unk0200cf88 *a0) {
+void func_ov003_02183994(struct DogObject *a0) {
     func_020390b8(a0, 0x178);
     func_02022b6c(a0);
     if (func_0202c55c(a0, 1) != 0) {
         return;
     }
-    if (a0->mUnk_fc <= 0xc8) {
+    if (a0->mStateFrames <= 0xc8) {
         return;
     }
     func_0203e5e8(a0, 0x230);
 }
 
-void func_ov003_02183938(struct Unk0200cf88 *a0) {
+void func_ov003_02183938(struct DogObject *a0) {
     func_020390b8(a0, 0xfe88);
     func_02022b6c(a0);
     if (func_0202c55c(a0, 1) != 0) {
         return;
     }
-    if (a0->mUnk_fc <= 0xc8) {
+    if (a0->mStateFrames <= 0xc8) {
         return;
     }
     func_0203e5e8(a0, 0x231);
 }
 
-void func_ov003_021838ec(struct Unk0200cf88 *a0) {
+void func_ov003_021838ec(struct DogObject *a0) {
     func_02022b6c(a0);
     if (func_0202c55c(a0, 2) != 0) {
         return;
     }
-    if (a0->mUnk_fc <= 0xc8) {
+    if (a0->mStateFrames <= 0xc8) {
         return;
     }
     func_0203e5e8(a0, 0x233);
 }
 
-void func_ov003_021836e4(struct Unk0200cf88 *a0, s32 a1) {
+void func_ov003_021836e4(struct DogObject *a0, s32 a1) {
     s32 v1;
     s16 v2;
     s32 v3;
     s32 v4;
     s32 v5;
-    struct Unk0214da84 *v6;
+    struct DogManager *v6;
     s32 v7;
 
     v1 = a1 == 1 ? -1 : 1;
@@ -432,9 +432,9 @@ void func_ov003_021836e4(struct Unk0200cf88 *a0, s32 a1) {
     if (func_0203535c(a0) == 0) {
         return;
     }
-    v6 = data_0214da84;
-    v7 = v6->mUnk_00 * 0x10dcd + 1;
-    v6->mUnk_00 = v7;
+    v6 = gDogManager;
+    v7 = v6->mRandomSeed * 0x10dcd + 1;
+    v6->mRandomSeed = v7;
     if ((u16) ((u32) ((u16) v7 * 3) >> 0x10) == 0) {
         func_0203e5e8(a0, (s16) (a1 + 0xf3));
         return;

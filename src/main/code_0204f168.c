@@ -5,28 +5,28 @@
 #include "code_020142a4.h"
 
 static inline u16 func_0204f168_inline(s32 a0) {
-    struct Unk0214da84 *v1;
+    struct DogManager *v1;
     s32 v2;
 
-    v1 = data_0214da84;
-    v2 = v1->mUnk_00 * 0x10dcd + 1;
-    v1->mUnk_00 = v2;
+    v1 = gDogManager;
+    v2 = v1->mRandomSeed * 0x10dcd + 1;
+    v1->mRandomSeed = v2;
     return (u32) ((u16) v2 * a0) >> 0x10;
 }
 
-s32 func_0204f168(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1) {
+s32 func_0204f168(struct DogObject *a0, struct DogObject *a1) {
     s32 v1;
     s32 v2;
     s32 v3;
-    struct Unk0200cf88 *v7;
-    struct Unk0200cf88 *v11;
-    struct Unk0200cf88 *v12;
-    struct Unk0200cf88 *v13;
-    struct Unk0200cf88 *v14;
-    struct Unk0200cf88 *v15;
+    struct DogObject *v7;
+    struct DogObject *v11;
+    struct DogObject *v12;
+    struct DogObject *v13;
+    struct DogObject *v14;
+    struct DogObject *v15;
     s32 v22;
 
-    v1 = a1->mUnk_ea;
+    v1 = a1->mState;
     switch (v1) {
         default:
             v2 = func_02027700(a0, a1);
@@ -132,27 +132,27 @@ s32 func_0204f168(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1) {
             } else {
                 switch (func_0204f168_inline(6)) {
                     case 0:
-                        func_02035fcc(a1, (s16) (s32) a0->mUnk_88);
+                        func_02035fcc(a1, (s16) (s32) a0->mDogIndex);
                         func_0202706c(a1, 7);
                         return 1;
                     case 1:
-                        func_02035fcc(a1, (s16) (s32) a0->mUnk_88);
+                        func_02035fcc(a1, (s16) (s32) a0->mDogIndex);
                         func_0202706c(a1, 9);
                         return 1;
                     case 2:
-                        func_02035fcc(a1, (s16) (s32) a0->mUnk_88);
+                        func_02035fcc(a1, (s16) (s32) a0->mDogIndex);
                         func_0202706c(a1, 0xb);
                         return 1;
                     case 3:
-                        func_02035fcc(a1, (s16) (s32) a0->mUnk_88);
+                        func_02035fcc(a1, (s16) (s32) a0->mDogIndex);
                         func_0202706c(a1, 0xd);
                         return 1;
                     case 4:
-                        func_02035fcc(a1, (s16) (s32) a0->mUnk_88);
+                        func_02035fcc(a1, (s16) (s32) a0->mDogIndex);
                         func_0202706c(a1, 0xf);
                         return 1;
                     case 5:
-                        func_02035fcc(a1, (s16) (s32) a0->mUnk_88);
+                        func_02035fcc(a1, (s16) (s32) a0->mDogIndex);
                         func_0202706c(a1, 0x11);
                         return 1;
                 }

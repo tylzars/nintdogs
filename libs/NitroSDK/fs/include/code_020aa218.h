@@ -3,13 +3,13 @@
 #include "types.h"
 #include "main/code_020208f4.h"
 
-struct Unk021249c8;
-void func_020aa550(struct Unk021249c8 *a0);
-void func_020aa380(struct Unk021249c8 *a0);
-void func_020aa218(struct Unk021249c8 *a0);
-void func_020aa550(struct Unk021249c8 *a0);
-void func_020aa380(struct Unk021249c8 *a0);
-void func_020aa218(struct Unk021249c8 *a0);
+struct ItemObject;
+void func_020aa550(struct ItemObject *a0);
+void func_020aa380(struct ItemObject *a0);
+void func_020aa218(struct ItemObject *a0);
+void func_020aa550(struct ItemObject *a0);
+void func_020aa380(struct ItemObject *a0);
+void func_020aa218(struct ItemObject *a0);
 
 #include "matrix_4x3_basic_2.h"
 #include "code_02006fd8.h"
@@ -37,21 +37,21 @@ extern s32 data_0213e9f8;
 extern s32 data_0213e9fc;
 extern struct Unk02027418 *data_027c0b64;
 
-void func_020aa73c(struct Unk021249c8 *a0, u8 *a1, u8 *a2);
-void func_020aa940(struct Unk021249c8 *a0);
+void func_020aa73c(struct ItemObject *a0, u8 *a1, u8 *a2);
+void func_020aa940(struct ItemObject *a0);
 void func_020aaa7c(void);
-void func_020aaa80(struct Unk021249c8 *a0, struct Unk0207d42cB **a1);
+void func_020aaa80(struct ItemObject *a0, struct Unk0207d42cB **a1);
 void func_020aac10(s32 a0, MtxFx43 *a1);
 void func_020aad04(s32 a0, MtxFx43 *a1);
 void func_020aadf8(s32 a0, MtxFx43 *a1);
 void func_020aaee8(s32 a0, MtxFx43 *a1);
 void func_020ab154(s32 a0, MtxFx43 *a1);
-void func_020ab3d4(struct Unk021249c8 *a0, Vec3 *a1);
+void func_020ab3d4(struct ItemObject *a0, Vec3 *a1);
 
 #include "code_020742bc.h"
 
-struct Unk0206ab00;
-struct Unk0208ad24;
+struct Motion;
+struct SoundEmitter;
 struct Unk020ab418;
 struct Unk020ab454D;
 struct Unk020ab798;
@@ -95,7 +95,7 @@ struct Unk020ab418 {
 };
 
 struct Unk020ab454D {
-    /* 00 */ struct Unk020c4238 *mUnk_00;
+    /* 00 */ struct ModelObject *mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ u8 pad_0c[0x4];
@@ -113,11 +113,11 @@ struct Unk020ab798 {
     /* 096 */ u8 pad_96[0xc];
     /* 0a2 */ u16 mUnk_a2;
     /* 0a4 */ u8 pad_a4[0xc];
-    /* 0b0 */ struct Unk0206ab00 mUnk_b0;
+    /* 0b0 */ struct Motion mUnk_b0;
     /* 0f8 */ u8 pad_f8[0x74];
     /* 16c */ s32 mUnk_16c;
     /* 170 */ u8 pad_170[0x20];
-    /* 190 */ struct Unk0208ad24 mUnk_190;
+    /* 190 */ struct SoundEmitter mUnk_190;
     /* 1dc */ u8 pad_1dc[0x38];
     /* 214 */ struct Unk0210d688 *mUnk_214;
 };
@@ -133,7 +133,7 @@ struct Unk020ab798B {
 };
 
 struct Unk020ab804 {
-    /* 0 */ struct Unk020c4238 *mUnk_00;
+    /* 0 */ struct ModelObject *mUnk_00;
     /* 4 */ u8 pad_04[0x8];
     /* c */ s32 mUnk_0c;
 };
@@ -166,7 +166,7 @@ struct Unk020abb70 {
     /* 000 */ u8 pad_00[0x28];
     /* 028 */ struct Unk0207d42cB **mUnk_28;
     /* 02c */ u8 pad_2c[0x184];
-    /* 1b0 */ struct Unk021249c8 *mUnk_1b0;
+    /* 1b0 */ struct ItemObject *mUnk_1b0;
     /* 1b4 */ u8 pad_1b4[0x8];
     /* 1bc */ struct Unk020abb70B *mUnk_1bc;
 };
@@ -198,7 +198,7 @@ struct Unk020ac8bc {
     /* 0b8 */ s32 mUnk_b8;
     /* 0bc */ Vec3 mUnk_bc;
     /* 0c8 */ u8 pad_c8[0xc8];
-    /* 190 */ struct Unk0208ad24 mUnk_190;
+    /* 190 */ struct SoundEmitter mUnk_190;
     /* 1dc */ u8 pad_1dc[0x38];
     /* 214 */ struct Unk020ac8bcB *mUnk_214;
 };
@@ -285,19 +285,19 @@ s32 func_020ab664(s32 a0, s32 a1);
 s32 func_020ab680(s32 *a0, Vec3 *a1);
 void func_020ab784(void *a0, Vec3 *a1);
 void func_020ab798(struct Unk020ab798 *a0, struct Unk020ab798B *a1);
-void func_020ab7a8(struct Unk021249c8 *a0);
-void func_020ab804(struct Unk021249c8 *a0);
-void func_020ab948(struct Unk021249c8 *a0);
-void func_020ab968(struct Unk021249c8 *a0, struct Unk0207d42cB **a1);
-s32 func_020aba98(struct Unk021249c8 *a0);
-void func_020abaa4(struct Unk021249c8 *a0, s32 a1);
+void func_020ab7a8(struct ItemObject *a0);
+void func_020ab804(struct ItemObject *a0);
+void func_020ab948(struct ItemObject *a0);
+void func_020ab968(struct ItemObject *a0, struct Unk0207d42cB **a1);
+s32 func_020aba98(struct ItemObject *a0);
+void func_020abaa4(struct ItemObject *a0, s32 a1);
 s32 func_020abb3c(void *a0);
 void func_020abb48(s32 a0);
 void func_020abb70(struct Unk020abb70 *a0);
 void func_020abbcc(struct Unk02159e0c *a0);
 s32 func_020abcf0(s32 a0, s32 a1);
-void func_020abcfc(struct Unk021249c8 *a0);
-void func_020abf28(struct Unk021249c8 *a0);
+void func_020abcfc(struct ItemObject *a0);
+void func_020abf28(struct ItemObject *a0);
 
 extern s32 data_0213ea14;
 extern s32 data_0213ea38;
@@ -317,9 +317,9 @@ extern s32 data_0213ea9c;
 extern s32 data_0215560c;
 extern s32 data_02155610;
 
-s32 func_020ac014(struct Unk021249c8 *a0);
+s32 func_020ac014(struct ItemObject *a0);
 
-void func_020ac754(struct Unk021249c8 *a0, s32 a1);
+void func_020ac754(struct ItemObject *a0, s32 a1);
 
 extern s32 data_0213ea30;
 extern s32 data_0213ea34;
@@ -340,9 +340,9 @@ extern s32 data_02155618;
 void func_020ac82c(struct Unk020ac82c *a0, Vec3 *a1);
 void func_020ac8bc(struct Unk020ac8bc *a0, struct Unk020b1314V *a1);
 void func_020ac96c(struct Unk020ab798 *a0, struct Unk020ab798B *a1);
-void func_020ac97c(struct Unk021249c8 *a0);
-void func_020acc6c(struct Unk021249c8 *a0);
-void func_020acf4c(struct Unk021249c8 *a0);
+void func_020ac97c(struct ItemObject *a0);
+void func_020acc6c(struct ItemObject *a0);
+void func_020acf4c(struct ItemObject *a0);
 
 #include "code_020a7924.h"
 #include "code_020a7af4.h"
@@ -363,25 +363,25 @@ extern s32 data_0213ea6c;
 extern s32 data_0213eaa4;
 extern struct Unk0213eac0 data_0213eac0[];
 
-void func_020ad4c8(struct Unk021249c8 *a0);
-void func_020ad578(struct Unk021249c8 *a0);
+void func_020ad4c8(struct ItemObject *a0);
+void func_020ad578(struct ItemObject *a0);
 void func_020ad6f8(void);
-void func_020ad6fc(struct Unk021249c8 *a0, struct Unk0207d42cB **a1);
-void func_020ad784(struct Unk021249c8 *a0, struct Unk0207d42cB **a1);
-void func_020ad80c(struct Unk021249c8 *a0, struct Unk0207d42cB **a1);
-void func_020ad894(struct Unk021249c8 *a0, struct Unk0207d42cB **a1);
-void func_020ad91c(struct Unk021249c8 *a0, struct Unk0207d42cB **a1);
-void func_020ad9a4(struct Unk021249c8 *a0, struct Unk0207d42cB **a1);
-void func_020ada2c(struct Unk021249c8 *a0, struct Unk0207d42cB **a1);
-void func_020adab4(struct Unk021249c8 *a0, struct Unk0207d42cB **a1);
-void func_020adb3c(struct Unk021249c8 *a0, struct Unk0207d42cB **a1);
-void func_020adbc4(struct Unk021249c8 *a0, struct Unk0207d42cB **a1);
-void func_020adc4c(struct Unk021249c8 *a0, struct Unk0207d42cB **a1);
-void func_020adcd4(struct Unk021249c8 *a0, struct Unk0207d42cB **a1);
-void func_020add5c(struct Unk021249c8 *a0, struct Unk0207d42cB **a1);
-void func_020adde4(struct Unk021249c8 *a0, struct Unk0207d42cB **a1);
-void func_020ade6c(struct Unk021249c8 *a0, struct Unk0207d42cB **a1);
-void func_020adef0(struct Unk021249c8 *a0, struct Unk0206ab00 *a1, Vec3 *a2, s32 a3, s32 a4);
+void func_020ad6fc(struct ItemObject *a0, struct Unk0207d42cB **a1);
+void func_020ad784(struct ItemObject *a0, struct Unk0207d42cB **a1);
+void func_020ad80c(struct ItemObject *a0, struct Unk0207d42cB **a1);
+void func_020ad894(struct ItemObject *a0, struct Unk0207d42cB **a1);
+void func_020ad91c(struct ItemObject *a0, struct Unk0207d42cB **a1);
+void func_020ad9a4(struct ItemObject *a0, struct Unk0207d42cB **a1);
+void func_020ada2c(struct ItemObject *a0, struct Unk0207d42cB **a1);
+void func_020adab4(struct ItemObject *a0, struct Unk0207d42cB **a1);
+void func_020adb3c(struct ItemObject *a0, struct Unk0207d42cB **a1);
+void func_020adbc4(struct ItemObject *a0, struct Unk0207d42cB **a1);
+void func_020adc4c(struct ItemObject *a0, struct Unk0207d42cB **a1);
+void func_020adcd4(struct ItemObject *a0, struct Unk0207d42cB **a1);
+void func_020add5c(struct ItemObject *a0, struct Unk0207d42cB **a1);
+void func_020adde4(struct ItemObject *a0, struct Unk0207d42cB **a1);
+void func_020ade6c(struct ItemObject *a0, struct Unk0207d42cB **a1);
+void func_020adef0(struct ItemObject *a0, struct Motion *a1, Vec3 *a2, s32 a3, s32 a4);
 
 struct Unk020ae350;
 struct Unk020ae350Z;
@@ -434,11 +434,11 @@ extern s32 data_0213ea40;
 extern s32 data_0213ea44;
 
 s32 func_020ae108(s32 a0);
-s32 func_020ae22c(struct Unk021249c8 *a0);
-s32 func_020ae268(struct Unk021249c8 *a0);
-s32 func_020ae274(struct Unk021249c8 *a0);
-void func_020ae298(s32 a0, struct Unk021249c8 *a1);
+s32 func_020ae22c(struct ItemObject *a0);
+s32 func_020ae268(struct ItemObject *a0);
+s32 func_020ae274(struct ItemObject *a0);
+void func_020ae298(s32 a0, struct ItemObject *a1);
 void func_020ae350(struct Unk020ae350 *a0);
 void func_020ae464(struct Unk020ae464 *a0);
-void func_020ae4c0(struct Unk021249c8 *a0);
-void func_020ae5b4(struct Unk021249c8 *a0);
+void func_020ae4c0(struct ItemObject *a0);
+void func_020ae5b4(struct ItemObject *a0);

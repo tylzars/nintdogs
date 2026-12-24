@@ -5,7 +5,7 @@
 #include "code_02006fd8.h"
 
 struct Unk0207d42cB;
-struct Unk0208a2b4;
+struct DogSoundEmitter;
 struct Unk020cf098;
 struct Unk020c7c48W;
 struct Unk020c9f94;
@@ -32,7 +32,7 @@ struct Unkov011_0215ac2c {
 };
 
 struct Unkov011_0215ac2cB {
-    /* 00 */ struct Unk020c4238 mUnk_00;
+    /* 00 */ struct ModelObject mUnk_00;
     /* 88 */ s32 mUnk_88;
     /* 8c */ s32 mUnk_8c;
     /* 90 */ s32 mUnk_90;
@@ -70,7 +70,7 @@ struct Unkov011_0215b3c4B {
     /* 874 */ s32 mUnk_874;
     /* 878 */ s16 mUnk_878;
     /* 87a */ s16 mUnk_87a;
-    /* 87c */ struct Unk0208a2b4 mUnk_87c;
+    /* 87c */ struct DogSoundEmitter mUnk_87c;
 };
 
 extern const u8 data_ov011_0215b328[];

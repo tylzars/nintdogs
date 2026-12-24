@@ -106,47 +106,47 @@ s32 func_020b2874(void) {
     return 0;
 }
 
-void func_020b27dc(struct Unk021249c8 *a0) {
+void func_020b27dc(struct ItemObject *a0) {
     s32 v1;
     void *v2;
 
     v1 = func_020a9a80();
     v2 = func_02044980(0);
-    func_020a80bc(a0, &a0->mUnk_b0.mUnk_0c, v1);
-    func_020a7fdc(a0, &a0->mUnk_b0.mUnk_18);
-    if (data_021555f8->mUnk_24 != 0) {
+    func_020a80bc(a0, &a0->mMotion.mPos, v1);
+    func_020a7fdc(a0, &a0->mMotion.mRotation);
+    if (gItemManager->mUnk_24 != 0) {
         func_020afbc4(a0);
         return;
     }
-    if (func_020dc3d4(v2, &a0->mUnk_b0.mUnk_0c, a0->mUnk_120) == 0) {
+    if (func_020dc3d4(v2, &a0->mMotion.mPos, a0->mHitRadius) == 0) {
         return;
     }
     func_020afbf4(a0);
-    func_0208b9c8((struct Unk0208ad24 *) (&a0->mUnk_190), 5);
+    func_0208b9c8((struct SoundEmitter *) (&a0->mSound), 5);
 }
 
-void func_020b2748(struct Unk021249c8 *a0, s32 a1) {
+void func_020b2748(struct ItemObject *a0, s32 a1) {
     void *v1;
 
     v1 = func_02044980(0);
-    func_020a80bc(a0, &a0->mUnk_b0.mUnk_0c, a1);
-    func_020a7fdc(a0, &a0->mUnk_b0.mUnk_18);
-    if (data_021555f8->mUnk_24 != 0) {
+    func_020a80bc(a0, &a0->mMotion.mPos, a1);
+    func_020a7fdc(a0, &a0->mMotion.mRotation);
+    if (gItemManager->mUnk_24 != 0) {
         func_020afbc4(a0);
         return;
     }
-    if (func_020dc3d4(v1, &a0->mUnk_b0.mUnk_0c, a0->mUnk_120) == 0) {
+    if (func_020dc3d4(v1, &a0->mMotion.mPos, a0->mHitRadius) == 0) {
         return;
     }
     func_020afbf4(a0);
-    func_0208b9c8((struct Unk0208ad24 *) (&a0->mUnk_190), 5);
+    func_0208b9c8((struct SoundEmitter *) (&a0->mSound), 5);
 }
 
 void func_020b26f0(void *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
     func_020b257c(a0, a1, a2, a3, a4, a5, a6, func_020a9a80());
 }
 
-void func_020b257c(struct Unk021249c8 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
+void func_020b257c(struct ItemObject *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
     void *v1;
     s32 v2;
     s32 v3;
@@ -157,57 +157,57 @@ void func_020b257c(struct Unk021249c8 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a
 
     v1 = func_02044980(0);
     func_020a80bc(a0, &b20, a7);
-    func_020dc53c(v1, &a0->mUnk_b0.mUnk_0c, &b20);
-    func_020a7fdc(a0, &a0->mUnk_b0.mUnk_18);
-    if ((data_02159e94->mUnk_82.mUnk_02 & 1) != 0 && data_021555f8->mUnk_24 == 0) {
+    func_020dc53c(v1, &a0->mMotion.mPos, &b20);
+    func_020a7fdc(a0, &a0->mMotion.mRotation);
+    if ((data_02159e94->mUnk_82.mUnk_02 & 1) != 0 && gItemManager->mUnk_24 == 0) {
         return;
     }
-    func_020a9734(v1, &a0->mUnk_b0.mUnk_0c, a1, a2, a3, &a0->mUnk_b0);
+    func_020a9734(v1, &a0->mMotion.mPos, a1, a2, a3, &a0->mMotion);
     b8.mUnk_00 = data_02159e94->mUnk_1c->mUnk_00.mUnk_48;
     v2 = b8.mUnk_00.x;
-    a0->mUnk_b0.mUnk_00.x = a0->mUnk_b0.mUnk_00.x + MUL_FIXED12_ROUNDED(v2, a4);
+    a0->mMotion.mVelocity.x = a0->mMotion.mVelocity.x + MUL_FIXED12_ROUNDED(v2, a4);
     v3 = b8.mUnk_00.z;
-    a0->mUnk_b0.mUnk_00.z = a0->mUnk_b0.mUnk_00.z + MUL_FIXED12_ROUNDED(v3, a4);
-    if (a0->mUnk_b0.mUnk_00.y > a5) {
-        a0->mUnk_b0.mUnk_00.y = a5;
+    a0->mMotion.mVelocity.z = a0->mMotion.mVelocity.z + MUL_FIXED12_ROUNDED(v3, a4);
+    if (a0->mMotion.mVelocity.y > a5) {
+        a0->mMotion.mVelocity.y = a5;
     }
     v4 = -a5;
-    if (a0->mUnk_b0.mUnk_00.y < v4) {
-        a0->mUnk_b0.mUnk_00.y = v4;
+    if (a0->mMotion.mVelocity.y < v4) {
+        a0->mMotion.mVelocity.y = v4;
     }
     func_020afbc4(a0);
     v5 = a6;
     if (v5 >= 0) {
-        v5 = func_0208b948(&a0->mUnk_190, a6, VEC_Mag(&a0->mUnk_b0.mUnk_00));
+        v5 = func_0208b948(&a0->mSound, a6, VEC_Mag(&a0->mMotion.mVelocity));
     }
     func_02044838(v5);
 }
 
-void func_020b23f4(struct Unk021249c8 *a0, s32 (*a1)(), struct Unk0213eaa8B *a2) {
+void func_020b23f4(struct ItemObject *a0, s32 (*a1)(), struct Unk0213eaa8B *a2) {
     void *v1;
 
-    v1 = func_01ffdb08(a0->mUnk_8c.mUnk_0c);
+    v1 = func_01ffdb08(a0->mStatus.mHolderIndex);
     func_020a83c0(a0);
     a1(a0);
-    if ((a0->mUnk_16c & 7) != 0) {
+    if ((a0->mContactFlags & 7) != 0) {
         func_020a8190(a0, a2->mUnk_0c, a2->mUnk_10, a2->mUnk_14);
-        if (a0->mUnk_b0.mUnk_00.x > 0x99a) {
-            a0->mUnk_b0.mUnk_00.x = 0x99a;
+        if (a0->mMotion.mVelocity.x > 0x99a) {
+            a0->mMotion.mVelocity.x = 0x99a;
         }
-        if (a0->mUnk_b0.mUnk_00.y > 0x99a) {
-            a0->mUnk_b0.mUnk_00.y = 0x99a;
+        if (a0->mMotion.mVelocity.y > 0x99a) {
+            a0->mMotion.mVelocity.y = 0x99a;
         }
-        if (a0->mUnk_b0.mUnk_00.z > 0x99a) {
-            a0->mUnk_b0.mUnk_00.z = 0x99a;
+        if (a0->mMotion.mVelocity.z > 0x99a) {
+            a0->mMotion.mVelocity.z = 0x99a;
         }
-        if (a0->mUnk_b0.mUnk_00.x < -0x99a) {
-            a0->mUnk_b0.mUnk_00.x = -0x99a;
+        if (a0->mMotion.mVelocity.x < -0x99a) {
+            a0->mMotion.mVelocity.x = -0x99a;
         }
-        if (a0->mUnk_b0.mUnk_00.y < -0x99a) {
-            a0->mUnk_b0.mUnk_00.y = -0x99a;
+        if (a0->mMotion.mVelocity.y < -0x99a) {
+            a0->mMotion.mVelocity.y = -0x99a;
         }
-        if (a0->mUnk_b0.mUnk_00.z < -0x99a) {
-            a0->mUnk_b0.mUnk_00.z = -0x99a;
+        if (a0->mMotion.mVelocity.z < -0x99a) {
+            a0->mMotion.mVelocity.z = -0x99a;
         }
         return;
     }
@@ -219,23 +219,23 @@ void func_020b23f4(struct Unk021249c8 *a0, s32 (*a1)(), struct Unk0213eaa8B *a2)
         return;
     }
     func_020a826c(a0, a2->mUnk_00, a2->mUnk_04, a2->mUnk_08);
-    if (a0->mUnk_b0.mUnk_00.x > 0x99a) {
-        a0->mUnk_b0.mUnk_00.x = 0x99a;
+    if (a0->mMotion.mVelocity.x > 0x99a) {
+        a0->mMotion.mVelocity.x = 0x99a;
     }
-    if (a0->mUnk_b0.mUnk_00.y > 0x99a) {
-        a0->mUnk_b0.mUnk_00.y = 0x99a;
+    if (a0->mMotion.mVelocity.y > 0x99a) {
+        a0->mMotion.mVelocity.y = 0x99a;
     }
-    if (a0->mUnk_b0.mUnk_00.z > 0x99a) {
-        a0->mUnk_b0.mUnk_00.z = 0x99a;
+    if (a0->mMotion.mVelocity.z > 0x99a) {
+        a0->mMotion.mVelocity.z = 0x99a;
     }
-    if (a0->mUnk_b0.mUnk_00.x < -0x99a) {
-        a0->mUnk_b0.mUnk_00.x = -0x99a;
+    if (a0->mMotion.mVelocity.x < -0x99a) {
+        a0->mMotion.mVelocity.x = -0x99a;
     }
-    if (a0->mUnk_b0.mUnk_00.y < -0x99a) {
-        a0->mUnk_b0.mUnk_00.y = -0x99a;
+    if (a0->mMotion.mVelocity.y < -0x99a) {
+        a0->mMotion.mVelocity.y = -0x99a;
     }
-    if (a0->mUnk_b0.mUnk_00.z < -0x99a) {
-        a0->mUnk_b0.mUnk_00.z = -0x99a;
+    if (a0->mMotion.mVelocity.z < -0x99a) {
+        a0->mMotion.mVelocity.z = -0x99a;
     }
     func_020afbc4(a0);
 }

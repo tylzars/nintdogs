@@ -48,15 +48,15 @@ void func_020eb0d8(struct Unk0203b934_108 *a0) {
     u16 v15;
     s32 v14;
     s32 v16;
-    struct Unk0200cf88 *v17;
-    struct Unk0200cf88 *v18;
-    struct Unk0200cf88 *v19;
+    struct DogObject *v17;
+    struct DogObject *v18;
+    struct DogObject *v19;
     struct Unk0203b934_108 *v20;
     s32 v21;
     void *v22;
     s32 v23;
     s32 v24;
-    struct Unk0200cf88 *v25;
+    struct DogObject *v25;
     void *v26;
     u16 v28;
     s32 v27;
@@ -68,7 +68,7 @@ void func_020eb0d8(struct Unk0203b934_108 *a0) {
                 return;
             }
             if (func_020ce710() == 1) {
-                func_02027cbc((struct Unk0200cf88 *) func_01ffdb08(a0->mUnk_11c), 1);
+                func_02027cbc((struct DogObject *) func_01ffdb08(a0->mUnk_11c), 1);
                 a0->mUnk_118 = 0x1f;
                 a0->mUnk_11c = -1;
                 func_020decd0(a0, 2);
@@ -100,7 +100,7 @@ void func_020eb0d8(struct Unk0203b934_108 *a0) {
                 return;
             }
             func_020ce674(1);
-            func_02027cbc((struct Unk0200cf88 *) func_01ffdb08(a0->mUnk_11c), 1);
+            func_02027cbc((struct DogObject *) func_01ffdb08(a0->mUnk_11c), 1);
             a0->mUnk_118 = 0x1f;
             a0->mUnk_11c = -1;
             func_020decd0(a0, 2);

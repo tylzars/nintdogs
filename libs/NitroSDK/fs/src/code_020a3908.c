@@ -313,7 +313,7 @@ void func_020a3e2c(struct Unk020a3e2c *a0) {
             }
             func_020f9614(1);
             v9 = func_0209fe74(&a0->mUnk_00, a0->mUnk_8c);
-            func_020240d0((struct Unk0200cf88 *) func_01ffdb08((s16) a0->mUnk_1d10[0]), a0->mUnk_68[v9]);
+            func_020240d0((struct DogObject *) func_01ffdb08((s16) a0->mUnk_1d10[0]), a0->mUnk_68[v9]);
             if (v9 < a0->mUnk_88 - 1) {
                 do {
                     v10 = v9 + 1;

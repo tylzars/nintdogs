@@ -4,7 +4,7 @@
 #include "code_02006fd8.h"
 #include "code_02007de4.h"
 
-struct Unk0200cf88;
+struct DogObject;
 struct Unkov004_02162b90X;
 struct Unkov004_02162db8Z;
 
@@ -18,14 +18,14 @@ struct Unkov004_02162db8Z {
     /* c */ s32 pad_0c[1];
 };
 
-void func_ov004_02162b90(struct Unk0200cf88 *a0);
-void func_ov004_02162ca4(struct Unk0200cf88 *a0);
-void func_ov004_02162db8(struct Unk0200cf88 *a0);
-void func_ov004_02162eec(struct Unk0200cf88 *a0);
-void func_ov004_02163040(struct Unk0200cf88 *a0);
-void func_ov004_02163190(struct Unk0200cf88 *a0);
-void func_ov004_021632c4(struct Unk0200cf88 *a0);
-void func_ov004_021633f8(struct Unk0200cf88 *a0);
-void func_ov004_02163548(struct Unk0200cf88 *a0);
-void func_ov004_02163698(struct Unk0200cf88 *a0);
-void func_ov004_021637cc(struct Unk0200cf88 *a0);
+void func_ov004_02162b90(struct DogObject *a0);
+void func_ov004_02162ca4(struct DogObject *a0);
+void func_ov004_02162db8(struct DogObject *a0);
+void func_ov004_02162eec(struct DogObject *a0);
+void func_ov004_02163040(struct DogObject *a0);
+void func_ov004_02163190(struct DogObject *a0);
+void func_ov004_021632c4(struct DogObject *a0);
+void func_ov004_021633f8(struct DogObject *a0);
+void func_ov004_02163548(struct DogObject *a0);
+void func_ov004_02163698(struct DogObject *a0);
+void func_ov004_021637cc(struct DogObject *a0);

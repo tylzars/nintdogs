@@ -37,7 +37,7 @@ static inline s32 func_020b1ad0_inline2(Vec3 *a0, struct Unk020ab798 *a1) {
     s32 v1;
     s32 v2;
 
-    v1 = VEC_DotProduct(a0, &a1->mUnk_b0.mUnk_00);
+    v1 = VEC_DotProduct(a0, &a1->mUnk_b0.mVelocity);
     if (v1 < 0x19a) {
         return 0;
     }
@@ -49,19 +49,19 @@ static inline s32 func_020b1ad0_inline2(Vec3 *a0, struct Unk020ab798 *a1) {
     }
 }
 
-void func_020b1ad0(struct Unk0200cf88 *a0, struct Unk020ab798 *a1) {
+void func_020b1ad0(struct DogObject *a0, struct Unk020ab798 *a1) {
     Vec3 b0;
 
     func_02027658(a0, &b0);
-    VEC_Subtract(&b0, &a1->mUnk_b0.mUnk_0c, &b0);
+    VEC_Subtract(&b0, &a1->mUnk_b0.mPos, &b0);
     if (func_020b1ad0_inline(&b0) == 0) {
         return;
     }
-    func_020b19f8((struct Unk021249c8 *) a1, a0, func_020b1ad0_inline2(&b0, a1));
+    func_020b19f8((struct ItemObject *) a1, a0, func_020b1ad0_inline2(&b0, a1));
 }
 
-void func_020b19f8(struct Unk021249c8 *a0, struct Unk0200cf88 *a1, s32 a2) {
-    if (a0->mUnk_8c.mUnk_04 != 1) {
+void func_020b19f8(struct ItemObject *a0, struct DogObject *a1, s32 a2) {
+    if (a0->mStatus.mState != 1) {
         return;
     }
     if (data_02159e7c->mUnk_00 == 1) {
@@ -72,7 +72,7 @@ void func_020b19f8(struct Unk021249c8 *a0, struct Unk0200cf88 *a1, s32 a2) {
     }
     switch (a2) {
         case 1:
-            func_020274a8(a1, &a0->mUnk_b0.mUnk_0c);
+            func_020274a8(a1, &a0->mMotion.mPos);
             func_0202706c(a1, 4);
             return;
         case 2:
@@ -82,7 +82,7 @@ void func_020b19f8(struct Unk021249c8 *a0, struct Unk0200cf88 *a1, s32 a2) {
             func_0202706c(a1, 2);
             return;
         case 4:
-            func_02027484(a1, &a0->mUnk_b0.mUnk_0c);
+            func_02027484(a1, &a0->mMotion.mPos);
             func_0202706c(a1, 1);
             return;
         case 0:
@@ -120,7 +120,7 @@ void func_020b182c(struct Unk020ab798 *a0, struct Unk020ab798B *a1, s32 a2) {
     if (b0.mUnk_00.mUnk_08 < -0x333) {
         b0.mUnk_00.mUnk_08 = -0x333;
     }
-    v1 = &a0->mUnk_b0.mUnk_0c;
+    v1 = &a0->mUnk_b0.mPos;
     VEC_Add(v1, (Vec3 *) (&b0), v1);
     for (v2 = 0; v2 < 3; v2++) {
         if ((a0->mUnk_16c & (1 << v2 + 3)) != 0 && (v3 = func_01ffdb08(v2)) != 0) {
@@ -128,39 +128,39 @@ void func_020b182c(struct Unk020ab798 *a0, struct Unk020ab798B *a1, s32 a2) {
         }
     }
     if (a0->mUnk_a2 == 0) {
-        a0->mUnk_b0.mUnk_00.x = a0->mUnk_b0.mUnk_00.x + (a1->mUnk_00.mUnk_00 << a2);
-        a0->mUnk_b0.mUnk_00.z = a0->mUnk_b0.mUnk_00.z + (a1->mUnk_00.mUnk_08 << a2);
+        a0->mUnk_b0.mVelocity.x = a0->mUnk_b0.mVelocity.x + (a1->mUnk_00.mUnk_00 << a2);
+        a0->mUnk_b0.mVelocity.z = a0->mUnk_b0.mVelocity.z + (a1->mUnk_00.mUnk_08 << a2);
     }
-    if (a0->mUnk_b0.mUnk_00.x > 0x99a) {
-        a0->mUnk_b0.mUnk_00.x = 0x99a;
+    if (a0->mUnk_b0.mVelocity.x > 0x99a) {
+        a0->mUnk_b0.mVelocity.x = 0x99a;
     }
-    if (a0->mUnk_b0.mUnk_00.y > 0x99a) {
-        a0->mUnk_b0.mUnk_00.y = 0x99a;
+    if (a0->mUnk_b0.mVelocity.y > 0x99a) {
+        a0->mUnk_b0.mVelocity.y = 0x99a;
     }
-    if (a0->mUnk_b0.mUnk_00.z > 0x99a) {
-        a0->mUnk_b0.mUnk_00.z = 0x99a;
+    if (a0->mUnk_b0.mVelocity.z > 0x99a) {
+        a0->mUnk_b0.mVelocity.z = 0x99a;
     }
-    if (a0->mUnk_b0.mUnk_00.x < -0x99a) {
-        a0->mUnk_b0.mUnk_00.x = -0x99a;
+    if (a0->mUnk_b0.mVelocity.x < -0x99a) {
+        a0->mUnk_b0.mVelocity.x = -0x99a;
     }
-    if (a0->mUnk_b0.mUnk_00.y < -0x99a) {
-        a0->mUnk_b0.mUnk_00.y = -0x99a;
+    if (a0->mUnk_b0.mVelocity.y < -0x99a) {
+        a0->mUnk_b0.mVelocity.y = -0x99a;
     }
-    if (a0->mUnk_b0.mUnk_00.z < -0x99a) {
-        a0->mUnk_b0.mUnk_00.z = -0x99a;
+    if (a0->mUnk_b0.mVelocity.z < -0x99a) {
+        a0->mUnk_b0.mVelocity.z = -0x99a;
     }
     if (a0->mUnk_90 != 1) {
         return;
     }
-    v4 = a0->mUnk_b0.mUnk_00.y;
-    v5 = a0->mUnk_b0.mUnk_00.x;
+    v4 = a0->mUnk_b0.mVelocity.y;
+    v5 = a0->mUnk_b0.mVelocity.x;
     if (v4 <= 0) {
         v4 = -v4;
     }
     if (v5 <= 0) {
         v5 = -v5;
     }
-    v6 = a0->mUnk_b0.mUnk_00.z;
+    v6 = a0->mUnk_b0.mVelocity.z;
     v7 = v5 + v4;
     if (v6 <= 0) {
         v6 = -v6;

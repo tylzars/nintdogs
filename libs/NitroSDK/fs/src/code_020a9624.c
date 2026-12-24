@@ -101,7 +101,7 @@ static inline void func_020a9734_inline2(Vec3 *a3) {
     a3->z = 0;
 }
 
-void func_020a9734(struct Unk0203b934_108 *a0, void *a1, s32 a2, s32 a3, s32 a4, struct Unk0206ab00 *a5) {
+void func_020a9734(struct Unk0203b934_108 *a0, void *a1, s32 a2, s32 a3, s32 a4, struct Motion *a5) {
     Vec3 *v1;
     Vec3 *v2;
     s32 v6;
@@ -124,15 +124,15 @@ void func_020a9734(struct Unk0203b934_108 *a0, void *a1, s32 a2, s32 a3, s32 a4,
     func_020a9968(a0, &b0, &b4);
     v6 = b4;
     v7 = b0;
-    a5->mUnk_00.x = 0;
-    a5->mUnk_00.y = 0;
-    a5->mUnk_00.z = 0;
-    func_01ff832c(-MUL_FIXED12_ROUNDED(a2, v7), &b8, &a5->mUnk_00, &a5->mUnk_00);
-    func_01ff832c(MUL_FIXED12_ROUNDED(a3, v6), &b20, &a5->mUnk_00, &a5->mUnk_00);
+    a5->mVelocity.x = 0;
+    a5->mVelocity.y = 0;
+    a5->mVelocity.z = 0;
+    func_01ff832c(-MUL_FIXED12_ROUNDED(a2, v7), &b8, &a5->mVelocity, &a5->mVelocity);
+    func_01ff832c(MUL_FIXED12_ROUNDED(a3, v6), &b20, &a5->mVelocity, &a5->mVelocity);
     if (v6 < 0) {
         v6 = -(v6 >> 1);
     }
-    func_01ff832c(MUL_FIXED12_ROUNDED(a4, v6), &b32, &a5->mUnk_00, &a5->mUnk_00);
+    func_01ff832c(MUL_FIXED12_ROUNDED(a4, v6), &b32, &a5->mVelocity, &a5->mVelocity);
 }
 
 void func_020a9624(Vec3 *a0, Vec3 *a1, s32 a2, Vec3 *a3) {

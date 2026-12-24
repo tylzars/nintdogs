@@ -37,7 +37,7 @@ void func_020b758c(Vec3 *a0, Vec3 *a1, Vec3 *a2, void *a3, void *a4, void *a5) {
     func_020b758c_inline(a1);
 }
 
-void func_020b70e0(struct Unk020b8774B *a0, struct Unk0206ab00 *a1, s32 a2) {
+void func_020b70e0(struct Unk020b8774B *a0, struct Motion *a1, s32 a2) {
     void *v3;
     void *v4;
     s32 v14;
@@ -82,7 +82,7 @@ void func_020b70e0(struct Unk020b8774B *a0, struct Unk0206ab00 *a1, s32 a2) {
 
     v1 = func_020b2c40(&b12);
     if (v1 == 0) {
-        a0->mUnk_00 = a1->mUnk_00;
+        a0->mUnk_00 = a1->mVelocity;
         v33 = -(&a0->mUnk_00)->x;
         b276.y = 0;
         b276.x = v33;
@@ -99,11 +99,11 @@ void func_020b70e0(struct Unk020b8774B *a0, struct Unk0206ab00 *a1, s32 a2) {
         a0->mUnk_24 = data_0213ed3c;
         return;
     }
-    b60 = a1->mUnk_00;
+    b60 = a1->mVelocity;
     func_020b7674(&b48, &b36, &b24, &b60, &b12);
     func_020b2b3c(&b4, &b6, &b60, &b24, &b48);
-    func_02027658((struct Unk0200cf88 *) func_01ffdb08(b4), &b72);
-    func_02027658((struct Unk0200cf88 *) func_01ffdb08(b6), &b84);
+    func_02027658((struct DogObject *) func_01ffdb08(b4), &b72);
+    func_02027658((struct DogObject *) func_01ffdb08(b6), &b84);
     v3 = func_01ffdb08(b4);
     v4 = func_01ffdb08(b6);
     func_02027540(v3, &b144);
@@ -130,8 +130,8 @@ void func_020b70e0(struct Unk020b8774B *a0, struct Unk0206ab00 *a1, s32 a2) {
     }
     v17 = FX_Div(v15, v14);
     func_020b2b3c(&b8, &b10, &b60, &b24, &b36);
-    func_020b2a54((struct Unk0200cf88 *) func_01ffdb08(b8), &b180);
-    func_020b2a54((struct Unk0200cf88 *) func_01ffdb08(b10), &b192);
+    func_020b2a54((struct DogObject *) func_01ffdb08(b8), &b180);
+    func_020b2a54((struct DogObject *) func_01ffdb08(b10), &b192);
     func_01ff832c(-func_020b2af4(b8), &b36, &b180, &b180);
     func_01ff832c(func_020b2af4(b10), &b36, &b192, &b192);
     VEC_Subtract(&b180, &b60, &b204);
@@ -199,9 +199,9 @@ void func_020b6df0(Vec3 *a0, Vec3 *a1, Vec3 *a2, Vec3 *a3, Vec3 *a4, struct Unk0
 
     if (a5) {
         v1 = a5->mUnk_f8 + 0x1000;
-        func_01ff832c(-v1, a4, &a5->mUnk_b0.mUnk_0c, a0);
-        func_01ff832c(v1, a4, &a5->mUnk_b0.mUnk_0c, a1);
-        v2 = VEC_DotProduct(&a5->mUnk_b0.mUnk_00, a4);
+        func_01ff832c(-v1, a4, &a5->mUnk_b0.mPos, a0);
+        func_01ff832c(v1, a4, &a5->mUnk_b0.mPos, a1);
+        v2 = VEC_DotProduct(&a5->mUnk_b0.mVelocity, a4);
         v3 = MUL_FIXED12_ROUNDED(v2, 0x3c000);
         if (v3 > 0) {
             func_01ff832c(v3, a4, a1, a1);
@@ -257,7 +257,7 @@ void func_020b6df0(Vec3 *a0, Vec3 *a1, Vec3 *a2, Vec3 *a3, Vec3 *a4, struct Unk0
     }
 }
 
-void func_020b6a24(struct Unk020b8774B *a0, struct Unk0206ab00 *a1, s32 a2, s32 a3) {
+void func_020b6a24(struct Unk020b8774B *a0, struct Motion *a1, s32 a2, s32 a3) {
     s32 v1;
     s32 v12;
     s32 v13;
@@ -299,7 +299,7 @@ void func_020b6a24(struct Unk020b8774B *a0, struct Unk0206ab00 *a1, s32 a2, s32 
         b8.y = MUL_FIXED12_ROUNDED(b8.y, 0x800);
         b8.z = MUL_FIXED12_ROUNDED(b8.z, 0x800);
     }
-    b56 = a1->mUnk_00;
+    b56 = a1->mVelocity;
     func_020b7674(&b44, &b32, &b20, &b56, &b8);
     func_020b6df0(&b68, &b80, &b56, &b20, &b44, (struct Unk020b6df0C *) a3);
     VEC_Subtract(&b68, &b56, &b92);

@@ -10,7 +10,7 @@
 
 u16 *func_0210a4f4(u32 a0, s32 a1);
 
-struct Unk0200cf88;
+struct DogObject;
 struct Unk0210a860;
 struct Unk0210a860B;
 struct Unk0210ac00;
@@ -22,7 +22,7 @@ struct Unk02144f7cB;
 
 struct Unk0210a860 {
     /* 0 */ struct Unk0210ac00 mUnk_00;
-    /* 4 */ struct Unk0200cf88 *mUnk_04;
+    /* 4 */ struct DogObject *mUnk_04;
     /* 8 */ s32 pad_08[1];
 };
 
@@ -63,7 +63,7 @@ void func_0210aa68(struct Unk0210a860 *a0);
 void func_0210aad0(struct Unk0210a860 *a0);
 void func_0210ab30(struct Unk0210a860 *a0);
 void func_0210ab98(struct Unk0210a860 *a0);
-void func_0210ac00(struct Unk0210ac00 *a0, s32 a1, struct Unk0200cf88 *a2);
+void func_0210ac00(struct Unk0210ac00 *a0, s32 a1, struct DogObject *a2);
 s32 func_0210aee4(void);
 void func_0210af18(struct Unk0210b1a4 *a0);
 void func_0210af48(struct Unk0210b1a4 *a0);

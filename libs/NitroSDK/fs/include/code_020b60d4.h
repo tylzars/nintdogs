@@ -3,7 +3,7 @@
 #include "types.h"
 
 struct Unk020b8774B;
-struct Unk0206ab00;
+struct Motion;
 
 extern s32 data_0213ee50;
 extern s32 data_0213ee54;

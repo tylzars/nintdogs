@@ -7,18 +7,18 @@
 #include "ov005/code_02164b18.h"
 #include "code_02074848.h"
 
-static inline struct Unk021249c8 *func_ov005_0215e51c_inline(s32 a0) {
-    if (a0 < 0 || data_021555f8->mUnk_20 <= a0) {
+static inline struct ItemObject *func_ov005_0215e51c_inline(s32 a0) {
+    if (a0 < 0 || gItemManager->mItemCount <= a0) {
         return 0;
     }
-    return data_021555f8->mUnk_04[a0];
+    return gItemManager->mItems[a0];
 }
 
 static inline s32 func_ov005_0215e51c_inline2(s32 a0) {
-    struct Unk021249c8 *v0;
+    struct ItemObject *v0;
 
     v0 = func_ov005_0215e51c_inline(a0);
-    if (v0 != 0 && v0->mUnk_8c.mUnk_0a == 8) {
+    if (v0 != 0 && v0->mStatus.mCategory == 8) {
         return 1;
     }
     return 0;
@@ -26,7 +26,7 @@ static inline s32 func_ov005_0215e51c_inline2(s32 a0) {
 
 static inline s32 func_ov005_0215e51c_inline3(Vec3 *a0, Vec3 *a1) {
     struct Unk0203b934_108 *v0;
-    struct Unk021249c8 *v1;
+    struct ItemObject *v1;
     Vec3 b0;
     s32 v2;
     s32 v3;
@@ -50,7 +50,7 @@ static inline s32 func_ov005_0215e51c_inline4(s64 a0, s64 a1) {
     return (s32) ((a0 * a1 + 0x800) >> 12);
 }
 
-static inline s32 func_ov005_0215e51c_inline5(struct Unk0200cf88 *a0, Vec3 *a1, Vec3 *a2, Vec3 *a3, s32 a4) {
+static inline s32 func_ov005_0215e51c_inline5(struct DogObject *a0, Vec3 *a1, Vec3 *a2, Vec3 *a3, s32 a4) {
     s32 v0;
     s32 v1;
 
@@ -60,27 +60,27 @@ static inline s32 func_ov005_0215e51c_inline5(struct Unk0200cf88 *a0, Vec3 *a1, 
 }
 
 static inline s32 func_ov005_0215e51c_inline6(s32 a0) {
-    struct Unk0214da84 *v0;
+    struct DogManager *v0;
     s32 v1;
 
-    v0 = data_0214da84;
-    v1 = v0->mUnk_00 * 0x10dcd + 1;
-    v0->mUnk_00 = v1;
+    v0 = gDogManager;
+    v1 = v0->mRandomSeed * 0x10dcd + 1;
+    v0->mRandomSeed = v1;
     return (u32) ((u16) v1 * a0) >> 0x10;
 }
 
-s32 func_ov005_0215e51c(struct Unk0200cf88 *a0, s32 a1) {
+s32 func_ov005_0215e51c(struct DogObject *a0, s32 a1) {
     Vec3 b0;
     Vec3 b12;
 
     if (func_ov005_0215e51c_inline3(&b0, &b12) != 0) {
         if (a1 == 1) {
-            if (func_ov005_0215e51c_inline5(a0, &a0->mUnk_2f4[0], &b0, &b12, 0x4ce)) {
+            if (func_ov005_0215e51c_inline5(a0, &a0->mTouchPoints[0], &b0, &b12, 0x4ce)) {
                 func_0203e5e8(a0, 0x468);
                 return 1;
             }
         }
-        if (func_ov005_0215e51c_inline5(a0, &a0->mUnk_2f4[2], &b0, &b12, 0x334)) {
+        if (func_ov005_0215e51c_inline5(a0, &a0->mTouchPoints[2], &b0, &b12, 0x334)) {
             switch (a1) {
                 case 1:
                     func_0203e5e8(a0, 0x46a);

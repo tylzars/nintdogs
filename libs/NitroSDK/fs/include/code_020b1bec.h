@@ -5,11 +5,11 @@
 #include "code_02007de4.h"
 #include "code_020aa218.h"
 
-struct Unk021249c8;
+struct ItemObject;
 struct Unk020b2188;
 struct Unk020b1becB;
-void func_020b2360(struct Unk021249c8 *a0, s32 a1);
-void func_020b2274(struct Unk021249c8 *a0);
+void func_020b2360(struct ItemObject *a0, s32 a1);
+void func_020b2274(struct ItemObject *a0);
 s32 func_020b2188(Vec3 *a0, s32 a1, struct Unk020b2188 *a2, s32 a3);
 s32 func_020b1f88(void *a0, void *a1, s32 a2, void *a3);
 s32 func_020b1ddc(void *a0, void *a1, s32 a2, void *a3);

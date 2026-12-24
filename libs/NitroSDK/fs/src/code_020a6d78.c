@@ -57,9 +57,9 @@ void func_020a6df8(s16 a0) {
     s32 v1;
     s16 v2;
     struct Unk02159e0c *v3;
-    struct Unk021249c8 *v4;
+    struct ItemObject *v4;
     s32 v5;
-    struct Unk021555f8B *v6;
+    struct ItemManager *v6;
     s32 v8;
     struct Unk02159e0c *v9;
     s32 v12;
@@ -68,9 +68,9 @@ void func_020a6df8(s16 a0) {
     s16 v16;
     s32 v15;
     s32 v18;
-    struct Unk021249c8 *v19;
+    struct ItemObject *v19;
 
-    switch (data_021555f8->mUnk_22) {
+    switch (gItemManager->mUnk_22) {
         case 0x45:
             v1 = 7;
             break;
@@ -81,14 +81,14 @@ void func_020a6df8(s16 a0) {
     v2 = 0;
     if (v1 > 0) {
         do {
-            v3 = data_021555f8->mUnk_28;
+            v3 = gItemManager->mUnk_28;
             v4 = v3->mUnk_1a8[v2].mUnk_08;
             v5 = func_020c8354(v3, v2);
             v2++;
-            v4->mUnk_1ec = v5;
+            v4->mArcName = v5;
         } while (v2 < v1);
     }
-    v6 = data_021555f8;
+    v6 = gItemManager;
     if (v6->mUnk_34 != 0) {
         v6->mUnk_34(v6->mUnk_28);
         return;
@@ -266,11 +266,11 @@ void func_020a6df8(s16 a0) {
     do {
         v19 = v9->mUnk_1a8[v16].mUnk_08;
         v13(v19, v9->mUnk_28);
-        v19->mUnk_8c.mUnk_10 = v18;
-        v19->mUnk_88 = data_021555f8->mUnk_20;
+        v19->mStatus.mUnk_10 = v18;
+        v19->mItemIndex = gItemManager->mItemCount;
         v16++;
-        data_021555f8->mUnk_04[data_021555f8->mUnk_20] = v19;
-        data_021555f8->mUnk_20++;
+        gItemManager->mItems[gItemManager->mItemCount] = v19;
+        gItemManager->mItemCount++;
     } while (v16 < v15);
 }
 

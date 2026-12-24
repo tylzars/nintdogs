@@ -294,7 +294,7 @@ void func_020de73c(struct Unk0203b934_108 *a0) {
     s16 v2;
     void *v3;
     s32 v4;
-    struct Unk021249c8 *v6;
+    struct ItemObject *v6;
     s32 v7;
 
     v1 = 0;
@@ -314,11 +314,11 @@ void func_020de73c(struct Unk0203b934_108 *a0) {
         }
     }
     v4 = data_02159e94->mUnk_7a;
-    v6 = v4 < 0 || data_021555f8->mUnk_20 <= v4 ? 0 : data_021555f8->mUnk_04[v4];
+    v6 = v4 < 0 || gItemManager->mItemCount <= v4 ? 0 : gItemManager->mItems[v4];
     if (!v6) {
         return;
     }
-    v7 = v6->mUnk_8c.mUnk_04;
+    v7 = v6->mStatus.mState;
     if (v7 != 2 && v7 != 3) {
         return;
     }
@@ -673,7 +673,7 @@ void func_020dd924(struct Unk0203b934_108 *a0) {
         Vec3 b136;
         Vec3 b148;
         Vec3 b160;
-        struct Unk0200cf88 *b172[3];
+        struct DogObject *b172[3];
 
         func_020dd924_inline(&b4, &b16, &b28);
         a0->mUnk_a8 = a0->mUnk_9c;
@@ -719,7 +719,7 @@ void func_020dd924(struct Unk0203b934_108 *a0) {
                     func_01ff832c(func_02027528(b172[1]), &b160, &b64, &a0->mUnk_d0[1]);
                     break;
                 case 2: {
-                    struct Unk0200cf88 *v8 = b172[1];
+                    struct DogObject *v8 = b172[1];
 
                     func_01ff832c(-(func_02027528(b172[0]) + func_02027528(v8)), &b160, &b64, &a0->mUnk_d0[0]);
                     func_01ff832c(func_02027528(b172[2]) + func_02027528(v8), &b160, &b64, &a0->mUnk_d0[2]);
@@ -755,13 +755,13 @@ void func_020dd924(struct Unk0203b934_108 *a0) {
         Vec3 b184;
 
         VEC_Subtract(&a0->mUnk_9c, &a0->mUnk_a8, &b184);
-        func_02112bb8(&a0->mUnk_50, (struct Unk0206ab00 *) &b184, 0, a0->mUnk_34 != -1, 0);
+        func_02112bb8(&a0->mUnk_50, (struct Motion *) &b184, 0, a0->mUnk_34 != -1, 0);
     }
     a0->mUnk_10e = -1;
     a0->mUnk_110 = -1;
 }
 
-struct Unk021249c8 *func_020dcbf0(void *a0, s32 a1) {
+struct ItemObject *func_020dcbf0(void *a0, s32 a1) {
     struct Unk0203b934_108 *v1;
     s16 i;
     s16 j;
@@ -1223,7 +1223,7 @@ struct Unk021249c8 *func_020dcbf0(void *a0, s32 a1) {
     }
     data_02159e94 = v1;
     func_020066f0(9, func_020dfaf8);
-    return (struct Unk021249c8 *) v1;
+    return (struct ItemObject *) v1;
 }
 
 s32 data_02159e98;
@@ -1311,8 +1311,8 @@ s32 func_020dc9d0(struct Unk0203b934_108 *a0) {
     return v1;
 }
 
-static inline struct Unk021249c8 *func_020dc900_inline(s32 a0) {
-    return a0 < 0 || data_021555f8->mUnk_20 <= a0 ? 0 : data_021555f8->mUnk_04[a0];
+static inline struct ItemObject *func_020dc900_inline(s32 a0) {
+    return a0 < 0 || gItemManager->mItemCount <= a0 ? 0 : gItemManager->mItems[a0];
 }
 
 s32 func_020dc900(void) {
@@ -1320,7 +1320,7 @@ s32 func_020dc900(void) {
     s32 v2;
     struct Unk02159e78B *v3;
     s32 v4;
-    struct Unk021249c8 *v6;
+    struct ItemObject *v6;
     s32 v7;
     Vec3 b0;
     enum { func_020dc900_enum } v8;
@@ -1335,10 +1335,10 @@ s32 func_020dc900(void) {
         if (!v6) {
             return v8;
         }
-        if (v6->mUnk_8c.mUnk_04 == 3) {
+        if (v6->mStatus.mState == 3) {
             return v8;
         }
-        b0 = v6->mUnk_b0.mUnk_0c;
+        b0 = v6->mMotion.mPos;
         v7 = v4 + v3->mUnk_10 - b0.z;
         if (v7 < 0) {
             v7 = 0;
@@ -1354,7 +1354,7 @@ s32 func_020dc7dc(s32 a0, s32 *a1, s32 *a2) {
     s16 v3;
     s32 v4;
     s32 v5;
-    struct Unk021249c8 *v7;
+    struct ItemObject *v7;
     s32 v8;
     s32 v9;
     Vec3 b0;
@@ -1364,13 +1364,13 @@ s32 func_020dc7dc(s32 a0, s32 *a1, s32 *a2) {
     v3 = 0;
     v4 = 0;
     v5 = v1->mUnk_0c;
-    if (v2 < 0 || data_021555f8->mUnk_20 <= v2) {
+    if (v2 < 0 || gItemManager->mItemCount <= v2) {
         v7 = 0;
     } else {
-        v7 = data_021555f8->mUnk_04[v2];
+        v7 = gItemManager->mItems[v2];
     }
-    if (v7 && v7->mUnk_8c.mUnk_04 != 3) {
-        b0 = v7->mUnk_b0.mUnk_0c;
+    if (v7 && v7->mStatus.mState != 3) {
+        b0 = v7->mMotion.mPos;
         v4 = v5 + v1->mUnk_10 - b0.z;
         if (v4 < 0) {
             v4 = 0;

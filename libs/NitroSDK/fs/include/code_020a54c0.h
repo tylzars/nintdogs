@@ -7,7 +7,7 @@
 #include "code_020b970c.h"
 #include "code_020ba0b0.h"
 
-struct Unk0206ab00;
+struct Motion;
 struct Unk0207d42cB;
 struct Unk020a561c;
 struct Unk020b8774B;

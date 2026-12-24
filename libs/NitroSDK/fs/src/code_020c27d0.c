@@ -272,7 +272,7 @@ s32 func_020c2b8c(s16 a0) {
     return a0;
 }
 
-s32 func_020c2b08(struct Unk0200cf88 *a0) {
+s32 func_020c2b08(struct DogObject *a0) {
     MtxFx43 b0;
     Vec3 b48;
     Vec3 b60;
@@ -290,48 +290,48 @@ s32 func_020c2b08(struct Unk0200cf88 *a0) {
     return VEC_DotProduct(&b60, &b48) > 0;
 }
 
-void func_020c2a5c(struct Unk021249c8 *a0, s32 *a1, s32 a2) {
+void func_020c2a5c(struct ItemObject *a0, s32 *a1, s32 a2) {
     struct Unk020ad6fcB *v1;
 
     func_020a7924(a0, (s16) a2);
-    a0->mUnk_1f4 = (s32(*)()) func_020c27d0;
-    a0->mUnk_1f8 = (s32(*)()) func_020c26bc;
-    a0->mUnk_1f0 = (s32(*)()) func_020c2a38;
-    a0->mUnk_214 = func_020038a8(a1, 4);
-    if (a0->mUnk_214) {
-        v1 = a0->mUnk_214;
+    a0->mEnterStateCallback = (s32(*)()) func_020c27d0;
+    a0->mUpdateStateCallback = (s32(*)()) func_020c26bc;
+    a0->mRemoveCallback = (s32(*)()) func_020c2a38;
+    a0->mWork = func_020038a8(a1, 4);
+    if (a0->mWork) {
+        v1 = a0->mWork;
         v1->mUnk_00 = 0;
     }
-    a0->mUnk_00.mUnk_24.x = 0x800;
-    a0->mUnk_00.mUnk_24.y = 0x800;
-    a0->mUnk_00.mUnk_24.z = 0x800;
-    a0->mUnk_124 = 0x28f;
-    a0->mUnk_8c.mUnk_20 = 0x4b0;
-    a0->mUnk_f8 = 0x5ec;
-    a0->mUnk_120 = 0x5ec;
-    a0->mUnk_128 = 0x5ec;
-    a0->mUnk_12c = 1;
+    a0->mModelObject.mScale.x = 0x800;
+    a0->mModelObject.mScale.y = 0x800;
+    a0->mModelObject.mScale.z = 0x800;
+    a0->mGripThickness = 0x28f;
+    a0->mStatus.mShadowScale = 0x4b0;
+    a0->mRadius = 0x5ec;
+    a0->mHitRadius = 0x5ec;
+    a0->mGripLength = 0x5ec;
+    a0->mGripOffsetKind = 1;
 }
 
-void func_020c2a4c(struct Unk021249c8 *a0, s32 *a1) {
+void func_020c2a4c(struct ItemObject *a0, s32 *a1) {
     func_020c2a5c(a0, a1, 0x70);
 }
 
-void func_020c2a3c(struct Unk021249c8 *a0, s32 *a1) {
+void func_020c2a3c(struct ItemObject *a0, s32 *a1) {
     func_020c2a5c(a0, a1, 0x71);
 }
 
 void func_020c2a38(void) {}
 
-void func_020c2890(struct Unk021249c8 *a0) {
-    struct Unk0200cf88 *v1;
+void func_020c2890(struct ItemObject *a0) {
+    struct DogObject *v1;
     Vec3 b0;
     Vec3 b12;
     Vec3 b24;
     MtxFx43 b36;
 
     func_020a7460(a0);
-    a0->mUnk_18c->mUnk_00.mUnk_20 |= 1;
+    a0->mShadow->mModelObject.mModelFlags |= 1;
     switch (data_02159e7c->mUnk_00) {
         case 9:
             if (func_ov004_0215a758() != 0) {
@@ -365,36 +365,36 @@ void func_020c2890(struct Unk021249c8 *a0) {
     b0.y = -b0.y;
     b0.z = -b0.z;
     VEC_CrossProduct(&b0, &b12, &b24);
-    a0->mUnk_b0.mUnk_18.mRows[0].x = b0.x;
-    a0->mUnk_b0.mUnk_18.mRows[0].y = b0.y;
-    a0->mUnk_b0.mUnk_18.mRows[0].z = b0.z;
-    a0->mUnk_b0.mUnk_18.mRows[1].x = b12.x;
-    a0->mUnk_b0.mUnk_18.mRows[1].y = b12.y;
-    a0->mUnk_b0.mUnk_18.mRows[1].z = b12.z;
-    a0->mUnk_b0.mUnk_18.mRows[2].x = b24.x;
-    a0->mUnk_b0.mUnk_18.mRows[2].y = b24.y;
-    a0->mUnk_b0.mUnk_18.mRows[2].z = b24.z;
+    a0->mMotion.mRotation.mRows[0].x = b0.x;
+    a0->mMotion.mRotation.mRows[0].y = b0.y;
+    a0->mMotion.mRotation.mRows[0].z = b0.z;
+    a0->mMotion.mRotation.mRows[1].x = b12.x;
+    a0->mMotion.mRotation.mRows[1].y = b12.y;
+    a0->mMotion.mRotation.mRows[1].z = b12.z;
+    a0->mMotion.mRotation.mRows[2].x = b24.x;
+    a0->mMotion.mRotation.mRows[2].y = b24.y;
+    a0->mMotion.mRotation.mRows[2].z = b24.z;
 }
 
-void func_020c27d0(struct Unk021249c8 *a0) {
-    switch (a0->mUnk_8c.mUnk_04) {
+void func_020c27d0(struct ItemObject *a0) {
+    switch (a0->mStatus.mState) {
         case 2:
             func_020c2890(a0);
             return;
         case 1:
             func_020a7470(a0);
-            a0->mUnk_18c->mUnk_00.mUnk_20 &= ~1;
-            a0->mUnk_b0.mUnk_0c.x = func_0211c9dc();
-            a0->mUnk_b0.mUnk_0c.y = 0x5ec;
+            a0->mShadow->mModelObject.mModelFlags &= ~1;
+            a0->mMotion.mPos.x = func_0211c9dc();
+            a0->mMotion.mPos.y = 0x5ec;
             return;
         case 4:
             func_020a7470(a0);
-            a0->mUnk_18c->mUnk_00.mUnk_20 &= ~1;
+            a0->mShadow->mModelObject.mModelFlags &= ~1;
             func_020a8df4(a0);
             if (data_02159e7c->mUnk_00 == 9 && func_ov004_0215a758() != 0) {
                 return;
             }
-            a0->mUnk_162 = 0;
+            a0->mHoldEaseTimer = 0;
             return;
     }
 }

@@ -39,37 +39,37 @@
 
 u16 data_0213e718 = 6;
 
-static inline struct Unk021249c8 *func_020a6080_inline(s32 a0) {
-    if (a0 < 0 || data_021555f8->mUnk_20 <= a0) {
+static inline struct ItemObject *func_020a6080_inline(s32 a0) {
+    if (a0 < 0 || gItemManager->mItemCount <= a0) {
         return 0;
     }
-    return data_021555f8->mUnk_04[a0];
+    return gItemManager->mItems[a0];
 }
 
 s32 func_020a6080(s32 a0, s32 a1, s32 a2) {
     s32 v1;
-    struct Unk021249c8 *v3;
+    struct ItemObject *v3;
 
     v1 = func_020a60fc(a1);
     v3 = func_020a6080_inline(v1);
     if (!v3) {
         return -1;
     }
-    v3->mUnk_8c.mUnk_10 = a0;
-    v3->mUnk_8c.mUnk_12 = 0;
+    v3->mStatus.mUnk_10 = a0;
+    v3->mStatus.mPlacedFrames = 0;
     func_020a742c(v3, a2, -1, -1);
     return v1;
 }
 
 void func_020a5fdc(void) {
-    struct Unk021249c8 *v2;
+    struct ItemObject *v2;
     s16 v3;
     u8 v4;
     enum { func_020a5fdc_enum } v5;
 
     v5 = 1;
     v4 = v5 + 6;
-    for (v3 = 0; v3 < data_021555f8->mUnk_20; v3++) {
+    for (v3 = 0; v3 < gItemManager->mItemCount; v3++) {
         if (func_020a6080_inline(v3)) {
             v4++;
         }

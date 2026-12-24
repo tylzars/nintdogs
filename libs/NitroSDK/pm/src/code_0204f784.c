@@ -3,8 +3,8 @@
 #include "code_02007de4.h"
 #include "main/code_020208f4.h"
 
-s32 func_0204f784(struct Unk0200cf88 *a0) {
-    struct Unk0200cf88 *v1;
+s32 func_0204f784(struct DogObject *a0) {
+    struct DogObject *v1;
     s32 v2;
 
     v1 = func_02036258(a0);

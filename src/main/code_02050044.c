@@ -5,23 +5,23 @@
 #include "code_02048360.h"
 #include "code_020142a4.h"
 
-s32 func_02050044(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1, s32 a2) {
+s32 func_02050044(struct DogObject *a0, struct DogObject *a1, s32 a2) {
     s32 v1;
-    struct Unk0214da84 *v2;
+    struct DogManager *v2;
     s32 v3;
     u16 v4;
-    struct Unk0214da84 *v5;
+    struct DogManager *v5;
     s32 v6;
     s32 v7;
     s32 v8;
     s32 v9;
     s32 v10;
     s32 v11;
-    struct Unk0214da84 *v12;
+    struct DogManager *v12;
     s32 v13;
-    struct Unk0214da84 *v14;
+    struct DogManager *v14;
     s32 v15;
-    struct Unk0214da84 *v16;
+    struct DogManager *v16;
     s32 v17;
     u16 v18;
     s32 v19;
@@ -29,10 +29,10 @@ s32 func_02050044(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1, s32 a2) {
     s32 v21;
     s32 v22;
     s32 v23;
-    struct Unk0214da84 *v24;
+    struct DogManager *v24;
     s32 v25;
     u16 v26;
-    struct Unk0214da84 *v27;
+    struct DogManager *v27;
     s32 v28;
     u16 v29;
     s32 v30;
@@ -40,13 +40,13 @@ s32 func_02050044(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1, s32 a2) {
     s32 v32;
     s32 v33;
     s32 v34;
-    struct Unk0214da84 *v35;
+    struct DogManager *v35;
     s32 v36;
     u16 v37;
-    struct Unk0214da84 *v38;
+    struct DogManager *v38;
     s32 v39;
     u16 v40;
-    struct Unk0214da84 *v41;
+    struct DogManager *v41;
     s32 v42;
     u16 v43;
     s32 v44;
@@ -67,10 +67,10 @@ s32 func_02050044(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1, s32 a2) {
     if (v1 != 0) {
         switch (a2) {
             case 0:
-                v2 = data_0214da84;
-                v3 = v2->mUnk_00 * 0x10dcd + 1;
+                v2 = gDogManager;
+                v3 = v2->mRandomSeed * 0x10dcd + 1;
                 v4 = (u32) (v3 << 0x10) >> 0x1d;
-                v2->mUnk_00 = v3;
+                v2->mRandomSeed = v3;
                 switch (v4) {
                     case 0:
                         func_0203e5e8(a0, 0x2a7);
@@ -92,9 +92,9 @@ s32 func_02050044(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1, s32 a2) {
             case 1:
             case 2:
             case 3:
-                v16 = data_0214da84;
-                v17 = v16->mUnk_00 * 0x10dcd + 1;
-                v16->mUnk_00 = v17;
+                v16 = gDogManager;
+                v17 = v16->mRandomSeed * 0x10dcd + 1;
+                v16->mRandomSeed = v17;
                 v18 = (u32) ((u16) v17 * 0xa) >> 0x10;
                 switch (v18) {
                     default:
@@ -105,10 +105,10 @@ s32 func_02050044(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1, s32 a2) {
                         return 1;
                     case 1:
                         func_02027658(a1, &b0);
-                        v19 = b0.x - a0->mUnk_2a0.x;
-                        v20 = a0->mUnk_18c.x;
-                        v21 = b0.z - a0->mUnk_2a0.z;
-                        v22 = a0->mUnk_18c.z;
+                        v19 = b0.x - a0->mPos.x;
+                        v20 = a0->mSideAxis.x;
+                        v21 = b0.z - a0->mPos.z;
+                        v22 = a0->mSideAxis.z;
                         v23 = 0;
                         if (MUL_FIXED12_ROUNDED(v19, v20) + MUL_FIXED12_ROUNDED(v21, v22) <= 0) {
                             v23 = 1;
@@ -121,18 +121,18 @@ s32 func_02050044(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1, s32 a2) {
                         return 1;
                 }
             case 4:
-                v5 = data_0214da84;
-                v6 = v5->mUnk_00 * 0x10dcd + 1;
-                v5->mUnk_00 = v6;
+                v5 = gDogManager;
+                v6 = v5->mRandomSeed * 0x10dcd + 1;
+                v5->mRandomSeed = v6;
                 if ((u16) ((u32) ((u16) v6 * 0x64) >> 0x10) != 0) {
                     func_0203e5e8(a0, 0x2ba);
                     return 1;
                 }
                 func_02027658(a1, &b12);
-                v7 = b12.x - a0->mUnk_2a0.x;
-                v8 = a0->mUnk_18c.x;
-                v9 = b12.z - a0->mUnk_2a0.z;
-                v10 = a0->mUnk_18c.z;
+                v7 = b12.x - a0->mPos.x;
+                v8 = a0->mSideAxis.x;
+                v9 = b12.z - a0->mPos.z;
+                v10 = a0->mSideAxis.z;
                 v11 = 0;
                 if (MUL_FIXED12_ROUNDED(v7, v8) + MUL_FIXED12_ROUNDED(v9, v10) <= 0) {
                     v11 = 1;
@@ -144,9 +144,9 @@ s32 func_02050044(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1, s32 a2) {
                 }
                 return 1;
             case 7:
-                v12 = data_0214da84;
-                v13 = v12->mUnk_00 * 0x10dcd + 1;
-                v12->mUnk_00 = v13;
+                v12 = gDogManager;
+                v13 = v12->mRandomSeed * 0x10dcd + 1;
+                v12->mRandomSeed = v13;
                 if ((u16) ((u32) ((u16) v13 * 0x64) >> 0x10) != 0) {
                     func_0203e5e8(a0, 0x2c3);
                     return 1;
@@ -154,9 +154,9 @@ s32 func_02050044(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1, s32 a2) {
                 func_0203e5e8(a0, 0x2c7);
                 return 1;
             case 8:
-                v14 = data_0214da84;
-                v15 = v14->mUnk_00 * 0x10dcd + 1;
-                v14->mUnk_00 = v15;
+                v14 = gDogManager;
+                v15 = v14->mRandomSeed * 0x10dcd + 1;
+                v14->mRandomSeed = v15;
                 if ((u16) ((u32) ((u16) v15 * 0x64) >> 0x10) != 0) {
                     func_0203e5e8(a0, 0x2c8);
                     return 1;
@@ -167,10 +167,10 @@ s32 func_02050044(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1, s32 a2) {
     } else {
         switch (a2) {
             case 0:
-                v24 = data_0214da84;
-                v25 = v24->mUnk_00 * 0x10dcd + 1;
+                v24 = gDogManager;
+                v25 = v24->mRandomSeed * 0x10dcd + 1;
                 v26 = (u32) ((u16) v25 * 6) >> 0x10;
-                v24->mUnk_00 = v25;
+                v24->mRandomSeed = v25;
                 switch (v26) {
                     case 0:
                         func_0203e5e8(a0, 0x2a7);
@@ -195,10 +195,10 @@ s32 func_02050044(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1, s32 a2) {
             case 1:
             case 2:
             case 3:
-                v41 = data_0214da84;
-                v42 = v41->mUnk_00 * 0x10dcd + 1;
+                v41 = gDogManager;
+                v42 = v41->mRandomSeed * 0x10dcd + 1;
                 v43 = (u32) ((u16) v42 * 6) >> 0x10;
-                v41->mUnk_00 = v42;
+                v41->mRandomSeed = v42;
                 switch (v43) {
                     case 0:
                         func_0203e5e8(a0, 0x2b1);
@@ -214,10 +214,10 @@ s32 func_02050044(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1, s32 a2) {
                         return 1;
                     case 4:
                         func_02027658(a1, &b24);
-                        v44 = b24.x - a0->mUnk_2a0.x;
-                        v45 = a0->mUnk_18c.x;
-                        v46 = b24.z - a0->mUnk_2a0.z;
-                        v47 = a0->mUnk_18c.z;
+                        v44 = b24.x - a0->mPos.x;
+                        v45 = a0->mSideAxis.x;
+                        v46 = b24.z - a0->mPos.z;
+                        v47 = a0->mSideAxis.z;
                         v48 = 0;
                         if (MUL_FIXED12_ROUNDED(v44, v45) + MUL_FIXED12_ROUNDED(v46, v47) <= 0) {
                             v48 = 1;
@@ -234,10 +234,10 @@ s32 func_02050044(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1, s32 a2) {
                 }
                 break;
             case 4:
-                v27 = data_0214da84;
-                v28 = v27->mUnk_00 * 0x10dcd + 1;
+                v27 = gDogManager;
+                v28 = v27->mRandomSeed * 0x10dcd + 1;
                 v29 = (u32) ((u16) v28 * 7) >> 0x10;
-                v27->mUnk_00 = v28;
+                v27->mRandomSeed = v28;
                 switch (v29) {
                     case 0:
                         func_0203e5e8(a0, 0x2bb);
@@ -256,10 +256,10 @@ s32 func_02050044(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1, s32 a2) {
                         return 1;
                     case 5:
                         func_02027658(a1, &b36);
-                        v30 = b36.x - a0->mUnk_2a0.x;
-                        v31 = a0->mUnk_18c.x;
-                        v32 = b36.z - a0->mUnk_2a0.z;
-                        v33 = a0->mUnk_18c.z;
+                        v30 = b36.x - a0->mPos.x;
+                        v31 = a0->mSideAxis.x;
+                        v32 = b36.z - a0->mPos.z;
+                        v33 = a0->mSideAxis.z;
                         v34 = 0;
                         if (MUL_FIXED12_ROUNDED(v30, v31) + MUL_FIXED12_ROUNDED(v32, v33) <= 0) {
                             v34 = 1;
@@ -276,9 +276,9 @@ s32 func_02050044(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1, s32 a2) {
                 }
                 break;
             case 7:
-                v35 = data_0214da84;
-                v36 = v35->mUnk_00 * 0x10dcd + 1;
-                v35->mUnk_00 = v36;
+                v35 = gDogManager;
+                v36 = v35->mRandomSeed * 0x10dcd + 1;
+                v35->mRandomSeed = v36;
                 v37 = (u32) ((u16) v36 * 3) >> 0x10;
                 switch (v37) {
                     case 0:
@@ -293,9 +293,9 @@ s32 func_02050044(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1, s32 a2) {
                 }
                 break;
             case 8:
-                v38 = data_0214da84;
-                v39 = v38->mUnk_00 * 0x10dcd + 1;
-                v38->mUnk_00 = v39;
+                v38 = gDogManager;
+                v39 = v38->mRandomSeed * 0x10dcd + 1;
+                v38->mRandomSeed = v39;
                 v40 = (u32) ((u16) v39 * 3) >> 0x10;
                 switch (v40) {
                     case 0:

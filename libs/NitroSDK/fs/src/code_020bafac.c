@@ -219,10 +219,10 @@ static inline s32 func_020bb12c_inline(s32 a0) {
 }
 
 static inline void *func_020bb12c_inline2(s32 a0) {
-    if (a0 < 0 || data_021555f8->mUnk_20 <= a0) {
+    if (a0 < 0 || gItemManager->mItemCount <= a0) {
         return 0;
     }
-    return data_021555f8->mUnk_04[a0];
+    return gItemManager->mItems[a0];
 }
 
 void func_020bb12c(struct Unk020b89fc *a0) {

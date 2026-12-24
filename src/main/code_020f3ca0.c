@@ -89,7 +89,7 @@ void func_020f45a8(struct Unk020f48ecZ *a0) {
         return;
     }
     v2 = 0;
-    if (data_021555f8 != 0) {
+    if (gItemManager != 0) {
         v2 = func_020dc654();
     }
     switch (v2) {

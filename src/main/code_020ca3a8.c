@@ -77,39 +77,39 @@ void *func_020ca5d4(void *a0, s32 a1) {
     return NNS_FndGetNthListObject(&v1->mUnk_3c, (u16) a1);
 }
 
-struct Unk020ca574 *func_020ca574(struct Unk0207d42cB **a0) {
-    struct Unk020ca574 *v1;
+struct ObjectNode *func_020ca574(struct Unk0207d42cB **a0) {
+    struct ObjectNode *v1;
 
     v1 = func_020038a8((s32 *) a0, 0x1c);
     v1->mUnk_00 = 0xff;
-    v1->mUnk_01 = 0;
+    v1->mListFlags = 0;
     v1->mUnk_02 = 0;
     v1->mUnk_03 = 0;
     v1->mUnk_04 = 0;
-    v1->mUnk_08 = v1;
-    v1->mUnk_0c = v1;
-    v1->mUnk_10 = 0;
-    v1->mUnk_14 = 0;
-    v1->mUnk_18 = (void (*)()) func_01ffdf78;
+    v1->mPrev = v1;
+    v1->mNext = v1;
+    v1->mFirstChild = 0;
+    v1->mUpdateCallback = 0;
+    v1->mDrawCallback = (void (*)()) func_01ffdf78;
     return v1;
 }
 
-void func_020ca530(struct Unk020ca574 *a0, s32 a1) {
+void func_020ca530(struct ObjectNode *a0, s32 a1) {
     a0->mUnk_00 = a1;
-    a0->mUnk_01 = 0;
+    a0->mListFlags = 0;
     a0->mUnk_02 = 0;
     a0->mUnk_03 = 0;
     a0->mUnk_04 = 0;
-    a0->mUnk_08 = a0;
-    a0->mUnk_0c = a0;
-    a0->mUnk_10 = 0;
-    a0->mUnk_14 = 0;
-    a0->mUnk_18 = (void (*)()) func_01ffdf78;
+    a0->mPrev = a0;
+    a0->mNext = a0;
+    a0->mFirstChild = 0;
+    a0->mUpdateCallback = 0;
+    a0->mDrawCallback = (void (*)()) func_01ffdf78;
 }
 
-void func_020ca4f4(struct Unk020c9f38 *a0, struct Unk020ca574 *a1) {
-    struct Unk020ca574 *v1;
-    struct Unk020ca574 *v2;
+void func_020ca4f4(struct Unk020c9f38 *a0, struct ObjectNode *a1) {
+    struct ObjectNode *v1;
+    struct ObjectNode *v2;
 
     if (!a0) {
         return;
@@ -117,43 +117,43 @@ void func_020ca4f4(struct Unk020c9f38 *a0, struct Unk020ca574 *a1) {
     if (!a1) {
         return;
     }
-    v1 = a0->mUnk_00.mUnk_10;
+    v1 = a0->mUnk_00.mFirstChild;
     if (!v1) {
-        a0->mUnk_00.mUnk_10 = a1;
-        a1->mUnk_08 = a1;
-        a1->mUnk_0c = a1;
+        a0->mUnk_00.mFirstChild = a1;
+        a1->mPrev = a1;
+        a1->mNext = a1;
     } else {
-        v2 = v1->mUnk_08;
-        a1->mUnk_08 = v2;
-        a1->mUnk_0c = v1;
-        v1->mUnk_08 = a1;
-        v2->mUnk_0c = a1;
+        v2 = v1->mPrev;
+        a1->mPrev = v2;
+        a1->mNext = v1;
+        v1->mPrev = a1;
+        v2->mNext = a1;
     }
 }
 
-void func_020ca4b8(struct Unk020c9f38 *a0, struct Unk020ca574 *a1) {
-    struct Unk020ca574 *v1;
+void func_020ca4b8(struct Unk020c9f38 *a0, struct ObjectNode *a1) {
+    struct ObjectNode *v1;
 
-    a1->mUnk_08->mUnk_0c = a1->mUnk_0c;
-    a1->mUnk_0c->mUnk_08 = a1->mUnk_08;
-    if (a1 != a0->mUnk_00.mUnk_10) {
+    a1->mPrev->mNext = a1->mNext;
+    a1->mNext->mPrev = a1->mPrev;
+    if (a1 != a0->mUnk_00.mFirstChild) {
         return;
     }
-    v1 = a1->mUnk_0c;
+    v1 = a1->mNext;
     if (v1 == a1) {
-        a0->mUnk_00.mUnk_10 = 0;
+        a0->mUnk_00.mFirstChild = 0;
     } else {
-        a0->mUnk_00.mUnk_10 = v1;
+        a0->mUnk_00.mFirstChild = v1;
     }
 }
 
-struct Unk020ca574 *func_020ca4b0(struct Unk020ca574 *a0, void (*a1)()) {
-    a0->mUnk_14 = a1;
+struct ObjectNode *func_020ca4b0(struct ObjectNode *a0, void (*a1)()) {
+    a0->mUpdateCallback = a1;
     return a0;
 }
 
-void func_020ca4a8(struct Unk020ca574 *a0, void (*a1)()) {
-    a0->mUnk_18 = a1;
+void func_020ca4a8(struct ObjectNode *a0, void (*a1)()) {
+    a0->mDrawCallback = a1;
 }
 
 NNSFndList *func_020ca484(struct Unk0207d42cB **a0) {

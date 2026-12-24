@@ -9,12 +9,12 @@
 #include "screen_data_unpack.h"
 
 struct Unk020ab798;
-struct Unk021249c8;
+struct ItemObject;
 struct Unk020b1428;
 struct Unk020c3b60;
 void func_021143d8(struct Unk020ab798 *a0, Vec3 *a1);
-void func_02114374(struct Unk021249c8 *a0, struct Unk020b1428 *a1);
+void func_02114374(struct ItemObject *a0, struct Unk020b1428 *a1);
 void func_02114360(struct Unk020c3b60 *a0, Vec3 *a1);
-void func_02114354(struct Unk021249c8 *a0, s32 a1);
-void func_02114208(struct Unk021249c8 *a0);
-void func_02114198(struct Unk021249c8 *a0);
+void func_02114354(struct ItemObject *a0, s32 a1);
+void func_02114208(struct ItemObject *a0);
+void func_02114198(struct ItemObject *a0);

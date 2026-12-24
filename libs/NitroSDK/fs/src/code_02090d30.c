@@ -97,7 +97,7 @@ void func_02091578(void) {
     func_02091d1c(0x4f, 2, 0);
 }
 
-void func_0209150c(struct Unk0200cf88 *a0, s32 a1) {
+void func_0209150c(struct DogObject *a0, s32 a1) {
     s32 v1;
     s32 v2;
 
@@ -114,7 +114,7 @@ void func_0209150c(struct Unk0200cf88 *a0, s32 a1) {
 }
 
 s32 func_020914bc(void *a0, s32 a1) {
-    struct Unk0208a2b4 *v1;
+    struct DogSoundEmitter *v1;
 
     v1 = func_02027530(a0);
     data_021544d8 = func_0204474c(func_020276f8(a0), a1);
@@ -125,7 +125,7 @@ s32 func_020914bc(void *a0, s32 a1) {
 }
 
 s32 func_02091344(void *a0, s32 a1, s32 a2) {
-    struct Unk0208a2b4 *v1;
+    struct DogSoundEmitter *v1;
 
     v1 = func_02027530(a0);
     data_021544d8 = func_0204474c(func_020276f8(a0), a1);
@@ -162,7 +162,7 @@ s32 func_02091344(void *a0, s32 a1, s32 a2) {
     return 1;
 }
 
-static inline void func_020911e8_inline(struct Unk0208a2b4 *a0) {
+static inline void func_020911e8_inline(struct DogSoundEmitter *a0) {
     if (a0->mUnk_80 == -1) {
         return;
     }
@@ -172,7 +172,7 @@ static inline void func_020911e8_inline(struct Unk0208a2b4 *a0) {
     a0->mUnk_8a = 0x10;
 }
 
-static inline void func_020911e8_inline2(struct Unk0200cf88 *a0, s32 a1) {
+static inline void func_020911e8_inline2(struct DogObject *a0, s32 a1) {
     s32 v2;
 
     func_02027530(a0);
@@ -186,7 +186,7 @@ static inline void func_020911e8_inline2(struct Unk0200cf88 *a0, s32 a1) {
     func_020274e8(a0, v2);
 }
 
-void func_020911e8(struct Unk0208a2b4 *a0) {
+void func_020911e8(struct DogSoundEmitter *a0) {
     u32 v2;
     struct Unk0204474c *v3;
     void *v6;
@@ -396,7 +396,7 @@ struct Unk0204474c *func_02090d94(void) {
     return data_021544dc.mUnk_44;
 }
 
-s32 func_02090d30(struct Unk0200cf88 *a0) {
+s32 func_02090d30(struct DogObject *a0) {
     struct Unk021544dc *v1;
 
     v1 = &data_021544dc;

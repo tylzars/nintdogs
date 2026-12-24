@@ -92,9 +92,9 @@ struct Unkov009_0215a47cU *func_ov009_0215ab00(s32 *a0) {
     v1->mUnk_08.mUnk_08 = 0x1555;
     v1->mUnk_08.mUnk_0c = 0x1000;
     v1->mUnk_08.mUnk_10 = 0x190000;
-    v1->mUnk_08.mUnk_14.mUnk_0c.x = 0;
-    v1->mUnk_08.mUnk_14.mUnk_0c.y = 0x1000;
-    v1->mUnk_08.mUnk_14.mUnk_0c.z = 0;
+    v1->mUnk_08.mUnk_14.mPos.x = 0;
+    v1->mUnk_08.mUnk_14.mPos.y = 0x1000;
+    v1->mUnk_08.mUnk_14.mPos.z = 0;
     v1->mUnk_08.mUnk_6c = 0x1400;
     v1->mUnk_08.mUnk_6e = 0;
     v1->mUnk_08.mUnk_70 = 0;

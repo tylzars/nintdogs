@@ -35,7 +35,7 @@ s32 data_0213e8f0 = 0x3000;
 struct Unk0213e900 data_0213e900 = {{0, 0x1000, 0}};
 struct Unk021555fcB *data_021555fc;
 
-void func_020a83c0(struct Unk021249c8 *a0) {
+void func_020a83c0(struct ItemObject *a0) {
     void *v1;
     s32 v2;
     s32 v3;
@@ -48,7 +48,7 @@ void func_020a83c0(struct Unk021249c8 *a0) {
     Vec3 b0;
     MtxFx43 b12;
 
-    v1 = func_01ffdb08(a0->mUnk_8c.mUnk_0c);
+    v1 = func_01ffdb08(a0->mStatus.mHolderIndex);
     if (v1 == 0) {
         return;
     }
@@ -60,37 +60,37 @@ void func_020a83c0(struct Unk021249c8 *a0) {
             return;
         case 2:
             func_020a883c(a0, &b0);
-            if (a0->mUnk_164 != 0 && func_02033ec4(v1) != 0) {
-                a0->mUnk_162 = 6;
+            if (a0->mPrevUsedGrip != 0 && func_02033ec4(v1) != 0) {
+                a0->mHoldEaseTimer = 6;
             }
-            a0->mUnk_164 = 0;
+            a0->mPrevUsedGrip = 0;
             break;
         case 0:
         case 1:
         default:
-            func_020a8ac8(a0, func_01ffdb08(a0->mUnk_8c.mUnk_0c), &b0);
-            func_01ff810c(&a0->mUnk_130, &b12, &a0->mUnk_b0.mUnk_18);
-            if (a0->mUnk_164 == 0 && func_02033ec4(v1) != 0) {
-                a0->mUnk_162 = 6;
+            func_020a8ac8(a0, func_01ffdb08(a0->mStatus.mHolderIndex), &b0);
+            func_01ff810c(&a0->mGripMtx, &b12, &a0->mMotion.mRotation);
+            if (a0->mPrevUsedGrip == 0 && func_02033ec4(v1) != 0) {
+                a0->mHoldEaseTimer = 6;
             }
-            a0->mUnk_164 = 1;
+            a0->mPrevUsedGrip = 1;
             break;
     }
-    v3 = a0->mUnk_162;
+    v3 = a0->mHoldEaseTimer;
     if (v3 > 0) {
-        a0->mUnk_162 = v3 - 1;
-        v4 = a0->mUnk_170.x;
+        a0->mHoldEaseTimer = v3 - 1;
+        v4 = a0->mPrevPos.x;
         v5 = b0.x - v4;
-        a0->mUnk_b0.mUnk_0c.x = v4 + (s32) ((((s64) v5 << 0xa) + 0x800) >> 12);
-        v6 = a0->mUnk_170.y;
+        a0->mMotion.mPos.x = v4 + (s32) ((((s64) v5 << 0xa) + 0x800) >> 12);
+        v6 = a0->mPrevPos.y;
         v7 = b0.y - v6;
-        a0->mUnk_b0.mUnk_0c.y = v6 + (s32) ((((s64) v7 << 0xa) + 0x800) >> 12);
-        v8 = a0->mUnk_170.z;
+        a0->mMotion.mPos.y = v6 + (s32) ((((s64) v7 << 0xa) + 0x800) >> 12);
+        v8 = a0->mPrevPos.z;
         v9 = b0.z - v8;
-        a0->mUnk_b0.mUnk_0c.z = v8 + (s32) ((((s64) v9 << 0xa) + 0x800) >> 12);
+        a0->mMotion.mPos.z = v8 + (s32) ((((s64) v9 << 0xa) + 0x800) >> 12);
         return;
     }
-    a0->mUnk_b0.mUnk_0c = b0;
+    a0->mMotion.mPos = b0;
     if (a0->mUnk_188 != 0) {
         return;
     }
@@ -99,19 +99,19 @@ void func_020a83c0(struct Unk021249c8 *a0) {
     return;
 }
 
-void func_020a826c(struct Unk021249c8 *a0, s32 a1, s32 a2, s32 a3) {
-    struct Unk0200cf88 *v1;
+void func_020a826c(struct ItemObject *a0, s32 a1, s32 a2, s32 a3) {
+    struct DogObject *v1;
     s32 v2;
     s32 v3;
     s32 v4;
-    struct Unk0206ab00 *v5;
+    struct Motion *v5;
     s64 v6;
     s32 v7;
     s32 v8;
     MtxFx43 b0;
     Vec3 b48;
 
-    v1 = func_01ffdb08(a0->mUnk_8c.mUnk_0c);
+    v1 = func_01ffdb08(a0->mStatus.mHolderIndex);
     if (v1 == 0) {
         return;
     }
@@ -122,23 +122,23 @@ void func_020a826c(struct Unk021249c8 *a0, s32 a1, s32 a2, s32 a3) {
     b48.x = v2;
     b48.y = v3;
     b48.z = v4;
-    if (a0->mUnk_164 == 0) {
+    if (a0->mPrevUsedGrip == 0) {
         v6 = ((s64) v2 * 0x19a + 0x800);
         b48.y = 0;
-        a0->mUnk_b0.mUnk_00.x = (s32) (v6 >> 12);
+        a0->mMotion.mVelocity.x = (s32) (v6 >> 12);
         v7 = b48.y;
-        a0->mUnk_b0.mUnk_00.y = MUL_FIXED12_ROUNDED(v7, 0x19a);
+        a0->mMotion.mVelocity.y = MUL_FIXED12_ROUNDED(v7, 0x19a);
         v8 = b48.z;
-        a0->mUnk_b0.mUnk_00.z = MUL_FIXED12_ROUNDED(v8, 0x19a);
+        a0->mMotion.mVelocity.z = MUL_FIXED12_ROUNDED(v8, 0x19a);
         return;
     }
-    VEC_Subtract(&a0->mUnk_b0.mUnk_0c, &a0->mUnk_170, &a0->mUnk_b0.mUnk_00);
-    v5 = &a0->mUnk_b0;
-    a0->mUnk_b0.mUnk_00.x = a0->mUnk_b0.mUnk_00.x << a1;
-    a0->mUnk_b0.mUnk_00.y = a3 + (a0->mUnk_b0.mUnk_00.y << a2);
-    a0->mUnk_b0.mUnk_00.z = a0->mUnk_b0.mUnk_00.z << a1;
+    VEC_Subtract(&a0->mMotion.mPos, &a0->mPrevPos, &a0->mMotion.mVelocity);
+    v5 = &a0->mMotion;
+    a0->mMotion.mVelocity.x = a0->mMotion.mVelocity.x << a1;
+    a0->mMotion.mVelocity.y = a3 + (a0->mMotion.mVelocity.y << a2);
+    a0->mMotion.mVelocity.z = a0->mMotion.mVelocity.z << a1;
     b48.y = 0;
-    func_01ff832c(0x333, &b48, &v5->mUnk_00, &v5->mUnk_00);
+    func_01ff832c(0x333, &b48, &v5->mVelocity, &v5->mVelocity);
 }
 
 static inline s16 func_020a8190_inline(s32 a0) {
@@ -152,43 +152,43 @@ static inline s16 func_020a8190_inline(s32 a0) {
     return -1;
 }
 
-void func_020a8190(struct Unk021249c8 *a0, s32 a1, s32 a2, s32 a3) {
+void func_020a8190(struct ItemObject *a0, s32 a1, s32 a2, s32 a3) {
     s16 v2;
     void *v3;
     s32 v4;
     s32 v5;
-    struct Unk0206ab00 *v6;
+    struct Motion *v6;
     Vec3 b0;
     MtxFx43 b12;
 
-    v2 = func_020a8190_inline(a0->mUnk_16c);
+    v2 = func_020a8190_inline(a0->mContactFlags);
     v3 = func_01ffdb08(v2);
     if (v3 == 0) {
         return;
     }
-    func_02027540(v3, &a0->mUnk_b0.mUnk_00);
-    a0->mUnk_b0.mUnk_00.x = a0->mUnk_b0.mUnk_00.x << a1;
-    a0->mUnk_b0.mUnk_00.y = a3 + (a0->mUnk_b0.mUnk_00.y << a2);
-    a0->mUnk_b0.mUnk_00.z = a0->mUnk_b0.mUnk_00.z << a1;
+    func_02027540(v3, &a0->mMotion.mVelocity);
+    a0->mMotion.mVelocity.x = a0->mMotion.mVelocity.x << a1;
+    a0->mMotion.mVelocity.y = a3 + (a0->mMotion.mVelocity.y << a2);
+    a0->mMotion.mVelocity.z = a0->mMotion.mVelocity.z << a1;
     func_02027168(v3, &b12, 0x11);
     v4 = b12.mRows[0].x;
     v5 = b12.mRows[0].z;
     b0.y = b12.mRows[0].y;
-    v6 = &a0->mUnk_b0;
+    v6 = &a0->mMotion;
     b0.x = v4;
     b0.z = v5;
     b0.y = 0;
-    func_01ff832c(0x3d7, &b0, &v6->mUnk_00, &v6->mUnk_00);
+    func_01ff832c(0x3d7, &b0, &v6->mVelocity, &v6->mVelocity);
 }
 
-void func_020a8128(struct Unk021249c8 *a0, void *a1) {
+void func_020a8128(struct ItemObject *a0, void *a1) {
     Vec3 *v1;
     struct Unk0203b934_108 *v2;
     Vec3 *v3;
     Vec3 b0;
     Vec3 b12;
 
-    func_02044980(a0->mUnk_8c.mUnk_10);
+    func_02044980(a0->mStatus.mUnk_10);
     v1 = &b0;
     v2 = data_02159e94;
     v3 = &b12;
@@ -204,7 +204,7 @@ void func_020a80bc(void *a0, void *a1, s32 a2) {
     Vec3 b0;
     Vec3 b12;
 
-    func_02044980(((struct Unk021249c8 *) a0)->mUnk_8c.mUnk_10);
+    func_02044980(((struct ItemObject *) a0)->mStatus.mUnk_10);
     v1 = &b0;
     v2 = data_02159e94;
     v3 = &b12;
@@ -219,7 +219,7 @@ void func_020a7fdc(void *a0, MtxFx43 *a1) {
     Vec3 b12;
     Vec3 b24;
 
-    func_02044980(((struct Unk021249c8 *) a0)->mUnk_8c.mUnk_10);
+    func_02044980(((struct ItemObject *) a0)->mStatus.mUnk_10);
     v1 = &b24;
     *v1 = data_02159e94->mUnk_1c->mUnk_00.mUnk_48;
     b24.x = -b24.x;
@@ -241,12 +241,12 @@ void func_020a7fdc(void *a0, MtxFx43 *a1) {
     a1->mRows[2].z = b24.z;
 }
 
-static inline s32 func_020a7ea0_inline(struct Unk021249c8 *a0) {
+static inline s32 func_020a7ea0_inline(struct ItemObject *a0) {
     s32 v2;
     s32 v1;
 
-    v1 = a0->mUnk_b0.mUnk_00.z;
-    v2 = a0->mUnk_b0.mUnk_00.x;
+    v1 = a0->mMotion.mVelocity.z;
+    v2 = a0->mMotion.mVelocity.x;
     if (v1 <= 0) {
         v1 = -v1;
     }
@@ -256,7 +256,7 @@ static inline s32 func_020a7ea0_inline(struct Unk021249c8 *a0) {
     return v2 + v1;
 }
 
-void func_020a7ea0(struct Unk021249c8 *a0, s32 a1) {
+void func_020a7ea0(struct ItemObject *a0, s32 a1) {
     s32 v3;
     s32 v4;
     s64 v5;
@@ -282,7 +282,7 @@ void func_020a7ea0(struct Unk021249c8 *a0, s32 a1) {
     }
     v7 = &b0;
     *v7 = data_0213e900.mUnk_00;
-    VEC_CrossProduct(v7, (Vec3 *) (&a0->mUnk_b0.mUnk_00), &b12);
+    VEC_CrossProduct(v7, (Vec3 *) (&a0->mMotion.mVelocity), &b12);
     v8 = b12.y;
     v9 = b12.x;
     v10 = (s64 *) (&data_02124d24);
@@ -294,7 +294,7 @@ void func_020a7ea0(struct Unk021249c8 *a0, s32 a1) {
     func_02006a20(v12, v12);
     v13 = data_02124e64;
     MTX_RotAxis43(&b24, &b12, v13[v6 >> 4 << 1], v13[(v6 >> 4 << 1) + 1]);
-    v14 = &a0->mUnk_b0.mUnk_18;
+    v14 = &a0->mMotion.mRotation;
     func_01ff810c(v14, &b24, v14);
 }
 

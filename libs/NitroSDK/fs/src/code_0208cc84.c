@@ -1202,7 +1202,7 @@ void func_0208cdac(s32 a0, s32 a1) {
     struct Unk02154350 *v1;
     s32 v2;
     s16 v3;
-    struct Unk0200cf88 *v4;
+    struct DogObject *v4;
     void *v6;
 
     v1 = &data_02154350;

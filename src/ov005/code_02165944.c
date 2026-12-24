@@ -11,18 +11,17 @@
 #include "ov005/code_0215eb94.h"
 #include "ov005/code_02164b18.h"
 
-void func_ov005_02165bf0(struct Unk021249c8 *a0, void *a1) {
+void func_ov005_02165bf0(struct ItemObject *a0, void *a1) {
     struct Unkov005_021639d8 *v1;
     s32 v2;
     s32 v3;
     s32 v4;
     s32 v5;
 
-    v1 = a0->mUnk_214;
+    v1 = a0->mWork;
     v2 = func_02027f68(a1, 7);
-    v3 = (a0->mUnk_8c.mUnk_08 == 0x3e && func_020273e0(a1) == 0)
-             ? 1
-             : a0->mUnk_8c.mUnk_08 == 0x3f && func_020273e0(a1) == 1;
+    v3 =
+        (a0->mStatus.mKind == 0x3e && func_020273e0(a1) == 0) ? 1 : a0->mStatus.mKind == 0x3f && func_020273e0(a1) == 1;
     if (v3 != 0 && v2 >= 0x2710) {
         return;
     }
@@ -45,7 +44,7 @@ void func_ov005_02165bf0(struct Unk021249c8 *a0, void *a1) {
 }
 
 void func_ov005_02165ab0(struct Unk02081174 *a0) {
-    struct Unk021249c8 *v1;
+    struct ItemObject *v1;
     void *v2;
     struct Unk0203b934_108 *v3;
     s32 v4;
@@ -55,7 +54,7 @@ void func_ov005_02165ab0(struct Unk02081174 *a0) {
     Vec3 b8;
 
     v1 = data_ov005_02165fac;
-    v2 = func_01ffdb08(*(s16 *) v1->mUnk_214);
+    v2 = func_01ffdb08(*(s16 *) v1->mWork);
     if (v2 != 0 && func_ov005_0215eb94(v2) != 0) {
         a0->mUnk_1c &= ~2;
         func_ov005_02165308(v1, &b8);
@@ -86,7 +85,7 @@ void func_ov005_02165944(struct Unk02081174 *a0) {
     Vec3 b0;
     Vec3 b12;
 
-    v1 = func_01ffdb08(*(s16 *) data_ov005_02165fac->mUnk_214);
+    v1 = func_01ffdb08(*(s16 *) data_ov005_02165fac->mWork);
     if (v1 != 0) {
         func_0202761c(v1, &b0);
         func_020275cc(v1, &b12);

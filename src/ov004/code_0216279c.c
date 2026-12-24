@@ -10,13 +10,13 @@
 #include "ov004/code_0215a0a0_ov004.h"
 #include "code_020142a4.h"
 
-static inline void func_ov004_02162890_inline(struct Unk0200cf88 *a0) {
-    struct Unk0214da84 *v1;
+static inline void func_ov004_02162890_inline(struct DogObject *a0) {
+    struct DogManager *v1;
     s32 v2;
     struct Unkov004_021627ccX b0;
 
     a0->mUnk_484 = 0;
-    a0->mUnk_2a0.x = a0->mUnk_2a0.x - a0->mUnk_484;
+    a0->mPos.x = a0->mPos.x - a0->mUnk_484;
     a0->mUnk_3f0[0].x = a0->mUnk_3f0[0].x - a0->mUnk_484;
     a0->mUnk_3f0[1].x = a0->mUnk_3f0[1].x - a0->mUnk_484;
     a0->mUnk_488 = a0->mUnk_488 + 1;
@@ -25,34 +25,34 @@ static inline void func_ov004_02162890_inline(struct Unk0200cf88 *a0) {
     }
     b0.mUnk_00 = a0->mUnk_490;
     func_02039128(a0);
-    VEC_Add(&a0->mUnk_2a0, &b0.mUnk_00, &a0->mUnk_278);
+    VEC_Add(&a0->mPos, &b0.mUnk_00, &a0->mFaceTargetPos);
     func_02037130(a0, 0x300);
-    v1 = data_0214da84;
-    v2 = v1->mUnk_00 * 0x10dcd + 1;
-    v1->mUnk_00 = v2;
+    v1 = gDogManager;
+    v2 = v1->mRandomSeed * 0x10dcd + 1;
+    v1->mRandomSeed = v2;
     if ((u16) ((u32) ((u16) v2 * 0x1e) >> 0x10) != 0) {
         return;
     }
     func_0203e5e8(a0, 0x49c);
 }
 
-void func_ov004_02162a90(struct Unk0200cf88 *a0) {
+void func_ov004_02162a90(struct DogObject *a0) {
     func_ov004_02162890_inline(a0);
 }
 
-void func_ov004_02162990(struct Unk0200cf88 *a0) {
+void func_ov004_02162990(struct DogObject *a0) {
     func_ov004_02162890_inline(a0);
 }
 
-void func_ov004_02162890(struct Unk0200cf88 *a0) {
+void func_ov004_02162890(struct DogObject *a0) {
     func_ov004_02162890_inline(a0);
 }
 
-void func_ov004_021627cc(struct Unk0200cf88 *a0) {
+void func_ov004_021627cc(struct DogObject *a0) {
     struct Unkov004_021627ccX b0;
 
     a0->mUnk_484 = 0;
-    a0->mUnk_2a0.x = a0->mUnk_2a0.x - a0->mUnk_484;
+    a0->mPos.x = a0->mPos.x - a0->mUnk_484;
     a0->mUnk_3f0[0].x = a0->mUnk_3f0[0].x - a0->mUnk_484;
     a0->mUnk_3f0[1].x = a0->mUnk_3f0[1].x - a0->mUnk_484;
     a0->mUnk_488 = a0->mUnk_488 + 1;
@@ -61,7 +61,7 @@ void func_ov004_021627cc(struct Unk0200cf88 *a0) {
     }
     b0.mUnk_00 = a0->mUnk_490;
     func_02039128(a0);
-    VEC_Add(&a0->mUnk_2a0, &b0.mUnk_00, &a0->mUnk_278);
+    VEC_Add(&a0->mPos, &b0.mUnk_00, &a0->mFaceTargetPos);
     func_02037130(a0, 0x300);
     if (func_0203535c(a0) == 0) {
         return;

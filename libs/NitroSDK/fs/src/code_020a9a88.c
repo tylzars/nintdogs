@@ -26,13 +26,13 @@
 #include "itcm/code_01ffab98.h"
 #include "main/code_020dbb00.h"
 
-void func_020aa160(struct Unk021249c8 *a0) {
+void func_020aa160(struct ItemObject *a0) {
     struct Unk020bcfb0 *v1;
     void *v2;
     u8 b0[16];
 
-    v1 = (struct Unk020bcfb0 *) a0->mUnk_214;
-    v2 = func_01ffdb08(a0->mUnk_8c.mUnk_0c);
+    v1 = (struct Unk020bcfb0 *) a0->mWork;
+    v2 = func_01ffdb08(a0->mStatus.mHolderIndex);
     func_020a8a94(a0, b0);
     if (v1->mUnk_1c == 0) {
         func_020aa73c(a0, 0, b0);
@@ -51,7 +51,7 @@ void func_020aa160(struct Unk021249c8 *a0) {
     func_020afbc4(a0);
 }
 
-void func_020aa02c(struct Unk021249c8 *a0) {
+void func_020aa02c(struct ItemObject *a0) {
     struct Unk020bcfb0 *v1;
     void *v2;
     struct Unk020bcfb0 *v3;
@@ -61,9 +61,9 @@ void func_020aa02c(struct Unk021249c8 *a0) {
     Vec3 b12;
     Vec3 b24;
 
-    v1 = (struct Unk020bcfb0 *) a0->mUnk_214;
-    func_02044980(a0->mUnk_8c.mUnk_10);
-    v2 = func_01ffdb08(a0->mUnk_8c.mUnk_0c);
+    v1 = (struct Unk020bcfb0 *) a0->mWork;
+    func_02044980(a0->mStatus.mUnk_10);
+    v2 = func_01ffdb08(a0->mStatus.mHolderIndex);
     if (v2 != 0) {
         func_020a8ac8(a0, v2, b0);
     }
@@ -74,8 +74,8 @@ void func_020aa02c(struct Unk021249c8 *a0) {
     }
     func_020aa550(a0);
     func_020aa380(a0);
-    v3 = (struct Unk020bcfb0 *) a0->mUnk_214;
-    v4 = func_02044980(a0->mUnk_8c.mUnk_10);
+    v3 = (struct Unk020bcfb0 *) a0->mWork;
+    v4 = func_02044980(a0->mStatus.mUnk_10);
     func_020bd064(v3, 1, &b12);
     func_020bd064(v3, 2, &b24);
     v5 = func_020dc3d4(v4, &b12, 0xe66) != 0 ? 1 : func_020dc3d4(v4, &b24, 0xe66) != 0;
@@ -89,7 +89,7 @@ void func_020aa02c(struct Unk021249c8 *a0) {
     func_020afbc4(a0);
 }
 
-s32 func_020a9f20(struct Unk021249c8 *a0) {
+s32 func_020a9f20(struct ItemObject *a0) {
     struct Unk020bcfb0 *v1;
     void *v2;
     void *v3;
@@ -97,9 +97,9 @@ s32 func_020a9f20(struct Unk021249c8 *a0) {
     u8 b12[12];
     Vec3 b24;
 
-    v1 = (struct Unk020bcfb0 *) a0->mUnk_214;
-    v2 = func_02044980(a0->mUnk_8c.mUnk_10);
-    v3 = func_01ffdb08(a0->mUnk_8c.mUnk_0c);
+    v1 = (struct Unk020bcfb0 *) a0->mWork;
+    v2 = func_02044980(a0->mStatus.mUnk_10);
+    v3 = func_01ffdb08(a0->mStatus.mHolderIndex);
     func_020a80bc(a0, &b24, 0x8000);
     func_020dc53c(v2, b0, &b24);
     func_020a8ac8(a0, v3, b12);
@@ -109,7 +109,7 @@ s32 func_020a9f20(struct Unk021249c8 *a0) {
         func_020aa73c(a0, b12, b0);
     }
     func_020aa380(a0);
-    if ((data_02159e94->mUnk_82.mUnk_02 & 1) == 0 || data_021555f8->mUnk_24 != 0) {
+    if ((data_02159e94->mUnk_82.mUnk_02 & 1) == 0 || gItemManager->mUnk_24 != 0) {
         return 1;
     }
     if (func_02033eac(v3) == 0 && func_02033e94(v3) == 0) {
@@ -118,20 +118,20 @@ s32 func_020a9f20(struct Unk021249c8 *a0) {
     return 0;
 }
 
-void func_020a9d9c(struct Unk021249c8 *a0) {
+void func_020a9d9c(struct ItemObject *a0) {
     struct Unk020bcfb0 *v1;
     void *v2;
     void *v3;
     u8 b0[12];
     u8 b12[16];
 
-    v1 = (struct Unk020bcfb0 *) a0->mUnk_214;
-    func_02044980(a0->mUnk_8c.mUnk_10);
-    v2 = func_01ffdb08(a0->mUnk_8c.mUnk_0c);
+    v1 = (struct Unk020bcfb0 *) a0->mWork;
+    func_02044980(a0->mStatus.mUnk_10);
+    v2 = func_01ffdb08(a0->mStatus.mHolderIndex);
     if (v2 == 0) {
         return;
     }
-    v3 = func_01ffdb08(a0->mUnk_8c.mUnk_0e);
+    v3 = func_01ffdb08(a0->mStatus.mSecondHolderIndex);
     if (v3 == 0) {
         return;
     }
@@ -147,7 +147,7 @@ void func_020a9d9c(struct Unk021249c8 *a0) {
         return;
     }
     if (func_02033ec4(v2) != 0) {
-        if (func_020afb54(a0, a0->mUnk_8c.mUnk_0c) == 0) {
+        if (func_020afb54(a0, a0->mStatus.mHolderIndex) == 0) {
             return;
         }
         func_0202706c(v2, 0x27);
@@ -155,7 +155,7 @@ void func_020a9d9c(struct Unk021249c8 *a0) {
         return;
     }
     if (func_02033ec4(v3) != 0) {
-        if (func_020afb54(a0, a0->mUnk_8c.mUnk_0e) == 0) {
+        if (func_020afb54(a0, a0->mStatus.mSecondHolderIndex) == 0) {
             return;
         }
         func_0202706c(v2, 0x28);
@@ -170,7 +170,7 @@ void func_020a9d9c(struct Unk021249c8 *a0) {
     func_020afbc4(a0);
 }
 
-void func_020a9ae4(struct Unk021249c8 *a0) {
+void func_020a9ae4(struct ItemObject *a0) {
     s32 v1;
     struct Unk020bcfb0 *v2;
     struct Unk020bcfb0 *v3;
@@ -182,7 +182,7 @@ void func_020a9ae4(struct Unk021249c8 *a0) {
     Vec3 b12;
     u8 b24[16];
 
-    v1 = a0->mUnk_8c.mUnk_04;
+    v1 = a0->mStatus.mState;
     switch (v1) {
         case 1:
             func_020aa73c(a0, 0, 0);
@@ -190,8 +190,8 @@ void func_020a9ae4(struct Unk021249c8 *a0) {
             func_020aa380(a0);
             return;
         case 2:
-            func_02044980(a0->mUnk_8c.mUnk_10);
-            v2 = (struct Unk020bcfb0 *) a0->mUnk_214;
+            func_02044980(a0->mStatus.mUnk_10);
+            v2 = (struct Unk020bcfb0 *) a0->mWork;
             func_020a80bc(a0, b0, 0x8000);
             if (v2->mUnk_1c == 0) {
                 func_020aa73c(a0, b0, 0);
@@ -199,12 +199,12 @@ void func_020a9ae4(struct Unk021249c8 *a0) {
                 func_020aa73c(a0, 0, b0);
             }
             func_020aa380(a0);
-            if (data_021555f8->mUnk_24 != 0) {
+            if (gItemManager->mUnk_24 != 0) {
                 func_020afbc4(a0);
                 return;
             }
-            v3 = (struct Unk020bcfb0 *) a0->mUnk_214;
-            v4 = func_02044980(a0->mUnk_8c.mUnk_10);
+            v3 = (struct Unk020bcfb0 *) a0->mWork;
+            v4 = func_02044980(a0->mStatus.mUnk_10);
             func_020bd064(v3, 1, &b12);
             func_020bd064(v3, 2, b24);
             v5 = func_020dc3d4(v4, &b12, 0xe66) != 0 ? 1 : func_020dc3d4(v4, b24, 0xe66) != 0;
@@ -212,7 +212,7 @@ void func_020a9ae4(struct Unk021249c8 *a0) {
                 return;
             }
             func_020afbf4(a0);
-            func_0208b9c8((struct Unk0208ad24 *) (&a0->mUnk_190), 5);
+            func_0208b9c8((struct SoundEmitter *) (&a0->mSound), 5);
             return;
         case 3:
             func_020aa218(a0);
@@ -224,8 +224,8 @@ void func_020a9ae4(struct Unk021249c8 *a0) {
             func_020aa02c(a0);
             return;
         case 6:
-            func_02044980(a0->mUnk_8c.mUnk_10);
-            func_01ffdb08(a0->mUnk_8c.mUnk_0c);
+            func_02044980(a0->mStatus.mUnk_10);
+            func_01ffdb08(a0->mStatus.mHolderIndex);
             v6 = func_020a9f20(a0);
             if (v6 == 0) {
                 return;
@@ -234,11 +234,11 @@ void func_020a9ae4(struct Unk021249c8 *a0) {
                 default:
                     return;
                 case 1:
-                    func_020afb54(a0, a0->mUnk_8c.mUnk_0c);
+                    func_020afb54(a0, a0->mStatus.mHolderIndex);
                     return;
                 case 2:
                     func_020afbf4(a0);
-                    func_0208b9c8((struct Unk0208ad24 *) (&a0->mUnk_190), 6);
+                    func_0208b9c8((struct SoundEmitter *) (&a0->mSound), 6);
                     return;
             }
             break;
@@ -246,8 +246,8 @@ void func_020a9ae4(struct Unk021249c8 *a0) {
             func_020a9d9c(a0);
             return;
         case 8:
-            func_02044980(a0->mUnk_8c.mUnk_10);
-            func_01ffdb08(a0->mUnk_8c.mUnk_0c);
+            func_02044980(a0->mStatus.mUnk_10);
+            func_01ffdb08(a0->mStatus.mHolderIndex);
             v7 = func_020a9f20(a0);
             if (v7 == 0) {
                 return;
@@ -260,7 +260,7 @@ void func_020a9ae4(struct Unk021249c8 *a0) {
                     return;
                 case 2:
                     func_020afbf4(a0);
-                    func_0208b9c8((struct Unk0208ad24 *) (&a0->mUnk_190), 6);
+                    func_0208b9c8((struct SoundEmitter *) (&a0->mSound), 6);
                     return;
             }
             break;

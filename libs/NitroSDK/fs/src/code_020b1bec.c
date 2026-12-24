@@ -55,16 +55,16 @@ static inline s32 func_020b1ddc_inline(Vec3 *a0, Vec3 *a1, s32 a2, Vec3 *a3) {
     return 0;
 }
 
-void func_020b2360(struct Unk021249c8 *a0, s32 a1) {
+void func_020b2360(struct ItemObject *a0, s32 a1) {
     void *v1;
     void *v2;
     s32 v3;
 
-    v1 = func_01ffdb08(a0->mUnk_8c.mUnk_0c);
+    v1 = func_01ffdb08(a0->mStatus.mHolderIndex);
     v2 = func_02044980(0);
     func_020a83c0(a0);
-    v3 = a0->mUnk_120;
-    if (func_020dc3d4(v2, &a0->mUnk_b0.mUnk_0c, (v3 >> 1) + (v3 >> 3)) != 0) {
+    v3 = a0->mHitRadius;
+    if (func_020dc3d4(v2, &a0->mMotion.mPos, (v3 >> 1) + (v3 >> 3)) != 0) {
         func_020afa9c(a0, a1);
         return;
     }
@@ -74,20 +74,20 @@ void func_020b2360(struct Unk021249c8 *a0, s32 a1) {
     func_020afbc4(a0);
 }
 
-void func_020b2274(struct Unk021249c8 *a0) {
+void func_020b2274(struct ItemObject *a0) {
     void *v1;
     struct Unk0203b934_108 *v2;
     struct Unk020b2274Z b0;
 
-    v1 = func_01ffdb08(a0->mUnk_8c.mUnk_0c);
+    v1 = func_01ffdb08(a0->mStatus.mHolderIndex);
     func_02044980(0);
     func_020a83c0(a0);
     v2 = data_02159e94;
     if ((v2->mUnk_82.mUnk_02 & 1) != 0) {
         b0.mUnk_00 = v2->mUnk_9c;
-        a0->mUnk_b0.mUnk_0c.x = (a0->mUnk_b0.mUnk_0c.x >> 1) + (b0.mUnk_00.x >> 1);
-        a0->mUnk_b0.mUnk_0c.y = (a0->mUnk_b0.mUnk_0c.y >> 1) + (b0.mUnk_00.y >> 1);
-        a0->mUnk_b0.mUnk_0c.z = (a0->mUnk_b0.mUnk_0c.z >> 1) + (b0.mUnk_00.z >> 1);
+        a0->mMotion.mPos.x = (a0->mMotion.mPos.x >> 1) + (b0.mUnk_00.x >> 1);
+        a0->mMotion.mPos.y = (a0->mMotion.mPos.y >> 1) + (b0.mUnk_00.y >> 1);
+        a0->mMotion.mPos.z = (a0->mMotion.mPos.z >> 1) + (b0.mUnk_00.z >> 1);
     }
     if ((data_02159e94->mUnk_82.mUnk_02 & 1) == 0) {
         func_020afb00(a0);
@@ -97,7 +97,7 @@ void func_020b2274(struct Unk021249c8 *a0) {
         return;
     }
     func_020afbf4(a0);
-    func_0208b9c8((struct Unk0208ad24 *) (&a0->mUnk_190), 6);
+    func_0208b9c8((struct SoundEmitter *) (&a0->mSound), 6);
 }
 
 s32 func_020b2188(Vec3 *a0, s32 a1, struct Unk020b2188 *a2, s32 a3) {

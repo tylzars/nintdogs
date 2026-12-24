@@ -8,5 +8,5 @@
 #include "code_020aa218.h"
 #include "screen_data_unpack.h"
 
-struct Unk021249c8;
-void func_02114048(struct Unk021249c8 *a0);
+struct ItemObject;
+void func_02114048(struct ItemObject *a0);

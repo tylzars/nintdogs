@@ -4,12 +4,12 @@
 #include "code_02006fd8.h"
 #include "main/code_020208f4.h"
 
-struct Unk0200cf88;
+struct DogObject;
 struct Unk02089ccc;
 struct Unk020a72f0;
 struct Unk020a72f0C;
-struct Unk021249c8;
-struct Unk021555f8B;
+struct ItemObject;
+struct ItemManager;
 
 struct Unk020a72f0 {
     /* 000 */ u8 pad_00[0x1];
@@ -31,7 +31,7 @@ struct Unk020a72f0 {
     /* 0a0 */ u8 pad_a0[0xec];
     /* 18c */ struct Unk020a72f0C *mUnk_18c;
     union {
-        /* 190 */ struct Unk0208a2b4 mUnk_190;
+        /* 190 */ struct DogSoundEmitter mUnk_190;
         /* 190 */ struct Unk02089ccc mUnk_190B;
     };
 };
@@ -53,11 +53,11 @@ s32 func_020a6468(void);
 s32 func_020a6518(void);
 s32 func_020a6598(void);
 void func_020a6610();
-struct Unk021249c8 *func_020a66e0(s32 a0);
-void func_020a67c0(struct Unk021249c8 *a0);
-void func_020a67f8(struct Unk0200cf88 *a0);
-struct Unk021555f8B **func_020a6818(void);
-struct Unk021555f8B *func_020a6854(s32 *a0);
+struct ItemObject *func_020a66e0(s32 a0);
+void func_020a67c0(struct ItemObject *a0);
+void func_020a67f8(struct DogObject *a0);
+struct ItemManager **func_020a6818(void);
+struct ItemManager *func_020a6854(s32 *a0);
 void func_020a6920(s32 a0, s32 a1);
 s32 func_020a6990(s32 a0);
 s32 func_020a6b10(s32 a0);

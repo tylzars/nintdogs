@@ -3,7 +3,7 @@
 #include "types.h"
 
 struct Unk0207d42cB;
-struct Unk021249c8;
+struct ItemObject;
 struct Unk021247cc;
 struct Unk021247ccB;
 struct Unk02124a00;
@@ -40,5 +40,5 @@ extern const s32 data_02131acc[3];
 
 void func_021247cc(void *a0);
 void func_021248fc(struct Unk021247cc *a0);
-void func_021249c8(struct Unk021249c8 *a0);
+void func_021249c8(struct ItemObject *a0);
 void func_02124a00(struct Unk02124a00 *a0);

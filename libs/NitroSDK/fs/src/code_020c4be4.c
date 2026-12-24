@@ -52,16 +52,16 @@ void func_020c4c88(void *a0) {
     func_020a7de0(1);
 }
 
-static inline struct Unk021249c8 *func_020c4be4_inline(s32 a0) {
-    if (a0 < 0 || data_021555f8->mUnk_20 <= a0) {
+static inline struct ItemObject *func_020c4be4_inline(s32 a0) {
+    if (a0 < 0 || gItemManager->mItemCount <= a0) {
         return 0;
     }
-    return data_021555f8->mUnk_04[a0];
+    return gItemManager->mItems[a0];
 }
 
 void func_020c4be4(void *a0) {
     s32 v1;
-    struct Unk021249c8 *v4;
+    struct ItemObject *v4;
 
     v4 = func_020c4be4_inline(data_02159e94->mUnk_7a);
     v1 = func_020b28d8();
@@ -71,8 +71,8 @@ void func_020c4be4(void *a0) {
     if (v1 == -1) {
         return;
     }
-    if (v1 != v4->mUnk_8c.mUnk_0c) {
+    if (v1 != v4->mStatus.mHolderIndex) {
         return;
     }
-    func_020b95d0(a0, 0x12, v4->mUnk_8c.mUnk_0c, 4);
+    func_020b95d0(a0, 0x12, v4->mStatus.mHolderIndex, 4);
 }

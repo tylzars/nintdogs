@@ -6,7 +6,7 @@
 
 struct Unk0207d42cB;
 struct Unk02081174;
-struct Unk021249c8;
+struct ItemObject;
 struct Unk0215a070;
 struct Unkov005_02164100B;
 struct Unkov005_0216483cB;
@@ -57,9 +57,9 @@ extern s32 data_ov005_02165f80;
 extern s32 data_ov005_02165f84;
 extern s32 data_ov005_02165fa8;
 
-void func_ov005_02164100(struct Unk021249c8 *a0);
-void func_ov005_021646c8(struct Unk021249c8 *a0);
-void func_ov005_0216483c(struct Unk021249c8 *a0);
-s32 func_ov005_02164960(struct Unk021249c8 *a0, Vec3 *a1, Vec3 *a2);
+void func_ov005_02164100(struct ItemObject *a0);
+void func_ov005_021646c8(struct ItemObject *a0);
+void func_ov005_0216483c(struct ItemObject *a0);
+s32 func_ov005_02164960(struct ItemObject *a0, Vec3 *a1, Vec3 *a2);
 void func_ov005_021649e0(struct Unkov005_021649e0 *a0, s32 a1, s32 a2);
-void func_ov005_02164a3c(struct Unk021249c8 *a0, struct Unk0207d42cB **a1);
+void func_ov005_02164a3c(struct ItemObject *a0, struct Unk0207d42cB **a1);

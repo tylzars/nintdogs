@@ -5,11 +5,11 @@
 #include "code_02007de4.h"
 #include "matrix_4x3_basic_2.h"
 
-struct Unk0200cf88;
+struct DogObject;
 struct Unk02159e0c;
-struct Unk021249c8;
-struct Unk0206ab00;
-struct Unk0208ad24;
+struct ItemObject;
+struct Motion;
+struct SoundEmitter;
 struct Unk020a72f0;
 struct Unk020c38e4;
 struct Unk0210d178B;

@@ -2,12 +2,12 @@
 
 #include "types.h"
 
-struct Unk0200cf88;
+struct DogObject;
 struct Unk02115084W;
 struct Unk02115084X;
 struct Unk02115084_110;
 struct Unk021153a0;
-struct Unk021249c8;
+struct ItemObject;
 struct Unk0215a078B;
 
 struct Unk02115084X {
@@ -33,14 +33,14 @@ struct Unk02115084_110 {
 extern struct Unk0215a078B *data_0215a078;
 
 void func_02115084(Vec3 *a0, void *a1, s32 a2);
-s32 func_02115354(struct Unk0200cf88 *a0);
+s32 func_02115354(struct DogObject *a0);
 void func_021153a0(s32 a0);
 void func_021153e4(s32 a0);
 s32 func_02115428(s32 a0);
 s32 func_021154b4(s32 a0, s32 a1);
 void func_02115548(void);
 void func_02115554(void);
-void func_02115624(struct Unk0200cf88 *a0);
+void func_02115624(struct DogObject *a0);
 struct Unk0215a078B **func_02115630(void);
 struct Unk0215a078B *func_02115658(s32 *a0);
 struct Unk0215a078B *func_021156d0(void);
@@ -48,4 +48,4 @@ void func_021156e0(s32 a0, s32 a1, s32 a2);
 void func_0211576c(struct Unk021153a0 *a0);
 void func_02115b04(struct Unk021153a0 *a0);
 void func_02115b38(struct Unk021153a0 *a0, s32 a1, s32 a2);
-void func_02115c08(struct Unk021249c8 *a0);
+void func_02115c08(struct ItemObject *a0);

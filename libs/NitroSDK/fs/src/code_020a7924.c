@@ -29,74 +29,74 @@
 
 void func_020a7af0(void) {}
 
-void func_020a7924(struct Unk021249c8 *a0, s32 a1) {
-    a0->mUnk_8a = 0;
-    a0->mUnk_8c.mUnk_04 = 0;
-    a0->mUnk_8c.mUnk_06 = 0;
-    a0->mUnk_8c.mUnk_08 = a1;
-    a0->mUnk_8c.mUnk_0a = func_020a6b10(a1);
-    a0->mUnk_8c.mUnk_0c = -1;
-    a0->mUnk_8c.mUnk_00 = -1;
-    a0->mUnk_8c.mUnk_0e = -1;
-    a0->mUnk_8c.mUnk_02 = -1;
-    a0->mUnk_8c.mUnk_10 = -1;
-    a0->mUnk_8c.mUnk_12 = 0;
-    a0->mUnk_8c.mUnk_14 = 0;
-    a0->mUnk_8c.mUnk_16 = 0;
-    a0->mUnk_8c.mUnk_18 = 0;
-    a0->mUnk_16c = 0;
-    a0->mUnk_8c.mUnk_1a = 0xff;
-    a0->mUnk_8c.mUnk_1c = 0;
-    a0->mUnk_8c.mUnk_20 = 0x3e8;
-    a0->mUnk_b0.mUnk_0c.x = 0;
-    a0->mUnk_b0.mUnk_0c.y = 0;
-    a0->mUnk_b0.mUnk_0c.z = 0;
-    a0->mUnk_b0.mUnk_00.x = 0;
-    a0->mUnk_b0.mUnk_00.y = 0;
-    a0->mUnk_b0.mUnk_00.z = 0;
-    MTX_Identity43_(&a0->mUnk_b0.mUnk_18);
-    a0->mUnk_f8 = 0x800;
-    a0->mUnk_fc.x = 0;
-    a0->mUnk_fc.y = 0;
-    a0->mUnk_fc.z = 0;
-    a0->mUnk_120 = 0x800;
-    a0->mUnk_124 = 0x19a;
-    a0->mUnk_128 = 0x19a;
-    a0->mUnk_12c = 0;
-    a0->mUnk_168 = 1;
-    a0->mUnk_160 = 0;
-    a0->mUnk_170.x = 0;
-    a0->mUnk_170.y = 0;
-    a0->mUnk_170.z = 0;
+void func_020a7924(struct ItemObject *a0, s32 a1) {
+    a0->mNextState = 0;
+    a0->mStatus.mState = 0;
+    a0->mStatus.mPrevUpdateState = 0;
+    a0->mStatus.mKind = a1;
+    a0->mStatus.mCategory = func_020a6b10(a1);
+    a0->mStatus.mHolderIndex = -1;
+    a0->mStatus.mNextHolderIndex = -1;
+    a0->mStatus.mSecondHolderIndex = -1;
+    a0->mStatus.mNextSecondHolderIndex = -1;
+    a0->mStatus.mUnk_10 = -1;
+    a0->mStatus.mPlacedFrames = 0;
+    a0->mStatus.mActiveFrames = 0;
+    a0->mStatus.mContactTimer = 0;
+    a0->mStatus.mFreeFrames = 0;
+    a0->mContactFlags = 0;
+    a0->mStatus.mReactionOverride = 0xff;
+    a0->mStatus.mMoveLevel = 0;
+    a0->mStatus.mShadowScale = 0x3e8;
+    a0->mMotion.mPos.x = 0;
+    a0->mMotion.mPos.y = 0;
+    a0->mMotion.mPos.z = 0;
+    a0->mMotion.mVelocity.x = 0;
+    a0->mMotion.mVelocity.y = 0;
+    a0->mMotion.mVelocity.z = 0;
+    MTX_Identity43_(&a0->mMotion.mRotation);
+    a0->mRadius = 0x800;
+    a0->mHalfExtents.x = 0;
+    a0->mHalfExtents.y = 0;
+    a0->mHalfExtents.z = 0;
+    a0->mHitRadius = 0x800;
+    a0->mGripThickness = 0x19a;
+    a0->mGripLength = 0x19a;
+    a0->mGripOffsetKind = 0;
+    a0->mHoldKind = 1;
+    a0->mUprightAxis = 0;
+    a0->mPrevPos.x = 0;
+    a0->mPrevPos.y = 0;
+    a0->mPrevPos.z = 0;
     a0->mUnk_17c.x = 0;
     a0->mUnk_17c.y = 0;
     a0->mUnk_17c.z = 0;
     a0->mUnk_188 = 0;
-    func_0208bad4(&a0->mUnk_190, a0->mUnk_8c.mUnk_08);
+    func_0208bad4(&a0->mSound, a0->mStatus.mKind);
     a0->mUnk_1dc = 0;
     a0->mUnk_1e0 = 0;
-    a0->mUnk_1f4 = 0;
-    a0->mUnk_1f8 = 0;
-    a0->mUnk_1fc = 0;
-    a0->mUnk_1f0 = 0;
-    a0->mUnk_200 = 0;
-    a0->mUnk_204 = 0;
-    a0->mUnk_208 = 0;
-    a0->mUnk_20c = 0;
+    a0->mEnterStateCallback = 0;
+    a0->mUpdateStateCallback = 0;
+    a0->mPlaceCallback = 0;
+    a0->mRemoveCallback = 0;
+    a0->mMoveLevelCallback = 0;
+    a0->mSoundCallback = 0;
+    a0->mDisplayCallback = 0;
+    a0->mPreDrawCallback = 0;
     a0->mUnk_210 = 0;
-    func_020ca4b0(&a0->mUnk_00.mUnk_00, func_020a74b8);
-    func_020ca4a8(&a0->mUnk_00.mUnk_00, func_020a7490);
-    if (a0->mUnk_00.mUnk_1c == 0) {
+    func_020ca4b0(&a0->mModelObject.mNode, func_020a74b8);
+    func_020ca4a8(&a0->mModelObject.mNode, func_020a7490);
+    if (a0->mModelObject.mModel == 0) {
         return;
     }
     if (a0) {
-        func_020ca750(&a0->mUnk_00,
+        func_020ca750(&a0->mModelObject,
                       (u16) (data_027c0bbc.mUnk_00 | (data_027c0bbc.mUnk_01 << 5) | (data_027c0bbc.mUnk_02 << 0xa)));
     }
-    func_020ca78c(&a0->mUnk_00, 0x7fff);
-    func_020ca73c(&a0->mUnk_00, 3);
-    a0->mUnk_00.mUnk_24.x = 0x1000;
-    a0->mUnk_00.mUnk_24.y = 0x1000;
-    a0->mUnk_00.mUnk_24.z = 0x1000;
-    a0->mUnk_00.mUnk_20 = a0->mUnk_00.mUnk_20 | 1;
+    func_020ca78c(&a0->mModelObject, 0x7fff);
+    func_020ca73c(&a0->mModelObject, 3);
+    a0->mModelObject.mScale.x = 0x1000;
+    a0->mModelObject.mScale.y = 0x1000;
+    a0->mModelObject.mScale.z = 0x1000;
+    a0->mModelObject.mModelFlags = a0->mModelObject.mModelFlags | 1;
 }

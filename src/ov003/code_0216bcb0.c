@@ -8,14 +8,14 @@
 #include "code_020142a4.h"
 
 static inline u16 func_ov003_0216b108_inline(u16 a0) {
-    struct Unk0214da84 *v1 = data_0214da84;
-    s32 v2 = v1->mUnk_00 * 0x10dcd + 1;
+    struct DogManager *v1 = gDogManager;
+    s32 v2 = v1->mRandomSeed * 0x10dcd + 1;
 
-    v1->mUnk_00 = v2;
+    v1->mRandomSeed = v2;
     return (u32) (a0 * (u16) v2) >> 0x10;
 }
 
-void func_ov003_0216bcb0(struct Unk0200cf88 *a0) {
+void func_ov003_0216bcb0(struct DogObject *a0) {
     s32 v5;
     void *v12;
     Vec3 b0;
@@ -32,7 +32,7 @@ void func_ov003_0216bcb0(struct Unk0200cf88 *a0) {
     b12.y = NNS_G3dGlb.mCameraMtx.mRows[1].z;
     b12.z = NNS_G3dGlb.mCameraMtx.mRows[2].z;
     func_02039128(a0);
-    func_01ff832c(v5 * 0xfffffe66, &b0, &a0->mUnk_2a0, &a0->mUnk_278);
-    v12 = &a0->mUnk_278;
+    func_01ff832c(v5 * 0xfffffe66, &b0, &a0->mPos, &a0->mFaceTargetPos);
+    v12 = &a0->mFaceTargetPos;
     func_01ff832c(0xffff0fc4, &b12, v12, v12);
 }

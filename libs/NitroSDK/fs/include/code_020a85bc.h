@@ -5,7 +5,7 @@
 #include "code_02006fd8.h"
 #include "code_02007de4.h"
 
-struct Unk021249c8;
+struct ItemObject;
 struct Unk020b114c;
 struct Unk020b114cB;
 struct Unk020b114cC;
@@ -44,5 +44,5 @@ struct Unk0213e90c {
 
 extern struct Unk0213e90c data_0213e90c[];
 
-void func_020a85bc(struct Unk021249c8 *a0);
-void func_020a883c(struct Unk021249c8 *a0, Vec3 *a1);
+void func_020a85bc(struct ItemObject *a0);
+void func_020a883c(struct ItemObject *a0, Vec3 *a1);

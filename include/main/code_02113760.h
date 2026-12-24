@@ -10,7 +10,7 @@
 
 struct Unk0214cf5cB;
 struct Unk020fbde0;
-struct Unk021249c8;
+struct ItemObject;
 struct Unk020ab798;
 struct Unk020b1428;
 struct Unk020c3b60;
@@ -65,10 +65,10 @@ struct Unk0214a200 {
 
 extern struct Unk0214a200 data_0214a200;
 
-void func_02113760(struct Unk021249c8 *a0);
-void func_021137ec(struct Unk021249c8 *a0);
-void func_02113840(struct Unk021249c8 *a0);
-void func_02113938(struct Unk021249c8 *a0);
-void func_02113e04(struct Unk021249c8 *a0);
+void func_02113760(struct ItemObject *a0);
+void func_021137ec(struct ItemObject *a0);
+void func_02113840(struct ItemObject *a0);
+void func_02113938(struct ItemObject *a0);
+void func_02113e04(struct ItemObject *a0);
 void func_02113e40(void);
-void func_02113e44(struct Unk021249c8 *a0, s32 *a1);
+void func_02113e44(struct ItemObject *a0, s32 *a1);

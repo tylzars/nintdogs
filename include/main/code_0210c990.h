@@ -4,9 +4,9 @@
 #include "code_02006fd8.h"
 #include "code_02007de4.h"
 
-struct Unk0206ab00;
-struct Unk0208ad24;
-struct Unk021249c8;
+struct Motion;
+struct SoundEmitter;
+struct ItemObject;
 struct Unk0210cdb8X;
 struct Unk0210d3dcZ;
 
@@ -20,9 +20,9 @@ struct Unk0210d3dcZ {
 
 extern struct Unk0210d3dcZ data_0214a008;
 
-void func_0210c990(struct Unk021249c8 *a0);
-s32 func_0210cd5c(struct Unk0206ab00 *a0, s32 a1);
-void func_0210cdb8(struct Unk021249c8 *a0);
-void func_0210cfec(struct Unk021249c8 *a0);
-void func_0210d178(struct Unk021249c8 *a0);
-void func_0210d3dc(struct Unk021249c8 *a0, s32 a1);
+void func_0210c990(struct ItemObject *a0);
+s32 func_0210cd5c(struct Motion *a0, s32 a1);
+void func_0210cdb8(struct ItemObject *a0);
+void func_0210cfec(struct ItemObject *a0);
+void func_0210d178(struct ItemObject *a0);
+void func_0210d3dc(struct ItemObject *a0, s32 a1);

@@ -30,7 +30,7 @@
 #include "main/code_0210b39c.h"
 #include "main/code_0210d5dc.h"
 
-void func_0210d51c(struct Unk021249c8 *a0, Vec3 *a1) {
+void func_0210d51c(struct ItemObject *a0, Vec3 *a1) {
     s32 v7;
     s32 v6;
     s32 v5;
@@ -39,14 +39,14 @@ void func_0210d51c(struct Unk021249c8 *a0, Vec3 *a1) {
     struct Unk0210d178B *v2;
     Vec3 *v1;
 
-    v1 = &a0->mUnk_b0.mUnk_0c;
-    v2 = a0->mUnk_214;
+    v1 = &a0->mMotion.mPos;
+    v2 = a0->mWork;
     VEC_Add(v1, a1, v1);
-    a0->mUnk_b0.mUnk_00.x = a0->mUnk_b0.mUnk_00.x + a1->x;
-    a0->mUnk_b0.mUnk_00.z = a0->mUnk_b0.mUnk_00.z + a1->z;
-    v3 = a0->mUnk_b0.mUnk_00.z;
-    v4 = a0->mUnk_00.mUnk_24.x;
-    v5 = a0->mUnk_b0.mUnk_00.x;
+    a0->mMotion.mVelocity.x = a0->mMotion.mVelocity.x + a1->x;
+    a0->mMotion.mVelocity.z = a0->mMotion.mVelocity.z + a1->z;
+    v3 = a0->mMotion.mVelocity.z;
+    v4 = a0->mModelObject.mScale.x;
+    v5 = a0->mMotion.mVelocity.x;
     if (v3 <= 0) {
         v3 = -v3;
     }
@@ -58,5 +58,5 @@ void func_0210d51c(struct Unk021249c8 *a0, Vec3 *a1) {
     if (v2->mUnk_14 != 0) {
         return;
     }
-    func_0208b948(&a0->mUnk_190, 1, MUL_FIXED12_ROUNDED(v7, v4));
+    func_0208b948(&a0->mSound, 1, MUL_FIXED12_ROUNDED(v7, v4));
 }

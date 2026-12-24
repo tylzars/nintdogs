@@ -53,9 +53,9 @@ s32 func_0208e824(s32 a0);
 
 #include "main/code_020208f4.h"
 
-struct Unk0200cf88;
+struct DogObject;
 struct Unk0204474c;
-struct Unk0208a2b4;
+struct DogSoundEmitter;
 struct Unk021544dc;
 
 extern s16 data_0213ceb8;

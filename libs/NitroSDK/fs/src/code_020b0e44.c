@@ -36,7 +36,7 @@ void func_020b15c0(struct Unk020ab798 *a0, Vec3 *a1, s32 a2) {
     Vec3 b0;
     Vec3 b12;
     s16 v1;
-    struct Unk0200cf88 *v2;
+    struct DogObject *v2;
     s32 v3;
     s32 v5;
     s32 v4;
@@ -60,7 +60,7 @@ void func_020b15c0(struct Unk020ab798 *a0, Vec3 *a1, s32 a2) {
     if (b0.z < -0x333) {
         b0.z = -0x333;
     }
-    VEC_Add(&a0->mUnk_b0.mUnk_0c, &b0, &a0->mUnk_b0.mUnk_0c);
+    VEC_Add(&a0->mUnk_b0.mPos, &b0, &a0->mUnk_b0.mPos);
     for (v1 = 0; v1 < 3; v1++) {
         if (a0->mUnk_16c & (1 << (v1 + 3))) {
             v2 = func_01ffdb08(v1);
@@ -71,50 +71,50 @@ void func_020b15c0(struct Unk020ab798 *a0, Vec3 *a1, s32 a2) {
     }
     b0 = *a1;
     if (func_020b15c0_inline(&b0, &b12)) {
-        func_020a9624(&a0->mUnk_b0.mUnk_00, &b12, a2, &a0->mUnk_b0.mUnk_00);
+        func_020a9624(&a0->mUnk_b0.mVelocity, &b12, a2, &a0->mUnk_b0.mVelocity);
     }
     if (a1->x > 0) {
-        a0->mUnk_b0.mUnk_00.x += 0x52;
+        a0->mUnk_b0.mVelocity.x += 0x52;
     } else {
-        a0->mUnk_b0.mUnk_00.x -= 0x52;
+        a0->mUnk_b0.mVelocity.x -= 0x52;
     }
     if (a1->z > 0) {
-        a0->mUnk_b0.mUnk_00.z += 0x52;
+        a0->mUnk_b0.mVelocity.z += 0x52;
     } else {
-        a0->mUnk_b0.mUnk_00.z -= 0x52;
+        a0->mUnk_b0.mVelocity.z -= 0x52;
     }
-    a0->mUnk_b0.mUnk_00.x += a1->x >> 3;
-    a0->mUnk_b0.mUnk_00.z += a1->z >> 3;
-    if (a0->mUnk_b0.mUnk_00.x > 0x99a) {
-        a0->mUnk_b0.mUnk_00.x = 0x99a;
+    a0->mUnk_b0.mVelocity.x += a1->x >> 3;
+    a0->mUnk_b0.mVelocity.z += a1->z >> 3;
+    if (a0->mUnk_b0.mVelocity.x > 0x99a) {
+        a0->mUnk_b0.mVelocity.x = 0x99a;
     }
-    if (a0->mUnk_b0.mUnk_00.y > 0x99a) {
-        a0->mUnk_b0.mUnk_00.y = 0x99a;
+    if (a0->mUnk_b0.mVelocity.y > 0x99a) {
+        a0->mUnk_b0.mVelocity.y = 0x99a;
     }
-    if (a0->mUnk_b0.mUnk_00.z > 0x99a) {
-        a0->mUnk_b0.mUnk_00.z = 0x99a;
+    if (a0->mUnk_b0.mVelocity.z > 0x99a) {
+        a0->mUnk_b0.mVelocity.z = 0x99a;
     }
-    if (a0->mUnk_b0.mUnk_00.x < -0x99a) {
-        a0->mUnk_b0.mUnk_00.x = -0x99a;
+    if (a0->mUnk_b0.mVelocity.x < -0x99a) {
+        a0->mUnk_b0.mVelocity.x = -0x99a;
     }
-    if (a0->mUnk_b0.mUnk_00.y < -0x99a) {
-        a0->mUnk_b0.mUnk_00.y = -0x99a;
+    if (a0->mUnk_b0.mVelocity.y < -0x99a) {
+        a0->mUnk_b0.mVelocity.y = -0x99a;
     }
-    if (a0->mUnk_b0.mUnk_00.z < -0x99a) {
-        a0->mUnk_b0.mUnk_00.z = -0x99a;
+    if (a0->mUnk_b0.mVelocity.z < -0x99a) {
+        a0->mUnk_b0.mVelocity.z = -0x99a;
     }
     if (a0->mUnk_90 != 1) {
         return;
     }
-    v3 = a0->mUnk_b0.mUnk_00.y;
-    v4 = a0->mUnk_b0.mUnk_00.x;
+    v3 = a0->mUnk_b0.mVelocity.y;
+    v4 = a0->mUnk_b0.mVelocity.x;
     if (v3 <= 0) {
         v3 = -v3;
     }
     if (v4 <= 0) {
         v4 = -v4;
     }
-    v5 = a0->mUnk_b0.mUnk_00.z;
+    v5 = a0->mUnk_b0.mVelocity.z;
     v4 = v4 + v3;
     if (v5 <= 0) {
         v5 = -v5;
@@ -122,7 +122,7 @@ void func_020b15c0(struct Unk020ab798 *a0, Vec3 *a1, s32 a2) {
     func_0208b948(&a0->mUnk_190, 2, v5 + v4);
 }
 
-void func_020b1428(struct Unk021249c8 *a0, struct Unk020b1428 *a1, s32 a2, s32 a3, s32 a4) {
+void func_020b1428(struct ItemObject *a0, struct Unk020b1428 *a1, s32 a2, s32 a3, s32 a4) {
     Vec3 *v1;
     s32 v2;
     s32 v3;
@@ -152,9 +152,9 @@ void func_020b1428(struct Unk021249c8 *a0, struct Unk020b1428 *a1, s32 a2, s32 a
     if (b0.mUnk_00.mUnk_08 < -0x333) {
         b0.mUnk_00.mUnk_08 = -0x333;
     }
-    v1 = &a0->mUnk_b0.mUnk_0c;
+    v1 = &a0->mMotion.mPos;
     VEC_Add(v1, (Vec3 *) (&b0), v1);
-    v2 = a0->mUnk_b0.mUnk_00.y;
+    v2 = a0->mMotion.mVelocity.y;
     if (v2 >= 0) {
         return;
     }
@@ -162,29 +162,29 @@ void func_020b1428(struct Unk021249c8 *a0, struct Unk020b1428 *a1, s32 a2, s32 a
         if (v2 <= 0) {
             v2 = -v2;
         }
-        func_0208b948(&a0->mUnk_190, 0, v2);
+        func_0208b948(&a0->mSound, 0, v2);
     }
-    v3 = a0->mUnk_b0.mUnk_00.y;
+    v3 = a0->mMotion.mVelocity.y;
     v4 = v3 > 0 ? v3 : -v3;
     if (v4 < 0x29) {
-        a0->mUnk_b0.mUnk_00.y = 0;
+        a0->mMotion.mVelocity.y = 0;
     } else {
-        a0->mUnk_b0.mUnk_00.y = -MUL_FIXED12_ROUNDED(v3, a2);
+        a0->mMotion.mVelocity.y = -MUL_FIXED12_ROUNDED(v3, a2);
     }
-    v5 = a0->mUnk_b0.mUnk_00.x;
+    v5 = a0->mMotion.mVelocity.x;
     v6 = v5 > 0 ? v5 : -v5;
     if (v6 < 0x29) {
-        a0->mUnk_b0.mUnk_00.x = 0;
+        a0->mMotion.mVelocity.x = 0;
     } else {
-        a0->mUnk_b0.mUnk_00.x = MUL_FIXED12_ROUNDED(v5, a3);
+        a0->mMotion.mVelocity.x = MUL_FIXED12_ROUNDED(v5, a3);
     }
-    v7 = a0->mUnk_b0.mUnk_00.z;
+    v7 = a0->mMotion.mVelocity.z;
     v8 = v7 > 0 ? v7 : -v7;
     if (v8 < 0x29) {
-        a0->mUnk_b0.mUnk_00.z = 0;
+        a0->mMotion.mVelocity.z = 0;
         return;
     }
-    a0->mUnk_b0.mUnk_00.z = MUL_FIXED12_ROUNDED(v7, a3);
+    a0->mMotion.mVelocity.z = MUL_FIXED12_ROUNDED(v7, a3);
 }
 
 void func_020b1314(struct Unk020ac8bc *a0, struct Unk020b1314V *a1, s32 a2, s32 a3, s32 a4) {
@@ -196,7 +196,7 @@ void func_020b1314(struct Unk020ac8bc *a0, struct Unk020b1314V *a1, s32 a2, s32 
     s32 v6;
     s32 v7;
     s32 v8;
-    struct Unk0208ad24 *v9;
+    struct SoundEmitter *v9;
     Vec3 b0;
 
     v1 = &b0;
@@ -233,7 +233,7 @@ void func_020b1314(struct Unk020ac8bc *a0, struct Unk020b1314V *a1, s32 a2, s32 
     func_0208b948(v9, 0, v8);
 }
 
-void func_020b114c(struct Unk021249c8 *a0, struct Unk020b114c *a1, struct Unk020b114cB *a2, s32 a3, s32 a4, s32 a5) {
+void func_020b114c(struct ItemObject *a0, struct Unk020b114c *a1, struct Unk020b114cB *a2, s32 a3, s32 a4, s32 a5) {
     Vec3 *v1;
     s32 v2;
     s32 v3;
@@ -241,7 +241,7 @@ void func_020b114c(struct Unk021249c8 *a0, struct Unk020b114c *a1, struct Unk020
     s32 v5;
     s32 v6;
     s32 v7;
-    struct Unk0208ad24 *v8;
+    struct SoundEmitter *v8;
     s32 v9;
     struct Unk020b114cZ b0;
 
@@ -264,41 +264,41 @@ void func_020b114c(struct Unk021249c8 *a0, struct Unk020b114c *a1, struct Unk020
     if (b0.mUnk_00.mUnk_08 < -0x333) {
         b0.mUnk_00.mUnk_08 = -0x333;
     }
-    v1 = &a0->mUnk_b0.mUnk_0c;
+    v1 = &a0->mMotion.mPos;
     VEC_Add(v1, (Vec3 *) (&b0), v1);
-    if (a0->mUnk_b0.mUnk_00.y >= 0) {
+    if (a0->mMotion.mVelocity.y >= 0) {
         return;
     }
-    v2 = a0->mUnk_b0.mUnk_00.x;
+    v2 = a0->mMotion.mVelocity.x;
     v3 = v2 > 0 ? v2 : -v2;
     if (v3 < 0x29) {
-        a0->mUnk_b0.mUnk_00.x = 0;
+        a0->mMotion.mVelocity.x = 0;
     } else {
-        a0->mUnk_b0.mUnk_00.x = MUL_FIXED12_ROUNDED(v2, a4);
+        a0->mMotion.mVelocity.x = MUL_FIXED12_ROUNDED(v2, a4);
     }
-    v4 = a0->mUnk_b0.mUnk_00.z;
+    v4 = a0->mMotion.mVelocity.z;
     v5 = v4 > 0 ? v4 : -v4;
     if (v5 < 0x29) {
-        a0->mUnk_b0.mUnk_00.z = 0;
+        a0->mMotion.mVelocity.z = 0;
     } else {
-        a0->mUnk_b0.mUnk_00.z = MUL_FIXED12_ROUNDED(v4, a4);
+        a0->mMotion.mVelocity.z = MUL_FIXED12_ROUNDED(v4, a4);
     }
-    if (VEC_Mag(&a0->mUnk_b0.mUnk_00) > 0x333) {
+    if (VEC_Mag(&a0->mMotion.mVelocity) > 0x333) {
         if (a5 >= 0) {
-            v7 = a0->mUnk_b0.mUnk_00.y;
-            v8 = &a0->mUnk_190;
+            v7 = a0->mMotion.mVelocity.y;
+            v8 = &a0->mSound;
             if (v7 <= 0) {
                 v7 = -v7;
             }
             func_0208b948(v8, 0, v7);
         }
-        v9 = a0->mUnk_b0.mUnk_00.y;
-        a0->mUnk_b0.mUnk_00.y = -MUL_FIXED12_ROUNDED(v9, a3);
+        v9 = a0->mMotion.mVelocity.y;
+        a0->mMotion.mVelocity.y = -MUL_FIXED12_ROUNDED(v9, a3);
         return;
     }
-    v6 = a0->mUnk_b0.mUnk_00.y;
-    a0->mUnk_b0.mUnk_00.y = v6 - (v6 >> 2);
-    a0->mUnk_b0.mUnk_18 = a2->mUnk_00;
+    v6 = a0->mMotion.mVelocity.y;
+    a0->mMotion.mVelocity.y = v6 - (v6 >> 2);
+    a0->mMotion.mRotation = a2->mUnk_00;
 }
 
 void func_020b103c(struct Unk020c3b60 *a0, Vec3 *a1, s32 a2, s32 a3) {
@@ -321,7 +321,7 @@ void func_020b103c(struct Unk020c3b60 *a0, Vec3 *a1, s32 a2, s32 a3) {
     }
     v3 = v2 + v1;
     if (a3 >= 0) {
-        func_0208b948((struct Unk0208ad24 *) a0->mUnk_190, 1, v3);
+        func_0208b948((struct SoundEmitter *) a0->mUnk_190, 1, v3);
     }
     v4 = (Vec3 *) &a0->mUnk_bc;
     v5 = a2 - 0x400;
@@ -342,25 +342,25 @@ void func_020b103c(struct Unk020c3b60 *a0, Vec3 *a1, s32 a2, s32 a3) {
 }
 
 static inline u16 func_020b0f74_inline(void) {
-    struct Unk021555f8B *v1;
+    struct ItemManager *v1;
     s32 v2;
 
-    v1 = data_021555f8;
+    v1 = gItemManager;
     v2 = v1->mUnk_00[0] * 0x10dcd + 1;
     v1->mUnk_00[0] = v2;
     return v2;
 }
 
-static inline s32 func_020b0f74_inline2(struct Unk021249c8 *a0, s32 a1) {
+static inline s32 func_020b0f74_inline2(struct ItemObject *a0, s32 a1) {
     void *v1;
 
     v1 = func_01ffdb08(a1);
     if (v1 != 0 && func_020a72bc(v1, a0) != 0) {
-        if (a0->mUnk_b0.mUnk_0c.y < a0->mUnk_f8 << 1) {
+        if (a0->mMotion.mPos.y < a0->mRadius << 1) {
             return 1;
         }
         if (func_02034208(v1) != 0) {
-            if (a0->mUnk_8c.mUnk_04 == 3) {
+            if (a0->mStatus.mState == 3) {
                 if (func_020b0f74_inline() < 0x4000) {
                     return 1;
                 }
@@ -372,18 +372,18 @@ static inline s32 func_020b0f74_inline2(struct Unk021249c8 *a0, s32 a1) {
     return 0;
 }
 
-s32 func_020b0f74(struct Unk021249c8 *a0, s32 a1) {
+s32 func_020b0f74(struct ItemObject *a0, s32 a1) {
     return func_020b0f74_inline2(a0, a1);
 }
 
-void func_020b0e44(struct Unk021249c8 *a0, s32 a1) {
+void func_020b0e44(struct ItemObject *a0, s32 a1) {
     if (func_01ffdb08(a1) == 0) {
         return;
     }
     if (func_020b0f74_inline2(a0, a1) == 0) {
         return;
     }
-    switch (a0->mUnk_8c.mUnk_04) {
+    switch (a0->mStatus.mState) {
         case 4:
         case 5:
             func_020afbc4(a0);

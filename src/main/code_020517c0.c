@@ -5,27 +5,27 @@
 #include "code_020142a4.h"
 
 static inline u16 func_020517c0_inline(void) {
-    struct Unk0214da84 *v1;
+    struct DogManager *v1;
     s32 v2;
 
-    v1 = data_0214da84;
-    v2 = v1->mUnk_00 * 0x10dcd + 1;
-    v1->mUnk_00 = v2;
+    v1 = gDogManager;
+    v2 = v1->mRandomSeed * 0x10dcd + 1;
+    v1->mRandomSeed = v2;
     return (u32) (v2 << 0x10) >> 0x1f;
 }
 
 static inline u16 func_020517c0_inline2(void) {
-    struct Unk0214da84 *v1;
+    struct DogManager *v1;
     s32 v2;
 
-    v1 = data_0214da84;
-    v2 = v1->mUnk_00 * 0x10dcd + 1;
-    v1->mUnk_00 = v2;
+    v1 = gDogManager;
+    v2 = v1->mRandomSeed * 0x10dcd + 1;
+    v1->mRandomSeed = v2;
     return (u32) ((u16) v2 * 3) >> 0x10;
 }
 
-static inline s32 func_020517c0_inline3(struct Unk0200cf88 *a0) {
-    struct Unk0200cf88 *v1;
+static inline s32 func_020517c0_inline3(struct DogObject *a0) {
+    struct DogObject *v1;
 
     v1 = func_02036258(a0);
     if ((func_0204469c() & 0x20) == 0) {
@@ -45,34 +45,34 @@ static inline s32 func_020517c0_inline3(struct Unk0200cf88 *a0) {
     return 0;
 }
 
-static inline s32 func_020517c0_inline4(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1, s32 a2, s32 a3) {
+static inline s32 func_020517c0_inline4(struct DogObject *a0, struct DogObject *a1, s32 a2, s32 a3) {
     if ((func_0204469c() & 0x80) == 0) {
         return func_0202fa5c(a0);
     }
-    if ((u32) ((s8) (a0->mUnk_8b - 4) & 0xff) <= 1 || (u32) ((s8) (a1->mUnk_8b - 4) & 0xff) <= 1) {
+    if ((u32) ((s8) (a0->mConditionKind - 4) & 0xff) <= 1 || (u32) ((s8) (a1->mConditionKind - 4) & 0xff) <= 1) {
         return 0;
     }
-    func_02035fcc(a0, (s16) (s32) a1->mUnk_88);
+    func_02035fcc(a0, (s16) (s32) a1->mDogIndex);
     func_0203e5e8(a0, a2);
-    func_02035fcc(a1, (s16) (s32) a0->mUnk_88);
+    func_02035fcc(a1, (s16) (s32) a0->mDogIndex);
     func_0202706c(a1, a3);
     return 1;
 }
 
-static inline s32 func_020517c0_inline5(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1, s32 a2) {
-    func_02035fcc(a1, (s16) (s32) a0->mUnk_88);
+static inline s32 func_020517c0_inline5(struct DogObject *a0, struct DogObject *a1, s32 a2) {
+    func_02035fcc(a1, (s16) (s32) a0->mDogIndex);
     func_0202706c(a1, a2);
     return 1;
 }
 
-s32 func_020517c0(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1) {
+s32 func_020517c0(struct DogObject *a0, struct DogObject *a1) {
     s32 v1;
     s32 v2;
     s32 v7;
-    struct Unk0200cf88 *v11;
+    struct DogObject *v11;
     s32 v19;
 
-    v1 = a1->mUnk_ea;
+    v1 = a1->mState;
     switch (v1) {
         default:
             v2 = func_02027700(a0, a1);

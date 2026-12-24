@@ -6,8 +6,8 @@
 #include "main/code_0210f100.h"
 
 struct Unk0207d42cB;
-struct Unk0208ad24;
-struct Unk021249c8;
+struct SoundEmitter;
+struct ItemObject;
 struct Unk0210fe90B;
 struct Unk02110104E;
 
@@ -35,15 +35,15 @@ struct Unk02110104E {
     /* c */ u16 mUnk_0c;
 };
 
-void func_0210f74c(struct Unk021249c8 *a0, Vec3 *a1);
-void func_0210f8f8(struct Unk021249c8 *a0);
-void func_0210f904(struct Unk021249c8 *a0, Vec3 *a1);
-s32 func_0210fcf4(struct Unk021249c8 *a0, s32 a1);
-void func_0210fe08(struct Unk021249c8 *a0);
-void func_0210fe60(struct Unk021249c8 *a0, struct Unk0207d42cB **a1);
-void func_0210fe70(struct Unk021249c8 *a0, struct Unk0207d42cB **a1);
-void func_0210fe80(struct Unk021249c8 *a0, struct Unk0207d42cB **a1);
-void func_0210fe90(struct Unk021249c8 *a0, struct Unk0207d42cB **a1, s32 a2);
+void func_0210f74c(struct ItemObject *a0, Vec3 *a1);
+void func_0210f8f8(struct ItemObject *a0);
+void func_0210f904(struct ItemObject *a0, Vec3 *a1);
+s32 func_0210fcf4(struct ItemObject *a0, s32 a1);
+void func_0210fe08(struct ItemObject *a0);
+void func_0210fe60(struct ItemObject *a0, struct Unk0207d42cB **a1);
+void func_0210fe70(struct ItemObject *a0, struct Unk0207d42cB **a1);
+void func_0210fe80(struct ItemObject *a0, struct Unk0207d42cB **a1);
+void func_0210fe90(struct ItemObject *a0, struct Unk0207d42cB **a1, s32 a2);
 void func_0210fff0(s32 a0, void *a1);
 void func_02110058(s32 a0, void *a1);
-void func_021100c0(struct Unk021249c8 *a0);
+void func_021100c0(struct ItemObject *a0);

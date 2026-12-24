@@ -49,7 +49,7 @@ void func_ov006_02161858(struct Unkov006_02160774_109 *a0, s32 *a1, struct Unkov
     Vec3 *v6;
     s32 v7;
     MtxFx43 *v9;
-    struct Unk020c4238 *v8;
+    struct ModelObject *v8;
     s32 v10;
     s32 v11;
     s32 v12;
@@ -85,24 +85,24 @@ void func_ov006_02161858(struct Unkov006_02160774_109 *a0, s32 *a1, struct Unkov
     func_020ca750(v1->mUnk_5c, 0x39ce);
     func_020ca78c(v1->mUnk_5c, 0x7fff);
     func_020ca73c(v1->mUnk_5c, 3);
-    func_020ca4f4(&data_ov006_02164260->mUnk_04, &v1->mUnk_58->mUnk_00);
-    func_020ca4f4(&data_ov006_02164260->mUnk_04, &v1->mUnk_5c->mUnk_00);
+    func_020ca4f4(&data_ov006_02164260->mUnk_04, &v1->mUnk_58->mNode);
+    func_020ca4f4(&data_ov006_02164260->mUnk_04, &v1->mUnk_5c->mNode);
     v4 = &a2->mUnk_08;
-    v1->mUnk_58->mUnk_30 = *v4;
-    v1->mUnk_5c->mUnk_30 = *v4;
-    v1->mUnk_5c->mUnk_30.y += 0x3000;
+    v1->mUnk_58->mPos = *v4;
+    v1->mUnk_5c->mPos = *v4;
+    v1->mUnk_5c->mPos.y += 0x3000;
     v6 = &a2->mUnk_14;
-    v1->mUnk_58->mUnk_24 = *v6;
-    v1->mUnk_5c->mUnk_24 = *v6;
+    v1->mUnk_58->mScale = *v6;
+    v1->mUnk_5c->mScale = *v6;
     v7 = a2->mUnk_04 >> 4 << 1;
-    MTX_RotY43_(&v1->mUnk_58->mUnk_3c, data_02124e64[v7], data_02124e64[v7 + 1]);
-    v1->mUnk_5c->mUnk_3c = v1->mUnk_58->mUnk_3c;
+    MTX_RotY43_(&v1->mUnk_58->mModelMtx, data_02124e64[v7], data_02124e64[v7 + 1]);
+    v1->mUnk_5c->mModelMtx = v1->mUnk_58->mModelMtx;
     v1->mUnk_1c = 0;
     v8 = v1->mUnk_5c;
-    v9 = &v8->mUnk_3c;
+    v9 = &v8->mModelMtx;
     v10 = v9->mRows[0].z;
     v11 = v9->mRows[0].y;
-    b64.x = v8->mUnk_3c.mRows[0].x;
+    b64.x = v8->mModelMtx.mRows[0].x;
     b64.y = v11;
     b64.z = v10;
     v12 = v9->mRows[1].z;
@@ -122,7 +122,7 @@ void func_ov006_02161858(struct Unkov006_02160774_109 *a0, s32 *a1, struct Unkov
     b88.x = ((s64) b88.x * v18 + 0x800) >> 12;
     b88.z = ((s64) b88.z * v18 + 0x800) >> 12;
     VEC_CrossProduct(&b88, &b64, &b76);
-    v8->mUnk_3c.mRows[0].x = b64.x;
+    v8->mModelMtx.mRows[0].x = b64.x;
     v9->mRows[0].y = b64.y;
     v9->mRows[0].z = b64.z;
     v9->mRows[1].x = b76.x;
@@ -144,7 +144,7 @@ void func_ov006_02161858(struct Unkov006_02160774_109 *a0, s32 *a1, struct Unkov
 
 void func_ov006_021613b4(struct Unkov006_02160774_109 *a0) {
     struct Unkov006_021613b4X *v1;
-    struct Unk020c4238 *v3;
+    struct ModelObject *v3;
     MtxFx43 *v4;
     s16 v5;
     void *v2;
@@ -189,7 +189,7 @@ void func_ov006_021613b4(struct Unkov006_02160774_109 *a0) {
     v2 = 0;
     v3 = v1->mUnk_5c;
     v1->mUnk_00 = v1->mUnk_00 + 1;
-    v4 = &v3->mUnk_3c;
+    v4 = &v3->mModelMtx;
     v5 = 0;
     v6 = v4->mRows[0].z;
     v7 = v4->mRows[0].y;
@@ -331,7 +331,7 @@ MtxFx43 *func_ov006_02161328(s32 a0) {
     v1 = func_0200c488(4, a0);
     v2 = data_ov006_02164260->mUnk_2c[3][a0]->mUnk_2c;
     v3 = &v2->mUnk_28;
-    v2->mUnk_28 = v2->mUnk_5c->mUnk_3c;
+    v2->mUnk_28 = v2->mUnk_5c->mModelMtx;
     v4 = v1->mUnk_08.z;
     v5 = v1->mUnk_08.y + 0x3000;
     v2->mUnk_28.mRows[3].x = v1->mUnk_08.x;

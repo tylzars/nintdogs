@@ -4,7 +4,7 @@
 #include "code_02006fd8.h"
 #include "code_02007de4.h"
 
-struct Unk0200cf88;
+struct DogObject;
 struct Unk02046a04Z;
 
 struct Unk02046a04Z {
@@ -15,26 +15,26 @@ struct Unk02046a04Z {
 void func_02045fb4(void *a0, s32 a1);
 void func_02046150(void *a0);
 void func_020461a0(void *a0);
-void func_020461f0(struct Unk0200cf88 *a0);
-void func_020462bc(struct Unk0200cf88 *a0);
+void func_020461f0(struct DogObject *a0);
+void func_020462bc(struct DogObject *a0);
 void func_02046388(void *a0);
 void func_020463d8(void *a0);
-void func_02046428(struct Unk0200cf88 *a0);
-void func_02046464(struct Unk0200cf88 *a0);
+void func_02046428(struct DogObject *a0);
+void func_02046464(struct DogObject *a0);
 s32 func_020464a0(void *a0);
 void func_02046618(void *a0);
 void func_02046664(void *a0);
-s32 func_020466b0(struct Unk0200cf88 *a0, s32 a1, s32 a2);
-void func_020467fc(struct Unk0200cf88 *a0);
-void func_02046908(struct Unk0200cf88 *a0);
-void func_02046924(struct Unk0200cf88 *a0);
-void func_0204693c(struct Unk0200cf88 *a0);
-void func_02046954(struct Unk0200cf88 *a0);
-void func_0204696c(struct Unk0200cf88 *a0);
-void func_02046988(struct Unk0200cf88 *a0);
-void func_020469a0(struct Unk0200cf88 *a0);
-void func_020469bc(struct Unk0200cf88 *a0);
-void func_020469d4(struct Unk0200cf88 *a0);
-void func_020469ec(struct Unk0200cf88 *a0);
-void func_02046a04(struct Unk0200cf88 *a0, s32 a1, s32 a2, s32 a3);
+s32 func_020466b0(struct DogObject *a0, s32 a1, s32 a2);
+void func_020467fc(struct DogObject *a0);
+void func_02046908(struct DogObject *a0);
+void func_02046924(struct DogObject *a0);
+void func_0204693c(struct DogObject *a0);
+void func_02046954(struct DogObject *a0);
+void func_0204696c(struct DogObject *a0);
+void func_02046988(struct DogObject *a0);
+void func_020469a0(struct DogObject *a0);
+void func_020469bc(struct DogObject *a0);
+void func_020469d4(struct DogObject *a0);
+void func_020469ec(struct DogObject *a0);
+void func_02046a04(struct DogObject *a0, s32 a1, s32 a2, s32 a3);
 void func_02046bfc(void *a0);

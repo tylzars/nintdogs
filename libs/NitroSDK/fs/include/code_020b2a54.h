@@ -5,7 +5,7 @@
 #include "code_02007de4.h"
 
 struct Unk020b8774B;
-struct Unk0200cf88;
+struct DogObject;
 void func_020b2ea8(struct Unk020b8774B *a0, s32 a1);
 void func_020b2e1c(struct Unk020b8774B *a0, u16 a1);
 void func_020b2da0(struct Unk020b8774B *a0, u16 a1);
@@ -13,12 +13,12 @@ void func_020b2d2c(struct Unk020b8774B *a0, s32 a1, u16 a2, s32 a3);
 s32 func_020b2c40(Vec3 *a0);
 void func_020b2b3c(s16 *a0, s16 *a1, Vec3 *a2, Vec3 *a3, Vec3 *a4);
 s32 func_020b2af4(s32 a0);
-void func_020b2a54(struct Unk0200cf88 *a0, Vec3 *a1);
+void func_020b2a54(struct DogObject *a0, Vec3 *a1);
 
 #include "code_020a54c0.h"
 #include "code_020a5ee4.h"
 
-struct Unk0206ab00;
+struct Motion;
 struct Unk020b34c8Z;
 struct Unk020b35b4;
 struct Unk020b3b60;
@@ -116,8 +116,8 @@ void func_020b33ac(struct Unk020b8774B *a0, s32 a1);
 void func_020b34c8(struct Unk020b8774B *a0, s32 a1);
 void func_020b35b4(struct Unk020b8774B *a0, struct Unk020b35b4 *a1);
 void func_020b3708(struct Unk020b8774B *a0, struct Unk020b35b4 *a1);
-void func_020b382c(struct Unk020b8774B *a0, struct Unk0206ab00 *a1, s32 a2, s32 a3);
-void func_020b3a08(struct Unk020b8774B *a0, struct Unk0206ab00 *a1, s32 a2, s32 a3);
+void func_020b382c(struct Unk020b8774B *a0, struct Motion *a1, s32 a2, s32 a3);
+void func_020b3a08(struct Unk020b8774B *a0, struct Motion *a1, s32 a2, s32 a3);
 void func_020b3b60(struct Unk020b8774B *a0, s32 a1, s32 a2);
 
 struct Unk020b3cd8W;
@@ -202,9 +202,9 @@ void func_020b3ea4(struct Unk020b8774B *a0, void *a1, s32 a2, void *a3, s32 a4, 
 void func_020b410c(struct Unk020b8774B *a0, s32 a1);
 void func_020b4230(void);
 void func_020b4310(struct Unk020b8774B *a0, Vec3 *a1, s32 a2);
-void func_020b43d0(struct Unk020b8774B *a0, struct Unk0206ab00 *a1, s32 a2, s32 a3);
-void func_020b450c(struct Unk020b8774B *a0, struct Unk0206ab00 *a1, s32 a2);
-void func_020b4754(struct Unk020b8774B *a0, struct Unk0206ab00 *a1);
+void func_020b43d0(struct Unk020b8774B *a0, struct Motion *a1, s32 a2, s32 a3);
+void func_020b450c(struct Unk020b8774B *a0, struct Motion *a1, s32 a2);
+void func_020b4754(struct Unk020b8774B *a0, struct Motion *a1);
 void func_020b47fc(struct Unk020b47fcX *a0, struct Unk020b47fcW *a1, struct Unk020b47fcV *a2);
 
 extern s32 data_0213ed40;

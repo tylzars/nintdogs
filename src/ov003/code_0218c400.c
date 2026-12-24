@@ -6,7 +6,7 @@
 #include "ov003/code_0218c834.h"
 #include "code_020142a4.h"
 
-s32 func_ov003_0218c730(struct Unk0200cf88 *a0) {
+s32 func_ov003_0218c730(struct DogObject *a0) {
     s32 v1;
 
     v1 = func_0203820c(a0);
@@ -28,7 +28,7 @@ s32 func_ov003_0218c730(struct Unk0200cf88 *a0) {
     }
 }
 
-s32 func_ov003_0218c67c(struct Unk0200cf88 *a0) {
+s32 func_ov003_0218c67c(struct DogObject *a0) {
     s32 v1;
 
     v1 = func_020382c4(a0);
@@ -55,16 +55,16 @@ s32 func_ov003_0218c67c(struct Unk0200cf88 *a0) {
 }
 
 static inline u16 func_ov003_0218c400_inline(s32 a0) {
-    struct Unk0214da84 *v1;
+    struct DogManager *v1;
     s32 v2;
 
-    v1 = data_0214da84;
-    v2 = v1->mUnk_00 * 0x10dcd + 1;
-    v1->mUnk_00 = v2;
+    v1 = gDogManager;
+    v2 = v1->mRandomSeed * 0x10dcd + 1;
+    v1->mRandomSeed = v2;
     return (u32) (a0 * (u16) v2) >> 0x10;
 }
 
-s32 func_ov003_0218c400(struct Unk0200cf88 *a0, s32 a1) {
+s32 func_ov003_0218c400(struct DogObject *a0, s32 a1) {
     s32 v1;
     s32 v2;
 

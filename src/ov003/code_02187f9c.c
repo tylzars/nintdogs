@@ -11,7 +11,7 @@
 #include "code_02074848.h"
 #include "code_020a54c0.h"
 
-void func_ov003_021888ec(struct Unk0200cf88 *a0, s32 a1, s32 a2) {
+void func_ov003_021888ec(struct DogObject *a0, s32 a1, s32 a2) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -60,8 +60,8 @@ void func_ov003_021888ec(struct Unk0200cf88 *a0, s32 a1, s32 a2) {
             b32.y = v2;
             b32.z = v3;
             VEC_Subtract(&b20, &a0->mUnk_2dc, &b44);
-            func_01ff832c(0x3000, &b44, &b8, &a0->mUnk_3b4);
-            a0->mUnk_3b4.y = a0->mUnk_3b4.y + (b44.y * 3 - 0x6000);
+            func_01ff832c(0x3000, &b44, &b8, &a0->mLookTargetPos);
+            a0->mLookTargetPos.y = a0->mLookTargetPos.y + (b44.y * 3 - 0x6000);
             if (VEC_DotProduct(&b44, &b32) > 0) {
                 a0->mUnk_12e = 0xf400;
             } else {
@@ -81,8 +81,8 @@ void func_ov003_021888ec(struct Unk0200cf88 *a0, s32 a1, s32 a2) {
             b56.y = v5;
             b56.z = v6;
             VEC_Subtract(v7, v9, v8);
-            func_01ff832c(0x3000, &b68, &b8, &a0->mUnk_3b4);
-            a0->mUnk_3b4.y = a0->mUnk_3b4.y + (b68.y * 3 - 0x5000);
+            func_01ff832c(0x3000, &b68, &b8, &a0->mLookTargetPos);
+            a0->mLookTargetPos.y = a0->mLookTargetPos.y + (b68.y * 3 - 0x5000);
             if (VEC_DotProduct(&b68, &b56) > 0) {
                 v10 = v1 ? 0x1400 : -0x1400;
                 a0->mUnk_12e = v10;
@@ -113,10 +113,10 @@ void func_ov003_021888ec(struct Unk0200cf88 *a0, s32 a1, s32 a2) {
             b92.x = v17;
             b92.y = v18;
             b92.z = v19;
-            func_01ff832c(0x2000, &b104, &b8, &a0->mUnk_3b4);
-            v20 = &a0->mUnk_3b4;
+            func_01ff832c(0x2000, &b104, &b8, &a0->mLookTargetPos);
+            v20 = &a0->mLookTargetPos;
             func_01ff832c(0x2000, &b80, v20, v20);
-            v21 = &a0->mUnk_3b4;
+            v21 = &a0->mLookTargetPos;
             func_01ff832c(0x5000, &b92, v21, v21);
             if (VEC_DotProduct(&b104, &b80) > 0) {
                 v22 = v1 ? 0x4400 : -0x4400;
@@ -130,39 +130,39 @@ void func_ov003_021888ec(struct Unk0200cf88 *a0, s32 a1, s32 a2) {
     func_ov003_02188bb0(a0, a1, a2, &a0->mUnk_378, 0x1004, 0);
 }
 
-void func_ov003_021888d4(struct Unk0200cf88 *a0) {
+void func_ov003_021888d4(struct DogObject *a0) {
     func_ov003_021888ec(a0, 0, 0x1ff);
 }
 
-void func_ov003_021888c0(struct Unk0200cf88 *a0) {
+void func_ov003_021888c0(struct DogObject *a0) {
     func_ov003_021888ec(a0, 1, 0x1f);
 }
 
-void func_ov003_021888b4(struct Unk0200cf88 *a0) {
+void func_ov003_021888b4(struct DogObject *a0) {
     func_ov003_0218012c(a0);
 }
 
-void func_ov003_021888a0(struct Unk0200cf88 *a0) {
+void func_ov003_021888a0(struct DogObject *a0) {
     func_ov003_021888ec(a0, 3, 0x1f);
 }
 
-void func_ov003_0218888c(struct Unk0200cf88 *a0) {
+void func_ov003_0218888c(struct DogObject *a0) {
     func_ov003_021888ec(a0, 4, 0x1f);
 }
 
-void func_ov003_02188878(struct Unk0200cf88 *a0) {
+void func_ov003_02188878(struct DogObject *a0) {
     func_ov003_021888ec(a0, 5, 0x57);
 }
 
-void func_ov003_02188864(struct Unk0200cf88 *a0) {
+void func_ov003_02188864(struct DogObject *a0) {
     func_ov003_021888ec(a0, 6, 0x2f);
 }
 
-void func_ov003_02188850(struct Unk0200cf88 *a0) {
+void func_ov003_02188850(struct DogObject *a0) {
     func_ov003_021888ec(a0, 7, 0x7f);
 }
 
-void func_ov003_0218883c(struct Unk0200cf88 *a0) {
+void func_ov003_0218883c(struct DogObject *a0) {
     func_ov003_021888ec(a0, 8, 0x7f);
 }
 
@@ -172,7 +172,7 @@ static inline void func_ov003_0218846c_inline(Vec3 *a0, s32 a1, s32 a2, s32 a3) 
     a0->z = a3;
 }
 
-void func_ov003_0218846c(struct Unk0200cf88 *a0, s32 a1, s32 a2) {
+void func_ov003_0218846c(struct DogObject *a0, s32 a1, s32 a2) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -201,8 +201,8 @@ void func_ov003_0218846c(struct Unk0200cf88 *a0, s32 a1, s32 a2) {
                                        NNS_G3dGlb.mCameraMtx.mRows[2].x);
             func_020dc53c(data_0214da80, &b32, &a0->mUnk_384);
             VEC_Subtract(&b32, &a0->mUnk_384, &b32);
-            func_01ff832c(0x7000, &b32, &b8, &a0->mUnk_3b4);
-            a0->mUnk_3b4.y = a0->mUnk_3b4.y + 0x8000;
+            func_01ff832c(0x7000, &b32, &b8, &a0->mLookTargetPos);
+            a0->mLookTargetPos.y = a0->mLookTargetPos.y + 0x8000;
             if (VEC_DotProduct(&b32, &b20) > 0) {
                 a0->mUnk_12e = 0x1000;
             } else {
@@ -228,7 +228,7 @@ void func_ov003_0218846c(struct Unk0200cf88 *a0, s32 a1, s32 a2) {
             if ((v1 != 0 ? -VEC_DotProduct(&b92, &b56) : VEC_DotProduct(&b92, &b56)) > 0) {
                 func_01ff832c(0x2000, &b80, &b92, &b80);
             }
-            func_01ff832c(0x14000, &b80, &b44, &a0->mUnk_3b4);
+            func_01ff832c(0x14000, &b80, &b44, &a0->mLookTargetPos);
             if (VEC_DotProduct(&b92, &b68) > 0) {
                 a0->mUnk_12e = v1 != 0 ? 0x5000 : -0x5000;
             } else {
@@ -250,10 +250,10 @@ void func_ov003_0218846c(struct Unk0200cf88 *a0, s32 a1, s32 a2) {
                                        NNS_G3dGlb.mCameraMtx.mRows[2].z);
             func_020dc53c(data_0214da80, &b140, &a0->mUnk_2d0);
             VEC_Subtract(&b140, &a0->mUnk_2d0, &b140);
-            func_01ff832c(v1 != 0 ? -0x4000 : 0x4000, &b104, &a0->mUnk_384, &a0->mUnk_3b4);
-            func_01ff832c(-0x800, &b116, &a0->mUnk_3b4, &a0->mUnk_3b4);
+            func_01ff832c(v1 != 0 ? -0x4000 : 0x4000, &b104, &a0->mUnk_384, &a0->mLookTargetPos);
+            func_01ff832c(-0x800, &b116, &a0->mLookTargetPos, &a0->mLookTargetPos);
             v2 = v1 != 0 ? -(VEC_DotProduct(&b140, &b104) >> 3) : VEC_DotProduct(&b140, &b104) >> 3;
-            func_01ff832c((0x12c - v2) * 0x29, &b128, &a0->mUnk_3b4, &a0->mUnk_3b4);
+            func_01ff832c((0x12c - v2) * 0x29, &b128, &a0->mLookTargetPos, &a0->mLookTargetPos);
             if (VEC_DotProduct(&b140, &b116) > 0) {
                 v2 = (s16) a0->mUnk_12e;
                 a0->mUnk_12e = v2 + (a0->mUnk_450 * -v2 >> 0xc);
@@ -267,75 +267,75 @@ void func_ov003_0218846c(struct Unk0200cf88 *a0, s32 a1, s32 a2) {
     func_ov003_02188bb0(a0, a1, a2, &a0->mUnk_384, 0x2008, 1);
 }
 
-void func_ov003_02188454(struct Unk0200cf88 *a0) {
+void func_ov003_02188454(struct DogObject *a0) {
     func_ov003_0218846c(a0, 0, 0x1ff);
 }
 
-void func_ov003_02188440(struct Unk0200cf88 *a0) {
+void func_ov003_02188440(struct DogObject *a0) {
     func_ov003_0218846c(a0, 1, 0x1f);
 }
 
-void func_ov003_02188434(struct Unk0200cf88 *a0) {
+void func_ov003_02188434(struct DogObject *a0) {
     func_ov003_0218012c(a0);
 }
 
-void func_ov003_02188420(struct Unk0200cf88 *a0) {
+void func_ov003_02188420(struct DogObject *a0) {
     func_ov003_0218846c(a0, 3, 0x1f);
 }
 
-void func_ov003_0218840c(struct Unk0200cf88 *a0) {
+void func_ov003_0218840c(struct DogObject *a0) {
     func_ov003_0218846c(a0, 4, 0x1f);
 }
 
-void func_ov003_021883a8(struct Unk0200cf88 *a0) {
+void func_ov003_021883a8(struct DogObject *a0) {
     func_ov003_0218846c(a0, 5, 0x57);
-    if (a0->mUnk_100.mUnk_1e > 0x28) {
+    if (a0->mCounters.mUnk_1e > 0x28) {
         func_0203e5ac(a0, 0, 0x72);
         return;
     }
-    if (a0->mUnk_ee != 0x10c) {
+    if (a0->mPrevState != 0x10c) {
         return;
     }
     func_0203e5ac(a0, 0, 0x74);
 }
 
-void func_ov003_0218833c(struct Unk0200cf88 *a0) {
+void func_ov003_0218833c(struct DogObject *a0) {
     func_ov003_0218846c(a0, 6, 0x2f);
-    if (a0->mUnk_100.mUnk_1e > 0x28) {
+    if (a0->mCounters.mUnk_1e > 0x28) {
         func_0203e5ac(a0, 0, 0x73);
         return;
     }
-    if (a0->mUnk_ee != 0x10d) {
+    if (a0->mPrevState != 0x10d) {
         return;
     }
     func_0203e5ac(a0, 0, 0x75);
 }
 
-void func_ov003_021882c8(struct Unk0200cf88 *a0) {
+void func_ov003_021882c8(struct DogObject *a0) {
     func_ov003_0218846c(a0, 7, 0x7f);
-    if (a0->mUnk_100.mUnk_1e > 0x1e) {
+    if (a0->mCounters.mUnk_1e > 0x1e) {
         func_0203e5ac(a0, 0, 0x18d);
         return;
     }
-    if (a0->mUnk_ee != 0x10e) {
+    if (a0->mPrevState != 0x10e) {
         return;
     }
     func_0203e5ac(a0, 0, 0x18f);
 }
 
-void func_ov003_02188258(struct Unk0200cf88 *a0) {
+void func_ov003_02188258(struct DogObject *a0) {
     func_ov003_0218846c(a0, 8, 0x7f);
-    if (a0->mUnk_100.mUnk_1e > 0x1e) {
+    if (a0->mCounters.mUnk_1e > 0x1e) {
         func_0203e5ac(a0, 0, 0x18e);
         return;
     }
-    if (a0->mUnk_ee != 0x10f) {
+    if (a0->mPrevState != 0x10f) {
         return;
     }
     func_0203e5ac(a0, 0, 0x190);
 }
 
-void func_ov003_0218808c(struct Unk0200cf88 *a0) {
+void func_ov003_0218808c(struct DogObject *a0) {
     s32 v1;
     s32 v2;
     struct Unk0203b934_108 *v3;
@@ -360,10 +360,10 @@ void func_ov003_0218808c(struct Unk0200cf88 *a0) {
     v4 = &b32;
     VEC_Subtract(v4, &a0->mUnk_2c4, v4);
     v5 = &b44;
-    v6 = &a0->mUnk_3b4;
+    v6 = &a0->mLookTargetPos;
     (*v5) = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
     func_01ff832c(0x3000, &b32, v5, v6);
-    a0->mUnk_3b4.y = a0->mUnk_3b4.y + 0xa000;
+    a0->mLookTargetPos.y = a0->mLookTargetPos.y + 0xa000;
     if (VEC_DotProduct(&b32, &b20) > 0) {
         a0->mUnk_12e = 0x1000;
     } else {
@@ -375,18 +375,18 @@ void func_ov003_0218808c(struct Unk0200cf88 *a0) {
     b8.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
     b8.y = v7;
     b8.z = v8;
-    v9 = func_02009dec(&b8, &a0->mUnk_1a4, &a0->mUnk_18c);
+    v9 = func_02009dec(&b8, &a0->mFrontAxis, &a0->mSideAxis);
     switch (v9) {
         case 1:
             func_0203e5ac(a0, 0, 0x1e1);
             func_0203e5ac(a0, 1, 0);
-            a0->mUnk_93 = 0;
+            a0->mLookMode = 0;
             a0->mUnk_12e = 0;
             return;
         case 2:
             func_0203e5ac(a0, 0, 0x1e2);
             func_0203e5ac(a0, 1, 0);
-            a0->mUnk_93 = 0;
+            a0->mLookMode = 0;
             a0->mUnk_12e = 0;
             return;
         default:
@@ -395,7 +395,7 @@ void func_ov003_0218808c(struct Unk0200cf88 *a0) {
     }
 }
 
-void func_ov003_02187f9c(struct Unk0200cf88 *a0) {
+void func_ov003_02187f9c(struct DogObject *a0) {
     s32 v1;
     s32 v2;
     struct Unk0203b934_108 *v3;
@@ -416,10 +416,10 @@ void func_ov003_02187f9c(struct Unk0200cf88 *a0) {
     v4 = &b20;
     VEC_Subtract(v4, &a0->mUnk_2c4, v4);
     v5 = &b32;
-    v6 = &a0->mUnk_3b4;
+    v6 = &a0->mLookTargetPos;
     v5->mUnk_00 = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
     func_01ff832c(0x3000, &b20, &v5->mUnk_00, v6);
-    a0->mUnk_3b4.y = a0->mUnk_3b4.y + 0xa000;
+    a0->mLookTargetPos.y = a0->mLookTargetPos.y + 0xa000;
     if (VEC_DotProduct(&b20, &b8) > 0) {
         a0->mUnk_12e = 0x1000;
     } else {

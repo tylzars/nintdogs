@@ -5,7 +5,7 @@
 #include "main/code_020208f4.h"
 #include "ov003/code_0217d608.h"
 
-void func_ov003_0217ceb4(struct Unk0200cf88 *a0) {
+void func_ov003_0217ceb4(struct DogObject *a0) {
     s32 v1;
 
     v1 = func_0203820c(a0);
@@ -27,33 +27,33 @@ void func_ov003_0217ceb4(struct Unk0200cf88 *a0) {
     }
 }
 
-void func_ov003_0217cd3c(struct Unk0200cf88 *a0) {
+void func_ov003_0217cd3c(struct DogObject *a0) {
     s32 v1;
 
-    v1 = a0->mUnk_8b;
+    v1 = a0->mConditionKind;
     switch (v1) {
         case 5:
-            a0->mUnk_97 = 5;
+            a0->mWinkKind = 5;
             func_02039708(a0, 2, 8, 0xa, 7, 0x64);
             break;
         case 4:
-            a0->mUnk_97 = 2;
+            a0->mWinkKind = 2;
             func_02039708(a0, 2, 8, 0xc, 9, 0x64);
             break;
         case 3:
-            a0->mUnk_97 = 2;
+            a0->mWinkKind = 2;
             func_02039708(a0, 2, 6, 7, 9, 0x64);
             break;
         case 2:
-            a0->mUnk_97 = 1;
+            a0->mWinkKind = 1;
             func_02039708(a0, 2, 6, 7, 9, 0x64);
             break;
         case 1:
-            a0->mUnk_97 = 0;
+            a0->mWinkKind = 0;
             func_02039708(a0, 2, 6, 7, 9, 0x64);
             break;
         case 0:
-            a0->mUnk_97 = 0;
+            a0->mWinkKind = 0;
             func_02039708(a0, 2, 6, 7, 9, 0x64);
             break;
         default:

@@ -4,10 +4,10 @@
 #include "code_02006fd8.h"
 #include "code_02007de4.h"
 
-struct Unk0206ab00;
+struct Motion;
 
 void func_020a9624(Vec3 *a0, Vec3 *a1, s32 a2, Vec3 *a3);
-void func_020a9734(struct Unk0203b934_108 *a0, void *a1, s32 a2, s32 a3, s32 a4, struct Unk0206ab00 *a5);
+void func_020a9734(struct Unk0203b934_108 *a0, void *a1, s32 a2, s32 a3, s32 a4, struct Motion *a5);
 void func_020a98a0(Vec3 *a0, Vec3 *a1, Vec3 *a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, Vec3 *a8);
 void func_020a9968(struct Unk0203b934_108 *a0, s32 *a1, s32 *a2);
 void func_020a99c0(s32 a0, Vec3 *a1, Vec3 *a2, Vec3 *a3, Vec3 *a4);

@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-struct Unk020c4238;
+struct ModelObject;
 #include "graphic_resource_unpack.h"
 #include "code_02006fd8.h"
 #include "code_02007de4.h"
@@ -367,7 +367,7 @@ struct Unk02159e74B {
 };
 
 struct Unk0215a07c {
-    /* 00 */ struct Unk020c4238 *mUnk_00;
+    /* 00 */ struct ModelObject *mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;

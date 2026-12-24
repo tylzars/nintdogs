@@ -48,10 +48,10 @@ void func_02124a00(struct Unk02124a00 *a0) {
     }
 }
 
-void func_021249c8(struct Unk021249c8 *a0) {
+void func_021249c8(struct ItemObject *a0) {
     s32 *v1;
 
-    v1 = a0->mUnk_214;
+    v1 = a0->mWork;
     if (*v1 != 0) {
         return;
     }

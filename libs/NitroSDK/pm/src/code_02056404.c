@@ -6,17 +6,17 @@
 #include "code_020142a4.h"
 
 static inline u16 func_020568c4_inline(s32 a0) {
-    struct Unk0214da84 *v1;
+    struct DogManager *v1;
     s32 v2;
 
-    v1 = data_0214da84;
-    v2 = v1->mUnk_00 * 0x10dcd + 1;
-    v1->mUnk_00 = v2;
+    v1 = gDogManager;
+    v2 = v1->mRandomSeed * 0x10dcd + 1;
+    v1->mRandomSeed = v2;
     return (u32) ((u16) v2 * a0) >> 0x10;
 }
 
-static inline s32 func_020568c4_inline2(struct Unk0200cf88 *a0) {
-    struct Unk0200cf88 *v5;
+static inline s32 func_020568c4_inline2(struct DogObject *a0) {
+    struct DogObject *v5;
 
     v5 = func_02036258(a0);
     if ((func_0204469c() & 2) == 0) {
@@ -29,23 +29,23 @@ static inline s32 func_020568c4_inline2(struct Unk0200cf88 *a0) {
     return 1;
 }
 
-static inline s32 func_020568c4_inline3(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1, s32 a2, s32 a3, s32 a4) {
+static inline s32 func_020568c4_inline3(struct DogObject *a0, struct DogObject *a1, s32 a2, s32 a3, s32 a4) {
     if ((func_0204469c() & a2) == 0) {
         return func_0202fa5c(a0);
     }
-    if ((u32) ((s8) (a0->mUnk_8b - 4) & 0xff) <= 1 || (u32) ((s8) (a1->mUnk_8b - 4) & 0xff) <= 1) {
+    if ((u32) ((s8) (a0->mConditionKind - 4) & 0xff) <= 1 || (u32) ((s8) (a1->mConditionKind - 4) & 0xff) <= 1) {
         return 0;
     }
-    func_02035fcc(a0, (s16) (s32) a1->mUnk_88);
+    func_02035fcc(a0, (s16) (s32) a1->mDogIndex);
     func_0203e5e8(a0, a3);
-    func_02035fcc(a1, (s16) (s32) a0->mUnk_88);
+    func_02035fcc(a1, (s16) (s32) a0->mDogIndex);
     func_0202706c(a1, a4);
     return 1;
 }
 
-s32 func_020568c4(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1) {
+s32 func_020568c4(struct DogObject *a0, struct DogObject *a1) {
     s32 v1;
-    struct Unk0200cf88 *v6;
+    struct DogObject *v6;
 
     v1 = func_0202774c(a0, a1);
     switch (v1) {
@@ -77,8 +77,8 @@ s32 func_020568c4(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1) {
     return 0;
 }
 
-static inline s32 func_02056404_inline(struct Unk0200cf88 *a0) {
-    struct Unk0200cf88 *v6;
+static inline s32 func_02056404_inline(struct DogObject *a0) {
+    struct DogObject *v6;
 
     v6 = func_02036258(a0);
     if ((func_0204469c() & 0x20) == 0) {
@@ -99,7 +99,7 @@ static inline s32 func_02056404_inline(struct Unk0200cf88 *a0) {
     }
 }
 
-s32 func_02056404(struct Unk0200cf88 *a0, struct Unk0200cf88 *a1) {
+s32 func_02056404(struct DogObject *a0, struct DogObject *a1) {
     s32 v1;
 
     v1 = func_0202774c(a0, a1);

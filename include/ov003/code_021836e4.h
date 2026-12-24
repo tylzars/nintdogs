@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-struct Unk0200cf88;
+struct DogObject;
 struct Unkov003_02183c34Z;
 
 struct Unkov003_02183c34Z {
@@ -10,16 +10,16 @@ struct Unkov003_02183c34Z {
     /* c */ s32 pad_0c[1];
 };
 
-void func_ov003_021836e4(struct Unk0200cf88 *a0, s32 a1);
-void func_ov003_021838ec(struct Unk0200cf88 *a0);
-void func_ov003_02183938(struct Unk0200cf88 *a0);
-void func_ov003_02183994(struct Unk0200cf88 *a0);
-void func_ov003_021839e8(struct Unk0200cf88 *a0);
-void func_ov003_02183ad0(struct Unk0200cf88 *a0);
-void func_ov003_02183b54(struct Unk0200cf88 *a0);
-void func_ov003_02183b9c(struct Unk0200cf88 *a0);
-void func_ov003_02183c34(struct Unk0200cf88 *a0);
-void func_ov003_0218414c(struct Unk0200cf88 *a0);
-void func_ov003_02184258(struct Unk0200cf88 *a0);
-void func_ov003_021842c8(struct Unk0200cf88 *a0);
-void func_ov003_02184338(struct Unk0200cf88 *a0);
+void func_ov003_021836e4(struct DogObject *a0, s32 a1);
+void func_ov003_021838ec(struct DogObject *a0);
+void func_ov003_02183938(struct DogObject *a0);
+void func_ov003_02183994(struct DogObject *a0);
+void func_ov003_021839e8(struct DogObject *a0);
+void func_ov003_02183ad0(struct DogObject *a0);
+void func_ov003_02183b54(struct DogObject *a0);
+void func_ov003_02183b9c(struct DogObject *a0);
+void func_ov003_02183c34(struct DogObject *a0);
+void func_ov003_0218414c(struct DogObject *a0);
+void func_ov003_02184258(struct DogObject *a0);
+void func_ov003_021842c8(struct DogObject *a0);
+void func_ov003_02184338(struct DogObject *a0);

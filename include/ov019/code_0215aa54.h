@@ -6,7 +6,7 @@
 #include "code_02007de4.h"
 #include "main/code_020208f4.h"
 
-struct Unk0206ab00;
+struct Motion;
 struct Unk0207d42cB;
 struct Unk020ca3a8;
 struct Unkov019_0215aa54X;

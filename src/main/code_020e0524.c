@@ -169,7 +169,7 @@ void func_020e0de4(void) {
 void func_020e0cd8(struct Unk0203b934_108 *a0) {
     s32 v1;
     s32 v2;
-    struct Unk021249c8 *v4;
+    struct ItemObject *v4;
     s32 v5;
     s32 v6;
 
@@ -182,11 +182,11 @@ void func_020e0cd8(struct Unk0203b934_108 *a0) {
             return;
         case 1:
             v2 = data_02159e94->mUnk_7a;
-            v4 = v2 < 0 || data_021555f8->mUnk_20 <= v2 ? 0 : data_021555f8->mUnk_04[v2];
+            v4 = v2 < 0 || gItemManager->mItemCount <= v2 ? 0 : gItemManager->mItems[v2];
             if (!v4) {
                 return;
             }
-            v5 = v4->mUnk_8c.mUnk_06 == 3 && v4->mUnk_8c.mUnk_04 == 1;
+            v5 = v4->mStatus.mPrevUpdateState == 3 && v4->mStatus.mState == 1;
             if (v5 == 0) {
                 return;
             }
@@ -233,17 +233,17 @@ s32 func_020e0c84(struct Unk0203b934_108 *a0) {
     return 0;
 }
 
-static inline struct Unk021249c8 *func_020e0524_inline2(s32 a0) {
-    if (a0 < 0 || data_021555f8->mUnk_20 <= a0) {
+static inline struct ItemObject *func_020e0524_inline2(s32 a0) {
+    if (a0 < 0 || gItemManager->mItemCount <= a0) {
         return 0;
     }
-    return data_021555f8->mUnk_04[a0];
+    return gItemManager->mItems[a0];
 }
 
 s32 func_020e0c00(struct Unk0203b934_108 *a0) {
     s32 v1;
     s32 v2;
-    struct Unk021249c8 *v4;
+    struct ItemObject *v4;
     s32 v5;
     struct Unk02131554 b0;
 
@@ -269,7 +269,7 @@ void func_020e0af4(struct Unk0203b934_108 *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
-    struct Unk021249c8 *v5;
+    struct ItemObject *v5;
     s32 v6;
     struct Unk02131554 b0;
     struct Unk02131554 b4;
@@ -382,7 +382,7 @@ void func_020e0524(struct Unk0203b934_108 *a0) {
     s16 v12;
     void *v13;
     s32 v14;
-    struct Unk021249c8 *v18;
+    struct ItemObject *v18;
     s32 v20;
     s32 v21;
     s32 v26;

@@ -263,7 +263,7 @@ void func_020dedf8(struct Unk0203b934_108 *a0) {
                 func_020f9aec();
                 func_020f8ac8();
             }
-            data_021555f8->mUnk_24 = 0;
+            gItemManager->mUnk_24 = 0;
             break;
         case 3:
             reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;

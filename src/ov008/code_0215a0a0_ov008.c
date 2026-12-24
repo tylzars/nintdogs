@@ -106,25 +106,25 @@ void func_ov008_0215a444(struct Unkov008_0215a444 *a0) {
         func_020ca7c8(&a0->mUnk_00, v3);
     }
     if ((u16) (data_0214d5fc.mUnk_02 & 0x20) != 0) {
-        a0->mUnk_00.mUnk_30.x = a0->mUnk_00.mUnk_30.x - 0x200;
+        a0->mUnk_00.mPos.x = a0->mUnk_00.mPos.x - 0x200;
     }
     if ((u16) (data_0214d5fc.mUnk_02 & 0x10) != 0) {
-        a0->mUnk_00.mUnk_30.x = a0->mUnk_00.mUnk_30.x + 0x200;
+        a0->mUnk_00.mPos.x = a0->mUnk_00.mPos.x + 0x200;
     }
-    v4 = a0->mUnk_00.mUnk_3c.mRows[2].z;
-    v5 = a0->mUnk_00.mUnk_3c.mRows[2].y;
+    v4 = a0->mUnk_00.mModelMtx.mRows[2].z;
+    v5 = a0->mUnk_00.mModelMtx.mRows[2].y;
     v6 = (data_0214d5fc.mUnk_02 & 0x200) << 0x10;
-    b0.x = a0->mUnk_00.mUnk_3c.mRows[2].x;
+    b0.x = a0->mUnk_00.mModelMtx.mRows[2].x;
     b0.y = v5;
     b0.z = v4;
-    v7 = a0->mUnk_00.mUnk_3c.mRows[1].z;
-    v8 = a0->mUnk_00.mUnk_3c.mRows[1].y;
-    b12.x = a0->mUnk_00.mUnk_3c.mRows[1].x;
+    v7 = a0->mUnk_00.mModelMtx.mRows[1].z;
+    v8 = a0->mUnk_00.mModelMtx.mRows[1].y;
+    b12.x = a0->mUnk_00.mModelMtx.mRows[1].x;
     b12.y = v8;
     b12.z = v7;
-    v9 = a0->mUnk_00.mUnk_3c.mRows[0].z;
-    v10 = a0->mUnk_00.mUnk_3c.mRows[0].y;
-    b24.x = a0->mUnk_00.mUnk_3c.mRows[0].x;
+    v9 = a0->mUnk_00.mModelMtx.mRows[0].z;
+    v10 = a0->mUnk_00.mModelMtx.mRows[0].y;
+    b24.x = a0->mUnk_00.mModelMtx.mRows[0].x;
     b24.y = v10;
     b24.z = v9;
     if (v6 >> 0x10 != 0) {
@@ -139,15 +139,15 @@ void func_ov008_0215a444(struct Unkov008_0215a444 *a0) {
     v13 = &b24;
     func_02006a20(v13, v13);
     VEC_CrossProduct(&b24, &b12, &b0);
-    a0->mUnk_00.mUnk_3c.mRows[0].x = b24.x;
-    a0->mUnk_00.mUnk_3c.mRows[0].y = b24.y;
-    a0->mUnk_00.mUnk_3c.mRows[0].z = b24.z;
-    a0->mUnk_00.mUnk_3c.mRows[1].x = b12.x;
-    a0->mUnk_00.mUnk_3c.mRows[1].y = b12.y;
-    a0->mUnk_00.mUnk_3c.mRows[1].z = b12.z;
-    a0->mUnk_00.mUnk_3c.mRows[2].x = b0.x;
-    a0->mUnk_00.mUnk_3c.mRows[2].y = b0.y;
-    a0->mUnk_00.mUnk_3c.mRows[2].z = b0.z;
+    a0->mUnk_00.mModelMtx.mRows[0].x = b24.x;
+    a0->mUnk_00.mModelMtx.mRows[0].y = b24.y;
+    a0->mUnk_00.mModelMtx.mRows[0].z = b24.z;
+    a0->mUnk_00.mModelMtx.mRows[1].x = b12.x;
+    a0->mUnk_00.mModelMtx.mRows[1].y = b12.y;
+    a0->mUnk_00.mModelMtx.mRows[1].z = b12.z;
+    a0->mUnk_00.mModelMtx.mRows[2].x = b0.x;
+    a0->mUnk_00.mModelMtx.mRows[2].y = b0.y;
+    a0->mUnk_00.mModelMtx.mRows[2].z = b0.z;
     func_01ffe160(a0);
 }
 
@@ -168,20 +168,20 @@ struct Unk02159e2c *func_ov008_0215a2bc(struct Unk0207d42cB **a0) {
     data_ov008_0215a780->mUnk_10 = func_020c7184(a0, 0x7b);
     func_020ca2ec();
     func_020c9154(&b0);
-    b0.mUnk_04 = (struct Unk020ca574 * (*) ()) func_ov008_0215a65c;
+    b0.mUnk_04 = (struct ObjectNode * (*) ()) func_ov008_0215a65c;
     v3 = func_020c90bc(a0, &b0);
     v4 = func_020ca5d4(v3, 0);
     func_020ca4f4(v4, func_020caa6c(a0, 0x88, v2));
     v5 = func_020caa6c(a0, 0x8c, v1);
     v5->mUnk_88 = 0;
     data_ov008_0215a780->mUnk_04 = v5;
-    func_020ca4f4(v4, &v5->mUnk_00.mUnk_00);
+    func_020ca4f4(v4, &v5->mUnk_00.mNode);
     func_020ca750(&v5->mUnk_00, 0x2108);
     func_020ca9b8(&v5->mUnk_00, a0, 1);
     func_020ca970(&v5->mUnk_00, a0, 1);
     func_020ca7b8(&v5->mUnk_00, func_020c6ea0(data_ov008_0215a760));
-    v5->mUnk_00.mUnk_7c->mUnk_00 = 0;
-    func_020ca4b0(&v5->mUnk_00.mUnk_00, func_ov008_0215a444);
+    v5->mUnk_00.mNsbtpAnims->mUnk_00 = 0;
+    func_020ca4b0(&v5->mUnk_00.mNode, func_ov008_0215a444);
     return v3;
 }
 

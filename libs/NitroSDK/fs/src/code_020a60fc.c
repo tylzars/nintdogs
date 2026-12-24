@@ -24,7 +24,7 @@
 #include "code_02080ba4.h"
 #include "code_02080b4c.h"
 
-struct Unk021555f8B *data_021555f8;
+struct ItemManager *gItemManager;
 
 s32 func_020a6d60(s32 a0) {
     switch (a0) {
@@ -157,80 +157,80 @@ void func_020a6920(s32 a0, s32 a1) {
         case 0:
             break;
         case 1:
-            func_020a6df8(data_021555f8->mUnk_22);
-            data_021555f8->mUnk_2c = 2;
+            func_020a6df8(gItemManager->mUnk_22);
+            gItemManager->mUnk_2c = 2;
             break;
         case 3:
-            data_021555f8->mUnk_2c = 0;
+            gItemManager->mUnk_2c = 0;
             break;
     }
 }
 
-struct Unk021555f8B *func_020a6854(s32 *a0) {
+struct ItemManager *func_020a6854(s32 *a0) {
     s16 v1;
     s32 v2;
 
-    data_021555f8 = func_020038a8(a0, sizeof(struct Unk021555f8B));
-    data_021555f8->mUnk_00[0] = OS_GetTick();
+    gItemManager = func_020038a8(a0, sizeof(struct ItemManager));
+    gItemManager->mUnk_00[0] = OS_GetTick();
     v1 = 0;
     v2 = 0;
     do {
-        data_021555f8->mUnk_04[v1] = (struct Unk021249c8 *) v2;
+        gItemManager->mItems[v1] = (struct ItemObject *) v2;
         v1++;
     } while (v1 < 7);
-    data_021555f8->mUnk_20 = v2;
-    data_021555f8->mUnk_22 = -1;
-    data_021555f8->mUnk_2c = v2;
-    data_021555f8->mUnk_24 = v2;
-    data_021555f8->mUnk_28 = func_020c8b58(a0);
-    data_021555f8->mUnk_28->mUnk_2c = (s32(*)()) func_020a6920;
-    func_020c8aa0(data_021555f8->mUnk_28);
+    gItemManager->mItemCount = v2;
+    gItemManager->mUnk_22 = -1;
+    gItemManager->mUnk_2c = v2;
+    gItemManager->mUnk_24 = v2;
+    gItemManager->mUnk_28 = func_020c8b58(a0);
+    gItemManager->mUnk_28->mUnk_2c = (s32(*)()) func_020a6920;
+    func_020c8aa0(gItemManager->mUnk_28);
     func_020066f0(8, func_020a5fdc);
-    return data_021555f8;
+    return gItemManager;
 }
 
-struct Unk021555f8B **func_020a6818(void) {
+struct ItemManager **func_020a6818(void) {
     func_020a6610(0);
-    func_020c8af0(data_021555f8->mUnk_28);
-    data_021555f8 = 0;
-    return &data_021555f8;
+    func_020c8af0(gItemManager->mUnk_28);
+    gItemManager = 0;
+    return &gItemManager;
 }
 
-void func_020a67f8(struct Unk0200cf88 *a0) {
-    func_020c8a88(data_021555f8->mUnk_28, a0);
+void func_020a67f8(struct DogObject *a0) {
+    func_020c8a88(gItemManager->mUnk_28, a0);
 }
 
-void func_020a67c0(struct Unk021249c8 *a0) {
-    struct Unk021555f8B *v1;
-    struct Unk021555f8B *v2;
+void func_020a67c0(struct ItemObject *a0) {
+    struct ItemManager *v1;
+    struct ItemManager *v2;
 
-    a0->mUnk_88 = data_021555f8->mUnk_20;
-    v1 = data_021555f8;
-    v1->mUnk_04[v1->mUnk_20] = a0;
-    v2 = data_021555f8;
-    v2->mUnk_20 = v2->mUnk_20 + 1;
+    a0->mItemIndex = gItemManager->mItemCount;
+    v1 = gItemManager;
+    v1->mItems[v1->mItemCount] = a0;
+    v2 = gItemManager;
+    v2->mItemCount = v2->mItemCount + 1;
 }
 
-struct Unk021249c8 *func_020a66e0(s32 a0) {
+struct ItemObject *func_020a66e0(s32 a0) {
     s16 v1;
-    struct Unk021249c8 *v3;
+    struct ItemObject *v3;
     s32 v4;
     s32 v5;
 
     for (v1 = 0; v1 < 7; v1++) {
-        if (v1 < 0 || data_021555f8->mUnk_20 <= v1) {
+        if (v1 < 0 || gItemManager->mItemCount <= v1) {
             v3 = 0;
         } else {
-            v3 = data_021555f8->mUnk_04[v1];
+            v3 = gItemManager->mItems[v1];
         }
         if (v3) {
-            v4 = v3->mUnk_8c.mUnk_04;
-            v5 = v4 == 0 || v4 == 2 ? 1 : v3->mUnk_8c.mUnk_08 == 0x35 && func_020abb3c(v3) == 0;
+            v4 = v3->mStatus.mState;
+            v5 = v4 == 0 || v4 == 2 ? 1 : v3->mStatus.mKind == 0x35 && func_020abb3c(v3) == 0;
             if (v5 == 0) {
-                if (a0 == v3->mUnk_8c.mUnk_0c) {
+                if (a0 == v3->mStatus.mHolderIndex) {
                     return v3;
                 }
-                if (a0 == v3->mUnk_8c.mUnk_0e) {
+                if (a0 == v3->mStatus.mSecondHolderIndex) {
                     return v3;
                 }
             }
@@ -240,19 +240,19 @@ struct Unk021249c8 *func_020a66e0(s32 a0) {
 }
 
 static inline struct Unk020a72f0 *func_020a6610_inline(s32 a0) {
-    if (a0 < 0 || data_021555f8->mUnk_20 <= a0) {
+    if (a0 < 0 || gItemManager->mItemCount <= a0) {
         return 0;
     }
-    return (struct Unk020a72f0 *) data_021555f8->mUnk_04[a0];
+    return (struct Unk020a72f0 *) gItemManager->mItems[a0];
 }
 
 void func_020a6610(void) {
     s16 v1;
-    struct Unk021555f8B *v2;
+    struct ItemManager *v2;
     struct Unk020a72f0 *v3;
     u8 v4;
     s16 v5;
-    struct Unk021555f8B *v6;
+    struct ItemManager *v6;
     s32 v7;
     s32 v8;
 
@@ -263,26 +263,26 @@ void func_020a6610(void) {
         }
     }
     func_02036054();
-    if ((s32) func_020c8380(data_021555f8->mUnk_28) != 0) {
-        data_021555f8->mUnk_2c = 3;
+    if ((s32) func_020c8380(gItemManager->mUnk_28) != 0) {
+        gItemManager->mUnk_2c = 3;
     } else {
-        data_021555f8->mUnk_2c = 0;
+        gItemManager->mUnk_2c = 0;
     }
     for (v5 = 0; v5 < 7; v5++) {
-        data_021555f8->mUnk_04[v5] = 0;
+        gItemManager->mItems[v5] = 0;
     }
-    data_021555f8->mUnk_20 = 0;
+    gItemManager->mItemCount = 0;
 }
 
 s32 func_020a6598(void) {
     s16 v1;
-    struct Unk021249c8 *v3;
+    struct ItemObject *v3;
 
     for (v1 = 0; v1 < 7; v1++) {
-        if (v1 < 0 || data_021555f8->mUnk_20 <= v1) {
+        if (v1 < 0 || gItemManager->mItemCount <= v1) {
             v3 = 0;
         } else {
-            v3 = data_021555f8->mUnk_04[v1];
+            v3 = gItemManager->mItems[v1];
         }
         if (v3 && func_020a73dc(v3) == 0) {
             return 1;
@@ -293,14 +293,14 @@ s32 func_020a6598(void) {
 
 s32 func_020a6518(void) {
     s16 v1;
-    struct Unk021555f8B *v2;
-    struct Unk021249c8 *v3;
+    struct ItemManager *v2;
+    struct ItemObject *v3;
 
     v1 = 0;
-    v2 = data_021555f8;
+    v2 = gItemManager;
     do {
-        v3 = v1 < 0 || v2->mUnk_20 <= v1 ? 0 : v2->mUnk_04[v1];
-        if (v3 && (u16) (s16) (v3->mUnk_8c.mUnk_04 - 2) <= 1) {
+        v3 = v1 < 0 || v2->mItemCount <= v1 ? 0 : v2->mItems[v1];
+        if (v3 && (u16) (s16) (v3->mStatus.mState - 2) <= 1) {
             return 1;
         }
         v1++;
@@ -310,21 +310,21 @@ s32 func_020a6518(void) {
 
 s32 func_020a6468(void) {
     s16 v1;
-    struct Unk021555f8B *v2;
-    struct Unk021249c8 *v3;
+    struct ItemManager *v2;
+    struct ItemObject *v3;
     s32 v4;
     s32 v5;
 
     v1 = 0;
-    v2 = data_021555f8;
+    v2 = gItemManager;
     do {
-        if (v1 < 0 || v2->mUnk_20 <= v1) {
+        if (v1 < 0 || v2->mItemCount <= v1) {
             v3 = 0;
         } else {
-            v3 = v2->mUnk_04[v1];
+            v3 = v2->mItems[v1];
         }
         if (v3) {
-            v4 = v3->mUnk_8c.mUnk_04;
+            v4 = v3->mStatus.mState;
             if (v4 == 3 || v4 == 6 || v4 == 8) {
                 v5 = 1;
             } else {
@@ -340,22 +340,22 @@ s32 func_020a6468(void) {
 }
 
 void func_020a644c(void) {
-    func_020c85d0(data_021555f8->mUnk_28);
+    func_020c85d0(gItemManager->mUnk_28);
 }
 
 s32 func_020a63dc(void) {
     s32 v1;
     s32 v2;
-    struct Unk021249c8 *v4;
+    struct ItemObject *v4;
     s32 (*v5)();
 
     for (v1 = 0; v1 < 7; v1 = v2 >> 0x10) {
-        if (v1 < 0 || data_021555f8->mUnk_20 <= v1) {
+        if (v1 < 0 || gItemManager->mItemCount <= v1) {
             v4 = 0;
         } else {
-            v4 = data_021555f8->mUnk_04[v1];
+            v4 = gItemManager->mItems[v1];
         }
-        if (v4 && (v5 = v4->mUnk_208) != 0) {
+        if (v4 && (v5 = v4->mDisplayCallback) != 0) {
             v5(v4);
         }
         v2 = v1 + 1 << 0x10;
@@ -372,10 +372,10 @@ static inline u16 func_020a6200_inline(s32 a0) {
 }
 
 s32 func_020a6200(s32 a0, s32 a1) {
-    struct Unk021555f8B *v1;
-    struct Unk021555f8B *v2;
+    struct ItemManager *v1;
+    struct ItemManager *v2;
     s32 v3;
-    struct Unk021555f8B *v4;
+    struct ItemManager *v4;
     s32 (*v5)();
     s16 v6;
     u16 v7;
@@ -385,12 +385,12 @@ s32 func_020a6200(s32 a0, s32 a1) {
     struct Unk02159e0c *v11;
     struct Unk02159e0c *v12;
 
-    v1 = data_021555f8;
+    v1 = gItemManager;
     if (v1->mUnk_2c != 0) {
         return 0;
     }
     v1->mUnk_22 = a1;
-    v2 = data_021555f8;
+    v2 = gItemManager;
     v3 = v2->mUnk_22;
     switch (v3) {
         case 0x35:
@@ -405,10 +405,10 @@ s32 func_020a6200(s32 a0, s32 a1) {
             break;
         default:
             v2->mUnk_30 = 0;
-            data_021555f8->mUnk_34 = 0;
+            gItemManager->mUnk_34 = 0;
             break;
     }
-    v4 = data_021555f8;
+    v4 = gItemManager;
     v5 = v4->mUnk_30;
     if (v5 != 0) {
         v5(v4->mUnk_28);
@@ -447,52 +447,52 @@ s32 func_020a6200(s32 a0, s32 a1) {
                 break;
         }
         if (v10 != 0) {
-            v11 = data_021555f8->mUnk_28;
+            v11 = gItemManager->mUnk_28;
             func_020c85b4(v11);
             func_020c83b8(v11, v9, v7, 0x218);
             func_020c83b8(v11, 0x5e, v7, 0x88);
             func_020c83a0(v11);
         } else {
-            v12 = data_021555f8->mUnk_28;
+            v12 = gItemManager->mUnk_28;
             func_020c85b4(v12);
             func_020c83b8(v12, v9, v7, 0x218);
             func_020c83a0(v12);
         }
     }
-    data_021555f8->mUnk_2c = 1;
+    gItemManager->mUnk_2c = 1;
     return 1;
 }
 
 s32 func_020a61e0(void) {
-    return data_021555f8->mUnk_2c == 2;
+    return gItemManager->mUnk_2c == 2;
 }
 
 s32 func_020a61c0(void) {
-    return data_021555f8->mUnk_2c == 0;
+    return gItemManager->mUnk_2c == 0;
 }
 
 s32 func_020a60fc(s32 a0) {
     s32 v1;
     s16 v3;
     s32 v2;
-    struct Unk021249c8 *v5;
+    struct ItemObject *v5;
     s32 v6;
 
     v1 = -1;
-    if (data_021555f8->mUnk_2c == 2) {
+    if (gItemManager->mUnk_2c == 2) {
         v2 = -1;
         for (v3 = 0; v3 < 7; v3++) {
-            if (v3 < 0 || data_021555f8->mUnk_20 <= v3) {
+            if (v3 < 0 || gItemManager->mItemCount <= v3) {
                 v5 = 0;
             } else {
-                v5 = data_021555f8->mUnk_04[v3];
+                v5 = gItemManager->mItems[v3];
             }
-            if (v5 && a0 == v5->mUnk_8c.mUnk_08) {
+            if (v5 && a0 == v5->mStatus.mKind) {
                 if (func_020a73dc(v5) != 0) {
                     v2 = 0xffff;
                     v1 = v3;
                 } else {
-                    v6 = v5->mUnk_8c.mUnk_12;
+                    v6 = v5->mStatus.mPlacedFrames;
                     if (v6 > v2) {
                         v2 = v6;
                         v1 = v3;

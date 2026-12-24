@@ -198,8 +198,8 @@ struct Unk020c9f94 *func_020c9ffc(struct Unk0207d42cB **a0, s32 a1) {
 
     v1 = func_020038a8((s32 *) a0, 0x30);
     func_020ca530(&v1->mUnk_00, 2);
-    v1->mUnk_00.mUnk_14 = (void (*)()) func_020c9f64;
-    v1->mUnk_00.mUnk_18 = 0;
+    v1->mUnk_00.mUpdateCallback = (void (*)()) func_020c9f64;
+    v1->mUnk_00.mDrawCallback = 0;
     func_0200657c(&v1->mUnk_1c);
     v1->mUnk_24 = a1;
     v1->mUnk_28 = 0x7fff;
@@ -211,8 +211,8 @@ struct Unk020c9f94 *func_020c9ffc(struct Unk0207d42cB **a0, s32 a1) {
 
 void func_020c9f94(struct Unk020c9f94 *a0, s32 a1) {
     func_020ca530(&a0->mUnk_00, 2);
-    a0->mUnk_00.mUnk_14 = (void (*)()) func_020c9f64;
-    a0->mUnk_00.mUnk_18 = 0;
+    a0->mUnk_00.mUpdateCallback = (void (*)()) func_020c9f64;
+    a0->mUnk_00.mDrawCallback = 0;
     func_0200657c(&a0->mUnk_1c);
     a0->mUnk_24 = a1;
     a0->mUnk_28 = 0x7fff;
@@ -248,8 +248,8 @@ void func_020c9e1c(struct Unk020c9e1c *a0) {
     Vec3 *v2;
 
     func_020ca530(&a0->mUnk_00, 1);
-    a0->mUnk_00.mUnk_14 = (void (*)()) func_020c9c4c;
-    a0->mUnk_00.mUnk_18 = 0;
+    a0->mUnk_00.mUpdateCallback = (void (*)()) func_020c9c4c;
+    a0->mUnk_00.mDrawCallback = 0;
     func_0200657c(&a0->mUnk_1c);
     a0->mUnk_24 = 0;
     a0->mUnk_26 = 0;

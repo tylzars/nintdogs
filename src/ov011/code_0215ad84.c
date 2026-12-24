@@ -58,7 +58,7 @@ struct Unk020c9990X *func_ov011_0215b214(s32 *a0) {
 
 static inline void func_ov011_0215aecc_inline(s32 a0) {
     struct Unkov011_0215b3c4B *v1;
-    struct Unk0208a2b4 *v3;
+    struct DogSoundEmitter *v3;
     s32 v2;
     s32 v4;
     s32 v5;
@@ -95,7 +95,7 @@ void func_ov011_0215aecc(struct Unkov011_0215ac2cB *a0) {
     s32 v39;
     s32 v40;
 
-    v1 = a0->mUnk_00.mUnk_74;
+    v1 = a0->mUnk_00.mNsbcaAnims;
     v2 = data_ov011_0215b3c4;
     v3 = v2->mUnk_866;
     v4 = v2->mUnk_868;
@@ -138,7 +138,7 @@ void func_ov011_0215aecc(struct Unkov011_0215ac2cB *a0) {
     v40 = a0->mUnk_98;
     a0->mUnk_a0 = v38 + MUL_FIXED12_ROUNDED(v39, v40);
     a0->mUnk_94 = a0->mUnk_94 + 1;
-    a0->mUnk_00.mUnk_30.y = -data_ov011_0215b3c0;
+    a0->mUnk_00.mPos.y = -data_ov011_0215b3c0;
     func_01ffe160(a0);
 }
 

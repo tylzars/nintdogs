@@ -5,23 +5,23 @@
 #include "main/code_020208f4.h"
 #include "code_02048360.h"
 
-void func_02048350(struct Unk0200cf88 *a0) {
+void func_02048350(struct DogObject *a0) {
     func_020485c4(a0, 0);
 }
 
-static inline void func_020482ec_inline(struct Unk0200cf88 *a0, s32 a1) {
-    struct Unk0214da84 *v1;
+static inline void func_020482ec_inline(struct DogObject *a0, s32 a1) {
+    struct DogManager *v1;
     s32 v2;
     s32 v3;
 
-    v1 = data_0214da84;
-    v2 = v1->mUnk_00 * 0x10dcd + 1;
+    v1 = gDogManager;
+    v2 = v1->mRandomSeed * 0x10dcd + 1;
     v3 = (u16) ((u32) ((u16) v2 * 0x32) >> 0x10) == 0;
-    v1->mUnk_00 = v2;
+    v1->mRandomSeed = v2;
     func_02048360(a0, a1, v3);
 }
 
-void func_020482ec(struct Unk0200cf88 *a0) {
+void func_020482ec(struct DogObject *a0) {
     func_020482ec_inline(a0, 0);
 }
 
@@ -97,15 +97,15 @@ void func_02048060(void *a0) {
     func_02048060_inline(a0);
 }
 
-void func_02048050(struct Unk0200cf88 *a0) {
+void func_02048050(struct DogObject *a0) {
     func_020485c4(a0, 1);
 }
 
-void func_02048040(struct Unk0200cf88 *a0) {
+void func_02048040(struct DogObject *a0) {
     func_020485c4(a0, 1);
 }
 
-void func_02047fdc(struct Unk0200cf88 *a0) {
+void func_02047fdc(struct DogObject *a0) {
     func_020482ec_inline(a0, 1);
 }
 
@@ -117,19 +117,19 @@ void func_02047f10(void *a0) {
     func_0204815c_inline(a0, 1);
 }
 
-void func_02047eac(struct Unk0200cf88 *a0) {
+void func_02047eac(struct DogObject *a0) {
     func_020482ec_inline(a0, 1);
 }
 
-void func_02047e48(struct Unk0200cf88 *a0) {
+void func_02047e48(struct DogObject *a0) {
     func_020482ec_inline(a0, 1);
 }
 
-void func_02047de4(struct Unk0200cf88 *a0) {
+void func_02047de4(struct DogObject *a0) {
     func_020482ec_inline(a0, 1);
 }
 
-void func_02047d80(struct Unk0200cf88 *a0) {
+void func_02047d80(struct DogObject *a0) {
     func_020482ec_inline(a0, 1);
 }
 
@@ -149,11 +149,11 @@ void func_02047cc0(void *a0) {
     func_02047cc0_inline(a0, 0x11, 0x25, 0x2c, 0x46);
 }
 
-void func_02047cb0(struct Unk0200cf88 *a0) {
+void func_02047cb0(struct DogObject *a0) {
     func_020485c4(a0, 4);
 }
 
-void func_02047c0c(struct Unk0200cf88 *a0) {
+void func_02047c0c(struct DogObject *a0) {
     s32 v1;
     s32 v2;
 
@@ -165,7 +165,7 @@ void func_02047c0c(struct Unk0200cf88 *a0) {
     func_020485c4(a0, 7);
 }
 
-void func_02047b60(struct Unk0200cf88 *a0) {
+void func_02047b60(struct DogObject *a0) {
     s32 v1;
     s32 v2;
 
@@ -177,27 +177,27 @@ void func_02047b60(struct Unk0200cf88 *a0) {
     func_020485c4(a0, 8);
 }
 
-void func_02047b50(struct Unk0200cf88 *a0) {
+void func_02047b50(struct DogObject *a0) {
     func_020485c4(a0, 4);
 }
 
-void func_02047aec(struct Unk0200cf88 *a0) {
+void func_02047aec(struct DogObject *a0) {
     func_020482ec_inline(a0, 4);
 }
 
-void func_02047a88(struct Unk0200cf88 *a0) {
+void func_02047a88(struct DogObject *a0) {
     func_020482ec_inline(a0, 4);
 }
 
-void func_02047a24(struct Unk0200cf88 *a0) {
+void func_02047a24(struct DogObject *a0) {
     func_020482ec_inline(a0, 4);
 }
 
-void func_020479c0(struct Unk0200cf88 *a0) {
+void func_020479c0(struct DogObject *a0) {
     func_020482ec_inline(a0, 4);
 }
 
-void func_0204795c(struct Unk0200cf88 *a0) {
+void func_0204795c(struct DogObject *a0) {
     func_020482ec_inline(a0, 4);
 }
 

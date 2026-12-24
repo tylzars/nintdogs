@@ -56,7 +56,7 @@ char *data_0214a224[3] = {data_0214a220, data_0214a21c, data_0214a218};
 u8 data_0214a248[] = "/DogAcce/%s.narc";
 struct Unk0215a074B *data_0215a074;
 
-s32 func_02115060(struct Unk0200cf88 *a0) {
+s32 func_02115060(struct DogObject *a0) {
     return data_02131750[func_02028108(a0)];
 }
 
@@ -150,7 +150,7 @@ void func_02114d44(void) {
     data_0215a074->mUnk_1b4 = 1;
 }
 
-void func_02114d28(struct Unk0200cf88 *a0) {
+void func_02114d28(struct DogObject *a0) {
     func_020ca670(a0, &data_0215a074->mUnk_04);
 }
 
@@ -162,9 +162,9 @@ static inline BOOL func_0211493c_inline2(FSFile *a0) {
     return (a0->mStat & 1) ? TRUE : FALSE;
 }
 
-static inline void func_0211493c_inline3(struct Unk021249c8 *a0, struct Unk027c0bbc *a1) {
+static inline void func_0211493c_inline3(struct ItemObject *a0, struct Unk027c0bbc *a1) {
     if (a0 != 0) {
-        func_020ca750(&a0->mUnk_00, (u16) (a1->mUnk_00 | (a1->mUnk_01 << 5) | (a1->mUnk_02 << 10)));
+        func_020ca750(&a0->mModelObject, (u16) (a1->mUnk_00 | (a1->mUnk_01 << 5) | (a1->mUnk_02 << 10)));
     }
 }
 
@@ -173,7 +173,7 @@ void func_0211493c(void) {
     s16 v2;
     struct Unk02114820 *v4;
     struct Unk02114698 *v5;
-    struct Unk021249c8 *v6;
+    struct ItemObject *v6;
     struct Unk02087e90 *v9;
     const struct Unk02115084W *v7;
     struct Unk02087e90 *v3;
@@ -220,9 +220,9 @@ void func_0211493c(void) {
                 func_020ca78c(v5->mUnk_04, 0x7fff);
                 func_020ca73c(v5->mUnk_04, 3);
                 v6 = v5->mUnk_04;
-                v6->mUnk_00.mUnk_20 = v6->mUnk_00.mUnk_20 | 8;
-                v6->mUnk_00.mUnk_84 = 0;
-                v6->mUnk_00.mUnk_86 = 0;
+                v6->mModelObject.mModelFlags = v6->mModelObject.mModelFlags | 8;
+                v6->mModelObject.mMatId = 0;
+                v6->mModelObject.mShpId = 0;
                 if (data_0215a074->mUnk_2c) {
                     data_0215a074->mUnk_2c(0, v1, data_0215a074->mUnk_184[v1].mUnk_00);
                 }

@@ -384,7 +384,7 @@ void func_020e5300(struct Unk0203b934_108 *a0) {
 void func_020e5188(struct Unk0203b934_108 *a0) {
     s32 v1;
     s32 v2;
-    struct Unk021555f8B *v3;
+    struct ItemManager *v3;
     struct Unkov005_021652cc *v4;
     struct Unk0203b934_108 *v5;
 
@@ -404,8 +404,8 @@ void func_020e5188(struct Unk0203b934_108 *a0) {
                 default:
                     return;
                 case 0:
-                    v3 = data_021555f8;
-                    v4 = (struct Unkov005_021652cc *) (v3->mUnk_20 <= 0 ? 0 : v3->mUnk_04[0]);
+                    v3 = gItemManager;
+                    v4 = (struct Unkov005_021652cc *) (v3->mItemCount <= 0 ? 0 : v3->mItems[0]);
                     if (data_02159eb4->mUnk_48bc == 1) {
                         a0->mUnk_2e = 2;
                         a0->mUnk_30 = 0;

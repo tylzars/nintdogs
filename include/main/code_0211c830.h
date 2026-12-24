@@ -3,10 +3,10 @@
 #include "types.h"
 #include "code_020aa218.h"
 
-struct Unk0200cf88;
+struct DogObject;
 struct Unk0215a080;
 void func_0211ceec(void);
-void func_0211ced0(struct Unk0200cf88 *a0);
+void func_0211ced0(struct DogObject *a0);
 void func_0211cce0(s32 a0);
 void func_0211cb24(s32 a0);
 void func_0211cac0(s32 a0);

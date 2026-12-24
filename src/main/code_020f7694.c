@@ -328,8 +328,8 @@ s32 func_020f7b14(void) {
     return v1;
 }
 
-static inline struct Unk021249c8 *func_020f7694_inline(s32 a0) {
-    return a0 < 0 || data_021555f8->mUnk_20 <= a0 ? 0 : data_021555f8->mUnk_04[a0];
+static inline struct ItemObject *func_020f7694_inline(s32 a0) {
+    return a0 < 0 || gItemManager->mItemCount <= a0 ? 0 : gItemManager->mItems[a0];
 }
 
 s32 func_020f7694(s32 a0, s32 a1) {
@@ -337,7 +337,7 @@ s32 func_020f7694(s32 a0, s32 a1) {
     struct Unk020cf098 *v2;
     struct Unk020d0010 *v3;
     s32 v4;
-    struct Unk0200cf88 *v5;
+    struct DogObject *v5;
     u32 v6;
     s32 v10;
     u16 v11;

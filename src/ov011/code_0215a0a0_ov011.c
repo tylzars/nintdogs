@@ -57,17 +57,17 @@ void func_ov011_0215ac2c(struct Unkov011_0215ac2c *a0, s32 a1) {
     }
     v1 = a0->mUnk_94;
     v2 = a0->mUnk_6c;
-    v1->mUnk_00.mUnk_20 = v1->mUnk_00.mUnk_20 | 4;
+    v1->mUnk_00.mModelFlags = v1->mUnk_00.mModelFlags | 4;
     func_020ca78c(&v1->mUnk_00, 0x5294);
     func_020ca750(&v1->mUnk_00, 0x4210);
     func_020ca9b8(&v1->mUnk_00, v2, 1);
-    func_020ca4b0(&v1->mUnk_00.mUnk_00, func_ov011_0215aecc);
+    func_020ca4b0(&v1->mUnk_00.mNode, func_ov011_0215aecc);
     v1->mUnk_88 =
-        NNS_G3dGetResDictIdxByName(&v1->mUnk_00.mUnk_1c->mUnk_04.mResMdl->mNodeInfo, (u32 *) data_ov011_0215b338);
+        NNS_G3dGetResDictIdxByName(&v1->mUnk_00.mModel->mUnk_04.mResMdl->mNodeInfo, (u32 *) data_ov011_0215b338);
     v1->mUnk_8c =
-        NNS_G3dGetResDictIdxByName(&v1->mUnk_00.mUnk_1c->mUnk_04.mResMdl->mNodeInfo, (u32 *) data_ov011_0215b328);
+        NNS_G3dGetResDictIdxByName(&v1->mUnk_00.mModel->mUnk_04.mResMdl->mNodeInfo, (u32 *) data_ov011_0215b328);
     v1->mUnk_90 =
-        NNS_G3dGetResDictIdxByName(&v1->mUnk_00.mUnk_1c->mUnk_04.mResMdl->mNodeInfo, (u32 *) data_ov011_0215b348);
+        NNS_G3dGetResDictIdxByName(&v1->mUnk_00.mModel->mUnk_04.mResMdl->mNodeInfo, (u32 *) data_ov011_0215b348);
     func_020ca7d8(&v1->mUnk_00, (s16) v1->mUnk_88, (s32(*)()) func_ov011_0215ad84);
     func_020ca7d8(&v1->mUnk_00, (s16) v1->mUnk_8c, (s32(*)()) func_ov011_0215ad74);
     func_020ca7d8(&v1->mUnk_00, (s16) v1->mUnk_90, (s32(*)()) func_ov011_0215ad64);
@@ -130,9 +130,9 @@ struct Unk020c9f94 *func_ov011_0215aa9c(struct Unk0207d42cB **a0, s32 a1) {
 }
 
 void *func_ov011_0215a8cc(struct Unk0207d42cB **a0) {
-    struct Unk020c4238 *v5;
+    struct ModelObject *v5;
     struct Unkov011_0215b3c4B *v8;
-    struct Unk0208a2b4 *v9;
+    struct DogSoundEmitter *v9;
     s32 v13;
     struct Unk020ca3a8 *v1;
     struct Unkov011_0215b3c4B *v6;
@@ -160,10 +160,10 @@ void *func_ov011_0215a8cc(struct Unk0207d42cB **a0) {
     v4 = func_020ca5d4(v3, 0);
     func_020ca4f4(v4, func_020caa6c(a0, 0x88, v1));
     v5 = func_020caa6c(a0, 0x88, v2);
-    v5->mUnk_24.x = 0xaaa;
-    v5->mUnk_24.y = 0xaaa;
-    v5->mUnk_24.z = 0xaaa;
-    func_020ca4f4(v4, &v5->mUnk_00);
+    v5->mScale.x = 0xaaa;
+    v5->mScale.y = 0xaaa;
+    v5->mScale.z = 0xaaa;
+    func_020ca4f4(v4, &v5->mNode);
     func_020c8050(data_ov011_0215b3c4->mUnk_04, v3);
     v6 = data_ov011_0215b3c4;
     func_020c7fa4(v6->mUnk_04, v6->mUnk_08.mUnk_00, 0);
@@ -224,7 +224,7 @@ void func_ov011_0215a76c(void) {
 }
 
 static inline void func_ov011_0215a184_inline(s32 a0) {
-    struct Unk0208a2b4 *v1;
+    struct DogSoundEmitter *v1;
     s32 v2;
     s32 v3;
     s32 v4;
@@ -345,7 +345,7 @@ void func_ov011_0215a184(void) {
             func_01ffde40(data_ov011_0215b3c4->mUnk_04, 0, data_ov011_0215b3c4->mUnk_864);
         } else {
             v6 = data_ov011_0215b3c4->mUnk_04->mUnk_94;
-            v7 = v6->mUnk_00.mUnk_74;
+            v7 = v6->mUnk_00.mNsbcaAnims;
             func_0205ece8(b0, 0x40, data_ov011_0215b3a0, v5->mUnk_00);
             func_020ca7c8(&v6->mUnk_00, func_020c6ea0(b0));
             func_ov011_0215a184_inline(0);
@@ -357,7 +357,7 @@ void func_ov011_0215a184(void) {
     func_020ca618(data_ov011_0215b3c4->mUnk_00);
     if (v1->mUnk_94 != 0) {
         v6 = v1->mUnk_94;
-        v10 = v6->mUnk_00.mUnk_74;
+        v10 = v6->mUnk_00.mNsbcaAnims;
         for (v8 = 0; v8 < 3; v8++) {
             b1[v8] = v10->mUnk_14.mUnk_0c;
         }

@@ -2,6 +2,6 @@
 
 #include "types.h"
 
-struct Unk0200cf88;
+struct DogObject;
 
-s32 func_ov003_0218bd5c(struct Unk0200cf88 *a0);
+s32 func_ov003_0218bd5c(struct DogObject *a0);

@@ -200,7 +200,7 @@ void func_020eddbc(void) {
             v11 = 0;
         }
     }
-    if (data_0214da84 != 0) {
+    if (gDogManager != 0) {
         v9 = 0;
         v13 = data_02159eb4->mUnk_b8;
         if (v13 == 3 || v13 == 4 || v13 == 0xa) {

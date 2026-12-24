@@ -28,32 +28,32 @@ static inline struct Unk02117e08B *func_0211800c_inline(struct Unk020c95fcV *a0)
     return &a0->mUnk_14;
 }
 
-void func_0211800c(struct Unk021249c8 *a0, struct Unk0207d42cB **a1) {
+void func_0211800c(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     struct Unk02117e08 *v1;
     char b0[64];
 
-    a0->mUnk_1f4 = (s32(*)()) func_02117eb4;
-    a0->mUnk_1f8 = (s32(*)()) func_021178b0;
-    a0->mUnk_1f0 = (s32(*)()) func_02117f10;
-    a0->mUnk_204 = (s32(*)()) func_0211789c;
-    a0->mUnk_214 = func_020038a8(a1, 0x1c);
-    v1 = (struct Unk02117e08 *) a0->mUnk_214;
+    a0->mEnterStateCallback = (s32(*)()) func_02117eb4;
+    a0->mUpdateStateCallback = (s32(*)()) func_021178b0;
+    a0->mRemoveCallback = (s32(*)()) func_02117f10;
+    a0->mSoundCallback = (s32(*)()) func_0211789c;
+    a0->mWork = func_020038a8(a1, 0x1c);
+    v1 = (struct Unk02117e08 *) a0->mWork;
     if (v1 != 0) {
-        func_0205ece8(b0, 0x40, "%s:handle_a.nsbca", a0->mUnk_1ec);
+        func_0205ece8(b0, 0x40, "%s:handle_a.nsbca", a0->mArcName);
         v1->mUnk_14 = GetFileEntryByIndex(ArchiveFileGetAddress(b0), 0);
-        func_0205ece8(b0, 0x40, "%s:drum_a.nsbca", a0->mUnk_1ec);
+        func_0205ece8(b0, 0x40, "%s:drum_a.nsbca", a0->mArcName);
         v1->mUnk_18 = GetFileEntryByIndex(ArchiveFileGetAddress(b0), 0);
-        func_020ca9b8(&a0->mUnk_00, a1, 3);
+        func_020ca9b8(&a0->mModelObject, a1, 3);
         func_020ca7f0(
-            &a0->mUnk_00, 1,
-            (s16) NNS_G3dGetResDictIdxByName(&a0->mUnk_00.mUnk_1c->mUnk_04.mResMdl->mNodeInfo, data_021317dc));
+            &a0->mModelObject, 1,
+            (s16) NNS_G3dGetResDictIdxByName(&a0->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, data_021317dc));
         func_020ca7f0(
-            &a0->mUnk_00, 2,
-            (s16) NNS_G3dGetResDictIdxByName(&a0->mUnk_00.mUnk_1c->mUnk_04.mResMdl->mNodeInfo, data_021317ec));
-        func_020c95fc(&a0->mUnk_00.mUnk_74[1], v1->mUnk_14);
-        func_020c95fc(&a0->mUnk_00.mUnk_74[2], v1->mUnk_18);
-        v1->mUnk_0c = func_0211800c_inline(&a0->mUnk_00.mUnk_74[1]);
-        v1->mUnk_10 = func_0211800c_inline(&a0->mUnk_00.mUnk_74[2]);
+            &a0->mModelObject, 2,
+            (s16) NNS_G3dGetResDictIdxByName(&a0->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, data_021317ec));
+        func_020c95fc(&a0->mModelObject.mNsbcaAnims[1], v1->mUnk_14);
+        func_020c95fc(&a0->mModelObject.mNsbcaAnims[2], v1->mUnk_18);
+        v1->mUnk_0c = func_0211800c_inline(&a0->mModelObject.mNsbcaAnims[1]);
+        v1->mUnk_10 = func_0211800c_inline(&a0->mModelObject.mNsbcaAnims[2]);
         v1->mUnk_0c->mUnk_0c = 0;
         v1->mUnk_10->mUnk_0c = 0;
         v1->mUnk_0c->mUnk_08 = 0;
@@ -62,5 +62,5 @@ void func_0211800c(struct Unk021249c8 *a0, struct Unk0207d42cB **a1) {
         v1->mUnk_04 = 0;
         v1->mUnk_08 = 0;
     }
-    a0->mUnk_8c.mUnk_20 = 0;
+    a0->mStatus.mShadowScale = 0;
 }

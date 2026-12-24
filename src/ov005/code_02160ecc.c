@@ -101,13 +101,13 @@ void func_ov005_0216231c(void) {
     s32 v26;
     s32 v25;
     s32 v24;
-    struct Unk020c4238 *v27;
+    struct ModelObject *v27;
     MtxFx43 *v28;
     struct Unk021555f4 *v29;
     s32 v30;
     s64 v31;
     s32 v32;
-    struct Unk020c4238 *v33;
+    struct ModelObject *v33;
     Vec3 *v34;
     Vec3 b0;
     Vec3 b12;
@@ -187,10 +187,10 @@ void func_ov005_0216231c(void) {
     v24 = NNS_G3dGlb.mCameraMtx.mRows[2].y;
     v25 = NNS_G3dGlb.mCameraMtx.mRows[1].y;
     v26 = NNS_G3dGlb.mCameraMtx.mRows[0].y;
-    func_01ff832c(-0x2000, &b12, v18, &data_ov005_02165fa4->mUnk_84->mUnk_30);
+    func_01ff832c(-0x2000, &b12, v18, &data_ov005_02165fa4->mUnk_84->mPos);
     v27 = data_ov005_02165fa4->mUnk_84;
-    v27->mUnk_3c.mRows[0].x = v23;
-    v28 = &v27->mUnk_3c;
+    v27->mModelMtx.mRows[0].x = v23;
+    v28 = &v27->mModelMtx;
     v28->mRows[0].y = v22;
     v28->mRows[0].z = v21;
     v28->mRows[1].x = v26;
@@ -204,8 +204,8 @@ void func_ov005_0216231c(void) {
     v31 = (s64) v30 * 0xd72;
     v32 = (v31 + 0x800) >> 12;
     v33 = data_ov005_02165fa4->mUnk_84;
-    v33->mUnk_24.x = v32;
-    v34 = &v33->mUnk_24;
+    v33->mScale.x = v32;
+    v34 = &v33->mScale;
     v34->y = v32;
     v34->z = v32;
 }

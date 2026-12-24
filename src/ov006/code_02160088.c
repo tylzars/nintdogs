@@ -97,15 +97,15 @@ void func_ov006_02160774(struct Unkov006_02160774_109 *a0, s32 *a1, struct Unkov
     func_020ca750(v1->mUnk_2c, 0x39ce);
     func_020ca78c(v1->mUnk_2c, 0x7fff);
     func_020ca73c(v1->mUnk_2c, 3);
-    func_020ca4f4(&data_ov006_02164260->mUnk_04, &v1->mUnk_28->mUnk_00);
-    func_020ca4f4(&data_ov006_02164260->mUnk_04, &v1->mUnk_2c->mUnk_00);
-    v1->mUnk_28->mUnk_30 = a2->mUnk_08;
+    func_020ca4f4(&data_ov006_02164260->mUnk_04, &v1->mUnk_28->mNode);
+    func_020ca4f4(&data_ov006_02164260->mUnk_04, &v1->mUnk_2c->mNode);
+    v1->mUnk_28->mPos = a2->mUnk_08;
     v4 = &a2->mUnk_14;
-    v1->mUnk_28->mUnk_24 = *v4;
-    v1->mUnk_2c->mUnk_24 = *v4;
+    v1->mUnk_28->mScale = *v4;
+    v1->mUnk_2c->mScale = *v4;
     v5 = a2->mUnk_04 >> 4 << 1;
-    MTX_RotY43_(&v1->mUnk_28->mUnk_3c, data_02124e64[v5], data_02124e64[v5 + 1]);
-    v1->mUnk_2c->mUnk_3c = v1->mUnk_28->mUnk_3c;
+    MTX_RotY43_(&v1->mUnk_28->mModelMtx, data_02124e64[v5], data_02124e64[v5 + 1]);
+    v1->mUnk_2c->mModelMtx = v1->mUnk_28->mModelMtx;
     func_ov006_0216029c_inline((struct Unkov006_0216029cB *) a0->mUnk_2c);
 }
 
@@ -283,23 +283,23 @@ s32 func_ov006_021601fc(s32 a0, s32 a1) {
 }
 
 s32 func_ov006_021601e8(void) {
-    return data_0214da84->mUnk_30;
+    return gDogManager->mUnk_30;
 }
 
 s32 func_ov006_021601d4(void) {
-    return data_0214da84->mUnk_32;
+    return gDogManager->mUnk_32;
 }
 
 s32 func_ov006_021601c0(void) {
-    return data_0214da84->mUnk_34;
+    return gDogManager->mUnk_34;
 }
 
 s32 func_ov006_021601ac(void) {
-    return data_0214da84->mUnk_36;
+    return gDogManager->mUnk_36;
 }
 
 void func_ov006_0216018c(struct Unkov006_0216018c *a0) {
-    a0->mUnk_00 = data_0214da84->mUnk_74;
+    a0->mUnk_00 = gDogManager->mUnk_74;
 }
 
 s32 func_ov006_021600ec(void) {
@@ -308,7 +308,7 @@ s32 func_ov006_021600ec(void) {
     s32 v3;
 
     v1 = func_0200c488(0x11, 0);
-    v2 = func_01ffdb08(data_0214da84->mUnk_06);
+    v2 = func_01ffdb08(gDogManager->mUnk_06);
     if (v1 && v2 != 0) {
         v3 = func_02038060(v2);
         switch (v3) {
@@ -324,13 +324,13 @@ s32 func_ov006_021600ec(void) {
 }
 
 void func_ov006_02160088(struct Unk02081174 *a0) {
-    struct Unk0214da84 *v1;
+    struct DogManager *v1;
     Vec3 *v2;
 
     if (!a0) {
         return;
     }
-    v1 = data_0214da84;
+    v1 = gDogManager;
     v2 = &v1->mUnk_8c;
     a0->mUnk_20.x = v1->mUnk_8c.x + a0->mUnk_18->mHeader->mPositionOffset.x;
     a0->mUnk_20.y = v2->y + a0->mUnk_18->mHeader->mPositionOffset.y;

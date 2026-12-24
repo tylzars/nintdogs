@@ -12,13 +12,13 @@
 #include "ov003/code_0215b7e4.h"
 #include "code_020142a4.h"
 
-void func_ov003_0215fe78(struct Unk0200cf88 *a0) {
+void func_ov003_0215fe78(struct DogObject *a0) {
     s32 v1;
     struct Unkov003_0215bbe8Z *v2;
     struct Unkov003_0215bbe8Z b4;
 
-    a0->mUnk_152[0] = 0x1ed;
-    a0->mUnk_97 = 4;
+    a0->mNextAnimIds[0] = 0x1ed;
+    a0->mWinkKind = 4;
     func_02026c14(a0);
     func_02025538(a0);
     func_0202d6e0(a0, data_02139dd0.mUnk_38);
@@ -39,71 +39,71 @@ void func_ov003_0215fe78(struct Unk0200cf88 *a0) {
 }
 
 static inline u16 func_ov003_0215fc70_inline(s32 a0) {
-    struct Unk0214da84 *v1;
+    struct DogManager *v1;
     s32 v2;
 
-    v1 = data_0214da84;
-    v2 = v1->mUnk_00 * 0x10dcd + 1;
-    v1->mUnk_00 = v2;
+    v1 = gDogManager;
+    v2 = v1->mRandomSeed * 0x10dcd + 1;
+    v1->mRandomSeed = v2;
     return (u32) ((u16) v2 * a0) >> 0x10;
 }
 
-static inline void func_ov003_0215fc70_inline2(struct Unk0200cf88 *a0) {
-    func_02081208(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0x3f, data_021384e0[a0->mUnk_88]);
-    func_02081208(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0x40, data_021384e0[a0->mUnk_88]);
-    func_02081208(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0x41, data_021384e0[a0->mUnk_88]);
-    func_02081208(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0x42, data_021384c8[a0->mUnk_88]);
-    func_02081208(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0x43, data_021384c8[a0->mUnk_88]);
-    func_02081208(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0x44, data_021384c8[a0->mUnk_88]);
-    func_02081208(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0x45, data_021384b0[a0->mUnk_88]);
-    func_02081208(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0x46, data_021384b0[a0->mUnk_88]);
-    func_02081208(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0x47, data_021384b0[a0->mUnk_88]);
+static inline void func_ov003_0215fc70_inline2(struct DogObject *a0) {
+    func_02081208(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0x3f, data_021384e0[a0->mDogIndex]);
+    func_02081208(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0x40, data_021384e0[a0->mDogIndex]);
+    func_02081208(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0x41, data_021384e0[a0->mDogIndex]);
+    func_02081208(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0x42, data_021384c8[a0->mDogIndex]);
+    func_02081208(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0x43, data_021384c8[a0->mDogIndex]);
+    func_02081208(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0x44, data_021384c8[a0->mDogIndex]);
+    func_02081208(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0x45, data_021384b0[a0->mDogIndex]);
+    func_02081208(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0x46, data_021384b0[a0->mDogIndex]);
+    func_02081208(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0x47, data_021384b0[a0->mDogIndex]);
     func_02023580(a0);
     func_0208ff8c(0x51);
 }
 
-void func_ov003_0215fc70(struct Unk0200cf88 *a0) {
-    a0->mUnk_152[0] = func_ov003_0215fc70_inline(2) + 0x1ee;
-    a0->mUnk_97 = 4;
+void func_ov003_0215fc70(struct DogObject *a0) {
+    a0->mNextAnimIds[0] = func_ov003_0215fc70_inline(2) + 0x1ee;
+    a0->mWinkKind = 4;
     func_02026c14(a0);
     func_02025538(a0);
     func_0202d6e0(a0, data_02139dd0.mUnk_00);
     func_ov003_0215fc70_inline2(a0);
 }
 
-void func_ov003_0215fa6c(struct Unk0200cf88 *a0) {
-    a0->mUnk_152[0] = func_ov003_0215fc70_inline(2) + 0x1f0;
-    a0->mUnk_97 = 4;
+void func_ov003_0215fa6c(struct DogObject *a0) {
+    a0->mNextAnimIds[0] = func_ov003_0215fc70_inline(2) + 0x1f0;
+    a0->mWinkKind = 4;
     func_02026c14(a0);
     func_02025a74(a0);
     func_0202d6e0(a0, data_02139dd0.mUnk_04);
     func_ov003_0215fc70_inline2(a0);
 }
 
-void func_ov003_0215f860(struct Unk0200cf88 *a0) {
-    a0->mUnk_152[0] = 0x28;
-    a0->mUnk_152[1] = func_ov003_0215fc70_inline(2) + 0x4d;
-    a0->mUnk_97 = 4;
+void func_ov003_0215f860(struct DogObject *a0) {
+    a0->mNextAnimIds[0] = 0x28;
+    a0->mNextAnimIds[1] = func_ov003_0215fc70_inline(2) + 0x4d;
+    a0->mWinkKind = 4;
     func_02026c14(a0);
     func_02025a74(a0);
     func_0202d6e0(a0, data_02139dd0.mUnk_08);
     func_ov003_0215fc70_inline2(a0);
 }
 
-void func_ov003_0215f654(struct Unk0200cf88 *a0) {
-    a0->mUnk_152[0] = 0x29;
-    a0->mUnk_152[1] = func_ov003_0215fc70_inline(2) + 0x4d;
-    a0->mUnk_97 = 4;
+void func_ov003_0215f654(struct DogObject *a0) {
+    a0->mNextAnimIds[0] = 0x29;
+    a0->mNextAnimIds[1] = func_ov003_0215fc70_inline(2) + 0x4d;
+    a0->mWinkKind = 4;
     func_02026c14(a0);
     func_02025a74(a0);
     func_0202d6e0(a0, data_02139dd0.mUnk_0c);
     func_ov003_0215fc70_inline2(a0);
 }
 
-void func_ov003_0215f448(struct Unk0200cf88 *a0) {
-    a0->mUnk_152[0] = 0x4c;
-    a0->mUnk_152[1] = func_ov003_0215fc70_inline(2) + 0x49;
-    a0->mUnk_97 = 4;
+void func_ov003_0215f448(struct DogObject *a0) {
+    a0->mNextAnimIds[0] = 0x4c;
+    a0->mNextAnimIds[1] = func_ov003_0215fc70_inline(2) + 0x49;
+    a0->mWinkKind = 4;
     func_02026c14(a0);
     func_02025538(a0);
     func_0202d6e0(a0, data_02139dd0.mUnk_10);

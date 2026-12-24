@@ -27,7 +27,7 @@
 #include "code_020c4be4.h"
 
 static inline s32 func_020b89fc_inline(s32 a0) {
-    return a0 < 0 || data_021555f8->mUnk_20 <= a0 ? 0 : (s32) data_021555f8->mUnk_04[a0];
+    return a0 < 0 || gItemManager->mItemCount <= a0 ? 0 : (s32) gItemManager->mItems[a0];
 }
 
 static inline s32 func_020b89fc_inline2(s32 a0, s32 a1, s32 a2) {
@@ -199,12 +199,12 @@ void func_020b89fc(struct Unk020b89fc *a0, struct Unk020a561c *a1) {
     switch (v8) {
         case 2:
             func_020a7dc0(b88);
-            func_020b70e0(&b48.mUnk_00, (struct Unk0206ab00 *) b88, func_020a5fcc()->mUnk_00.mUnk_70);
+            func_020b70e0(&b48.mUnk_00, (struct Motion *) b88, func_020a5fcc()->mUnk_00.mUnk_70);
             break;
         case 3:
             v11 = func_020b89fc_inline(data_02159e94->mUnk_7a);
             func_020a7dc0(b100);
-            func_020b6a24(&b48.mUnk_00, (struct Unk0206ab00 *) b100, func_020a5fcc()->mUnk_00.mUnk_70, v11);
+            func_020b6a24(&b48.mUnk_00, (struct Motion *) b100, func_020a5fcc()->mUnk_00.mUnk_70, v11);
             break;
         case 4:
             func_020a7dc0(b112);
@@ -256,16 +256,16 @@ void func_020b89fc(struct Unk020b89fc *a0, struct Unk020a561c *a1) {
             break;
         case 0x10:
             func_020a7dc0(b256);
-            func_020b4754(&b48.mUnk_00, (struct Unk0206ab00 *) b256);
+            func_020b4754(&b48.mUnk_00, (struct Motion *) b256);
             break;
         case 0x11:
             func_020a7dc0(b268);
-            func_020b450c(&b48.mUnk_00, (struct Unk0206ab00 *) b268, func_020a5fcc()->mUnk_00.mUnk_70);
+            func_020b450c(&b48.mUnk_00, (struct Motion *) b268, func_020a5fcc()->mUnk_00.mUnk_70);
             break;
         case 0x12:
             func_020a7dc0(b280);
             v12 = func_020a5fcc()->mUnk_00.mUnk_70;
-            func_020b43d0(&b48.mUnk_00, (struct Unk0206ab00 *) b280, v12, func_020a5d54());
+            func_020b43d0(&b48.mUnk_00, (struct Motion *) b280, v12, func_020a5d54());
             break;
         case 0x13:
             func_020a7dc0(b292);
@@ -273,7 +273,7 @@ void func_020b89fc(struct Unk020b89fc *a0, struct Unk020a561c *a1) {
             break;
         case 0x14:
             func_020a7dc0(b304);
-            func_020b4754(&b48.mUnk_00, (struct Unk0206ab00 *) b304);
+            func_020b4754(&b48.mUnk_00, (struct Motion *) b304);
             break;
         case 0x15:
             func_02044980(0);
@@ -297,12 +297,12 @@ void func_020b89fc(struct Unk020b89fc *a0, struct Unk020a561c *a1) {
         case 0x19:
             func_020a7dc0(b328);
             v20 = func_020a5fcc()->mUnk_00.mUnk_70;
-            func_020b3a08(&b48.mUnk_00, (struct Unk0206ab00 *) b328, v20, func_020a5d54());
+            func_020b3a08(&b48.mUnk_00, (struct Motion *) b328, v20, func_020a5d54());
             break;
         case 0x1a:
             func_020a7dc0(b340);
             v21 = func_020a5fcc()->mUnk_00.mUnk_70;
-            func_020b382c(&b48.mUnk_00, (struct Unk0206ab00 *) b340, v21, func_020a5d54());
+            func_020b382c(&b48.mUnk_00, (struct Motion *) b340, v21, func_020a5d54());
             break;
         case 0x1b:
             v24 = (struct Unk020b35b4 *) func_020b89fc_inline(data_02159e94->mUnk_7a);

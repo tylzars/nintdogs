@@ -7,10 +7,10 @@
 #include "model_set_and_texture_getters.h"
 #include "frame_heap_create_allocate_and_free.h"
 
-struct Unk0200cf88;
+struct DogObject;
 struct Unk0207d42cB;
 struct Unk02087e90;
-struct Unk021249c8;
+struct ItemObject;
 struct Unk02114698;
 struct Unk02114698B;
 struct Unk02114820;
@@ -62,6 +62,6 @@ extern u8 data_0214a248[];
 extern struct Unk0215a074B *data_0215a074;
 
 void func_021143e8(void *a0);
-void func_02114528(struct Unk021249c8 *a0);
-void func_02114534(struct Unk021249c8 *a0, struct Unk0207d42cB **a1);
-void func_021145d4(struct Unk021249c8 *a0, struct Unk0207d42cB **a1);
+void func_02114528(struct ItemObject *a0);
+void func_02114534(struct ItemObject *a0, struct Unk0207d42cB **a1);
+void func_021145d4(struct ItemObject *a0, struct Unk0207d42cB **a1);

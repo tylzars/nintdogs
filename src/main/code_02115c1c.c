@@ -25,10 +25,10 @@
 
 const struct Unk021317b4 data_021317b4 = {10, 32, -90, 22, 0, 0};
 
-void func_02115e58(struct Unk021249c8 *a0) {
+void func_02115e58(struct ItemObject *a0) {
     s32 v1;
 
-    v1 = a0->mUnk_8c.mUnk_04;
+    v1 = a0->mStatus.mState;
     switch (v1) {
         case 2:
             func_02116be0(a0);
@@ -43,17 +43,17 @@ void func_02115e58(struct Unk021249c8 *a0) {
     }
 }
 
-void func_02115e04(struct Unk021249c8 *a0) {
+void func_02115e04(struct ItemObject *a0) {
     struct Unk02116be0 *v1;
 
-    if (a0->mUnk_8c.mUnk_04 != 3) {
+    if (a0->mStatus.mState != 3) {
         return;
     }
-    v1 = a0->mUnk_214;
+    v1 = a0->mWork;
     func_020fbf44(v1->mUnk_68, v1->mUnk_64, data_02159e74->mUnk_10, v1->mUnk_a4, 0);
 }
 
-void func_02115c1c(struct Unk021249c8 *a0) {
+void func_02115c1c(struct ItemObject *a0) {
     struct Unk02116be0 *v1;
     const s16 *v2;
     s32 v3;
@@ -67,7 +67,7 @@ void func_02115c1c(struct Unk021249c8 *a0) {
     struct Unk0206a3dc b8;
     struct Unk0206a3dc b24;
 
-    v1 = a0->mUnk_214;
+    v1 = a0->mWork;
     if (v1->mUnk_154 != 0) {
         GXS_SetGraphicsMode(2);
         reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & 0x43) | 0x504;

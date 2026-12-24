@@ -14,12 +14,12 @@
 #include "sin_cos_table.h"
 
 void func_01ff8a30(s32 a0, MtxFx43 *a1) {
-    struct Unk0200cf88 *v1;
+    struct DogObject *v1;
     s32 v4;
     s32 v3;
     s32 v2;
 
-    v1 = (struct Unk0200cf88 *) data_027c0b64;
+    v1 = (struct DogObject *) data_027c0b64;
     if (v1->mUnk_99 == 0) {
         v2 = a1->mRows[3].z;
         v3 = a1->mRows[3].y;
@@ -32,7 +32,7 @@ void func_01ff8a30(s32 a0, MtxFx43 *a1) {
     if (func_02027418(v1) != 2) {
         return;
     }
-    func_01ff8894(a1, &v1->mUnk_1e0, &v1->mUnk_360);
+    func_01ff8894(a1, &v1->mWorldMtx, &v1->mUnk_360);
 }
 
 static inline s32 func_01ff89d0_inline(Vec3 *a0) {

@@ -114,25 +114,25 @@ struct Unk0214a3d0 *func_0211a1e4(s32 a0) {
     return &data_0214a3d0[a0];
 }
 
-void func_0211a140(s32 a0, struct Unk021249c8 *a1) {
+void func_0211a140(s32 a0, struct ItemObject *a1) {
     struct Unk0214a3d0 *v1;
     s16 v2;
     s32 v4;
 
     v1 = &data_0214a3d0[a0];
-    a1->mUnk_f8 = v1->mUnk_1c;
-    a1->mUnk_fc = v1->mUnk_20;
-    a1->mUnk_120 = v1->mUnk_1c;
+    a1->mRadius = v1->mUnk_1c;
+    a1->mHalfExtents = v1->mUnk_20;
+    a1->mHitRadius = v1->mUnk_1c;
     v2 = 0;
-    a1->mUnk_128 = v1->mUnk_2c;
-    a1->mUnk_124 = v1->mUnk_14;
-    a1->mUnk_8c.mUnk_20 = v1->mUnk_18;
-    a1->mUnk_160 = v1->mUnk_60;
-    a1->mUnk_12c = v1->mUnk_64;
-    a1->mUnk_168 = v1->mUnk_68;
+    a1->mGripLength = v1->mUnk_2c;
+    a1->mGripThickness = v1->mUnk_14;
+    a1->mStatus.mShadowScale = v1->mUnk_18;
+    a1->mUprightAxis = v1->mUnk_60;
+    a1->mGripOffsetKind = v1->mUnk_64;
+    a1->mHoldKind = v1->mUnk_68;
     do {
         v4 = v1->mUnk_30[v2];
-        a1->mUnk_108[v2] = v4;
+        a1->mFaceWeights[v2] = v4;
         v2++;
     } while (v2 < 6);
 }

@@ -6,7 +6,7 @@
 #include "ov004/code_0216c0c4.h"
 
 void func_ov004_0216d6c0(struct Unkov004_0216d678 *a0) {
-    struct Unk0200cf88 *v1;
+    struct DogObject *v1;
     s32 v2;
     s32 v3;
     Vec3 b0;

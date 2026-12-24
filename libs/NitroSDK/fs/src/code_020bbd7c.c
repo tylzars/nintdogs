@@ -38,11 +38,11 @@ char data_0213ef20[] = "/FrisbeeOpening1.dgc";
 char data_0213ef50[] = "/DogShowOpening1.dgc";
 char data_0213ef68[] = "/DogShowOpening2.dgc";
 
-static inline struct Unk021249c8 *func_020bc45c_inline(s32 a0) {
-    if (a0 < 0 || data_021555f8->mUnk_20 <= a0) {
+static inline struct ItemObject *func_020bc45c_inline(s32 a0) {
+    if (a0 < 0 || gItemManager->mItemCount <= a0) {
         return 0;
     }
-    return data_021555f8->mUnk_04[a0];
+    return gItemManager->mItems[a0];
 }
 
 void func_020bc3a4(struct Unk02155638 *a0) {
@@ -135,42 +135,42 @@ void func_020bc1c8(struct Unk020b89fc *a0) {
     }
 }
 
-static inline s32 func_020bc004_inline(const struct Unk021249c8 *a0) {
-    if (a0->mUnk_8c.mUnk_06 == 3 && a0->mUnk_8c.mUnk_04 == 1) {
+static inline s32 func_020bc004_inline(const struct ItemObject *a0) {
+    if (a0->mStatus.mPrevUpdateState == 3 && a0->mStatus.mState == 1) {
         return 1;
     }
     return 0;
 }
 
-static inline s32 func_020bc004_inline2(const struct Unk021249c8 *a0) {
-    if ((a0->mUnk_8c.mUnk_06 == 3 || a0->mUnk_8c.mUnk_06 == 6 || a0->mUnk_8c.mUnk_06 == 8) &&
-        a0->mUnk_8c.mUnk_04 == 4) {
+static inline s32 func_020bc004_inline2(const struct ItemObject *a0) {
+    if ((a0->mStatus.mPrevUpdateState == 3 || a0->mStatus.mPrevUpdateState == 6 || a0->mStatus.mPrevUpdateState == 8) &&
+        a0->mStatus.mState == 4) {
         return 1;
     }
-    if (a0->mUnk_8c.mUnk_06 == 5 && a0->mUnk_8c.mUnk_04 == 7) {
+    if (a0->mStatus.mPrevUpdateState == 5 && a0->mStatus.mState == 7) {
         return 1;
     }
-    if (a0->mUnk_8c.mUnk_06 == 5 && a0->mUnk_8c.mUnk_04 == 1) {
+    if (a0->mStatus.mPrevUpdateState == 5 && a0->mStatus.mState == 1) {
         return 1;
     }
     return 0;
 }
 
 void func_020bc004(struct Unk020b89fc *a0, s32 a1, s32 a2, s32 a3) {
-    struct Unk021249c8 *v3;
+    struct ItemObject *v3;
     s32 v4;
 
     v3 = func_020bc45c_inline(data_02159e94->mUnk_7a);
     v4 = func_020b28d8();
-    if (v3->mUnk_8c.mUnk_04 == 2 || v3->mUnk_8c.mUnk_04 == 3 || v3->mUnk_8c.mUnk_04 == 6) {
+    if (v3->mStatus.mState == 2 || v3->mStatus.mState == 3 || v3->mStatus.mState == 6) {
         func_020b95d0(a0, 0x10, -1, 0);
         return;
     }
     if (v4 != -1) {
-        if (v4 != v3->mUnk_8c.mUnk_0c) {
+        if (v4 != v3->mStatus.mHolderIndex) {
             return;
         }
-        func_020b95d0(a0, 0x12, v3->mUnk_8c.mUnk_0c, 0);
+        func_020b95d0(a0, 0x12, v3->mStatus.mHolderIndex, 0);
         return;
     }
     if (func_020bc004_inline(v3) || func_020bc004_inline2(v3)) {
@@ -186,19 +186,19 @@ void func_020bc004(struct Unk020b89fc *a0, s32 a1, s32 a2, s32 a3) {
 }
 
 void func_020bbd7c(struct Unk020b89fc *a0, s32 a1, s32 a2) {
-    struct Unk021249c8 *v3;
+    struct ItemObject *v3;
     s32 v4;
     s32 v5;
 
     v3 = func_020bc45c_inline(data_02159e94->mUnk_7a);
     v4 = func_020b28d8();
-    if ((u16) (s16) (v3->mUnk_8c.mUnk_04 - 2) <= 1) {
+    if ((u16) (s16) (v3->mStatus.mState - 2) <= 1) {
         data_0213ef18[1] = 0;
         func_020b95d0(a0, 0x10, -1, 0);
         return;
     }
-    if (v3->mUnk_8c.mUnk_04 == 6) {
-        v5 = v3->mUnk_8c.mUnk_0c;
+    if (v3->mStatus.mState == 6) {
+        v5 = v3->mStatus.mHolderIndex;
         if (data_0213ef18[1] != 0) {
             func_020b95d0(a0, 0x1a, v5, 0);
             return;
@@ -216,10 +216,10 @@ void func_020bbd7c(struct Unk020b89fc *a0, s32 a1, s32 a2) {
         return;
     }
     if (v4 != -1) {
-        if (v4 != v3->mUnk_8c.mUnk_0c) {
+        if (v4 != v3->mStatus.mHolderIndex) {
             return;
         }
-        func_020b95d0(a0, 0x12, v3->mUnk_8c.mUnk_0c, 0);
+        func_020b95d0(a0, 0x12, v3->mStatus.mHolderIndex, 0);
         return;
     }
     if (func_020bc004_inline(v3) || func_020bc004_inline2(v3)) {

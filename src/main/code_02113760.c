@@ -54,34 +54,34 @@
 #include "vram_transfer_queue.h"
 #include "registers.h"
 
-void func_02113e44(struct Unk021249c8 *a0, s32 *a1) {
+void func_02113e44(struct ItemObject *a0, s32 *a1) {
     struct Unk02113760B *v1;
     s32 v2;
     s32 v3;
     char b0[68];
 
     func_020a7924(a0, 0x4f);
-    a0->mUnk_1f4 = (s32(*)()) func_02113e04;
-    a0->mUnk_1f8 = (s32(*)()) func_02113840;
-    a0->mUnk_1f0 = (s32(*)()) func_02113e40;
-    a0->mUnk_20c = (s32(*)()) func_021137ec;
-    a0->mUnk_208 = (s32(*)()) func_02113760;
-    a0->mUnk_204 = (s32(*)()) func_0211374c;
-    a0->mUnk_214 = func_020038a8(a1, 0x2bc);
-    v1 = (struct Unk02113760B *) a0->mUnk_214;
-    func_0205ece8(b0, 0x40, "%s:piano.bnbl", a0->mUnk_1ec);
+    a0->mEnterStateCallback = (s32(*)()) func_02113e04;
+    a0->mUpdateStateCallback = (s32(*)()) func_02113840;
+    a0->mRemoveCallback = (s32(*)()) func_02113e40;
+    a0->mPreDrawCallback = (s32(*)()) func_021137ec;
+    a0->mDisplayCallback = (s32(*)()) func_02113760;
+    a0->mSoundCallback = (s32(*)()) func_0211374c;
+    a0->mWork = func_020038a8(a1, 0x2bc);
+    v1 = (struct Unk02113760B *) a0->mWork;
+    func_0205ece8(b0, 0x40, "%s:piano.bnbl", a0->mArcName);
     v1->mUnk_0c = ArchiveFileGetAddress(b0);
-    func_0205ece8(b0, 0x40, "%s:piano.bncl", a0->mUnk_1ec);
+    func_0205ece8(b0, 0x40, "%s:piano.bncl", a0->mArcName);
     v1->mUnk_10 = ArchiveFileGetAddress(b0);
-    func_0205ece8(b0, 0x40, "%s:piano.nce.bncd", a0->mUnk_1ec);
+    func_0205ece8(b0, 0x40, "%s:piano.nce.bncd", a0->mArcName);
     v1->mUnk_14 = ArchiveFileGetAddress(b0);
-    func_0205ece8(b0, 0x40, "%s:piano.NCLR", a0->mUnk_1ec);
+    func_0205ece8(b0, 0x40, "%s:piano.NCLR", a0->mArcName);
     v1->mUnk_18 = ArchiveFileGetAddress(b0);
-    func_0205ece8(b0, 0x40, "%s:bg_piano.NCGR", a0->mUnk_1ec);
+    func_0205ece8(b0, 0x40, "%s:bg_piano.NCGR", a0->mArcName);
     v1->mUnk_1c = ArchiveFileGetAddress(b0);
-    func_0205ece8(b0, 0x40, "%s:bg_piano.NCLR", a0->mUnk_1ec);
+    func_0205ece8(b0, 0x40, "%s:bg_piano.NCLR", a0->mArcName);
     v1->mUnk_20 = ArchiveFileGetAddress(b0);
-    func_0205ece8(b0, 0x40, "%s:bg_piano.NSCR", a0->mUnk_1ec);
+    func_0205ece8(b0, 0x40, "%s:bg_piano.NSCR", a0->mArcName);
     v1->mUnk_24 = ArchiveFileGetAddress(b0);
     func_020739e8(v1->mUnk_18, (NNSG2dPaletteData **) &v1->mUnk_28);
     func_02073978(v1->mUnk_1c, &v1->mUnk_2c);
@@ -104,11 +104,11 @@ void func_02113e44(struct Unk021249c8 *a0, s32 *a1) {
 
 void func_02113e40(void) {}
 
-void func_02113e04(struct Unk021249c8 *a0) {
+void func_02113e04(struct ItemObject *a0) {
     s32 v1;
     struct Unk02113760B *v2;
 
-    v1 = a0->mUnk_8c.mUnk_04;
+    v1 = a0->mStatus.mState;
     switch (v1) {
         default:
             break;
@@ -119,14 +119,14 @@ void func_02113e04(struct Unk021249c8 *a0) {
         case 3:
             break;
         case 2:
-            v2 = a0->mUnk_214;
+            v2 = a0->mWork;
             v2->mUnk_04 = -1;
             v2->mUnk_09 = 0x14;
             break;
     }
 }
 
-void func_02113938(struct Unk021249c8 *a0) {
+void func_02113938(struct ItemObject *a0) {
     struct Unk02113760B *v1;
     s32 v2;
     s32 v4;
@@ -141,10 +141,10 @@ void func_02113938(struct Unk021249c8 *a0) {
     s32 v16;
     s32 v17;
 
-    func_02044980(a0->mUnk_8c.mUnk_10);
-    v1 = a0->mUnk_214;
+    func_02044980(a0->mStatus.mUnk_10);
+    v1 = a0->mWork;
     v2 = 0;
-    a0->mUnk_b0.mUnk_0c = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
+    a0->mMotion.mPos = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
     do {
         v1->mUnk_38[v2].mUnk_00 = 1;
         v2++;
@@ -314,27 +314,27 @@ void func_02113938(struct Unk021249c8 *a0) {
         if ((u16) (v14 & 0x40) != 0 || (u16) (v14 & 0x400) != 0) {
             v15 += 0xd;
         }
-        func_0208b5c4((struct Unk0208ad24 *) &a0->mUnk_190, b52[v10 + v15]);
+        func_0208b5c4((struct SoundEmitter *) &a0->mSound, b52[v10 + v15]);
         v1->mUnk_38[b0[v10]].mUnk_00 = 0;
         v1->mUnk_04 = v8;
-        a0->mUnk_8c.mUnk_1c = 0x1f40000;
+        a0->mStatus.mMoveLevel = 0x1f40000;
     }
 }
 
-void func_02113840(struct Unk021249c8 *a0) {
+void func_02113840(struct ItemObject *a0) {
     s32 v1;
     struct Unk02113760B *v2;
     s32 v3;
     struct Unk02113840W *v4;
     struct Unk0214cf5cB *v5;
 
-    v1 = a0->mUnk_8c.mUnk_04;
+    v1 = a0->mStatus.mState;
     switch (v1) {
         case 2:
             if (func_020f9c7c() == 0) {
                 return;
             }
-            v2 = a0->mUnk_214;
+            v2 = a0->mWork;
             func_020afbf4(a0);
             v3 = GetLayoutObjDataSize(v2->mUnk_14);
             NNS_GfdRegisterNewVramTransferTask(0x23, 0, GetLayoutObjData(v2->mUnk_14), v3);
@@ -356,20 +356,20 @@ void func_02113840(struct Unk021249c8 *a0) {
     }
 }
 
-void func_021137ec(struct Unk021249c8 *a0) {
+void func_021137ec(struct ItemObject *a0) {
     struct Unk02113760B *v1;
 
-    if (a0->mUnk_8c.mUnk_04 != 3) {
+    if (a0->mStatus.mState != 3) {
         return;
     }
-    v1 = a0->mUnk_214;
+    v1 = a0->mWork;
     func_020fbf44(v1->mUnk_14, v1->mUnk_10, data_02159e74->mUnk_10, &v1->mUnk_38, 0);
 }
 
-void func_02113760(struct Unk021249c8 *a0) {
+void func_02113760(struct ItemObject *a0) {
     struct Unk02113760B *v1;
 
-    v1 = a0->mUnk_214;
+    v1 = a0->mWork;
     if (v1->mUnk_2b8 == 0) {
         return;
     }
