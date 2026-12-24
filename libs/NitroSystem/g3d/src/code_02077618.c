@@ -1,9 +1,7 @@
 #include "code_02077618.h"
 #include "linked_list_add_remove_and_walk.h"
 #include "texture_pattern_anim_lookup.h"
-
-void func_02077928(const void *a0, u32 a1);
-void func_0207782c(u32 a0, const void *a1, u32 a2);
+#include "code_0207782c.h"
 
 // Draws one shape of the model, first sending the material and the texture matrix when sendMat is set.
 void NNS_G3dDraw1Mat1Shp(NNSG3dResMdl *resMdl, u32 matId, u32 shpId, BOOL sendMat) {

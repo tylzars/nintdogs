@@ -1,0 +1,87 @@
+#pragma once
+
+#include "types.h"
+#include "code_02085d14.h"
+#include "screen_data_unpack.h"
+
+struct Unk0209e17cZ;
+struct Unk0209ff1cW;
+struct Unk0209ff1cX;
+struct Unk0209ff1cY;
+struct Unk0209ff1cZ;
+struct Unk02102d24W;
+struct Unk02123cfc_108;
+struct Unk0214cf5cB;
+
+struct Unk0209e17cZ {
+    /* 0 */ s32 mUnk_00[4];
+};
+
+struct Unk0209ff1cY {
+    /* 0 */ s32 mUnk_00;
+    /* 4 */ s32 pad_04[1];
+    /* 8 */ s32 mUnk_08;
+    /* c */ s32 mUnk_0c;
+};
+
+struct Unk0209ff1cW {
+    /* 0 */ struct Unk0209ff1cY mUnk_00;
+};
+
+struct Unk0209ff1cZ {
+    /* 0 */ u8 pad_00[0x2];
+};
+
+struct Unk0209ff1cX {
+    /* 0000 */ struct Unk0209ff1cZ mUnk_00[2];
+    /* 0004 */ struct Unk0209ff1cY mUnk_04;
+    /* 0014 */ s32 mUnk_14;
+    /* 0018 */ u8 mUnk_18[0x20];
+    /* 0038 */ s32 mUnk_38;
+    /* 003c */ s32 mUnk_3c;
+    /* 0040 */ s32 mUnk_40;
+    /* 0044 */ s32 mUnk_44;
+    /* 0048 */ s32 mUnk_48;
+    /* 004c */ s32 mUnk_4c;
+    /* 0050 */ s32 mUnk_50;
+    /* 0054 */ s32 mUnk_54;
+    /* 0058 */ s32 mUnk_58;
+    /* 005c */ s32 mUnk_5c;
+    /* 0060 */ s32 pad_60[1];
+    /* 0064 */ s32 mUnk_64;
+    /* 0068 */ s32 mUnk_68;
+    /* 006c */ s32 pad_6c[2];
+    /* 0074 */ s32 mUnk_74;
+    /* 0078 */ s32 pad_78[1];
+    /* 007c */ s32 mUnk_7c[4];
+    /* 008c */ u16 mUnk_8c[3654];
+    /* 1d18 */ s32 mUnk_1d18;
+};
+
+struct Unk02102d24W {
+    /* 0 */ s32 pad_00[1];
+    /* 4 */ s32 mUnk_04;
+    /* 8 */ s32 pad_08[1];
+};
+
+struct Unk02123cfc_108 {
+    /* 0 */ NNSG2dBinaryFileHeader *mUnk_00;
+    /* 4 */ Unk02085d14 *mUnk_04;
+    /* 8 */ struct Unk0214cf5cB *mUnk_08;
+};
+
+extern u8 data_0212bf00[];
+extern u8 data_0212bf0c[];
+extern u8 data_0212bf18[];
+extern u8 data_0212bf24[];
+extern u8 data_0212bf30[];
+extern u8 data_0213db0c[];
+extern u8 data_0213db1c[];
+extern u8 data_0213ddd4[];
+extern u8 data_0213dde8[];
+extern u8 data_0213ddfc[];
+extern u8 data_0213de10[];
+extern u8 data_0213de2c[];
+extern u8 data_0213de44[];
+
+void func_0209e17c(struct Unk0209ff1cX *a0);

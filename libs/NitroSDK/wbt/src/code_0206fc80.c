@@ -1,7 +1,7 @@
 #include "code_0206fc80.h"
 #include "code_02070074.h"
+#include "code_0207010c.h"
 
-Unk0206dc00F *func_02070118(void);
 u32 OS_RestoreInterrupts(u32 a);
 u32 OS_DisableInterrupts(void);
 extern u32 gBlockTransferSetupFlag;

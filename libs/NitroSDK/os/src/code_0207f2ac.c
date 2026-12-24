@@ -3,10 +3,10 @@
 #include "types.h"
 #include "lock_word_and_bus_ownership.h"
 #include "real_time_clock_requests.h"
+#include "code_0207f1a4.h"
+#include "code_0207f244.h"
 
-s32 func_0207f1a4(u16 a0, OSLockWord *a1, void (*a2)(void));
 void OSi_WaitByLoop(void);
-s32 func_0207f244(u16 a0, OSLockWord *a1, void (*a2)(void));
 extern s32 gLockInitialized;
 void func_0206cbf8(u32 a0, void *a1, u32 a2);
 

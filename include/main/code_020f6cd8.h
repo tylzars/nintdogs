@@ -1,0 +1,14 @@
+#pragma once
+
+#include "types.h"
+
+extern u8 data_02159ec0[];
+extern u8 data_02159f08[];
+
+void func_020f6cd8(void);
+void func_020f6d34(s32 a0, s32 a1);
+void *func_020f7178();
+void func_020f71f8(s32 a0);
+void func_020f72ec(s32 a0);
+void *func_020f73ec(s32 a0);
+void func_020f75b0(s32 a0);

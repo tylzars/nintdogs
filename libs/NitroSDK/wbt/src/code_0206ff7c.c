@@ -1,6 +1,5 @@
 #include "code_0206ff7c.h"
-
-s16 func_02070154(void);
+#include "code_0207010c.h"
 
 s32 WBT_AidbitmapToAid(s32 mask) {
     s32 i;

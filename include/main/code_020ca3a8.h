@@ -1,0 +1,86 @@
+#pragma once
+
+#include "types.h"
+#include "model_set_and_texture_getters.h"
+
+struct Unk0207d1a0;
+struct Unk0207d42cB;
+struct Unk020a7924;
+struct Unk020aaa80;
+struct Unk020c4238;
+struct Unk020c9518B;
+struct Unk020ca3a8;
+struct Unk020ca4b8;
+struct Unk020ca4b8B;
+struct Unk020ca4f4;
+struct Unk020ca530;
+struct Unk020ca574;
+struct Unk020ca6f4;
+struct Unk020ca73c;
+struct Unk020ca918Z;
+struct Unk020ca944;
+struct Unk020caa40;
+struct Unk021249c8;
+struct Unk02140fe8;
+struct Unk02159e2c;
+
+struct Unk020ca918Z {
+    /* 00 */ s32 pad_00[7];
+    /* 1c */ s32 mUnk_1c;
+    /* 20 */ u8 pad_20[0x52];
+    /* 72 */ u16 mUnk_72;
+    /* 74 */ s32 pad_74[3];
+    /* 80 */ struct Unk020c9518B *mUnk_80;
+};
+
+struct Unk020ca944 {
+    /* 00 */ u8 pad_00[0x1c];
+    /* 1c */ s32 mUnk_1c;
+    /* 20 */ u8 pad_20[0x4e];
+    /* 6e */ u16 mUnk_6e;
+    /* 70 */ u8 pad_70[0x8];
+    /* 78 */ struct Unk020c9518B *mUnk_78;
+};
+
+extern s32 data_02159e24;
+extern struct Unk02159e2c *data_02159e2c;
+
+struct Unk020ca3a8 *func_020ca3a8(void *a0, NNSG3dResFileHeader *a1);
+struct Unk0207d1a0 *func_020ca484(struct Unk0207d42cB **a0);
+void func_020ca4a8(struct Unk020a7924 *a0, void (*a1)());
+struct Unk021249c8 *func_020ca4b0(struct Unk021249c8 *a0, s32 (*a1)());
+void func_020ca4b8(struct Unk020ca4b8 *a0, struct Unk020ca4b8B *a1);
+void func_020ca4f4(struct Unk020ca4f4 *a0, struct Unk021249c8 *a1);
+void func_020ca530(struct Unk020ca530 *a0, s32 a1);
+struct Unk020ca574 *func_020ca574(struct Unk0207d42cB **a0);
+void *func_020ca5d4(s32 a0, s32 a1);
+void *func_020ca5ec(s32 a0, s32 a1);
+void *func_020ca604(s32 a0);
+struct Unk02159e2c **func_020ca618(struct Unk02159e2c *a0);
+void func_020ca670(s32 a0, void *a1);
+void func_020ca69c(s32 a0, struct Unk021249c8 *a1);
+void func_020ca6c8(s32 a0, struct Unk021249c8 *a1);
+void func_020ca6f4(struct Unk020ca6f4 *a0);
+void func_020ca73c(struct Unk020ca73c *a0, s32 a1);
+s32 func_020ca750(void *a0, s32 a1);
+void func_020ca764(struct Unk021249c8 *a0, s32 a1);
+void func_020ca778(struct Unk021249c8 *a0, s32 a1);
+s32 func_020ca78c(void *a0, s32 a1);
+void func_020ca7a0(struct Unk021249c8 *a0, s32 a1);
+void func_020ca7ac(struct Unk021249c8 *a0, s32 a1);
+void func_020ca7b8(struct Unk020c4238 *a0, void *a1);
+void func_020ca7c8(struct Unk020c4238 *a0, void *a1);
+void func_020ca7d8(struct Unk020aaa80 *a0, s32 a1, s32 (*a2)());
+void func_020ca7f0(void *a0, s32 a1, s32 a2);
+void func_020ca864(void *a0, s32 a1, s32 a2);
+void func_020ca918(struct Unk020ca918Z *a0, void *a1, s32 a2);
+void func_020ca944(struct Unk020ca944 *a0, struct Unk0207d42cB **a1, s32 a2);
+void func_020ca970(void *a0, struct Unk0207d42cB **a1, s32 a2);
+void func_020ca9b8(void *a0, struct Unk0207d42cB **a1, s32 a2);
+void func_020caa40(struct Unk020caa40 *a0, s32 a1);
+struct Unk021249c8 *func_020caa6c(void *a0, struct Unk02140fe8 *a1, void *a2);
+s32 func_020caae0(struct Unk021249c8 *a0);
+s32 func_020cab80(u16 *a0);
+u16 *func_020cabcc(s32 a0, u32 a1);
+u16 *func_020cac38(s32 a0);
+s32 func_020cacf0();

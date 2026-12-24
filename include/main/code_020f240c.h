@@ -1,0 +1,39 @@
+#pragma once
+
+#include "types.h"
+#include "code_02085d14.h"
+
+struct Unk020f240cS;
+struct Unk020f240cT;
+struct Unk020f240cV;
+struct Unk020f240c_108;
+struct Unk020f240c_109;
+struct Unk02159eb8;
+
+struct Unk020f240cS {
+    /* 0000 */ s16 mUnk_00;
+    /* 0002 */ u8 pad_02[0x7346];
+    /* 7348 */ s32 mUnk_7348;
+};
+
+struct Unk020f240c_108 {
+    /* 0 */ u8 mUnk_00;
+    /* 1 */ u8 mUnk_01;
+};
+
+struct Unk020f240c_109 {
+    /* 0 */ u16 mUnk_00;
+    /* 2 */ u16 mUnk_02;
+};
+
+extern struct Unk020f240c_109 data_02144ca0[];
+
+void func_020f240c(struct Unk020f240cV *a0, Unk02085d14 *a1, struct Unk020f240cT *a2, s32 a3, s32 a4, s32 a5);
+void func_020f2664(s32 a0, s32 a1);
+void func_020f2708(struct Unk02159eb8 *a0);
+void func_020f2774(void);
+void func_020f2808(void);
+s32 func_020f2850(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, u16 *a6, s32 a7, s32 a8, s32 a9);
+s32 func_020f2944(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, u16 *a6, s32 a7, s32 a8);
+void func_020f2a18(s32 a0, s32 a1, s32 a2, u8 a3[]);
+s32 func_020f2e84();

@@ -1,0 +1,14 @@
+#include "code_020638d0.h"
+#include "code_0205e340.h"
+
+void func_020638e8(s32 a0) {
+    SwiCall24(a0);
+}
+
+struct Unk0214dfb8 *func_020638dc(void) {
+    return &data_0214dfb8;
+}
+
+s32 *func_020638d0(void) {
+    return &data_0214dfb4;
+}

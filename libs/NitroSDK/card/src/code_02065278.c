@@ -1,7 +1,7 @@
 #include "code_02065278.h"
 #include "types.h"
+#include "code_020652a4.h"
 
-u32 func_020652a4(void);
 void func_02080ca4(void);
 
 void CARD_CheckEnabled(void) {

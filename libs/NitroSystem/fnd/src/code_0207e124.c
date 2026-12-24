@@ -1,7 +1,7 @@
 #include "code_0207e124.h"
+#include "code_02087530.h"
 
 void func_02087670(FSArchive *a0);
-u32 func_02087530(FSArchive *a0);
 
 u32 ArchiveUnload(FSArchive *archive) {
     if (func_02087530(archive) == 0) {

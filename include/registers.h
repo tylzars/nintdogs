@@ -14,6 +14,13 @@
 #define reg_G2_BG2PD (*(vu16 *) 0x04000026)
 #define reg_G2_BG3PA (*(vu16 *) 0x04000030)
 #define reg_G2_BG3PD (*(vu16 *) 0x04000036)
+#define reg_G2_WIN0H (*(vu16 *) 0x04000040)
+#define reg_G2_WIN1H (*(vu16 *) 0x04000042)
+#define reg_G2_WIN0V (*(vu16 *) 0x04000044)
+#define reg_G2_WIN1V (*(vu16 *) 0x04000046)
+#define reg_G2_WININ (*(vu16 *) 0x04000048)
+#define reg_G2_WINOUT (*(vu16 *) 0x0400004a)
+#define reg_G2_BLDCNT (*(vu16 *) 0x04000050)
 #define reg_G3X_DISP3DCNT (*(vu16 *) 0x04000060)
 #define reg_GX_MASTER_BRIGHT (*(vu16 *) 0x0400006c)
 #define reg_MI_DMA0SAD (*(vu32 *) 0x040000b0)
@@ -57,6 +64,7 @@
 #define reg_CP_SQRT_RESULT (*(vu32 *) 0x040002b4)
 #define reg_CP_SQRT_PARAM (*(vu64 *) 0x040002b8)
 #define reg_GX_POWCNT (*(vu16 *) 0x04000304)
+#define reg_G3X_ALPHA_TEST_REF (*(vu16 *) 0x04000340)
 #define reg_G3X_CLEAR_COLOR (*(vu32 *) 0x04000350)
 #define reg_G3X_CLEAR_DEPTH (*(vu16 *) 0x04000354)
 #define reg_G3X_CLRIMAGE_OFFSET (*(vu16 *) 0x04000356)
@@ -84,9 +92,23 @@
 #define reg_G2S_DB_BG2PD (*(vu16 *) 0x04001026)
 #define reg_G2S_DB_BG3PA (*(vu16 *) 0x04001030)
 #define reg_G2S_DB_BG3PD (*(vu16 *) 0x04001036)
+#define reg_G2S_DB_WIN0H (*(vu16 *) 0x04001040)
+#define reg_G2S_DB_WIN1H (*(vu16 *) 0x04001042)
+#define reg_G2S_DB_WIN0V (*(vu16 *) 0x04001044)
+#define reg_G2S_DB_WIN1V (*(vu16 *) 0x04001046)
+#define reg_G2S_DB_WININ (*(vu16 *) 0x04001048)
+#define reg_G2S_DB_WINOUT (*(vu16 *) 0x0400104a)
+#define reg_G2S_DB_BLDCNT (*(vu16 *) 0x04001050)
+#define reg_GXS_DB_MASTER_BRIGHT (*(vu16 *) 0x0400106c)
 #define reg_PXI_RECV_FIFO (*(vu32 *) 0x04100000)
 #define reg_MI_MCD1 (*(vu32 *) 0x04100010)
+#define HW_BG_PLTT 0x05000000
 #define HW_BUTTON_XY_BUF ((vu16 *) 0x27fffa8)
+#define HW_DB_BG_PLTT 0x05000400
+#define HW_DB_BG_VRAM 0x06200000
+#define HW_DB_OAM 0x07000400
+#define HW_LCDC_VRAM_A 0x06800000
+#define HW_OAM 0x07000000
 #define HW_REAL_TIME_CLOCK_BUF 0x027ffde8
 #define PAD_DETECT_FOLD_MASK 0x8000
 #define REG_CP_DIVCNT_BUSY_MASK 0x8000

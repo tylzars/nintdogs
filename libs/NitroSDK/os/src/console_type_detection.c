@@ -1,11 +1,11 @@
 #include "console_type_detection.h"
+#include "code_0207f0e4.h"
 
 extern u32 OSi_ConsoleTypeCache;
 u32 func_0207fd10(void);
 s32 func_0207f0e4(u16 a0);
 s32 OS_GetLockID(void);
 u16 OS_ReadOwnerOfLockWord(OSLockWord *lockp);
-s32 func_0207f104(u16 a0);
 u32 OS_RestoreInterrupts(u32 a);
 u32 OS_DisableInterrupts(void);
 

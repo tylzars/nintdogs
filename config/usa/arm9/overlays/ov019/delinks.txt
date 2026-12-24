@@ -2,3 +2,35 @@
     .ctor       start:0x0215f24c end:0x0215f24c kind:rodata align:4
     .data       start:0x0215f260 end:0x0215f6a0 kind:data align:32
     .bss        start:0x0215f6a0 end:0x0215f7a0 kind:bss align:32
+
+// provisional: file name and boundaries
+src/ov019/code_0215a0a0_ov019.c:
+    .text       start:0x0215a0a0 end:0x0215aa54
+
+// provisional: file name and boundaries
+src/ov019/code_0215aa54.c:
+    .text       start:0x0215aa54 end:0x0215b70c
+
+// provisional: file name and boundaries
+src/ov019/code_0215b70c.c:
+    .text       start:0x0215b70c end:0x0215c3a4
+
+// provisional: file name and boundaries
+src/ov019/code_0215c3a4.c:
+    .text       start:0x0215c3a4 end:0x0215cf7c
+
+// provisional: file name and boundaries
+src/ov019/code_0215d7e4.c:
+    .text       start:0x0215d7e4 end:0x0215d830
+
+// provisional: file name and boundaries
+src/ov019/code_0215d830.c:
+    .text       start:0x0215d830 end:0x0215ddc8
+
+// provisional: file name and boundaries
+src/ov019/code_0215e5c8.c:
+    .text       start:0x0215e5c8 end:0x0215ecf4
+
+// provisional: file name and boundaries
+src/ov019/code_0215ecf4.c:
+    .text       start:0x0215ecf4 end:0x0215f24c

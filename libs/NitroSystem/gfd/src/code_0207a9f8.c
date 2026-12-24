@@ -1,6 +1,5 @@
 #include "code_0207a9f8.h"
-
-void func_0207782c(u32 a0, const void *a1, u32 a2);
+#include "code_0207782c.h"
 
 void NNSi_G3dSendJointSRTBasic(const NNSG3dJntAnmResult *result) {
     u32 flag;

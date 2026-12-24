@@ -1,5 +1,6 @@
 #include "code_02073090.h"
 #include "sound_player_control.h"
+#include "code_02071e10.h"
 
 void NNS_SndStrmFreeChannel(NNSSndStrm *stream);
 extern NNSFndList sFreeCommandList;
@@ -9,7 +10,6 @@ void NNS_FndAppendListObject(NNSFndList *list, void *object);
 void NNS_SndPlayerSetPlayableSeqCount(s32 index, s32 seqCount);
 BOOL NNS_SndPlayerCreateHeap(int index, NNSSndHeap *heap, u32 size);
 NNSSndArcPlayerInfo *ArcGetPlayerInfo(s32 playerNo);
-NNSSndArc *func_02071e10(void);
 NNSSndArcSeqInfo *ArcGetSeqInfo(s32 seqNo);
 void *ArcGetFileAddress(u32 fileId);
 NNSSndSeqArcSeqInfo *NNSi_SndSeqArcGetSeqInfo(NNSSndSeqArc *archive, s32 entry);

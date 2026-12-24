@@ -1,7 +1,7 @@
 #include "multiboot_parent_state_machine.h"
+#include "code_0207010c.h"
 
 void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);
-s16 func_02070154(void);
 
 s32 IsChunkReceived(Unk0206dc00C *a, s32 b) {
     u32 *p;

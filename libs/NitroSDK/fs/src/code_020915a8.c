@@ -1,0 +1,338 @@
+#include "code_020915a8.h"
+#include "code_0200347c.h"
+#include "code_02006724.h"
+#include "code_020073e4.h"
+#include "code_020080c8.h"
+#include "code_0200c0d8.h"
+#include "code_0200cb28.h"
+#include "code_0200e3f4.h"
+#include "code_020135fc.h"
+#include "code_020239a4.h"
+#include "code_02026bfc.h"
+#include "code_02027884.h"
+#include "code_02028490.h"
+#include "code_02043bbc.h"
+#include "code_0205ece8.h"
+#include "code_020703a4.h"
+#include "code_02070e7c.h"
+#include "code_02070efc.h"
+#include "code_02087e70.h"
+#include "code_02087f84.h"
+#include "code_02088dd0.h"
+#include "code_02088ee4.h"
+#include "code_0208e408.h"
+#include "code_02090988.h"
+#include "code_020927e0.h"
+#include "code_0209295c.h"
+#include "code_0209649c.h"
+#include "itcm/code_01ffd8f8.h"
+#include "main/code_0208bad4.h"
+#include "sound_archive_open_and_lookup.h"
+
+void func_02091f0c(void) {
+    struct Unk02091f0cZ *v1;
+    s32 *v2;
+    s32 v3;
+    s32 *v4;
+    u32 v5;
+    u32 v6;
+    u32 v7;
+    s32 v8;
+
+    v1 = &data_021545bc;
+    if (v1->mUnk_04 != 0) {
+        v2 = &v1->mUnk_04;
+        v1->mUnk_08 = v1->mUnk_08 + 1;
+        v3 = v1->mUnk_00;
+        v4 = &v1->mUnk_08;
+        switch (v3) {
+            case 0:
+                v5 = *v4;
+                if (v5 > 0x1518 && *v2 != 0) {
+                    *v2 = 0;
+                } else if (v5 > 0x258 && *v2 != 1) {
+                    *v2 = 1;
+                }
+                break;
+            case 1:
+                v6 = *v4;
+                if (v6 > 0x1518 && *v2 != 0) {
+                    *v2 = 0;
+                } else if (v6 > 0x4b0 && *v2 != 1) {
+                    *v2 = 1;
+                }
+                break;
+            case 2:
+                v7 = *v4;
+                if (v7 > 0x1518 && *v2 != 0) {
+                    *v2 = 0;
+                } else if (v7 > 0x708 && *v2 != 1) {
+                    *v2 = 1;
+                }
+                break;
+        }
+    }
+    if (v1->mUnk_0c == 0) {
+        return;
+    }
+    v1->mUnk_10 = v1->mUnk_10 - 1;
+    if (v1->mUnk_10 > 0) {
+        return;
+    }
+    v8 = v1->mUnk_14 - 0x1e;
+    switch (v8) {
+        case 1:
+            func_0209295c();
+            break;
+        case 2:
+            func_02091d1c(0x32, 1, v1->mUnk_18);
+            break;
+        case 3:
+            func_02091d1c(0x34, 1, v1->mUnk_18);
+            break;
+        case 4:
+            func_020928b4();
+            break;
+        case 6:
+            func_02091d1c(0x22, 1, v1->mUnk_18);
+            break;
+    }
+    v1->mUnk_0c = 0;
+}
+
+// non-matching: size: 8 bytes larger (0x90 vs 0x88); 9 words differ (first +0x14)
+void func_02091e84(struct Unk02027f7c *a0) {
+    struct Unk0215422c *v1;
+    s32 v2;
+    s32 v3;
+    s32 v4;
+
+    if (func_020969e4() != -0xb) {
+        v1 = &data_0215422c;
+        if (v1->mUnk_40 == 0 && (v2 = v1->mUnk_3e) != 1 && v2 != 2 && (v3 = data_02154300.mUnk_06) != 0x3e &&
+            v3 != 0x3f) {
+            v4 = 1;
+        } else {
+            v4 = 0;
+        }
+    } else {
+        v4 = 0;
+    }
+    if (v4 == 0) {
+        return;
+    }
+    func_02029008(a0, 0x4b, 1);
+}
+
+void func_02091e0c(s32 a0) {
+    s16 v1;
+    void *v2;
+
+    for (v1 = 0; v1 < 3; v1++) {
+        v2 = func_01ffdb08(v1);
+        if (v2 != 0) {
+            if (a0 == 2) {
+                func_02027ed0(v2, a0, 0x12c);
+            } else if (a0 == 5) {
+                func_02027f30(v2, a0, 0x2710);
+            }
+        }
+    }
+}
+
+// non-matching: size: 8 bytes larger (0xf8 vs 0xf0); 27 words differ (first +0x4)
+void func_02091d1c(s32 a0, s32 a1, s32 a2) {
+    struct Unk0215422c *v1;
+    s32 v2;
+    s32 v3;
+    s32 v4;
+    s16 v5;
+    s16 v6;
+    void *v7;
+
+    if (func_020969e4() != -0xb) {
+        v1 = &data_0215422c;
+        if (v1->mUnk_40 == 0 && (v2 = v1->mUnk_3e) != 1 && v2 != 2 && (v3 = data_02154300.mUnk_06) != 0x3e &&
+            v3 != 0x3f) {
+            v4 = 1;
+        } else {
+            v4 = 0;
+        }
+    } else {
+        v4 = 0;
+    }
+    if (v4 == 0) {
+        return;
+    }
+    v5 = 0;
+    v6 = a0 + 0xc;
+    do {
+        v7 = func_01ffdb08(v5);
+        if (v7 != 0 && func_02027530(v7)->mUnk_26 < 5) {
+            if (a2 != 0) {
+                func_02028ec4(v7, v6, a1);
+            } else {
+                func_02029008(v7, v6, a1);
+            }
+        }
+        v5++;
+    } while (v5 < 3);
+}
+
+void func_02091ce4(void) {
+    s16 v1;
+    void *v2;
+
+    for (v1 = 0; v1 < 3; v1++) {
+        v2 = func_01ffdb08(v1);
+        if (v2 != 0) {
+            func_02027694(v2);
+        }
+    }
+}
+
+// non-matching: regs: 10 words differ (first +0x4)
+s32 func_02091c0c(s32 a0) {
+    s32 v1;
+    struct Unk020070b0 *v2;
+    struct Unk0212baec *v3;
+    s32 v4;
+
+    v1 = data_0215422c.mUnk_18;
+    v2 = &data_0214d750->mUnk_1c;
+    if (v1 == 0x18) {
+        v3 = &data_0212baec[func_0208ee68()];
+    } else {
+        v4 = v2->mUnk_04;
+        switch (v4) {
+            case 3:
+            case 4:
+            case 5:
+                v3 = &data_0212bc0c[v1];
+                break;
+            case 6:
+            case 7:
+            case 8:
+                v3 = &data_0212bb8c[v1];
+                break;
+            case 9:
+            case 0xa:
+            case 0xb:
+                v3 = &data_0212bc8c[v1];
+                break;
+            case 1:
+            case 2:
+            case 0xc:
+                v3 = &data_0212bb0c[v1];
+                break;
+            case 0:
+            default:
+                v3 = &data_0212bc0c[v1];
+                break;
+        }
+    }
+    return v3->mUnk_00[a0];
+}
+
+s32 func_02091bb8(s32 a0, s32 a1) {
+    s32 v1;
+
+    v1 = data_0215422c.mUnk_18;
+    if (v1 != 0x18) {
+        return data_02129426[v1].mUnk_00;
+    }
+    return data_0212bae4[func_0208ee68()];
+}
+
+// non-matching: frame: 5 words differ (first +0x4)
+void func_02091aa8(struct Unk02091784 *a0, s32 a1) {
+    struct Unk02154578 *v1;
+    struct Unk02091aa8Z b0;
+    u8 b68[132];
+
+    v1 = &data_02154578;
+    InitFile((FSFile *) (&b0));
+    func_0205ece8(b68, 0x80, data_0213cf38, data_0213cf14[a1]);
+    if (FS_OpenFile((FSFile *) (&b0), b68) == 0) {
+        return;
+    }
+    func_02087e70((FSFile *) &b0, (void *) a0, (s32) ((struct Unk02140fe8 *) (b0.mUnk_24 - b0.mUnk_20)));
+    v1->mUnk_00 = a0;
+    v1->mUnk_04 = a1;
+    v1->mUnk_34 = 1;
+    v1->mUnk_3c = 0;
+    v1->mUnk_40 = 0;
+    FS_CloseFile((FSFile *) (&b0));
+}
+
+void func_02091710(void) {
+    struct Unk02154578 *v1;
+    struct Unk02070c84B **v2;
+
+    v1 = &data_02154578;
+    if (v1->mUnk_34 == 0) {
+        return;
+    }
+    if (v1->mUnk_38 == 0) {
+        v2 = &v1->mUnk_08;
+        if (v1->mUnk_04 == 3 && *v2) {
+            func_02070f88(v2, 0xa);
+            NNS_SndHandleReleaseSeq((NNSSndSeqPlayer **) v2);
+        }
+    }
+    v1->mUnk_38 = 0;
+}
+
+void func_020916f4(void) {
+    struct Unk02154578 *v1;
+
+    v1 = &data_02154578;
+    if (v1->mUnk_34 != 0) {
+        v1->mUnk_34 = 0;
+    }
+}
+
+// non-matching: frame: 4 words differ (first +0x4)
+s32 func_02091694(s32 a0) {
+    struct Unk02091694Z b0;
+    u8 b68[132];
+
+    InitFile((FSFile *) (&b0));
+    func_0205ece8(b68, 0x80, data_0213cf28, data_0213cf14[a0]);
+    return FS_OpenFile((FSFile *) (&b0), b68) != 0 ? b0.mUnk_24 - b0.mUnk_20 : 0;
+}
+
+// non-matching: regs, order: 30 words differ (first +0x8)
+s32 func_020915a8(s32 a0, s32 a1) {
+    s32 v6;
+    s32 v5;
+    s32 v4;
+    s16 v3;
+    struct Unk0204474c *v2;
+    s16 v1;
+
+    v1 = 0;
+    v2 = func_0204474c(a0, a1);
+    for (v3 = 0; v3 < 0x10; v3++) {
+        v4 = v2[v3].mUnk_02;
+        v5 = data_02154520[v3].mUnk_02;
+        if (v5 != v4) {
+            if (v4 == -1 && v5 != -1) {
+                v1++;
+            } else if (v5 == -1 && v4 != -1) {
+                v1++;
+            } else {
+                v6 = v4 - v5;
+                if (v6 <= 2 && v6 >= -2) {
+                    v1++;
+                } else if (v6 > 2 || v6 < -2) {
+                    return 0;
+                }
+            }
+        }
+        if (v1 > 1) {
+            return 0;
+        }
+    }
+    return 1;
+}

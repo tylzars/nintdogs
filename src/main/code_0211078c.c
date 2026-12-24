@@ -1,0 +1,92 @@
+#include "main/code_0211078c.h"
+#include "code_02002e40.h"
+#include "code_020073e4.h"
+#include "code_020080c8.h"
+#include "code_0200c0d8.h"
+#include "code_02026bfc.h"
+#include "code_020681f8.h"
+#include "code_0208b948.h"
+#include "code_020a6d78.h"
+#include "code_020ab418.h"
+#include "code_020b0e44.h"
+#include "code_020b182c.h"
+#include "main/code_0203ec80.h"
+#include "main/code_02110104.h"
+#include "main/code_02110960.h"
+
+void func_02110950(struct Unk020aaa80 *a0, struct Unk0207d42cB **a1) {
+    func_02110960(a0, a1, 0x43);
+}
+
+void func_02110940(struct Unk020aaa80 *a0, struct Unk0207d42cB **a1) {
+    func_02110960(a0, a1, 0x44);
+}
+
+// non-matching: size: 4 bytes smaller (0x60 vs 0x64); 9 words differ (first +0x10)
+void func_021108dc(struct Unk021108dc *a0) {
+    s32 v1;
+
+    v1 = a0->mUnk_90;
+    if (v1 == 0) {
+        func_020a7460((struct Unk021249c8 *) a0);
+        return;
+    }
+    if (v1 == 1) {
+        return;
+    }
+    if (v1 != 2) {
+        return;
+    }
+    a0->mUnk_bc = 0;
+    a0->mUnk_c0 = 0;
+    a0->mUnk_c4 = 0;
+    MTX_Identity43_((MtxFx43 *) a0->mUnk_c8);
+    func_020a7470((struct Unk020a7470 *) a0);
+}
+
+void func_021108b8(struct Unk020ab798 *a0, struct Unk020ab798B *a1) {
+    func_020b182c(a0, a1, 3);
+    a0->mUnk_b0.mUnk_00.mUnk_00.mUnk_00.mUnk_04 = a0->mUnk_b0.mUnk_00.mUnk_00.mUnk_00.mUnk_04 + 0x52;
+}
+
+void func_021107c8(struct Unk021107c8X *a0, Vec3 *a1, struct Unk021107c8W *a2) {
+    struct Unk021107c8Z *v1;
+    s32 v2;
+    s32 v3;
+    s32 v4;
+    s32 v5;
+
+    v1 = &a0->mUnk_bc;
+    VEC_Add((Vec3 *) v1, a1, (Vec3 *) v1);
+    v2 = a0->mUnk_b4;
+    if (v2 < 0) {
+        if (v2 <= 0) {
+            v2 = -v2;
+        }
+        func_0208b948((struct Unk0208ad24 *) a0->mUnk_190, 0, v2);
+        v3 = a0->mUnk_b4;
+        a0->mUnk_b4 = -(s32) (((s64) v3 * 0x668 + 0x800) >> 12);
+        v4 = a0->mUnk_b0;
+        a0->mUnk_b0 = (s32) (((s64) v4 * 0xf37 + 0x800) >> 12);
+        v5 = a0->mUnk_b8;
+        a0->mUnk_b8 = (s32) (((s64) v5 * 0xf37 + 0x800) >> 12);
+    }
+    a0->mUnk_c8 = a2->mUnk_00;
+}
+
+void func_021107b4(struct Unk020c3b60 *a0, Vec3 *a1) {
+    func_020b103c(a0, a1, 0, 0);
+}
+
+void func_0211078c(struct Unk0211078c *a0, s32 a1) {
+    s32 v1;
+    s32 v2;
+
+    v1 = 1;
+    v2 = a0->mUnk_16c;
+    if (v1 << a1 != 0) {
+        v1 = 0;
+    }
+    a0->mUnk_16c = v2 & v1;
+    a0->mUnk_b4 = a0->mUnk_b4 + 0x52;
+}

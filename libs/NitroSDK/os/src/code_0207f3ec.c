@@ -1,10 +1,10 @@
 #include "code_0207f3ec.h"
+#include "code_0207f4a0.h"
 
 void InsertThreadToList(OSThread *thread);
 extern ThreadSystem gThreadSystem;
 u32 OS_RestoreInterrupts(u32 a);
 u32 OS_DisableInterrupts(void);
-void func_0207f4bc(void);
 extern OSThread gIdleThread;
 
 s32 SetThreadPriority(OSThread *thread, u32 priority) {

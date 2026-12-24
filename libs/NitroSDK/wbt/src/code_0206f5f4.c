@@ -1,7 +1,7 @@
 #include "code_0206f5f4.h"
+#include "code_0206f6c4.h"
 
 void ReceivePacketFromIndex(s32 a, u8 *b, s32 c);
-s32 BuildChildPacketUnchecked(u8 *a, s32 b);
 
 void WBT_MpParentRecvHook(u8 *a, s32 b, s32 c) {
     if (a == 0) {

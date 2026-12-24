@@ -1,13 +1,13 @@
 #include "sound_archive_data_loading.h"
 #include "code_02070f98.h"
 #include "code_02071e20.h"
+#include "code_02071e10.h"
 
 extern SNDWaveArc sWaveArcHeader;
 void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);
 void *ArcGetFileAddress(u32 fileId);
 s32 ArcReadFile(u32 fileId, void *buffer, u32 size, u32 offset);
 void ArcSetFileAddress(u32 fileId, void *address);
-NNSSndArc *func_02071e10(void);
 void MI_CpuFill8(void *dstp, u32 data, u32 size);
 void WaveArcTableDisposeCallback(void *mem, u32 size, void *data1, u32 data2);
 void DC_StoreRange(const void *startAddr, u32 nBytes);

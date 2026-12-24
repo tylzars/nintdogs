@@ -1,0 +1,47 @@
+#include "code_0207c080.h"
+#include "fixed_divide_and_square_root.h"
+
+// non-matching: regs: 11 words differ (first +0x38)
+void func_0207c130(struct Unk0207c130 *a0, struct Unk0207c130B *a1) {
+    s32 v1;
+    s32 v2;
+    s32 v3;
+    s32 v4;
+    s32 v5;
+    s32 v6;
+    s32 v7;
+    s32 v8;
+
+    v1 = a1->mUnk_2c << 0xc;
+    v2 = a1->mUnk_2e << 0xc;
+    FX_DivAsync(v2, v1);
+    v3 = a1->mUnk_22;
+    v4 = a1->mUnk_18;
+    v5 = a1->mUnk_20;
+    v6 = a1->mUnk_1c;
+    a0->mUnk_00 = (s32) ((s64) v4 * v3 >> 12);
+    v7 = (s32) ((s64) v6 * v3 >> 12);
+    v8 = (s32) ((s64) v4 * v5 >> 12);
+    a0->mUnk_14 = v7;
+    a0->mUnk_04 = (s32) ((s64) v6 * v5 >> 12) * FX_GetDivResult() >> 0xc;
+    FX_DivAsync(v1, v2);
+    a0->mUnk_30 = a1->mUnk_2c * v8 << 4;
+    a0->mUnk_34 = -a1->mUnk_2e * (v7 - 0x1000) << 4;
+    a0->mUnk_10 = -v8 * FX_GetDivResult() >> 0xc;
+}
+
+void func_0207c080(struct Unk0207c080 *a0, struct Unk0207c080B *a1) {
+    s32 v1;
+    s32 v2;
+
+    v1 = a1->mUnk_2c << 0xc;
+    v2 = a1->mUnk_2e << 0xc;
+    FX_DivAsync(v2, v1);
+    a0->mUnk_00 = a1->mUnk_22;
+    a0->mUnk_14 = a1->mUnk_22;
+    a0->mUnk_04 = a1->mUnk_20 * FX_GetDivResult() >> 0xc;
+    FX_DivAsync(v1, v2);
+    a0->mUnk_30 = a1->mUnk_2c * a1->mUnk_20 << 4;
+    a0->mUnk_34 = -a1->mUnk_2e * (a1->mUnk_22 - 0x1000) << 4;
+    a0->mUnk_10 = -a1->mUnk_20 * FX_GetDivResult() >> 0xc;
+}

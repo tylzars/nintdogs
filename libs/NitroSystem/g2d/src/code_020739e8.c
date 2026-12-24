@@ -1,0 +1,16 @@
+#include "code_020739e8.h"
+#include "graphic_resource_unpack.h"
+#include "screen_data_unpack.h"
+
+s32 func_020739e8(NNSG2dBinaryFileHeader *a0, s32 *a1) {
+    s32 v1;
+
+    v1 = (s32) FindPartByTag(a0, 0x504c5454);
+    if (v1 == 0) {
+        *a1 = 0;
+        return 0;
+    }
+    NNS_G2dUnpackNCL((NNSG2dPaletteData *) (v1 + 8));
+    *a1 = v1 + 8;
+    return 1;
+}

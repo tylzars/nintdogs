@@ -1,4 +1,5 @@
 #include "rom_archive_init_and_callbacks.h"
+#include "code_02087354.h"
 
 FSResult FSi_RomArchiveProc(FSFile *file, FSCommandType command);
 extern FSArchive fsi_arc_rom;
@@ -20,7 +21,6 @@ extern OverlayTableImage fsi_ovt9;
 u32 OS_DisableInterrupts(void);
 u32 OS_RestoreInterrupts(u32 a);
 u32 ResumeArchive(FSArchive *arc);
-u32 func_02087354(FSArchive *a0);
 u32 LoadArchiveTables(FSArchive *arc, u32 mem, u32 size);
 
 // Archive callback that rejects every command.

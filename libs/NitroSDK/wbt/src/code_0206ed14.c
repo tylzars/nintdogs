@@ -1,9 +1,8 @@
 #include "code_0206ed14.h"
+#include "code_0207010c.h"
 
-s16 func_02070144(void);
 WBTBlockInfoList *func_02070064(void);
 s32 WBT_CalcPacketbitmapSize(s32 a);
-s16 func_02070154(void);
 void MI_CpuFill8(void *dstp, u32 data, u32 size);
 
 u8 *WBTi_GetPacketBuffer(u32 blockIdOrPosition, s32 chunkIndex) {

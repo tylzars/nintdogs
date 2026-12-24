@@ -1,0 +1,85 @@
+#include "main/code_02115c1c.h"
+#include "code_0200347c.h"
+#include "code_02006724.h"
+#include "code_0206670c.h"
+#include "code_02068744.h"
+#include "code_0209b160.h"
+#include "color_blend_and_background_affine.h"
+#include "main/code_020d73dc.h"
+#include "main/code_020ed8a0.h"
+#include "main/code_020fbab8.h"
+#include "main/code_02115ea0.h"
+#include "main/code_02116be0.h"
+#include "registers.h"
+
+void func_02115e58(struct Unk02115e58 *a0) {
+    s32 v1;
+
+    v1 = a0->mUnk_90;
+    switch (v1) {
+        case 2:
+            func_02116be0(a0);
+            return;
+        case 3:
+            func_02115ea0(a0);
+            return;
+        case 0:
+        case 1:
+        default:
+            return;
+    }
+}
+
+void func_02115e04(struct Unk02115e04 *a0) {
+    struct Unk02115e04B *v1;
+
+    if (a0->mUnk_90 != 3) {
+        return;
+    }
+    v1 = a0->mUnk_214;
+    func_020fbf44(v1->mUnk_68, v1->mUnk_64, data_02159e74->mUnk_10, &v1->mUnk_a4, 0);
+}
+
+void func_02115c1c(struct Unk02115c1c *a0) {
+    struct Unk02115c1cB *v1;
+    struct Unk02124e64 *v2;
+    s32 v3;
+    struct Unk02124e64 *v4;
+    s32 v5;
+    struct Unk021317b4 *v6;
+    struct Unk021317ac *v7;
+    struct Unk021317b4 *v8;
+    struct Unk021317ac *v9;
+    struct Unk021317b4 *v10;
+    u8 b8[16];
+    u8 b24[20];
+
+    v1 = a0->mUnk_214;
+    if (v1->mUnk_154 != 0) {
+        GXS_SetGraphicsMode(2);
+        reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & 0x43) | 0x504;
+        reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x4608;
+        reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x4708;
+        *(volatile s32 *) 0x4001000 = *(volatile s32 *) 0x4001000 | 0x1e00;
+        reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 3;
+        reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | 2;
+        reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 1;
+        *(volatile s32 *) 0x4001000 = *(volatile s32 *) 0x4001000 & ~0xe000;
+        reg_G2S_DB_BLDCNT = 0;
+        v1->mUnk_154 = 0;
+    }
+    v2 = data_02124e64;
+    v3 = v1->mUnk_0c >> 4 << 1;
+    func_02066718((struct Unk0206a3dc *) b8, v2->mUnk_00[v3], v2->mUnk_00[v3 + 1]);
+    v4 = data_02124e64;
+    v5 = v1->mUnk_1c >> 4 << 1;
+    func_02066718((struct Unk0206a3dc *) b24, v4->mUnk_00[v5], v4->mUnk_00[v5 + 1]);
+    v6 = &data_021317b4;
+    v7 = &data_021317ac;
+    G2x_SetBGyAffine_(&reg_G2S_DB_BG2PA, (s32 *) b8, v7->mUnk_00, v7->mUnk_01, v6->mUnk_00, v6->mUnk_01);
+    v8 = &data_021317b4;
+    v9 = &data_021317ac;
+    G2x_SetBGyAffine_(&reg_G2S_DB_BG3PA, (s32 *) b24, v9->mUnk_02, v9->mUnk_03, v8->mUnk_02, v8->mUnk_03);
+    v10 = &data_021317b4;
+    *(volatile s32 *) 0x4001014 = (v10->mUnk_04 & 0x1ff) | (0x1ff0000 & (v10->mUnk_05 << 0x10));
+}

@@ -1,7 +1,7 @@
 #include "code_0206ee38.h"
 #include "code_0206dc00.h"
+#include "code_0207010c.h"
 
-s16 func_02070144(void);
 extern u32 gLastSentBlockId;
 extern s32 gLastSentChunkIndex;
 extern s32 gPrevSentChunkIndex;
