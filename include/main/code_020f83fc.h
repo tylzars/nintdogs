@@ -2,7 +2,6 @@
 
 #include "types.h"
 
-struct Unk020f858c;
 void func_020f8e28(s32 a0, s32 a1);
 void func_020f8d5c(void);
 void func_020f8ca0(void);
@@ -36,22 +35,22 @@ void func_020f8850(void);
 void func_020f87f4(void);
 void func_020f87e4(void);
 s32 func_020f87c0(void);
-struct Unk020f858c *func_020f8794(s32 a0);
+void func_020f8794(s32 a0);
 void func_020f877c(s32 a0);
 s32 func_020f875c(void);
 void func_020f8720(void);
 s32 func_020f8700(void);
 s32 func_020f86dc(void);
-struct Unk020f858c *func_020f8690(s32 a0);
+void func_020f8690(s32 a0);
 void func_020f8680(void);
 s32 func_020f8674(void);
 void func_020f8664(void);
 void func_020f860c(void);
 void func_020f85c8(void);
-struct Unk020f858c *func_020f858c(s32 a0);
-struct Unk020f858c *func_020f8540(s32 a0);
-struct Unk020f858c *func_020f84f0(void);
-struct Unk020f858c *func_020f84bc(void);
+void func_020f858c(s32 a0);
+void func_020f8540(s32 a0);
+void func_020f84f0(void);
+void func_020f84bc(void);
 void func_020f8490(s32 a0);
 void func_020f8480(void);
 void func_020f8470(void);

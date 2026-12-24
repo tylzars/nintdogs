@@ -76,7 +76,7 @@ void func_020a322c(struct Unk020a2428 *a0) {
     s32 v9;
     s32 v10;
     u16 v13;
-    struct Unk020a322cY *v31;
+    struct Unk020a3cacZ *v31;
     s32 v16;
     s32 v17;
     s32 v18;
@@ -92,7 +92,7 @@ void func_020a322c(struct Unk020a2428 *a0) {
     s32 v30;
     s32 v32;
     struct Unk020cf098 *v33;
-    struct Unk020a322cX *v34;
+    struct Unk020a3cacZ *v34;
     s32 v35;
     s32 v36;
     struct Unk0209a128 *v37;
@@ -226,7 +226,7 @@ void func_020a322c(struct Unk020a2428 *a0) {
     func_020f9aec();
     func_020f9614(0);
     v30 = 0;
-    v31 = &a0->mUnk_ec;
+    v31 = a0->mUnk_ec;
     data_02159eb4->mUnk_1dec[0].mUnk_44 = 3;
     v32 = 0;
     do {
@@ -240,7 +240,7 @@ void func_020a322c(struct Unk020a2428 *a0) {
         v30++;
         v31++;
     } while (v30 < 3);
-    v34 = &a0->mUnk_11c;
+    v34 = a0->mUnk_11c;
     v35 = 0;
     v36 = 0;
     do {

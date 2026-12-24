@@ -311,7 +311,7 @@ void func_020e8424(struct Unk0203b934_108 *a0) {
             if (func_020dc9d0(a0) != 0) {
                 return;
             }
-            v2 = data_02159eb4->mUnk_1000.mUnk_d54 + 1;
+            v2 = data_02159eb4->mUnk_1d54 + 1;
             switch (v2) {
                 case 0:
                     func_020decd0(a0, 4);
@@ -354,7 +354,7 @@ void func_020e8324(struct Unk0203b934_108 *a0) {
             if (func_020dc9d0(a0) != 0) {
                 return;
             }
-            v2 = data_02159eb4->mUnk_1000.mUnk_d5c + 1;
+            v2 = data_02159eb4->mUnk_1d5c + 1;
             switch (v2) {
                 case 0:
                     func_020decd0(a0, 0xc);

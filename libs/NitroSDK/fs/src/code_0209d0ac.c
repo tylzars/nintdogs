@@ -234,7 +234,7 @@ void func_0209e17c(struct Unk0209dc90W *a0) {
         case 4:
             v8 = 0;
             if (a0->mUnk_928 > 0) {
-                v9 = (struct Unk02123cfc_108 *) a0->mUnk_940;
+                v9 = a0->mUnk_940;
                 do {
                     func_020c6a7c(func_020ff0ac(), (u16) a0->mUnk_68[v8].mUnk_02, a0->mUnk_68[v8].mUnk_1c & 0xff, v9);
                     v8++;
@@ -715,7 +715,7 @@ u16 *func_0209d824(s32 a0, s32 a1) {
     u16 *v2;
     struct Unk0209d824 *v1;
 
-    v1 = &data_02159eb4->mUnk_1000.mUnk_d84;
+    v1 = &data_02159eb4->mUnk_1d84;
     v2 = 0;
     v3 = (struct Unk0209d824Z *) func_020ff59c(v1->mUnk_08, v1->mUnk_0a);
     if (a0 != 0x30005) {

@@ -57,7 +57,7 @@ void func_020e4110(struct Unk0203b934_108 *a0) {
                 func_020f9a28();
                 return;
             }
-            switch (data_02159eb4->mUnk_1000.mUnk_d70) {
+            switch (data_02159eb4->mUnk_1d70) {
                 case 1:
                     a0->mUnk_2e = 2;
                     a0->mUnk_30 = 0;

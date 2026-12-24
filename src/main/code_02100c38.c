@@ -32,20 +32,20 @@ void func_02100c38(s32 a0, s32 a1) {
     s32 v5;
     struct Unk021482b8B *v4;
     s32 v6;
-    struct Unk020f9c9c *v2;
+    struct Unk020ffcb4 *v2;
     s32 v10;
     s32 v1;
     u16 b16[18];
 
     v1 = a1;
-    v2 = &data_02159eb4->mUnk_c4;
+    v2 = (struct Unk020ffcb4 *) data_02159eb4->mUnk_c4;
     v3 = 0;
     func_021013cc((struct Unk02101258B *) b16, a0);
     if (v1 < 0 || v1 >= 0x46) {
         v1 = 0;
     }
     v4 = &v2->mUnk_94[v1];
-    func_02101258((struct Unk020ffcb4 *) v2, (struct Unk02101258B *) b16, v4);
+    func_02101258(v2, (struct Unk02101258B *) b16, v4);
     func_020ff75c(5, 2, b16[0], v4->mUnk_08, a0);
     v6 = v4->mUnk_02;
     for (v5 = 0; v5 < 3; v5++) {

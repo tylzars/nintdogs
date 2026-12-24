@@ -86,8 +86,8 @@ static inline void func_020f107c_inline(struct Unk020f107cX *a0) {
 
 void func_020f107c(s32 a0, s32 a1) {
     s32 v6;
-    struct Unk020f107cZ *v5;
-    struct Unk020f107cY *v1;
+    struct Unk021482b8B *v5;
+    struct Unk020f05e0 *v1;
     u16 v2;
     u16 v3;
     u16 v4;
@@ -95,7 +95,7 @@ void func_020f107c(s32 a0, s32 a1) {
     s32 v9;
     struct Unk020f107cX b8;
 
-    v1 = (struct Unk020f107cY *) &data_02159eb4->mUnk_c4;
+    v1 = (struct Unk020f05e0 *) data_02159eb4->mUnk_c4;
     v2 = a0 + 0xf;
     v3 = a0;
     v4 = a0 + 6;

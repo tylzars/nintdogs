@@ -260,7 +260,7 @@ static inline void func_020f49e0_inline(void) {
 
     data_02159eb4->mUnk_48bc = 4;
     v1 = data_02159eb4;
-    v1->mUnk_1000.mUnk_d30 = v1->mUnk_b8;
+    v1->mUnk_1d30 = v1->mUnk_b8;
 }
 
 void func_020f49e0(struct Unk020f48ecZ *a0) {

@@ -88,7 +88,7 @@ void func_020fdfd4(struct Unk020fd7f4 *a0, s32 a1, s32 a2) {
     char b68[64];
     char b132[68];
 
-    data_02159eb4->mUnk_1000.mUnk_d20.mUnk_00 = a1;
+    data_02159eb4->mUnk_1d20.mUnk_00 = a1;
     v1 = &a0->mUnk_1c5c;
     if (a2 != 0) {
         func_020f4e40();
@@ -291,7 +291,7 @@ void func_020fda08(struct Unk020fd7f4 *a0) {
     func_020f9a28();
     func_020ed59c(2, 0, 0);
     func_020fde04(a0);
-    func_020fdfd4(a0, data_02159eb4->mUnk_1000.mUnk_d20.mUnk_00, 0);
+    func_020fdfd4(a0, data_02159eb4->mUnk_1d20.mUnk_00, 0);
     v2 = v1->mUnk_0c;
     if (v2) {
         for (v3 = 0; *v2 != 0 && v3 < a0->mUnk_874 - 1; v3++, v2++) {

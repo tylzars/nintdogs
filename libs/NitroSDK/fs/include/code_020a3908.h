@@ -8,19 +8,8 @@
 #include "code_020033f8.h"
 
 struct Unk020a2428;
-struct Unk020a3cacY;
 struct Unk020a3cacZ;
 struct Unk020a3e2c;
-
-struct Unk020a3cacY {
-    /* 00 */ s32 pad_00[3];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 pad_14[2];
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 pad_20[51];
-    /* ec */ struct Unk020a3cacZ mUnk_ec[1];
-};
 
 struct Unk020a3e2c {
     /* 0000 */ struct Unk0209fea8 mUnk_00;

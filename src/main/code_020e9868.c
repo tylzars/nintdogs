@@ -1,5 +1,6 @@
 #include "main/code_020e9868.h"
 #include "code_02002e40.h"
+#include "main/code_02106324.h"
 #include "code_02005e68.h"
 #include "code_020033f8.h"
 #include "code_0200615c.h"
@@ -474,6 +475,10 @@ void func_020e99ac(struct Unk0203b934_108 *a0) {
     }
 }
 
+static inline struct Unk02106454X *func_020e9868_inline(struct Unk0215a028 *a0) {
+    return (struct Unk02106454X *) a0->mUnk_c4;
+}
+
 void func_020e9868(struct Unk0203b934_108 *a0) {
     s32 v1;
     s32 v2;
@@ -524,7 +529,7 @@ void func_020e9868(struct Unk0203b934_108 *a0) {
             v5 = 0;
             v6 = data_02159eb4;
             if (v6->mUnk_b8 == 3) {
-                v5 = v6->mUnk_c4.mUnk_300;
+                v5 = func_020e9868_inline(v6)->mUnk_300;
             }
             if (v5 == 0) {
                 return;

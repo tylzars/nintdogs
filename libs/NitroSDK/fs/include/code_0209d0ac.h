@@ -103,6 +103,12 @@ struct Unk0209dc90X {
     /* 18 */ s32 mUnk_18;
 };
 
+struct Unk02123cfc_108 {
+    /* 0 */ NNSG2dBinaryFileHeader *mUnk_00;
+    /* 4 */ Unk02085d14 *mUnk_04;
+    /* 8 */ NNSG2dPaletteData *mUnk_08;
+};
+
 struct Unk0209dc90W {
     /* 0000 */ struct Unk0209fea8 mUnk_00;
     /* 0068 */ struct Unk021482b8B mUnk_68[70];
@@ -113,7 +119,7 @@ struct Unk0209dc90W {
     /* 0938 */ s32 mUnk_938;
     /* 093c */ u16 mUnk_93c;
     /* 093e */ u8 pad_93e[0x2];
-    /* 0940 */ u16 mUnk_940[2412];
+    /* 0940 */ struct Unk02123cfc_108 mUnk_940[402];
     /* 1c18 */ s16 mUnk_1c18;
     /* 1c1a */ s16 mUnk_1c1a;
     /* 1c1c */ s32 pad_1c1c[41];
@@ -160,12 +166,6 @@ struct Unk02102d24W {
     };
     /* 8 */ u16 mUnk_08;
     /* a */ u8 pad_0a[0x2];
-};
-
-struct Unk02123cfc_108 {
-    /* 0 */ NNSG2dBinaryFileHeader *mUnk_00;
-    /* 4 */ Unk02085d14 *mUnk_04;
-    /* 8 */ NNSG2dPaletteData *mUnk_08;
 };
 
 extern const struct Unk0209e17cC data_0212bf00;

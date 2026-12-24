@@ -204,6 +204,10 @@ void func_020ef4f8(void) {}
 
 void func_020ef4f4(void) {}
 
+static inline struct Unk020efe44 *func_020ef498_inline(struct Unk0215a028 *a0) {
+    return (struct Unk020efe44 *) a0->mUnk_c4;
+}
+
 void func_020ef498(void) {
     struct Unk0215a028 *v1;
     struct Unk020efe44 *v2;
@@ -212,7 +216,7 @@ void func_020ef498(void) {
     if (v1->mUnk_b8 != 6) {
         return;
     }
-    v2 = (struct Unk020efe44 *) &v1->mUnk_c4;
+    v2 = func_020ef498_inline(v1);
     func_02107c74(&v2->mUnk_04);
     func_02107c74(&v2->mUnk_40);
     func_02107c74(&v2->mUnk_7c);

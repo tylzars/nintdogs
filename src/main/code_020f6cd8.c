@@ -271,6 +271,10 @@ void *func_020f7178(s32 a0) {
     return data_02159f08;
 }
 
+static inline struct Unk020f4f70 *func_020f6d34_inline(struct Unk0215a028 *a0) {
+    return (struct Unk020f4f70 *) a0->mUnk_c4;
+}
+
 void *func_020f6d34(s32 a0, s32 a1) {
     void *v1;
     s32 v2;
@@ -369,10 +373,10 @@ void *func_020f6d34(s32 a0, s32 a1) {
             func_020ecffc(data_0215a008->mUnk_160.mUnk_18, data_02159f08);
             return data_02159f08;
         case 0x3000b:
-            func_020ecffc(data_02159eb4->mUnk_c4.mUnk_234, data_02159f08);
+            func_020ecffc(func_020f6d34_inline(data_02159eb4)->mUnk_234, data_02159f08);
             return data_02159f08;
         case 0x30009:
-            func_020ecffc(data_02159eb4->mUnk_c4.mUnk_238, data_02159f08);
+            func_020ecffc(func_020f6d34_inline(data_02159eb4)->mUnk_238, data_02159f08);
             return data_02159f08;
         case 0x30013:
             return func_020f7178(a1);

@@ -82,22 +82,26 @@ struct Unk02145f98B data_02146e20 = {0,
                                      (s32(*)()) func_021053ac};
 
 s32 func_02105560(void) {
-    return data_02159eb4->mUnk_1000.mUnk_d80;
+    return data_02159eb4->mUnk_1d80;
+}
+
+static inline struct Unk02106454X *func_021054e4_inline(struct Unk0215a028 *a0) {
+    return (struct Unk02106454X *) a0->mUnk_c4;
 }
 
 void func_021054e4(void) {
     s32 v4;
     struct Unk02107b64 *v3;
     struct Unk02107b64 *v2;
-    struct Unk020f9c9c *v1;
+    struct Unk02106454X *v1;
 
-    data_02159eb4->mUnk_1000.mUnk_d80 = 0;
-    v1 = &data_02159eb4->mUnk_c4;
-    func_02107c74((struct Unk02107b64 *) (&v1->mUnk_18));
-    func_02107c74((struct Unk02107b64 *) v1->mUnk_54);
-    func_02107c74((struct Unk02107b64 *) v1->mUnk_90);
-    v2 = &v1->mUnk_cc;
-    v3 = &v1->mUnk_180;
+    data_02159eb4->mUnk_1d80 = 0;
+    v1 = func_021054e4_inline(data_02159eb4);
+    func_02107c74(&v1->mUnk_18);
+    func_02107c74(&v1->mUnk_54);
+    func_02107c74(&v1->mUnk_90);
+    v2 = v1->mUnk_cc;
+    v3 = v1->mUnk_180;
     v4 = 0;
     do {
         func_02107c74(v2);

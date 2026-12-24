@@ -7,6 +7,7 @@
 #include "code_02099c68.h"
 #include "itcm/code_01ff8058.h"
 #include "code_02002e40.h"
+#include "main/code_020a2428.h"
 #include "code_02005e68.h"
 #include "code_020033f8.h"
 #include "code_0200615c.h"
@@ -1830,6 +1831,10 @@ void func_0201d3f0(struct Unk0200cf88 *a0) {
     func_02025d04(a0);
 }
 
+static inline struct Unk020a2428 *func_0201d370_inline(struct Unk0215a028 *a0) {
+    return (struct Unk020a2428 *) a0->mUnk_c4;
+}
+
 void func_0201d370(struct Unk0200cf88 *a0) {
     s32 v1;
 
@@ -1838,7 +1843,7 @@ void func_0201d370(struct Unk0200cf88 *a0) {
     func_02025538(a0);
     v1 = -1;
     if (data_02159eb4->mUnk_b8 == 0x1d) {
-        v1 = data_02159eb4->mUnk_c4.mUnk_1c;
+        v1 = func_0201d370_inline(data_02159eb4)->mUnk_1c;
     }
     switch (v1) {
         default:

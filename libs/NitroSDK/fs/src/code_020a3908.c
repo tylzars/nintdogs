@@ -369,14 +369,18 @@ void func_020a3d38(void) {
     }
 }
 
+static inline struct Unk020a2428 *func_020a3cac_inline(struct Unk0215a028 *a0) {
+    return (struct Unk020a2428 *) a0->mUnk_c4;
+}
+
 struct Unk020a3cacZ *func_020a3cac(s32 a0) {
-    struct Unk020a3cacY *v1;
+    struct Unk020a2428 *v1;
     struct Unk020a3cacZ *v2;
     s32 v3;
     s32 v4;
     s32 v5;
 
-    v1 = (struct Unk020a3cacY *) (&data_02159eb4->mUnk_c4);
+    v1 = func_020a3cac_inline(data_02159eb4);
     v2 = 0;
     if (a0 != 0x30002) {
         return v2;
@@ -388,7 +392,7 @@ struct Unk020a3cacZ *func_020a3cac(s32 a0) {
         case 0:
             return &v1->mUnk_ec[v1->mUnk_0c];
         case 1:
-            return &(&v1->mUnk_ec[3])[v1->mUnk_10];
+            return &v1->mUnk_11c[v1->mUnk_10];
         case 2:
             v4 = v1->mUnk_0c;
             if (v4 >= 0) {
@@ -396,20 +400,20 @@ struct Unk020a3cacZ *func_020a3cac(s32 a0) {
             }
             v5 = v1->mUnk_10;
             if (v5 >= 0) {
-                v2 = &(&v1->mUnk_ec[3])[v5];
+                v2 = &v1->mUnk_11c[v5];
             }
             return v2;
     }
 }
 
 struct Unk020a3cacZ *func_020a3c68(s32 a0, s32 a1) {
-    struct Unk020a3cacY *v1;
+    struct Unk020a2428 *v1;
     struct Unk020a3cacZ *v2;
 
-    v1 = (struct Unk020a3cacY *) (&data_02159eb4->mUnk_c4);
+    v1 = func_020a3cac_inline(data_02159eb4);
     v2 = 0;
     if (a0 == 0x30002) {
-        v2 = a1 == 0 ? &v1->mUnk_ec[v1->mUnk_0c] : &(&v1->mUnk_ec[3])[v1->mUnk_10];
+        v2 = a1 == 0 ? &v1->mUnk_ec[v1->mUnk_0c] : &v1->mUnk_11c[v1->mUnk_10];
     }
     return v2;
 }

@@ -75,6 +75,10 @@ struct Unk02145f98B data_02144a9c = {0,
                                      (s32(*)()) func_020f0180,
                                      (s32(*)()) func_020f017c};
 
+static inline struct Unk020f05e0 *func_020f01e8_inline(struct Unk0215a028 *a0) {
+    return (struct Unk020f05e0 *) a0->mUnk_c4;
+}
+
 void func_020f01e8(void) {
     s32 v1;
 
@@ -84,7 +88,7 @@ void func_020f01e8(void) {
     for (v1 = 0; v1 < 6; v1++) {
         func_02103240(2, v1 + 7, func_02103268(2, 0xe));
     }
-    data_02159eb4->mUnk_c4.mUnk_94c = 0;
+    func_020f01e8_inline(data_02159eb4)->mUnk_94c = 0;
 }
 
 void func_020f01a8(void) {

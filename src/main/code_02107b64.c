@@ -163,9 +163,9 @@ s32 func_02107e14(struct Unk02107b64 *a0, s16 a1, s16 a2) {
     return v1;
 }
 
-struct Unk020f858c *func_02107d0c(struct Unk02107b64 *a0) {
+s32 func_02107d0c(struct Unk02107b64 *a0) {
     s32 v1;
-    struct Unk020f858c *v2;
+    s32 v2;
     s32 v3;
     void (*v4)();
     void (*v5)();
@@ -199,14 +199,14 @@ struct Unk020f858c *func_02107d0c(struct Unk02107b64 *a0) {
                 if (a0->mUnk_20 < 0) {
                     a0->mUnk_1c = 3;
                     v5 = a0->mUnk_30;
-                    v2 = (struct Unk020f858c *) 1;
+                    v2 = 1;
                     if (v5 != 0) {
                         v5(a0);
                     }
                 }
                 break;
             case 3:
-                a0->mUnk_1c = (s32) v2;
+                a0->mUnk_1c = v2;
                 break;
         }
     }

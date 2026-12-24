@@ -45,15 +45,19 @@
 #include "main/code_02103658.h"
 #include "screen_data_unpack.h"
 
+static inline struct Unk020f4f70 *func_020f9c9c_inline(struct Unk0215a028 *a0) {
+    return (struct Unk020f4f70 *) a0->mUnk_c4;
+}
+
 void func_020f9c9c(void) {
     struct Unk0215a028 *v1;
-    struct Unk020f9c9c *v2;
+    struct Unk020f4f70 *v2;
     struct Unk020f8c2c *v3;
     s32 v4;
     s32 v5;
 
     v1 = data_02159eb4;
-    v2 = &v1->mUnk_c4;
+    v2 = func_020f9c9c_inline(v1);
     v3 = &v2->mUnk_254;
     if (v2->mUnk_240 == 0) {
         return;
@@ -67,16 +71,16 @@ void func_020f9c9c(void) {
             return;
         case 0:
             func_020f877c(0x1b);
-            data_02159eb4->mUnk_1000.mUnk_d0c.mUnk_10 = 0xa;
+            data_02159eb4->mUnk_1d0c.mUnk_10 = 0xa;
             return;
         case 1:
             func_020f877c(0x1f);
-            data_02159eb4->mUnk_1000.mUnk_d0c.mUnk_10 = 0xf;
+            data_02159eb4->mUnk_1d0c.mUnk_10 = 0xf;
             func_020f4b4c();
             return;
         case 2:
             func_020f877c(0x25);
-            data_02159eb4->mUnk_1000.mUnk_d0c.mUnk_10 = 0x14;
+            data_02159eb4->mUnk_1d0c.mUnk_10 = 0x14;
             if ((u32) func_020f8c88() < 4) {
                 func_020f8b70(2);
                 return;

@@ -106,13 +106,13 @@ void func_02104720(struct Unk02104720Z *a0) {
 
 void func_02104688(struct Unk02104720Z *a0) {
     if (func_02107d0c(&a0->mUnk_08) != 0) {
-        data_02159eb4->mUnk_1000.mUnk_d70 = 0;
+        data_02159eb4->mUnk_1d70 = 0;
     }
     if (func_02107d0c(&a0->mUnk_44) != 0) {
-        data_02159eb4->mUnk_1000.mUnk_d70 = 1;
+        data_02159eb4->mUnk_1d70 = 1;
     }
     if (func_02107d0c(&a0->mUnk_80) != 0) {
-        data_02159eb4->mUnk_1000.mUnk_d70 = 2;
+        data_02159eb4->mUnk_1d70 = 2;
     }
     func_02107f2c(&a0->mUnk_bc, 0);
     func_02107f2c(&a0->mUnk_dc, 0);
@@ -174,7 +174,7 @@ void func_02104450(struct Unk02104720Z *a0) {
     v2 = (s16) v5;
     v3 = func_021027bc(2, v1, v2);
     if (v3 < 0) {
-        data_02159eb4->mUnk_1000.mUnk_d70 = -1;
+        data_02159eb4->mUnk_1d70 = -1;
         return;
     }
     switch (v3) {
