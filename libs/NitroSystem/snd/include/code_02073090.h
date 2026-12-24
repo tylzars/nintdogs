@@ -68,10 +68,6 @@ typedef struct NNSSndStrmPlayer {
     /* 150 */ s32 mInitVolume;
     /* 154 */ s32 mVolume;
     /* 158 */ u32 mPlayPosition;
-    /* 15c */ BOOL (*mOpenFunc)(struct NNSSndStrmPlayer *a, u32 b);
-    /* 160 */ u32 (*mCloseFunc)(struct NNSSndStrmPlayer *a);
-    /* 164 */ u32 (*mReadFunc)(struct NNSSndStrmPlayer *a, void *b, u32 c, u32 d);
-    /* 168 */ void (*mStopFunc)(struct NNSSndStrmPlayer *a);
 } NNSSndStrmPlayer;
 
 // A command in a stream thread's mCommandList or in sFreeCommandList: its link and the stream player it belongs to.

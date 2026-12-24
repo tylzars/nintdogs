@@ -141,7 +141,7 @@ void func_02106454(struct Unk02106454X *a0) {
     a0->mUnk_00 = v8;
     a0->mUnk_2f4 = v8;
     a0->mUnk_300 = v8;
-    v9 = &a0->mUnk_0c;
+    v9 = a0->mUnk_0c;
     v10 = 0;
     do {
         v8++;
@@ -202,7 +202,7 @@ void func_02106454(struct Unk02106454X *a0) {
     func_02108154(&a0->mUnk_2d4);
     func_02102c14(2, 9, 1);
     func_02102c14(2, 0xa, 0);
-    func_021063a0((struct Unk021063a0Z *) a0);
+    func_021063a0(a0);
     v26 = 0;
     v27 = a0->mUnk_180;
     v28 = 0;
@@ -259,7 +259,7 @@ void func_02106454(struct Unk02106454X *a0) {
     }
 }
 
-void func_021063a0(struct Unk021063a0Z *a0) {
+void func_021063a0(struct Unk02106454X *a0) {
     s32 v1;
     s32 v2;
     s32 v3;

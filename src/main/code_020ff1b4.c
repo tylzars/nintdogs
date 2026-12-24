@@ -154,7 +154,7 @@ struct Unk02102d24W *func_020ff5e8(s32 a0, s32 a1, s32 a2, NNSG2dBinaryFileHeade
     s32 v11;
     s32 v9;
     s32 v6;
-    s32 v7;
+    u8 *v7;
     struct Unk020ff5e8Z *v8;
     struct Unk020fbe04B *v14;
 
@@ -173,11 +173,11 @@ struct Unk02102d24W *func_020ff5e8(s32 a0, s32 a1, s32 a2, NNSG2dBinaryFileHeade
     data_0215a02c = v5;
     v6 = v5->mUnk_04;
     v4->mUnk_00 = 1;
-    v7 = (s32) GetLayoutObjData(a4);
+    v7 = (u8 *) GetLayoutObjData(a4);
     v4->mUnk_04 = v7 + (((struct Unk02102d24W *) GetLayoutEntryFirstRecord(a4, v6))->mUnk_08 << 7);
     v4->mUnk_08 = a3;
     v4->mUnk_0c = a4;
-    v4->mUnk_10 = (s32) a5->mRawData + (a7 << 5);
+    v4->mUnk_10 = (u8 *) a5->mRawData + (a7 << 5);
     data_0215a02c = v5;
     v8 = GetLayoutEntry(a4, v5->mUnk_04);
     v9 = v8->mUnk_00[2];

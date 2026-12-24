@@ -16,14 +16,14 @@ void func_02066104(void) {
     enum { func_02066104_enum } v3;
 
     MI_StopDma(gAccessState.mUnk_24);
-    v3 = ((struct Unk02066104 *) &gAccessState)->mUnk_18;
-    v2 = (s32) ((struct Unk02066104 *) &gAccessState)->mUnk_1c;
-    v1 = ((struct Unk02066104 *) &gAccessState)->mUnk_20;
+    v3 = ((CARDiCommon *) &gAccessState)->mSrc;
+    v2 = (s32) ((CARDiCommon *) &gAccessState)->mDst;
+    v1 = ((CARDiCommon *) &gAccessState)->mLen;
     v1 -= ROM_READ_PAGE_SIZE;
     v2 += ROM_READ_PAGE_SIZE;
-    ((struct Unk02066104 *) &gAccessState)->mUnk_18 = v3 + ROM_READ_PAGE_SIZE;
-    ((struct Unk02066104 *) &gAccessState)->mUnk_1c = (u8 *) v2;
-    ((struct Unk02066104 *) &gAccessState)->mUnk_20 = v1;
+    ((CARDiCommon *) &gAccessState)->mSrc = v3 + ROM_READ_PAGE_SIZE;
+    ((CARDiCommon *) &gAccessState)->mDst = (u8 *) v2;
+    ((CARDiCommon *) &gAccessState)->mLen = v1;
     if (v1 == 0) {
         OS_DisableIrqMask(CARD_IRQ_MASK);
         OS_ResetRequestIrqMask(CARD_IRQ_MASK);
@@ -64,7 +64,7 @@ s32 func_02065fb0(RomStat *a0) {
         v7 = func_02065fb0_enum;
     }
     if (v7 != 0) {
-        v3 = ((struct Unk02066104 *) v1)->mUnk_20;
+        v3 = ((CARDiCommon *) v1)->mLen;
         if (func_02065fb0_inline(v2, v3) == 0) {
             v6 = 1;
         }

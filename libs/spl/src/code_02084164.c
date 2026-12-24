@@ -58,7 +58,7 @@ void func_02084164(struct Unk02083e9cB *a0, struct Unk02085b48Y *a1) {
         if (v9 == NULL) {
             return;
         }
-        func_02085b48((struct Unk02085b48Y *) &a0->mUnk_08, (struct Unk02081174 *) v9);
+        func_02085b48(&a0->mUnk_08B, (struct Unk02081174 *) v9);
         switch ((u32) (v2->mUnk_00 << 0x1c) >> 0x1c) {
             case 0:
                 v9->mUnk_14.x = v9->mUnk_14.y = v9->mUnk_14.z = 0;

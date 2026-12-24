@@ -51,7 +51,7 @@ void func_02077f5c(NNSG3dResMdl *a0, s32 a1) {
     }
 }
 
-struct Unkov009_0215a47cX *func_02077f34(void *a0, NNSG3dResAnmHeader *a1, void *a2) {
+NNSG3dAnmObj *func_02077f34(void *a0, NNSG3dResAnmHeader *a1, void *a2) {
     return func_0207e334(a0, NNS_G3dAnmObjCalcSizeRequired(a1, a2));
 }
 

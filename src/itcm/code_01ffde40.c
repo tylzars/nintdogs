@@ -254,13 +254,13 @@ void func_01ffdfe4(void *a0) {
 }
 
 struct Unk02159e2c *func_01ffdf78(struct Unk02159e2c *a0) {
-    struct Unk01ffdf78B *v1;
-    struct Unk01ffdf78B *v2;
+    struct Unk01ffdf78 *v1;
+    struct Unk01ffdf78 *v2;
     struct Unk02159e2c *v3;
     struct Unk02159e2c *(*v4)();
     struct Unk02159e2c *(*v5)();
 
-    v1 = (struct Unk01ffdf78B *) a0->mUnk_10;
+    v1 = a0->mUnk_10;
     if (v1 == 0) {
         return a0;
     }

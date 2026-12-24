@@ -20,7 +20,7 @@ void func_ov007_0215b544(void) {}
 
 void func_ov007_0215b2ec(struct Unk020bfe18 *a0) {
     s32 (*v1)();
-    struct Unkov007_0215b2ecZ *v2;
+    struct Unkov007_0215e7e0 *v2;
     s32 v3;
     u16 v7;
     struct Unk02155680 *v10;
@@ -35,7 +35,7 @@ void func_ov007_0215b2ec(struct Unk020bfe18 *a0) {
     if (v1 != 0) {
         v1(a0);
     }
-    v2 = (struct Unkov007_0215b2ecZ *) data_ov007_0215e7e0;
+    v2 = data_ov007_0215e7e0;
     v3 = v2->mUnk_2c;
     switch (v3) {
         default:
@@ -75,11 +75,11 @@ void func_ov007_0215b2ec(struct Unk020bfe18 *a0) {
 void func_ov007_0215b140(struct Unk020bd9bc *a0) {
     s32 v1;
     u32 v2;
-    struct Unkov007_0215b140Y *v3;
+    struct Unkov007_0215e7e0 *v3;
     s32 v4;
     u16 v7;
-    struct Unkov007_0215b140Y *v8;
-    struct Unkov007_0215b140Y *v9;
+    struct Unkov007_0215e7e0 *v8;
+    struct Unkov007_0215e7e0 *v9;
     ParentParameter *v10;
     s32 v11;
     u8 b2[6];
@@ -91,7 +91,7 @@ void func_ov007_0215b140(struct Unk020bd9bc *a0) {
         return;
     }
     v2 = a0->mUnk_0a;
-    v3 = (struct Unkov007_0215b140Y *) data_ov007_0215e7e0;
+    v3 = data_ov007_0215e7e0;
     v4 = a0->mUnk_08;
     if (v3->mUnk_46 > v2) {
         v3->mUnk_46 = v2;
@@ -99,7 +99,7 @@ void func_ov007_0215b140(struct Unk020bd9bc *a0) {
     }
     v7 = func_ov007_0215b140_inline(v4 + 1);
     if (v7 == 0x16) {
-        v9 = (struct Unkov007_0215b140Y *) data_ov007_0215e7e0;
+        v9 = data_ov007_0215e7e0;
         func_020bfa14(v9->mUnk_44, v9->mUnk_00);
         if (data_ov007_0215e7e0->mUnk_48 == 1) {
             v10 = func_020c0834();
@@ -111,7 +111,7 @@ void func_ov007_0215b140(struct Unk020bd9bc *a0) {
     if (v7 == 2) {
         return;
     }
-    v8 = (struct Unkov007_0215b140Y *) data_ov007_0215e7e0;
+    v8 = data_ov007_0215e7e0;
     if (v8->mUnk_34 == 1) {
         return;
     }

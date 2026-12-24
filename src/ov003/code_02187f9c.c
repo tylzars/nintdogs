@@ -338,7 +338,7 @@ void func_ov003_02188258(struct Unk0200cf88 *a0) {
 void func_ov003_0218808c(struct Unk0200cf88 *a0) {
     s32 v1;
     s32 v2;
-    struct Unk020dc250 *v3;
+    struct Unk0203b934_108 *v3;
     void *v4;
     Vec3 *v5;
     Vec3 *v6;
@@ -398,7 +398,7 @@ void func_ov003_0218808c(struct Unk0200cf88 *a0) {
 void func_ov003_02187f9c(struct Unk0200cf88 *a0) {
     s32 v1;
     s32 v2;
-    struct Unk020dc250 *v3;
+    struct Unk0203b934_108 *v3;
     void *v4;
     struct Unkov003_02187f9cZ *v5;
     Vec3 *v6;

@@ -99,7 +99,7 @@ static inline s32 func_02115ea0_inline6(struct Unk02115e58 *a0, s32 x, s32 y, s3
 }
 
 void func_02115ea0(struct Unk02115e58 *a0) {
-    struct Unk020dc250 *v1;
+    struct Unk0203b934_108 *v1;
     struct Unk02116be0 *v2;
     s32 x;
     s32 y;

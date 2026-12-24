@@ -146,7 +146,7 @@ void func_02105c24(struct Unk02106454X *a0) {
                 }
                 break;
             case 1:
-                if (func_02107e14(&a0->mUnk_cc[0], v1, v2) != 0 && a0->mUnk_0c != 0) {
+                if (func_02107e14(&a0->mUnk_cc[0], v1, v2) != 0 && a0->mUnk_0c[0] != 0) {
                     if (func_020a5d54() == 0) {
                         func_020a5bf0();
                         func_020f4d50();
@@ -157,7 +157,7 @@ void func_02105c24(struct Unk02106454X *a0) {
                 }
                 break;
             case 2:
-                if (func_02107e14(&a0->mUnk_cc[1], v1, v2) != 0 && a0->mUnk_10 != 0) {
+                if (func_02107e14(&a0->mUnk_cc[1], v1, v2) != 0 && a0->mUnk_0c[1] != 0) {
                     if (func_020a5d54() == 1) {
                         func_020a5bf0();
                         func_020f4d50();
@@ -168,7 +168,7 @@ void func_02105c24(struct Unk02106454X *a0) {
                 }
                 break;
             case 3:
-                if (func_02107e14(&a0->mUnk_cc[2], v1, v2) != 0 && a0->mUnk_14 != 0) {
+                if (func_02107e14(&a0->mUnk_cc[2], v1, v2) != 0 && a0->mUnk_0c[2] != 0) {
                     if (func_020a5d54() == 2) {
                         func_020a5bf0();
                         func_020f4d50();

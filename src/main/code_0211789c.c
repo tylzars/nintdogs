@@ -179,7 +179,7 @@ static inline s32 func_02117af4_inline2(struct Unk02117e08 *a0) {
 
 void func_02117af4(struct Unk021249c8 *a0) {
     struct Unk02117e08 *v1;
-    struct Unk020dc250 *v2;
+    struct Unk0203b934_108 *v2;
     Vec3 b0;
     Vec3 b12;
     Vec3 b24;
@@ -211,7 +211,7 @@ void func_02117af4(struct Unk021249c8 *a0) {
 
 void func_02117908(struct Unk021249c8 *a0) {
     struct Unk02117e08 *v1;
-    struct Unk020dc250 *v2;
+    struct Unk0203b934_108 *v2;
     s32 v23;
     u16 v24;
     Vec3 b0;

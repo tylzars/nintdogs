@@ -18,36 +18,36 @@
 u8 data_021508c8[12];
 u8 data_021508d4[20];
 
-void func_020735dc(struct Unk021508e8 *a0) {
+void func_020735dc(NNSSndStrmPlayer *a0) {
     LockMutex((OSMutex *) data_021508d4);
-    if (a0->mUnk_10c << 0x1e >> 0x1f != 0) {
-        NNS_SndStrmStop(&a0->mUnk_00);
+    if (a0->mPlayFlag != 0) {
+        NNS_SndStrmStop(&a0->mStream);
     }
-    if (a0->mUnk_10c << 0x1f >> 0x1f != 0) {
-        CancelFile(&a0->mUnk_5c);
+    if (a0->mActiveFlag != 0) {
+        CancelFile(&a0->mFile);
     }
     func_0207353c(a0);
     UnlockMutex((OSMutex *) data_021508d4);
 }
 
-void func_0207353c(struct Unk021508e8 *a0) {
+void func_0207353c(NNSSndStrmPlayer *a0) {
     s32 v1;
     LoadCommand *v2;
     LoadCommand *v4;
     void *v3;
 
-    if (a0->mUnk_10c << 0x1f >> 0x1f == 0) {
+    if (a0->mActiveFlag == 0) {
         return;
     }
-    FreeChannel((NNSSndStrmPlayer *) a0);
-    FS_CloseFile(&a0->mUnk_5c);
+    FreeChannel(a0);
+    FS_CloseFile(&a0->mFile);
     v1 = OS_DisableInterrupts();
     v2 = NNS_FndGetNextListObject((NNSFndList *) data_021508c8, 0);
     if (v2) {
         v3 = data_021508c8;
         do {
             v4 = NNS_FndGetNextListObject(v3, v2);
-            if (v2->mPlayer == (NNSSndStrmPlayer *) a0) {
+            if (v2->mPlayer == a0) {
                 NNS_FndRemoveListObject(v3, v2);
                 FreeCommandBuffer(v2);
             }
@@ -55,5 +55,5 @@ void func_0207353c(struct Unk021508e8 *a0) {
         } while (v4);
     }
     OS_RestoreInterrupts(v1);
-    FreePlayer((NNSSndStrmPlayer *) a0);
+    FreePlayer(a0);
 }

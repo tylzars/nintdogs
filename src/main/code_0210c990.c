@@ -196,7 +196,7 @@ void func_0210cfec(struct Unk021249c8 *a0) {
 }
 
 void func_0210cdb8(struct Unk021249c8 *a0) {
-    struct Unk020dc250 *v1;
+    struct Unk0203b934_108 *v1;
     Vec3 *v2;
     Vec3 *v3;
     struct Unk0203b934_108 *v4;

@@ -65,8 +65,6 @@ s32 func_02088ecc(void);
 #include "data_0212941c.h"
 
 struct Unk02097a2c;
-struct Unk020992dcV;
-struct Unk020992dcW;
 struct Unk02154300;
 struct Unk0215433c;
 struct Unk02154350;
@@ -79,16 +77,6 @@ struct Unk02097a2c {
     /* 6 */ u16 mUnk_06;
     /* 8 */ s32 mUnk_08;
     /* c */ s8 mUnk_0c[5];
-};
-
-struct Unk020992dcW {
-    /* 0 */ s16 mUnk_00;
-    /* 2 */ s8 mUnk_02;
-};
-
-struct Unk020992dcV {
-    /* 0 */ s32 pad_00[3];
-    /* c */ struct Unk020992dcW mUnk_0c;
 };
 
 struct Unk02154300 {

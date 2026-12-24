@@ -560,7 +560,7 @@ void func_0210bcb8(struct Unk021249c8 *a0) {
 void func_0210b9e8(struct Unk021249c8 *a0) {
     s32 v1;
     struct Unk0210c360B *v2;
-    struct Unk020dc250 *v3;
+    struct Unk0203b934_108 *v3;
     struct Unk0210c360B *v4;
     struct Unk0203b934_108 *v5;
     s32 v6;

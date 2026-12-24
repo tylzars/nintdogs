@@ -9,11 +9,6 @@
 #include "main/code_02097cdc.h"
 #include "sound_archive_open_and_lookup.h"
 
-struct Unk020986c8 {
-    /* 0 */ u8 pad_00[0xc];
-    /* c */ s8 mUnk_0c[1];
-};
-
 void func_02098bac(u32 a0, s32 a1, s32 a2) {
     NNSSndArcBankInfo *v1;
     SNDBankData *v2;
@@ -60,7 +55,7 @@ static inline void func_020986c8_inline(void *a0, s32 a1, s32 a2, s32 a3) {
 }
 
 void func_020986c8(void *a0, s32 a1, s32 a2, s32 a3, u32 a4) {
-    struct Unk020986c8 *v1;
+    struct Unk02097a2c *v1;
     u32 v7;
     u8 v8;
     s8 *v12;
@@ -125,7 +120,7 @@ void func_020986c8(void *a0, s32 a1, s32 a2, s32 a3, u32 a4) {
                 v11 += 2;
                 v9 += 2;
             }
-            func_02097a2c((struct Unk02097a2c *) v1, 0, 1, 0x1f40, 0, v10);
+            func_02097a2c(v1, 0, 1, 0x1f40, 0, v10);
             v27 = 0;
             for (v28 = 0; v28 < v10; v28++) {
                 v29 = v1->mUnk_0c[v28];
@@ -143,7 +138,7 @@ void func_020986c8(void *a0, s32 a1, s32 a2, s32 a3, u32 a4) {
                 v36 = 0;
             }
             v10 = 0;
-            v1 = (struct Unk020986c8 *) (v36 + (u32) v35);
+            v1 = (struct Unk02097a2c *) (v36 + (u32) v35);
             if (v22 != 0) {
                 v1->mUnk_0c[v10++] = v25;
                 v11--;
@@ -165,7 +160,7 @@ void func_020986c8(void *a0, s32 a1, s32 a2, s32 a3, u32 a4) {
         return;
     }
     do {
-        func_02097a2c((struct Unk02097a2c *) v1, 0, 1, 0x1f40, 0, v10);
+        func_02097a2c(v1, 0, 1, 0x1f40, 0, v10);
         func_020986c8_inline(v1, a2, a3, v8);
         v8 += 2;
     } while (v8 + a3 * 0x64 < a4);

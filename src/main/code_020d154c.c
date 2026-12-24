@@ -154,7 +154,7 @@ void func_020d1db0(struct Unk020d154c *a0, s32 a1) {
     OwnerInfo b40;
 
     v1 = a0->mUnk_04;
-    v2 = a0->mUnk_10 + v1 * a1;
+    v2 = a0->mUnk_10[0] + v1 * a1;
     b0 = 0;
     MIi_CpuClear16(b0, v2, v1);
     v30 = v2 + v1 - 8;
@@ -276,7 +276,7 @@ void func_020d1cdc(struct Unk020d154c *a0, s32 a1, s32 a2) {
     struct Unk020d1cdcZ *v3;
 
     v1 = a0->mUnk_04;
-    v2 = (u8 *) a0->mUnk_10 + v1 * a1;
+    v2 = (u8 *) a0->mUnk_10[0] + v1 * a1;
     v3 = (struct Unk020d1cdcZ *) (v2 + v1) - 1;
     if ((v3->mUnk_06 & 1) == 0) {
         return;
@@ -328,7 +328,7 @@ void func_020d1bd4(s32 a0, s32 a1, s32 a2, s32 a3) {
         v5->mUnk_6ae = v5->mUnk_6ae | 1;
     }
     v10 = func_020d28d8(a0, v1);
-    if (!v10->mUnk_10) {
+    if (!v10->mUnk_10[0]) {
         return;
     }
     func_020d1cdc(v10, v2, v3);
@@ -412,8 +412,8 @@ struct Unk020d154c *func_020d18ac(struct Unk020d154c *a0, s32 a1, s32 a2) {
 
     v1 = a0->mUnk_04;
     v2 = v1 * a1;
-    v3 = a0->mUnk_10 + v2;
-    v5 = a0->mUnk_14 + v2;
+    v3 = a0->mUnk_10[0] + v2;
+    v5 = a0->mUnk_10[1] + v2;
     v4 = v3 + v1 - 8;
     v6 = func_020d18ac_enum;
     if (a2 != 0) {
@@ -451,13 +451,13 @@ s32 func_020d17a8(struct Unk020d154c *a0, s32 *a1, s32 a2, s32 a3) {
     a0->mUnk_04 = v1->mUnk_04;
     a0->mUnk_08 = a3;
     a0->mUnk_0c = a1;
-    a0->mUnk_10 = v4;
-    a0->mUnk_14 = v4 + v2;
-    func_020659e4(a3, a0->mUnk_10, v2, v5, v5, 1);
+    a0->mUnk_10[0] = v4;
+    a0->mUnk_10[1] = v4 + v2;
+    func_020659e4(a3, a0->mUnk_10[0], v2, v5, v5, 1);
     func_02065820();
     v6 = 0;
     v7 = func_020651dc();
-    func_020659e4(a3 + 0x20000, a0->mUnk_14, v2, v6, v6, 1);
+    func_020659e4(a3 + 0x20000, a0->mUnk_10[1], v2, v6, v6, 1);
     func_02065820();
     v8 = func_020651dc();
     if (v7 != 0 || v8 != 0) {
@@ -488,8 +488,8 @@ s32 func_020d154c(struct Unk020d154c *a0) {
         v14 = 0;
         v16 = 0;
         v15 = a0->mUnk_04 * v1;
-        v17 = (u8 *) a0->mUnk_10 + v15;
-        v19 = (u8 *) a0->mUnk_14 + v15;
+        v17 = (u8 *) a0->mUnk_10[0] + v15;
+        v19 = (u8 *) a0->mUnk_10[1] + v15;
         v20 = (struct Unk020d1cdcZ *) (v17 + v4);
         v23 = 0;
         v22 = 0;

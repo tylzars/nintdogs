@@ -51,7 +51,7 @@ void func_020d087c(s32 a0, s32 a1, s32 a2) {
     struct Unk020d154c *v1;
 
     v1 = func_020d28d8(a0, a1);
-    if (v1->mUnk_10 != 0) {
+    if (v1->mUnk_10[0] != 0) {
         func_020d19c4(v1, a2, 1);
     }
 }
@@ -60,7 +60,7 @@ void func_020d084c(s32 a0, s32 a1, s32 a2) {
     struct Unk020d154c *v1;
 
     v1 = func_020d28d8(a0, a1);
-    if (v1->mUnk_10 != 0) {
+    if (v1->mUnk_10[0] != 0) {
         func_020d19c4(v1, a2, 0);
     }
 }

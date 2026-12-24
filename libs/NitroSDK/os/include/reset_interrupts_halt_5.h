@@ -8,9 +8,9 @@ typedef struct OwnerInfo {
     /* 01 */ u8 mFavoriteColor;
     /* 02 */ u8 mBirthdayMonth;
     /* 03 */ u8 mBirthdayDay;
-    /* 04 */ u8 mNickName[0x14];
+    /* 04 */ u16 mNickName[10];
     /* 18 */ u16 mNickNameLength;
-    /* 1a */ u8 mComment[0x34];
+    /* 1a */ u16 mComment[26];
     /* 4e */ u16 mCommentLength;
 } OwnerInfo;
 

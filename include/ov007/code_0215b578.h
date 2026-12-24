@@ -8,24 +8,11 @@ struct Unk020c1388Z;
 struct Unk020c0278;
 struct Unk020c046c;
 struct Unk020c056c;
-struct Unkov007_0215b578Z;
 struct Unkov007_0215bf84;
 struct Unkov007_0215c54cB;
 struct Unkov007_0215e370;
 struct Unkov007_0215e7e0;
 struct Unkov007_0215e7fcB;
-
-struct Unkov007_0215b578Z {
-    /* 00 */ s32 pad_00[11];
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ u16 mUnk_30;
-    /* 32 */ u16 mUnk_32;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 pad_38[3];
-    /* 44 */ u16 mUnk_44;
-    /* 46 */ u16 mUnk_46;
-    /* 48 */ s32 mUnk_48;
-};
 
 struct Unkov007_0215c54cB {
     /* 0 */ s32 mUnk_00;

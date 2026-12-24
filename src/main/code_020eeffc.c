@@ -323,12 +323,3 @@ void func_020eeffc(s32 *a0) {
 }
 
 enum func_020eefc0_inline_enum { func_020eefc0_inline_enum_0, func_020eefc0_inline_enum_1 };
-
-struct Unk020ee564C {
-    /* 000 */ u8 pad_00[0x8];
-    /* 008 */ struct Unk020fbde0 *mUnk_08;
-    /* 00c */ void *mUnk_0c;
-    /* 010 */ u8 pad_10[0x38];
-    /* 048 */ struct Unk020ee564B mUnk_48[18];
-    /* 288 */ u8 pad_288[0xc];
-};

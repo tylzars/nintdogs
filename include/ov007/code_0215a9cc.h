@@ -10,34 +10,6 @@ struct Unk020be218;
 struct Unk020bfbe8;
 struct Unk020bfe18;
 struct Unk020c0410;
-struct Unkov007_0215b140Y;
-struct Unkov007_0215b2ecZ;
-
-struct Unkov007_0215b140Y {
-    /* 00 */ u8 *mUnk_00;
-    /* 04 */ s32 pad_04[11];
-    /* 30 */ u16 mUnk_30;
-    /* 32 */ u16 mUnk_32;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 pad_38[3];
-    /* 44 */ u16 mUnk_44;
-    /* 46 */ u16 mUnk_46;
-    /* 48 */ s32 mUnk_48;
-};
-
-struct Unkov007_0215b2ecZ {
-    /* 00 */ s32 pad_00[6];
-    /* 18 */ s32 (*mUnk_18)();
-    /* 1c */ s32 pad_1c[4];
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ u16 mUnk_30;
-    /* 32 */ u16 mUnk_32;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 pad_38[3];
-    /* 44 */ u16 mUnk_44;
-    /* 46 */ u16 mUnk_46;
-    /* 48 */ s32 mUnk_48;
-};
 
 void func_ov007_0215b140(struct Unk020bd9bc *a0);
 

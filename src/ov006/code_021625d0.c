@@ -50,7 +50,7 @@ void func_ov006_0216278c(struct Unk0200cf88 *a0) {
 }
 
 void func_ov006_02162744(struct Unkov006_02160774_109 *a0) {
-    func_020ca530((struct Unk020ca530 *) a0, 0xff);
+    func_020ca530(a0, 0xff);
     a0->mUnk_28 = 0;
     func_020ca4b0((struct Unk021249c8 *) a0, func_ov006_02162718);
     func_020ca4f4(&data_ov006_02164260->mUnk_04, (struct Unk021249c8 *) a0);

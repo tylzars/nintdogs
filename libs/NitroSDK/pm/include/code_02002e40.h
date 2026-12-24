@@ -136,8 +136,6 @@ s32 MIi_CpuClearFast(s32 a0, void *a1, s32 a2);
 
 struct RectTable;
 struct Unk020cb9f8;
-struct Unk020ff5e8Y;
-struct Unk02102c34X;
 struct Unk020fbde0;
 struct Unk020cb9f8B;
 struct Unk02003798;
@@ -158,7 +156,6 @@ struct Unk020ed370;
 struct Unk020edfdc;
 struct Unk020edfdcC;
 struct Unk020ee564;
-struct Unk020ee564B;
 struct Unk020eeac4;
 struct Unk020eeac4B;
 struct Unk020f1e64;
@@ -388,10 +385,11 @@ struct Unk020ee564 {
     /* 10 */ s32 mUnk_10;
 };
 
-struct Unk020ee564B {
+struct Unk020ff5e8Y {
     /* 00 */ s32 mUnk_00;
     /* 04 */ void *mUnk_04;
-    /* 08 */ u8 pad_08[0x8];
+    /* 08 */ NNSG2dBinaryFileHeader *mUnk_08;
+    /* 0c */ Unk02085d14 *mUnk_0c;
     /* 10 */ void *mUnk_10;
     /* 14 */ s32 mUnk_14;
     /* 18 */ s32 mUnk_18;
@@ -440,12 +438,12 @@ struct Unk020edfdc {
     /* 048 */ u8 pad_48[0x24c];
     /* 294 */ struct Unk020ee564 mUnk_294;
     /* 2a8 */ u8 pad_2a8[0x34];
-    /* 2dc */ struct Unk020ee564B mUnk_2dc;
+    /* 2dc */ struct Unk020ff5e8Y mUnk_2dc;
     /* 2fc */ u8 pad_2fc[0x22c];
     /* 528 */ struct Unk02104164 mUnk_528;
     /* 568 */ s32 mUnk_568;
     /* 56c */ u8 pad_56c[0x4];
-    /* 570 */ struct Unk020ee564B mUnk_570;
+    /* 570 */ struct Unk020ff5e8Y mUnk_570;
     /* 590 */ u8 pad_590[0x22c];
     /* 7bc */ struct Unk020edfdcC mUnk_7bc;
 };
@@ -848,17 +846,6 @@ struct Unk0215a008 {
     /* 194 */ u8 pad_194[0x4];
     /* 198 */ s32 mUnk_198;
     /* 19c */ s32 mUnk_19c;
-};
-
-struct Unk020ff5e8Y {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ NNSG2dBinaryFileHeader *mUnk_08;
-    /* 0c */ Unk02085d14 *mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
 };
 
 struct Unk02102c34X {

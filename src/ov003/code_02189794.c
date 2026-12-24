@@ -235,7 +235,7 @@ void func_ov003_02189adc(struct Unk0200cf88 *a0) {
 void func_ov003_02189794(struct Unk0200cf88 *a0) {
     s32 v1;
     s32 v2;
-    struct Unk020dc250 *v3;
+    struct Unk0203b934_108 *v3;
     Vec3 *v4;
     Vec3 *v5;
     Vec3 *v6;

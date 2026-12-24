@@ -280,7 +280,6 @@ extern s32 (*data_021384f8[])();
 #include "code_0200658c.h"
 
 struct Unk02008d74C;
-struct Unk0203b934_108;
 struct Unk020b8774B;
 struct Unk02081174;
 struct Unk02081b5cW;
@@ -700,7 +699,6 @@ struct Unk0200c0d8;
 struct Unk0200c0ec;
 struct Unk0200c360;
 struct Unk0200c488;
-struct Unk020dc250;
 struct Unk02041bfc;
 struct Unk0204386cB;
 struct Unk0204386cC;
@@ -1252,7 +1250,8 @@ struct Unk0214da7c {
 struct Unk020208f4K {
     /* 00 */ u16 mUnk_00;
     /* 02 */ u16 mUnk_02;
-    /* 04 */ u8 pad_04[0x4];
+    /* 04 */ u16 mUnk_04;
+    /* 06 */ u8 pad_06[0x2];
     /* 08 */ u8 mUnk_08;
     /* 09 */ u8 mUnk_09;
     /* 0a */ u8 mUnk_0a;
@@ -1403,7 +1402,7 @@ struct Unk0214da84 {
     /* 0048 */ struct Unk020c7c48W *mUnk_48[3];
     /* 0054 */ struct Unk0200cf88 *mUnk_54[3];
     /* 0060 */ void *mUnk_60;
-    /* 0064 */ struct Unk020dc250 *mUnk_64;
+    /* 0064 */ struct Unk0203b934_108 *mUnk_64;
     /* 0068 */ Vec3 mUnk_68;
     /* 0074 */ Vec3 mUnk_74;
     /* 0080 */ s32 mUnk_80;
@@ -1534,7 +1533,11 @@ struct Unk0215a070 {
     /* 26 */ u16 mUnk_26;
     /* 28 */ u16 mUnk_28;
     /* 2a */ u16 mUnk_2a;
-    /* 2c */ s32 mUnk_2c;
+    /* 2c */ u32 mUnk_2c_0 : 6;
+    /* 2c */ u32 mUnk_2c_6 : 6;
+    /* 2d */ u32 mUnk_2d_4 : 6;
+    /* 2e */ u32 mUnk_2e_2 : 6;
+    /* 2f */ u32 mUnk_2f_0 : 8;
     /* 30 */ s32 mUnk_30;
     /* 34 */ struct Unk02081174 *mUnk_34;
     /* 38 */ MtxFx43 *mUnk_38;

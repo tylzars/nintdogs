@@ -392,7 +392,7 @@ void func_ov005_02164d60(struct Unk021249c8 *a0) {
     b12.y = 0;
     func_02027658(v2, &b24);
     func_01ff832c(((s64) data_ov005_02165f7c * func_02028120(v2) + 0x800) >> 12, &b12, &b24, &b0);
-    func_020dc4bc((struct Unk020dc4bc *) func_02044980(0), &a0->mUnk_b0.mUnk_0c, &b0, &b12);
+    func_020dc4bc(func_02044980(0), &a0->mUnk_b0.mUnk_0c, &b0, &b12);
     v5 = func_01ffdb08(func_ov005_02164d60_inline(a0)->mUnk_00);
     v6 = a0->mUnk_8c.mUnk_08;
     if (v6 == 0x3f) {

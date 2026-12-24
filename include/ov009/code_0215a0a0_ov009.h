@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "code_020742bc.h"
 #include "graphic_resource_unpack.h"
 #include "code_02006fd8.h"
 #include "code_02007de4.h"
@@ -15,7 +16,6 @@ struct Unkov009_0215a360;
 struct Unkov009_0215a47cS;
 struct Unkov009_0215a47cT;
 struct Unkov009_0215a47cU;
-struct Unkov009_0215a47cX;
 struct Unkov009_0215a47cY;
 struct Unkov009_0215a930;
 
@@ -91,9 +91,9 @@ struct Unkov009_0215a47cU {
     /* 78 */ u16 mUnk_78;
     /* 7a */ u8 pad_7a[0x2];
     /* 7c */ u8 mUnk_7c[0x54];
-    /* d0 */ struct Unkov009_0215a47cX *mUnk_d0[3];
+    /* d0 */ NNSG3dAnmObj *mUnk_d0[3];
     /* dc */ void *mUnk_dc[3];
-    /* e8 */ struct Unkov009_0215a47cX *mUnk_e8;
+    /* e8 */ NNSG3dAnmObj *mUnk_e8;
     /* ec */ void *mUnk_ec;
     /* f0 */ u16 mUnk_f0;
     /* f2 */ u16 mUnk_f2;
@@ -105,15 +105,6 @@ struct Unkov009_0215a47cU {
 struct Unkov009_0215a14cX {
     /* 0 */ u8 pad_00[0x4];
     /* 4 */ u16 mUnk_04;
-};
-
-struct Unkov009_0215a47cX {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 pad_04[0x4];
-    /* 08 */ struct Unkov009_0215a14cX *mUnk_08;
-    /* 0c */ u8 pad_0c[0xd];
-    /* 19 */ u8 mUnk_19;
-    /* 1a */ u16 mUnk_1a[1];
 };
 
 struct Unkov009_0215a47cY {

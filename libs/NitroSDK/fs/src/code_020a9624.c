@@ -38,7 +38,7 @@ void func_020a99c0(s32 a0, Vec3 *a1, Vec3 *a2, Vec3 *a3, Vec3 *a4) {
     a2->z = -a2->z;
 }
 
-void func_020a9968(struct Unk020dc250 *a0, s32 *a1, s32 *a2) {
+void func_020a9968(struct Unk0203b934_108 *a0, s32 *a1, s32 *a2) {
     struct Unk0203b934_108 *v1;
     s32 v2;
     s32 v3;
@@ -101,7 +101,7 @@ static inline void func_020a9734_inline2(Vec3 *a3) {
     a3->z = 0;
 }
 
-void func_020a9734(struct Unk020dc250 *a0, void *a1, s32 a2, s32 a3, s32 a4, struct Unk0206ab00 *a5) {
+void func_020a9734(struct Unk0203b934_108 *a0, void *a1, s32 a2, s32 a3, s32 a4, struct Unk0206ab00 *a5) {
     struct Unk020a9734Z *v1;
     Vec3 *v2;
     s32 v6;

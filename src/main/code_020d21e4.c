@@ -249,11 +249,11 @@ void func_020d29f4(s32 *a0, s32 a1, s32 a2) {
 }
 
 void *func_020d29e4(struct Unk020d154c *a0, s32 a1) {
-    return a0->mUnk_10 + a0->mUnk_04 * a1;
+    return a0->mUnk_10[0] + a0->mUnk_04 * a1;
 }
 
 void *func_020d29d4(struct Unk020d154c *a0, s32 a1) {
-    return a0->mUnk_14 + a0->mUnk_04 * a1;
+    return a0->mUnk_10[1] + a0->mUnk_04 * a1;
 }
 
 struct Unk020d154c *func_020d28d8(s32 a0, s32 a1) {
@@ -262,25 +262,25 @@ struct Unk020d154c *func_020d28d8(s32 a0, s32 a1) {
     v1 = 0;
     switch (a0) {
         case 1:
-            v1 = (struct Unk020d154c *) &data_02159e38->mUnk_143c[a1];
+            v1 = &data_02159e38->mUnk_143c[a1];
             break;
         case 2:
-            v1 = (struct Unk020d154c *) &(&data_02159e38->mUnk_143c[3])[a1];
+            v1 = &(&data_02159e38->mUnk_143c[3])[a1];
             break;
         case 0:
-            v1 = (struct Unk020d154c *) &data_02159e38->mUnk_140c;
+            v1 = &data_02159e38->mUnk_140c;
             break;
         case 6:
-            v1 = (struct Unk020d154c *) &data_02159e38->pad_1420[1];
+            v1 = &data_02159e38->mUnk_1424;
             break;
         case 3:
-            v1 = (struct Unk020d154c *) &data_02159e38->mUnk_14cc;
+            v1 = &data_02159e38->mUnk_14cc;
             break;
         case 4:
-            v1 = (struct Unk020d154c *) &data_02159e38->mUnk_14e4[a1];
+            v1 = &data_02159e38->mUnk_14e4[a1];
             break;
         case 5:
-            v1 = (struct Unk020d154c *) &data_02159e38->mUnk_155c[a1];
+            v1 = &data_02159e38->mUnk_155c[a1];
             break;
     }
     return v1;
@@ -468,17 +468,17 @@ void func_020d21e4(struct Unk020d21e4 *a0) {
     s32 v5;
     u16 v6;
     s32 v7;
-    struct Unk020d21e4Z *v8;
+    OwnerInfo *v8;
     s32 v9;
     s16 v10;
     s32 v11;
-    struct Unk020d21e4Z *v12;
+    OwnerInfo *v12;
     s32 v13;
     struct Unk020d21e4Y b0;
     struct Unk020d0668 b8;
-    struct Unk020d21e4Z b16;
+    OwnerInfo b16;
 
-    OS_GetOwnerInfo((OwnerInfo *) &b16);
+    OS_GetOwnerInfo(&b16);
     OS_GetMacAddress(&b0);
     v1 = data_0214d750;
     v2 = &v1->mUnk_1c;
@@ -502,30 +502,30 @@ void func_020d21e4(struct Unk020d21e4 *a0) {
     a0->mUnk_05 = v6;
     a0->mUnk_06 = b0.mUnk_01;
     a0->mUnk_07 = b0.mUnk_00;
-    v7 = b16.mUnk_18;
+    v7 = b16.mNickNameLength;
     if (v7 > 0) {
         v8 = &b16;
         do {
             if (v4 < 0xa) {
-                a0->mUnk_0c[v4] = v8->mUnk_04[v4];
+                a0->mUnk_0c[v4] = v8->mNickName[v4];
             }
             v4++;
-            v9 = b16.mUnk_18;
+            v9 = b16.mNickNameLength;
         } while (v4 < v9);
     }
     v10 = 0;
-    v11 = b16.mUnk_4e;
+    v11 = b16.mCommentLength;
     if (v11 > 0) {
         v12 = &b16;
         do {
             if (v10 < 0x1a) {
-                a0->mUnk_22[v10] = v12->mUnk_1a[v10];
+                a0->mUnk_22[v10] = v12->mComment[v10];
             }
             v10++;
-            v13 = b16.mUnk_4e;
+            v13 = b16.mCommentLength;
         } while (v10 < v13);
     }
     a0->mUnk_58 = 0;
-    a0->mUnk_5a = b16.mUnk_02;
-    a0->mUnk_5b = b16.mUnk_03;
+    a0->mUnk_5a = b16.mBirthdayMonth;
+    a0->mUnk_5b = b16.mBirthdayDay;
 }

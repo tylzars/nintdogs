@@ -40,14 +40,6 @@ struct Unk0214ec20 {
     /* 1e0 */ u8 mUnk_1e0[0x400];
 };
 
-struct Unk02066104 {
-    /* 00 */ u8 pad_00[0x18];
-    /* 18 */ u32 mUnk_18;
-    /* 1c */ u8 *mUnk_1c;
-    /* 20 */ u32 mUnk_20;
-    /* 24 */ u32 mUnk_24;
-};
-
 u32 OS_DisableInterrupts(void);
 u32 OS_RestoreInterrupts(u32 a0);
 extern s32 data_0214ea60;

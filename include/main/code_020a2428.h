@@ -51,8 +51,7 @@ struct Unk020d154c {
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 *mUnk_0c;
-    /* 10 */ void *mUnk_10;
-    /* 14 */ void *mUnk_14;
+    /* 10 */ void *mUnk_10[2];
 };
 
 void func_020a2428(struct Unk020a2428 *a0, s32 a1);

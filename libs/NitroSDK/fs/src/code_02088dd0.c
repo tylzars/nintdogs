@@ -403,7 +403,7 @@ void func_02088fdc(s32 a0) {
 
     v1 = data_02154228;
     v1->mUnk_4e30 = 1;
-    func_020992dc(data_021542fc, (struct Unk020992dcV *) v1, a0, data_02154350.mUnk_32 + 0x100);
+    func_020992dc(data_021542fc, v1, a0, data_02154350.mUnk_32 + 0x100);
     func_0208ca4c(a0);
     data_0215422c.mUnk_28 = 1;
     data_0215422c.mUnk_2c = 1;

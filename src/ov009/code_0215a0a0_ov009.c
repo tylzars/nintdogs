@@ -164,7 +164,7 @@ s32 func_ov009_0215a47c(void) {
     NNSG3dResMdl *v7;
     void *v9;
     void *v10;
-    struct Unkov009_0215a47cX *v12;
+    NNSG3dAnmObj *v12;
     s32 v11;
     s32 v13;
     s32 v14;
@@ -232,10 +232,10 @@ s32 func_ov009_0215a47c(void) {
     v10 = 0;
     do {
         data_ov009_0215ad80->mUnk_d0[v8] = func_02077f34(v9, data_ov009_0215ad80->mUnk_dc[0], v7);
-        NNS_G3dAnmObjInit((NNSG3dAnmObj *) data_ov009_0215ad80->mUnk_d0[v8], data_ov009_0215ad80->mUnk_dc[v8], v7, v10);
+        NNS_G3dAnmObjInit(data_ov009_0215ad80->mUnk_d0[v8], data_ov009_0215ad80->mUnk_dc[v8], v7, v10);
         v11 = 0;
         v12 = data_ov009_0215ad80->mUnk_d0[v8];
-        v13 = v12->mUnk_19;
+        v13 = v12->mNumMapData;
         if (v13 > 0) {
             do {
                 v14 = v11 - 0xa;
@@ -249,7 +249,7 @@ s32 func_ov009_0215a47c(void) {
                     case 6:
                     case 7:
                         if (v8 != 2) {
-                            v12->mUnk_1a[v11] = v12->mUnk_1a[v11] & ~0x100;
+                            v12->mMapData[v11] = v12->mMapData[v11] & ~0x100;
                         }
                         break;
                     case 8:
@@ -265,28 +265,28 @@ s32 func_ov009_0215a47c(void) {
                     case 0x12:
                     case 0x13:
                         if (v8 != 1) {
-                            v12->mUnk_1a[v11] = v12->mUnk_1a[v11] & ~0x100;
+                            v12->mMapData[v11] = v12->mMapData[v11] & ~0x100;
                         }
                         break;
                     default:
                         if (v8 != 0) {
-                            v12->mUnk_1a[v11] = v12->mUnk_1a[v11] & ~0x100;
+                            v12->mMapData[v11] = v12->mMapData[v11] & ~0x100;
                         }
                         break;
                 }
                 v11++;
-                v15 = v12->mUnk_19;
+                v15 = v12->mNumMapData;
             } while (v11 < v15);
         }
         v16 = data_ov009_0215ad80;
-        NNS_G3dRenderObjAddAnmObj((NNSG3dRenderObj *) v16->mUnk_7c, (NNSG3dAnmObj *) v16->mUnk_d0[v8]);
+        NNS_G3dRenderObjAddAnmObj((NNSG3dRenderObj *) v16->mUnk_7c, v16->mUnk_d0[v8]);
         v8++;
     } while (v8 < 3);
     data_ov009_0215ad80->mUnk_e8 = func_02077f34(b20, data_ov009_0215ad80->mUnk_ec, v7);
     v17 = data_ov009_0215ad80;
-    NNS_G3dAnmObjInit((NNSG3dAnmObj *) v17->mUnk_e8, v17->mUnk_ec, v7, NNS_G3dGetTex((NNSG3dResFileHeader *) v19));
+    NNS_G3dAnmObjInit(v17->mUnk_e8, v17->mUnk_ec, v7, NNS_G3dGetTex((NNSG3dResFileHeader *) v19));
     v18 = data_ov009_0215ad80;
-    NNS_G3dRenderObjAddAnmObj((NNSG3dRenderObj *) v18->mUnk_7c, (NNSG3dAnmObj *) v18->mUnk_e8);
+    NNS_G3dRenderObjAddAnmObj((NNSG3dRenderObj *) v18->mUnk_7c, v18->mUnk_e8);
     GX_LoadBGPltt(data_ov009_0215ad80->mUnk_f8->mRawData, 0, 0x200);
     func_0206b4ac(data_ov009_0215ad80->mUnk_f4->mUnk_14, 0, 0x8000);
     func_0206b7ec(data_ov009_0215ad80->mUnk_fc, 0, 0x800);
@@ -346,6 +346,10 @@ static inline void func_ov009_0215a14c_inline3(Vec3 *a0) {
     v1->z = 0;
 }
 
+static inline s32 func_ov009_0215a14c_inline5(struct Unkov009_0215a14cX *a0) {
+    return a0->mUnk_04;
+}
+
 static inline void func_ov009_0215a14c_inline4(void) {
     u16 j;
 
@@ -373,14 +377,16 @@ void func_ov009_0215a14c(void) {
     data_ov009_0215ad80->mUnk_f0 += 0x200;
     data_ov009_0215ad80->mUnk_f2 += 0x400;
     for (i = 0; i < 3; i++) {
-        data_ov009_0215ad80->mUnk_d0[i]->mUnk_00 += 0x1000;
-        if (data_ov009_0215ad80->mUnk_d0[i]->mUnk_00 >= data_ov009_0215ad80->mUnk_d0[i]->mUnk_08->mUnk_04 << 12) {
-            data_ov009_0215ad80->mUnk_d0[i]->mUnk_00 = 0;
+        data_ov009_0215ad80->mUnk_d0[i]->mFrame += 0x1000;
+        if (data_ov009_0215ad80->mUnk_d0[i]->mFrame >=
+            func_ov009_0215a14c_inline5(data_ov009_0215ad80->mUnk_d0[i]->mResAnm) << 12) {
+            data_ov009_0215ad80->mUnk_d0[i]->mFrame = 0;
         }
     }
-    data_ov009_0215ad80->mUnk_e8->mUnk_00 += 0x1000;
-    if (data_ov009_0215ad80->mUnk_e8->mUnk_00 >= data_ov009_0215ad80->mUnk_e8->mUnk_08->mUnk_04 << 12) {
-        data_ov009_0215ad80->mUnk_e8->mUnk_00 = 0;
+    data_ov009_0215ad80->mUnk_e8->mFrame += 0x1000;
+    if (data_ov009_0215ad80->mUnk_e8->mFrame >= func_ov009_0215a14c_inline5(data_ov009_0215ad80->mUnk_e8->mResAnm)
+                                                    << 12) {
+        data_ov009_0215ad80->mUnk_e8->mFrame = 0;
     }
     func_ov009_0215a14c_inline3(&b16);
     {

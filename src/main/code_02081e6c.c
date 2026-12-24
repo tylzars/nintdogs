@@ -14,7 +14,7 @@
 #include "code_02085a98.h"
 #include "code_02084164.h"
 
-void func_02081e6c(struct Unk02081e6cZ *a0, struct Unk02083e9cB *a1, s32 a2) {
+void func_02081e6c(struct Unk0215a070 *a0, struct Unk02083e9cB *a1, s32 a2) {
     struct Unk02081e6cX *v20;
     struct Unk02081e6c_111 *v1;
     struct Unk02082690Z *v2;

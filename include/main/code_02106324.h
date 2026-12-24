@@ -2,13 +2,6 @@
 
 #include "types.h"
 
-struct Unk021063a0Z;
-
-struct Unk021063a0Z {
-    /* 0 */ s32 pad_00[3];
-    /* c */ s32 mUnk_0c[1];
-};
-
 extern u16 data_02146e54[2];
 extern u16 data_02146e5c[2];
 extern u16 data_02146e60[2];
@@ -19,13 +12,13 @@ extern u16 data_02146e98[6];
 extern u16 data_02146ea4[6];
 
 void func_02106324(s32 a0);
-void func_021063a0(struct Unk021063a0Z *a0);
+struct Unk02106454X;
+void func_021063a0(struct Unk02106454X *a0);
 
 #include "code_02002e40.h"
 #include "code_02005e68.h"
 #include "code_020033f8.h"
 
-struct Unk02106454X;
 struct Unk02106454Y;
 struct Unk02107b64;
 struct Unk02145f98B;
@@ -39,9 +32,7 @@ struct Unk02106454Y {
 struct Unk02106454X {
     /* 0000 */ s32 mUnk_00;
     /* 0004 */ s32 pad_04[2];
-    /* 000c */ s32 mUnk_0c;
-    /* 0010 */ s32 mUnk_10;
-    /* 0014 */ s32 mUnk_14;
+    /* 000c */ s32 mUnk_0c[3];
     /* 0018 */ struct Unk02107b64 mUnk_18;
     /* 0054 */ struct Unk02107b64 mUnk_54;
     /* 0090 */ struct Unk02107b64 mUnk_90;

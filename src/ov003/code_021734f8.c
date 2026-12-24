@@ -2444,7 +2444,7 @@ void func_ov003_02176ce8(struct Unk0200cf88 *a0) {
     }
     v2 = func_02035450(a0, 0x46);
     func_020447ac(&b32);
-    func_020dc4bc((struct Unk020dc4bc *) data_0214da80, &a0->mUnk_26c, &a0->mUnk_2dc, &b32);
+    func_020dc4bc(data_0214da80, &a0->mUnk_26c, &a0->mUnk_2dc, &b32);
     v3 = &a0->mUnk_26c;
     a0->mUnk_278 = *v3;
     a0->mUnk_3b4 = *v3;
@@ -2491,7 +2491,7 @@ void func_ov003_02176ac4(struct Unk0200cf88 *a0) {
     }
     v2 = func_02035450(a0, 0x30);
     func_020447ac(&b32);
-    func_020dc4bc((struct Unk020dc4bc *) data_0214da80, &a0->mUnk_26c, &a0->mUnk_2dc, &b32);
+    func_020dc4bc(data_0214da80, &a0->mUnk_26c, &a0->mUnk_2dc, &b32);
     v3 = &a0->mUnk_26c;
     a0->mUnk_278 = *v3;
     a0->mUnk_3b4 = *v3;
@@ -3227,8 +3227,8 @@ s32 func_ov003_021747b4(struct Unk0200cf88 *a0) {
     v8.y = 0x10000;
     v8.z = 0;
     func_01ff832c(-0x1000, &v2, &v8, &v8);
-    func_020dc4bc((struct Unk020dc4bc *) data_0214da80, &v1, &v6, &v8);
-    func_020dc4bc((struct Unk020dc4bc *) data_0214da80, &a0->mUnk_3b4, &v7, &v8);
+    func_020dc4bc(data_0214da80, &v1, &v6, &v8);
+    func_020dc4bc(data_0214da80, &a0->mUnk_3b4, &v7, &v8);
     func_01ff832c(MUL_FIXED12_ROUNDED_S64(func_02028120(a0), -0x3800), &v4, &v1, &v1);
     func_01ff832c((s32) (((1 - (s64) func_02028120(a0)) * 0x800) >> 12), &v2, &v1, &v1);
     func_01ff832c(MUL_FIXED12_ROUNDED_S64(func_02028120(a0), 0xf000), &v4, &a0->mUnk_3b4, &a0->mUnk_3b4);

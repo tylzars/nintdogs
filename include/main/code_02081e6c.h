@@ -6,7 +6,6 @@ struct Unk02083e9cB;
 #include "code_02006fd8.h"
 #include "code_02007de4.h"
 
-struct Unk02081e6cZ;
 struct Unk02081e6c_113;
 struct Unk02081e6c_114;
 struct Unk02083e9c;
@@ -91,4 +90,4 @@ struct Unk0208546cD {
     /* 8 */ u16 mUnk_08;
 };
 
-void func_02081e6c(struct Unk02081e6cZ *a0, struct Unk02083e9cB *a1, s32 a2);
+void func_02081e6c(struct Unk0215a070 *a0, struct Unk02083e9cB *a1, s32 a2);

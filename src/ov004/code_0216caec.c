@@ -74,7 +74,7 @@ static inline void func_ov004_0216caec_inline7(Vec3 *a0) {
 
 void func_ov004_0216caec(struct Unkov004_0216d678 *a0) {
     struct Unk0200cf88 *v1;
-    struct Unk020dc250 *v2;
+    struct Unk0203b934_108 *v2;
     s32 v3;
     s32 v5;
     s32 v4;
@@ -103,7 +103,7 @@ void func_ov004_0216caec(struct Unkov004_0216d678 *a0) {
         Vec3 b36 = {0, 0, 0x1000};
         Vec3 b48 = {0, 0, 0x1000};
 
-        func_020dc4bc((struct Unk020dc4bc *) v2, &a0->mUnk_a8, (u8 *) &b36, &b48);
+        func_020dc4bc(v2, &a0->mUnk_a8, (u8 *) &b36, &b48);
         if ((data_02159e94->mUnk_82.mUnk_02 & 1) == 0 || func_ov004_0216c5e0() == 0) {
             a0->mUnk_a4 = 0;
         }

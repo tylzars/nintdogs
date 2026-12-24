@@ -202,7 +202,7 @@ void func_020cfa30(struct Unk020cf098 *a0, struct RTCDate *a1, struct RTCTime *a
 }
 
 void func_020cf9d8(void *a0, s32 a1, s32 a2) {
-    struct Unk020d0cc8B *v1;
+    struct Unk020d154c *v1;
     u8 *v3;
     struct Unk020cf9d8 *v2;
 
@@ -213,7 +213,7 @@ void func_020cf9d8(void *a0, s32 a1, s32 a2) {
 }
 
 void func_020cf980(void *a0, s32 a1, s32 a2) {
-    struct Unk020d0cc8B *v1;
+    struct Unk020d154c *v1;
     u8 *v3;
     struct Unk020cf9d8 *v2;
 
@@ -224,7 +224,7 @@ void func_020cf980(void *a0, s32 a1, s32 a2) {
 }
 
 void func_020cf924(void *a0, s32 a1, s32 a2) {
-    struct Unk020d0cc8B *v1;
+    struct Unk020d154c *v1;
     u8 *v3;
     struct Unk020cf9d8 *v2;
 
@@ -236,7 +236,7 @@ void func_020cf924(void *a0, s32 a1, s32 a2) {
 }
 
 void func_020cf8c8(struct Unk020d5e78B *a0, s32 a1, s32 a2) {
-    struct Unk020d0cc8B *v1;
+    struct Unk020d154c *v1;
     u8 *v3;
     struct Unk020cf9d8 *v2;
 
@@ -248,7 +248,7 @@ void func_020cf8c8(struct Unk020d5e78B *a0, s32 a1, s32 a2) {
 }
 
 void func_020cf870(void *a0, s32 a1, s32 a2) {
-    struct Unk020d0cc8B *v1;
+    struct Unk020d154c *v1;
     u8 *v3;
     struct Unk020cf9d8 *v2;
 
@@ -259,7 +259,7 @@ void func_020cf870(void *a0, s32 a1, s32 a2) {
 }
 
 void func_020cf818(void *a0, s32 a1, s32 a2) {
-    struct Unk020d0cc8B *v1;
+    struct Unk020d154c *v1;
     u8 *v3;
     struct Unk020cf9d8 *v2;
 
@@ -270,7 +270,7 @@ void func_020cf818(void *a0, s32 a1, s32 a2) {
 }
 
 void func_020cf7bc(void *a0, s32 a1, s32 a2) {
-    struct Unk020d0cc8B *v1;
+    struct Unk020d154c *v1;
     u8 *v3;
     struct Unk020cf9d8 *v2;
 
@@ -282,7 +282,7 @@ void func_020cf7bc(void *a0, s32 a1, s32 a2) {
 }
 
 void func_020cf760(struct Unk020d5e78C *a0, s32 a1, s32 a2) {
-    struct Unk020d0cc8B *v1;
+    struct Unk020d154c *v1;
     u8 *v3;
     struct Unk020cf9d8 *v2;
 

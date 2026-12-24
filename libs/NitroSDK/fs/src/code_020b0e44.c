@@ -187,9 +187,9 @@ void func_020b1428(struct Unk021249c8 *a0, struct Unk020b1428 *a1, s32 a2, s32 a
     a0->mUnk_b0.mUnk_00.z = (s32) (((s64) v7 * a3 + 0x800) >> 12);
 }
 
-void func_020b1314(struct Unk020b1314X *a0, struct Unk020b1314V *a1, s32 a2, s32 a3, s32 a4) {
+void func_020b1314(struct Unk020ac8bc *a0, struct Unk020b1314V *a1, s32 a2, s32 a3, s32 a4) {
     struct Unk020b1314U *v1;
-    struct Unk020b1314Z *v2;
+    Vec3 *v2;
     s32 v3;
     s32 v4;
     s32 v5;
@@ -202,7 +202,7 @@ void func_020b1314(struct Unk020b1314X *a0, struct Unk020b1314V *a1, s32 a2, s32
     v1 = &b0;
     v1->mUnk_00 = a1->mUnk_00;
     v2 = &a0->mUnk_bc;
-    VEC_Add((Vec3 *) v2, (Vec3 *) v1, (Vec3 *) v2);
+    VEC_Add(v2, (Vec3 *) v1, v2);
     v3 = a0->mUnk_b4;
     if (v3 >= 0) {
         return;

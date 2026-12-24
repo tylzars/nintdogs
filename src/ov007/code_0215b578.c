@@ -770,12 +770,12 @@ void func_ov007_0215b88c(struct Unk020c0278 *a0) {
 void func_ov007_0215b578(struct Unk020c046c *a0) {
     s32 v1;
     s32 v2;
-    struct Unkov007_0215b578Z *v3;
+    struct Unkov007_0215e7e0 *v3;
     u16 v4;
     s32 v5;
     u16 v9;
     s32 v12;
-    struct Unkov007_0215b578Z *v13;
+    struct Unkov007_0215e7e0 *v13;
     u16 v14;
     s32 v15;
     struct Unk02155680 *v16;
@@ -796,7 +796,7 @@ void func_ov007_0215b578(struct Unk020c046c *a0) {
         case 2:
             v2 = SetIndCallback((WirelessMessageCallback) func_ov007_0215b544);
             if (v2 != 0) {
-                v3 = (struct Unkov007_0215b578Z *) data_ov007_0215e7e0;
+                v3 = data_ov007_0215e7e0;
                 v4 = v2;
                 if (v3->mUnk_34 != 1) {
                     v3->mUnk_34 = 1;
@@ -825,7 +825,7 @@ void func_ov007_0215b578(struct Unk020c046c *a0) {
         case 3:
             v12 = SetIndCallback((WirelessMessageCallback) func_ov007_0215b544);
             if (v12 != 0) {
-                v13 = (struct Unkov007_0215b578Z *) data_ov007_0215e7e0;
+                v13 = data_ov007_0215e7e0;
                 v14 = v12;
                 if (v13->mUnk_34 != 1) {
                     v13->mUnk_34 = 1;

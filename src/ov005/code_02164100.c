@@ -258,7 +258,7 @@ void func_ov005_02164100(struct Unk021249c8 *a0) {
     b32.z = 0x1000;
     func_02027658(v2, &b44);
     func_01ff832c(func_ov005_0216483c_inline(data_ov005_02165f38, func_02028120(v2)), &b32, &b44, &b20);
-    func_020dc4bc((struct Unk020dc4bc *) func_02044980(0), &a0->mUnk_b0.mUnk_0c, &b20, &b32);
+    func_020dc4bc(func_02044980(0), &a0->mUnk_b0.mUnk_0c, &b20, &b32);
     if (a0->mUnk_b0.mUnk_0c.y <
         func_ov005_0216483c_inline(data_ov005_02165f3c,
                                    func_02028120(func_01ffdb08(func_ov005_02164100_inline2(a0)->mUnk_00)))) {

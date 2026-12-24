@@ -4,7 +4,7 @@
 #include "code_020976e8.h"
 
 struct Unk02097a2c;
-struct Unk020992dcV;
+struct Unk02154228;
 struct Unk021545d8;
 
 extern u32 data_0213d1a8;
@@ -31,6 +31,6 @@ void func_02098c60(u32 a0, s32 a1, s32 a2, s32 a3, s32 a4);
 void func_02098e24(void);
 void func_02099120(void);
 void func_02099164(void);
-void func_020992dc(struct Unk02097a2c *a0, struct Unk020992dcV *a1, s32 a2, s32 a3);
+void func_020992dc(struct Unk02097a2c *a0, struct Unk02154228 *a1, s32 a2, s32 a3);
 void func_02099544(s32 a0);
 void func_02099630(void);

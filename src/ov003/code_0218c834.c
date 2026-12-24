@@ -3611,7 +3611,7 @@ static inline s32 func_ov003_0218f8c0_inline5(struct Unk0200cf88 *a0) {
 void func_ov003_0218f8c0(struct Unk0200cf88 *a0) {
     s32 v4;
     s32 v5;
-    struct Unk020dc250 *v6;
+    struct Unk0203b934_108 *v6;
     struct Unkov003_0218f8c0Z *v7;
     Vec3 b4;
     Vec3 b16;
@@ -4351,7 +4351,7 @@ void func_ov003_0218ded0(struct Unk0200cf88 *a0) {
     struct Unk021249c8 *v1;
     s32 v2;
     s32 v3;
-    struct Unk020dc250 *v4;
+    struct Unk0203b934_108 *v4;
     Vec3 *v5;
     struct Unkov003_0218ded0X *v6;
     Vec3 *v7;

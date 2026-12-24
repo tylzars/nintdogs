@@ -38,11 +38,11 @@ s32 func_02081974(s32 a0, s32 a1, s32 a2, s32 a3, u16 a4, u16 a5) {
     MI_CpuFill8(v1, 0, 0x3c);
     v1->mUnk_28 = a1;
     v1->mUnk_2a = a2;
-    ((struct Unk02081e6cZ *) v1)->mUnk_2c_0 = a4;
-    ((struct Unk02081e6cZ *) v1)->mUnk_2c_6 = a5;
-    ((struct Unk02081e6cZ *) v1)->mUnk_2d_4 = ((struct Unk02081e6cZ *) v1)->mUnk_2c_0;
-    ((struct Unk02081e6cZ *) v1)->mUnk_2e_2 = a3;
-    ((struct Unk02081e6cZ *) v1)->mUnk_2f_0 = 0;
+    v1->mUnk_2c_0 = a4;
+    v1->mUnk_2c_6 = a5;
+    v1->mUnk_2d_4 = v1->mUnk_2c_0;
+    v1->mUnk_2e_2 = a3;
+    v1->mUnk_2f_0 = 0;
     v3 = a1 * 0x78;
     *(s32 *) &v1->mUnk_00 = a0;
     v1->mUnk_00.mUnk_04.mUnk_04 = 0;
@@ -291,7 +291,7 @@ void func_02081380(struct Unk0215a070 *a0) {
             v1->mUnk_38 = 0;
         }
         if ((u32) (v1->mUnk_14.mUnk_08 << 0x1d) >> 0x1f == 0) {
-            func_02081e6c((struct Unk02081e6cZ *) a0, (struct Unk02083e9cB *) v1, v4);
+            func_02081e6c(a0, (struct Unk02083e9cB *) v1, v4);
         }
         if ((((u32) (v5->mUnk_00 << 0x11) >> 0x1f != 0 && (v7 = v5->mUnk_38) != 0 &&
               (u32) (v1->mUnk_14.mUnk_08 << 0x1b) >> 0x1f != 0 && v1->mUnk_38 > v7) ||

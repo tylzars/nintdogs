@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_020a2428.h"
 #include "code_0200615c.h"
 #include "code_02006fd8.h"
 #include "code_0200658c.h"
@@ -21,9 +22,6 @@ struct Unk020ce674;
 struct Unk020ceb98;
 struct Unk020cf000;
 struct Unk020cf098;
-struct Unk020d0cc8;
-struct Unk020d0cc8B;
-struct Unk020d0cc8C;
 struct Unk02159e38B;
 
 struct Unk020cd92c {
@@ -114,29 +112,6 @@ struct Unk020ce118 {
     /* 6ae */ u16 mUnk_6ae;
 };
 
-struct Unk020d0cc8 {
-    /* 0 */ u8 mUnk_00[0x4];
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ s32 mUnk_0c;
-};
-
-struct Unk020d0cc8B {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ void *mUnk_10[2];
-};
-
-struct Unk020d0cc8C {
-    /* 0 */ u8 mUnk_00[0x4];
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ s32 mUnk_0c;
-};
-
 struct Unk02159e38B {
     /* 0000 */ s32 mUnk_00;
     /* 0004 */ s16 mUnk_04;
@@ -144,17 +119,30 @@ struct Unk02159e38B {
     /* 0008 */ s16 mUnk_08;
     /* 000a */ u8 pad_0a[0x2];
     /* 000c */ struct Unk020d25acZ mUnk_0c[0x100];
-    /* 140c */ struct Unk020d0cc8 mUnk_140c;
-    /* 141c */ struct Unk020ce118 *mUnk_141c;
-    /* 1420 */ s32 pad_1420[5];
-    /* 1434 */ struct Unk020cd974 *mUnk_1434;
-    /* 1438 */ s32 pad_1438[1];
-    /* 143c */ struct Unk020d0cc8B mUnk_143c[6];
-    /* 14cc */ struct Unk020d0cc8C mUnk_14cc;
-    /* 14dc */ struct Unk020ce0a8 *mUnk_14dc;
-    /* 14e0 */ u8 pad_14e0[0x4];
-    /* 14e4 */ struct Unk020d0cc8B mUnk_14e4[5];
-    /* 155c */ struct Unk020d0cc8B mUnk_155c[4];
+    union {
+        /* 140c */ struct Unk020d154c mUnk_140c;
+        struct {
+            /* 140c */ u8 pad_140c[0x10];
+            /* 141c */ struct Unk020ce118 *mUnk_141c;
+        };
+    };
+    union {
+        /* 1424 */ struct Unk020d154c mUnk_1424;
+        struct {
+            /* 1424 */ u8 pad_1424[0x10];
+            /* 1434 */ struct Unk020cd974 *mUnk_1434;
+        };
+    };
+    /* 143c */ struct Unk020d154c mUnk_143c[6];
+    union {
+        /* 14cc */ struct Unk020d154c mUnk_14cc;
+        struct {
+            /* 14cc */ u8 pad_14cc[0x10];
+            /* 14dc */ struct Unk020ce0a8 *mUnk_14dc;
+        };
+    };
+    /* 14e4 */ struct Unk020d154c mUnk_14e4[5];
+    /* 155c */ struct Unk020d154c mUnk_155c[4];
 };
 
 extern const s32 data_02130de0[];

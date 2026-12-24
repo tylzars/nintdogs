@@ -7,38 +7,36 @@
 #include "code_020737fc.h"
 #include "sound_fader.h"
 
-struct Unk021508e8 data_021508e8[4];
+NNSSndStrmPlayer data_021508e8[4];
 
 void func_02073674(void) {
     s32 v2;
-    s32 v3;
     s32 v4;
-    struct Unk021508e8 *v1;
+    NNSSndStrmPlayer *v1;
     s32 v5;
 
     v1 = data_021508e8;
     v2 = 0;
     do {
-        v3 = v1->mUnk_10c;
-        if (v3 << 0x1f >> 0x1f != 0) {
-            if (v1->mUnk_110 == 0) {
+        if (v1->mActiveFlag != 0) {
+            if (v1->mFinishCounter == 0) {
                 func_020735dc(v1);
             } else {
-                if (v3 << 0x1d >> 0x1f != 0 && v1->mUnk_114 != 0) {
-                    NNS_SndStrmStart(&v1->mUnk_00);
-                    v1->mUnk_10c = v1->mUnk_10c | 2;
-                    v1->mUnk_10c = v1->mUnk_10c & ~4;
+                if (v1->mStartFlag != 0 && v1->mPrepareFlag != 0) {
+                    NNS_SndStrmStart(&v1->mStream);
+                    v1->mPlayFlag = 1;
+                    v1->mStartFlag = 0;
                 }
-                if (v1->mUnk_10c << 0x1e >> 0x1f != 0) {
-                    NNSi_SndFaderUpdate(&v1->mUnk_e4);
-                    v4 = gVolumeDecibelTable[v1->mUnk_150];
-                    v5 = gVolumeDecibelTable[NNSi_SndFaderGet(&v1->mUnk_e4) >> 8];
+                if (v1->mPlayFlag != 0) {
+                    NNSi_SndFaderUpdate(&v1->mFader);
+                    v4 = gVolumeDecibelTable[v1->mInitVolume];
+                    v5 = gVolumeDecibelTable[NNSi_SndFaderGet(&v1->mFader) >> 8];
                     v5 += v4;
-                    if (v5 != v1->mUnk_154) {
-                        NNS_SndStrmSetVolume(&v1->mUnk_00, v5);
-                        v1->mUnk_154 = v5;
+                    if (v5 != v1->mVolume) {
+                        NNS_SndStrmSetVolume(&v1->mStream, v5);
+                        v1->mVolume = v5;
                     }
-                    if (v1->mUnk_10c << 0x1c >> 0x1f != 0 && NNSi_SndFaderIsFinished(&v1->mUnk_e4)) {
+                    if (v1->mFadeOutFlag != 0 && NNSi_SndFaderIsFinished(&v1->mFader)) {
                         func_020735dc(v1);
                     }
                 }

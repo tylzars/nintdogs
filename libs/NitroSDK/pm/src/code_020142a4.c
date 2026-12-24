@@ -5010,7 +5010,7 @@ void func_020142a4(struct Unk0200cf88 *a0, s32 a1) {
     a0->mUnk_100.mUnk_18 = 0;
 }
 
-struct Unk020dc250 *data_0214da80 = 0;
+struct Unk0203b934_108 *data_0214da80 = 0;
 struct Unk0214da84 *data_0214da84 = 0;
 struct Unk02139a24 data_02139a24 = {(s32(*)()) func_0201d1dc, (s32(*)()) func_0202f694, (s32(*)()) func_0202f5a8,
                                     (s32(*)()) func_0202f4b8, (s32(*)()) func_0202f3cc, (s32(*)()) func_0202f2dc};

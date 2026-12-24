@@ -699,7 +699,7 @@ void func_020dd924(struct Unk0203b934_108 *a0) {
             b100.x = MUL_FIXED12_ROUNDED_S64(b148.x, v7);
             b100.y = MUL_FIXED12_ROUNDED_S64(b148.y, v7);
             b100.z = MUL_FIXED12_ROUNDED_S64(b148.z, v7);
-            func_020dc53c((struct Unk020dc250 *) a0, &b64, &b100);
+            func_020dc53c(a0, &b64, &b100);
             func_01ff832c(v5 * -0x7f, &b160, &b40, &b40);
             func_01ff832c(v5 * 0x80, &b160, &b52, &b52);
             func_0200b634(&b76, &b136, &b40, &b100, &b148);
@@ -770,7 +770,7 @@ struct Unk021249c8 *func_020dcbf0(void *a0, s32 a1) {
     u32 v2;
 
     v1 = func_020038a8(a0, 0x144);
-    func_020ca530((struct Unk020ca530 *) v1, 0xff);
+    func_020ca530(v1, 0xff);
     func_020ca4b0((struct Unk021249c8 *) v1, func_020dd924);
     v1->mUnk_1c = func_020a5fcc();
     v1->mUnk_20 = 0;
