@@ -51,7 +51,7 @@ s32 func_0207e154(void *a0, u8 *a1, NNSiFndArchiveHeader *a2) {
     *(s32 *) ((u8 *) a0 + 0x54) = v1;
     v8 = v3 + 8;
     *(s32 *) ((u8 *) a0 + 0x58) = v8;
-    if (RegisterArchiveName(a0, a1, func_02062294((s32) a1)) == 0) {
+    if (RegisterArchiveName(a0, a1, func_02062294(a1)) == 0) {
         return 0;
     }
     if (LoadArchive(a0, (u8 *) v8, v1 + 0xc - v8, *(s32 *) ((u8 *) v1 + 4) - 0xc, v2 + 8 - v8,

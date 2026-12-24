@@ -74,21 +74,17 @@ void func_02063520(struct Unk02063494Z *a0, s32 a1) {
     }
 }
 
-// non-matching: size, frame: 12 bytes smaller (0x84 vs 0x8c); 23 words differ (first +0x0)
 void func_02063494(struct Unk02063494Z *a0, s32 a1) {
-    s32 *v1;
     s32 v2;
 
     if (a1 <= 0) {
         return;
     }
-    if (a1 >= (a0->mUnk_04 & 0xff)) {
+    if (a1 >= a0->mUnk_04) {
         return;
     }
-    v1 = (s32 *) &a0->mUnk_04;
     v2 = func_020635f8((s32) a0, a1);
-    *v1 = (u32) ((a1 & 0xff) | (*v1 & ~0xff)) >> (4 - ((s32) v1 & 3) << 3) | ((a1 & 0xff) | (*v1 & ~0xff))
-                                                                                 << 0x20 - (4 - ((s32) v1 & 3) << 3);
+    a0->mUnk_04 = a1;
     if (v2 < 0) {
         return;
     }

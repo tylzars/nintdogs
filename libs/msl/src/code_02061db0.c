@@ -98,22 +98,22 @@ s32 func_02061f3c(s32 a0, s32 a1) {
 }
 
 // non-matching: regs, sched: 9 words differ (first +0x0)
-s32 func_02061f00(s32 a0, s32 a1) {
+char *func_02061f00(const char *a0, s32 a1) {
     s32 v1;
     s32 v2;
     s32 v3;
     s32 v4;
 
     v1 = a1 & 0xff;
-    v2 = a0 + 1;
+    v2 = (s32) a0 + 1;
     for (v3 = *(s32 *) ((u8 *) a0) & 0xff; v3 != 0; v3 = v4 & 0xff) {
         if (v3 == v1) {
-            return v2 - 1;
+            return (char *) (v2 - 1);
         }
         v4 = *(s32 *) ((u8 *) v2);
         v2++;
     }
-    return v1 != 0 ? 0 : v2 - 1;
+    return (char *) (v1 != 0 ? 0 : v2 - 1);
 }
 
 // non-matching: size, frame: 12 bytes smaller (0x144 vs 0x150); 46 words differ (first +0x0)

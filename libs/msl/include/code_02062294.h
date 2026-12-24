@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-s32 func_02062294(s32 a0);
+s32 func_02062294(const void *a0);

@@ -22,7 +22,7 @@ void *memcpy(void *a0, const void *a1, u32 a2) {
     return a0;
 }
 
-s32 func_0205ec24(s32 a0, s32 a1, s32 a2) {
+char *func_0205ec24(const char *a0, s32 a1, s32 a2) {
     s32 v1;
     s32 v2;
 
@@ -31,10 +31,10 @@ s32 func_0205ec24(s32 a0, s32 a1, s32 a2) {
         goto done;
     }
     do {
-        v2 = *(s32 *) ((u8 *) a0);
+        v2 = *(s32 *) a0;
         a0++;
         if ((v2 & 0xff) == v1) {
-            return a0 - 1;
+            return (char *) (a0 - 1);
         }
         a2--;
     } while (a2 != 0);

@@ -1,17 +1,15 @@
 #include "code_020609e8.h"
 
-// non-matching: size, frame: 8 bytes larger (0x3bc vs 0x3b4); 149 words differ (first +0x0)
-s32 func_02060e2c(s32 a0, s32 a1, u8 a2[]) {
+// non-matching: frame, regs, order: 214 words differ (first +0xc)
+char *func_02060e2c(s32 a0, char *a1, Unk0205ee34 a3) {
     s32 v1;
     s32 v2;
     s32 v3;
-    s32 v4;
     s32 v5;
     s32 v6;
     s32 v7;
     s32 v8;
     s32 v9;
-    s32 v10;
     s32 v11;
     s32 v12;
     s32 v13;
@@ -28,23 +26,20 @@ s32 func_02060e2c(s32 a0, s32 a1, u8 a2[]) {
     s32 v24;
 
     v1 = a0;
-    v2 = a1;
-    v3 = *(s32 *) ((u8 *) a2 + 0xc);
-    v4 = *(s32 *) ((u8 *) a2 + 3);
-    v5 = v4;
-    v5 = v4 & 0xff;
-    v6 = *(s32 *) ((u8 *) a2 + 5) & 0xff;
-    v7 = *(s32 *) ((u8 *) a2 + 8);
-    v8 = a1 - 1;
+    v2 = (s32) a1;
+    v3 = a3.mUnk_0C;
+    v5 = a3.mUnk_03;
+    v6 = a3.mUnk_05;
+    v7 = a3.mUnk_08;
+    v8 = (s32) a1 - 1;
     v9 = *(s32 *) ((u8 *) v8);
-    v10 = *(s32 *) ((u8 *) a2 + 1);
     v11 = 0;
-    v12 = v10 & 0xff;
+    v12 = a3.mUnk_01;
     *(s32 *) ((u8 *) v8) = (u32) (0 | (v9 & ~0xff)) >> (4 - (v8 & 3) << 3) | (0 | (v9 & ~0xff))
                                                                                  << 0x20 - (4 - (v8 & 3) << 3);
     v13 = 0;
     if (v1 == 0 && v3 == 0 && (v5 == 0 || v6 != 0x6f)) {
-        return v8;
+        return (char *) v8;
     }
     switch (v6) {
         case 0x6f:
@@ -86,7 +81,7 @@ s32 func_02060e2c(s32 a0, s32 a1, u8 a2[]) {
                                                                                          << 0x20 - (4 - (v8 & 3) << 3);
         v13++;
     }
-    if ((*(s32 *) ((u8 *) a2) & 0xff) == 2) {
+    if (a3.mUnk_00 == 2) {
         v3 = v7;
         if (v11 != 0 || v12 != 0) {
             v3--;
@@ -130,5 +125,5 @@ s32 func_02060e2c(s32 a0, s32 a1, u8 a2[]) {
         *(s32 *) ((u8 *) v8) = (u32) (0x20 | (v22 & ~0xff)) >> (4 - (v8 & 3) << 3) | (0x20 | (v22 & ~0xff))
                                                                                          << 0x20 - (4 - (v8 & 3) << 3);
     }
-    return v8;
+    return (char *) v8;
 }
