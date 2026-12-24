@@ -40,7 +40,9 @@ u8 data_02145978[32] = "/ht_dogSelect_obj_00.nce.bncd";
 u8 data_02145998[28] = "/ht_dogSelect_obj_00.NCLR";
 u8 data_021459b4[28] = "/ht_dogSelect_bg_00.NCLR";
 u8 data_021459d0[28] = "/ht_dogSelect_bg_00.NCGR";
+#pragma explicit_zero_data on
 u8 data_021459ec[4] = {0, 0, 0, 0};
+#pragma explicit_zero_data off
 u8 data_021459f0[28] = "/ht_dogSelect_bg_00.NSCR";
 u8 data_02145a0c[12] = "/keep.bnbl";
 u8 data_02145a18[12] = "/keep.bncl";

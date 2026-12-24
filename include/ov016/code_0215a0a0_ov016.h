@@ -15,8 +15,8 @@ struct Unkov016_0215b260B {
     /* e0c */ s32 mUnk_e0c;
 };
 
-extern u8 data_ov016_0215ae44[];
-extern u8 data_ov016_0215ae5c[];
+extern const u16 data_ov016_0215ae44[];
+extern const u8 data_ov016_0215ae5c[];
 extern struct Unkov016_0215b260B *data_ov016_0215b260;
 
 void func_ov016_0215a0a0(void);

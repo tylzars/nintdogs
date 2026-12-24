@@ -27,6 +27,7 @@
 #include "tick_counter_and_alarm_init.h"
 
 s32 data_0214795c = -1;
+s32 data_02147960 = -1;
 u8 data_021479b8[16] = "/count_txt.bncl";
 u8 data_021479c8[20] = "/count_txt.nce.bncd";
 u8 data_021479dc[16] = "/count_txt.NCLR";

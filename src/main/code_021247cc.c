@@ -191,7 +191,7 @@ void func_021247cc(void *a0) {
     const u8 *v2;
 
     v1 = a0;
-    v2 = data_02131a80;
+    v2 = (u8 *) data_02131a80;
     for (i = 0; i < 3; i++) {
         func_02102ecc(2, *v2, (s16) (v1->mUnk_10[i].mUnk_00 >> 12), (s16) (v1->mUnk_10[i].mUnk_04 >> 12));
         v2++;

@@ -33,6 +33,7 @@ s32 data_ov028_0215bfa4;
 u8 data_ov028_0215bfa8[4];
 struct Unkov028_0215bfa8 *data_ov028_0215bfac;
 struct Unkov028_0215bfa8 *data_ov028_0215bfb0;
+struct Unkov028_0215bfb4P data_ov028_0215bfb4;
 s64 data_ov028_0215bfb8;
 
 s32 func_ov028_0215ad34(void) {

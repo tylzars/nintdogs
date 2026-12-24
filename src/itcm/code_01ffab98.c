@@ -172,7 +172,7 @@ void func_01ffada4(s32 a0, MtxFx43 *a1, s32 a2) {
         b60.y = v11;
         b60.z = v10;
         v12 = func_02028120((struct Unk02027b28 *) v1);
-        v13 = data_02139b9c[func_02027458((struct Unk02027458 *) v1)].mUnk_00;
+        v13 = data_02139b98[func_02027458((struct Unk02027458 *) v1)].mUnk_04;
         v14 = func_02028120((struct Unk02027b28 *) v1);
         v15 = data_02139b98[func_02027458((struct Unk02027458 *) v1)].mUnk_00;
         v16 = v14;
@@ -288,3 +288,5 @@ void func_01ffab98(s32 a0, MtxFx43 *a1) {
     v2 = 1;
     func_01ff8894(a1, &v1->mUnk_1e0, &v1->mUnk_30c[v2]);
 }
+
+struct Unk01ffada4_108 data_02139b98[2] = {{0x73b, 0x5b6}, {0x37b, 0x35a}};

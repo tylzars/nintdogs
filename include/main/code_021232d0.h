@@ -46,7 +46,7 @@ struct Unk0212375c {
 extern const u8 data_02131a58[];
 extern const u8 data_02131a60[][2];
 extern const u8 data_02131a68[];
-extern u8 data_02131a80[];
+extern const u8 data_02131a80[];
 extern const u8 data_02131a84[];
 extern const s32 data_02131aac[];
 

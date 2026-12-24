@@ -5,6 +5,9 @@
 #include "code_02009688.h"
 #include "itcm/code_01ffd8f8.h"
 
+s32 (*data_021384c8[3])() = {(s32(*)()) func_02008ad4, (s32(*)()) func_02008ac0, (s32(*)()) func_02008aac};
+s32 (*data_021384e0[3])() = {(s32(*)()) func_02008b60, (s32(*)()) func_02008b4c, (s32(*)()) func_02008b38};
+
 struct Unk021384bc data_021384bc = {{0x1000, -1229, 0x1000}};
 struct Unk021384d4 data_021384d4 = {{-4096, -1229, 0x1000}};
 struct Unk021384ec data_021384ec = {{0, 0x1000, 0x1000}};

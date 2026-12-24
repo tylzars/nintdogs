@@ -18,6 +18,19 @@
 #include "vram_transfer_queue.h"
 #include "registers.h"
 
+void *data_ov007_0215e698 = "NRL";
+u8 data_ov007_0215e6f0[16] = "2D/Relay2D.narc";
+u8 data_ov007_0215e700[20] = "%s:JPRelay_d.bncl";
+u8 data_ov007_0215e714[28] = "%s:JPRelay_d_obj.nce.bncd";
+u8 data_ov007_0215e730[24] = "%s:JPRelay_d_obj.NCLR";
+u8 data_ov007_0215e748[20] = "%s:JPRelay_u.NSCR";
+u8 data_ov007_0215e75c[20] = "%s:JPRelay_u.NCGR";
+u8 data_ov007_0215e770[20] = "%s:JPRelay_u.NCLR";
+u8 data_ov007_0215e784[24] = "%s:JPRelay_d_bg.NSCR";
+u8 data_ov007_0215e79c[24] = "%s:JPRelay_d_bg.NCGR";
+u8 data_ov007_0215e7b4[24] = "%s:JPRelay_d_bg.NCLR";
+struct Unkov007_0215e8d4B *data_ov007_0215e8d4;
+
 static inline struct Unkov007_0215de54B *func_ov007_0215de54_inline(struct Unkov007_0215de54 *a0, s32 a1) {
     struct Unkov007_0215de54B *v1 = a0->mUnk_00;
     return &v1[a1];

@@ -51,7 +51,9 @@ u8 data_0214ba34[16] = "/dogReport.bnll";
 u8 data_0214ba44[24] = "/fs_dogReport_obj.NCLR";
 u8 data_0214ba5c[24] = "/fs_dogReport_bg.NCLR";
 u8 data_0214ba74[24] = "/fs_dogReport_bg.NCGR";
+#pragma explicit_zero_data on
 u8 data_0214ba8c[4] = {0, 0, 0, 0};
+#pragma explicit_zero_data off
 u8 data_0214ba90[24] = "/fs_dogReport_bg.NSCR";
 
 void func_02121b94(void) {}

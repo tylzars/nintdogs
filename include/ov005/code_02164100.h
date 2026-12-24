@@ -77,8 +77,8 @@ struct Unkov005_02164b18Y {
     /* 0 */ s32 mUnk_00[12];
 };
 
-extern u8 data_ov005_02165e48[];
-extern u8 data_ov005_02165e58[];
+extern const u8 data_ov005_02165e48[];
+extern const u8 data_ov005_02165e58[];
 extern s32 data_ov005_02165f38;
 extern s32 data_ov005_02165f3c;
 extern s32 data_ov005_02165f40;

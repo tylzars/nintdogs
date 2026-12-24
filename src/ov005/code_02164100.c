@@ -44,6 +44,19 @@
 #include "ov005/code_02163474.h"
 #include "ov005/code_02164d60.h"
 
+const u8 data_ov005_02165e48[16] = "shwater_in";
+const u8 data_ov005_02165e58[16] = "shwater_out";
+s32 data_ov005_02165f38 = 0x3000;
+s32 data_ov005_02165f3c = 0x4cd;
+s32 data_ov005_02165f40 = 0xf000;
+s32 data_ov005_02165f44 = 0x5000;
+s32 data_ov005_02165f48 = 0x99a;
+s32 data_ov005_02165f4c = 0x1000;
+u8 data_ov005_02165f5c[20] = "%s:shower_a.nsbta";
+s32 data_ov005_02165f70 = 0x333;
+s32 data_ov005_02165f78 = 0x1000;
+s32 data_ov005_02165fa8;
+
 static inline s32 func_ov005_0216483c_inline(s32 a0, s32 a1) {
     return (s32) (((s64) a0 * a1 + 0x800) >> 12);
 }

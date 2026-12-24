@@ -30,8 +30,10 @@
 #include "main/code_020f8248.h"
 #include "main/code_020f8f04.h"
 
+#pragma explicit_zero_data on
 u16 data_0214447c[2] = {0, 0};
 u16 data_02144480[2] = {0, 0};
+#pragma explicit_zero_data off
 
 void func_020e0418(struct Unk0203b934_108 *a0) {
     s32 v1;

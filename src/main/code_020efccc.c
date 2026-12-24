@@ -521,7 +521,9 @@ u8 data_02144a68[28] = "/fs_mainMenu_obj.nce.bncd";
 u8 data_02144a84[24] = "/fs_mainMenu_obj.NCLR";
 u8 data_02144ad0[16] = "/note01.NCLR";
 u8 data_02144ae0[16] = "/note01.NCGR";
+#pragma explicit_zero_data on
 u8 data_02144af0[4] = {0, 0, 0, 0};
+#pragma explicit_zero_data off
 u8 data_02144af4[16] = "/note01_nsc.bin";
 u8 data_02144b50[20] = "/item_list_bg.NSCR";
 u8 data_02144b64[24] = "/item_detail_bg.NSCR";

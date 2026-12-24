@@ -30,7 +30,9 @@
 #include "ov006/code_02161f1c.h"
 #include "tick_counter_and_alarm_init.h"
 
+#pragma explicit_zero_data on
 u16 data_021445dc[2] = {0, 0};
+#pragma explicit_zero_data off
 
 void func_020e6568(struct Unk020d9b88 *a0, s32 a1) {
     s32 v12;

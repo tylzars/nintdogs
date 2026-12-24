@@ -172,7 +172,8 @@ struct Unk01ffb34cE {
     /* 2 */ s16 mUnk_02;
     /* 4 */ s8 mUnk_04;
     /* 5 */ s8 mUnk_05;
-    /* 6 */ u8 pad_06[0x2];
+    /* 6 */ u8 mUnk_06;
+    /* 7 */ u8 mUnk_07;
 };
 
 struct Unk01ffb34cF {
@@ -216,6 +217,9 @@ extern struct Unk01ffb34cJ data_02139d53[];
 extern s16 data_02139afc[];
 extern struct Unk01ffb34cE data_0213b3e0[];
 extern struct Unk01ffb34cF *data_02139b68[];
+extern struct Unk01ffb34cF data_02139f84[];
+extern struct Unk01ffb34cF data_0213a07c[];
+extern struct Unk01ffb34cF data_0213a7d0[];
 extern char data_0213c700[];
 extern s16 data_02139aa8[];
 extern s16 data_02139a5c[];

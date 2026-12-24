@@ -19,6 +19,8 @@ u32 data_0215463c;
 u32 data_02154640;
 s32 data_02154644;
 s32 data_02154648;
+u32 data_0215464c;
+s32 data_02154650;
 s32 data_02154654;
 
 static inline void func_020959b8_inline2(void) {

@@ -94,15 +94,20 @@ struct Unk02131b24 {
     /* 0 */ u16 mUnk_00[6];
 };
 
+struct Unk02131ad8 {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ u16 pad_04[0x24];
+};
+
 struct Unk02131b49 {
     /* 0 */ u8 mUnk_00;
     /* 1 */ u8 pad_01[0x7];
 };
 
 extern const struct Unk02131814 data_02131814[];
-extern s32 data_02131ad8;
+extern const struct Unk02131ad8 data_02131ad8;
 extern const struct Unk02131b24 data_02131b24[];
-extern struct Unk02131b48 data_02131b48[];
+extern const struct Unk02131b48 data_02131b48[];
 extern struct Unk02131b49 data_02131b49[];
 extern struct Unk0215a07c *data_0215a07c;
 

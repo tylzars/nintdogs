@@ -33,6 +33,7 @@
 
 u8 data_02142c00[8] = "Unknown";
 s32 data_02159e24;
+struct Unk02159e28 *data_02159e28;
 struct Unk02159e2c *data_02159e2c;
 
 s32 func_020cacf0(struct Unk020cb784Z *a0, struct Unk02085e88 *a1, struct Unk02086374 *a2, struct Unk020861a4Z a3,

@@ -22,9 +22,11 @@
 #include "registers.h"
 
 const u8 data_02131a58[4] = {0x37, 0, 0, 0};
+const u8 data_02131a5c[4] = {6, 7, 8, 0};
 const u8 data_02131a60[4][2] = {{9, 0xa}, {0xb, 0xc}, {0xd, 0xe}, {0, 0}};
 const u8 data_02131a68[24] = {0,    1,    2,    3,    4,    5,    0xf,  0x10, 0x11, 0x12, 0x13, 0x14,
                               0x15, 0x16, 0x17, 0x18, 0x19, 0x1a, 0x1b, 0x1c, 0x1d, 0x1e, 0,    0};
+const u8 data_02131a80[4] = {0x18, 0x19, 0x1a, 0};
 const u8 data_02131a84[4] = {0, 1, 2, 0};
 
 void func_02123cf8(void) {}

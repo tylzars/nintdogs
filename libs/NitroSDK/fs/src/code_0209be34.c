@@ -129,7 +129,9 @@ const struct Unk0212be60 data_0212be60[5] = {{data_0213d474, data_0213d39c, data
                                               data_0213d83c, data_0213d858, data_0213d874},
                                              {data_0213d444, data_0213d3fc, data_0213d45c, data_0213d778, data_0213d33c,
                                               data_0213d890, data_0213d8ac, data_0213d8c8}};
+#pragma explicit_zero_data on
 u8 data_0213db08[4] = "";
+#pragma explicit_zero_data off
 
 void func_0209be50(struct Unk0209ba74 *a0) {
     struct Unk0209ba74B *v1;

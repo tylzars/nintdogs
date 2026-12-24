@@ -31,7 +31,9 @@ u8 data_0213e020[28] = "/item_group_obj.nce.bncd";
 u8 data_0213e03c[24] = "/item_group_obj.NCLR";
 u8 data_0213e054[24] = "/recycle_group_bg.NCLR";
 u8 data_0213e06c[24] = "/recycle_group_bg.NCGR";
+#pragma explicit_zero_data on
 u8 data_0213e084[4] = {0, 0, 0, 0};
+#pragma explicit_zero_data off
 u8 data_0213e088[20] = "/recycle_group.NSCR";
 u8 data_0213e09c[24] = "/ht_shopUp_bg_02.NCLR";
 u8 data_0213e0b4[24] = "/ht_shopUp_bg_02.NCGR";

@@ -32,6 +32,19 @@
 #include "main/code_020c9720.h"
 #include "main/code_020ca3a8.h"
 
+const u8 data_ov015_0215ab28[16] = "VRsky_a";
+Vec3s16 data_ov015_0215ab40 = {0, -4096, 0};
+Vec3s16 data_ov015_0215ab48 = {-4096, 0, 0};
+struct Unkov015_0215ab50 data_ov015_0215ab50 = {0x1f, 0x1f, 0x1f};
+Vec3 data_ov015_0215ab68 = {0, 0, 0x4000};
+s32 data_ov015_0215ab80;
+s32 data_ov015_0215ab84;
+void *data_ov015_0215ab88;
+struct Unkov015_0215a51cZ *data_ov015_0215ab8c;
+struct Unkov015_0215ab90 data_ov015_0215ab90;
+struct Unkov015_0215ab9c data_ov015_0215ab9c;
+struct Unkov015_0215aba8 data_ov015_0215aba8;
+
 void func_ov015_0215aa40(struct Unkov015_0215aa40 *a0) {
     struct Unkov015_0215aa40D *v1;
     s32 v2;

@@ -17,7 +17,9 @@ void (*data_0214da98[64])(void);
 s32 data_0214da90;
 s32 data_0214da94;
 void (*data_0214da98[64])(void);
-OSMutex data_0214dbe0[7];
+u32 data_0214db98[9];
+s32 data_0214dbbc[9];
+OSMutex data_0214dbe0[9];
 
 void func_0205e51c(s32 a0) {
     s32 (*v1)();

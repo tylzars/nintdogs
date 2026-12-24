@@ -33,6 +33,12 @@
 #include "ov004/code_0215a0a0_ov004.h"
 #include "scan_text_random.h"
 
+s32 data_02140bd8 = 0x32000;
+s32 data_02140bec = 0x14000;
+s32 data_02140bf0 = 0xa000;
+s32 data_02140bf4 = -0xa000;
+s32 data_02140bfc = 0x64000;
+
 s32 data_02140bd4 = 0x64000;
 s32 data_02140bdc = 0x8000;
 s32 data_02140be0 = 0x1e000;

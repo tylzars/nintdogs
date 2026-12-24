@@ -67,7 +67,7 @@ struct Unk021229f8 {
     /* 1ca8 */ s16 mUnk_1ca8;
 };
 
-extern u8 data_02131a5c[];
+extern const u8 data_02131a5c[];
 extern struct Unk02145f98B data_0214bbbc;
 
 struct Unk020edc34 *func_021228f4(void);

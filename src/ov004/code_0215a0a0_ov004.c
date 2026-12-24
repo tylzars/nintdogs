@@ -15,6 +15,8 @@
 #include "ov004/code_0215e750.h"
 #include "vram_transfer_queue.h"
 
+struct Unkov004_0215a9d8 data_ov004_0216df50 = {{{-3, 0, 3}, {0, 0, 2}, {0, 0, 1}}};
+
 s32 func_ov004_0215ac8c(void) {
     struct Unkov004_0215b5a4 *v1;
     struct Unkov004_0215b5a4 *v2;

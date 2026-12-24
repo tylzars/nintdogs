@@ -26,7 +26,9 @@ u8 data_0214b378[24] = "/optionTop_obj.nce.bncd";
 u8 data_0214b390[20] = "/optionTop_obj.NCLR";
 u8 data_0214b3a4[20] = "/optionTop_bg.NCLR";
 u8 data_0214b3b8[20] = "/optionTop_bg.NCGR";
+#pragma explicit_zero_data on
 u8 data_0214b3cc[4] = {0, 0, 0, 0};
+#pragma explicit_zero_data off
 u8 data_0214b3d0[20] = "/optionTop_bg.NSCR";
 
 static inline void func_0211b548_inline3(s32 a0, s32 a1, s32 a2, s32 a3) {

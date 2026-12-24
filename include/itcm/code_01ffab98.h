@@ -8,7 +8,7 @@ struct Unk01ffada4_109;
 
 struct Unk01ffada4_108 {
     /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 pad_04[1];
+    /* 4 */ s32 mUnk_04;
 };
 
 struct Unk01ffada4_109 {

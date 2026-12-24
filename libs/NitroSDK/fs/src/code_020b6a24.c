@@ -19,6 +19,8 @@
 #include "itcm/code_01ff8058.h"
 #include "itcm/code_01ffd8f8.h"
 
+s32 data_0213eeb8 = 0x19000;
+
 s32 data_0213eeb4 = 0xc000;
 s32 data_0213eebc = 0x1e000;
 

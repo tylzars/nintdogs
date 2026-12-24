@@ -21,7 +21,7 @@ struct Unk02140bbc {
 
 struct Unk02131b48 {
     /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 pad_01[0x1];
+    /* 1 */ u8 mUnk_01;
     /* 2 */ u8 mUnk_02[0x6];
 };
 

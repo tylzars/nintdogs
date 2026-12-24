@@ -40,6 +40,8 @@ struct Unkov003_0218927c {
 extern struct Unk021384bc data_021384bc;
 extern struct Unk021384d4 data_021384d4;
 extern struct Unk021384ec data_021384ec;
+extern s32 (*data_021384c8[])();
+extern s32 (*data_021384e0[])();
 
 void func_020080c8(struct Unk020138fcB *a0);
 void func_02008168(struct Unk020138fcB *a0);

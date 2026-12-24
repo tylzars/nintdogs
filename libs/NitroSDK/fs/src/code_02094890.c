@@ -9,6 +9,11 @@
 #include "code_0207d4dc.h"
 #include "code_0207d6f4.h"
 
+s32 data_0213d170 = 1;
+u32 data_0213d174 = 1;
+s32 data_0213d178 = -1;
+s32 data_0213d17c = 1;
+
 u32 data_0213d16c = 1;
 s32 data_0213d180[2] = {1, 3};
 u32 data_0213d188[2] = {1, 5};

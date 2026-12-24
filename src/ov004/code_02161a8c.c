@@ -32,6 +32,15 @@
 #include "vram_transfer_queue.h"
 #include "registers.h"
 
+u8 data_ov004_0216e1d8[36] = "TakeWalk/Map2D/block_map_obj.bnbl";
+u8 data_ov004_0216e1fc[36] = "TakeWalk/Map2D/block_map_obj.bncl";
+u8 data_ov004_0216e220[40] = "TakeWalk/Map2D/block_map_obj.nce.bncd";
+u8 data_ov004_0216e248[36] = "TakeWalk/Map2D/block_map_obj.NCLR";
+u8 data_ov004_0216e26c[32] = "TakeWalk/Map2D/block_map%s.NSCR";
+u8 data_ov004_0216e28c[36] = "TakeWalk/Map2D/block_map_mark.NSCR";
+u8 data_ov004_0216e2b0[32] = "TakeWalk/Map2D/block_map.NCGR";
+u8 data_ov004_0216e2d0[32] = "TakeWalk/Map2D/block_map.NCLR";
+
 static inline u16 func_ov004_02161a8c_inline(u32 a0) {
     s32 v1 = data_ov004_0216e3c0->mUnk_36c0 * 0x10dcd + 1;
 

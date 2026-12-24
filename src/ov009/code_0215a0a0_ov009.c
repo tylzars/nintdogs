@@ -32,6 +32,13 @@
 #include "itcm/code_01ffde40.h"
 #include "registers.h"
 
+u8 data_ov009_0215ad2c[16] = "/ninlogo.NCGR";
+u8 data_ov009_0215ad3c[16] = "/ninlogo.NCLR";
+u8 data_ov009_0215ad4c[20] = "/ninlogo_nsc.bin";
+u8 data_ov009_0215ad60[16] = "wink_a.nsbtp";
+u8 data_ov009_0215ad70[16] = "chest";
+struct Unkov009_0215a47cU *data_ov009_0215ad80;
+
 void func_ov009_0215ad10(void) {}
 
 void func_ov009_0215ace4(void) {

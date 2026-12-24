@@ -32,7 +32,9 @@ u8 data_02144e4c[20] = "/script.nce.bncd";
 u8 data_02144e60[16] = "/script.NCLR";
 u8 data_02144e70[16] = "/script.NCLR";
 u8 data_02144e80[16] = "/bg_script.NCGR";
+#pragma explicit_zero_data on
 u8 data_02144e90[4] = {0, 0, 0, 0};
+#pragma explicit_zero_data off
 u8 data_02144e94[16] = "/bg_script.NSCR";
 
 void func_020f8e28(s32 a0, s32 a1) {

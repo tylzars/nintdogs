@@ -34,7 +34,9 @@
 #include "main/code_020fbab8.h"
 #include "main/code_020fe530.h"
 
+#pragma explicit_zero_data on
 u16 data_021445f0[2] = {0, 0};
+#pragma explicit_zero_data off
 
 void func_020eaf70(struct Unk0203b934_108 *a0) {
     s32 v1;
