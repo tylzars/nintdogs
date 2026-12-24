@@ -81,7 +81,7 @@ void func_02097b58(s32 a0, struct Unk02097a2c *a1, u32 a2, u32 a3, s32 a4) {
     } while (v6 < v7);
 }
 
-s32 func_02097ac0(s32 a0, s32 a1, s32 a2, u32 a3) {
+s32 func_02097ac0(s32 a0, s32 a1, s32 a2, const struct Unk02097a2c *a3) {
     NNSSndArcBankInfo *v1;
     SNDBankData *v2;
     SNDInstData b0;
@@ -96,9 +96,9 @@ s32 func_02097ac0(s32 a0, s32 a1, s32 a2, u32 a3) {
     }
     func_020c629c(v2, a1, a2, &b0);
     b0.mType = 4;
-    b0.mWave.mSecond = a3 >> 0x10;
+    b0.mWave.mSecond = (u32) a3 >> 0x10;
     b0.mKeyAndEnvelope.mUnk_00 = a2;
-    b0.mWave.mFirst = a3;
+    b0.mWave.mFirst = (u32) a3;
     func_020c608c(v2, a1, a2, &b0);
     return 1;
 }

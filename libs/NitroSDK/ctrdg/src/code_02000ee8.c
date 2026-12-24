@@ -59,7 +59,7 @@ void func_02000ee8(void) {
     x = (reg_MI_EXMEMCNT & 0x8000) >> 15;
     CTRDGi_ChangeLatestAccessCycle(&v2);
     reg_MI_EXMEMCNT &= ~0x8000;
-    MI_DmaCopy16(1, (void *) 0x08000080, (u8 *) (&data_0214cbe0) + 0x80, 0x40);
+    MI_DmaCopy16(1, ((CartridgeHeaderBuffer *) HW_CTRDG_ROM)->mUnk_80, (u8 *) (&data_0214cbe0) + 0x80, 0x40);
     reg_MI_EXMEMCNT = reg_MI_EXMEMCNT & ~0x8000 | x << 15;
     CTRDGi_RestoreAccessCycle(&v2);
     CTRDGi_UnlockByProcessor(CTRDGi_Work[1], &v1);
@@ -71,7 +71,7 @@ void func_02000ee8(void) {
     }
     v3->mMakerCode = v4->mMakerCode;
     v3->mIdWord = v4->mIdWord;
-    MIi_CpuCopy32((void *) 0xffff0020, data_0214cbe0.mUnk_04, 0x9c);
+    MIi_CpuCopy32((const void *) (HW_BIOS + 0x20), data_0214cbe0.mUnk_04, 0x9c);
     func_020801ac();
     CTRDGi_SendtoPxi((u32) (&data_0214cbe0) - 0x2000000 >> 5 << 6 | 1);
     while (CTRDGi_Work[0] != 1) {

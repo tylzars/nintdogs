@@ -2,6 +2,7 @@
 #include "code_02000ee8.h"
 #include "console_type_detection.h"
 #include "lock_word_and_bus_ownership.h"
+#include "registers.h"
 
 void func_02080ca4(void);
 s32 OS_GetLockID(void);
@@ -43,11 +44,11 @@ s32 CTRDG_IsExisting(void) {
     }
     CTRDGi_LockByProcessor(CTRDGi_Work[1], &lock);
     CTRDGi_ChangeLatestAccessCycle(&savedCycle);
-    cartridge = (CartridgeHeaderBuffer *) 0x08000000;
+    cartridge = (CartridgeHeaderBuffer *) HW_CTRDG_ROM;
     if (cartridge->mUnk_b2[0] == 0x96 && moduleInfo->mIdHalfword != cartridge->mIdHalfword) {
         goto bad;
     }
-    if (cartridge->mUnk_b2[0] != 0x96 && moduleInfo->mIdHalfword != *(u16 *) 0x0801fffe) {
+    if (cartridge->mUnk_b2[0] != 0x96 && moduleInfo->mIdHalfword != *(u16 *) (HW_CTRDG_ROM + 0x1fffe)) {
         goto bad;
     }
     if (moduleInfo->mIdWord != cartridge->mIdWord && moduleInfo->mIsAgbCartridge != 0) {

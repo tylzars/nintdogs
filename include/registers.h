@@ -50,6 +50,7 @@
 #define reg_OS_IME (*(vu16 *) 0x04000208)
 #define reg_OS_IE (*(vu32 *) 0x04000210)
 #define reg_OS_IF (*(vu32 *) 0x04000214)
+#define reg_GX_VRAMCNT (*(vu32 *) 0x04000240)
 #define reg_GX_VRAMCNT_A (*(vu8 *) 0x04000240)
 #define reg_GX_VRAMCNT_B (*(vu8 *) 0x04000241)
 #define reg_GX_VRAMCNT_C (*(vu8 *) 0x04000242)
@@ -58,6 +59,7 @@
 #define reg_GX_VRAMCNT_F (*(vu8 *) 0x04000245)
 #define reg_GX_VRAMCNT_G (*(vu8 *) 0x04000246)
 #define reg_GX_VRAMCNT_H (*(vu8 *) 0x04000248)
+#define reg_GX_VRAM_HI_CNT (*(vu16 *) 0x04000248)
 #define reg_GX_VRAMCNT_I (*(vu8 *) 0x04000249)
 #define reg_CP_DIVCNT (*(vu16 *) 0x04000280)
 #define reg_CP_DIV_NUMER (*(vu64 *) 0x04000290)
@@ -70,12 +72,15 @@
 #define reg_CP_SQRT_PARAM (*(vu64 *) 0x040002b8)
 #define reg_OS_PAUSE (*(vu16 *) 0x04000300)
 #define reg_GX_POWCNT (*(vu16 *) 0x04000304)
+#define reg_G3X_EDGE_COLOR_0 (*(vu16 *) 0x04000330)
 #define reg_G3X_ALPHA_TEST_REF (*(vu16 *) 0x04000340)
 #define reg_G3X_CLEAR_COLOR (*(vu32 *) 0x04000350)
 #define reg_G3X_CLEAR_DEPTH (*(vu16 *) 0x04000354)
 #define reg_G3X_CLRIMAGE_OFFSET (*(vu16 *) 0x04000356)
 #define reg_G3X_FOG_COLOR (*(vu32 *) 0x04000358)
 #define reg_G3X_FOG_OFFSET (*(vu16 *) 0x0400035c)
+#define reg_G3X_FOG_TABLE_0 (*(vu32 *) 0x04000360)
+#define reg_G3X_TOON_TABLE_0 (*(vu16 *) 0x04000380)
 #define reg_G3X_GXFIFO (*(vu32 *) 0x04000400)
 #define reg_G3_MTX_MODE (*(vu32 *) 0x04000440)
 #define reg_G3_MTX_PUSH (*(vu32 *) 0x04000444)
@@ -119,7 +124,9 @@
 #define reg_MI_MCD1 (*(vu32 *) 0x04100010)
 #define HW_BG_PLTT 0x05000000
 #define HW_BG_VRAM 0x06000000
+#define HW_BIOS 0xffff0000
 #define HW_BUTTON_XY_BUF ((vu16 *) 0x27fffa8)
+#define HW_CTRDG_ROM 0x08000000
 #define HW_DB_BG_PLTT 0x05000400
 #define HW_DB_BG_VRAM 0x06200000
 #define HW_DB_OAM 0x07000400
@@ -128,6 +135,9 @@
 #define HW_LCDC_VRAM_A 0x06800000
 #define HW_LCDC_VRAM_B 0x06820000
 #define HW_LCDC_VRAM_C 0x06840000
+#define HW_LCDC_VRAM_E 0x06880000
+#define HW_LCDC_VRAM_F 0x06890000
+#define HW_LCDC_VRAM_G 0x06894000
 #define HW_LCDC_VRAM_H 0x06898000
 #define HW_LCDC_VRAM_I 0x068a0000
 #define HW_OAM 0x07000000

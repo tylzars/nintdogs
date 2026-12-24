@@ -12,15 +12,15 @@
 #include "fixed_divide_and_square_root.h"
 #include "sin_cos_table.h"
 
-s32 func_02094814(struct Unk021545d8 *a0, s16 *a1, struct Unk020940a0 *a2, s32 a3, s16 a4) {
+s32 func_02094814(struct Unk021545d8 *a0, s16 *a1, s32 *a2, s32 a3, s16 a4) {
     s32 v1;
 
     v1 = func_020940a0(a1, a2, a3, a4);
     if (v1 >= 0) {
-        if (func_02093bc4(a0->mUnk_14, a1, a2->mUnk_00) != 1) {
+        if (func_02093bc4(a0->mUnk_14, a1, *a2) != 1) {
             v1 = -4;
         } else {
-            func_02093754(a0->mUnk_14, a1, a2->mUnk_00, a4);
+            func_02093754(a0->mUnk_14, a1, *a2, a4);
             a0->mUnk_14->mUnk_02 = 0x100;
         }
     }
@@ -38,7 +38,7 @@ s32 func_02094740(struct Unk02154664B **a0, u32 a1, s16 *a2, struct Unk020940a0 
     if (a1 >= v1->mUnk_00) {
         return 0;
     }
-    v2 = func_020940a0(a2, &a3, 0, a3.mUnk_04);
+    v2 = func_020940a0(a2, &a3.mUnk_00, 0, a3.mUnk_04);
     if (v2 >= 0) {
         v3 = &(*a0)->mUnk_94[a1];
         if (func_02093bc4(v3->mUnk_14, a2, a3.mUnk_00) != 1) {
@@ -231,7 +231,7 @@ void func_0209417c(struct Unk021545d8 *a0) {
     a0->mUnk_14 = 0;
 }
 
-s32 func_020940a0(s16 *a0, struct Unk020940a0 *a1, s32 a2, s32 a3) {
+s32 func_020940a0(s16 *a0, s32 *a1, s32 a2, s32 a3) {
     u32 v1;
     s32 v2;
     u32 v3;
@@ -239,7 +239,7 @@ s32 func_020940a0(s16 *a0, struct Unk020940a0 *a1, s32 a2, s32 a3) {
     s32 b0;
     s32 b4;
 
-    v1 = a1->mUnk_00;
+    v1 = *a1;
     if (v1 < 0x3e8) {
         return -2;
     }
@@ -252,7 +252,7 @@ s32 func_020940a0(s16 *a0, struct Unk020940a0 *a1, s32 a2, s32 a3) {
             return -4;
         }
     }
-    func_02093f10(a0, a1->mUnk_00, &b0, &b4);
+    func_02093f10(a0, *a1, &b0, &b4);
     v3 = b4;
     if (v3 <= 0x3e8) {
         return -2;
@@ -261,7 +261,7 @@ s32 func_020940a0(s16 *a0, struct Unk020940a0 *a1, s32 a2, s32 a3) {
         a0[v4] = a0[b0 + v4];
         v4++;
     }
-    a1->mUnk_00 = v3;
+    *a1 = v3;
     return 0;
 }
 

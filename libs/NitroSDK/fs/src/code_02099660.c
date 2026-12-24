@@ -49,7 +49,7 @@ OSMessageQueue data_02154f2c;
 OSMessageQueue data_02154f18;
 struct Unk02154f54 data_02154f54;
 
-void func_02099aa4(void) {
+void func_02099aa4(void *a0) {
     s32 b0;
     s32 v2;
     s32 v3;
@@ -63,7 +63,7 @@ void func_02099aa4(void) {
         ReceiveMessage(&data_02154f40, (OSMessage *) (&b0), 1);
         v2 = b0 & ~0xff000000;
         v1 = b0 & 0xff000000;
-        v3 = func_02094814(data_021545d8, data_0215465c, (struct Unk020940a0 *) &data_02154658, 0, data_021545fc);
+        v3 = func_02094814(data_021545d8, data_0215465c, &data_02154658, 0, data_021545fc);
         if (v1 == 0x10000000) {
             if (v3 == -3 || v3 == -2) {
                 b4 = 0;
@@ -106,7 +106,7 @@ void func_020999e8(void) {
     InitMessageQueue(&data_02154f40, data_02154f14, 1);
     InitMessageQueue(&data_02154f2c, data_02154f10, 1);
     InitMessageQueue(&data_02154f18, data_02154f08, 1);
-    CreateThread(&data_02154f54.mUnk_00, (void (*)()) func_02099aa4, 0, &data_02154f54 + 1, 0x600, 0x18);
+    CreateThread(&data_02154f54.mUnk_00, func_02099aa4, 0, &data_02154f54 + 1, 0x600, 0x18);
     OS_WakeupThreadDirect(&data_02154f54.mUnk_00);
     data_02154f0c = 1;
 }
@@ -235,7 +235,7 @@ void func_020996c8(void) {
 
 void func_02099670(struct Unk02097a2c *a0, s32 a1, s32 a2) {
     func_02097a2c(a0, 0, 0, 0x1f40, 0, data_02154ef8);
-    func_02097ac0(a1, a2, 0x3c, (u32) a0);
+    func_02097ac0(a1, a2, 0x3c, a0);
 }
 
 s32 func_02099660(void) {

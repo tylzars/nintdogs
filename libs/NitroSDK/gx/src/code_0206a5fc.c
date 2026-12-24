@@ -14,13 +14,13 @@ void G3X_InitTable(void) {
     s32 writeIndex;
 
     if (GXi_DmaId != -1) {
-        MI_DmaFill32Async(GXi_DmaId, (void *) 0x4000330, 0, 0x10, 0, 0);
-        MI_DmaFill32(GXi_DmaId, (void *) 0x4000360, 0, 0x60);
+        MI_DmaFill32Async(GXi_DmaId, (void *) &reg_G3X_EDGE_COLOR_0, 0, 0x10, 0, 0);
+        MI_DmaFill32(GXi_DmaId, (void *) &reg_G3X_FOG_TABLE_0, 0, 0x60);
     } else {
         zero0 = 0;
-        MIi_CpuClear32(zero0, (void *) 0x4000330, 0x10);
+        MIi_CpuClear32(zero0, (void *) &reg_G3X_EDGE_COLOR_0, 0x10);
         zero1 = 0;
-        MIi_CpuClear32(zero1, (void *) 0x4000360, 0x60);
+        MIi_CpuClear32(zero1, (void *) &reg_G3X_FOG_TABLE_0, 0x60);
     }
     for (writeIndex = 0; writeIndex < 32; writeIndex++) {
         reg_G3_SHININESS = 0;

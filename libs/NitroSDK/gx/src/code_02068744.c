@@ -27,11 +27,11 @@ void GX_InitGXState(void) {
     gVramBankMasks.mSubObj = 0;
     gVramBankMasks.mSubBgExtPltt = 0;
     gVramBankMasks.mSubObjExtPltt = 0;
-    *(vu32 *) 0x4000240 = 0;
+    reg_GX_VRAMCNT = 0;
     reg_GX_VRAMCNT_E = 0;
     reg_GX_VRAMCNT_F = 0;
     reg_GX_VRAMCNT_G = 0;
-    *(vu16 *) 0x4000248 = 0;
+    reg_GX_VRAM_HI_CNT = 0;
 }
 
 void GX_Init(void) {
@@ -51,17 +51,17 @@ void GX_Init(void) {
     reg_GX_DISPSTAT = 0;
     reg_GX_DISPCNT = 0;
     if (GXi_DmaId != -1) {
-        MI_DmaFill32(GXi_DmaId, (void *) 0x4000008, 0, 0x60);
+        MI_DmaFill32(GXi_DmaId, (void *) &reg_G2_BG0CNT, 0, 0x60);
         reg_GX_MASTER_BRIGHT = 0;
-        MI_DmaFill32(GXi_DmaId, (void *) 0x4001000, 0, 0x70);
+        MI_DmaFill32(GXi_DmaId, (void *) &reg_GXS_DB_DISPCNT, 0, 0x70);
     } else {
         volatile u32 zeroFirst = 0;
         volatile u32 zeroSecond;
 
-        MIi_CpuClear32(zeroFirst, (void *) 0x4000008, 0x60);
+        MIi_CpuClear32(zeroFirst, (void *) &reg_G2_BG0CNT, 0x60);
         reg_GX_MASTER_BRIGHT = 0;
         zeroSecond = 0;
-        MIi_CpuClear32(zeroSecond, (void *) 0x4001000, 0x70);
+        MIi_CpuClear32(zeroSecond, (void *) &reg_GXS_DB_DISPCNT, 0x70);
     }
     reg_G2_BG2PA = 0x100;
     reg_G2_BG2PD = 0x100;
