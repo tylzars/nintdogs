@@ -175,31 +175,31 @@ void func_ov005_0215f950(s32 a0) {
 void func_ov005_0215f7cc(void) {
     s16 v1;
     s32 v2;
-    s32 v3;
+    struct Unk02081174 *v3;
     struct Unk02111fc4 *v4;
-    s32 v5;
+    struct Unk0215a070 *v5;
     s16 v6;
     s32 v7;
-    s32 v8;
+    struct Unk02081174 *v8;
     struct Unk02111fc4 *v9;
-    s32 v10;
-    s32 v11;
+    struct Unk0215a070 *v10;
+    struct Unk02081174 *v11;
     struct Unk02111fc4 *v12;
-    s32 v13;
-    s32 v14;
+    struct Unk0215a070 *v13;
+    struct Unk02081174 *v14;
     struct Unk02111fc4 *v15;
-    s32 v16;
-    s32 v17;
+    struct Unk0215a070 *v16;
+    struct Unk02081174 *v17;
     struct Unk02111fc4 *v18;
-    s32 v19;
+    struct Unk0215a070 *v19;
 
     v1 = 0;
     v2 = 0;
     do {
-        v3 = (s32) (&data_ov005_02165fa0->mUnk_0c)[v1];
+        v3 = (&data_ov005_02165fa0->mUnk_0c)[v1];
         if (v3 != 0) {
             v4 = data_0215a070;
-            v5 = v4 != 0 ? (s32) v4->mUnk_00 : 0;
+            v5 = v4 != 0 ? v4->mUnk_00 : 0;
             func_02081174(v5, v3);
             (&data_ov005_02165fa0->mUnk_0c)[v1] = (struct Unk02081174 *) v2;
         }
@@ -208,35 +208,35 @@ void func_ov005_0215f7cc(void) {
     v6 = 0;
     v7 = 0;
     do {
-        v8 = (s32) (&data_ov005_02165fa0->mUnk_38)[v6];
+        v8 = (&data_ov005_02165fa0->mUnk_38)[v6];
         if (v8 != 0) {
             v9 = data_0215a070;
-            v10 = v9 != 0 ? (s32) v9->mUnk_00 : 0;
+            v10 = v9 != 0 ? v9->mUnk_00 : 0;
             func_02081174(v10, v8);
             (&data_ov005_02165fa0->mUnk_38)[v6] = (struct Unk02081174 *) v7;
         }
         v6++;
     } while (v6 < 4);
-    v11 = (s32) data_ov005_02165fa0->mUnk_48;
+    v11 = data_ov005_02165fa0->mUnk_48;
     if (v11 != 0) {
         v12 = data_0215a070;
-        v13 = v12 != 0 ? (s32) v12->mUnk_00 : 0;
+        v13 = v12 != 0 ? v12->mUnk_00 : 0;
         func_02081174(v13, v11);
         data_ov005_02165fa0->mUnk_48 = 0;
     }
-    v14 = (s32) data_ov005_02165fa0->mUnk_4c;
+    v14 = data_ov005_02165fa0->mUnk_4c;
     if (v14 != 0) {
         v15 = data_0215a070;
-        v16 = v15 != 0 ? (s32) v15->mUnk_00 : 0;
+        v16 = v15 != 0 ? v15->mUnk_00 : 0;
         func_02081174(v16, v14);
         data_ov005_02165fa0->mUnk_4c = 0;
     }
-    v17 = (s32) data_ov005_02165fa0->mUnk_50;
+    v17 = data_ov005_02165fa0->mUnk_50;
     if (v17 == 0) {
         return;
     }
     v18 = data_0215a070;
-    v19 = v18 != 0 ? (s32) v18->mUnk_00 : 0;
+    v19 = v18 != 0 ? v18->mUnk_00 : 0;
     func_02081174(v19, v17);
     data_ov005_02165fa0->mUnk_50 = 0;
 }

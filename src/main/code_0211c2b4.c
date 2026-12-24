@@ -246,27 +246,27 @@ void func_0211c830(Vec3 *a0, s32 a1) {
     v2 = v1 ? v1->mUnk_00 : 0;
     v3 = data_0215a080->mUnk_2c;
     if (v3) {
-        func_02081174((s32) v2, (s32) v3);
+        func_02081174(v2, v3);
         data_0215a080->mUnk_2c = 0;
     }
     v4 = data_0215a080->mUnk_30;
     if (v4) {
-        func_02081174((s32) v2, (s32) v4);
+        func_02081174(v2, v4);
         data_0215a080->mUnk_30 = 0;
     }
     v5 = data_0215a080->mUnk_34;
     if (v5) {
-        func_02081174((s32) v2, (s32) v5);
+        func_02081174(v2, v5);
         data_0215a080->mUnk_34 = 0;
     }
     v6 = data_0215a080->mUnk_38;
     if (v6) {
-        func_02081174((s32) v2, (s32) v6);
+        func_02081174(v2, v6);
         data_0215a080->mUnk_38 = 0;
     }
     v7 = data_0215a080->mUnk_3c;
     if (v7) {
-        func_02081174((s32) v2, (s32) v7);
+        func_02081174(v2, v7);
         data_0215a080->mUnk_3c = 0;
     }
     data_0215a080->mUnk_2c = func_0208129c(v2, 0x3d, a0);

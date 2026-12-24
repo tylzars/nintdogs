@@ -114,7 +114,7 @@ void func_0211f270(struct Unk0211fa88 *a0) {
     func_020f2774();
     v10 = 0;
     {
-        u8 b72[3] = {0xff, 0xff, 0xff};
+        s8 b72[3] = {-1, -1, -1};
         u8 b75[7] = {0x10, 0x11, 0x12, 0x13, 0x14, 0x15, 0x3a};
         u8 b82[7] = {0, 1, 2, 3, 4, 5, 6};
 
@@ -143,7 +143,7 @@ void func_0211f270(struct Unk0211fa88 *a0) {
                 case 0x10:
                 case 0x11:
                 case 0x12:
-                    v43 = ((s8 *) b72)[v27];
+                    v43 = b72[v27];
                     if (v43 != -1) {
                         func_020f1ba4(v38, v5, b75[v27], b82[v27],
                                       func_020280e4((struct Unk020280e4 *) func_01ffdb08(v43)));
@@ -174,8 +174,7 @@ void func_0211f270(struct Unk0211fa88 *a0) {
             }
         }
     }
-    func_020ff5e8(2, 7, 0xa, (NNSG2dBinaryFileHeader *) a0->mUnk_17c.mUnk_00, (Unk02085d14 *) a0->mUnk_17c.mUnk_04,
-                  a0->mUnk_17c.mUnk_08, 0, 0);
+    func_020ff5e8(2, 7, 0xa, a0->mUnk_17c.mUnk_00, a0->mUnk_17c.mUnk_04, a0->mUnk_17c.mUnk_08, 0, 0);
     v47 = 0;
     v50 = 0;
     for (v25 = 0; v25 < 3; v25++) {

@@ -10,6 +10,7 @@
 #include "main/code_020d73dc.h"
 #include "main/code_020ed8a0.h"
 #include "main/code_0211c2b4.h"
+#include "main/code_0211e344.h"
 #include "ov004/code_0216279c.h"
 #include "registers.h"
 
@@ -27,7 +28,7 @@ static inline void func_0211e1ac_inline(s32 a0, s32 a1) {
     reg_G2S_DB_BG1OFS = (a0 & 0x1ff) | (0x1ff0000 & (a1 << 0x10));
 }
 
-void func_0211e1ac(struct Unk0211e1ac *a0) {
+void func_0211e1ac(struct Unk0211fa88 *a0) {
     s32 v1;
     s32 v2;
     s32 v3;

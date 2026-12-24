@@ -250,7 +250,7 @@ void func_02113184(struct Unk021131b4X *a0, s32 *a1) {
 
 void func_02113124(struct Unk021249c8 *a0) {
     struct Unk02113124B *v1;
-    s32 v2;
+    struct Unk02081174 *v2;
     struct Unk02111fc4 *v3;
     struct Unk0215a070 *v4;
     struct Unk0215a070 *v5;
@@ -267,7 +267,7 @@ void func_02113124(struct Unk021249c8 *a0) {
         return;
     }
     v5 = v3 ? v3->mUnk_00 : 0;
-    func_02081174((s32) v5, v2);
+    func_02081174(v5, v2);
     v1->mUnk_04 = 0;
 }
 

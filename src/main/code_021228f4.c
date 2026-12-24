@@ -304,12 +304,12 @@ void func_021229f8(struct Unk021229f8 *a0) {
     func_021232d0(a0);
 }
 
-void func_02122948(struct Unk02122948 *a0) {
+void func_02122948(struct Unk021229f8 *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
 
-    *(volatile s32 *) 0x4001014 = 0x1ff0000 & (a0->mUnk_0c >> 0xc << 0x10);
+    reg_G2S_DB_BG1OFS = 0x1ff0000 & (a0->mUnk_0c >> 0xc << 0x10);
     v1 = a0->mUnk_00;
     if (v1 == 0 || v1 == 4) {
         v2 = a0->mUnk_10 >> 0xc;

@@ -70,7 +70,7 @@ struct Unkov005_021649e0 {
 
 struct Unkov005_021649e0B {
     /* 00 */ u8 pad_00[0x20];
-    /* 20 */ s32 mUnk_20;
+    /* 20 */ struct Unk02081174 *mUnk_20;
 };
 
 struct Unkov005_02164b18Y {

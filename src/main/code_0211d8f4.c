@@ -21,23 +21,23 @@ struct Unk0215a080 **func_0211da1c(void) {
     if (v2) {
         v3 = data_0215a080->mUnk_2c;
         if (v3) {
-            func_02081174((s32) v2, (s32) v3);
+            func_02081174(v2, v3);
         }
         v4 = data_0215a080->mUnk_30;
         if (v4) {
-            func_02081174((s32) v2, (s32) v4);
+            func_02081174(v2, v4);
         }
         v5 = data_0215a080->mUnk_34;
         if (v5) {
-            func_02081174((s32) v2, (s32) v5);
+            func_02081174(v2, v5);
         }
         v6 = data_0215a080->mUnk_38;
         if (v6) {
-            func_02081174((s32) v2, (s32) v6);
+            func_02081174(v2, v6);
         }
         v7 = data_0215a080->mUnk_3c;
         if (v7) {
-            func_02081174((s32) v2, (s32) v7);
+            func_02081174(v2, v7);
         }
     }
     data_0215a080 = 0;

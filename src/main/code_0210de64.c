@@ -22,7 +22,7 @@ static inline void func_0210de64_inline(struct Unk0210de0c *a0, s32 a1, s32 (*a2
     struct Unk0215a070 *v2;
 
     v1 = a0->mUnk_214;
-    func_02081174((s32) (data_0215a070 ? data_0215a070->mUnk_00 : 0), (s32) v1->mUnk_1c);
+    func_02081174(data_0215a070 ? data_0215a070->mUnk_00 : 0, v1->mUnk_1c);
     v1->mUnk_1c = 0;
     data_0215a064.mUnk_00 = a0->mUnk_bc;
     data_0215a060 = v1->mUnk_0c >> 5;

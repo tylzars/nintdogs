@@ -365,9 +365,9 @@ struct Unk02081174 *func_02081208(struct Unk0215a070 *a0, s32 a1, s32 (*a2)()) {
     return v1;
 }
 
-void func_02081174(s32 a0, s32 a1) {
-    struct Unk0215a070 *v8 = (struct Unk0215a070 *) a0;
-    struct Unk02081174 *v7 = (struct Unk02081174 *) a1;
+void func_02081174(struct Unk0215a070 *a0, struct Unk02081174 *a1) {
+    struct Unk0215a070 *v8 = a0;
+    struct Unk02081174 *v7 = a1;
     struct Unk02081174 *v1;
     struct Unk02085b48Y *v2;
     struct Unk02085b48Y *v3;
@@ -407,7 +407,7 @@ void func_02081130(struct Unk0215a070 *a0) {
     }
     do {
         v2 = v1->mUnk_00;
-        func_02081174((s32) a0, (s32) v1);
+        func_02081174(a0, v1);
         v1 = v2;
     } while (v2);
 }

@@ -17,19 +17,19 @@
 #include "vram_transfer_queue.h"
 #include "registers.h"
 
-struct Unk02103848Y data_02145a40 = {0x14, 0x15, 0x16, 0x17};
-struct Unk02103848X data_02145a50 = {0x18, 0x19, 0x1a, 0x1b};
+s32 data_02145a40[4] = {0x14, 0x15, 0x16, 0x17};
+s32 data_02145a50[4] = {0x18, 0x19, 0x1a, 0x1b};
 
 void func_02103d4c(struct Unk02103848 *a0) {
     func_02103da8(a0);
     func_020ed280(2, 8, 1);
-    *(volatile s32 *) 0x400101c = 0;
+    reg_G2S_DB_BG3OFS = 0;
     reg_G2S_DB_BG3CNT = reg_G2S_DB_BG3CNT & ~0x40;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 1;
     a0->mUnk_00 = 0;
 }
 
-void func_02103bc0(struct Unk02103bc0Z *a0) {
+void func_02103bc0(struct Unk02103848 *a0) {
     GXS_SetGraphicsMode(0);
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & 0x43) | 0x504;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x604;
@@ -41,19 +41,19 @@ void func_02103bc0(struct Unk02103bc0Z *a0) {
     reg_G2S_DB_WIN0V = 0xbf;
     reg_G2S_DB_WIN1H = 0xff;
     reg_G2S_DB_WIN1V = 0xbf;
-    *(volatile s32 *) 0x4001014 = 0;
-    *(volatile s32 *) 0x4001018 = 0;
+    reg_G2S_DB_BG1OFS = 0;
+    reg_G2S_DB_BG2OFS = 0;
     reg_G2S_DB_BG1CNT = reg_G2S_DB_BG1CNT & ~0x40;
     reg_G2S_DB_BG2CNT = reg_G2S_DB_BG2CNT & ~0x40;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 2;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | 3;
     NNS_GfdRegisterNewVramTransferTask(0x1f, 0, a0->mUnk_0c, 0x1c0);
-    NNS_GfdRegisterNewVramTransferTask(data_02145a40.mUnk_08, 0, a0->mUnk_08, 0x8000);
-    NNS_GfdRegisterNewVramTransferTask(data_02145a50.mUnk_08, 0, a0->mUnk_18, 0x800);
+    NNS_GfdRegisterNewVramTransferTask(data_02145a40[2], 0, a0->mUnk_08, 0x8000);
+    NNS_GfdRegisterNewVramTransferTask(data_02145a50[2], 0, a0->mUnk_18, 0x800);
     a0->mUnk_00 = 0;
 }
 
-void func_02103a04(struct Unk02103a04Z *a0) {
+void func_02103a04(struct Unk02103848 *a0) {
     GXS_SetGraphicsMode(0);
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & 0x43) | 0x504;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x604;
@@ -65,21 +65,21 @@ void func_02103a04(struct Unk02103a04Z *a0) {
     reg_G2S_DB_WIN0V = 0xbf;
     reg_G2S_DB_WIN1H = 0xff;
     reg_G2S_DB_WIN1V = 0xbf;
-    *(volatile s32 *) 0x4001014 = 0;
-    *(volatile s32 *) 0x4001018 = 0;
+    reg_G2S_DB_BG1OFS = 0;
+    reg_G2S_DB_BG2OFS = 0;
     reg_G2S_DB_BG1CNT = reg_G2S_DB_BG1CNT & ~0x40;
     reg_G2S_DB_BG2CNT = reg_G2S_DB_BG2CNT & ~0x40;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 2;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | 3;
     NNS_GfdRegisterNewVramTransferTask(0x1f, 0, a0->mUnk_0c, 0x1c0);
-    NNS_GfdRegisterNewVramTransferTask(data_02145a40.mUnk_04, 0, a0->mUnk_08, 0x8000);
-    NNS_GfdRegisterNewVramTransferTask(data_02145a50.mUnk_04, 0, a0->mUnk_14, 0x800);
-    NNS_GfdRegisterNewVramTransferTask(data_02145a40.mUnk_08, 0, a0->mUnk_08, 0x8000);
-    NNS_GfdRegisterNewVramTransferTask(data_02145a50.mUnk_08, 0, a0->mUnk_18, 0x800);
+    NNS_GfdRegisterNewVramTransferTask(data_02145a40[1], 0, a0->mUnk_08, 0x8000);
+    NNS_GfdRegisterNewVramTransferTask(data_02145a50[1], 0, a0->mUnk_14, 0x800);
+    NNS_GfdRegisterNewVramTransferTask(data_02145a40[2], 0, a0->mUnk_08, 0x8000);
+    NNS_GfdRegisterNewVramTransferTask(data_02145a50[2], 0, a0->mUnk_18, 0x800);
     a0->mUnk_00 = 0;
 }
 
-void func_02103848(struct Unk02103848Z *a0) {
+void func_02103848(struct Unk02103848 *a0) {
     GXS_SetGraphicsMode(0);
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & 0x43) | 0x504;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x604;
@@ -91,21 +91,21 @@ void func_02103848(struct Unk02103848Z *a0) {
     reg_G2S_DB_WIN0V = 0xbf;
     reg_G2S_DB_WIN1H = 0xff;
     reg_G2S_DB_WIN1V = 0xbf;
-    *(volatile s32 *) 0x4001014 = 0;
-    *(volatile s32 *) 0x4001018 = 0;
+    reg_G2S_DB_BG1OFS = 0;
+    reg_G2S_DB_BG2OFS = 0;
     reg_G2S_DB_BG1CNT = reg_G2S_DB_BG1CNT & ~0x40;
     reg_G2S_DB_BG2CNT = reg_G2S_DB_BG2CNT & ~0x40;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 2;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | 3;
     NNS_GfdRegisterNewVramTransferTask(0x1f, 0, a0->mUnk_0c, 0xe0);
-    NNS_GfdRegisterNewVramTransferTask(data_02145a40.mUnk_04, 0, a0->mUnk_08, 0x1c00);
-    NNS_GfdRegisterNewVramTransferTask(data_02145a50.mUnk_04, 0, a0->mUnk_14, 0x800);
-    NNS_GfdRegisterNewVramTransferTask(data_02145a40.mUnk_08, 0, a0->mUnk_08, 0x1c00);
-    NNS_GfdRegisterNewVramTransferTask(data_02145a50.mUnk_08, 0, a0->mUnk_18, 0x800);
+    NNS_GfdRegisterNewVramTransferTask(data_02145a40[1], 0, a0->mUnk_08, 0x1c00);
+    NNS_GfdRegisterNewVramTransferTask(data_02145a50[1], 0, a0->mUnk_14, 0x800);
+    NNS_GfdRegisterNewVramTransferTask(data_02145a40[2], 0, a0->mUnk_08, 0x1c00);
+    NNS_GfdRegisterNewVramTransferTask(data_02145a50[2], 0, a0->mUnk_18, 0x800);
     a0->mUnk_00 = 0;
 }
 
-void func_021037dc(struct Unk021037dcZ *a0) {
+void func_021037dc(struct Unk02102c34X *a0) {
     void *v1;
 
     func_020ed280(0, 0x10, 1);
@@ -135,7 +135,7 @@ void func_02103718(struct Unk02103718Z *a0) {
     a0->mUnk_00 = 0;
 }
 
-void func_021036b8(struct Unk021036b8Z *a0) {
+void func_021036b8(struct Unk02102c34X *a0) {
     struct Unk0215a028 *v1;
 
     v1 = data_02159eb4;
@@ -148,18 +148,18 @@ void func_021036b8(struct Unk021036b8Z *a0) {
 }
 
 void func_02103688(s32 a0, u8 *a1, s32 a2, s32 a3) {
-    NNS_GfdRegisterNewVramTransferTask(((s32 *) &data_02145a40)[a0], a2, a1, a3);
+    NNS_GfdRegisterNewVramTransferTask(data_02145a40[a0], a2, a1, a3);
 }
 
 void func_02103658(s32 a0, u8 *a1, s32 a2, s32 a3) {
-    NNS_GfdRegisterNewVramTransferTask(((s32 *) &data_02145a50)[a0], a2, a1, a3);
+    NNS_GfdRegisterNewVramTransferTask(data_02145a50[a0], a2, a1, a3);
 }
 
 void func_02103614(s32 a0) {
     volatile u16 b0;
 
     b0 = 0;
-    MIi_CpuClear16(b0, &data_02159eb4->mUnk_1dec[a0], 0x294);
+    MIi_CpuClear16(b0, &data_02159eb4->mUnk_1dec[a0], sizeof(struct Unk02102c34X));
 }
 
 void func_02103540(s32 a0, NNSG2dBinaryFileHeader *a1) {
@@ -277,7 +277,7 @@ s32 func_021032f0(s32 a0, NNSG2dBinaryFileHeader *a1) {
 }
 
 struct Unk020f240cT *func_021032d0(s32 a0) {
-    return ((struct Unk021032d0Y *) data_02159eb4)->mUnk_1df4[a0].mUnk_00;
+    return (struct Unk020f240cT *) data_02159eb4->mUnk_1dec[a0].mUnk_08;
 }
 
 Unk02085d14 *func_021032b0(s32 a0) {

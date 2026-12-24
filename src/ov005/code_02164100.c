@@ -173,7 +173,7 @@ void func_ov005_02164a3c(struct Unk020a7924 *a0, struct Unk0207d42cB **a1) {
 
 void func_ov005_021649e0(struct Unkov005_021649e0 *a0, s32 a1, s32 a2) {
     struct Unkov005_021649e0B *v1;
-    s32 v2;
+    struct Unk02081174 *v2;
     struct Unk02111fc4 *v3;
     struct Unk0215a070 *v4;
     struct Unk0215a070 *v5;
@@ -189,7 +189,7 @@ void func_ov005_021649e0(struct Unkov005_021649e0 *a0, s32 a1, s32 a2) {
         return;
     }
     v5 = v3 ? v3->mUnk_00 : 0;
-    func_02081174((s32) v5, v2);
+    func_02081174(v5, v2);
     v1->mUnk_20 = 0;
 }
 

@@ -20,6 +20,7 @@
 #include "main/code_020f8f04.h"
 #include "main/code_020fe530.h"
 #include "main/code_020ff1b4.h"
+#include "main/code_02120a10.h"
 #include "main/code_02102570.h"
 #include "main/code_02102e30.h"
 #include "main/code_02103240.h"
@@ -63,7 +64,7 @@ static inline void func_02120888_inline(s32 a0, s32 a1) {
     reg_G2S_DB_BG1OFS = (a0 & 0x1ff) | (0x1ff0000 & (a1 << 0x10));
 }
 
-void func_02120888(struct Unk02120888Z *a0) {
+void func_02120888(struct Unk02120a10 *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -106,7 +107,7 @@ void func_02120848(void) {
 
 void func_02120844(void) {}
 
-struct Unk020edc34 *func_02120804(struct Unk02120804 *a0) {
+struct Unk020edc34 *func_02120804(struct Unk02120a10 *a0) {
     struct Unk020edc34 *v1;
 
     if (a0->mUnk_64 == 0) {
@@ -335,7 +336,7 @@ static inline void func_0211fe38_inline(s32 a0, s32 a1) {
     reg_G2S_DB_BG1OFS = (a0 & 0x1ff) | (0x1ff0000 & (a1 << 0x10));
 }
 
-void func_0211fe38(struct Unk0211fe38Z *a0) {
+void func_0211fe38(struct Unk0211ffc0Y *a0) {
     s32 v1;
     s32 v2;
     s32 v3;

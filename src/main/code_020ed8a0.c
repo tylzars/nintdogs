@@ -286,10 +286,10 @@ void func_020ed8a0(void) {
     v11 = &v2[1];
     v3 = &v1->mUnk_1dec[0].mUnk_24.mUnk_00;
     if (v11->mUnk_00 != 0) {
-        func_021036b8((struct Unk021036b8Z *) v11);
+        func_021036b8(v11);
     }
     if (v2->mUnk_00 != 0) {
-        func_021037dc((struct Unk021037dcZ *) v2);
+        func_021037dc(v2);
     }
     if (*v3 != 0) {
         func_02103718((struct Unk02103718Z *) v3);
@@ -357,13 +357,13 @@ void func_020ed8a0(void) {
             func_02103d4c(v7);
             break;
         case 3:
-            func_02103bc0((struct Unk02103bc0Z *) v7);
+            func_02103bc0(v7);
             break;
         case 4:
-            func_02103a04((struct Unk02103a04Z *) v7);
+            func_02103a04(v7);
             break;
         case 7:
-            func_02103848((struct Unk02103848Z *) v7);
+            func_02103848(v7);
             break;
     }
     data_02159eb4->mUnk_54e8.mUnk_6b18.mUnk_838 = 0;

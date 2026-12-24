@@ -100,6 +100,7 @@
 #define reg_G2S_DB_BG0OFS (*(vu32 *) 0x04001010)
 #define reg_G2S_DB_BG1OFS (*(vu32 *) 0x04001014)
 #define reg_G2S_DB_BG2OFS (*(vu32 *) 0x04001018)
+#define reg_G2S_DB_BG3OFS (*(vu32 *) 0x0400101c)
 #define reg_G2S_DB_BG2PA (*(vu16 *) 0x04001020)
 #define reg_G2S_DB_BG2PD (*(vu16 *) 0x04001026)
 #define reg_G2S_DB_BG3PA (*(vu16 *) 0x04001030)

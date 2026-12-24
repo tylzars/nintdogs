@@ -6,20 +6,11 @@
 #include "main/code_020c665c.h"
 
 struct Unk020edc34;
-struct Unk0211fe38Z;
+struct Unk02120a10;
 struct Unk0211ffc0V;
 struct Unk0211ffc0Y;
 struct Unk0211ffc0Z;
-struct Unk02120804;
-struct Unk02120888Z;
 struct Unk02145f98B;
-
-struct Unk0211fe38Z {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 pad_04[2];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-};
 
 struct Unk0211ffc0V {
     /* 00 */ s32 pad_00[22];
@@ -48,20 +39,6 @@ struct Unk0211ffc0Y {
     /* 1ca0 */ s32 mUnk_1ca0;
 };
 
-struct Unk02120804 {
-    /* 00 */ u8 pad_00[0x64];
-    /* 64 */ s8 mUnk_64;
-    /* 65 */ u8 pad_65[0x53];
-    /* b8 */ u8 mUnk_b8[0x4];
-};
-
-struct Unk02120888Z {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 pad_04[2];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-};
-
 extern const u8 data_021319c4[];
 extern const u8 data_021319c8[];
 extern const u8 data_021319cc[];
@@ -70,14 +47,14 @@ extern const u8 data_021319dc[];
 extern const u8 data_021319e4[];
 extern struct Unk02145f98B data_0214b7e4;
 
-void func_0211fe38(struct Unk0211fe38Z *a0);
+void func_0211fe38(struct Unk0211ffc0Y *a0);
 void func_0211ffc0(struct Unk0211ffc0Y *a0);
 void func_02120414(void);
 void func_02120418(void);
 void func_0212041c(struct Unk0211ffc0Y *a0);
-struct Unk020edc34 *func_02120804(struct Unk02120804 *a0);
+struct Unk020edc34 *func_02120804(struct Unk02120a10 *a0);
 void func_02120844(void);
 void func_02120848(void);
 void func_02120874(void);
 void func_02120884(void);
-void func_02120888(struct Unk02120888Z *a0);
+void func_02120888(struct Unk02120a10 *a0);

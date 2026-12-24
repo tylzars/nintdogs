@@ -40,7 +40,7 @@ struct Unk02113074 {
 
 struct Unk02113124B {
     /* 0 */ u8 pad_00[0x4];
-    /* 4 */ s32 mUnk_04;
+    /* 4 */ struct Unk02081174 *mUnk_04;
 };
 
 struct Unk021131b4X {

@@ -149,7 +149,7 @@ void func_ov005_02165430(struct Unk021249c8 *a0) {
         return;
     }
     for (v4 = 0; v4 < 4; v4++) {
-        func_02081174((s32) (data_0215a070 ? data_0215a070->mUnk_00 : 0), (s32) (&v1->mUnk_08)[v4]);
+        func_02081174(data_0215a070 ? data_0215a070->mUnk_00 : 0, (&v1->mUnk_08)[v4]);
         (&v1->mUnk_08)[v4] = 0;
     }
 }
