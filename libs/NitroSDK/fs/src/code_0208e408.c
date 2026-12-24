@@ -36,9 +36,9 @@ const s16 data_0212ba64[64] = {0x8b, 0x8b, 0x8b, 0x8b, 0x8b, 0x8b, 0x8b, 0x8b, 0
                                0x88, 0x8a, 0x8a, 0x90, 0x83, 0x8a, 0x8e, 0x81, 0x8a, 0x84, 0x85, 0x8d, 0x80,
                                0x8b, 0x8b, 0x8b, 0x8b, 0x88, 0x8b, 0x8d, 0x84, 0x8c, 0x8e, 0x90, 0x83};
 s32 data_0213ceb4 = 0x1f4;
-struct Unk02070c84B *data_021544d4[1];
 
 struct Unk0215446c data_0215446c;
+struct Unk0215449c data_0215449c;
 
 s32 func_0208f08c(s32 a0, s32 a1) {
     s32 v1;
@@ -80,7 +80,7 @@ s32 func_0208ef10(s32 a0, s32 a1) {
     NNSSndSeqPlayer **v2;
 
     v1 = &data_0215449c;
-    v2 = (NNSSndSeqPlayer **) data_021544d4;
+    v2 = (NNSSndSeqPlayer **) &data_0215449c.mUnk_38;
     v1->mUnk_20 = 0;
     if (!*v2 && v1->mUnk_24 == 0) {
         NNS_SndArcPlayerStartSeqArc(v2, 0x43, 0);

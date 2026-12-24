@@ -37,7 +37,9 @@ u8 data_0213df08[24] = "/ht_shop_obj_00.NCLR";
 u8 data_0213df20[32] = "/ht_shopDogColorSelect_00.bnll";
 u8 data_0213df40[36] = "/ht_shopDogColorSelect_bg_00.NCLR";
 u8 data_0213df64[36] = "/ht_shopDogColorSelect_bg_00.NCGR";
-u8 data_0213df88[4] = {0, 0, 0, 0};
+#pragma explicit_zero_data on
+u8 data_0213df88[4] = "";
+#pragma explicit_zero_data reset
 u8 data_0213df8c[36] = "/ht_shopDogColorSelect_bg_00.NSCR";
 
 void func_0209f9bc(void) {}

@@ -38,9 +38,11 @@
 #include "main/code_020ff1b4.h"
 #include "main/code_021049f0.h"
 
-u16 data_021445e4[2] = {0, 0};
-u16 data_021445e8[2] = {0, 0};
-u16 data_021445ec[2] = {0, 0};
+#pragma explicit_zero_data on
+u16 data_021445e4[2] = L"";
+u16 data_021445e8[2] = L"";
+u16 data_021445ec[2] = L"";
+#pragma explicit_zero_data reset
 
 u16 *func_020ea260(s32 a0, s32 a1) {
     s32 v1;

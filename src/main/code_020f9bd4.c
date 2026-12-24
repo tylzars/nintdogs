@@ -33,7 +33,9 @@ u8 data_02144f04[20] = "/script.nce.bncd";
 u8 data_02144f18[16] = "/script.NCLR";
 u8 data_02144f28[16] = "/script.NCLR";
 u8 data_02144f38[16] = "/bg_script.NCGR";
-u8 data_02144f48[4] = {0, 0, 0, 0};
+#pragma explicit_zero_data on
+u8 data_02144f48[4] = "";
+#pragma explicit_zero_data reset
 u8 data_02144f4c[16] = "/bg_script.NSCR";
 
 void func_020fa340(void) {

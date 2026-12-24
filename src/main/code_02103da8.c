@@ -24,7 +24,9 @@
 
 u8 data_02145a94[16] = "/wallpaper.NCLR";
 u8 data_02145aa4[16] = "/wallpaper.NCGR";
-u8 data_02145ab4[4] = {0, 0, 0, 0};
+#pragma explicit_zero_data on
+u8 data_02145ab4[4] = "";
+#pragma explicit_zero_data reset
 u8 data_02145ab8[16] = "/wallpaper.NSCR";
 u16 data_0214628c[2] = {2, 0xffff};
 u16 data_02146290[2] = {1, 0xffff};
@@ -35,7 +37,9 @@ u8 data_021462ec[24] = "/ht_map_obj_01.nce.bncd";
 u8 data_02146304[20] = "/ht_map_obj_01.NCLR";
 u8 data_02146318[20] = "/ht_map_bg_01.NCLR";
 u8 data_0214632c[20] = "/ht_map_bg_01.NCGR";
-u8 data_02146340[4] = {0, 0, 0, 0};
+#pragma explicit_zero_data on
+u8 data_02146340[4] = "";
+#pragma explicit_zero_data reset
 u8 data_02146344[20] = "/ht_map_bg_01.NSCR";
 
 void func_02104720(struct Unk02104720Z *a0) {

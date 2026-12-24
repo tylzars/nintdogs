@@ -22,9 +22,14 @@
 #include "thread_creation_and_scheduling.h"
 #include "tick_counter_and_alarm_init.h"
 
+OSMessage data_02154f08[1];
 s32 data_02154f0c;
+OSMessage data_02154f10[1];
+OSMessage data_02154f14[1];
+OSMessageQueue data_02154f18;
 OSMessageQueue data_02154f2c;
 OSMessageQueue data_02154f40;
+struct Unk02154f54 data_02154f54;
 u32 data_021555e8;
 u32 data_021555ec;
 
@@ -326,8 +331,8 @@ void func_020999e8(void) {
     InitMessageQueue(&data_02154f40, data_02154f14, 1);
     InitMessageQueue(&data_02154f2c, data_02154f10, 1);
     InitMessageQueue(&data_02154f18, data_02154f08, 1);
-    CreateThread(&data_02154f54, (void (*)()) func_02099aa4, 0, &data_021555e8, 0x600, 0x18);
-    OS_WakeupThreadDirect(&data_02154f54);
+    CreateThread(&data_02154f54.mUnk_00, (void (*)()) func_02099aa4, 0, &data_021555e8, 0x600, 0x18);
+    OS_WakeupThreadDirect(&data_02154f54.mUnk_00);
     data_02154f0c = 1;
 }
 

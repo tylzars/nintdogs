@@ -37,7 +37,9 @@ u8 data_0214bb44[16] = "/dogInfo.bnll";
 u8 data_0214bb54[24] = "/fs_dogInfo_obj.NCLR";
 u8 data_0214bb6c[20] = "/fs_dogInfo_bg.NCLR";
 u8 data_0214bb80[20] = "/fs_dogInfo_bg.NCGR";
-u8 data_0214bb94[4] = {0, 0, 0, 0};
+#pragma explicit_zero_data on
+u8 data_0214bb94[4] = "";
+#pragma explicit_zero_data reset
 u8 data_0214bb98[20] = "/fs_dogInfo_bg.NSCR";
 
 void func_02121e38(struct Unk02121e38Z *a0) {

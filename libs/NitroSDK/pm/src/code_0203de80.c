@@ -19,6 +19,14 @@
 #include "main/code_020c8af0.h"
 #include "main/code_02115084.h"
 
+u8 data_02139a4c[8] = "dummy";
+u8 data_02139bf8[20] = "Tan_taste_a.nsbca";
+u8 data_02139c0c[20] = "Tan_taste_b.nsbca";
+u8 data_02139c5c[20] = "Tan_breath_a.nsbca";
+u8 data_02139c84[24] = "Tan_breath_st_a.nsbca";
+u8 data_02139c9c[24] = "Tan_breath_st_a.nsbca";
+u8 *data_02139ccc[6] = {data_02139a4c, data_02139c84, data_02139c5c, data_02139c9c, data_02139bf8, data_02139c0c};
+
 static inline struct Unk02027f7c *func_0203de80_inline(s32 a0) {
     if (a0 < 0 || a0 >= 3) {
         return 0;

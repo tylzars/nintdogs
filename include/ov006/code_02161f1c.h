@@ -87,12 +87,12 @@ struct Unkov006_021627e8Z {
     /* 0 */ s32 mUnk_00[5];
 };
 
-extern s32 data_ov006_02163f54;
+extern char *data_ov006_02163f54;
 extern u8 *data_ov006_02163f9c[];
 extern u8 data_ov006_02163fbc[];
-extern s32 data_ov006_02163fd4;
+extern char *data_ov006_02163fd4;
 extern u8 data_ov006_02163fd8[];
-extern void *data_ov006_02163ff0;
+extern char *data_ov006_02163ff0;
 extern u8 data_ov006_0216400c[];
 extern struct Unkov006_02164264 *data_ov006_02164264;
 

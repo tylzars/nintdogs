@@ -18,6 +18,23 @@
 #include "main/code_021112e8.h"
 #include "main/code_0211a140.h"
 
+const struct Unk027c0bbc data_021316cc[4] = {{15, 9, 18}, {22, 22, 21}, {15, 10, 10}, {23, 23, 21}};
+const struct Unk021316d8 data_021316d8[2] = {
+    {{{-2048, -2867, -2048}, {2048, 2867, 2048}, {4096, 0, 0}}},
+    {{{-2048, -2867, -2048}, {2048, 2867, 2048}, {4096, 0, 0}}},
+};
+const struct Unk027c0bbc data_021316fc[2][4][3] = {
+    {{{25, 19, 31}, {0, 0, 0}, {31, 20, 20}},
+     {{31, 31, 31}, {9, 9, 7}, {31, 31, 31}},
+     {{31, 27, 17}, {0, 0, 0}, {31, 18, 6}},
+     {{31, 31, 23}, {9, 9, 7}, {12, 14, 18}}},
+    {{{25, 19, 31}, {0, 0, 0}, {31, 20, 20}},
+     {{31, 31, 31}, {9, 9, 7}, {31, 31, 31}},
+     {{31, 27, 17}, {0, 0, 0}, {31, 18, 6}},
+     {{31, 31, 23}, {9, 9, 7}, {12, 14, 18}}},
+};
+u8 *data_0214a084[1] = {(u8 *) "Effect/all.spa"};
+
 void func_0211296c(void) {
     struct Unk0214d750B *v1;
     u32 v3;
@@ -217,8 +234,8 @@ void func_02112290(struct Unk020c9f64 *a0) {
     }
     a0->mUnk_28 = func_021125cc(v2, v4);
     a0->mUnk_2a = data_021316d8[v2].mUnk_00[v4].mUnk_00;
-    a0->mUnk_2c = data_021316da[v2].mUnk_00[v4].mUnk_00;
-    a0->mUnk_2e = data_021316dc[v2].mUnk_00[v4].mUnk_00;
+    a0->mUnk_2c = data_021316d8[v2].mUnk_00[v4].mUnk_02;
+    a0->mUnk_2e = data_021316d8[v2].mUnk_00[v4].mUnk_04;
     if (a0->mUnk_24 == 0) {
         func_02112384();
     }
@@ -255,8 +272,8 @@ struct Unk020c9f94 *func_02112180(struct Unk0207d42cB **a0, s32 a1) {
     }
     v1->mUnk_28 = func_021125cc(v2, v5);
     v1->mUnk_2a = data_021316d8[v2].mUnk_00[v5].mUnk_00;
-    v1->mUnk_2c = data_021316da[v2].mUnk_00[v5].mUnk_00;
-    v1->mUnk_2e = data_021316dc[v2].mUnk_00[v5].mUnk_00;
+    v1->mUnk_2c = data_021316d8[v2].mUnk_00[v5].mUnk_02;
+    v1->mUnk_2e = data_021316d8[v2].mUnk_00[v5].mUnk_04;
     if (v1->mUnk_24 == 0) {
         func_02112384();
     }

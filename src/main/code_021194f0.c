@@ -23,6 +23,17 @@
 #include "main/code_0211a140.h"
 
 struct Unk0214a3b8 data_0214a3b8 = {{0, 0, 0, 1, 1, 0x4ce}};
+struct Unk0214a3d0 data_0214a3d0[1] = {{{-82, 0x99a, 0x99a, 0x4cd, 0x99a},
+                                        0x4cd,
+                                        0x708,
+                                        0xccd,
+                                        {{0xe66, 0x333, 0x5c3}},
+                                        0x29,
+                                        {0x29, 0x29, 0x3000, 0x3000, 0x29, 0x29, 0x50, 0x50, 0x70, 0x1ec, 0x800, 0x800},
+                                        1,
+                                        {0, 0, 0},
+                                        0,
+                                        0}};
 struct Unk0214a3d0 data_0214a43c[1] = {{{-82, 0x99a, 0x99a, 0x4cd, 0x99a},
                                         0x4cd,
                                         0x708,

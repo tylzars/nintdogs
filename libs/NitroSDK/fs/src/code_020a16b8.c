@@ -33,7 +33,9 @@ u8 data_0213e178[32] = "/ht_dogHotelTop_obj_00.nce.bncd";
 u8 data_0213e198[28] = "/ht_dogHotelTop_obj_00.NCLR";
 u8 data_0213e1b4[28] = "/ht_dogHotelTop_bg_00.NCLR";
 u8 data_0213e1d0[28] = "/ht_dogHotelTop_bg_00.NCGR";
-u8 data_0213e1ec[4] = {0, 0, 0, 0};
+#pragma explicit_zero_data on
+u8 data_0213e1ec[4] = "";
+#pragma explicit_zero_data reset
 u8 data_0213e1f0[28] = "/ht_dogHotelTop_bg_00.NSCR";
 u8 data_0213e20c[24] = "/ht_shopUp_bg_04.NCLR";
 u8 data_0213e224[24] = "/ht_shopUp_bg_04.NCGR";

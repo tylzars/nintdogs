@@ -8,6 +8,9 @@
 #include "geometry_clear_fog_and_matrix_stack.h"
 #include "registers.h"
 
+const u8 data_02130dbc[9][4] = {{4, 5, 7, 8}, {3, 5, 6, 8}, {3, 4, 6, 7}, {1, 2, 7, 8}, {0, 2, 6, 8},
+                                {0, 1, 6, 7}, {1, 2, 4, 5}, {0, 2, 3, 5}, {0, 1, 3, 4}};
+
 static inline struct Unk01ffe698I *func_01ffe698_inline(struct Unk01ffe698I *a0, s32 a1) {
     return &a0[(s16) a1];
 }
@@ -130,16 +133,16 @@ void func_01ffe698(struct Unk01ffe698 *a0, s32 a1) {
                 v18 += 4;
                 v24 = (v17->mUnk_00 & 0x100) != 0 ? -0x1000 : 0x1000;
                 v4->mUnk_28[v21] = v24;
-                v4->mUnk_28[((u8(*)[4]) data_02130dbc)[v21][0]] = v22;
-                v4->mUnk_28[((u8(*)[4]) data_02130dbd)[v21][0]] = v23;
+                v4->mUnk_28[data_02130dbc[v21][0]] = v22;
+                v4->mUnk_28[data_02130dbc[v21][1]] = v23;
                 if ((v17->mUnk_00 & 0x200) != 0) {
                     v23 = -v23;
                 }
-                v4->mUnk_28[((u8(*)[4]) data_02130dbe)[v21][0]] = v23;
+                v4->mUnk_28[data_02130dbc[v21][2]] = v23;
                 if ((v17->mUnk_00 & 0x400) != 0) {
                     v22 = -v22;
                 }
-                v4->mUnk_28[((u8(*)[4]) data_02130dbf)[v21][0]] = v22;
+                v4->mUnk_28[data_02130dbc[v21][3]] = v22;
             } else {
                 v4->mUnk_28[0] = v17->mUnk_02;
                 v4->mUnk_28[1] = *(s16 *) v18;

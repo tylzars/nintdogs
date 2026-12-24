@@ -5,7 +5,7 @@
 struct Unk0211fa88;
 struct Unk02145f98B;
 
-extern u8 data_02131990[];
+extern const u8 data_02131990[];
 extern u8 data_0214b70c[];
 extern u8 data_0214b71c[];
 extern u8 data_0214b72c[];

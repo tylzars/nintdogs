@@ -37,6 +37,11 @@ struct Unk020cd6bc {
     /* 13 */ u8 mUnk_13;
 };
 
+struct Unk02154f54 {
+    /* 000 */ OSThread mUnk_00;
+    /* 094 */ u8 mUnk_94[0x600];
+};
+
 struct Unk020d0298 {
     /* 0 */ s32 mUnk_00;
     /* 4 */ s32 mUnk_04;
@@ -108,7 +113,7 @@ extern OSMessage data_02154f14[];
 extern OSMessageQueue data_02154f18;
 extern OSMessageQueue data_02154f2c;
 extern OSMessageQueue data_02154f40;
-extern OSThread data_02154f54;
+extern struct Unk02154f54 data_02154f54;
 extern u32 data_021555e8;
 extern u32 data_021555ec;
 

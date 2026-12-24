@@ -37,7 +37,9 @@ u8 data_02146f44[20] = "/fs_home_obj.NCLR";
 u8 data_02146f58[12] = "/home.bnll";
 u8 data_02146f64[20] = "/fs_home_bg.NCLR";
 u8 data_02146f78[20] = "/fs_home_bg.NCGR";
-u8 data_02146f8c[4] = {0, 0, 0, 0};
+#pragma explicit_zero_data on
+u8 data_02146f8c[4] = "";
+#pragma explicit_zero_data reset
 u8 data_02146f90[20] = "/fs_home_bg.NSCR";
 
 void func_02106454(struct Unk02106454X *a0) {

@@ -1,5 +1,9 @@
 #include "code_02074610.h"
 #include "model_draw_state.h"
+#include "code_02079d3c.h"
+#include "code_02079f2c.h"
+#include "code_0207a2dc.h"
+#include "code_0207a86c.h"
 
 extern NNSG3dAnmObjInitFunc NNS_G3dAnmObjInitFuncArray[10];
 extern u32 NNS_G3dAnmFmtNum;

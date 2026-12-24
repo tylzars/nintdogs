@@ -23,7 +23,7 @@
 #include "ov004/code_0216c0c4.h"
 #include "ov004/code_0216caec.h"
 
-const u8 data_ov004_0216de24[12] = "joint05";
+const u8 data_ov004_0216de24[16] = "joint05";
 const u8 data_ov004_0216de34[16] = "joint04";
 const u8 data_ov004_0216de44[16] = "joint08";
 const u8 data_ov004_0216de54[16] = "lead01";

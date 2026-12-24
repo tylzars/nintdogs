@@ -33,8 +33,12 @@ u8 data_02145608[28] = "/item_group_obj.nce.bncd";
 u8 data_02145624[24] = "/item_group_obj.NCLR";
 u8 data_0214563c[20] = "/item_group_bg.NCLR";
 u8 data_02145650[20] = "/item_group_bg.NCGR";
-u8 data_02145664[4] = {0, 0, 0, 0};
+#pragma explicit_zero_data on
+u8 data_02145664[4] = "";
+#pragma explicit_zero_data reset
 u8 data_02145668[20] = "/item_group_bg.NSCR";
+u8 *data_021456a4[10] = {(u8 *) "og0", (u8 *) "og1", (u8 *) "og2", (u8 *) "og3", (u8 *) "og4",
+                         (u8 *) "og5", (u8 *) "og6", (u8 *) "og7", (u8 *) "og8", (u8 *) "og9"};
 u8 data_021456cc[8] = "%s:%s";
 
 NNSG2dBinaryFileHeader *func_020ff0dc(s32 a0, u8 *a1) {

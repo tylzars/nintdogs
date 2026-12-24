@@ -32,6 +32,18 @@
 #include "ov006/code_021613b4.h"
 #include "ov006/code_02162b8c.h"
 
+char data_ov006_02163f58[4] = "NAG";
+char *data_ov006_02163f54 = data_ov006_02163f58;
+u8 *data_ov006_02163f9c[8] = {(u8 *) "Bar_b1", (u8 *) "Bar_b2", (u8 *) "Bar_b3", (u8 *) "Bar_b4",
+                              (u8 *) "Bar_b5", (u8 *) "Bar_b6", (u8 *) "Bar_b7", (u8 *) "Bar_b8"};
+u8 data_ov006_02163fbc[20] = "%s:Ag_Bar_b.nsbmd";
+char data_ov006_02163fd0[4] = "NAG";
+char *data_ov006_02163fd4 = data_ov006_02163fd0;
+u8 data_ov006_02163fd8[24] = "%s:Ag_Tunnnel_a.nsbmd";
+char data_ov006_02163ff4[4] = "NAG";
+char *data_ov006_02163ff0 = data_ov006_02163ff4;
+u8 data_ov006_0216400c[24] = "/AgilityObj/Obj.narc";
+
 s32 func_ov006_02162a88(s32 a0) {
     switch (a0) {
         case 0:

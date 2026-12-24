@@ -1,4 +1,5 @@
 #include "code_0207a970.h"
+#include "code_0207a92c.h"
 
 extern NNSG3dFuncAnm NNS_G3dFuncAnmVisNsBvaDefault;
 

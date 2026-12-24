@@ -48,6 +48,7 @@ u8 data_02142a3c[12] = "NAKPrint";
 u8 data_02142a48[12] = "KANPrint";
 u8 data_02142a54[12] = "GKYPrint";
 struct Unk02159e0c *data_02159e0c;
+struct Unk02159e10 data_02159e10;
 struct Unk020c8d14 data_02159e18;
 s32 (*data_02159e20)();
 

@@ -21,7 +21,9 @@
 #include "sound_fader.h"
 
 s32 data_02150770;
+s32 sCaptureClearedWord;
 u8 data_02150778[20];
+struct Unk0215078c sCapParam;
 struct Unk02071254Z data_021507dc[8];
 
 void func_020718b8(void) {

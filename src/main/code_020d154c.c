@@ -18,6 +18,9 @@
 #include "main/code_020d6808.h"
 #include "reset_interrupts_halt_5.h"
 
+const struct Unk020d17a8Y data_02130e50[7] = {
+    {"Registory", 0x6b0, 1}, {"Dog", 0x900, 1},         {"SoundCol", 0x188, 0x14}, {"Voice", 0x4e44, 1},
+    {"HotelDog", 0x900, 1},  {"HotelSC ", 0x188, 0x14}, {"Friend  ", 0x2014, 1}};
 const u16 data_021314f0[4] = {2, 5, 3, 0};
 const u16 data_021314f8[6] = {3, 0xa, 5, 0xd, 9, 4};
 
@@ -417,7 +420,7 @@ struct Unk020d154c *func_020d18ac(struct Unk020d154c *a0, s32 a1, s32 a2) {
 }
 
 s32 func_020d17a8(struct Unk020d154c *a0, s32 *a1, s32 a2, s32 a3) {
-    struct Unk020d17a8Y *v1;
+    const struct Unk020d17a8Y *v1;
     s32 v2;
     s32 v3;
     void *v4;
@@ -523,3 +526,7 @@ s32 func_020d154c(struct Unk020d154c *a0) {
     }
     return v3;
 }
+
+const s16 data_021314d4 = 6;
+const s16 data_021314dc = 3;
+const u16 data_021314e0 = 4;

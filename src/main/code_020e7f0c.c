@@ -43,7 +43,9 @@
 #include "main/code_020fe530.h"
 #include "main/code_020ff1b4.h"
 
-u8 data_021445e0[4] = {0, 0, 0, 0};
+#pragma explicit_zero_data on
+u8 data_021445e0[4] = "";
+#pragma explicit_zero_data reset
 
 s32 func_020e8aac(struct Unk020e8aac *a0) {
     struct Unk02159eb0B *v1;

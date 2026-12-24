@@ -9,45 +9,22 @@ struct Unk020c9f64;
 struct Unk020c9f94;
 struct Unk021316d8;
 struct Unk021316d8B;
-struct Unk021316da;
-struct Unk021316daB;
-struct Unk021316dc;
-struct Unk021316dcB;
 struct Unk02140fe8;
 struct Unk0215a070;
 
 struct Unk021316d8B {
     /* 0 */ s16 mUnk_00;
-    /* 2 */ u8 pad_02[0x4];
+    /* 2 */ s16 mUnk_02;
+    /* 4 */ s16 mUnk_04;
 };
 
 struct Unk021316d8 {
     /* 0 */ struct Unk021316d8B mUnk_00[3];
 };
 
-struct Unk021316daB {
-    /* 0 */ s16 mUnk_00;
-    /* 2 */ u8 pad_02[0x4];
-};
-
-struct Unk021316da {
-    /* 0 */ struct Unk021316daB mUnk_00[3];
-};
-
-struct Unk021316dcB {
-    /* 0 */ s16 mUnk_00;
-    /* 2 */ u8 pad_02[0x4];
-};
-
-struct Unk021316dc {
-    /* 0 */ struct Unk021316dcB mUnk_00[3];
-};
-
-extern struct Unk027c0bbc data_021316cc[];
-extern struct Unk021316d8 data_021316d8[];
-extern struct Unk021316da data_021316da[];
-extern struct Unk021316dc data_021316dc[];
-extern struct Unk027c0bbc data_021316fc[][4][3];
+extern const struct Unk027c0bbc data_021316cc[];
+extern const struct Unk021316d8 data_021316d8[];
+extern const struct Unk027c0bbc data_021316fc[][4][3];
 extern u8 data_021316fd[];
 extern u8 data_021316fe[];
 extern u8 data_02131705[];

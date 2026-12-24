@@ -36,7 +36,9 @@ u8 data_0213d24c[32] = "/ht_kennelTop_obj_00.nce.bncd";
 u8 data_0213d26c[28] = "/ht_kennelTop_obj_00.NCLR";
 u8 data_0213d288[28] = "/ht_kennelTop_bg_00.NCLR";
 u8 data_0213d2a4[28] = "/ht_kennelTop_bg_00.NCGR";
-u8 data_0213d2c0[4] = {0, 0, 0, 0};
+#pragma explicit_zero_data on
+u8 data_0213d2c0[4] = "";
+#pragma explicit_zero_data reset
 u8 data_0213d2c4[28] = "/ht_kennelTop_bg_00.NSCR";
 s32 data_021555f0;
 

@@ -37,6 +37,8 @@
 #include "ov003/code_0218d518.h"
 #include "registers.h"
 
+struct Unkov003_02198844 data_ov003_02198844 = {{{0, 0, 1, 2, 3}}};
+
 static inline s32 func_ov003_0218c834_inline(s32 a0) {
     if (a0 >= 0x439 && a0 <= 0x43b) {
         return 1;

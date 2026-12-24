@@ -52,19 +52,27 @@ u8 data_021477bc[20] = "/ht_title_02.bnll";
 u8 data_021477d0[24] = "/ht_title_obj_02.NCLR";
 u8 data_021477e8[24] = "/ht_title_bg_03.NCLR";
 u8 data_02147800[24] = "/ht_title_bg_03.NCGR";
-u8 data_02147818[4] = {0, 0, 0, 0};
+#pragma explicit_zero_data on
+u8 data_02147818[4] = "";
+#pragma explicit_zero_data reset
 u8 data_0214781c[24] = "/ht_title_bg_03.NSCR";
 u8 data_02147834[24] = "/ht_title_bg_00.NCLR";
 u8 data_0214784c[24] = "/ht_title_bg_00.NCGR";
-u8 data_02147864[4] = {0, 0, 0, 0};
+#pragma explicit_zero_data on
+u8 data_02147864[4] = "";
+#pragma explicit_zero_data reset
 u8 data_02147868[24] = "/ht_title_bg_00.NSCR";
 u8 data_02147880[24] = "/ht_title_bg_01.NCLR";
 u8 data_02147898[24] = "/ht_title_bg_01.NCGR";
-u8 data_021478b0[4] = {0, 0, 0, 0};
+#pragma explicit_zero_data on
+u8 data_021478b0[4] = "";
+#pragma explicit_zero_data reset
 u8 data_021478b4[24] = "/ht_title_bg_01.NSCR";
 u8 data_021478cc[24] = "/ht_title_bg_02.NCLR";
 u8 data_021478e4[24] = "/ht_title_bg_02.NCGR";
-u8 data_021478fc[4] = {0, 0, 0, 0};
+#pragma explicit_zero_data on
+u8 data_021478fc[4] = "";
+#pragma explicit_zero_data reset
 u8 data_02147900[24] = "/ht_title_bg_02.NSCR";
 u16 data_02147918[4] = {0, 1, 0xffff, 0};
 u16 data_02147920[12] = {0xf, 0xe, 0x15, 0x10, 0x12, 0x11, 0x13, 0x14, 0x16, 0x17, 0xffff, 0};
