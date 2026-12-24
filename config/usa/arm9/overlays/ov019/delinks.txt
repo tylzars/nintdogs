@@ -20,6 +20,10 @@ src/ov019/code_0215c3a4.c:
     .text       start:0x0215c3a4 end:0x0215cf7c
 
 // provisional: file name and boundaries
+src/ov019/code_0215cf7c.c:
+    .text       start:0x0215cf7c end:0x0215d7e4
+
+// provisional: file name and boundaries
 src/ov019/code_0215d7e4.c:
     .text       start:0x0215d7e4 end:0x0215d830
 
