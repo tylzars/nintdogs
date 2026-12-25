@@ -589,11 +589,9 @@ void func_02101448(struct Unk021018d0Y *a0) {
 }
 
 void func_021013cc(struct Unk02101258B *a0, s32 a1) {
-    u16 v1;
 
     a0->mUnk_00 = a1 + 7;
-    v1 = a1;
-    a0->mUnk_02 = v1;
+    a0->mUnk_02 = a1;
     a0->mUnk_04 = a1 + 0x13;
     a0->mUnk_06 = a1 + 0xc;
     a0->mUnk_08[0] = a1 + 0x23;
@@ -606,7 +604,7 @@ void func_021013cc(struct Unk02101258B *a0, s32 a1) {
     a0->mUnk_14[1] = a1 + 0x3f;
     a0->mUnk_14[2] = a1 + 0x3a;
     a0->mUnk_1a = a1 + 5;
-    a0->mUnk_1c = v1;
+    a0->mUnk_1c = a1;
 }
 
 static inline void ClearAccessoryCountText(u16 *a0) {

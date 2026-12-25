@@ -442,7 +442,6 @@ void func_0208e664(void) {
 }
 
 void func_0208e564(void *a0, s32 a1, s32 a2, s32 a3) {
-    s32 v1;
     struct Unk02154350 *v2;
     s16 v4;
     u32 v6;
@@ -450,7 +449,6 @@ void func_0208e564(void *a0, s32 a1, s32 a2, s32 a3) {
     s32 v7;
     s32 v8;
 
-    v1 = a3;
     v2 = &data_02154350;
     if (a3 == 0) {
         NNS_SndPlayerSetTrackVolume(a0, a1, a2);
@@ -468,7 +466,7 @@ void func_0208e564(void *a0, s32 a1, s32 a2, s32 a3) {
                 v2->mUnk_9c[v4] = 0;
                 NNS_SndPlayerSetTrackVolume(a0, v6, a2);
             } else {
-                v8 = v1;
+                v8 = a3;
                 v2->mUnk_fc = v2->mUnk_fc | v6;
                 v2->mUnk_9c[v4] = (a2 - v7 << 0xc) / v8;
                 v2->mUnk_dc[v4] = a2;

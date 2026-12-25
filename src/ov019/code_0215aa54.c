@@ -1133,22 +1133,20 @@ void func_ov019_0215ce70(struct Unkov019_0215b1dc *a0) {
 }
 
 void func_ov019_0215cd9c(struct Unkov019_0215b1dc *a0, s32 *a1) {
-    struct Unkov019_0215b1dc *v1;
     s16 v2;
     struct ModelObject *v10;
 
-    v1 = a0;
-    v1->mUnk_acB = func_020038a8(a1, 0x3c);
-    if (v1->mUnk_acB != 0) {
-        v1->mUnk_acB->mUnk_00 = 0;
-        v1->mUnk_acB->mUnk_04 = 0;
-        v1->mUnk_acB->mUnk_06 = 0;
+    a0->mUnk_acB = func_020038a8(a1, 0x3c);
+    if (a0->mUnk_acB != 0) {
+        a0->mUnk_acB->mUnk_00 = 0;
+        a0->mUnk_acB->mUnk_04 = 0;
+        a0->mUnk_acB->mUnk_06 = 0;
         for (v2 = 0; v2 < 8; v2++) {
-            v1->mUnk_acB->mUnk_08[v2] = -1;
+            a0->mUnk_acB->mUnk_08[v2] = -1;
         }
-        SetVec3_inline(&v1->mUnk_acB->mUnk_18, 0, 0, 0);
-        SetVec3_inline(&v1->mUnk_acB->mUnk_24, 0, 0, 0);
-        SetVec3_inline(&v1->mUnk_acB->mUnk_30, 0, 0, 0);
+        SetVec3_inline(&a0->mUnk_acB->mUnk_18, 0, 0, 0);
+        SetVec3_inline(&a0->mUnk_acB->mUnk_24, 0, 0, 0);
+        SetVec3_inline(&a0->mUnk_acB->mUnk_30, 0, 0, 0);
     }
     v10 = func_ov019_0215ad78(a0);
     if (v10 == 0) {
@@ -2204,7 +2202,6 @@ struct Unkov019_0215b1dc *func_ov019_0215b3e4(s32 a0) {
 }
 
 struct Unkov019_0215b1dc *func_ov019_0215b1dc(s32 *a0, s32 a1) {
-    s32 v1;
     struct Unkov019_0215b1dc *v2;
     struct Unk020ca3a8 *v3;
     struct Unk020ca3a8 *v4;
@@ -2218,7 +2215,6 @@ struct Unkov019_0215b1dc *func_ov019_0215b1dc(s32 *a0, s32 a1) {
     struct ModelObject *v14;
     struct Unk020ca3a8 *b4[12];
 
-    v1 = a1;
     v2 = func_020038a8(a0, 0xb0);
     if (v2) {
         v3 = data_ov019_0215f6b0;
@@ -2257,11 +2253,11 @@ struct Unkov019_0215b1dc *func_ov019_0215b1dc(s32 *a0, s32 a1) {
         v13 = v2->mUnk_a8;
         if (v13) {
             func_020ca7ac(v13, 0x14);
-            func_020ca7a0(v2->mUnk_a8, (v1 + 0x1e) & 0xff);
+            func_020ca7a0(v2->mUnk_a8, (a1 + 0x1e) & 0xff);
             v14 = v2->mUnk_a8;
             v14->mModelFlags = v14->mModelFlags | 1;
         }
-        v2->mUnk_1c = v1;
+        v2->mUnk_1c = a1;
         v2->mUnk_1e = 0;
         v2->mUnk_20 = 0;
         v2->mUnk_22 = 0;

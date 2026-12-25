@@ -100,8 +100,6 @@ void func_020a85bc(struct ItemObject *a0) {
     Vec3 *v12;
     s32 v13;
     s32 v14;
-    Vec3 *v15;
-    Vec3 *v16;
     Vec3 *v10;
     Vec3 *v11;
     Vec3 b8;
@@ -145,8 +143,7 @@ void func_020a85bc(struct ItemObject *a0) {
         v10->x = 0;
         v10->y = 0;
         v10->z = 0;
-        v16 = v10;
-        if (func_020b1db4(&a0->mMotion.mPos, a0->mRadius, v16) == 0) {
+        if (func_020b1db4(&a0->mMotion.mPos, a0->mRadius, v10) == 0) {
             return;
         }
         func_020b1428(a0, &b68, 0x333, 0x99a, -1);
@@ -156,8 +153,7 @@ void func_020a85bc(struct ItemObject *a0) {
     v11->x = 0;
     v11->y = 0;
     v11->z = 0;
-    v15 = v11;
-    if (func_020b0180(a0, &a0->mHalfExtents, &a0->mFaceWeights, v15, b92) == 0) {
+    if (func_020b0180(a0, &a0->mHalfExtents, &a0->mFaceWeights, v11, b92) == 0) {
         return;
     }
     func_020b114c(a0, &b80, (struct Unk020b114cB *) b92, 0x333, 0x99a, -1);

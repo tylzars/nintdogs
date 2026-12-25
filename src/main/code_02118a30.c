@@ -960,7 +960,6 @@ void func_02118ff4(struct ItemObject *a0, struct Unk0207d42cB **a1) {
 }
 
 void func_02118ecc(void *a0, s32 *a1, s32 a2, s32 a3, s32 a4) {
-    s32 v1;
     struct Unk0210c79c *v2;
     s32 v3;
     void *v4;
@@ -969,7 +968,6 @@ void func_02118ecc(void *a0, s32 *a1, s32 a2, s32 a3, s32 a4) {
     u32 b4[4];
     struct ItemObject *v9;
 
-    v1 = a3;
     func_020a7924(a0, (s16) a2);
     v9 = a0;
     v9->mEnterStateCallback = func_02118dd0;
@@ -990,10 +988,10 @@ void func_02118ecc(void *a0, s32 *a1, s32 a2, s32 a3, s32 a4) {
             func_020ca7d8(a0, (s16) (&v2->mUnk_04)[v3], func_021181ac);
         }
     }
-    v8 = v1;
+    v8 = a3;
     v2->mUnk_1e4 = &data_0214a388[a4];
     v2->mUnk_00 = GetItemPhysicsParams(v8);
-    ApplyItemPhysicsParams(v1, a0);
+    ApplyItemPhysicsParams(a3, a0);
     v9->mModelObject.mModelFlags |= 0x10;
 }
 
@@ -1013,11 +1011,9 @@ void func_02118dd0(struct ItemObject *a0) {
     s32 v1;
     struct Unk0210c79c *v2;
     s32 v3;
-    struct ItemObject *v9;
     struct ItemObject *v10;
 
-    v9 = a0;
-    v1 = v9->mStatus.mState;
+    v1 = a0->mStatus.mState;
     switch (v1) {
         case 0:
             func_020a7460(a0);
@@ -1031,7 +1027,7 @@ void func_02118dd0(struct ItemObject *a0) {
             func_020a7470(a0);
             return;
         case 3:
-            v9->mStatus.mMoveLevel = 0;
+            a0->mStatus.mMoveLevel = 0;
             return;
         case 4:
             func_020a8df4(a0);

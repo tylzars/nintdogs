@@ -94,14 +94,12 @@ enum func_020eefc0_inline_enum { func_020eefc0_inline_enum_0, func_020eefc0_inli
 BOOL func_020eefc0(void) {
     struct Console *console;
     s32 kind;
-    s32 result;
     enum func_020eefc0_inline_enum zero;
 
     console = gConsole;
     zero = (enum func_020eefc0_inline_enum)((s8) 0);
     if (console->mKeep.mUnk_10 != 0) {
-        result = zero;
-        return result;
+        return zero;
     }
     kind = console->mMode;
     if (kind != 0 && kind != 4) {

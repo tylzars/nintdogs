@@ -184,16 +184,14 @@ void func_0210c620(struct ItemObject *a0) {
 void func_0210c568(struct ItemObject *a0) {
     s32 v1;
     struct WindUpToyWork *v2;
-    struct ItemObject *v3;
 
-    v3 = a0;
-    v1 = v3->mStatus.mState;
+    v1 = a0->mStatus.mState;
     switch (v1) {
         case 0:
             func_020a7460(a0);
             return;
         case 2:
-            v2 = v3->mWork;
+            v2 = a0->mWork;
             v2->mNejiAnim->mFrameIndex = 0;
             v2->mNejiAnim->mUnk_08 = 0;
             v2->mWalkAnim->mFrameIndex = 0;
@@ -202,16 +200,16 @@ void func_0210c568(struct ItemObject *a0) {
             v2->mEaseFromStartPos = FALSE;
             return;
         case 3:
-            func_0210c6fc(v3);
+            func_0210c6fc(a0);
             return;
         case 1:
-            func_0210c620(v3);
+            func_0210c620(a0);
             return;
         case 4:
             func_020a8df4(a0);
             return;
         case 8:
-            v2 = v3->mWork;
+            v2 = a0->mWork;
             v2->mEaseFromStartPos = TRUE;
             return;
         case 5:
@@ -642,7 +640,6 @@ void func_0210b7f8(struct Quaternion *a0, MtxFx33 *a1) {
     s32 *v10;
     s32 v12;
     s32 v13;
-    s32 *v15;
     s32 v16;
     s32 v18;
     s32 v20;
@@ -681,11 +678,10 @@ void func_0210b7f8(struct Quaternion *a0, MtxFx33 *a1) {
         }
         v13 = v9[v8] - v11[v7];
         a0->mW = MulFixedRoundedWide_inline(v13, v12);
-        v15 = b12;
         v16 = v9[v5] + v10[v7];
-        v15[v7] = MulFixedRoundedWide_inline(v16, v12);
+        b12[v7] = MulFixedRoundedWide_inline(v16, v12);
         v18 = v11[v5] + v10[v8];
-        v15[v8] = MulFixedRoundedWide_inline(v18, v12);
+        b12[v8] = MulFixedRoundedWide_inline(v18, v12);
         a0->mX = b12[0];
         a0->mY = b12[1];
         a0->mZ = b12[2];

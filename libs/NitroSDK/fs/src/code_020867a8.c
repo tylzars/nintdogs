@@ -10,7 +10,6 @@ u8 data_0213ce50[] = ":/";
 
 s32 func_02086d84(FSFile *a0) {
     struct FSDirEntry *v1;
-    s32 v2;
     s32 v3;
     u8 b0;
     u16 b2;
@@ -20,9 +19,8 @@ s32 func_02086d84(FSFile *a0) {
     b4.mArc = a0->mArc;
     b4.mPos = a0->mProp.h.mPos;
     func_02087034(&b4, &b0, 1);
-    v2 = b0;
-    v1->mUnk_10 = v2 & FS_NAME_MAX;
-    v1->mUnk_0c = (v2 >> 7) & 1;
+    v1->mUnk_10 = b0 & FS_NAME_MAX;
+    v1->mUnk_0c = (b0 >> 7) & 1;
     v3 = v1->mUnk_10;
     if (v3 == 0) {
         return ARCHIVE_RESULT_FAILED;

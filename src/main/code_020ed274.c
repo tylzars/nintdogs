@@ -31,25 +31,19 @@
 struct Console *gConsole;
 
 s32 UpdateConsoleAfterTransfer(void) {
-    struct Console *console;
     s32 gate;
-    struct Console *current;
     s32 sceneId;
-    struct Console *pending;
-    struct Console *after;
     enum { func_020ed7b8_enum } mask;
 
-    console = gConsole;
-    if (console == 0) {
+    if (gConsole == 0) {
         return (s32) &gConsole;
     }
-    gate = console->mUnk_b0;
+    gate = gConsole->mUnk_b0;
     if (gate != 0) {
         return gate;
     }
-    func_02101df8(&console->mTextBoxPool.mUnk_6b18.mUnk_840);
-    current = gConsole;
-    sceneId = current->mScene;
+    func_02101df8(&gConsole->mTextBoxPool.mUnk_6b18.mUnk_840);
+    sceneId = gConsole->mScene;
     if (sceneId == 1) {
         return sceneId;
     }
@@ -62,14 +56,12 @@ s32 UpdateConsoleAfterTransfer(void) {
     if (sceneId == 0x29) {
         return sceneId;
     }
-    if (current->mTransferAddPending != 0) {
-        current->mTransferAddPending = 0;
-        pending = gConsole;
-        mask = pending->mTransferAddMask;
-        pending->mTransferMask |= mask;
+    if (gConsole->mTransferAddPending != 0) {
+        gConsole->mTransferAddPending = 0;
+        mask = gConsole->mTransferAddMask;
+        gConsole->mTransferMask |= mask;
     }
-    after = gConsole;
-    return after->mHandlers->mAfterTransfer(&after->mSceneWork);
+    return gConsole->mHandlers->mAfterTransfer(&gConsole->mSceneWork);
 }
 
 struct Console **ReleaseConsole(void) {

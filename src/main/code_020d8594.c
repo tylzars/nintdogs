@@ -164,24 +164,20 @@ void func_020db7fc(struct Unk02159e88B *a0) {
 }
 
 s32 func_020db69c(void) {
-    struct Unk02159e88B *v1;
     s32 v2;
     s32 v3;
     struct Unk02159e88B *v4;
-    struct Unk02159e88B *v5;
     s32 v6;
     s32 v7;
     struct Unk021555f4 *v8;
 
-    v1 = data_02159e88;
-    if (v1->mUnk_08 != 0) {
-        func_020db7fc(v1);
-        v5 = data_02159e88;
-        v6 = v5->mUnk_08;
+    if (data_02159e88->mUnk_08 != 0) {
+        func_020db7fc(data_02159e88);
+        v6 = data_02159e88->mUnk_08;
         if (v6 <= 0) {
             return (s32) &data_02159e88;
         }
-        v5->mUnk_08 = v6 - 1;
+        data_02159e88->mUnk_08 = v6 - 1;
         v7 = data_02159e88->mUnk_08;
         if (v7 != 0) {
             return v7;
@@ -190,7 +186,7 @@ s32 func_020db69c(void) {
         v8->mUnk_00.mUnk_26 ^= 1;
         return (s32) v8;
     }
-    v2 = v1->mUnk_0a;
+    v2 = data_02159e88->mUnk_0a;
     if (v2 == 0) {
         return v2;
     }
@@ -271,7 +267,6 @@ s32 func_020db208(struct Unk02159e84 *a0) {
     struct Unk020cf098 *v21;
     s16 v22;
     s32 v23;
-    s32 v24;
     struct Unk020cf098 *v25;
     s16 v26;
     struct Unk020cf098 *v27;
@@ -345,11 +340,10 @@ s32 func_020db208(struct Unk02159e84 *a0) {
     }
     v23 = 0;
     for (v22 = 0; v22 < 5; v22++) {
-        v24 = v22;
         if (func_020d1164(a0->mUnk_2c, 4, (u16) v22) == 1) {
             v1 = 0;
         }
-        v25 = func_020ce084(v24);
+        v25 = func_020ce084(v22);
         if (v25->mUnk_00 != 0xffff) {
             for (v26 = 0; v26 < 3; v26++) {
                 v27 = func_020d049c(v26);
@@ -1416,13 +1410,11 @@ enum func_020d9440_inline_enum { func_020d9440_inline_enum_0, func_020d9440_inli
 
 struct Unk020d9440 *func_020d9440(struct Unk020d9440 *a0) {
     enum { K0 } a;
-    u32 v1;
     enum func_020d9440_inline_enum v2;
     a0->mUnk_00 = 0x4e455457;
     a0->mUnk_04 = 0;
     v2 = (enum func_020d9440_inline_enum)(-1);
-    v1 = v2;
-    a0->mUnk_08 = (s16) v1;
+    a0->mUnk_08 = (s16) v2;
     a = -1;
     a0->mUnk_0a = a;
     return a0;

@@ -53,12 +53,10 @@ void PlaceSlideOut(struct CellSlide *slide) {
 }
 
 void PlaceSlideIn(struct CellSlide *slide) {
-    struct CellSlide *group;
 
-    group = slide;
-    group->mState = SLIDE_STATE_IN;
-    group->mFrameIndex = group->mFrameCount;
-    AdvanceSlideUneased(group);
+    slide->mState = SLIDE_STATE_IN;
+    slide->mFrameIndex = slide->mFrameCount;
+    AdvanceSlideUneased(slide);
 }
 
 void AdvanceSlide(struct CellSlide *slide, s32 x, s32 y) {
@@ -93,23 +91,21 @@ void AdvanceSlide(struct CellSlide *slide, s32 x, s32 y) {
 }
 
 void UpdateSlide(struct CellSlide *slide, s32 eased) {
-    struct CellSlide *group;
     s32 frame;
     u32 frameCount;
 
-    group = slide;
-    if (!group->mState) {
+    if (!slide->mState) {
         return;
     }
     if (eased != 0) {
-        frameCount = group->mFrameCount;
+        frameCount = slide->mFrameCount;
         frame = (u16) ((frameCount >> 1) *
-                           (SIN_OF_ANGLE((u16) (((u32) group->mFrameIndex << 15) / frameCount + 0xc000)) + 0x1000) >>
+                           (SIN_OF_ANGLE((u16) (((u32) slide->mFrameIndex << 15) / frameCount + 0xc000)) + 0x1000) >>
                        12);
     } else {
-        frame = group->mFrameIndex;
+        frame = slide->mFrameIndex;
     }
-    AdvanceSlideAtFrame(group, frame);
+    AdvanceSlideAtFrame(slide, frame);
 }
 
 void InitButton(struct TouchButton *button, s32 layer, s32 cell, s32 changesPalette, u16 palette, u16 pressedPalette,

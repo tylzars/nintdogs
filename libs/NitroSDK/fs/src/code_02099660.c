@@ -116,21 +116,17 @@ s32 func_020999c8(s32 a0, s32 a1) {
 }
 
 s32 func_02099984(void) {
-    s32 v1;
     s32 b0;
 
     ReceiveMessage(&data_02154f2c, (OSMessage *) (&b0), 0);
-    v1 = b0;
-    return (v1 & -0xff000001) == 0x46494e ? v1 & 0xf0000000 : 0;
+    return (b0 & -0xff000001) == 0x46494e ? b0 & 0xf0000000 : 0;
 }
 
 s32 func_02099940(void) {
-    s32 v1;
     s32 b0;
 
     ReceiveMessage(&data_02154f2c, (OSMessage *) (&b0), 1);
-    v1 = b0;
-    return (v1 & -0xff000001) == 0x46494e ? v1 & 0xf0000000 : 0;
+    return (b0 & -0xff000001) == 0x46494e ? b0 & 0xf0000000 : 0;
 }
 
 void func_020998f8(void) {

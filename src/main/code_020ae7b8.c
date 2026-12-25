@@ -23,7 +23,6 @@ s32 data_0213ebb4 = 0x19a;
 s32 data_0213ebb0 = 0x19a;
 
 void func_020af02c(struct ItemObject *a0) {
-    struct ItemObject *v1;
     s16 v10;
     s16 v2;
     struct Unk020aef68B *v3;
@@ -38,7 +37,6 @@ void func_020af02c(struct ItemObject *a0) {
     Vec3 b36;
     Vec3 b48;
 
-    v1 = a0;
     v3 = a0->mWork;
     v8 = 0x800;
     for (v2 = 0; v2 < 3; v2++) {
@@ -46,7 +44,7 @@ void func_020af02c(struct ItemObject *a0) {
         Vec3 *v11;
         Vec3 *v12;
         v9 = func_01ffdb08(v2);
-        if (v2 != v1->mStatus.mHolderIndex && v9 != 0 && func_02034c74(v9) != 0) {
+        if (v2 != a0->mStatus.mHolderIndex && v9 != 0 && func_02034c74(v9) != 0) {
             v11 = v3->mUnk_84;
             v11++;
             v12 = v11;

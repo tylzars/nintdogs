@@ -49,8 +49,6 @@ void InitRelayView(s32 *heap) {
     NNSG2dBinaryFileHeader *bgCharFile;
     NNSG2dBinaryFileHeader *bgPaletteFile;
     s32 objSize;
-    struct Unk0214cf5cB *chars;
-    struct Unk0214cf5cB *bgChars;
     enum func_ov007_0215de54_enum { func_ov007_0215de54_enum_0 } current;
     struct Unk020fbe04B *animEntry;
     struct Unk020fbe04B *secondEntry;
@@ -102,12 +100,10 @@ void InitRelayView(s32 *heap) {
     NNS_GfdRegisterNewVramTransferTask(0x23, 0, GetLayoutObjData(cellFile), objSize);
     NNS_GfdRegisterNewVramTransferTask(0x1e, 0, objPalette->mRawData, 0x1c0);
     NNS_GfdRegisterNewVramTransferTask(0xa, 0, &screen->mUnk_0c, 0x600);
-    chars = charData;
-    NNS_GfdRegisterNewVramTransferTask(6, 0, chars->mUnk_14, chars->mUnk_10);
+    NNS_GfdRegisterNewVramTransferTask(6, 0, charData->mUnk_14, charData->mUnk_10);
     NNS_GfdRegisterNewVramTransferTask(0xf, 0, palette->mRawData, 0x1c0);
     NNS_GfdRegisterNewVramTransferTask(0x19, 0, &bgScreen->mUnk_0c, 0x600);
-    bgChars = bgCharData;
-    NNS_GfdRegisterNewVramTransferTask(0x15, 0, bgChars->mUnk_14, bgChars->mUnk_10);
+    NNS_GfdRegisterNewVramTransferTask(0x15, 0, bgCharData->mUnk_14, bgCharData->mUnk_10);
     NNS_GfdRegisterNewVramTransferTask(0x1f, 0, bgPalette->mRawData, 0x1c0);
     gRelayView->mAnimFrames = 0;
     gRelayView->mGainedTotal = 0;

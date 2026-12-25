@@ -17,8 +17,6 @@
 #include "sin_cos_table.h"
 
 void func_020b7f2c(Vec3 *a0, Vec3 *a1, Vec3 *a2, Vec3 *a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, Vec3 *a9) {
-    Vec3 *v1;
-    Vec3 *v2;
     s32 v3;
     s32 v4;
     s32 v5;
@@ -32,8 +30,6 @@ void func_020b7f2c(Vec3 *a0, Vec3 *a1, Vec3 *a2, Vec3 *a3, s32 a4, s32 a5, s32 a
     s32 v13;
     s32 v14;
 
-    v1 = a0;
-    v2 = a3;
     if (a5 == a4) {
         if (a6 == a7) {
             v9 = a2->x;
@@ -50,23 +46,23 @@ void func_020b7f2c(Vec3 *a0, Vec3 *a1, Vec3 *a2, Vec3 *a3, s32 a4, s32 a5, s32 a
         v6 = a1->x;
         a9->x = func_020b81d8(v6, v6, a2->x, a3->x, a5, a5, a6, a7, a8);
         v7 = a1->y;
-        a9->y = func_020b81d8(v7, v7, a2->y, v2->y, a5, a5, a6, a7, a8);
+        a9->y = func_020b81d8(v7, v7, a2->y, a3->y, a5, a5, a6, a7, a8);
         v8 = a1->z;
-        a9->z = func_020b81d8(v8, v8, a2->z, v2->z, a5, a5, a6, a7, a8);
+        a9->z = func_020b81d8(v8, v8, a2->z, a3->z, a5, a5, a6, a7, a8);
         return;
     }
     if (a6 == a7) {
         v3 = a2->x;
         a9->x = func_020b81d8(a0->x, a1->x, v3, v3, a4, a5, a6, a6, a8);
         v4 = a2->y;
-        a9->y = func_020b81d8(v1->y, a1->y, v4, v4, a4, a5, a6, a6, a8);
+        a9->y = func_020b81d8(a0->y, a1->y, v4, v4, a4, a5, a6, a6, a8);
         v5 = a2->z;
-        a9->z = func_020b81d8(v1->z, a1->z, v5, v5, a4, a5, a6, a6, a8);
+        a9->z = func_020b81d8(a0->z, a1->z, v5, v5, a4, a5, a6, a6, a8);
         return;
     }
     a9->x = func_020b81d8(a0->x, a1->x, a2->x, a3->x, a4, a5, a6, a7, a8);
-    a9->y = func_020b81d8(v1->y, a1->y, a2->y, v2->y, a4, a5, a6, a7, a8);
-    a9->z = func_020b81d8(v1->z, a1->z, a2->z, v2->z, a4, a5, a6, a7, a8);
+    a9->y = func_020b81d8(a0->y, a1->y, a2->y, a3->y, a4, a5, a6, a7, a8);
+    a9->z = func_020b81d8(a0->z, a1->z, a2->z, a3->z, a4, a5, a6, a7, a8);
 }
 
 s32 func_020b7e28(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {

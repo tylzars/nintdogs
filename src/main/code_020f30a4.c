@@ -322,20 +322,18 @@ void UpdateKeepTouch(struct KeepState *keep) {
 }
 
 void UpdateKeep(struct KeepState *keepArg) {
-    struct KeepState *keep;
 
-    keep = keepArg;
-    keep->mTouchOnMain = (reg_GX_POWCNT & 0x8000) >> 15 == 0 ? 1 : 0;
-    if (keep->mTouchOnMain != keep->mPrevTouchOnMain) {
-        keep->mPrevTouchOnMain = keep->mTouchOnMain;
-        keep->mTouchOnMainChanged = 1;
+    keepArg->mTouchOnMain = (reg_GX_POWCNT & 0x8000) >> 15 == 0 ? 1 : 0;
+    if (keepArg->mTouchOnMain != keepArg->mPrevTouchOnMain) {
+        keepArg->mPrevTouchOnMain = keepArg->mTouchOnMain;
+        keepArg->mTouchOnMainChanged = 1;
     } else {
-        keep->mTouchOnMainChanged = 0;
+        keepArg->mTouchOnMainChanged = 0;
     }
-    if (keep->mEnabled == 0) {
+    if (keepArg->mEnabled == 0) {
         return;
     }
-    UpdateKeepCells(keep);
+    UpdateKeepCells(keepArg);
 }
 
 void UpdateKeepCells(struct KeepState *keep) {

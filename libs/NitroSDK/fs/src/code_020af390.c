@@ -48,8 +48,6 @@ s32 func_020afc84(struct ItemObject *a0, s32 a1, void *a2, void *a3, s32 a4, voi
     s32 v6;
     Vec3 *v2;
     s32 v3;
-    u8 *v4;
-    u8 *v5;
     s32 v10;
     Vec3 *v12;
     s32 v16;
@@ -64,8 +62,6 @@ s32 func_020afc84(struct ItemObject *a0, s32 a1, void *a2, void *a3, s32 a4, voi
     FillVec3_inline(&b12, 0);
     v2 = &b12;
     v3 = a0->mStatus.mState;
-    v4 = a2;
-    v5 = a3;
     if (v3 != 0 && v3 != 2 && v3 != 6 && v3 != 8) {
         v6 = a1 * 3;
         for (v7 = 0; v7 < 3; v7++) {
@@ -99,7 +95,7 @@ s32 func_020afc84(struct ItemObject *a0, s32 a1, void *a2, void *a3, s32 a4, voi
         v12->y = 0;
         v12->z = 0;
         if (a7 != 0) {
-            if (func_020b0180(a0, v4, v5, v12, b36) != 0) {
+            if (func_020b0180(a0, a2, a3, v12, b36) != 0) {
                 a7(a0, &b24, b36);
             }
         } else if (PushAboveFloor_inline(a0, a1, &b24) != 0) {

@@ -25,7 +25,6 @@ void ReceiveP2pResetReply(struct Unk020bfe18 *reply) {
     s32 target;
     u16 measureResult;
     struct Unk02155680 *scanParam;
-    s32 scanResult;
     u8 buffer[2];
     u16 result;
 
@@ -67,8 +66,7 @@ void ReceiveP2pResetReply(struct Unk020bfe18 *reply) {
             if (func_020c0088(ReceiveP2pScanReply, &result) != 0) {
                 return;
             }
-            scanResult = result;
-            SetP2pError(scanResult, 0xa);
+            SetP2pError(result, 0xa);
             return;
     }
 }

@@ -141,7 +141,6 @@ void ChangeOptionBirthDate(u32 arrow, u8 *month, u8 *day) {
 }
 
 void InitOptionBirthScene(struct OptionBirthScene *sceneArg) {
-    struct OptionBirthScene *scene;
     struct OptionBirthScene *sceneCopy;
     s32 field;
     s32 *savedChoice;
@@ -156,8 +155,7 @@ void InitOptionBirthScene(struct OptionBirthScene *sceneArg) {
     const u8 *labelId;
     s32 cellIndex;
 
-    scene = sceneArg;
-    sceneCopy = scene;
+    sceneCopy = sceneArg;
     sceneCopy->mRepeatTimer = 0;
     sceneCopy->mState = 0;
     sceneCopy->mNextState = sceneCopy->mState;
@@ -167,10 +165,10 @@ void InitOptionBirthScene(struct OptionBirthScene *sceneArg) {
     savedChoice = &sceneCopy->mSavedChoice;
     for (field = 0; field < 2; field++) {
         for (direction = 0; direction < 2; direction++) {
-            scene->mArrowPressed[field][direction] = 0;
+            sceneArg->mArrowPressed[field][direction] = 0;
         }
     }
-    func_020cf170(&scene->mProfile);
+    func_020cf170(&sceneArg->mProfile);
     *savedChoice = -2;
     func_020ff1b4(0x15);
     buttonRects = func_020ff0dc(0x15, "/birth.bnbl");
@@ -206,6 +204,6 @@ void InitOptionBirthScene(struct OptionBirthScene *sceneArg) {
         func_02102c14(2, (u16) cellIndex, 0);
     }
     func_020f97b8();
-    DrawOptionBirthScene(scene);
+    DrawOptionBirthScene(sceneArg);
     func_0208ff8c(0x33);
 }

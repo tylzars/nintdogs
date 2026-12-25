@@ -15059,17 +15059,13 @@ struct Unk02139a78 data_02139a78 = {{420, 540, 480, 720, 840}};
 void func_02022124(void *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     struct DogObject *v0;
     struct DogManager *v1;
-    s32 v2;
     s32 v3;
-    s32 v4;
     s16 v29;
     Vec3 b20[2];
 
     v0 = a0;
     v1 = gDogManager;
-    v2 = a1;
     v3 = v1->mUnk_0c;
-    v4 = a3;
     if (v3 == 2) {
         return;
     }
@@ -15103,8 +15099,8 @@ void func_02022124(void *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     }
     gDogManager->mUnk_0c = 2;
     gDogManager->mUnk_2a = 0xc8;
-    gDogManager->mUnk_0a = v2;
-    gDogManager->mUnk_20 = v4;
+    gDogManager->mUnk_0a = a1;
+    gDogManager->mUnk_20 = a3;
 }
 
 void func_02022020(s32 a0, s32 a1) {

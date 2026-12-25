@@ -1260,7 +1260,6 @@ void func_0201e570(struct DogObject *a0) {
 }
 
 void func_0201e3c4(struct DogObject *a0) {
-    struct DogObject *v0;
     s32 v1;
     s16 v4;
     struct Unk02024148B *v5;
@@ -1271,10 +1270,9 @@ void func_0201e3c4(struct DogObject *a0) {
     s32 v11;
     s16 v12;
 
-    v0 = a0;
-    v0->mNextAnimIds[0] = 0x11;
-    v0->mLookMode = 5;
-    v0->mUnk_98 = 9;
+    a0->mNextAnimIds[0] = 0x11;
+    a0->mLookMode = 5;
+    a0->mUnk_98 = 9;
     func_020266e8(a0);
     func_02025ba0(a0);
     v1 = data_02159e7c->mUnk_00;
@@ -1282,7 +1280,7 @@ void func_0201e3c4(struct DogObject *a0) {
         v4 = PickRandomBelow_inline((u16) data_0214da7c->mUnk_20[0xb].mUnk_02);
         v5 = func_0200c488(0xb, v4);
         if (v5 != 0) {
-            v0->mMoveTargetPos = v5->mUnk_08;
+            a0->mMoveTargetPos = v5->mUnk_08;
         }
         return;
     }
@@ -1290,12 +1288,12 @@ void func_0201e3c4(struct DogObject *a0) {
     v7 = v6->mRandomSeed * 0x10dcd + 1;
     v8 = (u16) (v7 & 0xfff);
     v6->mRandomSeed = v7;
-    v0->mMoveTargetPos.x = MUL_FIXED12_ROUNDED(v8, 0x14000) - 0xa000;
+    a0->mMoveTargetPos.x = MUL_FIXED12_ROUNDED(v8, 0x14000) - 0xa000;
     v10 = gDogManager;
     v11 = v10->mRandomSeed * 0x10dcd + 1;
     v12 = (u16) (v11 & 0xfff);
     v10->mRandomSeed = v11;
-    v0->mMoveTargetPos.z = MUL_FIXED12_ROUNDED(v12, 0x14000) - 0xa000;
+    a0->mMoveTargetPos.z = MUL_FIXED12_ROUNDED(v12, 0x14000) - 0xa000;
 }
 
 void func_0201e38c(struct DogObject *a0) {
@@ -1726,23 +1724,21 @@ void func_0201d630(struct DogObject *a0) {
 }
 
 void func_0201d580(struct DogObject *a0) {
-    struct DogObject *v0;
     struct Unk02024148B *v1;
 
-    v0 = a0;
-    v0->mNextAnimIds[0] = 0x13;
+    a0->mNextAnimIds[0] = 0x13;
     func_02026a9c(a0);
     func_02025ba0(a0);
     v1 = func_0200c488(0xc, 0);
     if (v1 != 0) {
-        v0->mPos = v1->mUnk_08;
-        v0->mFrontAxis.x = FX_SinCosTable_[v1->mUnk_04 >> 4 << 1];
-        v0->mFrontAxis.y = 0;
-        v0->mFrontAxis.z = FX_SinCosTable_[(v1->mUnk_04 >> 4 << 1) + 1];
+        a0->mPos = v1->mUnk_08;
+        a0->mFrontAxis.x = FX_SinCosTable_[v1->mUnk_04 >> 4 << 1];
+        a0->mFrontAxis.y = 0;
+        a0->mFrontAxis.z = FX_SinCosTable_[(v1->mUnk_04 >> 4 << 1) + 1];
     }
-    v0->mModelObject.mModelFlags &= ~1;
-    func_021153e4(v0->mDogIndex);
-    v0->mUnk_b5 |= 7;
+    a0->mModelObject.mModelFlags &= ~1;
+    func_021153e4(a0->mDogIndex);
+    a0->mUnk_b5 |= 7;
 }
 
 void func_0201d528(struct DogObject *a0) {
@@ -5634,7 +5630,6 @@ void func_01ff8e40(struct NNSG3dRS *a0, MtxFx43 *a1) {
     s32 v15;
     s32 v23;
     s32 v29;
-    s32 v30;
     Vec3 b52;
     Vec3 b64;
     Vec3 b76;
@@ -5691,9 +5686,8 @@ void func_01ff8e40(struct NNSG3dRS *a0, MtxFx43 *a1) {
         func_01ff86bc(&v1->mUnk_76c, a1, a1, v29);
     }
     a1->mRows[3].x = v5;
-    v30 = v3;
     a1->mRows[3].y = v4;
-    a1->mRows[3].z = v30;
+    a1->mRows[3].z = v3;
     MI_Copy48B(a1, &v1->mUnk_76c);
     {
         Vec3 b100 = {0x258, -0x320, 0};
@@ -5721,7 +5715,6 @@ void func_01ff8aa0(struct NNSG3dRS *a0, MtxFx43 *a1) {
     s32 v7;
     s32 v15;
     s32 v57;
-    s32 v58;
     Vec3 b72;
     Vec3 b84;
     Vec3 b96;
@@ -5770,9 +5763,8 @@ void func_01ff8aa0(struct NNSG3dRS *a0, MtxFx43 *a1) {
         func_01ff86bc(&v1->mUnk_79c, a1, a1, v57);
     }
     a1->mRows[3].x = v5;
-    v58 = v3;
     a1->mRows[3].y = v4;
-    a1->mRows[3].z = v58;
+    a1->mRows[3].z = v3;
     MI_Copy48B(a1, &v1->mUnk_79c);
     if (func_02027418(v1) != 1) {
         return;

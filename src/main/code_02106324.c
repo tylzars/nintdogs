@@ -253,18 +253,16 @@ void UpdateSelectedDogMarks(s32 firstCell) {
     s32 cell;
     s32 selected;
     s32 index;
-    s32 *flags;
     s32 slot;
     s32 selectedFlags[3];
 
     cell = firstCell;
     selected = func_020a5d54();
-    flags = selectedFlags;
     for (index = 0; index < 3; index++) {
-        flags[index] = 0;
+        selectedFlags[index] = 0;
     }
     if (selected >= 0 && selected < 3) {
-        flags[selected] = 1;
+        selectedFlags[selected] = 1;
     }
     for (slot = 0; slot < 3; slot++) {
         func_02102c14(2, (u16) cell, selectedFlags[slot]);

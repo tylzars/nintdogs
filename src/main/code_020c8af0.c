@@ -67,16 +67,14 @@ void *func_020c90bc(struct Unk0207d42cB **a0, struct Unk020c90bc *a1) {
 }
 
 void func_020c9060(void) {
-    s32 v1;
     volatile u16 b0;
     OwnerInfo b2;
 
     b0 = 0;
-    v1 = b0;
     data_02159e10.mUnk_00 = 0;
     data_02159e10.mUnk_02 = 0;
     data_02159e10.mUnk_04 = 1;
-    MIi_CpuClear16(v1, &data_02159e18, 8);
+    MIi_CpuClear16(b0, &data_02159e18, 8);
     OS_GetOwnerInfo(&b2);
     data_02159e10.mUnk_04 = 1;
 }

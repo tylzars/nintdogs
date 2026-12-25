@@ -198,8 +198,6 @@ struct Unkov005_02165fa4 *func_ov005_02162d60(s32 *a0) {
     struct Unkov005_02165fa4 *v2;
     s16 v4;
     FSArchive *v7;
-    struct Unkov005_02165fa4 *v9;
-    struct Unkov005_02165fa4 *v10;
     struct Unk020c93d4 *v11;
     char b0[68];
 
@@ -223,14 +221,12 @@ struct Unkov005_02165fa4 *func_ov005_02162d60(s32 *a0) {
     data_ov005_02165fa4->mUnk_80 = GetFileEntryByIndex(ArchiveFileGetAddress(b0), 0);
     ArchiveUnload(v7);
     data_ov005_02165fa4->mUnk_84 = func_020caa6c(a0, 0x88, data_ov005_02165fa4->mUnk_7c);
-    v9 = data_ov005_02165fa4;
-    func_020ca4f4(&v9->mUnk_00, &v9->mUnk_84->mNode);
+    func_020ca4f4(&data_ov005_02165fa4->mUnk_00, &data_ov005_02165fa4->mUnk_84->mNode);
     func_020782bc(data_ov005_02165fa4->mUnk_84->mModel->mUnk_04.mResMdl, 1, 0x1f0000);
     func_020782bc(data_ov005_02165fa4->mUnk_84->mModel->mUnk_04.mResMdl, 1, 0x3f000000);
     func_020ca944(data_ov005_02165fa4->mUnk_84, a0, 1);
-    v10 = data_ov005_02165fa4;
-    v11 = v10->mUnk_84->mNsbtaAnims;
-    func_020c93d4(v11, v10->mUnk_80);
+    v11 = data_ov005_02165fa4->mUnk_84->mNsbtaAnims;
+    func_020c93d4(v11, data_ov005_02165fa4->mUnk_80);
     v11->mUnk_00 = 0;
     v11->mUnk_08 = 0x1000;
     func_020066f0(0xb, (void (*)()) func_ov005_02162308);

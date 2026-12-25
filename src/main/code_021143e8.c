@@ -83,7 +83,6 @@ void func_02114528(struct ItemObject *a0) {
 
 void func_021143e8(struct ItemObject *a0) {
     s32 v1;
-    struct ItemObject *v8;
     s32 v2;
     s32 v3;
     s32 v4;
@@ -94,8 +93,7 @@ void func_021143e8(struct ItemObject *a0) {
     Vec3 b12;
     Vec3 b24;
 
-    v8 = a0;
-    v1 = v8->mStatus.mState;
+    v1 = a0->mStatus.mState;
     switch (v1) {
         case 0:
             func_020a7460(a0);
@@ -104,17 +102,17 @@ void func_021143e8(struct ItemObject *a0) {
             func_020a7470(a0);
             return;
         case 3:
-            v8->mStatus.mMoveLevel = 0;
+            a0->mStatus.mMoveLevel = 0;
             return;
         case 1:
-            v2 = v8->mMotion.mRotation.mRows[0].z;
-            v3 = v8->mMotion.mRotation.mRows[0].y;
-            b0.x = v8->mMotion.mRotation.mRows[0].x;
+            v2 = a0->mMotion.mRotation.mRows[0].z;
+            v3 = a0->mMotion.mRotation.mRows[0].y;
+            b0.x = a0->mMotion.mRotation.mRows[0].x;
             b0.y = v3;
             b0.z = v2;
-            v4 = v8->mMotion.mRotation.mRows[1].z;
-            v5 = v8->mMotion.mRotation.mRows[1].y;
-            b12.x = v8->mMotion.mRotation.mRows[1].x;
+            v4 = a0->mMotion.mRotation.mRows[1].z;
+            v5 = a0->mMotion.mRotation.mRows[1].y;
+            b12.x = a0->mMotion.mRotation.mRows[1].x;
             b12.y = v5;
             b12.z = v4;
             VEC_CrossProduct(&b0, &b12, &b24);
@@ -123,15 +121,15 @@ void func_021143e8(struct ItemObject *a0) {
             v7 = &b24;
             func_02006a20(v7, v7);
             VEC_CrossProduct(&b24, &b0, &b12);
-            v8->mMotion.mRotation.mRows[0].x = b0.x;
-            v8->mMotion.mRotation.mRows[0].y = b0.y;
-            v8->mMotion.mRotation.mRows[0].z = b0.z;
-            v8->mMotion.mRotation.mRows[1].x = b12.x;
-            v8->mMotion.mRotation.mRows[1].y = b12.y;
-            v8->mMotion.mRotation.mRows[1].z = b12.z;
-            v8->mMotion.mRotation.mRows[2].x = b24.x;
-            v8->mMotion.mRotation.mRows[2].y = b24.y;
-            v8->mMotion.mRotation.mRows[2].z = b24.z;
+            a0->mMotion.mRotation.mRows[0].x = b0.x;
+            a0->mMotion.mRotation.mRows[0].y = b0.y;
+            a0->mMotion.mRotation.mRows[0].z = b0.z;
+            a0->mMotion.mRotation.mRows[1].x = b12.x;
+            a0->mMotion.mRotation.mRows[1].y = b12.y;
+            a0->mMotion.mRotation.mRows[1].z = b12.z;
+            a0->mMotion.mRotation.mRows[2].x = b24.x;
+            a0->mMotion.mRotation.mRows[2].y = b24.y;
+            a0->mMotion.mRotation.mRows[2].z = b24.z;
             return;
         case 4:
             func_020a8df4(a0);

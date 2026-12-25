@@ -231,7 +231,6 @@ void func_ov006_02161c90(struct Unkov006_02160774_109 *a0) {
     struct Unkov006_02161f1cX *v1;
     s32 v2;
     MtxFx43 *v3;
-    struct Unkov006_02161f1cX *v4;
     Vec3 *v5;
     s32 v6;
     s32 v7;
@@ -261,7 +260,6 @@ void func_ov006_02161c90(struct Unkov006_02160774_109 *a0) {
 
     v1 = a0->mUnk_2c;
     v3 = data_ov006_021640e0;
-    v4 = v1;
     v5 = v1->mUnk_64;
     v6 = 0;
     v7 = 0;
@@ -324,7 +322,7 @@ void func_ov006_02161c90(struct Unkov006_02160774_109 *a0) {
                 b28.z = 0;
             }
         }
-        if (((v4->mUnk_00 - v2) & 0x3f) == 0) {
+        if (((v1->mUnk_00 - v2) & 0x3f) == 0) {
             v28 = &b28;
             VEC_Normalize(v28, v28);
             VEC_CrossProduct(&b28, &b40, &b16);

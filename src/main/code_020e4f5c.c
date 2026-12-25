@@ -90,7 +90,6 @@ s32 func_020e5984(struct Unk020d9518 *a0) {
     struct Unk02159ea8B *v5;
     void *v6;
     u32 v8;
-    s32 v9;
     u8 b4[32];
 
     v1 = a0->mUnk_06;
@@ -142,9 +141,8 @@ s32 func_020e5984(struct Unk020d9518 *a0) {
         }
     } while (v3 != 0);
     func_020d9c3c();
-    v9 = v2;
     data_02159ea8 = 0;
-    return v9;
+    return v2;
 }
 
 static inline void func_020e58c4_inline(struct Unk020e565c *a0) {

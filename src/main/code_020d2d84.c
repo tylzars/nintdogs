@@ -40,7 +40,6 @@ s32 func_020d3bb0(struct MessageWindow *a0) {
     enum { func_020d3bb0_enum } v5;
     u16 *v2;
     struct Unk02007344 *v3;
-    struct Unk02007344 *v4;
     s32 v9;
     struct Unk0209b160B *v10;
     struct Unk0214cf5cB *v11;
@@ -65,8 +64,6 @@ s32 func_020d3bb0(struct MessageWindow *a0) {
     struct Unk02007344 *v39;
     struct Unk02007344 *v40;
     struct Unk0209b160B *v41;
-    struct Unk02007344 *v42;
-    struct Unk02007344 *v43;
     s32 v44;
     struct Unk020861a4Z b1;
     volatile u16 b30;
@@ -85,9 +82,8 @@ s32 func_020d3bb0(struct MessageWindow *a0) {
     a0->mMessages = data_02159e30->mUnk_04[v1];
     v2 = func_020cbbe8(a0->mMessages, a0->mMessageId, a0->mUnk_80);
     v3 = a0->mUnk_5c;
-    v4 = v3;
     b30 = 0xffff;
-    MIi_CpuClear16(b30, v3->mUnk_00.mUnk_00, v4->mUnk_10);
+    MIi_CpuClear16(b30, v3->mUnk_00.mUnk_00, v3->mUnk_10);
     b89.mUnk_00 = data_02130f9c;
     {
         struct Unk020861a4Z b2 = {0};
@@ -241,11 +237,9 @@ s32 func_020d3bb0(struct MessageWindow *a0) {
             break;
     }
     if (a0->mUnk_74 != 0) {
-        v42 = v3;
-        NNS_GfdRegisterNewVramTransferTask(7, 0, v42->mUnk_00.mUnk_00, v42->mUnk_10);
+        NNS_GfdRegisterNewVramTransferTask(7, 0, v3->mUnk_00.mUnk_00, v3->mUnk_10);
     } else {
-        v43 = v3;
-        NNS_GfdRegisterNewVramTransferTask(0x14, 0, v43->mUnk_00.mUnk_00, v43->mUnk_10);
+        NNS_GfdRegisterNewVramTransferTask(0x14, 0, v3->mUnk_00.mUnk_00, v3->mUnk_10);
     }
     MIi_CpuCopy16(OFFSET_PTR(void, a0->mUnk_18->mRawData, 0x1c0), a0->mUnk_1c, 0x40);
     if (a0->mUnk_74 != 0) {

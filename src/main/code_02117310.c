@@ -54,7 +54,6 @@ static inline s32 func_02117310_inline2(const struct Unk02116be0 *a0) {
 
 void func_02117310(struct ItemObject *a0, struct Unk0207d42cB **a1, s32 a2) {
     struct Unk02116be0 *v1;
-    struct Unk02116be0 *v22;
     s32 v2;
     enum { func_02117310_enum } v23;
     struct Unk020fbde0 *v8;
@@ -110,24 +109,23 @@ void func_02117310(struct ItemObject *a0, struct Unk0207d42cB **a1, s32 a2) {
     NNS_G2dGetUnpackedScreenData(v1->mUnk_7c, &v1->mUnk_98);
     NNS_G2dGetUnpackedScreenData(v1->mUnk_80, &v1->mUnk_9c);
     NNS_G2dGetUnpackedScreenData(v1->mUnk_84, &v1->mUnk_a0);
-    v22 = v1;
     for (v2 = 0; v2 < 0xb; v2++) {
-        v22->mUnk_a4[v2].mVisible = 1;
+        v1->mUnk_a4[v2].mVisible = 1;
         if ((u32) (v2 - 1) <= 1) {
-            v22->mUnk_a4[v2].mVisible = 0;
+            v1->mUnk_a4[v2].mVisible = 0;
         }
         if (a0->mStatus.mKind == 0x64) {
             if (v2 == 9 || (u32) (v2 - 5) <= 1) {
-                v22->mUnk_a4[v2].mVisible = 0;
+                v1->mUnk_a4[v2].mVisible = 0;
             }
         } else if ((u32) (v2 - 3) <= 7) {
-            v22->mUnk_a4[v2].mVisible = 0;
+            v1->mUnk_a4[v2].mVisible = 0;
         }
-        v22->mUnk_a4[v2].mOffsetX = 0;
-        v22->mUnk_a4[v2].mOffsetY = 0;
-        v22->mUnk_a4[v2].mShiftX = 0;
-        v22->mUnk_a4[v2].mShiftY = 0;
-        v22->mUnk_a4[v2].mPriority = 1;
+        v1->mUnk_a4[v2].mOffsetX = 0;
+        v1->mUnk_a4[v2].mOffsetY = 0;
+        v1->mUnk_a4[v2].mShiftX = 0;
+        v1->mUnk_a4[v2].mShiftY = 0;
+        v1->mUnk_a4[v2].mPriority = 1;
     }
     v8 = v1->mUnk_64;
     v23 = (s32) v8->mUnk_08;

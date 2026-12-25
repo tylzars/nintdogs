@@ -166,22 +166,20 @@ void func_020cd9f0(struct FriendProfile *a0) {
     s16 v2;
     struct Unk020cd974 *v3;
     s16 v6;
-    struct FriendProfile *v5;
     struct FriendProfile *v7;
     struct Unk020d0668 b4;
 
     v1 = -1;
     v2 = -1;
     v3 = data_02159e38->mRecordData;
-    v5 = a0;
     v6 = -1;
     b4.mUnk_00 = 0;
     b4.mUnk_04 = 0;
     for (v4 = 0; v4 < 0x32; v4++) {
         v7 = &v3->mRecords[v4];
         if (func_020cd9f0_inline2(v7) != 0) {
-            if (v5->mUnk_00.mUnk_00.mUnk_00 == v7->mUnk_00.mUnk_00.mUnk_00 &&
-                v5->mUnk_00.mUnk_00.mUnk_04 == v7->mUnk_00.mUnk_00.mUnk_04) {
+            if (a0->mUnk_00.mUnk_00.mUnk_00 == v7->mUnk_00.mUnk_00.mUnk_00 &&
+                a0->mUnk_00.mUnk_00.mUnk_04 == v7->mUnk_00.mUnk_00.mUnk_04) {
                 v1 = v4;
                 break;
             }
@@ -195,13 +193,13 @@ void func_020cd9f0(struct FriendProfile *a0) {
     }
     if (v1 >= 0) {
         v7 = &v3->mRecords[v1];
-        func_020cd9f0_inline(v7, v5);
+        func_020cd9f0_inline(v7, a0);
     } else if (v2 >= 0) {
         v7 = &v3->mRecords[v2];
-        func_020cd9f0_inline(v7, v5);
+        func_020cd9f0_inline(v7, a0);
     } else {
         v7 = &v3->mRecords[v6];
-        func_020cd9f0_inline(v7, v5);
+        func_020cd9f0_inline(v7, a0);
     }
     v3->mDirtyFlags |= 1;
 }

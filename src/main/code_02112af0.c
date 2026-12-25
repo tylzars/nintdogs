@@ -282,18 +282,16 @@ void func_02113124(struct ItemObject *a0) {
 
 void func_021130b0(struct ItemObject *a0) {
     s32 v1;
-    struct ItemObject *v2;
 
-    v2 = a0;
-    v1 = v2->mStatus.mState;
+    v1 = a0->mStatus.mState;
     switch (v1) {
         case 0:
             func_020a7460(a0);
             return;
         case 1:
             func_020a7470(a0);
-            v2->mMotion.mPos.y = 0x1806;
-            v2->mStatus.mReactionOverride = 1;
+            a0->mMotion.mPos.y = 0x1806;
+            a0->mStatus.mReactionOverride = 1;
             return;
         case 4:
             func_020a8df4(a0);

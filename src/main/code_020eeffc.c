@@ -138,7 +138,6 @@ static inline void DisableOtherMapButtons(struct MenuScene *scene, struct TouchB
 }
 
 void InitMapScene(struct MenuScene *work) {
-    struct MenuScene *scene;
     NNSG2dBinaryFileHeader *rects;
     void *cellLayout;
     void *labelLayout;
@@ -151,7 +150,6 @@ void InitMapScene(struct MenuScene *work) {
     s32 boxIndex;
     void *message;
 
-    scene = work;
     func_020ff1b4(0x2b);
     rects = func_020ff0dc(0x2b, "/ht_map_00.bnbl");
     cellLayout = func_020ff0dc(0x2b, "/ht_map_00.bncl");
@@ -181,11 +179,11 @@ void InitMapScene(struct MenuScene *work) {
     func_02102608(2, 2);
     ShowMoneyCounter();
     func_02102bc0(2, gMapAllButtonCells, 0);
-    InitButton(&scene->mButton0, 2, 1, 0, 0, 0, 0, 0, 0, 0xa, 0xa);
-    InitButton(&scene->mButton1, 2, 3, 0, 0, 0, 0, 0, 0, 0xa, 0xa);
-    InitButton(&scene->mButton2, 2, 2, 0, 0, 0, 0, 0, 0, 0xa, 0xa);
-    InitButton(&scene->mButton3, 2, 0, 0, 0, 0, 0, 0, 0, 0xa, 0xa);
-    InitButton(&scene->mButton4, 2, 4, 0, 0, 0, 0, 0, 0, 0xa, 0xa);
+    InitButton(&work->mButton0, 2, 1, 0, 0, 0, 0, 0, 0, 0xa, 0xa);
+    InitButton(&work->mButton1, 2, 3, 0, 0, 0, 0, 0, 0, 0xa, 0xa);
+    InitButton(&work->mButton2, 2, 2, 0, 0, 0, 0, 0, 0, 0xa, 0xa);
+    InitButton(&work->mButton3, 2, 0, 0, 0, 0, 0, 0, 0, 0xa, 0xa);
+    InitButton(&work->mButton4, 2, 4, 0, 0, 0, 0, 0, 0, 0xa, 0xa);
 }
 
 void NopUpdateMapScene(void) {}
@@ -218,59 +216,57 @@ static inline s16 NarrowToS16(s32 value) {
 }
 
 void UpdateMapSceneMain(struct MenuScene *work) {
-    struct MenuScene *scene;
     s16 touchX;
     s16 touchY;
 
-    scene = work;
     if (gConsole->mKeepPress == 1) {
-        DisableButton(&scene->mButton0);
-        DisableButton(&scene->mButton1);
-        DisableButton(&scene->mButton2);
-        DisableButton(&scene->mButton3);
-        DisableButton(&scene->mButton4);
+        DisableButton(&work->mButton0);
+        DisableButton(&work->mButton1);
+        DisableButton(&work->mButton2);
+        DisableButton(&work->mButton3);
+        DisableButton(&work->mButton4);
     } else if (gConsole->mSubTouchEnabled != 0) {
         if ((gTouchState.mFlags & 2) != 0) {
             touchX = NarrowToS16(gTouchState.mX);
             touchY = NarrowToS16(gTouchState.mY);
             switch (func_021027bc(2, touchX, touchY)) {
                 case 1:
-                    if (PressButton(&scene->mButton0, touchX, touchY) != 0) {
+                    if (PressButton(&work->mButton0, touchX, touchY) != 0) {
                         func_02102bc0(2, gMapButtonCells1, 1);
                         func_020f4e00();
-                        DisableOtherMapButtons(scene, &scene->mButton0);
+                        DisableOtherMapButtons(work, &work->mButton0);
                         SetKeepTouchEnabled(0);
                     }
                     break;
                 case 3:
-                    if (PressButton(&scene->mButton1, touchX, touchY) != 0) {
+                    if (PressButton(&work->mButton1, touchX, touchY) != 0) {
                         func_02102bc0(2, gMapButtonCells3, 1);
                         func_020f4e00();
-                        DisableOtherMapButtons(scene, &scene->mButton1);
+                        DisableOtherMapButtons(work, &work->mButton1);
                         SetKeepTouchEnabled(0);
                     }
                     break;
                 case 2:
-                    if (PressButton(&scene->mButton2, touchX, touchY) != 0) {
+                    if (PressButton(&work->mButton2, touchX, touchY) != 0) {
                         func_02102bc0(2, gMapButtonCells2, 1);
                         func_020f4e00();
-                        DisableOtherMapButtons(scene, &scene->mButton2);
+                        DisableOtherMapButtons(work, &work->mButton2);
                         SetKeepTouchEnabled(0);
                     }
                     break;
                 case 0:
-                    if (PressButton(&scene->mButton3, touchX, touchY) != 0) {
+                    if (PressButton(&work->mButton3, touchX, touchY) != 0) {
                         func_02102bc0(2, gMapButtonCells0, 1);
                         func_020f4e00();
-                        DisableOtherMapButtons(scene, &scene->mButton3);
+                        DisableOtherMapButtons(work, &work->mButton3);
                         SetKeepTouchEnabled(0);
                     }
                     break;
                 case 4:
-                    if (PressButton(&scene->mButton4, touchX, touchY) != 0) {
+                    if (PressButton(&work->mButton4, touchX, touchY) != 0) {
                         func_02102bc0(2, gMapButtonCells4, 1);
                         func_020f4e00();
-                        DisableOtherMapButtons(scene, &scene->mButton4);
+                        DisableOtherMapButtons(work, &work->mButton4);
                         SetKeepTouchEnabled(0);
                     }
                     break;

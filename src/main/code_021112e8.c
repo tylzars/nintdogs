@@ -90,23 +90,21 @@ void func_02111798(struct ItemObject *a0) {
     s32 v1;
     struct Unk02110abcB *v2;
     s32 v3;
-    struct ItemObject *v5;
 
-    v5 = a0;
-    v1 = v5->mStatus.mState;
+    v1 = a0->mStatus.mState;
     switch (v1) {
         case 0:
             func_020a7460(a0);
             return;
         case 2:
-            v2 = v5->mWork;
+            v2 = a0->mWork;
             for (v3 = 0; v3 < 7; v3++) {
                 v2->mUnk_20[v3] = 0;
             }
             func_020a7470(a0);
             return;
         case 3:
-            v5->mStatus.mMoveLevel = 0;
+            a0->mStatus.mMoveLevel = 0;
             return;
         case 4:
             func_020a8df4(a0);

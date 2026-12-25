@@ -74,27 +74,23 @@ void InitSlideByOffset(struct CellSlide *slide, s32 layer, u16 *cells, s32 ancho
 }
 
 void StartSlideIn(struct CellSlide *slide) {
-    struct CellSlide *group;
 
-    group = slide;
-    if (group->mState != SLIDE_STATE_NONE && group->mState != SLIDE_STATE_OUT && group->mState != SLIDE_STATE_LEAVING) {
+    if (slide->mState != SLIDE_STATE_NONE && slide->mState != SLIDE_STATE_OUT && slide->mState != SLIDE_STATE_LEAVING) {
         return;
     }
-    group->mState = SLIDE_STATE_ENTERING;
-    group->mFrameIndex = 0;
-    group->mDelayTimer = group->mDelayFrameCount;
-    AdvanceSlideUneased(group);
+    slide->mState = SLIDE_STATE_ENTERING;
+    slide->mFrameIndex = 0;
+    slide->mDelayTimer = slide->mDelayFrameCount;
+    AdvanceSlideUneased(slide);
 }
 
 void StartSlideOut(struct CellSlide *slide) {
-    struct CellSlide *group;
 
-    group = slide;
-    if (group->mState != SLIDE_STATE_ENTERING && group->mState != SLIDE_STATE_IN) {
+    if (slide->mState != SLIDE_STATE_ENTERING && slide->mState != SLIDE_STATE_IN) {
         return;
     }
-    group->mState = SLIDE_STATE_LEAVING;
-    group->mFrameIndex = group->mFrameCount;
-    group->mDelayTimer = group->mDelayFrameCount;
-    AdvanceSlideUneased(group);
+    slide->mState = SLIDE_STATE_LEAVING;
+    slide->mFrameIndex = slide->mFrameCount;
+    slide->mDelayTimer = slide->mDelayFrameCount;
+    AdvanceSlideUneased(slide);
 }

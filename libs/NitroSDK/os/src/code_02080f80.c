@@ -87,7 +87,6 @@ struct Unk0215a070 *SPLManager_Create(void *(*alloc)(u32), s32 maxEmitters, s32 
 
 void SPLManager_LoadResources(struct Unk0215a070 *mgr, void *data) {
     struct Unk020815fc *v1;
-    u8 *v2;
     s32 v3;
     s32 v4;
     struct ParticleResource *v5;
@@ -97,7 +96,6 @@ void SPLManager_LoadResources(struct Unk0215a070 *mgr, void *data) {
     ParticleResourceFlags b0;
 
     v1 = data;
-    v2 = data;
     v3 = 0x20;
     mgr->mResCount = v1->mUnk_08;
     mgr->mTexCount = v1->mUnk_0a;
@@ -105,35 +103,35 @@ void SPLManager_LoadResources(struct Unk0215a070 *mgr, void *data) {
     MI_CpuFill8(mgr->mResources, 0, mgr->mResCount << 5);
     for (v4 = 0; v4 < mgr->mResCount; v4++) {
         v5 = &mgr->mResources[v4];
-        v5->mHeader = (ParticleResourceHeader *) (v2 + v3);
+        v5->mHeader = (ParticleResourceHeader *) (data + v3);
         v3 += 0x4c;
         b0 = v5->mHeader->mFlags;
         if (b0.mHasScaleAnim) {
-            v5->mScaleAnim = (ParticleScaleAnim *) (v2 + v3);
+            v5->mScaleAnim = (ParticleScaleAnim *) (data + v3);
             v3 += 0xc;
         } else {
             v5->mScaleAnim = 0;
         }
         if (b0.mHasColorAnim) {
-            v5->mColorAnim = (ParticleColorAnim *) (v2 + v3);
+            v5->mColorAnim = (ParticleColorAnim *) (data + v3);
             v3 += 0xc;
         } else {
             v5->mColorAnim = 0;
         }
         if (b0.mHasAlphaAnim) {
-            v5->mAlphaAnim = (ParticleAlphaAnim *) (v2 + v3);
+            v5->mAlphaAnim = (ParticleAlphaAnim *) (data + v3);
             v3 += 8;
         } else {
             v5->mAlphaAnim = 0;
         }
         if (b0.mHasTextureAnim) {
-            v5->mTextureAnim = (ParticleTextureAnim *) (v2 + v3);
+            v5->mTextureAnim = (ParticleTextureAnim *) (data + v3);
             v3 += 0xc;
         } else {
             v5->mTextureAnim = 0;
         }
         if (b0.mHasChildAnim) {
-            v5->mChildAnim = (ParticleChildAnim *) (v2 + v3);
+            v5->mChildAnim = (ParticleChildAnim *) (data + v3);
             v3 += 0x14;
         } else {
             v5->mChildAnim = 0;
@@ -144,37 +142,37 @@ void SPLManager_LoadResources(struct Unk0215a070 *mgr, void *data) {
             v5->mBehaviors = mgr->mUnk_00.mUnk_00(v5->mBehaviorCount << 3);
             v6 = v5->mBehaviors;
             if (b0.mHasGravity) {
-                v6->mData = v2 + v3;
+                v6->mData = data + v3;
                 v6->mApply = SPLBehavior_ApplyGravity;
                 v3 += 8;
                 v6++;
             }
             if (b0.mHasRandom) {
-                v6->mData = v2 + v3;
+                v6->mData = data + v3;
                 v6->mApply = SPLBehavior_ApplyRandom;
                 v3 += 8;
                 v6++;
             }
             if (b0.mHasMagnet) {
-                v6->mData = v2 + v3;
+                v6->mData = data + v3;
                 v6->mApply = SPLBehavior_ApplyMagnet;
                 v3 += 0x10;
                 v6++;
             }
             if (b0.mHasSpin) {
-                v6->mData = v2 + v3;
+                v6->mData = data + v3;
                 v6->mApply = SPLBehavior_ApplySpin;
                 v3 += 4;
                 v6++;
             }
             if (b0.mHasCollisionPlane) {
-                v6->mData = v2 + v3;
+                v6->mData = data + v3;
                 v6->mApply = SPLBehavior_ApplyCollisionPlane;
                 v3 += 8;
                 v6++;
             }
             if (b0.mHasConvergence) {
-                v6->mData = v2 + v3;
+                v6->mData = data + v3;
                 v3 += 0x10;
                 v6->mApply = SPLBehavior_ApplyConvergence;
             }
@@ -186,7 +184,7 @@ void SPLManager_LoadResources(struct Unk0215a070 *mgr, void *data) {
     MI_CpuFill8(mgr->mTextures, 0, mgr->mTexCount * 0x14);
     for (v4 = 0; v4 < mgr->mTexCount; v4++) {
         v13 = &mgr->mTextures[v4];
-        v14 = (ParticleTextureHeader *) (v2 + v3);
+        v14 = (ParticleTextureHeader *) (data + v3);
         v13->mHeader = v14;
         v13->mWidth = 1 << (v14->mImageParam.mSizeS + 3);
         v13->mHeight = 1 << (v14->mImageParam.mSizeT + 3);

@@ -75,7 +75,6 @@ static inline void func_0211576c_inline3(struct Unk021153a0 *a0, struct Unk027c0
 }
 
 void func_0211576c(struct Unk021153a0 *a0) {
-    struct Unk021153a0 *v1;
     void *v2;
     const struct Unk02115084W *v3;
     s32 v4;
@@ -85,12 +84,11 @@ void func_0211576c(struct Unk021153a0 *a0) {
     const struct Unk02115084X *v8;
     Vec3 b0[4];
 
-    v1 = a0;
-    v2 = func_01ffdb08(v1->mUnk_8c);
+    v2 = func_01ffdb08(a0->mUnk_8c);
     if (v2 == 0) {
         return;
     }
-    v3 = &data_02132514[v1->mUnk_88];
+    v3 = &data_02132514[a0->mUnk_88];
     v4 = v3->mUnk_02;
     switch (v3->mUnk_00) {
         case 0:
@@ -112,31 +110,31 @@ void func_0211576c(struct Unk021153a0 *a0) {
     if (v4 == 0xc) {
         func_02027644(v2, &b0[0]);
     }
-    func_02027168(v2, &v1->mUnk_00.mModelMtx, v4);
-    SetVec3_inline(&b0[1], v1->mUnk_00.mModelMtx.mRows[0].x, v1->mUnk_00.mModelMtx.mRows[0].y,
-                   v1->mUnk_00.mModelMtx.mRows[0].z);
-    SetVec3_inline(&b0[2], v1->mUnk_00.mModelMtx.mRows[1].x, v1->mUnk_00.mModelMtx.mRows[1].y,
-                   v1->mUnk_00.mModelMtx.mRows[1].z);
-    SetVec3_inline(&b0[3], v1->mUnk_00.mModelMtx.mRows[2].x, v1->mUnk_00.mModelMtx.mRows[2].y,
-                   v1->mUnk_00.mModelMtx.mRows[2].z);
+    func_02027168(v2, &a0->mUnk_00.mModelMtx, v4);
+    SetVec3_inline(&b0[1], a0->mUnk_00.mModelMtx.mRows[0].x, a0->mUnk_00.mModelMtx.mRows[0].y,
+                   a0->mUnk_00.mModelMtx.mRows[0].z);
+    SetVec3_inline(&b0[2], a0->mUnk_00.mModelMtx.mRows[1].x, a0->mUnk_00.mModelMtx.mRows[1].y,
+                   a0->mUnk_00.mModelMtx.mRows[1].z);
+    SetVec3_inline(&b0[3], a0->mUnk_00.mModelMtx.mRows[2].x, a0->mUnk_00.mModelMtx.mRows[2].y,
+                   a0->mUnk_00.mModelMtx.mRows[2].z);
     v7 = v3->mUnk_01;
     if (v7 == 0) {
-        v1->mUnk_00.mScale.x = v6;
-        v1->mUnk_00.mScale.y = v6;
-        v1->mUnk_00.mScale.z = v6;
+        a0->mUnk_00.mScale.x = v6;
+        a0->mUnk_00.mScale.y = v6;
+        a0->mUnk_00.mScale.z = v6;
     } else {
         v8 = &data_02132260[v7].mUnk_00[v5];
-        v1->mUnk_00.mScale.x = MUL_FIXED12_ROUNDED(v8->mUnk_00, v6);
-        v1->mUnk_00.mScale.y = MUL_FIXED12_ROUNDED(v8->mUnk_02, v6);
-        v1->mUnk_00.mScale.z = MUL_FIXED12_ROUNDED(v8->mUnk_04, v6);
+        a0->mUnk_00.mScale.x = MUL_FIXED12_ROUNDED(v8->mUnk_00, v6);
+        a0->mUnk_00.mScale.y = MUL_FIXED12_ROUNDED(v8->mUnk_02, v6);
+        a0->mUnk_00.mScale.z = MUL_FIXED12_ROUNDED(v8->mUnk_04, v6);
     }
     ScaleVec3_inline(&b0[1], v3->mUnk_04[v5].mUnk_00);
     ScaleVec3_inline(&b0[2], v3->mUnk_04[v5].mUnk_02);
     ScaleVec3_inline(&b0[3], v3->mUnk_04[v5].mUnk_04);
-    v1->mUnk_00.mPos.x = b0[0].x + MUL_FIXED12_ROUNDED(v6, b0[1].x + b0[2].x + b0[3].x);
-    v1->mUnk_00.mPos.y = b0[0].y + MUL_FIXED12_ROUNDED(v6, b0[1].y + b0[2].y + b0[3].y);
-    v1->mUnk_00.mPos.z = b0[0].z + MUL_FIXED12_ROUNDED(v6, b0[1].z + b0[2].z + b0[3].z);
-    func_0211576c_inline3(v1, &data_027c0bbc);
+    a0->mUnk_00.mPos.x = b0[0].x + MUL_FIXED12_ROUNDED(v6, b0[1].x + b0[2].x + b0[3].x);
+    a0->mUnk_00.mPos.y = b0[0].y + MUL_FIXED12_ROUNDED(v6, b0[1].y + b0[2].y + b0[3].y);
+    a0->mUnk_00.mPos.z = b0[0].z + MUL_FIXED12_ROUNDED(v6, b0[1].z + b0[2].z + b0[3].z);
+    func_0211576c_inline3(a0, &data_027c0bbc);
 }
 
 void func_021156e0(s32 a0, s32 a1, s32 a2) {

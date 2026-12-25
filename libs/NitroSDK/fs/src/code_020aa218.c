@@ -784,7 +784,6 @@ void func_020acf4c(struct ItemObject *a0) {
     s32 v2;
     s32 v3;
     s32 v4;
-    s64 v5;
     s32 v6;
     s32 v7;
     s32 v8;
@@ -800,7 +799,6 @@ void func_020acf4c(struct ItemObject *a0) {
         if (v2 <= 0) {
             v2 = -v2;
         }
-        v5 = v2;
         v3 = MUL_FIXED12_ROUNDED(data_0213ea80, v2);
         if (v3 > data_0213ea7c) {
             v3 = data_0213ea7c;
@@ -808,7 +806,7 @@ void func_020acf4c(struct ItemObject *a0) {
         v4 = MUL_FIXED12_ROUNDED(a0->mMotion.mRotation.mRows[1].y, 0x1000);
         a0->mMotion.mVelocity.y = a0->mMotion.mVelocity.y + MUL_FIXED12_ROUNDED(v4, v3);
         v6 = VEC_Mag(&a0->mMotion.mVelocity);
-        v7 = MUL_FIXED12_ROUNDED(data_0213ea78, v5);
+        v7 = MUL_FIXED12_ROUNDED(data_0213ea78, v2);
         SetVec3_inline(&b0, a0->mMotion.mRotation.mRows[1].x, a0->mMotion.mRotation.mRows[1].y,
                        a0->mMotion.mRotation.mRows[1].z);
         b0.y = 0;

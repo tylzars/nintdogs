@@ -476,7 +476,6 @@ void InitShopDetailScene(struct ShopDetailScene *scene) {
     s32 messageFile;
     void *dog;
     s32 v30;
-    s16 *variants;
     u16 *infoText;
     s32 labelKind;
     s32 messageId;
@@ -489,7 +488,6 @@ void InitShopDetailScene(struct ShopDetailScene *scene) {
     s32 quantity;
     s32 tradeKind;
     s32 isShort;
-    s32 isBlocked;
     s32 buttonCell;
 
     params = &scene->mShopParams;
@@ -615,10 +613,9 @@ void InitShopDetailScene(struct ShopDetailScene *scene) {
 
         dog = func_01ffdb08(*dogIndex);
         v30 = func_02027554(dog);
-        variants = dogIndex;
         infoText = func_020cbbe8(
             data_02159e30->mUnk_24, messageIds.mUnk_00[v30][func_020280f0(dog)],
-            (((struct DogMessageVariants *) variants)->mVariants[((struct DogMessageVariants *) variants)->mDogIndex]));
+            (((struct DogMessageVariants *) dogIndex)->mVariants[((struct DogMessageVariants *) dogIndex)->mDogIndex]));
     } else {
         infoText = CopyConsoleMessage(2, messageFile, item->mMessageId, 1);
     }
@@ -663,9 +660,8 @@ void InitShopDetailScene(struct ShopDetailScene *scene) {
         isShort = scene->mMoney < func_0209b034(shownItem, tradeKind);
         value |= isShort;
     }
-    isBlocked = value;
     buttonCell = *singleItemPtr == 0 ? 0xa : 3;
-    func_02102c14(2, buttonCell, isBlocked);
+    func_02102c14(2, buttonCell, value);
     func_020f9a28();
     ShowMoneyCounter();
     gConsole->mLayers[0].mBgImage.mUnk_20 = 3;

@@ -71,7 +71,6 @@ struct SceneHandlers gHomeClockSceneHandlers = {0,
                                                 UpdateHomeClockSceneLeave};
 
 void InitHomeClockScene(struct HomeClockScene *clockScene) {
-    struct HomeClockScene *thisScene;
     NNSG2dBinaryFileHeader *rects;
     NNSG2dBinaryFileHeader *layout;
     void *objBank;
@@ -94,7 +93,6 @@ void InitHomeClockScene(struct HomeClockScene *clockScene) {
     s32 v28;
     s32 v29;
 
-    thisScene = clockScene;
     func_020ff1b4(0x1c);
     if (gConsole->mMode == 3) {
         func_020ff1b4(0x1a);
@@ -113,7 +111,7 @@ void InitHomeClockScene(struct HomeClockScene *clockScene) {
     gConsole->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
     LoadConsoleSubBg(0x1c, "/fs_home_bg.NCLR", "/fs_home_bg.NCGR", "", "/fs_home_bg.NSCR");
     func_02102608(2, 2);
-    thisScene->mStateFrames = 0;
+    clockScene->mStateFrames = 0;
     ResetTextBoxes();
     v7 = func_021032b0(2);
     v8 = func_021032d0(2);
@@ -148,11 +146,11 @@ void InitHomeClockScene(struct HomeClockScene *clockScene) {
     v22 = gConsole;
     v23 = v22->mClock.mNow.mDateHour.mYear;
     v24 = &v22->mClock;
-    func_020ecdcc(&thisScene->mYearDigits, 2, 0x15, 0x20, 4, v23, 0, 0);
-    func_020ecdcc(&thisScene->mMonthDigits, 2, 0x15, 0x24, 2, v24->mNow.mDateHour.mMonth, 0, 0);
-    func_020ecdcc(&thisScene->mDayDigits, 2, 0x15, 0x27, 2, v24->mNow.mDateHour.mDay, 0, 0);
-    func_020ecdcc(&thisScene->mHourDigits, 2, 0x15, 0x29, 2, v24->mNow.mDateHour.mHour, 0, 0);
-    func_020ecdcc(&thisScene->mMinuteDigits, 2, 0x15, 0x2c, 2, v24->mNow.mMinute, 0, 0);
+    func_020ecdcc(&clockScene->mYearDigits, 2, 0x15, 0x20, 4, v23, 0, 0);
+    func_020ecdcc(&clockScene->mMonthDigits, 2, 0x15, 0x24, 2, v24->mNow.mDateHour.mMonth, 0, 0);
+    func_020ecdcc(&clockScene->mDayDigits, 2, 0x15, 0x27, 2, v24->mNow.mDateHour.mDay, 0, 0);
+    func_020ecdcc(&clockScene->mHourDigits, 2, 0x15, 0x29, 2, v24->mNow.mDateHour.mHour, 0, 0);
+    func_020ecdcc(&clockScene->mMinuteDigits, 2, 0x15, 0x2c, 2, v24->mNow.mMinute, 0, 0);
     func_02102c14(2, 0x1f, 0);
     v25 = func_020fc51c();
     func_02102bc0(2, gClockAnalogCells, v25);

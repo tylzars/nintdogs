@@ -75,7 +75,6 @@ void InitHotelSelectScene(struct HotelSelectScene *scene) {
     s32 startOffset;
     s32 nextRow;
     BOOL isEmpty;
-    u16 rowId;
     struct DogName *homeName;
     s32 homeX;
     s32 homeRow;
@@ -124,11 +123,10 @@ void InitHotelSelectScene(struct HotelSelectScene *scene) {
         startOffset += 0x40;
     } while (row < 5);
     for (row = 0; row < 8; row++) {
-        rowId = row;
-        scene->mHomeDogCells[row].mButtonCellId = rowId;
+        scene->mHomeDogCells[row].mButtonCellId = row;
         scene->mHomeDogCells[row].mIconCellId = row + 8;
         scene->mHomeDogCells[row].mNameCellId = row + 0x10;
-        scene->mHomeDogCells[row].mNameLabelId = rowId;
+        scene->mHomeDogCells[row].mNameLabelId = row;
     }
     for (row = 0; row < 5; row++) {
         if (row % 2 == 0) {

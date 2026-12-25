@@ -547,7 +547,6 @@ void SetupRoadArea(s32 area) {
     s32 copy;
     struct ModelObject *object;
     s32 half;
-    s32 found;
     struct ModelObject *placed;
     s32 fraction;
     s32 spacing;
@@ -574,9 +573,8 @@ void SetupRoadArea(s32 area) {
         half = gRoadCopyCounts.mSceneryCounts[row] >> 1;
         for (index = -half; index <= half; index++) {
             PickRoadScenery(area, row, &modelIndex, &copyIndex);
-            found = modelIndex;
-            if (found >= 0) {
-                placed = gRoad->mUnk_50[row][found].mUnk_00[copyIndex];
+            if (modelIndex >= 0) {
+                placed = gRoad->mUnk_50[row][modelIndex].mUnk_00[copyIndex];
                 placed->mNode.mListFlags = placed->mNode.mListFlags & ~1;
                 fraction = RollRoadSetupFraction();
                 spacing = gRoadModelSpacings[row];

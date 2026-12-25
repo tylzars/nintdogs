@@ -71,7 +71,6 @@ NNSFndHeapHandle func_020ff0ac(void) {
 }
 
 void func_020fee80(struct Unk020fec8c *a0) {
-    struct Unk020fec8c *v1;
     NNSG2dBinaryFileHeader *v2;
     void *v3;
     void *v4;
@@ -84,8 +83,7 @@ void func_020fee80(struct Unk020fec8c *a0) {
     s32 v19;
     u16 *v20;
 
-    v1 = a0;
-    v1->mUnk_00 = 0;
+    a0->mUnk_00 = 0;
     func_020ff1b4(0xa);
     v2 = func_020ff0dc(0xa, "/item_group.bnbl");
     v3 = func_020ff0dc(0xa, "/item_group.bncl");
@@ -116,7 +114,7 @@ void func_020fee80(struct Unk020fec8c *a0) {
             PrintTextBox(0, v4, v17, v17, v20);
         }
     }
-    v1->mUnk_0c = -1;
+    a0->mUnk_0c = -1;
     ResetKeepButtons();
     SetKeepTouchEnabled(0);
 }

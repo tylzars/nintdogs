@@ -781,7 +781,6 @@ void ReceiveP2pPowerOnReply(struct Unk020c046c *reply) {
     u16 childError;
     s32 childDone;
     struct Unk02155680 *scanParam;
-    s32 scanResult;
     u8 buffer[2];
     u16 result;
 
@@ -850,8 +849,7 @@ void ReceiveP2pPowerOnReply(struct Unk020c046c *reply) {
             if (func_020c0088(ReceiveP2pScanReply, &result) != 0) {
                 return;
             }
-            scanResult = result;
-            SetP2pError(scanResult, 0xa);
+            SetP2pError(result, 0xa);
             return;
     }
 }

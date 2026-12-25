@@ -38,7 +38,6 @@ void func_02097b58(s32 a0, struct Unk02097a2c *a1, u32 a2, u32 a3, s32 a4) {
     u32 v7;
     struct Unk02097b58Z *v11;
     struct Unk020978b8B *v9;
-    s16 *v13;
     u8 *v14;
     struct Unk020978b8B b0;
     s16 b4[4];
@@ -67,9 +66,8 @@ void func_02097b58(s32 a0, struct Unk02097a2c *a1, u32 a2, u32 a3, s32 a4) {
         return;
     }
     v12 = a2 & ~1;
-    v13 = b4;
     do {
-        func_020977a0(v2, v13, 2, v9);
+        func_020977a0(v2, b4, 2, v9);
         v2++;
         if (v6 >= v12) {
             v11->mUnk_00 = b4[0] >> 8;

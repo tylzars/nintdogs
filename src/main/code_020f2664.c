@@ -128,12 +128,8 @@ void PrintObjTextBox(s32 layer, struct TextBox *boxes, s32 key, struct Unk020861
     struct Unk02086528 *canvas;
     struct Unk02085e88 *font;
     struct TextBox *box;
-    s32 gapX;
     u16 *(*callback)(s32, s32);
     s32 found;
-    s32 gapY;
-    u16 *string;
-    s32 fixedWidth;
     s32 i;
     struct ObjTextBoxData *parts;
     s32 alignKindX;
@@ -146,7 +142,6 @@ void PrintObjTextBox(s32 layer, struct TextBox *boxes, s32 key, struct Unk020861
     s32 baseX;
     s32 baseY;
     u32 labelColor;
-    s32 styleValue;
     struct Unk020861a4Z posX;
     struct Unk020861a4Z posY;
     u8 drawState[24];
@@ -156,12 +151,8 @@ void PrintObjTextBox(s32 layer, struct TextBox *boxes, s32 key, struct Unk020861
     ClearHalfwords(&posY, sizeof(posY));
     box = boxes;
     posX.mUnk_00_14 = alignX.mUnk_00_14;
-    gapX = spaceX;
     callback = insertFunc;
     found = -1;
-    gapY = spaceY;
-    string = text;
-    fixedWidth = pitch;
     if (callback == 0) {
         insertFunc = GetScriptTagTextWrapper;
     }
@@ -181,20 +172,20 @@ void PrintObjTextBox(s32 layer, struct TextBox *boxes, s32 key, struct Unk020861
         case 0:
             break;
         case 1:
-            if (fixedWidth > 0) {
-                centerLength = wcslen(string);
-                centerWidth = fixedWidth * centerLength + (centerLength - 1) * gapX;
+            if (pitch > 0) {
+                centerLength = wcslen(text);
+                centerWidth = pitch * centerLength + (centerLength - 1) * spaceX;
             } else {
-                centerWidth = func_020cb244(font, string, gapX, insertFunc);
+                centerWidth = func_020cb244(font, text, spaceX, insertFunc);
             }
             alignX.mUnk_00_0 += box->mWidth - centerWidth + 1 >> 1;
             break;
         case 2:
-            if (fixedWidth > 0) {
-                rightLength = wcslen(string);
-                rightWidth = fixedWidth * rightLength + (rightLength - 1) * gapX;
+            if (pitch > 0) {
+                rightLength = wcslen(text);
+                rightWidth = pitch * rightLength + (rightLength - 1) * spaceX;
             } else {
-                rightWidth = func_020cb244(font, string, gapX, insertFunc);
+                rightWidth = func_020cb244(font, text, spaceX, insertFunc);
             }
             alignX.mUnk_00_0 += box->mWidth - rightWidth;
             break;
@@ -202,10 +193,10 @@ void PrintObjTextBox(s32 layer, struct TextBox *boxes, s32 key, struct Unk020861
     alignKindY = alignY.mUnk_00_12;
     switch (alignKindY) {
         case 1:
-            alignY.mUnk_00_0 += box->mHeight - func_02085ecc(font, string, gapY) + 1 >> 1;
+            alignY.mUnk_00_0 += box->mHeight - func_02085ecc(font, text, spaceY) + 1 >> 1;
             break;
         case 2:
-            alignY.mUnk_00_0 += box->mHeight - func_02085ecc(font, string, gapY);
+            alignY.mUnk_00_0 += box->mHeight - func_02085ecc(font, text, spaceY);
             break;
     }
     obj = 0;
@@ -216,14 +207,13 @@ void PrintObjTextBox(s32 layer, struct TextBox *boxes, s32 key, struct Unk020861
         baseY = alignY.mUnk_00_0;
         do {
             posX.mUnk_00_0 = baseX - parts->mObjX[obj];
-            styleValue = style;
             posY.mUnk_00_0 = baseY - parts->mObjY[obj];
-            if (styleValue > 0) {
-                DrawNthTextChar(font, canvas, posX, posY, gapX, gapY, string, color, styleValue);
-            } else if (fixedWidth > 0) {
-                DrawTextFixedPitch(font, canvas, posX, posY, gapX, gapY, string, color, fixedWidth);
+            if (style > 0) {
+                DrawNthTextChar(font, canvas, posX, posY, spaceX, spaceY, text, color, style);
+            } else if (pitch > 0) {
+                DrawTextFixedPitch(font, canvas, posX, posY, spaceX, spaceY, text, color, pitch);
             } else {
-                func_020cacf0((s32) drawState, font, canvas, posX, posY, gapX, gapY, string, labelColor, insertFunc);
+                func_020cacf0((s32) drawState, font, canvas, posX, posY, spaceX, spaceY, text, labelColor, insertFunc);
             }
             canvas++;
             obj++;

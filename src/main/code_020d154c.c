@@ -282,9 +282,6 @@ void func_020d1cdc(struct SaveArea *a0, s32 a1, s32 a2) {
 }
 
 void func_020d1bd4(s32 a0, s32 a1, s32 a2, s32 a3) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
     struct Unk0214d750B *v4;
     struct Unk020ce118 *v5;
     struct OptionSettings *v6;
@@ -294,9 +291,6 @@ void func_020d1bd4(s32 a0, s32 a1, s32 a2, s32 a3) {
     struct SaveArea *v10;
     OwnerInfo b12;
 
-    v1 = a1;
-    v2 = a2;
-    v3 = a3;
     if (a0 == 0) {
         v4 = data_0214d750;
         v5 = data_02159e38->mMainData;
@@ -315,11 +309,11 @@ void func_020d1bd4(s32 a0, s32 a1, s32 a2, s32 a3) {
         v6->mUnk_00.mUnk_13 = v4->mUnk_1c.mYear;
         v5->mDirtyFlags = v5->mDirtyFlags | 1;
     }
-    v10 = func_020d28d8(a0, v1);
+    v10 = func_020d28d8(a0, a1);
     if (!v10->mBuffers[0]) {
         return;
     }
-    func_020d1cdc(v10, v2, v3);
+    func_020d1cdc(v10, a2, a3);
 }
 
 void func_020d1bc4(s32 a0, s32 a1, s32 a2) {
