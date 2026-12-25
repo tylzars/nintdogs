@@ -10,16 +10,16 @@ struct TailAimOffset {
     /* c */ s32 pad_0c[1];
 };
 
-void UpdateDogState451(struct DogObject *dog);
-void UpdateDogState452(struct DogObject *dog);
-void UpdateDogState453(struct DogObject *dog);
+void UpdateDogSettleBowLieRight(struct DogObject *dog);
+void UpdateDogSettleBowBellyUpLeft(struct DogObject *dog);
+void UpdateDogSettleBowBellyUpRight(struct DogObject *dog);
 void SetDogFollowUpAnims(struct DogObject *dog);
-void UpdateDogState454(struct DogObject *dog);
-void UpdateDogState455(struct DogObject *dog);
-void UpdateDogState456(struct DogObject *dog);
-void UpdateDogState457(struct DogObject *dog);
-void UpdateDogState458(struct DogObject *dog);
-void UpdateDogState459(struct DogObject *dog);
-void UpdateDogState460(struct DogObject *dog);
-void UpdateDogState461(struct DogObject *dog);
-void UpdateDogState462And463(struct DogObject *dog, s32 side);
+void UpdateDogTouchTail(struct DogObject *dog);
+void UpdateDogCameraSideWait(struct DogObject *dog);
+void UpdateDogTrickHandstandStart(struct DogObject *dog);
+void UpdateDogTrickHandstand(struct DogObject *dog);
+void UpdateDogTrickHandstandEnd(struct DogObject *dog);
+void UpdateDogTrickStandTurnLeft(struct DogObject *dog);
+void UpdateDogTrickStandTurnRight(struct DogObject *dog);
+void UpdateDogTrickStandD(struct DogObject *dog);
+void UpdateDogTrickBellyUpM(struct DogObject *dog, s32 side);

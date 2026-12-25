@@ -85,11 +85,11 @@ void UpdateDogLeftPawTappedStand(struct DogObject *dog) {
 }
 
 void UpdateDogLeftPawTappedStandA(struct DogObject *dog) {
-    UpdateDogState560(dog);
+    UpdateDogStandLeftToUntouchedStand(dog);
 }
 
 void UpdateDogLeftPawTappedStandBToStand(struct DogObject *dog) {
-    UpdateDogState563(dog);
+    UpdateDogStandBToUntouchedStand(dog);
 }
 
 void UpdateDogLeftPawTappedSit(struct DogObject *dog) {
@@ -149,11 +149,11 @@ void UpdateDogRightPawTappedStand(struct DogObject *dog) {
 }
 
 void UpdateDogRightPawTappedStandA(struct DogObject *dog) {
-    UpdateDogState561(dog);
+    UpdateDogStandRightToUntouchedStand(dog);
 }
 
 void UpdateDogRightPawTappedStandBToStand(struct DogObject *dog) {
-    UpdateDogState563(dog);
+    UpdateDogStandBToUntouchedStand(dog);
 }
 
 void UpdateDogRightPawTappedSit(struct DogObject *dog) {

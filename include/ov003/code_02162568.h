@@ -10,7 +10,7 @@ void EnterDogState920(struct DogObject *dog);
 void EnterDogState921(struct DogObject *dog);
 void EnterDogState922(struct DogObject *dog);
 void EnterDogState923(struct DogObject *dog);
-void EnterDogState548(struct DogObject *dog);
+void EnterDogFrontRowWait(struct DogObject *dog);
 void EnterDogState924(struct DogObject *dog);
 void EnterDogState925(struct DogObject *dog);
 void EnterDogState926(struct DogObject *dog);

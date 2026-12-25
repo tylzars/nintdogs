@@ -29,54 +29,54 @@ static inline void UpdateDogPoseUntilFrame_inline(struct DogObject *dog, s32 fra
     SetDogState(dog, (s16) (dog->mEventValue + 0x211));
 }
 
-void UpdateDogState536(struct DogObject *dog) {
+void UpdateDogLieBLBellyUpRightH(struct DogObject *dog) {
     UpdateDogPoseUntilAnimEnd_inline(dog);
 }
 
-void UpdateDogState537(struct DogObject *dog) {
+void UpdateDogLieBLBellyUpLeftH(struct DogObject *dog) {
     UpdateDogPoseUntilAnimEnd_inline(dog);
 }
 
-void UpdateDogState538(struct DogObject *dog) {
+void UpdateDogLieBLBellyUpRightL(struct DogObject *dog) {
     UpdateDogPoseUntilAnimEnd_inline(dog);
 }
 
-void UpdateDogState539(struct DogObject *dog) {
+void UpdateDogLieBLBellyUpLeftL(struct DogObject *dog) {
     UpdateDogPoseUntilAnimEnd_inline(dog);
 }
 
-void UpdateDogState544(struct DogObject *dog) {
+void UpdateDogLieBLTouchBodyBellyUpLeft(struct DogObject *dog) {
     UpdateDogPoseUntilAnimEnd_inline(dog);
 }
 
-void UpdateDogState545(struct DogObject *dog) {
+void UpdateDogLieBLTouchBodyBellyUpRight(struct DogObject *dog) {
     UpdateDogPoseUntilAnimEnd_inline(dog);
 }
 
-void UpdateDogState540(struct DogObject *dog) {
+void UpdateDogLieBLTouchLeftPaw(struct DogObject *dog) {
     UpdateDogPoseUntilFrame_inline(dog, 0x1c);
 }
 
-void UpdateDogState541(struct DogObject *dog) {
+void UpdateDogLieBLTouchRightPaw(struct DogObject *dog) {
     UpdateDogPoseUntilFrame_inline(dog, 0x1c);
 }
 
-void UpdateDogState542(struct DogObject *dog) {
+void UpdateDogLieBLLeftLeg(struct DogObject *dog) {
     UpdateDogPoseUntilFrame_inline(dog, 0x22);
 }
 
-void UpdateDogState543(struct DogObject *dog) {
+void UpdateDogLieBLRightLeg(struct DogObject *dog) {
     UpdateDogPoseUntilFrame_inline(dog, 0x22);
 }
 
-void UpdateDogState546(struct DogObject *dog) {
+void UpdateDogLieBLQuitBellyUpLeft(struct DogObject *dog) {
     if (!IsDogAnimFrameAtLeast(dog, 0x32)) {
         return;
     }
     SetDogStateByRandomLevel_inline(dog);
 }
 
-void UpdateDogState547(struct DogObject *dog) {
+void UpdateDogLieBLQuitBellyUpRight(struct DogObject *dog) {
     if (!IsDogAnimFrameAtLeast(dog, 0x32)) {
         return;
     }

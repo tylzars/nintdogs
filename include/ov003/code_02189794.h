@@ -10,7 +10,7 @@ void UpdateDogFaceAndLook(struct DogObject *dog);
 void StartDogFocus(struct DogObject *dog);
 void UpdateDogFocusTouch(struct DogObject *dog);
 
-static inline void UpdateDogTouch569(struct DogObject *dog) {
+static inline void UpdateDogBodyTouchCursor(struct DogObject *dog) {
     if (IsTouchHeldNear(gDogFieldControl, &dog->mHeadTopPos,
                         MUL_FIXED12_ROUNDED(GetDogScaleSquared_inline(dog), 0x1004)) ||
         IsTouchHeldNear(gDogFieldControl, &dog->mChestOffsetPos,
@@ -31,8 +31,8 @@ static inline void UpdateDogTouch569(struct DogObject *dog) {
     UpdateDogPoseFace(dog, GetDogAnimPose(dog));
 }
 
-static inline void UpdateDogUntilAnimEnd569(struct DogObject *dog, s32 nextState) {
-    UpdateDogTouch569(dog);
+static inline void UpdateDogFacingUntilAnimEnd(struct DogObject *dog, s32 nextState) {
+    UpdateDogBodyTouchCursor(dog);
     TurnDogToCamera(dog);
     if (!IsDogAnimAtEnd(dog)) {
         return;

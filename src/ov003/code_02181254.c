@@ -27,7 +27,7 @@ void UpdateDogTwoSideMovesState(struct DogObject *dog, s32 faceKind, s32 nextSta
     SetDogState(dog, nextState);
 }
 
-void UpdateDogState551(struct DogObject *dog) {
+void UpdateDogStandToUntouchedStandA(struct DogObject *dog) {
     UpdateDogBodyTouch(dog);
     TurnDogToCamera(dog);
     if (IsDogAnimAtEnd(dog)) {
@@ -35,7 +35,7 @@ void UpdateDogState551(struct DogObject *dog) {
     }
 }
 
-void UpdateDogState552(struct DogObject *dog) {
+void UpdateDogStandToUntouchedStandB(struct DogObject *dog) {
     if (!AddDogFrontVelocityUpToFrame(dog, 0x17, MulFixedRoundedWide_inline(GetDogBodySize(dog), -249))) {
         AddDogFrontVelocityBetweenFrames(dog, 0x18, 0x2d, MulFixedRoundedWide_inline(GetDogBodySize(dog), 0x4a));
     }
@@ -46,7 +46,7 @@ void UpdateDogState552(struct DogObject *dog) {
     }
 }
 
-void UpdateDogState553(struct DogObject *dog) {
+void UpdateDogStandToUntouchedSit(struct DogObject *dog) {
     UpdateDogBodyTouch(dog);
     TurnDogToCamera(dog);
     if (IsDogAnimAtEnd(dog)) {

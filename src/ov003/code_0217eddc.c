@@ -3,15 +3,15 @@
 #include "ov003/code_02181254.h"
 #include "ov003/code_02181da0.h"
 
-void UpdateDogState569(struct DogObject *dog) {
-    UpdateDogUntilAnimEnd569(dog, 0xec);
+void UpdateDogDownToUntouchedStand(struct DogObject *dog) {
+    UpdateDogFacingUntilAnimEnd(dog, 0xec);
 }
 
-void UpdateDogState570(struct DogObject *dog) {
-    UpdateDogUntilAnimEnd569(dog, 0xef);
+void UpdateDogDownToUntouchedSit(struct DogObject *dog) {
+    UpdateDogFacingUntilAnimEnd(dog, 0xef);
 }
 
-void UpdateDogState571(struct DogObject *dog) {
+void UpdateDogDownToUntouchedLieLeft(struct DogObject *dog) {
     s32 scale;
     s32 earlyScale;
 
@@ -21,7 +21,7 @@ void UpdateDogState571(struct DogObject *dog) {
                                MUL_FIXED12_ROUNDED(scale, 0x7a));
 }
 
-void UpdateDogState572(struct DogObject *dog) {
+void UpdateDogDownToUntouchedLieRight(struct DogObject *dog) {
     s32 scale;
     s32 earlyScale;
 
@@ -31,21 +31,21 @@ void UpdateDogState572(struct DogObject *dog) {
                                -MUL_FIXED12_ROUNDED(scale, 0x7a));
 }
 
-void UpdateDogState573(struct DogObject *dog) {
+void UpdateDogLieLeftToUntouchedStand(struct DogObject *dog) {
     s32 scale;
 
     scale = GetDogBodySize(dog);
     UpdateDogTimedSideMoveState(dog, 2, 0xec, 0x1e, 0x31, -MUL_FIXED12_ROUNDED(scale, 0x102));
 }
 
-void UpdateDogState574(struct DogObject *dog) {
+void UpdateDogLieRightToUntouchedStand(struct DogObject *dog) {
     s32 scale;
 
     scale = GetDogBodySize(dog);
     UpdateDogTimedSideMoveState(dog, 3, 0xec, 0x1e, 0x31, MUL_FIXED12_ROUNDED(scale, 0x102));
 }
 
-void UpdateDogState575(struct DogObject *dog) {
+void UpdateDogLieLeftToUntouchedSit(struct DogObject *dog) {
     s32 scale;
 
     scale = GetDogBodySize(dog);

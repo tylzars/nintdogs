@@ -5,7 +5,7 @@
 #include "ov003/code_0218c400.h"
 #include "ov003/code_0218c834.h"
 
-static inline void UpdateDogState469Common_inline(struct DogObject *dog, s32 frame) {
+static inline void UpdateDogPreBite_inline(struct DogObject *dog, s32 frame) {
     BOOL isFrameReached;
 
     isFrameReached = IsDogAnimFrameAtLeast(dog, frame);
@@ -23,7 +23,7 @@ static inline void UpdateDogState469Common_inline(struct DogObject *dog, s32 fra
     SetDogState(dog, 0x3a8);
 }
 
-static inline void UpdateDogState466And467_inline(struct DogObject *dog, s32 angle) {
+static inline void UpdateDogTrickBellyUpK_inline(struct DogObject *dog, s32 angle) {
     s32 animId;
     BOOL isEndAnimStarted;
 
@@ -53,15 +53,15 @@ static inline void UpdateDogState466And467_inline(struct DogObject *dog, s32 ang
     SetDogStateByRandomLevel_inline(dog);
 }
 
-void UpdateDogState462(struct DogObject *dog) {
-    UpdateDogState462And463(dog, 1);
+void UpdateDogTrickBellyUpMToRight(struct DogObject *dog) {
+    UpdateDogTrickBellyUpM(dog, 1);
 }
 
-void UpdateDogState463(struct DogObject *dog) {
-    UpdateDogState462And463(dog, 0);
+void UpdateDogTrickBellyUpMToLeft(struct DogObject *dog) {
+    UpdateDogTrickBellyUpM(dog, 0);
 }
 
-void UpdateDogState464(struct DogObject *dog) {
+void UpdateDogTrickBellyUpLeftI(struct DogObject *dog) {
     IncrementDogTrickHeldFrames(dog);
     if (ClearDogOtherAction(dog, 7)) {
         return;
@@ -72,7 +72,7 @@ void UpdateDogState464(struct DogObject *dog) {
     SetDogState(dog, 0xf3);
 }
 
-void UpdateDogState465(struct DogObject *dog) {
+void UpdateDogTrickBellyUpRightI(struct DogObject *dog) {
     IncrementDogTrickHeldFrames(dog);
     if (ClearDogOtherAction(dog, 8)) {
         return;
@@ -83,15 +83,15 @@ void UpdateDogState465(struct DogObject *dog) {
     SetDogState(dog, 0xf4);
 }
 
-void UpdateDogState466(struct DogObject *dog) {
-    UpdateDogState466And467_inline(dog, 0x1a9);
+void UpdateDogTrickBellyUpLeftK(struct DogObject *dog) {
+    UpdateDogTrickBellyUpK_inline(dog, 0x1a9);
 }
 
-void UpdateDogState467(struct DogObject *dog) {
-    UpdateDogState466And467_inline(dog, 0xfe57);
+void UpdateDogTrickBellyUpRightK(struct DogObject *dog) {
+    UpdateDogTrickBellyUpK_inline(dog, 0xfe57);
 }
 
-void UpdateDogState468(struct DogObject *dog) {
+void UpdateDogTrickJumpF(struct DogObject *dog) {
     s32 firstSize;
     s32 secondSize;
     s32 thirdSize;
@@ -114,40 +114,40 @@ void UpdateDogState468(struct DogObject *dog) {
     SetDogStateByRandomLevel_inline(dog);
 }
 
-void UpdateDogState469(struct DogObject *dog) {
-    UpdateDogState469Common_inline(dog, 0xa);
+void UpdateDogPreBiteStand(struct DogObject *dog) {
+    UpdateDogPreBite_inline(dog, 0xa);
 }
 
-void UpdateDogState470(struct DogObject *dog) {
-    UpdateDogState469Common_inline(dog, 0xa);
+void UpdateDogPreBiteStandA(struct DogObject *dog) {
+    UpdateDogPreBite_inline(dog, 0xa);
 }
 
-void UpdateDogState471(struct DogObject *dog) {
-    UpdateDogState563(dog);
+void UpdateDogPreBiteStandBToStand(struct DogObject *dog) {
+    UpdateDogStandBToUntouchedStand(dog);
 }
 
-void UpdateDogState472(struct DogObject *dog) {
-    UpdateDogState469Common_inline(dog, 0xa);
+void UpdateDogPreBiteSit(struct DogObject *dog) {
+    UpdateDogPreBite_inline(dog, 0xa);
 }
 
-void UpdateDogState473(struct DogObject *dog) {
-    UpdateDogState469Common_inline(dog, 6);
+void UpdateDogPreBiteDown(struct DogObject *dog) {
+    UpdateDogPreBite_inline(dog, 6);
 }
 
-void UpdateDogState474(struct DogObject *dog) {
-    UpdateDogState469Common_inline(dog, 0x10);
+void UpdateDogPreBiteLieLeft(struct DogObject *dog) {
+    UpdateDogPreBite_inline(dog, 0x10);
 }
 
-void UpdateDogState475(struct DogObject *dog) {
-    UpdateDogState469Common_inline(dog, 0x10);
+void UpdateDogPreBiteLieRight(struct DogObject *dog) {
+    UpdateDogPreBite_inline(dog, 0x10);
 }
 
-void UpdateDogState476(struct DogObject *dog) {
-    UpdateDogState469Common_inline(dog, 0x14);
+void UpdateDogPreBiteBellyUpLeft(struct DogObject *dog) {
+    UpdateDogPreBite_inline(dog, 0x14);
 }
 
-void UpdateDogState477(struct DogObject *dog) {
-    UpdateDogState469Common_inline(dog, 0x14);
+void UpdateDogPreBiteBellyUpRight(struct DogObject *dog) {
+    UpdateDogPreBite_inline(dog, 0x14);
 }
 
 // Per-frame body of a held pose: returns TRUE when a touch, the animation end or the time out changed the state.
@@ -178,26 +178,26 @@ BOOL UpdateDogPoseWaitState(struct DogObject *dog, s32 pose, s32 touchMask, BOOL
     return TRUE;
 }
 
-void UpdateDogState478(struct DogObject *dog) {
+void UpdateDogRefuseHeadShakeStand(struct DogObject *dog) {
     UpdateDogTimedPoseWaitState_inline(dog, 0, 0x1ff);
 }
 
-void UpdateDogState479(struct DogObject *dog) {
+void UpdateDogRefuseUpStand(struct DogObject *dog) {
     UpdateDogPoseWaitState(dog, 0, 0x1ff, IsDogAnimAtEnd(dog), FALSE);
 }
 
-void UpdateDogState480(struct DogObject *dog) {
+void UpdateDogRefuseDownStand(struct DogObject *dog) {
     UpdateDogPoseWaitState(dog, 0, 0x1ff, IsDogAnimAtEnd(dog), FALSE);
 }
 
-void UpdateDogState481(struct DogObject *dog) {
+void UpdateDogRefuseLeftStand(struct DogObject *dog) {
     UpdateDogPoseWaitState(dog, 0, 0x1ff, IsDogAnimAtEnd(dog), FALSE);
 }
 
-void UpdateDogState482(struct DogObject *dog) {
+void UpdateDogRefuseRightStand(struct DogObject *dog) {
     UpdateDogPoseWaitState(dog, 0, 0x1ff, IsDogAnimAtEnd(dog), FALSE);
 }
 
-void UpdateDogState483(struct DogObject *dog) {
+void UpdateDogRefuseHeadShakeStandA(struct DogObject *dog) {
     UpdateDogTimedPoseWaitState_inline(dog, 1, 0x1f);
 }

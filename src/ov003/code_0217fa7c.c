@@ -2,11 +2,11 @@
 #include "ov003/code_02181254.h"
 #include "ov003/code_02189794.h"
 
-void UpdateDogState562(struct DogObject *dog) {
-    UpdateDogUntilAnimEnd569(dog, 0xee);
+void UpdateDogStandAToUntouchedStandB(struct DogObject *dog) {
+    UpdateDogFacingUntilAnimEnd(dog, 0xee);
 }
 
-void UpdateDogState563(struct DogObject *dog) {
+void UpdateDogStandBToUntouchedStand(struct DogObject *dog) {
     s32 moveScale;
 
     moveScale = GetDogBodySize(dog);
@@ -14,29 +14,29 @@ void UpdateDogState563(struct DogObject *dog) {
         moveScale = GetDogBodySize(dog);
         AddDogFrontVelocityBetweenFrames(dog, 0x18, 0x2d, -MUL_FIXED12_ROUNDED(moveScale, 0x4a));
     }
-    UpdateDogUntilAnimEnd569(dog, 0xec);
+    UpdateDogFacingUntilAnimEnd(dog, 0xec);
 }
 
-void UpdateDogState564(struct DogObject *dog) {
-    UpdateDogUntilAnimEnd569(dog, 0xed);
+void UpdateDogStandBToUntouchedStandA(struct DogObject *dog) {
+    UpdateDogFacingUntilAnimEnd(dog, 0xed);
 }
 
-void UpdateDogState565(struct DogObject *dog) {
-    UpdateDogUntilAnimEnd569(dog, 0xec);
+void UpdateDogSitToUntouchedStand(struct DogObject *dog) {
+    UpdateDogFacingUntilAnimEnd(dog, 0xec);
 }
 
-void UpdateDogState566(struct DogObject *dog) {
-    UpdateDogUntilAnimEnd569(dog, 0xf0);
+void UpdateDogSitToUntouchedDown(struct DogObject *dog) {
+    UpdateDogFacingUntilAnimEnd(dog, 0xf0);
 }
 
-void UpdateDogState567(struct DogObject *dog) {
+void UpdateDogSitToUntouchedLieLeft(struct DogObject *dog) {
     s32 moveScale;
 
     moveScale = GetDogBodySize(dog);
     UpdateDogTimedSideMoveState(dog, 2, 0xf1, 0x14, 0x32, MUL_FIXED12_ROUNDED(moveScale, 0xa3));
 }
 
-void UpdateDogState568(struct DogObject *dog) {
+void UpdateDogSitToUntouchedLieRight(struct DogObject *dog) {
     s32 moveScale;
 
     moveScale = GetDogBodySize(dog);

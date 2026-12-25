@@ -7,7 +7,7 @@
 #include "registers.h"
 #include "main/code_020dc7dc.h"
 
-static inline void UpdateDogState451Common_inline(struct DogObject *dog, s32 nextState) {
+static inline void UpdateDogSettleBow_inline(struct DogObject *dog, s32 nextState) {
     BOOL isAnimAtEnd;
     s32 touchedSpot;
 
@@ -27,16 +27,16 @@ static inline void UpdateDogState451Common_inline(struct DogObject *dog, s32 nex
     SetDogState(dog, nextState);
 }
 
-void UpdateDogState451(struct DogObject *dog) {
-    UpdateDogState451Common_inline(dog, 0xf2);
+void UpdateDogSettleBowLieRight(struct DogObject *dog) {
+    UpdateDogSettleBow_inline(dog, 0xf2);
 }
 
-void UpdateDogState452(struct DogObject *dog) {
-    UpdateDogState451Common_inline(dog, 0xf3);
+void UpdateDogSettleBowBellyUpLeft(struct DogObject *dog) {
+    UpdateDogSettleBow_inline(dog, 0xf3);
 }
 
-void UpdateDogState453(struct DogObject *dog) {
-    UpdateDogState451Common_inline(dog, 0xf4);
+void UpdateDogSettleBowBellyUpRight(struct DogObject *dog) {
+    UpdateDogSettleBow_inline(dog, 0xf4);
 }
 
 void SetDogFollowUpAnims(struct DogObject *dog) {
@@ -131,7 +131,7 @@ static inline s32 GetDogConditionIndex_inline(s32 conditionKind) {
     }
 }
 
-void UpdateDogState454(struct DogObject *dog) {
+void UpdateDogTouchTail(struct DogObject *dog) {
     s32 offsetZ;
     s32 offsetX;
     s32 offsetY;
@@ -269,7 +269,7 @@ void UpdateDogState454(struct DogObject *dog) {
     SetDogState(dog, (s16) (side + ((conditionIndex << 1) + 0x39c)));
 }
 
-void UpdateDogState455(struct DogObject *dog) {
+void UpdateDogCameraSideWait(struct DogObject *dog) {
     s32 animId;
     BOOL isAnimAtEnd;
 
@@ -289,7 +289,7 @@ void UpdateDogState455(struct DogObject *dog) {
     UpdateDogPoseState(dog, 0, 0x1ff, isAnimAtEnd);
 }
 
-void UpdateDogState456(struct DogObject *dog) {
+void UpdateDogTrickHandstandStart(struct DogObject *dog) {
     if (ClearDogOtherAction(dog, 1)) {
         return;
     }
@@ -299,7 +299,7 @@ void UpdateDogState456(struct DogObject *dog) {
     SetDogState(dog, 0x1c9);
 }
 
-void UpdateDogState457(struct DogObject *dog) {
+void UpdateDogTrickHandstand(struct DogObject *dog) {
     IncrementDogTrickHeldFrames(dog);
     if (ClearDogOtherAction(dog, 1)) {
         return;
@@ -314,7 +314,7 @@ void UpdateDogState457(struct DogObject *dog) {
     SetDogState(dog, 0x1ca);
 }
 
-void UpdateDogState458(struct DogObject *dog) {
+void UpdateDogTrickHandstandEnd(struct DogObject *dog) {
     s32 fieldMode;
     s32 level;
 
@@ -348,7 +348,7 @@ void UpdateDogState458(struct DogObject *dog) {
     }
 }
 
-void UpdateDogState459(struct DogObject *dog) {
+void UpdateDogTrickStandTurnLeft(struct DogObject *dog) {
     TurnDogFrontAxis(dog, 0x178);
     IncrementDogTrickHeldFrames(dog);
     if (SetDogPoseActionState(dog, 1)) {
@@ -360,7 +360,7 @@ void UpdateDogState459(struct DogObject *dog) {
     SetDogState(dog, 0x230);
 }
 
-void UpdateDogState460(struct DogObject *dog) {
+void UpdateDogTrickStandTurnRight(struct DogObject *dog) {
     TurnDogFrontAxis(dog, 0xfe88);
     IncrementDogTrickHeldFrames(dog);
     if (SetDogPoseActionState(dog, 1)) {
@@ -372,7 +372,7 @@ void UpdateDogState460(struct DogObject *dog) {
     SetDogState(dog, 0x231);
 }
 
-void UpdateDogState461(struct DogObject *dog) {
+void UpdateDogTrickStandD(struct DogObject *dog) {
     IncrementDogTrickHeldFrames(dog);
     if (SetDogPoseActionState(dog, 2)) {
         return;
@@ -383,7 +383,7 @@ void UpdateDogState461(struct DogObject *dog) {
     SetDogState(dog, 0x233);
 }
 
-void UpdateDogState462And463(struct DogObject *dog, s32 side) {
+void UpdateDogTrickBellyUpM(struct DogObject *dog, s32 side) {
     s32 sign;
     s16 signShort;
     s32 firstSize;

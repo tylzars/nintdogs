@@ -2491,7 +2491,7 @@ static inline BOOL IsDogState916OffsetLong_inline(s32 offsetX, s32 offsetZ, stru
     return lengthSq > MUL_FIXED12_ROUNDED_S64(scale, 0x1004);
 }
 
-static inline s32 GetDogState548ScaleSquared_inline(struct DogObject *dog) {
+static inline s32 GetDogFrontRowScaleSquared_inline(struct DogObject *dog) {
     s32 scale;
     s32 scaleAgain;
 
@@ -2546,7 +2546,7 @@ void UpdateDogState916(struct DogObject *dog) {
         }
         if ((reg_GX_POWCNT & 0x8000) >> 0xf == 0 &&
             IsTouchHeldNear(gDogFieldControl, &dog->mHeadPos,
-                            MUL_FIXED12_ROUNDED_S64(GetDogState548ScaleSquared_inline(dog), 0x1806))) {
+                            MUL_FIXED12_ROUNDED_S64(GetDogFrontRowScaleSquared_inline(dog), 0x1806))) {
             dog->mLookMode = 0x10;
             isNear = TRUE;
         } else {
@@ -2800,13 +2800,13 @@ void UpdateDogState923(struct DogObject *dog) {
     UpdateDogRubbableState(dog, 0, 0x1ff, TRUE, TRUE, TRUE, TRUE, canEnd, 0x30, 0, 3, 0);
 }
 
-void UpdateDogState548(struct DogObject *dog) {
+void UpdateDogFrontRowWait(struct DogObject *dog) {
     if (IsTouchHeldNear(gDogFieldControl, &dog->mHeadTopPos,
-                        MUL_FIXED12_ROUNDED_S64(GetDogState548ScaleSquared_inline(dog), 0x1004)) ||
+                        MUL_FIXED12_ROUNDED_S64(GetDogFrontRowScaleSquared_inline(dog), 0x1004)) ||
         IsTouchHeldNear(gDogFieldControl, &dog->mChestOffsetPos,
-                        MUL_FIXED12_ROUNDED_S64(GetDogState548ScaleSquared_inline(dog), 0x14d2)) ||
+                        MUL_FIXED12_ROUNDED_S64(GetDogFrontRowScaleSquared_inline(dog), 0x14d2)) ||
         IsTouchHeldNear(gDogFieldControl, dog->mWaistTailOffsetPos,
-                        MUL_FIXED12_ROUNDED_S64(GetDogState548ScaleSquared_inline(dog), 0x14d2))) {
+                        MUL_FIXED12_ROUNDED_S64(GetDogFrontRowScaleSquared_inline(dog), 0x14d2))) {
         dog->mCounters.mOffPointFrames = 0;
         dog->mCounters.mTouchMoveLevel = 1;
     } else {

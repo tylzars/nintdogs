@@ -12,7 +12,7 @@
 #include "code_020748c0.h"
 
 void UpdateDogTouchWaistStandBToStand(struct DogObject *dog) {
-    UpdateDogState563(dog);
+    UpdateDogStandBToUntouchedStand(dog);
 }
 
 void UpdateDogTouchWaistSit(struct DogObject *dog) {

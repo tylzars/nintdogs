@@ -96,7 +96,7 @@ BOOL UpdateDogPoseTouchState(struct DogObject *dog, s32 pose, BOOL setState) {
     return TRUE;
 }
 
-void UpdateDogState523(struct DogObject *dog) {
+void UpdateDogLieBLDownRight(struct DogObject *dog) {
     Vec3 *target;
     Vec3 right;
     Vec3 cameraDir;
@@ -119,7 +119,7 @@ void UpdateDogState523(struct DogObject *dog) {
     SetDogState(dog, 0x20d);
 }
 
-void UpdateDogState524(struct DogObject *dog) {
+void UpdateDogLieBLDownLeft(struct DogObject *dog) {
     Vec3 *target;
     Vec3 right;
     Vec3 cameraDir;
@@ -142,7 +142,7 @@ void UpdateDogState524(struct DogObject *dog) {
     SetDogState(dog, 0x20e);
 }
 
-void UpdateDogState525And526(struct DogObject *dog) {
+void UpdateDogLieBLBellyUpA(struct DogObject *dog) {
     u16 roll;
 
     if (UpdateDogPoseTouchState(dog, (s16) (dog->mEventValue + 7), TRUE)) {
@@ -177,15 +177,15 @@ void UpdateDogState525And526(struct DogObject *dog) {
     }
 }
 
-void UpdateDogState525(struct DogObject *dog) {
-    UpdateDogState525And526(dog);
+void UpdateDogLieBLBellyUpRightA(struct DogObject *dog) {
+    UpdateDogLieBLBellyUpA(dog);
 }
 
-void UpdateDogState526(struct DogObject *dog) {
-    UpdateDogState525And526(dog);
+void UpdateDogLieBLBellyUpLeftA(struct DogObject *dog) {
+    UpdateDogLieBLBellyUpA(dog);
 }
 
-void UpdateDogState527(struct DogObject *dog) {
+void UpdateDogLieBLRollToWaitLeft(struct DogObject *dog) {
     if (UpdateDogPoseTouchState(dog, 5, FALSE)) {
         return;
     }
@@ -195,7 +195,7 @@ void UpdateDogState527(struct DogObject *dog) {
     SetDogState(dog, 0x211);
 }
 
-void UpdateDogState528(struct DogObject *dog) {
+void UpdateDogLieBLRollToWaitRight(struct DogObject *dog) {
     if (UpdateDogPoseTouchState(dog, 6, FALSE)) {
         return;
     }
@@ -205,7 +205,7 @@ void UpdateDogState528(struct DogObject *dog) {
     SetDogState(dog, 0x212);
 }
 
-static inline void UpdateDogState529And530_inline(struct DogObject *dog) {
+static inline void UpdateDogLieBLWait_inline(struct DogObject *dog) {
     u16 roll;
 
     if (UpdateDogPoseTouchState(dog, (s16) (dog->mEventValue + 5), TRUE)) {
@@ -227,15 +227,15 @@ static inline void UpdateDogState529And530_inline(struct DogObject *dog) {
     }
 }
 
-void UpdateDogState529(struct DogObject *dog) {
-    UpdateDogState529And530_inline(dog);
+void UpdateDogLieBLWaitLeft(struct DogObject *dog) {
+    UpdateDogLieBLWait_inline(dog);
 }
 
-void UpdateDogState530(struct DogObject *dog) {
-    UpdateDogState529And530_inline(dog);
+void UpdateDogLieBLWaitRight(struct DogObject *dog) {
+    UpdateDogLieBLWait_inline(dog);
 }
 
-void UpdateDogState531(struct DogObject *dog) {
+void UpdateDogLieBLRollToBellyUpRight(struct DogObject *dog) {
     if (UpdateDogPoseTouchState(dog, 7, FALSE)) {
         return;
     }
@@ -245,7 +245,7 @@ void UpdateDogState531(struct DogObject *dog) {
     SetDogState(dog, 0x20d);
 }
 
-void UpdateDogState532(struct DogObject *dog) {
+void UpdateDogLieBLRollToBellyUpLeft(struct DogObject *dog) {
     if (UpdateDogPoseTouchState(dog, 8, FALSE)) {
         return;
     }
@@ -255,7 +255,7 @@ void UpdateDogState532(struct DogObject *dog) {
     SetDogState(dog, 0x20e);
 }
 
-void UpdateDogState533And534(struct DogObject *dog, s32 pose) {
+void UpdateDogLieBLRollRandom(struct DogObject *dog, s32 pose) {
 
     if (UpdateDogPoseTouchState(dog, pose, FALSE)) {
         return;
@@ -290,15 +290,15 @@ void UpdateDogState533And534(struct DogObject *dog, s32 pose) {
     SetDogState(dog, 0x20d);
 }
 
-void UpdateDogState533(struct DogObject *dog) {
-    UpdateDogState533And534(dog, 7);
+void UpdateDogLieBLRollRandomLeft(struct DogObject *dog) {
+    UpdateDogLieBLRollRandom(dog, 7);
 }
 
-void UpdateDogState534(struct DogObject *dog) {
-    UpdateDogState533And534(dog, 8);
+void UpdateDogLieBLRollRandomRight(struct DogObject *dog) {
+    UpdateDogLieBLRollRandom(dog, 8);
 }
 
-void UpdateDogState535(struct DogObject *dog) {
+void UpdateDogLieBLKick(struct DogObject *dog) {
     BOOL rolled;
     s32 pose;
 

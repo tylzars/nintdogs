@@ -86,7 +86,7 @@ void EnterDogState923(struct DogObject *dog) {
     SetSettledDogTrickCandidate(dog, 0x29, 1);
 }
 
-void EnterDogState548(struct DogObject *dog) {
+void EnterDogFrontRowWait(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0;
     dog->mLookMode = 5;
     SetDogTurnMotion(dog);

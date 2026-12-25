@@ -2,27 +2,27 @@
 #include "ov003/code_02181254.h"
 #include "ov003/code_02189794.h"
 
-void UpdateDogState554(struct DogObject *dog) {
-    UpdateDogUntilAnimEnd569(dog, 0xf0);
+void UpdateDogStandToUntouchedDown(struct DogObject *dog) {
+    UpdateDogFacingUntilAnimEnd(dog, 0xf0);
 }
 
-void UpdateDogState555(struct DogObject *dog) {
+void UpdateDogStandToUntouchedLieLeft(struct DogObject *dog) {
     s32 moveScale;
 
     moveScale = GetDogBodySize(dog);
     UpdateDogTimedSideMoveState(dog, 2, 0xf1, 0x1e, 0x31, MUL_FIXED12_ROUNDED(moveScale, 0x102));
 }
 
-void UpdateDogState556(struct DogObject *dog) {
+void UpdateDogStandToUntouchedLieRight(struct DogObject *dog) {
     s32 moveScale;
 
     moveScale = GetDogBodySize(dog);
     UpdateDogTimedSideMoveState(dog, 3, 0xf2, 0x1e, 0x31, -MUL_FIXED12_ROUNDED(moveScale, 0x102));
 }
 
-void UpdateDogState557(struct DogObject *dog) {
+void UpdateDogStandToUntouchedBellyUpLeft(struct DogObject *dog) {
     DriveDogFrontAndSideForAomStD(dog, -1);
-    UpdateDogTouch569(dog);
+    UpdateDogBodyTouchCursor(dog);
     TurnDogWideRightOfCamera(dog);
     if (!IsDogAnimAtEnd(dog)) {
         return;
@@ -30,9 +30,9 @@ void UpdateDogState557(struct DogObject *dog) {
     SetDogState(dog, 0xf3);
 }
 
-void UpdateDogState558(struct DogObject *dog) {
+void UpdateDogStandToUntouchedBellyUpRight(struct DogObject *dog) {
     DriveDogFrontAndSideForAomStD(dog, 1);
-    UpdateDogTouch569(dog);
+    UpdateDogBodyTouchCursor(dog);
     TurnDogWideLeftOfCamera(dog);
     if (!IsDogAnimAtEnd(dog)) {
         return;
@@ -40,14 +40,14 @@ void UpdateDogState558(struct DogObject *dog) {
     SetDogState(dog, 0xf4);
 }
 
-void UpdateDogState559(struct DogObject *dog) {
-    UpdateDogUntilAnimEnd569(dog, 0xec);
+void UpdateDogStandAToUntouchedStand(struct DogObject *dog) {
+    UpdateDogFacingUntilAnimEnd(dog, 0xec);
 }
 
-void UpdateDogState560(struct DogObject *dog) {
-    UpdateDogUntilAnimEnd569(dog, 0xec);
+void UpdateDogStandLeftToUntouchedStand(struct DogObject *dog) {
+    UpdateDogFacingUntilAnimEnd(dog, 0xec);
 }
 
-void UpdateDogState561(struct DogObject *dog) {
-    UpdateDogUntilAnimEnd569(dog, 0xec);
+void UpdateDogStandRightToUntouchedStand(struct DogObject *dog) {
+    UpdateDogFacingUntilAnimEnd(dog, 0xec);
 }

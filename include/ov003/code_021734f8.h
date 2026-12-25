@@ -163,7 +163,7 @@ void UpdateDogState920(struct DogObject *dog);
 void UpdateDogState921(struct DogObject *dog);
 void UpdateDogState922(struct DogObject *dog);
 void UpdateDogState923(struct DogObject *dog);
-void UpdateDogState548(struct DogObject *dog);
+void UpdateDogFrontRowWait(struct DogObject *dog);
 void UpdateDogState932To935(struct DogObject *dog);
 void UpdateDogState924(struct DogObject *dog);
 void UpdateDogState925(struct DogObject *dog);

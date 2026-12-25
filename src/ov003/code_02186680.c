@@ -138,7 +138,7 @@ void UpdateDogEarDragLeftStandA(struct DogObject *dog) {
 }
 
 void UpdateDogEarDragLeftStandBToStand(struct DogObject *dog) {
-    UpdateDogState563(dog);
+    UpdateDogStandBToUntouchedStand(dog);
 }
 
 void UpdateDogEarDragLeftSit(struct DogObject *dog) {
@@ -174,7 +174,7 @@ void UpdateDogEarDragRightStandA(struct DogObject *dog) {
 }
 
 void UpdateDogEarDragRightStandBToStand(struct DogObject *dog) {
-    UpdateDogState563(dog);
+    UpdateDogStandBToUntouchedStand(dog);
 }
 
 void UpdateDogEarDragRightSit(struct DogObject *dog) {

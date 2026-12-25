@@ -17,11 +17,11 @@ void UpdateDogMoveAsideState(struct DogObject *dog) {
     }
 }
 
-void UpdateDogState549(struct DogObject *dog) {
+void UpdateDogMoveAsideRight(struct DogObject *dog) {
     UpdateDogMoveAsideState(dog);
 }
 
-void UpdateDogState550(struct DogObject *dog) {
+void UpdateDogMoveAsideLeft(struct DogObject *dog) {
     UpdateDogMoveAsideState(dog);
 }
 

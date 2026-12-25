@@ -19,7 +19,7 @@ void UpdateDogGiveLeftPawStandA(struct DogObject *dog) {
 }
 
 void UpdateDogGiveLeftPawStandBToStand(struct DogObject *dog) {
-    UpdateDogState563(dog);
+    UpdateDogStandBToUntouchedStand(dog);
 }
 
 void UpdateDogGiveLeftPawSit(struct DogObject *dog) {
@@ -55,7 +55,7 @@ void UpdateDogGiveRightPawStandA(struct DogObject *dog) {
 }
 
 void UpdateDogGiveRightPawStandBToStand(struct DogObject *dog) {
-    UpdateDogState563(dog);
+    UpdateDogStandBToUntouchedStand(dog);
 }
 
 void UpdateDogGiveRightPawSit(struct DogObject *dog) {

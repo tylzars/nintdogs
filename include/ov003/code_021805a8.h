@@ -2,11 +2,11 @@
 
 struct DogObject;
 
-void UpdateDogState554(struct DogObject *dog);
-void UpdateDogState555(struct DogObject *dog);
-void UpdateDogState556(struct DogObject *dog);
-void UpdateDogState557(struct DogObject *dog);
-void UpdateDogState558(struct DogObject *dog);
-void UpdateDogState559(struct DogObject *dog);
-void UpdateDogState560(struct DogObject *dog);
-void UpdateDogState561(struct DogObject *dog);
+void UpdateDogStandToUntouchedDown(struct DogObject *dog);
+void UpdateDogStandToUntouchedLieLeft(struct DogObject *dog);
+void UpdateDogStandToUntouchedLieRight(struct DogObject *dog);
+void UpdateDogStandToUntouchedBellyUpLeft(struct DogObject *dog);
+void UpdateDogStandToUntouchedBellyUpRight(struct DogObject *dog);
+void UpdateDogStandAToUntouchedStand(struct DogObject *dog);
+void UpdateDogStandLeftToUntouchedStand(struct DogObject *dog);
+void UpdateDogStandRightToUntouchedStand(struct DogObject *dog);
