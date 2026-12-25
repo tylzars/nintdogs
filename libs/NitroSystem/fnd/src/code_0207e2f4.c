@@ -5,37 +5,37 @@
 #include "code_0207d4dc.h"
 #include "code_0207de5c.h"
 
-void *func_0207e380(struct Unk0207e314 *a0, u32 a1) {
-    return NNS_FndAllocFromExpHeapEx(a0->mUnk_04, a1, a0->mUnk_08);
+void *AllocFromExpHeapAllocator(struct Unk0207e314 *allocator, u32 size) {
+    return NNS_FndAllocFromExpHeapEx(allocator->mUnk_04, size, allocator->mUnk_08);
 }
 
-void func_0207e370(struct Unk0207e314 *a0, void *a1) {
-    NNS_FndFreeToExpHeap(a0->mUnk_04, a1);
+void FreeToExpHeapAllocator(struct Unk0207e314 *allocator, void *block) {
+    NNS_FndFreeToExpHeap(allocator->mUnk_04, block);
 }
 
-void *func_0207e358(struct Unk0207e314 *a0, u32 a1) {
-    return NNS_FndAllocFromFrmHeapEx(a0->mUnk_04, a1, a0->mUnk_08);
+void *AllocFromFrmHeapAllocator(struct Unk0207e314 *allocator, u32 size) {
+    return NNS_FndAllocFromFrmHeapEx(allocator->mUnk_04, size, allocator->mUnk_08);
 }
 
 void func_0207e354(void) {}
 
-void *func_0207e334(struct Unk0207e314 *a0, s32 a1) {
-    return a0->mUnk_00->mUnk_00(a0, a1);
+void *AllocFromAllocator(struct Unk0207e314 *allocator, s32 size) {
+    return allocator->mUnk_00->mAlloc(allocator, size);
 }
 
-void func_0207e314(struct Unk0207e314 *a0, struct NNSiFndHeapHead *a1, s32 a2) {
-    a0->mUnk_00 = &data_02129304;
-    a0->mUnk_04 = a1;
-    a0->mUnk_08 = a2;
-    a0->mUnk_0c = 0;
+void InitExpHeapAllocator(struct Unk0207e314 *allocator, struct NNSiFndHeapHead *heap, s32 alignment) {
+    allocator->mUnk_00 = &gExpHeapAllocatorFuncs;
+    allocator->mUnk_04 = heap;
+    allocator->mUnk_08 = alignment;
+    allocator->mUnk_0c = 0;
 }
 
-void func_0207e2f4(struct Unk0207e314 *a0, struct NNSiFndHeapHead *a1, s32 a2) {
-    a0->mUnk_00 = &data_021292fc;
-    a0->mUnk_04 = a1;
-    a0->mUnk_08 = a2;
-    a0->mUnk_0c = 0;
+void InitFrmHeapAllocator(struct Unk0207e314 *allocator, struct NNSiFndHeapHead *heap, s32 alignment) {
+    allocator->mUnk_00 = &gFrmHeapAllocatorFuncs;
+    allocator->mUnk_04 = heap;
+    allocator->mUnk_08 = alignment;
+    allocator->mUnk_0c = 0;
 }
 
-const struct Unk021292fc data_021292fc = {func_0207e358, func_0207e354};
-const struct Unk021292fc data_02129304 = {func_0207e380, func_0207e370};
+const struct HeapAllocatorFuncs gFrmHeapAllocatorFuncs = {AllocFromFrmHeapAllocator, func_0207e354};
+const struct HeapAllocatorFuncs gExpHeapAllocatorFuncs = {AllocFromExpHeapAllocator, FreeToExpHeapAllocator};

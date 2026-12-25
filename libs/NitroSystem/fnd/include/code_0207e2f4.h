@@ -5,18 +5,18 @@
 struct NNSiFndHeapHead;
 struct Unk0207e314;
 
-struct Unk021292fc {
-    /* 0 */ void *(*mUnk_00)();
-    /* 4 */ void (*mUnk_04)();
+struct HeapAllocatorFuncs {
+    /* 0 */ void *(*mAlloc)();
+    /* 4 */ void (*mFree)();
 };
 
-extern const struct Unk021292fc data_021292fc;
-extern const struct Unk021292fc data_02129304;
+extern const struct HeapAllocatorFuncs gFrmHeapAllocatorFuncs;
+extern const struct HeapAllocatorFuncs gExpHeapAllocatorFuncs;
 
-void func_0207e2f4(struct Unk0207e314 *a0, struct NNSiFndHeapHead *a1, s32 a2);
-void func_0207e314(struct Unk0207e314 *a0, struct NNSiFndHeapHead *a1, s32 a2);
-void *func_0207e334(struct Unk0207e314 *a0, s32 a1);
+void InitFrmHeapAllocator(struct Unk0207e314 *allocator, struct NNSiFndHeapHead *heap, s32 alignment);
+void InitExpHeapAllocator(struct Unk0207e314 *allocator, struct NNSiFndHeapHead *heap, s32 alignment);
+void *AllocFromAllocator(struct Unk0207e314 *allocator, s32 size);
 void func_0207e354(void);
-void *func_0207e358(struct Unk0207e314 *a0, u32 a1);
-void func_0207e370(struct Unk0207e314 *a0, void *a1);
-void *func_0207e380(struct Unk0207e314 *a0, u32 a1);
+void *AllocFromFrmHeapAllocator(struct Unk0207e314 *allocator, u32 size);
+void FreeToExpHeapAllocator(struct Unk0207e314 *allocator, void *block);
+void *AllocFromExpHeapAllocator(struct Unk0207e314 *allocator, u32 size);

@@ -10,6 +10,6 @@ void NNS_GfdInitFrmPlttVramManager(s32 szByte, s32 useAsDefault) {
     if (useAsDefault == 0) {
         return;
     }
-    data_0213cd78 = (s32(*)()) NNS_GfdAllocFrmPlttVram;
-    data_0213cd7c = NNS_GfdFreeFrmPlttVram;
+    NNS_GfdDefaultFuncAllocPlttVram = (s32(*)()) NNS_GfdAllocFrmPlttVram;
+    NNS_GfdDefaultFuncFreePlttVram = NNS_GfdFreeFrmPlttVram;
 }

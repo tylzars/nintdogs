@@ -103,7 +103,7 @@ char *gFontStems[2] = {gNitroDogSStem, gNitroDogTStem};
 char *gFontNarcPaths[2] = {gNitroDogSNarcPath, gNitroDogTNarcPath};
 
 s32 gIsSleeping;
-struct Unk02085e88 *gFont;
+struct Font *gFont;
 
 void RunMessageWindowDisplayCallback(void) {
     struct MessageWindow *window;
@@ -165,13 +165,13 @@ void ResetMessageWindow(void) {
 }
 
 void LoadFont(NNSFndHeapHandle heap) {
-    struct Unk02085e88 *font;
+    struct Font *font;
     char path[64];
 
     font = HeapAlloc(heap, 0x20);
     LoadArchiveToHeap(heap, gFontArchiveNames[0], gFontNarcPaths[0]);
     snprintf(path, 0x40, "%s:%s.bnfr", gFontArchiveNames[0], gFontStems[0]);
-    func_02086548(font, ArchiveFileGetAddress(path));
+    InitFont(font, ArchiveFileGetAddress(path));
     gFont = font;
 }
 
@@ -282,7 +282,7 @@ struct SaveArea *GetSaveBlock(s32 kind, s32 index) {
 }
 
 void WriteSaveDataAsync(s32 cardOffset, void *data, s32 size, void (*callback)(void *), void *callbackArg) {
-    func_02065914(cardOffset, (s32) data, size, callback, callbackArg, 1);
+    WriteBackup(cardOffset, (s32) data, size, callback, callbackArg, 1);
 }
 
 s32 UpdateSaveQueue(s32 noWait) {

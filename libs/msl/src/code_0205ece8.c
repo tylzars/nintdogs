@@ -10,7 +10,7 @@ int vsnprintf(char *buffer, u32 size, const char *format, u8 *args) {
     v2.mBuffer = buffer;
     v2.mSize = size;
     v2.mWrittenCount = 0;
-    v1 = func_0205ee34(FormatPutBuffer, &v2, format, args);
+    v1 = FormatWithPutFunc(FormatPutBuffer, &v2, format, args);
     if (buffer == 0) {
         return v1;
     }

@@ -32,7 +32,7 @@ char *FormatDoubleHex(double value, char *end, FmtSpec spec) {
     v3 = spec.mAlt;
     v4 = spec.mSign;
     if (v1 > 509) {
-        return 0;
+        return NULL;
     }
     b7.mUnk_00 = 0;
     b7.mDigitCount = 32;
@@ -323,7 +323,7 @@ char *FormatDouble(double value, char *end, FmtSpec spec) {
             *--v15 = v16;
             *--v15 = v1;
             if (v2 + (end - v15) > 509) {
-                return 0;
+                return NULL;
             }
             if (b14.mDigitCount < v2 + 1) {
                 for (i = v2 + 2 - b14.mDigitCount; --i != 0;) {
@@ -365,7 +365,7 @@ char *FormatDouble(double value, char *end, FmtSpec spec) {
                 v6 = 0;
             }
             if (v6 + v7 > 509) {
-                return 0;
+                return NULL;
             }
             v18 = b14.mDigits + b14.mDigitCount;
             for (i = 0; i < v2 - v7; i++) {
@@ -402,104 +402,104 @@ char *FormatDouble(double value, char *end, FmtSpec spec) {
     return v15;
 }
 
-s32 func_0205ee34(void *(*a0)(void *, const char *, u32), void *a1, const char *a2, u8 *a3) {
-    u32 v1;
-    s32 v2;
-    s32 v3;
-    const char *v4;
-    FmtSpec v5;
-    s32 v6;
-    s64 v7;
-    double v8;
-    char v9[512];
-    char *v10;
-    char *v11;
-    char v12 = ' ';
+s32 FormatWithPutFunc(void *(*putFunc)(void *, const char *, u32), void *putArg, const char *format, u8 *argList) {
+    u32 textLength;
+    s32 totalLength;
+    s32 printedLength;
+    const char *percentPos;
+    FmtSpec spec;
+    s32 wordValue;
+    s64 longLongValue;
+    double doubleValue;
+    char buf[512];
+    char *text;
+    char *nulPos;
+    char padChar = ' ';
 
-    v2 = 0;
-    while (*(u8 *) a2) {
-        if (!(v4 = strchr(a2, '%'))) {
-            v1 = strlen(a2);
-            v2 += v1;
-            if (v1 && !a0(a1, a2, v1)) {
+    totalLength = 0;
+    while (*(u8 *) format) {
+        if (!(percentPos = strchr(format, '%'))) {
+            textLength = strlen(format);
+            totalLength += textLength;
+            if (textLength && !putFunc(putArg, format, textLength)) {
                 return -1;
             }
             break;
         }
-        v1 = v4 - a2;
-        v2 += v1;
-        if (v1 && !a0(a1, a2, v1)) {
+        textLength = percentPos - format;
+        totalLength += textLength;
+        if (textLength && !putFunc(putArg, format, textLength)) {
             return -1;
         }
-        a2 = ParseFormatSpec(v4, &a3, &v5);
+        format = ParseFormatSpec(percentPos, &argList, &spec);
 
-        switch (v5.mConv) {
+        switch (spec.mConv) {
             case 'd':
             case 'i':
-                if (v5.mLen == 3) {
-                    v6 = va_arg(a3, s32);
-                } else if (v5.mLen == 7) {
-                    v7 = va_arg(a3, s64);
-                } else if (v5.mLen == 4) {
-                    v6 = va_arg(a3, s64);
-                } else if (v5.mLen == 5) {
-                    v6 = va_arg(a3, u32);
-                } else if (v5.mLen == 6) {
-                    v6 = va_arg(a3, long);
+                if (spec.mLen == 3) {
+                    wordValue = va_arg(argList, s32);
+                } else if (spec.mLen == 7) {
+                    longLongValue = va_arg(argList, s64);
+                } else if (spec.mLen == 4) {
+                    wordValue = va_arg(argList, s64);
+                } else if (spec.mLen == 5) {
+                    wordValue = va_arg(argList, u32);
+                } else if (spec.mLen == 6) {
+                    wordValue = va_arg(argList, long);
                 } else {
-                    v6 = va_arg(a3, int);
+                    wordValue = va_arg(argList, int);
                 }
-                if (v5.mLen == 2) {
-                    v6 = (s16) v6;
+                if (spec.mLen == 2) {
+                    wordValue = (s16) wordValue;
                 }
-                if (v5.mLen == 1) {
-                    v6 = (s8) v6;
+                if (spec.mLen == 1) {
+                    wordValue = (s8) wordValue;
                 }
-                if (v5.mLen == 7) {
-                    if (!(v10 = FormatInt64(v7, v9 + 512, v5))) {
+                if (spec.mLen == 7) {
+                    if (!(text = FormatInt64(longLongValue, buf + 512, spec))) {
                         goto error;
                     }
                 } else {
-                    if (!(v10 = FormatInt32(v6, v9 + 512, v5))) {
+                    if (!(text = FormatInt32(wordValue, buf + 512, spec))) {
                         goto error;
                     }
                 }
-                v1 = v9 + 512 - 1 - v10;
+                textLength = buf + 512 - 1 - text;
                 break;
 
             case 'o':
             case 'u':
             case 'x':
             case 'X':
-                if (v5.mLen == 3) {
-                    v6 = va_arg(a3, s32);
-                } else if (v5.mLen == 7) {
-                    v7 = va_arg(a3, s64);
-                } else if (v5.mLen == 4) {
-                    v6 = va_arg(a3, s64);
-                } else if (v5.mLen == 5) {
-                    v6 = va_arg(a3, u32);
-                } else if (v5.mLen == 6) {
-                    v6 = va_arg(a3, long);
+                if (spec.mLen == 3) {
+                    wordValue = va_arg(argList, s32);
+                } else if (spec.mLen == 7) {
+                    longLongValue = va_arg(argList, s64);
+                } else if (spec.mLen == 4) {
+                    wordValue = va_arg(argList, s64);
+                } else if (spec.mLen == 5) {
+                    wordValue = va_arg(argList, u32);
+                } else if (spec.mLen == 6) {
+                    wordValue = va_arg(argList, long);
                 } else {
-                    v6 = va_arg(a3, int);
+                    wordValue = va_arg(argList, int);
                 }
-                if (v5.mLen == 2) {
-                    v6 = (u16) v6;
+                if (spec.mLen == 2) {
+                    wordValue = (u16) wordValue;
                 }
-                if (v5.mLen == 1) {
-                    v6 = (u8) v6;
+                if (spec.mLen == 1) {
+                    wordValue = (u8) wordValue;
                 }
-                if (v5.mLen == 7) {
-                    if (!(v10 = FormatInt64(v7, v9 + 512, v5))) {
+                if (spec.mLen == 7) {
+                    if (!(text = FormatInt64(longLongValue, buf + 512, spec))) {
                         goto error;
                     }
                 } else {
-                    if (!(v10 = FormatInt32(v6, v9 + 512, v5))) {
+                    if (!(text = FormatInt32(wordValue, buf + 512, spec))) {
                         goto error;
                     }
                 }
-                v1 = v9 + 512 - 1 - v10;
+                textLength = buf + 512 - 1 - text;
                 break;
 
             case 'f':
@@ -508,135 +508,135 @@ s32 func_0205ee34(void *(*a0)(void *, const char *, u32), void *a1, const char *
             case 'E':
             case 'g':
             case 'G':
-                if (v5.mLen == 8) {
-                    v8 = va_arg(a3, long double);
+                if (spec.mLen == 8) {
+                    doubleValue = va_arg(argList, long double);
                 } else {
-                    v8 = va_arg(a3, double);
+                    doubleValue = va_arg(argList, double);
                 }
-                if (!(v10 = FormatDouble(v8, v9 + 512, v5))) {
+                if (!(text = FormatDouble(doubleValue, buf + 512, spec))) {
                     goto error;
                 }
-                v1 = v9 + 512 - 1 - v10;
+                textLength = buf + 512 - 1 - text;
                 break;
 
             case 'a':
             case 'A':
-                if (v5.mLen == 8) {
-                    v8 = va_arg(a3, long double);
+                if (spec.mLen == 8) {
+                    doubleValue = va_arg(argList, long double);
                 } else {
-                    v8 = va_arg(a3, double);
+                    doubleValue = va_arg(argList, double);
                 }
-                if (!(v10 = FormatDoubleHex(v8, v9 + 512, v5))) {
+                if (!(text = FormatDoubleHex(doubleValue, buf + 512, spec))) {
                     goto error;
                 }
-                v1 = v9 + 512 - 1 - v10;
+                textLength = buf + 512 - 1 - text;
                 break;
 
             case 's':
-                if (v5.mLen == 9) {
-                    u16 *v13 = va_arg(a3, u16 *);
+                if (spec.mLen == 9) {
+                    u16 *wideText = va_arg(argList, u16 *);
 
-                    if (v13 == NULL) {
-                        v13 = L"";
+                    if (wideText == NULL) {
+                        wideText = L"";
                     }
-                    if (wcstombs(v9, v13, sizeof(v9)) < 0) {
+                    if (wcstombs(buf, wideText, sizeof(buf)) < 0) {
                         goto error;
                     }
-                    v10 = v9;
+                    text = buf;
                 } else {
-                    v10 = va_arg(a3, char *);
+                    text = va_arg(argList, char *);
                 }
-                if (v10 == NULL) {
-                    v10 = "";
+                if (text == NULL) {
+                    text = "";
                 }
-                if (v5.mAlt) {
-                    v1 = (u8) *v10++;
-                    if (v5.mHasPrecision && (s32) v1 > v5.mPrec) {
-                        v1 = v5.mPrec;
+                if (spec.mAlt) {
+                    textLength = (u8) *text++;
+                    if (spec.mHasPrecision && (s32) textLength > spec.mPrec) {
+                        textLength = spec.mPrec;
                     }
-                } else if (v5.mHasPrecision) {
-                    v1 = v5.mPrec;
-                    v11 = memchr(v10, 0, v1);
-                    if (v11) {
-                        v1 = v11 - v10;
+                } else if (spec.mHasPrecision) {
+                    textLength = spec.mPrec;
+                    nulPos = memchr(text, 0, textLength);
+                    if (nulPos) {
+                        textLength = nulPos - text;
                     }
                 } else {
-                    v1 = strlen(v10);
+                    textLength = strlen(text);
                 }
                 break;
 
             case 'n':
-                v10 = va_arg(a3, char *);
-                switch (v5.mLen) {
+                text = va_arg(argList, char *);
+                switch (spec.mLen) {
                     case 0:
-                        *(s32 *) v10 = v2;
+                        *(s32 *) text = totalLength;
                         break;
                     case 2:
-                        *(s16 *) v10 = v2;
+                        *(s16 *) text = totalLength;
                         break;
                     case 3:
-                        *(s32 *) v10 = v2;
+                        *(s32 *) text = totalLength;
                         break;
                     case 7:
-                        *(s64 *) v10 = v2;
+                        *(s64 *) text = totalLength;
                         break;
                 }
                 continue;
 
             case 'c':
-                v10 = v9;
-                *v10 = va_arg(a3, s32);
-                v1 = 1;
+                text = buf;
+                *text = va_arg(argList, s32);
+                textLength = 1;
                 break;
 
             case '%':
-                v10 = v9;
-                *v10 = '%';
-                v1 = 1;
+                text = buf;
+                *text = '%';
+                textLength = 1;
                 break;
 
             case 0xff:
             default:
             error:
-                v1 = strlen(v4);
-                v2 += v1;
-                if (v1 && !a0(a1, v4, v1)) {
+                textLength = strlen(percentPos);
+                totalLength += textLength;
+                if (textLength && !putFunc(putArg, percentPos, textLength)) {
                     return -1;
                 }
-                return v2;
+                return totalLength;
         }
 
-        v3 = v1;
-        if (v5.mJustify) {
-            v12 = v5.mJustify == 2 ? '0' : ' ';
-            if ((*(u8 *) v10 == '+' || *(u8 *) v10 == '-' || *(u8 *) v10 == ' ') && *(u8 *) &v12 == '0') {
-                if (!a0(a1, v10, 1)) {
+        printedLength = textLength;
+        if (spec.mJustify) {
+            padChar = spec.mJustify == 2 ? '0' : ' ';
+            if ((*(u8 *) text == '+' || *(u8 *) text == '-' || *(u8 *) text == ' ') && *(u8 *) &padChar == '0') {
+                if (!putFunc(putArg, text, 1)) {
                     return -1;
                 }
-                v10++;
-                v1--;
+                text++;
+                textLength--;
             }
-            while (v3 < v5.mWidth) {
-                if (!a0(a1, &v12, 1)) {
+            while (printedLength < spec.mWidth) {
+                if (!putFunc(putArg, &padChar, 1)) {
                     return -1;
                 }
-                v3++;
+                printedLength++;
             }
         }
-        if (v1 && !a0(a1, v10, v1)) {
+        if (textLength && !putFunc(putArg, text, textLength)) {
             return -1;
         }
-        if (!v5.mJustify) {
-            while (v3 < v5.mWidth) {
-                char v14 = ' ';
+        if (!spec.mJustify) {
+            while (printedLength < spec.mWidth) {
+                char spaceChar = ' ';
 
-                if (!a0(a1, &v14, 1)) {
+                if (!putFunc(putArg, &spaceChar, 1)) {
                     return -1;
                 }
-                v3++;
+                printedLength++;
             }
         }
-        v2 += v3;
+        totalLength += printedLength;
     }
-    return v2;
+    return totalLength;
 }

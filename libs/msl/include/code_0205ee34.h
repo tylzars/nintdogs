@@ -13,7 +13,7 @@ typedef struct FmtSpec {
     /* 0c */ s32 mPrec;
 } FmtSpec;
 
-s32 func_0205ee34(void *(*a0)(void *, const char *, u32), void *a1, const char *a2, u8 *a3);
+s32 FormatWithPutFunc(void *(*putFunc)(void *, const char *, u32), void *putArg, const char *format, u8 *argList);
 
 #include "code_020622f4.h"
 

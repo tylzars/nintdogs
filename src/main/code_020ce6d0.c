@@ -151,7 +151,7 @@ void OrderInterior(u16 interiorId) {
     }
     status->mUnk_20 = interiorId;
     func_0200718c(&date, &time);
-    rtcOffset = func_02080d64();
+    rtcOffset = GetClockOffset();
     OS_GetOwnerInfo(&ownerInfo);
     status->mUnk_2c.mUnk_00 = rtcOffset & 0xffffffff;
     status->mUnk_2c.mUnk_04 = (rtcOffset >> 32) & 0xffffffff;

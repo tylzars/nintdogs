@@ -11,35 +11,37 @@
 #include "code_02071254.h"
 #include "code_020737fc.h"
 
-s32 func_020719e8(void *a0, u32 a1, s32 a2, s32 a3, s32 a4) {
-    func_02071988(0);
+// Captures the sound output into the buffer and plays it back.
+s32 StartSoundReverb(void *buffer, u32 bufSize, s32 format, s32 sampleRate, s32 volume) {
+    StopSoundReverb(0);
     if (sCapParam.mActiveFlag != 0) {
         return 0;
     }
     {
-        vu32 v1 = 0;
-        MIi_CpuClear32(v1, a0, a1);
+        vu32 zero = 0;
+        MIi_CpuClear32(zero, buffer, bufSize);
     }
-    func_0208022c(a0, a1);
-    return func_02071560(0, a0, a0 + (a1 >> 1), a1 >> 1, a2, 0, 0, 1, a3, a4, 0, 0x7f, 0, 0, 0);
+    func_0208022c(buffer, bufSize);
+    return func_02071560(0, buffer, buffer + (bufSize >> 1), bufSize >> 1, format, 0, 0, 1, sampleRate, volume, 0, 0x7f,
+                         0, NULL, NULL);
 }
 
-void func_02071988(s32 a0) {
-    CaptureParam *v1;
-    s32 v2;
+void StopSoundReverb(s32 fadeFrames) {
+    CaptureParam *cap;
+    s32 type;
 
-    v1 = &sCapParam;
-    if (v1->mActiveFlag == 0) {
+    cap = &sCapParam;
+    if (cap->mActiveFlag == 0) {
         return;
     }
-    v2 = v1->mType;
-    if (v2 != 0) {
+    type = cap->mType;
+    if (type != 0) {
         return;
     }
-    if (a0 == 0) {
+    if (fadeFrames == 0) {
         func_02071464();
         return;
     }
-    NNSi_SndFaderSet(&v1->mFader, 0, a0);
-    v1->mFadeOutFlag = 1;
+    NNSi_SndFaderSet(&cap->mFader, 0, fadeFrames);
+    cap->mFadeOutFlag = 1;
 }

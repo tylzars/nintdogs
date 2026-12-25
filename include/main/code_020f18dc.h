@@ -8,7 +8,7 @@
 
 struct Unk02007344;
 struct Unk02085ce8;
-struct Unk02086528;
+struct TextCanvas;
 struct Unk020cb9f8;
 struct TextBox;
 struct CellLayout;

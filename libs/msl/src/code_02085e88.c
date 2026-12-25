@@ -1,21 +1,21 @@
 #include "code_02085e88.h"
 #include "code_020861e0.h"
 
-s32 func_020861a4(struct Unk020861a4Z a0, s32 a1) {
-    s32 v1;
+s32 GetLineAlignOffset(struct TextAnchor anchor, s32 width) {
+    s32 align;
 
-    v1 = a0.mUnk_00_14;
-    if (v1 == 1) {
-        return (a1 + 1) / 2;
+    align = anchor.mLineAlign;
+    if (align == 1) {
+        return (width + 1) / 2;
     }
-    if (v1 != 2) {
-        a1 = 0;
+    if (align != 2) {
+        width = 0;
     }
-    return a1;
+    return width;
 }
 
-void func_02086004(struct Unk02085e88 *a0, struct Unk02086528 *a1, struct Unk020861a4Z a2, struct Unk020861a4Z a3,
-                   s32 a4, s32 a5, u16 *a6, s32 a7) {
+void func_02086004(struct Font *a0, struct TextCanvas *a1, struct TextAnchor a2, struct TextAnchor a3, s32 a4, s32 a5,
+                   u16 *a6, s32 a7) {
     s32 b0;
     s32 v1;
     s32 v2;
@@ -26,111 +26,111 @@ void func_02086004(struct Unk02085e88 *a0, struct Unk02086528 *a1, struct Unk020
     u16 v7;
     u16 v8;
 
-    v1 = func_02085ef8(a0, a6, a4);
-    v2 = func_02085ecc(a0, a6, a5);
-    v3 = func_020866b4(a2, v1);
-    v6 = func_0208666c(a3, v2);
-    v4 = v3 + func_020861a4(a2, v1);
+    v1 = ComputeTextBlockWidth(a0, a6, a4);
+    v2 = ComputeTextBlockHeight(a0, a6, a5);
+    v3 = GetTextStartX(a2, v1);
+    v6 = GetTextStartY(a3, v2);
+    v4 = v3 + GetLineAlignOffset(a2, v1);
     v5 = v4;
-    func_02085f54(a0, a6, &b0, a4);
-    v5 -= func_020861a4(a2, b0);
+    ComputeTextLineWidth(a0, a6, &b0, a4);
+    v5 -= GetLineAlignOffset(a2, b0);
     for (v8 = *a6; v8 != 0; v8 = *++a6) {
         if (v8 == 0xa) {
-            func_02085f54(a0, a6 + 1, &b0, a4);
-            v5 = v4 - func_020861a4(a2, b0);
-            v6 += a0->mUnk_17 + a5;
+            ComputeTextLineWidth(a0, a6 + 1, &b0, a4);
+            v5 = v4 - GetLineAlignOffset(a2, b0);
+            v6 += a0->mCellHeight + a5;
         } else if (v8 != 0xd) {
-            v7 = func_02086410(a0, v8);
-            func_020861e0(a0, a1, v5 - a0->mUnk_0c[v7].mUnk_00, v6, v7, a7);
-            v5 += a4 + a0->mUnk_0c[v7].mUnk_01;
+            v7 = FindFontGlyphIndex(a0, v8);
+            DrawGlyph(a0, a1, v5 - a0->mCharWidths[v7].mLeftOffset, v6, v7, a7);
+            v5 += a4 + a0->mCharWidths[v7].mWidth;
         }
     }
 }
 
-s32 func_02085fe4(struct Unk02085e88 *a0, s32 a1) {
-    return a0->mUnk_0c[func_02086410(a0, a1)].mUnk_01;
+s32 GetCharWidth(struct Font *font, s32 code) {
+    return font->mCharWidths[FindFontGlyphIndex(font, code)].mWidth;
 }
 
-static inline void func_02085f54_inline(s32 *a0, s32 a1, s32 a2) {
-    if (a0) {
-        if (a1 > a2) {
-            a1 -= a2;
+static inline void StoreLineWidth(s32 *outWidth, s32 width, s32 spacing) {
+    if (outWidth) {
+        if (width > spacing) {
+            width -= spacing;
         }
-        *a0 = a1;
+        *outWidth = width;
     }
 }
 
-u16 *func_02085f54(struct Unk02085e88 *a0, u16 *a1, s32 *a2, s32 a3) {
-    s32 v2;
-    s32 v3;
+u16 *ComputeTextLineWidth(struct Font *font, u16 *str, s32 *outWidth, s32 spacing) {
+    s32 code;
+    s32 width;
 
-    v3 = 0;
-    for (v2 = *a1; v2 != 0; v2 = *++a1) {
-        if (v2 == 0xa) {
-            func_02085f54_inline(a2, v3, a3);
-            return a1 + 1;
+    width = 0;
+    for (code = *str; code != 0; code = *++str) {
+        if (code == 0xa) {
+            StoreLineWidth(outWidth, width, spacing);
+            return str + 1;
         }
-        if (v2 != 0xd) {
-            v3 += a3 + func_02085fe4(a0, v2);
+        if (code != 0xd) {
+            width += spacing + GetCharWidth(font, code);
         }
     }
-    func_02085f54_inline(a2, v3, a3);
-    return 0;
+    StoreLineWidth(outWidth, width, spacing);
+    return NULL;
 }
 
-s32 func_02085ef8(struct Unk02085e88 *a0, u16 *a1, s32 a2) {
-    s32 v1;
-    s32 *v2;
-    s32 b0;
+s32 ComputeTextBlockWidth(struct Font *font, u16 *str, s32 spacing) {
+    s32 maxWidth;
+    s32 *widthPtr;
+    s32 width;
 
-    v1 = 0;
-    b0 = v1;
-    if (a1) {
-        v2 = &b0;
+    maxWidth = 0;
+    width = maxWidth;
+    if (str) {
+        widthPtr = &width;
         do {
-            a1 = func_02085f54(a0, a1, v2, a2);
-            if (v1 < b0) {
-                v1 = b0;
+            str = ComputeTextLineWidth(font, str, widthPtr, spacing);
+            if (maxWidth < width) {
+                maxWidth = width;
             }
-        } while (a1);
+        } while (str);
     }
-    return v1;
+    return maxWidth;
 }
 
-s32 func_02085ecc(struct Unk02085e88 *a0, u16 *a1, s32 a2) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+s32 ComputeTextBlockHeight(struct Font *font, u16 *str, s32 lineSpacing) {
+    s32 code;
+    s32 height;
+    s32 lineStep;
 
-    v1 = *a1;
-    v2 = a0->mUnk_17;
-    if (v1 == 0) {
-        return v2;
+    code = *str;
+    height = font->mCellHeight;
+    if (code == 0) {
+        return height;
     }
-    v3 = a2 + v2;
+    lineStep = lineSpacing + height;
     do {
-        if (v1 == 0xa) {
-            v2 += v3;
+        if (code == 0xa) {
+            height += lineStep;
         }
-        v1 = *++a1;
-    } while (v1 != 0);
-    return v2;
+        code = *++str;
+    } while (code != 0);
+    return height;
 }
 
-s32 func_02085eb0(struct Unk02085e88 *a0, s32 a1) {
-    return a0->mUnk_0c[func_02086410(a0, a1)].mUnk_00;
+s32 GetCharLeftOffset(struct Font *font, s32 code) {
+    return font->mCharWidths[FindFontGlyphIndex(font, code)].mLeftOffset;
 }
 
-s32 func_02085e88(struct Unk02085e88 *a0, s32 a1) {
-    s32 v1;
-    s32 v2;
+BOOL SetFallbackChar(struct Font *font, s32 code) {
+    s32 glyph;
+    s32 changed;
 
-    v1 = func_02086410(a0, a1);
-    if (v1 != a0->mUnk_12) {
-        a0->mUnk_12 = v1;
-        v2 = 1;
+    glyph = FindFontGlyphIndex(font, code);
+    if (glyph != font->mFallbackIndex) {
+        font->mFallbackIndex = glyph;
+        changed = TRUE;
     } else {
-        v2 = 0;
+        changed = FALSE;
     }
-    return v2;
+    return changed;
 }

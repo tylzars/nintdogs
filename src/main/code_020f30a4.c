@@ -395,7 +395,7 @@ void SetKeepBlink(s32 blinkKind) {
     SetCellVisible(1, 0x25, 0);
 }
 
-static inline s32 FindGlyphIndexForNthDraw(struct Unk02085e88 *a0, u16 a1) {
+static inline s32 FindGlyphIndexForNthDraw(struct Font *a0, u16 a1) {
     s32 v2;
     s32 v1;
     s32 v4;
@@ -407,16 +407,16 @@ static inline s32 FindGlyphIndexForNthDraw(struct Unk02085e88 *a0, u16 a1) {
 
     v1 = 0;
     v2 = 0;
-    for (; v2 < a0->mUnk_1a; v2++) {
-        if (a0->mUnk_08[v2].mUnk_00 <= a1 && a1 <= a0->mUnk_08[v2].mUnk_02) {
-            return v1 + a1 - a0->mUnk_08[v2].mUnk_00;
+    for (; v2 < a0->mRangeCount; v2++) {
+        if (a0->mCodeRanges[v2].mFirst <= a1 && a1 <= a0->mCodeRanges[v2].mLast) {
+            return v1 + a1 - a0->mCodeRanges[v2].mFirst;
         }
-        v1 += a0->mUnk_08[v2].mUnk_02 - a0->mUnk_08[v2].mUnk_00 + 1;
+        v1 += a0->mCodeRanges[v2].mLast - a0->mCodeRanges[v2].mFirst + 1;
     }
     v6 = v1;
-    v7 = a0->mUnk_12;
-    v8 = a0->mUnk_04;
-    v3 = a0->mUnk_18 - 1;
+    v7 = a0->mFallbackIndex;
+    v8 = a0->mCodeTable;
+    v3 = a0->mCodeCount - 1;
     v4 = 0;
     while (v4 <= v3) {
         v5 = v4 + (v3 - v4 >> 1);
@@ -432,8 +432,8 @@ static inline s32 FindGlyphIndexForNthDraw(struct Unk02085e88 *a0, u16 a1) {
     return v7;
 }
 
-void DrawNthTextChar(struct Unk02085e88 *font, struct Unk02086528 *canvas, struct Unk020861a4Z posX,
-                     struct Unk020861a4Z posY, s32 charSpacing, s32 lineSpacing, u16 *text, s32 color, s32 charNumber) {
+void DrawNthTextChar(struct Font *font, struct TextCanvas *canvas, struct TextAnchor posX, struct TextAnchor posY,
+                     s32 charSpacing, s32 lineSpacing, u16 *text, s32 color, s32 charNumber) {
     u16 glyph;
     s32 lineX;
     s32 width;
@@ -443,11 +443,11 @@ void DrawNthTextChar(struct Unk02085e88 *font, struct Unk02086528 *canvas, struc
     s32 align;
     s32 height;
 
-    width = func_02085ef8(font, text, charSpacing);
-    height = func_02085ecc(font, text, lineSpacing);
-    drawX = func_020866b4(posX, width);
-    drawY = func_0208666c(posY, height);
-    align = posX.mUnk_00_14;
+    width = ComputeTextBlockWidth(font, text, charSpacing);
+    height = ComputeTextBlockHeight(font, text, lineSpacing);
+    drawX = GetTextStartX(posX, width);
+    drawY = GetTextStartY(posY, height);
+    align = posX.mLineAlign;
     switch (align) {
         case 1:
             drawX += (width + 1) / 2;
@@ -457,7 +457,7 @@ void DrawNthTextChar(struct Unk02085e88 *font, struct Unk02086528 *canvas, struc
             break;
     }
     lineX = drawX;
-    func_02085f54(font, text, &lineWidth, charSpacing);
+    ComputeTextLineWidth(font, text, &lineWidth, charSpacing);
     switch (align) {
         case 1:
             drawX -= (lineWidth + 1) / 2;
@@ -470,7 +470,7 @@ void DrawNthTextChar(struct Unk02085e88 *font, struct Unk02086528 *canvas, struc
         charNumber--;
         if (*text == 0xa) {
             drawX = lineX;
-            func_02085f54(font, text + 1, &lineWidth, charSpacing);
+            ComputeTextLineWidth(font, text + 1, &lineWidth, charSpacing);
             switch (align) {
                 case 1:
                     drawX = lineX - (lineWidth + 1) / 2;
@@ -479,13 +479,13 @@ void DrawNthTextChar(struct Unk02085e88 *font, struct Unk02086528 *canvas, struc
                     drawX = lineX - lineWidth;
                     break;
             }
-            drawY += font->mUnk_17 + lineSpacing;
+            drawY += font->mCellHeight + lineSpacing;
         } else if (*text != 0xd) {
             glyph = FindGlyphIndexForNthDraw(font, *text);
             if (charNumber == 0) {
-                func_020861e0(font, canvas, drawX - font->mUnk_0c[glyph].mUnk_00, drawY, glyph, color);
+                DrawGlyph(font, canvas, drawX - font->mCharWidths[glyph].mLeftOffset, drawY, glyph, color);
             }
-            drawX += charSpacing + font->mUnk_0c[glyph].mUnk_01;
+            drawX += charSpacing + font->mCharWidths[glyph].mWidth;
         }
     }
 }

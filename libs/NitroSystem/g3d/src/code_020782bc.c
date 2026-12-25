@@ -8,22 +8,22 @@
 #include "texture_pattern_anim_lookup.h"
 #include "code_020742bc.h"
 
-void func_020782bc(NNSG3dResMdl *a0, s32 a1, s32 a2) {
-    u32 v0;
-    u32 v1;
-    NNSG3dResMat *v2;
-    NNSG3dResDictEntryHeader *v3;
-    NNSG3dResMatData *v4;
+void SetAllMaterialPolyAttrMaskBits(NNSG3dResMdl *mdl, s32 enable, s32 bits) {
+    u32 matCount;
+    u32 i;
+    NNSG3dResMat *mat;
+    NNSG3dResDictEntryHeader *entry;
+    NNSG3dResMatData *matData;
 
-    v0 = a0->mInfo.mNumMat;
-    v2 = OFFSET_PTR(NNSG3dResMat, a0, a0->mOfsMat);
-    for (v1 = 0; v1 < v0; v1++) {
-        v3 = OFFSET_PTR(NNSG3dResDictEntryHeader, &v2->mDict, v2->mDict.mOfsEntry);
-        v4 = OFFSET_PTR(NNSG3dResMatData, v2, *DICT_ENTRY(u32, v3, v1));
-        if (a1 != 0) {
-            v4->mPolyAttrMask |= a2;
+    matCount = mdl->mInfo.mNumMat;
+    mat = OFFSET_PTR(NNSG3dResMat, mdl, mdl->mOfsMat);
+    for (i = 0; i < matCount; i++) {
+        entry = OFFSET_PTR(NNSG3dResDictEntryHeader, &mat->mDict, mat->mDict.mOfsEntry);
+        matData = OFFSET_PTR(NNSG3dResMatData, mat, *DICT_ENTRY(u32, entry, i));
+        if (enable != 0) {
+            matData->mPolyAttrMask |= bits;
         } else {
-            v4->mPolyAttrMask &= ~a2;
+            matData->mPolyAttrMask &= ~bits;
         }
     }
 }

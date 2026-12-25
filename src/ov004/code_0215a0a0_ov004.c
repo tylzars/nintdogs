@@ -175,13 +175,13 @@ void InitWalkMap(void *heap) {
     gWalkMap->mUnk_33f8 = LoadFileToHeap(gWalkMap->mUnk_36bc, "TakeWalk/Map2D/block_map_mark.NSCR");
     gWalkMap->mUnk_33e0 = LoadFileToHeap(gWalkMap->mUnk_36bc, "TakeWalk/Map2D/block_map.NCGR");
     gWalkMap->mUnk_33e4 = LoadFileToHeap(gWalkMap->mUnk_36bc, "TakeWalk/Map2D/block_map.NCLR");
-    func_020739e8(gWalkMap->mUnk_33dc, &gWalkMap->mUnk_33fc);
+    GetUnpackedPaletteData(gWalkMap->mUnk_33dc, &gWalkMap->mUnk_33fc);
     for (i = 0; i < 4; i++) {
         NNS_G2dGetUnpackedScreenData(gWalkMap->mUnk_33e8[i], (&gWalkMap->mUnk_3408 + i));
     }
     NNS_G2dGetUnpackedScreenData(gWalkMap->mUnk_33f8, &gWalkMap->mUnk_3418);
-    func_02073978(gWalkMap->mUnk_33e0, &gWalkMap->mUnk_3400);
-    func_020739e8(gWalkMap->mUnk_33e4, &gWalkMap->mUnk_3404);
+    GetUnpackedCharData(gWalkMap->mUnk_33e0, &gWalkMap->mUnk_3400);
+    GetUnpackedPaletteData(gWalkMap->mUnk_33e4, &gWalkMap->mUnk_3404);
     i = GetLayoutObjDataSize(gWalkMap->mUnk_33d8);
     NNS_GfdRegisterNewVramTransferTask(0x23, 0, GetLayoutObjData(gWalkMap->mUnk_33d8), i);
     NNS_GfdRegisterNewVramTransferTask(0x1a, 0, gWalkMap->mUnk_3408->mUnk_0c, 0x600);

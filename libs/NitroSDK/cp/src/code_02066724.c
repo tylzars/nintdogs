@@ -1,25 +1,25 @@
 #include "code_02066724.h"
 
-void func_02066724(const struct Unk0206a3dc *a0, const struct Unk0206a3dc *a1, struct Unk0206a3dc *a2) {
-    struct Unk0206a3dc v1;
-    struct Unk0206a3dc *v2;
-    s32 v3;
-    s32 v4;
+void ComputeMtx22Product(const struct Unk0206a3dc *lhs, const struct Unk0206a3dc *rhs, struct Unk0206a3dc *product) {
+    struct Unk0206a3dc tmp;
+    struct Unk0206a3dc *out;
+    s32 lhs0;
+    s32 lhs1;
 
-    if (a2 == a1) {
-        v2 = &v1;
+    if (product == rhs) {
+        out = &tmp;
     } else {
-        v2 = a2;
+        out = product;
     }
-    v3 = a0->mUnk_00;
-    v4 = a0->mUnk_04;
-    v2->mUnk_00 = DOT2_FIXED12(v3, a1->mUnk_00, v4, a1->mUnk_08);
-    v2->mUnk_04 = DOT2_FIXED12(v3, a1->mUnk_04, v4, a1->mUnk_0c);
-    v3 = a0->mUnk_08;
-    v4 = a0->mUnk_0c;
-    v2->mUnk_08 = DOT2_FIXED12(v3, a1->mUnk_00, v4, a1->mUnk_08);
-    v2->mUnk_0c = DOT2_FIXED12(v3, a1->mUnk_04, v4, a1->mUnk_0c);
-    if (v2 == &v1) {
-        *a2 = v1;
+    lhs0 = lhs->mUnk_00;
+    lhs1 = lhs->mUnk_04;
+    out->mUnk_00 = DOT2_FIXED12(lhs0, rhs->mUnk_00, lhs1, rhs->mUnk_08);
+    out->mUnk_04 = DOT2_FIXED12(lhs0, rhs->mUnk_04, lhs1, rhs->mUnk_0c);
+    lhs0 = lhs->mUnk_08;
+    lhs1 = lhs->mUnk_0c;
+    out->mUnk_08 = DOT2_FIXED12(lhs0, rhs->mUnk_00, lhs1, rhs->mUnk_08);
+    out->mUnk_0c = DOT2_FIXED12(lhs0, rhs->mUnk_04, lhs1, rhs->mUnk_0c);
+    if (out == &tmp) {
+        *product = tmp;
     }
 }

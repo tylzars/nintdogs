@@ -2,6 +2,6 @@
 
 #include "types.h"
 
-s32 func_02068cc0(void);
-s32 func_02068cd0(void);
-s32 func_02068ce0(void);
+s32 GetArm7VramBanks(void);
+s32 GetClearImageVramBanks(void);
+s32 GetTexPlttVramBanks(void);

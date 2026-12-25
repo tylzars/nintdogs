@@ -15,8 +15,8 @@ struct CompeTextScreen {
     /* 8 */ u16 mScreenMap[1];
 };
 
-extern const struct Unk020861a4Z gCompeTextSpecX;
-extern const struct Unk020861a4Z gCompeTextSpecY;
+extern const struct TextAnchor gCompeTextSpecX;
+extern const struct TextAnchor gCompeTextSpecY;
 extern u16 gCompeTextPalette[];
 extern struct CompeTextScreen *gCompeTextScreen;
 

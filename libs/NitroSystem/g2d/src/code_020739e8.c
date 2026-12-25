@@ -2,15 +2,15 @@
 #include "graphic_resource_unpack.h"
 #include "screen_data_unpack.h"
 
-s32 func_020739e8(NNSG2dBinaryFileHeader *a0, NNSG2dPaletteData **a1) {
-    NNSG2dBinaryBlockHeader *v1;
+BOOL GetUnpackedPaletteData(NNSG2dBinaryFileHeader *file, NNSG2dPaletteData **data) {
+    NNSG2dBinaryBlockHeader *block;
 
-    v1 = FindPartByTag(a0, 0x504c5454);
-    if (v1 == 0) {
-        *a1 = 0;
-        return 0;
+    block = FindPartByTag(file, 0x504c5454);
+    if (block == NULL) {
+        *data = NULL;
+        return FALSE;
     }
-    NNS_G2dUnpackNCL((NNSG2dPaletteData *) (v1 + 1));
-    *a1 = (NNSG2dPaletteData *) (v1 + 1);
-    return 1;
+    NNS_G2dUnpackNCL((NNSG2dPaletteData *) (block + 1));
+    *data = (NNSG2dPaletteData *) (block + 1);
+    return TRUE;
 }

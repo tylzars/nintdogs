@@ -24,7 +24,7 @@ void SPLManager_DrawParticles(struct Unk0215a070 *mgr) {
 
     v1 = mgr->mRenderStateEmitter;
     v2 = v1->mUnk_18->mHeader;
-    v3 = 0;
+    v3 = NULL;
     SPLUtil_SetTexture(&mgr->mTextures[v2->mTextureIndex]);
     switch (v2->mFlags.mDrawKind) {
         case 2:
@@ -39,14 +39,14 @@ void SPLManager_DrawParticles(struct Unk0215a070 *mgr) {
     }
     v6 = v2->mFlags.mHasTextureAnim ? (void (*)()) SPLUtil_SetTexture : (void (*)()) SPLUtil_SetTextureNop;
     v5 = v1->mUnk_08.mFront;
-    if (v5 == 0) {
+    if (v5 == NULL) {
         return;
     }
     do {
         v6(&mgr->mTextures[v5->mTextureIndex]);
         v3(mgr, v5);
         v5 = v5->mNext;
-    } while (v5 != 0);
+    } while (v5 != NULL);
 }
 
 void SPLManager_DrawChildParticles(struct Unk0215a070 *mgr) {
@@ -57,7 +57,7 @@ void SPLManager_DrawChildParticles(struct Unk0215a070 *mgr) {
     void (*v2)();
 
     v1 = mgr->mRenderStateEmitter;
-    v2 = 0;
+    v2 = NULL;
     v3 = v1->mUnk_18;
     if (!v3->mHeader->mFlags.mHasChildAnim) {
         return;
@@ -104,8 +104,8 @@ void SPLManager_DoDraw(struct Unk0215a070 *mgr) {
     }
 }
 
-void func_02081c58(struct Unk02081174 *a0, struct ParticleList *a1) {
-    SPLEmitter_EmitParticles(a0, a1);
+void EmitParticlesWrapper(struct Unk02081174 *emtr, struct ParticleList *list) {
+    SPLEmitter_EmitParticles(emtr, list);
 }
 
 void SPLUtil_SetCylinderEmitterDir(struct Unk02081174 *emtr, Vec3 *pointA, Vec3 *pointB) {
@@ -138,9 +138,9 @@ void SPLUtil_SetCylinderEmitterDir(struct Unk02081174 *emtr, Vec3 *pointA, Vec3 
 }
 
 s32 SPLUtil_AllocTextureVRAM(s32 size, s32 is4x4) {
-    return (data_0213cd70(size, is4x4, 0) & 0xffff) << 3;
+    return (NNS_GfdDefaultFuncAllocTexVram(size, is4x4, 0) & 0xffff) << 3;
 }
 
 s32 SPLUtil_AllocPaletteVRAM(s32 size, s32 is4Pltt) {
-    return (data_0213cd78(size, is4Pltt, 0) & 0xffff) << 3;
+    return (NNS_GfdDefaultFuncAllocPlttVram(size, is4Pltt, 0) & 0xffff) << 3;
 }

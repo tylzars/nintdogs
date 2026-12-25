@@ -193,7 +193,7 @@ void ReadSystemIniWrapper(void *text) {
 }
 
 BOOL IsMacAddressSet(void) {
-    return func_020643cc();
+    return IsNvramMacAddressSet();
 }
 
 void SetLastProfileId(struct Unk020c8d14 *profileId) {

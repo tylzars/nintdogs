@@ -10,7 +10,7 @@
 #include "render_object_resources.h"
 #include "render_object_resources_2.h"
 
-const s8 data_02129148[256] = {
+const s8 gSbcCommandSizes[256] = {
     1,  1,  3,  2,  2,  2,  4,  2,  2,  0,  9,  1,  3,  3,  -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, 2,  -1, 5,  3,  3,  0,  -1, 1,  -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 2,  -1, 5,  3,  3,  -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
@@ -21,61 +21,62 @@ const s8 data_02129148[256] = {
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1};
 
-s32 func_02077dfc(struct Unk02077d9c *a0) {
-    s32 v1;
-    s32 v2;
+s32 GetSbcCommandSize(struct SbcCommand *command) {
+    s32 opcode;
+    s32 size;
 
-    v1 = a0->mUnk_00;
-    v2 = data_02129148[v1];
-    if (v2 < 0) {
+    opcode = command->mOpcode;
+    size = gSbcCommandSizes[opcode];
+    if (size < 0) {
         return -1;
     }
-    if (v2 == 0) {
-        return v1 == 9 ? (a0->mUnk_02 + 1) * 3 : -1;
+    if (size == 0) {
+        return opcode == 9 ? (command->mParentId + 1) * 3 : -1;
     }
-    return v2;
+    return size;
 }
 
-struct Unk02077d9c *func_02077d9c(struct Unk02077d9c *a0, s32 a1) {
-    struct Unk02077d9c *v1;
-    s32 v2;
-    u8 v3;
+// Returns the first SBC command with the given opcode from this one on, or NULL.
+struct SbcCommand *FindSbcCommand(struct SbcCommand *sbc, s32 opcode) {
+    struct SbcCommand *command;
+    s32 current;
+    u8 wanted;
 
-    v1 = a0;
-    v2 = v1->mUnk_00 & 0x1f;
-    if (v2 != 1) {
-        v3 = a1 & 0x1f;
+    command = sbc;
+    current = command->mOpcode & 0x1f;
+    if (current != 1) {
+        wanted = opcode & 0x1f;
         do {
-            if (v3 == v2) {
-                return v1;
+            if (wanted == current) {
+                return command;
             }
-            v1 = (struct Unk02077d9c *) ((u8 *) v1 + func_02077dfc(v1));
-            v2 = v1->mUnk_00 & 0x1f;
-        } while (v2 != 1);
+            command = (struct SbcCommand *) ((u8 *) command + GetSbcCommandSize(command));
+            current = command->mOpcode & 0x1f;
+        } while (current != 1);
     }
-    return 0;
+    return NULL;
 }
 
-s32 func_02077d30(u8 *a0, void *a1, s32 a2) {
-    struct Unk02077d9c *v2;
-    s32 v1;
-    s32 v3;
-    s32 v4;
+s32 GetSbcChildNodeIds(u8 *childIds, void *sbc, s32 parentId) {
+    struct SbcCommand *command;
+    s32 count;
+    s32 parent;
+    s32 child;
 
-    v1 = 0;
-    v2 = func_02077d9c(a1, 6);
-    while (v2 != 0) {
-        v3 = v2->mUnk_02;
-        if (v3 == a2) {
-            v4 = v2->mUnk_01;
-            if (v3 != v4) {
-                a0[v1] = v4;
-                v1++;
+    count = 0;
+    command = FindSbcCommand(sbc, 6);
+    while (command != NULL) {
+        parent = command->mParentId;
+        if (parent == parentId) {
+            child = command->mNodeId;
+            if (parent != child) {
+                childIds[count] = child;
+                count++;
             }
         }
-        v2 = func_02077d9c((struct Unk02077d9c *) ((u8 *) v2 + func_02077dfc(v2)), 6);
+        command = FindSbcCommand((struct SbcCommand *) ((u8 *) command + GetSbcCommandSize(command)), 6);
     }
-    return v1;
+    return count;
 }
 
 s32 NNS_G3dResDefaultSetup(NNSG3dResFileHeader *file) {
@@ -103,7 +104,7 @@ s32 NNS_G3dResDefaultSetup(NNSG3dResFileHeader *file) {
                 v7 = NNS_G3dTex4x4GetRequiredSize(v5);
                 v8 = NNS_G3dPlttGetRequiredSize(v5);
                 if (v6 != 0) {
-                    v9 = data_0213cd70(v6, 0, 0);
+                    v9 = NNS_GfdDefaultFuncAllocTexVram(v6, 0, 0);
                     if (v9 == 0) {
                         v2 = 0;
                     }
@@ -111,7 +112,7 @@ s32 NNS_G3dResDefaultSetup(NNSG3dResFileHeader *file) {
                     v9 = 0;
                 }
                 if (v7 != 0) {
-                    v10 = data_0213cd70(v7, 1, 0);
+                    v10 = NNS_GfdDefaultFuncAllocTexVram(v7, 1, 0);
                     if (v10 == 0) {
                         v3 = 0;
                     }
@@ -119,7 +120,7 @@ s32 NNS_G3dResDefaultSetup(NNSG3dResFileHeader *file) {
                     v10 = 0;
                 }
                 if (v8 != 0) {
-                    v11 = data_0213cd78(v8, v5->mTex4x4Info.mFlag & 0x8000, 0);
+                    v11 = NNS_GfdDefaultFuncAllocPlttVram(v8, v5->mTex4x4Info.mFlag & 0x8000, 0);
                     if (v11 == 0) {
                         v4 = 0;
                     }
@@ -127,9 +128,9 @@ s32 NNS_G3dResDefaultSetup(NNSG3dResFileHeader *file) {
                     v11 = 0;
                 }
                 if (v2 == 0 || v3 == 0 || v4 == 0) {
-                    data_0213cd7c(v11);
-                    data_0213cd74(v10);
-                    data_0213cd74(v9);
+                    NNS_GfdDefaultFuncFreePlttVram(v11);
+                    NNS_GfdDefaultFuncFreeTexVram(v10);
+                    NNS_GfdDefaultFuncFreeTexVram(v9);
                     return 0;
                 }
                 NNS_G3dTexSetTexKey(v5, v9, v10);

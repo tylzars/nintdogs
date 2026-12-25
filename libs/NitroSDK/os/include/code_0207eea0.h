@@ -6,4 +6,4 @@
 
 extern OSIrqCallbackInfo OSi_IrqCallbackInfo[];
 
-void (*func_0207eea0(u32 a0))(u32);
+void (*OS_GetIrqFunction(u32 intrBit))(u32);

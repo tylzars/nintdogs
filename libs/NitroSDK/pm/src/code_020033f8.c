@@ -1396,7 +1396,7 @@ void SetFrameCallback(s32 phase, void (*callback)()) {
 
 // Heap visitor that adds up the sizes of the blocks of one group.
 void AddBlockSizeIfInGroup(NNSFndList *block, s32 heap, struct HeapGroupSize *groupSize) {
-    if (groupSize->mGroupId != func_0207d3ac(block)) {
+    if (groupSize->mGroupId != GetMBlockGroupId(block)) {
         return;
     }
     groupSize->mSize += NNS_FndGetSizeForMBlockExpHeap(block);
@@ -1416,10 +1416,10 @@ void InitHeapAllocator(void *allocator, void *heap, s32 alignment) {
         default:
             return;
         case HEAP_SIGNATURE_EXP_HEAP:
-            func_0207e314(allocator, heap, alignment);
+            InitExpHeapAllocator(allocator, heap, alignment);
             return;
         case HEAP_SIGNATURE_FRAME_HEAP:
-            func_0207e2f4(allocator, heap, alignment);
+            InitFrmHeapAllocator(allocator, heap, alignment);
             return;
     }
 }

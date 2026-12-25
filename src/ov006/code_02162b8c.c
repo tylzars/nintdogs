@@ -183,11 +183,11 @@ void func_ov006_0216341c(s32 *a0) {
     gAgiMap->mUnk_16c = ArchiveFileGetAddress(b0);
     ArchiveUnload(v1);
     v2 = gAgiMap;
-    func_020739e8(v2->mUnk_160, &v2->mUnk_170);
+    GetUnpackedPaletteData(v2->mUnk_160, &v2->mUnk_170);
     v3 = gAgiMap;
-    func_02073978(v3->mUnk_164, &v3->mUnk_174);
+    GetUnpackedCharData(v3->mUnk_164, &v3->mUnk_174);
     v4 = gAgiMap;
-    func_020739e8(v4->mUnk_168, &v4->mUnk_178);
+    GetUnpackedPaletteData(v4->mUnk_168, &v4->mUnk_178);
     v5 = gAgiMap;
     NNS_G2dGetUnpackedScreenData(v5->mUnk_16c, &v5->mUnk_17c);
     gAgiMap->mUnk_00 = 0;

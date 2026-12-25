@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-void func_02066270(void);
+void FinishCardRomRead(void);

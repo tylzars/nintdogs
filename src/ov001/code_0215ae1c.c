@@ -40,18 +40,17 @@
 #include "screen_data_unpack.h"
 #include "uncompress_to_halfwords.h"
 
-static inline void CopyTrainingLabelPos(struct Unk020861a4Z *xOut, struct Unk020861a4Z *yOut,
-                                        struct Unk02085ce8B *label) {
-    xOut->mUnk_00_0 = label->mUnk_00;
-    xOut->mUnk_00_12 = label->mUnk_00_c;
-    xOut->mUnk_00_14 = label->mUnk_00_e;
-    yOut->mUnk_00_0 = label->mUnk_02;
-    yOut->mUnk_00_12 = label->mUnk_02_c;
-    yOut->mUnk_00_14 = label->mUnk_02_e;
+static inline void CopyTrainingLabelPos(struct TextAnchor *xOut, struct TextAnchor *yOut, struct Unk02085ce8B *label) {
+    xOut->mPosition = label->mUnk_00;
+    xOut->mBlockAlign = label->mUnk_00_c;
+    xOut->mLineAlign = label->mUnk_00_e;
+    yOut->mPosition = label->mUnk_02;
+    yOut->mBlockAlign = label->mUnk_02_c;
+    yOut->mLineAlign = label->mUnk_02_e;
 }
 
-static inline void CenterTrainingLabel(struct Unk020861a4Z *posY, s32 height) {
-    posY->mUnk_00_0 -= height / 2;
+static inline void CenterTrainingLabel(struct TextAnchor *posY, s32 height) {
+    posY->mPosition -= height / 2;
 }
 const u8 gTrainingPageCounts[6] = {4, 9, 6, 12, 14, 9};
 const u8 gTrainingCategoryCells[6][2] = {{1, 7}, {0, 6}, {2, 8}, {3, 9}, {5, 11}, {4, 10}};
@@ -67,21 +66,21 @@ const u8 gTrainingPictureIds[6][14] = {
 };
 
 void PrintTrainingPageText(void) {
-    struct Unk020861a4Z labelX;
-    struct Unk020861a4Z labelY;
+    struct TextAnchor labelX;
+    struct TextAnchor labelY;
     volatile u16 fill;
     struct TagResult printer;
-    struct Unk02086528 canvas = {NULL, 0x100, 0xc0, 0, NULL};
+    struct TextCanvas canvas = {NULL, 0x100, 0xc0, 0, NULL};
     u16 digits[2][3];
     struct Unk02085ce8B *label;
     u16 *text;
-    struct Unk02085e88 *font;
+    struct Font *font;
 
-    canvas.mUnk_00 = gTrainingBook->mUnk_34;
-    canvas.mUnk_0c = gFont;
+    canvas.mCharBase = gTrainingBook->mUnk_34;
+    canvas.mFont = gFont;
     fill = 0;
-    MIi_CpuClear16(fill, canvas.mUnk_00, 0x6000);
-    label = func_02085ce8(gTrainingBook->mUnk_c168, 0);
+    MIi_CpuClear16(fill, canvas.mCharBase, 0x6000);
+    label = GetLayoutLabel(gTrainingBook->mUnk_c168, 0);
     CopyTrainingLabelPos(&labelX, &labelY, label);
     font = gFont;
     text = func_020cbbe8(data_02159e30->mUnk_04[10], gTrainingBook->mUnk_00 * 100 + 0x2af8 + gTrainingBook->mUnk_0c * 5,
@@ -90,18 +89,18 @@ void PrintTrainingPageText(void) {
                   0);
     FormatDecimal(gTrainingPageCounts[gTrainingBook->mUnk_00], digits[0]);
     FormatDecimal(gTrainingBook->mUnk_0c + 1, digits[1]);
-    label = func_02085ce8(gTrainingBook->mUnk_c168, 1);
+    label = GetLayoutLabel(gTrainingBook->mUnk_c168, 1);
     CopyTrainingLabelPos(&labelX, &labelY, label);
     func_020cac88(&printer, gFont, &canvas, labelX, labelY, label->mUnk_04, label->mUnk_05, digits[0], label->mUnk_06,
                   0, 6);
-    label = func_02085ce8(gTrainingBook->mUnk_c168, 2);
+    label = GetLayoutLabel(gTrainingBook->mUnk_c168, 2);
     CopyTrainingLabelPos(&labelX, &labelY, label);
     func_020cac88(&printer, gFont, &canvas, labelX, labelY, label->mUnk_04, label->mUnk_05, digits[1], label->mUnk_06,
                   0, 6);
-    label = func_02085ce8(gTrainingBook->mUnk_c168, 3);
+    label = GetLayoutLabel(gTrainingBook->mUnk_c168, 3);
     CopyTrainingLabelPos(&labelX, &labelY, label);
-    labelY.mUnk_00_12 = 0;
-    labelY.mUnk_00_14 = 0;
+    labelY.mBlockAlign = 0;
+    labelY.mLineAlign = 0;
     text = func_020cbbe8(data_02159e30->mUnk_04[10], gTrainingBook->mUnk_00 * 100 + 0x2af8 + gTrainingBook->mUnk_0c * 5,
                          1);
     CenterTrainingLabel(&labelY, func_020cb514(gFont, text, label->mUnk_05));
@@ -266,10 +265,10 @@ void InitTrainingBook(NNSFndHeapHandle heap, s32 category) {
     textCharFile = LoadTrainingSubFile(gTrainingBook->mUnk_c1e0, "training_txt_bg.NCGR");
     bgScreenFile = LoadTrainingSubFile(gTrainingBook->mUnk_c1e0, "training_bg.NSCR");
     textScreenFile = LoadTrainingSubFile(gTrainingBook->mUnk_c1e0, "training_txt_bg.NSCR");
-    func_020739e8(objPaletteFile, &objPalette);
-    func_020739e8(bgPaletteFile, &bgPalette);
-    func_02073978(bgCharFile, &bgChars);
-    func_02073978(textCharFile, &textChars);
+    GetUnpackedPaletteData(objPaletteFile, &objPalette);
+    GetUnpackedPaletteData(bgPaletteFile, &bgPalette);
+    GetUnpackedCharData(bgCharFile, &bgChars);
+    GetUnpackedCharData(textCharFile, &textChars);
     NNS_G2dGetUnpackedScreenData(bgScreenFile, &bgScreen);
     NNS_G2dGetUnpackedScreenData(textScreenFile, &textScreen);
     objSize = GetLayoutObjDataSize(gTrainingBook->mUnk_c164);

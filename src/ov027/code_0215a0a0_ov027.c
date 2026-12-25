@@ -30,8 +30,8 @@
 #include "main/code_020cbdac.h"
 #include "main/code_020d21e4.h"
 
-const struct Unk020861a4Z gCompeTextSpecX = {0x80};
-const struct Unk020861a4Z gCompeTextSpecY = {0xa};
+const struct TextAnchor gCompeTextSpecX = {0x80};
+const struct TextAnchor gCompeTextSpecY = {0xa};
 u16 gCompeTextPalette[16] = {0, 0, 0x1f, 0x3e0, 0x7c00};
 struct CompeTextScreen *gCompeTextScreen;
 
@@ -104,7 +104,7 @@ void InitCompeTextScreen(void) {
     screen->mTextChars = func_020073e4(heap, 0x20, 0x18, 0);
     textChars = screen->mTextChars;
     fill = 0;
-    MIi_CpuClear16(fill, textChars->mUnk_00.mUnk_00, textChars->mUnk_10);
+    MIi_CpuClear16(fill, textChars->mUnk_00.mCharBase, textChars->mUnk_10);
     for (row = 0; row < 0x18; row++) {
         for (column = 0; column < 0x20; column++) {
             entry = column + row * 0x20;
@@ -126,8 +126,8 @@ void UpdateCompeTextScreen(void) {
     func_020ca618(gCompeTextScreen->mView3d);
     {
         struct {
-            struct Unk020861a4Z mUnk_00;
-            struct Unk020861a4Z mUnk_02;
+            struct TextAnchor mUnk_00;
+            struct TextAnchor mUnk_02;
         } specs;
 
         specs.mUnk_00 = gCompeTextSpecX;
@@ -141,7 +141,7 @@ void UploadCompeText(void) {
     struct Unk02007344 *textChars;
 
     textChars = gCompeTextScreen->mTextChars;
-    func_0208022c(textChars->mUnk_00.mUnk_00, textChars->mUnk_10);
+    func_0208022c(textChars->mUnk_00.mCharBase, textChars->mUnk_10);
     func_02007344(gCompeTextScreen->mTextChars, 0, 0);
 }
 
@@ -158,8 +158,8 @@ s32 RunCompeTextScreen(void) {
         PrepareDisplayFrame();
         func_020ca618(gCompeTextScreen->mView3d);
         {
-            struct Unk020861a4Z specX = {0x80};
-            struct Unk020861a4Z specY = {0xa};
+            struct TextAnchor specX = {0x80};
+            struct TextAnchor specY = {0xa};
 
             func_020cacf0(drawRecord, gFont, gCompeTextScreen->mTextChars, specX, specY, 1, 1,
                           func_020cbbe8(data_02159e30->mUnk_04[9], 0x27d8, 0), 1, 0);
@@ -169,7 +169,7 @@ s32 RunCompeTextScreen(void) {
         }
         FinishDisplayFrame();
         textChars = gCompeTextScreen->mTextChars;
-        func_0208022c(textChars->mUnk_00.mUnk_00, textChars->mUnk_10);
+        func_0208022c(textChars->mUnk_00.mCharBase, textChars->mUnk_10);
         func_02007344(gCompeTextScreen->mTextChars, 0, 0);
         RecordFrameTimes();
     } while (running != 0);

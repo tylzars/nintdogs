@@ -353,7 +353,7 @@ s32 PlayCommonSound(s32 index) {
             data_02154350.mUnk_36 = 1;
             break;
         case 0x4d:
-            if (func_02070c3c(&gCommonSoundHandle) == 0x13) {
+            if (GetSndSeqArcIndex(&gCommonSoundHandle) == 0x13) {
                 return -1;
             }
             break;
@@ -364,29 +364,29 @@ s32 PlayCommonSound(s32 index) {
             break;
         case 0x28:
         case 0x44:
-            if (func_02070c84(&data_0215433c.mUnk_00) == 0x1e) {
+            if (GetSndSeqNo(&data_0215433c.mUnk_00) == 0x1e) {
                 return -1;
             }
             break;
         case 0x40:
-            if (func_02070c84(&data_0215433c.mUnk_00) == 0x1f) {
+            if (GetSndSeqNo(&data_0215433c.mUnk_00) == 0x1f) {
                 return -1;
             }
             break;
         case 0x29:
-            if (func_02070c3c(&gCommonSoundHandle) == 0xc) {
+            if (GetSndSeqArcIndex(&gCommonSoundHandle) == 0xc) {
                 func_02070f88(&gCommonSoundHandle, 0);
             }
             break;
         case 0xc:
-            if (func_02070c3c(&gCommonSoundHandle) == 0x29) {
+            if (GetSndSeqArcIndex(&gCommonSoundHandle) == 0x29) {
                 return -1;
             }
             break;
         case 4:
         case 5:
         case 0x3e:
-            if (func_02070c3c(&gCommonSoundHandle) == 0x41) {
+            if (GetSndSeqArcIndex(&gCommonSoundHandle) == 0x41) {
                 return -1;
             }
             if (gSoundWork.mUnk_40 != 0) {
@@ -397,7 +397,7 @@ s32 PlayCommonSound(s32 index) {
             func_02070f18(0x2c, 6, 0);
             break;
         case 0x41:
-            if (func_02070c3c(&gCommonSoundHandle) == 4) {
+            if (GetSndSeqArcIndex(&gCommonSoundHandle) == 4) {
                 func_02070f88(&gCommonSoundHandle, 0);
             }
             break;
@@ -408,17 +408,17 @@ s32 PlayCommonSound(s32 index) {
             }
             break;
         case 6:
-            if (func_02070c3c(&gCommonSoundHandle) == 0xa) {
+            if (GetSndSeqArcIndex(&gCommonSoundHandle) == 0xa) {
                 return -1;
             }
             break;
         case 0xa:
-            if (func_02070c3c(&gCommonSoundHandle) == 6) {
+            if (GetSndSeqArcIndex(&gCommonSoundHandle) == 6) {
                 func_02070f88(&gCommonSoundHandle, 0);
             }
             break;
     }
-    if (index == func_02070c3c(&gCommonSoundHandle)) {
+    if (index == GetSndSeqArcIndex(&gCommonSoundHandle)) {
         return -1;
     }
     if (GetVoiceStatus() != -0xb) {
@@ -443,7 +443,7 @@ BOOL PlayScreenOffChime(void) {
     } else {
         isPlaying = 0;
     }
-    if (isPlaying == 0 || (isPlaying != 0 && func_02070c3c(&gCommonSoundHandle) != 0x7b)) {
+    if (isPlaying == 0 || (isPlaying != 0 && GetSndSeqArcIndex(&gCommonSoundHandle) != 0x7b)) {
         MoveMusicPercentEx(0, 0);
         NNS_SndArcPlayerStartSeqArc(&gCommonSoundHandle, SEQ_ARC_COMMON, 0x7b);
         return TRUE;
@@ -452,7 +452,7 @@ BOOL PlayScreenOffChime(void) {
 }
 
 BOOL IsScreenOffChimePlaying(void) {
-    if (gCommonSoundHandle && func_02070c3c(&gCommonSoundHandle) == 0x7b) {
+    if (gCommonSoundHandle && GetSndSeqArcIndex(&gCommonSoundHandle) == 0x7b) {
         return TRUE;
     }
     return FALSE;
@@ -461,7 +461,7 @@ BOOL IsScreenOffChimePlaying(void) {
 BOOL IsKeepButtonSoundPlaying(void) {
     s32 index;
 
-    index = func_02070c3c(&gCommonSoundHandle);
+    index = GetSndSeqArcIndex(&gCommonSoundHandle);
     if (index == 4 || index == 5 || index == 0x3e) {
         return TRUE;
     }
@@ -779,7 +779,7 @@ static inline s32 IsAreaSound6Playing_inline(s32 seqArcNo) {
         pool = &gSoundPool;
         for (i = 0; i < SOUND_PLAYER_COUNT; i++) {
             handle = &pool->mPlayers[i];
-            if (*handle && seqArcNo == func_02070c60(handle) && func_02070c3c(handle) == 6) {
+            if (*handle && seqArcNo == GetSndSeqArcNo(handle) && GetSndSeqArcIndex(handle) == 6) {
                 return 1;
             }
         }
@@ -808,7 +808,7 @@ s32 PlayAreaSound(s32 index) {
                 }
                 break;
             case 9:
-                if (func_02070c84(&data_02154350.mUnk_00) != 45) {
+                if (GetSndSeqNo(&data_02154350.mUnk_00) != 45) {
                     StopAreaSound_inline(6);
                     PlayMusic(43);
                 }
@@ -820,7 +820,7 @@ s32 PlayAreaSound(s32 index) {
                 break;
             case 7:
                 StopAreaSound_inline(6);
-                if (func_02070c84(&data_02154350.mUnk_00) == 45) {
+                if (GetSndSeqNo(&data_02154350.mUnk_00) == 45) {
                     return -1;
                 }
                 PlaySound(seqArcNo, 9);
@@ -879,7 +879,7 @@ s32 MoveAreaSoundVolume(s32 index, s32 volume, s32 frames) {
 static inline s32 IsKeepButtonSoundPlaying_inline(void) {
     s32 index;
 
-    index = func_02070c3c(&gCommonSoundHandle);
+    index = GetSndSeqArcIndex(&gCommonSoundHandle);
     if (index == 4 || index == 5 || index == 62) {
         return 1;
     }
@@ -1008,7 +1008,7 @@ void PlayAmbient(s32 timeOfDay, s32 variant) {
     if (status != -1) {
         seqNo = GetAmbientSeqNo(timeOfDay);
         handle = &ambient->mHandle;
-        if (ambient->mHandle != NULL && seqNo != func_02070c84(handle)) {
+        if (ambient->mHandle != NULL && seqNo != GetSndSeqNo(handle)) {
             func_02070f88(handle, gAmbientFadeFrames);
             NNS_SndArcPlayerStartSeq(handle, seqNo);
         } else if (*handle == NULL && seqNo != 0xff) {
@@ -1094,7 +1094,7 @@ void UpdateAmbient(void) {
     if (ambient->mIsLongEffectWatched != 0) {
         watched = ambient->mWatchedHandle;
         if (watched && *watched != NULL) {
-            index = func_02070c3c(watched);
+            index = GetSndSeqArcIndex(watched);
             if ((index == 1 || (u32) (index - 0x28) <= 1) &&
                 (ambient->mWatchFrames = ambient->mWatchFrames + 1) > 0x3c) {
                 RequestAllDogsSoundAction(0x35, 1, 0);
@@ -1111,7 +1111,7 @@ void UpdateAmbient(void) {
     if (ambient->mIsCueWatched != 0) {
         cueSource = ambient->mCueHandle;
         if (cueSource && *cueSource != NULL) {
-            switch (func_02070c3c(cueSource)) {
+            switch (GetSndSeqArcIndex(cueSource)) {
                 case 2:
                 case 30:
                 case 31:

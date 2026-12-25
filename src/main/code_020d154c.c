@@ -166,7 +166,7 @@ void ResetSaveEntryData(struct SaveArea *block, s32 index) {
             registry = entry;
             ownerStatus = &registry->mUnk_60;
             func_0200718c(&date, &time);
-            clockValue = func_02080d64();
+            clockValue = GetClockOffset();
             OS_GetOwnerInfo(&ownerInfo);
             InitStampClockOffset(ownerStatus, clockValue);
             OS_GetMacAddress(ownerStatus->mUnk_00.mUnk_08);
@@ -293,7 +293,7 @@ void WriteSaveEntryFooterEx(s32 kind, s32 blockIndex, s32 entryIndex, s32 isVali
         time = &system->mUnk_2c;
         date = &system->mUnk_1c;
         ownerStatus = &registry->mUnk_60;
-        clockValue = func_02080d64();
+        clockValue = GetClockOffset();
         OS_GetOwnerInfo(&ownerInfo);
         SetStampClockOffset(ownerStatus, clockValue);
         OS_GetMacAddress(ownerStatus->mUnk_00.mUnk_08);
@@ -420,10 +420,10 @@ s32 ReadSaveBlock(struct SaveArea *block, s32 *heap, s32 kind, s32 cardOffset) {
     block->mUnk_0c = heap;
     block->mBuffers[0] = buffer;
     block->mBuffers[1] = buffer + size;
-    func_020659e4(cardOffset, block->mBuffers[0], size, 0, 0, 1);
+    ReadBackup(cardOffset, block->mBuffers[0], size, 0, 0, 1);
     CARD_WaitBackupAsync();
     readError = CARD_GetResultCode();
-    func_020659e4(cardOffset + 0x20000, block->mBuffers[1], size, 0, 0, 1);
+    ReadBackup(cardOffset + 0x20000, block->mBuffers[1], size, 0, 0, 1);
     CARD_WaitBackupAsync();
     mirrorError = CARD_GetResultCode();
     if (readError != 0 || mirrorError != 0) {

@@ -136,7 +136,7 @@ void AddTrickLesson(struct DogSaveData *dog, struct RTCDate *date, struct RTCTim
     } else {
         dog->mLessonCount = 1;
     }
-    rtcOffset = func_02080d64();
+    rtcOffset = GetClockOffset();
     OS_GetOwnerInfo(&ownerInfo);
     stamp->mUnk_00 = rtcOffset & 0xffffffff;
     stamp->mUnk_04 = (rtcOffset >> 32) & 0xffffffff;
@@ -181,7 +181,7 @@ void AddContestEntry(struct DogSaveData *dog, struct RTCDate *date, struct RTCTi
     } else {
         dog->mContestCount = 1;
     }
-    rtcOffset = func_02080d64();
+    rtcOffset = GetClockOffset();
     OS_GetOwnerInfo(&ownerInfo);
     stamp->mUnk_00 = rtcOffset & 0xffffffff;
     stamp->mUnk_04 = (rtcOffset >> 32) & 0xffffffff;

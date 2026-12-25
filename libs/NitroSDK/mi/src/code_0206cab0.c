@@ -34,7 +34,7 @@ void MI_SendGXCommandAsync(u32 dmaNo, void *src, u32 commandLength, void (*callb
     MI_WaitDma(dmaNo);
     v1 = OS_DisableInterrupts();
     MIi_GXDmaParams.mFifoCond = (reg_G3X_GXSTAT & 0xc0000000) >> 30;
-    MIi_GXDmaParams.mFifoFunc = func_0207eea0(0x200000);
+    MIi_GXDmaParams.mFifoFunc = OS_GetIrqFunction(0x200000);
     reg_G3X_GXSTAT = (reg_G3X_GXSTAT & ~0xc0000000) | 0x40000000;
     OS_SetIrqFunction(0x200000, MIi_FIFOCallback);
     OS_EnableIrqMask(0x200000);

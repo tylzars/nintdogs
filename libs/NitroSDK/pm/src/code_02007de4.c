@@ -232,8 +232,8 @@ static inline void UpdateDogRandomParticle121_inline(struct DogObject *dog) {
             case 0x5e:
                 if (IsDogAnimFrame(dog, 1) != 0 || IsDogAnimFrame(dog, 0xd) != 0) {
                     if (PickRandomBelow_inline(0x64) < 0x64 - level * 0xf) {
-                        func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x32,
-                                      gEmitter50Point1Callbacks[dog->mDogIndex]);
+                        CreateEmitterAtOrigin(gEffects ? gEffects->mUnk_00 : 0, 0x32,
+                                              gEmitter50Point1Callbacks[dog->mDogIndex]);
                     }
                 }
                 break;
@@ -242,8 +242,8 @@ static inline void UpdateDogRandomParticle121_inline(struct DogObject *dog) {
             case 0x5f:
                 if (IsDogAnimFrame(dog, 1) != 0 || IsDogAnimFrame(dog, 0xd) != 0) {
                     if (PickRandomBelow_inline(0x64) < 0x64 - level * 0xf) {
-                        func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x32,
-                                      gEmitter50Point0Callbacks[dog->mDogIndex]);
+                        CreateEmitterAtOrigin(gEffects ? gEffects->mUnk_00 : 0, 0x32,
+                                              gEmitter50Point0Callbacks[dog->mDogIndex]);
                     }
                 }
                 break;

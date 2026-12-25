@@ -40,7 +40,7 @@ static inline void ClearHalfwords(void *dest, s32 size) {
     }
 }
 
-static inline s32 FindGlyphIndex(struct Unk02085e88 *font, u16 code) {
+static inline s32 FindGlyphIndex(struct Font *font, u16 code) {
     s32 i;
     s32 base;
     s32 low;
@@ -52,16 +52,16 @@ static inline s32 FindGlyphIndex(struct Unk02085e88 *font, u16 code) {
 
     base = 0;
     i = 0;
-    for (; i < font->mUnk_1a; i++) {
-        if (font->mUnk_08[i].mUnk_00 <= code && code <= font->mUnk_08[i].mUnk_02) {
-            return base + code - font->mUnk_08[i].mUnk_00;
+    for (; i < font->mRangeCount; i++) {
+        if (font->mCodeRanges[i].mFirst <= code && code <= font->mCodeRanges[i].mLast) {
+            return base + code - font->mCodeRanges[i].mFirst;
         }
-        base += font->mUnk_08[i].mUnk_02 - font->mUnk_08[i].mUnk_00 + 1;
+        base += font->mCodeRanges[i].mLast - font->mCodeRanges[i].mFirst + 1;
     }
     count = base;
-    high = font->mUnk_18 - 1;
-    glyph = font->mUnk_12;
-    codes = font->mUnk_04;
+    high = font->mCodeCount - 1;
+    glyph = font->mFallbackIndex;
+    codes = font->mCodeTable;
     low = 0;
     while (low <= high) {
         mid = low + (high - low >> 1);
@@ -84,8 +84,8 @@ static inline void ClearMemory16(void *dest, s32 size) {
     MIi_CpuClear16(zero, dest, size);
 }
 
-void DrawTextFixedPitch(struct Unk02085e88 *font, struct Unk02086528 *canvas, struct Unk020861a4Z alignX,
-                        struct Unk020861a4Z alignY, s32 spaceX, s32 spaceY, u16 *text, s32 color, s32 charWidth) {
+void DrawTextFixedPitch(struct Font *font, struct TextCanvas *canvas, struct TextAnchor alignX,
+                        struct TextAnchor alignY, s32 spaceX, s32 spaceY, u16 *text, s32 color, s32 charWidth) {
     s32 length;
     s32 textWidth;
     s32 textHeight;
@@ -102,10 +102,10 @@ void DrawTextFixedPitch(struct Unk02085e88 *font, struct Unk02086528 *canvas, st
     } else {
         textWidth = func_020cb244(font, text, spaceY, GetScriptTagTextWrapper);
     }
-    textHeight = func_02085ecc(font, text, spaceY);
-    penX = func_020866b4(alignX, textWidth);
-    penY = func_0208666c(alignY, textHeight);
-    halfGap = (font->mUnk_16 - charWidth + 1) / 2;
+    textHeight = ComputeTextBlockHeight(font, text, spaceY);
+    penX = GetTextStartX(alignX, textWidth);
+    penY = GetTextStartY(alignY, textHeight);
+    halfGap = (font->mCellWidth - charWidth + 1) / 2;
     startX = penX;
     if (*text == 0) {
         return;
@@ -113,20 +113,20 @@ void DrawTextFixedPitch(struct Unk02085e88 *font, struct Unk02086528 *canvas, st
     advance = charWidth + spaceX;
     do {
         if (*text == 0xa) {
-            penY += font->mUnk_17 + spaceY;
+            penY += font->mCellHeight + spaceY;
             penX = startX;
         } else if (*text != 0xd) {
             glyph = FindGlyphIndex(font, *text);
-            func_020861e0(font, canvas, penX - halfGap, penY, glyph, color);
+            DrawGlyph(font, canvas, penX - halfGap, penY, glyph, color);
             penX += advance;
         }
     } while (*++text != 0);
 }
 
-void PrintObjTextBox(s32 layer, struct TextBox *boxes, s32 key, struct Unk020861a4Z alignX, struct Unk020861a4Z alignY,
+void PrintObjTextBox(s32 layer, struct TextBox *boxes, s32 key, struct TextAnchor alignX, struct TextAnchor alignY,
                      s32 spaceX, s32 spaceY, u16 *text, s32 color, s32 style, s32 pitch, u16 *(*insertFunc)(s32, s32)) {
-    struct Unk02086528 *canvas;
-    struct Unk02085e88 *font;
+    struct TextCanvas *canvas;
+    struct Font *font;
     struct TextBox *box;
     u16 *(*callback)(s32, s32);
     s32 found;
@@ -142,15 +142,15 @@ void PrintObjTextBox(s32 layer, struct TextBox *boxes, s32 key, struct Unk020861
     s32 baseX;
     s32 baseY;
     u32 labelColor;
-    struct Unk020861a4Z posX;
-    struct Unk020861a4Z posY;
+    struct TextAnchor posX;
+    struct TextAnchor posY;
     u8 drawState[24];
 
     font = gFont;
     ClearHalfwords(&posX, sizeof(posX));
     ClearHalfwords(&posY, sizeof(posY));
     box = boxes;
-    posX.mUnk_00_14 = alignX.mUnk_00_14;
+    posX.mLineAlign = alignX.mLineAlign;
     callback = insertFunc;
     found = -1;
     if (callback == 0) {
@@ -167,7 +167,7 @@ void PrintObjTextBox(s32 layer, struct TextBox *boxes, s32 key, struct Unk020861
         return;
     }
     parts = &box->mUnk_18B;
-    alignKindX = alignX.mUnk_00_12;
+    alignKindX = alignX.mBlockAlign;
     switch (alignKindX) {
         case 0:
             break;
@@ -178,7 +178,7 @@ void PrintObjTextBox(s32 layer, struct TextBox *boxes, s32 key, struct Unk020861
             } else {
                 centerWidth = func_020cb244(font, text, spaceX, insertFunc);
             }
-            alignX.mUnk_00_0 += box->mWidth - centerWidth + 1 >> 1;
+            alignX.mPosition += box->mWidth - centerWidth + 1 >> 1;
             break;
         case 2:
             if (pitch > 0) {
@@ -187,27 +187,27 @@ void PrintObjTextBox(s32 layer, struct TextBox *boxes, s32 key, struct Unk020861
             } else {
                 rightWidth = func_020cb244(font, text, spaceX, insertFunc);
             }
-            alignX.mUnk_00_0 += box->mWidth - rightWidth;
+            alignX.mPosition += box->mWidth - rightWidth;
             break;
     }
-    alignKindY = alignY.mUnk_00_12;
+    alignKindY = alignY.mBlockAlign;
     switch (alignKindY) {
         case 1:
-            alignY.mUnk_00_0 += box->mHeight - func_02085ecc(font, text, spaceY) + 1 >> 1;
+            alignY.mPosition += box->mHeight - ComputeTextBlockHeight(font, text, spaceY) + 1 >> 1;
             break;
         case 2:
-            alignY.mUnk_00_0 += box->mHeight - func_02085ecc(font, text, spaceY);
+            alignY.mPosition += box->mHeight - ComputeTextBlockHeight(font, text, spaceY);
             break;
     }
     obj = 0;
     if (parts->mObjCount > 0) {
         canvas = parts->mCanvases;
         labelColor = color;
-        baseX = alignX.mUnk_00_0;
-        baseY = alignY.mUnk_00_0;
+        baseX = alignX.mPosition;
+        baseY = alignY.mPosition;
         do {
-            posX.mUnk_00_0 = baseX - parts->mObjX[obj];
-            posY.mUnk_00_0 = baseY - parts->mObjY[obj];
+            posX.mPosition = baseX - parts->mObjX[obj];
+            posY.mPosition = baseY - parts->mObjY[obj];
             if (style > 0) {
                 DrawNthTextChar(font, canvas, posX, posY, spaceX, spaceY, text, color, style);
             } else if (pitch > 0) {
@@ -224,30 +224,30 @@ void PrintObjTextBox(s32 layer, struct TextBox *boxes, s32 key, struct Unk020861
 
 void PrintTextBoxAtWithInsert(s32 layer, s32 key, s32 posX, s32 posY, s32 spaceX, s32 spaceY, u16 *text, s32 color,
                               u16 *(*insertFunc)(s32, s32)) {
-    struct Unk020861a4Z alignX;
-    struct Unk020861a4Z word;
-    struct Unk020861a4Z alignY;
+    struct TextAnchor alignX;
+    struct TextAnchor word;
+    struct TextAnchor alignY;
 
     ClearHalfwords(&word, sizeof(word));
-    word.mUnk_00_0 = posX;
+    word.mPosition = posX;
     alignX = word;
     ClearHalfwords(&alignY, sizeof(alignY));
-    alignY.mUnk_00_0 = posY;
+    alignY.mPosition = posY;
     PrintObjTextBox(layer, &gTextBoxPool->mBoxes, key, alignX, alignY, spaceX, spaceY, text, color, -1, -1, insertFunc);
 }
 
 void func_020f2850(s32 layer, s32 key, s32 posX, s32 posY, s32 spaceX, s32 spaceY, u16 *text, s32 color, s32 style,
                    s32 alignKind) {
-    struct Unk020861a4Z alignX;
-    struct Unk020861a4Z word;
-    struct Unk020861a4Z alignY;
+    struct TextAnchor alignX;
+    struct TextAnchor word;
+    struct TextAnchor alignY;
 
     ClearHalfwords(&word, sizeof(word));
-    word.mUnk_00_0 = posX;
-    word.mUnk_00_14 = alignKind;
+    word.mPosition = posX;
+    word.mLineAlign = alignKind;
     alignX = word;
     ClearHalfwords(&alignY, sizeof(alignY));
-    alignY.mUnk_00_0 = posY;
+    alignY.mPosition = posY;
     PrintObjTextBox(layer, &gTextBoxPool->mBoxes, key, alignX, alignY, spaceX, spaceY, text, color, style, -1, 0);
 }
 

@@ -5,31 +5,31 @@
 #include "code_02007de4.h"
 #include "fixed_vector_math_4.h"
 
-struct Unk02080fe4Y;
+struct GgidRecord;
 struct Unk02081174;
-struct Unk020815fc;
+struct ParticleFileHeader;
 struct ParticleInstance;
 struct ParticleResource;
 struct ParticleTexture;
 struct ParticleList;
 struct Unk020856a8;
-struct Unk0208573c;
-struct Unk02085840;
-struct Unk02085918;
-struct Unk0208599c;
+struct ParticleBehaviorCollisionPlane;
+struct ParticleBehaviorSpin;
+struct ParticleBehaviorPoint;
+struct ParticleBehaviorRandom;
 struct Unk0215a070;
 
-struct Unk02080fe4Y {
-    /* 0 */ s32 mUnk_00;
+struct GgidRecord {
+    /* 0 */ s32 mGgid;
     /* 4 */ u8 mUnk_04;
     /* 5 */ u8 pad_05[0x7];
     /* c */ u8 mUnk_0c[0xc];
 };
 
-struct Unk020815fc {
+struct ParticleFileHeader {
     /* 0 */ u8 pad_00[0x8];
-    /* 8 */ u16 mUnk_08;
-    /* a */ u16 mUnk_0a;
+    /* 8 */ u16 mResCount;
+    /* a */ u16 mTexCount;
 };
 
 struct Unk020856a8 {
@@ -39,39 +39,40 @@ struct Unk020856a8 {
     /* c */ s16 mUnk_0c;
 };
 
-struct Unk0208573c {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s16 mUnk_04;
-    /* 6 */ u16 mUnk_06;
+struct ParticleBehaviorCollisionPlane {
+    /* 0 */ s32 mPlaneY;
+    /* 4 */ s16 mBounceFactor;
+    /* 6 */ u16 mMode;
 };
 
-struct Unk02085840 {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
+struct ParticleBehaviorSpin {
+    /* 0 */ u16 mAngle;
+    /* 2 */ u16 mAxis;
 };
 
-struct Unk02085918 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ s16 mUnk_0c;
+struct ParticleBehaviorPoint {
+    /* 0 */ s32 mPointX;
+    /* 4 */ s32 mPointY;
+    /* 8 */ s32 mPointZ;
+    /* c */ s16 mFactor;
 };
 
-struct Unk0208599c {
-    /* 0 */ s16 mUnk_00;
-    /* 2 */ s16 mUnk_02;
-    /* 4 */ s16 mUnk_04;
-    /* 6 */ u16 mUnk_06;
+struct ParticleBehaviorRandom {
+    /* 0 */ s16 mRangeX;
+    /* 2 */ s16 mRangeY;
+    /* 4 */ s16 mRangeZ;
+    /* 6 */ u16 mInterval;
 };
 
-extern const u8 data_0212930c[];
+extern const u8 gScanDataSignature[];
 
-s32 func_02080f80(const void *a0, s32 a1, void *a2);
-s32 func_02080fe4();
-void func_02081118(struct Unk0215a070 *a0, struct Unk02081174 *a1);
-void func_02081130(struct Unk0215a070 *a0);
+BOOL ReadBlockForGgid(const void *packet, s32 ggid, void *out);
+s32 FindScanGgid();
+void EmitParticlesFromFreeList(struct Unk0215a070 *mgr, struct Unk02081174 *emtr);
+void DeleteAllEmitters(struct Unk0215a070 *mgr);
 void SPLManager_DeleteEmitter(struct Unk0215a070 *mgr, struct Unk02081174 *emtr);
-struct Unk02081174 *func_02081208(struct Unk0215a070 *a0, s32 a1, void (*a2)(struct Unk02081174 *));
+struct Unk02081174 *CreateEmitterAtOrigin(struct Unk0215a070 *mgr, s32 resourceId,
+                                          void (*initCallback)(struct Unk02081174 *));
 struct Unk02081174 *SPLManager_CreateEmitter(struct Unk0215a070 *mgr, s32 resourceId, Vec3 *pos);
 void SPLManager_Draw(struct Unk0215a070 *mgr, MtxFx43 *viewMatrix);
 void SPLManager_Update(struct Unk0215a070 *mgr);
@@ -87,24 +88,24 @@ struct Unk0215a070 *SPLManager_Create(void *(*alloc)(u32), s32 maxEmitters, s32 
 #include "code_0208e824.h"
 
 static inline void StartDogSurroundEffect_inline(struct DogObject *dog) {
-    func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x3f, gAboveDogEmitterCallbacks[dog->mDogIndex]);
-    func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x40, gAboveDogEmitterCallbacks[dog->mDogIndex]);
-    func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x41, gAboveDogEmitterCallbacks[dog->mDogIndex]);
-    func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x42, gLeftOfDogEmitterCallbacks[dog->mDogIndex]);
-    func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x43, gLeftOfDogEmitterCallbacks[dog->mDogIndex]);
-    func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x44, gLeftOfDogEmitterCallbacks[dog->mDogIndex]);
-    func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x45, gRightOfDogEmitterCallbacks[dog->mDogIndex]);
-    func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x46, gRightOfDogEmitterCallbacks[dog->mDogIndex]);
-    func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x47, gRightOfDogEmitterCallbacks[dog->mDogIndex]);
+    CreateEmitterAtOrigin(gEffects ? gEffects->mUnk_00 : 0, 0x3f, gAboveDogEmitterCallbacks[dog->mDogIndex]);
+    CreateEmitterAtOrigin(gEffects ? gEffects->mUnk_00 : 0, 0x40, gAboveDogEmitterCallbacks[dog->mDogIndex]);
+    CreateEmitterAtOrigin(gEffects ? gEffects->mUnk_00 : 0, 0x41, gAboveDogEmitterCallbacks[dog->mDogIndex]);
+    CreateEmitterAtOrigin(gEffects ? gEffects->mUnk_00 : 0, 0x42, gLeftOfDogEmitterCallbacks[dog->mDogIndex]);
+    CreateEmitterAtOrigin(gEffects ? gEffects->mUnk_00 : 0, 0x43, gLeftOfDogEmitterCallbacks[dog->mDogIndex]);
+    CreateEmitterAtOrigin(gEffects ? gEffects->mUnk_00 : 0, 0x44, gLeftOfDogEmitterCallbacks[dog->mDogIndex]);
+    CreateEmitterAtOrigin(gEffects ? gEffects->mUnk_00 : 0, 0x45, gRightOfDogEmitterCallbacks[dog->mDogIndex]);
+    CreateEmitterAtOrigin(gEffects ? gEffects->mUnk_00 : 0, 0x46, gRightOfDogEmitterCallbacks[dog->mDogIndex]);
+    CreateEmitterAtOrigin(gEffects ? gEffects->mUnk_00 : 0, 0x47, gRightOfDogEmitterCallbacks[dog->mDogIndex]);
     ClearDogTrickCandidate(dog);
     PlayCommonSound(0x51);
 }
 
 static inline void StartDogActionCameraEffect_inline(struct DogObject *dog, s32 pose) {
     RequestDogActionCamera(dog, pose);
-    func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x73, gAboveDogEmitterCallbacks[dog->mDogIndex]);
-    func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x72, gAboveDogEmitterCallbacks[dog->mDogIndex]);
-    func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x74, gAboveDogEmitterCallbacks[dog->mDogIndex]);
+    CreateEmitterAtOrigin(gEffects ? gEffects->mUnk_00 : 0, 0x73, gAboveDogEmitterCallbacks[dog->mDogIndex]);
+    CreateEmitterAtOrigin(gEffects ? gEffects->mUnk_00 : 0, 0x72, gAboveDogEmitterCallbacks[dog->mDogIndex]);
+    CreateEmitterAtOrigin(gEffects ? gEffects->mUnk_00 : 0, 0x74, gAboveDogEmitterCallbacks[dog->mDogIndex]);
     ClearDogTrickCandidate(dog);
     PlayCommonSound(0x51);
 }

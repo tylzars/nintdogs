@@ -18,7 +18,7 @@ u32 OS_DisableInterrupts(void);
 u32 OS_RestoreInterrupts(u32 a0);
 extern s32 data_0214ea60;
 
-s32 func_02065194(s32 a0);
+s32 SetCardThreadPriority(s32 priority);
 s32 CARD_GetResultCode(void);
 s32 CARDi_TryWaitAsync(void);
 s32 CARDi_WaitAsync(void);

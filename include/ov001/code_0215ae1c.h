@@ -25,6 +25,6 @@ extern const u8 gTrainingCategoryCells[][2];
 void UpdateTrainingCategoryCells(void);
 struct Unkov001_0215ba74 *UpdateTrainingPageButtons(void);
 
-struct Unk02085e88;
+struct Font;
 
 void PrintTrainingPageText(void);

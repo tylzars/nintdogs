@@ -75,7 +75,7 @@ s32 DGT_Hash2GetDigest(DGTHash2Context *ctx, u8 *digest) {
         return ctx->mUnk_64;
     }
     if (ctx->mUnk_60 == 0) {
-        func_0207e524(ctx);
+        FinishHashMessage(ctx);
         for (v2 = 0; v2 < 0x40; v2++) {
             ctx->mMessageBlock[v2] = 0;
         }

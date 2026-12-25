@@ -3,24 +3,24 @@
 #include "code_0207f3ec.h"
 #include "thread_creation_and_scheduling.h"
 
-void func_02066270(void) {
-    CARDiCommon *const v1 = &gAccessState;
-    void (*v2)(void *a);
-    void *v3;
-    s32 v4;
+void FinishCardRomRead(void) {
+    CARDiCommon *const common = &gAccessState;
+    void (*callback)(void *a);
+    void *callbackArg;
+    s32 enabled;
 
-    v2 = v1->mCallback;
-    v3 = v1->mCallbackArg;
-    v1->mCmd->mResult = 0;
-    v4 = OS_DisableInterrupts();
-    v1->mFlag &= ~0xc;
-    WakeupThread(&v1->mBusyQ);
-    if ((v1->mFlag & 0x10) != 0) {
-        OS_WakeupThreadDirect(&v1->mThread);
+    callback = common->mCallback;
+    callbackArg = common->mCallbackArg;
+    common->mCmd->mResult = 0;
+    enabled = OS_DisableInterrupts();
+    common->mFlag &= ~0xc;
+    WakeupThread(&common->mBusyQ);
+    if ((common->mFlag & 0x10) != 0) {
+        OS_WakeupThreadDirect(&common->mThread);
     }
-    OS_RestoreInterrupts(v4);
-    if (v2 == 0) {
+    OS_RestoreInterrupts(enabled);
+    if (callback == NULL) {
         return;
     }
-    v2(v3);
+    callback(callbackArg);
 }

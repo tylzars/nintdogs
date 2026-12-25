@@ -90,12 +90,12 @@ void InitRelayView(s32 *heap) {
     snprintf(path, 0x40, "%s:JPRelay_d_bg.NCLR", gRelayArchiveName);
     bgPaletteFile = ArchiveFileGetAddress(path);
     NNS_G2dGetUnpackedScreenData(screenFile, &screen);
-    func_02073978(charFile, &charData);
-    func_020739e8(paletteFile, &palette);
+    GetUnpackedCharData(charFile, &charData);
+    GetUnpackedPaletteData(paletteFile, &palette);
     NNS_G2dGetUnpackedScreenData(bgScreenFile, &bgScreen);
-    func_02073978(bgCharFile, &bgCharData);
-    func_020739e8(bgPaletteFile, &bgPalette);
-    func_020739e8(objPaletteFile, &objPalette);
+    GetUnpackedCharData(bgCharFile, &bgCharData);
+    GetUnpackedPaletteData(bgPaletteFile, &bgPalette);
+    GetUnpackedPaletteData(objPaletteFile, &objPalette);
     objSize = GetLayoutObjDataSize(cellFile);
     NNS_GfdRegisterNewVramTransferTask(0x23, 0, GetLayoutObjData(cellFile), objSize);
     NNS_GfdRegisterNewVramTransferTask(0x1e, 0, objPalette->mRawData, 0x1c0);

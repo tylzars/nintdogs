@@ -37,7 +37,7 @@ struct SlotGraphView *CreateSlotGraphView(NNSFndHeapHandle heap) {
 
     view = HeapAlloc(heap, 0xb164);
     MI_DmaFill32(3, view->mPixels, 0x11111111, 0x6000);
-    func_0206c6d8(3, view->mUnk_6018, 0xffff, 0x20);
+    RunDmaFill16(3, view->mUnk_6018, 0xffff, 0x20);
     view->mUnk_6018[1] = 0xffff;
     view->mUnk_6018[2] = 0;
     view->mUnk_6018[3] = 0x1f;
@@ -53,7 +53,7 @@ struct SlotGraphView *CreateSlotGraphView(NNSFndHeapHandle heap) {
     view->mUnk_6018[13] = 0x8220;
     view->mUnk_6018[14] = 0x8410;
     view->mUnk_6018[15] = 0x4210;
-    func_0206c6d8(3, view->mScreenMap, 0, 0x600);
+    RunDmaFill16(3, view->mScreenMap, 0, 0x600);
     for (row = 0; row < 0x18; row++) {
         for (col = 0; col < 0x20; col++) {
             tile = col + row * 0x20;

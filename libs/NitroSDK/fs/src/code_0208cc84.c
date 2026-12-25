@@ -644,7 +644,7 @@ BOOL PlayMusicEx(s32 seqNo, s32 volume, s32 frames) {
         return FALSE;
     }
     if (music->mUnk_00 != NULL) {
-        if (seqNo == func_02070c84(&music->mUnk_00)) {
+        if (seqNo == GetSndSeqNo(&music->mUnk_00)) {
             if (seqNo == 0x36) {
                 func_02070f88(&music->mUnk_00, 0);
             } else if (seqNo == 0x29) {
@@ -757,7 +757,7 @@ BOOL SetMusicMode(s16 mode) {
                     if (state->mUnk_04 != 0) {
                         MoveMusicTrackVolume(music, 0x20, 0, 0x3c);
                         func_02070cec(&music->mUnk_00, 0x100);
-                        func_02070d4c(&music->mUnk_00, 0x7ca2, 0);
+                        SetSndTrackParam1a(&music->mUnk_00, 0x7ca2, 0);
                         state->mUnk_04 = 0;
                     }
                 } else {
@@ -775,7 +775,7 @@ BOOL SetMusicMode(s16 mode) {
                 state->mUnk_08 = mode;
                 MoveMusicTrackVolume(music, 0x20, 0x7f, 0x3c);
                 func_02070cec(&music->mUnk_00, 0xe6);
-                func_02070d4c(&music->mUnk_00, 0x7ca2, 0x46);
+                SetSndTrackParam1a(&music->mUnk_00, 0x7ca2, 0x46);
                 state->mUnk_04 = 1;
                 return TRUE;
             case 2:
@@ -980,7 +980,7 @@ BOOL RequestItemMusic(s32 seqNo) {
     music = &data_02154350;
     handle = &data_02154350.mUnk_04;
     if (music->mUnk_2c != 0 && *handle) {
-        if (seqNo == func_02070c84(handle)) {
+        if (seqNo == GetSndSeqNo(handle)) {
             return FALSE;
         }
         func_02070f88(handle, 0);
@@ -1067,7 +1067,7 @@ void SetItemMusicSpeed(s32 speed) {
     if (music->mUnk_2c == 0) {
         return;
     }
-    if (func_02070c84(handle) != 0x7e) {
+    if (GetSndSeqNo(handle) != 0x7e) {
         return;
     }
     if (speed < 0x50) {

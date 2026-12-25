@@ -7,23 +7,23 @@
 #include "code_0200658c.h"
 #include "screen_data_unpack.h"
 
-void func_020739c8(struct Unk0214cf5cB *a0) {
-    a0->mUnk_14 = (void *) (a0->mUnk_14 + (s32) a0);
+void NNS_G2dUnpackBGNCG(struct Unk0214cf5cB *data) {
+    data->mUnk_14 = (void *) (data->mUnk_14 + (s32) data);
 }
 
-s32 func_02073978(NNSG2dBinaryFileHeader *a0, struct Unk0214cf5cB **a1) {
-    struct Unk02073a6cB *v1;
+BOOL GetUnpackedCharData(NNSG2dBinaryFileHeader *file, struct Unk0214cf5cB **data) {
+    struct Unk02073a6cB *block;
 
-    v1 = (struct Unk02073a6cB *) FindPartByTag(a0, 0x43484152);
-    if (!v1) {
-        *a1 = 0;
-        return 0;
+    block = (struct Unk02073a6cB *) FindPartByTag(file, 0x43484152);
+    if (!block) {
+        *data = NULL;
+        return FALSE;
     }
-    func_02073968(&v1->mUnk_08);
-    *a1 = &v1->mUnk_08;
-    return 1;
+    NNS_G2dUnpackNCG(&block->mUnk_08);
+    *data = &block->mUnk_08;
+    return TRUE;
 }
 
-void func_02073968(struct Unk0214cf5cB *a0) {
-    a0->mUnk_14 = (void *) (a0->mUnk_14 + (s32) a0);
+void NNS_G2dUnpackNCG(struct Unk0214cf5cB *data) {
+    data->mUnk_14 = (void *) (data->mUnk_14 + (s32) data);
 }

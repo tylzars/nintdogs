@@ -15,18 +15,19 @@ const s16 FX_AtanIdxTable_[128] = {
 
 void FX_Init(void) {}
 
-s32 func_02068654(s32 a0) {
-    if (a0 >= 0) {
-        if (a0 > 0x1000) {
-            return (u16) (0x4000 - FX_AtanIdxTable_[FX_Inv(a0) >> 5]);
+// Arctangent of a fixed point ratio as a 16-bit angle.
+s32 ComputeAtanIdx(s32 ratio) {
+    if (ratio >= 0) {
+        if (ratio > 0x1000) {
+            return (u16) (0x4000 - FX_AtanIdxTable_[FX_Inv(ratio) >> 5]);
         }
-        return a0 < 0x1000 ? (u16) FX_AtanIdxTable_[a0 >> 5] : 0x2000;
+        return ratio < 0x1000 ? (u16) FX_AtanIdxTable_[ratio >> 5] : 0x2000;
     }
-    if (a0 < -0x1000) {
-        return (u16) (FX_AtanIdxTable_[FX_Inv(-a0) >> 5] - 0x4000);
+    if (ratio < -0x1000) {
+        return (u16) (FX_AtanIdxTable_[FX_Inv(-ratio) >> 5] - 0x4000);
     }
-    if (a0 <= -0x1000) {
+    if (ratio <= -0x1000) {
         return 0xe000;
     }
-    return (u16) -FX_AtanIdxTable_[-a0 >> 5];
+    return (u16) -FX_AtanIdxTable_[-ratio >> 5];
 }

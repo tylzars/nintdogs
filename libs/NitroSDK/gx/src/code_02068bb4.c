@@ -3,14 +3,14 @@
 #include "vram_bank_display_setup_3.h"
 #include "code_02068744.h"
 
-s32 func_02068be4(void) {
+s32 GetBgExtPlttVramSize(void) {
     return GX_GetSizeOfX_(gVramBankMasks.mBgExtPltt);
 }
 
-s32 func_02068bcc(void) {
+s32 GetObjExtPlttVramSize(void) {
     return GX_GetSizeOfX_(gVramBankMasks.mObjExtPltt);
 }
 
-s32 func_02068bb4(void) {
+s32 GetTexVramSize(void) {
     return GX_GetSizeOfX_(gVramBankMasks.mTex);
 }

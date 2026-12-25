@@ -127,8 +127,8 @@ static inline void ZeroEventMessageHalfwords(void *dest, u32 size) {
     }
 }
 
-static inline struct Unk020861a4Z MakeZeroTextSpec(void) {
-    struct Unk020861a4Z spec;
+static inline struct TextAnchor MakeZeroTextSpec(void) {
+    struct TextAnchor spec;
 
     ZeroEventMessageHalfwords(&spec, sizeof(spec));
     return spec;
@@ -141,8 +141,8 @@ static inline void ClearEventMessageChars(void *dest, u32 size) {
     MIi_CpuClear16(fill, dest, size);
 }
 
-static inline void DrawEventMessageChoice(struct Unk02086528 *chars, struct Unk02085e88 *font,
-                                          struct Unk020861a4Z specX, struct Unk020861a4Z specY, s32 messageId) {
+static inline void DrawEventMessageChoice(struct TextCanvas *chars, struct Font *font, struct TextAnchor specX,
+                                          struct TextAnchor specY, s32 messageId) {
     func_02086004(font, chars, specX, specY, 1, 1, func_020cbc18(&gEventMessageScreen->mMessages, messageId),
                   gEventMessageScreen->mWindowState.mUnk_14);
 }
@@ -151,10 +151,10 @@ void UpdateEventMessageScreen(void) {
     s32 value;
     u32 line;
     struct Unk02007344 *textChars;
-    struct Unk020861a4Z specX;
-    struct Unk020861a4Z specY;
-    struct Unk020861a4Z choiceSpecX;
-    struct Unk020861a4Z choiceSpecY;
+    struct TextAnchor specX;
+    struct TextAnchor specY;
+    struct TextAnchor choiceSpecX;
+    struct TextAnchor choiceSpecY;
 
     if ((u16) (gKeyState.mPressed & 0x40) != 0) {
         gEventMessageScreen->mSelectedChoice++;
@@ -185,7 +185,7 @@ void UpdateEventMessageScreen(void) {
             case 2:
             case 3:
                 textChars = gEventMessageScreen->mTextChars;
-                ClearEventMessageChars(textChars->mUnk_00.mUnk_00, textChars->mUnk_10);
+                ClearEventMessageChars(textChars->mUnk_00.mCharBase, textChars->mUnk_10);
                 break;
         }
     }
@@ -193,10 +193,10 @@ void UpdateEventMessageScreen(void) {
         specX = MakeZeroTextSpec();
         specY = MakeZeroTextSpec();
         if (gEventMessageScreen->mWindowState.mUnk_08 & 1) {
-            specX.mUnk_00_0 = 0x40;
-            specX.mUnk_00_12 = 0;
+            specX.mPosition = 0x40;
+            specX.mBlockAlign = 0;
         }
-        func_02086004(gFont, &gEventMessageScreen->mTextChars->mUnk_00, specX, *(struct Unk020861a4Z *) &specY, 1, 1,
+        func_02086004(gFont, &gEventMessageScreen->mTextChars->mUnk_00, specX, *(struct TextAnchor *) &specY, 1, 1,
                       gEventMessageScreen->mWindowState.mUnk_5a, gEventMessageScreen->mWindowState.mUnk_14);
     }
     if (gEventMessageScreen->mWindowState.mUnk_02 == 5) {
@@ -204,7 +204,7 @@ void UpdateEventMessageScreen(void) {
         choiceSpecY = MakeZeroTextSpec();
         for (line = 0; line < 3; line++) {
             value = gEventMessageScreen->mWindowState.mUnk_4c[line];
-            choiceSpecY.mUnk_00_0 = 0x40 + line * 0xc;
+            choiceSpecY.mPosition = 0x40 + line * 0xc;
             if (value != -1) {
                 DrawEventMessageChoice(&gEventMessageScreen->mTextChars->mUnk_00, gFont, choiceSpecX, choiceSpecY,
                                        gEventMessageScreen->mWindowState.mUnk_4c[line]);
@@ -217,7 +217,7 @@ void UploadEventMessageText(void) {
     struct Unk02007344 *textChars;
 
     textChars = gEventMessageScreen->mTextChars;
-    func_0208022c(textChars->mUnk_00.mUnk_00, textChars->mUnk_10);
+    func_0208022c(textChars->mUnk_00.mCharBase, textChars->mUnk_10);
     func_02007344(gEventMessageScreen->mTextChars, 0, 0);
 }
 
@@ -236,7 +236,7 @@ s32 RunEventMessageScreen(void) {
         }
         FinishDisplayFrame();
         textChars = gEventMessageScreen->mTextChars;
-        func_0208022c(textChars->mUnk_00.mUnk_00, textChars->mUnk_10);
+        func_0208022c(textChars->mUnk_00.mCharBase, textChars->mUnk_10);
         func_02007344(gEventMessageScreen->mTextChars, 0, 0);
         RecordFrameTimes();
     } while (running != 0);

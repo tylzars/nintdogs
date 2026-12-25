@@ -253,8 +253,8 @@ void func_ov006_0215f7d8(void) {
                     SPLManager_CreateEmitter(gEffects ? gEffects->mUnk_00 : 0, 0x64, &v15->mTouchFloorPos);
             }
         }
-        func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x62, PlaceAgilityTouchEmitter);
-        func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x63, PlaceAgilityTouchEmitter);
+        CreateEmitterAtOrigin(gEffects ? gEffects->mUnk_00 : 0, 0x62, PlaceAgilityTouchEmitter);
+        CreateEmitterAtOrigin(gEffects ? gEffects->mUnk_00 : 0, 0x63, PlaceAgilityTouchEmitter);
         {
             Vec3 b112;
             ComputeViewPos(func_020a5fcc(), &gDogManager->mTouchPos, &b112);

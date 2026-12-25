@@ -14,188 +14,188 @@
 #include "code_02085a98.h"
 #include "code_02084164.h"
 
-void func_02081e6c(struct Unk0215a070 *a0, struct Unk02081174 *a1, s32 a2) {
-    ParticleInstance *v20;
-    struct ParticleResource *v1;
-    ParticleResourceHeader *v2;
-    ParticleChildAnim *v3;
-    u32 v5;
-    s32 v6;
-    s32 v7;
-    ParticleColorAnim *v9;
-    ParticleTextureAnim *v12;
-    ParticleInstance *v13;
-    s32 v16;
-    s32 v17;
-    s32 v22;
-    s32 v27;
-    s32 v28;
-    s32 v29;
-    s32 v34;
-    ParticleInstance *v36;
-    ParticleInstance *v40;
-    s32 v41;
-    s32 v44;
-    s32 v4;
-    void (*v49)(struct Unk02081174 *);
-    u8 b32[2];
-    ParticleResourceFlags b36;
-    struct Unk02081e6c_113 b40[4];
-    struct Unk02081e6c_113 b72[4];
-    Vec3 b104;
+void UpdateParticleEmitter(struct Unk0215a070 *mgr, struct Unk02081174 *emtr, s32 unused) {
+    ParticleInstance *next;
+    struct ParticleResource *resource;
+    ParticleResourceHeader *header;
+    ParticleChildAnim *childAnim;
+    u32 emitFrameCount;
+    s32 behaviorCount;
+    s32 dragFactor;
+    ParticleColorAnim *colorAnim;
+    ParticleTextureAnim *textureAnim;
+    ParticleInstance *particle;
+    s32 followEmitter;
+    s32 hasChildAnim;
+    s32 index;
+    s32 life;
+    s32 startRate;
+    s32 childAge;
+    s32 childAnimCount;
+    ParticleInstance *child;
+    ParticleInstance *nextChild;
+    s32 childIndex;
+    s32 behaviorIndex;
+    s32 animCount;
+    void (*callback)(struct Unk02081174 *);
+    u8 animTime[2];
+    ParticleResourceFlags flags;
+    struct ParticleAnimEntry animTable[4];
+    struct ParticleAnimEntry childAnimTable[4];
+    Vec3 accel;
 
-    v1 = a1->mUnk_18;
-    v2 = v1->mHeader;
-    v3 = v1->mChildAnim;
-    v4 = 0;
-    b36 = v2->mFlags;
-    v6 = v1->mBehaviorCount;
-    v7 = v2->mDragFactor + 0x180;
-    v5 = v2->mEmitFrameCount;
-    if ((v5 == 0 || a1->mUnk_38 < v5) && a1->mUnk_38 % a1->mUnk_5c == 0) {
-        if (a1->mUnk_1c_0 == 0 && a1->mUnk_1c_1 == 0 && a1->mUnk_1c_4 != 0) {
-            SPLEmitter_EmitParticles(a1, &a0->mUnk_14);
+    resource = emtr->mUnk_18;
+    header = resource->mHeader;
+    childAnim = resource->mChildAnim;
+    animCount = 0;
+    flags = header->mFlags;
+    behaviorCount = resource->mBehaviorCount;
+    dragFactor = header->mDragFactor + 0x180;
+    emitFrameCount = header->mEmitFrameCount;
+    if ((emitFrameCount == 0 || emtr->mUnk_38 < emitFrameCount) && emtr->mUnk_38 % emtr->mUnk_5c == 0) {
+        if (emtr->mUnk_1c_0 == 0 && emtr->mUnk_1c_1 == 0 && emtr->mUnk_1c_4 != 0) {
+            SPLEmitter_EmitParticles(emtr, &mgr->mUnk_14);
         }
     }
-    if (b36.mHasScaleAnim != 0) {
-        v4++;
-        b40[0].mUnk_00 = SPLAnim_Scale;
-        b40[0].mUnk_04 = v1->mScaleAnim->mTimeIndex;
+    if (flags.mHasScaleAnim != 0) {
+        animCount++;
+        animTable[0].mAnimate = SPLAnim_Scale;
+        animTable[0].mTimeIndex = resource->mScaleAnim->mTimeIndex;
     }
-    if (b36.mHasColorAnim != 0) {
-        v9 = v1->mColorAnim;
-        if (v9->mRandomColor == 0) {
-            b40[v4].mUnk_00 = SPLAnim_Color;
-            b40[v4++].mUnk_04 = v9->mTimeIndex;
+    if (flags.mHasColorAnim != 0) {
+        colorAnim = resource->mColorAnim;
+        if (colorAnim->mRandomColor == 0) {
+            animTable[animCount].mAnimate = SPLAnim_Color;
+            animTable[animCount++].mTimeIndex = colorAnim->mTimeIndex;
         }
     }
-    if (b36.mHasAlphaAnim != 0) {
-        b40[v4].mUnk_00 = SPLAnim_Alpha;
-        b40[v4++].mUnk_04 = v1->mAlphaAnim->mTimeIndex;
+    if (flags.mHasAlphaAnim != 0) {
+        animTable[animCount].mAnimate = SPLAnim_Alpha;
+        animTable[animCount++].mTimeIndex = resource->mAlphaAnim->mTimeIndex;
     }
-    if (b36.mHasTextureAnim != 0) {
-        v12 = v1->mTextureAnim;
-        if (v12->mRandomTexture == 0) {
-            b40[v4].mUnk_00 = SPLAnim_Texture;
-            b40[v4].mUnk_04 = v12->mTimeIndex;
-            v4++;
+    if (flags.mHasTextureAnim != 0) {
+        textureAnim = resource->mTextureAnim;
+        if (textureAnim->mRandomTexture == 0) {
+            animTable[animCount].mAnimate = SPLAnim_Texture;
+            animTable[animCount].mTimeIndex = textureAnim->mTimeIndex;
+            animCount++;
         }
     }
-    v13 = a1->mUnk_08.mFront;
-    if (v13) {
-        v16 = b36.mFollowEmitter;
-        v17 = b36.mHasChildAnim;
+    particle = emtr->mUnk_08.mFront;
+    if (particle) {
+        followEmitter = flags.mFollowEmitter;
+        hasChildAnim = flags.mHasChildAnim;
         do {
-            v20 = v13->mNext;
-            b32[0] = v13->mFirstTimeScale * v13->mAge >> 8;
-            b32[1] = v13->mSecondTimeOffset + (v13->mSecondTimeScale * v13->mAge >> 8);
-            for (v22 = 0; v22 < v4; v22++) {
-                b40[v22].mUnk_00(v13, v1, b32[b40[v22].mUnk_04]);
+            next = particle->mNext;
+            animTime[0] = particle->mFirstTimeScale * particle->mAge >> 8;
+            animTime[1] = particle->mSecondTimeOffset + (particle->mSecondTimeScale * particle->mAge >> 8);
+            for (index = 0; index < animCount; index++) {
+                animTable[index].mAnimate(particle, resource, animTime[animTable[index].mTimeIndex]);
             }
-            b104.z = 0;
-            b104.y = 0;
-            b104.x = 0;
-            if (v16 != 0) {
-                v13->mOffset = a1->mUnk_20;
+            accel.z = 0;
+            accel.y = 0;
+            accel.x = 0;
+            if (followEmitter != 0) {
+                particle->mOffset = emtr->mUnk_20;
             }
-            for (v22 = 0; v22 < v6; v22++) {
-                v1->mBehaviors[v22].mApply(v1->mBehaviors[v22].mData, v13, &b104);
+            for (index = 0; index < behaviorCount; index++) {
+                resource->mBehaviors[index].mApply(resource->mBehaviors[index].mData, particle, &accel);
             }
-            v13->mAngle += v13->mAngleSpeed;
-            v13->mVelocity.x = v13->mVelocity.x * v7 >> 9;
-            v13->mVelocity.y = v13->mVelocity.y * v7 >> 9;
-            v13->mVelocity.z = v13->mVelocity.z * v7 >> 9;
-            v13->mVelocity.x += b104.x;
-            v13->mVelocity.y += b104.y;
-            v13->mVelocity.z += b104.z;
-            v13->mEmitterPosition.x += v13->mVelocity.x + a1->mUnk_2c.x;
-            v13->mEmitterPosition.y += v13->mVelocity.y + a1->mUnk_2c.y;
-            v13->mEmitterPosition.z += v13->mVelocity.z + a1->mUnk_2c.z;
-            if (v17 != 0) {
-                v27 = v13->mLife << 0xc;
-                v28 = v3->mStartLifeRate << 0xc;
-                v29 = (v13->mAge << 0xc) - (MUL_FIXED12_ROUNDED(v27, v28) >> 8);
-                if (v29 >= 0 && (v29 >> 0xc) % v3->mInterval == 0) {
-                    SPLEmitter_EmitChildren(v13, a1, &a0->mUnk_14);
+            particle->mAngle += particle->mAngleSpeed;
+            particle->mVelocity.x = particle->mVelocity.x * dragFactor >> 9;
+            particle->mVelocity.y = particle->mVelocity.y * dragFactor >> 9;
+            particle->mVelocity.z = particle->mVelocity.z * dragFactor >> 9;
+            particle->mVelocity.x += accel.x;
+            particle->mVelocity.y += accel.y;
+            particle->mVelocity.z += accel.z;
+            particle->mEmitterPosition.x += particle->mVelocity.x + emtr->mUnk_2c.x;
+            particle->mEmitterPosition.y += particle->mVelocity.y + emtr->mUnk_2c.y;
+            particle->mEmitterPosition.z += particle->mVelocity.z + emtr->mUnk_2c.z;
+            if (hasChildAnim != 0) {
+                life = particle->mLife << 0xc;
+                startRate = childAnim->mStartLifeRate << 0xc;
+                childAge = (particle->mAge << 0xc) - (MUL_FIXED12_ROUNDED(life, startRate) >> 8);
+                if (childAge >= 0 && (childAge >> 0xc) % childAnim->mInterval == 0) {
+                    SPLEmitter_EmitChildren(particle, emtr, &mgr->mUnk_14);
                 }
             }
-            if (a1->mUnk_18->mHeader->mFlags.mFixedPolygonId) {
-                v13->mPolygonId = a0->mPolygonIDFix;
+            if (emtr->mUnk_18->mHeader->mFlags.mFixedPolygonId) {
+                particle->mPolygonId = mgr->mPolygonIDFix;
             } else {
-                v13->mPolygonId = a0->mPolygonIDCurrent;
-                a0->mPolygonIDCurrent++;
-                if (a0->mPolygonIDCurrent > a0->mPolygonIDMax) {
-                    a0->mPolygonIDCurrent = a0->mPolygonIDMin;
+                particle->mPolygonId = mgr->mPolygonIDCurrent;
+                mgr->mPolygonIDCurrent++;
+                if (mgr->mPolygonIDCurrent > mgr->mPolygonIDMax) {
+                    mgr->mPolygonIDCurrent = mgr->mPolygonIDMin;
                 }
             }
-            v13->mAge++;
-            if (v13->mAge > v13->mLife) {
-                SPLList_PushFront(&a0->mUnk_14, SPLList_Erase(&a1->mUnk_08, v13));
+            particle->mAge++;
+            if (particle->mAge > particle->mLife) {
+                SPLList_PushFront(&mgr->mUnk_14, SPLList_Erase(&emtr->mUnk_08, particle));
             }
-            v13 = v20;
-        } while (v13);
+            particle = next;
+        } while (particle);
     }
-    if (b36.mHasChildAnim != 0) {
-        v34 = 0;
-        if (v3->mHasScaleAnim != 0) {
-            b72[v34].mUnk_00 = SPLAnim_ChildScale;
-            b72[v34].mUnk_04 = 0;
-            v34++;
+    if (flags.mHasChildAnim != 0) {
+        childAnimCount = 0;
+        if (childAnim->mHasScaleAnim != 0) {
+            childAnimTable[childAnimCount].mAnimate = SPLAnim_ChildScale;
+            childAnimTable[childAnimCount].mTimeIndex = 0;
+            childAnimCount++;
         }
-        if (v3->mHasAlphaAnim != 0) {
-            b72[v34].mUnk_00 = SPLAnim_ChildAlpha;
-            b72[v34].mUnk_04 = 0;
-            v34++;
+        if (childAnim->mHasAlphaAnim != 0) {
+            childAnimTable[childAnimCount].mAnimate = SPLAnim_ChildAlpha;
+            childAnimTable[childAnimCount].mTimeIndex = 0;
+            childAnimCount++;
         }
-        v36 = a1->mUnk_10.mFront;
-        if (v3->mUseBehaviors == 0) {
-            v6 = 0;
+        child = emtr->mUnk_10.mFront;
+        if (childAnim->mUseBehaviors == 0) {
+            behaviorCount = 0;
         }
-        while (v36) {
-            v40 = v36->mNext;
-            b32[0] = (v36->mAge << 8) / v36->mLife;
-            for (v41 = 0; v41 < v34; v41++) {
-                b72[v41].mUnk_00(v36, v1, b32[0]);
+        while (child) {
+            nextChild = child->mNext;
+            animTime[0] = (child->mAge << 8) / child->mLife;
+            for (childIndex = 0; childIndex < childAnimCount; childIndex++) {
+                childAnimTable[childIndex].mAnimate(child, resource, animTime[0]);
             }
-            b104.z = 0;
-            b104.y = 0;
-            b104.x = 0;
-            if (v3->mFollowEmitter != 0) {
-                v36->mOffset = a1->mUnk_20;
+            accel.z = 0;
+            accel.y = 0;
+            accel.x = 0;
+            if (childAnim->mFollowEmitter != 0) {
+                child->mOffset = emtr->mUnk_20;
             }
-            for (v44 = 0; v44 < v6; v44++) {
-                v1->mBehaviors[v44].mApply(v1->mBehaviors[v44].mData, v36, &b104);
+            for (behaviorIndex = 0; behaviorIndex < behaviorCount; behaviorIndex++) {
+                resource->mBehaviors[behaviorIndex].mApply(resource->mBehaviors[behaviorIndex].mData, child, &accel);
             }
-            v36->mAngle += v36->mAngleSpeed;
-            v36->mVelocity.x = v36->mVelocity.x * v7 >> 9;
-            v36->mVelocity.y = v36->mVelocity.y * v7 >> 9;
-            v36->mVelocity.z = v36->mVelocity.z * v7 >> 9;
-            v36->mVelocity.x += b104.x;
-            v36->mVelocity.y += b104.y;
-            v36->mVelocity.z += b104.z;
-            v36->mEmitterPosition.x += v36->mVelocity.x + a1->mUnk_2c.x;
-            v36->mEmitterPosition.y += v36->mVelocity.y + a1->mUnk_2c.y;
-            v36->mEmitterPosition.z += v36->mVelocity.z + a1->mUnk_2c.z;
-            if (a1->mUnk_18->mHeader->mFlags.mFixedChildPolygonId) {
-                v36->mPolygonId = a0->mPolygonIDFix;
+            child->mAngle += child->mAngleSpeed;
+            child->mVelocity.x = child->mVelocity.x * dragFactor >> 9;
+            child->mVelocity.y = child->mVelocity.y * dragFactor >> 9;
+            child->mVelocity.z = child->mVelocity.z * dragFactor >> 9;
+            child->mVelocity.x += accel.x;
+            child->mVelocity.y += accel.y;
+            child->mVelocity.z += accel.z;
+            child->mEmitterPosition.x += child->mVelocity.x + emtr->mUnk_2c.x;
+            child->mEmitterPosition.y += child->mVelocity.y + emtr->mUnk_2c.y;
+            child->mEmitterPosition.z += child->mVelocity.z + emtr->mUnk_2c.z;
+            if (emtr->mUnk_18->mHeader->mFlags.mFixedChildPolygonId) {
+                child->mPolygonId = mgr->mPolygonIDFix;
             } else {
-                v36->mPolygonId = a0->mPolygonIDCurrent;
-                a0->mPolygonIDCurrent++;
-                if (a0->mPolygonIDCurrent > a0->mPolygonIDMax) {
-                    a0->mPolygonIDCurrent = a0->mPolygonIDMin;
+                child->mPolygonId = mgr->mPolygonIDCurrent;
+                mgr->mPolygonIDCurrent++;
+                if (mgr->mPolygonIDCurrent > mgr->mPolygonIDMax) {
+                    mgr->mPolygonIDCurrent = mgr->mPolygonIDMin;
                 }
             }
-            v36->mAge++;
-            if (v36->mAge > v36->mLife) {
-                SPLList_PushFront(&a0->mUnk_14, SPLList_Erase(&a1->mUnk_10, v36));
+            child->mAge++;
+            if (child->mAge > child->mLife) {
+                SPLList_PushFront(&mgr->mUnk_14, SPLList_Erase(&emtr->mUnk_10, child));
             }
-            v36 = v40;
+            child = nextChild;
         }
     }
-    a1->mUnk_38++;
-    v49 = a1->mUnk_6c;
-    if (v49 == 0) {
+    emtr->mUnk_38++;
+    callback = emtr->mUnk_6c;
+    if (callback == NULL) {
         return;
     }
-    v49(a1);
+    callback(emtr);
 }

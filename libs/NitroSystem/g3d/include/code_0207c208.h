@@ -13,10 +13,10 @@ s32 FreeTexVram_(void);
 s32 AllocTexVram_(void);
 s32 FreePlttVram_(void);
 s32 AllocPlttVram_(void);
-s32 *func_0207c55c(s32 *a0);
+s32 *GetTexVramRegions(s32 *ranges);
 s32 NNS_GfdFreeFrmTexVram(void);
 
-extern s32 (*data_0213cd70)();
-extern s32 (*data_0213cd74)();
-extern s32 (*data_0213cd78)();
-extern s32 (*data_0213cd7c)();
+extern s32 (*NNS_GfdDefaultFuncAllocTexVram)();
+extern s32 (*NNS_GfdDefaultFuncFreeTexVram)();
+extern s32 (*NNS_GfdDefaultFuncAllocPlttVram)();
+extern s32 (*NNS_GfdDefaultFuncFreePlttVram)();

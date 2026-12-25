@@ -4,35 +4,35 @@
 #include "code_02085e88.h"
 
 struct FSFile;
-struct Unk02085e88;
-struct Unk02086528;
-struct Unk02086548H;
-struct Unk02086548Z;
+struct Font;
+struct TextCanvas;
+struct FontFileHeader;
+struct FontFileBlock;
 
-struct Unk02086528 {
-    /* 0 */ u8 *mUnk_00;
-    /* 4 */ u16 mUnk_04;
-    /* 6 */ u16 mUnk_06;
+struct TextCanvas {
+    /* 0 */ u8 *mCharBase;
+    /* 4 */ u16 mWidth;
+    /* 6 */ u16 mHeight;
     /* 8 */ u16 mUnk_08;
     /* a */ u8 pad_0a[0x2];
-    /* c */ struct Unk02085e88 *mUnk_0c;
+    /* c */ struct Font *mFont;
 };
 
-struct Unk02086548H {
+struct FontFileHeader {
     /* 0 */ u8 pad_00[0x8];
-    /* 8 */ u16 mUnk_08;
+    /* 8 */ u16 mBlockCount;
 };
 
-struct Unk02086548Z {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
+struct FontFileBlock {
+    /* 00 */ s32 mTag;
+    /* 04 */ s32 mSize;
+    /* 08 */ s32 mDataOffset;
     union {
-        /* 0c */ s32 mUnk_0c;
+        /* 0c */ s32 mCodeTableOffset;
         /* 0c */ u16 mUnk_0c_u16;
         struct {
-            /* 0c */ u8 mUnk_0c_u8;
-            /* 0d */ u8 mUnk_0d;
+            /* 0c */ u8 mCellWidth;
+            /* 0d */ u8 mCellHeight;
             /* 0e */ u8 mUnk_0e;
             /* 0f */ u8 mUnk_0f;
             /* 10 */ u8 mUnk_10_u8;
@@ -46,13 +46,13 @@ struct Unk02086548Z {
     };
 };
 
-void func_020861e0(struct Unk02085e88 *a0, struct Unk02086528 *a1, s32 a2, s32 a3, u16 a4, s32 a5);
-s32 func_02086374(struct Unk02086528 *a0, s32 a1, s32 a2);
-void func_020863bc(struct Unk02085e88 *a0, struct Unk02086528 *a1, s32 a2, s32 a3, u16 a4, s32 a5);
-s32 func_02086410(struct Unk02085e88 *a0, u32 a1);
-s32 func_020864c4(u32 a0, s32 a1, s32 a2, u16 *a3, u16 a4, u16 a5);
-void func_02086528(struct Unk02086528 *a0, u8 *a1, s32 a2, s32 a3, s32 a4, struct Unk02085e88 *a5);
-void func_02086548(struct Unk02085e88 *a0, struct Unk02086548H *a1);
-s32 func_0208666c();
-s32 func_020866b4();
-s32 func_020866fc(struct FSFile *a0);
+void DrawGlyph(struct Font *font, struct TextCanvas *canvas, s32 x, s32 y, u16 glyph, s32 color);
+s32 GetCanvasRowAddress(struct TextCanvas *canvas, s32 x, s32 y);
+void DrawChar(struct Font *font, struct TextCanvas *canvas, s32 x, s32 y, u16 code, s32 color);
+s32 FindFontGlyphIndex(struct Font *font, u32 code);
+s32 FindGlyphInTable(u32 code, s32 low, s32 high, u16 *codes, u16 firstIndex, u16 fallback);
+void InitTextCanvas(struct TextCanvas *canvas, u8 *charBase, s32 width, s32 height, s32 value08, struct Font *font);
+void InitFont(struct Font *font, struct FontFileHeader *header);
+s32 GetTextStartY();
+s32 GetTextStartX();
+s32 NopFileCommand(struct FSFile *a0);

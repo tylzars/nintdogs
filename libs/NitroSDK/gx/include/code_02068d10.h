@@ -2,9 +2,9 @@
 
 #include "types.h"
 
-s32 func_02068d10(void);
-s32 func_02068d20(void);
-s32 func_02068d30(void);
+s32 GetBgExtPlttVramBanks(void);
+s32 GetObjVramBanks(void);
+s32 GetBgVramBanks(void);
 s32 GX_DisableBankForSubOBJExtPltt(void);
 s32 GX_DisableBankForSubBGExtPltt(void);
 s32 GX_DisableBankForSubOBJ(void);

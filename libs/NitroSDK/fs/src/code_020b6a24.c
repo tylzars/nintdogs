@@ -151,7 +151,7 @@ void func_020b70e0(struct Unk020b8774B *a0, Vec3 *a1, s32 a2) {
     if (v28 < v27) {
         v28 = v27;
     }
-    v29 = func_02068654(v28);
+    v29 = ComputeAtanIdx(v28);
     a0->mUnk_24 = ((s64) v29 * 0x1680000 + 0x80000) >> 20;
     if (v1 == 1) {
         a0->mUnk_24 = data_0213eeb4;
@@ -334,7 +334,7 @@ void func_020b6a24(struct Unk020b8774B *a0, Vec3 *a1, s32 a2, struct ItemObject 
     if (v24 < v23) {
         v24 = v23;
     }
-    v25 = func_02068654(v24);
+    v25 = ComputeAtanIdx(v24);
     a0->mUnk_24 = ((s64) v25 * 0x1680000 + 0x80000) >> 20;
     if (v1 == 1 && a3 == 0) {
         a0->mUnk_24 = data_0213eeb4;

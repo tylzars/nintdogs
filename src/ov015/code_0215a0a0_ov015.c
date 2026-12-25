@@ -335,10 +335,10 @@ void UpdateFieldViewer(void) {
         originPtr->x = 0;
         originPtr->y = 0;
         originPtr->z = 0;
-        func_02081130(effects);
+        DeleteAllEmitters(effects);
         emitter = SPLManager_CreateEmitter(effects, gFieldViewerEffectId, &origin);
         if (emitter != NULL) {
-            func_02081118(effects, emitter);
+            EmitParticlesFromFreeList(effects, emitter);
         }
     }
     UpdateEffects();

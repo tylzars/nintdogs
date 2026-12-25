@@ -1,17 +1,17 @@
     .text
-    .extern data_021540cc
+    .extern OSi_DebuggerHandler
     .extern OSi_GetAndDisplayContext
     .arm
 
 
 // Exception handler (InitException stores its address in a word of main RAM): calls the handler in
-// data_021540cc first when one is set, saves r0-r3, sp and lr just below the start of main RAM and runs on that
+// OSi_DebuggerHandler first when one is set, saves r0-r3, sp and lr just below the start of main RAM and runs on that
 // stack, calls OSi_GetAndDisplayContext (save the context, call the user callback) when in abort or undefined mode,
 // then stops in an endless loop.
     .global OSi_ExceptionHandler
     .type OSi_ExceptionHandler, @function
 OSi_ExceptionHandler:
-    // a handler in data_021540cc: call it first (lr = the next instruction)
+    // a handler in OSi_DebuggerHandler: call it first (lr = the next instruction)
     ldr ip, OSi_ExceptionHandler_first_handler
     ldr ip, [ip]
     cmp ip, #0
@@ -38,7 +38,7 @@ OSi_ExceptionHandler_check_undefined:
     bne OSi_ExceptionHandler_stop
     bl OSi_GetAndDisplayContext
 OSi_ExceptionHandler_stop:
-    // no handler in data_021540cc: loop here forever
+    // no handler in OSi_DebuggerHandler: loop here forever
     ldr ip, OSi_ExceptionHandler_first_handler
     ldr ip, [ip]
     cmp ip, #0
@@ -54,7 +54,7 @@ OSi_ExceptionHandler_hang_with_handler:
     bx lr
 OSi_ExceptionHandler_first_handler:
     // the handler called before anything else (0: none)
-    .word data_021540cc
+    .word OSi_DebuggerHandler
 OSi_ExceptionHandler_save_area_top:
     // the saved registers go just below this address
     .word 0x02000000

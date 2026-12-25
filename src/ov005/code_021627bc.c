@@ -222,8 +222,8 @@ struct Unkov005_02165fa4 *func_ov005_02162d60(s32 *a0) {
     ArchiveUnload(v7);
     gBath->mUnk_84 = func_020caa6c(a0, 0x88, gBath->mUnk_7c);
     func_020ca4f4(&gBath->mUnk_00, &gBath->mUnk_84->mNode);
-    func_020782bc(gBath->mUnk_84->mModel->mUnk_04.mResMdl, 1, 0x1f0000);
-    func_020782bc(gBath->mUnk_84->mModel->mUnk_04.mResMdl, 1, 0x3f000000);
+    SetAllMaterialPolyAttrMaskBits(gBath->mUnk_84->mModel->mUnk_04.mResMdl, 1, 0x1f0000);
+    SetAllMaterialPolyAttrMaskBits(gBath->mUnk_84->mModel->mUnk_04.mResMdl, 1, 0x3f000000);
     func_020ca944(gBath->mUnk_84, a0, 1);
     v11 = gBath->mUnk_84->mNsbtaAnims;
     SetMatAnim(v11, gBath->mUnk_80);

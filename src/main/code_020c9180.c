@@ -171,8 +171,8 @@ struct G3dManager *InitG3dManager(NNSFndHeapHandle heap) {
     NNS_G3dGeSetBuffer((s32 *) gGeBuffer);
     gG3dManager->mModelResList = func_020ca484(heap);
     gG3dManager->mPolygonIdRanges = NULL;
-    NNS_GfdInitFrmTexVramManager((u16) ((u32) func_02068bb4() >> 0x11), 1);
-    func_0207c55c(&gG3dManager->mTexVramRanges);
+    NNS_GfdInitFrmTexVramManager((u16) ((u32) GetTexVramSize() >> 0x11), 1);
+    GetTexVramRegions(&gG3dManager->mTexVramRanges);
     NNS_GfdInitFrmPlttVramManager(GX_GetSizeOfTexPltt(), 1);
     NNS_GfdGetFrmPlttVramState(gG3dManager->mPlttVramRange);
     gG3dManager->mColAModel = NULL;

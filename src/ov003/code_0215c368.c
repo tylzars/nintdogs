@@ -14,8 +14,8 @@ static inline void func_ov003_0215cf28_inline(struct DogObject *a0, s32 a1) {
     func_020264e4(a0);
     func_02025594(a0);
     RequestDogActionCamera(a0, a1);
-    func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0xf, gDogEmitter15Callbacks[a0->mDogIndex]);
-    func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x10, gDogEmitter16Callbacks[a0->mDogIndex]);
+    CreateEmitterAtOrigin(gEffects ? gEffects->mUnk_00 : 0, 0xf, gDogEmitter15Callbacks[a0->mDogIndex]);
+    CreateEmitterAtOrigin(gEffects ? gEffects->mUnk_00 : 0, 0x10, gDogEmitter16Callbacks[a0->mDogIndex]);
     PlayJingleAndLowerMusic(0x1e, 0x7f);
     ClearDogTrickCandidate(a0);
 }

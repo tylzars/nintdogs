@@ -27,7 +27,7 @@ void CARDi_ReadRomSyncCore(CARDiCommon *taskCommon) {
     if (ReadFromCache(v1) != 0) {
         v1->mReadFunc(v1);
     }
-    func_02066270();
+    FinishCardRomRead();
 }
 
 void CARDi_ReadRom(u32 dma, u32 src, u8 *dst, u32 len, void (*callback)(void *), void *callbackArg, s32 isAsync) {
@@ -85,133 +85,135 @@ void CARD_Init(void) {
     v1->mDst = (u8 *) v1->mLen;
     v1->mSrc = (u32) v1->mDst;
     v1->mDma = -1;
-    v1->mCallback = 0;
-    v1->mCallbackArg = 0;
+    v1->mCallback = NULL;
+    v1->mCallbackArg = NULL;
     data_0214f200 = 0;
     CARDi_InitCommon();
     gCardRomStat.mReadFunc = ReadCard;
     CARD_InitPulledOutCallback();
 }
 
-void func_02065c50(CARDiCommon *a0) {
-    void (*v1)(void *a);
-    void *v2;
-    s32 v3;
+void FinishCardTask(CARDiCommon *common) {
+    void (*callback)(void *a);
+    void *callbackArg;
+    s32 enabled;
 
-    v1 = a0->mCallback;
-    v2 = a0->mCallbackArg;
-    v3 = OS_DisableInterrupts();
-    a0->mFlag &= ~(ACCESS_FLAG_BUSY | ACCESS_FLAG_TASK_PENDING);
-    WakeupThread(&a0->mBusyQ);
-    if ((a0->mFlag & ACCESS_FLAG_WAKE_WORKER) != 0) {
-        OS_WakeupThreadDirect(&a0->mThread);
+    callback = common->mCallback;
+    callbackArg = common->mCallbackArg;
+    enabled = OS_DisableInterrupts();
+    common->mFlag &= ~(ACCESS_FLAG_BUSY | ACCESS_FLAG_TASK_PENDING);
+    WakeupThread(&common->mBusyQ);
+    if ((common->mFlag & ACCESS_FLAG_WAKE_WORKER) != 0) {
+        OS_WakeupThreadDirect(&common->mThread);
     }
-    OS_RestoreInterrupts(v3);
-    if (v1 == 0) {
+    OS_RestoreInterrupts(enabled);
+    if (callback == NULL) {
         return;
     }
-    v1(v2);
+    callback(callbackArg);
 }
 
-void func_02065b94(CARDiCommon *a0) {
-    u32 v2;
-    u8 *v1;
-    volatile CARDiCommon *v3 = a0;
+// Reads the backup memory into the destination, 0x100 bytes at a time.
+void ReadBackupTask(CARDiCommon *common) {
+    u32 len;
+    u8 *buf;
+    volatile CARDiCommon *volCommon = common;
 
-    v1 = a0->mBackupCachePageBuf;
+    buf = common->mBackupCachePageBuf;
     do {
-        v2 = v3->mLen;
-        if (v2 > 0x100) {
-            v2 = 0x100;
+        len = volCommon->mLen;
+        if (len > 0x100) {
+            len = 0x100;
         }
-        DC_InvalidateRange(v1, 0x100);
-        a0->mCmd->mUnk_0c = (u8 *) v3->mSrc;
-        a0->mCmd->mUnk_10 = v1;
-        a0->mCmd->mLength = v2;
-        if (CARDi_Request(a0, 6, 1) == 0) {
+        DC_InvalidateRange(buf, 0x100);
+        common->mCmd->mUnk_0c = (u8 *) volCommon->mSrc;
+        common->mCmd->mUnk_10 = buf;
+        common->mCmd->mLength = len;
+        if (CARDi_Request(common, 6, 1) == 0) {
             break;
         }
-        MI_CpuCopy8(v1, v3->mDst, v2);
-        v3->mSrc = v3->mSrc + v2;
-        v3->mDst = v3->mDst + v2;
-        v3->mLen = v3->mLen - v2;
-    } while (v3->mLen != 0);
-    func_02065c50(a0);
+        MI_CpuCopy8(buf, volCommon->mDst, len);
+        volCommon->mSrc = volCommon->mSrc + len;
+        volCommon->mDst = volCommon->mDst + len;
+        volCommon->mLen = volCommon->mLen - len;
+    } while (volCommon->mLen != 0);
+    FinishCardTask(common);
 }
 
-void func_02065ab4(CARDiCommon *a0) {
-    u32 v2;
-    u8 *v1;
-    volatile CARDiCommon *v3 = a0;
+// Writes the backup memory, 0x100 bytes at a time.
+void WriteBackupTask(CARDiCommon *common) {
+    u32 len;
+    u8 *buf;
+    volatile CARDiCommon *volCommon = common;
 
-    v1 = a0->mBackupCachePageBuf;
+    buf = common->mBackupCachePageBuf;
     do {
-        v2 = v3->mLen;
-        if (v2 > 0x100) {
-            v2 = 0x100;
+        len = volCommon->mLen;
+        if (len > 0x100) {
+            len = 0x100;
         }
-        MI_CpuCopy8((u8 *) v3->mSrc, v1, v2);
-        func_0208022c(v1, v2);
+        MI_CpuCopy8((u8 *) volCommon->mSrc, buf, len);
+        func_0208022c(buf, len);
         DC_WaitWriteBufferEmpty();
-        a0->mCmd->mUnk_0c = v1;
-        a0->mCmd->mUnk_10 = v3->mDst;
-        a0->mCmd->mLength = v2;
-        if (CARDi_Request(a0, 7, 0xa) == 0 || CARDi_Request(a0, 9, 1) == 0) {
+        common->mCmd->mUnk_0c = buf;
+        common->mCmd->mUnk_10 = volCommon->mDst;
+        common->mCmd->mLength = len;
+        if (CARDi_Request(common, 7, 0xa) == 0 || CARDi_Request(common, 9, 1) == 0) {
             break;
         }
-        v3->mSrc += v2;
-        v3->mDst += v2;
-        v3->mLen -= v2;
-    } while (v3->mLen != 0);
-    func_02065c50(a0);
+        volCommon->mSrc += len;
+        volCommon->mDst += len;
+        volCommon->mLen -= len;
+    } while (volCommon->mLen != 0);
+    FinishCardTask(common);
 }
 
-s32 func_020659e4(s32 a0, void *a1, s32 a2, void (*a3)(void *), void *a4, s32 a5) {
-    CARDiCommon *const v1 = &gAccessState;
-    u32 v2;
+BOOL ReadBackup(s32 src, void *dst, s32 len, void (*callback)(void *), void *callbackArg, s32 isAsync) {
+    CARDiCommon *const common = &gAccessState;
+    u32 enabled;
 
-    v2 = OS_DisableInterrupts();
-    while ((v1->mFlag & ACCESS_FLAG_BUSY) != 0) {
-        SleepThread(&v1->mBusyQ);
+    enabled = OS_DisableInterrupts();
+    while ((common->mFlag & ACCESS_FLAG_BUSY) != 0) {
+        SleepThread(&common->mBusyQ);
     }
-    v1->mFlag |= ACCESS_FLAG_BUSY;
-    OS_RestoreInterrupts(v2);
-    v1->mSrc = a0;
-    v1->mDst = a1;
-    v1->mLen = a2;
-    v1->mCallback = a3;
-    v1->mCallbackArg = a4;
-    if (a5 != 0) {
-        CARDi_SetTask(func_02065b94);
-        return 1;
+    common->mFlag |= ACCESS_FLAG_BUSY;
+    OS_RestoreInterrupts(enabled);
+    common->mSrc = src;
+    common->mDst = dst;
+    common->mLen = len;
+    common->mCallback = callback;
+    common->mCallbackArg = callbackArg;
+    if (isAsync != 0) {
+        CARDi_SetTask(ReadBackupTask);
+        return TRUE;
     }
     gAccessState.mCurTh = gThreadSystem.mCurrent;
-    func_02065b94(v1);
-    return v1->mCmd->mResult == 0;
+    ReadBackupTask(common);
+    return common->mCmd->mResult == 0;
 }
 
-s32 func_02065914(s32 a0, s32 a1, s32 a2, void (*a3)(void *), void *a4, s32 a5) {
-    CARDiCommon *const v1 = &gAccessState;
-    u32 v2;
+BOOL WriteBackup(s32 dst, s32 src, s32 len, void (*callback)(void *), void *callbackArg, s32 isAsync) {
+    CARDiCommon *const common = &gAccessState;
+    u32 enabled;
 
-    v2 = OS_DisableInterrupts();
-    while ((v1->mFlag & ACCESS_FLAG_BUSY) != 0) {
-        SleepThread(&v1->mBusyQ);
+    enabled = OS_DisableInterrupts();
+    while ((common->mFlag & ACCESS_FLAG_BUSY) != 0) {
+        SleepThread(&common->mBusyQ);
     }
-    v1->mFlag |= ACCESS_FLAG_BUSY;
-    OS_RestoreInterrupts(v2);
-    v1->mSrc = a1;
-    v1->mDst = (u8 *) a0;
-    v1->mLen = a2;
-    v1->mCallback = a3;
-    v1->mCallbackArg = a4;
-    if (a5 != 0) {
-        CARDi_SetTask(func_02065ab4);
-        return 1;
+    common->mFlag |= ACCESS_FLAG_BUSY;
+    OS_RestoreInterrupts(enabled);
+    common->mSrc = src;
+    common->mDst = (u8 *) dst;
+    common->mLen = len;
+    common->mCallback = callback;
+    common->mCallbackArg = callbackArg;
+    if (isAsync != 0) {
+        CARDi_SetTask(WriteBackupTask);
+        return TRUE;
     }
     gAccessState.mCurTh = gThreadSystem.mCurrent;
-    func_02065ab4(v1);
-    return v1->mCmd->mResult == 0;
+    WriteBackupTask(common);
+    return common->mCmd->mResult == 0;
 }
 
 s32 CARD_IdentifyBackup(s32 type) {
@@ -226,15 +228,15 @@ s32 CARD_IdentifyBackup(s32 type) {
     v1->mFlag |= ACCESS_FLAG_BUSY;
     OS_RestoreInterrupts(v2);
     CARDi_IdentifyBackupCore(type);
-    v1->mCallback = 0;
-    v1->mCallbackArg = 0;
+    v1->mCallback = NULL;
+    v1->mCallbackArg = NULL;
     gAccessState.mCurTh = gThreadSystem.mCurrent;
     CARDi_Request(v1, 2, 1);
-    v1->mCmd->mUnk_0c = 0;
+    v1->mCmd->mUnk_0c = NULL;
     v1->mCmd->mUnk_10 = v1->mBackupCachePageBuf;
     v1->mCmd->mLength = 1;
     CARDi_Request(v1, 6, 1);
-    func_02065c50(v1);
+    FinishCardTask(v1);
     return v1->mCmd->mResult == 0;
 }
 
@@ -335,7 +337,7 @@ void CARDi_TaskThread(void *arg) {
                 break;
             }
             v1->mCurTh = &v1->mThread;
-            SleepThread(0);
+            SleepThread(NULL);
         }
         OS_RestoreInterrupts(v2);
         v1->mTaskFunc(v1);

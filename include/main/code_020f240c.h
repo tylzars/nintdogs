@@ -9,8 +9,8 @@ struct TextBox;
 struct LayoutEntrySize;
 struct ObjShapeSize;
 struct TextBoxPool;
-struct Unk02085e88;
-struct Unk02086528;
+struct Font;
+struct TextCanvas;
 
 struct LayoutEntrySize {
     /* 0 */ u8 mWidth;

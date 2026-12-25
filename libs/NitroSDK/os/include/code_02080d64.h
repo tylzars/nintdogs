@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-u64 func_02080d64(void);
+u64 GetClockOffset(void);

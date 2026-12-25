@@ -10,7 +10,7 @@
 
 struct HeapCall;
 struct StartupMemory;
-struct Unk021540d0;
+struct ExceptionContext;
 struct KeyState;
 
 struct HeapCall {
@@ -72,7 +72,7 @@ NNSFndHeapHandle GetArenaHeap(void);
 void RunRootHeapCall(void (*func)());
 void InitStartup(void);
 void GetArenaLoHiNop(void);
-void RunExceptionScreen(struct Unk021540d0 *context);
+void RunExceptionScreen(struct ExceptionContext *context);
 void InitStartupLibraries(void);
 
 struct Bg23Cnt;
@@ -245,7 +245,7 @@ struct Unk02006cb4 {
 };
 
 struct Unk0207e314 {
-    /* 0 */ const struct Unk021292fc *mUnk_00;
+    /* 0 */ const struct HeapAllocatorFuncs *mUnk_00;
     /* 4 */ NNSFndHeapHandle mUnk_04;
     /* 8 */ s32 mUnk_08;
     /* c */ s32 mUnk_0c;
@@ -402,7 +402,7 @@ struct ObjTextBoxData {
     /* 008 */ s32 mObjCount;
     /* 00c */ s32 mTileCount;
     /* 010 */ struct Unk020f240cY *mObjs;
-    /* 014 */ struct Unk02086528 mCanvases[16];
+    /* 014 */ struct TextCanvas mCanvases[16];
     /* 114 */ s32 mObjX[16];
     /* 154 */ s32 mObjY[17];
     /* 198 */ s32 mVramBase;

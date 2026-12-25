@@ -308,7 +308,7 @@ void func_020c1028(Unk0206dc00E *a0) {
             if (a0->mUnk_08 != 0) {
                 return;
             }
-            if (func_020bee78() != 0 && func_02080f80(data_02156ec0->mUnk_80[v2], 0x400058, 0) == 0) {
+            if (func_020bee78() != 0 && ReadBlockForGgid(data_02156ec0->mUnk_80[v2], 0x400058, 0) == 0) {
                 data_02156ec0->mUnk_130++;
                 if (data_02156ec0->mUnk_130 >= data_02156ec0->mUnk_12e) {
                     data_02156ec0->mUnk_04 = 2;

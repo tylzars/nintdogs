@@ -82,8 +82,8 @@ void InitObjTextBox(struct TextBox *box, Unk02085d14 *cells, struct CellLayout *
             parts->mObjY[i] = objY;
             objTiles = (objWidth >> 3) * (objHeight >> 3);
             if (objTiles != 0 && objTiles <= 0x40) {
-                func_02086528((struct Unk02086528 *) ((u8 *) partsAlias->mCanvases + i * 0x10),
-                              gTextBoxPool->mUnk_6b18.mUnk_830, objWidth, objHeight, 0, 0);
+                InitTextCanvas((struct TextCanvas *) ((u8 *) partsAlias->mCanvases + i * 0x10),
+                               gTextBoxPool->mUnk_6b18.mUnk_830, objWidth, objHeight, 0, 0);
                 gTextBoxPool->mUnk_6b18.mUnk_830 += (objTiles << 5);
             }
             objX += objWidth;

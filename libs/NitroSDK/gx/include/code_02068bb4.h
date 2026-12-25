@@ -2,6 +2,6 @@
 
 #include "types.h"
 
-s32 func_02068bb4(void);
-s32 func_02068bcc(void);
-s32 func_02068be4(void);
+s32 GetTexVramSize(void);
+s32 GetObjExtPlttVramSize(void);
+s32 GetBgExtPlttVramSize(void);

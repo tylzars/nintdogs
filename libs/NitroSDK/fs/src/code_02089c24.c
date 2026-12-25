@@ -244,7 +244,7 @@ void SetRecordModulation(s32 penDelta) {
         depth = 0xff;
     }
     func_02070d1c(&work->mUnk_00, 0xffff, speed);
-    func_02070d4c(&work->mUnk_00, 0xffff, depth);
+    SetSndTrackParam1a(&work->mUnk_00, 0xffff, depth);
 }
 
 s32 GetRecordLength(s32 kind) {

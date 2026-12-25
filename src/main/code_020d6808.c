@@ -111,7 +111,7 @@ void CompareOwnerMacCallback(void) {
     struct Unk020cd6bc *ownerStatus;
     u8 macAddress[8];
 
-    clockValue = func_02080d64();
+    clockValue = GetClockOffset();
     OS_GetMacAddress(macAddress);
     ownerStatus = &func_020ce5fc()->mUnk_00;
     func_020ce618();

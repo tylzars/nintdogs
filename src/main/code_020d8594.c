@@ -1882,12 +1882,12 @@ void CreateFieldModels(NNSFndHeapHandle heap, struct GroupNode *parent) {
     if (model != NULL) {
         modelObject = func_020caa6c(heap, 0x90, model);
         if (gField->mUnk_06 == 0x1f) {
-            func_020782bc(modelObject->mUnk_00.mModel->mUnk_04.mResMdl, 1, 0x3f000000);
-            func_020782bc(modelObject->mUnk_00.mModel->mUnk_04.mResMdl, 1, 0x1f0000);
+            SetAllMaterialPolyAttrMaskBits(modelObject->mUnk_00.mModel->mUnk_04.mResMdl, 1, 0x3f000000);
+            SetAllMaterialPolyAttrMaskBits(modelObject->mUnk_00.mModel->mUnk_04.mResMdl, 1, 0x1f0000);
         }
         InitHeapAllocator(allocator, heap, 4);
         modelObject->mUnk_88 = 1;
-        modelObject->mUnk_8c = func_02077f1c(allocator, modelObject->mUnk_00.mModel->mUnk_04.mResMdl);
+        modelObject->mUnk_8c = AllocMatRecordBuffer(allocator, modelObject->mUnk_00.mModel->mUnk_04.mResMdl);
         modelObject->mUnk_00.mModel->mUnk_04.mRecMatAnm = modelObject->mUnk_8c;
         if (gField->mUnk_20 != NULL) {
             func_020ca9b8(&modelObject->mUnk_00, heap, 1);

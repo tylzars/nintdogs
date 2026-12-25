@@ -25,14 +25,14 @@ s32 CARD_GetResultCode(void) {
     return gAccessState.mCmd->mResult;
 }
 
-s32 func_02065194(s32 a0) {
-    CARDiCommon *const v1 = &gAccessState;
-    u32 v2 = OS_DisableInterrupts();
-    s32 v3;
+s32 SetCardThreadPriority(s32 priority) {
+    CARDiCommon *const common = &gAccessState;
+    u32 enabled = OS_DisableInterrupts();
+    s32 oldPriority;
 
-    v3 = v1->mPriority;
-    v1->mPriority = a0;
-    SetThreadPriority(&v1->mThread, v1->mPriority);
-    OS_RestoreInterrupts(v2);
-    return v3;
+    oldPriority = common->mPriority;
+    common->mPriority = priority;
+    SetThreadPriority(&common->mThread, common->mPriority);
+    OS_RestoreInterrupts(enabled);
+    return oldPriority;
 }

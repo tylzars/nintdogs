@@ -34,7 +34,7 @@ static inline void func_0210de64_inline(struct ItemObject *a0, s32 a1, void (*a2
     gBubbleBurstPos.mPos = a0->mMotion.mPos;
     gBubbleBurstScale = v1->mSize >> 5;
     v2 = gEffects ? gEffects->mUnk_00 : 0;
-    func_02081208(v2, a1, a2);
+    CreateEmitterAtOrigin(v2, a1, a2);
     v1->mPresent = 0;
 }
 

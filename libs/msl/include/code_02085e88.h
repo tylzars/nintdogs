@@ -2,57 +2,57 @@
 
 #include "types.h"
 
-struct Unk02085e88;
-struct Unk02085eb0;
-struct Unk020861a4Z;
-struct Unk02086528;
-struct Unk02086410;
+struct Font;
+struct CharWidths;
+struct TextAnchor;
+struct TextCanvas;
+struct CodeRange;
 
-struct Unk02085e88 {
-    /* 00 */ void *mUnk_00;
-    /* 04 */ u16 *mUnk_04;
-    /* 08 */ struct Unk02086410 *mUnk_08;
-    /* 0c */ struct Unk02085eb0 *mUnk_0c;
+struct Font {
+    /* 00 */ void *mGlyphData;
+    /* 04 */ u16 *mCodeTable;
+    /* 08 */ struct CodeRange *mCodeRanges;
+    /* 0c */ struct CharWidths *mCharWidths;
     /* 10 */ u16 mUnk_10;
-    /* 12 */ u16 mUnk_12;
-    /* 14 */ s16 mUnk_14;
-    /* 16 */ u8 mUnk_16;
-    /* 17 */ u8 mUnk_17;
-    /* 18 */ u16 mUnk_18;
-    /* 1a */ u16 mUnk_1a;
+    /* 12 */ u16 mFallbackIndex;
+    /* 14 */ s16 mGlyphStride;
+    /* 16 */ u8 mCellWidth;
+    /* 17 */ u8 mCellHeight;
+    /* 18 */ u16 mCodeCount;
+    /* 1a */ u16 mRangeCount;
     /* 1c */ u8 mUnk_1c;
     /* 1d */ u8 mUnk_1d;
     /* 1e */ u8 mUnk_1e;
     /* 1f */ u8 mUnk_1f;
 };
 
-struct Unk02085eb0 {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 mUnk_01;
+struct CharWidths {
+    /* 0 */ u8 mLeftOffset;
+    /* 1 */ u8 mWidth;
 };
 
-struct Unk020861a4Z {
+struct TextAnchor {
     union {
-        /* 0 */ u16 mUnk_00;
+        /* 0 */ u16 mValue;
         struct {
-            /* 0 */ s16 mUnk_00_0 : 12;
-            /* 0 */ u16 mUnk_00_12 : 2;
-            /* 0 */ u16 mUnk_00_14 : 2;
+            /* 0 */ s16 mPosition : 12;
+            /* 0 */ u16 mBlockAlign : 2;
+            /* 0 */ u16 mLineAlign : 2;
         };
     };
 };
 
-struct Unk02086410 {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
+struct CodeRange {
+    /* 0 */ u16 mFirst;
+    /* 2 */ u16 mLast;
 };
 
-s32 func_02085e88(struct Unk02085e88 *a0, s32 a1);
-s32 func_02085eb0(struct Unk02085e88 *a0, s32 a1);
-s32 func_02085ecc(struct Unk02085e88 *a0, u16 *a1, s32 a2);
-s32 func_02085ef8(struct Unk02085e88 *a0, u16 *a1, s32 a2);
-u16 *func_02085f54(struct Unk02085e88 *a0, u16 *a1, s32 *a2, s32 a3);
-s32 func_02085fe4(struct Unk02085e88 *a0, s32 a1);
-void func_02086004(struct Unk02085e88 *a0, struct Unk02086528 *a1, struct Unk020861a4Z a2, struct Unk020861a4Z a3,
-                   s32 a4, s32 a5, u16 *a6, s32 a7);
-s32 func_020861a4();
+BOOL SetFallbackChar(struct Font *font, s32 code);
+s32 GetCharLeftOffset(struct Font *font, s32 code);
+s32 ComputeTextBlockHeight(struct Font *font, u16 *str, s32 lineSpacing);
+s32 ComputeTextBlockWidth(struct Font *font, u16 *str, s32 spacing);
+u16 *ComputeTextLineWidth(struct Font *font, u16 *str, s32 *outWidth, s32 spacing);
+s32 GetCharWidth(struct Font *font, s32 code);
+void func_02086004(struct Font *a0, struct TextCanvas *a1, struct TextAnchor a2, struct TextAnchor a3, s32 a4, s32 a5,
+                   u16 *a6, s32 a7);
+s32 GetLineAlignOffset();

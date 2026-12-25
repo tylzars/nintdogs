@@ -5,6 +5,6 @@
 
 struct Unk0214cf5cB;
 
-void func_02073968(struct Unk0214cf5cB *a0);
-s32 func_02073978(NNSG2dBinaryFileHeader *a0, struct Unk0214cf5cB **a1);
-void func_020739c8(struct Unk0214cf5cB *a0);
+void NNS_G2dUnpackNCG(struct Unk0214cf5cB *data);
+BOOL GetUnpackedCharData(NNSG2dBinaryFileHeader *file, struct Unk0214cf5cB **data);
+void NNS_G2dUnpackBGNCG(struct Unk0214cf5cB *data);

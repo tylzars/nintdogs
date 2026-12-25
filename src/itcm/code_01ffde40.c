@@ -226,15 +226,15 @@ void DrawModelObject(void *node) {
             NNS_G3dGlbSetBaseTrans(scratch);
             NNS_G3dGlbPolygonAttr(15, 0, 2, object->mPolygonId, object->mAlpha, 0);
             if (!(object->mModelFlags & 0x10)) {
-                func_020749f8();
+                WriteG3dCamera();
             } else {
-                func_02074910();
+                WriteG3dCameraWithBase();
             }
             NNS_G3dDraw(&object->mModel->mUnk_04);
         } else {
             scratch = object->mModel->mUnk_04.mResMdl;
             if (NNS_G3dGlb.mFlag & 1) {
-                func_020749f8();
+                WriteG3dCamera();
             }
             modelMtx = object->mModelMtx;
             SetMtxTranslation_inline(&modelMtx, object->mPos.x, object->mPos.y, object->mPos.z);

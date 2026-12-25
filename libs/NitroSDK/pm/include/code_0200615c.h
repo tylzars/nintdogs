@@ -57,7 +57,7 @@ struct OamEntry {
 };
 
 struct Unk02007344 {
-    /* 00 */ struct Unk02086528 mUnk_00;
+    /* 00 */ struct TextCanvas mUnk_00;
     /* 10 */ u32 mUnk_10;
 };
 

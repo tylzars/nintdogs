@@ -2,24 +2,24 @@
 #include "code_02065194.h"
 #include "dma_transfer_start_and_card_reboot.h"
 
-static inline void func_0206c6d8_inline(s32 a0) {
-    vu32 *v1 = (vu32 *) 0x40000b0 + (a0 * 3 + 2);
+static inline void WaitDmaIdle(s32 dmaNo) {
+    vu32 *dmaCnt = (vu32 *) 0x40000b0 + (dmaNo * 3 + 2);
 
-    while ((*v1 & 0x80000000) != 0) {
+    while ((*dmaCnt & 0x80000000) != 0) {
     }
 }
 
-void func_0206c6d8(s32 a0, void *a1, s32 a2, u32 a3) {
-    s32 v1;
+void RunDmaFill16(s32 dmaNo, void *dest, s32 data, u32 size) {
+    s32 enabled;
 
-    if (a3 == 0) {
+    if (size == 0) {
         return;
     }
-    func_0206c6d8_inline(a0);
-    v1 = OS_DisableInterrupts();
-    ((vu32 *) 0x40000e0)[a0] = a2;
-    StartDmaTransferAndChannel0DummyWithoutIrqDisable(a0, (u32) (&((vu32 *) 0x40000e0)[a0]), (u32) a1,
-                                                      (a3 >> 1) | 0x81000000);
-    OS_RestoreInterrupts(v1);
-    func_0206c6d8_inline(a0);
+    WaitDmaIdle(dmaNo);
+    enabled = OS_DisableInterrupts();
+    ((vu32 *) 0x40000e0)[dmaNo] = data;
+    StartDmaTransferAndChannel0DummyWithoutIrqDisable(dmaNo, (u32) (&((vu32 *) 0x40000e0)[dmaNo]), (u32) dest,
+                                                      (size >> 1) | 0x81000000);
+    OS_RestoreInterrupts(enabled);
+    WaitDmaIdle(dmaNo);
 }

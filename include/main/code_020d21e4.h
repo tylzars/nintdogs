@@ -11,7 +11,7 @@ struct Unk020d2394Y;
 struct DogSaveData;
 struct SaveEntry;
 struct OverlayEntry;
-struct Unk02085e88;
+struct Font;
 
 struct OwnerProfile {
     union {
@@ -77,7 +77,7 @@ extern s32 gLoadedOverlayIndex;
 extern char *gFontNarcPaths[2];
 extern char *gFontArchiveNames[2];
 extern char *gFontStems[2];
-extern struct Unk02085e88 *gFont;
+extern struct Font *gFont;
 extern s32 gIsSleeping;
 
 void InitOwnerProfile(struct OwnerProfile *profile);

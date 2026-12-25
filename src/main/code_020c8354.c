@@ -42,8 +42,8 @@
 char *data_02141080[4] = {"IF0", "IF1", "IF2", "IF3"};
 
 void func_020c8aa0(struct Unk02159e0c *a0) {
-    a0->mUnk_268 = data_0213cd70(0x5000, 0, 0);
-    a0->mUnk_270 = data_0213cd78(0xc00, 0, 0);
+    a0->mUnk_268 = NNS_GfdDefaultFuncAllocTexVram(0x5000, 0, 0);
+    a0->mUnk_270 = NNS_GfdDefaultFuncAllocPlttVram(0xc00, 0, 0);
 }
 
 void func_020c8a88(struct Unk02159e0c *a0, struct DogObject *a1) {

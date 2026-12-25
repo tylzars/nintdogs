@@ -135,8 +135,8 @@ void func_02114d44(void) {
     s32 v1;
 
     for (v1 = 0; v1 < 3; v1++) {
-        gDogAcce->mTexKeys[v1] = data_0213cd70(0x800, 0, 0);
-        gDogAcce->mPlttKeys[v1] = data_0213cd78(0x400, 0, 0);
+        gDogAcce->mTexKeys[v1] = NNS_GfdDefaultFuncAllocTexVram(0x800, 0, 0);
+        gDogAcce->mPlttKeys[v1] = NNS_GfdDefaultFuncAllocPlttVram(0x400, 0, 0);
     }
     gDogAcce->mIsVramAllocated = 1;
 }

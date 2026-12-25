@@ -102,10 +102,10 @@ void InitRecordItem(struct ItemObject *item, NNSFndHeapHandle heap, s32 discKind
     player->mBarScreenMapFile = ArchiveFileGetAddress(path);
     snprintf(path, 0x40, "%s:bg_record_base.NSCR", item->mArcName);
     player->mBaseScreenMapFile = ArchiveFileGetAddress(path);
-    func_020739e8(player->mObjPaletteFile, &player->mObjPalette);
-    func_02073978(player->mCharsFile, &player->mChars);
-    func_02073978(player->mBaseCharsFile, &player->mBaseChars);
-    func_020739e8(player->mPaletteFile, &player->mPalette);
+    GetUnpackedPaletteData(player->mObjPaletteFile, &player->mObjPalette);
+    GetUnpackedCharData(player->mCharsFile, &player->mChars);
+    GetUnpackedCharData(player->mBaseCharsFile, &player->mBaseChars);
+    GetUnpackedPaletteData(player->mPaletteFile, &player->mPalette);
     NNS_G2dGetUnpackedScreenData(player->mScreenMapFile, &player->mScreenMap);
     NNS_G2dGetUnpackedScreenData(player->mBarScreenMapFile, &player->mBarScreenMap);
     NNS_G2dGetUnpackedScreenData(player->mBaseScreenMapFile, &player->mBaseScreenMap);

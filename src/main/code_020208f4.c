@@ -4192,7 +4192,7 @@ void UpdateDogStats(struct DogObject *dog) {
             return;
         }
         dogIndex = dog->mDogIndex;
-        func_02081208(GetDogStatsEffects(), 0x33, gDogEmitter51Callbacks[dogIndex]);
+        CreateEmitterAtOrigin(GetDogStatsEffects(), 0x33, gDogEmitter51Callbacks[dogIndex]);
         return;
     }
     dog->mCounters.mUnk_0a = (stat7Level + 1) * 0x28 + PickRandomBelow_inline(0xd);
@@ -15126,16 +15126,22 @@ void StartDogPetEffect(void *object, s32 dogIndex, s32 kind, s32 slot, s32 withE
     StopDogEffects();
     switch (kind) {
         case 0:
-            func_02081208(GetEffectSplManager_inline(gEffects), 0x6c, gEmitter108Point0Callbacks[dog->mDogIndex]);
-            func_02081208(GetEffectSplManager_inline(gEffects), 0x6d, gEmitter109Point0Callbacks[dog->mDogIndex]);
+            CreateEmitterAtOrigin(GetEffectSplManager_inline(gEffects), 0x6c,
+                                  gEmitter108Point0Callbacks[dog->mDogIndex]);
+            CreateEmitterAtOrigin(GetEffectSplManager_inline(gEffects), 0x6d,
+                                  gEmitter109Point0Callbacks[dog->mDogIndex]);
             break;
         case 1:
-            func_02081208(GetEffectSplManager_inline(gEffects), 0x6c, gEmitter108Point1Callbacks[dog->mDogIndex]);
-            func_02081208(GetEffectSplManager_inline(gEffects), 0x6d, gEmitter109Point1Callbacks[dog->mDogIndex]);
+            CreateEmitterAtOrigin(GetEffectSplManager_inline(gEffects), 0x6c,
+                                  gEmitter108Point1Callbacks[dog->mDogIndex]);
+            CreateEmitterAtOrigin(GetEffectSplManager_inline(gEffects), 0x6d,
+                                  gEmitter109Point1Callbacks[dog->mDogIndex]);
             break;
         case 2:
-            func_02081208(GetEffectSplManager_inline(gEffects), 0x6c, gEmitter108Point2Callbacks[dog->mDogIndex]);
-            func_02081208(GetEffectSplManager_inline(gEffects), 0x6d, gEmitter109Point2Callbacks[dog->mDogIndex]);
+            CreateEmitterAtOrigin(GetEffectSplManager_inline(gEffects), 0x6c,
+                                  gEmitter108Point2Callbacks[dog->mDogIndex]);
+            CreateEmitterAtOrigin(GetEffectSplManager_inline(gEffects), 0x6d,
+                                  gEmitter109Point2Callbacks[dog->mDogIndex]);
             break;
     }
     PlayCommonSound(0x42);

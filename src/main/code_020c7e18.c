@@ -156,8 +156,8 @@ void func_020c8050(void *a0, struct DogObject *a1) {
 s32 func_020c8000(struct Unk020c7c48W *a0) {
     s32 v1;
 
-    a0->mUnk_b0 = data_0213cd70(0x4a00, 1, 0);
-    v1 = data_0213cd78(0x2c00, 0, 0);
+    a0->mUnk_b0 = NNS_GfdDefaultFuncAllocTexVram(0x4a00, 1, 0);
+    v1 = NNS_GfdDefaultFuncAllocPlttVram(0x2c00, 0, 0);
     a0->mUnk_b8 = v1;
     return v1;
 }

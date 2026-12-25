@@ -433,7 +433,7 @@ struct Unk02007344 *func_020073e4(NNSFndHeapHandle a0, s32 a1, s32 a2, s32 a3) {
     b8 = 0;
     MIi_CpuClear16(b8, v4, v3);
     v5 = HeapAlloc(a0, 0x14);
-    func_02086528(&v5->mUnk_00, v4, v1, v2, a3, 0);
+    InitTextCanvas(&v5->mUnk_00, v4, v1, v2, a3, 0);
     v5->mUnk_10 = v3;
     return v5;
 }
@@ -460,10 +460,10 @@ s32 func_02007344(struct Unk02007344 *a0, s32 a1, s32 a2) {
     void (*v8)(void *, s32, u32);
 
     v1 = a1 + (a2 << 5);
-    v2 = a0->mUnk_00.mUnk_00;
+    v2 = a0->mUnk_00.mCharBase;
     v3 = a0->mUnk_00.mUnk_08 == 0 ? 0x20 : 0x40;
     v4 = v3 * v1;
-    v5 = a0->mUnk_00.mUnk_06 >> 3;
+    v5 = a0->mUnk_00.mHeight >> 3;
     v6 = a0->mUnk_10 / v5;
     v7 = 0;
     if (v5 <= 0) {
@@ -472,9 +472,9 @@ s32 func_02007344(struct Unk02007344 *a0, s32 a1, s32 a2) {
     v8 = data_02124d2c[2];
     do {
         v8(v2, v4, v6);
-        v9 = a0->mUnk_00.mUnk_06;
+        v9 = a0->mUnk_00.mHeight;
         v7++;
-        v2 += (a0->mUnk_00.mUnk_04 >> 3) * v3;
+        v2 += (a0->mUnk_00.mWidth >> 3) * v3;
         v4 += v3 << 5;
     } while (v7 < v9 >> 3);
     return v9;

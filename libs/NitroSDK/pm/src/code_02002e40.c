@@ -72,7 +72,7 @@ struct HeapCall *gCurrentHeapCall;
 struct StartupMemory gStartupMemory;
 
 // Exception handler: waits for a key sequence, then shows the registers and stops.
-void RunExceptionScreen(struct Unk021540d0 *context) {
+void RunExceptionScreen(struct ExceptionContext *context) {
     s32 sequenceDone;
     s32 matchCount;
     s32 resetValue;
@@ -100,7 +100,7 @@ void RunExceptionScreen(struct Unk021540d0 *context) {
         }
         OS_WaitIrq(1, 1);
     }
-    if (func_02068d30() == 0) {
+    if (GetBgVramBanks() == 0) {
         GX_SetBankForBG(4);
     }
     GX_DispOn();
@@ -114,11 +114,11 @@ void RunExceptionScreen(struct Unk021540d0 *context) {
     ClearDebugText();
     column = 0;
     for (registerIndex = 0; registerIndex < 0xd; registerIndex++) {
-        PrintDebugText(column, registerIndex & 0xff, "R%02d:%08X", registerIndex, context->mUnk_04[registerIndex]);
+        PrintDebugText(column, registerIndex & 0xff, "R%02d:%08X", registerIndex, context->mR[registerIndex]);
     }
-    PrintDebugText(0, 0x12, "SP :%08X", context->mUnk_38);
-    PrintDebugText(0, 0x13, "LR :%08X", context->mUnk_3c);
-    PrintDebugText(0, 0x14, "PC :%08X", context->mUnk_40);
+    PrintDebugText(0, 0x12, "SP :%08X", context->mSp);
+    PrintDebugText(0, 0x13, "LR :%08X", context->mLr);
+    PrintDebugText(0, 0x14, "PC :%08X", context->mPc);
     DC_StoreAll();
     while (TRUE) {
         UploadDebugTextScreen();
@@ -130,7 +130,7 @@ void InitStartupLibraries(void) {
     gStartupMemory.mStartTick = OS_GetTick();
     gStartupMemory.mThread = gThreadSystem.mCurrent;
     OS_SetThreadStackWarningOffset(gStartupMemory.mThread, 0x100);
-    func_020808b0((void (*)()) RunExceptionScreen, NULL);
+    SetUserExceptionHandler((void (*)()) RunExceptionScreen, NULL);
     func_020801ac();
     OS_InitTick();
     OS_InitAlarm();

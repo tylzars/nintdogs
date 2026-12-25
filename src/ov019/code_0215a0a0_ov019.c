@@ -335,7 +335,7 @@ void UpdateTestRoomControl(struct TestRoomControl *control) {
             indexZ = control->mCameraAngleZ >> 4 << 1;
             MTX_RotZ43_(&rotZMtx, sinCosZ[indexZ], sinCosZ[indexZ + 1]);
             orbitMtx = &mtx;
-            func_020676f4(orbitMtx, orbitMtx, camera->mTarget.x, camera->mTarget.y, camera->mTarget.z);
+            ApplyTransToMtx43(orbitMtx, orbitMtx, camera->mTarget.x, camera->mTarget.y, camera->mTarget.z);
             orbitMtxY = &mtx;
             ConcatMtx43(&rotYMtx, orbitMtxY, orbitMtxY);
             orbitMtxX = &mtx;
@@ -343,7 +343,7 @@ void UpdateTestRoomControl(struct TestRoomControl *control) {
             orbitMtxZ = &mtx;
             ConcatMtx43(&rotZMtx, orbitMtxZ, orbitMtxZ);
             orbitMtxEnd = &mtx;
-            func_020676f4(orbitMtxEnd, orbitMtxEnd, 0, 0, 0x8000);
+            ApplyTransToMtx43(orbitMtxEnd, orbitMtxEnd, 0, 0, 0x8000);
             posZ = mtx.mRows[3].z;
             posY = mtx.mRows[3].y;
             camera->mPos.x = mtx.mRows[3].x;

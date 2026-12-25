@@ -51,10 +51,10 @@ void NNS_G3dMdlSetMdlLightEnableFlagAll(NNSG3dResMdl *mdl, s32 light) {
     }
 }
 
-NNSG3dAnmObj *func_02077f34(void *a0, NNSG3dResAnmHeader *a1, void *a2) {
-    return func_0207e334(a0, NNS_G3dAnmObjCalcSizeRequired(a1, a2));
+NNSG3dAnmObj *AllocAnmObj(void *allocator, NNSG3dResAnmHeader *resAnm, void *resMdl) {
+    return AllocFromAllocator(allocator, NNS_G3dAnmObjCalcSizeRequired(resAnm, resMdl));
 }
 
-void *func_02077f1c(void *a0, NNSG3dResMdl *a1) {
-    return func_0207e334(a0, a1->mInfo.mNumMat * 0x38);
+void *AllocMatRecordBuffer(void *allocator, NNSG3dResMdl *resMdl) {
+    return AllocFromAllocator(allocator, resMdl->mInfo.mNumMat * 0x38);
 }

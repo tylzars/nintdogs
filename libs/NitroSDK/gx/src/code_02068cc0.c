@@ -2,14 +2,14 @@
 #include "code_02068b0c.h"
 #include "code_02068744.h"
 
-s32 func_02068ce0(void) {
+s32 GetTexPlttVramBanks(void) {
     return gVramBankMasks.mTexPltt;
 }
 
-s32 func_02068cd0(void) {
+s32 GetClearImageVramBanks(void) {
     return gVramBankMasks.mClearImage;
 }
 
-s32 func_02068cc0(void) {
+s32 GetArm7VramBanks(void) {
     return gVramBankMasks.mUnk_06;
 }

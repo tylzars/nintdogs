@@ -222,7 +222,7 @@ struct Unk0214cf5cB *func_02006b9c(NNSG2dBinaryFileHeader *a0) {
 
     v1 = &((struct Unk02073a6cB *) FindPartByTag(a0, 0x43484152))->mUnk_08;
     if (((s32) v1->mUnk_14 & 0xf000000) == 0) {
-        func_020739c8(v1);
+        NNS_G2dUnpackBGNCG(v1);
     }
     return v1;
 }
@@ -361,34 +361,34 @@ void func_02006724(void) {
     u32 b0[2];
     s32 b8[11];
 
-    func_02068bb4();
+    GetTexVramSize();
     GX_GetBankForTex();
     GX_GetSizeOfTexPltt();
-    func_02068ce0();
-    func_02068b84();
-    func_02068cd0();
-    func_02068c14();
-    func_02068d30();
+    GetTexPlttVramBanks();
+    GetClearImageVramSize();
+    GetClearImageVramBanks();
+    GetBgVramSize();
+    GetBgVramBanks();
     GX_GetSizeOfOBJ();
-    func_02068d20();
-    func_02068be4();
-    func_02068d10();
-    func_02068bcc();
+    GetObjVramBanks();
+    GetBgExtPlttVramSize();
+    GetBgExtPlttVramBanks();
+    GetObjExtPlttVramSize();
     GetObjExtPlttBank();
-    func_02068b6c();
+    GetSubBgVramSize();
     GX_GetBankForSubBG();
     GX_GetSizeOfSubOBJ();
     GX_GetBankForSubOBJ();
-    func_02068b3c();
-    func_02068c90();
-    func_02068b24();
+    GetSubBgExtPlttVramSize();
+    GetSubBgExtPlttVramBanks();
+    GetSubObjExtPlttVramSize();
     GetSubObjExtPlttBank();
-    func_02068b0c();
-    func_02068cc0();
+    GetArm7VramSize();
+    GetArm7VramBanks();
     if (GX_GetBankForTex() != 0) {
-        func_0207c55c(b8);
+        GetTexVramRegions(b8);
     }
-    if (func_02068ce0() == 0) {
+    if (GetTexPlttVramBanks() == 0) {
         return;
     }
     NNS_GfdGetFrmPlttVramState(b0);

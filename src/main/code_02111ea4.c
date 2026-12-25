@@ -310,11 +310,11 @@ void *AllocEffectMemory(u32 size) {
 }
 
 s32 AllocEffectTexVram(s32 size, s32 is4x4) {
-    return (data_0213cd70(size, is4x4, 0) & 0xffff) << 3;
+    return (NNS_GfdDefaultFuncAllocTexVram(size, is4x4, 0) & 0xffff) << 3;
 }
 
 s32 AllocEffectPlttVram(s32 size, s32 is4Color) {
-    return (data_0213cd78(size, is4Color, 0) & 0xffff) << 3;
+    return (NNS_GfdDefaultFuncAllocPlttVram(size, is4Color, 0) & 0xffff) << 3;
 }
 
 void CreateEffects(void *parentHeap) {
@@ -369,7 +369,7 @@ s32 LoadEffectResources(s32 fileIndex) {
 
     effects = gEffects;
     effects->mUnk_0c = LoadFileToHeap(effects->mUnk_08, gEffectFileNames[fileIndex]);
-    func_02081130(effects->mUnk_00);
+    DeleteAllEmitters(effects->mUnk_00);
     SPLManager_LoadResources(effects->mUnk_00, effects->mUnk_0c);
     SPLManager_UploadTexturesEx(effects->mUnk_00, AllocEffectTexVram);
     SPLManager_UploadPalettesEx(effects->mUnk_00, AllocEffectPlttVram);

@@ -145,7 +145,7 @@ void LoadAreaSound(s32 areaId) {
     areaBit = 1 << areaId;
     heap = gSoundWork.mHeap;
     subHeap = gSoundWork.mSubHeap;
-    func_02071988(0);
+    StopSoundReverb(0);
     gSoundWork.mAreaId = areaId;
     func_02070b98(7, (s16) areaId);
     func_020721a0(gSoundWork.mSubHeap, gSoundWork.mBaseHeapLevel);
@@ -180,13 +180,13 @@ void LoadAreaSound(s32 areaId) {
         }
     }
     if (areaId == 0x1c) {
-        func_020719e8(NNS_SndHeapAlloc(heap, 0x1400, NULL, NULL, 0), 0x1400, 0, 0x7d00, 0x3f);
+        StartSoundReverb(NNS_SndHeapAlloc(heap, 0x1400, NULL, NULL, 0), 0x1400, 0, 0x7d00, 0x3f);
     } else if ((areaBit & 0x42100) != 0 || areaId == 6) {
-        func_020719e8(NNS_SndHeapAlloc(heap, 0xc00, NULL, NULL, 0), 0xc00, 0, 0x7d00, 0x32);
+        StartSoundReverb(NNS_SndHeapAlloc(heap, 0xc00, NULL, NULL, 0), 0xc00, 0, 0x7d00, 0x32);
     } else if ((areaBit & 0x3e000) != 0) {
-        func_020719e8(NNS_SndHeapAlloc(heap, 0x1800, NULL, NULL, 0), 0x1800, 0, 0x7d00, 0x37);
+        StartSoundReverb(NNS_SndHeapAlloc(heap, 0x1800, NULL, NULL, 0), 0x1800, 0, 0x7d00, 0x37);
     } else if ((areaBit & 0x7c0000) != 0) {
-        func_020719e8(NNS_SndHeapAlloc(heap, 0x1000, NULL, NULL, 0), 0x1000, 0, 0x7d00, 0x3c);
+        StartSoundReverb(NNS_SndHeapAlloc(heap, 0x1000, NULL, NULL, 0), 0x1000, 0, 0x7d00, 0x3c);
     }
     SoundSaveHeapLevel_inline(1);
     SetupAmbient(areaId, 1);
@@ -341,7 +341,7 @@ void StopBackgroundSounds(s32 fadeFrames) {
     StopMusic(fadeFrames);
     StopItemMusic(fadeFrames);
     StopAmbient(fadeFrames);
-    func_02071988(fadeFrames);
+    StopSoundReverb(fadeFrames);
 }
 
 void MuteSound(s32 fadeFrames) {

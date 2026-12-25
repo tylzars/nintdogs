@@ -2,5 +2,5 @@
 
 #include "types.h"
 
-void func_02071988(s32 a0);
-s32 func_020719e8(void *a0, u32 a1, s32 a2, s32 a3, s32 a4);
+void StopSoundReverb(s32 fadeFrames);
+s32 StartSoundReverb(void *buffer, u32 bufSize, s32 format, s32 sampleRate, s32 volume);

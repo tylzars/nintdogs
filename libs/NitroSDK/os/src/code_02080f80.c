@@ -19,7 +19,7 @@
 #include "main/code_02081e6c.h"
 #include "registers.h"
 
-const u8 data_0212930c[4] = {0xf, 0, 0, 0};
+const u8 gScanDataSignature[4] = {0xf, 0, 0, 0};
 
 struct Unk0215a070 *SPLManager_Create(void *(*alloc)(u32), s32 maxEmitters, s32 maxParticles, s32 fixPolyId,
                                       u16 minPolyId, u16 maxPolyId) {
@@ -49,9 +49,9 @@ struct Unk0215a070 *SPLManager_Create(void *(*alloc)(u32), s32 maxEmitters, s32 
     v1->mUnk_00.mUnk_04.mCount = 0;
     v1->mUnk_0c.mCount = 0;
     v1->mUnk_14.mCount = 0;
-    v1->mUnk_00.mUnk_04.mFront = 0;
-    v1->mUnk_0c.mFront = 0;
-    v1->mUnk_14.mFront = 0;
+    v1->mUnk_00.mUnk_04.mFront = NULL;
+    v1->mUnk_0c.mFront = NULL;
+    v1->mUnk_14.mFront = NULL;
     v1->mUnk_30 = 0;
     v4 = alloc(v3);
     v5 = v4;
@@ -78,15 +78,15 @@ struct Unk0215a070 *SPLManager_Create(void *(*alloc)(u32), s32 maxEmitters, s32 
             v10 += 0x44;
         } while (v11 < maxParticles);
     }
-    v1->mResources = 0;
-    v1->mTextures = 0;
+    v1->mResources = NULL;
+    v1->mTextures = NULL;
     v1->mTexCount = 0;
     v1->mResCount = v1->mTexCount;
     return v1;
 }
 
 void SPLManager_LoadResources(struct Unk0215a070 *mgr, void *data) {
-    struct Unk020815fc *v1;
+    struct ParticleFileHeader *v1;
     s32 v3;
     s32 v4;
     struct ParticleResource *v5;
@@ -97,8 +97,8 @@ void SPLManager_LoadResources(struct Unk0215a070 *mgr, void *data) {
 
     v1 = data;
     v3 = 0x20;
-    mgr->mResCount = v1->mUnk_08;
-    mgr->mTexCount = v1->mUnk_0a;
+    mgr->mResCount = v1->mResCount;
+    mgr->mTexCount = v1->mTexCount;
     mgr->mResources = mgr->mUnk_00.mUnk_00(mgr->mResCount << 5);
     MI_CpuFill8(mgr->mResources, 0, mgr->mResCount << 5);
     for (v4 = 0; v4 < mgr->mResCount; v4++) {
@@ -110,31 +110,31 @@ void SPLManager_LoadResources(struct Unk0215a070 *mgr, void *data) {
             v5->mScaleAnim = (ParticleScaleAnim *) (data + v3);
             v3 += 0xc;
         } else {
-            v5->mScaleAnim = 0;
+            v5->mScaleAnim = NULL;
         }
         if (b0.mHasColorAnim) {
             v5->mColorAnim = (ParticleColorAnim *) (data + v3);
             v3 += 0xc;
         } else {
-            v5->mColorAnim = 0;
+            v5->mColorAnim = NULL;
         }
         if (b0.mHasAlphaAnim) {
             v5->mAlphaAnim = (ParticleAlphaAnim *) (data + v3);
             v3 += 8;
         } else {
-            v5->mAlphaAnim = 0;
+            v5->mAlphaAnim = NULL;
         }
         if (b0.mHasTextureAnim) {
             v5->mTextureAnim = (ParticleTextureAnim *) (data + v3);
             v3 += 0xc;
         } else {
-            v5->mTextureAnim = 0;
+            v5->mTextureAnim = NULL;
         }
         if (b0.mHasChildAnim) {
             v5->mChildAnim = (ParticleChildAnim *) (data + v3);
             v3 += 0x14;
         } else {
-            v5->mChildAnim = 0;
+            v5->mChildAnim = NULL;
         }
         v5->mBehaviorCount =
             b0.mHasGravity + b0.mHasRandom + b0.mHasMagnet + b0.mHasSpin + b0.mHasCollisionPlane + b0.mHasConvergence;
@@ -177,7 +177,7 @@ void SPLManager_LoadResources(struct Unk0215a070 *mgr, void *data) {
                 v6->mApply = SPLBehavior_ApplyConvergence;
             }
         } else {
-            v5->mBehaviors = 0;
+            v5->mBehaviors = NULL;
         }
     }
     mgr->mTextures = mgr->mUnk_00.mUnk_00(mgr->mTexCount * 0x14);
@@ -290,7 +290,7 @@ void SPLManager_Update(struct Unk0215a070 *mgr) {
             v1->mUnk_38 = 0;
         }
         if (v1->mUnk_1c_2 == 0) {
-            func_02081e6c(mgr, v1, v4);
+            UpdateParticleEmitter(mgr, v1, v4);
         }
         if (((v5->mFlags.mEndAfterEmit && (v7 = v5->mEmitFrameCount) != 0 && v1->mUnk_1c_4 != 0 && v1->mUnk_38 > v7) ||
              v1->mUnk_1c_0 != 0) &&
@@ -323,43 +323,44 @@ struct Unk02081174 *SPLManager_CreateEmitter(struct Unk0215a070 *mgr, s32 resour
     struct Unk02081174 *v1;
     struct Unk02081174 *v2;
 
-    v1 = 0;
+    v1 = NULL;
     if (mgr->mUnk_0c.mFront) {
         v2 = SPLList_PopFront(&mgr->mUnk_0c);
         v1 = v2;
         SPLEmitter_Init(v2, &mgr->mResources[resourceId], pos);
         SPLList_PushFront(&mgr->mUnk_00.mUnk_04, v1);
         if (v1->mUnk_18->mHeader->mFlags.mEndAfterEmit) {
-            v1 = 0;
+            v1 = NULL;
         }
     }
     return v1;
 }
 
-struct Unk02081174 *func_02081208(struct Unk0215a070 *a0, s32 a1, void (*a2)(struct Unk02081174 *)) {
-    struct Unk02081174 *v1;
-    Vec3 *v2;
-    struct Unk02081174 *v3;
-    Vec3 b0;
+struct Unk02081174 *CreateEmitterAtOrigin(struct Unk0215a070 *mgr, s32 resourceId,
+                                          void (*initCallback)(struct Unk02081174 *)) {
+    struct Unk02081174 *emtr;
+    Vec3 *pos;
+    struct Unk02081174 *newEmtr;
+    Vec3 origin;
 
-    v1 = 0;
-    if (a0->mUnk_0c.mFront) {
-        v2 = (Vec3 *) &b0.x;
-        v2->x = 0;
-        v2->y = 0;
-        v2->z = 0;
-        v3 = SPLList_PopFront(&a0->mUnk_0c);
-        v1 = v3;
-        SPLEmitter_Init(v3, &a0->mResources[a1], &b0);
-        if (a2 != 0) {
-            a2(v1);
+    emtr = NULL;
+    if (mgr->mUnk_0c.mFront) {
+        pos = (Vec3 *) &origin.x;
+        pos->x = 0;
+        pos->y = 0;
+        pos->z = 0;
+        newEmtr = SPLList_PopFront(&mgr->mUnk_0c);
+        emtr = newEmtr;
+        SPLEmitter_Init(newEmtr, &mgr->mResources[resourceId], &origin);
+        if (initCallback != NULL) {
+            initCallback(emtr);
         }
-        SPLList_PushFront(&a0->mUnk_00.mUnk_04, v1);
-        if (v1->mUnk_18->mHeader->mFlags.mEndAfterEmit) {
-            v1 = 0;
+        SPLList_PushFront(&mgr->mUnk_00.mUnk_04, emtr);
+        if (emtr->mUnk_18->mHeader->mFlags.mEndAfterEmit) {
+            emtr = NULL;
         }
     }
-    return v1;
+    return emtr;
 }
 
 void SPLManager_DeleteEmitter(struct Unk0215a070 *mgr, struct Unk02081174 *emtr) {
@@ -373,89 +374,90 @@ void SPLManager_DeleteEmitter(struct Unk0215a070 *mgr, struct Unk02081174 *emtr)
     struct ParticleList *v6;
 
     v1 = SPLList_PopFront(&v7->mUnk_08);
-    if (v1 != 0) {
+    if (v1 != NULL) {
         v2 = &v8->mUnk_14;
         v3 = &v7->mUnk_08;
         do {
             SPLList_PushFront(v2, v1);
             v1 = SPLList_PopFront(v3);
-        } while (v1 != 0);
+        } while (v1 != NULL);
     }
     v4 = SPLList_PopFront(&v7->mUnk_10);
-    if (v4 != 0) {
+    if (v4 != NULL) {
         v5 = &v8->mUnk_14;
         v6 = &v7->mUnk_10;
         do {
             SPLList_PushFront(v5, v4);
             v4 = SPLList_PopFront(v6);
-        } while (v4 != 0);
+        } while (v4 != NULL);
     }
     SPLList_Erase(&v8->mUnk_00.mUnk_04, v7);
     SPLList_PushFront(&v8->mUnk_0c, v7);
 }
 
-void func_02081130(struct Unk0215a070 *a0) {
-    struct Unk02081174 *v1;
-    struct Unk02081174 *v2;
+void DeleteAllEmitters(struct Unk0215a070 *mgr) {
+    struct Unk02081174 *emtr;
+    struct Unk02081174 *next;
 
-    v1 = a0->mUnk_00.mUnk_04.mFront;
-    if (!v1) {
+    emtr = mgr->mUnk_00.mUnk_04.mFront;
+    if (!emtr) {
         return;
     }
     do {
-        v2 = v1->mUnk_00;
-        SPLManager_DeleteEmitter(a0, v1);
-        v1 = v2;
-    } while (v2);
+        next = emtr->mUnk_00;
+        SPLManager_DeleteEmitter(mgr, emtr);
+        emtr = next;
+    } while (next);
 }
 
-void func_02081118(struct Unk0215a070 *a0, struct Unk02081174 *a1) {
-    func_02081c58(a1, &a0->mUnk_14);
+void EmitParticlesFromFreeList(struct Unk0215a070 *mgr, struct Unk02081174 *emtr) {
+    EmitParticlesWrapper(emtr, &mgr->mUnk_14);
 }
 
-s32 func_02080fe4(s32 a0, u8 *a1, void *a2, s32 a3, void *a4) {
-    u8 *v4;
-    u8 *v6;
-    s32 v9;
-    struct Unk02080fe4Y b0;
+// Looks the ID up in the scanned data's list: 0 found, 2 missing, 3 bad signature.
+s32 FindScanGgid(s32 ggid, u8 *scanData, void *outRecord, s32 recordByte, void *recordData) {
+    u8 *list;
+    u8 *longList;
+    s32 i;
+    struct GgidRecord record;
 
-    if (memcmp(a1 + 0x44, data_0212930c, 4) != 0) {
+    if (memcmp(scanData + 0x44, gScanDataSignature, 4) != 0) {
         return 3;
     }
-    v4 = a1 + 0x50;
-    MI_CpuFill8(&b0, 0, 0x18);
-    b0.mUnk_00 = a0;
-    b0.mUnk_04 = a3;
-    MI_CpuCopy8(a4, b0.mUnk_0c, 0xc);
-    MI_CpuCopy8(&b0, a2, 0x18);
-    if ((a0 & 0xff000000) == 0) {
-        for (v9 = 0; v9 < 0x21; v9++) {
-            if (memcmp(&a0, v4, 3) == 0) {
+    list = scanData + 0x50;
+    MI_CpuFill8(&record, 0, 0x18);
+    record.mGgid = ggid;
+    record.mUnk_04 = recordByte;
+    MI_CpuCopy8(recordData, record.mUnk_0c, 0xc);
+    MI_CpuCopy8(&record, outRecord, 0x18);
+    if ((ggid & 0xff000000) == 0) {
+        for (i = 0; i < 0x21; i++) {
+            if (memcmp(&ggid, list, 3) == 0) {
                 return 0;
             }
-            v4 += 3;
+            list += 3;
         }
     } else {
-        v6 = v4 + 0x63;
-        for (v9 = 0; v9 < 2; v9++) {
-            if (memcmp(&a0, v6, 4) == 0) {
+        longList = list + 0x63;
+        for (i = 0; i < 2; i++) {
+            if (memcmp(&ggid, longList, 4) == 0) {
                 return 0;
             }
-            v6 += 4;
+            longList += 4;
         }
     }
     return 2;
 }
 
-s32 func_02080f80(const void *a0, s32 a1, void *a2) {
-    s32 b0;
+BOOL ReadBlockForGgid(const void *packet, s32 ggid, void *out) {
+    s32 packetGgid;
 
-    MI_CpuCopy8(a0 + 8, &b0, 4);
-    if (b0 != a1) {
-        return 0;
+    MI_CpuCopy8(packet + 8, &packetGgid, 4);
+    if (packetGgid != ggid) {
+        return FALSE;
     }
-    if (a2 != 0) {
-        MI_CpuCopy8(a0 + 0xc, a2, 0x1c);
+    if (out != NULL) {
+        MI_CpuCopy8(packet + 0xc, out, 0x1c);
     }
-    return 1;
+    return TRUE;
 }

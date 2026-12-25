@@ -2,17 +2,17 @@
 #include "code_020652a4.h"
 #include "code_02065508.h"
 
-static inline u8 *func_0206f400_inline(u8 *a0, s32 a1, u8 a2) {
-    u8 *v1;
-    u8 b0;
-    u16 b2;
+static inline u8 *WritePacketHeader(u8 *buf, s32 peerBitmap, u8 kind) {
+    u8 *cursor;
+    u8 kindByte;
+    u16 bitmapHalf;
 
-    b2 = a1;
-    b0 = a2;
-    MI_CpuCopy8(&b0, a0, 1);
-    v1 = a0 + 1;
-    MI_CpuCopy8(&b2, v1, 2);
-    return v1 + 2;
+    bitmapHalf = peerBitmap;
+    kindByte = kind;
+    MI_CpuCopy8(&kindByte, buf, 1);
+    cursor = buf + 1;
+    MI_CpuCopy8(&bitmapHalf, cursor, 2);
+    return cursor + 2;
 }
 
 s32 WriteBlockCountReplyPacket(u8 *a0, s32 a1, u8 a2, s16 a3, s16 a4, s16 a5) {
@@ -21,7 +21,7 @@ s32 WriteBlockCountReplyPacket(u8 *a0, s32 a1, u8 a2, s16 a3, s16 a4, s16 a5) {
     u8 *v4;
     u8 *v5;
 
-    v2 = func_0206f400_inline(a0, a1, 3);
+    v2 = WritePacketHeader(a0, a1, 3);
     MI_CpuCopy8(&a2, v2, 1);
     v3 = v2 + 1;
     MI_CpuCopy8(&a3, v3, 2);
@@ -37,7 +37,7 @@ s32 WriteBlockDataRequestPacket(u8 *a0, s32 a1, u8 a2, u32 a3, u32 a4) {
     u8 *v3;
     u8 *v4;
 
-    v2 = func_0206f400_inline(a0, a1, 4);
+    v2 = WritePacketHeader(a0, a1, 4);
     MI_CpuCopy8(&a2, v2, 1);
     v3 = v2 + 1;
     MI_CpuCopy8(&a3, v3, 4);
@@ -53,7 +53,7 @@ s32 WriteBlockDataPacket(u8 *a0, s32 a1, u8 a2, u32 a3, u32 a4, const void *a5, 
     const void *v5;
     u8 *v6;
 
-    v2 = func_0206f400_inline(a0, a1, 5);
+    v2 = WritePacketHeader(a0, a1, 5);
     MI_CpuCopy8(&a2, v2, 1);
     v3 = v2 + 1;
     MI_CpuCopy8(&a3, v3, 4);
@@ -61,7 +61,7 @@ s32 WriteBlockDataPacket(u8 *a0, s32 a1, u8 a2, u32 a3, u32 a4, const void *a5, 
     MI_CpuCopy8(&a4, v4, 4);
     v5 = a5;
     v6 = v4 + 4;
-    if (v5 == 0) {
+    if (v5 == NULL) {
         MI_CpuFill8(v6, 0, a6);
     } else {
         MI_CpuCopy8(v5, v6, a6);
@@ -74,7 +74,7 @@ s32 WriteBlockNodeRequestPacket(u8 *a0, s32 a1, u8 a2, u32 a3, u32 a4) {
     u8 *v3;
     u8 *v4;
 
-    v2 = func_0206f400_inline(a0, a1, 6);
+    v2 = WritePacketHeader(a0, a1, 6);
     MI_CpuCopy8(&a2, v2, 1);
     v3 = v2 + 1;
     MI_CpuCopy8(&a3, v3, 4);
@@ -90,7 +90,7 @@ s32 WriteBlockNodePacket(u8 *a0, s32 a1, u8 a2, u32 a3, u32 a4, const void *a5, 
     const void *v5;
     u8 *v6;
 
-    v2 = func_0206f400_inline(a0, a1, 7);
+    v2 = WritePacketHeader(a0, a1, 7);
     MI_CpuCopy8(&a2, v2, 1);
     v3 = v2 + 1;
     MI_CpuCopy8(&a3, v3, 4);
@@ -98,7 +98,7 @@ s32 WriteBlockNodePacket(u8 *a0, s32 a1, u8 a2, u32 a3, u32 a4, const void *a5, 
     MI_CpuCopy8(&a4, v4, 4);
     v5 = a5;
     v6 = v4 + 4;
-    if (v5 == 0) {
+    if (v5 == NULL) {
         MI_CpuFill8(v6, 0, a6);
     } else {
         MI_CpuCopy8(v5, v6, a6);
@@ -110,7 +110,7 @@ s32 WriteNoMissingChunkPacket(u8 *a0, s32 a1, u8 a2, u32 a3) {
     u8 *v2;
     u8 *v3;
 
-    v2 = func_0206f400_inline(a0, a1, 8);
+    v2 = WritePacketHeader(a0, a1, 8);
     MI_CpuCopy8(&a2, v2, 1);
     v3 = v2 + 1;
     MI_CpuCopy8(&a3, v3, 4);
@@ -121,7 +121,7 @@ s32 WriteNoMissingChunkReplyPacket(u8 *a0, s32 a1, u8 a2, u32 a3) {
     u8 *v2;
     u8 *v3;
 
-    v2 = func_0206f400_inline(a0, a1, 9);
+    v2 = WritePacketHeader(a0, a1, 9);
     MI_CpuCopy8(&a2, v2, 1);
     v3 = v2 + 1;
     MI_CpuCopy8(&a3, v3, 4);
@@ -133,7 +133,7 @@ s32 WriteBytesPacket(u8 *a0, s32 a1, u8 a2, const void *a3, u8 a4) {
     u8 *v3;
     u8 *v4;
 
-    v2 = func_0206f400_inline(a0, a1, 0xa);
+    v2 = WritePacketHeader(a0, a1, 0xa);
     MI_CpuCopy8(&a2, v2, 1);
     v3 = v2 + 1;
     MI_CpuCopy8(&a4, v3, 1);
@@ -145,7 +145,7 @@ s32 WriteBytesPacket(u8 *a0, s32 a1, u8 a2, const void *a3, u8 a4) {
 s32 WriteBytesReplyPacket(u8 *a0, s32 a1, u8 a2) {
     u8 *v2;
 
-    v2 = func_0206f400_inline(a0, a1, 0xb);
+    v2 = WritePacketHeader(a0, a1, 0xb);
     MI_CpuCopy8(&a2, v2, 1);
     return v2 + 1 - a0;
 }

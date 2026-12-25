@@ -50,9 +50,9 @@ void func_ov003_0215dfe8(struct DogObject *a0) {
 }
 
 static inline void func_ov003_0215ded8_inline(struct DogObject *a0) {
-    func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x73, gAboveDogEmitterCallbacks[a0->mDogIndex]);
-    func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x72, gAboveDogEmitterCallbacks[a0->mDogIndex]);
-    func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x74, gAboveDogEmitterCallbacks[a0->mDogIndex]);
+    CreateEmitterAtOrigin(gEffects ? gEffects->mUnk_00 : 0, 0x73, gAboveDogEmitterCallbacks[a0->mDogIndex]);
+    CreateEmitterAtOrigin(gEffects ? gEffects->mUnk_00 : 0, 0x72, gAboveDogEmitterCallbacks[a0->mDogIndex]);
+    CreateEmitterAtOrigin(gEffects ? gEffects->mUnk_00 : 0, 0x74, gAboveDogEmitterCallbacks[a0->mDogIndex]);
     ClearDogTrickCandidate(a0);
     PlayCommonSound(0x51);
 }

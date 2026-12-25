@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-void func_0206c6d8(s32 a0, void *a1, s32 a2, u32 a3);
+void RunDmaFill16(s32 dmaNo, void *dest, s32 data, u32 size);

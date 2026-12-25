@@ -10,16 +10,16 @@
 struct NNSG3dRS;
 
 struct TagResult;
-struct Unk02085e88;
-struct Unk02086528;
-struct Unk020861a4Z;
+struct Font;
+struct TextCanvas;
+struct TextAnchor;
 struct ObjectNode;
 struct ModelObject;
 struct NsbcaAnim;
 struct View3d;
 u16 *func_020cacf0();
-u16 *func_020cac88(struct TagResult *a0, struct Unk02085e88 *a1, struct Unk02086528 *a2, struct Unk020861a4Z a3,
-                   struct Unk020861a4Z a4, s32 a5, s32 a6, u16 *a7, s32 a8, u16 *(*a9)(s32, s32), s32 a10);
+u16 *func_020cac88(struct TagResult *a0, struct Font *a1, struct TextCanvas *a2, struct TextAnchor a3,
+                   struct TextAnchor a4, s32 a5, s32 a6, u16 *a7, s32 a8, u16 *(*a9)(s32, s32), s32 a10);
 u16 *func_020cac38(s32 a0);
 u16 *func_020cabcc(s32 a0, u32 a1);
 s32 func_020cab80(u16 *a0);

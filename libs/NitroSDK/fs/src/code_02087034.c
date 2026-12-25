@@ -13,7 +13,7 @@
 
 s32 (*const gFileCommandHandlers[9])(FSFile *file) = {ReadAtFilePosition,    WriteAtFilePosition,   SetFileDirectory,
                                                       ReadNextDirectoryItem, FindEntryByPath,       BuildFullPath,
-                                                      OpenFileFastCommand,   OpenFileDirectCommand, func_020866fc};
+                                                      OpenFileFastCommand,   OpenFileDirectCommand, NopFileCommand};
 
 void FSi_ReleaseCommand(FSFile *file, FSResult result) {
     u32 enabled;

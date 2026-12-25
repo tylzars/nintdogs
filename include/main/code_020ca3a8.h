@@ -6,7 +6,7 @@
 #include "main/code_020d2d84.h"
 #include "code_020703a4.h"
 
-struct Unk020861a4Z;
+struct TextAnchor;
 struct TagResult;
 struct ObjectNode;
 struct Unk0210efa4B;
@@ -18,8 +18,8 @@ struct GroupNode;
 struct Unk020ca3a8;
 struct Unk020ca530;
 struct View3d;
-struct Unk02085e88;
-struct Unk02086528;
+struct Font;
+struct TextCanvas;
 struct Unk02140fe8;
 
 extern u8 data_02142c00[];

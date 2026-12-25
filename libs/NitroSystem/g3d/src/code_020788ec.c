@@ -82,15 +82,16 @@ single:
     }
 }
 
-static inline u32 func_02079428_inline(u32 a0, u32 a1) {
-    if (a0 & 0xc0000000) {
-        if (a0 & 0x40000000) {
-            a1 = (a1 & 1) + (a1 >> 1);
+// Maps a frame to its key index; a track may keep only every second or fourth frame.
+static inline u32 GetJointKeyIndex(u32 info, u32 frame) {
+    if (info & 0xc0000000) {
+        if (info & 0x40000000) {
+            frame = (frame & 1) + (frame >> 1);
         } else {
-            a1 = (a1 & 3) + (a1 >> 2);
+            frame = (frame & 3) + (frame >> 2);
         }
     }
-    return a1;
+    return frame;
 }
 
 void getTransDataEx_(s32 *out, s32 frame, const u32 *desc, const NNSG3dResJntAnm *jntAnm) {
@@ -110,7 +111,7 @@ void getTransDataEx_(s32 *out, s32 frame, const u32 *desc, const NNSG3dResJntAnm
     values32 = OFFSET_PTR(const s32, jntAnm, desc[1]);
     info = desc[0];
     if (frameIndex == jntAnm->mNumFrame - 1) {
-        frameIndex = func_02079428_inline(info, frameIndex);
+        frameIndex = GetJointKeyIndex(info, frameIndex);
         if (jntAnm->mFlag & JOINT_ANIM_WRAP_AROUND) {
             stepBits = frame & FIXED12_FRACTION_MASK;
             if (info & 0x20000000) {
@@ -167,13 +168,13 @@ void getTransDataEx_(s32 *out, s32 frame, const u32 *desc, const NNSG3dResJntAnm
     *out = (sample0 * step + ((fraction * (sample1 - sample0)) >> 12)) >> stepBits;
 }
 
-static inline void func_020791f8_inline(s32 *a0, u32 a1, const FxPairS16 *a2, const FxPairS32 *a3, u32 a4) {
-    if (a1 & 0x20000000) {
-        a0[0] = a2[a4].mFirst;
-        a0[1] = a2[a4].mSecond;
+static inline void GetScaleByIdx(s32 *dst, u32 info, const FxPairS16 *table16, const FxPairS32 *table32, u32 index) {
+    if (info & 0x20000000) {
+        dst[0] = table16[index].mFirst;
+        dst[1] = table16[index].mSecond;
     } else {
-        a0[0] = a3[a4].mFirst;
-        a0[1] = a3[a4].mSecond;
+        dst[0] = table32[index].mFirst;
+        dst[1] = table32[index].mSecond;
     }
 }
 
@@ -245,7 +246,7 @@ void getScaleData_(s32 *out, s32 frame, const u32 *desc, const NNSG3dResJntAnm *
         frameIndex >>= 2;
     }
 single:
-    func_020791f8_inline(out, info, values16, values32, frameIndex);
+    GetScaleByIdx(out, info, values16, values32, frameIndex);
     return;
 half:
     if (info & 0x20000000) {
@@ -279,12 +280,12 @@ void getScaleDataEx_(s32 *out, s32 frame, const u32 *desc, const NNSG3dResJntAnm
     values32 = OFFSET_PTR(const FxPairS32, jntAnm, desc[1]);
     info = desc[0];
     if (frameIndex == jntAnm->mNumFrame - 1) {
-        frameIndex = func_02079428_inline(info, frameIndex);
+        frameIndex = GetJointKeyIndex(info, frameIndex);
         if (jntAnm->mFlag & JOINT_ANIM_WRAP_AROUND) {
             nextIndex = 0;
             goto last;
         }
-        func_020791f8_inline(out, info, values16, values32, frameIndex);
+        GetScaleByIdx(out, info, values16, values32, frameIndex);
         return;
     }
     if (info & 0xc0000000) {
@@ -334,23 +335,23 @@ void getScaleDataEx_(s32 *out, s32 frame, const u32 *desc, const NNSG3dResJntAnm
     out[1] = (invScale0 * step + ((fraction * (invScale1 - invScale0)) >> 12)) >> stepBits;
 }
 
-static inline void func_02078c38_inline(MtxFx33 *a0) {
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
+static inline void ComputeMtxThirdRow(MtxFx33 *rot) {
+    s32 first0;
+    s32 first1;
+    s32 first2;
+    s32 second0;
+    s32 second1;
+    s32 second2;
 
-    v7 = a0->mRows[1].z;
-    v2 = a0->mRows[0].x;
-    v5 = a0->mRows[1].x;
-    v4 = a0->mRows[0].z;
-    v3 = a0->mRows[0].y;
-    v6 = a0->mRows[1].y;
-    a0->mRows[2].x = (v3 * v7 - v4 * v6) >> 12;
-    a0->mRows[2].y = (v4 * v5 - v2 * v7) >> 12;
-    a0->mRows[2].z = (v2 * v6 - v3 * v5) >> 12;
+    second2 = rot->mRows[1].z;
+    first0 = rot->mRows[0].x;
+    second0 = rot->mRows[1].x;
+    first2 = rot->mRows[0].z;
+    first1 = rot->mRows[0].y;
+    second1 = rot->mRows[1].y;
+    rot->mRows[2].x = (first1 * second2 - first2 * second1) >> 12;
+    rot->mRows[2].y = (first2 * second0 - first0 * second2) >> 12;
+    rot->mRows[2].z = (first0 * second1 - first1 * second0) >> 12;
 }
 
 void getRotData_(MtxFx33 *out, s32 frame, const u32 *desc, const NNSG3dResJntAnm *jntAnm) {
@@ -416,7 +417,7 @@ void getRotData_(MtxFx33 *out, s32 frame, const u32 *desc, const NNSG3dResJntAnm
                         out->mRows[2].z = out->mRows[2].z * 3 + startMtx.mRows[2].z;
                         VEC_Normalize(&out->mRows[2], &out->mRows[2]);
                     } else {
-                        func_02078c38_inline(out);
+                        ComputeMtxThirdRow(out);
                     }
                     return;
                 }
@@ -443,7 +444,7 @@ void getRotData_(MtxFx33 *out, s32 frame, const u32 *desc, const NNSG3dResJntAnm
             out->mRows[2].z += endMtx.mRows[2].z;
             VEC_Normalize(&out->mRows[2], &out->mRows[2]);
         } else {
-            func_02078c38_inline(out);
+            ComputeMtxThirdRow(out);
         }
         return;
     }
@@ -451,7 +452,7 @@ single:
     if (getRotDataByIdx_(out, rot3Table, rot5Table, values[frameIndex]) == 0) {
         return;
     }
-    func_02078c38_inline(out);
+    ComputeMtxThirdRow(out);
 }
 
 void getRotDataEx_(MtxFx33 *out, s32 frame, const u32 *desc, const NNSG3dResJntAnm *jntAnm) {
@@ -482,7 +483,7 @@ void getRotDataEx_(MtxFx33 *out, s32 frame, const u32 *desc, const NNSG3dResJntA
     info = desc[0];
     values = OFFSET_PTR(const u16, jntAnm, desc[1]);
     if (frameIndex == jntAnm->mNumFrame - 1) {
-        frameIndex = func_02079428_inline(info, frameIndex);
+        frameIndex = GetJointKeyIndex(info, frameIndex);
         if (jntAnm->mFlag & JOINT_ANIM_WRAP_AROUND) {
             nextIndex = 0;
             goto interp1;
@@ -490,7 +491,7 @@ void getRotDataEx_(MtxFx33 *out, s32 frame, const u32 *desc, const NNSG3dResJntA
         if (getRotDataByIdx_(out, rot3Table, rot5Table, values[frameIndex]) == 0) {
             return;
         }
-        func_02078c38_inline(out);
+        ComputeMtxThirdRow(out);
         return;
     }
     if (info & 0xc0000000) {

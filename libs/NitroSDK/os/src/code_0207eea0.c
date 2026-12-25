@@ -4,23 +4,23 @@
 #include "code_0207ed1c.h"
 #include "interrupt_callbacks_and_enable_mask.h"
 
-void (*func_0207eea0(u32 a0))(u32) {
-    s32 v2;
-    void (**v1)(void);
+void (*OS_GetIrqFunction(u32 intrBit))(u32) {
+    s32 i;
+    void (**table)(void);
 
-    v1 = OS_IRQTable;
-    for (v2 = 0; v2 < 0x16; v2++, a0 >>= 1, v1++) {
-        if ((a0 & 1) != 0) {
-            if (v2 >= 8 && v2 <= 0xb) {
-                return OSi_IrqCallbackInfo[v2 - 8].mFunc;
+    table = OS_IRQTable;
+    for (i = 0; i < 0x16; i++, intrBit >>= 1, table++) {
+        if ((intrBit & 1) != 0) {
+            if (i >= 8 && i <= 0xb) {
+                return OSi_IrqCallbackInfo[i - 8].mFunc;
             }
-            if (v2 >= 3 && v2 <= 6) {
-                return OSi_IrqCallbackInfo[v2 + 1].mFunc;
+            if (i >= 3 && i <= 6) {
+                return OSi_IrqCallbackInfo[i + 1].mFunc;
             }
-            return (void (*)(u32)) * v1;
+            return (void (*)(u32)) * table;
         }
     }
-    return 0;
+    return NULL;
 }
 
 #pragma define_section DTCM ".dtcm" abs32 RWX

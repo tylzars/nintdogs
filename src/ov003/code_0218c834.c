@@ -3698,7 +3698,8 @@ void func_ov003_0218e274(struct DogObject *a0, const s16 *a1, s32 a2) {
                 v14 = v10 - 0x35;
                 switch (v14) {
                     case 0:
-                        func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x65, gDogFloorEmitterCallbacks[a0->mDogIndex]);
+                        CreateEmitterAtOrigin(gEffects ? gEffects->mUnk_00 : 0, 0x65,
+                                              gDogFloorEmitterCallbacks[a0->mDogIndex]);
                         AddDogStat(a0, 0, 0x50);
                         AddDogStat(a0, 3, -0x1e);
                         AddDogStat(a0, 1, -0x32);
@@ -3722,7 +3723,8 @@ void func_ov003_0218e274(struct DogObject *a0, const s16 *a1, s32 a2) {
                         }
                         break;
                     case 1:
-                        func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x68, gDogFloorEmitterCallbacks[a0->mDogIndex]);
+                        CreateEmitterAtOrigin(gEffects ? gEffects->mUnk_00 : 0, 0x68,
+                                              gDogFloorEmitterCallbacks[a0->mDogIndex]);
                         AddDogStat(a0, 0, 0x5a);
                         AddDogStat(a0, 3, -0x1e);
                         AddDogStat(a0, 1, -0x32);
@@ -3746,7 +3748,8 @@ void func_ov003_0218e274(struct DogObject *a0, const s16 *a1, s32 a2) {
                         }
                         break;
                     case 2:
-                        func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x67, gDogFloorEmitterCallbacks[a0->mDogIndex]);
+                        CreateEmitterAtOrigin(gEffects ? gEffects->mUnk_00 : 0, 0x67,
+                                              gDogFloorEmitterCallbacks[a0->mDogIndex]);
                         AddDogStat(a0, 0, 0x64);
                         AddDogStat(a0, 3, -0x1e);
                         AddDogStat(a0, 1, -0x32);
@@ -3768,7 +3771,8 @@ void func_ov003_0218e274(struct DogObject *a0, const s16 *a1, s32 a2) {
                         }
                         break;
                     case 3:
-                        func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x66, gDogFloorEmitterCallbacks[a0->mDogIndex]);
+                        CreateEmitterAtOrigin(gEffects ? gEffects->mUnk_00 : 0, 0x66,
+                                              gDogFloorEmitterCallbacks[a0->mDogIndex]);
                         AddDogStat(a0, 0, 0x32);
                         AddDogStat(a0, 4, -0x14);
                         AddDogStat(a0, 1, -0x32);
@@ -3791,7 +3795,8 @@ void func_ov003_0218e274(struct DogObject *a0, const s16 *a1, s32 a2) {
                         }
                         break;
                     case 4:
-                        func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x69, gDogFloorEmitterCallbacks[a0->mDogIndex]);
+                        CreateEmitterAtOrigin(gEffects ? gEffects->mUnk_00 : 0, 0x69,
+                                              gDogFloorEmitterCallbacks[a0->mDogIndex]);
                         AddDogStat(a0, 0, 0x3c);
                         AddDogStat(a0, 4, -0x14);
                         AddDogStat(a0, 1, -0x32);

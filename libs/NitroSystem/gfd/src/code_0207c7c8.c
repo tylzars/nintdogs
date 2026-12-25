@@ -15,6 +15,6 @@ void NNS_GfdInitFrmTexVramManager(u32 numBanks, s32 useAsDefault) {
     if (useAsDefault == 0) {
         return;
     }
-    data_0213cd70 = (s32(*)()) NNS_GfdAllocFrmTexVram;
-    data_0213cd74 = NNS_GfdFreeFrmTexVram;
+    NNS_GfdDefaultFuncAllocTexVram = (s32(*)()) NNS_GfdAllocFrmTexVram;
+    NNS_GfdDefaultFuncFreeTexVram = NNS_GfdFreeFrmTexVram;
 }

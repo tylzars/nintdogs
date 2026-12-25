@@ -97,7 +97,7 @@ static inline u16 func_020cb554_inline(u16 a0) {
     return a0;
 }
 
-s32 func_020cb554(struct Unk02085e88 *a0, u16 *a1, s32 a2, u16 *(*a3)(s32, s32), s32 a4) {
+s32 func_020cb554(struct Font *a0, u16 *a1, s32 a2, u16 *(*a3)(s32, s32), s32 a4) {
     s32 v1;
     u16 v2;
     s32 v15;
@@ -114,7 +114,7 @@ s32 func_020cb554(struct Unk02085e88 *a0, u16 *a1, s32 a2, u16 *(*a3)(s32, s32),
     u16 *v21;
     struct TextStack b0;
 
-    v1 = a0->mUnk_17;
+    v1 = a0->mCellHeight;
     v2 = 0;
     v4 = 0;
     b0.mDepth = v2;
@@ -135,10 +135,10 @@ s32 func_020cb554(struct Unk02085e88 *a0, u16 *a1, s32 a2, u16 *(*a3)(s32, s32),
             case 0xa:
                 if (a4 != 0) {
                     if (v12 != 0xa) {
-                        v1 += a2 + a0->mUnk_17;
+                        v1 += a2 + a0->mCellHeight;
                     }
                 } else {
-                    v1 += a2 + a0->mUnk_17;
+                    v1 += a2 + a0->mCellHeight;
                 }
                 break;
             case 0:
@@ -186,15 +186,15 @@ s32 func_020cb554(struct Unk02085e88 *a0, u16 *a1, s32 a2, u16 *(*a3)(s32, s32),
     return v1;
 }
 
-s32 func_020cb534(struct Unk02085e88 *a0, u16 *a1, s32 a2, u16 *(*a3)(s32, s32)) {
+s32 func_020cb534(struct Font *a0, u16 *a1, s32 a2, u16 *(*a3)(s32, s32)) {
     return func_020cb554(a0, a1, a2, a3, 1);
 }
 
-s32 func_020cb514(struct Unk02085e88 *a0, u16 *a1, s32 a2) {
+s32 func_020cb514(struct Font *a0, u16 *a1, s32 a2) {
     return func_020cb554(a0, a1, a2, 0, 0);
 }
 
-u16 *func_020cb2b0(struct Unk02085e88 *a0, u16 *a1, s32 *a2, s32 a3, u16 *(*a4)(s32, s32), s32 a5) {
+u16 *func_020cb2b0(struct Font *a0, u16 *a1, s32 *a2, s32 a3, u16 *(*a4)(s32, s32), s32 a5) {
     s32 v1;
     u32 v6;
     s32 v7;
@@ -284,7 +284,7 @@ u16 *func_020cb2b0(struct Unk02085e88 *a0, u16 *a1, s32 *a2, s32 a3, u16 *(*a4)(
                 if (a5 != 0) {
                     v1 += v11;
                 } else {
-                    v1 += a3 + func_02085fe4(a0, v19);
+                    v1 += a3 + GetCharWidth(a0, v19);
                 }
                 break;
         }
@@ -305,7 +305,7 @@ u16 *func_020cb2b0(struct Unk02085e88 *a0, u16 *a1, s32 *a2, s32 a3, u16 *(*a4)(
     return v24;
 }
 
-s32 func_020cb244(struct Unk02085e88 *a0, u16 *a1, s32 a2, u16 *(*a3)(s32, s32)) {
+s32 func_020cb244(struct Font *a0, u16 *a1, s32 a2, u16 *(*a3)(s32, s32)) {
     s32 v1;
     s32 b8;
 
@@ -336,17 +336,17 @@ s32 func_020cb204(u32 a0) {
     return a0;
 }
 
-static inline s32 func_020cad58_inline(struct Unk020861a4Z a0, s32 a1) {
-    if (a0.mUnk_00_14 == 1) {
+static inline s32 func_020cad58_inline(struct TextAnchor a0, s32 a1) {
+    if (a0.mLineAlign == 1) {
         a1 = (a1 + 1) / 2;
-    } else if (a0.mUnk_00_14 != 2) {
+    } else if (a0.mLineAlign != 2) {
         a1 = 0;
     }
     return a1;
 }
 
-u16 *func_020cad58(struct TagResult *a0, struct Unk02085e88 *a1, struct Unk02086528 *a2, struct Unk020861a4Z a3,
-                   struct Unk020861a4Z a4, s32 a5, s32 a6, u16 *a7, s32 a8, u16 *(*a9)(s32, s32), s32 a10) {
+u16 *func_020cad58(struct TagResult *a0, struct Font *a1, struct TextCanvas *a2, struct TextAnchor a3,
+                   struct TextAnchor a4, s32 a5, s32 a6, u16 *a7, s32 a8, u16 *(*a9)(s32, s32), s32 a10) {
     u16 *v1;
     s32 v2;
     s16 v3;
@@ -396,8 +396,8 @@ u16 *func_020cad58(struct TagResult *a0, struct Unk02085e88 *a1, struct Unk02086
         }
     }
     v2 = func_020cb554(a1, a7, a6, 0, 1);
-    v32 = func_020866b4(a3, v16);
-    v22 = func_0208666c(a4, v2);
+    v32 = GetTextStartX(a3, v16);
+    v22 = GetTextStartY(a4, v2);
     v16 = func_020cad58_inline(a3, v16);
     v32 += v16;
     v28 = v32;
@@ -428,7 +428,7 @@ u16 *func_020cad58(struct TagResult *a0, struct Unk02085e88 *a1, struct Unk02086
                 v32 = v28;
                 func_020cb2b0(a1, v39 + 1, &b0, a5, a9, a10);
                 v32 -= func_020cad58_inline(a3, b0);
-                v22 += a1->mUnk_17 + a6;
+                v22 += a1->mCellHeight + a6;
                 break;
             case 0:
                 if (v38 == 0) {
@@ -445,8 +445,8 @@ u16 *func_020cad58(struct TagResult *a0, struct Unk02085e88 *a1, struct Unk02086
                     v41 = func_020cb554_inline(v41);
                     b1 = 0;
                 }
-                func_020863bc(a1, a2, v32 - func_02085eb0(a1, v41), v22, v41, b2);
-                v32 = a10 != 0 ? v32 + v33 : v32 + (a5 + func_02085fe4(a1, v41));
+                DrawChar(a1, a2, v32 - GetCharLeftOffset(a1, v41), v22, v41, b2);
+                v32 = a10 != 0 ? v32 + v33 : v32 + (a5 + GetCharWidth(a1, v41));
                 break;
         }
         if (v37 != 0) {

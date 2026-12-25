@@ -4,4 +4,4 @@
 #include "types.h"
 #include "code_020742bc.h"
 
-void func_020782bc(NNSG3dResMdl *a0, s32 a1, s32 a2);
+void SetAllMaterialPolyAttrMaskBits(NNSG3dResMdl *mdl, s32 enable, s32 bits);

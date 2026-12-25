@@ -7,7 +7,7 @@
 
 struct Unk02007344;
 struct Unk020bad7c;
-struct Unk02085e88;
+struct Font;
 struct EventMessageScreen;
 
 struct EventMessageScreen {

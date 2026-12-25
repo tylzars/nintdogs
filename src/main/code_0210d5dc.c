@@ -184,17 +184,17 @@ void BurstBalloon(struct ItemObject *item) {
     look = work->mUnk_00;
     switch (look) {
         case 0:
-            func_02081208(work->mUnk_18, 1, PlaceBalloonBurstEmitter);
+            CreateEmitterAtOrigin(work->mUnk_18, 1, PlaceBalloonBurstEmitter);
             break;
         case 1:
-            func_02081208(work->mUnk_18, 2, PlaceBalloonBurstEmitter);
+            CreateEmitterAtOrigin(work->mUnk_18, 2, PlaceBalloonBurstEmitter);
             break;
         case 2:
-            func_02081208(work->mUnk_18, 0, PlaceBalloonBurstEmitter);
+            CreateEmitterAtOrigin(work->mUnk_18, 0, PlaceBalloonBurstEmitter);
             break;
     }
-    func_02081208(work->mUnk_18, 3, PlaceBalloonBurstEmitter);
-    func_02081208(work->mUnk_18, 4, PlaceBalloonBurstEmitter);
+    CreateEmitterAtOrigin(work->mUnk_18, 3, PlaceBalloonBurstEmitter);
+    CreateEmitterAtOrigin(work->mUnk_18, 4, PlaceBalloonBurstEmitter);
     RequestItemRemoval(item);
     func_020dc1f4(item->mStatus.mKind);
 }

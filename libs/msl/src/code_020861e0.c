@@ -6,216 +6,224 @@
 #include "code_02085e88.h"
 #include "linked_list_add_remove_and_walk.h"
 
-s32 func_020866fc(struct FSFile *v1) {
+s32 NopFileCommand(struct FSFile *file) {
     return 0;
 }
 
-s32 func_020866b4(struct Unk020861a4Z a0, s32 a1) {
-    s32 v1;
-    s32 v2;
+s32 GetTextStartX(struct TextAnchor anchor, s32 width) {
+    s32 align;
+    s32 pos;
 
-    v1 = a0.mUnk_00_12;
-    v2 = a0.mUnk_00_0;
-    switch (v1) {
+    align = anchor.mBlockAlign;
+    pos = anchor.mPosition;
+    switch (align) {
         case 1:
-            return v2 - (a1 + 1) / 2;
+            return pos - (width + 1) / 2;
         case 2:
-            v2 -= a1;
+            pos -= width;
             break;
     }
-    return v2;
+    return pos;
 }
 
-s32 func_0208666c(struct Unk020861a4Z a0, s32 a1) {
-    s32 v1;
-    s32 v2;
+s32 GetTextStartY(struct TextAnchor anchor, s32 height) {
+    s32 align;
+    s32 pos;
 
-    v1 = a0.mUnk_00_12;
-    v2 = a0.mUnk_00_0;
-    switch (v1) {
+    align = anchor.mBlockAlign;
+    pos = anchor.mPosition;
+    switch (align) {
         case 1:
-            return v2 - (a1 + 1) / 2;
+            return pos - (height + 1) / 2;
         case 2:
-            v2 -= a1;
+            pos -= height;
             break;
     }
-    return v2;
+    return pos;
 }
 
-void func_02086548(struct Unk02085e88 *a0, struct Unk02086548H *a1) {
-    s32 v9;
-    s32 v8;
-    s32 v7;
-    s32 v6;
-    s32 v5;
-    s32 v4;
-    s32 v3;
-    struct Unk02086548Z *v1;
-    s32 v2;
+// Tag of the image block of a font file.
+#define IMAGE_BLOCK_TAG 0x31474d49
+// Tag of the width block of a font file.
+#define WIDTH_BLOCK_TAG 0x31444957
+// Tag of the code map block of a font file.
+#define CODE_MAP_BLOCK_TAG 0x31504d43
+void InitFont(struct Font *font, struct FontFileHeader *header) {
+    s32 totalBlocks;
+    s32 cellPixels;
+    s32 cellHeight;
+    s32 cellWidth;
+    s32 tag;
+    s32 i;
+    s32 blockCount;
+    struct FontFileBlock *block;
+    s32 step;
 
-    v1 = (struct Unk02086548Z *) a1;
-    v2 = 0xc;
-    v3 = a1->mUnk_08;
-    v4 = 0;
-    if (v3 <= 0) {
+    block = (struct FontFileBlock *) header;
+    step = 0xc;
+    blockCount = header->mBlockCount;
+    i = 0;
+    if (blockCount <= 0) {
         return;
     }
     do {
-        v1 = OFFSET_PTR(struct Unk02086548Z, v1, v2);
-        v5 = v1->mUnk_00;
-        v2 = v1->mUnk_04;
-        switch (v5) {
-            case 0x31474d49:
-                v6 = v1->mUnk_0c_u8;
-                v7 = v1->mUnk_0d;
-                a0->mUnk_16 = v6;
-                a0->mUnk_17 = v7;
-                a0->mUnk_12 = v1->mUnk_12;
-                v8 = (v6 * v7 + 0xf) & ~0xf;
-                a0->mUnk_1f = v1->mUnk_0e;
-                a0->mUnk_1d = v1->mUnk_10_u8;
-                a0->mUnk_1e = v1->mUnk_11;
-                a0->mUnk_1c = v1->mUnk_0f;
-                a0->mUnk_14 = v8 / 0x10;
-                a0->mUnk_00 = OFFSET_PTR(void, v1, v1->mUnk_08);
+        block = OFFSET_PTR(struct FontFileBlock, block, step);
+        tag = block->mTag;
+        step = block->mSize;
+        switch (tag) {
+            case IMAGE_BLOCK_TAG:
+                cellWidth = block->mCellWidth;
+                cellHeight = block->mCellHeight;
+                font->mCellWidth = cellWidth;
+                font->mCellHeight = cellHeight;
+                font->mFallbackIndex = block->mUnk_12;
+                cellPixels = (cellWidth * cellHeight + 0xf) & ~0xf;
+                font->mUnk_1f = block->mUnk_0e;
+                font->mUnk_1d = block->mUnk_10_u8;
+                font->mUnk_1e = block->mUnk_11;
+                font->mUnk_1c = block->mUnk_0f;
+                font->mGlyphStride = cellPixels / 0x10;
+                font->mGlyphData = OFFSET_PTR(void, block, block->mDataOffset);
                 break;
-            case 0x31444957:
-                a0->mUnk_0c = OFFSET_PTR(struct Unk02085eb0, v1, v1->mUnk_08);
-                a0->mUnk_10 = v1->mUnk_0c_u16;
+            case WIDTH_BLOCK_TAG:
+                font->mCharWidths = OFFSET_PTR(struct CharWidths, block, block->mDataOffset);
+                font->mUnk_10 = block->mUnk_0c_u16;
                 break;
-            case 0x31504d43:
-                a0->mUnk_04 = OFFSET_PTR(u16, v1, v1->mUnk_0c);
-                a0->mUnk_08 = OFFSET_PTR(struct Unk02086410, v1, v1->mUnk_08);
-                a0->mUnk_18 = v1->mUnk_12;
-                a0->mUnk_1a = v1->mUnk_10;
+            case CODE_MAP_BLOCK_TAG:
+                font->mCodeTable = OFFSET_PTR(u16, block, block->mCodeTableOffset);
+                font->mCodeRanges = OFFSET_PTR(struct CodeRange, block, block->mDataOffset);
+                font->mCodeCount = block->mUnk_12;
+                font->mRangeCount = block->mUnk_10;
                 break;
         }
-        v4++;
-        v9 = a1->mUnk_08;
-    } while (v4 < v9);
+        i++;
+        totalBlocks = header->mBlockCount;
+    } while (i < totalBlocks);
 }
 
-void func_02086528(struct Unk02086528 *a0, u8 *a1, s32 a2, s32 a3, s32 a4, struct Unk02085e88 *a5) {
-    a0->mUnk_00 = a1;
-    a0->mUnk_04 = a2;
-    a0->mUnk_06 = a3;
-    a0->mUnk_08 = a4;
-    a0->mUnk_0c = a5;
+void InitTextCanvas(struct TextCanvas *canvas, u8 *charBase, s32 width, s32 height, s32 value08, struct Font *font) {
+    canvas->mCharBase = charBase;
+    canvas->mWidth = width;
+    canvas->mHeight = height;
+    canvas->mUnk_08 = value08;
+    canvas->mFont = font;
 }
 
-s32 func_020864c4(u32 a0, s32 a1, s32 a2, u16 *a3, u16 a4, u16 a5) {
-    s32 v1;
-    u32 v2;
+s32 FindGlyphInTable(u32 code, s32 low, s32 high, u16 *codes, u16 firstIndex, u16 fallback) {
+    s32 mid;
+    u32 entry;
 
-    while (a1 <= a2) {
-        v1 = a1 + (a2 - a1 >> 1);
-        v2 = a3[v1];
-        if (v2 > a0) {
-            a2 = v1 - 1;
-        } else if (v2 < a0) {
-            a1 = v1 + 1;
+    while (low <= high) {
+        mid = low + (high - low >> 1);
+        entry = codes[mid];
+        if (entry > code) {
+            high = mid - 1;
+        } else if (entry < code) {
+            low = mid + 1;
         } else {
-            return a4 + v1;
+            return firstIndex + mid;
         }
     }
-    return a5;
+    return fallback;
 }
 
-s32 func_02086410(struct Unk02085e88 *a0, u32 a1) {
-    s32 v2;
-    s32 v1;
+s32 FindFontGlyphIndex(struct Font *font, u32 code) {
+    s32 i;
+    s32 index;
 
-    v1 = 0;
-    for (v2 = 0; v2 < a0->mUnk_1a; v2++) {
-        if (a0->mUnk_08[v2].mUnk_00 <= a1 && a1 <= a0->mUnk_08[v2].mUnk_02) {
-            return v1 + a1 - a0->mUnk_08[v2].mUnk_00;
+    index = 0;
+    for (i = 0; i < font->mRangeCount; i++) {
+        if (font->mCodeRanges[i].mFirst <= code && code <= font->mCodeRanges[i].mLast) {
+            return index + code - font->mCodeRanges[i].mFirst;
         }
-        v1 += a0->mUnk_08[v2].mUnk_02 - a0->mUnk_08[v2].mUnk_00 + 1;
+        index += font->mCodeRanges[i].mLast - font->mCodeRanges[i].mFirst + 1;
     }
-    return func_020864c4(a1, 0, a0->mUnk_18 - 1, a0->mUnk_04, v1, a0->mUnk_12);
+    return FindGlyphInTable(code, 0, font->mCodeCount - 1, font->mCodeTable, index, font->mFallbackIndex);
 }
 
-void func_020863bc(struct Unk02085e88 *a0, struct Unk02086528 *a1, s32 a2, s32 a3, u16 a4, s32 a5) {
-    func_020861e0(a0, a1, a2, a3, (u16) func_02086410(a0, a4), a5);
+void DrawChar(struct Font *font, struct TextCanvas *canvas, s32 x, s32 y, u16 code, s32 color) {
+    DrawGlyph(font, canvas, x, y, (u16) FindFontGlyphIndex(font, code), color);
 }
 
-s32 func_02086374(struct Unk02086528 *a0, s32 a1, s32 a2) {
-    s32 v1;
-    s32 v2;
+s32 GetCanvasRowAddress(struct TextCanvas *canvas, s32 x, s32 y) {
+    s32 scaledWidth;
+    s32 address;
 
-    v1 = a0->mUnk_04 << 4;
-    v2 = (s32) a0->mUnk_00 + (v1 / 8 * (a2 >> 3) + (a1 >> 3 << 4) << 1);
-    return v2 + ((a2 & 7) << 2);
+    scaledWidth = canvas->mWidth << 4;
+    address = (s32) canvas->mCharBase + (scaledWidth / 8 * (y >> 3) + (x >> 3 << 4) << 1);
+    return address + ((y & 7) << 2);
 }
 
-void func_020861e0(struct Unk02085e88 *a0, struct Unk02086528 *a1, s32 a2, s32 a3, u16 a4, s32 a5) {
-    struct Unk02085eb0 b0;
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    u16 v6;
-    u16 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    u16 *v12;
-    s32 v13;
-    s32 v14;
-    s32 v15;
-    s32 v16;
+// Draws a 1-bit glyph into the 4bpp canvas in one colour.
+void DrawGlyph(struct Font *font, struct TextCanvas *canvas, s32 x, s32 y, u16 glyph, s32 color) {
+    struct CharWidths cellSize;
+    s32 width;
+    s32 height;
+    s32 tileRowStep;
+    s32 rowWidth;
+    s32 rowAddr;
+    u16 bits;
+    u16 bitCount;
+    s32 drawX;
+    s32 dst;
+    s32 pixels;
+    s32 endY;
+    u16 *src;
+    s32 colorNibble;
+    s32 endX;
+    s32 shift;
+    s32 column;
 
-    v1 = a1->mUnk_04;
-    v2 = a1->mUnk_06;
-    v4 = (v1 << 3) / 8;
-    b0 = *(struct Unk02085eb0 *) &a0->mUnk_16;
-    v12 = (u16 *) a0->mUnk_00 + a0->mUnk_14 * a4;
-    v6 = 0;
-    v7 = 0;
-    v5 = func_02086374(a1, a2, a3);
-    v10 = *(s32 *) v5;
-    v9 = v5;
-    v11 = a3 + b0.mUnk_01;
-    if (a3 >= v11) {
+    width = canvas->mWidth;
+    height = canvas->mHeight;
+    rowWidth = (width << 3) / 8;
+// The cell size read as a width pair: mLeftOffset holds the cell width and mWidth the cell height.
+    cellSize = *(struct CharWidths *) &font->mCellWidth;
+    src = (u16 *) font->mGlyphData + font->mGlyphStride * glyph;
+    bits = 0;
+    bitCount = 0;
+    rowAddr = GetCanvasRowAddress(canvas, x, y);
+    pixels = *(s32 *) rowAddr;
+    dst = rowAddr;
+    endY = y + cellSize.mWidth;
+    if (y >= endY) {
         return;
     }
-    v3 = v4 << 2;
-    v13 = a5 & 0xf;
-    v14 = a2 + b0.mUnk_00;
+    tileRowStep = rowWidth << 2;
+    colorNibble = color & 0xf;
+    endX = x + cellSize.mLeftOffset;
     do {
-        if (a3 >= v2) {
+        if (y >= height) {
             return;
         }
-        for (v8 = a2; v8 < v14; v8++) {
-            if (v7 == 0) {
-                v6 = *v12;
+        for (drawX = x; drawX < endX; drawX++) {
+            if (bitCount == 0) {
+                bits = *src;
             }
-            if ((v6 & 1) == 0 && v8 >= 0 && v8 < v1 && a3 >= 0) {
-                v15 = (v8 & 7) << 2;
-                v10 = (v10 & ~(0xf << v15)) | (v13 << v15);
+            if ((bits & 1) == 0 && drawX >= 0 && drawX < width && y >= 0) {
+                shift = (drawX & 7) << 2;
+                pixels = (pixels & ~(0xf << shift)) | (colorNibble << shift);
             }
-            v6 >>= 1;
-            v7++;
-            v16 = v8 & 7;
-            if (v7 > 0xf) {
-                v7 = 0;
-                v12++;
+            bits >>= 1;
+            bitCount++;
+            column = drawX & 7;
+            if (bitCount > 0xf) {
+                bitCount = 0;
+                src++;
             }
-            if (v16 == 7) {
-                *(s32 *) v9 = v10;
-                v9 += 0x20;
-                v10 = *(s32 *) v9;
+            if (column == 7) {
+                *(s32 *) dst = pixels;
+                dst += 0x20;
+                pixels = *(s32 *) dst;
             }
         }
-        if ((a3 & 7) == 7) {
-            v5 = v5 + v3 - 0x1c;
+        if ((y & 7) == 7) {
+            rowAddr = rowAddr + tileRowStep - 0x1c;
         } else {
-            v5 += 4;
+            rowAddr += 4;
         }
-        *(s32 *) v9 = v10;
-        v9 = v5;
-        v10 = *(s32 *) v9;
-    } while (++a3 < v11);
+        *(s32 *) dst = pixels;
+        dst = rowAddr;
+        pixels = *(s32 *) dst;
+    } while (++y < endY);
 }

@@ -172,12 +172,12 @@ s32 CountObjTextBoxTiles(void) {
 
 void PrintBgTextBoxChar(s32 layer, s32 boxIndex, s32 posX, s32 posY, u16 code, s32 color) {
     struct TextBox *box;
-    struct Unk02085e88 *font;
+    struct Font *font;
 
     box = &(&gTextBoxPool->mBoxes)[boxIndex];
     font = gFont;
-    func_02085e88(font, 0xe011);
-    func_020863bc(font, (struct Unk02086528 *) &box->mData.mUnk_0c, posX, posY, code, color);
+    SetFallbackChar(font, 0xe011);
+    DrawChar(font, (struct TextCanvas *) &box->mData.mUnk_0c, posX, posY, code, color);
     box->mData.mBgUploadPending = 1;
 }
 
@@ -246,7 +246,7 @@ void InitBgTextBoxMap(s32 layer, struct TextBox *box) {
         }
     }
     box->mChars = (u8 *) GetBgTextBoxChars(gTextBoxPool, parts);
-    func_02086528((struct Unk02086528 *) &parts->mUnk_0c, box->mChars, (u16) (width << 3), (u16) (height << 3), 0, 0);
+    InitTextCanvas((struct TextCanvas *) &parts->mUnk_0c, box->mChars, (u16) (width << 3), (u16) (height << 3), 0, 0);
     parts->mBgUploadPending = 1;
 }
 
@@ -307,24 +307,24 @@ void ClearTextBoxByKey(s32 layer, s32 key) {
 }
 
 static inline void PrepareTextBoxPrint(s32 layer, s32 key, struct Unk02085ce8B *label, struct TextBox **outBoxes,
-                                       struct Unk020861a4Z *alignX, struct Unk020861a4Z *alignY) {
-    alignX->mUnk_00_0 = 0;
+                                       struct TextAnchor *alignX, struct TextAnchor *alignY) {
+    alignX->mPosition = 0;
     *outBoxes = &gTextBoxPool->mBoxes;
-    alignX->mUnk_00_12 = label->mUnk_00_c;
-    alignX->mUnk_00_14 = label->mUnk_00_e;
-    alignY->mUnk_00_0 = 0;
-    alignY->mUnk_00_12 = label->mUnk_02_c;
-    alignY->mUnk_00_14 = label->mUnk_02_e;
+    alignX->mBlockAlign = label->mUnk_00_c;
+    alignX->mLineAlign = label->mUnk_00_e;
+    alignY->mPosition = 0;
+    alignY->mBlockAlign = label->mUnk_02_c;
+    alignY->mLineAlign = label->mUnk_02_e;
     SetObjTextBoxPalette(layer, FindObjTextBox(layer, key), label->mUnk_06_8);
 }
 
 void PrintTextBox(s32 layer, struct Unk02085ce8 *labelLayout, s32 boxKey, s32 labelIndex, void *text) {
     struct Unk02085ce8B *label;
-    struct Unk020861a4Z alignX;
-    struct Unk020861a4Z alignY;
+    struct TextAnchor alignX;
+    struct TextAnchor alignY;
     struct TextBox *box;
 
-    label = func_02085ce8(labelLayout, labelIndex);
+    label = GetLayoutLabel(labelLayout, labelIndex);
     PrepareTextBoxPrint(layer, boxKey, label, &box, &alignX, &alignY);
     PrintObjTextBox(layer, box, boxKey, alignX, alignY, label->mUnk_04, label->mUnk_05, text, label->mUnk_06, -1, -1,
                     0);
@@ -333,11 +333,11 @@ void PrintTextBox(s32 layer, struct Unk02085ce8 *labelLayout, s32 boxKey, s32 la
 void PrintTextBoxFixedPitch(s32 layer, struct Unk02085ce8 *labelLayout, s32 boxKey, s32 labelIndex, void *text,
                             s32 pitch) {
     struct Unk02085ce8B *label;
-    struct Unk020861a4Z alignX;
-    struct Unk020861a4Z alignY;
+    struct TextAnchor alignX;
+    struct TextAnchor alignY;
     struct TextBox *box;
 
-    label = func_02085ce8(labelLayout, labelIndex);
+    label = GetLayoutLabel(labelLayout, labelIndex);
     PrepareTextBoxPrint(layer, boxKey, label, &box, &alignX, &alignY);
     PrintObjTextBox(layer, box, boxKey, alignX, alignY, label->mUnk_04, label->mUnk_05, text, label->mUnk_06, -1, pitch,
                     0);
@@ -346,11 +346,11 @@ void PrintTextBoxFixedPitch(s32 layer, struct Unk02085ce8 *labelLayout, s32 boxK
 void PrintTextBoxMessage(s32 layer, struct Unk02085ce8 *labelLayout, s32 boxKey, s32 labelIndex,
                          struct Unk020cb9f8 *messages, s32 messageId, s32 args, u16 *(*insertFunc)(s32, s32)) {
     struct Unk02085ce8B *label;
-    struct Unk020861a4Z alignX;
-    struct Unk020861a4Z alignY;
+    struct TextAnchor alignX;
+    struct TextAnchor alignY;
     struct TextBox *box;
 
-    label = func_02085ce8(labelLayout, labelIndex);
+    label = GetLayoutLabel(labelLayout, labelIndex);
     PrepareTextBoxPrint(layer, boxKey, label, &box, &alignX, &alignY);
     PrintObjTextBox(layer, box, boxKey, alignX, alignY, label->mUnk_04, label->mUnk_05,
                     func_020cbbe8(messages, messageId, args), label->mUnk_06, -1, -1, insertFunc);

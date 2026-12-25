@@ -99,7 +99,7 @@ void InitGame(void) {
     InitMicRecognizer(heap);
     InitSound(heap);
     LoadDebugFont(heap, gDbgfontNcgrPath, gDbgfontNclrPath);
-    func_02065194(0x14);
+    SetCardThreadPriority(0x14);
     NNS_G3dGeUseFastDma(1);
     func_020c0e24();
     LoadFont(heap);

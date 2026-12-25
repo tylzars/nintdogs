@@ -5,5 +5,5 @@
 
 NNSG3dGlb *NNS_G3dGlbSetBaseScale(const Vec3 *a0);
 NNSG3dGlb *NNS_G3dGlbSetBaseTrans(const Vec3 *a0);
-void func_02074910(void);
-void func_020749f8(void);
+void WriteG3dCameraWithBase(void);
+void WriteG3dCamera(void);

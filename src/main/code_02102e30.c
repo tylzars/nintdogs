@@ -43,7 +43,7 @@ void SetCellTransform(s32 layer, s32 cell, s32 x, s32 y, s32 scaleX, s32 scaleY,
     affine = &((struct Unk0210309cY *) oam->mUnk_04)->mUnk_00[affineIndex];
     MTX_Rot22_(&rotation, FX_SinCosTable_[angle >> 4 << 1], FX_SinCosTable_[(angle >> 4 << 1) + 1]);
     func_0206670c(&scale, scaleX, scaleY);
-    func_02066724(&rotation, &scale, &matrix);
+    ComputeMtx22Product(&rotation, &scale, &matrix);
     record = &gConsole->mLayers[layer];
     attr = GetLayoutEntryFirstRecord(record->mImages, record->mCellLayout->mCells[cell].mImage);
     attr->mAttr01 = (attr->mAttr01 & 0xfe00ff00) | (y & 0xff) | (x & 0x1ff) << 0x10;

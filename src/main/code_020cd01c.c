@@ -131,7 +131,7 @@ static inline void func_020cd624_inline(struct Unk020cd6bc *a0, struct RTCDate *
     s64 v1;
     OwnerInfo b0;
 
-    v1 = func_02080d64();
+    v1 = GetClockOffset();
     OS_GetOwnerInfo(&b0);
     a0->mUnk_00 = v1 & 0xffffffff;
     a0->mUnk_04 = (v1 >> 32) & 0xffffffff;
@@ -280,7 +280,7 @@ s64 func_020cd01c(struct Unk020cd6bc *a0, struct RTCDate *a1, struct RTCTime *a2
         }
     }
     if (v1 != 0) {
-        v2 = func_02080d64();
+        v2 = GetClockOffset();
         v3 = (s64) a0->mUnk_04 << 32 | (u32) a0->mUnk_00;
         b1.mYear = a0->mUnk_13;
         b1.mMonth = a0->mUnk_12;

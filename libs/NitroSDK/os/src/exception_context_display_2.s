@@ -1,5 +1,5 @@
     .text
-    .extern data_021540c4
+    .extern OSi_UserExceptionHandler
     .extern OSi_UserExceptionHandlerArg
     .extern OSi_ExContext
     .extern OS_EnableProtectionUnit
@@ -61,7 +61,7 @@ OSi_SetExContext_context:
     .word OSi_ExContext
     .size OSi_SetExContext, . - OSi_SetExContext
 
-// Calls the user exception callback (data_021540c4) with the context OSi_ExContext and the argument
+// Calls the user exception callback (OSi_UserExceptionHandler) with the context OSi_ExContext and the argument
 //   OSi_UserExceptionHandlerArg, in system mode with IRQ off on the current stack, with the protection unit turned on around the
 //   call; returns at once when no callback is set.
     .global OSi_DisplayExContext
@@ -97,7 +97,7 @@ OSi_DisplayExContext:
     bx lr
 OSi_DisplayExContext_callback:
     // the user exception callback (0: none)
-    .word data_021540c4
+    .word OSi_UserExceptionHandler
 OSi_DisplayExContext_system_mode_irq_off:
     // cpsr: system mode (0x1f), IRQ disabled (0x80)
     .word 0x0000009f

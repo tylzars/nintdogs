@@ -64,18 +64,18 @@
 void PrintTextBoxAt(s32 layer, struct Unk02085ce8 *labelLayout, s32 boxKey, s32 labelIndex, s32 posX, s32 posY,
                     u16 *text) {
     struct Unk02085ce8B *label;
-    struct Unk020861a4Z alignX;
-    struct Unk020861a4Z alignY;
+    struct TextAnchor alignX;
+    struct TextAnchor alignY;
     struct TextBox *box;
 
-    label = func_02085ce8(labelLayout, labelIndex);
+    label = GetLayoutLabel(labelLayout, labelIndex);
     box = &gTextBoxPool->mBoxes;
-    alignX.mUnk_00_0 = posX;
-    alignX.mUnk_00_12 = label->mUnk_00_c;
-    alignX.mUnk_00_14 = label->mUnk_00_e;
-    alignY.mUnk_00_0 = posY;
-    alignY.mUnk_00_12 = label->mUnk_02_c;
-    alignY.mUnk_00_14 = label->mUnk_02_e;
+    alignX.mPosition = posX;
+    alignX.mBlockAlign = label->mUnk_00_c;
+    alignX.mLineAlign = label->mUnk_00_e;
+    alignY.mPosition = posY;
+    alignY.mBlockAlign = label->mUnk_02_c;
+    alignY.mLineAlign = label->mUnk_02_e;
     SetObjTextBoxPalette(layer, FindObjTextBox(layer, boxKey), label->mUnk_06_8);
     PrintObjTextBox(layer, box, boxKey, alignX, alignY, label->mUnk_04, label->mUnk_05, text, label->mUnk_06, -1, -1,
                     0);
@@ -84,18 +84,18 @@ void PrintTextBoxAt(s32 layer, struct Unk02085ce8 *labelLayout, s32 boxKey, s32 
 void PrintTextBoxFixedPitchAt(s32 layer, struct Unk02085ce8 *labelLayout, s32 boxKey, s32 labelIndex, s32 pitch,
                               s32 posX, s32 posY, u16 *text) {
     struct Unk02085ce8B *label;
-    struct Unk020861a4Z alignX;
-    struct Unk020861a4Z alignY;
+    struct TextAnchor alignX;
+    struct TextAnchor alignY;
     struct TextBox *box;
 
-    label = func_02085ce8(labelLayout, labelIndex);
+    label = GetLayoutLabel(labelLayout, labelIndex);
     box = &gTextBoxPool->mBoxes;
-    alignX.mUnk_00_0 = posX;
-    alignX.mUnk_00_12 = label->mUnk_00_c;
-    alignX.mUnk_00_14 = label->mUnk_00_e;
-    alignY.mUnk_00_0 = posY;
-    alignY.mUnk_00_12 = label->mUnk_02_c;
-    alignY.mUnk_00_14 = label->mUnk_02_e;
+    alignX.mPosition = posX;
+    alignX.mBlockAlign = label->mUnk_00_c;
+    alignX.mLineAlign = label->mUnk_00_e;
+    alignY.mPosition = posY;
+    alignY.mBlockAlign = label->mUnk_02_c;
+    alignY.mLineAlign = label->mUnk_02_e;
     SetObjTextBoxPalette(layer, FindObjTextBox(layer, boxKey), label->mUnk_06_8);
     PrintObjTextBox(layer, box, boxKey, alignX, alignY, label->mUnk_04, label->mUnk_05, text, label->mUnk_06, -1, pitch,
                     0);
@@ -109,40 +109,40 @@ void PrintBgTextBox(s32 layer, struct Unk02085ce8 *labelLayout, s32 boxIndex, s3
     s32 spaceX;
     s32 spaceY;
     struct BgTextBoxData *parts;
-    struct Unk02085e88 *font;
-    struct Unk020861a4Z alignX;
-    struct Unk020861a4Z alignY;
+    struct Font *font;
+    struct TextAnchor alignX;
+    struct TextAnchor alignY;
     s32 drawState[5];
 
     box = &(&gTextBoxPool->mBoxes)[boxIndex];
     parts = &box->mData;
     canvas = &parts->mUnk_0c;
-    label = func_02085ce8(labelLayout, labelIndex);
+    label = GetLayoutLabel(labelLayout, labelIndex);
     spaceX = label->mUnk_04;
     spaceY = label->mUnk_05;
     labelFlags = label->mUnk_06;
     font = gFont;
-    alignX.mUnk_00_0 = 0;
-    alignX.mUnk_00_12 = 0;
-    alignX.mUnk_00_14 = label->mUnk_00_e;
-    alignY.mUnk_00_0 = 0;
-    alignY.mUnk_00_12 = 0;
-    alignY.mUnk_00_14 = label->mUnk_02_e;
+    alignX.mPosition = 0;
+    alignX.mBlockAlign = 0;
+    alignX.mLineAlign = label->mUnk_00_e;
+    alignY.mPosition = 0;
+    alignY.mBlockAlign = 0;
+    alignY.mLineAlign = label->mUnk_02_e;
     switch (label->mUnk_00_c) {
         case 1:
-            alignX.mUnk_00_0 +=
+            alignX.mPosition +=
                 ((box->mWidth << 3) - func_020cb244(font, text, spaceX, GetScriptTagTextWrapper) + 1) / 2;
             break;
         case 2:
-            alignX.mUnk_00_0 += (box->mWidth << 3) - func_020cb244(font, text, spaceX, GetScriptTagTextWrapper);
+            alignX.mPosition += (box->mWidth << 3) - func_020cb244(font, text, spaceX, GetScriptTagTextWrapper);
             break;
     }
     switch (label->mUnk_02_c) {
         case 1:
-            alignY.mUnk_00_0 += ((box->mHeight << 3) - func_02085ecc(font, text, spaceY) + 1) / 2;
+            alignY.mPosition += ((box->mHeight << 3) - ComputeTextBlockHeight(font, text, spaceY) + 1) / 2;
             break;
         case 2:
-            alignY.mUnk_00_0 += (box->mHeight << 3) - func_02085ecc(font, text, spaceY);
+            alignY.mPosition += (box->mHeight << 3) - ComputeTextBlockHeight(font, text, spaceY);
             break;
     }
     func_020cacf0(drawState, font, canvas, alignX, alignY, spaceX, spaceY, text, labelFlags, GetScriptTagTextWrapper);

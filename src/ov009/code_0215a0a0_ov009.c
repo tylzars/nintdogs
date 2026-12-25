@@ -133,15 +133,15 @@ void WalkModelSbcTree(NNSG3dResMdl *model, s32 node, s32 depth) {
     u8 list4[0x80];
     u8 list5[0x80];
 
-    count1 = func_02077d30(list1, (u8 *) model + model->mOfsSbc, node);
+    count1 = GetSbcChildNodeIds(list1, (u8 *) model + model->mOfsSbc, node);
     for (i = 0; i < count1; i++) {
-        count2 = func_02077d30(list2, (u8 *) model + model->mOfsSbc, list1[i]);
+        count2 = GetSbcChildNodeIds(list2, (u8 *) model + model->mOfsSbc, list1[i]);
         for (j = 0; j < count2; j++) {
-            count3 = func_02077d30(list3, (u8 *) model + model->mOfsSbc, list2[j]);
+            count3 = GetSbcChildNodeIds(list3, (u8 *) model + model->mOfsSbc, list2[j]);
             for (k = 0; k < count3; k++) {
-                count4 = func_02077d30(list4, (u8 *) model + model->mOfsSbc, list3[k]);
+                count4 = GetSbcChildNodeIds(list4, (u8 *) model + model->mOfsSbc, list3[k]);
                 for (index4 = 0; index4 < count4; index4++) {
-                    count5 = func_02077d30(list5, GetModelSbc(model), list4[index4]);
+                    count5 = GetSbcChildNodeIds(list5, GetModelSbc(model), list4[index4]);
                     for (index5 = 0; index5 < count5; index5++) {
                         WalkModelSbcTree(model, list5[index5], depth + 5);
                     }
@@ -228,7 +228,7 @@ s32 InitNinlogoScreen(void) {
     InitHeapAllocator(allocWork, heap, 4);
     zero = 0;
     for (i = 0; i < 3; i++) {
-        gNinlogoWork->mJointAnms[i] = func_02077f34(allocWork, gNinlogoWork->mJointAnmData[0], model);
+        gNinlogoWork->mJointAnms[i] = AllocAnmObj(allocWork, gNinlogoWork->mJointAnmData[0], model);
         NNS_G3dAnmObjInit(gNinlogoWork->mJointAnms[i], gNinlogoWork->mJointAnmData[i], model, zero);
         entry = 0;
         anm = gNinlogoWork->mJointAnms[i];
@@ -278,7 +278,7 @@ s32 InitNinlogoScreen(void) {
         work = gNinlogoWork;
         NNS_G3dRenderObjAddAnmObj(&work->mRenderObj, work->mJointAnms[i]);
     }
-    gNinlogoWork->mWinkAnm = func_02077f34(allocWork, gNinlogoWork->mWinkAnmData, model);
+    gNinlogoWork->mWinkAnm = AllocAnmObj(allocWork, gNinlogoWork->mWinkAnmData, model);
     winkWork = gNinlogoWork;
     NNS_G3dAnmObjInit(winkWork->mWinkAnm, winkWork->mWinkAnmData, model,
                       NNS_G3dGetTex((NNSG3dResFileHeader *) resFile));
@@ -377,7 +377,7 @@ void UpdateNinlogoScreen(void) {
         NNS_G3dGlbSetBaseScale(&scale);
     }
     NNS_G3dGlbSetBaseTrans(&trans);
-    func_02074910();
+    WriteG3dCameraWithBase();
     NNS_G3dDraw(&gNinlogoWork->mRenderObj);
     NNS_G3dGeFlushBuffer();
     NopNinlogoEntries_inline();

@@ -3,22 +3,22 @@
 #include "types.h"
 #include "model_set_and_texture_getters.h"
 
-struct Unk02077d9c;
+struct SbcCommand;
 
-struct Unk02077d9c {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 mUnk_01;
-    /* 2 */ u8 mUnk_02;
+struct SbcCommand {
+    /* 0 */ u8 mOpcode;
+    /* 1 */ u8 mNodeId;
+    /* 2 */ u8 mParentId;
 };
 
-extern const s8 data_02129148[];
-extern s32 (*data_0213cd70)();
-extern s32 (*data_0213cd74)();
-extern s32 (*data_0213cd78)();
-extern s32 (*data_0213cd7c)();
+extern const s8 gSbcCommandSizes[];
+extern s32 (*NNS_GfdDefaultFuncAllocTexVram)();
+extern s32 (*NNS_GfdDefaultFuncFreeTexVram)();
+extern s32 (*NNS_GfdDefaultFuncAllocPlttVram)();
+extern s32 (*NNS_GfdDefaultFuncFreePlttVram)();
 
 void NNS_G3dGeSetBuffer(s32 *commandBuffer);
 s32 NNS_G3dResDefaultSetup(NNSG3dResFileHeader *file);
-s32 func_02077d30(u8 *a0, void *a1, s32 a2);
-struct Unk02077d9c *func_02077d9c(struct Unk02077d9c *a0, s32 a1);
-s32 func_02077dfc(struct Unk02077d9c *a0);
+s32 GetSbcChildNodeIds(u8 *childIds, void *sbc, s32 parentId);
+struct SbcCommand *FindSbcCommand(struct SbcCommand *sbc, s32 opcode);
+s32 GetSbcCommandSize(struct SbcCommand *command);

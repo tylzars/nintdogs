@@ -82,9 +82,9 @@ void func_02113e44(struct ItemObject *a0, s32 *a1) {
     v1->mUnk_20 = ArchiveFileGetAddress(b0);
     snprintf(b0, 0x40, "%s:bg_piano.NSCR", a0->mArcName);
     v1->mUnk_24 = ArchiveFileGetAddress(b0);
-    func_020739e8(v1->mUnk_18, &v1->mUnk_28);
-    func_02073978(v1->mUnk_1c, &v1->mUnk_2c);
-    func_020739e8(v1->mUnk_20, &v1->mUnk_30);
+    GetUnpackedPaletteData(v1->mUnk_18, &v1->mUnk_28);
+    GetUnpackedCharData(v1->mUnk_1c, &v1->mUnk_2c);
+    GetUnpackedPaletteData(v1->mUnk_20, &v1->mUnk_30);
     NNS_G2dGetUnpackedScreenData(v1->mUnk_24, &v1->mUnk_34);
     for (v2 = 0; v2 < 0x28; v2++) {
         v1->mUnk_38[v2].mVisible = 1;

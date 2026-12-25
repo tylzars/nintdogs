@@ -59,6 +59,6 @@ struct Unk02154350 {
     /* 10c */ s32 mUnk_10c;
 };
 
-s32 func_02070c3c(struct NNSSndSeqPlayer **a0);
-s32 func_02070c60(struct NNSSndSeqPlayer **a0);
-s32 func_02070c84(struct NNSSndSeqPlayer **a0);
+s32 GetSndSeqArcIndex(struct NNSSndSeqPlayer **handle);
+s32 GetSndSeqArcNo(struct NNSSndSeqPlayer **handle);
+s32 GetSndSeqNo(struct NNSSndSeqPlayer **handle);

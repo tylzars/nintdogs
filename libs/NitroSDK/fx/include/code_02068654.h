@@ -4,5 +4,5 @@
 
 extern const s16 FX_AtanIdxTable_[];
 
-s32 func_02068654(s32 a0);
+s32 ComputeAtanIdx(s32 ratio);
 void FX_Init(void);

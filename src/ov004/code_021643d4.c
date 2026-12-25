@@ -2295,7 +2295,7 @@ void func_ov004_02165004(struct DogObject *a0) {
                 a0->mStateValue = 0;
             }
             v5 = gEffects ? gEffects->mUnk_00 : 0;
-            func_02081208(v5, 0x65, gDogFloorEmitterCallbacks[a0->mDogIndex]);
+            CreateEmitterAtOrigin(v5, 0x65, gDogFloorEmitterCallbacks[a0->mDogIndex]);
             PlayDogEventSound(&a0->mSound, -2, 0);
         }
     }

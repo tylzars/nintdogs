@@ -27,7 +27,7 @@ void CARDi_OnReadCard(void) {
     if (v1 == 0) {
         OS_DisableIrqMask(CARD_IRQ_MASK);
         OS_ResetRequestIrqMask(CARD_IRQ_MASK);
-        func_02066270();
+        FinishCardRomRead();
     } else {
         SetCardDma();
     }

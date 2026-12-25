@@ -256,7 +256,7 @@ void BurstBubble(struct ItemObject *item) {
     if (burstSystem) {
         particles = burstSystem->mUnk_00;
     }
-    func_02081208(particles, 0x14, PlaceBubbleBurstEmitter);
+    CreateEmitterAtOrigin(particles, 0x14, PlaceBubbleBurstEmitter);
     work->mPresent = 0;
     ComputeViewPos(func_020a5fcc(), &item->mMotion.mPos, &viewPos);
     PlayItemSoundAt(&item->mSound, 7, &viewPos);
