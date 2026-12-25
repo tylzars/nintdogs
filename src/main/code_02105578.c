@@ -39,21 +39,21 @@ void SetupHomeSceneLeave(struct HomeScene *home) {
     StartKeepItemSlideOut();
 }
 
-void UpdateHomeSceneLeave(struct HomeScene *frames) {
-    struct Console *system;
+void UpdateHomeSceneLeave(struct HomeScene *home) {
+    struct Console *console;
     s32 nextScene;
     s32 count;
 
-    system = gConsole;
-    nextScene = system->mNextScene;
+    console = gConsole;
+    nextScene = console->mNextScene;
     if (nextScene == SCENE_HOME_CLOCK || nextScene == SCENE_KEYBOARD) {
-        system->mLeaveDone = TRUE;
+        console->mLeaveDone = TRUE;
         return;
     }
-    count = frames->mStateFrames;
+    count = home->mStateFrames;
     if (count < 0x10) {
-        frames->mStateFrames = count + 1;
+        home->mStateFrames = count + 1;
     } else {
-        system->mLeaveDone = TRUE;
+        console->mLeaveDone = TRUE;
     }
 }

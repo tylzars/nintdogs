@@ -29,6 +29,6 @@ void AdvanceDogShowJudge(struct DogShowJudgeScreen *screen);
 void NopSetupDogShowJudgeMain(void);
 void NopAdvanceDogShowJudgeMain(void);
 void SetupDogShowJudgeOpen(struct DogShowJudgeScreen *screen);
-void AdvanceDogShowJudgeOpen(struct DogShowJudgeScreen *screen, s32 a1);
+void AdvanceDogShowJudgeOpen(struct DogShowJudgeScreen *screen, s32 unused);
 void NopSetupDogShowJudgeClose(void);
 void AdvanceDogShowJudgeClose(void);

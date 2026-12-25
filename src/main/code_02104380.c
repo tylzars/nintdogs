@@ -177,21 +177,21 @@ void SetupCompeSelectSceneEnter(struct CompeSelectScene *scene) {
     StartSubFadeToClear(0x10);
 }
 
-void UpdateCompeSelectSceneEnter(struct CompeSelectScene *stateFrames) {
-    stateFrames->mStateFrames++;
+void UpdateCompeSelectSceneEnter(struct CompeSelectScene *scene) {
+    scene->mStateFrames++;
     if (!IsSubBrightnessFadeClear()) {
         return;
     }
     FinishConsoleSceneEnter();
 }
 
-void SetupCompeSelectSceneLeave(struct CompeSelectScene *stateFrames) {
-    stateFrames->mStateFrames = 0;
+void SetupCompeSelectSceneLeave(struct CompeSelectScene *scene) {
+    scene->mStateFrames = 0;
     StartSubFadeToFadedPositive(0x10);
 }
 
-void UpdateCompeSelectSceneLeave(struct CompeSelectScene *stateFrames) {
-    stateFrames->mStateFrames++;
+void UpdateCompeSelectSceneLeave(struct CompeSelectScene *scene) {
+    scene->mStateFrames++;
     if (IsSubBrightnessFadeFaded()) {
         gConsole->mLeaveDone = TRUE;
     }

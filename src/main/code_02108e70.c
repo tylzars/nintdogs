@@ -91,8 +91,10 @@ void InitAgPoint(struct AgPointScreen *screen) {
     InitNumberDisplay(&screen->mOpeningTimeLimitDigits, 0, 0x22, 0x14, 4, screen->mTimeLimitHundredths, FALSE, 0);
     InitSlideByOffset(&screen->mTopSlide, CELL_LAYER_MAIN, gAgPointTopSlideCells, 1, 0, -0x40, 0x10);
     InitSlideByOffset(&screen->mLeftSlide, CELL_LAYER_MAIN, gAgPointLeftSlideCells, 0, -0x100, 0, 0x10);
-    InitSlideByOffset(&screen->mOpeningTimeLimitInSlide, CELL_LAYER_MAIN, gAgPointOpeningTimeLimitCells, 0x11, 0, 0xc8, 0x10);
-    InitSlideByOffset(&screen->mOpeningTimeLimitOutSlide, CELL_LAYER_MAIN, gAgPointOpeningTimeLimitCells, 0x11, 0x28, -0x6e, 0x10);
+    InitSlideByOffset(&screen->mOpeningTimeLimitInSlide, CELL_LAYER_MAIN, gAgPointOpeningTimeLimitCells, 0x11, 0, 0xc8,
+                      0x10);
+    InitSlideByOffset(&screen->mOpeningTimeLimitOutSlide, CELL_LAYER_MAIN, gAgPointOpeningTimeLimitCells, 0x11, 0x28,
+                      -0x6e, 0x10);
     PlaceSlideOut(&screen->mTopSlide);
     PlaceSlideOut(&screen->mLeftSlide);
     PlaceSlideIn(&screen->mOpeningTimeLimitOutSlide);
@@ -142,22 +144,22 @@ void SetupAgPointMain(struct AgPointScreen *screen) {
 }
 
 void AdvanceAgPointMain(struct AgPointScreen *screen) {
-    s32 firstTimer;
+    s32 outTimer;
     s32 mode;
-    s32 secondTimer;
+    s32 showTimer;
 
-    firstTimer = screen->mOpeningTimeLimitOutTimer;
-    if (firstTimer > 0 && (screen->mOpeningTimeLimitOutTimer = firstTimer - 1) == 0 && (mode = gConsole->mMode) == 7) {
+    outTimer = screen->mOpeningTimeLimitOutTimer;
+    if (outTimer > 0 && (screen->mOpeningTimeLimitOutTimer = outTimer - 1) == 0 && (mode = gConsole->mMode) == 7) {
         if (mode == CONSOLE_MODE_AGILITY) {
             SetCellVisible(CELL_LAYER_MAIN, 0, FALSE);
         }
         StartSlideOut(&screen->mOpeningTimeLimitOutSlide);
     }
-    secondTimer = screen->mTimeLimitShowTimer;
-    if (secondTimer <= 0) {
+    showTimer = screen->mTimeLimitShowTimer;
+    if (showTimer <= 0) {
         return;
     }
-    screen->mTimeLimitShowTimer = secondTimer - 1;
+    screen->mTimeLimitShowTimer = showTimer - 1;
     if (screen->mTimeLimitShowTimer != 0) {
         return;
     }
@@ -187,9 +189,9 @@ void SetupAgPointOpen(struct AgPointScreen *screen) {
     SetCellListVisible(0, gAgPointTimeLimitCells, FALSE);
 }
 
-void AdvanceAgPointOpen(struct AgPointScreen *frames) {
-    frames->mStateFrames++;
-    if (frames->mStateFrames >= 0x10) {
+void AdvanceAgPointOpen(struct AgPointScreen *screen) {
+    screen->mStateFrames++;
+    if (screen->mStateFrames >= 0x10) {
         gPanel->mOpenDone = TRUE;
     }
 }

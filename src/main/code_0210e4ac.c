@@ -50,12 +50,10 @@ BOOL IsBubblePresent(struct ItemObject *item) {
 void CreateBubbleItems(struct ModelLoader *list) {
     s16 i;
     s32 count;
-    s32 unused;
     struct ItemObject *item;
     struct ItemObject *shadow;
 
     count = GetItemObjectCount(0x45);
-    unused = 0;
     for (i = 0; i < count; i++) {
         item = list->mObjects[i].mObject;
         item->mStatus.mControlIndex = 0;

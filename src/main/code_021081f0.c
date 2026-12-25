@@ -33,7 +33,6 @@ void InitSlideByOffset(struct CellSlide *slide, s32 layer, u16 *cells, s32 ancho
 }
 
 void StartSlideIn(struct CellSlide *slide) {
-
     if (slide->mState != SLIDE_STATE_NONE && slide->mState != SLIDE_STATE_OUT && slide->mState != SLIDE_STATE_LEAVING) {
         return;
     }
@@ -44,7 +43,6 @@ void StartSlideIn(struct CellSlide *slide) {
 }
 
 void StartSlideOut(struct CellSlide *slide) {
-
     if (slide->mState != SLIDE_STATE_ENTERING && slide->mState != SLIDE_STATE_IN) {
         return;
     }

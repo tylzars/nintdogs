@@ -119,7 +119,7 @@ void InitHomeClockScene(struct HomeClockScene *clockScene) {
     SetCellVisible(CELL_LAYER_SUB, 0x1f, FALSE);
     isAnalog = IsClockStyleA();
     SetCellListVisible(2, gClockAnalogCells, isAnalog);
-    isDigital = isAnalog == 0;
+    isDigital = !isAnalog;
     SetCellListVisible(2, gClockDigitalCells, isDigital);
     ResetKeepButtons();
     HideMoneyCounter();

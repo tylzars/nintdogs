@@ -58,9 +58,9 @@ void InitHomeScene(struct HomeScene *homeScene) {
     struct DogSaveData *dogData;
     s32 slot;
     BOOL isButtonShown;
-    struct TouchButton *button;
     void *buttonDog;
     struct DogSaveData *buttonDogData;
+    struct TouchButton *button;
     s32 unlockLevel;
 
     unlock = &homeScene->mStatus;
@@ -93,7 +93,7 @@ void InitHomeScene(struct HomeScene *homeScene) {
     homeScene->mScrollResetPending = FALSE;
     hasDog = homeScene->mHasDog;
     for (count = 0; count < 3; count++) {
-        *hasDog = 0;
+        *hasDog = FALSE;
         hasDog++;
     }
     unlock->mResult = 0;
@@ -196,6 +196,9 @@ void InitHomeScene(struct HomeScene *homeScene) {
 
 void ShowHomeDogCells(struct HomeScene *home) {
     s32 slot;
+    BOOL isButtonShown;
+    void *buttonDog;
+    struct DogSaveData *buttonDogData;
 
     for (slot = 0; slot < 3; slot++) {
         if (GetDogObject((s16) slot) != NULL) {
@@ -215,6 +218,9 @@ void UpdateSelectedDogMarks(s32 firstCell) {
     s32 selected;
     s32 index;
     s32 slot;
+    BOOL isButtonShown;
+    void *buttonDog;
+    struct DogSaveData *buttonDogData;
     s32 selectedFlags[3];
 
     cell = firstCell;

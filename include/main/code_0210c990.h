@@ -23,5 +23,5 @@ void GrabBalloon(struct ItemObject *item, s32 dogIndex);
 void UpdateBalloonInflation(struct ItemObject *item);
 void UpdateBalloonInView(struct ItemObject *item);
 void UpdateHeldBalloon(struct ItemObject *item);
-BOOL IsBalloonVecOutside(struct Motion *vec, s32 limit);
+BOOL IsBalloonVelocityOver(struct Motion *motion, s32 limit);
 void UpdateBalloonFlight(struct ItemObject *item);

@@ -70,6 +70,7 @@ BOOL LoadCellImageEx(s32 archiveId, s32 screen, s32 cell, char *stem, s32 cellPa
     char palettePath[68];
 
     loaded = FALSE;
+// no argument is passed for the stem here
     snprintf(cellPath, 0x40, "/%s.bncl");
     snprintf(ncePath, 0x40, "/%s.nce.bncd", stem);
     snprintf(palettePath, 0x40, "/%s.nclr", stem);
@@ -145,12 +146,10 @@ struct ObjRecord *QueueCellImageUpload(s32 screen, s32 cell, s32 cellPalette, NN
 struct ItemEntry *FindItem(s32 kind, s32 itemId) {
     struct ItemEntry *item;
 
-    item = gItemTable;
-    while (item->mCategory != ITEM_CATEGORY_NONE) {
+    for (item = gItemTable; item->mCategory != ITEM_CATEGORY_NONE; item++) {
         if (item->mId == itemId && item->mKind == kind) {
             return item;
         }
-        item++;
     }
     return NULL;
 }

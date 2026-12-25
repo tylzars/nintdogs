@@ -18,7 +18,7 @@ void KeyboardSceneBeforeTransfer(struct KeyboardScene *keyboard) {
         keyboard->mDrawFrames = frames + 1;
         return;
     }
-    if (keyboard->mAreLabelsPending == FALSE) {
+    if (!keyboard->mAreLabelsPending) {
         return;
     }
     keyboard->mAreLabelsPending = FALSE;

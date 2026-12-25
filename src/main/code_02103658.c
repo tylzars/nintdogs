@@ -132,10 +132,10 @@ void QueueMainKeepObjTransfer(struct CellLayer *layer) {
     layer->mTransferPending = FALSE;
 }
 
-void QueueSubBgCharTransfer(s32 plane, void *src, s32 dstAddr, s32 szByte) {
-    NNS_GfdRegisterNewVramTransferTask(gSubBgCharTransferTypes[plane], dstAddr, src, szByte);
+void QueueSubBgCharTransfer(s32 plane, void *src, s32 offset, s32 size) {
+    NNS_GfdRegisterNewVramTransferTask(gSubBgCharTransferTypes[plane], offset, src, size);
 }
 
-void QueueSubBgScreenTransfer(s32 plane, void *src, s32 dstAddr, s32 szByte) {
-    NNS_GfdRegisterNewVramTransferTask(gSubBgScreenTransferTypes[plane], dstAddr, src, szByte);
+void QueueSubBgScreenTransfer(s32 plane, void *src, s32 offset, s32 size) {
+    NNS_GfdRegisterNewVramTransferTask(gSubBgScreenTransferTypes[plane], offset, src, size);
 }

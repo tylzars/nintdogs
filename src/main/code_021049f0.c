@@ -56,16 +56,12 @@ void InitShowerModePanel(struct ShowerModePanel *panel) {
 }
 
 void AdvanceShowerModePanel(struct ShowerModePanel *panel) {
-    BOOL isFinished;
-    struct Console *console;
     s32 scale;
     s32 selected;
     s32 palette;
 
-    isFinished = IsBathComplete();
-    if (isFinished) {
-        console = gConsole;
-        console->mTouchBlocked = TRUE;
+    if (IsBathComplete()) {
+        gConsole->mTouchBlocked = TRUE;
     }
     scale = panel->mButtonScale;
     SetCellTransform(CELL_LAYER_MAIN, 1, -0x10, -0x10, scale, scale, 0, 0x1f, 1);

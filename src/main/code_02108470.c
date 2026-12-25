@@ -18,7 +18,7 @@ u16 gDogShowPointLeftSlideCells[4] = {0, 1, 2, 0xffff};
 
 void LoadNextDogShowPointBg(s32 archive, struct DogShowPointScreen *screen) {
     s32 background;
-    s32 lastRequestKind;
+    s32 lastRoundKind;
 
     background = screen->mNextBg;
     switch (background) {
@@ -37,8 +37,8 @@ void LoadNextDogShowPointBg(s32 archive, struct DogShowPointScreen *screen) {
         case 3:
             LoadConsoleMainBg(archive, "/ds_point_bg.NCLR", "/ds_point_bg.NCGR", "/ds_point_bg_03.NSCR",
                               "/ds_point_bg_03.NSCR");
-            lastRequestKind = GetDogShowLastRoundKind();
-            switch (lastRequestKind) {
+            lastRoundKind = GetDogShowLastRoundKind();
+            switch (lastRoundKind) {
                 case 1:
                 case 2:
                     PlayDogShowPointBg3Sound();

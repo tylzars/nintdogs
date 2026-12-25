@@ -69,15 +69,15 @@ void SetupDogShowJudgeOpen(struct DogShowJudgeScreen *screen) {
     screen->mStateFrames = 0;
 }
 
-void AdvanceDogShowJudgeOpen(struct DogShowJudgeScreen *screen, s32 a1) {
+void AdvanceDogShowJudgeOpen(struct DogShowJudgeScreen *screen, s32 unused) {
     s32 row;
     struct DsJudgeScores *values;
-    u32 fourthValue;
+    u32 averageScore;
 
     values = &screen->mScores;
     for (row = 0; row < 3; row++) {
         if (screen->mStateFrames == row * 0x28) {
-            StartSlideIn((&(&screen->mFirstJudgeSlide)[row]));
+            StartSlideIn(&(&screen->mFirstJudgeSlide)[row]);
             switch (row) {
                 case 0:
                     PlayDogShowJudgeRow0Music();
@@ -93,8 +93,8 @@ void AdvanceDogShowJudgeOpen(struct DogShowJudgeScreen *screen, s32 a1) {
     }
     if (screen->mStateFrames == 0x8c) {
         StartSlideIn(&screen->mScoreSlide);
-        fourthValue = values->mAverageScore;
-        PlayDogShowJudgeScoreSound(fourthValue / 0x64);
+        averageScore = values->mAverageScore;
+        PlayDogShowJudgeScoreSound(averageScore / 0x64);
     }
     screen->mStateFrames++;
     if (screen->mStateFrames > 0xbe) {

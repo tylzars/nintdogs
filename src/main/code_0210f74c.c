@@ -323,7 +323,7 @@ void BounceCarOffWall(struct ItemObject *item, Vec3 *push) {
         NormalizeAndGetLength(&motion, &motion);
     }
     if (work->mSpeed > 0) {
-        AddScaledVec3(0xfffffe66, &motion, &front, &front);
+        AddScaledVec3(-0x19a, &motion, &front, &front);
     } else {
         AddScaledVec3(0x19a, &motion, &front, &front);
     }

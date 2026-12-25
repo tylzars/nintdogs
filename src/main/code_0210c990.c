@@ -49,9 +49,8 @@ void GrabBalloon(struct ItemObject *item, s32 dogIndex) {
     if (frames > 0x12c) {
         tier = frames < 0x258 ? 1 : 2;
     }
-    i = 0;
     if (NextBalloonRandom(0x1000) < chances.mChances[tier]) {
-        while (i < 3) {
+        for (i = 0; i < 3; i++) {
             dog = GetDogObject(i);
             if (dog != NULL) {
                 if (i == dogIndex) {
@@ -61,7 +60,6 @@ void GrabBalloon(struct ItemObject *item, s32 dogIndex) {
                     SetDogEventPos(dog, &item->mMotion.mPos);
                 }
             }
-            i++;
         }
         BurstBalloon(item);
     }
@@ -236,13 +234,13 @@ void UpdateHeldBalloon(struct ItemObject *item) {
     }
 }
 
-BOOL IsBalloonVecOutside(struct Motion *vec, s32 limit) {
+BOOL IsBalloonVelocityOver(struct Motion *motion, s32 limit) {
     s32 x;
     s32 negLimit;
     s32 y;
     s32 z;
 
-    x = vec->mVelocity.x;
+    x = motion->mVelocity.x;
     if (x > limit) {
         return TRUE;
     }
@@ -250,14 +248,14 @@ BOOL IsBalloonVecOutside(struct Motion *vec, s32 limit) {
     if (x < negLimit) {
         return TRUE;
     }
-    y = vec->mVelocity.y;
+    y = motion->mVelocity.y;
     if (y > limit) {
         return TRUE;
     }
     if (y < negLimit) {
         return TRUE;
     }
-    z = vec->mVelocity.z;
+    z = motion->mVelocity.z;
     if (z > limit) {
         return TRUE;
     }
@@ -291,9 +289,9 @@ void UpdateBalloonFlight(struct ItemObject *item) {
     GetFieldControl(item->mStatus.mControlIndex);
     work->mFlightFrames++;
     damping = 8;
-    if (IsBalloonVecOutside(&item->mMotion, 0x19a)) {
+    if (IsBalloonVelocityOver(&item->mMotion, 0x19a)) {
         damping = 4;
-    } else if (IsBalloonVecOutside(&item->mMotion, 0x29)) {
+    } else if (IsBalloonVelocityOver(&item->mMotion, 0x29)) {
         damping = 6;
     }
     pos = &item->mMotion.mPos;

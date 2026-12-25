@@ -5,7 +5,7 @@
 #include "screen_data_unpack.h"
 
 struct ClockStyle {
-    /* 0 */ s32 mIsA;
+    /* 0 */ BOOL mIsAnalog;
     /* 4 */ s16 mNumber;
     /* 6 */ u8 pad_06[0x2];
 };

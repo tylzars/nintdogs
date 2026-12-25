@@ -13,7 +13,7 @@ u16 gTitleSlideCells[4] = {1, 2, 0xffff, 0};
 
 void InitTitleScene(struct TitleScene *scene) {
     s32 variant;
-    s32 fileGroup;
+    s32 archiveId;
     NNSG2dBinaryFileHeader *rects;
     s32 fileVariant;
     NNSG2dBinaryFileHeader *cellLayout;
@@ -29,19 +29,19 @@ void InitTitleScene(struct TitleScene *scene) {
     variant = scene->mVariant;
     switch (variant) {
         case 2:
-            fileGroup = 0x46;
+            archiveId = 0x46;
             break;
         case 1:
-            fileGroup = 0x45;
+            archiveId = 0x45;
             break;
         case 0:
-            fileGroup = 0x44;
+            archiveId = 0x44;
             break;
         case 3:
-            fileGroup = 0x47;
+            archiveId = 0x47;
             break;
     }
-    LoadConsoleArchive(fileGroup);
+    LoadConsoleArchive(archiveId);
     rects = NULL;
     fileVariant = scene->mVariant;
     cellLayout = NULL;
@@ -50,32 +50,32 @@ void InitTitleScene(struct TitleScene *scene) {
     palette = NULL;
     switch (fileVariant) {
         case 3:
-            rects = FindConsoleFile(fileGroup, "/ht_title_03.bnbl");
-            cellLayout = FindConsoleFile(fileGroup, "/ht_title_03.bncl");
-            objData = FindConsoleFile(fileGroup, "/ht_title_obj_03.nce.bncd");
-            labelLayout = FindConsoleFile(fileGroup, "/ht_title_03.bnll");
-            palette = FindConsoleFile(fileGroup, "/ht_title_obj_03.NCLR");
+            rects = FindConsoleFile(archiveId, "/ht_title_03.bnbl");
+            cellLayout = FindConsoleFile(archiveId, "/ht_title_03.bncl");
+            objData = FindConsoleFile(archiveId, "/ht_title_obj_03.nce.bncd");
+            labelLayout = FindConsoleFile(archiveId, "/ht_title_03.bnll");
+            palette = FindConsoleFile(archiveId, "/ht_title_obj_03.NCLR");
             break;
         case 0:
-            rects = FindConsoleFile(fileGroup, "/ht_title_00.bnbl");
-            cellLayout = FindConsoleFile(fileGroup, "/ht_title_00.bncl");
-            objData = FindConsoleFile(fileGroup, "/ht_title_obj_00.nce.bncd");
-            labelLayout = FindConsoleFile(fileGroup, "/ht_title_00.bnll");
-            palette = FindConsoleFile(fileGroup, "/ht_title_obj_00.NCLR");
+            rects = FindConsoleFile(archiveId, "/ht_title_00.bnbl");
+            cellLayout = FindConsoleFile(archiveId, "/ht_title_00.bncl");
+            objData = FindConsoleFile(archiveId, "/ht_title_obj_00.nce.bncd");
+            labelLayout = FindConsoleFile(archiveId, "/ht_title_00.bnll");
+            palette = FindConsoleFile(archiveId, "/ht_title_obj_00.NCLR");
             break;
         case 1:
-            rects = FindConsoleFile(fileGroup, "/ht_title_01.bnbl");
-            cellLayout = FindConsoleFile(fileGroup, "/ht_title_01.bncl");
-            objData = FindConsoleFile(fileGroup, "/ht_title_obj_01.nce.bncd");
-            labelLayout = FindConsoleFile(fileGroup, "/ht_title_01.bnll");
-            palette = FindConsoleFile(fileGroup, "/ht_title_obj_01.NCLR");
+            rects = FindConsoleFile(archiveId, "/ht_title_01.bnbl");
+            cellLayout = FindConsoleFile(archiveId, "/ht_title_01.bncl");
+            objData = FindConsoleFile(archiveId, "/ht_title_obj_01.nce.bncd");
+            labelLayout = FindConsoleFile(archiveId, "/ht_title_01.bnll");
+            palette = FindConsoleFile(archiveId, "/ht_title_obj_01.NCLR");
             break;
         case 2:
-            rects = FindConsoleFile(fileGroup, "/ht_title_02.bnbl");
-            cellLayout = FindConsoleFile(fileGroup, "/ht_title_02.bncl");
-            objData = FindConsoleFile(fileGroup, "/ht_title_obj_02.nce.bncd");
-            labelLayout = FindConsoleFile(fileGroup, "/ht_title_02.bnll");
-            palette = FindConsoleFile(fileGroup, "/ht_title_obj_02.NCLR");
+            rects = FindConsoleFile(archiveId, "/ht_title_02.bnbl");
+            cellLayout = FindConsoleFile(archiveId, "/ht_title_02.bncl");
+            objData = FindConsoleFile(archiveId, "/ht_title_obj_02.nce.bncd");
+            labelLayout = FindConsoleFile(archiveId, "/ht_title_02.bnll");
+            palette = FindConsoleFile(archiveId, "/ht_title_obj_02.NCLR");
             break;
     }
     SetLayerRects(2, rects);
@@ -88,16 +88,16 @@ void InitTitleScene(struct TitleScene *scene) {
     bgVariant = scene->mVariant;
     switch (bgVariant) {
         case 3:
-            LoadConsoleSubBg(fileGroup, "/ht_title_bg_03.NCLR", "/ht_title_bg_03.NCGR", "", "/ht_title_bg_03.NSCR");
+            LoadConsoleSubBg(archiveId, "/ht_title_bg_03.NCLR", "/ht_title_bg_03.NCGR", "", "/ht_title_bg_03.NSCR");
             break;
         case 0:
-            LoadConsoleSubBg(fileGroup, "/ht_title_bg_00.NCLR", "/ht_title_bg_00.NCGR", "", "/ht_title_bg_00.NSCR");
+            LoadConsoleSubBg(archiveId, "/ht_title_bg_00.NCLR", "/ht_title_bg_00.NCGR", "", "/ht_title_bg_00.NSCR");
             break;
         case 1:
-            LoadConsoleSubBg(fileGroup, "/ht_title_bg_01.NCLR", "/ht_title_bg_01.NCGR", "", "/ht_title_bg_01.NSCR");
+            LoadConsoleSubBg(archiveId, "/ht_title_bg_01.NCLR", "/ht_title_bg_01.NCGR", "", "/ht_title_bg_01.NSCR");
             break;
         case 2:
-            LoadConsoleSubBg(fileGroup, "/ht_title_bg_02.NCLR", "/ht_title_bg_02.NCGR", "", "/ht_title_bg_02.NSCR");
+            LoadConsoleSubBg(archiveId, "/ht_title_bg_02.NCLR", "/ht_title_bg_02.NCGR", "", "/ht_title_bg_02.NSCR");
             break;
     }
     InitSlideByOffset(&scene->mSlide, CELL_LAYER_SUB, gTitleSlideCells, 1, 0x11b, 0, 0xf);
@@ -120,12 +120,12 @@ struct SceneHandlers gTitleSceneDesc = {0,
                                         UpdateTitleScene,
                                         SetupTitleSceneMain,
                                         UpdateTitleSceneMain,
-                                        NopTitleSceneDraw,
-                                        (s32(*)()) NopTitleSceneSlot20,
-                                        SetupTitleSceneFadeIn,
-                                        UpdateTitleSceneFadeIn,
-                                        SetupTitleSceneFadeOut,
-                                        UpdateTitleSceneFadeOut};
+                                        NopTitleSceneBeforeTransfer,
+                                        (s32(*)()) NopTitleSceneAfterTransfer,
+                                        SetupTitleSceneEnter,
+                                        UpdateTitleSceneEnter,
+                                        SetupTitleSceneLeave,
+                                        UpdateTitleSceneLeave};
 
 void SetupTitleSceneMain(struct TitleScene *scene) {
     scene->mStateFrames = 0;
@@ -169,26 +169,26 @@ void UpdateTitleSceneMain(struct TitleScene *scene) {
     scene->mStateFrames++;
 }
 
-void NopTitleSceneDraw(void) {}
+void NopTitleSceneBeforeTransfer(void) {}
 
-void NopTitleSceneSlot20(void) {}
+void NopTitleSceneAfterTransfer(void) {}
 
-void SetupTitleSceneFadeIn(void) {
+void SetupTitleSceneEnter(void) {
     StartSubFadeToClear(0xa);
 }
 
-void UpdateTitleSceneFadeIn(void) {
+void UpdateTitleSceneEnter(void) {
     if (!IsSubBrightnessFadeClear()) {
         return;
     }
     FinishConsoleSceneEnter();
 }
 
-void SetupTitleSceneFadeOut(struct TitleScene *scene) {
+void SetupTitleSceneLeave(struct TitleScene *scene) {
     scene->mStateFrames = 0;
 }
 
-void UpdateTitleSceneFadeOut(struct TitleScene *scene) {
+void UpdateTitleSceneLeave(struct TitleScene *scene) {
     scene->mStateFrames++;
     if (scene->mStateFrames > 0) {
         gConsole->mLeaveDone = TRUE;

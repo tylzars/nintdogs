@@ -47,7 +47,7 @@ struct SceneHandlers gKeyboardSceneHandlers = {0,
 // Loads the files of one key layout and prints its keys
 void SetupKeyboardLayout(struct KeyboardScene *keyboard, s32 layout, BOOL playSound) {
     struct KeyboardSettings *settings;
-    s32 stem;
+    u8 *stem;
     NNSG2dBinaryFileHeader *labelLayout;
     NNSG2dBinaryFileHeader *rects;
     NNSG2dBinaryFileHeader *cellLayout;
@@ -56,9 +56,6 @@ void SetupKeyboardLayout(struct KeyboardScene *keyboard, s32 layout, BOOL playSo
     struct BgImage *screenWork;
     BOOL canCancel;
     BOOL cannotCancel;
-    s32 cursorIndex;
-    s32 maxIndex;
-    s32 charsPerRow;
     char rectsPath[64];
     char cellPath[64];
     char labelPath[68];
@@ -68,7 +65,7 @@ void SetupKeyboardLayout(struct KeyboardScene *keyboard, s32 layout, BOOL playSo
     if (playSound) {
         PlayKeyboardLayoutSound();
     }
-    stem = (s32) gKeyboardLayoutStems[layout];
+    stem = gKeyboardLayoutStems[layout];
     snprintf(rectsPath, 0x40, "%s.bnbl", stem);
     snprintf(cellPath, 0x40, "%s.bncl", stem);
     snprintf(labelPath, 0x40, "%s.bnll", stem);
@@ -98,24 +95,29 @@ void SetupKeyboardLayout(struct KeyboardScene *keyboard, s32 layout, BOOL playSo
         case KEYBOARD_LAYOUT_US:
         case KEYBOARD_LAYOUT_US_SHIFT:
         case KEYBOARD_LAYOUT_US_CAPS:
-            LoadConsoleSubBg(CONSOLE_ARCHIVE_KEYBOARD, "/soft_keyboard_bg.NCLR", "/soft_keyboard.NCGR", "", "/soft_keyboard_us_base.NSCR");
+            LoadConsoleSubBg(CONSOLE_ARCHIVE_KEYBOARD, "/soft_keyboard_bg.NCLR", "/soft_keyboard.NCGR", "",
+                             "/soft_keyboard_us_base.NSCR");
             SetCellPalette(2, 0, 1);
             break;
         case KEYBOARD_LAYOUT_JP_3:
         case KEYBOARD_LAYOUT_JP_4:
-            LoadConsoleSubBg(CONSOLE_ARCHIVE_KEYBOARD, "/soft_keyboard_bg.NCLR", "/soft_keyboard.NCGR", "", "/soft_keyboard_jp_hiragana.NSCR");
+            LoadConsoleSubBg(CONSOLE_ARCHIVE_KEYBOARD, "/soft_keyboard_bg.NCLR", "/soft_keyboard.NCGR", "",
+                             "/soft_keyboard_jp_hiragana.NSCR");
             SetCellPalette(2, 1, 1);
             break;
         case KEYBOARD_LAYOUT_EURO:
-            LoadConsoleSubBg(CONSOLE_ARCHIVE_KEYBOARD, "/soft_keyboard_bg.NCLR", "/soft_keyboard.NCGR", "", "/soft_keyboard_euro.NSCR");
+            LoadConsoleSubBg(CONSOLE_ARCHIVE_KEYBOARD, "/soft_keyboard_bg.NCLR", "/soft_keyboard.NCGR", "",
+                             "/soft_keyboard_euro.NSCR");
             SetCellPalette(2, 2, 1);
             break;
         case KEYBOARD_LAYOUT_MARK_6:
-            LoadConsoleSubBg(CONSOLE_ARCHIVE_KEYBOARD, "/soft_keyboard_bg.NCLR", "/soft_keyboard.NCGR", "", "/soft_keyboard_mark.NSCR");
+            LoadConsoleSubBg(CONSOLE_ARCHIVE_KEYBOARD, "/soft_keyboard_bg.NCLR", "/soft_keyboard.NCGR", "",
+                             "/soft_keyboard_mark.NSCR");
             SetCellPalette(2, 3, 1);
             break;
         case KEYBOARD_LAYOUT_MARK_7:
-            LoadConsoleSubBg(CONSOLE_ARCHIVE_KEYBOARD, "/soft_keyboard_bg.NCLR", "/soft_keyboard.NCGR", "", "/soft_keyboard_mark.NSCR");
+            LoadConsoleSubBg(CONSOLE_ARCHIVE_KEYBOARD, "/soft_keyboard_bg.NCLR", "/soft_keyboard.NCGR", "",
+                             "/soft_keyboard_mark.NSCR");
             SetCellPalette(2, 4, 1);
             break;
     }
@@ -152,16 +154,7 @@ void SetupKeyboardLayout(struct KeyboardScene *keyboard, s32 layout, BOOL playSo
     SetCellPalette(2, 5, 0);
     SetCellPalette(2, 6, 0);
     SetCellPalette(2, 9, 0);
-    cursorIndex = keyboard->mTextLength;
-    maxIndex = keyboard->mTextCapacity - 2;
-    if (cursorIndex >= maxIndex) {
-        cursorIndex = maxIndex;
-    }
-    charsPerRow = keyboard->mCharsPerRow;
-    keyboard->mCursorX = (keyboard->mTextX << 3) + ((u16) (cursorIndex % charsPerRow) << 4);
-    keyboard->mCursorY = (keyboard->mTextY << 3) + ((u16) (cursorIndex / charsPerRow) << 4) + 3;
-    SetCellLayoutPos(2, 0xe, 0, 0);
-    SetCellOffset(CELL_LAYER_SUB, 0xe, keyboard->mCursorX, keyboard->mCursorY);
+    PlaceKeyboardCursor_inline(keyboard);
 }
 
 void InitKeyboardText(struct KeyboardScene *keyboard) {
@@ -242,9 +235,6 @@ void InitKeyboardScene(struct KeyboardScene *keyboard) {
     struct CellLayout *cellLayout;
     s32 textColor;
     BOOL canCancel;
-    s32 cursorIndex;
-    s32 maxIndex;
-    s32 charsPerRow;
     volatile u16 zero;
 
     keyboard->mDrawFrames = 0;
@@ -291,20 +281,10 @@ void InitKeyboardScene(struct KeyboardScene *keyboard) {
     SetCellVisible(CELL_LAYER_SUB, 7, canCancel);
     SetCellVisible(CELL_LAYER_SUB, 6, canCancel);
     SetCellVisible(CELL_LAYER_SUB, 8, canCancel);
-    canCancel = canCancel == FALSE;
-    SetCellVisible(CELL_LAYER_SUB, 9, canCancel);
-    SetCellVisible(CELL_LAYER_SUB, 10, canCancel);
+    SetCellVisible(CELL_LAYER_SUB, 9, !canCancel);
+    SetCellVisible(CELL_LAYER_SUB, 10, !canCancel);
     SetCellPalette(2, 5, 0);
     SetCellPalette(2, 6, 0);
     SetCellPalette(2, 9, 0);
-    cursorIndex = keyboard->mTextLength;
-    maxIndex = keyboard->mTextCapacity - 2;
-    if (cursorIndex >= maxIndex) {
-        cursorIndex = maxIndex;
-    }
-    charsPerRow = keyboard->mCharsPerRow;
-    keyboard->mCursorX = (keyboard->mTextX << 3) + ((u16) (cursorIndex % charsPerRow) << 4);
-    keyboard->mCursorY = (keyboard->mTextY << 3) + ((u16) (cursorIndex / charsPerRow) << 4) + 3;
-    SetCellLayoutPos(2, 0xe, 0, 0);
-    SetCellOffset(CELL_LAYER_SUB, 0xe, keyboard->mCursorX, keyboard->mCursorY);
+    PlaceKeyboardCursor_inline(keyboard);
 }

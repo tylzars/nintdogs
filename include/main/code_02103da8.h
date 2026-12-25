@@ -6,14 +6,14 @@ struct CellLayer;
 struct BgImage;
 
 struct WallpaperScene {
-    /* 0 */ s32 mUnk_00;
+    /* 0 */ s32 mStateFrames;
     /* 4 */ u8 pad_04[0x4];
     /* 8 */ s32 mWaitsForFade;
 };
 
 extern struct SceneHandlers gWallpaperSceneHandlers;
 
-void InitWallpaperScene(struct WallpaperScene *stateFrames);
+void InitWallpaperScene(struct WallpaperScene *scene);
 void NopUpdateWallpaperScene(void);
 void NopSetupWallpaperSceneMain(void);
 void NopUpdateWallpaperSceneMain(void);
@@ -21,7 +21,7 @@ void NopWallpaperSceneBeforeTransfer(void);
 void NopWallpaperSceneAfterTransfer(void);
 void SetupWallpaperSceneEnter(void);
 void UpdateWallpaperSceneEnter(void);
-void SetupWallpaperSceneLeave(struct WallpaperScene *stateFrames);
+void SetupWallpaperSceneLeave(struct WallpaperScene *scene);
 void UpdateWallpaperSceneLeave(struct WallpaperScene *scene);
 void QueueSubKeepObjTransfer(struct CellLayer *layer);
 void QueueSubObjTransfer(struct CellLayer *layer);

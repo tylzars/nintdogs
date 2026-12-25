@@ -173,8 +173,7 @@ s32 FindRectAtPointFrom(s32 layer, s32 start, s32 x, s32 y) {
             break;
     }
     if (isEnabled) {
-        rectIndex = FindRectIndexAtPointFrom(gConsole->mLayers[layer].mRects, start, x, y);
-        return rectIndex;
+        return FindRectIndexAtPointFrom(gConsole->mLayers[layer].mRects, start, x, y);
     }
     return -1;
 }

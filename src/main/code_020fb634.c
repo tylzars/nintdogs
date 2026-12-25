@@ -13,32 +13,26 @@ struct PanelHandlers gDcPointPanelHandlers = {
 // Refreshes the distance, seconds and total points and times the point notice
 void UpdateDcPointDisplay(struct DcPointPanel *dcPoint) {
     struct PointNotice *notice;
-    s32 index1;
-    s32 index2;
-    s32 index3;
-    s32 index4;
-    s32 index5;
+    s32 i;
     s32 kind;
-    s32 index6;
-    s32 noticeKind;
     s32 timer;
 
     notice = &dcPoint->mNotice;
-    for (index1 = 0; index1 < 0xa; index1++) {
-        SetCellVisible(CELL_LAYER_MAIN, (u16) index1, FALSE);
+    for (i = 0; i < 0xa; i++) {
+        SetCellVisible(CELL_LAYER_MAIN, (u16) i, FALSE);
     }
-    for (index2 = 0; index2 < 0xa; index2++) {
-        SetCellVisible(CELL_LAYER_MAIN, (u16) (index2 + 0xa), FALSE);
+    for (i = 0; i < 0xa; i++) {
+        SetCellVisible(CELL_LAYER_MAIN, (u16) (i + 0xa), FALSE);
     }
-    for (index3 = 0; index3 < 3; index3++) {
-        SetCellVisible(CELL_LAYER_MAIN, (u16) (index3 + 0x1b), TRUE);
+    for (i = 0; i < 3; i++) {
+        SetCellVisible(CELL_LAYER_MAIN, (u16) (i + 0x1b), TRUE);
     }
-    for (index4 = 0; index4 < 3; index4++) {
-        SetCellVisible(CELL_LAYER_MAIN, (u16) (index4 + 0x20), TRUE);
-        SetCellVisible(CELL_LAYER_MAIN, (u16) (index4 + 0x14), FALSE);
+    for (i = 0; i < 3; i++) {
+        SetCellVisible(CELL_LAYER_MAIN, (u16) (i + 0x20), TRUE);
+        SetCellVisible(CELL_LAYER_MAIN, (u16) (i + 0x14), FALSE);
     }
-    for (index5 = 0; index5 < 3; index5++) {
-        SetCellVisible(CELL_LAYER_MAIN, (u16) (index5 + 0x23), TRUE);
+    for (i = 0; i < 3; i++) {
+        SetCellVisible(CELL_LAYER_MAIN, (u16) (i + 0x23), TRUE);
     }
     if (dcPoint->mDistance == 0xa) {
         SetCellVisible(CELL_LAYER_MAIN, 0x1e, TRUE);
@@ -57,8 +51,8 @@ void UpdateDcPointDisplay(struct DcPointPanel *dcPoint) {
     SetNumberDisplayValue(&dcPoint->mNoticeNumber, notice->mPoints);
     kind = notice->mKind;
     if (kind == 3 || kind == 0) {
-        for (index6 = 0; index6 < 2; index6++) {
-            SetCellVisible(CELL_LAYER_MAIN, (u16) (index6 + 0x17), FALSE);
+        for (i = 0; i < 2; i++) {
+            SetCellVisible(CELL_LAYER_MAIN, (u16) (i + 0x17), FALSE);
         }
         SetCellVisible(CELL_LAYER_MAIN, 0x1a, FALSE);
         SetCellVisible(CELL_LAYER_MAIN, 0x19, FALSE);
@@ -71,8 +65,7 @@ void UpdateDcPointDisplay(struct DcPointPanel *dcPoint) {
             SetCellVisible(CELL_LAYER_MAIN, 0x1a, TRUE);
         }
     }
-    noticeKind = notice->mKind;
-    switch (noticeKind) {
+    switch (notice->mKind) {
         case 1:
             SetCellVisible(CELL_LAYER_MAIN, 0x16, TRUE);
             break;

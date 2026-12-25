@@ -258,8 +258,8 @@ void ProcessCircleWipeRequest(struct CircleWipe *wipe) {
         case 0:
         default:
             mode = console->mMode;
-            if (mode != CONSOLE_MODE_OPENING && (sceneId = console->mScene) != 0xa && sceneId != SCENE_HOME && sceneId != SCENE_WALK_IDLE && mode != CONSOLE_MODE_WALK_MEET &&
-                wipe->mKind == CIRCLE_WIPE_KIND_NONE) {
+            if (mode != CONSOLE_MODE_OPENING && (sceneId = console->mScene) != 0xa && sceneId != SCENE_HOME &&
+                sceneId != SCENE_WALK_IDLE && mode != CONSOLE_MODE_WALK_MEET && wipe->mKind == CIRCLE_WIPE_KIND_NONE) {
                 SetConsolePlanesVisible(CONSOLE_LAYER_SUB, CONSOLE_PLANE_BG3, FALSE);
             }
             break;
@@ -281,7 +281,7 @@ void PrintDogSelectText(void) {
     s32 charNo;
     s32 textSlot;
     void *dogName;
-    struct FieldModeWork *record;
+    struct FieldModeWork *modeWork;
     struct DogSelectArgs *args;
     struct MessageFile *messages;
     s32 messageIndex;
@@ -306,12 +306,12 @@ void PrintDogSelectText(void) {
         }
     }
     messages = gMessageFiles->mMessages[0];
-    record = gFieldWork->mModeWork;
+    modeWork = gFieldWork->mModeWork;
     messageIndex = 0;
-    if (record->mKind != FIELD_WORK_KIND_DOG_SELECT) {
+    if (modeWork->mKind != FIELD_WORK_KIND_DOG_SELECT) {
         kind = 0;
     } else {
-        args = record->mArgs;
+        args = modeWork->mArgs;
         kind = args->mPurpose;
     }
     switch (kind) {
@@ -370,7 +370,8 @@ void InitDogSelectScene(struct DogSelectScene *scene) {
     SetLayerPalette(2, paletteFile);
     gConsole->mTextBoxPool.mSubBgSetupKind = 3;
     gConsole->mTextBoxPool.mWipeOnLeave = FALSE;
-    LoadConsoleSubBg(CONSOLE_ARCHIVE_DOG_SELECT, "/ht_dogSelect_bg_00.NCLR", "/ht_dogSelect_bg_00.NCGR", "", "/ht_dogSelect_bg_00.NSCR");
+    LoadConsoleSubBg(CONSOLE_ARCHIVE_DOG_SELECT, "/ht_dogSelect_bg_00.NCLR", "/ht_dogSelect_bg_00.NCGR", "",
+                     "/ht_dogSelect_bg_00.NSCR");
     for (i = 0, button = scene->mDogButtons; i < 3; i++, button++) {
         InitButton(button, CELL_LAYER_SUB, (u16) i, TRUE, 0, 1, FALSE, 0, 0, 0xa, 0xa);
     }
@@ -425,13 +426,13 @@ void UpdateDogSelectScene(struct DogSelectScene *scene) {
 
 void NopSetupDogSelectSceneMain(void) {}
 
-void UpdateDogSelectSceneMain(struct DogSelectScene *screen) {
+void UpdateDogSelectSceneMain(struct DogSelectScene *scene) {
     struct DogSelectPick *pick;
     s16 x;
     s16 y;
     s32 rectIndex;
 
-    pick = &screen->mPick;
+    pick = &scene->mPick;
     if (!gConsole->mSubTouchEnabled) {
         return;
     }
@@ -452,7 +453,7 @@ void UpdateDogSelectSceneMain(struct DogSelectScene *screen) {
             if (GetDogObject(0) == NULL) {
                 return;
             }
-            if (!PressButton(&screen->mDogButtons[0], x, y)) {
+            if (!PressButton(&scene->mDogButtons[0], x, y)) {
                 return;
             }
             SetKeepTouchEnabled(FALSE);
@@ -463,7 +464,7 @@ void UpdateDogSelectSceneMain(struct DogSelectScene *screen) {
             if (GetDogObject(1) == NULL) {
                 return;
             }
-            if (!PressButton(&screen->mDogButtons[1], x, y)) {
+            if (!PressButton(&scene->mDogButtons[1], x, y)) {
                 return;
             }
             SetKeepTouchEnabled(FALSE);
@@ -474,7 +475,7 @@ void UpdateDogSelectSceneMain(struct DogSelectScene *screen) {
             if (GetDogObject(2) == NULL) {
                 return;
             }
-            if (!PressButton(&screen->mDogButtons[2], x, y)) {
+            if (!PressButton(&scene->mDogButtons[2], x, y)) {
                 return;
             }
             SetKeepTouchEnabled(FALSE);
@@ -526,14 +527,14 @@ BOOL TrySetOnlyDog(struct DogSelectPick *pick) {
     return isOnlyDog;
 }
 
-void UpdateDogSelectSceneEnter(struct DogSelectScene *stateFrames) {
+void UpdateDogSelectSceneEnter(struct DogSelectScene *scene) {
     s32 frame;
     s32 i;
     void *dog;
     u16 cell;
     struct DogLoader *icon;
 
-    frame = stateFrames->mStateFrames;
+    frame = scene->mStateFrames;
     if (frame == 1) {
         PrintDogSelectText();
     } else if (frame == 2) {
@@ -547,8 +548,8 @@ void UpdateDogSelectSceneEnter(struct DogSelectScene *stateFrames) {
             }
         }
     }
-    stateFrames->mStateFrames++;
-    if (stateFrames->mStateFrames <= 0x14) {
+    scene->mStateFrames++;
+    if (scene->mStateFrames <= 0x14) {
         return;
     }
     FinishConsoleSceneEnter();
@@ -561,19 +562,18 @@ void SetupDogSelectSceneLeave(struct DogSelectScene *scene) {
     StartSlideOut(&scene->mDog2Slide);
 }
 
-void UpdateDogSelectSceneLeave(struct DogSelectScene *stateFrames) {
-    stateFrames->mStateFrames++;
-    if (stateFrames->mStateFrames > 0x14) {
+void UpdateDogSelectSceneLeave(struct DogSelectScene *scene) {
+    scene->mStateFrames++;
+    if (scene->mStateFrames > 0x14) {
         gConsole->mLeaveDone = TRUE;
     }
 }
 
 void ComputeAccessoryRowCells(struct AccessoryRowCells *cells, s32 row) {
-
     cells->mIconCell = row + 7;
     cells->mRow = row;
     cells->mNameCell = row + 0x13;
-    cells->mUnk_06 = row + 0xc;
+    cells->mDetailButtonCell = row + 0xc;
     cells->mWearButtonCells[0] = row + 0x23;
     cells->mWearButtonCells[1] = row + 0x1e;
     cells->mWearButtonCells[2] = row + 0x19;
@@ -609,17 +609,9 @@ void PrintAccessoryRow(struct AccessoryListScene *list, struct AccessoryRowCells
     itemId = item->mId;
     wornCount = 0;
     for (i = 0; i < 3; i++) {
-        if (itemId == list->mWornItemIds[i]) {
-            isWearing = TRUE;
-        } else {
-            isWearing = FALSE;
-        }
+        isWearing = itemId == list->mWornItemIds[i];
         wornCount += isWearing;
-        if (itemId == list->mOtherWornItemIds[i]) {
-            isWearing = TRUE;
-        } else {
-            isWearing = FALSE;
-        }
+        isWearing = itemId == list->mOtherWornItemIds[i];
         wornCount += isWearing;
     }
     freeCount = ownedCount - wornCount;
@@ -699,8 +691,8 @@ BOOL TryToggleDogAccessory(struct AccessoryListScene *list, s32 row) {
     ComputeAccessoryRowCells(&cells, row);
     itemId = item->mId;
     for (i = 0; i < 3; i++) {
-        wornCount += itemId == list->mWornItemIds[i] ? 1 : 0;
-        wornCount += itemId == list->mOtherWornItemIds[i] ? 1 : 0;
+        wornCount += itemId == list->mWornItemIds[i];
+        wornCount += itemId == list->mOtherWornItemIds[i];
     }
     if (dog != NULL && list->mButtonDog < list->mDogCount) {
         if (itemId == list->mWornItemIds[dogIndex]) {
@@ -720,7 +712,8 @@ BOOL TryToggleDogAccessory(struct AccessoryListScene *list, s32 row) {
                 SetDogWornItemId(dog, item->mId);
                 PlayJingleByIndex(item->mId);
                 SetCellVisible(CELL_LAYER_SUB, (u16) (row + gWornMarkCells[list->mButtonDog]), TRUE);
-                SetCellImage(CELL_LAYER_SUB, row + gWearButtonCells[list->mButtonDog], GetCellImage(CELL_LAYER_SUB, 0x29));
+                SetCellImage(CELL_LAYER_SUB, row + gWearButtonCells[list->mButtonDog],
+                             GetCellImage(CELL_LAYER_SUB, 0x29));
                 list->mWornItemIds[dogIndex] = item->mId;
                 PrintAccessoryRow(list, &cells, item);
                 newWornCount = wornCount + 1;
@@ -728,7 +721,8 @@ BOOL TryToggleDogAccessory(struct AccessoryListScene *list, s32 row) {
                 if (limit <= newWornCount) {
                     for (column = 0; column < list->mDogCount; column++) {
                         if (item->mId != list->mWornItemIds[GetNthOwnDogIndex(column)]) {
-                            SetCellImage(CELL_LAYER_SUB, row + gWearButtonCells[column], GetCellImage(CELL_LAYER_SUB, 0x2a));
+                            SetCellImage(CELL_LAYER_SUB, row + gWearButtonCells[column],
+                                         GetCellImage(CELL_LAYER_SUB, 0x2a));
                         }
                     }
                 }

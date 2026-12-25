@@ -7,9 +7,6 @@
 void SetupAccessoryRow(s32 row, s32 itemIndex) {
     s32 ownedCount;
     BOOL isWorn;
-    s32 unused6;
-    s32 unused5;
-    s32 unused4;
     s32 usedCount;
     s32 buttonImage;
     s32 dogSlot;
@@ -32,15 +29,11 @@ void SetupAccessoryRow(s32 row, s32 itemIndex) {
     LoadCellImage(5, 2, rowCells[0], item->mIconName, row);
     itemId = item->mId;
     for (dogSlot = 0; dogSlot < 3; dogSlot++) {
-        usedCount += itemId == list->mWornItemIds[dogSlot] ? 1 : 0;
-        usedCount += itemId == list->mOtherWornItemIds[dogSlot] ? 1 : 0;
+        usedCount += itemId == list->mWornItemIds[dogSlot];
+        usedCount += itemId == list->mOtherWornItemIds[dogSlot];
     }
-    dogNumber = 0;
-    unused4 = 0x28;
-    unused5 = 0;
-    unused6 = 0x2a;
-    for (; dogNumber < list->mDogCount; dogNumber++) {
-        isWorn = (item->mId == list->mWornItemIds[GetNthOwnDogIndex(dogNumber)]);
+    for (dogNumber = 0; dogNumber < list->mDogCount; dogNumber++) {
+        isWorn = item->mId == list->mWornItemIds[GetNthOwnDogIndex(dogNumber)];
         if (isWorn) {
             buttonImage = 0x29;
         } else {

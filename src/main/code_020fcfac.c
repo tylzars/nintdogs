@@ -34,8 +34,8 @@ void UpdateKeyboardScene(struct KeyboardScene *keyboard) {
     SetCellOffset(CELL_LAYER_SUB, 0xa, 0, 0);
 }
 
-void SetupKeyboardSceneMain(struct KeyboardScene *result) {
-    result->mResult = KEYBOARD_RESULT_ACTIVE;
+void SetupKeyboardSceneMain(struct KeyboardScene *keyboard) {
+    keyboard->mResult = KEYBOARD_RESULT_ACTIVE;
 }
 
 void PrintKeyboardText(struct KeyboardScene *keyboard) {
@@ -46,9 +46,6 @@ void PrintKeyboardText(struct KeyboardScene *keyboard) {
     s32 charPos;
     s32 textX;
     s32 textY;
-    s32 cursorIndex;
-    s32 maxIndex;
-    s32 charsPerRow;
 
     keyboard->mInputTimer = 1;
     FillBgTextBox(0, keyboard->mTextBox, 0);
@@ -70,16 +67,7 @@ void PrintKeyboardText(struct KeyboardScene *keyboard) {
             textX += 0x10;
         }
     }
-    cursorIndex = keyboard->mTextLength;
-    maxIndex = keyboard->mTextCapacity - 2;
-    if (cursorIndex >= maxIndex) {
-        cursorIndex = maxIndex;
-    }
-    charsPerRow = keyboard->mCharsPerRow;
-    keyboard->mCursorX = (keyboard->mTextX << 3) + ((u16) (cursorIndex % charsPerRow) << 4);
-    keyboard->mCursorY = (keyboard->mTextY << 3) + ((u16) (cursorIndex / charsPerRow) << 4) + 3;
-    SetCellLayoutPos(2, 0xe, 0, 0);
-    SetCellOffset(CELL_LAYER_SUB, 0xe, keyboard->mCursorX, keyboard->mCursorY);
+    PlaceKeyboardCursor_inline(keyboard);
 }
 
 static inline void SetScreenMapPalette(u16 *entries, s32 width, s32 height, u16 paletteBits) {
@@ -172,7 +160,7 @@ void RemapKeyboardLastChar(struct KeyboardScene *keyboard, struct KeyCharPair *p
     target = gKeyPairTargetChar;
     gKeyPairResultChar = 0;
     gIsKeyPairSearching = TRUE;
-    for (; gIsKeyPairSearching != 0; gKeyPairCursor++) {
+    for (; gIsKeyPairSearching; gKeyPairCursor++) {
         pair = gKeyPairCursor;
         gKeyPairFirstChar = *pair->mFirstChar;
         first = gKeyPairFirstChar;

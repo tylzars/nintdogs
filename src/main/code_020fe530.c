@@ -37,43 +37,42 @@ NNSFndHeapHandle GetConsoleArchiveHeap(void) {
     return archives ? archives->mHeap : NULL;
 }
 
-void InitItemGroupScene(struct ItemGroupScene *param) {
+void InitItemGroupScene(struct ItemGroupScene *scene) {
     NNSG2dBinaryFileHeader *rects;
     void *cellLayout;
     void *labelLayout;
-    void *charData;
-    NNSG2dBinaryFileHeader *nceData;
+    void *nceData;
+    NNSG2dBinaryFileHeader *paletteData;
     s32 groupIndex;
     s32 labelNumber;
-    s32 zero2;
     u16 cell;
     s32 textBox;
     u16 *text;
 
-    param->mWaitFrames = 0;
+    scene->mWaitFrames = 0;
     LoadConsoleArchive(CONSOLE_ARCHIVE_ITEM_GROUP);
     rects = FindConsoleFile(CONSOLE_ARCHIVE_ITEM_GROUP, "/item_group.bnbl");
     cellLayout = FindConsoleFile(CONSOLE_ARCHIVE_ITEM_GROUP, "/item_group.bncl");
     labelLayout = FindConsoleFile(CONSOLE_ARCHIVE_ITEM_GROUP, "/item_group.bnll");
-    charData = FindConsoleFile(CONSOLE_ARCHIVE_ITEM_GROUP, "/item_group_obj.nce.bncd");
-    nceData = FindConsoleFile(CONSOLE_ARCHIVE_ITEM_GROUP, "/item_group_obj.NCLR");
+    nceData = FindConsoleFile(CONSOLE_ARCHIVE_ITEM_GROUP, "/item_group_obj.nce.bncd");
+    paletteData = FindConsoleFile(CONSOLE_ARCHIVE_ITEM_GROUP, "/item_group_obj.NCLR");
     SetLayerRects(2, rects);
     SetLayerCellLayout(CELL_LAYER_SUB, cellLayout);
     SetLayerLabelLayout(2, labelLayout);
-    SetLayerNceData(CELL_LAYER_SUB, charData);
-    SetLayerPalette(2, nceData);
+    SetLayerNceData(CELL_LAYER_SUB, nceData);
+    SetLayerPalette(2, paletteData);
     gConsole->mTextBoxPool.mSubBgSetupKind = 5;
     gConsole->mTextBoxPool.mWipeOnLeave = TRUE;
-    LoadConsoleSubBg(CONSOLE_ARCHIVE_ITEM_GROUP, "/item_group_bg.NCLR", "/item_group_bg.NCGR", "", "/item_group_bg.NSCR");
+    LoadConsoleSubBg(CONSOLE_ARCHIVE_ITEM_GROUP, "/item_group_bg.NCLR", "/item_group_bg.NCGR", "",
+                     "/item_group_bg.NSCR");
     for (groupIndex = 0; groupIndex < 7; groupIndex++) {
         SetCellVisible(CELL_LAYER_SUB, (u16) (groupIndex + 0xe), FALSE);
     }
     SetConsoleMessageFile(2, 0, MESSAGE_FILE_ITEM);
     ResetTextBoxes();
-    zero2 = 0;
     for (labelNumber = 0; labelNumber < 7; labelNumber++) {
         cell = labelNumber;
-        textBox = FindOrCreateObjTextBox(0, charData, cellLayout, cell, 0);
+        textBox = FindOrCreateObjTextBox(0, nceData, cellLayout, cell, 0);
         text = CopyConsoleMessage(2, 0, MESSAGE_ID_ITEM_CATEGORIES, labelNumber);
         FillObjTextBox(textBox, 0);
         SetObjTextBoxPalette(0, textBox, 0xe);
@@ -81,7 +80,7 @@ void InitItemGroupScene(struct ItemGroupScene *param) {
             PrintTextBox(0, labelLayout, cell, cell, text);
         }
     }
-    param->mEntryIndex = ITEM_CATEGORY_NONE;
+    scene->mEntryIndex = ITEM_CATEGORY_NONE;
     ResetKeepButtons();
     SetKeepTouchEnabled(FALSE);
 }
@@ -197,11 +196,11 @@ void SetupItemGroupSceneEnter(struct ItemGroupScene *work) {
     }
 }
 
-void UpdateItemGroupSceneEnter(struct ItemGroupScene *frames) {
+void UpdateItemGroupSceneEnter(struct ItemGroupScene *work) {
     s32 scene;
 
-    frames->mWaitFrames++;
-    if (frames->mWaitFrames <= 0x14) {
+    work->mWaitFrames++;
+    if (work->mWaitFrames <= 0x14) {
         return;
     }
     scene = gConsole->mPrevScene;
@@ -222,11 +221,11 @@ void UpdateItemGroupSceneEnter(struct ItemGroupScene *frames) {
     }
 }
 
-void SetupItemGroupSceneLeave(struct ItemGroupScene *frames) {
+void SetupItemGroupSceneLeave(struct ItemGroupScene *work) {
     if (gConsole->mNextScene == SCENE_HOME) {
         StartSubFadeToFadedPositive(0x14);
     }
-    frames->mWaitFrames = 0;
+    work->mWaitFrames = 0;
 }
 
 void UpdateItemGroupSceneLeave(void) {
@@ -317,39 +316,39 @@ static inline void PrintKeyChars(struct CellLayer *layer, s32 textBox, u16 *char
 // Prints the key characters of one layout
 void PrintKeyboardKeys(struct KeyboardScene *keyboard) {
     s32 layout;
-    struct CellLayer *screenWork;
+    struct CellLayer *layer;
     struct CellLayer *layers;
     s32 *dirty;
 
     layout = keyboard->mSettings.mLayout;
     layers = gConsole->mLayers;
-    screenWork = &layers[2];
-    dirty = &screenWork->mBgImage.mTransferPending;
+    layer = &layers[2];
+    dirty = &layer->mBgImage.mTransferPending;
     switch (layout) {
         case KEYBOARD_LAYOUT_US:
-            PrintKeyChars(screenWork, keyboard->mKeyTextBox, gUsKeyChars, 4, 0x30);
+            PrintKeyChars(layer, keyboard->mKeyTextBox, gUsKeyChars, 4, 0x30);
             break;
         case KEYBOARD_LAYOUT_US_SHIFT:
-            PrintKeyChars(screenWork, keyboard->mKeyTextBox, gUsShiftKeyChars, 4, 0x30);
+            PrintKeyChars(layer, keyboard->mKeyTextBox, gUsShiftKeyChars, 4, 0x30);
             break;
         case KEYBOARD_LAYOUT_US_CAPS:
-            PrintKeyChars(screenWork, keyboard->mKeyTextBox, gUsCapsKeyChars, 4, 0x30);
+            PrintKeyChars(layer, keyboard->mKeyTextBox, gUsCapsKeyChars, 4, 0x30);
             break;
         case KEYBOARD_LAYOUT_JP_3:
-            PrintKeyChars(screenWork, keyboard->mKeyTextBox, gJpKeyChars3, 9, 0x40);
+            PrintKeyChars(layer, keyboard->mKeyTextBox, gJpKeyChars3, 9, 0x40);
             break;
         case KEYBOARD_LAYOUT_JP_4:
-            PrintKeyChars(screenWork, keyboard->mKeyTextBox, gJpKeyChars4, 9, 0x40);
+            PrintKeyChars(layer, keyboard->mKeyTextBox, gJpKeyChars4, 9, 0x40);
             break;
         case KEYBOARD_LAYOUT_EURO:
-            PrintKeyChars(screenWork, keyboard->mKeyTextBox, gEuroKeyChars, 2, 0x39);
+            PrintKeyChars(layer, keyboard->mKeyTextBox, gEuroKeyChars, 2, 0x39);
             break;
         case KEYBOARD_LAYOUT_MARK_6:
-            PrintKeyChars(screenWork, keyboard->mKeyTextBox, gMarkKeyChars6, 2, 0x39);
+            PrintKeyChars(layer, keyboard->mKeyTextBox, gMarkKeyChars6, 2, 0x39);
             break;
         case KEYBOARD_LAYOUT_MARK_7:
-            PrintKeyChars(screenWork, keyboard->mKeyTextBox, gMarkKeyChars7, 2, 0x39);
+            PrintKeyChars(layer, keyboard->mKeyTextBox, gMarkKeyChars7, 2, 0x39);
             break;
     }
-    *dirty = 1;
+    *dirty = TRUE;
 }

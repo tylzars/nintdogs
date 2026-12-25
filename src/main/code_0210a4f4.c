@@ -32,12 +32,12 @@ struct SceneHandlers gMessageTestSceneDesc = {0,
                                               NopMessageTestUpdate,
                                               NopMessageTestSetupMain,
                                               UpdateMessageTestMain,
-                                              NopMessageTestDraw,
-                                              (s32(*)()) NopMessageTestSlot20,
-                                              NopMessageTestSetupFadeIn,
-                                              UpdateMessageTestFadeIn,
-                                              SetupMessageTestFadeOut,
-                                              UpdateMessageTestFadeOut};
+                                              NopMessageTestSceneBeforeTransfer,
+                                              (s32(*)()) NopMessageTestSceneAfterTransfer,
+                                              NopSetupMessageTestSceneEnter,
+                                              UpdateMessageTestSceneEnter,
+                                              SetupMessageTestSceneLeave,
+                                              UpdateMessageTestSceneLeave};
 
 s32 gRecordIndex = -1;
 s32 gRecordClass = -1;
@@ -115,15 +115,12 @@ void UpdateMessageTestMain(struct MessageTestScene *scene) {
         prevVarId = scene->mMessageId;
         prevVariant = scene->mVariant;
         do {
-            switch (prevVariant) {
-                default:
-                    prevVariant--;
-                    prevVarResult = FindMessageIndex(texts, prevVarId, prevVariant);
-                    break;
-                case 0:
-                    prevVariant = scene->mVariant;
-                    prevVarResult = 0;
-                    break;
+            if (prevVariant != 0) {
+                prevVariant--;
+                prevVarResult = FindMessageIndex(texts, prevVarId, prevVariant);
+            } else {
+                prevVariant = scene->mVariant;
+                prevVarResult = 0;
             }
         } while (prevVarResult == -1);
         scene->mMessageId = prevVarId;
@@ -135,27 +132,27 @@ void UpdateMessageTestMain(struct MessageTestScene *scene) {
     OpenMessageWindow(MESSAGE_FILE_WALKING, scene->mMessageId, scene->mVariant, GetTextInsertPlaceholder, FALSE);
 }
 
-void NopMessageTestDraw(void) {}
+void NopMessageTestSceneBeforeTransfer(void) {}
 
-void NopMessageTestSlot20(void) {}
+void NopMessageTestSceneAfterTransfer(void) {}
 
-void NopMessageTestSetupFadeIn(void) {}
+void NopSetupMessageTestSceneEnter(void) {}
 
-void UpdateMessageTestFadeIn(struct MessageTestScene *fadeFrames) {
-    fadeFrames->mFadeFrames++;
-    if (fadeFrames->mFadeFrames <= 0x14) {
+void UpdateMessageTestSceneEnter(struct MessageTestScene *scene) {
+    scene->mFadeFrames++;
+    if (scene->mFadeFrames <= 0x14) {
         return;
     }
     FinishConsoleSceneEnter();
 }
 
-void SetupMessageTestFadeOut(struct MessageTestScene *fadeFrames) {
-    fadeFrames->mFadeFrames = 0;
+void SetupMessageTestSceneLeave(struct MessageTestScene *scene) {
+    scene->mFadeFrames = 0;
 }
 
-void UpdateMessageTestFadeOut(struct MessageTestScene *fadeFrames) {
-    fadeFrames->mFadeFrames++;
-    if (fadeFrames->mFadeFrames > 0x14) {
+void UpdateMessageTestSceneLeave(struct MessageTestScene *scene) {
+    scene->mFadeFrames++;
+    if (scene->mFadeFrames > 0x14) {
         gConsole->mLeaveDone = TRUE;
     }
 }
@@ -323,7 +320,7 @@ void PickNpcMessageRecord(struct NpcMessage *message) {
     place = -1;
     for (i = 0; i < 3; i++) {
         picks[i].mPlace = -1;
-        picks[i].mIsUsed = picks[i].mRecord[0] != -1 ? TRUE : FALSE;
+        picks[i].mIsUsed = picks[i].mRecord[0] != -1;
         if (picks[i].mIsUsed) {
             usedCount++;
             picks[i].mPlace = picks[i].mRecord[1];
@@ -389,30 +386,30 @@ u16 gRecordCountText[12];
 u16 *GetNpcMessageTagText(s32 tagId, s32 tagIndex) {
     u16 *text;
     u32 unsignedTagId;
-    struct FieldSetup *info;
-    struct FieldDogSlot *entry;
+    struct FieldSetup *setup;
+    struct FieldDogSlot *dogSlot;
     s32 flaggedIndex;
     s16 i;
     s32 flags;
     void *dog;
     struct MessageFile *wordTexts;
-    s32 wordKind;
+    s32 sex;
     void *breedDog;
     s32 recordIndex;
     struct MessageFile *recordTexts;
     struct MessageFile *nameTexts;
 
     text = NULL;
-    info = gFieldSetup;
-    entry = info->mDogSlots;
+    setup = gFieldSetup;
+    dogSlot = setup->mDogSlots;
     flaggedIndex = -1;
     for (i = 0; i < 3; i++) {
-        flags = entry->mFlags;
+        flags = dogSlot->mFlags;
         if ((flags & FIELD_DOG_PRESENT) != 0 && (flags & FIELD_DOG_GUEST) != 0) {
             flaggedIndex = i;
             break;
         }
-        entry++;
+        dogSlot++;
     }
     unsignedTagId = tagId;
     switch (unsignedTagId) {
@@ -420,7 +417,7 @@ u16 *GetNpcMessageTagText(s32 tagId, s32 tagIndex) {
             dog = NULL;
             switch (tagIndex) {
                 case 0:
-                    dog = GetDogObject(info->mDogIndex);
+                    dog = GetDogObject(setup->mDogIndex);
                     break;
                 case 1:
                     dog = GetDogObject(flaggedIndex);
@@ -431,8 +428,8 @@ u16 *GetNpcMessageTagText(s32 tagId, s32 tagIndex) {
         case 0x30005:
             text = NULL;
             wordTexts = gMessageFiles->mMessages[0];
-            wordKind = GetDogSex(GetDogObject(info->mDogIndex));
-            switch (wordKind) {
+            sex = GetDogSex(GetDogObject(setup->mDogIndex));
+            switch (sex) {
                 case 0:
                     text = GetMessageTextById(wordTexts, 0x546, tagIndex);
                     break;
@@ -445,7 +442,7 @@ u16 *GetNpcMessageTagText(s32 tagId, s32 tagIndex) {
             breedDog = NULL;
             switch (tagIndex) {
                 case 0:
-                    breedDog = GetDogObject(info->mDogIndex);
+                    breedDog = GetDogObject(setup->mDogIndex);
                     break;
                 case 1:
                     breedDog = GetDogObject(flaggedIndex);

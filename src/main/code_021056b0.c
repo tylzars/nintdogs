@@ -13,7 +13,7 @@
 #include "main/code_020ee564.h"
 
 void UpdateHomeScene(struct HomeScene *home) {
-    struct Console *system;
+    struct Console *console;
     s32 mode;
 
     UpdateSelectedDogMarks(0xc);
@@ -23,14 +23,14 @@ void UpdateHomeScene(struct HomeScene *home) {
     UpdateSlide(&home->mSaveButtonSlide, FALSE);
     UpdateSlide(&home->mUnk_2b4, FALSE);
     UpdateSlide(&home->mMenuButtonSlide, FALSE);
-    system = gConsole;
-    mode = system->mMode;
+    console = gConsole;
+    mode = console->mMode;
     switch (mode) {
         case CONSOLE_MODE_DEFAULT:
             UpdateHomeUnlocks(home);
             return;
         case CONSOLE_MODE_PARK_OR_NET_PLAY:
-            system->mKeep.mOtherButtonsHidden = FALSE;
+            console->mKeep.mOtherButtonsHidden = FALSE;
             SetCellVisible(CELL_LAYER_SUB, 0x11, TRUE);
             return;
         default:
@@ -39,8 +39,8 @@ void UpdateHomeScene(struct HomeScene *home) {
     }
 }
 
-void SetupHomeSceneMain(struct HomeScene *frames) {
-    frames->mStateFrames = 0;
+void SetupHomeSceneMain(struct HomeScene *home) {
+    home->mStateFrames = 0;
     if (gConsole->mMode != CONSOLE_MODE_BATH) {
         return;
     }
@@ -50,7 +50,7 @@ void SetupHomeSceneMain(struct HomeScene *frames) {
 static inline void DisableOtherHomeButtons(struct HomeScene *home, struct TouchButton *pressed) {
     s32 i;
     struct TouchButton *selectButton;
-    struct TouchButton *resultButton;
+    struct TouchButton *infoButton;
 
     if (pressed != &home->mSaveButton) {
         DisableButton(&home->mSaveButton);
@@ -62,34 +62,41 @@ static inline void DisableOtherHomeButtons(struct HomeScene *home, struct TouchB
         DisableButton(&home->mResult1Button);
     }
     selectButton = &home->mDogSelectButtons[0];
-    resultButton = &home->mDogInfoButtons[0];
-    i = 0;
-    while (i < 3) {
+    infoButton = &home->mDogInfoButtons[0];
+    for (i = 0; i < 3; i++, selectButton++, infoButton++) {
         if (pressed != selectButton) {
             DisableButton(selectButton);
         }
-        if (pressed != resultButton) {
-            DisableButton(resultButton);
+        if (pressed != infoButton) {
+            DisableButton(infoButton);
         }
-        i++;
-        selectButton++;
-        resultButton++;
     }
+}
+
+static inline BOOL HasDogInfo_inline(s32 slot) {
+    BOOL hasInfo;
+    void *dog;
+    struct DogSaveData *dogData;
+
+    hasInfo = FALSE;
+    dog = GetDogObject((s16) slot);
+    if (dog != NULL) {
+        dogData = GetDogSaveData(dog);
+        if (dogData->mName[0] != 0) {
+            if (IsOwnDog(dogData)) {
+                hasInfo = TRUE;
+            } else if (dogData->mOwnerID.mFirstWord != 0xffff || dogData->mOwnerID.mSecondWord != 0xffff) {
+                hasInfo = TRUE;
+            }
+        }
+    }
+    return hasInfo;
 }
 
 void UpdateHomeSceneMain(struct HomeScene *home) {
     s16 touchX;
     s16 touchY;
     s32 rectIndex;
-    s32 firstCanPress;
-    void *firstDog;
-    struct DogSaveData *firstData;
-    BOOL secondCanPress;
-    void *secondDog;
-    struct DogSaveData *secondData;
-    BOOL thirdCanPress;
-    void *thirdDog;
-    struct DogSaveData *thirdData;
 
     home->mStatus.mResult = 0;
     if (gConsole->mSubTouchEnabled && (gTouchState.mFlags & TOUCH_STATE_PRESSED) != 0) {
@@ -149,60 +156,21 @@ void UpdateHomeSceneMain(struct HomeScene *home) {
                 }
                 break;
             case 4:
-                firstCanPress = 0;
-                firstDog = GetDogObject(firstCanPress);
-                if (firstDog != NULL) {
-                    firstData = GetDogSaveData(firstDog);
-                    if (firstData->mName[0] != 0) {
-                        if (IsOwnDog(firstData)) {
-                            firstCanPress = 1;
-                        } else if (firstData->mOwnerID.mFirstWord != 0xffff ||
-                                   firstData->mOwnerID.mSecondWord != 0xffff) {
-                            firstCanPress = 1;
-                        }
-                    }
-                }
-                if (firstCanPress != 0 && PressButton(&home->mDogInfoButtons[0], touchX, touchY)) {
+                if (HasDogInfo_inline(0) && PressButton(&home->mDogInfoButtons[0], touchX, touchY)) {
                     PlayHomeDogButtonSound();
                     DisableOtherHomeButtons(home, &home->mDogInfoButtons[0]);
                     SetKeepTouchEnabled(FALSE);
                 }
                 break;
             case 5:
-                secondCanPress = FALSE;
-                secondDog = GetDogObject(1);
-                if (secondDog != NULL) {
-                    secondData = GetDogSaveData(secondDog);
-                    if (secondData->mName[0] != 0) {
-                        if (IsOwnDog(secondData)) {
-                            secondCanPress = TRUE;
-                        } else if (secondData->mOwnerID.mFirstWord != 0xffff ||
-                                   secondData->mOwnerID.mSecondWord != 0xffff) {
-                            secondCanPress = TRUE;
-                        }
-                    }
-                }
-                if (secondCanPress && PressButton(&home->mDogInfoButtons[1], touchX, touchY)) {
+                if (HasDogInfo_inline(1) && PressButton(&home->mDogInfoButtons[1], touchX, touchY)) {
                     PlayHomeDogButtonSound();
                     DisableOtherHomeButtons(home, &home->mDogInfoButtons[1]);
                     SetKeepTouchEnabled(FALSE);
                 }
                 break;
             case 6:
-                thirdCanPress = FALSE;
-                thirdDog = GetDogObject(2);
-                if (thirdDog != NULL) {
-                    thirdData = GetDogSaveData(thirdDog);
-                    if (thirdData->mName[0] != 0) {
-                        if (IsOwnDog(thirdData)) {
-                            thirdCanPress = TRUE;
-                        } else if (thirdData->mOwnerID.mFirstWord != 0xffff ||
-                                   thirdData->mOwnerID.mSecondWord != 0xffff) {
-                            thirdCanPress = TRUE;
-                        }
-                    }
-                }
-                if (thirdCanPress && PressButton(&home->mDogInfoButtons[2], touchX, touchY)) {
+                if (HasDogInfo_inline(2) && PressButton(&home->mDogInfoButtons[2], touchX, touchY)) {
                     PlayHomeDogButtonSound();
                     DisableOtherHomeButtons(home, &home->mDogInfoButtons[2]);
                     SetKeepTouchEnabled(FALSE);
@@ -230,20 +198,20 @@ void HomeSceneBeforeTransfer(struct HomeScene *home) {
         if (windowRight < 0) {
             windowRight = 0;
         }
-        *(volatile s32 *) 0x400101c = (scrollX & 0x1ff) | (0x1ff0000 & (scrollY << 0x10));
+        reg_G2S_DB_BG3OFS = (scrollX & 0x1ff) | (0x1ff0000 & (scrollY << 0x10));
         SetWindowPlanes_inline(&reg_G2S_DB_WININ, 8, FALSE);
         SetWindowPlanes_inline(&reg_G2S_DB_WINOUT, 0x17, FALSE);
         SetSubWindow0Rect_inline(0, windowTop, windowRight, 0xbf);
-        *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0xe000) | 0x2000;
+        reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0xe000) | 0x2000;
     } else if (home->mScrollResetPending) {
         home->mScrollResetPending = FALSE;
         home->mWindowResetPending = FALSE;
-        *(volatile s32 *) 0x400101c = 0;
+        reg_G2S_DB_BG3OFS = 0;
         SetSubWindow0Rect_inline(0, 0, 0xff, 0xbf);
-        *(volatile s32 *) 0x4001000 = *(volatile s32 *) 0x4001000 & ~0xe000;
+        reg_GXS_DB_DISPCNT &= ~0xe000;
     } else if (home->mWindowResetPending) {
         home->mWindowResetPending = FALSE;
-        *(volatile s32 *) 0x4001000 = *(volatile s32 *) 0x4001000 & ~0xe000;
+        reg_GXS_DB_DISPCNT &= ~0xe000;
     }
 }
 
@@ -388,6 +356,5 @@ void UpdateHomeSceneEnter(struct HomeScene *home) {
             return;
         }
         FinishConsoleSceneEnter();
-        return;
     }
 }

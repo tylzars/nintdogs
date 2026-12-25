@@ -2,4 +2,4 @@
 
 struct AgPointScreen;
 
-void AdvanceAgPointClose(struct AgPointScreen *frames);
+void AdvanceAgPointClose(struct AgPointScreen *screen);

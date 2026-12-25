@@ -218,8 +218,9 @@ void BounceWindUpToyOnFloor(struct ItemObject *item, Vec3 *push, struct RestRota
 }
 
 void BounceWindUpToyOffWall(struct ItemObject *item, Vec3 *push) {
-    struct ItemPhysicsParams **toy = item->mWork;
-    BounceItemOffWall(item, push, (*toy)->mMotionParams[2], 0);
+    struct WindUpToyWork *toy = item->mWork;
+
+    BounceItemOffWall(item, push, toy->mPhysicsParams->mMotionParams[2], 0);
 }
 
 void CatchWindUpToyOnDogTouch(struct ItemObject *item, s32 dogIndex) {

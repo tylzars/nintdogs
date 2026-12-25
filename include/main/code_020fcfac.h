@@ -24,7 +24,7 @@ extern struct KeyCharPair *gKeyPairCursor;
 extern s32 gKeyPairTextIndex;
 
 void UpdateKeyboardScene(struct KeyboardScene *keyboard);
-void SetupKeyboardSceneMain(struct KeyboardScene *result);
+void SetupKeyboardSceneMain(struct KeyboardScene *keyboard);
 void PrintKeyboardText(struct KeyboardScene *keyboard);
 void SetKeyboardKeyPalette(struct KeyboardScene *keyboard, s32 key, s32 palette);
 void AddKeyboardChar(struct KeyboardScene *keyboard);

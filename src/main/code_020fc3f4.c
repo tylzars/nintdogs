@@ -7,7 +7,7 @@
 struct ClockStyle gClockStyles[8] = {{1, 0}, {1, 1}, {1, 2}, {1, 3}, {1, 4}, {0, 0}, {0, 1}, {0, 2}};
 
 BOOL IsClockStyleA(void) {
-    return gClockStyles[gConsole->mClock3d.mClockId].mIsA;
+    return gClockStyles[gConsole->mClock3d.mClockId].mIsAnalog;
 }
 
 // Loads the layout, characters and palette of one clock style
@@ -20,7 +20,7 @@ BOOL LoadClockFiles(struct Clock3d *clock, NNSFndHeapHandle heap, s32 newStyle) 
 
     clock->mClockId = newStyle;
     style = gConsole->mClock3d.mClockId;
-    if (gClockStyles[style].mIsA != 0) {
+    if (gClockStyles[style].mIsAnalog) {
         snprintf(stem, 0x40, "clock3D_a%02d", gClockStyles[style].mNumber);
     } else {
         snprintf(stem, 0x40, "clock3D_d%02d", gClockStyles[style].mNumber);

@@ -21,9 +21,9 @@ struct SceneHandlers gWallpaperSceneHandlers = {0,
                                                 SetupWallpaperSceneLeave,
                                                 UpdateWallpaperSceneLeave};
 
-void InitWallpaperScene(struct WallpaperScene *stateFrames) {
+void InitWallpaperScene(struct WallpaperScene *scene) {
     LoadConsoleArchive(CONSOLE_ARCHIVE_WALLPAPER);
-    stateFrames->mUnk_00 = 0;
+    scene->mStateFrames = 0;
 }
 
 void NopUpdateWallpaperScene(void) {}
@@ -49,12 +49,12 @@ void UpdateWallpaperSceneEnter(void) {
     FinishConsoleSceneEnter();
 }
 
-void SetupWallpaperSceneLeave(struct WallpaperScene *stateFrames) {
-    stateFrames->mUnk_00 = 0;
+void SetupWallpaperSceneLeave(struct WallpaperScene *scene) {
+    scene->mStateFrames = 0;
 }
 
 void UpdateWallpaperSceneLeave(struct WallpaperScene *scene) {
-    if (scene->mWaitsForFade != 0) {
+    if (scene->mWaitsForFade) {
         if (!IsSubBrightnessFadeFaded()) {
             return;
         }

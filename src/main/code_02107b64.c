@@ -9,7 +9,6 @@ void PlaceSlideOut(struct CellSlide *slide) {
 }
 
 void PlaceSlideIn(struct CellSlide *slide) {
-
     slide->mState = SLIDE_STATE_IN;
     slide->mFrameIndex = slide->mFrameCount;
     AdvanceSlideUneased(slide);
@@ -50,7 +49,7 @@ void UpdateSlide(struct CellSlide *slide, BOOL eased) {
     s32 frame;
     u32 frameCount;
 
-    if (!slide->mState) {
+    if (slide->mState == SLIDE_STATE_NONE) {
         return;
     }
     if (eased) {
@@ -158,7 +157,7 @@ BOOL UpdateButton(struct TouchButton *button) {
                 }
                 break;
             case BUTTON_STATE_DONE:
-                button->mState = done;
+                button->mState = BUTTON_STATE_IDLE;
                 break;
         }
     }

@@ -37,5 +37,5 @@ void AdvanceAgPoint(struct AgPointScreen *screen);
 void SetupAgPointMain(struct AgPointScreen *screen);
 void AdvanceAgPointMain(struct AgPointScreen *screen);
 void SetupAgPointOpen(struct AgPointScreen *screen);
-void AdvanceAgPointOpen(struct AgPointScreen *frames);
+void AdvanceAgPointOpen(struct AgPointScreen *screen);
 void SetupAgPointClose(struct AgPointScreen *screen);

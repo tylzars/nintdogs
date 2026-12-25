@@ -40,7 +40,7 @@ s32 GetHomeResult(void) {
 
 void ResetHomeButtons(void) {
     s32 slot;
-    struct TouchButton *resultButton;
+    struct TouchButton *infoButton;
     struct TouchButton *selectButton;
     struct HomeScene *scene;
 
@@ -50,19 +50,19 @@ void ResetHomeButtons(void) {
     ResetButton(&scene->mMenuButton);
     ResetButton(&scene->mResult1Button);
     selectButton = scene->mDogSelectButtons;
-    resultButton = scene->mDogInfoButtons;
+    infoButton = scene->mDogInfoButtons;
     for (slot = 0; slot < 3; slot++) {
         ResetButton(selectButton);
-        ResetButton(resultButton);
+        ResetButton(infoButton);
         selectButton++;
-        resultButton++;
+        infoButton++;
     }
     SetKeepTouchEnabled(TRUE);
 }
 
-void InitAgiMapScene(s32 *frames) {
+void InitAgiMapScene(s32 *stateFrames) {
     LoadConsoleArchive(CONSOLE_ARCHIVE_WALLPAPER);
-    *frames = 0;
+    *stateFrames = 0;
 }
 
 void UpdateAgiMapScene(void) {
@@ -83,7 +83,7 @@ void SetupAgiMapSceneEnter(void) {
     s32 mode;
 
     StartSubFadeToClear(0x10);
-    SetAgiMapVisible(1);
+    SetAgiMapVisible(TRUE);
     mode = gConsole->mMode;
     if (mode == CONSOLE_MODE_AGILITY) {
         SetKeepBackButtonVisible(FALSE);
@@ -102,10 +102,10 @@ void UpdateAgiMapSceneEnter(void) {
     FinishConsoleSceneEnter();
 }
 
-void SetupAgiMapSceneLeave(s32 *frames) {
-    *frames = 0;
+void SetupAgiMapSceneLeave(s32 *stateFrames) {
+    *stateFrames = 0;
     StartSubFadeToFadedPositive(0x10);
-    SetAgiMapVisible(0);
+    SetAgiMapVisible(FALSE);
 }
 
 void UpdateAgiMapSceneLeave(void) {
@@ -114,8 +114,8 @@ void UpdateAgiMapSceneLeave(void) {
     }
 }
 
-void InitFightScene(s32 *frames) {
-    *frames = 0;
+void InitFightScene(s32 *stateFrames) {
+    *stateFrames = 0;
 }
 
 void NopUpdateFightScene(void) {}
@@ -130,9 +130,9 @@ void NopFightSceneAfterTransfer(void) {}
 
 void NopSetupFightSceneEnter(void) {}
 
-void UpdateFightSceneEnter(s32 *frames) {
-    *frames = *frames + 1;
-    if (*frames <= 0x14) {
+void UpdateFightSceneEnter(s32 *stateFrames) {
+    (*stateFrames)++;
+    if (*stateFrames <= 0x14) {
         return;
     }
     FinishConsoleSceneEnter();
@@ -140,9 +140,9 @@ void UpdateFightSceneEnter(s32 *frames) {
 
 void NopSetupFightSceneLeave(void) {}
 
-void UpdateFightSceneLeave(s32 *frames) {
-    *frames = *frames + 1;
-    if (*frames > 0x14) {
+void UpdateFightSceneLeave(s32 *stateFrames) {
+    (*stateFrames)++;
+    if (*stateFrames > 0x14) {
         gConsole->mLeaveDone = TRUE;
     }
 }

@@ -2,11 +2,11 @@
 
 struct HomeClockScene;
 
-void SetupHomeClockSceneMain(struct HomeClockScene *frames);
+void SetupHomeClockSceneMain(struct HomeClockScene *scene);
 void NopUpdateHomeClockSceneMain(void);
 void NopHomeClockSceneBeforeTransfer(void);
 void NopHomeClockSceneAfterTransfer(void);
-void SetupHomeClockSceneEnter(struct HomeClockScene *frames);
-void UpdateHomeClockSceneEnter(struct HomeClockScene *frames);
-void SetupHomeClockSceneLeave(struct HomeClockScene *frames);
-void UpdateHomeClockSceneLeave(struct HomeClockScene *frames);
+void SetupHomeClockSceneEnter(struct HomeClockScene *scene);
+void UpdateHomeClockSceneEnter(struct HomeClockScene *scene);
+void SetupHomeClockSceneLeave(struct HomeClockScene *scene);
+void UpdateHomeClockSceneLeave(struct HomeClockScene *scene);

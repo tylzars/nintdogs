@@ -1,6 +1,9 @@
 #pragma once
 
 #include "main/code_020fc67c.h"
+#include "main/code_02102570.h"
+#include "main/code_02102e30.h"
+#include "main/code_021081f0.h"
 
 // KeyboardSettings.mLayout
 #define KEYBOARD_LAYOUT_US 0
@@ -62,6 +65,23 @@ void InitKeyboardText(struct KeyboardScene *keyboard);
 void ShowKeyboardTextFrame(struct KeyboardScene *keyboard);
 void InitKeyboardScene(struct KeyboardScene *keyboard);
 
+static inline void PlaceKeyboardCursor_inline(struct KeyboardScene *keyboard) {
+    s32 cursorIndex;
+    s32 maxIndex;
+    s32 charsPerRow;
+
+    cursorIndex = keyboard->mTextLength;
+    maxIndex = keyboard->mTextCapacity - 2;
+    if (cursorIndex >= maxIndex) {
+        cursorIndex = maxIndex;
+    }
+    charsPerRow = keyboard->mCharsPerRow;
+    keyboard->mCursorX = (keyboard->mTextX << 3) + ((u16) (cursorIndex % charsPerRow) << 4);
+    keyboard->mCursorY = (keyboard->mTextY << 3) + ((u16) (cursorIndex / charsPerRow) << 4) + 3;
+    SetCellLayoutPos(2, 0xe, 0, 0);
+    SetCellOffset(CELL_LAYER_SUB, 0xe, keyboard->mCursorX, keyboard->mCursorY);
+}
+
 static inline void StartKeyboardKeyFlash(struct KeyboardScene *keyboard) {
     s32 key;
     struct KeyFlash *flash;
@@ -69,14 +89,11 @@ static inline void StartKeyboardKeyFlash(struct KeyboardScene *keyboard) {
 
     key = keyboard->mKeyIndex;
     flash = keyboard->mKeyFlashes;
-    count = 0;
-    do {
+    for (count = 0; count < 0xa; count++, flash++) {
         if (flash->mTimer == 0) {
             flash->mKeyIndex = key;
             flash->mTimer = 5;
             break;
         }
-        count++;
-        flash++;
-    } while (count < 0xa);
+    }
 }

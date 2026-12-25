@@ -174,10 +174,10 @@ void PressUsKeyboardKey(struct KeyboardScene *keyboard, s32 touchX, s32 touchY) 
             SetupKeyboardLayout(keyboard, KEYBOARD_LAYOUT_MARK_7, TRUE);
             break;
         case 1:
-            if (keyboard->mIsShiftOn == FALSE) {
+            if (!keyboard->mIsShiftOn) {
                 keyboard->mIsShiftOn = TRUE;
                 SetKeyboardKeyPalette(keyboard, KEYBOARD_KEY_US_SHIFT, 1);
-                if (keyboard->mIsCapsOn != FALSE) {
+                if (keyboard->mIsCapsOn) {
                     keyboard->mIsCapsOn = FALSE;
                     SetKeyboardKeyPalette(keyboard, KEYBOARD_KEY_US_CAPS, 0);
                 }
@@ -189,7 +189,7 @@ void PressUsKeyboardKey(struct KeyboardScene *keyboard, s32 touchX, s32 touchY) 
             }
             break;
         case 0:
-            if (keyboard->mIsCapsOn != FALSE) {
+            if (keyboard->mIsCapsOn) {
                 keyboard->mIsCapsOn = FALSE;
                 SetKeyboardKeyPalette(keyboard, KEYBOARD_KEY_US_CAPS, 0);
                 SetupKeyboardLayout(keyboard, KEYBOARD_LAYOUT_US, TRUE);
@@ -197,7 +197,7 @@ void PressUsKeyboardKey(struct KeyboardScene *keyboard, s32 touchX, s32 touchY) 
                 keyboard->mIsCapsOn = TRUE;
                 SetKeyboardKeyPalette(keyboard, KEYBOARD_KEY_US_CAPS, 1);
                 SetupKeyboardLayout(keyboard, KEYBOARD_LAYOUT_US_CAPS, TRUE);
-                if (keyboard->mIsShiftOn != FALSE) {
+                if (keyboard->mIsShiftOn) {
                     keyboard->mIsShiftOn = FALSE;
                     SetKeyboardKeyPalette(keyboard, KEYBOARD_KEY_US_SHIFT, 0);
                 }
@@ -205,7 +205,7 @@ void PressUsKeyboardKey(struct KeyboardScene *keyboard, s32 touchX, s32 touchY) 
             break;
         default:
             AddKeyboardChar(keyboard);
-            if (keyboard->mIsShiftOn != FALSE) {
+            if (keyboard->mIsShiftOn) {
                 keyboard->mIsShiftOn = FALSE;
                 SetupKeyboardLayout(keyboard, KEYBOARD_LAYOUT_US, TRUE);
                 SetKeyboardKeyPalette(keyboard, KEYBOARD_KEY_US_SHIFT, 0);
@@ -254,8 +254,7 @@ void UpdateKeyboardSceneMain(struct KeyboardScene *keyboard, s32 unused1, s32 un
     s32 touchY;
     s32 layout;
 
-    flash = keyboard->mKeyFlashes;
-    for (index = 0; index < 0xa; index++) {
+    for (flash = keyboard->mKeyFlashes, index = 0; index < 0xa; index++, flash++) {
         timer = flash->mTimer;
         if (timer > 0) {
             flash->mTimer = timer - 1;
@@ -263,9 +262,8 @@ void UpdateKeyboardSceneMain(struct KeyboardScene *keyboard, s32 unused1, s32 un
                 SetKeyboardKeyPalette(keyboard, flash->mKeyIndex, 0);
             }
         }
-        flash++;
     }
-    cursorShown = (keyboard->mBlinkFrames < 0x1e);
+    cursorShown = keyboard->mBlinkFrames < 0x1e;
     SetCellVisible(CELL_LAYER_SUB, 0xe, cursorShown);
     keyboard->mBlinkFrames++;
     if (keyboard->mBlinkFrames >= 0x3c) {

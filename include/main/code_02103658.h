@@ -20,5 +20,5 @@ void SetupSubBg12Chars7Kb(struct BgImage *image);
 void QueueMainObjTransfer(struct CellLayer *layer);
 void QueueMainBg2Transfer(struct BgImage *image);
 void QueueMainKeepObjTransfer(struct CellLayer *layer);
-void QueueSubBgCharTransfer(s32 plane, void *src, s32 dstAddr, s32 szByte);
-void QueueSubBgScreenTransfer(s32 plane, void *src, s32 dstAddr, s32 szByte);
+void QueueSubBgCharTransfer(s32 plane, void *src, s32 offset, s32 size);
+void QueueSubBgScreenTransfer(s32 plane, void *src, s32 offset, s32 size);

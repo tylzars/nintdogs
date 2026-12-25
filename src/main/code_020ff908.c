@@ -76,8 +76,9 @@ void InitAccessoryListScene(struct AccessoryListScene *list) {
     SetLayerLabelLayout(2, labelLayout);
     SetLayerNceData(CELL_LAYER_SUB, nceData);
     SetLayerPalette(2, paletteData);
-    LoadConsoleSubBg(CONSOLE_ARCHIVE_ITEM_LIST_ACCESSORIES, "/item_list_accessories_bg.NCLR", "/item_list_accessories_bg.NCGR",
-                     "/item_list_accessories_mask_bg.NSCR", "/item_list_accessories_scroll_bg.NSCR");
+    LoadConsoleSubBg(CONSOLE_ARCHIVE_ITEM_LIST_ACCESSORIES, "/item_list_accessories_bg.NCLR",
+                     "/item_list_accessories_bg.NCGR", "/item_list_accessories_mask_bg.NSCR",
+                     "/item_list_accessories_scroll_bg.NSCR");
     gConsole->mTextBoxPool.mSubBgSetupKind = 7;
     gConsole->mTextBoxPool.mWipeOnLeave = TRUE;
     list->mDetailX = 0;
@@ -145,7 +146,7 @@ void InitAccessoryListScene(struct AccessoryListScene *list) {
         record = GetDog((s16) saveIndex);
         liveDog = GetDogObject((s16) (s32) saveIndex);
         if (record != NULL && record->mBreed != 0xffff &&
-            (liveDog == NULL || IsGuestDog((s16) (u32) saveIndex) || GetDogAbsentBit(liveDog) != DOG_FLAG_NONE)) {
+            (liveDog == NULL || IsGuestDog((s16) (u32) saveIndex) || GetDogAbsentBit(liveDog))) {
             list->mOtherWornItemIds[saveIndex] = record->mWornItemId;
         } else {
             list->mOtherWornItemIds[saveIndex] = -1;
@@ -476,10 +477,6 @@ void AccessoryListSceneBeforeTransfer(struct AccessoryListScene *list) {
         case ACCESSORY_STATE_DETAIL_END:
             reg_GXS_DB_DISPCNT &= ~0xe000;
             break;
-        case 0:
-        case 1:
-        case 2:
-        case 3:
         default:
             break;
     }

@@ -35,7 +35,7 @@ struct AccessoryRowCells {
     /* 00 */ u16 mIconCell;
     /* 02 */ u16 mRow;
     /* 04 */ u16 mNameCell;
-    /* 06 */ u16 mUnk_06;
+    /* 06 */ u16 mDetailButtonCell;
     /* 08 */ u16 mWearButtonCells[3];
     /* 0e */ u16 mWornMarkCells[3];
     /* 14 */ u16 mDogIconCells[3];
