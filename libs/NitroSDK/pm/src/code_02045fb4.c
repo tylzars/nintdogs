@@ -38,7 +38,7 @@ void func_02046a04(struct DogObject *a0, s32 a1, s32 a2, s32 a3) {
             b0.y = MUL_FIXED12_ROUNDED(b0.y, 0x400);
             b0.z = MUL_FIXED12_ROUNDED(b0.z, 0x400);
             v1->mVelocity = b0;
-            func_0202706c(v1, 0x1e);
+            RequestDogEvent(v1, 0x1e);
         }
         if (func_0203535c(a0) != 0) {
             v2 = 1;

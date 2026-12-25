@@ -366,7 +366,7 @@ void func_020585dc(struct DogObject *a0) {
 void func_020585a8(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0x11;
     a0->mLookMode = 5;
-    func_020266e8(a0);
+    SetDogWalkMotion(a0);
     func_02025ba0(a0);
 }
 

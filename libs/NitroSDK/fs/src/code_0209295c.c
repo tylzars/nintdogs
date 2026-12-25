@@ -224,7 +224,7 @@ void func_0209295c(void) {
     v4 = v3->mSecond + (v3->mHour + v3->mMinute);
     for (v5 = 0; v5 < 3; v5++) {
         v6 = func_01ffdb08(v5);
-        if (v6 != 0 && func_02027530(v6)->mUnk_26 < 5) {
+        if (v6 != 0 && GetDogSoundEmitter(v6)->mUnk_26 < 5) {
             if (func_0209295c_inline(&v4, 2) != 0) {
                 v2++;
             }

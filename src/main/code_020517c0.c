@@ -14,13 +14,13 @@ static inline s32 func_020517c0_inline4(struct DogObject *a0, struct DogObject *
     func_02035fcc(a0, (s16) (s32) a1->mDogIndex);
     func_0203e5e8(a0, a2);
     func_02035fcc(a1, (s16) (s32) a0->mDogIndex);
-    func_0202706c(a1, a3);
+    RequestDogEvent(a1, a3);
     return 1;
 }
 
 static inline s32 func_020517c0_inline5(struct DogObject *a0, struct DogObject *a1, s32 a2) {
     func_02035fcc(a1, (s16) (s32) a0->mDogIndex);
-    func_0202706c(a1, a2);
+    RequestDogEvent(a1, a2);
     return 1;
 }
 

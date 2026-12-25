@@ -158,7 +158,7 @@ void func_0204aa04(struct DogObject *a0) {
     func_0204cfa8(a0, v1);
     if (v1 && a0->mStateFrames == 0x1e) {
         func_02035fcc(v1, (s16) (s32) a0->mDogIndex);
-        func_0202706c(v1, 0xc);
+        RequestDogEvent(v1, 0xc);
     }
     func_020358c8(a0);
     if (TryEndDogPairState_inline(a0, v1) != 0) {

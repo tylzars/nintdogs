@@ -143,8 +143,8 @@ void FeedTreatToDog(struct ItemObject *item, s32 dogIndex) {
     if (func_02034208(dog) == 0) {
         return;
     }
-    func_0202706c(dog, 0x23);
-    func_020274d8(dog, item->mStatus.mKind);
+    RequestDogEvent(dog, 0x23);
+    SetDogEventItemKind(dog, item->mStatus.mKind);
     func_020dc1f4(item->mStatus.mKind);
     func_020afc54(item);
 }

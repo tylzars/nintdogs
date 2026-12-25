@@ -1152,7 +1152,7 @@ void func_0208cdac(s32 a0, s32 a1) {
         for (v3 = 0; v3 < 3; v3++) {
             v6 = func_01ffdb08(v3);
             if (v6 != 0) {
-                if (func_0208cdac_inline(v2 - 0xb, func_02027530(v6)->mUnk_26) != 0) {
+                if (func_0208cdac_inline(v2 - 0xb, GetDogSoundEmitter(v6)->mUnk_26) != 0) {
                     func_02091e84(v6);
                 }
             }

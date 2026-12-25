@@ -150,16 +150,16 @@ void func_020a9d9c(struct ItemObject *a0) {
         if (func_020afb54(a0, a0->mStatus.mHolderIndex) == 0) {
             return;
         }
-        func_0202706c(v2, 0x27);
-        func_0202706c(v3, 0x28);
+        RequestDogEvent(v2, 0x27);
+        RequestDogEvent(v3, 0x28);
         return;
     }
     if (func_02033ec4(v3) != 0) {
         if (func_020afb54(a0, a0->mStatus.mSecondHolderIndex) == 0) {
             return;
         }
-        func_0202706c(v2, 0x28);
-        func_0202706c(v3, 0x27);
+        RequestDogEvent(v2, 0x28);
+        RequestDogEvent(v3, 0x27);
         if (v1->mUnk_1c == 0) {
             v1->mUnk_1c = 1;
         } else {

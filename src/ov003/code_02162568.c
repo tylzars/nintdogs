@@ -159,7 +159,7 @@ void func_ov003_02162c58(struct DogObject *a0) {
 
     a0->mNextAnimIds[0] = 0x11;
     a0->mLookMode = 5;
-    func_020266e8(a0);
+    SetDogWalkMotion(a0);
     func_02025ba0(a0);
     v1 = a0->mPrevState - 0x39c;
     switch (v1) {
@@ -195,7 +195,7 @@ void func_ov003_02162b7c(struct DogObject *a0) {
 
     a0->mNextAnimIds[0] = 0x12;
     a0->mLookMode = 5;
-    func_0202674c(a0);
+    SetDogTrotMotion(a0);
     func_02025ba0(a0);
     v1 = a0->mPrevState - 0x39c;
     switch (v1) {
@@ -231,7 +231,7 @@ void func_ov003_02162aa0(struct DogObject *a0) {
 
     a0->mNextAnimIds[0] = 0x13;
     a0->mLookMode = 5;
-    func_02026a9c(a0);
+    SetDogRunAMotion(a0);
     func_02025ba0(a0);
     v1 = a0->mPrevState - 0x39c;
     switch (v1) {
@@ -267,7 +267,7 @@ void func_ov003_021629c4(struct DogObject *a0) {
 
     a0->mNextAnimIds[0] = 0x17;
     a0->mLookMode = 5;
-    func_02026810(a0);
+    SetDogSlowRunBMotion(a0);
     func_02025ba0(a0);
     v1 = a0->mPrevState - 0x39c;
     switch (v1) {
@@ -377,7 +377,7 @@ void func_ov003_021625b0(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0x11;
     a0->mLookMode = 5;
     a0->mSwingKind = 9;
-    func_020266e8(a0);
+    SetDogWalkMotion(a0);
     func_02025ba0(a0);
     func_ov003_021625f8(a0);
 }

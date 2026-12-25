@@ -138,10 +138,10 @@ s32 func_020afb54(struct ItemObject *a0, s32 a1) {
         v1 = func_01ffdb08(a1);
         switch (a0->mStatus.mState) {
             case 6:
-                func_0202706c(v1, 0x2a);
+                RequestDogEvent(v1, 0x2a);
                 break;
             default:
-                func_0202706c(v1, 0x25);
+                RequestDogEvent(v1, 0x25);
                 break;
         }
         return 1;
@@ -152,7 +152,7 @@ s32 func_020afb54(struct ItemObject *a0, s32 a1) {
 s32 func_020afb00(struct ItemObject *a0) {
     if (func_020a742c(a0, 5, a0->mStatus.mHolderIndex, -1) != 0) {
         if (a0->mStatus.mState == 8) {
-            func_0202706c(func_01ffdb08(a0->mStatus.mHolderIndex), 0x2d);
+            RequestDogEvent(func_01ffdb08(a0->mStatus.mHolderIndex), 0x2d);
         }
         return 1;
     }
@@ -166,8 +166,8 @@ s32 func_020afa9c(struct ItemObject *a0, s32 a1) {
         return 0;
     }
     v1 = func_01ffdb08(a0->mStatus.mHolderIndex);
-    func_0202706c(v1, 0x2b);
-    func_020274e0(v1, a1);
+    RequestDogEvent(v1, 0x2b);
+    SetDogEventValue2(v1, a1);
     return 1;
 }
 
@@ -178,8 +178,8 @@ s32 func_020afa38(struct ItemObject *a0, s32 a1) {
         return 0;
     }
     v1 = func_01ffdb08(a0->mStatus.mHolderIndex);
-    func_0202706c(v1, 0x2c);
-    func_020274e0(v1, a1);
+    RequestDogEvent(v1, 0x2c);
+    SetDogEventValue2(v1, a1);
     return 1;
 }
 
@@ -190,8 +190,8 @@ s32 func_020af9d8(struct ItemObject *a0, s32 a1, s32 a2) {
         return 0;
     }
     v1 = func_01ffdb08(a2);
-    func_0202706c(v1, 0x29);
-    func_020274e0(v1, a1);
+    RequestDogEvent(v1, 0x29);
+    SetDogEventValue2(v1, a1);
     return 1;
 }
 
@@ -202,12 +202,12 @@ s32 func_020af930(struct ItemObject *a0, s32 a1, s32 a2) {
     if (func_020a742c(a0, 7, a0->mStatus.mHolderIndex, a2) != 0) {
         v1 = func_01ffdb08(a0->mStatus.mHolderIndex);
         v2 = func_01ffdb08(a2);
-        func_0202706c(v1, 0x26);
-        func_0202706c(v2, 0x26);
-        func_020274e0(v1, a1);
-        func_020274e0(v2, a1);
-        func_0202749c(v1, (s8) a2);
-        func_0202749c(v2, (s8) a0->mStatus.mHolderIndex);
+        RequestDogEvent(v1, 0x26);
+        RequestDogEvent(v2, 0x26);
+        SetDogEventValue2(v1, a1);
+        SetDogEventValue2(v2, a1);
+        SetDogPartnerIndex(v1, (s8) a2);
+        SetDogPartnerIndex(v2, (s8) a0->mStatus.mHolderIndex);
         return 1;
     }
     return 0;

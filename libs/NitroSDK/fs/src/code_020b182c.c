@@ -65,18 +65,18 @@ void func_020b19f8(struct ItemObject *a0, struct DogObject *a1, s32 a2) {
     }
     switch (a2) {
         case 1:
-            func_020274a8(a1, &a0->mMotion.mPos);
-            func_0202706c(a1, 4);
+            SetDogEventPos(a1, &a0->mMotion.mPos);
+            RequestDogEvent(a1, 4);
             return;
         case 2:
-            func_0202706c(a1, 3);
+            RequestDogEvent(a1, 3);
             return;
         case 3:
-            func_0202706c(a1, 2);
+            RequestDogEvent(a1, 2);
             return;
         case 4:
-            func_02027484(a1, &a0->mMotion.mPos);
-            func_0202706c(a1, 1);
+            SetDogEventPos2(a1, &a0->mMotion.mPos);
+            RequestDogEvent(a1, 1);
             return;
         case 0:
         default:

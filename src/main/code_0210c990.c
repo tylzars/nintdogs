@@ -68,10 +68,10 @@ void GrabBalloon(struct ItemObject *item, s32 dogIndex) {
             dog = func_01ffdb08(i);
             if (dog != NULL) {
                 if (i == dogIndex) {
-                    func_0202706c(dog, 2);
+                    RequestDogEvent(dog, 2);
                 } else {
-                    func_0202706c(dog, 4);
-                    func_020274a8(dog, &item->mMotion.mPos);
+                    RequestDogEvent(dog, 4);
+                    SetDogEventPos(dog, &item->mMotion.mPos);
                 }
             }
             i++;

@@ -110,7 +110,7 @@ void func_0211576c(struct Unk021153a0 *a0) {
     if (v4 == 0xc) {
         func_02027644(v2, &b0[0]);
     }
-    func_02027168(v2, &a0->mUnk_00.mModelMtx, v4);
+    GetDogJointRotation(v2, &a0->mUnk_00.mModelMtx, v4);
     SetVec3_inline(&b0[1], a0->mUnk_00.mModelMtx.mRows[0].x, a0->mUnk_00.mModelMtx.mRows[0].y,
                    a0->mUnk_00.mModelMtx.mRows[0].z);
     SetVec3_inline(&b0[2], a0->mUnk_00.mModelMtx.mRows[1].x, a0->mUnk_00.mModelMtx.mRows[1].y,
@@ -314,7 +314,7 @@ void func_02115084(Vec3 *a0, void *a1, s32 a2) {
     v3 = func_02028120(a1);
     v4 = &data_02132514[a2];
     func_0202761c(a1, &b0[0]);
-    func_02027168(a1, &b80, 0xb);
+    GetDogJointRotation(a1, &b80, 0xb);
     SetVec3_inline(&b0[1], b80.mRows[0].x, b80.mRows[0].y, b80.mRows[0].z);
     SetVec3_inline(&b0[2], b80.mRows[1].x, b80.mRows[1].y, b80.mRows[1].z);
     SetVec3_inline(&b0[3], b80.mRows[2].x, b80.mRows[2].y, b80.mRows[2].z);

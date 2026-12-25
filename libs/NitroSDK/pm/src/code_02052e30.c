@@ -35,7 +35,7 @@ s32 func_02053154(struct DogObject *a0) {
                 switch (PickRandomBelow_inline(2)) {
                     case 0:
                         func_02035fcc(v1, (s16) (s32) a0->mDogIndex);
-                        func_0202706c(v1, 0x11);
+                        RequestDogEvent(v1, 0x11);
                         return 1;
                     case 1:
                         return TryStartDogPairState627_inline(a0, v1);

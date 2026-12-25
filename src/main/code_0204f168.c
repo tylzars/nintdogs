@@ -123,27 +123,27 @@ s32 func_0204f168(struct DogObject *a0, struct DogObject *a1) {
                 switch (PickRandomBelow_inline(6)) {
                     case 0:
                         func_02035fcc(a1, (s16) (s32) a0->mDogIndex);
-                        func_0202706c(a1, 7);
+                        RequestDogEvent(a1, 7);
                         return 1;
                     case 1:
                         func_02035fcc(a1, (s16) (s32) a0->mDogIndex);
-                        func_0202706c(a1, 9);
+                        RequestDogEvent(a1, 9);
                         return 1;
                     case 2:
                         func_02035fcc(a1, (s16) (s32) a0->mDogIndex);
-                        func_0202706c(a1, 0xb);
+                        RequestDogEvent(a1, 0xb);
                         return 1;
                     case 3:
                         func_02035fcc(a1, (s16) (s32) a0->mDogIndex);
-                        func_0202706c(a1, 0xd);
+                        RequestDogEvent(a1, 0xd);
                         return 1;
                     case 4:
                         func_02035fcc(a1, (s16) (s32) a0->mDogIndex);
-                        func_0202706c(a1, 0xf);
+                        RequestDogEvent(a1, 0xf);
                         return 1;
                     case 5:
                         func_02035fcc(a1, (s16) (s32) a0->mDogIndex);
-                        func_0202706c(a1, 0x11);
+                        RequestDogEvent(a1, 0x11);
                         return 1;
                 }
             }

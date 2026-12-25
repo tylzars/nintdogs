@@ -190,7 +190,7 @@ void UpdateDogState1164(struct DogObject *dog) {
                 dog->mStateValue = 0;
                 dog->mLookMode = 5;
                 func_0203e5ac(dog, 0, 0x8e);
-                func_02026504(dog);
+                SetDogBackWalkMotion(dog);
             }
             break;
         case 1:
@@ -239,7 +239,7 @@ void UpdateDogState1164(struct DogObject *dog) {
                 dog->mStateValue = 0;
                 dog->mLookMode = 5;
                 func_0203e5ac(dog, 0, 0x12);
-                func_0202674c(dog);
+                SetDogTrotMotion(dog);
             }
             break;
         case 3:
@@ -249,7 +249,7 @@ void UpdateDogState1164(struct DogObject *dog) {
                 dog->mStateValue = 0;
                 dog->mLookMode = 5;
                 func_0203e5ac(dog, 0, 0x12);
-                func_0202674c(dog);
+                SetDogTrotMotion(dog);
             }
             break;
         case 4:
@@ -261,7 +261,7 @@ void UpdateDogState1164(struct DogObject *dog) {
         dog->mStateValue = 0;
         dog->mLookMode = 5;
         func_0203e5ac(dog, 0, 0x11);
-        func_020266e8(dog);
+        SetDogWalkMotion(dog);
     }
     frames = dog->mStateFrames;
     if (frames <= 0xc8) {

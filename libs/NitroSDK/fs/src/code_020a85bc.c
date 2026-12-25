@@ -46,14 +46,14 @@ void func_020a883c(struct ItemObject *a0, Vec3 *a1) {
             return;
         case 0:
             func_020a8ac8(a0, func_01ffdb08(a0->mStatus.mHolderIndex), a1);
-            func_02027168(v1, &b0, 0xc);
+            GetDogJointRotation(v1, &b0, 0xc);
             ConcatMtx43(&a0->mGripMtx, &b0, &a0->mMotion.mRotation);
             return;
         case 1:
             func_02028120(v1);
             func_02027438(v1);
             func_02027630(v1, &b96);
-            func_02027168(v1, &b48, 0xc);
+            GetDogJointRotation(v1, &b48, 0xc);
             b108.x = b48.mRows[0].x;
             b108.y = b48.mRows[0].y;
             b108.z = b48.mRows[0].z;
@@ -64,14 +64,14 @@ void func_020a883c(struct ItemObject *a0, Vec3 *a1) {
             AddScaledVec3(-MUL_FIXED12_ROUNDED(v6, 0xccd), &b120, &b96, a1);
             v7 = a0->mGripLength;
             AddScaledVec3(MUL_FIXED12_ROUNDED(v7, 0x333), &b108, a1, a1);
-            func_02027168(v1, &b132, 0xc);
+            GetDogJointRotation(v1, &b132, 0xc);
             ConcatMtx43(&a0->mGripMtx, &b132, &a0->mMotion.mRotation);
             return;
         case 2:
             v8 = a0->mGripLength;
             v3 = &data_0213e90c[func_02028108(v1)];
             func_02027658(v1, &b180);
-            func_0202755c(v1, &b192);
+            GetDogModelMtx(v1, &b192);
             b240.x = b192.mRows[0].x;
             b240.y = b192.mRows[0].y;
             b240.z = b192.mRows[0].z;
@@ -115,7 +115,7 @@ void func_020a85bc(struct ItemObject *a0) {
     v2 = a0->mGripLength;
     v3 = &data_0213e90c[func_02028108(v1)];
     func_02027658(v1, &b140);
-    func_0202755c(v1, &b152);
+    GetDogModelMtx(v1, &b152);
     v4 = b152.mRows[2].y;
     b200.x = b152.mRows[2].x;
     v5 = b152.mRows[2].z;
@@ -124,7 +124,7 @@ void func_020a85bc(struct ItemObject *a0) {
     v7 = func_02028120(v1);
     AddScaledVec3(v2 + MUL_FIXED12_ROUNDED(v3->mUnk_04, v7), &b200, &b140, &b8);
     if (func_02034cf8(v1) != 0) {
-        func_0202755c(v1, &b20);
+        GetDogModelMtx(v1, &b20);
         v8 = b20.mRows[2].x;
         v9 = b20.mRows[2].z;
         a0->mMotion.mVelocity.y = 0xcd;

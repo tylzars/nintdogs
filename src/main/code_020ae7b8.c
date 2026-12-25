@@ -51,7 +51,7 @@ void func_020af02c(struct ItemObject *a0) {
             v13 = v3->mUnk_00;
             v13++;
             for (v10 = 1; v10 <= 9; v10++) {
-                v14 = func_02027528(v9);
+                v14 = GetDogCollisionRadius(v9);
                 func_020275e0(v9, &b24);
                 v15 = &b36;
                 *v15 = *v13;
@@ -62,14 +62,14 @@ void func_020af02c(struct ItemObject *a0) {
                     v13[11].y = MUL_FIXED12_ROUNDED(v18, 0x800);
                     v19 = v11->z;
                     v13[11].z = MUL_FIXED12_ROUNDED(v19, 0x800);
-                    func_02027540(v9, &b48);
+                    GetDogVelocity(v9, &b48);
                     b48.y = 0;
                     b48.x >>= 2;
                     b48.z >>= 2;
                     VEC_Add(v12, &b48, &b48);
                     if (VEC_Mag(&b48) > data_0213ebb4) {
-                        func_0202706c(v9, 0x21);
-                        func_020274b8(v9, &b48);
+                        RequestDogEvent(v9, 0x21);
+                        SetDogEventVelocity(v9, &b48);
                         v3->mUnk_118[v2] = 1;
                     }
                 }
@@ -102,7 +102,7 @@ void func_020aef68(struct ItemObject *a0) {
         for (v4 = 0; v4 < 3; v4++) {
             v6 = func_01ffdb08(v4);
             if (v4 != a0->mStatus.mHolderIndex && v6 != 0) {
-                func_0202706c(v6, 0x20);
+                RequestDogEvent(v6, 0x20);
                 v1->mUnk_10c[v4] = 0;
                 v1->mUnk_118[v4] = 0;
             }

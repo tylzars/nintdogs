@@ -410,7 +410,7 @@ void UpdateDogState776(struct DogObject *dog) {
                     func_02035fcc(dog, (s16) (s32) target->mDogIndex);
                     func_0203e5e8(dog, 0x26e);
                     func_02035fcc(target, (s16) (s32) dog->mDogIndex);
-                    func_0202706c(target, 0x17);
+                    RequestDogEvent(target, 0x17);
                 }
                 break;
             case 8:
@@ -421,7 +421,7 @@ void UpdateDogState776(struct DogObject *dog) {
                     func_02035fcc(dog, (s16) (s32) target->mDogIndex);
                     func_0203e5e8(dog, 0x26f);
                     func_02035fcc(target, (s16) (s32) dog->mDogIndex);
-                    func_0202706c(target, 0x18);
+                    RequestDogEvent(target, 0x18);
                 }
                 break;
             default:
@@ -3091,7 +3091,7 @@ void func_0203e1d4(struct Unk0203e1d4 *a0) {
             v4 = func_0203e1d4_inline(a0);
             a0->mUnk_00.mModelFlags &= ~1;
             a0->mUnk_00.mScale = data_0213aa1c[v2->mSaveData->mBreed].mUnk_30;
-            func_020271d8(v2, &a0->mUnk_00.mModelMtx, 0x11);
+            GetDogJointMtx(v2, &a0->mUnk_00.mModelMtx, 0x11);
             v5 = &a0->mUnk_00.mModelMtx;
             ConcatMtx43(v5, &v2->mWorldMtx, v5);
             v6 = &a0->mUnk_00.mModelMtx;
@@ -3210,8 +3210,8 @@ s16 data_0213a60c[15][15] = {{-1, 172, 178, 179, 186, 192, 193, 202, 203, 220, 2
                              {167, 177, 184, 185, 191, 198, 199, 212, 217, 222, 223, 226, -1, 230, 231},
                              {170, 176, 184, 185, 190, 198, 199, 218, 213, 222, 223, 226, 227, -1, 231},
                              {171, 177, 184, 185, 191, 198, 199, 212, 219, 222, 223, 226, 227, 230, -1}};
-void (*data_02139cb4[6])(struct DogObject *) = {func_020266e8, func_0202674c, func_02026a9c,
-                                                func_02026928, func_020268cc, func_0202686c};
+void (*data_02139cb4[6])(struct DogObject *) = {SetDogWalkMotion, SetDogTrotMotion, SetDogRunAMotion,
+                                                SetDogRunDMotion,  SetDogRunBMotion, SetDogRunCMotion};
 u16 data_02139ba8[9] = {0x7d0, 0x7d0, 0x1770, 0x1770, 0x1770, 0x7d0, 0x7d0, 0x1770, 0x1770};
 s32 data_02139d34[7] = {0x40000, 0x40000, 0x40000, 0x40000, 0x80000, 0x80000, 0x9000};
 char data_02139c5c[] = "Tan_breath_a.nsbca";
@@ -6116,7 +6116,7 @@ void func_0203647c(struct DogObject *a0) {
     Vec3 b60;
 
     VEC_Subtract(&a0->mLookTargetPos, &a0->mPos, &b48);
-    func_020271d8(a0, &b0, 0xc);
+    GetDogJointMtx(a0, &b0, 0xc);
     v1 = &b0;
     ConcatMtx43(v1, &a0->mWorldMtx, v1);
     v2 = b0.mRows[0].y;
@@ -7357,7 +7357,7 @@ void func_02033c98(struct DogObject *a0) {
         a0->mUnk_39c = a0->mUnk_3a8;
         return;
     }
-    func_020271d8(a0, &b24, 0xb);
+    GetDogJointMtx(a0, &b24, 0xb);
     v3 = &b24;
     ConcatMtx43(v3, &a0->mWorldMtx, v3);
     v4 = b24.mRows[0].y;
@@ -7403,7 +7403,7 @@ void func_020327bc(struct DogObject *a0, Vec3 *a1, s32 a2) {
             Vec3 b0;
             Vec3 b1;
 
-            func_020271d8(a0, &v2, 0xc);
+            GetDogJointMtx(a0, &v2, 0xc);
             ConcatMtx43(&v2, &a0->mWorldMtx, &v2);
             b0.x = v2.mRows[0].x;
             b0.y = v2.mRows[0].y;
@@ -7422,7 +7422,7 @@ void func_020327bc(struct DogObject *a0, Vec3 *a1, s32 a2) {
             Vec3 b0;
             Vec3 b1;
 
-            func_020271d8(a0, &v2, 0xc);
+            GetDogJointMtx(a0, &v2, 0xc);
             ConcatMtx43(&v2, &a0->mWorldMtx, &v2);
             b0.x = v2.mRows[0].x;
             b0.y = v2.mRows[0].y;
@@ -7470,7 +7470,7 @@ void func_020327bc(struct DogObject *a0, Vec3 *a1, s32 a2) {
             Vec3 b1;
             Vec3 b2;
 
-            func_020271d8(a0, &v2, 0xc);
+            GetDogJointMtx(a0, &v2, 0xc);
             ConcatMtx43(&v2, &a0->mWorldMtx, &v2);
             b0.x = v2.mRows[0].x;
             b0.y = v2.mRows[0].y;
@@ -7493,7 +7493,7 @@ void func_020327bc(struct DogObject *a0, Vec3 *a1, s32 a2) {
             Vec3 b1;
             Vec3 b2;
 
-            func_020271d8(a0, &v2, 0xc);
+            GetDogJointMtx(a0, &v2, 0xc);
             ConcatMtx43(&v2, &a0->mWorldMtx, &v2);
             b0.x = v2.mRows[0].x;
             b0.y = v2.mRows[0].y;
@@ -7548,7 +7548,7 @@ void func_020327bc(struct DogObject *a0, Vec3 *a1, s32 a2) {
             Vec3 b1;
             Vec3 b2;
 
-            func_020271d8(a0, &v2, 0xb);
+            GetDogJointMtx(a0, &v2, 0xb);
             ConcatMtx43(&v2, &a0->mWorldMtx, &v2);
             b0.x = v2.mRows[0].x;
             b0.y = v2.mRows[0].y;
@@ -7571,7 +7571,7 @@ void func_020327bc(struct DogObject *a0, Vec3 *a1, s32 a2) {
             Vec3 b1;
             Vec3 b2;
 
-            func_020271d8(a0, &v2, 0xb);
+            GetDogJointMtx(a0, &v2, 0xb);
             ConcatMtx43(&v2, &a0->mWorldMtx, &v2);
             b0.x = v2.mRows[0].x;
             b0.y = v2.mRows[0].y;
@@ -7593,7 +7593,7 @@ void func_020327bc(struct DogObject *a0, Vec3 *a1, s32 a2) {
             Vec3 b0;
             Vec3 b1;
 
-            func_020271d8(a0, &v2, 0x12);
+            GetDogJointMtx(a0, &v2, 0x12);
             ConcatMtx43(&v2, &a0->mWorldMtx, &v2);
             b0.x = v2.mRows[0].x;
             b0.y = v2.mRows[0].y;
@@ -7612,7 +7612,7 @@ void func_020327bc(struct DogObject *a0, Vec3 *a1, s32 a2) {
             Vec3 b1;
             Vec3 b2;
 
-            func_020271d8(a0, &v2, 0x12);
+            GetDogJointMtx(a0, &v2, 0x12);
             ConcatMtx43(&v2, &a0->mWorldMtx, &v2);
             b0.x = v2.mRows[0].x;
             b0.y = v2.mRows[0].y;
@@ -7640,7 +7640,7 @@ void func_020327bc(struct DogObject *a0, Vec3 *a1, s32 a2) {
             Vec3 b1;
             Vec3 b2;
 
-            func_020271d8(a0, &v2, 0x12);
+            GetDogJointMtx(a0, &v2, 0x12);
             ConcatMtx43(&v2, &a0->mWorldMtx, &v2);
             b0.x = v2.mRows[0].x;
             b0.y = v2.mRows[0].y;
@@ -7668,7 +7668,7 @@ void func_020327bc(struct DogObject *a0, Vec3 *a1, s32 a2) {
             Vec3 b1;
             Vec3 b2;
 
-            func_020271d8(a0, &v2, 0x12);
+            GetDogJointMtx(a0, &v2, 0x12);
             ConcatMtx43(&v2, &a0->mWorldMtx, &v2);
             b0.x = v2.mRows[0].x;
             b0.y = v2.mRows[0].y;
@@ -7691,7 +7691,7 @@ void func_020327bc(struct DogObject *a0, Vec3 *a1, s32 a2) {
             Vec3 b1;
             Vec3 b2;
 
-            func_020271d8(a0, &v2, 0x12);
+            GetDogJointMtx(a0, &v2, 0x12);
             ConcatMtx43(&v2, &a0->mWorldMtx, &v2);
             b0.x = v2.mRows[0].x;
             b0.y = v2.mRows[0].y;
@@ -7714,7 +7714,7 @@ void func_020327bc(struct DogObject *a0, Vec3 *a1, s32 a2) {
             Vec3 b1;
             Vec3 b2;
 
-            func_020271d8(a0, &v2, 0x12);
+            GetDogJointMtx(a0, &v2, 0x12);
             ConcatMtx43(&v2, &a0->mWorldMtx, &v2);
             b0.x = v2.mRows[0].x;
             b0.y = v2.mRows[0].y;
@@ -7737,7 +7737,7 @@ void func_020327bc(struct DogObject *a0, Vec3 *a1, s32 a2) {
             Vec3 b1;
             Vec3 b2;
 
-            func_020271d8(a0, &v2, 0x12);
+            GetDogJointMtx(a0, &v2, 0x12);
             ConcatMtx43(&v2, &a0->mWorldMtx, &v2);
             b0.x = v2.mRows[0].x;
             b0.y = v2.mRows[0].y;
@@ -7760,7 +7760,7 @@ void func_020327bc(struct DogObject *a0, Vec3 *a1, s32 a2) {
             Vec3 b1;
             Vec3 b2;
 
-            func_020271d8(a0, &v2, 0x12);
+            GetDogJointMtx(a0, &v2, 0x12);
             ConcatMtx43(&v2, &a0->mWorldMtx, &v2);
             b0.x = v2.mRows[0].x;
             b0.y = v2.mRows[0].y;
@@ -7783,7 +7783,7 @@ void func_020327bc(struct DogObject *a0, Vec3 *a1, s32 a2) {
             Vec3 b1;
             Vec3 b2;
 
-            func_020271d8(a0, &v2, 0x12);
+            GetDogJointMtx(a0, &v2, 0x12);
             ConcatMtx43(&v2, &a0->mWorldMtx, &v2);
             b0.x = v2.mRows[0].x;
             b0.y = v2.mRows[0].y;
@@ -7805,7 +7805,7 @@ void func_020327bc(struct DogObject *a0, Vec3 *a1, s32 a2) {
             MtxFx43 v2;
             Vec3 v1;
 
-            func_020271d8(a0, &v2, 0x15);
+            GetDogJointMtx(a0, &v2, 0x15);
             ConcatMtx43(&v2, &a0->mWorldMtx, &v2);
             SetVec3_inline(a1, v2.mRows[3].x, v2.mRows[3].y, v2.mRows[3].z);
             v1 = a0->mSideAxis;
@@ -7818,7 +7818,7 @@ void func_020327bc(struct DogObject *a0, Vec3 *a1, s32 a2) {
             MtxFx43 v2;
             Vec3 v1;
 
-            func_020271d8(a0, &v2, 0x19);
+            GetDogJointMtx(a0, &v2, 0x19);
             ConcatMtx43(&v2, &a0->mWorldMtx, &v2);
             SetVec3_inline(a1, v2.mRows[3].x, v2.mRows[3].y, v2.mRows[3].z);
             v1 = a0->mSideAxis;
@@ -7832,7 +7832,7 @@ void func_020327bc(struct DogObject *a0, Vec3 *a1, s32 a2) {
             Vec3 b1;
             Vec3 b2;
 
-            func_020271d8(a0, &v2, 0x15);
+            GetDogJointMtx(a0, &v2, 0x15);
             ConcatMtx43(&v2, &a0->mWorldMtx, &v2);
             b0.x = v2.mRows[0].x;
             b0.y = v2.mRows[0].y;
@@ -7855,7 +7855,7 @@ void func_020327bc(struct DogObject *a0, Vec3 *a1, s32 a2) {
             Vec3 b1;
             Vec3 b2;
 
-            func_020271d8(a0, &v2, 0x19);
+            GetDogJointMtx(a0, &v2, 0x19);
             ConcatMtx43(&v2, &a0->mWorldMtx, &v2);
             b0.x = v2.mRows[0].x;
             b0.y = v2.mRows[0].y;
@@ -12814,161 +12814,161 @@ void func_02027608(struct DogObject *a0, Vec3 *a1) {
     *a1 = a0->mUnk_2c4;
 }
 
-void func_020275f4(struct DogObject *a0, Vec3 *a1) {
-    *a1 = a0->mUnk_348[0];
+void func_020275f4(struct DogObject *dog, Vec3 *outPos) {
+    *outPos = dog->mUnk_348[0];
 }
 
-void func_020275e0(struct DogObject *a0, Vec3 *a1) {
-    *a1 = a0->mUnk_33c;
+void func_020275e0(struct DogObject *dog, Vec3 *outPos) {
+    *outPos = dog->mUnk_33c;
 }
 
-void func_020275cc(struct DogObject *a0, Vec3 *a1) {
-    *a1 = a0->mUnk_348[1];
+void func_020275cc(struct DogObject *dog, Vec3 *outPos) {
+    *outPos = dog->mUnk_348[1];
 }
 
-void func_020275b8(struct DogObject *a0, Vec3 *a1) {
-    *a1 = a0->mUnk_36c;
+void func_020275b8(struct DogObject *dog, Vec3 *outPos) {
+    *outPos = dog->mUnk_36c;
 }
 
-void func_020275a4(struct DogObject *a0, Vec3 *a1) {
-    *a1 = a0->mUnk_324[0];
+void func_020275a4(struct DogObject *dog, Vec3 *outPos) {
+    *outPos = dog->mUnk_324[0];
 }
 
-void func_02027590(struct DogObject *a0, Vec3 *a1) {
-    *a1 = a0->mUnk_324[1];
+void func_02027590(struct DogObject *dog, Vec3 *outPos) {
+    *outPos = dog->mUnk_324[1];
 }
 
-void func_0202755c(struct DogObject *a0, MtxFx43 *a1) {
-    *a1 = a0->mModelObject.mModelMtx;
+void GetDogModelMtx(struct DogObject *dog, MtxFx43 *outMtx) {
+    *outMtx = dog->mModelObject.mModelMtx;
 }
 
-s32 func_02027554(struct DogObject *a0) {
-    return a0->mKind;
+s32 func_02027554(struct DogObject *dog) {
+    return dog->mKind;
 }
 
-void func_02027540(struct DogObject *a0, Vec3 *a1) {
-    *a1 = a0->mVelocity;
+void GetDogVelocity(struct DogObject *dog, Vec3 *outVelocity) {
+    *outVelocity = dog->mVelocity;
 }
 
-struct DogSoundEmitter *func_02027530(struct DogObject *a0) {
-    return &a0->mSound;
+struct DogSoundEmitter *GetDogSoundEmitter(struct DogObject *dog) {
+    return &dog->mSound;
 }
 
-s32 func_02027528(struct DogObject *a0) {
-    return a0->mCollisionRadius;
+s32 GetDogCollisionRadius(struct DogObject *dog) {
+    return dog->mCollisionRadius;
 }
 
-s32 func_020274f0(struct DogObject *a0) {
-    s32 v1;
+s32 func_020274f0(struct DogObject *dog) {
+    s32 dogSize;
 
-    v1 = a0->mSaveData->mScale;
-    return MUL_FIXED12_ROUNDED(v1, 0xcd0);
+    dogSize = dog->mSaveData->mScale;
+    return MUL_FIXED12_ROUNDED(dogSize, 0xcd0);
 }
 
-void func_020274e8(struct DogObject *a0, s32 a1) {
-    a0->mEventValue = a1;
+void SetDogEventValue(struct DogObject *dog, s32 value) {
+    dog->mEventValue = value;
 }
 
-void func_020274e0(struct DogObject *a0, s32 a1) {
-    a0->mEventValue = a1;
+void SetDogEventValue2(struct DogObject *dog, s32 value) {
+    dog->mEventValue = value;
 }
 
-void func_020274d8(struct DogObject *a0, s32 a1) {
-    a0->mEventValue = a1;
+void SetDogEventItemKind(struct DogObject *dog, s32 itemKind) {
+    dog->mEventValue = itemKind;
 }
 
-s32 func_020274c8(struct DogObject *a0) {
-    return (s16) a0->mEventValue;
+s32 GetDogEventValue(struct DogObject *dog) {
+    return (s16) dog->mEventValue;
 }
 
-void func_020274b8(struct DogObject *a0, Vec3 *a1) {
-    a0->mEventVector = *a1;
+void SetDogEventVelocity(struct DogObject *dog, Vec3 *velocity) {
+    dog->mEventVector = *velocity;
 }
 
-void func_020274a8(struct DogObject *a0, Vec3 *a1) {
-    a0->mEventVector = *a1;
+void SetDogEventPos(struct DogObject *dog, Vec3 *pos) {
+    dog->mEventVector = *pos;
 }
 
-void func_0202749c(struct DogObject *a0, s32 a1) {
-    a0->mPartnerDogIndex = a1;
+void SetDogPartnerIndex(struct DogObject *dog, s32 dogIndex) {
+    dog->mPartnerDogIndex = dogIndex;
 }
 
-s32 func_02027494(struct DogObject *a0) {
-    return a0->mSignal;
+s32 func_02027494(struct DogObject *dog) {
+    return dog->mSignal;
 }
 
-void func_02027484(struct DogObject *a0, Vec3 *a1) {
-    a0->mEventVector = *a1;
+void SetDogEventPos2(struct DogObject *dog, Vec3 *pos) {
+    dog->mEventVector = *pos;
 }
 
-s32 func_02027478(struct DogObject *a0) {
-    return a0->mTrickHeldFrames;
+s32 func_02027478(struct DogObject *dog) {
+    return dog->mTrickHeldFrames;
 }
 
-s32 func_02027458(struct DogObject *a0) {
-    return data_0213aa1c[a0->mSaveData->mBreed].mUnk_10;
+s32 func_02027458(struct DogObject *dog) {
+    return data_0213aa1c[dog->mSaveData->mBreed].mUnk_10;
 }
 
-s32 func_02027438(struct DogObject *a0) {
-    return data_0213aa1c[a0->mSaveData->mBreed].mUnk_54;
+s32 func_02027438(struct DogObject *dog) {
+    return data_0213aa1c[dog->mSaveData->mBreed].mUnk_54;
 }
 
-s32 func_02027418(struct DogObject *a0) {
-    return data_0213aa1c[a0->mSaveData->mBreed].mUnk_13;
+s32 func_02027418(struct DogObject *dog) {
+    return data_0213aa1c[dog->mSaveData->mBreed].mUnk_13;
 }
 
-s32 func_020273e0(struct DogObject *a0) {
-    struct DogSaveData *v1;
-    s32 v2;
+s32 GetDogBrushType(struct DogObject *dog) {
+    struct DogSaveData *saveData;
+    s32 breed;
 
-    v1 = a0->mSaveData;
-    v2 = v1->mBreed;
-    if (v2 == 2 && v1->mVariant == 0) {
+    saveData = dog->mSaveData;
+    breed = saveData->mBreed;
+    if (breed == 2 && saveData->mVariant == 0) {
         return 0;
     }
-    return data_0213aa1c[v2].mUnk_12;
+    return data_0213aa1c[breed].mUnk_12;
 }
 
-void func_020271d8(struct DogObject *a0, MtxFx43 *a1, s32 a2) {
-    switch (a2) {
+void GetDogJointMtx(struct DogObject *dog, MtxFx43 *outMtx, s32 joint) {
+    switch (joint) {
         case 0x11:
-            MI_Copy48B(&a0->mUnk_52c, a1);
+            MI_Copy48B(&dog->mUnk_52c, outMtx);
             return;
         case 0xc:
-            MI_Copy48B(&a0->mHeadJointMtx, a1);
+            MI_Copy48B(&dog->mHeadJointMtx, outMtx);
             return;
         case 0xb:
-            MI_Copy48B(&a0->mNeckJointMtx, a1);
+            MI_Copy48B(&dog->mNeckJointMtx, outMtx);
             return;
         case 0xa:
-            MI_Copy48B(&a0->mChestJointMtx, a1);
+            MI_Copy48B(&dog->mChestJointMtx, outMtx);
             return;
         case 0x12:
-            MI_Copy48B(&a0->mWaistJointMtx, a1);
+            MI_Copy48B(&dog->mWaistJointMtx, outMtx);
             return;
         case 2:
-            MI_Copy48B(&a0->mAimJointMtxs, a1);
+            MI_Copy48B(&dog->mAimJointMtxs, outMtx);
             return;
         case 3:
-            MI_Copy48B(&a0->mAimMidJointMtxs, a1);
+            MI_Copy48B(&dog->mAimMidJointMtxs, outMtx);
             return;
         case 4:
-            MI_Copy48B(&a0->mAimEndJointMtxs, a1);
+            MI_Copy48B(&dog->mAimEndJointMtxs, outMtx);
             return;
         case 6:
-            MI_Copy48B(&a0->mAimJointMtxs[1], a1);
+            MI_Copy48B(&dog->mAimJointMtxs[1], outMtx);
             return;
         case 7:
-            MI_Copy48B(&a0->mAimMidJointMtxs[1], a1);
+            MI_Copy48B(&dog->mAimMidJointMtxs[1], outMtx);
             return;
         case 8:
-            MI_Copy48B(&a0->mAimEndJointMtxs[1], a1);
+            MI_Copy48B(&dog->mAimEndJointMtxs[1], outMtx);
             return;
         case 0x1b:
-            MI_Copy48B(&a0->mTail1JointMtx, a1);
+            MI_Copy48B(&dog->mTail1JointMtx, outMtx);
             return;
         case 0x1c:
-            MI_Copy48B(&a0->mTail2JointMtx, a1);
+            MI_Copy48B(&dog->mTail2JointMtx, outMtx);
             return;
         case 0:
         case 1:
@@ -12987,571 +12987,572 @@ void func_020271d8(struct DogObject *a0, MtxFx43 *a1, s32 a2) {
         case 0x19:
         case 0x1a:
         default:
-            MTX_Identity43_(a1);
+            MTX_Identity43_(outMtx);
             return;
     }
 }
 
-void func_020271a8(struct DogObject *a0, MtxFx43 *a1, s32 a2) {
-    func_020271d8(a0, a1, a2);
-    ConcatMtx43(a1, &a0->mWorldMtx, a1);
+void GetDogJointWorldMtx(struct DogObject *dog, MtxFx43 *outMtx, s32 joint) {
+    GetDogJointMtx(dog, outMtx, joint);
+    ConcatMtx43(outMtx, &dog->mWorldMtx, outMtx);
 }
 
-void func_02027168(struct DogObject *a0, MtxFx43 *a1, s32 a2) {
-    func_020271d8(a0, a1, a2);
-    ConcatMtx43(a1, &a0->mModelObject.mModelMtx, a1);
-    a1->mRows[3].x = 0;
-    a1->mRows[3].y = 0;
-    a1->mRows[3].z = 0;
+void GetDogJointRotation(struct DogObject *dog, MtxFx43 *outMtx, s32 joint) {
+    GetDogJointMtx(dog, outMtx, joint);
+    ConcatMtx43(outMtx, &dog->mModelObject.mModelMtx, outMtx);
+    outMtx->mRows[3].x = 0;
+    outMtx->mRows[3].y = 0;
+    outMtx->mRows[3].z = 0;
 }
 
-void func_0202706c(struct DogObject *a0, s32 a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
+void RequestDogEvent(struct DogObject *dog, s32 event) {
+    s32 code;
+    s32 isBusy;
+    s32 state;
+    s32 canAccept;
+    s32 curState;
 
-    v1 = a0->mAction;
-    if (v1 >= 4 && v1 <= 8) {
-        v2 = 1;
-    } else if (v1 == 0x57) {
-        v2 = 1;
+    code = dog->mAction;
+    if (code >= 4 && code <= 8) {
+        isBusy = 1;
+    } else if (code == 0x57) {
+        isBusy = 1;
     } else {
-        v3 = a0->mState;
-        if (v3 >= 0xf && v3 <= 0x4b) {
-            v2 = 1;
-        } else if (v3 >= 0x119 && v3 <= 0x13c) {
-            v2 = 1;
+        state = dog->mState;
+        if (state >= 0xf && state <= 0x4b) {
+            isBusy = 1;
+        } else if (state >= 0x119 && state <= 0x13c) {
+            isBusy = 1;
         } else {
-            v2 = 0;
+            isBusy = 0;
         }
     }
-    if (v2 != 0) {
-        v4 = 0;
+    if (isBusy != 0) {
+        canAccept = 0;
     } else {
-        v5 = a0->mState;
-        if (v5 >= 0x478 && v5 <= 0x47e) {
-            v4 = 0;
-        } else if (v5 >= 0x4c7 && v5 <= 0x4ca) {
-            v4 = 0;
-        } else if (v1 == 0x53) {
-            v4 = 0;
-        } else if (v1 == 0x54) {
-            v4 = 0;
+        curState = dog->mState;
+        if (curState >= 0x478 && curState <= 0x47e) {
+            canAccept = 0;
+        } else if (curState >= 0x4c7 && curState <= 0x4ca) {
+            canAccept = 0;
+        } else if (code == 0x53) {
+            canAccept = 0;
+        } else if (code == 0x54) {
+            canAccept = 0;
         } else {
-            v4 = 1;
+            canAccept = 1;
         }
     }
-    if (v4 == 0) {
+    if (canAccept == 0) {
         return;
     }
-    if (gDogEventPriorities.mUnk_00[a0->mPendingEventKind] <= gDogEventPriorities.mUnk_00[a1]) {
-        a0->mPendingEventKind = a1;
+    if (gDogEventPriorities.mUnk_00[dog->mPendingEventKind] <= gDogEventPriorities.mUnk_00[event]) {
+        dog->mPendingEventKind = event;
     }
 }
 
-s32 func_02027050(struct DogObject *a0) {
-    return a0->mState == 0x438;
+BOOL func_02027050(struct DogObject *dog) {
+    return dog->mState == 0x438;
 }
 
-s32 func_02026ff0(struct DogObject *a0) {
-    s16 v1;
-    struct ItemObject *v3;
+BOOL DoesDogTargetOrHoldItem(struct DogObject *dog) {
+    s16 itemIndex;
+    struct ItemObject *item;
 
-    v1 = a0->mTargetId - 3;
-    v3 = v1 < 0 || gItemManager->mItemCount <= v1 ? 0 : gItemManager->mItems[v1];
-    if (v3) {
-        return 1;
+    itemIndex = dog->mTargetId - 3;
+    item = itemIndex < 0 || gItemManager->mItemCount <= itemIndex ? NULL : gItemManager->mItems[itemIndex];
+    if (item) {
+        return TRUE;
     }
-    return a0->mHeldItem != 0;
+    return dog->mHeldItem != 0;
 }
 
-s32 func_02026fd0(struct DogObject *a0) {
-    s32 v1;
+BOOL func_02026fd0(struct DogObject *dog) {
+    s32 code;
 
-    v1 = a0->mAction;
-    if (v1 >= 0xa && v1 < 0x6f) {
-        return 1;
+    code = dog->mAction;
+    if (code >= 0xa && code < 0x6f) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 s32 func_02026fc8(void) {
     return 0;
 }
 
-void func_02026fb8(struct DogObject *a0) {
-    a0->mUnk_aa = 0;
+void func_02026fb8(struct DogObject *dog) {
+    dog->mUnk_aa = 0;
 }
 
-s32 func_02026e58(void *a0) {
-    struct DogObject *v0;
-    s32 v1;
-    s32 v2;
+s32 GetDogTouchedSpot(void *object) {
+    struct DogObject *dog;
+    s32 dogSize;
+    s32 sizeSquared;
 
-    v0 = a0;
-    v1 = v0->mSaveData->mScale;
-    v2 = MUL_FIXED12_ROUNDED(v1, v1);
-    if (IsTouchHeldNear(gDogFieldControl, &v0->mUnk_378, MUL_FIXED12_ROUNDED(v2, 0x1004)) != 0) {
+    dog = object;
+    dogSize = dog->mSaveData->mScale;
+    sizeSquared = MUL_FIXED12_ROUNDED(dogSize, dogSize);
+    if (IsTouchHeldNear(gDogFieldControl, &dog->mUnk_378, MUL_FIXED12_ROUNDED(sizeSquared, 0x1004)) != 0) {
         return 1;
     }
-    v1 = v0->mSaveData->mScale;
-    v2 = MUL_FIXED12_ROUNDED(v1, v1);
-    if (IsTouchHeldNear(gDogFieldControl, &v0->mUnk_384, MUL_FIXED12_ROUNDED(v2, 0x14d2)) != 0) {
+    dogSize = dog->mSaveData->mScale;
+    sizeSquared = MUL_FIXED12_ROUNDED(dogSize, dogSize);
+    if (IsTouchHeldNear(gDogFieldControl, &dog->mUnk_384, MUL_FIXED12_ROUNDED(sizeSquared, 0x14d2)) != 0) {
         return 2;
     }
-    v1 = v0->mSaveData->mScale;
-    v2 = MUL_FIXED12_ROUNDED(v1, v1);
-    return IsTouchHeldNear(gDogFieldControl, v0->mUnk_348, MUL_FIXED12_ROUNDED(v2, 0x14d2)) != 0 ? 3 : 0;
+    dogSize = dog->mSaveData->mScale;
+    sizeSquared = MUL_FIXED12_ROUNDED(dogSize, dogSize);
+    return IsTouchHeldNear(gDogFieldControl, dog->mUnk_348, MUL_FIXED12_ROUNDED(sizeSquared, 0x14d2)) != 0 ? 3 : 0;
 }
 
-s32 func_02026de0(struct DogObject *a0) {
-    s32 v1;
+BOOL func_02026de0(struct DogObject *dog) {
+    s32 mode;
 
-    v1 = gFieldSetup->mUnk_00;
-    if (v1 == 1) {
-        return 0;
+    mode = gFieldSetup->mUnk_00;
+    if (mode == 1) {
+        return FALSE;
     }
-    if (v1 == 4) {
-        return 0;
+    if (mode == 4) {
+        return FALSE;
     }
-    if (v1 == 2) {
-        return 0;
+    if (mode == 2) {
+        return FALSE;
     }
-    if (a0->mUnk_aa == 0) {
-        return 1;
+    if (dog->mUnk_aa == 0) {
+        return TRUE;
     }
-    if (a0->mTargetId != 0xa) {
-        return 1;
+    if (dog->mTargetId != 0xa) {
+        return TRUE;
     }
     return gDogManager->mUnk_04 == 2;
 }
 
-s32 func_02026db0(struct DogObject *a0, s32 a1) {
-    if (a0->mState == 0x4ec && a1 == (s16) a0->mEventValue) {
-        return 1;
+BOOL func_02026db0(struct DogObject *dog, s32 value) {
+    if (dog->mState == 0x4ec && value == (s16) dog->mEventValue) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_02026da8(struct DogObject *a0) {
-    return a0->mUnk_b9;
+s32 func_02026da8(struct DogObject *dog) {
+    return dog->mUnk_b9;
 }
 
-s32 func_02026d2c(struct DogObject *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+BOOL IsDogStateTimeUp(struct DogObject *dog) {
+    s32 mode;
+    s32 limit;
+    s32 frames;
 
-    v1 = gFieldSetup->mUnk_00;
-    if (v1 == 1) {
-        return 0;
+    mode = gFieldSetup->mUnk_00;
+    if (mode == 1) {
+        return FALSE;
     }
-    if (v1 == 4) {
-        return 0;
+    if (mode == 4) {
+        return FALSE;
     }
-    if (v1 == 2) {
-        return 0;
+    if (mode == 2) {
+        return FALSE;
     }
-    if (v1 == 0x8004) {
-        return 0;
+    if (mode == 0x8004) {
+        return FALSE;
     }
-    if (v1 == 0x11) {
-        return 0;
+    if (mode == 0x11) {
+        return FALSE;
     }
-    v2 = data_ov003_02198808[a0->mCurrentKind];
-    v3 = a0->mUnk_488;
-    return v3 > v2;
+    limit = data_ov003_02198808[dog->mCurrentKind];
+    frames = dog->mUnk_488;
+    return frames > limit;
 }
 
-s32 func_02026c30(struct DogObject *a0, struct ItemObject *a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    Vec3 b0;
+BOOL IsDogItemTimeUp(struct DogObject *dog, struct ItemObject *item) {
+    s32 category;
+    s32 limit;
+    s32 radius;
+    Vec3 itemPos;
 
-    v1 = a1->mStatus.mCategory;
-    if (v1 == 0xe) {
-        return 0;
+    category = item->mStatus.mCategory;
+    if (category == 0xe) {
+        return FALSE;
     }
-    v2 = 0x708;
-    if (v1 == -1 && a1->mStatus.mState == 1) {
-        v3 = gField->mUnk_0c - 0x3000;
-        b0 = a1->mMotion.mPos;
-        if (MUL_FIXED12_ROUNDED(b0.x, b0.x) + MUL_FIXED12_ROUNDED(b0.z, b0.z) > MUL_FIXED12_ROUNDED(v3, v3)) {
-            v2 >>= 3;
+    limit = 0x708;
+    if (category == -1 && item->mStatus.mState == 1) {
+        radius = gField->mUnk_0c - 0x3000;
+        itemPos = item->mMotion.mPos;
+        if (MUL_FIXED12_ROUNDED(itemPos.x, itemPos.x) + MUL_FIXED12_ROUNDED(itemPos.z, itemPos.z) >
+            MUL_FIXED12_ROUNDED(radius, radius)) {
+            limit >>= 3;
         }
-        if (func_020a72bc(a0, a1) == 0) {
-            v2 >>= 2;
+        if (func_020a72bc(dog, item) == 0) {
+            limit >>= 2;
         }
     }
-    return a0->mUnk_488 > v2 * a0->mSaveData->mTraits[2];
+    return dog->mUnk_488 > limit * dog->mSaveData->mTraits[2];
 }
 
-void func_02026c14(struct DogObject *a0) {
-    a0->mSpeed = 0;
-    a0->mTurnSpeed = 0;
-    a0->mDecayFactor = 0x99c;
+void StopDogMotion(struct DogObject *dog) {
+    dog->mSpeed = 0;
+    dog->mTurnSpeed = 0;
+    dog->mDecayFactor = 0x99c;
 }
 
-void func_02026bfc(struct DogObject *a0) {
-    a0->mSpeed = 0;
-    a0->mTurnSpeed = 0;
-    a0->mDecayFactor = 0x334;
+void StopDogMotionQuick(struct DogObject *dog) {
+    dog->mSpeed = 0;
+    dog->mTurnSpeed = 0;
+    dog->mDecayFactor = 0x334;
 }
 
-void func_02026bdc(struct DogObject *a0) {
-    a0->mSpeed = 0;
-    a0->mTurnSpeed = 0x1c0;
-    a0->mDecayFactor = 0x99c;
+void func_02026bdc(struct DogObject *dog) {
+    dog->mSpeed = 0;
+    dog->mTurnSpeed = 0x1c0;
+    dog->mDecayFactor = 0x99c;
 }
 
-void func_02026bc0(struct DogObject *a0) {
-    a0->mSpeed = 0;
-    a0->mTurnSpeed = 0;
-    a0->mDecayFactor = 0xe6a;
+void StopDogMotionSlow(struct DogObject *dog) {
+    dog->mSpeed = 0;
+    dog->mTurnSpeed = 0;
+    dog->mDecayFactor = 0xe6a;
 }
 
-void func_02026b9c(struct DogObject *a0) {
-    a0->mSpeed = 0;
-    a0->mTurnSpeed = 0x111;
-    a0->mDecayFactor = 0x99c;
+void func_02026b9c(struct DogObject *dog) {
+    dog->mSpeed = 0;
+    dog->mTurnSpeed = 0x111;
+    dog->mDecayFactor = 0x99c;
 }
 
-void func_02026b78(struct DogObject *a0) {
-    a0->mSpeed = 0;
-    a0->mTurnSpeed = 0x111;
-    a0->mDecayFactor = 0x668;
+void func_02026b78(struct DogObject *dog) {
+    dog->mSpeed = 0;
+    dog->mTurnSpeed = 0x111;
+    dog->mDecayFactor = 0x668;
 }
 
-void func_02026b58(struct DogObject *a0) {
-    a0->mSpeed = 0;
-    a0->mTurnSpeed = 0x200;
-    a0->mDecayFactor = 0x668;
+void func_02026b58(struct DogObject *dog) {
+    dog->mSpeed = 0;
+    dog->mTurnSpeed = 0x200;
+    dog->mDecayFactor = 0x668;
 }
 
-void func_02026af8(struct DogObject *a0) {
-    s32 v1;
+void func_02026af8(struct DogObject *dog) {
+    s32 speedScale;
 
-    v1 = a0->mSaveData->mBodySize;
-    a0->mSpeed = MUL_FIXED12_ROUNDED(v1, 0x1b);
-    a0->mTurnSpeed = 0x100;
-    a0->mDecayFactor = 0xe6a;
+    speedScale = dog->mSaveData->mBodySize;
+    dog->mSpeed = MUL_FIXED12_ROUNDED(speedScale, 0x1b);
+    dog->mTurnSpeed = 0x100;
+    dog->mDecayFactor = 0xe6a;
 }
 
-void func_02026a9c(struct DogObject *a0) {
-    s32 v1;
+void SetDogRunAMotion(struct DogObject *dog) {
+    s32 speedScale;
 
-    v1 = a0->mSaveData->mBodySize;
-    a0->mSpeed = MUL_FIXED12_ROUNDED(v1, 0xba);
-    a0->mTurnSpeed = 0x180;
-    a0->mDecayFactor = 0xcd0;
+    speedScale = dog->mSaveData->mBodySize;
+    dog->mSpeed = MUL_FIXED12_ROUNDED(speedScale, 0xba);
+    dog->mTurnSpeed = 0x180;
+    dog->mDecayFactor = 0xcd0;
 }
 
-void func_02026984(struct DogObject *a0) {
-    s32 v1;
-    s32 v2;
+void SetDogSpeedClassMotion(struct DogObject *dog) {
+    s32 speedScale;
+    s32 speedClass;
 
-    v1 = a0->mSaveData->mBodySize;
-    v2 = v1 < 0xccd ? 0 : v1 <= 0x119a ? 1 : 2;
-    switch (v2) {
+    speedScale = dog->mSaveData->mBodySize;
+    speedClass = speedScale < 0xccd ? 0 : speedScale <= 0x119a ? 1 : 2;
+    switch (speedClass) {
         default:
-            if (v2 == 2) {
-                a0->mSpeed = MUL_FIXED12_ROUNDED(v1, 0xcd);
-                a0->mTurnSpeed = 0x280;
+            if (speedClass == 2) {
+                dog->mSpeed = MUL_FIXED12_ROUNDED(speedScale, 0xcd);
+                dog->mTurnSpeed = 0x280;
             }
             break;
         case 1:
-            a0->mSpeed = MUL_FIXED12_ROUNDED(v1, 0x118);
-            a0->mTurnSpeed = 0x300;
+            dog->mSpeed = MUL_FIXED12_ROUNDED(speedScale, 0x118);
+            dog->mTurnSpeed = 0x300;
             break;
         case 0:
-            a0->mSpeed = MUL_FIXED12_ROUNDED(v1, 0x1b3);
-            a0->mTurnSpeed = 0x380;
+            dog->mSpeed = MUL_FIXED12_ROUNDED(speedScale, 0x1b3);
+            dog->mTurnSpeed = 0x380;
             break;
     }
-    a0->mDecayFactor = 0xcd0;
+    dog->mDecayFactor = 0xcd0;
 }
 
-void func_02026928(struct DogObject *a0) {
-    s32 v1;
+void SetDogRunDMotion(struct DogObject *dog) {
+    s32 speedScale;
 
-    v1 = a0->mSaveData->mBodySize;
-    a0->mSpeed = MUL_FIXED12_ROUNDED(v1, 0xcd);
-    a0->mTurnSpeed = 0x280;
-    a0->mDecayFactor = 0xcd0;
+    speedScale = dog->mSaveData->mBodySize;
+    dog->mSpeed = MUL_FIXED12_ROUNDED(speedScale, 0xcd);
+    dog->mTurnSpeed = 0x280;
+    dog->mDecayFactor = 0xcd0;
 }
 
-void func_020268cc(struct DogObject *a0) {
-    s32 v1;
+void SetDogRunBMotion(struct DogObject *dog) {
+    s32 speedScale;
 
-    v1 = a0->mSaveData->mBodySize;
-    a0->mSpeed = MUL_FIXED12_ROUNDED(v1, 0x118);
-    a0->mTurnSpeed = 0x300;
-    a0->mDecayFactor = 0xcd0;
+    speedScale = dog->mSaveData->mBodySize;
+    dog->mSpeed = MUL_FIXED12_ROUNDED(speedScale, 0x118);
+    dog->mTurnSpeed = 0x300;
+    dog->mDecayFactor = 0xcd0;
 }
 
-void func_0202686c(struct DogObject *a0) {
-    s32 v1;
+void SetDogRunCMotion(struct DogObject *dog) {
+    s32 speedScale;
 
-    v1 = a0->mSaveData->mBodySize;
-    a0->mSpeed = MUL_FIXED12_ROUNDED(v1, 0x1b3);
-    a0->mTurnSpeed = 0x380;
-    a0->mDecayFactor = 0xcd0;
+    speedScale = dog->mSaveData->mBodySize;
+    dog->mSpeed = MUL_FIXED12_ROUNDED(speedScale, 0x1b3);
+    dog->mTurnSpeed = 0x380;
+    dog->mDecayFactor = 0xcd0;
 }
 
-void func_02026810(struct DogObject *a0) {
-    s32 v1;
+void SetDogSlowRunBMotion(struct DogObject *dog) {
+    s32 speedScale;
 
-    v1 = a0->mSaveData->mBodySize;
-    a0->mSpeed = MUL_FIXED12_ROUNDED(v1, 0xcd);
-    a0->mTurnSpeed = 0x200;
-    a0->mDecayFactor = 0xcd0;
+    speedScale = dog->mSaveData->mBodySize;
+    dog->mSpeed = MUL_FIXED12_ROUNDED(speedScale, 0xcd);
+    dog->mTurnSpeed = 0x200;
+    dog->mDecayFactor = 0xcd0;
 }
 
-void func_020267f0(struct DogObject *a0) {
-    a0->mSpeed = 0x180;
-    a0->mTurnSpeed = 0x300;
-    a0->mDecayFactor = 0x668;
+void func_020267f0(struct DogObject *dog) {
+    dog->mSpeed = 0x180;
+    dog->mTurnSpeed = 0x300;
+    dog->mDecayFactor = 0x668;
 }
 
-void func_020267cc(struct DogObject *a0) {
-    a0->mSpeed = 0x80;
-    a0->mTurnSpeed = 0x111;
-    a0->mDecayFactor = 0x668;
+void func_020267cc(struct DogObject *dog) {
+    dog->mSpeed = 0x80;
+    dog->mTurnSpeed = 0x111;
+    dog->mDecayFactor = 0x668;
 }
 
-void func_020267a8(struct DogObject *a0) {
-    a0->mSpeed = 0x80;
-    a0->mTurnSpeed = 0x111;
-    a0->mDecayFactor = 0x668;
+void func_020267a8(struct DogObject *dog) {
+    dog->mSpeed = 0x80;
+    dog->mTurnSpeed = 0x111;
+    dog->mDecayFactor = 0x668;
 }
 
-void func_0202674c(struct DogObject *a0) {
-    s32 v1;
+void SetDogTrotMotion(struct DogObject *dog) {
+    s32 speedScale;
 
-    v1 = a0->mSaveData->mBodySize;
-    a0->mSpeed = MUL_FIXED12_ROUNDED(v1, 0x6d);
-    a0->mTurnSpeed = 0x1c0;
-    a0->mDecayFactor = 0xcd0;
+    speedScale = dog->mSaveData->mBodySize;
+    dog->mSpeed = MUL_FIXED12_ROUNDED(speedScale, 0x6d);
+    dog->mTurnSpeed = 0x1c0;
+    dog->mDecayFactor = 0xcd0;
 }
 
-void func_020266e8(struct DogObject *a0) {
-    s32 v1;
+void SetDogWalkMotion(struct DogObject *dog) {
+    s32 speedScale;
 
-    v1 = a0->mSaveData->mBodySize;
-    a0->mSpeed = MUL_FIXED12_ROUNDED(v1, 0x56);
-    a0->mTurnSpeed = 0x111;
-    a0->mDecayFactor = 0xb36;
+    speedScale = dog->mSaveData->mBodySize;
+    dog->mSpeed = MUL_FIXED12_ROUNDED(speedScale, 0x56);
+    dog->mTurnSpeed = 0x111;
+    dog->mDecayFactor = 0xb36;
 }
 
-void func_02026688(struct DogObject *a0) {
-    s32 v1;
+void func_02026688(struct DogObject *dog) {
+    s32 speedScale;
 
-    v1 = a0->mSaveData->mBodySize;
-    a0->mSpeed = MUL_FIXED12_ROUNDED(v1, 0x56);
-    a0->mTurnSpeed = 0x180;
-    a0->mDecayFactor = 0xb36;
+    speedScale = dog->mSaveData->mBodySize;
+    dog->mSpeed = MUL_FIXED12_ROUNDED(speedScale, 0x56);
+    dog->mTurnSpeed = 0x180;
+    dog->mDecayFactor = 0xb36;
 }
 
-void func_02026628(struct DogObject *a0) {
-    s32 v1;
+void func_02026628(struct DogObject *dog) {
+    s32 speedScale;
 
-    v1 = a0->mSaveData->mBodySize;
-    a0->mSpeed = MUL_FIXED12_ROUNDED(v1, 0x39);
-    a0->mTurnSpeed = 0xa0;
-    a0->mDecayFactor = 0xb36;
+    speedScale = dog->mSaveData->mBodySize;
+    dog->mSpeed = MUL_FIXED12_ROUNDED(speedScale, 0x39);
+    dog->mTurnSpeed = 0xa0;
+    dog->mDecayFactor = 0xb36;
 }
 
-void func_020265c8(struct DogObject *a0) {
-    s32 v1;
+void func_020265c8(struct DogObject *dog) {
+    s32 speedScale;
 
-    v1 = a0->mSaveData->mBodySize;
-    a0->mSpeed = MUL_FIXED12_ROUNDED(v1, 0x72);
-    a0->mTurnSpeed = 0xa0;
-    a0->mDecayFactor = 0x668;
+    speedScale = dog->mSaveData->mBodySize;
+    dog->mSpeed = MUL_FIXED12_ROUNDED(speedScale, 0x72);
+    dog->mTurnSpeed = 0xa0;
+    dog->mDecayFactor = 0x668;
 }
 
-void func_02026568(struct DogObject *a0) {
-    s32 v1;
+void SetDogBackRunMotion(struct DogObject *dog) {
+    s32 speedScale;
 
-    v1 = a0->mSaveData->mBodySize;
-    a0->mSpeed = MUL_FIXED12_ROUNDED(v1, -0x4a);
-    a0->mTurnSpeed = 0x1c0;
-    a0->mDecayFactor = 0xe6a;
+    speedScale = dog->mSaveData->mBodySize;
+    dog->mSpeed = MUL_FIXED12_ROUNDED(speedScale, -0x4a);
+    dog->mTurnSpeed = 0x1c0;
+    dog->mDecayFactor = 0xe6a;
 }
 
-void func_02026504(struct DogObject *a0) {
-    s32 v1;
+void SetDogBackWalkMotion(struct DogObject *dog) {
+    s32 speedScale;
 
-    v1 = a0->mSaveData->mBodySize;
-    a0->mSpeed = MUL_FIXED12_ROUNDED(v1, -0x4c);
-    a0->mTurnSpeed = 0x111;
-    a0->mDecayFactor = 0xb36;
+    speedScale = dog->mSaveData->mBodySize;
+    dog->mSpeed = MUL_FIXED12_ROUNDED(speedScale, -0x4c);
+    dog->mTurnSpeed = 0x111;
+    dog->mDecayFactor = 0xb36;
 }
 
-void func_020264e4(struct DogObject *a0) {
-    a0->mSpeed = 0;
-    a0->mTurnSpeed = 0x90;
-    a0->mDecayFactor = 0x99c;
+void func_020264e4(struct DogObject *dog) {
+    dog->mSpeed = 0;
+    dog->mTurnSpeed = 0x90;
+    dog->mDecayFactor = 0x99c;
 }
 
-void func_020264c4(struct DogObject *a0) {
-    a0->mSpeed = 0;
-    a0->mTurnSpeed = 0x120;
-    a0->mDecayFactor = 0x99c;
+void func_020264c4(struct DogObject *dog) {
+    dog->mSpeed = 0;
+    dog->mTurnSpeed = 0x120;
+    dog->mDecayFactor = 0x99c;
 }
 
-void func_020264a0(struct DogObject *a0) {
-    a0->mSpeed = 0;
-    a0->mTurnSpeed = 0x111;
-    a0->mDecayFactor = 0xb36;
+void func_020264a0(struct DogObject *dog) {
+    dog->mSpeed = 0;
+    dog->mTurnSpeed = 0x111;
+    dog->mDecayFactor = 0xb36;
 }
 
-void func_02026484(struct DogObject *a0) {
-    a0->mSpeed = 0;
-    a0->mTurnSpeed = 0x1c0;
-    a0->mDecayFactor = 0xcd0;
+void func_02026484(struct DogObject *dog) {
+    dog->mSpeed = 0;
+    dog->mTurnSpeed = 0x1c0;
+    dog->mDecayFactor = 0xcd0;
 }
 
-void func_02026468(struct DogObject *a0) {
-    a0->mSpeed = 0;
-    a0->mTurnSpeed = 0x180;
-    a0->mDecayFactor = 0xcd0;
+void func_02026468(struct DogObject *dog) {
+    dog->mSpeed = 0;
+    dog->mTurnSpeed = 0x180;
+    dog->mDecayFactor = 0xcd0;
 }
 
-void func_0202644c(struct DogObject *a0) {
-    a0->mSpeed = 0;
-    a0->mTurnSpeed = 0x200;
-    a0->mDecayFactor = 0xcd0;
+void func_0202644c(struct DogObject *dog) {
+    dog->mSpeed = 0;
+    dog->mTurnSpeed = 0x200;
+    dog->mDecayFactor = 0xcd0;
 }
 
-void func_02026348(struct DogObject *a0) {
-    s32 v1;
-    s32 v2;
+void SetDogRunUpMotion(struct DogObject *dog) {
+    s32 speedScale;
+    s32 speedClass;
 
-    v1 = a0->mSaveData->mBodySize;
-    v2 = v1 < 0xccd ? 0 : v1 <= 0x119a ? 1 : 2;
-    switch (v2) {
+    speedScale = dog->mSaveData->mBodySize;
+    speedClass = speedScale < 0xccd ? 0 : speedScale <= 0x119a ? 1 : 2;
+    switch (speedClass) {
         case 0:
-            a0->mSpeed = MUL_FIXED12_ROUNDED(v1, 0x118);
+            dog->mSpeed = MUL_FIXED12_ROUNDED(speedScale, 0x118);
             break;
         case 1:
-            a0->mSpeed = MUL_FIXED12_ROUNDED(v1, 0x100);
+            dog->mSpeed = MUL_FIXED12_ROUNDED(speedScale, 0x100);
             break;
         case 2:
-            a0->mSpeed = MUL_FIXED12_ROUNDED(v1, 0xf0);
+            dog->mSpeed = MUL_FIXED12_ROUNDED(speedScale, 0xf0);
             break;
     }
-    a0->mTurnSpeed = 0x200;
-    a0->mDecayFactor = 0x99c;
+    dog->mTurnSpeed = 0x200;
+    dog->mDecayFactor = 0x99c;
 }
 
-void func_0202614c(struct DogObject *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
+void SetDogDashMotion(struct DogObject *dog) {
+    s32 mode;
+    s32 speedScale;
+    s32 speedClass;
+    s32 modeSpeedScale;
+    s32 modeSpeedClass;
 
-    v1 = gFieldSetup->mUnk_00;
-    if (v1 == 1 || v1 == 3) {
-        v4 = a0->mSaveData->mBodySize;
-        v5 = v4 < 0xccd ? 0 : v4 <= 0x119a ? 1 : 2;
-        switch (v5) {
+    mode = gFieldSetup->mUnk_00;
+    if (mode == 1 || mode == 3) {
+        modeSpeedScale = dog->mSaveData->mBodySize;
+        modeSpeedClass = modeSpeedScale < 0xccd ? 0 : modeSpeedScale <= 0x119a ? 1 : 2;
+        switch (modeSpeedClass) {
             case 0:
-                a0->mSpeed = MUL_FIXED12_ROUNDED(v4, 0x2d0);
+                dog->mSpeed = MUL_FIXED12_ROUNDED(modeSpeedScale, 0x2d0);
                 break;
             case 1:
-                a0->mSpeed = MUL_FIXED12_ROUNDED(v4, 0x200);
+                dog->mSpeed = MUL_FIXED12_ROUNDED(modeSpeedScale, 0x200);
                 break;
             case 2:
-                a0->mSpeed = MUL_FIXED12_ROUNDED(v4, 0x180);
+                dog->mSpeed = MUL_FIXED12_ROUNDED(modeSpeedScale, 0x180);
                 break;
         }
     } else {
-        v2 = a0->mSaveData->mBodySize;
-        v3 = v2 < 0xccd ? 0 : v2 <= 0x119a ? 1 : 2;
-        switch (v3) {
+        speedScale = dog->mSaveData->mBodySize;
+        speedClass = speedScale < 0xccd ? 0 : speedScale <= 0x119a ? 1 : 2;
+        switch (speedClass) {
             case 0:
-                a0->mSpeed = MUL_FIXED12_ROUNDED(v2, 0x1f0);
+                dog->mSpeed = MUL_FIXED12_ROUNDED(speedScale, 0x1f0);
                 break;
             case 1:
-                a0->mSpeed = MUL_FIXED12_ROUNDED(v2, 0x160);
+                dog->mSpeed = MUL_FIXED12_ROUNDED(speedScale, 0x160);
                 break;
             case 2:
-                a0->mSpeed = MUL_FIXED12_ROUNDED(v2, 0x100);
+                dog->mSpeed = MUL_FIXED12_ROUNDED(speedScale, 0x100);
                 break;
         }
     }
-    a0->mTurnSpeed = 0x200;
-    a0->mDecayFactor = 0x99c;
+    dog->mTurnSpeed = 0x200;
+    dog->mDecayFactor = 0x99c;
 }
 
-void func_02026048(struct DogObject *a0) {
-    s32 v1;
-    s32 v2;
+void SetDogSlowRunUpMotion(struct DogObject *dog) {
+    s32 speedScale;
+    s32 speedClass;
 
-    v1 = a0->mSaveData->mBodySize;
-    v2 = v1 < 0xccd ? 0 : v1 <= 0x119a ? 1 : 2;
-    switch (v2) {
+    speedScale = dog->mSaveData->mBodySize;
+    speedClass = speedScale < 0xccd ? 0 : speedScale <= 0x119a ? 1 : 2;
+    switch (speedClass) {
         case 0:
-            a0->mSpeed = MUL_FIXED12_ROUNDED(v1, 0x80);
+            dog->mSpeed = MUL_FIXED12_ROUNDED(speedScale, 0x80);
             break;
         case 1:
-            a0->mSpeed = MUL_FIXED12_ROUNDED(v1, 0x70);
+            dog->mSpeed = MUL_FIXED12_ROUNDED(speedScale, 0x70);
             break;
         case 2:
-            a0->mSpeed = MUL_FIXED12_ROUNDED(v1, 0x60);
+            dog->mSpeed = MUL_FIXED12_ROUNDED(speedScale, 0x60);
             break;
     }
-    a0->mTurnSpeed = 0x180;
-    a0->mDecayFactor = 0x668;
+    dog->mTurnSpeed = 0x180;
+    dog->mDecayFactor = 0x668;
 }
 
-void func_02025f3c(struct DogObject *a0) {
-    s32 v1;
-    s32 v2;
+void SetDogSlowDashMotion(struct DogObject *dog) {
+    s32 speedScale;
+    s32 speedClass;
 
-    v1 = a0->mSaveData->mBodySize;
-    v2 = v1 < 0xccd ? 0 : v1 <= 0x119a ? 1 : 2;
-    switch (v2) {
+    speedScale = dog->mSaveData->mBodySize;
+    speedClass = speedScale < 0xccd ? 0 : speedScale <= 0x119a ? 1 : 2;
+    switch (speedClass) {
         case 0:
-            a0->mSpeed = MUL_FIXED12_ROUNDED(v1, 0x174);
+            dog->mSpeed = MUL_FIXED12_ROUNDED(speedScale, 0x174);
             break;
         case 1:
-            a0->mSpeed = MUL_FIXED12_ROUNDED(v1, 0x108);
+            dog->mSpeed = MUL_FIXED12_ROUNDED(speedScale, 0x108);
             break;
         case 2:
-            a0->mSpeed = MUL_FIXED12_ROUNDED(v1, 0xc0);
+            dog->mSpeed = MUL_FIXED12_ROUNDED(speedScale, 0xc0);
             break;
     }
-    a0->mTurnSpeed = 0x180;
-    a0->mDecayFactor = 0x668;
+    dog->mTurnSpeed = 0x180;
+    dog->mDecayFactor = 0x668;
 }
 
-void func_02025f1c(struct DogObject *a0) {
-    a0->mSpeed = 0;
-    a0->mTurnSpeed = 0x200;
-    a0->mDecayFactor = 0xe6a;
+void SetDogHopCMotion(struct DogObject *dog) {
+    dog->mSpeed = 0;
+    dog->mTurnSpeed = 0x200;
+    dog->mDecayFactor = 0xe6a;
 }
 
-static inline void func_0202517c_inline(struct DogObject *a0, s32 a1) {
-    if (a0->mIsFirstPush != 0) {
-        s32 v1;
-        s32 v2;
-        s32 v3;
+static inline void AddDogFrontVelocity2_inline(struct DogObject *dog, s32 speed) {
+    if (dog->mIsFirstPush != 0) {
+        s32 axisX;
+        s32 axisY;
+        s32 axisZ;
 
-        v1 = a0->mFrontAxis.x;
-        a0->mVelocity.x = MUL_FIXED12_ROUNDED(v1, a1);
-        v2 = a0->mFrontAxis.y;
-        a0->mVelocity.y = MUL_FIXED12_ROUNDED(v2, a1);
-        v3 = a0->mFrontAxis.z;
-        a0->mVelocity.z = MUL_FIXED12_ROUNDED(v3, a1);
-        a0->mIsFirstPush = 0;
+        axisX = dog->mFrontAxis.x;
+        dog->mVelocity.x = MUL_FIXED12_ROUNDED(axisX, speed);
+        axisY = dog->mFrontAxis.y;
+        dog->mVelocity.y = MUL_FIXED12_ROUNDED(axisY, speed);
+        axisZ = dog->mFrontAxis.z;
+        dog->mVelocity.z = MUL_FIXED12_ROUNDED(axisZ, speed);
+        dog->mIsFirstPush = 0;
     } else {
-        AddScaledVec3(a1, &a0->mFrontAxis, &a0->mVelocity, &a0->mVelocity);
+        AddScaledVec3(speed, &dog->mFrontAxis, &dog->mVelocity, &dog->mVelocity);
     }
 }
 
@@ -13562,341 +13563,341 @@ static inline BOOL func_02024f08_inline(struct DogObject *a0, s32 a1) {
     return FALSE;
 }
 
-void func_02025ec4(struct DogObject *a0) {
-    s32 v1;
+void func_02025ec4(struct DogObject *dog) {
+    s32 speedScale;
 
-    v1 = a0->mSaveData->mBodySize;
-    a0->mSpeed = MUL_FIXED12_ROUNDED(v1, 0x20);
-    a0->mTurnSpeed = 0x200;
-    a0->mDecayFactor = 0x99c;
+    speedScale = dog->mSaveData->mBodySize;
+    dog->mSpeed = MUL_FIXED12_ROUNDED(speedScale, 0x20);
+    dog->mTurnSpeed = 0x200;
+    dog->mDecayFactor = 0x99c;
 }
 
-void func_02025ea4(struct DogObject *a0) {
-    a0->mSpeed = 0x1e0;
-    a0->mTurnSpeed = 0x200;
-    a0->mDecayFactor = 0x99c;
+void SetDogShortLeapMotion(struct DogObject *dog) {
+    dog->mSpeed = 0x1e0;
+    dog->mTurnSpeed = 0x200;
+    dog->mDecayFactor = 0x99c;
 }
 
-void func_02025e84(struct DogObject *a0) {
-    a0->mSpeed = 0x2d0;
-    a0->mTurnSpeed = 0x200;
-    a0->mDecayFactor = 0x99c;
+void SetDogMidLeapMotion(struct DogObject *dog) {
+    dog->mSpeed = 0x2d0;
+    dog->mTurnSpeed = 0x200;
+    dog->mDecayFactor = 0x99c;
 }
 
-void func_02025e64(struct DogObject *a0) {
-    a0->mSpeed = 0x3a0;
-    a0->mTurnSpeed = 0x200;
-    a0->mDecayFactor = 0x99c;
+void SetDogLongLeapMotion(struct DogObject *dog) {
+    dog->mSpeed = 0x3a0;
+    dog->mTurnSpeed = 0x200;
+    dog->mDecayFactor = 0x99c;
 }
 
-void func_02025e44(struct DogObject *a0) {
-    a0->mSpeed = 0;
-    a0->mTurnSpeed = 0x200;
-    a0->mDecayFactor = 0x99c;
+void func_02025e44(struct DogObject *dog) {
+    dog->mSpeed = 0;
+    dog->mTurnSpeed = 0x200;
+    dog->mDecayFactor = 0x99c;
 }
 
-void func_02025e24(struct DogObject *a0) {
-    a0->mSpeed = 0;
-    a0->mTurnSpeed = 0x111;
-    a0->mDecayFactor = 0xcd0;
+void func_02025e24(struct DogObject *dog) {
+    dog->mSpeed = 0;
+    dog->mTurnSpeed = 0x111;
+    dog->mDecayFactor = 0xcd0;
 }
 
-void func_02025e08(struct DogObject *a0) {
-    a0->mSpeed = 0;
-    a0->mTurnSpeed = 0;
-    a0->mDecayFactor = 0x99c;
+void StopDogMotion2(struct DogObject *dog) {
+    dog->mSpeed = 0;
+    dog->mTurnSpeed = 0;
+    dog->mDecayFactor = 0x99c;
 }
 
-void func_02025de4(struct DogObject *a0) {
-    a0->mSpeed = 0;
-    a0->mTurnSpeed = 0x111;
-    a0->mDecayFactor = 0x99c;
+void func_02025de4(struct DogObject *dog) {
+    dog->mSpeed = 0;
+    dog->mTurnSpeed = 0x111;
+    dog->mDecayFactor = 0x99c;
 }
 
-void func_02025dc4(struct DogObject *a0) {
-    a0->mSpeed = 0;
-    a0->mTurnSpeed = 0x180;
-    a0->mDecayFactor = 0x99c;
+void func_02025dc4(struct DogObject *dog) {
+    dog->mSpeed = 0;
+    dog->mTurnSpeed = 0x180;
+    dog->mDecayFactor = 0x99c;
 }
 
-void func_02025da0(struct DogObject *a0) {
-    a0->mSpeed = 0;
-    a0->mTurnSpeed = 0x111;
-    a0->mDecayFactor = 0x668;
+void func_02025da0(struct DogObject *dog) {
+    dog->mSpeed = 0;
+    dog->mTurnSpeed = 0x111;
+    dog->mDecayFactor = 0x668;
 }
 
-void func_02025d80(struct DogObject *a0) {
-    a0->mSpeed = 0;
-    a0->mTurnSpeed = 0x280;
-    a0->mDecayFactor = 0x99c;
+void func_02025d80(struct DogObject *dog) {
+    dog->mSpeed = 0;
+    dog->mTurnSpeed = 0x280;
+    dog->mDecayFactor = 0x99c;
 }
 
-void func_02025d60(struct DogObject *a0) {
-    a0->mSpeed = 0;
-    a0->mTurnSpeed = 0xa0;
-    a0->mDecayFactor = 0x99c;
+void func_02025d60(struct DogObject *dog) {
+    dog->mSpeed = 0;
+    dog->mTurnSpeed = 0xa0;
+    dog->mDecayFactor = 0x99c;
 }
 
-void func_02025d04(struct DogObject *a0) {
-    s32 v1;
+void func_02025d04(struct DogObject *dog) {
+    s32 dogSize;
 
-    v1 = a0->mSaveData->mScale;
-    a0->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(v1, 0x1cd4);
-    a0->mPushPriority = 3;
+    dogSize = dog->mSaveData->mScale;
+    dog->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(dogSize, 0x1cd4);
+    dog->mPushPriority = 3;
 }
 
-void func_02025ca8(struct DogObject *a0) {
-    s32 v1;
+void func_02025ca8(struct DogObject *dog) {
+    s32 dogSize;
 
-    v1 = a0->mSaveData->mScale;
-    a0->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(v1, 0x1cd4);
-    a0->mPushPriority = 2;
+    dogSize = dog->mSaveData->mScale;
+    dog->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(dogSize, 0x1cd4);
+    dog->mPushPriority = 2;
 }
 
-void func_02025c4c(struct DogObject *a0) {
-    s32 v1;
+void func_02025c4c(struct DogObject *dog) {
+    s32 dogSize;
 
-    v1 = a0->mSaveData->mScale;
-    a0->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(v1, 0x1cd4);
-    a0->mPushPriority = 1;
+    dogSize = dog->mSaveData->mScale;
+    dog->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(dogSize, 0x1cd4);
+    dog->mPushPriority = 1;
 }
 
-void func_02025bfc(struct DogObject *a0) {
-    s32 v1;
+void func_02025bfc(struct DogObject *dog) {
+    s32 dogSize;
 
-    v1 = a0->mSaveData->mScale;
-    a0->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(v1, 0x1004);
-    a0->mPushPriority = 0;
+    dogSize = dog->mSaveData->mScale;
+    dog->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(dogSize, 0x1004);
+    dog->mPushPriority = 0;
 }
 
-void func_02025ba0(struct DogObject *a0) {
-    s32 v1;
+void func_02025ba0(struct DogObject *dog) {
+    s32 dogSize;
 
-    v1 = a0->mSaveData->mScale;
-    a0->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(v1, 0x233c);
-    a0->mPushPriority = 1;
+    dogSize = dog->mSaveData->mScale;
+    dog->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(dogSize, 0x233c);
+    dog->mPushPriority = 1;
 }
 
-void func_02025b20(struct DogObject *a0) {
-    s32 v1;
-    s32 v2;
+void func_02025b20(struct DogObject *dog) {
+    s32 dogSize;
+    s32 prevState;
 
-    v1 = a0->mSaveData->mScale;
-    a0->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(v1, 0x233c);
-    v2 = a0->mPrevState;
-    if (v2 >= 0x3c0 && v2 <= 0x3c6) {
+    dogSize = dog->mSaveData->mScale;
+    dog->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(dogSize, 0x233c);
+    prevState = dog->mPrevState;
+    if (prevState >= 0x3c0 && prevState <= 0x3c6) {
         return;
     }
-    a0->mPushPriority = 1;
+    dog->mPushPriority = 1;
 }
 
-void func_02025ad0(struct DogObject *a0) {
-    s32 v1;
+void func_02025ad0(struct DogObject *dog) {
+    s32 dogSize;
 
-    v1 = a0->mSaveData->mScale;
-    a0->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(v1, 0x1e6e);
+    dogSize = dog->mSaveData->mScale;
+    dog->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(dogSize, 0x1e6e);
 }
 
-void func_02025a74(struct DogObject *a0) {
-    s32 v1;
+void func_02025a74(struct DogObject *dog) {
+    s32 dogSize;
 
-    v1 = a0->mSaveData->mScale;
-    a0->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(v1, 0x19a0);
-    a0->mPushPriority = 2;
+    dogSize = dog->mSaveData->mScale;
+    dog->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(dogSize, 0x19a0);
+    dog->mPushPriority = 2;
 }
 
-void func_02025a18(struct DogObject *a0) {
-    s32 v1;
+void func_02025a18(struct DogObject *dog) {
+    s32 dogSize;
 
-    v1 = a0->mSaveData->mScale;
-    a0->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(v1, 0x19a0);
-    a0->mPushPriority = 1;
+    dogSize = dog->mSaveData->mScale;
+    dog->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(dogSize, 0x19a0);
+    dog->mPushPriority = 1;
 }
 
-void func_020259c0(struct DogObject *a0) {
-    s32 v1;
+void func_020259c0(struct DogObject *dog) {
+    s32 dogSize;
 
-    v1 = a0->mSaveData->mScale;
-    a0->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(v1, 0xcd0);
-    a0->mPushPriority = 1;
+    dogSize = dog->mSaveData->mScale;
+    dog->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(dogSize, 0xcd0);
+    dog->mPushPriority = 1;
 }
 
-void func_02025964(struct DogObject *a0) {
-    s32 v1;
+void func_02025964(struct DogObject *dog) {
+    s32 dogSize;
 
-    v1 = a0->mSaveData->mScale;
-    a0->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(v1, 0x2008);
-    a0->mPushPriority = 1;
+    dogSize = dog->mSaveData->mScale;
+    dog->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(dogSize, 0x2008);
+    dog->mPushPriority = 1;
 }
 
-void func_02025908(struct DogObject *a0) {
-    s32 v1;
+void func_02025908(struct DogObject *dog) {
+    s32 dogSize;
 
-    v1 = a0->mSaveData->mScale;
-    a0->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(v1, 0x2008);
-    a0->mPushPriority = 2;
+    dogSize = dog->mSaveData->mScale;
+    dog->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(dogSize, 0x2008);
+    dog->mPushPriority = 2;
 }
 
-void func_020258ac(struct DogObject *a0) {
-    s32 v1;
+void func_020258ac(struct DogObject *dog) {
+    s32 dogSize;
 
-    v1 = a0->mSaveData->mScale;
-    a0->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(v1, 0x280a);
-    a0->mPushPriority = 2;
+    dogSize = dog->mSaveData->mScale;
+    dog->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(dogSize, 0x280a);
+    dog->mPushPriority = 2;
 }
 
-void func_02025850(struct DogObject *a0) {
-    s32 v1;
+void func_02025850(struct DogObject *dog) {
+    s32 dogSize;
 
-    v1 = a0->mSaveData->mScale;
-    a0->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(v1, 0x1004);
-    a0->mPushPriority = 2;
+    dogSize = dog->mSaveData->mScale;
+    dog->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(dogSize, 0x1004);
+    dog->mPushPriority = 2;
 }
 
-void func_020257f4(struct DogObject *a0) {
-    s32 v1;
+void func_020257f4(struct DogObject *dog) {
+    s32 dogSize;
 
-    v1 = a0->mSaveData->mScale;
-    a0->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(v1, 0x1004);
-    a0->mPushPriority = 1;
+    dogSize = dog->mSaveData->mScale;
+    dog->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(dogSize, 0x1004);
+    dog->mPushPriority = 1;
 }
 
-void func_020257a4(struct DogObject *a0) {
-    s32 v1;
+void func_020257a4(struct DogObject *dog) {
+    s32 dogSize;
 
-    v1 = a0->mSaveData->mScale;
-    a0->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(v1, 0xe6a);
-    a0->mPushPriority = 0;
+    dogSize = dog->mSaveData->mScale;
+    dog->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(dogSize, 0xe6a);
+    dog->mPushPriority = 0;
 }
 
-void func_02025748(struct DogObject *a0) {
-    s32 v1;
+void func_02025748(struct DogObject *dog) {
+    s32 dogSize;
 
-    v1 = a0->mSaveData->mScale;
-    a0->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(v1, 0xe6a);
-    a0->mPushPriority = 3;
+    dogSize = dog->mSaveData->mScale;
+    dog->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(dogSize, 0xe6a);
+    dog->mPushPriority = 3;
 }
 
-void func_020256ec(struct DogObject *a0) {
-    s32 v1;
+void func_020256ec(struct DogObject *dog) {
+    s32 dogSize;
 
-    v1 = a0->mSaveData->mScale;
-    a0->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(v1, 0xe6a);
-    a0->mPushPriority = 5;
+    dogSize = dog->mSaveData->mScale;
+    dog->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(dogSize, 0xe6a);
+    dog->mPushPriority = 5;
 }
 
-void func_02025690(struct DogObject *a0) {
-    s32 v1;
+void func_02025690(struct DogObject *dog) {
+    s32 dogSize;
 
-    v1 = a0->mSaveData->mScale;
-    a0->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(v1, 0x1338);
-    a0->mPushPriority = 1;
+    dogSize = dog->mSaveData->mScale;
+    dog->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(dogSize, 0x1338);
+    dog->mPushPriority = 1;
 }
 
-void func_02025640(struct DogObject *a0) {
-    s32 v1;
+void func_02025640(struct DogObject *dog) {
+    s32 dogSize;
 
-    v1 = a0->mSaveData->mScale;
-    a0->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(v1, 0x233c);
-    a0->mPushPriority = 0;
+    dogSize = dog->mSaveData->mScale;
+    dog->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(dogSize, 0x233c);
+    dog->mPushPriority = 0;
 }
 
-void func_020255f0(struct DogObject *a0) {
-    s32 v1;
+void func_020255f0(struct DogObject *dog) {
+    s32 dogSize;
 
-    v1 = a0->mSaveData->mScale;
-    a0->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(v1, 0x1cd4);
-    a0->mPushPriority = 0;
+    dogSize = dog->mSaveData->mScale;
+    dog->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(dogSize, 0x1cd4);
+    dog->mPushPriority = 0;
 }
 
-void func_02025594(struct DogObject *a0) {
-    s32 v1;
+void func_02025594(struct DogObject *dog) {
+    s32 dogSize;
 
-    v1 = a0->mSaveData->mScale;
-    a0->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(v1, 0x233c);
-    a0->mPushPriority = 3;
+    dogSize = dog->mSaveData->mScale;
+    dog->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(dogSize, 0x233c);
+    dog->mPushPriority = 3;
 }
 
-void func_02025538(struct DogObject *a0) {
-    s32 v1;
+void func_02025538(struct DogObject *dog) {
+    s32 dogSize;
 
-    v1 = a0->mSaveData->mScale;
-    a0->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(v1, 0x233c);
-    a0->mPushPriority = 2;
+    dogSize = dog->mSaveData->mScale;
+    dog->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(dogSize, 0x233c);
+    dog->mPushPriority = 2;
 }
 
-void func_020254dc(struct DogObject *a0) {
-    s32 v1;
+void func_020254dc(struct DogObject *dog) {
+    s32 dogSize;
 
-    v1 = a0->mSaveData->mScale;
-    a0->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(v1, 0x233c);
-    a0->mPushPriority = 2;
+    dogSize = dog->mSaveData->mScale;
+    dog->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(dogSize, 0x233c);
+    dog->mPushPriority = 2;
 }
 
-void func_02025480(struct DogObject *a0) {
-    s32 v1;
+void func_02025480(struct DogObject *dog) {
+    s32 dogSize;
 
-    v1 = a0->mSaveData->mScale;
-    a0->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(v1, 0x1004);
-    a0->mPushPriority = 3;
+    dogSize = dog->mSaveData->mScale;
+    dog->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(dogSize, 0x1004);
+    dog->mPushPriority = 3;
 }
 
-void func_02025424(struct DogObject *a0) {
-    s32 v1;
+void func_02025424(struct DogObject *dog) {
+    s32 dogSize;
 
-    v1 = a0->mSaveData->mScale;
-    a0->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(v1, 0xa92);
-    a0->mPushPriority = 1;
+    dogSize = dog->mSaveData->mScale;
+    dog->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(dogSize, 0xa92);
+    dog->mPushPriority = 1;
 }
 
-void func_020253c8(struct DogObject *a0) {
-    s32 v1;
+void func_020253c8(struct DogObject *dog) {
+    s32 dogSize;
 
-    v1 = a0->mSaveData->mScale;
-    a0->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(v1, 0x1004);
-    a0->mPushPriority = 1;
+    dogSize = dog->mSaveData->mScale;
+    dog->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(dogSize, 0x1004);
+    dog->mPushPriority = 1;
 }
 
-void func_0202532c(struct DogObject *a0, s32 a1) {
-    func_0202517c_inline(a0, a1);
+void AddDogFrontVelocity(struct DogObject *dog, s32 speed) {
+    AddDogFrontVelocity2_inline(dog, speed);
 }
 
-s32 func_02025254(struct DogObject *a0, s32 a1, s32 a2) {
-    if (func_02024f08_inline(a0, a1)) {
-        func_0202517c_inline(a0, a2);
-        return 1;
+BOOL AddDogFrontVelocityFromFrame(struct DogObject *dog, s32 frame, s32 speed) {
+    if (func_02024f08_inline(dog, frame)) {
+        AddDogFrontVelocity2_inline(dog, speed);
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-static inline void func_02024fe0_inline(struct DogObject *a0, s32 a1) {
-    if (a0->mIsFirstPush != 0) {
-        s32 v1;
-        s32 v2;
-        s32 v3;
+static inline void AddDogSideVelocity_inline(struct DogObject *dog, s32 speed) {
+    if (dog->mIsFirstPush != 0) {
+        s32 axisX;
+        s32 axisY;
+        s32 axisZ;
 
-        v1 = a0->mSideAxis.x;
-        a0->mVelocity.x = MUL_FIXED12_ROUNDED(v1, a1);
-        v2 = a0->mSideAxis.y;
-        a0->mVelocity.y = MUL_FIXED12_ROUNDED(v2, a1);
-        v3 = a0->mSideAxis.z;
-        a0->mVelocity.z = MUL_FIXED12_ROUNDED(v3, a1);
-        a0->mIsFirstPush = 0;
+        axisX = dog->mSideAxis.x;
+        dog->mVelocity.x = MUL_FIXED12_ROUNDED(axisX, speed);
+        axisY = dog->mSideAxis.y;
+        dog->mVelocity.y = MUL_FIXED12_ROUNDED(axisY, speed);
+        axisZ = dog->mSideAxis.z;
+        dog->mVelocity.z = MUL_FIXED12_ROUNDED(axisZ, speed);
+        dog->mIsFirstPush = 0;
     } else {
-        AddScaledVec3(a1, &a0->mSideAxis, &a0->mVelocity, &a0->mVelocity);
+        AddScaledVec3(speed, &dog->mSideAxis, &dog->mVelocity, &dog->mVelocity);
     }
 }
 
-static inline BOOL func_02024e30_inline(struct DogObject *a0, s32 a1) {
-    if (a0->mAnimIds[0] == a0->mNextAnimIds[0] && a0->mAnimFrameIndex <= a1) {
+static inline BOOL IsDogAnimUpToFrame_inline(struct DogObject *dog, s32 frame) {
+    if (dog->mAnimIds[0] == dog->mNextAnimIds[0] && dog->mAnimFrameIndex <= frame) {
         return TRUE;
     }
     return FALSE;
 }
 
 s32 func_0202517c(struct DogObject *a0, s32 a1, s32 a2) {
-    if (func_02024e30_inline(a0, a1)) {
-        func_0202517c_inline(a0, a2);
+    if (IsDogAnimUpToFrame_inline(a0, a1)) {
+        AddDogFrontVelocity2_inline(a0, a2);
         return 1;
     }
     return 0;
@@ -13904,8 +13905,8 @@ s32 func_0202517c(struct DogObject *a0, s32 a1, s32 a2) {
 
 s32 func_0202507c(struct DogObject *a0, s32 a1, s32 a2, s32 a3) {
     if (func_02024f08_inline(a0, a1)) {
-        if (func_02024e30_inline(a0, a2)) {
-            func_0202517c_inline(a0, a3);
+        if (IsDogAnimUpToFrame_inline(a0, a2)) {
+            AddDogFrontVelocity2_inline(a0, a3);
             return 1;
         }
     }
@@ -13913,20 +13914,20 @@ s32 func_0202507c(struct DogObject *a0, s32 a1, s32 a2, s32 a3) {
 }
 
 void func_02024fe0(struct DogObject *a0, s32 a1) {
-    func_02024fe0_inline(a0, a1);
+    AddDogSideVelocity_inline(a0, a1);
 }
 
 s32 func_02024f08(struct DogObject *a0, s32 a1, s32 a2) {
     if (func_02024f08_inline(a0, a1)) {
-        func_02024fe0_inline(a0, a2);
+        AddDogSideVelocity_inline(a0, a2);
         return 1;
     }
     return 0;
 }
 
 s32 func_02024e30(struct DogObject *a0, s32 a1, s32 a2) {
-    if (func_02024e30_inline(a0, a1)) {
-        func_02024fe0_inline(a0, a2);
+    if (IsDogAnimUpToFrame_inline(a0, a1)) {
+        AddDogSideVelocity_inline(a0, a2);
         return 1;
     }
     return 0;
@@ -13934,8 +13935,8 @@ s32 func_02024e30(struct DogObject *a0, s32 a1, s32 a2) {
 
 s32 func_02024d30(struct DogObject *a0, s32 a1, s32 a2, s32 a3) {
     if (func_02024f08_inline(a0, a1)) {
-        if (func_02024e30_inline(a0, a2)) {
-            func_02024fe0_inline(a0, a3);
+        if (IsDogAnimUpToFrame_inline(a0, a2)) {
+            AddDogSideVelocity_inline(a0, a3);
             return 1;
         }
     }

@@ -93,7 +93,7 @@ void func_02048b68(struct DogObject *a0) {
     v1 = func_02028114(a0);
     if (func_0202507c(a0, 0xa, 0x14, MUL_FIXED12_ROUNDED_S64(v1, 0x28)) == 0) {
         v2 = func_02028114(a0);
-        func_02025254(a0, 0x15, MUL_FIXED12_ROUNDED_S64(v2, 0x66));
+        AddDogFrontVelocityFromFrame(a0, 0x15, MUL_FIXED12_ROUNDED_S64(v2, 0x66));
     }
     EndDogStateAtAnimEnd_inline(a0);
 }
@@ -102,7 +102,7 @@ void func_02048af8(struct DogObject *a0) {
     s32 v1;
 
     v1 = func_02028114(a0);
-    func_02025254(a0, 0x15, MUL_FIXED12_ROUNDED_S64(v1, 0x66));
+    AddDogFrontVelocityFromFrame(a0, 0x15, MUL_FIXED12_ROUNDED_S64(v1, 0x66));
     EndDogStateAtAnimEnd_inline(a0);
 }
 

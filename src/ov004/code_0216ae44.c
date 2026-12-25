@@ -29,7 +29,7 @@ void func_ov004_0216b3a0(struct DogObject *a0) {
 void func_ov004_0216b36c(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0x12;
     a0->mSwingKind = 1;
-    func_0202674c(a0);
+    SetDogTrotMotion(a0);
     func_02025ba0(a0);
 }
 
@@ -41,7 +41,7 @@ void func_ov004_0216b28c(struct DogObject *a0) {
 
     a0->mNextAnimIds[0] = 0x152;
     a0->mSwingKind = 1;
-    func_02026bfc(a0);
+    StopDogMotionQuick(a0);
     func_02025ad0(a0);
     v1 = data_02159e94->mUnk_7a;
     v3 = v1 < 0 || gItemManager->mItemCount <= v1 ? 0 : gItemManager->mItems[v1];
@@ -58,7 +58,7 @@ void func_ov004_0216b28c(struct DogObject *a0) {
 
 void func_ov004_0216b258(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0x11b;
-    func_02026bfc(a0);
+    StopDogMotionQuick(a0);
     func_02025ba0(a0);
     func_0208dae8(5);
 }
@@ -89,7 +89,7 @@ void func_ov004_0216b1a8(struct DogObject *a0) {
 
 void func_ov004_0216b174(struct DogObject *a0) {
     a0->mNextAnimIds[0] = func_02037fb8(a0);
-    func_02026984(a0);
+    SetDogSpeedClassMotion(a0);
     func_02025ba0(a0);
     a0->mEventValue = 0;
 }

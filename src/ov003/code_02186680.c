@@ -213,7 +213,7 @@ void UpdateDogState353(struct DogObject *dog) {
     BOOL reacted;
 
     frameReached = func_02035450(dog, 7);
-    touchedPoint = func_02026e58(dog);
+    touchedPoint = GetDogTouchedSpot(dog);
     func_ov003_0218a0f0(dog, touchedPoint);
     dog->mCounters.mUnk_1c = 1;
     dog->mCounters.mUnk_1e = 0;
@@ -238,7 +238,7 @@ void UpdateDogState354(struct DogObject *dog) {
     BOOL reacted;
 
     frameReached = func_02035450(dog, 7);
-    touchedPoint = func_02026e58(dog);
+    touchedPoint = GetDogTouchedSpot(dog);
     func_ov003_0218a0f0(dog, touchedPoint);
     dog->mCounters.mUnk_1c = 1;
     dog->mCounters.mUnk_1e = 0;
@@ -263,7 +263,7 @@ void UpdateDogState355(struct DogObject *dog) {
     BOOL reacted;
 
     frameReached = func_02035450(dog, 7);
-    touchedPoint = func_02026e58(dog);
+    touchedPoint = GetDogTouchedSpot(dog);
     func_ov003_0218a0f0(dog, touchedPoint);
     dog->mCounters.mUnk_1c = 1;
     dog->mCounters.mUnk_1e = 0;
@@ -288,7 +288,7 @@ void UpdateDogState356(struct DogObject *dog) {
     BOOL reacted;
 
     frameReached = func_02035450(dog, 7);
-    touchedPoint = func_02026e58(dog);
+    touchedPoint = GetDogTouchedSpot(dog);
     func_ov003_0218a0f0(dog, touchedPoint);
     dog->mCounters.mUnk_1c = 1;
     dog->mCounters.mUnk_1e = 0;
@@ -313,7 +313,7 @@ void UpdateDogState357(struct DogObject *dog) {
     BOOL reacted;
 
     frameReached = func_02035450(dog, 4);
-    touchedPoint = func_02026e58(dog);
+    touchedPoint = GetDogTouchedSpot(dog);
     func_ov003_0218a0f0(dog, touchedPoint);
     dog->mCounters.mUnk_1c = 1;
     dog->mCounters.mUnk_1e = 0;
@@ -338,7 +338,7 @@ void UpdateDogState358(struct DogObject *dog) {
     BOOL reacted;
 
     frameReached = func_02035450(dog, 4);
-    touchedPoint = func_02026e58(dog);
+    touchedPoint = GetDogTouchedSpot(dog);
     func_ov003_0218a0f0(dog, touchedPoint);
     dog->mCounters.mUnk_1c = 1;
     dog->mCounters.mUnk_1e = 0;
@@ -369,7 +369,7 @@ void UpdateDogState359(struct DogObject *dog) {
         }
     }
     func_02022b6c(dog);
-    touchedPoint = func_02026e58(dog);
+    touchedPoint = GetDogTouchedSpot(dog);
     func_ov003_0218a0f0(dog, touchedPoint);
     dog->mCounters.mUnk_1c = 1;
     dog->mCounters.mUnk_1e = 0;
@@ -400,7 +400,7 @@ void UpdateDogState360(struct DogObject *dog) {
         }
     }
     func_02022b6c(dog);
-    touchedPoint = func_02026e58(dog);
+    touchedPoint = GetDogTouchedSpot(dog);
     func_ov003_0218a0f0(dog, touchedPoint);
     dog->mCounters.mUnk_1c = 1;
     dog->mCounters.mUnk_1e = 0;

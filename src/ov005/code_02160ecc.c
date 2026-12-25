@@ -240,7 +240,7 @@ void GetBathEmitterPoint(void *dog, s32 emitterPoint, Vec3 *outPos) {
     switch (emitterPoint) {
         case 0:
             dogSize = func_02028120(dog);
-            func_020271a8(dog, &boneMtx0, 0xb);
+            GetDogJointWorldMtx(dog, &boneMtx0, 0xb);
             SetVec3_inline(outPos, boneMtx0.mRows[3].x, boneMtx0.mRows[3].y, boneMtx0.mRows[3].z);
             boneAxis0.x = boneMtx0.mRows[0].x;
             boneAxis0.y = boneMtx0.mRows[0].y;
@@ -249,7 +249,7 @@ void GetBathEmitterPoint(void *dog, s32 emitterPoint, Vec3 *outPos) {
             return;
         case 1:
             dogSize = func_02028120(dog);
-            func_020271a8(dog, &boneMtx1, 0xb);
+            GetDogJointWorldMtx(dog, &boneMtx1, 0xb);
             SetVec3_inline(outPos, boneMtx1.mRows[3].x, boneMtx1.mRows[3].y, boneMtx1.mRows[3].z);
             boneAxis1.x = boneMtx1.mRows[0].x;
             boneAxis1.y = boneMtx1.mRows[0].y;
@@ -258,7 +258,7 @@ void GetBathEmitterPoint(void *dog, s32 emitterPoint, Vec3 *outPos) {
             return;
         case 2:
             dogSize = func_02028120(dog);
-            func_0202755c(dog, &headMtx2);
+            GetDogModelMtx(dog, &headMtx2);
             sideAxis2.x = headMtx2.mRows[0].x;
             sideAxis2.y = headMtx2.mRows[0].y;
             sideAxis2.z = headMtx2.mRows[0].z;
@@ -275,7 +275,7 @@ void GetBathEmitterPoint(void *dog, s32 emitterPoint, Vec3 *outPos) {
             return;
         case 3:
             dogSize = func_02028120(dog);
-            func_0202755c(dog, &headMtx3);
+            GetDogModelMtx(dog, &headMtx3);
             sideAxis3.x = headMtx3.mRows[0].x;
             sideAxis3.y = headMtx3.mRows[0].y;
             sideAxis3.z = headMtx3.mRows[0].z;
@@ -292,7 +292,7 @@ void GetBathEmitterPoint(void *dog, s32 emitterPoint, Vec3 *outPos) {
             return;
         case 4:
             dogSize = func_02028120(dog);
-            func_0202755c(dog, &headMtx4);
+            GetDogModelMtx(dog, &headMtx4);
             headAxis4.x = headMtx4.mRows[1].x;
             headAxis4.y = headMtx4.mRows[1].y;
             headAxis4.z = headMtx4.mRows[1].z;
@@ -301,7 +301,7 @@ void GetBathEmitterPoint(void *dog, s32 emitterPoint, Vec3 *outPos) {
             return;
         case 5:
             dogSize = func_02028120(dog);
-            func_0202755c(dog, &headMtx5);
+            GetDogModelMtx(dog, &headMtx5);
             headAxis5.x = headMtx5.mRows[1].x;
             headAxis5.y = headMtx5.mRows[1].y;
             headAxis5.z = headMtx5.mRows[1].z;
@@ -310,7 +310,7 @@ void GetBathEmitterPoint(void *dog, s32 emitterPoint, Vec3 *outPos) {
             return;
         case 6:
             dogSize = func_02028120(dog);
-            func_0202755c(dog, &headMtx6);
+            GetDogModelMtx(dog, &headMtx6);
             func_020275e0(dog, &offset);
             headMtx6.mRows[3].x = offset.x;
             headMtx6.mRows[3].y = offset.y;
@@ -353,7 +353,7 @@ void GetBathPart5Sphere(void *dog, Vec3 *outPos, s32 *outRadius) {
     Vec3 frontAxis;
 
     dogSize = func_02028120(dog);
-    func_0202755c(dog, &dogMtx);
+    GetDogModelMtx(dog, &dogMtx);
     rowXy = dogMtx.mRows[0].y;
     sideAxis.x = dogMtx.mRows[0].x;
     rowXz = dogMtx.mRows[0].z;
@@ -416,7 +416,7 @@ void GetBathPart6Sphere(void *dog, Vec3 *outPos, s32 *outRadius) {
     Vec3 frontAxis;
 
     dogSize = func_02028120(dog);
-    func_0202755c(dog, &dogMtx);
+    GetDogModelMtx(dog, &dogMtx);
     rowXy = dogMtx.mRows[0].y;
     sideAxis.x = dogMtx.mRows[0].x;
     rowXz = dogMtx.mRows[0].z;
@@ -495,7 +495,7 @@ void GetBathPartSphere(void *dog, s32 part, Vec3 *outPos, s32 *outRadius) {
             return;
         case 2:
             dogSize = func_02028120(dog);
-            func_0202755c(dog, &headMtx);
+            GetDogModelMtx(dog, &headMtx);
             frontY = headMtx.mRows[2].y;
             frontAxis.x = headMtx.mRows[2].x;
             frontZ = headMtx.mRows[2].z;
@@ -507,13 +507,13 @@ void GetBathPartSphere(void *dog, s32 part, Vec3 *outPos, s32 *outRadius) {
             *outRadius = MUL_FIXED12_ROUNDED(gBathPart2RadiusScale, func_02028120(dog));
             return;
         case 3:
-            func_020271a8(dog, &boneMtx3, 3);
+            GetDogJointWorldMtx(dog, &boneMtx3, 3);
             startY = boneMtx3.mRows[3].y;
             startZ = boneMtx3.mRows[3].z;
             bonePos3.x = boneMtx3.mRows[3].x;
             bonePos3.y = startY;
             bonePos3.z = startZ;
-            func_020271a8(dog, &boneMtx4, 4);
+            GetDogJointWorldMtx(dog, &boneMtx4, 4);
             endY = boneMtx4.mRows[3].y;
             endZ = boneMtx4.mRows[3].z;
             bonePos4.x = boneMtx4.mRows[3].x;
@@ -524,13 +524,13 @@ void GetBathPartSphere(void *dog, s32 part, Vec3 *outPos, s32 *outRadius) {
             *outRadius = MUL_FIXED12_ROUNDED(gBathPart3RadiusScale, func_02028120(dog));
             return;
         case 4:
-            func_020271a8(dog, &boneMtx7, 7);
+            GetDogJointWorldMtx(dog, &boneMtx7, 7);
             startY4 = boneMtx7.mRows[3].y;
             startZ4 = boneMtx7.mRows[3].z;
             bonePos7.x = boneMtx7.mRows[3].x;
             bonePos7.y = startY4;
             bonePos7.z = startZ4;
-            func_020271a8(dog, &boneMtx8, 8);
+            GetDogJointWorldMtx(dog, &boneMtx8, 8);
             endY4 = boneMtx8.mRows[3].y;
             endZ4 = boneMtx8.mRows[3].z;
             bonePos8.x = boneMtx8.mRows[3].x;
@@ -548,9 +548,9 @@ void GetBathPartSphere(void *dog, s32 part, Vec3 *outPos, s32 *outRadius) {
             return;
         case 7:
             if (func_02027418(dog) == 2) {
-                func_020271a8(dog, &tailMtx, 0x1c);
+                GetDogJointWorldMtx(dog, &tailMtx, 0x1c);
             } else {
-                func_020271a8(dog, &tailMtx, 0x1b);
+                GetDogJointWorldMtx(dog, &tailMtx, 0x1b);
             }
             posZ = tailMtx.mRows[3].z;
             posY = tailMtx.mRows[3].y;
@@ -710,7 +710,7 @@ void UpdateBathEmitter42(struct Unk02081174 *emitter) {
 
     dog = func_01ffdb08(gBathEmitters->mDogIndex);
     GetBathEmitterPoint(dog, 6, &basePos);
-    func_0202755c(dog, &dogMtx);
+    GetDogModelMtx(dog, &dogMtx);
     axisY = dogMtx.mRows[2].y;
     frontAxis.x = dogMtx.mRows[2].x;
     axisZ = dogMtx.mRows[2].z;
@@ -749,7 +749,7 @@ void UpdateBathEmitter43Part1(struct Unk02081174 *emitter) {
 
     dog = func_01ffdb08(gBathEmitters->mDogIndex);
     GetBathEmitterPoint(dog, 6, &basePos);
-    func_0202755c(dog, &dogMtx);
+    GetDogModelMtx(dog, &dogMtx);
     axisY = dogMtx.mRows[2].y;
     frontAxis.x = dogMtx.mRows[2].x;
     axisZ = dogMtx.mRows[2].z;
@@ -790,7 +790,7 @@ void UpdateBathEmitter43Part2(struct Unk02081174 *emitter) {
 
     dog = func_01ffdb08(gBathEmitters->mDogIndex);
     GetBathEmitterPoint(dog, 6, &basePos);
-    func_0202755c(dog, &dogMtx);
+    GetDogModelMtx(dog, &dogMtx);
     axisY = dogMtx.mRows[2].y;
     frontAxis.mAxis.x = dogMtx.mRows[2].x;
     axisZ = dogMtx.mRows[2].z;

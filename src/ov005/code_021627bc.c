@@ -264,7 +264,7 @@ void func_ov005_02162a24(s32 a0, s32 a1) {
         v3 += gBath->mUnk_30[v2];
     }
     gBath->mUnk_30[1] += (s16) (gBath->mUnk_2c - v3);
-    if ((a1 == 0x3c && func_020273e0(v1) == 0) || (a1 == 0x3d && func_020273e0(v1) == 1)) {
+    if ((a1 == 0x3c && GetDogBrushType(v1) == 0) || (a1 == 0x3d && GetDogBrushType(v1) == 1)) {
         gBath->mUnk_2e = 0x251c;
     } else {
         gBath->mUnk_2e = 0x2134;

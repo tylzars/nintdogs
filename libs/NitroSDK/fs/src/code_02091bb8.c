@@ -192,7 +192,7 @@ void func_02091d1c(s32 a0, s32 a1, s32 a2) {
     }
     for (v5 = 0; v5 < 3; v5++) {
         v7 = func_01ffdb08(v5);
-        if (v7 != 0 && func_02027530(v7)->mUnk_26 < 5) {
+        if (v7 != 0 && GetDogSoundEmitter(v7)->mUnk_26 < 5) {
             v6 = a0 + 0xcu;
             if (a2 != 0) {
                 func_02028ec4(v7, v6, a1);

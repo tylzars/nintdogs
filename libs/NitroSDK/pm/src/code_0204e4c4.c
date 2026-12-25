@@ -56,7 +56,7 @@ s32 func_0204e704(struct DogObject *a0, struct DogObject *a1) {
     func_02035fcc(a0, (s16) (s32) a1->mDogIndex);
     func_0203e5e8(a0, 0x26f);
     func_02035fcc(a1, (s16) (s32) a0->mDogIndex);
-    func_0202706c(a1, 0x18);
+    RequestDogEvent(a1, 0x18);
     return 1;
 }
 
@@ -112,7 +112,7 @@ s32 func_0204e4c4(struct DogObject *a0, s32 a1) {
                 return func_0204e4c4_inline2(a0, v2);
             case -1:
                 func_02035fcc(v2, (s16) (s32) a0->mDogIndex);
-                func_0202706c(v2, 0x11);
+                RequestDogEvent(v2, 0x11);
                 return 1;
             default:
                 return 0;

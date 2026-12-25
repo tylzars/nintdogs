@@ -164,7 +164,7 @@ void func_0204dd00(struct DogObject *a0, void *a1, s32 a2, s32 a3, s32 a4) {
         }
         func_0203e5ac(a0, 0, 0x12);
         func_0203e5ac(a0, 1, 0);
-        func_0202674c(a0);
+        SetDogTrotMotion(a0);
         a0->mLookMode = 7;
         a0->mStep = 0;
     } else {

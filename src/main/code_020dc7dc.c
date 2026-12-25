@@ -306,7 +306,7 @@ void func_020de73c(struct Unk0203b934_108 *control) {
     }
     for (j = 0; j < 3; j++) {
         dog = func_01ffdb08(j);
-        if (dog != NULL && func_02026ff0(dog) != 0) {
+        if (dog != NULL && DoesDogTargetOrHoldItem(dog) != 0) {
             control->mUnk_24 = 2;
             return;
         }
@@ -713,22 +713,22 @@ void UpdateFieldControl(struct Unk0203b934_108 *control) {
             }
             switch (control->mUnk_cc) {
                 case 1:
-                    AddScaledVec3(-func_02027528(frontDogs[0]), &side, &frontPoint, &control->mUnk_d0[0]);
-                    AddScaledVec3(func_02027528(frontDogs[1]), &side, &frontPoint, &control->mUnk_d0[1]);
+                    AddScaledVec3(-GetDogCollisionRadius(frontDogs[0]), &side, &frontPoint, &control->mUnk_d0[0]);
+                    AddScaledVec3(GetDogCollisionRadius(frontDogs[1]), &side, &frontPoint, &control->mUnk_d0[1]);
                     break;
                 case 2: {
                     struct DogObject *middleDog = frontDogs[1];
 
-                    AddScaledVec3(-(func_02027528(frontDogs[0]) + func_02027528(middleDog)), &side, &frontPoint,
-                                  &control->mUnk_d0[0]);
-                    AddScaledVec3(func_02027528(frontDogs[2]) + func_02027528(middleDog), &side, &frontPoint,
-                                  &control->mUnk_d0[2]);
+                    AddScaledVec3(-(GetDogCollisionRadius(frontDogs[0]) + GetDogCollisionRadius(middleDog)), &side,
+                                  &frontPoint, &control->mUnk_d0[0]);
+                    AddScaledVec3(GetDogCollisionRadius(frontDogs[2]) + GetDogCollisionRadius(middleDog), &side,
+                                  &frontPoint, &control->mUnk_d0[2]);
                     break;
                 }
             }
-            AddScaledVec3(-func_02027528(frontDogs[0]), &side, &control->mUnk_d0[0], &leftOver);
-            AddScaledVec3(func_02027528(frontDogs[control->mUnk_cc]), &side, &control->mUnk_d0[control->mUnk_cc],
-                          &rightOver);
+            AddScaledVec3(-GetDogCollisionRadius(frontDogs[0]), &side, &control->mUnk_d0[0], &leftOver);
+            AddScaledVec3(GetDogCollisionRadius(frontDogs[control->mUnk_cc]), &side,
+                          &control->mUnk_d0[control->mUnk_cc], &rightOver);
             leftOver.x -= leftLimit.x;
             leftOver.z -= leftLimit.z;
             rightOver.x -= rightLimit.x;

@@ -20,7 +20,7 @@ void func_ov003_021656a4(struct DogObject *a0) {
     a0->mNextAnimIds[0] = func_02037fb8(a0);
     a0->mLookMode = 5;
     a0->mSwingKind = 1;
-    func_02026984(a0);
+    SetDogSpeedClassMotion(a0);
     func_02025538(a0);
     func_020285d8(a0, &a0->mMoveTargetPos, 0);
     v1 = a0->mMoveTargetPos.z;

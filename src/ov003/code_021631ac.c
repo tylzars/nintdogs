@@ -45,7 +45,7 @@ void func_ov003_021637a4(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0x13;
     a0->mLookMode = 5;
     a0->mSwingKind = 9;
-    func_02026a9c(a0);
+    SetDogRunAMotion(a0);
     func_02025538(a0);
     func_02033e78(a0);
     func_ov003_0216bea0(a0);

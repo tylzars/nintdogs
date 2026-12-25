@@ -625,7 +625,7 @@ s32 func_0208f8d0(s32 a0, s32 a1, s32 a2) {
                     for (i = 0; i < 3; i++) {
                         v5 = func_01ffdb08(i);
                         if (v5) {
-                            v4 = &func_02027530(v5)->mUnk_44;
+                            v4 = &GetDogSoundEmitter(v5)->mUnk_44;
                             break;
                         }
                     }

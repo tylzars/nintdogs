@@ -58,7 +58,7 @@ BOOL UpdateDogPoseTouchState(struct DogObject *dog, s32 pose, s32 setState) {
             }
         }
     }
-    if (func_02026e58(dog) != 0) {
+    if (GetDogTouchedSpot(dog) != 0) {
         dog->mCounters.mUnk_1c = 0;
     } else {
         dog->mCounters.mUnk_1c++;

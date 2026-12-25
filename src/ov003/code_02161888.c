@@ -16,7 +16,7 @@
 
 void func_ov003_021620c8(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 8;
-    func_02026c14(a0);
+    StopDogMotion(a0);
     func_02025538(a0);
 }
 
@@ -25,7 +25,7 @@ void func_ov003_02162008(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0;
     a0->mNextAnimIds[1] = 7;
     a0->mWinkKind = 4;
-    func_02026c14(a0);
+    StopDogMotion(a0);
     func_02025538(a0);
     func_0202d6e0(a0, data_02139dd0.mUnk_00);
     func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0xf, data_02138510[a0->mDogIndex]);
@@ -39,7 +39,7 @@ void func_ov003_02161f48(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0x27;
     a0->mNextAnimIds[1] = 7;
     a0->mWinkKind = 4;
-    func_02026c14(a0);
+    StopDogMotion(a0);
     func_02025a74(a0);
     func_0202d6e0(a0, data_02139dd0.mUnk_04);
     func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0xf, data_02138510[a0->mDogIndex]);
@@ -53,7 +53,7 @@ void func_ov003_02161e88(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0x28;
     a0->mNextAnimIds[1] = 7;
     a0->mWinkKind = 4;
-    func_02026c14(a0);
+    StopDogMotion(a0);
     func_02025a74(a0);
     func_0202d6e0(a0, data_02139dd0.mUnk_08);
     func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0xf, data_02138510[a0->mDogIndex]);
@@ -67,7 +67,7 @@ void func_ov003_02161dc8(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0x29;
     a0->mNextAnimIds[1] = 7;
     a0->mWinkKind = 4;
-    func_02026c14(a0);
+    StopDogMotion(a0);
     func_02025a74(a0);
     func_0202d6e0(a0, data_02139dd0.mUnk_0c);
     func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0xf, data_02138510[a0->mDogIndex]);
@@ -81,7 +81,7 @@ void func_ov003_02161d08(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0x4c;
     a0->mNextAnimIds[1] = 7;
     a0->mWinkKind = 4;
-    func_02026c14(a0);
+    StopDogMotion(a0);
     func_02025538(a0);
     func_0202d6e0(a0, data_02139dd0.mUnk_10);
     func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0xf, data_02138510[a0->mDogIndex]);
@@ -95,7 +95,7 @@ void func_ov003_02161c48(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0x4d;
     a0->mNextAnimIds[1] = 7;
     a0->mWinkKind = 4;
-    func_02026c14(a0);
+    StopDogMotion(a0);
     func_02025538(a0);
     func_0202d6e0(a0, data_02139dd0.mUnk_14);
     func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0xf, data_02138510[a0->mDogIndex]);
@@ -109,7 +109,7 @@ void func_ov003_02161b88(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0x4e;
     a0->mNextAnimIds[1] = 7;
     a0->mWinkKind = 4;
-    func_02026c14(a0);
+    StopDogMotion(a0);
     func_02025538(a0);
     func_0202d6e0(a0, data_02139dd0.mUnk_18);
     func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0xf, data_02138510[a0->mDogIndex]);
@@ -123,7 +123,7 @@ void func_ov003_02161ac8(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0x68;
     a0->mNextAnimIds[1] = 7;
     a0->mWinkKind = 4;
-    func_02026c14(a0);
+    StopDogMotion(a0);
     func_02025538(a0);
     func_0202d6e0(a0, data_02139dd0.mUnk_1c);
     func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0xf, data_02138510[a0->mDogIndex]);
@@ -137,7 +137,7 @@ void func_ov003_02161a08(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0x69;
     a0->mNextAnimIds[1] = 7;
     a0->mWinkKind = 4;
-    func_02026c14(a0);
+    StopDogMotion(a0);
     func_02025538(a0);
     func_0202d6e0(a0, data_02139dd0.mUnk_20);
     func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0xf, data_02138510[a0->mDogIndex]);
@@ -151,7 +151,7 @@ void func_ov003_02161948(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0x6a;
     a0->mNextAnimIds[1] = 7;
     a0->mWinkKind = 4;
-    func_02026c14(a0);
+    StopDogMotion(a0);
     func_02025538(a0);
     func_0202d6e0(a0, data_02139dd0.mUnk_24);
     func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0xf, data_02138510[a0->mDogIndex]);
@@ -165,7 +165,7 @@ void func_ov003_02161888(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0x6b;
     a0->mNextAnimIds[1] = 7;
     a0->mWinkKind = 4;
-    func_02026c14(a0);
+    StopDogMotion(a0);
     func_02025538(a0);
     func_0202d6e0(a0, data_02139dd0.mUnk_28);
     func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0xf, data_02138510[a0->mDogIndex]);

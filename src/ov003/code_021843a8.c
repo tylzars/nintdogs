@@ -323,7 +323,7 @@ void func_ov003_021845e4(struct DogObject *a0) {
     s32 v2;
 
     v1 = func_02035264(a0, 1);
-    v2 = func_02026e58(a0);
+    v2 = GetDogTouchedSpot(a0);
     func_ov003_0218a0f0(a0, v2);
     a0->mCounters.mUnk_1c = 1;
     if (v2 != 0) {
@@ -345,7 +345,7 @@ void func_ov003_02184570(struct DogObject *a0) {
     s32 v2;
 
     v1 = func_02035264(a0, 1);
-    v2 = func_02026e58(a0);
+    v2 = GetDogTouchedSpot(a0);
     func_ov003_0218a0f0(a0, v2);
     a0->mCounters.mUnk_1c = 1;
     if (v2 != 0) {
@@ -367,7 +367,7 @@ void func_ov003_021844fc(struct DogObject *a0) {
     s32 v2;
 
     v1 = func_02035264(a0, 1);
-    v2 = func_02026e58(a0);
+    v2 = GetDogTouchedSpot(a0);
     func_ov003_0218a0f0(a0, v2);
     a0->mCounters.mUnk_1c = 1;
     if (v2 != 0) {
@@ -389,7 +389,7 @@ void func_ov003_0218448c(struct DogObject *a0) {
     s32 v2;
 
     v1 = func_0203535c(a0);
-    v2 = func_02026e58(a0);
+    v2 = GetDogTouchedSpot(a0);
     func_ov003_0218a0f0(a0, v2);
     a0->mCounters.mUnk_1c = 1;
     if (v2 != 0) {
@@ -411,7 +411,7 @@ void func_ov003_02184418(struct DogObject *a0) {
     s32 v2;
 
     v1 = func_02035264(a0, 1);
-    v2 = func_02026e58(a0);
+    v2 = GetDogTouchedSpot(a0);
     func_ov003_0218a0f0(a0, v2);
     a0->mCounters.mUnk_1c = 1;
     if (v2 != 0) {
@@ -433,7 +433,7 @@ void func_ov003_021843a8(struct DogObject *a0) {
     s32 v2;
 
     v1 = func_0203535c(a0);
-    v2 = func_02026e58(a0);
+    v2 = GetDogTouchedSpot(a0);
     func_ov003_0218a0f0(a0, v2);
     a0->mCounters.mUnk_1c = 1;
     if (v2 != 0) {

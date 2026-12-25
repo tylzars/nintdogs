@@ -208,7 +208,7 @@ void CollideAgilityHurdleB(struct AgilityObstacle *obstacle) {
                 }
             }
             if (isHit != 0) {
-                func_02027540(dog, &dogVelocity.mVelocity);
+                GetDogVelocity(dog, &dogVelocity.mVelocity);
                 VEC_Add(&hurdle->mBarOffsets[barIndex], &push, &hurdle->mBarOffsets[barIndex]);
                 hurdle->mBarVelocities[barIndex].x = dogVelocity.mVelocity.x >> 1;
                 hurdle->mBarVelocities[barIndex].y = dogVelocity.mVelocity.y >> 1;

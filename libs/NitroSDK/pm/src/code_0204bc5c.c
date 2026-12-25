@@ -251,7 +251,7 @@ void func_0204c0a8(struct DogObject *a0, struct DogObject *a1, s32 a2) {
     func_0204dd00(a0, a1, a2, v1, v2);
     if (a1 && a0->mStateFrames == 0x1e) {
         func_02035fcc(a1, (s16) (s32) a0->mDogIndex);
-        func_0202706c(a1, 8);
+        RequestDogEvent(a1, 8);
     }
     func_020358c8(a0);
     if (TryEndDogPairState_inline(a0, a1) != 0) {
@@ -303,7 +303,7 @@ void func_0204bec0(struct DogObject *a0) {
         case 0x17e:
             if (func_0203535c(a0) != 0) {
                 func_0203e5ac(a0, 0, 0x17f);
-                func_02026c14(a0);
+                StopDogMotion(a0);
             }
             break;
     }
@@ -385,7 +385,7 @@ void func_0204bc5c(struct DogObject *a0) {
             func_02035fcc(a0, (s16) (s32) v3->mDogIndex);
             func_0203e5e8(a0, 0x273);
             func_02035fcc(v3, (s16) (s32) a0->mDogIndex);
-            func_0202706c(v3, 0x16);
+            RequestDogEvent(v3, 0x16);
             return;
     }
 }

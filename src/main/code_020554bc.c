@@ -256,7 +256,7 @@ s32 func_020554bc(struct DogObject *a0, struct DogObject *a1) {
                             func_02035fcc(a0, (s16) (s32) a1->mDogIndex);
                             func_0203e5e8(a0, 0x26e);
                             func_02035fcc(a1, (s16) (s32) a0->mDogIndex);
-                            func_0202706c(a1, 0x17);
+                            RequestDogEvent(a1, 0x17);
                             return 1;
                         case 0x100:
                             if ((GetDogPairActionMask() & 0x100) == 0) {
@@ -269,7 +269,7 @@ s32 func_020554bc(struct DogObject *a0, struct DogObject *a1) {
                             func_02035fcc(a0, (s16) (s32) a1->mDogIndex);
                             func_0203e5e8(a0, 0x26f);
                             func_02035fcc(a1, (s16) (s32) a0->mDogIndex);
-                            func_0202706c(a1, 0x18);
+                            RequestDogEvent(a1, 0x18);
                             return 1;
                         case 0x200:
                             if (!a1) {

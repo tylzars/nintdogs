@@ -9,7 +9,7 @@
 void func_ov003_0216bc10(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0x11;
     a0->mLookMode = 5;
-    func_020266e8(a0);
+    SetDogWalkMotion(a0);
     func_02025594(a0);
     AddScaledVec3(0xfffff4ca, &a0->mSideAxis, &a0->mPos, &a0->mMoveTargetPos);
     AddScaledVec3(0x701c, &a0->mSideAxis, &a0->mPos, &a0->mFaceTargetPos);
@@ -21,7 +21,7 @@ void func_ov003_0216bc10(struct DogObject *a0) {
 void func_ov003_0216bb70(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0x11;
     a0->mLookMode = 5;
-    func_020266e8(a0);
+    SetDogWalkMotion(a0);
     func_02025594(a0);
     AddScaledVec3(0xb36, &a0->mSideAxis, &a0->mPos, &a0->mMoveTargetPos);
     AddScaledVec3(0xffff8fe4, &a0->mSideAxis, &a0->mPos, &a0->mFaceTargetPos);

@@ -111,7 +111,7 @@ void UpdateDogState1262(struct DogObject *dog) {
                         if ((stamina < 5000 && stamina + 4000 < PickRandomBelow_inline(10000)) ||
                             (stamina >= 5000 && stamina + 45000 < PickRandomBelow_inline(50000))) {
                             func_0203e5ac(dog, 0, 8);
-                            func_02026c14(dog);
+                            StopDogMotion(dog);
                             dog->mStateValue2 = 2;
                         }
                     }
@@ -168,7 +168,7 @@ void UpdateDogState1262(struct DogObject *dog) {
                         point = GetAgilityBarBPathPoint(path, obstacle, i);
                         if (IsTouchHeldNear(gDogFieldControl, point, 0x24000) != 0) {
                             func_0203e5ac(dog, 0, 0x11);
-                            func_020266e8(dog);
+                            SetDogWalkMotion(dog);
                             dog->mStateValue2 = 0;
                             break;
                         }

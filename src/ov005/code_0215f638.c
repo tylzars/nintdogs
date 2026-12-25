@@ -59,7 +59,7 @@ void UpdateBathEmitter55(struct Unk02081174 *emitter) {
 
     dog = func_01ffdb08(gBathEmitters->mDogIndex);
     func_020275e0(dog, &center);
-    func_0202755c(dog, &dogMtx);
+    GetDogModelMtx(dog, &dogMtx);
     axisY = dogMtx.mRows[2].y;
     axis.x = dogMtx.mRows[2].x;
     axisZ = dogMtx.mRows[2].z;
@@ -89,7 +89,7 @@ void UpdateBathEmitter56And57(struct Unk02081174 *emitter) {
 
     dog = func_01ffdb08(gBathEmitters->mDogIndex);
     GetBathEmitterPoint(dog, 6, &center);
-    func_0202755c(dog, &dogMtx);
+    GetDogModelMtx(dog, &dogMtx);
     axisY = dogMtx.mRows[2].y;
     axis.x = dogMtx.mRows[2].x;
     axisZ = dogMtx.mRows[2].z;

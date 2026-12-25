@@ -38,7 +38,7 @@ void UpdateBathEmitter44(struct Unk02081174 *emitter) {
     MtxFx43 jointMtx;
 
     dog = func_01ffdb08(gBathEmitters->mDogIndex);
-    func_020271a8(dog, &jointMtx, 0x1b);
+    GetDogJointWorldMtx(dog, &jointMtx, 0x1b);
     y = jointMtx.mRows[3].y;
     x = jointMtx.mRows[3].x;
     z = jointMtx.mRows[3].z;
@@ -58,9 +58,9 @@ void UpdateBathEmitter45(struct Unk02081174 *emitter) {
 
     dog = func_01ffdb08(gBathEmitters->mDogIndex);
     if (func_02027418(dog) == 2) {
-        func_020271a8(dog, &jointMtx, 0x1c);
+        GetDogJointWorldMtx(dog, &jointMtx, 0x1c);
     } else {
-        func_020271a8(dog, &jointMtx, 0x1b);
+        GetDogJointWorldMtx(dog, &jointMtx, 0x1b);
     }
     y = jointMtx.mRows[3].y;
     x = jointMtx.mRows[3].x;
@@ -80,9 +80,9 @@ void UpdateBathEmitter22(struct Unk02081174 *emitter) {
 
     dog = func_01ffdb08(gBathEmitters->mDogIndex);
     if (gBathEmitters->mFacesLeft != 0) {
-        func_020271a8(dog, &jointMtx, 2);
+        GetDogJointWorldMtx(dog, &jointMtx, 2);
     } else {
-        func_020271a8(dog, &jointMtx, 6);
+        GetDogJointWorldMtx(dog, &jointMtx, 6);
     }
     z = jointMtx.mRows[3].z;
     y = jointMtx.mRows[3].y;
@@ -104,9 +104,9 @@ void UpdateBathEmitter23(struct Unk02081174 *emitter) {
 
     dog = func_01ffdb08(gBathEmitters->mDogIndex);
     if (gBathEmitters->mFacesLeft != 0) {
-        func_020271a8(dog, &jointMtx, 3);
+        GetDogJointWorldMtx(dog, &jointMtx, 3);
     } else {
-        func_020271a8(dog, &jointMtx, 7);
+        GetDogJointWorldMtx(dog, &jointMtx, 7);
     }
     y = jointMtx.mRows[3].y;
     x = jointMtx.mRows[3].x;
@@ -127,9 +127,9 @@ void UpdateBathEmitter24(struct Unk02081174 *emitter) {
 
     dog = func_01ffdb08(gBathEmitters->mDogIndex);
     if (gBathEmitters->mFacesLeft != 0) {
-        func_020271a8(dog, &jointMtx, 4);
+        GetDogJointWorldMtx(dog, &jointMtx, 4);
     } else {
-        func_020271a8(dog, &jointMtx, 8);
+        GetDogJointWorldMtx(dog, &jointMtx, 8);
     }
     y = jointMtx.mRows[3].y;
     x = jointMtx.mRows[3].x;

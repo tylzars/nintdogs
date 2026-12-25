@@ -69,7 +69,7 @@ static inline void func_0210de64_inline3(struct ItemObject *a0, struct BubbleWor
             v1 = func_01ffdb08(i);
             if (v1 != 0 && func_020b1f88(v1, &a0->mMotion.mPos, v3, v4) != 0) {
                 BurstBubble(a0);
-                func_0202706c(v1, 3);
+                RequestDogEvent(v1, 3);
                 return;
             }
         }

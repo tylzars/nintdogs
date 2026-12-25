@@ -27,7 +27,7 @@ static inline void func_020920d4_inline2(s32 a0) {
     for (v1 = 0; v1 < 3; v1++) {
         v2 = func_01ffdb08(v1);
         if (v2 != 0) {
-            func_0202706c(v2, a0);
+            RequestDogEvent(v2, a0);
         }
     }
 }
@@ -41,8 +41,8 @@ static inline void func_020920d4_inline3(void) {
     for (v1 = 0; v1 < 3; v1++) {
         v2 = func_01ffdb08(v1);
         if (v2 != 0) {
-            func_0202706c(v2, 4);
-            func_020274a8(v2, &b0);
+            RequestDogEvent(v2, 4);
+            SetDogEventPos(v2, &b0);
         }
     }
 }
@@ -78,7 +78,7 @@ static inline void func_020920d4_inline6(s32 a0) {
 
     for (v1 = 0; v1 < 3; v1++) {
         v2 = func_01ffdb08(v1);
-        if (v2 != 0 && func_02027530(v2)->mUnk_26 < 5) {
+        if (v2 != 0 && GetDogSoundEmitter(v2)->mUnk_26 < 5) {
             func_0202801c(v2, a0, 1);
         }
     }

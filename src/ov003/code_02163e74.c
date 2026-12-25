@@ -85,7 +85,7 @@ void func_ov003_02164208(struct DogObject *a0) {
 void func_ov003_021641d4(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0x12;
     a0->mLookMode = 5;
-    func_0202674c(a0);
+    SetDogTrotMotion(a0);
     func_020255f0(a0);
 }
 

@@ -1232,7 +1232,7 @@ void UpdateDogState600(struct DogObject *dog) {
     s32 handled;
 
     scale = func_02028114(dog);
-    func_02025254(dog, 9, MUL_FIXED12_ROUNDED(scale, 0x200));
+    AddDogFrontVelocityFromFrame(dog, 9, MUL_FIXED12_ROUNDED(scale, 0x200));
     atAnimEnd = func_0203535c(dog);
     otherDog = func_020361f0(dog);
     if (otherDog != NULL) {
@@ -1685,7 +1685,7 @@ void UpdateDogState612(struct DogObject *dog) {
     s32 scale;
 
     scale = func_02028114(dog);
-    func_02025254(dog, 9, MUL_FIXED12_ROUNDED(scale, 0x200));
+    AddDogFrontVelocityFromFrame(dog, 9, MUL_FIXED12_ROUNDED(scale, 0x200));
     dog->mNextAnimIds[0] = dog->mBaseAnimId;
     if (func_0203535c(dog) == 0) {
         return;
@@ -1955,8 +1955,8 @@ void UpdateDogState1035(struct DogObject *dog) {
 void UpdateDogState1040(struct DogObject *dog) {
     func_02022b6c(dog);
     if (dog->mStateFrames > 1 && dog->mStep == 0 && dog->mPos.y == 0) {
-        func_0208a56c(func_02027530(dog), 0x44);
-        func_0208a56c(func_02027530(dog), 0x43);
+        func_0208a56c(GetDogSoundEmitter(dog), 0x44);
+        func_0208a56c(GetDogSoundEmitter(dog), 0x43);
         dog->mStep = 1;
     }
     if (dog->mStateFrames <= 0x3c) {
@@ -1971,8 +1971,8 @@ void UpdateDogState1040(struct DogObject *dog) {
 void UpdateDogState1041(struct DogObject *dog) {
     func_02022b6c(dog);
     if (dog->mStateFrames > 1 && dog->mStep == 0 && dog->mPos.y == 0) {
-        func_0208a56c(func_02027530(dog), 0x44);
-        func_0208a56c(func_02027530(dog), 0x43);
+        func_0208a56c(GetDogSoundEmitter(dog), 0x44);
+        func_0208a56c(GetDogSoundEmitter(dog), 0x43);
         dog->mStep = 1;
     }
     if (dog->mStateFrames <= 0x3c) {
@@ -2153,7 +2153,7 @@ void func_0200d550(struct DogObject *a0) {
     v1 = func_02037130(a0, 0x300);
     if (v1 < func_02028114(a0) * 9) {
         func_0203e5ac(a0, 0, 0x90);
-        func_02026568(a0);
+        SetDogBackRunMotion(a0);
         a0->mLookMode = 2;
     } else {
         func_0203e5ac(a0, 0, 0x111);
@@ -2396,8 +2396,8 @@ static inline void func_0200cdd4_inline(struct DogObject *a0) {
         if (func_0203278c(a0, v1) != 0) {
             v2 = func_01ffdb08(v1);
             if (v2 != 0) {
-                func_0202706c(v2, 5);
-                func_02027484(v2, &a0->mPos);
+                RequestDogEvent(v2, 5);
+                SetDogEventPos2(v2, &a0->mPos);
             }
         }
     }

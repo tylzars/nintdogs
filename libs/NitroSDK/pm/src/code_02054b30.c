@@ -111,11 +111,11 @@ s32 func_02054eac(struct DogObject *a0) {
                     case 1:
                     case 2:
                         func_02035fcc(v1, (s16) (s32) a0->mDogIndex);
-                        func_0202706c(v1, 0x19);
+                        RequestDogEvent(v1, 0x19);
                         break;
                     case 0:
                         func_02035fcc(v1, (s16) (s32) a0->mDogIndex);
-                        func_0202706c(v1, 0x1a);
+                        RequestDogEvent(v1, 0x1a);
                         break;
                 }
                 func_0203e5e8(a0, 0x280);
@@ -193,19 +193,19 @@ s32 func_02054b30(struct DogObject *a0, struct DogObject *a1) {
             switch (PickRandomBelow_inline(4)) {
                 case 0:
                     func_02035fcc(a1, (s16) (s32) a0->mDogIndex);
-                    func_0202706c(a1, 9);
+                    RequestDogEvent(a1, 9);
                     return 1;
                 case 1:
                     func_02035fcc(a1, (s16) (s32) a0->mDogIndex);
-                    func_0202706c(a1, 0xb);
+                    RequestDogEvent(a1, 0xb);
                     return 1;
                 case 2:
                     func_02035fcc(a1, (s16) (s32) a0->mDogIndex);
-                    func_0202706c(a1, 0xd);
+                    RequestDogEvent(a1, 0xd);
                     return 1;
                 case 3:
                     func_02035fcc(a1, (s16) (s32) a0->mDogIndex);
-                    func_0202706c(a1, 0xf);
+                    RequestDogEvent(a1, 0xf);
                     return 1;
             }
             break;

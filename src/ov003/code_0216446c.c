@@ -136,7 +136,7 @@ void func_ov003_0216474c(struct DogObject *a0) {
 void func_ov003_02164718(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0x90;
     a0->mLookMode = 2;
-    func_02026568(a0);
+    SetDogBackRunMotion(a0);
     func_02025ba0(a0);
 }
 

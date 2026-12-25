@@ -79,7 +79,7 @@ void func_02048060(struct DogObject *a0) {
     s32 v1;
 
     v1 = func_02028114(a0);
-    func_0202532c(a0, MUL_FIXED12_ROUNDED_S64(v1, 0x6d));
+    AddDogFrontVelocity(a0, MUL_FIXED12_ROUNDED_S64(v1, 0x6d));
     EndDogStateAtAnimEnd_inline(a0);
 }
 

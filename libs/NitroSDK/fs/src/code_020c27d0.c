@@ -258,7 +258,7 @@ s32 func_020c2b08(struct DogObject *a0) {
     Vec3 b48;
     Vec3 b60;
 
-    func_0202755c(a0, &b0);
+    GetDogModelMtx(a0, &b0);
     b60.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
     b60.y = NNS_G3dGlb.mCameraMtx.mRows[1].x;
     b60.z = NNS_G3dGlb.mCameraMtx.mRows[2].x;
@@ -335,7 +335,7 @@ void func_020c2890(struct ItemObject *a0) {
             v1 = func_01ffdb08(GetBringingDogIndex());
             break;
     }
-    func_02027168(v1, &b36, 0xc);
+    GetDogJointRotation(v1, &b36, 0xc);
     b0.x = b36.mRows[2].x;
     b0.y = b36.mRows[2].y;
     b0.z = b36.mRows[2].z;

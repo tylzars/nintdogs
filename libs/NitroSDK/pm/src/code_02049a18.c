@@ -66,7 +66,7 @@ void func_0204a34c(struct DogObject *a0) {
     func_0204cd9c(a0, v1);
     if (v1 && a0->mStateFrames == 0x1e) {
         func_02035fcc(v1, (s16) (s32) a0->mDogIndex);
-        func_0202706c(v1, 0xe);
+        RequestDogEvent(v1, 0xe);
     }
     func_020358c8(a0);
     if (TryEndDogPairState_inline(a0, v1) != 0) {
@@ -340,7 +340,7 @@ void func_02049a18(struct DogObject *a0) {
     }
     if (IsDogState661To665_inline(v7->mState) == 0) {
         func_02035fcc(v1, (s16) (s32) a0->mDogIndex);
-        func_0202706c(v1, 0x10);
+        RequestDogEvent(v1, 0x10);
     }
     func_0203e5e8(a0, 0x296);
 }

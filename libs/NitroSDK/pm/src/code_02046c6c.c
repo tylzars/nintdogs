@@ -104,7 +104,7 @@ static inline s32 func_0204722c_inline2(struct DogObject *a0) {
             case -1:
             case 0:
                 func_02035fcc(v1, (s16) (s32) a0->mDogIndex);
-                func_0202706c(v1, 0x1f);
+                RequestDogEvent(v1, 0x1f);
                 return 1;
         }
         return 0;
@@ -185,7 +185,7 @@ void func_0204709c(struct DogObject *a0) {
     if (v1 && func_0203278c(a0, func_020276f8(v1)) != 0 && func_02035424(a0, 0x28) != 0 && a0->mStateValue == 0) {
         a0->mStateValue = 1;
         func_02035fcc(v1, (s16) (s32) a0->mDogIndex);
-        func_0202706c(v1, 0x12);
+        RequestDogEvent(v1, 0x12);
     }
     v2 = func_02028114(a0);
     if (func_0202517c(a0, 0x12, MUL_FIXED12_ROUNDED(v2, 0x500)) == 0) {
@@ -205,7 +205,7 @@ void func_02047024(struct DogObject *a0) {
     s32 v1;
 
     v1 = func_02028114(a0);
-    func_02025254(a0, 9, MUL_FIXED12_ROUNDED(v1, 0x200));
+    AddDogFrontVelocityFromFrame(a0, 9, MUL_FIXED12_ROUNDED(v1, 0x200));
     if (func_0204722c(a0, 1) != 0) {
         return;
     }

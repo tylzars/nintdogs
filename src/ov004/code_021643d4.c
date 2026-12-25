@@ -1091,7 +1091,7 @@ void func_ov004_02168664(struct DogObject *a0) {
     }
     if (a0->mStateFrames < 0x87) {
         func_0203e5ac(a0, 0, 0x8e);
-        func_02026504(a0);
+        SetDogBackWalkMotion(a0);
         return;
     }
     v3 = a0->mUnk_488;
@@ -2200,7 +2200,7 @@ void func_ov004_0216539c(struct DogObject *a0) {
                 a0->mStateValue = 0;
                 a0->mLookMode = 5;
                 func_0203e5ac(a0, 0, 0x8e);
-                func_02026504(a0);
+                SetDogBackWalkMotion(a0);
             }
             break;
         case 1:
@@ -2249,7 +2249,7 @@ void func_ov004_0216539c(struct DogObject *a0) {
                 a0->mStateValue = 0;
                 a0->mLookMode = 5;
                 func_0203e5ac(a0, 0, 0x12);
-                func_0202674c(a0);
+                SetDogTrotMotion(a0);
             }
             break;
         case 3:
@@ -2259,7 +2259,7 @@ void func_ov004_0216539c(struct DogObject *a0) {
                 a0->mStateValue = 0;
                 a0->mLookMode = 5;
                 func_0203e5ac(a0, 0, 0x12);
-                func_0202674c(a0);
+                SetDogTrotMotion(a0);
             }
             break;
     }
@@ -2398,7 +2398,7 @@ void func_ov004_02164d44(struct DogObject *a0) {
 
 void func_ov004_02164d14(struct DogObject *a0) {
     if (a0->mStateFrames == 0x13) {
-        func_0208a56c(func_02027530(a0), 0);
+        func_0208a56c(GetDogSoundEmitter(a0), 0);
     }
     func_ov004_02164d44(a0);
 }
@@ -2408,9 +2408,9 @@ void func_ov004_02164ccc(struct DogObject *a0) {
 
     v1 = a0->mStateFrames;
     if (v1 == 0x14) {
-        func_0208a56c(func_02027530(a0), 1);
+        func_0208a56c(GetDogSoundEmitter(a0), 1);
     } else if (v1 == 0x20) {
-        func_0208a56c(func_02027530(a0), 0);
+        func_0208a56c(GetDogSoundEmitter(a0), 0);
     }
     func_ov004_02164d44(a0);
 }
@@ -2420,9 +2420,9 @@ void func_ov004_02164c84(struct DogObject *a0) {
 
     v1 = a0->mStateFrames;
     if (v1 == 0x14) {
-        func_0208a56c(func_02027530(a0), 1);
+        func_0208a56c(GetDogSoundEmitter(a0), 1);
     } else if (v1 == 0x23) {
-        func_0208a56c(func_02027530(a0), 0);
+        func_0208a56c(GetDogSoundEmitter(a0), 0);
     }
     func_ov004_02164d44(a0);
 }

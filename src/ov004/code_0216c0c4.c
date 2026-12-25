@@ -203,7 +203,7 @@ void func_ov004_0216c22c(struct Unkov004_0216c680 *a0) {
         if (v2 == 0xc) {
             func_02027644(v1, &b0[0]);
         }
-        func_02027168(v1, &a0->mUnk_00.mModelMtx, v2);
+        GetDogJointRotation(v1, &a0->mUnk_00.mModelMtx, v2);
         SetVec3_inline(&b0[1], a0->mUnk_00.mModelMtx.mRows[0].x, a0->mUnk_00.mModelMtx.mRows[0].y,
                        a0->mUnk_00.mModelMtx.mRows[0].z);
         SetVec3_inline(&b0[2], a0->mUnk_00.mModelMtx.mRows[1].x, a0->mUnk_00.mModelMtx.mRows[1].y,

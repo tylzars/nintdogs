@@ -42,11 +42,11 @@ s32 func_0205146c(struct DogObject *a0) {
                     switch (PickRandomBelow_inline(2)) {
                         case 0:
                             func_02035fcc(v1, (s16) (s32) a0->mDogIndex);
-                            func_0202706c(v1, 9);
+                            RequestDogEvent(v1, 9);
                             return 1;
                         case 1:
                             func_02035fcc(v1, (s16) (s32) a0->mDogIndex);
-                            func_0202706c(v1, 0x11);
+                            RequestDogEvent(v1, 0x11);
                             return 1;
                     }
                     break;

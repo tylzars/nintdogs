@@ -102,21 +102,21 @@ void func_0209150c(struct DogObject *a0, s32 a1) {
     s32 v2;
 
     v1 = a1;
-    func_02027530(a0);
+    GetDogSoundEmitter(a0);
     if (v1 > 0x4a) {
         v1 = 0x4a;
     } else if (v1 < 0x3d) {
         v1 = 0x3d;
     }
     v2 = data_0213ceb8 * (v1 - data_0213cebc);
-    func_0202706c(a0, 0x22);
-    func_020274e8(a0, v2);
+    RequestDogEvent(a0, 0x22);
+    SetDogEventValue(a0, v2);
 }
 
 s32 func_020914bc(void *a0, s32 a1) {
     struct DogSoundEmitter *v1;
 
-    v1 = func_02027530(a0);
+    v1 = GetDogSoundEmitter(a0);
     data_021544d8 = GetDogTrickPatternEntry(func_020276f8(a0), a1);
     v1->mUnk_80 = a1;
     v1->mUnk_84 = 0;
@@ -127,7 +127,7 @@ s32 func_020914bc(void *a0, s32 a1) {
 s32 func_02091344(void *a0, s32 a1, s32 a2) {
     struct DogSoundEmitter *v1;
 
-    v1 = func_02027530(a0);
+    v1 = GetDogSoundEmitter(a0);
     data_021544d8 = GetDogTrickPatternEntry(func_020276f8(a0), a1);
     v1->mUnk_80 = a1;
     v1->mUnk_84 = 0;
@@ -175,15 +175,15 @@ static inline void func_020911e8_inline(struct DogSoundEmitter *a0) {
 static inline void func_020911e8_inline2(struct DogObject *a0, s32 a1) {
     s32 v2;
 
-    func_02027530(a0);
+    GetDogSoundEmitter(a0);
     if (a1 > 0x4a) {
         a1 = 0x4a;
     } else if (a1 < 0x3d) {
         a1 = 0x3d;
     }
     v2 = data_0213ceb8 * (a1 - data_0213cebc);
-    func_0202706c(a0, 0x22);
-    func_020274e8(a0, v2);
+    RequestDogEvent(a0, 0x22);
+    SetDogEventValue(a0, v2);
 }
 
 void func_020911e8(struct DogSoundEmitter *a0) {

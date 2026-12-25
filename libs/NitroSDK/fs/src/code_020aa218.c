@@ -697,7 +697,7 @@ void func_020ad578(struct ItemObject *a0) {
 
     v1 = func_01ffdb08(a0->mStatus.mHolderIndex);
     v2 = a0->mWork;
-    func_02027168(v1, &b36, 0xc);
+    GetDogJointRotation(v1, &b36, 0xc);
     b12.x = b36.mRows[1].x;
     b12.y = b36.mRows[1].y;
     b12.z = b36.mRows[1].z;
@@ -727,7 +727,7 @@ void func_020ad578(struct ItemObject *a0) {
     ConcatMtx43(&a0->mMotion.mRotation, &b84, &a0->mMotion.mRotation);
     func_020a8df4(a0);
     v2->mUnk_08 = 2;
-    func_0208a56c(func_02027530(v1), 0x21);
+    func_0208a56c(GetDogSoundEmitter(v1), 0x21);
     func_0208b9c8(&a0->mSound, 3);
 }
 
@@ -1816,7 +1816,7 @@ void func_020ab154(struct NNSG3dRS *a0, MtxFx43 *a1) {
     }
     if (v4) {
         v5 = FX_Div(0xb33, 0x1000);
-        func_02027168(v4, &b180, 0xc);
+        GetDogJointRotation(v4, &b180, 0xc);
         b12[0].x = b180.mRows[0].x;
         b12[0].y = b180.mRows[0].y;
         b12[0].z = b180.mRows[0].z;
@@ -1897,7 +1897,7 @@ void func_020aaee8(struct NNSG3dRS *a0, MtxFx43 *a1) {
     }
     if (v4) {
         v5 = FX_Div(0xb33, 0x1000);
-        func_02027168(v4, &b168, 0xc);
+        GetDogJointRotation(v4, &b168, 0xc);
         b12[0].x = b168.mRows[0].x;
         b12[0].y = b168.mRows[0].y;
         b12[0].z = b168.mRows[0].z;

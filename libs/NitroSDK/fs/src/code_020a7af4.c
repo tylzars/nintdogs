@@ -53,7 +53,7 @@ void func_020a83c0(struct ItemObject *a0) {
     if (v1 == 0) {
         return;
     }
-    func_02027168(v1, &b12, 0xc);
+    GetDogJointRotation(v1, &b12, 0xc);
     v2 = func_02034ca4(v1);
     switch (v2) {
         case 3:
@@ -116,7 +116,7 @@ void func_020a826c(struct ItemObject *a0, s32 a1, s32 a2, s32 a3) {
     if (v1 == 0) {
         return;
     }
-    func_02027168(v1, &b0, 0x11);
+    GetDogJointRotation(v1, &b0, 0x11);
     v2 = b0.mRows[0].x;
     v3 = b0.mRows[0].y;
     v4 = b0.mRows[0].z;
@@ -167,11 +167,11 @@ void func_020a8190(struct ItemObject *a0, s32 a1, s32 a2, s32 a3) {
     if (v3 == 0) {
         return;
     }
-    func_02027540(v3, &a0->mMotion.mVelocity);
+    GetDogVelocity(v3, &a0->mMotion.mVelocity);
     a0->mMotion.mVelocity.x <<= a1;
     a0->mMotion.mVelocity.y = a3 + (a0->mMotion.mVelocity.y << a2);
     a0->mMotion.mVelocity.z <<= a1;
-    func_02027168(v3, &b12, 0x11);
+    GetDogJointRotation(v3, &b12, 0x11);
     v4 = b12.mRows[0].x;
     v5 = b12.mRows[0].z;
     b0.y = b12.mRows[0].y;

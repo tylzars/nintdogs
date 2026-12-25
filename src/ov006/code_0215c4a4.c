@@ -932,7 +932,7 @@ void func_ov006_0215dc14(struct DogObject *a0, s32 a1, s32 a2, s32 a3, s32 a4, s
                         a0->mStateValue += 0xc8;
                         if (a4 != 0) {
                             func_0203e5ac(a0, 0, 0x11);
-                            func_020266e8(a0);
+                            SetDogWalkMotion(a0);
                         }
                         if (PickRandomBelow_inline(3) == 0) {
                             a0->mLookMode = 3;
@@ -945,7 +945,7 @@ void func_ov006_0215dc14(struct DogObject *a0, s32 a1, s32 a2, s32 a3, s32 a4, s
                 if (a0->mStateValue + func_02027e3c(a0, a1) > 0x3e8) {
                     func_0203e5ac(a0, 0, 0x11);
                     func_0203e5ac(a0, 1, 1);
-                    func_020266e8(a0);
+                    SetDogWalkMotion(a0);
                     a0->mLookMode = 2;
                     a0->mStateValue2 = 3;
                     return;
@@ -972,7 +972,7 @@ void func_ov006_0215dc14(struct DogObject *a0, s32 a1, s32 a2, s32 a3, s32 a4, s
                     return;
                 }
                 func_0203e5ac(a0, 0, 0x12);
-                func_0202674c(a0);
+                SetDogTrotMotion(a0);
                 a0->mStateValue2 = 1;
                 return;
             case 1:
@@ -981,7 +981,7 @@ void func_ov006_0215dc14(struct DogObject *a0, s32 a1, s32 a2, s32 a3, s32 a4, s
                 func_02037130(a0, 0x310);
                 if (v11 != 0) {
                     func_0203e5ac(a0, 0, 0x11);
-                    func_020266e8(a0);
+                    SetDogWalkMotion(a0);
                     a0->mStateValue2 = 0;
                     return;
                 }
@@ -1291,7 +1291,7 @@ void func_ov006_0215d0fc(struct DogObject *a0) {
     s32 v1;
 
     if (func_02035450(a0, 1) != 0) {
-        func_02025ea4(a0);
+        SetDogShortLeapMotion(a0);
     }
     if (func_0203547c(a0, 1) != 0) {
         v1 = func_02028114(a0);
@@ -1305,7 +1305,7 @@ void func_ov006_0215d070(struct DogObject *a0) {
     s32 v1;
 
     if (func_02035450(a0, 0xa) != 0) {
-        func_02025e84(a0);
+        SetDogMidLeapMotion(a0);
     }
     if (func_0203547c(a0, 0xa) != 0) {
         v1 = func_02028114(a0);
@@ -1319,7 +1319,7 @@ void func_ov006_0215cfe4(struct DogObject *a0) {
     s32 v1;
 
     if (func_02035450(a0, 0xa) != 0) {
-        func_02025e64(a0);
+        SetDogLongLeapMotion(a0);
     }
     if (func_0203547c(a0, 0xa) != 0) {
         v1 = func_02028114(a0);

@@ -46,7 +46,7 @@ void func_02045da4(struct DogObject *a0, s32 a1, s32 a2, Vec3 *a3, s32 a4, s16 a
                 b12.y = MUL_FIXED12_ROUNDED(b12.y, 0x400);
                 b12.z = MUL_FIXED12_ROUNDED(b12.z, 0x400);
                 v1->mVelocity = b12;
-                func_0202706c(v1, 2);
+                RequestDogEvent(v1, 2);
             }
         }
     }
@@ -186,7 +186,7 @@ void func_0204573c(struct DogObject *a0) {
     }
     if (v1 && a0->mStateFrames == 0xa) {
         func_02035fcc(v1, (s16) (s32) a0->mDogIndex);
-        func_0202706c(v1, 0x14);
+        RequestDogEvent(v1, 0x14);
     }
     func_020358c8(a0);
     if (TryEndDogPairState_inline(a0, v1)) {
@@ -283,7 +283,7 @@ void func_02045414(struct DogObject *a0) {
         case 0x17e:
             if (func_0203535c(a0) != 0) {
                 func_0203e5ac(a0, 0, 0x17f);
-                func_02026c14(a0);
+                StopDogMotion(a0);
             }
             break;
     }

@@ -135,7 +135,7 @@ void func_0204d744(struct DogObject *a0, void *a1, s32 a2) {
             if (func_0203535c(a0) != 0) {
                 func_0203e5ac(a0, 0, 0x13);
                 func_0203e5ac(a0, 1, 0);
-                func_02026a9c(a0);
+                SetDogRunAMotion(a0);
                 func_02025ba0(a0);
                 a0->mLookMode = 7;
                 a0->mStep = 0;
@@ -155,8 +155,8 @@ void func_0204d744(struct DogObject *a0, void *a1, s32 a2) {
             if ((u16) ((u32) ((u16) v17 * 0xa) >> 0x10) != 0) {
                 return;
             }
-            func_0202706c(a1, 5);
-            func_02027484(a1, &a0->mPos);
+            RequestDogEvent(a1, 5);
+            SetDogEventPos2(a1, &a0->mPos);
             break;
     }
 }

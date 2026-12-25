@@ -192,7 +192,7 @@ void InitDogInfoScene(struct DogInfoScene *scene) {
                             k++;
                             length++;
                         }
-                        if (func_020273e0(dog) == 0) {
+                        if (GetDogBrushType(dog) == 0) {
                             message = func_020cbbe8(data_02159e30->mUnk_0c, 0xf3f, 0);
                         } else {
                             message = func_020cbbe8(data_02159e30->mUnk_0c, 0xf3f, 1);

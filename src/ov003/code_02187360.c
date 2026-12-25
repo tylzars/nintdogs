@@ -19,7 +19,7 @@ s32 func_ov003_0218758c(struct DogObject *a0, s32 a1, s32 a2, s32 a3) {
     s32 v1;
     s32 v3;
 
-    v1 = func_02026e58(a0);
+    v1 = GetDogTouchedSpot(a0);
     func_ov003_0218a0f0(a0, v1);
     a0->mCounters.mUnk_1c = 1;
     a0->mCounters.mUnk_1e = 0;

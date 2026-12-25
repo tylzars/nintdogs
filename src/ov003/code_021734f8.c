@@ -114,14 +114,14 @@ void func_ov003_0217c568(struct DogObject *a0) {
     }
     if ((reg_GX_POWCNT & 0x8000) >> 0xf == 0 && a0->mDogIndex == func_020a5d54() &&
         a0->mDogIndex == GetFocusDogIndex() && v11 < 0x10000) {
-        v1 = func_02026e58(a0);
+        v1 = GetDogTouchedSpot(a0);
     }
     for (v16 = 0; v16 < 3; v16++) {
         if (func_0203278c(a0, v16) != 0) {
             v17 = func_01ffdb08(v16);
             if (v17 != 0 && func_0203614c(v17) == 0) {
-                func_0202706c(v17, 5);
-                func_02027484(v17, &a0->mPos);
+                RequestDogEvent(v17, 5);
+                SetDogEventPos2(v17, &a0->mPos);
             }
         }
     }
@@ -1149,7 +1149,7 @@ void func_ov003_02179cf4(struct DogObject *a0, s32 a1) {
     if (func_02028714(a0, 0, 1) != 0) {
         return;
     }
-    if (func_02026de0(a0) != 0 || func_02026d2c(a0) != 0) {
+    if (func_02026de0(a0) != 0 || IsDogStateTimeUp(a0) != 0) {
         func_ov003_02179cf4_inline2(a0);
         return;
     }
@@ -1233,7 +1233,7 @@ void func_ov003_02179a58(struct DogObject *a0, s32 a1) {
     if (func_0202a3a0(a0, 0) != 0) {
         return;
     }
-    if (func_02026de0(a0) != 0 || func_02026d2c(a0) != 0) {
+    if (func_02026de0(a0) != 0 || IsDogStateTimeUp(a0) != 0) {
         v2 = func_020382c4(a0);
         switch (v2) {
             case 0:
@@ -1396,7 +1396,7 @@ void func_ov003_021794dc(struct DogObject *a0, s32 a1, s32 a2, s32 a3, s32 a4, s
         if (a4 != 0 && (reg_GX_POWCNT & 0x8000) >> 0xf == 0 && func_0202a3a0(a0, 1) != 0) {
             return;
         }
-        if (func_02026de0(a0) != 0 || func_02026d2c(a0) != 0) {
+        if (func_02026de0(a0) != 0 || IsDogStateTimeUp(a0) != 0) {
             v14 = func_020382c4(a0);
             switch (v14) {
                 case 0:
@@ -1711,7 +1711,7 @@ void func_ov003_021787d0(struct DogObject *a0) {
                 }
             }
             a0->mLookTargetPos = b16;
-            func_02026c14(a0);
+            StopDogMotion(a0);
             return;
     }
 }
@@ -1853,7 +1853,7 @@ void func_ov003_02177c58(struct DogObject *a0, s32 a1, s32 a2, s32 a3, s32 a4, s
         if (a4 != 0) {
             func_020394f8(a0);
         }
-        v5 = func_02026e58(a0);
+        v5 = GetDogTouchedSpot(a0);
         func_ov003_0218a0f0(a0, v5);
         if (v5 != 0 && func_ov003_02177c58_inline() != 0) {
             a0->mCounters.mUnk_1e++;
@@ -1922,7 +1922,7 @@ void func_ov003_02177c58(struct DogObject *a0, s32 a1, s32 a2, s32 a3, s32 a4, s
         return;
     }
     if (func_02022ddc(a0, a0->mCandidateTrickId, a0->mCandidateVariant) == 0 &&
-        (func_02026de0(a0) != 0 || func_02026d2c(a0) != 0)) {
+        (func_02026de0(a0) != 0 || IsDogStateTimeUp(a0) != 0)) {
         if (func_02026de0(a0) != 0) {
             v15 = func_020350fc(a0);
             if (v15) {
@@ -2637,7 +2637,7 @@ void func_ov003_02175ff8(struct DogObject *a0) {
     v4 = a0->mNextAnimIds[0];
     if (v4 != 0x1e3 && v4 != 0x1e4) {
         if ((reg_GX_POWCNT & 0x8000) >> 0xf == 0 && a0->mDogIndex == func_020a5d54() &&
-            a0->mDogIndex == GetFocusDogIndex() && func_02026e58(a0) != 0) {
+            a0->mDogIndex == GetFocusDogIndex() && GetDogTouchedSpot(a0) != 0) {
             if (func_0202a350(a0) == 1) {
                 func_0203e5ac(a0, 0, 0x1e3);
             } else {
@@ -3297,7 +3297,7 @@ void func_ov003_0217432c(struct DogObject *a0) {
     v2 = a0->mConditionKind;
     if (v2 != 2 && v2 != 1 && (reg_GX_POWCNT & 0x8000) >> 0xf == 0 && a0->mDogIndex == func_020a5d54() &&
         a0->mDogIndex == GetFocusDogIndex()) {
-        v1 = func_02026e58(a0);
+        v1 = GetDogTouchedSpot(a0);
     }
     if (a0->mDogIndex == func_020a5d54() && a0->mDogIndex == GetFocusDogIndex()) {
         func_0200cdd4(a0);
@@ -3316,7 +3316,7 @@ void func_ov003_0217432c(struct DogObject *a0) {
     if (func_02022ddc(a0, 0x40, 1) == 0 && func_0202c55c(a0, 0) != 0) {
         return;
     }
-    if (func_02026de0(a0) != 0 || func_02026d2c(a0) != 0) {
+    if (func_02026de0(a0) != 0 || IsDogStateTimeUp(a0) != 0) {
         v9 = func_020382c4(a0);
         switch (v9) {
             case 0:
