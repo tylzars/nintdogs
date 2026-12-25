@@ -114,24 +114,24 @@ s32 RunWalk(struct DogSelectArgs *args) {
 }
 
 static inline void ResetNetData_inline(struct Unk020e565c *data) {
-    volatile u16 b0;
-    volatile u16 b2;
-    volatile u16 b4;
-    volatile u16 b6;
+    volatile u16 dataFill;
+    volatile u16 voiceFill;
+    volatile u16 patternFill;
+    volatile u16 profileFill;
 
-    b0 = 0;
-    MIi_CpuClear16(b0, data, 0x74f8);
+    dataFill = 0;
+    MIi_CpuClear16(dataFill, data, 0x74f8);
     data->mUnk_00 = 0;
     data->mUnk_02 = 0;
     ResetDogRecord(&data->mDog);
-    b2 = 0;
-    MIi_CpuClear16(b2, &data->mTrickVoices, 0x18b0);
-    b4 = 0;
-    MIi_CpuClear16(b4, &data->mTrickPatterns, 0x500);
+    voiceFill = 0;
+    MIi_CpuClear16(voiceFill, &data->mTrickVoices, 0x18b0);
+    patternFill = 0;
+    MIi_CpuClear16(patternFill, &data->mTrickPatterns, 0x500);
     data->mItem.mKind = -1;
     data->mItem.mItemId = -1;
-    b6 = 0;
-    MIi_CpuClear16(b6, &data->mOwnerProfile, 0xa4);
+    profileFill = 0;
+    MIi_CpuClear16(profileFill, &data->mOwnerProfile, 0xa4);
     data->mSenderKind = -1;
 }
 
@@ -267,7 +267,7 @@ struct FieldModeWork *CreateNetPlayModeWork(NNSFndHeapHandle heap) {
     return work;
 }
 
-u16 *GetBathOrBrushingMessageInsert(s32 tag, s32 a1) {
+u16 *GetBathOrBrushingMessageInsert(s32 tag, s32 variant) {
     u16 *text;
 
     text = NULL;

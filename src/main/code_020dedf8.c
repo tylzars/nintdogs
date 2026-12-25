@@ -24,16 +24,16 @@
 void EnterNextFieldState(struct FieldControl *control) {
     s32 prevState;
     s32 state;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    BOOL v9;
-    s32 v10;
-    BOOL v11;
-    u32 v12;
+    s32 messageFieldMode;
+    s32 itemFieldMode;
+    s32 tutorialStep;
+    s32 tutorialMessageStep;
+    s32 listFieldMode;
+    s32 itemOffset;
+    BOOL isNon2DItem;
+    s32 trainerPoints;
+    BOOL walkedMinSteps;
+    u32 stepGain;
 
     prevState = control->mState;
     control->mState = control->mNextState;
@@ -57,8 +57,8 @@ void EnterNextFieldState(struct FieldControl *control) {
             OpenMessageWindow(0, 0x4c4, NULL, NULL, NULL);
             break;
         case 0xa:
-            v3 = gFieldSetup->mMode;
-            switch (v3) {
+            messageFieldMode = gFieldSetup->mMode;
+            switch (messageFieldMode) {
                 case 0xa:
                     if (control->mLeaveTimer != -3) {
                         OpenMessageWindow(2, 0xd50, NULL, NULL, NULL);
@@ -90,8 +90,8 @@ void EnterNextFieldState(struct FieldControl *control) {
             }
             break;
         case 0x10:
-            v4 = gFieldSetup->mMode;
-            switch (v4) {
+            itemFieldMode = gFieldSetup->mMode;
+            switch (itemFieldMode) {
                 case 9:
                     if (control->mItemId == -1) {
                         control->mItemId = 0x70;
@@ -137,8 +137,8 @@ void EnterNextFieldState(struct FieldControl *control) {
             break;
         case 0x12:
             reg_GX_POWCNT |= 0x8000;
-            v5 = control->mTutorialStep;
-            switch (v5) {
+            tutorialStep = control->mTutorialStep;
+            switch (tutorialStep) {
                 case 0:
                     if (GetTutorialStage() >= 1) {
                         OpenMessageWindow(2, 0xc26, 1, GetFieldTagText, NULL);
@@ -165,8 +165,8 @@ void EnterNextFieldState(struct FieldControl *control) {
             break;
         case 0x14:
             reg_GX_POWCNT &= ~0x8000;
-            v6 = control->mTutorialStep;
-            switch (v6) {
+            tutorialMessageStep = control->mTutorialStep;
+            switch (tutorialMessageStep) {
                 case 0x11:
                     OpenMessageWindow(2, 0xc4e, 1, GetFieldTagText, NULL);
                     break;
@@ -194,8 +194,8 @@ void EnterNextFieldState(struct FieldControl *control) {
         case 5:
             reg_GX_POWCNT |= 0x8000;
             RequestItemGroupScene();
-            v7 = gFieldSetup->mMode;
-            if (v7 == 0xa || v7 == 0xb || v7 == 0x12) {
+            listFieldMode = gFieldSetup->mMode;
+            if (listFieldMode == 0xa || listFieldMode == 0xb || listFieldMode == 0x12) {
                 SetItemListMode(2);
             } else {
                 SetItemListMode(0);
@@ -206,8 +206,8 @@ void EnterNextFieldState(struct FieldControl *control) {
             if (prevState == 2) {
                 ShiftDogsAndEndStates();
             }
-            v8 = control->mItemId - 0x4f;
-            switch (v8) {
+            itemOffset = control->mItemId - 0x4f;
+            switch (itemOffset) {
                 case 0:
                 case 1:
                 case 2:
@@ -230,13 +230,13 @@ void EnterNextFieldState(struct FieldControl *control) {
                 case 0x13:
                 case 0x14:
                 case 0x15:
-                    v9 = FALSE;
+                    isNon2DItem = FALSE;
                     break;
                 default:
-                    v9 = TRUE;
+                    isNon2DItem = TRUE;
                     break;
             }
-            if (v9) {
+            if (isNon2DItem) {
                 reg_GX_POWCNT &= ~0x8000;
                 ResetKeepButtons();
                 RequestHomeClockScene();
@@ -294,22 +294,22 @@ void EnterNextFieldState(struct FieldControl *control) {
             ConfirmWalkRoute();
             break;
         case 0x2b:
-            v10 = GetTrainerPoints();
-            if (v10 <= 0x77) {
+            trainerPoints = GetTrainerPoints();
+            if (trainerPoints <= 0x77) {
                 OpenMessageWindow(7, 0x1f5e, NULL, GetWalkReturnMessageInsert, NULL);
-            } else if (v10 <= 0x12b) {
+            } else if (trainerPoints <= 0x12b) {
                 OpenMessageWindow(7, 0x1f5f, NULL, GetWalkReturnMessageInsert, NULL);
-            } else if (v10 <= 0x1f3) {
+            } else if (trainerPoints <= 0x1f3) {
                 OpenMessageWindow(7, 0x1f60, NULL, GetWalkReturnMessageInsert, NULL);
             } else {
-                v11 = HasWalkedMinSteps();
-                if (v11) {
-                    v12 = GetWalkStepGain();
-                    if (v12 >= 6) {
+                walkedMinSteps = HasWalkedMinSteps();
+                if (walkedMinSteps) {
+                    stepGain = GetWalkStepGain();
+                    if (stepGain >= 6) {
                         OpenMessageWindow(7, 0x1f57, NULL, GetWalkReturnMessageInsert, NULL);
-                    } else if (v12 >= 5) {
+                    } else if (stepGain >= 5) {
                         OpenMessageWindow(7, 0x1f56, NULL, GetWalkReturnMessageInsert, NULL);
-                    } else if (v12 >= 1) {
+                    } else if (stepGain >= 1) {
                         OpenMessageWindow(7, 0x1f55, NULL, GetWalkReturnMessageInsert, NULL);
                     } else {
                         OpenMessageWindow(7, 0x1f58, NULL, GetWalkReturnMessageInsert, NULL);

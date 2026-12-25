@@ -381,41 +381,41 @@ void SetKeepBlink(s32 blinkKind) {
     SetCellVisible(1, 0x25, FALSE);
 }
 
-static inline s32 FindGlyphIndexForNthDraw(struct Font *a0, u16 a1) {
-    s32 v2;
-    s32 v1;
-    s32 v4;
-    s32 v3;
-    s32 v5;
-    u16 v6;
-    s32 v7;
-    u16 *v8;
+static inline s32 FindGlyphIndexForNthDraw(struct Font *font, u16 character) {
+    s32 rangeIndex;
+    s32 glyphCount;
+    s32 low;
+    s32 high;
+    s32 middle;
+    u16 tableBase;
+    s32 glyphIndex;
+    u16 *codeTable;
 
-    v1 = 0;
-    v2 = 0;
-    for (; v2 < a0->mRangeCount; v2++) {
-        if (a0->mCodeRanges[v2].mFirst <= a1 && a1 <= a0->mCodeRanges[v2].mLast) {
-            return v1 + a1 - a0->mCodeRanges[v2].mFirst;
+    glyphCount = 0;
+    rangeIndex = 0;
+    for (; rangeIndex < font->mRangeCount; rangeIndex++) {
+        if (font->mCodeRanges[rangeIndex].mFirst <= character && character <= font->mCodeRanges[rangeIndex].mLast) {
+            return glyphCount + character - font->mCodeRanges[rangeIndex].mFirst;
         }
-        v1 += a0->mCodeRanges[v2].mLast - a0->mCodeRanges[v2].mFirst + 1;
+        glyphCount += font->mCodeRanges[rangeIndex].mLast - font->mCodeRanges[rangeIndex].mFirst + 1;
     }
-    v6 = v1;
-    v7 = a0->mFallbackIndex;
-    v8 = a0->mCodeTable;
-    v3 = a0->mCodeCount - 1;
-    v4 = 0;
-    while (v4 <= v3) {
-        v5 = v4 + (v3 - v4 >> 1);
-        if (v8[v5] > a1) {
-            v3 = v5 - 1;
-        } else if (v8[v5] < a1) {
-            v4 = v5 + 1;
+    tableBase = glyphCount;
+    glyphIndex = font->mFallbackIndex;
+    codeTable = font->mCodeTable;
+    high = font->mCodeCount - 1;
+    low = 0;
+    while (low <= high) {
+        middle = low + (high - low >> 1);
+        if (codeTable[middle] > character) {
+            high = middle - 1;
+        } else if (codeTable[middle] < character) {
+            low = middle + 1;
         } else {
-            v7 = v6 + v5;
+            glyphIndex = tableBase + middle;
             break;
         }
     }
-    return v7;
+    return glyphIndex;
 }
 
 void DrawNthTextChar(struct Font *font, struct TextCanvas *canvas, struct TextAnchor posX, struct TextAnchor posY,

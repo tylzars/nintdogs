@@ -207,27 +207,27 @@ BOOL RepairSaveData(struct BootScreen *screen) {
     s16 j;
     struct DogSaveData *dog;
     s32 broken;
-    s16 v9;
-    struct DogSaveData *v11;
-    s32 v13;
-    s16 v14;
-    s32 v15;
-    s16 v16;
-    s32 v12;
-    s16 v17;
-    struct ItemUseCount *v18;
-    s32 v19;
-    s16 v20;
-    struct DogSaveData *v21;
-    s16 v22;
+    s16 wearerIndex;
+    struct DogSaveData *wearer;
+    s32 foundIndex;
+    s16 searchIndex;
+    s32 freeIndex;
+    s16 freeSearchIndex;
+    s32 wornItemId;
+    s16 countIndex;
+    struct ItemUseCount *useCount;
+    s32 useItemId;
+    s16 accessoryDogIndex;
+    struct DogSaveData *accessoryDog;
+    s16 hotelIndex;
     s32 v23;
-    struct DogSaveData *v25;
-    s16 v26;
-    struct DogSaveData *v27;
-    s16 v28;
-    struct DogSaveData *v29;
-    s32 v30;
-    struct ItemUseCount b4[4];
+    struct DogSaveData *hotelDog;
+    s16 ownedIndex;
+    struct DogSaveData *ownedDog;
+    s16 hotelCheckIndex;
+    struct DogSaveData *checkedDog;
+    s32 loadResult;
+    struct ItemUseCount useCounts[4];
 
     intact = TRUE;
     if (LoadRegistryBlock() == 1) {
@@ -253,69 +253,69 @@ BOOL RepairSaveData(struct BootScreen *screen) {
             intact = FALSE;
         }
     }
-    ResetItemUseCounts(b4);
-    for (v9 = 0; v9 < 3; v9++) {
-        v11 = GetDog(v9);
-        if (v11->mBreed != 0xffff && (v12 = v11->mWornItemId) >= 0) {
-            v13 = -1;
-            for (v14 = 0; v14 < 3; v14++) {
-                if (v12 == b4[v14].mItemId) {
-                    v13 = v14;
+    ResetItemUseCounts(useCounts);
+    for (wearerIndex = 0; wearerIndex < 3; wearerIndex++) {
+        wearer = GetDog(wearerIndex);
+        if (wearer->mBreed != 0xffff && (wornItemId = wearer->mWornItemId) >= 0) {
+            foundIndex = -1;
+            for (searchIndex = 0; searchIndex < 3; searchIndex++) {
+                if (wornItemId == useCounts[searchIndex].mItemId) {
+                    foundIndex = searchIndex;
                     break;
                 }
             }
-            if (v13 < 0) {
-                v15 = -1;
-                for (v16 = 0; v16 < 3; v16++) {
-                    if (b4[v16].mItemId == -1) {
-                        v15 = v16;
+            if (foundIndex < 0) {
+                freeIndex = -1;
+                for (freeSearchIndex = 0; freeSearchIndex < 3; freeSearchIndex++) {
+                    if (useCounts[freeSearchIndex].mItemId == -1) {
+                        freeIndex = freeSearchIndex;
                         break;
                     }
                 }
-                b4[v15].mItemId = v12;
-                b4[v15].mCount = 1;
+                useCounts[freeIndex].mItemId = wornItemId;
+                useCounts[freeIndex].mCount = 1;
             } else {
-                b4[v13].mCount++;
+                useCounts[foundIndex].mCount++;
             }
         }
     }
-    v18 = b4;
-    for (v17 = 0; v17 < 3; v17++) {
-        v19 = v18->mItemId;
-        if (v19 >= 0 && v18->mCount > GetItemCount(1, v19)) {
-            for (v20 = 0; v20 < 3; v20++) {
-                v21 = GetDog(v20);
-                if (v21->mBreed != 0xffff && v21->mWornItemId == v18->mItemId) {
-                    RemoveDogAccessory(v20);
+    useCount = useCounts;
+    for (countIndex = 0; countIndex < 3; countIndex++) {
+        useItemId = useCount->mItemId;
+        if (useItemId >= 0 && useCount->mCount > GetItemCount(1, useItemId)) {
+            for (accessoryDogIndex = 0; accessoryDogIndex < 3; accessoryDogIndex++) {
+                accessoryDog = GetDog(accessoryDogIndex);
+                if (accessoryDog->mBreed != 0xffff && accessoryDog->mWornItemId == useCount->mItemId) {
+                    RemoveDogAccessory(accessoryDogIndex);
                 }
             }
         }
-        v18++;
+        useCount++;
     }
     v23 = 0;
-    for (v22 = 0; v22 < 5; v22++) {
-        if (LoadSaveBlock(screen->mSaveHeap, 4, (u16) v22) == 1) {
+    for (hotelIndex = 0; hotelIndex < 5; hotelIndex++) {
+        if (LoadSaveBlock(screen->mSaveHeap, 4, (u16) hotelIndex) == 1) {
             intact = FALSE;
         }
-        v25 = GetHotelDog(v22);
-        if (v25->mBreed != 0xffff) {
-            for (v26 = 0; v26 < 3; v26++) {
-                v27 = GetDog(v26);
-                if (v25->mOwnerID.mFirstWord == v27->mOwnerID.mFirstWord &&
-                    v25->mOwnerID.mSecondWord == v27->mOwnerID.mSecondWord) {
-                    if (v25->mDogSerial == v27->mOwnerTag.mSerial && v25->mSerialRandom == v27->mOwnerTag.mRandomTag) {
-                        ResetHotelDog(v22);
+        hotelDog = GetHotelDog(hotelIndex);
+        if (hotelDog->mBreed != 0xffff) {
+            for (ownedIndex = 0; ownedIndex < 3; ownedIndex++) {
+                ownedDog = GetDog(ownedIndex);
+                if (hotelDog->mOwnerID.mFirstWord == ownedDog->mOwnerID.mFirstWord &&
+                    hotelDog->mOwnerID.mSecondWord == ownedDog->mOwnerID.mSecondWord) {
+                    if (hotelDog->mDogSerial == ownedDog->mOwnerTag.mSerial && hotelDog->mSerialRandom == ownedDog->mOwnerTag.mRandomTag) {
+                        ResetHotelDog(hotelIndex);
                         intact = FALSE;
                     }
                 }
             }
         }
     }
-    for (v28 = 0; v28 < 5; v28++) {
-        v29 = GetHotelDog(v28);
-        v30 = LoadSaveBlock(screen->mSaveHeap, 5, (u16) v28);
-        if (v29->mBreed != 0xffff && v30 == 1) {
-            ResetHotelDog(v28);
+    for (hotelCheckIndex = 0; hotelCheckIndex < 5; hotelCheckIndex++) {
+        checkedDog = GetHotelDog(hotelCheckIndex);
+        loadResult = LoadSaveBlock(screen->mSaveHeap, 5, (u16) hotelCheckIndex);
+        if (checkedDog->mBreed != 0xffff && loadResult == 1) {
+            ResetHotelDog(hotelCheckIndex);
             intact = FALSE;
         }
     }
@@ -1223,29 +1223,29 @@ void SetupWalkParkField(s32 dog) {
     setup->mGuestDogIndex = guest;
 }
 
-void InitCompeFieldArgs(struct CompeFieldArgs *a0) {
-    s16 v1;
-    struct CompeEntrant *v2;
+void InitCompeFieldArgs(struct CompeFieldArgs *args) {
+    s16 i;
+    struct CompeEntrant *entrant;
 
-    a0->mTag = 0x434d5045;
-    a0->mPlace = 0;
-    a0->mTiedForFirst = FALSE;
-    a0->mDiscDogScore = 0;
-    a0->mAgilityScore = 0;
-    a0->mAgilityTime = 0;
-    a0->mAgilityTotal = 0;
-    a0->mDogShowScore = 0;
-    a0->mFirstJudgeTotal = 0;
-    a0->mSecondJudgeTotal = 0;
-    a0->mThirdJudgeTotal = 0;
-    v2 = a0->mEntrants;
-    for (v1 = 0; v1 < 4; v1++) {
-        v2->mPlace = 0;
-        v2->mNpcDogIndex = -1;
-        v2->mScore = 0;
-        v2->mTime = 0;
-        v2->mTimeOverLimit = 0;
-        v2++;
+    args->mTag = 0x434d5045;
+    args->mPlace = 0;
+    args->mTiedForFirst = FALSE;
+    args->mDiscDogScore = 0;
+    args->mAgilityScore = 0;
+    args->mAgilityTime = 0;
+    args->mAgilityTotal = 0;
+    args->mDogShowScore = 0;
+    args->mFirstJudgeTotal = 0;
+    args->mSecondJudgeTotal = 0;
+    args->mThirdJudgeTotal = 0;
+    entrant = args->mEntrants;
+    for (i = 0; i < 4; i++) {
+        entrant->mPlace = 0;
+        entrant->mNpcDogIndex = -1;
+        entrant->mScore = 0;
+        entrant->mTime = 0;
+        entrant->mTimeOverLimit = 0;
+        entrant++;
     }
 }
 

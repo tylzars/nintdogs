@@ -32,184 +32,184 @@ void NopUpdateLiveTestScene(void) {}
 
 void NopSetupLiveTestSceneMain(void) {}
 
-void UpdateLiveTestSceneMain(struct LiveTestScene *a0) {
-    u32 v1;
-    s32 v2;
-    u16 v3;
-    s32 v4;
-    u16 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    u16 v9;
-    s32 v10;
-    s32 v11;
-    u16 v12;
-    s32 v13;
-    u16 *v14;
-    s32 v15;
-    s32 v16;
-    u16 *v17;
-    BOOL v18;
-    s32 v19;
-    BOOL v20;
+void UpdateLiveTestSceneMain(struct LiveTestScene *scene) {
+    u32 currentMessageId;
+    s32 messageKeys;
+    u16 prevMessageId;
+    s32 prevFound;
+    u16 nextMessageId;
+    s32 nextFound;
+    s32 variantKeys;
+    s32 prevVariantMessageId;
+    u16 prevVariant;
+    s32 prevVariantFound;
+    s32 nextVariantMessageId;
+    u16 nextVariant;
+    s32 nextVariantFound;
+    u16 *text;
+    s32 lastPage;
+    s32 pageIndex;
+    u16 *textCursor;
+    BOOL isScanning;
+    s32 breakCount;
+    BOOL isPageBreak;
 
-    v1 = a0->mMessageId;
-    if (v1 >= 0x1b62) {
-        a0->mMessages = gMessageFiles->mMessages[6];
-    } else if (v1 >= 0x1770) {
-        a0->mMessages = gMessageFiles->mMessages[5];
+    currentMessageId = scene->mMessageId;
+    if (currentMessageId >= 0x1b62) {
+        scene->mMessages = gMessageFiles->mMessages[6];
+    } else if (currentMessageId >= 0x1770) {
+        scene->mMessages = gMessageFiles->mMessages[5];
     } else {
-        a0->mMessages = gMessageFiles->mMessages[4];
+        scene->mMessages = gMessageFiles->mMessages[4];
     }
-    v2 = gKeyState.mPressed;
-    if ((u16) (v2 & 0x40) != 0) {
-        v5 = a0->mMessageId;
-        v6 = -1;
-        while (v6 == -1) {
-            if (v5 < 0x280) {
-                v5++;
-                v6 = FindMessageIndex(a0->mMessages, v5, NULL);
-            } else if (v5 < 0x13fb) {
-                v5 = 0x13fb;
-                v6 = FindMessageIndex(a0->mMessages, 0x13fb, 0);
-            } else if (v5 < 0x1446) {
-                v5++;
-                v6 = FindMessageIndex(a0->mMessages, v5, NULL);
-            } else if (v5 < 0x1770) {
-                a0->mMessages = gMessageFiles->mMessages[5];
-                v5 = 0x1770;
-                v6 = FindMessageIndex(a0->mMessages, 0x1770, 0);
-            } else if (v5 < 0x1914) {
-                v5++;
-                v6 = FindMessageIndex(a0->mMessages, v5, NULL);
-            } else if (v5 < 0x1b62) {
-                v5 = 0x1b62;
-                a0->mMessages = gMessageFiles->mMessages[6];
-                v6 = FindMessageIndex(a0->mMessages, 0x1b62, 0);
-            } else if (v5 < 0x1b6c) {
-                v5++;
-                v6 = FindMessageIndex(a0->mMessages, v5, NULL);
+    messageKeys = gKeyState.mPressed;
+    if ((u16) (messageKeys & 0x40) != 0) {
+        nextMessageId = scene->mMessageId;
+        nextFound = -1;
+        while (nextFound == -1) {
+            if (nextMessageId < 0x280) {
+                nextMessageId++;
+                nextFound = FindMessageIndex(scene->mMessages, nextMessageId, NULL);
+            } else if (nextMessageId < 0x13fb) {
+                nextMessageId = 0x13fb;
+                nextFound = FindMessageIndex(scene->mMessages, 0x13fb, 0);
+            } else if (nextMessageId < 0x1446) {
+                nextMessageId++;
+                nextFound = FindMessageIndex(scene->mMessages, nextMessageId, NULL);
+            } else if (nextMessageId < 0x1770) {
+                scene->mMessages = gMessageFiles->mMessages[5];
+                nextMessageId = 0x1770;
+                nextFound = FindMessageIndex(scene->mMessages, 0x1770, 0);
+            } else if (nextMessageId < 0x1914) {
+                nextMessageId++;
+                nextFound = FindMessageIndex(scene->mMessages, nextMessageId, NULL);
+            } else if (nextMessageId < 0x1b62) {
+                nextMessageId = 0x1b62;
+                scene->mMessages = gMessageFiles->mMessages[6];
+                nextFound = FindMessageIndex(scene->mMessages, 0x1b62, 0);
+            } else if (nextMessageId < 0x1b6c) {
+                nextMessageId++;
+                nextFound = FindMessageIndex(scene->mMessages, nextMessageId, NULL);
             } else {
-                v5 = a0->mMessageId;
-                v6 = 0;
+                nextMessageId = scene->mMessageId;
+                nextFound = 0;
             }
         }
-        a0->mMessageId = v5;
-        a0->mVariantIndex = 0;
-        a0->mIsPaging = FALSE;
-    } else if ((u16) (v2 & 0x80) != 0) {
-        v3 = a0->mMessageId;
-        v4 = -1;
-        while (v4 == -1) {
-            if (v3 > 0x1b62) {
-                v3--;
-                v4 = FindMessageIndex(a0->mMessages, v3, NULL);
-            } else if (v3 == 0x1b62) {
-                a0->mMessages = gMessageFiles->mMessages[5];
-                v3 = 0x1914;
-                v4 = FindMessageIndex(a0->mMessages, 0x1914, 0);
-            } else if (v3 > 0x1770) {
-                v3--;
-                v4 = FindMessageIndex(a0->mMessages, v3, NULL);
-            } else if (v3 == 0x1770) {
-                a0->mMessages = gMessageFiles->mMessages[4];
-                v3 = 0x1446;
-                v4 = FindMessageIndex(a0->mMessages, 0x1446, 0);
-            } else if (v3 > 0x13fb) {
-                v3--;
-                v4 = FindMessageIndex(a0->mMessages, v3, NULL);
-            } else if (v3 == 0x13fb) {
-                v3 = 0x280;
-                v4 = FindMessageIndex(a0->mMessages, 0x280, 0);
-            } else if (v3 > 0x1f4) {
-                v3--;
-                v4 = FindMessageIndex(a0->mMessages, v3, NULL);
+        scene->mMessageId = nextMessageId;
+        scene->mVariantIndex = 0;
+        scene->mIsPaging = FALSE;
+    } else if ((u16) (messageKeys & 0x80) != 0) {
+        prevMessageId = scene->mMessageId;
+        prevFound = -1;
+        while (prevFound == -1) {
+            if (prevMessageId > 0x1b62) {
+                prevMessageId--;
+                prevFound = FindMessageIndex(scene->mMessages, prevMessageId, NULL);
+            } else if (prevMessageId == 0x1b62) {
+                scene->mMessages = gMessageFiles->mMessages[5];
+                prevMessageId = 0x1914;
+                prevFound = FindMessageIndex(scene->mMessages, 0x1914, 0);
+            } else if (prevMessageId > 0x1770) {
+                prevMessageId--;
+                prevFound = FindMessageIndex(scene->mMessages, prevMessageId, NULL);
+            } else if (prevMessageId == 0x1770) {
+                scene->mMessages = gMessageFiles->mMessages[4];
+                prevMessageId = 0x1446;
+                prevFound = FindMessageIndex(scene->mMessages, 0x1446, 0);
+            } else if (prevMessageId > 0x13fb) {
+                prevMessageId--;
+                prevFound = FindMessageIndex(scene->mMessages, prevMessageId, NULL);
+            } else if (prevMessageId == 0x13fb) {
+                prevMessageId = 0x280;
+                prevFound = FindMessageIndex(scene->mMessages, 0x280, 0);
+            } else if (prevMessageId > 0x1f4) {
+                prevMessageId--;
+                prevFound = FindMessageIndex(scene->mMessages, prevMessageId, NULL);
             } else {
-                v3 = a0->mMessageId;
-                v4 = 0;
+                prevMessageId = scene->mMessageId;
+                prevFound = 0;
             }
         }
-        a0->mMessageId = v3;
-        a0->mVariantIndex = 0;
-        a0->mIsPaging = FALSE;
+        scene->mMessageId = prevMessageId;
+        scene->mVariantIndex = 0;
+        scene->mIsPaging = FALSE;
     }
-    v7 = gKeyState.mPressed;
-    if ((u16) (v7 & 0x10) != 0) {
-        v11 = a0->mMessageId;
-        v12 = a0->mVariantIndex;
-        v13 = -1;
-        while (v13 == -1) {
-            if (v12 < 7) {
-                v12++;
-                v13 = FindMessageIndex(a0->mMessages, v11, v12);
+    variantKeys = gKeyState.mPressed;
+    if ((u16) (variantKeys & 0x10) != 0) {
+        nextVariantMessageId = scene->mMessageId;
+        nextVariant = scene->mVariantIndex;
+        nextVariantFound = -1;
+        while (nextVariantFound == -1) {
+            if (nextVariant < 7) {
+                nextVariant++;
+                nextVariantFound = FindMessageIndex(scene->mMessages, nextVariantMessageId, nextVariant);
             } else {
-                v12 = a0->mVariantIndex;
-                v13 = 0;
+                nextVariant = scene->mVariantIndex;
+                nextVariantFound = 0;
             }
         }
-        a0->mMessageId = v11;
-        a0->mVariantIndex = v12;
-        a0->mIsPaging = FALSE;
-    } else if ((u16) (v7 & 0x20) != 0) {
-        v8 = a0->mMessageId;
-        v9 = a0->mVariantIndex;
-        v10 = -1;
-        while (v10 == -1) {
-            if (v9 > 0) {
-                v9--;
-                v10 = FindMessageIndex(a0->mMessages, v8, v9);
+        scene->mMessageId = nextVariantMessageId;
+        scene->mVariantIndex = nextVariant;
+        scene->mIsPaging = FALSE;
+    } else if ((u16) (variantKeys & 0x20) != 0) {
+        prevVariantMessageId = scene->mMessageId;
+        prevVariant = scene->mVariantIndex;
+        prevVariantFound = -1;
+        while (prevVariantFound == -1) {
+            if (prevVariant > 0) {
+                prevVariant--;
+                prevVariantFound = FindMessageIndex(scene->mMessages, prevVariantMessageId, prevVariant);
             } else {
-                v9 = a0->mVariantIndex;
-                v10 = 0;
+                prevVariant = scene->mVariantIndex;
+                prevVariantFound = 0;
             }
         }
-        a0->mMessageId = v8;
-        a0->mVariantIndex = v9;
-        a0->mIsPaging = FALSE;
+        scene->mMessageId = prevVariantMessageId;
+        scene->mVariantIndex = prevVariant;
+        scene->mIsPaging = FALSE;
     }
     if ((u16) (gKeyState.mPressed & 1) == 0) {
         return;
     }
-    v14 = GetMessageTextById(a0->mMessages, a0->mMessageId, a0->mVariantIndex);
-    if (a0->mIsPaging) {
-        (a0->mPageIndex)++;
-        v15 = a0->mPageCount - 1;
-        v16 = a0->mPageIndex;
-        if (v16 >= v15) {
-            a0->mIsPaging = FALSE;
-            a0->mPageIndex = 0;
-            a0->mPageCount = 0;
+    text = GetMessageTextById(scene->mMessages, scene->mMessageId, scene->mVariantIndex);
+    if (scene->mIsPaging) {
+        (scene->mPageIndex)++;
+        lastPage = scene->mPageCount - 1;
+        pageIndex = scene->mPageIndex;
+        if (pageIndex >= lastPage) {
+            scene->mIsPaging = FALSE;
+            scene->mPageIndex = 0;
+            scene->mPageCount = 0;
         }
     } else {
-        v17 = v14;
-        v18 = TRUE;
-        v19 = 0;
-        while (v18) {
-            if (v17[0] == 0) {
-                v18 = FALSE;
+        textCursor = text;
+        isScanning = TRUE;
+        breakCount = 0;
+        while (isScanning) {
+            if (textCursor[0] == 0) {
+                isScanning = FALSE;
             } else {
-                v20 = FALSE;
-                if (((u16) (v17[1] >> 8) << 0x10 | v17[2]) == 0) {
-                    v20 = TRUE;
+                isPageBreak = FALSE;
+                if (((u16) (textCursor[1] >> 8) << 0x10 | textCursor[2]) == 0) {
+                    isPageBreak = TRUE;
                 }
-                if (v20) {
-                    v19++;
+                if (isPageBreak) {
+                    breakCount++;
                 }
             }
-            v17++;
+            textCursor++;
         }
-        a0->mPageCount = v19 + 1;
-        if (a0->mPageCount != 0) {
-            a0->mIsPaging = TRUE;
+        scene->mPageCount = breakCount + 1;
+        if (scene->mPageCount != 0) {
+            scene->mIsPaging = TRUE;
         } else {
-            a0->mIsPaging = FALSE;
+            scene->mIsPaging = FALSE;
         }
-        a0->mPageIndex = 0;
+        scene->mPageIndex = 0;
     }
     FillObjTextBox(FindObjTextBox(0, 4), 0);
-    PrintTextBoxAtWithInsert(0, 4, 2, 2, 1, 3, v14, 1, GetTextInsertPlaceholder);
-    if (a0->mIsPaging) {
+    PrintTextBoxAtWithInsert(0, 4, 2, 2, 1, 3, text, 1, GetTextInsertPlaceholder);
+    if (scene->mIsPaging) {
         SetScriptNextOpen(TRUE);
         return;
     }
@@ -288,26 +288,26 @@ s32 GetScriptBreedBranch(void) {
 
 s32 GetScriptBranchIndex(s32 window, s32 branchId) {
     s32 branch;
-    struct DogSaveData *v2;
-    struct DogContestRecord *v3;
-    s32 v4;
-    struct DogObject *v5;
-    u32 v6;
-    s32 v10;
-    u16 v11;
-    s32 v12;
-    u16 v13;
-    struct FieldControl *v14;
-    s32 v15;
-    s32 v16;
-    s32 v17;
-    struct FieldModeWork *v18;
-    s32 v19;
-    struct PanelState *v20;
-    struct Unk020f8ca0 *v21;
-    u32 v22;
-    u32 v23;
-    u32 v24;
+    struct DogSaveData *saveData;
+    struct DogContestRecord *record;
+    s32 compeKind;
+    struct DogObject *dog;
+    u32 dogPoints;
+    s32 catchCase;
+    u16 distance;
+    s32 roundedFrames;
+    u16 seconds;
+    struct FieldControl *control;
+    s32 catchPoints;
+    s32 catchKind;
+    s32 compeClass;
+    struct FieldModeWork *modeWork;
+    s32 modeValue;
+    struct PanelState *panel;
+    struct Unk020f8ca0 *scores;
+    u32 firstScore;
+    u32 secondScore;
+    u32 thirdScore;
 
     branch = 0xffff;
     switch (branchId) {
@@ -325,33 +325,33 @@ s32 GetScriptBranchIndex(s32 window, s32 branchId) {
             }
             break;
         case 7:
-            v2 = GetDogSaveData(GetDogObject(gFieldSetup->mDogIndex));
-            v3 = NULL;
-            v4 = gFieldSetup->mCompeKind;
-            switch (v4) {
+            saveData = GetDogSaveData(GetDogObject(gFieldSetup->mDogIndex));
+            record = NULL;
+            compeKind = gFieldSetup->mCompeKind;
+            switch (compeKind) {
                 default:
-                    if (v4 == 2) {
-                        v3 = &v2->mDogShowRecord;
+                    if (compeKind == 2) {
+                        record = &saveData->mDogShowRecord;
                     }
                     break;
                 case 0:
-                    v3 = &v2->mDiscDogRecord;
+                    record = &saveData->mDiscDogRecord;
                     break;
                 case 1:
-                    v3 = &v2->mAgilityRecord;
+                    record = &saveData->mAgilityRecord;
                     break;
             }
-            if (v3->mWinStreak > 1) {
+            if (record->mWinStreak > 1) {
                 branch = 0;
             } else {
                 branch = 1;
             }
             break;
         case 0x7d0:
-            v5 = GetDogObject(gFieldSetup->mDogIndex);
-            if (v5 != NULL) {
-                v6 = GetDogPoints(v5);
-                branch = v6 <= 0x3c ? 2 : v6 <= 0x78;
+            dog = GetDogObject(gFieldSetup->mDogIndex);
+            if (dog != NULL) {
+                dogPoints = GetDogPoints(dog);
+                branch = dogPoints <= 0x3c ? 2 : dogPoints <= 0x78;
             }
             break;
         case 0x13f0:
@@ -365,8 +365,8 @@ s32 GetScriptBranchIndex(s32 window, s32 branchId) {
             branch = (u16) GetRopeItemPoint1Height(GetItemOrNull_inline(gFieldControl->mItemIndex));
             break;
         case 0x13ee:
-            v10 = gFieldControl->mCatchKind + 1;
-            switch (v10) {
+            catchCase = gFieldControl->mCatchKind + 1;
+            switch (catchCase) {
                 case 3:
                     branch = 0;
                     break;
@@ -382,27 +382,27 @@ s32 GetScriptBranchIndex(s32 window, s32 branchId) {
             }
             break;
         case 0x13f4:
-            v11 = FROM_FIXED12(GetDiscThrowDistance());
-            branch = v11 == 0 ? 0 : v11 < 0xa ? 1 : v11 < 0x46 ? 2 : 3;
+            distance = FROM_FIXED12(GetDiscThrowDistance());
+            branch = distance == 0 ? 0 : distance < 0xa ? 1 : distance < 0x46 ? 2 : 3;
             break;
         case 0x13ef:
-            v12 = gFieldWork->mModeWork->mTimer + 0x3b;
-            v13 = v12 / 0x3c;
-            branch = v13 == 0 ? 0 : v13 <= 0xa ? 1 : v13 <= 0x14 ? 2 : v13 <= 0x1e ? 3 : 4;
+            roundedFrames = gFieldWork->mModeWork->mTimer + 0x3b;
+            seconds = roundedFrames / 0x3c;
+            branch = seconds == 0 ? 0 : seconds <= 0xa ? 1 : seconds <= 0x14 ? 2 : seconds <= 0x1e ? 3 : 4;
             break;
         case 0x13f1:
-            v14 = gFieldControl;
-            v15 = v14->mCatchPoints;
-            if (v15 == 0) {
-                v16 = v14->mCatchKind;
-                branch = v16 == -1 || v16 == 0;
+            control = gFieldControl;
+            catchPoints = control->mCatchPoints;
+            if (catchPoints == 0) {
+                catchKind = control->mCatchKind;
+                branch = catchKind == -1 || catchKind == 0;
             } else {
-                branch = v15 <= 6 ? 2 : 3;
+                branch = catchPoints <= 6 ? 2 : 3;
             }
             break;
         case 5:
-            v17 = gFieldWork->mCompeClass;
-            switch (v17) {
+            compeClass = gFieldWork->mCompeClass;
+            switch (compeClass) {
                 case 1:
                     branch = 0;
                     break;
@@ -428,20 +428,20 @@ s32 GetScriptBranchIndex(s32 window, s32 branchId) {
             }
             break;
         case 0x1770:
-            v18 = gFieldWork->mModeWork;
-            v19 = v18->mKind == 6 ? v18->mUnk_20 : 0;
-            branch = (u16) v19;
+            modeWork = gFieldWork->mModeWork;
+            modeValue = modeWork->mKind == 6 ? modeWork->mUnk_20 : 0;
+            branch = (u16) modeValue;
             break;
         case 0x1771:
             branch = GetDogShowTrickValue();
             break;
         case 0x1772:
-            v20 = gPanel;
-            v21 = &v20->mDogShowJudgeScores;
-            v22 = v20->mDogShowJudgeScores.mUnk_00;
-            v23 = v21->mUnk_04;
-            v24 = v21->mUnk_08;
-            branch = (v22 > v23 && v22 > v24) ? 0 : v23 > v24 ? 1 : 2;
+            panel = gPanel;
+            scores = &panel->mDogShowJudgeScores;
+            firstScore = panel->mDogShowJudgeScores.mUnk_00;
+            secondScore = scores->mUnk_04;
+            thirdScore = scores->mUnk_08;
+            branch = (firstScore > secondScore && firstScore > thirdScore) ? 0 : secondScore > thirdScore ? 1 : 2;
             break;
     }
     return branch;

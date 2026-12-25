@@ -250,18 +250,18 @@ void ResetCompeSelection(void) {
     ResetCompeSelectButtons();
 }
 
-void RequestItemListScene(s32 category, s32 a1) {
+void RequestItemListScene(s32 category, s32 itemId) {
     s32 mode;
 
     mode = gConsole->mItemListMode;
     if (category == 4 && mode != 1) {
         RequestConsoleScene(0xc);
-        gConsole->mAccessoryFocusItemId = a1;
+        gConsole->mAccessoryFocusItemId = itemId;
         return;
     }
     RequestConsoleScene(7);
     gConsole->mItemListCategory = category;
-    gConsole->mItemListStartItemId = a1;
+    gConsole->mItemListStartItemId = itemId;
 }
 
 void SetPickedItem(s32 itemKind, s32 itemNumber) {
@@ -282,14 +282,14 @@ void RequestFriendInfoScene(s32 friendEntry) {
     gConsole->mFriendIndex = friendEntry;
 }
 
-void RequestDogInfoScene(s32 a0) {
+void RequestDogInfoScene(s32 dogIndex) {
     RequestConsoleScene(0x1e);
-    gConsole->mDogInfoDogIndex = a0;
+    gConsole->mDogInfoDogIndex = dogIndex;
 }
 
-void RequestDogReportScene(s32 a0) {
+void RequestDogReportScene(s32 dogIndex) {
     RequestConsoleScene(0x1f);
-    gConsole->mDogReportDogIndex = a0;
+    gConsole->mDogReportDogIndex = dogIndex;
 }
 
 void RequestDogSelectScene(void) {
@@ -382,7 +382,7 @@ s32 GetScriptLine(void) {
     return line;
 }
 
-void SetScriptLineByTimeLeft(s32 a0) {
+void SetScriptLineByTimeLeft(s32 fieldMode) {
     if ((u16) gFieldWork->mModeWork->mTimer != 0) {
         gConsole->mScriptData.mNextLineId = 0xa;
         return;
@@ -447,9 +447,9 @@ void RequestRecycleGroupScene(void) {
     gConsole->mShopParams.mExitRequested = FALSE;
 }
 
-void RequestShopDetailScene(BOOL a0) {
+void RequestShopDetailScene(BOOL singleItem) {
     RequestConsoleScene(0x19);
-    gConsole->mSingleItem = a0;
+    gConsole->mSingleItem = singleItem;
 }
 
 void RequestKennelTopScene(void) {
@@ -468,9 +468,9 @@ void RequestDogHotelSelectScene(void) {
     RequestConsoleScene(0x1d);
 }
 
-void RequestTrickListScene(s32 a0) {
+void RequestTrickListScene(s32 dogIndex) {
     RequestConsoleScene(0x20);
-    gConsole->mTrickListDogIndex = a0;
+    gConsole->mTrickListDogIndex = dogIndex;
 }
 
 void RequestFriendListScene(void) {

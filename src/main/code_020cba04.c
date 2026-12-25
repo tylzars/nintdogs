@@ -34,9 +34,9 @@ void LocateMessageSections(void *outFile, void *fileData) {
     u32 i;
     u8 *section;
     struct MessageFile *file;
-    struct MessageFileHeader *v4;
+    struct MessageFileHeader *header;
 
-    v4 = fileData;
+    header = fileData;
     file = outFile;
     i = 0;
     file->mInfSection = NULL;
@@ -52,7 +52,7 @@ void LocateMessageSections(void *outFile, void *fileData) {
     file->mLabels = NULL;
     section = fileData;
     section += 0x20;
-    for (; i < v4->mSectionCount; i++) {
+    for (; i < header->mSectionCount; i++) {
         switch (*(u32 *) section) {
             case MESSAGE_SECTION_INF1:
                 file->mInfSection = section;

@@ -246,11 +246,11 @@ void PlayDogSelectEnterSound(void) {
 }
 
 static inline void ReportKeepScreenPress(void) {
-    struct Console *v1;
+    struct Console *console;
 
     gConsole->mKeepPressDone = 4;
-    v1 = gConsole;
-    v1->mKeepScreenPressScene = v1->mScene;
+    console = gConsole;
+    console->mKeepScreenPressScene = console->mScene;
 }
 
 void ReportKeepPress(struct KeepState *keep) {

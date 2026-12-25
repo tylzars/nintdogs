@@ -106,7 +106,7 @@ void ResetNetPartnerData(struct NetPartnerData *partner);
 void NopNetPlayModeWork(void);
 void UpdateNetPlayModeWork(struct NetPlayModeWork *work);
 struct FieldModeWork *CreateNetPlayModeWork(NNSFndHeapHandle heap);
-u16 *GetBathOrBrushingMessageInsert(s32 tag, s32 a1);
+u16 *GetBathOrBrushingMessageInsert(s32 tag, s32 variant);
 void UpdateBathFieldState(struct FieldControl *control);
 void UpdateBrushingFieldState(struct FieldControl *control);
 void NopWalkModeWork(void);

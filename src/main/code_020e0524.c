@@ -298,12 +298,12 @@ static inline void AddItemWithKey(struct ItemKey *key, s32 itemId, s32 count) {
     AddItem(key, count);
 }
 
-static inline BOOL IsOneScreenFadeItem(s32 a0) {
-    BOOL v1;
-    BOOL v2;
+static inline BOOL IsOneScreenFadeItem(s32 itemId) {
+    BOOL isNon2DItem;
+    BOOL isOneScreenFade;
 
-    v2 = FALSE;
-    switch (a0 - 0x4f) {
+    isOneScreenFade = FALSE;
+    switch (itemId - 0x4f) {
         case 0:
         case 1:
         case 2:
@@ -326,16 +326,16 @@ static inline BOOL IsOneScreenFadeItem(s32 a0) {
         case 0x13:
         case 0x14:
         case 0x15:
-            v1 = FALSE;
+            isNon2DItem = FALSE;
             break;
         default:
-            v1 = TRUE;
+            isNon2DItem = TRUE;
             break;
     }
-    if (!v1) {
-        v2 = TRUE;
+    if (!isNon2DItem) {
+        isOneScreenFade = TRUE;
     }
-    return v2;
+    return isOneScreenFade;
 }
 
 static inline void LeaveItemUse(struct FieldControl *field, s32 nextState, BOOL isOneScreenFade) {

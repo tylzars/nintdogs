@@ -111,7 +111,7 @@ BOOL IsFieldLeaveDone(struct FieldControl *control) {
     s32 fadeFlags;
     BOOL done;
     struct Console *console;
-    enum { PREV_SCENE_FIRST } v4;
+    enum { PREV_SCENE_FIRST } prevScene;
 
     fadeFlags = control->mLeaveScreens;
     done = TRUE;
@@ -126,8 +126,8 @@ BOOL IsFieldLeaveDone(struct FieldControl *control) {
     } else {
         console = gConsole;
         if (console) {
-            v4 = console->mPrevScene;
-            if (console->mScene == v4) {
+            prevScene = console->mPrevScene;
+            if (console->mScene == prevScene) {
                 done = FALSE;
             }
         }
@@ -1284,27 +1284,27 @@ s32 GetDiscThrowDistance(void) {
     struct FieldControl *control;
     s32 itemIndex;
     struct Field *field;
-    s32 v4;
+    s32 fieldRadius;
     struct ItemObject *item;
     s32 distance;
     Vec3 itemPos;
-    enum { NO_THROW_DISTANCE } v8;
+    enum { NO_THROW_DISTANCE } noDistance;
 
     control = gFieldControl;
     if (control->mCatchKind == -2) {
         itemIndex = control->mItemIndex;
         field = gField;
-        v4 = field->mRadius;
-        v8 = NO_THROW_DISTANCE;
+        fieldRadius = field->mRadius;
+        noDistance = NO_THROW_DISTANCE;
         item = GetItemOrNull_inline(itemIndex);
         if (!item) {
-            return v8;
+            return noDistance;
         }
         if (item->mStatus.mState == 3) {
-            return v8;
+            return noDistance;
         }
         itemPos = item->mMotion.mPos;
-        distance = v4 + field->mOffsetZ - itemPos.z;
+        distance = fieldRadius + field->mOffsetZ - itemPos.z;
         if (distance < 0) {
             distance = 0;
         }
@@ -1318,25 +1318,25 @@ s32 ComputeDiscCatchPoints(s32 catchKind, s32 *rankOut, s32 *distanceOut) {
     s32 itemIndex;
     s16 points;
     s32 distance;
-    s32 v5;
+    s32 fieldRadius;
     struct ItemObject *item;
     s32 rank;
-    s32 v9;
-    Vec3 b0;
+    s32 bonus;
+    Vec3 itemPos;
 
     field = gField;
     itemIndex = gFieldControl->mItemIndex;
     points = 0;
     distance = 0;
-    v5 = field->mRadius;
+    fieldRadius = field->mRadius;
     if (itemIndex < 0 || gItemManager->mItemCount <= itemIndex) {
         item = NULL;
     } else {
         item = gItemManager->mItems[itemIndex];
     }
     if (item && item->mStatus.mState != 3) {
-        b0 = item->mMotion.mPos;
-        distance = v5 + field->mOffsetZ - b0.z;
+        itemPos = item->mMotion.mPos;
+        distance = fieldRadius + field->mOffsetZ - itemPos.z;
         if (distance < 0) {
             distance = 0;
         }
@@ -1356,11 +1356,11 @@ s32 ComputeDiscCatchPoints(s32 catchKind, s32 *rankOut, s32 *distanceOut) {
         rank = 0;
     }
     if (rank > 0) {
-        v9 = 0;
+        bonus = 0;
         if (catchKind >= 2) {
-            v9 = 1;
+            bonus = 1;
         }
-        points = v9 + ((rank - 1 << 1) + 1);
+        points = bonus + ((rank - 1 << 1) + 1);
     }
     *rankOut = rank;
     return points;

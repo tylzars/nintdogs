@@ -137,7 +137,7 @@ void UpdateNewItemFieldState(struct FieldControl *control) {
     }
 }
 
-u16 *GetVoiceMessageInsert(s32 tag, s32 a1) {
+u16 *GetVoiceMessageInsert(s32 tag, s32 variant) {
     u16 *text;
 
     text = NULL;

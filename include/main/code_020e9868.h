@@ -9,7 +9,7 @@ extern u16 gEmptyNewItemText[];
 extern u16 gEmptyItemKindText[];
 
 u16 *GetNewItemMessageInsert(s32 tag, s32 variant);
-u16 *GetUnlockMessageInsert(s32 tag, s32 a1);
+u16 *GetUnlockMessageInsert(s32 tag, s32 variant);
 BOOL TryStartNewItem(void *control);
 BOOL TryShowNewUnlock(struct FieldControl *control);
 void RequestHomeNextState(struct FieldControl *control);

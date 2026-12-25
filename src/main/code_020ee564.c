@@ -37,12 +37,12 @@ struct Console *CreateConsole(s32 kind, NNSFndHeapHandle heap) {
     struct Console *second;
     struct Console *third;
     struct Console *fourth;
-    u16 b0;
+    u16 fill;
 
     console = HeapAlloc(heap, 0x1116c);
-    b0 = 0;
+    fill = 0;
     gConsole = console;
-    MIi_CpuClear16(*(u16 *) &b0, console, 0x1116c);
+    MIi_CpuClear16(*(u16 *) &fill, console, 0x1116c);
     console->mMode = kind;
     InitConsoleArchives(console, heap);
     InitConsole(console);
@@ -129,9 +129,9 @@ void InitConsole(struct Console *console) {
     struct ClockState *dateTime;
     struct DateTime *previous;
     struct Console *current;
-    u16 b0;
-    u16 b2;
-    u16 b4;
+    u16 sceneFill;
+    u16 layerFill;
+    u16 textFill;
 
     console->mState = 0;
     console->mUpdateBlocked = 0;
@@ -140,10 +140,10 @@ void InitConsole(struct Console *console) {
     console->mHandlers = gConsoleSceneHandlers[0];
     console->mMainOamBuffer = NULL;
     console->mSubOamBuffer = NULL;
-    b0 = 0;
-    MIi_CpuClear16(*(u16 *) &b0, &console->mSceneWork, 0x1d20);
-    b2 = 0;
-    MIi_CpuClear16(*(u16 *) &b2, &console->mLayers, 0xa50);
+    sceneFill = 0;
+    MIi_CpuClear16(*(u16 *) &sceneFill, &console->mSceneWork, 0x1d20);
+    layerFill = 0;
+    MIi_CpuClear16(*(u16 *) &layerFill, &console->mLayers, 0xa50);
     console->mLastTick = 0;
     console->mElapsedTime = 0;
     console->mMainTouchEnabled = FALSE;
@@ -195,8 +195,8 @@ void InitConsole(struct Console *console) {
     console->mEnterDone = FALSE;
     console->mLeaveDone = FALSE;
     console->mActionRequested = 0;
-    b4 = 0;
-    MIi_CpuClear16(*(u16 *) &b4, console->mTextBuffer, 0x400);
+    textFill = 0;
+    MIi_CpuClear16(*(u16 *) &textFill, console->mTextBuffer, 0x400);
     InitScriptWindow();
     current = gConsole;
     current->mTransferMask |= -1;
@@ -224,7 +224,7 @@ void ChangeConsoleScene(s32 sceneId) {
     struct SceneHandlers *handlers;
     struct Console *console;
     struct Console *state;
-    u16 b0;
+    u16 sceneFill;
 
     handlers = gConsoleSceneHandlers[sceneId];
     gConsole->mObjCharOffsets[0] = 0;
@@ -240,8 +240,8 @@ void ChangeConsoleScene(s32 sceneId) {
     console->mEnterDone = FALSE;
     console->mLeaveDone = FALSE;
     console->mActionRequested = 0;
-    b0 = 0;
-    MIi_CpuClear16(*(u16 *) &b0, &gConsole->mSceneWork, 0x1c18);
+    sceneFill = 0;
+    MIi_CpuClear16(*(u16 *) &sceneFill, &gConsole->mSceneWork, 0x1c18);
     RecordConsoleHeapState();
     ClearTextBoxChars();
     state = gConsole;

@@ -26,13 +26,13 @@ struct SceneHandlers gItemListSceneHandlers = {0,
                                                SetupItemListSceneLeave,
                                                UpdateItemListSceneLeave};
 
-static inline void ClearItemCountText(struct ItemCountText *a0) {
-    u16 *v1 = (u16 *) a0;
+static inline void ClearItemCountText(struct ItemCountText *countText) {
+    u16 *text = (u16 *) countText;
 
-    v1[0] = 0;
-    v1[1] = 0;
-    v1[2] = 0;
-    v1[3] = 0;
+    text[0] = 0;
+    text[1] = 0;
+    text[2] = 0;
+    text[3] = 0;
 }
 
 void DrawItemListRow(s32 row, s32 itemIndex) {

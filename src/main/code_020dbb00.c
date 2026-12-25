@@ -27,12 +27,12 @@ struct FieldModeWork *gFieldModeWork;
 void ScoreDiscCatch(s32 catchKind) {
     struct FieldControl *control;
     s32 oldPoints;
-    struct FieldControl *v3;
-    struct FieldControl *v4;
-    struct FieldControl *v5;
-    struct FieldControl *v6;
-    s32 v7;
-    s32 v8;
+    struct FieldControl *controlForCatch;
+    struct FieldControl *controlForTotal;
+    struct FieldControl *controlForLimit;
+    struct FieldControl *controlForDisplay;
+    s32 catchCase;
+    s32 gainedPoints;
     s32 rank;
 
     control = gFieldControl;
@@ -43,37 +43,37 @@ void ScoreDiscCatch(s32 catchKind) {
     }
     control->mCatchKind = catchKind;
     gFieldControl->mIsDiscThrown = FALSE;
-    v3 = gFieldControl;
-    if (v3->mCatchKind > 0) {
-        gFieldControl->mCatchPoints = ComputeDiscCatchPoints(catchKind, &rank, &v3->mThrowDistance);
-        v4 = gFieldControl;
-        v4->mTotalPoints += v4->mCatchPoints;
-        v5 = gFieldControl;
-        if (v5->mTotalPoints > 0x270f) {
-            v5->mTotalPoints = 0x270f;
+    controlForCatch = gFieldControl;
+    if (controlForCatch->mCatchKind > 0) {
+        gFieldControl->mCatchPoints = ComputeDiscCatchPoints(catchKind, &rank, &controlForCatch->mThrowDistance);
+        controlForTotal = gFieldControl;
+        controlForTotal->mTotalPoints += controlForTotal->mCatchPoints;
+        controlForLimit = gFieldControl;
+        if (controlForLimit->mTotalPoints > 0x270f) {
+            controlForLimit->mTotalPoints = 0x270f;
         }
     } else {
-        ComputeDiscCatchPoints(catchKind, &rank, &v3->mThrowDistance);
+        ComputeDiscCatchPoints(catchKind, &rank, &controlForCatch->mThrowDistance);
     }
-    v6 = gFieldControl;
-    if ((v6->mFlags & 0x10) == 0) {
+    controlForDisplay = gFieldControl;
+    if ((controlForDisplay->mFlags & 0x10) == 0) {
         return;
     }
-    v7 = v6->mCatchKind + 1;
-    v8 = v6->mTotalPoints - oldPoints;
-    switch (v7) {
+    catchCase = controlForDisplay->mCatchKind + 1;
+    gainedPoints = controlForDisplay->mTotalPoints - oldPoints;
+    switch (catchCase) {
         case 0:
         case 1:
-            ShowDcPoints(3, v8);
+            ShowDcPoints(3, gainedPoints);
             PlayAreaLevelSound(8, rank);
             break;
         case 2:
-            ShowDcPoints(2, v8);
-            PlayAreaLevelSound(9, v8);
+            ShowDcPoints(2, gainedPoints);
+            PlayAreaLevelSound(9, gainedPoints);
             break;
         case 3:
-            ShowDcPoints(1, v8);
-            PlayAreaLevelSound(0xa, v8);
+            ShowDcPoints(1, gainedPoints);
+            PlayAreaLevelSound(0xa, gainedPoints);
             break;
     }
     SetScriptLine(9);
@@ -258,8 +258,8 @@ void RequestFieldItemCreate(struct FieldControl *control) {
 
 void CreateFieldItems(struct FieldControl *control) {
     s32 itemId;
-    s32 v2;
-    s32 v3;
+    s32 spawnType;
+    s32 i;
 
     itemId = control->mItemId;
     if (!control->mItemCreateRequested) {
@@ -268,8 +268,8 @@ void CreateFieldItems(struct FieldControl *control) {
     if (!IsItemLoaded()) {
         return;
     }
-    v2 = GetItemSpawnType(control->mItemId);
-    switch (v2) {
+    spawnType = GetItemSpawnType(control->mItemId);
+    switch (spawnType) {
         case 0:
             control->mItemIndex = PlaceFieldItem(0, itemId, 2);
             break;
@@ -278,7 +278,7 @@ void CreateFieldItems(struct FieldControl *control) {
             break;
         case 2:
             control->mItemIndex = 0;
-            for (v3 = 0; v3 < GetItemObjectCount(itemId); v3++) {
+            for (i = 0; i < GetItemObjectCount(itemId); i++) {
                 PlaceFieldItem(0, itemId, 2);
             }
             break;
@@ -291,7 +291,7 @@ void CreateFieldItems(struct FieldControl *control) {
 
 void UpdateFieldItemLoad(struct FieldControl *control) {
     s32 loadState;
-    s32 v2;
+    s32 spawnType;
 
     loadState = control->mItemLoadState;
     switch (loadState) {
@@ -302,8 +302,8 @@ void UpdateFieldItemLoad(struct FieldControl *control) {
                 return;
             }
             StartItemLoad(0, control->mItemId);
-            v2 = GetItemSpawnType(control->mItemId);
-            switch (v2) {
+            spawnType = GetItemSpawnType(control->mItemId);
+            switch (spawnType) {
                 case 0:
                 case 1:
                 case 2:
@@ -334,19 +334,19 @@ void RunFieldModeWorkCallback(void) {
 enum ChosenDogIndex { CHOSEN_DOG_INDEX_FIRST, CHOSEN_DOG_INDEX_SECOND };
 
 void InitFieldModeWork(void *work) {
-    struct FieldModeWork *v2 = work;
-    enum ChosenDogIndex v1;
-    v2->mKind = 0;
-    v2->mTimer = 0;
-    v2->mState = 0;
-    v2->mStateFrames = 0;
-    v2->mStartTimer = 0;
-    v1 = -1;
-    v2->mChosenDogIndex = v1;
-    v2->mDone = FALSE;
-    v2->mNextActivity = NULL;
-    v2->mUpdate = NULL;
-    v2->mCallback = NULL;
+    struct FieldModeWork *modeWork = work;
+    enum ChosenDogIndex noDog;
+    modeWork->mKind = 0;
+    modeWork->mTimer = 0;
+    modeWork->mState = 0;
+    modeWork->mStateFrames = 0;
+    modeWork->mStartTimer = 0;
+    noDog = -1;
+    modeWork->mChosenDogIndex = noDog;
+    modeWork->mDone = FALSE;
+    modeWork->mNextActivity = NULL;
+    modeWork->mUpdate = NULL;
+    modeWork->mCallback = NULL;
 }
 
 void *CreateFieldModeWork(NNSFndHeapHandle heap, s32 mode, s32 compeArgs, void *args) {

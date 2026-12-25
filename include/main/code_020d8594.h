@@ -209,7 +209,7 @@ struct FieldSetup *CreateFieldSetup(NNSFndHeapHandle heap);
 void SetupKennelIntroField(void);
 void SetupHomeField(struct HomeFieldArgs *args, struct ActivityResult *result);
 void SetupWalkParkField(s32 dog);
-void InitCompeFieldArgs(struct CompeFieldArgs *a0);
+void InitCompeFieldArgs(struct CompeFieldArgs *args);
 void SetupDiscDogCompeField(void *args, s32 dog, s32 dogClass);
 void SetupAgilityCompeField(void *args, s32 dog, s32 dogClass);
 void SetupWalkAgilityField(struct CompeFieldArgs *args, s32 dog, s32 dogClass);

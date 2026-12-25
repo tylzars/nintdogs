@@ -104,7 +104,7 @@ u16 *GetNewItemMessageInsert(s32 tag, s32 variant) {
     return text;
 }
 
-u16 *GetUnlockMessageInsert(s32 tag, s32 a1) {
+u16 *GetUnlockMessageInsert(s32 tag, s32 variant) {
     u16 *text;
     struct FriendProfile *sender;
 

@@ -1,6 +1,6 @@
 #include "main/code_020ed0ac.h"
 
-u16 *GetTextInsertPlaceholder(s32 code, s32 a1) {
+u16 *GetTextInsertPlaceholder(s32 code, s32 variant) {
     void *text;
 
     text = L"mmmmmmmmmm";

@@ -320,13 +320,13 @@ struct FieldModeWork *CreateFieldMode11Work(NNSFndHeapHandle heap) {
 
 u16 *GetFieldTagText(s32 tag, s32 which) {
     u16 *text;
-    u32 v4;
+    u32 tagValue;
     struct DogObject *dog;
     struct Trick *entry;
 
     text = gEmptyFieldTagText;
-    v4 = tag;
-    switch (v4) {
+    tagValue = tag;
+    switch (tagValue) {
         case 0x30000:
             text = GetOwnerName();
             break;

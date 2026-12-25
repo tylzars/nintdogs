@@ -42,14 +42,14 @@ void *CreateView3d(NNSFndHeapHandle heap, struct View3dParams *params) {
 }
 
 void InitSystemGlobals(void) {
-    volatile u16 b0;
+    volatile u16 fill;
     OwnerInfo ownerInfo;
 
-    b0 = 0;
+    fill = 0;
     gSystemFlags.mPrintFlags = 0;
     gSystemFlags.mPictoChatScanOn = FALSE;
     gSystemFlags.mUnk_04 = 1;
-    MIi_CpuClear16(b0, &gLastProfileId, 8);
+    MIi_CpuClear16(fill, &gLastProfileId, 8);
     OS_GetOwnerInfo(&ownerInfo);
     gSystemFlags.mUnk_04 = 1;
 }

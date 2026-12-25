@@ -24,7 +24,7 @@ struct NetItemModeWork {
 
 extern u16 gEmptyInsertText[];
 
-u16 *GetNetItemMessageInsert(s32 tag, s32 a1);
+u16 *GetNetItemMessageInsert(s32 tag, s32 variant);
 void UpdateNetItemAskFieldState(struct FieldControl *control);
 void UpdateNetItemPickFieldState(struct FieldControl *control);
 void NopNetItemModeWork(void);
@@ -35,7 +35,7 @@ void UpdateWalkMeetModeWork(struct WalkMeetModeWork *work);
 struct FieldModeWork *CreateWalkMeetModeWork(NNSFndHeapHandle heap);
 void UpdateOptionTopFieldState(struct FieldControl *control);
 void UpdateOwnerInfoFieldState(struct FieldControl *control);
-u16 *GetEmptyMessageInsert(s32 a0, s32 a1);
+u16 *GetEmptyMessageInsert(s32 tag, s32 variant);
 void UpdateNameEntryFieldState(struct FieldControl *control);
 void UpdateCommentEntryFieldState(struct FieldControl *control);
 struct DisplaySettings *CreateSaveScreenDisplay(NNSFndHeapHandle heap);

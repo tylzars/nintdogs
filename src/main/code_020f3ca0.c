@@ -134,7 +134,7 @@ void UpdateKeepItemCells(struct KeepState *keep) {
     SetCellVisible(3, 0x1d, subVisible);
 }
 
-void HideKeepCells(struct KeepState *a0) {
+void HideKeepCells(struct KeepState *keep) {
     s32 subIndex;
     s32 mainIndex;
 

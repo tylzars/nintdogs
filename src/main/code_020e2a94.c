@@ -374,13 +374,13 @@ void UpdateCompeEndTask(struct FieldModeWork *task) {
             RequestPlaceItemLoad(gFieldWork->mCompeArgs->mPlace);
             place = gFieldWork->mCompeArgs->mPlace;
             if (place >= 1 && place <= 3) {
-                Vec3 b0 = {0, 0xc000, 0};
+                Vec3 emitterPos = {0, 0xc000, 0};
 
                 holder = gEffects;
                 manager = holder ? holder->mManager : NULL;
-                SPLManager_CreateEmitter(manager, 5, &b0);
-                SPLManager_CreateEmitter(manager, 6, &b0);
-                SPLManager_CreateEmitter(manager, 7, &b0);
+                SPLManager_CreateEmitter(manager, 5, &emitterPos);
+                SPLManager_CreateEmitter(manager, 6, &emitterPos);
+                SPLManager_CreateEmitter(manager, 7, &emitterPos);
             }
             OpenDcEndWindow((s16) (gFieldWork->mCompeArgs->mPlace - 1));
             sound = 7;

@@ -600,7 +600,7 @@ s32 GetDogStat5HighLimit(struct DogObject *dog);
 void RefreshDogConditionKind(struct DogObject *dog);
 s32 GetDogTopDriftStatIndex(struct DogSaveData *saveData);
 BOOL IsDogSleepTime(struct DogObject *dog);
-void ApplyElapsedTimeToDog(struct DogObject *a0, s64 a1);
+void ApplyElapsedTimeToDog(struct DogObject *dog, s64 elapsedSeconds);
 void ResetDogStats(struct DogObject *dog);
 s32 SetDogReactionsFromSetup(struct DogObject *dog);
 void InitDogMeetStats(struct DogObject *dog);

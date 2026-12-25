@@ -24,7 +24,7 @@ u16 gEmptyInsertText[2] = L"";
 #define NET_ITEM_WORK_RUNNING 0xa00
 #define WALK_MEET_WORK_RUNNING 0xd00
 
-u16 *GetNetItemMessageInsert(s32 tag, s32 a1) {
+u16 *GetNetItemMessageInsert(s32 tag, s32 variant) {
     u16 *text;
     void *dog;
     struct Console *console;
@@ -349,7 +349,7 @@ void UpdateOwnerInfoFieldState(struct FieldControl *control) {
     }
 }
 
-u16 *GetEmptyMessageInsert(s32 a0, s32 a1) {
+u16 *GetEmptyMessageInsert(s32 tag, s32 variant) {
     return gEmptyInsertText;
 }
 

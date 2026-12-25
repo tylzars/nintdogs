@@ -1748,12 +1748,12 @@ static inline s32 AddDogStatAndGetHeadroom_inline(struct DogObject *dog, s32 sta
     return headroom;
 }
 
-static inline void SetDogCondition2LevelClamped_inline(struct DogSaveData *a0, s16 a1) {
-    a0->mCondition2Level = a1;
-    if (a0->mCondition2Level < 0) {
-        a0->mCondition2Level = 0;
-    } else if (a0->mCondition2Level > 0x2710) {
-        a0->mCondition2Level = 0x2710;
+static inline void SetDogCondition2LevelClamped_inline(struct DogSaveData *saveData, s16 level) {
+    saveData->mCondition2Level = level;
+    if (saveData->mCondition2Level < 0) {
+        saveData->mCondition2Level = 0;
+    } else if (saveData->mCondition2Level > 0x2710) {
+        saveData->mCondition2Level = 0x2710;
     }
 }
 
@@ -1775,95 +1775,95 @@ static inline void AddDogStatClamped_inline(struct DogObject *dog, s32 stat, s64
     SetDogStatClamped_inline(dog, stat, GetDogStat_inline(dog, stat) + delta);
 }
 
-void ApplyElapsedTimeToDog(struct DogObject *a0, s64 a1) {
-    s64 v1 = a1 / 60;
-    s64 v2 = v1 / 60;
-    s32 v3;
-    s32 v4;
+void ApplyElapsedTimeToDog(struct DogObject *dog, s64 elapsedSeconds) {
+    s64 elapsedMinutes = elapsedSeconds / 60;
+    s64 elapsedHours = elapsedMinutes / 60;
+    s32 stat4Headroom;
+    s32 stat3Headroom;
 
     {
-        struct RTCTime *v5 = &gClockAndTouch->mTime;
-        struct DogSaveData *v6 = a0->mSaveData;
-        s16 v7 = v5->mHour - v6->mBedtimeHour;
-        s16 v8 = ComputeMinuteDiff(v5, v6);
-        struct DogKindSleepMinutes b9 = gDogSleepMinutes;
+        struct RTCTime *time = &gClockAndTouch->mTime;
+        struct DogSaveData *saveData = dog->mSaveData;
+        s16 hours = time->mHour - saveData->mBedtimeHour;
+        s16 minutes = ComputeMinuteDiff(time, saveData);
+        struct DogKindSleepMinutes waitLimits = gDogSleepMinutes;
 
-        if (v8 < 0) {
-            v8 += 60;
-            v7--;
+        if (minutes < 0) {
+            minutes += 60;
+            hours--;
         }
-        if (v7 < 0) {
-            v7 += 24;
+        if (hours < 0) {
+            hours += 24;
         }
-        if ((s16) (v7 * 60 + v8) < b9.mKindMinutes[a0->mKind]) {
-            a0->mSaveDataPending = TRUE;
-            a0->mSaveData->mStats[2] = 0x2710;
+        if ((s16) (hours * 60 + minutes) < waitLimits.mKindMinutes[dog->mKind]) {
+            dog->mSaveDataPending = TRUE;
+            dog->mSaveData->mStats[2] = 0x2710;
         }
     }
-    AddDogStatClamped_inline(a0, 7, -v1);
-    v4 = AddDogStatAndGetHeadroom_inline(a0, 3, v1 * 8);
-    v3 = AddDogStatAndGetHeadroom_inline(a0, 4, v1 * 8);
-    AddDogStatClamped_inline(a0, 6, a1 * 4);
-    if (v4 < v1 || v3 < v1) {
-        s64 v10;
-        s16 v11;
+    AddDogStatClamped_inline(dog, 7, -elapsedMinutes);
+    stat3Headroom = AddDogStatAndGetHeadroom_inline(dog, 3, elapsedMinutes * 8);
+    stat4Headroom = AddDogStatAndGetHeadroom_inline(dog, 4, elapsedMinutes * 8);
+    AddDogStatClamped_inline(dog, 6, elapsedSeconds * 4);
+    if (stat3Headroom < elapsedMinutes || stat4Headroom < elapsedMinutes) {
+        s64 increase;
+        s16 newValue;
 
-        if (v4 < v3) {
-            v10 = (v1 - v4) * 3;
+        if (stat3Headroom < stat4Headroom) {
+            increase = (elapsedMinutes - stat3Headroom) * 3;
         } else {
-            v10 = (v1 - v3) * 3;
+            increase = (elapsedMinutes - stat4Headroom) * 3;
         }
-        if (v10 < 0) {
-            v10 = 0;
+        if (increase < 0) {
+            increase = 0;
         }
-        if (v10 > 20000) {
-            v10 = 20000;
+        if (increase > 20000) {
+            increase = 20000;
         }
-        a0->mSaveDataPending = TRUE;
-        v11 = a0->mSaveData->mCondition2Level + (s16) v10;
-        if (v11 < 0) {
-            SetDogCondition2LevelClamped_inline(a0->mSaveData, 0);
-        } else if (v11 >= 0x2710) {
-            SetDogCondition2LevelClamped_inline(a0->mSaveData, 0x2710);
+        dog->mSaveDataPending = TRUE;
+        newValue = dog->mSaveData->mCondition2Level + (s16) increase;
+        if (newValue < 0) {
+            SetDogCondition2LevelClamped_inline(dog->mSaveData, 0);
+        } else if (newValue >= 0x2710) {
+            SetDogCondition2LevelClamped_inline(dog->mSaveData, 0x2710);
         } else {
-            SetDogCondition2LevelClamped_inline(a0->mSaveData, v11);
+            SetDogCondition2LevelClamped_inline(dog->mSaveData, newValue);
         }
     }
     {
-        s64 v12 = v2 * 6;
+        s64 decay = elapsedHours * 6;
         s16 i;
 
         for (i = 0; i < 6; i++) {
-            s16 v11 = GetDogStat_inline(a0, i + 8);
+            s16 statValue = GetDogStat_inline(dog, i + 8);
 
-            if (v11 > 2500) {
-                SetDogStatClamped_inline(a0, i + 8, ReduceDogStatToFloor_inline(v11, v12));
+            if (statValue > 2500) {
+                SetDogStatClamped_inline(dog, i + 8, ReduceDogStatToFloor_inline(statValue, decay));
             }
         }
         for (i = 0; i < 4; i++) {
-            s16 v11 = GetDogStat_inline(a0, i + 14);
+            s16 statValue = GetDogStat_inline(dog, i + 14);
 
-            if (v11 > 2500) {
-                SetDogStatClamped_inline(a0, i + 14, ReduceDogStatToFloor_inline(v11, v12));
+            if (statValue > 2500) {
+                SetDogStatClamped_inline(dog, i + 14, ReduceDogStatToFloor_inline(statValue, decay));
             }
         }
         for (i = 0; i < 20; i++) {
-            struct Trick *v6 = GetDogTrick_inline(a0, i);
+            struct Trick *trick = GetDogTrick_inline(dog, i);
 
-            if (v6 != NULL) {
-                s16 v11 = v6->mCount;
+            if (trick != NULL) {
+                s16 trickCount = trick->mCount;
 
-                if (v11 > 2500) {
-                    if (v12 > 7500) {
-                        v11 = 2500;
+                if (trickCount > 2500) {
+                    if (decay > 7500) {
+                        trickCount = 2500;
                     } else {
-                        v11 -= v12;
+                        trickCount -= decay;
                     }
-                    a0->mSaveDataPending = TRUE;
-                    if (v11 < 2500) {
-                        v11 = 2500;
+                    dog->mSaveDataPending = TRUE;
+                    if (trickCount < 2500) {
+                        trickCount = 2500;
                     }
-                    v6->mCount = v11;
+                    trick->mCount = trickCount;
                 }
             }
         }
@@ -2114,29 +2114,29 @@ static inline void ClaimBringingDog(s8 dogIndex) {
     }
 }
 
-static inline void AddDogCondition2LevelClamped_inline(struct DogSaveData *a0, s32 a1) {
-    s16 v1 = a0->mCondition2Level + a1;
+static inline void AddDogCondition2LevelClamped_inline(struct DogSaveData *saveData, s32 delta) {
+    s16 newValue = saveData->mCondition2Level + delta;
 
-    if (v1 < 0) {
-        a0->mCondition2Level = 0;
-        if (a0->mCondition2Level < 0) {
-            a0->mCondition2Level = 0;
-        } else if (a0->mCondition2Level > 0x2710) {
-            a0->mCondition2Level = 0x2710;
+    if (newValue < 0) {
+        saveData->mCondition2Level = 0;
+        if (saveData->mCondition2Level < 0) {
+            saveData->mCondition2Level = 0;
+        } else if (saveData->mCondition2Level > 0x2710) {
+            saveData->mCondition2Level = 0x2710;
         }
-    } else if (v1 >= 0x2710) {
-        a0->mCondition2Level = 0x2710;
-        if (a0->mCondition2Level < 0) {
-            a0->mCondition2Level = 0;
-        } else if (a0->mCondition2Level > 0x2710) {
-            a0->mCondition2Level = 0x2710;
+    } else if (newValue >= 0x2710) {
+        saveData->mCondition2Level = 0x2710;
+        if (saveData->mCondition2Level < 0) {
+            saveData->mCondition2Level = 0;
+        } else if (saveData->mCondition2Level > 0x2710) {
+            saveData->mCondition2Level = 0x2710;
         }
     } else {
-        a0->mCondition2Level = v1;
-        if (a0->mCondition2Level < 0) {
-            a0->mCondition2Level = 0;
-        } else if (a0->mCondition2Level > 0x2710) {
-            a0->mCondition2Level = 0x2710;
+        saveData->mCondition2Level = newValue;
+        if (saveData->mCondition2Level < 0) {
+            saveData->mCondition2Level = 0;
+        } else if (saveData->mCondition2Level > 0x2710) {
+            saveData->mCondition2Level = 0x2710;
         }
     }
 }
@@ -4689,8 +4689,8 @@ BOOL IsSelectedOrFocusDog(struct DogObject *dog) {
     return result;
 }
 
-static inline void SetDogCameraHold_inline(struct DogCamera *a0, BOOL a1) {
-    a0->mIsHeld = a1;
+static inline void SetDogCameraHold_inline(struct DogCamera *camera, BOOL hold) {
+    camera->mIsHeld = hold;
 }
 
 void SetDogCameraHoldByFocus(struct DogObject *dog) {
@@ -10003,14 +10003,14 @@ static inline BOOL RollFollowSwipeByCondition(struct DogObject *dog) {
     return FALSE;
 }
 
-static inline BOOL IsMode11Settle4Dog_inline(struct DogObject *a0) {
-    BOOL v1;
+static inline BOOL IsMode11Settle4Dog_inline(struct DogObject *dog) {
+    BOOL result;
 
-    v1 = FALSE;
-    if (gFieldSetup->mMode == 0x11 && a0->mSaveData->mSettleProgress == 4) {
-        v1 = TRUE;
+    result = FALSE;
+    if (gFieldSetup->mMode == 0x11 && dog->mSaveData->mSettleProgress == 4) {
+        result = TRUE;
     }
-    return v1;
+    return result;
 }
 
 BOOL ShouldDogFollowSwipe(struct DogObject *dog) {

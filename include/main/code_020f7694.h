@@ -8,7 +8,7 @@ extern struct SceneHandlers gLiveTestSceneHandlers;
 
 void NopUpdateLiveTestScene(void);
 void NopSetupLiveTestSceneMain(void);
-void UpdateLiveTestSceneMain(struct LiveTestScene *a0);
+void UpdateLiveTestSceneMain(struct LiveTestScene *scene);
 void NopLiveTestSceneBeforeTransfer(void);
 void NopLiveTestSceneAfterTransfer(void);
 void SetupLiveTestSceneEnter(struct LiveTestScene *frames);
