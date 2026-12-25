@@ -7,7 +7,7 @@ struct ItemObject;
 struct RestRotation;
 
 struct TrophyWork {
-    /* 0 */ struct SPLManager *mFlightFrames;
+    /* 0 */ u32 mFlightFrames;
     /* 4 */ struct ParticleEmitter *mEmitter;
 };
 

@@ -124,36 +124,20 @@ s32 ComputeLightColor(s32 lightSet, s32 lightIndex) {
     hour = gClockHour;
     if (hour == 6) {
         if (minute < 0x1e) {
-            fromColor.mRed = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_NIGHT][lightIndex].mRed;
-            fromColor.mGreen = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_NIGHT][lightIndex].mGreen;
-            fromColor.mBlue = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_NIGHT][lightIndex].mBlue;
-            destColor.mRed = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_MORNING][lightIndex].mRed;
-            destColor.mGreen = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_MORNING][lightIndex].mGreen;
-            destColor.mBlue = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_MORNING][lightIndex].mBlue;
+            CopyColor(&fromColor.mRed, &gTimeOfDayLightColors[lightSet][TIME_OF_DAY_NIGHT][lightIndex].mRed);
+            CopyColor(&destColor.mRed, &gTimeOfDayLightColors[lightSet][TIME_OF_DAY_MORNING][lightIndex].mRed);
         } else {
-            fromColor.mRed = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_MORNING][lightIndex].mRed;
-            fromColor.mGreen = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_MORNING][lightIndex].mGreen;
-            fromColor.mBlue = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_MORNING][lightIndex].mBlue;
-            destColor.mRed = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_DAY][lightIndex].mRed;
-            destColor.mGreen = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_DAY][lightIndex].mGreen;
-            destColor.mBlue = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_DAY][lightIndex].mBlue;
+            CopyColor(&fromColor.mRed, &gTimeOfDayLightColors[lightSet][TIME_OF_DAY_MORNING][lightIndex].mRed);
+            CopyColor(&destColor.mRed, &gTimeOfDayLightColors[lightSet][TIME_OF_DAY_DAY][lightIndex].mRed);
         }
     }
     if (hour == 0x12) {
         if (minute < 0x1e) {
-            fromColor.mRed = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_DAY][lightIndex].mRed;
-            fromColor.mGreen = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_DAY][lightIndex].mGreen;
-            fromColor.mBlue = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_DAY][lightIndex].mBlue;
-            destColor.mRed = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_EVENING][lightIndex].mRed;
-            destColor.mGreen = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_EVENING][lightIndex].mGreen;
-            destColor.mBlue = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_EVENING][lightIndex].mBlue;
+            CopyColor(&fromColor.mRed, &gTimeOfDayLightColors[lightSet][TIME_OF_DAY_DAY][lightIndex].mRed);
+            CopyColor(&destColor.mRed, &gTimeOfDayLightColors[lightSet][TIME_OF_DAY_EVENING][lightIndex].mRed);
         } else {
-            fromColor.mRed = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_EVENING][lightIndex].mRed;
-            fromColor.mGreen = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_EVENING][lightIndex].mGreen;
-            fromColor.mBlue = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_EVENING][lightIndex].mBlue;
-            destColor.mRed = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_NIGHT][lightIndex].mRed;
-            destColor.mGreen = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_NIGHT][lightIndex].mGreen;
-            destColor.mBlue = gTimeOfDayLightColors[lightSet][TIME_OF_DAY_NIGHT][lightIndex].mBlue;
+            CopyColor(&fromColor.mRed, &gTimeOfDayLightColors[lightSet][TIME_OF_DAY_EVENING][lightIndex].mRed);
+            CopyColor(&destColor.mRed, &gTimeOfDayLightColors[lightSet][TIME_OF_DAY_NIGHT][lightIndex].mRed);
         }
     }
     BlendColors(&fromColor.mRed, &destColor.mRed, &mixedColor.mRed, weight);
@@ -201,6 +185,19 @@ void UpdateEmissionColor(void) {
     BlendColors(&fromColor.mRed, &destColor.mRed, &gEmissionColor.mRed, weight);
 }
 
+static inline s32 GetLightColorIndex(s32 lightId) {
+    if (lightId == 0) {
+        return 0;
+    }
+    if (lightId == 1) {
+        return 1;
+    }
+    if (lightId == 2) {
+        return 2;
+    }
+    return 0;
+}
+
 void UpdateTimeOfDayLight(struct LightNode *light) {
     struct Field *field;
     s32 lightSet;
@@ -216,15 +213,7 @@ void UpdateTimeOfDayLight(struct LightNode *light) {
         UpdateTimeOfDay();
     }
     lightId = light->mLightId;
-    if (lightId == 0) {
-        lightIndex = 0;
-    } else if (lightId == 1) {
-        lightIndex = 1;
-    } else if (lightId == 2) {
-        lightIndex = 2;
-    } else {
-        lightIndex = 0;
-    }
+    lightIndex = GetLightColorIndex(lightId);
     light->mColor = ComputeLightColor(lightSet, lightIndex);
     light->mDirX = gLightVectorSets[lightSet].mVectors[lightIndex].mX;
     light->mDirY = gLightVectorSets[lightSet].mVectors[lightIndex].mY;
@@ -240,7 +229,6 @@ struct LightNode *CreateTimeOfDayLight(NNSFndHeapHandle heap, s32 lightId) {
     struct LightNode *light;
     s32 lightSet;
     struct Field *field;
-    s32 storedId;
     s32 lightIndex;
 
     light = HeapAlloc(heap, 0x34);
@@ -254,16 +242,7 @@ struct LightNode *CreateTimeOfDayLight(NNSFndHeapHandle heap, s32 lightId) {
         gPrevTimeOfDay = 4;
         UpdateTimeOfDay();
     }
-    storedId = light->mLightId;
-    if (storedId == 0) {
-        lightIndex = 0;
-    } else if (storedId == 1) {
-        lightIndex = 1;
-    } else if (storedId == 2) {
-        lightIndex = 2;
-    } else {
-        lightIndex = 0;
-    }
+    lightIndex = GetLightColorIndex(light->mLightId);
     light->mColor = ComputeLightColor(lightSet, lightIndex);
     light->mDirX = gLightVectorSets[lightSet].mVectors[lightIndex].mX;
     light->mDirY = gLightVectorSets[lightSet].mVectors[lightIndex].mY;
@@ -296,20 +275,20 @@ s32 AllocEffectPlttVram(s32 size, s32 is4Color) {
 }
 
 void CreateEffects(void *parentHeap) {
-    s32 scene;
+    s32 mode;
     NNSFndHeapHandle heap;
     struct EffectSystem *effects;
-    s32 sceneId;
+    s32 currentMode;
 
-    scene = gFieldSetup->mMode;
-    heap = (scene == FIELD_MODE_BATH || scene == FIELD_MODE_BRUSHING) ? CreateFrmHeapFromFront(parentHeap, 0x4b000)
-                                         : CreateFrmHeapFromFront(parentHeap, 0xb000);
+    mode = gFieldSetup->mMode;
+    heap = (mode == FIELD_MODE_BATH || mode == FIELD_MODE_BRUSHING) ? CreateFrmHeapFromFront(parentHeap, 0x4b000)
+                                                                    : CreateFrmHeapFromFront(parentHeap, 0xb000);
     effects = HeapAllocAligned(heap, 0x10, 4);
     gEffects = effects;
     effects->mParentHeap = parentHeap;
     gEffects->mHeap = heap;
-    sceneId = gFieldSetup->mMode;
-    if (sceneId == FIELD_MODE_BATH || sceneId == FIELD_MODE_BRUSHING) {
+    currentMode = gFieldSetup->mMode;
+    if (currentMode == FIELD_MODE_BATH || currentMode == FIELD_MODE_BRUSHING) {
         gEffects->mManager = SPLManager_Create(AllocEffectMemory, 0x40, 0x320, 0xd, 0xe, 0x3d);
         return;
     }

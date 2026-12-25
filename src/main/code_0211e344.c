@@ -37,16 +37,13 @@ void InitOwnerInfoScene(struct OwnerInfoScene *scene) {
     s32 dogIndex;
     s32 dogCount;
     s32 box;
-    s32 zero1;
-    s32 zero3;
-    s32 zero8;
     s32 boxId;
-    s32 dog;
+    s32 dogSlot;
     s32 secondFirstChar;
     struct MessageFile *messages;
     s32 markIndex;
-    void *record;
-    struct DogLoader *icon;
+    void *dog;
+    struct DogLoader *loader;
     s32 cellId;
     s32 row;
     s32 bottomY;
@@ -89,9 +86,6 @@ void InitOwnerInfoScene(struct OwnerInfoScene *scene) {
                 dogCount++;
             }
         }
-        zero1 = NULL;
-        zero3 = NULL;
-        zero8 = 0;
         for (box = 0; box < 7; box++) {
             FindOrCreateObjTextBox(0, buttonImages, buttonLayout, boxIds[box], 0);
             ClearTextBoxByKey(0, boxIds[box]);
@@ -100,9 +94,9 @@ void InitOwnerInfoScene(struct OwnerInfoScene *scene) {
                 case 0x10:
                 case 0x11:
                 case 0x12:
-                    dog = dogSlots[box];
-                    if (dog != -1) {
-                        PrintTextBox(0, labelLayout, boxIds[box], labelIds[box], GetDogNameText(GetDogObject(dog)));
+                    dogSlot = dogSlots[box];
+                    if (dogSlot != -1) {
+                        PrintTextBox(0, labelLayout, boxIds[box], labelIds[box], GetDogNameText(GetDogObject(dogSlot)));
                     }
                     break;
                 case 0x13:
@@ -123,11 +117,11 @@ void InitOwnerInfoScene(struct OwnerInfoScene *scene) {
                     messages = gMessageFiles->mMessages[11];
                     PrintTextBox(
                         0, labelLayout, boxIds[box], labelIds[box],
-                        GetMessageTextById(messages, GetTrainerRank(scene->mProfile.mTrainerPoints) + 0x2f45, zero3));
+                        GetMessageTextById(messages, GetTrainerRank(scene->mProfile.mTrainerPoints) + 0x2f45, NULL));
                     break;
                 case 0x3a:
                     PrintTextBox(0, labelLayout, boxIds[box], labelIds[box],
-                                 GetMessageTextById(gMessageFiles->mMessages[11], 0x2f78, zero1));
+                                 GetMessageTextById(gMessageFiles->mMessages[11], 0x2f78, NULL));
                     break;
             }
         }
@@ -136,12 +130,12 @@ void InitOwnerInfoScene(struct OwnerInfoScene *scene) {
                          scene->mIconImage.mPalette, 0, 0);
     markIndex = 0;
     for (dogIndex = 0; dogIndex < 3; dogIndex++) {
-        record = GetDogObject((s16) dogIndex);
-        if (record != NULL) {
-            icon = GetDogLoader(GetDogIndex(record));
+        dog = GetDogObject((s16) dogIndex);
+        if (dog != NULL) {
+            loader = GetDogLoader(GetDogIndex(dog));
             cellId = gOwnerInfoDogCellIds[markIndex];
-            QueueCellImageUpload(2, cellId, GetCellPalette(2, cellId), icon->mCellLayout, icon->mNceData,
-                                 icon->mPalette, 0, 0);
+            QueueCellImageUpload(2, cellId, GetCellPalette(2, cellId), loader->mCellLayout, loader->mNceData,
+                                 loader->mPalette, 0, 0);
             markIndex++;
         }
     }
@@ -166,8 +160,8 @@ void InitOwnerInfoScene(struct OwnerInfoScene *scene) {
     }
     gConsole->mTextBoxPool.mSubBgSetupKind = 4;
     gConsole->mTextBoxPool.mWipeOnLeave = FALSE;
-    LoadConsoleSubBg(CONSOLE_ARCHIVE_OP_P_INFO, "/fs_ownerInfo_bg.NCLR", "/fs_ownerInfo_bg.NCGR", "/fs_ownerInfo_bg.NSCR",
-                     "/fs_option_bg.NSCR");
+    LoadConsoleSubBg(CONSOLE_ARCHIVE_OP_P_INFO, "/fs_ownerInfo_bg.NCLR", "/fs_ownerInfo_bg.NCGR",
+                     "/fs_ownerInfo_bg.NSCR", "/fs_option_bg.NSCR");
     if (gConsole->mPrevScene != SCENE_OPTION_TOP) {
         if (request->mShowInfoPage) {
             scene->mState = OWNER_INFO_STATE_SLIDE_IN;
@@ -387,8 +381,8 @@ void UpdateOwnerInfoSceneMain(struct OwnerInfoScene *scene) {
                 InitButton(&scene->mButton, CELL_LAYER_SUB, 7, FALSE, 0, 0, TRUE, 2, 2, 0xa, 0xa);
                 SetCellVisible(CELL_LAYER_SUB, 0x42, TRUE);
             } else {
-                InitButton(&scene->mButton, CELL_LAYER_SUB, gOwnerInfoButtonCells[scene->mChoice].mCellIds[0], TRUE, 4, 5, FALSE, 0,
-                           0, 0xa, 0xa);
+                InitButton(&scene->mButton, CELL_LAYER_SUB, gOwnerInfoButtonCells[scene->mChoice].mCellIds[0], TRUE, 4,
+                           5, FALSE, 0, 0, 0xa, 0xa);
             }
             PressButton(&scene->mButton, firstTouchX, firstTouchY);
             request->mShowInfoPage = TRUE;
@@ -411,7 +405,8 @@ void UpdateOwnerInfoSceneMain(struct OwnerInfoScene *scene) {
                     struct ScreenMapData *screenData;
 
                     scene->mBlendLevel = 0;
-                    if (NNS_G2dGetUnpackedScreenData(FindConsoleFile(CONSOLE_ARCHIVE_OP_P_INFO, "fs_ownerEdit_bg.NSCR"), &screenData) != 0) {
+                    if (NNS_G2dGetUnpackedScreenData(FindConsoleFile(CONSOLE_ARCHIVE_OP_P_INFO, "fs_ownerEdit_bg.NSCR"),
+                                                     &screenData)) {
                         NNS_GfdRegisterNewVramTransferTask(0x19, 0, screenData->mData, 0x800);
                     }
                     scene->mInfoBgLoaded = FALSE;
@@ -509,8 +504,8 @@ void UpdateOwnerInfoSceneMain(struct OwnerInfoScene *scene) {
             if (!editPicked) {
                 break;
             }
-            InitButton(&scene->mButton, CELL_LAYER_SUB, gOwnerInfoButtonCells[scene->mChoice].mCellIds[0], TRUE, 4, 5, FALSE, 0, 0,
-                       0xa, 0xa);
+            InitButton(&scene->mButton, CELL_LAYER_SUB, gOwnerInfoButtonCells[scene->mChoice].mCellIds[0], TRUE, 4, 5,
+                       FALSE, 0, 0, 0xa, 0xa);
             PressButton(&scene->mButton, editTouchX, editTouchY);
             request->mShowInfoPage = FALSE;
             scene->mNextState = OWNER_INFO_STATE_BUTTON_PRESS;
@@ -593,7 +588,8 @@ void UpdateOwnerInfoSceneMain(struct OwnerInfoScene *scene) {
                     struct ScreenMapData *screenData;
 
                     scene->mBlendLevel = 0;
-                    if (NNS_G2dGetUnpackedScreenData(FindConsoleFile(CONSOLE_ARCHIVE_OP_P_INFO, "fs_ownerInfo_bg.NSCR"), &screenData) != 0) {
+                    if (NNS_G2dGetUnpackedScreenData(FindConsoleFile(CONSOLE_ARCHIVE_OP_P_INFO, "fs_ownerInfo_bg.NSCR"),
+                                                     &screenData)) {
                         NNS_GfdRegisterNewVramTransferTask(0x19, 0, screenData->mData, 0x800);
                     }
                     scene->mInfoBgLoaded = TRUE;

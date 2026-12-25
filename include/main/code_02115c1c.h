@@ -11,6 +11,8 @@ struct ItemObject;
 #define RECORD_STATE_CONFIRM_ERASE 4
 #define RECORD_ARM_ANGLE_PLAY_START 0xeef
 #define RECORD_ARM_ANGLE_MAX 0x20b6
+// the arm sweep over which the sound plays
+#define RECORD_ARM_ANGLE_PLAY_RANGE 0x11c7
 
 struct RecordBgOffsets {
     /* 0 */ s8 mDiscX;

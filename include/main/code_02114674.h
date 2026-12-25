@@ -65,4 +65,4 @@ void UploadDogAcceTextures(void);
 BOOL RequestDogAcce(struct DogAcceRequest *request);
 BOOL UnloadDogAcceSlot(s32 slotIndex);
 void *SetDogAcceSlotCallback(void (*callback)());
-s32 GetDogAcceArcName(s32 index);
+char *GetDogAcceArcName(s32 index);

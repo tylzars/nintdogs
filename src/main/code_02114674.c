@@ -89,11 +89,9 @@ void InitDogAcce(s32 *heap) {
 
 void ReleaseDogAcce(void) {
     s16 i;
-    FSArchive *noArchive;
     struct DogAcceArcFile *arcFile;
     FSArchive *archive;
 
-    noArchive = NULL;
     for (i = 0; i < 3; i++) {
         arcFile = &gDogAcce->mArcFiles[i];
         if (IsFileOpen(&arcFile->mFile)) {
@@ -103,7 +101,7 @@ void ReleaseDogAcce(void) {
         archive = arcFile->mArchive;
         if (archive != NULL) {
             ArchiveUnload(archive);
-            arcFile->mArchive = noArchive;
+            arcFile->mArchive = NULL;
         }
     }
     gDogAcce = NULL;
@@ -138,6 +136,7 @@ void UpdateDogAcceLoad(void) {
     struct DogAcceArcFile *nextFile;
     const struct DogAccessory *accessory;
     struct DogAcceArcFile *arcFile;
+    void *toonTable;
     struct DogAcceManager *manager;
     char toonPath[0x40];
     char modelPath[0x40];
@@ -158,11 +157,11 @@ void UpdateDogAcceLoad(void) {
                     FS_CloseFile(&arcFile->mFile);
                     DC_FlushRange(arcFile->mArchive, 0x27c0);
                     snprintf(toonPath, 0x40, gDogAcceNkbsdPathFormat, gDogAcceArcNames[loadIndex], arcFile->mArcName);
-                    arcFile = ArchiveFileGetAddress(toonPath);
-                    if (arcFile == NULL) {
+                    toonTable = ArchiveFileGetAddress(toonPath);
+                    if (toonTable == NULL) {
                         return;
                     }
-                    SetToonTableWrapper(arcFile);
+                    SetToonTableWrapper(toonTable);
                     return;
                 }
                 model = &gDogAcce->mModels[loadIndex];
@@ -206,7 +205,7 @@ void UpdateDogAcceLoad(void) {
             manager = gDogAcce;
             nextFile = &manager->mArcFiles[i];
             accessory = &gDogAccessories[manager->mRequests[i].mKind];
-            nextFile->mArcName = (s32) accessory->mArcNames[manager->mRequests[i].mVariant];
+            nextFile->mArcName = accessory->mArcNames[manager->mRequests[i].mVariant];
             snprintf(narcPath, 0x40, gDogAcceNarcPathFormat, nextFile->mArcName);
             if (FS_OpenFile(&nextFile->mFile, narcPath)) {
                 FS_ReadFileAsync(nextFile, nextFile->mBuffer + 0x60,
@@ -258,7 +257,7 @@ void UploadDogAcceTextures(void) {
 }
 
 BOOL RequestDogAcce(struct DogAcceRequest *request) {
-    if (gDogAcce->mSlotRequested[request->mDogIndex] == FALSE) {
+    if (!gDogAcce->mSlotRequested[request->mDogIndex]) {
         gDogAcce->mSlotRequested[request->mDogIndex] = TRUE;
         gDogAcce->mRequests[request->mDogIndex] = *request;
         return TRUE;
@@ -298,6 +297,6 @@ void *SetDogAcceSlotCallback(void (*callback)()) {
     return callback;
 }
 
-s32 GetDogAcceArcName(s32 index) {
-    return (s32) gDogAcceArcNames[index];
+char *GetDogAcceArcName(s32 index) {
+    return gDogAcceArcNames[index];
 }

@@ -114,17 +114,17 @@ void InitDogInfoScene(struct DogInfoScene *scene) {
                 u16 timeText[10];
                 s32 length = 0;
                 s32 k;
-                s32 quotient = record->mCameraTargetSeconds / 60;
-                s32 remainder = record->mCameraTargetSeconds % 60;
-                s32 tens = remainder / 10;
-                s32 ones = remainder % 10;
+                s32 minutes = record->mCameraTargetSeconds / 60;
+                s32 seconds = record->mCameraTargetSeconds % 60;
+                s32 tens = seconds / 10;
+                s32 ones = seconds % 10;
 
-                if (quotient > 0x3e8) {
-                    quotient = 0x3e7;
+                if (minutes > 0x3e8) {
+                    minutes = 0x3e7;
                     tens = 5;
                     ones = 9;
                 }
-                FormatDecimal(quotient, digits[0]);
+                FormatDecimal(minutes, digits[0]);
                 FormatDecimal(tens, digits[1]);
                 FormatDecimal(ones, digits[2]);
                 for (k = 0; digits[0][k] != 0; k++) {
@@ -146,8 +146,8 @@ void InitDogInfoScene(struct DogInfoScene *scene) {
                 break;
             }
             case 9: {
-                struct FiveStatLimits limits7 = gDogInfoStat7Limits;
-                struct FiveTextVariants variants7 = gDogInfoStat7TextVariants;
+                struct FiveStatLimits limits = gDogInfoStat7Limits;
+                struct FiveTextVariants variants = gDogInfoStat7TextVariants;
                 u16 text[102];
                 s32 j;
                 s32 k;
@@ -156,8 +156,8 @@ void InitDogInfoScene(struct DogInfoScene *scene) {
                 s32 stat = GetDogStat(dog, DOG_STAT_CLEANLINESS);
 
                 for (j = 0; j < 5; j++) {
-                    if (stat <= limits7.mLimits[j]) {
-                        message = GetMessageTextById(gMessageFiles->mMessages[2], 0xf3e, variants7.mVariants[j]);
+                    if (stat <= limits.mLimits[j]) {
+                        message = GetMessageTextById(gMessageFiles->mMessages[2], 0xf3e, variants.mVariants[j]);
                         k = 0;
                         length = 0;
                         while (message[k] != 0) {
@@ -184,15 +184,15 @@ void InitDogInfoScene(struct DogInfoScene *scene) {
                 break;
             }
             case 10: {
-                struct StatLimits limits3 = gDogInfoStat3Limits;
-                struct TextVariants variants3 = gDogInfoStat3TextVariants;
+                struct StatLimits limits = gDogInfoStat3Limits;
+                struct TextVariants variants = gDogInfoStat3TextVariants;
                 s32 j;
                 s32 stat = GetDogStat(dog, DOG_STAT_HUNGER);
 
                 for (j = 0; j < 4; j++) {
-                    if (stat <= limits3.mLimits[j]) {
+                    if (stat <= limits.mLimits[j]) {
                         PrintTextBox(0, labelLayout, gDogInfoBoxIds[i], gDogInfoLabelIds[i],
-                                     GetMessageTextById(gMessageFiles->mMessages[2], 0xf3d, variants3.mVariants[j]));
+                                     GetMessageTextById(gMessageFiles->mMessages[2], 0xf3d, variants.mVariants[j]));
                         j = 4;
                     }
                 }
@@ -212,15 +212,15 @@ void InitDogInfoScene(struct DogInfoScene *scene) {
                              GetMessageTextById(gMessageFiles->mMessages[2], 0xf40, 0));
                 break;
             case 13: {
-                struct StatLimits limits4 = gDogInfoStat4Limits;
-                struct TextVariants variants4 = gDogInfoStat4TextVariants;
+                struct StatLimits limits = gDogInfoStat4Limits;
+                struct TextVariants variants = gDogInfoStat4TextVariants;
                 s32 j;
                 s32 stat = GetDogStat(dog, DOG_STAT_THIRST);
 
                 for (j = 0; j < 4; j++) {
-                    if (stat <= limits4.mLimits[j]) {
+                    if (stat <= limits.mLimits[j]) {
                         PrintTextBox(0, labelLayout, gDogInfoBoxIds[i], gDogInfoLabelIds[i],
-                                     GetMessageTextById(gMessageFiles->mMessages[2], 0xf40, variants4.mVariants[j]));
+                                     GetMessageTextById(gMessageFiles->mMessages[2], 0xf40, variants.mVariants[j]));
                         j = 4;
                     }
                 }
@@ -230,7 +230,8 @@ void InitDogInfoScene(struct DogInfoScene *scene) {
     }
     gConsole->mTextBoxPool.mSubBgSetupKind = 3;
     gConsole->mTextBoxPool.mWipeOnLeave = FALSE;
-    LoadConsoleSubBg(CONSOLE_ARCHIVE_DOG_INFO_TOP, "/fs_dogInfo_bg.NCLR", "/fs_dogInfo_bg.NCGR", "", "/fs_dogInfo_bg.NSCR");
+    LoadConsoleSubBg(CONSOLE_ARCHIVE_DOG_INFO_TOP, "/fs_dogInfo_bg.NCLR", "/fs_dogInfo_bg.NCGR", "",
+                     "/fs_dogInfo_bg.NSCR");
     if (GetDogSex(dog) == 0) {
         SetCellVisible(CELL_LAYER_SUB, 2, FALSE);
     } else {

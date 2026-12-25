@@ -76,7 +76,7 @@ s32 LoadRoad(void *heap, s32 area) {
                     snprintf(path, 0x40, "/Field/%s.nsbmd", gRoadModelNames[row][model]);
                 }
                 models[row][model] = FindOrAddModelRes(heap, LoadNsbmdFile(heap, path));
-                if (gRoadHasMaterialAnim[row][model] != 0) {
+                if (gRoadHasMaterialAnim[row][model]) {
                     snprintf(path, 0x40, "/Field/%s.nsbma", gRoadModelNames[row][model]);
                     anims[row][model] = LoadFirstFileEntry(heap, path);
                 }
@@ -116,7 +116,7 @@ s32 LoadRoad(void *heap, s32 area) {
                                 gRoad->mScenery[row][model].mObjects[slotIndex], row + model + 0xf);
                             break;
                     }
-                    if (gRoadHasMaterialAnim[row][model] != 0) {
+                    if (gRoadHasMaterialAnim[row][model]) {
                         CreateModelNsbmaAnims(gRoad->mScenery[row][model].mObjects[slotIndex], heap, 1);
                         materialAnim = gRoad->mScenery[row][model].mObjects[slotIndex]->mNsbmaAnims;
                         SetMatAnim(materialAnim, anims[row][model]);
@@ -155,8 +155,14 @@ s32 LoadRoad(void *heap, s32 area) {
     return 0;
 }
 
+static inline struct SPLManager *GetRoadParticleSystem(void) {
+    struct EffectSystem *effects;
+
+    effects = gEffects;
+    return effects ? effects->mManager : NULL;
+}
+
 struct Road **ReleaseRoad(void) {
-    struct EffectSystem *manager;
     struct SPLManager *particles;
     struct ParticleEmitter *first;
     struct ParticleEmitter *second;
@@ -164,8 +170,7 @@ struct Road **ReleaseRoad(void) {
     struct ParticleEmitter *fourth;
     struct ParticleEmitter *fifth;
 
-    manager = gEffects;
-    particles = manager ? manager->mManager : NULL;
+    particles = GetRoadParticleSystem();
     if (particles) {
         first = gRoad->mEffectEmitter;
         if (first) {
@@ -242,7 +247,7 @@ void PickRoadScenery(s32 area, s32 row, s32 *model, s32 *copy) {
     }
 }
 
-static inline s16 RollRoadSetupFraction(void) {
+static inline s16 RollRoadFraction(void) {
     struct Road *road;
     s32 seed;
 
@@ -264,8 +269,8 @@ void UpdateRoadScenery(void) {
     s32 farthestX;
     s32 spacing;
     s32 halfSpacing;
-    struct ModelObject *firstObject;
-    struct ModelObject *secondObject;
+    struct ModelObject *currentObject;
+    struct ModelObject *fadingObject;
     s32 model;
     s32 copy;
     s32 shifts[3];
@@ -290,10 +295,10 @@ void UpdateRoadScenery(void) {
         newModel = gRoadAreaModels[gRoad->mNextArea].mAreaModelId;
         if (gRoad->mFadingModelId != -1) {
             if (gRoad->mFadingModelId == newModel) {
-                gRoad->mFadeLevel = (s16) gRoad->mFadeLevel + 1;
+                gRoad->mFadeLevel++;
             } else {
-                gRoad->mFadeLevel = (s16) gRoad->mFadeLevel - 2;
-                if ((s16) gRoad->mFadeLevel <= 0) {
+                gRoad->mFadeLevel -= 2;
+                if (gRoad->mFadeLevel <= 0) {
                     gRoad->mFadeLevel = 0;
                     count = gRoadCopyCounts.mAreaModelCount;
                     for (i = 0; i < count; i++) {
@@ -307,26 +312,26 @@ void UpdateRoadScenery(void) {
             gRoad->mFadingModelId = newModel;
         }
         if (gRoad->mFadingModelId != -1) {
-            if ((s16) gRoad->mFadeLevel <= 0x7f) {
-                offset = 0xf000 - FX_Div(TO_FIXED12((s16) gRoad->mFadeLevel * 0xf), 0x7f000);
+            if (gRoad->mFadeLevel <= 0x7f) {
+                offset = 0xf000 - FX_Div(TO_FIXED12(gRoad->mFadeLevel * 0xf), 0x7f000);
                 count = gRoadCopyCounts.mAreaModelCount;
                 for (i = 0; i < count; i++) {
-                    firstObject = gRoad->mAreaModels[gRoadAreaModels[gRoad->mArea].mAreaModelId].mObjects[i];
-                    secondObject = gRoad->mAreaModels[gRoad->mFadingModelId].mObjects[i];
-                    secondObject->mNode.mListFlags &= ~1;
-                    SetModelAlpha(firstObject, (0x1f - ((s16) gRoad->mFadeLevel >> 2)) & 0xff);
-                    SetModelAlpha(secondObject, ((s16) gRoad->mFadeLevel >> 2) & 0xff);
-                    secondObject->mPos.x = gRoadModelSpacings[2] * (i - (count >> 1));
-                    firstObject->mPos.z = -(0xf000 - offset);
-                    secondObject->mPos.z = offset + 0x1000;
+                    currentObject = gRoad->mAreaModels[gRoadAreaModels[gRoad->mArea].mAreaModelId].mObjects[i];
+                    fadingObject = gRoad->mAreaModels[gRoad->mFadingModelId].mObjects[i];
+                    fadingObject->mNode.mListFlags &= ~1;
+                    SetModelAlpha(currentObject, (0x1f - (gRoad->mFadeLevel >> 2)) & 0xff);
+                    SetModelAlpha(fadingObject, (gRoad->mFadeLevel >> 2) & 0xff);
+                    fadingObject->mPos.x = gRoadModelSpacings[2] * (i - (count >> 1));
+                    currentObject->mPos.z = -(0xf000 - offset);
+                    fadingObject->mPos.z = offset + 0x1000;
                 }
             } else {
                 count = gRoadCopyCounts.mAreaModelCount;
                 for (i = 0; i < count; i++) {
-                    secondObject = gRoad->mAreaModels[gRoadAreaModels[gRoad->mArea].mAreaModelId].mObjects[i];
-                    firstObject = gRoad->mAreaModels[gRoad->mFadingModelId].mObjects[i];
-                    secondObject->mNode.mListFlags |= 1;
-                    firstObject->mPos.z = 0;
+                    currentObject = gRoad->mAreaModels[gRoadAreaModels[gRoad->mArea].mAreaModelId].mObjects[i];
+                    fadingObject = gRoad->mAreaModels[gRoad->mFadingModelId].mObjects[i];
+                    currentObject->mNode.mListFlags |= 1;
+                    fadingObject->mPos.z = 0;
                 }
                 gRoad->mFadeLevel = 0;
                 gRoad->mArea = gRoad->mNextArea;
@@ -354,7 +359,7 @@ void UpdateRoadScenery(void) {
                     object = gRoad->mScenery[i][model].mObjects[copy];
                     object->mNode.mListFlags &= ~1;
                     object->mPos.x =
-                        halfSpacing + (spacing << 1) + MulFixedRoundedWide_inline(RollRoadSetupFraction(), halfSpacing);
+                        halfSpacing + (spacing << 1) + MulFixedRoundedWide_inline(RollRoadFraction(), halfSpacing);
                 }
             } else {
                 spacing = gRoadModelSpacings[i];
@@ -362,18 +367,39 @@ void UpdateRoadScenery(void) {
                 if (farthestX <= halfSpacing) {
                     object = gRoad->mScenery[i][model].mObjects[copy];
                     object->mNode.mListFlags &= ~1;
-                    object->mPos.x = MulFixedRoundedWide_inline(RollRoadSetupFraction(), halfSpacing) + (spacing << 1);
+                    object->mPos.x = MulFixedRoundedWide_inline(RollRoadFraction(), halfSpacing) + (spacing << 1);
                 }
             }
         }
     }
 }
 
-static inline struct SPLManager *GetRoadParticleSystem(void) {
-    struct EffectSystem *manager;
+static inline void DeleteRoadExtraEmitters(struct SPLManager *particles) {
+    struct ParticleEmitter *second;
+    struct ParticleEmitter *third;
+    struct ParticleEmitter *fourth;
+    struct ParticleEmitter *fifth;
 
-    manager = gEffects;
-    return manager ? manager->mManager : NULL;
+    second = gRoad->mEmitter49;
+    if (second != NULL) {
+        SPLManager_DeleteEmitter(particles, second);
+        gRoad->mEmitter49 = NULL;
+    }
+    third = gRoad->mEmitter53;
+    if (third != NULL) {
+        SPLManager_DeleteEmitter(particles, third);
+        gRoad->mEmitter53 = NULL;
+    }
+    fourth = gRoad->mEmitter54;
+    if (fourth != NULL) {
+        SPLManager_DeleteEmitter(particles, fourth);
+        gRoad->mEmitter54 = NULL;
+    }
+    fifth = gRoad->mLateEmitter;
+    if (fifth != NULL) {
+        SPLManager_DeleteEmitter(particles, fifth);
+        gRoad->mLateEmitter = NULL;
+    }
 }
 
 // Scrolls the road effect; a touch replaces it, and an untouched one is freed off screen.
@@ -393,10 +419,6 @@ void UpdateRoadEffect(void) {
     struct Road *timerRoad;
     s32 timer;
     struct Road *effectRoad;
-    struct ParticleEmitter *second;
-    struct ParticleEmitter *third;
-    struct ParticleEmitter *fourth;
-    struct ParticleEmitter *fifth;
 
     particles = GetRoadParticleSystem();
     road = gRoad;
@@ -416,26 +438,7 @@ void UpdateRoadEffect(void) {
     if (leftRoad->mEffectPos.x < -0x1e000 && !leftRoad->mEffectTouched) {
         SPLManager_DeleteEmitter(particles, leftRoad->mEffectEmitter);
         gRoad->mEffectEmitter = NULL;
-        second = gRoad->mEmitter49;
-        if (second != NULL) {
-            SPLManager_DeleteEmitter(particles, second);
-            gRoad->mEmitter49 = NULL;
-        }
-        third = gRoad->mEmitter53;
-        if (third != NULL) {
-            SPLManager_DeleteEmitter(particles, third);
-            gRoad->mEmitter53 = NULL;
-        }
-        fourth = gRoad->mEmitter54;
-        if (fourth != NULL) {
-            SPLManager_DeleteEmitter(particles, fourth);
-            gRoad->mEmitter54 = NULL;
-        }
-        fifth = gRoad->mLateEmitter;
-        if (fifth != NULL) {
-            SPLManager_DeleteEmitter(particles, fifth);
-            gRoad->mLateEmitter = NULL;
-        }
+        DeleteRoadExtraEmitters(particles);
         return;
     }
     if (leftRoad->mTouchDelayTimer == 0 && !leftRoad->mEffectTouched) {
@@ -516,8 +519,8 @@ void SetupRoadArea(s32 area) {
     gRoad->mArea = area;
     gRoad->mNextArea = area;
     gRoad->mFadingModelId = -1;
-    gRoad->mFadeLevel = row;
-    gRoad->mDistance = row;
+    gRoad->mFadeLevel = 0;
+    gRoad->mDistance = 0;
     for (row = 0; row < 3; row++) {
         for (index = 0; index < 8; index++) {
             for (copy = 0; copy < 5; copy++) {
@@ -535,7 +538,7 @@ void SetupRoadArea(s32 area) {
             if (modelIndex >= 0) {
                 placed = gRoad->mScenery[row][modelIndex].mObjects[copyIndex];
                 placed->mNode.mListFlags &= ~1;
-                fraction = RollRoadSetupFraction();
+                fraction = RollRoadFraction();
                 spacing = gRoadModelSpacings[row];
                 placed->mPos.x = index * (spacing + MUL_FIXED12_ROUNDED(fraction, spacing >> 1) + (spacing >> 1));
                 placed->mAlpha = 0x1f;
@@ -641,43 +644,18 @@ s32 GetRoadEdgeX(void) {
 }
 
 void CreateRoadEffect(Vec3 *position, s32 scale) {
-    struct EffectSystem *manager;
     struct SPLManager *particles;
     struct ParticleEmitter *first;
-    struct ParticleEmitter *second;
-    struct ParticleEmitter *third;
-    struct ParticleEmitter *fourth;
-    struct ParticleEmitter *fifth;
     struct ParticleEmitter *effect;
     s16 emitterScale;
 
-    manager = gEffects;
-    particles = manager ? manager->mManager : NULL;
+    particles = GetRoadParticleSystem();
     first = gRoad->mEffectEmitter;
     if (first) {
         SPLManager_DeleteEmitter(particles, first);
         gRoad->mEffectEmitter = NULL;
     }
-    second = gRoad->mEmitter49;
-    if (second) {
-        SPLManager_DeleteEmitter(particles, second);
-        gRoad->mEmitter49 = NULL;
-    }
-    third = gRoad->mEmitter53;
-    if (third) {
-        SPLManager_DeleteEmitter(particles, third);
-        gRoad->mEmitter53 = NULL;
-    }
-    fourth = gRoad->mEmitter54;
-    if (fourth) {
-        SPLManager_DeleteEmitter(particles, fourth);
-        gRoad->mEmitter54 = NULL;
-    }
-    fifth = gRoad->mLateEmitter;
-    if (fifth) {
-        SPLManager_DeleteEmitter(particles, fifth);
-        gRoad->mLateEmitter = NULL;
-    }
+    DeleteRoadExtraEmitters(particles);
     gRoad->mEffectEmitter = SPLManager_CreateEmitter(particles, 0x3d, position);
     effect = gRoad->mEffectEmitter;
     if (effect) {

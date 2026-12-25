@@ -16,10 +16,7 @@
 const struct RecordBgOffsets gRecordBgOffsets = {10, 32, -90, 22, 0, 0};
 
 void UpdateRecordState(struct ItemObject *item) {
-    s32 state;
-
-    state = item->mStatus.mState;
-    switch (state) {
+    switch (item->mStatus.mState) {
         case ITEM_STATE_AWAIT_TOUCH:
             OpenRecordPlayer(item);
             return;
@@ -64,11 +61,11 @@ void UpdateRecordDisplay(struct ItemObject *item) {
         reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & 0x43) | 0x504;
         reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x4608;
         reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x4708;
-        *(volatile s32 *) 0x4001000 = *(volatile s32 *) 0x4001000 | 0x1e00;
+        reg_GXS_DB_DISPCNT |= 0x1e00;
         reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 3;
         reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | 2;
         reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 1;
-        *(volatile s32 *) 0x4001000 = *(volatile s32 *) 0x4001000 & ~0xe000;
+        reg_GXS_DB_DISPCNT &= ~0xe000;
         reg_G2S_DB_BLDCNT = 0;
         player->mIsDisplayPending = FALSE;
     }
@@ -87,5 +84,5 @@ void UpdateRecordDisplay(struct ItemObject *item) {
     G2x_SetBGyAffine_(&reg_G2S_DB_BG3PA, armMtx.mElements, armPivots->mArmCenterX, armPivots->mArmCenterY,
                       armOffsets->mArmX, armOffsets->mArmY);
     bg1Offsets = &gRecordBgOffsets;
-    *(volatile s32 *) 0x4001014 = (bg1Offsets->mBg1X & 0x1ff) | (0x1ff0000 & (bg1Offsets->mBg1Y << 0x10));
+    SetSubBg1Offset_inline(bg1Offsets->mBg1X, bg1Offsets->mBg1Y);
 }

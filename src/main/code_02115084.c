@@ -18,15 +18,13 @@ void UpdateRecordItemSound(struct ItemObject *item) {
 
 void SetupWornAccessory(struct WornAccessory *accessory, s32 row, s32 dogIndex) {
     void *dog;
-    s32 flagRow;
 
     accessory->mKind = row;
     accessory->mDogIndex = dogIndex;
     SetNodeUpdateCallback(&accessory->mModelObject.mNode, PlaceWornAccessory);
     dog = GetDogObject(dogIndex);
     SetDogSubAnim3Held(dog, FALSE);
-    flagRow = accessory->mKind - 0x23;
-    switch (flagRow) {
+    switch (accessory->mKind - 0x23) {
         case 0:
         case 1:
         case 2:
@@ -67,9 +65,9 @@ static inline void SetAccessoryEmission(struct WornAccessory *accessory, struct 
     }
 }
 
-void PlaceWornAccessory(struct WornAccessory *object) {
+void PlaceWornAccessory(struct WornAccessory *accessory) {
     void *dog;
-    const struct DogAccessory *row;
+    const struct DogAccessory *entry;
     s32 jointIndex;
     s32 breed;
     s32 dogScale;
@@ -77,13 +75,13 @@ void PlaceWornAccessory(struct WornAccessory *object) {
     const struct BreedVec *breedScale;
     Vec3 points[4];
 
-    dog = GetDogObject(object->mDogIndex);
+    dog = GetDogObject(accessory->mDogIndex);
     if (dog == NULL) {
         return;
     }
-    row = &gDogAccessories[object->mKind];
-    jointIndex = row->mJointIndex;
-    switch (row->mKind) {
+    entry = &gDogAccessories[accessory->mKind];
+    jointIndex = entry->mJointIndex;
+    switch (entry->mKind) {
         case 0:
             break;
         case 1:
@@ -103,31 +101,34 @@ void PlaceWornAccessory(struct WornAccessory *object) {
     if (jointIndex == 0xc) {
         GetDogHeadPos(dog, &points[0]);
     }
-    GetDogJointRotation(dog, &object->mModelObject.mModelMtx, jointIndex);
-    SetVec3_inline(&points[1], object->mModelObject.mModelMtx.mRows[0].x, object->mModelObject.mModelMtx.mRows[0].y,
-                   object->mModelObject.mModelMtx.mRows[0].z);
-    SetVec3_inline(&points[2], object->mModelObject.mModelMtx.mRows[1].x, object->mModelObject.mModelMtx.mRows[1].y,
-                   object->mModelObject.mModelMtx.mRows[1].z);
-    SetVec3_inline(&points[3], object->mModelObject.mModelMtx.mRows[2].x, object->mModelObject.mModelMtx.mRows[2].y,
-                   object->mModelObject.mModelMtx.mRows[2].z);
-    scaleIndex = row->mScaleTableIndex;
+    GetDogJointRotation(dog, &accessory->mModelObject.mModelMtx, jointIndex);
+    SetVec3_inline(&points[1], accessory->mModelObject.mModelMtx.mRows[0].x,
+                   accessory->mModelObject.mModelMtx.mRows[0].y, accessory->mModelObject.mModelMtx.mRows[0].z);
+    SetVec3_inline(&points[2], accessory->mModelObject.mModelMtx.mRows[1].x,
+                   accessory->mModelObject.mModelMtx.mRows[1].y, accessory->mModelObject.mModelMtx.mRows[1].z);
+    SetVec3_inline(&points[3], accessory->mModelObject.mModelMtx.mRows[2].x,
+                   accessory->mModelObject.mModelMtx.mRows[2].y, accessory->mModelObject.mModelMtx.mRows[2].z);
+    scaleIndex = entry->mScaleTableIndex;
     if (scaleIndex == 0) {
-        object->mModelObject.mScale.x = dogScale;
-        object->mModelObject.mScale.y = dogScale;
-        object->mModelObject.mScale.z = dogScale;
+        accessory->mModelObject.mScale.x = dogScale;
+        accessory->mModelObject.mScale.y = dogScale;
+        accessory->mModelObject.mScale.z = dogScale;
     } else {
         breedScale = &gDogScaleTables[scaleIndex].mBreedScales[breed];
-        object->mModelObject.mScale.x = MUL_FIXED12_ROUNDED(breedScale->mX, dogScale);
-        object->mModelObject.mScale.y = MUL_FIXED12_ROUNDED(breedScale->mY, dogScale);
-        object->mModelObject.mScale.z = MUL_FIXED12_ROUNDED(breedScale->mZ, dogScale);
+        accessory->mModelObject.mScale.x = MUL_FIXED12_ROUNDED(breedScale->mX, dogScale);
+        accessory->mModelObject.mScale.y = MUL_FIXED12_ROUNDED(breedScale->mY, dogScale);
+        accessory->mModelObject.mScale.z = MUL_FIXED12_ROUNDED(breedScale->mZ, dogScale);
     }
-    ScaleVec3_inline(&points[1], row->mBreedOffsets[breed].mX);
-    ScaleVec3_inline(&points[2], row->mBreedOffsets[breed].mY);
-    ScaleVec3_inline(&points[3], row->mBreedOffsets[breed].mZ);
-    object->mModelObject.mPos.x = points[0].x + MUL_FIXED12_ROUNDED(dogScale, points[1].x + points[2].x + points[3].x);
-    object->mModelObject.mPos.y = points[0].y + MUL_FIXED12_ROUNDED(dogScale, points[1].y + points[2].y + points[3].y);
-    object->mModelObject.mPos.z = points[0].z + MUL_FIXED12_ROUNDED(dogScale, points[1].z + points[2].z + points[3].z);
-    SetAccessoryEmission(object, &gEmissionColor);
+    ScaleVec3_inline(&points[1], entry->mBreedOffsets[breed].mX);
+    ScaleVec3_inline(&points[2], entry->mBreedOffsets[breed].mY);
+    ScaleVec3_inline(&points[3], entry->mBreedOffsets[breed].mZ);
+    accessory->mModelObject.mPos.x =
+        points[0].x + MUL_FIXED12_ROUNDED(dogScale, points[1].x + points[2].x + points[3].x);
+    accessory->mModelObject.mPos.y =
+        points[0].y + MUL_FIXED12_ROUNDED(dogScale, points[1].y + points[2].y + points[3].y);
+    accessory->mModelObject.mPos.z =
+        points[0].z + MUL_FIXED12_ROUNDED(dogScale, points[1].z + points[2].z + points[3].z);
+    SetAccessoryEmission(accessory, &gEmissionColor);
 }
 
 void UpdateWornAccessorySlot(s32 event, s32 slot, s32 row) {
@@ -177,20 +178,16 @@ void AddDogAcceDrawListWrapper(struct DogObject *view) {
 
 void UpdateWornAccessories(void) {
     s16 i;
-    struct WornAccessory *goneNull;
-    struct WornAccessory *removedNull;
     struct WornAccessory *goneAccessory;
     struct WornAccessorySet *record;
     s32 state;
     struct WornAccessory *removed;
 
     UpdateDogAcceLoad();
-    goneNull = NULL;
-    removedNull = NULL;
     for (i = 0; i < 3; i++) {
         if (GetDogObject(i) == NULL && (goneAccessory = gWornAccessories->mAccessories[i])) {
             ClearWornAccessoryDogFlag(goneAccessory);
-            gWornAccessories->mAccessories[i] = goneNull;
+            gWornAccessories->mAccessories[i] = NULL;
         }
         record = gWornAccessories;
         if (!record->mAccessories[i]) {
@@ -200,7 +197,7 @@ void UpdateWornAccessories(void) {
                 removed = gWornAccessories->mAccessories[i];
                 if (removed) {
                     ClearWornAccessoryDogFlag(removed);
-                    gWornAccessories->mAccessories[i] = removedNull;
+                    gWornAccessories->mAccessories[i] = NULL;
                 }
                 UnloadDogAcceSlot(i);
             }

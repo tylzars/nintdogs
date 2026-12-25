@@ -6,6 +6,7 @@
 #include "code_020aff08.h"
 #include "code_020b0e44.h"
 #include "code_020b1bec.h"
+#include "main/code_0211194c.h"
 
 void BounceBallOffDog(struct ItemObject *item, Vec3 *push) {
     BounceItemOffDog(item, push, 0xc00);
@@ -35,45 +36,12 @@ void CatchOrFreeBallOnDogTouch(struct ItemObject *item, s32 dogIndex) {
 
 void UpdateBallFlight(struct ItemObject *item) {
     Vec3 *pos;
-    s32 xAxisZ;
-    s32 xAxisY;
-    s32 yAxisZ;
-    s32 yAxisY;
-    Vec3 *xAxisPtr;
-    Vec3 *zAxisPtr;
-    Vec3 xAxis;
-    Vec3 yAxis;
-    Vec3 zAxis;
 
     pos = &item->mMotion.mPos;
     item->mMotion.mVelocity.y -= 0x52;
     VEC_Add(pos, &item->mMotion.mVelocity, pos);
     RollItem(item, 0x2802);
-    xAxisZ = item->mMotion.mRotation.mRows[0].z;
-    xAxisY = item->mMotion.mRotation.mRows[0].y;
-    xAxis.x = item->mMotion.mRotation.mRows[0].x;
-    xAxis.y = xAxisY;
-    xAxis.z = xAxisZ;
-    yAxisZ = item->mMotion.mRotation.mRows[1].z;
-    yAxisY = item->mMotion.mRotation.mRows[1].y;
-    yAxis.x = item->mMotion.mRotation.mRows[1].x;
-    yAxis.y = yAxisY;
-    yAxis.z = yAxisZ;
-    VEC_CrossProduct(&xAxis, &yAxis, &zAxis);
-    xAxisPtr = &xAxis;
-    NormalizeAndGetLength(xAxisPtr, xAxisPtr);
-    zAxisPtr = &zAxis;
-    NormalizeAndGetLength(zAxisPtr, zAxisPtr);
-    VEC_CrossProduct(&zAxis, &xAxis, &yAxis);
-    item->mMotion.mRotation.mRows[0].x = xAxis.x;
-    item->mMotion.mRotation.mRows[0].y = xAxis.y;
-    item->mMotion.mRotation.mRows[0].z = xAxis.z;
-    item->mMotion.mRotation.mRows[1].x = yAxis.x;
-    item->mMotion.mRotation.mRows[1].y = yAxis.y;
-    item->mMotion.mRotation.mRows[1].z = yAxis.z;
-    item->mMotion.mRotation.mRows[2].x = zAxis.x;
-    item->mMotion.mRotation.mRows[2].y = zAxis.y;
-    item->mMotion.mRotation.mRows[2].z = zAxis.z;
+    OrthonormalizeRotation_inline(&item->mMotion.mRotation);
     CollideItem(item, item->mRadius, NULL, NULL, ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius),
                 BounceBallOffDog, BounceBallOnFloor, NULL, (s32(*)()) BounceBallOffWall, CatchOrFreeBallOnDogTouch);
 }

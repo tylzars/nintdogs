@@ -16,7 +16,7 @@ struct Road {
     /* 004 */ s32 mDistance;
     /* 008 */ BOOL mCounting;
     /* 00c */ s32 mScrollSpeed;
-    /* 010 */ u16 mFadeLevel;
+    /* 010 */ s16 mFadeLevel;
     /* 012 */ s8 mFadingModelId;
     /* 013 */ u8 pad_13[0x1];
     /* 014 */ s32 mArea;

@@ -34,9 +34,8 @@ struct SceneHandlers gFriendInfoSceneHandlers = {0,
                                                  UpdateFriendInfoSceneLeave};
 
 void InitFriendInfoScene(struct FriendInfoScene *scene) {
-    struct FriendInfoScene *self = scene;
     struct FriendProfile *profile = GetFriendRecord(scene->mFriendIndex);
-    struct FriendProfile *dogSource = GetFriendRecord(self->mFriendIndex);
+    struct FriendProfile *dogSource = GetFriendRecord(scene->mFriendIndex);
     NNSG2dBinaryFileHeader *rects;
     void *cellLayout;
     void *nceData;
@@ -47,15 +46,13 @@ void InitFriendInfoScene(struct FriendInfoScene *scene) {
     struct FriendDog *dog;
     s32 firstChar;
     struct MessageFile *messages;
-    struct FriendInfoScene *work;
-    struct FriendInfoScene *lastWork;
     struct DogIconImages ownerIcon;
     struct FriendDog *dogs[3] = {0};
     u16 commentFirstLine[14];
     u16 commentSecondLine[14];
     struct DogIconImages dogIcon;
 
-    self->mUnk_08 = 0;
+    scene->mUnk_08 = 0;
     LoadConsoleArchive(CONSOLE_ARCHIVE_FRIEND_INFO);
     LoadOwnerIconImage(GetConsoleArchiveHeap(), profile->mProfile.mSignedIconNo, &ownerIcon);
     rects = FindConsoleFile(CONSOLE_ARCHIVE_FRIEND_INFO, "/friendInfo.bnbl");
@@ -121,31 +118,29 @@ void InitFriendInfoScene(struct FriendInfoScene *scene) {
                                  dogIcon.mPalette, 0, 0);
         }
     }
-    InitNumberDisplay(&self->mBirthMonthText, 2, 0x2b, 0x15, 2, profile->mProfile.mBirthMonth, TRUE, 0);
-    InitNumberDisplay(&self->mBirthDayText, 2, 0x2b, 0x18, 2, profile->mProfile.mBirthDay, TRUE, 0);
-    InitNumberDisplay(&self->mTrainerPointsText, 2, 0x1f, 0x1a, 5, profile->mProfile.mTrainerPoints, TRUE, 0);
+    InitNumberDisplay(&scene->mBirthMonthText, 2, 0x2b, 0x15, 2, profile->mProfile.mBirthMonth, TRUE, 0);
+    InitNumberDisplay(&scene->mBirthDayText, 2, 0x2b, 0x18, 2, profile->mProfile.mBirthDay, TRUE, 0);
+    InitNumberDisplay(&scene->mTrainerPointsText, 2, 0x1f, 0x1a, 5, profile->mProfile.mTrainerPoints, TRUE, 0);
     for (i = 0; i < 0x37; i++) {
         SetCellVisible(CELL_LAYER_SUB, (u16) i, FALSE);
     }
     gConsole->mTextBoxPool.mSubBgSetupKind = 4;
     gConsole->mTextBoxPool.mWipeOnLeave = FALSE;
-    LoadConsoleSubBg(CONSOLE_ARCHIVE_FRIEND_INFO, "/fs_friendInfo_bg.NCLR", "/fs_friendInfo_bg.NCGR", "/fs_friendInfo_bg.NSCR",
-                     "/fs_option_bg.NSCR");
-    work = self;
-    work->mState = FRIEND_INFO_STATE_BG_IN;
-    work->mNextState = work->mState;
-    work->mBgScrollY = 0;
-    work->mBgBlendLevel = 0;
-    work->mCellShiftX = 0;
-    work->mObjBlendLevel = 0;
-    work->mButtonShiftX = 0x3c000;
-    UpdateFriendInfoCells(work);
+    LoadConsoleSubBg(CONSOLE_ARCHIVE_FRIEND_INFO, "/fs_friendInfo_bg.NCLR", "/fs_friendInfo_bg.NCGR",
+                     "/fs_friendInfo_bg.NSCR", "/fs_option_bg.NSCR");
+    scene->mState = FRIEND_INFO_STATE_BG_IN;
+    scene->mNextState = scene->mState;
+    scene->mBgScrollY = 0;
+    scene->mBgBlendLevel = 0;
+    scene->mCellShiftX = 0;
+    scene->mObjBlendLevel = 0;
+    scene->mButtonShiftX = 0x3c000;
+    UpdateFriendInfoCells(scene);
     PlaceKeepBackSlideOut();
     StartKeepBackSlideIn();
     SetKeepTouchEnabled(FALSE);
-    lastWork = self;
-    lastWork->mErasePending = FALSE;
-    lastWork->mBackPressed = FALSE;
+    scene->mErasePending = FALSE;
+    scene->mBackPressed = FALSE;
 }
 
 void NopUpdateFriendInfoScene(void) {}
@@ -157,15 +152,11 @@ void UpdateFriendInfoSceneMain(struct FriendInfoScene *scene) {
     s16 *friendIndex;
     BOOL fadeDone;
     BOOL enterDone;
-    s32 enterBlend;
-    s32 enterShift;
     struct Console *console;
     s32 touchX;
     s32 touchY;
     s32 rect;
     BOOL leaveDone;
-    s32 leaveBlend;
-    s32 leaveShift;
     BOOL fadeOutDone;
     struct MessageWindow *window;
 
@@ -188,14 +179,12 @@ void UpdateFriendInfoSceneMain(struct FriendInfoScene *scene) {
         case FRIEND_INFO_STATE_OBJ_IN:
             enterDone = TRUE;
             scene->mObjBlendLevel += 0x1999;
-            enterBlend = scene->mObjBlendLevel;
-            if (enterBlend >= 0x10000) {
+            if (scene->mObjBlendLevel >= 0x10000) {
                 scene->mObjBlendLevel = 0x10000;
             } else {
                 enterDone = FALSE;
             }
-            enterShift = scene->mButtonShiftX;
-            scene->mButtonShiftX = enterShift - 0xa000;
+            scene->mButtonShiftX -= 0xa000;
             if (scene->mButtonShiftX <= 0) {
                 scene->mButtonShiftX = 0;
             } else {
@@ -235,14 +224,12 @@ void UpdateFriendInfoSceneMain(struct FriendInfoScene *scene) {
         case FRIEND_INFO_STATE_OBJ_OUT:
             leaveDone = TRUE;
             scene->mObjBlendLevel -= 0x2aaa;
-            leaveBlend = scene->mObjBlendLevel;
-            if (leaveBlend <= 0) {
+            if (scene->mObjBlendLevel <= 0) {
                 scene->mObjBlendLevel = 0;
             } else {
                 leaveDone = FALSE;
             }
-            leaveShift = scene->mButtonShiftX;
-            scene->mButtonShiftX = leaveShift + 0xa000;
+            scene->mButtonShiftX += 0xa000;
             if (scene->mButtonShiftX >= 0x3c000) {
                 scene->mButtonShiftX = 0x3c000;
             } else {
@@ -270,7 +257,7 @@ void UpdateFriendInfoSceneMain(struct FriendInfoScene *scene) {
             break;
         case FRIEND_INFO_STATE_PRESS:
             if (UpdateButton(&scene->mButton) != NULL) {
-                OpenMessageWindow(MESSAGE_FILE_OPTION, 0x2fa9, NULL, NULL, NULL);
+                OpenMessageWindow(MESSAGE_FILE_OPTION, 0x2fa9, 0, NULL, FALSE);
                 scene->mNextState = FRIEND_INFO_STATE_CONFIRM_ERASE;
             }
             break;

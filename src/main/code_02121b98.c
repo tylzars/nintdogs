@@ -15,18 +15,15 @@ void NopUpdateDogInfoScene(void) {}
 void NopSetupDogInfoSceneMain(void) {}
 
 void UpdateDogInfoSceneMain(struct DogInfoScene *scene) {
-    s32 state;
     struct Console *console;
     s32 touchX;
     s32 touchY;
     s32 rectId;
-    s32 picked;
-    s32 *request;
+    struct DogInfoRequest *request;
 
     scene->mState = scene->mNextState;
-    request = &scene->mRequest.mSavedChoice;
-    state = scene->mState;
-    switch (state) {
+    request = &scene->mRequest;
+    switch (scene->mState) {
         case 0:
             SetKeepTouchEnabled(TRUE);
             console = gConsole;
@@ -78,16 +75,15 @@ void UpdateDogInfoSceneMain(struct DogInfoScene *scene) {
             if (!IsSubBrightnessFadeFaded()) {
                 return;
             }
-            *request = scene->mChoice;
-            picked = *request;
-            switch (picked) {
+            request->mSavedChoice = scene->mChoice;
+            switch (request->mSavedChoice) {
                 default:
                     return;
                 case 0:
-                    RequestTrickListScene(request[1]);
+                    RequestTrickListScene(request->mDogIndex);
                     return;
                 case 1:
-                    RequestDogReportScene(request[1]);
+                    RequestDogReportScene(request->mDogIndex);
                     return;
             }
             break;

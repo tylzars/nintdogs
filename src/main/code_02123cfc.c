@@ -28,11 +28,10 @@ static inline u16 *GetBestRecordsCountText(s32 count, s32 limit, s32 messageId) 
 }
 
 static inline void CopyBestRecordsText(u16 *out, u16 *text) {
-    s32 pos = 0;
+    s32 pos;
 
-    while (text[pos] != 0) {
+    for (pos = 0; text[pos] != 0; pos++) {
         out[pos] = text[pos];
-        pos++;
     }
     out[pos] = text[pos];
 }
@@ -84,45 +83,45 @@ void PrintBestRecords(struct BestRecordsScene *scene) {
             switch (scene->mKind) {
                 case TRAINING_CATEGORY_DISC:
                     CopyBestRecordsText(text, GetBestRecordsCountText(record->mScore, 1, 0x588));
-                    while (text[pos] != 0x30) {
+                    while (text[pos] != '0') {
                         pos++;
                     }
-                    WriteBestRecordsDigits(text, pos, record->mScore, 0x20);
+                    WriteBestRecordsDigits(text, pos, record->mScore, ' ');
                     break;
                 case TRAINING_CATEGORY_AGILITY:
                     CopyBestRecordsText(text, GetMessageTextById(gMessageFiles->mMessages[0], 0x589, NULL));
                     hundredths = record->mTime * 0x64 / 0x3c;
-                    while (text[pos] != 0x30) {
+                    while (text[pos] != '0') {
                         pos++;
                     }
-                    WriteBestRecordsDigits(text, pos, hundredths / 0x64, 0x20);
+                    WriteBestRecordsDigits(text, pos, hundredths / 0x64, ' ');
                     pos += 2;
-                    while (text[pos] != 0x30) {
+                    while (text[pos] != '0') {
                         pos++;
                     }
-                    WriteBestRecordsDigits(text, pos, hundredths % 0x64, 0x30);
+                    WriteBestRecordsDigits(text, pos, hundredths % 0x64, '0');
                     pos += 2;
-                    while (text[pos] != 0x30) {
+                    while (text[pos] != '0') {
                         pos++;
                     }
-                    WriteBestRecordsDigits(text, pos, -record->mScore / 0x64, 0x20);
+                    WriteBestRecordsDigits(text, pos, -record->mScore / 0x64, ' ');
                     pos += 2;
-                    while (text[pos] != 0x30) {
+                    while (text[pos] != '0') {
                         pos++;
                     }
-                    WriteBestRecordsDigits(text, pos, -record->mScore % 0x64, 0x30);
+                    WriteBestRecordsDigits(text, pos, -record->mScore % 0x64, '0');
                     break;
                 case TRAINING_CATEGORY_CONTEST:
                     CopyBestRecordsText(text, GetBestRecordsCountText(record->mScore, 0x64, 0x58a));
-                    while (text[pos] != 0x30) {
+                    while (text[pos] != '0') {
                         pos++;
                     }
-                    WriteBestRecordsDigits(text, pos, record->mScore / 0x64, 0x20);
+                    WriteBestRecordsDigits(text, pos, record->mScore / 0x64, ' ');
                     pos += 2;
-                    while (text[pos] != 0x30) {
+                    while (text[pos] != '0') {
                         pos++;
                     }
-                    WriteBestRecordsDigits(text, pos, record->mScore % 0x64, 0x30);
+                    WriteBestRecordsDigits(text, pos, record->mScore % 0x64, '0');
                     break;
             }
             PrintTextBox(0, scene->mLabelLayout, gBestRecordsScoreCellIds[row], gBestRecordsScoreLabelIds[row], text);

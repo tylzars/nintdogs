@@ -90,7 +90,6 @@ struct ItemPhysicsParams *GetItemPhysicsParams(s32 tableIndex) {
 void ApplyItemPhysicsParams(s32 tableIndex, struct ItemObject *item) {
     struct ItemPhysicsParams *params;
     s16 index;
-    s32 value;
 
     params = &gItemPhysicsParams[tableIndex];
     item->mRadius = params->mRadius;
@@ -103,7 +102,6 @@ void ApplyItemPhysicsParams(s32 tableIndex, struct ItemObject *item) {
     item->mGripOffsetKind = params->mGripOffsetKind;
     item->mHoldKind = params->mHoldKind;
     for (index = 0; index < 6; index++) {
-        value = params->mFaceThrowRollParams[index];
-        item->mFaceWeights[index] = value;
+        item->mFaceWeights[index] = params->mFaceThrowRollParams[index];
     }
 }

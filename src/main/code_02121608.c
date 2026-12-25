@@ -42,9 +42,6 @@ void InitDogReportScene(struct DogReportScene *scene) {
     const u8 *countBox;
     const u8 *entryLabel;
     const u8 *countLabel;
-    s32 noInsert;
-    s32 zero3;
-    s32 zero4;
     struct DogContestRecord *entry;
     s32 messageId;
     s32 entryKind;
@@ -52,8 +49,6 @@ void InitDogReportScene(struct DogReportScene *scene) {
     const u8 *rankCells;
     const u8 *countCell;
     s32 row;
-    s32 zero7;
-    s32 zero8;
     struct DogContestRecord *rowEntry;
     s32 rank;
     s32 cellNumber;
@@ -87,9 +82,6 @@ void InitDogReportScene(struct DogReportScene *scene) {
     countBox = gDogReportCountBoxIds;
     entryLabel = gDogReportEntryLabelIds;
     countLabel = gDogReportCountLabelIds;
-    noInsert = NULL;
-    zero3 = 0;
-    zero4 = 0;
     for (entryIndex = 0; entryIndex < 3; entryIndex++) {
         FindOrCreateObjTextBox(0, buttonImages, buttonLayout, *entryBox, 0);
         FindOrCreateObjTextBox(0, buttonImages, buttonLayout, *countBox, 0);
@@ -116,7 +108,7 @@ void InitDogReportScene(struct DogReportScene *scene) {
                 break;
         }
         PrintTextBox(0, labelLayout, *entryBox, *entryLabel,
-                     GetMessageTextById(gMessageFiles->mMessages[0], messageId, noInsert));
+                     GetMessageTextById(gMessageFiles->mMessages[0], messageId, NULL));
         if (entry->mClass == 5 && (count = entry->mWinStreak) > 1) {
             FormatDecimal(count, digits);
             PrintTextBox(0, labelLayout, *countBox, *countLabel, digits);
@@ -128,8 +120,6 @@ void InitDogReportScene(struct DogReportScene *scene) {
     }
     rankCells = gDogReportRankCellIds[0];
     row = 0;
-    zero7 = 0;
-    zero8 = 0;
     do {
         rowEntry = entries[row];
         for (rank = 0; rank < 3; rank++) {
@@ -155,7 +145,8 @@ void InitDogReportScene(struct DogReportScene *scene) {
     } while (nextRow < 3);
     gConsole->mTextBoxPool.mSubBgSetupKind = 3;
     gConsole->mTextBoxPool.mWipeOnLeave = FALSE;
-    LoadConsoleSubBg(CONSOLE_ARCHIVE_DOG_INFO_COMPE, "/fs_dogReport_bg.NCLR", "/fs_dogReport_bg.NCGR", "", "/fs_dogReport_bg.NSCR");
+    LoadConsoleSubBg(CONSOLE_ARCHIVE_DOG_INFO_COMPE, "/fs_dogReport_bg.NCLR", "/fs_dogReport_bg.NCGR", "",
+                     "/fs_dogReport_bg.NSCR");
 }
 
 void NopUpdateDogReportScene(void) {}
@@ -163,13 +154,11 @@ void NopUpdateDogReportScene(void) {}
 void NopSetupDogReportSceneMain(void) {}
 
 void UpdateDogReportSceneMain(struct DogReportScene *scene) {
-    s32 state;
     s32 *savedChoice;
 
     scene->mState = scene->mNextState;
-    state = scene->mState;
     savedChoice = &scene->mSavedChoice;
-    switch (state) {
+    switch (scene->mState) {
         default:
             return;
         case 0:

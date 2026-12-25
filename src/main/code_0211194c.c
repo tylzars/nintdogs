@@ -33,50 +33,15 @@ void InitJerkyItem(struct ItemObject *item, NNSFndHeapHandle heap) {
 void NopRemoveTreat(struct ItemObject *item) {}
 
 void EnterTreatState(struct ItemObject *item) {
-    s32 state;
-    s32 rightZ;
-    s32 rightY;
-    s32 upZ;
-    s32 upY;
-    Vec3 *rightVec;
-    Vec3 *lookVec;
     s16 dogIndex;
     void *dog;
-    Vec3 right;
-    Vec3 upward;
-    Vec3 look;
 
-    state = item->mStatus.mState;
-    switch (state) {
+    switch (item->mStatus.mState) {
         case ITEM_STATE_HIDDEN:
             HideItem(item);
             return;
         case ITEM_STATE_FREE:
-            rightZ = item->mMotion.mRotation.mRows[0].z;
-            rightY = item->mMotion.mRotation.mRows[0].y;
-            right.x = item->mMotion.mRotation.mRows[0].x;
-            right.y = rightY;
-            right.z = rightZ;
-            upZ = item->mMotion.mRotation.mRows[1].z;
-            upY = item->mMotion.mRotation.mRows[1].y;
-            upward.x = item->mMotion.mRotation.mRows[1].x;
-            upward.y = upY;
-            upward.z = upZ;
-            VEC_CrossProduct(&right, &upward, &look);
-            rightVec = &right;
-            NormalizeAndGetLength(rightVec, rightVec);
-            lookVec = &look;
-            NormalizeAndGetLength(lookVec, lookVec);
-            VEC_CrossProduct(&look, &right, &upward);
-            item->mMotion.mRotation.mRows[0].x = right.x;
-            item->mMotion.mRotation.mRows[0].y = right.y;
-            item->mMotion.mRotation.mRows[0].z = right.z;
-            item->mMotion.mRotation.mRows[1].x = upward.x;
-            item->mMotion.mRotation.mRows[1].y = upward.y;
-            item->mMotion.mRotation.mRows[1].z = upward.z;
-            item->mMotion.mRotation.mRows[2].x = look.x;
-            item->mMotion.mRotation.mRows[2].y = look.y;
-            item->mMotion.mRotation.mRows[2].z = look.z;
+            OrthonormalizeRotation_inline(&item->mMotion.mRotation);
             return;
         case ITEM_STATE_AWAIT_TOUCH:
             ShowItem(item);
@@ -130,58 +95,23 @@ void FeedTreatToDog(struct ItemObject *item, s32 dogIndex) {
 void UpdateTreatFlight(struct ItemObject *item) {
     struct ItemPhysicsWork *work;
     Vec3 *position;
-    s32 rightZ;
-    s32 rightY;
-    s32 upZ;
-    s32 upY;
-    Vec3 *rightVec;
-    Vec3 *lookVec;
-    Vec3 right;
-    Vec3 upward;
-    Vec3 look;
 
     work = item->mWork;
     position = &item->mMotion.mPos;
     item->mMotion.mVelocity.y += work->mPhysicsParams->mMotionParams[0];
     VEC_Add(position, &item->mMotion.mVelocity, position);
     RollItem(item, work->mPhysicsParams->mFaceThrowRollParams[11]);
-    rightZ = item->mMotion.mRotation.mRows[0].z;
-    rightY = item->mMotion.mRotation.mRows[0].y;
-    right.x = item->mMotion.mRotation.mRows[0].x;
-    right.y = rightY;
-    right.z = rightZ;
-    upZ = item->mMotion.mRotation.mRows[1].z;
-    upY = item->mMotion.mRotation.mRows[1].y;
-    upward.x = item->mMotion.mRotation.mRows[1].x;
-    upward.y = upY;
-    upward.z = upZ;
-    VEC_CrossProduct(&right, &upward, &look);
-    rightVec = &right;
-    NormalizeAndGetLength(rightVec, rightVec);
-    lookVec = &look;
-    NormalizeAndGetLength(lookVec, lookVec);
-    VEC_CrossProduct(&look, &right, &upward);
-    item->mMotion.mRotation.mRows[0].x = right.x;
-    item->mMotion.mRotation.mRows[0].y = right.y;
-    item->mMotion.mRotation.mRows[0].z = right.z;
-    item->mMotion.mRotation.mRows[1].x = upward.x;
-    item->mMotion.mRotation.mRows[1].y = upward.y;
-    item->mMotion.mRotation.mRows[1].z = upward.z;
-    item->mMotion.mRotation.mRows[2].x = look.x;
-    item->mMotion.mRotation.mRows[2].y = look.y;
-    item->mMotion.mRotation.mRows[2].z = look.z;
+    OrthonormalizeRotation_inline(&item->mMotion.mRotation);
     CollideItem(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
                 ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), BounceTreatOffDog, NULL,
                 BounceTreatOnFloor, (s32(*)()) BounceTreatOffWall, FeedTreatToDog);
 }
 
 void UpdateTreatState(struct ItemObject *item) {
-    s32 state;
     struct ItemPhysicsParams *params;
     struct ItemPhysicsWork *work;
 
-    state = item->mStatus.mState;
-    switch (state) {
+    switch (item->mStatus.mState) {
         case ITEM_STATE_FREE:
             UpdateTreatFlight(item);
             break;

@@ -136,8 +136,8 @@ void PlayRecordFromArm(struct ItemObject *item) {
     armAngle = player->mArmAngle;
     if (armAngle >= RECORD_ARM_ANGLE_PLAY_START && armAngle <= RECORD_ARM_ANGLE_MAX) {
         posCount = player->mSoundPosCount;
-        scaled = posCount * (armAngle + 0xfffff111);
-        soundPos = scaled / 0x11c7;
+        scaled = posCount * (armAngle - RECORD_ARM_ANGLE_PLAY_START);
+        soundPos = scaled / RECORD_ARM_ANGLE_PLAY_RANGE;
         if (soundPos >= 0 && soundPos < posCount) {
             if (player->mPrevState == RECORD_STATE_DRAG_DISC) {
                 dragged = player->mDragAngle;

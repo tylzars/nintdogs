@@ -17,6 +17,7 @@
 #include "main/code_0211a140.h"
 #include "main/code_020c9720.h"
 #include "main/code_02118a30.h"
+#include "main/code_0211194c.h"
 
 u8 gTdogLeftLegNodeName[] = "Lleg";
 u8 gTdogRightLegNodeName[] = "Rleg";
@@ -68,12 +69,10 @@ void RemoveTdog(struct ItemObject *item) {
 }
 
 void EnterTdogState(struct ItemObject *object) {
-    s32 state;
     struct TdogWork *tdog;
     s32 node;
 
-    state = object->mStatus.mState;
-    switch (state) {
+    switch (object->mStatus.mState) {
         case ITEM_STATE_HIDDEN:
             HideItem(object);
             return;
@@ -178,46 +177,13 @@ void UpdateDraggedTdog(struct ItemObject *item) {
 void UpdateFreeTdog(struct ItemObject *item) {
     struct TdogWork *tdog;
     Vec3 *pos;
-    s32 sideZ;
-    s32 sideY;
-    s32 topZ;
-    s32 topY;
-    Vec3 *sideAxis;
-    Vec3 *frontAxis;
-    Vec3 side;
-    Vec3 top;
-    Vec3 front;
 
     tdog = item->mWork;
     pos = &item->mMotion.mPos;
     item->mMotion.mVelocity.y += tdog->mPhysicsParams->mMotionParams[0];
     VEC_Add(pos, &item->mMotion.mVelocity, pos);
     RollItem(item, tdog->mPhysicsParams->mFaceThrowRollParams[11]);
-    sideZ = item->mMotion.mRotation.mRows[0].z;
-    sideY = item->mMotion.mRotation.mRows[0].y;
-    side.x = item->mMotion.mRotation.mRows[0].x;
-    side.y = sideY;
-    side.z = sideZ;
-    topZ = item->mMotion.mRotation.mRows[1].z;
-    topY = item->mMotion.mRotation.mRows[1].y;
-    top.x = item->mMotion.mRotation.mRows[1].x;
-    top.y = topY;
-    top.z = topZ;
-    VEC_CrossProduct(&side, &top, &front);
-    sideAxis = &side;
-    NormalizeAndGetLength(sideAxis, sideAxis);
-    frontAxis = &front;
-    NormalizeAndGetLength(frontAxis, frontAxis);
-    VEC_CrossProduct(&front, &side, &top);
-    item->mMotion.mRotation.mRows[0].x = side.x;
-    item->mMotion.mRotation.mRows[0].y = side.y;
-    item->mMotion.mRotation.mRows[0].z = side.z;
-    item->mMotion.mRotation.mRows[1].x = top.x;
-    item->mMotion.mRotation.mRows[1].y = top.y;
-    item->mMotion.mRotation.mRows[1].z = top.z;
-    item->mMotion.mRotation.mRows[2].x = front.x;
-    item->mMotion.mRotation.mRows[2].y = front.y;
-    item->mMotion.mRotation.mRows[2].z = front.z;
+    OrthonormalizeRotation_inline(&item->mMotion.mRotation);
     CollideItem(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
                 ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), BounceTdogOffDog, NULL,
                 BounceTdogOnFloor, (s32(*)()) BounceTdogOffWall, CatchTdogOnDogTouch);
@@ -230,12 +196,9 @@ void CollideTdog(struct ItemObject *item) {
 }
 
 void UpdateTdogState(struct ItemObject *item) {
-    s32 state;
-    struct ItemHeldParams *dropParams;
     struct ItemHeldParams localParams;
 
-    state = item->mStatus.mState;
-    switch (state) {
+    switch (item->mStatus.mState) {
         case ITEM_STATE_AWAIT_TOUCH:
             HoldTdogBeforeCamera(item);
             return;
@@ -246,9 +209,8 @@ void UpdateTdogState(struct ItemObject *item) {
             UpdateFreeTdog(item);
             return;
         case ITEM_STATE_DOG_CATCH:
-            dropParams = &localParams;
-            *dropParams = gTdogHeldParams.mParams;
-            UpdateCaughtItem(item, CollideTdog, dropParams);
+            localParams = gTdogHeldParams.mParams;
+            UpdateCaughtItem(item, CollideTdog, &localParams);
             return;
         case ITEM_STATE_DOG_HOLD:
             UpdateDogHeldItem(item, 0x1000);

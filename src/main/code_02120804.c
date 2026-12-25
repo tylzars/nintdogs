@@ -7,6 +7,7 @@
 #include "registers.h"
 #include "main/code_0212101c.h"
 #include "main/code_02121014.h"
+#include "main/code_0211b514.h"
 
 struct SceneHandlers gOptionBirthSceneHandlers = {0,
                                                   'rthD',
@@ -42,12 +43,7 @@ void OptionBirthSceneBeforeTransfer(struct OptionBirthScene *scene) {
     if (windowState != 0 && windowState != 5) {
         return;
     }
-    reg_G2S_DB_WININ = (u32) ((reg_G2S_DB_WININ & ~0x3f) | 0x1f) | 0x20;
-    reg_G2S_DB_WININ = (u32) ((reg_G2S_DB_WININ & ~0x3f00) | 0x1f00) | 0x2000;
-    reg_G2S_DB_WINOUT = (u32) ((reg_G2S_DB_WINOUT & ~0x3f) | 0x1d) | 0x20;
-    SetSubWindow0Rect_inline(0x0, FROM_FIXED12(scene->mSlideY), 0x96, 0xc0);
-    SetSubWindow1Rect_inline(0x64, FROM_FIXED12(scene->mSlideY), 0x0, 0xc0);
-    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0xe000) | 0x6000;
+    SetSubSlideWindows_inline(&scene->mSlideY);
 }
 
 void NopOptionBirthSceneAfterTransfer(void) {}

@@ -19,6 +19,7 @@
 #include "main/code_02113760.h"
 #include "main/code_02111ea4.h"
 #include "main/code_020dc7dc.h"
+#include "main/code_0211194c.h"
 
 struct TrophyHeldParams gTrophyHeldParams = {{-1, 0, 0x19a, 0, 0, 0x334}};
 
@@ -94,54 +95,18 @@ void NopCatchBallC(void) {}
 
 void UpdateBallCFlight(struct ItemObject *item) {
     Vec3 *pos;
-    s32 xAxisZ;
-    s32 xAxisY;
-    s32 yAxisZ;
-    s32 yAxisY;
-    Vec3 *xAxisPtr;
-    Vec3 *zAxisPtr;
-    Vec3 xAxis;
-    Vec3 yAxis;
-    Vec3 zAxis;
 
     pos = &item->mMotion.mPos;
     item->mMotion.mVelocity.y -= 0x52;
     VEC_Add(pos, &item->mMotion.mVelocity, pos);
     RollItem(item, 0x11c2);
-    xAxisZ = item->mMotion.mRotation.mRows[0].z;
-    xAxisY = item->mMotion.mRotation.mRows[0].y;
-    xAxis.x = item->mMotion.mRotation.mRows[0].x;
-    xAxis.y = xAxisY;
-    xAxis.z = xAxisZ;
-    yAxisZ = item->mMotion.mRotation.mRows[1].z;
-    yAxisY = item->mMotion.mRotation.mRows[1].y;
-    yAxis.x = item->mMotion.mRotation.mRows[1].x;
-    yAxis.y = yAxisY;
-    yAxis.z = yAxisZ;
-    VEC_CrossProduct(&xAxis, &yAxis, &zAxis);
-    xAxisPtr = &xAxis;
-    NormalizeAndGetLength(xAxisPtr, xAxisPtr);
-    zAxisPtr = &zAxis;
-    NormalizeAndGetLength(zAxisPtr, zAxisPtr);
-    VEC_CrossProduct(&zAxis, &xAxis, &yAxis);
-    item->mMotion.mRotation.mRows[0].x = xAxis.x;
-    item->mMotion.mRotation.mRows[0].y = xAxis.y;
-    item->mMotion.mRotation.mRows[0].z = xAxis.z;
-    item->mMotion.mRotation.mRows[1].x = yAxis.x;
-    item->mMotion.mRotation.mRows[1].y = yAxis.y;
-    item->mMotion.mRotation.mRows[1].z = yAxis.z;
-    item->mMotion.mRotation.mRows[2].x = zAxis.x;
-    item->mMotion.mRotation.mRows[2].y = zAxis.y;
-    item->mMotion.mRotation.mRows[2].z = zAxis.z;
+    OrthonormalizeRotation_inline(&item->mMotion.mRotation);
     CollideItem(item, item->mRadius, NULL, NULL, ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius),
                 PushBallCOffDog, BounceBallCOnFloor, NULL, (s32(*)()) BounceBallCOffWall, NopCatchBallC);
 }
 
 void UpdateBallCState(struct ItemObject *item) {
-    s32 state;
-
-    state = item->mStatus.mState;
-    switch (state) {
+    switch (item->mStatus.mState) {
         case ITEM_STATE_FREE:
             UpdateBallCFlight(item);
             break;
@@ -167,7 +132,6 @@ void UpdateBallCState(struct ItemObject *item) {
 void InitTrophyItem(struct ItemObject *item, s32 *heap, s32 kind) {
     struct TrophyWork *work;
     struct SPLManager *manager;
-    s32 trophyKind;
     Vec3 *goldPos;
     struct EffectSystem *goldEffects;
     Vec3 *silverPos;
@@ -183,9 +147,8 @@ void InitTrophyItem(struct ItemObject *item, s32 *heap, s32 kind) {
     work = item->mWork;
     if (work) {
         manager = NULL;
-        work->mFlightFrames = manager;
-        trophyKind = item->mStatus.mKind;
-        switch (trophyKind) {
+        work->mFlightFrames = 0;
+        switch (item->mStatus.mKind) {
             case ITEM_KIND_TROPHY_GD:
                 goldPos = &item->mMotion.mPos;
                 goldEffects = gEffects;
@@ -265,10 +228,7 @@ void RemoveTrophyItem(struct ItemObject *item) {
 }
 
 void EnterTrophyState(struct ItemObject *object) {
-    s32 state;
-
-    state = object->mStatus.mState;
-    switch (state) {
+    switch (object->mStatus.mState) {
         case ITEM_STATE_HIDDEN:
             HideItem(object);
             return;
@@ -310,14 +270,11 @@ void BounceTrophyOffWall(struct ItemObject *item, Vec3 *push) {
 }
 
 void CatchTrophyOnDogTouch(struct ItemObject *item, s32 dogIndex) {
-    s32 state;
-
     GetDogObject(dogIndex);
     if (!ShouldDogTakeItem(item, dogIndex)) {
         return;
     }
-    state = item->mStatus.mState;
-    switch (state) {
+    switch (item->mStatus.mState) {
         case ITEM_STATE_HIDDEN:
             return;
         case ITEM_STATE_FREE:
@@ -330,53 +287,20 @@ void CatchTrophyOnDogTouch(struct ItemObject *item, s32 dogIndex) {
 
 void UpdateTrophyFlight(struct ItemObject *item) {
     Vec3 *pos;
-    u32 *frames;
-    s32 xAxisZ;
-    s32 xAxisY;
-    s32 yAxisZ;
-    s32 yAxisY;
-    Vec3 *xAxisPtr;
-    Vec3 *zAxisPtr;
-    Vec3 xAxis;
-    Vec3 yAxis;
-    Vec3 zAxis;
+    struct TrophyWork *work;
 
     pos = &item->mMotion.mPos;
-    frames = item->mWork;
+    work = item->mWork;
     item->mMotion.mVelocity.y -= 0x52;
     VEC_Add(pos, &item->mMotion.mVelocity, pos);
     RollItem(item, 0x470);
-    xAxisZ = item->mMotion.mRotation.mRows[0].z;
-    xAxisY = item->mMotion.mRotation.mRows[0].y;
-    xAxis.x = item->mMotion.mRotation.mRows[0].x;
-    xAxis.y = xAxisY;
-    xAxis.z = xAxisZ;
-    yAxisZ = item->mMotion.mRotation.mRows[1].z;
-    yAxisY = item->mMotion.mRotation.mRows[1].y;
-    yAxis.x = item->mMotion.mRotation.mRows[1].x;
-    yAxis.y = yAxisY;
-    yAxis.z = yAxisZ;
-    VEC_CrossProduct(&xAxis, &yAxis, &zAxis);
-    xAxisPtr = &xAxis;
-    NormalizeAndGetLength(xAxisPtr, xAxisPtr);
-    zAxisPtr = &zAxis;
-    NormalizeAndGetLength(zAxisPtr, zAxisPtr);
-    VEC_CrossProduct(&zAxis, &xAxis, &yAxis);
-    item->mMotion.mRotation.mRows[0].x = xAxis.x;
-    item->mMotion.mRotation.mRows[0].y = xAxis.y;
-    item->mMotion.mRotation.mRows[0].z = xAxis.z;
-    item->mMotion.mRotation.mRows[1].x = yAxis.x;
-    item->mMotion.mRotation.mRows[1].y = yAxis.y;
-    item->mMotion.mRotation.mRows[1].z = yAxis.z;
-    item->mMotion.mRotation.mRows[2].x = zAxis.x;
-    item->mMotion.mRotation.mRows[2].y = zAxis.y;
-    item->mMotion.mRotation.mRows[2].z = zAxis.z;
+    OrthonormalizeRotation_inline(&item->mMotion.mRotation);
     CollideItem(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
                 ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), PushTrophyOffDog, NULL,
                 BounceTrophyOnFloor, (s32(*)()) BounceTrophyOffWall, CatchTrophyOnDogTouch);
     item->mStatus.mMoveLevel = 0x1f40000;
-    *frames = *frames + 1;
-    if (*frames > 0xb4) {
+    work->mFlightFrames++;
+    if (work->mFlightFrames > 0xb4) {
         item->mStatus.mReactionOverride = DOG_ITEM_REACTION_LIKE;
     }
 }
@@ -390,7 +314,6 @@ void CollideTrophy(struct ItemObject *item) {
 void UpdateTrophyState(struct ItemObject *item) {
     s32 state;
     struct TrophyWork *work;
-    struct ItemHeldParams *heldParamsPtr;
     s32 stateAfter;
     s32 yAxisZ;
     s32 yAxisY;
@@ -406,9 +329,8 @@ void UpdateTrophyState(struct ItemObject *item) {
             UpdateTrophyFlight(item);
             break;
         case ITEM_STATE_DOG_CATCH:
-            heldParamsPtr = &heldParams;
-            *heldParamsPtr = gTrophyHeldParams.mParams;
-            UpdateCaughtItem(item, CollideTrophy, heldParamsPtr);
+            heldParams = gTrophyHeldParams.mParams;
+            UpdateCaughtItem(item, CollideTrophy, &heldParams);
             break;
         case ITEM_STATE_HIDDEN:
         case ITEM_STATE_AWAIT_TOUCH:

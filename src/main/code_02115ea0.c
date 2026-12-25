@@ -26,7 +26,7 @@ static inline void SetRecordArmFromSound(struct ItemObject *item) {
     u16 armAngle;
 
     if (soundPos != -1) {
-        armAngle = soundPos * 0x11c7 / player->mSoundLength + RECORD_ARM_ANGLE_PLAY_START;
+        armAngle = soundPos * RECORD_ARM_ANGLE_PLAY_RANGE / player->mSoundLength + RECORD_ARM_ANGLE_PLAY_START;
         if (armAngle > RECORD_ARM_ANGLE_MAX) {
             armAngle = RECORD_ARM_ANGLE_MAX;
         }
@@ -193,7 +193,8 @@ void UpdateRecordPlayer(struct ItemObject *item) {
     PlayRecordArmNoise(item);
     switch (player->mState) {
         case RECORD_STATE_IDLE:
-            if ((gFieldControl->mTouch.mFlags & TOUCH_STATE_DOWN) && IsTouchOnRecordArm(item, x, y, 0x240000, &centerX, &centerY)) {
+            if ((gFieldControl->mTouch.mFlags & TOUCH_STATE_DOWN) &&
+                IsTouchOnRecordArm(item, x, y, 0x240000, &centerX, &centerY)) {
                 player->mGrabArmAngle = player->mArmAngle;
                 player->mGrabArmTouchAngle = FX_Atan2Idx(y - centerY, x - centerX);
                 player->mPrevState = player->mState;
@@ -204,7 +205,8 @@ void UpdateRecordPlayer(struct ItemObject *item) {
                 } else {
                     StopVoiceRecording();
                 }
-            } else if ((gFieldControl->mTouch.mFlags & TOUCH_STATE_DOWN) && IsTouchOnRecordDisc(x, y, &centerX, &centerY)) {
+            } else if ((gFieldControl->mTouch.mFlags & TOUCH_STATE_DOWN) &&
+                       IsTouchOnRecordDisc(x, y, &centerX, &centerY)) {
                 player->mGrabArmAngle = player->mArmAngle;
                 player->mGrabDiscAngle = player->mDiscAngle;
                 player->mGrabDiscTouchAngle = FX_Atan2Idx(y - centerY, x - centerX);

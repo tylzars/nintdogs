@@ -33,10 +33,10 @@ void UpdateWalkItemState(struct ItemObject *item) {
 }
 
 void MarkWalkItemReached(struct ItemObject *item) {
-    s32 *isReached;
+    BOOL *isReached;
 
     isReached = item->mWork;
-    if (*isReached != 0) {
+    if (*isReached) {
         return;
     }
     *isReached = TRUE;
@@ -50,6 +50,7 @@ void UpdateBestRecordsRankCells(struct BestRecordsScene *scene) {
     const struct RankCellIds *rowCells;
     s32 row;
     s32 place;
+
     for (hideRow = 0; hideRow < 4; hideRow++) {
         for (i = 0; i < 3; i++) {
             SetCellVisible(CELL_LAYER_SUB, gBestRecordsRankCellIds[hideRow].mIds[i], FALSE);
@@ -85,7 +86,7 @@ void UpdateBestRecordsCells(struct BestRecordsScene *scene) {
         }
     }
     for (i = 0; i < 4; i++) {
-        if ((u32) (scene->mState - BEST_RECORDS_STATE_OPEN_OBJ) <= 2 && scene->mRowHasRecord[i] != 0) {
+        if ((u32) (scene->mState - BEST_RECORDS_STATE_OPEN_OBJ) <= 2 && scene->mRowHasRecord[i]) {
             SetCellVisible(CELL_LAYER_SUB, gBestRecordsIconCellIds[i], TRUE);
         } else {
             SetCellVisible(CELL_LAYER_SUB, gBestRecordsIconCellIds[i], FALSE);

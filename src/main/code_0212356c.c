@@ -11,6 +11,7 @@
 #include "main/code_02123cfc.h"
 #include "main/code_021247cc.h"
 #include "registers.h"
+#include "main/code_0211b514.h"
 
 const u8 gBestRecordsButtonCellIds[4] = {0x18, 0x19, 0x1a, 0};
 const u8 gBestRecordsButtonRectIds[4] = {0, 1, 2, 0};
@@ -20,15 +21,12 @@ void NopUpdateBestRecordsScene(void) {}
 void NopSetupBestRecordsSceneMain(void) {}
 
 void UpdateBestRecordsSceneMain(struct BestRecordsScene *scene) {
-    s32 state;
     s32 i;
     BOOL slideDone;
     struct Console *console;
     s32 touchX;
     s32 touchY;
     s32 rect;
-    u16 idlePalette;
-    u16 pressedPalette;
     BOOL riseDone;
     s32 button;
     s32 targetY;
@@ -43,8 +41,7 @@ void UpdateBestRecordsSceneMain(struct BestRecordsScene *scene) {
     s32 leaveButton;
 
     scene->mState = scene->mNextState;
-    state = scene->mState;
-    switch (state) {
+    switch (scene->mState) {
         case BEST_RECORDS_STATE_ENTER:
             slideDone = TRUE;
             for (i = 0; i < 3; i++) {
@@ -73,10 +70,8 @@ void UpdateBestRecordsSceneMain(struct BestRecordsScene *scene) {
                     rect = FindRectAtPoint(CELL_LAYER_SUB, touchX, touchY);
                     for (i = 0; i < 3; i++) {
                         if (rect == gBestRecordsButtonRectIds[i]) {
-                            idlePalette = i;
-                            pressedPalette = i + 6;
-                            InitButton(&scene->mButton, CELL_LAYER_SUB, gBestRecordsButtonCellIds[i], TRUE, idlePalette,
-                                       pressedPalette, FALSE, 0, 0, 0xa, 0xa);
+                            InitButton(&scene->mButton, CELL_LAYER_SUB, gBestRecordsButtonCellIds[i], TRUE, i, i + 6,
+                                       FALSE, 0, 0, 0xa, 0xa);
                             PressButton(&scene->mButton, touchX, touchY);
                             scene->mKind = i;
                             scene->mNextState = BEST_RECORDS_STATE_PRESS;
@@ -268,12 +263,7 @@ void BestRecordsSceneBeforeTransfer(struct BestRecordsScene *scene) {
     }
     windowState = scene->mState;
     if (windowState == BEST_RECORDS_STATE_OPEN_BG || windowState == BEST_RECORDS_STATE_CLOSE_BG) {
-        reg_G2S_DB_WININ = (u32) ((reg_G2S_DB_WININ & ~0x3f) | 0x1f) | 0x20;
-        reg_G2S_DB_WININ = (u32) ((reg_G2S_DB_WININ & ~0x3f00) | 0x1f00) | 0x2000;
-        reg_G2S_DB_WINOUT = (u32) ((reg_G2S_DB_WINOUT & ~0x3f) | 0x1d) | 0x20;
-        SetSubWindow0Rect_inline(0x0, FROM_FIXED12(scene->mBgScrollY), 0x96, 0xc0);
-        SetSubWindow1Rect_inline(0x64, FROM_FIXED12(scene->mBgScrollY), 0x0, 0xc0);
-        reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0xe000) | 0x6000;
+        SetSubSlideWindows_inline(&scene->mBgScrollY);
     }
     bgState = scene->mState;
     if (bgState >= BEST_RECORDS_STATE_OPEN_BG && bgState <= BEST_RECORDS_STATE_CLOSE_BG) {

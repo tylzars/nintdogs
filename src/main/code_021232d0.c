@@ -23,7 +23,7 @@ void UpdateFriendInfoCells(struct FriendInfoScene *scene) {
     for (i = 0; i < 0x16; i++) {
         if (scene->mState != FRIEND_INFO_STATE_BG_IN && scene->mState != FRIEND_INFO_STATE_BG_OUT) {
             SetCellVisible(CELL_LAYER_SUB, gFriendInfoCellIds[i], TRUE);
-            SetCellShift(2, gFriendInfoCellIds[i], scene->mCellShiftX << 4 >> 0x10, 0);
+            SetCellShift(2, gFriendInfoCellIds[i], (s16) FROM_FIXED12(scene->mCellShiftX), 0);
         } else {
             SetCellVisible(CELL_LAYER_SUB, gFriendInfoCellIds[i], FALSE);
         }
@@ -31,19 +31,19 @@ void UpdateFriendInfoCells(struct FriendInfoScene *scene) {
     buttonCell = gFriendInfoButtonCellId;
     if (scene->mState != FRIEND_INFO_STATE_BG_IN && scene->mState != FRIEND_INFO_STATE_BG_OUT) {
         SetCellVisible(CELL_LAYER_SUB, *buttonCell, TRUE);
-        SetCellShift(2, *buttonCell, scene->mButtonShiftX << 4 >> 0x10, 0);
+        SetCellShift(2, *buttonCell, (s16) FROM_FIXED12(scene->mButtonShiftX), 0);
     } else {
         SetCellVisible(CELL_LAYER_SUB, *buttonCell, FALSE);
     }
     dogSlot = 0;
     for (i = 0; i < 3; i++) {
-        SetCellVisible(CELL_LAYER_SUB, gFriendDogCellIds[i], dogSlot);
+        SetCellVisible(CELL_LAYER_SUB, gFriendDogCellIds[i], FALSE);
         firstMark = gFriendDogMarkCellIds[i][0];
-        SetCellVisible(CELL_LAYER_SUB, firstMark, dogSlot);
+        SetCellVisible(CELL_LAYER_SUB, firstMark, FALSE);
         secondMark = gFriendDogMarkCellIds[i][1];
-        SetCellVisible(CELL_LAYER_SUB, secondMark, dogSlot);
-        SetCellShift(2, firstMark, scene->mCellShiftX << 4 >> 0x10, dogSlot);
-        SetCellShift(2, secondMark, scene->mCellShiftX << 4 >> 0x10, dogSlot);
+        SetCellVisible(CELL_LAYER_SUB, secondMark, FALSE);
+        SetCellShift(2, firstMark, (s16) FROM_FIXED12(scene->mCellShiftX), 0);
+        SetCellShift(2, secondMark, (s16) FROM_FIXED12(scene->mCellShiftX), 0);
     }
     if (scene->mState == FRIEND_INFO_STATE_BG_IN || scene->mState == FRIEND_INFO_STATE_BG_OUT) {
         return;
@@ -51,7 +51,7 @@ void UpdateFriendInfoCells(struct FriendInfoScene *scene) {
     for (i = 0; i < 3; i++) {
         if (profile->mDogs[i].mBreed != 0xffff) {
             SetCellVisible(CELL_LAYER_SUB, gFriendDogCellIds[dogSlot], TRUE);
-            SetCellShift(2, gFriendDogCellIds[dogSlot], scene->mCellShiftX << 4 >> 0x10, 0);
+            SetCellShift(2, gFriendDogCellIds[dogSlot], (s16) FROM_FIXED12(scene->mCellShiftX), 0);
             if (profile->mDogs[i].mMarkKind == 0) {
                 SetCellVisible(CELL_LAYER_SUB, gFriendDogMarkCellIds[dogSlot][0], TRUE);
                 SetCellVisible(CELL_LAYER_SUB, gFriendDogMarkCellIds[dogSlot][1], FALSE);

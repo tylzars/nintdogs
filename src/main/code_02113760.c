@@ -70,11 +70,9 @@ void InitPianoItem(struct ItemObject *item, s32 *heap) {
 void NopRemovePianoItem(struct ItemObject *item) {}
 
 void EnterPianoState(struct ItemObject *item) {
-    s32 state;
     struct PianoWork *work;
 
-    state = item->mStatus.mState;
-    switch (state) {
+    switch (item->mStatus.mState) {
         default:
             break;
         case ITEM_STATE_HIDDEN:
@@ -95,12 +93,10 @@ void EnterPianoState(struct ItemObject *item) {
 void UpdatePianoControls(struct ItemObject *item) {
     struct PianoWork *work;
     s32 cell;
-    s32 dogChoice;
     s32 instrument;
     s32 delay;
     struct FieldControl *control;
     s32 rect;
-    s32 instrumentRect;
     s32 key;
     s32 pitchOffset;
     s32 heldKeys;
@@ -117,8 +113,7 @@ void UpdatePianoControls(struct ItemObject *item) {
     work->mCellStates[37].mVisible = FALSE;
     work->mCellStates[38].mVisible = FALSE;
     work->mCellStates[39].mVisible = FALSE;
-    dogChoice = work->mCameraDogIndex + 1;
-    switch (dogChoice) {
+    switch (work->mCameraDogIndex + 1) {
         case 0:
             work->mCellStates[36].mVisible = TRUE;
             break;
@@ -152,7 +147,7 @@ void UpdatePianoControls(struct ItemObject *item) {
     }
     delay = work->mTouchDelayTimer;
     if (delay != 0) {
-        work->mTouchDelayTimer = delay - 1;
+        work->mTouchDelayTimer--;
         return;
     }
     control = gFieldControl;
@@ -164,8 +159,7 @@ void UpdatePianoControls(struct ItemObject *item) {
         return;
     }
     if ((gFieldControl->mTouch.mFlags & TOUCH_STATE_PRESSED) != 0) {
-        instrumentRect = rect - 0x15;
-        switch (instrumentRect) {
+        switch (rect - 0x15) {
             case 0:
                 work->mInstrument = 0;
                 SetPianoInstrument((s16) work->mInstrument);
@@ -283,14 +277,12 @@ void UpdatePianoControls(struct ItemObject *item) {
 }
 
 void UpdatePianoState(struct ItemObject *item) {
-    s32 state;
     struct PianoWork *work;
     s32 cellSize;
     struct ScreenMapData *screenData;
     struct NNSG2dCharacterData *bgChars;
 
-    state = item->mStatus.mState;
-    switch (state) {
+    switch (item->mStatus.mState) {
         case ITEM_STATE_AWAIT_TOUCH:
             if (!Is2DItemScene()) {
                 return;

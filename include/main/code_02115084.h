@@ -10,7 +10,7 @@ struct WornAccessory {
     /* 88 */ s32 mKind;
     /* 8c */ s16 mDogIndex;
     /* 8e */ u8 pad_8e[0x2];
-    /* 90 */ s32 mArcName;
+    /* 90 */ char *mArcName;
 };
 
 struct WornAccessorySet {
@@ -23,7 +23,7 @@ extern struct WornAccessorySet *gWornAccessories;
 void UpdateRecordItemSound(struct ItemObject *item);
 void SetupWornAccessory(struct WornAccessory *accessory, s32 row, s32 dogIndex);
 void ClearWornAccessoryDogFlag(struct WornAccessory *accessory);
-void PlaceWornAccessory(struct WornAccessory *object);
+void PlaceWornAccessory(struct WornAccessory *accessory);
 void UpdateWornAccessorySlot(s32 event, s32 slot, s32 row);
 struct WornAccessorySet *GetWornAccessories(void);
 struct WornAccessorySet *InitWornAccessories(s32 *heap);

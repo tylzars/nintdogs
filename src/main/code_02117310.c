@@ -132,7 +132,7 @@ void InitRecordItem(struct ItemObject *item, NNSFndHeapHandle heap, s32 discKind
     soundPos = gMusic.mRecordPlayPos >> 8;
     if (soundPos > 0) {
         player->mIsDiscSpinning = TRUE;
-        armAngle = soundPos * 0x11c7 / player->mSoundLength + RECORD_ARM_ANGLE_PLAY_START;
+        armAngle = soundPos * RECORD_ARM_ANGLE_PLAY_RANGE / player->mSoundLength + RECORD_ARM_ANGLE_PLAY_START;
         if (armAngle > RECORD_ARM_ANGLE_MAX) {
             armAngle = RECORD_ARM_ANGLE_MAX;
         }

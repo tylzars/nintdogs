@@ -472,60 +472,22 @@ void RemovePhysicsItem(struct ItemObject *item) {
     HideItem(item);
 }
 
-void EnterPhysicsItemState(struct ItemObject *object) {
-    s32 state;
-    s32 xAxisZ;
-    s32 xAxisY;
-    s32 yAxisZ;
-    s32 yAxisY;
-    Vec3 *xAxisPtr;
-    Vec3 *zAxisPtr;
-    struct ItemObject *item;
-    Vec3 xAxis;
-    Vec3 yAxis;
-    Vec3 zAxis;
-
-    item = object;
-    state = item->mStatus.mState;
-    switch (state) {
+void EnterPhysicsItemState(struct ItemObject *item) {
+    switch (item->mStatus.mState) {
         case ITEM_STATE_HIDDEN:
-            HideItem(object);
+            HideItem(item);
             return;
         case ITEM_STATE_AWAIT_TOUCH:
-            ShowItem(object);
+            ShowItem(item);
             return;
         case ITEM_STATE_DRAG:
             item->mStatus.mMoveLevel = 0;
             return;
         case ITEM_STATE_FREE:
-            xAxisZ = item->mMotion.mRotation.mRows[0].z;
-            xAxisY = item->mMotion.mRotation.mRows[0].y;
-            xAxis.x = item->mMotion.mRotation.mRows[0].x;
-            xAxis.y = xAxisY;
-            xAxis.z = xAxisZ;
-            yAxisZ = item->mMotion.mRotation.mRows[1].z;
-            yAxisY = item->mMotion.mRotation.mRows[1].y;
-            yAxis.x = item->mMotion.mRotation.mRows[1].x;
-            yAxis.y = yAxisY;
-            yAxis.z = yAxisZ;
-            VEC_CrossProduct(&xAxis, &yAxis, &zAxis);
-            xAxisPtr = &xAxis;
-            NormalizeAndGetLength(xAxisPtr, xAxisPtr);
-            zAxisPtr = &zAxis;
-            NormalizeAndGetLength(zAxisPtr, zAxisPtr);
-            VEC_CrossProduct(&zAxis, &xAxis, &yAxis);
-            item->mMotion.mRotation.mRows[0].x = xAxis.x;
-            item->mMotion.mRotation.mRows[0].y = xAxis.y;
-            item->mMotion.mRotation.mRows[0].z = xAxis.z;
-            item->mMotion.mRotation.mRows[1].x = yAxis.x;
-            item->mMotion.mRotation.mRows[1].y = yAxis.y;
-            item->mMotion.mRotation.mRows[1].z = yAxis.z;
-            item->mMotion.mRotation.mRows[2].x = zAxis.x;
-            item->mMotion.mRotation.mRows[2].y = zAxis.y;
-            item->mMotion.mRotation.mRows[2].z = zAxis.z;
+            OrthonormalizeRotation_inline(&item->mMotion.mRotation);
             return;
         case ITEM_STATE_DOG_CATCH:
-            StartItemGrip(object);
+            StartItemGrip(item);
             return;
         case ITEM_STATE_DOG_HOLD:
         case ITEM_STATE_DRAG_GRAB:
@@ -614,46 +576,13 @@ void UpdateDraggedPhysicsItem(struct ItemObject *item) {
 void UpdatePhysicsItemFlight(struct ItemObject *item) {
     struct ItemPhysicsWork *work;
     Vec3 *pos;
-    s32 xAxisZ;
-    s32 xAxisY;
-    s32 yAxisZ;
-    s32 yAxisY;
-    Vec3 *xAxisPtr;
-    Vec3 *zAxisPtr;
-    Vec3 xAxis;
-    Vec3 yAxis;
-    Vec3 zAxis;
 
     work = item->mWork;
     pos = &item->mMotion.mPos;
     item->mMotion.mVelocity.y += work->mPhysicsParams->mMotionParams[0];
     VEC_Add(pos, &item->mMotion.mVelocity, pos);
     RollItem(item, work->mPhysicsParams->mFaceThrowRollParams[11]);
-    xAxisZ = item->mMotion.mRotation.mRows[0].z;
-    xAxisY = item->mMotion.mRotation.mRows[0].y;
-    xAxis.x = item->mMotion.mRotation.mRows[0].x;
-    xAxis.y = xAxisY;
-    xAxis.z = xAxisZ;
-    yAxisZ = item->mMotion.mRotation.mRows[1].z;
-    yAxisY = item->mMotion.mRotation.mRows[1].y;
-    yAxis.x = item->mMotion.mRotation.mRows[1].x;
-    yAxis.y = yAxisY;
-    yAxis.z = yAxisZ;
-    VEC_CrossProduct(&xAxis, &yAxis, &zAxis);
-    xAxisPtr = &xAxis;
-    NormalizeAndGetLength(xAxisPtr, xAxisPtr);
-    zAxisPtr = &zAxis;
-    NormalizeAndGetLength(zAxisPtr, zAxisPtr);
-    VEC_CrossProduct(&zAxis, &xAxis, &yAxis);
-    item->mMotion.mRotation.mRows[0].x = xAxis.x;
-    item->mMotion.mRotation.mRows[0].y = xAxis.y;
-    item->mMotion.mRotation.mRows[0].z = xAxis.z;
-    item->mMotion.mRotation.mRows[1].x = yAxis.x;
-    item->mMotion.mRotation.mRows[1].y = yAxis.y;
-    item->mMotion.mRotation.mRows[1].z = yAxis.z;
-    item->mMotion.mRotation.mRows[2].x = zAxis.x;
-    item->mMotion.mRotation.mRows[2].y = zAxis.y;
-    item->mMotion.mRotation.mRows[2].z = zAxis.z;
+    OrthonormalizeRotation_inline(&item->mMotion.mRotation);
     CollideItem(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
                 ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), BouncePhysicsItemOffDog, NULL,
                 BouncePhysicsItemOnFloor, (s32(*)()) BouncePhysicsItemOffWall, CatchOrFreePhysicsItemOnDogTouch);
@@ -666,12 +595,9 @@ void CollidePhysicsItem(struct ItemObject *item) {
 }
 
 void UpdatePhysicsItemState(struct ItemObject *item) {
-    s32 state;
-    struct ItemHeldParams *heldParamsPtr;
     struct ItemHeldParams heldParams;
 
-    state = item->mStatus.mState;
-    switch (state) {
+    switch (item->mStatus.mState) {
         case ITEM_STATE_AWAIT_TOUCH:
             UpdateHeldPhysicsItem(item);
             return;
@@ -682,9 +608,8 @@ void UpdatePhysicsItemState(struct ItemObject *item) {
             UpdatePhysicsItemFlight(item);
             return;
         case ITEM_STATE_DOG_CATCH:
-            heldParamsPtr = &heldParams;
-            *heldParamsPtr = gPhysicsItemHeldParams.mParams;
-            UpdateCaughtItem(item, CollidePhysicsItem, heldParamsPtr);
+            heldParams = gPhysicsItemHeldParams.mParams;
+            UpdateCaughtItem(item, CollidePhysicsItem, &heldParams);
             return;
         case ITEM_STATE_DOG_HOLD:
             UpdateDogHeldItem(item, 0x1000);
@@ -954,23 +879,20 @@ void InitBookAItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     ApplyItemPhysicsParams(0x18, item);
 }
 
-void InitDollItem(void *object, s32 *heap, s32 kind, s32 physicsRow, s32 dollKind) {
+void InitDollItem(struct ItemObject *item, s32 *heap, s32 kind, s32 physicsRow, s32 dollKind) {
     struct DollWork *work;
     s32 i;
     void *nodeDict;
     u8 *nodeName;
-    s32 rowIndex;
     u32 nameBuf[4];
-    struct ItemObject *item;
 
-    InitItem(object, (s16) kind);
-    item = object;
+    InitItem(item, (s16) kind);
     item->mEnterStateCallback = EnterDollState;
     item->mUpdateStateCallback = UpdateDollState;
     item->mRemoveCallback = RemoveDollItem;
     item->mWork = HeapAlloc(heap, 0x1e8);
     work = item->mWork;
-    if (object != NULL) {
+    if (item != NULL) {
         nodeDict = &item->mModelObject.mModel->mRenderObj.mResMdl->mNodeInfo;
         for (i = 0; i < 6; i++) {
             nodeName = gDollNodeNames[i];
@@ -980,22 +902,21 @@ void InitDollItem(void *object, s32 *heap, s32 kind, s32 physicsRow, s32 dollKin
             nameBuf[3] = 0;
             snprintf(nameBuf, 0x10, nodeName);
             work->mNodeIds[i] = NNS_G3dGetResDictIdxByName(nodeDict, nameBuf);
-            SetModelNodeCallback(object, (s16) work->mNodeIds[i], SwingDollNode);
+            SetModelNodeCallback(&item->mModelObject, (s16) work->mNodeIds[i], SwingDollNode);
         }
     }
-    rowIndex = physicsRow;
     work->mNodeLengths = gDollNodeLengths[dollKind].mLengths;
-    work->mPhysicsParams = GetItemPhysicsParams(rowIndex);
-    ApplyItemPhysicsParams(physicsRow, object);
+    work->mPhysicsParams = GetItemPhysicsParams(physicsRow);
+    ApplyItemPhysicsParams(physicsRow, item);
     item->mModelObject.mModelFlags |= MODEL_FLAG_CAMERA_WITH_BASE;
 }
 
-void InitAlienItem(void *object, s32 *heap) {
-    InitDollItem(object, heap, 0x33, 0x22, 0);
+void InitAlienItem(struct ItemObject *item, s32 *heap) {
+    InitDollItem(item, heap, 0x33, 0x22, 0);
 }
 
-void InitTDollItem(void *object, s32 *heap) {
-    InitDollItem(object, heap, 0x34, 0x23, 1);
+void InitTDollItem(struct ItemObject *item, s32 *heap) {
+    InitDollItem(item, heap, 0x34, 0x23, 1);
 }
 
 void RemoveDollItem(struct ItemObject *item) {
@@ -1003,19 +924,15 @@ void RemoveDollItem(struct ItemObject *item) {
 }
 
 void EnterDollState(struct ItemObject *object) {
-    s32 state;
     struct DollWork *work;
     s32 i;
-    struct ItemObject *doll;
 
-    state = object->mStatus.mState;
-    switch (state) {
+    switch (object->mStatus.mState) {
         case ITEM_STATE_HIDDEN:
             HideItem(object);
             return;
         case ITEM_STATE_AWAIT_TOUCH:
-            doll = object;
-            work = doll->mWork;
+            work = object->mWork;
             for (i = 0; i < 6; i++) {
                 work->mStarted[i] = FALSE;
             }
@@ -1061,46 +978,13 @@ void CatchOrFreeDollOnDogTouch(struct ItemObject *item, s32 dogIndex) {
 void UpdateDollFlight(struct ItemObject *item) {
     struct DollWork *work;
     Vec3 *pos;
-    s32 xAxisZ;
-    s32 xAxisY;
-    s32 yAxisZ;
-    s32 yAxisY;
-    Vec3 *xAxisPtr;
-    Vec3 *zAxisPtr;
-    Vec3 xAxis;
-    Vec3 yAxis;
-    Vec3 zAxis;
 
     work = item->mWork;
     pos = &item->mMotion.mPos;
     item->mMotion.mVelocity.y += work->mPhysicsParams->mMotionParams[0];
     VEC_Add(pos, &item->mMotion.mVelocity, pos);
     RollItem(item, work->mPhysicsParams->mFaceThrowRollParams[11]);
-    xAxisZ = item->mMotion.mRotation.mRows[0].z;
-    xAxisY = item->mMotion.mRotation.mRows[0].y;
-    xAxis.x = item->mMotion.mRotation.mRows[0].x;
-    xAxis.y = xAxisY;
-    xAxis.z = xAxisZ;
-    yAxisZ = item->mMotion.mRotation.mRows[1].z;
-    yAxisY = item->mMotion.mRotation.mRows[1].y;
-    yAxis.x = item->mMotion.mRotation.mRows[1].x;
-    yAxis.y = yAxisY;
-    yAxis.z = yAxisZ;
-    VEC_CrossProduct(&xAxis, &yAxis, &zAxis);
-    xAxisPtr = &xAxis;
-    NormalizeAndGetLength(xAxisPtr, xAxisPtr);
-    zAxisPtr = &zAxis;
-    NormalizeAndGetLength(zAxisPtr, zAxisPtr);
-    VEC_CrossProduct(&zAxis, &xAxis, &yAxis);
-    item->mMotion.mRotation.mRows[0].x = xAxis.x;
-    item->mMotion.mRotation.mRows[0].y = xAxis.y;
-    item->mMotion.mRotation.mRows[0].z = xAxis.z;
-    item->mMotion.mRotation.mRows[1].x = yAxis.x;
-    item->mMotion.mRotation.mRows[1].y = yAxis.y;
-    item->mMotion.mRotation.mRows[1].z = yAxis.z;
-    item->mMotion.mRotation.mRows[2].x = zAxis.x;
-    item->mMotion.mRotation.mRows[2].y = zAxis.y;
-    item->mMotion.mRotation.mRows[2].z = zAxis.z;
+    OrthonormalizeRotation_inline(&item->mMotion.mRotation);
     CollideItem(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
                 ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), BounceDollOffDog, NULL,
                 BounceDollOnFloor, (s32(*)()) BounceDollOffWall, CatchOrFreeDollOnDogTouch);
@@ -1113,14 +997,11 @@ void CollideDoll(struct ItemObject *item) {
 }
 
 void UpdateDollState(struct ItemObject *item) {
-    s32 state;
     struct ItemPhysicsParams *params;
-    struct ItemHeldParams *heldParamsPtr;
     struct ItemHeldParams heldParams;
     struct DollWork *work;
 
-    state = item->mStatus.mState;
-    switch (state) {
+    switch (item->mStatus.mState) {
         case ITEM_STATE_AWAIT_TOUCH:
             HoldItemAheadOfCamera(item);
             return;
@@ -1138,9 +1019,8 @@ void UpdateDollState(struct ItemObject *item) {
             UpdateDollFlight(item);
             return;
         case ITEM_STATE_DOG_CATCH:
-            heldParamsPtr = &heldParams;
-            *heldParamsPtr = gDollHeldParams.mParams;
-            UpdateCaughtItem(item, CollideDoll, heldParamsPtr);
+            heldParams = gDollHeldParams.mParams;
+            UpdateCaughtItem(item, CollideDoll, &heldParams);
             return;
         case ITEM_STATE_DOG_HOLD:
             UpdateDogHeldItem(item, 0x1000);

@@ -9,6 +9,7 @@
 #include "main/code_021143e8.h"
 #include "code_020a60fc.h"
 #include "code_020a6ff8.h"
+#include "main/code_0211194c.h"
 
 struct BallBHeldParams gBallBHeldParams = {{0, 0, 0, 1, 1, 0x4ce}};
 
@@ -95,45 +96,12 @@ void GrabBallB(struct ItemObject *item, s32 dogIndex) {
 
 void UpdateBallBFlight(struct ItemObject *item) {
     Vec3 *position;
-    s32 rowXz;
-    s32 rowXy;
-    s32 rowYz;
-    s32 rowYy;
-    Vec3 *rowXPtr;
-    Vec3 *rowZPtr;
-    Vec3 rowX;
-    Vec3 rowY;
-    Vec3 rowZ;
 
     position = &item->mMotion.mPos;
     item->mMotion.mVelocity.y -= 0x52;
     VEC_Add(position, &item->mMotion.mVelocity, position);
     RollItem(item, 0x1ff8);
-    rowXz = item->mMotion.mRotation.mRows[0].z;
-    rowXy = item->mMotion.mRotation.mRows[0].y;
-    rowX.x = item->mMotion.mRotation.mRows[0].x;
-    rowX.y = rowXy;
-    rowX.z = rowXz;
-    rowYz = item->mMotion.mRotation.mRows[1].z;
-    rowYy = item->mMotion.mRotation.mRows[1].y;
-    rowY.x = item->mMotion.mRotation.mRows[1].x;
-    rowY.y = rowYy;
-    rowY.z = rowYz;
-    VEC_CrossProduct(&rowX, &rowY, &rowZ);
-    rowXPtr = &rowX;
-    NormalizeAndGetLength(rowXPtr, rowXPtr);
-    rowZPtr = &rowZ;
-    NormalizeAndGetLength(rowZPtr, rowZPtr);
-    VEC_CrossProduct(&rowZ, &rowX, &rowY);
-    item->mMotion.mRotation.mRows[0].x = rowX.x;
-    item->mMotion.mRotation.mRows[0].y = rowX.y;
-    item->mMotion.mRotation.mRows[0].z = rowX.z;
-    item->mMotion.mRotation.mRows[1].x = rowY.x;
-    item->mMotion.mRotation.mRows[1].y = rowY.y;
-    item->mMotion.mRotation.mRows[1].z = rowY.z;
-    item->mMotion.mRotation.mRows[2].x = rowZ.x;
-    item->mMotion.mRotation.mRows[2].y = rowZ.y;
-    item->mMotion.mRotation.mRows[2].z = rowZ.z;
+    OrthonormalizeRotation_inline(&item->mMotion.mRotation);
     CollideItem(item, item->mRadius, NULL, NULL, ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius),
                 BounceBallBOffDog, BounceBallBOnFloor, NULL, (s32(*)()) BounceBallBOffWall, GrabBallB);
 }
@@ -145,12 +113,9 @@ void CollideBallB(struct ItemObject *item) {
 }
 
 void UpdateBallBState(struct ItemObject *item) {
-    s32 state;
-    struct ItemHeldParams *params;
     struct ItemHeldParams paramsCopy;
 
-    state = item->mStatus.mState;
-    switch (state) {
+    switch (item->mStatus.mState) {
         case ITEM_STATE_AWAIT_TOUCH:
             HoldItemAheadOfCamera(item);
             return;
@@ -164,9 +129,8 @@ void UpdateBallBState(struct ItemObject *item) {
             UpdateBallBFlight(item);
             return;
         case ITEM_STATE_DOG_CATCH:
-            params = &paramsCopy;
-            *params = gBallBHeldParams.mParams;
-            UpdateCaughtItem(item, CollideBallB, params);
+            paramsCopy = gBallBHeldParams.mParams;
+            UpdateCaughtItem(item, CollideBallB, &paramsCopy);
             return;
         case ITEM_STATE_DOG_HOLD:
             UpdateDogHeldItem(item, 0x1000);

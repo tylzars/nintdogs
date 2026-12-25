@@ -11,6 +11,7 @@
 #define OPTION_BIRTH_STATE_REPEAT 4
 #define OPTION_BIRTH_STATE_SLIDE_OUT 5
 
+// The cases fall through: each rect also tests the arrows of the rects after it.
 static inline BOOL IsOptionBirthArrowHeld(struct OptionBirthScene *scene, s32 rectId) {
     switch (rectId) {
         case OPTION_BIRTH_ARROW_MONTH_NEXT:
@@ -147,7 +148,7 @@ void UpdateOptionBirthSceneMain(struct OptionBirthScene *scene) {
                 }
                 break;
             }
-            (scene->mRepeatTimer)--;
+            scene->mRepeatTimer--;
             if ((gTouchState.mFlags & TOUCH_STATE_DOWN) == 0) {
                 if (scene->mRepeatTimer <= 0x18) {
                     scene->mNextState = OPTION_BIRTH_STATE_INPUT;
@@ -172,7 +173,7 @@ void UpdateOptionBirthSceneMain(struct OptionBirthScene *scene) {
             ClearOptionBirthArrowPresses(scene);
             break;
         case 4:
-            (scene->mRepeatTimer)--;
+            scene->mRepeatTimer--;
             if (gConsole->mSubTouchEnabled) {
                 repeatRect = FindRectAtPoint(CELL_LAYER_SUB, gTouchState.mX, gTouchState.mY);
                 if (IsOptionBirthArrowHeld(scene, repeatRect)) {

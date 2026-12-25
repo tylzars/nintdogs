@@ -7,12 +7,9 @@
 struct BallHeldParams gBallHeldParams = {{0, 0, 0, 1, 1, 0x4cd}};
 
 void UpdateBallState(struct ItemObject *item) {
-    s32 state;
-    struct ItemHeldParams *heldParamsPtr;
     struct ItemHeldParams heldParams;
 
-    state = item->mStatus.mState;
-    switch (state) {
+    switch (item->mStatus.mState) {
         case ITEM_STATE_AWAIT_TOUCH:
             HoldItemAheadOfCamera(item);
             return;
@@ -26,9 +23,8 @@ void UpdateBallState(struct ItemObject *item) {
             UpdateBallFlight(item);
             return;
         case ITEM_STATE_DOG_CATCH:
-            heldParamsPtr = &heldParams;
-            *heldParamsPtr = gBallHeldParams.mParams;
-            UpdateCaughtItem(item, CollideBall, heldParamsPtr);
+            heldParams = gBallHeldParams.mParams;
+            UpdateCaughtItem(item, CollideBall, &heldParams);
             return;
         case ITEM_STATE_DOG_HOLD:
             UpdateDogHeldItem(item, 0x1000);
