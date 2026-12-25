@@ -2,15 +2,15 @@
 
 struct DogObject;
 
-void EnterDogState952(struct DogObject *dog);
-void EnterDogState953(struct DogObject *dog);
-void EnterDogState954(struct DogObject *dog);
-void EnterDogState955(struct DogObject *dog);
-void EnterDogState956(struct DogObject *dog);
-void EnterDogState957(struct DogObject *dog);
-void EnterDogState958(struct DogObject *dog);
-void EnterDogState959(struct DogObject *dog);
-void EnterDogState960(struct DogObject *dog);
+void EnterDogTargetPlacedItem(struct DogObject *dog);
+void EnterDogTargetHeldItem(struct DogObject *dog);
+void EnterDogBringItemWalk(struct DogObject *dog);
+void EnterDogBringItemTrot(struct DogObject *dog);
+void EnterDogBringItemRunA(struct DogObject *dog);
+void EnterDogBringItemRunD(struct DogObject *dog);
+void EnterDogBringItemRunB(struct DogObject *dog);
+void EnterDogBringItemRunC(struct DogObject *dog);
+void EnterDogChaseItemWalk(struct DogObject *dog);
 void EnterDogState961(struct DogObject *dog);
 void EnterDogState962(struct DogObject *dog);
 void EnterDogState963(struct DogObject *dog);

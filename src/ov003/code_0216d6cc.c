@@ -6,7 +6,7 @@ void EnterDogState964(struct DogObject *dog) {
     dog->mLookMode = 5;
     dog->mSwingKind = 1;
     SetDogRunBMotion(dog);
-    SetDogState960To966Collision(dog);
+    SetDogChaseItemCollision(dog);
     RemoveDogFromFrontRow(dog);
 }
 
@@ -15,7 +15,7 @@ void EnterDogState965(struct DogObject *dog) {
     dog->mLookMode = 5;
     dog->mSwingKind = 1;
     SetDogRunCMotion(dog);
-    SetDogState960To966Collision(dog);
+    SetDogChaseItemCollision(dog);
     RemoveDogFromFrontRow(dog);
 }
 
@@ -24,7 +24,7 @@ void EnterDogState966(struct DogObject *dog) {
     dog->mLookMode = 5;
     dog->mSwingKind = 1;
     SetDogBackWalkMotion(dog);
-    SetDogState960To966Collision(dog);
+    SetDogChaseItemCollision(dog);
 }
 
 void EnterDogState967(struct DogObject *dog) {

@@ -21,4 +21,4 @@ void EnterDogSitShake(struct DogObject *dog);
 void EnterDogReturnRunBackward(struct DogObject *dog);
 void EnterDogReturnTurnPoop(struct DogObject *dog);
 void EnterDogReturnBite(struct DogObject *dog);
-void EnterDogState857(struct DogObject *dog);
+void EnterDogReturnHopB(struct DogObject *dog);

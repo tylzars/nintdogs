@@ -13591,7 +13591,7 @@ void SetDogWideCollisionPriority1(struct DogObject *dog) {
     dog->mPushPriority = 1;
 }
 
-void SetDogState960To966Collision(struct DogObject *dog) {
+void SetDogChaseItemCollision(struct DogObject *dog) {
     s32 dogSize;
     s32 prevState;
 

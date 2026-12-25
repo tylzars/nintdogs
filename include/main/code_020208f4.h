@@ -991,7 +991,7 @@ void SetDogCollision180Priority2(struct DogObject *dog);
 void SetDogCollision180Priority1(struct DogObject *dog);
 void SetDogCollision100Priority0(struct DogObject *dog);
 void SetDogWideCollisionPriority1(struct DogObject *dog);
-void SetDogState960To966Collision(struct DogObject *dog);
+void SetDogChaseItemCollision(struct DogObject *dog);
 void SetDogCollisionRadius190(struct DogObject *dog);
 void SetDogCollision160Priority2(struct DogObject *dog);
 void SetDogCollision160Priority1(struct DogObject *dog);

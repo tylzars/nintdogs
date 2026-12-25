@@ -4,7 +4,7 @@
 #include "ov003/code_0216bda8.h"
 #include "code_020748c0.h"
 
-void EnterDogState902(struct DogObject *dog) {
+void EnterDogIdleSubBow(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0;
     dog->mNextAnimIds[1] = 7;
     dog->mLookMode = 5;
@@ -15,7 +15,7 @@ void EnterDogState902(struct DogObject *dog) {
     SetDogRandomNearTargets(dog);
 }
 
-void EnterDogState903(struct DogObject *dog) {
+void EnterDogIdleSubTrot(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0;
     dog->mNextAnimIds[1] = 0x31;
     dog->mNextAnimIds[2] = 0x12;
@@ -27,7 +27,7 @@ void EnterDogState903(struct DogObject *dog) {
     SetDogRandomNearTargets(dog);
 }
 
-void EnterDogState904(struct DogObject *dog) {
+void EnterDogIdleHopOrDig(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0;
     dog->mLookMode = 7;
     dog->mSwingKind = 9;
@@ -37,7 +37,7 @@ void EnterDogState904(struct DogObject *dog) {
     SetDogRandomNearTargets(dog);
 }
 
-void EnterDogState905(struct DogObject *dog) {
+void EnterDogIdleRun(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x13;
     dog->mLookMode = 5;
     dog->mSwingKind = 9;
@@ -47,7 +47,7 @@ void EnterDogState905(struct DogObject *dog) {
     SetDogRandomFarTargets(dog);
 }
 
-void EnterDogState906(struct DogObject *dog) {
+void EnterDogIdleCallStart(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x17e;
     dog->mLookMode = 7;
     dog->mSwingKind = 5;
@@ -58,7 +58,7 @@ void EnterDogState906(struct DogObject *dog) {
     SetDogRandomNearTargets(dog);
 }
 
-void EnterDogState907(struct DogObject *dog) {
+void EnterDogIdleWaitSideways(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0;
     dog->mNextAnimIds[2] = 4;
     dog->mLookMode = 4;
@@ -69,7 +69,7 @@ void EnterDogState907(struct DogObject *dog) {
     AddDogToFrontRow(dog);
 }
 
-void EnterDogState908(struct DogObject *dog) {
+void EnterDogIdleWaitTouchSide(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0;
     dog->mNextAnimIds[2] = 4;
     dog->mLookMode = 4;
@@ -80,7 +80,7 @@ void EnterDogState908(struct DogObject *dog) {
     AddDogToFrontRow(dog);
 }
 
-void EnterDogState909(struct DogObject *dog) {
+void EnterDogIdleWalkPoop(struct DogObject *dog) {
     s32 offset;
     Vec3 *faceTarget;
     Vec3 cameraRight;
@@ -108,7 +108,7 @@ void EnterDogState909(struct DogObject *dog) {
     AddScaledVec3(0xffff0fc4, &cameraBack, faceTarget, faceTarget);
 }
 
-void EnterDogState910(struct DogObject *dog) {
+void EnterDogIdleCallFar(struct DogObject *dog) {
     s32 offset;
     Vec3 *faceTarget;
     Vec3 cameraRight;
@@ -137,7 +137,7 @@ void EnterDogState910(struct DogObject *dog) {
     SetSettledDogTrickCandidate(dog, 0x24, 2);
 }
 
-void EnterDogState911(struct DogObject *dog) {
+void EnterDogTrickJumpH(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x144;
     dog->mLookMode = 5;
     SetDogTurnMotion(dog);
@@ -146,7 +146,7 @@ void EnterDogState911(struct DogObject *dog) {
     SetSettledDogTrickCandidate(dog, 0x25, 1);
 }
 
-void EnterDogState912(struct DogObject *dog) {
+void EnterDogIdleDig(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x8d;
     SetDogTurnMotion(dog);
     SetDogWideCollisionPriority2(dog);
@@ -154,7 +154,7 @@ void EnterDogState912(struct DogObject *dog) {
     SetSettledDogTrickCandidate(dog, 0x28, 1);
 }
 
-void EnterDogState913(struct DogObject *dog) {
+void EnterDogTrickJumpG(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x143;
     dog->mLookMode = 5;
     SetDogTurnMotion(dog);
@@ -163,7 +163,7 @@ void EnterDogState913(struct DogObject *dog) {
     SetSettledDogTrickCandidate(dog, 0x25, 2);
 }
 
-void EnterDogState914(struct DogObject *dog) {
+void EnterDogIdleThreaten(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x111;
     dog->mNextAnimIds[3] = GetDogBreedEarAnimId(dog);
     dog->mLookMode = 5;
@@ -173,7 +173,7 @@ void EnterDogState914(struct DogObject *dog) {
     AddDogToFrontRow(dog);
 }
 
-void EnterDogState915(struct DogObject *dog) {
+void EnterDogIdleCallNear(struct DogObject *dog) {
     s32 offset;
     Vec3 *faceTarget;
     Vec3 cameraRight;

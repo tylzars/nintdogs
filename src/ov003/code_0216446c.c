@@ -191,7 +191,7 @@ void EnterDogReturnBite(struct DogObject *dog) {
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState857(struct DogObject *dog) {
+void EnterDogReturnHopB(struct DogObject *dog) {
     u16 roll;
     s32 animId;
 

@@ -2,20 +2,20 @@
 #include "main/code_020208f4.h"
 #include "main/code_020f83fc.h"
 
-void EnterDogState952(struct DogObject *dog) {
+void EnterDogTargetPlacedItem(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0;
     SetDogTurnMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState953(struct DogObject *dog) {
+void EnterDogTargetHeldItem(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0;
     SetDogTurnMotion(dog);
     SetDogWideCollisionPriority2(dog);
     dog->mItemGripFlags |= 1;
 }
 
-void EnterDogState954(struct DogObject *dog) {
+void EnterDogBringItemWalk(struct DogObject *dog) {
     s32 fieldMode;
 
     dog->mNextAnimIds[0] = 0x11;
@@ -33,7 +33,7 @@ void EnterDogState954(struct DogObject *dog) {
     SetScriptLineByTimeLeft(fieldMode);
 }
 
-void EnterDogState955(struct DogObject *dog) {
+void EnterDogBringItemTrot(struct DogObject *dog) {
     s32 fieldMode;
 
     dog->mNextAnimIds[0] = 0x12;
@@ -51,7 +51,7 @@ void EnterDogState955(struct DogObject *dog) {
     SetScriptLineByTimeLeft(fieldMode);
 }
 
-void EnterDogState956(struct DogObject *dog) {
+void EnterDogBringItemRunA(struct DogObject *dog) {
     s32 fieldMode;
 
     dog->mNextAnimIds[0] = 0x13;
@@ -69,7 +69,7 @@ void EnterDogState956(struct DogObject *dog) {
     SetScriptLineByTimeLeft(fieldMode);
 }
 
-void EnterDogState957(struct DogObject *dog) {
+void EnterDogBringItemRunD(struct DogObject *dog) {
     s32 fieldMode;
 
     dog->mNextAnimIds[0] = 0x14;
@@ -87,7 +87,7 @@ void EnterDogState957(struct DogObject *dog) {
     SetScriptLineByTimeLeft(fieldMode);
 }
 
-void EnterDogState958(struct DogObject *dog) {
+void EnterDogBringItemRunB(struct DogObject *dog) {
     s32 fieldMode;
 
     dog->mNextAnimIds[0] = 0x15;
@@ -105,7 +105,7 @@ void EnterDogState958(struct DogObject *dog) {
     SetScriptLineByTimeLeft(fieldMode);
 }
 
-void EnterDogState959(struct DogObject *dog) {
+void EnterDogBringItemRunC(struct DogObject *dog) {
     s32 fieldMode;
 
     dog->mNextAnimIds[0] = 0x16;
@@ -123,12 +123,12 @@ void EnterDogState959(struct DogObject *dog) {
     SetScriptLineByTimeLeft(fieldMode);
 }
 
-void EnterDogState960(struct DogObject *dog) {
+void EnterDogChaseItemWalk(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x11;
     dog->mLookMode = 5;
     dog->mSwingKind = 1;
     SetDogWalkMotion(dog);
-    SetDogState960To966Collision(dog);
+    SetDogChaseItemCollision(dog);
     RemoveDogFromFrontRow(dog);
 }
 
@@ -137,7 +137,7 @@ void EnterDogState961(struct DogObject *dog) {
     dog->mLookMode = 5;
     dog->mSwingKind = 1;
     SetDogTrotMotion(dog);
-    SetDogState960To966Collision(dog);
+    SetDogChaseItemCollision(dog);
     RemoveDogFromFrontRow(dog);
 }
 
@@ -146,7 +146,7 @@ void EnterDogState962(struct DogObject *dog) {
     dog->mLookMode = 5;
     dog->mSwingKind = 1;
     SetDogRunAMotion(dog);
-    SetDogState960To966Collision(dog);
+    SetDogChaseItemCollision(dog);
     RemoveDogFromFrontRow(dog);
 }
 
@@ -155,6 +155,6 @@ void EnterDogState963(struct DogObject *dog) {
     dog->mLookMode = 5;
     dog->mSwingKind = 1;
     SetDogRunDMotion(dog);
-    SetDogState960To966Collision(dog);
+    SetDogChaseItemCollision(dog);
     RemoveDogFromFrontRow(dog);
 }

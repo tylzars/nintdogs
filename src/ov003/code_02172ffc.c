@@ -2,11 +2,11 @@
 #include "main/code_020208f4.h"
 #include "ov003/code_021734f8.h"
 
-void UpdateDogState944(struct DogObject *dog) {
+void UpdateDogFollowItemThreaten(struct DogObject *dog) {
     UpdateDogFollowItem(dog, 0x3b0, 0, 0x300, TRUE, TRUE, TRUE, TRUE, FALSE);
 }
 
-void UpdateDogState945(struct DogObject *dog) {
+void UpdateDogFollowItemHopBack(struct DogObject *dog) {
     BOOL notPushed;
     s32 scale;
     BOOL pushed;
@@ -26,11 +26,11 @@ void UpdateDogState945(struct DogObject *dog) {
     SetDogState(dog, 0x3b0);
 }
 
-void UpdateDogState946(struct DogObject *dog) {
+void UpdateDogFollowItemPull(struct DogObject *dog) {
     UpdateDogFollowItem(dog, 0x3b0, 1, 0x200, FALSE, FALSE, FALSE, FALSE, TRUE);
 }
 
-static inline void UpdateDogState947And948_inline(struct DogObject *dog) {
+static inline void UpdateDogFollowItemPullSideState_inline(struct DogObject *dog) {
     s32 scale;
     BOOL inRange;
 
@@ -49,19 +49,19 @@ static inline void UpdateDogState947And948_inline(struct DogObject *dog) {
     SetDogState(dog, 0x3b2);
 }
 
-void UpdateDogState947(struct DogObject *dog) {
-    UpdateDogState947And948_inline(dog);
+void UpdateDogFollowItemPullLeft(struct DogObject *dog) {
+    UpdateDogFollowItemPullSideState_inline(dog);
 }
 
-void UpdateDogState948(struct DogObject *dog) {
-    UpdateDogState947And948_inline(dog);
+void UpdateDogFollowItemPullRight(struct DogObject *dog) {
+    UpdateDogFollowItemPullSideState_inline(dog);
 }
 
-void UpdateDogState949(struct DogObject *dog) {
+void UpdateDogFollowItemPullHigh(struct DogObject *dog) {
     UpdateDogFollowItem(dog, 0x3b0, 2, 0x300, TRUE, FALSE, FALSE, FALSE, FALSE);
 }
 
-void UpdateDogState950(struct DogObject *dog) {
+void UpdateDogFollowItemHopLeft(struct DogObject *dog) {
     s32 scale;
 
     scale = GetDogBodySize(dog);
@@ -75,7 +75,7 @@ void UpdateDogState950(struct DogObject *dog) {
     SetDogState(dog, 0x3b0);
 }
 
-void UpdateDogState951(struct DogObject *dog) {
+void UpdateDogFollowItemHopRight(struct DogObject *dog) {
     s32 scale;
 
     scale = GetDogBodySize(dog);

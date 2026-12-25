@@ -3,7 +3,7 @@
 #include "code_020aa218.h"
 #include "ov003/code_02162568.h"
 
-void EnterDogState941(struct DogObject *dog) {
+void EnterDogScatteredViewSpotTrot(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x12;
     dog->mLookMode = 5;
     dog->mSwingKind = 9;
@@ -12,7 +12,7 @@ void EnterDogState941(struct DogObject *dog) {
     SetDogScatteredViewSpot(dog);
 }
 
-void EnterDogState942(struct DogObject *dog) {
+void EnterDogScatteredViewSpotRunA(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x13;
     dog->mLookMode = 5;
     dog->mSwingKind = 9;
@@ -21,7 +21,7 @@ void EnterDogState942(struct DogObject *dog) {
     SetDogScatteredViewSpot(dog);
 }
 
-void EnterDogState943(struct DogObject *dog) {
+void EnterDogScatteredViewSpotRunForSize(struct DogObject *dog) {
     dog->mNextAnimIds[0] = GetDogRunAnim(dog);
     dog->mLookMode = 5;
     dog->mSwingKind = 9;
@@ -30,7 +30,7 @@ void EnterDogState943(struct DogObject *dog) {
     SetDogScatteredViewSpot(dog);
 }
 
-void EnterDogState944(struct DogObject *dog) {
+void EnterDogFollowItemThreaten(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x156;
     dog->mNextAnimIds[2] = 1;
     dog->mLookMode = 0xc;
@@ -41,7 +41,7 @@ void EnterDogState944(struct DogObject *dog) {
     dog->mItemGripFlags |= 4;
 }
 
-void EnterDogState945(struct DogObject *dog) {
+void EnterDogFollowItemHopBack(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x157;
     dog->mNextAnimIds[2] = 1;
     dog->mLookMode = 0xc;
@@ -52,7 +52,7 @@ void EnterDogState945(struct DogObject *dog) {
     dog->mItemGripFlags |= 4;
 }
 
-void EnterDogState946(struct DogObject *dog) {
+void EnterDogFollowItemPull(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x159;
     dog->mNextAnimIds[2] = 1;
     dog->mLookMode = 0x12;
@@ -63,7 +63,7 @@ void EnterDogState946(struct DogObject *dog) {
     dog->mItemGripFlags |= 4;
 }
 
-void EnterDogState947(struct DogObject *dog) {
+void EnterDogFollowItemPullLeft(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x15a;
     dog->mNextAnimIds[2] = 1;
     dog->mLookMode = 0x12;
@@ -74,7 +74,7 @@ void EnterDogState947(struct DogObject *dog) {
     dog->mItemGripFlags |= 4;
 }
 
-void EnterDogState948(struct DogObject *dog) {
+void EnterDogFollowItemPullRight(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x15b;
     dog->mNextAnimIds[2] = 1;
     dog->mLookMode = 0x12;
@@ -85,7 +85,7 @@ void EnterDogState948(struct DogObject *dog) {
     dog->mItemGripFlags |= 4;
 }
 
-void EnterDogState949(struct DogObject *dog) {
+void EnterDogFollowItemPullHigh(struct DogObject *dog) {
     struct ItemObject *item;
     s32 itemState;
     BOOL isUnavailable;
@@ -121,7 +121,7 @@ void EnterDogState949(struct DogObject *dog) {
     dog->mStep = VEC_Mag(&offset);
 }
 
-void EnterDogState950(struct DogObject *dog) {
+void EnterDogFollowItemHopLeft(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x168;
     dog->mNextAnimIds[2] = 1;
     dog->mLookMode = 0xc;
@@ -131,7 +131,7 @@ void EnterDogState950(struct DogObject *dog) {
     dog->mItemGripFlags |= 4;
 }
 
-void EnterDogState951(struct DogObject *dog) {
+void EnterDogFollowItemHopRight(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x169;
     dog->mNextAnimIds[2] = 1;
     dog->mLookMode = 0xc;

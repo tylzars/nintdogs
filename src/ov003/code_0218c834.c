@@ -994,7 +994,7 @@ BOOL TryEndDogItemHold(struct DogObject *dog) {
 const s32 gDogRandomItemRange[2] = {0x28000, 0x32000};
 const s32 gDogNearItemRange[2] = {0x1e000, 0x2d000};
 
-void UpdateDogState952(struct DogObject *dog) {
+void UpdateDogTargetPlacedItem(struct DogObject *dog) {
     struct ItemObject *item;
 
     item = GetItemOrNull_inline(gFieldControl->mItemIndex);
@@ -1022,7 +1022,7 @@ static inline BOOL TryClearDogBringFlag_inline(struct DogObject *dog) {
     return FALSE;
 }
 
-static inline BOOL IsDogItemUnusable953_inline(struct ItemObject *item) {
+static inline BOOL IsDogHeldItemUnusable_inline(struct ItemObject *item) {
     s32 itemState;
 
     itemState = item->mStatus.mState;
@@ -1035,11 +1035,11 @@ static inline BOOL IsDogItemUnusable953_inline(struct ItemObject *item) {
     return FALSE;
 }
 
-void UpdateDogState953(struct DogObject *dog) {
+void UpdateDogTargetHeldItem(struct DogObject *dog) {
     struct ItemObject *item;
 
     item = GetDogHeldItem(dog);
-    if (item != NULL && !IsDogItemUnusable953_inline(item)) {
+    if (item != NULL && !IsDogHeldItemUnusable_inline(item)) {
         SetDogTarget(dog, (s16) (item->mItemIndex + 3));
         if (IsItemFarFromCamera(dog, item, TRUE)) {
             if (TryClearDogBringFlag_inline(dog)) {
@@ -1054,7 +1054,7 @@ void UpdateDogState953(struct DogObject *dog) {
     ClearDogAction(dog);
 }
 
-void UpdateDogState954(struct DogObject *dog) {
+void UpdateDogBringItemWalk(struct DogObject *dog) {
     s32 distance;
     struct DogCamera *dogCamera;
 
@@ -1075,7 +1075,7 @@ void UpdateDogState954(struct DogObject *dog) {
     SetDogState(dog, 0x413);
 }
 
-void UpdateDogState955(struct DogObject *dog) {
+void UpdateDogBringItemTrot(struct DogObject *dog) {
     s32 distance;
     struct DogCamera *dogCamera;
 
@@ -1096,7 +1096,7 @@ void UpdateDogState955(struct DogObject *dog) {
     SetDogState(dog, 0x413);
 }
 
-void UpdateDogState956(struct DogObject *dog) {
+void UpdateDogBringItemRunA(struct DogObject *dog) {
     s32 distance;
     struct DogCamera *dogCamera;
 
@@ -1117,7 +1117,7 @@ void UpdateDogState956(struct DogObject *dog) {
     SetDogState(dog, 0x413);
 }
 
-void UpdateDogState957(struct DogObject *dog) {
+void UpdateDogBringItemRunD(struct DogObject *dog) {
     s32 distance;
     struct DogCamera *dogCamera;
 
@@ -1138,7 +1138,7 @@ void UpdateDogState957(struct DogObject *dog) {
     SetDogState(dog, 0x413);
 }
 
-void UpdateDogState958(struct DogObject *dog) {
+void UpdateDogBringItemRunB(struct DogObject *dog) {
     s32 distance;
     struct DogCamera *dogCamera;
 
@@ -1159,7 +1159,7 @@ void UpdateDogState958(struct DogObject *dog) {
     SetDogState(dog, 0x413);
 }
 
-void UpdateDogState959(struct DogObject *dog) {
+void UpdateDogBringItemRunC(struct DogObject *dog) {
     s32 distance;
     struct DogCamera *dogCamera;
 
@@ -1217,7 +1217,7 @@ void UpdateDogPushPriority(struct DogObject *dog, struct ItemObject *item) {
     SetDogWideCollisionPriority2(dog);
 }
 
-void UpdateDogState960To965(struct DogObject *dog) {
+void UpdateDogChaseItemState(struct DogObject *dog) {
     struct ItemObject *item;
     s32 radius;
     s32 distanceSq;
@@ -1283,28 +1283,28 @@ void UpdateDogState960To965(struct DogObject *dog) {
     TryStartDogNearItemState(dog, distanceSq, radius, item);
 }
 
-void UpdateDogState960(struct DogObject *dog) {
-    UpdateDogState960To965(dog);
+void UpdateDogChaseItemWalk(struct DogObject *dog) {
+    UpdateDogChaseItemState(dog);
 }
 
 void UpdateDogState961(struct DogObject *dog) {
-    UpdateDogState960To965(dog);
+    UpdateDogChaseItemState(dog);
 }
 
 void UpdateDogState962(struct DogObject *dog) {
-    UpdateDogState960To965(dog);
+    UpdateDogChaseItemState(dog);
 }
 
 void UpdateDogState963(struct DogObject *dog) {
-    UpdateDogState960To965(dog);
+    UpdateDogChaseItemState(dog);
 }
 
 void UpdateDogState964(struct DogObject *dog) {
-    UpdateDogState960To965(dog);
+    UpdateDogChaseItemState(dog);
 }
 
 void UpdateDogState965(struct DogObject *dog) {
-    UpdateDogState960To965(dog);
+    UpdateDogChaseItemState(dog);
 }
 
 void UpdateDogState966(struct DogObject *dog) {
