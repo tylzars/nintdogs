@@ -12,9 +12,9 @@ UpdateRoadViewerCamera kind:function(arm,size=0xb8) addr:0x0215a670
 NopRoadViewerCallback3 kind:function(arm,size=0x4) addr:0x0215a728
 gRoadViewerTexAnimPerFrame kind:data(any) addr:0x0215a740
 gRoadViewerBlockZPerFrame kind:data(any) addr:0x0215a744
-@4253 kind:data(any) addr:0x0215a748 local
-@4254 kind:data(any) addr:0x0215a760 local
-@4255 kind:data(any) addr:0x0215a778 local
-@4256 kind:data(any) addr:0x0215a790 local
-@4257 kind:data(any) addr:0x0215a7a8 local
+@944 kind:data(any) addr:0x0215a748 local
+@945 kind:data(any) addr:0x0215a760 local
+@946 kind:data(any) addr:0x0215a778 local
+@947 kind:data(any) addr:0x0215a790 local
+@948 kind:data(any) addr:0x0215a7a8 local
 gRoadViewer kind:bss addr:0x0215a7c0

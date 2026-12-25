@@ -292,12 +292,12 @@ gDominoUpdateFuncs kind:data(any) addr:0x0215f528
 gTestItemSetupFuncs kind:data(any) addr:0x0215f548
 gTestItemEnterFuncs kind:data(any) addr:0x0215f580
 gTestItemUpdateFuncs kind:data(any) addr:0x0215f5b8
-@7898 kind:data(any) addr:0x0215f5f0 local
-@7899 kind:data(any) addr:0x0215f608 local
-@7900 kind:data(any) addr:0x0215f624 local
-@7901 kind:data(any) addr:0x0215f640 local
-@7902 kind:data(any) addr:0x0215f65c local
-@7903 kind:data(any) addr:0x0215f678 local
+@6526 kind:data(any) addr:0x0215f5f0 local
+@6527 kind:data(any) addr:0x0215f608 local
+@6528 kind:data(any) addr:0x0215f624 local
+@6529 kind:data(any) addr:0x0215f640 local
+@6530 kind:data(any) addr:0x0215f65c local
+@6531 kind:data(any) addr:0x0215f678 local
 gTestRoomShadowModelRes kind:bss addr:0x0215f6a0
 gTestRoomHoopModelRes kind:bss addr:0x0215f6a4
 gTestRoomDominoModelRes kind:bss addr:0x0215f6a8

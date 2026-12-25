@@ -114,50 +114,50 @@ gAgiMapObstacleCells kind:data(any) addr:0x02163d5c
 gAgiMapNumberOffsets kind:data(any) addr:0x02163d84
 gAgilityObstacleSkills kind:data(any) addr:0x02163e40
 gAgilityTouchPlanePoint kind:data(any) addr:0x02163e48
-@5960 kind:data(any) addr:0x02163e54 local
-@5957 kind:data(any) addr:0x02163e6c local
+@3985 kind:data(any) addr:0x02163e54 local
+@3982 kind:data(any) addr:0x02163e6c local
 gAgilityTunnelRanges kind:data(any) addr:0x02163e84
-@6321 kind:data(any) addr:0x02163e9c local
-@5617 kind:data(any) addr:0x02163eb4 local
+@4322 kind:data(any) addr:0x02163e9c local
+@2696 kind:data(any) addr:0x02163eb4 local
 gAgilityHurdleAPrefix kind:data(any) addr:0x02163eb8
-@5919 kind:data(any) addr:0x02163ebc local
-@5920 kind:data(any) addr:0x02163ed4 local
-@5614 kind:data(any) addr:0x02163ee8 local
+@3019 kind:data(any) addr:0x02163ebc local
+@3020 kind:data(any) addr:0x02163ed4 local
+@2662 kind:data(any) addr:0x02163ee8 local
 gAgilityHurdleBPrefix kind:data(any) addr:0x02163eec
-@5897 kind:data(any) addr:0x02163ef0 local
-@5898 kind:data(any) addr:0x02163f08 local
-@5666 kind:data(any) addr:0x02163f1c local
+@2971 kind:data(any) addr:0x02163ef0 local
+@2972 kind:data(any) addr:0x02163f08 local
+@2707 kind:data(any) addr:0x02163f1c local
 gAgilitySeesawPrefix kind:data(any) addr:0x02163f20
-@5876 kind:data(any) addr:0x02163f24 local
-@5877 kind:data(any) addr:0x02163f3c local
+@2961 kind:data(any) addr:0x02163f24 local
+@2962 kind:data(any) addr:0x02163f3c local
 gAgilityBarBPrefix kind:data(any) addr:0x02163f54
-@5614 kind:data(any) addr:0x02163f58 local
-@5620 kind:data(any) addr:0x02163f5c local
-@5621 kind:data(any) addr:0x02163f64 local
-@5618 kind:data(any) addr:0x02163f6c local
-@5619 kind:data(any) addr:0x02163f74 local
-@5622 kind:data(any) addr:0x02163f7c local
-@5617 kind:data(any) addr:0x02163f84 local
-@5616 kind:data(any) addr:0x02163f8c local
-@5615 kind:data(any) addr:0x02163f94 local
+@2658 kind:data(any) addr:0x02163f58 local
+@2664 kind:data(any) addr:0x02163f5c local
+@2665 kind:data(any) addr:0x02163f64 local
+@2662 kind:data(any) addr:0x02163f6c local
+@2663 kind:data(any) addr:0x02163f74 local
+@2666 kind:data(any) addr:0x02163f7c local
+@2661 kind:data(any) addr:0x02163f84 local
+@2660 kind:data(any) addr:0x02163f8c local
+@2659 kind:data(any) addr:0x02163f94 local
 gAgilityBarBJointNames kind:data(any) addr:0x02163f9c
-@5990 kind:data(any) addr:0x02163fbc local
-@5459 kind:data(any) addr:0x02163fd0 local
+@3078 kind:data(any) addr:0x02163fbc local
+@2527 kind:data(any) addr:0x02163fd0 local
 gAgilityTunnelPrefix kind:data(any) addr:0x02163fd4
-@5499 kind:data(any) addr:0x02163fd8 local
+@2573 kind:data(any) addr:0x02163fd8 local
 gAgilityArchiveName kind:data(any) addr:0x02163ff0
-@5459 kind:data(any) addr:0x02163ff4 local
-@5473 kind:data(any) addr:0x02163ff8 local
-@5543 kind:data(any) addr:0x0216400c local
+@1144 kind:data(any) addr:0x02163ff4 local
+@1158 kind:data(any) addr:0x02163ff8 local
+@1228 kind:data(any) addr:0x0216400c local
 gAgiMapPrefix kind:data(any) addr:0x02164024
-@5184 kind:data(any) addr:0x02164028 local
-@5646 kind:data(any) addr:0x0216402c local
-@5647 kind:data(any) addr:0x02164044 local
-@5648 kind:data(any) addr:0x02164054 local
-@5649 kind:data(any) addr:0x0216406c local
-@5650 kind:data(any) addr:0x02164080 local
-@5651 kind:data(any) addr:0x02164094 local
-@5652 kind:data(any) addr:0x021640a8 local
+@3363 kind:data(any) addr:0x02164028 local
+@3819 kind:data(any) addr:0x0216402c local
+@3820 kind:data(any) addr:0x02164044 local
+@3821 kind:data(any) addr:0x02164054 local
+@3822 kind:data(any) addr:0x0216406c local
+@3823 kind:data(any) addr:0x02164080 local
+@3824 kind:data(any) addr:0x02164094 local
+@3825 kind:data(any) addr:0x021640a8 local
 gAgilityBarBJointIds kind:bss addr:0x021640c0
 gAgilityBarBMtxs kind:bss addr:0x021640e0
 gAgilityObjects kind:bss addr:0x02164260
