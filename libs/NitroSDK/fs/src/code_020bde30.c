@@ -113,7 +113,7 @@ void ReceiveWirelessParentEvent(WirelessMessage *event) {
             if (gWirelessLink->mPlainPeerBlockTimer > 0) {
                 isAllowedSsid = event->mPeerBytes[0] == 3 && event->mPeerBytes[1] == 6 && event->mPeerBytes[2] == 0;
                 if (isAllowedSsid == 0) {
-                    error = WM_Disconnect(NULL, event->mUnk_10);
+                    error = WM_Disconnect(NULL, event->mChildAid);
                     if (error == WIRELESS_CALL_QUEUED) {
                         return;
                     }
@@ -124,7 +124,7 @@ void ReceiveWirelessParentEvent(WirelessMessage *event) {
             if (gWirelessLink->mEventCallback != NULL) {
                 gWirelessLink->mEventCallback(event);
             }
-            AddWirelessChild(event->mUnk_10);
+            AddWirelessChild(event->mChildAid);
             return;
         case WIRELESS_EVENT_DISCONNECTED:
             if (gWirelessLink->mAutoConnect == FALSE) {

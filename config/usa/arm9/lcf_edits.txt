@@ -46,7 +46,7 @@ alias data_021350ba gDogTraitRanges 22
 alias data_02135276 gDogStatDeltas 2
 alias data_02135278 gDogStatDeltas 4
 alias data_0213527a gDogStatDeltas 6
-alias data_0214dc6c data_0214dbe0 140
+alias data_0214dc6c gLockMutexes 140
 alias data_02124f64 FX_SinCosTable_ 256
 alias data_02125064 FX_SinCosTable_ 512
 alias data_02125164 FX_SinCosTable_ 768

@@ -6,9 +6,9 @@
 
 int fflush(FILE *stream);
 
-u8 data_0214de94[0x100];
-u8 data_0214dd94[0x100];
-u8 data_0214dc94[0x100];
+u8 gStdinBuffer[0x100];
+u8 gStdoutBuffer[0x100];
+u8 gStderrBuffer[0x100];
 
 FILE gStdioFiles[3] = {
     {0,
@@ -25,9 +25,9 @@ FILE gStdioFiles[3] = {
      0,
      {0},
      0,
-     data_0214de94,
+     gStdinBuffer,
      0x100,
-     data_0214de94,
+     gStdinBuffer,
      0,
      0,
      0,
@@ -51,9 +51,9 @@ FILE gStdioFiles[3] = {
      0,
      {0},
      0,
-     data_0214dd94,
+     gStdoutBuffer,
      0x100,
-     data_0214dd94,
+     gStdoutBuffer,
      0,
      0,
      0,
@@ -77,9 +77,9 @@ FILE gStdioFiles[3] = {
      0,
      {0},
      0,
-     data_0214dc94,
+     gStderrBuffer,
      0x100,
-     data_0214dc94,
+     gStderrBuffer,
      0,
      0,
      0,

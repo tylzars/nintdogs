@@ -8,8 +8,8 @@
 #include "fifo_callback_and_command_translation.h"
 #include "console_type_detection.h"
 
-OSMessage data_0214dfec[10];
-WirelessRequestBlock data_0214e060[10] __attribute__((aligned(32)));
+OSMessage gWirelessRequestSlots[10];
+WirelessRequestBlock gWirelessRequestBuffers[10] __attribute__((aligned(32)));
 
 s32 WM_Init(void *wmSysBuf, u16 dmaNo) {
     s32 v1;
@@ -21,7 +21,7 @@ s32 WM_Init(void *wmSysBuf, u16 dmaNo) {
     return v1;
 }
 
-s32 WmInitCore(struct Unk02063fc0V *wmSysBuf, u32 dmaNo, s32 bufSize) {
+s32 WmInitCore(struct WirelessSystemBuffer *wmSysBuf, u32 dmaNo, s32 bufSize) {
     s32 v7;
     WirelessRequestBlock *v6;
     void *v5;
@@ -50,8 +50,8 @@ s32 WmInitCore(struct Unk02063fc0V *wmSysBuf, u32 dmaNo, s32 bufSize) {
     }
     DC_InvalidateRange(wmSysBuf, bufSize);
     MI_DmaFill32(dmaNo, wmSysBuf, 0, bufSize);
-    wm9buf = &wmSysBuf->mUnk_000;
-    wmSysBuf->mUnk_000.mWM7 = wmSysBuf->mUnk_a00;
+    wm9buf = &wmSysBuf->mArm9Buf;
+    wmSysBuf->mArm9Buf.mWM7 = wmSysBuf->mWM7Area;
     wm9buf->mStatusArea = (WMStatus *) (wm9buf->mWM7 + 0x300);
     wm9buf->mRequestArea = (u8 *) wm9buf->mStatusArea + 0x800;
     wm9buf->mMessageArea = (WirelessMessage *) ((u8 *) wm9buf->mRequestArea + 0x100);
@@ -64,8 +64,8 @@ s32 WmInitCore(struct Unk02063fc0V *wmSysBuf, u32 dmaNo, s32 bufSize) {
         SetPortCallback((u16) v4, (WirelessMessageCallback) v5, v5);
         v4++;
     } while (v4 < 0x10);
-    InitMessageQueue(&gWirelessRequestQueue, data_0214dfec, 0xa);
-    v6 = data_0214e060;
+    InitMessageQueue(&gWirelessRequestQueue, gWirelessRequestSlots, 0xa);
+    v6 = gWirelessRequestBuffers;
     v7 = 0;
     do {
         v6->mId = 0x8000;
@@ -200,7 +200,7 @@ s32 WMi_CheckStateEx(s32 paramNum, ...) {
 }
 
 void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);
-PortRecvCallback gWirelessPortEvent;
+WMPortRecvCallback gWirelessPortEvent;
 void OS_Terminate(void);
 void MIi_CpuCopy16(const void *srcp, void *destp, s32 size);
 void DC_StoreRange(const void *startAddr, u32 nBytes);

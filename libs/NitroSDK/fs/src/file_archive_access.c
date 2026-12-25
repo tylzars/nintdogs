@@ -407,7 +407,7 @@ BOOL FinishWirelessStartParent(WirelessMessage *event) {
             gWirelessBusy = 0;
             gWirelessState = WIRELESS_STATE_PARENT;
         } else if (stateCode != WIRELESS_EVENT_CONNECTED && stateCode == WIRELESS_EVENT_DISCONNECTED) {
-            gWirelessChildMask &= ~(u16) (1 << event->mUnk_10);
+            gWirelessChildMask &= ~(u16) (1 << event->mChildAid);
         }
         return TRUE;
     }

@@ -163,7 +163,7 @@ void ReceiveP2pStartParentReply(WirelessMessage *event) {
             break;
         case 7:
             if (gP2pWork->mChildFilterCallback != NULL && gP2pWork->mChildFilterCallback(event) == 0) {
-                disconnectResult = WM_Disconnect(0, event->mUnk_10);
+                disconnectResult = WM_Disconnect(0, event->mChildAid);
                 if (disconnectResult == 2) {
                     return;
                 }
@@ -178,7 +178,7 @@ void ReceiveP2pStartParentReply(WirelessMessage *event) {
             if (gP2pWork->mEventCallback != NULL) {
                 gP2pWork->mEventCallback(event);
             }
-            AddWirelessChild(event->mUnk_10);
+            AddWirelessChild(event->mChildAid);
             break;
         case 9:
             if (gP2pWork->mAutoRole == 0) {

@@ -154,21 +154,21 @@ static inline u32 GetRaiseThreadId(void) {
 }
 
 static inline void LockRaiseMutex(s32 lockIndex) {
-    if (OS_TryLockMutex(&data_0214dbe0[lockIndex]) == 0) {
-        data_0214db98[lockIndex] = gThreadSystem.mCurrent->mId;
-        data_0214dbbc[lockIndex] = 1;
-    } else if (data_0214db98[lockIndex] == GetRaiseThreadId()) {
-        data_0214dbbc[lockIndex]++;
+    if (OS_TryLockMutex(&gLockMutexes[lockIndex]) == 0) {
+        gLockOwnerThreadIds[lockIndex] = gThreadSystem.mCurrent->mId;
+        gLockHoldCounts[lockIndex] = 1;
+    } else if (gLockOwnerThreadIds[lockIndex] == GetRaiseThreadId()) {
+        gLockHoldCounts[lockIndex]++;
     } else {
-        LockMutex(&data_0214dbe0[lockIndex]);
-        data_0214db98[lockIndex] = gThreadSystem.mCurrent->mId;
-        data_0214dbbc[lockIndex] = 1;
+        LockMutex(&gLockMutexes[lockIndex]);
+        gLockOwnerThreadIds[lockIndex] = gThreadSystem.mCurrent->mId;
+        gLockHoldCounts[lockIndex] = 1;
     }
 }
 
 static inline void UnlockRaiseMutex(s32 lockIndex) {
-    if (--data_0214dbbc[lockIndex] == 0) {
-        UnlockMutex(&data_0214dbe0[lockIndex]);
+    if (--gLockHoldCounts[lockIndex] == 0) {
+        UnlockMutex(&gLockMutexes[lockIndex]);
     }
 }
 

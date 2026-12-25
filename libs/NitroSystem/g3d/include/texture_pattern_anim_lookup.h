@@ -9,7 +9,7 @@ typedef struct NNSG3dResDictEntryHeader {
     /* 02 */ u16 mOfsName;
     union {
         /* 04 */ u8 mData[4];
-        /* 04 */ u32 mUnk_04;
+        /* 04 */ u32 mDataOffset;
     };
 } NNSG3dResDictEntryHeader;
 
@@ -39,5 +39,5 @@ static inline void *GetFirstResMdl(NNSG3dResMdlSet *modelSet) {
     NNSG3dResDictEntryHeader *entry;
 
     entry = OFFSET_PTR(NNSG3dResDictEntryHeader, &modelSet->mDict, modelSet->mDict.mOfsEntry);
-    return OFFSET_PTR(void, modelSet, entry->mUnk_04);
+    return OFFSET_PTR(void, modelSet, entry->mDataOffset);
 }

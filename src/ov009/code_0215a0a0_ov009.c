@@ -215,7 +215,7 @@ s32 InitNinlogoScreen(void) {
     NNS_G3dResDefaultSetup((NNSG3dResFileHeader *) resFile);
     modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) resFile);
     v20 = OFFSET_PTR(NNSG3dResDictEntryHeader, &modelSet->mDict, modelSet->mDict.mOfsEntry);
-    model = OFFSET_PTR(NNSG3dResMdl, modelSet, v20->mUnk_04);
+    model = OFFSET_PTR(NNSG3dResMdl, modelSet, v20->mDataOffset);
     LoadDogKeepArchive(heap);
     gNinlogoWork->mJointAnmData[0] = LoadDogAnm(heap, resFile);
     gNinlogoWork->mJointAnmData[1] = LoadDogAnm(heap, 4);

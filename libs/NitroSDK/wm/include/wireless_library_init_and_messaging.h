@@ -34,8 +34,8 @@ typedef struct WMStatus {
     /* 3e */ u16 mMpRecvBufSize;
     /* 40 */ u8 mUnk_40[6];
     /* 46 */ u16 mUnk_46;
-    /* 48 */ u8 mUnk_48[8];
-    /* 50 */ void *mUnk_50;
+    /* 48 */ u8 mMpRecvBuf[8];
+    /* 50 */ void *mMpSendBuf;
     /* 54 */ u8 mUnk_54[0x1e];
     /* 72 */ u16 mUnk_72;
     /* 74 */ u8 mUnk_74[8];
@@ -48,7 +48,7 @@ typedef struct WMStatus {
     /* b8 */ u16 mLinkLevel;
     /* ba */ u8 mUnk_ba[0x4];
     /* be */ u8 mUnk_be[0x4];
-    /* c2 */ u16 mUnk_c2;
+    /* c2 */ u16 mPwrMgtMode;
     /* c4 */ u8 mUnk_c4[0x30];
     /* f4 */ u16 mMaxEntry;
     /* f6 */ u8 mUnk_f6[0x4];
@@ -178,7 +178,7 @@ struct WirelessMessage {
     };
     /* 10 */ union {
         u16 mLength;
-        u16 mUnk_10;
+        u16 mChildAid;
     };
     /* 12 */ u16 mAid;
     union {
@@ -215,7 +215,7 @@ s32 SendWirelessCommand(u32 id, u16 paramNum, ...);
 void WMi_SetCallbackTable(u32 id, WirelessMessageCallback callback);
 s32 WM_Finish(void);
 
-typedef struct PortRecvCallback {
+typedef struct WMPortRecvCallback {
     /* 00 */ u16 mCommand;
     /* 02 */ u16 mResultCode;
     /* 04 */ u16 mState;
@@ -230,7 +230,7 @@ typedef struct PortRecvCallback {
     /* 20 */ u16 mOwnIndex;
     /* 22 */ u8 mUnk_22[2];
     /* 24 */ u8 mSsid[0x18];
-} PortRecvCallback;
+} WMPortRecvCallback;
 void WmClearFifoRecvFlag(void);
 void ReceiveWirelessFifo(u32 tag, WirelessMessage *message, s32 error);
 extern u16 wmInitialized;
@@ -239,19 +239,19 @@ extern WMArm9Buf *wm9buf;
 
 WMArm9Buf *WMi_GetSystemWork(void);
 
-struct Unk02063fc0V;
+struct WirelessSystemBuffer;
 
-struct Unk02063fc0V {
-    /* 000 */ WMArm9Buf mUnk_000;
+struct WirelessSystemBuffer {
+    /* 000 */ WMArm9Buf mArm9Buf;
     /* 160 */ u8 pad_160[0x8a0];
-    /* a00 */ u8 mUnk_a00[1];
+    /* a00 */ u8 mWM7Area[1];
 };
 
 void DC_InvalidateRange(void *a0, u32 a1);
 void DC_StoreRange(const void *a0, u32 a1);
-extern OSMessage data_0214dfec[];
-extern WirelessRequestBlock data_0214e060[10];
+extern OSMessage gWirelessRequestSlots[];
+extern WirelessRequestBlock gWirelessRequestBuffers[10];
 extern OSMessageQueue gWirelessRequestQueue;
 
-s32 WmInitCore(struct Unk02063fc0V *wmSysBuf, u32 dmaNo, s32 bufSize);
+s32 WmInitCore(struct WirelessSystemBuffer *wmSysBuf, u32 dmaNo, s32 bufSize);
 s32 WM_Init(void *wmSysBuf, u16 dmaNo);

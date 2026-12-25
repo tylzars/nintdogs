@@ -228,7 +228,7 @@ void ReceiveJoyTestParentReply(WirelessMessage *reply) {
             if (gJoyTestWireless->mEventCallback != NULL) {
                 gJoyTestWireless->mEventCallback(reply);
             }
-            AddWirelessChild(reply->mUnk_10);
+            AddWirelessChild(reply->mChildAid);
             return;
         case 9:
             return;
