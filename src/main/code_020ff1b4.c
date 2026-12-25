@@ -209,17 +209,17 @@ struct ItemEntry *func_020ff59c(s32 a0, s32 a1) {
     return 0;
 }
 
-static inline struct ItemEntry *func_020ff59c_inline(s32 a0, s32 a1) {
-    struct ItemEntry *v1;
+static inline struct ItemEntry *FindItemTableEntry(s32 kind, s32 itemId) {
+    struct ItemEntry *entry;
 
-    v1 = data_021482b8;
-    if (v1->mCategory != -1) {
+    entry = data_021482b8;
+    if (entry->mCategory != -1) {
         do {
-            if (v1->mId == a1 && v1->mKind == a0) {
-                return v1;
+            if (entry->mId == itemId && entry->mKind == kind) {
+                return entry;
             }
-            v1++;
-        } while (v1->mCategory != -1);
+            entry++;
+        } while (entry->mCategory != -1);
     }
     return 0;
 }
@@ -244,7 +244,7 @@ void func_020ff4d4(void) {
     for (v2 = 0; v2 < 0xc8; v2++) {
         v3 = func_020dcbd0(v2);
         if (v3->mUnk_00 != -1) {
-            v5 = func_020ff59c_inline(v3->mUnk_02, v3->mUnk_00);
+            v5 = FindItemTableEntry(v3->mUnk_02, v3->mUnk_00);
             if (v5) {
                 v5->mCount = v3->mUnk_03;
             }

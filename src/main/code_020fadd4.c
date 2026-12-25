@@ -64,35 +64,35 @@ void func_020fb108(struct PanelState *a0) {
     MIi_CpuClear16(b0, &a0->mWork, 0x188);
 }
 
-static inline void func_020fb044_inline(s32 a0) {
-    struct PanelState *v1;
-    volatile u16 b0;
+static inline void StartPanel(s32 panelId) {
+    struct PanelState *panel;
+    volatile u16 zero;
 
-    v1 = data_0215a008;
-    b0 = 0;
-    MIi_CpuClear16(b0, &v1->mWork, 0x144);
-    v1->mPanelId = a0;
-    v1->mNextPanelId = 0;
-    v1->mState = 1;
-    v1->mHandlers = data_02144f7c[a0];
-    v1->mHandlers->mInit(&v1->mWork);
+    panel = data_0215a008;
+    zero = 0;
+    MIi_CpuClear16(zero, &panel->mWork, 0x144);
+    panel->mPanelId = panelId;
+    panel->mNextPanelId = 0;
+    panel->mState = 1;
+    panel->mHandlers = data_02144f7c[panelId];
+    panel->mHandlers->mInit(&panel->mWork);
 }
 
-static inline void func_020fb044_inline2(struct PanelState *a0) {
-    s32 v2;
+static inline void RequestPanelClose(struct PanelState *panel) {
+    s32 state;
 
-    if (a0->mPanelId == 0) {
+    if (panel->mPanelId == 0) {
         return;
     }
-    v2 = a0->mState;
-    if (v2 == 0) {
+    state = panel->mState;
+    if (state == 0) {
         return;
     }
-    if (v2 == 5) {
+    if (state == 5) {
         return;
     }
-    if (v2 != 6) {
-        a0->mState = 5;
+    if (state != 6) {
+        panel->mState = 5;
     }
 }
 
@@ -104,11 +104,11 @@ void func_020fb044(s32 a0) {
         return;
     }
     if (v1->mPanelId != 0) {
-        func_020fb044_inline2(v1);
+        RequestPanelClose(v1);
         v1->mNextPanelId = a0;
         return;
     }
-    func_020fb044_inline(a0);
+    StartPanel(a0);
 }
 
 void func_020fb008(void) {
@@ -182,9 +182,9 @@ void func_020fadd4(void) {
         case 0:
             v14 = v1->mNextPanelId;
             if (v14 != 0) {
-                func_020fb044_inline(v14);
+                StartPanel(v14);
             } else {
-                func_020fb044_inline(0);
+                StartPanel(0);
             }
             return;
         default:

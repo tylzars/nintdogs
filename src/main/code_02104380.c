@@ -136,7 +136,7 @@ void func_02104630(void) {
     SetKeepTouchEnabled(1);
 }
 
-static inline void func_02104450_inline(struct Unk02104720Z *a0, struct TouchButton *a1) {
+static inline void DisableOtherCompeButtons(struct Unk02104720Z *a0, struct TouchButton *a1) {
     if (a1 != &a0->mUnk_08) {
         DisableButton(&a0->mUnk_08);
     }
@@ -181,19 +181,19 @@ void func_02104450(struct Unk02104720Z *a0) {
         case 0:
             if (PressButton(&a0->mUnk_08, v1, v2)) {
                 func_020f4e10();
-                func_02104450_inline(a0, &a0->mUnk_08);
+                DisableOtherCompeButtons(a0, &a0->mUnk_08);
             }
             break;
         case 1:
             if (PressButton(&a0->mUnk_44, v1, v2)) {
                 func_020f4e10();
-                func_02104450_inline(a0, &a0->mUnk_44);
+                DisableOtherCompeButtons(a0, &a0->mUnk_44);
             }
             break;
         case 2:
             if (PressButton(&a0->mUnk_80, v1, v2)) {
                 func_020f4e10();
-                func_02104450_inline(a0, &a0->mUnk_80);
+                DisableOtherCompeButtons(a0, &a0->mUnk_80);
             }
             break;
     }

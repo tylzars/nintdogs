@@ -315,7 +315,7 @@ static inline void func_020e0524_inline(struct Unk02131554 *a0, s32 a1, s32 a2) 
     func_020cf19c(a0, a2);
 }
 
-static inline s32 func_020e0524_inline3(s32 a0) {
+static inline s32 IsOneScreenFadeItem(s32 a0) {
     s32 v1;
     s32 v2;
 
@@ -393,7 +393,7 @@ void func_020e0524(struct Unk0203b934_108 *a0) {
     v1 = gConsole->mKeepPressDone;
     switch (v1) {
         case 1:
-            v2 = func_020e0524_inline3(a0->mUnk_7c);
+            v2 = IsOneScreenFadeItem(a0->mUnk_7c);
             func_020e0524_inline4(a0, 2, v2);
             return;
         case 2:
@@ -456,14 +456,14 @@ void func_020e0524(struct Unk0203b934_108 *a0) {
             } while (v12 < 3);
             return;
         case 4:
-            v21 = func_020e0524_inline3(a0->mUnk_7c);
+            v21 = IsOneScreenFadeItem(a0->mUnk_7c);
             func_020e0524_inline4(a0, 5, v21);
             return;
         default:
             if (a0->mUnk_bc < 0xe10) {
                 return;
             }
-            v26 = func_020e0524_inline3(a0->mUnk_7c);
+            v26 = IsOneScreenFadeItem(a0->mUnk_7c);
             func_020e0524_inline4(a0, 2, v26);
             return;
     }

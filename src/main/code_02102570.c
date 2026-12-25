@@ -100,7 +100,7 @@ s32 func_02102bc0(s32 a0, u16 *a1, s32 a2) {
 
 enum func_02102aec_enum { func_02102aec_enum0 };
 
-static inline Unk02085d14 *func_02102aec_inline(Unk02085d14 *const *a0) {
+static inline Unk02085d14 *GetCellNceData(Unk02085d14 *const *a0) {
     return *a0;
 }
 
@@ -125,7 +125,7 @@ void func_02102aec(s32 a0, u16 *a1, s32 a2) {
         v8 = *v1;
         v5 = v3->mCellLayout->mUnk_08[v8].mUnk_04;
         v4 = GetLayoutEntryRecordCount(v3->mImages, v5);
-        v6 = GetLayoutEntryFirstRecord(func_02102aec_inline(&gConsole->mLayers[a0].mImages), v5);
+        v6 = GetLayoutEntryFirstRecord(GetCellNceData(&gConsole->mLayers[a0].mImages), v5);
         v7 = 0;
         if (v4 > 0) {
             do {
@@ -167,7 +167,7 @@ void func_02102a1c(s32 a0, u16 *a1, s32 a2, s32 a3) {
     } while (*++v2 != 0xffff);
 }
 
-static inline s32 func_021028e4_inline(RectTable *a0, s32 a1, s32 a2, s32 a3) {
+static inline s32 FindRectIndexAtPointFrom(RectTable *a0, s32 a1, s32 a2, s32 a3) {
     RectTableEntry *v2;
     s32 v3;
     s32 v4;
@@ -202,13 +202,13 @@ s32 func_021028e4(s32 a0, s32 a1, s32 a2, s32 a3) {
             break;
     }
     if (v1 != 0) {
-        v2 = func_021028e4_inline(gConsole->mLayers[a0].mRects, a1, a2, a3);
+        v2 = FindRectIndexAtPointFrom(gConsole->mLayers[a0].mRects, a1, a2, a3);
         return v2;
     }
     return -1;
 }
 
-static inline s32 func_021027bc_inline(RectTable *a0, s32 a1, s32 a2) {
+static inline s32 FindRectIndexAtPoint(RectTable *a0, s32 a1, s32 a2) {
     s32 v1;
     RectTableEntry *v2;
     s32 v3;
@@ -245,7 +245,7 @@ s32 func_021027bc(s32 a0, s32 a1, s32 a2) {
             break;
     }
     if (v1 != 0) {
-        v2 = func_021027bc_inline(gConsole->mLayers[a0].mRects, a1, a2);
+        v2 = FindRectIndexAtPoint(gConsole->mLayers[a0].mRects, a1, a2);
     } else {
         v2 = -1;
     }
@@ -277,7 +277,7 @@ void func_02102704(void) {
     }
 }
 
-static inline void func_021026b4_inline(s32 a0) {
+static inline void ClearLayerCellStates(s32 a0) {
     s32 v1;
     struct CellState *v2;
 
@@ -293,7 +293,7 @@ static inline void func_021026b4_inline(s32 a0) {
 }
 
 void func_021026b4(void) {
-    func_021026b4_inline(2);
+    ClearLayerCellStates(2);
 }
 
 void func_02102640(void) {

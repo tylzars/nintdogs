@@ -290,7 +290,7 @@ void func_02101df8(struct CircleWipe *a0) {
     a0->mRequest = 0;
 }
 
-static inline void func_02101b7c_inline(s32 a0, s32 a1) {
+static inline void SetDogColumnVisible(s32 a0, s32 a1) {
     func_02102c14(2, (u16) a0, a1);
     func_02102c14(2, (u16) (a0 + 3), a1);
     func_02102c14(2, (u16) (a0 + 7), a1);
@@ -322,9 +322,9 @@ void func_02101b7c(void) {
         v17 = GetDogName(v3);
         if (v17 != 0) {
             PrintTextBox(0, v4, v3 + 7, v3 + 1, v17);
-            func_02101b7c_inline(v3, 1);
+            SetDogColumnVisible(v3, 1);
         } else {
-            func_02101b7c_inline(v3, 0);
+            SetDogColumnVisible(v3, 0);
         }
     }
     v19 = data_02159e30->mUnk_04[0];
@@ -615,7 +615,7 @@ void func_021013cc(struct Unk02101258B *a0, s32 a1) {
     a0->mUnk_1c = v1;
 }
 
-static inline void func_02101258_inline(u16 *a0) {
+static inline void ClearAccessoryCountText(u16 *a0) {
     *a0++ = 0;
     *a0++ = 0;
     *a0++ = 0;
@@ -633,7 +633,7 @@ void func_02101258(struct Unk020ffcb4 *a0, struct Unk02101258B *a1, struct ItemE
     struct Unk02101258W b8;
 
     v2 = a2->mCount;
-    func_02101258_inline((u16 *) &b8);
+    ClearAccessoryCountText((u16 *) &b8);
     v6 = a2->mId;
     v5 = 0;
     for (i = 0; i < 3; i++) {

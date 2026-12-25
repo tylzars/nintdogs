@@ -306,8 +306,8 @@ void func_020fea64(void) {
     }
 }
 
-static inline struct Unk020fd7f4 *func_020fe9f4_inline(struct Console *a0) {
-    return (struct Unk020fd7f4 *) a0->mSceneWork;
+static inline struct Unk020fd7f4 *GetKeyboardScene(struct Console *console) {
+    return (struct Unk020fd7f4 *) console->mSceneWork;
 }
 
 void func_020fe9f4(void) {
@@ -319,12 +319,12 @@ void func_020fe9f4(void) {
     if (v1->mScene != 0x26) {
         return;
     }
-    func_020fe9f4_inline(v1)->mUnk_00 = 1;
+    GetKeyboardScene(v1)->mUnk_00 = 1;
     v2 = gConsole;
     if (v2->mScene != 0x26) {
         return;
     }
-    v3 = func_020fe9f4_inline(v2);
+    v3 = GetKeyboardScene(v2);
     v3->mUnk_30 = 0;
     data_02145394[0] = 0;
     FillBgTextBox(0, v3->mUnk_10, 0);
@@ -338,7 +338,7 @@ s32 func_020fe9d4(void) {
     v1 = 0;
     v2 = gConsole;
     if (v2->mScene == 0x26) {
-        v1 = func_020fe9f4_inline(v2)->mUnk_00;
+        v1 = GetKeyboardScene(v2)->mUnk_00;
     }
     return v1;
 }
@@ -351,20 +351,20 @@ void func_020fe9a4(s32 a0) {
     gConsole->mKeyboardSettings.mUnk_00 = a0;
 }
 
-static inline void func_020fe530_inline(struct Unk020fe530Y *a0, s32 a1, u16 *a2, s32 a3, s32 a4) {
-    s32 v1;
-    RectTableEntry *v2;
-    s32 v4;
-    s32 v5;
-    u32 v6;
+static inline void PrintKeyChars(struct Unk020fe530Y *layer, s32 textBox, u16 *chars, s32 firstKey, s32 lastKey) {
+    s32 key;
+    RectTableEntry *rect;
+    s32 left;
+    s32 top;
+    u32 width;
 
-    for (v1 = a3; v1 <= a4; v1++) {
-        v2 = RectTableGetEntry(a0->mUnk_04, v1);
-        v4 = v2->mAxisX.mPosition;
-        v5 = v2->mAxisY.mPosition;
-        v6 = v2->mWidth;
-        if (a2[v1] != 0) {
-            PrintBgTextBoxChar(0, a1, v4 + (v6 >> 1) - 0x33, v5 - 0x47, a2[v1], 7);
+    for (key = firstKey; key <= lastKey; key++) {
+        rect = RectTableGetEntry(layer->mUnk_04, key);
+        left = rect->mAxisX.mPosition;
+        top = rect->mAxisY.mPosition;
+        width = rect->mWidth;
+        if (chars[key] != 0) {
+            PrintBgTextBoxChar(0, textBox, left + (width >> 1) - 0x33, top - 0x47, chars[key], 7);
         }
     }
 }
@@ -379,28 +379,28 @@ void func_020fe530(struct Unk020fd7f4 *a0) {
     v3 = &v2->mUnk_24;
     switch (v1) {
         case 0:
-            func_020fe530_inline(v2, a0->mUnk_14, data_021467e8, 4, 0x30);
+            PrintKeyChars(v2, a0->mUnk_14, data_021467e8, 4, 0x30);
             break;
         case 1:
-            func_020fe530_inline(v2, a0->mUnk_14, data_02146708, 4, 0x30);
+            PrintKeyChars(v2, a0->mUnk_14, data_02146708, 4, 0x30);
             break;
         case 2:
-            func_020fe530_inline(v2, a0->mUnk_14, data_02146778, 4, 0x30);
+            PrintKeyChars(v2, a0->mUnk_14, data_02146778, 4, 0x30);
             break;
         case 3:
-            func_020fe530_inline(v2, a0->mUnk_14, data_02146858, 9, 0x40);
+            PrintKeyChars(v2, a0->mUnk_14, data_02146858, 9, 0x40);
             break;
         case 4:
-            func_020fe530_inline(v2, a0->mUnk_14, data_021468dc, 9, 0x40);
+            PrintKeyChars(v2, a0->mUnk_14, data_021468dc, 9, 0x40);
             break;
         case 5:
-            func_020fe530_inline(v2, a0->mUnk_14, data_02146960, 2, 0x39);
+            PrintKeyChars(v2, a0->mUnk_14, data_02146960, 2, 0x39);
             break;
         case 6:
-            func_020fe530_inline(v2, a0->mUnk_14, data_021469e4, 2, 0x39);
+            PrintKeyChars(v2, a0->mUnk_14, data_021469e4, 2, 0x39);
             break;
         case 7:
-            func_020fe530_inline(v2, a0->mUnk_14, data_02146a68, 2, 0x39);
+            PrintKeyChars(v2, a0->mUnk_14, data_02146a68, 2, 0x39);
             break;
     }
     *v3 = 1;

@@ -100,16 +100,16 @@ void func_020fd7f4(struct Unk020fd7f4 *a0) {
     func_02102df4(2, 0xe, a0->mUnk_882, a0->mUnk_884);
 }
 
-static inline void func_020fd6e4_inline(u16 *a0, s32 a1, s32 a2, u16 a3) {
-    s32 v1;
-    s32 v2;
-    u16 *v3;
+static inline void SetScreenMapPalette(u16 *entries, s32 width, s32 height, u16 paletteBits) {
+    s32 row;
+    s32 col;
+    u16 *entry;
 
-    for (v1 = 0; v1 < a2; v1++) {
-        v3 = &a0[v1 * 0x20];
-        for (v2 = 0; v2 < a1; v2++) {
-            *v3 = a3 | (u16) (*v3 & 0xfff);
-            v3++;
+    for (row = 0; row < height; row++) {
+        entry = &entries[row * 0x20];
+        for (col = 0; col < width; col++) {
+            *entry = paletteBits | (u16) (*entry & 0xfff);
+            entry++;
         }
     }
 }
@@ -137,7 +137,7 @@ void func_020fd6e4(struct Unk020fd7f4 *a0, s32 a1, s32 a2) {
     v6 = ((u32) v3->mHeight >> 3) + 1;
     v8 = v2->mScreenMaps[2] + v4 / 8 + v5 / 8 * 0x20;
     v9 = (a2 & 0xf) << 0xc;
-    func_020fd6e4_inline(v8, v7, v6, v9);
+    SetScreenMapPalette(v8, v7, v6, v9);
     v2->mTransferPending = 1;
 }
 
