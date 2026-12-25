@@ -79,7 +79,7 @@ void InitFriendInfoScene(struct FriendInfoScene *scene) {
     s32 i;
     struct FriendDog *dog;
     s32 firstChar;
-    struct Unk020cb9f8 *messages;
+    struct MessageFile *messages;
     struct FriendInfoScene *work;
     struct FriendInfoScene *lastWork;
     struct DogIconImages ownerIcon;
@@ -138,7 +138,7 @@ void InitFriendInfoScene(struct FriendInfoScene *scene) {
                     PrintTextBox(0, labelLayout, boxIds.mIds[i], labelIds.mIds[i], commentFirstLine);
                     break;
                 case 5:
-                    messages = gMessageFiles->mUnk_04[11];
+                    messages = gMessageFiles->mMessages[11];
                     PrintTextBox(0, labelLayout, boxIds.mIds[i], labelIds.mIds[i],
                                  GetMessageTextById(messages, GetTrainerRank(profile->mUnk_00.mUnk_08) + 0x2f45, NULL));
                     break;

@@ -107,7 +107,7 @@ void InitOwnerIconScene(struct OwnerIconScene *scene) {
         FindOrCreateObjTextBox(0, buttonImages, buttonLayout, gOwnerIconBoxIds[index], 0);
         ClearTextBoxByKey(0, gOwnerIconBoxIds[index]);
         PrintTextBox(0, labelLayout, gOwnerIconBoxIds[index], gOwnerIconLabelIds[index],
-                     GetMessageTextById(gMessageFiles->mUnk_04[11], 0xc9, index));
+                     GetMessageTextById(gMessageFiles->mMessages[11], 0xc9, index));
     }
     gConsole->mTextBoxPool.mUnk_7350 = 4;
     gConsole->mTextBoxPool.mUnk_7354 = 0;

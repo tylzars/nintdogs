@@ -52,7 +52,7 @@ void SetCellTransform(s32 layer, s32 cell, s32 x, s32 y, s32 scaleX, s32 scaleY,
     affine->mMtx10 = matrix.mUnk_08 >> 4;
     affine->mMtx11 = matrix.mUnk_0c >> 4;
     attr->mAttr01 = (attr->mAttr01 & 0xc1fffcff) | 0x300 | (affineIndex << 0x19);
-    attr->mUnk_04B = (attr->mUnk_04B & ~0xc00) | (attrBits << 0xa);
+    attr->mAttr2Halfword = (attr->mAttr2Halfword & ~0xc00) | (attrBits << 0xa);
 }
 
 s32 GetCellLayoutX(s32 layer, s32 cell) {

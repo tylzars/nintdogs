@@ -91,36 +91,36 @@ u16 *GetNewItemMessageInsert(s32 tag, s32 variant) {
         case 0x30006:
             item = &gFieldControl->mNewItem;
             text =
-                GetMessageTextById(gMessageFiles->mUnk_04[3], FindItem(item->mKind, item->mItemId)->mMessageId, NULL);
+                GetMessageTextById(gMessageFiles->mMessages[3], FindItem(item->mKind, item->mItemId)->mMessageId, NULL);
             break;
         case 0x30014:
             item = &gFieldControl->mNewItem;
-            text = GetMessageTextById(gMessageFiles->mUnk_04[3], FindItem(item->mKind, item->mItemId)->mMessageId, 1);
+            text = GetMessageTextById(gMessageFiles->mMessages[3], FindItem(item->mKind, item->mItemId)->mMessageId, 1);
             break;
         case 0x30015:
             item = &gFieldControl->mNewItem;
             kind = FindItem(item->mKind, item->mItemId)->mCategory;
             switch (kind) {
                 case 0:
-                    text = GetMessageTextById(gMessageFiles->mUnk_04[3], 0xfa0, 1);
+                    text = GetMessageTextById(gMessageFiles->mMessages[3], 0xfa0, 1);
                     break;
                 case 1:
-                    text = GetMessageTextById(gMessageFiles->mUnk_04[3], 0xfa0, 3);
+                    text = GetMessageTextById(gMessageFiles->mMessages[3], 0xfa0, 3);
                     break;
                 case 2:
-                    text = GetMessageTextById(gMessageFiles->mUnk_04[3], 0xfa0, 4);
+                    text = GetMessageTextById(gMessageFiles->mMessages[3], 0xfa0, 4);
                     break;
                 case 3:
-                    text = GetMessageTextById(gMessageFiles->mUnk_04[3], 0xfa0, 0);
+                    text = GetMessageTextById(gMessageFiles->mMessages[3], 0xfa0, 0);
                     break;
                 case 4:
-                    text = GetMessageTextById(gMessageFiles->mUnk_04[3], 0xfa0, 2);
+                    text = GetMessageTextById(gMessageFiles->mMessages[3], 0xfa0, 2);
                     break;
                 case 5:
-                    text = GetMessageTextById(gMessageFiles->mUnk_04[3], 0xfa0, 5);
+                    text = GetMessageTextById(gMessageFiles->mMessages[3], 0xfa0, 5);
                     break;
                 case 6:
-                    text = GetMessageTextById(gMessageFiles->mUnk_04[3], 0xfa0, 6);
+                    text = GetMessageTextById(gMessageFiles->mMessages[3], 0xfa0, 6);
                     break;
                 default:
                     text = gEmptyItemKindText;
@@ -147,7 +147,7 @@ u16 *GetUnlockMessageInsert(s32 tag, s32 a1) {
             text = GetBreedName(gFieldControl->mUnlockItem->mUnk_02);
             break;
         case 0x30006:
-            text = GetMessageTextById(gMessageFiles->mUnk_04[0],
+            text = GetMessageTextById(gMessageFiles->mMessages[0],
                                       data_02130fb0[gFieldControl->mUnlockItem->mUnk_02].mUnk_00, NULL);
             break;
     }

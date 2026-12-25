@@ -104,11 +104,11 @@ void UpdateLiveTestSceneMain(struct Unk020f8248Z *a0) {
 
     v1 = a0->mMessageId;
     if (v1 >= 0x1b62) {
-        a0->mMessages = gMessageFiles->mUnk_04[6];
+        a0->mMessages = gMessageFiles->mMessages[6];
     } else if (v1 >= 0x1770) {
-        a0->mMessages = gMessageFiles->mUnk_04[5];
+        a0->mMessages = gMessageFiles->mMessages[5];
     } else {
-        a0->mMessages = gMessageFiles->mUnk_04[4];
+        a0->mMessages = gMessageFiles->mMessages[4];
     }
     v2 = gKeyState.mPressed;
     if ((u16) (v2 & 0x40) != 0) {
@@ -125,7 +125,7 @@ void UpdateLiveTestSceneMain(struct Unk020f8248Z *a0) {
                 v5++;
                 v6 = FindMessageIndex(a0->mMessages, v5, NULL);
             } else if (v5 < 0x1770) {
-                a0->mMessages = gMessageFiles->mUnk_04[5];
+                a0->mMessages = gMessageFiles->mMessages[5];
                 v5 = 0x1770;
                 v6 = FindMessageIndex(a0->mMessages, 0x1770, 0);
             } else if (v5 < 0x1914) {
@@ -133,7 +133,7 @@ void UpdateLiveTestSceneMain(struct Unk020f8248Z *a0) {
                 v6 = FindMessageIndex(a0->mMessages, v5, NULL);
             } else if (v5 < 0x1b62) {
                 v5 = 0x1b62;
-                a0->mMessages = gMessageFiles->mUnk_04[6];
+                a0->mMessages = gMessageFiles->mMessages[6];
                 v6 = FindMessageIndex(a0->mMessages, 0x1b62, 0);
             } else if (v5 < 0x1b6c) {
                 v5++;
@@ -154,14 +154,14 @@ void UpdateLiveTestSceneMain(struct Unk020f8248Z *a0) {
                 v3--;
                 v4 = FindMessageIndex(a0->mMessages, v3, NULL);
             } else if (v3 == 0x1b62) {
-                a0->mMessages = gMessageFiles->mUnk_04[5];
+                a0->mMessages = gMessageFiles->mMessages[5];
                 v3 = 0x1914;
                 v4 = FindMessageIndex(a0->mMessages, 0x1914, 0);
             } else if (v3 > 0x1770) {
                 v3--;
                 v4 = FindMessageIndex(a0->mMessages, v3, NULL);
             } else if (v3 == 0x1770) {
-                a0->mMessages = gMessageFiles->mUnk_04[4];
+                a0->mMessages = gMessageFiles->mMessages[4];
                 v3 = 0x1446;
                 v4 = FindMessageIndex(a0->mMessages, 0x1446, 0);
             } else if (v3 > 0x13fb) {

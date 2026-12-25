@@ -344,7 +344,7 @@ void PrintTextBoxFixedPitch(s32 layer, struct LabelLayout *labelLayout, s32 boxK
 }
 
 void PrintTextBoxMessage(s32 layer, struct LabelLayout *labelLayout, s32 boxKey, s32 labelIndex,
-                         struct Unk020cb9f8 *messages, s32 messageId, s32 args, u16 *(*insertFunc)(s32, s32)) {
+                         struct MessageFile *messages, s32 messageId, s32 args, u16 *(*insertFunc)(s32, s32)) {
     struct LayoutLabel *label;
     struct TextAnchor alignX;
     struct TextAnchor alignY;

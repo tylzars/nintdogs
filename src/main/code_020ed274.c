@@ -116,7 +116,7 @@ u16 *GetConsoleMessage(s32 layer, s32 fileIndex, s32 messageId, s32 args) {
 }
 
 void SetConsoleMessageFile(s32 layer, s32 fileIndex, s32 sourceIndex) {
-    gConsole->mLayers[layer].mMessages[fileIndex] = gMessageFiles->mUnk_04[sourceIndex];
+    gConsole->mLayers[layer].mMessages[fileIndex] = gMessageFiles->mMessages[sourceIndex];
 }
 
 void SetConsoleMainOamBuffer(struct OamBuffer *oam) {

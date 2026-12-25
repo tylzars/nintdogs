@@ -133,7 +133,7 @@ void UpdateCompeTextScreen(void) {
         specs.mUnk_00 = gCompeTextSpecX;
         specs.mUnk_02 = gCompeTextSpecY;
         DrawTaggedTextProportional(drawRecord, gFont, gCompeTextScreen->mTextChars, specs.mUnk_00, specs.mUnk_02, 1, 1,
-                                   GetMessageTextById(gMessageFiles->mUnk_04[9], 0x27d8, 0), 1, 0);
+                                   GetMessageTextById(gMessageFiles->mMessages[9], 0x27d8, 0), 1, 0);
     }
 }
 
@@ -162,7 +162,7 @@ s32 RunCompeTextScreen(void) {
             struct TextAnchor specY = {0xa};
 
             DrawTaggedTextProportional(drawRecord, gFont, gCompeTextScreen->mTextChars, specX, specY, 1, 1,
-                                       GetMessageTextById(gMessageFiles->mUnk_04[9], 0x27d8, 0), 1, 0);
+                                       GetMessageTextById(gMessageFiles->mMessages[9], 0x27d8, 0), 1, 0);
         }
         if (AreBrightnessFadesClear() != 0 && (u16) (gKeyState.mPressed & 8) != 0) {
             running = FALSE;

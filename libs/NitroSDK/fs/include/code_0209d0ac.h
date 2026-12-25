@@ -109,7 +109,7 @@ struct ObjRecord {
     };
     union {
         /* 4 */ s32 mAttr2;
-        /* 4 */ u16 mUnk_04B;
+        /* 4 */ u16 mAttr2Halfword;
     };
     /* 8 */ u16 mCharIndex;
     /* a */ u8 pad_0a[0x2];

@@ -98,7 +98,7 @@ void ProcessScriptWindowBranch(struct ScriptWindow *window) {
     s32 branchCount;
     u16 linkCount;
     u16 i;
-    struct Unk020cb9f8 *file;
+    struct MessageFile *file;
     s32 nextNode;
 
     node = window->mNode;
@@ -114,7 +114,7 @@ void ProcessScriptWindowBranch(struct ScriptWindow *window) {
             linkCount = 0;
             file = window->mMessages;
             for (i = 0; i < branchCount; i++) {
-                if (file->mUnk_1c[node->mFirstLinkIndex + i] == branch) {
+                if (file->mFlowLinks[node->mFirstLinkIndex + i] == branch) {
                     break;
                 }
                 linkCount++;
@@ -131,7 +131,7 @@ void ProcessScriptWindowBranch(struct ScriptWindow *window) {
         return;
     }
     file = window->mMessages;
-    nextNode = file->mUnk_1c[node->mFirstLinkIndex + branch];
+    nextNode = file->mFlowLinks[node->mFirstLinkIndex + branch];
     if (nextNode != 0xffff) {
         window->mNode = GetFlowNode(file, nextNode);
         ResetScriptWindowText_inline(window);
@@ -143,7 +143,7 @@ void ProcessScriptWindowBranch(struct ScriptWindow *window) {
 void ProcessScriptWindowEvent(struct ScriptWindow *window) {
     struct FlowNode *node;
     s32 eventKind;
-    struct Unk020cb9f8 *file;
+    struct MessageFile *file;
     s32 nextNode;
 
     node = window->mNode;
@@ -164,7 +164,7 @@ void ProcessScriptWindowEvent(struct ScriptWindow *window) {
             break;
     }
     file = window->mMessages;
-    nextNode = file->mUnk_1c[node->mMessageIndex];
+    nextNode = file->mFlowLinks[node->mMessageIndex];
     if (nextNode != 0xffff) {
         window->mNode = GetFlowNode(file, nextNode);
         ResetScriptWindowText_inline(window);

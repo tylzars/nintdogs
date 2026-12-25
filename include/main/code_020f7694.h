@@ -5,7 +5,7 @@
 #include "code_02005e68.h"
 #include "code_020033f8.h"
 
-struct Unk020cb9f8;
+struct MessageFile;
 struct MessageFileSet;
 
 struct MessageFileSet {

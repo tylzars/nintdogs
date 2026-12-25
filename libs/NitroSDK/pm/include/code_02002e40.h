@@ -101,7 +101,7 @@ s32 MIi_CpuClearFast(s32 a0, void *a1, s32 a2);
 #include "sound_archive_open_and_lookup.h"
 
 struct RectTable;
-struct Unk020cb9f8;
+struct MessageFile;
 struct CellLayout;
 struct FlowNode;
 struct HeapGroupSize;
@@ -317,7 +317,7 @@ struct ScriptWindow {
     /* 020 */ s32 mStartNodeIndex;
     /* 024 */ s32 (*mUnk_24)();
     /* 028 */ u16 *(*mUnk_28)(u32, u32);
-    /* 02c */ struct Unk020cb9f8 *mMessages;
+    /* 02c */ struct MessageFile *mMessages;
     /* 030 */ struct FlowNode *mNode;
     /* 034 */ u16 mTextDepth;
     /* 036 */ u8 pad_36[0x2];
@@ -654,7 +654,7 @@ struct CellLayer {
     /* 22 */ u16 mImageCount;
     /* 24 */ struct BgImage mBgImage;
     /* 48 */ struct IconSlot mIcons[0x12];
-    /* 288 */ struct Unk020cb9f8 *mMessages[3];
+    /* 288 */ struct MessageFile *mMessages[3];
 };
 
 struct Console {

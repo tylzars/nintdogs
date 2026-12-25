@@ -28,7 +28,7 @@ s32 TryHurryScriptWindow(struct ScriptWindow *window) {
     return hurried;
 }
 
-void StartScriptWindow(struct ScriptWindow *window, struct Unk020cb9f8 *file, s32 groupId, s32 labelId) {
+void StartScriptWindow(struct ScriptWindow *window, struct MessageFile *file, s32 groupId, s32 labelId) {
     s32 node;
 
     node = FindFlowNodeIndex(file, groupId, labelId);

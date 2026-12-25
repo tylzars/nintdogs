@@ -93,7 +93,7 @@ void InitDogHotelTopScene(void) {
                       "/ht_shopUp_bg_04.NSCR");
     SetConsoleMessageFile(2, 1, 8);
     ResetTextBoxes();
-    text = GetMessageTextById(gMessageFiles->mUnk_04[8], 0x251d, 0);
+    text = GetMessageTextById(gMessageFiles->mMessages[8], 0x251d, 0);
     FindOrCreateObjTextBox(0, nceData, cellLayout, 8, 0);
     ClearTextBoxByKey(0, 8);
     PrintTextBox(0, labelLayout, 8, 0, text);

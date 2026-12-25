@@ -105,11 +105,11 @@ void UpdateMessageTestMain(struct MessageTestScene *scene) {
     u16 prevVariant;
     s32 prevVarResult;
     s32 nextVarId;
-    struct Unk020cb9f8 *texts;
+    struct MessageFile *texts;
     u16 nextVariant;
     s32 nextVarResult;
 
-    texts = gMessageFiles->mUnk_04[7];
+    texts = gMessageFiles->mMessages[7];
     if ((u16) (gKeyState.mPressed & 0x40) != 0) {
         nextId = scene->mMessageId;
         do {
@@ -398,11 +398,11 @@ void PickNpcMessageRecord(struct NpcMessage *message) {
 
 u16 *GetRecordClassText(void) {
     s32 recordClass;
-    struct Unk020cb9f8 *texts;
+    struct MessageFile *texts;
     u16 *text;
 
     recordClass = gRecordClass;
-    texts = gMessageFiles->mUnk_04[0];
+    texts = gMessageFiles->mMessages[0];
     text = NULL;
     switch (recordClass) {
         case 1:
@@ -435,12 +435,12 @@ u16 *GetNpcMessageTagText(s32 tagId, s32 tagIndex) {
     s16 i;
     s32 flags;
     void *dog;
-    struct Unk020cb9f8 *wordTexts;
+    struct MessageFile *wordTexts;
     s32 wordKind;
     void *breedDog;
     s32 recordIndex;
-    struct Unk020cb9f8 *recordTexts;
-    struct Unk020cb9f8 *nameTexts;
+    struct MessageFile *recordTexts;
+    struct MessageFile *nameTexts;
 
     text = NULL;
     info = gFieldSetup;
@@ -470,7 +470,7 @@ u16 *GetNpcMessageTagText(s32 tagId, s32 tagIndex) {
             break;
         case 0x30005:
             text = NULL;
-            wordTexts = gMessageFiles->mUnk_04[0];
+            wordTexts = gMessageFiles->mMessages[0];
             wordKind = GetDogSex(GetDogObject(info->mDogIndex));
             switch (wordKind) {
                 case 0:
@@ -495,7 +495,7 @@ u16 *GetNpcMessageTagText(s32 tagId, s32 tagIndex) {
             break;
         case 0x3000e:
             recordIndex = gRecordIndex;
-            recordTexts = gMessageFiles->mUnk_04[0];
+            recordTexts = gMessageFiles->mMessages[0];
             text = NULL;
             switch (recordIndex) {
                 case 0:
@@ -518,7 +518,7 @@ u16 *GetNpcMessageTagText(s32 tagId, s32 tagIndex) {
             break;
         case 0x30000:
             if (tagIndex == 1) {
-                nameTexts = gMessageFiles->mUnk_04[13];
+                nameTexts = gMessageFiles->mMessages[13];
                 text = GetMessageTextById(
                     nameTexts,
                     ((struct NpcDogEntry *) gNpcDogs)[GetWalkNpcEntry(gWalkData->mNpcRecordIndices[0])->mNpcDogIndex]

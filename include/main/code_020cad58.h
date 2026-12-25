@@ -8,7 +8,7 @@ struct TextCanvas;
 struct TextStack;
 struct MessageTag;
 struct TagResult;
-struct Unk020cb9f8;
+struct MessageFile;
 struct FlowNode;
 
 // starts a tag inside a message
@@ -51,4 +51,4 @@ s32 GetTaggedTextHeightEx(struct Font *font, u16 *text, s32 lineSpacing, u16 *(*
                           s32 skipBlankLines);
 u16 *ProcessMessageTag(struct TagResult *result, struct MessageTag *tag, s32 baseColor, s32 *color, s32 *capitalize,
                        u16 *(*getTagText)(s32, s32));
-struct FlowNode *GetFlowNode(struct Unk020cb9f8 *file, s32 index);
+struct FlowNode *GetFlowNode(struct MessageFile *file, s32 index);

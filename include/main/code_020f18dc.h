@@ -9,7 +9,7 @@
 struct SizedTextCanvas;
 struct LabelLayout;
 struct TextCanvas;
-struct Unk020cb9f8;
+struct MessageFile;
 struct TextBox;
 struct CellLayout;
 struct ObjTextBoxData;
@@ -20,7 +20,7 @@ struct Unk020f240cY {
 };
 
 void PrintTextBoxMessage(s32 layer, struct LabelLayout *labelLayout, s32 boxKey, s32 labelIndex,
-                         struct Unk020cb9f8 *messages, s32 messageId, s32 args, u16 *(*insertFunc)(s32, s32));
+                         struct MessageFile *messages, s32 messageId, s32 args, u16 *(*insertFunc)(s32, s32));
 void PrintTextBoxFixedPitch(s32 layer, struct LabelLayout *labelLayout, s32 boxKey, s32 labelIndex, void *text,
                             s32 pitch);
 void PrintTextBox(s32 layer, struct LabelLayout *labelLayout, s32 boxKey, s32 labelIndex, void *text);

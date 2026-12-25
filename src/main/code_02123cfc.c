@@ -40,9 +40,9 @@ const u8 gBestRecordsNameCellIds[4] = {12, 13, 14, 15};
 
 // Picks the message form for a count below, at or above the limit.
 static inline u16 *GetBestRecordsCountText(s32 count, s32 limit, s32 messageId) {
-    return count < limit    ? GetMessageTextById(gMessageFiles->mUnk_04[0], messageId, NULL)
-           : count == limit ? GetMessageTextById(gMessageFiles->mUnk_04[0], messageId, 1)
-                            : GetMessageTextById(gMessageFiles->mUnk_04[0], messageId, 2);
+    return count < limit    ? GetMessageTextById(gMessageFiles->mMessages[0], messageId, NULL)
+           : count == limit ? GetMessageTextById(gMessageFiles->mMessages[0], messageId, 1)
+                            : GetMessageTextById(gMessageFiles->mMessages[0], messageId, 2);
 }
 
 static inline void CopyBestRecordsText(u16 *out, u16 *text) {
@@ -87,9 +87,9 @@ void PrintBestRecords(struct BestRecordsScene *scene) {
         ClearTextBoxByKey(0, gBestRecordsScoreCellIds[row]);
         if (record->mDogBreed == 0xffff) {
             PrintTextBox(0, scene->mLabelLayout, gBestRecordsNameCellIds[row], gBestRecordsNameLabelIds[row],
-                         GetMessageTextById(gMessageFiles->mUnk_04[0], 0x586, NULL));
+                         GetMessageTextById(gMessageFiles->mMessages[0], 0x586, NULL));
             PrintTextBox(0, scene->mLabelLayout, gBestRecordsScoreCellIds[row], gBestRecordsScoreLabelIds[row],
-                         GetMessageTextById(gMessageFiles->mUnk_04[0], 0x587, NULL));
+                         GetMessageTextById(gMessageFiles->mMessages[0], 0x587, NULL));
             scene->mRowHasRecord[row] = FALSE;
         } else {
             pos = 0;
@@ -108,7 +108,7 @@ void PrintBestRecords(struct BestRecordsScene *scene) {
                     WriteBestRecordsDigits(text, pos, record->mScore, 0x20);
                     break;
                 case 1:
-                    CopyBestRecordsText(text, GetMessageTextById(gMessageFiles->mUnk_04[0], 0x589, NULL));
+                    CopyBestRecordsText(text, GetMessageTextById(gMessageFiles->mMessages[0], 0x589, NULL));
                     hundredths = record->mTime * 0x64 / 0x3c;
                     while (text[pos] != 0x30) {
                         pos++;

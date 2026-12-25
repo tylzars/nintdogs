@@ -83,7 +83,7 @@ void PrintTrainingPageText(void) {
     label = GetLayoutLabel(gTrainingBook->mUnk_c168, 0);
     CopyTrainingLabelPos(&labelX, &labelY, label);
     font = gFont;
-    text = GetMessageTextById(gMessageFiles->mUnk_04[10],
+    text = GetMessageTextById(gMessageFiles->mMessages[10],
                               gTrainingBook->mUnk_00 * 100 + 0x2af8 + gTrainingBook->mUnk_0c * 5, 0);
     DrawTaggedTextProportional(&printer, font, &canvas, labelX, labelY, label->mCharSpacing, label->mLineSpacing, text,
                                (u8) label->mColor, 0);
@@ -101,7 +101,7 @@ void PrintTrainingPageText(void) {
     CopyTrainingLabelPos(&labelX, &labelY, label);
     labelY.mBlockAlign = 0;
     labelY.mLineAlign = 0;
-    text = GetMessageTextById(gMessageFiles->mUnk_04[10],
+    text = GetMessageTextById(gMessageFiles->mMessages[10],
                               gTrainingBook->mUnk_00 * 100 + 0x2af8 + gTrainingBook->mUnk_0c * 5, 1);
     CenterTrainingLabel(&labelY, GetTextHeight(gFont, text, label->mLineSpacing));
     DrawTaggedTextProportional(&printer, gFont, &canvas, labelX, labelY, label->mCharSpacing, label->mLineSpacing, text,

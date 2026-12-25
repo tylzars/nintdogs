@@ -313,7 +313,7 @@ void PrintDogSelectText(void) {
     void *dogName;
     struct FieldModeWork *record;
     struct DogSelectArgs *args;
-    struct Unk020cb9f8 *messages;
+    struct MessageFile *messages;
     s32 messageIndex;
     s32 kind;
     s32 messageSlot;
@@ -335,7 +335,7 @@ void PrintDogSelectText(void) {
             SetDogColumnVisible(i, FALSE);
         }
     }
-    messages = gMessageFiles->mUnk_04[0];
+    messages = gMessageFiles->mMessages[0];
     record = gFieldWork->mModeWork;
     messageIndex = 0;
     if (record->mKind != 7) {

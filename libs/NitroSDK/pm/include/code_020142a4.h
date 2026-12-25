@@ -172,7 +172,7 @@ struct Unk02073888B;
 struct LabelLayout;
 struct LayoutLabel;
 struct Console;
-struct Unk020cb9f8;
+struct MessageFile;
 struct SceneHandlers;
 struct IconSlot;
 struct CellLayer;

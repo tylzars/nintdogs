@@ -6,8 +6,8 @@
 #include "main/code_020cbf5c.h"
 #include "main/code_020cbdac.h"
 
-struct FlowNode *GetFlowNode(struct Unk020cb9f8 *file, s32 index) {
-    return &file->mUnk_18[index];
+struct FlowNode *GetFlowNode(struct MessageFile *file, s32 index) {
+    return &file->mFlowNodes[index];
 }
 
 u16 *ProcessMessageTag(struct TagResult *result, struct MessageTag *tag, s32 baseColor, s32 *color, s32 *capitalize,

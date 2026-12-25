@@ -23,16 +23,16 @@
 #define MESSAGE_SECTION_FLI1 0x31494c46
 s32 ClearMessageFiles(void) {
     s32 index;
-    struct Unk020cb9f8 *empty;
-    struct Unk02159e30B *set;
+    struct MessageFile *empty;
+    struct MessageFiles *set;
     s32 next;
 
     index = 0;
     empty = NULL;
     while (index < 0xe) {
         set = gMessageFiles;
-        if ((set->mUnk_00 & (1 << index)) == 0) {
-            set->mUnk_04[index] = empty;
+        if ((set->mKeptMask & (1 << index)) == 0) {
+            set->mMessages[index] = empty;
         }
         next = index + 1 << 0x10;
         index = next >> 0x10;
@@ -47,68 +47,68 @@ static inline void *AddByteOffset(u8 *base, s32 offset) {
 void LocateMessageSections(void *outFile, void *fileData) {
     u32 i;
     u8 *section;
-    struct Unk020cb9f8 *file;
+    struct MessageFile *file;
     struct MessageFileHeader *v4;
 
     v4 = fileData;
     file = outFile;
     i = 0;
-    file->mUnk_00 = NULL;
-    file->mUnk_04 = NULL;
-    file->mUnk_08 = NULL;
-    file->mUnk_0c = NULL;
-    file->mUnk_10 = NULL;
-    file->mUnk_14 = NULL;
-    file->mUnk_18 = NULL;
-    file->mUnk_1c = NULL;
+    file->mInfSection = NULL;
+    file->mTextOffsets = NULL;
+    file->mTextData = NULL;
+    file->mIdSection = NULL;
+    file->mIds = NULL;
+    file->mFlowSection = NULL;
+    file->mFlowNodes = NULL;
+    file->mFlowLinks = NULL;
     file->mUnk_20 = 0;
-    file->mUnk_24 = NULL;
-    file->mUnk_28 = NULL;
+    file->mLabelSection = NULL;
+    file->mLabels = NULL;
     section = fileData;
     section += 0x20;
     for (; i < v4->mSectionCount; i++) {
         switch (*(u32 *) section) {
             case MESSAGE_SECTION_INF1:
-                file->mUnk_00 = section;
-                file->mUnk_04 = AddByteOffset(section, 0x10);
+                file->mInfSection = section;
+                file->mTextOffsets = AddByteOffset(section, 0x10);
                 break;
             case MESSAGE_SECTION_DAT1:
-                file->mUnk_08 = section + 8;
+                file->mTextData = section + 8;
                 break;
             case MESSAGE_SECTION_MID1:
-                file->mUnk_0c = AddByteOffset(section, 0);
-                file->mUnk_10 = AddByteOffset(section, 0x10);
+                file->mIdSection = AddByteOffset(section, 0);
+                file->mIds = AddByteOffset(section, 0x10);
                 break;
             case MESSAGE_SECTION_FLW1:
-                file->mUnk_14 = section;
-                file->mUnk_18 = AddByteOffset(section, 0x10);
-                file->mUnk_1c = (void *) (file->mUnk_18 + *(u16 *) (file->mUnk_14 + 8));
+                file->mFlowSection = section;
+                file->mFlowNodes = AddByteOffset(section, 0x10);
+                file->mFlowLinks = (void *) (file->mFlowNodes + *(u16 *) (file->mFlowSection + 8));
                 break;
             case MESSAGE_SECTION_FLI1:
-                file->mUnk_24 = AddByteOffset(section, 0);
-                file->mUnk_28 = AddByteOffset(section, 0x10);
+                file->mLabelSection = AddByteOffset(section, 0);
+                file->mLabels = AddByteOffset(section, 0x10);
                 break;
         }
         section += *(u32 *) (section + 4);
     }
 }
 
-u16 *GetMessageText(struct Unk020cb9f8 *file, s32 index) {
-    return (u16 *) (file->mUnk_08 + file->mUnk_04[index & 0xffff]);
+u16 *GetMessageText(struct MessageFile *file, s32 index) {
+    return (u16 *) (file->mTextData + file->mTextOffsets[index & 0xffff]);
 }
 
-u16 *GetMessageTextById(struct Unk020cb9f8 *file, s32 messageId, s32 variant) {
-    return (u16 *) (file->mUnk_08 + file->mUnk_04[FindMessageIndex(file, messageId, variant) & 0xffff]);
+u16 *GetMessageTextById(struct MessageFile *file, s32 messageId, s32 variant) {
+    return (u16 *) (file->mTextData + file->mTextOffsets[FindMessageIndex(file, messageId, variant) & 0xffff]);
 }
 
-static inline u16 *GetCopySourceText(struct Unk020cb9f8 *file, s32 messageId, s32 variant) {
+static inline u16 *GetCopySourceText(struct MessageFile *file, s32 messageId, s32 variant) {
     s32 index;
 
     index = FindMessageIndex(file, messageId, variant) & 0xffff;
-    return (u16 *) (file->mUnk_08 + file->mUnk_04[index]);
+    return (u16 *) (file->mTextData + file->mTextOffsets[index]);
 }
 
-void CopyMessageTextEx(struct Unk020cb9f8 *file, s32 messageId, s32 variant, void *buffer, u32 size, s32 maxChars) {
+void CopyMessageTextEx(struct MessageFile *file, s32 messageId, s32 variant, void *buffer, u32 size, s32 maxChars) {
     u16 *dest;
     u16 *source;
     u32 i;
@@ -132,11 +132,11 @@ void CopyMessageTextEx(struct Unk020cb9f8 *file, s32 messageId, s32 variant, voi
     }
 }
 
-void CopyMessageText(struct Unk020cb9f8 *file, s32 messageId, s32 variant, void *buffer, s32 size) {
+void CopyMessageText(struct MessageFile *file, s32 messageId, s32 variant, void *buffer, s32 size) {
     CopyMessageTextEx(file, messageId, variant, buffer, size, -1);
 }
 
-s32 FindMessageIndex(struct Unk020cb9f8 *file, s32 messageId, s32 variant) {
+s32 FindMessageIndex(struct MessageFile *file, s32 messageId, s32 variant) {
     s32 found;
     u32 entry;
     u32 i;
@@ -144,9 +144,9 @@ s32 FindMessageIndex(struct Unk020cb9f8 *file, s32 messageId, s32 variant) {
     s32 entryVariant;
 
     found = -1;
-    for (i = 0; i < file->mUnk_0c->mUnk_08; i++) {
-        entry = file->mUnk_10[i];
-        switch (file->mUnk_0c->mUnk_0b) {
+    for (i = 0; i < file->mIdSection->mIdCount; i++) {
+        entry = file->mIds[i];
+        switch (file->mIdSection->mVariantByteCount) {
             case 1:
                 entryId = entry >> 8;
                 entryVariant = entry & 0xff;
@@ -164,20 +164,20 @@ s32 FindMessageIndex(struct Unk020cb9f8 *file, s32 messageId, s32 variant) {
     return found;
 }
 
-s32 FindFlowNodeIndex(struct Unk020cb9f8 *file, s32 groupId, s32 labelId) {
-    struct Unk020cba04B *label;
+s32 FindFlowNodeIndex(struct MessageFile *file, s32 groupId, s32 labelId) {
+    struct FlowLabel *label;
     s32 key;
     s32 node;
     u32 i;
     u32 count;
 
-    count = file->mUnk_24->mUnk_08;
+    count = file->mLabelSection->mLabelCount;
     key = (-0x10000 & (groupId << 0x10)) | (labelId & 0xffff);
     node = -1;
     for (i = 0; i < count; i++) {
-        label = &file->mUnk_28[i];
-        if (label->mUnk_00 == key) {
-            node = label->mUnk_04;
+        label = &file->mLabels[i];
+        if (label->mKey == key) {
+            node = label->mNodeIndex;
             break;
         }
     }

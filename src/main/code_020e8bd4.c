@@ -311,7 +311,7 @@ u16 *GetWalkMeetMessageInsert(s32 tag, s32 variant) {
     s16 i;
     struct FieldDogSlot *slotAddress;
     s32 flags;
-    struct Unk020cb9f8 *messageFile;
+    struct MessageFile *messageFile;
     void *dog;
 
     text = NULL;
@@ -339,7 +339,7 @@ u16 *GetWalkMeetMessageInsert(s32 tag, s32 variant) {
             text = GetDogSaveData(dog)->mName;
         }
     } else if (variant == 1) {
-        messageFile = gMessageFiles->mUnk_04[13];
+        messageFile = gMessageFiles->mMessages[13];
         text = GetMessageTextById(
             messageFile,
             ((struct NpcDogEntry *) gNpcDogs)[GetWalkNpcEntry(gWalkData->mNpcRecordIndices[0])->mNpcDogIndex]

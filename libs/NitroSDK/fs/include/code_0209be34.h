@@ -6,12 +6,12 @@ struct CellLayout;
 struct ShopDetailScene;
 struct BgFileNames;
 struct ShopDetailFileNames;
-struct Unk0213d2e0;
-struct Unk020cb9f8;
-struct Unk020cba04;
-struct Unk020cba04B;
-struct Unk020cba74;
-struct Unk02159e30B;
+struct ShopDogMessageIds;
+struct MessageFile;
+struct FlowLabelSection;
+struct FlowLabel;
+struct MessageIdSection;
+struct MessageFiles;
 
 struct BgFileNames {
     /* 0 */ char *mNclrName;
@@ -30,48 +30,48 @@ struct ShopDetailFileNames {
     /* 1c */ char *mBgNscrName;
 };
 
-struct Unk0213d2e0 {
-    /* 00 */ u16 mUnk_00[5][2];
+struct ShopDogMessageIds {
+    /* 00 */ u16 mMessageIds[5][2];
 };
 
 struct FlowNode;
 struct SceneHandlers;
 
-struct Unk020cb9f8 {
-    /* 00 */ u8 *mUnk_00;
-    /* 04 */ s32 *mUnk_04;
-    /* 08 */ u8 *mUnk_08;
-    /* 0c */ struct Unk020cba74 *mUnk_0c;
-    /* 10 */ s32 *mUnk_10;
-    /* 14 */ u8 *mUnk_14;
-    /* 18 */ struct FlowNode *mUnk_18;
-    /* 1c */ u16 *mUnk_1c;
+struct MessageFile {
+    /* 00 */ u8 *mInfSection;
+    /* 04 */ s32 *mTextOffsets;
+    /* 08 */ u8 *mTextData;
+    /* 0c */ struct MessageIdSection *mIdSection;
+    /* 10 */ s32 *mIds;
+    /* 14 */ u8 *mFlowSection;
+    /* 18 */ struct FlowNode *mFlowNodes;
+    /* 1c */ u16 *mFlowLinks;
     /* 20 */ s32 mUnk_20;
-    /* 24 */ struct Unk020cba04 *mUnk_24;
-    /* 28 */ struct Unk020cba04B *mUnk_28;
+    /* 24 */ struct FlowLabelSection *mLabelSection;
+    /* 28 */ struct FlowLabel *mLabels;
 };
 
-struct Unk020cba04 {
+struct FlowLabelSection {
     /* 0 */ u8 pad_00[0x8];
-    /* 8 */ u16 mUnk_08;
+    /* 8 */ u16 mLabelCount;
 };
 
-struct Unk020cba04B {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ u16 mUnk_04;
+struct FlowLabel {
+    /* 0 */ s32 mKey;
+    /* 4 */ u16 mNodeIndex;
     /* 6 */ u8 pad_06[0x2];
 };
 
-struct Unk020cba74 {
+struct MessageIdSection {
     /* 0 */ u8 pad_00[0x8];
-    /* 8 */ u16 mUnk_08;
+    /* 8 */ u16 mIdCount;
     /* a */ u8 pad_0a[0x1];
-    /* b */ u8 mUnk_0b;
+    /* b */ u8 mVariantByteCount;
 };
 
-struct Unk02159e30B {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ struct Unk020cb9f8 *mUnk_04[14];
+struct MessageFiles {
+    /* 00 */ s32 mKeptMask;
+    /* 04 */ struct MessageFile *mMessages[14];
 };
 
 extern const struct BgFileNames gShopUpBokasiBg00Names;
@@ -87,7 +87,7 @@ extern const struct BgFileNames gReformUpBg06Names;
 extern const struct BgFileNames gReformUpBg07Names;
 extern const struct BgFileNames gReformUpBg08Names;
 extern const struct ShopDetailFileNames gShopDetailFileNames[];
-extern struct Unk02159e30B *gMessageFiles;
+extern struct MessageFiles *gMessageFiles;
 extern struct SceneHandlers gShopDetailSceneHandlers;
 
 void SetupShopDetailSceneMain(struct ShopDetailScene *scene);
@@ -107,12 +107,12 @@ void UpdateShopDetailQuantity(struct ShopDetailScene *scene);
 
 #include "code_02085d14.h"
 
-struct Unk0209cfb4Y;
+struct ShopTextBoxEntry;
 
-struct Unk0209cfb4Y {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ s32 mUnk_04;
+struct ShopTextBoxEntry {
+    /* 0 */ u16 mCell;
+    /* 2 */ u16 mLabel;
+    /* 4 */ s32 mBoxIndex;
 };
 
 void UpdateShopDetailButtons(struct ShopDetailScene *scene);

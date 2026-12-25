@@ -81,7 +81,7 @@ u16 *GetNetItemMessageInsert(s32 tag, s32 a1) {
             break;
         case 0x30006:
             console = gConsole;
-            text = GetMessageTextById(gMessageFiles->mUnk_04[3],
+            text = GetMessageTextById(gMessageFiles->mMessages[3],
                                       FindItem(console->mItemKind, console->mItemId)->mMessageId, 0);
             break;
     }

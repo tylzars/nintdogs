@@ -79,7 +79,7 @@ BOOL PrintMessageWindow(struct MessageWindow *window) {
     if (fileIndex == 0xffff) {
         return noRequest;
     }
-    window->mMessages = gMessageFiles->mUnk_04[fileIndex];
+    window->mMessages = gMessageFiles->mMessages[fileIndex];
     text = GetMessageTextById(window->mMessages, window->mMessageId, window->mMessageVariant);
     canvas = window->mTextCanvas;
     fill = 0xffff;

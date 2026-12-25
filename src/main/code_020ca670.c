@@ -52,17 +52,18 @@ u16 *DrawTaggedTextWrapper(struct TagResult *result, struct Font *font, struct T
 
 // Returns the breed's name from the message data
 u16 *GetBreedName(s32 breed) {
-    struct Unk020cb9f8 *messages;
+    struct MessageFile *messages;
 
-    messages = gMessageFiles->mUnk_04[0];
-    return (u16 *) (messages->mUnk_08 + messages->mUnk_04[FindMessageIndex(messages, breed + 0x514, NULL) & 0xffff]);
+    messages = gMessageFiles->mMessages[0];
+    return (u16 *) (messages->mTextData +
+                    messages->mTextOffsets[FindMessageIndex(messages, breed + 0x514, NULL) & 0xffff]);
 }
 
 // Returns the word for a dog's sex in the given form
 u16 *GetDogSexWord(s32 sex, u32 form) {
     s32 sexIndex;
     s32 variant;
-    struct Unk020cb9f8 *messages;
+    struct MessageFile *messages;
 
     sexIndex = 0;
     variant = NULL;
@@ -72,9 +73,9 @@ u16 *GetDogSexWord(s32 sex, u32 form) {
     if (form <= 2) {
         variant = form;
     }
-    messages = gMessageFiles->mUnk_04[0];
-    return (u16 *) (messages->mUnk_08 +
-                    messages->mUnk_04[FindMessageIndex(messages, sexIndex + 0x546, variant) & 0xffff]);
+    messages = gMessageFiles->mMessages[0];
+    return (u16 *) (messages->mTextData +
+                    messages->mTextOffsets[FindMessageIndex(messages, sexIndex + 0x546, variant) & 0xffff]);
 }
 
 // TRUE when the text starts with a space and holds only spaces

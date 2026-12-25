@@ -7,7 +7,7 @@
 
 struct OamBuffer;
 struct Unk02073888B;
-struct Unk020cb9f8;
+struct MessageFile;
 struct SlidingCell;
 struct Console;
 struct SceneHandlers;
