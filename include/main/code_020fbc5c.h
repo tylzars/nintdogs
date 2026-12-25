@@ -10,7 +10,7 @@ struct Unk020fbde0;
 struct CellState;
 struct Unk020fbcb0;
 struct Unk020fbca0;
-extern struct Unk02144f7cB data_021450cc;
+extern struct PanelHandlers data_021450cc;
 
 void func_020fc27c(s32 a0, s32 a1, s32 a2, s32 a3);
 s32 func_020fc0ec(Unk02085d14 *a0, struct Unk02006cb4 *a1, LayoutAxis a2, LayoutAxis a3, s32 a4, s32 a5, s32 a6,

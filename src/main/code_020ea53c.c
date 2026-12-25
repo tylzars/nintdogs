@@ -130,7 +130,7 @@ void func_020eae70(struct Unk0203b934_108 *a0) {
             func_020eb0d8(a0);
             return;
         case 4:
-            if (data_02159e64->mUnk_6c != 0) {
+            if (gMessageWindow->mState != 0) {
                 return;
             }
             if (func_020deb98(a0) == 0) {
@@ -282,7 +282,7 @@ void func_020eaac4(struct Unk0203b934_108 *a0) {
             func_020d2c64(2, 0xc1d, 0, func_020eac04, 0);
             return;
         case 1:
-            if (data_02159e64->mUnk_a4 == 0) {
+            if (gMessageWindow->mIsClosed == 0) {
                 return;
             }
             func_020decd0(a0, 0x16);
@@ -359,7 +359,7 @@ void func_020ea908(struct Unk0203b934_108 *a0) {
             func_020dec84(a0);
             return;
         case 1:
-            if (data_02159e64->mUnk_a4 == 0) {
+            if (gMessageWindow->mIsClosed == 0) {
                 return;
             }
             func_020decd0(a0, 0x16);
@@ -381,7 +381,7 @@ void func_020ea908(struct Unk0203b934_108 *a0) {
 
 void func_020ea6dc(struct Unk0203b934_108 *a0) {
     s32 v1;
-    struct Unk0209d90cW *v2;
+    struct MessageWindow *v2;
     s32 v3;
     void *v4;
     struct Unk020cf098 *v5;
@@ -396,11 +396,11 @@ void func_020ea6dc(struct Unk0203b934_108 *a0) {
         default:
             return;
         case 0:
-            v2 = data_02159e64;
-            if (v2->mUnk_a4 == 0) {
+            v2 = gMessageWindow;
+            if (v2->mIsClosed == 0) {
                 return;
             }
-            v3 = v2->mUnk_9a;
+            v3 = v2->mChoice;
             switch (v3) {
                 default:
                     return;
@@ -428,7 +428,7 @@ void func_020ea6dc(struct Unk0203b934_108 *a0) {
             }
             break;
         case 1:
-            if (data_02159e64->mUnk_6c != 2) {
+            if (gMessageWindow->mState != 2) {
                 return;
             }
             v8 = a0->mUnk_112;
@@ -488,7 +488,7 @@ void func_020ea53c(struct Unk0203b934_108 *a0) {
             func_020dec84(a0);
             return;
         case 1:
-            if (data_02159e64->mUnk_a4 == 0) {
+            if (gMessageWindow->mIsClosed == 0) {
                 return;
             }
             if (data_02159e7c->mUnk_00 != 0x11) {

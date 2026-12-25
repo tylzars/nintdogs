@@ -35,9 +35,9 @@ char data_02143d34[] = "/ht_txt_system_04.NSCR";
 char data_02143d4c[] = "/ht_txt_system_01_02.NSCR";
 char data_02143d68[] = "/ht_txt_system_05_07.NSCR";
 
-struct Unk0209d90cW *data_02159e64;
+struct MessageWindow *gMessageWindow;
 
-void func_020d4cd8(struct Unk0209d90cW *a0) {
+void func_020d4cd8(struct MessageWindow *a0) {
     if ((a0->mUnk_78 & 1) != 0) {
         reg_GX_DISPCNT = reg_GX_DISPCNT & ~0xe000;
         reg_G2_BG3OFS = 0x1ff0000 & (a0->mUnk_92 << 0x10);
@@ -63,7 +63,7 @@ static inline u32 func_020d4b70_inline(u32 a0, u32 a1, s32 a2) {
     return v1;
 }
 
-void func_020d4b70(struct Unk0209d90cW *a0) {
+void func_020d4b70(struct MessageWindow *a0) {
     if ((a0->mUnk_78 & 1) != 0) {
         reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0xe000) | 0x2000;
         reg_G2_WININ = func_020d4b70_inline(reg_G2_WININ, 0x1f, 1);
@@ -87,7 +87,7 @@ void func_020d4b70(struct Unk0209d90cW *a0) {
     G2x_ChangeBlendBrightness_(&reg_G2S_DB_BLDCNT, a0->mUnk_90);
 }
 
-void func_020d4a88(struct Unk0209d90cW *a0) {
+void func_020d4a88(struct MessageWindow *a0) {
     s32 v1;
     s32 v2;
 
@@ -110,7 +110,7 @@ void func_020d4a88(struct Unk0209d90cW *a0) {
     G2x_ChangeBlendBrightness_(&reg_G2S_DB_BLDCNT, a0->mUnk_90);
 }
 
-void func_020d49c8(struct Unk0209d90cW *a0) {
+void func_020d49c8(struct MessageWindow *a0) {
     if ((a0->mUnk_78 & 1) != 0) {
         reg_GX_DISPCNT = reg_GX_DISPCNT & ~0x800;
         reg_GX_DISPCNT = reg_GX_DISPCNT & ~0xe000;
@@ -137,7 +137,7 @@ void func_020d467c(void *a0) {
     s32 v24;
     struct Unk02007344 *v23;
     struct Unk02007344 *v21;
-    struct Unk0209d90cW *v1;
+    struct MessageWindow *v1;
     s32 v19;
     s16 v18;
     s32 v20;
@@ -216,31 +216,31 @@ void func_020d467c(void *a0) {
     b8 = v24 | ((v24 << 0xc) | (v24 << 8) | (v24 << 4));
     MIi_CpuClear16(b8, v23->mUnk_00.mUnk_00, v23->mUnk_10);
     v1->mUnk_68 = v23;
-    v1->mUnk_6c = 0;
+    v1->mState = 0;
     v1->mUnk_6e = 0;
     v1->mUnk_70 = 0;
     v1->mUnk_72 = 0;
     v1->mUnk_74 = 0;
     v1->mUnk_76 = 0;
     v1->mUnk_78 = 0;
-    v1->mUnk_7a = 0xffff;
-    v1->mUnk_7c = -1;
+    v1->mFileIndex = 0xffff;
+    v1->mMessageId = -1;
     v1->mUnk_80 = -1;
     v1->mUnk_84 = 0;
-    v1->mUnk_88 = 0;
+    v1->mMessages = 0;
     v1->mUnk_8c = 0;
     v1->mUnk_90 = 0;
     v1->mUnk_92 = 0;
     v1->mUnk_94 = -1;
     v1->mUnk_96 = -1;
     v1->mUnk_98 = 0;
-    v1->mUnk_9a = -1;
+    v1->mChoice = -1;
     v1->mUnk_9c = -1;
     v1->mUnk_a0 = 0;
-    v1->mUnk_a4 = 0;
+    v1->mIsClosed = 0;
     v1->mUnk_a8 = 0;
     v1->mUnk_ac = 0;
-    data_02159e64 = v1;
+    gMessageWindow = v1;
 }
 
 void func_020d4660(struct Unk02005e08 *a0) {
@@ -254,15 +254,15 @@ void func_020d45fc(struct Unk0200562c *a0) {
 }
 
 void func_020d44f4(void) {
-    data_02159e64->mUnk_6c = 0;
-    data_02159e64->mUnk_7a = 0xffff;
-    GX_LoadBGPltt(data_02159e64->mUnk_1c, 0x1c0, 0x40);
-    GXS_LoadBGPltt(data_02159e64->mUnk_1c, 0x1c0, 0x40);
-    GX_LoadBG3Char(data_02159e64->mUnk_00->mUnk_14, 0x1800, 0x800);
-    GXS_LoadBG0Char(data_02159e64->mUnk_00->mUnk_14, 0x1800, 0x800);
-    GX_LoadBG3Scr(data_02159e64->mUnk_04->mUnk_0c, 0, 0x800);
-    GXS_LoadBG0Scr(data_02159e64->mUnk_04->mUnk_0c, 0, 0x800);
+    gMessageWindow->mState = 0;
+    gMessageWindow->mFileIndex = 0xffff;
+    GX_LoadBGPltt(gMessageWindow->mUnk_1c, 0x1c0, 0x40);
+    GXS_LoadBGPltt(gMessageWindow->mUnk_1c, 0x1c0, 0x40);
+    GX_LoadBG3Char(gMessageWindow->mUnk_00->mUnk_14, 0x1800, 0x800);
+    GXS_LoadBG0Char(gMessageWindow->mUnk_00->mUnk_14, 0x1800, 0x800);
+    GX_LoadBG3Scr(gMessageWindow->mUnk_04->mUnk_0c, 0, 0x800);
+    GXS_LoadBG0Scr(gMessageWindow->mUnk_04->mUnk_0c, 0, 0x800);
     reg_GX_DISPCNT = reg_GX_DISPCNT & ~0x800;
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0x100;
-    data_02159e64->mUnk_a8 = 1;
+    gMessageWindow->mUnk_a8 = 1;
 }

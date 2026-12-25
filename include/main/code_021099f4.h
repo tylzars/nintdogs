@@ -23,7 +23,7 @@ struct NumberDisplay;
 struct CellSlide;
 struct Unk0210a3d0;
 struct SceneHandlers;
-struct Unk02144f7cB;
+struct PanelHandlers;
 
 struct Unk02109b68 {
     /* 00 */ s32 mUnk_00;

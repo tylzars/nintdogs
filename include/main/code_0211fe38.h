@@ -31,7 +31,7 @@ struct Unk0211ffc0Y {
     /* 0070 */ s8 mUnk_70;
     /* 0071 */ u8 pad_71[0x3];
     /* 0074 */ struct Unk020d21e4 mUnk_74;
-    /* 00d0 */ struct Unk02123cfc_108 mUnk_d0[8];
+    /* 00d0 */ struct DogIconImages mUnk_d0[8];
     /* 0130 */ u8 pad_130[0x1b70];
     /* 1ca0 */ s32 mSavedChoice;
 };

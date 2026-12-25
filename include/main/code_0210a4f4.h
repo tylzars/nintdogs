@@ -18,7 +18,7 @@ struct Unk0210b1a4;
 struct Unk0210b284;
 struct Unk0210b39c;
 struct SceneHandlers;
-struct Unk02144f7cB;
+struct PanelHandlers;
 
 struct Unk0210a860 {
     /* 0 */ struct Unk0210ac00 mUnk_00;
@@ -55,7 +55,7 @@ extern struct SceneHandlers data_02147964;
 extern s32 data_0214795c;
 extern s32 data_0215a030;
 extern s32 data_0215a034;
-extern struct Unk02144f7cB data_02147998;
+extern struct PanelHandlers data_02147998;
 
 u16 *func_0210a7a4(void);
 void func_0210a860(struct Unk0210a860 *a0);

@@ -7,7 +7,7 @@
 #include "code_020033f8.h"
 
 struct Unk0209ea14Y;
-struct Unk0209ef38;
+struct DogColorSelectScene;
 struct Unk020fd6e4;
 struct Unk020fd6e4B;
 struct Unk020fdfd4;
@@ -32,15 +32,15 @@ struct Unk020fdfd4 {
     /* 0 */ u8 pad_00[0x1];
 };
 
-extern struct SceneHandlers data_0213de78;
+extern struct SceneHandlers gDogColorSelectSceneHandlers;
 
-struct Unk02102d24W *func_0209ea14(s32 a0, s32 a1);
-void func_0209edb0(void);
-void func_0209ee40(void);
-void func_0209ee7c(void);
-void func_0209eec0(struct Unk0209ef38 *a0);
-void func_0209ef30(void);
-void func_0209ef34(void);
+struct Unk02102d24W *DrawShopRow(s32 slot, s32 itemIndex);
+void UpdateDogColorSelectSceneLeave(void);
+void SetupDogColorSelectSceneLeave(void);
+void UpdateDogColorSelectSceneEnter(void);
+void SetupDogColorSelectSceneEnter(struct DogColorSelectScene *scene);
+void NopDogColorSelectSceneAfterTransfer(void);
+void NopDogColorSelectSceneBeforeTransfer(void);
 
 #include "code_02085d14.h"
 #include "screen_data_unpack.h"
@@ -48,27 +48,27 @@ void func_0209ef34(void);
 struct Unk0209f304T;
 struct Unk0209f304V;
 struct Unk0209f304Z;
-struct Unk0209f75c;
+struct RecycleGroupScene;
 struct Unk0209f75cB;
 struct Unk0214cf5cB;
 struct SceneHandlers;
 
 struct Unk0209f304Z {
     /* 0 */ s32 pad_00[2];
-    /* 8 */ s16 mUnk_08;
-    /* a */ s16 mUnk_0a;
+    /* 8 */ s16 mItemKind;
+    /* a */ s16 mItemId;
 };
 
-struct Unk0209ef38 {
-    /* 0000 */ s32 mUnk_00;
-    /* 0004 */ s32 mUnk_04;
+struct DogColorSelectScene {
+    /* 0000 */ s32 mStateFrames;
+    /* 0004 */ s32 mState;
     /* 0008 */ u8 pad_0008[0x1c10];
-    /* 1c18 */ s16 mUnk_1c18;
-    /* 1c1a */ s16 mUnk_1c1a;
+    /* 1c18 */ s16 mTouchX;
+    /* 1c1a */ s16 mTouchY;
     /* 1c1c */ u8 pad_1c1c[0xa4];
-    /* 1cc0 */ struct Unk0209f304Z mUnk_1cc0;
+    /* 1cc0 */ struct Unk0209f304Z mShopParams;
     /* 1ccc */ u8 pad_1ccc[0x1c];
-    /* 1ce8 */ s16 mUnk_1ce8;
+    /* 1ce8 */ s16 mDogIndex;
 };
 
 struct Unk0209f304T {
@@ -84,25 +84,25 @@ struct Unk0209f304V {
 
 struct Unk0209f75cB {
     /* 00 */ u8 pad_00[0x18];
-    /* 18 */ s32 mUnk_18;
+    /* 18 */ s32 mExitRequested;
 };
 
-struct Unk0209f75c {
-    /* 0000 */ s32 mUnk_00;
-    /* 0004 */ s32 mUnk_04;
-    /* 0008 */ s32 mUnk_08;
-    /* 000c */ u16 mUnk_0c;
+struct RecycleGroupScene {
+    /* 0000 */ s32 mStateFrames;
+    /* 0004 */ s32 mState;
+    /* 0008 */ s32 mItemGroup;
+    /* 000c */ u16 mPressCell;
     /* 000e */ u8 pad_000e[0x1c0a];
-    /* 1c18 */ s16 mUnk_1c18;
-    /* 1c1a */ s16 mUnk_1c1a;
+    /* 1c18 */ s16 mTouchX;
+    /* 1c1a */ s16 mTouchY;
     /* 1c1c */ u8 pad_1c1c[0xa4];
-    /* 1cc0 */ struct Unk0209f75cB mUnk_1cc0;
-    /* 1cdc */ s32 mUnk_1cdc;
+    /* 1cc0 */ struct Unk0209f75cB mShopParams;
+    /* 1cdc */ s32 mGreetingShown;
 };
 
-extern s16 data_0213de68[];
+extern s16 gDogColorSelectPressCellX[];
 
-void func_0209ef38(struct Unk0209ef38 *a0);
-void func_0209f2e0(struct Unk0209ef38 *a0);
-void func_0209f300(void);
-void func_0209f304(struct Unk0209ef38 *a0);
+void UpdateDogColorSelectSceneMain(struct DogColorSelectScene *scene);
+void SetupDogColorSelectSceneMain(struct DogColorSelectScene *scene);
+void NopUpdateDogColorSelectScene(void);
+void InitDogColorSelectScene(struct DogColorSelectScene *scene);

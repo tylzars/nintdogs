@@ -8,7 +8,7 @@
 #include "code_0209b160.h"
 
 struct DsJudgeScreen;
-extern struct Unk02144f7cB gDsJudgeHandlers;
+extern struct PanelHandlers gDsJudgeHandlers;
 
 void InitDsJudge(struct DsJudgeScreen *screen);
 void AdvanceDsJudge(struct DsJudgeScreen *screen);

@@ -9,11 +9,11 @@
 #include "code_02005e68.h"
 #include "code_020033f8.h"
 
-struct Unk0209ba74;
-void func_0209ba74(struct Unk0209ba74 *a0);
-void func_0209ba70(void);
-void func_0209ba6c(void);
-void func_0209b9fc(struct Unk0209ba74 *a0);
-void func_0209b9b8(void);
-void func_0209b97c(void);
-void func_0209b8b4(struct Unk0209ba74 *a0);
+struct ShopDetailScene;
+void UpdateShopDetailSceneMain(struct ShopDetailScene *scene);
+void NopShopDetailSceneBeforeTransfer(void);
+void NopShopDetailSceneAfterTransfer(void);
+void SetupShopDetailSceneEnter(struct ShopDetailScene *scene);
+void UpdateShopDetailSceneEnter(void);
+void SetupShopDetailSceneLeave(void);
+void UpdateShopDetailSceneLeave(struct ShopDetailScene *scene);

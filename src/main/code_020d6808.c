@@ -953,7 +953,7 @@ s32 func_020d6808(void *a0) {
     func_020dba70();
     func_020e3018();
     if ((data_02159e88->mUnk_04 & 1) != 0) {
-        data_02159e64->mUnk_a8 = 0;
+        gMessageWindow->mUnk_a8 = 0;
     } else {
         func_020d44f4();
     }

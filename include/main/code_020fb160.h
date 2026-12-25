@@ -5,7 +5,7 @@
 #include "code_0209b160.h"
 
 struct Unk020fb42c;
-extern struct Unk02144f7cB data_02144fb4;
+extern struct PanelHandlers data_02144fb4;
 
 void func_020fb42c(struct Unk020fb42c *a0);
 void func_020fb428(void);

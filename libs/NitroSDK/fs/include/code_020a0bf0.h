@@ -2,10 +2,10 @@
 
 #include "types.h"
 
-struct Unk0209fea8;
+struct ScrollList;
 
-void func_020a0bf0(struct Unk0209fea8 *a0);
-void func_020a0e0c(struct Unk0209fea8 *a0);
-s32 func_020a139c(struct Unk0209fea8 *a0);
-s32 func_020a147c(struct Unk0209fea8 *a0, s32 a1);
-void func_020a1514(struct Unk0209fea8 *a0);
+void UpdateScrollListStep(struct ScrollList *list);
+void UpdateScrollListInput(struct ScrollList *list);
+BOOL AdvanceScrollListShift(struct ScrollList *list);
+s32 GetScrollListRowAtKnob(struct ScrollList *list, s32 knobY);
+void RotateScrollListRows(struct ScrollList *list);

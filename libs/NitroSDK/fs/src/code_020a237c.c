@@ -6,28 +6,28 @@
 #include "main/code_021024a8.h"
 #include "main/code_020a2428.h"
 
-void func_020a2424(void) {}
+void NopHotelSelectSceneBeforeTransfer(void) {}
 
-void func_020a2420(void) {}
+void NopHotelSelectSceneAfterTransfer(void) {}
 
-void func_020a237c(struct Unk020a2428 *a0) {
-    s32 v1;
+void SetupHotelSelectSceneEnter(struct Unk020a2428 *scene) {
+    s32 choice;
 
-    func_02102080(0x14, a0->mTouchX, a0->mTouchY);
-    v1 = a0->mHotelAction;
-    switch (v1) {
+    func_02102080(0x14, scene->mTouchX, scene->mTouchY);
+    choice = scene->mHotelAction;
+    switch (choice) {
         case HOTEL_ACTION_SWAP:
-            a0->mMessageId = 0x2526;
+            scene->mMessageId = 0x2526;
             break;
         case HOTEL_ACTION_BOARD:
-            a0->mMessageId = 0x2526;
+            scene->mMessageId = 0x2526;
             break;
         case HOTEL_ACTION_PICK_UP:
-            a0->mMessageId = 0x2530;
+            scene->mMessageId = 0x2530;
             break;
         case HOTEL_ACTION_ERASE:
-            a0->mMessageId = 0x2544;
+            scene->mMessageId = 0x2544;
             break;
     }
-    func_020d2c64(8, a0->mMessageId, 0, 0, 1);
+    func_020d2c64(8, scene->mMessageId, 0, 0, 1);
 }

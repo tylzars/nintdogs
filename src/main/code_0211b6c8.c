@@ -345,8 +345,8 @@ void UpdateOptionSystemSceneMain(struct Unk0211bed4V *scene) {
             }
             break;
         case 5:
-            if (data_02159e64->mUnk_a4 != 0) {
-                if (data_02159e64->mUnk_9a != 0) {
+            if (gMessageWindow->mIsClosed != 0) {
+                if (gMessageWindow->mChoice != 0) {
                     scene->mUnk_6c.mUnk_28 = 0;
                 } else {
                     func_020c0b00();
@@ -357,7 +357,7 @@ void UpdateOptionSystemSceneMain(struct Unk0211bed4V *scene) {
             }
             break;
         case 6:
-            if (data_02159e64->mUnk_a4 != 0) {
+            if (gMessageWindow->mIsClosed != 0) {
                 scene->mNextState = 7;
                 scene->mUnk_6c.mUnk_28 = 0;
                 func_0208ff8c(0x3d);

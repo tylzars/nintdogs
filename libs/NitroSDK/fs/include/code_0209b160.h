@@ -17,12 +17,12 @@ struct ModelObject;
 
 struct Unk020cf098;
 struct Unk02006cb4;
-struct Unk0209b2ccZ;
-struct Unk0209ba74;
-struct Unk0209ba74B;
+struct KennelTopScene;
+struct ShopDetailScene;
+struct ShopParams;
 struct Unk0209ba74Z;
-struct Unk0209d0acZ;
-struct Unk0209d90cW;
+struct ShopTextBox;
+struct MessageWindow;
 struct Unk020cfe48;
 struct Unk0209b160B;
 struct Unk02007344;
@@ -52,7 +52,7 @@ struct Unk0211e344J;
 struct Unk0211e344K;
 struct Unk0211e344L;
 struct Unk0211e344M;
-struct Unk02144f7cB;
+struct PanelHandlers;
 struct ItemEntry;
 struct Unk02159e0c;
 struct Unk02159e2c;
@@ -60,55 +60,55 @@ struct Unk02159e74B;
 struct ItemView3d;
 struct SceneHandlers;
 
-struct Unk0209b2ccZ {
-    /* 0000 */ s32 mUnk_00;
-    /* 0004 */ s32 mUnk_04;
-    /* 0008 */ s32 mUnk_08;
-    /* 000c */ s32 mUnk_0c;
-    /* 0010 */ s32 mUnk_10;
+struct KennelTopScene {
+    /* 0000 */ s32 mFadeFrames;
+    /* 0004 */ s32 mStateFrames;
+    /* 0008 */ s32 mShowsIntro;
+    /* 000c */ s32 mState;
+    /* 0010 */ s32 mChoice;
     /* 0014 */ u8 pad_0014[0x1c04];
-    /* 1c18 */ s16 mUnk_1c18;
-    /* 1c1a */ s16 mUnk_1c1a;
+    /* 1c18 */ s16 mTouchX;
+    /* 1c1a */ s16 mTouchY;
     /* 1c1c */ u8 pad_1c1c[0xc8];
-    /* 1ce4 */ s32 mUnk_1ce4;
+    /* 1ce4 */ s32 mGreetingShown;
 };
 
-struct Unk0209d0acZ {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
+struct ShopTextBox {
+    /* 0 */ u16 mCell;
+    /* 2 */ u16 mLabel;
 };
 
-struct Unk0209ba74B {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s16 mUnk_08;
-    /* 0a */ s16 mUnk_0a;
+struct ShopParams {
+    /* 00 */ s32 mShopKind;
+    /* 04 */ s32 mItemGroup;
+    /* 08 */ s16 mItemKind;
+    /* 0a */ s16 mItemId;
     /* 0c */ u8 pad_0c[0xc];
-    /* 18 */ s32 mUnk_18;
+    /* 18 */ s32 mExitRequested;
 };
 
-struct Unk0209ba74 {
-    /* 0000 */ s32 mUnk_00;
-    /* 0004 */ s32 mUnk_04;
-    /* 0008 */ s32 mUnk_08;
-    /* 000c */ s32 mUnk_0c;
-    /* 0010 */ s32 mUnk_10;
-    /* 0014 */ s32 mUnk_14;
-    /* 0018 */ s32 mUnk_18;
-    /* 001c */ s32 mUnk_1c;
-    /* 0020 */ s32 mUnk_20;
-    /* 0024 */ s32 mUnk_24;
-    /* 0028 */ struct Unk0209d0acZ mUnk_28[8];
+struct ShopDetailScene {
+    /* 0000 */ s32 mOwnedCount;
+    /* 0004 */ s32 mQuantity;
+    /* 0008 */ s32 mMoney;
+    /* 000c */ s32 mConfirmRect;
+    /* 0010 */ s32 mCancelRect;
+    /* 0014 */ s32 mStateFrames;
+    /* 0018 */ s32 mHeldFrames;
+    /* 001c */ s32 mState;
+    /* 0020 */ s32 mRepeatStep;
+    /* 0024 */ s32 mIsCanceled;
+    /* 0028 */ struct ShopTextBox mTextBoxes[8];
     /* 0048 */ u8 pad_48[0x1bd0];
-    /* 1c18 */ s16 mUnk_1c18;
-    /* 1c1a */ s16 mUnk_1c1a;
+    /* 1c18 */ s16 mTouchX;
+    /* 1c1a */ s16 mTouchY;
     /* 1c1c */ u8 pad_1c1c[0xa4];
-    /* 1cc0 */ struct Unk0209ba74B mUnk_1cc0;
+    /* 1cc0 */ struct ShopParams mShopParams;
     /* 1cdc */ u8 pad_1cdc[0x4];
-    /* 1ce0 */ s32 mUnk_1ce0;
+    /* 1ce0 */ s32 mSingleItem;
     /* 1ce4 */ u8 pad_1ce4[0x4];
-    /* 1ce8 */ s16 mUnk_1ce8;
-    /* 1cea */ u16 mUnk_1cea[3];
+    /* 1ce8 */ s16 mDogIndex;
+    /* 1cea */ u16 mDogMessageVariants[3];
 };
 
 struct Unk0209ba74Z {
@@ -122,7 +122,7 @@ struct Unk0209b160B {
     /* 0c */ u8 mUnk_0c[1][0x180];
 };
 
-struct Unk0209d90cW {
+struct MessageWindow {
     /* 00 */ struct Unk0214cf5cB *mUnk_00;
     /* 04 */ struct Unk0209b160B *mUnk_04;
     /* 08 */ struct Unk0209b160B *mUnk_08;
@@ -135,29 +135,29 @@ struct Unk0209d90cW {
     /* 60 */ struct Unk02007344 *mUnk_60;
     /* 64 */ struct Unk02007344 *mUnk_64;
     /* 68 */ struct Unk02007344 *mUnk_68;
-    /* 6c */ s16 mUnk_6c;
+    /* 6c */ s16 mState;
     /* 6e */ s16 mUnk_6e;
     /* 70 */ s16 mUnk_70;
     /* 72 */ s16 mUnk_72;
     /* 74 */ s16 mUnk_74;
     /* 76 */ s16 mUnk_76;
     /* 78 */ u16 mUnk_78;
-    /* 7a */ u16 mUnk_7a;
-    /* 7c */ s32 mUnk_7c;
+    /* 7a */ u16 mFileIndex;
+    /* 7c */ s32 mMessageId;
     /* 80 */ s32 mUnk_80;
     /* 84 */ u16 *(*mUnk_84)(s32, s32);
-    /* 88 */ struct Unk020cb9f8 *mUnk_88;
-    /* 8c */ void (*mUnk_8c)(struct Unk0209d90cW *);
+    /* 88 */ struct Unk020cb9f8 *mMessages;
+    /* 8c */ void (*mUnk_8c)(struct MessageWindow *);
     /* 90 */ s16 mUnk_90;
     /* 92 */ s16 mUnk_92;
     /* 94 */ s16 mUnk_94;
     /* 96 */ s16 mUnk_96;
     /* 98 */ s16 mUnk_98;
-    /* 9a */ s16 mUnk_9a;
+    /* 9a */ s16 mChoice;
     /* 9c */ s16 mUnk_9c;
     /* 9e */ u8 pad_9e[0x2];
     /* a0 */ s32 mUnk_a0;
-    /* a4 */ s32 mUnk_a4;
+    /* a4 */ s32 mIsClosed;
     /* a8 */ s32 mUnk_a8;
     /* ac */ s32 mUnk_ac;
 };
@@ -320,15 +320,15 @@ struct Unk0211e344B {
     /* 8 */ struct Unk0211e344E mUnk_08;
 };
 
-struct Unk02144f7cB {
-    /* 00 */ void (*mUnk_00)();
-    /* 04 */ void (*mUnk_04)();
-    /* 08 */ void (*mUnk_08)();
-    /* 0c */ void (*mUnk_0c)();
-    /* 10 */ void (*mUnk_10)();
-    /* 14 */ void (*mUnk_14)();
-    /* 18 */ void (*mUnk_18)();
-    /* 1c */ void (*mUnk_1c)();
+struct PanelHandlers {
+    /* 00 */ void (*mInit)();
+    /* 04 */ void (*mAdvance)();
+    /* 08 */ void (*mSetupMain)();
+    /* 0c */ void (*mAdvanceMain)();
+    /* 10 */ void (*mSetupOpen)();
+    /* 14 */ void (*mAdvanceOpen)();
+    /* 18 */ void (*mSetupClose)();
+    /* 1c */ void (*mAdvanceClose)();
 };
 
 struct Unk02159e2c {
@@ -369,16 +369,16 @@ struct ItemView3d {
     /* 24 */ struct ItemEntry *mItem;
 };
 
-extern struct SceneHandlers data_0213d1d0;
-extern s32 data_021555f0;
-extern struct Unk0209d90cW *data_02159e64;
+extern struct SceneHandlers gKennelTopSceneHandlers;
+extern s32 gKennelIntroShown;
+extern struct MessageWindow *gMessageWindow;
 extern struct Unk02159e74B *data_02159e74;
 
-void func_0209b160(struct Unk0209b2ccZ *a0);
-void func_0209b2cc(struct Unk0209b2ccZ *a0);
-void func_0209b3e8(void);
-void func_0209b3ec(struct Unk0209b2ccZ *a0);
-void func_0209b43c(struct Unk0209b2ccZ *a0);
-void func_0209b724(struct Unk0209b2ccZ *a0);
-void func_0209b744(void);
-void func_0209b748(void);
+void UpdateKennelTopSceneEnter(struct KennelTopScene *scene);
+void SetupKennelTopSceneEnter(struct KennelTopScene *scene);
+void NopKennelTopSceneAfterTransfer(void);
+void KennelTopSceneBeforeTransfer(struct KennelTopScene *scene);
+void UpdateKennelTopSceneMain(struct KennelTopScene *scene);
+void SetupKennelTopSceneMain(struct KennelTopScene *scene);
+void NopUpdateKennelTopScene(void);
+void InitKennelTopScene(void);

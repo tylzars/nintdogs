@@ -1281,7 +1281,7 @@ void func_020dca0c(struct Unk0203b934_108 *a0) {
     if (v1 < 0) {
         return;
     }
-    if (data_02159e64->mUnk_6c != 0) {
+    if (gMessageWindow->mState != 0) {
         return;
     }
     if (v1 > 0) {

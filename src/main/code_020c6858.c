@@ -507,7 +507,7 @@ NNSG3dResFileHeader *func_020c6d78(struct Unk0207d42cB **a0) {
     return v1;
 }
 
-s32 func_020c6c18(NNSFndHeapHandle a0, s32 a1, struct Unk02123cfc_108 *a2) {
+s32 func_020c6c18(NNSFndHeapHandle a0, s32 a1, struct DogIconImages *a2) {
     NNSiFndArchiveHeader *v6;
     void *v2;
     char *v1;
@@ -521,9 +521,9 @@ s32 func_020c6c18(NNSFndHeapHandle a0, s32 a1, struct Unk02123cfc_108 *a2) {
     v2 = "FCE";
     snprintf(b4, 0x40, "/OwnerIcon/%s.narc", v1);
     v3 = 0;
-    a2->mUnk_00 = 0;
-    a2->mUnk_04 = 0;
-    a2->mUnk_08 = 0;
+    a2->mCellLayout = 0;
+    a2->mNceData = 0;
+    a2->mPalette = 0;
     InitFile(&b68);
     if (FS_OpenFile(&b68, b4) != 0) {
         v4 = b68.mProp.w.mUnk_08 - b68.mProp.w.mUnk_04;
@@ -537,15 +537,15 @@ s32 func_020c6c18(NNSFndHeapHandle a0, s32 a1, struct Unk02123cfc_108 *a2) {
         FS_CloseFile(&b68);
     }
     snprintf(b4, 0x40, "%s:%s.bncl", v2, v1);
-    a2->mUnk_00 = ArchiveFileGetAddress(b4);
+    a2->mCellLayout = ArchiveFileGetAddress(b4);
     snprintf(b4, 0x40, "%s:fs_%s.nce.bncd", v2, v1);
-    a2->mUnk_04 = ArchiveFileGetAddress(b4);
+    a2->mNceData = ArchiveFileGetAddress(b4);
     snprintf(b4, 0x40, "%s:fs_%s.NCLR", v2, v1);
-    a2->mUnk_08 = func_02006b68(ArchiveFileGetAddress(b4));
+    a2->mPalette = func_02006b68(ArchiveFileGetAddress(b4));
     return ArchiveUnload(v3);
 }
 
-void func_020c6a7c(NNSFndHeapHandle a0, s32 a1, s32 a2, struct Unk02123cfc_108 *a3) {
+void func_020c6a7c(NNSFndHeapHandle a0, s32 a1, s32 a2, struct DogIconImages *a3) {
     void *v1;
     NNSiFndArchiveHeader *v5;
     s32 v3;
@@ -560,9 +560,9 @@ void func_020c6a7c(NNSFndHeapHandle a0, s32 a1, s32 a2, struct Unk02123cfc_108 *
     b4[4] = b4[4] + a2;
     snprintf(b10, 0x40, "/DogIconArc/%s.narc", b4);
     v2 = 0;
-    a3->mUnk_00 = 0;
-    a3->mUnk_04 = 0;
-    a3->mUnk_08 = 0;
+    a3->mCellLayout = 0;
+    a3->mNceData = 0;
+    a3->mPalette = 0;
     InitFile(&b76.mUnk_00);
     if (FS_OpenFile(&b76.mUnk_00, b10) != 0) {
         v3 = b76.mUnk_00.mProp.w.mUnk_08 - b76.mUnk_00.mProp.w.mUnk_04;
@@ -576,11 +576,11 @@ void func_020c6a7c(NNSFndHeapHandle a0, s32 a1, s32 a2, struct Unk02123cfc_108 *
         FS_CloseFile(&b76.mUnk_00);
     }
     snprintf(b10, 0x40, "%s:%s.bncl", v1, b4);
-    a3->mUnk_00 = ArchiveFileGetAddress(b10);
+    a3->mCellLayout = ArchiveFileGetAddress(b10);
     snprintf(b10, 0x40, "%s:%s.nce.bncd", v1, b4);
-    a3->mUnk_04 = ArchiveFileGetAddress(b10);
+    a3->mNceData = ArchiveFileGetAddress(b10);
     snprintf(b10, 0x40, "%s:%s.NCLR", v1, b4);
-    a3->mUnk_08 = func_02006b68(ArchiveFileGetAddress(b10));
+    a3->mPalette = func_02006b68(ArchiveFileGetAddress(b10));
     ArchiveUnload(v2);
 }
 

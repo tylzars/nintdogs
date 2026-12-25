@@ -57,8 +57,8 @@ struct Unk020a2428 {
     /* 0024 */ struct HotelRowSlide mRowSlides[5];
     /* 004c */ struct DogRowCells mHomeDogCells[3];
     /* 0064 */ struct DogRowCells mHotelDogCells[5];
-    /* 008c */ struct Unk02123cfc_108 mHomeDogIcons[3];
-    /* 00b0 */ struct Unk02123cfc_108 mHotelDogIcons[5];
+    /* 008c */ struct DogIconImages mHomeDogIcons[3];
+    /* 00b0 */ struct DogIconImages mHotelDogIcons[5];
     /* 00ec */ struct DogName mHomeDogNames[3];
     /* 011c */ struct DogName mHotelDogNames[5];
     /* 016c */ u8 pad_16c[0x1aac];

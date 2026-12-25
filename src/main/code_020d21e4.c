@@ -106,63 +106,63 @@ s32 data_02159e60;
 struct Unk02085e88 *data_02159e5c;
 
 void func_020d2d20(void) {
-    struct Unk0209d90cW *v1;
-    void (*v2)(struct Unk0209d90cW *);
+    struct MessageWindow *v1;
+    void (*v2)(struct MessageWindow *);
 
     if (data_02159e60 != 0) {
         return;
     }
-    v1 = data_02159e64;
+    v1 = gMessageWindow;
     v2 = v1->mUnk_8c;
     if (v2 == 0) {
         return;
     }
     v2(v1);
-    data_02159e64->mUnk_8c = 0;
+    gMessageWindow->mUnk_8c = 0;
 }
 
 enum func_020d2c64_enum { func_020d2c64_enum_0 };
 
-struct Unk0209d90cW *func_020d2c64(s32 a0, s32 a1, s32 a2, u16 *(*a3)(s32, s32), s32 a4) {
-    struct Unk0209d90cW *v1;
+struct MessageWindow *func_020d2c64(s32 a0, s32 a1, s32 a2, u16 *(*a3)(s32, s32), s32 a4) {
+    struct MessageWindow *v1;
     enum func_020d2c64_enum v2;
     s32 v3;
 
-    if (data_02159e64->mUnk_6c == 2) {
-        if (data_02159e64->mUnk_6c == 2) {
-            data_02159e64->mUnk_6c = 3;
-            data_02159e64->mUnk_6e = 0;
+    if (gMessageWindow->mState == 2) {
+        if (gMessageWindow->mState == 2) {
+            gMessageWindow->mState = 3;
+            gMessageWindow->mUnk_6e = 0;
         }
     }
     v2 = func_020d2c64_enum_0;
     v3 = -1;
-    data_02159e64->mUnk_76 = (u16) a4;
-    data_02159e64->mUnk_7a = a0;
-    data_02159e64->mUnk_7c = a1;
-    data_02159e64->mUnk_80 = a2;
-    data_02159e64->mUnk_84 = a3;
-    data_02159e64->mUnk_88 = 0;
-    data_02159e64->mUnk_94 = v3;
-    data_02159e64->mUnk_96 = v3;
-    data_02159e64->mUnk_98 = v2;
-    data_02159e64->mUnk_9a = v3;
-    data_02159e64->mUnk_9c = v3;
-    data_02159e64->mUnk_a0 = v2;
-    v1 = data_02159e64;
-    v1->mUnk_a4 = 0;
+    gMessageWindow->mUnk_76 = (u16) a4;
+    gMessageWindow->mFileIndex = a0;
+    gMessageWindow->mMessageId = a1;
+    gMessageWindow->mUnk_80 = a2;
+    gMessageWindow->mUnk_84 = a3;
+    gMessageWindow->mMessages = 0;
+    gMessageWindow->mUnk_94 = v3;
+    gMessageWindow->mUnk_96 = v3;
+    gMessageWindow->mUnk_98 = v2;
+    gMessageWindow->mChoice = v3;
+    gMessageWindow->mUnk_9c = v3;
+    gMessageWindow->mUnk_a0 = v2;
+    v1 = gMessageWindow;
+    v1->mIsClosed = 0;
     return v1;
 }
 
 void func_020d2c38(void) {
-    if (data_02159e64->mUnk_6c == 2) {
-        data_02159e64->mUnk_6c = 3;
-        data_02159e64->mUnk_6e = 0;
+    if (gMessageWindow->mState == 2) {
+        gMessageWindow->mState = 3;
+        gMessageWindow->mUnk_6e = 0;
     }
 }
 
 void func_020d2c10(void) {
-    data_02159e64->mUnk_6c = 0;
-    data_02159e64->mUnk_7a = 0xffff;
+    gMessageWindow->mState = 0;
+    gMessageWindow->mFileIndex = 0xffff;
 }
 
 void func_020d2b80(struct Unk0207d42cB **a0) {

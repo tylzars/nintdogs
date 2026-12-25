@@ -40,36 +40,36 @@
 #include "code_0209ea14.h"
 #include "code_0209f674.h"
 
-void func_0209f9c0(struct Unk0209f75c *a0) {
-    s32 v7;
+void InitRecycleGroupScene(struct RecycleGroupScene *scene) {
+    s32 group;
     s32 v16;
-    s32 v15;
-    s32 v9;
-    u16 *v14;
-    s32 v11;
-    s32 v12;
-    u16 v13;
-    NNSG2dBinaryFileHeader *v6;
-    NNSG2dBinaryFileHeader *v2;
-    void *v3;
-    s32 v8;
-    s32 v10;
-    s32 *v1;
-    void *v4;
-    void *v5;
+    s32 hiddenCell;
+    s32 layer;
+    u16 *text;
+    s32 printLayer;
+    s32 messageId;
+    u16 cell;
+    NNSG2dBinaryFileHeader *palette;
+    NNSG2dBinaryFileHeader *rects;
+    void *cellLayout;
+    s32 messageFile;
+    s32 textLayer;
+    s32 *greetingShown;
+    void *labelLayout;
+    void *nceData;
 
-    v1 = &a0->mUnk_1cdc;
+    greetingShown = &scene->mGreetingShown;
     func_020ff1b4(0x22);
-    v2 = func_020ff0dc(0x22, "/recycle_group.bnbl");
-    v3 = func_020ff0dc(0x22, "/recycle_group.bncl");
-    v4 = func_020ff0dc(0x22, "/recycle_group.bnll");
-    v5 = func_020ff0dc(0x22, "/item_group_obj.nce.bncd");
-    v6 = func_020ff0dc(0x22, "/item_group_obj.NCLR");
-    func_0210350c(2, v2);
-    func_02103540(2, v3);
-    func_021034d8(2, v4);
-    func_0210334c(2, v5);
-    func_021032f0(2, v6);
+    rects = func_020ff0dc(0x22, "/recycle_group.bnbl");
+    cellLayout = func_020ff0dc(0x22, "/recycle_group.bncl");
+    labelLayout = func_020ff0dc(0x22, "/recycle_group.bnll");
+    nceData = func_020ff0dc(0x22, "/item_group_obj.nce.bncd");
+    palette = func_020ff0dc(0x22, "/item_group_obj.NCLR");
+    func_0210350c(2, rects);
+    func_02103540(2, cellLayout);
+    func_021034d8(2, labelLayout);
+    func_0210334c(2, nceData);
+    func_021032f0(2, palette);
     func_020ed458(0x22, "/recycle_group_bg.NCLR", "/recycle_group_bg.NCGR", "", "/recycle_group.NSCR");
     data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_838 = 5;
     data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
@@ -78,32 +78,32 @@ void func_0209f9c0(struct Unk0209f75c *a0) {
                   "/ht_shopUp_bg_02.NSCR");
     func_020ed59c(2, 0, 3);
     func_020f2774();
-    v7 = 0;
-    v8 = 0;
-    v9 = 0;
-    v10 = 0;
-    v11 = 0;
-    v12 = 0xfa0;
+    group = 0;
+    messageFile = 0;
+    layer = 0;
+    textLayer = 0;
+    printLayer = 0;
+    messageId = 0xfa0;
     do {
-        v13 = v7;
-        v14 = func_020ed624(2, v8, v12, v7);
-        func_020f2314(v9, v5, v3, v13, v9);
-        func_020f1d00(v10, v13);
-        func_020f1ba4(v11, v4, v13, v13, v14);
-        v7++;
-    } while (v7 < 7);
-    v15 = 0;
+        cell = group;
+        text = func_020ed624(2, messageFile, messageId, group);
+        func_020f2314(layer, nceData, cellLayout, cell, layer);
+        func_020f1d00(textLayer, cell);
+        func_020f1ba4(printLayer, labelLayout, cell, cell, text);
+        group++;
+    } while (group < 7);
+    hiddenCell = 0;
     v16 = 0;
     do {
-        func_02102c14(2, (u16) (v15 + 0xe), v16);
-        v15++;
-    } while (v15 < 7);
+        func_02102c14(2, (u16) (hiddenCell + 0xe), v16);
+        hiddenCell++;
+    } while (hiddenCell < 7);
     ResetKeepButtons();
     ShowMoneyCounter();
     SetKeepTouchEnabled(0);
-    if (*v1 == 0) {
+    if (*greetingShown == 0) {
         func_020d2c64(8, 0x2457, 0, 0, 1);
-        *v1 = 1;
+        *greetingShown = TRUE;
     }
     data_02159eb4->mLayers[0].mBgImage.mUnk_20 = 3;
 }

@@ -8,7 +8,7 @@
 #include "code_0209b160.h"
 
 struct AgCountScreen;
-extern struct Unk02144f7cB gAgCountHandlers;
+extern struct PanelHandlers gAgCountHandlers;
 
 void InitAgCount(struct AgCountScreen *screen);
 void NopAdvanceAgCount(void);

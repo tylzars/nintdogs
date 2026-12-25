@@ -8,7 +8,7 @@
 #include "code_0209b160.h"
 
 struct Unk0210a3d0;
-extern struct Unk02144f7cB data_02147938;
+extern struct PanelHandlers data_02147938;
 
 void func_0210a3d0(struct Unk0210a3d0 *a0);
 void func_0210a23c(struct Unk0210a3d0 *a0);

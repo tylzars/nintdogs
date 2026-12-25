@@ -38,8 +38,8 @@
 #include "ov006/code_021609f4.h"
 #include "screen_data_unpack.h"
 
-struct Unk02144f7cB gAgPointHandlers = {InitAgPoint,      AdvanceAgPoint,     SetupAgPointMain,  AdvanceAgPointMain,
-                                        SetupAgPointOpen, AdvanceAgPointOpen, SetupAgPointClose, AdvanceAgPointClose};
+struct PanelHandlers gAgPointHandlers = {InitAgPoint,      AdvanceAgPoint,     SetupAgPointMain,  AdvanceAgPointMain,
+                                         SetupAgPointOpen, AdvanceAgPointOpen, SetupAgPointClose, AdvanceAgPointClose};
 
 u16 data_0214736c[2] = {0, 0xffff};
 u16 data_02147370[8] = {0xb, 0xc, 0xd, 0xe, 0xf, 0x10, 0xffff, 0};

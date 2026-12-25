@@ -227,12 +227,12 @@ void func_020e4a84(struct Unk020e4538 *a0) {
 
 void func_020e477c(struct Unk020e4538 *a0) {
     s32 v1;
-    struct Unk0209d90cW *v2;
+    struct MessageWindow *v2;
     s32 v3;
     struct Unk020e477c *v4;
     s16 *v5;
     struct Unk02159e6c *v6;
-    struct Unk0209d90cW *v7;
+    struct MessageWindow *v7;
 
     v1 = a0->mUnk_20;
     switch (v1) {
@@ -249,11 +249,11 @@ void func_020e477c(struct Unk020e4538 *a0) {
             func_020d2c64(9, 0x27d8, 0, func_020e4c84, 0);
             return;
         case 1:
-            v2 = data_02159e64;
-            if (v2->mUnk_a4 == 0) {
+            v2 = gMessageWindow;
+            if (v2->mIsClosed == 0) {
                 return;
             }
-            v3 = v2->mUnk_9a;
+            v3 = v2->mChoice;
             switch (v3) {
                 default:
                     return;
@@ -275,7 +275,7 @@ void func_020e477c(struct Unk020e4538 *a0) {
             }
             return;
         case 3:
-            if (data_02159e64->mUnk_a4 == 0) {
+            if (gMessageWindow->mIsClosed == 0) {
                 return;
             }
             a0->mUnk_04 = 0x904;
@@ -299,11 +299,11 @@ void func_020e477c(struct Unk020e4538 *a0) {
                 func_020d2c64(9, 0x27d9, 0, func_020e4c84, 0);
                 return;
             }
-            v7 = data_02159e64;
-            if (v7->mUnk_a4 == 0) {
+            v7 = gMessageWindow;
+            if (v7->mIsClosed == 0) {
                 return;
             }
-            if (v7->mUnk_9a < 0) {
+            if (v7->mChoice < 0) {
                 return;
             }
             func_020d57d4();
@@ -338,14 +338,14 @@ void func_020e4538(struct Unk020e4538 *a0) {
             func_020e477c(a0);
             return;
         case 0x901:
-            if (data_02159e64->mUnk_a4 == 0) {
+            if (gMessageWindow->mIsClosed == 0) {
                 return;
             }
             a0->mUnk_04 = 0x903;
             func_020d2c64(0, 0x4b0, 0, func_020e4c84, 0);
             return;
         case 0x902:
-            if (data_02159e64->mUnk_a4 == 0) {
+            if (gMessageWindow->mIsClosed == 0) {
                 return;
             }
             a0->mUnk_04 = 0x904;
@@ -353,7 +353,7 @@ void func_020e4538(struct Unk020e4538 *a0) {
             a0->mUnk_18 = 9;
             return;
         case 0x903:
-            if (data_02159e64->mUnk_6c != 2) {
+            if (gMessageWindow->mState != 2) {
                 return;
             }
             func_020d1bc4(0, 0, 0);
@@ -415,7 +415,7 @@ void func_020e42f4(struct Unk0203b934_108 *a0) {
                 return;
             }
             if (a0->mUnk_2a == 1) {
-                if (data_02159e64->mUnk_a4 == 0) {
+                if (gMessageWindow->mIsClosed == 0) {
                     return;
                 }
                 a0->mUnk_2a = 0;

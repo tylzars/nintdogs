@@ -45,8 +45,8 @@
 #include "main/code_02108e70.h"
 #include "main/code_02109614.h"
 
-struct Unk02144f7cB data_02145068 = {func_020fb6e4, func_020fb6e0, func_020fb6dc, func_020fb66c,
-                                     func_020fb668, func_020fb650, func_020fb64c, func_020fb634};
+struct PanelHandlers data_02145068 = {func_020fb6e4, func_020fb6e0, func_020fb6dc, func_020fb66c,
+                                      func_020fb668, func_020fb650, func_020fb64c, func_020fb634};
 
 void func_020fb770(struct Unk020fb66c *a0) {
     struct Unk020fb770 *v1;

@@ -57,12 +57,12 @@ struct SceneHandlers data_0213e26c = {0,
                                       NopUpdateHotelSelectScene,
                                       SetupHotelSelectSceneMain,
                                       UpdateHotelSelectSceneMain,
-                                      func_020a2424,
-                                      (s32(*)()) func_020a2420,
-                                      func_020a237c,
-                                      func_020a21bc,
-                                      func_020a21b0,
-                                      func_020a2184};
+                                      NopHotelSelectSceneBeforeTransfer,
+                                      (s32(*)()) NopHotelSelectSceneAfterTransfer,
+                                      SetupHotelSelectSceneEnter,
+                                      UpdateHotelSelectSceneEnter,
+                                      SetupHotelSelectSceneLeave,
+                                      UpdateHotelSelectSceneLeave};
 
 void InitHotelSelectScene(struct Unk020a2428 *scene) {
     s32 *action;
@@ -326,7 +326,7 @@ void UpdateHotelSelectSceneMain(struct Unk020a2428 *scene, s32 pickedCell) {
     switch (state) {
         case HOTEL_SELECT_STATE_MAIN:
             isMessageBusy = TRUE;
-            messageState = data_02159e64->mUnk_6c;
+            messageState = gMessageWindow->mState;
             if (messageState != 1 && messageState != 8) {
                 isMessageBusy = FALSE;
             }
@@ -335,7 +335,7 @@ void UpdateHotelSelectSceneMain(struct Unk020a2428 *scene, s32 pickedCell) {
                 return;
             }
             SetKeepTouchEnabled(TRUE);
-            if (data_02159e64->mUnk_a4 != 0) {
+            if (gMessageWindow->mIsClosed != 0) {
                 func_020d2c64(8, scene->mMessageId, NULL, NULL, 1);
                 return;
             }
@@ -424,7 +424,7 @@ void UpdateHotelSelectSceneMain(struct Unk020a2428 *scene, s32 pickedCell) {
                 }
                 func_02102d24(2, pickedCell, 0);
             }
-            if (data_02159e64->mUnk_a4 == 0) {
+            if (gMessageWindow->mIsClosed == 0) {
                 return;
             }
             scene->mUnk_00 = 0;
@@ -473,7 +473,7 @@ void UpdateHotelSelectSceneMain(struct Unk020a2428 *scene, s32 pickedCell) {
             }
             break;
         case HOTEL_SELECT_STATE_CONFIRM:
-            answer = data_02159e64->mUnk_9a;
+            answer = gMessageWindow->mChoice;
             switch (answer) {
                 default:
                     return;
@@ -526,7 +526,7 @@ void UpdateHotelSelectSceneMain(struct Unk020a2428 *scene, s32 pickedCell) {
             }
             break;
         case HOTEL_SELECT_STATE_CONFIRM_ERASE:
-            eraseAnswer = data_02159e64->mUnk_9a;
+            eraseAnswer = gMessageWindow->mChoice;
             switch (eraseAnswer) {
                 default:
                     return;
@@ -543,7 +543,7 @@ void UpdateHotelSelectSceneMain(struct Unk020a2428 *scene, s32 pickedCell) {
             }
             break;
         case HOTEL_SELECT_STATE_REFUSED:
-            if (data_02159e64->mUnk_a4 == 0) {
+            if (gMessageWindow->mIsClosed == 0) {
                 return;
             }
             scene->mHotelDogIndex = -1;
@@ -557,7 +557,7 @@ void UpdateHotelSelectSceneMain(struct Unk020a2428 *scene, s32 pickedCell) {
             RequestDogHotelTopScene();
             return;
         case HOTEL_SELECT_STATE_SHOW_HOTEL:
-            if (data_02159e64->mUnk_a4 == 0) {
+            if (gMessageWindow->mIsClosed == 0) {
                 return;
             }
             scene->mUnk_20 = HOTEL_SELECT_STATE_MAIN;
@@ -573,7 +573,7 @@ void UpdateHotelSelectSceneMain(struct Unk020a2428 *scene, s32 pickedCell) {
             SetupHotelSelectDogs(scene);
             return;
         case HOTEL_SELECT_STATE_SAVE_WAIT:
-            if (data_02159e64->mUnk_6c != 2) {
+            if (gMessageWindow->mState != 2) {
                 return;
             }
             if (func_020d08b8() == NULL) {
@@ -604,7 +604,7 @@ void UpdateHotelSelectSceneMain(struct Unk020a2428 *scene, s32 pickedCell) {
             func_0208ff28(0x43, 0x1e);
             return;
         case HOTEL_SELECT_STATE_DONE_MESSAGE:
-            if (data_02159e64->mUnk_a4 == 0) {
+            if (gMessageWindow->mIsClosed == 0) {
                 return;
             }
             scene->mUnk_20 = -1;

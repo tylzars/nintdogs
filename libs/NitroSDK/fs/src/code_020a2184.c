@@ -47,20 +47,20 @@
 #include "code_020a0bf0.h"
 #include "code_020a166c.h"
 
-void func_020a21bc(struct Unk020a2428 *a0) {
+void UpdateHotelSelectSceneEnter(struct Unk020a2428 *scene) {
     s32 i;
-    s32 v1;
-    s32 v2;
-    s32 v3;
+    s32 allArrived;
+    s32 x;
+    s32 rowX;
     s32 b0;
     s32 b1;
     s32 b2;
     s32 b3;
     s32 b4;
     s32 b5;
-    s32 b6;
+    s32 arrived;
 
-    v1 = 1;
+    allArrived = 1;
     if (!func_02101ff4()) {
         return;
     }
@@ -71,51 +71,51 @@ void func_020a21bc(struct Unk020a2428 *a0) {
     b3 = 0;
     b4 = 0;
     b5 = 0;
-    b6 = 1;
+    arrived = 1;
     for (i = 0; i < 5; i++) {
-        if (a0->mRowSlides[i].mIsDone == 0) {
-            a0->mRowSlides[i].mOffsetX -= 0x10;
+        if (scene->mRowSlides[i].mIsDone == 0) {
+            scene->mRowSlides[i].mOffsetX -= 0x10;
             if (i % 2 == 0) {
-                v2 = -a0->mRowSlides[i].mOffsetX;
-                if (v2 < -0x80) {
-                    v2 = -0x80;
-                } else if (v2 > 0x80) {
-                    v2 = 0x80;
+                x = -scene->mRowSlides[i].mOffsetX;
+                if (x < -0x80) {
+                    x = -0x80;
+                } else if (x > 0x80) {
+                    x = 0x80;
                 }
-                func_02102df4(2, a0->mHomeDogCells[i / 2].mButtonCellId, v2, b0);
-                func_02102df4(2, a0->mHomeDogCells[i / 2].mIconCellId, v2, b1);
-                func_02102df4(2, a0->mHomeDogCells[i / 2].mNameCellId, v2, b2);
+                func_02102df4(2, scene->mHomeDogCells[i / 2].mButtonCellId, x, b0);
+                func_02102df4(2, scene->mHomeDogCells[i / 2].mIconCellId, x, b1);
+                func_02102df4(2, scene->mHomeDogCells[i / 2].mNameCellId, x, b2);
             }
-            v3 = a0->mRowSlides[i].mOffsetX;
-            if (v3 < -0x80) {
-                v3 = -0x80;
-            } else if (v3 > 0x80) {
-                v3 = 0x80;
+            rowX = scene->mRowSlides[i].mOffsetX;
+            if (rowX < -0x80) {
+                rowX = -0x80;
+            } else if (rowX > 0x80) {
+                rowX = 0x80;
             }
-            func_02102df4(2, a0->mHotelDogCells[i].mButtonCellId, v3, b3);
-            func_02102df4(2, a0->mHotelDogCells[i].mIconCellId, v3, b4);
-            func_02102df4(2, a0->mHotelDogCells[i].mNameCellId, v3, b5);
-            if (a0->mRowSlides[i].mOffsetX == 0) {
-                a0->mRowSlides[i].mIsDone = b6;
+            func_02102df4(2, scene->mHotelDogCells[i].mButtonCellId, rowX, b3);
+            func_02102df4(2, scene->mHotelDogCells[i].mIconCellId, rowX, b4);
+            func_02102df4(2, scene->mHotelDogCells[i].mNameCellId, rowX, b5);
+            if (scene->mRowSlides[i].mOffsetX == 0) {
+                scene->mRowSlides[i].mIsDone = arrived;
             }
         }
-        v1 &= a0->mRowSlides[i].mIsDone;
+        allArrived &= scene->mRowSlides[i].mIsDone;
     }
-    if (v1 == 0) {
+    if (allArrived == 0) {
         return;
     }
     func_020edc34();
 }
 
-void func_020a21b0(void) {
+void SetupHotelSelectSceneLeave(void) {
     func_020d2c38();
 }
 
-void func_020a2184(void) {
-    struct Console *v1;
+void UpdateHotelSelectSceneLeave(void) {
+    struct Console *console;
 
-    v1 = data_02159eb4;
-    if (v1->mFadeLevel == 0) {
-        v1->mLeaveDone = 1;
+    console = data_02159eb4;
+    if (console->mFadeLevel == 0) {
+        console->mLeaveDone = 1;
     }
 }

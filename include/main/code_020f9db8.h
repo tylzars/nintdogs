@@ -19,7 +19,7 @@ void UpdateScriptSceneLeave(struct Unk020f4f70 *script);
 
 void UpdateDsScript(struct Unk020f4f70 *script);
 
-struct Unk02144f7cB;
+struct PanelHandlers;
 
 extern u16 gScriptSlideObjectIds[6];
 

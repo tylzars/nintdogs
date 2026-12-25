@@ -76,7 +76,7 @@ void PrintBestRecords(struct BestRecordsScene *scene) {
     struct Unk020cd92c *record;
     s32 pos;
     s32 hundredths;
-    struct Unk02123cfc_108 icon;
+    struct DogIconImages icon;
     u16 text[66];
 
     NNS_FndFreeByStateToFrmHeap(func_020ff0ac(), 0x4e464948);
@@ -97,7 +97,8 @@ void PrintBestRecords(struct BestRecordsScene *scene) {
                           record->mUnk_04);
             scene->mRowHasRecord[row] = TRUE;
             func_020c6a7c(func_020ff0ac(), record->mUnk_00, record->mUnk_02, &icon);
-            func_020ff5e8(2, gBestRecordsIconCellIds[row], row + 9, icon.mUnk_00, icon.mUnk_04, icon.mUnk_08, 0, 0);
+            func_020ff5e8(2, gBestRecordsIconCellIds[row], row + 9, icon.mCellLayout, icon.mNceData, icon.mPalette, 0,
+                          0);
             switch (scene->mKind) {
                 case 0:
                     CopyBestRecordsText(text, GetBestRecordsCountText(record->mUnk_16, 1, 0x588));

@@ -463,7 +463,7 @@ static inline void func_020d4e8c_inline2(vu16 *a0, vu16 *a1, s32 a2, s32 a3, s32
     *a1 = ((a3 << 8) & 0xff00) | (a5 & 0xff);
 }
 
-void func_020d4e8c(struct Unk0209d90cW *a0) {
+void func_020d4e8c(struct MessageWindow *a0) {
     if ((a0->mUnk_78 & 1) != 0) {
         *(volatile s32 *) 0x4000000 = *(volatile s32 *) 0x4000000 | 0x800;
         *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0xe000) | 0x2000;
@@ -487,7 +487,7 @@ void func_020d4e8c(struct Unk0209d90cW *a0) {
     G2x_SetBlendBrightness_(&reg_G2S_DB_BLDCNT, 0x3e, a0->mUnk_90);
 }
 
-void func_020d4d94(struct Unk0209d90cW *a0) {
+void func_020d4d94(struct MessageWindow *a0) {
     if ((a0->mUnk_78 & 1) != 0) {
         func_020d4e8c_inline2(&reg_G2_WIN0H, &reg_G2_WIN0V, 0, -a0->mUnk_92, 0xff, 0xbf);
         *(volatile s32 *) 0x400001c = 0x1ff0000 & (a0->mUnk_92 << 0x10);

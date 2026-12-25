@@ -113,8 +113,8 @@ void InitOwnerIconScene(struct Unk0211ffc0Y *scene) {
     func_020ed458(0x14, "/fs_ownerIcon_bg.NCLR", "/fs_ownerIcon_bg.NCGR", "/fs_ownerIcon_bg.NSCR",
                   "/fs_option_bg.NSCR");
     for (index = 0; index < 8; index++) {
-        func_020ff5e8(2, data_021319cc[index], index + 6, scene->mUnk_d0[index].mUnk_00, scene->mUnk_d0[index].mUnk_04,
-                      scene->mUnk_d0[index].mUnk_08, 0, 0);
+        func_020ff5e8(2, data_021319cc[index], index + 6, scene->mUnk_d0[index].mCellLayout,
+                      scene->mUnk_d0[index].mNceData, scene->mUnk_d0[index].mPalette, 0, 0);
     }
     for (index = 0; index < 8; index++) {
         scene->mUnk_14[index].mUnk_00 = func_0210306c(2, data_021319d4[index]) - func_0210306c(2, 0x14);
@@ -152,7 +152,7 @@ void UpdateOwnerIconSceneMain(struct Unk0211ffc0Y *scene) {
     s32 touchX;
     s32 touchY;
     s32 icon;
-    struct Unk0209d90cW *message;
+    struct MessageWindow *message;
     s32 gone;
     s32 *savedChoice;
     s32 cellIndex;
@@ -226,9 +226,9 @@ void UpdateOwnerIconSceneMain(struct Unk0211ffc0Y *scene) {
             }
             break;
         case 3:
-            message = data_02159e64;
-            if (message->mUnk_a4 != 0) {
-                if (message->mUnk_9a == 1) {
+            message = gMessageWindow;
+            if (message->mIsClosed != 0) {
+                if (message->mChoice == 1) {
                     func_020cf170(&reloadedProfile);
                     scene->mUnk_74.mUnk_58 = reloadedProfile.mUnk_58;
                 }

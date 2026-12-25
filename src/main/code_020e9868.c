@@ -334,7 +334,7 @@ void func_020e9b70(struct Unk0203b934_108 *a0) {
             func_020dcb40(a0);
             return;
         case 1:
-            if (data_02159e64->mUnk_6c != 0) {
+            if (gMessageWindow->mState != 0) {
                 return;
             }
             v2 = 0;
@@ -386,7 +386,7 @@ void func_020e9b70(struct Unk0203b934_108 *a0) {
 
 void func_020e9a9c(struct Unk0203b934_108 *a0) {
     s32 v1;
-    struct Unk0209d90cW *v2;
+    struct MessageWindow *v2;
     s32 v3;
 
     v1 = a0->mUnk_2e;
@@ -395,11 +395,11 @@ void func_020e9a9c(struct Unk0203b934_108 *a0) {
             func_020dec84(a0);
             return;
         case 1:
-            v2 = data_02159e64;
-            if (v2->mUnk_a4 == 0) {
+            v2 = gMessageWindow;
+            if (v2->mIsClosed == 0) {
                 return;
             }
-            v3 = v2->mUnk_9a;
+            v3 = v2->mChoice;
             switch (v3) {
                 default:
                     return;
@@ -430,7 +430,7 @@ void func_020e9a9c(struct Unk0203b934_108 *a0) {
 
 void func_020e99ac(struct Unk0203b934_108 *a0) {
     s32 v1;
-    struct Unk0209d90cW *v2;
+    struct MessageWindow *v2;
     s32 v3;
     s32 v4;
 
@@ -440,12 +440,12 @@ void func_020e99ac(struct Unk0203b934_108 *a0) {
             func_020dec84(a0);
             return;
         case 1:
-            v2 = data_02159e64;
-            if (v2->mUnk_a4 == 0) {
+            v2 = gMessageWindow;
+            if (v2->mIsClosed == 0) {
                 return;
             }
             v3 = v2->mUnk_94;
-            v4 = v3 == 3 || v3 == 4 ? v2->mUnk_9a : 0;
+            v4 = v3 == 3 || v3 == 4 ? v2->mChoice : 0;
             switch (v4) {
                 default:
                     return;

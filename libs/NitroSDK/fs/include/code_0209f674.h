@@ -7,15 +7,15 @@
 #include "code_02005e68.h"
 #include "code_020033f8.h"
 
-struct Unk0209f75c;
-extern struct SceneHandlers data_0213dfb0;
+struct RecycleGroupScene;
+extern struct SceneHandlers gRecycleGroupSceneHandlers;
 
-void func_0209f9bc(void);
-void func_0209f998(struct Unk0209f75c *a0);
-void func_0209f75c(struct Unk0209f75c *a0);
-void func_0209f758(void);
-void func_0209f754(void);
-void func_0209f70c(struct Unk0209f75c *a0);
-void func_0209f6b4(void);
-void func_0209f6a0(struct Unk0209f75c *a0);
-void func_0209f674(void);
+void NopUpdateRecycleGroupScene(void);
+void SetupRecycleGroupSceneMain(struct RecycleGroupScene *scene);
+void UpdateRecycleGroupSceneMain(struct RecycleGroupScene *scene);
+void NopRecycleGroupSceneBeforeTransfer(void);
+void NopRecycleGroupSceneAfterTransfer(void);
+void SetupRecycleGroupSceneEnter(struct RecycleGroupScene *scene);
+void UpdateRecycleGroupSceneEnter(void);
+void SetupRecycleGroupSceneLeave(struct RecycleGroupScene *scene);
+void UpdateRecycleGroupSceneLeave(void);

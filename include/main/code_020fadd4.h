@@ -5,7 +5,7 @@
 #include "main/code_020ec1ec.h"
 
 struct NumberDisplay;
-struct Unk02144f7cB;
+struct PanelHandlers;
 struct Unk020fb42c;
 struct Unk020fb590;
 struct Unk020fb66c;
@@ -41,7 +41,7 @@ struct Unk020fb66c {
     /* 144 */ struct Unk020fb770 mUnk_144;
 };
 
-extern struct Unk02144f7cB *data_02144f7c[];
+extern struct PanelHandlers *data_02144f7c[];
 
 void func_020fadd4(void);
 void func_020fb008(void);

@@ -46,7 +46,7 @@ void func_020e7d7c(void) {
     struct Unk02159eacB *v1;
     s32 v2;
     struct Unk02154228 *v3;
-    struct Unk0209d90cW *v4;
+    struct MessageWindow *v4;
     s32 v5;
 
     v1 = data_02159eac;
@@ -57,7 +57,7 @@ void func_020e7d7c(void) {
             if (func_02003a00() == 0) {
                 return;
             }
-            if (data_02159e64->mUnk_6c != 2) {
+            if (gMessageWindow->mState != 2) {
                 return;
             }
             v1->mUnk_00 = 2;
@@ -83,11 +83,11 @@ void func_020e7d7c(void) {
             func_0208ff28(0x43, 0x1e);
             return;
         case 4:
-            v4 = data_02159e64;
-            if (v4->mUnk_a4 == 0) {
+            v4 = gMessageWindow;
+            if (v4->mIsClosed == 0) {
                 return;
             }
-            v5 = v4->mUnk_9a;
+            v5 = v4->mChoice;
             if (v5 != 0) {
                 if (v5 == 1) {
                     v1->mUnk_04 = 0;
@@ -115,7 +115,7 @@ s32 func_020e7b6c(void) {
     struct Unk02159eacB *v3;
     s32 v4;
     struct Unk02154228 *v5;
-    struct Unk0209d90cW *v6;
+    struct MessageWindow *v6;
     s32 v7;
     struct Unk02159eacB *v8;
 
@@ -130,7 +130,7 @@ s32 func_020e7b6c(void) {
         switch (v4) {
             case 0:
                 v5 = func_02088fa4();
-                if (func_02003a00() != 0 && data_02159e64->mUnk_6c == 2) {
+                if (func_02003a00() != 0 && gMessageWindow->mState == 2) {
                     v3->mUnk_00 = 2;
                     v3->mUnk_02 = 0;
                     if (v5 != 0) {
@@ -155,9 +155,9 @@ s32 func_020e7b6c(void) {
                 func_0208ff28(v1, v2);
                 break;
             case 4:
-                v6 = data_02159e64;
-                if (v6->mUnk_a4 != 0) {
-                    v7 = v6->mUnk_9a;
+                v6 = gMessageWindow;
+                if (v6->mIsClosed != 0) {
+                    v7 = v6->mChoice;
                     if (v7 != 0) {
                         if (v7 == 1) {
                             v3->mUnk_04 = 0;

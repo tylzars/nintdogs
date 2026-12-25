@@ -44,7 +44,7 @@ void func_020e4110(struct Unk0203b934_108 *a0) {
                 return;
             }
             if (a0->mUnk_2a == 1) {
-                if (data_02159e64->mUnk_a4 == 0) {
+                if (gMessageWindow->mIsClosed == 0) {
                     return;
                 }
                 a0->mUnk_2a = 0;

@@ -45,10 +45,10 @@
 #include "main/code_02108e70.h"
 #include "main/code_02109614.h"
 
-struct Unk02144f7cB *data_02144f7c[14] = {&data_02144f5c,    &data_02144fb4,      &data_02145068,    &data_02145014,
-                                          &data_02147998,    &data_021450cc,      &data_02146370,    &data_02147938,
-                                          &data_02146390,    &gDsPointHandlers,   &gDsJudgeHandlers, &gAgCountHandlers,
-                                          &gAgPointHandlers, &gScriptNextHandlers};
+struct PanelHandlers *data_02144f7c[14] = {&data_02144f5c,    &data_02144fb4,      &data_02145068,    &data_02145014,
+                                           &data_02147998,    &data_021450cc,      &data_02146370,    &data_02147938,
+                                           &data_02146390,    &gDsPointHandlers,   &gDsJudgeHandlers, &gAgCountHandlers,
+                                           &gAgPointHandlers, &gScriptNextHandlers};
 
 struct PanelState *data_0215a008;
 
@@ -75,7 +75,7 @@ static inline void func_020fb044_inline(s32 a0) {
     v1->mNextPanelId = 0;
     v1->mState = 1;
     v1->mHandlers = data_02144f7c[a0];
-    v1->mHandlers->mUnk_00(&v1->mWork);
+    v1->mHandlers->mInit(&v1->mWork);
 }
 
 static inline void func_020fb044_inline2(struct PanelState *a0) {
@@ -133,7 +133,7 @@ void func_020fb008(void) {
 
 void func_020fadd4(void) {
     struct PanelState *v1;
-    struct Unk02144f7cB *v2;
+    struct PanelHandlers *v2;
     s32 v4;
     s32 v14;
 
@@ -142,38 +142,38 @@ void func_020fadd4(void) {
         return;
     }
     v2 = v1->mHandlers;
-    v2->mUnk_04(&v1->mWork);
+    v2->mAdvance(&v1->mWork);
     v4 = v1->mState;
     switch (v4) {
         case 1:
-            v2->mUnk_10(&v1->mWork);
+            v2->mSetupOpen(&v1->mWork);
             v1->mOpenDone = 0;
             v1->mState = 2;
-            v2->mUnk_14(&v1->mWork);
+            v2->mAdvanceOpen(&v1->mWork);
             return;
         case 2:
-            v2->mUnk_14(&v1->mWork);
+            v2->mAdvanceOpen(&v1->mWork);
             if (v1->mOpenDone != 0) {
                 v1->mOpenDone = 0;
                 v1->mState = 3;
             }
             return;
         case 3:
-            v2->mUnk_08(&v1->mWork);
+            v2->mSetupMain(&v1->mWork);
             v1->mState = 4;
-            v2->mUnk_0c(&v1->mWork);
+            v2->mAdvanceMain(&v1->mWork);
             return;
         case 4:
-            v2->mUnk_0c(&v1->mWork);
+            v2->mAdvanceMain(&v1->mWork);
             return;
         case 5:
-            v2->mUnk_18(&v1->mWork);
+            v2->mSetupClose(&v1->mWork);
             v1->mCloseDone = 0;
             v1->mState = 6;
-            v2->mUnk_1c(&v1->mWork);
+            v2->mAdvanceClose(&v1->mWork);
             return;
         case 6:
-            v2->mUnk_1c(&v1->mWork);
+            v2->mAdvanceClose(&v1->mWork);
             if (v1->mCloseDone != 0) {
                 v1->mCloseDone = 0;
                 v1->mState = 0;

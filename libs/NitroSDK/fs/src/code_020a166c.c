@@ -13,17 +13,17 @@
 #include "main/code_02102570.h"
 #include "main/code_02102e30.h"
 
-void func_020a16b4(void) {}
+void NopSetupDogHotelTopSceneLeave(void) {}
 
-void func_020a166c(void) {
-    struct Console *v1;
+void UpdateDogHotelTopSceneLeave(void) {
+    struct Console *console;
 
-    v1 = data_02159eb4;
-    if (v1->mNextScene == 0x1d) {
-        if (v1->mFadeLevel == 0) {
-            v1->mLeaveDone = 1;
+    console = data_02159eb4;
+    if (console->mNextScene == 0x1d) {
+        if (console->mFadeLevel == 0) {
+            console->mLeaveDone = 1;
         }
         return;
     }
-    v1->mLeaveDone = 1;
+    console->mLeaveDone = 1;
 }

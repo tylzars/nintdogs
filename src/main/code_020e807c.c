@@ -86,7 +86,7 @@ u16 *func_020e8a10(s32 a0, s32 a1) {
 
 void func_020e88d4(struct Unk0203b934_108 *a0) {
     s32 v1;
-    struct Unk0209d90cW *v2;
+    struct MessageWindow *v2;
     s32 v3;
 
     v1 = a0->mUnk_2e;
@@ -98,11 +98,11 @@ void func_020e88d4(struct Unk0203b934_108 *a0) {
             func_020d2c64(9, 0x2711, 0, func_020e8a10, 0);
             return;
         case 1:
-            v2 = data_02159e64;
-            if (v2->mUnk_a4 == 0) {
+            v2 = gMessageWindow;
+            if (v2->mIsClosed == 0) {
                 return;
             }
-            v3 = v2->mUnk_9a;
+            v3 = v2->mChoice;
             switch (v3) {
                 default:
                     return;
@@ -135,7 +135,7 @@ void func_020e86b4(struct Unk0203b934_108 *a0) {
     s32 v1;
     s32 v2;
     s16 v3;
-    struct Unk0209d90cW *v4;
+    struct MessageWindow *v4;
     s32 v5;
     struct Unk020e85f4B *v6;
 
@@ -172,11 +172,11 @@ void func_020e86b4(struct Unk0203b934_108 *a0) {
                     }
                     break;
                 case 1:
-                    v4 = data_02159e64;
-                    if (v4->mUnk_a4 == 0) {
+                    v4 = gMessageWindow;
+                    if (v4->mIsClosed == 0) {
                         return;
                     }
-                    v5 = v4->mUnk_9a;
+                    v5 = v4->mChoice;
                     switch (v5) {
                         default:
                             return;

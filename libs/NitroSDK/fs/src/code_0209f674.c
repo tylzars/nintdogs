@@ -49,138 +49,138 @@
 #include "main/code_020a05c8.h"
 #include "main/code_02102e30.h"
 
-struct SceneHandlers data_0213dfb0 = {0,
-                                      'Grp-',
-                                      'Shop',
-                                      func_0209f9c0,
-                                      func_0209f9bc,
-                                      func_0209f998,
-                                      func_0209f75c,
-                                      func_0209f758,
-                                      (s32(*)()) func_0209f754,
-                                      func_0209f70c,
-                                      func_0209f6b4,
-                                      func_0209f6a0,
-                                      func_0209f674};
+struct SceneHandlers gRecycleGroupSceneHandlers = {0,
+                                                   'Grp-',
+                                                   'Shop',
+                                                   InitRecycleGroupScene,
+                                                   NopUpdateRecycleGroupScene,
+                                                   SetupRecycleGroupSceneMain,
+                                                   UpdateRecycleGroupSceneMain,
+                                                   NopRecycleGroupSceneBeforeTransfer,
+                                                   (s32(*)()) NopRecycleGroupSceneAfterTransfer,
+                                                   SetupRecycleGroupSceneEnter,
+                                                   UpdateRecycleGroupSceneEnter,
+                                                   SetupRecycleGroupSceneLeave,
+                                                   UpdateRecycleGroupSceneLeave};
 
-void func_0209f9bc(void) {}
+void NopUpdateRecycleGroupScene(void) {}
 
-void func_0209f998(struct Unk0209f75c *a0) {
+void SetupRecycleGroupSceneMain(struct RecycleGroupScene *scene) {
     SetKeepTouchEnabled(1);
-    a0->mUnk_00 = 0;
-    a0->mUnk_04 = 0;
+    scene->mStateFrames = 0;
+    scene->mState = 0;
 }
 
-void func_0209f75c(struct Unk0209f75c *a0) {
-    s32 v8;
-    s32 v7;
-    s32 v6;
-    struct Console *v5;
-    s32 v4;
-    s32 v3;
-    struct Unk0209f75cB *v2;
-    s32 v1;
+void UpdateRecycleGroupSceneMain(struct RecycleGroupScene *scene) {
+    s32 rect;
+    s32 touchX;
+    s32 touchY;
+    struct Console *console;
+    s32 windowState;
+    s32 isSliding;
+    struct Unk0209f75cB *params;
+    s32 state;
 
-    v1 = a0->mUnk_04;
-    v2 = &a0->mUnk_1cc0;
-    switch (v1) {
+    state = scene->mState;
+    params = &scene->mShopParams;
+    switch (state) {
         default:
             return;
         case 0:
-            v3 = 1;
-            v4 = data_02159e64->mUnk_6c;
-            if (v4 != 1 && v4 != 8) {
-                v3 = 0;
+            isSliding = 1;
+            windowState = gMessageWindow->mState;
+            if (windowState != 1 && windowState != 8) {
+                isSliding = 0;
             }
-            if (v3 != 0) {
+            if (isSliding != 0) {
                 return;
             }
-            v5 = data_02159eb4;
-            if (v5->mKeepPress == 1) {
-                a0->mUnk_04 = 2;
+            console = data_02159eb4;
+            if (console->mKeepPress == 1) {
+                scene->mState = 2;
                 return;
             }
-            if (v5->mSubTouchEnabled == 0) {
+            if (console->mSubTouchEnabled == 0) {
                 return;
             }
-            v6 = gTouchState.mY;
-            v7 = gTouchState.mX;
-            v8 = func_021027bc(2, v7, v6);
-            a0->mUnk_08 = -1;
+            touchY = gTouchState.mY;
+            touchX = gTouchState.mX;
+            rect = func_021027bc(2, touchX, touchY);
+            scene->mItemGroup = -1;
             if ((gTouchState.mFlags & 2) == 0) {
                 return;
             }
-            switch (v8) {
+            switch (rect) {
                 case 1:
-                    a0->mUnk_08 = 0;
-                    a0->mUnk_0c = 0xf;
+                    scene->mItemGroup = 0;
+                    scene->mPressCell = 0xf;
                     break;
                 case 3:
-                    a0->mUnk_08 = 1;
-                    a0->mUnk_0c = 0x11;
+                    scene->mItemGroup = 1;
+                    scene->mPressCell = 0x11;
                     break;
                 case 4:
-                    a0->mUnk_08 = 2;
-                    a0->mUnk_0c = 0x12;
+                    scene->mItemGroup = 2;
+                    scene->mPressCell = 0x12;
                     break;
                 case 0:
-                    a0->mUnk_08 = 3;
-                    a0->mUnk_0c = 0xe;
+                    scene->mItemGroup = 3;
+                    scene->mPressCell = 0xe;
                     break;
                 case 2:
-                    a0->mUnk_08 = 4;
-                    a0->mUnk_0c = 0x10;
+                    scene->mItemGroup = 4;
+                    scene->mPressCell = 0x10;
                     break;
                 case 5:
-                    a0->mUnk_08 = 5;
-                    a0->mUnk_0c = 0x13;
+                    scene->mItemGroup = 5;
+                    scene->mPressCell = 0x13;
                     break;
                 case 6:
-                    a0->mUnk_08 = 6;
-                    a0->mUnk_0c = 0x14;
+                    scene->mItemGroup = 6;
+                    scene->mPressCell = 0x14;
                     break;
             }
-            if (a0->mUnk_08 == -1) {
+            if (scene->mItemGroup == -1) {
                 return;
             }
-            a0->mUnk_1c18 = v7;
-            a0->mUnk_1c1a = v6;
-            a0->mUnk_04 = 1;
-            func_02102c14(2, a0->mUnk_0c, 1);
+            scene->mTouchX = touchX;
+            scene->mTouchY = touchY;
+            scene->mState = 1;
+            func_02102c14(2, scene->mPressCell, 1);
             func_0208ff8c(0x17);
             SetKeepTouchEnabled(0);
             return;
         case 1:
-            a0->mUnk_00 = a0->mUnk_00 + 1;
-            if (a0->mUnk_00 <= 0xa) {
+            scene->mStateFrames = scene->mStateFrames + 1;
+            if (scene->mStateFrames <= 0xa) {
                 return;
             }
-            a0->mUnk_00 = 0;
-            a0->mUnk_04 = 0;
-            RequestRecycleShopScene(a0->mUnk_08);
+            scene->mStateFrames = 0;
+            scene->mState = 0;
+            RequestRecycleShopScene(scene->mItemGroup);
             return;
         case 2:
             if (data_02159eb4->mKeepPressDone != 1) {
                 return;
             }
             func_0208920c(0x1e);
-            v2->mUnk_18 = 1;
+            params->mExitRequested = TRUE;
             return;
     }
 }
 
-void func_0209f758(void) {}
+void NopRecycleGroupSceneBeforeTransfer(void) {}
 
-void func_0209f754(void) {}
+void NopRecycleGroupSceneAfterTransfer(void) {}
 
-void func_0209f70c(struct Unk0209f75c *a0) {
+void SetupRecycleGroupSceneEnter(struct RecycleGroupScene *scene) {
     if (data_02159eb4->mPrevScene != 0x17) {
         return;
     }
-    func_02102030(0x14, a0->mUnk_1c18, a0->mUnk_1c1a);
+    func_02102030(0x14, scene->mTouchX, scene->mTouchY);
 }
 
-void func_0209f6b4(void) {
+void UpdateRecycleGroupSceneEnter(void) {
     if (data_02159eb4->mPrevScene == 0x17) {
         if (func_02101ff4() == 0) {
             return;
@@ -192,16 +192,16 @@ void func_0209f6b4(void) {
     }
 }
 
-void func_0209f6a0(struct Unk0209f75c *a0) {
-    a0->mUnk_00 = 0;
+void SetupRecycleGroupSceneLeave(struct RecycleGroupScene *scene) {
+    scene->mStateFrames = 0;
     func_020d2c38();
 }
 
-void func_0209f674(void) {
-    struct Console *v1;
+void UpdateRecycleGroupSceneLeave(void) {
+    struct Console *console;
 
-    v1 = data_02159eb4;
-    if (v1->mFadeLevel == 0) {
-        v1->mLeaveDone = 1;
+    console = data_02159eb4;
+    if (console->mFadeLevel == 0) {
+        console->mLeaveDone = 1;
     }
 }

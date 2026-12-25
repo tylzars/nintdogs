@@ -42,9 +42,9 @@
 #include "main/code_02107b64.h"
 #include "screen_data_unpack.h"
 
-struct Unk02144f7cB gDsPointHandlers = {InitDsPoint,           AdvanceDsPoint,      NopSetupDsPointMain,
-                                        NopAdvanceDsPointMain, NopSetupDsPointOpen, AdvanceDsPointOpen,
-                                        SetupDsPointClose,     AdvanceDsPointClose};
+struct PanelHandlers gDsPointHandlers = {InitDsPoint,           AdvanceDsPoint,      NopSetupDsPointMain,
+                                         NopAdvanceDsPointMain, NopSetupDsPointOpen, AdvanceDsPointOpen,
+                                         SetupDsPointClose,     AdvanceDsPointClose};
 
 u16 gDsPointTopSlideCells[4] = {3, 4, 0xffff, 0};
 u16 gDsPointLeftSlideCells[4] = {0, 1, 2, 0xffff};

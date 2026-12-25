@@ -68,7 +68,7 @@ struct Unk020f0cb4Z {
 
 struct Unk020f05e0 {
     /* 0000 */ s32 mUnk_00;
-    /* 0004 */ struct Unk0209fea8 mUnk_04;
+    /* 0004 */ struct ScrollList mUnk_04;
     /* 006c */ struct ItemEntry mUnk_6c[70];
     /* 092c */ s32 mUnk_92c;
     /* 0930 */ s32 mUnk_930;

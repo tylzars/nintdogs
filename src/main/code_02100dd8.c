@@ -673,7 +673,7 @@ void func_021010b8(struct Unk020ffcb4 *a0, s32 a1) {
     struct ItemEntry *v4;
     struct Unk02101258B b0;
 
-    v1 = a0->mUnk_2c.mUnk_48;
+    v1 = a0->mUnk_2c.mScroll;
     v2 = 0;
     v3 = 0;
     v4 = &a0->mUnk_94[v1] - 1;
@@ -693,7 +693,7 @@ void func_021010b8(struct Unk020ffcb4 *a0, s32 a1) {
     if (v5 == -1) {
         return;
     }
-    v9 = (a0->mUnk_2c.mUnk_50 + v5) % 5;
+    v9 = (a0->mUnk_2c.mTopSlot + v5) % 5;
     func_021013cc(&b0, v9);
     func_02101258(a0, &b0, v2);
     func_02103240(2, v9 + data_02131654[a0->mUnk_14], func_02103268(2, 0x28));

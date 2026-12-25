@@ -10,7 +10,7 @@ struct NumberDisplay;
 struct Unk02104de0;
 struct Unk02105214;
 struct SceneHandlers;
-struct Unk02144f7cB;
+struct PanelHandlers;
 
 struct Unk02104de0 {
     /* 00 */ s32 mUnk_00;
@@ -30,8 +30,8 @@ struct Unk02105214 {
     /* 18 */ s32 mUnk_18;
 };
 
-extern struct Unk02144f7cB data_02146390;
-extern struct Unk02144f7cB data_02146370;
+extern struct PanelHandlers data_02146390;
+extern struct PanelHandlers data_02146370;
 extern u16 data_02146358[];
 extern u16 data_02146364[];
 

@@ -42,9 +42,9 @@
 #include "main/code_02107b64.h"
 #include "screen_data_unpack.h"
 
-struct Unk02144f7cB gDsJudgeHandlers = {InitDsJudge,           AdvanceDsJudge,     NopSetupDsJudgeMain,
-                                        NopAdvanceDsJudgeMain, SetupDsJudgeOpen,   AdvanceDsJudgeOpen,
-                                        NopSetupDsJudgeClose,  AdvanceDsJudgeClose};
+struct PanelHandlers gDsJudgeHandlers = {InitDsJudge,           AdvanceDsJudge,     NopSetupDsJudgeMain,
+                                         NopAdvanceDsJudgeMain, SetupDsJudgeOpen,   AdvanceDsJudgeOpen,
+                                         NopSetupDsJudgeClose,  AdvanceDsJudgeClose};
 
 u16 data_02147278[6] = {1, 8, 9, 0xa, 0xb, 0xffff};
 u16 data_0214726c[6] = {0, 4, 5, 6, 7, 0xffff};

@@ -43,40 +43,40 @@
 #include "screen_data_unpack.h"
 #include "registers.h"
 
-struct SceneHandlers data_0213d1d0 = {0,
-                                      'Ptl-',
-                                      'Knnl',
-                                      func_0209b748,
-                                      func_0209b744,
-                                      func_0209b724,
-                                      func_0209b43c,
-                                      func_0209b3ec,
-                                      (s32(*)()) func_0209b3e8,
-                                      func_0209b2cc,
-                                      func_0209b160,
-                                      func_0209b15c,
-                                      func_0209b114};
+struct SceneHandlers gKennelTopSceneHandlers = {0,
+                                                'Ptl-',
+                                                'Knnl',
+                                                InitKennelTopScene,
+                                                NopUpdateKennelTopScene,
+                                                SetupKennelTopSceneMain,
+                                                UpdateKennelTopSceneMain,
+                                                KennelTopSceneBeforeTransfer,
+                                                (s32(*)()) NopKennelTopSceneAfterTransfer,
+                                                SetupKennelTopSceneEnter,
+                                                UpdateKennelTopSceneEnter,
+                                                func_0209b15c,
+                                                func_0209b114};
 
-s32 data_021555f0;
+s32 gKennelIntroShown;
 
-void func_0209b748(void) {
-    NNSG2dBinaryFileHeader *v1;
-    NNSG2dBinaryFileHeader *v2;
-    NNSG2dBinaryFileHeader *v3;
-    void *v4;
-    NNSG2dBinaryFileHeader *v5;
+void InitKennelTopScene(void) {
+    NNSG2dBinaryFileHeader *rects;
+    NNSG2dBinaryFileHeader *cellLayout;
+    NNSG2dBinaryFileHeader *labelLayout;
+    void *nceData;
+    NNSG2dBinaryFileHeader *palette;
 
     func_020ff1b4(0x29);
-    v1 = func_020ff0dc(0x29, "/ht_kennelTop_00.bnbl");
-    v2 = func_020ff0dc(0x29, "/ht_kennelTop_00.bncl");
-    v3 = func_020ff0dc(0x29, "/ht_kennelTop_00.bnll");
-    v4 = func_020ff0dc(0x29, "/ht_kennelTop_obj_00.nce.bncd");
-    v5 = func_020ff0dc(0x29, "/ht_kennelTop_obj_00.NCLR");
-    func_0210350c(2, v1);
-    func_02103540(2, v2);
-    func_021034d8(2, v3);
-    func_0210334c(2, v4);
-    func_021032f0(2, v5);
+    rects = func_020ff0dc(0x29, "/ht_kennelTop_00.bnbl");
+    cellLayout = func_020ff0dc(0x29, "/ht_kennelTop_00.bncl");
+    labelLayout = func_020ff0dc(0x29, "/ht_kennelTop_00.bnll");
+    nceData = func_020ff0dc(0x29, "/ht_kennelTop_obj_00.nce.bncd");
+    palette = func_020ff0dc(0x29, "/ht_kennelTop_obj_00.NCLR");
+    func_0210350c(2, rects);
+    func_02103540(2, cellLayout);
+    func_021034d8(2, labelLayout);
+    func_0210334c(2, nceData);
+    func_021032f0(2, palette);
     func_020ed458(0x29, "/ht_kennelTop_bg_00.NCLR", "/ht_kennelTop_bg_00.NCGR", "", "/ht_kennelTop_bg_00.NSCR");
     data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_838 = 5;
     data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
@@ -88,87 +88,87 @@ void func_0209b748(void) {
     func_02102c14(2, 3, 0);
 }
 
-void func_0209b744(void) {}
+void NopUpdateKennelTopScene(void) {}
 
-void func_0209b724(struct Unk0209b2ccZ *a0) {
+void SetupKennelTopSceneMain(struct KennelTopScene *scene) {
     SetKeepTouchEnabled(1);
-    a0->mUnk_04 = 0;
+    scene->mStateFrames = 0;
 }
 
-void func_0209b43c(struct Unk0209b2ccZ *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    struct Console *v4;
-    s32 v6;
-    s32 v5;
-    s32 v7;
+void UpdateKennelTopSceneMain(struct KennelTopScene *scene) {
+    s32 state;
+    s32 isSliding;
+    s32 windowState;
+    struct Console *console;
+    s32 touchX;
+    s32 touchY;
+    s32 rect;
 
-    v1 = a0->mUnk_0c;
-    switch (v1) {
+    state = scene->mState;
+    switch (state) {
         case 2:
-            v2 = 1;
-            v3 = data_02159e64->mUnk_6c;
-            if (v3 != 1 && v3 != 8) {
-                v2 = 0;
+            isSliding = 1;
+            windowState = gMessageWindow->mState;
+            if (windowState != 1 && windowState != 8) {
+                isSliding = 0;
             }
-            if (v2 != 0) {
+            if (isSliding != 0) {
                 return;
             }
-            v4 = data_02159eb4;
-            if (v4->mKeepPress == 1) {
-                a0->mUnk_0c = 5;
+            console = data_02159eb4;
+            if (console->mKeepPress == 1) {
+                scene->mState = 5;
                 return;
             }
-            if (v4->mSubTouchEnabled == 0) {
+            if (console->mSubTouchEnabled == 0) {
                 return;
             }
-            v5 = gTouchState.mY;
-            v6 = gTouchState.mX;
-            v7 = func_021027bc(2, v6, v5);
+            touchY = gTouchState.mY;
+            touchX = gTouchState.mX;
+            rect = func_021027bc(2, touchX, touchY);
             if ((gTouchState.mFlags & 2) == 0) {
                 return;
             }
-            switch (v7) {
+            switch (rect) {
                 default:
                     return;
                 case 0:
-                    a0->mUnk_1c18 = v6;
-                    a0->mUnk_1c1a = v5;
+                    scene->mTouchX = touchX;
+                    scene->mTouchY = touchY;
                     func_02102c14(2, 1, 1);
                     SetKeepTouchEnabled(0);
                     func_0208ff8c(0x22);
-                    a0->mUnk_0c = 3;
-                    a0->mUnk_10 = 0;
+                    scene->mState = 3;
+                    scene->mChoice = 0;
                     return;
                 case 1:
-                    a0->mUnk_1c18 = v6;
-                    a0->mUnk_1c1a = v5;
+                    scene->mTouchX = touchX;
+                    scene->mTouchY = touchY;
                     func_02102c14(2, 3, 1);
                     SetKeepTouchEnabled(0);
                     func_0208ff8c(0x22);
-                    a0->mUnk_0c = 3;
-                    a0->mUnk_10 = 1;
+                    scene->mState = 3;
+                    scene->mChoice = 1;
                     return;
             }
             break;
         case 3:
-            a0->mUnk_04 = a0->mUnk_04 + 1;
-            if (a0->mUnk_04 <= 0xa) {
+            scene->mStateFrames = scene->mStateFrames + 1;
+            if (scene->mStateFrames <= 0xa) {
                 return;
             }
             func_02102c14(2, 1, 0);
             func_02102c14(2, 3, 0);
-            a0->mUnk_04 = 0;
-            a0->mUnk_0c = 4;
+            scene->mStateFrames = 0;
+            scene->mState = 4;
             return;
         case 4:
-            a0->mUnk_04 = a0->mUnk_04 + 1;
-            if (a0->mUnk_04 <= 0xa) {
+            scene->mStateFrames = scene->mStateFrames + 1;
+            if (scene->mStateFrames <= 0xa) {
                 return;
             }
-            a0->mUnk_04 = 0;
-            if (a0->mUnk_10 == 0) {
+            scene->mStateFrames = 0;
+            if (scene->mChoice == 0) {
                 RequestShopScene(4);
                 func_020d2c38();
                 return;
@@ -182,11 +182,11 @@ void func_0209b43c(struct Unk0209b2ccZ *a0) {
             data_02159e74->mUnk_04->mUnk_0a = -2;
             return;
         case 6:
-            if (data_02159e64->mUnk_a4 == 0) {
+            if (gMessageWindow->mIsClosed == 0) {
                 return;
             }
             func_020d2c64(8, 0x238c, 1, 0, 1);
-            a0->mUnk_0c = 2;
+            scene->mState = 2;
             return;
         case 0:
         case 1:
@@ -195,39 +195,39 @@ void func_0209b43c(struct Unk0209b2ccZ *a0) {
     }
 }
 
-void func_0209b3ec(struct Unk0209b2ccZ *a0) {
-    s32 v1;
-    s32 v2;
+void KennelTopSceneBeforeTransfer(struct KennelTopScene *scene) {
+    s32 state;
+    s32 level;
 
-    v1 = a0->mUnk_0c;
-    if (v1 != 0 && v1 != 1) {
+    state = scene->mState;
+    if (state != 0 && state != 1) {
         return;
     }
-    v2 = a0->mUnk_00;
-    G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 0, 4, v2, 0x10 - v2);
+    level = scene->mFadeFrames;
+    G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 0, 4, level, 0x10 - level);
 }
 
-void func_0209b3e8(void) {}
+void NopKennelTopSceneAfterTransfer(void) {}
 
-void func_0209b2cc(struct Unk0209b2ccZ *a0) {
-    s32 *v1;
+void SetupKennelTopSceneEnter(struct KennelTopScene *scene) {
+    s32 *greetingShown;
 
-    a0->mUnk_00 = 0;
-    a0->mUnk_0c = 0;
-    v1 = &a0->mUnk_1ce4;
+    scene->mFadeFrames = 0;
+    scene->mState = 0;
+    greetingShown = &scene->mGreetingShown;
     if (data_02159eb4->mPrevScene == 0x17) {
-        func_02102030(0x14, a0->mUnk_1c18, a0->mUnk_1c1a);
+        func_02102030(0x14, scene->mTouchX, scene->mTouchY);
     }
-    if (*v1 == 0) {
-        if (func_020d01f8() == 0 && data_021555f0 == 0) {
+    if (*greetingShown == 0) {
+        if (func_020d01f8() == 0 && gKennelIntroShown == 0) {
             func_020d2c64(8, 0x235a, 0, 0, 0);
             data_02159eb4->mFadeLevel = 0x10;
-            data_021555f0 = 1;
-            a0->mUnk_08 = 1;
+            gKennelIntroShown = TRUE;
+            scene->mShowsIntro = TRUE;
         } else {
             func_020d2c64(8, 0x238c, 0, 0, 1);
         }
-        *v1 = 1;
+        *greetingShown = TRUE;
     }
     if (func_020d01f8() != 0) {
         ResetKeepButtons();
@@ -238,11 +238,11 @@ void func_0209b2cc(struct Unk0209b2ccZ *a0) {
     SetKeepTouchEnabled(0);
 }
 
-void func_0209b160(struct Unk0209b2ccZ *a0) {
-    s32 v1;
+void UpdateKennelTopSceneEnter(struct KennelTopScene *scene) {
+    s32 state;
 
-    if (a0->mUnk_08 != 0) {
-        a0->mUnk_0c = 6;
+    if (scene->mShowsIntro != 0) {
+        scene->mState = 6;
         func_02102c34(2, 0, 0);
         func_02102c34(2, 2, 0);
         func_02102c14(2, 0, 1);
@@ -255,29 +255,29 @@ void func_0209b160(struct Unk0209b2ccZ *a0) {
     }
     func_02101fd8();
     func_02102c14(2, 2, 1);
-    v1 = a0->mUnk_0c;
-    switch (v1) {
+    state = scene->mState;
+    switch (state) {
         default:
             return;
         case 0:
-            a0->mUnk_00 = a0->mUnk_00 + 1;
-            if (a0->mUnk_00 <= 0x10) {
+            scene->mFadeFrames = scene->mFadeFrames + 1;
+            if (scene->mFadeFrames <= 0x10) {
                 return;
             }
             func_02102c34(2, 2, 0);
             func_02102c34(2, 0, 1);
             func_02102c14(2, 0, 1);
-            a0->mUnk_00 = 0;
-            a0->mUnk_0c = 1;
+            scene->mFadeFrames = 0;
+            scene->mState = 1;
             return;
         case 1:
-            a0->mUnk_00 = a0->mUnk_00 + 1;
-            if (a0->mUnk_00 <= 0x10) {
+            scene->mFadeFrames = scene->mFadeFrames + 1;
+            if (scene->mFadeFrames <= 0x10) {
                 return;
             }
             func_02102c34(2, 0, 0);
-            a0->mUnk_00 = 0;
-            a0->mUnk_0c = 2;
+            scene->mFadeFrames = 0;
+            scene->mState = 2;
             func_020edc34();
             return;
     }

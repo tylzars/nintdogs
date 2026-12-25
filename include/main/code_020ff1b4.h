@@ -73,7 +73,7 @@ struct Unk020ffcb4 {
     /* 0020 */ s32 mUnk_20;
     /* 0024 */ s32 mUnk_24;
     /* 0028 */ s32 mUnk_28;
-    /* 002c */ struct Unk0209fea8 mUnk_2c;
+    /* 002c */ struct ScrollList mUnk_2c;
     /* 0094 */ struct ItemEntry mUnk_94[70];
     /* 0954 */ s16 mUnk_954[3];
     /* 095a */ s16 mUnk_95a[3];

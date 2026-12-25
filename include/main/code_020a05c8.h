@@ -2,6 +2,6 @@
 
 #include "types.h"
 
-struct Unk0209fea8;
+struct ScrollList;
 
-void func_020a05c8(struct Unk0209fea8 *a0);
+void UpdateScrollListDrag(struct ScrollList *list);

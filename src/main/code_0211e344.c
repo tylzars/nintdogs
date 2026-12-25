@@ -178,7 +178,7 @@ void InitOwnerInfoScene(struct Unk0211fa88 *scene) {
             }
         }
     }
-    func_020ff5e8(2, 7, 0xa, scene->mUnk_17c.mUnk_00, scene->mUnk_17c.mUnk_04, scene->mUnk_17c.mUnk_08, 0, 0);
+    func_020ff5e8(2, 7, 0xa, scene->mUnk_17c.mCellLayout, scene->mUnk_17c.mNceData, scene->mUnk_17c.mPalette, 0, 0);
     markIndex = 0;
     zeroFlag = 0;
     for (dogIndex = 0; dogIndex < 3; dogIndex++) {

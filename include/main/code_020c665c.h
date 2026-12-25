@@ -16,7 +16,7 @@ struct Unk020c6858Z;
 struct Unk020c69a0Z;
 struct Unk020c7020Z;
 struct Unk020e565cB;
-struct Unk02123cfc_108;
+struct DogIconImages;
 struct Unk02130384;
 struct Unk02140fe8;
 struct Unk0214cf5cB;

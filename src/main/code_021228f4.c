@@ -82,11 +82,11 @@ void InitFriendInfoScene(struct Unk021229f8 *scene) {
     struct Unk020cb9f8 *messages;
     struct Unk021229f8 *work;
     struct Unk021229f8 *lastWork;
-    struct Unk02123cfc_108 ownerIcon;
+    struct DogIconImages ownerIcon;
     struct Unk020cdee8 *dogs[3] = {0};
     u16 commentFirstLine[14];
     u16 commentSecondLine[14];
-    struct Unk02123cfc_108 dogIcon;
+    struct DogIconImages dogIcon;
 
     self->mUnk_08 = 0;
     func_020ff1b4(0x16);
@@ -145,11 +145,11 @@ void InitFriendInfoScene(struct Unk021229f8 *scene) {
             }
         }
     }
-    func_020ff5e8(2, 5, 0xa, ownerIcon.mUnk_00, ownerIcon.mUnk_04, ownerIcon.mUnk_08, 0, 0);
+    func_020ff5e8(2, 5, 0xa, ownerIcon.mCellLayout, ownerIcon.mNceData, ownerIcon.mPalette, 0, 0);
     for (i = 0; i < 3; i++) {
         if (dogs[i] != NULL) {
             func_020c6a7c(func_020ff0ac(), dogs[i]->mBreed, dogs[i]->mVariant, &dogIcon);
-            func_020ff5e8(2, data_02131a5c[i], i + 0xb, dogIcon.mUnk_00, dogIcon.mUnk_04, dogIcon.mUnk_08, 0, 0);
+            func_020ff5e8(2, data_02131a5c[i], i + 0xb, dogIcon.mCellLayout, dogIcon.mNceData, dogIcon.mPalette, 0, 0);
         }
     }
     func_020ecdcc(&self->mUnk_64, 2, 0x2b, 0x15, 2, profile->mUnk_00.mUnk_5a, 1, 0);
@@ -198,7 +198,7 @@ void UpdateFriendInfoSceneMain(struct Unk021229f8 *scene) {
     s32 leaveBlend;
     s32 leaveShift;
     BOOL fadeOutDone;
-    struct Unk0209d90cW *window;
+    struct MessageWindow *window;
 
     scene->mUnk_00 = scene->mUnk_04;
     state = scene->mUnk_00;
@@ -306,9 +306,9 @@ void UpdateFriendInfoSceneMain(struct Unk021229f8 *scene) {
             }
             break;
         case FRIEND_INFO_STATE_CONFIRM_ERASE:
-            window = data_02159e64;
-            if (window->mUnk_a4 != 0) {
-                if (window->mUnk_9a != 0) {
+            window = gMessageWindow;
+            if (window->mIsClosed != 0) {
+                if (window->mChoice != 0) {
                     scene->mUnk_04 = FRIEND_INFO_STATE_MAIN;
                     scene->mBackPressed = FALSE;
                 } else {

@@ -24,7 +24,7 @@
 #include "sin_cos_table.h"
 
 static inline s32 func_02115ea0_inline(void) {
-    return data_02159e64->mUnk_6c != 0 && data_02159e64->mUnk_74 != 0;
+    return gMessageWindow->mState != 0 && gMessageWindow->mUnk_74 != 0;
 }
 
 static inline void func_02115ea0_inline2(struct ItemObject *a0) {
@@ -123,7 +123,7 @@ void func_02115ea0(struct ItemObject *a0) {
         }
     }
     if (a0->mStatus.mKind == 0x64) {
-        if (data_02159e64->mUnk_6c == 2 && func_02115ea0_inline()) {
+        if (gMessageWindow->mState == 2 && func_02115ea0_inline()) {
             SetKeepTouchEnabled(1);
         } else {
             SetKeepTouchEnabled(0);
@@ -239,7 +239,7 @@ void func_02115ea0(struct ItemObject *a0) {
                 return;
             }
             v4 = RectTableFindContaining(v2->mUnk_60, data_02159e94->mUnk_86 + 0x80, 0x60 - data_02159e94->mUnk_88);
-            if (data_02159e64->mUnk_6c != 2 || !func_02115ea0_inline()) {
+            if (gMessageWindow->mState != 2 || !func_02115ea0_inline()) {
                 v4 = -1;
             }
             if (v2->mUnk_1c >= 0xeef && v2->mUnk_1c <= 0x20b6) {
@@ -386,10 +386,10 @@ void func_02115ea0(struct ItemObject *a0) {
             v2->mUnk_00 = 0;
             return;
         case 4:
-            if (data_02159e64->mUnk_a4 == 0) {
+            if (gMessageWindow->mIsClosed == 0) {
                 return;
             }
-            if (data_02159e64->mUnk_9a == 0) {
+            if (gMessageWindow->mChoice == 0) {
                 func_02088ee4();
             }
             v2->mUnk_a4[10].mVisible = 1;

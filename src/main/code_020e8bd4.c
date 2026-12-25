@@ -88,7 +88,7 @@ void func_020e95bc(struct Unk0203b934_108 *a0) {
             func_020d2c64(2, 0xcfa, 0, func_020ea260, 0);
             return;
         case 1:
-            if (data_02159e64->mUnk_a4 == 0) {
+            if (gMessageWindow->mIsClosed == 0) {
                 return;
             }
             v5 = data_02159e7c->mUnk_00;
@@ -118,7 +118,7 @@ void func_020e95bc(struct Unk0203b934_108 *a0) {
             func_0208d438(0x1d, 0x7f);
             return;
         case 2:
-            if (data_02159e64->mUnk_a4 != 0) {
+            if (gMessageWindow->mIsClosed != 0) {
                 a0->mUnk_102 = 3;
             }
             return;
@@ -197,7 +197,7 @@ void func_020e93dc(struct Unk0203b934_108 *a0) {
                 default:
                     return;
                 case 0:
-                    if (data_02159e64->mUnk_a4 == 0) {
+                    if (gMessageWindow->mIsClosed == 0) {
                         return;
                     }
                     a0->mUnk_2a = 1;
@@ -205,7 +205,7 @@ void func_020e93dc(struct Unk0203b934_108 *a0) {
                     func_02088e24();
                     return;
                 case 1:
-                    if (data_02159e64->mUnk_a4 == 0) {
+                    if (gMessageWindow->mIsClosed == 0) {
                         return;
                     }
                     func_020decd0(a0, 2);
@@ -269,7 +269,7 @@ void func_020e9204(struct Unk020e9204 *a0) {
             return;
         case 0xf01:
             a0->mUnk_06 = a0->mUnk_06 + 1;
-            if (data_02159e64->mUnk_6c != 2) {
+            if (gMessageWindow->mState != 2) {
                 return;
             }
             if (a0->mUnk_06 < 0x3c) {
@@ -393,7 +393,7 @@ void func_020e8c40(struct Unk0203b934_108 *a0) {
             v6 = a0->mUnk_108;
             switch (v6) {
                 case 0:
-                    if (data_02159e64->mUnk_a4 == 0) {
+                    if (gMessageWindow->mIsClosed == 0) {
                         return;
                     }
                     func_01ffdb08(v1);
@@ -418,7 +418,7 @@ void func_020e8c40(struct Unk0203b934_108 *a0) {
                     func_020d2c64(7, b4.mUnk_00, b4.mUnk_02, func_0210a4f4, 0);
                     return;
                 case 1:
-                    if (data_02159e64->mUnk_a4 == 0) {
+                    if (gMessageWindow->mIsClosed == 0) {
                         return;
                     }
                     a0->mUnk_108 = 2;
@@ -498,7 +498,7 @@ void func_020e8c40(struct Unk0203b934_108 *a0) {
                     }
                     break;
                 case 4:
-                    if (data_02159e64->mUnk_a4 != 0) {
+                    if (gMessageWindow->mIsClosed != 0) {
                         a0->mUnk_2e = 2;
                         a0->mUnk_30 = 0;
                         a0->mUnk_100 = 2;

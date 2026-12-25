@@ -47,8 +47,8 @@
 #include "screen_data_unpack.h"
 #include "sound_archive_open_and_lookup.h"
 
-struct Unk02144f7cB data_021450cc = {func_020fbca0, func_020fbc9c, func_020fbc98, func_020fbc94,
-                                     func_020fbc90, func_020fbc78, func_020fbc74, func_020fbc5c};
+struct PanelHandlers data_021450cc = {func_020fbca0, func_020fbc9c, func_020fbc98, func_020fbc94,
+                                      func_020fbc90, func_020fbc78, func_020fbc74, func_020fbc5c};
 
 void func_020fc27c(s32 a0, s32 a1, s32 a2, s32 a3) {
     struct RTCTime *v5;

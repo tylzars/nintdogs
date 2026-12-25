@@ -40,167 +40,173 @@
 #include "main/code_02103658.h"
 #include "main/code_0211a140.h"
 #include "main/code_0211a420.h"
+// which held quantity repeat is running
+#define SHOP_REPEAT_NONE 0
+#define SHOP_REPEAT_ADD_TEN 2
+#define SHOP_REPEAT_ADD 1
+#define SHOP_REPEAT_SUBTRACT 3
+#define SHOP_REPEAT_SUBTRACT_TEN 4
 #include "screen_data_unpack.h"
 
-void func_0209cfb4(struct Unk0209ba74 *a0, Unk02085d14 *a1, struct Unk020fbde0 *a2) {
-    s32 v3;
-    s32 v2;
-    s32 v4;
-    s32 v6;
-    struct Unk0209cfb4Y b4[5] = {{7, 0, 0}, {8, 1, 1}, {9, 2, 2}, {0xa, 3, 6}, {0xb, 4, 7}};
+void InitShopDetailSingle(struct ShopDetailScene *scene, Unk02085d14 *nceData, struct Unk020fbde0 *cellLayout) {
+    s32 layer;
+    s32 entryIndex;
+    s32 textLayer;
+    s32 boxIndex;
+    struct Unk0209cfb4Y boxes[5] = {{7, 0, 0}, {8, 1, 1}, {9, 2, 2}, {0xa, 3, 6}, {0xb, 4, 7}};
 
-    v2 = 0;
-    v3 = 0;
-    v4 = 0;
+    entryIndex = 0;
+    layer = 0;
+    textLayer = 0;
     do {
-        v6 = b4[v2].mUnk_04;
-        a0->mUnk_28[v6].mUnk_00 = b4[v2].mUnk_00;
-        a0->mUnk_28[v6].mUnk_02 = b4[v2].mUnk_02;
-        func_020f2314(v3, a1, a2, a0->mUnk_28[v6].mUnk_00, v3);
-        func_020f1d00(v4, a0->mUnk_28[v6].mUnk_00);
-        v2++;
-    } while (v2 < 5);
-    a0->mUnk_04 = 1;
-    a0->mUnk_0c = 0;
-    a0->mUnk_10 = 1;
+        boxIndex = boxes[entryIndex].mUnk_04;
+        scene->mTextBoxes[boxIndex].mCell = boxes[entryIndex].mUnk_00;
+        scene->mTextBoxes[boxIndex].mLabel = boxes[entryIndex].mUnk_02;
+        func_020f2314(layer, nceData, cellLayout, scene->mTextBoxes[boxIndex].mCell, layer);
+        func_020f1d00(textLayer, scene->mTextBoxes[boxIndex].mCell);
+        entryIndex++;
+    } while (entryIndex < 5);
+    scene->mQuantity = 1;
+    scene->mConfirmRect = 0;
+    scene->mCancelRect = 1;
     func_02102c14(2, 2, 0);
     func_02102c14(2, 3, 0);
     func_02102c14(2, 5, 0);
     func_02102c14(2, 6, 0);
 }
 
-void func_0209cd9c(struct Unk0209ba74 *a0) {
-    struct Unk0209ba74B *v1;
-    s32 v3;
-    s32 v2;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
+void UpdateShopDetailButtons(struct ShopDetailScene *scene) {
+    struct ShopParams *params;
+    s32 touchX;
+    s32 touchY;
+    s32 rect;
+    s32 cancelCell;
+    s32 messageArg;
+    s32 confirmCell;
+    s32 shopKind;
+    s32 messageId;
 
-    v1 = &a0->mUnk_1cc0;
-    func_020ff59c(v1->mUnk_08, v1->mUnk_0a);
+    params = &scene->mShopParams;
+    func_020ff59c(params->mItemKind, params->mItemId);
     if (data_02159eb4->mSubTouchEnabled == 0) {
         return;
     }
-    v2 = gTouchState.mY;
-    v3 = gTouchState.mX;
-    v4 = func_021027bc(2, v3, v2);
+    touchY = gTouchState.mY;
+    touchX = gTouchState.mX;
+    rect = func_021027bc(2, touchX, touchY);
     if ((gTouchState.mFlags & 2) == 0) {
         return;
     }
-    if (v4 == a0->mUnk_0c) {
-        if (func_0209d6c4(a0) == 0) {
+    if (rect == scene->mConfirmRect) {
+        if (CanShopTradeOrRefuse(scene) == 0) {
             return;
         }
-        v6 = 0;
-        v7 = a0->mUnk_1ce0 == 0 ? a0->mUnk_24 == 0 ? 9 : 0xc : a0->mUnk_24 == 0 ? 2 : 5;
-        func_02102c14(2, v7, 1);
-        a0->mUnk_1c18 = v3;
-        a0->mUnk_1c1a = v2;
-        a0->mUnk_24 = 0;
-        v8 = v1->mUnk_00;
-        switch (v8) {
+        messageArg = 0;
+        confirmCell = scene->mSingleItem == 0 ? scene->mIsCanceled == 0 ? 9 : 0xc : scene->mIsCanceled == 0 ? 2 : 5;
+        func_02102c14(2, confirmCell, 1);
+        scene->mTouchX = touchX;
+        scene->mTouchY = touchY;
+        scene->mIsCanceled = FALSE;
+        shopKind = params->mShopKind;
+        switch (shopKind) {
             case 2:
-                a0->mUnk_1c = 1;
-                v9 = 0x2456;
+                scene->mState = 1;
+                messageId = 0x2456;
                 break;
             case 3:
-                a0->mUnk_1c = 4;
-                v9 = 0x24ba;
+                scene->mState = 4;
+                messageId = 0x24ba;
                 break;
             case 4:
-                a0->mUnk_1c = 4;
-                v9 = 0x238e;
-                v6 = 1;
+                scene->mState = 4;
+                messageId = 0x238e;
+                messageArg = 1;
                 break;
             default:
-                v9 = 0x23f2;
-                a0->mUnk_1c = 1;
+                messageId = 0x23f2;
+                scene->mState = 1;
                 break;
         }
         func_0208ff8c(0x1d);
-        func_020d2c64(8, v9, v6, func_0209d824, 0);
+        func_020d2c64(8, messageId, messageArg, GetShopMessageInsert, 0);
         return;
     }
-    if (v4 != a0->mUnk_10) {
+    if (rect != scene->mCancelRect) {
         return;
     }
-    a0->mUnk_24 = 1;
-    a0->mUnk_1c = 1;
-    v5 = a0->mUnk_1ce0 == 0 ? a0->mUnk_24 == 0 ? 9 : 0xc : a0->mUnk_24 == 0 ? 2 : 5;
-    func_02102c14(2, v5, 1);
+    scene->mIsCanceled = TRUE;
+    scene->mState = 1;
+    cancelCell = scene->mSingleItem == 0 ? scene->mIsCanceled == 0 ? 9 : 0xc : scene->mIsCanceled == 0 ? 2 : 5;
+    func_02102c14(2, cancelCell, 1);
     func_0208ff8c(0x1e);
-    a0->mUnk_1c18 = v3;
-    a0->mUnk_1c1a = v2;
+    scene->mTouchX = touchX;
+    scene->mTouchY = touchY;
 }
 
-static inline s32 func_0209c42c_inline(struct Unk0209ba74 *a) {
-    struct Unk0209ba74B *b = &a->mUnk_1cc0;
-    s32 c = func_0209b034(func_020ff59c(b->mUnk_08, b->mUnk_0a), b->mUnk_00);
+static inline BOOL CanAddShopQuantity(struct ShopDetailScene *scene) {
+    struct ShopParams *params = &scene->mShopParams;
+    s32 price = func_0209b034(func_020ff59c(params->mItemKind, params->mItemId), params->mShopKind);
 
-    if (b->mUnk_00 == 2) {
-        return a->mUnk_04 < a->mUnk_00 && (a->mUnk_04 + 1) * c + a->mUnk_08 <= 0x5f5e0ff;
+    if (params->mShopKind == 2) {
+        return scene->mQuantity < scene->mOwnedCount && (scene->mQuantity + 1) * price + scene->mMoney <= 0x5f5e0ff;
     }
-    return a->mUnk_04 < 0x63 - a->mUnk_00 && a->mUnk_08 >= (a->mUnk_04 + 1) * c;
+    return scene->mQuantity < 0x63 - scene->mOwnedCount && scene->mMoney >= (scene->mQuantity + 1) * price;
 }
 
-void func_0209c42c(struct Unk0209ba74 *a0) {
-    struct ItemEntry *v2;
-    s32 v3;
-    s32 v4;
-    s32 v6;
-    enum { K0 } v8;
-    s32 c;
-    s32 v7;
+void UpdateShopDetailQuantity(struct ShopDetailScene *scene) {
+    struct ItemEntry *item;
+    s32 rect;
+    s32 pressedOrBlocked;
+    s32 isHeld;
+    enum { K0 } one;
+    s32 price;
+    s32 changed;
     s32 i;
     s32 j;
     s32 k;
-    s32 l;
-    struct Unk0209ba74B *v65;
-    s32 *v66;
-    struct ItemEntry *v67;
-    s32 v72;
-    struct Unk0209c42cX b8;
-    u16 b16[14];
+    s32 stepsLeft;
+    struct ShopParams *params;
+    s32 *singleItem;
+    struct ItemEntry *shownItem;
+    s32 buttonCell;
+    struct QuantityText quantityText;
+    u16 priceText[14];
 
-    v65 = &a0->mUnk_1cc0;
-    v2 = func_020ff59c(v65->mUnk_08, v65->mUnk_0a);
-    v3 = func_021027bc(2, gTouchState.mX, gTouchState.mY);
-    v4 = data_02159eb4->mSubTouchEnabled != 0 && (gTouchState.mFlags & 2) != 0;
-    v6 = data_02159eb4->mSubTouchEnabled != 0 && (gTouchState.mFlags & 2) == 0;
-    v7 = 0;
+    params = &scene->mShopParams;
+    item = func_020ff59c(params->mItemKind, params->mItemId);
+    rect = func_021027bc(2, gTouchState.mX, gTouchState.mY);
+    pressedOrBlocked = data_02159eb4->mSubTouchEnabled != 0 && (gTouchState.mFlags & 2) != 0;
+    isHeld = data_02159eb4->mSubTouchEnabled != 0 && (gTouchState.mFlags & 2) == 0;
+    changed = 0;
     func_02102c14(2, 4, 0);
     func_02102c14(2, 5, 0);
     func_02102c14(2, 6, 0);
     func_02102c14(2, 7, 0);
-    if (!func_0209c42c_inline(a0)) {
+    if (!CanAddShopQuantity(scene)) {
         func_02102c14(2, 6, 1);
     }
-    if (a0->mUnk_04 <= 0) {
+    if (scene->mQuantity <= 0) {
         func_02102c14(2, 7, 1);
     }
-    switch (a0->mUnk_20) {
-        case 0:
-            if (v4 != 0) {
-                if (v3 == 0) {
-                    if (func_0209c42c_inline(a0)) {
-                        a0->mUnk_04++;
-                        v7 = 1;
-                        a0->mUnk_20 = 1;
+    switch (scene->mRepeatStep) {
+        case SHOP_REPEAT_NONE:
+            if (pressedOrBlocked != 0) {
+                if (rect == 0) {
+                    if (CanAddShopQuantity(scene)) {
+                        scene->mQuantity++;
+                        changed = 1;
+                        scene->mRepeatStep = SHOP_REPEAT_ADD;
                         func_02102c14(2, 4, 1);
                     } else {
                         func_0208ff8c(0x20);
-                        func_0209d5f8(a0);
+                        OpenShopLimitMessage(scene);
                     }
                 }
-                if (v3 == 1) {
-                    if (a0->mUnk_04 > 0) {
-                        a0->mUnk_04--;
-                        v7 = 1;
-                        a0->mUnk_20 = 3;
+                if (rect == 1) {
+                    if (scene->mQuantity > 0) {
+                        scene->mQuantity--;
+                        changed = 1;
+                        scene->mRepeatStep = SHOP_REPEAT_SUBTRACT;
                         func_02102c14(2, 5, 1);
                     } else {
                         func_0208ff8c(0x20);
@@ -208,134 +214,134 @@ void func_0209c42c(struct Unk0209ba74 *a0) {
                 }
             }
             break;
-        case 1:
-            if (v6 != 0 && v3 == 0) {
-                a0->mUnk_18++;
-                if (a0->mUnk_18 > 0x5a) {
-                    for (i = 0xa - a0->mUnk_04 % 0xa, v8 = 1; i > 0 && func_0209c42c_inline(a0); i--) {
-                        a0->mUnk_04++;
-                        v7 = v8;
+        case SHOP_REPEAT_ADD:
+            if (isHeld != 0 && rect == 0) {
+                scene->mHeldFrames++;
+                if (scene->mHeldFrames > 0x5a) {
+                    for (i = 0xa - scene->mQuantity % 0xa, one = 1; i > 0 && CanAddShopQuantity(scene); i--) {
+                        scene->mQuantity++;
+                        changed = one;
                     }
-                    a0->mUnk_20 = 2;
-                } else if (a0->mUnk_18 > 0x1e) {
-                    if ((a0->mUnk_18 - 0x1e) % 0xf == 0) {
-                        if (func_0209c42c_inline(a0)) {
-                            a0->mUnk_04++;
-                            v7 = 1;
+                    scene->mRepeatStep = SHOP_REPEAT_ADD_TEN;
+                } else if (scene->mHeldFrames > 0x1e) {
+                    if ((scene->mHeldFrames - 0x1e) % 0xf == 0) {
+                        if (CanAddShopQuantity(scene)) {
+                            scene->mQuantity++;
+                            changed = 1;
                         }
                     }
                 }
                 func_02102c14(2, 4, 1);
             } else {
-                a0->mUnk_18 = 0;
-                a0->mUnk_20 = 0;
+                scene->mHeldFrames = 0;
+                scene->mRepeatStep = SHOP_REPEAT_NONE;
             }
             break;
-        case 3:
-            if (v6 != 0 && v3 == 1) {
-                a0->mUnk_18++;
-                if (a0->mUnk_18 > 0x5a) {
-                    for (j = a0->mUnk_04 % 0xa; j > 0 && a0->mUnk_04 > 0; j--) {
-                        a0->mUnk_04--;
-                        v7 = 1;
+        case SHOP_REPEAT_SUBTRACT:
+            if (isHeld != 0 && rect == 1) {
+                scene->mHeldFrames++;
+                if (scene->mHeldFrames > 0x5a) {
+                    for (j = scene->mQuantity % 0xa; j > 0 && scene->mQuantity > 0; j--) {
+                        scene->mQuantity--;
+                        changed = 1;
                     }
-                    a0->mUnk_20 = 4;
+                    scene->mRepeatStep = SHOP_REPEAT_SUBTRACT_TEN;
                 }
-                if (a0->mUnk_18 > 0x1e) {
-                    if ((a0->mUnk_18 - 0x1e) % 0xf == 0) {
-                        if (a0->mUnk_04 > 0) {
-                            a0->mUnk_04--;
-                            v7 = 1;
+                if (scene->mHeldFrames > 0x1e) {
+                    if ((scene->mHeldFrames - 0x1e) % 0xf == 0) {
+                        if (scene->mQuantity > 0) {
+                            scene->mQuantity--;
+                            changed = 1;
                         }
                     }
                 }
                 func_02102c14(2, 5, 1);
             } else {
-                a0->mUnk_18 = 0;
-                a0->mUnk_20 = 0;
+                scene->mHeldFrames = 0;
+                scene->mRepeatStep = SHOP_REPEAT_NONE;
             }
             break;
-        case 2:
-            if (v6 != 0 && v3 == 0) {
-                a0->mUnk_18++;
-                if ((a0->mUnk_18 - 0x5a) % 0xf == 0) {
+        case SHOP_REPEAT_ADD_TEN:
+            if (isHeld != 0 && rect == 0) {
+                scene->mHeldFrames++;
+                if ((scene->mHeldFrames - 0x5a) % 0xf == 0) {
                     k = 0xa;
-                    v8 = 1;
-                    for (; k > 0 && func_0209c42c_inline(a0); k--) {
-                        a0->mUnk_04++;
-                        v7 = v8;
+                    one = 1;
+                    for (; k > 0 && CanAddShopQuantity(scene); k--) {
+                        scene->mQuantity++;
+                        changed = one;
                     }
                 }
                 func_02102c14(2, 4, 1);
             } else {
-                a0->mUnk_18 = 0;
-                a0->mUnk_20 = 0;
+                scene->mHeldFrames = 0;
+                scene->mRepeatStep = SHOP_REPEAT_NONE;
             }
             break;
-        case 4:
-            if (v6 != 0 && v3 == 1) {
-                a0->mUnk_18++;
-                if ((a0->mUnk_18 - 0x5a) % 0xf == 0) {
-                    for (l = 0xa; l > 0 && a0->mUnk_04 > 0; l--) {
-                        a0->mUnk_04--;
-                        v7 = 1;
+        case SHOP_REPEAT_SUBTRACT_TEN:
+            if (isHeld != 0 && rect == 1) {
+                scene->mHeldFrames++;
+                if ((scene->mHeldFrames - 0x5a) % 0xf == 0) {
+                    for (stepsLeft = 0xa; stepsLeft > 0 && scene->mQuantity > 0; stepsLeft--) {
+                        scene->mQuantity--;
+                        changed = 1;
                     }
                 }
                 func_02102c14(2, 5, 1);
             } else {
-                a0->mUnk_18 = 0;
-                a0->mUnk_20 = 0;
+                scene->mHeldFrames = 0;
+                scene->mRepeatStep = SHOP_REPEAT_NONE;
             }
             break;
     }
-    if (v7 != 0) {
-        s32 n = a0->mUnk_04;
-        s32 v57 = 0;
+    if (changed != 0) {
+        s32 quantity = scene->mQuantity;
+        s32 sound = 0;
 
-        b8.mUnk_00 = 0x78;
-        b8.mUnk_02 = n / 0xa % 0xa + 0x30;
-        b8.mUnk_04 = n % 0xa + 0x30;
-        b8.mUnk_06 = v57;
-        func_020f1d00(v57, a0->mUnk_28[3].mUnk_00);
-        func_020f1a44(v57, data_02159eb4->mLayers[2].mLabelLayout, a0->mUnk_28[3].mUnk_00, a0->mUnk_28[3].mUnk_02, &b8,
-                      7);
-        c = func_0209b034(v2, a0->mUnk_1cc0.mUnk_00);
-        func_0209ac14(b16, 0xc, c * a0->mUnk_04);
-        func_020f1d00(v57, a0->mUnk_28[2].mUnk_00);
-        func_020f1a44(v57, data_02159eb4->mLayers[2].mLabelLayout, a0->mUnk_28[2].mUnk_00, a0->mUnk_28[2].mUnk_02, b16,
-                      7);
-        switch (a0->mUnk_20) {
-            case 0:
+        quantityText.mTimesSign = 0x78;
+        quantityText.mTens = quantity / 0xa % 0xa + 0x30;
+        quantityText.mOnes = quantity % 0xa + 0x30;
+        quantityText.mEnd = sound;
+        func_020f1d00(sound, scene->mTextBoxes[3].mCell);
+        func_020f1a44(sound, data_02159eb4->mLayers[2].mLabelLayout, scene->mTextBoxes[3].mCell,
+                      scene->mTextBoxes[3].mLabel, &quantityText, 7);
+        price = func_0209b034(item, scene->mShopParams.mShopKind);
+        func_0209ac14(priceText, 0xc, price * scene->mQuantity);
+        func_020f1d00(sound, scene->mTextBoxes[2].mCell);
+        func_020f1a44(sound, data_02159eb4->mLayers[2].mLabelLayout, scene->mTextBoxes[2].mCell,
+                      scene->mTextBoxes[2].mLabel, priceText, 7);
+        switch (scene->mRepeatStep) {
+            case SHOP_REPEAT_NONE:
                 break;
-            case 2:
-                v57 = 0x1b;
+            case SHOP_REPEAT_ADD_TEN:
+                sound = 0x1b;
                 break;
-            case 4:
-                v57 = 0x1c;
+            case SHOP_REPEAT_SUBTRACT_TEN:
+                sound = 0x1c;
                 break;
-            case 1:
-                v57 = 0x19;
+            case SHOP_REPEAT_ADD:
+                sound = 0x19;
                 break;
-            case 3:
-                v57 = 0x1a;
+            case SHOP_REPEAT_SUBTRACT:
+                sound = 0x1a;
                 break;
         }
-        func_0208ff8c(v57);
+        func_0208ff8c(sound);
     }
-    v65 = &a0->mUnk_1cc0;
-    v66 = &a0->mUnk_1ce0;
-    v67 = func_020ff59c(v65->mUnk_08, v65->mUnk_0a);
-    v4 = a0->mUnk_04 == 0;
-    if (v65->mUnk_00 != 2) {
-        v4 |= a0->mUnk_08 < func_0209b034(v67, v65->mUnk_00);
+    params = &scene->mShopParams;
+    singleItem = &scene->mSingleItem;
+    shownItem = func_020ff59c(params->mItemKind, params->mItemId);
+    pressedOrBlocked = scene->mQuantity == 0;
+    if (params->mShopKind != 2) {
+        pressedOrBlocked |= scene->mMoney < func_0209b034(shownItem, params->mShopKind);
     }
-    v72 = *v66 == 0 ? 0xa : 3;
-    func_02102c14(2, v72, v4);
+    buttonCell = *singleItem == 0 ? 0xa : 3;
+    func_02102c14(2, buttonCell, pressedOrBlocked);
 }
 
-struct Unk0209be50 {
-    /* 0 */ s16 mUnk_00;
-    /* 2 */ u16 mUnk_02[1];
+struct DogMessageVariants {
+    /* 0 */ s16 mDogIndex;
+    /* 2 */ u16 mVariants[1];
 };
 
 static char data_0213d2f4[] = "/ht_shop_obj_02.NCLR";
@@ -415,264 +421,267 @@ static char data_0213da4c[] = "/ht_shopUp_bokasi_bg_05.NCLR";
 static char data_0213da6c[] = "/ht_shopUp_bokasi_bg_05.NCGR";
 static char data_0213da8c[] = "/ht_shopUp_bokasi_bg_05.NSCR";
 
-const struct Unk0212bdd0 data_0212be54 = {data_0213d51c, data_0213d5f4, data_0213d654};
-const struct Unk0212bdd0 data_0212be0c = {data_0213d5ac, data_0213d5c4, data_0213d60c};
-const struct Unk0212bdd0 data_0212bde8 = {data_0213da4c, data_0213da6c, data_0213da8c};
-const struct Unk0212bdd0 data_0212be3c = {data_0213d594, data_0213d5dc, data_0213d624};
-const struct Unk0212bdd0 data_0212bdf4 = {data_0213d4ec, data_0213d54c, data_0213d504};
-const struct Unk0212bdd0 data_0212be24 = {data_0213d6b4, data_0213d6cc, data_0213d6fc};
-const struct Unk0212bdd0 data_0212be48 = {data_0213d69c, data_0213d6e4, data_0213d72c};
-const struct Unk0212bdd0 data_0212bddc = {data_0213d9ec, data_0213da0c, data_0213da2c};
-const struct Unk0212bdd0 data_0212be18 = {data_0213d63c, data_0213d66c, data_0213d684};
-const struct Unk0212bdd0 data_0212bdd0 = {data_0213d98c, data_0213d9ac, data_0213d9cc};
-const struct Unk0212bdd0 data_0212be30 = {data_0213d714, data_0213d4d4, data_0213d534};
-const struct Unk0212bdd0 data_0212be00 = {data_0213d744, data_0213d564, data_0213d57c};
-const struct Unk0212be60 data_0212be60[5] = {{data_0213d474, data_0213d39c, data_0213d42c, data_0213d794, data_0213d324,
-                                              data_0213d8e4, data_0213d900, data_0213d91c},
-                                             {data_0213d3e4, data_0213d36c, data_0213d4a4, data_0213d7b0, data_0213d354,
-                                              data_0213d938, data_0213d954, data_0213d970},
-                                             {data_0213d3b4, data_0213d414, data_0213d48c, data_0213d7cc, data_0213d2f4,
-                                              data_0213d7e8, data_0213d804, data_0213d820},
-                                             {data_0213d384, data_0213d4bc, data_0213d3cc, data_0213d75c, data_0213d30c,
-                                              data_0213d83c, data_0213d858, data_0213d874},
-                                             {data_0213d444, data_0213d3fc, data_0213d45c, data_0213d778, data_0213d33c,
-                                              data_0213d890, data_0213d8ac, data_0213d8c8}};
+const struct BgFileNames gReformUpBg08Names = {data_0213d51c, data_0213d5f4, data_0213d654};
+const struct BgFileNames gReformUpBg02Names = {data_0213d5ac, data_0213d5c4, data_0213d60c};
+const struct BgFileNames gShopUpBokasiBg05Names = {data_0213da4c, data_0213da6c, data_0213da8c};
+const struct BgFileNames gReformUpBg06Names = {data_0213d594, data_0213d5dc, data_0213d624};
+const struct BgFileNames gReformUpBg00Names = {data_0213d4ec, data_0213d54c, data_0213d504};
+const struct BgFileNames gReformUpBg04Names = {data_0213d6b4, data_0213d6cc, data_0213d6fc};
+const struct BgFileNames gReformUpBg07Names = {data_0213d69c, data_0213d6e4, data_0213d72c};
+const struct BgFileNames gShopUpBokasiBg02Names = {data_0213d9ec, data_0213da0c, data_0213da2c};
+const struct BgFileNames gReformUpBg03Names = {data_0213d63c, data_0213d66c, data_0213d684};
+const struct BgFileNames gShopUpBokasiBg00Names = {data_0213d98c, data_0213d9ac, data_0213d9cc};
+const struct BgFileNames gReformUpBg05Names = {data_0213d714, data_0213d4d4, data_0213d534};
+const struct BgFileNames gReformUpBg01Names = {data_0213d744, data_0213d564, data_0213d57c};
+const struct ShopDetailFileNames gShopDetailFileNames[5] = {
+    {data_0213d474, data_0213d39c, data_0213d42c, data_0213d794, data_0213d324, data_0213d8e4, data_0213d900,
+     data_0213d91c},
+    {data_0213d3e4, data_0213d36c, data_0213d4a4, data_0213d7b0, data_0213d354, data_0213d938, data_0213d954,
+     data_0213d970},
+    {data_0213d3b4, data_0213d414, data_0213d48c, data_0213d7cc, data_0213d2f4, data_0213d7e8, data_0213d804,
+     data_0213d820},
+    {data_0213d384, data_0213d4bc, data_0213d3cc, data_0213d75c, data_0213d30c, data_0213d83c, data_0213d858,
+     data_0213d874},
+    {data_0213d444, data_0213d3fc, data_0213d45c, data_0213d778, data_0213d33c, data_0213d890, data_0213d8ac,
+     data_0213d8c8}};
 
-struct SceneHandlers data_0213dad4 = {0,
-                                      'Dtl-',
-                                      'Shop',
-                                      func_0209be50,
-                                      func_0209be4c,
-                                      func_0209be34,
-                                      func_0209ba74,
-                                      func_0209ba70,
-                                      (s32(*)()) func_0209ba6c,
-                                      func_0209b9fc,
-                                      func_0209b9b8,
-                                      func_0209b97c,
-                                      func_0209b8b4};
+struct SceneHandlers gShopDetailSceneHandlers = {0,
+                                                 'Dtl-',
+                                                 'Shop',
+                                                 InitShopDetailScene,
+                                                 NopUpdateShopDetailScene,
+                                                 SetupShopDetailSceneMain,
+                                                 UpdateShopDetailSceneMain,
+                                                 NopShopDetailSceneBeforeTransfer,
+                                                 (s32(*)()) NopShopDetailSceneAfterTransfer,
+                                                 SetupShopDetailSceneEnter,
+                                                 UpdateShopDetailSceneEnter,
+                                                 SetupShopDetailSceneLeave,
+                                                 UpdateShopDetailSceneLeave};
 
-void func_0209be50(struct Unk0209ba74 *a0) {
-    struct Unk0209ba74B *v1;
-    s32 v2;
-    s32 *v3;
-    s32 v4;
-    s16 *v5;
-    const struct Unk0212be60 *v11;
-    s32 v6;
-    struct ItemEntry *v8;
-    s32 v9;
-    const struct Unk0212bdd0 *v10;
-    NNSG2dBinaryFileHeader *v12;
-    struct Unk020fbde0 *v13;
-    void *v14;
-    void *v15;
-    NNSG2dBinaryFileHeader *v16;
-    s32 v17;
-    s32 v18;
-    char *v19;
-    s32 v20;
-    s32 v21;
-    void *v29;
+void InitShopDetailScene(struct ShopDetailScene *scene) {
+    struct ShopParams *params;
+    s32 itemKind;
+    s32 *singleItem;
+    s32 itemId;
+    s16 *dogIndex;
+    const struct ShopDetailFileNames *fileNames;
+    s32 value;
+    struct ItemEntry *item;
+    s32 bgArchive;
+    const struct BgFileNames *bgNames;
+    NNSG2dBinaryFileHeader *rects;
+    struct Unk020fbde0 *cellLayout;
+    void *labelLayout;
+    void *nceData;
+    NNSG2dBinaryFileHeader *palette;
+    s32 shopKind;
+    s32 bgItemId;
+    char *screenName;
+    s32 fileKind;
+    s32 messageFile;
+    void *dog;
     s32 v30;
-    s16 *v31;
-    u16 *v32;
-    s32 v33;
-    s32 v34;
-    u16 *v35;
-    u16 *v36;
-    s32 v37;
-    s32 *v39;
-    struct Unk0209ba74B *v38;
-    struct ItemEntry *v40;
-    s32 v41;
-    s32 v42;
-    s32 v43;
-    s32 v44;
-    s32 v45;
+    s16 *variants;
+    u16 *infoText;
+    s32 labelKind;
+    s32 messageId;
+    u16 *labelText;
+    u16 *otherLabelText;
+    s32 shownKind;
+    s32 *singleItemPtr;
+    struct ShopParams *shownParams;
+    struct ItemEntry *shownItem;
+    s32 quantity;
+    s32 tradeKind;
+    s32 isShort;
+    s32 isBlocked;
+    s32 buttonCell;
 
-    v1 = &a0->mUnk_1cc0;
-    v2 = v1->mUnk_08;
-    v3 = &a0->mUnk_1ce0;
-    v4 = v1->mUnk_0a;
-    v5 = &a0->mUnk_1ce8;
-    v8 = func_020ff59c(v2, v4);
-    v6 = 0;
-    v9 = 0;
-    v10 = 0;
-    v11 = &data_0212be60[a0->mUnk_1cc0.mUnk_00];
-    switch (a0->mUnk_1cc0.mUnk_00) {
+    params = &scene->mShopParams;
+    itemKind = params->mItemKind;
+    singleItem = &scene->mSingleItem;
+    itemId = params->mItemId;
+    dogIndex = &scene->mDogIndex;
+    item = func_020ff59c(itemKind, itemId);
+    value = 0;
+    bgArchive = 0;
+    bgNames = 0;
+    fileNames = &gShopDetailFileNames[scene->mShopParams.mShopKind];
+    switch (scene->mShopParams.mShopKind) {
         case 0:
-            v6 = 0x24;
+            value = 0x24;
             break;
         case 1:
-            v6 = 0x25;
+            value = 0x25;
             break;
         case 2:
-            v6 = 0x26;
+            value = 0x26;
             break;
         case 3:
-            v6 = 0x27;
+            value = 0x27;
             break;
         case 4:
-            v6 = 0x28;
+            value = 0x28;
             break;
     }
-    func_020ff1b4(v6);
-    v12 = func_020ff0dc(v6, v11->mUnk_00);
-    v13 = func_020ff0dc(v6, v11->mUnk_04);
-    v14 = func_020ff0dc(v6, v11->mUnk_08);
-    v15 = func_020ff0dc(v6, v11->mUnk_0c);
-    v16 = func_020ff0dc(v6, v11->mUnk_10);
-    func_0210350c(2, v12);
-    func_02103540(2, v13);
-    func_021034d8(2, v14);
-    func_0210334c(2, v15);
-    func_021032f0(2, v16);
-    func_020ed458(v6, v11->mUnk_14, v11->mUnk_18, "", v11->mUnk_1c);
+    func_020ff1b4(value);
+    rects = func_020ff0dc(value, fileNames->mBnblName);
+    cellLayout = func_020ff0dc(value, fileNames->mBnclName);
+    labelLayout = func_020ff0dc(value, fileNames->mBnllName);
+    nceData = func_020ff0dc(value, fileNames->mNceName);
+    palette = func_020ff0dc(value, fileNames->mObjNclrName);
+    func_0210350c(2, rects);
+    func_02103540(2, cellLayout);
+    func_021034d8(2, labelLayout);
+    func_0210334c(2, nceData);
+    func_021032f0(2, palette);
+    func_020ed458(value, fileNames->mBgNclrName, fileNames->mBgNcgrName, "", fileNames->mBgNscrName);
     data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_838 = 1;
     data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
-    v17 = v1->mUnk_00;
-    switch (v17) {
+    shopKind = params->mShopKind;
+    switch (shopKind) {
         case 0:
-            v9 = 0x30;
-            v10 = &data_0212bdd0;
+            bgArchive = 0x30;
+            bgNames = &gShopUpBokasiBg00Names;
             break;
         case 1:
-            v9 = 0x32;
-            v10 = &data_0212bde8;
+            bgArchive = 0x32;
+            bgNames = &gShopUpBokasiBg05Names;
             break;
         case 2:
-            v9 = 0x34;
-            v10 = &data_0212bddc;
+            bgArchive = 0x34;
+            bgNames = &gShopUpBokasiBg02Names;
             break;
         case 3:
-            v18 = v8->mId;
-            switch (v18) {
+            bgItemId = item->mId;
+            switch (bgItemId) {
                 case 0x1f:
-                    v10 = &data_0212be54;
-                    v9 = 0x48;
+                    bgNames = &gReformUpBg08Names;
+                    bgArchive = 0x48;
                     break;
                 case 0:
-                    v9 = 0x38;
-                    v10 = &data_0212bdf4;
+                    bgArchive = 0x38;
+                    bgNames = &gReformUpBg00Names;
                     break;
                 case 1:
-                    v9 = 0x39;
-                    v10 = &data_0212be00;
+                    bgArchive = 0x39;
+                    bgNames = &gReformUpBg01Names;
                     break;
                 case 2:
-                    v9 = 0x3a;
-                    v10 = &data_0212be0c;
+                    bgArchive = 0x3a;
+                    bgNames = &gReformUpBg02Names;
                     break;
                 case 3:
-                    v9 = 0x3b;
-                    v10 = &data_0212be18;
+                    bgArchive = 0x3b;
+                    bgNames = &gReformUpBg03Names;
                     break;
                 case 4:
-                    v9 = 0x3c;
-                    v10 = &data_0212be24;
+                    bgArchive = 0x3c;
+                    bgNames = &gReformUpBg04Names;
                     break;
                 case 5:
-                    v9 = 0x3d;
-                    v10 = &data_0212be30;
+                    bgArchive = 0x3d;
+                    bgNames = &gReformUpBg05Names;
                     break;
                 case 6:
-                    v9 = 0x3e;
-                    v10 = &data_0212be3c;
+                    bgArchive = 0x3e;
+                    bgNames = &gReformUpBg06Names;
                     break;
                 case 7:
-                    v10 = &data_0212be48;
-                    v9 = 0x3f;
+                    bgNames = &gReformUpBg07Names;
+                    bgArchive = 0x3f;
                     break;
             }
             break;
     }
-    if (v10 != 0) {
-        func_020ff1b4(v9);
-        v19 = v10->mUnk_08;
-        func_020ed370(v9, v10->mUnk_00, v10->mUnk_04, v19, v19);
+    if (bgNames != NULL) {
+        func_020ff1b4(bgArchive);
+        screenName = bgNames->mNscrName;
+        func_020ed370(bgArchive, bgNames->mNclrName, bgNames->mNcgrName, screenName, screenName);
     }
-    if (v1->mUnk_00 != 4) {
+    if (params->mShopKind != 4) {
         func_020ed59c(2, 0, 3);
     }
     func_020ed59c(2, 1, 8);
-    a0->mUnk_08 = func_020cef48();
+    scene->mMoney = func_020cef48();
     func_020f2774();
-    if (*v3 == 0) {
-        func_0209d0ac(a0, v15, v13, v14);
+    if (*singleItem == 0) {
+        InitShopDetailQuantity(scene, nceData, cellLayout, labelLayout);
     } else {
-        func_0209cfb4(a0, v15, v13);
+        InitShopDetailSingle(scene, nceData, cellLayout);
     }
-    v20 = v1->mUnk_00;
-    v21 = v20 == 3 || v20 == 4;
-    func_020f1ba4(0, v14, a0->mUnk_28[0].mUnk_00, a0->mUnk_28[0].mUnk_02, func_020ed624(2, v21, v8->mUnk_06, 0));
-    if (v1->mUnk_00 == 4) {
-        struct Unk0213d2e0 b32 = {
+    fileKind = params->mShopKind;
+    messageFile = fileKind == 3 || fileKind == 4;
+    func_020f1ba4(0, labelLayout, scene->mTextBoxes[0].mCell, scene->mTextBoxes[0].mLabel,
+                  func_020ed624(2, messageFile, item->mUnk_06, 0));
+    if (params->mShopKind == 4) {
+        struct Unk0213d2e0 messageIds = {
             {{0x23be, 0x23c8}, {0x23bf, 0x23c9}, {0x23c0, 0x23ca}, {0x23c1, 0x23cb}, {0x23c2, 0x23cc}}};
 
-        v29 = func_01ffdb08(*v5);
-        v30 = func_02027554(v29);
-        v31 = v5;
-        v32 = func_020cbbe8(data_02159e30->mUnk_24, b32.mUnk_00[v30][func_020280f0(v29)],
-                            (((struct Unk0209be50 *) v31)->mUnk_02[((struct Unk0209be50 *) v31)->mUnk_00]));
+        dog = func_01ffdb08(*dogIndex);
+        v30 = func_02027554(dog);
+        variants = dogIndex;
+        infoText = func_020cbbe8(
+            data_02159e30->mUnk_24, messageIds.mUnk_00[v30][func_020280f0(dog)],
+            (((struct DogMessageVariants *) variants)->mVariants[((struct DogMessageVariants *) variants)->mDogIndex]));
     } else {
-        v32 = func_020ed624(2, v21, v8->mUnk_06, 1);
+        infoText = func_020ed624(2, messageFile, item->mUnk_06, 1);
     }
-    func_020f1ba4(0, v14, a0->mUnk_28[1].mUnk_00, a0->mUnk_28[1].mUnk_02, v32);
-    v6 = func_0209b034(v8, a0->mUnk_1cc0.mUnk_00);
+    func_020f1ba4(0, labelLayout, scene->mTextBoxes[1].mCell, scene->mTextBoxes[1].mLabel, infoText);
+    value = func_0209b034(item, scene->mShopParams.mShopKind);
     {
-        u16 b52[12];
+        u16 priceText[12];
 
-        func_0209ac14(b52, 0xc, v6 * a0->mUnk_04);
-        func_020f1d00(0, a0->mUnk_28[2].mUnk_00);
-        func_020f1a44(0, data_02159eb4->mLayers[2].mLabelLayout, a0->mUnk_28[2].mUnk_00, a0->mUnk_28[2].mUnk_02, b52,
-                      7);
+        func_0209ac14(priceText, 0xc, value * scene->mQuantity);
+        func_020f1d00(0, scene->mTextBoxes[2].mCell);
+        func_020f1a44(0, data_02159eb4->mLayers[2].mLabelLayout, scene->mTextBoxes[2].mCell,
+                      scene->mTextBoxes[2].mLabel, priceText, 7);
     }
-    v33 = v1->mUnk_00;
-    switch (v33) {
+    labelKind = params->mShopKind;
+    switch (labelKind) {
         case 2:
-            v34 = 0xcb;
+            messageId = 0xcb;
             break;
         case 4:
-            v34 = 0xc9;
+            messageId = 0xc9;
             break;
         default:
-            v34 = 0xca;
+            messageId = 0xca;
             break;
     }
-    v35 = func_020cbbe8(data_02159e30->mUnk_24, v34, 0);
-    v36 = func_020cbbe8(data_02159e30->mUnk_24, 0xca, 1);
-    func_020f1ba4(0, v14, a0->mUnk_28[6].mUnk_00, a0->mUnk_28[6].mUnk_02, v35);
-    func_020f1ba4(0, v14, a0->mUnk_28[7].mUnk_00, a0->mUnk_28[7].mUnk_02, v36);
-    v37 = v1->mUnk_00;
-    if (v37 != 4 && v37 != 3) {
-        RequestItemView3dItem(v1->mUnk_08 & 0xff, (u16) v1->mUnk_0a);
+    labelText = func_020cbbe8(data_02159e30->mUnk_24, messageId, 0);
+    otherLabelText = func_020cbbe8(data_02159e30->mUnk_24, 0xca, 1);
+    func_020f1ba4(0, labelLayout, scene->mTextBoxes[6].mCell, scene->mTextBoxes[6].mLabel, labelText);
+    func_020f1ba4(0, labelLayout, scene->mTextBoxes[7].mCell, scene->mTextBoxes[7].mLabel, otherLabelText);
+    shownKind = params->mShopKind;
+    if (shownKind != 4 && shownKind != 3) {
+        RequestItemView3dItem(params->mItemKind & 0xff, (u16) params->mItemId);
         ShowItemView3dModel();
     }
-    v38 = &a0->mUnk_1cc0;
-    v39 = &a0->mUnk_1ce0;
-    v40 = func_020ff59c(v38->mUnk_08, v38->mUnk_0a);
-    v41 = a0->mUnk_04;
-    v6 = v41 == 0 ? 1 : 0;
-    v42 = v38->mUnk_00;
-    if (v42 != 2) {
-        v43 = a0->mUnk_08 < func_0209b034(v40, v42);
-        v6 |= v43;
+    shownParams = &scene->mShopParams;
+    singleItemPtr = &scene->mSingleItem;
+    shownItem = func_020ff59c(shownParams->mItemKind, shownParams->mItemId);
+    quantity = scene->mQuantity;
+    value = quantity == 0 ? 1 : 0;
+    tradeKind = shownParams->mShopKind;
+    if (tradeKind != 2) {
+        isShort = scene->mMoney < func_0209b034(shownItem, tradeKind);
+        value |= isShort;
     }
-    v44 = v6;
-    v45 = *v39 == 0 ? 0xa : 3;
-    func_02102c14(2, v45, v44);
+    isBlocked = value;
+    buttonCell = *singleItemPtr == 0 ? 0xa : 3;
+    func_02102c14(2, buttonCell, isBlocked);
     func_020f9a28();
     ShowMoneyCounter();
     data_02159eb4->mLayers[0].mBgImage.mUnk_20 = 3;
 }
 
-void func_0209be4c(void) {}
+void NopUpdateShopDetailScene(void) {}
 
-void func_0209be34(struct Unk0209ba74 *a0) {
-    a0->mUnk_14 = 0;
-    a0->mUnk_18 = 0;
-    a0->mUnk_1c = 0;
-    a0->mUnk_20 = 0;
+void SetupShopDetailSceneMain(struct ShopDetailScene *scene) {
+    scene->mStateFrames = 0;
+    scene->mHeldFrames = 0;
+    scene->mState = 0;
+    scene->mRepeatStep = SHOP_REPEAT_NONE;
 }

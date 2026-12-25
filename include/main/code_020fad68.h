@@ -3,7 +3,7 @@
 #include "types.h"
 #include "code_0209b160.h"
 
-extern struct Unk02144f7cB data_02144f5c;
+extern struct PanelHandlers data_02144f5c;
 
 s32 func_020fadb0(s32 a0);
 void func_020fadac(void);

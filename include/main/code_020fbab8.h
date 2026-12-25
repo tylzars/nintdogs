@@ -19,7 +19,7 @@ struct Unk020fd7f4;
 struct Unk020ff1b4Y;
 struct Unk02145210;
 struct Unkov001_0215c540;
-struct Unk02144f7cB;
+struct PanelHandlers;
 
 struct Unk020fbca0 {
     /* 0 */ s32 mUnk_00;

@@ -50,7 +50,7 @@
 #include "main/code_02108e70.h"
 #include "main/code_02109614.h"
 
-struct Unk02144f7cB data_02144f5c = {
+struct PanelHandlers data_02144f5c = {
     func_020fadac, func_020fada8, func_020fad88, func_020fad84,
     func_020fada4, func_020fad8c, func_020fad80, func_020fad68,
 };

@@ -8,7 +8,7 @@
 #include "code_0209b160.h"
 
 struct DsPointScreen;
-extern struct Unk02144f7cB gDsPointHandlers;
+extern struct PanelHandlers gDsPointHandlers;
 
 void LoadNextDsPointBg(s32 archive, struct DsPointScreen *screen);
 void InitDsPoint(struct DsPointScreen *screen);

@@ -186,8 +186,9 @@ void func_020f0cb4(struct Unk020f05e0 *a0) {
     }
     {
         u16 b20[4] = {0xf, 7, 0, 0x15};
-        struct Unk0209ff1cY b28 = {0x1e, 0, 0x4c, 0x8a};
-        func_0209ff1c(&a0->mUnk_04, func_020f107c, &b28, b20, 4, 6, 0x24, a0->mUnk_938, (s16) v2->mUnk_04[v1->mUnk_00]);
+        struct ScrollBarLayout b28 = {0x1e, 0, 0x4c, 0x8a};
+        InitScrollList(&a0->mUnk_04, func_020f107c, &b28, b20, 4, 6, 0x24, a0->mUnk_938,
+                       (s16) v2->mUnk_04[v1->mUnk_00]);
     }
     func_02102c14(2, 0xd, 0);
     func_02102c14(2, 0xe, 0);
@@ -235,7 +236,7 @@ void func_020f05e0(struct Unk020f05e0 *a0) {
     switch (v1) {
         case 0:
             v4 = 1;
-            v5 = data_02159e64->mUnk_6c;
+            v5 = gMessageWindow->mState;
             if (v5 != 1 && v5 != 8) {
                 v4 = 0;
             }
@@ -244,7 +245,7 @@ void func_020f05e0(struct Unk020f05e0 *a0) {
                 return;
             }
             SetKeepTouchEnabled(1);
-            func_0209fea8(&a0->mUnk_04);
+            UpdateScrollList(&a0->mUnk_04);
             v6 = data_02159eb4;
             if (v6->mKeepPress == 1) {
                 v14 = gTouchState.mY;
@@ -290,17 +291,17 @@ void func_020f05e0(struct Unk020f05e0 *a0) {
             }
             v8 = a0->mUnk_930;
             if (v8 >= 0) {
-                a0->mUnk_92c = func_0209fe74(&a0->mUnk_04, v8);
+                a0->mUnk_92c = GetScrollListItemIndex(&a0->mUnk_04, v8);
                 if (a0->mUnk_92c < 0) {
                     return;
                 }
-                v13 = func_0209fe48(&a0->mUnk_04, a0->mUnk_930);
+                v13 = GetScrollListRowSlot(&a0->mUnk_04, a0->mUnk_930);
                 v12 = &a0->mUnk_6c[a0->mUnk_92c];
                 func_0208fd18(v12->mKind, v12->mId);
                 func_02102df4(2, 0x1d, 0, (s16) (a0->mUnk_930 * 0x24));
                 func_02102c14(2, 0x1d, 1);
                 func_02103240(2, v13 + 7, func_02103268(2, 0xd));
-                v3->mUnk_04[*v2] = a0->mUnk_04.mUnk_48;
+                v3->mUnk_04[*v2] = a0->mUnk_04.mScroll;
                 a0->mUnk_94c = 1;
                 SetKeepTouchEnabled(0);
                 return;
@@ -309,14 +310,14 @@ void func_020f05e0(struct Unk020f05e0 *a0) {
             if (v9 < 0) {
                 return;
             }
-            a0->mUnk_92c = func_0209fe74(&a0->mUnk_04, v9);
+            a0->mUnk_92c = GetScrollListItemIndex(&a0->mUnk_04, v9);
             if (a0->mUnk_92c < 0) {
                 return;
             }
-            v10 = func_0209fe48(&a0->mUnk_04, a0->mUnk_934);
+            v10 = GetScrollListRowSlot(&a0->mUnk_04, a0->mUnk_934);
             func_0208ff8c(0x18);
             func_02103240(2, v10 + 0x15, func_02103268(2, 0x1b));
-            v3->mUnk_04[*v2] = a0->mUnk_04.mUnk_48;
+            v3->mUnk_04[*v2] = a0->mUnk_04.mScroll;
             a0->mUnk_94c = 1;
             SetKeepTouchEnabled(0);
             return;
@@ -338,7 +339,7 @@ void func_020f05e0(struct Unk020f05e0 *a0) {
             if (v15 < 0) {
                 return;
             }
-            v16 = func_0209fe48(&a0->mUnk_04, v15);
+            v16 = GetScrollListRowSlot(&a0->mUnk_04, v15);
             func_02103240(2, v16 + 0x15, func_02103268(2, 0x1c));
             a0->mUnk_93c = 0;
             a0->mUnk_94c = 2;
@@ -409,7 +410,7 @@ void func_020f0448(struct Unk020f05e0 *a0) {
     s32 v2;
     s32 v3;
 
-    v1 = func_0209fe30(&a0->mUnk_04);
+    v1 = GetScrollListOffsetY(&a0->mUnk_04);
     v2 = -0x20 - v1 % 0x48;
     if (data_02159eb4->mState == 3) {
         v2 = 0;

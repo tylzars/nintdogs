@@ -47,43 +47,43 @@
 #include "code_020a0bf0.h"
 #include "code_020a166c.h"
 
-struct SceneHandlers data_0213e0fc = {0,
-                                      'lPtl',
-                                      'Hote',
-                                      func_020a1e88,
-                                      func_020a1e84,
-                                      func_020a1e54,
-                                      func_020a1a3c,
-                                      func_020a19cc,
-                                      (s32(*)()) func_020a19c8,
-                                      func_020a18e0,
-                                      func_020a16b8,
-                                      func_020a16b4,
-                                      func_020a166c};
+struct SceneHandlers gDogHotelTopSceneHandlers = {0,
+                                                  'lPtl',
+                                                  'Hote',
+                                                  InitDogHotelTopScene,
+                                                  NopUpdateDogHotelTopScene,
+                                                  SetupDogHotelTopSceneMain,
+                                                  UpdateDogHotelTopSceneMain,
+                                                  DogHotelTopSceneBeforeTransfer,
+                                                  (s32(*)()) NopDogHotelTopSceneAfterTransfer,
+                                                  SetupDogHotelTopSceneEnter,
+                                                  UpdateDogHotelTopSceneEnter,
+                                                  NopSetupDogHotelTopSceneLeave,
+                                                  UpdateDogHotelTopSceneLeave};
 
-void func_020a1e88(void) {
-    NNSG2dBinaryFileHeader *v1;
-    void *v2;
-    void *v3;
-    void *v4;
-    NNSG2dBinaryFileHeader *v5;
-    u16 *v6;
-    struct Unk020a1e88Z *v7;
-    s32 v8;
-    struct Unk020a1e88Z b4;
-    u16 *v9;
+void InitDogHotelTopScene(void) {
+    NNSG2dBinaryFileHeader *rects;
+    void *cellLayout;
+    void *labelLayout;
+    void *nceData;
+    NNSG2dBinaryFileHeader *palette;
+    u16 *text;
+    struct HotelCountText *countPtr;
+    s32 cellIndex;
+    struct HotelCountText countText;
+    u16 *chars;
 
     func_020ff1b4(0x2d);
-    v1 = func_020ff0dc(0x2d, "/ht_dogHotelTop_00.bnbl");
-    v2 = func_020ff0dc(0x2d, "/ht_dogHotelTop_00.bncl");
-    v3 = func_020ff0dc(0x2d, "/ht_dogHotelTop_00.bnll");
-    v4 = func_020ff0dc(0x2d, "/ht_dogHotelTop_obj_00.nce.bncd");
-    v5 = func_020ff0dc(0x2d, "/ht_dogHotelTop_obj_00.NCLR");
-    func_0210350c(2, v1);
-    func_02103540(2, v2);
-    func_021034d8(2, v3);
-    func_0210334c(2, v4);
-    func_021032f0(2, v5);
+    rects = func_020ff0dc(0x2d, "/ht_dogHotelTop_00.bnbl");
+    cellLayout = func_020ff0dc(0x2d, "/ht_dogHotelTop_00.bncl");
+    labelLayout = func_020ff0dc(0x2d, "/ht_dogHotelTop_00.bnll");
+    nceData = func_020ff0dc(0x2d, "/ht_dogHotelTop_obj_00.nce.bncd");
+    palette = func_020ff0dc(0x2d, "/ht_dogHotelTop_obj_00.NCLR");
+    func_0210350c(2, rects);
+    func_02103540(2, cellLayout);
+    func_021034d8(2, labelLayout);
+    func_0210334c(2, nceData);
+    func_021032f0(2, palette);
     func_020ed458(0x2d, "/ht_dogHotelTop_bg_00.NCLR", "/ht_dogHotelTop_bg_00.NCGR", "", "/ht_dogHotelTop_bg_00.NSCR");
     data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_838 = 5;
     data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
@@ -92,25 +92,25 @@ void func_020a1e88(void) {
                   "/ht_shopUp_bg_04.NSCR");
     func_020ed59c(2, 1, 8);
     func_020f2774();
-    v6 = func_020cbbe8(data_02159e30->mUnk_24, 0x251d, 0);
-    func_020f2314(0, v4, v2, 8, 0);
+    text = func_020cbbe8(data_02159e30->mUnk_24, 0x251d, 0);
+    func_020f2314(0, nceData, cellLayout, 8, 0);
     func_020f1d00(0, 8);
-    func_020f1ba4(0, v3, 8, 0, v6);
-    v7 = &b4;
-    v9 = (u16 *) &v7->mUnk_00;
-    v9[0] = 0;
-    v9[1] = 0;
-    v9[2] = 0;
-    v9[3] = 0;
-    b4.mUnk_00 = func_020cdf80() + 0x30;
-    b4.mUnk_02 = 0x2f;
-    b4.mUnk_04 = 0x35;
-    b4.mUnk_06 = 0;
-    func_020f2314(0, v4, v2, 9, 0);
+    func_020f1ba4(0, labelLayout, 8, 0, text);
+    countPtr = &countText;
+    chars = (u16 *) &countPtr->mCount;
+    chars[0] = 0;
+    chars[1] = 0;
+    chars[2] = 0;
+    chars[3] = 0;
+    countText.mCount = func_020cdf80() + 0x30;
+    countText.mSlash = 0x2f;
+    countText.mCapacity = 0x35;
+    countText.mEnd = 0;
+    func_020f2314(0, nceData, cellLayout, 9, 0);
     func_020f1d00(0, 9);
-    func_020f1ba4(0, v3, 9, 1, &b4);
-    for (v8 = 0; v8 < 4; v8++) {
-        func_02102c34(2, (u16) v8, 1);
+    func_020f1ba4(0, labelLayout, 9, 1, &countText);
+    for (cellIndex = 0; cellIndex < 4; cellIndex++) {
+        func_02102c34(2, (u16) cellIndex, 1);
     }
     func_02102c14(2, 0, 0);
     func_02102c14(2, 1, 0);
@@ -125,123 +125,123 @@ void func_020a1e88(void) {
     data_02159eb4->mLayers[0].mBgImage.mUnk_20 = 3;
 }
 
-void func_020a1e84(void) {}
+void NopUpdateDogHotelTopScene(void) {}
 
-void func_020a1e54(struct Unk020a1a3c *a0) {
+void SetupDogHotelTopSceneMain(struct DogHotelTopScene *scene) {
     SetKeepTouchEnabled(1);
-    a0->mUnk_04 = 0;
-    a0->mUnk_0c = 0;
-    a0->mUnk_1cf4.mUnk_00 = -1;
+    scene->mStateFrames = 0;
+    scene->mIsRefused = FALSE;
+    scene->mMenu.mChoice = -1;
 }
 
-void func_020a1a3c(struct Unk020a1a3c *a0) {
-    s32 v1;
-    s32 *v2;
-    s32 v3;
-    s32 v4;
-    struct Console *v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
+void UpdateDogHotelTopSceneMain(struct DogHotelTopScene *scene) {
+    s32 state;
+    s32 *choice;
+    s32 isSliding;
+    s32 windowState;
+    struct Console *console;
+    s32 touchX;
+    s32 touchY;
+    s32 rect;
 
-    v1 = a0->mUnk_10;
-    v2 = &a0->mUnk_1cf4.mUnk_00;
-    switch (v1) {
+    state = scene->mState;
+    choice = &scene->mMenu.mChoice;
+    switch (state) {
         case 3:
-            v3 = 1;
-            v4 = data_02159e64->mUnk_6c;
-            if (v4 != 1 && v4 != 8) {
-                v3 = 0;
+            isSliding = 1;
+            windowState = gMessageWindow->mState;
+            if (windowState != 1 && windowState != 8) {
+                isSliding = 0;
             }
-            if (v3 != 0) {
+            if (isSliding != 0) {
                 SetKeepTouchEnabled(0);
                 return;
             }
             SetKeepTouchEnabled(1);
-            v5 = data_02159eb4;
-            if (v5->mKeepPress == 1) {
-                a0->mUnk_10 = 6;
+            console = data_02159eb4;
+            if (console->mKeepPress == 1) {
+                scene->mState = 6;
                 return;
             }
-            if (v5->mSubTouchEnabled == 0) {
+            if (console->mSubTouchEnabled == 0) {
                 return;
             }
-            v6 = gTouchState.mX;
-            v7 = gTouchState.mY;
-            v8 = func_021027bc(2, v6, v7);
+            touchX = gTouchState.mX;
+            touchY = gTouchState.mY;
+            rect = func_021027bc(2, touchX, touchY);
             if ((gTouchState.mFlags & 2) != 0) {
-                switch (v8) {
+                switch (rect) {
                     case 0:
                         if (func_020cdf80() == 0) {
-                            a0->mUnk_0c = 1;
+                            scene->mIsRefused = TRUE;
                             func_020d2c64(8, 0x2520, 0, 0, 0);
                         }
                         func_02102c14(2, 4, 1);
-                        *v2 = HOTEL_ACTION_SWAP;
+                        *choice = HOTEL_ACTION_SWAP;
                         break;
                     case 1:
                         if (func_020d04f8() <= 1) {
-                            a0->mUnk_0c = 1;
+                            scene->mIsRefused = TRUE;
                             func_020d2c64(8, 0x251e, 0, 0, 0);
                         } else if (func_020cdf80() >= 5) {
-                            a0->mUnk_0c = 1;
+                            scene->mIsRefused = TRUE;
                             func_020d2c64(8, 0x251f, 0, 0, 0);
                         }
                         func_02102c14(2, 5, 1);
-                        *v2 = HOTEL_ACTION_BOARD;
+                        *choice = HOTEL_ACTION_BOARD;
                         break;
                     case 2:
                         if (func_020cdf80() == 0) {
-                            a0->mUnk_0c = 1;
+                            scene->mIsRefused = TRUE;
                             func_020d2c64(8, 0x2520, 0, 0, 0);
                         } else if (func_020d04f8() >= 3) {
-                            a0->mUnk_0c = 1;
+                            scene->mIsRefused = TRUE;
                             func_020d2c64(8, 0x2521, 0, 0, 0);
                         }
                         func_02102c14(2, 6, 1);
-                        *v2 = HOTEL_ACTION_PICK_UP;
+                        *choice = HOTEL_ACTION_PICK_UP;
                         break;
                     case 3:
                         if (func_020d04f8() <= 1 && func_020cdf80() == 0) {
-                            a0->mUnk_0c = 1;
+                            scene->mIsRefused = TRUE;
                             func_020d2c64(8, 0x2522, 0, 0, 0);
                         }
                         func_02102c14(2, 7, 1);
-                        *v2 = HOTEL_ACTION_ERASE;
+                        *choice = HOTEL_ACTION_ERASE;
                         break;
                 }
             }
-            if (*v2 == -1) {
+            if (*choice == -1) {
                 return;
             }
-            a0->mUnk_10 = 4;
+            scene->mState = 4;
             SetKeepTouchEnabled(0);
             func_0208ff8c(0x22);
-            a0->mUnk_1c18 = v6;
-            a0->mUnk_1c1a = v7;
+            scene->mTouchX = touchX;
+            scene->mTouchY = touchY;
             return;
         case 4:
-            a0->mUnk_04 = a0->mUnk_04 + 1;
-            if (a0->mUnk_04 <= 0xa) {
+            scene->mStateFrames = scene->mStateFrames + 1;
+            if (scene->mStateFrames <= 0xa) {
                 return;
             }
             func_02102c14(2, 4, 0);
             func_02102c14(2, 5, 0);
             func_02102c14(2, 6, 0);
             func_02102c14(2, 7, 0);
-            a0->mUnk_04 = 0;
-            a0->mUnk_10 = 5;
+            scene->mStateFrames = 0;
+            scene->mState = 5;
             return;
         case 5:
-            a0->mUnk_04 = a0->mUnk_04 + 1;
-            if (a0->mUnk_04 <= 0xa) {
+            scene->mStateFrames = scene->mStateFrames + 1;
+            if (scene->mStateFrames <= 0xa) {
                 return;
             }
-            a0->mUnk_04 = 0;
-            if (a0->mUnk_0c != 0) {
-                a0->mUnk_0c = 0;
-                a0->mUnk_10 = 3;
-                *v2 = -1;
+            scene->mStateFrames = 0;
+            if (scene->mIsRefused != 0) {
+                scene->mIsRefused = FALSE;
+                scene->mState = 3;
+                *choice = -1;
                 return;
             }
             RequestDogHotelSelectScene();
@@ -260,48 +260,48 @@ void func_020a1a3c(struct Unk020a1a3c *a0) {
     }
 }
 
-void func_020a19cc(struct Unk020a1a3c *a0) {
-    s32 v1;
-    s32 v2;
+void DogHotelTopSceneBeforeTransfer(struct DogHotelTopScene *scene) {
+    s32 state;
+    s32 level;
 
     if (func_020d128c() == 0) {
         return;
     }
-    v1 = a0->mUnk_10;
-    if (v1 != 0 && v1 != 1 && v1 != 2) {
+    state = scene->mState;
+    if (state != 0 && state != 1 && state != 2) {
         return;
     }
-    v2 = a0->mUnk_00;
-    G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 0, 4, v2, 0x10 - v2);
+    level = scene->mFadeFrames;
+    G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 0, 4, level, 0x10 - level);
 }
 
-void func_020a19c8(void) {}
+void NopDogHotelTopSceneAfterTransfer(void) {}
 
-void func_020a18e0(struct Unk020a1a3c *a0) {
-    struct Unk020a18e0Z *v1;
+void SetupDogHotelTopSceneEnter(struct DogHotelTopScene *scene) {
+    struct DogHotelMenu *menu;
 
-    a0->mUnk_00 = 0;
-    a0->mUnk_10 = 0;
-    a0->mUnk_08 = -0x40;
-    v1 = &a0->mUnk_1cf4;
+    scene->mFadeFrames = 0;
+    scene->mState = 0;
+    scene->mSlideX = -0x40;
+    menu = &scene->mMenu;
     if (data_02159eb4->mPrevScene == 0x1d) {
-        func_02102030(0x14, a0->mUnk_1c18, a0->mUnk_1c1a);
+        func_02102030(0x14, scene->mTouchX, scene->mTouchY);
     }
     if (func_020d128c() == 0) {
         func_020d2c64(1, 0x838, 0, 0, 0);
         data_02159eb4->mFadeLevel = 0x10;
         return;
     }
-    if (v1->mUnk_04 != 0) {
+    if (menu->mGreetingShown != 0) {
         return;
     }
     func_020d2c64(8, 0x251c, 0, 0, 1);
-    v1->mUnk_04 = 1;
+    menu->mGreetingShown = TRUE;
 }
 
-void func_020a16b8(struct Unk020a1a3c *a0) {
-    s32 v4;
-    s32 v7;
+void UpdateDogHotelTopSceneEnter(struct DogHotelTopScene *scene) {
+    s32 state;
+    s32 slideX;
 
     if (func_020d128c() == 0) {
         return;
@@ -316,22 +316,22 @@ void func_020a16b8(struct Unk020a1a3c *a0) {
     }
     func_02102c14(2, 2, 1);
     func_02101fd8();
-    v4 = a0->mUnk_10;
-    switch (v4) {
+    state = scene->mState;
+    switch (state) {
         case 0:
-            a0->mUnk_00 = a0->mUnk_00 + 1;
-            if (a0->mUnk_00 <= 0x10) {
+            scene->mFadeFrames = scene->mFadeFrames + 1;
+            if (scene->mFadeFrames <= 0x10) {
                 return;
             }
             func_02102c34(2, 2, 0);
             func_02102c34(2, 1, 1);
             func_02102c14(2, 1, 1);
-            a0->mUnk_00 = 0;
-            a0->mUnk_10 = 1;
+            scene->mFadeFrames = 0;
+            scene->mState = 1;
             break;
         case 1:
-            a0->mUnk_00 = a0->mUnk_00 + 1;
-            if (a0->mUnk_00 <= 0x10) {
+            scene->mFadeFrames = scene->mFadeFrames + 1;
+            if (scene->mFadeFrames <= 0x10) {
                 return;
             }
             func_02102c34(2, 1, 0);
@@ -339,24 +339,24 @@ void func_020a16b8(struct Unk020a1a3c *a0) {
             func_02102c34(2, 3, 1);
             func_02102c14(2, 0, 1);
             func_02102c14(2, 3, 1);
-            a0->mUnk_00 = 0;
-            a0->mUnk_10 = 2;
+            scene->mFadeFrames = 0;
+            scene->mState = 2;
             break;
         case 2:
-            a0->mUnk_00 = a0->mUnk_00 + 1;
-            if (a0->mUnk_00 > 0x10) {
+            scene->mFadeFrames = scene->mFadeFrames + 1;
+            if (scene->mFadeFrames > 0x10) {
                 func_02102c34(2, 0, 0);
                 func_02102c34(2, 3, 0);
                 func_02102df4(2, 3, 0, 0);
-                a0->mUnk_00 = 0;
-                a0->mUnk_10 = 3;
+                scene->mFadeFrames = 0;
+                scene->mState = 3;
                 func_020edc34();
                 break;
             }
-            v7 = a0->mUnk_08;
-            if (v7 < 0) {
-                a0->mUnk_08 = v7 + 4;
-                func_02102df4(2, 3, (s16) a0->mUnk_08, 0);
+            slideX = scene->mSlideX;
+            if (slideX < 0) {
+                scene->mSlideX = slideX + 4;
+                func_02102df4(2, 3, (s16) scene->mSlideX, 0);
             }
             break;
     }

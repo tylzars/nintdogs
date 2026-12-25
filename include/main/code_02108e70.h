@@ -12,7 +12,7 @@ struct Unk020ff1b4Y;
 struct CellSlide;
 struct AgPointScreen;
 struct ScriptNextScreen;
-struct Unk02144f7cB;
+struct PanelHandlers;
 
 struct AgPointScreen {
     /* 000 */ s32 mStateFrames;
@@ -44,7 +44,7 @@ struct ScriptNextScreen {
     /* 48 */ s32 mNextRequested;
 };
 
-extern struct Unk02144f7cB gAgPointHandlers;
+extern struct PanelHandlers gAgPointHandlers;
 extern u16 data_0214736c[];
 extern u16 data_02147370[];
 extern u16 data_02147380[];

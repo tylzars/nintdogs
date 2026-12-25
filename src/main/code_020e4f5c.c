@@ -62,7 +62,7 @@ void func_020e5b50(struct Unk0203b934_108 *a0) {
             func_020dec84(a0);
             return;
         case 1:
-            if (data_02159e64->mUnk_a4 == 0) {
+            if (gMessageWindow->mIsClosed == 0) {
                 return;
             }
             a0->mUnk_2e = 2;
@@ -369,7 +369,7 @@ void func_020e5300(struct Unk0203b934_108 *a0) {
                     func_020df848(a0);
                     return;
                 case 1:
-                    if (data_02159e64->mUnk_a4 == 0) {
+                    if (gMessageWindow->mIsClosed == 0) {
                         return;
                     }
                     a0->mUnk_2e = 2;
@@ -422,7 +422,7 @@ void func_020e5188(struct Unk0203b934_108 *a0) {
                     v5->mUnk_20 = v5->mUnk_20 & ~1;
                     return;
                 case 1:
-                    if (data_02159e64->mUnk_a4 == 0) {
+                    if (gMessageWindow->mIsClosed == 0) {
                         return;
                     }
                     a0->mUnk_2e = 2;

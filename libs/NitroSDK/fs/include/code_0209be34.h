@@ -3,9 +3,9 @@
 #include "types.h"
 
 struct Unk020fbde0;
-struct Unk0209ba74;
-struct Unk0212bdd0;
-struct Unk0212be60;
+struct ShopDetailScene;
+struct BgFileNames;
+struct ShopDetailFileNames;
 struct Unk0213d2e0;
 struct Unk020cb9f8;
 struct Unk020cba04;
@@ -13,21 +13,21 @@ struct Unk020cba04B;
 struct Unk020cba74;
 struct Unk02159e30B;
 
-struct Unk0212bdd0 {
-    /* 0 */ char *mUnk_00;
-    /* 4 */ char *mUnk_04;
-    /* 8 */ char *mUnk_08;
+struct BgFileNames {
+    /* 0 */ char *mNclrName;
+    /* 4 */ char *mNcgrName;
+    /* 8 */ char *mNscrName;
 };
 
-struct Unk0212be60 {
-    /* 00 */ char *mUnk_00;
-    /* 04 */ char *mUnk_04;
-    /* 08 */ char *mUnk_08;
-    /* 0c */ char *mUnk_0c;
-    /* 10 */ char *mUnk_10;
-    /* 14 */ char *mUnk_14;
-    /* 18 */ char *mUnk_18;
-    /* 1c */ char *mUnk_1c;
+struct ShopDetailFileNames {
+    /* 00 */ char *mBnblName;
+    /* 04 */ char *mBnclName;
+    /* 08 */ char *mBnllName;
+    /* 0c */ char *mNceName;
+    /* 10 */ char *mObjNclrName;
+    /* 14 */ char *mBgNclrName;
+    /* 18 */ char *mBgNcgrName;
+    /* 1c */ char *mBgNscrName;
 };
 
 struct Unk0213d2e0 {
@@ -86,36 +86,36 @@ struct Unk02159e30B {
     /* 38 */ struct Unk020cb9f8 *mUnk_38;
 };
 
-extern const struct Unk0212bdd0 data_0212bdd0;
-extern const struct Unk0212bdd0 data_0212bddc;
-extern const struct Unk0212bdd0 data_0212bde8;
-extern const struct Unk0212bdd0 data_0212bdf4;
-extern const struct Unk0212bdd0 data_0212be00;
-extern const struct Unk0212bdd0 data_0212be0c;
-extern const struct Unk0212bdd0 data_0212be18;
-extern const struct Unk0212bdd0 data_0212be24;
-extern const struct Unk0212bdd0 data_0212be30;
-extern const struct Unk0212bdd0 data_0212be3c;
-extern const struct Unk0212bdd0 data_0212be48;
-extern const struct Unk0212bdd0 data_0212be54;
-extern const struct Unk0212be60 data_0212be60[];
+extern const struct BgFileNames gShopUpBokasiBg00Names;
+extern const struct BgFileNames gShopUpBokasiBg02Names;
+extern const struct BgFileNames gShopUpBokasiBg05Names;
+extern const struct BgFileNames gReformUpBg00Names;
+extern const struct BgFileNames gReformUpBg01Names;
+extern const struct BgFileNames gReformUpBg02Names;
+extern const struct BgFileNames gReformUpBg03Names;
+extern const struct BgFileNames gReformUpBg04Names;
+extern const struct BgFileNames gReformUpBg05Names;
+extern const struct BgFileNames gReformUpBg06Names;
+extern const struct BgFileNames gReformUpBg07Names;
+extern const struct BgFileNames gReformUpBg08Names;
+extern const struct ShopDetailFileNames gShopDetailFileNames[];
 extern struct Unk02159e30B *data_02159e30;
-extern struct SceneHandlers data_0213dad4;
+extern struct SceneHandlers gShopDetailSceneHandlers;
 
-void func_0209be34(struct Unk0209ba74 *a0);
-void func_0209be4c(void);
-void func_0209be50(struct Unk0209ba74 *a0);
+void SetupShopDetailSceneMain(struct ShopDetailScene *scene);
+void NopUpdateShopDetailScene(void);
+void InitShopDetailScene(struct ShopDetailScene *scene);
 
-struct Unk0209c42cX;
+struct QuantityText;
 
-struct Unk0209c42cX {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ u16 mUnk_04;
-    /* 6 */ u16 mUnk_06;
+struct QuantityText {
+    /* 0 */ u16 mTimesSign;
+    /* 2 */ u16 mTens;
+    /* 4 */ u16 mOnes;
+    /* 6 */ u16 mEnd;
 };
 
-void func_0209c42c(struct Unk0209ba74 *a0);
+void UpdateShopDetailQuantity(struct ShopDetailScene *scene);
 
 #include "code_02085d14.h"
 
@@ -127,5 +127,5 @@ struct Unk0209cfb4Y {
     /* 4 */ s32 mUnk_04;
 };
 
-void func_0209cd9c(struct Unk0209ba74 *a0);
-void func_0209cfb4(struct Unk0209ba74 *a0, Unk02085d14 *a1, struct Unk020fbde0 *a2);
+void UpdateShopDetailButtons(struct ShopDetailScene *scene);
+void InitShopDetailSingle(struct ShopDetailScene *scene, Unk02085d14 *nceData, struct Unk020fbde0 *cellLayout);

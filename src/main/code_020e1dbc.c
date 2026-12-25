@@ -231,7 +231,7 @@ void func_020e2284(struct Unk0203b934_108 *a0) {
     s32 v2;
     s16 v3;
     s16 v4;
-    struct Unk0209d90cW *v5;
+    struct MessageWindow *v5;
     s32 v6;
     s16 v7;
     s16 v8;
@@ -262,7 +262,7 @@ void func_020e2284(struct Unk0203b934_108 *a0) {
             func_020a5c0c(GetPickedDogIndex());
             return;
         case 1:
-            if (data_02159e64->mUnk_a4 == 0) {
+            if (gMessageWindow->mIsClosed == 0) {
                 return;
             }
             v3 = 0;
@@ -282,11 +282,11 @@ void func_020e2284(struct Unk0203b934_108 *a0) {
             a0->mUnk_30 = 0;
             return;
         case 2:
-            v5 = data_02159e64;
-            if (v5->mUnk_a4 == 0) {
+            v5 = gMessageWindow;
+            if (v5->mIsClosed == 0) {
                 return;
             }
-            v6 = v5->mUnk_9a;
+            v6 = v5->mChoice;
             switch (v6) {
                 default:
                     return;

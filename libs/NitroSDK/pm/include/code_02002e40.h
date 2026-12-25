@@ -155,7 +155,7 @@ struct TouchButton;
 struct CellSlide;
 struct Unk0211e344B;
 struct Unk02140fe8;
-struct Unk02144f7cB;
+struct PanelHandlers;
 struct Unk02073888B;
 struct SceneHandlers;
 struct Unk0214cf5cB;
@@ -667,7 +667,7 @@ struct PanelState {
     /* 000 */ s32 mPanelId;
     /* 004 */ s32 mNextPanelId;
     /* 008 */ s32 mState;
-    /* 00c */ struct Unk02144f7cB *mHandlers;
+    /* 00c */ struct PanelHandlers *mHandlers;
     /* 010 */ struct Unk020fbcb0 mWork;
     /* 018 */ u8 pad_18[0x4];
     /* 01c */ s32 mUnk_1c;

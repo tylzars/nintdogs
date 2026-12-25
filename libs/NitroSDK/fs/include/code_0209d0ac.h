@@ -6,12 +6,12 @@
 #include "code_02002e40.h"
 
 struct Unk02085ce8;
-struct Unk0209ba74;
+struct ShopDetailScene;
 struct Unk0209d0acT;
 struct Unk0209d0acU;
 struct Unk0209d0acV;
 struct Unk0209d0acW;
-struct Unk0209dc90W;
+struct ShopScene;
 struct Unk0209dc90X;
 struct Unk020fbde0;
 struct Unk020ff1b4Y;
@@ -44,41 +44,48 @@ struct Unk0209d0acW {
     /* 3 */ s8 mUnk_03;
 };
 
-void func_0209d0ac(struct Unk0209ba74 *a0, Unk02085d14 *a1, struct Unk020fbde0 *a2, struct Unk02085ce8 *a3);
-void func_0209d5f8(struct Unk0209ba74 *a0);
-s32 func_0209d6c4(struct Unk0209ba74 *a0);
-u16 *func_0209d824(s32 a0, s32 a1);
-void func_0209d90c(struct Unk0209dc90W *a0);
-void func_0209da34(struct Unk0209dc90W *a0);
-void func_0209da90(void);
-void func_0209db9c(struct Unk0209dc90W *a0);
-void func_0209dc14(void);
-void func_0209dc18(struct Unk0209dc90W *a0);
+void InitShopDetailQuantity(struct ShopDetailScene *scene, Unk02085d14 *nceData, struct Unk020fbde0 *cellLayout,
+                            struct Unk02085ce8 *labelLayout);
+void OpenShopLimitMessage(struct ShopDetailScene *scene);
+BOOL CanShopTradeOrRefuse(struct ShopDetailScene *scene);
+u16 *GetShopMessageInsert(s32 insertCode, s32 variant);
+void UpdateShopSceneLeave(struct ShopScene *scene);
+void SetupShopSceneLeave(struct ShopScene *scene);
+void UpdateShopSceneEnter(void);
+void SetupShopSceneEnter(struct ShopScene *scene);
+void NopShopSceneAfterTransfer(void);
+void ShopSceneBeforeTransfer(struct ShopScene *scene);
 
-struct Unk0209ff1cY {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ s32 mUnk_0c;
+struct ScrollBarLayout {
+    /* 0 */ s32 mFirstCell;
+    /* 4 */ s32 mFirstRect;
+    /* 8 */ s32 mKnobMinY;
+    /* c */ s32 mKnobMaxY;
 };
+// what the list does this frame
+#define SCROLL_LIST_STATE_INPUT 0
+#define SCROLL_LIST_STATE_STEP 1
+#define SCROLL_LIST_STATE_DRAG 2
+#define SCROLL_LIST_STATE_SETTLE 3
+#define SCROLL_LIST_STATE_FIXED 4
 
-struct Unk0209fea8 {
-    /* 00 */ void (*mUnk_00)(s32, s32);
-    /* 04 */ struct Unk0209ff1cY mUnk_04;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ u16 mUnk_18[16];
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ s32 mUnk_3c;
-    /* 40 */ s32 mUnk_40;
-    /* 44 */ s32 mUnk_44;
-    /* 48 */ s32 mUnk_48;
-    /* 4c */ s32 mUnk_4c;
-    /* 50 */ s32 mUnk_50;
-    /* 54 */ s32 mUnk_54;
-    /* 58 */ s32 mUnk_58;
-    /* 5c */ s32 mUnk_5c;
-    /* 60 */ s32 mUnk_60;
-    /* 64 */ s32 mUnk_64;
+struct ScrollList {
+    /* 00 */ void (*mDrawRowCallback)(s32, s32);
+    /* 04 */ struct ScrollBarLayout mBarLayout;
+    /* 14 */ s32 mRowCellCount;
+    /* 18 */ u16 mRowCells[16];
+    /* 38 */ s32 mState;
+    /* 3c */ s32 mSlotCount;
+    /* 40 */ s32 mRowHeight;
+    /* 44 */ s32 mItemCount;
+    /* 48 */ s32 mScroll;
+    /* 4c */ s32 mScrollGoal;
+    /* 50 */ s32 mTopSlot;
+    /* 54 */ s32 mStepFrameCount;
+    /* 58 */ s32 mStepFrames;
+    /* 5c */ s32 mShiftY;
+    /* 60 */ s32 mRepeatCount;
+    /* 64 */ s32 mIsButtonHeld;
 };
 
 struct Unk0209dc90P {
@@ -87,62 +94,62 @@ struct Unk0209dc90P {
 };
 
 struct Unk0209dc90X {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u16 mUnk_0a;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
+    /* 00 */ s32 mShopKind;
+    /* 04 */ s32 mItemGroup;
+    /* 08 */ u16 mItemKind;
+    /* 0a */ u16 mItemId;
+    /* 0c */ s32 mScroll;
+    /* 10 */ s32 mPriceRollRequested;
+    /* 14 */ s32 mGreetingShown;
+    /* 18 */ s32 mExitRequested;
 };
 
-struct Unk02123cfc_108 {
-    /* 0 */ NNSG2dBinaryFileHeader *mUnk_00;
-    /* 4 */ Unk02085d14 *mUnk_04;
-    /* 8 */ NNSG2dPaletteData *mUnk_08;
+struct DogIconImages {
+    /* 0 */ NNSG2dBinaryFileHeader *mCellLayout;
+    /* 4 */ Unk02085d14 *mNceData;
+    /* 8 */ NNSG2dPaletteData *mPalette;
 };
 
-struct Unk0209dc90W {
-    /* 0000 */ struct Unk0209fea8 mUnk_00;
-    /* 0068 */ struct ItemEntry mUnk_68[70];
-    /* 0928 */ s32 mUnk_928;
-    /* 092c */ s32 mUnk_92c;
-    /* 0930 */ s32 mUnk_930;
-    /* 0934 */ s32 mUnk_934;
-    /* 0938 */ s32 mUnk_938;
-    /* 093c */ u16 mUnk_93c;
+struct ShopScene {
+    /* 0000 */ struct ScrollList mList;
+    /* 0068 */ struct ItemEntry mItems[70];
+    /* 0928 */ s32 mItemCount;
+    /* 092c */ s32 mStateFrames;
+    /* 0930 */ s32 mDogLoadStarted;
+    /* 0934 */ s32 mArchiveId;
+    /* 0938 */ s32 mState;
+    /* 093c */ u16 mPressCell;
     /* 093e */ u8 pad_93e[0x2];
-    /* 0940 */ struct Unk02123cfc_108 mUnk_940[402];
-    /* 1c18 */ s16 mUnk_1c18;
-    /* 1c1a */ s16 mUnk_1c1a;
+    /* 0940 */ struct DogIconImages mDogIcons[402];
+    /* 1c18 */ s16 mTouchX;
+    /* 1c1a */ s16 mTouchY;
     /* 1c1c */ s32 pad_1c1c[41];
-    /* 1cc0 */ struct Unk0209dc90X mUnk_1cc0;
+    /* 1cc0 */ struct Unk0209dc90X mShopParams;
     /* 1cdc */ u8 pad_1cdc[0xe];
-    /* 1cea */ u16 mUnk_1cea[3];
+    /* 1cea */ u16 mDogMessageVariants[3];
 };
 
-void func_0209dc90(struct Unk0209dc90W *a0);
-void func_0209e134(struct Unk0209dc90W *a0);
-void func_0209e178(void);
+void UpdateShopSceneMain(struct ShopScene *scene);
+void SetupShopSceneMain(struct ShopScene *scene);
+void NopUpdateShopScene(void);
 
 #include "screen_data_unpack.h"
 
 struct Unk02102d24W;
-struct Unk02123cfc_108;
+struct DogIconImages;
 struct Unk0214cf5cB;
 struct SceneHandlers;
 
 struct Unk0209e17cC {
-    /* 0 */ char *mUnk_00;
-    /* 4 */ char *mUnk_04;
-    /* 8 */ char *mUnk_08;
+    /* 0 */ char *mNclrName;
+    /* 4 */ char *mNcgrName;
+    /* 8 */ char *mNscrName;
 };
 
-struct Unk0209e17cB {
-    /* 0 */ char *mUnk_00;
-    /* 4 */ char *mUnk_04;
-    /* 8 */ char *mUnk_08;
+struct ShopListFileNames {
+    /* 0 */ char *mObjNclrName;
+    /* 4 */ char *mBgNclrName;
+    /* 8 */ char *mBgNcgrName;
 };
 
 struct Unk02102d24W {
@@ -162,15 +169,15 @@ struct Unk02102d24W {
     /* a */ u8 pad_0a[0x2];
 };
 
-extern const struct Unk0209e17cC data_0212bf00;
-extern const struct Unk0209e17cC data_0212bf0c;
-extern const struct Unk0209e17cC data_0212bf18;
-extern const struct Unk0209e17cC data_0212bf24;
-extern const struct Unk0209e17cB data_0212bf30[];
-extern struct Unk0209ff1cY data_0213db0c;
-extern struct SceneHandlers data_0213dd8c;
+extern const struct Unk0209e17cC gShopUpBg00Names;
+extern const struct Unk0209e17cC gShopUpBg02Names;
+extern const struct Unk0209e17cC gShopUpBg03Names;
+extern const struct Unk0209e17cC gShopUpBg05Names;
+extern const struct ShopListFileNames gShopListFileNames[];
+extern struct ScrollBarLayout gShopScrollBarLayout;
+extern struct SceneHandlers gShopSceneHandlers;
 
-void func_0209e17c(struct Unk0209dc90W *a0);
+void InitShopScene(struct ShopScene *scene);
 
 static inline s32 ComputeCellPaletteAttr(s32 palette, struct Unk02102d24W *record) {
     return (record->mUnk_04 & ~0xf000) | palette;

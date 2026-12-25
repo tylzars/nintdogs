@@ -35,7 +35,7 @@ static inline void func_020d2d84_inline2(s32 a0, struct Unk0209b160B *a1, s32 a2
     }
 }
 
-s32 func_020d3bb0(struct Unk0209d90cW *a0) {
+s32 func_020d3bb0(struct MessageWindow *a0) {
     s32 v1;
     enum { func_020d3bb0_enum } v5;
     u16 *v2;
@@ -77,13 +77,13 @@ s32 func_020d3bb0(struct Unk0209d90cW *a0) {
     struct Unk020cb784Z b68;
     struct Unk020cb784Z b88;
 
-    v1 = a0->mUnk_7a;
+    v1 = a0->mFileIndex;
     v5 = func_020d3bb0_enum;
     if (v1 == 0xffff) {
         return v5;
     }
-    a0->mUnk_88 = data_02159e30->mUnk_04[v1];
-    v2 = func_020cbbe8(a0->mUnk_88, a0->mUnk_7c, a0->mUnk_80);
+    a0->mMessages = data_02159e30->mUnk_04[v1];
+    v2 = func_020cbbe8(a0->mMessages, a0->mMessageId, a0->mUnk_80);
     v3 = a0->mUnk_5c;
     v4 = v3;
     b30 = 0xffff;
@@ -109,7 +109,7 @@ s32 func_020d3bb0(struct Unk0209d90cW *a0) {
         case 0:
             a0->mUnk_94 = 0;
             a0->mUnk_98 = b48.mUnk_02;
-            v10 = data_02159e64->mUnk_04;
+            v10 = gMessageWindow->mUnk_04;
             func_020d2d84_inline2(a0->mUnk_74, v10, 0x480);
             break;
         case 3:
@@ -117,13 +117,13 @@ s32 func_020d3bb0(struct Unk0209d90cW *a0) {
             a0->mUnk_98 = b48.mUnk_02;
             a0->mUnk_70 = 0;
             a0->mUnk_72 = 0;
-            v11 = data_02159e64->mUnk_00;
+            v11 = gMessageWindow->mUnk_00;
             if (a0->mUnk_74 != 0) {
                 NNS_GfdRegisterNewVramTransferTask(7, 0x1800, OFFSET_PTR(void, v11->mUnk_14, 0x800), 0x800);
             } else {
                 NNS_GfdRegisterNewVramTransferTask(0x14, 0x1800, OFFSET_PTR(void, v11->mUnk_14, 0x800), 0x800);
             }
-            v12 = data_02159e64->mUnk_14;
+            v12 = gMessageWindow->mUnk_14;
             func_020d2d84_inline2(a0->mUnk_74, v12, 0);
             break;
         case 1:
@@ -138,29 +138,29 @@ s32 func_020d3bb0(struct Unk0209d90cW *a0) {
             a0->mUnk_98 = 0;
             if (v13 == 0) {
                 a0->mUnk_94 = 1;
-                v14 = data_02159e64->mUnk_00;
+                v14 = gMessageWindow->mUnk_00;
                 if (a0->mUnk_74 != 0) {
                     NNS_GfdRegisterNewVramTransferTask(7, 0x1800, v14->mUnk_14, 0x800);
                 } else {
                     NNS_GfdRegisterNewVramTransferTask(0x14, 0x1800, v14->mUnk_14, 0x800);
                 }
-                v15 = data_02159e64->mUnk_04;
+                v15 = gMessageWindow->mUnk_04;
                 if (a0->mUnk_74 != 0) {
                     NNS_GfdRegisterNewVramTransferTask(0xb, 0, v15->mUnk_0c[0], 0x800);
                 } else {
                     NNS_GfdRegisterNewVramTransferTask(0x18, 0, v15->mUnk_0c[0], 0x800);
                 }
-                v16 = data_02159e64->mUnk_0c;
+                v16 = gMessageWindow->mUnk_0c;
                 func_020d2d84_inline2(a0->mUnk_74, v16, 0x480);
             } else {
                 a0->mUnk_78 = a0->mUnk_78 | 1;
                 a0->mUnk_78 = a0->mUnk_78 | 2;
                 a0->mUnk_94 = 2;
-                NNS_GfdRegisterNewVramTransferTask(7, 0x1800, data_02159e64->mUnk_00->mUnk_14, 0x800);
-                NNS_GfdRegisterNewVramTransferTask(0x14, 0x1800, data_02159e64->mUnk_00->mUnk_14, 0x800);
-                v17 = data_02159e64->mUnk_04;
+                NNS_GfdRegisterNewVramTransferTask(7, 0x1800, gMessageWindow->mUnk_00->mUnk_14, 0x800);
+                NNS_GfdRegisterNewVramTransferTask(0x14, 0x1800, gMessageWindow->mUnk_00->mUnk_14, 0x800);
+                v17 = gMessageWindow->mUnk_04;
                 func_020d2d84_inline2(a0->mUnk_74, v17, 0x480);
-                v18 = data_02159e64->mUnk_0c;
+                v18 = gMessageWindow->mUnk_0c;
                 if (a0->mUnk_74 == 0) {
                     NNS_GfdRegisterNewVramTransferTask(0xb, 0, v18->mUnk_0c[0], 0x800);
                 } else {
@@ -170,13 +170,13 @@ s32 func_020d3bb0(struct Unk0209d90cW *a0) {
             break;
         case 2:
             a0->mUnk_98 = 0;
-            v19 = data_02159e64->mUnk_00;
+            v19 = gMessageWindow->mUnk_00;
             if (a0->mUnk_74 != 0) {
                 NNS_GfdRegisterNewVramTransferTask(7, 0x1800, v19->mUnk_14, 0x800);
             } else {
                 NNS_GfdRegisterNewVramTransferTask(0x14, 0x1800, v19->mUnk_14, 0x800);
             }
-            v20 = data_02159e64->mUnk_04;
+            v20 = gMessageWindow->mUnk_04;
             if (a0->mUnk_74 != 0) {
                 NNS_GfdRegisterNewVramTransferTask(0xb, 0, v20->mUnk_0c[0], 0x800);
             } else {
@@ -190,7 +190,7 @@ s32 func_020d3bb0(struct Unk0209d90cW *a0) {
 
                     a0->mUnk_94 = 4;
                     v22 = a0->mUnk_68;
-                    v24 = func_020cbc18(a0->mUnk_88, b48.mUnk_08[0]);
+                    v24 = func_020cbc18(a0->mMessages, b48.mUnk_08[0]);
                     b90.mUnk_00 = data_02130fa0;
                     b91.mUnk_00 = data_02130fa4;
                     b34 = data_02130f94[0] |
@@ -203,7 +203,7 @@ s32 func_020d3bb0(struct Unk0209d90cW *a0) {
                     } else {
                         NNS_GfdRegisterNewVramTransferTask(0x14, 0x1c00, v28->mUnk_00.mUnk_00, v28->mUnk_10);
                     }
-                    v29 = data_02159e64->mUnk_08;
+                    v29 = gMessageWindow->mUnk_08;
                     func_020d2d84_inline2(a0->mUnk_74, v29, 0x180);
                     break;
                 }
@@ -214,7 +214,7 @@ s32 func_020d3bb0(struct Unk0209d90cW *a0) {
                         struct Unk020861a4Z b93;
 
                         v34 = (&a0->mUnk_60)[v31];
-                        v35 = func_020cbc18(a0->mUnk_88, b48.mUnk_08[v31]);
+                        v35 = func_020cbc18(a0->mMessages, b48.mUnk_08[v31]);
                         b92.mUnk_00 = data_02130fa8;
                         b93.mUnk_00 = data_02130fac;
                         v37 = data_02130f94[v31];
@@ -234,7 +234,7 @@ s32 func_020d3bb0(struct Unk0209d90cW *a0) {
                     } else {
                         NNS_GfdRegisterNewVramTransferTask(0x14, 0x1e00, v40->mUnk_00.mUnk_00, v40->mUnk_10);
                     }
-                    v41 = data_02159e64->mUnk_08;
+                    v41 = gMessageWindow->mUnk_08;
                     func_020d2d84_inline2(a0->mUnk_74, v41, 0);
                     break;
             }
@@ -266,7 +266,7 @@ s32 func_020d3bb0(struct Unk0209d90cW *a0) {
             break;
     }
     a0->mUnk_76 = 0;
-    a0->mUnk_7a = 0xffff;
+    a0->mFileIndex = 0xffff;
     return 1;
 }
 
@@ -300,9 +300,9 @@ void func_020d3a48(s32 a0, s32 a1, s32 a2) {
     s16 v1;
     s16 v2;
     s16 v3;
-    struct Unk0209d90cW *v4;
+    struct MessageWindow *v4;
     u16 v5;
-    struct Unk0209d90cW *v6;
+    struct MessageWindow *v6;
     u16 *v7;
 
     if (a1 == 0) {
@@ -318,12 +318,12 @@ void func_020d3a48(s32 a0, s32 a1, s32 a2) {
         v2 = a1 * -6 / a2 + 0x1a;
         v3 = a1 * -0xd / a2 + 0x11;
     }
-    v4 = data_02159e64;
+    v4 = gMessageWindow;
     v5 = v1 | (v2 << 5) | (v3 << 0xa);
     v7 = &v4->mUnk_1c[a0 + 0x1d];
     v4->mUnk_1c[a0 + 0xd] = v5;
     *v7 = v5;
-    v6 = data_02159e64;
+    v6 = gMessageWindow;
     v7 = v6->mUnk_1c;
     if (v6->mUnk_74 != 0) {
         NNS_GfdRegisterNewVramTransferTask(0xf, 0x1c0, v7, 0x40);
@@ -334,42 +334,42 @@ void func_020d3a48(s32 a0, s32 a1, s32 a2) {
 
 void func_020d385c(s32 a0, s32 a1) {
     s16 v1;
-    struct Unk0209d90cW *v2;
-    struct Unk0209d90cW *v3;
+    struct MessageWindow *v2;
+    struct MessageWindow *v3;
     s32 v4;
     s16 v5;
     s16 v6;
     s16 v7;
-    struct Unk0209d90cW *v8;
+    struct MessageWindow *v8;
     u8 *v9;
     u16 v10;
     u16 v11;
     s32 v12;
     s32 v13;
     s32 v14;
-    struct Unk0209d90cW *v15;
+    struct MessageWindow *v15;
     s32 v16;
-    struct Unk0209d90cW *v18;
+    struct MessageWindow *v18;
     void *v19;
 
     v1 = 0;
     do {
         if (a0 == 0) {
-            v15 = data_02159e64;
+            v15 = gMessageWindow;
             v3 = v15;
             v16 = *(u16 *) (OFFSET_PTR(u8, v15->mUnk_18->mRawData, 0x1c0) + v1 * 2 + 0x12);
             v5 = v16 & 0x1f;
             v6 = (v16 & 0x3e0) >> 5;
             v7 = (v16 & 0x7c00) >> 0xa;
         } else if (a0 == a1) {
-            v2 = data_02159e64;
+            v2 = gMessageWindow;
             v3 = v2;
             v4 = *OFFSET_PTR(u16, v2->mUnk_18->mRawData, 0x1de);
             v5 = v4 & 0x1f;
             v6 = (v4 & 0x3e0) >> 5;
             v7 = (v4 & 0x7c00) >> 0xa;
         } else {
-            v8 = data_02159e64;
+            v8 = gMessageWindow;
             v3 = v8;
             v9 = OFFSET_PTR(void, v8->mUnk_18->mRawData, 0x1c0);
             v10 = *(u16 *) (v9 + 0x1e);
@@ -384,7 +384,7 @@ void func_020d385c(s32 a0, s32 a1) {
         v3->mUnk_1c[v1 + 9] = v5 | (v6 << 5) | (v7 << 0xa);
         v1++;
     } while (v1 < 4);
-    v18 = data_02159e64;
+    v18 = gMessageWindow;
     v19 = v18->mUnk_1c;
     if (v18->mUnk_74 != 0) {
         NNS_GfdRegisterNewVramTransferTask(0xf, 0x1c0, v19, 0x40);
@@ -436,55 +436,55 @@ void func_020d2d84(void) {
         return;
     }
     v10 = 0;
-    data_02159e64->mUnk_ac = v10;
-    switch (data_02159e64->mUnk_6c) {
+    gMessageWindow->mUnk_ac = v10;
+    switch (gMessageWindow->mState) {
         case 0:
-            if (func_020d3bb0(data_02159e64) == 0) {
+            if (func_020d3bb0(gMessageWindow) == 0) {
                 return;
             }
-            data_02159e64->mUnk_6c = 1;
-            data_02159e64->mUnk_6e = 0;
-            data_02159e64->mUnk_8c = func_020d4e8c;
-            data_02159e64->mUnk_90 = 0;
-            data_02159e64->mUnk_92 = -0xc0;
+            gMessageWindow->mState = 1;
+            gMessageWindow->mUnk_6e = 0;
+            gMessageWindow->mUnk_8c = func_020d4e8c;
+            gMessageWindow->mUnk_90 = 0;
+            gMessageWindow->mUnk_92 = -0xc0;
             func_0208d984();
             break;
         case 1:
-            data_02159e64->mUnk_6e = data_02159e64->mUnk_6e + 1;
-            if (data_02159e64->mUnk_6e >= 0xf) {
-                data_02159e64->mUnk_6c = 2;
-                data_02159e64->mUnk_6e = 0;
-                data_02159e64->mUnk_8c = func_020d4cd8;
-                data_02159e64->mUnk_90 = -8;
-                data_02159e64->mUnk_92 = 0;
+            gMessageWindow->mUnk_6e = gMessageWindow->mUnk_6e + 1;
+            if (gMessageWindow->mUnk_6e >= 0xf) {
+                gMessageWindow->mState = 2;
+                gMessageWindow->mUnk_6e = 0;
+                gMessageWindow->mUnk_8c = func_020d4cd8;
+                gMessageWindow->mUnk_90 = -8;
+                gMessageWindow->mUnk_92 = 0;
                 return;
             }
-            data_02159e64->mUnk_8c = func_020d4d94;
-            data_02159e64->mUnk_90 = -(data_02159e64->mUnk_6e * 8) / 15;
-            v8 = data_02134f84.mUnk_18(FX_Div(data_02159e64->mUnk_6e << 12, 0xf000));
-            data_02159e64->mUnk_92 = (MUL_FIXED12_ROUNDED(v8, 0xc0000) >> 12) - 0xc0;
+            gMessageWindow->mUnk_8c = func_020d4d94;
+            gMessageWindow->mUnk_90 = -(gMessageWindow->mUnk_6e * 8) / 15;
+            v8 = data_02134f84.mUnk_18(FX_Div(gMessageWindow->mUnk_6e << 12, 0xf000));
+            gMessageWindow->mUnk_92 = (MUL_FIXED12_ROUNDED(v8, 0xc0000) >> 12) - 0xc0;
             break;
         case 2:
-            switch (data_02159e64->mUnk_94) {
+            switch (gMessageWindow->mUnk_94) {
                 case 0:
-                    if (data_02159e64->mUnk_98 > 0) {
-                        data_02159e64->mUnk_98 = data_02159e64->mUnk_98 - 1;
-                        if (data_02159e64->mUnk_98 <= 0) {
+                    if (gMessageWindow->mUnk_98 > 0) {
+                        gMessageWindow->mUnk_98 = gMessageWindow->mUnk_98 - 1;
+                        if (gMessageWindow->mUnk_98 <= 0) {
                             v10 = 1;
                         }
                     }
                     break;
                 case 5:
-                    data_02159e64->mUnk_70 = data_02159e64->mUnk_70 + 1;
-                    if (data_02159e64->mUnk_70 >= 9) {
-                        data_02159e64->mUnk_70 = 0;
-                        data_02159e64->mUnk_72 = (data_02159e64->mUnk_72 + 1) % 3;
-                        func_020d2d84_inline2(data_02159e64->mUnk_74, data_02159e64->mUnk_14,
-                                              data_02159e64->mUnk_72 * 0x180u);
+                    gMessageWindow->mUnk_70 = gMessageWindow->mUnk_70 + 1;
+                    if (gMessageWindow->mUnk_70 >= 9) {
+                        gMessageWindow->mUnk_70 = 0;
+                        gMessageWindow->mUnk_72 = (gMessageWindow->mUnk_72 + 1) % 3;
+                        func_020d2d84_inline2(gMessageWindow->mUnk_74, gMessageWindow->mUnk_14,
+                                              gMessageWindow->mUnk_72 * 0x180u);
                     }
-                    if (data_02159e64->mUnk_98 > 0) {
-                        data_02159e64->mUnk_98 = data_02159e64->mUnk_98 - 1;
-                        if (data_02159e64->mUnk_98 <= 0) {
+                    if (gMessageWindow->mUnk_98 > 0) {
+                        gMessageWindow->mUnk_98 = gMessageWindow->mUnk_98 - 1;
+                        if (gMessageWindow->mUnk_98 <= 0) {
                             v10 = 1;
                         }
                     }
@@ -498,7 +498,7 @@ void func_020d2d84(void) {
                         }
                     }
                     if (v10 != 0) {
-                        func_020d2d84_inline2(data_02159e64->mUnk_74, data_02159e64->mUnk_10, 0x480);
+                        func_020d2d84_inline2(gMessageWindow->mUnk_74, gMessageWindow->mUnk_10, 0x480);
                         func_0208ff8c(0xe);
                     }
                     break;
@@ -511,38 +511,38 @@ void func_020d2d84(void) {
                         }
                     }
                     if (v10 != 0) {
-                        func_020d2d84_inline3(data_02159e64->mUnk_74, data_02159e64->mUnk_10, 0x480);
+                        func_020d2d84_inline3(gMessageWindow->mUnk_74, gMessageWindow->mUnk_10, 0x480);
                         func_0208ff8c(0xe);
                     }
                     break;
                 case 3:
-                    if (data_02159e64->mUnk_9c >= 0) {
-                        data_02159e64->mUnk_9a = data_02159e64->mUnk_9c;
-                        data_02159e64->mUnk_9c = -1;
+                    if (gMessageWindow->mUnk_9c >= 0) {
+                        gMessageWindow->mChoice = gMessageWindow->mUnk_9c;
+                        gMessageWindow->mUnk_9c = -1;
                     } else {
-                        data_02159e64->mUnk_9a = func_020d3b58();
+                        gMessageWindow->mChoice = func_020d3b58();
                     }
-                    if (data_02159e64->mUnk_9a >= 0) {
+                    if (gMessageWindow->mChoice >= 0) {
                         v10 = 1;
-                        if (data_02159e64->mUnk_9a != 0) {
-                            data_02159e64->mUnk_96 = 0;
+                        if (gMessageWindow->mChoice != 0) {
+                            gMessageWindow->mUnk_96 = 0;
                             func_0208ff8c(1);
                         } else {
-                            data_02159e64->mUnk_96 = 1;
+                            gMessageWindow->mUnk_96 = 1;
                             func_0208ff8c(0);
                         }
                     }
                     break;
                 case 4:
-                    if (data_02159e64->mUnk_9c < 0) {
-                        data_02159e64->mUnk_9a = func_020d2d84_inline4();
+                    if (gMessageWindow->mUnk_9c < 0) {
+                        gMessageWindow->mChoice = func_020d2d84_inline4();
                     } else {
-                        data_02159e64->mUnk_9a = data_02159e64->mUnk_9c;
-                        data_02159e64->mUnk_9c = -1;
+                        gMessageWindow->mChoice = gMessageWindow->mUnk_9c;
+                        gMessageWindow->mUnk_9c = -1;
                     }
-                    if (data_02159e64->mUnk_9a >= 0) {
+                    if (gMessageWindow->mChoice >= 0) {
                         v10 = 1;
-                        data_02159e64->mUnk_96 = 1;
+                        gMessageWindow->mUnk_96 = 1;
                         func_0208ff8c(0xc);
                     }
                     break;
@@ -550,122 +550,122 @@ void func_020d2d84(void) {
             if (v10 == 0) {
                 return;
             }
-            if (data_02159e64->mUnk_6c == 2) {
-                data_02159e64->mUnk_6c = 3;
-                data_02159e64->mUnk_6e = 0;
+            if (gMessageWindow->mState == 2) {
+                gMessageWindow->mState = 3;
+                gMessageWindow->mUnk_6e = 0;
             }
-            data_02159e64->mUnk_ac = 1;
+            gMessageWindow->mUnk_ac = 1;
             break;
         case 3:
-            data_02159e64->mUnk_6e = data_02159e64->mUnk_6e + 1;
-            if (data_02159e64->mUnk_96 >= 0) {
-                func_020d3a48(data_02159e64->mUnk_96, data_02159e64->mUnk_6e, 0xa);
+            gMessageWindow->mUnk_6e = gMessageWindow->mUnk_6e + 1;
+            if (gMessageWindow->mUnk_96 >= 0) {
+                func_020d3a48(gMessageWindow->mUnk_96, gMessageWindow->mUnk_6e, 0xa);
             }
-            if (data_02159e64->mUnk_6e < 0xa) {
+            if (gMessageWindow->mUnk_6e < 0xa) {
                 return;
             }
-            data_02159e64->mUnk_6c = 4;
-            data_02159e64->mUnk_6e = 0;
-            switch (data_02159e64->mUnk_94) {
+            gMessageWindow->mState = 4;
+            gMessageWindow->mUnk_6e = 0;
+            switch (gMessageWindow->mUnk_94) {
                 case 1:
-                    func_020d2d84_inline2(data_02159e64->mUnk_74, data_02159e64->mUnk_0c, 0x480);
+                    func_020d2d84_inline2(gMessageWindow->mUnk_74, gMessageWindow->mUnk_0c, 0x480);
                     break;
                 case 2:
-                    func_020d2d84_inline3(data_02159e64->mUnk_74, data_02159e64->mUnk_0c, 0x480);
+                    func_020d2d84_inline3(gMessageWindow->mUnk_74, gMessageWindow->mUnk_0c, 0x480);
                     break;
             }
             break;
         case 4:
-            data_02159e64->mUnk_6e = data_02159e64->mUnk_6e + 1;
-            if (data_02159e64->mUnk_96 >= 0) {
-                s16 v4 = 0xa - data_02159e64->mUnk_6e;
-                func_020d3a48(data_02159e64->mUnk_96, v4, 0xa);
+            gMessageWindow->mUnk_6e = gMessageWindow->mUnk_6e + 1;
+            if (gMessageWindow->mUnk_96 >= 0) {
+                s16 v4 = 0xa - gMessageWindow->mUnk_6e;
+                func_020d3a48(gMessageWindow->mUnk_96, v4, 0xa);
             }
-            if (data_02159e64->mUnk_6e < 0xa) {
+            if (gMessageWindow->mUnk_6e < 0xa) {
                 return;
             }
-            if (data_02159e64->mUnk_a0 == 0) {
-                data_02159e64->mUnk_6c = 8;
-                data_02159e64->mUnk_6e = 0;
-                data_02159e64->mUnk_8c = func_020d4b70;
+            if (gMessageWindow->mUnk_a0 == 0) {
+                gMessageWindow->mState = 8;
+                gMessageWindow->mUnk_6e = 0;
+                gMessageWindow->mUnk_8c = func_020d4b70;
                 func_0208d820();
                 return;
             }
-            data_02159e64->mUnk_6c = 5;
-            data_02159e64->mUnk_6e = 0;
+            gMessageWindow->mState = 5;
+            gMessageWindow->mUnk_6e = 0;
             break;
         case 5:
-            data_02159e64->mUnk_6e = data_02159e64->mUnk_6e + 1;
-            func_020d385c(data_02159e64->mUnk_6e, 0x14);
-            if (data_02159e64->mUnk_6e < 0x14) {
+            gMessageWindow->mUnk_6e = gMessageWindow->mUnk_6e + 1;
+            func_020d385c(gMessageWindow->mUnk_6e, 0x14);
+            if (gMessageWindow->mUnk_6e < 0x14) {
                 return;
             }
-            data_02159e64->mUnk_6c = 6;
-            data_02159e64->mUnk_6e = 0;
+            gMessageWindow->mState = 6;
+            gMessageWindow->mUnk_6e = 0;
             break;
         case 6: {
             struct Unk020861a4Z v2;
             volatile u16 v1;
             struct Unk020861a4Z v3;
-            struct Unk0209d90cW *a0;
+            struct MessageWindow *a0;
             s32 v9;
             u8 b1[24];
 
-            v5 = data_02159e64->mUnk_5c;
+            v5 = gMessageWindow->mUnk_5c;
             v1 = 0xffff;
             MIi_CpuClear16(v1, v5->mUnk_00.mUnk_00, v5->mUnk_10);
-            a0 = data_02159e64;
+            a0 = gMessageWindow;
             v9 = a0->mUnk_a0;
             v3.mUnk_00 = data_02130f98;
             v2 = func_020d2d84_inline();
             v2.mUnk_00_0 = (0x50 - func_020cb534(data_02159e5c, (u16 *) v9, 5, a0->mUnk_84)) / 2;
             a0->mUnk_a0 = func_020cacf0(b1, data_02159e5c, a0->mUnk_5c, v3, v2, 1, 5, v9, 9, a0->mUnk_84);
         }
-            v5 = data_02159e64->mUnk_5c;
-            if (data_02159e64->mUnk_74 != 0) {
+            v5 = gMessageWindow->mUnk_5c;
+            if (gMessageWindow->mUnk_74 != 0) {
                 NNS_GfdRegisterNewVramTransferTask(7, 0, v5->mUnk_00.mUnk_00, v5->mUnk_10);
             } else {
                 NNS_GfdRegisterNewVramTransferTask(0x14, 0, v5->mUnk_00.mUnk_00, v5->mUnk_10);
             }
-            data_02159e64->mUnk_6c = 7;
-            data_02159e64->mUnk_6e = 0;
+            gMessageWindow->mState = 7;
+            gMessageWindow->mUnk_6e = 0;
             break;
         case 7:
-            data_02159e64->mUnk_6e = data_02159e64->mUnk_6e + 1;
+            gMessageWindow->mUnk_6e = gMessageWindow->mUnk_6e + 1;
             {
-                s16 v4 = 0x14 - data_02159e64->mUnk_6e;
+                s16 v4 = 0x14 - gMessageWindow->mUnk_6e;
                 func_020d385c(v4, 0x14);
             }
-            if (data_02159e64->mUnk_6e < 0x14) {
+            if (gMessageWindow->mUnk_6e < 0x14) {
                 return;
             }
-            data_02159e64->mUnk_6c = 2;
-            data_02159e64->mUnk_6e = 0;
-            MIi_CpuCopy16(OFFSET_PTR(void, data_02159e64->mUnk_18->mRawData, 0x1c0), data_02159e64->mUnk_1c, 0x40);
-            v7 = data_02159e64->mUnk_1c;
-            if (data_02159e64->mUnk_74 != 0) {
+            gMessageWindow->mState = 2;
+            gMessageWindow->mUnk_6e = 0;
+            MIi_CpuCopy16(OFFSET_PTR(void, gMessageWindow->mUnk_18->mRawData, 0x1c0), gMessageWindow->mUnk_1c, 0x40);
+            v7 = gMessageWindow->mUnk_1c;
+            if (gMessageWindow->mUnk_74 != 0) {
                 NNS_GfdRegisterNewVramTransferTask(0xf, 0x1c0, v7, 0x40);
             } else {
                 NNS_GfdRegisterNewVramTransferTask(0x1f, 0x1c0, v7, 0x40);
             }
             break;
         case 8:
-            data_02159e64->mUnk_6e = data_02159e64->mUnk_6e + 1;
-            if (data_02159e64->mUnk_6e >= 0xf) {
-                data_02159e64->mUnk_6c = 0;
-                data_02159e64->mUnk_6e = 0;
-                data_02159e64->mUnk_8c = func_020d49c8;
-                data_02159e64->mUnk_90 = 0;
-                data_02159e64->mUnk_92 = 0xc0;
-                if (data_02159e64->mUnk_7a == 0xffff) {
-                    data_02159e64->mUnk_a4 = 1;
+            gMessageWindow->mUnk_6e = gMessageWindow->mUnk_6e + 1;
+            if (gMessageWindow->mUnk_6e >= 0xf) {
+                gMessageWindow->mState = 0;
+                gMessageWindow->mUnk_6e = 0;
+                gMessageWindow->mUnk_8c = func_020d49c8;
+                gMessageWindow->mUnk_90 = 0;
+                gMessageWindow->mUnk_92 = 0xc0;
+                if (gMessageWindow->mFileIndex == 0xffff) {
+                    gMessageWindow->mIsClosed = 1;
                 }
                 return;
             }
-            data_02159e64->mUnk_8c = func_020d4a88;
-            data_02159e64->mUnk_90 = -8 - -(data_02159e64->mUnk_6e * 8) / 15;
-            v8 = data_02134f84.mUnk_18(FX_Div(data_02159e64->mUnk_6e << 12, 0xf000));
-            data_02159e64->mUnk_92 = MUL_FIXED12_ROUNDED(v8, 0xc0000) >> 12;
+            gMessageWindow->mUnk_8c = func_020d4a88;
+            gMessageWindow->mUnk_90 = -8 - -(gMessageWindow->mUnk_6e * 8) / 15;
+            v8 = data_02134f84.mUnk_18(FX_Div(gMessageWindow->mUnk_6e << 12, 0xf000));
+            gMessageWindow->mUnk_92 = MUL_FIXED12_ROUNDED(v8, 0xc0000) >> 12;
             break;
     }
 }

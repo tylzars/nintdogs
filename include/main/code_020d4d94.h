@@ -4,7 +4,7 @@
 #include "code_02006fd8.h"
 
 struct Unk0207d42cB;
-struct Unk0209d90cW;
+struct MessageWindow;
 struct Unk02159e68B;
 struct Unk02159e6c;
 
@@ -33,8 +33,8 @@ extern s32 data_0214427c;
 extern struct Unk02159e68B *data_02159e68;
 extern struct Unk02159e6c *data_02159e6c;
 
-void func_020d4d94(struct Unk0209d90cW *a0);
-void func_020d4e8c(struct Unk0209d90cW *a0);
+void func_020d4d94(struct MessageWindow *a0);
+void func_020d4e8c(struct MessageWindow *a0);
 s32 *func_020d5040(void);
 s32 *func_020d5054(void);
 s64 func_020d5068(void);

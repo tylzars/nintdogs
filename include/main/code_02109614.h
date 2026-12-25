@@ -8,7 +8,7 @@
 #include "code_0209b160.h"
 
 struct ScriptNextScreen;
-extern struct Unk02144f7cB gScriptNextHandlers;
+extern struct PanelHandlers gScriptNextHandlers;
 
 void ClearScriptNextPressed(void);
 void InitScriptNext(struct ScriptNextScreen *screen);

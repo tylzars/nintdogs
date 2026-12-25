@@ -38,9 +38,9 @@
 #include "ov006/code_021609f4.h"
 #include "screen_data_unpack.h"
 
-struct Unk02144f7cB gScriptNextHandlers = {InitScriptNext,        NopAdvanceScriptNext,   SetupScriptNextMain,
-                                           AdvanceScriptNextMain, NopSetupScriptNextOpen, AdvanceScriptNextOpen,
-                                           SetupScriptNextClose,  AdvanceScriptNextClose};
+struct PanelHandlers gScriptNextHandlers = {InitScriptNext,        NopAdvanceScriptNext,   SetupScriptNextMain,
+                                            AdvanceScriptNextMain, NopSetupScriptNextOpen, AdvanceScriptNextOpen,
+                                            SetupScriptNextClose,  AdvanceScriptNextClose};
 
 void ClearScriptNextPressed(void) {
     data_0215a008->mUnk_54 = 0;

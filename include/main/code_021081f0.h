@@ -14,7 +14,7 @@ struct DsPointScreen;
 struct DsJudgeScreen;
 struct Unk02108a98B;
 struct AgCountScreen;
-struct Unk02144f7cB;
+struct PanelHandlers;
 
 struct DsPointText {
     /* 00 */ s32 mUnk_00;

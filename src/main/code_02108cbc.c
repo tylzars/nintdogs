@@ -42,9 +42,9 @@
 #include "main/code_02107b64.h"
 #include "screen_data_unpack.h"
 
-struct Unk02144f7cB gAgCountHandlers = {InitAgCount,          NopAdvanceAgCount,   SetupAgCountMain,
-                                        AdvanceAgCountMain,   NopSetupAgCountOpen, AdvanceAgCountOpen,
-                                        NopSetupAgCountClose, AdvanceAgCountClose};
+struct PanelHandlers gAgCountHandlers = {InitAgCount,          NopAdvanceAgCount,   SetupAgCountMain,
+                                         AdvanceAgCountMain,   NopSetupAgCountOpen, AdvanceAgCountOpen,
+                                         NopSetupAgCountClose, AdvanceAgCountClose};
 
 void InitAgCount(struct AgCountScreen *screen) {
     NNSG2dBinaryFileHeader *rects;

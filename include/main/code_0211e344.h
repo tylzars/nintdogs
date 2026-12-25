@@ -49,7 +49,7 @@ struct Unk0211fa88 {
     /* 0118 */ s32 mIconShiftX;
     /* 011c */ s32 mIconShiftY;
     /* 0120 */ struct Unk020d21e4 mProfile;
-    /* 17c */ struct Unk02123cfc_108 mUnk_17c;
+    /* 17c */ struct DogIconImages mUnk_17c;
     /* 188 */ u8 pad_188[0x1b10];
     /* 1c98 */ struct OwnerInfoRequest mRequest;
 };

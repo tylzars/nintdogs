@@ -167,9 +167,9 @@ void func_020eddbc(void) {
     struct Unk0203b934_108 *v12;
     s32 v13;
     s32 v14;
-    struct Unk0209d90cW *v15;
+    struct MessageWindow *v15;
     s32 v16;
-    struct Unk0209d90cW *v17;
+    struct MessageWindow *v17;
     s32 v18;
     s32 v19;
     s32 v20;
@@ -211,8 +211,8 @@ void func_020eddbc(void) {
     }
     if (v3 != 0) {
         v14 = 0;
-        v15 = data_02159e64;
-        if (v15->mUnk_6c != 0 && v15->mUnk_74 == 0) {
+        v15 = gMessageWindow;
+        if (v15->mState != 0 && v15->mUnk_74 == 0) {
             v14 = 1;
         }
         if (v14 != 0) {
@@ -220,8 +220,8 @@ void func_020eddbc(void) {
         }
     } else {
         v16 = 0;
-        v17 = data_02159e64;
-        if (v17->mUnk_6c != 0 && v17->mUnk_74 != 0) {
+        v17 = gMessageWindow;
+        if (v17->mState != 0 && v17->mUnk_74 != 0) {
             v16 = 1;
         }
         if (v16 != 0) {

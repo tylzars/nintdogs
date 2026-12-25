@@ -122,13 +122,13 @@ void InitFriendListScene(struct FriendListScene *scene) {
     secondCell = *(const u16 *) &gFriendListRowCellIds[1];
     thirdCell = *(const u16 *) &gFriendListRowCellIds[2];
     {
-        struct Unk0209ff1cY barLayout = {0x12, 0, 0x4d, 0x95};
+        struct ScrollBarLayout barLayout = {0x12, 0, 0x4d, 0x95};
 
         cellIds[0] = firstCell;
         cellIds[1] = secondCell;
         cellIds[2] = thirdCell;
-        func_0209ff1c(&scene->mScrollList, func_020a5334, &barLayout, cellIds, 3, 6, 0x28, scene->mFriendCount,
-                      *savedScroll);
+        InitScrollList(&scene->mScrollList, func_020a5334, &barLayout, cellIds, 3, 6, 0x28, scene->mFriendCount,
+                       *savedScroll);
     }
     row = 0;
     scene->mBgScrollY = -0x80;
@@ -280,7 +280,7 @@ void UpdateFriendListSceneMain(struct FriendListScene *scene) {
             scene->mState = FRIEND_LIST_STATE_MAIN;
             return;
         case FRIEND_LIST_STATE_MAIN:
-            func_0209fea8(&scene->mScrollList);
+            UpdateScrollList(&scene->mScrollList);
             console = data_02159eb4;
             if (console->mKeepPress == 1) {
                 scene->mState = FRIEND_LIST_STATE_BACK;
@@ -308,13 +308,13 @@ void UpdateFriendListSceneMain(struct FriendListScene *scene) {
                     break;
             }
             touchedRow = scene->mTouchedRow;
-            if (touchedRow >= 0 && func_0209fe74(&scene->mScrollList, touchedRow) >= 0) {
-                slot = func_0209fe48(&scene->mScrollList, scene->mTouchedRow);
+            if (touchedRow >= 0 && GetScrollListItemIndex(&scene->mScrollList, touchedRow) >= 0) {
+                slot = GetScrollListRowSlot(&scene->mScrollList, scene->mTouchedRow);
                 func_02102d24(2, (u16) (slot + 6), 2);
                 func_02102df4(2, (u16) (slot + 0xc), 2, 2);
                 func_02102df4(2, (u16) (u32) (slot + 6), 2, 2);
                 func_0208ff8c(2);
-                *savedScroll = scene->mScrollList.mUnk_48;
+                *savedScroll = scene->mScrollList.mScroll;
                 scene->mState = FRIEND_LIST_STATE_FLASH;
                 return;
             }
@@ -325,7 +325,7 @@ void UpdateFriendListSceneMain(struct FriendListScene *scene) {
             if (scene->mStateFrames <= 0xa) {
                 return;
             }
-            pressedSlot = func_0209fe48(&scene->mScrollList, scene->mTouchedRow);
+            pressedSlot = GetScrollListRowSlot(&scene->mScrollList, scene->mTouchedRow);
             SetKeepTouchEnabled(FALSE);
             func_02102d24(2, (u16) (pressedSlot + 6), 1);
             func_02102df4(2, (u16) (pressedSlot + 0xc), 0, 0);
@@ -381,7 +381,7 @@ void UpdateFriendListSceneMain(struct FriendListScene *scene) {
             }
             pickedRow = scene->mTouchedRow;
             if (pickedRow >= 0) {
-                RequestFriendInfoScene(scene->mFriendIndices[func_0209fe74(&scene->mScrollList, pickedRow)]);
+                RequestFriendInfoScene(scene->mFriendIndices[GetScrollListItemIndex(&scene->mScrollList, pickedRow)]);
                 return;
             }
             RequestOptionTopScene();
@@ -424,7 +424,7 @@ void FriendListSceneBeforeTransfer(struct FriendListScene *scene) {
             blend = scene->mBgBlendLevel;
             G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 2, 4, blend, 0x10 - blend);
         } else {
-            scroll = func_0209fe30(&scene->mScrollList) % 0x50;
+            scroll = GetScrollListOffsetY(&scene->mScrollList) % 0x50;
             reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0xe000;
             reg_G2S_DB_BLDCNT = 0;
             scrollY = -0x20 - scroll;

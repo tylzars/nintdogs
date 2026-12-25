@@ -54,12 +54,12 @@
 #include "registers.h"
 #include "sin_cos_table.h"
 
-struct Unk02144f7cB data_02146390 = {
+struct PanelHandlers data_02146390 = {
     func_02105214, func_02105160, func_0210515c, func_02104f2c,
     func_02104f28, func_02104f10, func_02104f0c, func_02104ef4,
 };
 
-struct Unk02144f7cB data_02146370 = {
+struct PanelHandlers data_02146370 = {
     func_02104de0, func_02104c8c, func_02104c88, func_02104b50,
     func_02104ab8, func_02104aa0, func_02104a9c, func_021049f0,
 };

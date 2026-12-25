@@ -50,74 +50,74 @@
 #include "main/code_020d5a70.h"
 #include "main/code_020d5bfc.h"
 
-static inline void func_0209f304_inline(void) {
-    struct Unk0209f304T b34 = {{9, 0xa, 0xb}};
-    s32 v18;
-    s32 v19;
-    void *v22;
-    struct Unk0209f304V *v23;
-    s32 v24;
-    s32 v15;
-    s32 v25;
+static inline void ShowDogColorSelectDogs(void) {
+    struct Unk0209f304T cells = {{9, 0xa, 0xb}};
+    s32 firstCell;
+    s32 secondCell;
+    void *dog;
+    struct Unk0209f304V *icon;
+    s32 cell;
+    s32 dogIndex;
+    s32 isFirstShown;
 
-    for (v15 = 0, v18 = 0xc, v19 = 0xd; v15 < 3; v15++, v18 += 2, v19 += 2) {
-        v22 = func_01ffdb08((s16) v15);
-        if (v22 != 0) {
-            v23 = func_020449ac(func_020276f8(v22));
-            v24 = b34.mUnk_00[v15];
-            func_020ff5e8(2, v24, func_02102cd0(2, v24), v23->mUnk_88, v23->mUnk_8c, v23->mUnk_90, 1, 1);
-            v25 = func_020280f0(v22) == 0 ? 1 : 0;
-            func_02102c14(2, (u16) v18, v25);
-            func_02102c14(2, (u16) v19, v25 == 0 ? 1 : 0);
+    for (dogIndex = 0, firstCell = 0xc, secondCell = 0xd; dogIndex < 3; dogIndex++, firstCell += 2, secondCell += 2) {
+        dog = func_01ffdb08((s16) dogIndex);
+        if (dog != NULL) {
+            icon = func_020449ac(func_020276f8(dog));
+            cell = cells.mUnk_00[dogIndex];
+            func_020ff5e8(2, cell, func_02102cd0(2, cell), icon->mUnk_88, icon->mUnk_8c, icon->mUnk_90, 1, 1);
+            isFirstShown = func_020280f0(dog) == 0 ? 1 : 0;
+            func_02102c14(2, (u16) firstCell, isFirstShown);
+            func_02102c14(2, (u16) secondCell, isFirstShown == 0 ? 1 : 0);
         }
     }
 }
 
-s16 data_0213de68[3] = {0, 0x58, 0xb0};
+s16 gDogColorSelectPressCellX[3] = {0, 0x58, 0xb0};
 
-void func_0209f304(struct Unk0209ef38 *a0) {
-    struct Unk0209f304Z *v1;
-    struct ItemEntry *v2;
-    NNSG2dBinaryFileHeader *v3;
-    s32 v10;
-    void *v4;
-    void *v5;
-    NNSG2dBinaryFileHeader *v6;
-    void *v7;
-    s32 v14;
+void InitDogColorSelectScene(struct DogColorSelectScene *scene) {
+    struct Unk0209f304Z *params;
+    struct ItemEntry *item;
+    NNSG2dBinaryFileHeader *rects;
+    s32 boxIndex;
+    void *cellLayout;
+    void *nceData;
+    NNSG2dBinaryFileHeader *palette;
+    void *labelLayout;
+    s32 cell;
 
-    v1 = &a0->mUnk_1cc0;
-    v2 = func_020ff59c(v1->mUnk_08, v1->mUnk_0a);
+    params = &scene->mShopParams;
+    item = func_020ff59c(params->mItemKind, params->mItemId);
     func_020ff1b4(0x2a);
-    v3 = func_020ff0dc(0x2a, "/ht_shopDogColorSelect_00.bnbl");
-    v4 = func_020ff0dc(0x2a, "/ht_shopDogColorSelect_00.bncl");
-    v5 = func_020ff0dc(0x2a, "/ht_shop_obj_00.nce.bncd");
-    v6 = func_020ff0dc(0x2a, "/ht_shop_obj_00.NCLR");
-    v7 = func_020ff0dc(0x2a, "/ht_shopDogColorSelect_00.bnll");
-    func_0210350c(2, v3);
-    func_02103540(2, v4);
-    func_0210334c(2, v5);
-    func_021032f0(2, v6);
-    func_021034d8(2, v7);
+    rects = func_020ff0dc(0x2a, "/ht_shopDogColorSelect_00.bnbl");
+    cellLayout = func_020ff0dc(0x2a, "/ht_shopDogColorSelect_00.bncl");
+    nceData = func_020ff0dc(0x2a, "/ht_shop_obj_00.nce.bncd");
+    palette = func_020ff0dc(0x2a, "/ht_shop_obj_00.NCLR");
+    labelLayout = func_020ff0dc(0x2a, "/ht_shopDogColorSelect_00.bnll");
+    func_0210350c(2, rects);
+    func_02103540(2, cellLayout);
+    func_0210334c(2, nceData);
+    func_021032f0(2, palette);
+    func_021034d8(2, labelLayout);
     func_020ed458(0x2a, "/ht_shopDogColorSelect_bg_00.NCLR", "/ht_shopDogColorSelect_bg_00.NCGR", "",
                   "/ht_shopDogColorSelect_bg_00.NSCR");
     data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_838 = 1;
     data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
     func_020ed59c(2, 1, 8);
     {
-        struct Unk0209f304T b28 = {{0, 1, 2}};
+        struct Unk0209f304T textCells = {{0, 1, 2}};
 
         func_020f2774();
-        for (v10 = 0; v10 < 3; v10++) {
-            v14 = b28.mUnk_00[v10];
-            func_020f2314(0, v5, v4, v14, 0);
-            func_020f1d00(0, v14);
+        for (boxIndex = 0; boxIndex < 3; boxIndex++) {
+            cell = textCells.mUnk_00[boxIndex];
+            func_020f2314(0, nceData, cellLayout, cell, 0);
+            func_020f1d00(0, cell);
         }
     }
-    func_020f1ba4(0, v7, 0, 0, func_020ed624(2, 1, v2->mUnk_06, 0));
-    func_020f1ba4(0, v7, 1, 1, func_020ed624(2, 1, v2->mUnk_06, 1));
-    func_020f1ba4(0, v7, 2, 2, func_020ed624(2, 1, 0x238e, 0));
-    func_0209f304_inline();
+    func_020f1ba4(0, labelLayout, 0, 0, func_020ed624(2, 1, item->mUnk_06, 0));
+    func_020f1ba4(0, labelLayout, 1, 1, func_020ed624(2, 1, item->mUnk_06, 1));
+    func_020f1ba4(0, labelLayout, 2, 2, func_020ed624(2, 1, 0x238e, 0));
+    ShowDogColorSelectDogs();
     func_02102c14(2, 6, 0);
     func_02102c14(2, 7, 0);
     func_02102c14(2, 8, 0);
@@ -129,99 +129,99 @@ void func_0209f304(struct Unk0209ef38 *a0) {
     SetKeepTouchEnabled(0);
 }
 
-void func_0209f300(void) {}
+void NopUpdateDogColorSelectScene(void) {}
 
-void func_0209f2e0(struct Unk0209ef38 *a0) {
+void SetupDogColorSelectSceneMain(struct DogColorSelectScene *scene) {
     SetKeepTouchEnabled(1);
-    a0->mUnk_04 = 0;
+    scene->mState = 0;
 }
 
-void func_0209ef38(struct Unk0209ef38 *a0) {
-    s32 v1;
-    s16 *v2;
-    struct Console *v3;
-    s32 v5;
-    s32 v4;
-    s32 v6;
-    s32 v7;
+void UpdateDogColorSelectSceneMain(struct DogColorSelectScene *scene) {
+    s32 state;
+    s16 *dogIndex;
+    struct Console *console;
+    s32 touchX;
+    s32 touchY;
+    s32 rect;
+    s32 keptTouchY;
 
-    v1 = a0->mUnk_04;
-    v2 = &a0->mUnk_1ce8;
-    switch (v1) {
+    state = scene->mState;
+    dogIndex = &scene->mDogIndex;
+    switch (state) {
         case 0:
-            v3 = data_02159eb4;
-            if (v3->mKeepPress == 1) {
-                a0->mUnk_04 = 3;
-                v7 = gTouchState.mY;
-                a0->mUnk_1c18 = gTouchState.mX;
-                a0->mUnk_1c1a = v7;
+            console = data_02159eb4;
+            if (console->mKeepPress == 1) {
+                scene->mState = 3;
+                keptTouchY = gTouchState.mY;
+                scene->mTouchX = gTouchState.mX;
+                scene->mTouchY = keptTouchY;
                 return;
             }
-            if (v3->mSubTouchEnabled == 0) {
+            if (console->mSubTouchEnabled == 0) {
                 return;
             }
-            v4 = gTouchState.mY;
-            v5 = gTouchState.mX;
-            v6 = func_021027bc(2, v5, v4);
+            touchY = gTouchState.mY;
+            touchX = gTouchState.mX;
+            rect = func_021027bc(2, touchX, touchY);
             if ((gTouchState.mFlags & 2) == 0) {
                 return;
             }
-            *v2 = -1;
-            switch (v6) {
+            *dogIndex = -1;
+            switch (rect) {
                 case 0:
-                    if (func_01ffdb08(0) != 0) {
-                        *v2 = 0;
+                    if (func_01ffdb08(0) != NULL) {
+                        *dogIndex = 0;
                     }
                     break;
                 case 1:
-                    if (func_01ffdb08(1) != 0) {
-                        *v2 = 1;
+                    if (func_01ffdb08(1) != NULL) {
+                        *dogIndex = 1;
                     }
                     break;
                 case 2:
-                    if (func_01ffdb08(2) != 0) {
-                        *v2 = 2;
+                    if (func_01ffdb08(2) != NULL) {
+                        *dogIndex = 2;
                     }
                     break;
             }
-            if (*v2 < 0) {
+            if (*dogIndex < 0) {
                 return;
             }
-            a0->mUnk_00 = 0;
-            a0->mUnk_04 = 1;
+            scene->mStateFrames = 0;
+            scene->mState = 1;
             func_0208ff8c(3);
             func_02102c14(2, 0x12, 1);
-            func_02102c14(2, (u16) (*v2 + 3), 0);
-            func_02102c14(2, (u16) (*v2 + 6), 1);
-            func_02102df4(2, 0x12, data_0213de68[*v2], 0);
-            func_02102df4(2, (u16) (*v2 + 9), 2, 2);
-            func_02102df4(2, (u16) ((*v2 << 1) + 0xc), 2, 2);
-            func_02102df4(2, (u16) ((*v2 << 1) + 0xd), 2, 2);
-            a0->mUnk_1c18 = v5;
-            a0->mUnk_1c1a = v4;
+            func_02102c14(2, (u16) (*dogIndex + 3), 0);
+            func_02102c14(2, (u16) (*dogIndex + 6), 1);
+            func_02102df4(2, 0x12, gDogColorSelectPressCellX[*dogIndex], 0);
+            func_02102df4(2, (u16) (*dogIndex + 9), 2, 2);
+            func_02102df4(2, (u16) ((*dogIndex << 1) + 0xc), 2, 2);
+            func_02102df4(2, (u16) ((*dogIndex << 1) + 0xd), 2, 2);
+            scene->mTouchX = touchX;
+            scene->mTouchY = touchY;
             SetKeepTouchEnabled(0);
             return;
         case 1:
-            a0->mUnk_00 = a0->mUnk_00 + 1;
-            if (a0->mUnk_00 <= 0xa) {
+            scene->mStateFrames = scene->mStateFrames + 1;
+            if (scene->mStateFrames <= 0xa) {
                 return;
             }
-            a0->mUnk_00 = 0;
-            a0->mUnk_04 = 2;
+            scene->mStateFrames = 0;
+            scene->mState = 2;
             func_02102c14(2, 0x12, 0);
-            func_02102c14(2, (u16) (*v2 + 3), 1);
-            func_02102c14(2, (u16) (*v2 + 6), 0);
-            func_02102df4(2, (u16) (*v2 + 9), 0, 0);
-            func_02102df4(2, (u16) ((*v2 << 1) + 0xc), 0, 0);
-            func_02102df4(2, (u16) ((*v2 << 1) + 0xd), 0, 0);
+            func_02102c14(2, (u16) (*dogIndex + 3), 1);
+            func_02102c14(2, (u16) (*dogIndex + 6), 0);
+            func_02102df4(2, (u16) (*dogIndex + 9), 0, 0);
+            func_02102df4(2, (u16) ((*dogIndex << 1) + 0xc), 0, 0);
+            func_02102df4(2, (u16) ((*dogIndex << 1) + 0xd), 0, 0);
             return;
         case 2:
-            a0->mUnk_00 = a0->mUnk_00 + 1;
-            if (a0->mUnk_00 <= 0xa) {
+            scene->mStateFrames = scene->mStateFrames + 1;
+            if (scene->mStateFrames <= 0xa) {
                 return;
             }
             RequestShopDetailScene(1);
-            func_020a5c0c(*v2);
+            func_020a5c0c(*dogIndex);
             return;
         case 3:
             if (data_02159eb4->mKeepPressDone != 1) {
@@ -234,42 +234,42 @@ void func_0209ef38(struct Unk0209ef38 *a0) {
     }
 }
 
-struct SceneHandlers data_0213de78 = {0,
-                                      'Chc-',
-                                      'Knnl',
-                                      func_0209f304,
-                                      func_0209f300,
-                                      func_0209f2e0,
-                                      func_0209ef38,
-                                      func_0209ef34,
-                                      (s32(*)()) func_0209ef30,
-                                      func_0209eec0,
-                                      func_0209ee7c,
-                                      func_0209ee40,
-                                      func_0209edb0};
+struct SceneHandlers gDogColorSelectSceneHandlers = {0,
+                                                     'Chc-',
+                                                     'Knnl',
+                                                     InitDogColorSelectScene,
+                                                     NopUpdateDogColorSelectScene,
+                                                     SetupDogColorSelectSceneMain,
+                                                     UpdateDogColorSelectSceneMain,
+                                                     NopDogColorSelectSceneBeforeTransfer,
+                                                     (s32(*)()) NopDogColorSelectSceneAfterTransfer,
+                                                     SetupDogColorSelectSceneEnter,
+                                                     UpdateDogColorSelectSceneEnter,
+                                                     SetupDogColorSelectSceneLeave,
+                                                     UpdateDogColorSelectSceneLeave};
 
-void func_0209ef34(void) {}
+void NopDogColorSelectSceneBeforeTransfer(void) {}
 
-void func_0209ef30(void) {}
+void NopDogColorSelectSceneAfterTransfer(void) {}
 
-void func_0209eec0(struct Unk0209ef38 *a0) {
-    s32 v1;
+void SetupDogColorSelectSceneEnter(struct DogColorSelectScene *scene) {
+    s32 prevScene;
 
-    v1 = data_02159eb4->mPrevScene;
-    switch (v1) {
+    prevScene = data_02159eb4->mPrevScene;
+    switch (prevScene) {
         default:
             return;
         case 0x17:
             func_02003db4(0xa);
-            func_02102080(0x14, a0->mUnk_1c18, a0->mUnk_1c1a);
+            func_02102080(0x14, scene->mTouchX, scene->mTouchY);
             return;
         case 0x19:
-            func_02102030(0x14, a0->mUnk_1c18, a0->mUnk_1c1a);
+            func_02102030(0x14, scene->mTouchX, scene->mTouchY);
             return;
     }
 }
 
-void func_0209ee7c(void) {
+void UpdateDogColorSelectSceneEnter(void) {
     if (func_02101ff4() == 0) {
         return;
     }
@@ -280,21 +280,21 @@ void func_0209ee7c(void) {
     func_02101fd8();
 }
 
-void func_0209ee40(void) {
+void SetupDogColorSelectSceneLeave(void) {
     if (data_02159eb4->mNextScene != 0x17) {
         return;
     }
     func_02003c48(0xa);
 }
 
-void func_0209edb0(void) {
-    struct Console *v1;
+void UpdateDogColorSelectSceneLeave(void) {
+    struct Console *console;
 
-    v1 = data_02159eb4;
-    if (v1->mFadeLevel != 0) {
+    console = data_02159eb4;
+    if (console->mFadeLevel != 0) {
         return;
     }
-    if (v1->mNextScene == 0x17) {
+    if (console->mNextScene == 0x17) {
         if (func_02003a50() == 0) {
             return;
         }
@@ -302,103 +302,104 @@ void func_0209edb0(void) {
         func_020a5bf0();
         data_02159eb4->mLeaveDone = 1;
     } else {
-        v1->mLeaveDone = 1;
+        console->mLeaveDone = 1;
     }
 }
 
-static inline struct Unk0209dc90W *func_0209ea14_inline(struct Console *a0) {
-    return (struct Unk0209dc90W *) a0->mSceneWork;
+static inline struct ShopScene *GetShopScene(struct Console *console) {
+    return (struct ShopScene *) console->mSceneWork;
 }
 
-struct Unk02102d24W *func_0209ea14(s32 a0, s32 a1) {
-    struct Console *v1 = data_02159eb4;
-    struct Unk0209dc90W *v6 = func_0209ea14_inline(v1);
-    struct Unk0209d824 *v7 = &v1->mShopParams;
-    u16 v8 = a0 + 0x1b;
-    u16 v10 = a0 + 0xa;
-    u16 v11 = a0 + 0xf;
-    u16 v3 = a0 + 0x20;
-    u16 v4 = a0;
-    u16 v5 = a0 + 5;
-    u16 v12 = a0 + 6;
-    s32 v9 = a1;
-    s32 v13;
-    struct ItemEntry *v14;
-    void *v15;
-    s32 v16;
-    s32 v17;
-    struct Unk020cf098 *v18;
-    s32 v19;
-    s32 v20;
-    s32 v21;
-    s32 v22;
-    struct Unk0209ea14Y b36;
-    u16 b44[12] = {0};
+struct Unk02102d24W *DrawShopRow(s32 slot, s32 itemIndex) {
+    struct Console *console = data_02159eb4;
+    struct ShopScene *sceneData = GetShopScene(console);
+    struct Unk0209d824 *params = &console->mShopParams;
+    u16 iconCell = slot + 0x1b;
+    u16 nameCell = slot + 0xa;
+    u16 priceCell = slot + 0xf;
+    u16 dogIconCell = slot + 0x20;
+    u16 nameLabel = slot;
+    u16 priceLabel = slot + 5;
+    u16 ownedLabel = slot + 6;
+    s32 index = itemIndex;
+    s32 shopKind;
+    struct ItemEntry *item;
+    void *nameText;
+    s32 ownedCount;
+    s32 dogNumber;
+    struct Unk020cf098 *dog;
+    s32 tens;
+    s32 rowKind;
+    s32 group;
+    s32 iconSet;
+    struct Unk0209ea14Y ownedText;
+    u16 priceText[12] = {0};
 
-    if (a1 < 0 || a1 >= 0x46) {
-        v9 = 0;
+    if (itemIndex < 0 || itemIndex >= 0x46) {
+        index = 0;
     }
-    v14 = &v6->mUnk_68[v9];
-    v13 = v7->mUnk_00;
-    v15 = v13 == 3 || v13 == 4 ? func_020ed624(2, 1, v14->mUnk_06, 0) : func_020ed624(2, 0, v14->mUnk_06, 0);
-    func_020f1d00(0, v10);
-    func_020f1ba4(0, data_02159eb4->mLayers[2].mLabelLayout, v10, v4, v15);
-    func_0209ac14(b44, 0xc, func_0209b034(v14, v7->mUnk_00));
-    func_020f1d00(0, v11);
-    func_020f1a44(0, data_02159eb4->mLayers[2].mLabelLayout, v11, v5, b44, 7);
-    if (v7->mUnk_00 == 2) {
-        v16 = v14->mCount;
-        if (v7->mUnk_04 == 4) {
-            v17 = 0;
+    item = &sceneData->mItems[index];
+    shopKind = params->mUnk_00;
+    nameText =
+        shopKind == 3 || shopKind == 4 ? func_020ed624(2, 1, item->mUnk_06, 0) : func_020ed624(2, 0, item->mUnk_06, 0);
+    func_020f1d00(0, nameCell);
+    func_020f1ba4(0, data_02159eb4->mLayers[2].mLabelLayout, nameCell, nameLabel, nameText);
+    func_0209ac14(priceText, 0xc, func_0209b034(item, params->mUnk_00));
+    func_020f1d00(0, priceCell);
+    func_020f1a44(0, data_02159eb4->mLayers[2].mLabelLayout, priceCell, priceLabel, priceText, 7);
+    if (params->mUnk_00 == 2) {
+        ownedCount = item->mCount;
+        if (params->mUnk_04 == 4) {
+            dogNumber = 0;
             if (func_020d04f8() > 0) {
                 do {
-                    v18 = func_0209a238(v17);
-                    if (v18 && v14->mId == v18->mUnk_06) {
-                        v16--;
+                    dog = func_0209a238(dogNumber);
+                    if (dog && item->mId == dog->mUnk_06) {
+                        ownedCount--;
                     }
-                    v17++;
-                } while (v17 < func_020d04f8());
+                    dogNumber++;
+                } while (dogNumber < func_020d04f8());
             }
         }
-        b36.mUnk_00 = 0x78;
-        v19 = v16 / 0xa;
-        b36.mUnk_06 = 0;
-        b36.mUnk_02 = v19 % 0xa + 0x30;
-        b36.mUnk_04 = v16 % 0xa + 0x30;
-        func_020f1a44(0, func_02103290(2), v10, v12, &b36, 7);
+        ownedText.mUnk_00 = 0x78;
+        tens = ownedCount / 0xa;
+        ownedText.mUnk_06 = 0;
+        ownedText.mUnk_02 = tens % 0xa + 0x30;
+        ownedText.mUnk_04 = ownedCount % 0xa + 0x30;
+        func_020f1a44(0, func_02103290(2), nameCell, ownedLabel, &ownedText, 7);
     }
-    v20 = v7->mUnk_00;
-    if (v20 == 3) {
-        return (struct Unk02102d24W *) v20;
+    rowKind = params->mUnk_00;
+    if (rowKind == 3) {
+        return (struct Unk02102d24W *) rowKind;
     }
-    if (v20 == 4) {
-        return func_020ff5e8(2, v3, func_02102cd0(2, v3), v6->mUnk_940[a1].mUnk_00, v6->mUnk_940[a1].mUnk_04,
-                             v6->mUnk_940[a1].mUnk_08, 1, 1);
+    if (rowKind == 4) {
+        return func_020ff5e8(2, dogIconCell, func_02102cd0(2, dogIconCell), sceneData->mDogIcons[itemIndex].mCellLayout,
+                             sceneData->mDogIcons[itemIndex].mNceData, sceneData->mDogIcons[itemIndex].mPalette, 1, 1);
     }
-    v21 = v14->mCategory;
-    v22 = 0;
-    switch (v21) {
+    group = item->mCategory;
+    iconSet = 0;
+    switch (group) {
         case 0:
-            v22 = 1;
+            iconSet = 1;
             break;
         case 1:
-            v22 = 2;
+            iconSet = 2;
             break;
         case 2:
-            v22 = 3;
+            iconSet = 3;
             break;
         case 3:
-            v22 = 4;
+            iconSet = 4;
             break;
         case 4:
-            v22 = 5;
+            iconSet = 5;
             break;
         case 5:
-            v22 = 6;
+            iconSet = 6;
             break;
         case 6:
-            v22 = 7;
+            iconSet = 7;
             break;
     }
-    return func_020ff75c(v22, 2, v8, v14->mUnk_08, a0 + 8);
+    return func_020ff75c(iconSet, 2, iconCell, item->mUnk_08, slot + 8);
 }

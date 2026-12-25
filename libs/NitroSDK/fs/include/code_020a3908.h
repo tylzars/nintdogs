@@ -19,7 +19,7 @@ struct DogName;
 struct TrickListScene;
 
 struct TrickListScene {
-    /* 0000 */ struct Unk0209fea8 mScrollList;
+    /* 0000 */ struct ScrollList mScrollList;
     /* 0068 */ s16 mTrickIndices[16];
     /* 0088 */ s32 mTrickCount;
     /* 008c */ s32 mTouchedRow;
@@ -53,7 +53,7 @@ struct TrickListSceneView;
 struct SceneHandlers;
 
 struct TrickListSceneView {
-    /* 00 */ struct Unk0209fea8 mScrollList;
+    /* 00 */ struct ScrollList mScrollList;
     /* 68 */ s16 mTrickIndices[18];
     /* 8c */ s32 mTouchedRow;
 };

@@ -29,7 +29,7 @@ void UpdateFriendListSceneMain(struct FriendListScene *scene);
 struct SceneHandlers;
 
 struct FriendListScene {
-    /* 0000 */ struct Unk0209fea8 mScrollList;
+    /* 0000 */ struct ScrollList mScrollList;
     /* 0068 */ s32 mFriendCount;
     /* 006c */ s32 mTouchedRow;
     /* 0070 */ s32 mStateFrames;

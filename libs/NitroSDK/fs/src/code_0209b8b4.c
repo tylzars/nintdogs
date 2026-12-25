@@ -43,128 +43,130 @@
 #include "screen_data_unpack.h"
 #include "registers.h"
 
-void func_0209ba74(struct Unk0209ba74 *a0) {
-    s32 v1;
-    s32 *v2;
-    struct Unk0209ba74B *v3;
-    s16 *v4;
-    s32 v5;
-    s32 v6;
-    struct ItemEntry *v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    s32 v14;
-    s32 v15;
-    struct Unk0209ba74Z b4;
+void UpdateShopDetailSceneMain(struct ShopDetailScene *scene) {
+    s32 state;
+    s32 *singleItem;
+    struct ShopParams *params;
+    s16 *dogIndex;
+    s32 buttonCell;
+    s32 shopKind;
+    struct ItemEntry *item;
+    s32 price;
+    s32 itemId;
+    s32 tradeKind;
+    s32 choice;
+    s32 confirmKind;
+    s32 messageArg;
+    s32 messageId;
+    s32 pressedCell;
+    struct Unk0209ba74Z itemKey;
 
-    v1 = a0->mUnk_1c;
-    v2 = &a0->mUnk_1ce0;
-    v3 = &a0->mUnk_1cc0;
-    v4 = &a0->mUnk_1ce8;
-    switch (v1) {
+    state = scene->mState;
+    singleItem = &scene->mSingleItem;
+    params = &scene->mShopParams;
+    dogIndex = &scene->mDogIndex;
+    switch (state) {
         case 0:
-            func_0209cd9c(a0);
-            if (*v2 != 0) {
+            UpdateShopDetailButtons(scene);
+            if (*singleItem != 0) {
                 return;
             }
-            func_0209c42c(a0);
+            UpdateShopDetailQuantity(scene);
             return;
         case 1:
-            a0->mUnk_14 = a0->mUnk_14 + 1;
-            if (a0->mUnk_14 <= 0xa) {
+            scene->mStateFrames = scene->mStateFrames + 1;
+            if (scene->mStateFrames <= 0xa) {
                 return;
             }
-            a0->mUnk_14 = 0;
-            v5 = 2;
-            a0->mUnk_1c = v5;
-            if (a0->mUnk_1ce0 == 0) {
-                v5 = a0->mUnk_24 == 0 ? 9 : 0xc;
-            } else if (a0->mUnk_24 != 0) {
-                v5 = 5;
+            scene->mStateFrames = 0;
+            buttonCell = 2;
+            scene->mState = buttonCell;
+            if (scene->mSingleItem == 0) {
+                buttonCell = scene->mIsCanceled == 0 ? 9 : 0xc;
+            } else if (scene->mIsCanceled != 0) {
+                buttonCell = 5;
             }
-            func_02102c14(2, v5, 0);
+            func_02102c14(2, buttonCell, 0);
             return;
         case 2:
-            a0->mUnk_14 = a0->mUnk_14 + 1;
-            if (a0->mUnk_14 <= 0xa) {
+            scene->mStateFrames = scene->mStateFrames + 1;
+            if (scene->mStateFrames <= 0xa) {
                 return;
             }
-            a0->mUnk_14 = 0;
-            if (a0->mUnk_24 == 0) {
-                a0->mUnk_1c = 3;
+            scene->mStateFrames = 0;
+            if (scene->mIsCanceled == 0) {
+                scene->mState = 3;
                 return;
             }
-            v6 = v3->mUnk_00;
-            if (v6 == 4) {
+            shopKind = params->mShopKind;
+            if (shopKind == 4) {
                 RequestDogColorSelectScene();
                 return;
             }
-            RequestShopScene(v6);
+            RequestShopScene(shopKind);
             return;
         case 3:
-            if (data_02159e64->mUnk_a4 == 0) {
+            if (gMessageWindow->mIsClosed == 0) {
                 return;
             }
-            v7 = func_020ff59c(v3->mUnk_08, v3->mUnk_0a);
-            v8 = func_0209b034(v7, v3->mUnk_00);
-            v9 = v3->mUnk_0a;
-            b4.mUnk_00 = v3->mUnk_08;
-            b4.mUnk_02 = v9;
-            v10 = v3->mUnk_00;
-            switch (v10) {
+            item = func_020ff59c(params->mItemKind, params->mItemId);
+            price = func_0209b034(item, params->mShopKind);
+            itemId = params->mItemId;
+            itemKey.mUnk_00 = params->mItemKind;
+            itemKey.mUnk_02 = itemId;
+            tradeKind = params->mShopKind;
+            switch (tradeKind) {
                 case 2:
-                    func_020ceef8(a0->mUnk_04 * v8 + a0->mUnk_08);
-                    func_020cf19c(&b4, (s16) -a0->mUnk_04);
-                    RequestShopScene(v3->mUnk_00);
+                    func_020ceef8(scene->mQuantity * price + scene->mMoney);
+                    func_020cf19c(&itemKey, (s16) -scene->mQuantity);
+                    RequestShopScene(params->mShopKind);
                     return;
                 case 4:
-                    func_020ceef8(a0->mUnk_08 - a0->mUnk_04 * v8);
-                    data_02159e74->mUnk_04->mUnk_0a = *v4;
+                    func_020ceef8(scene->mMoney - scene->mQuantity * price);
+                    data_02159e74->mUnk_04->mUnk_0a = *dogIndex;
                     return;
                 case 3:
-                    func_020ceef8(a0->mUnk_08 - a0->mUnk_04 * v8);
-                    if (func_0209a348(v7) == 0) {
-                        func_020cf19c(&b4, (s16) a0->mUnk_04);
+                    func_020ceef8(scene->mMoney - scene->mQuantity * price);
+                    if (func_0209a348(item) == 0) {
+                        func_020cf19c(&itemKey, (s16) scene->mQuantity);
                     }
-                    func_020cedd4(b4.mUnk_02);
+                    func_020cedd4(itemKey.mUnk_02);
                     func_0208920c(0x1e);
-                    v3->mUnk_18 = 1;
-                    a0->mUnk_1c = -1;
+                    params->mExitRequested = TRUE;
+                    scene->mState = -1;
                     return;
                 default:
-                    func_020ceef8(a0->mUnk_08 - a0->mUnk_04 * v8);
-                    func_020cf19c(&b4, (s16) a0->mUnk_04);
-                    RequestShopScene(v3->mUnk_00);
+                    func_020ceef8(scene->mMoney - scene->mQuantity * price);
+                    func_020cf19c(&itemKey, (s16) scene->mQuantity);
+                    RequestShopScene(params->mShopKind);
                     return;
             }
             break;
         case 4:
-            v11 = data_02159e64->mUnk_9a;
-            switch (v11) {
+            choice = gMessageWindow->mChoice;
+            switch (choice) {
                 default:
                     return;
                 case 0:
-                    v12 = v3->mUnk_00;
-                    v13 = 0;
-                    if (v12 == 4) {
-                        v14 = 0x238f;
+                    confirmKind = params->mShopKind;
+                    messageArg = 0;
+                    if (confirmKind == 4) {
+                        messageId = 0x238f;
                         if (func_020d01f8() == 0) {
-                            v13 = 1;
+                            messageArg = 1;
                         }
-                    } else if (v12 == 3) {
-                        v14 = 0x24b9;
+                    } else if (confirmKind == 3) {
+                        messageId = 0x24b9;
                     }
-                    func_020d2c64(8, v14, v13, func_0209d824, 0);
-                    a0->mUnk_1c = 3;
+                    func_020d2c64(8, messageId, messageArg, GetShopMessageInsert, 0);
+                    scene->mState = 3;
                     return;
                 case 1:
-                    v15 = a0->mUnk_1ce0 == 0 ? a0->mUnk_24 == 0 ? 9 : 0xc : a0->mUnk_24 == 0 ? 2 : 5;
-                    func_02102c14(2, v15, 0);
-                    a0->mUnk_1c = 0;
+                    pressedCell = scene->mSingleItem == 0   ? scene->mIsCanceled == 0 ? 9 : 0xc
+                                  : scene->mIsCanceled == 0 ? 2
+                                                            : 5;
+                    func_02102c14(2, pressedCell, 0);
+                    scene->mState = 0;
                     return;
             }
             break;
@@ -173,28 +175,28 @@ void func_0209ba74(struct Unk0209ba74 *a0) {
     }
 }
 
-void func_0209ba70(void) {}
+void NopShopDetailSceneBeforeTransfer(void) {}
 
-void func_0209ba6c(void) {}
+void NopShopDetailSceneAfterTransfer(void) {}
 
-void func_0209b9fc(struct Unk0209ba74 *a0) {
-    s32 v1;
+void SetupShopDetailSceneEnter(struct ShopDetailScene *scene) {
+    s32 prevScene;
 
-    v1 = data_02159eb4->mPrevScene;
-    switch (v1) {
+    prevScene = data_02159eb4->mPrevScene;
+    switch (prevScene) {
         default:
             return;
         case 0x17:
             func_02003db4(0xa);
-            func_02102080(0x14, a0->mUnk_1c18, a0->mUnk_1c1a);
+            func_02102080(0x14, scene->mTouchX, scene->mTouchY);
             return;
         case 0x1b:
-            func_02102080(0x14, a0->mUnk_1c18, a0->mUnk_1c1a);
+            func_02102080(0x14, scene->mTouchX, scene->mTouchY);
             return;
     }
 }
 
-void func_0209b9b8(void) {
+void UpdateShopDetailSceneEnter(void) {
     if (func_02101ff4() == 0) {
         return;
     }
@@ -205,41 +207,41 @@ void func_0209b9b8(void) {
     func_02101fd8();
 }
 
-void func_0209b97c(void) {
+void SetupShopDetailSceneLeave(void) {
     if (data_02159eb4->mNextScene != 0x17) {
         return;
     }
     func_02003c48(0xa);
 }
 
-void func_0209b8b4(struct Unk0209ba74 *a0) {
-    struct Console *v1;
-    s32 *v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
+void UpdateShopDetailSceneLeave(struct ShopDetailScene *scene) {
+    struct Console *console;
+    s32 *shopKindPtr;
+    s32 money;
+    s32 shopKind;
+    s32 moneyNow;
 
-    v1 = data_02159eb4;
-    v2 = &a0->mUnk_1cc0.mUnk_00;
-    if (v1->mFadeLevel != 0) {
+    console = data_02159eb4;
+    shopKindPtr = &scene->mShopParams.mShopKind;
+    if (console->mFadeLevel != 0) {
         return;
     }
-    if (v1->mNextScene == 0x17) {
+    if (console->mNextScene == 0x17) {
         if (func_02003a50() == 0) {
             return;
         }
-        v4 = *v2;
-        if (v4 != 4 && v4 != 3) {
+        shopKind = *shopKindPtr;
+        if (shopKind != 4 && shopKind != 3) {
             HideItemView3dModel();
         }
-        v5 = func_020cef48();
-        data_02159eb4->mMoney = v5;
-        ShowKeepNumber(v5);
+        moneyNow = func_020cef48();
+        data_02159eb4->mMoney = moneyNow;
+        ShowKeepNumber(moneyNow);
         data_02159eb4->mLeaveDone = 1;
     } else {
-        v3 = func_020cef48();
-        data_02159eb4->mMoney = v3;
-        ShowKeepNumber(v3);
+        money = func_020cef48();
+        data_02159eb4->mMoney = money;
+        ShowKeepNumber(money);
         data_02159eb4->mLeaveDone = 1;
     }
 }
