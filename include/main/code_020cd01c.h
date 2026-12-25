@@ -20,7 +20,7 @@ struct Unk020cd974;
 struct Unk020ce0a8;
 struct Unk020ce118;
 struct Unk020ce1d4;
-struct Unk020ce674;
+struct OptionSettings;
 struct Unk020ceb98;
 struct Unk020cf000;
 struct Unk020cf098;
@@ -51,7 +51,7 @@ struct Unk020ce0a8 {
     /* 4e42 */ u16 mUnk_4e42;
 };
 
-struct Unk020ce674 {
+struct OptionSettings {
     /* 00 */ struct Unk020cd6bc mUnk_00;
     /* 14 */ u8 pad_14[0x2];
     /* 16 */ s16 mUnk_16;
@@ -62,7 +62,7 @@ struct Unk020ce674 {
     /* 22 */ u16 mUnk_22;
     /* 24 */ u8 mUnk_24;
     /* 25 */ s8 mUnk_25;
-    /* 26 */ s8 mUnk_26;
+    /* 26 */ s8 mShowClock;
     /* 27 */ s8 mUnk_27;
     /* 28 */ s8 mUnk_28;
     /* 29 */ s8 mUnk_29;
@@ -82,7 +82,7 @@ struct Unk020ce118 {
     /* 000 */ s16 mUnk_00;
     /* 002 */ u8 pad_02[0x2];
     /* 004 */ struct Unk020d21e4 mUnk_04;
-    /* 060 */ struct Unk020ce674 mUnk_60;
+    /* 060 */ struct OptionSettings mUnk_60;
     /* 0b4 */ s8 mUnk_b4[0x4];
     /* 0b8 */ struct Unk020ce154B mUnk_b8[8];
     /* 0f8 */ struct Unk020cd92c mUnk_f8[3][4];

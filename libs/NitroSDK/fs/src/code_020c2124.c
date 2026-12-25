@@ -51,11 +51,11 @@ void func_020c26bc(struct ItemObject *a0) {
     switch (a0->mStatus.mState) {
         case 1:
             v1 = func_01ffdb08(data_02159ea8->mUnk_02);
-            a0->mMotion.mPos.x -= func_0211c9e4();
+            a0->mMotion.mPos.x -= GetRoadScrollPerFrame();
             if (v1 != 0 && func_020344e8(v1) != 0 && func_020b1ddc(v1, &a0->mMotion.mPos, 0x5ec, &b0) != 0) {
                 func_020afb54(a0, data_02159ea8->mUnk_02);
                 func_0208deb4(0, 0x96);
-            } else if (a0->mMotion.mPos.x < -func_0211c9dc()) {
+            } else if (a0->mMotion.mPos.x < -GetRoadEdgeX()) {
                 func_020e0c84(data_02159e94);
                 func_ov004_0215a6b4();
             }
@@ -81,7 +81,7 @@ s32 func_020c260c(struct ItemObject *a0) {
     v1 = a0->mWork;
     v2 = func_01ffdb08(a0->mStatus.mHolderIndex);
     if (*v1 == 0) {
-        *v1 = (s32) func_0211a1f8(func_02027c48(v2), 1, 0);
+        *v1 = (s32) PickRandomItem(func_02027c48(v2), 1, 0);
     }
     return *v1;
 }

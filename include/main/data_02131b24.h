@@ -4,5 +4,5 @@
 #include "main/code_0211a140.h"
 #include "code_020c1b80.h"
 
-extern const struct Unk02131b24 gItemPickTotals[];
+extern const struct ItemPickTotals gItemPickTotals[];
 extern const struct ItemPickEntry gItemPickEntries[227];

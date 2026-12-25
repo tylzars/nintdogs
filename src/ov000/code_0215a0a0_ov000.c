@@ -120,9 +120,9 @@ void func_ov000_0215a328(s32 a0) {
     func_02006a20(v6, v6);
     v7 = data_ov000_0215a620;
     data_ov000_0215a620 = v7;
-    func_0211ac68(v1, v7);
-    func_0211ac18();
-    func_0211abf8();
+    CreateItemView3d(v1, v7);
+    InitItemView3dVram();
+    AddItemView3dDrawList();
     func_020cbea0(v1, 3);
     func_020cbea0(v1, 8);
     v8 = func_020038a8(v1, 8);
@@ -149,8 +149,8 @@ void func_ov000_0215a328(s32 a0) {
 }
 
 void func_ov000_0215a29c(void) {
-    if (func_0211ad00() != 0) {
-        func_0211aaf8();
+    if (IsItemView3dCreated() != 0) {
+        UpdateItemView3d();
     }
     ResetOamBuffer_inline(data_ov000_0215a624->mUnk_00);
     ResetOamBuffer_inline(data_ov000_0215a624->mUnk_04);
@@ -186,8 +186,8 @@ s32 func_ov000_0215a0a0(s32 a0) {
     func_02003de8(0x1e);
     do {
         func_0200412c();
-        if (func_0211ad00() != 0) {
-            func_0211aaf8();
+        if (IsItemView3dCreated() != 0) {
+            UpdateItemView3d();
         }
         ResetOamBuffer_inline(data_ov000_0215a624->mUnk_00);
         ResetOamBuffer_inline(data_ov000_0215a624->mUnk_04);
@@ -212,7 +212,7 @@ s32 func_ov000_0215a0a0(s32 a0) {
     } while (v1 != 0);
     func_02003c90(0x1e);
     func_02003aa0(func_ov000_0215a29c, func_ov000_0215a220);
-    func_0211ac34();
+    ReleaseItemView3d();
     func_020075a4();
     func_020c92d8();
     func_02004270();

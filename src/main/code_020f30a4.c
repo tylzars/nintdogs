@@ -144,7 +144,7 @@ void func_020f39a4(struct KeepState *a0) {
     s32 v2;
     s32 v3;
     s32 v4;
-    struct Unk020ce674 b0;
+    struct OptionSettings b0;
 
     v1 = 0;
     v2 = v1;

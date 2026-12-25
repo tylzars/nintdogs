@@ -2,5 +2,5 @@
 
 #include "types.h"
 
-void func_02121014(void);
-void func_02121018(void);
+void NopSetupOptionBirthSceneMain(void);
+void NopUpdateOptionBirthScene(void);

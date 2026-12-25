@@ -79,8 +79,8 @@ void func_02111844(struct ItemObject *a0, s32 *a1) {
             v2++;
         } while (v2 < 7);
     }
-    v1->mUnk_00 = func_0211a1e4(0x21);
-    func_0211a140(0x21, a0);
+    v1->mUnk_00 = GetItemPhysicsParams(0x21);
+    ApplyItemPhysicsParams(0x21, a0);
     a0->mModelObject.mModelFlags = a0->mModelObject.mModelFlags | 0x10;
 }
 

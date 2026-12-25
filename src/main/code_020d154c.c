@@ -35,7 +35,7 @@ const struct Unk020d17a8Y data_02130e50[7] = {
     {data_02143c4c, 0x6b0, 1}, {data_02143c10, 0x900, 1},    {data_02143c28, 0x188, 0x14}, {data_02143c14, 0x4e44, 1},
     {data_02143c34, 0x900, 1}, {data_02143c40, 0x188, 0x14}, {data_02143c1c, 0x2014, 1}};
 
-static inline void func_020d1bd4_inline(struct Unk020ce674 *a0, s64 a1) {
+static inline void func_020d1bd4_inline(struct OptionSettings *a0, s64 a1) {
     enum { func_020d1bd4_enum = -1 } v1;
     s32 v2;
     s32 v3;
@@ -47,7 +47,7 @@ static inline void func_020d1bd4_inline(struct Unk020ce674 *a0, s64 a1) {
     a0->mUnk_00.mUnk_04 = v3;
 }
 
-static inline void func_020d1db0_inline(struct Unk020ce674 *a0, s64 a1) {
+static inline void func_020d1db0_inline(struct OptionSettings *a0, s64 a1) {
     s64 v1 = -1;
 
     a0->mUnk_00.mUnk_00 = a1 & v1;
@@ -123,7 +123,7 @@ void func_020d1db0(struct SaveArea *a0, s32 a1) {
     struct Unk020d1cdcZ *v30;
     struct Unk020ce118 *v3;
     struct Unk020d049cZ *v4;
-    struct Unk020ce674 *v5;
+    struct OptionSettings *v5;
     s64 v6;
     s16 v7;
     s32 v8;
@@ -189,7 +189,7 @@ void func_020d1db0(struct SaveArea *a0, s32 a1) {
             v5->mUnk_22 = v7;
             v5->mUnk_24 = 3;
             v5->mUnk_25 = v7;
-            v5->mUnk_26 = 1;
+            v5->mShowClock = 1;
             v5->mUnk_27 = v7;
             v5->mUnk_28 = v7;
             v5->mUnk_29 = v7;
@@ -299,7 +299,7 @@ void func_020d1bd4(s32 a0, s32 a1, s32 a2, s32 a3) {
     s32 v3;
     struct Unk0214d750B *v4;
     struct Unk020ce118 *v5;
-    struct Unk020ce674 *v6;
+    struct OptionSettings *v6;
     struct RTCTime *v7;
     struct RTCDate *v8;
     s64 v9;

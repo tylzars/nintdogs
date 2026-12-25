@@ -50,216 +50,217 @@
 struct SceneHandlers data_0214b9c4 = {0,
                                       'oCmp',
                                       'DInf',
-                                      func_0212172c,
-                                      func_02121728,
-                                      func_02121724,
-                                      func_0212166c,
-                                      func_02121668,
-                                      (s32(*)()) func_02121664,
-                                      func_02121654,
-                                      func_02121628,
-                                      func_02121624,
-                                      func_02121608};
+                                      InitDogReportScene,
+                                      NopUpdateDogReportScene,
+                                      NopSetupDogReportSceneMain,
+                                      UpdateDogReportSceneMain,
+                                      NopDogReportSceneBeforeTransfer,
+                                      (s32(*)()) NopDogReportSceneAfterTransfer,
+                                      SetupDogReportSceneEnter,
+                                      UpdateDogReportSceneEnter,
+                                      NopSetupDogReportSceneLeave,
+                                      UpdateDogReportSceneLeave};
 
-const u8 data_02131a14[4] = {0, 1, 2, 0};
-const u8 data_02131a20[4] = {7, 0xc, 0x11, 0};
-const u8 data_02131a1c[4] = {3, 4, 5, 0};
-const u8 data_02131a18[4] = {0, 1, 2, 0};
-const u8 data_02131a24[4][2] = {{6, 7}, {0xb, 0xc}, {0x10, 0x11}, {0, 0}};
-const u8 data_02131a2c[4][3] = {{3, 4, 5}, {8, 9, 0xa}, {0xd, 0xe, 0xf}, {0, 0, 0}};
+const u8 gDogReportEntryBoxIds[4] = {0, 1, 2, 0};
+const u8 gDogReportCountBoxIds[4] = {7, 0xc, 0x11, 0};
+const u8 gDogReportCountLabelIds[4] = {3, 4, 5, 0};
+const u8 gDogReportEntryLabelIds[4] = {0, 1, 2, 0};
+const u8 gDogReportCountCellIds[4][2] = {{6, 7}, {0xb, 0xc}, {0x10, 0x11}, {0, 0}};
+const u8 gDogReportRankCellIds[4][3] = {{3, 4, 5}, {8, 9, 0xa}, {0xd, 0xe, 0xf}, {0, 0, 0}};
 
-void func_0212172c(struct Unk0212166c *a0) {
-    struct Unk020cf098 *v1;
-    NNSG2dBinaryFileHeader *v2;
-    void *v3;
-    void *v4;
-    void *v5;
-    NNSG2dBinaryFileHeader *v6;
-    s32 v7;
-    const u8 *v8;
-    const u8 *v9;
-    const u8 *v10;
-    const u8 *v11;
-    s32 v12;
-    s32 v13;
-    s32 v14;
-    s32 v15;
-    s32 v16;
-    s32 v17;
-    s32 v18;
-    s32 v19;
-    s32 v20;
-    struct Unk020d0010 *v21;
-    s32 v22;
-    s32 v23;
-    s32 v24;
-    const u8 *v25;
-    const u8 *v32;
-    s32 v26;
-    s32 v27;
-    s32 v28;
-    struct Unk020d0010 *v29;
-    s32 v30;
-    s32 v31;
-    s32 v33;
-    s32 v34;
-    enum { func_0212172c_enum } v35;
-    struct Unk020d0010 *b48[3];
-    u16 b60[8];
+void InitDogReportScene(struct DogReportScene *scene) {
+    struct Unk020cf098 *record;
+    NNSG2dBinaryFileHeader *buttonRects;
+    void *buttonLayout;
+    void *buttonImages;
+    void *labelLayout;
+    NNSG2dBinaryFileHeader *buttonPalette;
+    s32 entryIndex;
+    const u8 *entryBox;
+    const u8 *countBox;
+    const u8 *entryLabel;
+    const u8 *countLabel;
+    s32 zero1;
+    s32 noInsert;
+    s32 zero2;
+    s32 zero3;
+    s32 zero4;
+    s32 zero5;
+    s32 zero6;
+    s32 zeroEntry;
+    s32 zeroCount;
+    struct Unk020d0010 *entry;
+    s32 messageId;
+    s32 entryKind;
+    s32 count;
+    const u8 *rankCells;
+    const u8 *countCell;
+    s32 row;
+    s32 zero7;
+    s32 zero8;
+    struct Unk020d0010 *rowEntry;
+    s32 rank;
+    s32 cellNumber;
+    s32 rowKind;
+    s32 nextRow;
+    enum { func_0212172c_enum } request;
+    struct Unk020d0010 *entries[3];
+    u16 digits[8];
 
-    v35 = (s32) &a0->mUnk_1d08;
-    v1 = func_0202816c(func_01ffdb08((s16) ((s32 *) v35)[1]));
-    b48[0] = &v1->mUnk_7d0;
-    b48[1] = &v1->mUnk_7d8;
-    b48[2] = &v1->mUnk_7e0;
-    a0->mUnk_08 = 0;
-    a0->mUnk_00 = 0;
-    a0->mUnk_04 = a0->mUnk_00;
-    a0->mUnk_1d08 = -2;
+    request = (s32) &scene->mSavedChoice;
+    record = func_0202816c(func_01ffdb08((s16) ((s32 *) request)[1]));
+    entries[0] = &record->mUnk_7d0;
+    entries[1] = &record->mUnk_7d8;
+    entries[2] = &record->mUnk_7e0;
+    scene->mUnk_08 = 0;
+    scene->mState = 0;
+    scene->mNextState = scene->mState;
+    scene->mSavedChoice = -2;
     func_020ff1b4(0x41);
-    v2 = func_020ff0dc(0x41, "/dogReport.bnbl");
-    v3 = func_020ff0dc(0x41, "/dogReport.bncl");
-    v4 = func_020ff0dc(0x41, "/fs_dogReport_obj.nce.bncd");
-    v5 = func_020ff0dc(0x41, "/dogReport.bnll");
-    v6 = func_020ff0dc(0x41, "/fs_dogReport_obj.NCLR");
-    func_0210350c(2, v2);
-    func_02103540(2, v3);
-    func_0210334c(2, v4);
-    func_021032f0(2, v6);
+    buttonRects = func_020ff0dc(0x41, "/dogReport.bnbl");
+    buttonLayout = func_020ff0dc(0x41, "/dogReport.bncl");
+    buttonImages = func_020ff0dc(0x41, "/fs_dogReport_obj.nce.bncd");
+    labelLayout = func_020ff0dc(0x41, "/dogReport.bnll");
+    buttonPalette = func_020ff0dc(0x41, "/fs_dogReport_obj.NCLR");
+    func_0210350c(2, buttonRects);
+    func_02103540(2, buttonLayout);
+    func_0210334c(2, buttonImages);
+    func_021032f0(2, buttonPalette);
     func_020f2774();
-    v7 = 0;
-    v8 = data_02131a14;
-    v9 = data_02131a20;
-    v10 = data_02131a18;
-    v11 = data_02131a1c;
-    v12 = 0;
-    v13 = 0;
-    v14 = 0;
-    v15 = 0;
-    v16 = 0;
-    v17 = 0;
-    v18 = 0;
+    entryIndex = 0;
+    entryBox = gDogReportEntryBoxIds;
+    countBox = gDogReportCountBoxIds;
+    entryLabel = gDogReportEntryLabelIds;
+    countLabel = gDogReportCountLabelIds;
+    zero1 = 0;
+    noInsert = NULL;
+    zero2 = 0;
+    zero3 = 0;
+    zero4 = 0;
+    zero5 = 0;
+    zero6 = 0;
     do {
-        v19 = 0;
-        func_020f2314(v19, v4, v3, *v8, v19);
-        v20 = 0;
-        func_020f2314(v20, v4, v3, *v9, v20);
-        func_020f1d00(v17, *v8);
-        func_020f1d00(v18, *v9);
-        v21 = b48[v7];
-        v22 = 0x586;
-        v23 = v21->mUnk_00;
-        switch (v23) {
+        zeroEntry = 0;
+        func_020f2314(zeroEntry, buttonImages, buttonLayout, *entryBox, zeroEntry);
+        zeroCount = 0;
+        func_020f2314(zeroCount, buttonImages, buttonLayout, *countBox, zeroCount);
+        func_020f1d00(zero5, *entryBox);
+        func_020f1d00(zero6, *countBox);
+        entry = entries[entryIndex];
+        messageId = 0x586;
+        entryKind = entry->mUnk_00;
+        switch (entryKind) {
             case 1:
-                v22 = 0x57b;
+                messageId = 0x57b;
                 break;
             case 2:
-                v22 = 0x57c;
+                messageId = 0x57c;
                 break;
             case 3:
-                v22 = 0x57d;
+                messageId = 0x57d;
                 break;
             case 4:
-                v22 = 0x57e;
+                messageId = 0x57e;
                 break;
             case 5:
-                v22 = 0x57f;
+                messageId = 0x57f;
                 break;
         }
-        func_020f1ba4(v14, v5, *v8, *v10, func_020cbbe8(data_02159e30->mUnk_04[0], v22, v13));
-        if (v21->mUnk_00 == 5 && (v24 = v21->mUnk_04) > 1) {
-            func_020ecffc(v24, b60);
-            func_020f1ba4(v12, v5, *v9, *v11, b60);
+        func_020f1ba4(zero2, labelLayout, *entryBox, *entryLabel,
+                      func_020cbbe8(data_02159e30->mUnk_04[0], messageId, noInsert));
+        if (entry->mUnk_00 == 5 && (count = entry->mUnk_04) > 1) {
+            func_020ecffc(count, digits);
+            func_020f1ba4(zero1, labelLayout, *countBox, *countLabel, digits);
         }
-        v8++;
-        v9++;
-        v10++;
-        v11++;
-        v7++;
-    } while (v7 < 3);
-    v25 = data_02131a2c[0];
-    v26 = 0;
-    v27 = 0;
-    v28 = 0;
+        entryBox++;
+        countBox++;
+        entryLabel++;
+        countLabel++;
+        entryIndex++;
+    } while (entryIndex < 3);
+    rankCells = gDogReportRankCellIds[0];
+    row = 0;
+    zero7 = 0;
+    zero8 = 0;
     do {
-        v29 = b48[v26];
-        for (v30 = 0; v30 < 3; v30++) {
-            if (v29->mUnk_00 != -1 && v30 + 1 == v29->mUnk_02) {
-                func_02102c14(2, v25[v30], 1);
+        rowEntry = entries[row];
+        for (rank = 0; rank < 3; rank++) {
+            if (rowEntry->mUnk_00 != -1 && rank + 1 == rowEntry->mUnk_02) {
+                func_02102c14(2, rankCells[rank], 1);
             } else {
-                func_02102c14(2, v25[v30], 0);
+                func_02102c14(2, rankCells[rank], 0);
             }
         }
-        v31 = 0;
-        v32 = data_02131a24[v26];
+        cellNumber = 0;
+        countCell = gDogReportCountCellIds[row];
         do {
-            v33 = v29->mUnk_00;
-            if (v33 != -1 && v33 == 5 && v29->mUnk_04 > 1) {
-                func_02102c14(2, *v32, 1);
+            rowKind = rowEntry->mUnk_00;
+            if (rowKind != -1 && rowKind == 5 && rowEntry->mUnk_04 > 1) {
+                func_02102c14(2, *countCell, 1);
             } else {
-                func_02102c14(2, *v32, 0);
+                func_02102c14(2, *countCell, 0);
             }
-            v31++;
-            v32++;
-        } while (v31 < 2);
-        v25 += 3;
-        v34 = v26 + 1;
-        v26 = v34;
-    } while (v34 < 3);
+            cellNumber++;
+            countCell++;
+        } while (cellNumber < 2);
+        rankCells += 3;
+        nextRow = row + 1;
+        row = nextRow;
+    } while (nextRow < 3);
     data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_838 = 3;
     data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_83c = 0;
     func_020ed458(0x41, "/fs_dogReport_bg.NCLR", "/fs_dogReport_bg.NCGR", "", "/fs_dogReport_bg.NSCR");
 }
 
-void func_02121728(void) {}
+void NopUpdateDogReportScene(void) {}
 
-void func_02121724(void) {}
+void NopSetupDogReportSceneMain(void) {}
 
-void func_0212166c(struct Unk0212166c *a0) {
-    s32 v1;
-    s32 *v2;
+void UpdateDogReportSceneMain(struct DogReportScene *scene) {
+    s32 state;
+    s32 *savedChoice;
 
-    a0->mUnk_00 = a0->mUnk_04;
-    v1 = a0->mUnk_00;
-    v2 = &a0->mUnk_1d08;
-    switch (v1) {
+    scene->mState = scene->mNextState;
+    state = scene->mState;
+    savedChoice = &scene->mSavedChoice;
+    switch (state) {
         default:
             return;
         case 0:
             if (data_02159eb4->mKeepPressDone != 1) {
                 return;
             }
-            a0->mUnk_48 = -1;
-            a0->mUnk_04 = 1;
+            scene->mChoice = -1;
+            scene->mNextState = 1;
             func_02003c00(0x14);
             return;
         case 1:
             if (func_02003a34() == 0) {
                 return;
             }
-            *v2 = a0->mUnk_48;
+            *savedChoice = scene->mChoice;
             func_020eea98(0x1e);
             return;
     }
 }
 
-void func_02121668(void) {}
+void NopDogReportSceneBeforeTransfer(void) {}
 
-void func_02121664(void) {}
+void NopDogReportSceneAfterTransfer(void) {}
 
-void func_02121654(void) {
+void SetupDogReportSceneEnter(void) {
     func_02003d80(0x14);
 }
 
-void func_02121628(void) {
+void UpdateDogReportSceneEnter(void) {
     if (func_020039c8() == 0) {
         return;
     }
     func_020edc34();
 }
 
-void func_02121624(void) {}
+void NopSetupDogReportSceneLeave(void) {}
 
-void func_02121608(void) {
+void UpdateDogReportSceneLeave(void) {
     data_02159eb4->mLeaveDone = 1;
 }

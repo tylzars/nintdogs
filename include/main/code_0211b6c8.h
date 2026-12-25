@@ -26,43 +26,43 @@ struct Unk0211b6c8X {
 
 extern const u8 data_02131838[];
 extern const u8 data_02131844[];
-extern const u8 data_02131848[];
+extern const u8 gOptionSystemExitSlideCellIds[];
 extern const struct Unk0211b6c8U data_0213184c[];
 extern const struct Unk0211b6c8T data_02131854[];
 extern const struct Unk0211b6c8X data_0213185c[];
-extern const u8 data_02131868[];
+extern const u8 gOptionSystemRowCellIds[];
 
-void func_0211b6c8(struct Unk0211bed4V *a0);
+void UpdateOptionSystemSceneMain(struct Unk0211bed4V *scene);
 
 struct SceneHandlers;
 
 struct Unk0211bed4V {
-    /* 0000 */ s32 mUnk_00;
-    /* 0004 */ s32 mUnk_04;
+    /* 0000 */ s32 mState;
+    /* 0004 */ s32 mNextState;
     /* 0008 */ s32 mUnk_08;
-    /* 000c */ s32 mUnk_0c;
-    /* 0010 */ s32 mUnk_10;
-    /* 0014 */ s32 mUnk_14;
-    /* 0018 */ s32 mUnk_18;
-    /* 001c */ s32 mUnk_1c;
-    /* 0020 */ s32 mUnk_20;
-    /* 0024 */ s32 mUnk_24;
-    /* 0028 */ s8 mUnk_28;
-    /* 0029 */ s8 mUnk_29;
-    /* 002a */ s8 mUnk_2a;
+    /* 000c */ s32 mSlideY;
+    /* 0010 */ s32 mBlendLevel;
+    /* 0014 */ s32 mRowSlideX;
+    /* 0018 */ s32 mRowSlideY;
+    /* 001c */ s32 mRowBlendLevel;
+    /* 0020 */ s32 mExitSlideX;
+    /* 0024 */ s32 mExitSlideY;
+    /* 0028 */ s8 mChangedRow;
+    /* 0029 */ s8 mChangedChoice;
+    /* 002a */ s8 mExitButtonIndex;
     /* 002b */ u8 pad_2b[0x1];
-    /* 002c */ struct TouchButton mUnk_2c;
+    /* 002c */ struct TouchButton mButton;
     /* 0068 */ s8 mUnk_68[4];
-    /* 006c */ struct Unk020ce674 mUnk_6c;
-    /* 00c0 */ struct Unk020ce674 mUnk_c0;
+    /* 006c */ struct OptionSettings mUnk_6c;
+    /* 00c0 */ struct OptionSettings mUnk_c0;
     /* 0114 */ s32 pad_114[1760];
-    /* 1c94 */ s32 mUnk_1c94;
+    /* 1c94 */ s32 mSavedChoice;
 };
 
 extern const u8 data_0213183c[];
 extern const u8 data_02131840[];
 extern struct SceneHandlers data_0214b3e4;
 
-void func_0211becc(void);
-void func_0211bed0(void);
-void func_0211bed4(struct Unk0211bed4V *a0);
+void NopSetupOptionSystemSceneMain(void);
+void NopUpdateOptionSystemScene(void);
+void InitOptionSystemScene(struct Unk0211bed4V *scene);

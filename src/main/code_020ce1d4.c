@@ -23,7 +23,7 @@ s32 func_020ce6b4(void) {
 
 void func_020ce674(s32 a0) {
     struct Unk020ce118 *v1;
-    struct Unk020ce674 *v2;
+    struct OptionSettings *v2;
 
     v1 = data_02159e38->mUnk_141c;
     v2 = &v1->mUnk_60;
@@ -47,7 +47,7 @@ s32 func_020ce664(s32 a0) {
 void func_020ce660(void) {}
 
 s64 func_020ce618(void) {
-    struct Unk020ce674 *v1;
+    struct OptionSettings *v1;
     struct RTCDate b0;
     struct RTCTime b16;
 
@@ -56,7 +56,7 @@ s64 func_020ce618(void) {
     return func_020cd01c(&v1->mUnk_00, &b0, &b16);
 }
 
-struct Unk020ce674 *func_020ce5fc(void) {
+struct OptionSettings *func_020ce5fc(void) {
     return &data_02159e38->mUnk_141c->mUnk_60;
 }
 

@@ -10,7 +10,7 @@
 #include "main/code_020c6858.h"
 #include "main/code_020d21e4.h"
 
-struct Unk02120a10;
+struct OptionBirthScene;
 struct Unk0211ffc0Y;
 struct Unk0211ffc0Z;
 struct SceneHandlers;
@@ -33,7 +33,7 @@ struct Unk0211ffc0Y {
     /* 0074 */ struct Unk020d21e4 mUnk_74;
     /* 00d0 */ struct Unk02123cfc_108 mUnk_d0[8];
     /* 0130 */ u8 pad_130[0x1b70];
-    /* 1ca0 */ s32 mUnk_1ca0;
+    /* 1ca0 */ s32 mSavedChoice;
 };
 
 extern struct SceneHandlers data_0214b7e4;
@@ -44,8 +44,8 @@ extern const u8 data_021319d4[];
 extern const u8 data_021319dc[];
 extern const u8 data_021319e4[];
 
-void func_0211fe38(struct Unk0211ffc0Y *a0);
-void func_0211ffc0(struct Unk0211ffc0Y *a0);
-void func_02120414(void);
-void func_02120418(void);
-void func_0212041c(struct Unk0211ffc0Y *a0);
+void OwnerIconSceneBeforeTransfer(struct Unk0211ffc0Y *scene);
+void UpdateOwnerIconSceneMain(struct Unk0211ffc0Y *scene);
+void NopSetupOwnerIconSceneMain(void);
+void NopUpdateOwnerIconScene(void);
+void InitOwnerIconScene(struct Unk0211ffc0Y *scene);

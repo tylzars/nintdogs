@@ -230,7 +230,7 @@ void func_0209b8b4(struct Unk0209ba74 *a0) {
         }
         v4 = *v2;
         if (v4 != 4 && v4 != 3) {
-            func_0211a420();
+            HideItemView3dModel();
         }
         v5 = func_020cef48();
         data_02159eb4->mMoney = v5;

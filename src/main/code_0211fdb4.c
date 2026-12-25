@@ -19,24 +19,24 @@
 #include "main/code_02102e30.h"
 #include "main/code_0211e344.h"
 
-void func_0211fe34(void) {}
+void NopOwnerIconSceneAfterTransfer(void) {}
 
-void func_0211fe24(void) {
+void SetupOwnerIconSceneEnter(void) {
     func_02003d80(0x14);
 }
 
-void func_0211fdf8(void) {
+void UpdateOwnerIconSceneEnter(void) {
     if (func_020039c8() == 0) {
         return;
     }
     func_020edc34();
 }
 
-void func_0211fdf4(void) {}
+void NopSetupOwnerIconSceneLeave(void) {}
 
-void func_0211fdb4(struct Unk0211ffc0Y *a0) {
-    if (a0->mUnk_70 == 0) {
-        func_020cf134(&a0->mUnk_74);
+void UpdateOwnerIconSceneLeave(struct Unk0211ffc0Y *scene) {
+    if (scene->mUnk_70 == 0) {
+        func_020cf134(&scene->mUnk_74);
     }
     data_02159eb4->mLeaveDone = 1;
 }

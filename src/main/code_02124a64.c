@@ -116,7 +116,7 @@ void EnterWalkItemState(struct ItemObject *item) {
             func_020a7470(item);
             shownShadow = item->mShadow;
             shownShadow->mModelObject.mModelFlags = shownShadow->mModelObject.mModelFlags & ~1;
-            item->mMotion.mPos.x = func_0211c9dc();
+            item->mMotion.mPos.x = GetRoadEdgeX();
             item->mMotion.mPos.y = gWalkItemRadii[item->mStatus.mKind - 0x72] + 0xfffffe66;
             dog = func_01ffdb08(data_02159ea8->mUnk_02);
             if (dog != NULL) {

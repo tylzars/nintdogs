@@ -47,180 +47,183 @@
 #include "main/code_0211fe38.h"
 #include "main/code_02120804.h"
 
-const u8 data_021319f8[4] = {0, 1, 0, 0};
-const u8 data_021319fc[4] = {0x1c, 0x1d, 0, 0};
-const u8 data_02131a00[2][2][2] = {{{5, 0}, {6, 2}}, {{4, 1}, {7, 3}}};
-const u8 data_02131a08[12] = {8, 9, 0x16, 0x17, 0x18, 0x19, 0x1a, 0x1b, 0x1c, 0x1d, 0x1e, 0x1f};
+const u8 gOptionBirthLabelIds[4] = {0, 1, 0, 0};
+const u8 gOptionBirthBoxIds[4] = {0x1c, 0x1d, 0, 0};
+const u8 gOptionBirthArrowCellIds[2][2][2] = {{{5, 0}, {6, 2}}, {{4, 1}, {7, 3}}};
+const u8 gOptionBirthSlideCellIds[12] = {8, 9, 0x16, 0x17, 0x18, 0x19, 0x1a, 0x1b, 0x1c, 0x1d, 0x1e, 0x1f};
 
-void func_02121430(struct Unk02120a10 *a0) {
-    s32 v2;
-    long v4;
-    s32 v9;
-    s32 v11;
+void DrawOptionBirthScene(struct OptionBirthScene *scene) {
+    s32 index;
+    long field;
+    s32 direction;
+    s32 image;
 
-    for (v2 = 0; v2 < 0xc; v2++) {
-        func_02102c14(2, data_02131a08[v2], 1);
-        func_02102ecc(2, data_02131a08[v2], 0, a0->mUnk_0c << 4 >> 0x10);
+    for (index = 0; index < 0xc; index++) {
+        func_02102c14(2, gOptionBirthSlideCellIds[index], 1);
+        func_02102ecc(2, gOptionBirthSlideCellIds[index], 0, scene->mSlideY << 4 >> 0x10);
     }
-    for (v4 = 0; v4 < 2; v4++) {
-        for (v9 = 0; v9 < 2; v9++) {
-            for (v11 = 0; v11 < 2; v11++) {
-                if (v11 == 0 && a0->mUnk_18[v4][v9] != 0) {
-                    func_02102c14(2, data_02131a00[v4][v9][v11], 0);
+    for (field = 0; field < 2; field++) {
+        for (direction = 0; direction < 2; direction++) {
+            for (image = 0; image < 2; image++) {
+                if (image == 0 && scene->mArrowPressed[field][direction] != 0) {
+                    func_02102c14(2, gOptionBirthArrowCellIds[field][direction][image], 0);
                 } else {
-                    func_02102c14(2, data_02131a00[v4][v9][v11], 1);
+                    func_02102c14(2, gOptionBirthArrowCellIds[field][direction][image], 1);
                 }
-                if (v9 == 0) {
-                    func_02102ecc(2, data_02131a00[v4][v9][v11], 0, a0->mUnk_0c + a0->mUnk_14 << 4 >> 0x10);
+                if (direction == 0) {
+                    func_02102ecc(2, gOptionBirthArrowCellIds[field][direction][image], 0,
+                                  scene->mSlideY + scene->mArrowOffsetY << 4 >> 0x10);
                 } else {
-                    func_02102ecc(2, data_02131a00[v4][v9][v11], 0, a0->mUnk_0c - a0->mUnk_14 << 4 >> 0x10);
+                    func_02102ecc(2, gOptionBirthArrowCellIds[field][direction][image], 0,
+                                  scene->mSlideY - scene->mArrowOffsetY << 4 >> 0x10);
                 }
             }
         }
     }
-    func_020ecdcc(&a0->mUnk_68, 2, 0xa, 0x16, 2, a0->mUnk_b8.mUnk_5a, 1, 0);
-    func_020ecdcc(&a0->mUnk_90, 2, 0xa, 0x18, 2, a0->mUnk_b8.mUnk_5b, 1, 0);
+    func_020ecdcc(&scene->mMonthText, 2, 0xa, 0x16, 2, scene->mProfile.mUnk_5a, 1, 0);
+    func_020ecdcc(&scene->mDayText, 2, 0xa, 0x18, 2, scene->mProfile.mUnk_5b, 1, 0);
 }
 
-void func_02121328(u32 a0, u8 *a1, u8 *a2) {
-    s32 v4;
-    s8 v3;
-    s32 v2;
-    s32 v1;
+// Steps the birth month or day with wrap, keeping the day within the month.
+void ChangeOptionBirthDate(u32 arrow, u8 *month, u8 *day) {
+    s32 monthDays;
+    s8 newMonth;
+    s32 newDay;
+    s32 oldMonth;
 
-    v1 = *a1;
-    v2 = (s8) *a2;
-    v3 = v1;
-    v4 = 0x1f;
-    switch (a0) {
+    oldMonth = *month;
+    newDay = (s8) *day;
+    newMonth = oldMonth;
+    monthDays = 0x1f;
+    switch (arrow) {
         case 0:
-            v3++;
+            newMonth++;
             break;
         case 1:
-            v2 = (s8) (v2 + 1);
+            newDay = (s8) (newDay + 1);
             break;
         case 2:
-            v3--;
+            newMonth--;
             break;
         case 3:
-            v2 = (s8) (v2 - 1);
+            newDay = (s8) (newDay - 1);
             break;
     }
-    if (v3 < 1) {
-        v3 = 0xc;
+    if (newMonth < 1) {
+        newMonth = 0xc;
     }
-    if (v3 > 0xc) {
-        v3 = 1;
+    if (newMonth > 0xc) {
+        newMonth = 1;
     }
-    if (v3 == 2) {
-        v4 = 0x1d;
+    if (newMonth == 2) {
+        monthDays = 0x1d;
     }
-    if (v3 == 4 || v3 == 6 || v3 == 9 || v3 == 0xb) {
-        v4 = 0x1e;
+    if (newMonth == 4 || newMonth == 6 || newMonth == 9 || newMonth == 0xb) {
+        monthDays = 0x1e;
     }
-    if (v2 < 1) {
-        v2 = v4;
+    if (newDay < 1) {
+        newDay = monthDays;
     }
-    if (v2 > v4) {
-        if (v3 != (s8) v1) {
-            v2 = v4;
+    if (newDay > monthDays) {
+        if (newMonth != (s8) oldMonth) {
+            newDay = monthDays;
         } else {
-            v2 = 1;
+            newDay = 1;
         }
     }
-    *a1 = v3;
-    *a2 = v2;
-    if (a0 <= 1) {
+    *month = newMonth;
+    *day = newDay;
+    if (arrow <= 1) {
         func_0208ff8c(0x19);
         return;
     }
     func_0208ff8c(0x1a);
 }
 
-void func_0212101c(struct Unk02120a10 *a0) {
-    struct Unk02120a10 *v1;
-    struct Unk02120a10 *v2;
-    s32 v3;
-    s32 *v4;
-    s32 v5;
-    s32 v6;
-    NNSG2dBinaryFileHeader *v9;
-    s32 v14;
-    void *v10;
-    void *v11;
-    void *v12;
-    NNSG2dBinaryFileHeader *v13;
-    const u8 *v15;
-    const u8 *v16;
-    s32 v17;
-    s32 v18;
-    s32 v19;
-    s32 v20;
-    s32 v21;
+void InitOptionBirthScene(struct OptionBirthScene *sceneArg) {
+    struct OptionBirthScene *scene;
+    struct OptionBirthScene *sceneCopy;
+    s32 field;
+    s32 *savedChoice;
+    s32 zero;
+    s32 direction;
+    NNSG2dBinaryFileHeader *buttonRects;
+    s32 boxIndex;
+    void *buttonLayout;
+    void *buttonImages;
+    void *labelLayout;
+    NNSG2dBinaryFileHeader *buttonPalette;
+    const u8 *boxId;
+    const u8 *labelId;
+    s32 zero1;
+    s32 zero2;
+    s32 zero3;
+    s32 cellIndex;
+    s32 hidden;
 
-    v1 = a0;
-    v2 = v1;
-    v3 = 0;
-    v2->mUnk_08 = v3;
-    v2->mUnk_00 = v3;
-    v2->mUnk_04 = v2->mUnk_00;
-    v2->mUnk_0c = 0x64000;
-    v2->mUnk_10 = v3;
-    v2->mUnk_14 = 0x1e000;
-    v4 = &v2->mUnk_1ca4;
-    v5 = 0;
+    scene = sceneArg;
+    sceneCopy = scene;
+    field = 0;
+    sceneCopy->mRepeatTimer = field;
+    sceneCopy->mState = field;
+    sceneCopy->mNextState = sceneCopy->mState;
+    sceneCopy->mSlideY = 0x64000;
+    sceneCopy->mBlendLevel = field;
+    sceneCopy->mArrowOffsetY = 0x1e000;
+    savedChoice = &sceneCopy->mSavedChoice;
+    zero = 0;
     do {
-        v6 = 0;
+        direction = 0;
         do {
-            v1->mUnk_18[v3][v6] = v5;
-            v6++;
-        } while (v6 < 2);
-        v3++;
-    } while (v3 < 2);
-    func_020cf170(&v1->mUnk_b8);
-    *v4 = -2;
+            scene->mArrowPressed[field][direction] = zero;
+            direction++;
+        } while (direction < 2);
+        field++;
+    } while (field < 2);
+    func_020cf170(&scene->mProfile);
+    *savedChoice = -2;
     func_020ff1b4(0x15);
-    v9 = func_020ff0dc(0x15, "/birth.bnbl");
-    v10 = func_020ff0dc(0x15, "/birth.bncl");
-    v11 = func_020ff0dc(0x15, "/fs_optionBirth.nce.bncd");
-    v12 = func_020ff0dc(0x15, "/birth.bnll");
-    v13 = func_020ff0dc(0x15, "/fs_optionBirth_obj.NCLR");
-    func_0210350c(2, v9);
-    func_02103540(2, v10);
-    func_0210334c(2, v11);
-    func_021032f0(2, v13);
+    buttonRects = func_020ff0dc(0x15, "/birth.bnbl");
+    buttonLayout = func_020ff0dc(0x15, "/birth.bncl");
+    buttonImages = func_020ff0dc(0x15, "/fs_optionBirth.nce.bncd");
+    labelLayout = func_020ff0dc(0x15, "/birth.bnll");
+    buttonPalette = func_020ff0dc(0x15, "/fs_optionBirth_obj.NCLR");
+    func_0210350c(2, buttonRects);
+    func_02103540(2, buttonLayout);
+    func_0210334c(2, buttonImages);
+    func_021032f0(2, buttonPalette);
     func_020f2774();
-    v14 = 0;
-    v15 = data_021319fc;
-    v16 = data_021319f8;
-    v17 = 0;
-    v18 = 0;
-    v19 = 0;
+    boxIndex = 0;
+    boxId = gOptionBirthBoxIds;
+    labelId = gOptionBirthLabelIds;
+    zero1 = 0;
+    zero2 = 0;
+    zero3 = 0;
     do {
-        func_020f2314(v17, v11, v10, *v15, v17);
-        func_020f1d00(v18, *v15);
-        func_020f1ba4(v19, v12, *v15, *v16, func_020cbbe8(data_02159e30->mUnk_30, 0xc9, v14));
-        v15++;
-        v16++;
-        v14++;
-    } while (v14 < 2);
-    func_020f2314(0, v11, v10, 0x1e, 0);
-    func_020f2314(0, v11, v10, 0x1f, 0);
+        func_020f2314(zero1, buttonImages, buttonLayout, *boxId, zero1);
+        func_020f1d00(zero2, *boxId);
+        func_020f1ba4(zero3, labelLayout, *boxId, *labelId, func_020cbbe8(data_02159e30->mUnk_30, 0xc9, boxIndex));
+        boxId++;
+        labelId++;
+        boxIndex++;
+    } while (boxIndex < 2);
+    func_020f2314(0, buttonImages, buttonLayout, 0x1e, 0);
+    func_020f2314(0, buttonImages, buttonLayout, 0x1f, 0);
     func_020f1d00(0, 0x1e);
     func_020f1d00(0, 0x1f);
-    func_020f1ba4(0, v12, 0x1e, 2, func_020cbbe8(data_02159e30->mUnk_30, 0x2f76, 0));
-    func_020f1ba4(0, v12, 0x1f, 3, func_020cbbe8(data_02159e30->mUnk_30, 0x2f77, 0));
+    func_020f1ba4(0, labelLayout, 0x1e, 2, func_020cbbe8(data_02159e30->mUnk_30, 0x2f76, 0));
+    func_020f1ba4(0, labelLayout, 0x1f, 3, func_020cbbe8(data_02159e30->mUnk_30, 0x2f77, 0));
     data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_838 = 4;
     data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_83c = 0;
     func_020ed458(0x15, "/fs_optionBirth_bg.NCLR", "/fs_optionBirth_bg.NCGR", "/fs_optionBirth_bg.NSCR",
                   "/fs_option_bg.NSCR");
-    v20 = 0;
-    v21 = 0;
+    cellIndex = 0;
+    hidden = 0;
     do {
-        func_02102c14(2, (u16) v20, v21);
-        v20++;
-    } while (v20 < 0x20);
+        func_02102c14(2, (u16) cellIndex, hidden);
+        cellIndex++;
+    } while (cellIndex < 0x20);
     func_020f97b8();
-    func_02121430(v1);
+    DrawOptionBirthScene(scene);
     func_0208ff8c(0x33);
 }

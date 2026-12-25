@@ -77,11 +77,11 @@ struct Unk020cf000 *func_020cf000(struct Unk020ce1d4 *a0) {
     return v1;
 }
 
-void func_020cefd4(struct Unk020ce674 *a0) {
+void func_020cefd4(struct OptionSettings *a0) {
     MIi_CpuCopy16(&data_02159e38->mUnk_141c->mUnk_60, a0, 0x54);
 }
 
-void func_020cef98(struct Unk020ce674 *a0) {
+void func_020cef98(struct OptionSettings *a0) {
     struct Unk020ce118 *v1;
 
     v1 = data_02159e38->mUnk_141c;
@@ -105,7 +105,7 @@ s32 func_020cef48(void) {
 
 void func_020ceef8(s32 a0) {
     struct Unk020ce118 *v1;
-    struct Unk020ce674 *v2;
+    struct OptionSettings *v2;
 
     v1 = data_02159e38->mUnk_141c;
     v2 = &v1->mUnk_60;
@@ -121,7 +121,7 @@ void func_020ceef8(s32 a0) {
 
 void func_020ceeac(s32 a0) {
     struct Unk020ce118 *v1;
-    struct Unk020ce674 *v2;
+    struct OptionSettings *v2;
 
     v1 = data_02159e38->mUnk_141c;
     v2 = &v1->mUnk_60;
@@ -134,7 +134,7 @@ void func_020ceeac(s32 a0) {
 
 void func_020cedd4(s32 a0) {
     struct Unk020ce118 *v1;
-    struct Unk020ce674 *v2;
+    struct OptionSettings *v2;
     u64 v3;
     struct RTCDate b0;
     struct RTCTime b16;
@@ -164,7 +164,7 @@ void func_020cedd4(s32 a0) {
 s32 func_020ced34(void) {
     s32 v1;
     struct Unk020ce118 *v2;
-    struct Unk020ce674 *v3;
+    struct OptionSettings *v3;
     struct RTCDate b0;
     struct RTCTime b16;
 
@@ -249,7 +249,7 @@ static inline s32 func_020ceb98_inline(s32 a0, s32 a1) {
 
 s32 func_020ceb98(void) {
     struct Unk020ce118 *v3;
-    struct Unk020ce674 *v4;
+    struct OptionSettings *v4;
     s32 v1;
 
     v3 = data_02159e38->mUnk_141c;
@@ -264,7 +264,7 @@ s32 func_020ceb98(void) {
 
 void func_020ceb58(s32 a0) {
     struct Unk020ce118 *v1;
-    struct Unk020ce674 *v2;
+    struct OptionSettings *v2;
 
     v1 = data_02159e38->mUnk_141c;
     v2 = &v1->mUnk_60;
@@ -276,7 +276,7 @@ void func_020ceb58(s32 a0) {
 }
 
 s32 func_020ceb30(void) {
-    return data_02159e38->mUnk_141c->mUnk_60.mUnk_26 != 0;
+    return data_02159e38->mUnk_141c->mUnk_60.mShowClock != 0;
 }
 
 s32 func_020ceb08(void) {
@@ -445,7 +445,7 @@ s32 func_020ce710(void) {
 
 void func_020ce6d0(s32 a0) {
     struct Unk020ce118 *v1;
-    struct Unk020ce674 *v2;
+    struct OptionSettings *v2;
 
     v1 = data_02159e38->mUnk_141c;
     v2 = &v1->mUnk_60;

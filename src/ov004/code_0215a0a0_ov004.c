@@ -246,7 +246,7 @@ void func_ov004_02161a8c(void *a0) {
     data_ov004_0216e3c0->mUnk_339c = 0;
     data_ov004_0216e3c0->mUnk_33ac = -1;
     data_ov004_0216e3c0->mUnk_36c4->mUnk_2315 = 0;
-    func_0211ca38();
+    StartRoadProgress();
     data_ov004_0216e3c0->mUnk_33ba = 0;
     for (i = 0; i < 6; i++) {
         data_ov004_0216e3c0->mUnk_33bb[i] = 0;
@@ -280,8 +280,8 @@ void func_ov004_02161a8c(void *a0) {
         data_ov004_0216e3c0->mUnk_36c4->mUnk_2319 = 0;
     }
     NNS_GfdDoVramTransfer();
-    if (func_0211e104() != 0) {
-        func_0211cce0(func_ov004_0215e258());
+    if (IsRoadLoaded() != 0) {
+        SetupRoadArea(func_ov004_0215e258());
     }
 }
 
@@ -2242,8 +2242,8 @@ void func_ov004_0215ba94(void) {
     if (data_ov004_0216e3c0->mUnk_36c8 != -1) {
         return;
     }
-    if (func_0211e104() != 0) {
-        data_ov004_0216e3c0->mUnk_339c = func_0211ca70();
+    if (IsRoadLoaded() != 0) {
+        data_ov004_0216e3c0->mUnk_339c = UpdateRoadStepProgress();
     }
     if (data_ov004_0216e3c0->mUnk_36c4->mUnk_2264 < data_ov004_0216e3c0->mUnk_36c4->mUnk_08) {
         s32 a0 = data_ov004_0216e3c0->mUnk_36c4->mUnk_00 << 3;
@@ -2337,14 +2337,14 @@ void func_ov004_0215ba94(void) {
                         data_ov004_0216e3c0->mUnk_36c4->mUnk_2270[4] = i;
                         data_ov004_0216e3c0->mUnk_33a8 = 0;
                         data_ov004_0216e3c0->mUnk_36c4->mUnk_2315 = 1;
-                        func_0211ca50();
+                        StopRoadProgress();
                         if (GetAbsValue_inline(data_ov004_0216e3c0->mUnk_1c -
                                                data_ov004_0216e3c0->mUnk_36c4->mUnk_2268[i].mUnk_00) < 0xd &&
                             GetAbsValue_inline(data_ov004_0216e3c0->mUnk_1d -
                                                data_ov004_0216e3c0->mUnk_36c4->mUnk_2268[i].mUnk_01[0]) < 0xd) {
-                            data_ov004_0216e3c0->mUnk_33a0 = *func_0211a1f8(0, 0, 0);
+                            data_ov004_0216e3c0->mUnk_33a0 = *PickRandomItem(0, 0, 0);
                         } else {
-                            data_ov004_0216e3c0->mUnk_33a0 = *func_0211a1f8(func_02027c48(v2), 0, 0);
+                            data_ov004_0216e3c0->mUnk_33a0 = *PickRandomItem(func_02027c48(v2), 0, 0);
                         }
                         func_02028fd4(v2, 0x53, 1);
                         func_0208deb4(0, 0x96);
@@ -2364,7 +2364,7 @@ void func_ov004_0215ba94(void) {
                         data_ov004_0216e3c0->mUnk_36c4->mUnk_228d[8] = i;
                         data_ov004_0216e3c0->mUnk_33a8 = 1;
                         data_ov004_0216e3c0->mUnk_36c4->mUnk_2315 = 1;
-                        func_0211ca50();
+                        StopRoadProgress();
                         v1 = 1;
                         i = 8;
                         if (func_ov004_0215ba94_inline(2) == 0) {
@@ -2374,9 +2374,9 @@ void func_ov004_0215ba94(void) {
                                                    data_ov004_0216e3c0->mUnk_36c4->mUnk_2275[i].mUnk_00) < 0xd &&
                                 GetAbsValue_inline(data_ov004_0216e3c0->mUnk_1d -
                                                    data_ov004_0216e3c0->mUnk_36c4->mUnk_2275[i].mUnk_01[0]) < 0xd) {
-                                v9->mUnk_33a0 = *func_0211a1f8(0, 0, 2);
+                                v9->mUnk_33a0 = *PickRandomItem(0, 0, 2);
                             } else {
-                                v9->mUnk_33a0 = *func_0211a1f8(func_02027c48(v2), 0, 2);
+                                v9->mUnk_33a0 = *PickRandomItem(func_02027c48(v2), 0, 2);
                             }
                             v9->mUnk_33ac = 0x70;
                         } else {
@@ -2419,7 +2419,7 @@ void func_ov004_0215ba94(void) {
                         }
                         data_ov004_0216e3c0->mUnk_36c8 = 5;
                         data_ov004_0216e3c0->mUnk_36c4->mUnk_2315 = 1;
-                        func_0211ca50();
+                        StopRoadProgress();
                         data_ov004_0216e3c0->mUnk_36c4->mUnk_2316 = 1;
                         i = 4;
                         v1 = 1;
@@ -2433,7 +2433,7 @@ void func_ov004_0215ba94(void) {
                     func_ov004_0216ae98(v2, 2);
                     data_ov004_0216e3c0->mUnk_36c4->mUnk_22c4 = i;
                     data_ov004_0216e3c0->mUnk_36c4->mUnk_2315 = 1;
-                    func_0211ca50();
+                    StopRoadProgress();
                     v1 = 1;
                     func_0208dae8(4);
                     i = 7;
@@ -2445,7 +2445,7 @@ void func_ov004_0215ba94(void) {
                 if (data_ov004_0216e3c0->mUnk_36c4->mUnk_2264 == data_ov004_0216e3c0->mUnk_36c4->mUnk_2308[i]) {
                     func_ov004_0216ae98(v2, 3);
                     data_ov004_0216e3c0->mUnk_36c4->mUnk_2315 = 1;
-                    func_0211ca50();
+                    StopRoadProgress();
                     v1 = 1;
                     func_0208dae8(3);
                     i = 7;
@@ -2459,12 +2459,12 @@ void func_ov004_0215ba94(void) {
                 if (v6 == data_ov004_0216e3c0->mUnk_1384[i]) {
                     func_ov004_0216ae98(v2, 1);
                     data_ov004_0216e3c0->mUnk_36c4->mUnk_2315 = 1;
-                    func_0211ca50();
+                    StopRoadProgress();
                     i = 4;
                 }
             }
         }
-        func_0211cb24(func_ov004_0215e258());
+        RequestRoadArea(func_ov004_0215e258());
         data_ov004_0216e3c0->mUnk_36c4->mUnk_2264++;
     }
     data_ov004_0216e3c0->mUnk_12 = data_ov004_0216e3c0->mUnk_36c4->mUnk_02;
@@ -3041,7 +3041,7 @@ void func_ov004_0215a788(void) {
         }
     }
     data_ov004_0216e3c0->mUnk_36c4->mUnk_2315 = 0;
-    func_0211ca38();
+    StartRoadProgress();
 }
 
 s32 func_ov004_0215a770(void) {
@@ -3064,7 +3064,7 @@ void func_ov004_0215a6b4(void) {
         data_ov004_0216e3c0->mUnk_33ac = -1;
     }
     data_ov004_0216e3c0->mUnk_36c4->mUnk_2315 = 0;
-    func_0211ca38();
+    StartRoadProgress();
 }
 
 void func_ov004_0215a61c(void) {
@@ -3074,7 +3074,7 @@ void func_ov004_0215a61c(void) {
     v1->mUnk_229e[v1->mUnk_22a2] = 0;
     data_ov004_0216e3c0->mUnk_36c4->mUnk_22a2 = -1;
     data_ov004_0216e3c0->mUnk_36c4->mUnk_2315 = 0;
-    func_0211ca38();
+    StartRoadProgress();
     func_ov004_0215ab2c();
 }
 
@@ -3137,17 +3137,17 @@ void func_ov004_0215a3c4(s32 a0) {
     }
     data_ov004_0216e3c0->mUnk_36c4->mUnk_22c4 = -1;
     data_ov004_0216e3c0->mUnk_36c4->mUnk_2315 = 0;
-    func_0211ca38();
+    StartRoadProgress();
 }
 
 void func_ov004_0215a38c(void) {
     data_ov004_0216e3c0->mUnk_36c4->mUnk_2315 = 0;
-    func_0211ca38();
+    StartRoadProgress();
 }
 
 void func_ov004_0215a354(void) {
     data_ov004_0216e3c0->mUnk_36c4->mUnk_2315 = 0;
-    func_0211ca38();
+    StartRoadProgress();
 }
 
 void func_ov004_0215a2f8(void) {

@@ -37,16 +37,18 @@
 #include "code_02080ba4.h"
 #include "code_02080b4c.h"
 
-struct ItemView3d *data_0215a07c = NULL;
+// no item is waiting to be loaded
+#define ITEM_VIEW_ITEM_NONE 0xffff
+struct ItemView3d *gItemView3d = NULL;
 
-void func_0211ade8(void) {
+void SetupOptionTopSceneEnter(void) {
     if (data_02159eb4->mPrevScene != 5) {
         return;
     }
     func_02003d80(0x14);
 }
 
-void func_0211ad94(void) {
+void UpdateOptionTopSceneEnter(void) {
     if (data_02159eb4->mPrevScene == 5) {
         if (func_020039c8() != 0) {
             return;
@@ -57,10 +59,10 @@ void func_0211ad94(void) {
     func_020edc34();
 }
 
-void func_0211ad90(void) {}
+void NopSetupOptionTopSceneLeave(void) {}
 
-void func_0211ad1c(struct Unk0211ae3c *a0) {
-    if (a0->mUnk_1c90 == -1) {
+void UpdateOptionTopSceneLeave(struct Unk0211ae3c *scene) {
+    if (scene->mSavedChoice == -1) {
         if (!func_02003a34()) {
             return;
         }
@@ -70,187 +72,189 @@ void func_0211ad1c(struct Unk0211ae3c *a0) {
     data_02159eb4->mLeaveDone = 1;
 }
 
-s32 func_0211ad00(void) {
-    s32 v1;
+BOOL IsItemView3dCreated(void) {
+    s32 created;
 
-    if (data_0215a07c) {
-        v1 = 1;
+    if (gItemView3d) {
+        created = TRUE;
     } else {
-        v1 = 0;
+        created = FALSE;
     }
-    return v1;
+    return created;
 }
 
-struct ItemView3d *func_0211ac68(struct Unk0207d42cB **a0, struct Unk02159e2c *a1) {
-    struct ItemView3d *v1;
+struct ItemView3d *CreateItemView3d(struct Unk0207d42cB **heap, struct Unk02159e2c *view) {
+    struct ItemView3d *itemView;
 
-    data_0215a07c = func_020038a8(a0, 0x28);
-    data_0215a07c->mLoader = func_020c8b58(a0);
-    data_0215a07c->mLoader->mUnk_2c = func_0211a4d0;
-    data_0215a07c->mModel = 0;
-    data_0215a07c->mVisible = 1;
-    data_0215a07c->mModelId = 0xffff;
-    data_0215a07c->mLoadRequested = 0;
-    data_0215a07c->mLoading = 0;
-    v1 = data_0215a07c;
-    v1->mView3d = a1;
-    return v1;
+    gItemView3d = func_020038a8(heap, 0x28);
+    gItemView3d->mLoader = func_020c8b58(heap);
+    gItemView3d->mLoader->mUnk_2c = SetItemView3dModel;
+    gItemView3d->mModel = NULL;
+    gItemView3d->mVisible = 1;
+    gItemView3d->mModelId = ITEM_VIEW_ITEM_NONE;
+    gItemView3d->mLoadRequested = 0;
+    gItemView3d->mLoading = 0;
+    itemView = gItemView3d;
+    itemView->mView3d = view;
+    return itemView;
 }
 
-struct ItemView3d **func_0211ac34(void) {
-    func_020c8af0(data_0215a07c->mLoader);
-    data_0215a07c = 0;
-    return &data_0215a07c;
+struct ItemView3d **ReleaseItemView3d(void) {
+    func_020c8af0(gItemView3d->mLoader);
+    gItemView3d = NULL;
+    return &gItemView3d;
 }
 
-void func_0211ac18(void) {
-    func_020c8aa0(data_0215a07c->mLoader);
+void InitItemView3dVram(void) {
+    func_020c8aa0(gItemView3d->mLoader);
 }
 
-void func_0211abf8(void) {
-    struct ItemView3d *v1;
+void AddItemView3dDrawList(void) {
+    struct ItemView3d *itemView;
 
-    v1 = data_0215a07c;
-    func_020c8a88(v1->mLoader, v1->mView3d);
+    itemView = gItemView3d;
+    func_020c8a88(itemView->mLoader, itemView->mView3d);
 }
 
-void func_0211aaf8(void) {
-    struct ItemView3d *v1;
-    struct ItemView3d *v2;
-    struct ItemView3d *v3;
-    s32 v4;
-    struct ItemView3d *v5;
-    s32 v6;
+void UpdateItemView3d(void) {
+    struct ItemView3d *checkView;
+    struct ItemView3d *loadView;
+    struct ItemView3d *sizeView;
+    s32 sizeValue;
+    struct ItemView3d *distanceView;
+    s32 distanceValue;
 
-    func_020c85d0(data_0215a07c->mLoader);
-    v1 = data_0215a07c;
-    if (v1->mLoadRequested != 0) {
-        func_020c85b4(v1->mLoader);
-        v2 = data_0215a07c;
-        func_020c83b8(v2->mLoader, v2->mModelId, 1, 0x88);
-        func_020c83a0(data_0215a07c->mLoader);
-        v3 = data_0215a07c;
-        v4 = v3->mItem->mViewModelY << 0xc;
-        v3->mModelY = v4 / 10;
-        v5 = data_0215a07c;
-        v6 = v5->mItem->mViewDistance << 0xc;
-        v5->mCameraDistance = v6 / 10;
-        data_0215a07c->mLoadRequested = 0;
-        data_0215a07c->mModelId = 0xffff;
-        data_0215a07c->mLoading = 1;
+    func_020c85d0(gItemView3d->mLoader);
+    checkView = gItemView3d;
+    if (checkView->mLoadRequested != 0) {
+        func_020c85b4(checkView->mLoader);
+        loadView = gItemView3d;
+        func_020c83b8(loadView->mLoader, loadView->mModelId, 1, 0x88);
+        func_020c83a0(gItemView3d->mLoader);
+        sizeView = gItemView3d;
+        sizeValue = sizeView->mItem->mViewModelY << 0xc;
+        sizeView->mModelY = sizeValue / 10;
+        distanceView = gItemView3d;
+        distanceValue = distanceView->mItem->mViewDistance << 0xc;
+        distanceView->mCameraDistance = distanceValue / 10;
+        gItemView3d->mLoadRequested = 0;
+        gItemView3d->mModelId = ITEM_VIEW_ITEM_NONE;
+        gItemView3d->mLoading = 1;
     }
-    if (data_0215a07c->mModel == 0) {
+    if (gItemView3d->mModel == NULL) {
         return;
     }
-    func_0211a864();
+    RotateItemView3dModel();
 }
 
-void func_0211a864(void) {
-    s32 v2;
-    s32 v1;
-    MtxFx43 *v3;
-    s32 v4;
-    const s16 *v5;
-    const s16 *v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    Vec3 *v11;
-    Vec3 *v12;
-    struct ItemView3d *v13;
-    struct ModelObject *v14;
-    struct ModelObject *v15;
-    MtxFx43 b0;
-    MtxFx43 b48;
-    MtxFx43 b96;
-    Vec3 b144;
-    Vec3 b156;
-    Vec3 b168;
+// Turns the item model by the held keys, and slowly spins it unless a key turns it sideways.
+void RotateItemView3dModel(void) {
+    s32 pitch;
+    s32 heldKeys;
+    MtxFx43 *matrix;
+    s32 yaw;
+    const s16 *pitchTable;
+    const s16 *yawTable;
+    s32 rowXz;
+    s32 rowXy;
+    s32 rowYz;
+    s32 rowYy;
+    Vec3 *rowXPtr;
+    Vec3 *rowZPtr;
+    struct ItemView3d *itemView;
+    struct ModelObject *shownModel;
+    struct ModelObject *hiddenModel;
+    MtxFx43 matrixCopy;
+    MtxFx43 pitchMtx;
+    MtxFx43 yawMtx;
+    Vec3 rowX;
+    Vec3 rowY;
+    Vec3 rowZ;
 
-    v1 = gKeyState.mDown;
-    v2 = 0;
-    v3 = &data_0215a07c->mModel->mModelMtx;
-    v4 = 0x80;
-    if ((u16) (v1 & 0x40) != 0 || (u16) (v1 & 0x400) != 0) {
-        v2 = 0x200;
-    } else if ((u16) (v1 & 0x80) != 0 || (u16) (v1 & 2) != 0) {
-        v2 = -0x200;
+    heldKeys = gKeyState.mDown;
+    pitch = 0;
+    matrix = &gItemView3d->mModel->mModelMtx;
+    yaw = 0x80;
+    if ((u16) (heldKeys & 0x40) != 0 || (u16) (heldKeys & 0x400) != 0) {
+        pitch = 0x200;
+    } else if ((u16) (heldKeys & 0x80) != 0 || (u16) (heldKeys & 2) != 0) {
+        pitch = -0x200;
     }
-    if ((u16) (v1 & 0x20) != 0 || (u16) (v1 & 0x800) != 0) {
-        v4 = -0x200;
-    } else if ((u16) (v1 & 0x10) != 0 || (u16) (v1 & 1) != 0) {
-        v4 = 0x200;
+    if ((u16) (heldKeys & 0x20) != 0 || (u16) (heldKeys & 0x800) != 0) {
+        yaw = -0x200;
+    } else if ((u16) (heldKeys & 0x10) != 0 || (u16) (heldKeys & 1) != 0) {
+        yaw = 0x200;
     }
-    v5 = data_02124e64;
-    MTX_RotX43_(&b48, v5[(u16) v2 >> 4 << 1], v5[((u16) v2 >> 4 << 1) + 1]);
-    v6 = data_02124e64;
-    MTX_RotY43_(&b96, v6[(u16) v4 >> 4 << 1], v6[((u16) v4 >> 4 << 1) + 1]);
-    func_01ff810c(&b96, v3, v3);
-    b0 = *v3;
-    func_01ff810c(v3, &b48, v3);
-    if (v3->mRows[1].y < 0xc00) {
-        *v3 = b0;
+    pitchTable = data_02124e64;
+    MTX_RotX43_(&pitchMtx, pitchTable[(u16) pitch >> 4 << 1], pitchTable[((u16) pitch >> 4 << 1) + 1]);
+    yawTable = data_02124e64;
+    MTX_RotY43_(&yawMtx, yawTable[(u16) yaw >> 4 << 1], yawTable[((u16) yaw >> 4 << 1) + 1]);
+    func_01ff810c(&yawMtx, matrix, matrix);
+    matrixCopy = *matrix;
+    func_01ff810c(matrix, &pitchMtx, matrix);
+    if (matrix->mRows[1].y < 0xc00) {
+        *matrix = matrixCopy;
     }
-    v3->mRows[1].x = 0;
-    v7 = v3->mRows[0].z;
-    v8 = v3->mRows[0].y;
-    b144.x = v3->mRows[0].x;
-    b144.y = v8;
-    b144.z = v7;
-    v9 = v3->mRows[1].z;
-    v10 = v3->mRows[1].y;
-    b156.x = v3->mRows[1].x;
-    b156.y = v10;
-    b156.z = v9;
-    VEC_CrossProduct(&b144, &b156, &b168);
-    v11 = &b144;
-    func_02006a20(v11, v11);
-    v12 = &b168;
-    func_02006a20(v12, v12);
-    VEC_CrossProduct(&b168, &b144, &b156);
-    v3->mRows[0].x = b144.x;
-    v3->mRows[0].y = b144.y;
-    v3->mRows[0].z = b144.z;
-    v3->mRows[1].x = b156.x;
-    v3->mRows[1].y = b156.y;
-    v3->mRows[1].z = b156.z;
-    v3->mRows[2].x = b168.x;
-    v3->mRows[2].y = b168.y;
-    v3->mRows[2].z = b168.z;
-    v13 = data_0215a07c;
-    if (v13->mVisible != 0) {
-        v14 = v13->mModel;
-        v14->mModelFlags = v14->mModelFlags & ~1;
+    matrix->mRows[1].x = 0;
+    rowXz = matrix->mRows[0].z;
+    rowXy = matrix->mRows[0].y;
+    rowX.x = matrix->mRows[0].x;
+    rowX.y = rowXy;
+    rowX.z = rowXz;
+    rowYz = matrix->mRows[1].z;
+    rowYy = matrix->mRows[1].y;
+    rowY.x = matrix->mRows[1].x;
+    rowY.y = rowYy;
+    rowY.z = rowYz;
+    VEC_CrossProduct(&rowX, &rowY, &rowZ);
+    rowXPtr = &rowX;
+    func_02006a20(rowXPtr, rowXPtr);
+    rowZPtr = &rowZ;
+    func_02006a20(rowZPtr, rowZPtr);
+    VEC_CrossProduct(&rowZ, &rowX, &rowY);
+    matrix->mRows[0].x = rowX.x;
+    matrix->mRows[0].y = rowX.y;
+    matrix->mRows[0].z = rowX.z;
+    matrix->mRows[1].x = rowY.x;
+    matrix->mRows[1].y = rowY.y;
+    matrix->mRows[1].z = rowY.z;
+    matrix->mRows[2].x = rowZ.x;
+    matrix->mRows[2].y = rowZ.y;
+    matrix->mRows[2].z = rowZ.z;
+    itemView = gItemView3d;
+    if (itemView->mVisible != 0) {
+        shownModel = itemView->mModel;
+        shownModel->mModelFlags = shownModel->mModelFlags & ~1;
     } else {
-        v15 = v13->mModel;
-        v15->mModelFlags = v15->mModelFlags | 1;
+        hiddenModel = itemView->mModel;
+        hiddenModel->mModelFlags = hiddenModel->mModelFlags | 1;
     }
 }
 
-void func_0211a4d0(struct Unk0211a4d0V *a0, s32 a1, s32 a2) {
-    struct ItemView3d *v1;
-    struct ItemEntry *v2;
-    s32 v3;
-    struct ModelObject *v4;
-    MtxFx43 *v5;
-    struct Unk020c9e1c *v6;
-    s32 v7;
-    struct ItemView3d *v8;
-    struct ItemView3d *v9;
+// Item loader callback: poses a loaded model and drops it when unloaded.
+void SetItemView3dModel(struct ItemLoaderView *loader, s32 event, s32 slot) {
+    struct ItemView3d *itemView;
+    struct ItemEntry *entry;
+    s32 itemId;
+    struct ModelObject *model;
+    MtxFx43 *modelMtx;
+    struct Unk020c9e1c *camera;
+    s32 distance;
+    struct ItemView3d *scaleView;
+    struct ItemView3d *loadedView;
 
-    if (a1 == 0) {
-        data_0215a07c->mModel = a0->mUnk_1b0[(s16) a2].mUnk_00;
+    if (event == 0) {
+        gItemView3d->mModel = loader->mSlots[(s16) slot].mModel;
         {
-            struct Unk0211a4d0Y b0 = {{0xc36, -1543, 0x865}};
-            struct Unk0211a4d0X b12 = {{0, 0xcff, 0x954}};
-            struct Unk0211a4d0W b24 = {{-2646, -1823, 0x9ec}};
+            struct ItemViewAxisX axisX = {{0xc36, -1543, 0x865}};
+            struct ItemViewAxisY axisY = {{0, 0xcff, 0x954}};
+            struct ItemViewAxisZ axisZ = {{-2646, -1823, 0x9ec}};
 
-            v1 = data_0215a07c;
-            v2 = v1->mItem;
-            if (v2) {
-                v3 = v2->mModelId;
-                switch (v3) {
+            itemView = gItemView3d;
+            entry = itemView->mItem;
+            if (entry) {
+                itemId = entry->mModelId;
+                switch (itemId) {
                     case 2:
                     case 0xe:
                     case 0x14:
@@ -285,82 +289,82 @@ void func_0211a4d0(struct Unk0211a4d0V *a0, s32 a1, s32 a2) {
                     case 0xb1:
                     case 0xb2:
                     case 0xbe:
-                        b0.mUnk_00.mUnk_00 = 0xea8;
-                        b0.mUnk_00.mUnk_04 = -0x115;
-                        b0.mUnk_00.mUnk_08 = 0x652;
-                        b12.mUnk_00.mUnk_00 = 2;
-                        b12.mUnk_00.mUnk_04 = 0xfc5;
-                        b12.mUnk_00.mUnk_08 = 0x2af;
-                        b24.mUnk_00.mUnk_00 = 0xfffff996;
-                        b24.mUnk_00.mUnk_04 = -0x275;
-                        b24.mUnk_00.mUnk_08 = 0xe73;
+                        axisX.mVec.mX = 0xea8;
+                        axisX.mVec.mY = -0x115;
+                        axisX.mVec.mZ = 0x652;
+                        axisY.mVec.mX = 2;
+                        axisY.mVec.mY = 0xfc5;
+                        axisY.mVec.mZ = 0x2af;
+                        axisZ.mVec.mX = 0xfffff996;
+                        axisZ.mVec.mY = -0x275;
+                        axisZ.mVec.mZ = 0xe73;
                         break;
                 }
             }
-            v4 = v1->mModel;
-            v5 = &v4->mModelMtx;
-            v4->mModelMtx.mRows[0].x = b0.mUnk_00.mUnk_00;
-            v5->mRows[0].y = b0.mUnk_00.mUnk_04;
-            v5->mRows[0].z = b0.mUnk_00.mUnk_08;
-            v5->mRows[1].x = b12.mUnk_00.mUnk_00;
-            v5->mRows[1].y = b12.mUnk_00.mUnk_04;
-            v5->mRows[1].z = b12.mUnk_00.mUnk_08;
-            v5->mRows[2].x = b24.mUnk_00.mUnk_00;
-            v5->mRows[2].y = b24.mUnk_00.mUnk_04;
-            v5->mRows[2].z = b24.mUnk_00.mUnk_08;
-            v6 = func_020ca604(data_0215a07c->mView3d);
-            v7 = data_0215a07c->mCameraDistance;
-            v6->mUnk_30.x = 0;
-            v6->mUnk_30.y = 0;
-            v6->mUnk_30.z = v7;
-            v8 = data_0215a07c;
-            v8->mModel->mPos.y = v8->mModelY;
-            func_020ca750(data_0215a07c->mModel, 0x39ce);
-            func_020ca78c(data_0215a07c->mModel, 0x7fff);
-            func_020ca73c(data_0215a07c->mModel, 3);
-            v9 = data_0215a07c;
-            if (v9->mModelId == 0xffff) {
-                v9->mLoading = 0;
+            model = itemView->mModel;
+            modelMtx = &model->mModelMtx;
+            model->mModelMtx.mRows[0].x = axisX.mVec.mX;
+            modelMtx->mRows[0].y = axisX.mVec.mY;
+            modelMtx->mRows[0].z = axisX.mVec.mZ;
+            modelMtx->mRows[1].x = axisY.mVec.mX;
+            modelMtx->mRows[1].y = axisY.mVec.mY;
+            modelMtx->mRows[1].z = axisY.mVec.mZ;
+            modelMtx->mRows[2].x = axisZ.mVec.mX;
+            modelMtx->mRows[2].y = axisZ.mVec.mY;
+            modelMtx->mRows[2].z = axisZ.mVec.mZ;
+            camera = func_020ca604(gItemView3d->mView3d);
+            distance = gItemView3d->mCameraDistance;
+            camera->mUnk_30.x = 0;
+            camera->mUnk_30.y = 0;
+            camera->mUnk_30.z = distance;
+            scaleView = gItemView3d;
+            scaleView->mModel->mPos.y = scaleView->mModelY;
+            func_020ca750(gItemView3d->mModel, 0x39ce);
+            func_020ca78c(gItemView3d->mModel, 0x7fff);
+            func_020ca73c(gItemView3d->mModel, 3);
+            loadedView = gItemView3d;
+            if (loadedView->mModelId == ITEM_VIEW_ITEM_NONE) {
+                loadedView->mLoading = 0;
             } else {
-                func_020c8380(v9->mLoader);
+                func_020c8380(loadedView->mLoader);
             }
         }
     }
-    if (a1 != 2) {
+    if (event != 2) {
         return;
     }
-    data_0215a07c->mLoadRequested = 1;
-    data_0215a07c->mModel = 0;
+    gItemView3d->mLoadRequested = 1;
+    gItemView3d->mModel = NULL;
 }
 
-void func_0211a450(s32 a0, s32 a1) {
-    struct ItemView3d *v1;
-    struct ItemView3d *v2;
-    struct ItemView3d *v3;
+void RequestItemView3dItem(s32 kind, s32 number) {
+    struct ItemView3d *found;
+    struct ItemView3d *pending;
+    struct ItemView3d *shown;
 
-    data_0215a07c->mItem = func_020ff59c(a0, (s16) a1);
-    v1 = data_0215a07c;
-    v1->mModelId = v1->mItem->mModelId;
-    v2 = data_0215a07c;
-    if (v2->mLoading != 0) {
+    gItemView3d->mItem = func_020ff59c(kind, (s16) number);
+    found = gItemView3d;
+    found->mModelId = found->mItem->mModelId;
+    pending = gItemView3d;
+    if (pending->mLoading != 0) {
         return;
     }
-    v2->mLoadRequested = 1;
-    v3 = data_0215a07c;
-    if (!v3->mModel) {
+    pending->mLoadRequested = 1;
+    shown = gItemView3d;
+    if (!shown->mModel) {
         return;
     }
-    func_020c8380(v3->mLoader);
+    func_020c8380(shown->mLoader);
 }
 
-void func_0211a438(void) {
-    data_0215a07c->mVisible = 1;
+void ShowItemView3dModel(void) {
+    gItemView3d->mVisible = 1;
 }
 
-struct ItemView3d *func_0211a420(void) {
-    struct ItemView3d *v1;
+struct ItemView3d *HideItemView3dModel(void) {
+    struct ItemView3d *itemView;
 
-    v1 = data_0215a07c;
-    v1->mVisible = 0;
-    return v1;
+    itemView = gItemView3d;
+    itemView->mVisible = 0;
+    return itemView;
 }

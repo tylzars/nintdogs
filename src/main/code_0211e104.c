@@ -20,64 +20,64 @@
 #include "ov004/code_0216279c.h"
 #include "registers.h"
 
-void func_0211e1ac(struct Unk0211fa88 *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+void OwnerInfoSceneBeforeTransfer(struct Unk0211fa88 *scene) {
+    s32 state;
+    s32 rowAlpha;
+    s32 alpha;
+    s32 windowState;
 
-    SetSubBg1Offset_inline(0, -a0->mUnk_0c >> 0xc);
-    v1 = a0->mUnk_00;
-    if (v1 == 0 || v1 == 9) {
-        v3 = a0->mUnk_10 >> 0xc;
-        G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 0x12, 6, v3, 0x10 - v3);
-    } else if (v1 == 5 || v1 == 0xb || v1 == 4 || v1 == 0xa) {
-        v2 = a0->mUnk_10 >> 0xc;
-        G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 2, 4, v2, 0x10 - v2);
+    SetSubBg1Offset_inline(0, -scene->mSlideY >> 0xc);
+    state = scene->mUnk_00;
+    if (state == 0 || state == 9) {
+        alpha = scene->mUnk_10 >> 0xc;
+        G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 0x12, 6, alpha, 0x10 - alpha);
+    } else if (state == 5 || state == 0xb || state == 4 || state == 0xa) {
+        rowAlpha = scene->mUnk_10 >> 0xc;
+        G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 2, 4, rowAlpha, 0x10 - rowAlpha);
     }
-    v4 = a0->mUnk_00;
-    if (v4 != 0 && v4 != 9) {
+    windowState = scene->mUnk_00;
+    if (windowState != 0 && windowState != 9) {
         return;
     }
     reg_G2S_DB_WININ = (u32) ((reg_G2S_DB_WININ & ~0x3f) | 0x1f) | 0x20;
     reg_G2S_DB_WININ = (u32) ((reg_G2S_DB_WININ & ~0x3f00) | 0x1f00) | 0x2000;
     reg_G2S_DB_WINOUT = (u32) ((reg_G2S_DB_WINOUT & ~0x3f) | 0x1d) | 0x20;
-    SetSubWindow0Rect_inline(0x0, a0->mUnk_0c >> 0xc, 0x96, 0xc0);
-    SetSubWindow1Rect_inline(0x64, a0->mUnk_0c >> 0xc, 0x0, 0xc0);
+    SetSubWindow0Rect_inline(0x0, scene->mSlideY >> 0xc, 0x96, 0xc0);
+    SetSubWindow1Rect_inline(0x64, scene->mSlideY >> 0xc, 0x0, 0xc0);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0xe000) | 0x6000;
 }
 
-void func_0211e1a8(void) {}
+void NopOwnerInfoSceneAfterTransfer(void) {}
 
-void func_0211e1a4(void) {}
+void NopSetupOwnerInfoSceneEnter(void) {}
 
-void func_0211e178(void) {
+void UpdateOwnerInfoSceneEnter(void) {
     if (func_020039c8() == 0) {
         return;
     }
     func_020edc34();
 }
 
-void func_0211e174(void) {}
+void NopSetupOwnerInfoSceneLeave(void) {}
 
-void func_0211e158(void) {
+void UpdateOwnerInfoSceneLeave(void) {
     data_02159eb4->mLeaveDone = 1;
 }
 
-s32 func_0211e120(void) {
+BOOL IsTakeWalkActive(void) {
     if (data_02143c58 != 0x16) {
-        return 0;
+        return FALSE;
     }
     return func_ov004_021627b0();
 }
 
-s32 func_0211e104(void) {
-    s32 v1;
+BOOL IsRoadLoaded(void) {
+    s32 loaded;
 
-    if (data_0215a080) {
-        v1 = 1;
+    if (gRoad) {
+        loaded = TRUE;
     } else {
-        v1 = 0;
+        loaded = FALSE;
     }
-    return v1;
+    return loaded;
 }

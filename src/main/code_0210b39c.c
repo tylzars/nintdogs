@@ -91,7 +91,7 @@ void func_0210c79c(struct ItemObject *a0, s32 *a1) {
     a0->mRemoveCallback = func_0210c790;
     a0->mWork = func_020038a8(a1, 0xb0);
     v1 = a0->mWork;
-    v1->mUnk_00 = func_0211a1e4(0x20);
+    v1->mUnk_00 = GetItemPhysicsParams(0x20);
     snprintf(b0, 0x40, "%s:Toy_a_walk.nsbca", a0->mArcName);
     v1->mUnk_a8 = GetFileEntryByIndex(ArchiveFileGetAddress(b0), 0);
     snprintf(b0, 0x40, "%s:Toy_a_neji.nsbca", a0->mArcName);
@@ -105,7 +105,7 @@ void func_0210c79c(struct ItemObject *a0, s32 *a1) {
     v1->mUnk_a0 = (struct Unk0210c360D *) ((u8 *) a0->mModelObject.mNsbcaAnims + 0x14);
     v1->mUnk_a4 = (struct Unk0210c360D *) ((u8 *) ((struct Unk020c95fcV *) a0->mModelObject.mNsbcaAnims + 1) + 0x14);
     v1->mUnk_08 = v1->mUnk_a4->mUnk_04 << 0xc;
-    func_0211a140(0x20, a0);
+    ApplyItemPhysicsParams(0x20, a0);
 }
 
 void func_0210c790(struct ItemObject *a0) {

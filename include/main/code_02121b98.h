@@ -8,6 +8,6 @@
 struct TouchButton;
 struct Unk02121e38Z;
 
-void func_02121b98(struct Unk02121e38Z *a0);
-void func_02121e30(void);
-void func_02121e34(void);
+void UpdateDogInfoSceneMain(struct Unk02121e38Z *scene);
+void NopSetupDogInfoSceneMain(void);
+void NopUpdateDogInfoScene(void);

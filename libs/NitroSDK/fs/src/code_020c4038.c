@@ -71,8 +71,8 @@ void func_020c4abc(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     a0->mRemoveCallback = func_020c4ab0;
     a0->mWork = func_020038a8(a1, 8);
     v1 = a0->mWork;
-    v1->mUnk_00 = func_0211a1e4(0x1f);
-    func_0211a140(0x1f, a0);
+    v1->mUnk_00 = GetItemPhysicsParams(0x1f);
+    ApplyItemPhysicsParams(0x1f, a0);
     func_020ca9b8(&a0->mModelObject, a1, 1);
     snprintf(b0, 0x40, "%s:Tbird.nsbca", a0->mArcName);
     v4 = GetFileEntryByIndex(ArchiveFileGetAddress(b0), 0);
@@ -347,8 +347,8 @@ void func_020c4394(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     a0->mRemoveCallback = func_020c4234;
     a0->mWork = func_020038a8(a1, 0xc);
     v1 = a0->mWork;
-    v1->mUnk_00 = func_0211a1e4(0x1b);
-    func_0211a140(0x1b, a0);
+    v1->mUnk_00 = GetItemPhysicsParams(0x1b);
+    ApplyItemPhysicsParams(0x1b, a0);
 }
 
 void func_020c4320(struct ItemObject *a0, struct Unk0207d42cB **a1) {
@@ -360,8 +360,8 @@ void func_020c4320(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     a0->mRemoveCallback = func_020c4234;
     a0->mWork = func_020038a8(a1, 0xc);
     v1 = a0->mWork;
-    v1->mUnk_00 = func_0211a1e4(0x1c);
-    func_0211a140(0x1c, a0);
+    v1->mUnk_00 = GetItemPhysicsParams(0x1c);
+    ApplyItemPhysicsParams(0x1c, a0);
 }
 
 void func_020c42ac(struct ItemObject *a0, struct Unk0207d42cB **a1) {
@@ -373,8 +373,8 @@ void func_020c42ac(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     a0->mRemoveCallback = func_020c4234;
     a0->mWork = func_020038a8(a1, 0xc);
     v1 = a0->mWork;
-    v1->mUnk_00 = func_0211a1e4(0x1d);
-    func_0211a140(0x1d, a0);
+    v1->mUnk_00 = GetItemPhysicsParams(0x1d);
+    ApplyItemPhysicsParams(0x1d, a0);
 }
 
 void func_020c4238(struct ItemObject *a0, struct Unk0207d42cB **a1) {
@@ -386,8 +386,8 @@ void func_020c4238(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     a0->mRemoveCallback = func_020c4234;
     a0->mWork = func_020038a8(a1, 0xc);
     v1 = a0->mWork;
-    v1->mUnk_00 = func_0211a1e4(0x1e);
-    func_0211a140(0x1e, a0);
+    v1->mUnk_00 = GetItemPhysicsParams(0x1e);
+    ApplyItemPhysicsParams(0x1e, a0);
 }
 
 void func_020c4234(struct ItemObject *a0) {}

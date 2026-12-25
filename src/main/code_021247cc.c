@@ -36,8 +36,8 @@ const u8 gBestRecordsCellIds[20] = {
 void UpdateWalkItemState(struct ItemObject *item) {
     switch (item->mStatus.mState) {
         case 1:
-            item->mMotion.mPos.x = item->mMotion.mPos.x - func_0211c9e4();
-            if (item->mMotion.mPos.x >= -func_0211c9dc()) {
+            item->mMotion.mPos.x = item->mMotion.mPos.x - GetRoadScrollPerFrame();
+            if (item->mMotion.mPos.x >= -GetRoadEdgeX()) {
                 return;
             }
             func_020e0c84(data_02159e94);

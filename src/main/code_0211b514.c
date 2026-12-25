@@ -37,43 +37,43 @@
 #include "main/code_0211a140.h"
 #include "main/code_0211a420.h"
 
-void func_0211b548(struct Unk0211bed4V *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+void OptionSystemSceneBeforeTransfer(struct Unk0211bed4V *scene) {
+    s32 state;
+    s32 rowAlpha;
+    s32 alpha;
+    s32 windowState;
 
-    SetSubBg1Offset_inline(0, -a0->mUnk_0c >> 0xc);
-    v1 = a0->mUnk_00;
-    if (v1 == 0 || v1 == 7) {
-        v3 = a0->mUnk_10 >> 0xc;
-        G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 0x12, 6, v3, 0x10 - v3);
-    } else if (v1 == 1) {
-        v2 = a0->mUnk_1c >> 0xc;
-        G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 0x10, 2, v2, 0x10 - v2);
+    SetSubBg1Offset_inline(0, -scene->mSlideY >> 0xc);
+    state = scene->mState;
+    if (state == 0 || state == 7) {
+        alpha = scene->mBlendLevel >> 0xc;
+        G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 0x12, 6, alpha, 0x10 - alpha);
+    } else if (state == 1) {
+        rowAlpha = scene->mRowBlendLevel >> 0xc;
+        G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 0x10, 2, rowAlpha, 0x10 - rowAlpha);
     }
-    v4 = a0->mUnk_00;
-    if (v4 != 0 && v4 != 7) {
+    windowState = scene->mState;
+    if (windowState != 0 && windowState != 7) {
         return;
     }
     reg_G2S_DB_WININ = (u32) ((reg_G2S_DB_WININ & ~0x3f) | 0x1f) | 0x20;
     reg_G2S_DB_WININ = (u32) ((reg_G2S_DB_WININ & ~0x3f00) | 0x1f00) | 0x2000;
     reg_G2S_DB_WINOUT = (u32) ((reg_G2S_DB_WINOUT & ~0x3f) | 0x1d) | 0x20;
-    SetSubWindow0Rect_inline(0x0, a0->mUnk_0c >> 0xc, 0x96, 0xc0);
-    SetSubWindow1Rect_inline(0x64, a0->mUnk_0c >> 0xc, 0x0, 0xc0);
+    SetSubWindow0Rect_inline(0x0, scene->mSlideY >> 0xc, 0x96, 0xc0);
+    SetSubWindow1Rect_inline(0x64, scene->mSlideY >> 0xc, 0x0, 0xc0);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0xe000) | 0x6000;
 }
 
-void func_0211b544(void) {}
+void NopOptionSystemSceneAfterTransfer(void) {}
 
-void func_0211b540(void) {}
+void NopSetupOptionSystemSceneEnter(void) {}
 
-void func_0211b534(void) {
+void UpdateOptionSystemSceneEnter(void) {
     func_020edc34();
 }
 
-void func_0211b530(void) {}
+void NopSetupOptionSystemSceneLeave(void) {}
 
-void func_0211b514(void) {
+void UpdateOptionSystemSceneLeave(void) {
     data_02159eb4->mLeaveDone = 1;
 }

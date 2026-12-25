@@ -53,351 +53,355 @@
 struct SceneHandlers data_0214b3e4 = {0,
                                       'stem',
                                       'OpSy',
-                                      func_0211bed4,
-                                      func_0211bed0,
-                                      func_0211becc,
-                                      func_0211b6c8,
-                                      func_0211b548,
-                                      (s32(*)()) func_0211b544,
-                                      func_0211b540,
-                                      func_0211b534,
-                                      func_0211b530,
-                                      func_0211b514};
-const u8 data_02131868[18] = {0, 1, 4, 5, 6, 7, 2, 3, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17};
+                                      InitOptionSystemScene,
+                                      NopUpdateOptionSystemScene,
+                                      NopSetupOptionSystemSceneMain,
+                                      UpdateOptionSystemSceneMain,
+                                      OptionSystemSceneBeforeTransfer,
+                                      (s32(*)()) NopOptionSystemSceneAfterTransfer,
+                                      NopSetupOptionSystemSceneEnter,
+                                      UpdateOptionSystemSceneEnter,
+                                      NopSetupOptionSystemSceneLeave,
+                                      UpdateOptionSystemSceneLeave};
+const u8 gOptionSystemRowCellIds[18] = {0, 1, 4, 5, 6, 7, 2, 3, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17};
 const struct Unk0211b6c8T data_02131854[4] = {{{0, 1}}, {{4, 5}}, {{6, 7}}, {{2, 3}}};
 const struct Unk0211b6c8U data_0213184c[4] = {{0, 1}, {4, 5}, {6, 7}, {2, 3}};
-const u8 data_02131848[4] = {18, 19, 20, 21};
+const u8 gOptionSystemExitSlideCellIds[4] = {18, 19, 20, 21};
 const u8 data_02131844[4] = {2, 3, 2, 3};
 const u8 data_02131840[4] = {0, 1, 0, 0};
 const u8 data_0213183c[4] = {0x14, 0x15, 0, 0};
 const struct Unk0211b6c8X data_0213185c[4] = {{{12, 11, -1}}, {{13, 14, 15}}, {{17, 16, -1}}, {{10, 8, 9}}};
 const u8 data_02131838[4] = {0x12, 0x13, 0, 0};
 
-void func_0211bed4(struct Unk0211bed4V *a0) {
-    s32 v6;
-    NNSG2dBinaryFileHeader *v1;
-    void *v2;
-    void *v3;
-    void *v4;
-    NNSG2dBinaryFileHeader *v5;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    a0->mUnk_08 = 0;
-    a0->mUnk_00 = 0;
-    a0->mUnk_04 = a0->mUnk_00;
-    a0->mUnk_0c = 0x64000;
-    a0->mUnk_10 = 0;
-    a0->mUnk_14 = 0x78000;
-    a0->mUnk_18 = 0;
-    a0->mUnk_1c = 0;
-    a0->mUnk_20 = 0;
-    a0->mUnk_24 = 0x1b000;
-    a0->mUnk_28 = -2;
-    a0->mUnk_2a = -1;
-    a0->mUnk_1c94 = -2;
+void InitOptionSystemScene(struct Unk0211bed4V *scene) {
+    s32 loopIndex;
+    NNSG2dBinaryFileHeader *buttonRects;
+    void *buttonLayout;
+    void *buttonImages;
+    void *labelLayout;
+    NNSG2dBinaryFileHeader *buttonPalette;
+    s32 index;
+    s32 choice;
+    s32 unused;
+    scene->mUnk_08 = 0;
+    scene->mState = 0;
+    scene->mNextState = scene->mState;
+    scene->mSlideY = 0x64000;
+    scene->mBlendLevel = 0;
+    scene->mRowSlideX = 0x78000;
+    scene->mRowSlideY = 0;
+    scene->mRowBlendLevel = 0;
+    scene->mExitSlideX = 0;
+    scene->mExitSlideY = 0x1b000;
+    scene->mChangedRow = -2;
+    scene->mExitButtonIndex = -1;
+    scene->mSavedChoice = -2;
     func_020ff1b4(0x12);
-    v1 = func_020ff0dc(0x12, "/optionSystem.bnbl");
-    v2 = func_020ff0dc(0x12, "/optionSystem.bncl");
-    v3 = func_020ff0dc(0x12, "/optionSystem_obj.nce.bncd");
-    v4 = func_020ff0dc(0x12, "/optionSystem.bnll");
-    v5 = func_020ff0dc(0x12, "/fs_optionSystem_obj.NCLR");
-    func_0210350c(2, v1);
-    func_02103540(2, v2);
-    func_0210334c(2, v3);
-    func_021032f0(2, v5);
+    buttonRects = func_020ff0dc(0x12, "/optionSystem.bnbl");
+    buttonLayout = func_020ff0dc(0x12, "/optionSystem.bncl");
+    buttonImages = func_020ff0dc(0x12, "/optionSystem_obj.nce.bncd");
+    labelLayout = func_020ff0dc(0x12, "/optionSystem.bnll");
+    buttonPalette = func_020ff0dc(0x12, "/fs_optionSystem_obj.NCLR");
+    func_0210350c(2, buttonRects);
+    func_02103540(2, buttonLayout);
+    func_0210334c(2, buttonImages);
+    func_021032f0(2, buttonPalette);
     func_020f2774();
-    for (v6 = 0; v6 < 2; v6++) {
-        func_020f2314(0, v3, v2, data_0213183c[v6], 0);
-        func_020f1d00(0, data_0213183c[v6]);
-        func_020f1ba4(0, v4, data_0213183c[v6], data_02131840[v6], func_020cbbe8(data_02159e30->mUnk_30, 0xc9, v6));
+    for (loopIndex = 0; loopIndex < 2; loopIndex++) {
+        func_020f2314(0, buttonImages, buttonLayout, data_0213183c[loopIndex], 0);
+        func_020f1d00(0, data_0213183c[loopIndex]);
+        func_020f1ba4(0, labelLayout, data_0213183c[loopIndex], data_02131840[loopIndex],
+                      func_020cbbe8(data_02159e30->mUnk_30, 0xc9, loopIndex));
     }
     data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_838 = 4;
     data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_83c = 0;
     func_020ed458(0x12, "/fs_optionSystem_bg.NCLR", "/fs_optionSystem_bg.NCGR", "/fs_optionSystem_bg.NSCR",
                   "/fs_option_bg.NSCR");
-    for (v7 = 0; v7 < 0x12; v7++) {
-        func_02102ecc(2, data_02131868[v7], a0->mUnk_14 << 4 >> 0x10, a0->mUnk_18 << 4 >> 0x10);
+    for (index = 0; index < 0x12; index++) {
+        func_02102ecc(2, gOptionSystemRowCellIds[index], scene->mRowSlideX << 4 >> 0x10,
+                      scene->mRowSlideY << 4 >> 0x10);
     }
-    for (v6 = 0; v6 < 4; v6++) {
-        func_02102ecc(2, data_02131848[v6], a0->mUnk_20 << 4 >> 0x10, a0->mUnk_24 << 4 >> 0x10);
+    for (loopIndex = 0; loopIndex < 4; loopIndex++) {
+        func_02102ecc(2, gOptionSystemExitSlideCellIds[loopIndex], scene->mExitSlideX << 4 >> 0x10,
+                      scene->mExitSlideY << 4 >> 0x10);
     }
-    func_020cefd4(&a0->mUnk_6c);
-    a0->mUnk_c0 = a0->mUnk_6c;
-    for (v7 = 0; v7 < 4; v7++) {
-        switch (v7) {
+    func_020cefd4(&scene->mUnk_6c);
+    scene->mUnk_c0 = scene->mUnk_6c;
+    for (index = 0; index < 4; index++) {
+        switch (index) {
             case 0:
-                a0->mUnk_68[v7] = a0->mUnk_6c.mUnk_29;
+                scene->mUnk_68[index] = scene->mUnk_6c.mUnk_29;
                 break;
             case 3:
-                a0->mUnk_68[v7] = a0->mUnk_6c.mUnk_28;
+                scene->mUnk_68[index] = scene->mUnk_6c.mUnk_28;
                 break;
             case 1:
-                a0->mUnk_68[v7] = a0->mUnk_6c.mUnk_24 - 1;
+                scene->mUnk_68[index] = scene->mUnk_6c.mUnk_24 - 1;
                 break;
             case 2:
-                a0->mUnk_68[v7] = a0->mUnk_6c.mUnk_26;
+                scene->mUnk_68[index] = scene->mUnk_6c.mShowClock;
                 break;
         }
     }
     func_020f97b8();
-    for (v7 = 0; v7 < 4; v7++) {
-        for (v8 = 0; v8 < data_02131844[v7]; v8++) {
-            if (v8 == a0->mUnk_68[v7]) {
-                func_02102c14(2, (u16) data_0213185c[v7].mUnk_00[v8], 1);
+    for (index = 0; index < 4; index++) {
+        for (choice = 0; choice < data_02131844[index]; choice++) {
+            if (choice == scene->mUnk_68[index]) {
+                func_02102c14(2, (u16) data_0213185c[index].mUnk_00[choice], 1);
             } else {
-                func_02102c14(2, (u16) data_0213185c[v7].mUnk_00[v8], 0);
+                func_02102c14(2, (u16) data_0213185c[index].mUnk_00[choice], 0);
             }
         }
     }
     func_0208ff8c(0x3c);
 }
 
-void func_0211bed0(void) {}
+void NopUpdateOptionSystemScene(void) {}
 
-void func_0211becc(void) {}
+void NopSetupOptionSystemSceneMain(void) {}
 
-void func_0211b6c8(struct Unk0211bed4V *a0) {
-    s32 v1;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
+void UpdateOptionSystemSceneMain(struct Unk0211bed4V *scene) {
+    s32 touchX;
+    s32 rectId;
+    s32 row;
+    s32 stepOrCell;
+    s32 choice;
+    s32 exitIndex;
     s32 i;
-    s32 v8;
+    s32 choiceIndex;
     s32 j;
-    s32 v9;
-    s32 v10;
-    s32 v2;
+    s32 arrived;
+    s32 gone;
+    s32 touchY;
     s32 *k;
 
-    a0->mUnk_00 = a0->mUnk_04;
-    k = &a0->mUnk_1c94;
-    switch (a0->mUnk_00) {
+    scene->mState = scene->mNextState;
+    k = &scene->mSavedChoice;
+    switch (scene->mState) {
         case 0:
-            v9 = 1;
-            a0->mUnk_0c -= 0x6aaa;
-            if (a0->mUnk_0c <= 0) {
-                a0->mUnk_0c = 0;
+            arrived = 1;
+            scene->mSlideY -= 0x6aaa;
+            if (scene->mSlideY <= 0) {
+                scene->mSlideY = 0;
             } else {
-                v9 = 0;
+                arrived = 0;
             }
-            a0->mUnk_10 += 0xb60;
-            if (a0->mUnk_10 >= 0x10000) {
-                a0->mUnk_10 = 0x10000;
+            scene->mBlendLevel += 0xb60;
+            if (scene->mBlendLevel >= 0x10000) {
+                scene->mBlendLevel = 0x10000;
             } else {
-                v9 = 0;
+                arrived = 0;
             }
-            if (v9 != 0) {
-                a0->mUnk_04 = 1;
+            if (arrived != 0) {
+                scene->mNextState = 1;
             }
             break;
         case 1:
-            v9 = 1;
-            a0->mUnk_14 -= 0x8000;
-            if (a0->mUnk_14 <= 0) {
-                a0->mUnk_14 = 0;
+            arrived = 1;
+            scene->mRowSlideX -= 0x8000;
+            if (scene->mRowSlideX <= 0) {
+                scene->mRowSlideX = 0;
             } else {
-                v9 = 0;
+                arrived = 0;
             }
-            a0->mUnk_1c += 0x1111;
-            if (a0->mUnk_1c >= 0x10000) {
-                a0->mUnk_1c = 0x10000;
+            scene->mRowBlendLevel += 0x1111;
+            if (scene->mRowBlendLevel >= 0x10000) {
+                scene->mRowBlendLevel = 0x10000;
             } else {
-                v9 = 0;
+                arrived = 0;
             }
-            if (v9 != 0) {
-                a0->mUnk_04 = 2;
+            if (arrived != 0) {
+                scene->mNextState = 2;
             }
             break;
         case 2:
-            a0->mUnk_24 -= 0x3000;
-            if (a0->mUnk_24 <= 0) {
-                a0->mUnk_24 = 0;
-                a0->mUnk_04 = 3;
+            scene->mExitSlideY -= 0x3000;
+            if (scene->mExitSlideY <= 0) {
+                scene->mExitSlideY = 0;
+                scene->mNextState = 3;
             }
             break;
         case 3:
             if (data_02159eb4->mSubTouchEnabled == 0) {
                 break;
             }
-            v1 = gTouchState.mX;
-            v2 = gTouchState.mY;
-            v3 = func_021027bc(2, v1, v2);
+            touchX = gTouchState.mX;
+            touchY = gTouchState.mY;
+            rectId = func_021027bc(2, touchX, touchY);
             if ((gTouchState.mFlags & 2) == 0) {
                 break;
             }
-            v4 = -1;
+            row = -1;
             for (i = 0; i < 4; i++) {
-                if (v3 == data_0213184c[i].mUnk_00) {
-                    v4 = i;
-                    v5 = -1;
-                } else if (v3 == data_0213184c[i].mUnk_01) {
-                    v4 = i;
-                    v5 = 1;
+                if (rectId == data_0213184c[i].mUnk_00) {
+                    row = i;
+                    stepOrCell = -1;
+                } else if (rectId == data_0213184c[i].mUnk_01) {
+                    row = i;
+                    stepOrCell = 1;
                 }
             }
-            if (v4 != -1) {
-                switch (v4) {
+            if (row != -1) {
+                switch (row) {
                     case 0:
-                        v6 = a0->mUnk_6c.mUnk_29;
+                        choice = scene->mUnk_6c.mUnk_29;
                         break;
                     case 3:
-                        v6 = a0->mUnk_6c.mUnk_28;
+                        choice = scene->mUnk_6c.mUnk_28;
                         break;
                     case 1:
-                        v6 = a0->mUnk_6c.mUnk_24 - 1;
+                        choice = scene->mUnk_6c.mUnk_24 - 1;
                         break;
                     case 2:
-                        v6 = a0->mUnk_6c.mUnk_26;
+                        choice = scene->mUnk_6c.mShowClock;
                         break;
                 }
-                v6 += v5;
-                if (v6 < 0) {
-                    v6 = data_02131844[v4] - 1;
+                choice += stepOrCell;
+                if (choice < 0) {
+                    choice = data_02131844[row] - 1;
                 }
-                if (v6 >= data_02131844[v4]) {
-                    v6 = 0;
+                if (choice >= data_02131844[row]) {
+                    choice = 0;
                 }
-                switch (v4) {
+                switch (row) {
                     case 0:
-                        a0->mUnk_6c.mUnk_29 = v6;
+                        scene->mUnk_6c.mUnk_29 = choice;
                         break;
                     case 3:
-                        a0->mUnk_6c.mUnk_28 = v6;
+                        scene->mUnk_6c.mUnk_28 = choice;
                         break;
                     case 1:
-                        a0->mUnk_6c.mUnk_24 = v6 + 1;
-                        func_02096e4c(a0->mUnk_6c.mUnk_24);
+                        scene->mUnk_6c.mUnk_24 = choice + 1;
+                        func_02096e4c(scene->mUnk_6c.mUnk_24);
                         break;
                     case 2:
-                        a0->mUnk_6c.mUnk_26 = v6;
-                        if (v6 == 0) {
+                        scene->mUnk_6c.mShowClock = choice;
+                        if (choice == 0) {
                             CloseClockWindow();
                         } else {
                             OpenClockWindow();
                         }
                         break;
                 }
-                InitButton(&a0->mUnk_2c, 2, data_02131854[v4].mUnk_00[v5 + 1 >> 1], 1, 1, 2, 0, 0, 0, 0xa, 0);
-                PressButton(&a0->mUnk_2c, (s16) v1, (s16) v2);
-                a0->mUnk_28 = v4;
-                a0->mUnk_29 = v6;
-                a0->mUnk_68[a0->mUnk_28] = a0->mUnk_29;
+                InitButton(&scene->mButton, 2, data_02131854[row].mUnk_00[stepOrCell + 1 >> 1], 1, 1, 2, 0, 0, 0, 0xa,
+                           0);
+                PressButton(&scene->mButton, (s16) touchX, (s16) touchY);
+                scene->mChangedRow = row;
+                scene->mChangedChoice = choice;
+                scene->mUnk_68[scene->mChangedRow] = scene->mChangedChoice;
                 for (j = 0; j < 4; j++) {
-                    for (v8 = 0; v8 < data_02131844[j]; v8++) {
-                        if (v8 == a0->mUnk_68[j]) {
-                            func_02102c14(2, (u16) data_0213185c[j].mUnk_00[v8], 1);
+                    for (choiceIndex = 0; choiceIndex < data_02131844[j]; choiceIndex++) {
+                        if (choiceIndex == scene->mUnk_68[j]) {
+                            func_02102c14(2, (u16) data_0213185c[j].mUnk_00[choiceIndex], 1);
                         } else {
-                            func_02102c14(2, (u16) data_0213185c[j].mUnk_00[v8], 0);
+                            func_02102c14(2, (u16) data_0213185c[j].mUnk_00[choiceIndex], 0);
                         }
                     }
                 }
-                a0->mUnk_04 = 4;
+                scene->mNextState = 4;
                 func_0208ff8c(0x19);
             } else {
-                v7 = -1;
-                if (v3 == 9) {
-                    v7 = 0;
-                    func_0208ff8c(v7);
+                exitIndex = -1;
+                if (rectId == 9) {
+                    exitIndex = 0;
+                    func_0208ff8c(exitIndex);
                 }
-                if (v3 == 8) {
-                    v7 = 1;
-                    func_0208ff8c(v7);
+                if (rectId == 8) {
+                    exitIndex = 1;
+                    func_0208ff8c(exitIndex);
                 }
-                if (v7 != -1) {
-                    InitButton(&a0->mUnk_2c, 2, data_02131838[v7], 1, 4, 5, 0, 0, 0, 0xa, 0xa);
-                    PressButton(&a0->mUnk_2c, (s16) v1, (s16) v2);
-                    a0->mUnk_2a = v7;
-                    a0->mUnk_04 = 4;
+                if (exitIndex != -1) {
+                    InitButton(&scene->mButton, 2, data_02131838[exitIndex], 1, 4, 5, 0, 0, 0, 0xa, 0xa);
+                    PressButton(&scene->mButton, (s16) touchX, (s16) touchY);
+                    scene->mExitButtonIndex = exitIndex;
+                    scene->mNextState = 4;
                 }
             }
             break;
         case 4:
-            if (a0->mUnk_2a != -1) {
-                if (UpdateButton(&a0->mUnk_2c) != 0) {
-                    if (a0->mUnk_2a == 0 && a0->mUnk_c0.mUnk_28 == 0 &&
-                        (u32) ((s8) (a0->mUnk_6c.mUnk_28 - 1) & 0xff) <= 1) {
+            if (scene->mExitButtonIndex != -1) {
+                if (UpdateButton(&scene->mButton) != NULL) {
+                    if (scene->mExitButtonIndex == 0 && scene->mUnk_c0.mUnk_28 == 0 &&
+                        (u32) ((s8) (scene->mUnk_6c.mUnk_28 - 1) & 0xff) <= 1) {
                         if (func_020c8d30() != 0 && func_020c0ab8() != 0) {
-                            func_020d2c64(0xb, 0x30a2, 0, 0, 0);
-                            a0->mUnk_04 = 5;
+                            func_020d2c64(0xb, 0x30a2, NULL, NULL, NULL);
+                            scene->mNextState = 5;
                         } else {
-                            func_020d2c64(2, 0xc81, 0, 0, 0);
-                            a0->mUnk_04 = 6;
+                            func_020d2c64(2, 0xc81, NULL, NULL, NULL);
+                            scene->mNextState = 6;
                         }
                     } else {
-                        if ((a0->mUnk_2a == 0 && a0->mUnk_6c.mUnk_28 == 0) ||
-                            (a0->mUnk_2a == 1 && a0->mUnk_c0.mUnk_28 == 0)) {
+                        if ((scene->mExitButtonIndex == 0 && scene->mUnk_6c.mUnk_28 == 0) ||
+                            (scene->mExitButtonIndex == 1 && scene->mUnk_c0.mUnk_28 == 0)) {
                             func_020c0aec();
                             data_02159e10.mUnk_02 = 0;
                         }
-                        a0->mUnk_04 = 7;
+                        scene->mNextState = 7;
                         func_0208ff8c(0x3d);
                     }
                 }
-            } else if (UpdateButton(&a0->mUnk_2c) != 0) {
-                a0->mUnk_04 = 3;
+            } else if (UpdateButton(&scene->mButton) != NULL) {
+                scene->mNextState = 3;
             }
             break;
         case 5:
             if (data_02159e64->mUnk_a4 != 0) {
                 if (data_02159e64->mUnk_9a != 0) {
-                    a0->mUnk_6c.mUnk_28 = 0;
+                    scene->mUnk_6c.mUnk_28 = 0;
                 } else {
                     func_020c0b00();
                     data_02159e10.mUnk_02 = 1;
                 }
-                a0->mUnk_04 = 7;
+                scene->mNextState = 7;
                 func_0208ff8c(0x3d);
             }
             break;
         case 6:
             if (data_02159e64->mUnk_a4 != 0) {
-                a0->mUnk_04 = 7;
-                a0->mUnk_6c.mUnk_28 = 0;
+                scene->mNextState = 7;
+                scene->mUnk_6c.mUnk_28 = 0;
                 func_0208ff8c(0x3d);
             }
             break;
         case 7:
-            v10 = 1;
-            a0->mUnk_0c += 0x6aaa;
-            if (a0->mUnk_0c >= 0x64000) {
-                a0->mUnk_0c = 0x64000;
+            gone = 1;
+            scene->mSlideY += 0x6aaa;
+            if (scene->mSlideY >= 0x64000) {
+                scene->mSlideY = 0x64000;
             } else {
-                v10 = 0;
+                gone = 0;
             }
-            a0->mUnk_10 -= 0x1111;
-            if (a0->mUnk_10 <= 0) {
-                a0->mUnk_10 = 0;
+            scene->mBlendLevel -= 0x1111;
+            if (scene->mBlendLevel <= 0) {
+                scene->mBlendLevel = 0;
             } else {
-                v10 = 0;
+                gone = 0;
             }
-            a0->mUnk_18 += 0x6aaa;
-            if (a0->mUnk_18 >= 0x64000) {
-                a0->mUnk_18 = 0x64000;
+            scene->mRowSlideY += 0x6aaa;
+            if (scene->mRowSlideY >= 0x64000) {
+                scene->mRowSlideY = 0x64000;
             } else {
-                v10 = 0;
+                gone = 0;
             }
-            a0->mUnk_24 += 0x6aaa;
-            if (a0->mUnk_24 >= 0x64000) {
-                a0->mUnk_24 = 0x64000;
+            scene->mExitSlideY += 0x6aaa;
+            if (scene->mExitSlideY >= 0x64000) {
+                scene->mExitSlideY = 0x64000;
             } else {
-                v10 = 0;
+                gone = 0;
             }
-            if (v10 != 0) {
+            if (gone != 0) {
                 *k = -1;
-                if (a0->mUnk_2a == 0) {
-                    func_020cef98(&a0->mUnk_6c);
-                    if (a0->mUnk_6c.mUnk_29 == 0) {
+                if (scene->mExitButtonIndex == 0) {
+                    func_020cef98(&scene->mUnk_6c);
+                    if (scene->mUnk_6c.mUnk_29 == 0) {
                         data_02159e68->mUnk_00 &= ~1;
                     } else {
                         data_02159e68->mUnk_00 |= 1;
                         data_02159e68->mUnk_08 = 0;
                     }
                 }
-                if (a0->mUnk_2a == 1) {
-                    if (a0->mUnk_c0.mUnk_26 == 0) {
+                if (scene->mExitButtonIndex == 1) {
+                    if (scene->mUnk_c0.mShowClock == 0) {
                         CloseClockWindow();
                     } else {
                         OpenClockWindow();
@@ -407,10 +411,12 @@ void func_0211b6c8(struct Unk0211bed4V *a0) {
             }
             break;
     }
-    for (v5 = 0; v5 < 0x12; v5++) {
-        func_02102ecc(2, data_02131868[v5], a0->mUnk_14 << 4 >> 0x10, a0->mUnk_18 << 4 >> 0x10);
+    for (stepOrCell = 0; stepOrCell < 0x12; stepOrCell++) {
+        func_02102ecc(2, gOptionSystemRowCellIds[stepOrCell], scene->mRowSlideX << 4 >> 0x10,
+                      scene->mRowSlideY << 4 >> 0x10);
     }
     for (i = 0; i < 4; i++) {
-        func_02102ecc(2, data_02131848[i], a0->mUnk_20 << 4 >> 0x10, a0->mUnk_24 << 4 >> 0x10);
+        func_02102ecc(2, gOptionSystemExitSlideCellIds[i], scene->mExitSlideX << 4 >> 0x10,
+                      scene->mExitSlideY << 4 >> 0x10);
     }
 }

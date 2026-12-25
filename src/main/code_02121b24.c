@@ -47,24 +47,24 @@
 #include "main/code_0211fe38.h"
 #include "main/code_02120804.h"
 
-void func_02121b94(void) {}
+void NopDogInfoSceneBeforeTransfer(void) {}
 
-void func_02121b90(void) {}
+void NopDogInfoSceneAfterTransfer(void) {}
 
-void func_02121b70(void) {
+void SetupDogInfoSceneEnter(void) {
     func_02003d80(0x14);
     func_020f9874();
 }
 
-void func_02121b44(void) {
+void UpdateDogInfoSceneEnter(void) {
     if (func_020039c8() == 0) {
         return;
     }
     func_020edc34();
 }
 
-void func_02121b40(void) {}
+void NopSetupDogInfoSceneLeave(void) {}
 
-void func_02121b24(void) {
+void UpdateDogInfoSceneLeave(void) {
     data_02159eb4->mLeaveDone = 1;
 }

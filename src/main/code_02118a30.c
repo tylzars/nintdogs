@@ -715,7 +715,7 @@ void func_02119ad4(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     a0->mRemoveCallback = func_0211a134;
     a0->mWork = func_020038a8(a1, 4);
     func_02118ff4_inline(a0)->mUnk_00 = data_0214a5ec;
-    func_0211a140(5, a0);
+    ApplyItemPhysicsParams(5, a0);
 }
 
 void func_02119a60(struct ItemObject *a0, struct Unk0207d42cB **a1) {
@@ -725,7 +725,7 @@ void func_02119a60(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     a0->mRemoveCallback = func_0211a134;
     a0->mWork = func_020038a8(a1, 4);
     func_02118ff4_inline(a0)->mUnk_00 = data_0214a658;
-    func_0211a140(6, a0);
+    ApplyItemPhysicsParams(6, a0);
 }
 
 void func_021199ec(struct ItemObject *a0, struct Unk0207d42cB **a1) {
@@ -735,7 +735,7 @@ void func_021199ec(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     a0->mRemoveCallback = func_0211a134;
     a0->mWork = func_020038a8(a1, 4);
     func_02118ff4_inline(a0)->mUnk_00 = data_0214a6c4;
-    func_0211a140(7, a0);
+    ApplyItemPhysicsParams(7, a0);
 }
 
 void func_02119978(struct ItemObject *a0, struct Unk0207d42cB **a1) {
@@ -745,7 +745,7 @@ void func_02119978(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     a0->mRemoveCallback = func_0211a134;
     a0->mWork = func_020038a8(a1, 4);
     func_02118ff4_inline(a0)->mUnk_00 = data_0214a730;
-    func_0211a140(8, a0);
+    ApplyItemPhysicsParams(8, a0);
 }
 
 void func_02119904(struct ItemObject *a0, struct Unk0207d42cB **a1) {
@@ -755,7 +755,7 @@ void func_02119904(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     a0->mRemoveCallback = func_0211a134;
     a0->mWork = func_020038a8(a1, 4);
     func_02118ff4_inline(a0)->mUnk_00 = data_0214a3d0;
-    func_0211a140(0, a0);
+    ApplyItemPhysicsParams(0, a0);
 }
 
 void func_02119890(struct ItemObject *a0, struct Unk0207d42cB **a1) {
@@ -765,7 +765,7 @@ void func_02119890(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     a0->mRemoveCallback = func_0211a134;
     a0->mWork = func_020038a8(a1, 4);
     func_02118ff4_inline(a0)->mUnk_00 = data_0214a43c;
-    func_0211a140(1, a0);
+    ApplyItemPhysicsParams(1, a0);
 }
 
 void func_0211981c(struct ItemObject *a0, struct Unk0207d42cB **a1) {
@@ -775,7 +775,7 @@ void func_0211981c(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     a0->mRemoveCallback = func_0211a134;
     a0->mWork = func_020038a8(a1, 4);
     func_02118ff4_inline(a0)->mUnk_00 = data_0214a4a8;
-    func_0211a140(2, a0);
+    ApplyItemPhysicsParams(2, a0);
 }
 
 void func_021197a8(struct ItemObject *a0, struct Unk0207d42cB **a1) {
@@ -785,7 +785,7 @@ void func_021197a8(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     a0->mRemoveCallback = func_0211a134;
     a0->mWork = func_020038a8(a1, 4);
     func_02118ff4_inline(a0)->mUnk_00 = data_0214a514;
-    func_0211a140(3, a0);
+    ApplyItemPhysicsParams(3, a0);
 }
 
 void func_02119734(struct ItemObject *a0, struct Unk0207d42cB **a1) {
@@ -795,7 +795,7 @@ void func_02119734(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     a0->mRemoveCallback = func_0211a134;
     a0->mWork = func_020038a8(a1, 4);
     func_02118ff4_inline(a0)->mUnk_00 = data_0214a580;
-    func_0211a140(4, a0);
+    ApplyItemPhysicsParams(4, a0);
 }
 
 void func_021196c0(struct ItemObject *a0, struct Unk0207d42cB **a1) {
@@ -805,7 +805,7 @@ void func_021196c0(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     a0->mRemoveCallback = func_0211a134;
     a0->mWork = func_020038a8(a1, 4);
     func_02118ff4_inline(a0)->mUnk_00 = data_0214a79c;
-    func_0211a140(9, a0);
+    ApplyItemPhysicsParams(9, a0);
 }
 
 void func_0211964c(struct ItemObject *a0, struct Unk0207d42cB **a1) {
@@ -815,7 +815,7 @@ void func_0211964c(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     a0->mRemoveCallback = func_0211a134;
     a0->mWork = func_020038a8(a1, 4);
     func_02118ff4_inline(a0)->mUnk_00 = data_0214a808;
-    func_0211a140(0xa, a0);
+    ApplyItemPhysicsParams(0xa, a0);
 }
 
 void func_021195d8(struct ItemObject *a0, struct Unk0207d42cB **a1) {
@@ -825,7 +825,7 @@ void func_021195d8(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     a0->mRemoveCallback = func_0211a134;
     a0->mWork = func_020038a8(a1, 4);
     func_02118ff4_inline(a0)->mUnk_00 = data_0214a874;
-    func_0211a140(0xb, a0);
+    ApplyItemPhysicsParams(0xb, a0);
 }
 
 void func_02119564(struct ItemObject *a0, struct Unk0207d42cB **a1) {
@@ -835,7 +835,7 @@ void func_02119564(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     a0->mRemoveCallback = func_0211a134;
     a0->mWork = func_020038a8(a1, 4);
     func_02118ff4_inline(a0)->mUnk_00 = data_0214a8e0;
-    func_0211a140(0xc, a0);
+    ApplyItemPhysicsParams(0xc, a0);
 }
 
 void func_021194f0(struct ItemObject *a0, struct Unk0207d42cB **a1) {
@@ -845,7 +845,7 @@ void func_021194f0(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     a0->mRemoveCallback = func_0211a134;
     a0->mWork = func_020038a8(a1, 4);
     func_02118ff4_inline(a0)->mUnk_00 = data_0214a94c;
-    func_0211a140(0xd, a0);
+    ApplyItemPhysicsParams(0xd, a0);
 }
 
 void func_0211947c(struct ItemObject *a0, struct Unk0207d42cB **a1) {
@@ -855,7 +855,7 @@ void func_0211947c(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     a0->mRemoveCallback = func_0211a134;
     a0->mWork = func_020038a8(a1, 4);
     func_02118ff4_inline(a0)->mUnk_00 = data_0214a9b8;
-    func_0211a140(0xe, a0);
+    ApplyItemPhysicsParams(0xe, a0);
 }
 
 void func_02119408(struct ItemObject *a0, struct Unk0207d42cB **a1) {
@@ -865,7 +865,7 @@ void func_02119408(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     a0->mRemoveCallback = func_0211a134;
     a0->mWork = func_020038a8(a1, 4);
     func_02118ff4_inline(a0)->mUnk_00 = data_0214aa24;
-    func_0211a140(0xf, a0);
+    ApplyItemPhysicsParams(0xf, a0);
 }
 
 void func_02119394(struct ItemObject *a0, struct Unk0207d42cB **a1) {
@@ -875,7 +875,7 @@ void func_02119394(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     a0->mRemoveCallback = func_0211a134;
     a0->mWork = func_020038a8(a1, 4);
     func_02118ff4_inline(a0)->mUnk_00 = data_0214aa90;
-    func_0211a140(0x10, a0);
+    ApplyItemPhysicsParams(0x10, a0);
 }
 
 void func_02119320(struct ItemObject *a0, struct Unk0207d42cB **a1) {
@@ -885,7 +885,7 @@ void func_02119320(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     a0->mRemoveCallback = func_0211a134;
     a0->mWork = func_020038a8(a1, 4);
     func_02118ff4_inline(a0)->mUnk_00 = data_0214aafc;
-    func_0211a140(0x11, a0);
+    ApplyItemPhysicsParams(0x11, a0);
 }
 
 void func_021192ac(struct ItemObject *a0, struct Unk0207d42cB **a1) {
@@ -895,7 +895,7 @@ void func_021192ac(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     a0->mRemoveCallback = func_0211a134;
     a0->mWork = func_020038a8(a1, 4);
     func_02118ff4_inline(a0)->mUnk_00 = data_0214ab68;
-    func_0211a140(0x12, a0);
+    ApplyItemPhysicsParams(0x12, a0);
 }
 
 void func_02119238(struct ItemObject *a0, struct Unk0207d42cB **a1) {
@@ -905,7 +905,7 @@ void func_02119238(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     a0->mRemoveCallback = func_0211a134;
     a0->mWork = func_020038a8(a1, 4);
     func_02118ff4_inline(a0)->mUnk_00 = data_0214abd4;
-    func_0211a140(0x13, a0);
+    ApplyItemPhysicsParams(0x13, a0);
 }
 
 void func_021191c4(struct ItemObject *a0, struct Unk0207d42cB **a1) {
@@ -915,7 +915,7 @@ void func_021191c4(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     a0->mRemoveCallback = func_0211a134;
     a0->mWork = func_020038a8(a1, 4);
     func_02118ff4_inline(a0)->mUnk_00 = data_0214ac40;
-    func_0211a140(0x14, a0);
+    ApplyItemPhysicsParams(0x14, a0);
 }
 
 void func_02119150(struct ItemObject *a0, struct Unk0207d42cB **a1) {
@@ -925,7 +925,7 @@ void func_02119150(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     a0->mRemoveCallback = func_0211a134;
     a0->mWork = func_020038a8(a1, 4);
     func_02118ff4_inline(a0)->mUnk_00 = data_0214acac;
-    func_0211a140(0x15, a0);
+    ApplyItemPhysicsParams(0x15, a0);
 }
 
 void func_021190dc(struct ItemObject *a0, struct Unk0207d42cB **a1) {
@@ -935,7 +935,7 @@ void func_021190dc(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     a0->mRemoveCallback = func_0211a134;
     a0->mWork = func_020038a8(a1, 4);
     func_02118ff4_inline(a0)->mUnk_00 = data_0214ad18;
-    func_0211a140(0x16, a0);
+    ApplyItemPhysicsParams(0x16, a0);
 }
 
 void func_02119068(struct ItemObject *a0, struct Unk0207d42cB **a1) {
@@ -945,7 +945,7 @@ void func_02119068(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     a0->mRemoveCallback = func_0211a134;
     a0->mWork = func_020038a8(a1, 4);
     func_02118ff4_inline(a0)->mUnk_00 = data_0214ad84;
-    func_0211a140(0x17, a0);
+    ApplyItemPhysicsParams(0x17, a0);
 }
 
 void func_02118ff4(struct ItemObject *a0, struct Unk0207d42cB **a1) {
@@ -955,7 +955,7 @@ void func_02118ff4(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     a0->mRemoveCallback = func_0211a134;
     a0->mWork = func_020038a8(a1, 4);
     func_02118ff4_inline(a0)->mUnk_00 = data_0214adf0;
-    func_0211a140(0x18, a0);
+    ApplyItemPhysicsParams(0x18, a0);
 }
 
 void func_02118ecc(void *a0, s32 *a1, s32 a2, s32 a3, s32 a4) {
@@ -993,8 +993,8 @@ void func_02118ecc(void *a0, s32 *a1, s32 a2, s32 a3, s32 a4) {
     }
     v8 = v1;
     v2->mUnk_1e4 = &data_0214a388[a4];
-    v2->mUnk_00 = func_0211a1e4(v8);
-    func_0211a140(v1, a0);
+    v2->mUnk_00 = GetItemPhysicsParams(v8);
+    ApplyItemPhysicsParams(v1, a0);
     v9->mModelObject.mModelFlags |= 0x10;
 }
 

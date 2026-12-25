@@ -36,103 +36,105 @@
 #include "main/data_02131ad8.h"
 #include "main/data_02131b24.h"
 
-const struct Unk02131814 data_02131814[4] = {{0x32, 0x14, 5}, {0x23, 0x14, 5}, {0x14, 0x14, 5}, {0, 0, 0}};
+const struct ItemTierWeights gPickItemTierWeights[4] = {{0x32, 0x14, 5}, {0x23, 0x14, 5}, {0x14, 0x14, 5}, {0, 0, 0}};
 
-static inline u16 func_0211a1f8_inline(u32 a0, s32 a1) {
-    return (u32) (a1 * (u16) (a0 * 0x10dcd + 1)) >> 0x10;
+static inline u16 ScaleRandomTick(u32 seed, s32 range) {
+    return (u32) (range * (u16) (seed * 0x10dcd + 1)) >> 0x10;
 }
 
-const struct ItemPickEntry *func_0211a1f8(s32 a0, s32 a1, s32 a2) {
-    s32 v1;
-    s32 v2;
-    u16 v5;
-    s32 v6;
-    s32 v3;
-    s32 v8;
-    s32 v9;
+// Picks an item at random, weighted by the tier of each table entry.
+const struct ItemPickEntry *PickRandomItem(s32 statValue, s32 useFirstColumns, s32 source) {
+    s32 tick;
+    s32 weightSum;
+    u16 roll;
+    s32 index;
+    s32 column;
+    s32 tier;
+    s32 kind;
 
-    v1 = OS_GetTick();
-    v2 = 0;
-    if (a1 != 0) {
-        if (a0 < 0x12c) {
-            v3 = 0;
+    tick = OS_GetTick();
+    weightSum = 0;
+    if (useFirstColumns != 0) {
+        if (statValue < 0x12c) {
+            column = 0;
         }
-        if (a0 >= 0x12c && a0 < 0x1388) {
-            v3 = 1;
+        if (statValue >= 0x12c && statValue < 0x1388) {
+            column = 1;
         }
-        if (a0 >= 0x1388) {
-            v3 = 2;
+        if (statValue >= 0x1388) {
+            column = 2;
         }
     } else {
-        if (a0 < 0x12c) {
-            v3 = 3;
+        if (statValue < 0x12c) {
+            column = 3;
         }
-        if (a0 >= 0x12c && a0 < 0x1388) {
-            v3 = 4;
+        if (statValue >= 0x12c && statValue < 0x1388) {
+            column = 4;
         }
-        if (a0 >= 0x1388) {
-            v3 = 5;
+        if (statValue >= 0x1388) {
+            column = 5;
         }
     }
-    v5 = func_0211a1f8_inline(v1, gItemPickTotals[a2].mUnk_00[v3]);
-    for (v6 = 0; v6 < gItemPickCount.mUnk_00; v6++) {
-        v8 = gItemPickEntries[v6].mTiers[v3];
-        switch (v8) {
+    roll = ScaleRandomTick(tick, gItemPickTotals[source].mTotalWeights[column]);
+    for (index = 0; index < gItemPickCount.mCount; index++) {
+        tier = gItemPickEntries[index].mTiers[column];
+        switch (tier) {
             case 0:
-                v2 += data_02131814[a2].mUnk_00;
+                weightSum += gPickItemTierWeights[source].mTier0Weight;
                 break;
             case 1:
-                v2 += data_02131814[a2].mUnk_01;
+                weightSum += gPickItemTierWeights[source].mTier1Weight;
                 break;
             case 2:
-                v2 += data_02131814[a2].mUnk_02;
+                weightSum += gPickItemTierWeights[source].mTier2Weight;
                 break;
             case 9:
-                v2 += data_02131814[a2].mUnk_00;
+                weightSum += gPickItemTierWeights[source].mTier0Weight;
                 break;
             case 0xa:
-                v2 += data_02131814[a2].mUnk_01;
+                weightSum += gPickItemTierWeights[source].mTier1Weight;
                 break;
             case 0xb:
-                v2 += data_02131814[a2].mUnk_02;
+                weightSum += gPickItemTierWeights[source].mTier2Weight;
                 break;
         }
-        if (v5 < v2) {
-            v9 = gItemPickEntries[v6].mKind;
-            if (((v9 == 0 && gItemPickEntries[v6].mId == 0x1c) || (v9 == 1 && gItemPickEntries[v6].mId == 0x34) ||
-                 (v9 == 1 && gItemPickEntries[v6].mId == 0x35)) &&
+        if (roll < weightSum) {
+            kind = gItemPickEntries[index].mKind;
+            if (((kind == 0 && gItemPickEntries[index].mId == 0x1c) ||
+                 (kind == 1 && gItemPickEntries[index].mId == 0x34) ||
+                 (kind == 1 && gItemPickEntries[index].mId == 0x35)) &&
                 func_020ce8c4() < 0x4e20) {
                 return gItemPickEntries;
             }
-            return &gItemPickEntries[v6];
+            return &gItemPickEntries[index];
         }
     }
-    return 0;
+    return NULL;
 }
 
-struct Unk0214a3d0 *func_0211a1e4(s32 a0) {
-    return &data_0214a3d0[a0];
+struct Unk0214a3d0 *GetItemPhysicsParams(s32 tableIndex) {
+    return &data_0214a3d0[tableIndex];
 }
 
-void func_0211a140(s32 a0, struct ItemObject *a1) {
-    struct Unk0214a3d0 *v1;
-    s16 v2;
-    s32 v4;
+void ApplyItemPhysicsParams(s32 tableIndex, struct ItemObject *item) {
+    struct Unk0214a3d0 *params;
+    s16 index;
+    s32 value;
 
-    v1 = &data_0214a3d0[a0];
-    a1->mRadius = v1->mUnk_1c;
-    a1->mHalfExtents = v1->mUnk_20;
-    a1->mHitRadius = v1->mUnk_1c;
-    v2 = 0;
-    a1->mGripLength = v1->mUnk_2c;
-    a1->mGripThickness = v1->mUnk_14;
-    a1->mStatus.mShadowScale = v1->mUnk_18;
-    a1->mUprightAxis = v1->mUnk_60;
-    a1->mGripOffsetKind = v1->mUnk_64;
-    a1->mHoldKind = v1->mUnk_68;
+    params = &data_0214a3d0[tableIndex];
+    item->mRadius = params->mUnk_1c;
+    item->mHalfExtents = params->mUnk_20;
+    item->mHitRadius = params->mUnk_1c;
+    index = 0;
+    item->mGripLength = params->mUnk_2c;
+    item->mGripThickness = params->mUnk_14;
+    item->mStatus.mShadowScale = params->mUnk_18;
+    item->mUprightAxis = params->mUnk_60;
+    item->mGripOffsetKind = params->mUnk_64;
+    item->mHoldKind = params->mUnk_68;
     do {
-        v4 = v1->mUnk_30[v2];
-        a1->mFaceWeights[v2] = v4;
-        v2++;
-    } while (v2 < 6);
+        value = params->mUnk_30[index];
+        item->mFaceWeights[index] = value;
+        index++;
+    } while (index < 6);
 }

@@ -70,13 +70,13 @@ s32 func_020d6654(void) {
         func_020edc68();
     }
     func_020e2df4();
-    if (func_0211e120() != 0) {
+    if (IsTakeWalkActive() != 0) {
         func_ov004_0215b964();
         func_ov004_0215ad34();
     }
-    v5 = func_0211e104();
+    v5 = IsRoadLoaded();
     if (v5 != 0) {
-        func_0211ceec();
+        UpdateRoad();
     }
     func_02042324();
     func_020a644c();

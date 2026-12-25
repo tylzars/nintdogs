@@ -11,7 +11,7 @@ struct Unk020c8d14;
 struct Unk020cdee8;
 struct Unk020ce118;
 struct Unk020ce1d4;
-struct Unk020ce674;
+struct OptionSettings;
 struct Unk020cf098;
 struct Unk02131554;
 struct Unk02154228;

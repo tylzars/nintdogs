@@ -80,7 +80,7 @@ void func_020d65a0(void) {
     if (v3 != 0) {
         v3(&data_0214d758);
     }
-    if (func_0211e120() != 0) {
+    if (IsTakeWalkActive() != 0) {
         func_ov004_0215ac8c();
     }
     func_020a63dc();
@@ -117,7 +117,7 @@ s32 func_020d63d4(void *a0) {
         if (v4 != 0) {
             v4(&data_0214d758);
         }
-        if (func_0211e120() != 0) {
+        if (IsTakeWalkActive() != 0) {
             func_ov004_0215ac8c();
         }
         func_020a63dc();

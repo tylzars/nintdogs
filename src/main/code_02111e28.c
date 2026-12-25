@@ -36,7 +36,7 @@ void func_02111e28(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     a0->mRemoveCallback = func_02111da8;
     a0->mWork = func_020038a8(a1, 4);
     v1 = a0->mWork;
-    v1->mUnk_00 = func_0211a1e4(0x19);
-    func_0211a140(0x19, a0);
+    v1->mUnk_00 = GetItemPhysicsParams(0x19);
+    ApplyItemPhysicsParams(0x19, a0);
     a0->mStatus.mReactionOverride = 2;
 }

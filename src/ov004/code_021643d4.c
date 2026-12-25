@@ -1371,8 +1371,8 @@ s32 func_ov004_02167b88(struct DogObject *a0, s32 a1, s32 a2) {
     a0->mUnk_3f0[0].x = a0->mUnk_3f0[0].x - a0->mUnk_484;
     a0->mUnk_3f0[1].x = a0->mUnk_3f0[1].x - a0->mUnk_484;
     a0->mUnk_488 = a0->mUnk_488 + 1;
-    if (func_0211e104() != 0) {
-        func_0211cac0(a0->mUnk_484);
+    if (IsRoadLoaded() != 0) {
+        SetRoadScrollSpeed(a0->mUnk_484);
     }
     func_ov004_02168094(a0);
     v1 = func_ov004_0216786c_inline(a0, a1);
@@ -1440,8 +1440,8 @@ void func_ov004_0216786c(struct DogObject *a0, s32 a1, s32 a2, s32 a3) {
     a0->mUnk_3f0[0].x = a0->mUnk_3f0[0].x - a0->mUnk_484;
     a0->mUnk_3f0[1].x = a0->mUnk_3f0[1].x - a0->mUnk_484;
     a0->mUnk_488 = a0->mUnk_488 + 1;
-    if (func_0211e104() != 0) {
-        func_0211cac0(a0->mUnk_484);
+    if (IsRoadLoaded() != 0) {
+        SetRoadScrollSpeed(a0->mUnk_484);
     }
     v1 = func_ov004_0216786c_inline(a0, a1);
     if (v1 != 0) {
@@ -1515,8 +1515,8 @@ s32 func_ov004_02167384(struct DogObject *a0, s32 a1) {
     a0->mUnk_3f0[0].x = a0->mUnk_3f0[0].x - a0->mUnk_484;
     a0->mUnk_3f0[1].x = a0->mUnk_3f0[1].x - a0->mUnk_484;
     a0->mUnk_488 = a0->mUnk_488 + 1;
-    if (func_0211e104() != 0) {
-        func_0211cac0(a0->mUnk_484);
+    if (IsRoadLoaded() != 0) {
+        SetRoadScrollSpeed(a0->mUnk_484);
     }
     func_0203910c(a0);
     a0->mLookTargetPos = a0->mMoveTargetPos;
@@ -1617,8 +1617,8 @@ void func_ov004_02167120(struct DogObject *a0) {
     a0->mUnk_3f0[0].x = a0->mUnk_3f0[0].x - a0->mUnk_484;
     a0->mUnk_3f0[1].x = a0->mUnk_3f0[1].x - a0->mUnk_484;
     a0->mUnk_488 = a0->mUnk_488 + 1;
-    if (func_0211e104() != 0) {
-        func_0211cac0(a0->mUnk_484);
+    if (IsRoadLoaded() != 0) {
+        SetRoadScrollSpeed(a0->mUnk_484);
     }
     a0->mMoveTargetPos = a0->mPos;
     a0->mMoveTargetPos.x = a0->mMoveTargetPos.x + 0x64000;
@@ -1646,8 +1646,8 @@ void func_ov004_02166fe8(struct DogObject *a0) {
     a0->mUnk_3f0[0].x = a0->mUnk_3f0[0].x - a0->mUnk_484;
     a0->mUnk_3f0[1].x = a0->mUnk_3f0[1].x - a0->mUnk_484;
     a0->mUnk_488 = a0->mUnk_488 + 1;
-    if (func_0211e104() != 0) {
-        func_0211cac0(a0->mUnk_484);
+    if (IsRoadLoaded() != 0) {
+        SetRoadScrollSpeed(a0->mUnk_484);
     }
     a0->mMoveTargetPos = a0->mPos;
     a0->mMoveTargetPos.x = a0->mMoveTargetPos.x + 0x64000;
@@ -1675,8 +1675,8 @@ void func_ov004_02166eb0(struct DogObject *a0) {
     a0->mUnk_3f0[0].x = a0->mUnk_3f0[0].x - a0->mUnk_484;
     a0->mUnk_3f0[1].x = a0->mUnk_3f0[1].x - a0->mUnk_484;
     a0->mUnk_488 = a0->mUnk_488 + 1;
-    if (func_0211e104() != 0) {
-        func_0211cac0(a0->mUnk_484);
+    if (IsRoadLoaded() != 0) {
+        SetRoadScrollSpeed(a0->mUnk_484);
     }
     a0->mMoveTargetPos = a0->mPos;
     a0->mMoveTargetPos.x = a0->mMoveTargetPos.x + 0x64000;
@@ -1704,8 +1704,8 @@ void func_ov004_02166d78(struct DogObject *a0) {
     a0->mUnk_3f0[0].x = a0->mUnk_3f0[0].x - a0->mUnk_484;
     a0->mUnk_3f0[1].x = a0->mUnk_3f0[1].x - a0->mUnk_484;
     a0->mUnk_488 = a0->mUnk_488 + 1;
-    if (func_0211e104() != 0) {
-        func_0211cac0(a0->mUnk_484);
+    if (IsRoadLoaded() != 0) {
+        SetRoadScrollSpeed(a0->mUnk_484);
     }
     a0->mMoveTargetPos = a0->mPos;
     a0->mMoveTargetPos.x = a0->mMoveTargetPos.x + 0x64000;
@@ -1776,8 +1776,8 @@ void func_ov004_021666dc(struct DogObject *a0) {
     a0->mUnk_3f0[0].x = a0->mUnk_3f0[0].x - a0->mUnk_484;
     a0->mUnk_3f0[1].x = a0->mUnk_3f0[1].x - a0->mUnk_484;
     a0->mUnk_488 = a0->mUnk_488 + 1;
-    if (func_0211e104() != 0) {
-        func_0211cac0(a0->mUnk_484);
+    if (IsRoadLoaded() != 0) {
+        SetRoadScrollSpeed(a0->mUnk_484);
     }
     if (v3) {
         v4 = v3->mRadius;
@@ -1843,8 +1843,8 @@ void func_ov004_021663b0(struct DogObject *a0) {
     a0->mUnk_3f0[0].x = a0->mUnk_3f0[0].x - a0->mUnk_484;
     a0->mUnk_3f0[1].x = a0->mUnk_3f0[1].x - a0->mUnk_484;
     a0->mUnk_488 = a0->mUnk_488 + 1;
-    if (func_0211e104() != 0) {
-        func_0211cac0(a0->mUnk_484);
+    if (IsRoadLoaded() != 0) {
+        SetRoadScrollSpeed(a0->mUnk_484);
     }
     if (v3) {
         v4 = &a0->mMoveTargetPos;
@@ -1910,8 +1910,8 @@ void func_ov004_02166090(struct DogObject *a0) {
     a0->mUnk_3f0[0].x = a0->mUnk_3f0[0].x - a0->mUnk_484;
     a0->mUnk_3f0[1].x = a0->mUnk_3f0[1].x - a0->mUnk_484;
     a0->mUnk_488 = a0->mUnk_488 + 1;
-    if (func_0211e104() != 0) {
-        func_0211cac0(a0->mUnk_484);
+    if (IsRoadLoaded() != 0) {
+        SetRoadScrollSpeed(a0->mUnk_484);
     }
     if (v3) {
         v4 = &a0->mMoveTargetPos;
@@ -1977,8 +1977,8 @@ void func_ov004_02165d10(struct DogObject *a0, s32 a1) {
     a0->mUnk_3f0[0].x = a0->mUnk_3f0[0].x - a0->mUnk_484;
     a0->mUnk_3f0[1].x = a0->mUnk_3f0[1].x - a0->mUnk_484;
     a0->mUnk_488 = a0->mUnk_488 + 1;
-    if (func_0211e104() != 0) {
-        func_0211cac0(a0->mUnk_484);
+    if (IsRoadLoaded() != 0) {
+        SetRoadScrollSpeed(a0->mUnk_484);
     }
     if (v3) {
         v4 = &a0->mMoveTargetPos;
@@ -2081,8 +2081,8 @@ void func_ov004_02165840(struct DogObject *a0) {
     a0->mUnk_3f0[0].x = a0->mUnk_3f0[0].x - a0->mUnk_484;
     a0->mUnk_3f0[1].x = a0->mUnk_3f0[1].x - a0->mUnk_484;
     a0->mUnk_488 = a0->mUnk_488 + 1;
-    if (func_0211e104() != 0) {
-        func_0211cac0(a0->mUnk_484);
+    if (IsRoadLoaded() != 0) {
+        SetRoadScrollSpeed(a0->mUnk_484);
     }
     if (v3) {
         a0->mMoveTargetPos = v3->mMotion.mPos;
@@ -2175,8 +2175,8 @@ void func_ov004_0216539c(struct DogObject *a0) {
     a0->mUnk_3f0[0].x = a0->mUnk_3f0[0].x - a0->mUnk_484;
     a0->mUnk_3f0[1].x = a0->mUnk_3f0[1].x - a0->mUnk_484;
     a0->mUnk_488 = a0->mUnk_488 + 1;
-    if (func_0211e104() != 0) {
-        func_0211cac0(a0->mUnk_484);
+    if (IsRoadLoaded() != 0) {
+        SetRoadScrollSpeed(a0->mUnk_484);
     }
     v1 = data_02159e94->mUnk_7a;
     v3 = v1 < 0 || gItemManager->mItemCount <= v1 ? 0 : gItemManager->mItems[v1];
@@ -2283,8 +2283,8 @@ void func_ov004_02165004(struct DogObject *a0) {
     a0->mUnk_3f0[0].x = a0->mUnk_3f0[0].x - a0->mUnk_484;
     a0->mUnk_3f0[1].x = a0->mUnk_3f0[1].x - a0->mUnk_484;
     a0->mUnk_488 = a0->mUnk_488 + 1;
-    if (func_0211e104() != 0) {
-        func_0211cac0(a0->mUnk_484);
+    if (IsRoadLoaded() != 0) {
+        SetRoadScrollSpeed(a0->mUnk_484);
     }
     if (v3) {
         a0->mVelocity.x = 0;
@@ -2350,8 +2350,8 @@ void func_ov004_02164ee0(struct DogObject *a0) {
     a0->mUnk_3f0[0].x = a0->mUnk_3f0[0].x - a0->mUnk_484;
     a0->mUnk_3f0[1].x = a0->mUnk_3f0[1].x - a0->mUnk_484;
     a0->mUnk_488 = a0->mUnk_488 + 1;
-    if (func_0211e104() != 0) {
-        func_0211cac0(a0->mUnk_484);
+    if (IsRoadLoaded() != 0) {
+        SetRoadScrollSpeed(a0->mUnk_484);
     }
     v1 = func_ov004_02164ee0_inline(a0, 0);
     if (v1 != 0) {
@@ -2371,8 +2371,8 @@ void func_ov004_02164d44(struct DogObject *a0) {
     a0->mUnk_3f0[0].x = a0->mUnk_3f0[0].x - a0->mUnk_484;
     a0->mUnk_3f0[1].x = a0->mUnk_3f0[1].x - a0->mUnk_484;
     a0->mUnk_488 = a0->mUnk_488 + 1;
-    if (func_0211e104() != 0) {
-        func_0211cac0(a0->mUnk_484);
+    if (IsRoadLoaded() != 0) {
+        SetRoadScrollSpeed(a0->mUnk_484);
     }
     a0->mMoveTargetPos.x = 0x64000;
     a0->mMoveTargetPos.y = 0;
@@ -2436,8 +2436,8 @@ void func_ov004_02164ab0(struct DogObject *a0) {
     a0->mUnk_3f0[0].x = a0->mUnk_3f0[0].x - a0->mUnk_484;
     a0->mUnk_3f0[1].x = a0->mUnk_3f0[1].x - a0->mUnk_484;
     a0->mUnk_488 = a0->mUnk_488 + 1;
-    if (func_0211e104() != 0) {
-        func_0211cac0(a0->mUnk_484);
+    if (IsRoadLoaded() != 0) {
+        SetRoadScrollSpeed(a0->mUnk_484);
     }
     a0->mMoveTargetPos.x = 0x64000;
     a0->mMoveTargetPos.y = 0;
@@ -2482,8 +2482,8 @@ void func_ov004_02164850(struct DogObject *a0, s32 a1) {
     a0->mUnk_3f0[0].x -= a0->mUnk_484;
     a0->mUnk_3f0[1].x -= a0->mUnk_484;
     (a0->mUnk_488)++;
-    if (func_0211e104() != 0) {
-        func_0211cac0(a0->mUnk_484);
+    if (IsRoadLoaded() != 0) {
+        SetRoadScrollSpeed(a0->mUnk_484);
     }
     func_ov004_02168094(a0);
     if (a0->mStateFrames == 0x1e) {
@@ -2500,7 +2500,7 @@ void func_ov004_02164850(struct DogObject *a0, s32 a1) {
             v8->mUnk_50 = v6;
         } while (v7 < 2);
     }
-    if (a0->mStateFrames == 0x3c && func_0211e120() != 0 && a0->mUnk_f0 == 0x4e) {
+    if (a0->mStateFrames == 0x3c && IsTakeWalkActive() != 0 && a0->mUnk_f0 == 0x4e) {
         func_02029248(a0);
         v9 = (s8) a0->mUnk_b7;
         switch (v9) {
@@ -2539,8 +2539,8 @@ void func_ov004_02164734(struct DogObject *a0) {
     a0->mUnk_3f0[0].x = a0->mUnk_3f0[0].x - a0->mUnk_484;
     a0->mUnk_3f0[1].x = a0->mUnk_3f0[1].x - a0->mUnk_484;
     a0->mUnk_488 = a0->mUnk_488 + 1;
-    if (func_0211e104() != 0) {
-        func_0211cac0(a0->mUnk_484);
+    if (IsRoadLoaded() != 0) {
+        SetRoadScrollSpeed(a0->mUnk_484);
     }
     func_ov004_02168094(a0);
     if (func_0203535c(a0) == 0) {
@@ -2562,8 +2562,8 @@ void func_ov004_02164614(struct DogObject *a0) {
     a0->mUnk_3f0[0].x = a0->mUnk_3f0[0].x - a0->mUnk_484;
     a0->mUnk_3f0[1].x = a0->mUnk_3f0[1].x - a0->mUnk_484;
     a0->mUnk_488 = a0->mUnk_488 + 1;
-    if (func_0211e104() != 0) {
-        func_0211cac0(a0->mUnk_484);
+    if (IsRoadLoaded() != 0) {
+        SetRoadScrollSpeed(a0->mUnk_484);
     }
     func_ov004_02168094(a0);
     if (func_0203535c(a0) == 0) {
@@ -2578,8 +2578,8 @@ void func_ov004_02164580(struct DogObject *a0) {
     a0->mUnk_3f0[0].x = a0->mUnk_3f0[0].x - a0->mUnk_484;
     a0->mUnk_3f0[1].x = a0->mUnk_3f0[1].x - a0->mUnk_484;
     a0->mUnk_488 = a0->mUnk_488 + 1;
-    if (func_0211e104() != 0) {
-        func_0211cac0(a0->mUnk_484);
+    if (IsRoadLoaded() != 0) {
+        SetRoadScrollSpeed(a0->mUnk_484);
     }
     func_ov004_02168094(a0);
     if (func_0203535c(a0) == 0) {
@@ -2614,8 +2614,8 @@ void func_ov004_021643d4(struct DogObject *a0) {
     a0->mUnk_3f0[0].x = a0->mUnk_3f0[0].x - a0->mUnk_484;
     a0->mUnk_3f0[1].x = a0->mUnk_3f0[1].x - a0->mUnk_484;
     a0->mUnk_488 = a0->mUnk_488 + 1;
-    if (func_0211e104() != 0) {
-        func_0211cac0(a0->mUnk_484);
+    if (IsRoadLoaded() != 0) {
+        SetRoadScrollSpeed(a0->mUnk_484);
     }
     if (func_0203535c(a0) == 0) {
         return;

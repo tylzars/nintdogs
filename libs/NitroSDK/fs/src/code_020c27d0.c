@@ -365,7 +365,7 @@ void func_020c27d0(struct ItemObject *a0) {
         case 1:
             func_020a7470(a0);
             a0->mShadow->mModelObject.mModelFlags &= ~1;
-            a0->mMotion.mPos.x = func_0211c9dc();
+            a0->mMotion.mPos.x = GetRoadEdgeX();
             a0->mMotion.mPos.y = 0x5ec;
             return;
         case 4:

@@ -6,38 +6,38 @@
 struct DogObject;
 struct Unk0207d42cB;
 struct ItemObject;
-struct Unk0213187c;
-struct Unk021318c4;
+struct RoadCopyCounts;
+struct RoadAreaModels;
 struct Unk0213eaa8B;
-struct Unk0214b4f4;
+struct BallBHeldParams;
 struct Unk0215a080;
 
-struct Unk0213187c {
-    /* 0 */ u8 mUnk_00[0x2];
-    /* 2 */ u8 mUnk_02;
+struct RoadCopyCounts {
+    /* 0 */ u8 mSceneryCounts[0x2];
+    /* 2 */ u8 mAreaModelCount;
 };
 
-struct Unk021318c4 {
-    /* 00 */ s8 mUnk_00[2][8];
-    /* 10 */ s8 mUnk_10;
+struct RoadAreaModels {
+    /* 00 */ s8 mSceneryModelIds[2][8];
+    /* 10 */ s8 mAreaModelId;
     /* 11 */ u8 mUnk_11[0x7];
 };
 
-struct Unk0214b4f4 {
-    /* 0 */ struct Unk0213eaa8B mUnk_00;
+struct BallBHeldParams {
+    /* 0 */ struct Unk0213eaa8B mParams;
 };
 
-extern const struct Unk0213187c data_0213187c;
-extern const s32 data_02131888[];
-extern const struct Unk021318c4 data_021318c4[];
-extern struct Unk0214b4f4 data_0214b4f4;
-extern struct Unk0215a080 *data_0215a080;
+extern const struct RoadCopyCounts gRoadCopyCounts;
+extern const s32 gRoadModelSpacings[];
+extern const struct RoadAreaModels gRoadAreaModels[];
+extern struct BallBHeldParams gBallBHeldParams;
+extern struct Unk0215a080 *gRoad;
 
-void func_0211c2b4(struct ItemObject *a0);
-void func_0211c404(struct ItemObject *a0);
-void func_0211c474(struct ItemObject *a0);
-void func_0211c5c0(struct ItemObject *a0, s32 a1);
-void func_0211c5cc(struct ItemObject *a0, Vec3 *a1);
-void func_0211c5e4(struct ItemObject *a0, Vec3 *a1);
-void func_0211c77c(struct ItemObject *a0, Vec3 *a1);
-void func_0211c790(struct ItemObject *a0, struct Unk0207d42cB **a1);
+void UpdateBallBState(struct ItemObject *item);
+void CollideBallB(struct ItemObject *item);
+void UpdateBallBFlight(struct ItemObject *item);
+void GrabBallB(struct ItemObject *item, s32 dogIndex);
+void BounceBallBOffWall(struct ItemObject *item, Vec3 *push);
+void BounceBallBOnFloor(struct ItemObject *item, Vec3 *hit);
+void BounceBallBOffDog(struct ItemObject *item, Vec3 *push);
+void InitBallBItem(struct ItemObject *item, struct Unk0207d42cB **heap);

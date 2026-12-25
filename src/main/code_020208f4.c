@@ -11156,8 +11156,8 @@ void func_0202a9cc(struct DogObject *a0) {
     Vec3 b12;
     Vec3 b24;
 
-    if (func_0211e104() != 0) {
-        func_0211cac0(0);
+    if (IsRoadLoaded() != 0) {
+        SetRoadScrollSpeed(0);
     }
     switch (data_02154330.mUnk_08) {
         case 3:
@@ -11165,7 +11165,7 @@ void func_0202a9cc(struct DogObject *a0) {
             func_0208dae8(1);
             break;
     }
-    if (func_0211e120() != 0 && data_02159e7c->mUnk_00 == 9) {
+    if (IsTakeWalkActive() != 0 && data_02159e7c->mUnk_00 == 9) {
         func_ov004_0216ae44(a0, 0);
         switch (a0->mUnk_f0) {
             case 0x4d:

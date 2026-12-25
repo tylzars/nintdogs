@@ -3,32 +3,34 @@
 #include "types.h"
 #include "code_020aa218.h"
 
+// load the models of every road area
+#define ROAD_AREA_ALL 8
 struct DogObject;
 struct Unk0215a080;
-void func_0211ceec(void);
-void func_0211ced0(struct DogObject *a0);
-void func_0211cce0(s32 a0);
-void func_0211cb24(s32 a0);
-void func_0211cac0(s32 a0);
-s32 func_0211ca70(void);
-void func_0211ca50(void);
-struct Unk0215a080 *func_0211ca38(void);
-s32 func_0211c9e4(void);
-s32 func_0211c9dc(void);
-void func_0211c830(Vec3 *a0, s32 a1);
+void UpdateRoad(void);
+void AddRoadDrawList(struct DogObject *view);
+void SetupRoadArea(s32 area);
+void RequestRoadArea(s32 area);
+void SetRoadScrollSpeed(s32 dogSpeedX);
+s32 UpdateRoadStepProgress(void);
+void StopRoadProgress(void);
+struct Unk0215a080 *StartRoadProgress(void);
+s32 GetRoadScrollPerFrame(void);
+s32 GetRoadEdgeX(void);
+void CreateRoadEffect(Vec3 *position, s32 angle);
 
-void func_0211cf40(void);
+void UpdateRoadEffect(void);
 
-extern const s32 data_02131894[];
-extern const s32 data_021318a0[];
+extern const s32 gRoadSceneryExitX[];
+extern const s32 gRoadSceneryScrollRates[];
 
-void func_0211d2d8(void);
+void UpdateRoadScenery(void);
 
-void func_0211d8f4(s32 a0, s32 a1, s32 *a2, s32 *a3);
-struct Unk0215a080 **func_0211da1c(void);
+void PickRoadScenery(s32 area, s32 row, s32 *model, s32 *copy);
+struct Unk0215a080 **ReleaseRoad(void);
 
-extern const u8 data_02131880[];
-extern const u8 data_021318ac[][8];
-extern char *data_0214b59c[3][8];
+extern const u8 gRoadHasDayNightModels[];
+extern const u8 gRoadHasMaterialAnim[][8];
+extern char *gRoadModelNames[3][8];
 
-s32 func_0211dae4(void *a0, s32 a1);
+s32 LoadRoad(void *heap, s32 area);

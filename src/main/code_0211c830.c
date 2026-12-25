@@ -50,16 +50,16 @@
 #include "main/code_02114674.h"
 #include "ov004/code_0215a0a0_ov004.h"
 
-const s32 data_021318a0[3] = {0x19a, 0x214, 0};
-const s32 data_02131888[3] = {0x28000, 0x50000, 0x50000};
-const s32 data_02131894[3] = {0xa0000, 0xc8000, 0};
-char *data_0214b59c[3][8] = {{"RD_S_a", "RD_S_b", "RD_S_c", "RD_S_d", "RD_S_e", NULL, NULL, NULL},
-                             {"RD_M_a", "RD_M_b", "RD_M_c", "RD_M_d", "RD_M_e", NULL, NULL, NULL},
-                             {"RD_L_a", "RD_L_b", "RD_L_c", "RD_L_d", "RD_L_e", "RD_L_f", "RD_L_g", "RD_L_h"}};
-const u8 data_02131880[8] = {1, 0, 0, 1, 1, 1, 1, 1};
-const u8 data_021318ac[3][8] = {{0, 1, 1, 0, 0, 0, 0, 0}, {1, 1, 1, 1, 1, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0}};
-const struct Unk0213187c data_0213187c = {{5, 3}, 1};
-const struct Unk021318c4 data_021318c4[8] = {
+const s32 gRoadSceneryScrollRates[3] = {0x19a, 0x214, 0};
+const s32 gRoadModelSpacings[3] = {0x28000, 0x50000, 0x50000};
+const s32 gRoadSceneryExitX[3] = {0xa0000, 0xc8000, 0};
+char *gRoadModelNames[3][8] = {{"RD_S_a", "RD_S_b", "RD_S_c", "RD_S_d", "RD_S_e", NULL, NULL, NULL},
+                               {"RD_M_a", "RD_M_b", "RD_M_c", "RD_M_d", "RD_M_e", NULL, NULL, NULL},
+                               {"RD_L_a", "RD_L_b", "RD_L_c", "RD_L_d", "RD_L_e", "RD_L_f", "RD_L_g", "RD_L_h"}};
+const u8 gRoadHasDayNightModels[8] = {1, 0, 0, 1, 1, 1, 1, 1};
+const u8 gRoadHasMaterialAnim[3][8] = {{0, 1, 1, 0, 0, 0, 0, 0}, {1, 1, 1, 1, 1, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0}};
+const struct RoadCopyCounts gRoadCopyCounts = {{5, 3}, 1};
+const struct RoadAreaModels gRoadAreaModels[8] = {
     {{{0, 1, 2, 3, 4, -1, -1, -1}, {0, 1, 2, 3, 4, -1, -1, -1}}, 5, {0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff}},
     {{{0, 1, 2, 3, -1, -1, -1, -1}, {-1, -1, -1, -1, -1, -1, -1, -1}}, 0, {0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff}},
     {{{-1, -1, -1, -1, -1, -1, -1, -1}, {4, -1, -1, -1, -1, -1, -1, -1}},
@@ -75,670 +75,676 @@ const struct Unk021318c4 data_021318c4[8] = {
      7,
      {0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff}}};
 
-s32 func_0211dae4(void *a0, s32 a1) {
-    struct Unk020ca3a8 *v2;
-    struct Unk020ca3a8 *v15;
-    long v5;
-    long v7;
-    long v12;
-    s32 v11;
-    struct Unk020c93d4 *v17;
-    s32 v19;
-    s32 v29;
-    s32 v31;
-    struct Unk020c93d4 *v38;
-    char b72[64];
-    struct Unk020ca3a8 *b136[3][8];
-    void *b232[3][8];
+s32 LoadRoad(void *heap, s32 area) {
+    struct Unk020ca3a8 *vrModel;
+    struct Unk020ca3a8 *roadModel;
+    long row;
+    long model;
+    long slotIndex;
+    s32 wanted;
+    struct Unk020c93d4 *roadAnim;
+    s32 unused1;
+    s32 unused2;
+    s32 unused3;
+    struct Unk020c93d4 *materialAnim;
+    char path[64];
+    struct Unk020ca3a8 *models[3][8];
+    void *anims[3][8];
 
-    data_0215a080 = func_020038a8(a0, 0x258);
-    data_0215a080->mUnk_254 = OS_GetTick();
-    v2 = func_020ca3a8(a0, func_020c7020(a0, "/Field/RD_road_vr.nsbmd"));
-    for (v5 = 2; v5 >= 0; v5--) {
-        for (v7 = 0; v7 < 8; v7++) {
-            v11 = 0;
-            if (a1 == 8) {
-                v11 = 1;
+    gRoad = func_020038a8(heap, 0x258);
+    gRoad->mUnk_254 = OS_GetTick();
+    vrModel = func_020ca3a8(heap, func_020c7020(heap, "/Field/RD_road_vr.nsbmd"));
+    for (row = 2; row >= 0; row--) {
+        for (model = 0; model < 8; model++) {
+            wanted = 0;
+            if (area == ROAD_AREA_ALL) {
+                wanted = 1;
             } else {
-                for (v12 = 0; v12 < 8; v12++) {
-                    if (v7 == data_021318c4[a1].mUnk_00[v5][v12]) {
-                        v11 = 1;
+                for (slotIndex = 0; slotIndex < 8; slotIndex++) {
+                    if (model == gRoadAreaModels[area].mSceneryModelIds[row][slotIndex]) {
+                        wanted = 1;
                     }
                 }
             }
-            if (v11 != 0 && data_0214b59c[v5][v7] != 0) {
-                if (v5 == 2 && data_02131880[v7] != 0) {
+            if (wanted != 0 && gRoadModelNames[row][model] != NULL) {
+                if (row == 2 && gRoadHasDayNightModels[model] != 0) {
                     if (func_02112af0(1) == 1) {
-                        snprintf(b72, 0x40, "/Field/%s1.nsbmd", data_0214b59c[v5][v7]);
+                        snprintf(path, 0x40, "/Field/%s1.nsbmd", gRoadModelNames[row][model]);
                     } else {
-                        snprintf(b72, 0x40, "/Field/%s2.nsbmd", data_0214b59c[v5][v7]);
+                        snprintf(path, 0x40, "/Field/%s2.nsbmd", gRoadModelNames[row][model]);
                     }
                 } else {
-                    snprintf(b72, 0x40, "/Field/%s.nsbmd", data_0214b59c[v5][v7]);
+                    snprintf(path, 0x40, "/Field/%s.nsbmd", gRoadModelNames[row][model]);
                 }
-                b136[v5][v7] = func_020ca3a8(a0, func_020c7020(a0, b72));
-                if (data_021318ac[v5][v7] != 0) {
-                    snprintf(b72, 0x40, "/Field/%s.nsbma", data_0214b59c[v5][v7]);
-                    b232[v5][v7] = func_020c6f9c(a0, b72);
+                models[row][model] = func_020ca3a8(heap, func_020c7020(heap, path));
+                if (gRoadHasMaterialAnim[row][model] != 0) {
+                    snprintf(path, 0x40, "/Field/%s.nsbma", gRoadModelNames[row][model]);
+                    anims[row][model] = func_020c6f9c(heap, path);
                 }
             } else {
-                b136[v5][v7] = 0;
+                models[row][model] = NULL;
             }
         }
     }
-    v15 = func_020ca3a8(a0, func_020c7020(a0, "/Field/RD_road_a.nsbmd"));
-    func_020c9f18(&data_0215a080->mUnk_230);
-    data_0215a080->mUnk_48 = func_020caa6c(a0, 0x88, v15);
-    data_0215a080->mUnk_48->mPos.y = -0x199;
-    func_020ca4f4(&data_0215a080->mUnk_230, &data_0215a080->mUnk_48->mNode);
-    func_020ca944(data_0215a080->mUnk_48, a0, 1);
-    v17 = data_0215a080->mUnk_48->mNsbtaAnims;
-    func_020c93d4(v17, func_020c6f9c(a0, "/Field/RD_road_a.nsbta"));
-    v17->mUnk_08 = 0;
-    v17->mUnk_00 = 0;
-    data_0215a080->mUnk_4c = func_020caa6c(a0, 0x88, v2);
-    func_020ca4f4(&data_0215a080->mUnk_230, &data_0215a080->mUnk_4c->mNode);
-    for (v5 = 0; v5 < 3; v5++) {
-        for (v7 = 0; v7 < 8; v7++) {
-            for (v12 = 0; v12 < 5; v12++) {
-                if (v12 < data_0213187c.mUnk_00[v5] && b136[v5][v7] != 0) {
-                    data_0215a080->mUnk_50[v5][v7].mUnk_00[v12] = func_020caa6c(a0, 0x88, b136[v5][v7]);
-                    data_0215a080->mUnk_50[v5][v7].mUnk_00[v12]->mPos.y = -0x199;
-                    func_020ca4f4(&data_0215a080->mUnk_230, &data_0215a080->mUnk_50[v5][v7].mUnk_00[v12]->mNode);
-                    data_0215a080->mUnk_50[v5][v7].mUnk_00[v12]->mNode.mListFlags |= 1;
-                    switch (v5) {
+    roadModel = func_020ca3a8(heap, func_020c7020(heap, "/Field/RD_road_a.nsbmd"));
+    func_020c9f18(&gRoad->mUnk_230);
+    gRoad->mUnk_48 = func_020caa6c(heap, 0x88, roadModel);
+    gRoad->mUnk_48->mPos.y = -0x199;
+    func_020ca4f4(&gRoad->mUnk_230, &gRoad->mUnk_48->mNode);
+    func_020ca944(gRoad->mUnk_48, heap, 1);
+    roadAnim = gRoad->mUnk_48->mNsbtaAnims;
+    func_020c93d4(roadAnim, func_020c6f9c(heap, "/Field/RD_road_a.nsbta"));
+    roadAnim->mUnk_08 = 0;
+    roadAnim->mUnk_00 = 0;
+    gRoad->mUnk_4c = func_020caa6c(heap, 0x88, vrModel);
+    func_020ca4f4(&gRoad->mUnk_230, &gRoad->mUnk_4c->mNode);
+    for (row = 0; row < 3; row++) {
+        for (model = 0; model < 8; model++) {
+            for (slotIndex = 0; slotIndex < 5; slotIndex++) {
+                if (slotIndex < gRoadCopyCounts.mSceneryCounts[row] && models[row][model] != NULL) {
+                    gRoad->mUnk_50[row][model].mUnk_00[slotIndex] = func_020caa6c(heap, 0x88, models[row][model]);
+                    gRoad->mUnk_50[row][model].mUnk_00[slotIndex]->mPos.y = -0x199;
+                    func_020ca4f4(&gRoad->mUnk_230, &gRoad->mUnk_50[row][model].mUnk_00[slotIndex]->mNode);
+                    gRoad->mUnk_50[row][model].mUnk_00[slotIndex]->mNode.mListFlags |= 1;
+                    switch (row) {
                         case 0:
                         case 1:
                             ((void (*)(struct ModelObject *, u8)) func_020ca7a0)(
-                                data_0215a080->mUnk_50[v5][v7].mUnk_00[v12], v5 + 0xf);
+                                gRoad->mUnk_50[row][model].mUnk_00[slotIndex], row + 0xf);
                             break;
                         case 2:
                             ((void (*)(struct ModelObject *, u8)) func_020ca7a0)(
-                                data_0215a080->mUnk_50[v5][v7].mUnk_00[v12], v5 + v7 + 0xf);
+                                gRoad->mUnk_50[row][model].mUnk_00[slotIndex], row + model + 0xf);
                             break;
                     }
-                    if (data_021318ac[v5][v7] != 0) {
-                        func_020ca918(data_0215a080->mUnk_50[v5][v7].mUnk_00[v12], a0, 1);
-                        v38 = data_0215a080->mUnk_50[v5][v7].mUnk_00[v12]->mNsbmaAnims;
-                        func_020c93d4(v38, b232[v5][v7]);
-                        v38->mUnk_08 = 0;
-                        v38->mUnk_00 = 0;
+                    if (gRoadHasMaterialAnim[row][model] != 0) {
+                        func_020ca918(gRoad->mUnk_50[row][model].mUnk_00[slotIndex], heap, 1);
+                        materialAnim = gRoad->mUnk_50[row][model].mUnk_00[slotIndex]->mNsbmaAnims;
+                        func_020c93d4(materialAnim, anims[row][model]);
+                        materialAnim->mUnk_08 = 0;
+                        materialAnim->mUnk_00 = 0;
                         if (func_02112af0(1) == 1) {
-                            v38->mUnk_0c = 0;
+                            materialAnim->mUnk_0c = 0;
                         } else {
-                            v38->mUnk_0c = 0x1000;
+                            materialAnim->mUnk_0c = 0x1000;
                         }
                     }
                 } else {
-                    data_0215a080->mUnk_50[v5][v7].mUnk_00[v12] = 0;
+                    gRoad->mUnk_50[row][model].mUnk_00[slotIndex] = NULL;
                 }
             }
         }
     }
-    if (a1 == 8) {
-        func_0211cce0(0);
-        data_0215a080->mUnk_00 = 1;
+    if (area == ROAD_AREA_ALL) {
+        SetupRoadArea(0);
+        gRoad->mUnk_00 = 1;
     } else {
-        func_0211cce0(a1);
-        data_0215a080->mUnk_00 = 0;
+        SetupRoadArea(area);
+        gRoad->mUnk_00 = 0;
     }
-    data_0215a080->mUnk_0c = 0;
-    data_0215a080->mUnk_48->mNsbtaAnims->mUnk_08 = data_0215a080->mUnk_0c;
-    data_0215a080->mUnk_08 = 1;
-    data_0215a080->mUnk_2c = 0;
-    data_0215a080->mUnk_30 = 0;
-    data_0215a080->mUnk_34 = 0;
-    data_0215a080->mUnk_38 = 0;
-    data_0215a080->mUnk_3c = 0;
-    data_0215a080->mUnk_40 = 0;
-    data_0215a080->mUnk_42 = 1;
-    data_0215a080->mUnk_44 = 0;
+    gRoad->mUnk_0c = 0;
+    gRoad->mUnk_48->mNsbtaAnims->mUnk_08 = gRoad->mUnk_0c;
+    gRoad->mUnk_08 = 1;
+    gRoad->mUnk_2c = NULL;
+    gRoad->mUnk_30 = NULL;
+    gRoad->mUnk_34 = NULL;
+    gRoad->mUnk_38 = NULL;
+    gRoad->mUnk_3c = NULL;
+    gRoad->mUnk_40 = 0;
+    gRoad->mUnk_42 = 1;
+    gRoad->mUnk_44 = 0;
     return 0;
 }
 
-struct Unk0215a080 **func_0211da1c(void) {
-    struct Unk02111fc4 *v1;
-    struct Unk0215a070 *v2;
-    struct Unk02081174 *v3;
-    struct Unk02081174 *v4;
-    struct Unk02081174 *v5;
-    struct Unk02081174 *v6;
-    struct Unk02081174 *v7;
+struct Unk0215a080 **ReleaseRoad(void) {
+    struct Unk02111fc4 *manager;
+    struct Unk0215a070 *particles;
+    struct Unk02081174 *first;
+    struct Unk02081174 *second;
+    struct Unk02081174 *third;
+    struct Unk02081174 *fourth;
+    struct Unk02081174 *fifth;
 
-    v1 = data_0215a070;
-    v2 = v1 ? v1->mUnk_00 : 0;
-    if (v2) {
-        v3 = data_0215a080->mUnk_2c;
-        if (v3) {
-            SPLManager_DeleteEmitter(v2, v3);
+    manager = data_0215a070;
+    particles = manager ? manager->mUnk_00 : NULL;
+    if (particles) {
+        first = gRoad->mUnk_2c;
+        if (first) {
+            SPLManager_DeleteEmitter(particles, first);
         }
-        v4 = data_0215a080->mUnk_30;
-        if (v4) {
-            SPLManager_DeleteEmitter(v2, v4);
+        second = gRoad->mUnk_30;
+        if (second) {
+            SPLManager_DeleteEmitter(particles, second);
         }
-        v5 = data_0215a080->mUnk_34;
-        if (v5) {
-            SPLManager_DeleteEmitter(v2, v5);
+        third = gRoad->mUnk_34;
+        if (third) {
+            SPLManager_DeleteEmitter(particles, third);
         }
-        v6 = data_0215a080->mUnk_38;
-        if (v6) {
-            SPLManager_DeleteEmitter(v2, v6);
+        fourth = gRoad->mUnk_38;
+        if (fourth) {
+            SPLManager_DeleteEmitter(particles, fourth);
         }
-        v7 = data_0215a080->mUnk_3c;
-        if (v7) {
-            SPLManager_DeleteEmitter(v2, v7);
-        }
-    }
-    data_0215a080 = 0;
-    return &data_0215a080;
-}
-
-struct Unk0215a080 *data_0215a080;
-
-static inline u16 func_0211d8f4_inline(u16 a0) {
-    struct Unk0215a080 *v1;
-    s32 v2;
-
-    v1 = data_0215a080;
-    v2 = v1->mUnk_254 * 0x10dcd + 1;
-    v1->mUnk_254 = v2;
-    return (u32) (a0 * (u16) v2) >> 0x10;
-}
-
-static inline s32 func_0211d8f4_inline2(s32 a0, s32 a1) {
-    const s8(*v1)[8];
-    s32 v3;
-    s32 v2;
-
-    v1 = data_021318c4[a0].mUnk_00;
-    v2 = 0;
-    for (v3 = 0; v3 < 8; v3++) {
-        if (v1[a1][v3] >= 0) {
-            v2++;
+        fifth = gRoad->mUnk_3c;
+        if (fifth) {
+            SPLManager_DeleteEmitter(particles, fifth);
         }
     }
-    if (v2 == 0) {
+    gRoad = NULL;
+    return &gRoad;
+}
+
+struct Unk0215a080 *gRoad;
+
+static inline u16 RollRoadRandom(u16 count) {
+    struct Unk0215a080 *road;
+    s32 seed;
+
+    road = gRoad;
+    seed = road->mUnk_254 * 0x10dcd + 1;
+    road->mUnk_254 = seed;
+    return (u32) (count * (u16) seed) >> 0x10;
+}
+
+static inline s32 PickRoadSceneryModel(s32 area, s32 row) {
+    const s8(*lists)[8];
+    s32 index;
+    s32 count;
+
+    lists = gRoadAreaModels[area].mSceneryModelIds;
+    count = 0;
+    for (index = 0; index < 8; index++) {
+        if (lists[row][index] >= 0) {
+            count++;
+        }
+    }
+    if (count == 0) {
         return -1;
     }
-    return v1[a1][func_0211d8f4_inline(v2)];
+    return lists[row][RollRoadRandom(count)];
 }
 
-void func_0211d8f4(s32 a0, s32 a1, s32 *a2, s32 *a3) {
-    s32 v9;
-    const u8 *v11;
-    struct ModelObject *v12;
+void PickRoadScenery(s32 area, s32 row, s32 *model, s32 *copy) {
+    s32 index;
+    const u8 *counts;
+    struct ModelObject *object;
 
-    *a2 = func_0211d8f4_inline2(a0, a1);
-    if (*a2 == -1) {
+    *model = PickRoadSceneryModel(area, row);
+    if (*model == -1) {
         return;
     }
-    *a3 = -1;
-    v11 = data_0213187c.mUnk_00;
-    for (v9 = 0; v9 < v11[a1]; v9++) {
-        v12 = data_0215a080->mUnk_50[a1][*a2].mUnk_00[v9];
-        if (v12 != 0 && (v12->mNode.mListFlags & 1) != 0) {
-            *a3 = v9;
-            v9 = v11[a1];
+    *copy = -1;
+    counts = gRoadCopyCounts.mSceneryCounts;
+    for (index = 0; index < counts[row]; index++) {
+        object = gRoad->mUnk_50[row][*model].mUnk_00[index];
+        if (object != NULL && (object->mNode.mListFlags & 1) != 0) {
+            *copy = index;
+            index = counts[row];
         }
     }
 }
 
-static inline s16 func_0211cce0_inline(void) {
-    struct Unk0215a080 *v1;
-    s32 v2;
+static inline s16 RollRoadSetupFraction(void) {
+    struct Unk0215a080 *road;
+    s32 seed;
 
-    v1 = data_0215a080;
-    v2 = v1->mUnk_254 * 0x10dcd + 1;
-    v1->mUnk_254 = v2;
-    return (u16) (v2 & 0xfff);
+    road = gRoad;
+    seed = road->mUnk_254 * 0x10dcd + 1;
+    road->mUnk_254 = seed;
+    return (u16) (seed & 0xfff);
 }
 
-void func_0211d2d8(void) {
+// Scrolls the road scenery and fades in the model of a new area.
+void UpdateRoadScenery(void) {
     long i;
     s32 j;
-    u8 v12;
+    u8 count;
     s32 k;
-    struct ModelObject *v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    struct ModelObject *v11;
-    struct ModelObject *v10;
-    s32 b24;
-    s32 b28;
-    s32 b32[3];
+    struct ModelObject *object;
+    s32 newModel;
+    s32 offset;
+    s32 farthestX;
+    s32 spacing;
+    s32 halfSpacing;
+    struct ModelObject *firstObject;
+    struct ModelObject *secondObject;
+    s32 model;
+    s32 copy;
+    s32 shifts[3];
 
     for (i = 0; i <= 1; i++) {
-        b32[i] = MUL_FIXED12_ROUNDED(data_0215a080->mUnk_0c, data_021318a0[i]);
+        shifts[i] = MUL_FIXED12_ROUNDED(gRoad->mUnk_0c, gRoadSceneryScrollRates[i]);
     }
     for (i = 0; i <= 1; i++) {
         for (j = 0; j < 8; j++) {
-            for (k = 0; k < data_0213187c.mUnk_00[i]; k++) {
-                v4 = data_0215a080->mUnk_50[i][j].mUnk_00[k];
-                if (v4 != 0 && (v4->mNode.mListFlags & 1) == 0) {
-                    v4->mPos.x -= b32[i];
-                    if (v4->mPos.x < -data_02131894[i]) {
-                        v4->mNode.mListFlags |= 1;
+            for (k = 0; k < gRoadCopyCounts.mSceneryCounts[i]; k++) {
+                object = gRoad->mUnk_50[i][j].mUnk_00[k];
+                if (object != NULL && (object->mNode.mListFlags & 1) == 0) {
+                    object->mPos.x -= shifts[i];
+                    if (object->mPos.x < -gRoadSceneryExitX[i]) {
+                        object->mNode.mListFlags |= 1;
                     }
                 }
             }
         }
     }
-    if (data_0215a080->mUnk_14 != data_0215a080->mUnk_18) {
-        v5 = data_021318c4[data_0215a080->mUnk_18].mUnk_10;
-        if (data_0215a080->mUnk_12 != -1) {
-            if (data_0215a080->mUnk_12 == v5) {
-                data_0215a080->mUnk_10 = (s16) data_0215a080->mUnk_10 + 1;
+    if (gRoad->mUnk_14 != gRoad->mUnk_18) {
+        newModel = gRoadAreaModels[gRoad->mUnk_18].mAreaModelId;
+        if (gRoad->mUnk_12 != -1) {
+            if (gRoad->mUnk_12 == newModel) {
+                gRoad->mUnk_10 = (s16) gRoad->mUnk_10 + 1;
             } else {
-                data_0215a080->mUnk_10 = (s16) data_0215a080->mUnk_10 - 2;
-                if ((s16) data_0215a080->mUnk_10 <= 0) {
-                    data_0215a080->mUnk_10 = 0;
-                    v12 = data_0213187c.mUnk_02;
-                    for (i = 0; i < v12; i++) {
-                        data_0215a080->mUnk_190[data_0215a080->mUnk_12].mUnk_00[i]->mNode.mListFlags |= 1;
+                gRoad->mUnk_10 = (s16) gRoad->mUnk_10 - 2;
+                if ((s16) gRoad->mUnk_10 <= 0) {
+                    gRoad->mUnk_10 = 0;
+                    count = gRoadCopyCounts.mAreaModelCount;
+                    for (i = 0; i < count; i++) {
+                        gRoad->mUnk_190[gRoad->mUnk_12].mUnk_00[i]->mNode.mListFlags |= 1;
                     }
-                    data_0215a080->mUnk_12 = -1;
+                    gRoad->mUnk_12 = -1;
                 }
             }
         }
-        if (v5 != data_021318c4[data_0215a080->mUnk_14].mUnk_10) {
-            data_0215a080->mUnk_12 = v5;
+        if (newModel != gRoadAreaModels[gRoad->mUnk_14].mAreaModelId) {
+            gRoad->mUnk_12 = newModel;
         }
-        if (data_0215a080->mUnk_12 != -1) {
-            if ((s16) data_0215a080->mUnk_10 <= 0x7f) {
-                v6 = 0xf000 - FX_Div((s16) data_0215a080->mUnk_10 * (s16) 0xf << 0xc, 0x7f000);
-                v12 = data_0213187c.mUnk_02;
-                for (i = 0; i < v12; i++) {
-                    v11 = data_0215a080->mUnk_190[data_021318c4[data_0215a080->mUnk_14].mUnk_10].mUnk_00[i];
-                    v10 = data_0215a080->mUnk_190[data_0215a080->mUnk_12].mUnk_00[i];
-                    v10->mNode.mListFlags &= ~1;
-                    func_020ca7ac(v11, (0x1f - ((s16) data_0215a080->mUnk_10 >> 2)) & 0xff);
-                    func_020ca7ac(v10, ((s16) data_0215a080->mUnk_10 >> 2) & 0xff);
-                    v10->mPos.x = data_02131888[2] * (i - (v12 >> 1));
-                    v11->mPos.z = -(0xf000 - v6);
-                    v10->mPos.z = v6 + 0x1000;
+        if (gRoad->mUnk_12 != -1) {
+            if ((s16) gRoad->mUnk_10 <= 0x7f) {
+                offset = 0xf000 - FX_Div((s16) gRoad->mUnk_10 * (s16) 0xf << 0xc, 0x7f000);
+                count = gRoadCopyCounts.mAreaModelCount;
+                for (i = 0; i < count; i++) {
+                    firstObject = gRoad->mUnk_190[gRoadAreaModels[gRoad->mUnk_14].mAreaModelId].mUnk_00[i];
+                    secondObject = gRoad->mUnk_190[gRoad->mUnk_12].mUnk_00[i];
+                    secondObject->mNode.mListFlags &= ~1;
+                    func_020ca7ac(firstObject, (0x1f - ((s16) gRoad->mUnk_10 >> 2)) & 0xff);
+                    func_020ca7ac(secondObject, ((s16) gRoad->mUnk_10 >> 2) & 0xff);
+                    secondObject->mPos.x = gRoadModelSpacings[2] * (i - (count >> 1));
+                    firstObject->mPos.z = -(0xf000 - offset);
+                    secondObject->mPos.z = offset + 0x1000;
                 }
             } else {
-                v12 = data_0213187c.mUnk_02;
-                for (i = 0; i < v12; i++) {
-                    v10 = data_0215a080->mUnk_190[data_021318c4[data_0215a080->mUnk_14].mUnk_10].mUnk_00[i];
-                    v11 = data_0215a080->mUnk_190[data_0215a080->mUnk_12].mUnk_00[i];
-                    v10->mNode.mListFlags |= 1;
-                    v11->mPos.z = 0;
+                count = gRoadCopyCounts.mAreaModelCount;
+                for (i = 0; i < count; i++) {
+                    secondObject = gRoad->mUnk_190[gRoadAreaModels[gRoad->mUnk_14].mAreaModelId].mUnk_00[i];
+                    firstObject = gRoad->mUnk_190[gRoad->mUnk_12].mUnk_00[i];
+                    secondObject->mNode.mListFlags |= 1;
+                    firstObject->mPos.z = 0;
                 }
-                data_0215a080->mUnk_10 = 0;
-                data_0215a080->mUnk_14 = data_0215a080->mUnk_18;
-                data_0215a080->mUnk_12 = -1;
-                func_0208ee78(data_0215a080->mUnk_14);
+                gRoad->mUnk_10 = 0;
+                gRoad->mUnk_14 = gRoad->mUnk_18;
+                gRoad->mUnk_12 = -1;
+                func_0208ee78(gRoad->mUnk_14);
             }
         }
     }
     for (i = 0; i <= 1; i++) {
-        func_0211d8f4(data_0215a080->mUnk_14, i, &b24, &b28);
-        if (b24 >= 0 && b28 >= 0) {
-            v7 = -0x64000;
+        PickRoadScenery(gRoad->mUnk_14, i, &model, &copy);
+        if (model >= 0 && copy >= 0) {
+            farthestX = -0x64000;
             for (j = 0; j < 8; j++) {
-                for (k = 0; k < data_0213187c.mUnk_00[i]; k++) {
-                    v4 = data_0215a080->mUnk_50[i][j].mUnk_00[k];
-                    if (v4 != 0 && (v4->mNode.mListFlags & 1) == 0 && v4->mPos.x > v7) {
-                        v7 = v4->mPos.x;
+                for (k = 0; k < gRoadCopyCounts.mSceneryCounts[i]; k++) {
+                    object = gRoad->mUnk_50[i][j].mUnk_00[k];
+                    if (object != NULL && (object->mNode.mListFlags & 1) == 0 && object->mPos.x > farthestX) {
+                        farthestX = object->mPos.x;
                     }
                 }
             }
             if (i == 0) {
-                v8 = data_02131888[i];
-                v9 = v8 >> 1;
-                if (v7 <= v8 + (v8 >> 1)) {
-                    v4 = data_0215a080->mUnk_50[i][b24].mUnk_00[b28];
-                    v4->mNode.mListFlags &= ~1;
-                    v4->mPos.x = v9 + (v8 << 1) + MulFixedRoundedWide_inline(func_0211cce0_inline(), v9);
+                spacing = gRoadModelSpacings[i];
+                halfSpacing = spacing >> 1;
+                if (farthestX <= spacing + (spacing >> 1)) {
+                    object = gRoad->mUnk_50[i][model].mUnk_00[copy];
+                    object->mNode.mListFlags &= ~1;
+                    object->mPos.x =
+                        halfSpacing + (spacing << 1) + MulFixedRoundedWide_inline(RollRoadSetupFraction(), halfSpacing);
                 }
             } else {
-                v8 = data_02131888[i];
-                v9 = v8 >> 1;
-                if (v7 <= v9) {
-                    v4 = data_0215a080->mUnk_50[i][b24].mUnk_00[b28];
-                    v4->mNode.mListFlags &= ~1;
-                    v4->mPos.x = MulFixedRoundedWide_inline(func_0211cce0_inline(), v9) + (v8 << 1);
+                spacing = gRoadModelSpacings[i];
+                halfSpacing = spacing >> 1;
+                if (farthestX <= halfSpacing) {
+                    object = gRoad->mUnk_50[i][model].mUnk_00[copy];
+                    object->mNode.mListFlags &= ~1;
+                    object->mPos.x = MulFixedRoundedWide_inline(RollRoadSetupFraction(), halfSpacing) + (spacing << 1);
                 }
             }
         }
     }
 }
 
-static inline struct Unk0215a070 *func_0211cf40_inline(void) {
-    struct Unk02111fc4 *v1;
+static inline struct Unk0215a070 *GetRoadParticleSystem(void) {
+    struct Unk02111fc4 *manager;
 
-    v1 = data_0215a070;
-    return v1 ? v1->mUnk_00 : 0;
+    manager = data_0215a070;
+    return manager ? manager->mUnk_00 : NULL;
 }
 
-void func_0211cf40(void) {
-    struct Unk0215a070 *v2;
-    struct Unk0215a080 *v3;
-    struct Unk0215a080 *v6;
-    struct Unk02081174 *v7;
-    struct Unk0215a080 *v8;
-    struct Unk02081174 *v9;
-    struct Unk0215a080 *v10;
-    s16 v11;
-    void *v12;
-    struct Unk0215a080 *v16;
-    struct Unk02081174 *v17;
-    struct Unk02081174 *v18;
-    struct Unk0215a080 *v19;
-    s32 v20;
-    struct Unk0215a080 *v21;
-    struct Unk02081174 *v22;
-    struct Unk02081174 *v23;
-    struct Unk02081174 *v24;
-    struct Unk02081174 *v25;
+// Scrolls the road effect; a touch replaces it, and an untouched one is freed off screen.
+void UpdateRoadEffect(void) {
+    struct Unk0215a070 *particles;
+    struct Unk0215a080 *road;
+    struct Unk0215a080 *scrollRoad;
+    struct Unk02081174 *emitter;
+    struct Unk0215a080 *followRoad;
+    struct Unk02081174 *followEmitter;
+    struct Unk0215a080 *leftRoad;
+    s16 touchIndex;
+    void *touch;
+    struct Unk0215a080 *newRoad;
+    struct Unk02081174 *newEmitter;
+    struct Unk02081174 *oldFollow;
+    struct Unk0215a080 *timerRoad;
+    s32 timer;
+    struct Unk0215a080 *effectRoad;
+    struct Unk02081174 *second;
+    struct Unk02081174 *third;
+    struct Unk02081174 *fourth;
+    struct Unk02081174 *fifth;
 
-    v2 = func_0211cf40_inline();
-    v3 = data_0215a080;
-    if (v3->mUnk_2c == 0) {
+    particles = GetRoadParticleSystem();
+    road = gRoad;
+    if (road->mUnk_2c == NULL) {
         return;
     }
-    v3->mUnk_1c.x -= MUL_FIXED12_ROUNDED(v3->mUnk_0c, 0x19a);
-    v6 = data_0215a080;
-    v7 = v6->mUnk_2c;
-    v7->mUnk_20.x = v6->mUnk_1c.x + v7->mUnk_18->mHeader->mPositionOffset.x;
-    v8 = data_0215a080;
-    v9 = v8->mUnk_3c;
-    if (v9 != 0) {
-        v9->mUnk_20.x = v8->mUnk_1c.x + v9->mUnk_18->mHeader->mPositionOffset.x;
+    road->mUnk_1c.x -= MUL_FIXED12_ROUNDED(road->mUnk_0c, 0x19a);
+    scrollRoad = gRoad;
+    emitter = scrollRoad->mUnk_2c;
+    emitter->mUnk_20.x = scrollRoad->mUnk_1c.x + emitter->mUnk_18->mHeader->mPositionOffset.x;
+    followRoad = gRoad;
+    followEmitter = followRoad->mUnk_3c;
+    if (followEmitter != NULL) {
+        followEmitter->mUnk_20.x = followRoad->mUnk_1c.x + followEmitter->mUnk_18->mHeader->mPositionOffset.x;
     }
-    v10 = data_0215a080;
-    if (v10->mUnk_1c.x < -0x1e000 && v10->mUnk_42 == 0) {
-        SPLManager_DeleteEmitter(v2, v10->mUnk_2c);
-        data_0215a080->mUnk_2c = 0;
-        v22 = data_0215a080->mUnk_30;
-        if (v22 != 0) {
-            SPLManager_DeleteEmitter(v2, v22);
-            data_0215a080->mUnk_30 = 0;
+    leftRoad = gRoad;
+    if (leftRoad->mUnk_1c.x < -0x1e000 && leftRoad->mUnk_42 == 0) {
+        SPLManager_DeleteEmitter(particles, leftRoad->mUnk_2c);
+        gRoad->mUnk_2c = NULL;
+        second = gRoad->mUnk_30;
+        if (second != NULL) {
+            SPLManager_DeleteEmitter(particles, second);
+            gRoad->mUnk_30 = NULL;
         }
-        v23 = data_0215a080->mUnk_34;
-        if (v23 != 0) {
-            SPLManager_DeleteEmitter(v2, v23);
-            data_0215a080->mUnk_34 = 0;
+        third = gRoad->mUnk_34;
+        if (third != NULL) {
+            SPLManager_DeleteEmitter(particles, third);
+            gRoad->mUnk_34 = NULL;
         }
-        v24 = data_0215a080->mUnk_38;
-        if (v24 != 0) {
-            SPLManager_DeleteEmitter(v2, v24);
-            data_0215a080->mUnk_38 = 0;
+        fourth = gRoad->mUnk_38;
+        if (fourth != NULL) {
+            SPLManager_DeleteEmitter(particles, fourth);
+            gRoad->mUnk_38 = NULL;
         }
-        v25 = data_0215a080->mUnk_3c;
-        if (v25 != 0) {
-            SPLManager_DeleteEmitter(v2, v25);
-            data_0215a080->mUnk_3c = 0;
+        fifth = gRoad->mUnk_3c;
+        if (fifth != NULL) {
+            SPLManager_DeleteEmitter(particles, fifth);
+            gRoad->mUnk_3c = NULL;
         }
         return;
     }
-    if (v10->mUnk_40 == 0 && v10->mUnk_42 == 0) {
-        for (v11 = 0; v11 < 1; v11++) {
-            v12 = func_02044980(v11);
-            if (v12 != 0) {
-                v11 = 1;
+    if (leftRoad->mUnk_40 == 0 && leftRoad->mUnk_42 == 0) {
+        for (touchIndex = 0; touchIndex < 1; touchIndex++) {
+            touch = func_02044980(touchIndex);
+            if (touch != NULL) {
+                touchIndex = 1;
             }
         }
-        if (func_020dc3d4(v12, &data_0215a080->mUnk_1c, 0x1000) != 0) {
-            SPLManager_DeleteEmitter(func_0211cf40_inline(), data_0215a080->mUnk_2c);
-            data_0215a080->mUnk_1c.y = 0;
-            data_0215a080->mUnk_2c = SPLManager_CreateEmitter(v2, 0x30, &data_0215a080->mUnk_1c);
-            v16 = data_0215a080;
-            v17 = v16->mUnk_2c;
-            if (v17 != 0) {
-                v17->mUnk_54 = v16->mUnk_28;
+        if (func_020dc3d4(touch, &gRoad->mUnk_1c, 0x1000) != 0) {
+            SPLManager_DeleteEmitter(GetRoadParticleSystem(), gRoad->mUnk_2c);
+            gRoad->mUnk_1c.y = 0;
+            gRoad->mUnk_2c = SPLManager_CreateEmitter(particles, 0x30, &gRoad->mUnk_1c);
+            newRoad = gRoad;
+            newEmitter = newRoad->mUnk_2c;
+            if (newEmitter != NULL) {
+                newEmitter->mUnk_54 = newRoad->mUnk_28;
             }
-            data_0215a080->mUnk_30 = SPLManager_CreateEmitter(v2, 0x31, &data_0215a080->mUnk_1c);
-            data_0215a080->mUnk_34 = SPLManager_CreateEmitter(v2, 0x35, &data_0215a080->mUnk_1c);
-            data_0215a080->mUnk_38 = SPLManager_CreateEmitter(v2, 0x36, &data_0215a080->mUnk_1c);
-            v18 = data_0215a080->mUnk_3c;
-            if (v18 != 0) {
-                SPLManager_DeleteEmitter(v2, v18);
-                data_0215a080->mUnk_3c = 0;
+            gRoad->mUnk_30 = SPLManager_CreateEmitter(particles, 0x31, &gRoad->mUnk_1c);
+            gRoad->mUnk_34 = SPLManager_CreateEmitter(particles, 0x35, &gRoad->mUnk_1c);
+            gRoad->mUnk_38 = SPLManager_CreateEmitter(particles, 0x36, &gRoad->mUnk_1c);
+            oldFollow = gRoad->mUnk_3c;
+            if (oldFollow != NULL) {
+                SPLManager_DeleteEmitter(particles, oldFollow);
+                gRoad->mUnk_3c = NULL;
             }
             func_ov004_0215a29c();
             func_0208f350(4);
-            data_0215a080->mUnk_42 = 1;
+            gRoad->mUnk_42 = 1;
         }
     } else {
-        v10->mUnk_40--;
+        leftRoad->mUnk_40--;
     }
-    v19 = data_0215a080;
-    v20 = v19->mUnk_44;
-    if (v20 <= 0) {
+    timerRoad = gRoad;
+    timer = timerRoad->mUnk_44;
+    if (timer <= 0) {
         return;
     }
-    v19->mUnk_44 = v20 - 1;
-    v21 = data_0215a080;
-    if (v21->mUnk_44 != 0) {
+    timerRoad->mUnk_44 = timer - 1;
+    effectRoad = gRoad;
+    if (effectRoad->mUnk_44 != 0) {
         return;
     }
-    data_0215a080->mUnk_3c = SPLManager_CreateEmitter(v2, 0x71, &v21->mUnk_1c);
+    gRoad->mUnk_3c = SPLManager_CreateEmitter(particles, 0x71, &effectRoad->mUnk_1c);
 }
 
-void func_0211ceec(void) {
-    struct Unk0215a080 *v1;
+void UpdateRoad(void) {
+    struct Unk0215a080 *road;
 
-    v1 = data_0215a080;
-    if (v1->mUnk_00 == 0) {
+    road = gRoad;
+    if (road->mUnk_00 == 0) {
         return;
     }
-    if (v1->mUnk_08 != 0) {
-        v1->mUnk_04 += v1->mUnk_0c;
+    if (road->mUnk_08 != 0) {
+        road->mUnk_04 += road->mUnk_0c;
     }
-    func_0211d2d8();
-    func_0211cf40();
+    UpdateRoadScenery();
+    UpdateRoadEffect();
 }
 
-void func_0211ced0(struct DogObject *a0) {
-    func_020ca670(a0, &data_0215a080->mUnk_230);
+void AddRoadDrawList(struct DogObject *view) {
+    func_020ca670(view, &gRoad->mUnk_230);
 }
 
-void func_0211cce0(s32 a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    struct ModelObject *v4;
-    s32 v7;
-    s32 v9;
-    struct ModelObject *v10;
-    s32 v12;
-    s32 v13;
-    s32 b4;
-    s32 b8;
+void SetupRoadArea(s32 area) {
+    s32 row;
+    s32 index;
+    s32 copy;
+    struct ModelObject *object;
+    s32 half;
+    s32 found;
+    struct ModelObject *placed;
+    s32 fraction;
+    s32 spacing;
+    s32 modelIndex;
+    s32 copyIndex;
 
-    v1 = 0;
-    data_0215a080->mUnk_14 = a0;
-    data_0215a080->mUnk_18 = a0;
-    data_0215a080->mUnk_12 = -1;
-    data_0215a080->mUnk_10 = v1;
-    data_0215a080->mUnk_04 = v1;
-    for (v1 = 0; v1 < 3; v1++) {
-        for (v2 = 0; v2 < 8; v2++) {
-            for (v3 = 0; v3 < 5; v3++) {
-                v4 = data_0215a080->mUnk_50[v1][v2].mUnk_00[v3];
-                if (v4) {
-                    v4->mNode.mListFlags = v4->mNode.mListFlags | 1;
+    row = 0;
+    gRoad->mUnk_14 = area;
+    gRoad->mUnk_18 = area;
+    gRoad->mUnk_12 = -1;
+    gRoad->mUnk_10 = row;
+    gRoad->mUnk_04 = row;
+    for (row = 0; row < 3; row++) {
+        for (index = 0; index < 8; index++) {
+            for (copy = 0; copy < 5; copy++) {
+                object = gRoad->mUnk_50[row][index].mUnk_00[copy];
+                if (object) {
+                    object->mNode.mListFlags = object->mNode.mListFlags | 1;
                 }
             }
         }
     }
-    for (v1 = 0; v1 < 3; v1++) {
-        v7 = data_0213187c.mUnk_00[v1] >> 1;
-        for (v2 = -v7; v2 <= v7; v2++) {
-            func_0211d8f4(a0, v1, &b4, &b8);
-            v9 = b4;
-            if (v9 >= 0) {
-                v10 = data_0215a080->mUnk_50[v1][v9].mUnk_00[b8];
-                v10->mNode.mListFlags = v10->mNode.mListFlags & ~1;
-                v12 = func_0211cce0_inline();
-                v13 = data_02131888[v1];
-                v10->mPos.x = v2 * (v13 + MUL_FIXED12_ROUNDED(v12, v13 >> 1) + (v13 >> 1));
-                v10->mAlpha = 0x1f;
+    for (row = 0; row < 3; row++) {
+        half = gRoadCopyCounts.mSceneryCounts[row] >> 1;
+        for (index = -half; index <= half; index++) {
+            PickRoadScenery(area, row, &modelIndex, &copyIndex);
+            found = modelIndex;
+            if (found >= 0) {
+                placed = gRoad->mUnk_50[row][found].mUnk_00[copyIndex];
+                placed->mNode.mListFlags = placed->mNode.mListFlags & ~1;
+                fraction = RollRoadSetupFraction();
+                spacing = gRoadModelSpacings[row];
+                placed->mPos.x = index * (spacing + MUL_FIXED12_ROUNDED(fraction, spacing >> 1) + (spacing >> 1));
+                placed->mAlpha = 0x1f;
             }
         }
     }
-    func_0208ee78(data_0215a080->mUnk_14);
+    func_0208ee78(gRoad->mUnk_14);
 }
 
-void func_0211cb24(s32 a0) {
-    struct Unk0215a080 *v1;
-    s32 v2;
-    u32 v3;
-    s32 v4;
-    struct Unk0215a080 *v5;
-    struct ModelObject *v6;
-    struct Unk0215a080 *v9;
-    struct ModelObject *v10;
-    struct Unk0215a080 *v13;
-    struct ModelObject *v14;
+void RequestRoadArea(s32 area) {
+    struct Unk0215a080 *road;
+    s32 model;
+    u32 count;
+    s32 copy;
+    struct Unk0215a080 *firstRoad;
+    struct ModelObject *firstObject;
+    struct Unk0215a080 *secondRoad;
+    struct ModelObject *secondObject;
+    struct Unk0215a080 *thirdRoad;
+    struct ModelObject *thirdObject;
 
-    v1 = data_0215a080;
-    if (v1->mUnk_18 == a0) {
+    road = gRoad;
+    if (road->mUnk_18 == area) {
         return;
     }
-    if (v1->mUnk_12 != -1) {
+    if (road->mUnk_12 != -1) {
         return;
     }
-    v1->mUnk_18 = a0;
-    data_0215a080->mUnk_12 = data_021318c4[a0].mUnk_10;
-    v3 = data_0213187c.mUnk_02;
-    for (v2 = 0; v2 < 8; v2++) {
-        v4 = 0;
-        if ((s32) v3 > 0) {
+    road->mUnk_18 = area;
+    gRoad->mUnk_12 = gRoadAreaModels[area].mAreaModelId;
+    count = gRoadCopyCounts.mAreaModelCount;
+    for (model = 0; model < 8; model++) {
+        copy = 0;
+        if ((s32) count > 0) {
             do {
-                v5 = data_0215a080;
-                v6 = v5->mUnk_190[v2].mUnk_00[v4];
-                if (v6 != 0) {
-                    func_020ca4b8(&v5->mUnk_230, &v6->mNode);
+                firstRoad = gRoad;
+                firstObject = firstRoad->mUnk_190[model].mUnk_00[copy];
+                if (firstObject != NULL) {
+                    func_020ca4b8(&firstRoad->mUnk_230, &firstObject->mNode);
                 }
-                v4++;
-            } while (v4 < (s32) v3);
+                copy++;
+            } while (copy < (s32) count);
         }
     }
-    for (v2 = 0; v2 < 8; v2++) {
-        v4 = 0;
-        if ((s32) v3 > 0) {
+    for (model = 0; model < 8; model++) {
+        copy = 0;
+        if ((s32) count > 0) {
             do {
-                v9 = data_0215a080;
-                if (v2 == data_021318c4[v9->mUnk_14].mUnk_10 && (v10 = v9->mUnk_190[v2].mUnk_00[v4]) != 0) {
-                    func_020ca4f4(&v9->mUnk_230, &v10->mNode);
+                secondRoad = gRoad;
+                if (model == gRoadAreaModels[secondRoad->mUnk_14].mAreaModelId &&
+                    (secondObject = secondRoad->mUnk_190[model].mUnk_00[copy]) != NULL) {
+                    func_020ca4f4(&secondRoad->mUnk_230, &secondObject->mNode);
                 }
-                v4++;
-            } while (v4 < (s32) v3);
+                copy++;
+            } while (copy < (s32) count);
         }
     }
-    for (v2 = 0; v2 < 8; v2++) {
-        v4 = 0;
-        if ((s32) v3 > 0) {
+    for (model = 0; model < 8; model++) {
+        copy = 0;
+        if ((s32) count > 0) {
             do {
-                v13 = data_0215a080;
-                if (v2 != data_021318c4[v13->mUnk_14].mUnk_10 && (v14 = v13->mUnk_190[v2].mUnk_00[v4]) != 0) {
-                    func_020ca4f4(&v13->mUnk_230, &v14->mNode);
+                thirdRoad = gRoad;
+                if (model != gRoadAreaModels[thirdRoad->mUnk_14].mAreaModelId &&
+                    (thirdObject = thirdRoad->mUnk_190[model].mUnk_00[copy]) != NULL) {
+                    func_020ca4f4(&thirdRoad->mUnk_230, &thirdObject->mNode);
                 }
-                v4++;
-            } while (v4 < (s32) v3);
+                copy++;
+            } while (copy < (s32) count);
         }
     }
 }
 
-void func_0211cac0(s32 a0) {
-    struct Unk0215a080 *v1;
+void SetRoadScrollSpeed(s32 dogSpeedX) {
+    struct Unk0215a080 *road;
 
-    data_0215a080->mUnk_0c = MUL_FIXED12_ROUNDED(a0, 0xa000);
-    v1 = data_0215a080;
-    v1->mUnk_48->mNsbtaAnims->mUnk_08 = v1->mUnk_0c;
+    gRoad->mUnk_0c = MUL_FIXED12_ROUNDED(dogSpeedX, 0xa000);
+    road = gRoad;
+    road->mUnk_48->mNsbtaAnims->mUnk_08 = road->mUnk_0c;
 }
 
-s32 func_0211ca70(void) {
-    s32 v1;
+// Fraction of one step walked so far; a full step starts over.
+s32 UpdateRoadStepProgress(void) {
+    s32 progress;
 
-    v1 = FX_Div(data_0215a080->mUnk_04, 0x64000);
-    if (v1 >= 0x1000) {
-        data_0215a080->mUnk_04 = 0;
+    progress = FX_Div(gRoad->mUnk_04, 0x64000);
+    if (progress >= 0x1000) {
+        gRoad->mUnk_04 = 0;
         return 0x1000;
     }
-    return v1;
+    return progress;
 }
 
-void func_0211ca50(void) {
-    data_0215a080->mUnk_04 = 0;
-    data_0215a080->mUnk_08 = 0;
+void StopRoadProgress(void) {
+    gRoad->mUnk_04 = 0;
+    gRoad->mUnk_08 = 0;
 }
 
-struct Unk0215a080 *func_0211ca38(void) {
-    struct Unk0215a080 *v1;
+struct Unk0215a080 *StartRoadProgress(void) {
+    struct Unk0215a080 *road;
 
-    v1 = data_0215a080;
-    v1->mUnk_08 = 1;
-    return v1;
+    road = gRoad;
+    road->mUnk_08 = 1;
+    return road;
 }
 
-s32 func_0211c9e4(void) {
-    s32 v1;
+s32 GetRoadScrollPerFrame(void) {
+    s32 speed;
 
-    v1 = data_0215a080->mUnk_0c;
-    return MUL_FIXED12_ROUNDED(v1, 0x19a);
+    speed = gRoad->mUnk_0c;
+    return MUL_FIXED12_ROUNDED(speed, 0x19a);
 }
 
-s32 func_0211c9dc(void) {
+s32 GetRoadEdgeX(void) {
     return 0x1e000;
 }
 
-void func_0211c830(Vec3 *a0, s32 a1) {
-    struct Unk02111fc4 *v1;
-    struct Unk0215a070 *v2;
-    struct Unk02081174 *v3;
-    struct Unk02081174 *v4;
-    struct Unk02081174 *v5;
-    struct Unk02081174 *v6;
-    struct Unk02081174 *v7;
-    struct Unk02081174 *v9;
-    s16 v10;
+void CreateRoadEffect(Vec3 *position, s32 angle) {
+    struct Unk02111fc4 *manager;
+    struct Unk0215a070 *particles;
+    struct Unk02081174 *first;
+    struct Unk02081174 *second;
+    struct Unk02081174 *third;
+    struct Unk02081174 *fourth;
+    struct Unk02081174 *fifth;
+    struct Unk02081174 *effect;
+    s16 emitterAngle;
 
-    v1 = data_0215a070;
-    v2 = v1 ? v1->mUnk_00 : 0;
-    v3 = data_0215a080->mUnk_2c;
-    if (v3) {
-        SPLManager_DeleteEmitter(v2, v3);
-        data_0215a080->mUnk_2c = 0;
+    manager = data_0215a070;
+    particles = manager ? manager->mUnk_00 : NULL;
+    first = gRoad->mUnk_2c;
+    if (first) {
+        SPLManager_DeleteEmitter(particles, first);
+        gRoad->mUnk_2c = NULL;
     }
-    v4 = data_0215a080->mUnk_30;
-    if (v4) {
-        SPLManager_DeleteEmitter(v2, v4);
-        data_0215a080->mUnk_30 = 0;
+    second = gRoad->mUnk_30;
+    if (second) {
+        SPLManager_DeleteEmitter(particles, second);
+        gRoad->mUnk_30 = NULL;
     }
-    v5 = data_0215a080->mUnk_34;
-    if (v5) {
-        SPLManager_DeleteEmitter(v2, v5);
-        data_0215a080->mUnk_34 = 0;
+    third = gRoad->mUnk_34;
+    if (third) {
+        SPLManager_DeleteEmitter(particles, third);
+        gRoad->mUnk_34 = NULL;
     }
-    v6 = data_0215a080->mUnk_38;
-    if (v6) {
-        SPLManager_DeleteEmitter(v2, v6);
-        data_0215a080->mUnk_38 = 0;
+    fourth = gRoad->mUnk_38;
+    if (fourth) {
+        SPLManager_DeleteEmitter(particles, fourth);
+        gRoad->mUnk_38 = NULL;
     }
-    v7 = data_0215a080->mUnk_3c;
-    if (v7) {
-        SPLManager_DeleteEmitter(v2, v7);
-        data_0215a080->mUnk_3c = 0;
+    fifth = gRoad->mUnk_3c;
+    if (fifth) {
+        SPLManager_DeleteEmitter(particles, fifth);
+        gRoad->mUnk_3c = NULL;
     }
-    data_0215a080->mUnk_2c = SPLManager_CreateEmitter(v2, 0x3d, a0);
-    v9 = data_0215a080->mUnk_2c;
-    if (v9) {
-        v10 = a1;
-        v9->mUnk_54 = v10;
-        data_0215a080->mUnk_2c->mUnk_58 = 0xffff;
-        data_0215a080->mUnk_1c = *a0;
-        data_0215a080->mUnk_1c.y = 0x19a;
-        data_0215a080->mUnk_28 = v10;
-        data_0215a080->mUnk_40 = 0x28;
-        data_0215a080->mUnk_42 = 0;
+    gRoad->mUnk_2c = SPLManager_CreateEmitter(particles, 0x3d, position);
+    effect = gRoad->mUnk_2c;
+    if (effect) {
+        emitterAngle = angle;
+        effect->mUnk_54 = emitterAngle;
+        gRoad->mUnk_2c->mUnk_58 = 0xffff;
+        gRoad->mUnk_1c = *position;
+        gRoad->mUnk_1c.y = 0x19a;
+        gRoad->mUnk_28 = emitterAngle;
+        gRoad->mUnk_40 = 0x28;
+        gRoad->mUnk_42 = 0;
     }
-    data_0215a080->mUnk_44 = 0x1e;
+    gRoad->mUnk_44 = 0x1e;
     func_ov004_0215a2f8();
 }

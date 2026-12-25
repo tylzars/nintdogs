@@ -444,9 +444,9 @@ void *func_020d7678(void *a0) {
     func_020d7d24(a0, data_02159e78->mUnk_06, data_02159e74->mUnk_00);
     if (data_02159e78->mUnk_06 == 0x18) {
         if (data_02159e7c->mUnk_00 == 0xc) {
-            func_0211dae4(a0, data_02159e80->mUnk_00);
+            LoadRoad(a0, data_02159e80->mUnk_00);
         } else {
-            func_0211dae4(a0, 8);
+            LoadRoad(a0, ROAD_AREA_ALL);
         }
     }
     func_020c81b8(a0, func_020d8e00());
@@ -588,8 +588,8 @@ void *func_020d7678(void *a0) {
     v13 = func_02003558(a0);
     func_020d8674(v13, v12);
     func_020034bc(v13);
-    if (func_0211e104() != 0) {
-        func_0211ced0(v6);
+    if (IsRoadLoaded() != 0) {
+        AddRoadDrawList(v6);
     }
     func_020436d8(v6);
     func_020a67f8(v6);
@@ -640,11 +640,11 @@ void func_020d73dc(void) {
     func_020dcbdc();
     func_02041de0();
     func_020c81a4();
-    if (func_0211e104() != 0) {
-        func_0211da1c();
+    if (IsRoadLoaded() != 0) {
+        ReleaseRoad();
     }
     func_020d8a2c();
-    if (func_0211e120() != 0) {
+    if (IsTakeWalkActive() != 0) {
         func_ov004_0216279c();
     }
     if (data_02159eb4) {

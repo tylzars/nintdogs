@@ -4,11 +4,11 @@
 
 struct Unk0211fa88;
 
-s32 func_0211e104(void);
-s32 func_0211e120(void);
-void func_0211e158(void);
-void func_0211e174(void);
-void func_0211e178(void);
-void func_0211e1a4(void);
-void func_0211e1a8(void);
-void func_0211e1ac(struct Unk0211fa88 *a0);
+BOOL IsRoadLoaded(void);
+BOOL IsTakeWalkActive(void);
+void UpdateOwnerInfoSceneLeave(void);
+void NopSetupOwnerInfoSceneLeave(void);
+void UpdateOwnerInfoSceneEnter(void);
+void NopSetupOwnerInfoSceneEnter(void);
+void NopOwnerInfoSceneAfterTransfer(void);
+void OwnerInfoSceneBeforeTransfer(struct Unk0211fa88 *scene);

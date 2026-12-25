@@ -99,7 +99,7 @@ void func_020a6df8(s16 a0) {
         void (*b0[117])() = {func_021145d4,
                              func_021136a0,
                              func_02114534,
-                             func_0211c790,
+                             InitBallBItem,
                              func_02119904,
                              func_02119890,
                              func_0211981c,

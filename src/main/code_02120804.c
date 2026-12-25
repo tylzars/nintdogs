@@ -62,63 +62,63 @@
 struct SceneHandlers data_0214b8d8 = {0,
                                       'rthD',
                                       'OpBi',
-                                      func_0212101c,
-                                      func_02121018,
-                                      func_02121014,
-                                      func_02120a10,
-                                      func_02120888,
-                                      (s32(*)()) func_02120884,
-                                      func_02120874,
-                                      func_02120848,
-                                      func_02120844,
-                                      func_02120804};
+                                      InitOptionBirthScene,
+                                      NopUpdateOptionBirthScene,
+                                      NopSetupOptionBirthSceneMain,
+                                      UpdateOptionBirthSceneMain,
+                                      OptionBirthSceneBeforeTransfer,
+                                      (s32(*)()) NopOptionBirthSceneAfterTransfer,
+                                      SetupOptionBirthSceneEnter,
+                                      UpdateOptionBirthSceneEnter,
+                                      NopSetupOptionBirthSceneLeave,
+                                      UpdateOptionBirthSceneLeave};
 
-void func_02120888(struct Unk02120a10 *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+void OptionBirthSceneBeforeTransfer(struct OptionBirthScene *scene) {
+    s32 state;
+    s32 alpha;
+    s32 windowState;
 
     if (data_02159eb4->mState == 1) {
         reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0x1200;
     } else {
         reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT | 0x1200;
     }
-    SetSubBg1Offset_inline(0, -a0->mUnk_0c >> 0xc);
-    v1 = a0->mUnk_00;
-    if (v1 == 0 || v1 == 5) {
-        v2 = a0->mUnk_10 >> 0xc;
-        G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 0x12, 6, v2, 0x10 - v2);
+    SetSubBg1Offset_inline(0, -scene->mSlideY >> 0xc);
+    state = scene->mState;
+    if (state == 0 || state == 5) {
+        alpha = scene->mBlendLevel >> 0xc;
+        G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 0x12, 6, alpha, 0x10 - alpha);
     }
-    v3 = a0->mUnk_00;
-    if (v3 != 0 && v3 != 5) {
+    windowState = scene->mState;
+    if (windowState != 0 && windowState != 5) {
         return;
     }
     reg_G2S_DB_WININ = (u32) ((reg_G2S_DB_WININ & ~0x3f) | 0x1f) | 0x20;
     reg_G2S_DB_WININ = (u32) ((reg_G2S_DB_WININ & ~0x3f00) | 0x1f00) | 0x2000;
     reg_G2S_DB_WINOUT = (u32) ((reg_G2S_DB_WINOUT & ~0x3f) | 0x1d) | 0x20;
-    SetSubWindow0Rect_inline(0x0, a0->mUnk_0c >> 0xc, 0x96, 0xc0);
-    SetSubWindow1Rect_inline(0x64, a0->mUnk_0c >> 0xc, 0x0, 0xc0);
+    SetSubWindow0Rect_inline(0x0, scene->mSlideY >> 0xc, 0x96, 0xc0);
+    SetSubWindow1Rect_inline(0x64, scene->mSlideY >> 0xc, 0x0, 0xc0);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0xe000) | 0x6000;
 }
 
-void func_02120884(void) {}
+void NopOptionBirthSceneAfterTransfer(void) {}
 
-void func_02120874(void) {
+void SetupOptionBirthSceneEnter(void) {
     func_02003d80(0x14);
 }
 
-void func_02120848(void) {
+void UpdateOptionBirthSceneEnter(void) {
     if (func_020039c8() == 0) {
         return;
     }
     func_020edc34();
 }
 
-void func_02120844(void) {}
+void NopSetupOptionBirthSceneLeave(void) {}
 
-void func_02120804(struct Unk02120a10 *a0) {
-    if (a0->mUnk_64 == 0) {
-        func_020cf134(&a0->mUnk_b8);
+void UpdateOptionBirthSceneLeave(struct OptionBirthScene *scene) {
+    if (scene->mExitButtonIndex == 0) {
+        func_020cf134(&scene->mProfile);
     }
     data_02159eb4->mLeaveDone = 1;
 }

@@ -647,8 +647,8 @@ void func_0209be50(struct Unk0209ba74 *a0) {
     func_020f1ba4(0, v14, a0->mUnk_28[7].mUnk_00, a0->mUnk_28[7].mUnk_02, v36);
     v37 = v1->mUnk_00;
     if (v37 != 4 && v37 != 3) {
-        func_0211a450(v1->mUnk_08 & 0xff, (u16) v1->mUnk_0a);
-        func_0211a438();
+        RequestItemView3dItem(v1->mUnk_08 & 0xff, (u16) v1->mUnk_0a);
+        ShowItemView3dModel();
     }
     v38 = &a0->mUnk_1cc0;
     v39 = &a0->mUnk_1ce0;

@@ -35,7 +35,7 @@
 #include "code_02080ba4.h"
 #include "code_02080b4c.h"
 
-const struct Unk02131ad8 gItemPickCount = {
+const struct ItemPickCount gItemPickCount = {
     227,
     {
         355, 385, 515, 440, 2505, 2680, 250, 280, 395, 335, 2100, 2230, 145, 175, 275, 230, 1695, 1780,

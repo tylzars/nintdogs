@@ -227,7 +227,7 @@ void func_020d03b4(s32 a0) {
 
 static inline s16 func_020d0304_inline(void) {
     struct Unk020ce118 *v1;
-    struct Unk020ce674 *v2;
+    struct OptionSettings *v2;
     s32 v3;
 
     v1 = data_02159e38->mUnk_141c;

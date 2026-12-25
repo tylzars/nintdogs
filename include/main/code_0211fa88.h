@@ -4,18 +4,18 @@
 
 struct Unk0211fa88;
 struct Unk0211ffc0Y;
-struct Unk02131998;
+struct DogMarkCellPair;
 
-struct Unk02131998 {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 mUnk_01;
+struct DogMarkCellPair {
+    /* 0 */ u8 mFirstCellId;
+    /* 1 */ u8 mSecondCellId;
 };
 
-extern const u8 data_02131984;
-extern const u8 data_02131988;
-extern const u8 data_0213198c[];
-extern const u8 data_02131994[];
-extern const struct Unk02131998 data_02131998[];
-extern const u8 data_021319a0[];
+extern const u8 gOwnerInfoEditButtonCellId;
+extern const u8 gOwnerInfoIconCellId;
+extern const u8 gOwnerInfoEditSlideCellIds[];
+extern const u8 gOwnerInfoButtonCellCounts[];
+extern const struct DogMarkCellPair gOwnerInfoDogMarkCells[];
+extern const u8 gOwnerInfoPageCellIds[];
 
-void func_0211fa88(struct Unk0211fa88 *a0);
+void UpdateOwnerInfoSceneCells(struct Unk0211fa88 *scene);

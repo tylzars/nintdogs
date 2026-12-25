@@ -61,7 +61,7 @@ void func_ov004_0216be20(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0x12;
     func_0202674c(a0);
     func_02025ba0(a0);
-    if (func_0211e120() != 0) {
+    if (IsTakeWalkActive() != 0) {
         a0->mMoveTargetPos.x = 0;
         a0->mMoveTargetPos.y = 0;
         a0->mMoveTargetPos.z = func_02028114(a0) * -3;

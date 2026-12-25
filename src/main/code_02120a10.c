@@ -17,204 +17,204 @@
 #include "main/code_02121b24.h"
 #include "main/code_02121608.h"
 
-static inline s32 func_02120a10_inline(struct Unk02120a10 *a0, s32 a1) {
-    switch (a1) {
+static inline s32 IsOptionBirthArrowHeld(struct OptionBirthScene *scene, s32 rectId) {
+    switch (rectId) {
         case 0:
-            if (a0->mUnk_18[0][0] != 0) {
+            if (scene->mArrowPressed[0][0] != 0) {
                 return 1;
             }
         case 1:
-            if (a0->mUnk_18[1][0] != 0) {
+            if (scene->mArrowPressed[1][0] != 0) {
                 return 1;
             }
         case 2:
-            if (a0->mUnk_18[0][1] != 0) {
+            if (scene->mArrowPressed[0][1] != 0) {
                 return 1;
             }
         case 3:
-            if (a0->mUnk_18[1][1] != 0) {
+            if (scene->mArrowPressed[1][1] != 0) {
                 return 1;
             }
     }
     return 0;
 }
 
-static inline void func_02120a10_inline2(struct Unk02120a10 *a0) {
-    s32 v1;
-    s32 v2;
+static inline void ClearOptionBirthArrowPresses(struct OptionBirthScene *scene) {
+    s32 field;
+    s32 direction;
 
-    for (v1 = 0; v1 < 2; v1++) {
-        for (v2 = 0; v2 < 2; v2++) {
-            a0->mUnk_18[v1][v2] = 0;
+    for (field = 0; field < 2; field++) {
+        for (direction = 0; direction < 2; direction++) {
+            scene->mArrowPressed[field][direction] = 0;
         }
     }
 }
 
-void func_02120a10(struct Unk02120a10 *a0) {
-    s32 v1;
-    s32 v3;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v25;
-    s32 v33;
-    s32 *v2;
+void UpdateOptionBirthSceneMain(struct OptionBirthScene *scene) {
+    s32 state;
+    s32 arrived;
+    s32 slid;
+    s32 touchX;
+    s32 touchY;
+    s32 rectId;
+    s32 pressed;
+    s32 heldRect;
+    s32 repeatRect;
+    s32 gone;
+    s32 *savedChoice;
 
-    a0->mUnk_00 = a0->mUnk_04;
-    v1 = a0->mUnk_00;
-    v2 = &a0->mUnk_1ca4;
-    switch (v1) {
+    scene->mState = scene->mNextState;
+    state = scene->mState;
+    savedChoice = &scene->mSavedChoice;
+    switch (state) {
         case 0:
-            v3 = 1;
-            a0->mUnk_0c -= 0x6aaa;
-            if (a0->mUnk_0c <= 0) {
-                a0->mUnk_0c = 0;
+            arrived = 1;
+            scene->mSlideY -= 0x6aaa;
+            if (scene->mSlideY <= 0) {
+                scene->mSlideY = 0;
             } else {
-                v3 = 0;
+                arrived = 0;
             }
-            a0->mUnk_10 += 0xb60;
-            if (a0->mUnk_10 >= 0x10000) {
-                a0->mUnk_10 = 0x10000;
+            scene->mBlendLevel += 0xb60;
+            if (scene->mBlendLevel >= 0x10000) {
+                scene->mBlendLevel = 0x10000;
             } else {
-                v3 = 0;
+                arrived = 0;
             }
-            if (v3 != 0) {
-                a0->mUnk_04 = 1;
+            if (arrived != 0) {
+                scene->mNextState = 1;
             }
             break;
         case 1:
-            v6 = 1;
-            a0->mUnk_14 -= 0x6aaa;
-            if (a0->mUnk_14 <= 0) {
-                a0->mUnk_14 = 0;
+            slid = 1;
+            scene->mArrowOffsetY -= 0x6aaa;
+            if (scene->mArrowOffsetY <= 0) {
+                scene->mArrowOffsetY = 0;
             } else {
-                v6 = 0;
+                slid = 0;
             }
-            if (v6 != 0) {
-                a0->mUnk_04 = 2;
+            if (slid != 0) {
+                scene->mNextState = 2;
             }
             break;
         case 2:
             if (data_02159eb4->mSubTouchEnabled != 0) {
-                v7 = gTouchState.mX;
-                v8 = gTouchState.mY;
-                v9 = func_021027bc(2, v7, v8);
+                touchX = gTouchState.mX;
+                touchY = gTouchState.mY;
+                rectId = func_021027bc(2, touchX, touchY);
                 if ((gTouchState.mFlags & 2) != 0) {
-                    if (v9 == 4) {
-                        InitButton(&a0->mUnk_28, 2, 0x1a, 1, 4, 5, 0, 0, 0, 0xa, 0);
-                        PressButton(&a0->mUnk_28, (s16) v7, (s16) v8);
-                        a0->mUnk_64 = 0;
-                        a0->mUnk_04 = 3;
+                    if (rectId == 4) {
+                        InitButton(&scene->mButton, 2, 0x1a, 1, 4, 5, 0, 0, 0, 0xa, 0);
+                        PressButton(&scene->mButton, (s16) touchX, (s16) touchY);
+                        scene->mExitButtonIndex = 0;
+                        scene->mNextState = 3;
                         func_0208ff8c(0);
-                    } else if (v9 == 5) {
-                        InitButton(&a0->mUnk_28, 2, 0x1b, 1, 4, 5, 0, 0, 0, 0xa, 0xa);
-                        PressButton(&a0->mUnk_28, (s16) v7, (s16) v8);
-                        a0->mUnk_64 = 1;
-                        a0->mUnk_04 = 3;
+                    } else if (rectId == 5) {
+                        InitButton(&scene->mButton, 2, 0x1b, 1, 4, 5, 0, 0, 0, 0xa, 0xa);
+                        PressButton(&scene->mButton, (s16) touchX, (s16) touchY);
+                        scene->mExitButtonIndex = 1;
+                        scene->mNextState = 3;
                         func_0208ff8c(1);
                     } else {
-                        v10 = 1;
-                        switch (v9) {
+                        pressed = 1;
+                        switch (rectId) {
                             case 0:
-                                a0->mUnk_18[0][0] = v10;
+                                scene->mArrowPressed[0][0] = pressed;
                                 break;
                             case 1:
-                                a0->mUnk_18[1][0] = v10;
+                                scene->mArrowPressed[1][0] = pressed;
                                 break;
                             case 2:
-                                a0->mUnk_18[0][1] = v10;
+                                scene->mArrowPressed[0][1] = pressed;
                                 break;
                             case 3:
-                                a0->mUnk_18[1][1] = v10;
+                                scene->mArrowPressed[1][1] = pressed;
                                 break;
                             default:
-                                v10 = 0;
+                                pressed = 0;
                                 break;
                         }
-                        if (v10 != 0) {
-                            func_02121328(v9, &a0->mUnk_b8.mUnk_5a, &a0->mUnk_b8.mUnk_5b);
-                            a0->mUnk_08 = 0x1e;
-                            a0->mUnk_64 = -1;
-                            a0->mUnk_04 = 3;
+                        if (pressed != 0) {
+                            ChangeOptionBirthDate(rectId, &scene->mProfile.mUnk_5a, &scene->mProfile.mUnk_5b);
+                            scene->mRepeatTimer = 0x1e;
+                            scene->mExitButtonIndex = -1;
+                            scene->mNextState = 3;
                         }
                     }
                 }
             }
             break;
         case 3:
-            if (a0->mUnk_64 != -1) {
-                if (UpdateButton(&a0->mUnk_28) != 0) {
+            if (scene->mExitButtonIndex != -1) {
+                if (UpdateButton(&scene->mButton) != NULL) {
                     func_02003c00(0x14);
-                    a0->mUnk_04 = 5;
+                    scene->mNextState = 5;
                     func_0208ff8c(0x34);
                 }
                 break;
             }
-            (a0->mUnk_08)--;
+            (scene->mRepeatTimer)--;
             if ((gTouchState.mFlags & 1) == 0) {
-                if (a0->mUnk_08 <= 0x18) {
-                    a0->mUnk_04 = 2;
-                    func_02120a10_inline2(a0);
+                if (scene->mRepeatTimer <= 0x18) {
+                    scene->mNextState = 2;
+                    ClearOptionBirthArrowPresses(scene);
                 }
                 break;
             }
-            if (a0->mUnk_08 > 0) {
+            if (scene->mRepeatTimer > 0) {
                 break;
             }
             if (data_02159eb4->mSubTouchEnabled != 0) {
-                v11 = func_021027bc(2, gTouchState.mX, gTouchState.mY);
-                if (func_02120a10_inline(a0, v11) != 0) {
-                    func_02121328(v11, &a0->mUnk_b8.mUnk_5a, &a0->mUnk_b8.mUnk_5b);
-                    a0->mUnk_08 = 0xa;
-                    a0->mUnk_04 = 4;
-                    func_02121430(a0);
+                heldRect = func_021027bc(2, gTouchState.mX, gTouchState.mY);
+                if (IsOptionBirthArrowHeld(scene, heldRect) != 0) {
+                    ChangeOptionBirthDate(heldRect, &scene->mProfile.mUnk_5a, &scene->mProfile.mUnk_5b);
+                    scene->mRepeatTimer = 0xa;
+                    scene->mNextState = 4;
+                    DrawOptionBirthScene(scene);
                     return;
                 }
             }
-            a0->mUnk_04 = 2;
-            func_02120a10_inline2(a0);
+            scene->mNextState = 2;
+            ClearOptionBirthArrowPresses(scene);
             break;
         case 4:
-            (a0->mUnk_08)--;
+            (scene->mRepeatTimer)--;
             if (data_02159eb4->mSubTouchEnabled != 0) {
-                v25 = func_021027bc(2, gTouchState.mX, gTouchState.mY);
-                if (func_02120a10_inline(a0, v25) != 0) {
-                    if (a0->mUnk_08 <= 0) {
-                        func_02121328(v25, &a0->mUnk_b8.mUnk_5a, &a0->mUnk_b8.mUnk_5b);
-                        a0->mUnk_08 = 0xa;
+                repeatRect = func_021027bc(2, gTouchState.mX, gTouchState.mY);
+                if (IsOptionBirthArrowHeld(scene, repeatRect) != 0) {
+                    if (scene->mRepeatTimer <= 0) {
+                        ChangeOptionBirthDate(repeatRect, &scene->mProfile.mUnk_5a, &scene->mProfile.mUnk_5b);
+                        scene->mRepeatTimer = 0xa;
                     }
-                    func_02121430(a0);
+                    DrawOptionBirthScene(scene);
                     return;
                 }
             }
-            a0->mUnk_04 = 2;
-            func_02120a10_inline2(a0);
+            scene->mNextState = 2;
+            ClearOptionBirthArrowPresses(scene);
             break;
         case 5:
-            v33 = 1;
+            gone = 1;
             if (func_02003a34() == 0) {
-                v33 = 0;
+                gone = 0;
             }
-            a0->mUnk_0c += 0x6aaa;
-            if (a0->mUnk_0c >= 0x64000) {
-                a0->mUnk_0c = 0x64000;
+            scene->mSlideY += 0x6aaa;
+            if (scene->mSlideY >= 0x64000) {
+                scene->mSlideY = 0x64000;
             } else {
-                v33 = 0;
+                gone = 0;
             }
-            a0->mUnk_10 -= 0x1111;
-            if (a0->mUnk_10 <= 0) {
-                a0->mUnk_10 = 0;
+            scene->mBlendLevel -= 0x1111;
+            if (scene->mBlendLevel <= 0) {
+                scene->mBlendLevel = 0;
             } else {
-                v33 = 0;
+                gone = 0;
             }
-            if (v33 != 0) {
-                *v2 = -1;
+            if (gone != 0) {
+                *savedChoice = -1;
                 func_020eea98(0x11);
             }
             break;
     }
-    func_02121430(a0);
+    DrawOptionBirthScene(scene);
 }

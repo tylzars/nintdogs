@@ -25,17 +25,17 @@ struct Unk0211ae3c {
     /* 013c */ s32 mUnk_13c[4];
     /* 014c */ s32 mUnk_14c;
     /* 0150 */ u8 pad_150[0x1b40];
-    /* 1c90 */ s32 mUnk_1c90;
+    /* 1c90 */ s32 mSavedChoice;
 };
 
 extern struct SceneHandlers data_0214b324;
 
-void func_0211ae24(void);
-void func_0211ae28(void);
-void func_0211ae3c(struct Unk0211ae3c *a0);
-void func_0211b2d0(void);
-void func_0211b2d4(void);
-void func_0211b2d8(struct Unk0211ae3c *a0);
+void NopOptionTopSceneAfterTransfer(void);
+void OptionTopSceneBeforeTransfer(void);
+void UpdateOptionTopSceneMain(struct Unk0211ae3c *scene);
+void NopSetupOptionTopSceneMain(void);
+void NopUpdateOptionTopScene(void);
+void InitOptionTopScene(struct Unk0211ae3c *scene);
 
-extern const u16 data_02131820[];
-extern const s32 data_02131828[];
+extern const u16 gOptionTopButtonCellIds[];
+extern const s32 gOptionTopButtonSpeeds[];

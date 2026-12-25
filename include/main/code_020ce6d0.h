@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-struct Unk020ce674;
+struct OptionSettings;
 struct Unk020d21e4;
 struct Unk020ce1d4;
 struct Unk020cf000;
@@ -38,8 +38,8 @@ void func_020ceeac(s32 a0);
 void func_020ceef8(s32 a0);
 s32 func_020cef48(void);
 s32 func_020cef64(void);
-void func_020cef98(struct Unk020ce674 *a0);
-void func_020cefd4(struct Unk020ce674 *a0);
+void func_020cef98(struct OptionSettings *a0);
+void func_020cefd4(struct OptionSettings *a0);
 struct Unk020cf000 *func_020cf000(struct Unk020ce1d4 *a0);
 struct Unk020cf000 *func_020cf098(struct Unk020cf098 *a0);
 void func_020cf134(struct Unk020d21e4 *a0);
