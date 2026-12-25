@@ -72,7 +72,7 @@ void UpdateNewItemStep(struct Unk0203b934_108 *control) {
     struct ItemPickEntry *walkFind;
     s32 findItemId;
     struct NetPartnerData *partner;
-    struct Unk020e95bcB *itemIds;
+    const struct ItemPickEntry *itemIds;
     s32 itemId;
 
     object = GetNewItemObject_inline(control->mUnk_7a);
@@ -107,9 +107,9 @@ void UpdateNewItemStep(struct Unk0203b934_108 *control) {
                     control->mUnk_104 = partner->mItem;
                     break;
                 default:
-                    itemIds = (struct Unk020e95bcB *) func_020c260c(object);
-                    itemId = itemIds->mUnk_01;
-                    control->mUnk_104.mUnk_00 = itemIds->mUnk_00;
+                    itemIds = func_020c260c(object);
+                    itemId = itemIds->mId;
+                    control->mUnk_104.mUnk_00 = itemIds->mKind;
                     control->mUnk_104.mUnk_02 = itemId;
                     break;
             }

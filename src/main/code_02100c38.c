@@ -54,13 +54,10 @@ void SetupAccessoryRow(s32 row, s32 itemIndex) {
         usedCount += itemId == list->mOtherWornItemIds[dogSlot] ? 1 : 0;
     }
     dogNumber = 0;
-    if (list->mDogCount <= 0) {
-        return;
-    }
     unused4 = 0x28;
     unused5 = 0;
     unused6 = 0x2a;
-    do {
+    for (; dogNumber < list->mDogCount; dogNumber++) {
         isWorn = (item->mId == list->mWornItemIds[func_0209a094(dogNumber)]);
         if (isWorn != 0) {
             buttonImage = 0x29;
@@ -74,6 +71,5 @@ void SetupAccessoryRow(s32 row, s32 itemIndex) {
         }
         SetCellVisible(2, rowCells[dogNumber + 7], isWorn);
         SetCellImage(2, rowCells[dogNumber + 4], GetCellImage(2, buttonImage));
-        dogNumber++;
-    } while (dogNumber < list->mDogCount);
+    }
 }

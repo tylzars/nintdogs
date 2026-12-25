@@ -206,8 +206,7 @@ u16 *func_020f71f8(s32 a0) {
 
     v1 = 1;
     if (a0 == 0) {
-        a0 = (s32) &data_02159e74;
-        v1 = *(s16 *) (*(s32 *) (a0));
+        v1 = *(s16 *) data_02159e74;
     } else if (a0 == 1) {
         v2 = func_0202816c(GetDogObject(gFieldSetup->mUnk_0e));
         v3 = gFieldSetup->mUnk_06;
@@ -279,7 +278,7 @@ void *GetScriptTagText(s32 tag, s32 entry) {
     s32 messageId;
     struct CompeFieldArgs *record;
 
-    text = (u8 *) L"[\x30ab\x30cd\x3061\x3083\x3093]";
+    text = L"[\x30ab\x30cd\x3061\x3083\x3093]";
     switch (tag) {
         case 0x30000:
             if (entry == 0) {

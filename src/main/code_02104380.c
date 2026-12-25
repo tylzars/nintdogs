@@ -129,7 +129,7 @@ void ResetCompeSelectButtons(void) {
     if (gConsole->mScene != 0x16) {
         return;
     }
-    scene = (struct CompeSelectScene *) (&gConsole->mSceneWork);
+    scene = (struct CompeSelectScene *) gConsole->mSceneWork;
     ResetButton(&scene->mButton0);
     ResetButton(&scene->mButton1);
     ResetButton(&scene->mButton2);

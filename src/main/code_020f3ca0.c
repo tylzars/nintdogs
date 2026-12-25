@@ -39,17 +39,19 @@ u16 data_02144ce8[6] = {0x19, 0x1a, 0x1b, 0x1c, 0x1d, 0xffff};
 
 BOOL LoadKeepItemIcon(void) {
     struct Console *console;
+    struct CellLayer *layers;
     s32 isDone;
-    struct Unk020ee564 *mainLayout;
+    struct CellLayer *mainLayout;
     s32 itemId;
     char *itemStem;
     s32 archiveId;
 
     console = gConsole;
     isDone = 1;
-    mainLayout = &((struct Unk020edfdc *) console->mLayers)->mUnk_294;
+    layers = console->mLayers;
+    mainLayout = &layers[1];
     if (console->mKeep.mOtherButtonsHidden == 0 && (itemId = data_02159e94->mUnk_7e) >= 0) {
-        if (mainLayout->mUnk_00 != 0) {
+        if (mainLayout->mTransferPending != 0) {
             isDone = 0;
         } else {
             itemStem = GetItemStem(0, itemId);

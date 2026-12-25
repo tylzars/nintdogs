@@ -93,12 +93,8 @@ void PickDogShowTrickList(struct DogShowModeWork *work, s32 count, s32 dogClass)
             poolSize = 7;
             break;
     }
-    i = 0;
     work->mListCount = count;
-    if (count <= 0) {
-        return;
-    }
-    do {
+    for (i = 0; i < count; i++) {
         candidateCount = 0;
         for (j = 0; j < 0x10; j++) {
             candidates[j] = 4;
@@ -118,8 +114,7 @@ void PickDogShowTrickList(struct DogShowModeWork *work, s32 count, s32 dogClass)
             work->mTrickList.mTricks[i] = 4;
             previous = work->mTrickList.mTricks[i];
         }
-        i++;
-    } while (i < count);
+    }
 }
 
 void PickDogShowHoldTrick(struct DogShowModeWork *work, s32 holdRound, s32 dogClass) {

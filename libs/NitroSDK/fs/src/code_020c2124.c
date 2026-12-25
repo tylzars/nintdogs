@@ -74,14 +74,14 @@ void func_020c2648(struct ItemObject *a0) {
     CreateEffectEmitter_inline(0x3c, &a0->mMotion.mPos);
 }
 
-s32 func_020c260c(struct ItemObject *a0) {
-    s32 *v1;
+const struct ItemPickEntry *func_020c260c(struct ItemObject *a0) {
+    const struct ItemPickEntry **v1;
     struct DogObject *v2;
 
     v1 = a0->mWork;
     v2 = GetDogObject(a0->mStatus.mHolderIndex);
-    if (*v1 == 0) {
-        *v1 = (s32) PickRandomItem(func_02027c48(v2), 1, 0);
+    if (*v1 == NULL) {
+        *v1 = PickRandomItem(func_02027c48(v2), 1, 0);
     }
     return *v1;
 }

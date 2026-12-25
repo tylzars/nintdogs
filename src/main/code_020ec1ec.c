@@ -67,42 +67,34 @@ void SetNumberDisplayValue(struct NumberDisplay *display, u32 value) {
     u16 digit;
     s32 hideZeros;
     s32 j;
-    s32 limit;
 
     digitCount = display->mDigitCount;
     shift = 0;
     position = 0;
     divisor = 1;
-    if (digitCount > 0) {
-        unused = 0;
-        do {
-            quotient = value / divisor;
-            visible = 1;
-            digit = quotient % 0xa;
-            if (display->mHideLeadingZeros != 0 && position > 0 && quotient == 0) {
-                visible = 0;
-                shift -= display->mHiddenDigitShift;
-            }
-            SetCellImage(display->mLayer, (u16) (display->mFirstEntry + position), display->mDigitCells[digit]);
-            SetCellVisible(display->mLayer, (u16) (display->mFirstEntry + position), visible);
-            divisor *= 0xa;
-            position++;
-            digitCount = display->mDigitCount;
-        } while (position < digitCount);
+    unused = 0;
+    while (position < digitCount) {
+        quotient = value / divisor;
+        visible = 1;
+        digit = quotient % 0xa;
+        if (display->mHideLeadingZeros != 0 && position > 0 && quotient == 0) {
+            visible = 0;
+            shift -= display->mHiddenDigitShift;
+        }
+        SetCellImage(display->mLayer, (u16) (display->mFirstEntry + position), display->mDigitCells[digit]);
+        SetCellVisible(display->mLayer, (u16) (display->mFirstEntry + position), visible);
+        divisor *= 0xa;
+        position++;
+        digitCount = display->mDigitCount;
     }
     hideZeros = display->mHideLeadingZeros;
     if (hideZeros == 0) {
         return;
     }
     j = 0;
-    if (digitCount <= 0) {
-        return;
-    }
-    do {
+    for (; j < digitCount; j++, digitCount = display->mDigitCount) {
         SetCellOffset(display->mLayer, (u16) (display->mFirstEntry + j), shift, 0);
-        limit = display->mDigitCount;
-        j++;
-    } while (j < limit);
+    }
 }
 
 void InitSlidingCell(s32 layer, struct Unk020ecc60 *slide, s32 cell, s32 offsetX, s32 offsetY) {
@@ -197,14 +189,14 @@ s32 RunScanStopScreen(void) {
     func_020042d8(object);
     func_020058f0();
     func_020c0aec();
-    do {
+    while (running != 0) {
         func_0200412c();
         if (func_020c0ab8() != 0) {
             running = 0;
         }
         func_02003fa4();
         func_02003eec();
-    } while (running != 0);
+    }
     func_02004270();
     func_02006894();
     return 0;

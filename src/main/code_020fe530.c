@@ -329,7 +329,7 @@ void SetKeyboardStartLayout(s32 layout) {
     gConsole->mKeyboardSettings.mUnk_00 = layout;
 }
 
-static inline void PrintKeyChars(struct Unk020fe530Y *layer, s32 textBox, u16 *chars, s32 firstKey, s32 lastKey) {
+static inline void PrintKeyChars(struct CellLayer *layer, s32 textBox, u16 *chars, s32 firstKey, s32 lastKey) {
     s32 key;
     RectTableEntry *rect;
     s32 left;
@@ -337,7 +337,7 @@ static inline void PrintKeyChars(struct Unk020fe530Y *layer, s32 textBox, u16 *c
     u32 width;
 
     for (key = firstKey; key <= lastKey; key++) {
-        rect = RectTableGetEntry(layer->mUnk_04, key);
+        rect = RectTableGetEntry(layer->mRects, key);
         left = rect->mAxisX.mPosition;
         top = rect->mAxisY.mPosition;
         width = rect->mWidth;
@@ -350,12 +350,14 @@ static inline void PrintKeyChars(struct Unk020fe530Y *layer, s32 textBox, u16 *c
 // Prints the key characters of one layout
 void PrintKeyboardKeys(struct KeyboardScene *keyboard) {
     s32 layout;
-    struct Unk020fe530Y *screenWork;
+    struct CellLayer *screenWork;
+    struct CellLayer *layers;
     s32 *dirty;
 
     layout = keyboard->mSettings.mLayout;
-    screenWork = (struct Unk020fe530Y *) &((struct Unk020edfdc *) gConsole->mLayers)->mUnk_528;
-    dirty = &screenWork->mUnk_24;
+    layers = gConsole->mLayers;
+    screenWork = &layers[2];
+    dirty = &screenWork->mBgImage.mTransferPending;
     switch (layout) {
         case KEYBOARD_LAYOUT_US:
             PrintKeyChars(screenWork, keyboard->mKeyTextBox, gUsKeyChars, 4, 0x30);

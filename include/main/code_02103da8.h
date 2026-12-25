@@ -6,7 +6,6 @@
 #include "code_020033f8.h"
 
 struct CellLayer;
-struct Unk02104164;
 struct WallpaperScene;
 struct CompeSelectScene;
 struct CellSlide;
@@ -41,7 +40,7 @@ void SetupSubBg12Chars16Kb(struct BgImage *image);
 void QueueSubBg2Transfer(struct BgImage *image);
 void InitSubScreenBg2And3();
 void InitSubScreenBg2();
-void QueueSubObjTransfer(struct Unk02104164 *layer);
+void QueueSubObjTransfer(struct CellLayer *layer);
 void QueueSubKeepObjTransfer(struct CellLayer *layer);
 void UpdateWallpaperSceneLeave(struct WallpaperScene *scene);
 void SetupWallpaperSceneLeave(struct WallpaperScene *stateFrames);

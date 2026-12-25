@@ -109,11 +109,8 @@ void SetLayerNceData(s32 layer, void *nceData) {
     }
     for (i = 0; i < record->mCellCount; i++) {
         current = &gConsole->mLayers[layer];
-        palette = (u32) (((struct ObjRecord *) GetLayoutEntryFirstRecord(current->mImages,
-                                                                         current->mCellLayout->mCells[i].mImage))
-                             ->mAttr2
-                         << 0x10) >>
-                  0x1c;
+        attr = GetLayoutEntryFirstRecord(current->mImages, current->mCellLayout->mCells[i].mImage);
+        palette = (u32) (attr->mAttr2 << 0x10) >> 0x1c;
         if (palette <= 1) {
             source = &gConsole->mLayers[layer];
             image = source->mCellLayout->mCells[i].mImage;

@@ -73,12 +73,8 @@ void CreateBubbleItems(struct Unk02159e0c *list) {
     struct ItemObject *shadow;
 
     count = GetItemObjectCount(0x45);
-    i = 0;
-    if (count <= 0) {
-        return;
-    }
     unused = 0;
-    do {
+    for (i = 0; i < count; i++) {
         item = list->mUnk_1a8[i].mUnk_08;
         item->mStatus.mUnk_10 = 0;
         InitBubbleItem(item, list->mUnk_28);
@@ -93,8 +89,7 @@ void CreateBubbleItems(struct Unk02159e0c *list) {
             func_020ca7ac(&shadow->mModelObject, 8);
         }
         AddItemToManager(item);
-        i++;
-    } while (i < count);
+    }
 }
 
 void LoadBubbleModels(struct Unk02159e0c *list) {
@@ -268,7 +263,7 @@ void BurstBubble(struct ItemObject *item) {
     RequestItemAwaitTouch(item);
 }
 
-static inline void *GetBubbleItem(s32 i) {
+static inline struct ItemObject *GetBubbleItem(s32 i) {
     if (i < 0 || gItemManager->mItemCount <= i) {
         return NULL;
     }
@@ -383,7 +378,7 @@ void UpdateBubbleState3(struct ItemObject *item) {
         item->mStatus.mMoveLevel = 0;
         return;
     }
-    wandPos = &((struct ItemObject *) GetBubbleItem(0))->mMotion.mPos;
+    wandPos = &GetBubbleItem(0)->mMotion.mPos;
     if (work->mEmitter != NULL) {
         SPLManager_DeleteEmitter(gEffects ? gEffects->mUnk_00 : NULL, work->mEmitter);
         work->mEmitter = NULL;

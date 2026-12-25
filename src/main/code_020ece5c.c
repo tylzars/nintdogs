@@ -105,14 +105,10 @@ void OffsetScreenPalette(u16 *entry, s32 count, s32 palette) {
     u16 paletteBits;
 
     paletteBits = palette << 0xc;
-    if (count == 0) {
-        return;
-    }
-    do {
+    for (; count != 0; count = (u16) (count - 1)) {
         *entry += paletteBits;
         entry++;
-        count = (u16) (count - 1);
-    } while (count != 0);
+    }
 }
 
 void PlaceSlidingCells(s32 layer, struct Unk020ecc60 *table, s32 elapsed, s32 total) {
@@ -128,7 +124,6 @@ void PlaceSlidingCells(s32 layer, struct Unk020ecc60 *table, s32 elapsed, s32 to
     remaining = total - elapsed;
     do {
         SetCellShift(layer, cellId, entry->mUnk_08 * remaining / total, entry->mUnk_0c * remaining / total);
-        entry++;
-        cellId = entry->mUnk_04;
+        cellId = (++entry)->mUnk_04;
     } while (cellId != 0xffff);
 }

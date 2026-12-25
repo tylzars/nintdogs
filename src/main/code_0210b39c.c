@@ -99,10 +99,10 @@ void func_0210c79c(struct ItemObject *a0, s32 *a1) {
     func_020ca9b8(&a0->mModelObject, a1, 2);
     func_020ca7f0(
         &a0->mModelObject, 1,
-        (s16) NNS_G3dGetResDictIdxByName((u8 *) a0->mModelObject.mModel->mUnk_04.mResMdl + 0x40, gWindUpToyNejiName));
+        (s16) NNS_G3dGetResDictIdxByName(&a0->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, gWindUpToyNejiName));
     SetNsbcaAnim(a0->mModelObject.mNsbcaAnims, v1->mWalkAnimRes);
     SetNsbcaAnim(a0->mModelObject.mNsbcaAnims + 1, v1->mNejiAnimRes);
-    v1->mWalkAnim = (struct AnimFrameState *) ((u8 *) a0->mModelObject.mNsbcaAnims + 0x14);
+    v1->mWalkAnim = &a0->mModelObject.mNsbcaAnims->mUnk_14;
     v1->mNejiAnim = (struct AnimFrameState *) ((u8 *) (a0->mModelObject.mNsbcaAnims + 1) + 0x14);
     v1->mWindTurnLength = v1->mNejiAnim->mFrameCount << 0xc;
     ApplyItemPhysicsParams(0x20, a0);

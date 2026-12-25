@@ -214,7 +214,7 @@ s32 RunKennel(s32 withIntro) {
         func_02002fc0(&task, RunField);
         func_02002e60(&task, NULL);
     }
-    do {
+    while (running != 0) {
         SetupKennelField();
         func_02002fc0(&task, RunField);
         exitCode = func_02002e60(&task, NULL);
@@ -228,7 +228,7 @@ s32 RunKennel(s32 withIntro) {
                 result = 1;
             }
         }
-    } while (running != 0);
+    }
     if (withIntro != 0) {
         ClearFieldSetupPointer();
     }

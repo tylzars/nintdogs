@@ -13,19 +13,11 @@
 #define ITEM_GROUP_STATE_DONE -1
 
 struct RectTable;
-struct Unk020fe530Y;
 struct KeyboardScene;
 struct ItemGroupScene;
 struct Unk020ff1b4Y;
 struct Console;
 struct SceneHandlers;
-
-struct Unk020fe530Y {
-    /* 00 */ s32 pad_00[1];
-    /* 04 */ struct RectTable *mUnk_04;
-    /* 08 */ s32 pad_08[7];
-    /* 24 */ s32 mUnk_24;
-};
 
 struct ItemGroupScene {
     /* 0000 */ s32 mWaitFrames;

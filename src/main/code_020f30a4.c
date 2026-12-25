@@ -466,10 +466,7 @@ void DrawNthTextChar(struct Unk02085e88 *font, struct Unk02086528 *canvas, struc
             drawX -= lineWidth;
             break;
     }
-    if (*text == 0) {
-        return;
-    }
-    do {
+    for (; *text != 0; ++text) {
         charNumber--;
         if (*text == 0xa) {
             drawX = lineX;
@@ -490,5 +487,5 @@ void DrawNthTextChar(struct Unk02085e88 *font, struct Unk02086528 *canvas, struc
             }
             drawX += charSpacing + font->mUnk_0c[glyph].mUnk_01;
         }
-    } while (*++text != 0);
+    }
 }

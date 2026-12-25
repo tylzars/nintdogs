@@ -182,14 +182,9 @@ void SetCellLayoutVisible(struct CellLayout *layout, struct CellState *cellState
 
     count = layout->mCount;
     index = 0;
-    if (count <= 0) {
-        return;
-    }
-    do {
-        index++;
+    for (; index < count; cellStates++, index++) {
         cellStates->mVisible = visible;
-        cellStates++;
-    } while (index < count);
+    }
 }
 
 void LoadDcEndPlaceBg(s32 place, struct Unk020fbcb0 *dcEnd) {

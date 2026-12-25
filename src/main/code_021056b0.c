@@ -94,7 +94,7 @@ static inline void DisableOtherHomeButtons(struct HomeScene *home, struct TouchB
     selectButton = &home->mDogSelectButtons[0];
     resultButton = &home->mUnk_180[0];
     i = 0;
-    do {
+    while (i < 3) {
         if (pressed != selectButton) {
             DisableButton(selectButton);
         }
@@ -104,7 +104,7 @@ static inline void DisableOtherHomeButtons(struct HomeScene *home, struct TouchB
         i++;
         selectButton++;
         resultButton++;
-    } while (i < 3);
+    }
 }
 
 void UpdateHomeSceneMain(struct HomeScene *home) {

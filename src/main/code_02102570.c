@@ -69,14 +69,11 @@ void func_02102c34(s32 layer, s32 cell, s32 bits) {
     recordCount = GetLayoutEntryRecordCount(record->mImages, image);
     attr = GetLayoutEntryFirstRecord(record->mImages, image);
     i = 0;
-    if (recordCount <= 0) {
-        return;
-    }
-    do {
+    while (i < recordCount) {
         attr->mUnk_00_10 = bits;
         i++;
         attr++;
-    } while (i < recordCount);
+    }
 }
 
 void SetCellVisible(s32 layer, s32 cell, s32 visible) {
@@ -88,13 +85,10 @@ s32 SetCellListVisible(s32 layer, u16 *cells, s32 visible) {
     u16 *cursor;
 
     cursor = cells;
-    if (*cursor == 0xffff) {
-        return layer;
-    }
-    do {
+    while (*cursor != 0xffff) {
         gConsole->mCellStates[layer][*(cursor++)].mVisible = visible;
         next = *cursor;
-    } while (next != 0xffff);
+    }
     return next;
 }
 
@@ -127,8 +121,7 @@ void SetCellListPalette(s32 layer, u16 *cells, s32 palette) {
         recordCount = GetLayoutEntryRecordCount(record->mImages, image);
         attr = GetLayoutEntryFirstRecord(GetCellNceData(&gConsole->mLayers[layer].mImages), image);
         for (i = 0; i < recordCount; i++) {
-            attr->mAttr2 = ComputeCellPaletteAttr(paletteBits, attr);
-            attr++;
+            attr[i].mAttr2 = ComputeCellPaletteAttr(paletteBits, &attr[i]);
         }
     } while (*++cursor != 0xffff);
 }
@@ -137,30 +130,22 @@ void SetCellListOffset(s32 layer, u16 *cells, s16 x, s16 y) {
     struct CellState *state;
     u16 *cursor;
 
-    if (*cells == 0xffff) {
-        return;
-    }
-    cursor = cells;
-    do {
+    for (cursor = cells; *cursor != 0xffff; cursor++) {
         state = &gConsole->mCellStates[layer][*cursor];
         state->mOffsetX = x;
         state->mOffsetY = y;
-    } while (*++cursor != 0xffff);
+    }
 }
 
 void SetCellListShift(s32 layer, u16 *cells, s32 x, s32 y) {
     struct CellState *state;
     u16 *cursor;
 
-    if (*cells == 0xffff) {
-        return;
-    }
-    cursor = cells;
-    do {
+    for (cursor = cells; *cursor != 0xffff; cursor++) {
         state = &gConsole->mCellStates[layer][*cursor];
         state->mShiftX = x;
         state->mShiftY = y;
-    } while (*++cursor != 0xffff);
+    }
 }
 
 static inline s32 FindRectIndexAtPointFrom(RectTable *a0, s32 a1, s32 a2, s32 a3) {
@@ -170,7 +155,7 @@ static inline s32 FindRectIndexAtPointFrom(RectTable *a0, s32 a1, s32 a2, s32 a3
     s32 v5;
     s32 v6;
 
-    for (v2 = &a0->mUnk_08[a1]; a1 < RectTableGetCount(a0); a1++, v2++) {
+    for (v2 = a0->mUnk_08 + a1; a1 < RectTableGetCount(a0); a1++, v2 = &a0->mUnk_08[a1]) {
         v3 = GetLayoutAxisStartX(v2->mAxisX, v2->mWidth);
         v4 = GetLayoutAxisStartY(v2->mAxisY, v2->mHeight);
         v5 = v3 + v2->mWidth;

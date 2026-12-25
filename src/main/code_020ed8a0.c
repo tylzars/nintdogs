@@ -50,12 +50,14 @@ static inline void UpdateConsoleTouchMarker(void) {
 
 static inline void DrawConsoleLayer3Cells(struct Console *console) {
     struct CellLayer *part;
+    struct CellLayer *layers;
     void *oam;
     void *cells;
     struct CellLayout *layout;
     struct Console *state;
 
-    part = &((struct Unk020edfdc *) console->mLayers)->mUnk_7bc;
+    layers = console->mLayers;
+    part = &layers[3];
     oam = console->mSubOamBuffer;
     if (IsConsoleHeapRecorded() != 0 && (cells = part->mImages) != 0 && (layout = part->mCellLayout) != 0) {
         state = gConsole;
@@ -64,30 +66,32 @@ static inline void DrawConsoleLayer3Cells(struct Console *console) {
 }
 
 static inline void DrawConsoleLayer2Cells(struct Console *console) {
-    struct Unk02104164 *part;
+    struct CellLayer *part;
+    struct CellLayer *layers;
     void *oam;
     void *cells;
     struct CellLayout *layout;
     struct Console *state;
 
-    part = &((struct Unk020edfdc *) console->mLayers)->mUnk_528;
+    layers = console->mLayers;
+    part = &layers[2];
     oam = console->mSubOamBuffer;
-    if (IsConsoleHeapRecorded() != 0 && (cells = part->mUnk_0c) != 0 && (layout = part->mUnk_08) != 0) {
+    if (IsConsoleHeapRecorded() != 0 && (cells = part->mImages) != 0 && (layout = part->mCellLayout) != 0) {
         state = gConsole;
         DrawCellLayout(cells, layout, oam, &((u8(*)[0x800]) & state->mCellStates)[2], state->mUnk_4844 >> 7);
     }
 }
 
-static inline void QueueConsoleSubUploads(struct Unk020edfdc *layers) {
-    struct Unk02104164 *layer2;
+static inline void QueueConsoleSubUploads(struct CellLayer *layers) {
+    struct CellLayer *layer2;
     struct CellLayer *layer3;
     struct BgImage *layer2Bg;
     s32 sceneId;
 
-    layer2 = &layers->mUnk_528;
-    layer3 = &layers->mUnk_7bc;
-    layer2Bg = &layer2->mUnk_24;
-    if (layers->mUnk_7bc.mTransferPending != 0) {
+    layer2 = &layers[2];
+    layer3 = &layers[3];
+    layer2Bg = &layer2->mBgImage;
+    if (layers[3].mTransferPending != 0) {
         QueueSubKeepObjTransfer(layer3);
     }
     sceneId = gConsole->mScene;
@@ -98,7 +102,7 @@ static inline void QueueConsoleSubUploads(struct Unk020edfdc *layers) {
         case 0x2a:
             return;
         default:
-            if (layer2->mUnk_00 != 0) {
+            if (layer2->mTransferPending != 0) {
                 QueueSubObjTransfer(layer2);
             }
             if (layer2Bg->mTransferPending != 0) {
@@ -112,7 +116,8 @@ void UpdateConsoleSceneAndSubLayers(void) {
     s32 sceneId;
     struct IconSlot *icon;
     s32 i;
-    struct Unk02104164 *layer2;
+    struct CellLayer *layer2;
+    struct CellLayer *layers;
 
     sceneId = gConsole->mScene;
     if (sceneId == 1 || sceneId == 0x23) {
@@ -122,20 +127,21 @@ void UpdateConsoleSceneAndSubLayers(void) {
     if (sceneId == 0x2a) {
         UpdateConsoleScene();
         DrawConsoleLayer3Cells(gConsole);
-        QueueConsoleSubUploads((struct Unk020edfdc *) gConsole->mLayers);
+        QueueConsoleSubUploads(gConsole->mLayers);
     } else if (sceneId == 0xa || sceneId == 0x29) {
         UpdateConsoleTouchMarker();
         UpdateConsoleScene();
         DrawConsoleLayer3Cells(gConsole);
-        QueueConsoleSubUploads((struct Unk020edfdc *) gConsole->mLayers);
+        QueueConsoleSubUploads(gConsole->mLayers);
     } else {
         UpdateConsoleTouchMarker();
         UpdateConsoleScene();
         DrawConsoleLayer3Cells(gConsole);
         DrawConsoleLayer2Cells(gConsole);
-        QueueConsoleSubUploads((struct Unk020edfdc *) gConsole->mLayers);
-        layer2 = &((struct Unk020edfdc *) gConsole->mLayers)->mUnk_528;
-        icon = (struct IconSlot *) ((u8 *) layer2 + 0x48);
+        QueueConsoleSubUploads(gConsole->mLayers);
+        layers = gConsole->mLayers;
+        layer2 = &layers[2];
+        icon = layer2->mIcons;
         for (i = 0; i < 0x12; i++) {
             if (icon->mTransferPending != 0) {
                 icon->mTransferPending = 0;
@@ -274,10 +280,10 @@ void UpdateConsoleBeforeTransfer(void) {
     struct Console *console;
     struct BgImage *mainBg;
     struct CellLayer *layers;
-    struct Unk020edfdc *subLayers;
+    struct CellLayer *subLayers;
     struct BgImage *layer2Bg;
     struct CellLayer *layer3;
-    struct Unk02104164 *layer2;
+    struct CellLayer *layer2;
     struct CellLayer *onlyLayer3;
     s32 sceneId;
     struct CellLayer *mainLayer1;
@@ -339,7 +345,8 @@ void UpdateConsoleBeforeTransfer(void) {
         return;
     }
     if (sceneId == 0x2a) {
-        onlyLayer3 = &((struct Unk020edfdc *) current->mLayers)->mUnk_7bc;
+        layers = current->mLayers;
+        onlyLayer3 = &layers[3];
         if (onlyLayer3->mTransferPending == 0) {
             return;
         }
@@ -347,11 +354,11 @@ void UpdateConsoleBeforeTransfer(void) {
         QueueSubKeepObjTransfer(onlyLayer3);
         return;
     }
-    subLayers = (struct Unk020edfdc *) current->mLayers;
+    subLayers = current->mLayers;
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x300010) | 0x200010;
-    layer2 = &subLayers->mUnk_528;
-    layer3 = &subLayers->mUnk_7bc;
-    layer2Bg = &layer2->mUnk_24;
+    layer2 = &subLayers[2];
+    layer3 = &subLayers[3];
+    layer2Bg = &layer2->mBgImage;
     switch (gConsole->mTextBoxPool.mUnk_6b18.mUnk_838) {
         case 1:
             InitSubScreenBg2(layer2Bg);
@@ -386,7 +393,7 @@ void UpdateConsoleBeforeTransfer(void) {
         case 0x2a:
             return;
         default:
-            if (layer2->mUnk_00 != 0) {
+            if (layer2->mTransferPending != 0) {
                 QueueSubObjTransfer(layer2);
             }
             if (layer2Bg->mTransferPending != 0) {

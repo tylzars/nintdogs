@@ -73,7 +73,7 @@ void PrintKeyboardText(struct KeyboardScene *keyboard) {
         column = 0;
         textX = 2;
         textY = (row << 4) + 5;
-        do {
+        while (column < 0xd) {
             if (gKeyboardText[charPos] == 0) {
                 row = 2;
                 break;
@@ -82,7 +82,7 @@ void PrintKeyboardText(struct KeyboardScene *keyboard) {
             column++;
             charPos++;
             textX += 0x10;
-        } while (column < 0xd);
+        }
     }
     cursorIndex = keyboard->mTextLength;
     maxIndex = keyboard->mTextCapacity - 2;

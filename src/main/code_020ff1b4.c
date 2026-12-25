@@ -154,10 +154,11 @@ struct ObjRecord *QueueCellImageUpload(s32 screen, s32 cell, s32 cellPalette, NN
     struct LayoutCell *source;
     s32 index;
     s32 unitCount;
-    s32 objs;
+    struct ImageObj *objs;
     s32 objCount;
     s32 image;
     u8 *objData;
+    struct ObjRecord *record;
     struct ImageObjRange *imageRange;
     struct LayoutCell *destination;
 
@@ -174,25 +175,26 @@ struct ObjRecord *QueueCellImageUpload(s32 screen, s32 cell, s32 cellPalette, NN
     gLastLayoutCell = source;
     image = source->mImage;
     freeSlot->mTransferPending = 1;
-    objData = (u8 *) GetLayoutObjData(nceData);
-    freeSlot->mChars = objData + (((struct ObjRecord *) GetLayoutEntryFirstRecord(nceData, image))->mCharIndex << 7);
+    objData = GetLayoutObjData(nceData);
+    record = GetLayoutEntryFirstRecord(nceData, image);
+    freeSlot->mChars = objData + (record->mCharIndex << 7);
     freeSlot->mUnk_08 = layout;
     freeSlot->mUnk_0c = nceData;
     freeSlot->mPalette = palette->mRawData + (paletteIndex << 5);
     gLastLayoutCell = source;
     imageRange = GetLayoutEntry(nceData, source->mImage);
     objCount = imageRange->mUnk_00[2];
-    objs = (s32) nceData + nceData->mUnk_0c;
+    objs = (struct ImageObj *) ((u8 *) nceData + nceData->mUnk_0c);
     unitCount = 0;
     for (index = 0; index < objCount; index++) {
-        unitCount += ((struct ImageObj *) objs)[imageRange->mUnk_00[1] + index].mUnitCount;
+        unitCount += objs[imageRange->mUnk_00[1] + index].mUnitCount;
     }
     freeSlot->mCharSize = unitCount << 7;
     freeSlot->mPaletteIndex = cellPalette;
     destination = &screenWork->mCellLayout->mCells[cell];
     gLastLayoutCell = destination;
-    freeSlot->mCharIndex =
-        ((struct ObjRecord *) GetLayoutEntryFirstRecord(screenWork->mImages, destination->mImage))->mCharIndex;
+    record = GetLayoutEntryFirstRecord(screenWork->mImages, destination->mImage);
+    freeSlot->mCharIndex = record->mCharIndex;
     return SetCellPalette(screen, cell, cellPalette);
 }
 

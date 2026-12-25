@@ -111,22 +111,22 @@ void QueueSubKeepObjTransfer(struct CellLayer *layer) {
     layer->mTransferPending = 0;
 }
 
-void QueueSubObjTransfer(struct Unk02104164 *layer) {
+void QueueSubObjTransfer(struct CellLayer *layer) {
     void *chars;
 
-    if (layer->mUnk_10 == NULL) {
+    if (layer->mPalette == NULL) {
         return;
     }
-    chars = layer->mUnk_14;
+    chars = layer->mChars;
     if (chars == NULL) {
         return;
     }
     if ((gConsole->mTransferMask & 1) == 0) {
         return;
     }
-    NNS_GfdRegisterNewVramTransferTask(0x23, 0, chars, layer->mUnk_1c);
-    NNS_GfdRegisterNewVramTransferTask(0x1e, 0, layer->mUnk_10, 0x1c0);
-    layer->mUnk_00 = FALSE;
+    NNS_GfdRegisterNewVramTransferTask(0x23, 0, chars, layer->mCharSize);
+    NNS_GfdRegisterNewVramTransferTask(0x1e, 0, layer->mPalette, 0x1c0);
+    layer->mTransferPending = FALSE;
 }
 
 void InitSubScreenBg2(void) {
