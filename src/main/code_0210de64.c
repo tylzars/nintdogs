@@ -24,149 +24,153 @@
 #include "main/code_0210e47c.h"
 #include "main/code_0210e4ac.h"
 
-static inline void func_0210de64_inline(struct ItemObject *a0, s32 a1, void (*a2)(struct Unk02081174 *)) {
-    struct BubbleWork *v1;
-    struct Unk0215a070 *v2;
+static inline void RecreateBubbleEmitter_inline(struct ItemObject *item, s32 resourceId,
+                                                void (*callback)(struct Unk02081174 *)) {
+    struct BubbleWork *bubble;
+    struct Unk0215a070 *manager;
 
-    v1 = a0->mWork;
-    SPLManager_DeleteEmitter(gEffects ? gEffects->mUnk_00 : 0, v1->mEmitter);
-    v1->mEmitter = 0;
-    gBubbleBurstPos.mPos = a0->mMotion.mPos;
-    gBubbleBurstScale = v1->mSize >> 5;
-    v2 = gEffects ? gEffects->mUnk_00 : 0;
-    CreateEmitterAtOrigin(v2, a1, a2);
-    v1->mPresent = 0;
+    bubble = item->mWork;
+    SPLManager_DeleteEmitter(gEffects ? gEffects->mUnk_00 : NULL, bubble->mEmitter);
+    bubble->mEmitter = NULL;
+    gBubbleBurstPos.mPos = item->mMotion.mPos;
+    gBubbleBurstScale = bubble->mSize >> 5;
+    manager = gEffects ? gEffects->mUnk_00 : NULL;
+    CreateEmitterAtOrigin(manager, resourceId, callback);
+    bubble->mPresent = 0;
 }
 
-static inline s16 func_0210de64_inline2(void) {
-    struct ItemManager *v1;
-    s32 v2;
+static inline s16 NextItemRandom_inline(void) {
+    struct ItemManager *manager;
+    s32 seed;
 
-    v1 = gItemManager;
-    v2 = v1->mUnk_00[0] * 0x10dcd + 1;
-    v1->mUnk_00[0] = v2;
-    return (u16) (v2 & 0xfff);
+    manager = gItemManager;
+    seed = manager->mUnk_00[0] * 0x10dcd + 1;
+    manager->mUnk_00[0] = seed;
+    return (u16) (seed & 0xfff);
 }
 
-static inline void func_0210de64_inline3(struct ItemObject *a0, struct BubbleWork *a1) {
-    void *v1;
+static inline void CollideBubble_inline(struct ItemObject *item, struct BubbleWork *bubble) {
+    void *dog;
     s16 i;
-    s32 v2;
-    s32 v3;
-    Vec3 *v4;
-    Vec3 *v5;
-    Vec3 b0;
-    Vec3 b12;
+    s32 bottom;
+    s32 radius;
+    Vec3 *hitVec;
+    Vec3 *wallVec;
+    Vec3 hitBuf;
+    Vec3 wallBuf;
 
     i = 0;
-    v3 = MUL_FIXED12_ROUNDED(a1->mSize, 0x4cd);
-    if (a0->mStatus.mState != 0 && a0->mStatus.mState != 2) {
-        v4 = (Vec3 *) &b0.x;
-        v4->x = i;
-        v4->y = i;
-        v4->z = i;
+    radius = MUL_FIXED12_ROUNDED(bubble->mSize, 0x4cd);
+    if (item->mStatus.mState != 0 && item->mStatus.mState != 2) {
+        hitVec = (Vec3 *) &hitBuf.x;
+        hitVec->x = i;
+        hitVec->y = i;
+        hitVec->z = i;
         for (; i < 3; i++) {
-            v1 = GetDogObject(i);
-            if (v1 != 0 && PushOutOfDogBody(v1, &a0->mMotion.mPos, v3, v4) != 0) {
-                BurstBubble(a0);
-                RequestDogEvent(v1, 3);
+            dog = GetDogObject(i);
+            if (dog != NULL && PushOutOfDogBody(dog, &item->mMotion.mPos, radius, hitVec) != 0) {
+                BurstBubble(item);
+                RequestDogEvent(dog, 3);
                 return;
             }
         }
     }
-    if (a0->mStatus.mState != 0 && a0->mStatus.mState != 2 && a0->mStatus.mState != 3) {
-        v2 = a0->mMotion.mPos.y - v3;
-        if (v2 < 0) {
-            BurstBubble(a0);
+    if (item->mStatus.mState != 0 && item->mStatus.mState != 2 && item->mStatus.mState != 3) {
+        bottom = item->mMotion.mPos.y - radius;
+        if (bottom < 0) {
+            BurstBubble(item);
             return;
         }
-        if (v2 > 0xef80) {
-            a0->mMotion.mPos.y = 0xef80 - v3;
+        if (bottom > 0xef80) {
+            item->mMotion.mPos.y = 0xef80 - radius;
         }
     }
-    if (a0->mStatus.mState != 0 && a0->mStatus.mState != 2 && a0->mStatus.mState != 3) {
-        v5 = (Vec3 *) &b12.x;
-        v5->x = 0;
-        v5->y = 0;
-        v5->z = 0;
-        if (AddWallPush(&a0->mMotion.mPos, v3, ComputeItemWallRadius(a0->mStatus.mActiveFrames, 0x1000), &b12) != 0) {
-            a0->mMotion.mVelocity.x = -a0->mMotion.mVelocity.x;
-            a0->mMotion.mVelocity.z = -a0->mMotion.mVelocity.z;
+    if (item->mStatus.mState != 0 && item->mStatus.mState != 2 && item->mStatus.mState != 3) {
+        wallVec = (Vec3 *) &wallBuf.x;
+        wallVec->x = 0;
+        wallVec->y = 0;
+        wallVec->z = 0;
+        if (AddWallPush(&item->mMotion.mPos, radius, ComputeItemWallRadius(item->mStatus.mActiveFrames, 0x1000),
+                        &wallBuf) != 0) {
+            item->mMotion.mVelocity.x = -item->mMotion.mVelocity.x;
+            item->mMotion.mVelocity.z = -item->mMotion.mVelocity.z;
         }
     }
 }
 
-void func_0210de64(struct ItemObject *a0) {
-    struct BubbleWork *v1;
-    struct Unk02081174 *v2;
-    s32 v5;
-    s16 v6;
-    s16 v7;
-    Vec3 b0;
+// Lets the bubble drift until it hits something or its time runs out.
+void UpdateBubbleState1(struct ItemObject *item) {
+    struct BubbleWork *bubble;
+    struct Unk02081174 *emitter;
+    s32 speed;
+    s16 randomX;
+    s16 randomZ;
+    Vec3 soundPos;
 
-    v1 = a0->mWork;
-    if (v1->mLifeTimer != 0) {
-        v1->mLifeTimer--;
+    bubble = item->mWork;
+    if (bubble->mLifeTimer != 0) {
+        bubble->mLifeTimer--;
     } else {
-        func_0210de64_inline(a0, 0x14, PlaceBubbleBurstEmitter);
-        ComputeViewPos(GetFieldCamera(), &a0->mMotion.mPos, &b0);
-        PlayItemSoundAt(&a0->mSound, 7, &b0);
-        RequestItemAwaitTouch(a0);
+        RecreateBubbleEmitter_inline(item, 0x14, PlaceBubbleBurstEmitter);
+        ComputeViewPos(GetFieldCamera(), &item->mMotion.mPos, &soundPos);
+        PlayItemSoundAt(&item->mSound, 7, &soundPos);
+        RequestItemAwaitTouch(item);
         return;
     }
-    if (v1->mLaunchRequested != 0) {
-        if (v1->mEmitter != 0) {
-            func_0210de64_inline(a0, 0x11, PlaceBubbleRecycleEmitter);
-            RequestItemAwaitTouch(a0);
+    if (bubble->mLaunchRequested != 0) {
+        if (bubble->mEmitter != NULL) {
+            RecreateBubbleEmitter_inline(item, 0x11, PlaceBubbleRecycleEmitter);
+            RequestItemAwaitTouch(item);
         }
-        RequestItemAwaitTouch(a0);
+        RequestItemAwaitTouch(item);
         return;
     }
-    GetFieldControl(a0->mStatus.mUnk_10);
-    if ((v1->mLifeTimer & 0xff) == 0) {
-        v6 = func_0210de64_inline2();
-        v7 = func_0210de64_inline2();
-        a0->mMotion.mVelocity.x += MUL_FIXED12_ROUNDED(v6, 0x80) - 0x40;
-        a0->mMotion.mVelocity.z += MUL_FIXED12_ROUNDED(v7, 0x80) - 0x40;
-        v1->mRising = v1->mRising == 0;
+    GetFieldControl(item->mStatus.mUnk_10);
+    if ((bubble->mLifeTimer & 0xff) == 0) {
+        randomX = NextItemRandom_inline();
+        randomZ = NextItemRandom_inline();
+        item->mMotion.mVelocity.x += MUL_FIXED12_ROUNDED(randomX, 0x80) - 0x40;
+        item->mMotion.mVelocity.z += MUL_FIXED12_ROUNDED(randomZ, 0x80) - 0x40;
+        bubble->mRising = bubble->mRising == 0;
     }
-    if (v1->mRising != 0) {
-        if ((func_0210de64_inline2() & 1) == 0) {
-            a0->mMotion.mVelocity.y++;
+    if (bubble->mRising != 0) {
+        if ((NextItemRandom_inline() & 1) == 0) {
+            item->mMotion.mVelocity.y++;
         }
     }
-    if (v1->mRising == 0) {
-        if ((func_0210de64_inline2() & 1) == 0) {
-            a0->mMotion.mVelocity.y--;
+    if (bubble->mRising == 0) {
+        if ((NextItemRandom_inline() & 1) == 0) {
+            item->mMotion.mVelocity.y--;
         }
     }
-    if ((func_0210de64_inline2() & 0x11) == 0) {
-        a0->mMotion.mVelocity.y--;
+    if ((NextItemRandom_inline() & 0x11) == 0) {
+        item->mMotion.mVelocity.y--;
     }
-    v5 = a0->mMotion.mVelocity.x;
-    if ((v5 > 0 ? v5 : -v5) > 0x29) {
-        a0->mMotion.mVelocity.x -= v5 >> 5;
+    speed = item->mMotion.mVelocity.x;
+    if ((speed > 0 ? speed : -speed) > 0x29) {
+        item->mMotion.mVelocity.x -= speed >> 5;
     }
-    v5 = a0->mMotion.mVelocity.y;
-    if ((v5 > 0 ? v5 : -v5) > 0x29) {
-        a0->mMotion.mVelocity.y -= v5 >> 5;
+    speed = item->mMotion.mVelocity.y;
+    if ((speed > 0 ? speed : -speed) > 0x29) {
+        item->mMotion.mVelocity.y -= speed >> 5;
     }
-    v5 = a0->mMotion.mVelocity.z;
-    if ((v5 > 0 ? v5 : -v5) > 0x29) {
-        a0->mMotion.mVelocity.z -= v5 >> 5;
+    speed = item->mMotion.mVelocity.z;
+    if ((speed > 0 ? speed : -speed) > 0x29) {
+        item->mMotion.mVelocity.z -= speed >> 5;
     }
-    VEC_Add(&a0->mMotion.mPos, &a0->mMotion.mVelocity, &a0->mMotion.mPos);
-    if ((a0->mItemIndex & 1) == (gDisplaySettings->mFinishedFrames & 1) && (u32) (0x12c0 - v1->mLifeTimer) > 0x1e) {
-        func_0210de64_inline3(a0, v1);
+    VEC_Add(&item->mMotion.mPos, &item->mMotion.mVelocity, &item->mMotion.mPos);
+    if ((item->mItemIndex & 1) == (gDisplaySettings->mFinishedFrames & 1) &&
+        (u32) (0x12c0 - bubble->mLifeTimer) > 0x1e) {
+        CollideBubble_inline(item, bubble);
     }
-    v2 = v1->mEmitter;
-    if (v2 != 0) {
-        v2->mUnk_20.x = a0->mMotion.mPos.x + v2->mUnk_18->mHeader->mPositionOffset.x;
-        v2->mUnk_20.y = a0->mMotion.mPos.y + v2->mUnk_18->mHeader->mPositionOffset.y;
-        v2->mUnk_20.z = a0->mMotion.mPos.z + v2->mUnk_18->mHeader->mPositionOffset.z;
+    emitter = bubble->mEmitter;
+    if (emitter != NULL) {
+        emitter->mUnk_20.x = item->mMotion.mPos.x + emitter->mUnk_18->mHeader->mPositionOffset.x;
+        emitter->mUnk_20.y = item->mMotion.mPos.y + emitter->mUnk_18->mHeader->mPositionOffset.y;
+        emitter->mUnk_20.z = item->mMotion.mPos.z + emitter->mUnk_18->mHeader->mPositionOffset.z;
     } else {
         return;
     }
-    a0->mStatus.mShadowScale = MulFixedRounded_inline(v1->mSize, 0x333);
-    SetItemScale_inline(a0->mShadow, a0->mStatus.mShadowScale);
+    item->mStatus.mShadowScale = MulFixedRounded_inline(bubble->mSize, 0x333);
+    SetItemScale_inline(item->mShadow, item->mStatus.mShadowScale);
 }

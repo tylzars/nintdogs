@@ -185,7 +185,7 @@ void UpdateDogShowRound(struct DogShowModeWork *work) {
                     break;
                 case 1:
                     if (lastTrick->mUnk_00 == work->mHoldTrick) {
-                        func_0210867c();
+                        FinishDsHoldRound();
                     }
                     break;
             }

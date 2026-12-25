@@ -72,7 +72,7 @@ void *GetDogName(s32 slot) {
     return name;
 }
 
-s32 func_020f9b58(s32 slot) {
+s32 GetDogSexBySlot(s32 slot) {
     s32 value;
     struct DogObject *dog;
 
@@ -84,7 +84,7 @@ s32 func_020f9b58(s32 slot) {
     return value;
 }
 
-s32 func_020f9b30(s32 slot) {
+s32 GetDogBreedBySlot(s32 slot) {
     s32 value;
     void *dog;
 
@@ -106,7 +106,7 @@ void ConsoleResetKeepButtons(void) {
     gConsole->mKeepPress = 0;
 }
 
-void func_020f9a28(void) {
+void HideKeepBackAndNumber(void) {
     struct Console *manager;
     s32 mode;
 
@@ -161,26 +161,26 @@ void CloseClockWindow(void) {
     ClosePanel();
 }
 
-void func_020f98f8(s32 a0) {
-    gConsole->mKeep.mBackButtonVisible = a0;
+void SetKeepBackButtonVisible(s32 visible) {
+    gConsole->mKeep.mBackButtonVisible = visible;
 }
 
-static inline void func_020f9874_inline(struct CellSlide *a0, struct CellSlide *a1) {
-    s32 v3;
-    s32 v4;
+static inline void StartSlidePairIn_inline(struct CellSlide *subSlide, struct CellSlide *mainSlide) {
+    s32 subState;
+    s32 mainState;
 
-    v3 = a0->mState;
-    if (v3 == SLIDE_STATE_NONE || v3 == SLIDE_STATE_OUT || v3 == SLIDE_STATE_LEAVING) {
-        StartSlideIn(a0);
+    subState = subSlide->mState;
+    if (subState == SLIDE_STATE_NONE || subState == SLIDE_STATE_OUT || subState == SLIDE_STATE_LEAVING) {
+        StartSlideIn(subSlide);
     }
-    v4 = a1->mState;
-    if (v4 != SLIDE_STATE_NONE && v4 != SLIDE_STATE_OUT && v4 != SLIDE_STATE_LEAVING) {
+    mainState = mainSlide->mState;
+    if (mainState != SLIDE_STATE_NONE && mainState != SLIDE_STATE_OUT && mainState != SLIDE_STATE_LEAVING) {
         return;
     }
-    StartSlideIn(a1);
+    StartSlideIn(mainSlide);
 }
 
-void func_020f9874(void) {
+void StartKeepBackSlideIn(void) {
     struct Console *manager;
     struct KeepState *buttons;
 
@@ -189,30 +189,30 @@ void func_020f9874(void) {
     if (manager->mKeep.mEnabled == 0) {
         return;
     }
-    func_020f9874_inline(&buttons->mSubBackSlide, &buttons->mMainBackSlide);
+    StartSlidePairIn_inline(&buttons->mSubBackSlide, &buttons->mMainBackSlide);
 }
 
-static inline void func_020f9800_inline(struct CellSlide *a0, struct CellSlide *a1) {
-    s32 v3;
-    s32 v4;
+static inline void StartSlidePairOut_inline(struct CellSlide *subSlide, struct CellSlide *mainSlide) {
+    s32 subState;
+    s32 mainState;
 
-    v3 = a0->mState;
-    switch (v3) {
+    subState = subSlide->mState;
+    switch (subState) {
         case SLIDE_STATE_ENTERING:
         case SLIDE_STATE_IN:
-            StartSlideOut(a0);
+            StartSlideOut(subSlide);
             break;
     }
-    v4 = a1->mState;
-    switch (v4) {
+    mainState = mainSlide->mState;
+    switch (mainState) {
         case SLIDE_STATE_ENTERING:
         case SLIDE_STATE_IN:
-            StartSlideOut(a1);
+            StartSlideOut(mainSlide);
             break;
     }
 }
 
-void func_020f9800(void) {
+void StartKeepBackSlideOut(void) {
     struct Console *manager;
     struct KeepState *buttons;
 
@@ -221,10 +221,10 @@ void func_020f9800(void) {
     if (manager->mKeep.mEnabled == 0) {
         return;
     }
-    func_020f9800_inline(&buttons->mSubBackSlide, &buttons->mMainBackSlide);
+    StartSlidePairOut_inline(&buttons->mSubBackSlide, &buttons->mMainBackSlide);
 }
 
-void func_020f97b8(void) {
+void PlaceKeepBackSlideOut(void) {
     struct Console *manager;
     struct KeepState *buttons;
 
@@ -237,7 +237,7 @@ void func_020f97b8(void) {
     PlaceSlideOut(&buttons->mMainBackSlide);
 }
 
-void func_020f9734(void) {
+void StartKeepItemSlideIn(void) {
     struct Console *manager;
     struct KeepState *buttons;
 
@@ -246,10 +246,10 @@ void func_020f9734(void) {
     if (manager->mKeep.mEnabled == 0) {
         return;
     }
-    func_020f9874_inline(&buttons->mUnk_1d8, &buttons->mUnk_1f8);
+    StartSlidePairIn_inline(&buttons->mUnk_1d8, &buttons->mUnk_1f8);
 }
 
-void func_020f96c0(void) {
+void StartKeepItemSlideOut(void) {
     struct Console *manager;
     struct KeepState *buttons;
 
@@ -258,10 +258,10 @@ void func_020f96c0(void) {
     if (manager->mKeep.mEnabled == 0) {
         return;
     }
-    func_020f9800_inline(&buttons->mUnk_1d8, &buttons->mUnk_1f8);
+    StartSlidePairOut_inline(&buttons->mUnk_1d8, &buttons->mUnk_1f8);
 }
 
-void func_020f9678(void) {
+void PlaceKeepItemSlideOut(void) {
     struct Console *manager;
     struct KeepState *buttons;
 
@@ -274,15 +274,15 @@ void func_020f9678(void) {
     PlaceSlideOut(&buttons->mUnk_1f8);
 }
 
-void func_020f9640(s32 a0) {
+void SetKeepItemSlideDelay(s32 frames) {
     struct Console *manager;
     struct KeepState *buttons;
 
     manager = gConsole;
     buttons = &manager->mKeep;
     if (manager->mKeep.mEnabled != 0) {
-        buttons->mUnk_1d8.mDelayFrameCount = (s64) a0;
-        buttons->mUnk_1f8.mDelayFrameCount = a0;
+        buttons->mUnk_1d8.mDelayFrameCount = (s64) frames;
+        buttons->mUnk_1f8.mDelayFrameCount = frames;
     }
 }
 
@@ -367,7 +367,7 @@ void OpenDcCountTxt(void) {
         return;
     }
     RequestPanel(3);
-    func_020f4ea0();
+    PlayTimeUpSound();
 }
 
 s32 IsDcScriptCountCue(void) {
@@ -567,7 +567,7 @@ void StartDsListRound(struct DsTrickList *tricks, s32 count) {
             kindState->mUnk_04 = kind;
         }
     }
-    func_020f4bfc();
+    PlayDsRoundMusic();
     windows = gPanel;
     windows->mUnk_160.mUnk_00 = 1;
     roundParams = &windows->mUnk_160;

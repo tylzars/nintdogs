@@ -87,7 +87,7 @@ void SetupHomeSceneLeave(struct HomeScene *home) {
     StartSlideOut(&home->mUnk_294);
     StartSlideOut(&home->mUnk_2b4);
     StartSlideOut(&home->mUnk_2d4);
-    func_020f96c0();
+    StartKeepItemSlideOut();
 }
 
 void UpdateHomeSceneLeave(struct HomeScene *frames) {

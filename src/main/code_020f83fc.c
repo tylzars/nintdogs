@@ -69,7 +69,7 @@ void StartDsHoldRound(s32 trick, s32 seconds) {
             kindState->mUnk_04 = kind;
         }
     }
-    func_020f4bfc();
+    PlayDsRoundMusic();
     roundParams = &gPanel->mUnk_160;
     roundParams->mUnk_04 = trick;
     roundParams->mUnk_18 = seconds;
@@ -97,7 +97,7 @@ void StartDsFreeRound(void) {
             kindState->mUnk_04 = kind;
         }
     }
-    func_020f4bfc();
+    PlayDsRoundMusic();
     roundParams = &gPanel->mUnk_160;
     roundParams->mText = GetConsoleMessage(0, 0, 0x1af7, 0);
     roundParams->mTextRequested = TRUE;

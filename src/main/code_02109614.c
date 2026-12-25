@@ -87,7 +87,7 @@ void AdvanceScriptNextMain(struct ScriptNextScreen *screen) {
         y = (s32) gTouchState.mY;
         if (FindRectAtPoint(0, x, y) == 0 && PressButton(&screen->mNextButton, x, y) != 0) {
             screen->mNextPressed = 1;
-            func_020f4b3c();
+            PlayScriptNextSound();
         }
     }
     if (UpdateButton(&screen->mNextButton) != 0) {

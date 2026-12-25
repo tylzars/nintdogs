@@ -6,7 +6,7 @@ struct HomeScene;
 
 void UpdateHomeButtons(struct HomeScene *home);
 void InitHomeButtons(struct HomeScene *home);
-BOOL func_02106e6c(s32 slot);
+BOOL IsHomeClockNotOwnDog(s32 slot);
 void ShowHomeResult2Cells(void);
 void HideHomeResult2Cells(void);
 void NopHomeResult2ButtonDone(void);

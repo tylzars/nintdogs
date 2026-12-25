@@ -46,7 +46,7 @@
 #include "vram_transfer_queue.h"
 #include "registers.h"
 
-static inline void func_021024a8_inline(struct CellState *state, s32 value) {
+static inline void FillCellPriorities_inline(struct CellState *state, s32 value) {
     s32 i;
 
     for (i = 0; i < 0x80; i++) {
@@ -56,8 +56,8 @@ static inline void func_021024a8_inline(struct CellState *state, s32 value) {
 }
 
 void func_021024a8(void) {
-    func_021024a8_inline(((struct CellState(*)[0x80]) gConsole->mCellStates)[1], 1);
-    func_021024a8_inline(((struct CellState(*)[0x80]) gConsole->mCellStates)[0], 1);
-    func_021024a8_inline(((struct CellState(*)[0x80]) gConsole->mCellStates)[3], 1);
-    func_021024a8_inline(((struct CellState(*)[0x80]) gConsole->mCellStates)[2], 2);
+    FillCellPriorities_inline(((struct CellState(*)[0x80]) gConsole->mCellStates)[1], 1);
+    FillCellPriorities_inline(((struct CellState(*)[0x80]) gConsole->mCellStates)[0], 1);
+    FillCellPriorities_inline(((struct CellState(*)[0x80]) gConsole->mCellStates)[3], 1);
+    FillCellPriorities_inline(((struct CellState(*)[0x80]) gConsole->mCellStates)[2], 2);
 }

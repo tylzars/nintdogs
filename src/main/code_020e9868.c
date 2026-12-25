@@ -249,7 +249,7 @@ void RequestHomeNextState(struct Unk0203b934_108 *control) {
     if (control->mUnk_10e >= 0) {
         RequestFieldState(control, 0x15);
         StartFieldLeave(control, 2);
-        func_020f9a28();
+        HideKeepBackAndNumber();
         return;
     }
     if (DoesAnyDogReact() != 0) {

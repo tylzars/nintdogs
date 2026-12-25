@@ -120,7 +120,7 @@ void UpdateCompeSelectScene(struct CompeSelectScene *scene) {
 }
 
 void SetupCompeSelectSceneMain(void) {
-    func_020f4d40();
+    PlayCompeSelectStartSound();
 }
 
 void ResetCompeSelectButtons(void) {
@@ -180,19 +180,19 @@ void UpdateCompeSelectSceneMain(struct CompeSelectScene *scene) {
     switch (rectIndex) {
         case 0:
             if (PressButton(&scene->mButton0, x, y)) {
-                func_020f4e10();
+                PlayCompeSelectButtonSound();
                 DisableOtherCompeButtons(scene, &scene->mButton0);
             }
             break;
         case 1:
             if (PressButton(&scene->mButton1, x, y)) {
-                func_020f4e10();
+                PlayCompeSelectButtonSound();
                 DisableOtherCompeButtons(scene, &scene->mButton1);
             }
             break;
         case 2:
             if (PressButton(&scene->mButton2, x, y)) {
-                func_020f4e10();
+                PlayCompeSelectButtonSound();
                 DisableOtherCompeButtons(scene, &scene->mButton2);
             }
             break;

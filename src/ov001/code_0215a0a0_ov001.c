@@ -240,7 +240,7 @@ s32 RunTrainingBook(s32 category) {
     DisableAllBanksAndNullDisplaySettings();
     func_02006894();
     func_020cbd60();
-    func_020f9a28();
+    HideKeepBackAndNumber();
     ReleaseConsole();
     return 0;
 }

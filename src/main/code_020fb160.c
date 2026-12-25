@@ -105,19 +105,19 @@ void AdvanceCountNumberPanelMain(struct CountNumberPanel *countNumber) {
         case 3:
             countNumber->mShownNumber = COUNT_NUMBER_THREE;
             if (countNumber->mShownNumber != lastState) {
-                func_020f4ec0(3);
+                PlayCountdownSound(3);
             }
             break;
         case 2:
             countNumber->mShownNumber = COUNT_NUMBER_TWO;
             if (countNumber->mShownNumber != lastState) {
-                func_020f4ec0(2);
+                PlayCountdownSound(2);
             }
             break;
         case 1:
             countNumber->mShownNumber = COUNT_NUMBER_ONE;
             if (countNumber->mShownNumber != lastState) {
-                func_020f4ec0(1);
+                PlayCountdownSound(1);
             }
             break;
         case 0:
@@ -128,7 +128,7 @@ void AdvanceCountNumberPanelMain(struct CountNumberPanel *countNumber) {
                 countNumber->mZeroFrames = zeroFrames + 1;
                 countNumber->mShownNumber = COUNT_NUMBER_ZERO;
                 if (countNumber->mShownNumber != lastState) {
-                    func_020f4eb0();
+                    PlayCountdownEndSound();
                 }
             }
             break;

@@ -430,7 +430,7 @@ void UpdateWalkMeetFieldState(struct Unk0203b934_108 *control) {
                     control->mUnk_108 = 3;
                     control->mUnk_30 = 0;
                     gConsole->mKeep.mBackButtonBlocked = 0;
-                    func_020f9874();
+                    StartKeepBackSlideIn();
                     return;
                 case 3:
                     finished = 0;
@@ -478,7 +478,7 @@ void UpdateWalkMeetFieldState(struct Unk0203b934_108 *control) {
                                 break;
                         }
                     }
-                    func_020f9800();
+                    StartKeepBackSlideOut();
                     AddWalkMeetStepGain(control->mUnk_10a);
                     meetResult = control->mUnk_10a;
                     switch (meetResult) {

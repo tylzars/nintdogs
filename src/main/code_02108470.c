@@ -58,13 +58,13 @@ void LoadNextDsPointBg(s32 archive, struct DsPointScreen *screen) {
         case 1:
             LoadConsoleMainBg(archive, "/ds_point_bg.NCLR", "/ds_point_bg.NCGR", "/ds_point_bg_01.NSCR",
                               "/ds_point_bg_01.NSCR");
-            func_020f4c3c();
+            PlayDsPointBg1Sound();
             screen->mBgTimer = 0x78;
             break;
         case 2:
             LoadConsoleMainBg(archive, "/ds_point_bg.NCLR", "/ds_point_bg.NCGR", "/ds_point_bg_02.NSCR",
                               "/ds_point_bg_02.NSCR");
-            func_020f4c2c();
+            PlayDsPointBg2Sound();
             screen->mBgTimer = 0x78;
             break;
         case 3:
@@ -74,10 +74,10 @@ void LoadNextDsPointBg(s32 archive, struct DsPointScreen *screen) {
             switch (lastRequestKind) {
                 case 1:
                 case 2:
-                    func_020f4c1c();
+                    PlayDsPointBg3Sound();
                     break;
                 case 3:
-                    func_020f4c0c();
+                    PlayDsPointBg3Music();
                     break;
             }
             screen->mBgTimer = 0x78;
@@ -121,7 +121,8 @@ void InitDsPoint(struct DsPointScreen *screen) {
     PlaceSlideOut(&screen->mTopSlide);
 }
 
-void func_0210867c(void) {
+// Ends the hold round once the dog stops doing the named trick.
+void FinishDsHoldRound(void) {
     gConsole->mScriptData.mState = 0x11;
     SetDsPointBg(1);
 }
@@ -174,7 +175,7 @@ void NopAdvanceDsPointMain(void) {}
 void NopSetupDsPointOpen(void) {}
 
 void AdvanceDsPointOpen(void) {
-    gPanel->mOpenDone = 1;
+    gPanel->mOpenDone = TRUE;
 }
 
 void SetupDsPointClose(struct DsPointScreen *screen) {
@@ -189,5 +190,5 @@ void AdvanceDsPointClose(struct DsPointScreen *screen) {
         return;
     }
     SetConsolePlanesVisible(0, 4, 0);
-    gPanel->mCloseDone = 1;
+    gPanel->mCloseDone = TRUE;
 }

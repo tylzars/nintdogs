@@ -5,7 +5,7 @@
 
 struct Unk020f4f70;
 void ClearScriptText(void);
-void func_020fa2b0(s32 a0);
+void ShowScriptTalkKindCell(s32 soundKind);
 void InitScriptScene(struct Unk020f4f70 *state);
 void UpdateScriptScene(struct Unk020f4f70 *script);
 void NopSetupScriptSceneMain(void);

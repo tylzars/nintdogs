@@ -116,13 +116,13 @@ void AdvanceDsJudgeOpen(struct DsJudgeScreen *screen, s32 a1) {
             StartSlideIn((&(&screen->mUnk_a8)[row]));
             switch (row) {
                 case 0:
-                    func_020f4bdc();
+                    PlayDsJudgeRow0Music();
                     break;
                 case 1:
-                    func_020f4bcc();
+                    PlayDsJudgeRow1Music();
                     break;
                 case 2:
-                    func_020f4bbc();
+                    PlayDsJudgeRow2Music();
                     break;
             }
         }
@@ -130,7 +130,7 @@ void AdvanceDsJudgeOpen(struct DsJudgeScreen *screen, s32 a1) {
     if (screen->mStateFrames == 0x8c) {
         StartSlideIn(&screen->mUnk_108);
         fourthValue = values->mUnk_0c;
-        func_020f4b6c(fourthValue / 0x64);
+        PlayDsJudgeScoreSound(fourthValue / 0x64);
     }
     screen->mStateFrames++;
     if (screen->mStateFrames > 0xbe) {

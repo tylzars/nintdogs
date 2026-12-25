@@ -134,8 +134,8 @@ void InitFriendListScene(struct FriendListScene *scene) {
     for (barCell = 0; barCell < 9; barCell++) {
         SetCellOffset(2, (u16) (barCell + 0x12), 0x100, 0);
     }
-    func_020f97b8();
-    func_020f9874();
+    PlaceKeepBackSlideOut();
+    StartKeepBackSlideIn();
     SetKeepTouchEnabled(FALSE);
     friendCount = scene->mFriendCount;
     soundId = -1;
@@ -307,7 +307,7 @@ void UpdateFriendListSceneMain(struct FriendListScene *scene) {
                 return;
             }
             SetKeepTouchEnabled(FALSE);
-            func_020f9800();
+            StartKeepBackSlideOut();
             scene->mStateFrames = 0;
             scene->mState = FRIEND_LIST_STATE_ROWS_OUT;
             return;
@@ -316,7 +316,7 @@ void UpdateFriendListSceneMain(struct FriendListScene *scene) {
                 return;
             }
             SetKeepTouchEnabled(FALSE);
-            func_020f9800();
+            StartKeepBackSlideOut();
             scene->mState = FRIEND_LIST_STATE_ROWS_OUT;
             return;
         case FRIEND_LIST_STATE_ROWS_OUT:

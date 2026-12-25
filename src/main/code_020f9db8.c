@@ -197,7 +197,7 @@ void UpdateDsScript(struct Unk020f4f70 *script) {
         } else if ((u32) (roundKind - 1) <= 1) {
             params->mState = 5;
             RequestPanel(3);
-            func_020f4ea0();
+            PlayTimeUpSound();
             script->mWatchTimeLimit = FALSE;
         }
     }
@@ -389,7 +389,7 @@ void UpdateDsScript(struct Unk020f4f70 *script) {
             script->mWatchTimeLimit = FALSE;
             StartScriptLine(script, 0x26);
             RequestPanel(3);
-            func_020f4b5c();
+            PlayDsFreeTimeUpMusic();
             params->mState = 0x18;
             return;
         case 0x18:
@@ -398,7 +398,7 @@ void UpdateDsScript(struct Unk020f4f70 *script) {
             }
             params->mState = 0x19;
             script->mJudgeTimer = 0x5a;
-            func_020f4bec();
+            PlayDsFreeRoundEndMusic();
             ClosePanel();
             return;
         case 0x19:
@@ -449,13 +449,14 @@ void ClearScriptText(void) {
     SetObjTextBoxPalette(0, canvas, 0xe);
 }
 
-void func_020fa2b0(s32 a0) {
+// Shows the script cell that fits the kind of talk sound.
+void ShowScriptTalkKindCell(s32 soundKind) {
     s32 i;
 
     for (i = 0; i < 2; i++) {
         SetCellVisible(2, (u16) (i + 5), 0);
     }
-    switch (a0) {
+    switch (soundKind) {
         default:
             return;
         case 1:
@@ -578,7 +579,7 @@ void InitScriptScene(struct Unk020f4f70 *state) {
     InitScriptMessage(&state->mScript);
     StartScriptLine(state, params->mNextLineId);
     params->mNextLineId = 0;
-    func_020f98f8(0);
+    SetKeepBackButtonVisible(FALSE);
 }
 
 void UpdateScriptScene(struct Unk020f4f70 *script) {

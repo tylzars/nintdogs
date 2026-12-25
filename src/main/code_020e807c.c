@@ -166,7 +166,7 @@ void UpdateNetItemPickFieldState(struct Unk0203b934_108 *control) {
                         case 1:
                             RequestFieldState(control, 0x23);
                             StartFieldLeave(control, 2);
-                            func_020f9a28();
+                            HideKeepBackAndNumber();
                             CloseMessageWindow();
                             return;
                         case 2:

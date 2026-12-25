@@ -203,7 +203,7 @@ void InitOptionBirthScene(struct OptionBirthScene *sceneArg) {
     for (cellIndex = 0; cellIndex < 0x20; cellIndex++) {
         SetCellVisible(2, (u16) cellIndex, 0);
     }
-    func_020f97b8();
+    PlaceKeepBackSlideOut();
     DrawOptionBirthScene(sceneArg);
     PlayCommonSound(0x33);
 }

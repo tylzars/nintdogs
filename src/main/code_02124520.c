@@ -98,8 +98,8 @@ void InitBestRecordsScene(struct BestRecordsScene *scene) {
         func_02102c34(2, gBestRecordsCellIds[i], 1);
     }
     UpdateBestRecordsCells(scene);
-    func_020f97b8();
-    func_020f9874();
+    PlaceKeepBackSlideOut();
+    StartKeepBackSlideIn();
     SetKeepTouchEnabled(FALSE);
     NNS_FndRecordStateForFrmHeap(GetConsoleArchiveHeap(), 0x4e464948);
     PlayCommonSound(0x38);

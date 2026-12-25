@@ -2077,7 +2077,7 @@ void UpdateWalkRouteConfirm(void) {
             if (band > 5) {
                 band = 5;
             }
-            if (func_0210b9e0() != 0) {
+            if (IsAltWalkMarkRangeUsed() != 0) {
                 gWalkMap->mUnk_36c4->mUnk_22a4 =
                     altRanges.mRanges[band][0] +
                     UpdateWalkAlongRoute_inline(altRanges.mRanges[band][1] - altRanges.mRanges[band][0] + 1);

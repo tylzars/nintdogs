@@ -124,27 +124,27 @@ void PressMainMenuButtons(struct MenuScene *scene) {
     switch (rect) {
         case 3:
             PressButton(&scene->mButton3, touchX, touchY);
-            func_020f4e20();
+            PlayMainMenuButtonSound();
             scene->mSelectedCells = gMainMenuButtonCells3;
             return;
         case 4:
             PressButton(&scene->mButton4, touchX, touchY);
-            func_020f4e20();
+            PlayMainMenuButtonSound();
             scene->mSelectedCells = gMainMenuButtonCells4;
             return;
         case 1:
             PressButton(&scene->mButton0, touchX, touchY);
-            func_020f4e20();
+            PlayMainMenuButtonSound();
             scene->mSelectedCells = gMainMenuButtonCells0;
             return;
         case 0:
             PressButton(&scene->mButton1, touchX, touchY);
-            func_020f4e20();
+            PlayMainMenuButtonSound();
             scene->mSelectedCells = gMainMenuButtonCells1;
             return;
         case 2:
             PressButton(&scene->mButton2, touchX, touchY);
-            func_020f4e20();
+            PlayMainMenuButtonSound();
             scene->mSelectedCells = gMainMenuButtonCells2;
             return;
         default:

@@ -161,7 +161,7 @@ void UpdateKeepWirelessCell(struct KeepState *keep) {
             }
             gWirelessCellTimer = KEEP_WIRELESS_CELL_FRAMES;
             if (GetWirelessSearch() == 1) {
-                func_020f4e30();
+                PlayPictoChatFoundSound();
             }
         }
         markTimer = gWirelessCellTimer;
@@ -213,9 +213,9 @@ void PressKeepBackButton(s32 layout, struct KeepState *keep, s16 touchX, s16 tou
     }
     if (keep->mTouchEnabled != 0) {
         if (keep->mUseAltBackButton != 0) {
-            func_020f4dc0();
+            PlayKeepAltBackSound();
         } else {
-            func_020f4dd0();
+            PlayKeepBackSound();
         }
     }
     if (layout == 1) {
@@ -257,9 +257,9 @@ void UpdateKeepTouch(struct KeepState *keep) {
             case 1:
                 if (keep->mOtherButtonsHidden == 0 && GetFieldItemState() != 0) {
                     if (keep->mItemIconVisible != 0) {
-                        func_020f4f64(0x23);
+                        PlayCommonSoundWrapper(0x23);
                     } else {
-                        func_020f4f64(0x24);
+                        PlayCommonSoundWrapper(0x24);
                     }
                     gConsole->mKeepPress = 2;
                     gConsole->mKeepPressDone = 2;
@@ -267,13 +267,13 @@ void UpdateKeepTouch(struct KeepState *keep) {
                 break;
             case 2:
                 if (keep->mUnk_5c != 0 && func_020eefc0() != 0 && PressButton(&keep->mUnk_15c, touchX, touchY) != 0) {
-                    func_020f4f64(0x29);
+                    PlayCommonSoundWrapper(0x29);
                     gConsole->mTouchBlocked = 1;
                 }
                 break;
             case 3:
                 if (keep->mOtherButtonsHidden == 0 && PressButton(&keep->mUnk_120, touchX, touchY) != 0) {
-                    func_020f4d90();
+                    PlayKeepItemButtonSound();
                     keep->mTouchEnabled = 0;
                     gConsole->mKeepPress = 4;
                 }
@@ -302,13 +302,13 @@ void UpdateKeepTouch(struct KeepState *keep) {
             break;
         case 2:
             if (keep->mUnk_60 != 0 && func_020eefc0() != 0 && PressButton(&keep->mUnk_15c, touchX, touchY) != 0) {
-                func_020f4f64(0x29);
+                PlayCommonSoundWrapper(0x29);
                 gConsole->mTouchBlocked = 1;
             }
             break;
         case 3:
             if (keep->mOtherButtonsHidden == 0 && PressButton(&keep->mUnk_e4, touchX, touchY) != 0) {
-                func_020f4d90();
+                PlayKeepItemButtonSound();
                 keep->mTouchEnabled = 0;
                 gConsole->mKeepPress = 4;
             }

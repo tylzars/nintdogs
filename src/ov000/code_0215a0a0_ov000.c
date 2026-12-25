@@ -220,7 +220,7 @@ s32 RunShopScreen(s32 shopKind) {
     ReleaseSceneDirArchive();
     func_020cbd60();
     ResetTempSaveBlocksWrapper();
-    func_020f9a28();
+    HideKeepBackAndNumber();
     ReleaseConsole();
     gShopScene = NULL;
     return 0;

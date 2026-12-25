@@ -363,7 +363,7 @@ static inline void LeaveItemUse(struct Unk0203b934_108 *field, s32 nextState, s3
         return;
     }
     StartFieldLeave(field, 1);
-    func_020f9a28();
+    HideKeepBackAndNumber();
 }
 
 void UpdateItemUseButtons(struct Unk0203b934_108 *field) {
@@ -387,7 +387,7 @@ void UpdateItemUseButtons(struct Unk0203b934_108 *field) {
     if (field->mUnk_10e >= 0) {
         RequestFieldState(field, 0x15);
         StartFieldLeave(field, 1);
-        func_020f9a28();
+        HideKeepBackAndNumber();
         return;
     }
     button = gConsole->mKeepPressDone;

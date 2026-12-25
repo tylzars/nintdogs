@@ -54,7 +54,7 @@ void UpdateCompeSelectState(struct Unk0203b934_108 *field) {
             if (gConsole->mKeepPressDone == 1) {
                 RequestFieldState(field, 4);
                 StartFieldLeave(field, 0);
-                func_020f9a28();
+                HideKeepBackAndNumber();
                 return;
             }
             switch (gConsole->mCompeChoice) {

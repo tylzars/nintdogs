@@ -142,7 +142,7 @@ void InitOptionSystemScene(struct OptionSystemScene *scene) {
                 break;
         }
     }
-    func_020f97b8();
+    PlaceKeepBackSlideOut();
     for (index = 0; index < 4; index++) {
         for (choice = 0; choice < gOptionChoiceCounts[index]; choice++) {
             if (choice == scene->mRowChoices[index]) {

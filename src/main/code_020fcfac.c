@@ -142,7 +142,7 @@ void AddKeyboardChar(struct KeyboardScene *keyboard) {
     s32 replaceChar;
     s32 keyChar;
 
-    func_020f4e60();
+    PlayKeyboardKeySound();
     SetKeyboardKeyPalette(keyboard, keyboard->mKeyIndex, 1);
     StartKeyboardKeyFlash(keyboard);
     maxLength = keyboard->mTextCapacity - 1;
@@ -178,7 +178,7 @@ void RemapKeyboardLastChar(struct KeyboardScene *keyboard, struct KeyCharPair *p
     s32 searching;
     s32 result;
 
-    func_020f4e60();
+    PlayKeyboardKeySound();
     gKeyPairCursor = pairs;
     gKeyPairKeyboard = keyboard;
     textIndex = keyboard->mTextLength - 1;
@@ -251,7 +251,7 @@ void PressJpKeyboardKey(struct KeyboardScene *keyboard, s32 touchX, s32 touchY) 
             break;
         case 9:
             toJp3Settings = &keyboard->mSettings;
-            func_020f4e60();
+            PlayKeyboardKeySound();
             if (keyboard->mSettings.mLayout == KEYBOARD_LAYOUT_JP_4) {
                 toJp3Settings->mLayout = 3;
                 SetKeyboardKeyPalette(keyboard, 9, 1);
@@ -261,7 +261,7 @@ void PressJpKeyboardKey(struct KeyboardScene *keyboard, s32 touchX, s32 touchY) 
             break;
         case 0x15:
             toJp4Settings = &keyboard->mSettings;
-            func_020f4e60();
+            PlayKeyboardKeySound();
             if (keyboard->mSettings.mLayout == KEYBOARD_LAYOUT_JP_3) {
                 toJp4Settings->mLayout = 4;
                 SetKeyboardKeyPalette(keyboard, 0x15, 1);
@@ -270,19 +270,19 @@ void PressJpKeyboardKey(struct KeyboardScene *keyboard, s32 touchX, s32 touchY) 
             }
             break;
         case 0x20:
-            func_020f4e60();
+            PlayKeyboardKeySound();
             SetKeyboardKeyPalette(keyboard, keyboard->mKeyIndex, 1);
             StartKeyboardKeyFlash(keyboard);
             RemapKeyboardLastChar(keyboard, gKey20CharPairs);
             break;
         case 0x2b:
-            func_020f4e60();
+            PlayKeyboardKeySound();
             SetKeyboardKeyPalette(keyboard, keyboard->mKeyIndex, 1);
             StartKeyboardKeyFlash(keyboard);
             RemapKeyboardLastChar(keyboard, gKey2BCharPairs);
             break;
         case 0x36:
-            func_020f4e60();
+            PlayKeyboardKeySound();
             SetKeyboardKeyPalette(keyboard, keyboard->mKeyIndex, 1);
             StartKeyboardKeyFlash(keyboard);
             RemapKeyboardLastChar(keyboard, gKey36CharPairs);
@@ -291,16 +291,16 @@ void PressJpKeyboardKey(struct KeyboardScene *keyboard, s32 touchX, s32 touchY) 
             if (keyboard->mTextLength != 0) {
                 SetKeyboardKeyPalette(keyboard, keyboard->mKeyIndex, 1);
                 StartKeyboardKeyFlash(keyboard);
-                func_020f4e60();
+                PlayKeyboardKeySound();
                 keyboard->mTextLength--;
                 gKeyboardText[keyboard->mTextLength] = 0;
                 PrintKeyboardText(keyboard);
             } else {
-                func_020f4e50();
+                PlayKeyboardRefusedSound();
             }
             break;
         case 1:
-            func_020f4e40();
+            PlayKeyboardLayoutSound();
             break;
         case 0:
             SetupKeyboardLayout(keyboard, KEYBOARD_LAYOUT_US, 1);
@@ -323,14 +323,14 @@ void PressJpKeyboardKey(struct KeyboardScene *keyboard, s32 touchX, s32 touchY) 
             default:
                 return;
             case 5:
-                func_020f4e80();
+                PlayKeyboardCancelSound();
                 keyboard->mResult = KEYBOARD_RESULT_CANCELLED;
                 SetCellOffset(2, 5, 2, 2);
                 SetCellOffset(2, 7, 2, 2);
                 keyboard->mButtonTimer = 5;
                 return;
             case 6:
-                func_020f4e90();
+                PlayKeyboardConfirmSound();
                 keyboard->mResult = KEYBOARD_RESULT_CONFIRMED;
                 SetCellOffset(2, 6, 2, 2);
                 SetCellOffset(2, 8, 2, 2);
@@ -342,7 +342,7 @@ void PressJpKeyboardKey(struct KeyboardScene *keyboard, s32 touchX, s32 touchY) 
     if (FindRectAtPointFrom(2, 0x41, touchX, touchY) != 0x41) {
         return;
     }
-    func_020f4e90();
+    PlayKeyboardConfirmSound();
     keyboard->mResult = KEYBOARD_RESULT_CONFIRMED;
     SetCellOffset(2, 9, 2, 2);
     SetCellOffset(2, 0xa, 2, 2);

@@ -157,7 +157,7 @@ void InitTitleScene(struct TitleScene *scene) {
     }
     InitSlideByOffset(&scene->mSlide, 2, gTitleSlideCells, 1, 0x11b, 0, 0xf);
     PlaceSlideIn(&scene->mSlide);
-    func_020f9a28();
+    HideKeepBackAndNumber();
     gConsole->mFadeEnabled = 0;
     SetCellVisible(2, 0, 1);
     SetCellVisible(2, 1, 1);

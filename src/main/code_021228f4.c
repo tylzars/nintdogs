@@ -172,8 +172,8 @@ void InitFriendInfoScene(struct FriendInfoScene *scene) {
     work->mObjBlendLevel = 0;
     work->mButtonShiftX = 0x3c000;
     UpdateFriendInfoCells(work);
-    func_020f97b8();
-    func_020f9874();
+    PlaceKeepBackSlideOut();
+    StartKeepBackSlideIn();
     SetKeepTouchEnabled(FALSE);
     lastWork = self;
     lastWork->mErasePending = FALSE;
@@ -250,7 +250,7 @@ void UpdateFriendInfoSceneMain(struct FriendInfoScene *scene) {
             console = gConsole;
             if (console->mKeepPressDone == 1) {
                 scene->mNextState = FRIEND_INFO_STATE_OBJ_OUT;
-                func_020f9800();
+                StartKeepBackSlideOut();
             } else if (console->mSubTouchEnabled != 0 && scene->mBackPressed == 0) {
                 touchX = gTouchState.mX;
                 touchY = gTouchState.mY;
@@ -315,7 +315,7 @@ void UpdateFriendInfoSceneMain(struct FriendInfoScene *scene) {
                 } else {
                     scene->mErasePending = TRUE;
                     scene->mNextState = FRIEND_INFO_STATE_OBJ_OUT;
-                    func_020f9800();
+                    StartKeepBackSlideOut();
                 }
             }
             break;

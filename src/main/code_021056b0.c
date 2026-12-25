@@ -129,18 +129,18 @@ void UpdateHomeSceneMain(struct HomeScene *home) {
         switch (rectIndex) {
             case 8:
                 PressButton(&home->mUnk_90, touchX, touchY);
-                func_020f4e70();
+                PlayHomeResult1Sound();
                 break;
             case 0:
                 if (PressButton(&home->mUnk_54, touchX, touchY) != 0) {
-                    func_020f4da0();
+                    PlayHomeMenuButtonSound();
                     DisableOtherHomeButtons(home, &home->mUnk_54);
                     SetKeepTouchEnabled(0);
                 }
                 break;
             case 7:
                 if (PressButton(&home->mUnk_18, touchX, touchY) != 0) {
-                    func_020f4db0();
+                    PlayHomeSaveButtonSound();
                     DisableOtherHomeButtons(home, &home->mUnk_18);
                     SetKeepTouchEnabled(0);
                 }
@@ -149,10 +149,10 @@ void UpdateHomeSceneMain(struct HomeScene *home) {
                 if (PressButton(&home->mDogSelectButtons[0], touchX, touchY) != 0 && home->mHasDog[0] != 0) {
                     if (GetSelectedDogIndex() == 0) {
                         ClearSelectedDog();
-                        func_020f4d50();
+                        PlayDogCameraClearSound();
                     } else {
                         SetSelectedDog(0);
-                        func_020f4d60();
+                        PlayDogCameraFollowSound();
                     }
                 }
                 break;
@@ -160,10 +160,10 @@ void UpdateHomeSceneMain(struct HomeScene *home) {
                 if (PressButton(&home->mDogSelectButtons[1], touchX, touchY) != 0 && home->mHasDog[1] != 0) {
                     if (GetSelectedDogIndex() == 1) {
                         ClearSelectedDog();
-                        func_020f4d50();
+                        PlayDogCameraClearSound();
                     } else {
                         SetSelectedDog(1);
-                        func_020f4d60();
+                        PlayDogCameraFollowSound();
                     }
                 }
                 break;
@@ -171,10 +171,10 @@ void UpdateHomeSceneMain(struct HomeScene *home) {
                 if (PressButton(&home->mDogSelectButtons[2], touchX, touchY) != 0 && home->mHasDog[2] != 0) {
                     if (GetSelectedDogIndex() == 2) {
                         ClearSelectedDog();
-                        func_020f4d50();
+                        PlayDogCameraClearSound();
                     } else {
                         SetSelectedDog(2);
-                        func_020f4d60();
+                        PlayDogCameraFollowSound();
                     }
                 }
                 break;
@@ -192,7 +192,7 @@ void UpdateHomeSceneMain(struct HomeScene *home) {
                     }
                 }
                 if (firstCanPress != 0 && PressButton(&home->mUnk_180[0], touchX, touchY) != 0) {
-                    func_020f4d80();
+                    PlayHomeDogButtonSound();
                     DisableOtherHomeButtons(home, &home->mUnk_180[0]);
                     SetKeepTouchEnabled(0);
                 }
@@ -211,7 +211,7 @@ void UpdateHomeSceneMain(struct HomeScene *home) {
                     }
                 }
                 if (secondCanPress != 0 && PressButton(&home->mUnk_180[1], touchX, touchY) != 0) {
-                    func_020f4d80();
+                    PlayHomeDogButtonSound();
                     DisableOtherHomeButtons(home, &home->mUnk_180[1]);
                     SetKeepTouchEnabled(0);
                 }
@@ -230,7 +230,7 @@ void UpdateHomeSceneMain(struct HomeScene *home) {
                     }
                 }
                 if (thirdCanPress != 0 && PressButton(&home->mUnk_180[2], touchX, touchY) != 0) {
-                    func_020f4d80();
+                    PlayHomeDogButtonSound();
                     DisableOtherHomeButtons(home, &home->mUnk_180[2]);
                     SetKeepTouchEnabled(0);
                 }
@@ -352,18 +352,18 @@ void SetupHomeSceneEnter(struct HomeScene *home) {
                     break;
             }
             StartSubFadeToClear(0x10);
-            func_020f9678();
-            func_020f9734();
-            func_020f4d70();
+            PlaceKeepItemSlideOut();
+            StartKeepItemSlideIn();
+            PlayHomeEnterSound();
             break;
     }
     mode = gConsole->mMode;
     if (mode == 4 || mode == 0xa || mode == 0xe) {
-        func_020f98f8(1);
+        SetKeepBackButtonVisible(TRUE);
         HideButton(&home->mUnk_18);
         HideButton(&home->mUnk_54);
     } else if (mode == 0) {
-        func_020f98f8(0);
+        SetKeepBackButtonVisible(FALSE);
     }
     for (slot = 0; slot < 3; slot++) {
         dog = GetDogObject((s16) slot);

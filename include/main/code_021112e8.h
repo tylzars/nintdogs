@@ -5,42 +5,42 @@
 
 struct ItemObject;
 struct Unk020b114cB;
-struct Unk02111844W;
+struct TdogNodeName;
 struct ItemHeldParams;
-struct Unk0214a050;
+struct TdogHeldParams;
 
-struct Unk02111844W {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
+struct TdogNodeName {
+    /* 00 */ s32 mFirstWord;
+    /* 04 */ s32 mSecondWord;
+    /* 08 */ s32 mThirdWord;
+    /* 0c */ s32 mFourthWord;
     /* 10 */ s32 pad_10[1];
 };
 
-struct Unk0214a050 {
-    /* 0 */ struct ItemHeldParams mUnk_00;
+struct TdogHeldParams {
+    /* 0 */ struct ItemHeldParams mParams;
 };
 
-extern struct Unk0214a050 data_0214a050;
-extern u8 data_0214a014[];
-extern u8 data_0214a01c[];
-extern u8 data_0214a024[];
-extern u8 data_0214a02c[];
-extern u8 data_0214a034[];
-extern u8 data_0214a03c[];
-extern u8 data_0214a044[];
-extern u8 *data_0214a068[];
+extern struct TdogHeldParams gTdogHeldParams;
+extern u8 gTdogLeftLegNodeName[];
+extern u8 gTdogRightLegNodeName[];
+extern u8 gTdogLeftArmNodeName[];
+extern u8 gTdogTailNodeName[];
+extern u8 gTdogRightArmNodeName[];
+extern u8 gTdogNeckNodeName[];
+extern u8 gTdogRootNodeName[];
+extern u8 *gTdogNodeNames[];
 
-void func_021112e8(struct ItemObject *a0);
-void func_021113bc(struct ItemObject *a0);
-void func_02111430(struct ItemObject *a0);
-void func_0211158c(struct ItemObject *a0);
-void func_02111638(struct ItemObject *a0);
-void func_02111654(struct ItemObject *a0);
-void func_02111724(struct ItemObject *a0, s32 a1);
-void func_02111730(struct ItemObject *a0, Vec3 *a1);
-void func_0211174c(struct ItemObject *a0, Vec3 *a1, struct Unk020b114cB *a2);
-void func_02111780(struct ItemObject *a0, Vec3 *a1);
-void func_02111798(struct ItemObject *a0);
-void func_02111838(struct ItemObject *a0);
-void func_02111844(struct ItemObject *a0, s32 *a1);
+void UpdateTdogState(struct ItemObject *item);
+void CollideTdog(struct ItemObject *item);
+void UpdateFreeTdog(struct ItemObject *item);
+void UpdateDraggedTdog(struct ItemObject *item);
+void HoldTdogBeforeCamera(struct ItemObject *item);
+void TurnTdogAxes(struct ItemObject *item);
+void CatchTdogOnDogTouch(struct ItemObject *item, s32 dogIndex);
+void BounceTdogOffWall(struct ItemObject *item, Vec3 *push);
+void BounceTdogOnFloor(struct ItemObject *item, Vec3 *push, struct Unk020b114cB *restRotation);
+void BounceTdogOffDog(struct ItemObject *item, Vec3 *push);
+void EnterTdogState(struct ItemObject *object);
+void RemoveTdog(struct ItemObject *item);
+void InitTdogItem(struct ItemObject *item, s32 *heap);

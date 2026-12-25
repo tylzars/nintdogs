@@ -442,7 +442,7 @@ void UpdateMapFieldState(struct Unk0203b934_108 *control) {
             if (console->mKeepPressDone == 1) {
                 RequestFieldState(control, 4);
                 StartFieldLeave(control, 0);
-                func_020f9a28();
+                HideKeepBackAndNumber();
                 return;
             }
             choice = console->mMapChoice;

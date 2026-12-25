@@ -72,7 +72,7 @@ void ProcessDsTrickResult(void) {
         case 1:
             SetScriptLine(0x1f);
             gConsole->mScriptData.mState = 0xf;
-            func_020f4b4c();
+            PlayDsHoldStartSound();
             return;
         case 2:
             SetScriptLine(0x25);

@@ -50,10 +50,10 @@ void BlendMtxRotation(MtxFx43 *fromMtx, MtxFx43 *toMtx, MtxFx43 *outMtx, s32 rat
     struct Quaternion toQuat;
     struct Quaternion outQuat;
 
-    func_0210b7f8(&fromQuat, &fromMtx->mAxes);
-    func_0210b7f8(&toQuat, &toMtx->mAxes);
-    func_0210b39c(&fromQuat, &toQuat, &outQuat, ratio);
-    func_0210b580(&outQuat, outMtx);
+    MtxToQuaternion(&fromQuat, &fromMtx->mAxes);
+    MtxToQuaternion(&toQuat, &toMtx->mAxes);
+    BlendQuaternions(&fromQuat, &toQuat, &outQuat, ratio);
+    QuaternionToMtx(&outQuat, outMtx);
 }
 
 void InitCountText(struct CountText *text) {

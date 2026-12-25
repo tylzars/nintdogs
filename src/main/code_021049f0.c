@@ -150,7 +150,7 @@ void AdvanceShowerModePanelMain(struct ShowerModePanel *panel) {
                 SetCellOffset(0, 0, 2, 2);
                 SetCellPalette(0, 0, 0);
                 panel->mPressTimer = 10;
-                func_020f4b2c();
+                PlayShowerModeSound();
                 break;
             case 1:
                 panel->mSelectedButton = 1;
@@ -158,7 +158,7 @@ void AdvanceShowerModePanelMain(struct ShowerModePanel *panel) {
                 SetCellOffset(0, 1, 2, 2);
                 SetCellPalette(0, 0, 1);
                 panel->mPressTimer = 10;
-                func_020f4b2c();
+                PlayShowerModeSound();
                 break;
         }
     }
@@ -180,7 +180,7 @@ void AdvanceShowerModePanelMain(struct ShowerModePanel *panel) {
         panel->mButtonScale =
             ComputeRoundedFx32(((float) SIN_OF_ANGLE(panel->mPulseAngle) / 4096.0f + 4096.0f) / 2.0f) / 4 + 0x1000;
         if (panel->mPulseAngle == 0x8000) {
-            func_020f4b1c();
+            PlayShowerDonePulseSound();
         }
         panel->mPulseAngle += 0x800;
     } else {

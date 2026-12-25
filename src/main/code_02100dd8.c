@@ -486,7 +486,7 @@ void UpdateDogSelectSceneMain(struct DogSelectScene *screen) {
             }
             SetKeepTouchEnabled(FALSE);
             pick->mEnabled = FALSE;
-            func_020f4de0();
+            PlayDogSelectButtonSound();
             return;
         case 1:
             if (GetDogObject(1) == 0) {
@@ -497,7 +497,7 @@ void UpdateDogSelectSceneMain(struct DogSelectScene *screen) {
             }
             SetKeepTouchEnabled(FALSE);
             pick->mEnabled = FALSE;
-            func_020f4de0();
+            PlayDogSelectButtonSound();
             return;
         case 2:
             if (GetDogObject(2) == 0) {
@@ -508,7 +508,7 @@ void UpdateDogSelectSceneMain(struct DogSelectScene *screen) {
             }
             SetKeepTouchEnabled(FALSE);
             pick->mEnabled = FALSE;
-            func_020f4de0();
+            PlayDogSelectButtonSound();
             return;
         default:
             pick->mDogIndex = -1;
@@ -526,7 +526,7 @@ void SetupDogSelectSceneEnter(struct DogSelectScene *scene) {
         SetCellVisible(2, 6, FALSE);
         return;
     }
-    func_020f4afc();
+    PlayDogSelectEnterSound();
     StartSlideIn(&scene->mDog0Slide);
     StartSlideIn(&scene->mDog1Slide);
     StartSlideIn(&scene->mDog2Slide);

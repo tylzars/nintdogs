@@ -6,17 +6,17 @@
 #include "code_020033f8.h"
 
 struct Unk020cb9f8;
-struct Unk020f7ba4Z;
+struct MessageFileSet;
 
-struct Unk020f7ba4Z {
+struct MessageFileSet {
     /* 0 */ void *mMessages[165];
 };
 
 extern struct SceneHandlers gLiveTestSceneHandlers;
 
 s32 GetScriptBranchIndex(s32 window, s32 branchId);
-s32 func_020f7b14(void);
-void func_020f7b94(void);
+s32 GetScriptBreedBranch(void);
+void OpenScriptNext(void);
 void StartScriptMessage(s32 fileSet, s32 fileIndex, s32 messageId, s32 variantIndex);
 struct Unk020f8248Z;
 void UpdateLiveTestSceneLeave(struct Unk020f8248Z *frames);

@@ -59,10 +59,10 @@ extern struct PanelHandlers gCountTextFuncs;
 
 u16 *GetRecordClassText(void);
 void PickNpcMessageRecord(struct NpcMessage *message);
-void func_0210aa68(struct NpcMessage *message);
-void func_0210aad0(struct NpcMessage *message);
-void func_0210ab30(struct NpcMessage *message);
-void func_0210ab98(struct NpcMessage *message);
+void SetNpcMessageStat7Variant(struct NpcMessage *message);
+void SetNpcMessageTrainerVariant(struct NpcMessage *message);
+void SetNpcMessagePointsVariant(struct NpcMessage *message);
+void SetNpcMessageKindVariant(struct NpcMessage *message);
 void PickNpcMessage(struct NpcMessageId *outMessage, s32 npcIndex, struct DogObject *dog);
 s32 ResetNpcMessages(void);
 void UpdateMessageTestFadeOut(struct MessageTestScene *fadeFrames);

@@ -183,7 +183,7 @@ void UpdateItemGroupSceneMain(struct ItemGroupScene *work) {
             work->mTouchX = touchX;
             work->mTouchY = touchY;
             SetCellVisible(2, (u16) (rect + 0xe), 1);
-            func_020f4df0();
+            PlayItemGroupButtonSound();
             SetKeepTouchEnabled(0);
             work->mState = ITEM_GROUP_STATE_PICKED;
             return;

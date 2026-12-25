@@ -124,7 +124,7 @@ void InitOwnerIconScene(struct OwnerIconScene *scene) {
     for (index = 0; index < 0x15; index++) {
         SetCellVisible(2, (u16) index, 0);
     }
-    func_020f97b8();
+    PlaceKeepBackSlideOut();
     for (cellIndex = 0; cellIndex < 0x14; cellIndex++) {
         SetCellVisible(2, gOwnerIconSlideCellIds[cellIndex], 1);
         SetCellShift(2, gOwnerIconSlideCellIds[cellIndex], 0, scene->mSlideY << 4 >> 0x10);

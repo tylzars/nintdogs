@@ -115,7 +115,7 @@ void UpdateMessageTestMain(struct MessageTestScene *scene) {
         do {
             if (nextId < 0x226a) {
                 nextId++;
-                nextResult = func_020cba74(texts, nextId, 0);
+                nextResult = func_020cba74(texts, nextId, NULL);
             } else {
                 nextId = scene->mMessageId;
                 nextResult = 0;
@@ -128,7 +128,7 @@ void UpdateMessageTestMain(struct MessageTestScene *scene) {
         do {
             if (prevId > 0x1f41) {
                 prevId--;
-                prevResult = func_020cba74(texts, prevId, 0);
+                prevResult = func_020cba74(texts, prevId, NULL);
             } else {
                 prevId = scene->mMessageId;
                 prevResult = 0;
@@ -196,7 +196,7 @@ void SetupMessageTestFadeOut(struct MessageTestScene *fadeFrames) {
 void UpdateMessageTestFadeOut(struct MessageTestScene *fadeFrames) {
     fadeFrames->mFadeFrames++;
     if (fadeFrames->mFadeFrames > 0x14) {
-        gConsole->mLeaveDone = 1;
+        gConsole->mLeaveDone = TRUE;
     }
 }
 
@@ -258,16 +258,16 @@ void PickNpcMessage(struct NpcMessageId *outMessage, s32 npcIndex, struct DogObj
                     draft.mMessageId.mVariant = valueVariant;
                     break;
                 case 1:
-                    func_0210ab98(&draft);
+                    SetNpcMessageKindVariant(&draft);
                     break;
                 case 2:
-                    func_0210ab30(&draft);
+                    SetNpcMessagePointsVariant(&draft);
                     break;
                 case 3:
-                    func_0210aad0(&draft);
+                    SetNpcMessageTrainerVariant(&draft);
                     break;
                 case 4:
-                    func_0210aa68(&draft);
+                    SetNpcMessageStat7Variant(&draft);
                     break;
                 case 5:
                     PickNpcMessageRecord(&draft);
@@ -290,7 +290,7 @@ void PickNpcMessage(struct NpcMessageId *outMessage, s32 npcIndex, struct DogObj
     *outMessage = draft.mMessageId;
 }
 
-void func_0210ab98(struct NpcMessage *message) {
+void SetNpcMessageKindVariant(struct NpcMessage *message) {
     s32 variant;
     s32 value;
 
@@ -316,7 +316,7 @@ void func_0210ab98(struct NpcMessage *message) {
     message->mMessageId.mVariant = variant;
 }
 
-void func_0210ab30(struct NpcMessage *message) {
+void SetNpcMessagePointsVariant(struct NpcMessage *message) {
     u32 value;
     s32 variant;
 
@@ -325,7 +325,7 @@ void func_0210ab30(struct NpcMessage *message) {
     message->mMessageId.mVariant = variant;
 }
 
-void func_0210aad0(struct NpcMessage *message) {
+void SetNpcMessageTrainerVariant(struct NpcMessage *message) {
     s32 value;
     s32 variant;
 
@@ -334,7 +334,7 @@ void func_0210aad0(struct NpcMessage *message) {
     message->mMessageId.mVariant = variant;
 }
 
-void func_0210aa68(struct NpcMessage *message) {
+void SetNpcMessageStat7Variant(struct NpcMessage *message) {
     s32 value;
     s32 variant;
 

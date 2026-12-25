@@ -47,7 +47,7 @@ void UpdateBubbleState(struct ItemObject *item) {
             UpdateBubbleState3(item);
             return;
         case 1:
-            func_0210de64(item);
+            UpdateBubbleState1(item);
             return;
         case 0:
         default:
@@ -67,9 +67,9 @@ void InitBalloonItem(struct ItemObject *item, s32 *heap) {
 
     InitItem(item, 0x31);
     item->mEnterStateCallback = EnterBalloonState;
-    item->mUpdateStateCallback = func_0210c938;
+    item->mUpdateStateCallback = UpdateBalloonState;
     item->mRemoveCallback = RemoveBalloon;
-    item->mMoveLevelCallback = func_0210c8ec;
+    item->mMoveLevelCallback = UpdateBalloonMoveLevel;
     item->mWork = HeapAlloc(heap, 0x1c);
     work = item->mWork;
     if (!work) {

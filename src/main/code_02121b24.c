@@ -53,7 +53,7 @@ void NopDogInfoSceneAfterTransfer(void) {}
 
 void SetupDogInfoSceneEnter(void) {
     StartSubFadeToClear(0x14);
-    func_020f9874();
+    StartKeepBackSlideIn();
 }
 
 void UpdateDogInfoSceneEnter(void) {

@@ -170,7 +170,7 @@ void InitHomeScene(struct HomeScene *homeScene) {
     InitSlide(&homeScene->mUnk_2d4, 2, data_02146e64, 9, -0x1a, 0x59, 0x10);
     homeScene->mUnk_294.mDelayFrameCount = 0;
     homeScene->mUnk_2b4.mDelayFrameCount = 0;
-    func_020f9640(0);
+    SetKeepItemSlideDelay(0);
     homeScene->mUnk_2d4.mDelayFrameCount = 0;
     PlaceSlideOut(&homeScene->mFirstDogSlide);
     PlaceSlideOut(&homeScene->mSecondDogSlide);

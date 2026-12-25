@@ -89,7 +89,7 @@ void SetupKeyboardLayout(struct KeyboardScene *keyboard, s32 layout, s32 playSou
     gConsole->mKeyboardSettings.mLayout = layout;
     settings = &keyboard->mSettings;
     if (playSound != 0) {
-        func_020f4e40();
+        PlayKeyboardLayoutSound();
     }
     stem = (s32) gKeyboardLayoutStems[layout];
     snprintf(rectsPath, 0x40, "%s.bnbl", stem);
@@ -287,7 +287,7 @@ void InitKeyboardScene(struct KeyboardScene *keyboard) {
     keyboard->mTextLength = 0;
     gKeyboardText[0] = 0;
     LoadConsoleArchive(8);
-    func_020f9a28();
+    HideKeepBackAndNumber();
     SetConsoleMessageFile(2, 0, 0);
     InitKeyboardText(keyboard);
     SetupKeyboardLayout(keyboard, gConsole->mKeyboardSettings.mLayout, 0);

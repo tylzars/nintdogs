@@ -99,8 +99,8 @@ void InitOptionTopScene(struct OptionTopScene *scene) {
     }
     *savedChoice = -2;
     scene->mChoice = -2;
-    func_020f97b8();
-    func_020f9874();
+    PlaceKeepBackSlideOut();
+    StartKeepBackSlideIn();
     SetKeepTouchEnabled(0);
     PlayCommonSound(0x2b);
 }
@@ -202,7 +202,7 @@ void UpdateOptionTopSceneMain(struct OptionTopScene *scene) {
                 }
             }
             scene->mState = 4;
-            func_020f9800();
+            StartKeepBackSlideOut();
             break;
         case 3:
             if (gConsole->mKeepPressDone != 1) {

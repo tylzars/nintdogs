@@ -4,4 +4,4 @@
 
 struct ItemObject;
 
-void func_0210de64(struct ItemObject *a0);
+void UpdateBubbleState1(struct ItemObject *item);

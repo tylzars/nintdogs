@@ -41,153 +41,154 @@
 #include "main/code_020fad68.h"
 #include "main/data_02131330.h"
 
-u16 data_02159ec0[12];
+u16 gScriptScoreText[12];
 u16 gScriptTimeText[12];
-u16 data_02159ed8[12];
+u16 gScriptPrizeText[12];
 u16 gScriptNumberText[128];
 
-u16 *func_020f75b0(s32 a0) {
-    s32 v1;
-    s32 v2;
+u16 *GetTrickNameText(s32 trickBit) {
+    s32 messageId;
+    s32 variant;
 
-    v1 = 0x3e7;
-    v2 = 0x3e7;
-    switch (a0) {
+    messageId = 0x3e7;
+    variant = 0x3e7;
+    switch (trickBit) {
         case 0x20:
-            v1 = 0x59b;
-            v2 = 0;
+            messageId = 0x59b;
+            variant = NULL;
             break;
         case 0x40:
-            v1 = 0x59c;
-            v2 = 0;
+            messageId = 0x59c;
+            variant = NULL;
             break;
         case 1:
-            v1 = 0x596;
-            v2 = 0;
+            messageId = 0x596;
+            variant = NULL;
             break;
         case 2:
-            v1 = 0x597;
-            v2 = 0;
+            messageId = 0x597;
+            variant = NULL;
             break;
         case 4:
-            v1 = 0x598;
-            v2 = 0;
+            messageId = 0x598;
+            variant = NULL;
             break;
         case 8:
-            v1 = 0x599;
-            v2 = 0;
+            messageId = 0x599;
+            variant = NULL;
             break;
         case 0x10:
-            v1 = 0x59a;
-            v2 = 0;
+            messageId = 0x59a;
+            variant = NULL;
             break;
     }
-    return func_020cbbe8(data_02159e30->mUnk_04[0], v1, v2);
+    return func_020cbbe8(data_02159e30->mUnk_04[0], messageId, variant);
 }
 
-void *func_020f73ec(s32 a0) {
-    s32 v1;
-    struct CompeFieldArgs *v2;
-    s32 v3;
-    s32 v4;
-    struct CompeFieldArgs *v5;
-    s16 v6;
-    s32 v7;
-    struct Unk020e3708B *v8;
-    s32 v9;
-    s16 v10;
-    s32 v11;
-    struct CompeFieldArgs *v12;
-    s32 v13;
-    s32 v14;
+// Formats the score of the own entry (place 0) or of the entry in a place.
+void *GetCompeScoreText(s32 place) {
+    s32 compeKind;
+    struct CompeFieldArgs *discEntrant;
+    s32 points;
+    s32 discSameIndex;
+    struct CompeFieldArgs *agilityEntrant;
+    s16 score;
+    s32 agilitySameIndex;
+    struct Unk020e3708B *entrant;
+    s32 scaledFrames;
+    s16 timeHundredths;
+    s32 fullPoints;
+    struct CompeFieldArgs *showEntrant;
+    s32 showPoints;
+    s32 showSameIndex;
 
-    v1 = gFieldSetup->mUnk_06;
-    switch (v1) {
+    compeKind = gFieldSetup->mUnk_06;
+    switch (compeKind) {
         case 0:
-            if (a0 == 0) {
-                v2 = data_02159e74->mUnk_34;
-                if (v2) {
-                    v3 = v2->mUnk_08;
+            if (place == 0) {
+                discEntrant = data_02159e74->mUnk_34;
+                if (discEntrant) {
+                    points = discEntrant->mUnk_08;
                 } else {
-                    v3 = 0;
+                    points = 0;
                 }
             } else {
-                if (data_02159e74->mUnk_34->mUnk_06 != 0 && a0 == 1) {
-                    v4 = 1;
+                if (data_02159e74->mUnk_34->mUnk_06 != 0 && place == 1) {
+                    discSameIndex = 1;
                 } else {
-                    v4 = 0;
+                    discSameIndex = 0;
                 }
-                v3 = FindCompeEntrant(a0, v4)->mUnk_04;
+                points = FindCompeEntrant(place, discSameIndex)->mUnk_04;
             }
-            FormatDecimal(v3, data_02159ec0);
+            FormatDecimal(points, gScriptScoreText);
             break;
         case 1:
-            if (a0 == 0) {
-                v5 = data_02159e74->mUnk_34;
-                if (v5) {
-                    v6 = v5->mUnk_0e;
+            if (place == 0) {
+                agilityEntrant = data_02159e74->mUnk_34;
+                if (agilityEntrant) {
+                    score = agilityEntrant->mUnk_0e;
                 } else {
-                    v6 = 0;
+                    score = 0;
                 }
             } else {
-                if (data_02159e74->mUnk_34->mUnk_06 != 0 && a0 == 1) {
-                    v7 = 1;
+                if (data_02159e74->mUnk_34->mUnk_06 != 0 && place == 1) {
+                    agilitySameIndex = 1;
                 } else {
-                    v7 = 0;
+                    agilitySameIndex = 0;
                 }
-                v8 = FindCompeEntrant(a0, v7);
-                v9 = (s16) v8->mUnk_08 * (s16) 0x64;
-                v10 = v9 / 0x3c;
-                v11 = v8->mUnk_04;
-                if (v10 < 0) {
-                    v10 = 0;
+                entrant = FindCompeEntrant(place, agilitySameIndex);
+                scaledFrames = (s16) entrant->mUnk_08 * (s16) 0x64;
+                timeHundredths = scaledFrames / 0x3c;
+                fullPoints = entrant->mUnk_04;
+                if (timeHundredths < 0) {
+                    timeHundredths = 0;
                 }
-                v6 = (s16) v11 * 0x64 - v10;
+                score = (s16) fullPoints * 0x64 - timeHundredths;
             }
-            FormatDecimalWithPoint((s16) -v6, data_02159ec0, 2);
+            FormatDecimalWithPoint((s16) -score, gScriptScoreText, 2);
             break;
         case 2:
-            if (a0 == 0) {
-                v12 = data_02159e74->mUnk_34;
-                if (v12) {
-                    v13 = v12->mUnk_10;
+            if (place == 0) {
+                showEntrant = data_02159e74->mUnk_34;
+                if (showEntrant) {
+                    showPoints = showEntrant->mUnk_10;
                 } else {
-                    v13 = 0;
+                    showPoints = 0;
                 }
             } else {
-                if (data_02159e74->mUnk_34->mUnk_06 != 0 && a0 == 1) {
-                    v14 = 1;
+                if (data_02159e74->mUnk_34->mUnk_06 != 0 && place == 1) {
+                    showSameIndex = 1;
                 } else {
-                    v14 = 0;
+                    showSameIndex = 0;
                 }
-                v13 = FindCompeEntrant(a0, v14)->mUnk_04;
+                showPoints = FindCompeEntrant(place, showSameIndex)->mUnk_04;
             }
-            FormatDecimalWithPoint(v13, data_02159ec0, 2);
+            FormatDecimalWithPoint(showPoints, gScriptScoreText, 2);
             break;
     }
-    return data_02159ec0;
+    return gScriptScoreText;
 }
 
-void *func_020f72ec(s32 a0) {
-    struct DsPointText *v1;
-    s32 v2;
+void *GetDsRoundTrickText(s32 entry) {
+    struct DsPointText *roundParams;
+    s32 roundKind;
 
-    v1 = &gPanel->mUnk_160;
-    v2 = GetDsRoundKind();
-    switch (v2) {
+    roundParams = &gPanel->mUnk_160;
+    roundKind = GetDsRoundKind();
+    switch (roundKind) {
         case 1:
-            if (a0 == 0) {
-                return func_020f75b0((&v1->mUnk_04)[GetDsListIndex()]);
+            if (entry == 0) {
+                return GetTrickNameText((&roundParams->mUnk_04)[GetDsListIndex()]);
             }
-            if (a0 == 0xa) {
+            if (entry == 0xa) {
                 return (void *) GetDsTrickText();
             }
-            return func_020f75b0((&gPanel->mUnk_160.mUnk_04)[a0]);
+            return GetTrickNameText((&gPanel->mUnk_160.mUnk_04)[entry]);
         case 2:
-            if (a0 == 0xa) {
+            if (entry == 0xa) {
                 return (void *) GetDsTrickText();
             }
-            return func_020f75b0(v1->mUnk_04);
+            return GetTrickNameText(roundParams->mUnk_04);
         case 3:
             return (void *) GetDsTrickText();
         case 4:
@@ -198,75 +199,76 @@ void *func_020f72ec(s32 a0) {
     }
 }
 
-u16 *func_020f71f8(s32 a0) {
-    s32 v1;
-    struct DogSaveData *v2;
-    s32 v3;
-    s32 v4;
+u16 *GetCompeClassText(s32 source) {
+    s32 compeClass;
+    struct DogSaveData *dogData;
+    s32 compeKind;
+    s32 messageId;
 
-    v1 = 1;
-    if (a0 == 0) {
-        v1 = *(s16 *) data_02159e74;
-    } else if (a0 == 1) {
-        v2 = GetDogSaveData(GetDogObject(gFieldSetup->mUnk_0e));
-        v3 = gFieldSetup->mUnk_06;
-        switch (v3) {
+    compeClass = 1;
+    if (source == 0) {
+        compeClass = *(s16 *) data_02159e74;
+    } else if (source == 1) {
+        dogData = GetDogSaveData(GetDogObject(gFieldSetup->mUnk_0e));
+        compeKind = gFieldSetup->mUnk_06;
+        switch (compeKind) {
             default:
-                if (v3 == 2) {
-                    v1 = v2->mDogShowClass;
+                if (compeKind == 2) {
+                    compeClass = dogData->mDogShowClass;
                 }
                 break;
             case 0:
-                v1 = v2->mDiscDogClass;
+                compeClass = dogData->mDiscDogClass;
                 break;
             case 1:
-                v1 = v2->mAgilityClass;
+                compeClass = dogData->mAgilityClass;
                 break;
         }
     }
-    v4 = 0;
-    switch (v1) {
+    messageId = 0;
+    switch (compeClass) {
         case 1:
-            v4 = 0x57b;
+            messageId = 0x57b;
             break;
         case 2:
-            v4 = 0x57c;
+            messageId = 0x57c;
             break;
         case 3:
-            v4 = 0x57d;
+            messageId = 0x57d;
             break;
         case 4:
-            v4 = 0x57e;
+            messageId = 0x57e;
             break;
         case 5:
-            v4 = 0x57f;
+            messageId = 0x57f;
             break;
     }
-    return func_020cbbe8(data_02159e30->mUnk_04[0], v4, 0);
+    return func_020cbbe8(data_02159e30->mUnk_04[0], messageId, NULL);
 }
 
-void *func_020f7178(s32 a0) {
-    struct DogSaveData *v1;
-    struct Unk020d0010 *v2;
-    s32 v3;
+// Formats how many first places in a row the dog has in class 5 of this competition.
+void *GetCompeWinStreakText(s32 unused) {
+    struct DogSaveData *dogData;
+    struct Unk020d0010 *record;
+    s32 compeKind;
 
-    v1 = GetDogSaveData(GetDogObject(gFieldSetup->mUnk_0e));
-    v2 = NULL;
-    v3 = gFieldSetup->mUnk_06;
-    switch (v3) {
+    dogData = GetDogSaveData(GetDogObject(gFieldSetup->mUnk_0e));
+    record = NULL;
+    compeKind = gFieldSetup->mUnk_06;
+    switch (compeKind) {
         default:
-            if (v3 == 2) {
-                v2 = &v1->mDogShowRecord;
+            if (compeKind == 2) {
+                record = &dogData->mDogShowRecord;
             }
             break;
         case 0:
-            v2 = &v1->mDiscDogRecord;
+            record = &dogData->mDiscDogRecord;
             break;
         case 1:
-            v2 = &v1->mAgilityRecord;
+            record = &dogData->mAgilityRecord;
             break;
     }
-    FormatDecimal(v2->mUnk_04, gScriptNumberText);
+    FormatDecimal(record->mUnk_04, gScriptNumberText);
     return gScriptNumberText;
 }
 
@@ -303,10 +305,10 @@ void *GetScriptTagText(s32 tag, s32 entry) {
             }
             return func_020cbbe8(
                 data_02159e30->mUnk_04[13],
-                ((struct NpcDogEntry *) gNpcDogs)[FindCompeEntrant(entry, isAlternate)->mUnk_02].mNameMessageId, 0);
+                ((struct NpcDogEntry *) gNpcDogs)[FindCompeEntrant(entry, isAlternate)->mUnk_02].mNameMessageId, NULL);
         case 0x30003:
             if (entry == 0) {
-                return GetBreedName(func_020f9b30(gFieldSetup->mUnk_0e));
+                return GetBreedName(GetDogBreedBySlot(gFieldSetup->mUnk_0e));
             }
             if (data_02159e74->mUnk_34->mUnk_06 != 0 && entry == 1) {
                 isAlternate = 1;
@@ -315,11 +317,11 @@ void *GetScriptTagText(s32 tag, s32 entry) {
             }
             return GetBreedName(gNpcDogs[FindCompeEntrant(entry, isAlternate)->mUnk_02].mBreed);
         case 0x30005:
-            return GetDogSexWord(func_020f9b58(gFieldSetup->mUnk_0e), entry);
+            return GetDogSexWord(GetDogSexBySlot(gFieldSetup->mUnk_0e), entry);
         case 0x30008:
-            return func_020f73ec(entry);
+            return GetCompeScoreText(entry);
         case 0x3000d:
-            return func_020f72ec(entry);
+            return GetDsRoundTrickText(entry);
         case 0x3000e:
             value = gFieldSetup->mUnk_06;
             messageId = 0;
@@ -336,9 +338,9 @@ void *GetScriptTagText(s32 tag, s32 entry) {
                     messageId = 0x57a;
                     break;
             }
-            return func_020cbbe8(data_02159e30->mUnk_04[0], messageId, 0);
+            return func_020cbbe8(data_02159e30->mUnk_04[0], messageId, NULL);
         case 0x3000f:
-            return func_020f71f8(entry);
+            return GetCompeClassText(entry);
         case 0x30010:
             if (entry == 0) {
                 record = data_02159e74->mUnk_34;
@@ -363,8 +365,8 @@ void *GetScriptTagText(s32 tag, s32 entry) {
                 entry = data_02159e74->mUnk_34->mUnk_04;
             }
             FormatDecimal(LookupCompePrizeMoney(gFieldSetup->mUnk_06, data_02159e74->mUnk_00, entry) / 100,
-                          data_02159ed8);
-            return data_02159ed8;
+                          gScriptPrizeText);
+            return gScriptPrizeText;
         case 0x30011:
             FormatDecimal(gPanel->mUnk_160.mUnk_18, gScriptNumberText);
             return gScriptNumberText;
@@ -375,7 +377,7 @@ void *GetScriptTagText(s32 tag, s32 entry) {
             FormatDecimal(GetScriptSceneWork(gConsole)->mUnk_238, gScriptNumberText);
             return gScriptNumberText;
         case 0x30013:
-            return func_020f7178(entry);
+            return GetCompeWinStreakText(entry);
     }
     return text;
 }

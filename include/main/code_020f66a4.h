@@ -19,7 +19,7 @@ extern struct SceneHandlers gOpeningSceneHandlers;
 
 void UpdateScriptMessage(struct Unk020f66a4 *player);
 void ProcessScriptCommand(struct Unk020f66a4 *player, struct Unk020cbf5c *window);
-void func_020f6908(struct Unk020cbf5c *a0);
+void ApplyScriptCameraChoice(struct Unk020cbf5c *window);
 void InitScriptMessage(struct Unk020f66a4 *player);
 struct Unk020f66a4 *ResetScriptMessage(struct Unk020f66a4 *player);
 void UpdateOpeningSceneLeave(struct Unk020f6becZ *frames);

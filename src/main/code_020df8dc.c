@@ -262,12 +262,12 @@ void ApplyItemListPick(struct Unk0203b934_108 *field) {
                 case 6:
                     RequestFieldState(field, 6);
                     StartFieldLeave(field, 1);
-                    func_020f9a28();
+                    HideKeepBackAndNumber();
                     return;
                 case 2:
                     RequestFieldState(field, 2);
                     StartFieldLeave(field, 0);
-                    func_020f9a28();
+                    HideKeepBackAndNumber();
                     return;
             }
             break;
@@ -354,7 +354,7 @@ void ApplyMainMenuPick(struct Unk0203b934_108 *field) {
     if (console->mKeepPressDone == 1) {
         RequestFieldState(field, 2);
         StartFieldLeave(field, 0);
-        func_020f9a28();
+        HideKeepBackAndNumber();
         return;
     }
     pick = console->mMainMenuChoice;

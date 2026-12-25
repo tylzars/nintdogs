@@ -65,21 +65,21 @@ void UpdateAgPointBg(s32 archive, struct AgPointScreen *screen) {
                 LoadConsoleMainBg(archive, "/ag_point_bg.NCLR", "/ag_point_bg.NCGR", "/ag_point_bg_04.NSCR",
                                   "/ag_point_bg_04.NSCR");
             }
-            func_020f4ce4();
+            PlayAgPointBg1Or4Sound();
             screen->mBgTimer = 0x1e;
             screen->mBgShowTimer = 2;
             break;
         case 2:
             LoadConsoleMainBg(archive, "/ag_point_bg.NCLR", "/ag_point_bg.NCGR", "/ag_point_bg_02.NSCR",
                               "/ag_point_bg_02.NSCR");
-            func_020f4c98();
+            PlayAgPointBg2Sound();
             screen->mBgTimer = 0x1e;
             screen->mBgShowTimer = 2;
             break;
         case 3:
             LoadConsoleMainBg(archive, "/ag_point_bg.NCLR", "/ag_point_bg.NCGR", "/ag_point_bg_03.NSCR",
                               "/ag_point_bg_03.NSCR");
-            func_020f4c4c();
+            PlayAgPointBg3Sound();
             screen->mBgTimer = 0x1e;
             screen->mBgShowTimer = 2;
             break;

@@ -145,7 +145,7 @@ void NopSetupOpeningSceneLeave(void) {}
 void UpdateOpeningSceneLeave(struct Unk020f6becZ *frames) {
     frames->mStateFrames++;
     if (frames->mStateFrames > 0x10) {
-        gConsole->mLeaveDone = 1;
+        gConsole->mLeaveDone = TRUE;
     }
 }
 
@@ -175,19 +175,20 @@ void InitScriptMessage(struct Unk020f66a4 *player) {
     InitScriptWindow();
 }
 
-void func_020f6908(struct Unk020cbf5c *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+// Sets the camera view that the script choice picks, by the current camera mode.
+void ApplyScriptCameraChoice(struct Unk020cbf5c *window) {
+    s32 cameraMode;
+    s32 followChoice;
+    s32 viewChoice;
+    s32 showChoice;
 
-    v1 = GetFieldCameraMode();
-    switch (v1) {
+    cameraMode = GetFieldCameraMode();
+    switch (cameraMode) {
         default:
             return;
         case 7:
-            v2 = a0->mUnk_16;
-            switch (v2) {
+            followChoice = window->mUnk_16;
+            switch (followChoice) {
                 default:
                     return;
                 case 0:
@@ -199,8 +200,8 @@ void func_020f6908(struct Unk020cbf5c *a0) {
             }
             break;
         case 0xa:
-            v3 = a0->mUnk_16;
-            switch (v3) {
+            viewChoice = window->mUnk_16;
+            switch (viewChoice) {
                 default:
                     return;
                 case 0:
@@ -212,8 +213,8 @@ void func_020f6908(struct Unk020cbf5c *a0) {
             }
             break;
         case 0xe:
-            v4 = a0->mUnk_16;
-            switch (v4) {
+            showChoice = window->mUnk_16;
+            switch (showChoice) {
                 default:
                     return;
                 case 0:
@@ -253,7 +254,7 @@ void ProcessScriptCommand(struct Unk020f66a4 *player, struct Unk020cbf5c *window
                     player->mTalkKind = 0;
                     break;
             }
-            func_020fa2b0(player->mTalkKind);
+            ShowScriptTalkKindCell(player->mTalkKind);
             break;
         case 6:
             player->mUnk_10 = 1;
@@ -271,10 +272,10 @@ void ProcessScriptCommand(struct Unk020f66a4 *player, struct Unk020cbf5c *window
             player->mUnk_18 = 1;
             break;
         case 1:
-            func_020f7b94();
+            OpenScriptNext();
             break;
         case 0xc:
-            func_020f6908(window);
+            ApplyScriptCameraChoice(window);
             break;
     }
     if (window->mUnk_00 != 3) {

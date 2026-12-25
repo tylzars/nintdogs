@@ -57,7 +57,7 @@ void InitLiveTestScene(struct Unk020f8248Z *liveTest) {
     Unk02085d14 *nceData;
 
     LoadConsoleArchive(9);
-    func_020f9a28();
+    HideKeepBackAndNumber();
     rects = FindConsoleFile(9, "/script.bnbl");
     cellLayout = FindConsoleFile(9, "/script.bncl");
     cells = FindConsoleFile(9, "/script.nce.bncd");
@@ -78,7 +78,7 @@ void InitLiveTestScene(struct Unk020f8248Z *liveTest) {
     gConsole->mTextBoxPool.mUnk_6b18.mUnk_838 = 1;
     gConsole->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
     LoadConsoleSubBg(9, "/script.NCLR", "/bg_script.NCGR", "", "/bg_script.NSCR");
-    func_020fa2b0(1);
+    ShowScriptTalkKindCell(1);
     SetConsoleMessageFile(2, 2, 5);
     liveTest->mStateFrames = 0;
     liveTest->mMessageId = 0x1f4;

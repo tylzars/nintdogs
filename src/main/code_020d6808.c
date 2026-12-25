@@ -884,7 +884,7 @@ s32 LoadField(void *args) {
             CreateConsole(0xb, heap);
             ResetKeepButtons();
             gConsole->mKeep.mBackButtonBlocked = 1;
-            func_020f97b8();
+            PlaceKeepBackSlideOut();
             break;
         case 0xa:
         case 0xb:

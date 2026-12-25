@@ -58,7 +58,7 @@ void QueueHomeClockImages(void) {
 
     for (slot = 0; slot < 3; slot++) {
         dog = GetDogObject((s16) slot);
-        if (dog != 0) {
+        if (dog != NULL) {
             cell = slot + 7;
             image = GetDogLoader(GetDogIndex(dog));
             QueueCellImageUpload(2, cell, GetCellPalette(2, cell), image->mUnk_88, image->mUnk_8c, image->mUnk_90, 1,
@@ -108,20 +108,20 @@ void UpdateHomeUnlocks(struct HomeScene *home) {
                 StartSlideOut(&home->mUnk_294);
                 StartSlideOut(&home->mUnk_2b4);
                 StartSlideOut(&home->mUnk_2d4);
-                func_020f96c0();
+                StartKeepItemSlideOut();
                 break;
             case 1:
                 StartSlideIn(&home->mUnk_294);
                 StartSlideOut(&home->mUnk_2b4);
                 StartSlideOut(&home->mUnk_2d4);
-                func_020f96c0();
+                StartKeepItemSlideOut();
                 break;
             case 2:
                 StartSlideIn(&home->mUnk_294);
                 StartSlideIn(&home->mUnk_2b4);
                 StartSlideIn(&home->mUnk_2d4);
-                gConsole->mKeep.mOtherButtonsHidden = 0;
-                func_020f9734();
+                gConsole->mKeep.mOtherButtonsHidden = FALSE;
+                StartKeepItemSlideIn();
                 break;
         }
     }
@@ -131,10 +131,10 @@ void UpdateHomeUnlocks(struct HomeScene *home) {
         SetButtonVisible(&home->mUnk_18, 0);
     }
     if (level == 2) {
-        gConsole->mKeep.mOtherButtonsHidden = 0;
+        gConsole->mKeep.mOtherButtonsHidden = FALSE;
         SetCellVisible(2, 0x11, 1);
     } else {
-        gConsole->mKeep.mOtherButtonsHidden = 1;
+        gConsole->mKeep.mOtherButtonsHidden = TRUE;
         SetCellVisible(2, 0x11, 0);
     }
     if (level == 2) {
@@ -192,7 +192,7 @@ static inline s32 IsNotOwnDog(s32 dogIndex) {
 
     isNotOwn = 0;
     dog = GetDogObject((s16) dogIndex);
-    if (dog != 0) {
+    if (dog != NULL) {
         dogData = GetDogSaveData(dog);
         if ((dogData->mUnk_640.mUnk_00 == 0xffff && dogData->mUnk_640.mUnk_04 == 0xffff) || IsOwnDog(dogData) == 0) {
             isNotOwn = 1;
@@ -201,14 +201,15 @@ static inline s32 IsNotOwnDog(s32 dogIndex) {
     return isNotOwn;
 }
 
-BOOL func_02106e6c(s32 slot) {
+// TRUE when the dog in the slot is not an own dog.
+BOOL IsHomeClockNotOwnDog(s32 slot) {
     s32 unmatched;
     void *dog;
     struct DogSaveData *data;
 
     unmatched = 0;
     dog = GetDogObject((s16) slot);
-    if (dog != 0) {
+    if (dog != NULL) {
         data = GetDogSaveData(dog);
         if ((data->mUnk_640.mUnk_00 == 0xffff && data->mUnk_640.mUnk_04 == 0xffff) || IsOwnDog(data) == 0) {
             unmatched = 1;

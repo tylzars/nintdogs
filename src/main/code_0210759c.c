@@ -124,7 +124,7 @@ void InitHomeClockScene(struct HomeClockScene *clockScene) {
     for (v15 = 0; v15 < 3; v15++) {
         v18 = GetDogName((s16) v15);
         if (v18 != 0) {
-            if (func_02106e6c(v15) != 0) {
+            if (IsHomeClockNotOwnDog(v15) != 0) {
                 PrintTextBox(0, v10, v15 + 0xa, v15 + 3, v18);
             } else {
                 PrintTextBox(0, v10, v15 + 0xa, v15, v18);
@@ -135,7 +135,7 @@ void InitHomeClockScene(struct HomeClockScene *clockScene) {
         if (GetDogObject((s16) v19) != 0) {
             SetCellListVisible(2, gClockDogCellLists[v19], 1);
             SetCellListVisible(2, gClockNoDogCellLists[v19], 0);
-            if (func_02106e6c(v19) != 0) {
+            if (IsHomeClockNotOwnDog(v19) != 0) {
                 SetCellPalette(2, (u16) (v19 + 4), 2);
             }
         } else {

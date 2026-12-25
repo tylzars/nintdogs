@@ -248,7 +248,7 @@ void InitOwnerInfoScene(struct OwnerInfoScene *scene) {
         scene->mUnk_48 = 0;
         scene->mEditCellsSlideX = -0x100000;
         scene->mInfoBgLoaded = 1;
-        func_020f97b8();
+        PlaceKeepBackSlideOut();
         SetKeepTouchEnabled(0);
         PlayCommonSound(0x2d);
     }
@@ -354,7 +354,7 @@ void UpdateOwnerInfoSceneMain(struct OwnerInfoScene *scene) {
             }
             if (arrived != 0) {
                 scene->mNextState = 1;
-                func_020f9874();
+                StartKeepBackSlideIn();
                 if (gConsole->mPrevScene == 0xf) {
                     PlayCommonSound(0x2e);
                 }
@@ -422,7 +422,7 @@ void UpdateOwnerInfoSceneMain(struct OwnerInfoScene *scene) {
         case 3:
             if (gConsole->mKeepPressDone == 1) {
                 scene->mNextState = 9;
-                func_020f9800();
+                StartKeepBackSlideOut();
                 PlayCommonSound(0x35);
             }
             break;

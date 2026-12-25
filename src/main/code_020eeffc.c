@@ -233,7 +233,7 @@ void UpdateMapSceneMain(struct MenuScene *work) {
                 case 1:
                     if (PressButton(&work->mButton0, touchX, touchY) != 0) {
                         SetCellListVisible(2, gMapButtonCells1, 1);
-                        func_020f4e00();
+                        PlayMapButtonSound();
                         DisableOtherMapButtons(work, &work->mButton0);
                         SetKeepTouchEnabled(0);
                     }
@@ -241,7 +241,7 @@ void UpdateMapSceneMain(struct MenuScene *work) {
                 case 3:
                     if (PressButton(&work->mButton1, touchX, touchY) != 0) {
                         SetCellListVisible(2, gMapButtonCells3, 1);
-                        func_020f4e00();
+                        PlayMapButtonSound();
                         DisableOtherMapButtons(work, &work->mButton1);
                         SetKeepTouchEnabled(0);
                     }
@@ -249,7 +249,7 @@ void UpdateMapSceneMain(struct MenuScene *work) {
                 case 2:
                     if (PressButton(&work->mButton2, touchX, touchY) != 0) {
                         SetCellListVisible(2, gMapButtonCells2, 1);
-                        func_020f4e00();
+                        PlayMapButtonSound();
                         DisableOtherMapButtons(work, &work->mButton2);
                         SetKeepTouchEnabled(0);
                     }
@@ -257,7 +257,7 @@ void UpdateMapSceneMain(struct MenuScene *work) {
                 case 0:
                     if (PressButton(&work->mButton3, touchX, touchY) != 0) {
                         SetCellListVisible(2, gMapButtonCells0, 1);
-                        func_020f4e00();
+                        PlayMapButtonSound();
                         DisableOtherMapButtons(work, &work->mButton3);
                         SetKeepTouchEnabled(0);
                     }
@@ -265,7 +265,7 @@ void UpdateMapSceneMain(struct MenuScene *work) {
                 case 4:
                     if (PressButton(&work->mButton4, touchX, touchY) != 0) {
                         SetCellListVisible(2, gMapButtonCells4, 1);
-                        func_020f4e00();
+                        PlayMapButtonSound();
                         DisableOtherMapButtons(work, &work->mButton4);
                         SetKeepTouchEnabled(0);
                     }
@@ -285,7 +285,7 @@ void SetupMapSceneEnter(struct MenuScene *frames) {
     gConsole->mTextBoxPool.mUnk_6b18.mUnk_838 = 3;
     gConsole->mTextBoxPool.mUnk_6b18.mUnk_83c = 0;
     LoadConsoleSubBg(0x2b, "/ht_map_bg_00.NCLR", "/ht_map_bg_00.NCGR", "", "/ht_map_bg_00.NSCR");
-    func_020f4b0c();
+    PlayMapEnterSound();
     StartSubFadeToClear(0x10);
 }
 

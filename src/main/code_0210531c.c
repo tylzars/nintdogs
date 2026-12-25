@@ -133,13 +133,13 @@ void SetupAgiMapSceneEnter(void) {
     SetAgiMapVisible(1);
     mode = gConsole->mMode;
     if (mode == 7) {
-        func_020f98f8(0);
+        SetKeepBackButtonVisible(FALSE);
         return;
     }
     if (mode != 8) {
         return;
     }
-    func_020f98f8(1);
+    SetKeepBackButtonVisible(TRUE);
 }
 
 void UpdateAgiMapSceneEnter(void) {

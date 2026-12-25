@@ -662,7 +662,7 @@ void InitShopDetailScene(struct ShopDetailScene *scene) {
     }
     buttonCell = *singleItemPtr == 0 ? 0xa : 3;
     SetCellVisible(2, buttonCell, value);
-    func_020f9a28();
+    HideKeepBackAndNumber();
     ShowMoneyCounter();
     gConsole->mLayers[0].mBgImage.mUnk_20 = 3;
 }

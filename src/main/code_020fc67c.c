@@ -56,12 +56,12 @@ void PressEuroOrMarkKeyboardKey(struct KeyboardScene *keyboard, s32 touchX, s32 
                     if (keyboard->mTextLength != 0) {
                         SetKeyboardKeyPalette(keyboard, keyboard->mKeyIndex, 1);
                         StartKeyboardKeyFlash(keyboard);
-                        func_020f4e60();
+                        PlayKeyboardKeySound();
                         keyboard->mTextLength--;
                         gKeyboardText[keyboard->mTextLength] = 0;
                         PrintKeyboardText(keyboard);
                     } else {
-                        func_020f4e50();
+                        PlayKeyboardRefusedSound();
                     }
                     break;
                 case 0x3d:
@@ -72,21 +72,21 @@ void PressEuroOrMarkKeyboardKey(struct KeyboardScene *keyboard, s32 touchX, s32 
                     break;
                 case 0x3e:
                     if (currentLayout == KEYBOARD_LAYOUT_EURO) {
-                        func_020f4e40();
+                        PlayKeyboardLayoutSound();
                     } else {
                         SetupKeyboardLayout(keyboard, KEYBOARD_LAYOUT_EURO, 1);
                     }
                     break;
                 case 0x3f:
                     if (currentLayout == KEYBOARD_LAYOUT_MARK_6) {
-                        func_020f4e40();
+                        PlayKeyboardLayoutSound();
                     } else {
                         SetupKeyboardLayout(keyboard, KEYBOARD_LAYOUT_MARK_6, 1);
                     }
                     break;
                 case 0x40:
                     if (currentLayout == KEYBOARD_LAYOUT_MARK_7) {
-                        func_020f4e40();
+                        PlayKeyboardLayoutSound();
                     } else {
                         SetupKeyboardLayout(keyboard, KEYBOARD_LAYOUT_MARK_7, 1);
                     }
@@ -99,14 +99,14 @@ void PressEuroOrMarkKeyboardKey(struct KeyboardScene *keyboard, s32 touchX, s32 
             default:
                 return;
             case 0x3a:
-                func_020f4e80();
+                PlayKeyboardCancelSound();
                 keyboard->mResult = KEYBOARD_RESULT_CANCELLED;
                 SetCellOffset(2, 5, 2, 2);
                 SetCellOffset(2, 7, 2, 2);
                 keyboard->mButtonTimer = 5;
                 return;
             case 0x3b:
-                func_020f4e90();
+                PlayKeyboardConfirmSound();
                 keyboard->mResult = KEYBOARD_RESULT_CONFIRMED;
                 SetCellOffset(2, 6, 2, 2);
                 SetCellOffset(2, 8, 2, 2);
@@ -118,7 +118,7 @@ void PressEuroOrMarkKeyboardKey(struct KeyboardScene *keyboard, s32 touchX, s32 
     if (FindRectAtPointFrom(2, 0x41, touchX, touchY) != 0x41) {
         return;
     }
-    func_020f4e90();
+    PlayKeyboardConfirmSound();
     keyboard->mResult = KEYBOARD_RESULT_CONFIRMED;
     SetCellOffset(2, 9, 2, 2);
     SetCellOffset(2, 0xa, 2, 2);
@@ -163,19 +163,19 @@ void PressUsKeyboardKey(struct KeyboardScene *keyboard, s32 touchX, s32 touchY) 
             if (keyboard->mTextLength != 0) {
                 SetKeyboardKeyPalette(keyboard, keyboard->mKeyIndex, 1);
                 StartKeyboardKeyFlash(keyboard);
-                func_020f4e60();
+                PlayKeyboardKeySound();
                 keyboard->mTextLength--;
                 gKeyboardText[keyboard->mTextLength] = 0;
                 PrintKeyboardText(keyboard);
             } else {
-                func_020f4e50();
+                PlayKeyboardRefusedSound();
             }
             break;
         case 0x34:
             SetupKeyboardLayout(keyboard, KEYBOARD_LAYOUT_JP_3, 1);
             break;
         case 0x33:
-            func_020f4e40();
+            PlayKeyboardLayoutSound();
             break;
         case 0x35:
             SetupKeyboardLayout(keyboard, KEYBOARD_LAYOUT_EURO, 1);
@@ -230,14 +230,14 @@ void PressUsKeyboardKey(struct KeyboardScene *keyboard, s32 touchX, s32 touchY) 
             default:
                 return;
             case 0x31:
-                func_020f4e80();
+                PlayKeyboardCancelSound();
                 keyboard->mResult = KEYBOARD_RESULT_CANCELLED;
                 SetCellOffset(2, 5, 2, 2);
                 SetCellOffset(2, 7, 2, 2);
                 keyboard->mButtonTimer = 5;
                 return;
             case 0x32:
-                func_020f4e90();
+                PlayKeyboardConfirmSound();
                 keyboard->mResult = KEYBOARD_RESULT_CONFIRMED;
                 SetCellOffset(2, 6, 2, 2);
                 SetCellOffset(2, 8, 2, 2);
@@ -249,7 +249,7 @@ void PressUsKeyboardKey(struct KeyboardScene *keyboard, s32 touchX, s32 touchY) 
     if (FindRectAtPointFrom(2, 0x38, touchX, touchY) != 0x38) {
         return;
     }
-    func_020f4e90();
+    PlayKeyboardConfirmSound();
     keyboard->mResult = KEYBOARD_RESULT_CONFIRMED;
     SetCellOffset(2, 9, 2, 2);
     SetCellOffset(2, 0xa, 2, 2);

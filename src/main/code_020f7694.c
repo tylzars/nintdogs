@@ -117,27 +117,27 @@ void UpdateLiveTestSceneMain(struct Unk020f8248Z *a0) {
         while (v6 == -1) {
             if (v5 < 0x280) {
                 v5++;
-                v6 = func_020cba74(a0->mMessages, v5, 0);
+                v6 = func_020cba74(a0->mMessages, v5, NULL);
             } else if (v5 < 0x13fb) {
                 v5 = 0x13fb;
                 v6 = func_020cba74(a0->mMessages, 0x13fb, 0);
             } else if (v5 < 0x1446) {
                 v5++;
-                v6 = func_020cba74(a0->mMessages, v5, 0);
+                v6 = func_020cba74(a0->mMessages, v5, NULL);
             } else if (v5 < 0x1770) {
                 a0->mMessages = data_02159e30->mUnk_04[5];
                 v5 = 0x1770;
                 v6 = func_020cba74(a0->mMessages, 0x1770, 0);
             } else if (v5 < 0x1914) {
                 v5++;
-                v6 = func_020cba74(a0->mMessages, v5, 0);
+                v6 = func_020cba74(a0->mMessages, v5, NULL);
             } else if (v5 < 0x1b62) {
                 v5 = 0x1b62;
                 a0->mMessages = data_02159e30->mUnk_04[6];
                 v6 = func_020cba74(a0->mMessages, 0x1b62, 0);
             } else if (v5 < 0x1b6c) {
                 v5++;
-                v6 = func_020cba74(a0->mMessages, v5, 0);
+                v6 = func_020cba74(a0->mMessages, v5, NULL);
             } else {
                 v5 = a0->mMessageId;
                 v6 = 0;
@@ -152,27 +152,27 @@ void UpdateLiveTestSceneMain(struct Unk020f8248Z *a0) {
         while (v4 == -1) {
             if (v3 > 0x1b62) {
                 v3--;
-                v4 = func_020cba74(a0->mMessages, v3, 0);
+                v4 = func_020cba74(a0->mMessages, v3, NULL);
             } else if (v3 == 0x1b62) {
                 a0->mMessages = data_02159e30->mUnk_04[5];
                 v3 = 0x1914;
                 v4 = func_020cba74(a0->mMessages, 0x1914, 0);
             } else if (v3 > 0x1770) {
                 v3--;
-                v4 = func_020cba74(a0->mMessages, v3, 0);
+                v4 = func_020cba74(a0->mMessages, v3, NULL);
             } else if (v3 == 0x1770) {
                 a0->mMessages = data_02159e30->mUnk_04[4];
                 v3 = 0x1446;
                 v4 = func_020cba74(a0->mMessages, 0x1446, 0);
             } else if (v3 > 0x13fb) {
                 v3--;
-                v4 = func_020cba74(a0->mMessages, v3, 0);
+                v4 = func_020cba74(a0->mMessages, v3, NULL);
             } else if (v3 == 0x13fb) {
                 v3 = 0x280;
                 v4 = func_020cba74(a0->mMessages, 0x280, 0);
             } else if (v3 > 0x1f4) {
                 v3--;
-                v4 = func_020cba74(a0->mMessages, v3, 0);
+                v4 = func_020cba74(a0->mMessages, v3, NULL);
             } else {
                 v3 = a0->mMessageId;
                 v4 = 0;
@@ -288,7 +288,7 @@ void SetupLiveTestSceneLeave(struct Unk020f8248Z *frames) {
 void UpdateLiveTestSceneLeave(struct Unk020f8248Z *frames) {
     frames->mStateFrames++;
     if (frames->mStateFrames > 0x14) {
-        gConsole->mLeaveDone = 1;
+        gConsole->mLeaveDone = TRUE;
     }
 }
 
@@ -299,37 +299,38 @@ void StartScriptMessage(s32 fileSet, s32 fileIndex, s32 messageId, s32 variantIn
     func_020ccd00(&console->mMessageWindow, console->mLayers[fileSet].mMessages[fileIndex], messageId, variantIndex);
 }
 
-void func_020f7b94(void) {
+void OpenScriptNext(void) {
     SetScriptNextOpen(1);
 }
 
-s32 func_020f7b14(void) {
-    s32 v1;
-    s32 v2;
+// Turns the dog breed into the branch index a script tests.
+s32 GetScriptBreedBranch(void) {
+    s32 branch;
+    s32 breed;
 
-    v1 = 0xffff;
-    v2 = func_020f9b30(gFieldSetup->mUnk_0e);
-    switch (v2) {
+    branch = 0xffff;
+    breed = GetDogBreedBySlot(gFieldSetup->mUnk_0e);
+    switch (breed) {
         case 0:
-            v1 = 1;
+            branch = 1;
             break;
         case 2:
-            v1 = 2;
+            branch = 2;
             break;
         case 3:
-            v1 = 4;
+            branch = 4;
             break;
         case 4:
-            v1 = 0;
+            branch = 0;
             break;
         case 5:
-            v1 = 5;
+            branch = 5;
             break;
         case 6:
-            v1 = 3;
+            branch = 3;
             break;
     }
-    return v1;
+    return branch;
 }
 
 s32 GetScriptBranchIndex(s32 window, s32 branchId) {
@@ -358,7 +359,7 @@ s32 GetScriptBranchIndex(s32 window, s32 branchId) {
     branch = 0xffff;
     switch (branchId) {
         case 4:
-            branch = func_020f7b14();
+            branch = GetScriptBreedBranch();
             break;
         case 0x13f2:
             branch = (u16) (data_02159e74->mUnk_34->mUnk_04 - 1);

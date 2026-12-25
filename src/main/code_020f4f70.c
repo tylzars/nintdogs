@@ -25,7 +25,7 @@ static inline void StartScriptLineMessage(struct Unk020f4f70 *scene, s32 fileInd
         dogSlot = record->mUnk_0e;
     }
     if (dogSlot >= 0) {
-        func_020f9b58(dogSlot);
+        GetDogSexBySlot(dogSlot);
         GetDogName(dogSlot);
     }
     ClearScriptText();

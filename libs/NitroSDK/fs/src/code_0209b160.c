@@ -232,7 +232,7 @@ void SetupKennelTopSceneEnter(struct KennelTopScene *scene) {
     if (HasAnyDog() != 0) {
         ResetKeepButtons();
     } else {
-        func_020f9a28();
+        HideKeepBackAndNumber();
     }
     ShowMoneyCounter();
     SetKeepTouchEnabled(0);

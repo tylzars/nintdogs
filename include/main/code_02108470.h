@@ -12,7 +12,7 @@ extern struct PanelHandlers gDsPointHandlers;
 
 void LoadNextDsPointBg(s32 archive, struct DsPointScreen *screen);
 void InitDsPoint(struct DsPointScreen *screen);
-void func_0210867c(void);
+void FinishDsHoldRound(void);
 void AdvanceDsPoint(struct DsPointScreen *screen);
 void NopSetupDsPointMain(void);
 void NopAdvanceDsPointMain(void);
